@@ -14,10 +14,10 @@ glabel func_00300D40
     /* 200EC4 00300D44 2000BFFF */  sd         $ra, 0x20($sp)
     /* 200EC8 00300D48 1000B17F */  sq         $s1, 0x10($sp)
     /* 200ECC 00300D4C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 200ED0 00300D50 640F828F */  lw         $v0, %gp_rel(D_0066C154)($gp)
+    /* 200ED0 00300D50 640F828F */  lw         $v0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 200ED4 00300D54 0C004014 */  bnez       $v0, .L00300D88
     /* 200ED8 00300D58 14000424 */   addiu     $a0, $zero, 0x14
-    /* 200EDC 00300D5C C005040C */  jal        func_00101700
+    /* 200EDC 00300D5C C005040C */  jal        __nw__FUi
     /* 200EE0 00300D60 00000000 */   nop
     /* 200EE4 00300D64 06004010 */  beqz       $v0, .L00300D80
     /* 200EE8 00300D68 6000063C */   lui       $a2, %hi(D_006000C0)
@@ -27,7 +27,7 @@ glabel func_00300D40
     /* 200EF8 00300D78 C000C624 */   addiu     $a2, $a2, %lo(D_006000C0)
     /* 200EFC 00300D7C 00000000 */  nop
   .L00300D80:
-    /* 200F00 00300D80 640F82AF */  sw         $v0, %gp_rel(D_0066C154)($gp)
+    /* 200F00 00300D80 640F82AF */  sw         $v0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 200F04 00300D84 00000000 */  nop
   .L00300D88:
     /* 200F08 00300D88 2D880000 */  daddu      $s1, $zero, $zero

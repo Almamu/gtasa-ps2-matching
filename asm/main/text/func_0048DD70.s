@@ -10,7 +10,7 @@
 nonmatching func_0048DD70, 0xC
 
 glabel func_0048DD70
-    /* 38DEF0 0048DD70 7C138293 */  lbu        $v0, %gp_rel(D_0066C56C)($gp)
+    /* 38DEF0 0048DD70 7C138293 */  lbu        $v0, %gp_rel(nastyGame__13CLocalisation)($gp)
     /* 38DEF4 0048DD74 0800E003 */  jr         $ra
     /* 38DEF8 0048DD78 2B100200 */   sltu      $v0, $zero, $v0
 endlabel func_0048DD70

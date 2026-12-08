@@ -26,13 +26,13 @@ glabel func_0016C770
     /* 6C924 0016C7A4 581B0224 */  addiu      $v0, $zero, 0x1B58
     /* 6C928 0016C7A8 B00403A2 */  sb         $v1, 0x4B0($s0)
     /* 6C92C 0016C7AC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 6C930 0016C7B0 4C90090C */  jal        func_00264130
+    /* 6C930 0016C7B0 4C90090C */  jal        FindPlayerPed__Fi
     /* 6C934 0016C7B4 E60402A6 */   sh        $v0, 0x4E6($s0)
     /* 6C938 0016C7B8 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 6C93C 0016C7BC E80402AE */  sw         $v0, 0x4E8($s0)
     /* 6C940 0016C7C0 289D8427 */  addiu      $a0, $gp, %gp_rel(D_00664F18)
     /* 6C944 0016C7C4 B80B0624 */  addiu      $a2, $zero, 0xBB8
-    /* 6C948 0016C7C8 F8A00B0C */  jal        func_002E83E0
+    /* 6C948 0016C7C8 F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 6C94C 0016C7CC 2D38A000 */   daddu     $a3, $a1, $zero
     /* 6C950 0016C7D0 0E000010 */  b          .L0016C80C
     /* 6C954 0016C7D4 1000BFDF */   ld        $ra, 0x10($sp)
@@ -47,7 +47,7 @@ glabel func_0016C770
     /* 6C974 0016C7F4 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 6C978 0016C7F8 B00402A2 */  sb         $v0, 0x4B0($s0)
     /* 6C97C 0016C7FC B80B0624 */  addiu      $a2, $zero, 0xBB8
-    /* 6C980 0016C800 F8A00B0C */  jal        func_002E83E0
+    /* 6C980 0016C800 F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 6C984 0016C804 2D38A000 */   daddu     $a3, $a1, $zero
   .L0016C808:
     /* 6C988 0016C808 1000BFDF */  ld         $ra, 0x10($sp)

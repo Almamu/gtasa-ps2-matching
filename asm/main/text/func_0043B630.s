@@ -84,7 +84,7 @@ glabel func_0043B630
     /* 33B8A8 0043B728 2D202002 */  daddu      $a0, $s1, $zero
     /* 33B8AC 0043B72C 2410A200 */  and        $v0, $a1, $v0
     /* 33B8B0 0043B730 25104300 */  or         $v0, $v0, $v1
-    /* 33B8B4 0043B734 1073060C */  jal        func_0019CC40
+    /* 33B8B4 0043B734 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33B8B8 0043B738 A50422A2 */   sb        $v0, 0x4A5($s1)
     /* 33B8BC 0043B73C 0F004010 */  beqz       $v0, .L0043B77C
     /* 33B8C0 0043B740 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -118,7 +118,7 @@ glabel func_0043B630
     /* 33B928 0043B7A8 01000624 */  addiu      $a2, $zero, 0x1
     /* 33B92C 0043B7AC 00608344 */  mtc1       $v1, $f12
     /* 33B930 0043B7B0 3F424534 */  ori        $a1, $v0, (0xF423F & 0xFFFF)
-    /* 33B934 0043B7B4 F062100C */  jal        func_00418BC0
+    /* 33B934 0043B7B4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 33B938 0043B7B8 2D380000 */   daddu     $a3, $zero, $zero
     /* 33B93C 0043B7BC 2D284000 */  daddu      $a1, $v0, $zero
   .L0043B7C0:
@@ -279,7 +279,7 @@ glabel func_0043B630
     /* 33BB80 0043BA00 00000000 */   nop
     /* 33BB84 0043BA04 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 33BB88 0043BA08 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 33BB8C 0043BA0C 0AED140C */  jal        func_0053B428
+    /* 33BB8C 0043BA0C 0AED140C */  jal        atan2f
     /* 33BB90 0043BA10 07030046 */   neg.s     $f12, $f0
     /* 33BB94 0043BA14 03000010 */  b          .L0043BA24
     /* 33BB98 0043BA18 9C0520E6 */   swc1      $f0, 0x59C($s1)

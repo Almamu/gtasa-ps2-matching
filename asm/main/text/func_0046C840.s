@@ -23,7 +23,7 @@ glabel func_0046C840
     /* 36C9E8 0046C868 1000258E */  lw         $a1, 0x10($s1)
     /* 36C9EC 0046C86C 0300A010 */  beqz       $a1, .L0046C87C
     /* 36C9F0 0046C870 00000000 */   nop
-    /* 36C9F4 0046C874 F0B3110C */  jal        func_0046CFC0
+    /* 36C9F4 0046C874 F0B3110C */  jal        ClearPursuit__25CTaskComplexPolicePursuitFP4CPed
     /* 36C9F8 0046C878 00000000 */   nop
   .L0046C87C:
     /* 36C9FC 0046C87C 1400248E */  lw         $a0, 0x14($s1)

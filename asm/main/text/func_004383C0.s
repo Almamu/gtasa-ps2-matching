@@ -19,7 +19,7 @@ glabel func_004383C0
     /* 338558 004383D8 2D80A000 */  daddu      $s0, $a1, $zero
     /* 33855C 004383DC 0800458C */  lw         $a1, 0x8($v0)
     /* 338560 004383E0 0C00468C */  lw         $a2, 0xC($v0)
-    /* 338564 004383E4 E802110C */  jal        func_00440BA0
+    /* 338564 004383E4 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 338568 004383E8 4000A427 */   addiu     $a0, $sp, 0x40
     /* 33856C 004383EC 0C00238E */  lw         $v1, 0xC($s1)
     /* 338570 004383F0 0800648C */  lw         $a0, 0x8($v1)

@@ -30,7 +30,7 @@ glabel func_0048E570
     /* 38E730 0048E5B0 02000324 */  addiu      $v1, $zero, 0x2
     /* 38E734 0048E5B4 04008310 */  beq        $a0, $v1, .L0048E5C8
     /* 38E738 0048E5B8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 38E73C 0048E5BC 483B120C */  jal        func_0048ED20
+    /* 38E73C 0048E5BC 483B120C */  jal        RemoveMember__19CPedGroupMembershipFi
     /* 38E740 0048E5C0 2D282002 */   daddu     $a1, $s1, $zero
     /* 38E744 0048E5C4 FFFF5226 */  addiu      $s2, $s2, -0x1
   .L0048E5C8:

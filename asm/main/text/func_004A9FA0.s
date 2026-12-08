@@ -23,7 +23,7 @@ glabel func_004A9FA0
     /* 3AA148 004A9FC8 02006128 */  slti       $at, $v1, 0x2
     /* 3AA14C 004A9FCC 1E002014 */  bnez       $at, .L004AA048
     /* 3AA150 004A9FD0 2D80E000 */   daddu     $s0, $a3, $zero
-    /* 3AA154 004A9FD4 D240150C */  jal        func_00550348
+    /* 3AA154 004A9FD4 D240150C */  jal        rand
     /* 3AA158 004A9FD8 00000000 */   nop
     /* 3AA15C 004A9FDC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3AA160 004A9FE0 8047043C */  lui        $a0, (0x47800000 >> 16)
@@ -49,7 +49,7 @@ glabel func_004A9FA0
     /* 3AA1B0 004AA030 200B8046 */  cvt.s.w    $f12, $f1
     /* 3AA1B4 004AA034 08000524 */  addiu      $a1, $zero, 0x8
     /* 3AA1B8 004AA038 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3AA1BC 004AA03C 08A2120C */  jal        func_004A8820
+    /* 3AA1BC 004AA03C 08A2120C */  jal        AddInteriorInfo__10Interior_cFiffiP7CEntity
     /* 3AA1C0 004AA040 60038046 */   cvt.s.w   $f13, $f0
     /* 3AA1C4 004AA044 C8CE80AF */  sw         $zero, %gp_rel(D_006680B8)($gp)
   .L004AA048:

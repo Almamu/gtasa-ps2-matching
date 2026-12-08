@@ -25,13 +25,13 @@ glabel func_0012BEC0
     /* 2C070 0012BEF0 FE170200 */  dsrl32     $v0, $v0, 31
     /* 2C074 0012BEF4 06004010 */  beqz       $v0, .L0012BF10
     /* 2C078 0012BEF8 00000000 */   nop
-    /* 2C07C 0012BEFC E001040C */  jal        func_00100780
+    /* 2C07C 0012BEFC E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2C080 0012BF00 00000000 */   nop
     /* 2C084 0012BF04 06000010 */  b          .L0012BF20
     /* 2C088 0012BF08 00000000 */   nop
     /* 2C08C 0012BF0C 00000000 */  nop
   .L0012BF10:
-    /* 2C090 0012BF10 18AD040C */  jal        func_0012B460
+    /* 2C090 0012BF10 18AD040C */  jal        RemoveCollisionVolumes__14CCollisionDataFv
     /* 2C094 0012BF14 00000000 */   nop
     /* 2C098 0012BF18 3806040C */  jal        __dl__FPv
     /* 2C09C 0012BF1C 2C00248E */   lw        $a0, 0x2C($s1)

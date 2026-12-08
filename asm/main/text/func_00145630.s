@@ -35,7 +35,7 @@ glabel func_00145630
     /* 45808 00145688 4C0060C6 */  lwc1       $f0, 0x4C($s3)
     /* 4580C 0014568C 000082E4 */  swc1       $f2, 0x0($a0)
     /* 45810 00145690 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 45814 00145694 0041040C */  jal        func_00110400
+    /* 45814 00145694 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 45818 00145698 080080E4 */   swc1      $f0, 0x8($a0)
     /* 4581C 0014569C 20C1023C */  lui        $v0, (0xC1200000 >> 16)
     /* 45820 001456A0 8400043C */  lui        $a0, %hi(D_00840760)
@@ -240,8 +240,8 @@ glabel func_00145630
     /* 45B1C 0014599C 7C000145 */  bc1t       .L00145B90
     /* 45B20 001459A0 00000000 */   nop
     /* 45B24 001459A4 3C046392 */  lbu        $v1, 0x43C($s3)
-    /* 45B28 001459A8 7B00023C */  lui        $v0, %hi(D_007B7420)
-    /* 45B2C 001459AC 20744224 */  addiu      $v0, $v0, %lo(D_007B7420)
+    /* 45B28 001459A8 7B00023C */  lui        $v0, %hi(ms_vehicleColourTable__17CVehicleModelInfo)
+    /* 45B2C 001459AC 20744224 */  addiu      $v0, $v0, %lo(ms_vehicleColourTable__17CVehicleModelInfo)
     /* 45B30 001459B0 0C01A627 */  addiu      $a2, $sp, 0x10C
     /* 45B34 001459B4 80180300 */  sll        $v1, $v1, 2
     /* 45B38 001459B8 21104300 */  addu       $v0, $v0, $v1

@@ -248,7 +248,7 @@ glabel func_003A57D0
   .L003A5B28:
     /* 2A5CA8 003A5B28 80101100 */  sll        $v0, $s1, 2
     /* 2A5CAC 003A5B2C 21105100 */  addu       $v0, $v0, $s1
-    /* 2A5CB0 003A5B30 C005040C */  jal        func_00101700
+    /* 2A5CB0 003A5B30 C005040C */  jal        __nw__FUi
     /* 2A5CB4 003A5B34 80200200 */   sll       $a0, $v0, 2
     /* 2A5CB8 003A5B38 2DB04000 */  daddu      $s6, $v0, $zero
     /* 2A5CBC 003A5B3C 0800C016 */  bnez       $s6, .L003A5B60

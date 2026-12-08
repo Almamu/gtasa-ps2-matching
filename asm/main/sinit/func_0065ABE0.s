@@ -11,16 +11,16 @@ nonmatching func_0065ABE0, 0x38
 
 glabel func_0065ABE0
     /* 55AD60 0065ABE0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 55AD64 0065ABE4 8600043C */  lui        $a0, %hi(D_00864840)
+    /* 55AD64 0065ABE4 8600043C */  lui        $a0, %hi(m_aPoints__6CCover)
     /* 55AD68 0065ABE8 5100053C */  lui        $a1, %hi(func_0050DC20)
     /* 55AD6C 0065ABEC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55AD70 0065ABF0 40488424 */  addiu      $a0, $a0, %lo(D_00864840)
+    /* 55AD70 0065ABF0 40488424 */  addiu      $a0, $a0, %lo(m_aPoints__6CCover)
     /* 55AD74 0065ABF4 20DCA524 */  addiu      $a1, $a1, %lo(func_0050DC20)
     /* 55AD78 0065ABF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55AD7C 0065ABFC 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 55AD80 0065AC00 1859150C */  jal        __construct_array
     /* 55AD84 0065AC04 64000824 */   addiu     $t0, $zero, 0x64
-    /* 55AD88 0065AC08 DC1580AF */  sw         $zero, %gp_rel(D_0066C7CC)($gp)
+    /* 55AD88 0065AC08 DC1580AF */  sw         $zero, %gp_rel(m_ListOfProcessedBuildings__6CCover)($gp)
     /* 55AD8C 0065AC0C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 55AD90 0065AC10 0800E003 */  jr         $ra
     /* 55AD94 0065AC14 1000BD27 */   addiu     $sp, $sp, 0x10

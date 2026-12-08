@@ -45,10 +45,10 @@ glabel func_00454370
     /* 35456C 004543EC 2D804000 */   daddu     $s0, $v0, $zero
     /* 354570 004543F0 3800268E */  lw         $a2, 0x38($s1)
     /* 354574 004543F4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 354578 004543F8 6500013C */  lui        $at, %hi(D_006512F0)
+    /* 354578 004543F8 6500013C */  lui        $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 35457C 004543FC 3000228E */  lw         $v0, 0x30($s1)
     /* 354580 00454400 1800258E */  lw         $a1, 0x18($s1)
-    /* 354584 00454404 F0122CC4 */  lwc1       $f12, %lo(D_006512F0)($at)
+    /* 354584 00454404 F0122CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 354588 00454408 2D380000 */  daddu      $a3, $zero, $zero
     /* 35458C 0045440C 2D400000 */  daddu      $t0, $zero, $zero
     /* 354590 00454410 40180600 */  sll        $v1, $a2, 1
@@ -138,7 +138,7 @@ glabel func_00454370
     /* 3546C4 00454544 00608344 */  mtc1       $v1, $f12
     /* 3546C8 00454548 2D280000 */  daddu      $a1, $zero, $zero
     /* 3546CC 0045454C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3546D0 00454550 F062100C */  jal        func_00418BC0
+    /* 3546D0 00454550 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3546D4 00454554 2D380000 */   daddu     $a3, $zero, $zero
   .L00454558:
     /* 3546D8 00454558 0000598E */  lw         $t9, 0x0($s2)

@@ -41,12 +41,12 @@ glabel func_001AEE10
     /* AEFF8 001AEE78 29000010 */  b          .L001AEF20
     /* AEFFC 001AEE7C 9B000224 */   addiu     $v0, $zero, 0x9B
   .L001AEE80:
-    /* AF000 001AEE80 78230B0C */  jal        func_002C8DE0
+    /* AF000 001AEE80 78230B0C */  jal        GetDefaultCabDriverModel__10CStreamingFv
     /* AF004 001AEE84 00000000 */   nop
     /* AF008 001AEE88 25000010 */  b          .L001AEF20
     /* AF00C 001AEE8C 00000000 */   nop
   .L001AEE90:
-    /* AF010 001AEE90 D240150C */  jal        func_00550348
+    /* AF010 001AEE90 D240150C */  jal        rand
     /* AF014 001AEE94 00000000 */   nop
     /* AF018 001AEE98 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* AF01C 001AEE9C 00088344 */  mtc1       $v1, $f1

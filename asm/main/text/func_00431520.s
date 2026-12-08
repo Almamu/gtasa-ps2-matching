@@ -29,7 +29,7 @@ glabel func_00431520
     /* 3316E0 00431560 00000000 */   nop
     /* 3316E4 00431564 0C0043AE */  sw         $v1, 0xC($s2)
     /* 3316E8 00431568 0C00448E */  lw         $a0, 0xC($s2)
-    /* 3316EC 0043156C 74AE0B0C */  jal        func_002EB9D0
+    /* 3316EC 0043156C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3316F0 00431570 0C004526 */   addiu     $a1, $s2, 0xC
     /* 3316F4 00431574 2D204002 */  daddu      $a0, $s2, $zero
     /* 3316F8 00431578 2D302002 */  daddu      $a2, $s1, $zero

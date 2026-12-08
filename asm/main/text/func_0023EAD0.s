@@ -19,7 +19,7 @@ glabel func_0023EAD0
     /* 13EC68 0023EAE8 2D888000 */  daddu      $s1, $a0, $zero
     /* 13EC6C 0023EAEC 2D80A000 */  daddu      $s0, $a1, $zero
     /* 13EC70 0023EAF0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 13EC74 0023EAF4 34A30A0C */  jal        func_002A8CD0
+    /* 13EC74 0023EAF4 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 13EC78 0023EAF8 2D280000 */   daddu     $a1, $zero, $zero
     /* 13EC7C 0023EAFC 30A30A0C */  jal        func_002A8CC0
     /* 13EC80 0023EB00 01000424 */   addiu     $a0, $zero, 0x1
@@ -80,7 +80,7 @@ glabel func_0023EAD0
     /* 13ED54 0023EBD4 00608244 */  mtc1       $v0, $f12
     /* 13ED58 0023EBD8 D8A20A0C */  jal        func_002A8B60
     /* 13ED5C 0023EBDC 00000000 */   nop
-    /* 13ED60 0023EBE0 50A30A0C */  jal        func_002A8D40
+    /* 13ED60 0023EBE0 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 13ED64 0023EBE4 2D200000 */   daddu     $a0, $zero, $zero
     /* 13ED68 0023EBE8 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 13ED6C 0023EBEC 6400A427 */  addiu      $a0, $sp, 0x64
@@ -89,21 +89,21 @@ glabel func_0023EAD0
     /* 13ED78 0023EBF8 04000624 */   addiu     $a2, $zero, 0x4
     /* 13ED7C 0023EBFC 7CA20A0C */  jal        func_002A89F0
     /* 13ED80 0023EC00 6400A427 */   addiu     $a0, $sp, 0x64
-    /* 13ED84 0023EC04 20A30A0C */  jal        func_002A8C80
+    /* 13ED84 0023EC04 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 13ED88 0023EC08 2D200000 */   daddu     $a0, $zero, $zero
     /* 13ED8C 0023EC0C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 13ED90 0023EC10 00688244 */  mtc1       $v0, $f13
     /* 13ED94 0023EC14 3CA20A0C */  jal        func_002A88F0
     /* 13ED98 0023EC18 F4818CC7 */   lwc1      $f12, %gp_rel(D_006633E4)($gp)
-    /* 13ED9C 0023EC1C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 13ED9C 0023EC1C 6A00043C */  lui        $a0, %hi(TheText)
     /* 13EDA0 0023EC20 2D280002 */  daddu      $a1, $s0, $zero
-    /* 13EDA4 0023EC24 643B060C */  jal        func_0018ED90
-    /* 13EDA8 0023EC28 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 13EDA4 0023EC24 643B060C */  jal        Get__5CTextFPCc
+    /* 13EDA8 0023EC28 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 13EDAC 0023EC2C A043043C */  lui        $a0, (0x43A00000 >> 16)
     /* 13EDB0 0023EC30 0743033C */  lui        $v1, (0x43070000 >> 16)
     /* 13EDB4 0023EC34 00608444 */  mtc1       $a0, $f12
     /* 13EDB8 0023EC38 00688344 */  mtc1       $v1, $f13
-    /* 13EDBC 0023EC3C 309C0A0C */  jal        func_002A70C0
+    /* 13EDBC 0023EC3C 309C0A0C */  jal        GetNumberLines__5CFontFffPc
     /* 13EDC0 0023EC40 2D204000 */   daddu     $a0, $v0, $zero
     /* 13EDC4 0023EC44 3C140200 */  dsll32     $v0, $v0, 16
     /* 13EDC8 0023EC48 3F140200 */  dsra32     $v0, $v0, 16
@@ -124,10 +124,10 @@ glabel func_0023EAD0
     /* 13EE04 0023EC84 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 13EE08 0023EC88 00001244 */  mfc1       $s2, $f0
   .L0023EC8C:
-    /* 13EE0C 0023EC8C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 13EE0C 0023EC8C 6A00043C */  lui        $a0, %hi(TheText)
     /* 13EE10 0023EC90 2D280002 */  daddu      $a1, $s0, $zero
-    /* 13EE14 0023EC94 643B060C */  jal        func_0018ED90
-    /* 13EE18 0023EC98 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 13EE14 0023EC94 643B060C */  jal        Get__5CTextFPCc
+    /* 13EE18 0023EC98 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 13EE1C 0023EC9C 2D884000 */  daddu      $s1, $v0, $zero
     /* 13EE20 0023ECA0 6A00013C */  lui        $at, %hi(D_0069F3B2)
     /* 13EE24 0023ECA4 B2F32290 */  lbu        $v0, %lo(D_0069F3B2)($at)
@@ -162,7 +162,7 @@ glabel func_0023EAD0
     /* 13EE90 0023ED10 A043023C */  lui        $v0, (0x43A00000 >> 16)
     /* 13EE94 0023ED14 00608244 */  mtc1       $v0, $f12
     /* 13EE98 0023ED18 2D202002 */  daddu      $a0, $s1, $zero
-    /* 13EE9C 0023ED1C C49B0A0C */  jal        func_002A6F10
+    /* 13EE9C 0023ED1C C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 13EEA0 0023ED20 60038046 */   cvt.s.w   $f13, $f0
     /* 13EEA4 0023ED24 3000BFDF */  ld         $ra, 0x30($sp)
     /* 13EEA8 0023ED28 2000B27B */  lq         $s2, 0x20($sp)

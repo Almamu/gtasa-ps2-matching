@@ -36,7 +36,7 @@ glabel func_00891AB0
     /* 418C 00891B0C 8C00A827 */  addiu      $t0, $sp, 0x8C
     /* 4190 00891B10 8800A927 */  addiu      $t1, $sp, 0x88
     /* 4194 00891B14 8400AA27 */  addiu      $t2, $sp, 0x84
-    /* 4198 00891B18 2A44150C */  jal        func_005510A8
+    /* 4198 00891B18 2A44150C */  jal        sscanf
     /* 419C 00891B1C 8000AB27 */   addiu     $t3, $sp, 0x80
     /* 41A0 00891B20 0C004128 */  slti       $at, $v0, 0xC
     /* 41A4 00891B24 04002010 */  beqz       $at, .L00891B38

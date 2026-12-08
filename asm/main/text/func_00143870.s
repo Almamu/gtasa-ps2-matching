@@ -68,7 +68,7 @@ glabel func_00143870
     /* 43AC0 00143940 6804848E */  lw         $a0, 0x468($s4)
     /* 43AC4 00143944 0E008010 */  beqz       $a0, .L00143980
     /* 43AC8 00143948 00000000 */   nop
-    /* 43ACC 0014394C 1073060C */  jal        func_0019CC40
+    /* 43ACC 0014394C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 43AD0 00143950 00000000 */   nop
     /* 43AD4 00143954 0A004010 */  beqz       $v0, .L00143980
     /* 43AD8 00143958 00000000 */   nop
@@ -248,8 +248,8 @@ glabel func_00143870
     /* 43D5C 00143BDC 2D100000 */   daddu     $v0, $zero, $zero
   .L00143BE0:
     /* 43D60 00143BE0 22008386 */  lh         $v1, 0x22($s4)
-    /* 43D64 00143BE4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 43D68 00143BE8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 43D64 00143BE4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 43D68 00143BE8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 43D6C 00143BEC 80180300 */  sll        $v1, $v1, 2
     /* 43D70 00143BF0 21104300 */  addu       $v0, $v0, $v1
     /* 43D74 00143BF4 0000428C */  lw         $v0, 0x0($v0)
@@ -1081,7 +1081,7 @@ glabel func_00143870
   .L00144838:
     /* 449B8 00144838 9000A427 */  addiu      $a0, $sp, 0x90
     /* 449BC 0014483C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 449C0 00144840 E83A040C */  jal        func_0010EBA0
+    /* 449C0 00144840 E83A040C */  jal        __dt__7CMatrixFv
     /* 449C4 00144844 01001664 */   daddiu    $s6, $zero, 0x1
     /* 449C8 00144848 03000010 */  b          .L00144858
     /* 449CC 0014484C 00000000 */   nop

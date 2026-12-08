@@ -18,14 +18,14 @@ glabel func_001A78A0
     /* A7A34 001A78B4 2D800000 */  daddu      $s0, $zero, $zero
   .L001A78B8:
     /* A7A38 001A78B8 B804248E */  lw         $a0, 0x4B8($s1)
-    /* A7A3C 001A78BC 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A7A3C 001A78BC 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A7A40 001A78C0 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A7A44 001A78C4 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A7A44 001A78C4 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A7A48 001A78C8 2D280002 */  daddu      $a1, $s0, $zero
     /* A7A4C 001A78CC 3800848C */  lw         $a0, 0x38($a0)
     /* A7A50 001A78D0 18188300 */  mult       $v1, $a0, $v1
     /* A7A54 001A78D4 21104300 */  addu       $v0, $v0, $v1
-    /* A7A58 001A78D8 543A120C */  jal        func_0048E950
+    /* A7A58 001A78D8 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* A7A5C 001A78DC 08004424 */   addiu     $a0, $v0, 0x8
     /* A7A60 001A78E0 1E004010 */  beqz       $v0, .L001A795C
     /* A7A64 001A78E4 00000000 */   nop

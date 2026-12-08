@@ -41,7 +41,7 @@ glabel func_0088FFD0
     /* 26B8 00890038 CC1A80E7 */   swc1      $f0, 0x1ACC($gp) /* Failed to symbolize address 0x0066CCBC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 26BC 0089003C 00000000 */  nop
   .L00890040:
-    /* 26C0 00890040 4C90090C */  jal        func_00264130
+    /* 26C0 00890040 4C90090C */  jal        FindPlayerPed__Fi
     /* 26C4 00890044 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 26C8 00890048 84098A93 */  lbu        $t2, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 26CC 0089004C 1C46033C */  lui        $v1, (0x461C4000 >> 16)

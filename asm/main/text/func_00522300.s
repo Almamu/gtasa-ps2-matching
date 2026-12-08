@@ -15,8 +15,8 @@ glabel func_00522300
     /* 422488 00522308 1000B07F */  sq         $s0, 0x10($sp)
     /* 42248C 0052230C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 422490 00522310 2D800000 */  daddu      $s0, $zero, $zero
-    /* 422494 00522314 BC16848F */  lw         $a0, %gp_rel(D_0066C8AC)($gp)
-    /* 422498 00522318 7089140C */  jal        func_005225C0
+    /* 422494 00522314 BC16848F */  lw         $a0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
+    /* 422498 00522318 7089140C */  jal        DoesPlayerControlThisZone__9CGangWarsFP9CZoneInfo
     /* 42249C 0052231C 06650046 */   mov.s     $f20, $f12
     /* 4224A0 00522320 803F043C */  lui        $a0, (0x3F800000 >> 16)
     /* 4224A4 00522324 FF004330 */  andi       $v1, $v0, 0xFF
@@ -31,7 +31,7 @@ glabel func_00522300
   .L00522348:
     /* 4224C8 00522348 31004710 */  beq        $v0, $a3, .L00522410
     /* 4224CC 0052234C 00000000 */   nop
-    /* 4224D0 00522350 BC16848F */  lw         $a0, %gp_rel(D_0066C8AC)($gp)
+    /* 4224D0 00522350 BC16848F */  lw         $a0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 4224D4 00522354 21408200 */  addu       $t0, $a0, $v0
     /* 4224D8 00522358 00000991 */  lbu        $t1, 0x0($t0)
     /* 4224DC 0052235C 04002005 */  bltz       $t1, .L00522370
@@ -63,7 +63,7 @@ glabel func_00522300
     /* 422538 005223B8 25208600 */  or         $a0, $a0, $a2
     /* 42253C 005223BC 000004A1 */  sb         $a0, 0x0($t0)
   .L005223C0:
-    /* 422540 005223C0 BC16848F */  lw         $a0, %gp_rel(D_0066C8AC)($gp)
+    /* 422540 005223C0 BC16848F */  lw         $a0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 422544 005223C4 21288200 */  addu       $a1, $a0, $v0
     /* 422548 005223C8 0000A490 */  lbu        $a0, 0x0($a1)
     /* 42254C 005223CC 04008128 */  slti       $at, $a0, 0x4
@@ -72,7 +72,7 @@ glabel func_00522300
     /* 422558 005223D8 0000A0A0 */  sb         $zero, 0x0($a1)
     /* 42255C 005223DC 00000000 */  nop
   .L005223E0:
-    /* 422560 005223E0 BC16888F */  lw         $t0, %gp_rel(D_0066C8AC)($gp)
+    /* 422560 005223E0 BC16888F */  lw         $t0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 422564 005223E4 21280201 */  addu       $a1, $t0, $v0
     /* 422568 005223E8 01000491 */  lbu        $a0, 0x1($t0)
     /* 42256C 005223EC 0000A590 */  lbu        $a1, 0x0($a1)
@@ -80,7 +80,7 @@ glabel func_00522300
     /* 422574 005223F4 FF00A530 */  andi       $a1, $a1, 0xFF
     /* 422578 005223F8 21208500 */  addu       $a0, $a0, $a1
     /* 42257C 005223FC 010004A1 */  sb         $a0, 0x1($t0)
-    /* 422580 00522400 BC16848F */  lw         $a0, %gp_rel(D_0066C8AC)($gp)
+    /* 422580 00522400 BC16848F */  lw         $a0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 422584 00522404 21208200 */  addu       $a0, $a0, $v0
     /* 422588 00522408 00008490 */  lbu        $a0, 0x0($a0)
     /* 42258C 0052240C 21800402 */  addu       $s0, $s0, $a0
@@ -91,8 +91,8 @@ glabel func_00522300
     /* 42259C 0052241C 00000000 */   nop
     /* 4225A0 00522420 09006014 */  bnez       $v1, .L00522448
     /* 4225A4 00522424 00000000 */   nop
-    /* 4225A8 00522428 7089140C */  jal        func_005225C0
-    /* 4225AC 0052242C BC16848F */   lw        $a0, %gp_rel(D_0066C8AC)($gp)
+    /* 4225A8 00522428 7089140C */  jal        DoesPlayerControlThisZone__9CGangWarsFP9CZoneInfo
+    /* 4225AC 0052242C BC16848F */   lw        $a0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 4225B0 00522430 05004010 */  beqz       $v0, .L00522448
     /* 4225B4 00522434 00000000 */   nop
     /* 4225B8 00522438 803F023C */  lui        $v0, (0x3F800000 >> 16)

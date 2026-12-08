@@ -16,7 +16,7 @@ glabel func_00891070
     /* 36FC 0089107C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3700 00891080 2D888000 */  daddu      $s1, $a0, $zero
     /* 3704 00891084 0400848C */  lw         $a0, 0x4($a0)
-    /* 3708 00891088 CC47040C */  jal        func_00111F30
+    /* 3708 00891088 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 370C 0089108C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3710 00891090 0000048E */  lw         $a0, 0x0($s0)
     /* 3714 00891094 B044150C */  jal        strcasecmp

@@ -468,7 +468,7 @@ glabel func_001A21C0
     /* A29AC 001A282C 2D400000 */  daddu      $t0, $zero, $zero
     /* A29B0 001A2830 2D480000 */  daddu      $t1, $zero, $zero
     /* A29B4 001A2834 2D500000 */  daddu      $t2, $zero, $zero
-    /* A29B8 001A2838 9C210A0C */  jal        func_00288670
+    /* A29B8 001A2838 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* A29BC 001A283C 2D580000 */   daddu     $t3, $zero, $zero
     /* A29C0 001A2840 21004014 */  bnez       $v0, .L001A28C8
     /* A29C4 001A2844 00000000 */   nop

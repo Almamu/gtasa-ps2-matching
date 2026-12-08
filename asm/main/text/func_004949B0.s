@@ -32,7 +32,7 @@ glabel func_004949B0
     /* 394B78 004949F8 0400B08E */  lw         $s0, 0x4($s5)
     /* 394B7C 004949FC 32000012 */  beqz       $s0, .L00494AC8
     /* 394B80 00494A00 2D200002 */   daddu     $a0, $s0, $zero
-    /* 394B84 00494A04 9877060C */  jal        func_0019DE60
+    /* 394B84 00494A04 9877060C */  jal        IsAlive__4CPedCFv
     /* 394B88 00494A08 00000000 */   nop
     /* 394B8C 00494A0C 2E004010 */  beqz       $v0, .L00494AC8
     /* 394B90 00494A10 00000000 */   nop
@@ -66,7 +66,7 @@ glabel func_004949B0
     /* 394BFC 00494A7C 2D302002 */  daddu      $a2, $s1, $zero
     /* 394C00 00494A80 0C008726 */  addiu      $a3, $s4, 0xC
     /* 394C04 00494A84 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 394C08 00494A88 7440120C */  jal        func_004901D0
+    /* 394C08 00494A88 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 394C0C 00494A8C 2D480000 */   daddu     $t1, $zero, $zero
     /* 394C10 00494A90 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 394C14 00494A94 8800A427 */  addiu      $a0, $sp, 0x88

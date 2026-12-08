@@ -34,7 +34,7 @@ glabel func_0018AB80
     /* 8AD50 0018ABD0 00000000 */   nop
     /* 8AD54 0018ABD4 00000000 */  nop
   .L0018ABD8:
-    /* 8AD58 0018ABD8 D240150C */  jal        func_00550348
+    /* 8AD58 0018ABD8 D240150C */  jal        rand
     /* 8AD5C 0018ABDC 00000000 */   nop
     /* 8AD60 0018ABE0 07004230 */  andi       $v0, $v0, 0x7
     /* 8AD64 0018ABE4 0800412C */  sltiu      $at, $v0, 0x8
@@ -66,7 +66,7 @@ glabel func_0018AB80
     /* 8ADB8 0018AC38 85000010 */  b          .L0018AE50
     /* 8ADBC 0018AC3C 00000000 */   nop
   .L0018AC40:
-    /* 8ADC0 0018AC40 D240150C */  jal        func_00550348
+    /* 8ADC0 0018AC40 D240150C */  jal        rand
     /* 8ADC4 0018AC44 00000000 */   nop
     /* 8ADC8 0018AC48 07004230 */  andi       $v0, $v0, 0x7
     /* 8ADCC 0018AC4C 0800412C */  sltiu      $at, $v0, 0x8

@@ -10,7 +10,7 @@
 nonmatching func_0059E160, 0x8
 
 glabel func_0059E160
-    /* 49E2E0 0059E160 D0F70A08 */  j          func_002BDF40
+    /* 49E2E0 0059E160 D0F70A08 */  j          ForceWeatherNow__8CWeatherFs
     /* 49E2E4 0059E164 2D200000 */   daddu     $a0, $zero, $zero
 endlabel func_0059E160
     /* 49E2E8 0059E168 00000000 */  nop

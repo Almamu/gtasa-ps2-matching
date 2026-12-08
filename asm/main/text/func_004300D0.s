@@ -24,7 +24,7 @@ glabel func_004300D0
     /* 33027C 004300FC B404028E */  lw         $v0, 0x4B4($s0)
     /* 330280 00430100 04000524 */  addiu      $a1, $zero, 0x4
     /* 330284 00430104 C5020624 */  addiu      $a2, $zero, 0x2C5
-    /* 330288 00430108 647F110C */  jal        func_0045FD90
+    /* 330288 00430108 647F110C */  jal        FindTaskByType__12CTaskManagerCFii
     /* 33028C 0043010C 04004424 */   addiu     $a0, $v0, 0x4
     /* 330290 00430110 08004010 */  beqz       $v0, .L00430134
     /* 330294 00430114 00000000 */   nop
@@ -68,7 +68,7 @@ glabel func_004300D0
     /* 330318 00430198 1000248E */  lw         $a0, 0x10($s1)
     /* 33031C 0043019C 2D280002 */  daddu      $a1, $s0, $zero
     /* 330320 004301A0 0800268E */  lw         $a2, 0x8($s1)
-    /* 330324 004301A4 FC0A110C */  jal        func_00442BF0
+    /* 330324 004301A4 FC0A110C */  jal        ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendAssociation
     /* 330328 004301A8 2D384000 */   daddu     $a3, $v0, $zero
     /* 33032C 004301AC 1000248E */  lw         $a0, 0x10($s1)
     /* 330330 004301B0 E80A110C */  jal        func_00442BA0
@@ -86,7 +86,7 @@ glabel func_004300D0
     /* 33035C 004301DC 01004230 */  andi       $v0, $v0, 0x1
     /* 330360 004301E0 03004010 */  beqz       $v0, .L004301F0
     /* 330364 004301E4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 330368 004301E8 6073060C */  jal        func_0019CD80
+    /* 330368 004301E8 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 33036C 004301EC 00000000 */   nop
   .L004301F0:
     /* 330370 004301F0 3000BFDF */  ld         $ra, 0x30($sp)

@@ -57,11 +57,11 @@ glabel func_005A02D0
     /* 4A0500 005A0380 18A8150C */  jal        func_0056A060
     /* 4A0504 005A0384 2D580000 */   daddu     $t3, $zero, $zero
     /* 4A0508 005A0388 200034E6 */  swc1       $f20, 0x20($s1)
-    /* 4A050C 005A038C 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 4A050C 005A038C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 4A0510 005A0390 1C0035E6 */  swc1       $f21, 0x1C($s1)
     /* 4A0514 005A0394 04000224 */  addiu      $v0, $zero, 0x4
     /* 4A0518 005A0398 240036E6 */  swc1       $f22, 0x24($s1)
-    /* 4A051C 005A039C 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 4A051C 005A039C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 4A0520 005A03A0 08002526 */  addiu      $a1, $s1, 0x8
     /* 4A0524 005A03A4 E0B0150C */  jal        func_0056C380
     /* 4A0528 005A03A8 5E0022A6 */   sh        $v0, 0x5E($s1)
@@ -73,7 +73,7 @@ glabel func_005A02D0
     /* 4A053C 005A03BC 9400628C */  lw         $v0, 0x94($v1)
     /* 4A0540 005A03C0 1C0056E4 */  swc1       $f22, 0x1C($v0)
     /* 4A0544 005A03C4 9400648C */  lw         $a0, 0x94($v1)
-    /* 4A0548 005A03C8 ACA8150C */  jal        func_0056A2B0
+    /* 4A0548 005A03C8 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 4A054C 005A03CC 2D284001 */   daddu     $a1, $t2, $zero
     /* 4A0550 005A03D0 19000010 */  b          .L005A0438
     /* 4A0554 005A03D4 00000000 */   nop
@@ -96,9 +96,9 @@ glabel func_005A02D0
     /* 4A0590 005A0410 90006584 */  lh         $a1, 0x90($v1)
     /* 4A0594 005A0414 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4A0598 005A0418 0700A310 */  beq        $a1, $v1, .L005A0438
-    /* 4A059C 005A041C 8800043C */   lui       $a0, %hi(D_00881D70)
+    /* 4A059C 005A041C 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 4A05A0 005A0420 0CB1150C */  jal        func_0056C430
-    /* 4A05A4 005A0424 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 4A05A4 005A0424 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 4A05A8 005A0428 21181102 */  addu       $v1, $s0, $s1
     /* 4A05AC 005A042C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 4A05B0 005A0430 900064A4 */  sh         $a0, 0x90($v1)

@@ -106,7 +106,7 @@ glabel func_00448A40
   .L00448BB0:
     /* 348D30 00448BB0 1000A2AE */  sw         $v0, 0x10($s5)
     /* 348D34 00448BB4 3800A48E */  lw         $a0, 0x38($s5)
-    /* 348D38 00448BB8 74AE0B0C */  jal        func_002EB9D0
+    /* 348D38 00448BB8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 348D3C 00448BBC 3800A526 */   addiu     $a1, $s5, 0x38
     /* 348D40 00448BC0 2D10A002 */  daddu      $v0, $s5, $zero
     /* 348D44 00448BC4 7000BFDF */  ld         $ra, 0x70($sp)

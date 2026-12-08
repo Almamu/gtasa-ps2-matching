@@ -16,7 +16,7 @@ glabel func_00198910
     /* 98A9C 0019891C 1000B17F */  sq         $s1, 0x10($sp)
     /* 98AA0 00198920 0000B07F */  sq         $s0, 0x0($sp)
     /* 98AA4 00198924 2D888000 */  daddu      $s1, $a0, $zero
-    /* 98AA8 00198928 1073060C */  jal        func_0019CC40
+    /* 98AA8 00198928 1073060C */  jal        IsPlayer__4CPedCFv
     /* 98AAC 0019892C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 98AB0 00198930 0D004010 */  beqz       $v0, .L00198968
     /* 98AB4 00198934 00000000 */   nop
@@ -28,9 +28,9 @@ glabel func_00198910
     /* 98ACC 0019894C F805658C */  lw         $a1, 0x5F8($v1)
     /* 98AD0 00198950 0500A010 */  beqz       $a1, .L00198968
     /* 98AD4 00198954 E0057224 */   addiu     $s2, $v1, 0x5E0
-    /* 98AD8 00198958 8400043C */  lui        $a0, %hi(D_0083E660)
-    /* 98ADC 0019895C A0520F0C */  jal        func_003D4A80
-    /* 98AE0 00198960 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 98AD8 00198958 8400043C */  lui        $a0, %hi(g_fxMan)
+    /* 98ADC 0019895C A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 98AE0 00198960 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 98AE4 00198964 180040AE */  sw         $zero, 0x18($s2)
   .L00198968:
     /* 98AE8 00198968 2C05248E */  lw         $a0, 0x52C($s1)
@@ -38,9 +38,9 @@ glabel func_00198910
     /* 98AF0 00198970 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 98AF4 00198974 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 98AF8 00198978 08000212 */  beq        $s0, $v0, .L0019899C
-    /* 98AFC 0019897C 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* 98AFC 0019897C 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 98B00 00198980 80181000 */  sll        $v1, $s0, 2
-    /* 98B04 00198984 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 98B04 00198984 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 98B08 00198988 21104300 */  addu       $v0, $v0, $v1
     /* 98B0C 0019898C 50480A0C */  jal        func_00292140
     /* 98B10 00198990 0000508C */   lw        $s0, 0x0($v0)
@@ -49,7 +49,7 @@ glabel func_00198910
   .L0019899C:
     /* 98B1C 0019899C 50480A0C */  jal        func_00292140
     /* 98B20 001989A0 2C05248E */   lw        $a0, 0x52C($s1)
-    /* 98B24 001989A4 3C410A0C */  jal        func_002904F0
+    /* 98B24 001989A4 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 98B28 001989A8 2D204000 */   daddu     $a0, $v0, $zero
     /* 98B2C 001989AC B041040C */  jal        func_001106C0
     /* 98B30 001989B0 2C05248E */   lw        $a0, 0x52C($s1)

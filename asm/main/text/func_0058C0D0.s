@@ -29,7 +29,7 @@ glabel func_0058C0D0
     /* 48C290 0058C110 34000724 */  addiu      $a3, $zero, 0x34
     /* 48C294 0058C114 6459150C */  jal        func_00556590
     /* 48C298 0058C118 00010824 */   addiu     $t0, $zero, 0x100
-    /* 48C29C 0058C11C 801982AF */  sw         $v0, %gp_rel(D_0066CB70)($gp)
+    /* 48C29C 0058C11C 801982AF */  sw         $v0, %gp_rel(m_iplDefs__9CColAccel)($gp)
     /* 48C2A0 0058C120 8006040C */  jal        func_00101A00
     /* 48C2A4 0058C124 10180424 */   addiu     $a0, $zero, 0x1810
     /* 48C2A8 0058C128 5900053C */  lui        $a1, %hi(func_0058C350)
@@ -42,7 +42,7 @@ glabel func_0058C0D0
     /* 48C2C4 0058C144 94DB848F */  lw         $a0, %gp_rel(D_00668D84)($gp)
     /* 48C2C8 0058C148 9CDB8527 */  addiu      $a1, $gp, %gp_rel(D_00668D8C)
     /* 48C2CC 0058C14C 84CC080C */  jal        func_00233210
-    /* 48C2D0 0058C150 841982AF */   sw        $v0, %gp_rel(D_0066CB74)($gp)
+    /* 48C2D0 0058C150 841982AF */   sw        $v0, %gp_rel(m_colBounds__9CColAccel)($gp)
     /* 48C2D4 0058C154 2D804000 */  daddu      $s0, $v0, $zero
     /* 48C2D8 0058C158 0500001A */  blez       $s0, .L0058C170
     /* 48C2DC 0058C15C 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_0058C0D0
     /* 48C338 0058C1B8 80200200 */   sll       $a0, $v0, 2
     /* 48C33C 0058C1BC 01000324 */  addiu      $v1, $zero, 0x1
     /* 48C340 0058C1C0 701982AF */  sw         $v0, %gp_rel(D_0066CB60)($gp)
-    /* 48C344 0058C1C4 601983AF */  sw         $v1, %gp_rel(D_0066CB50)($gp)
+    /* 48C344 0058C1C4 601983AF */  sw         $v1, %gp_rel(m_iCacheState__9CColAccel)($gp)
     /* 48C348 0058C1C8 0300001A */  blez       $s0, .L0058C1D8
     /* 48C34C 0058C1CC 741980AF */   sw        $zero, %gp_rel(D_0066CB64)($gp)
     /* 48C350 0058C1D0 DCCC080C */  jal        func_00233370
@@ -115,17 +115,17 @@ glabel func_0058C0D0
     /* 48C3DC 0058C25C 7C19858F */  lw         $a1, %gp_rel(D_0066CB6C)($gp)
     /* 48C3E0 0058C260 94CC080C */  jal        func_00233250
     /* 48C3E4 0058C264 80300200 */   sll       $a2, $v0, 2
-    /* 48C3E8 0058C268 8019858F */  lw         $a1, %gp_rel(D_0066CB70)($gp)
+    /* 48C3E8 0058C268 8019858F */  lw         $a1, %gp_rel(m_iplDefs__9CColAccel)($gp)
     /* 48C3EC 0058C26C 2D200002 */  daddu      $a0, $s0, $zero
     /* 48C3F0 0058C270 94CC080C */  jal        func_00233250
     /* 48C3F4 0058C274 00340624 */   addiu     $a2, $zero, 0x3400
     /* 48C3F8 0058C278 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C3FC 0058C27C 88198527 */  addiu      $a1, $gp, %gp_rel(D_0066CB78)
+    /* 48C3FC 0058C27C 88198527 */  addiu      $a1, $gp, %gp_rel(m_iNumColBounds__9CColAccel)
     /* 48C400 0058C280 94CC080C */  jal        func_00233250
     /* 48C404 0058C284 04000624 */   addiu     $a2, $zero, 0x4
-    /* 48C408 0058C288 8819838F */  lw         $v1, %gp_rel(D_0066CB78)($gp)
+    /* 48C408 0058C288 8819838F */  lw         $v1, %gp_rel(m_iNumColBounds__9CColAccel)($gp)
     /* 48C40C 0058C28C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C410 0058C290 8419858F */  lw         $a1, %gp_rel(D_0066CB74)($gp)
+    /* 48C410 0058C290 8419858F */  lw         $a1, %gp_rel(m_colBounds__9CColAccel)($gp)
     /* 48C414 0058C294 40100300 */  sll        $v0, $v1, 1
     /* 48C418 0058C298 21104300 */  addu       $v0, $v0, $v1
     /* 48C41C 0058C29C 94CC080C */  jal        func_00233250
@@ -151,9 +151,9 @@ glabel func_0058C0D0
     /* 48C46C 0058C2EC 781980AF */  sw         $zero, %gp_rel(D_0066CB68)($gp)
     /* 48C470 0058C2F0 741980AF */  sw         $zero, %gp_rel(D_0066CB64)($gp)
     /* 48C474 0058C2F4 DCCC080C */  jal        func_00233370
-    /* 48C478 0058C2F8 881980AF */   sw        $zero, %gp_rel(D_0066CB78)($gp)
+    /* 48C478 0058C2F8 881980AF */   sw        $zero, %gp_rel(m_iNumColBounds__9CColAccel)($gp)
     /* 48C47C 0058C2FC 02000324 */  addiu      $v1, $zero, 0x2
-    /* 48C480 0058C300 601983AF */  sw         $v1, %gp_rel(D_0066CB50)($gp)
+    /* 48C480 0058C300 601983AF */  sw         $v1, %gp_rel(m_iCacheState__9CColAccel)($gp)
     /* 48C484 0058C304 00000000 */  nop
   .L0058C308:
     /* 48C488 0058C308 2000BFDF */  ld         $ra, 0x20($sp)

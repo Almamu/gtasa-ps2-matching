@@ -12,7 +12,7 @@ nonmatching HandleBeachToysStuff__11CWaterLevelFv, 0x7C
 glabel HandleBeachToysStuff__11CWaterLevelFv
     /* 8AC80 0018AB00 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 8AC84 0018AB04 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 8AC88 0018AB08 4C90090C */  jal        func_00264130
+    /* 8AC88 0018AB08 4C90090C */  jal        FindPlayerPed__Fi
     /* 8AC8C 0018AB0C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 8AC90 0018AB10 1400438C */  lw         $v1, 0x14($v0)
     /* 8AC94 0018AB14 03006010 */  beqz       $v1, .L0018AB24

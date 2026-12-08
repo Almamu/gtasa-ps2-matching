@@ -23,9 +23,9 @@ glabel func_004E5060
     /* 3E5208 004E5088 14002292 */  lbu        $v0, 0x14($s1)
     /* 3E520C 004E508C 06004010 */  beqz       $v0, .L004E50A8
     /* 3E5210 004E5090 98D18427 */   addiu     $a0, $gp, %gp_rel(D_00668388)
-    /* 3E5214 004E5094 741E040C */  jal        func_001079D0
+    /* 3E5214 004E5094 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3E5218 004E5098 00000000 */   nop
-    /* 3E521C 004E509C 1028040C */  jal        func_0010A040
+    /* 3E521C 004E509C 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 3E5220 004E50A0 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E5224 004E50A4 140020A2 */  sb         $zero, 0x14($s1)
   .L004E50A8:

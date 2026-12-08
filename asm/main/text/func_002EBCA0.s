@@ -45,10 +45,10 @@ glabel func_002EBCA0
     /* 1EBE90 002EBD10 00000000 */   nop
     /* 1EBE94 002EBD14 00000000 */  nop
   .L002EBD18:
-    /* 1EBE98 002EBD18 CC0E838F */  lw         $v1, %gp_rel(D_0066C0BC)($gp)
+    /* 1EBE98 002EBD18 CC0E838F */  lw         $v1, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EBE9C 002EBD1C 0000A3AC */  sw         $v1, 0x0($a1)
     /* 1EBEA0 002EBD20 2400838C */  lw         $v1, 0x24($a0)
-    /* 1EBEA4 002EBD24 CC0E83AF */  sw         $v1, %gp_rel(D_0066C0BC)($gp)
+    /* 1EBEA4 002EBD24 CC0E83AF */  sw         $v1, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EBEA8 002EBD28 240080AC */  sw         $zero, 0x24($a0)
     /* 1EBEAC 002EBD2C 00000000 */  nop
   .L002EBD30:

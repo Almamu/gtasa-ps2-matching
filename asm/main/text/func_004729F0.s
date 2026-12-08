@@ -65,13 +65,13 @@ glabel func_004729F0
     /* 372C3C 00472ABC 25104300 */  or         $v0, $v0, $v1
     /* 372C40 00472AC0 1D00C2A0 */  sb         $v0, 0x1D($a2)
     /* 372C44 00472AC4 0800C48E */  lw         $a0, 0x8($s6)
-    /* 372C48 00472AC8 74AE0B0C */  jal        func_002EB9D0
+    /* 372C48 00472AC8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 372C4C 00472ACC 0800C526 */   addiu     $a1, $s6, 0x8
   .L00472AD0:
     /* 372C50 00472AD0 2800D7AE */  sw         $s7, 0x28($s6)
-    /* 372C54 00472AD4 6700023C */  lui        $v0, %hi(D_00677EB0)
+    /* 372C54 00472AD4 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 372C58 00472AD8 2C00D1AE */  sw         $s1, 0x2C($s6)
-    /* 372C5C 00472ADC B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 372C5C 00472ADC B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 372C60 00472AE0 3000D0AE */  sw         $s0, 0x30($s6)
     /* 372C64 00472AE4 2C00C38E */  lw         $v1, 0x2C($s6)
     /* 372C68 00472AE8 23106200 */  subu       $v0, $v1, $v0
@@ -80,7 +80,7 @@ glabel func_004729F0
     /* 372C74 00472AF4 1F004224 */  addiu      $v0, $v0, 0x1F
     /* 372C78 00472AF8 43210200 */  sra        $a0, $v0, 5
   .L00472AFC:
-    /* 372C7C 00472AFC 0828040C */  jal        func_0010A020
+    /* 372C7C 00472AFC 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 372C80 00472B00 00000000 */   nop
     /* 372C84 00472B04 2D10C002 */  daddu      $v0, $s6, $zero
     /* 372C88 00472B08 8000BFDF */  ld         $ra, 0x80($sp)

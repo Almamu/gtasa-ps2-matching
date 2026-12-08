@@ -19,7 +19,7 @@ glabel func_004E66E0
     /* 3E6878 004E66F8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E687C 004E66FC 0B000012 */  beqz       $s0, .L004E672C
     /* 3E6880 004E6700 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3E6884 004E6704 4C90090C */  jal        func_00264130
+    /* 3E6884 004E6704 4C90090C */  jal        FindPlayerPed__Fi
     /* 3E6888 004E6708 00000000 */   nop
     /* 3E688C 004E670C 6500013C */  lui        $at, %hi(D_006512F8)
     /* 3E6890 004E6710 2D200002 */  daddu      $a0, $s0, $zero

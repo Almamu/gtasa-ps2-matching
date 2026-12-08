@@ -11,9 +11,9 @@ nonmatching func_0015B6F0, 0x548
 
 glabel func_0015B6F0
     /* 5B870 0015B6F0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 5B874 0015B6F4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 5B874 0015B6F4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 5B878 0015B6F8 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 5B87C 0015B6FC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 5B87C 0015B6FC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5B880 0015B700 3000B27F */  sq         $s2, 0x30($sp)
     /* 5B884 0015B704 2000B17F */  sq         $s1, 0x20($sp)
     /* 5B888 0015B708 2D908000 */  daddu      $s2, $a0, $zero
@@ -60,7 +60,7 @@ glabel func_0015B6F0
     /* 5B924 0015B7A4 01000324 */  addiu      $v1, $zero, 0x1
     /* 5B928 0015B7A8 3D004314 */  bne        $v0, $v1, .L0015B8A0
     /* 5B92C 0015B7AC 00000000 */   nop
-    /* 5B930 0015B7B0 D240150C */  jal        func_00550348
+    /* 5B930 0015B7B0 D240150C */  jal        rand
     /* 5B934 0015B7B4 00000000 */   nop
     /* 5B938 0015B7B8 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 5B93C 0015B7BC 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -133,13 +133,13 @@ glabel func_0015B6F0
     /* 5BA3C 0015B8BC 54000045 */  bc1f       .L0015BA10
     /* 5BA40 0015B8C0 00000000 */   nop
     /* 5BA44 0015B8C4 40101000 */  sll        $v0, $s0, 1
-    /* 5BA48 0015B8C8 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 5BA48 0015B8C8 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 5BA4C 0015B8CC 21105000 */  addu       $v0, $v0, $s0
     /* 5BA50 0015B8D0 00110200 */  sll        $v0, $v0, 4
     /* 5BA54 0015B8D4 21105200 */  addu       $v0, $v0, $s2
     /* 5BA58 0015B8D8 93074590 */  lbu        $a1, 0x793($v0)
     /* 5BA5C 0015B8DC 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
-    /* 5BA60 0015B8E0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 5BA60 0015B8E0 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 5BA64 0015B8E4 04000324 */  addiu      $v1, $zero, 0x4
     /* 5BA68 0015B8E8 49004314 */  bne        $v0, $v1, .L0015BA10
     /* 5BA6C 0015B8EC 00000000 */   nop
@@ -280,7 +280,7 @@ glabel func_0015B6F0
     /* 5BC64 0015BAE4 83051546 */  div.s      $f22, $f0, $f21
     /* 5BC68 0015BAE8 00000000 */  nop
     /* 5BC6C 0015BAEC 00000000 */  nop
-    /* 5BC70 0015BAF0 0EEC140C */  jal        func_0053B038
+    /* 5BC70 0015BAF0 0EEC140C */  jal        floorf
     /* 5BC74 0015BAF4 06B30046 */   mov.s     $f12, $f22
     /* 5BC78 0015BAF8 81B50046 */  sub.s      $f22, $f22, $f0
     /* 5BC7C 0015BAFC 80101000 */  sll        $v0, $s0, 2
@@ -293,7 +293,7 @@ glabel func_0015B6F0
     /* 5BC98 0015BB18 43051546 */  div.s      $f21, $f0, $f21
     /* 5BC9C 0015BB1C 00000000 */  nop
     /* 5BCA0 0015BB20 00000000 */  nop
-    /* 5BCA4 0015BB24 0EEC140C */  jal        func_0053B038
+    /* 5BCA4 0015BB24 0EEC140C */  jal        floorf
     /* 5BCA8 0015BB28 06AB0046 */   mov.s     $f12, $f21
     /* 5BCAC 0015BB2C 80181000 */  sll        $v1, $s0, 2
     /* 5BCB0 0015BB30 21187200 */  addu       $v1, $v1, $s2

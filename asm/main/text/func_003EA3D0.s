@@ -27,13 +27,13 @@ glabel func_003EA3D0
     /* 2EA588 003EA408 0C00448E */  lw         $a0, 0xC($s2)
     /* 2EA58C 003EA40C 03008010 */  beqz       $a0, .L003EA41C
     /* 2EA590 003EA410 0C004526 */   addiu     $a1, $s2, 0xC
-    /* 2EA594 003EA414 74AE0B0C */  jal        func_002EB9D0
+    /* 2EA594 003EA414 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2EA598 003EA418 00000000 */   nop
   .L003EA41C:
     /* 2EA59C 003EA41C 1000448E */  lw         $a0, 0x10($s2)
     /* 2EA5A0 003EA420 04008010 */  beqz       $a0, .L003EA434
     /* 2EA5A4 003EA424 2D104002 */   daddu     $v0, $s2, $zero
-    /* 2EA5A8 003EA428 74AE0B0C */  jal        func_002EB9D0
+    /* 2EA5A8 003EA428 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2EA5AC 003EA42C 10004526 */   addiu     $a1, $s2, 0x10
     /* 2EA5B0 003EA430 2D104002 */  daddu      $v0, $s2, $zero
   .L003EA434:

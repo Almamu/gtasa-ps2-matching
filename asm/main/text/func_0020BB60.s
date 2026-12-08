@@ -195,8 +195,8 @@ glabel func_0020BB60
     /* 10BF88 0020BE08 10065024 */  addiu      $s0, $v0, 0x610
   .L0020BE0C:
     /* 10BF8C 0020BE0C 1C02248E */  lw         $a0, 0x21C($s1)
-    /* 10BF90 0020BE10 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 10BF94 0020BE14 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 10BF90 0020BE10 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 10BF94 0020BE14 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 10BF98 0020BE18 05000224 */  addiu      $v0, $zero, 0x5
     /* 10BF9C 0020BE1C 22008484 */  lh         $a0, 0x22($a0)
     /* 10BFA0 0020BE20 80200400 */  sll        $a0, $a0, 2
@@ -312,7 +312,7 @@ glabel func_0020BB60
     /* 10C144 0020BFC4 C800A1E7 */  swc1       $f1, 0xC8($sp)
     /* 10C148 0020BFC8 C400A2E7 */  swc1       $f2, 0xC4($sp)
     /* 10C14C 0020BFCC C000A3E7 */  swc1       $f3, 0xC0($sp)
-    /* 10C150 0020BFD0 1840040C */  jal        func_00110060
+    /* 10C150 0020BFD0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 10C154 0020BFD4 A40120E6 */   swc1      $f0, 0x1A4($s1)
     /* 10C158 0020BFD8 14A284C7 */  lwc1       $f4, %gp_rel(D_00665404)($gp)
     /* 10C15C 0020BFDC A000A427 */  addiu      $a0, $sp, 0xA0
@@ -432,7 +432,7 @@ glabel func_0020BB60
     /* 10C308 0020C188 BC0120E6 */   swc1      $f0, 0x1BC($s1)
     /* 10C30C 0020C18C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 10C310 0020C190 90012526 */  addiu      $a1, $s1, 0x190
-    /* 10C314 0020C194 1840040C */  jal        func_00110060
+    /* 10C314 0020C194 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 10C318 0020C198 B4012626 */   addiu     $a2, $s1, 0x1B4
     /* 10C31C 0020C19C 6000A2C7 */  lwc1       $f2, 0x60($sp)
     /* 10C320 0020C1A0 E000A427 */  addiu      $a0, $sp, 0xE0
@@ -444,7 +444,7 @@ glabel func_0020BB60
     /* 10C338 0020C1B8 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 10C33C 0020C1BC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 10C340 0020C1C0 E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 10C344 0020C1C4 1840040C */  jal        func_00110060
+    /* 10C344 0020C1C4 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 10C348 0020C1C8 90012626 */   addiu     $a2, $s1, 0x190
     /* 10C34C 0020C1CC 5000A0C7 */  lwc1       $f0, 0x50($sp)
     /* 10C350 0020C1D0 B4012426 */  addiu      $a0, $s1, 0x1B4

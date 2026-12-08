@@ -27,13 +27,13 @@ glabel func_002C7090
   .L002C70C4:
     /* 1C7244 002C70C4 42004611 */  beq        $t2, $a2, .L002C71D0
     /* 1C7248 002C70C8 00000000 */   nop
-    /* 1C724C 002C70CC 640F898F */  lw         $t1, %gp_rel(D_0066C154)($gp)
+    /* 1C724C 002C70CC 640F898F */  lw         $t1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 1C7250 002C70D0 F00C878F */  lw         $a3, %gp_rel(D_0066BEE0)($gp)
     /* 1C7254 002C70D4 04002825 */  addiu      $t0, $t1, 0x4
-    /* 1C7258 002C70D8 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1C7258 002C70D8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C725C 002C70DC 7C00053C */  lui        $a1, %hi(D_007C3D70)
     /* 1C7260 002C70E0 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1C7264 002C70E4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C7264 002C70E4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C7268 002C70E8 FFFF0B24 */  addiu      $t3, $zero, -0x1
     /* 1C726C 002C70EC 703DA524 */  addiu      $a1, $a1, %lo(D_007C3D70)
     /* 1C7270 002C70F0 ABAA6334 */  ori        $v1, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -100,14 +100,14 @@ glabel func_002C7090
     /* 1C7348 002C71C8 00000000 */   nop
     /* 1C734C 002C71CC 00000000 */  nop
   .L002C71D0:
-    /* 1C7350 002C71D0 640F878F */  lw         $a3, %gp_rel(D_0066C154)($gp)
+    /* 1C7350 002C71D0 640F878F */  lw         $a3, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 1C7354 002C71D4 8000083C */  lui        $t0, %hi(D_007FE820)
     /* 1C7358 002C71D8 2D280000 */  daddu      $a1, $zero, $zero
     /* 1C735C 002C71DC 20E80825 */  addiu      $t0, $t0, %lo(D_007FE820)
     /* 1C7360 002C71E0 0400E624 */  addiu      $a2, $a3, 0x4
-    /* 1C7364 002C71E4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1C7364 002C71E4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C7368 002C71E8 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1C736C 002C71EC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C736C 002C71EC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
   .L002C71F0:
     /* 1C7370 002C71F0 00000A8D */  lw         $t2, 0x0($t0)
     /* 1C7374 002C71F4 22004311 */  beq        $t2, $v1, .L002C7280

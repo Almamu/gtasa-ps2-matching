@@ -111,10 +111,10 @@ glabel func_001F87D0
     /* F8AC8 001F8948 00000000 */   nop
     /* F8ACC 001F894C 00000000 */  nop
   jlabel .L001F8950
-    /* F8AD0 001F8950 7000033C */  lui        $v1, %hi(D_006FCCE0)
+    /* F8AD0 001F8950 7000033C */  lui        $v1, %hi(ScriptSprites__11CTheScripts)
     /* F8AD4 001F8954 080060C6 */  lwc1       $f0, 0x8($s3)
     /* F8AD8 001F8958 E800A227 */  addiu      $v0, $sp, 0xE8
-    /* F8ADC 001F895C E0CC6324 */  addiu      $v1, $v1, %lo(D_006FCCE0)
+    /* F8ADC 001F895C E0CC6324 */  addiu      $v1, $v1, %lo(ScriptSprites__11CTheScripts)
     /* F8AE0 001F8960 E000A527 */  addiu      $a1, $sp, 0xE0
     /* F8AE4 001F8964 1C006626 */  addiu      $a2, $s3, 0x1C
     /* F8AE8 001F8968 E000A0E7 */  swc1       $f0, 0xE0($sp)
@@ -153,8 +153,8 @@ glabel func_001F87D0
     /* F8B68 001F89E8 47C00046 */  neg.s      $f1, $f24
     /* F8B6C 001F89EC 06006386 */  lh         $v1, 0x6($s3)
     /* F8B70 001F89F0 42B90046 */  mul.s      $f5, $f23, $f0
-    /* F8B74 001F89F4 7000023C */  lui        $v0, %hi(D_006FCCE0)
-    /* F8B78 001F89F8 E0CC4224 */  addiu      $v0, $v0, %lo(D_006FCCE0)
+    /* F8B74 001F89F4 7000023C */  lui        $v0, %hi(ScriptSprites__11CTheScripts)
+    /* F8B78 001F89F8 E0CC4224 */  addiu      $v0, $v0, %lo(ScriptSprites__11CTheScripts)
     /* F8B7C 001F89FC 1C006526 */  addiu      $a1, $s3, 0x1C
     /* F8B80 001F8A00 C2081646 */  mul.s      $f3, $f1, $f22
     /* F8B84 001F8A04 80180300 */  sll        $v1, $v1, 2

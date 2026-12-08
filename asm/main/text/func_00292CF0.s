@@ -40,9 +40,9 @@ glabel func_00292CF0
     /* 192ED8 00292D58 00000000 */  nop
     /* 192EDC 00292D5C 25504301 */  or         $t2, $t2, $v1
   .L00292D60:
-    /* 192EE0 00292D60 6B00083C */  lui        $t0, %hi(D_006B20F0)
+    /* 192EE0 00292D60 6B00083C */  lui        $t0, %hi(ScriptSpace__11CTheScripts)
     /* 192EE4 00292D64 6210033C */  lui        $v1, (0x10624DD3 >> 16)
-    /* 192EE8 00292D68 F0200825 */  addiu      $t0, $t0, %lo(D_006B20F0)
+    /* 192EE8 00292D68 F0200825 */  addiu      $t0, $t0, %lo(ScriptSpace__11CTheScripts)
     /* 192EEC 00292D6C 21480501 */  addu       $t1, $t0, $a1
     /* 192EF0 00292D70 0000278D */  lw         $a3, 0x0($t1)
     /* 192EF4 00292D74 D34D6534 */  ori        $a1, $v1, (0x10624DD3 & 0xFFFF)
@@ -75,11 +75,11 @@ glabel func_00292CF0
     /* 192F5C 00292DDC 0C006014 */  bnez       $v1, .L00292E10
     /* 192F60 00292DE0 00000000 */   nop
     /* 192F64 00292DE4 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 192F68 00292DE8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 192F68 00292DE8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 192F6C 00292DEC 00608044 */  mtc1       $zero, $f12
-    /* 192F70 00292DF0 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 192F70 00292DF0 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 192F74 00292DF4 00688244 */  mtc1       $v0, $f13
-    /* 192F78 00292DF8 9C03160C */  jal        func_00580E70
+    /* 192F78 00292DF8 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 192F7C 00292DFC 21000524 */   addiu     $a1, $zero, 0x21
     /* 192F80 00292E00 03000010 */  b          .L00292E10
     /* 192F84 00292E04 00000000 */   nop

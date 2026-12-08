@@ -43,7 +43,7 @@ glabel func_004679A0
   .L00467A14:
     /* 367B94 00467A14 A874060C */  jal        func_0019D2A0
     /* 367B98 00467A18 00000000 */   nop
-    /* 367B9C 00467A1C 34A9110C */  jal        func_0046A4D0
+    /* 367B9C 00467A1C 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367BA0 00467A20 2D202002 */   daddu     $a0, $s1, $zero
     /* 367BA4 00467A24 1F000010 */  b          .L00467AA4
     /* 367BA8 00467A28 01000224 */   addiu     $v0, $zero, 0x1
@@ -75,7 +75,7 @@ glabel func_004679A0
     /* 367C08 00467A88 00000000 */   nop
     /* 367C0C 00467A8C 2D202002 */  daddu      $a0, $s1, $zero
   .L00467A90:
-    /* 367C10 00467A90 34A9110C */  jal        func_0046A4D0
+    /* 367C10 00467A90 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367C14 00467A94 00000000 */   nop
     /* 367C18 00467A98 02000010 */  b          .L00467AA4
     /* 367C1C 00467A9C 01000224 */   addiu     $v0, $zero, 0x1

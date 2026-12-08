@@ -39,7 +39,7 @@ glabel func_00233470
     /* 133658 002334D8 5A0004A2 */  sb         $a0, 0x5A($s0)
     /* 13365C 002334DC 550004A2 */  sb         $a0, 0x55($s0)
     /* 133660 002334E0 660000A2 */  sb         $zero, 0x66($s0)
-    /* 133664 002334E4 2C65150C */  jal        func_005594B0
+    /* 133664 002334E4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 133668 002334E8 670000A2 */   sb        $zero, 0x67($s0)
     /* 13366C 002334EC 5B0002A2 */  sb         $v0, 0x5B($s0)
     /* 133670 002334F0 01000624 */  addiu      $a2, $zero, 0x1

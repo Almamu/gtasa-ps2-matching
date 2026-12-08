@@ -196,7 +196,7 @@ glabel func_003EFE20
     /* 2F0244 003F00C4 D805638C */  lw         $v1, 0x5D8($v1)
     /* 2F0248 003F00C8 7B008310 */  beq        $a0, $v1, .L003F02B8
     /* 2F024C 003F00CC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2F0250 003F00D0 1073060C */  jal        func_0019CC40
+    /* 2F0250 003F00D0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F0254 003F00D4 00000000 */   nop
     /* 2F0258 003F00D8 03004010 */  beqz       $v0, .L003F00E8
     /* 2F025C 003F00DC 00000000 */   nop

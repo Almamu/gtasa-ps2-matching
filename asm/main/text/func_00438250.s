@@ -46,15 +46,15 @@ glabel func_00438250
   .L004382CC:
     /* 33844C 004382CC 01004238 */  xori       $v0, $v0, 0x1
     /* 338450 004382D0 06004014 */  bnez       $v0, .L004382EC
-    /* 338454 004382D4 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 338454 004382D4 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 338458 004382D8 1800E1C4 */  lwc1       $f1, 0x18($a3)
-    /* 33845C 004382DC F01220C4 */  lwc1       $f0, %lo(D_006512F0)($at)
+    /* 33845C 004382DC F01220C4 */  lwc1       $f0, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 338460 004382E0 32080046 */  c.eq.s     $f1, $f0
     /* 338464 004382E4 15000145 */  bc1t       .L0043833C
     /* 338468 004382E8 00000000 */   nop
   .L004382EC:
     /* 33846C 004382EC 0C00E2E4 */  swc1       $f2, 0xC($a3)
-    /* 338470 004382F0 6500013C */  lui        $at, %hi(D_006512F0)
+    /* 338470 004382F0 6500013C */  lui        $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 338474 004382F4 5400A0C7 */  lwc1       $f0, 0x54($sp)
     /* 338478 004382F8 F0FF0424 */  addiu      $a0, $zero, -0x10
     /* 33847C 004382FC 0F000530 */  andi       $a1, $zero, 0xF
@@ -63,7 +63,7 @@ glabel func_00438250
     /* 338488 00438308 1000E0E4 */  swc1       $f0, 0x10($a3)
     /* 33848C 0043830C 5800A0C7 */  lwc1       $f0, 0x58($sp)
     /* 338490 00438310 1400E0E4 */  swc1       $f0, 0x14($a3)
-    /* 338494 00438314 F01220C4 */  lwc1       $f0, %lo(D_006512F0)($at)
+    /* 338494 00438314 F01220C4 */  lwc1       $f0, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 338498 00438318 1800E0E4 */  swc1       $f0, 0x18($a3)
     /* 33849C 0043831C 1C00E690 */  lbu        $a2, 0x1C($a3)
     /* 3384A0 00438320 2420C400 */  and        $a0, $a2, $a0
@@ -86,13 +86,13 @@ glabel func_00438250
     /* 3384E0 00438360 00608244 */  mtc1       $v0, $f12
     /* 3384E4 00438364 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 3384E8 00438368 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3384EC 0043836C F062100C */  jal        func_00418BC0
+    /* 3384EC 0043836C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3384F0 00438370 2D380000 */   daddu     $a3, $zero, $zero
     /* 3384F4 00438374 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3384F8 00438378 2C63100C */  jal        func_00418CB0
+    /* 3384F8 00438378 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 3384FC 0043837C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 338500 00438380 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 338504 00438384 1463100C */  jal        func_00418C50
+    /* 338504 00438384 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 338508 00438388 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 33850C 0043838C 06000010 */  b          .L004383A8
     /* 338510 00438390 01000224 */   addiu     $v0, $zero, 0x1

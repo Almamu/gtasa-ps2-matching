@@ -28,7 +28,7 @@ glabel func_001E3EA0
     /* E405C 001E3EDC 1C00B7E7 */  swc1       $f23, 0x1C($sp)
     /* E4060 001E3EE0 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* E4064 001E3EE4 1400B5E7 */  swc1       $f21, 0x14($sp)
-    /* E4068 001E3EE8 D240150C */  jal        func_00550348
+    /* E4068 001E3EE8 D240150C */  jal        rand
     /* E406C 001E3EEC 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* E4070 001E3EF0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* E4074 001E3EF4 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -50,8 +50,8 @@ glabel func_001E3EA0
     /* E40B4 001E3F34 02001624 */  addiu      $s6, $zero, 0x2
   .L001E3F38:
     /* E40B8 001E3F38 2200A486 */  lh         $a0, 0x22($s5)
-    /* E40BC 001E3F3C 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* E40C0 001E3F40 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* E40BC 001E3F3C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* E40C0 001E3F40 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* E40C4 001E3F44 2000A296 */  lhu        $v0, 0x20($s5)
     /* E40C8 001E3F48 2A081600 */  slt        $at, $zero, $s6
     /* E40CC 001E3F4C 2DA00000 */  daddu      $s4, $zero, $zero
@@ -121,7 +121,7 @@ glabel func_001E3EA0
     /* E41C0 001E4040 000002E6 */  swc1       $f2, 0x0($s0)
     /* E41C4 001E4044 0000A0FF */  sd         $zero, 0x0($sp)
     /* E41C8 001E4048 00608244 */  mtc1       $v0, $f12
-    /* E41CC 001E404C 24080A0C */  jal        func_00282090
+    /* E41CC 001E404C 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* E41D0 001E4050 0800A0FF */   sd        $zero, 0x8($sp)
     /* E41D4 001E4054 04004010 */  beqz       $v0, .L001E4068
     /* E41D8 001E4058 00000000 */   nop
@@ -140,7 +140,7 @@ glabel func_001E3EA0
     /* E4208 001E4088 2D480000 */  daddu      $t1, $zero, $zero
     /* E420C 001E408C 2D500000 */  daddu      $t2, $zero, $zero
     /* E4210 001E4090 2D58E000 */  daddu      $t3, $a3, $zero
-    /* E4214 001E4094 24080A0C */  jal        func_00282090
+    /* E4214 001E4094 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* E4218 001E4098 0800A0FF */   sd        $zero, 0x8($sp)
     /* E421C 001E409C 16004010 */  beqz       $v0, .L001E40F8
     /* E4220 001E40A0 00000000 */   nop
@@ -380,7 +380,7 @@ glabel func_001E3EA0
     /* E458C 001E440C 200062A6 */  sh         $v0, 0x20($s3)
     /* E4590 001E4410 6604A296 */  lhu        $v0, 0x466($s5)
     /* E4594 001E4414 660462A6 */  sh         $v0, 0x466($s3)
-    /* E4598 001E4418 74AE0B0C */  jal        func_002EB9D0
+    /* E4598 001E4418 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* E459C 001E441C 240472AE */   sw        $s2, 0x424($s3)
     /* E45A0 001E4420 2D906002 */  daddu      $s2, $s3, $zero
     /* E45A4 001E4424 0A000010 */  b          .L001E4450

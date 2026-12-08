@@ -60,7 +60,7 @@ glabel func_003DE7C0
     /* 2DE9EC 003DE86C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 2DE9F0 003DE870 1A002212 */  beq        $s1, $v0, .L003DE8DC
     /* 2DE9F4 003DE874 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2DE9F8 003DE878 D240150C */  jal        func_00550348
+    /* 2DE9F8 003DE878 D240150C */  jal        rand
     /* 2DE9FC 003DE87C 00000000 */   nop
     /* 2DEA00 003DE880 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2DEA04 003DE884 8047083C */  lui        $t0, (0x47800000 >> 16)

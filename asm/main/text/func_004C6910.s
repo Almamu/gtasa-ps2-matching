@@ -37,9 +37,9 @@ glabel func_004C6910
     /* 3C6AEC 004C696C 2D100000 */   daddu     $v0, $zero, $zero
   .L004C6970:
     /* 3C6AF0 004C6970 BA000592 */  lbu        $a1, 0xBA($s0)
-    /* 3C6AF4 004C6974 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 3C6AF4 004C6974 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 3C6AF8 004C6978 6CD9090C */  jal        IsSteepSlope__14SurfaceInfos_cFUi
-    /* 3C6AFC 004C697C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 3C6AFC 004C697C C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 3C6B00 004C6980 15004010 */  beqz       $v0, .L004C69D8
     /* 3C6B04 004C6984 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C6B08 004C6988 1400028E */  lw         $v0, 0x14($s0)
@@ -63,7 +63,7 @@ glabel func_004C6910
     /* 3C6B50 004C69D0 62000010 */  b          .L004C6B5C
     /* 3C6B54 004C69D4 600503AE */   sw        $v1, 0x560($s0)
   .L004C69D8:
-    /* 3C6B58 004C69D8 1073060C */  jal        func_0019CC40
+    /* 3C6B58 004C69D8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C6B5C 004C69DC 00000000 */   nop
     /* 3C6B60 004C69E0 0E004010 */  beqz       $v0, .L004C6A1C
     /* 3C6B64 004C69E4 00000000 */   nop
@@ -162,10 +162,10 @@ glabel func_004C6910
     /* 3C6CB8 004C6B38 200040E4 */  swc1       $f0, 0x20($v0)
   .L004C6B3C:
     /* 3C6CBC 004C6B3C 2800248E */  lw         $a0, 0x28($s1)
-    /* 3C6CC0 004C6B40 4C00053C */  lui        $a1, %hi(func_004C70D0)
+    /* 3C6CC0 004C6B40 4C00053C */  lui        $a1, %hi(FinishAnimLaunchCB__15CTaskSimpleJumpFP21CAnimBlendAssociationPv)
     /* 3C6CC4 004C6B44 2D302002 */  daddu      $a2, $s1, $zero
     /* 3C6CC8 004C6B48 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
-    /* 3C6CCC 004C6B4C D070A524 */   addiu     $a1, $a1, %lo(func_004C70D0)
+    /* 3C6CCC 004C6B4C D070A524 */   addiu     $a1, $a1, %lo(FinishAnimLaunchCB__15CTaskSimpleJumpFP21CAnimBlendAssociationPv)
     /* 3C6CD0 004C6B50 980500C6 */  lwc1       $f0, 0x598($s0)
     /* 3C6CD4 004C6B54 01000224 */  addiu      $v0, $zero, 0x1
     /* 3C6CD8 004C6B58 9C0500E6 */  swc1       $f0, 0x59C($s0)

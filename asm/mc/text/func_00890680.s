@@ -22,7 +22,7 @@ glabel func_00890680
     /* 2D24 008906A4 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D28 008906A8 2D88C000 */  daddu      $s1, $a2, $zero
     /* 2D2C 008906AC 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2D30 008906B0 E81A0F0C */  jal        func_003C6BA0
+    /* 2D30 008906B0 E81A0F0C */  jal        __ct__5CDateFv
     /* 2D34 008906B4 8000A427 */   addiu     $a0, $sp, 0x80
     /* 2D38 008906B8 80111000 */  sll        $v0, $s0, 6
     /* 2D3C 008906BC 8400A927 */  addiu      $t1, $sp, 0x84

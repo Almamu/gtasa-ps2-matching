@@ -40,7 +40,7 @@ glabel func_00446030
     /* 34621C 0044609C 00000000 */  nop
   .L004460A0:
     /* 346220 004460A0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 346224 004460A4 5418110C */  jal        func_00446150
+    /* 346224 004460A4 5418110C */  jal        CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 346228 004460A8 16050524 */   addiu     $a1, $zero, 0x516
     /* 34622C 004460AC 20000010 */  b          .L00446130
     /* 346230 004460B0 2D804000 */   daddu     $s0, $v0, $zero
@@ -50,34 +50,34 @@ glabel func_00446030
     /* 34623C 004460BC 10004290 */  lbu        $v0, 0x10($v0)
     /* 346240 004460C0 1B004014 */  bnez       $v0, .L00446130
     /* 346244 004460C4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 346248 004460C8 5418110C */  jal        func_00446150
+    /* 346248 004460C8 5418110C */  jal        CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 34624C 004460CC 00000000 */   nop
     /* 346250 004460D0 17000010 */  b          .L00446130
     /* 346254 004460D4 2D804000 */   daddu     $s0, $v0, $zero
   .L004460D8:
     /* 346258 004460D8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 34625C 004460DC 5418110C */  jal        func_00446150
+    /* 34625C 004460DC 5418110C */  jal        CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 346260 004460E0 16050524 */   addiu     $a1, $zero, 0x516
     /* 346264 004460E4 12000010 */  b          .L00446130
     /* 346268 004460E8 2D804000 */   daddu     $s0, $v0, $zero
     /* 34626C 004460EC 00000000 */  nop
   .L004460F0:
     /* 346270 004460F0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 346274 004460F4 5418110C */  jal        func_00446150
+    /* 346274 004460F4 5418110C */  jal        CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 346278 004460F8 16050524 */   addiu     $a1, $zero, 0x516
     /* 34627C 004460FC 0C000010 */  b          .L00446130
     /* 346280 00446100 2D804000 */   daddu     $s0, $v0, $zero
     /* 346284 00446104 00000000 */  nop
   .L00446108:
     /* 346288 00446108 2D202002 */  daddu      $a0, $s1, $zero
-    /* 34628C 0044610C 5418110C */  jal        func_00446150
+    /* 34628C 0044610C 5418110C */  jal        CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 346290 00446110 16050524 */   addiu     $a1, $zero, 0x516
     /* 346294 00446114 06000010 */  b          .L00446130
     /* 346298 00446118 2D804000 */   daddu     $s0, $v0, $zero
     /* 34629C 0044611C 00000000 */  nop
   .L00446120:
     /* 3462A0 00446120 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3462A4 00446124 5418110C */  jal        func_00446150
+    /* 3462A4 00446124 5418110C */  jal        CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 3462A8 00446128 16050524 */   addiu     $a1, $zero, 0x516
     /* 3462AC 0044612C 2D804000 */  daddu      $s0, $v0, $zero
   .L00446130:

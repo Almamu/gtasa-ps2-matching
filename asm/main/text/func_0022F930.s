@@ -11,8 +11,8 @@ nonmatching func_0022F930, 0x70
 
 glabel func_0022F930
     /* 12FAB0 0022F930 22008384 */  lh         $v1, 0x22($a0)
-    /* 12FAB4 0022F934 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12FAB8 0022F938 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12FAB4 0022F934 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12FAB8 0022F938 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12FABC 0022F93C 80180300 */  sll        $v1, $v1, 2
     /* 12FAC0 0022F940 21104300 */  addu       $v0, $v0, $v1
     /* 12FAC4 0022F944 0000428C */  lw         $v0, 0x0($v0)

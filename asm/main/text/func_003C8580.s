@@ -45,7 +45,7 @@ glabel func_003C8580
     /* 2C8780 003C8600 7C00023C */  lui        $v0, %hi(D_007BC870)
     /* 2C8784 003C8604 40190300 */  sll        $v1, $v1, 5
     /* 2C8788 003C8608 70C84224 */  addiu      $v0, $v0, %lo(D_007BC870)
-    /* 2C878C 003C860C A4530A0C */  jal        func_00294E90
+    /* 2C878C 003C860C A4530A0C */  jal        SwitchOn__13CCarGeneratorFv
     /* 2C8790 003C8610 21204300 */   addu      $a0, $v0, $v1
     /* 2C8794 003C8614 00000000 */  nop
   .L003C8618:

@@ -13,12 +13,12 @@ glabel func_00191010
     /* 91190 00191010 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 91194 00191014 1000BFFF */  sd         $ra, 0x10($sp)
     /* 91198 00191018 0000B07F */  sq         $s0, 0x0($sp)
-    /* 9119C 0019101C 1073060C */  jal        func_0019CC40
+    /* 9119C 0019101C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 911A0 00191020 2D808000 */   daddu     $s0, $a0, $zero
     /* 911A4 00191024 06004010 */  beqz       $v0, .L00191040
     /* 911A8 00191028 00000000 */   nop
     /* 911AC 0019102C B404048E */  lw         $a0, 0x4B4($s0)
-    /* 911B0 00191030 7803120C */  jal        func_00480DE0
+    /* 911B0 00191030 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 911B4 00191034 FEFF0524 */   addiu     $a1, $zero, -0x2
     /* 911B8 00191038 0F000010 */  b          .L00191078
     /* 911BC 0019103C 1000BFDF */   ld        $ra, 0x10($sp)
@@ -29,13 +29,13 @@ glabel func_00191010
     /* 911CC 0019104C 00000000 */   nop
     /* 911D0 00191050 DC05028E */  lw         $v0, 0x5DC($s0)
     /* 911D4 00191054 32004580 */  lb         $a1, 0x32($v0)
-    /* 911D8 00191058 7803120C */  jal        func_00480DE0
+    /* 911D8 00191058 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 911DC 0019105C B404048E */   lw        $a0, 0x4B4($s0)
     /* 911E0 00191060 04000010 */  b          .L00191074
     /* 911E4 00191064 00000000 */   nop
   .L00191068:
     /* 911E8 00191068 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 911EC 0019106C 7803120C */  jal        func_00480DE0
+    /* 911EC 0019106C 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 911F0 00191070 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00191074:
     /* 911F4 00191074 1000BFDF */  ld         $ra, 0x10($sp)

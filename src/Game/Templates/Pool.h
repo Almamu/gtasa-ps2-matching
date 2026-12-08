@@ -24,7 +24,17 @@ class CPool
 {
 public:
     typedef T ReturnType;
+#ifdef GTA_PS2
+    // Metrowerks instantiates the class's member typedefs with it, and the getters' return *pool makes it instantiate
+    // every pool where a unit has only its class declared (MSVC doesn't): a member struct of the same size is only
+    // instantiated where a slot is used
+    struct StorageType
+    {
+        uint8 m_aData[sizeof(S)];
+    };
+#else
     typedef uint8 StorageType[sizeof(S)];
+#endif
 protected:
     StorageType *m_aStorage;
     uint8 *m_aFlags;

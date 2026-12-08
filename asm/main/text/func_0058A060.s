@@ -21,10 +21,10 @@ glabel func_0058A060
     /* 48A200 0058A080 1000A0FF */  sd         $zero, 0x10($sp)
     /* 48A204 0058A084 2D500000 */  daddu      $t2, $zero, $zero
     /* 48A208 0058A088 2D580000 */  daddu      $t3, $zero, $zero
-    /* 48A20C 0058A08C 90FE090C */  jal        func_0027FA40
+    /* 48A20C 0058A08C 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 48A210 0058A090 1800A0FF */   sd        $zero, 0x18($sp)
     /* 48A214 0058A094 2000BFDF */  ld         $ra, 0x20($sp)
-    /* 48A218 0058A098 B009828F */  lw         $v0, %gp_rel(D_0066BBA0)($gp)
+    /* 48A218 0058A098 B009828F */  lw         $v0, %gp_rel(ms_iProcessLineNumCrossings__6CWorld)($gp)
     /* 48A21C 0058A09C 0800E003 */  jr         $ra
     /* 48A220 0058A0A0 7000BD27 */   addiu     $sp, $sp, 0x70
 endlabel func_0058A060

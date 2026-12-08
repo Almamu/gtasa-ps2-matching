@@ -10,7 +10,7 @@
 nonmatching func_002E0E30, 0x8
 
 glabel func_002E0E30
-    /* 1E0FB0 002E0E30 90860B08 */  j          func_002E1A40
+    /* 1E0FB0 002E0E30 90860B08 */  j          Shutdown__11CEscalatorsFv
     /* 1E0FB4 002E0E34 00000000 */   nop
 endlabel func_002E0E30
     /* 1E0FB8 002E0E38 00000000 */  nop

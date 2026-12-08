@@ -24,7 +24,7 @@ glabel func_0041A400
     /* 31A5AC 0041A42C FDFF0224 */  addiu      $v0, $zero, -0x3
     /* 31A5B0 0041A430 2410A200 */  and        $v0, $a1, $v0
     /* 31A5B4 0041A434 25104300 */  or         $v0, $v0, $v1
-    /* 31A5B8 0041A438 4C90090C */  jal        func_00264130
+    /* 31A5B8 0041A438 4C90090C */  jal        FindPlayerPed__Fi
     /* 31A5BC 0041A43C A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 31A5C0 0041A440 06000216 */  bne        $s0, $v0, .L0041A45C
     /* 31A5C4 0041A444 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -34,7 +34,7 @@ glabel func_0041A400
     /* 31A5D4 0041A454 AA000424 */   addiu     $a0, $zero, 0xAA
     /* 31A5D8 0041A458 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L0041A45C:
-    /* 31A5DC 0041A45C 4C90090C */  jal        func_00264130
+    /* 31A5DC 0041A45C 4C90090C */  jal        FindPlayerPed__Fi
     /* 31A5E0 0041A460 00000000 */   nop
     /* 31A5E4 0041A464 09000216 */  bne        $s0, $v0, .L0041A48C
     /* 31A5E8 0041A468 2000A427 */   addiu     $a0, $sp, 0x20

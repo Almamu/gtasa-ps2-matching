@@ -24,9 +24,9 @@ glabel func_0057E740
     /* 47E8EC 0057E76C 46650046 */  mov.s      $f21, $f12
     /* 47E8F0 0057E770 DA008594 */  lhu        $a1, 0xDA($a0)
     /* 47E8F4 0057E774 066D0046 */  mov.s      $f20, $f13
-    /* 47E8F8 0057E778 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47E8F8 0057E778 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47E8FC 0057E77C E05F150C */  jal        func_00557F80
-    /* 47E900 0057E780 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47E900 0057E780 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47E904 0057E784 06004014 */  bnez       $v0, .L0057E7A0
     /* 47E908 0057E788 6000A427 */   addiu     $a0, $sp, 0x60
     /* 47E90C 0057E78C A4A7150C */  jal        func_00569E90
@@ -58,7 +58,7 @@ glabel func_0057E740
   .L0057E7EC:
     /* 47E96C 0057E7EC 8C010426 */  addiu      $a0, $s0, 0x18C
     /* 47E970 0057E7F0 06A30046 */  mov.s      $f12, $f20
-    /* 47E974 0057E7F4 E4B4150C */  jal        func_0056D390
+    /* 47E974 0057E7F4 E4B4150C */  jal        UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
     /* 47E978 0057E7F8 46AB0046 */   mov.s     $f13, $f21
     /* 47E97C 0057E7FC 6000A427 */  addiu      $a0, $sp, 0x60
     /* 47E980 0057E800 A4A7150C */  jal        func_00569E90

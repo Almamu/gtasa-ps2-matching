@@ -36,14 +36,14 @@ glabel func_00102260
     /* 2430 001022B0 2D202002 */  daddu      $a0, $s1, $zero
     /* 2434 001022B4 1C3A040C */  jal        func_0010E870
     /* 2438 001022B8 3C00A0AF */   sw        $zero, 0x3C($sp)
-    /* 243C 001022BC C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* 243C 001022BC C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 2440 001022C0 1000053C */  lui        $a1, %hi(func_001021A0)
     /* 2444 001022C4 0400308E */  lw         $s0, 0x4($s1)
     /* 2448 001022C8 A021A524 */  addiu      $a1, $a1, %lo(func_001021A0)
     /* 244C 001022CC 3C00A627 */  addiu      $a2, $sp, 0x3C
     /* 2450 001022D0 21102202 */  addu       $v0, $s1, $v0
     /* 2454 001022D4 0000518C */  lw         $s1, 0x0($v0)
-    /* 2458 001022D8 8AFD0C0C */  jal        func_0033F628
+    /* 2458 001022D8 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 245C 001022DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2460 001022E0 3C00A58F */  lw         $a1, 0x3C($sp)
     /* 2464 001022E4 E82B040C */  jal        func_0010AFA0
@@ -53,7 +53,7 @@ glabel func_00102260
     /* 2474 001022F4 2D200002 */  daddu      $a0, $s0, $zero
     /* 2478 001022F8 1022A524 */  addiu      $a1, $a1, %lo(func_00102210)
     /* 247C 001022FC 3800A627 */  addiu      $a2, $sp, 0x38
-    /* 2480 00102300 8AFD0C0C */  jal        func_0033F628
+    /* 2480 00102300 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 2484 00102304 3800A2AF */   sw        $v0, 0x38($sp)
     /* 2488 00102308 1000053C */  lui        $a1, %hi(func_001021E0)
     /* 248C 0010230C 2D202002 */  daddu      $a0, $s1, $zero

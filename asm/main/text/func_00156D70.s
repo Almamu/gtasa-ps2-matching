@@ -56,7 +56,7 @@ glabel func_00156D70
     /* 56F94 00156E14 543B040C */  jal        func_0010ED50
     /* 56F98 00156E18 3000A427 */   addiu     $a0, $sp, 0x30
     /* 56F9C 00156E1C 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 56FA0 00156E20 E83A040C */  jal        func_0010EBA0
+    /* 56FA0 00156E20 E83A040C */  jal        __dt__7CMatrixFv
     /* 56FA4 00156E24 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00156E28:
     /* 56FA8 00156E28 2000BFDF */  ld         $ra, 0x20($sp)

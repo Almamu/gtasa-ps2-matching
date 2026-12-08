@@ -37,7 +37,7 @@ glabel func_004CBA00
     /* 3CBBDC 004CBA5C 09F82003 */  jalr       $t9
     /* 3CBBE0 004CBA60 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CBBE4 004CBA64 400042AE */  sw         $v0, 0x40($s2)
-    /* 3CBBE8 004CBA68 34410A0C */  jal        func_002904D0
+    /* 3CBBE8 004CBA68 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 3CBBEC 004CBA6C 2D202002 */   daddu     $a0, $s1, $zero
   .L004CBA70:
     /* 3CBBF0 004CBA70 4000428E */  lw         $v0, 0x40($s2)
@@ -51,7 +51,7 @@ glabel func_004CBA00
     /* 3CBC08 004CBA88 01004230 */  andi       $v0, $v0, 0x1
     /* 3CBC0C 004CBA8C 09004010 */  beqz       $v0, .L004CBAB4
     /* 3CBC10 004CBA90 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3CBC14 004CBA94 1073060C */  jal        func_0019CC40
+    /* 3CBC14 004CBA94 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CBC18 004CBA98 00000000 */   nop
     /* 3CBC1C 004CBA9C 0E004010 */  beqz       $v0, .L004CBAD8
     /* 3CBC20 004CBAA0 2D200002 */   daddu     $a0, $s0, $zero

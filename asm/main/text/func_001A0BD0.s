@@ -61,7 +61,7 @@ glabel func_001A0BD0
     /* A0DFC 001A0C7C 04004424 */   addiu     $a0, $v0, 0x4
     /* A0E00 001A0C80 05004014 */  bnez       $v0, .L001A0C98
     /* A0E04 001A0C84 2D200002 */   daddu     $a0, $s0, $zero
-    /* A0E08 001A0C88 9877060C */  jal        func_0019DE60
+    /* A0E08 001A0C88 9877060C */  jal        IsAlive__4CPedCFv
     /* A0E0C 001A0C8C 00000000 */   nop
     /* A0E10 001A0C90 03004014 */  bnez       $v0, .L001A0CA0
     /* A0E14 001A0C94 00000000 */   nop

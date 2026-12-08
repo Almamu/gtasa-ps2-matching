@@ -59,11 +59,11 @@ glabel func_001ECE60
     /* ED090 001ECF10 08008424 */  addiu      $a0, $a0, 0x8
     /* ED094 001ECF14 ECFF4014 */  bnez       $v0, .L001ECEC8
     /* ED098 001ECF18 08006324 */   addiu     $v1, $v1, 0x8
-    /* ED09C 001ECF1C 4C90090C */  jal        func_00264130
+    /* ED09C 001ECF1C 4C90090C */  jal        FindPlayerPed__Fi
     /* ED0A0 001ECF20 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* ED0A4 001ECF24 D0004010 */  beqz       $v0, .L001ED268
     /* ED0A8 001ECF28 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* ED0AC 001ECF2C 608F090C */  jal        func_00263D80
+    /* ED0AC 001ECF2C 608F090C */  jal        FindPlayerCoors__Fi
     /* ED0B0 001ECF30 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* ED0B4 001ECF34 A000A427 */  addiu      $a0, $sp, 0xA0
     /* ED0B8 001ECF38 AF43033C */  lui        $v1, (0x43AF0000 >> 16)

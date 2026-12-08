@@ -10,7 +10,7 @@
 nonmatching func_00586130, 0x8
 
 glabel func_00586130
-    /* 4862B0 00586130 50181608 */  j          func_00586140
+    /* 4862B0 00586130 50181608 */  j          ComputeEntityBoundingBoxPlanesUncachedAll__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 4862B4 00586134 00000000 */   nop
 endlabel func_00586130
     /* 4862B8 00586138 00000000 */  nop

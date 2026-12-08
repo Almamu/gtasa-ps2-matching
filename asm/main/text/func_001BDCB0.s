@@ -16,13 +16,13 @@ glabel func_001BDCB0
     /* BDE3C 001BDCBC 1000B07F */  sq         $s0, 0x10($sp)
     /* BDE40 001BDCC0 2D808000 */  daddu      $s0, $a0, $zero
     /* BDE44 001BDCC4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* BDE48 001BDCC8 5C90090C */  jal        func_00264170
+    /* BDE48 001BDCC8 5C90090C */  jal        FindPlayerWanted__Fi
     /* BDE4C 001BDCCC 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* BDE50 001BDCD0 2C00438C */  lw         $v1, 0x2C($v0)
     /* BDE54 001BDCD4 01000224 */  addiu      $v0, $zero, 0x1
     /* BDE58 001BDCD8 4D006214 */  bne        $v1, $v0, .L001BDE10
     /* BDE5C 001BDCDC 8000A427 */   addiu     $a0, $sp, 0x80
-    /* BDE60 001BDCE0 608F090C */  jal        func_00263D80
+    /* BDE60 001BDCE0 608F090C */  jal        FindPlayerCoors__Fi
     /* BDE64 001BDCE4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* BDE68 001BDCE8 1400028E */  lw         $v0, 0x14($s0)
     /* BDE6C 001BDCEC 04004010 */  beqz       $v0, .L001BDD00
@@ -55,7 +55,7 @@ glabel func_001BDCB0
     /* BDED0 001BDD50 1C200446 */  madd.s     $f0, $f4, $f4
     /* BDED4 001BDD54 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* BDED8 001BDD58 04050046 */  c1         0x504
-    /* BDEDC 001BDD5C B48F090C */  jal        func_00263ED0
+    /* BDEDC 001BDD5C B48F090C */  jal        FindPlayerVehicle__Fib
     /* BDEE0 001BDD60 2D280000 */   daddu     $a1, $zero, $zero
     /* BDEE4 001BDD64 16004010 */  beqz       $v0, .L001BDDC0
     /* BDEE8 001BDD68 00000000 */   nop
@@ -106,13 +106,13 @@ glabel func_001BDCB0
     /* BDF88 001BDE08 D80302A2 */   sb        $v0, 0x3D8($s0)
     /* BDF8C 001BDE0C 00000000 */  nop
   .L001BDE10:
-    /* BDF90 001BDE10 5C90090C */  jal        func_00264170
+    /* BDF90 001BDE10 5C90090C */  jal        FindPlayerWanted__Fi
     /* BDF94 001BDE14 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* BDF98 001BDE18 2C00438C */  lw         $v1, 0x2C($v0)
     /* BDF9C 001BDE1C 02000224 */  addiu      $v0, $zero, 0x2
     /* BDFA0 001BDE20 4B006214 */  bne        $v1, $v0, .L001BDF50
     /* BDFA4 001BDE24 6000A427 */   addiu     $a0, $sp, 0x60
-    /* BDFA8 001BDE28 608F090C */  jal        func_00263D80
+    /* BDFA8 001BDE28 608F090C */  jal        FindPlayerCoors__Fi
     /* BDFAC 001BDE2C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* BDFB0 001BDE30 1400028E */  lw         $v0, 0x14($s0)
     /* BDFB4 001BDE34 04004010 */  beqz       $v0, .L001BDE48
@@ -145,7 +145,7 @@ glabel func_001BDCB0
     /* BE018 001BDE98 1C200446 */  madd.s     $f0, $f4, $f4
     /* BE01C 001BDE9C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* BE020 001BDEA0 04050046 */  c1         0x504
-    /* BE024 001BDEA4 B48F090C */  jal        func_00263ED0
+    /* BE024 001BDEA4 B48F090C */  jal        FindPlayerVehicle__Fib
     /* BE028 001BDEA8 2D280000 */   daddu     $a1, $zero, $zero
     /* BE02C 001BDEAC 16004010 */  beqz       $v0, .L001BDF08
     /* BE030 001BDEB0 00000000 */   nop
@@ -195,11 +195,11 @@ glabel func_001BDCB0
     /* BE0CC 001BDF4C D80302A2 */  sb         $v0, 0x3D8($s0)
   .L001BDF50:
     /* BE0D0 001BDF50 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* BE0D4 001BDF54 B48F090C */  jal        func_00263ED0
+    /* BE0D4 001BDF54 B48F090C */  jal        FindPlayerVehicle__Fib
     /* BE0D8 001BDF58 2D280000 */   daddu     $a1, $zero, $zero
     /* BE0DC 001BDF5C 42004014 */  bnez       $v0, .L001BE068
     /* BE0E0 001BDF60 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* BE0E4 001BDF64 4C90090C */  jal        func_00264130
+    /* BE0E4 001BDF64 4C90090C */  jal        FindPlayerPed__Fi
     /* BE0E8 001BDF68 00000000 */   nop
     /* BE0EC 001BDF6C 44004324 */  addiu      $v1, $v0, 0x44
     /* BE0F0 001BDF70 000062C4 */  lwc1       $f2, 0x0($v1)
@@ -227,7 +227,7 @@ glabel func_001BDCB0
     /* BE144 001BDFC4 00000000 */  nop
   .L001BDFC8:
     /* BE148 001BDFC8 4000A427 */  addiu      $a0, $sp, 0x40
-    /* BE14C 001BDFCC 608F090C */  jal        func_00263D80
+    /* BE14C 001BDFCC 608F090C */  jal        FindPlayerCoors__Fi
     /* BE150 001BDFD0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* BE154 001BDFD4 080025C6 */  lwc1       $f5, 0x8($s1)
     /* BE158 001BDFD8 5000A327 */  addiu      $v1, $sp, 0x50

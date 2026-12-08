@@ -23,12 +23,12 @@ glabel func_0040E840
     /* 30E9E8 0040E868 D6000010 */  b          .L0040EBC4
     /* 30E9EC 0040E86C 2D100000 */   daddu     $v0, $zero, $zero
   .L0040E870:
-    /* 30E9F0 0040E870 503A120C */  jal        func_0048E940
+    /* 30E9F0 0040E870 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 30E9F4 0040E874 00000000 */   nop
     /* 30E9F8 0040E878 2D884000 */  daddu      $s1, $v0, $zero
     /* 30E9FC 0040E87C 05002012 */  beqz       $s1, .L0040E894
     /* 30EA00 0040E880 2D202002 */   daddu     $a0, $s1, $zero
-    /* 30EA04 0040E884 1073060C */  jal        func_0019CC40
+    /* 30EA04 0040E884 1073060C */  jal        IsPlayer__4CPedCFv
     /* 30EA08 0040E888 00000000 */   nop
     /* 30EA0C 0040E88C 03004014 */  bnez       $v0, .L0040E89C
     /* 30EA10 0040E890 00000000 */   nop
@@ -44,7 +44,7 @@ glabel func_0040E840
     /* 30EA30 0040E8B0 23104300 */  subu       $v0, $v0, $v1
     /* 30EA34 0040E8B4 80100200 */  sll        $v0, $v0, 2
     /* 30EA38 0040E8B8 21102202 */  addu       $v0, $s1, $v0
-    /* 30EA3C 0040E8BC E4F5040C */  jal        func_0013D790
+    /* 30EA3C 0040E8BC E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 30EA40 0040E8C0 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 30EA44 0040E8C4 BE004014 */  bnez       $v0, .L0040EBC0
     /* 30EA48 0040E8C8 00000000 */   nop

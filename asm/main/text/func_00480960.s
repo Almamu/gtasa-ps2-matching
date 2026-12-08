@@ -21,7 +21,7 @@ glabel func_00480960
     /* 380B00 00480980 507E110C */  jal        __ct__12CTaskManagerFP4CPed
     /* 380B04 00480984 04004426 */   addiu     $a0, $s2, 0x4
     /* 380B08 00480988 34004426 */  addiu      $a0, $s2, 0x34
-    /* 380B0C 0048098C 20BA0F0C */  jal        func_003EE880
+    /* 380B0C 0048098C 20BA0F0C */  jal        __ct__13CEventHandlerFP4CPed
     /* 380B10 00480990 2D282002 */   daddu     $a1, $s1, $zero
     /* 380B14 00480994 68004426 */  addiu      $a0, $s2, 0x68
     /* 380B18 00480998 A4B50F0C */  jal        func_003ED690
@@ -157,7 +157,7 @@ glabel func_00480960
     /* 380D10 00480B90 C80000AE */  sw         $zero, 0xC8($s0)
     /* 380D14 00480B94 CC0000AE */  sw         $zero, 0xCC($s0)
     /* 380D18 00480B98 D00000A2 */  sb         $zero, 0xD0($s0)
-    /* 380D1C 00480B9C D240150C */  jal        func_00550348
+    /* 380D1C 00480B9C D240150C */  jal        rand
     /* 380D20 00480BA0 D10000A2 */   sb        $zero, 0xD1($s0)
     /* 380D24 00480BA4 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 380D28 00480BA8 8047033C */  lui        $v1, (0x47800000 >> 16)

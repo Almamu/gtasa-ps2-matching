@@ -18,11 +18,11 @@ glabel func_004237C0
     /* 323954 004237D4 D4F20F0C */  jal        func_003FCB50
     /* 323958 004237D8 2D80A000 */   daddu     $s0, $a1, $zero
     /* 32395C 004237DC 6600023C */  lui        $v0, %hi(D_0065F0B0)
-    /* 323960 004237E0 8400033C */  lui        $v1, %hi(D_0083EFF0)
+    /* 323960 004237E0 8400033C */  lui        $v1, %hi(ms_taskSequence__14CTaskSequences)
     /* 323964 004237E4 B0F04224 */  addiu      $v0, $v0, %lo(D_0065F0B0)
     /* 323968 004237E8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 32396C 004237EC 000022AE */  sw         $v0, 0x0($s1)
-    /* 323970 004237F0 F0EF6324 */  addiu      $v1, $v1, %lo(D_0083EFF0)
+    /* 323970 004237F0 F0EF6324 */  addiu      $v1, $v1, %lo(ms_taskSequence__14CTaskSequences)
     /* 323974 004237F4 0C0030AE */  sw         $s0, 0xC($s1)
     /* 323978 004237F8 2D102002 */  daddu      $v0, $s1, $zero
     /* 32397C 004237FC 100020AE */  sw         $zero, 0x10($s1)

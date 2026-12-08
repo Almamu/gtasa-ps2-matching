@@ -27,7 +27,7 @@ glabel func_0042E040
     /* 32E1F4 0042E074 0C00058E */  lw         $a1, 0xC($s0)
     /* 32E1F8 0042E078 2D204000 */  daddu      $a0, $v0, $zero
     /* 32E1FC 0042E07C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32E200 0042E080 2CE8100C */  jal        func_0043A0B0
+    /* 32E200 0042E080 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 32E204 0042E084 01000724 */   addiu     $a3, $zero, 0x1
   .L0042E088:
     /* 32E208 0042E088 1000BFDF */  ld         $ra, 0x10($sp)

@@ -51,9 +51,9 @@ glabel func_00572D70
     /* 472F84 00572E04 00000000 */  nop
   .L00572E08:
     /* 472F88 00572E08 D8006596 */  lhu        $a1, 0xD8($s3)
-    /* 472F8C 00572E0C 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 472F8C 00572E0C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 472F90 00572E10 E05F150C */  jal        func_00557F80
-    /* 472F94 00572E14 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 472F94 00572E14 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 472F98 00572E18 11004014 */  bnez       $v0, .L00572E60
     /* 472F9C 00572E1C 6000A427 */   addiu     $a0, $sp, 0x60
     /* 472FA0 00572E20 A4A7150C */  jal        func_00569E90
@@ -62,10 +62,10 @@ glabel func_00572D70
     /* 472FAC 00572E2C FFFF0224 */   addiu     $v0, $zero, -0x1
   .L00572E30:
     /* 472FB0 00572E30 DA006596 */  lhu        $a1, 0xDA($s3)
-    /* 472FB4 00572E34 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 472FB4 00572E34 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 472FB8 00572E38 29000624 */  addiu      $a2, $zero, 0x29
     /* 472FBC 00572E3C E05F150C */  jal        func_00557F80
-    /* 472FC0 00572E40 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 472FC0 00572E40 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 472FC4 00572E44 06004014 */  bnez       $v0, .L00572E60
     /* 472FC8 00572E48 6000A427 */   addiu     $a0, $sp, 0x60
     /* 472FCC 00572E4C A4A7150C */  jal        func_00569E90
@@ -408,8 +408,8 @@ glabel func_00572D70
     /* 473490 00573310 7800A0E7 */  swc1       $f0, 0x78($sp)
     /* 473494 00573314 00000000 */  nop
   .L00573318:
-    /* 473498 00573318 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 47349C 0057331C 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 473498 00573318 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 47349C 0057331C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 4734A0 00573320 E0B0150C */  jal        func_0056C380
     /* 4734A4 00573324 6000A527 */   addiu     $a1, $sp, 0x60
     /* 4734A8 00573328 000002A6 */  sh         $v0, 0x0($s0)

@@ -43,7 +43,7 @@ glabel func_001271B0
     /* 273A4 00127224 06004014 */  bnez       $v0, .L00127240
     /* 273A8 00127228 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 273AC 0012722C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 273B0 00127230 E83A040C */  jal        func_0010EBA0
+    /* 273B0 00127230 E83A040C */  jal        __dt__7CMatrixFv
     /* 273B4 00127234 2D800000 */   daddu     $s0, $zero, $zero
     /* 273B8 00127238 B1000010 */  b          .L00127500
     /* 273BC 0012723C 2D100002 */   daddu     $v0, $s0, $zero
@@ -191,7 +191,7 @@ glabel func_001271B0
     /* 275DC 0012745C 00000000 */   nop
     /* 275E0 00127460 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 275E4 00127464 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 275E8 00127468 E83A040C */  jal        func_0010EBA0
+    /* 275E8 00127468 E83A040C */  jal        __dt__7CMatrixFv
     /* 275EC 0012746C 01001064 */   daddiu    $s0, $zero, 0x1
     /* 275F0 00127470 23000010 */  b          .L00127500
     /* 275F4 00127474 2D100002 */   daddu     $v0, $s0, $zero
@@ -222,14 +222,14 @@ glabel func_001271B0
     /* 2764C 001274CC 01084248 */  cfc2.i     $v0, $vi1
     /* 27650 001274D0 05004010 */  beqz       $v0, .L001274E8
     /* 27654 001274D4 B000A427 */   addiu     $a0, $sp, 0xB0
-    /* 27658 001274D8 E83A040C */  jal        func_0010EBA0
+    /* 27658 001274D8 E83A040C */  jal        __dt__7CMatrixFv
     /* 2765C 001274DC 01001064 */   daddiu    $s0, $zero, 0x1
     /* 27660 001274E0 07000010 */  b          .L00127500
     /* 27664 001274E4 2D100002 */   daddu     $v0, $s0, $zero
   .L001274E8:
     /* 27668 001274E8 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 2766C 001274EC FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 27670 001274F0 E83A040C */  jal        func_0010EBA0
+    /* 27670 001274F0 E83A040C */  jal        __dt__7CMatrixFv
     /* 27674 001274F4 2D800000 */   daddu     $s0, $zero, $zero
     /* 27678 001274F8 2D100002 */  daddu      $v0, $s0, $zero
     /* 2767C 001274FC 00000000 */  nop

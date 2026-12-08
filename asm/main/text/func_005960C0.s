@@ -16,13 +16,13 @@ glabel Initialise__20CAEWeaponAudioEntityFv
     /* 49624C 005960CC 7F0082A0 */  sb         $v0, 0x7F($a0)
     /* 496250 005960D0 04000224 */  addiu      $v0, $zero, 0x4
     /* 496254 005960D4 800082A0 */  sb         $v0, 0x80($a0)
-    /* 496258 005960D8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 496258 005960D8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 49625C 005960DC AC02160C */  jal        func_00580AB0
-    /* 496260 005960E0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 496260 005960E0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 496264 005960E4 06004014 */  bnez       $v0, .L00596100
-    /* 496268 005960E8 8700043C */   lui       $a0, %hi(D_00876A90)
+    /* 496268 005960E8 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 49626C 005960EC 8F000524 */  addiu      $a1, $zero, 0x8F
-    /* 496270 005960F0 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 496270 005960F0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 496274 005960F4 905F150C */  jal        func_00557E40
     /* 496278 005960F8 06000624 */   addiu     $a2, $zero, 0x6
     /* 49627C 005960FC 00000000 */  nop

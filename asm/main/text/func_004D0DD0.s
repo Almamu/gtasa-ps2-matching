@@ -40,8 +40,8 @@ glabel func_004D0DD0
     /* 3D0FB8 004D0E38 3C1C1000 */  dsll32     $v1, $s0, 16
     /* 3D0FBC 004D0E3C 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 3D0FC0 004D0E40 C0280300 */  sll        $a1, $v1, 3
-    /* 3D0FC4 004D0E44 6F00033C */  lui        $v1, %hi(D_006F63F0)
-    /* 3D0FC8 004D0E48 F0636324 */  addiu      $v1, $v1, %lo(D_006F63F0)
+    /* 3D0FC4 004D0E44 6F00033C */  lui        $v1, %hi(EntitiesWaitingForScriptBrain__11CTheScripts)
+    /* 3D0FC8 004D0E48 F0636324 */  addiu      $v1, $v1, %lo(EntitiesWaitingForScriptBrain__11CTheScripts)
     /* 3D0FCC 004D0E4C 21186500 */  addu       $v1, $v1, $a1
     /* 3D0FD0 004D0E50 0000668C */  lw         $a2, 0x0($v1)
     /* 3D0FD4 004D0E54 7C00C010 */  beqz       $a2, .L004D1048

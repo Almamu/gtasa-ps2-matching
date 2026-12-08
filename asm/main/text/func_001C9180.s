@@ -36,7 +36,7 @@ glabel func_001C9180
     /* C935C 001C91DC 00000000 */  nop
   .L001C91E0:
     /* C9360 001C91E0 0000518E */  lw         $s1, 0x0($s2)
-    /* C9364 001C91E4 BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* C9364 001C91E4 BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* C9368 001C91E8 2C002396 */  lhu        $v1, 0x2C($s1)
     /* C936C 001C91EC 78006410 */  beq        $v1, $a0, .L001C93D0
     /* C9370 001C91F0 0400528E */   lw        $s2, 0x4($s2)

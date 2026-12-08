@@ -80,12 +80,12 @@ glabel func_0041FC60
     /* 31FEE0 0041FD60 2D20C002 */  daddu      $a0, $s6, $zero
     /* 31FEE4 0041FD64 01000624 */  addiu      $a2, $zero, 0x1
     /* 31FEE8 0041FD68 2D384002 */  daddu      $a3, $s2, $zero
-    /* 31FEEC 0041FD6C 747F100C */  jal        func_0041FDD0
+    /* 31FEEC 0041FD6C 747F100C */  jal        SetPartnership__30CTaskComplexUsePairedAttractorFP4CPedbPC19CScriptedEffectPair
     /* 31FEF0 0041FD70 1C00D3AE */   sw        $s3, 0x1C($s6)
     /* 31FEF4 0041FD74 2D200002 */  daddu      $a0, $s0, $zero
     /* 31FEF8 0041FD78 2D384002 */  daddu      $a3, $s2, $zero
     /* 31FEFC 0041FD7C 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 31FF00 0041FD80 747F100C */  jal        func_0041FDD0
+    /* 31FF00 0041FD80 747F100C */  jal        SetPartnership__30CTaskComplexUsePairedAttractorFP4CPedbPC19CScriptedEffectPair
     /* 31FF04 0041FD84 2D300000 */   daddu     $a2, $zero, $zero
   .L0041FD88:
     /* 31FF08 0041FD88 01009426 */  addiu      $s4, $s4, 0x1

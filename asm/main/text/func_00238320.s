@@ -333,25 +333,25 @@ glabel func_00238320
     /* 1389A0 00238820 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1389A4 00238824 7CA20A0C */  jal        func_002A89F0
     /* 1389A8 00238828 2C01A427 */   addiu     $a0, $sp, 0x12C
-    /* 1389AC 0023882C 28A30A0C */  jal        func_002A8CA0
+    /* 1389AC 0023882C 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1389B0 00238830 02000424 */   addiu     $a0, $zero, 0x2
-    /* 1389B4 00238834 50A30A0C */  jal        func_002A8D40
+    /* 1389B4 00238834 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1389B8 00238838 2D200000 */   daddu     $a0, $zero, $zero
     /* 1389BC 0023883C A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 1389C0 00238840 00608244 */  mtc1       $v0, $f12
     /* 1389C4 00238844 E4EC080C */  jal        func_0023B390
     /* 1389C8 00238848 2D208002 */   daddu     $a0, $s4, $zero
     /* 1389CC 0023884C 00089244 */  mtc1       $s2, $f1
-    /* 1389D0 00238850 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 1389D4 00238854 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
+    /* 1389D0 00238850 6A00043C */  lui        $a0, %hi(TheText)
+    /* 1389D4 00238854 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1389D8 00238858 E0A78527 */  addiu      $a1, $gp, %gp_rel(D_006659D0)
     /* 1389DC 0023885C 60088046 */  cvt.s.w    $f1, $f1
-    /* 1389E0 00238860 643B060C */  jal        func_0018ED90
+    /* 1389E0 00238860 643B060C */  jal        Get__5CTextFPCc
     /* 1389E4 00238864 000D0046 */   add.s     $f20, $f1, $f0
     /* 1389E8 00238868 A043033C */  lui        $v1, (0x43A00000 >> 16)
     /* 1389EC 0023886C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1389F0 00238870 00608344 */  mtc1       $v1, $f12
-    /* 1389F4 00238874 C49B0A0C */  jal        func_002A6F10
+    /* 1389F4 00238874 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1389F8 00238878 46A30046 */   mov.s     $f13, $f20
   .L0023887C:
     /* 1389FC 0023887C 6000BFDF */  ld         $ra, 0x60($sp)

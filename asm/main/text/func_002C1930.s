@@ -30,9 +30,9 @@ glabel func_002C1930
     /* 1C1AF4 002C1974 7C008314 */  bne        $a0, $v1, .L002C1B68
     /* 1C1AF8 002C1978 E83A612A */   slti      $at, $s3, 0x3AE8
     /* 1C1AFC 002C197C 2C002010 */  beqz       $at, .L002C1A30
-    /* 1C1B00 002C1980 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* 1C1B00 002C1980 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C1B04 002C1984 80181300 */  sll        $v1, $s3, 2
-    /* 1C1B08 002C1988 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C1B08 002C1988 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C1B0C 002C198C 21104300 */  addu       $v0, $v0, $v1
     /* 1C1B10 002C1990 0000528C */  lw         $s2, 0x0($v0)
     /* 1C1B14 002C1994 0000598E */  lw         $t9, 0x0($s2)
@@ -83,7 +83,7 @@ glabel func_002C1930
     /* 1C1BB8 002C1A38 0249612A */   slti      $at, $s3, 0x4902
     /* 1C1BBC 002C1A3C 06002010 */  beqz       $at, .L002C1A58
     /* 1C1BC0 002C1A40 18C56426 */   addiu     $a0, $s3, -0x3AE8
-    /* 1C1BC4 002C1A44 2C050C0C */  jal        func_003014B0
+    /* 1C1BC4 002C1A44 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 1C1BC8 002C1A48 00000000 */   nop
     /* 1C1BCC 002C1A4C 36000010 */  b          .L002C1B28
     /* 1C1BD0 002C1A50 00000000 */   nop
@@ -115,10 +115,10 @@ glabel func_002C1930
     /* 1C1C2C 002C1AAC 08004014 */  bnez       $v0, .L002C1AD0
     /* 1C1C30 002C1AB0 414B612A */   slti      $at, $s3, 0x4B41
     /* 1C1C34 002C1AB4 06002010 */  beqz       $at, .L002C1AD0
-    /* 1C1C38 002C1AB8 6A00043C */   lui       $a0, %hi(D_006A6280)
+    /* 1C1C38 002C1AB8 6A00043C */   lui       $a0, %hi(ThePaths)
     /* 1C1C3C 002C1ABC FFB46526 */  addiu      $a1, $s3, -0x4B01
-    /* 1C1C40 002C1AC0 CC95070C */  jal        func_001E5730
-    /* 1C1C44 002C1AC4 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 1C1C40 002C1AC0 CC95070C */  jal        UnLoadPathFindData__9CPathFindFi
+    /* 1C1C44 002C1AC4 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 1C1C48 002C1AC8 17000010 */  b          .L002C1B28
     /* 1C1C4C 002C1ACC 00000000 */   nop
   .L002C1AD0:
@@ -144,7 +144,7 @@ glabel func_002C1930
     /* 1C1C94 002C1B14 04004014 */  bnez       $v0, .L002C1B28
     /* 1C1C98 002C1B18 6F00043C */   lui       $a0, %hi(D_006F59A0)
     /* 1C1C9C 002C1B1C 30B26526 */  addiu      $a1, $s3, -0x4DD0
-    /* 1C1CA0 002C1B20 5005140C */  jal        func_00501540
+    /* 1C1CA0 002C1B20 5005140C */  jal        RemoveStreamedScriptFromMemory__16CStreamedScriptsFi
     /* 1C1CA4 002C1B24 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
   .L002C1B28:
     /* 1C1CA8 002C1B28 9405040C */  jal        func_00101650
@@ -258,7 +258,7 @@ glabel func_002C1930
     /* 1C1E38 002C1CB8 0249612A */   slti      $at, $s3, 0x4902
     /* 1C1E3C 002C1CBC 06002010 */  beqz       $at, .L002C1CD8
     /* 1C1E40 002C1CC0 18C56426 */   addiu     $a0, $s3, -0x3AE8
-    /* 1C1E44 002C1CC4 2C050C0C */  jal        func_003014B0
+    /* 1C1E44 002C1CC4 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 1C1E48 002C1CC8 00000000 */   nop
     /* 1C1E4C 002C1CCC 2C000010 */  b          .L002C1D80
     /* 1C1E50 002C1CD0 00000000 */   nop
@@ -308,7 +308,7 @@ glabel func_002C1930
     /* 1C1EEC 002C1D6C 04004014 */  bnez       $v0, .L002C1D80
     /* 1C1EF0 002C1D70 6F00043C */   lui       $a0, %hi(D_006F59A0)
     /* 1C1EF4 002C1D74 30B26526 */  addiu      $a1, $s3, -0x4DD0
-    /* 1C1EF8 002C1D78 5005140C */  jal        func_00501540
+    /* 1C1EF8 002C1D78 5005140C */  jal        RemoveStreamedScriptFromMemory__16CStreamedScriptsFi
     /* 1C1EFC 002C1D7C A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
   .L002C1D80:
     /* 1C1F00 002C1D80 9405040C */  jal        func_00101650

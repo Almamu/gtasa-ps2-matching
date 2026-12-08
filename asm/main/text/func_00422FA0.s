@@ -118,7 +118,7 @@ glabel func_00422FA0
     /* 3232A8 00423128 000060E4 */  swc1       $f0, 0x0($v1)
   .L0042312C:
     /* 3232AC 0042312C B404248E */  lw         $a0, 0x4B4($s1)
-    /* 3232B0 00423130 E404120C */  jal        func_00481390
+    /* 3232B0 00423130 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3232B4 00423134 2D280000 */   daddu     $a1, $zero, $zero
     /* 3232B8 00423138 04004010 */  beqz       $v0, .L0042314C
     /* 3232BC 0042313C 2D204000 */   daddu     $a0, $v0, $zero

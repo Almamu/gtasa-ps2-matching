@@ -13,11 +13,11 @@ glabel func_00584A90
     /* 484C10 00584A90 B0FFBD27 */  addiu      $sp, $sp, -0x50
     /* 484C14 00584A94 FF00A530 */  andi       $a1, $a1, 0xFF
     /* 484C18 00584A98 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 484C1C 00584A9C 6500023C */  lui        $v0, %hi(D_00649680)
+    /* 484C1C 00584A9C 6500023C */  lui        $v0, %hi(gCollisionLookup)
     /* 484C20 00584AA0 3000B37F */  sq         $s3, 0x30($sp)
     /* 484C24 00584AA4 00190500 */  sll        $v1, $a1, 4
     /* 484C28 00584AA8 2000B27F */  sq         $s2, 0x20($sp)
-    /* 484C2C 00584AAC 80964224 */  addiu      $v0, $v0, %lo(D_00649680)
+    /* 484C2C 00584AAC 80964224 */  addiu      $v0, $v0, %lo(gCollisionLookup)
     /* 484C30 00584AB0 1000B17F */  sq         $s1, 0x10($sp)
     /* 484C34 00584AB4 0000B07F */  sq         $s0, 0x0($sp)
     /* 484C38 00584AB8 21804300 */  addu       $s0, $v0, $v1
@@ -33,7 +33,7 @@ glabel func_00584A90
   .L00584AE0:
     /* 484C60 00584AE0 0000658E */  lw         $a1, 0x0($s3)
     /* 484C64 00584AE4 00005186 */  lh         $s1, 0x0($s2)
-    /* 484C68 00584AE8 2C65150C */  jal        func_005594B0
+    /* 484C68 00584AE8 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 484C6C 00584AEC 0000048E */   lw        $a0, 0x0($s0)
     /* 484C70 00584AF0 3C140200 */  dsll32     $v0, $v0, 16
     /* 484C74 00584AF4 3F140200 */  dsra32     $v0, $v0, 16

@@ -77,13 +77,13 @@ glabel func_0028F6F0
     /* 18F964 0028F7E4 36002014 */  bnez       $at, .L0028F8C0
     /* 18F968 0028F7E8 00000000 */   nop
     /* 18F96C 0028F7EC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 18F970 0028F7F0 B48F090C */  jal        func_00263ED0
+    /* 18F970 0028F7F0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 18F974 0028F7F4 2D280000 */   daddu     $a1, $zero, $zero
     /* 18F978 0028F7F8 31004010 */  beqz       $v0, .L0028F8C0
     /* 18F97C 0028F7FC 00000000 */   nop
     /* 18F980 0028F800 22004484 */  lh         $a0, 0x22($v0)
-    /* 18F984 0028F804 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 18F988 0028F808 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 18F984 0028F804 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 18F988 0028F808 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18F98C 0028F80C 80200400 */  sll        $a0, $a0, 2
     /* 18F990 0028F810 21186400 */  addu       $v1, $v1, $a0
     /* 18F994 0028F814 0000638C */  lw         $v1, 0x0($v1)

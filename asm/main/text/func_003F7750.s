@@ -281,7 +281,7 @@ glabel func_003F7750
     /* 2F7CB8 003F7B38 B2020010 */  b          .L003F8604
     /* 2F7CBC 003F7B3C 240044AE */   sw        $a0, 0x24($s2)
   .L003F7B40:
-    /* 2F7CC0 003F7B40 1073060C */  jal        func_0019CC40
+    /* 2F7CC0 003F7B40 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F7CC4 003F7B44 2D200002 */   daddu     $a0, $s0, $zero
     /* 2F7CC8 003F7B48 03004010 */  beqz       $v0, .L003F7B58
     /* 2F7CCC 003F7B4C 20000424 */   addiu     $a0, $zero, 0x20

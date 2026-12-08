@@ -10,8 +10,8 @@
 nonmatching func_00484E70, 0xC
 
 glabel func_00484E70
-    /* 384FF0 00484E70 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 384FF0 00484E70 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 384FF4 00484E74 34510F08 */  j          func_003D44D0
-    /* 384FF8 00484E78 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 384FF8 00484E78 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
 endlabel func_00484E70
     /* 384FFC 00484E7C 00000000 */  nop

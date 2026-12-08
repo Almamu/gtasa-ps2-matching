@@ -11,7 +11,7 @@ nonmatching func_003FCA90, 0x8
 
 glabel func_003FCA90
     /* 2FCC10 003FCA90 3CF30F08 */  j          func_003FCCF0
-    /* 2FCC14 003FCA94 4008848F */   lw        $a0, %gp_rel(D_0066BA30)($gp)
+    /* 2FCC14 003FCA94 4008848F */   lw        $a0, %gp_rel(ms_pTaskPool__6CPools)($gp)
 endlabel func_003FCA90
     /* 2FCC18 003FCA98 00000000 */  nop
     /* 2FCC1C 003FCA9C 00000000 */  nop

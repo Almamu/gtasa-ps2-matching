@@ -80,7 +80,7 @@ glabel func_00456680
     /* 356900 00456780 2D102002 */   daddu     $v0, $s1, $zero
   .L00456784:
     /* 356904 00456784 4000A627 */  addiu      $a2, $sp, 0x40
-    /* 356908 00456788 7C5C110C */  jal        func_004571F0
+    /* 356908 00456788 7C5C110C */  jal        ComputeTargetPos__18CTaskComplexWanderCFPC4CPedR7CVectorRC12CNodeAddress
     /* 35690C 0045678C 1C002726 */   addiu     $a3, $s1, 0x1C
     /* 356910 00456790 A4F20F0C */  jal        func_003FCA90
     /* 356914 00456794 30000424 */   addiu     $a0, $zero, 0x30

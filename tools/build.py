@@ -33,7 +33,12 @@ AS_FLAGS = ["-EL", "-march=r5900", "-mabi=o64", "-G", "0", "-no-pad-sections", "
 MWCC = "tools/compilers/mwcps2-3.0b52-030722/mwccps2.exe"
 # -gccinc: "..." includes look in the including file's folder first, as the PC version's sources expect
 # include/ first (our own), then the PS2 SDK's newlib and gcc headers (the build tools' zip has them)
-MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-Iinclude", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
+# Metrowerks' Standard Library as CodeWarrior for PS2 R3.04 ships it (MSL C++ 0x8100, the game's std::vector), over
+# the SDK's C library: MSL C's PS2 <cstddef> and the like are its newlib headers'
+MSL = "deps/codewarrior-ps2-r3.04/PS2_Support/Msl"
+MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-Iinclude",
+              f"-I{MSL}/MSL_C++/MSL_MIPS/Include", f"-I{MSL}/MSL_C++/MSL_Common/Include",
+              f"-I{MSL}/MSL_C/MSL_MIPS/Include/PS2/cname", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
               "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc", "-prefix", "ps2_prefix.h"]
 DEFAULT_CFLAGS = "-O4,p"
 UNITS = ROOT / "config/units.yaml"
@@ -197,23 +202,43 @@ def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
         env={**os.environ, "MWCIncludes": "."})
 
 
-def symbol_addresses(t: dict) -> dict[str, int]:
-    """name -> address, from the target's symbol_addrs files"""
+_YAML_CACHE: dict[Path, tuple[int, object]] = {}
+
+
+def load_yaml(path: Path):
+    """a parsed YAML file, parsed again only once it changes: the per-symbol configs take seconds, and every unit
+    asks for them"""
     import yaml
-    paths = yaml.safe_load(t["yaml"].read_text())["options"]["symbol_addrs_path"]
+    mtime = path.stat().st_mtime_ns
+    cached = _YAML_CACHE.get(path)
+    if cached is None or cached[0] != mtime:
+        loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        cached = _YAML_CACHE[path] = (mtime, yaml.load(path.read_text(), Loader=loader))
+    return cached[1]
+
+
+_ADDR_CACHE: dict[tuple, dict[str, int]] = {}
+
+
+def symbol_addresses(t: dict) -> dict[str, int]:
+    """name -> address, from the target's symbol_addrs files (a copy: callers add to it)"""
+    paths = load_yaml(t["yaml"])["options"]["symbol_addrs_path"]
+    files = [ROOT / path for path in ([paths] if isinstance(paths, str) else paths)]
+    key = (t["yaml"], *((f, f.stat().st_mtime_ns if f.exists() else 0) for f in files))
+    if key in _ADDR_CACHE:
+        return dict(_ADDR_CACHE[key])
     out = {}
-    for path in [paths] if isinstance(paths, str) else paths:
-        f = ROOT / path
+    for f in files:
         for line in f.read_text().splitlines() if f.exists() else []:
             if m := re.match(r"\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", line):
                 out[m.group(1)] = int(m.group(2), 16)
-    return out
+    _ADDR_CACHE[key] = out
+    return dict(out)
 
 
 def asm_objects(t: dict) -> dict[int, tuple[str, str]]:
     """address -> (asm file the per-symbol config makes for it, the section it defines)"""
-    import yaml
-    cfg = yaml.safe_load(t["yaml"].read_text())
+    cfg = load_yaml(t["yaml"])
     asm = t["asm"].relative_to(ROOT)
     out = {}
     for seg in cfg["segments"]:
@@ -322,6 +347,7 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
 def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str, str]:
     """Split the compiled object into a section per symbol. In the matching build, give each matched symbol the
     alignment of its original address and weaken the rest, which the asm still defines."""
+    mwobj.rename_symbols(obj)  # template instances' names (mwobj.linker_name)
     sections = mwobj.split_sections(obj)
     mwobj.weaken_inline_copies(obj)
     addrs = symbol_addresses(t)
@@ -341,6 +367,9 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     alignment |= {sections[s]: lowest_bit_alignment(a) for s, a in constants.items() if s in sections}
     mwobj.set_alignment(obj, alignment)
     mwobj.weaken(obj, set(sections) - matched)
+    # an inline copy or template instance this unit places: every other unit using it has a weak copy, in a section
+    # that isn't placed (discarded), so this one has to be the definition the linker takes
+    mwobj.strengthen(obj, matched)
     return sections
 
 
@@ -372,13 +401,15 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     # decompiled units replace the asm of their functions
     out_dir = t["build"] / "nonmatching" if nonmatching else t["build"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    unit_objs = []
-    for unit in units(name):
-        if not nonmatching and not unit.get("matched"):
-            continue
+    def unit_object(unit: dict) -> tuple[dict, Path, dict]:
         obj = (ROOT / "build" / ("nonmatching" if nonmatching else "") / (unit["src"] + ".o")).resolve()
         compile_unit(unit, obj, nonmatching)
-        unit_objs.append((unit, obj, prepare_unit(unit, obj, t, nonmatching)))
+        return unit, obj, prepare_unit(unit, obj, t, nonmatching)
+
+    # each compile is its own process (the compiler under wibo): all of them at once, in the units' order
+    todo = [u for u in units(name) if nonmatching or u.get("matched")]
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        unit_objs = list(pool.map(unit_object, todo))
     if unit_objs:
         print(f"[{name}] compiled {len(unit_objs)} unit(s)")
 
@@ -423,7 +454,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     if not t["original"].exists():
         # no game files (pipelines): check against the sha1 the config records
         import yaml
-        want_sha1 = yaml.safe_load(t["yaml"].read_text())["sha1"]
+        want_sha1 = load_yaml(t["yaml"])["sha1"]
         if sha1 == want_sha1:
             print(f"[{name}] OK  {out.relative_to(ROOT)} matches ({sha1}, no original to compare: sha1 only)")
             return True

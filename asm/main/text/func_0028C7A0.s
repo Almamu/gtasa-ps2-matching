@@ -29,10 +29,10 @@ glabel func_0028C7A0
   .L0028C7E0:
     /* 18C960 0028C7E0 1C00248E */  lw         $a0, 0x1C($s1)
     /* 18C964 0028C7E4 2900053C */  lui        $a1, %hi(SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv)
-    /* 18C968 0028C7E8 2900063C */  lui        $a2, %hi(func_00291CE0)
+    /* 18C968 0028C7E8 2900063C */  lui        $a2, %hi(RenderPedCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18C96C 0028C7EC 90B1A524 */  addiu      $a1, $a1, %lo(SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv)
     /* 18C970 0028C7F0 72E40D0C */  jal        RpClumpForAllAtomics
-    /* 18C974 0028C7F4 E01CC624 */   addiu     $a2, $a2, %lo(func_00291CE0)
+    /* 18C974 0028C7F4 E01CC624 */   addiu     $a2, $a2, %lo(RenderPedCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18C978 0028C7F8 6443040C */  jal        func_00110D90
     /* 18C97C 0028C7FC 2D200002 */   daddu     $a0, $s0, $zero
     /* 18C980 0028C800 2000BFDF */  ld         $ra, 0x20($sp)

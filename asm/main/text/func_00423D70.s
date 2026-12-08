@@ -19,12 +19,12 @@ glabel func_00423D70
     /* 323F08 00423D88 1000B17F */  sq         $s1, 0x10($sp)
     /* 323F0C 00423D8C 2D908000 */  daddu      $s2, $a0, $zero
     /* 323F10 00423D90 0000B07F */  sq         $s0, 0x0($sp)
-    /* 323F14 00423D94 8400043C */  lui        $a0, %hi(D_0083FFF0)
+    /* 323F14 00423D94 8400043C */  lui        $a0, %hi(ms_entries__23CScriptedBrainTaskStore)
     /* 323F18 00423D98 FFFF1024 */  addiu      $s0, $zero, -0x1
     /* 323F1C 00423D9C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 323F20 00423DA0 2D180002 */  daddu      $v1, $s0, $zero
     /* 323F24 00423DA4 1A000010 */  b          .L00423E10
-    /* 323F28 00423DA8 F0FF8424 */   addiu     $a0, $a0, %lo(D_0083FFF0)
+    /* 323F28 00423DA8 F0FF8424 */   addiu     $a0, $a0, %lo(ms_entries__23CScriptedBrainTaskStore)
   .L00423DAC:
     /* 323F2C 00423DAC 21108500 */  addu       $v0, $a0, $a1
     /* 323F30 00423DB0 0000428C */  lw         $v0, 0x0($v0)
@@ -63,12 +63,12 @@ glabel func_00423D70
     /* 323FA0 00423E20 2D102002 */   daddu     $v0, $s1, $zero
     /* 323FA4 00423E24 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 323FA8 00423E28 16000212 */  beq        $s0, $v0, .L00423E84
-    /* 323FAC 00423E2C 8400023C */   lui       $v0, %hi(D_0083FFF0)
+    /* 323FAC 00423E2C 8400023C */   lui       $v0, %hi(ms_entries__23CScriptedBrainTaskStore)
     /* 323FB0 00423E30 00811000 */  sll        $s0, $s0, 4
-    /* 323FB4 00423E34 F0FF4224 */  addiu      $v0, $v0, %lo(D_0083FFF0)
+    /* 323FB4 00423E34 F0FF4224 */  addiu      $v0, $v0, %lo(ms_entries__23CScriptedBrainTaskStore)
     /* 323FB8 00423E38 21285000 */  addu       $a1, $v0, $s0
     /* 323FBC 00423E3C 0000B2AC */  sw         $s2, 0x0($a1)
-    /* 323FC0 00423E40 74AE0B0C */  jal        func_002EB9D0
+    /* 323FC0 00423E40 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 323FC4 00423E44 0000A48C */   lw        $a0, 0x0($a1)
     /* 323FC8 00423E48 8400023C */  lui        $v0, %hi(D_0083FFFC)
     /* 323FCC 00423E4C FCFF4224 */  addiu      $v0, $v0, %lo(D_0083FFFC)

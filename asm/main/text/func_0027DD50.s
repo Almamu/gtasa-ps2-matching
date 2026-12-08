@@ -12,7 +12,7 @@ nonmatching func_0027DD50, 0xC4
 glabel func_0027DD50
     /* 17DED0 0027DD50 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 17DED4 0027DD54 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 17DED8 0027DD58 5C90090C */  jal        func_00264170
+    /* 17DED8 0027DD58 5C90090C */  jal        FindPlayerWanted__Fi
     /* 17DEDC 0027DD5C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 17DEE0 0027DD60 1E004490 */  lbu        $a0, 0x1E($v0)
     /* 17DEE4 0027DD64 01008330 */  andi       $v1, $a0, 0x1
@@ -62,7 +62,7 @@ glabel func_0027DD50
     /* 17DF78 0027DDF8 03006014 */  bnez       $v1, .L0027DE08
     /* 17DF7C 0027DDFC 00000000 */   nop
     /* 17DF80 0027DE00 01000324 */  addiu      $v1, $zero, 0x1
-    /* 17DF84 0027DE04 800983A3 */  sb         $v1, %gp_rel(D_0066BB70)($gp)
+    /* 17DF84 0027DE04 800983A3 */  sb         $v1, %gp_rel(bUseNewsHeliInAdditionToPolice__7CWanted)($gp)
   .L0027DE08:
     /* 17DF88 0027DE08 0000BFDF */  ld         $ra, 0x0($sp)
     /* 17DF8C 0027DE0C 0800E003 */  jr         $ra

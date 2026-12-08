@@ -39,7 +39,7 @@ glabel func_002D6CA0
     /* 1D6E84 002D6D04 4000A727 */  addiu      $a3, $sp, 0x40
     /* 1D6E88 002D6D08 9800A827 */  addiu      $t0, $sp, 0x98
     /* 1D6E8C 002D6D0C AC00A927 */  addiu      $t1, $sp, 0xAC
-    /* 1D6E90 002D6D10 2A44150C */  jal        func_005510A8
+    /* 1D6E90 002D6D10 2A44150C */  jal        sscanf
     /* 1D6E94 002D6D14 9000AA27 */   addiu     $t2, $sp, 0x90
     /* 1D6E98 002D6D18 8000023C */  lui        $v0, %hi(D_00802A70)
     /* 1D6E9C 002D6D1C 6000053C */  lui        $a1, %hi(D_005FF908)

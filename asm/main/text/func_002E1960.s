@@ -17,8 +17,8 @@ glabel func_002E1960
     /* 1E1AF0 002E1970 2D908000 */  daddu      $s2, $a0, $zero
     /* 1E1AF4 002E1974 0000B07F */  sq         $s0, 0x0($sp)
     /* 1E1AF8 002E1978 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1E1AFC 002E197C 8100103C */  lui        $s0, %hi(D_00808290)
-    /* 1E1B00 002E1980 90821026 */  addiu      $s0, $s0, %lo(D_00808290)
+    /* 1E1AFC 002E197C 8100103C */  lui        $s0, %hi(aArray__11CEscalators)
+    /* 1E1B00 002E1980 90821026 */  addiu      $s0, $s0, %lo(aArray__11CEscalators)
     /* 1E1B04 002E1984 00000000 */  nop
   .L002E1988:
     /* 1E1B08 002E1988 70000392 */  lbu        $v1, 0x70($s0)
@@ -27,7 +27,7 @@ glabel func_002E1960
     /* 1E1B14 002E1994 9C00038E */  lw         $v1, 0x9C($s0)
     /* 1E1B18 002E1998 05007214 */  bne        $v1, $s2, .L002E19B0
     /* 1E1B1C 002E199C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1E1B20 002E19A0 908A0B0C */  jal        func_002E2A40
+    /* 1E1B20 002E19A0 908A0B0C */  jal        SwitchOff__10CEscalatorFv
     /* 1E1B24 002E19A4 00000000 */   nop
     /* 1E1B28 002E19A8 700000A2 */  sb         $zero, 0x70($s0)
     /* 1E1B2C 002E19AC 00000000 */  nop

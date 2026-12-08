@@ -12,13 +12,13 @@ nonmatching func_001784D0, 0x34
 glabel func_001784D0
     /* 78650 001784D0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 78654 001784D4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 78658 001784D8 A8BB0E0C */  jal        func_003AEEA0
+    /* 78658 001784D8 A8BB0E0C */  jal        FindRope__6CRopesFUi
     /* 7865C 001784DC 1D008424 */   addiu     $a0, $a0, 0x1D
     /* 78660 001784E0 28030424 */  addiu      $a0, $zero, 0x328
-    /* 78664 001784E4 8300033C */  lui        $v1, %hi(D_0082B460)
+    /* 78664 001784E4 8300033C */  lui        $v1, %hi(aRopes__6CRopes)
     /* 78668 001784E8 18104400 */  mult       $v0, $v0, $a0
-    /* 7866C 001784EC 60B46324 */  addiu      $v1, $v1, %lo(D_0082B460)
-    /* 78670 001784F0 BCBB0E0C */  jal        func_003AEEF0
+    /* 7866C 001784EC 60B46324 */  addiu      $v1, $v1, %lo(aRopes__6CRopes)
+    /* 78670 001784F0 BCBB0E0C */  jal        ReleasePickedUpObject__5CRopeFv
     /* 78674 001784F4 21206200 */   addu      $a0, $v1, $v0
     /* 78678 001784F8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 7867C 001784FC 0800E003 */  jr         $ra

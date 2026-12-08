@@ -92,7 +92,7 @@ glabel func_002A43F0
     /* 1A46A4 002A4524 00006390 */  lbu        $v1, 0x0($v1)
     /* 1A46A8 002A4528 07006214 */  bne        $v1, $v0, .L002A4548
     /* 1A46AC 002A452C 00000000 */   nop
-    /* 1A46B0 002A4530 540C96C7 */  lwc1       $f22, %gp_rel(D_0066BE44)($gp)
+    /* 1A46B0 002A4530 540C96C7 */  lwc1       $f22, %gp_rel(Foggyness__8CWeather)($gp)
     /* 1A46B4 002A4534 1041023C */  lui        $v0, (0x41100000 >> 16)
     /* 1A46B8 002A4538 00A88244 */  mtc1       $v0, $f21
     /* 1A46BC 002A453C 08000010 */  b          .L002A4560
@@ -321,7 +321,7 @@ glabel func_002A43F0
     /* 1A4A08 002A4888 0000A0FF */  sd         $zero, 0x0($sp)
     /* 1A4A0C 002A488C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 1A4A10 002A4890 0001A1C7 */  lwc1       $f1, 0x100($sp)
-    /* 1A4A14 002A4894 24080A0C */  jal        func_00282090
+    /* 1A4A14 002A4894 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 1A4A18 002A4898 010B0046 */   sub.s     $f12, $f1, $f0
     /* 1A4A1C 002A489C D2004010 */  beqz       $v0, .L002A4BE8
     /* 1A4A20 002A48A0 00000000 */   nop
@@ -585,7 +585,7 @@ glabel func_002A43F0
     /* 1A4DF4 002A4C74 7C00023C */  lui        $v0, %hi(D_007C1C10)
     /* 1A4DF8 002A4C78 00190300 */  sll        $v1, $v1, 4
     /* 1A4DFC 002A4C7C 101C4224 */  addiu      $v0, $v0, %lo(D_007C1C10)
-    /* 1A4E00 002A4C80 BC940A0C */  jal        func_002A52F0
+    /* 1A4E00 002A4C80 BC940A0C */  jal        ProcessVerticalLineUsingCache__12CPointLightsF7CVectorPf
     /* 1A4E04 002A4C84 21204300 */   addu      $a0, $v0, $v1
     /* 1A4E08 002A4C88 81014010 */  beqz       $v0, .L002A5290
     /* 1A4E0C 002A4C8C 00000000 */   nop

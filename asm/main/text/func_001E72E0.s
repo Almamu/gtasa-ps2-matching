@@ -43,7 +43,7 @@ glabel func_001E72E0
     /* E74D8 001E7358 067E0046 */  mov.s      $f24, $f15
     /* E74DC 001E735C 1802A2A7 */  sh         $v0, 0x218($sp)
     /* E74E0 001E7360 C6850046 */  mov.s      $f23, $f16
-    /* E74E4 001E7364 D240150C */  jal        func_00550348
+    /* E74E4 001E7364 D240150C */  jal        rand
     /* E74E8 001E7368 868D0046 */   mov.s     $f22, $f17
     /* E74EC 001E736C FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* E74F0 001E7370 2D208002 */  daddu      $a0, $s4, $zero
@@ -65,7 +65,7 @@ glabel func_001E72E0
     /* E7530 001E73B0 42050046 */  mul.s      $f21, $f0, $f0
     /* E7534 001E73B4 D000A2AF */  sw         $v0, 0xD0($sp)
     /* E7538 001E73B8 06DB0046 */  mov.s      $f12, $f27
-    /* E753C 001E73BC 6CAF070C */  jal        func_001EBDB0
+    /* E753C 001E73BC 6CAF070C */  jal        FindRegionForCoors__9CPathFindFff
     /* E7540 001E73C0 46D30046 */   mov.s     $f13, $f26
     /* E7544 001E73C4 F6020010 */  b          .L001E7FA0
     /* E7548 001E73C8 2DB84000 */   daddu     $s7, $v0, $zero
@@ -79,7 +79,7 @@ glabel func_001E72E0
     /* E7564 001E73E4 E411628C */  lw         $v0, 0x11E4($v1)
     /* E7568 001E73E8 EB024010 */  beqz       $v0, .L001E7F98
     /* E756C 001E73EC 00000000 */   nop
-    /* E7570 001E73F0 D240150C */  jal        func_00550348
+    /* E7570 001E73F0 D240150C */  jal        rand
     /* E7574 001E73F4 00000000 */   nop
     /* E7578 001E73F8 83410200 */  sra        $t0, $v0, 6
     /* E757C 001E73FC C001A527 */  addiu      $a1, $sp, 0x1C0
@@ -370,7 +370,7 @@ glabel func_001E72E0
     /* E79E0 001E7860 C3010010 */  b          .L001E7F70
     /* E79E4 001E7864 E000A0AF */   sw        $zero, 0xE0($sp)
   .L001E7868:
-    /* E79E8 001E7868 D240150C */  jal        func_00550348
+    /* E79E8 001E7868 D240150C */  jal        rand
     /* E79EC 001E786C 00000000 */   nop
     /* E79F0 001E7870 FF004330 */  andi       $v1, $v0, 0xFF
     /* E79F4 001E7874 003E073C */  lui        $a3, (0x3E000000 >> 16)
@@ -791,7 +791,7 @@ glabel func_001E72E0
     /* E8004 001E7E84 34001646 */  c.lt.s     $f0, $f22
     /* E8008 001E7E88 35000045 */  bc1f       .L001E7F60
     /* E800C 001E7E8C 00000000 */   nop
-    /* E8010 001E7E90 D240150C */  jal        func_00550348
+    /* E8010 001E7E90 D240150C */  jal        rand
     /* E8014 001E7E94 00000000 */   nop
     /* E8018 001E7E98 01004230 */  andi       $v0, $v0, 0x1
     /* E801C 001E7E9C 30004010 */  beqz       $v0, .L001E7F60
@@ -823,7 +823,7 @@ glabel func_001E72E0
     /* E8080 001E7F00 0802A0C7 */  lwc1       $f0, 0x208($sp)
     /* E8084 001E7F04 0002ACC7 */  lwc1       $f12, 0x200($sp)
     /* E8088 001E7F08 0402ADC7 */  lwc1       $f13, 0x204($sp)
-    /* E808C 001E7F0C 281B0A0C */  jal        func_00286CA0
+    /* E808C 001E7F0C 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* E8090 001E7F10 800B0046 */   add.s     $f14, $f1, $f0
     /* E8094 001E7F14 1F02A293 */  lbu        $v0, 0x21F($sp)
     /* E8098 001E7F18 11004010 */  beqz       $v0, .L001E7F60

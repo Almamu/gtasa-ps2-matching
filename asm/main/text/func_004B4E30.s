@@ -23,7 +23,7 @@ glabel func_004B4E30
     /* 3B4FD8 004B4E58 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B4FDC 004B4E5C D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L004B4E60:
-    /* 3B4FE0 004B4E60 D240150C */  jal        func_00550348
+    /* 3B4FE0 004B4E60 D240150C */  jal        rand
     /* 3B4FE4 004B4E64 00000000 */   nop
     /* 3B4FE8 004B4E68 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3B4FEC 004B4E6C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -62,9 +62,9 @@ glabel func_004B4E30
     /* 3B5060 004B4EE0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B5064 004B4EE4 55000524 */   addiu     $a1, $zero, 0x55
     /* 3B5068 004B4EE8 140022AE */  sw         $v0, 0x14($s1)
-    /* 3B506C 004B4EEC 4B00053C */  lui        $a1, %hi(func_004B4F20)
+    /* 3B506C 004B4EEC 4B00053C */  lui        $a1, %hi(FinishAnimCB__22CTaskInteriorSitAtDeskFP21CAnimBlendAssociationPv)
     /* 3B5070 004B4EF0 1400248E */  lw         $a0, 0x14($s1)
-    /* 3B5074 004B4EF4 204FA524 */  addiu      $a1, $a1, %lo(func_004B4F20)
+    /* 3B5074 004B4EF4 204FA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__22CTaskInteriorSitAtDeskFP21CAnimBlendAssociationPv)
     /* 3B5078 004B4EF8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B507C 004B4EFC 2D302002 */   daddu     $a2, $s1, $zero
     /* 3B5080 004B4F00 2000BFDF */  ld         $ra, 0x20($sp)

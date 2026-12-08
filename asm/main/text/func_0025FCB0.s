@@ -33,7 +33,7 @@ glabel func_0025FCB0
     /* 15FE80 0025FD00 3800A0E7 */  swc1       $f0, 0x38($sp)
     /* 15FE84 0025FD04 100000C6 */  lwc1       $f0, 0x10($s0)
     /* 15FE88 0025FD08 14000DC6 */  lwc1       $f13, 0x14($s0)
-    /* 15FE8C 0025FD0C 0AED140C */  jal        func_0053B428
+    /* 15FE8C 0025FD0C 0AED140C */  jal        atan2f
     /* 15FE90 0025FD10 07030046 */   neg.s     $f12, $f0
     /* 15FE94 0025FD14 3C00A0E7 */  swc1       $f0, 0x3C($sp)
     /* 15FE98 0025FD18 3000A327 */  addiu      $v1, $sp, 0x30

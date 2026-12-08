@@ -80,7 +80,7 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AF44 0028ADC4 4000398F */  lw         $t9, 0x40($t9)
     /* 18AF48 0028ADC8 09F82003 */  jalr       $t9
     /* 18AF4C 0028ADCC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18AF50 0028ADD0 0828040C */  jal        func_0010A020
+    /* 18AF50 0028ADD0 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 18AF54 0028ADD4 2D204000 */   daddu     $a0, $v0, $zero
   .L0028ADD8:
     /* 18AF58 0028ADD8 2900053C */  lui        $a1, %hi(func_0028AC40)

@@ -19,7 +19,7 @@ glabel func_00439C50
     /* 339DE8 00439C68 01004230 */  andi       $v0, $v0, 0x1
     /* 339DEC 00439C6C 3B004010 */  beqz       $v0, .L00439D5C
     /* 339DF0 00439C70 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 339DF4 00439C74 6073060C */  jal        func_0019CD80
+    /* 339DF4 00439C74 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 339DF8 00439C78 2D200002 */   daddu     $a0, $s0, $zero
     /* 339DFC 00439C7C 0C00228E */  lw         $v0, 0xC($s1)
     /* 339E00 00439C80 39004010 */  beqz       $v0, .L00439D68
@@ -41,8 +41,8 @@ glabel func_00439C50
     /* 339E38 00439CB8 080080E4 */  swc1       $f0, 0x8($a0)
     /* 339E3C 00439CBC 1000228E */  lw         $v0, 0x10($s1)
     /* 339E40 00439CC0 ECCA0A0C */  jal        func_002B2BB0
-    /* 339E44 00439CC4 A80982AF */   sw        $v0, %gp_rel(D_0066BB98)($gp)
-    /* 339E48 00439CC8 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 339E44 00439CC4 A80982AF */   sw        $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
+    /* 339E48 00439CC8 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 339E4C 00439CCC 1000248E */  lw         $a0, 0x10($s1)
     /* 339E50 00439CD0 09000224 */  addiu      $v0, $zero, 0x9
     /* 339E54 00439CD4 CC05838C */  lw         $v1, 0x5CC($a0)

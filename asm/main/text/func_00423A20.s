@@ -21,9 +21,9 @@ glabel func_00423A20
     /* 323BC0 00423A40 1B000010 */  b          .L00423AB0
     /* 323BC4 00423A44 2D100000 */   daddu     $v0, $zero, $zero
   .L00423A48:
-    /* 323BC8 00423A48 8400023C */  lui        $v0, %hi(D_0083EFF0)
+    /* 323BC8 00423A48 8400023C */  lui        $v0, %hi(ms_taskSequence__14CTaskSequences)
     /* 323BCC 00423A4C 80190300 */  sll        $v1, $v1, 6
-    /* 323BD0 00423A50 F0EF4224 */  addiu      $v0, $v0, %lo(D_0083EFF0)
+    /* 323BD0 00423A50 F0EF4224 */  addiu      $v0, $v0, %lo(ms_taskSequence__14CTaskSequences)
     /* 323BD4 00423A54 10000626 */  addiu      $a2, $s0, 0x10
     /* 323BD8 00423A58 21204300 */  addu       $a0, $v0, $v1
     /* 323BDC 00423A5C D87C100C */  jal        func_0041F360

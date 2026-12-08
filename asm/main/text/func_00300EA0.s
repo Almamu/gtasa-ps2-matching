@@ -13,7 +13,7 @@ glabel func_00300EA0
     /* 201020 00300EA0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 201024 00300EA4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 201028 00300EA8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 20102C 00300EAC 640F838F */  lw         $v1, %gp_rel(D_0066C154)($gp)
+    /* 20102C 00300EAC 640F838F */  lw         $v1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 201030 00300EB0 0400628C */  lw         $v0, 0x4($v1)
     /* 201034 00300EB4 21104400 */  addu       $v0, $v0, $a0
     /* 201038 00300EB8 00004290 */  lbu        $v0, 0x0($v0)
@@ -35,7 +35,7 @@ glabel func_00300EA0
     /* 201070 00300EF0 16190D0C */  jal        func_00346458
     /* 201074 00300EF4 00000000 */   nop
   .L00300EF8:
-    /* 201078 00300EF8 640F848F */  lw         $a0, %gp_rel(D_0066C154)($gp)
+    /* 201078 00300EF8 640F848F */  lw         $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 20107C 00300EFC 0400828C */  lw         $v0, 0x4($a0)
     /* 201080 00300F00 21105000 */  addu       $v0, $v0, $s0
     /* 201084 00300F04 00004290 */  lbu        $v0, 0x0($v0)

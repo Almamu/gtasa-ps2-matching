@@ -19,7 +19,7 @@ glabel func_003C7C10
     /* 2C7DA8 003C7C28 2D90C000 */  daddu      $s2, $a2, $zero
     /* 2C7DAC 003C7C2C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2C7DB0 003C7C30 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 2C7DB4 003C7C34 F4AC040C */  jal        func_0012B3D0
+    /* 2C7DB4 003C7C34 F4AC040C */  jal        __ct__12CBoundingBoxFv
     /* 2C7DB8 003C7C38 0000B07F */   sq        $s0, 0x0($sp)
     /* 2C7DBC 003C7C3C 5000A427 */  addiu      $a0, $sp, 0x50
     /* 2C7DC0 003C7C40 2D286002 */  daddu      $a1, $s3, $zero

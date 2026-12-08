@@ -19,7 +19,7 @@ glabel func_0046C990
     /* 36CB28 0046C9A8 2D90A000 */  daddu      $s2, $a1, $zero
     /* 36CB2C 0046C9AC FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 36CB30 0046C9B0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 36CB34 0046C9B4 5C90090C */  jal        func_00264170
+    /* 36CB34 0046C9B4 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36CB38 0046C9B8 C8001124 */   addiu     $s1, $zero, 0xC8
     /* 36CB3C 0046C9BC 2D804000 */  daddu      $s0, $v0, $zero
     /* 36CB40 0046C9C0 2D206002 */  daddu      $a0, $s3, $zero
@@ -168,7 +168,7 @@ glabel func_0046C990
     /* 36CD4C 0046CBCC 68004424 */   addiu     $a0, $v0, 0x68
     /* 36CD50 0046CBD0 2D206002 */  daddu      $a0, $s3, $zero
     /* 36CD54 0046CBD4 2D304002 */  daddu      $a2, $s2, $zero
-    /* 36CD58 0046CBD8 8CB4110C */  jal        func_0046D230
+    /* 36CD58 0046CBD8 8CB4110C */  jal        CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed
     /* 36CD5C 0046CBDC A5010524 */   addiu     $a1, $zero, 0x1A5
     /* 36CD60 0046CBE0 2D804000 */  daddu      $s0, $v0, $zero
     /* 36CD64 0046CBE4 5000A427 */  addiu      $a0, $sp, 0x50
@@ -178,7 +178,7 @@ glabel func_0046C990
     /* 36CD74 0046CBF4 2D100002 */   daddu     $v0, $s0, $zero
   .L0046CBF8:
     /* 36CD78 0046CBF8 2D282002 */  daddu      $a1, $s1, $zero
-    /* 36CD7C 0046CBFC 8CB4110C */  jal        func_0046D230
+    /* 36CD7C 0046CBFC 8CB4110C */  jal        CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed
     /* 36CD80 0046CC00 2D304002 */   daddu     $a2, $s2, $zero
     /* 36CD84 0046CC04 2D804000 */  daddu      $s0, $v0, $zero
   .L0046CC08:

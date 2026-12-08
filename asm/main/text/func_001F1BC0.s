@@ -10,12 +10,12 @@
 nonmatching func_001F1BC0, 0x64
 
 glabel func_001F1BC0
-    /* F1D40 001F1BC0 0C04838F */  lw         $v1, %gp_rel(D_0066B5FC)($gp)
+    /* F1D40 001F1BC0 0C04838F */  lw         $v1, %gp_rel(NumPlayBackFiles__17CVehicleRecording)($gp)
     /* F1D44 001F1BC4 2A080300 */  slt        $at, $zero, $v1
     /* F1D48 001F1BC8 0D002010 */  beqz       $at, .L001F1C00
     /* F1D4C 001F1BCC 2D300000 */   daddu     $a2, $zero, $zero
-    /* F1D50 001F1BD0 6B00053C */  lui        $a1, %hi(D_006AA710)
-    /* F1D54 001F1BD4 10A7A524 */  addiu      $a1, $a1, %lo(D_006AA710)
+    /* F1D50 001F1BD0 6B00053C */  lui        $a1, %hi(StreamingArray__17CVehicleRecording)
+    /* F1D54 001F1BD4 10A7A524 */  addiu      $a1, $a1, %lo(StreamingArray__17CVehicleRecording)
   .L001F1BD8:
     /* F1D58 001F1BD8 0000A28C */  lw         $v0, 0x0($a1)
     /* F1D5C 001F1BDC 04008214 */  bne        $a0, $v0, .L001F1BF0

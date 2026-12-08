@@ -17,7 +17,7 @@ glabel FindTxdSlot__9CTxdStoreFPCc
     /* 2010E0 00300F60 6C0F848F */  lw         $a0, %gp_rel(D_0066C15C)($gp)
     /* 2010E4 00300F64 1C008004 */  bltz       $a0, .L00300FD8
     /* 2010E8 00300F68 2D408000 */   daddu     $t0, $a0, $zero
-    /* 2010EC 00300F6C 640F858F */  lw         $a1, %gp_rel(D_0066C154)($gp)
+    /* 2010EC 00300F6C 640F858F */  lw         $a1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 2010F0 00300F70 40180400 */  sll        $v1, $a0, 1
     /* 2010F4 00300F74 21186400 */  addu       $v1, $v1, $a0
     /* 2010F8 00300F78 80300300 */  sll        $a2, $v1, 2
@@ -49,7 +49,7 @@ glabel FindTxdSlot__9CTxdStoreFPCc
     /* 201150 00300FD0 EDFF0105 */  bgez       $t0, .L00300F88
     /* 201154 00300FD4 F4FFC624 */   addiu     $a2, $a2, -0xC
   .L00300FD8:
-    /* 201158 00300FD8 640F868F */  lw         $a2, %gp_rel(D_0066C154)($gp)
+    /* 201158 00300FD8 640F868F */  lw         $a2, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 20115C 00300FDC 01008824 */  addiu      $t0, $a0, 0x1
     /* 201160 00300FE0 0800C38C */  lw         $v1, 0x8($a2)
     /* 201164 00300FE4 2A080301 */  slt        $at, $t0, $v1

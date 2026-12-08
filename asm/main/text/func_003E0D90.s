@@ -18,7 +18,7 @@ glabel func_003E0D90
     /* 2E0F24 003E0DA4 2D908000 */  daddu      $s2, $a0, $zero
     /* 2E0F28 003E0DA8 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2E0F2C 003E0DAC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2E0F30 003E0DB0 9877060C */  jal        func_0019DE60
+    /* 2E0F30 003E0DB0 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E0F34 003E0DB4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2E0F38 003E0DB8 03004014 */  bnez       $v0, .L003E0DC8
     /* 2E0F3C 003E0DBC 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_003E0D90
     /* 2E0FF0 003E0E70 06004010 */  beqz       $v0, .L003E0E8C
     /* 2E0FF4 003E0E74 00000000 */   nop
     /* 2E0FF8 003E0E78 1400458E */  lw         $a1, 0x14($s2)
-    /* 2E0FFC 003E0E7C 583A120C */  jal        func_0048E960
+    /* 2E0FFC 003E0E7C 583A120C */  jal        IsLeader__19CPedGroupMembershipCFPC4CPed
     /* 2E1000 003E0E80 08004424 */   addiu     $a0, $v0, 0x8
     /* 2E1004 003E0E84 03004014 */  bnez       $v0, .L003E0E94
     /* 2E1008 003E0E88 00000000 */   nop

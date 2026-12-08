@@ -11,7 +11,7 @@ nonmatching func_00580DA0, 0xC
 
 glabel func_00580DA0
     /* 480F20 00580DA0 8800043C */  lui        $a0, %hi(D_00881A40)
-    /* 480F24 00580DA4 10941508 */  j          func_00565040
+    /* 480F24 00580DA4 10941508 */  j          ResetStatistics__20CAERadioTrackManagerFv
     /* 480F28 00580DA8 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
 endlabel func_00580DA0
     /* 480F2C 00580DAC 00000000 */  nop

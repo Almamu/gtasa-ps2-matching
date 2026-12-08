@@ -40,10 +40,10 @@ glabel func_004C37A0
     /* 3C3984 004C3804 1400048E */  lw         $a0, 0x14($s0)
     /* 3C3988 004C3808 06008010 */  beqz       $a0, .L004C3824
     /* 3C398C 004C380C 01000224 */   addiu     $v0, $zero, 0x1
-    /* 3C3990 004C3810 4C00053C */  lui        $a1, %hi(func_004C3930)
+    /* 3C3990 004C3810 4C00053C */  lui        $a1, %hi(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
     /* 3C3994 004C3814 2D300002 */  daddu      $a2, $s0, $zero
     /* 3C3998 004C3818 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
-    /* 3C399C 004C381C 3039A524 */   addiu     $a1, $a1, %lo(func_004C3930)
+    /* 3C399C 004C381C 3039A524 */   addiu     $a1, $a1, %lo(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
     /* 3C39A0 004C3820 01000224 */  addiu      $v0, $zero, 0x1
   .L004C3824:
     /* 3C39A4 004C3824 3B000010 */  b          .L004C3914
@@ -59,9 +59,9 @@ glabel func_004C37A0
     /* 3C39C8 004C3848 5C2A040C */  jal        func_0010A970
     /* 3C39CC 004C384C 00000000 */   nop
     /* 3C39D0 004C3850 1400028E */  lw         $v0, 0x14($s0)
-    /* 3C39D4 004C3854 4C00053C */  lui        $a1, %hi(func_004C3930)
+    /* 3C39D4 004C3854 4C00053C */  lui        $a1, %hi(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
     /* 3C39D8 004C3858 0041033C */  lui        $v1, (0x41000000 >> 16)
-    /* 3C39DC 004C385C 3039A524 */  addiu      $a1, $a1, %lo(func_004C3930)
+    /* 3C39DC 004C385C 3039A524 */  addiu      $a1, $a1, %lo(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
     /* 3C39E0 004C3860 140040AC */  sw         $zero, 0x14($v0)
     /* 3C39E4 004C3864 1400028E */  lw         $v0, 0x14($s0)
     /* 3C39E8 004C3868 180043AC */  sw         $v1, 0x18($v0)
@@ -86,9 +86,9 @@ glabel func_004C37A0
     /* 3C3A30 004C38B0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3C3A34 004C38B4 1800248E */   lw        $a0, 0x18($s1)
     /* 3C3A38 004C38B8 140002AE */  sw         $v0, 0x14($s0)
-    /* 3C3A3C 004C38BC 4C00053C */  lui        $a1, %hi(func_004C3930)
+    /* 3C3A3C 004C38BC 4C00053C */  lui        $a1, %hi(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
     /* 3C3A40 004C38C0 1400038E */  lw         $v1, 0x14($s0)
-    /* 3C3A44 004C38C4 3039A524 */  addiu      $a1, $a1, %lo(func_004C3930)
+    /* 3C3A44 004C38C4 3039A524 */  addiu      $a1, $a1, %lo(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
     /* 3C3A48 004C38C8 2A006294 */  lhu        $v0, 0x2A($v1)
     /* 3C3A4C 004C38CC 04004234 */  ori        $v0, $v0, 0x4
     /* 3C3A50 004C38D0 2A0062A4 */  sh         $v0, 0x2A($v1)

@@ -53,7 +53,7 @@ glabel func_001ABD60
     /* ABF78 001ABDF8 C1004010 */  beqz       $v0, .L001AC100
     /* ABF7C 001ABDFC 00000000 */   nop
   .L001ABE00:
-    /* ABF80 001ABE00 D240150C */  jal        func_00550348
+    /* ABF80 001ABE00 D240150C */  jal        rand
     /* ABF84 001ABE04 00000000 */   nop
     /* ABF88 001ABE08 05000524 */  addiu      $a1, $zero, 0x5
     /* ABF8C 001ABE0C 04000324 */  addiu      $v1, $zero, 0x4
@@ -160,7 +160,7 @@ glabel func_001ABD60
     /* AC0E8 001ABF68 4D000010 */  b          .L001AC0A0
     /* AC0EC 001ABF6C 08001124 */   addiu     $s1, $zero, 0x8
   .L001ABF70:
-    /* AC0F0 001ABF70 D240150C */  jal        func_00550348
+    /* AC0F0 001ABF70 D240150C */  jal        rand
     /* AC0F4 001ABF74 00000000 */   nop
     /* AC0F8 001ABF78 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* AC0FC 001ABF7C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -179,7 +179,7 @@ glabel func_001ABD60
     /* AC130 001ABFB0 21004128 */  slti       $at, $v0, 0x21
     /* AC134 001ABFB4 3A002010 */  beqz       $at, .L001AC0A0
     /* AC138 001ABFB8 00000000 */   nop
-    /* AC13C 001ABFBC D240150C */  jal        func_00550348
+    /* AC13C 001ABFBC D240150C */  jal        rand
     /* AC140 001ABFC0 00000000 */   nop
     /* AC144 001ABFC4 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* AC148 001ABFC8 C842043C */  lui        $a0, (0x42C80000 >> 16)
@@ -343,7 +343,7 @@ glabel func_001ABD60
     /* AC384 001AC204 00000000 */   nop
     /* AC388 001AC208 25004010 */  beqz       $v0, .L001AC2A0
     /* AC38C 001AC20C 2D884000 */   daddu     $s1, $v0, $zero
-    /* AC390 001AC210 D240150C */  jal        func_00550348
+    /* AC390 001AC210 D240150C */  jal        rand
     /* AC394 001AC214 00000000 */   nop
     /* AC398 001AC218 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* AC39C 001AC21C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -394,7 +394,7 @@ glabel func_001ABD60
     /* AC44C 001AC2CC 00608344 */  mtc1       $v1, $f12
     /* AC450 001AC2D0 2D280000 */  daddu      $a1, $zero, $zero
     /* AC454 001AC2D4 01000624 */  addiu      $a2, $zero, 0x1
-    /* AC458 001AC2D8 F062100C */  jal        func_00418BC0
+    /* AC458 001AC2D8 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* AC45C 001AC2DC 2D380000 */   daddu     $a3, $zero, $zero
   .L001AC2E0:
     /* AC460 001AC2E0 2D284000 */  daddu      $a1, $v0, $zero
@@ -421,7 +421,7 @@ glabel func_001ABD60
     /* AC4AC 001AC32C 16000224 */   addiu     $v0, $zero, 0x16
     /* AC4B0 001AC330 27000216 */  bne        $s0, $v0, .L001AC3D0
     /* AC4B4 001AC334 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* AC4B8 001AC338 4C90090C */  jal        func_00264130
+    /* AC4B8 001AC338 4C90090C */  jal        FindPlayerPed__Fi
     /* AC4BC 001AC33C 00000000 */   nop
     /* AC4C0 001AC340 2D284000 */  daddu      $a1, $v0, $zero
     /* AC4C4 001AC344 B0990F0C */  jal        func_003E66C0
@@ -433,7 +433,7 @@ glabel func_001ABD60
     /* AC4DC 001AC35C B404628E */  lw         $v0, 0x4B4($s3)
     /* AC4E0 001AC360 2CB60F0C */  jal        func_003ED8B0
     /* AC4E4 001AC364 68004424 */   addiu     $a0, $v0, 0x68
-    /* AC4E8 001AC368 D240150C */  jal        func_00550348
+    /* AC4E8 001AC368 D240150C */  jal        rand
     /* AC4EC 001AC36C 00000000 */   nop
     /* AC4F0 001AC370 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* AC4F4 001AC374 8047033C */  lui        $v1, (0x47800000 >> 16)

@@ -18,7 +18,7 @@ glabel func_001A6610
     /* A67A4 001A6624 2D888000 */  daddu      $s1, $a0, $zero
     /* A67A8 001A6628 2D80A000 */  daddu      $s0, $a1, $zero
     /* A67AC 001A662C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* A67B0 001A6630 B48F090C */  jal        func_00263ED0
+    /* A67B0 001A6630 B48F090C */  jal        FindPlayerVehicle__Fib
     /* A67B4 001A6634 2D280000 */   daddu     $a1, $zero, $zero
     /* A67B8 001A6638 46004014 */  bnez       $v0, .L001A6754
     /* A67BC 001A663C 2D200002 */   daddu     $a0, $s0, $zero
@@ -106,7 +106,7 @@ glabel func_001A6610
     /* A68DC 001A675C 01006330 */  andi       $v1, $v1, 0x1
     /* A68E0 001A6760 6C006014 */  bnez       $v1, .L001A6914
     /* A68E4 001A6764 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* A68E8 001A6768 B48F090C */  jal        func_00263ED0
+    /* A68E8 001A6768 B48F090C */  jal        FindPlayerVehicle__Fib
     /* A68EC 001A676C 2D280000 */   daddu     $a1, $zero, $zero
     /* A68F0 001A6770 31004014 */  bnez       $v0, .L001A6838
     /* A68F4 001A6774 2D200002 */   daddu     $a0, $s0, $zero
@@ -194,7 +194,7 @@ glabel func_001A6610
     /* A6A18 001A6898 08000324 */  addiu      $v1, $zero, 0x8
     /* A6A1C 001A689C 1A008314 */  bne        $a0, $v1, .L001A6908
     /* A6A20 001A68A0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* A6A24 001A68A4 4C90090C */  jal        func_00264130
+    /* A6A24 001A68A4 4C90090C */  jal        FindPlayerPed__Fi
     /* A6A28 001A68A8 00000000 */   nop
     /* A6A2C 001A68AC B804428C */  lw         $v0, 0x4B8($v0)
     /* A6A30 001A68B0 03004010 */  beqz       $v0, .L001A68C0

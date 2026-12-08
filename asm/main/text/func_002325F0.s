@@ -12,10 +12,10 @@ nonmatching func_002325F0, 0x64
 glabel func_002325F0
     /* 132770 002325F0 1D008590 */  lbu        $a1, 0x1D($a0)
     /* 132774 002325F4 FEFF0724 */  addiu      $a3, $zero, -0x2
-    /* 132778 002325F8 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 132778 002325F8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 13277C 002325FC 01000864 */  daddiu     $t0, $zero, 0x1
     /* 132780 00232600 01000630 */  andi       $a2, $zero, 0x1
-    /* 132784 00232604 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 132784 00232604 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 132788 00232608 2428A700 */  and        $a1, $a1, $a3
     /* 13278C 0023260C 2528A800 */  or         $a1, $a1, $t0
     /* 132790 00232610 1D0085A0 */  sb         $a1, 0x1D($a0)

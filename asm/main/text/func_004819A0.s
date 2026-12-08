@@ -127,7 +127,7 @@ glabel func_004819A0
     /* 381CC4 00481B44 00000000 */  nop
   .L00481B48:
     /* 381CC8 00481B48 0000058E */  lw         $a1, 0x0($s0)
-    /* 381CCC 00481B4C E416100C */  jal        func_00405B90
+    /* 381CCC 00481B4C E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed
     /* 381CD0 00481B50 2D204000 */   daddu     $a0, $v0, $zero
     /* 381CD4 00481B54 00000000 */  nop
   .L00481B58:

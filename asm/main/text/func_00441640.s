@@ -35,7 +35,7 @@ glabel func_00441640
     /* 341818 00441698 2D204002 */   daddu     $a0, $s2, $zero
     /* 34181C 0044169C 0E004010 */  beqz       $v0, .L004416D8
     /* 341820 004416A0 2D282002 */   daddu     $a1, $s1, $zero
-    /* 341824 004416A4 20AF050C */  jal        func_0016BC80
+    /* 341824 004416A4 20AF050C */  jal        CanPedOpenLocks__8CVehicleCFPC4CPed
     /* 341828 004416A8 2D204002 */   daddu     $a0, $s2, $zero
     /* 34182C 004416AC 0A004010 */  beqz       $v0, .L004416D8
     /* 341830 004416B0 00000000 */   nop

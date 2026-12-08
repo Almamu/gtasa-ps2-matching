@@ -346,7 +346,7 @@ glabel func_0015F1F0
     /* 5F860 0015F6E0 1001A0AF */  sw         $zero, 0x110($sp)
     /* 5F864 0015F6E4 1401A0AF */  sw         $zero, 0x114($sp)
     /* 5F868 0015F6E8 1801A0AF */  sw         $zero, 0x118($sp)
-    /* 5F86C 0015F6EC 4CFE0C0C */  jal        func_0033F930
+    /* 5F86C 0015F6EC 4CFE0C0C */  jal        RwFrameGetLTM
     /* 5F870 0015F6F0 1006648C */   lw        $a0, 0x610($v1)
     /* 5F874 0015F6F4 300040C4 */  lwc1       $f0, 0x30($v0)
     /* 5F878 0015F6F8 2001A0E7 */  swc1       $f0, 0x120($sp)
@@ -358,18 +358,18 @@ glabel func_0015F1F0
     /* 5F890 0015F710 7C3B040C */  jal        func_0010EDF0
     /* 5F894 0015F714 7000A427 */   addiu     $a0, $sp, 0x70
     /* 5F898 0015F718 2001A2C7 */  lwc1       $f2, 0x120($sp)
-    /* 5F89C 0015F71C 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 5F89C 0015F71C 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 5F8A0 0015F720 2401A1C7 */  lwc1       $f1, 0x124($sp)
     /* 5F8A4 0015F724 5F00053C */  lui        $a1, %hi(D_005F7D10)
     /* 5F8A8 0015F728 2801A0C7 */  lwc1       $f0, 0x128($sp)
-    /* 5F8AC 0015F72C 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 5F8AC 0015F72C 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 5F8B0 0015F730 107DA524 */  addiu      $a1, $a1, %lo(D_005F7D10)
     /* 5F8B4 0015F734 1001A627 */  addiu      $a2, $sp, 0x110
     /* 5F8B8 0015F738 7000A727 */  addiu      $a3, $sp, 0x70
     /* 5F8BC 0015F73C 2D400000 */  daddu      $t0, $zero, $zero
     /* 5F8C0 0015F740 A000A2E7 */  swc1       $f2, 0xA0($sp)
     /* 5F8C4 0015F744 A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* 5F8C8 0015F748 88510F0C */  jal        func_003D4620
+    /* 5F8C8 0015F748 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 5F8CC 0015F74C A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* 5F8D0 0015F750 80181100 */  sll        $v1, $s1, 2
     /* 5F8D4 0015F754 21187000 */  addu       $v1, $v1, $s0
@@ -377,7 +377,7 @@ glabel func_0015F1F0
     /* 5F8DC 0015F75C 6806648C */  lw         $a0, 0x668($v1)
     /* 5F8E0 0015F760 0D008010 */  beqz       $a0, .L0015F798
     /* 5F8E4 0015F764 00000000 */   nop
-    /* 5F8E8 0015F768 80550F0C */  jal        func_003D5600
+    /* 5F8E8 0015F768 80550F0C */  jal        Play__10FxSystem_cFv
     /* 5F8EC 0015F76C 00000000 */   nop
     /* 5F8F0 0015F770 80101100 */  sll        $v0, $s1, 2
     /* 5F8F4 0015F774 21105000 */  addu       $v0, $v0, $s0
@@ -418,13 +418,13 @@ glabel func_0015F1F0
     /* 5F978 0015F7F8 00000000 */   nop
     /* 5F97C 0015F7FC 80101100 */  sll        $v0, $s1, 2
     /* 5F980 0015F800 21105000 */  addu       $v0, $v0, $s0
-    /* 5F984 0015F804 80550F0C */  jal        func_003D5600
+    /* 5F984 0015F804 80550F0C */  jal        Play__10FxSystem_cFv
     /* 5F988 0015F808 6806448C */   lw        $a0, 0x668($v0)
     /* 5F98C 0015F80C 00000000 */  nop
   .L0015F810:
     /* 5F990 0015F810 C0101100 */  sll        $v0, $s1, 3
     /* 5F994 0015F814 21105000 */  addu       $v0, $v0, $s0
-    /* 5F998 0015F818 4CFE0C0C */  jal        func_0033F930
+    /* 5F998 0015F818 4CFE0C0C */  jal        RwFrameGetLTM
     /* 5F99C 0015F81C 1006448C */   lw        $a0, 0x610($v0)
     /* 5F9A0 0015F820 300040C4 */  lwc1       $f0, 0x30($v0)
     /* 5F9A4 0015F824 2001A0E7 */  swc1       $f0, 0x120($sp)
@@ -468,7 +468,7 @@ glabel func_0015F1F0
     /* 5FA34 0015F8B4 00000000 */  nop
   .L0015F8B8:
     /* 5FA38 0015F8B8 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 5FA3C 0015F8BC E83A040C */  jal        func_0010EBA0
+    /* 5FA3C 0015F8BC E83A040C */  jal        __dt__7CMatrixFv
     /* 5FA40 0015F8C0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 5FA44 0015F8C4 01003126 */  addiu      $s1, $s1, 0x1
   .L0015F8C8:
@@ -486,7 +486,7 @@ glabel func_0015F1F0
     /* 5FA74 0015F8F4 34CD050C */  jal        func_001734D0
     /* 5FA78 0015F8F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 5FA7C 0015F8FC B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 5FA80 0015F900 E83A040C */  jal        func_0010EBA0
+    /* 5FA80 0015F900 E83A040C */  jal        __dt__7CMatrixFv
     /* 5FA84 0015F904 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 5FA88 0015F908 6000BFDF */  ld         $ra, 0x60($sp)
     /* 5FA8C 0015F90C 0000B4C7 */  lwc1       $f20, 0x0($sp)

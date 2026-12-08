@@ -43,10 +43,10 @@ glabel func_0042E5B0
     /* 32E7A4 0042E624 8E030524 */   addiu     $a1, $zero, 0x38E
     /* 32E7A8 0042E628 1400C58C */  lw         $a1, 0x14($a2)
     /* 32E7AC 0042E62C 00C0023C */  lui        $v0, (0xC0000000 >> 16)
-    /* 32E7B0 0042E630 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 32E7B0 0042E630 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 32E7B4 0042E634 4000A427 */  addiu      $a0, $sp, 0x40
     /* 32E7B8 0042E638 00188244 */  mtc1       $v0, $f3
-    /* 32E7BC 0042E63C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 32E7BC 0042E63C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 32E7C0 0042E640 1000A2C4 */  lwc1       $f2, 0x10($a1)
     /* 32E7C4 0042E644 1400A1C4 */  lwc1       $f1, 0x14($a1)
     /* 32E7C8 0042E648 1800A0C4 */  lwc1       $f0, 0x18($a1)

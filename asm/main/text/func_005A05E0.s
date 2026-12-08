@@ -51,7 +51,7 @@ glabel func_005A05E0
     /* 4A07F0 005A0670 68010224 */  addiu      $v0, $zero, 0x168
     /* 4A07F4 005A0674 8000A2A7 */  sh         $v0, 0x80($sp)
     /* 4A07F8 005A0678 2D200000 */  daddu      $a0, $zero, $zero
-    /* 4A07FC 005A067C 2C65150C */  jal        func_005594B0
+    /* 4A07FC 005A067C 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 4A0800 005A0680 03000524 */   addiu     $a1, $zero, 0x3
     /* 4A0804 005A0684 40200200 */  sll        $a0, $v0, 1
     /* 4A0808 005A0688 40181400 */  sll        $v1, $s4, 1
@@ -171,12 +171,12 @@ glabel func_005A05E0
     /* 4A09B8 005A0838 9200A2A7 */  sh         $v0, 0x92($sp)
     /* 4A09BC 005A083C 00000000 */  nop
   .L005A0840:
-    /* 4A09C0 005A0840 5C90090C */  jal        func_00264170
+    /* 4A09C0 005A0840 5C90090C */  jal        FindPlayerWanted__Fi
     /* 4A09C4 005A0844 2D204002 */   daddu     $a0, $s2, $zero
     /* 4A09C8 005A0848 1C024224 */  addiu      $v0, $v0, 0x21C
     /* 4A09CC 005A084C 04005014 */  bne        $v0, $s0, .L005A0860
     /* 4A09D0 005A0850 2D204002 */   daddu     $a0, $s2, $zero
-    /* 4A09D4 005A0854 4C90090C */  jal        func_00264130
+    /* 4A09D4 005A0854 4C90090C */  jal        FindPlayerPed__Fi
     /* 4A09D8 005A0858 00000000 */   nop
     /* 4A09DC 005A085C 2D884000 */  daddu      $s1, $v0, $zero
   .L005A0860:
@@ -302,7 +302,7 @@ glabel func_005A05E0
   .L005A0A20:
     /* 4A0BA0 005A0A20 2D200002 */  daddu      $a0, $s0, $zero
     /* 4A0BA4 005A0A24 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 4A0BA8 005A0A28 5883160C */  jal        func_005A0D60
+    /* 4A0BA8 005A0A28 5883160C */  jal        PlayPoliceScannerDialogue__27CAEPoliceScannerAudioEntityFP12tScannerSlotP12tScannerSlot
     /* 4A0BAC 005A0A2C 6000A627 */   addiu     $a2, $sp, 0x60
     /* 4A0BB0 005A0A30 07000010 */  b          .L005A0A50
     /* 4A0BB4 005A0A34 00000000 */   nop

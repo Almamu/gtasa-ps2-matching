@@ -37,7 +37,7 @@ glabel func_001B2A90
     /* B2C68 001B2AE8 2D400000 */  daddu      $t0, $zero, $zero
     /* B2C6C 001B2AEC 2D480000 */  daddu      $t1, $zero, $zero
     /* B2C70 001B2AF0 2D500000 */  daddu      $t2, $zero, $zero
-    /* B2C74 001B2AF4 24080A0C */  jal        func_00282090
+    /* B2C74 001B2AF4 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* B2C78 001B2AF8 2D58E000 */   daddu     $t3, $a3, $zero
     /* B2C7C 001B2AFC 04004010 */  beqz       $v0, .L001B2B10
     /* B2C80 001B2B00 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_001B2A90
     /* B2D44 001B2BC4 FE170200 */  dsrl32     $v0, $v0, 31
     /* B2D48 001B2BC8 0B004010 */  beqz       $v0, .L001B2BF8
     /* B2D4C 001B2BCC 00000000 */   nop
-    /* B2D50 001B2BD0 5C480A0C */  jal        func_00292170
+    /* B2D50 001B2BD0 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* B2D54 001B2BD4 00000000 */   nop
     /* B2D58 001B2BD8 F0FF4224 */  addiu      $v0, $v0, -0x10
     /* B2D5C 001B2BDC 02004104 */  bgez       $v0, .L001B2BE8
@@ -103,7 +103,7 @@ glabel func_001B2A90
     /* B2D64 001B2BE4 2D100000 */  daddu      $v0, $zero, $zero
   .L001B2BE8:
     /* B2D68 001B2BE8 1800048E */  lw         $a0, 0x18($s0)
-    /* B2D6C 001B2BEC 58480A0C */  jal        func_00292160
+    /* B2D6C 001B2BEC 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* B2D70 001B2BF0 2D284000 */   daddu     $a1, $v0, $zero
     /* B2D74 001B2BF4 00000000 */  nop
   .L001B2BF8:

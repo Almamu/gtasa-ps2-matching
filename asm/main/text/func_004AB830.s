@@ -16,7 +16,7 @@ glabel func_004AB830
     /* 3AB9BC 004AB83C 2D808000 */  daddu      $s0, $a0, $zero
     /* 3AB9C0 004AB840 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3AB9C4 004AB844 04000426 */   addiu     $a0, $s0, 0x4
-    /* 3AB9C8 004AB848 20500F0C */  jal        func_003D4080
+    /* 3AB9C8 004AB848 20500F0C */  jal        GetNumItems__6List_cFv
     /* 3AB9CC 004AB84C 04000426 */   addiu     $a0, $s0, 0x4
     /* 3AB9D0 004AB850 08000324 */  addiu      $v1, $zero, 0x8
     /* 3AB9D4 004AB854 08004314 */  bne        $v0, $v1, .L004AB878
@@ -24,9 +24,9 @@ glabel func_004AB830
     /* 3AB9DC 004AB85C 18500F0C */  jal        RemoveAll__6List_cFv
     /* 3AB9E0 004AB860 00000000 */   nop
     /* 3AB9E4 004AB864 0000048E */  lw         $a0, 0x0($s0)
-    /* 3AB9E8 004AB868 4A00053C */  lui        $a1, %hi(func_004A52A0)
+    /* 3AB9E8 004AB868 4A00053C */  lui        $a1, %hi(__dt__10Interior_cFv)
     /* 3AB9EC 004AB86C D458150C */  jal        __destroy_new_array
-    /* 3AB9F0 004AB870 A052A524 */   addiu     $a1, $a1, %lo(func_004A52A0)
+    /* 3AB9F0 004AB870 A052A524 */   addiu     $a1, $a1, %lo(__dt__10Interior_cFv)
     /* 3AB9F4 004AB874 000000AE */  sw         $zero, 0x0($s0)
   .L004AB878:
     /* 3AB9F8 004AB878 1000BFDF */  ld         $ra, 0x10($sp)

@@ -34,7 +34,7 @@ glabel func_00177D50
     /* 77F20 00177DA0 09F82003 */  jalr       $t9
     /* 77F24 00177DA4 2D206002 */   daddu     $a0, $s3, $zero
     /* 77F28 00177DA8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 77F2C 00177DAC 34410A0C */  jal        func_002904D0
+    /* 77F2C 00177DAC 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 77F30 00177DB0 2D206002 */   daddu     $a0, $s3, $zero
     /* 77F34 00177DB4 1800848E */  lw         $a0, 0x18($s4)
     /* 77F38 00177DB8 0400138E */  lw         $s3, 0x4($s0)
@@ -83,12 +83,12 @@ glabel func_00177D50
     /* 77FDC 00177E5C 06002012 */  beqz       $s1, .L00177E78
     /* 77FE0 00177E60 2D200002 */   daddu     $a0, $s0, $zero
     /* 77FE4 00177E64 2D200002 */  daddu      $a0, $s0, $zero
-    /* 77FE8 00177E68 DC420A0C */  jal        func_00290B70
+    /* 77FE8 00177E68 DC420A0C */  jal        SetAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 77FEC 00177E6C 02000524 */   addiu     $a1, $zero, 0x2
     /* 77FF0 00177E70 04000010 */  b          .L00177E84
     /* 77FF4 00177E74 8F00A0A3 */   sb        $zero, 0x8F($sp)
   .L00177E78:
-    /* 77FF8 00177E78 DC420A0C */  jal        func_00290B70
+    /* 77FF8 00177E78 DC420A0C */  jal        SetAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 77FFC 00177E7C 01000524 */   addiu     $a1, $zero, 0x1
     /* 78000 00177E80 8F00A0A3 */  sb         $zero, 0x8F($sp)
   .L00177E84:
@@ -102,13 +102,13 @@ glabel func_00177D50
     /* 78020 00177EA0 2900053C */   lui       $a1, %hi(func_00291090)
     /* 78024 00177EA4 2900053C */  lui        $a1, %hi(func_002911E0)
     /* 78028 00177EA8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7802C 00177EAC 90470A0C */  jal        func_00291E40
+    /* 7802C 00177EAC 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 78030 00177EB0 E011A524 */   addiu     $a1, $a1, %lo(func_002911E0)
     /* 78034 00177EB4 05000010 */  b          .L00177ECC
     /* 78038 00177EB8 2D200002 */   daddu     $a0, $s0, $zero
   .L00177EBC:
     /* 7803C 00177EBC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 78040 00177EC0 90470A0C */  jal        func_00291E40
+    /* 78040 00177EC0 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 78044 00177EC4 9010A524 */   addiu     $a1, $a1, %lo(func_00291090)
     /* 78048 00177EC8 2D200002 */  daddu      $a0, $s0, $zero
   .L00177ECC:

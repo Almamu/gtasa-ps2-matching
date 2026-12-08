@@ -82,7 +82,7 @@ glabel func_003FB770
   .L003FB870:
     /* 2FB9F0 003FB870 36002012 */  beqz       $s1, .L003FB94C
     /* 2FB9F4 003FB874 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2FB9F8 003FB878 1073060C */  jal        func_0019CC40
+    /* 2FB9F8 003FB878 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2FB9FC 003FB87C 00000000 */   nop
     /* 2FBA00 003FB880 03004010 */  beqz       $v0, .L003FB890
     /* 2FBA04 003FB884 20000424 */   addiu     $a0, $zero, 0x20

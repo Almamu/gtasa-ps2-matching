@@ -11,9 +11,9 @@ nonmatching func_001596D0, 0x354
 
 glabel func_001596D0
     /* 59850 001596D0 60FFBD27 */  addiu      $sp, $sp, -0xA0
-    /* 59854 001596D4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 59854 001596D4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 59858 001596D8 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 5985C 001596DC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 5985C 001596DC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 59860 001596E0 3000B27F */  sq         $s2, 0x30($sp)
     /* 59864 001596E4 8800A627 */  addiu      $a2, $sp, 0x88
     /* 59868 001596E8 2000B17F */  sq         $s1, 0x20($sp)
@@ -114,11 +114,11 @@ glabel func_001596D0
     /* 599D8 00159858 2D380000 */  daddu      $a3, $zero, $zero
     /* 599DC 0015985C 00000000 */  nop
   .L00159860:
-    /* 599E0 00159860 8400043C */  lui        $a0, %hi(D_0083E660)
-    /* 599E4 00159864 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 599E0 00159860 8400043C */  lui        $a0, %hi(g_fxMan)
+    /* 599E4 00159864 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 599E8 00159868 889C8527 */  addiu      $a1, $gp, %gp_rel(D_00664E78)
     /* 599EC 0015986C 8800A627 */  addiu      $a2, $sp, 0x88
-    /* 599F0 00159870 88510F0C */  jal        func_003D4620
+    /* 599F0 00159870 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 599F4 00159874 01000824 */   addiu     $t0, $zero, 0x1
     /* 599F8 00159878 D40942AE */  sw         $v0, 0x9D4($s2)
     /* 599FC 0015987C D409448E */  lw         $a0, 0x9D4($s2)
@@ -126,7 +126,7 @@ glabel func_001596D0
     /* 59A04 00159884 01000524 */   addiu     $a1, $zero, 0x1
     /* 59A08 00159888 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 59A0C 0015988C 00000000 */   nop
-    /* 59A10 00159890 80550F0C */  jal        func_003D5600
+    /* 59A10 00159890 80550F0C */  jal        Play__10FxSystem_cFv
     /* 59A14 00159894 D409448E */   lw        $a0, 0x9D4($s2)
     /* 59A18 00159898 1D000010 */  b          .L00159910
     /* 59A1C 0015989C 00000000 */   nop
@@ -157,7 +157,7 @@ glabel func_001596D0
     /* 59A78 001598F8 FF002332 */   andi      $v1, $s1, 0xFF
     /* 59A7C 001598FC 04006014 */  bnez       $v1, .L00159910
     /* 59A80 00159900 00000000 */   nop
-    /* 59A84 00159904 80550F0C */  jal        func_003D5600
+    /* 59A84 00159904 80550F0C */  jal        Play__10FxSystem_cFv
     /* 59A88 00159908 D409448E */   lw        $a0, 0x9D4($s2)
     /* 59A8C 0015990C 00000000 */  nop
   .L00159910:
@@ -181,11 +181,11 @@ glabel func_001596D0
     /* 59AD0 00159950 2D380000 */  daddu      $a3, $zero, $zero
     /* 59AD4 00159954 00000000 */  nop
   .L00159958:
-    /* 59AD8 00159958 8400043C */  lui        $a0, %hi(D_0083E660)
-    /* 59ADC 0015995C 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 59AD8 00159958 8400043C */  lui        $a0, %hi(g_fxMan)
+    /* 59ADC 0015995C 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 59AE0 00159960 909C8527 */  addiu      $a1, $gp, %gp_rel(D_00664E80)
     /* 59AE4 00159964 7800A627 */  addiu      $a2, $sp, 0x78
-    /* 59AE8 00159968 88510F0C */  jal        func_003D4620
+    /* 59AE8 00159968 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 59AEC 0015996C 01000824 */   addiu     $t0, $zero, 0x1
     /* 59AF0 00159970 D80942AE */  sw         $v0, 0x9D8($s2)
     /* 59AF4 00159974 D809448E */  lw         $a0, 0x9D8($s2)
@@ -193,7 +193,7 @@ glabel func_001596D0
     /* 59AFC 0015997C 01000524 */   addiu     $a1, $zero, 0x1
     /* 59B00 00159980 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 59B04 00159984 00000000 */   nop
-    /* 59B08 00159988 80550F0C */  jal        func_003D5600
+    /* 59B08 00159988 80550F0C */  jal        Play__10FxSystem_cFv
     /* 59B0C 0015998C D809448E */   lw        $a0, 0x9D8($s2)
     /* 59B10 00159990 1D000010 */  b          .L00159A08
     /* 59B14 00159994 00000000 */   nop
@@ -224,7 +224,7 @@ glabel func_001596D0
     /* 59B70 001599F0 FF000332 */   andi      $v1, $s0, 0xFF
     /* 59B74 001599F4 04006014 */  bnez       $v1, .L00159A08
     /* 59B78 001599F8 00000000 */   nop
-    /* 59B7C 001599FC 80550F0C */  jal        func_003D5600
+    /* 59B7C 001599FC 80550F0C */  jal        Play__10FxSystem_cFv
     /* 59B80 00159A00 D809448E */   lw        $a0, 0x9D8($s2)
     /* 59B84 00159A04 00000000 */  nop
   .L00159A08:

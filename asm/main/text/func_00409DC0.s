@@ -30,7 +30,7 @@ glabel func_00409DC0
     /* 309F80 00409E00 0800048E */  lw         $a0, 0x8($s0)
     /* 309F84 00409E04 03008010 */  beqz       $a0, .L00409E14
     /* 309F88 00409E08 08000526 */   addiu     $a1, $s0, 0x8
-    /* 309F8C 00409E0C 74AE0B0C */  jal        func_002EB9D0
+    /* 309F8C 00409E0C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 309F90 00409E10 00000000 */   nop
   .L00409E14:
     /* 309F94 00409E14 19000292 */  lbu        $v0, 0x19($s0)
@@ -46,7 +46,7 @@ glabel func_00409DC0
     /* 309FB8 00409E38 14006214 */  bne        $v1, $v0, .L00409E8C
     /* 309FBC 00409E3C 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L00409E40:
-    /* 309FC0 00409E40 D240150C */  jal        func_00550348
+    /* 309FC0 00409E40 D240150C */  jal        rand
     /* 309FC4 00409E44 00000000 */   nop
     /* 309FC8 00409E48 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 309FCC 00409E4C 8047043C */  lui        $a0, (0x47800000 >> 16)
@@ -76,12 +76,12 @@ glabel func_00409DC0
     /* 30A028 00409EA8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 30A02C 00409EAC 15000624 */   addiu     $a2, $zero, 0x15
     /* 30A030 00409EB0 0C0002AE */  sw         $v0, 0xC($s0)
-    /* 30A034 00409EB4 4100053C */  lui        $a1, %hi(func_00409A60)
+    /* 30A034 00409EB4 4100053C */  lui        $a1, %hi(DeleteAnimChokeCB__18CTaskSimpleChokingFP21CAnimBlendAssociationPv)
     /* 30A038 00409EB8 0C00048E */  lw         $a0, 0xC($s0)
-    /* 30A03C 00409EBC 609AA524 */  addiu      $a1, $a1, %lo(func_00409A60)
+    /* 30A03C 00409EBC 609AA524 */  addiu      $a1, $a1, %lo(DeleteAnimChokeCB__18CTaskSimpleChokingFP21CAnimBlendAssociationPv)
     /* 30A040 00409EC0 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 30A044 00409EC4 2D300002 */   daddu     $a2, $s0, $zero
-    /* 30A048 00409EC8 D240150C */  jal        func_00550348
+    /* 30A048 00409EC8 D240150C */  jal        rand
     /* 30A04C 00409ECC 00000000 */   nop
     /* 30A050 00409ED0 00008244 */  mtc1       $v0, $f0
     /* 30A054 00409ED4 588681C7 */  lwc1       $f1, %gp_rel(D_00663848)($gp)
@@ -97,7 +97,7 @@ glabel func_00409DC0
     /* 30A07C 00409EFC 1000038E */  lw         $v1, 0x10($s0)
     /* 30A080 00409F00 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30A084 00409F04 23104300 */  subu       $v0, $v0, $v1
-    /* 30A088 00409F08 D240150C */  jal        func_00550348
+    /* 30A088 00409F08 D240150C */  jal        rand
     /* 30A08C 00409F0C 140002AE */   sw        $v0, 0x14($s0)
     /* 30A090 00409F10 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 30A094 00409F14 8047043C */  lui        $a0, (0x47800000 >> 16)

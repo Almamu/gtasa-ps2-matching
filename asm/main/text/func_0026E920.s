@@ -39,7 +39,7 @@ glabel func_0026E920
     /* 16EB08 0026E988 7000013C */  lui        $at, %hi(D_00703C74)
     /* 16EB0C 0026E98C 743C20E4 */  swc1       $f0, %lo(D_00703C74)($at)
   .L0026E990:
-    /* 16EB10 0026E990 B4168393 */  lbu        $v1, %gp_rel(D_0066C8A4)($gp)
+    /* 16EB10 0026E990 B4168393 */  lbu        $v1, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* 16EB14 0026E994 CD006010 */  beqz       $v1, .L0026ECCC
     /* 16EB18 0026E998 00000000 */   nop
     /* 16EB1C 0026E99C 7000013C */  lui        $at, %hi(D_006FFA8D)
@@ -51,19 +51,19 @@ glabel func_0026E920
     /* 16EB34 0026E9B4 2D980000 */  daddu      $s3, $zero, $zero
   .L0026E9B8:
     /* 16EB38 0026E9B8 C1000010 */  b          .L0026ECC0
-    /* 16EB3C 0026E9BC 340A8397 */   lhu       $v1, %gp_rel(D_0066BC24)($gp)
+    /* 16EB3C 0026E9BC 340A8397 */   lhu       $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
   .L0026E9C0:
-    /* 16EB40 0026E9C0 7B00033C */  lui        $v1, %hi(D_007B7900)
+    /* 16EB40 0026E9C0 7B00033C */  lui        $v1, %hi(NavigationZoneArray__9CTheZones)
     /* 16EB44 0026E9C4 40211300 */  sll        $a0, $s3, 5
-    /* 16EB48 0026E9C8 00796324 */  addiu      $v1, $v1, %lo(D_007B7900)
+    /* 16EB48 0026E9C8 00796324 */  addiu      $v1, $v1, %lo(NavigationZoneArray__9CTheZones)
     /* 16EB4C 0026E9CC 21886400 */  addu       $s1, $v1, $a0
     /* 16EB50 0026E9D0 1C002396 */  lhu        $v1, 0x1C($s1)
     /* 16EB54 0026E9D4 B8006010 */  beqz       $v1, .L0026ECB8
     /* 16EB58 0026E9D8 00000000 */   nop
     /* 16EB5C 0026E9DC FFFF6530 */  andi       $a1, $v1, 0xFFFF
-    /* 16EB60 0026E9E0 7C00033C */  lui        $v1, %hi(D_007BA8F0)
+    /* 16EB60 0026E9E0 7C00033C */  lui        $v1, %hi(ZoneInfoArray__9CTheZones)
     /* 16EB64 0026E9E4 00210500 */  sll        $a0, $a1, 4
-    /* 16EB68 0026E9E8 F0A86324 */  addiu      $v1, $v1, %lo(D_007BA8F0)
+    /* 16EB68 0026E9E8 F0A86324 */  addiu      $v1, $v1, %lo(ZoneInfoArray__9CTheZones)
     /* 16EB6C 0026E9EC 21208500 */  addu       $a0, $a0, $a1
     /* 16EB70 0026E9F0 21806400 */  addu       $s0, $v1, $a0
     /* 16EB74 0026E9F4 0F000392 */  lbu        $v1, 0xF($s0)
@@ -71,7 +71,7 @@ glabel func_0026E920
     /* 16EB7C 0026E9FC BE1F0300 */  dsrl32     $v1, $v1, 30
     /* 16EB80 0026EA00 AD006010 */  beqz       $v1, .L0026ECB8
     /* 16EB84 0026EA04 0F001226 */   addiu     $s2, $s0, 0xF
-    /* 16EB88 0026EA08 388B140C */  jal        func_00522CE0
+    /* 16EB88 0026EA08 388B140C */  jal        CanPlayerStartAGangWarHere__9CGangWarsFP9CZoneInfo
     /* 16EB8C 0026EA0C 2D200002 */   daddu     $a0, $s0, $zero
     /* 16EB90 0026EA10 A9004010 */  beqz       $v0, .L0026ECB8
     /* 16EB94 0026EA14 00000000 */   nop
@@ -190,7 +190,7 @@ glabel func_0026E920
     /* 16ED38 0026EBB8 36000010 */  b          .L0026EC94
     /* 16ED3C 0026EBBC 0B000592 */   lbu       $a1, 0xB($s0)
   .L0026EBC0:
-    /* 16ED40 0026EBC0 2C09828F */  lw         $v0, %gp_rel(D_0066BB1C)($gp)
+    /* 16ED40 0026EBC0 2C09828F */  lw         $v0, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 16ED44 0026EBC4 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 16ED48 0026EBC8 05004004 */  bltz       $v0, .L0026EBE0
     /* 16ED4C 0026EBCC 42180200 */   srl       $v1, $v0, 1
@@ -262,7 +262,7 @@ glabel func_0026E920
   .L0026ECB8:
     /* 16EE38 0026ECB8 01007326 */  addiu      $s3, $s3, 0x1
   .L0026ECBC:
-    /* 16EE3C 0026ECBC 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
+    /* 16EE3C 0026ECBC 340A8397 */  lhu        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
   .L0026ECC0:
     /* 16EE40 0026ECC0 2A186302 */  slt        $v1, $s3, $v1
     /* 16EE44 0026ECC4 3EFF6014 */  bnez       $v1, .L0026E9C0

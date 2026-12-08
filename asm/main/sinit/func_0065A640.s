@@ -10,11 +10,11 @@
 nonmatching func_0065A640, 0x24
 
 glabel func_0065A640
-    /* 55A7C0 0065A640 8500043C */  lui        $a0, %hi(D_00849F30)
-    /* 55A7C4 0065A644 4900053C */  lui        $a1, %hi(func_0048DD80)
+    /* 55A7C0 0065A640 8500043C */  lui        $a0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
+    /* 55A7C4 0065A644 4900053C */  lui        $a1, %hi(__ct__26CPedScriptedTaskRecordDataFv)
     /* 55A7C8 0065A648 4900063C */  lui        $a2, %hi(func_0048E480)
-    /* 55A7CC 0065A64C 309F8424 */  addiu      $a0, $a0, %lo(D_00849F30)
-    /* 55A7D0 0065A650 80DDA524 */  addiu      $a1, $a1, %lo(func_0048DD80)
+    /* 55A7CC 0065A64C 309F8424 */  addiu      $a0, $a0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
+    /* 55A7D0 0065A650 80DDA524 */  addiu      $a1, $a1, %lo(__ct__26CPedScriptedTaskRecordDataFv)
     /* 55A7D4 0065A654 80E4C624 */  addiu      $a2, $a2, %lo(func_0048E480)
     /* 55A7D8 0065A658 14000724 */  addiu      $a3, $zero, 0x14
     /* 55A7DC 0065A65C 18591508 */  j          __construct_array

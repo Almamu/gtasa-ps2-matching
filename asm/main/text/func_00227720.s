@@ -263,8 +263,8 @@ glabel func_00227720
     /* 127C64 00227AE4 3F424434 */  ori        $a0, $v0, (0xF423F & 0xFFFF)
     /* 127C68 00227AE8 1800658E */  lw         $a1, 0x18($s3)
     /* 127C6C 00227AEC 42A50046 */  mul.s      $f21, $f20, $f0
-    /* 127C70 00227AF0 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 127C74 00227AF4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 127C70 00227AF0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 127C74 00227AF4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 127C78 00227AF8 80180300 */  sll        $v1, $v1, 2
     /* 127C7C 00227AFC 00008444 */  mtc1       $a0, $f0
     /* 127C80 00227B00 21104300 */  addu       $v0, $v0, $v1

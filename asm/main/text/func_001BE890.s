@@ -11,11 +11,11 @@ nonmatching func_001BE890, 0x224
 
 glabel func_001BE890
     /* BEA10 001BE890 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* BEA14 001BE894 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* BEA14 001BE894 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* BEA18 001BE898 2000BFFF */  sd         $ra, 0x20($sp)
     /* BEA1C 001BE89C 80180400 */  sll        $v1, $a0, 2
     /* BEA20 001BE8A0 1000B17F */  sq         $s1, 0x10($sp)
-    /* BEA24 001BE8A4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* BEA24 001BE8A4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* BEA28 001BE8A8 0000B07F */  sq         $s0, 0x0($sp)
     /* BEA2C 001BE8AC 21104300 */  addu       $v0, $v0, $v1
     /* BEA30 001BE8B0 0000428C */  lw         $v0, 0x0($v0)

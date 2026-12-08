@@ -19,14 +19,14 @@ glabel func_003EB0A0
     /* 2EB238 003EB0B8 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2EB23C 003EB0BC 1000B07F */  sq         $s0, 0x10($sp)
     /* 2EB240 003EB0C0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2EB244 003EB0C4 1073060C */  jal        func_0019CC40
+    /* 2EB244 003EB0C4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2EB248 003EB0C8 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 2EB24C 003EB0CC 03004010 */  beqz       $v0, .L003EB0DC
     /* 2EB250 003EB0D0 2D202002 */   daddu     $a0, $s1, $zero
     /* 2EB254 003EB0D4 67000010 */  b          .L003EB274
     /* 2EB258 003EB0D8 2D100000 */   daddu     $v0, $zero, $zero
   .L003EB0DC:
-    /* 2EB25C 003EB0DC 9877060C */  jal        func_0019DE60
+    /* 2EB25C 003EB0DC 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EB260 003EB0E0 00000000 */   nop
     /* 2EB264 003EB0E4 03004014 */  bnez       $v0, .L003EB0F4
     /* 2EB268 003EB0E8 00000000 */   nop
@@ -61,7 +61,7 @@ glabel func_003EB0A0
     /* 2EB2D0 003EB150 5000BFDF */   ld        $ra, 0x50($sp)
   .L003EB154:
     /* 2EB2D4 003EB154 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2EB2D8 003EB158 10BA0F0C */  jal        func_003EE840
+    /* 2EB2D8 003EB158 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 2EB2DC 003EB15C 38004424 */   addiu     $a0, $v0, 0x38
     /* 2EB2E0 003EB160 2D804000 */  daddu      $s0, $v0, $zero
     /* 2EB2E4 003EB164 42000012 */  beqz       $s0, .L003EB270

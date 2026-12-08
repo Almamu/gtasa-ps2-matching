@@ -14,7 +14,7 @@ glabel func_002CD4C0
     /* 1CD644 002CD4C4 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1CD648 002CD4C8 1000B17F */  sq         $s1, 0x10($sp)
     /* 1CD64C 002CD4CC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1CD650 002CD4D0 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* 1CD650 002CD4D0 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CD654 002CD4D4 84006010 */  beqz       $v1, .L002CD6E8
     /* 1CD658 002CD4D8 FFFF1124 */   addiu     $s1, $zero, -0x1
     /* 1CD65C 002CD4DC 8900013C */  lui        $at, %hi(D_0088D829)
@@ -85,7 +85,7 @@ glabel func_002CD4C0
     /* 1CD748 002CD5C8 03004128 */  slti       $at, $v0, 0x3
     /* 1CD74C 002CD5CC 0C002010 */  beqz       $at, .L002CD600
     /* 1CD750 002CD5D0 00000000 */   nop
-    /* 1CD754 002CD5D4 D240150C */  jal        func_00550348
+    /* 1CD754 002CD5D4 D240150C */  jal        rand
     /* 1CD758 002CD5D8 00000000 */   nop
     /* 1CD75C 002CD5DC 07004430 */  andi       $a0, $v0, 0x7
     /* 1CD760 002CD5E0 03000324 */  addiu      $v1, $zero, 0x3

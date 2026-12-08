@@ -12,7 +12,7 @@ nonmatching func_00459AF0, 0x84
 glabel func_00459AF0
     /* 359C70 00459AF0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 359C74 00459AF4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 359C78 00459AF8 4C90090C */  jal        func_00264130
+    /* 359C78 00459AF8 4C90090C */  jal        FindPlayerPed__Fi
     /* 359C7C 00459AFC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 359C80 00459B00 B804438C */  lw         $v1, 0x4B8($v0)
     /* 359C84 00459B04 03006010 */  beqz       $v1, .L00459B14
@@ -25,19 +25,19 @@ glabel func_00459AF0
     /* 359C98 00459B18 2C00638C */  lw         $v1, 0x2C($v1)
     /* 359C9C 00459B1C 12006014 */  bnez       $v1, .L00459B68
     /* 359CA0 00459B20 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 359CA4 00459B24 4C90090C */  jal        func_00264130
+    /* 359CA4 00459B24 4C90090C */  jal        FindPlayerPed__Fi
     /* 359CA8 00459B28 00000000 */   nop
     /* 359CAC 00459B2C CC05438C */  lw         $v1, 0x5CC($v0)
     /* 359CB0 00459B30 0D006010 */  beqz       $v1, .L00459B68
     /* 359CB4 00459B34 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 359CB8 00459B38 4C90090C */  jal        func_00264130
+    /* 359CB8 00459B38 4C90090C */  jal        FindPlayerPed__Fi
     /* 359CBC 00459B3C 00000000 */   nop
     /* 359CC0 00459B40 CC05438C */  lw         $v1, 0x5CC($v0)
     /* 359CC4 00459B44 30046390 */  lbu        $v1, 0x430($v1)
     /* 359CC8 00459B48 01006330 */  andi       $v1, $v1, 0x1
     /* 359CCC 00459B4C 06006010 */  beqz       $v1, .L00459B68
     /* 359CD0 00459B50 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 359CD4 00459B54 4C90090C */  jal        func_00264130
+    /* 359CD4 00459B54 4C90090C */  jal        FindPlayerPed__Fi
     /* 359CD8 00459B58 00000000 */   nop
     /* 359CDC 00459B5C 2D204000 */  daddu      $a0, $v0, $zero
     /* 359CE0 00459B60 8896060C */  jal        func_001A5A20

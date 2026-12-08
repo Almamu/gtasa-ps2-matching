@@ -174,7 +174,7 @@ glabel func_0044E780
     /* 34EB5C 0044E9DC 2D480000 */  daddu      $t1, $zero, $zero
     /* 34EB60 0044E9E0 00100046 */  add.s      $f0, $f2, $f0
     /* 34EB64 0044E9E4 9C0520E6 */  swc1       $f0, 0x59C($s1)
-    /* 34EB68 0044E9E8 48B00B0C */  jal        func_002EC120
+    /* 34EB68 0044E9E8 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 34EB6C 0044E9EC 4C0023AE */   sw        $v1, 0x4C($s1)
     /* 34EB70 0044E9F0 0F000010 */  b          .L0044EA30
     /* 34EB74 0044E9F4 00000000 */   nop

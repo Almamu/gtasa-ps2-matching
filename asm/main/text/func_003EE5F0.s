@@ -23,7 +23,7 @@ glabel func_003EE5F0
     /* 2EE798 003EE618 20000324 */  addiu      $v1, $zero, 0x20
     /* 2EE79C 003EE61C 4E004310 */  beq        $v0, $v1, .L003EE758
     /* 2EE7A0 003EE620 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2EE7A4 003EE624 D4F00F0C */  jal        func_003FC350
+    /* 2EE7A4 003EE624 D4F00F0C */  jal        IsTemporaryEvent__13CEventHandlerFRC6CEvent
     /* 2EE7A8 003EE628 00000000 */   nop
     /* 2EE7AC 003EE62C 24004014 */  bnez       $v0, .L003EE6C0
     /* 2EE7B0 003EE630 00000000 */   nop

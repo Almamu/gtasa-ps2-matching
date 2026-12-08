@@ -60,9 +60,9 @@ glabel func_004003F0
     /* 300620 004004A0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 300624 004004A4 1800448E */   lw        $a0, 0x18($s2)
     /* 300628 004004A8 1C0062AE */  sw         $v0, 0x1C($s3)
-    /* 30062C 004004AC 4000053C */  lui        $a1, %hi(func_00403520)
+    /* 30062C 004004AC 4000053C */  lui        $a1, %hi(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 300630 004004B0 1C00648E */  lw         $a0, 0x1C($s3)
-    /* 300634 004004B4 2035A524 */  addiu      $a1, $a1, %lo(func_00403520)
+    /* 300634 004004B4 2035A524 */  addiu      $a1, $a1, %lo(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 300638 004004B8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 30063C 004004BC 2D306002 */   daddu     $a2, $s3, $zero
     /* 300640 004004C0 25006482 */  lb         $a0, 0x25($s3)
@@ -108,7 +108,7 @@ glabel func_004003F0
     /* 3006D8 00400558 04004228 */  slti       $v0, $v0, 0x4
     /* 3006DC 0040055C 06004014 */  bnez       $v0, .L00400578
     /* 3006E0 00400560 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3006E4 00400564 1073060C */  jal        func_0019CC40
+    /* 3006E4 00400564 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3006E8 00400568 2D204002 */   daddu     $a0, $s2, $zero
     /* 3006EC 0040056C 46004014 */  bnez       $v0, .L00400688
     /* 3006F0 00400570 01000324 */   addiu     $v1, $zero, 0x1
@@ -135,9 +135,9 @@ glabel func_004003F0
     /* 300740 004005C0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 300744 004005C4 DF000624 */   addiu     $a2, $zero, 0xDF
     /* 300748 004005C8 200062AE */  sw         $v0, 0x20($s3)
-    /* 30074C 004005CC 4000053C */  lui        $a1, %hi(func_00403520)
+    /* 30074C 004005CC 4000053C */  lui        $a1, %hi(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 300750 004005D0 2000648E */  lw         $a0, 0x20($s3)
-    /* 300754 004005D4 2035A524 */  addiu      $a1, $a1, %lo(func_00403520)
+    /* 300754 004005D4 2035A524 */  addiu      $a1, $a1, %lo(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 300758 004005D8 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 30075C 004005DC 2D306002 */   daddu     $a2, $s3, $zero
     /* 300760 004005E0 1D000010 */  b          .L00400658
@@ -173,7 +173,7 @@ glabel func_004003F0
   .L00400654:
     /* 3007D4 00400654 2D204002 */  daddu      $a0, $s2, $zero
   .L00400658:
-    /* 3007D8 00400658 1073060C */  jal        func_0019CC40
+    /* 3007D8 00400658 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3007DC 0040065C 00000000 */   nop
     /* 3007E0 00400660 07004010 */  beqz       $v0, .L00400680
     /* 3007E4 00400664 00000000 */   nop
@@ -190,7 +190,7 @@ glabel func_004003F0
     /* 300808 00400688 E5000010 */  b          .L00400A20
     /* 30080C 0040068C 080063A2 */   sb        $v1, 0x8($s3)
   jlabel .L00400690
-    /* 300810 00400690 1073060C */  jal        func_0019CC40
+    /* 300810 00400690 1073060C */  jal        IsPlayer__4CPedCFv
     /* 300814 00400694 2D204002 */   daddu     $a0, $s2, $zero
     /* 300818 00400698 E1004014 */  bnez       $v0, .L00400A20
     /* 30081C 0040069C 00000000 */   nop
@@ -253,8 +253,8 @@ glabel func_004003F0
     /* 3008E8 00400768 0B006214 */  bne        $v1, $v0, .L00400798
     /* 3008EC 0040076C 00000000 */   nop
     /* 3008F0 00400770 1C00648E */  lw         $a0, 0x1C($s3)
-    /* 3008F4 00400774 4000053C */  lui        $a1, %hi(func_00403520)
-    /* 3008F8 00400778 2035A524 */  addiu      $a1, $a1, %lo(func_00403520)
+    /* 3008F4 00400774 4000053C */  lui        $a1, %hi(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
+    /* 3008F8 00400778 2035A524 */  addiu      $a1, $a1, %lo(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 3008FC 0040077C C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 300900 00400780 2D306002 */   daddu     $a2, $s3, $zero
     /* 300904 00400784 1C00648E */  lw         $a0, 0x1C($s3)
@@ -264,8 +264,8 @@ glabel func_004003F0
     /* 300914 00400794 2A0083A4 */   sh        $v1, 0x2A($a0)
   .L00400798:
     /* 300918 00400798 1C00638E */  lw         $v1, 0x1C($s3)
-    /* 30091C 0040079C 4000053C */  lui        $a1, %hi(func_00403520)
-    /* 300920 004007A0 2035A524 */  addiu      $a1, $a1, %lo(func_00403520)
+    /* 30091C 0040079C 4000053C */  lui        $a1, %hi(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
+    /* 300920 004007A0 2035A524 */  addiu      $a1, $a1, %lo(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 300924 004007A4 2A006294 */  lhu        $v0, 0x2A($v1)
     /* 300928 004007A8 FDFF4230 */  andi       $v0, $v0, 0xFFFD
     /* 30092C 004007AC 2A0062A4 */  sh         $v0, 0x2A($v1)
@@ -312,9 +312,9 @@ glabel func_004003F0
     /* 3009C8 00400848 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3009CC 0040084C DE000624 */   addiu     $a2, $zero, 0xDE
     /* 3009D0 00400850 1C0062AE */  sw         $v0, 0x1C($s3)
-    /* 3009D4 00400854 4000053C */  lui        $a1, %hi(func_00403520)
+    /* 3009D4 00400854 4000053C */  lui        $a1, %hi(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 3009D8 00400858 1C00648E */  lw         $a0, 0x1C($s3)
-    /* 3009DC 0040085C 2035A524 */  addiu      $a1, $a1, %lo(func_00403520)
+    /* 3009DC 0040085C 2035A524 */  addiu      $a1, $a1, %lo(FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv)
     /* 3009E0 00400860 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3009E4 00400864 2D306002 */   daddu     $a2, $s3, $zero
     /* 3009E8 00400868 6D000010 */  b          .L00400A20

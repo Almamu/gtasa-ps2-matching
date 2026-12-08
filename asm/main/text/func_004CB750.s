@@ -22,7 +22,7 @@ glabel func_004CB750
     /* 3CB8F4 004CB774 0C002292 */  lbu        $v0, 0xC($s1)
     /* 3CB8F8 004CB778 08004010 */  beqz       $v0, .L004CB79C
     /* 3CB8FC 004CB77C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3CB900 004CB780 1073060C */  jal        func_0019CC40
+    /* 3CB900 004CB780 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CB904 004CB784 2D200002 */   daddu     $a0, $s0, $zero
     /* 3CB908 004CB788 03004010 */  beqz       $v0, .L004CB798
     /* 3CB90C 004CB78C 2D200002 */   daddu     $a0, $s0, $zero
@@ -31,7 +31,7 @@ glabel func_004CB750
   .L004CB798:
     /* 3CB918 004CB798 2D202002 */  daddu      $a0, $s1, $zero
   .L004CB79C:
-    /* 3CB91C 004CB79C 3C35130C */  jal        func_004CD4F0
+    /* 3CB91C 004CB79C 3C35130C */  jal        StopJetPackEffect__18CTaskSimpleJetPackFv
     /* 3CB920 004CB7A0 00000000 */   nop
     /* 3CB924 004CB7A4 90000010 */  b          .L004CB9E8
     /* 3CB928 004CB7A8 01000224 */   addiu     $v0, $zero, 0x1
@@ -39,7 +39,7 @@ glabel func_004CB750
     /* 3CB92C 004CB7AC 0C002292 */  lbu        $v0, 0xC($s1)
     /* 3CB930 004CB7B0 09004014 */  bnez       $v0, .L004CB7D8
     /* 3CB934 004CB7B4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3CB938 004CB7B8 1073060C */  jal        func_0019CC40
+    /* 3CB938 004CB7B8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CB93C 004CB7BC 00000000 */   nop
     /* 3CB940 004CB7C0 03004010 */  beqz       $v0, .L004CB7D0
     /* 3CB944 004CB7C4 2D200002 */   daddu     $a0, $s0, $zero
@@ -69,7 +69,7 @@ glabel func_004CB750
     /* 3CB99C 004CB81C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3CB9A0 004CB820 0D0020A2 */  sb         $zero, 0xD($s1)
     /* 3CB9A4 004CB824 0E0020A2 */  sb         $zero, 0xE($s1)
-    /* 3CB9A8 004CB828 D240150C */  jal        func_00550348
+    /* 3CB9A8 004CB828 D240150C */  jal        rand
     /* 3CB9AC 004CB82C 140020AE */   sw        $zero, 0x14($s1)
     /* 3CB9B0 004CB830 01004230 */  andi       $v0, $v0, 0x1
     /* 3CB9B4 004CB834 08004010 */  beqz       $v0, .L004CB858
@@ -106,7 +106,7 @@ glabel func_004CB750
     /* 3CBA24 004CB8A4 00000000 */   nop
     /* 3CBA28 004CB8A8 100020E6 */  swc1       $f0, 0x10($s1)
   .L004CB8AC:
-    /* 3CBA2C 004CB8AC D240150C */  jal        func_00550348
+    /* 3CBA2C 004CB8AC D240150C */  jal        rand
     /* 3CBA30 004CB8B0 00000000 */   nop
     /* 3CBA34 004CB8B4 00088244 */  mtc1       $v0, $f1
     /* 3CBA38 004CB8B8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -158,7 +158,7 @@ glabel func_004CB750
     /* 3CBAE8 004CB968 0C000010 */  b          .L004CB99C
     /* 3CBAEC 004CB96C 140040AC */   sw        $zero, 0x14($v0)
   .L004CB970:
-    /* 3CBAF0 004CB970 1073060C */  jal        func_0019CC40
+    /* 3CBAF0 004CB970 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CBAF4 004CB974 00000000 */   nop
     /* 3CBAF8 004CB978 06004010 */  beqz       $v0, .L004CB994
     /* 3CBAFC 004CB97C 2D202002 */   daddu     $a0, $s1, $zero

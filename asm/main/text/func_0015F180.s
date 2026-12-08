@@ -16,7 +16,7 @@ glabel func_0015F180
     /* 5F30C 0015F18C 21104400 */  addu       $v0, $v0, $a0
     /* 5F310 0015F190 0000B07F */  sq         $s0, 0x0($sp)
     /* 5F314 0015F194 F005448C */  lw         $a0, 0x5F0($v0)
-    /* 5F318 0015F198 4CFE0C0C */  jal        func_0033F930
+    /* 5F318 0015F198 4CFE0C0C */  jal        RwFrameGetLTM
     /* 5F31C 0015F19C 2D80C000 */   daddu     $s0, $a2, $zero
     /* 5F320 0015F1A0 300040C4 */  lwc1       $f0, 0x30($v0)
     /* 5F324 0015F1A4 2000A0E7 */  swc1       $f0, 0x20($sp)

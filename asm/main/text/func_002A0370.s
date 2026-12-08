@@ -23,7 +23,7 @@ glabel func_002A0370
     /* 1A0518 002A0398 00190300 */  sll        $v1, $v1, 4
     /* 1A051C 002A039C 23186500 */  subu       $v1, $v1, $a1
     /* 1A0520 002A03A0 80180300 */  sll        $v1, $v1, 2
-    /* 1A0524 002A03A4 D02E060C */  jal        func_0018BB40
+    /* 1A0524 002A03A4 D02E060C */  jal        ClearMessages__9CMessagesFUc
     /* 1A0528 002A03A8 21804300 */   addu      $s0, $v0, $v1
     /* 1A052C 002A03AC 4082070C */  jal        func_001E0900
     /* 1A0530 002A03B0 00000000 */   nop
@@ -67,7 +67,7 @@ glabel func_002A0370
     /* 1A05C0 002A0440 00000000 */   nop
     /* 1A05C4 002A0444 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 1A05C8 002A0448 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 1A05CC 002A044C 0AED140C */  jal        func_0053B428
+    /* 1A05CC 002A044C 0AED140C */  jal        atan2f
     /* 1A05D0 002A0450 07030046 */   neg.s     $f12, $f0
     /* 1A05D4 002A0454 04000010 */  b          .L002A0468
     /* 1A05D8 002A0458 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_002A0370
     /* 1A063C 002A04BC 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A0640 002A04C0 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* 1A0644 002A04C4 D823090C */  jal        func_00248F60
-    /* 1A0648 002A04C8 380382A3 */   sb        $v0, %gp_rel(D_0066B528)($gp)
+    /* 1A0648 002A04C8 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A064C 002A04CC 6E0040A4 */  sh         $zero, 0x6E($v0)
     /* 1A0650 002A04D0 FC65060C */  jal        func_001997F0
     /* 1A0654 002A04D4 0000048E */   lw        $a0, 0x0($s0)

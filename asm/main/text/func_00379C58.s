@@ -26,7 +26,7 @@ glabel func_00379C58
     /* 279E0C 00379C8C 2D200002 */   daddu     $a0, $s0, $zero
     /* 279E10 00379C90 2D282002 */  daddu      $a1, $s1, $zero
     /* 279E14 00379C94 0C001024 */  addiu      $s0, $zero, 0xC
-    /* 279E18 00379C98 CEDE0C0C */  jal        func_00337B38
+    /* 279E18 00379C98 CEDE0C0C */  jal        RwStreamRead
     /* 279E1C 00379C9C 0C000624 */   addiu     $a2, $zero, 0xC
     /* 279E20 00379CA0 07005014 */  bne        $v0, $s0, .L00379CC0
     /* 279E24 00379CA4 2D100000 */   daddu     $v0, $zero, $zero

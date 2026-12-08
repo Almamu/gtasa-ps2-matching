@@ -11,11 +11,11 @@ nonmatching func_002E1B30, 0x3F8
 
 glabel func_002E1B30
     /* 1E1CB0 002E1B30 40FFBD27 */  addiu      $sp, $sp, -0xC0
-    /* 1E1CB4 002E1B34 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1E1CB4 002E1B34 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1E1CB8 002E1B38 3000BFFF */  sd         $ra, 0x30($sp)
     /* 1E1CBC 002E1B3C 01000324 */  addiu      $v1, $zero, 0x1
     /* 1E1CC0 002E1B40 2000B27F */  sq         $s2, 0x20($sp)
-    /* 1E1CC4 002E1B44 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1E1CC4 002E1B44 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1E1CC8 002E1B48 1000B17F */  sq         $s1, 0x10($sp)
     /* 1E1CCC 002E1B4C 2D908000 */  daddu      $s2, $a0, $zero
     /* 1E1CD0 002E1B50 0000B07F */  sq         $s0, 0x0($sp)
@@ -256,7 +256,7 @@ glabel func_002E1B30
     /* 1E207C 002E1EFC 940040E6 */  swc1       $f0, 0x94($s2)
     /* 1E2080 002E1F00 9C0050AE */  sw         $s0, 0x9C($s2)
     /* 1E2084 002E1F04 9C00448E */  lw         $a0, 0x9C($s2)
-    /* 1E2088 002E1F08 74AE0B0C */  jal        func_002EB9D0
+    /* 1E2088 002E1F08 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1E208C 002E1F0C 9C004526 */   addiu     $a1, $s2, 0x9C
     /* 1E2090 002E1F10 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1E2094 002E1F14 2000B27B */  lq         $s2, 0x20($sp)

@@ -33,9 +33,9 @@ glabel func_0089F4D0
     /* 11B9C 0089F51C 0800422A */  slti       $v0, $s2, 0x8
     /* 11BA0 0089F520 F9FF4014 */  bnez       $v0, .L0089F508
     /* 11BA4 0089F524 BC003126 */   addiu     $s1, $s1, 0xBC
-    /* 11BA8 0089F528 8500043C */  lui        $a0, %hi(D_008520C0)
+    /* 11BA8 0089F528 8500043C */  lui        $a0, %hi(g_furnitureMan)
     /* 11BAC 0089F52C 687D220C */  jal        func_0089F5A0
-    /* 11BB0 0089F530 C0208424 */   addiu     $a0, $a0, %lo(D_008520C0)
+    /* 11BB0 0089F530 C0208424 */   addiu     $a0, $a0, %lo(g_furnitureMan)
     /* 11BB4 0089F534 A00A00AE */  sw         $zero, 0xAA0($s0)
     /* 11BB8 0089F538 2D280000 */  daddu      $a1, $zero, $zero
     /* 11BBC 0089F53C 080600AE */  sw         $zero, 0x608($s0)

@@ -15,7 +15,7 @@ glabel func_00442470
     /* 3425F8 00442478 0000B07F */  sq         $s0, 0x0($sp)
     /* 3425FC 0044247C 2D808000 */  daddu      $s0, $a0, $zero
     /* 342600 00442480 1800848C */  lw         $a0, 0x18($a0)
-    /* 342604 00442484 5C09040C */  jal        func_00102570
+    /* 342604 00442484 5C09040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClumpUi
     /* 342608 00442488 00100524 */   addiu     $a1, $zero, 0x1000
     /* 34260C 0044248C 09000010 */  b          .L004424B4
     /* 342610 00442490 00000000 */   nop
@@ -26,7 +26,7 @@ glabel func_00442470
     /* 342620 004424A0 00100524 */  addiu      $a1, $zero, 0x1000
     /* 342624 004424A4 0400C634 */  ori        $a2, $a2, 0x4
     /* 342628 004424A8 2A0046A4 */  sh         $a2, 0x2A($v0)
-    /* 34262C 004424AC 7C09040C */  jal        func_001025F0
+    /* 34262C 004424AC 7C09040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociationUi
     /* 342630 004424B0 180043AC */   sw        $v1, 0x18($v0)
   .L004424B4:
     /* 342634 004424B4 F7FF4014 */  bnez       $v0, .L00442494

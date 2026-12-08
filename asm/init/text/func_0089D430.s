@@ -85,23 +85,23 @@ glabel func_0089D430
     /* FBBC 0089D53C 080060E4 */  swc1       $f0, 0x8($v1)
     /* FBC0 0089D540 7015828F */  lw         $v0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FBC4 0089D544 10005024 */  addiu      $s0, $v0, 0x10
-    /* FBC8 0089D548 2ED50C0C */  jal        func_003354B8
+    /* FBC8 0089D548 2ED50C0C */  jal        RwMatrixRotate
     /* FBCC 0089D54C 2D200002 */   daddu     $a0, $s0, $zero
     /* FBD0 0089D550 04C2023C */  lui        $v0, (0xC2040000 >> 16)
     /* FBD4 0089D554 2D200002 */  daddu      $a0, $s0, $zero
     /* FBD8 0089D558 00608244 */  mtc1       $v0, $f12
     /* FBDC 0089D55C 5000A527 */  addiu      $a1, $sp, 0x50
-    /* FBE0 0089D560 2ED50C0C */  jal        func_003354B8
+    /* FBE0 0089D560 2ED50C0C */  jal        RwMatrixRotate
     /* FBE4 0089D564 02000624 */   addiu     $a2, $zero, 0x2
     /* FBE8 0089D568 8442023C */  lui        $v0, (0x42840000 >> 16)
     /* FBEC 0089D56C 2D200002 */  daddu      $a0, $s0, $zero
     /* FBF0 0089D570 00608244 */  mtc1       $v0, $f12
     /* FBF4 0089D574 4000A527 */  addiu      $a1, $sp, 0x40
-    /* FBF8 0089D578 2ED50C0C */  jal        func_003354B8
+    /* FBF8 0089D578 2ED50C0C */  jal        RwMatrixRotate
     /* FBFC 0089D57C 02000624 */   addiu     $a2, $zero, 0x2
     /* FC00 0089D580 5CFE0C0C */  jal        func_0033F970
     /* FC04 0089D584 7015848F */   lw        $a0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* FC08 0089D588 4CFE0C0C */  jal        func_0033F930
+    /* FC08 0089D588 4CFE0C0C */  jal        RwFrameGetLTM
     /* FC0C 0089D58C 7015848F */   lw        $a0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0089D590:
     /* FC10 0089D590 8015828F */  lw         $v0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -115,7 +115,7 @@ glabel func_0089D430
     /* FC30 0089D5B0 5CFE0C0C */  jal        func_0033F970
     /* FC34 0089D5B4 8015848F */   lw        $a0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0089D5B8:
-    /* FC38 0089D5B8 C005040C */  jal        func_00101700
+    /* FC38 0089D5B8 C005040C */  jal        __nw__FUi
     /* FC3C 0089D5BC 14000424 */   addiu     $a0, $zero, 0x14
     /* FC40 0089D5C0 05004010 */  beqz       $v0, .L0089D5D8
     /* FC44 0089D5C4 8A00063C */   lui       $a2, %hi(D_008A2E50)
@@ -125,7 +125,7 @@ glabel func_0089D430
     /* FC54 0089D5D4 502EC624 */   addiu     $a2, $a2, %lo(D_008A2E50)
   .L0089D5D8:
     /* FC58 0089D5D8 501582AF */  sw         $v0, 0x1550($gp) /* Failed to symbolize address 0x0066C740 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* FC5C 0089D5DC C005040C */  jal        func_00101700
+    /* FC5C 0089D5DC C005040C */  jal        __nw__FUi
     /* FC60 0089D5E0 14000424 */   addiu     $a0, $zero, 0x14
     /* FC64 0089D5E4 06004010 */  beqz       $v0, .L0089D600
     /* FC68 0089D5E8 8A00063C */   lui       $a2, %hi(D_008A2E70)
@@ -136,7 +136,7 @@ glabel func_0089D430
     /* FC7C 0089D5FC 00000000 */  nop
   .L0089D600:
     /* FC80 0089D600 581582AF */  sw         $v0, 0x1558($gp) /* Failed to symbolize address 0x0066C748 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* FC84 0089D604 C005040C */  jal        func_00101700
+    /* FC84 0089D604 C005040C */  jal        __nw__FUi
     /* FC88 0089D608 14000424 */   addiu     $a0, $zero, 0x14
     /* FC8C 0089D60C 06004010 */  beqz       $v0, .L0089D628
     /* FC90 0089D610 8A00063C */   lui       $a2, %hi(D_008A2E90)

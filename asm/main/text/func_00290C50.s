@@ -10,7 +10,7 @@
 nonmatching TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox, 0x10
 
 glabel TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
-    /* 190DD0 00290C50 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 190DD0 00290C50 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 190DD4 00290C54 21108200 */  addu       $v0, $a0, $v0
     /* 190DD8 00290C58 0800E003 */  jr         $ra
     /* 190DDC 00290C5C 02004294 */   lhu       $v0, 0x2($v0)

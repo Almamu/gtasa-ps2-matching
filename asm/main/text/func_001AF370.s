@@ -395,10 +395,10 @@ glabel func_001AF370
     /* AFA74 001AF8F4 34000146 */  c.lt.s     $f0, $f1
     /* AFA78 001AF8F8 47000045 */  bc1f       .L001AFA18
     /* AFA7C 001AF8FC 00000000 */   nop
-    /* AFA80 001AF900 50038293 */  lbu        $v0, %gp_rel(D_0066B540)($gp)
+    /* AFA80 001AF900 50038293 */  lbu        $v0, %gp_rel(bInPoliceStation__11CPopulation)($gp)
     /* AFA84 001AF904 1C004010 */  beqz       $v0, .L001AF978
     /* AFA88 001AF908 00000000 */   nop
-    /* AFA8C 001AF90C D240150C */  jal        func_00550348
+    /* AFA8C 001AF90C D240150C */  jal        rand
     /* AFA90 001AF910 00000000 */   nop
     /* AFA94 001AF914 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* AFA98 001AF918 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -435,7 +435,7 @@ glabel func_001AF370
     /* AFB10 001AF990 2D38C000 */  daddu      $a3, $a2, $zero
     /* AFB14 001AF994 2D40C000 */  daddu      $t0, $a2, $zero
     /* AFB18 001AF998 2D502001 */  daddu      $t2, $t1, $zero
-    /* AFB1C 001AF99C DCB2060C */  jal        func_001ACB70
+    /* AFB1C 001AF99C DCB2060C */  jal        ChooseCivilianOccupation__11CPopulationFbbiiibbbPc
     /* AFB20 001AF9A0 2D582001 */   daddu     $t3, $t1, $zero
     /* AFB24 001AF9A4 06000010 */  b          .L001AF9C0
     /* AFB28 001AF9A8 00000000 */   nop

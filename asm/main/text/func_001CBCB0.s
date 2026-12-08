@@ -102,16 +102,16 @@ glabel func_001CBCB0
     /* CBF8C 001CBE0C 00000000 */   nop
   .L001CBE10:
     /* CBF90 001CBE10 4800A427 */  addiu      $a0, $sp, 0x48
-    /* CBF94 001CBE14 608F090C */  jal        func_00263D80
+    /* CBF94 001CBE14 608F090C */  jal        FindPlayerCoors__Fi
     /* CBF98 001CBE18 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* CBF9C 001CBE1C 3800A427 */  addiu      $a0, $sp, 0x38
-    /* CBFA0 001CBE20 608F090C */  jal        func_00263D80
+    /* CBFA0 001CBE20 608F090C */  jal        FindPlayerCoors__Fi
     /* CBFA4 001CBE24 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* CBFA8 001CBE28 2800A427 */  addiu      $a0, $sp, 0x28
-    /* CBFAC 001CBE2C 608F090C */  jal        func_00263D80
+    /* CBFAC 001CBE2C 608F090C */  jal        FindPlayerCoors__Fi
     /* CBFB0 001CBE30 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* CBFB4 001CBE34 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* CBFB8 001CBE38 B48F090C */  jal        func_00263ED0
+    /* CBFB8 001CBE38 B48F090C */  jal        FindPlayerVehicle__Fib
     /* CBFBC 001CBE3C 2D280000 */   daddu     $a1, $zero, $zero
     /* CBFC0 001CBE40 4800ACC7 */  lwc1       $f12, 0x48($sp)
     /* CBFC4 001CBE44 2D200002 */  daddu      $a0, $s0, $zero

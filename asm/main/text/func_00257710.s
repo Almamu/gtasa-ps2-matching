@@ -85,7 +85,7 @@ glabel func_00257710
     /* 1579AC 0025782C 00080046 */  add.s      $f0, $f1, $f0
     /* 1579B0 00257830 6800A4E7 */  swc1       $f4, 0x68($sp)
     /* 1579B4 00257834 6400A2E7 */  swc1       $f2, 0x64($sp)
-    /* 1579B8 00257838 1840040C */  jal        func_00110060
+    /* 1579B8 00257838 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1579BC 0025783C 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 1579C0 00257840 4C0046C6 */  lwc1       $f6, 0x4C($s2)
     /* 1579C4 00257844 4040023C */  lui        $v0, (0x40400000 >> 16)
@@ -212,7 +212,7 @@ glabel func_00257710
     /* 157B84 00257A04 01080046 */  sub.s      $f0, $f1, $f0
     /* 157B88 00257A08 D800A4E7 */  swc1       $f4, 0xD8($sp)
     /* 157B8C 00257A0C D400A2E7 */  swc1       $f2, 0xD4($sp)
-    /* 157B90 00257A10 1840040C */  jal        func_00110060
+    /* 157B90 00257A10 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 157B94 00257A14 D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* 157B98 00257A18 E000A227 */  addiu      $v0, $sp, 0xE0
     /* 157B9C 00257A1C 000042C4 */  lwc1       $f2, 0x0($v0)

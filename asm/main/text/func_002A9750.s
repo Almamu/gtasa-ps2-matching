@@ -11,9 +11,9 @@ nonmatching func_002A9750, 0x144
 
 glabel func_002A9750
     /* 1A98D0 002A9750 FFFFA730 */  andi       $a3, $a1, 0xFFFF
-    /* 1A98D4 002A9754 7C00033C */  lui        $v1, %hi(D_007C3390)
+    /* 1A98D4 002A9754 7C00033C */  lui        $v1, %hi(BigMessageInUse)
     /* 1A98D8 002A9758 80280700 */  sll        $a1, $a3, 2
-    /* 1A98DC 002A975C 90336324 */  addiu      $v1, $v1, %lo(D_007C3390)
+    /* 1A98DC 002A975C 90336324 */  addiu      $v1, $v1, %lo(BigMessageInUse)
     /* 1A98E0 002A9760 21186500 */  addu       $v1, $v1, $a1
     /* 1A98E4 002A9764 000061C4 */  lwc1       $f1, 0x0($v1)
     /* 1A98E8 002A9768 00008044 */  mtc1       $zero, $f0
@@ -28,8 +28,8 @@ glabel func_002A9750
     /* 1A990C 002A978C C0310700 */  sll        $a2, $a3, 7
     /* 1A9910 002A9790 102DA524 */  addiu      $a1, $a1, %lo(D_007C2D10)
     /* 1A9914 002A9794 2158A600 */  addu       $t3, $a1, $a2
-    /* 1A9918 002A9798 7C00053C */  lui        $a1, %hi(D_007C2990)
-    /* 1A991C 002A979C 9029A524 */  addiu      $a1, $a1, %lo(D_007C2990)
+    /* 1A9918 002A9798 7C00053C */  lui        $a1, %hi(m_BigMessage__4CHud)
+    /* 1A991C 002A979C 9029A524 */  addiu      $a1, $a1, %lo(m_BigMessage__4CHud)
     /* 1A9920 002A97A0 0F000010 */  b          .L002A97E0
     /* 1A9924 002A97A4 2150A600 */   addu      $t2, $a1, $a2
     /* 1A9928 002A97A8 21406601 */  addu       $t0, $t3, $a2
@@ -76,10 +76,10 @@ glabel func_002A9750
   .L002A9838:
     /* 1A99B8 002A9838 000080A0 */  sb         $zero, 0x0($a0)
   .L002A983C:
-    /* 1A99BC 002A983C 7C00043C */  lui        $a0, %hi(D_007C2990)
+    /* 1A99BC 002A983C 7C00043C */  lui        $a0, %hi(m_BigMessage__4CHud)
     /* 1A99C0 002A9840 FFFF6630 */  andi       $a2, $v1, 0xFFFF
     /* 1A99C4 002A9844 C0290700 */  sll        $a1, $a3, 7
-    /* 1A99C8 002A9848 90298424 */  addiu      $a0, $a0, %lo(D_007C2990)
+    /* 1A99C8 002A9848 90298424 */  addiu      $a0, $a0, %lo(m_BigMessage__4CHud)
     /* 1A99CC 002A984C 7C00033C */  lui        $v1, %hi(D_007C2D10)
     /* 1A99D0 002A9850 21208500 */  addu       $a0, $a0, $a1
     /* 1A99D4 002A9854 102D6324 */  addiu      $v1, $v1, %lo(D_007C2D10)
@@ -92,9 +92,9 @@ glabel func_002A9750
     /* 1A99F0 002A9870 06000010 */  b          .L002A988C
     /* 1A99F4 002A9874 00000000 */   nop
   .L002A9878:
-    /* 1A99F8 002A9878 7C00053C */  lui        $a1, %hi(D_007C2990)
+    /* 1A99F8 002A9878 7C00053C */  lui        $a1, %hi(m_BigMessage__4CHud)
     /* 1A99FC 002A987C C0310700 */  sll        $a2, $a3, 7
-    /* 1A9A00 002A9880 9029A524 */  addiu      $a1, $a1, %lo(D_007C2990)
+    /* 1A9A00 002A9880 9029A524 */  addiu      $a1, $a1, %lo(m_BigMessage__4CHud)
     /* 1A9A04 002A9884 E4FF0010 */  b          .L002A9818
     /* 1A9A08 002A9888 2148A600 */   addu      $t1, $a1, $a2
   .L002A988C:

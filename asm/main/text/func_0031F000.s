@@ -39,11 +39,11 @@ glabel func_0031F000
   .L0031F068:
     /* 21F1E8 0031F068 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L0031F06C:
-    /* 21F1EC 0031F06C 4C90090C */  jal        func_00264130
+    /* 21F1EC 0031F06C 4C90090C */  jal        FindPlayerPed__Fi
     /* 21F1F0 0031F070 00000000 */   nop
     /* 21F1F4 0031F074 05000212 */  beq        $s0, $v0, .L0031F08C
     /* 21F1F8 0031F078 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 21F1FC 0031F07C B48F090C */  jal        func_00263ED0
+    /* 21F1FC 0031F07C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 21F200 0031F080 2D280000 */   daddu     $a1, $zero, $zero
     /* 21F204 0031F084 20000216 */  bne        $s0, $v0, .L0031F108
     /* 21F208 0031F088 00000000 */   nop
@@ -67,7 +67,7 @@ glabel func_0031F000
     /* 21F24C 0031F0CC 000083AC */  sw         $v1, 0x0($a0)
     /* 21F250 0031F0D0 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 21F254 0031F0D4 00080046 */  add.s      $f0, $f1, $f0
-    /* 21F258 0031F0D8 D240150C */  jal        func_00550348
+    /* 21F258 0031F0D8 D240150C */  jal        rand
     /* 21F25C 0031F0DC 000040E4 */   swc1      $f0, 0x0($v0)
     /* 21F260 0031F0E0 70170324 */  addiu      $v1, $zero, 0x1770
     /* 21F264 0031F0E4 7D000424 */  addiu      $a0, $zero, 0x7D
@@ -327,7 +327,7 @@ glabel func_0031F000
     /* 21F628 0031F4A8 0C000624 */  addiu      $a2, $zero, 0xC
     /* 21F62C 0031F4AC 2D400000 */  daddu      $t0, $zero, $zero
     /* 21F630 0031F4B0 01000924 */  addiu      $t1, $zero, 0x1
-    /* 21F634 0031F4B4 78B8040C */  jal        func_0012E1E0
+    /* 21F634 0031F4B4 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 21F638 0031F4B8 2D500000 */   daddu     $t2, $zero, $zero
     /* 21F63C 0031F4BC 0F000010 */  b          .L0031F4FC
     /* 21F640 0031F4C0 2000BFDF */   ld        $ra, 0x20($sp)
@@ -344,7 +344,7 @@ glabel func_0031F000
     /* 21F664 0031F4E4 07000624 */  addiu      $a2, $zero, 0x7
     /* 21F668 0031F4E8 2D400000 */  daddu      $t0, $zero, $zero
     /* 21F66C 0031F4EC 01000924 */  addiu      $t1, $zero, 0x1
-    /* 21F670 0031F4F0 78B8040C */  jal        func_0012E1E0
+    /* 21F670 0031F4F0 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 21F674 0031F4F4 2D500000 */   daddu     $t2, $zero, $zero
   .L0031F4F8:
     /* 21F678 0031F4F8 2000BFDF */  ld         $ra, 0x20($sp)

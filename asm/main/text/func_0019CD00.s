@@ -30,7 +30,7 @@ glabel func_0019CD00
     /* 9CEBC 0019CD3C B000028E */  lw         $v0, 0xB0($s0)
     /* 9CEC0 0019CD40 08004014 */  bnez       $v0, .L0019CD64
     /* 9CEC4 0019CD44 01000224 */   addiu     $v0, $zero, 0x1
-    /* 9CEC8 0019CD48 4C90090C */  jal        func_00264130
+    /* 9CEC8 0019CD48 4C90090C */  jal        FindPlayerPed__Fi
     /* 9CECC 0019CD4C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 9CED0 0019CD50 03000212 */  beq        $s0, $v0, .L0019CD60
     /* 9CED4 0019CD54 00000000 */   nop

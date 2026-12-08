@@ -18,11 +18,11 @@ glabel func_002EAC60
     /* 1EADF4 002EAC74 00308344 */  mtc1       $v1, $f6
     /* 1EADF8 002EAC78 0000B07F */  sq         $s0, 0x0($sp)
     /* 1EADFC 002EAC7C 8100063C */  lui        $a2, %hi(D_0080AFDC)
-    /* 1EAE00 002EAC80 780E8B8F */  lw         $t3, %gp_rel(D_0066C068)($gp)
+    /* 1EAE00 002EAC80 780E8B8F */  lw         $t3, %gp_rel(NumGarages__8CGarages)($gp)
     /* 1EAE04 002EAC84 2D808000 */  daddu      $s0, $a0, $zero
     /* 1EAE08 002EAC88 81000F3C */  lui        $t7, %hi(D_0080AF98)
     /* 1EAE0C 002EAC8C 81000E3C */  lui        $t6, %hi(D_0080AF94)
-    /* 1EAE10 002EAC90 81000C3C */  lui        $t4, %hi(D_0080AF90)
+    /* 1EAE10 002EAC90 81000C3C */  lui        $t4, %hi(aGarages__8CGarages)
     /* 1EAE14 002EAC94 FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 1EAE18 002EAC98 2D400000 */  daddu      $t0, $zero, $zero
     /* 1EAE1C 002EAC9C 21000324 */  addiu      $v1, $zero, 0x21
@@ -31,7 +31,7 @@ glabel func_002EAC60
     /* 1EAE28 002EACA8 23000524 */  addiu      $a1, $zero, 0x23
     /* 1EAE2C 002EACAC 98AFEF25 */  addiu      $t7, $t7, %lo(D_0080AF98)
     /* 1EAE30 002EACB0 94AFCE25 */  addiu      $t6, $t6, %lo(D_0080AF94)
-    /* 1EAE34 002EACB4 90AF8C25 */  addiu      $t4, $t4, %lo(D_0080AF90)
+    /* 1EAE34 002EACB4 90AF8C25 */  addiu      $t4, $t4, %lo(aGarages__8CGarages)
     /* 1EAE38 002EACB8 3F000010 */  b          .L002EADB8
     /* 1EAE3C 002EACBC 4000A727 */   addiu     $a3, $sp, 0x40
   .L002EACC0:
@@ -116,12 +116,12 @@ glabel func_002EAC60
     /* 1EAF64 002EADE4 C0180300 */  sll        $v1, $v1, 3
     /* 1EAF68 002EADE8 21104300 */  addu       $v0, $v0, $v1
     /* 1EAF6C 002EADEC 00004490 */  lbu        $a0, 0x0($v0)
-    /* 1EAF70 002EADF0 B8AA0B0C */  jal        func_002EAAE0
+    /* 1EAF70 002EADF0 B8AA0B0C */  jal        FindSafeHouseIndexForGarageType__8CGaragesFi
     /* 1EAF74 002EADF4 2D880000 */   daddu     $s1, $zero, $zero
     /* 1EAF78 002EADF8 001A0200 */  sll        $v1, $v0, 8
     /* 1EAF7C 002EADFC 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1EAF80 002EAE00 8100023C */  lui        $v0, %hi(D_0080D9D0)
-    /* 1EAF84 002EAE04 D0D94224 */  addiu      $v0, $v0, %lo(D_0080D9D0)
+    /* 1EAF80 002EAE00 8100023C */  lui        $v0, %hi(aCarsInSafeHouse__8CGarages)
+    /* 1EAF84 002EAE04 D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
     /* 1EAF88 002EAE08 09000010 */  b          .L002EAE30
     /* 1EAF8C 002EAE0C 21184300 */   addu      $v1, $v0, $v1
   .L002EAE10:

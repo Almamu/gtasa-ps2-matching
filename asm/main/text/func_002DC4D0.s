@@ -23,11 +23,11 @@ glabel func_002DC4D0
     /* 1DC674 002DC4F4 5CC48297 */  lhu        $v0, %gp_rel(D_0066764C)($gp)
     /* 1DC678 002DC4F8 0F006214 */  bne        $v1, $v0, .L002DC538
     /* 1DC67C 002DC4FC 00000000 */   nop
-    /* 1DC680 002DC500 F8E8070C */  jal        func_001FA3E0
+    /* 1DC680 002DC500 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 1DC684 002DC504 00000000 */   nop
     /* 1DC688 002DC508 09004014 */  bnez       $v0, .L002DC530
     /* 1DC68C 002DC50C 00000000 */   nop
-    /* 1DC690 002DC510 18460B0C */  jal        func_002D1860
+    /* 1DC690 002DC510 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* 1DC694 002DC514 00000000 */   nop
     /* 1DC698 002DC518 05004014 */  bnez       $v0, .L002DC530
     /* 1DC69C 002DC51C 00000000 */   nop
@@ -43,7 +43,7 @@ glabel func_002DC4D0
     /* 1DC6BC 002DC53C 15000224 */  addiu      $v0, $zero, 0x15
     /* 1DC6C0 002DC540 07006214 */  bne        $v1, $v0, .L002DC560
     /* 1DC6C4 002DC544 00000000 */   nop
-    /* 1DC6C8 002DC548 4C90090C */  jal        func_00264130
+    /* 1DC6C8 002DC548 4C90090C */  jal        FindPlayerPed__Fi
     /* 1DC6CC 002DC54C 01000424 */   addiu     $a0, $zero, 0x1
     /* 1DC6D0 002DC550 03004010 */  beqz       $v0, .L002DC560
     /* 1DC6D4 002DC554 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_002DC4D0
     /* 1DC6E4 002DC564 7CC48297 */  lhu        $v0, %gp_rel(D_0066766C)($gp)
     /* 1DC6E8 002DC568 73006214 */  bne        $v1, $v0, .L002DC738
     /* 1DC6EC 002DC56C 00000000 */   nop
-    /* 1DC6F0 002DC570 3C37120C */  jal        func_0048DCF0
+    /* 1DC6F0 002DC570 3C37120C */  jal        GermanGame__13CLocalisationFv
     /* 1DC6F4 002DC574 00000000 */   nop
     /* 1DC6F8 002DC578 6F004010 */  beqz       $v0, .L002DC738
     /* 1DC6FC 002DC57C 00000000 */   nop
@@ -221,9 +221,9 @@ glabel func_002DC4D0
     /* 1DC964 002DC7E4 12006210 */  beq        $v1, $v0, .L002DC830
     /* 1DC968 002DC7E8 00000000 */   nop
     /* 1DC96C 002DC7EC 00000000 */  nop
-    /* 1DC970 002DC7F0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1DC970 002DC7F0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1DC974 002DC7F4 80180300 */  sll        $v1, $v1, 2
-    /* 1DC978 002DC7F8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1DC978 002DC7F8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1DC97C 002DC7FC 21104300 */  addu       $v0, $v0, $v1
     /* 1DC980 002DC800 0000508C */  lw         $s0, 0x0($v0)
     /* 1DC984 002DC804 0000198E */  lw         $t9, 0x0($s0)

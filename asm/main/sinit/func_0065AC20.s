@@ -13,13 +13,13 @@ glabel func_0065AC20
     /* 55ADA0 0065AC20 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 55ADA4 0065AC24 8600043C */  lui        $a0, %hi(D_00865378)
     /* 55ADA8 0065AC28 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 55ADAC 0065AC2C 5100053C */  lui        $a1, %hi(func_00510330)
+    /* 55ADAC 0065AC2C 5100053C */  lui        $a1, %hi(__ct__17ProcSurfaceInfo_cFv)
     /* 55ADB0 0065AC30 0000B07F */  sq         $s0, 0x0($sp)
-    /* 55ADB4 0065AC34 5100063C */  lui        $a2, %hi(func_00510360)
+    /* 55ADB4 0065AC34 5100063C */  lui        $a2, %hi(__dt__17ProcSurfaceInfo_cFv)
     /* 55ADB8 0065AC38 8600103C */  lui        $s0, %hi(g_procObjMan)
     /* 55ADBC 0065AC3C 78538424 */  addiu      $a0, $a0, %lo(D_00865378)
-    /* 55ADC0 0065AC40 3003A524 */  addiu      $a1, $a1, %lo(func_00510330)
-    /* 55ADC4 0065AC44 6003C624 */  addiu      $a2, $a2, %lo(func_00510360)
+    /* 55ADC0 0065AC40 3003A524 */  addiu      $a1, $a1, %lo(__ct__17ProcSurfaceInfo_cFv)
+    /* 55ADC4 0065AC44 6003C624 */  addiu      $a2, $a2, %lo(__dt__17ProcSurfaceInfo_cFv)
     /* 55ADC8 0065AC48 48000724 */  addiu      $a3, $zero, 0x48
     /* 55ADCC 0065AC4C 80000824 */  addiu      $t0, $zero, 0x80
     /* 55ADD0 0065AC50 1859150C */  jal        __construct_array

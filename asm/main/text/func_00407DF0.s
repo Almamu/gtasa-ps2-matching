@@ -61,7 +61,7 @@ glabel func_00407DF0
     /* 308024 00407EA4 04004424 */   addiu     $a0, $v0, 0x4
     /* 308028 00407EA8 2D204000 */  daddu      $a0, $v0, $zero
     /* 30802C 00407EAC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 308030 00407EB0 D816100C */  jal        func_00405B60
+    /* 308030 00407EB0 D816100C */  jal        StartCountDown__17CTaskSimpleUseGunFUcb
     /* 308034 00407EB4 2D300000 */   daddu     $a2, $zero, $zero
   .L00407EB8:
     /* 308038 00407EB8 A7040292 */  lbu        $v0, 0x4A7($s0)

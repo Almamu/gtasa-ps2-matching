@@ -66,9 +66,9 @@ glabel func_008940A0
     /* 67F0 00894170 E001A28F */  lw         $v0, 0x1E0($sp)
     /* 67F4 00894174 21106200 */  addu       $v0, $v1, $v0
     /* 67F8 00894178 4001A2AF */  sw         $v0, 0x140($sp)
-    /* 67FC 0089417C 8600033C */  lui        $v1, %hi(D_0085C6F0)
+    /* 67FC 0089417C 8600033C */  lui        $v1, %hi(m_nPercTypeGroup__9CPopCycle)
     /* 6800 00894180 C001A28F */  lw         $v0, 0x1C0($sp)
-    /* 6804 00894184 F0C66324 */  addiu      $v1, $v1, %lo(D_0085C6F0)
+    /* 6804 00894184 F0C66324 */  addiu      $v1, $v1, %lo(m_nPercTypeGroup__9CPopCycle)
     /* 6808 00894188 21106200 */  addu       $v0, $v1, $v0
     /* 680C 0089418C 3001A2AF */  sw         $v0, 0x130($sp)
   .L00894190:
@@ -147,7 +147,7 @@ glabel func_008940A0
     /* 6924 008942A4 4402A827 */  addiu      $t0, $sp, 0x244
     /* 6928 008942A8 4002A927 */  addiu      $t1, $sp, 0x240
     /* 692C 008942AC 3C02AA27 */  addiu      $t2, $sp, 0x23C
-    /* 6930 008942B0 2A44150C */  jal        func_005510A8
+    /* 6930 008942B0 2A44150C */  jal        sscanf
     /* 6934 008942B4 3802AB27 */   addiu     $t3, $sp, 0x238
     /* 6938 008942B8 4C02A48F */  lw         $a0, 0x24C($sp)
     /* 693C 008942BC 2D180000 */  daddu      $v1, $zero, $zero

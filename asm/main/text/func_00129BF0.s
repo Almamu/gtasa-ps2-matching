@@ -99,7 +99,7 @@ glabel func_00129BF0
     /* 29EBC 00129D3C 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 29EC0 00129D40 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 29EC4 00129D44 8002A427 */  addiu      $a0, $sp, 0x280
-    /* 29EC8 00129D48 E83A040C */  jal        func_0010EBA0
+    /* 29EC8 00129D48 E83A040C */  jal        __dt__7CMatrixFv
     /* 29ECC 00129D4C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 29ED0 00129D50 D4CA080C */  jal        func_00232B50
     /* 29ED4 00129D54 2D208002 */   daddu     $a0, $s4, $zero

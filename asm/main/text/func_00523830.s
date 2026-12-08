@@ -11,11 +11,11 @@ nonmatching func_00523830, 0x98
 
 glabel func_00523830
     /* 4239B0 00523830 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 4239B4 00523834 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 4239B4 00523834 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 4239B8 00523838 3000BFFF */  sd         $ra, 0x30($sp)
     /* 4239BC 0052383C 80180400 */  sll        $v1, $a0, 2
     /* 4239C0 00523840 2000B27F */  sq         $s2, 0x20($sp)
-    /* 4239C4 00523844 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 4239C4 00523844 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 4239C8 00523848 1000B17F */  sq         $s1, 0x10($sp)
     /* 4239CC 0052384C 21104300 */  addu       $v0, $v0, $v1
     /* 4239D0 00523850 0000B07F */  sq         $s0, 0x0($sp)
@@ -26,7 +26,7 @@ glabel func_00523830
     /* 4239E4 00523864 09F82003 */  jalr       $t9
     /* 4239E8 00523868 2D200002 */   daddu     $a0, $s0, $zero
     /* 4239EC 0052386C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 4239F0 00523870 741E040C */  jal        func_001079D0
+    /* 4239F0 00523870 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 4239F4 00523874 2D204002 */   daddu     $a0, $s2, $zero
     /* 4239F8 00523878 03002216 */  bne        $s1, $v0, .L00523888
     /* 4239FC 0052387C 00000000 */   nop

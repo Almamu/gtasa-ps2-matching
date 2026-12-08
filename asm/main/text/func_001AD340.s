@@ -36,15 +36,15 @@ glabel func_001AD340
     /* AD51C 001AD39C 0800A0FF */  sd         $zero, 0x8($sp)
     /* AD520 001AD3A0 080080C4 */  lwc1       $f0, 0x8($a0)
     /* AD524 001AD3A4 01030346 */  sub.s      $f12, $f0, $f3
-    /* AD528 001AD3A8 24080A0C */  jal        func_00282090
+    /* AD528 001AD3A8 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* AD52C 001AD3AC 5000A427 */   addiu     $a0, $sp, 0x50
     /* AD530 001AD3B0 5C00A28F */  lw         $v0, 0x5C($sp)
     /* AD534 001AD3B4 08004010 */  beqz       $v0, .L001AD3D8
     /* AD538 001AD3B8 00000000 */   nop
     /* AD53C 001AD3BC 4300A593 */  lbu        $a1, 0x43($sp)
-    /* AD540 001AD3C0 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* AD540 001AD3C0 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* AD544 001AD3C4 84D9090C */  jal        IsSkateable__14SurfaceInfos_cFUi
-    /* AD548 001AD3C8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* AD548 001AD3C8 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* AD54C 001AD3CC 04000010 */  b          .L001AD3E0
     /* AD550 001AD3D0 2B100200 */   sltu      $v0, $zero, $v0
     /* AD554 001AD3D4 00000000 */  nop

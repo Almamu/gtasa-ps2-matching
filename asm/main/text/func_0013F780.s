@@ -514,7 +514,7 @@ glabel func_0013F780
     /* 400A0 0013FF20 18100146 */  adda.s     $f2, $f1
     /* 400A4 0013FF24 7800AAE7 */  swc1       $f10, 0x78($sp)
     /* 400A8 0013FF28 7400A9E7 */  swc1       $f9, 0x74($sp)
-    /* 400AC 0013FF2C 0AED140C */  jal        func_0053B428
+    /* 400AC 0013FF2C 0AED140C */  jal        atan2f
     /* 400B0 0013FF30 1C230046 */   madd.s    $f12, $f4, $f0
     /* 400B4 0013FF34 06050046 */  mov.s      $f20, $f0
     /* 400B8 0013FF38 9AEC140C */  jal        sinf
@@ -595,7 +595,7 @@ glabel func_0013F780
     /* 401DC 0014005C 18100146 */  adda.s     $f2, $f1
     /* 401E0 00140060 6800AAE7 */  swc1       $f10, 0x68($sp)
     /* 401E4 00140064 6400A9E7 */  swc1       $f9, 0x64($sp)
-    /* 401E8 00140068 0AED140C */  jal        func_0053B428
+    /* 401E8 00140068 0AED140C */  jal        atan2f
     /* 401EC 0014006C 1C230046 */   madd.s    $f12, $f4, $f0
     /* 401F0 00140070 06050046 */  mov.s      $f20, $f0
     /* 401F4 00140074 9AEC140C */  jal        sinf

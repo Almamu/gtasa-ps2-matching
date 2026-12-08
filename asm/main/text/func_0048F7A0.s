@@ -65,12 +65,12 @@ glabel func_0048F7A0
     /* 38F9E4 0048F864 0400A292 */  lbu        $v0, 0x4($s5)
     /* 38F9E8 0048F868 05004010 */  beqz       $v0, .L0048F880
     /* 38F9EC 0048F86C F001248E */   lw        $a0, 0x1F0($s1)
-    /* 38F9F0 0048F870 5484130C */  jal        func_004E1150
+    /* 38F9F0 0048F870 5484130C */  jal        SetFollowLeader__24CTaskComplexGangFollowerFUc
     /* 38F9F4 0048F874 01000524 */   addiu     $a1, $zero, 0x1
     /* 38F9F8 0048F878 03000010 */  b          .L0048F888
     /* 38F9FC 0048F87C 00000000 */   nop
   .L0048F880:
-    /* 38FA00 0048F880 5484130C */  jal        func_004E1150
+    /* 38FA00 0048F880 5484130C */  jal        SetFollowLeader__24CTaskComplexGangFollowerFUc
     /* 38FA04 0048F884 2D280000 */   daddu     $a1, $zero, $zero
   .L0048F888:
     /* 38FA08 0048F888 01005226 */  addiu      $s2, $s2, 0x1

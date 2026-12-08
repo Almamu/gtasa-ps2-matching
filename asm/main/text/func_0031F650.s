@@ -83,7 +83,7 @@ glabel func_0031F650
   .L0031F764:
     /* 21F8E4 0031F764 7000A427 */  addiu      $a0, $sp, 0x70
     /* 21F8E8 0031F768 4C000526 */  addiu      $a1, $s0, 0x4C
-    /* 21F8EC 0031F76C 1840040C */  jal        func_00110060
+    /* 21F8EC 0031F76C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 21F8F0 0031F770 2D300002 */   daddu     $a2, $s0, $zero
     /* 21F8F4 0031F774 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 21F8F8 0031F778 7400B227 */  addiu      $s2, $sp, 0x74
@@ -101,7 +101,7 @@ glabel func_0031F650
     /* 21F928 0031F7A8 080001C6 */  lwc1       $f1, 0x8($s0)
     /* 21F92C 0031F7AC 000020C6 */  lwc1       $f0, 0x0($s1)
     /* 21F930 0031F7B0 00080046 */  add.s      $f0, $f1, $f0
-    /* 21F934 0031F7B4 1840040C */  jal        func_00110060
+    /* 21F934 0031F7B4 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 21F938 0031F7B8 080000E6 */   swc1      $f0, 0x8($s0)
     /* 21F93C 0031F7BC 5000A1C7 */  lwc1       $f1, 0x50($sp)
     /* 21F940 0031F7C0 4000A427 */  addiu      $a0, $sp, 0x40
@@ -123,7 +123,7 @@ glabel func_0031F650
     /* 21F980 0031F800 180001C6 */  lwc1       $f1, 0x18($s0)
     /* 21F984 0031F804 000020C6 */  lwc1       $f0, 0x0($s1)
     /* 21F988 0031F808 00080046 */  add.s      $f0, $f1, $f0
-    /* 21F98C 0031F80C 1840040C */  jal        func_00110060
+    /* 21F98C 0031F80C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 21F990 0031F810 180000E6 */   swc1      $f0, 0x18($s0)
     /* 21F994 0031F814 4000A1C7 */  lwc1       $f1, 0x40($sp)
     /* 21F998 0031F818 4400A0C7 */  lwc1       $f0, 0x44($sp)
@@ -149,9 +149,9 @@ glabel func_0031F650
     /* 21F9E8 0031F868 5A000045 */  bc1f       .L0031F9D4
     /* 21F9EC 0031F86C 00000000 */   nop
     /* 21F9F0 0031F870 650000A2 */  sb         $zero, 0x65($s0)
-    /* 21F9F4 0031F874 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 21F9F4 0031F874 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 21F9F8 0031F878 5C0001C6 */  lwc1       $f1, 0x5C($s0)
-    /* 21F9FC 0031F87C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 21F9FC 0031F87C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 21FA00 0031F880 340002C6 */  lwc1       $f2, 0x34($s0)
     /* 21FA04 0031F884 7F000524 */  addiu      $a1, $zero, 0x7F
     /* 21FA08 0031F888 300000C6 */  lwc1       $f0, 0x30($s0)
@@ -165,7 +165,7 @@ glabel func_0031F650
     /* 21FA28 0031F8A8 00000000 */   nop
     /* 21FA2C 0031F8AC D4C680C7 */  lwc1       $f0, %gp_rel(D_006678C4)($gp)
     /* 21FA30 0031F8B0 7C00A227 */  addiu      $v0, $sp, 0x7C
-    /* 21FA34 0031F8B4 D240150C */  jal        func_00550348
+    /* 21FA34 0031F8B4 D240150C */  jal        rand
     /* 21FA38 0031F8B8 000040E4 */   swc1      $f0, 0x0($v0)
     /* 21FA3C 0031F8BC 00008244 */  mtc1       $v0, $f0
     /* 21FA40 0031F8C0 8400043C */  lui        $a0, %hi(D_00840760)
@@ -183,7 +183,7 @@ glabel func_0031F650
     /* 21FA70 0031F8F0 42100146 */  mul.s      $f1, $f2, $f1
     /* 21FA74 0031F8F4 301A120C */  jal        func_004868C0
     /* 21FA78 0031F8F8 00030146 */   add.s     $f12, $f0, $f1
-    /* 21FA7C 0031F8FC D240150C */  jal        func_00550348
+    /* 21FA7C 0031F8FC D240150C */  jal        rand
     /* 21FA80 0031F900 00000000 */   nop
     /* 21FA84 0031F904 00008244 */  mtc1       $v0, $f0
     /* 21FA88 0031F908 8400043C */  lui        $a0, %hi(D_00840760)
@@ -201,7 +201,7 @@ glabel func_0031F650
     /* 21FAB8 0031F938 42100146 */  mul.s      $f1, $f2, $f1
     /* 21FABC 0031F93C 301A120C */  jal        func_004868C0
     /* 21FAC0 0031F940 00030146 */   add.s     $f12, $f0, $f1
-    /* 21FAC4 0031F944 D240150C */  jal        func_00550348
+    /* 21FAC4 0031F944 D240150C */  jal        rand
     /* 21FAC8 0031F948 00000000 */   nop
     /* 21FACC 0031F94C 00008244 */  mtc1       $v0, $f0
     /* 21FAD0 0031F950 8400043C */  lui        $a0, %hi(D_00840760)
@@ -219,7 +219,7 @@ glabel func_0031F650
     /* 21FB00 0031F980 42100146 */  mul.s      $f1, $f2, $f1
     /* 21FB04 0031F984 301A120C */  jal        func_004868C0
     /* 21FB08 0031F988 00030146 */   add.s     $f12, $f0, $f1
-    /* 21FB0C 0031F98C D240150C */  jal        func_00550348
+    /* 21FB0C 0031F98C D240150C */  jal        rand
     /* 21FB10 0031F990 00000000 */   nop
     /* 21FB14 0031F994 00008244 */  mtc1       $v0, $f0
     /* 21FB18 0031F998 8400043C */  lui        $a0, %hi(D_00840760)

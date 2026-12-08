@@ -80,7 +80,7 @@ glabel func_00288A10
     /* 188C9C 00288B1C 00000000 */  nop
   .L00288B20:
     /* 188CA0 00288B20 0000308E */  lw         $s0, 0x0($s1)
-    /* 188CA4 00288B24 BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 188CA4 00288B24 BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 188CA8 00288B28 2C000296 */  lhu        $v0, 0x2C($s0)
     /* 188CAC 00288B2C 6E004310 */  beq        $v0, $v1, .L00288CE8
     /* 188CB0 00288B30 0400318E */   lw        $s1, 0x4($s1)
@@ -128,8 +128,8 @@ glabel func_00288A10
     /* 188D54 00288BD4 1C200446 */  madd.s     $f0, $f4, $f4
     /* 188D58 00288BD8 22000386 */  lh         $v1, 0x22($s0)
     /* 188D5C 00288BDC 44050046 */  c1         0x544
-    /* 188D60 00288BE0 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 188D64 00288BE4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 188D60 00288BE0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 188D64 00288BE4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 188D68 00288BE8 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 188D6C 00288BEC 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 188D70 00288BF0 80180300 */  sll        $v1, $v1, 2
@@ -192,7 +192,7 @@ glabel func_00288A10
     /* 188E4C 00288CCC B0AF040C */  jal        func_0012BEC0
     /* 188E50 00288CD0 DC00A0AF */   sw        $zero, 0xDC($sp)
     /* 188E54 00288CD4 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 188E58 00288CD8 E83A040C */  jal        func_0010EBA0
+    /* 188E58 00288CD8 E83A040C */  jal        __dt__7CMatrixFv
     /* 188E5C 00288CDC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 188E60 00288CE0 0B000010 */  b          .L00288D10
     /* 188E64 00288CE4 2D100002 */   daddu     $v0, $s0, $zero
@@ -204,7 +204,7 @@ glabel func_00288A10
     /* 188E78 00288CF8 B0AF040C */  jal        func_0012BEC0
     /* 188E7C 00288CFC 2D800000 */   daddu     $s0, $zero, $zero
     /* 188E80 00288D00 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 188E84 00288D04 E83A040C */  jal        func_0010EBA0
+    /* 188E84 00288D04 E83A040C */  jal        __dt__7CMatrixFv
     /* 188E88 00288D08 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 188E8C 00288D0C 2D100002 */  daddu      $v0, $s0, $zero
   .L00288D10:

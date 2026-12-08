@@ -19,9 +19,9 @@ glabel func_0017C550
     /* 7C6E8 0017C568 1000B07F */  sq         $s0, 0x10($sp)
     /* 7C6EC 0017C56C 2D88C000 */  daddu      $s1, $a2, $zero
     /* 7C6F0 0017C570 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 7C6F4 0017C574 7B00063C */  lui        $a2, %hi(D_007A8880)
+    /* 7C6F4 0017C574 7B00063C */  lui        $a2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 7C6F8 0017C578 22008884 */  lh         $t0, 0x22($a0)
-    /* 7C6FC 0017C57C 8088C624 */  addiu      $a2, $a2, %lo(D_007A8880)
+    /* 7C6FC 0017C57C 8088C624 */  addiu      $a2, $a2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 7C700 0017C580 2D80E000 */  daddu      $s0, $a3, $zero
     /* 7C704 0017C584 80400800 */  sll        $t0, $t0, 2
     /* 7C708 0017C588 40200500 */  sll        $a0, $a1, 1
@@ -110,7 +110,7 @@ glabel func_0017C550
     /* 7C840 0017C6C0 01080046 */  sub.s      $f0, $f1, $f0
     /* 7C844 0017C6C4 7802A4E7 */  swc1       $f4, 0x278($sp)
     /* 7C848 0017C6C8 7402A2E7 */  swc1       $f2, 0x274($sp)
-    /* 7C84C 0017C6CC 0041040C */  jal        func_00110400
+    /* 7C84C 0017C6CC 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 7C850 0017C6D0 7002A0E7 */   swc1      $f0, 0x270($sp)
     /* 7C854 0017C6D4 7002A5C7 */  lwc1       $f5, 0x270($sp)
     /* 7C858 0017C6D8 8200013C */  lui        $at, %hi(D_008250D0)
@@ -221,7 +221,7 @@ glabel func_0017C550
     /* 7C9F0 0017C870 6002A0E7 */   swc1      $f0, 0x260($sp)
     /* 7C9F4 0017C874 5002A427 */  addiu      $a0, $sp, 0x250
     /* 7C9F8 0017C878 6002A527 */  addiu      $a1, $sp, 0x260
-    /* 7C9FC 0017C87C 1840040C */  jal        func_00110060
+    /* 7C9FC 0017C87C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 7CA00 0017C880 7002A627 */   addiu     $a2, $sp, 0x270
     /* 7CA04 0017C884 E440040C */  jal        Normalise__7CVectorFv
     /* 7CA08 0017C888 5002A427 */   addiu     $a0, $sp, 0x250

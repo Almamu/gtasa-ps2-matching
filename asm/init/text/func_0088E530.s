@@ -105,7 +105,7 @@ glabel func_0088E530
     /* D14 0088E694 00000000 */   nop
     /* D18 0088E698 D0800A0C */  jal        func_002A0340
     /* D1C 0088E69C 00000000 */   nop
-    /* D20 0088E6A0 CC77140C */  jal        func_0051DF30
+    /* D20 0088E6A0 CC77140C */  jal        InitAtStartOfGame__9CGangWarsFv
     /* D24 0088E6A4 00000000 */   nop
     /* D28 0088E6A8 505A130C */  jal        func_004D6940
     /* D2C 0088E6AC 00000000 */   nop
@@ -137,9 +137,9 @@ glabel func_0088E530
     /* D8C 0088E70C 2D300000 */   daddu     $a2, $zero, $zero
     /* D90 0088E710 7405130C */  jal        func_004C15D0
     /* D94 0088E714 00000000 */   nop
-    /* D98 0088E718 64F10A0C */  jal        func_002BC590
+    /* D98 0088E718 64F10A0C */  jal        Init__8CWeatherFv
     /* D9C 0088E71C 00000000 */   nop
-    /* DA0 0088E720 382F140C */  jal        func_0050BCE0
+    /* DA0 0088E720 382F140C */  jal        Init__6CCoverFv
     /* DA4 0088E724 00000000 */   nop
     /* DA8 0088E728 7C1A0C0C */  jal        Init__10CCullZonesFv
     /* DAC 0088E72C 00000000 */   nop
@@ -163,7 +163,7 @@ glabel func_0088E530
     /* DF4 0088E774 00000000 */   nop
     /* DF8 0088E778 7036060C */  jal        func_0018D9C0
     /* DFC 0088E77C 2D200000 */   daddu     $a0, $zero, $zero
-    /* E00 0088E780 00C0070C */  jal        func_001F0000
+    /* E00 0088E780 00C0070C */  jal        Init__17CVehicleRecordingFv
     /* E04 0088E784 00000000 */   nop
     /* E08 0088E788 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* E0C 0088E78C 00000000 */   nop
@@ -193,11 +193,11 @@ glabel func_0088E530
     /* E6C 0088E7EC 00000000 */   nop
     /* E70 0088E7F0 602D0A0C */  jal        func_0028B580
     /* E74 0088E7F4 00000000 */   nop
-    /* E78 0088E7F8 B8640B0C */  jal        func_002D92E0
+    /* E78 0088E7F8 B8640B0C */  jal        Init__8CPickupsFv
     /* E7C 0088E7FC 00000000 */   nop
     /* E80 0088E800 7C5A0A0C */  jal        func_002969F0
     /* E84 0088E804 00000000 */   nop
-    /* E88 0088E808 008B0B0C */  jal        func_002E2C00
+    /* E88 0088E808 008B0B0C */  jal        Init__8CGaragesFv
     /* E8C 0088E80C 00000000 */   nop
     /* E90 0088E810 C006160C */  jal        Init__11CAudioZonesFv
     /* E94 0088E814 00000000 */   nop
@@ -207,12 +207,12 @@ glabel func_0088E530
     /* EA4 0088E824 00000000 */   nop
     /* EA8 0088E828 9C05040C */  jal        func_00101670
     /* EAC 0088E82C 1D000424 */   addiu     $a0, $zero, 0x1D
-    /* EB0 0088E830 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* EB4 0088E834 8494070C */  jal        func_001E5210
-    /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
-    /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* EB0 0088E830 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* EB4 0088E834 8494070C */  jal        Init__9CPathFindFv
+    /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
+    /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0
-    /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EC8 0088E848 B005040C */  jal        func_001016C0
     /* ECC 0088E84C 00000000 */   nop
     /* ED0 0088E850 3458220C */  jal        func_008960D0

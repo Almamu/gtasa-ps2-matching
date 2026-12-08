@@ -95,12 +95,12 @@ glabel func_002A1F00
     /* 1A21BC 002A203C 24108200 */  and        $v0, $a0, $v0
     /* 1A21C0 002A2040 25104300 */  or         $v0, $v0, $v1
     /* 1A21C4 002A2044 0000A2A0 */  sb         $v0, 0x0($a1)
-    /* 1A21C8 002A2048 187A0A0C */  jal        func_0029E860
+    /* 1A21C8 002A2048 187A0A0C */  jal        Extinguish__5CFireFv
     /* 1A21CC 002A204C 7007248E */   lw        $a0, 0x770($s1)
     /* 1A21D0 002A2050 700720AE */  sw         $zero, 0x770($s1)
     /* 1A21D4 002A2054 00000000 */  nop
   .L002A2058:
-    /* 1A21D8 002A2058 147C150C */  jal        func_0055F050
+    /* 1A21D8 002A2058 147C150C */  jal        TurnOffJetPack__17CAEPedAudioEntityFv
     /* 1A21DC 002A205C 34012426 */   addiu     $a0, $s1, 0x134
     /* 1A21E0 002A2060 A5042492 */  lbu        $a0, 0x4A5($s1)
     /* 1A21E4 002A2064 FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -213,7 +213,7 @@ glabel func_002A1F00
     /* 1A2380 002A2200 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
     /* 1A2384 002A2204 7807848F */  lw         $a0, %gp_rel(currArea__5CGame)($gp)
     /* 1A2388 002A2208 84130B0C */  jal        func_002C4E10
-    /* 1A238C 002A220C 341480AF */   sw        $zero, %gp_rel(D_0066C624)($gp)
+    /* 1A238C 002A220C 341480AF */   sw        $zero, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
     /* 1A2390 002A2210 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 1A2394 002A2214 1081080C */  jal        func_00220440
     /* 1A2398 002A2218 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
@@ -222,10 +222,10 @@ glabel func_002A1F00
     /* 1A23A4 002A2224 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 1A23A8 002A2228 68AF0B0C */  jal        func_002EBDA0
     /* 1A23AC 002A222C 00000000 */   nop
-    /* 1A23B0 002A2230 3CA80B0C */  jal        func_002EA0F0
+    /* 1A23B0 002A2230 3CA80B0C */  jal        PlayerArrestedOrDied__8CGaragesFv
     /* 1A23B4 002A2234 00000000 */   nop
     /* 1A23B8 002A2238 00608044 */  mtc1       $zero, $f12
-    /* 1A23BC 002A223C 004C0B0C */  jal        func_002D3000
+    /* 1A23BC 002A223C 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 1A23C0 002A2240 B0000424 */   addiu     $a0, $zero, 0xB0
     /* 1A23C4 002A2244 40C9130C */  jal        RemoveLoadedShop__9CShoppingFv
     /* 1A23C8 002A2248 00000000 */   nop
@@ -233,12 +233,12 @@ glabel func_002A1F00
     /* 1A23D0 002A2250 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A23D4 002A2254 E4F7090C */  jal        func_0027DF90
     /* 1A23D8 002A2258 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1A23DC 002A225C 28A60A0C */  jal        func_002A98A0
+    /* 1A23DC 002A225C 28A60A0C */  jal        ResetWastedText__4CHudFv
     /* 1A23E0 002A2260 00000000 */   nop
     /* 1A23E4 002A2264 702A0B0C */  jal        func_002CA9C0
     /* 1A23E8 002A2268 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1A23EC 002A226C 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1A23F0 002A2270 A0EB090C */  jal        func_0027AE80
+    /* 1A23F0 002A2270 A0EB090C */  jal        StopExtraColour__10CTimeCycleFb
     /* 1A23F4 002A2274 741680A3 */   sb        $zero, %gp_rel(D_0066C864)($gp)
     /* 1A23F8 002A2278 804C140C */  jal        func_00513200
     /* 1A23FC 002A227C 00000000 */   nop
@@ -261,10 +261,10 @@ glabel func_002A1F00
     /* 1A2438 002A22B8 01000424 */  addiu      $a0, $zero, 0x1
     /* 1A243C 002A22BC C806160C */  jal        func_00581B20
     /* 1A2440 002A22C0 5000A527 */   addiu     $a1, $sp, 0x50
-    /* 1A2444 002A22C4 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1A2444 002A22C4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1A2448 002A22C8 01000524 */  addiu      $a1, $zero, 0x1
     /* 1A244C 002A22CC 1006160C */  jal        func_00581840
-    /* 1A2450 002A22D0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1A2450 002A22D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1A2454 002A22D4 C421060C */  jal        FindNearestWaterAndItsFlow__11CWaterLevelFv
     /* 1A2458 002A22D8 00000000 */   nop
     /* 1A245C 002A22DC 3000BFDF */  ld         $ra, 0x30($sp)

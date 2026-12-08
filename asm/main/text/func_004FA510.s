@@ -17,7 +17,7 @@ glabel func_004FA510
     /* 3FA6A0 004FA520 3000848C */  lw         $a0, 0x30($a0)
     /* 3FA6A4 004FA524 04008010 */  beqz       $a0, .L004FA538
     /* 3FA6A8 004FA528 00000000 */   nop
-    /* 3FA6AC 004FA52C 74AE0B0C */  jal        func_002EB9D0
+    /* 3FA6AC 004FA52C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3FA6B0 004FA530 30006524 */   addiu     $a1, $v1, 0x30
     /* 3FA6B4 004FA534 00000000 */  nop
   .L004FA538:

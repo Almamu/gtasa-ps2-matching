@@ -24,9 +24,9 @@ glabel func_00891070
     /* 371C 0089109C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3720 008910A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3724 008910A4 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 3728 008910A8 E81A0F0C */  jal        func_003C6BA0
+    /* 3728 008910A8 E81A0F0C */  jal        __ct__5CDateFv
     /* 372C 008910AC E000A427 */   addiu     $a0, $sp, 0xE0
-    /* 3730 008910B0 E81A0F0C */  jal        func_003C6BA0
+    /* 3730 008910B0 E81A0F0C */  jal        __ct__5CDateFv
     /* 3734 008910B4 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 3738 008910B8 0D000224 */  addiu      $v0, $zero, 0xD
     /* 373C 008910BC 2D202002 */  daddu      $a0, $s1, $zero
@@ -108,7 +108,7 @@ glabel func_00891070
     /* 3858 008911D8 2B004010 */  beqz       $v0, .L00891288
     /* 385C 008911DC 00000000 */   nop
   .L008911E0:
-    /* 3860 008911E0 E81A0F0C */  jal        func_003C6BA0
+    /* 3860 008911E0 E81A0F0C */  jal        __ct__5CDateFv
     /* 3864 008911E4 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 3868 008911E8 2D202002 */  daddu      $a0, $s1, $zero
     /* 386C 008911EC 2D288002 */  daddu      $a1, $s4, $zero
@@ -153,7 +153,7 @@ glabel func_00891070
   .L00891288:
     /* 3908 00891288 5D00A012 */  beqz       $s5, .L00891400
     /* 390C 0089128C E000A427 */   addiu     $a0, $sp, 0xE0
-    /* 3910 00891290 F01A0F0C */  jal        func_003C6BC0
+    /* 3910 00891290 F01A0F0C */  jal        __gt__5CDateCFRC5CDate
     /* 3914 00891294 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 3918 00891298 03004010 */  beqz       $v0, .L008912A8
     /* 391C 0089129C 00000000 */   nop
@@ -161,7 +161,7 @@ glabel func_00891070
     /* 3924 008912A4 01000224 */   addiu     $v0, $zero, 0x1
   .L008912A8:
     /* 3928 008912A8 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 392C 008912AC 301B0F0C */  jal        func_003C6CC0
+    /* 392C 008912AC 301B0F0C */  jal        __lt__5CDateCFRC5CDate
     /* 3930 008912B0 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 3934 008912B4 04004010 */  beqz       $v0, .L008912C8
     /* 3938 008912B8 00000000 */   nop
@@ -204,7 +204,7 @@ glabel func_00891070
     /* 39C4 00891344 00000000 */   nop
   .L00891348:
     /* 39C8 00891348 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 39CC 0089134C F01A0F0C */  jal        func_003C6BC0
+    /* 39CC 0089134C F01A0F0C */  jal        __gt__5CDateCFRC5CDate
     /* 39D0 00891350 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 39D4 00891354 04004010 */  beqz       $v0, .L00891368
     /* 39D8 00891358 00000000 */   nop
@@ -213,7 +213,7 @@ glabel func_00891070
     /* 39E4 00891364 00000000 */  nop
   .L00891368:
     /* 39E8 00891368 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 39EC 0089136C 301B0F0C */  jal        func_003C6CC0
+    /* 39EC 0089136C 301B0F0C */  jal        __lt__5CDateCFRC5CDate
     /* 39F0 00891370 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 39F4 00891374 04004010 */  beqz       $v0, .L00891388
     /* 39F8 00891378 00000000 */   nop

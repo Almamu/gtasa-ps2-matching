@@ -85,13 +85,13 @@ glabel func_004E97A0
     /* 3E9A30 004E98B0 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E9A34 004E98B4 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E9A38 004E98B8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3E9A3C 004E98BC CCEB130C */  jal        func_004FAF30
+    /* 3E9A3C 004E98BC CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 3E9A40 004E98C0 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3E9A44 004E98C4 06004010 */  beqz       $v0, .L004E98E0
     /* 3E9A48 004E98C8 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 3E9A4C 004E98CC 2D280002 */  daddu      $a1, $s0, $zero
     /* 3E9A50 004E98D0 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 3E9A54 004E98D4 F8EB130C */  jal        func_004FAFE0
+    /* 3E9A54 004E98D4 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
     /* 3E9A58 004E98D8 F4010624 */   addiu     $a2, $zero, 0x1F4
     /* 3E9A5C 004E98DC 00000000 */  nop
   .L004E98E0:

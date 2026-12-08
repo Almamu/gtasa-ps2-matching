@@ -14,7 +14,7 @@ glabel func_0028E0D0
     /* 18E254 0028E0D4 FFFFA530 */  andi       $a1, $a1, 0xFFFF
     /* 18E258 0028E0D8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18E25C 0028E0DC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 18E260 0028E0E0 F0420A0C */  jal        func_00290BC0
+    /* 18E260 0028E0E0 F0420A0C */  jal        ClearAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 18E264 0028E0E4 2D808000 */   daddu     $s0, $a0, $zero
     /* 18E268 0028E0E8 2D100002 */  daddu      $v0, $s0, $zero
     /* 18E26C 0028E0EC 1000BFDF */  ld         $ra, 0x10($sp)

@@ -15,7 +15,7 @@ glabel func_0088F180
     /* 1808 0088F188 C812848F */  lw         $a0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 180C 0088F18C 04008010 */  beqz       $a0, .L0088F1A0
     /* 1810 0088F190 00000000 */   nop
-    /* 1814 0088F194 F806040C */  jal        func_00101BE0
+    /* 1814 0088F194 F806040C */  jal        __dla__FPv
     /* 1818 0088F198 00000000 */   nop
     /* 181C 0088F19C C81280AF */  sw         $zero, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0088F1A0:

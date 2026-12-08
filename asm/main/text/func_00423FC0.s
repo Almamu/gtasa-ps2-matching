@@ -11,11 +11,11 @@ nonmatching func_00423FC0, 0xB8
 
 glabel func_00423FC0
     /* 324140 00423FC0 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 324144 00423FC4 8400053C */  lui        $a1, %hi(D_0083FFF0)
+    /* 324144 00423FC4 8400053C */  lui        $a1, %hi(ms_entries__23CScriptedBrainTaskStore)
     /* 324148 00423FC8 3000BFFF */  sd         $ra, 0x30($sp)
     /* 32414C 00423FCC 2D300000 */  daddu      $a2, $zero, $zero
     /* 324150 00423FD0 2000B27F */  sq         $s2, 0x20($sp)
-    /* 324154 00423FD4 F0FFA524 */  addiu      $a1, $a1, %lo(D_0083FFF0)
+    /* 324154 00423FD4 F0FFA524 */  addiu      $a1, $a1, %lo(ms_entries__23CScriptedBrainTaskStore)
     /* 324158 00423FD8 1000B17F */  sq         $s1, 0x10($sp)
     /* 32415C 00423FDC 1D000010 */  b          .L00424054
     /* 324160 00423FE0 0000B07F */   sq        $s0, 0x0($sp)
@@ -42,8 +42,8 @@ glabel func_00423FC0
     /* 3241AC 0042402C 00000000 */   nop
     /* 3241B0 00424030 05008010 */  beqz       $a0, .L00424048
     /* 3241B4 00424034 00000000 */   nop
-    /* 3241B8 00424038 8400023C */  lui        $v0, %hi(D_0083FFF0)
-    /* 3241BC 0042403C F0FF4224 */  addiu      $v0, $v0, %lo(D_0083FFF0)
+    /* 3241B8 00424038 8400023C */  lui        $v0, %hi(ms_entries__23CScriptedBrainTaskStore)
+    /* 3241BC 0042403C F0FF4224 */  addiu      $v0, $v0, %lo(ms_entries__23CScriptedBrainTaskStore)
     /* 3241C0 00424040 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3241C4 00424044 21285000 */   addu      $a1, $v0, $s0
   .L00424048:

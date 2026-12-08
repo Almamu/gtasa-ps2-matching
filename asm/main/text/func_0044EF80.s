@@ -40,7 +40,7 @@ glabel func_0044EF80
     /* 34F16C 0044EFEC 140022A2 */  sb         $v0, 0x14($s1)
     /* 34F170 0044EFF0 180030AE */  sw         $s0, 0x18($s1)
     /* 34F174 0044EFF4 1800248E */  lw         $a0, 0x18($s1)
-    /* 34F178 0044EFF8 74AE0B0C */  jal        func_002EB9D0
+    /* 34F178 0044EFF8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 34F17C 0044EFFC 18002526 */   addiu     $a1, $s1, 0x18
   .L0044F000:
     /* 34F180 0044F000 17000010 */  b          .L0044F060

@@ -105,9 +105,9 @@ glabel func_003AA620
     /* 2AA8E8 003AA768 00000000 */   nop
     /* 2AA8EC 003AA76C E7098693 */  lbu        $a2, %gp_rel(D_0066BBD7)($gp)
   .L003AA770:
-    /* 2AA8F0 003AA770 7B00033C */  lui        $v1, %hi(D_007B7420)
+    /* 2AA8F0 003AA770 7B00033C */  lui        $v1, %hi(ms_vehicleColourTable__17CVehicleModelInfo)
     /* 2AA8F4 003AA774 80280600 */  sll        $a1, $a2, 2
-    /* 2AA8F8 003AA778 20746324 */  addiu      $v1, $v1, %lo(D_007B7420)
+    /* 2AA8F8 003AA778 20746324 */  addiu      $v1, $v1, %lo(ms_vehicleColourTable__17CVehicleModelInfo)
     /* 2AA8FC 003AA77C 21206500 */  addu       $a0, $v1, $a1
     /* 2AA900 003AA780 7B00023C */  lui        $v0, %hi(D_007B7421)
     /* 2AA904 003AA784 00008490 */  lbu        $a0, 0x0($a0)

@@ -23,7 +23,7 @@ glabel func_001CB760
     /* CB908 001CB788 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* CB90C 001CB78C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* CB910 001CB790 22008484 */  lh         $a0, 0x22($a0)
-    /* CB914 001CB794 7CC38397 */  lhu        $v1, %gp_rel(D_0066756C)($gp)
+    /* CB914 001CB794 7CC38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS)($gp)
     /* CB918 001CB798 09006414 */  bne        $v1, $a0, .L001CB7C0
     /* CB91C 001CB79C 2D80E000 */   daddu     $s0, $a3, $zero
     /* CB920 001CB7A0 3D40033C */  lui        $v1, (0x403D3F7D >> 16)
@@ -73,9 +73,9 @@ glabel func_001CB760
     /* CB9C0 001CB840 19000010 */  b          .L001CB8A8
     /* CB9C4 001CB844 8400A2AF */   sw        $v0, 0x84($sp)
   .L001CB848:
-    /* CB9C8 001CB848 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* CB9C8 001CB848 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CB9CC 001CB84C 80200400 */  sll        $a0, $a0, 2
-    /* CB9D0 001CB850 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* CB9D0 001CB850 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CB9D4 001CB854 21186400 */  addu       $v1, $v1, $a0
     /* CB9D8 001CB858 0000638C */  lw         $v1, 0x0($v1)
     /* CB9DC 001CB85C 12006394 */  lhu        $v1, 0x12($v1)
@@ -203,13 +203,13 @@ glabel func_001CB760
     /* CBB90 001CBA10 1AA81546 */  mula.s     $f21, $f21
     /* CBB94 001CBA14 22004786 */  lh         $a3, 0x22($s2)
     /* CBB98 001CBA18 5CA01446 */  madd.s     $f1, $f20, $f20
-    /* CBB9C 001CBA1C 7B00063C */  lui        $a2, %hi(D_007A8880)
+    /* CBB9C 001CBA1C 7B00063C */  lui        $a2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CBBA0 001CBA20 84010146 */  c1         0x10184
     /* CBBA4 001CBA24 993E033C */  lui        $v1, (0x3E99999A >> 16)
     /* CBBA8 001CBA28 9A996834 */  ori        $t0, $v1, (0x3E99999A & 0xFFFF)
     /* CBBAC 001CBA2C C940043C */  lui        $a0, (0x40C90FDB >> 16)
     /* CBBB0 001CBA30 1940033C */  lui        $v1, (0x4019999A >> 16)
-    /* CBBB4 001CBA34 8088C624 */  addiu      $a2, $a2, %lo(D_007A8880)
+    /* CBBB4 001CBA34 8088C624 */  addiu      $a2, $a2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CBBB8 001CBA38 9A996534 */  ori        $a1, $v1, (0x4019999A & 0xFFFF)
     /* CBBBC 001CBA3C DB0F8434 */  ori        $a0, $a0, (0x40C90FDB & 0xFFFF)
     /* CBBC0 001CBA40 3C3C0700 */  dsll32     $a3, $a3, 16

@@ -37,7 +37,7 @@ glabel func_001DAD70
     /* DAF4C 001DADCC 00000000 */  nop
   .L001DADD0:
     /* DAF50 001DADD0 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* DAF54 001DADD4 608F090C */  jal        func_00263D80
+    /* DAF54 001DADD4 608F090C */  jal        FindPlayerCoors__Fi
     /* DAF58 001DADD8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* DAF5C 001DADDC 080005C6 */  lwc1       $f5, 0x8($s0)
     /* DAF60 001DADE0 C000A227 */  addiu      $v0, $sp, 0xC0
@@ -110,7 +110,7 @@ glabel func_001DAD70
     /* DB05C 001DAEDC 42A00146 */  mul.s      $f1, $f20, $f1
     /* DB060 001DAEE0 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* DB064 001DAEE4 00008244 */  mtc1       $v0, $f0
-    /* DB068 001DAEE8 608F090C */  jal        func_00263D80
+    /* DB068 001DAEE8 608F090C */  jal        FindPlayerCoors__Fi
     /* DB06C 001DAEEC C2050146 */   mul.s     $f23, $f0, $f1
     /* DB070 001DAEF0 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* DB074 001DAEF4 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -122,7 +122,7 @@ glabel func_001DAD70
     /* DB08C 001DAF0C 42A00146 */  mul.s      $f1, $f20, $f1
     /* DB090 001DAF10 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* DB094 001DAF14 00008244 */  mtc1       $v0, $f0
-    /* DB098 001DAF18 608F090C */  jal        func_00263D80
+    /* DB098 001DAF18 608F090C */  jal        FindPlayerCoors__Fi
     /* DB09C 001DAF1C 02050146 */   mul.s     $f20, $f0, $f1
     /* DB0A0 001DAF20 9400A0C7 */  lwc1       $f0, 0x94($sp)
     /* DB0A4 001DAF24 1400A28E */  lw         $v0, 0x14($s5)

@@ -35,7 +35,7 @@ glabel func_004EBB20
     /* 3EBCF8 004EBB78 180021E6 */  swc1       $f1, 0x18($s1)
     /* 3EBCFC 004EBB7C 1C0020E6 */  swc1       $f0, 0x1C($s1)
     /* 3EBD00 004EBB80 0C00248E */  lw         $a0, 0xC($s1)
-    /* 3EBD04 004EBB84 74AE0B0C */  jal        func_002EB9D0
+    /* 3EBD04 004EBB84 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3EBD08 004EBB88 0C002526 */   addiu     $a1, $s1, 0xC
     /* 3EBD0C 004EBB8C 100034E6 */  swc1       $f20, 0x10($s1)
     /* 3EBD10 004EBB90 2D102002 */  daddu      $v0, $s1, $zero

@@ -44,7 +44,7 @@ glabel func_004E4DF0
     /* 3E4FE4 004E4E64 88130824 */  addiu      $t0, $zero, 0x1388
     /* 3E4FE8 004E4E68 05000924 */  addiu      $t1, $zero, 0x5
     /* 3E4FEC 004E4E6C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3E4FF0 004E4E70 30EB130C */  jal        func_004FACC0
+    /* 3E4FF0 004E4E70 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3E4FF4 004E4E74 01000B24 */   addiu     $t3, $zero, 0x1
     /* 3E4FF8 004E4E78 A4F20F0C */  jal        func_003FCA90
     /* 3E4FFC 004E4E7C 28000424 */   addiu     $a0, $zero, 0x28

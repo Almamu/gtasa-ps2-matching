@@ -26,7 +26,7 @@ glabel func_00448610
   .L00448640:
     /* 3487C0 00448640 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 3487C4 00448644 1C00248E */  lw         $a0, 0x1C($s1)
-    /* 3487C8 00448648 9C14160C */  jal        func_00585270
+    /* 3487C8 00448648 9C14160C */  jal        ComputeEntityBoundingBoxCorners__20CPedGeometryAnalyserFfR7CEntityP7CVector
     /* 3487CC 0044864C 9000A527 */   addiu     $a1, $sp, 0x90
     /* 3487D0 00448650 1400028E */  lw         $v0, 0x14($s0)
     /* 3487D4 00448654 03004010 */  beqz       $v0, .L00448664
@@ -111,7 +111,7 @@ glabel func_00448610
     /* 3488F4 00448774 2000C214 */  bne        $a2, $v0, .L004487F8
     /* 3488F8 00448778 00000000 */   nop
     /* 3488FC 0044877C 1C00258E */  lw         $a1, 0x1C($s1)
-    /* 348900 00448780 BC13160C */  jal        func_00584EF0
+    /* 348900 00448780 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 348904 00448784 10002426 */   addiu     $a0, $s1, 0x10
     /* 348908 00448788 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 34890C 0044878C 1A004310 */  beq        $v0, $v1, .L004487F8

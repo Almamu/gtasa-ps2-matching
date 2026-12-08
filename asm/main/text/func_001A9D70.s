@@ -18,11 +18,11 @@ glabel func_001A9D70
     /* A9F04 001A9D84 ECBC080C */  jal        func_0022F3B0
     /* A9F08 001A9D88 3000A427 */   addiu     $a0, $sp, 0x30
     /* A9F0C 001A9D8C 3000A2C7 */  lwc1       $f2, 0x30($sp)
-    /* A9F10 001A9D90 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* A9F10 001A9D90 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* A9F14 001A9D94 3400A1C7 */  lwc1       $f1, 0x34($sp)
     /* A9F18 001A9D98 01000A24 */  addiu      $t2, $zero, 0x1
     /* A9F1C 001A9D9C 3800A0C7 */  lwc1       $f0, 0x38($sp)
-    /* A9F20 001A9DA0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* A9F20 001A9DA0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* A9F24 001A9DA4 4000A427 */  addiu      $a0, $sp, 0x40
     /* A9F28 001A9DA8 2D280000 */  daddu      $a1, $zero, $zero
     /* A9F2C 001A9DAC 4E00A627 */  addiu      $a2, $sp, 0x4E

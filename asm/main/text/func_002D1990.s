@@ -53,20 +53,20 @@ glabel func_002D1990
   jlabel .L002D1A28
     /* 1D1BA8 002D1A28 A040023C */  lui        $v0, (0x40A00000 >> 16)
     /* 1D1BAC 002D1A2C 00608244 */  mtc1       $v0, $f12
-    /* 1D1BB0 002D1A30 AC4B0B0C */  jal        func_002D2EB0
+    /* 1D1BB0 002D1A30 AC4B0B0C */  jal        DecrementStat__6CStatsFUsf
     /* 1D1BB4 002D1A34 44000424 */   addiu     $a0, $zero, 0x44
     /* 1D1BB8 002D1A38 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1D1BBC 002D1A3C 00608244 */  mtc1       $v0, $f12
     /* 1D1BC0 002D1A40 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D1BC4 002D1A44 F0000424 */   addiu     $a0, $zero, 0xF0
-    /* 1D1BC8 002D1A48 4C90090C */  jal        func_00264130
+    /* 1D1BC8 002D1A48 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D1BCC 002D1A4C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D1BD0 002D1A50 B804448C */  lw         $a0, 0x4B8($v0)
     /* 1D1BD4 002D1A54 D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 1D1BD8 002D1A58 2D288002 */  daddu      $a1, $s4, $zero
     /* 1D1BDC 002D1A5C 3800848C */  lw         $a0, 0x38($a0)
-    /* 1D1BE0 002D1A60 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 1D1BE4 002D1A64 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 1D1BE0 002D1A60 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 1D1BE4 002D1A64 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 1D1BE8 002D1A68 18188300 */  mult       $v1, $a0, $v1
     /* 1D1BEC 002D1A6C 21104300 */  addu       $v0, $v0, $v1
     /* 1D1BF0 002D1A70 743A120C */  jal        func_0048E9D0
@@ -80,11 +80,11 @@ glabel func_002D1990
     /* 1D1C10 002D1A90 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1D1C14 002D1A94 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D1C18 002D1A98 00608244 */  mtc1       $v0, $f12
-    /* 1D1C1C 002D1A9C D8590B0C */  jal        func_002D6760
+    /* 1D1C1C 002D1A9C D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D1C20 002D1AA0 50010524 */   addiu     $a1, $zero, 0x150
     /* 1D1C24 002D1AA4 00000000 */  nop
   .L002D1AA8:
-    /* 1D1C28 002D1AA8 B80D8397 */  lhu        $v1, %gp_rel(D_0066BFA8)($gp)
+    /* 1D1C28 002D1AA8 B80D8397 */  lhu        $v1, %gp_rel(Status__7CDarkel)($gp)
     /* 1D1C2C 002D1AAC 01000224 */  addiu      $v0, $zero, 0x1
     /* 1D1C30 002D1AB0 03006210 */  beq        $v1, $v0, .L002D1AC0
     /* 1D1C34 002D1AB4 04000224 */   addiu     $v0, $zero, 0x4
@@ -154,13 +154,13 @@ glabel func_002D1990
   .L002D1B98:
     /* 1D1D18 002D1B98 D00D838F */  lw         $v1, %gp_rel(D_0066BFC0)($gp)
     /* 1D1D1C 002D1B9C 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1D1D20 002D1BA0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1D1D20 002D1BA0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1D1D24 002D1BA4 00688244 */  mtc1       $v0, $f13
-    /* 1D1D28 002D1BA8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1D1D28 002D1BA8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1D1D2C 002D1BAC 00608044 */  mtc1       $zero, $f12
     /* 1D1D30 002D1BB0 2B000524 */  addiu      $a1, $zero, 0x2B
     /* 1D1D34 002D1BB4 FFFF6224 */  addiu      $v0, $v1, -0x1
-    /* 1D1D38 002D1BB8 9C03160C */  jal        func_00580E70
+    /* 1D1D38 002D1BB8 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1D1D3C 002D1BBC D00D82AF */   sw        $v0, %gp_rel(D_0066BFC0)($gp)
   .L002D1BC0:
     /* 1D1D40 002D1BC0 D805838E */  lw         $v1, 0x5D8($s4)
@@ -181,9 +181,9 @@ glabel func_002D1990
   .L002D1BF8:
     /* 1D1D78 002D1BF8 22008686 */  lh         $a2, 0x22($s4)
     /* 1D1D7C 002D1BFC 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1D1D80 002D1C00 8000053C */  lui        $a1, %hi(D_008015E0)
+    /* 1D1D80 002D1C00 8000053C */  lui        $a1, %hi(RegisteredKills__7CDarkel)
     /* 1D1D84 002D1C04 00608244 */  mtc1       $v0, $f12
-    /* 1D1D88 002D1C08 E015A524 */  addiu      $a1, $a1, %lo(D_008015E0)
+    /* 1D1D88 002D1C08 E015A524 */  addiu      $a1, $a1, %lo(RegisteredKills__7CDarkel)
     /* 1D1D8C 002D1C0C 40181100 */  sll        $v1, $s1, 1
     /* 1D1D90 002D1C10 79000424 */  addiu      $a0, $zero, 0x79
     /* 1D1D94 002D1C14 80100600 */  sll        $v0, $a2, 2
@@ -238,14 +238,14 @@ glabel func_002D1990
     /* 1D1E4C 002D1CCC 01006330 */  andi       $v1, $v1, 0x1
     /* 1D1E50 002D1CD0 03006014 */  bnez       $v1, .L002D1CE0
     /* 1D1E54 002D1CD4 00000000 */   nop
-    /* 1D1E58 002D1CD8 607D140C */  jal        func_0051F580
+    /* 1D1E58 002D1CD8 607D140C */  jal        AddKillToProvocation__9CGangWarsFi
     /* 1D1E5C 002D1CDC D805848E */   lw        $a0, 0x5D8($s4)
   .L002D1CE0:
     /* 1D1E60 002D1CE0 D805838E */  lw         $v1, 0x5D8($s4)
     /* 1D1E64 002D1CE4 11006328 */  slti       $v1, $v1, 0x11
     /* 1D1E68 002D1CE8 03006014 */  bnez       $v1, .L002D1CF8
     /* 1D1E6C 002D1CEC 00000000 */   nop
-    /* 1D1E70 002D1CF0 5CD3130C */  jal        func_004F4D70
+    /* 1D1E70 002D1CF0 5CD3130C */  jal        PlayerKilledADealer__9CPopCycleFv
     /* 1D1E74 002D1CF4 00000000 */   nop
   .L002D1CF8:
     /* 1D1E78 002D1CF8 5000BFDF */  ld         $ra, 0x50($sp)

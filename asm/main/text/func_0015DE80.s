@@ -30,7 +30,7 @@ glabel func_0015DE80
     /* 5E044 0015DEC4 00000000 */  nop
   .L0015DEC8:
     /* 5E048 0015DEC8 1400828C */  lw         $v0, 0x14($a0)
-    /* 5E04C 0015DECC 0AED1408 */  j          func_0053B428
+    /* 5E04C 0015DECC 0AED1408 */  j          atan2f
     /* 5E050 0015DED0 18004CC4 */   lwc1      $f12, 0x18($v0)
 endlabel func_0015DE80
     /* 5E054 0015DED4 00000000 */  nop

@@ -46,7 +46,7 @@ glabel func_004F5350
     /* 3F5548 004F53C8 D805A38C */  lw         $v1, 0x5D8($a1)
     /* 3F554C 004F53CC 04006316 */  bne        $s3, $v1, .L004F53E0
     /* 3F5550 004F53D0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3F5554 004F53D4 A4D5130C */  jal        func_004F5690
+    /* 3F5554 004F53D4 A4D5130C */  jal        AddMember__8CPedListFP4CPed
     /* 3F5558 004F53D8 00000000 */   nop
     /* 3F555C 004F53DC 00000000 */  nop
   .L004F53E0:

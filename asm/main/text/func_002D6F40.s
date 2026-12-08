@@ -128,7 +128,7 @@ glabel func_002D6F40
     /* 1D7280 002D7100 00000000 */  nop
     /* 1D7284 002D7104 65008310 */  beq        $a0, $v1, .L002D729C
     /* 1D7288 002D7108 8000013C */   lui       $at, %hi(D_00802360)
-    /* 1D728C 002D710C B05A0B0C */  jal        func_002D6AC0
+    /* 1D728C 002D710C B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D7290 002D7110 602334E4 */   swc1      $f20, %lo(D_00802360)($at)
     /* 1D7294 002D7114 78C182C7 */  lwc1       $f2, %gp_rel(D_00667368)($gp)
     /* 1D7298 002D7118 36A00246 */  c.le.s     $f20, $f2
@@ -184,7 +184,7 @@ glabel func_002D6F40
   .L002D71D0:
     /* 1D7350 002D71D0 01000424 */  addiu      $a0, $zero, 0x1
     /* 1D7354 002D71D4 40000524 */  addiu      $a1, $zero, 0x40
-    /* 1D7358 002D71D8 D8590B0C */  jal        func_002D6760
+    /* 1D7358 002D71D8 D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D735C 002D71DC 06A30046 */   mov.s     $f12, $f20
   .L002D71E0:
     /* 1D7360 002D71E0 7CC180C7 */  lwc1       $f0, %gp_rel(D_0066736C)($gp)
@@ -231,7 +231,7 @@ glabel func_002D6F40
   .L002D7274:
     /* 1D73F4 002D7274 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D73F8 002D7278 40000524 */  addiu      $a1, $zero, 0x40
-    /* 1D73FC 002D727C D8590B0C */  jal        func_002D6760
+    /* 1D73FC 002D727C D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D7400 002D7280 06A30046 */   mov.s     $f12, $f20
   .L002D7284:
     /* 1D7404 002D7284 7CC180C7 */  lwc1       $f0, %gp_rel(D_0066736C)($gp)

@@ -62,7 +62,7 @@ glabel func_003F6DE0
     /* 2F701C 003F6E9C 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
     /* 2F7020 003F6EA0 4410120C */  jal        func_00484110
     /* 2F7024 003F6EA4 2D306002 */   daddu     $a2, $s3, $zero
-    /* 2F7028 003F6EA8 D240150C */  jal        func_00550348
+    /* 2F7028 003F6EA8 D240150C */  jal        rand
     /* 2F702C 003F6EAC 1C00918E */   lw        $s1, 0x1C($s4)
     /* 2F7030 003F6EB0 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 2F7034 003F6EB4 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -153,11 +153,11 @@ glabel func_003F6DE0
     /* 2F7168 003F6FE8 65000010 */  b          .L003F7180
     /* 2F716C 003F6FEC 2400A4AE */   sw        $a0, 0x24($s5)
   .L003F6FF0:
-    /* 2F7170 003F6FF0 1073060C */  jal        func_0019CC40
+    /* 2F7170 003F6FF0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F7174 003F6FF4 2D204002 */   daddu     $a0, $s2, $zero
     /* 2F7178 003F6FF8 16004010 */  beqz       $v0, .L003F7054
     /* 2F717C 003F6FFC 20000424 */   addiu     $a0, $zero, 0x20
-    /* 2F7180 003F7000 F8E8070C */  jal        func_001FA3E0
+    /* 2F7180 003F7000 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 2F7184 003F7004 00000000 */   nop
     /* 2F7188 003F7008 11004010 */  beqz       $v0, .L003F7050
     /* 2F718C 003F700C 28000424 */   addiu     $a0, $zero, 0x28
@@ -251,7 +251,7 @@ glabel func_003F6DE0
     /* 2F72BC 003F713C 10000010 */  b          .L003F7180
     /* 2F72C0 003F7140 2400A4AE */   sw        $a0, 0x24($s5)
   .L003F7144:
-    /* 2F72C4 003F7144 1073060C */  jal        func_0019CC40
+    /* 2F72C4 003F7144 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F72C8 003F7148 2D204002 */   daddu     $a0, $s2, $zero
     /* 2F72CC 003F714C 03004010 */  beqz       $v0, .L003F715C
     /* 2F72D0 003F7150 20000424 */   addiu     $a0, $zero, 0x20

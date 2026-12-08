@@ -21,8 +21,8 @@ glabel func_0022E7F0
     /* 12E990 0022E810 AF006010 */  beqz       $v1, .L0022EAD0
     /* 12E994 0022E814 2D888000 */   daddu     $s1, $a0, $zero
     /* 12E998 0022E818 22002386 */  lh         $v1, 0x22($s1)
-    /* 12E99C 0022E81C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12E9A0 0022E820 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12E99C 0022E81C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12E9A0 0022E820 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12E9A4 0022E824 80180300 */  sll        $v1, $v1, 2
     /* 12E9A8 0022E828 21104300 */  addu       $v0, $v0, $v1
     /* 12E9AC 0022E82C 0000508C */  lw         $s0, 0x0($v0)
@@ -179,7 +179,7 @@ glabel func_0022E7F0
     /* 12EBD8 0022EA58 5C2A040C */  jal        func_0010A970
     /* 12EBDC 0022EA5C 2D204000 */   daddu     $a0, $v0, $zero
   .L0022EA60:
-    /* 12EBE0 0022EA60 34410A0C */  jal        func_002904D0
+    /* 12EBE0 0022EA60 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 12EBE4 0022EA64 2D200002 */   daddu     $a0, $s0, $zero
     /* 12EBE8 0022EA68 F8150B0C */  jal        func_002C57E0
     /* 12EBEC 0022EA6C 2D202002 */   daddu     $a0, $s1, $zero

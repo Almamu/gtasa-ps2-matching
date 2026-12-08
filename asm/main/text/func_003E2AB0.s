@@ -44,7 +44,7 @@ glabel func_003E2AB0
   .L003E2B2C:
     /* 2E2CAC 003E2B2C 04007224 */  addiu      $s2, $v1, 0x4
   .L003E2B30:
-    /* 2E2CB0 003E2B30 5C90090C */  jal        func_00264170
+    /* 2E2CB0 003E2B30 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E2CB4 003E2B34 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2CB8 003E2B38 2D304002 */  daddu      $a2, $s2, $zero
     /* 2E2CBC 003E2B3C 2D382002 */  daddu      $a3, $s1, $zero
@@ -64,7 +64,7 @@ glabel func_003E2AB0
   .L003E2B70:
     /* 2E2CF0 003E2B70 04007224 */  addiu      $s2, $v1, 0x4
   .L003E2B74:
-    /* 2E2CF4 003E2B74 5C90090C */  jal        func_00264170
+    /* 2E2CF4 003E2B74 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E2CF8 003E2B78 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2CFC 003E2B7C 2D304002 */  daddu      $a2, $s2, $zero
     /* 2E2D00 003E2B80 2D382002 */  daddu      $a3, $s1, $zero
@@ -94,7 +94,7 @@ glabel func_003E2AB0
   .L003E2BD8:
     /* 2E2D58 003E2BD8 04007224 */  addiu      $s2, $v1, 0x4
   .L003E2BDC:
-    /* 2E2D5C 003E2BDC 5C90090C */  jal        func_00264170
+    /* 2E2D5C 003E2BDC 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E2D60 003E2BE0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2D64 003E2BE4 2D304002 */  daddu      $a2, $s2, $zero
     /* 2E2D68 003E2BE8 2D382002 */  daddu      $a3, $s1, $zero
@@ -114,7 +114,7 @@ glabel func_003E2AB0
   .L003E2C1C:
     /* 2E2D9C 003E2C1C 04007224 */  addiu      $s2, $v1, 0x4
   .L003E2C20:
-    /* 2E2DA0 003E2C20 5C90090C */  jal        func_00264170
+    /* 2E2DA0 003E2C20 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E2DA4 003E2C24 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2DA8 003E2C28 2D304002 */  daddu      $a2, $s2, $zero
     /* 2E2DAC 003E2C2C 2D382002 */  daddu      $a3, $s1, $zero
@@ -144,7 +144,7 @@ glabel func_003E2AB0
   .L003E2C84:
     /* 2E2E04 003E2C84 04007224 */  addiu      $s2, $v1, 0x4
   .L003E2C88:
-    /* 2E2E08 003E2C88 5C90090C */  jal        func_00264170
+    /* 2E2E08 003E2C88 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E2E0C 003E2C8C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2E10 003E2C90 2D304002 */  daddu      $a2, $s2, $zero
     /* 2E2E14 003E2C94 2D382002 */  daddu      $a3, $s1, $zero
@@ -164,7 +164,7 @@ glabel func_003E2AB0
   .L003E2CC8:
     /* 2E2E48 003E2CC8 04007224 */  addiu      $s2, $v1, 0x4
   .L003E2CCC:
-    /* 2E2E4C 003E2CCC 5C90090C */  jal        func_00264170
+    /* 2E2E4C 003E2CCC 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E2E50 003E2CD0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2E54 003E2CD4 2D304002 */  daddu      $a2, $s2, $zero
     /* 2E2E58 003E2CD8 2D382002 */  daddu      $a3, $s1, $zero

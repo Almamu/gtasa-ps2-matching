@@ -21,7 +21,7 @@ glabel func_002B80F0
     /* 1B8290 002B8110 1000B07F */  sq         $s0, 0x10($sp)
     /* 1B8294 002B8114 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1B8298 002B8118 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 1B829C 002B811C 4C90090C */  jal        func_00264130
+    /* 1B829C 002B811C 4C90090C */  jal        FindPlayerPed__Fi
     /* 1B82A0 002B8120 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1B82A4 002B8124 CC05438C */  lw         $v1, 0x5CC($v0)
     /* 1B82A8 002B8128 8D017210 */  beq        $v1, $s2, .L002B8760
@@ -85,7 +85,7 @@ glabel func_002B80F0
   .L002B8200:
     /* 1B8380 002B8200 0C06428E */  lw         $v0, 0x60C($s2)
     /* 1B8384 002B8204 B404448C */  lw         $a0, 0x4B4($v0)
-    /* 1B8388 002B8208 E404120C */  jal        func_00481390
+    /* 1B8388 002B8208 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 1B838C 002B820C C3020524 */   addiu     $a1, $zero, 0x2C3
     /* 1B8390 002B8210 03004010 */  beqz       $v0, .L002B8220
     /* 1B8394 002B8214 00000000 */   nop
@@ -111,7 +111,7 @@ glabel func_002B80F0
     /* 1B83DC 002B825C CC05838C */  lw         $v1, 0x5CC($a0)
     /* 1B83E0 002B8260 03007214 */  bne        $v1, $s2, .L002B8270
     /* 1B83E4 002B8264 00000000 */   nop
-    /* 1B83E8 002B8268 64B1060C */  jal        func_001AC590
+    /* 1B83E8 002B8268 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* 1B83EC 002B826C 00000000 */   nop
   .L002B8270:
     /* 1B83F0 002B8270 0C0640AE */  sw         $zero, 0x60C($s2)
@@ -195,7 +195,7 @@ glabel func_002B80F0
     /* 1B8514 002B8394 55008310 */  beq        $a0, $v1, .L002B84EC
     /* 1B8518 002B8398 00000000 */   nop
     /* 1B851C 002B839C B404648E */  lw         $a0, 0x4B4($s3)
-    /* 1B8520 002B83A0 E404120C */  jal        func_00481390
+    /* 1B8520 002B83A0 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 1B8524 002B83A4 BC020524 */   addiu     $a1, $zero, 0x2BC
     /* 1B8528 002B83A8 50004014 */  bnez       $v0, .L002B84EC
     /* 1B852C 002B83AC 00000000 */   nop
@@ -444,13 +444,13 @@ glabel func_002B80F0
     /* 1B88B4 002B8734 0B0642A2 */  sb         $v0, 0x60B($s2)
     /* 1B88B8 002B8738 0C0650AE */  sw         $s0, 0x60C($s2)
     /* 1B88BC 002B873C 0C06448E */  lw         $a0, 0x60C($s2)
-    /* 1B88C0 002B8740 74AE0B0C */  jal        func_002EB9D0
+    /* 1B88C0 002B8740 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1B88C4 002B8744 0C064526 */   addiu     $a1, $s2, 0x60C
     /* 1B88C8 002B8748 6600023C */  lui        $v0, %hi(D_0065C4A8)
     /* 1B88CC 002B874C 9000A427 */  addiu      $a0, $sp, 0x90
     /* 1B88D0 002B8750 A8C44224 */  addiu      $v0, $v0, %lo(D_0065C4A8)
     /* 1B88D4 002B8754 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1B88D8 002B8758 E83A040C */  jal        func_0010EBA0
+    /* 1B88D8 002B8758 E83A040C */  jal        __dt__7CMatrixFv
     /* 1B88DC 002B875C 8000A2AF */   sw        $v0, 0x80($sp)
   .L002B8760:
     /* 1B88E0 002B8760 7000BFDF */  ld         $ra, 0x70($sp)

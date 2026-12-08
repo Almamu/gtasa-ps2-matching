@@ -31,7 +31,7 @@ glabel func_00420B90
     /* 320D54 00420BD4 2D804000 */  daddu      $s0, $v0, $zero
     /* 320D58 00420BD8 24000012 */  beqz       $s0, .L00420C6C
     /* 320D5C 00420BDC 00000000 */   nop
-    /* 320D60 00420BE0 4C90090C */  jal        func_00264130
+    /* 320D60 00420BE0 4C90090C */  jal        FindPlayerPed__Fi
     /* 320D64 00420BE4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 320D68 00420BE8 6500013C */  lui        $at, %hi(D_00651EA0)
     /* 320D6C 00420BEC 7A44033C */  lui        $v1, (0x447A0000 >> 16)

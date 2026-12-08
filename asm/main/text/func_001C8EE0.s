@@ -25,8 +25,8 @@ glabel func_001C8EE0
     /* C9088 001C8F08 04008224 */  addiu      $v0, $a0, 0x4
   .L001C8F0C:
     /* C908C 001C8F0C 04004EC4 */  lwc1       $f14, 0x4($v0)
-    /* C9090 001C8F10 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* C9094 001C8F14 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* C9090 001C8F10 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* C9094 001C8F14 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* C9098 001C8F18 1400A88C */  lw         $t0, 0x14($a1)
     /* C909C 001C8F1C 22008284 */  lh         $v0, 0x22($a0)
     /* C90A0 001C8F20 2200A484 */  lh         $a0, 0x22($a1)

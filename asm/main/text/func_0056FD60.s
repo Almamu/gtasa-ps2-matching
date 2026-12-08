@@ -32,7 +32,7 @@ glabel func_0056FD60
     /* 46FF2C 0056FDAC 3F000224 */  addiu      $v0, $zero, 0x3F
     /* 46FF30 0056FDB0 05006210 */  beq        $v1, $v0, .L0056FDC8
     /* 46FF34 0056FDB4 00000000 */   nop
-    /* 46FF38 0056FDB8 9877060C */  jal        func_0019DE60
+    /* 46FF38 0056FDB8 9877060C */  jal        IsAlive__4CPedCFv
     /* 46FF3C 0056FDBC 00000000 */   nop
     /* 46FF40 0056FDC0 03004014 */  bnez       $v0, .L0056FDD0
     /* 46FF44 0056FDC4 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_0056FD60
     /* 46FF8C 0056FE0C 6804048E */  lw         $a0, 0x468($s0)
     /* 46FF90 0056FE10 07008010 */  beqz       $a0, .L0056FE30
     /* 46FF94 0056FE14 00000000 */   nop
-    /* 46FF98 0056FE18 1073060C */  jal        func_0019CC40
+    /* 46FF98 0056FE18 1073060C */  jal        IsPlayer__4CPedCFv
     /* 46FF9C 0056FE1C 00000000 */   nop
     /* 46FFA0 0056FE20 03004010 */  beqz       $v0, .L0056FE30
     /* 46FFA4 0056FE24 01001264 */   daddiu    $s2, $zero, 0x1

@@ -41,7 +41,7 @@ glabel func_0042C7E0
     /* 32C9CC 0042C84C 1000628E */  lw         $v0, 0x10($s3)
     /* 32C9D0 0042C850 03004014 */  bnez       $v0, .L0042C860
     /* 32C9D4 0042C854 2D206002 */   daddu     $a0, $s3, $zero
-    /* 32C9D8 0042C858 A0B7100C */  jal        func_0042DE80
+    /* 32C9D8 0042C858 A0B7100C */  jal        ComputeTargetDoor__20CTaskComplexLeaveCarFP4CPed
     /* 32C9DC 0042C85C 2D284002 */   daddu     $a1, $s2, $zero
   .L0042C860:
     /* 32C9E0 0042C860 0C00658E */  lw         $a1, 0xC($s3)
@@ -57,13 +57,13 @@ glabel func_0042C7E0
     /* 32CA08 0042C888 0C00658E */  lw         $a1, 0xC($s3)
     /* 32CA0C 0042C88C 1000668E */  lw         $a2, 0x10($s3)
     /* 32CA10 0042C890 18006792 */  lbu        $a3, 0x18($s3)
-    /* 32CA14 0042C894 2CE8100C */  jal        func_0043A0B0
+    /* 32CA14 0042C894 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 32CA18 0042C898 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 32CA1C 0042C89C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 32CA20 0042C8A0 88E9100C */  jal        func_0043A620
+    /* 32CA20 0042C8A0 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 32CA24 0042C8A4 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 32CA28 0042C8A8 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 32CA2C 0042C8AC 50E8100C */  jal        func_0043A140
+    /* 32CA2C 0042C8AC 50E8100C */  jal        __dt__23CTaskSimpleCarSetPedOutFv
     /* 32CA30 0042C8B0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 32CA34 0042C8B4 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 32CA38 0042C8B8 64DB100C */  jal        func_00436D90
@@ -332,7 +332,7 @@ glabel func_0042C7E0
   .L0042CC98:
     /* 32CE18 0042CC98 2D204002 */  daddu      $a0, $s2, $zero
   .L0042CC9C:
-    /* 32CE1C 0042CC9C 1073060C */  jal        func_0019CC40
+    /* 32CE1C 0042CC9C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 32CE20 0042CCA0 00000000 */   nop
     /* 32CE24 0042CCA4 24004010 */  beqz       $v0, .L0042CD38
     /* 32CE28 0042CCA8 00000000 */   nop
@@ -351,7 +351,7 @@ glabel func_0042C7E0
     /* 32CE58 0042CCD8 2D480000 */  daddu      $t1, $zero, $zero
     /* 32CE5C 0042CCDC 2D500000 */  daddu      $t2, $zero, $zero
     /* 32CE60 0042CCE0 2D58E000 */  daddu      $t3, $a3, $zero
-    /* 32CE64 0042CCE4 24080A0C */  jal        func_00282090
+    /* 32CE64 0042CCE4 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 32CE68 0042CCE8 0800A0FF */   sd        $zero, 0x8($sp)
     /* 32CE6C 0042CCEC 12004014 */  bnez       $v0, .L0042CD38
     /* 32CE70 0042CCF0 00000000 */   nop

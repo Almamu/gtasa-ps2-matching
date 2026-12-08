@@ -81,7 +81,7 @@ glabel StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
     /* 19D3CC 0029D24C 6400A0C7 */  lwc1       $f0, 0x64($sp)
     /* 19D3D0 0029D250 080000E6 */  swc1       $f0, 0x8($s0)
     /* 19D3D4 0029D254 6800A0C7 */  lwc1       $f0, 0x68($sp)
-    /* 19D3D8 0029D258 D240150C */  jal        func_00550348
+    /* 19D3D8 0029D258 D240150C */  jal        rand
     /* 19D3DC 0029D25C 0C0000E6 */   swc1      $f0, 0xC($s0)
     /* 19D3E0 0029D260 00088244 */  mtc1       $v0, $f1
     /* 19D3E4 0029D264 00000000 */  nop
@@ -179,12 +179,12 @@ glabel StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
     /* 19D534 0029D3B4 04006012 */  beqz       $s3, .L0029D3C8
     /* 19D538 0029D3B8 1C0002AE */   sw        $v0, 0x1C($s0)
     /* 19D53C 0029D3BC 1400048E */  lw         $a0, 0x14($s0)
-    /* 19D540 0029D3C0 74AE0B0C */  jal        func_002EB9D0
+    /* 19D540 0029D3C0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 19D544 0029D3C4 14000526 */   addiu     $a1, $s0, 0x14
   .L0029D3C8:
     /* 19D548 0029D3C8 2D200002 */  daddu      $a0, $s0, $zero
     /* 19D54C 0029D3CC 04000526 */  addiu      $a1, $s0, 0x4
-    /* 19D550 0029D3D0 D4790A0C */  jal        func_0029E750
+    /* 19D550 0029D3D0 D4790A0C */  jal        CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag
     /* 19D554 0029D3D4 2D300000 */   daddu     $a2, $zero, $zero
   .L0029D3D8:
     /* 19D558 0029D3D8 2D100002 */  daddu      $v0, $s0, $zero

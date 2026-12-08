@@ -11,13 +11,13 @@ nonmatching func_001F0500, 0x7C
 
 glabel func_001F0500
     /* F0680 001F0500 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* F0684 001F0504 6B00063C */  lui        $a2, %hi(D_006AA690)
-    /* F0688 001F0508 6B00053C */  lui        $a1, %hi(D_006AA510)
+    /* F0684 001F0504 6B00063C */  lui        $a2, %hi(bPlaybackGoingOn__17CVehicleRecording)
+    /* F0688 001F0508 6B00053C */  lui        $a1, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F068C 001F050C 0000BFFF */  sd         $ra, 0x0($sp)
     /* F0690 001F0510 2D380000 */  daddu      $a3, $zero, $zero
-    /* F0694 001F0514 90A6C624 */  addiu      $a2, $a2, %lo(D_006AA690)
+    /* F0694 001F0514 90A6C624 */  addiu      $a2, $a2, %lo(bPlaybackGoingOn__17CVehicleRecording)
     /* F0698 001F0518 05000010 */  b          .L001F0530
-    /* F069C 001F051C 10A5A524 */   addiu     $a1, $a1, %lo(D_006AA510)
+    /* F069C 001F051C 10A5A524 */   addiu     $a1, $a1, %lo(pVehicleForPlayback__17CVehicleRecording)
   .L001F0520:
     /* F06A0 001F0520 0100C624 */  addiu      $a2, $a2, 0x1
     /* F06A4 001F0524 0400A524 */  addiu      $a1, $a1, 0x4

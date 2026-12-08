@@ -101,19 +101,19 @@ glabel func_0021F2E0
     /* 11F5A4 0021F424 00000000 */   nop
     /* 11F5A8 0021F428 0C0C00E6 */  swc1       $f0, 0xC0C($s0)
   .L0021F42C:
-    /* 11F5AC 0021F42C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 11F5AC 0021F42C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 11F5B0 0021F430 AC02160C */  jal        func_00580AB0
-    /* 11F5B4 0021F434 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 11F5B4 0021F434 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 11F5B8 0021F438 09004014 */  bnez       $v0, .L0021F460
     /* 11F5BC 0021F43C 00000000 */   nop
     /* 11F5C0 0021F440 0C0C0CC6 */  lwc1       $f12, 0xC0C($s0)
-    /* 11F5C4 0021F444 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 11F5C4 0021F444 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 11F5C8 0021F448 8C03160C */  jal        func_00580E30
-    /* 11F5CC 0021F44C 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 11F5CC 0021F44C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 11F5D0 0021F450 0C0C0CC6 */  lwc1       $f12, 0xC0C($s0)
-    /* 11F5D4 0021F454 8900043C */  lui        $a0, %hi(D_00889D80)
-    /* 11F5D8 0021F458 9003160C */  jal        func_00580E40
-    /* 11F5DC 0021F45C 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 11F5D4 0021F454 8900043C */  lui        $a0, %hi(AudioEngine)
+    /* 11F5D8 0021F458 9003160C */  jal        SetEffectsFaderScalingFactor__12CAudioEngineFf
+    /* 11F5DC 0021F45C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0021F460:
     /* 11F5E0 0021F460 1000BFDF */  ld         $ra, 0x10($sp)
     /* 11F5E4 0021F464 0000B07B */  lq         $s0, 0x0($sp)

@@ -29,7 +29,7 @@ glabel func_004D9AF0
     /* 3D9CB0 004D9B30 7C3B040C */  jal        func_0010EDF0
     /* 3D9CB4 004D9B34 2000A527 */   addiu     $a1, $sp, 0x20
     /* 3D9CB8 004D9B38 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 3D9CBC 004D9B3C E83A040C */  jal        func_0010EBA0
+    /* 3D9CBC 004D9B3C E83A040C */  jal        __dt__7CMatrixFv
     /* 3D9CC0 004D9B40 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3D9CC4 004D9B44 1C000592 */  lbu        $a1, 0x1C($s0)
     /* 3D9CC8 004D9B48 DFFF0224 */  addiu      $v0, $zero, -0x21

@@ -23,7 +23,7 @@ glabel func_003A2A20
     /* 2A2BC8 003A2A48 2D100000 */   daddu     $v0, $zero, $zero
     /* 2A2BCC 003A2A4C 00000000 */  nop
   .L003A2A50:
-    /* 2A2BD0 003A2A50 EC8B0E0C */  jal        func_003A2FB0
+    /* 2A2BD0 003A2A50 EC8B0E0C */  jal        IsPedRegisteredWithEffect__20CPedAttractorManagerCFP4CPed
     /* 2A2BD4 003A2A54 00000000 */   nop
     /* 2A2BD8 003A2A58 03004014 */  bnez       $v0, .L003A2A68
     /* 2A2BDC 003A2A5C 00000000 */   nop

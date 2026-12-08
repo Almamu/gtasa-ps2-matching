@@ -59,7 +59,7 @@ glabel func_00891E20
     /* 4550 00891ED0 4001A427 */   addiu     $a0, $sp, 0x140
     /* 4554 00891ED4 80F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A270)
     /* 4558 00891ED8 4000A627 */  addiu      $a2, $sp, 0x40
-    /* 455C 00891EDC 2A44150C */  jal        func_005510A8
+    /* 455C 00891EDC 2A44150C */  jal        sscanf
     /* 4560 00891EE0 4C02A727 */   addiu     $a3, $sp, 0x24C
     /* 4564 00891EE4 4C02A28F */  lw         $v0, 0x24C($sp)
     /* 4568 00891EE8 80100200 */  sll        $v0, $v0, 2

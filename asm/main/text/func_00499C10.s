@@ -26,9 +26,9 @@ glabel func_00499C10
     /* 399DC0 00499C40 04008224 */  addiu      $v0, $a0, 0x4
   .L00499C44:
     /* 399DC4 00499C44 000040C4 */  lwc1       $f0, 0x0($v0)
-    /* 399DC8 00499C48 7000123C */  lui        $s2, %hi(D_006FD8D0)
+    /* 399DC8 00499C48 7000123C */  lui        $s2, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 399DCC 00499C4C 2D800000 */  daddu      $s0, $zero, $zero
-    /* 399DD0 00499C50 D0D85226 */  addiu      $s2, $s2, %lo(D_006FD8D0)
+    /* 399DD0 00499C50 D0D85226 */  addiu      $s2, $s2, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 399DD4 00499C54 4000A0E7 */  swc1       $f0, 0x40($sp)
     /* 399DD8 00499C58 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 399DDC 00499C5C 4400A0E7 */  swc1       $f0, 0x44($sp)
@@ -38,7 +38,7 @@ glabel func_00499C10
     /* 399DE8 00499C68 00004292 */  lbu        $v0, 0x0($s2)
     /* 399DEC 00499C6C 12004010 */  beqz       $v0, .L00499CB8
     /* 399DF0 00499C70 4000A427 */   addiu     $a0, $sp, 0x40
-    /* 399DF4 00499C74 A066120C */  jal        func_00499A80
+    /* 399DF4 00499C74 A066120C */  jal        IsPointWithinSearchLight__11CTheScriptsFR7CVectori
     /* 399DF8 00499C78 2D280002 */   daddu     $a1, $s0, $zero
     /* 399DFC 00499C7C 0E004010 */  beqz       $v0, .L00499CB8
     /* 399E00 00499C80 00000000 */   nop

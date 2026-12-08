@@ -10,9 +10,9 @@
 nonmatching func_00658190, 0x20
 
 glabel func_00658190
-    /* 558310 00658190 6800043C */  lui        $a0, %hi(D_00686CA0)
+    /* 558310 00658190 6800043C */  lui        $a0, %hi(gaProjectileInfo)
     /* 558314 00658194 1300053C */  lui        $a1, %hi(func_00132D00)
-    /* 558318 00658198 A06C8424 */  addiu      $a0, $a0, %lo(D_00686CA0)
+    /* 558318 00658198 A06C8424 */  addiu      $a0, $a0, %lo(gaProjectileInfo)
     /* 55831C 0065819C 002DA524 */  addiu      $a1, $a1, %lo(func_00132D00)
     /* 558320 006581A0 2D300000 */  daddu      $a2, $zero, $zero
     /* 558324 006581A4 24000724 */  addiu      $a3, $zero, 0x24

@@ -25,11 +25,11 @@ glabel func_003EA4F0
     /* 2EA69C 003EA51C 1A000010 */  b          .L003EA588
     /* 2EA6A0 003EA520 2D100000 */   daddu     $v0, $zero, $zero
   .L003EA524:
-    /* 2EA6A4 003EA524 9877060C */  jal        func_0019DE60
+    /* 2EA6A4 003EA524 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EA6A8 003EA528 00000000 */   nop
     /* 2EA6AC 003EA52C 05004010 */  beqz       $v0, .L003EA544
     /* 2EA6B0 003EA530 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2EA6B4 003EA534 9877060C */  jal        func_0019DE60
+    /* 2EA6B4 003EA534 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EA6B8 003EA538 00000000 */   nop
     /* 2EA6BC 003EA53C 03004014 */  bnez       $v0, .L003EA54C
     /* 2EA6C0 003EA540 00000000 */   nop

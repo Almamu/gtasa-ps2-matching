@@ -941,7 +941,7 @@ glabel func_0023D160
     /* 13DFDC 0023DE5C 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 13DFE0 0023DE60 6000053C */  lui        $a1, %hi(D_005FA1A8)
     /* 13DFE4 0023DE64 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 13DFE8 0023DE68 0444150C */  jal        func_00551010
+    /* 13DFE8 0023DE68 0444150C */  jal        sprintf
     /* 13DFEC 0023DE6C A8A1A524 */   addiu     $a1, $a1, %lo(D_005FA1A8)
     /* 13DFF0 0023DE70 7000053C */  lui        $a1, %hi(D_006FF700)
     /* 13DFF4 0023DE74 2D200000 */  daddu      $a0, $zero, $zero

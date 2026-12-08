@@ -33,7 +33,7 @@ glabel func_0046D410
     /* 36D5E0 0046D460 0C00048E */  lw         $a0, 0xC($s0)
     /* 36D5E4 0046D464 18008010 */  beqz       $a0, .L0046D4C8
     /* 36D5E8 0046D468 2D100002 */   daddu     $v0, $s0, $zero
-    /* 36D5EC 0046D46C 1073060C */  jal        func_0019CC40
+    /* 36D5EC 0046D46C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 36D5F0 0046D470 00000000 */   nop
     /* 36D5F4 0046D474 0F004014 */  bnez       $v0, .L0046D4B4
     /* 36D5F8 0046D478 00000000 */   nop
@@ -55,7 +55,7 @@ glabel func_0046D410
     /* 36D634 0046D4B4 03000010 */  b          .L0046D4C4
     /* 36D638 0046D4B8 0C0000AE */   sw        $zero, 0xC($s0)
   .L0046D4BC:
-    /* 36D63C 0046D4BC 74AE0B0C */  jal        func_002EB9D0
+    /* 36D63C 0046D4BC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 36D640 0046D4C0 00000000 */   nop
   .L0046D4C4:
     /* 36D644 0046D4C4 2D100002 */  daddu      $v0, $s0, $zero

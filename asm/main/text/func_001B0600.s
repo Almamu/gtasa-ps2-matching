@@ -32,9 +32,9 @@ glabel func_001B0600
     /* B07C0 001B0640 F3FF6014 */  bnez       $v1, .L001B0610
     /* B07C4 001B0644 0200A524 */   addiu     $a1, $a1, 0x2
   .L001B0648:
-    /* B07C8 001B0648 7B00063C */  lui        $a2, %hi(D_007A8880)
+    /* B07C8 001B0648 7B00063C */  lui        $a2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B07CC 001B064C FFFFE924 */  addiu      $t1, $a3, -0x1
-    /* B07D0 001B0650 8088C624 */  addiu      $a2, $a2, %lo(D_007A8880)
+    /* B07D0 001B0650 8088C624 */  addiu      $a2, $a2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B07D4 001B0654 00000000 */  nop
   .L001B0658:
     /* B07D8 001B0658 2A080900 */  slt        $at, $zero, $t1

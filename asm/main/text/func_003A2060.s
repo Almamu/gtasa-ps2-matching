@@ -36,7 +36,7 @@ glabel func_003A2060
     /* 2A2238 003A20B8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2A223C 003A20BC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2A2240 003A20C0 2D304002 */  daddu      $a2, $s2, $zero
-    /* 2A2244 003A20C4 448C0E0C */  jal        func_003A3110
+    /* 2A2244 003A20C4 448C0E0C */  jal        IsPedRegisteredWithEffect__20CPedAttractorManagerCFP4CPedPC9C2dEffectPC7CEntity
     /* 2A2248 003A20C8 2D382002 */   daddu     $a3, $s1, $zero
     /* 2A224C 003A20CC 04004010 */  beqz       $v0, .L003A20E0
     /* 2A2250 003A20D0 00000000 */   nop

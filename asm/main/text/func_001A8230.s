@@ -29,7 +29,7 @@ glabel func_001A8230
     /* A83F0 001A8270 0C00248E */  lw         $a0, 0xC($s1)
     /* A83F4 001A8274 04008010 */  beqz       $a0, .L001A8288
     /* A83F8 001A8278 0C002526 */   addiu     $a1, $s1, 0xC
-    /* A83FC 001A827C 74AE0B0C */  jal        func_002EB9D0
+    /* A83FC 001A827C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* A8400 001A8280 00000000 */   nop
     /* A8404 001A8284 00000000 */  nop
   .L001A8288:

@@ -92,9 +92,9 @@ glabel func_005694B0
   .L005695D8:
     /* 469758 005695D8 17002006 */  bltz       $s1, .L00569638
     /* 46975C 005695DC 3C2E1200 */   dsll32    $a1, $s2, 24
-    /* 469760 005695E0 8800033C */  lui        $v1, %hi(D_00881730)
+    /* 469760 005695E0 8800033C */  lui        $v1, %hi(m_nDJBanterIndexHistory__20CAERadioTrackManager)
     /* 469764 005695E4 3F2E0500 */  dsra32     $a1, $a1, 24
-    /* 469768 005695E8 30176324 */  addiu      $v1, $v1, %lo(D_00881730)
+    /* 469768 005695E8 30176324 */  addiu      $v1, $v1, %lo(m_nDJBanterIndexHistory__20CAERadioTrackManager)
     /* 46976C 005695EC 00210500 */  sll        $a0, $a1, 4
     /* 469770 005695F0 2D300000 */  daddu      $a2, $zero, $zero
     /* 469774 005695F4 23208500 */  subu       $a0, $a0, $a1

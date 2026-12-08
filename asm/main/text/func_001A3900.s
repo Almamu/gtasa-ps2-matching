@@ -145,8 +145,8 @@ glabel func_001A3900
     /* A3C50 001A3AD0 0C006214 */  bne        $v1, $v0, .L001A3B04
     /* A3C54 001A3AD4 00000000 */   nop
     /* A3C58 001A3AD8 22000386 */  lh         $v1, 0x22($s0)
-    /* A3C5C 001A3ADC 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* A3C60 001A3AE0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* A3C5C 001A3ADC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* A3C60 001A3AE0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* A3C64 001A3AE4 80180300 */  sll        $v1, $v1, 2
     /* A3C68 001A3AE8 21104300 */  addu       $v0, $v0, $v1
     /* A3C6C 001A3AEC 0000428C */  lw         $v0, 0x0($v0)
@@ -258,14 +258,14 @@ glabel func_001A3900
     /* A3DFC 001A3C7C 0000658C */  lw         $a1, 0x0($v1)
     /* A3E00 001A3C80 0600A014 */  bnez       $a1, .L001A3C9C
     /* A3E04 001A3C84 00000000 */   nop
-    /* A3E08 001A3C88 D41E040C */  jal        func_00107B50
+    /* A3E08 001A3C88 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* A3E0C 001A3C8C 2D202002 */   daddu     $a0, $s1, $zero
-    /* A3E10 001A3C90 501E040C */  jal        func_00107940
+    /* A3E10 001A3C90 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* A3E14 001A3C94 2D204000 */   daddu     $a0, $v0, $zero
     /* A3E18 001A3C98 2D284000 */  daddu      $a1, $v0, $zero
   .L001A3C9C:
-    /* A3E1C 001A3C9C 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* A3E20 001A3CA0 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* A3E1C 001A3C9C 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* A3E20 001A3CA0 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* A3E24 001A3CA4 2318A300 */  subu       $v1, $a1, $v1
     /* A3E28 001A3CA8 03006104 */  bgez       $v1, .L001A3CB8
     /* A3E2C 001A3CAC 43210300 */   sra       $a0, $v1, 5
@@ -286,7 +286,7 @@ glabel func_001A3900
     /* A3E60 001A3CE0 4800638C */  lw         $v1, 0x48($v1)
     /* A3E64 001A3CE4 0B006014 */  bnez       $v1, .L001A3D14
     /* A3E68 001A3CE8 00000000 */   nop
-    /* A3E6C 001A3CEC 0828040C */  jal        func_0010A020
+    /* A3E6C 001A3CEC 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* A3E70 001A3CF0 00000000 */   nop
     /* A3E74 001A3CF4 B804038E */  lw         $v1, 0x4B8($s0)
     /* A3E78 001A3CF8 06000010 */  b          .L001A3D14
@@ -325,14 +325,14 @@ glabel func_001A3900
     /* A3EEC 001A3D6C 0000658C */  lw         $a1, 0x0($v1)
     /* A3EF0 001A3D70 0600A014 */  bnez       $a1, .L001A3D8C
     /* A3EF4 001A3D74 00000000 */   nop
-    /* A3EF8 001A3D78 D41E040C */  jal        func_00107B50
+    /* A3EF8 001A3D78 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* A3EFC 001A3D7C 2D202002 */   daddu     $a0, $s1, $zero
-    /* A3F00 001A3D80 501E040C */  jal        func_00107940
+    /* A3F00 001A3D80 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* A3F04 001A3D84 2D204000 */   daddu     $a0, $v0, $zero
     /* A3F08 001A3D88 2D284000 */  daddu      $a1, $v0, $zero
   .L001A3D8C:
-    /* A3F0C 001A3D8C 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* A3F10 001A3D90 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* A3F0C 001A3D8C 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* A3F10 001A3D90 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* A3F14 001A3D94 2318A300 */  subu       $v1, $a1, $v1
     /* A3F18 001A3D98 03006104 */  bgez       $v1, .L001A3DA8
     /* A3F1C 001A3D9C 43210300 */   sra       $a0, $v1, 5
@@ -353,7 +353,7 @@ glabel func_001A3900
     /* A3F50 001A3DD0 4C00638C */  lw         $v1, 0x4C($v1)
     /* A3F54 001A3DD4 0E006014 */  bnez       $v1, .L001A3E10
     /* A3F58 001A3DD8 00000000 */   nop
-    /* A3F5C 001A3DDC 0828040C */  jal        func_0010A020
+    /* A3F5C 001A3DDC 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* A3F60 001A3DE0 00000000 */   nop
     /* A3F64 001A3DE4 B804038E */  lw         $v1, 0x4B8($s0)
     /* A3F68 001A3DE8 09000010 */  b          .L001A3E10
@@ -379,8 +379,8 @@ glabel func_001A3900
     /* A3FAC 001A3E2C 80100400 */  sll        $v0, $a0, 2
     /* A3FB0 001A3E30 21204400 */  addu       $a0, $v0, $a0
     /* A3FB4 001A3E34 80200400 */  sll        $a0, $a0, 2
-    /* A3FB8 001A3E38 6700023C */  lui        $v0, %hi(D_00677EB0)
-    /* A3FBC 001A3E3C B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* A3FB8 001A3E38 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* A3FBC 001A3E3C B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* A3FC0 001A3E40 21186400 */  addu       $v1, $v1, $a0
     /* A3FC4 001A3E44 0000638C */  lw         $v1, 0x0($v1)
     /* A3FC8 001A3E48 23106200 */  subu       $v0, $v1, $v0
@@ -389,7 +389,7 @@ glabel func_001A3900
     /* A3FD4 001A3E54 1F004224 */  addiu      $v0, $v0, 0x1F
     /* A3FD8 001A3E58 43210200 */  sra        $a0, $v0, 5
   .L001A3E5C:
-    /* A3FDC 001A3E5C 1028040C */  jal        func_0010A040
+    /* A3FDC 001A3E5C 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* A3FE0 001A3E60 00000000 */   nop
     /* A3FE4 001A3E64 B804038E */  lw         $v1, 0x4B8($s0)
     /* A3FE8 001A3E68 480060AC */  sw         $zero, 0x48($v1)
@@ -404,8 +404,8 @@ glabel func_001A3900
     /* A4008 001A3E88 80100400 */  sll        $v0, $a0, 2
     /* A400C 001A3E8C 21204400 */  addu       $a0, $v0, $a0
     /* A4010 001A3E90 80200400 */  sll        $a0, $a0, 2
-    /* A4014 001A3E94 6700023C */  lui        $v0, %hi(D_00677EB0)
-    /* A4018 001A3E98 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* A4014 001A3E94 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* A4018 001A3E98 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* A401C 001A3E9C 21186400 */  addu       $v1, $v1, $a0
     /* A4020 001A3EA0 0000638C */  lw         $v1, 0x0($v1)
     /* A4024 001A3EA4 23106200 */  subu       $v0, $v1, $v0
@@ -414,7 +414,7 @@ glabel func_001A3900
     /* A4030 001A3EB0 1F004224 */  addiu      $v0, $v0, 0x1F
     /* A4034 001A3EB4 43210200 */  sra        $a0, $v0, 5
   .L001A3EB8:
-    /* A4038 001A3EB8 1028040C */  jal        func_0010A040
+    /* A4038 001A3EB8 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* A403C 001A3EBC 00000000 */   nop
     /* A4040 001A3EC0 B804038E */  lw         $v1, 0x4B8($s0)
     /* A4044 001A3EC4 4C0060AC */  sw         $zero, 0x4C($v1)

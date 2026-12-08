@@ -39,7 +39,7 @@ glabel func_00894BB0
     /* 7298 00894C18 2D200002 */  daddu      $a0, $s0, $zero
     /* 729C 00894C1C 504CA524 */  addiu      $a1, $a1, %lo(func_00894C50)
     /* 72A0 00894C20 1C000624 */  addiu      $a2, $zero, 0x1C
-    /* 72A4 00894C24 FC58150C */  jal        func_005563F0
+    /* 72A4 00894C24 FC58150C */  jal        __destroy_arr
     /* 72A8 00894C28 0D000724 */   addiu     $a3, $zero, 0xD
     /* 72AC 00894C2C 2000BFDF */  ld         $ra, 0x20($sp)
     /* 72B0 00894C30 01000224 */  addiu      $v0, $zero, 0x1

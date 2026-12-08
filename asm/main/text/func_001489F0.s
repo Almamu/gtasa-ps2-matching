@@ -31,7 +31,7 @@ glabel func_001489F0
     /* 48BB4 00148A34 2D984000 */   daddu     $s3, $v0, $zero
     /* 48BB8 00148A38 1D000012 */  beqz       $s0, .L00148AB0
     /* 48BBC 00148A3C 00000000 */   nop
-    /* 48BC0 00148A40 D240150C */  jal        func_00550348
+    /* 48BC0 00148A40 D240150C */  jal        rand
     /* 48BC4 00148A44 00000000 */   nop
     /* 48BC8 00148A48 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 48BCC 00148A4C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -67,9 +67,9 @@ glabel func_001489F0
     /* 48C40 00148AC0 00000000 */   nop
     /* 48C44 00148AC4 22002686 */  lh         $a2, 0x22($s1)
     /* 48C48 00148AC8 01000324 */  addiu      $v1, $zero, 0x1
-    /* 48C4C 00148ACC 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 48C4C 00148ACC 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 48C50 00148AD0 04206302 */  sllv       $a0, $v1, $s3
-    /* 48C54 00148AD4 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 48C54 00148AD4 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 48C58 00148AD8 80180600 */  sll        $v1, $a2, 2
     /* 48C5C 00148ADC 2118A300 */  addu       $v1, $a1, $v1
     /* 48C60 00148AE0 0000638C */  lw         $v1, 0x0($v1)
@@ -109,7 +109,7 @@ glabel func_001489F0
     /* 48CE0 00148B60 2D904000 */   daddu     $s2, $v0, $zero
     /* 48CE4 00148B64 1C000012 */  beqz       $s0, .L00148BD8
     /* 48CE8 00148B68 00000000 */   nop
-    /* 48CEC 00148B6C D240150C */  jal        func_00550348
+    /* 48CEC 00148B6C D240150C */  jal        rand
     /* 48CF0 00148B70 00000000 */   nop
     /* 48CF4 00148B74 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 48CF8 00148B78 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -143,9 +143,9 @@ glabel func_001489F0
     /* 48D64 00148BE4 14004014 */  bnez       $v0, .L00148C38
     /* 48D68 00148BE8 00000000 */   nop
     /* 48D6C 00148BEC 22002586 */  lh         $a1, 0x22($s1)
-    /* 48D70 00148BF0 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 48D70 00148BF0 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 48D74 00148BF4 01000624 */  addiu      $a2, $zero, 0x1
-    /* 48D78 00148BF8 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 48D78 00148BF8 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 48D7C 00148BFC 04204602 */  sllv       $a0, $a2, $s2
     /* 48D80 00148C00 80280500 */  sll        $a1, $a1, 2
     /* 48D84 00148C04 21186500 */  addu       $v1, $v1, $a1

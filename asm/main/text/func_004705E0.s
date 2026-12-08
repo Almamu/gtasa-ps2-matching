@@ -17,7 +17,7 @@ glabel func_004705E0
     /* 370770 004705F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 370774 004705F4 B404A48C */  lw         $a0, 0x4B4($a1)
     /* 370778 004705F8 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 37077C 004705FC 7803120C */  jal        func_00480DE0
+    /* 37077C 004705FC 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 370780 00470600 06000524 */   addiu     $a1, $zero, 0x6
     /* 370784 00470604 1000228E */  lw         $v0, 0x10($s1)
     /* 370788 00470608 08004014 */  bnez       $v0, .L0047062C

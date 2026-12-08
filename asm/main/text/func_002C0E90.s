@@ -98,10 +98,10 @@ glabel func_002C0E90
     /* 1C114C 002C0FCC 03002010 */  beqz       $at, .L002C0FDC
     /* 1C1150 002C0FD0 00000000 */   nop
     /* 1C1154 002C0FD4 03000010 */  b          .L002C0FE4
-    /* 1C1158 002C0FD8 BC098397 */   lhu       $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 1C1158 002C0FD8 BC098397 */   lhu       $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L002C0FDC:
     /* 1C115C 002C0FDC 1D001024 */  addiu      $s0, $zero, 0x1D
-    /* 1C1160 002C0FE0 BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 1C1160 002C0FE0 BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L002C0FE4:
     /* 1C1164 002C0FE4 FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 1C1168 002C0FE8 2A086100 */  slt        $at, $v1, $at
@@ -109,12 +109,12 @@ glabel func_002C0E90
     /* 1C1170 002C0FF0 00000000 */   nop
     /* 1C1174 002C0FF4 01006324 */  addiu      $v1, $v1, 0x1
     /* 1C1178 002C0FF8 05000010 */  b          .L002C1010
-    /* 1C117C 002C0FFC BC0983A7 */   sh        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 1C117C 002C0FFC BC0983A7 */   sh        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L002C1000:
-    /* 1C1180 002C1000 F4100A0C */  jal        func_002843D0
+    /* 1C1180 002C1000 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 1C1184 002C1004 00000000 */   nop
     /* 1C1188 002C1008 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1C118C 002C100C BC0983A7 */  sh         $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 1C118C 002C100C BC0983A7 */  sh         $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L002C1010:
     /* 1C1190 002C1010 2A081502 */  slt        $at, $s0, $s5
     /* 1C1194 002C1014 1E002014 */  bnez       $at, .L002C1090
@@ -132,8 +132,8 @@ glabel func_002C0E90
     /* 1C11BC 002C103C 00006CC6 */  lwc1       $f12, 0x0($s3)
     /* 1C11C0 002C1040 80180200 */  sll        $v1, $v0, 2
     /* 1C11C4 002C1044 04006DC6 */  lwc1       $f13, 0x4($s3)
-    /* 1C11C8 002C1048 7200023C */  lui        $v0, %hi(D_00726870)
-    /* 1C11CC 002C104C 70684224 */  addiu      $v0, $v0, %lo(D_00726870)
+    /* 1C11C8 002C1048 7200023C */  lui        $v0, %hi(ms_aLodPtrLists__6CWorld)
+    /* 1C11CC 002C104C 70684224 */  addiu      $v0, $v0, %lo(ms_aLodPtrLists__6CWorld)
     /* 1C11D0 002C1050 2D284002 */  daddu      $a1, $s2, $zero
     /* 1C11D4 002C1054 21204300 */  addu       $a0, $v0, $v1
     /* 1C11D8 002C1058 86C30046 */  mov.s      $f14, $f24

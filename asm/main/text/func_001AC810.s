@@ -23,9 +23,9 @@ glabel func_001AC810
     /* AC9B8 001AC838 01000224 */   addiu     $v0, $zero, 0x1
     /* AC9BC 001AC83C 00000000 */  nop
   .L001AC840:
-    /* AC9C0 001AC840 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* AC9C0 001AC840 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AC9C4 001AC844 80181100 */  sll        $v1, $s1, 2
-    /* AC9C8 001AC848 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* AC9C8 001AC848 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AC9CC 001AC84C 21904300 */  addu       $s2, $v0, $v1
     /* AC9D0 001AC850 2D200002 */  daddu      $a0, $s0, $zero
     /* AC9D4 001AC854 0000428E */  lw         $v0, 0x0($s2)

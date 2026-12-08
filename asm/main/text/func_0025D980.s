@@ -37,7 +37,7 @@ glabel func_0025D980
   .L0025D9E0:
     /* 15DB60 0025D9E0 FC0030AE */  sw         $s0, 0xFC($s1)
     /* 15DB64 0025D9E4 FC00248E */  lw         $a0, 0xFC($s1)
-    /* 15DB68 0025D9E8 74AE0B0C */  jal        func_002EB9D0
+    /* 15DB68 0025D9E8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 15DB6C 0025D9EC FC002526 */   addiu     $a1, $s1, 0xFC
     /* 15DB70 0025D9F0 4000A0C7 */  lwc1       $f0, 0x40($sp)
     /* 15DB74 0025D9F4 000120E6 */  swc1       $f0, 0x100($s1)

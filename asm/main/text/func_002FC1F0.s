@@ -152,7 +152,7 @@ glabel func_002FC1F0
     /* 1FC580 002FC400 8000A427 */  addiu      $a0, $sp, 0x80
     /* 1FC584 002FC404 7800A2AF */  sw         $v0, 0x78($sp)
     /* 1FC588 002FC408 7000A0E7 */  swc1       $f0, 0x70($sp)
-    /* 1FC58C 002FC40C 1840040C */  jal        func_00110060
+    /* 1FC58C 002FC40C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1FC590 002FC410 7400A0E7 */   swc1      $f0, 0x74($sp)
     /* 1FC594 002FC414 E440040C */  jal        Normalise__7CVectorFv
     /* 1FC598 002FC418 8000A427 */   addiu     $a0, $sp, 0x80
@@ -224,7 +224,7 @@ glabel func_002FC1F0
     /* 1FC68C 002FC50C 5800A2AF */  sw         $v0, 0x58($sp)
     /* 1FC690 002FC510 5400A0AF */  sw         $zero, 0x54($sp)
     /* 1FC694 002FC514 1400228E */  lw         $v0, 0x14($s1)
-    /* 1FC698 002FC518 1840040C */  jal        func_00110060
+    /* 1FC698 002FC518 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1FC69C 002FC51C 10004524 */   addiu     $a1, $v0, 0x10
     /* 1FC6A0 002FC520 6000A2C7 */  lwc1       $f2, 0x60($sp)
     /* 1FC6A4 002FC524 8000A427 */  addiu      $a0, $sp, 0x80
@@ -312,7 +312,7 @@ glabel func_002FC1F0
     /* 1FC7D4 002FC654 6E000396 */  lhu        $v1, 0x6E($s0)
     /* 1FC7D8 002FC658 27006010 */  beqz       $v1, .L002FC6F8
     /* 1FC7DC 002FC65C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1FC7E0 002FC660 4C90090C */  jal        func_00264130
+    /* 1FC7E0 002FC660 4C90090C */  jal        FindPlayerPed__Fi
     /* 1FC7E4 002FC664 00000000 */   nop
     /* 1FC7E8 002FC668 3497060C */  jal        func_001A5CD0
     /* 1FC7EC 002FC66C 2D204000 */   daddu     $a0, $v0, $zero

@@ -94,16 +94,16 @@ glabel func_004BE0E0
     /* 3BE398 004BE218 0900A010 */  beqz       $a1, .L004BE240
     /* 3BE39C 004BE21C 00000000 */   nop
     /* 3BE3A0 004BE220 74F9120C */  jal        func_004BE5D0
-    /* 3BE3A4 004BE224 1C14848F */   lw        $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BE3A4 004BE224 1C14848F */   lw        $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BE3A8 004BE228 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3BE3AC 004BE22C EC9D090C */  jal        func_002677B0
+    /* 3BE3AC 004BE22C EC9D090C */  jal        Flush__18CPtrListSingleLinkFv
     /* 3BE3B0 004BE230 7C00A427 */   addiu     $a0, $sp, 0x7C
     /* 3BE3B4 004BE234 06000010 */  b          .L004BE250
     /* 3BE3B8 004BE238 2D100002 */   daddu     $v0, $s0, $zero
     /* 3BE3BC 004BE23C 00000000 */  nop
   .L004BE240:
     /* 3BE3C0 004BE240 7C00A427 */  addiu      $a0, $sp, 0x7C
-    /* 3BE3C4 004BE244 EC9D090C */  jal        func_002677B0
+    /* 3BE3C4 004BE244 EC9D090C */  jal        Flush__18CPtrListSingleLinkFv
     /* 3BE3C8 004BE248 FFFF1024 */   addiu     $s0, $zero, -0x1
     /* 3BE3CC 004BE24C 2D100002 */  daddu      $v0, $s0, $zero
   .L004BE250:

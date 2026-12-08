@@ -35,9 +35,9 @@ glabel func_001E97C0
     /* E9998 001E9818 1F002010 */  beqz       $at, .L001E9898
     /* E999C 001E981C 2D100000 */   daddu     $v0, $zero, $zero
     /* E99A0 001E9820 0400A497 */  lhu        $a0, 0x4($sp)
-    /* E99A4 001E9824 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* E99A4 001E9824 6A00033C */  lui        $v1, %hi(ThePaths)
     /* E99A8 001E9828 FFFFC530 */  andi       $a1, $a2, 0xFFFF
-    /* E99AC 001E982C 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* E99AC 001E982C 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* E99B0 001E9830 10002785 */  lh         $a3, 0x10($t1)
     /* E99B4 001E9834 0800A697 */  lhu        $a2, 0x8($sp)
     /* E99B8 001E9838 80200400 */  sll        $a0, $a0, 2

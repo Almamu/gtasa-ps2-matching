@@ -20,7 +20,7 @@ glabel func_004D6460
     /* 3D65FC 004D647C 7063C624 */  addiu      $a2, $a2, %lo(func_004D6370)
     /* 3D6600 004D6480 FAF24534 */  ori        $a1, $v0, (0x253F2FA & 0xFFFF)
     /* 3D6604 004D6484 9063E724 */  addiu      $a3, $a3, %lo(func_004D6390)
-    /* 3D6608 004D6488 48E70D0C */  jal        func_00379D20
+    /* 3D6608 004D6488 48E70D0C */  jal        RpClumpRegisterPlugin
     /* 3D660C 004D648C 80630825 */   addiu     $t0, $t0, %lo(func_004D6380)
     /* 3D6610 004D6490 741482AF */  sw         $v0, %gp_rel(D_0066C664)($gp)
     /* 3D6614 004D6494 4D00053C */  lui        $a1, %hi(func_004D63A0)

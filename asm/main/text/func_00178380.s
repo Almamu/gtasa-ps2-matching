@@ -30,7 +30,7 @@ glabel func_00178380
   .L001783C4:
     /* 78544 001783C4 B88794C7 */  lwc1       $f20, %gp_rel(D_006639A8)($gp)
   .L001783C8:
-    /* 78548 001783C8 A8BB0E0C */  jal        func_003AEEA0
+    /* 78548 001783C8 A8BB0E0C */  jal        FindRope__6CRopesFUi
     /* 7854C 001783CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 78550 001783D0 24004004 */  bltz       $v0, .L00178464
     /* 78554 001783D4 28030324 */   addiu     $v1, $zero, 0x328
@@ -87,7 +87,7 @@ glabel func_00178380
     /* 78618 00178498 01000924 */  addiu      $t1, $zero, 0x1
     /* 7861C 0017849C 204E0B24 */  addiu      $t3, $zero, 0x4E20
     /* 78620 001784A0 7C160200 */  dsll32     $v0, $v0, 25
-    /* 78624 001784A4 24AC0E0C */  jal        func_003AB090
+    /* 78624 001784A4 24AC0E0C */  jal        RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali
     /* 78628 001784A8 BE2F0200 */   dsrl32    $a1, $v0, 30
   .L001784AC:
     /* 7862C 001784AC 4000BFDF */  ld         $ra, 0x40($sp)

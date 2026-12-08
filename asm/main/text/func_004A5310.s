@@ -14,11 +14,11 @@ glabel func_004A5310
     /* 3A5494 004A5314 2000BFFF */  sd         $ra, 0x20($sp)
     /* 3A5498 004A5318 1000B17F */  sq         $s1, 0x10($sp)
     /* 3A549C 004A531C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3A54A0 004A5320 2497120C */  jal        func_004A5C90
+    /* 3A54A0 004A5320 2497120C */  jal        CalcMatrix__10Interior_cFP5RwV3d
     /* 3A54A4 004A5324 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3A54A8 004A5328 AC9E120C */  jal        func_004A7AB0
+    /* 3A54A8 004A5328 AC9E120C */  jal        ResetTiles__10Interior_cFv
     /* 3A54AC 004A532C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3A54B0 004A5330 B025140C */  jal        func_005096C0
+    /* 3A54B0 004A5330 B025140C */  jal        GetEntity__15InteriorGroup_cFv
     /* 3A54B4 004A5334 0C00048E */   lw        $a0, 0xC($s0)
     /* 3A54B8 004A5338 2D884000 */  daddu      $s1, $v0, $zero
     /* 3A54BC 004A533C 1400428C */  lw         $v0, 0x14($v0)
@@ -115,7 +115,7 @@ glabel func_004A5310
   .L004A5490:
     /* 3A5610 004A5490 140400A2 */  sb         $zero, 0x414($s0)
     /* 3A5614 004A5494 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3A5618 004A5498 A099120C */  jal        func_004A6680
+    /* 3A5618 004A5498 A099120C */  jal        Furnish__10Interior_cFv
     /* 3A561C 004A549C 150400A2 */   sb        $zero, 0x415($s0)
     /* 3A5620 004A54A0 5C97120C */  jal        func_004A5D70
     /* 3A5624 004A54A4 2D200002 */   daddu     $a0, $s0, $zero
@@ -155,7 +155,7 @@ glabel func_004A5310
     /* 3A56A4 004A5524 2D200002 */   daddu     $a0, $s0, $zero
   .L004A5528:
     /* 3A56A8 004A5528 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 3A56AC 004A552C E83A040C */  jal        func_0010EBA0
+    /* 3A56AC 004A552C E83A040C */  jal        __dt__7CMatrixFv
     /* 3A56B0 004A5530 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3A56B4 004A5534 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3A56B8 004A5538 01000224 */  addiu      $v0, $zero, 0x1

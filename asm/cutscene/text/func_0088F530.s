@@ -22,9 +22,9 @@ glabel func_0088F530
     /* 1BD4 0088F554 48004014 */  bnez       $v0, .L0088F678
     /* 1BD8 0088F558 4001412A */   slti      $at, $s2, 0x140
     /* 1BDC 0088F55C 46002010 */  beqz       $at, .L0088F678
-    /* 1BE0 0088F560 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* 1BE0 0088F560 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1BE4 0088F564 80181200 */  sll        $v1, $s2, 2
-    /* 1BE8 0088F568 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1BE8 0088F568 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1BEC 0088F56C D4FE4426 */  addiu      $a0, $s2, -0x12C
     /* 1BF0 0088F570 21804300 */  addu       $s0, $v0, $v1
     /* 1BF4 0088F574 2D300000 */  daddu      $a2, $zero, $zero

@@ -137,7 +137,7 @@ glabel func_00481F50
     /* 3822A4 00482124 0C004010 */  beqz       $v0, .L00482158
     /* 3822A8 00482128 00000000 */   nop
     /* 3822AC 0048212C 0000C58E */  lw         $a1, 0x0($s6)
-    /* 3822B0 00482130 E843120C */  jal        func_00490FA0
+    /* 3822B0 00482130 E843120C */  jal        ComputeDefaultTasks__21CPedGroupIntelligenceFP4CPed
     /* 3822B4 00482134 30004424 */   addiu     $a0, $v0, 0x30
     /* 3822B8 00482138 2D288002 */  daddu      $a1, $s4, $zero
     /* 3822BC 0048213C 0400C426 */  addiu      $a0, $s6, 0x4
@@ -194,7 +194,7 @@ glabel func_00481F50
   .L004821F8:
     /* 382378 004821F8 3300A012 */  beqz       $s5, .L004822C8
     /* 38237C 004821FC 00000000 */   nop
-    /* 382380 00482200 1073060C */  jal        func_0019CC40
+    /* 382380 00482200 1073060C */  jal        IsPlayer__4CPedCFv
     /* 382384 00482204 0000C48E */   lw        $a0, 0x0($s6)
     /* 382388 00482208 0F004010 */  beqz       $v0, .L00482248
     /* 38238C 0048220C 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -227,7 +227,7 @@ glabel func_00481F50
     /* 3823F0 00482270 00608344 */  mtc1       $v1, $f12
     /* 3823F4 00482274 2D280000 */  daddu      $a1, $zero, $zero
     /* 3823F8 00482278 01000624 */  addiu      $a2, $zero, 0x1
-    /* 3823FC 0048227C F062100C */  jal        func_00418BC0
+    /* 3823FC 0048227C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 382400 00482280 2D380000 */   daddu     $a3, $zero, $zero
     /* 382404 00482284 00000000 */  nop
   .L00482288:

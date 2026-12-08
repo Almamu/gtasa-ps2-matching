@@ -274,7 +274,7 @@ glabel func_003EEBB0
     /* 2EF0C8 003EEF48 0C00A28E */  lw         $v0, 0xC($s5)
     /* 2EF0CC 003EEF4C 24004010 */  beqz       $v0, .L003EEFE0
     /* 2EF0D0 003EEF50 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2EF0D4 003EEF54 D4F00F0C */  jal        func_003FC350
+    /* 2EF0D4 003EEF54 D4F00F0C */  jal        IsTemporaryEvent__13CEventHandlerFRC6CEvent
     /* 2EF0D8 003EEF58 00000000 */   nop
     /* 2EF0DC 003EEF5C 08004010 */  beqz       $v0, .L003EEF80
     /* 2EF0E0 003EEF60 00000000 */   nop

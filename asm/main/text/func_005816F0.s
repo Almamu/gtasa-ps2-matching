@@ -11,7 +11,7 @@ nonmatching func_005816F0, 0xC
 
 glabel func_005816F0
     /* 481870 005816F0 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 481874 005816F4 1C511608 */  j          func_00594470
+    /* 481874 005816F4 1C511608 */  j          IsAmbienceRadioActive__23CAEAmbienceTrackManagerFv
     /* 481878 005816F8 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
 endlabel func_005816F0
     /* 48187C 005816FC 00000000 */  nop

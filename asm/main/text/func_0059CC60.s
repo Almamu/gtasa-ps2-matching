@@ -23,10 +23,10 @@ glabel func_0059CC60
     /* 49CE08 0059CC88 1B004316 */  bne        $s2, $v1, .L0059CCF8
     /* 49CE0C 0059CC8C 2D88C000 */   daddu     $s1, $a2, $zero
     /* 49CE10 0059CC90 3C2C1200 */  dsll32     $a1, $s2, 16
-    /* 49CE14 0059CC94 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 49CE14 0059CC94 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 49CE18 0059CC98 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 49CE1C 0059CC9C 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
-    /* 49CE20 0059CCA0 5CB1150C */  jal        func_0056C570
+    /* 49CE1C 0059CC9C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
+    /* 49CE20 0059CCA0 5CB1150C */  jal        AreSoundsOfThisEventPlayingForThisEntity__15CAESoundManagerFsP14CAEAudioEntity
     /* 49CE24 0059CCA4 2D306002 */   daddu     $a2, $s3, $zero
     /* 49CE28 0059CCA8 13004014 */  bnez       $v0, .L0059CCF8
     /* 49CE2C 0059CCAC 00000000 */   nop
@@ -45,7 +45,7 @@ glabel func_0059CC60
     /* 49CE5C 0059CCDC 00688244 */  mtc1       $v0, $f13
     /* 49CE60 0059CCE0 2D206002 */  daddu      $a0, $s3, $zero
     /* 49CE64 0059CCE4 00608044 */  mtc1       $zero, $f12
-    /* 49CE68 0059CCE8 9073160C */  jal        func_0059CE40
+    /* 49CE68 0059CCE8 9073160C */  jal        PlayDoorSound__18CAEDoorAudioEntityFsiR7CVectorff
     /* 49CE6C 0059CCEC 01000524 */   addiu     $a1, $zero, 0x1
     /* 49CE70 0059CCF0 800070AE */  sw         $s0, 0x80($s3)
     /* 49CE74 0059CCF4 00000000 */  nop

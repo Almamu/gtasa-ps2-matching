@@ -137,7 +137,7 @@ glabel func_003F3470
     /* 2F37C4 003F3644 D0070824 */  addiu      $t0, $zero, 0x7D0
     /* 2F37C8 003F3648 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F37CC 003F364C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F37D0 003F3650 30EB130C */  jal        func_004FACC0
+    /* 2F37D0 003F3650 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F37D4 003F3654 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F37D8 003F3658 A4F20F0C */  jal        func_003FCA90
     /* 2F37DC 003F365C 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -178,7 +178,7 @@ glabel func_003F3470
     /* 2F3860 003F36E0 D0070824 */  addiu      $t0, $zero, 0x7D0
     /* 2F3864 003F36E4 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F3868 003F36E8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F386C 003F36EC 30EB130C */  jal        func_004FACC0
+    /* 2F386C 003F36EC 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3870 003F36F0 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3874 003F36F4 A4F20F0C */  jal        func_003FCA90
     /* 2F3878 003F36F8 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -313,7 +313,7 @@ glabel func_003F3470
     /* 2F3A54 003F38D4 D0070824 */  addiu      $t0, $zero, 0x7D0
     /* 2F3A58 003F38D8 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F3A5C 003F38DC 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F3A60 003F38E0 30EB130C */  jal        func_004FACC0
+    /* 2F3A60 003F38E0 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3A64 003F38E4 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3A68 003F38E8 07000224 */  addiu      $v0, $zero, 0x7
     /* 2F3A6C 003F38EC 0E002216 */  bne        $s1, $v0, .L003F3928
@@ -375,7 +375,7 @@ glabel func_003F3470
     /* 2F3B3C 003F39BC D0070824 */  addiu      $t0, $zero, 0x7D0
     /* 2F3B40 003F39C0 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F3B44 003F39C4 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F3B48 003F39C8 30EB130C */  jal        func_004FACC0
+    /* 2F3B48 003F39C8 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3B4C 003F39CC 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3B50 003F39D0 A8000010 */  b          .L003F3C74
     /* 2F3B54 003F39D4 00000000 */   nop
@@ -417,7 +417,7 @@ glabel func_003F3470
     /* 2F3BDC 003F3A5C D0070824 */  addiu      $t0, $zero, 0x7D0
     /* 2F3BE0 003F3A60 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F3BE4 003F3A64 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F3BE8 003F3A68 30EB130C */  jal        func_004FACC0
+    /* 2F3BE8 003F3A68 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3BEC 003F3A6C 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3BF0 003F3A70 2D206002 */  daddu      $a0, $s3, $zero
     /* 2F3BF4 003F3A74 7498060C */  jal        func_001A61D0
@@ -495,7 +495,7 @@ glabel func_003F3470
     /* 2F3CF8 003F3B78 D0070824 */  addiu      $t0, $zero, 0x7D0
     /* 2F3CFC 003F3B7C 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F3D00 003F3B80 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F3D04 003F3B84 30EB130C */  jal        func_004FACC0
+    /* 2F3D04 003F3B84 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3D08 003F3B88 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3D0C 003F3B8C 2D206002 */  daddu      $a0, $s3, $zero
     /* 2F3D10 003F3B90 7498060C */  jal        func_001A61D0
@@ -540,7 +540,7 @@ glabel func_003F3470
     /* 2F3D98 003F3C18 E8030824 */  addiu      $t0, $zero, 0x3E8
     /* 2F3D9C 003F3C1C 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F3DA0 003F3C20 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F3DA4 003F3C24 30EB130C */  jal        func_004FACC0
+    /* 2F3DA4 003F3C24 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3DA8 003F3C28 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3DAC 003F3C2C A4F20F0C */  jal        func_003FCA90
     /* 2F3DB0 003F3C30 1C000424 */   addiu     $a0, $zero, 0x1C

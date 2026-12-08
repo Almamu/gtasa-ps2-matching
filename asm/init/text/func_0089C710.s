@@ -69,8 +69,8 @@ glabel func_0089C710
     /* EE68 0089C7E8 00000000 */   nop
     /* EE6C 0089C7EC 00000000 */  nop
   jlabel .L0089C7F0
-    /* EE70 0089C7F0 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* EE74 0089C7F4 C05F8424 */  addiu      $a0, $a0, %lo(D_00705FC0)
+    /* EE70 0089C7F0 7000043C */  lui        $a0, %hi(g_surfaceInfos)
+    /* EE74 0089C7F4 C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
     /* EE78 0089C7F8 60D3090C */  jal        GetSurfaceIdFromName__14SurfaceInfos_cFPc
     /* EE7C 0089C7FC 2D286002 */   daddu     $a1, $s3, $zero
     /* EE80 0089C800 FFFF5230 */  andi       $s2, $v0, 0xFFFF
@@ -79,7 +79,7 @@ glabel func_0089C710
     /* EE8C 0089C80C 2D306002 */  daddu      $a2, $s3, $zero
     /* EE90 0089C810 2D38C002 */  daddu      $a3, $s6, $zero
     /* EE94 0089C814 8000A427 */  addiu      $a0, $sp, 0x80
-    /* EE98 0089C818 0444150C */  jal        func_00551010
+    /* EE98 0089C818 0444150C */  jal        sprintf
     /* EE9C 0089C81C 902CA524 */   addiu     $a1, $a1, %lo(D_008A2C90)
     /* EEA0 0089C820 A3000010 */  b          .L0089CAB0
     /* EEA4 0089C824 2D100000 */   daddu     $v0, $zero, $zero

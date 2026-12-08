@@ -270,7 +270,7 @@ glabel func_00144890
     /* 44DD4 00144C54 01080046 */  sub.s      $f0, $f1, $f0
     /* 44DD8 00144C58 7800A4E7 */  swc1       $f4, 0x78($sp)
     /* 44DDC 00144C5C 7400A2E7 */  swc1       $f2, 0x74($sp)
-    /* 44DE0 00144C60 1840040C */  jal        func_00110060
+    /* 44DE0 00144C60 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 44DE4 00144C64 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 44DE8 00144C68 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 44DEC 00144C6C 8400A0C7 */  lwc1       $f0, 0x84($sp)

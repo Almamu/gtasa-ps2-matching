@@ -22,14 +22,14 @@ glabel func_003F7330
     /* 2F74D4 003F7354 0C00B190 */   lbu       $s1, 0xC($a1)
     /* 2F74D8 003F7358 0000428E */  lw         $v0, 0x0($s2)
     /* 2F74DC 003F735C B404448C */  lw         $a0, 0x4B4($v0)
-    /* 2F74E0 003F7360 E404120C */  jal        func_00481390
+    /* 2F74E0 003F7360 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 2F74E4 003F7364 B4040524 */   addiu     $a1, $zero, 0x4B4
     /* 2F74E8 003F7368 03004010 */  beqz       $v0, .L003F7378
     /* 2F74EC 003F736C 00000000 */   nop
     /* 2F74F0 003F7370 1A000010 */  b          .L003F73DC
     /* 2F74F4 003F7374 240040AE */   sw        $zero, 0x24($s2)
   .L003F7378:
-    /* 2F74F8 003F7378 D240150C */  jal        func_00550348
+    /* 2F74F8 003F7378 D240150C */  jal        rand
     /* 2F74FC 003F737C 00000000 */   nop
     /* 2F7500 003F7380 A4F20F0C */  jal        func_003FCA90
     /* 2F7504 003F7384 78000424 */   addiu     $a0, $zero, 0x78

@@ -12,7 +12,7 @@ nonmatching func_00178510, 0x34
 glabel func_00178510
     /* 78690 00178510 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 78694 00178514 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 78698 00178518 A8BB0E0C */  jal        func_003AEEA0
+    /* 78698 00178518 A8BB0E0C */  jal        FindRope__6CRopesFUi
     /* 7869C 0017851C 1D008424 */   addiu     $a0, $a0, 0x1D
     /* 786A0 00178520 28030424 */  addiu      $a0, $zero, 0x328
     /* 786A4 00178524 8300033C */  lui        $v1, %hi(D_0082B778)

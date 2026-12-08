@@ -58,7 +58,7 @@ glabel func_0055F440
   .L0055F4EC:
     /* 45F66C 0055F4EC B4000426 */  addiu      $a0, $s0, 0xB4
     /* 45F670 0055F4F0 06AB0046 */  mov.s      $f12, $f21
-    /* 45F674 0055F4F4 E4B4150C */  jal        func_0056D390
+    /* 45F674 0055F4F4 E4B4150C */  jal        UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
     /* 45F678 0055F4F8 46A30046 */   mov.s     $f13, $f20
     /* 45F67C 0055F4FC 00000000 */  nop
   .L0055F500:

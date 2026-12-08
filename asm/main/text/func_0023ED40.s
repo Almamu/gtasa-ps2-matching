@@ -79,11 +79,11 @@ glabel func_0023ED40
     /* 13EFB8 0023EE38 09006210 */  beq        $v1, $v0, .L0023EE60
     /* 13EFBC 0023EE3C 2D208002 */   daddu     $a0, $s4, $zero
     /* 13EFC0 0023EE40 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13EFC4 0023EE44 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13EFC4 0023EE44 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13EFC8 0023EE48 00608044 */  mtc1       $zero, $f12
-    /* 13EFCC 0023EE4C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13EFCC 0023EE4C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13EFD0 0023EE50 00688244 */  mtc1       $v0, $f13
-    /* 13EFD4 0023EE54 9C03160C */  jal        func_00580E70
+    /* 13EFD4 0023EE54 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13EFD8 0023EE58 02000524 */   addiu     $a1, $zero, 0x2
     /* 13EFDC 0023EE5C 2D208002 */  daddu      $a0, $s4, $zero
   .L0023EE60:
@@ -140,7 +140,7 @@ glabel func_0023ED40
     /* 13F098 0023EF18 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
     /* 13F09C 0023EF1C 1A004014 */  bnez       $v0, .L0023EF88
     /* 13F0A0 0023EF20 00000000 */   nop
-    /* 13F0A4 0023EF24 8C048293 */  lbu        $v0, %gp_rel(D_0066B67C)($gp)
+    /* 13F0A4 0023EF24 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
     /* 13F0A8 0023EF28 17004014 */  bnez       $v0, .L0023EF88
     /* 13F0AC 0023EF2C 01000224 */   addiu     $v0, $zero, 0x1
     /* 13F0B0 0023EF30 01001064 */  daddiu     $s0, $zero, 0x1
@@ -171,15 +171,15 @@ glabel func_0023ED40
   .L0023EF88:
     /* 13F108 0023EF88 1F000012 */  beqz       $s0, .L0023F008
     /* 13F10C 0023EF8C 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 13F110 0023EF90 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F110 0023EF90 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F114 0023EF94 00608044 */  mtc1       $zero, $f12
-    /* 13F118 0023EF98 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F118 0023EF98 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F11C 0023EF9C 00688244 */  mtc1       $v0, $f13
-    /* 13F120 0023EFA0 9C03160C */  jal        func_00580E70
+    /* 13F120 0023EFA0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F124 0023EFA4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 13F128 0023EFA8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F128 0023EFA8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F12C 0023EFAC 0C02160C */  jal        func_00580830
-    /* 13F130 0023EFB0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13F130 0023EFB0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13F134 0023EFB4 01000324 */  addiu      $v1, $zero, 0x1
     /* 13F138 0023EFB8 03000224 */  addiu      $v0, $zero, 0x3
     /* 13F13C 0023EFBC 840083A2 */  sb         $v1, 0x84($s4)
@@ -188,8 +188,8 @@ glabel func_0023ED40
     /* 13F148 0023EFC8 06006214 */  bne        $v1, $v0, .L0023EFE4
     /* 13F14C 0023EFCC 00000000 */   nop
     /* 13F150 0023EFD0 5B008582 */  lb         $a1, 0x5B($s4)
-    /* 13F154 0023EFD4 8900043C */  lui        $a0, %hi(D_00889D80)
-    /* 13F158 0023EFD8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F154 0023EFD4 8900043C */  lui        $a0, %hi(AudioEngine)
+    /* 13F158 0023EFD8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F15C 0023EFDC D403160C */  jal        func_00580F50
     /* 13F160 0023EFE0 2D300000 */   daddu     $a2, $zero, $zero
   .L0023EFE4:
@@ -235,11 +235,11 @@ glabel func_0023ED40
     /* 13F1E8 0023F068 2B004014 */  bnez       $v0, .L0023F118
     /* 13F1EC 0023F06C 00000000 */   nop
     /* 13F1F0 0023F070 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13F1F4 0023F074 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F1F4 0023F074 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F1F8 0023F078 00608044 */  mtc1       $zero, $f12
-    /* 13F1FC 0023F07C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F1FC 0023F07C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F200 0023F080 00688244 */  mtc1       $v0, $f13
-    /* 13F204 0023F084 9C03160C */  jal        func_00580E70
+    /* 13F204 0023F084 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F208 0023F088 03000524 */   addiu     $a1, $zero, 0x3
     /* 13F20C 0023F08C 78018282 */  lb         $v0, 0x178($s4)
     /* 13F210 0023F090 0900412C */  sltiu      $at, $v0, 0x9
@@ -317,11 +317,11 @@ glabel func_0023ED40
     /* 13F2F8 0023F178 2B004014 */  bnez       $v0, .L0023F228
     /* 13F2FC 0023F17C 00000000 */   nop
     /* 13F300 0023F180 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13F304 0023F184 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F304 0023F184 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F308 0023F188 00608044 */  mtc1       $zero, $f12
-    /* 13F30C 0023F18C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F30C 0023F18C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F310 0023F190 00688244 */  mtc1       $v0, $f13
-    /* 13F314 0023F194 9C03160C */  jal        func_00580E70
+    /* 13F314 0023F194 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F318 0023F198 03000524 */   addiu     $a1, $zero, 0x3
     /* 13F31C 0023F19C 78018282 */  lb         $v0, 0x178($s4)
     /* 13F320 0023F1A0 0900412C */  sltiu      $at, $v0, 0x9
@@ -424,11 +424,11 @@ glabel func_0023ED40
     /* 13F45C 0023F2DC 2B004014 */  bnez       $v0, .L0023F38C
     /* 13F460 0023F2E0 00000000 */   nop
     /* 13F464 0023F2E4 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13F468 0023F2E8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F468 0023F2E8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F46C 0023F2EC 00608044 */  mtc1       $zero, $f12
-    /* 13F470 0023F2F0 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F470 0023F2F0 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F474 0023F2F4 00688244 */  mtc1       $v0, $f13
-    /* 13F478 0023F2F8 9C03160C */  jal        func_00580E70
+    /* 13F478 0023F2F8 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F47C 0023F2FC 03000524 */   addiu     $a1, $zero, 0x3
     /* 13F480 0023F300 78018282 */  lb         $v0, 0x178($s4)
     /* 13F484 0023F304 0900412C */  sltiu      $at, $v0, 0x9
@@ -591,20 +591,20 @@ glabel func_0023ED40
     /* 13F6A0 0023F520 0F000010 */  b          .L0023F560
     /* 13F6A4 0023F524 00000000 */   nop
   .L0023F528:
-    /* 13F6A8 0023F528 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F6A8 0023F528 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F6AC 0023F52C 00608044 */  mtc1       $zero, $f12
-    /* 13F6B0 0023F530 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F6B0 0023F530 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F6B4 0023F534 00688244 */  mtc1       $v0, $f13
-    /* 13F6B8 0023F538 9C03160C */  jal        func_00580E70
+    /* 13F6B8 0023F538 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F6BC 0023F53C 05000524 */   addiu     $a1, $zero, 0x5
     /* 13F6C0 0023F540 07000010 */  b          .L0023F560
     /* 13F6C4 0023F544 00000000 */   nop
   .L0023F548:
-    /* 13F6C8 0023F548 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F6C8 0023F548 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F6CC 0023F54C 00608044 */  mtc1       $zero, $f12
-    /* 13F6D0 0023F550 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F6D0 0023F550 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F6D4 0023F554 00688244 */  mtc1       $v0, $f13
-    /* 13F6D8 0023F558 9C03160C */  jal        func_00580E70
+    /* 13F6D8 0023F558 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F6DC 0023F55C 01000524 */   addiu     $a1, $zero, 0x1
   .L0023F560:
     /* 13F6E0 0023F560 2D200000 */  daddu      $a0, $zero, $zero
@@ -632,11 +632,11 @@ glabel func_0023ED40
     /* 13F730 0023F5B0 02000224 */  addiu      $v0, $zero, 0x2
     /* 13F734 0023F5B4 07006210 */  beq        $v1, $v0, .L0023F5D4
     /* 13F738 0023F5B8 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 13F73C 0023F5BC 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F73C 0023F5BC 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F740 0023F5C0 00608044 */  mtc1       $zero, $f12
-    /* 13F744 0023F5C4 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F744 0023F5C4 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F748 0023F5C8 00688244 */  mtc1       $v0, $f13
-    /* 13F74C 0023F5CC 9C03160C */  jal        func_00580E70
+    /* 13F74C 0023F5CC 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F750 0023F5D0 01000524 */   addiu     $a1, $zero, 0x1
   .L0023F5D4:
     /* 13F754 0023F5D4 2D208002 */  daddu      $a0, $s4, $zero
@@ -661,11 +661,11 @@ glabel func_0023ED40
     /* 13F794 0023F614 09006210 */  beq        $v1, $v0, .L0023F63C
     /* 13F798 0023F618 01001264 */   daddiu    $s2, $zero, 0x1
     /* 13F79C 0023F61C 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13F7A0 0023F620 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F7A0 0023F620 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F7A4 0023F624 00608044 */  mtc1       $zero, $f12
-    /* 13F7A8 0023F628 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F7A8 0023F628 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F7AC 0023F62C 00688244 */  mtc1       $v0, $f13
-    /* 13F7B0 0023F630 9C03160C */  jal        func_00580E70
+    /* 13F7B0 0023F630 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F7B4 0023F634 01000524 */   addiu     $a1, $zero, 0x1
     /* 13F7B8 0023F638 01001264 */  daddiu     $s2, $zero, 0x1
   .L0023F63C:
@@ -748,11 +748,11 @@ glabel func_0023ED40
     /* 13F8DC 0023F75C 00000000 */   nop
   .L0023F760:
     /* 13F8E0 0023F760 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13F8E4 0023F764 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13F8E4 0023F764 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F8E8 0023F768 00608044 */  mtc1       $zero, $f12
-    /* 13F8EC 0023F76C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13F8EC 0023F76C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13F8F0 0023F770 00688244 */  mtc1       $v0, $f13
-    /* 13F8F4 0023F774 9C03160C */  jal        func_00580E70
+    /* 13F8F4 0023F774 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F8F8 0023F778 01000524 */   addiu     $a1, $zero, 0x1
     /* 13F8FC 0023F77C E8EC080C */  jal        func_0023B3A0
     /* 13F900 0023F780 2D208002 */   daddu     $a0, $s4, $zero
@@ -875,9 +875,9 @@ glabel func_0023ED40
     /* 13FA90 0023F910 FF004230 */  andi       $v0, $v0, 0xFF
     /* 13FA94 0023F914 02004128 */  slti       $at, $v0, 0x2
     /* 13FA98 0023F918 3E002014 */  bnez       $at, .L0023FA14
-    /* 13FA9C 0023F91C 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 13FA9C 0023F91C 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 13FAA0 0023F920 2804160C */  jal        func_005810A0
-    /* 13FAA4 0023F924 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13FAA4 0023F924 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13FAA8 0023F928 3A004014 */  bnez       $v0, .L0023FA14
     /* 13FAAC 0023F92C 00000000 */   nop
     /* 13FAB0 0023F930 840080A2 */  sb         $zero, 0x84($s4)
@@ -889,17 +889,17 @@ glabel func_0023ED40
     /* 13FAC8 0023F948 803F023C */  lui        $v0, (0x3F800000 >> 16)
   .L0023F94C:
     /* 13FACC 0023F94C 1643033C */  lui        $v1, (0x43160000 >> 16)
-    /* 13FAD0 0023F950 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13FAD0 0023F950 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13FAD4 0023F954 080083AE */  sw         $v1, 0x8($s4)
     /* 13FAD8 0023F958 00688244 */  mtc1       $v0, $f13
-    /* 13FADC 0023F95C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13FADC 0023F95C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13FAE0 0023F960 00608044 */  mtc1       $zero, $f12
-    /* 13FAE4 0023F964 9C03160C */  jal        func_00580E70
+    /* 13FAE4 0023F964 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13FAE8 0023F968 02000524 */   addiu     $a1, $zero, 0x2
     /* 13FAEC 0023F96C 71018382 */  lb         $v1, 0x171($s4)
     /* 13FAF0 0023F970 03000224 */  addiu      $v0, $zero, 0x3
     /* 13FAF4 0023F974 1C006210 */  beq        $v1, $v0, .L0023F9E8
-    /* 13FAF8 0023F978 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 13FAF8 0023F978 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 13FAFC 0023F97C 04000224 */  addiu      $v0, $zero, 0x4
     /* 13FB00 0023F980 24006210 */  beq        $v1, $v0, .L0023FA14
     /* 13FB04 0023F984 18000224 */   addiu     $v0, $zero, 0x18
@@ -931,15 +931,15 @@ glabel func_0023ED40
     /* 13FB64 0023F9E4 00000000 */   nop
   .L0023F9E8:
     /* 13FB68 0023F9E8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13FB6C 0023F9EC 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13FB6C 0023F9EC 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13FB70 0023F9F0 FC03160C */  jal        func_00580FF0
     /* 13FB74 0023F9F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 13FB78 0023F9F8 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13FB7C 0023F9FC 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13FB7C 0023F9FC 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13FB80 0023FA00 00608044 */  mtc1       $zero, $f12
-    /* 13FB84 0023FA04 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13FB84 0023FA04 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13FB88 0023FA08 00688244 */  mtc1       $v0, $f13
-    /* 13FB8C 0023FA0C 9C03160C */  jal        func_00580E70
+    /* 13FB8C 0023FA0C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13FB90 0023FA10 23000524 */   addiu     $a1, $zero, 0x23
   .L0023FA14:
     /* 13FB94 0023FA14 2D200000 */  daddu      $a0, $zero, $zero
@@ -949,7 +949,7 @@ glabel func_0023ED40
     /* 13FBA0 0023FA20 14004284 */  lh         $v0, 0x14($v0)
     /* 13FBA4 0023FA24 22004010 */  beqz       $v0, .L0023FAB0
     /* 13FBA8 0023FA28 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13FBAC 0023FA2C 2C09828F */  lw         $v0, %gp_rel(D_0066BB1C)($gp)
+    /* 13FBAC 0023FA2C 2C09828F */  lw         $v0, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13FBB0 0023FA30 4807838F */  lw         $v1, %gp_rel(D_0066B938)($gp)
     /* 13FBB4 0023FA34 23184300 */  subu       $v1, $v0, $v1
     /* 13FBB8 0023FA38 C900612C */  sltiu      $at, $v1, 0xC9
@@ -990,7 +990,7 @@ glabel func_0023ED40
     /* 13FC38 0023FAB8 16004284 */  lh         $v0, 0x16($v0)
     /* 13FC3C 0023FABC 20004010 */  beqz       $v0, .L0023FB40
     /* 13FC40 0023FAC0 00000000 */   nop
-    /* 13FC44 0023FAC4 2C09828F */  lw         $v0, %gp_rel(D_0066BB1C)($gp)
+    /* 13FC44 0023FAC4 2C09828F */  lw         $v0, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13FC48 0023FAC8 4C07838F */  lw         $v1, %gp_rel(D_0066B93C)($gp)
     /* 13FC4C 0023FACC 23184300 */  subu       $v1, $v0, $v1
     /* 13FC50 0023FAD0 C900612C */  sltiu      $at, $v1, 0xC9
@@ -1142,11 +1142,11 @@ glabel func_0023ED40
     /* 13FE58 0023FCD8 00000000 */   nop
     /* 13FE5C 0023FCDC 803F023C */  lui        $v0, (0x3F800000 >> 16)
   .L0023FCE0:
-    /* 13FE60 0023FCE0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13FE60 0023FCE0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13FE64 0023FCE4 00608044 */  mtc1       $zero, $f12
-    /* 13FE68 0023FCE8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13FE68 0023FCE8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13FE6C 0023FCEC 00688244 */  mtc1       $v0, $f13
-    /* 13FE70 0023FCF0 9C03160C */  jal        func_00580E70
+    /* 13FE70 0023FCF0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13FE74 0023FCF4 03000524 */   addiu     $a1, $zero, 0x3
     /* 13FE78 0023FCF8 1D000010 */  b          .L0023FD70
     /* 13FE7C 0023FCFC 6F00A593 */   lbu       $a1, 0x6F($sp)
@@ -1165,20 +1165,20 @@ glabel func_0023ED40
     /* 13FEAC 0023FD2C 00000000 */   nop
     /* 13FEB0 0023FD30 803F023C */  lui        $v0, (0x3F800000 >> 16)
   .L0023FD34:
-    /* 13FEB4 0023FD34 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13FEB4 0023FD34 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13FEB8 0023FD38 00608044 */  mtc1       $zero, $f12
-    /* 13FEBC 0023FD3C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13FEBC 0023FD3C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13FEC0 0023FD40 00688244 */  mtc1       $v0, $f13
-    /* 13FEC4 0023FD44 9C03160C */  jal        func_00580E70
+    /* 13FEC4 0023FD44 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13FEC8 0023FD48 03000524 */   addiu     $a1, $zero, 0x3
     /* 13FECC 0023FD4C 07000010 */  b          .L0023FD6C
     /* 13FED0 0023FD50 00000000 */   nop
   .L0023FD54:
-    /* 13FED4 0023FD54 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13FED4 0023FD54 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13FED8 0023FD58 00608044 */  mtc1       $zero, $f12
-    /* 13FEDC 0023FD5C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13FEDC 0023FD5C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13FEE0 0023FD60 00688244 */  mtc1       $v0, $f13
-    /* 13FEE4 0023FD64 9C03160C */  jal        func_00580E70
+    /* 13FEE4 0023FD64 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13FEE8 0023FD68 01000524 */   addiu     $a1, $zero, 0x1
   jlabel .L0023FD6C
     /* 13FEEC 0023FD6C 6F00A593 */  lbu        $a1, 0x6F($sp)

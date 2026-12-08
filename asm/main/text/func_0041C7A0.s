@@ -19,11 +19,11 @@ glabel func_0041C7A0
     /* 31C938 0041C7B8 10000292 */  lbu        $v0, 0x10($s0)
     /* 31C93C 0041C7BC 14004010 */  beqz       $v0, .L0041C810
     /* 31C940 0041C7C0 6200043C */   lui       $a0, %hi(D_006253D8)
-    /* 31C944 0041C7C4 741E040C */  jal        func_001079D0
+    /* 31C944 0041C7C4 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 31C948 0041C7C8 D8538424 */   addiu     $a0, $a0, %lo(D_006253D8)
-    /* 31C94C 0041C7CC 6700033C */  lui        $v1, %hi(D_00677EB0)
+    /* 31C94C 0041C7CC 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 31C950 0041C7D0 40210200 */  sll        $a0, $v0, 5
-    /* 31C954 0041C7D4 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 31C954 0041C7D4 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 31C958 0041C7D8 21206400 */  addu       $a0, $v1, $a0
     /* 31C95C 0041C7DC 10008490 */  lbu        $a0, 0x10($a0)
     /* 31C960 0041C7E0 01000324 */  addiu      $v1, $zero, 0x1
@@ -35,7 +35,7 @@ glabel func_0041C7A0
     /* 31C978 0041C7F8 06000010 */  b          .L0041C814
     /* 31C97C 0041C7FC 0800028E */   lw        $v0, 0x8($s0)
   .L0041C800:
-    /* 31C980 0041C800 0828040C */  jal        func_0010A020
+    /* 31C980 0041C800 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 31C984 0041C804 00000000 */   nop
     /* 31C988 0041C808 01000224 */  addiu      $v0, $zero, 0x1
     /* 31C98C 0041C80C 120002A2 */  sb         $v0, 0x12($s0)

@@ -115,7 +115,7 @@ glabel func_004AEFD0
     /* 3AF2CC 004AF14C 0C00468E */  lw         $a2, 0xC($s2)
     /* 3AF2D0 004AF150 2D200002 */  daddu      $a0, $s0, $zero
     /* 3AF2D4 004AF154 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3AF2D8 004AF158 4416100C */  jal        func_00405910
+    /* 3AF2D8 004AF158 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3AF2DC 004AF15C 01000724 */   addiu     $a3, $zero, 0x1
     /* 3AF2E0 004AF160 2B000010 */  b          .L004AF210
     /* 3AF2E4 004AF164 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_004AEFD0
     /* 3AF30C 004AF18C 0C00468E */  lw         $a2, 0xC($s2)
     /* 3AF310 004AF190 2D200002 */  daddu      $a0, $s0, $zero
     /* 3AF314 004AF194 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3AF318 004AF198 4416100C */  jal        func_00405910
+    /* 3AF318 004AF198 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3AF31C 004AF19C 06000724 */   addiu     $a3, $zero, 0x6
     /* 3AF320 004AF1A0 1B000010 */  b          .L004AF210
     /* 3AF324 004AF1A4 00000000 */   nop
@@ -149,7 +149,7 @@ glabel func_004AEFD0
     /* 3AF34C 004AF1CC 0C00468E */  lw         $a2, 0xC($s2)
     /* 3AF350 004AF1D0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3AF354 004AF1D4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3AF358 004AF1D8 4416100C */  jal        func_00405910
+    /* 3AF358 004AF1D8 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3AF35C 004AF1DC 01000724 */   addiu     $a3, $zero, 0x1
   .L004AF1E0:
     /* 3AF360 004AF1E0 100040C6 */  lwc1       $f0, 0x10($s2)

@@ -28,7 +28,7 @@ glabel func_0059FA30
     /* 49FBEC 0059FA6C 0D000010 */  b          .L0059FAA4
     /* 49FBF0 0059FA70 0000BFDF */   ld        $ra, 0x0($sp)
   .L0059FA74:
-    /* 49FBF4 0059FA74 4C90090C */  jal        func_00264130
+    /* 49FBF4 0059FA74 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FBF8 0059FA78 00000000 */   nop
     /* 49FBFC 0059FA7C E47C160C */  jal        func_0059F390
     /* 49FC00 0059FA80 2D204000 */   daddu     $a0, $v0, $zero

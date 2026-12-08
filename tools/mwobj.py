@@ -48,6 +48,48 @@ class Object:
         self.path.write_bytes(self.data)
 
 
+import re
+
+LINKER_NAME = re.compile(r"[A-Za-z_.$@][A-Za-z0-9_.$@]*$")  # @: the file's own constants, never named outside it
+_ESCAPES = {"<": "_LT_", ">": "_GT_", ",": "_CM_", " ": "_", "-": "_MI_", "*": "_ST_", "&": "_AM_"}
+
+
+def linker_name(sym: str) -> str:
+    """a name splat and linker scripts take: Metrowerks mangles template arguments literally
+    (__dt__Q23std40vector<P4CPed,Q23std17allocator<P4CPed>>Fv), which neither does"""
+    if LINKER_NAME.match(sym):
+        return sym
+    return re.sub(r"[^A-Za-z0-9_.$@]", lambda m: _ESCAPES.get(m.group(), f"_x{ord(m.group()):02X}_"), sym)
+
+
+def rename_symbols(path: Path) -> None:
+    """Give every symbol its linker_name, in place (objcopy --redefine-sym would turn Metrowerks' binding 13 into
+    local): the new names go at the end of a copy of the string table, moved to the end of the file. Idempotent."""
+    obj = Object(path)
+    for i, sh in enumerate(obj.sections):
+        if sh[1] != SHT_SYMTAB:
+            continue
+        strtab = obj.sections[sh[6]]
+        names = bytearray(obj.data[strtab[4]:strtab[4] + strtab[5]])
+        changed = False
+        for n in range(sh[5] // SYM.size):
+            off = sh[4] + n * SYM.size
+            name_off, = struct.unpack_from("<I", obj.data, off)
+            end = names.index(b"\0", name_off)
+            name = names[name_off:end].decode()
+            new = linker_name(name)
+            if new != name:
+                struct.pack_into("<I", obj.data, off, len(names))
+                names += new.encode() + b"\0"
+                changed = True
+        if changed:
+            while len(obj.data) % 4:
+                obj.data.append(0)
+            strtab[4], strtab[5] = len(obj.data), len(names)
+            obj.data += names
+    obj.save()
+
+
 def section_suffix(sym: str) -> str:
     """a symbol as part of a section name: anonymous constants' @NNNN aren't valid in a linker script"""
     return sym.replace("@", "anon_")
@@ -140,4 +182,13 @@ def weaken(path: Path, symbols: set[str]) -> None:
     for _, name, info, shndx, off in obj.symbols():
         if name in symbols and info >> 4 == STB_GLOBAL and shndx != 0:
             obj.data[off + 12] = (STB_WEAK << 4) | (info & 0xF)
+    obj.path.write_bytes(obj.data)
+
+
+def strengthen(path: Path, symbols: set[str]) -> None:
+    """Make these weak definitions global."""
+    obj = Object(path)
+    for _, name, info, shndx, off in obj.symbols():
+        if name in symbols and info >> 4 == STB_WEAK and shndx != 0:
+            obj.data[off + 12] = (STB_GLOBAL << 4) | (info & 0xF)
     obj.path.write_bytes(obj.data)

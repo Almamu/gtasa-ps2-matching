@@ -50,7 +50,7 @@ glabel func_003F5EA0
     /* 2F60A8 003F5F28 1A100246 */  mula.s     $f2, $f2
     /* 2F60AC 003F5F2C 1E180346 */  madda.s    $f3, $f3
     /* 2F60B0 003F5F30 1C250446 */  madd.s     $f20, $f4, $f4
-    /* 2F60B4 003F5F34 1073060C */  jal        func_0019CC40
+    /* 2F60B4 003F5F34 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F60B8 003F5F38 0000448E */   lw        $a0, 0x0($s2)
     /* 2F60BC 003F5F3C 45004010 */  beqz       $v0, .L003F6054
     /* 2F60C0 003F5F40 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_003F5EA0
     /* 2F60E4 003F5F64 00000000 */   nop
     /* 2F60E8 003F5F68 0000458E */  lw         $a1, 0x0($s2)
     /* 2F60EC 003F5F6C 8600043C */  lui        $a0, %hi(g_ikChainMan)
-    /* 2F60F0 003F5F70 CCEB130C */  jal        func_004FAF30
+    /* 2F60F0 003F5F70 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 2F60F4 003F5F74 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2F60F8 003F5F78 6B004014 */  bnez       $v0, .L003F6128
     /* 2F60FC 003F5F7C 7000013C */   lui       $at, %hi(D_006FE689)
@@ -118,7 +118,7 @@ glabel func_003F5EA0
     /* 2F61B8 003F6038 1051A524 */  addiu      $a1, $a1, %lo(D_00625110)
     /* 2F61BC 003F603C 05000924 */  addiu      $t1, $zero, 0x5
     /* 2F61C0 003F6040 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2F61C4 003F6044 30EB130C */  jal        func_004FACC0
+    /* 2F61C4 003F6044 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F61C8 003F6048 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F61CC 003F604C 37000010 */  b          .L003F612C
     /* 2F61D0 003F6050 6000BFDF */   ld        $ra, 0x60($sp)

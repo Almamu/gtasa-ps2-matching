@@ -51,7 +51,7 @@ glabel func_003D6F30
     /* 2D7140 003D6FC0 4000398F */  lw         $t9, 0x40($t9)
     /* 2D7144 003D6FC4 09F82003 */  jalr       $t9
     /* 2D7148 003D6FC8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2D714C 003D6FCC 1028040C */  jal        func_0010A040
+    /* 2D714C 003D6FCC 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 2D7150 003D6FD0 2D204000 */   daddu     $a0, $v0, $zero
     /* 2D7154 003D6FD4 00000000 */  nop
   .L003D6FD8:

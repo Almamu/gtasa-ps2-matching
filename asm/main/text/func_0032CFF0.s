@@ -11,11 +11,11 @@ nonmatching func_0032CFF0, 0x680
 
 glabel func_0032CFF0
     /* 22D170 0032CFF0 80FFBD27 */  addiu      $sp, $sp, -0x80
-    /* 22D174 0032CFF4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 22D174 0032CFF4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 22D178 0032CFF8 6000BFFF */  sd         $ra, 0x60($sp)
     /* 22D17C 0032CFFC 7C00A527 */  addiu      $a1, $sp, 0x7C
     /* 22D180 0032D000 5000B47F */  sq         $s4, 0x50($sp)
-    /* 22D184 0032D004 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 22D184 0032D004 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 22D188 0032D008 4000B37F */  sq         $s3, 0x40($sp)
     /* 22D18C 0032D00C 2DA00000 */  daddu      $s4, $zero, $zero
     /* 22D190 0032D010 3000B27F */  sq         $s2, 0x30($sp)
@@ -76,7 +76,7 @@ glabel func_0032CFF0
     /* 22D260 0032D0E0 01000324 */  addiu      $v1, $zero, 0x1
     /* 22D264 0032D0E4 54008314 */  bne        $a0, $v1, .L0032D238
     /* 22D268 0032D0E8 00000000 */   nop
-    /* 22D26C 0032D0EC D240150C */  jal        func_00550348
+    /* 22D26C 0032D0EC D240150C */  jal        rand
     /* 22D270 0032D0F0 00000000 */   nop
     /* 22D274 0032D0F4 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 22D278 0032D0F8 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -236,7 +236,7 @@ glabel func_0032CFF0
     /* 22D4BC 0032D33C 83051546 */  div.s      $f22, $f0, $f21
     /* 22D4C0 0032D340 00000000 */  nop
     /* 22D4C4 0032D344 00000000 */  nop
-    /* 22D4C8 0032D348 0EEC140C */  jal        func_0053B038
+    /* 22D4C8 0032D348 0EEC140C */  jal        floorf
     /* 22D4CC 0032D34C 06B30046 */   mov.s     $f12, $f22
     /* 22D4D0 0032D350 81B50046 */  sub.s      $f22, $f22, $f0
     /* 22D4D4 0032D354 80101100 */  sll        $v0, $s1, 2
@@ -249,7 +249,7 @@ glabel func_0032CFF0
     /* 22D4F0 0032D370 43051546 */  div.s      $f21, $f0, $f21
     /* 22D4F4 0032D374 00000000 */  nop
     /* 22D4F8 0032D378 00000000 */  nop
-    /* 22D4FC 0032D37C 0EEC140C */  jal        func_0053B038
+    /* 22D4FC 0032D37C 0EEC140C */  jal        floorf
     /* 22D500 0032D380 06AB0046 */   mov.s     $f12, $f21
     /* 22D504 0032D384 80181100 */  sll        $v1, $s1, 2
     /* 22D508 0032D388 21187000 */  addu       $v1, $v1, $s0
@@ -348,13 +348,13 @@ glabel func_0032CFF0
     /* 22D664 0032D4E4 52000045 */  bc1f       .L0032D630
     /* 22D668 0032D4E8 00000000 */   nop
     /* 22D66C 0032D4EC 40101100 */  sll        $v0, $s1, 1
-    /* 22D670 0032D4F0 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 22D670 0032D4F0 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 22D674 0032D4F4 21105100 */  addu       $v0, $v0, $s1
     /* 22D678 0032D4F8 00110200 */  sll        $v0, $v0, 4
     /* 22D67C 0032D4FC 21105000 */  addu       $v0, $v0, $s0
     /* 22D680 0032D500 C3064590 */  lbu        $a1, 0x6C3($v0)
     /* 22D684 0032D504 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
-    /* 22D688 0032D508 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 22D688 0032D508 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 22D68C 0032D50C 04000324 */  addiu      $v1, $zero, 0x4
     /* 22D690 0032D510 47004314 */  bne        $v0, $v1, .L0032D630
     /* 22D694 0032D514 00000000 */   nop

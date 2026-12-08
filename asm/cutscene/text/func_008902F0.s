@@ -39,9 +39,9 @@ glabel func_008902F0
     /* 29D8 00890358 10006334 */  ori        $v1, $v1, 0x10
     /* 29DC 0089035C 000083A0 */  sb         $v1, 0x0($a0)
   .L00890360:
-    /* 29E0 00890360 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 29E0 00890360 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 29E4 00890364 80201000 */  sll        $a0, $s0, 2
-    /* 29E8 00890368 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 29E8 00890368 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 29EC 0089036C 21186400 */  addu       $v1, $v1, $a0
     /* 29F0 00890370 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 29F4 00890374 0000638C */  lw         $v1, 0x0($v1)

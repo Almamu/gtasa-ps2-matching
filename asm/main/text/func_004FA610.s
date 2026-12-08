@@ -41,7 +41,7 @@ glabel func_004FA610
     /* 3FA7F8 004FA678 04001026 */   addiu     $s0, $s0, 0x4
     /* 3FA7FC 004FA67C 00000000 */  nop
   .L004FA680:
-    /* 3FA800 004FA680 F806040C */  jal        func_00101BE0
+    /* 3FA800 004FA680 F806040C */  jal        __dla__FPv
     /* 3FA804 004FA684 1000448E */   lw        $a0, 0x10($s2)
     /* 3FA808 004FA688 100040AE */  sw         $zero, 0x10($s2)
     /* 3FA80C 004FA68C 0400528E */  lw         $s2, 0x4($s2)

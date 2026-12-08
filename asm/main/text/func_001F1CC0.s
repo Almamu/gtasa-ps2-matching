@@ -31,7 +31,7 @@ glabel func_001F1CC0
     /* F1E88 001F1D08 18A74224 */  addiu      $v0, $v0, %lo(D_006AA718)
     /* F1E8C 001F1D0C 21885000 */  addu       $s1, $v0, $s0
     /* F1E90 001F1D10 9800023C */  lui        $v0, (0x98967F >> 16)
-    /* F1E94 001F1D14 CEDE0C0C */  jal        func_00337B38
+    /* F1E94 001F1D14 CEDE0C0C */  jal        RwStreamRead
     /* F1E98 001F1D18 7F964634 */   ori       $a2, $v0, (0x98967F & 0xFFFF)
     /* F1E9C 001F1D1C 2D206002 */  daddu      $a0, $s3, $zero
     /* F1EA0 001F1D20 000022AE */  sw         $v0, 0x0($s1)
@@ -41,8 +41,8 @@ glabel func_001F1CC0
     /* F1EB0 001F1D30 2A080300 */  slt        $at, $zero, $v1
     /* F1EB4 001F1D34 18002010 */  beqz       $at, .L001F1D98
     /* F1EB8 001F1D38 2D400000 */   daddu     $t0, $zero, $zero
-    /* F1EBC 001F1D3C 6B00033C */  lui        $v1, %hi(D_006AA710)
-    /* F1EC0 001F1D40 10A76324 */  addiu      $v1, $v1, %lo(D_006AA710)
+    /* F1EBC 001F1D3C 6B00033C */  lui        $v1, %hi(StreamingArray__17CVehicleRecording)
+    /* F1EC0 001F1D40 10A76324 */  addiu      $v1, $v1, %lo(StreamingArray__17CVehicleRecording)
     /* F1EC4 001F1D44 21187000 */  addu       $v1, $v1, $s0
     /* F1EC8 001F1D48 04006624 */  addiu      $a2, $v1, 0x4
     /* F1ECC 001F1D4C 08006524 */  addiu      $a1, $v1, 0x8

@@ -27,12 +27,12 @@ glabel func_0042F350
     /* 32F508 0042F388 CC05248E */  lw         $a0, 0x5CC($s1)
     /* 32F50C 0042F38C 16008010 */  beqz       $a0, .L0042F3E8
     /* 32F510 0042F390 00000000 */   nop
-    /* 32F514 0042F394 FC06110C */  jal        func_00441BF0
+    /* 32F514 0042F394 FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 32F518 0042F398 00000000 */   nop
     /* 32F51C 0042F39C 0800458E */  lw         $a1, 0x8($s2)
     /* 32F520 0042F3A0 2D304000 */  daddu      $a2, $v0, $zero
     /* 32F524 0042F3A4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 32F528 0042F3A8 2CE8100C */  jal        func_0043A0B0
+    /* 32F528 0042F3A8 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 32F52C 0042F3AC 2D380000 */   daddu     $a3, $zero, $zero
     /* 32F530 0042F3B0 CC05238E */  lw         $v1, 0x5CC($s1)
     /* 32F534 0042F3B4 09000224 */  addiu      $v0, $zero, 0x9
@@ -45,15 +45,15 @@ glabel func_0042F350
   .L0042F3D0:
     /* 32F550 0042F3D0 4000A427 */  addiu      $a0, $sp, 0x40
   .L0042F3D4:
-    /* 32F554 0042F3D4 88E9100C */  jal        func_0043A620
+    /* 32F554 0042F3D4 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 32F558 0042F3D8 2D282002 */   daddu     $a1, $s1, $zero
     /* 32F55C 0042F3DC 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 32F560 0042F3E0 50E8100C */  jal        func_0043A140
+    /* 32F560 0042F3E0 50E8100C */  jal        __dt__23CTaskSimpleCarSetPedOutFv
     /* 32F564 0042F3E4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0042F3E8:
     /* 32F568 0042F3E8 2D204002 */  daddu      $a0, $s2, $zero
   .L0042F3EC:
-    /* 32F56C 0042F3EC C0BC100C */  jal        func_0042F300
+    /* 32F56C 0042F3EC C0BC100C */  jal        AbortIK__19CTaskSimpleCarDriveFP4CPed
     /* 32F570 0042F3F0 2D282002 */   daddu     $a1, $s1, $zero
     /* 32F574 0042F3F4 0C000010 */  b          .L0042F428
     /* 32F578 0042F3F8 01000224 */   addiu     $v0, $zero, 0x1

@@ -57,7 +57,7 @@ glabel func_002D6580
     /* 1D67A8 002D6628 15000424 */  addiu      $a0, $zero, 0x15
     /* 1D67AC 002D662C BC590B0C */  jal        func_002D66F0
     /* 1D67B0 002D6630 B42220E4 */   swc1      $f0, %lo(D_008022B4)($at)
-    /* 1D67B4 002D6634 B05A0B0C */  jal        func_002D6AC0
+    /* 1D67B4 002D6634 B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D67B8 002D6638 00000000 */   nop
   .L002D663C:
     /* 1D67BC 002D663C 0000BFDF */  ld         $ra, 0x0($sp)

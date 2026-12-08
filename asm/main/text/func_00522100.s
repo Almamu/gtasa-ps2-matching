@@ -18,13 +18,13 @@ glabel func_00522100
     /* 422294 00522114 1000B17F */  sq         $s1, 0x10($sp)
     /* 422298 00522118 FF008430 */  andi       $a0, $a0, 0xFF
     /* 42229C 0052211C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4222A0 00522120 B4168393 */  lbu        $v1, %gp_rel(D_0066C8A4)($gp)
+    /* 4222A0 00522120 B4168393 */  lbu        $v1, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* 4222A4 00522124 58008310 */  beq        $a0, $v1, .L00522288
     /* 4222A8 00522128 00000000 */   nop
     /* 4222AC 0052212C 2B101300 */  sltu       $v0, $zero, $s3
-    /* 4222B0 00522130 D8510A0C */  jal        func_00294760
+    /* 4222B0 00522130 D8510A0C */  jal        FillZonesWithGangColours__9CTheZonesFb
     /* 4222B4 00522134 01004438 */   xori      $a0, $v0, 0x1
-    /* 4222B8 00522138 908A140C */  jal        func_00522A40
+    /* 4222B8 00522138 908A140C */  jal        CalculateTimeTillNextAttack__9CGangWarsFv
     /* 4222BC 0052213C 00000000 */   nop
     /* 4222C0 00522140 04004004 */  bltz       $v0, .L00522154
     /* 4222C4 00522144 42200200 */   srl       $a0, $v0, 1
@@ -40,12 +40,12 @@ glabel func_00522100
     /* 4222E8 00522168 00000046 */  add.s      $f0, $f0, $f0
   .L0052216C:
     /* 4222EC 0052216C 46006016 */  bnez       $s3, .L00522288
-    /* 4222F0 00522170 F41680E7 */   swc1      $f0, %gp_rel(D_0066C8E4)($gp)
-    /* 4222F4 00522174 F016828F */  lw         $v0, %gp_rel(D_0066C8E0)($gp)
+    /* 4222F0 00522170 F41680E7 */   swc1      $f0, %gp_rel(TimeTillNextAttack__9CGangWars)($gp)
+    /* 4222F4 00522174 F016828F */  lw         $v0, %gp_rel(State2__9CGangWars)($gp)
     /* 4222F8 00522178 17004010 */  beqz       $v0, .L005221D8
-    /* 4222FC 0052217C D81680AF */   sw        $zero, %gp_rel(D_0066C8C8)($gp)
-    /* 422300 00522180 908A140C */  jal        func_00522A40
-    /* 422304 00522184 F01680AF */   sw        $zero, %gp_rel(D_0066C8E0)($gp)
+    /* 4222FC 0052217C D81680AF */   sw        $zero, %gp_rel(State__9CGangWars)($gp)
+    /* 422300 00522180 908A140C */  jal        CalculateTimeTillNextAttack__9CGangWarsFv
+    /* 422304 00522184 F01680AF */   sw        $zero, %gp_rel(State2__9CGangWars)($gp)
     /* 422308 00522188 04004004 */  bltz       $v0, .L0052219C
     /* 42230C 0052218C 42180200 */   srl       $v1, $v0, 1
     /* 422310 00522190 00008244 */  mtc1       $v0, $f0
@@ -59,21 +59,21 @@ glabel func_00522100
     /* 42232C 005221AC 20008046 */  cvt.s.w    $f0, $f0
     /* 422330 005221B0 00000046 */  add.s      $f0, $f0, $f0
   .L005221B4:
-    /* 422334 005221B4 F41680E7 */  swc1       $f0, %gp_rel(D_0066C8E4)($gp)
+    /* 422334 005221B4 F41680E7 */  swc1       $f0, %gp_rel(TimeTillNextAttack__9CGangWars)($gp)
     /* 422338 005221B8 01000424 */  addiu      $a0, $zero, 0x1
-    /* 42233C 005221BC 8C87140C */  jal        func_00521E30
+    /* 42233C 005221BC 8C87140C */  jal        ReleasePedsInAttackWave__9CGangWarsFbb
     /* 422340 005221C0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 422344 005221C4 C416848F */  lw         $a0, %gp_rel(D_0066C8B4)($gp)
+    /* 422344 005221C4 C416848F */  lw         $a0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 422348 005221C8 40180200 */  sll        $v1, $v0, 1
-    /* 42234C 005221CC 4089140C */  jal        func_00522500
+    /* 42234C 005221CC 4089140C */  jal        MakeEnemyGainInfluenceInZone__9CGangWarsFii
     /* 422350 005221D0 21286200 */   addu      $a1, $v1, $v0
     /* 422354 005221D4 00000000 */  nop
   .L005221D8:
     /* 422358 005221D8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 42235C 005221DC D8510A0C */  jal        func_00294760
-    /* 422360 005221E0 E01680AF */   sw        $zero, %gp_rel(D_0066C8D0)($gp)
+    /* 42235C 005221DC D8510A0C */  jal        FillZonesWithGangColours__9CTheZonesFb
+    /* 422360 005221E0 E01680AF */   sw        $zero, %gp_rel(Provocation__9CGangWars)($gp)
     /* 422364 005221E4 01000424 */  addiu      $a0, $zero, 0x1
-    /* 422368 005221E8 8C87140C */  jal        func_00521E30
+    /* 422368 005221E8 8C87140C */  jal        ReleasePedsInAttackWave__9CGangWarsFbb
     /* 42236C 005221EC 2D280000 */   daddu     $a1, $zero, $zero
     /* 422370 005221F0 2C08928F */  lw         $s2, %gp_rel(D_0066BA1C)($gp)
     /* 422374 005221F4 0800518E */  lw         $s1, 0x8($s2)
@@ -118,7 +118,7 @@ glabel func_00522100
     /* 422400 00522280 E5FF6014 */  bnez       $v1, .L00522218
     /* 422404 00522284 FFFF3126 */   addiu     $s1, $s1, -0x1
   .L00522288:
-    /* 422408 00522288 B41693A3 */  sb         $s3, %gp_rel(D_0066C8A4)($gp)
+    /* 422408 00522288 B41693A3 */  sb         $s3, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* 42240C 0052228C 4000BFDF */  ld         $ra, 0x40($sp)
     /* 422410 00522290 3000B37B */  lq         $s3, 0x30($sp)
     /* 422414 00522294 2000B27B */  lq         $s2, 0x20($sp)

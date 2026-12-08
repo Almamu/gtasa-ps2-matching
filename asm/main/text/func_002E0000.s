@@ -368,7 +368,7 @@ glabel func_002E0000
     /* 1E06B0 002E0530 21104300 */  addu       $v0, $v0, $v1
     /* 1E06B4 002E0534 00004294 */  lhu        $v0, 0x0($v0)
     /* 1E06B8 002E0538 00140200 */  sll        $v0, $v0, 16
-    /* 1E06BC 002E053C 80AE090C */  jal        func_0026BA00
+    /* 1E06BC 002E053C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 1E06C0 002E0540 2528A200 */   or        $a1, $a1, $v0
     /* 1E06C4 002E0544 8000023C */  lui        $v0, %hi(D_00803274)
     /* 1E06C8 002E0548 40191100 */  sll        $v1, $s1, 5
@@ -400,22 +400,22 @@ glabel func_002E0000
     /* 1E072C 002E05AC 00000000 */  nop
   .L002E05B0:
     /* 1E0730 002E05B0 8000033C */  lui        $v1, %hi(D_0080328C)
-    /* 1E0734 002E05B4 8000023C */  lui        $v0, %hi(D_00803270)
+    /* 1E0734 002E05B4 8000023C */  lui        $v0, %hi(aPickUps__8CPickups)
     /* 1E0738 002E05B8 40211100 */  sll        $a0, $s1, 5
     /* 1E073C 002E05BC 8C326324 */  addiu      $v1, $v1, %lo(D_0080328C)
-    /* 1E0740 002E05C0 70324224 */  addiu      $v0, $v0, %lo(D_00803270)
+    /* 1E0740 002E05C0 70324224 */  addiu      $v0, $v0, %lo(aPickUps__8CPickups)
     /* 1E0744 002E05C4 21186400 */  addu       $v1, $v1, $a0
     /* 1E0748 002E05C8 21404400 */  addu       $t0, $v0, $a0
     /* 1E074C 002E05CC 000060A0 */  sb         $zero, 0x0($v1)
     /* 1E0750 002E05D0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1E0754 002E05D4 1D000791 */  lbu        $a3, 0x1D($t0)
-    /* 1E0758 002E05D8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1E0758 002E05D8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1E075C 002E05DC 00688244 */  mtc1       $v0, $f13
     /* 1E0760 002E05E0 FEFF0324 */  addiu      $v1, $zero, -0x2
     /* 1E0764 002E05E4 01000664 */  daddiu     $a2, $zero, 0x1
     /* 1E0768 002E05E8 7100013C */  lui        $at, %hi(D_007097B4)
     /* 1E076C 002E05EC 00608044 */  mtc1       $zero, $f12
-    /* 1E0770 002E05F0 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1E0770 002E05F0 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1E0774 002E05F4 0D000524 */  addiu      $a1, $zero, 0xD
     /* 1E0778 002E05F8 2410E300 */  and        $v0, $a3, $v1
     /* 1E077C 002E05FC 25104600 */  or         $v0, $v0, $a2
@@ -423,7 +423,7 @@ glabel func_002E0000
     /* 1E0784 002E0604 B497228C */  lw         $v0, %lo(D_007097B4)($at)
     /* 1E0788 002E0608 64004224 */  addiu      $v0, $v0, 0x64
     /* 1E078C 002E060C 7100013C */  lui        $at, %hi(D_007097B4)
-    /* 1E0790 002E0610 9C03160C */  jal        func_00580E70
+    /* 1E0790 002E0610 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1E0794 002E0614 B49722AC */   sw        $v0, %lo(D_007097B4)($at)
     /* 1E0798 002E0618 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1E079C 002E061C 00608244 */  mtc1       $v0, $f12
@@ -439,7 +439,7 @@ glabel func_002E0000
     /* 1E07C4 002E0644 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1E07C8 002E0648 28C28427 */  addiu      $a0, $gp, %gp_rel(D_00667418)
     /* 1E07CC 002E064C 88130624 */  addiu      $a2, $zero, 0x1388
-    /* 1E07D0 002E0650 F8A00B0C */  jal        func_002E83E0
+    /* 1E07D0 002E0650 F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 1E07D4 002E0654 2D38A000 */   daddu     $a3, $a1, $zero
     /* 1E07D8 002E0658 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
     /* 1E07DC 002E065C 7100043C */  lui        $a0, %hi(D_007097B4)
@@ -468,7 +468,7 @@ glabel func_002E0000
     /* 1E0834 002E06B4 2D280002 */  daddu      $a1, $s0, $zero
     /* 1E0838 002E06B8 30C28427 */  addiu      $a0, $gp, %gp_rel(D_00667420)
     /* 1E083C 002E06BC 00000744 */  mfc1       $a3, $f0
-    /* 1E0840 002E06C0 F8A00B0C */  jal        func_002E83E0
+    /* 1E0840 002E06C0 F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 1E0844 002E06C4 88130624 */   addiu     $a2, $zero, 0x1388
   .L002E06C8:
     /* 1E0848 002E06C8 01000010 */  b          .L002E06D0

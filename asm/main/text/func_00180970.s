@@ -34,7 +34,7 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80B44 001809C4 867D0046 */  mov.s      $f22, $f15
     /* 80B48 001809C8 00000000 */  nop
     /* 80B4C 001809CC 00000000 */  nop
-    /* 80B50 001809D0 0EEC140C */  jal        func_0053B038
+    /* 80B50 001809D0 0EEC140C */  jal        floorf
     /* 80B54 001809D4 06A30046 */   mov.s     $f12, $f20
     /* 80B58 001809D8 41A50046 */  sub.s      $f21, $f20, $f0
     /* 80B5C 001809DC 0040023C */  lui        $v0, (0x40000000 >> 16)
@@ -43,10 +43,10 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80B68 001809E8 03C60046 */  div.s      $f24, $f24, $f0
     /* 80B6C 001809EC 00000000 */  nop
     /* 80B70 001809F0 00000000 */  nop
-    /* 80B74 001809F4 0EEC140C */  jal        func_0053B038
+    /* 80B74 001809F4 0EEC140C */  jal        floorf
     /* 80B78 001809F8 06C30046 */   mov.s     $f12, $f24
     /* 80B7C 001809FC 06A30046 */  mov.s      $f12, $f20
-    /* 80B80 00180A00 0EEC140C */  jal        func_0053B038
+    /* 80B80 00180A00 0EEC140C */  jal        floorf
     /* 80B84 00180A04 01C50046 */   sub.s     $f20, $f24, $f0
     /* 80B88 00180A08 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 80B8C 00180A0C 00088244 */  mtc1       $v0, $f1
@@ -54,7 +54,7 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80B94 00180A14 02080046 */  mul.s      $f0, $f1, $f0
     /* 80B98 00180A18 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 80B9C 00180A1C 00001044 */  mfc1       $s0, $f0
-    /* 80BA0 00180A20 0EEC140C */  jal        func_0053B038
+    /* 80BA0 00180A20 0EEC140C */  jal        floorf
     /* 80BA4 00180A24 06C30046 */   mov.s     $f12, $f24
     /* 80BA8 00180A28 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 80BAC 00180A2C 00088244 */  mtc1       $v0, $f1
@@ -112,7 +112,7 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80C7C 00180AFC 41080246 */  sub.s      $f1, $f1, $f2
     /* 80C80 00180B00 01000246 */  sub.s      $f0, $f0, $f2
     /* 80C84 00180B04 B000A1E7 */  swc1       $f1, 0xB0($sp)
-    /* 80C88 00180B08 1840040C */  jal        func_00110060
+    /* 80C88 00180B08 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 80C8C 00180B0C C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 80C90 00180B10 C800A0C7 */  lwc1       $f0, 0xC8($sp)
     /* 80C94 00180B14 2D202002 */  daddu      $a0, $s1, $zero
@@ -172,7 +172,7 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80D68 00180BE8 41080246 */  sub.s      $f1, $f1, $f2
     /* 80D6C 00180BEC 01000246 */  sub.s      $f0, $f0, $f2
     /* 80D70 00180BF0 8000A1E7 */  swc1       $f1, 0x80($sp)
-    /* 80D74 00180BF4 1840040C */  jal        func_00110060
+    /* 80D74 00180BF4 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 80D78 00180BF8 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 80D7C 00180BFC 9800A0C7 */  lwc1       $f0, 0x98($sp)
     /* 80D80 00180C00 2D202002 */  daddu      $a0, $s1, $zero

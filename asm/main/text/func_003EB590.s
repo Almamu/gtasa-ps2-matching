@@ -48,7 +48,7 @@ glabel func_003EB590
     /* 2EB794 003EB614 2D100000 */   daddu     $v0, $zero, $zero
   .L003EB618:
     /* 2EB798 003EB618 B404448C */  lw         $a0, 0x4B4($v0)
-    /* 2EB79C 003EB61C E404120C */  jal        func_00481390
+    /* 2EB79C 003EB61C E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 2EB7A0 003EB620 A4030524 */   addiu     $a1, $zero, 0x3A4
     /* 2EB7A4 003EB624 03004010 */  beqz       $v0, .L003EB634
     /* 2EB7A8 003EB628 00000000 */   nop
@@ -69,11 +69,11 @@ glabel func_003EB590
     /* 2EB7E0 003EB660 1F000010 */  b          .L003EB6E0
     /* 2EB7E4 003EB664 2D100000 */   daddu     $v0, $zero, $zero
   .L003EB668:
-    /* 2EB7E8 003EB668 9877060C */  jal        func_0019DE60
+    /* 2EB7E8 003EB668 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EB7EC 003EB66C 0C00248E */   lw        $a0, 0xC($s1)
     /* 2EB7F0 003EB670 05004010 */  beqz       $v0, .L003EB688
     /* 2EB7F4 003EB674 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2EB7F8 003EB678 9877060C */  jal        func_0019DE60
+    /* 2EB7F8 003EB678 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EB7FC 003EB67C 00000000 */   nop
     /* 2EB800 003EB680 03004014 */  bnez       $v0, .L003EB690
     /* 2EB804 003EB684 00000000 */   nop

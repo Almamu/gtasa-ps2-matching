@@ -43,9 +43,9 @@ glabel func_004AB920
     /* 3ABB0C 004AB98C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 3ABB10 004AB990 17000216 */  bne        $s0, $v0, .L004AB9F0
     /* 3ABB14 004AB994 0C002426 */   addiu     $a0, $s1, 0xC
-    /* 3ABB18 004AB998 20500F0C */  jal        func_003D4080
+    /* 3ABB18 004AB998 20500F0C */  jal        GetNumItems__6List_cFv
     /* 3ABB1C 004AB99C 00000000 */   nop
-    /* 3ABB20 004AB9A0 D240150C */  jal        func_00550348
+    /* 3ABB20 004AB9A0 D240150C */  jal        rand
     /* 3ABB24 004AB9A4 2D804000 */   daddu     $s0, $v0, $zero
     /* 3ABB28 004AB9A8 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3ABB2C 004AB9AC 0C002426 */  addiu      $a0, $s1, 0xC
@@ -87,7 +87,7 @@ glabel func_004AB920
     /* 3ABBB0 004ABA30 00000000 */   nop
     /* 3ABBB4 004ABA34 00000000 */  nop
   .L004ABA38:
-    /* 3ABBB8 004ABA38 D240150C */  jal        func_00550348
+    /* 3ABBB8 004ABA38 D240150C */  jal        rand
     /* 3ABBBC 004ABA3C 00000000 */   nop
     /* 3ABBC0 004ABA40 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3ABBC4 004ABA44 8047033C */  lui        $v1, (0x47800000 >> 16)

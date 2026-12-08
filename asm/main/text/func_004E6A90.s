@@ -21,7 +21,7 @@ glabel func_004E6A90
     /* 3E6C30 004E6AB0 6600023C */  lui        $v0, %hi(D_006626C0)
     /* 3E6C34 004E6AB4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3E6C38 004E6AB8 C0264224 */  addiu      $v0, $v0, %lo(D_006626C0)
-    /* 3E6C3C 004E6ABC 4C90090C */  jal        func_00264130
+    /* 3E6C3C 004E6ABC 4C90090C */  jal        FindPlayerPed__Fi
     /* 3E6C40 004E6AC0 000022AE */   sw        $v0, 0x0($s1)
     /* 3E6C44 004E6AC4 B804528C */  lw         $s2, 0x4B8($v0)
     /* 3E6C48 004E6AC8 A000448E */  lw         $a0, 0xA0($s2)

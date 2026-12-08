@@ -187,7 +187,7 @@ glabel func_00257AF0
     /* 157F14 00257D94 00080046 */  add.s      $f0, $f1, $f0
     /* 157F18 00257D98 5800A4E7 */  swc1       $f4, 0x58($sp)
     /* 157F1C 00257D9C 5400A2E7 */  swc1       $f2, 0x54($sp)
-    /* 157F20 00257DA0 1840040C */  jal        func_00110060
+    /* 157F20 00257DA0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 157F24 00257DA4 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 157F28 00257DA8 4C0005C6 */  lwc1       $f5, 0x4C($s0)
     /* 157F2C 00257DAC 10002426 */  addiu      $a0, $s1, 0x10
@@ -289,7 +289,7 @@ glabel func_00257AF0
     /* 1580AC 00257F2C 01080046 */  sub.s      $f0, $f1, $f0
     /* 1580B0 00257F30 D800A4E7 */  swc1       $f4, 0xD8($sp)
     /* 1580B4 00257F34 D400A2E7 */  swc1       $f2, 0xD4($sp)
-    /* 1580B8 00257F38 1840040C */  jal        func_00110060
+    /* 1580B8 00257F38 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1580BC 00257F3C D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* 1580C0 00257F40 E000A227 */  addiu      $v0, $sp, 0xE0
     /* 1580C4 00257F44 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -339,15 +339,15 @@ glabel func_00257AF0
     /* 158170 00257FF0 A3000145 */  bc1t       .L00258280
     /* 158174 00257FF4 00000000 */   nop
     /* 158178 00257FF8 23002592 */  lbu        $a1, 0x23($s1)
-    /* 15817C 00257FFC 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 15817C 00257FFC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 158180 00258000 24D9090C */  jal        GetFrictionEffect__14SurfaceInfos_cFUi
-    /* 158184 00258004 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 158184 00258004 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 158188 00258008 9D004010 */  beqz       $v0, .L00258280
     /* 15818C 0025800C 00000000 */   nop
     /* 158190 00258010 20002592 */  lbu        $a1, 0x20($s1)
-    /* 158194 00258014 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 158194 00258014 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 158198 00258018 24D9090C */  jal        GetFrictionEffect__14SurfaceInfos_cFUi
-    /* 15819C 0025801C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 15819C 0025801C C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 1581A0 00258020 01000324 */  addiu      $v1, $zero, 0x1
     /* 1581A4 00258024 06004310 */  beq        $v0, $v1, .L00258040
     /* 1581A8 00258028 00000000 */   nop
@@ -439,7 +439,7 @@ glabel func_00257AF0
     /* 1582F8 00258178 40180246 */  add.s      $f1, $f3, $f2
     /* 1582FC 0025817C 00280446 */  add.s      $f0, $f5, $f4
     /* 158300 00258180 3401A1E7 */  swc1       $f1, 0x134($sp)
-    /* 158304 00258184 1840040C */  jal        func_00110060
+    /* 158304 00258184 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 158308 00258188 3001A0E7 */   swc1      $f0, 0x130($sp)
     /* 15830C 0025818C E440040C */  jal        Normalise__7CVectorFv
     /* 158310 00258190 2001A427 */   addiu     $a0, $sp, 0x120
@@ -447,7 +447,7 @@ glabel func_00257AF0
     /* 158318 00258198 2D800000 */   daddu     $s0, $zero, $zero
     /* 15831C 0025819C 00000000 */  nop
   .L002581A0:
-    /* 158320 002581A0 D240150C */  jal        func_00550348
+    /* 158320 002581A0 D240150C */  jal        rand
     /* 158324 002581A4 00000000 */   nop
     /* 158328 002581A8 00008244 */  mtc1       $v0, $f0
     /* 15832C 002581AC 8400043C */  lui        $a0, %hi(D_00840760)

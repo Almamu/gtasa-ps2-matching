@@ -27,7 +27,7 @@ glabel func_0024B730
     /* 14B8E8 0024B768 000002AE */  sw         $v0, 0x0($s0)
     /* 14B8EC 0024B76C 0880090C */  jal        func_00260020
     /* 14B8F0 0024B770 B00000AE */   sw        $zero, 0xB0($s0)
-    /* 14B8F4 0024B774 B43B040C */  jal        func_0010EED0
+    /* 14B8F4 0024B774 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 14B8F8 0024B778 1400048E */   lw        $a0, 0x14($s0)
     /* 14B8FC 0024B77C 803F123C */  lui        $s2, (0x3F800000 >> 16)
     /* 14B900 0024B780 01001130 */  andi       $s1, $zero, 0x1

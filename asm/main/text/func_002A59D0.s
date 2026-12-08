@@ -12,7 +12,7 @@ nonmatching func_002A59D0, 0x40
 glabel func_002A59D0
     /* 1A5B50 002A59D0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1A5B54 002A59D4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1A5B58 002A59D8 20A30A0C */  jal        func_002A8C80
+    /* 1A5B58 002A59D8 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 1A5B5C 002A59DC 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A5B60 002A59E0 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1A5B64 002A59E4 7C00013C */  lui        $at, %hi(D_007C247C)

@@ -35,13 +35,13 @@ glabel func_00445C50
     /* 345E28 00445CA8 1F000010 */  b          .L00445D28
     /* 345E2C 00445CAC 00000000 */   nop
   .L00445CB0:
-    /* 345E30 00445CB0 6817110C */  jal        func_00445DA0
+    /* 345E30 00445CB0 6817110C */  jal        CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345E34 00445CB4 2D204002 */   daddu     $a0, $s2, $zero
     /* 345E38 00445CB8 1B000010 */  b          .L00445D28
     /* 345E3C 00445CBC 2D804000 */   daddu     $s0, $v0, $zero
   .L00445CC0:
     /* 345E40 00445CC0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 345E44 00445CC4 6817110C */  jal        func_00445DA0
+    /* 345E44 00445CC4 6817110C */  jal        CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345E48 00445CC8 2D286000 */   daddu     $a1, $v1, $zero
     /* 345E4C 00445CCC 16000010 */  b          .L00445D28
     /* 345E50 00445CD0 2D804000 */   daddu     $s0, $v0, $zero
@@ -58,14 +58,14 @@ glabel func_00445C50
     /* 345E78 00445CF8 980520E6 */  swc1       $f0, 0x598($s1)
     /* 345E7C 00445CFC 01000146 */  sub.s      $f0, $f0, $f1
     /* 345E80 00445D00 980520E6 */  swc1       $f0, 0x598($s1)
-    /* 345E84 00445D04 6817110C */  jal        func_00445DA0
+    /* 345E84 00445D04 6817110C */  jal        CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345E88 00445D08 9C0520E6 */   swc1      $f0, 0x59C($s1)
     /* 345E8C 00445D0C 06000010 */  b          .L00445D28
     /* 345E90 00445D10 2D804000 */   daddu     $s0, $v0, $zero
     /* 345E94 00445D14 00000000 */  nop
   .L00445D18:
     /* 345E98 00445D18 2D204002 */  daddu      $a0, $s2, $zero
-    /* 345E9C 00445D1C 6817110C */  jal        func_00445DA0
+    /* 345E9C 00445D1C 6817110C */  jal        CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345EA0 00445D20 16050524 */   addiu     $a1, $zero, 0x516
     /* 345EA4 00445D24 2D804000 */  daddu      $s0, $v0, $zero
   .L00445D28:

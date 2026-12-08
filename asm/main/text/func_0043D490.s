@@ -16,7 +16,7 @@ glabel func_0043D490
     /* 33D61C 0043D49C 0000B07F */  sq         $s0, 0x0($sp)
     /* 33D620 0043D4A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 33D624 0043D4A4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 33D628 0043D4A8 1073060C */  jal        func_0019CC40
+    /* 33D628 0043D4A8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33D62C 0043D4AC 2D200002 */   daddu     $a0, $s0, $zero
     /* 33D630 0043D4B0 0E004010 */  beqz       $v0, .L0043D4EC
     /* 33D634 0043D4B4 00000000 */   nop

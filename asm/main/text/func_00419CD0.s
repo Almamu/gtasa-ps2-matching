@@ -24,7 +24,7 @@ glabel func_00419CD0
     /* 319E7C 00419CFC F87D060C */  jal        func_0019F7E0
     /* 319E80 00419D00 0000B07F */   sq        $s0, 0x0($sp)
     /* 319E84 00419D04 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 319E88 00419D08 10BA0F0C */  jal        func_003EE840
+    /* 319E88 00419D08 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 319E8C 00419D0C 38004424 */   addiu     $a0, $v0, 0x38
     /* 319E90 00419D10 2D884000 */  daddu      $s1, $v0, $zero
     /* 319E94 00419D14 41002012 */  beqz       $s1, .L00419E1C

@@ -11,9 +11,9 @@ nonmatching func_00485F80, 0x3B8
 
 glabel func_00485F80
     /* 386100 00485F80 30FFBD27 */  addiu      $sp, $sp, -0xD0
-    /* 386104 00485F84 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 386104 00485F84 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 386108 00485F88 5000BFFF */  sd         $ra, 0x50($sp)
-    /* 38610C 00485F8C C05F8424 */  addiu      $a0, $a0, %lo(D_00705FC0)
+    /* 38610C 00485F8C C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
     /* 386110 00485F90 4000B37F */  sq         $s3, 0x40($sp)
     /* 386114 00485F94 3000B27F */  sq         $s2, 0x30($sp)
     /* 386118 00485F98 2D980001 */  daddu      $s3, $t0, $zero

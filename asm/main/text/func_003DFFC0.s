@@ -39,7 +39,7 @@ glabel func_003DFFC0
     /* 2E01A8 003E0028 05000924 */  addiu      $t1, $zero, 0x5
     /* 2E01AC 003E002C 2D500000 */  daddu      $t2, $zero, $zero
     /* 2E01B0 003E0030 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 2E01B4 003E0034 30EB130C */  jal        func_004FACC0
+    /* 2E01B4 003E0034 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2E01B8 003E0038 1000A0FF */   sd        $zero, 0x10($sp)
     /* 2E01BC 003E003C 12000010 */  b          .L003E0088
     /* 2E01C0 003E0040 3000BFDF */   ld        $ra, 0x30($sp)
@@ -58,7 +58,7 @@ glabel func_003DFFC0
     /* 2E01F0 003E0070 FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 2E01F4 003E0074 2D500000 */  daddu      $t2, $zero, $zero
     /* 2E01F8 003E0078 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 2E01FC 003E007C 30EB130C */  jal        func_004FACC0
+    /* 2E01FC 003E007C 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2E0200 003E0080 1000A0FF */   sd        $zero, 0x10($sp)
   .L003E0084:
     /* 2E0204 003E0084 3000BFDF */  ld         $ra, 0x30($sp)

@@ -19,7 +19,7 @@ glabel func_003D45C0
     /* 2D4758 003D45D8 2D90C000 */  daddu      $s2, $a2, $zero
     /* 2D475C 003D45DC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D4760 003D45E0 2D88E000 */  daddu      $s1, $a3, $zero
-    /* 2D4764 003D45E4 F8520F0C */  jal        func_003D4BE0
+    /* 2D4764 003D45E4 F8520F0C */  jal        FindFxSystemBP__11FxManager_cFPc
     /* 2D4768 003D45E8 2D800001 */   daddu     $s0, $t0, $zero
     /* 2D476C 003D45EC 2D206002 */  daddu      $a0, $s3, $zero
     /* 2D4770 003D45F0 2D304002 */  daddu      $a2, $s2, $zero

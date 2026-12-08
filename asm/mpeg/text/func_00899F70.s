@@ -15,7 +15,7 @@ glabel func_00899F70
     /* C5F8 00899F78 0000BFFF */  sd         $ra, 0x0($sp)
     /* C5FC 00899F7C 00334434 */  ori        $a0, $v0, (0x673300 & 0xFFFF)
     /* C600 00899F80 40000524 */  addiu      $a1, $zero, 0x40
-    /* C604 00899F84 5003040C */  jal        func_00100D40
+    /* C604 00899F84 5003040C */  jal        MallocAlign__10CMemoryMgrFUiUiUi
     /* C608 00899F88 2D300000 */   daddu     $a2, $zero, $zero
     /* C60C 00899F8C 641A82AF */  sw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C610 00899F90 6700013C */  lui        $at, (0x6730AC >> 16)

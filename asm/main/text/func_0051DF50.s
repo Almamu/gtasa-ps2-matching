@@ -16,7 +16,7 @@ glabel func_0051DF50
     /* 41E0DC 0051DF5C 4000A427 */  addiu      $a0, $sp, 0x40
     /* 41E0E0 0051DF60 2000B27F */  sq         $s2, 0x20($sp)
     /* 41E0E4 0051DF64 1000B17F */  sq         $s1, 0x10($sp)
-    /* 41E0E8 0051DF68 608F090C */  jal        func_00263D80
+    /* 41E0E8 0051DF68 608F090C */  jal        FindPlayerCoors__Fi
     /* 41E0EC 0051DF6C 0000B07F */   sq        $s0, 0x0($sp)
     /* 41E0F0 0051DF70 4000A2C7 */  lwc1       $f2, 0x40($sp)
     /* 41E0F4 0051DF74 8700013C */  lui        $at, %hi(D_0086ABF8)
@@ -31,14 +31,14 @@ glabel func_0051DF50
     /* 41E118 0051DF98 8700013C */  lui        $at, %hi(D_0086AC00)
     /* 41E11C 0051DF9C 68510A0C */  jal        func_002945A0
     /* 41E120 0051DFA0 00AC20E4 */   swc1      $f0, %lo(D_0086AC00)($at)
-    /* 41E124 0051DFA4 BC1682AF */  sw         $v0, %gp_rel(D_0066C8AC)($gp)
+    /* 41E124 0051DFA4 BC1682AF */  sw         $v0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E128 0051DFA8 001780C7 */  lwc1       $f0, %gp_rel(D_0066C8F0)($gp)
-    /* 41E12C 0051DFAC BC16848F */  lw         $a0, %gp_rel(D_0066C8AC)($gp)
-    /* 41E130 0051DFB0 388B140C */  jal        func_00522CE0
+    /* 41E12C 0051DFAC BC16848F */  lw         $a0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
+    /* 41E130 0051DFB0 388B140C */  jal        CanPlayerStartAGangWarHere__9CGangWarsFP9CZoneInfo
     /* 41E134 0051DFB4 D01680E7 */   swc1      $f0, %gp_rel(D_0066C8C0)($gp)
     /* 41E138 0051DFB8 93004010 */  beqz       $v0, .L0051E208
     /* 41E13C 0051DFBC 00000000 */   nop
-    /* 41E140 0051DFC0 BC16858F */  lw         $a1, %gp_rel(D_0066C8AC)($gp)
+    /* 41E140 0051DFC0 BC16858F */  lw         $a1, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E144 0051DFC4 2D900000 */  daddu      $s2, $zero, $zero
     /* 41E148 0051DFC8 2D880000 */  daddu      $s1, $zero, $zero
     /* 41E14C 0051DFCC 2D800000 */  daddu      $s0, $zero, $zero
@@ -51,10 +51,10 @@ glabel func_0051DF50
     /* 41E164 0051DFE4 2A082302 */  slt        $at, $s1, $v1
     /* 41E168 0051DFE8 07002010 */  beqz       $at, .L0051E008
     /* 41E16C 0051DFEC 21904302 */   addu      $s2, $s2, $v1
-    /* 41E170 0051DFF0 C416838F */  lw         $v1, %gp_rel(D_0066C8B4)($gp)
+    /* 41E170 0051DFF0 C416838F */  lw         $v1, %gp_rel(Gang1__9CGangWars)($gp)
     /* 41E174 0051DFF4 2D802002 */  daddu      $s0, $s1, $zero
     /* 41E178 0051DFF8 EC1683AF */  sw         $v1, %gp_rel(D_0066C8DC)($gp)
-    /* 41E17C 0051DFFC C41686AF */  sw         $a2, %gp_rel(D_0066C8B4)($gp)
+    /* 41E17C 0051DFFC C41686AF */  sw         $a2, %gp_rel(Gang1__9CGangWars)($gp)
     /* 41E180 0051E000 07000010 */  b          .L0051E020
     /* 41E184 0051E004 0000B190 */   lbu       $s1, 0x0($a1)
   .L0051E008:
@@ -70,29 +70,29 @@ glabel func_0051DF50
     /* 41E1A8 0051E028 EBFF6014 */  bnez       $v1, .L0051DFD8
     /* 41E1AC 0051E02C 0100A524 */   addiu     $a1, $a1, 0x1
     /* 41E1B0 0051E030 7700401A */  blez       $s2, .L0051E210
-    /* 41E1B4 0051E034 E01680AF */   sw        $zero, %gp_rel(D_0066C8D0)($gp)
-    /* 41E1B8 0051E038 C416848F */  lw         $a0, %gp_rel(D_0066C8B4)($gp)
+    /* 41E1B4 0051E034 E01680AF */   sw        $zero, %gp_rel(Provocation__9CGangWars)($gp)
+    /* 41E1B8 0051E038 C416848F */  lw         $a0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 41E1BC 0051E03C 04008010 */  beqz       $a0, .L0051E050
     /* 41E1C0 0051E040 02000324 */   addiu     $v1, $zero, 0x2
     /* 41E1C4 0051E044 72008314 */  bne        $a0, $v1, .L0051E210
     /* 41E1C8 0051E048 00000000 */   nop
     /* 41E1CC 0051E04C 00000000 */  nop
   .L0051E050:
-    /* 41E1D0 0051E050 F016838F */  lw         $v1, %gp_rel(D_0066C8E0)($gp)
+    /* 41E1D0 0051E050 F016838F */  lw         $v1, %gp_rel(State2__9CGangWars)($gp)
     /* 41E1D4 0051E054 6E006014 */  bnez       $v1, .L0051E210
-    /* 41E1D8 0051E058 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 41E1D8 0051E058 6A00043C */   lui       $a0, %hi(TheText)
     /* 41E1DC 0051E05C F8D48527 */  addiu      $a1, $gp, %gp_rel(D_006686E8)
-    /* 41E1E0 0051E060 643B060C */  jal        func_0018ED90
-    /* 41E1E4 0051E064 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 41E1E0 0051E060 643B060C */  jal        Get__5CTextFPCc
+    /* 41E1E4 0051E064 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 41E1E8 0051E068 01000624 */  addiu      $a2, $zero, 0x1
     /* 41E1EC 0051E06C 2D204000 */  daddu      $a0, $v0, $zero
     /* 41E1F0 0051E070 94110524 */  addiu      $a1, $zero, 0x1194
     /* 41E1F4 0051E074 5C2D060C */  jal        func_0018B570
     /* 41E1F8 0051E078 2D38C000 */   daddu     $a3, $a2, $zero
-    /* 41E1FC 0051E07C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 41E1FC 0051E07C 6A00043C */  lui        $a0, %hi(TheText)
     /* 41E200 0051E080 00D58527 */  addiu      $a1, $gp, %gp_rel(D_006686F0)
-    /* 41E204 0051E084 643B060C */  jal        func_0018ED90
-    /* 41E208 0051E088 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 41E204 0051E084 643B060C */  jal        Get__5CTextFPCc
+    /* 41E208 0051E088 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 41E20C 0051E08C FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 41E210 0051E090 2D204000 */  daddu      $a0, $v0, $zero
     /* 41E214 0051E094 2D30A000 */  daddu      $a2, $a1, $zero
@@ -100,11 +100,11 @@ glabel func_0051DF50
     /* 41E21C 0051E09C 2D40A000 */  daddu      $t0, $a1, $zero
     /* 41E220 0051E0A0 2D48A000 */  daddu      $t1, $a1, $zero
     /* 41E224 0051E0A4 2D50A000 */  daddu      $t2, $a1, $zero
-    /* 41E228 0051E0A8 9C30060C */  jal        func_0018C270
+    /* 41E228 0051E0A8 9C30060C */  jal        AddToPreviousBriefArray__9CMessagesFPciiiiiiPc
     /* 41E22C 0051E0AC 2D580000 */   daddu     $t3, $zero, $zero
     /* 41E230 0051E0B0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41E234 0051E0B4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 41E238 0051E0B8 D81682AF */  sw         $v0, %gp_rel(D_0066C8C8)($gp)
+    /* 41E238 0051E0B8 D81682AF */  sw         $v0, %gp_rel(State__9CGangWars)($gp)
     /* 41E23C 0051E0BC CC7D140C */  jal        func_0051F730
     /* 41E240 0051E0C0 DC1683AF */   sw        $v1, %gp_rel(D_0066C8CC)($gp)
     /* 41E244 0051E0C4 8888023C */  lui        $v0, (0x88888889 >> 16)
@@ -151,7 +151,7 @@ glabel func_0051DF50
     /* 41E2E0 0051E160 E41682AF */  sw         $v0, %gp_rel(D_0066C8D4)($gp)
     /* 41E2E4 0051E164 00000000 */  nop
   .L0051E168:
-    /* 41E2E8 0051E168 B8168293 */  lbu        $v0, %gp_rel(D_0066C8A8)($gp)
+    /* 41E2E8 0051E168 B8168293 */  lbu        $v0, %gp_rel(bTrainingMission__9CGangWars)($gp)
     /* 41E2EC 0051E16C 02004010 */  beqz       $v0, .L0051E178
     /* 41E2F0 0051E170 00000000 */   nop
     /* 41E2F4 0051E174 E41680AF */  sw         $zero, %gp_rel(D_0066C8D4)($gp)
@@ -167,13 +167,13 @@ glabel func_0051DF50
     /* 41E318 0051E198 2A085100 */  slt        $at, $v0, $s1
     /* 41E31C 0051E19C 04002010 */  beqz       $at, .L0051E1B0
     /* 41E320 0051E1A0 00000000 */   nop
-    /* 41E324 0051E1A4 C416828F */  lw         $v0, %gp_rel(D_0066C8B4)($gp)
+    /* 41E324 0051E1A4 C416828F */  lw         $v0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 41E328 0051E1A8 EC1682AF */  sw         $v0, %gp_rel(D_0066C8DC)($gp)
     /* 41E32C 0051E1AC 00000000 */  nop
   .L0051E1B0:
     /* 41E330 0051E1B0 047E140C */  jal        func_0051F810
     /* 41E334 0051E1B4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 41E338 0051E1B8 BC16888F */  lw         $t0, %gp_rel(D_0066C8AC)($gp)
+    /* 41E338 0051E1B8 BC16888F */  lw         $t0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E33C 0051E1BC 9FFF0324 */  addiu      $v1, $zero, -0x61
     /* 41E340 0051E1C0 40000664 */  daddiu     $a2, $zero, 0x40
     /* 41E344 0051E1C4 FF000524 */  addiu      $a1, $zero, 0xFF
@@ -182,19 +182,19 @@ glabel func_0051DF50
     /* 41E350 0051E1D0 2418E300 */  and        $v1, $a3, $v1
     /* 41E354 0051E1D4 25186600 */  or         $v1, $v1, $a2
     /* 41E358 0051E1D8 0F0003A1 */  sb         $v1, 0xF($t0)
-    /* 41E35C 0051E1DC BC16838F */  lw         $v1, %gp_rel(D_0066C8AC)($gp)
+    /* 41E35C 0051E1DC BC16838F */  lw         $v1, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E360 0051E1E0 0B0065A0 */  sb         $a1, 0xB($v1)
-    /* 41E364 0051E1E4 BC16838F */  lw         $v1, %gp_rel(D_0066C8AC)($gp)
+    /* 41E364 0051E1E4 BC16838F */  lw         $v1, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E368 0051E1E8 0C0060A0 */  sb         $zero, 0xC($v1)
-    /* 41E36C 0051E1EC BC16838F */  lw         $v1, %gp_rel(D_0066C8AC)($gp)
+    /* 41E36C 0051E1EC BC16838F */  lw         $v1, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E370 0051E1F0 0D0060A0 */  sb         $zero, 0xD($v1)
-    /* 41E374 0051E1F4 BC16838F */  lw         $v1, %gp_rel(D_0066C8AC)($gp)
+    /* 41E374 0051E1F4 BC16838F */  lw         $v1, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 41E378 0051E1F8 0E0064A0 */  sb         $a0, 0xE($v1)
     /* 41E37C 0051E1FC 04000010 */  b          .L0051E210
     /* 41E380 0051E200 081780AF */   sw        $zero, %gp_rel(D_0066C8F8)($gp)
     /* 41E384 0051E204 00000000 */  nop
   .L0051E208:
-    /* 41E388 0051E208 E01680AF */  sw         $zero, %gp_rel(D_0066C8D0)($gp)
+    /* 41E388 0051E208 E01680AF */  sw         $zero, %gp_rel(Provocation__9CGangWars)($gp)
     /* 41E38C 0051E20C 00000000 */  nop
   .L0051E210:
     /* 41E390 0051E210 3000BFDF */  ld         $ra, 0x30($sp)

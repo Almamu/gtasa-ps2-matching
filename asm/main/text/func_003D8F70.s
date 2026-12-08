@@ -11,9 +11,9 @@ nonmatching func_003D8F70, 0x5EC
 
 glabel func_003D8F70
     /* 2D90F0 003D8F70 30FFBD27 */  addiu      $sp, $sp, -0xD0
-    /* 2D90F4 003D8F74 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 2D90F4 003D8F74 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2D90F8 003D8F78 6000BFFF */  sd         $ra, 0x60($sp)
-    /* 2D90FC 003D8F7C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2D90FC 003D8F7C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2D9100 003D8F80 5000B57F */  sq         $s5, 0x50($sp)
     /* 2D9104 003D8F84 4000B47F */  sq         $s4, 0x40($sp)
     /* 2D9108 003D8F88 3000B37F */  sq         $s3, 0x30($sp)

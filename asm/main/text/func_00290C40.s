@@ -10,7 +10,7 @@
 nonmatching func_00290C40, 0x10
 
 glabel func_00290C40
-    /* 190DC0 00290C40 20BB838F */  lw         $v1, %gp_rel(D_00666D10)($gp)
+    /* 190DC0 00290C40 20BB838F */  lw         $v1, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 190DC4 00290C44 21188300 */  addu       $v1, $a0, $v1
     /* 190DC8 00290C48 0800E003 */  jr         $ra
     /* 190DCC 00290C4C 020065A4 */   sh        $a1, 0x2($v1)

@@ -157,7 +157,7 @@ glabel func_004095B0
     /* 309930 004097B0 81180246 */  sub.s      $f2, $f3, $f2
     /* 309934 004097B4 410B0046 */  sub.s      $f13, $f1, $f0
   .L004097B8:
-    /* 309938 004097B8 0AED140C */  jal        func_0053B428
+    /* 309938 004097B8 0AED140C */  jal        atan2f
     /* 30993C 004097BC 07130046 */   neg.s     $f12, $f2
     /* 309940 004097C0 9C0540E6 */  swc1       $f0, 0x59C($s2)
   .L004097C4:
@@ -167,7 +167,7 @@ glabel func_004095B0
     /* 309950 004097D0 2D202002 */  daddu      $a0, $s1, $zero
     /* 309954 004097D4 2D380002 */  daddu      $a3, $s0, $zero
     /* 309958 004097D8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 30995C 004097DC 2424100C */  jal        func_00409090
+    /* 30995C 004097DC 2424100C */  jal        ControlThrow__26CTaskSimpleThrowProjectileFbP7CEntityP7CVector
     /* 309960 004097E0 2D300000 */   daddu     $a2, $zero, $zero
     /* 309964 004097E4 FF004330 */  andi       $v1, $v0, 0xFF
     /* 309968 004097E8 01000224 */  addiu      $v0, $zero, 0x1

@@ -17,6 +17,6 @@ dlabel D_00660850
     /* 5609EC 0066086C C0FA1F00 */ .word func_001FFAC0
     /* 5609F0 00660870 307C4300 */ .word func_00437C30
     /* 5609F4 00660874 007D4300 */ .word func_00437D00
-    /* 5609F8 00660878 D07C4300 */ .word func_00437CD0
+    /* 5609F8 00660878 D07C4300 */ .word SetPedPosition__28CTaskSimpleCarWaitToSlowDownFP4CPed
     /* 5609FC 0066087C 00000000 */ .word 0x00000000
 enddlabel D_00660850

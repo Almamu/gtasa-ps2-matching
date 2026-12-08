@@ -133,7 +133,7 @@ glabel func_00479780
     /* 379ABC 0047993C 00008244 */  mtc1       $v0, $f0
     /* 379AC0 00479940 00000000 */  nop
     /* 379AC4 00479944 00000000 */  nop
-    /* 379AC8 00479948 0EEC140C */  jal        func_0053B038
+    /* 379AC8 00479948 0EEC140C */  jal        floorf
     /* 379ACC 0047994C 00030146 */   add.s     $f12, $f0, $f1
     /* 379AD0 00479950 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379AD4 00479954 00000244 */  mfc1       $v0, $f0
@@ -160,7 +160,7 @@ glabel func_00479780
     /* 379B20 004799A0 00008244 */  mtc1       $v0, $f0
     /* 379B24 004799A4 00000000 */  nop
     /* 379B28 004799A8 00000000 */  nop
-    /* 379B2C 004799AC 0EEC140C */  jal        func_0053B038
+    /* 379B2C 004799AC 0EEC140C */  jal        floorf
     /* 379B30 004799B0 00030146 */   add.s     $f12, $f0, $f1
     /* 379B34 004799B4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379B38 004799B8 00001744 */  mfc1       $s7, $f0
@@ -191,7 +191,7 @@ glabel func_00479780
     /* 379B8C 00479A0C 00008244 */  mtc1       $v0, $f0
     /* 379B90 00479A10 00000000 */  nop
     /* 379B94 00479A14 00000000 */  nop
-    /* 379B98 00479A18 0EEC140C */  jal        func_0053B038
+    /* 379B98 00479A18 0EEC140C */  jal        floorf
     /* 379B9C 00479A1C 00030146 */   add.s     $f12, $f0, $f1
     /* 379BA0 00479A20 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379BA4 00479A24 00000244 */  mfc1       $v0, $f0
@@ -218,7 +218,7 @@ glabel func_00479780
     /* 379BF0 00479A70 00008244 */  mtc1       $v0, $f0
     /* 379BF4 00479A74 00000000 */  nop
     /* 379BF8 00479A78 00000000 */  nop
-    /* 379BFC 00479A7C 0EEC140C */  jal        func_0053B038
+    /* 379BFC 00479A7C 0EEC140C */  jal        floorf
     /* 379C00 00479A80 00030146 */   add.s     $f12, $f0, $f1
     /* 379C04 00479A84 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379C08 00479A88 00001444 */  mfc1       $s4, $f0
@@ -249,7 +249,7 @@ glabel func_00479780
     /* 379C5C 00479ADC 00008244 */  mtc1       $v0, $f0
     /* 379C60 00479AE0 00000000 */  nop
     /* 379C64 00479AE4 00000000 */  nop
-    /* 379C68 00479AE8 0EEC140C */  jal        func_0053B038
+    /* 379C68 00479AE8 0EEC140C */  jal        floorf
     /* 379C6C 00479AEC 00030146 */   add.s     $f12, $f0, $f1
     /* 379C70 00479AF0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379C74 00479AF4 00000244 */  mfc1       $v0, $f0
@@ -277,7 +277,7 @@ glabel func_00479780
     /* 379CC4 00479B44 00008244 */  mtc1       $v0, $f0
     /* 379CC8 00479B48 00000000 */  nop
     /* 379CCC 00479B4C 00000000 */  nop
-    /* 379CD0 00479B50 0EEC140C */  jal        func_0053B038
+    /* 379CD0 00479B50 0EEC140C */  jal        floorf
     /* 379CD4 00479B54 00030146 */   add.s     $f12, $f0, $f1
     /* 379CD8 00479B58 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379CDC 00479B5C 00001544 */  mfc1       $s5, $f0
@@ -307,7 +307,7 @@ glabel func_00479780
     /* 379D2C 00479BAC 00008244 */  mtc1       $v0, $f0
     /* 379D30 00479BB0 00000000 */  nop
     /* 379D34 00479BB4 00000000 */  nop
-    /* 379D38 00479BB8 0EEC140C */  jal        func_0053B038
+    /* 379D38 00479BB8 0EEC140C */  jal        floorf
     /* 379D3C 00479BBC 00030146 */   add.s     $f12, $f0, $f1
     /* 379D40 00479BC0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379D44 00479BC4 00000244 */  mfc1       $v0, $f0
@@ -335,7 +335,7 @@ glabel func_00479780
     /* 379D94 00479C14 00008244 */  mtc1       $v0, $f0
     /* 379D98 00479C18 00000000 */  nop
     /* 379D9C 00479C1C 00000000 */  nop
-    /* 379DA0 00479C20 0EEC140C */  jal        func_0053B038
+    /* 379DA0 00479C20 0EEC140C */  jal        floorf
     /* 379DA4 00479C24 00030146 */   add.s     $f12, $f0, $f1
     /* 379DA8 00479C28 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 379DAC 00479C2C 00001644 */  mfc1       $s6, $f0
@@ -378,9 +378,9 @@ glabel func_00479780
     /* 379E1C 00479C9C 77000424 */  addiu      $a0, $zero, 0x77
     /* 379E20 00479CA0 00190400 */  sll        $v1, $a0, 4
   .L00479CA4:
-    /* 379E24 00479CA4 7100023C */  lui        $v0, %hi(D_00709A70)
+    /* 379E24 00479CA4 7100023C */  lui        $v0, %hi(ms_aSectors__6CWorld)
     /* 379E28 00479CA8 23186400 */  subu       $v1, $v1, $a0
-    /* 379E2C 00479CAC 709A4224 */  addiu      $v0, $v0, %lo(D_00709A70)
+    /* 379E2C 00479CAC 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 379E30 00479CB0 C0180300 */  sll        $v1, $v1, 3
     /* 379E34 00479CB4 2D202002 */  daddu      $a0, $s1, $zero
     /* 379E38 00479CB8 2118A300 */  addu       $v1, $a1, $v1
@@ -389,9 +389,9 @@ glabel func_00479780
     /* 379E44 00479CC4 04E8110C */  jal        func_0047A010
     /* 379E48 00479CC8 21284300 */   addu      $a1, $v0, $v1
     /* 379E4C 00479CCC 0F006332 */  andi       $v1, $s3, 0xF
-    /* 379E50 00479CD0 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* 379E50 00479CD0 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* 379E54 00479CD4 21287200 */  addu       $a1, $v1, $s2
-    /* 379E58 00479CD8 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* 379E58 00479CD8 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* 379E5C 00479CDC 40180500 */  sll        $v1, $a1, 1
     /* 379E60 00479CE0 2D202002 */  daddu      $a0, $s1, $zero
     /* 379E64 00479CE4 21186500 */  addu       $v1, $v1, $a1

@@ -11,9 +11,9 @@ nonmatching func_003DA080, 0x150
 
 glabel func_003DA080
     /* 2DA200 003DA080 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 2DA204 003DA084 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 2DA204 003DA084 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2DA208 003DA088 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 2DA20C 003DA08C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2DA20C 003DA08C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2DA210 003DA090 0000B07F */  sq         $s0, 0x0($sp)
     /* 2DA214 003DA094 2D408000 */  daddu      $t0, $a0, $zero
     /* 2DA218 003DA098 22008384 */  lh         $v1, 0x22($a0)

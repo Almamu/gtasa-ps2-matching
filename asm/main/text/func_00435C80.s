@@ -27,7 +27,7 @@ glabel func_00435C80
     /* 335E34 00435CB4 0E004010 */  beqz       $v0, .L00435CF0
     /* 335E38 00435CB8 2D200002 */   daddu     $a0, $s0, $zero
     /* 335E3C 00435CBC 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 335E40 00435CC0 0CD8100C */  jal        func_00436030
+    /* 335E40 00435CC0 0CD8100C */  jal        ComputeAnimID__33CTaskSimpleCarOpenDoorFromOutsideCFRiRi
     /* 335E44 00435CC4 3800A627 */   addiu     $a2, $sp, 0x38
     /* 335E48 00435CC8 1000048E */  lw         $a0, 0x10($s0)
     /* 335E4C 00435CCC 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -45,7 +45,7 @@ glabel func_00435C80
     /* 335E78 00435CF8 01000224 */   addiu     $v0, $zero, 0x1
     /* 335E7C 00435CFC 190000A2 */  sb         $zero, 0x19($s0)
     /* 335E80 00435D00 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 335E84 00435D04 4C90090C */  jal        func_00264130
+    /* 335E84 00435D04 4C90090C */  jal        FindPlayerPed__Fi
     /* 335E88 00435D08 01001024 */   addiu     $s0, $zero, 0x1
     /* 335E8C 00435D0C AF044590 */  lbu        $a1, 0x4AF($v0)
     /* 335E90 00435D10 01000332 */  andi       $v1, $s0, 0x1

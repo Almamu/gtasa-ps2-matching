@@ -20,10 +20,10 @@ glabel func_0015A1E0
     /* 5A37C 0015A1FC 00BF023C */  lui        $v0, (0xBF000000 >> 16)
     /* 5A380 0015A200 2200E584 */  lh         $a1, 0x22($a3)
     /* 5A384 0015A204 00088244 */  mtc1       $v0, $f1
-    /* 5A388 0015A208 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 5A388 0015A208 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 5A38C 0015A20C 2000A427 */  addiu      $a0, $sp, 0x20
     /* 5A390 0015A210 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 5A394 0015A214 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 5A394 0015A214 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5A398 0015A218 00008244 */  mtc1       $v0, $f0
     /* 5A39C 0015A21C 80100500 */  sll        $v0, $a1, 2
     /* 5A3A0 0015A220 21106200 */  addu       $v0, $v1, $v0

@@ -51,7 +51,7 @@ glabel func_00891C80
     /* 4394 00891D14 B400AB27 */  addiu      $t3, $sp, 0xB4
     /* 4398 00891D18 1800A2FF */  sd         $v0, 0x18($sp)
     /* 439C 00891D1C A800A227 */  addiu      $v0, $sp, 0xA8
-    /* 43A0 00891D20 2A44150C */  jal        func_005510A8
+    /* 43A0 00891D20 2A44150C */  jal        sscanf
     /* 43A4 00891D24 2000A2FF */   sd        $v0, 0x20($sp)
     /* 43A8 00891D28 FC02828F */  lw         $v0, 0x2FC($gp) /* Failed to symbolize address 0x0066B4EC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 43AC 00891D2C 7000A527 */  addiu      $a1, $sp, 0x70

@@ -15,7 +15,7 @@ glabel func_004F3110
     /* 3F3298 004F3118 2000BFFF */  sd         $ra, 0x20($sp)
     /* 3F329C 004F311C 2D280000 */  daddu      $a1, $zero, $zero
     /* 3F32A0 004F3120 1000B17F */  sq         $s1, 0x10($sp)
-    /* 3F32A4 004F3124 B48F090C */  jal        func_00263ED0
+    /* 3F32A4 004F3124 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 3F32A8 004F3128 0000B07F */   sq        $s0, 0x0($sp)
     /* 3F32AC 004F312C 2D884000 */  daddu      $s1, $v0, $zero
     /* 3F32B0 004F3130 2D380000 */  daddu      $a3, $zero, $zero

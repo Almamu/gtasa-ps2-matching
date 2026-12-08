@@ -25,7 +25,7 @@ glabel func_003E7740
     /* 2E78F0 003E7770 2D100000 */   daddu     $v0, $zero, $zero
   .L003E7774:
     /* 2E78F4 003E7774 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 2E78F8 003E7778 10BA0F0C */  jal        func_003EE840
+    /* 2E78F8 003E7778 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 2E78FC 003E777C 38004424 */   addiu     $a0, $v0, 0x38
     /* 2E7900 003E7780 2D804000 */  daddu      $s0, $v0, $zero
     /* 2E7904 003E7784 34000012 */  beqz       $s0, .L003E7858

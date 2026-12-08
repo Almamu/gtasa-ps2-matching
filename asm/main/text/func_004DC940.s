@@ -22,16 +22,16 @@ glabel func_004DC940
     /* 3DCAE4 004DC964 000062E4 */  swc1       $f2, 0x0($v1)
     /* 3DCAE8 004DC968 040061E4 */  swc1       $f1, 0x4($v1)
     /* 3DCAEC 004DC96C 080060E4 */  swc1       $f0, 0x8($v1)
-    /* 3DCAF0 004DC970 F40C8393 */  lbu        $v1, %gp_rel(D_0066BEE4)($gp)
+    /* 3DCAF0 004DC970 F40C8393 */  lbu        $v1, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 3DCAF4 004DC974 CE006014 */  bnez       $v1, .L004DCCB0
     /* 3DCAF8 004DC978 2D90A000 */   daddu     $s2, $a1, $zero
-    /* 3DCAFC 004DC97C 4C90090C */  jal        func_00264130
+    /* 3DCAFC 004DC97C 4C90090C */  jal        FindPlayerPed__Fi
     /* 3DCB00 004DC980 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3DCB04 004DC984 22004010 */  beqz       $v0, .L004DCA10
     /* 3DCB08 004DC988 00000000 */   nop
     /* 3DCB0C 004DC98C 20004016 */  bnez       $s2, .L004DCA10
     /* 3DCB10 004DC990 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3DCB14 004DC994 B48F090C */  jal        func_00263ED0
+    /* 3DCB14 004DC994 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 3DCB18 004DC998 2D280000 */   daddu     $a1, $zero, $zero
     /* 3DCB1C 004DC99C 1C004010 */  beqz       $v0, .L004DCA10
     /* 3DCB20 004DC9A0 00000000 */   nop

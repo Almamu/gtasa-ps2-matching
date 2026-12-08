@@ -28,7 +28,7 @@ glabel func_002F74A0
     /* 1F765C 002F74DC 09F82003 */  jalr       $t9
     /* 1F7660 002F74E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 1F7664 002F74E4 2D904000 */  daddu      $s2, $v0, $zero
-    /* 1F7668 002F74E8 34410A0C */  jal        func_002904D0
+    /* 1F7668 002F74E8 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 1F766C 002F74EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1F7670 002F74F0 8EE50D0C */  jal        func_00379638
     /* 1F7674 002F74F4 00000000 */   nop

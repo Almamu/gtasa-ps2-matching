@@ -64,27 +64,27 @@ glabel func_00472890
     /* 372AD8 00472958 25104300 */  or         $v0, $v0, $v1
     /* 372ADC 0047295C 1D00C2A0 */  sb         $v0, 0x1D($a2)
     /* 372AE0 00472960 0800C48E */  lw         $a0, 0x8($s6)
-    /* 372AE4 00472964 74AE0B0C */  jal        func_002EB9D0
+    /* 372AE4 00472964 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 372AE8 00472968 0800C526 */   addiu     $a1, $s6, 0x8
     /* 372AEC 0047296C 2D200002 */  daddu      $a0, $s0, $zero
   .L00472970:
-    /* 372AF0 00472970 501E040C */  jal        func_00107940
+    /* 372AF0 00472970 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 372AF4 00472974 2800D7AE */   sw        $s7, 0x28($s6)
     /* 372AF8 00472978 2C00C2AE */  sw         $v0, 0x2C($s6)
     /* 372AFC 0047297C 2C00C58E */  lw         $a1, 0x2C($s6)
-    /* 372B00 00472980 A41E040C */  jal        func_00107A90
+    /* 372B00 00472980 A41E040C */  jal        GetAnimation__12CAnimManagerFPCcPC10CAnimBlock
     /* 372B04 00472984 2D202002 */   daddu     $a0, $s1, $zero
     /* 372B08 00472988 3000C2AE */  sw         $v0, 0x30($s6)
     /* 372B0C 0047298C 2C00C38E */  lw         $v1, 0x2C($s6)
-    /* 372B10 00472990 6700023C */  lui        $v0, %hi(D_00677EB0)
-    /* 372B14 00472994 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 372B10 00472990 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 372B14 00472994 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 372B18 00472998 23106200 */  subu       $v0, $v1, $v0
     /* 372B1C 0047299C 03004104 */  bgez       $v0, .L004729AC
     /* 372B20 004729A0 43210200 */   sra       $a0, $v0, 5
     /* 372B24 004729A4 1F004224 */  addiu      $v0, $v0, 0x1F
     /* 372B28 004729A8 43210200 */  sra        $a0, $v0, 5
   .L004729AC:
-    /* 372B2C 004729AC 0828040C */  jal        func_0010A020
+    /* 372B2C 004729AC 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 372B30 004729B0 00000000 */   nop
     /* 372B34 004729B4 2D10C002 */  daddu      $v0, $s6, $zero
     /* 372B38 004729B8 8000BFDF */  ld         $ra, 0x80($sp)

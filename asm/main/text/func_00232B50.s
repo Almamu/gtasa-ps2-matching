@@ -28,8 +28,8 @@ glabel func_00232B50
     /* 132D0C 00232B8C 00000000 */  nop
   .L00232B90:
     /* 132D10 00232B90 22008384 */  lh         $v1, 0x22($a0)
-    /* 132D14 00232B94 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 132D18 00232B98 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 132D14 00232B94 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 132D18 00232B98 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 132D1C 00232B9C 80180300 */  sll        $v1, $v1, 2
     /* 132D20 00232BA0 21104300 */  addu       $v0, $v0, $v1
     /* 132D24 00232BA4 0000428C */  lw         $v0, 0x0($v0)

@@ -11,9 +11,9 @@ nonmatching func_0049A8A0, 0x1E4
 
 glabel func_0049A8A0
     /* 39AA20 0049A8A0 30FFBD27 */  addiu      $sp, $sp, -0xD0
-    /* 39AA24 0049A8A4 7000033C */  lui        $v1, %hi(D_006FDCB0)
+    /* 39AA24 0049A8A4 7000033C */  lui        $v1, %hi(ScriptCheckpointArray__11CTheScripts)
     /* 39AA28 0049A8A8 A000BFFF */  sd         $ra, 0xA0($sp)
-    /* 39AA2C 0049A8AC B0DC6324 */  addiu      $v1, $v1, %lo(D_006FDCB0)
+    /* 39AA2C 0049A8AC B0DC6324 */  addiu      $v1, $v1, %lo(ScriptCheckpointArray__11CTheScripts)
     /* 39AA30 0049A8B0 9000B67F */  sq         $s6, 0x90($sp)
     /* 39AA34 0049A8B4 8000B57F */  sq         $s5, 0x80($sp)
     /* 39AA38 0049A8B8 7000B47F */  sq         $s4, 0x70($sp)
@@ -51,13 +51,13 @@ glabel func_0049A8A0
     /* 39AAB0 0049A930 00000000 */   nop
     /* 39AAB4 0049A934 00000000 */  nop
   .L0049A938:
-    /* 39AAB8 0049A938 7000023C */  lui        $v0, %hi(D_006FDCB0)
+    /* 39AAB8 0049A938 7000023C */  lui        $v0, %hi(ScriptCheckpointArray__11CTheScripts)
     /* 39AABC 0049A93C C0800400 */  sll        $s0, $a0, 3
-    /* 39AAC0 0049A940 B0DC4224 */  addiu      $v0, $v0, %lo(D_006FDCB0)
+    /* 39AAC0 0049A940 B0DC4224 */  addiu      $v0, $v0, %lo(ScriptCheckpointArray__11CTheScripts)
     /* 39AAC4 0049A944 01000324 */  addiu      $v1, $zero, 0x1
     /* 39AAC8 0049A948 21105000 */  addu       $v0, $v0, $s0
     /* 39AACC 0049A94C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 39AAD0 0049A950 F0550C0C */  jal        func_003157C0
+    /* 39AAD0 0049A950 F0550C0C */  jal        GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 39AAD4 0049A954 000043A0 */   sb        $v1, 0x0($v0)
     /* 39AAD8 0049A958 0900812E */  sltiu      $at, $s4, 0x9
     /* 39AADC 0049A95C 2D984000 */  daddu      $s3, $v0, $zero
@@ -116,10 +116,10 @@ glabel func_0049A8A0
     /* 39ABA4 0049AA24 B4DC6324 */  addiu      $v1, $v1, %lo(D_006FDCB4)
     /* 39ABA8 0049AA28 21187000 */  addu       $v1, $v1, $s0
     /* 39ABAC 0049AA2C 000062AC */  sw         $v0, 0x0($v1)
-    /* 39ABB0 0049AA30 D4048397 */  lhu        $v1, %gp_rel(D_0066B6C4)($gp)
+    /* 39ABB0 0049AA30 D4048397 */  lhu        $v1, %gp_rel(NumberOfScriptCheckpoints__11CTheScripts)($gp)
     /* 39ABB4 0049AA34 2D106002 */  daddu      $v0, $s3, $zero
     /* 39ABB8 0049AA38 01006324 */  addiu      $v1, $v1, 0x1
-    /* 39ABBC 0049AA3C D40483A7 */  sh         $v1, %gp_rel(D_0066B6C4)($gp)
+    /* 39ABBC 0049AA3C D40483A7 */  sh         $v1, %gp_rel(NumberOfScriptCheckpoints__11CTheScripts)($gp)
     /* 39ABC0 0049AA40 A000BFDF */  ld         $ra, 0xA0($sp)
     /* 39ABC4 0049AA44 2800BAC7 */  lwc1       $f26, 0x28($sp)
     /* 39ABC8 0049AA48 9000B67B */  lq         $s6, 0x90($sp)

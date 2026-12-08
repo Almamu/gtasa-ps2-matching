@@ -79,14 +79,14 @@ glabel func_003DEBF0
   .L003DECE8:
     /* 2DEE68 003DECE8 487D0F0C */  jal        func_003DF520
     /* 2DEE6C 003DECEC 2D288002 */   daddu     $a1, $s4, $zero
-    /* 2DEE70 003DECF0 4C90090C */  jal        func_00264130
+    /* 2DEE70 003DECF0 4C90090C */  jal        FindPlayerPed__Fi
     /* 2DEE74 003DECF4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2DEE78 003DECF8 B804448C */  lw         $a0, 0x4B8($v0)
     /* 2DEE7C 003DECFC D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 2DEE80 003DED00 2D28A002 */  daddu      $a1, $s5, $zero
     /* 2DEE84 003DED04 3800848C */  lw         $a0, 0x38($a0)
-    /* 2DEE88 003DED08 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 2DEE8C 003DED0C 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 2DEE88 003DED08 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 2DEE8C 003DED0C 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 2DEE90 003DED10 18188300 */  mult       $v1, $a0, $v1
     /* 2DEE94 003DED14 21104300 */  addu       $v0, $v0, $v1
     /* 2DEE98 003DED18 743A120C */  jal        func_0048E9D0

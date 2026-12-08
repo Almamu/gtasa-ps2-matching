@@ -34,7 +34,7 @@ glabel func_004EB4C0
     /* 3EB690 004EB510 00608244 */  mtc1       $v0, $f12
     /* 3EB694 004EB514 2D380000 */  daddu      $a3, $zero, $zero
     /* 3EB698 004EB518 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3EB69C 004EB51C 48B00B0C */  jal        func_002EC120
+    /* 3EB69C 004EB51C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3EB6A0 004EB520 2D480000 */   daddu     $t1, $zero, $zero
     /* 3EB6A4 004EB524 00000000 */  nop
   .L004EB528:
@@ -55,7 +55,7 @@ glabel func_004EB4C0
     /* 3EB6E0 004EB560 3F000010 */  b          .L004EB660
     /* 3EB6E4 004EB564 00000000 */   nop
   .L004EB568:
-    /* 3EB6E8 004EB568 D240150C */  jal        func_00550348
+    /* 3EB6E8 004EB568 D240150C */  jal        rand
     /* 3EB6EC 004EB56C 00000000 */   nop
     /* 3EB6F0 004EB570 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3EB6F4 004EB574 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -158,7 +158,7 @@ glabel func_004EB4C0
     /* 3EB858 004EB6D8 2D300000 */  daddu      $a2, $zero, $zero
     /* 3EB85C 004EB6DC 00608344 */  mtc1       $v1, $f12
     /* 3EB860 004EB6E0 3F424534 */  ori        $a1, $v0, (0xF423F & 0xFFFF)
-    /* 3EB864 004EB6E4 F062100C */  jal        func_00418BC0
+    /* 3EB864 004EB6E4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EB868 004EB6E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3EB86C 004EB6EC 00000000 */  nop
   .L004EB6F0:

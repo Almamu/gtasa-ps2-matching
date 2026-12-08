@@ -18,7 +18,7 @@ glabel func_00447530
     /* 3476C4 00447544 0000B07F */  sq         $s0, 0x0($sp)
     /* 3476C8 00447548 2D80A000 */  daddu      $s0, $a1, $zero
     /* 3476CC 0044754C 0800458E */  lw         $a1, 0x8($s2)
-    /* 3476D0 00447550 7413160C */  jal        func_00584DD0
+    /* 3476D0 00447550 7413160C */  jal        ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical
     /* 3476D4 00447554 2D200002 */   daddu     $a0, $s0, $zero
     /* 3476D8 00447558 0800458E */  lw         $a1, 0x8($s2)
     /* 3476DC 0044755C 2D884000 */  daddu      $s1, $v0, $zero
@@ -27,7 +27,7 @@ glabel func_00447530
     /* 3476E8 00447568 00608244 */  mtc1       $v0, $f12
     /* 3476EC 0044756C 31000624 */  addiu      $a2, $zero, 0x31
     /* 3476F0 00447570 03000724 */  addiu      $a3, $zero, 0x3
-    /* 3476F4 00447574 84860F0C */  jal        func_003E1A10
+    /* 3476F4 00447574 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 3476F8 00447578 2D400000 */   daddu     $t0, $zero, $zero
     /* 3476FC 0044757C A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 347700 00447580 FF002932 */  andi       $t1, $s1, 0xFF

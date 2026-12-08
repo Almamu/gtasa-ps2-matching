@@ -94,7 +94,7 @@ glabel func_0088F3E0
     /* 1B88 0088F508 C812848F */  lw         $a0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1B8C 0088F50C 04008010 */  beqz       $a0, .L0088F520
     /* 1B90 0088F510 00000000 */   nop
-    /* 1B94 0088F514 F806040C */  jal        func_00101BE0
+    /* 1B94 0088F514 F806040C */  jal        __dla__FPv
     /* 1B98 0088F518 00000000 */   nop
     /* 1B9C 0088F51C C81280AF */  sw         $zero, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0088F520:
@@ -130,7 +130,7 @@ glabel func_0088F3E0
     /* 1C10 0088F590 00004290 */  lbu        $v0, 0x0($v0)
     /* 1C14 0088F594 04008010 */  beqz       $a0, .L0088F5A8
     /* 1C18 0088F598 23882202 */   subu      $s1, $s1, $v0
-    /* 1C1C 0088F59C F806040C */  jal        func_00101BE0
+    /* 1C1C 0088F59C F806040C */  jal        __dla__FPv
     /* 1C20 0088F5A0 00000000 */   nop
     /* 1C24 0088F5A4 C81280AF */  sw         $zero, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0088F5A8:

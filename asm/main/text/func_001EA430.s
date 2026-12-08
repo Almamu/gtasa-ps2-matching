@@ -159,7 +159,7 @@ glabel func_001EA430
     /* EA7D8 001EA658 000000AD */   sw        $zero, 0x0($t0)
     /* EA7DC 001EA65C 2800A0C7 */  lwc1       $f0, 0x28($sp)
     /* EA7E0 001EA660 00000DC6 */  lwc1       $f13, 0x0($s0)
-    /* EA7E4 001EA664 0AED140C */  jal        func_0053B428
+    /* EA7E4 001EA664 0AED140C */  jal        atan2f
     /* EA7E8 001EA668 07030046 */   neg.s     $f12, $f0
     /* EA7EC 001EA66C 3443033C */  lui        $v1, (0x43340000 >> 16)
     /* EA7F0 001EA670 4940023C */  lui        $v0, (0x40490FDB >> 16)

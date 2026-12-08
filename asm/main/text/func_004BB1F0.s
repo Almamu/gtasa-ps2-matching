@@ -42,12 +42,12 @@ glabel func_004BB1F0
   .L004BB260:
     /* 3BB3E0 004BB260 05002016 */  bnez       $s1, .L004BB278
     /* 3BB3E4 004BB264 00000000 */   nop
-    /* 3BB3E8 004BB268 2C148293 */  lbu        $v0, %gp_rel(D_0066C61C)($gp)
+    /* 3BB3E8 004BB268 2C148293 */  lbu        $v0, %gp_rel(ms_bDisabled__17CEntryExitManager)($gp)
     /* 3BB3EC 004BB26C 02004014 */  bnez       $v0, .L004BB278
     /* 3BB3F0 004BB270 00000000 */   nop
     /* 3BB3F4 004BB274 2D900000 */  daddu      $s2, $zero, $zero
   .L004BB278:
-    /* 3BB3F8 004BB278 2814828F */  lw         $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BB3F8 004BB278 2814828F */  lw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BB3FC 004BB27C 5A014014 */  bnez       $v0, .L004BB7E8
     /* 3BB400 004BB280 FF005032 */   andi      $s0, $s2, 0xFF
     /* 3BB404 004BB284 7000013C */  lui        $at, %hi(D_006FEFC8)
@@ -419,12 +419,12 @@ glabel func_004BB1F0
   .L004BB7D8:
     /* 3BB958 004BB7D8 E7FE4016 */  bnez       $s2, .L004BB378
     /* 3BB95C 004BB7DC 0C01A427 */   addiu     $a0, $sp, 0x10C
-    /* 3BB960 004BB7E0 EC9D090C */  jal        func_002677B0
+    /* 3BB960 004BB7E0 EC9D090C */  jal        Flush__18CPtrListSingleLinkFv
     /* 3BB964 004BB7E4 00000000 */   nop
   .L004BB7E8:
-    /* 3BB968 004BB7E8 4C90090C */  jal        func_00264130
+    /* 3BB968 004BB7E8 4C90090C */  jal        FindPlayerPed__Fi
     /* 3BB96C 004BB7EC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3BB970 004BB7F0 1814848F */  lw         $a0, %gp_rel(D_0066C608)($gp)
+    /* 3BB970 004BB7F0 1814848F */  lw         $a0, %gp_rel(mp_Active__17CEntryExitManager)($gp)
     /* 3BB974 004BB7F4 08008010 */  beqz       $a0, .L004BB818
     /* 3BB978 004BB7F8 2DA04000 */   daddu     $s4, $v0, $zero
     /* 3BB97C 004BB7FC 20F3120C */  jal        func_004BCC80
@@ -432,7 +432,7 @@ glabel func_004BB1F0
     /* 3BB984 004BB804 58004010 */  beqz       $v0, .L004BB968
     /* 3BB988 004BB808 00000000 */   nop
     /* 3BB98C 004BB80C 56000010 */  b          .L004BB968
-    /* 3BB990 004BB810 181480AF */   sw        $zero, %gp_rel(D_0066C608)($gp)
+    /* 3BB990 004BB810 181480AF */   sw        $zero, %gp_rel(mp_Active__17CEntryExitManager)($gp)
     /* 3BB994 004BB814 00000000 */  nop
   .L004BB818:
     /* 3BB998 004BB818 0801A0AF */  sw         $zero, 0x108($sp)
@@ -508,7 +508,7 @@ glabel func_004BB1F0
     /* 3BBA94 004BB914 04004010 */  beqz       $v0, .L004BB928
     /* 3BBA98 004BB918 00000000 */   nop
     /* 3BBA9C 004BB91C 06000010 */  b          .L004BB938
-    /* 3BBAA0 004BB920 181492AF */   sw        $s2, %gp_rel(D_0066C608)($gp)
+    /* 3BBAA0 004BB920 181492AF */   sw        $s2, %gp_rel(mp_Active__17CEntryExitManager)($gp)
     /* 3BBAA4 004BB924 00000000 */  nop
   .L004BB928:
     /* 3BBAA8 004BB928 0400738E */  lw         $s3, 0x4($s3)
@@ -519,17 +519,17 @@ glabel func_004BB1F0
   .L004BB938:
     /* 3BBAB8 004BB938 09002016 */  bnez       $s1, .L004BB960
     /* 3BBABC 004BB93C 00000000 */   nop
-    /* 3BBAC0 004BB940 2814838F */  lw         $v1, %gp_rel(D_0066C618)($gp)
+    /* 3BBAC0 004BB940 2814838F */  lw         $v1, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BBAC4 004BB944 03000224 */  addiu      $v0, $zero, 0x3
     /* 3BBAC8 004BB948 03006214 */  bne        $v1, $v0, .L004BB958
     /* 3BBACC 004BB94C 04000224 */   addiu     $v0, $zero, 0x4
     /* 3BBAD0 004BB950 03000010 */  b          .L004BB960
-    /* 3BBAD4 004BB954 281482AF */   sw        $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BBAD4 004BB954 281482AF */   sw        $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
   .L004BB958:
-    /* 3BBAD8 004BB958 281480AF */  sw         $zero, %gp_rel(D_0066C618)($gp)
+    /* 3BBAD8 004BB958 281480AF */  sw         $zero, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BBADC 004BB95C 00000000 */  nop
   .L004BB960:
-    /* 3BBAE0 004BB960 EC9D090C */  jal        func_002677B0
+    /* 3BBAE0 004BB960 EC9D090C */  jal        Flush__18CPtrListSingleLinkFv
     /* 3BBAE4 004BB964 0801A427 */   addiu     $a0, $sp, 0x108
   .L004BB968:
     /* 3BBAE8 004BB968 6000BFDF */  ld         $ra, 0x60($sp)

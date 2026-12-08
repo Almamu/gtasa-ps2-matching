@@ -45,7 +45,7 @@ glabel func_0048A690
     /* 38A88C 0048A70C 0C006014 */  bnez       $v1, .L0048A740
     /* 38A890 0048A710 8600043C */   lui       $a0, %hi(g_procObjMan)
     /* 38A894 0048A714 2D280002 */  daddu      $a1, $s0, $zero
-    /* 38A898 0048A718 F045140C */  jal        func_005117C0
+    /* 38A898 0048A718 F045140C */  jal        ProcessTriangleAdded__15ProcObjectMan_cFP12CPlantLocTri
     /* 38A89C 0048A71C 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 38A8A0 0048A720 07004010 */  beqz       $v0, .L0048A740
     /* 38A8A4 0048A724 00000000 */   nop

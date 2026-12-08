@@ -10,7 +10,7 @@
 nonmatching func_008A15B0, 0x8
 
 glabel func_008A15B0
-    /* 13C30 008A15B0 E0010408 */  j          func_00100780
+    /* 13C30 008A15B0 E0010408 */  j          Free__10CMemoryMgrFPv
     /* 13C34 008A15B4 2D20A000 */   daddu     $a0, $a1, $zero
 endlabel func_008A15B0
     /* 13C38 008A15B8 00000000 */  nop

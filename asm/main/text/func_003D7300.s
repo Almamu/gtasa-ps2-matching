@@ -49,10 +49,10 @@ glabel func_003D7300
   .L003D7388:
     /* 2D7508 003D7388 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D750C 003D738C 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 2D7510 003D7390 7B00143C */  lui        $s4, %hi(D_007A8880)
+    /* 2D7510 003D7390 7B00143C */  lui        $s4, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2D7514 003D7394 2D804000 */  daddu      $s0, $v0, $zero
     /* 2D7518 003D7398 2D900000 */  daddu      $s2, $zero, $zero
-    /* 2D751C 003D739C 80889426 */  addiu      $s4, $s4, %lo(D_007A8880)
+    /* 2D751C 003D739C 80889426 */  addiu      $s4, $s4, %lo(ms_modelInfoPtrs__10CModelInfo)
   .L003D73A0:
     /* 2D7520 003D73A0 0000958E */  lw         $s5, 0x0($s4)
     /* 2D7524 003D73A4 0C00A012 */  beqz       $s5, .L003D73D8

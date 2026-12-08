@@ -23,9 +23,9 @@ glabel CheckCameraCollisionPeds__10CCollisionFiiP7CVectorP7CVectorPf
     /* 27F48 00127DC8 2000B17F */  sq         $s1, 0x20($sp)
     /* 27F4C 00127DCC 21186400 */  addu       $v1, $v1, $a0
     /* 27F50 00127DD0 1000B07F */  sq         $s0, 0x10($sp)
-    /* 27F54 00127DD4 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* 27F54 00127DD4 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* 27F58 00127DD8 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 27F5C 00127DDC 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* 27F5C 00127DDC 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* 27F60 00127DE0 78A383C7 */  lwc1       $f3, %gp_rel(D_00665568)($gp)
     /* 27F64 00127DE4 80180300 */  sll        $v1, $v1, 2
     /* 27F68 00127DE8 21104300 */  addu       $v0, $v0, $v1
@@ -46,7 +46,7 @@ glabel CheckCameraCollisionPeds__10CCollisionFiiP7CVectorP7CVectorPf
     /* 27FA4 00127E24 7400B027 */   addiu     $s0, $sp, 0x74
   .L00127E28:
     /* 27FA8 00127E28 0000718E */  lw         $s1, 0x0($s3)
-    /* 27FAC 00127E2C BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 27FAC 00127E2C BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 27FB0 00127E30 2C002296 */  lhu        $v0, 0x2C($s1)
     /* 27FB4 00127E34 54004310 */  beq        $v0, $v1, .L00127F88
     /* 27FB8 00127E38 00000000 */   nop
@@ -56,10 +56,10 @@ glabel CheckCameraCollisionPeds__10CCollisionFiiP7CVectorP7CVectorPf
     /* 27FC8 00127E48 FE170200 */  dsrl32     $v0, $v0, 31
     /* 27FCC 00127E4C 4E004010 */  beqz       $v0, .L00127F88
     /* 27FD0 00127E50 00000000 */   nop
-    /* 27FD4 00127E54 A809828F */  lw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 27FD4 00127E54 A809828F */  lw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 27FD8 00127E58 4B005110 */  beq        $v0, $s1, .L00127F88
     /* 27FDC 00127E5C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27FE0 00127E60 1073060C */  jal        func_0019CC40
+    /* 27FE0 00127E60 1073060C */  jal        IsPlayer__4CPedCFv
     /* 27FE4 00127E64 00000000 */   nop
     /* 27FE8 00127E68 47004014 */  bnez       $v0, .L00127F88
     /* 27FEC 00127E6C 7000A427 */   addiu     $a0, $sp, 0x70
@@ -89,7 +89,7 @@ glabel CheckCameraCollisionPeds__10CCollisionFiiP7CVectorP7CVectorPf
     /* 2804C 00127ECC 2D202002 */  daddu      $a0, $s1, $zero
     /* 28050 00127ED0 80180300 */  sll        $v1, $v1, 2
     /* 28054 00127ED4 21284300 */  addu       $a1, $v0, $v1
-    /* 28058 00127ED8 74AE0B0C */  jal        func_002EB9D0
+    /* 28058 00127ED8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2805C 00127EDC 0000B1AC */   sw        $s1, 0x0($a1)
     /* 28060 00127EE0 8001828F */  lw         $v0, %gp_rel(gNumEntitiesSetInvisible)($gp)
     /* 28064 00127EE4 01004224 */  addiu      $v0, $v0, 0x1
@@ -119,7 +119,7 @@ glabel CheckCameraCollisionPeds__10CCollisionFiiP7CVectorP7CVectorPf
     /* 280C4 00127F44 8001838F */  lw         $v1, %gp_rel(gNumEntitiesSetInvisible)($gp)
     /* 280C8 00127F48 80180300 */  sll        $v1, $v1, 2
     /* 280CC 00127F4C 21284300 */  addu       $a1, $v0, $v1
-    /* 280D0 00127F50 74AE0B0C */  jal        func_002EB9D0
+    /* 280D0 00127F50 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 280D4 00127F54 0000A4AC */   sw        $a0, 0x0($a1)
     /* 280D8 00127F58 8001828F */  lw         $v0, %gp_rel(gNumEntitiesSetInvisible)($gp)
     /* 280DC 00127F5C 01004224 */  addiu      $v0, $v0, 0x1

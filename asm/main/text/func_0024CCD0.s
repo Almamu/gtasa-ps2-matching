@@ -37,7 +37,7 @@ glabel func_0024CCD0
     /* 14CEAC 0024CD2C A400A1E7 */  swc1       $f1, 0xA4($sp)
     /* 14CEB0 0024CD30 A000A0E7 */  swc1       $f0, 0xA0($sp)
     /* 14CEB4 0024CD34 1400468E */  lw         $a2, 0x14($s2)
-    /* 14CEB8 0024CD38 1840040C */  jal        func_00110060
+    /* 14CEB8 0024CD38 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14CEBC 0024CD3C A000A527 */   addiu     $a1, $sp, 0xA0
     /* 14CEC0 0024CD40 1400428E */  lw         $v0, 0x14($s2)
     /* 14CEC4 0024CD44 9000A0C7 */  lwc1       $f0, 0x90($sp)
@@ -59,7 +59,7 @@ glabel func_0024CCD0
     /* 14CF04 0024CD84 00080046 */  add.s      $f0, $f1, $f0
     /* 14CF08 0024CD88 080040E4 */  swc1       $f0, 0x8($v0)
     /* 14CF0C 0024CD8C 1400428E */  lw         $v0, 0x14($s2)
-    /* 14CF10 0024CD90 1840040C */  jal        func_00110060
+    /* 14CF10 0024CD90 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14CF14 0024CD94 10004624 */   addiu     $a2, $v0, 0x10
     /* 14CF18 0024CD98 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 14CF1C 0024CD9C 7000A427 */  addiu      $a0, $sp, 0x70
@@ -85,7 +85,7 @@ glabel func_0024CCD0
     /* 14CF6C 0024CDEC 00080046 */  add.s      $f0, $f1, $f0
     /* 14CF70 0024CDF0 180040E4 */  swc1       $f0, 0x18($v0)
     /* 14CF74 0024CDF4 1400428E */  lw         $v0, 0x14($s2)
-    /* 14CF78 0024CDF8 1840040C */  jal        func_00110060
+    /* 14CF78 0024CDF8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14CF7C 0024CDFC 20004624 */   addiu     $a2, $v0, 0x20
     /* 14CF80 0024CE00 7000A1C7 */  lwc1       $f1, 0x70($sp)
     /* 14CF84 0024CE04 7400A0C7 */  lwc1       $f0, 0x74($sp)
@@ -131,7 +131,7 @@ glabel func_0024CCD0
     /* 14D024 0024CEA4 4000A627 */   addiu     $a2, $sp, 0x40
     /* 14D028 0024CEA8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 14D02C 0024CEAC A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 14D030 0024CEB0 1840040C */  jal        func_00110060
+    /* 14D030 0024CEB0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14D034 0024CEB4 5000A627 */   addiu     $a2, $sp, 0x50
     /* 14D038 0024CEB8 6000A1C7 */  lwc1       $f1, 0x60($sp)
     /* 14D03C 0024CEBC 6400A0C7 */  lwc1       $f0, 0x64($sp)

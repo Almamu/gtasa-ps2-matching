@@ -18,18 +18,18 @@ glabel func_0022EC70
     /* 12EE04 0022EC84 44006010 */  beqz       $v1, .L0022ED98
     /* 12EE08 0022EC88 2D808000 */   daddu     $s0, $a0, $zero
     /* 12EE0C 0022EC8C 22000386 */  lh         $v1, 0x22($s0)
-    /* 12EE10 0022EC90 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12EE14 0022EC94 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12EE10 0022EC90 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12EE14 0022EC94 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12EE18 0022EC98 80180300 */  sll        $v1, $v1, 2
     /* 12EE1C 0022EC9C 21104300 */  addu       $v0, $v0, $v1
-    /* 12EE20 0022ECA0 3C410A0C */  jal        func_002904F0
+    /* 12EE20 0022ECA0 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 12EE24 0022ECA4 0000448C */   lw        $a0, 0x0($v0)
     /* 12EE28 0022ECA8 48160B0C */  jal        func_002C5920
     /* 12EE2C 0022ECAC 2800048E */   lw        $a0, 0x28($s0)
     /* 12EE30 0022ECB0 280000AE */  sw         $zero, 0x28($s0)
-    /* 12EE34 0022ECB4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 12EE34 0022ECB4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12EE38 0022ECB8 22000386 */  lh         $v1, 0x22($s0)
-    /* 12EE3C 0022ECBC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12EE3C 0022ECBC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12EE40 0022ECC0 80180300 */  sll        $v1, $v1, 2
     /* 12EE44 0022ECC4 21104300 */  addu       $v0, $v0, $v1
     /* 12EE48 0022ECC8 0000518C */  lw         $s1, 0x0($v0)

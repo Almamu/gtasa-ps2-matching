@@ -111,7 +111,7 @@ glabel func_00481CC0
     /* 381FB8 00481E38 00608344 */  mtc1       $v1, $f12
     /* 381FBC 00481E3C 2D280000 */  daddu      $a1, $zero, $zero
     /* 381FC0 00481E40 2D300000 */  daddu      $a2, $zero, $zero
-    /* 381FC4 00481E44 F062100C */  jal        func_00418BC0
+    /* 381FC4 00481E44 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 381FC8 00481E48 2D380000 */   daddu     $a3, $zero, $zero
     /* 381FCC 00481E4C 00000000 */  nop
   .L00481E50:

@@ -18,7 +18,7 @@ glabel func_002E09C0
     /* 1E0B54 002E09D4 02004230 */  andi       $v0, $v0, 0x2
     /* 1E0B58 002E09D8 09004014 */  bnez       $v0, .L002E0A00
     /* 1E0B5C 002E09DC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1E0B60 002E09E0 4C90090C */  jal        func_00264130
+    /* 1E0B60 002E09E0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1E0B64 002E09E4 00000000 */   nop
     /* 1E0B68 002E09E8 E405120C */  jal        func_00481790
     /* 1E0B6C 002E09EC B404448C */   lw        $a0, 0x4B4($v0)

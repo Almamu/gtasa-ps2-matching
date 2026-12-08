@@ -11,7 +11,7 @@ nonmatching func_00292140, 0x14
 
 glabel func_00292140
     /* 1922C0 00292140 0400838C */  lw         $v1, 0x4($a0)
-    /* 1922C4 00292144 24BB828F */  lw         $v0, %gp_rel(D_00666D14)($gp)
+    /* 1922C4 00292144 24BB828F */  lw         $v0, %gp_rel(ms_framePluginOffset__18CVisibilityPlugins)($gp)
     /* 1922C8 00292148 21106200 */  addu       $v0, $v1, $v0
     /* 1922CC 0029214C 0800E003 */  jr         $ra
     /* 1922D0 00292150 0000428C */   lw        $v0, 0x0($v0)

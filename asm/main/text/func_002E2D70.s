@@ -17,13 +17,13 @@ glabel func_002E2D70
     /* 1E2F00 002E2D80 0000B07F */   sq        $s0, 0x0($sp)
     /* 1E2F04 002E2D84 86004014 */  bnez       $v0, .L002E2FA0
     /* 1E2F08 002E2D88 7000013C */   lui       $at, %hi(D_006FEE50)
-    /* 1E2F0C 002E2D8C 8100103C */  lui        $s0, %hi(D_0080AF90)
+    /* 1E2F0C 002E2D8C 8100103C */  lui        $s0, %hi(aGarages__8CGarages)
     /* 1E2F10 002E2D90 50EE20AC */  sw         $zero, %lo(D_006FEE50)($at)
     /* 1E2F14 002E2D94 2D880000 */  daddu      $s1, $zero, $zero
     /* 1E2F18 002E2D98 7000013C */  lui        $at, %hi(D_006FEE4C)
     /* 1E2F1C 002E2D9C B80E80A3 */  sb         $zero, %gp_rel(D_0066C0A8)($gp)
     /* 1E2F20 002E2DA0 4CEE238C */  lw         $v1, %lo(D_006FEE4C)($at)
-    /* 1E2F24 002E2DA4 90AF1026 */  addiu      $s0, $s0, %lo(D_0080AF90)
+    /* 1E2F24 002E2DA4 90AF1026 */  addiu      $s0, $s0, %lo(aGarages__8CGarages)
     /* 1E2F28 002E2DA8 7000013C */  lui        $at, %hi(D_006FEE4C)
     /* 1E2F2C 002E2DAC C40E83AF */  sw         $v1, %gp_rel(D_0066C0B4)($gp)
     /* 1E2F30 002E2DB0 4CEE20AC */  sw         $zero, %lo(D_006FEE4C)($at)
@@ -160,15 +160,15 @@ glabel func_002E2D70
     /* 1E30F0 002E2F70 00000000 */   nop
     /* 1E30F4 002E2F74 00000000 */  nop
   .L002E2F78:
-    /* 1E30F8 002E2F78 8100023C */  lui        $v0, %hi(D_0080AF90)
-    /* 1E30FC 002E2F7C 90AF4224 */  addiu      $v0, $v0, %lo(D_0080AF90)
+    /* 1E30F8 002E2F78 8100023C */  lui        $v0, %hi(aGarages__8CGarages)
+    /* 1E30FC 002E2F7C 90AF4224 */  addiu      $v0, $v0, %lo(aGarages__8CGarages)
     /* 1E3100 002E2F80 60A70B0C */  jal        func_002E9D80
     /* 1E3104 002E2F84 21204400 */   addu      $a0, $v0, $a0
     /* 1E3108 002E2F88 05000010 */  b          .L002E2FA0
     /* 1E310C 002E2F8C 00000000 */   nop
   .L002E2F90:
-    /* 1E3110 002E2F90 8100023C */  lui        $v0, %hi(D_0080AF90)
-    /* 1E3114 002E2F94 90AF4224 */  addiu      $v0, $v0, %lo(D_0080AF90)
+    /* 1E3110 002E2F90 8100023C */  lui        $v0, %hi(aGarages__8CGarages)
+    /* 1E3114 002E2F94 90AF4224 */  addiu      $v0, $v0, %lo(aGarages__8CGarages)
     /* 1E3118 002E2F98 B0A70B0C */  jal        func_002E9EC0
     /* 1E311C 002E2F9C 21204400 */   addu      $a0, $v0, $a0
   .L002E2FA0:

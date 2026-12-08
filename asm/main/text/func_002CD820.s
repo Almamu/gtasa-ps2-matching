@@ -17,9 +17,9 @@ glabel func_002CD820
     /* 1CD9B0 002CD830 0000B07F */  sq         $s0, 0x0($sp)
     /* 1CD9B4 002CD834 F4210B0C */  jal        func_002C87D0
     /* 1CD9B8 002CD838 440A848F */   lw        $a0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
-    /* 1CD9BC 002CD83C 5C90090C */  jal        func_00264170
+    /* 1CD9BC 002CD83C 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1CD9C0 002CD840 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1CD9C4 002CD844 74F1090C */  jal        func_0027C5D0
+    /* 1CD9C4 002CD844 74F1090C */  jal        AreSwatRequired__7CWantedFv
     /* 1CD9C8 002CD848 2D204000 */   daddu     $a0, $v0, $zero
     /* 1CD9CC 002CD84C 08004010 */  beqz       $v0, .L002CD870
     /* 1CD9D0 002CD850 AB010424 */   addiu     $a0, $zero, 0x1AB
@@ -155,9 +155,9 @@ glabel func_002CD820
     /* 1CDBC8 002CDA48 4C060B0C */  jal        func_002C1930
     /* 1CDBCC 002CDA4C 00000000 */   nop
   .L002CDA50:
-    /* 1CDBD0 002CDA50 5C90090C */  jal        func_00264170
+    /* 1CDBD0 002CDA50 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1CDBD4 002CDA54 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1CDBD8 002CDA58 80F1090C */  jal        func_0027C600
+    /* 1CDBD8 002CDA58 80F1090C */  jal        AreFbiRequired__7CWantedFv
     /* 1CDBDC 002CDA5C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1CDBE0 002CDA60 09004010 */  beqz       $v0, .L002CDA88
     /* 1CDBE4 002CDA64 EA010424 */   addiu     $a0, $zero, 0x1EA
@@ -294,9 +294,9 @@ glabel func_002CD820
     /* 1CDDE0 002CDC60 4C060B0C */  jal        func_002C1930
     /* 1CDDE4 002CDC64 00000000 */   nop
   .L002CDC68:
-    /* 1CDDE8 002CDC68 5C90090C */  jal        func_00264170
+    /* 1CDDE8 002CDC68 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1CDDEC 002CDC6C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1CDDF0 002CDC70 8CF1090C */  jal        func_0027C630
+    /* 1CDDF0 002CDC70 8CF1090C */  jal        AreArmyRequired__7CWantedFv
     /* 1CDDF4 002CDC74 2D204000 */   daddu     $a0, $v0, $zero
     /* 1CDDF8 002CDC78 0B004010 */  beqz       $v0, .L002CDCA8
     /* 1CDDFC 002CDC7C B0010424 */   addiu     $a0, $zero, 0x1B0
@@ -499,7 +499,7 @@ glabel func_002CD820
     /* 1CE0F8 002CDF78 4C060B0C */  jal        func_002C1930
     /* 1CE0FC 002CDF7C 00000000 */   nop
   .L002CDF80:
-    /* 1CE100 002CDF80 5C90090C */  jal        func_00264170
+    /* 1CE100 002CDF80 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1CE104 002CDF84 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1CE108 002CDF88 98F1090C */  jal        func_0027C660
     /* 1CE10C 002CDF8C 2D204000 */   daddu     $a0, $v0, $zero
@@ -507,14 +507,14 @@ glabel func_002CD820
     /* 1CE114 002CDF94 F1010424 */   addiu     $a0, $zero, 0x1F1
     /* 1CE118 002CDF98 44050B0C */  jal        func_002C1510
     /* 1CE11C 002CDF9C 08000524 */   addiu     $a1, $zero, 0x8
-    /* 1CE120 002CDFA0 5C90090C */  jal        func_00264170
+    /* 1CE120 002CDFA0 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1CE124 002CDFA4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1CE128 002CDFA8 98F1090C */  jal        func_0027C660
     /* 1CE12C 002CDFAC 2D204000 */   daddu     $a0, $v0, $zero
     /* 1CE130 002CDFB0 02004128 */  slti       $at, $v0, 0x2
     /* 1CE134 002CDFB4 08002014 */  bnez       $at, .L002CDFD8
     /* 1CE138 002CDFB8 00000000 */   nop
-    /* 1CE13C 002CDFBC 80098393 */  lbu        $v1, %gp_rel(D_0066BB70)($gp)
+    /* 1CE13C 002CDFBC 80098393 */  lbu        $v1, %gp_rel(bUseNewsHeliInAdditionToPolice__7CWanted)($gp)
     /* 1CE140 002CDFC0 05006010 */  beqz       $v1, .L002CDFD8
     /* 1CE144 002CDFC4 E8010424 */   addiu     $a0, $zero, 0x1E8
     /* 1CE148 002CDFC8 44050B0C */  jal        func_002C1510
@@ -712,14 +712,14 @@ glabel func_002CD820
     /* 1CE42C 002CE2AC 36080046 */  c.le.s     $f1, $f0
     /* 1CE430 002CE2B0 19000145 */  bc1t       .L002CE318
     /* 1CE434 002CE2B4 FFFF1224 */   addiu     $s2, $zero, -0x1
-    /* 1CE438 002CE2B8 400C8387 */  lh         $v1, %gp_rel(D_0066BE30)($gp)
+    /* 1CE438 002CE2B8 400C8387 */  lh         $v1, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* 1CE43C 002CE2BC 02000424 */  addiu      $a0, $zero, 0x2
     /* 1CE440 002CE2C0 03006414 */  bne        $v1, $a0, .L002CE2D0
     /* 1CE444 002CE2C4 00000000 */   nop
     /* 1CE448 002CE2C8 13000010 */  b          .L002CE318
     /* 1CE44C 002CE2CC 03001224 */   addiu     $s2, $zero, 0x3
   .L002CE2D0:
-    /* 1CE450 002CE2D0 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* 1CE450 002CE2D0 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CE454 002CE2D4 10006010 */  beqz       $v1, .L002CE318
     /* 1CE458 002CE2D8 00000000 */   nop
     /* 1CE45C 002CE2DC 10006390 */  lbu        $v1, 0x10($v1)
@@ -742,8 +742,8 @@ glabel func_002CD820
   .L002CE318:
     /* 1CE498 002CE318 6000013C */  lui        $at, %hi(D_005F9180)
     /* 1CE49C 002CE31C 8091258C */  lw         $a1, %lo(D_005F9180)($at)
-    /* 1CE4A0 002CE320 6A00033C */  lui        $v1, %hi(D_006A2710)
-    /* 1CE4A4 002CE324 10276324 */  addiu      $v1, $v1, %lo(D_006A2710)
+    /* 1CE4A0 002CE320 6A00033C */  lui        $v1, %hi(m_nNumPedsInGroup__11CPopulation)
+    /* 1CE4A4 002CE324 10276324 */  addiu      $v1, $v1, %lo(m_nNumPedsInGroup__11CPopulation)
     /* 1CE4A8 002CE328 40200500 */  sll        $a0, $a1, 1
     /* 1CE4AC 002CE32C 21186400 */  addu       $v1, $v1, $a0
     /* 1CE4B0 002CE330 00006384 */  lh         $v1, 0x0($v1)
@@ -755,9 +755,9 @@ glabel func_002CD820
   .L002CE348:
     /* 1CE4C8 002CE348 0F003216 */  bne        $s1, $s2, .L002CE388
     /* 1CE4CC 002CE34C C0180500 */   sll       $v1, $a1, 3
-    /* 1CE4D0 002CE350 6A00023C */  lui        $v0, %hi(D_006A1790)
+    /* 1CE4D0 002CE350 6A00023C */  lui        $v0, %hi(m_PedGroups__11CPopulation)
     /* 1CE4D4 002CE354 23206500 */  subu       $a0, $v1, $a1
-    /* 1CE4D8 002CE358 90174224 */  addiu      $v0, $v0, %lo(D_006A1790)
+    /* 1CE4D8 002CE358 90174224 */  addiu      $v0, $v0, %lo(m_PedGroups__11CPopulation)
     /* 1CE4DC 002CE35C 80180400 */  sll        $v1, $a0, 2
     /* 1CE4E0 002CE360 23186400 */  subu       $v1, $v1, $a0
     /* 1CE4E4 002CE364 40180300 */  sll        $v1, $v1, 1
@@ -772,11 +772,11 @@ glabel func_002CD820
   .L002CE388:
     /* 1CE508 002CE388 C0180500 */  sll        $v1, $a1, 3
     /* 1CE50C 002CE38C 23306500 */  subu       $a2, $v1, $a1
-    /* 1CE510 002CE390 6A00043C */  lui        $a0, %hi(D_006A1790)
+    /* 1CE510 002CE390 6A00043C */  lui        $a0, %hi(m_PedGroups__11CPopulation)
     /* 1CE514 002CE394 80280600 */  sll        $a1, $a2, 2
     /* 1CE518 002CE398 7C00033C */  lui        $v1, %hi(D_007C3D70)
     /* 1CE51C 002CE39C 2328A600 */  subu       $a1, $a1, $a2
-    /* 1CE520 002CE3A0 90178424 */  addiu      $a0, $a0, %lo(D_006A1790)
+    /* 1CE520 002CE3A0 90178424 */  addiu      $a0, $a0, %lo(m_PedGroups__11CPopulation)
     /* 1CE524 002CE3A4 40280500 */  sll        $a1, $a1, 1
     /* 1CE528 002CE3A8 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
     /* 1CE52C 002CE3AC 21208500 */  addu       $a0, $a0, $a1
@@ -840,8 +840,8 @@ glabel func_002CD820
   .L002CE490:
     /* 1CE610 002CE490 6000013C */  lui        $at, %hi(D_005F9180)
     /* 1CE614 002CE494 8091258C */  lw         $a1, %lo(D_005F9180)($at)
-    /* 1CE618 002CE498 6A00033C */  lui        $v1, %hi(D_006A2710)
-    /* 1CE61C 002CE49C 10276324 */  addiu      $v1, $v1, %lo(D_006A2710)
+    /* 1CE618 002CE498 6A00033C */  lui        $v1, %hi(m_nNumPedsInGroup__11CPopulation)
+    /* 1CE61C 002CE49C 10276324 */  addiu      $v1, $v1, %lo(m_nNumPedsInGroup__11CPopulation)
     /* 1CE620 002CE4A0 01003126 */  addiu      $s1, $s1, 0x1
     /* 1CE624 002CE4A4 40200500 */  sll        $a0, $a1, 1
     /* 1CE628 002CE4A8 21186400 */  addu       $v1, $v1, $a0
@@ -860,7 +860,7 @@ glabel func_002CD820
     /* 1CE658 002CE4D8 2A086200 */  slt        $at, $v1, $v0
     /* 1CE65C 002CE4DC 0C002014 */  bnez       $at, .L002CE510
     /* 1CE660 002CE4E0 00000000 */   nop
-    /* 1CE664 002CE4E4 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* 1CE664 002CE4E4 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CE668 002CE4E8 09006010 */  beqz       $v1, .L002CE510
     /* 1CE66C 002CE4EC 00000000 */   nop
     /* 1CE670 002CE4F0 30350B0C */  jal        func_002CD4C0

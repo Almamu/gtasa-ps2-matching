@@ -46,7 +46,7 @@ glabel func_00378718
     /* 278918 00378798 9D016010 */  beqz       $v1, .L00378E10
     /* 27891C 0037879C 1000A527 */   addiu     $a1, $sp, 0x10
     /* 278920 003787A0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 278924 003787A4 CEDE0C0C */  jal        func_00337B38
+    /* 278924 003787A4 CEDE0C0C */  jal        RwStreamRead
     /* 278928 003787A8 0C000624 */   addiu     $a2, $zero, 0xC
     /* 27892C 003787AC 0C004238 */  xori       $v0, $v0, 0xC
     /* 278930 003787B0 09004010 */  beqz       $v0, .L003787D8

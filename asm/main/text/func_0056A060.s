@@ -54,7 +54,7 @@ glabel func_0056A060
     /* 46A284 0056A104 3C0060AE */  sw         $zero, 0x3C($s3)
     /* 46A288 0056A108 300060AE */  sw         $zero, 0x30($s3)
     /* 46A28C 0056A10C 340060AE */  sw         $zero, 0x34($s3)
-    /* 46A290 0056A110 ACA8150C */  jal        func_0056A2B0
+    /* 46A290 0056A110 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 46A294 0056A114 380060AE */   sw        $zero, 0x38($s3)
     /* 46A298 0056A118 500075E6 */  swc1       $f21, 0x50($s3)
     /* 46A29C 0056A11C 01000324 */  addiu      $v1, $zero, 0x1

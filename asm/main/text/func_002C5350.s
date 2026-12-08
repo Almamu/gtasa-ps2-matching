@@ -68,9 +68,9 @@ glabel func_002C5350
   .L002C5418:
     /* 1C5598 002C5418 E83A012A */  slti       $at, $s0, 0x3AE8
     /* 1C559C 002C541C 0C002010 */  beqz       $at, .L002C5450
-    /* 1C55A0 002C5420 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* 1C55A0 002C5420 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C55A4 002C5424 80181000 */  sll        $v1, $s0, 2
-    /* 1C55A8 002C5428 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C55A8 002C5428 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C55AC 002C542C 21104300 */  addu       $v0, $v0, $v1
     /* 1C55B0 002C5430 0000428C */  lw         $v0, 0x0($v0)
     /* 1C55B4 002C5434 08004284 */  lh         $v0, 0x8($v0)
@@ -105,7 +105,7 @@ glabel func_002C5350
     /* 1C5620 002C54A0 F54B012A */   slti      $at, $s0, 0x4BF5
     /* 1C5624 002C54A4 0E002010 */  beqz       $at, .L002C54E0
     /* 1C5628 002C54A8 BFB40426 */   addiu     $a0, $s0, -0x4B41
-    /* 1C562C 002C54AC 2028040C */  jal        func_0010A080
+    /* 1C562C 002C54AC 2028040C */  jal        GetNumRefsToAnimBlock__12CAnimManagerFi
     /* 1C5630 002C54B0 00000000 */   nop
     /* 1C5634 002C54B4 18004014 */  bnez       $v0, .L002C5518
     /* 1C5638 002C54B8 BFB40426 */   addiu     $a0, $s0, -0x4B41

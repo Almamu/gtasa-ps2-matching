@@ -187,7 +187,7 @@ glabel func_0022D7B0
     /* 12DBE8 0022DA68 220011A6 */  sh         $s1, 0x22($s0)
     /* 12DBEC 0022DA6C 180000AE */  sw         $zero, 0x18($s0)
     /* 12DBF0 0022DA70 2F0000A2 */  sb         $zero, 0x2F($s0)
-    /* 12DBF4 0022DA74 D240150C */  jal        func_00550348
+    /* 12DBF4 0022DA74 D240150C */  jal        rand
     /* 12DBF8 0022DA78 2E0000A2 */   sb        $zero, 0x2E($s0)
     /* 12DBFC 0022DA7C 200002A6 */  sh         $v0, 0x20($s0)
     /* 12DC00 0022DA80 240000AE */  sw         $zero, 0x24($s0)

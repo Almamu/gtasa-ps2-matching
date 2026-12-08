@@ -21,7 +21,7 @@ glabel func_004A3080
     /* 3A3220 004A30A0 04002426 */  addiu      $a0, $s1, 0x4
     /* 3A3224 004A30A4 B02FA524 */  addiu      $a1, $a1, %lo(func_004A2FB0)
     /* 3A3228 004A30A8 24000624 */  addiu      $a2, $zero, 0x24
-    /* 3A322C 004A30AC FC58150C */  jal        func_005563F0
+    /* 3A322C 004A30AC FC58150C */  jal        __destroy_arr
     /* 3A3230 004A30B0 04000724 */   addiu     $a3, $zero, 0x4
     /* 3A3234 004A30B4 3C141000 */  dsll32     $v0, $s0, 16
     /* 3A3238 004A30B8 3F140200 */  dsra32     $v0, $v0, 16

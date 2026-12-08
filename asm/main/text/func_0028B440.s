@@ -12,9 +12,9 @@ nonmatching func_0028B440, 0x14
 glabel func_0028B440
     /* 18B5C0 0028B440 0400848C */  lw         $a0, 0x4($a0)
     /* 18B5C4 0028B444 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 18B5C8 0028B448 2900053C */  lui        $a1, %hi(func_0028B360)
-    /* 18B5CC 0028B44C 8AFD0C08 */  j          func_0033F628
-    /* 18B5D0 0028B450 60B3A524 */   addiu     $a1, $a1, %lo(func_0028B360)
+    /* 18B5C8 0028B448 2900053C */  lui        $a1, %hi(FillFrameArrayCB__15CClumpModelInfoFP7RwFramePv)
+    /* 18B5CC 0028B44C 8AFD0C08 */  j          RwFrameForAllChildren
+    /* 18B5D0 0028B450 60B3A524 */   addiu     $a1, $a1, %lo(FillFrameArrayCB__15CClumpModelInfoFP7RwFramePv)
 endlabel func_0028B440
     /* 18B5D4 0028B454 00000000 */  nop
     /* 18B5D8 0028B458 00000000 */  nop

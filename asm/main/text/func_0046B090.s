@@ -29,7 +29,7 @@ glabel func_0046B090
     /* 36B24C 0046B0CC 23104300 */  subu       $v0, $v0, $v1
     /* 36B250 0046B0D0 80100200 */  sll        $v0, $v0, 2
     /* 36B254 0046B0D4 21100202 */  addu       $v0, $s0, $v0
-    /* 36B258 0046B0D8 E4F5040C */  jal        func_0013D790
+    /* 36B258 0046B0D8 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 36B25C 0046B0DC E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 36B260 0046B0E0 0A004010 */  beqz       $v0, .L0046B10C
     /* 36B264 0046B0E4 2D202002 */   daddu     $a0, $s1, $zero

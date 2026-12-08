@@ -32,7 +32,7 @@ glabel func_0028B460
     /* 18B628 0028B4A8 4800A2AF */  sw         $v0, 0x48($sp)
     /* 18B62C 0028B4AC 1C00428E */  lw         $v0, 0x1C($s2)
     /* 18B630 0028B4B0 0400448C */  lw         $a0, 0x4($v0)
-    /* 18B634 0028B4B4 8AFD0C0C */  jal        func_0033F628
+    /* 18B634 0028B4B4 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 18B638 0028B4B8 4800A627 */   addiu     $a2, $sp, 0x48
     /* 18B63C 0028B4BC 0000048E */  lw         $a0, 0x0($s0)
     /* 18B640 0028B4C0 03008010 */  beqz       $a0, .L0028B4D0

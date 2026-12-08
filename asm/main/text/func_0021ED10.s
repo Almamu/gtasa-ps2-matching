@@ -43,7 +43,7 @@ glabel func_0021ED10
     /* 11EF00 0021ED80 7C3B040C */  jal        func_0010EDF0
     /* 11EF04 0021ED84 2000A527 */   addiu     $a1, $sp, 0x20
     /* 11EF08 0021ED88 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 11EF0C 0021ED8C E83A040C */  jal        func_0010EBA0
+    /* 11EF0C 0021ED8C E83A040C */  jal        __dt__7CMatrixFv
     /* 11EF10 0021ED90 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0021ED94:
     /* 11EF14 0021ED94 1000BFDF */  ld         $ra, 0x10($sp)

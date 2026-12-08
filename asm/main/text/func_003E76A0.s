@@ -27,14 +27,14 @@ glabel func_003E76A0
     /* 2E7854 003E76D4 12000010 */  b          .L003E7720
     /* 2E7858 003E76D8 2D100000 */   daddu     $v0, $zero, $zero
   .L003E76DC:
-    /* 2E785C 003E76DC 9877060C */  jal        func_0019DE60
+    /* 2E785C 003E76DC 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E7860 003E76E0 00000000 */   nop
     /* 2E7864 003E76E4 03004014 */  bnez       $v0, .L003E76F4
     /* 2E7868 003E76E8 00000000 */   nop
     /* 2E786C 003E76EC 0C000010 */  b          .L003E7720
     /* 2E7870 003E76F0 2D100000 */   daddu     $v0, $zero, $zero
   .L003E76F4:
-    /* 2E7874 003E76F4 9877060C */  jal        func_0019DE60
+    /* 2E7874 003E76F4 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E7878 003E76F8 1400248E */   lw        $a0, 0x14($s1)
     /* 2E787C 003E76FC 03004014 */  bnez       $v0, .L003E770C
     /* 2E7880 003E7700 00000000 */   nop

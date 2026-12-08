@@ -16,7 +16,7 @@ glabel func_002C4290
     /* 1C441C 002C429C 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C4420 002C42A0 2D988000 */  daddu      $s3, $a0, $zero
     /* 1C4424 002C42A4 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1C4428 002C42A8 B8500A0C */  jal        func_002942E0
+    /* 1C4428 002C42A8 B8500A0C */  jal        GetLevelFromPosition__9CTheZonesFPC7CVector
     /* 1C442C 002C42AC 0000B07F */   sq        $s0, 0x0($sp)
     /* 1C4430 002C42B0 6000A0AF */  sw         $zero, 0x60($sp)
     /* 1C4434 002C42B4 6400B127 */  addiu      $s1, $sp, 0x64
@@ -30,7 +30,7 @@ glabel func_002C4290
     /* 1C4454 002C42D4 D096228C */  lw         $v0, %lo(D_007096D0)($at)
     /* 1C4458 002C42D8 09004010 */  beqz       $v0, .L002C4300
     /* 1C445C 002C42DC 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 1C4460 002C42E0 608F090C */  jal        func_00263D80
+    /* 1C4460 002C42E0 608F090C */  jal        FindPlayerCoors__Fi
     /* 1C4464 002C42E4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1C4468 002C42E8 5000A1C7 */  lwc1       $f1, 0x50($sp)
     /* 1C446C 002C42EC 5400A0C7 */  lwc1       $f0, 0x54($sp)
@@ -108,12 +108,12 @@ glabel func_002C4290
     /* 1C456C 002C43EC 2D206002 */  daddu      $a0, $s3, $zero
     /* 1C4570 002C43F0 30010B0C */  jal        func_002C04C0
     /* 1C4574 002C43F4 80000524 */   addiu     $a1, $zero, 0x80
-    /* 1C4578 002C43F8 34BC090C */  jal        func_0026F0D0
+    /* 1C4578 002C43F8 34BC090C */  jal        StreamRadarSections__6CRadarFRC7CVector
     /* 1C457C 002C43FC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1C4580 002C4400 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 1C4580 002C4400 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 1C4584 002C4404 2D286002 */  daddu      $a1, $s3, $zero
     /* 1C4588 002C4408 98B7070C */  jal        func_001EDE60
-    /* 1C458C 002C440C 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 1C458C 002C440C 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 1C4590 002C4410 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1C4594 002C4414 18004014 */  bnez       $v0, .L002C4478
     /* 1C4598 002C4418 00000000 */   nop

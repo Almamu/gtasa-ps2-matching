@@ -46,7 +46,7 @@ glabel func_001C4C00
     /* C4E00 001C4C80 05000045 */  bc1f       .L001C4C98
     /* C4E04 001C4C84 00000000 */   nop
     /* C4E08 001C4C88 4400ADC7 */  lwc1       $f13, 0x44($sp)
-    /* C4E0C 001C4C8C AC1A0A0C */  jal        func_00286AB0
+    /* C4E0C 001C4C8C AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* C4E10 001C4C90 4000ACC7 */   lwc1      $f12, 0x40($sp)
     /* C4E14 001C4C94 000040E6 */  swc1       $f0, 0x0($s2)
   .L001C4C98:
@@ -164,7 +164,7 @@ glabel func_001C4C00
     /* C4FB8 001C4E38 05000045 */  bc1f       .L001C4E50
     /* C4FBC 001C4E3C 00000000 */   nop
     /* C4FC0 001C4E40 4400ADC7 */  lwc1       $f13, 0x44($sp)
-    /* C4FC4 001C4E44 AC1A0A0C */  jal        func_00286AB0
+    /* C4FC4 001C4E44 AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* C4FC8 001C4E48 4000ACC7 */   lwc1      $f12, 0x40($sp)
     /* C4FCC 001C4E4C 000040E6 */  swc1       $f0, 0x0($s2)
   .L001C4E50:

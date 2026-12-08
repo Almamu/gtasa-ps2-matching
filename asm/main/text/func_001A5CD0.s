@@ -37,7 +37,7 @@ glabel func_001A5CD0
     /* A5EAC 001A5D2C 01004230 */  andi       $v0, $v0, 0x1
     /* A5EB0 001A5D30 58004014 */  bnez       $v0, .L001A5E94
     /* A5EB4 001A5D34 2D202002 */   daddu     $a0, $s1, $zero
-    /* A5EB8 001A5D38 9877060C */  jal        func_0019DE60
+    /* A5EB8 001A5D38 9877060C */  jal        IsAlive__4CPedCFv
     /* A5EBC 001A5D3C 00000000 */   nop
     /* A5EC0 001A5D40 54004010 */  beqz       $v0, .L001A5E94
     /* A5EC4 001A5D44 8500043C */   lui       $a0, %hi(D_0084A938)
@@ -58,7 +58,7 @@ glabel func_001A5CD0
     /* A5F00 001A5D80 0A000016 */  bnez       $s0, .L001A5DAC
     /* A5F04 001A5D84 00000000 */   nop
     /* A5F08 001A5D88 B404248E */  lw         $a0, 0x4B4($s1)
-    /* A5F0C 001A5D8C E404120C */  jal        func_00481390
+    /* A5F0C 001A5D8C E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* A5F10 001A5D90 8F030524 */   addiu     $a1, $zero, 0x38F
     /* A5F14 001A5D94 05004010 */  beqz       $v0, .L001A5DAC
     /* A5F18 001A5D98 00000000 */   nop

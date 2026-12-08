@@ -10,9 +10,9 @@
 nonmatching func_008A1820, 0x14
 
 glabel func_008A1820
-    /* 13EA0 008A1820 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 13EA0 008A1820 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13EA4 008A1824 33000524 */  addiu      $a1, $zero, 0x33
-    /* 13EA8 008A1828 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 13EA8 008A1828 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 13EAC 008A182C 905F1508 */  j          func_00557E40
     /* 13EB0 008A1830 20000624 */   addiu     $a2, $zero, 0x20
 endlabel func_008A1820

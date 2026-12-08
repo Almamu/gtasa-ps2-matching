@@ -36,7 +36,7 @@ glabel func_0022EAF0
     /* 12ECC8 0022EB48 1800028E */  lw         $v0, 0x18($s0)
     /* 12ECCC 0022EB4C 1400048E */  lw         $a0, 0x14($s0)
     /* 12ECD0 0022EB50 0400428C */  lw         $v0, 0x4($v0)
-    /* 12ECD4 0022EB54 383B040C */  jal        func_0010ECE0
+    /* 12ECD4 0022EB54 383B040C */  jal        UpdateMatrix__7CMatrixFP11RwMatrixTag
     /* 12ECD8 0022EB58 10004524 */   addiu     $a1, $v0, 0x10
     /* 12ECDC 0022EB5C 00000000 */  nop
   .L0022EB60:
@@ -48,8 +48,8 @@ glabel func_0022EAF0
     /* 12ECF4 0022EB74 2E006214 */  bne        $v1, $v0, .L0022EC30
     /* 12ECF8 0022EB78 00000000 */   nop
     /* 12ECFC 0022EB7C 22000386 */  lh         $v1, 0x22($s0)
-    /* 12ED00 0022EB80 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12ED04 0022EB84 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12ED00 0022EB80 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12ED04 0022EB84 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12ED08 0022EB88 80180300 */  sll        $v1, $v1, 2
     /* 12ED0C 0022EB8C 21104300 */  addu       $v0, $v0, $v1
     /* 12ED10 0022EB90 0000428C */  lw         $v0, 0x0($v0)
@@ -98,11 +98,11 @@ glabel func_0022EAF0
     /* 12EDAC 0022EC2C 00000000 */  nop
   .L0022EC30:
     /* 12EDB0 0022EC30 22000386 */  lh         $v1, 0x22($s0)
-    /* 12EDB4 0022EC34 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12EDB8 0022EC38 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12EDB4 0022EC34 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12EDB8 0022EC38 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12EDBC 0022EC3C 80180300 */  sll        $v1, $v1, 2
     /* 12EDC0 0022EC40 21104300 */  addu       $v0, $v0, $v1
-    /* 12EDC4 0022EC44 34410A0C */  jal        func_002904D0
+    /* 12EDC4 0022EC44 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 12EDC8 0022EC48 0000448C */   lw        $a0, 0x0($v0)
     /* 12EDCC 0022EC4C F8150B0C */  jal        func_002C57E0
     /* 12EDD0 0022EC50 2D200002 */   daddu     $a0, $s0, $zero

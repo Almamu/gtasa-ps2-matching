@@ -36,14 +36,14 @@ glabel func_002FB3B0
     /* 1FB588 002FB408 0000448C */  lw         $a0, 0x0($v0)
     /* 1FB58C 002FB40C 0A008010 */  beqz       $a0, .L002FB438
     /* 1FB590 002FB410 00000000 */   nop
-    /* 1FB594 002FB414 3C560F0C */  jal        func_003D58F0
+    /* 1FB594 002FB414 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 1FB598 002FB418 00000000 */   nop
     /* 1FB59C 002FB41C 740A628E */  lw         $v0, 0xA74($s3)
-    /* 1FB5A0 002FB420 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 1FB5A0 002FB420 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 1FB5A4 002FB424 21105000 */  addu       $v0, $v0, $s0
     /* 1FB5A8 002FB428 0000458C */  lw         $a1, 0x0($v0)
-    /* 1FB5AC 002FB42C A0520F0C */  jal        func_003D4A80
-    /* 1FB5B0 002FB430 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 1FB5AC 002FB42C A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 1FB5B0 002FB430 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 1FB5B4 002FB434 00000000 */  nop
   .L002FB438:
     /* 1FB5B8 002FB438 2D206002 */  daddu      $a0, $s3, $zero
@@ -55,7 +55,7 @@ glabel func_002FB3B0
     /* 1FB5D0 002FB450 00000000 */   nop
     /* 1FB5D4 002FB454 00000000 */  nop
   .L002FB458:
-    /* 1FB5D8 002FB458 F806040C */  jal        func_00101BE0
+    /* 1FB5D8 002FB458 F806040C */  jal        __dla__FPv
     /* 1FB5DC 002FB45C 740A648E */   lw        $a0, 0xA74($s3)
     /* 1FB5E0 002FB460 740A60AE */  sw         $zero, 0xA74($s3)
     /* 1FB5E4 002FB464 00000000 */  nop

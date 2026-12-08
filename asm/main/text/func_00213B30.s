@@ -83,7 +83,7 @@ glabel func_00213B30
     /* 113DBC 00213C3C 00000000 */   nop
     /* 113DC0 00213C40 9000A0C7 */  lwc1       $f0, 0x90($sp)
     /* 113DC4 00213C44 9400ADC7 */  lwc1       $f13, 0x94($sp)
-    /* 113DC8 00213C48 0AED140C */  jal        func_0053B428
+    /* 113DC8 00213C48 0AED140C */  jal        atan2f
     /* 113DCC 00213C4C 07030046 */   neg.s     $f12, $f0
     /* 113DD0 00213C50 F08581C7 */  lwc1       $f1, %gp_rel(D_006637E0)($gp)
     /* 113DD4 00213C54 01060146 */  sub.s      $f24, $f0, $f1

@@ -21,7 +21,7 @@ glabel func_0018F840
     /* 8F9E0 0018F860 2D88A000 */  daddu      $s1, $a1, $zero
     /* 8F9E4 0018F864 12002012 */  beqz       $s1, .L0018F8B0
     /* 8F9E8 0018F868 FFFF1024 */   addiu     $s0, $zero, -0x1
-    /* 8F9EC 0018F86C 1073060C */  jal        func_0019CC40
+    /* 8F9EC 0018F86C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 8F9F0 0018F870 2D202002 */   daddu     $a0, $s1, $zero
     /* 8F9F4 0018F874 0E004014 */  bnez       $v0, .L0018F8B0
     /* 8F9F8 0018F878 00000000 */   nop
@@ -108,7 +108,7 @@ glabel func_0018F840
     /* 8FB14 0018F994 21105200 */  addu       $v0, $v0, $s2
     /* 8FB18 0018F998 F00751AC */  sw         $s1, 0x7F0($v0)
     /* 8FB1C 0018F99C F007448C */  lw         $a0, 0x7F0($v0)
-    /* 8FB20 0018F9A0 74AE0B0C */  jal        func_002EB9D0
+    /* 8FB20 0018F9A0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 8FB24 0018F9A4 F0074524 */   addiu     $a1, $v0, 0x7F0
     /* 8FB28 0018F9A8 B1042892 */  lbu        $t0, 0x4B1($s1)
     /* 8FB2C 0018F9AC F7FF0624 */  addiu      $a2, $zero, -0x9

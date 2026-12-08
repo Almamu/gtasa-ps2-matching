@@ -16,7 +16,7 @@ dlabel D_006609D0
     /* 560B68 006609E8 30F44300 */ .word func_0043F430
     /* 560B6C 006609EC C0FA1F00 */ .word func_001FFAC0
     /* 560B70 006609F0 30564300 */ .word func_00435630
-    /* 560B74 006609F4 60564300 */ .word func_00435660
-    /* 560B78 006609F8 E0564300 */ .word func_004356E0
+    /* 560B74 006609F4 60564300 */ .word ProcessPed__19CTaskSimpleCarAlignFP4CPed
+    /* 560B78 006609F8 E0564300 */ .word SetPedPosition__19CTaskSimpleCarAlignFP4CPed
     /* 560B7C 006609FC 00000000 */ .word 0x00000000
 enddlabel D_006609D0

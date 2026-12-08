@@ -80,7 +80,7 @@ glabel func_0016AE60
     /* 6B0E0 0016AF60 00000000 */   nop
     /* 6B0E4 0016AF64 6C0470AC */  sw         $s0, 0x46C($v1)
     /* 6B0E8 0016AF68 6C04648C */  lw         $a0, 0x46C($v1)
-    /* 6B0EC 0016AF6C 74AE0B0C */  jal        func_002EB9D0
+    /* 6B0EC 0016AF6C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 6B0F0 0016AF70 6C046524 */   addiu     $a1, $v1, 0x46C
     /* 6B0F4 0016AF74 8C042392 */  lbu        $v1, 0x48C($s1)
     /* 6B0F8 0016AF78 01000224 */  addiu      $v0, $zero, 0x1

@@ -170,10 +170,10 @@ glabel func_00482740
     /* 382B1C 0048299C C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 382B20 004829A0 8000A527 */   addiu     $a1, $sp, 0x80
     /* 382B24 004829A4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 382B28 004829A8 E83A040C */  jal        func_0010EBA0
+    /* 382B28 004829A8 E83A040C */  jal        __dt__7CMatrixFv
     /* 382B2C 004829AC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 382B30 004829B0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 382B34 004829B4 E83A040C */  jal        func_0010EBA0
+    /* 382B34 004829B4 E83A040C */  jal        __dt__7CMatrixFv
     /* 382B38 004829B8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 382B3C 004829BC 00000000 */  nop
   .L004829C0:

@@ -38,8 +38,8 @@ glabel func_001B06D0
     /* B08A4 001B0724 2D500000 */  daddu      $t2, $zero, $zero
     /* B08A8 001B0728 19002010 */  beqz       $at, .L001B0790
     /* B08AC 001B072C 2D588001 */   daddu     $t3, $t4, $zero
-    /* B08B0 001B0730 7B00073C */  lui        $a3, %hi(D_007A8880)
-    /* B08B4 001B0734 8088E724 */  addiu      $a3, $a3, %lo(D_007A8880)
+    /* B08B0 001B0730 7B00073C */  lui        $a3, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* B08B4 001B0734 8088E724 */  addiu      $a3, $a3, %lo(ms_modelInfoPtrs__10CModelInfo)
   .L001B0738:
     /* B08B8 001B0738 00008984 */  lh         $t1, 0x0($a0)
     /* B08BC 001B073C 80180900 */  sll        $v1, $t1, 2

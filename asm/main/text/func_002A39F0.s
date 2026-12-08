@@ -16,11 +16,11 @@ glabel func_002A39F0
     /* 1A3B78 002A39F8 2F000010 */  b          .L002A3AB8
     /* 1A3B7C 002A39FC 00000000 */   nop
   .L002A3A00:
-    /* 1A3B80 002A3A00 7C00053C */  lui        $a1, %hi(D_007C2210)
-    /* 1A3B84 002A3A04 7C00043C */  lui        $a0, %hi(D_007C2390)
-    /* 1A3B88 002A3A08 F40A80AF */  sw         $zero, %gp_rel(D_0066BCE4)($gp)
-    /* 1A3B8C 002A3A0C 1022A524 */  addiu      $a1, $a1, %lo(D_007C2210)
-    /* 1A3B90 002A3A10 90238424 */  addiu      $a0, $a0, %lo(D_007C2390)
+    /* 1A3B80 002A3A00 7C00053C */  lui        $a1, %hi(aCachedMapReads__12CPointLights)
+    /* 1A3B84 002A3A04 7C00043C */  lui        $a0, %hi(aCachedMapReadResults__12CPointLights)
+    /* 1A3B88 002A3A08 F40A80AF */  sw         $zero, %gp_rel(NextCachedValue__12CPointLights)($gp)
+    /* 1A3B8C 002A3A0C 1022A524 */  addiu      $a1, $a1, %lo(aCachedMapReads__12CPointLights)
+    /* 1A3B90 002A3A10 90238424 */  addiu      $a0, $a0, %lo(aCachedMapReadResults__12CPointLights)
     /* 1A3B94 002A3A14 00000000 */  nop
   .L002A3A18:
     /* 1A3B98 002A3A18 0000A0AC */  sw         $zero, 0x0($a1)

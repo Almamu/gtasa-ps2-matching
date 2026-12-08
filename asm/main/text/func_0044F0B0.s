@@ -36,13 +36,13 @@ glabel func_0044F0B0
     /* 34F28C 0044F10C 0C00648E */  lw         $a0, 0xC($s3)
     /* 34F290 0044F110 03008010 */  beqz       $a0, .L0044F120
     /* 34F294 0044F114 0C006526 */   addiu     $a1, $s3, 0xC
-    /* 34F298 0044F118 74AE0B0C */  jal        func_002EB9D0
+    /* 34F298 0044F118 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 34F29C 0044F11C 00000000 */   nop
   .L0044F120:
     /* 34F2A0 0044F120 1400648E */  lw         $a0, 0x14($s3)
     /* 34F2A4 0044F124 04008010 */  beqz       $a0, .L0044F138
     /* 34F2A8 0044F128 14006526 */   addiu     $a1, $s3, 0x14
-    /* 34F2AC 0044F12C 74AE0B0C */  jal        func_002EB9D0
+    /* 34F2AC 0044F12C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 34F2B0 0044F130 00000000 */   nop
     /* 34F2B4 0044F134 00000000 */  nop
   .L0044F138:

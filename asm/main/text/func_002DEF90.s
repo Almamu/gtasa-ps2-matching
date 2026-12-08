@@ -32,7 +32,7 @@ glabel func_002DEF90
     /* 1DF158 002DEFD8 3801A0C7 */  lwc1       $f0, 0x138($sp)
     /* 1DF15C 002DEFDC 2001A2E7 */  swc1       $f2, 0x120($sp)
     /* 1DF160 002DEFE0 2401A1E7 */  swc1       $f1, 0x124($sp)
-    /* 1DF164 002DEFE4 D240150C */  jal        func_00550348
+    /* 1DF164 002DEFE4 D240150C */  jal        rand
     /* 1DF168 002DEFE8 2801A0E7 */   swc1      $f0, 0x128($sp)
     /* 1DF16C 002DEFEC FF004330 */  andi       $v1, $v0, 0xFF
     /* 1DF170 002DEFF0 00088344 */  mtc1       $v1, $f1
@@ -62,7 +62,7 @@ glabel func_002DEF90
     /* 1DF1D0 002DF050 2001ACC7 */  lwc1       $f12, 0x120($sp)
     /* 1DF1D4 002DF054 2801AEC7 */  lwc1       $f14, 0x128($sp)
     /* 1DF1D8 002DF058 2401A0E7 */  swc1       $f0, 0x124($sp)
-    /* 1DF1DC 002DF05C 281B0A0C */  jal        func_00286CA0
+    /* 1DF1DC 002DF05C 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 1DF1E0 002DF060 46030046 */   mov.s     $f13, $f0
     /* 1DF1E4 002DF064 003F043C */  lui        $a0, (0x3F000000 >> 16)
     /* 1DF1E8 002DF068 3F01A393 */  lbu        $v1, 0x13F($sp)
@@ -173,26 +173,26 @@ glabel func_002DEF90
     /* 1DF38C 002DF20C F000A2E7 */  swc1       $f2, 0xF0($sp)
     /* 1DF390 002DF210 F000A0C7 */  lwc1       $f0, 0xF0($sp)
     /* 1DF394 002DF214 0401A1E7 */  swc1       $f1, 0x104($sp)
-    /* 1DF398 002DF218 608F090C */  jal        func_00263D80
+    /* 1DF398 002DF218 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DF39C 002DF21C 0001A0E7 */   swc1      $f0, 0x100($sp)
     /* 1DF3A0 002DF220 8400A1C7 */  lwc1       $f1, 0x84($sp)
     /* 1DF3A4 002DF224 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1DF3A8 002DF228 2401A0C7 */  lwc1       $f0, 0x124($sp)
     /* 1DF3AC 002DF22C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1DF3B0 002DF230 608F090C */  jal        func_00263D80
+    /* 1DF3B0 002DF230 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DF3B4 002DF234 01050146 */   sub.s     $f20, $f0, $f1
     /* 1DF3B8 002DF238 7400A1C7 */  lwc1       $f1, 0x74($sp)
     /* 1DF3BC 002DF23C A000A427 */  addiu      $a0, $sp, 0xA0
     /* 1DF3C0 002DF240 2401A0C7 */  lwc1       $f0, 0x124($sp)
     /* 1DF3C4 002DF244 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 1DF3C8 002DF248 01000146 */  sub.s      $f0, $f0, $f1
-    /* 1DF3CC 002DF24C 608F090C */  jal        func_00263D80
+    /* 1DF3CC 002DF24C 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DF3D0 002DF250 42A50046 */   mul.s     $f21, $f20, $f0
     /* 1DF3D4 002DF254 A000A1C7 */  lwc1       $f1, 0xA0($sp)
     /* 1DF3D8 002DF258 9000A427 */  addiu      $a0, $sp, 0x90
     /* 1DF3DC 002DF25C 2001A0C7 */  lwc1       $f0, 0x120($sp)
     /* 1DF3E0 002DF260 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1DF3E4 002DF264 608F090C */  jal        func_00263D80
+    /* 1DF3E4 002DF264 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DF3E8 002DF268 01050146 */   sub.s     $f20, $f0, $f1
     /* 1DF3EC 002DF26C 9000A2C7 */  lwc1       $f2, 0x90($sp)
     /* 1DF3F0 002DF270 0040033C */  lui        $v1, (0x40000000 >> 16)
@@ -265,7 +265,7 @@ glabel func_002DEF90
     /* 1DF4E4 002DF364 2D400000 */  daddu      $t0, $zero, $zero
     /* 1DF4E8 002DF368 2D480000 */  daddu      $t1, $zero, $zero
     /* 1DF4EC 002DF36C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1DF4F0 002DF370 9C210A0C */  jal        func_00288670
+    /* 1DF4F0 002DF370 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 1DF4F4 002DF374 2D580000 */   daddu     $t3, $zero, $zero
     /* 1DF4F8 002DF378 09004014 */  bnez       $v0, .L002DF3A0
     /* 1DF4FC 002DF37C 00000000 */   nop

@@ -194,7 +194,7 @@ glabel func_003DA800
   .L003DAAA0:
     /* 2DAC20 003DAAA0 2D208002 */  daddu      $a0, $s4, $zero
     /* 2DAC24 003DAAA4 44094526 */  addiu      $a1, $s2, 0x944
-    /* 2DAC28 003DAAA8 74AE0B0C */  jal        func_002EB9D0
+    /* 2DAC28 003DAAA8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2DAC2C 003DAAAC 440954AE */   sw        $s4, 0x944($s2)
     /* 2DAC30 003DAAB0 1400828E */  lw         $v0, 0x14($s4)
     /* 2DAC34 003DAAB4 03004010 */  beqz       $v0, .L003DAAC4

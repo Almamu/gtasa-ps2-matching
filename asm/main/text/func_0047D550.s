@@ -48,7 +48,7 @@ glabel func_0047D550
     /* 37D754 0047D5D4 2D486001 */  daddu      $t1, $t3, $zero
     /* 37D758 0047D5D8 21208100 */  addu       $a0, $a0, $at
     /* 37D75C 0047D5DC 2D506000 */  daddu      $t2, $v1, $zero
-    /* 37D760 0047D5E0 6CF4110C */  jal        func_0047D1B0
+    /* 37D760 0047D5E0 6CF4110C */  jal        MakeDecision__9CDecisionCFibiiiiRsRs
     /* 37D764 0047D5E4 2D584000 */   daddu     $t3, $v0, $zero
     /* 37D768 0047D5E8 3D000010 */  b          .L0047D6E0
     /* 37D76C 0047D5EC 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_0047D550
     /* 37D7B0 0047D630 2D486001 */  daddu      $t1, $t3, $zero
     /* 37D7B4 0047D634 21208100 */  addu       $a0, $a0, $at
     /* 37D7B8 0047D638 2D506000 */  daddu      $t2, $v1, $zero
-    /* 37D7BC 0047D63C 6CF4110C */  jal        func_0047D1B0
+    /* 37D7BC 0047D63C 6CF4110C */  jal        MakeDecision__9CDecisionCFibiiiiRsRs
     /* 37D7C0 0047D640 2D584000 */   daddu     $t3, $v0, $zero
     /* 37D7C4 0047D644 26000010 */  b          .L0047D6E0
     /* 37D7C8 0047D648 00000000 */   nop
@@ -91,7 +91,7 @@ glabel func_0047D550
     /* 37D7F8 0047D678 2D486001 */  daddu      $t1, $t3, $zero
     /* 37D7FC 0047D67C 21208100 */  addu       $a0, $a0, $at
     /* 37D800 0047D680 2D506000 */  daddu      $t2, $v1, $zero
-    /* 37D804 0047D684 6CF4110C */  jal        func_0047D1B0
+    /* 37D804 0047D684 6CF4110C */  jal        MakeDecision__9CDecisionCFibiiiiRsRs
     /* 37D808 0047D688 2D584000 */   daddu     $t3, $v0, $zero
     /* 37D80C 0047D68C 14000010 */  b          .L0047D6E0
     /* 37D810 0047D690 00000000 */   nop
@@ -112,7 +112,7 @@ glabel func_0047D550
     /* 37D848 0047D6C8 2D506000 */  daddu      $t2, $v1, $zero
     /* 37D84C 0047D6CC 21188401 */  addu       $v1, $t4, $a0
     /* 37D850 0047D6D0 2D584000 */  daddu      $t3, $v0, $zero
-    /* 37D854 0047D6D4 6CF4110C */  jal        func_0047D1B0
+    /* 37D854 0047D6D4 6CF4110C */  jal        MakeDecision__9CDecisionCFibiiiiRsRs
     /* 37D858 0047D6D8 04006424 */   addiu     $a0, $v1, 0x4
     /* 37D85C 0047D6DC 00000000 */  nop
   .L0047D6E0:

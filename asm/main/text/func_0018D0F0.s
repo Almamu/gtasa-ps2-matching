@@ -126,8 +126,8 @@ glabel func_0018D0F0
     /* 8D420 0018D2A0 00000000 */   nop
     /* 8D424 0018D2A4 00000000 */  nop
   .L0018D2A8:
-    /* 8D428 0018D2A8 6A00013C */  lui        $at, %hi(D_0069EF90)
-    /* 8D42C 0018D2AC 90EF34AC */  sw         $s4, %lo(D_0069EF90)($at)
+    /* 8D428 0018D2A8 6A00013C */  lui        $at, %hi(BriefMessages__9CMessages)
+    /* 8D42C 0018D2AC 90EF34AC */  sw         $s4, %lo(BriefMessages__9CMessages)($at)
     /* 8D430 0018D2B0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 8D434 0018D2B4 6A00013C */  lui        $at, %hi(D_0069EF94)
     /* 8D438 0018D2B8 94EF32A4 */  sh         $s2, %lo(D_0069EF94)($at)
@@ -153,8 +153,8 @@ glabel func_0018D0F0
     /* 8D488 0018D308 6A00013C */  lui        $at, %hi(D_0069EF9C)
     /* 8D48C 0018D30C 12000012 */  beqz       $s0, .L0018D358
     /* 8D490 0018D310 9CEF23AC */   sw        $v1, %lo(D_0069EF9C)($at)
-    /* 8D494 0018D314 6A00013C */  lui        $at, %hi(D_0069EF90)
-    /* 8D498 0018D318 90EF248C */  lw         $a0, %lo(D_0069EF90)($at)
+    /* 8D494 0018D314 6A00013C */  lui        $at, %hi(BriefMessages__9CMessages)
+    /* 8D498 0018D318 90EF248C */  lw         $a0, %lo(BriefMessages__9CMessages)($at)
     /* 8D49C 0018D31C 6A00013C */  lui        $at, %hi(D_0069EFA0)
     /* 8D4A0 0018D320 A0EF258C */  lw         $a1, %lo(D_0069EFA0)($at)
     /* 8D4A4 0018D324 6A00013C */  lui        $at, %hi(D_0069EFA4)
@@ -168,7 +168,7 @@ glabel func_0018D0F0
     /* 8D4C4 0018D344 6A00013C */  lui        $at, %hi(D_0069EFB4)
     /* 8D4C8 0018D348 B4EF2A8C */  lw         $t2, %lo(D_0069EFB4)($at)
     /* 8D4CC 0018D34C 6A00013C */  lui        $at, %hi(D_0069EFB8)
-    /* 8D4D0 0018D350 9C30060C */  jal        func_0018C270
+    /* 8D4D0 0018D350 9C30060C */  jal        AddToPreviousBriefArray__9CMessagesFPciiiiiiPc
     /* 8D4D4 0018D354 B8EF2B8C */   lw        $t3, %lo(D_0069EFB8)($at)
   .L0018D358:
     /* 8D4D8 0018D358 03000010 */  b          .L0018D368

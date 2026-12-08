@@ -21,7 +21,7 @@ glabel func_003E1FF0
     /* 2E2190 003E2010 2D88C000 */  daddu      $s1, $a2, $zero
     /* 2E2194 003E2014 2D80E000 */  daddu      $s0, $a3, $zero
     /* 2E2198 003E2018 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2E219C 003E201C 1073060C */  jal        func_0019CC40
+    /* 2E219C 003E201C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E21A0 003E2020 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 2E21A4 003E2024 08004010 */  beqz       $v0, .L003E2048
     /* 2E21A8 003E2028 8900013C */   lui       $at, %hi(D_0088D83D)
@@ -92,7 +92,7 @@ glabel func_003E1FF0
     /* 2E2298 003E2118 2D300000 */  daddu      $a2, $zero, $zero
     /* 2E229C 003E211C 2D380000 */  daddu      $a3, $zero, $zero
     /* 2E22A0 003E2120 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2E22A4 003E2124 48B00B0C */  jal        func_002EC120
+    /* 2E22A4 003E2124 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2E22A8 003E2128 2D480000 */   daddu     $t1, $zero, $zero
     /* 2E22AC 003E212C 43000010 */  b          .L003E223C
     /* 2E22B0 003E2130 5000BFDF */   ld        $ra, 0x50($sp)
@@ -121,7 +121,7 @@ glabel func_003E1FF0
     /* 2E2308 003E2188 2D300000 */  daddu      $a2, $zero, $zero
     /* 2E230C 003E218C 2D380000 */  daddu      $a3, $zero, $zero
     /* 2E2310 003E2190 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2E2314 003E2194 48B00B0C */  jal        func_002EC120
+    /* 2E2314 003E2194 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2E2318 003E2198 2D480000 */   daddu     $t1, $zero, $zero
     /* 2E231C 003E219C 26000010 */  b          .L003E2238
     /* 2E2320 003E21A0 00000000 */   nop
@@ -144,7 +144,7 @@ glabel func_003E1FF0
     /* 2E2360 003E21E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 2E2364 003E21E4 2D380000 */  daddu      $a3, $zero, $zero
     /* 2E2368 003E21E8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2E236C 003E21EC 48B00B0C */  jal        func_002EC120
+    /* 2E236C 003E21EC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2E2370 003E21F0 2D480000 */   daddu     $t1, $zero, $zero
     /* 2E2374 003E21F4 10000010 */  b          .L003E2238
     /* 2E2378 003E21F8 00000000 */   nop
@@ -157,7 +157,7 @@ glabel func_003E1FF0
     /* 2E238C 003E220C 2D300000 */  daddu      $a2, $zero, $zero
     /* 2E2390 003E2210 2D380000 */  daddu      $a3, $zero, $zero
     /* 2E2394 003E2214 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2E2398 003E2218 48B00B0C */  jal        func_002EC120
+    /* 2E2398 003E2218 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2E239C 003E221C 2D480000 */   daddu     $t1, $zero, $zero
     /* 2E23A0 003E2220 05000010 */  b          .L003E2238
     /* 2E23A4 003E2224 00000000 */   nop

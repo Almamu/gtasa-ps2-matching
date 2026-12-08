@@ -46,7 +46,7 @@ glabel func_001C8280
     /* C8480 001C8300 0000518E */  lw         $s1, 0x0($s2)
     /* C8484 001C8304 74003412 */  beq        $s1, $s4, .L001C84D8
     /* C8488 001C8308 0400528E */   lw        $s2, 0x4($s2)
-    /* C848C 001C830C BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* C848C 001C830C BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* C8490 001C8310 2C002396 */  lhu        $v1, 0x2C($s1)
     /* C8494 001C8314 70006410 */  beq        $v1, $a0, .L001C84D8
     /* C8498 001C8318 00000000 */   nop

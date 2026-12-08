@@ -28,14 +28,14 @@ glabel func_0044B540
     /* 34B6F4 0044B574 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 34B6F8 0044B578 300000E6 */  swc1       $f0, 0x30($s0)
     /* 34B6FC 0044B57C 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 34B700 0044B580 B42D110C */  jal        func_0044B6D0
+    /* 34B700 0044B580 B42D110C */  jal        ComputeDetourTarget__25CTaskComplexWalkRoundFireFRC4CPedR7CVector
     /* 34B704 0044B584 340000E6 */   swc1      $f0, 0x34($s0)
     /* 34B708 0044B588 A4F20F0C */  jal        func_003FCA90
     /* 34B70C 0044B58C 30000424 */   addiu     $a0, $zero, 0x30
     /* 34B710 0044B590 09004010 */  beqz       $v0, .L0044B5B8
-    /* 34B714 0044B594 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 34B714 0044B594 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 34B718 0044B598 0C00058E */  lw         $a1, 0xC($s0)
-    /* 34B71C 0044B59C F0122CC4 */  lwc1       $f12, %lo(D_006512F0)($at)
+    /* 34B71C 0044B59C F0122CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 34B720 0044B5A0 2D204000 */  daddu      $a0, $v0, $zero
     /* 34B724 0044B5A4 2000A627 */  addiu      $a2, $sp, 0x20
     /* 34B728 0044B5A8 2D380000 */  daddu      $a3, $zero, $zero

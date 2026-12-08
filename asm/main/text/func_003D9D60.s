@@ -17,8 +17,8 @@ glabel func_003D9D60
     /* 2D9EF0 003D9D70 7043050C */  jal        func_00150DC0
     /* 2D9EF4 003D9D74 2D808000 */   daddu     $s0, $a0, $zero
     /* 2D9EF8 003D9D78 22000386 */  lh         $v1, 0x22($s0)
-    /* 2D9EFC 003D9D7C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 2D9F00 003D9D80 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2D9EFC 003D9D7C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2D9F00 003D9D80 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2D9F04 003D9D84 80180300 */  sll        $v1, $v1, 2
     /* 2D9F08 003D9D88 21104300 */  addu       $v0, $v0, $v1
     /* 2D9F0C 003D9D8C 0000428C */  lw         $v0, 0x0($v0)
@@ -184,7 +184,7 @@ glabel func_003D9D60
     /* 2DA164 003D9FE4 01000724 */   addiu     $a3, $zero, 0x1
   .L003D9FE8:
     /* 2DA168 003D9FE8 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2DA16C 003D9FEC E83A040C */  jal        func_0010EBA0
+    /* 2DA16C 003D9FEC E83A040C */  jal        __dt__7CMatrixFv
     /* 2DA170 003D9FF0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2DA174 003D9FF4 2000BFDF */  ld         $ra, 0x20($sp)
     /* 2DA178 003D9FF8 1000B17B */  lq         $s1, 0x10($sp)

@@ -90,7 +90,7 @@ glabel func_0012CB50
     /* 2CE04 0012CC84 01201546 */  sub.s      $f0, $f4, $f21
     /* 2CE08 0012CC88 6400A0E7 */  swc1       $f0, 0x64($sp)
     /* 2CE0C 0012CC8C 01181446 */  sub.s      $f0, $f3, $f20
-    /* 2CE10 0012CC90 1840040C */  jal        func_00110060
+    /* 2CE10 0012CC90 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 2CE14 0012CC94 6800A0E7 */   swc1      $f0, 0x68($sp)
     /* 2CE18 0012CC98 7000A1C7 */  lwc1       $f1, 0x70($sp)
     /* 2CE1C 0012CC9C 8400B127 */  addiu      $s1, $sp, 0x84

@@ -114,16 +114,16 @@ glabel func_001BEB80
     /* BEE80 001BED00 99002010 */  beqz       $at, .L001BEF68
     /* BEE84 001BED04 00000000 */   nop
   .L001BED08:
-    /* BEE88 001BED08 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* BEE8C 001BED0C 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* BEE88 001BED08 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* BEE8C 001BED0C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* BEE90 001BED10 1003A527 */  addiu      $a1, $sp, 0x310
     /* BEE94 001BED14 C0038627 */  addiu      $a2, $gp, %gp_rel(D_0066B5B0)
     /* BEE98 001BED18 C8038727 */  addiu      $a3, $gp, %gp_rel(D_0066B5B8)
     /* BEE9C 001BED1C A0A5070C */  jal        func_001E9680
     /* BEEA0 001BED20 01000824 */   addiu     $t0, $zero, 0x1
-    /* BEEA4 001BED24 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* BEEA4 001BED24 6A00043C */  lui        $a0, %hi(ThePaths)
     /* BEEA8 001BED28 1003A527 */  addiu      $a1, $sp, 0x310
-    /* BEEAC 001BED2C 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* BEEAC 001BED2C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* BEEB0 001BED30 D0038627 */  addiu      $a2, $gp, %gp_rel(D_0066B5C0)
     /* BEEB4 001BED34 D8038727 */  addiu      $a3, $gp, %gp_rel(D_0066B5C8)
     /* BEEB8 001BED38 A0A5070C */  jal        func_001E9680
@@ -263,13 +263,13 @@ glabel func_001BEB80
     /* BF0CC 001BEF4C 04004014 */  bnez       $v0, .L001BEF60
     /* BF0D0 001BEF50 01000224 */   addiu     $v0, $zero, 0x1
     /* BF0D4 001BEF54 04000010 */  b          .L001BEF68
-    /* BF0D8 001BEF58 480382A3 */   sb        $v0, %gp_rel(D_0066B538)($gp)
+    /* BF0D8 001BEF58 480382A3 */   sb        $v0, %gp_rel(m_bMoreCarsAndFewerPeds__11CPopulation)($gp)
     /* BF0DC 001BEF5C 00000000 */  nop
   .L001BEF60:
-    /* BF0E0 001BEF60 480380A3 */  sb         $zero, %gp_rel(D_0066B538)($gp)
+    /* BF0E0 001BEF60 480380A3 */  sb         $zero, %gp_rel(m_bMoreCarsAndFewerPeds__11CPopulation)($gp)
     /* BF0E4 001BEF64 00000000 */  nop
   .L001BEF68:
-    /* BF0E8 001BEF68 D240150C */  jal        func_00550348
+    /* BF0E8 001BEF68 D240150C */  jal        rand
     /* BF0EC 001BEF6C 00000000 */   nop
     /* BF0F0 001BEF70 0F004330 */  andi       $v1, $v0, 0xF
     /* BF0F4 001BEF74 04000224 */  addiu      $v0, $zero, 0x4
@@ -277,16 +277,16 @@ glabel func_001BEB80
     /* BF0FC 001BEF7C 00000000 */   nop
     /* BF100 001BEF80 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* BF104 001BEF84 01000B24 */  addiu      $t3, $zero, 0x1
-    /* BF108 001BEF88 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* BF108 001BEF88 6A00053C */  lui        $a1, %hi(ThePaths)
     /* BF10C 001BEF8C 0000ABFF */  sd         $t3, 0x0($sp)
     /* BF110 001BEF90 00608244 */  mtc1       $v0, $f12
     /* BF114 001BEF94 5803A427 */  addiu      $a0, $sp, 0x358
-    /* BF118 001BEF98 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* BF118 001BEF98 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* BF11C 001BEF9C 1003A627 */  addiu      $a2, $sp, 0x310
     /* BF120 001BEFA0 2D380000 */  daddu      $a3, $zero, $zero
     /* BF124 001BEFA4 2D400000 */  daddu      $t0, $zero, $zero
     /* BF128 001BEFA8 2D480000 */  daddu      $t1, $zero, $zero
-    /* BF12C 001BEFAC C8A3070C */  jal        func_001E8F20
+    /* BF12C 001BEFAC C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* BF130 001BEFB0 2D500000 */   daddu     $t2, $zero, $zero
     /* BF134 001BEFB4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* BF138 001BEFB8 5803A397 */  lhu        $v1, 0x358($sp)
@@ -298,7 +298,7 @@ glabel func_001BEB80
     /* BF150 001BEFD0 6A03A2A7 */   sh        $v0, 0x36A($sp)
     /* BF154 001BEFD4 00000000 */  nop
   .L001BEFD8:
-    /* BF158 001BEFD8 D240150C */  jal        func_00550348
+    /* BF158 001BEFD8 D240150C */  jal        rand
     /* BF15C 001BEFDC 00000000 */   nop
     /* BF160 001BEFE0 03004230 */  andi       $v0, $v0, 0x3
     /* BF164 001BEFE4 0E004010 */  beqz       $v0, .L001BF020
@@ -393,14 +393,14 @@ glabel func_001BEB80
     /* BF2AC 001BF12C 21884300 */  addu       $s1, $v0, $v1
     /* BF2B0 001BF130 18002292 */  lbu        $v0, 0x18($s1)
     /* BF2B4 001BF134 0F005E30 */  andi       $fp, $v0, 0xF
-    /* BF2B8 001BF138 D240150C */  jal        func_00550348
+    /* BF2B8 001BF138 D240150C */  jal        rand
     /* BF2BC 001BF13C B0039EAF */   sw        $fp, %gp_rel(D_0066B5A0)($gp)
     /* BF2C0 001BF140 B003838F */  lw         $v1, %gp_rel(D_0066B5A0)($gp)
     /* BF2C4 001BF144 1A004300 */  div        $zero, $v0, $v1
     /* BF2C8 001BF148 00000000 */  nop
     /* BF2CC 001BF14C 00000000 */  nop
     /* BF2D0 001BF150 10100000 */  mfhi       $v0
-    /* BF2D4 001BF154 D240150C */  jal        func_00550348
+    /* BF2D4 001BF154 D240150C */  jal        rand
     /* BF2D8 001BF158 B40382AF */   sw        $v0, %gp_rel(D_0066B5A4)($gp)
     /* BF2DC 001BF15C 10004230 */  andi       $v0, $v0, 0x10
     /* BF2E0 001BF160 05004010 */  beqz       $v0, .L001BF178
@@ -1418,7 +1418,7 @@ glabel func_001BEB80
   .L001C0058:
     /* C01D8 001C0058 AD00A010 */  beqz       $a1, .L001C0310
     /* C01DC 001C005C 00000000 */   nop
-    /* C01E0 001C0060 D240150C */  jal        func_00550348
+    /* C01E0 001C0060 D240150C */  jal        rand
     /* C01E4 001C0064 00000000 */   nop
     /* C01E8 001C0068 08004230 */  andi       $v0, $v0, 0x8
     /* C01EC 001C006C 0A004010 */  beqz       $v0, .L001C0098
@@ -1482,9 +1482,9 @@ glabel func_001BEB80
     /* C02CC 001C014C 0000C38C */  lw         $v1, 0x0($a2)
     /* C02D0 001C0150 09004010 */  beqz       $v0, .L001C0178
     /* C02D4 001C0154 21306400 */   addu      $a2, $v1, $a0
-    /* C02D8 001C0158 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* C02D8 001C0158 6A00043C */  lui        $a0, %hi(ThePaths)
     /* C02DC 001C015C BCA9070C */  jal        func_001EA6F0
-    /* C02E0 001C0160 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* C02E0 001C0160 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* C02E4 001C0164 04004010 */  beqz       $v0, .L001C0178
     /* C02E8 001C0168 00000000 */   nop
     /* C02EC 001C016C 6600C016 */  bnez       $s6, .L001C0308
@@ -1592,7 +1592,7 @@ glabel func_001BEB80
     /* C0468 001C02E8 6000053C */  lui        $a1, %hi(D_005F91C0)
     /* C046C 001C02EC 00006696 */  lhu        $a2, 0x0($s3)
     /* C0470 001C02F0 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* C0474 001C02F4 0444150C */  jal        func_00551010
+    /* C0474 001C02F4 0444150C */  jal        sprintf
     /* C0478 001C02F8 C091A524 */   addiu     $a1, $a1, %lo(D_005F91C0)
     /* C047C 001C02FC 5C000010 */  b          .L001C0470
     /* C0480 001C0300 01000224 */   addiu     $v0, $zero, 0x1

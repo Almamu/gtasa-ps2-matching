@@ -68,15 +68,15 @@ glabel func_0013EF50
     /* 3F1A0 0013F020 E000A627 */  addiu      $a2, $sp, 0xE0
     /* 3F1A4 0013F024 A423120C */  jal        func_00488E90
     /* 3F1A8 0013F028 D000A727 */   addiu     $a3, $sp, 0xD0
-    /* 3F1AC 0013F02C 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 3F1AC 0013F02C 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 3F1B0 0013F030 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 3F1B4 0013F034 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 3F1B4 0013F034 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 3F1B8 0013F038 C000A627 */  addiu      $a2, $sp, 0xC0
     /* 3F1BC 0013F03C 6000A727 */  addiu      $a3, $sp, 0x60
     /* 3F1C0 0013F040 2D400000 */  daddu      $t0, $zero, $zero
     /* 3F1C4 0013F044 C000A0AF */  sw         $zero, 0xC0($sp)
     /* 3F1C8 0013F048 C400A0AF */  sw         $zero, 0xC4($sp)
-    /* 3F1CC 0013F04C 88510F0C */  jal        func_003D4620
+    /* 3F1CC 0013F04C 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 3F1D0 0013F050 C800A0AF */   sw        $zero, 0xC8($sp)
     /* 3F1D4 0013F054 180002AE */  sw         $v0, 0x18($s0)
     /* 3F1D8 0013F058 1800048E */  lw         $a0, 0x18($s0)
@@ -84,7 +84,7 @@ glabel func_0013EF50
     /* 3F1E0 0013F060 00000000 */   nop
     /* 3F1E4 0013F064 C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 3F1E8 0013F068 00000000 */   nop
-    /* 3F1EC 0013F06C 80550F0C */  jal        func_003D5600
+    /* 3F1EC 0013F06C 80550F0C */  jal        Play__10FxSystem_cFv
     /* 3F1F0 0013F070 1800048E */   lw        $a0, 0x18($s0)
     /* 3F1F4 0013F074 1800048E */  lw         $a0, 0x18($s0)
     /* 3F1F8 0013F078 805A0F0C */  jal        SetMustCreatePrts__10FxSystem_cFUc
@@ -113,7 +113,7 @@ glabel func_0013EF50
     /* 3F250 0013F0D0 03000010 */  b          .L0013F0E0
     /* 3F254 0013F0D4 00000000 */   nop
   .L0013F0D8:
-    /* 3F258 0013F0D8 3CFC040C */  jal        func_0013F0F0
+    /* 3F258 0013F0D8 3CFC040C */  jal        StopWeaponEffect__7CWeaponFv
     /* 3F25C 0013F0DC 00000000 */   nop
   .L0013F0E0:
     /* 3F260 0013F0E0 1000BFDF */  ld         $ra, 0x10($sp)

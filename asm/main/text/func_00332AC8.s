@@ -38,7 +38,7 @@ glabel func_00332AC8
     /* 232CAC 00332B2C 2D208002 */  daddu      $a0, $s4, $zero
   .L00332B30:
     /* 232CB0 00332B30 2D28A003 */  daddu      $a1, $sp, $zero
-    /* 232CB4 00332B34 CEDE0C0C */  jal        func_00337B38
+    /* 232CB4 00332B34 CEDE0C0C */  jal        RwStreamRead
     /* 232CB8 00332B38 0C000624 */   addiu     $a2, $zero, 0xC
     /* 232CBC 00332B3C 0C004238 */  xori       $v0, $v0, 0xC
     /* 232CC0 00332B40 0B004010 */  beqz       $v0, .L00332B70

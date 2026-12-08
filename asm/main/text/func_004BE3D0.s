@@ -22,11 +22,11 @@ glabel func_004BE3D0
     /* 3BE574 004BE3F4 50CE090C */  jal        func_00273940
     /* 3BE578 004BE3F8 2D202002 */   daddu     $a0, $s1, $zero
     /* 3BE57C 004BE3FC 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3BE580 004BE400 4C90090C */  jal        func_00264130
+    /* 3BE580 004BE400 4C90090C */  jal        FindPlayerPed__Fi
     /* 3BE584 004BE404 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3BE588 004BE408 8500053C */  lui        $a1, %hi(D_00856620)
-    /* 3BE58C 004BE40C 201480AF */  sw         $zero, %gp_rel(D_0066C610)($gp)
-    /* 3BE590 004BE410 2066A524 */  addiu      $a1, $a1, %lo(D_00856620)
+    /* 3BE588 004BE408 8500053C */  lui        $a1, %hi(ms_visibleEntityList__17CEntryExitManager)
+    /* 3BE58C 004BE40C 201480AF */  sw         $zero, %gp_rel(ms_numVisibleEntities__17CEntryExitManager)($gp)
+    /* 3BE590 004BE410 2066A524 */  addiu      $a1, $a1, %lo(ms_visibleEntityList__17CEntryExitManager)
     /* 3BE594 004BE414 12000010 */  b          .L004BE460
     /* 3BE598 004BE418 0D000424 */   addiu     $a0, $zero, 0xD
     /* 3BE59C 004BE41C 00000000 */  nop
@@ -40,9 +40,9 @@ glabel func_004BE3D0
     /* 3BE5B8 004BE438 80180700 */   sll       $v1, $a3, 2
     /* 3BE5BC 004BE43C 2118A300 */  addu       $v1, $a1, $v1
     /* 3BE5C0 004BE440 000068AC */  sw         $t0, 0x0($v1)
-    /* 3BE5C4 004BE444 2014838F */  lw         $v1, %gp_rel(D_0066C610)($gp)
+    /* 3BE5C4 004BE444 2014838F */  lw         $v1, %gp_rel(ms_numVisibleEntities__17CEntryExitManager)($gp)
     /* 3BE5C8 004BE448 01006324 */  addiu      $v1, $v1, 0x1
-    /* 3BE5CC 004BE44C 201483AF */  sw         $v1, %gp_rel(D_0066C610)($gp)
+    /* 3BE5CC 004BE44C 201483AF */  sw         $v1, %gp_rel(ms_numVisibleEntities__17CEntryExitManager)($gp)
     /* 3BE5D0 004BE450 0000238E */  lw         $v1, 0x0($s1)
     /* 3BE5D4 004BE454 2F0064A0 */  sb         $a0, 0x2F($v1)
   .L004BE458:
@@ -53,13 +53,13 @@ glabel func_004BE3D0
     /* 3BE5E4 004BE464 01006338 */  xori       $v1, $v1, 0x1
     /* 3BE5E8 004BE468 05006014 */  bnez       $v1, .L004BE480
     /* 3BE5EC 004BE46C FFFF1026 */   addiu     $s0, $s0, -0x1
-    /* 3BE5F0 004BE470 2014878F */  lw         $a3, %gp_rel(D_0066C610)($gp)
+    /* 3BE5F0 004BE470 2014878F */  lw         $a3, %gp_rel(ms_numVisibleEntities__17CEntryExitManager)($gp)
     /* 3BE5F4 004BE474 2000E328 */  slti       $v1, $a3, 0x20
     /* 3BE5F8 004BE478 E9FF6014 */  bnez       $v1, .L004BE420
     /* 3BE5FC 004BE47C 00000000 */   nop
   .L004BE480:
     /* 3BE600 004BE480 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
-    /* 3BE604 004BE484 241483AF */  sw         $v1, %gp_rel(D_0066C614)($gp)
+    /* 3BE604 004BE484 241483AF */  sw         $v1, %gp_rel(ms_oldAreaCode__17CEntryExitManager)($gp)
     /* 3BE608 004BE488 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3BE60C 004BE48C 1000B17B */  lq         $s1, 0x10($sp)
     /* 3BE610 004BE490 0000B07B */  lq         $s0, 0x0($sp)

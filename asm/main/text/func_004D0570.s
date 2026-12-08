@@ -74,7 +74,7 @@ glabel func_004D0570
     /* 3D07DC 004D065C 25104300 */  or         $v0, $v0, $v1
     /* 3D07E0 004D0660 AF0462A2 */  sb         $v0, 0x4AF($s3)
     /* 3D07E4 004D0664 D4076586 */  lh         $a1, 0x7D4($s3)
-    /* 3D07E8 004D0668 4C43130C */  jal        func_004D0D30
+    /* 3D07E8 004D0668 4C43130C */  jal        RemoveFromWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
     /* 3D07EC 004D066C D4077026 */   addiu     $s0, $s3, 0x7D4
     /* 3D07F0 004D0670 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3D07F4 004D0674 0C000010 */  b          .L004D06A8

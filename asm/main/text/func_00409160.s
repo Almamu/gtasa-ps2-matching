@@ -172,10 +172,10 @@ glabel func_00409160
     /* 30952C 004093AC 0C0022AE */  sw         $v0, 0xC($s1)
   .L004093B0:
     /* 309530 004093B0 0C00248E */  lw         $a0, 0xC($s1)
-    /* 309534 004093B4 4100053C */  lui        $a1, %hi(func_004093E0)
+    /* 309534 004093B4 4100053C */  lui        $a1, %hi(FinishAnimThrowProjectileCB__26CTaskSimpleThrowProjectileFP21CAnimBlendAssociationPv)
     /* 309538 004093B8 2D302002 */  daddu      $a2, $s1, $zero
     /* 30953C 004093BC D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
-    /* 309540 004093C0 E093A524 */   addiu     $a1, $a1, %lo(func_004093E0)
+    /* 309540 004093C0 E093A524 */   addiu     $a1, $a1, %lo(FinishAnimThrowProjectileCB__26CTaskSimpleThrowProjectileFP21CAnimBlendAssociationPv)
     /* 309544 004093C4 2000BFDF */  ld         $ra, 0x20($sp)
     /* 309548 004093C8 1000B17B */  lq         $s1, 0x10($sp)
     /* 30954C 004093CC 0000B07B */  lq         $s0, 0x0($sp)

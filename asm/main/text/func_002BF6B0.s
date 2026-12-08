@@ -13,8 +13,8 @@ glabel func_002BF6B0
     /* 1BF830 002BF6B0 2A08A000 */  slt        $at, $a1, $zero
     /* 1BF834 002BF6B4 3A002014 */  bnez       $at, .L002BF7A0
     /* 1BF838 002BF6B8 2D600000 */   daddu     $t4, $zero, $zero
-    /* 1BF83C 002BF6BC 440C8A8F */  lw         $t2, %gp_rel(D_0066BE34)($gp)
-    /* 1BF840 002BF6C0 400C8987 */  lh         $t1, %gp_rel(D_0066BE30)($gp)
+    /* 1BF83C 002BF6BC 440C8A8F */  lw         $t2, %gp_rel(WeatherTypeInList__8CWeather)($gp)
+    /* 1BF840 002BF6C0 400C8987 */  lh         $t1, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* 1BF844 002BF6C4 04000824 */  addiu      $t0, $zero, 0x4
     /* 1BF848 002BF6C8 03000724 */  addiu      $a3, $zero, 0x3
     /* 1BF84C 002BF6CC 02000624 */  addiu      $a2, $zero, 0x2

@@ -38,7 +38,7 @@ glabel func_004FA9B0
     /* 3FAB90 004FAA10 04001026 */   addiu     $s0, $s0, 0x4
     /* 3FAB94 004FAA14 00000000 */  nop
   .L004FAA18:
-    /* 3FAB98 004FAA18 F806040C */  jal        func_00101BE0
+    /* 3FAB98 004FAA18 F806040C */  jal        __dla__FPv
     /* 3FAB9C 004FAA1C 1000448E */   lw        $a0, 0x10($s2)
     /* 3FABA0 004FAA20 000B6426 */  addiu      $a0, $s3, 0xB00
     /* 3FABA4 004FAA24 2D284002 */  daddu      $a1, $s2, $zero

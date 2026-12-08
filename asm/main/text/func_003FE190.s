@@ -16,7 +16,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE31C 003FE19C 1000B17F */  sq         $s1, 0x10($sp)
     /* 2FE320 003FE1A0 2D908000 */  daddu      $s2, $a0, $zero
     /* 2FE324 003FE1A4 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 2FE328 003FE1A8 D240150C */  jal        func_00550348
+    /* 2FE328 003FE1A8 D240150C */  jal        rand
     /* 2FE32C 003FE1AC 0000B07F */   sq        $s0, 0x0($sp)
     /* 2FE330 003FE1B0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2FE334 003FE1B4 8047033C */  lui        $v1, (0x47800000 >> 16)

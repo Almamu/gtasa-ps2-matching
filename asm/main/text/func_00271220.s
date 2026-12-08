@@ -11,9 +11,9 @@ nonmatching func_00271220, 0x130
 
 glabel func_00271220
     /* 1713A0 00271220 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 1713A4 00271224 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 1713A4 00271224 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1713A8 00271228 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1713AC 0027122C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1713AC 0027122C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1713B0 00271230 0000B07F */  sq         $s0, 0x0($sp)
     /* 1713B4 00271234 22008584 */  lh         $a1, 0x22($a0)
     /* 1713B8 00271238 80280500 */  sll        $a1, $a1, 2

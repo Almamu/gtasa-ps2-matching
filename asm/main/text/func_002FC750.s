@@ -313,7 +313,7 @@ glabel func_002FC750
     /* 1FCD1C 002FCB9C 01000524 */   addiu     $a1, $zero, 0x1
   .L002FCBA0:
     /* 1FCD20 002FCBA0 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 1FCD24 002FCBA4 E83A040C */  jal        func_0010EBA0
+    /* 1FCD24 002FCBA4 E83A040C */  jal        __dt__7CMatrixFv
     /* 1FCD28 002FCBA8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1FCD2C 002FCBAC 00000000 */  nop
   .L002FCBB0:
@@ -528,10 +528,10 @@ glabel func_002FC750
     /* 1FD04C 002FCECC 00000000 */  nop
   .L002FCED0:
     /* 1FD050 002FCED0 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 1FD054 002FCED4 E83A040C */  jal        func_0010EBA0
+    /* 1FD054 002FCED4 E83A040C */  jal        __dt__7CMatrixFv
     /* 1FD058 002FCED8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1FD05C 002FCEDC 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 1FD060 002FCEE0 E83A040C */  jal        func_0010EBA0
+    /* 1FD060 002FCEE0 E83A040C */  jal        __dt__7CMatrixFv
     /* 1FD064 002FCEE4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L002FCEE8:
     /* 1FD068 002FCEE8 3000BFDF */  ld         $ra, 0x30($sp)

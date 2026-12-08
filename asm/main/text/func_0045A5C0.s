@@ -63,7 +63,7 @@ glabel func_0045A5C0
     /* 35A7FC 0045A67C 00608344 */  mtc1       $v1, $f12
     /* 35A800 0045A680 2D280000 */  daddu      $a1, $zero, $zero
     /* 35A804 0045A684 2D300000 */  daddu      $a2, $zero, $zero
-    /* 35A808 0045A688 F062100C */  jal        func_00418BC0
+    /* 35A808 0045A688 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 35A80C 0045A68C 2D380000 */   daddu     $a3, $zero, $zero
     /* 35A810 0045A690 2B000010 */  b          .L0045A740
     /* 35A814 0045A694 3000BFDF */   ld        $ra, 0x30($sp)

@@ -14,7 +14,7 @@ glabel func_0010E870
     /* E9F4 0010E874 1000BFFF */  sd         $ra, 0x10($sp)
     /* E9F8 0010E878 0000B07F */  sq         $s0, 0x0($sp)
     /* E9FC 0010E87C 2D808000 */  daddu      $s0, $a0, $zero
-    /* EA00 0010E880 C005040C */  jal        func_00101700
+    /* EA00 0010E880 C005040C */  jal        __nw__FUi
     /* EA04 0010E884 14000424 */   addiu     $a0, $zero, 0x14
     /* EA08 0010E888 2D204000 */  daddu      $a0, $v0, $zero
     /* EA0C 0010E88C 04008010 */  beqz       $a0, .L0010E8A0
@@ -23,7 +23,7 @@ glabel func_0010E870
     /* EA18 0010E898 00000000 */   nop
     /* EA1C 0010E89C 2D204000 */  daddu      $a0, $v0, $zero
   .L0010E8A0:
-    /* EA20 0010E8A0 C800838F */  lw         $v1, %gp_rel(D_0066B2B8)($gp)
+    /* EA20 0010E8A0 C800838F */  lw         $v1, %gp_rel(ClumpOffset)($gp)
     /* EA24 0010E8A4 21180302 */  addu       $v1, $s0, $v1
     /* EA28 0010E8A8 000064AC */  sw         $a0, 0x0($v1)
     /* EA2C 0010E8AC 1000BFDF */  ld         $ra, 0x10($sp)

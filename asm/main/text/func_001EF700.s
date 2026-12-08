@@ -195,16 +195,16 @@ glabel func_001EF700
     /* EFB20 001EF9A0 04002925 */  addiu      $t1, $t1, 0x4
     /* EFB24 001EF9A4 6EFFA014 */  bnez       $a1, .L001EF760
     /* EFB28 001EF9A8 40000825 */   addiu     $t0, $t0, 0x40
-    /* EFB2C 001EF9AC E001040C */  jal        func_00100780
+    /* EFB2C 001EF9AC E001040C */  jal        Free__10CMemoryMgrFPv
     /* EFB30 001EF9B0 0409048E */   lw        $a0, 0x904($s0)
     /* EFB34 001EF9B4 040900AE */  sw         $zero, 0x904($s0)
-    /* EFB38 001EF9B8 E001040C */  jal        func_00100780
+    /* EFB38 001EF9B8 E001040C */  jal        Free__10CMemoryMgrFPv
     /* EFB3C 001EF9BC 440B048E */   lw        $a0, 0xB44($s0)
     /* EFB40 001EF9C0 440B00AE */  sw         $zero, 0xB44($s0)
-    /* EFB44 001EF9C4 E001040C */  jal        func_00100780
+    /* EFB44 001EF9C4 E001040C */  jal        Free__10CMemoryMgrFPv
     /* EFB48 001EF9C8 640C048E */   lw        $a0, 0xC64($s0)
     /* EFB4C 001EF9CC 640C00AE */  sw         $zero, 0xC64($s0)
-    /* EFB50 001EF9D0 E001040C */  jal        func_00100780
+    /* EFB50 001EF9D0 E001040C */  jal        Free__10CMemoryMgrFPv
     /* EFB54 001EF9D4 840D048E */   lw        $a0, 0xD84($s0)
     /* EFB58 001EF9D8 840D00AE */  sw         $zero, 0xD84($s0)
     /* EFB5C 001EF9DC A41000AE */  sw         $zero, 0x10A4($s0)

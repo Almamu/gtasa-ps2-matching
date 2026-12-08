@@ -11,9 +11,9 @@ nonmatching func_003C6E10, 0x11C
 
 glabel func_003C6E10
     /* 2C6F90 003C6E10 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 2C6F94 003C6E14 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 2C6F94 003C6E14 6A00043C */  lui        $a0, %hi(TheText)
     /* 2C6F98 003C6E18 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2C6F9C 003C6E1C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
+    /* 2C6F9C 003C6E1C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 2C6FA0 003C6E20 E437060C */  jal        func_0018DF90
     /* 2C6FA4 003C6E24 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C6FA8 003C6E28 B47B040C */  jal        SortOutCollisionAfterLoad__10CCollisionFv
@@ -77,9 +77,9 @@ glabel func_003C6E10
     /* 2C7078 003C6EF8 00000000 */   nop
     /* 2C707C 003C6EFC 688B140C */  jal        func_00522DA0
     /* 2C7080 003C6F00 00000000 */   nop
-    /* 2C7084 003C6F04 B4168493 */  lbu        $a0, %gp_rel(D_0066C8A4)($gp)
-    /* 2C7088 003C6F08 D8510A0C */  jal        func_00294760
-    /* 2C708C 003C6F0C B81680A3 */   sb        $zero, %gp_rel(D_0066C8A8)($gp)
+    /* 2C7084 003C6F04 B4168493 */  lbu        $a0, %gp_rel(bGangWarsActive__9CGangWars)($gp)
+    /* 2C7088 003C6F08 D8510A0C */  jal        FillZonesWithGangColours__9CTheZonesFb
+    /* 2C708C 003C6F0C B81680A3 */   sb        $zero, %gp_rel(bTrainingMission__9CGangWars)($gp)
     /* 2C7090 003C6F10 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 2C7094 003C6F14 A8CB8427 */  addiu      $a0, $gp, %gp_rel(D_00667D98)
     /* 2C7098 003C6F18 A01A0F0C */  jal        func_003C6A80

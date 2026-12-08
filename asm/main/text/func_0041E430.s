@@ -19,15 +19,15 @@ glabel func_0041E430
     /* 31E5C8 0041E448 D805A38C */  lw         $v1, 0x5D8($a1)
     /* 31E5CC 0041E44C 1E006214 */  bne        $v1, $v0, .L0041E4C8
     /* 31E5D0 0041E450 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31E5D4 0041E454 5C90090C */  jal        func_00264170
+    /* 31E5D4 0041E454 5C90090C */  jal        FindPlayerWanted__Fi
     /* 31E5D8 0041E458 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 31E5DC 0041E45C 2C00428C */  lw         $v0, 0x2C($v0)
     /* 31E5E0 0041E460 19004010 */  beqz       $v0, .L0041E4C8
     /* 31E5E4 0041E464 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 31E5E8 0041E468 5C90090C */  jal        func_00264170
+    /* 31E5E8 0041E468 5C90090C */  jal        FindPlayerWanted__Fi
     /* 31E5EC 0041E46C 00000000 */   nop
     /* 31E5F0 0041E470 2D204000 */  daddu      $a0, $v0, $zero
-    /* 31E5F4 0041E474 34F4090C */  jal        func_0027D0D0
+    /* 31E5F4 0041E474 34F4090C */  jal        CanCopJoinPursuit__7CWantedCFP7CCopPed
     /* 31E5F8 0041E478 2D280002 */   daddu     $a1, $s0, $zero
     /* 31E5FC 0041E47C 12004010 */  beqz       $v0, .L0041E4C8
     /* 31E600 0041E480 00000000 */   nop

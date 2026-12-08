@@ -81,7 +81,7 @@ glabel func_003F8770
     /* 2F89E4 003F8864 240011AE */   sw        $s1, 0x24($s0)
   .L003F8868:
     /* 2F89E8 003F8868 0000028E */  lw         $v0, 0x0($s0)
-    /* 2F89EC 003F886C E404120C */  jal        func_00481390
+    /* 2F89EC 003F886C E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 2F89F0 003F8870 B404448C */   lw        $a0, 0x4B4($v0)
     /* 2F89F4 003F8874 10004014 */  bnez       $v0, .L003F88B8
     /* 2F89F8 003F8878 00000000 */   nop

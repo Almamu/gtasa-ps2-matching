@@ -51,7 +51,7 @@ glabel func_004C6B70
   .L004C6C04:
     /* 3C6D84 004C6C04 9040023C */  lui        $v0, (0x40900000 >> 16)
     /* 3C6D88 004C6C08 00A88244 */  mtc1       $v0, $f21
-    /* 3C6D8C 004C6C0C 1073060C */  jal        func_0019CC40
+    /* 3C6D8C 004C6C0C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C6D90 004C6C10 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C6D94 004C6C14 04004014 */  bnez       $v0, .L004C6C28
     /* 3C6D98 004C6C18 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_004C6B70
     /* 3C6DD8 004C6C58 3CD82290 */  lbu        $v0, %lo(D_0088D83C)($at)
     /* 3C6DDC 004C6C5C 0A004010 */  beqz       $v0, .L004C6C88
     /* 3C6DE0 004C6C60 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C6DE4 004C6C64 1073060C */  jal        func_0019CC40
+    /* 3C6DE4 004C6C64 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C6DE8 004C6C68 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C6DEC 004C6C6C 05004010 */  beqz       $v0, .L004C6C84
     /* 3C6DF0 004C6C70 00000000 */   nop

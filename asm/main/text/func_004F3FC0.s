@@ -19,7 +19,7 @@ glabel func_004F3FC0
     /* 3F4158 004F3FD8 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 3F415C 004F3FDC 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 3F4160 004F3FE0 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 3F4164 004F3FE4 EC14828F */  lw         $v0, %gp_rel(D_0066C6DC)($gp)
+    /* 3F4164 004F3FE4 EC14828F */  lw         $v0, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 3F4168 004F3FE8 0A004290 */  lbu        $v0, 0xA($v0)
     /* 3F416C 004F3FEC 05004004 */  bltz       $v0, .L004F4004
     /* 3F4170 004F3FF0 42180200 */   srl       $v1, $v0, 1
@@ -49,7 +49,7 @@ glabel func_004F3FC0
     /* 3F41C8 004F4048 13000010 */  b          .L004F4098
     /* 3F41CC 004F404C 00000000 */   nop
   .L004F4050:
-    /* 3F41D0 004F4050 EC14828F */  lw         $v0, %gp_rel(D_0066C6DC)($gp)
+    /* 3F41D0 004F4050 EC14828F */  lw         $v0, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 3F41D4 004F4054 0A004290 */  lbu        $v0, 0xA($v0)
     /* 3F41D8 004F4058 05004004 */  bltz       $v0, .L004F4070
     /* 3F41DC 004F405C 42180200 */   srl       $v1, $v0, 1
@@ -70,7 +70,7 @@ glabel func_004F3FC0
     /* 3F4210 004F4090 00000000 */  nop
     /* 3F4214 004F4094 83080046 */  div.s      $f2, $f1, $f0
   .L004F4098:
-    /* 3F4218 004F4098 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* 3F4218 004F4098 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 3F421C 004F409C FC1482E7 */  swc1       $f2, %gp_rel(D_0066C6EC)($gp)
     /* 3F4220 004F40A0 2D280000 */  daddu      $a1, $zero, $zero
     /* 3F4224 004F40A4 06000010 */  b          .L004F40C0
@@ -148,7 +148,7 @@ glabel func_004F3FC0
     /* 3F4320 004F41A0 041581E7 */  swc1       $f1, %gp_rel(D_0066C6F4)($gp)
     /* 3F4324 004F41A4 00000000 */  nop
   .L004F41A8:
-    /* 3F4328 004F41A8 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* 3F4328 004F41A8 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 3F432C 004F41AC 08000224 */  addiu      $v0, $zero, 0x8
     /* 3F4330 004F41B0 0F006390 */  lbu        $v1, 0xF($v1)
     /* 3F4334 004F41B4 1F006330 */  andi       $v1, $v1, 0x1F

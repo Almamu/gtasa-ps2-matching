@@ -16,8 +16,8 @@ glabel func_0048E110
     /* 38E29C 0048E11C 1000B17F */  sq         $s1, 0x10($sp)
     /* 38E2A0 0048E120 0000B07F */  sq         $s0, 0x0($sp)
     /* 38E2A4 0048E124 2D880000 */  daddu      $s1, $zero, $zero
-    /* 38E2A8 0048E128 8500103C */  lui        $s0, %hi(D_00849F30)
-    /* 38E2AC 0048E12C 309F1026 */  addiu      $s0, $s0, %lo(D_00849F30)
+    /* 38E2A8 0048E128 8500103C */  lui        $s0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
+    /* 38E2AC 0048E12C 309F1026 */  addiu      $s0, $s0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
   .L0048E130:
     /* 38E2B0 0048E130 0400058E */  lw         $a1, 0x4($s0)
     /* 38E2B4 0048E134 2D300000 */  daddu      $a2, $zero, $zero
@@ -92,7 +92,7 @@ glabel func_0048E110
     /* 38E3B0 0048E230 05000224 */  addiu      $v0, $zero, 0x5
     /* 38E3B4 0048E234 14006214 */  bne        $v1, $v0, .L0048E288
     /* 38E3B8 0048E238 00000000 */   nop
-    /* 38E3BC 0048E23C B08F100C */  jal        func_00423EC0
+    /* 38E3BC 0048E23C B08F100C */  jal        GetTask__23CScriptedBrainTaskStoreFPC4CPed
     /* 38E3C0 0048E240 00000000 */   nop
     /* 38E3C4 0048E244 0800038E */  lw         $v1, 0x8($s0)
     /* 38E3C8 0048E248 5B004310 */  beq        $v0, $v1, .L0048E3B8

@@ -20,7 +20,7 @@ glabel func_008996B0
     /* BD4C 008996CC 2D80A000 */  daddu      $s0, $a1, $zero
     /* BD50 008996D0 4000A427 */  addiu      $a0, $sp, 0x40
     /* BD54 008996D4 C8F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3B8)
-    /* BD58 008996D8 0444150C */  jal        func_00551010
+    /* BD58 008996D8 0444150C */  jal        sprintf
     /* BD5C 008996DC 2D300002 */   daddu     $a2, $s0, $zero
     /* BD60 008996E0 2D200002 */  daddu      $a0, $s0, $zero
     /* BD64 008996E4 DC160D0C */  jal        RwTextureRead
@@ -41,7 +41,7 @@ glabel func_008996B0
     /* BD9C 0089971C 0E004010 */  beqz       $v0, .L00899758
     /* BDA0 00899720 4000A427 */   addiu     $a0, $sp, 0x40
     /* BDA4 00899724 D8F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3C8)
-    /* BDA8 00899728 0444150C */  jal        func_00551010
+    /* BDA8 00899728 0444150C */  jal        sprintf
     /* BDAC 0089972C 20000626 */   addiu     $a2, $s0, 0x20
     /* BDB0 00899730 20000426 */  addiu      $a0, $s0, 0x20
     /* BDB4 00899734 DC160D0C */  jal        RwTextureRead
@@ -60,7 +60,7 @@ glabel func_008996B0
     /* BDE4 00899764 0E004010 */  beqz       $v0, .L008997A0
     /* BDE8 00899768 4000A427 */   addiu     $a0, $sp, 0x40
     /* BDEC 0089976C E8F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3D8)
-    /* BDF0 00899770 0444150C */  jal        func_00551010
+    /* BDF0 00899770 0444150C */  jal        sprintf
     /* BDF4 00899774 40000626 */   addiu     $a2, $s0, 0x40
     /* BDF8 00899778 40000426 */  addiu      $a0, $s0, 0x40
     /* BDFC 0089977C DC160D0C */  jal        RwTextureRead
@@ -79,7 +79,7 @@ glabel func_008996B0
     /* BE2C 008997AC 0E004010 */  beqz       $v0, .L008997E8
     /* BE30 008997B0 4000A427 */   addiu     $a0, $sp, 0x40
     /* BE34 008997B4 F8F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3E8)
-    /* BE38 008997B8 0444150C */  jal        func_00551010
+    /* BE38 008997B8 0444150C */  jal        sprintf
     /* BE3C 008997BC 60000626 */   addiu     $a2, $s0, 0x60
     /* BE40 008997C0 60000426 */  addiu      $a0, $s0, 0x60
     /* BE44 008997C4 DC160D0C */  jal        RwTextureRead

@@ -13,7 +13,7 @@ glabel func_003E7A60
     /* 2E7BE0 003E7A60 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2E7BE4 003E7A64 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2E7BE8 003E7A68 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2E7BEC 003E7A6C A49E0F0C */  jal        func_003E7A90
+    /* 2E7BEC 003E7A6C A49E0F0C */  jal        From__18CEventKnockOffBikeFRC18CEventKnockOffBike
     /* 2E7BF0 003E7A70 2D808000 */   daddu     $s0, $a0, $zero
     /* 2E7BF4 003E7A74 2D100002 */  daddu      $v0, $s0, $zero
     /* 2E7BF8 003E7A78 1000BFDF */  ld         $ra, 0x10($sp)

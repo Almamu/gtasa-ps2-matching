@@ -46,9 +46,9 @@ glabel func_00446800
     /* 3469F8 00446878 04007224 */  addiu      $s2, $v1, 0x4
     /* 3469FC 0044687C 00000000 */  nop
   .L00446880:
-    /* 346A00 00446880 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 346A00 00446880 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 346A04 00446884 0000A1C4 */  lwc1       $f1, 0x0($a1)
-    /* 346A08 00446888 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 346A08 00446888 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 346A0C 0044688C 000040C6 */  lwc1       $f0, 0x0($s2)
     /* 346A10 00446890 2D206002 */  daddu      $a0, $s3, $zero
     /* 346A14 00446894 01080046 */  sub.s      $f0, $f1, $f0
@@ -102,7 +102,7 @@ glabel func_00446800
     /* 346AD4 00446954 100056C4 */  lwc1       $f22, 0x10($v0)
     /* 346AD8 00446958 040055C4 */  lwc1       $f21, 0x4($v0)
     /* 346ADC 0044695C 140054C4 */  lwc1       $f20, 0x14($v0)
-    /* 346AE0 00446960 7413160C */  jal        func_00584DD0
+    /* 346AE0 00446960 7413160C */  jal        ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical
     /* 346AE4 00446964 1C360046 */   madd.s    $f24, $f6, $f0
     /* 346AE8 00446968 2D884000 */  daddu      $s1, $v0, $zero
     /* 346AEC 0044696C 04001024 */  addiu      $s0, $zero, 0x4
@@ -461,7 +461,7 @@ glabel func_00446800
     /* 34701C 00446E9C E000A427 */  addiu      $a0, $sp, 0xE0
     /* 347020 00446EA0 2D30A002 */  daddu      $a2, $s5, $zero
     /* 347024 00446EA4 09000724 */  addiu      $a3, $zero, 0x9
-    /* 347028 00446EA8 84860F0C */  jal        func_003E1A10
+    /* 347028 00446EA8 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 34702C 00446EAC 2D400000 */   daddu     $t0, $zero, $zero
     /* 347030 00446EB0 A5046292 */  lbu        $v0, 0x4A5($s3)
     /* 347034 00446EB4 FF002932 */  andi       $t1, $s1, 0xFF
@@ -528,7 +528,7 @@ glabel func_00446800
     /* 34710C 00446F8C 2CB60F0C */  jal        func_003ED8B0
     /* 347110 00446F90 68004424 */   addiu     $a0, $v0, 0x68
     /* 347114 00446F94 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 347118 00446F98 B48F090C */  jal        func_00263ED0
+    /* 347118 00446F98 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 34711C 00446F9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 347120 00446FA0 0800838E */  lw         $v1, 0x8($s4)
     /* 347124 00446FA4 56004314 */  bne        $v0, $v1, .L00447100

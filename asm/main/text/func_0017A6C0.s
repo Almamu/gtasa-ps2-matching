@@ -145,7 +145,7 @@ glabel func_0017A6C0
     /* 7AA14 0017A894 1400908E */  lw         $s0, 0x14($s4)
     /* 7AA18 0017A898 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 7AA1C 0017A89C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 7AA20 0017A8A0 18CE040C */  jal        func_00133860
+    /* 7AA20 0017A8A0 18CE040C */  jal        __ct__7CWeaponF11eWeaponTypei
     /* 7AA24 0017A8A4 88130624 */   addiu     $a2, $zero, 0x1388
     /* 7AA28 0017A8A8 B1048292 */  lbu        $v0, 0x4B1($s4)
     /* 7AA2C 0017A8AC 0001A427 */  addiu      $a0, $sp, 0x100
@@ -277,7 +277,7 @@ glabel func_0017A6C0
     /* 7AC18 0017AA98 6804848E */  lw         $a0, 0x468($s4)
     /* 7AC1C 0017AA9C 1B008010 */  beqz       $a0, .L0017AB0C
     /* 7AC20 0017AAA0 00000000 */   nop
-    /* 7AC24 0017AAA4 1073060C */  jal        func_0019CC40
+    /* 7AC24 0017AAA4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 7AC28 0017AAA8 00000000 */   nop
     /* 7AC2C 0017AAAC 17004010 */  beqz       $v0, .L0017AB0C
     /* 7AC30 0017AAB0 00000000 */   nop
@@ -308,11 +308,11 @@ glabel func_0017A6C0
     /* 7AC8C 0017AB0C 26000224 */  addiu      $v0, $zero, 0x26
   .L0017AB10:
     /* 7AC90 0017AB10 02006216 */  bne        $s3, $v0, .L0017AB1C
-    /* 7AC94 0017AB14 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 7AC94 0017AB14 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 7AC98 0017AB18 1F001324 */  addiu      $s3, $zero, 0x1F
   .L0017AB1C:
     /* 7AC9C 0017AB1C 2D306002 */  daddu      $a2, $s3, $zero
-    /* 7ACA0 0017AB20 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 7ACA0 0017AB20 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 7ACA4 0017AB24 95000524 */  addiu      $a1, $zero, 0x95
     /* 7ACA8 0017AB28 CC03160C */  jal        func_00580F30
     /* 7ACAC 0017AB2C 2D388002 */   daddu     $a3, $s4, $zero

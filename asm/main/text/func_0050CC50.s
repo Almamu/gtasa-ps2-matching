@@ -11,9 +11,9 @@ nonmatching func_0050CC50, 0x154
 
 glabel func_0050CC50
     /* 40CDD0 0050CC50 40FFBD27 */  addiu      $sp, $sp, -0xC0
-    /* 40CDD4 0050CC54 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 40CDD4 0050CC54 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 40CDD8 0050CC58 8000BFFF */  sd         $ra, 0x80($sp)
-    /* 40CDDC 0050CC5C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 40CDDC 0050CC5C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 40CDE0 0050CC60 7000B77F */  sq         $s7, 0x70($sp)
     /* 40CDE4 0050CC64 6000B67F */  sq         $s6, 0x60($sp)
     /* 40CDE8 0050CC68 5000B57F */  sq         $s5, 0x50($sp)
@@ -60,7 +60,7 @@ glabel func_0050CC50
     /* 40CE84 0050CD04 9000A427 */  addiu      $a0, $sp, 0x90
     /* 40CE88 0050CD08 3440040C */  jal        func_001100D0
     /* 40CE8C 0050CD0C B000A627 */   addiu     $a2, $sp, 0xB0
-    /* 40CE90 0050CD10 E435140C */  jal        func_0050D790
+    /* 40CE90 0050CD10 E435140C */  jal        FindDirFromVector__6CCoverF7CVector
     /* 40CE94 0050CD14 9000A427 */   addiu     $a0, $sp, 0x90
     /* 40CE98 0050CD18 FF005130 */  andi       $s1, $v0, 0xFF
     /* 40CE9C 0050CD1C 1400A28E */  lw         $v0, 0x14($s5)

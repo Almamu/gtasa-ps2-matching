@@ -101,7 +101,7 @@ glabel func_0041D370
     /* 31D62C 0041D4AC 10004290 */  lbu        $v0, 0x10($v0)
     /* 31D630 0041D4B0 20004010 */  beqz       $v0, .L0041D534
     /* 31D634 0041D4B4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 31D638 0041D4B8 D240150C */  jal        func_00550348
+    /* 31D638 0041D4B8 D240150C */  jal        rand
     /* 31D63C 0041D4BC 00000000 */   nop
     /* 31D640 0041D4C0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31D644 0041D4C4 8047073C */  lui        $a3, (0x47800000 >> 16)
@@ -143,7 +143,7 @@ glabel func_0041D370
     /* 31D6CC 0041D54C 10004290 */  lbu        $v0, 0x10($v0)
     /* 31D6D0 0041D550 27004010 */  beqz       $v0, .L0041D5F0
     /* 31D6D4 0041D554 2D204002 */   daddu     $a0, $s2, $zero
-    /* 31D6D8 0041D558 AC77100C */  jal        func_0041DEB0
+    /* 31D6D8 0041D558 AC77100C */  jal        CanSunbathe__20CTaskComplexSunbatheFv
     /* 31D6DC 0041D55C 00000000 */   nop
     /* 31D6E0 0041D560 1E004010 */  beqz       $v0, .L0041D5DC
     /* 31D6E4 0041D564 2D204002 */   daddu     $a0, $s2, $zero

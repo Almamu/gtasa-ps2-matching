@@ -102,7 +102,7 @@ glabel func_00895410
     /* 7BD0 00895550 30000224 */  addiu      $v0, $zero, 0x30
     /* 7BD4 00895554 D000A2AF */  sw         $v0, 0xD0($sp)
     /* 7BD8 00895558 1400658E */  lw         $a1, 0x14($s3)
-    /* 7BDC 0089555C E83F040C */  jal        func_0010FFA0
+    /* 7BDC 0089555C E83F040C */  jal        CompressFromFullMatrix__27CCompressedMatrixNotAlignedFR7CMatrix
     /* 7BE0 00895560 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 7BE4 00895564 39016292 */  lbu        $v0, 0x139($s3)
     /* 7BE8 00895568 D000A427 */  addiu      $a0, $sp, 0xD0

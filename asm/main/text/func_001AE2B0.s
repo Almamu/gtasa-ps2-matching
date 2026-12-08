@@ -247,7 +247,7 @@ glabel func_001AE2B0
   .L001AE610:
     /* AE790 001AE610 5F004010 */  beqz       $v0, .L001AE790
     /* AE794 001AE614 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* AE798 001AE618 4C90090C */  jal        func_00264130
+    /* AE798 001AE618 4C90090C */  jal        FindPlayerPed__Fi
     /* AE79C 001AE61C 00000000 */   nop
     /* AE7A0 001AE620 1400438C */  lw         $v1, 0x14($v0)
     /* AE7A4 001AE624 04006010 */  beqz       $v1, .L001AE638
@@ -281,23 +281,23 @@ glabel func_001AE2B0
     /* AE80C 001AE68C 02080046 */  mul.s      $f0, $f1, $f0
     /* AE810 001AE690 00000246 */  add.s      $f0, $f0, $f2
     /* AE814 001AE694 04050046 */  c1         0x504
-    /* AE818 001AE698 B48F090C */  jal        func_00263ED0
+    /* AE818 001AE698 B48F090C */  jal        FindPlayerVehicle__Fib
     /* AE81C 001AE69C 2D280000 */   daddu     $a1, $zero, $zero
     /* AE820 001AE6A0 31004010 */  beqz       $v0, .L001AE768
     /* AE824 001AE6A4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* AE828 001AE6A8 B48F090C */  jal        func_00263ED0
+    /* AE828 001AE6A8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* AE82C 001AE6AC 2D280000 */   daddu     $a1, $zero, $zero
     /* AE830 001AE6B0 44005524 */  addiu      $s5, $v0, 0x44
     /* AE834 001AE6B4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* AE838 001AE6B8 B48F090C */  jal        func_00263ED0
+    /* AE838 001AE6B8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* AE83C 001AE6BC 2D280000 */   daddu     $a1, $zero, $zero
     /* AE840 001AE6C0 44005424 */  addiu      $s4, $v0, 0x44
     /* AE844 001AE6C4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* AE848 001AE6C8 B48F090C */  jal        func_00263ED0
+    /* AE848 001AE6C8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* AE84C 001AE6CC 2D280000 */   daddu     $a1, $zero, $zero
     /* AE850 001AE6D0 44005624 */  addiu      $s6, $v0, 0x44
     /* AE854 001AE6D4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* AE858 001AE6D8 B48F090C */  jal        func_00263ED0
+    /* AE858 001AE6D8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* AE85C 001AE6DC 2D280000 */   daddu     $a1, $zero, $zero
     /* AE860 001AE6E0 44004324 */  addiu      $v1, $v0, 0x44
     /* AE864 001AE6E4 040065C4 */  lwc1       $f5, 0x4($v1)
@@ -348,9 +348,9 @@ glabel func_001AE2B0
     /* AE908 001AE788 00000000 */   nop
     /* AE90C 001AE78C 00000000 */  nop
   .L001AE790:
-    /* AE910 001AE790 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* AE910 001AE790 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AE914 001AE794 80181200 */  sll        $v1, $s2, 2
-    /* AE918 001AE798 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* AE918 001AE798 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AE91C 001AE79C 21104300 */  addu       $v0, $v0, $v1
     /* AE920 001AE7A0 01000724 */  addiu      $a3, $zero, 0x1
     /* AE924 001AE7A4 0000428C */  lw         $v0, 0x0($v0)
@@ -371,7 +371,7 @@ glabel func_001AE2B0
     /* AE960 001AE7E0 1001ACC7 */  lwc1       $f12, 0x110($sp)
     /* AE964 001AE7E4 2D280000 */  daddu      $a1, $zero, $zero
     /* AE968 001AE7E8 1401ADC7 */  lwc1       $f13, 0x114($sp)
-    /* AE96C 001AE7EC 281B0A0C */  jal        func_00286CA0
+    /* AE96C 001AE7EC 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* AE970 001AE7F0 800B0046 */   add.s     $f14, $f1, $f0
     /* AE974 001AE7F4 803F043C */  lui        $a0, (0x3F800000 >> 16)
     /* AE978 001AE7F8 1F01A393 */  lbu        $v1, 0x11F($sp)
@@ -385,9 +385,9 @@ glabel func_001AE2B0
     /* AE998 001AE818 01000010 */  b          .L001AE820
     /* AE99C 001AE81C 06050046 */   mov.s     $f20, $f0
   .L001AE820:
-    /* AE9A0 001AE820 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* AE9A0 001AE820 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AE9A4 001AE824 80201200 */  sll        $a0, $s2, 2
-    /* AE9A8 001AE828 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* AE9A8 001AE828 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AE9AC 001AE82C 21186400 */  addu       $v1, $v1, $a0
     /* AE9B0 001AE830 0000638C */  lw         $v1, 0x0($v1)
     /* AE9B4 001AE834 1C00638C */  lw         $v1, 0x1C($v1)
@@ -407,11 +407,11 @@ glabel func_001AE2B0
     /* AE9EC 001AE86C 14016012 */  beqz       $s3, .L001AECC0
     /* AE9F0 001AE870 00000000 */   nop
     /* AE9F4 001AE874 1800648E */  lw         $a0, 0x18($s3)
-    /* AE9F8 001AE878 58480A0C */  jal        func_00292160
+    /* AE9F8 001AE878 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* AE9FC 001AE87C 2D280000 */   daddu     $a1, $zero, $zero
-    /* AEA00 001AE880 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* AEA00 001AE880 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AEA04 001AE884 80201000 */  sll        $a0, $s0, 2
-    /* AEA08 001AE888 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* AEA08 001AE888 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AEA0C 001AE88C 21186400 */  addu       $v1, $v1, $a0
     /* AEA10 001AE890 0000638C */  lw         $v1, 0x0($v1)
     /* AEA14 001AE894 1C00638C */  lw         $v1, 0x1C($v1)
@@ -576,7 +576,7 @@ glabel func_001AE2B0
     /* AEC68 001AEAE8 0401A4E7 */  swc1       $f4, 0x104($sp)
     /* AEC6C 001AEAEC 46230046 */  mov.s      $f13, $f4
     /* AEC70 001AEAF0 0001A2E7 */  swc1       $f2, 0x100($sp)
-    /* AEC74 001AEAF4 281B0A0C */  jal        func_00286CA0
+    /* AEC74 001AEAF4 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* AEC78 001AEAF8 06130046 */   mov.s     $f12, $f2
     /* AEC7C 001AEAFC 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* AEC80 001AEB00 1E01A293 */  lbu        $v0, 0x11E($sp)
@@ -643,10 +643,10 @@ glabel func_001AE2B0
     /* AED58 001AEBD8 FAFF4014 */  bnez       $v0, .L001AEBC4
     /* AED5C 001AEBDC 00000000 */   nop
   .L001AEBE0:
-    /* AED60 001AEBE0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* AED60 001AEBE0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AED64 001AEBE4 01000724 */  addiu      $a3, $zero, 0x1
     /* AED68 001AEBE8 80181000 */  sll        $v1, $s0, 2
-    /* AED6C 001AEBEC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* AED6C 001AEBEC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AED70 001AEBF0 21104300 */  addu       $v0, $v0, $v1
     /* AED74 001AEBF4 0001A427 */  addiu      $a0, $sp, 0x100
     /* AED78 001AEBF8 0000428C */  lw         $v0, 0x0($v0)
@@ -702,7 +702,7 @@ glabel func_001AE2B0
     /* AEE2C 001AECAC DCFF4014 */  bnez       $v0, .L001AEC20
     /* AEE30 001AECB0 00000000 */   nop
     /* AEE34 001AECB4 1800448E */  lw         $a0, 0x18($s2)
-    /* AEE38 001AECB8 58480A0C */  jal        func_00292160
+    /* AEE38 001AECB8 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* AEE3C 001AECBC 2D280000 */   daddu     $a1, $zero, $zero
   .L001AECC0:
     /* AEE40 001AECC0 8000BFDF */  ld         $ra, 0x80($sp)

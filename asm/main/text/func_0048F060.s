@@ -82,7 +82,7 @@ glabel func_0048F060
     /* 38F2E0 0048F160 2D804000 */  daddu      $s0, $v0, $zero
     /* 38F2E4 0048F164 1A000012 */  beqz       $s0, .L0048F1D0
     /* 38F2E8 0048F168 00000000 */   nop
-    /* 38F2EC 0048F16C D240150C */  jal        func_00550348
+    /* 38F2EC 0048F16C D240150C */  jal        rand
     /* 38F2F0 0048F170 00000000 */   nop
     /* 38F2F4 0048F174 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 38F2F8 0048F178 6500013C */  lui        $at, %hi(D_00651358)

@@ -66,7 +66,7 @@ glabel func_00232930
     /* 132B74 002329F4 00000000 */  nop
   .L002329F8:
     /* 132B78 002329F8 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 132B7C 002329FC E83A040C */  jal        func_0010EBA0
+    /* 132B7C 002329FC E83A040C */  jal        __dt__7CMatrixFv
     /* 132B80 00232A00 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 132B84 00232A04 00000000 */  nop
   .L00232A08:

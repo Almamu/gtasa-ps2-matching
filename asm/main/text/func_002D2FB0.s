@@ -15,8 +15,8 @@ glabel func_002D2FB0
     /* 1D3138 002D2FB8 07002010 */  beqz       $at, .L002D2FD8
     /* 1D313C 002D2FBC 80180200 */   sll       $v1, $v0, 2
     /* 1D3140 002D2FC0 80180200 */  sll        $v1, $v0, 2
-    /* 1D3144 002D2FC4 8000023C */  lui        $v0, %hi(D_00802260)
-    /* 1D3148 002D2FC8 60224224 */  addiu      $v0, $v0, %lo(D_00802260)
+    /* 1D3144 002D2FC4 8000023C */  lui        $v0, %hi(StatTypesFloat__6CStats)
+    /* 1D3148 002D2FC8 60224224 */  addiu      $v0, $v0, %lo(StatTypesFloat__6CStats)
     /* 1D314C 002D2FCC 21104300 */  addu       $v0, $v0, $v1
     /* 1D3150 002D2FD0 06000010 */  b          .L002D2FEC
     /* 1D3154 002D2FD4 000040C4 */   lwc1      $f0, 0x0($v0)
@@ -27,7 +27,7 @@ glabel func_002D2FB0
     /* 1D3164 002D2FE4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1D3168 002D2FE8 20008046 */  cvt.s.w    $f0, $f0
   .L002D2FEC:
-    /* 1D316C 002D2FEC 004C0B08 */  j          func_002D3000
+    /* 1D316C 002D2FEC 004C0B08 */  j          SetStatValue__6CStatsFUsf
     /* 1D3170 002D2FF0 28030C46 */   max.s     $f12, $f0, $f12
 endlabel func_002D2FB0
     /* 1D3174 002D2FF4 00000000 */  nop

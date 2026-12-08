@@ -320,7 +320,7 @@ glabel func_00892E00
     /* 58FC 0089327C 980104E6 */   swc1      $f4, 0x198($s0)
     /* 5900 00893280 6000A427 */  addiu      $a0, $sp, 0x60
     /* 5904 00893284 B4010526 */  addiu      $a1, $s0, 0x1B4
-    /* 5908 00893288 1840040C */  jal        func_00110060
+    /* 5908 00893288 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 590C 0089328C 90010626 */   addiu     $a2, $s0, 0x190
     /* 5910 00893290 6000A2C7 */  lwc1       $f2, 0x60($sp)
     /* 5914 00893294 5000A427 */  addiu      $a0, $sp, 0x50
@@ -330,7 +330,7 @@ glabel func_00892E00
     /* 5924 008932A4 7000A627 */  addiu      $a2, $sp, 0x70
     /* 5928 008932A8 7000A2E7 */  swc1       $f2, 0x70($sp)
     /* 592C 008932AC 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 5930 008932B0 1840040C */  jal        func_00110060
+    /* 5930 008932B0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 5934 008932B4 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 5938 008932B8 5000A0C7 */  lwc1       $f0, 0x50($sp)
     /* 593C 008932BC B4010426 */  addiu      $a0, $s0, 0x1B4
@@ -473,7 +473,7 @@ glabel func_00892E00
     /* 5B54 008934D4 980104E6 */   swc1      $f4, 0x198($s0)
     /* 5B58 008934D8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 5B5C 008934DC B4010526 */  addiu      $a1, $s0, 0x1B4
-    /* 5B60 008934E0 1840040C */  jal        func_00110060
+    /* 5B60 008934E0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 5B64 008934E4 90010626 */   addiu     $a2, $s0, 0x190
     /* 5B68 008934E8 4000A2C7 */  lwc1       $f2, 0x40($sp)
     /* 5B6C 008934EC 3000A427 */  addiu      $a0, $sp, 0x30
@@ -483,7 +483,7 @@ glabel func_00892E00
     /* 5B7C 008934FC 7000A627 */  addiu      $a2, $sp, 0x70
     /* 5B80 00893500 7000A2E7 */  swc1       $f2, 0x70($sp)
     /* 5B84 00893504 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 5B88 00893508 1840040C */  jal        func_00110060
+    /* 5B88 00893508 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 5B8C 0089350C 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 5B90 00893510 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 5B94 00893514 B4010426 */  addiu      $a0, $s0, 0x1B4

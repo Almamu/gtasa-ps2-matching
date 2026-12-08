@@ -28,9 +28,9 @@ glabel func_0030AB00
     /* 20ACBC 0030AB3C C80F82A3 */  sb         $v0, %gp_rel(D_0066C1B8)($gp)
   .L0030AB40:
     /* 20ACC0 0030AB40 22000386 */  lh         $v1, 0x22($s0)
-    /* 20ACC4 0030AB44 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 20ACC4 0030AB44 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 20ACC8 0030AB48 01000A24 */  addiu      $t2, $zero, 0x1
-    /* 20ACCC 0030AB4C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 20ACCC 0030AB4C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 20ACD0 0030AB50 2D280000 */  daddu      $a1, $zero, $zero
     /* 20ACD4 0030AB54 FE00A627 */  addiu      $a2, $sp, 0xFE
     /* 20ACD8 0030AB58 10000724 */  addiu      $a3, $zero, 0x10
@@ -167,7 +167,7 @@ glabel func_0030AB00
     /* 20AEBC 0030AD3C 6804A48E */  lw         $a0, 0x468($s5)
     /* 20AEC0 0030AD40 0B008010 */  beqz       $a0, .L0030AD70
     /* 20AEC4 0030AD44 00000000 */   nop
-    /* 20AEC8 0030AD48 64B1060C */  jal        func_001AC590
+    /* 20AEC8 0030AD48 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* 20AECC 0030AD4C 00000000 */   nop
     /* 20AED0 0030AD50 6804A48E */  lw         $a0, 0x468($s5)
     /* 20AED4 0030AD54 04008010 */  beqz       $a0, .L0030AD68
@@ -191,7 +191,7 @@ glabel func_0030AB00
     /* 20AF10 0030AD90 2D20A002 */   daddu     $a0, $s5, $zero
     /* 20AF14 0030AD94 94AC050C */  jal        func_0016B250
     /* 20AF18 0030AD98 2D284002 */   daddu     $a1, $s2, $zero
-    /* 20AF1C 0030AD9C 64B1060C */  jal        func_001AC590
+    /* 20AF1C 0030AD9C 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* 20AF20 0030ADA0 2D204002 */   daddu     $a0, $s2, $zero
     /* 20AF24 0030ADA4 00000000 */  nop
   .L0030ADA8:
@@ -217,7 +217,7 @@ glabel func_0030AB00
     /* 20AF70 0030ADF0 00000000 */   nop
     /* 20AF74 0030ADF4 00000000 */  nop
   .L0030ADF8:
-    /* 20AF78 0030ADF8 1073060C */  jal        func_0019CC40
+    /* 20AF78 0030ADF8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 20AF7C 0030ADFC 2D20A002 */   daddu     $a0, $s5, $zero
     /* 20AF80 0030AE00 07004014 */  bnez       $v0, .L0030AE20
     /* 20AF84 0030AE04 2D20A002 */   daddu     $a0, $s5, $zero
@@ -225,7 +225,7 @@ glabel func_0030AB00
     /* 20AF8C 0030AE0C 00000000 */   nop
     /* 20AF90 0030AE10 03004010 */  beqz       $v0, .L0030AE20
     /* 20AF94 0030AE14 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 20AF98 0030AE18 64B1060C */  jal        func_001AC590
+    /* 20AF98 0030AE18 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* 20AF9C 0030AE1C 00000000 */   nop
   .L0030AE20:
     /* 20AFA0 0030AE20 FE00A387 */  lh         $v1, 0xFE($sp)

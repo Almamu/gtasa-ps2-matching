@@ -14,7 +14,7 @@ glabel func_00291F60
     /* 1920E4 00291F64 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1920E8 00291F68 0000B07F */  sq         $s0, 0x0($sp)
     /* 1920EC 00291F6C 04009024 */  addiu      $s0, $a0, 0x4
-    /* 1920F0 00291F70 844A0A0C */  jal        func_00292A10
+    /* 1920F0 00291F70 844A0A0C */  jal        GetDistanceSquaredFromCamera__18CVisibilityPluginsFP7RwFrame
     /* 1920F4 00291F74 0400848C */   lw        $a0, 0x4($a0)
     /* 1920F8 00291F78 100A81C7 */  lwc1       $f1, %gp_rel(D_0066BC00)($gp)
     /* 1920FC 00291F7C 36000146 */  c.le.s     $f0, $f1
@@ -24,7 +24,7 @@ glabel func_00291F60
     /* 19210C 00291F8C 00000000 */   nop
   .L00291F90:
     /* 192110 00291F90 0000048E */  lw         $a0, 0x0($s0)
-    /* 192114 00291F94 24BB828F */  lw         $v0, %gp_rel(D_00666D14)($gp)
+    /* 192114 00291F94 24BB828F */  lw         $v0, %gp_rel(ms_framePluginOffset__18CVisibilityPlugins)($gp)
     /* 192118 00291F98 21108200 */  addu       $v0, $a0, $v0
     /* 19211C 00291F9C 0000438C */  lw         $v1, 0x0($v0)
     /* 192120 00291FA0 1400628C */  lw         $v0, 0x14($v1)
@@ -38,7 +38,7 @@ glabel func_00291F60
     /* 192140 00291FC0 2400A0E7 */  swc1       $f0, 0x24($sp)
     /* 192144 00291FC4 1400628C */  lw         $v0, 0x14($v1)
     /* 192148 00291FC8 200040C4 */  lwc1       $f0, 0x20($v0)
-    /* 19214C 00291FCC 4CFE0C0C */  jal        func_0033F930
+    /* 19214C 00291FCC 4CFE0C0C */  jal        RwFrameGetLTM
     /* 192150 00291FD0 2800A0E7 */   swc1      $f0, 0x28($sp)
     /* 192154 00291FD4 2000A427 */  addiu      $a0, $sp, 0x20
     /* 192158 00291FD8 2D384000 */  daddu      $a3, $v0, $zero

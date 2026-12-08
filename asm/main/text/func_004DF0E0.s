@@ -37,7 +37,7 @@ glabel func_004DF0E0
     /* 3DF2BC 004DF13C 05002014 */  bnez       $at, .L004DF154
     /* 3DF2C0 004DF140 00000000 */   nop
   .L004DF144:
-    /* 3DF2C4 004DF144 4C90090C */  jal        func_00264130
+    /* 3DF2C4 004DF144 4C90090C */  jal        FindPlayerPed__Fi
     /* 3DF2C8 004DF148 2D200000 */   daddu     $a0, $zero, $zero
     /* 3DF2CC 004DF14C 2A002216 */  bne        $s1, $v0, .L004DF1F8
     /* 3DF2D0 004DF150 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_004DF0E0
     /* 3DF2F4 004DF174 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF2F8 004DF178 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF2FC 004DF17C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF300 004DF180 48B00B0C */  jal        func_002EC120
+    /* 3DF300 004DF180 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF304 004DF184 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF308 004DF188 1B000010 */  b          .L004DF1F8
     /* 3DF30C 004DF18C 00000000 */   nop
@@ -68,7 +68,7 @@ glabel func_004DF0E0
     /* 3DF32C 004DF1AC 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF330 004DF1B0 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF334 004DF1B4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF338 004DF1B8 48B00B0C */  jal        func_002EC120
+    /* 3DF338 004DF1B8 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF33C 004DF1BC 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF340 004DF1C0 0D000010 */  b          .L004DF1F8
     /* 3DF344 004DF1C4 00000000 */   nop
@@ -83,7 +83,7 @@ glabel func_004DF0E0
     /* 3DF364 004DF1E4 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF368 004DF1E8 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF36C 004DF1EC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF370 004DF1F0 48B00B0C */  jal        func_002EC120
+    /* 3DF370 004DF1F0 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF374 004DF1F4 2D480000 */   daddu     $t1, $zero, $zero
   .L004DF1F8:
     /* 3DF378 004DF1F8 2000BFDF */  ld         $ra, 0x20($sp)

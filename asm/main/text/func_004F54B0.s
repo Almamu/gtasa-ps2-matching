@@ -27,7 +27,7 @@ glabel func_004F54B0
   .L004F54E8:
     /* 3F5668 004F54E8 0400028E */  lw         $v0, 0x4($s0)
     /* 3F566C 004F54EC B404448C */  lw         $a0, 0x4B4($v0)
-    /* 3F5670 004F54F0 E404120C */  jal        func_00481390
+    /* 3F5670 004F54F0 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3F5674 004F54F4 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 3F5678 004F54F8 07004010 */  beqz       $v0, .L004F5518
     /* 3F567C 004F54FC 00000000 */   nop

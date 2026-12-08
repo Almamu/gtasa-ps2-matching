@@ -105,8 +105,8 @@ glabel func_00231900
     /* 131BD8 00231A58 21105002 */  addu       $v0, $s2, $s0
     /* 131BDC 00231A5C 80180200 */  sll        $v1, $v0, 2
     /* 131BE0 00231A60 08000424 */  addiu      $a0, $zero, 0x8
-    /* 131BE4 00231A64 7200023C */  lui        $v0, %hi(D_00726870)
-    /* 131BE8 00231A68 70684224 */  addiu      $v0, $v0, %lo(D_00726870)
+    /* 131BE4 00231A64 7200023C */  lui        $v0, %hi(ms_aLodPtrLists__6CWorld)
+    /* 131BE8 00231A68 70684224 */  addiu      $v0, $v0, %lo(ms_aLodPtrLists__6CWorld)
     /* 131BEC 00231A6C DC9D090C */  jal        func_00267770
     /* 131BF0 00231A70 21884300 */   addu      $s1, $v0, $v1
     /* 131BF4 00231A74 02004010 */  beqz       $v0, .L00231A80
@@ -135,7 +135,7 @@ glabel func_00231900
     /* 131C44 00231AC4 00008244 */  mtc1       $v0, $f0
     /* 131C48 00231AC8 00000000 */  nop
     /* 131C4C 00231ACC 00000000 */  nop
-    /* 131C50 00231AD0 0EEC140C */  jal        func_0053B038
+    /* 131C50 00231AD0 0EEC140C */  jal        floorf
     /* 131C54 00231AD4 00030146 */   add.s     $f12, $f0, $f1
     /* 131C58 00231AD8 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 131C5C 00231ADC 7042023C */  lui        $v0, (0x42700000 >> 16)
@@ -147,7 +147,7 @@ glabel func_00231900
     /* 131C74 00231AF4 00008244 */  mtc1       $v0, $f0
     /* 131C78 00231AF8 00000000 */  nop
     /* 131C7C 00231AFC 00000000 */  nop
-    /* 131C80 00231B00 0EEC140C */  jal        func_0053B038
+    /* 131C80 00231B00 0EEC140C */  jal        floorf
     /* 131C84 00231B04 00030146 */   add.s     $f12, $f0, $f1
     /* 131C88 00231B08 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 131C8C 00231B0C 00088244 */  mtc1       $v0, $f1
@@ -158,7 +158,7 @@ glabel func_00231900
     /* 131CA0 00231B20 00008244 */  mtc1       $v0, $f0
     /* 131CA4 00231B24 00000000 */  nop
     /* 131CA8 00231B28 00000000 */  nop
-    /* 131CAC 00231B2C 0EEC140C */  jal        func_0053B038
+    /* 131CAC 00231B2C 0EEC140C */  jal        floorf
     /* 131CB0 00231B30 00030146 */   add.s     $f12, $f0, $f1
     /* 131CB4 00231B34 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 131CB8 00231B38 7042023C */  lui        $v0, (0x42700000 >> 16)
@@ -170,7 +170,7 @@ glabel func_00231900
     /* 131CD0 00231B50 00008244 */  mtc1       $v0, $f0
     /* 131CD4 00231B54 00000000 */  nop
     /* 131CD8 00231B58 00000000 */  nop
-    /* 131CDC 00231B5C 0EEC140C */  jal        func_0053B038
+    /* 131CDC 00231B5C 0EEC140C */  jal        floorf
     /* 131CE0 00231B60 00030146 */   add.s     $f12, $f0, $f1
     /* 131CE4 00231B64 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 131CE8 00231B68 00001444 */  mfc1       $s4, $f0
@@ -231,9 +231,9 @@ glabel func_00231900
     /* 131DA4 00231C24 77000424 */  addiu      $a0, $zero, 0x77
     /* 131DA8 00231C28 00190400 */  sll        $v1, $a0, 4
   .L00231C2C:
-    /* 131DAC 00231C2C 7100023C */  lui        $v0, %hi(D_00709A70)
+    /* 131DAC 00231C2C 7100023C */  lui        $v0, %hi(ms_aSectors__6CWorld)
     /* 131DB0 00231C30 23186400 */  subu       $v1, $v1, $a0
-    /* 131DB4 00231C34 709A4224 */  addiu      $v0, $v0, %lo(D_00709A70)
+    /* 131DB4 00231C34 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 131DB8 00231C38 C0180300 */  sll        $v1, $v1, 3
     /* 131DBC 00231C3C 08000424 */  addiu      $a0, $zero, 0x8
     /* 131DC0 00231C40 2118A300 */  addu       $v1, $a1, $v1
@@ -254,9 +254,9 @@ glabel func_00231900
     /* 131DF4 00231C74 0F004432 */  andi       $a0, $s2, 0xF
     /* 131DF8 00231C78 00190300 */  sll        $v1, $v1, 4
     /* 131DFC 00231C7C 21208300 */  addu       $a0, $a0, $v1
-    /* 131E00 00231C80 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* 131E00 00231C80 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* 131E04 00231C84 40180400 */  sll        $v1, $a0, 1
-    /* 131E08 00231C88 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* 131E08 00231C88 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* 131E0C 00231C8C 21186400 */  addu       $v1, $v1, $a0
     /* 131E10 00231C90 80180300 */  sll        $v1, $v1, 2
     /* 131E14 00231C94 36000010 */  b          .L00231D70
@@ -267,9 +267,9 @@ glabel func_00231900
     /* 131E24 00231CA4 0F004432 */  andi       $a0, $s2, 0xF
     /* 131E28 00231CA8 00190300 */  sll        $v1, $v1, 4
     /* 131E2C 00231CAC 21208300 */  addu       $a0, $a0, $v1
-    /* 131E30 00231CB0 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* 131E30 00231CB0 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* 131E34 00231CB4 40180400 */  sll        $v1, $a0, 1
-    /* 131E38 00231CB8 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* 131E38 00231CB8 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* 131E3C 00231CBC 21186400 */  addu       $v1, $v1, $a0
     /* 131E40 00231CC0 80180300 */  sll        $v1, $v1, 2
     /* 131E44 00231CC4 21104300 */  addu       $v0, $v0, $v1
@@ -280,9 +280,9 @@ glabel func_00231900
     /* 131E54 00231CD4 0F004432 */  andi       $a0, $s2, 0xF
     /* 131E58 00231CD8 00190300 */  sll        $v1, $v1, 4
     /* 131E5C 00231CDC 21208300 */  addu       $a0, $a0, $v1
-    /* 131E60 00231CE0 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* 131E60 00231CE0 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* 131E64 00231CE4 40180400 */  sll        $v1, $a0, 1
-    /* 131E68 00231CE8 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* 131E68 00231CE8 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* 131E6C 00231CEC 21186400 */  addu       $v1, $v1, $a0
     /* 131E70 00231CF0 80180300 */  sll        $v1, $v1, 2
     /* 131E74 00231CF4 21104300 */  addu       $v0, $v0, $v1
@@ -314,9 +314,9 @@ glabel func_00231900
     /* 131EC4 00231D44 77000424 */  addiu      $a0, $zero, 0x77
     /* 131EC8 00231D48 00190400 */  sll        $v1, $a0, 4
   .L00231D4C:
-    /* 131ECC 00231D4C 7100023C */  lui        $v0, %hi(D_00709A70)
+    /* 131ECC 00231D4C 7100023C */  lui        $v0, %hi(ms_aSectors__6CWorld)
     /* 131ED0 00231D50 23186400 */  subu       $v1, $v1, $a0
-    /* 131ED4 00231D54 709A4224 */  addiu      $v0, $v0, %lo(D_00709A70)
+    /* 131ED4 00231D54 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 131ED8 00231D58 C0180300 */  sll        $v1, $v1, 3
     /* 131EDC 00231D5C 2118A300 */  addu       $v1, $a1, $v1
     /* 131EE0 00231D60 C0180300 */  sll        $v1, $v1, 3

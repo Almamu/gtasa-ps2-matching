@@ -11,9 +11,9 @@ nonmatching func_001F9CA0, 0xE8
 
 glabel func_001F9CA0
     /* F9E20 001F9CA0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* F9E24 001F9CA4 6B00023C */  lui        $v0, %hi(D_006ACCF0)
+    /* F9E24 001F9CA4 6B00023C */  lui        $v0, %hi(ScriptsArray__11CTheScripts)
     /* F9E28 001F9CA8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* F9E2C 001F9CAC F0CC4224 */  addiu      $v0, $v0, %lo(D_006ACCF0)
+    /* F9E2C 001F9CAC F0CC4224 */  addiu      $v0, $v0, %lo(ScriptsArray__11CTheScripts)
     /* F9E30 001F9CB0 1000B17F */  sq         $s1, 0x10($sp)
     /* F9E34 001F9CB4 0000B07F */  sq         $s0, 0x0($sp)
     /* F9E38 001F9CB8 2D888000 */  daddu      $s1, $a0, $zero
@@ -54,7 +54,7 @@ glabel func_001F9CA0
     /* F9EB0 001F9D30 040062AC */  sw         $v0, 0x4($v1)
     /* F9EB4 001F9D34 00000000 */  nop
   .L001F9D38:
-    /* F9EB8 001F9D38 88E1070C */  jal        func_001F8620
+    /* F9EB8 001F9D38 88E1070C */  jal        Init__14CRunningScriptFv
     /* F9EBC 001F9D3C 2D200002 */   daddu     $a0, $s0, $zero
     /* F9EC0 001F9D40 140011AE */  sw         $s1, 0x14($s0)
     /* F9EC4 001F9D44 1804828F */  lw         $v0, %gp_rel(D_0066B608)($gp)

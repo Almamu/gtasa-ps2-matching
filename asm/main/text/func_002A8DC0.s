@@ -18,7 +18,7 @@ glabel func_002A8DC0
     /* 1A8F50 002A8DD0 7C00023C */  lui        $v0, %hi(D_007C2870)
     /* 1A8F54 002A8DD4 80181000 */  sll        $v1, $s0, 2
     /* 1A8F58 002A8DD8 70284224 */  addiu      $v0, $v0, %lo(D_007C2870)
-    /* 1A8F5C 002A8DDC 10C20A0C */  jal        func_002B0840
+    /* 1A8F5C 002A8DDC 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 1A8F60 002A8DE0 21204300 */   addu      $a0, $v0, $v1
     /* 1A8F64 002A8DE4 01001026 */  addiu      $s0, $s0, 0x1
     /* 1A8F68 002A8DE8 0700022A */  slti       $v0, $s0, 0x7

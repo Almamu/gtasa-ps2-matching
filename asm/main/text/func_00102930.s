@@ -28,7 +28,7 @@ glabel func_00102930
     /* 2AE8 00102968 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 2AEC 0010296C 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 2AF0 00102970 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 2AF4 00102974 C800868F */  lw         $a2, %gp_rel(D_0066B2B8)($gp)
+    /* 2AF4 00102974 C800868F */  lw         $a2, %gp_rel(ClumpOffset)($gp)
     /* 2AF8 00102978 00A88044 */  mtc1       $zero, $f21
     /* 2AFC 0010297C BF00A5A3 */  sb         $a1, 0xBF($sp)
     /* 2B00 00102980 86650046 */  mov.s      $f22, $f12
@@ -86,7 +86,7 @@ glabel func_00102930
     /* 2BCC 00102A4C 12002010 */  beqz       $at, .L00102A98
     /* 2BD0 00102A50 01005624 */   addiu     $s6, $v0, 0x1
     /* 2BD4 00102A54 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2BD8 00102A58 BC2A040C */  jal        func_0010AAF0
+    /* 2BD8 00102A58 BC2A040C */  jal        GetNode__21CAnimBlendAssociationFi
     /* 2BDC 00102A5C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2BE0 00102A60 30000324 */  addiu      $v1, $zero, 0x30
     /* 2BE4 00102A64 10005226 */  addiu      $s2, $s2, 0x10

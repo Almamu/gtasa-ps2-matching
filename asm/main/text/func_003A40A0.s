@@ -25,7 +25,7 @@ glabel func_003A40A0
     /* 2A4250 003A40D0 5C00A0AF */  sw         $zero, 0x5C($sp)
     /* 2A4254 003A40D4 06002016 */  bnez       $s1, .L003A40F0
     /* 2A4258 003A40D8 6C00A0AF */   sw        $zero, 0x6C($sp)
-    /* 2A425C 003A40DC B43B040C */  jal        func_0010EED0
+    /* 2A425C 003A40DC B43B040C */  jal        SetUnity__7CMatrixFv
     /* 2A4260 003A40E0 5000A427 */   addiu     $a0, $sp, 0x50
     /* 2A4264 003A40E4 0E000010 */  b          .L003A4120
     /* 2A4268 003A40E8 00000000 */   nop
@@ -163,7 +163,7 @@ glabel func_003A40A0
     /* 2A445C 003A42DC 9C0500E6 */  swc1       $f0, 0x59C($s0)
     /* 2A4460 003A42E0 5000A427 */  addiu      $a0, $sp, 0x50
     /* 2A4464 003A42E4 980500E6 */  swc1       $f0, 0x598($s0)
-    /* 2A4468 003A42E8 E83A040C */  jal        func_0010EBA0
+    /* 2A4468 003A42E8 E83A040C */  jal        __dt__7CMatrixFv
     /* 2A446C 003A42EC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2A4470 003A42F0 4000BFDF */  ld         $ra, 0x40($sp)
     /* 2A4474 003A42F4 0800B6C7 */  lwc1       $f22, 0x8($sp)

@@ -17,7 +17,7 @@ glabel func_00293E30
     /* 193FC0 00293E40 2000B27F */  sq         $s2, 0x20($sp)
     /* 193FC4 00293E44 1000B17F */  sq         $s1, 0x10($sp)
     /* 193FC8 00293E48 0000B07F */  sq         $s0, 0x0($sp)
-    /* 193FCC 00293E4C 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
+    /* 193FCC 00293E4C 340A8397 */  lhu        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 193FD0 00293E50 02006128 */  slti       $at, $v1, 0x2
     /* 193FD4 00293E54 22002014 */  bnez       $at, .L00293EE0
     /* 193FD8 00293E58 01001464 */   daddiu    $s4, $zero, 0x1
@@ -25,11 +25,11 @@ glabel func_00293E30
     /* 193FE0 00293E60 20795226 */  addiu      $s2, $s2, %lo(D_007B7920)
     /* 193FE4 00293E64 00000000 */  nop
   .L00293E68:
-    /* 193FE8 00293E68 7B00053C */  lui        $a1, %hi(D_007B7900)
+    /* 193FE8 00293E68 7B00053C */  lui        $a1, %hi(NavigationZoneArray__9CTheZones)
     /* 193FEC 00293E6C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 193FF0 00293E70 C04F0A0C */  jal        func_00293F00
-    /* 193FF4 00293E74 0079A524 */   addiu     $a1, $a1, %lo(D_007B7900)
-    /* 193FF8 00293E78 340A8497 */  lhu        $a0, %gp_rel(D_0066BC24)($gp)
+    /* 193FF0 00293E70 C04F0A0C */  jal        ZoneIsEntirelyContainedWithinOtherZone__9CTheZonesFP5CZoneP5CZone
+    /* 193FF4 00293E74 0079A524 */   addiu     $a1, $a1, %lo(NavigationZoneArray__9CTheZones)
+    /* 193FF8 00293E78 340A8497 */  lhu        $a0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 193FFC 00293E7C 02008128 */  slti       $at, $a0, 0x2
     /* 194000 00293E80 11002014 */  bnez       $at, .L00293EC8
     /* 194004 00293E84 01001364 */   daddiu    $s3, $zero, 0x1
@@ -41,11 +41,11 @@ glabel func_00293E30
     /* 194018 00293E98 FFFF6332 */  andi       $v1, $s3, 0xFFFF
     /* 19401C 00293E9C 04000312 */  beq        $s0, $v1, .L00293EB0
     /* 194020 00293EA0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 194024 00293EA4 C04F0A0C */  jal        func_00293F00
+    /* 194024 00293EA4 C04F0A0C */  jal        ZoneIsEntirelyContainedWithinOtherZone__9CTheZonesFP5CZoneP5CZone
     /* 194028 00293EA8 2D282002 */   daddu     $a1, $s1, $zero
     /* 19402C 00293EAC 00000000 */  nop
   .L00293EB0:
-    /* 194030 00293EB0 340A8497 */  lhu        $a0, %gp_rel(D_0066BC24)($gp)
+    /* 194030 00293EB0 340A8497 */  lhu        $a0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 194034 00293EB4 01006326 */  addiu      $v1, $s3, 0x1
     /* 194038 00293EB8 FFFF7330 */  andi       $s3, $v1, 0xFFFF
     /* 19403C 00293EBC 2A186402 */  slt        $v1, $s3, $a0

@@ -83,13 +83,13 @@ glabel func_0020C310
     /* 10C5A4 0020C424 BC0120E6 */   swc1      $f0, 0x1BC($s1)
     /* 10C5A8 0020C428 9800A427 */  addiu      $a0, $sp, 0x98
     /* 10C5AC 0020C42C 90012526 */  addiu      $a1, $s1, 0x190
-    /* 10C5B0 0020C430 1840040C */  jal        func_00110060
+    /* 10C5B0 0020C430 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 10C5B4 0020C434 B4012626 */   addiu     $a2, $s1, 0x1B4
     /* 10C5B8 0020C438 E440040C */  jal        Normalise__7CVectorFv
     /* 10C5BC 0020C43C 9800A427 */   addiu     $a0, $sp, 0x98
     /* 10C5C0 0020C440 4800A427 */  addiu      $a0, $sp, 0x48
     /* 10C5C4 0020C444 9800A527 */  addiu      $a1, $sp, 0x98
-    /* 10C5C8 0020C448 1840040C */  jal        func_00110060
+    /* 10C5C8 0020C448 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 10C5CC 0020C44C 90012626 */   addiu     $a2, $s1, 0x190
     /* 10C5D0 0020C450 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 10C5D4 0020C454 8C42033C */  lui        $v1, (0x428C0000 >> 16)
@@ -184,11 +184,11 @@ glabel func_0020C310
     /* 10C728 0020C5A8 000042E4 */  swc1       $f2, 0x0($v0)
     /* 10C72C 0020C5AC 040041E4 */  swc1       $f1, 0x4($v0)
     /* 10C730 0020C5B0 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 10C734 0020C5B4 A809908F */  lw         $s0, %gp_rel(D_0066BB98)($gp)
-    /* 10C738 0020C5B8 B48F090C */  jal        func_00263ED0
+    /* 10C734 0020C5B4 A809908F */  lw         $s0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
+    /* 10C738 0020C5B8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 10C73C 0020C5BC 2D280000 */   daddu     $a1, $zero, $zero
     /* 10C740 0020C5C0 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 10C744 0020C5C4 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 10C744 0020C5C4 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10C748 0020C5C8 06AB0046 */  mov.s      $f12, $f21
     /* 10C74C 0020C5CC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 10C750 0020C5D0 46A30046 */  mov.s      $f13, $f20
@@ -206,7 +206,7 @@ glabel func_0020C310
     /* 10C780 0020C600 9000A0C7 */  lwc1       $f0, 0x90($sp)
     /* 10C784 0020C604 A40120E6 */  swc1       $f0, 0x1A4($s1)
   .L0020C608:
-    /* 10C788 0020C608 A80990AF */  sw         $s0, %gp_rel(D_0066BB98)($gp)
+    /* 10C788 0020C608 A80990AF */  sw         $s0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
   .L0020C60C:
     /* 10C78C 0020C60C 3000BFDF */  ld         $ra, 0x30($sp)
     /* 10C790 0020C610 0400B5C7 */  lwc1       $f21, 0x4($sp)

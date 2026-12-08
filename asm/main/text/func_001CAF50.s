@@ -34,7 +34,7 @@ glabel func_001CAF50
     /* CB124 001CAFA4 00000000 */  nop
   .L001CAFA8:
     /* CB128 001CAFA8 0000048E */  lw         $a0, 0x0($s0)
-    /* CB12C 001CAFAC BC098597 */  lhu        $a1, %gp_rel(D_0066BBAC)($gp)
+    /* CB12C 001CAFAC BC098597 */  lhu        $a1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* CB130 001CAFB0 2C008394 */  lhu        $v1, 0x2C($a0)
     /* CB134 001CAFB4 5E006510 */  beq        $v1, $a1, .L001CB130
     /* CB138 001CAFB8 0400108E */   lw        $s0, 0x4($s0)

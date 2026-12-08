@@ -17,7 +17,7 @@ glabel func_0088E130
     /* 7C0 0088E140 2D908000 */  daddu      $s2, $a0, $zero
     /* 7C4 0088E144 0000B07F */  sq         $s0, 0x0($sp)
     /* 7C8 0088E148 0400848C */  lw         $a0, 0x4($a0)
-    /* 7CC 0088E14C CC47040C */  jal        func_00111F30
+    /* 7CC 0088E14C CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 7D0 0088E150 2D88A000 */   daddu     $s1, $a1, $zero
     /* 7D4 0088E154 2D204000 */  daddu      $a0, $v0, $zero
     /* 7D8 0088E158 4000A527 */  addiu      $a1, $sp, 0x40
@@ -34,7 +34,7 @@ glabel func_0088E130
     /* 804 0088E184 2D204000 */   daddu     $a0, $v0, $zero
     /* 808 0088E188 2D804000 */  daddu      $s0, $v0, $zero
     /* 80C 0088E18C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 810 0088E190 90470A0C */  jal        func_00291E40
+    /* 810 0088E190 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 814 0088E194 2D280000 */   daddu     $a1, $zero, $zero
     /* 818 0088E198 5F00A293 */  lbu        $v0, 0x5F($sp)
     /* 81C 0088E19C 0A004010 */  beqz       $v0, .L0088E1C8
@@ -65,7 +65,7 @@ glabel func_0088E130
     /* 878 0088E1F8 D0E40D0C */  jal        func_00379340
     /* 87C 0088E1FC 2D204002 */   daddu     $a0, $s2, $zero
     /* 880 0088E200 5800A58F */  lw         $a1, 0x58($sp)
-    /* 884 0088E204 C0420A0C */  jal        func_00290B00
+    /* 884 0088E204 C0420A0C */  jal        SetModelInfoIndex__18CVisibilityPluginsFP8RpAtomici
     /* 888 0088E208 2D204002 */   daddu     $a0, $s2, $zero
     /* 88C 0088E20C 00000000 */  nop
   .L0088E210:

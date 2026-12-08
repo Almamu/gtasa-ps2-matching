@@ -24,11 +24,11 @@ glabel func_0010B880
     /* BA2C 0010B8AC 00000000 */   nop
     /* BA30 0010B8B0 E81D040C */  jal        func_001077A0
     /* BA34 0010B8B4 0C00048E */   lw        $a0, 0xC($s0)
-    /* BA38 0010B8B8 C005040C */  jal        func_00101700
+    /* BA38 0010B8B8 C005040C */  jal        __nw__FUi
     /* BA3C 0010B8BC 3C000424 */   addiu     $a0, $zero, 0x3C
     /* BA40 0010B8C0 03004010 */  beqz       $v0, .L0010B8D0
     /* BA44 0010B8C4 2D280002 */   daddu     $a1, $s0, $zero
-    /* BA48 0010B8C8 4029040C */  jal        func_0010A500
+    /* BA48 0010B8C8 4029040C */  jal        __ct__21CAnimBlendAssociationFR21CAnimBlendAssociation
     /* BA4C 0010B8CC 2D204000 */   daddu     $a0, $v0, $zero
   .L0010B8D0:
     /* BA50 0010B8D0 03000010 */  b          .L0010B8E0

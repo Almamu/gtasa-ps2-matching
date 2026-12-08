@@ -22,7 +22,7 @@ glabel func_00304650
     /* 2047F4 00304674 00000000 */   nop
   .L00304678:
     /* 2047F8 00304678 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 2047FC 0030467C 608F090C */  jal        func_00263D80
+    /* 2047FC 0030467C 608F090C */  jal        FindPlayerCoors__Fi
     /* 204800 00304680 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 204804 00304684 F042023C */  lui        $v0, (0x42F00000 >> 16)
     /* 204808 00304688 2000A427 */  addiu      $a0, $sp, 0x20
@@ -46,23 +46,23 @@ glabel func_00304650
     /* 20484C 003046CC 00000000 */   nop
     /* 204850 003046D0 D8B5090C */  jal        func_0026D760
     /* 204854 003046D4 00000000 */   nop
-    /* 204858 003046D8 5C1D0B0C */  jal        func_002C7570
+    /* 204858 003046D8 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 20485C 003046DC 07000424 */   addiu     $a0, $zero, 0x7
-    /* 204860 003046E0 A01D0B0C */  jal        func_002C7680
+    /* 204860 003046E0 A01D0B0C */  jal        SetModelTxdIsDeletable__10CStreamingFi
     /* 204864 003046E4 07000424 */   addiu     $a0, $zero, 0x7
-    /* 204868 003046E8 5C1D0B0C */  jal        func_002C7570
+    /* 204868 003046E8 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 20486C 003046EC 5A010424 */   addiu     $a0, $zero, 0x15A
-    /* 204870 003046F0 A01D0B0C */  jal        func_002C7680
+    /* 204870 003046F0 A01D0B0C */  jal        SetModelTxdIsDeletable__10CStreamingFi
     /* 204874 003046F4 5A010424 */   addiu     $a0, $zero, 0x15A
-    /* 204878 003046F8 5C1D0B0C */  jal        func_002C7570
+    /* 204878 003046F8 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 20487C 003046FC 4E010424 */   addiu     $a0, $zero, 0x14E
-    /* 204880 00304700 A01D0B0C */  jal        func_002C7680
+    /* 204880 00304700 A01D0B0C */  jal        SetModelTxdIsDeletable__10CStreamingFi
     /* 204884 00304704 4E010424 */   addiu     $a0, $zero, 0x14E
-    /* 204888 00304708 5C1D0B0C */  jal        func_002C7570
+    /* 204888 00304708 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 20488C 0030470C 59010424 */   addiu     $a0, $zero, 0x159
-    /* 204890 00304710 A01D0B0C */  jal        func_002C7680
+    /* 204890 00304710 A01D0B0C */  jal        SetModelTxdIsDeletable__10CStreamingFi
     /* 204894 00304714 59010424 */   addiu     $a0, $zero, 0x159
-    /* 204898 00304718 4C90090C */  jal        func_00264130
+    /* 204898 00304718 4C90090C */  jal        FindPlayerPed__Fi
     /* 20489C 0030471C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2048A0 00304720 2D804000 */  daddu      $s0, $v0, $zero
     /* 2048A4 00304724 2D280000 */  daddu      $a1, $zero, $zero

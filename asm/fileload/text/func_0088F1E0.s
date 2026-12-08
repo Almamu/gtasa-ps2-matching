@@ -20,7 +20,7 @@ glabel func_0088F1E0
     /* 187C 0088F1FC 2000A927 */  addiu      $t1, $sp, 0x20
     /* 1880 0088F200 7800AA27 */  addiu      $t2, $sp, 0x78
     /* 1884 0088F204 7400AB27 */  addiu      $t3, $sp, 0x74
-    /* 1888 0088F208 2A44150C */  jal        func_005510A8
+    /* 1888 0088F208 2A44150C */  jal        sscanf
     /* 188C 0088F20C 0000B07F */   sq        $s0, 0x0($sp)
     /* 1890 0088F210 0C2F0A0C */  jal        func_0028BC30
     /* 1894 0088F214 7C00A48F */   lw        $a0, 0x7C($sp)

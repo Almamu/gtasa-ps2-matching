@@ -38,7 +38,7 @@ glabel func_004210A0
     /* 32127C 004210FC 00000000 */   nop
     /* 321280 00421100 2D284000 */  daddu      $a1, $v0, $zero
     /* 321284 00421104 2D202002 */  daddu      $a0, $s1, $zero
-    /* 321288 00421108 A884100C */  jal        func_004212A0
+    /* 321288 00421108 A884100C */  jal        AddIKChainTask__20CTaskSimpleIKManagerFP18CTaskSimpleIKChaini
     /* 32128C 0042110C 2D300002 */   daddu     $a2, $s0, $zero
   .L00421110:
     /* 321290 00421110 01001026 */  addiu      $s0, $s0, 0x1

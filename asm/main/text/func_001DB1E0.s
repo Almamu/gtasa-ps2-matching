@@ -35,7 +35,7 @@ glabel func_001DB1E0
     /* DB3B4 001DB234 00000000 */  nop
   .L001DB238:
     /* DB3B8 001DB238 9000A427 */  addiu      $a0, $sp, 0x90
-    /* DB3BC 001DB23C 608F090C */  jal        func_00263D80
+    /* DB3BC 001DB23C 608F090C */  jal        FindPlayerCoors__Fi
     /* DB3C0 001DB240 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* DB3C4 001DB244 0400A3C6 */  lwc1       $f3, 0x4($s5)
     /* DB3C8 001DB248 B000A427 */  addiu      $a0, $sp, 0xB0
@@ -85,7 +85,7 @@ glabel func_001DB1E0
     /* DB474 001DB2F4 B800A0E7 */  swc1       $f0, 0xB8($sp)
   .L001DB2F8:
     /* DB478 001DB2F8 8000A427 */  addiu      $a0, $sp, 0x80
-    /* DB47C 001DB2FC 608F090C */  jal        func_00263D80
+    /* DB47C 001DB2FC 608F090C */  jal        FindPlayerCoors__Fi
     /* DB480 001DB300 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* DB484 001DB304 8800A5C7 */  lwc1       $f5, 0x88($sp)
     /* DB488 001DB308 B800A4C7 */  lwc1       $f4, 0xB8($sp)

@@ -25,19 +25,19 @@ glabel func_00437A10
     /* 337BC0 00437A40 06000145 */  bc1t       .L00437A5C
     /* 337BC4 00437A44 00000000 */   nop
     /* 337BC8 00437A48 1000668C */  lw         $a2, 0x10($v1)
-    /* 337BCC 00437A4C FC0A110C */  jal        func_00442BF0
+    /* 337BCC 00437A4C FC0A110C */  jal        ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendAssociation
     /* 337BD0 00437A50 1800648C */   lw        $a0, 0x18($v1)
     /* 337BD4 00437A54 0A000010 */  b          .L00437A80
     /* 337BD8 00437A58 0000BFDF */   ld        $ra, 0x0($sp)
   .L00437A5C:
-    /* 337BDC 00437A5C 6073060C */  jal        func_0019CD80
+    /* 337BDC 00437A5C 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 337BE0 00437A60 00000000 */   nop
     /* 337BE4 00437A64 05000010 */  b          .L00437A7C
     /* 337BE8 00437A68 00000000 */   nop
   .L00437A6C:
     /* 337BEC 00437A6C 1000668C */  lw         $a2, 0x10($v1)
     /* 337BF0 00437A70 0C00678C */  lw         $a3, 0xC($v1)
-    /* 337BF4 00437A74 FC0A110C */  jal        func_00442BF0
+    /* 337BF4 00437A74 FC0A110C */  jal        ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendAssociation
     /* 337BF8 00437A78 1800648C */   lw        $a0, 0x18($v1)
   .L00437A7C:
     /* 337BFC 00437A7C 0000BFDF */  ld         $ra, 0x0($sp)

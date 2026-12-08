@@ -15,8 +15,8 @@ glabel func_002D2930
     /* 1D2AB8 002D2938 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1D2ABC 002D293C 0C0E80A3 */  sb         $zero, %gp_rel(D_0066BFFC)($gp)
     /* 1D2AC0 002D2940 240980AF */  sw         $zero, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1D2AC4 002D2944 8000033C */  lui        $v1, %hi(D_00802260)
-    /* 1D2AC8 002D2948 60226324 */  addiu      $v1, $v1, %lo(D_00802260)
+    /* 1D2AC4 002D2944 8000033C */  lui        $v1, %hi(StatTypesFloat__6CStats)
+    /* 1D2AC8 002D2948 60226324 */  addiu      $v1, $v1, %lo(StatTypesFloat__6CStats)
   .L002D294C:
     /* 1D2ACC 002D294C 80100400 */  sll        $v0, $a0, 2
     /* 1D2AD0 002D2950 21106200 */  addu       $v0, $v1, $v0
@@ -26,8 +26,8 @@ glabel func_002D2930
     /* 1D2AE0 002D2960 FAFF4014 */  bnez       $v0, .L002D294C
     /* 1D2AE4 002D2964 00000000 */   nop
     /* 1D2AE8 002D2968 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1D2AEC 002D296C 8000033C */  lui        $v1, %hi(D_008023B0)
-    /* 1D2AF0 002D2970 B0236324 */  addiu      $v1, $v1, %lo(D_008023B0)
+    /* 1D2AEC 002D296C 8000033C */  lui        $v1, %hi(StatTypesInt__6CStats)
+    /* 1D2AF0 002D2970 B0236324 */  addiu      $v1, $v1, %lo(StatTypesInt__6CStats)
   .L002D2974:
     /* 1D2AF4 002D2974 80100400 */  sll        $v0, $a0, 2
     /* 1D2AF8 002D2978 21106200 */  addu       $v0, $v1, $v0
@@ -39,11 +39,11 @@ glabel func_002D2930
     /* 1D2B10 002D2990 39020224 */  addiu      $v0, $zero, 0x239
     /* 1D2B14 002D2994 18000424 */  addiu      $a0, $zero, 0x18
     /* 1D2B18 002D2998 00008244 */  mtc1       $v0, $f0
-    /* 1D2B1C 002D299C 004C0B0C */  jal        func_002D3000
+    /* 1D2B1C 002D299C 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 1D2B20 002D29A0 20038046 */   cvt.s.w   $f12, $f0
     /* 1D2B24 002D29A4 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 1D2B28 002D29A8 00608244 */  mtc1       $v0, $f12
-    /* 1D2B2C 002D29AC 004C0B0C */  jal        func_002D3000
+    /* 1D2B2C 002D29AC 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 1D2B30 002D29B0 16000424 */   addiu     $a0, $zero, 0x16
     /* 1D2B34 002D29B4 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D2B38 002D29B8 8000033C */  lui        $v1, %hi(D_00802820)
@@ -85,7 +85,7 @@ glabel func_002D2930
     /* 1D2BBC 002D2A3C 00000000 */   nop
     /* 1D2BC0 002D2A40 100E80AF */  sw         $zero, %gp_rel(D_0066C000)($gp)
     /* 1D2BC4 002D2A44 140E80AF */  sw         $zero, %gp_rel(D_0066C004)($gp)
-    /* 1D2BC8 002D2A48 1C0E80AF */  sw         $zero, %gp_rel(D_0066C00C)($gp)
+    /* 1D2BC8 002D2A48 1C0E80AF */  sw         $zero, %gp_rel(m_SwimStaminaCounter__6CStats)($gp)
     /* 1D2BCC 002D2A4C 240E80AF */  sw         $zero, %gp_rel(D_0066C014)($gp)
     /* 1D2BD0 002D2A50 280E80AF */  sw         $zero, %gp_rel(D_0066C018)($gp)
     /* 1D2BD4 002D2A54 2C0E80AF */  sw         $zero, %gp_rel(D_0066C01C)($gp)

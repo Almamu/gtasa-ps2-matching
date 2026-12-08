@@ -173,7 +173,7 @@ glabel func_001A88F0
     /* A8CCC 001A8B4C FE1F0300 */  dsrl32     $v1, $v1, 31
     /* A8CD0 001A8B50 61006010 */  beqz       $v1, .L001A8CD8
     /* A8CD4 001A8B54 00000000 */   nop
-    /* A8CD8 001A8B58 5C480A0C */  jal        func_00292170
+    /* A8CD8 001A8B58 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* A8CDC 001A8B5C 00000000 */   nop
     /* A8CE0 001A8B60 05004010 */  beqz       $v0, .L001A8B78
     /* A8CE4 001A8B64 2D202002 */   daddu     $a0, $s1, $zero

@@ -24,7 +24,7 @@ glabel func_0012B530
     /* 2B6DC 0012B55C 0800248E */  lw         $a0, 0x8($s1)
     /* 2B6E0 0012B560 03008010 */  beqz       $a0, .L0012B570
     /* 2B6E4 0012B564 00000000 */   nop
-    /* 2B6E8 0012B568 E001040C */  jal        func_00100780
+    /* 2B6E8 0012B568 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2B6EC 0012B56C 00000000 */   nop
   .L0012B570:
     /* 2B6F0 0012B570 31000010 */  b          .L0012B638
@@ -37,7 +37,7 @@ glabel func_0012B530
     /* 2B708 0012B588 0800248E */  lw         $a0, 0x8($s1)
     /* 2B70C 0012B58C 04008010 */  beqz       $a0, .L0012B5A0
     /* 2B710 0012B590 00000000 */   nop
-    /* 2B714 0012B594 E001040C */  jal        func_00100780
+    /* 2B714 0012B594 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2B718 0012B598 00000000 */   nop
     /* 2B71C 0012B59C 00000000 */  nop
   .L0012B5A0:
@@ -89,7 +89,7 @@ glabel func_0012B530
     /* 2B7C8 0012B648 1000248E */  lw         $a0, 0x10($s1)
     /* 2B7CC 0012B64C 04008010 */  beqz       $a0, .L0012B660
     /* 2B7D0 0012B650 00000000 */   nop
-    /* 2B7D4 0012B654 E001040C */  jal        func_00100780
+    /* 2B7D4 0012B654 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2B7D8 0012B658 00000000 */   nop
     /* 2B7DC 0012B65C 00000000 */  nop
   .L0012B660:
@@ -113,7 +113,7 @@ glabel func_0012B530
     /* 2B81C 0012B69C 1000248E */  lw         $a0, 0x10($s1)
     /* 2B820 0012B6A0 03008010 */  beqz       $a0, .L0012B6B0
     /* 2B824 0012B6A4 00000000 */   nop
-    /* 2B828 0012B6A8 E001040C */  jal        func_00100780
+    /* 2B828 0012B6A8 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2B82C 0012B6AC 00000000 */   nop
   .L0012B6B0:
     /* 2B830 0012B6B0 06002382 */  lb         $v1, 0x6($s1)
@@ -180,7 +180,7 @@ glabel func_0012B530
     /* 2B914 0012B794 1000248E */  lw         $a0, 0x10($s1)
     /* 2B918 0012B798 03008010 */  beqz       $a0, .L0012B7A8
     /* 2B91C 0012B79C 00000000 */   nop
-    /* 2B920 0012B7A0 E001040C */  jal        func_00100780
+    /* 2B920 0012B7A0 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2B924 0012B7A4 00000000 */   nop
   .L0012B7A8:
     /* 2B928 0012B7A8 06002282 */  lb         $v0, 0x6($s1)
@@ -238,7 +238,7 @@ glabel func_0012B530
     /* 2B9EC 0012B86C 0C00248E */  lw         $a0, 0xC($s1)
     /* 2B9F0 0012B870 03008010 */  beqz       $a0, .L0012B880
     /* 2B9F4 0012B874 00000000 */   nop
-    /* 2B9F8 0012B878 E001040C */  jal        func_00100780
+    /* 2B9F8 0012B878 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2B9FC 0012B87C 00000000 */   nop
   .L0012B880:
     /* 2BA00 0012B880 23000010 */  b          .L0012B910
@@ -251,7 +251,7 @@ glabel func_0012B530
     /* 2BA18 0012B898 0C00248E */  lw         $a0, 0xC($s1)
     /* 2BA1C 0012B89C 04008010 */  beqz       $a0, .L0012B8B0
     /* 2BA20 0012B8A0 00000000 */   nop
-    /* 2BA24 0012B8A4 E001040C */  jal        func_00100780
+    /* 2BA24 0012B8A4 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2BA28 0012B8A8 00000000 */   nop
     /* 2BA2C 0012B8AC 00000000 */  nop
   .L0012B8B0:
@@ -289,7 +289,7 @@ glabel func_0012B530
     /* 2BAA0 0012B920 1800248E */  lw         $a0, 0x18($s1)
     /* 2BAA4 0012B924 04008010 */  beqz       $a0, .L0012B938
     /* 2BAA8 0012B928 00000000 */   nop
-    /* 2BAAC 0012B92C E001040C */  jal        func_00100780
+    /* 2BAAC 0012B92C E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2BAB0 0012B930 00000000 */   nop
     /* 2BAB4 0012B934 00000000 */  nop
   .L0012B938:
@@ -297,7 +297,7 @@ glabel func_0012B530
     /* 2BABC 0012B93C 1400248E */  lw         $a0, 0x14($s1)
     /* 2BAC0 0012B940 03008010 */  beqz       $a0, .L0012B950
     /* 2BAC4 0012B944 00000000 */   nop
-    /* 2BAC8 0012B948 E001040C */  jal        func_00100780
+    /* 2BAC8 0012B948 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2BACC 0012B94C 00000000 */   nop
   .L0012B950:
     /* 2BAD0 0012B950 CB000010 */  b          .L0012BC80
@@ -343,7 +343,7 @@ glabel func_0012B530
     /* 2BB58 0012B9D8 1400248E */  lw         $a0, 0x14($s1)
     /* 2BB5C 0012B9DC 04008010 */  beqz       $a0, .L0012B9F0
     /* 2BB60 0012B9E0 00000000 */   nop
-    /* 2BB64 0012B9E4 E001040C */  jal        func_00100780
+    /* 2BB64 0012B9E4 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2BB68 0012B9E8 00000000 */   nop
     /* 2BB6C 0012B9EC 00000000 */  nop
   .L0012B9F0:
@@ -481,7 +481,7 @@ glabel func_0012B530
     /* 2BD6C 0012BBEC 1800248E */  lw         $a0, 0x18($s1)
     /* 2BD70 0012BBF0 03008010 */  beqz       $a0, .L0012BC00
     /* 2BD74 0012BBF4 00000000 */   nop
-    /* 2BD78 0012BBF8 E001040C */  jal        func_00100780
+    /* 2BD78 0012BBF8 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2BD7C 0012BBFC 00000000 */   nop
   .L0012BC00:
     /* 2BD80 0012BC00 04002286 */  lh         $v0, 0x4($s1)

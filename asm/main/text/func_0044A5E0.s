@@ -118,7 +118,7 @@ glabel func_0044A5E0
     /* 34A8E4 0044A764 01080046 */  sub.s      $f0, $f1, $f0
     /* 34A8E8 0044A768 5800A4E7 */  swc1       $f4, 0x58($sp)
     /* 34A8EC 0044A76C 5400A2E7 */  swc1       $f2, 0x54($sp)
-    /* 34A8F0 0044A770 0041040C */  jal        func_00110400
+    /* 34A8F0 0044A770 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 34A8F4 0044A774 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 34A8F8 0044A778 1400038E */  lw         $v1, 0x14($s0)
     /* 34A8FC 0044A77C 5000A6C7 */  lwc1       $f6, 0x50($sp)

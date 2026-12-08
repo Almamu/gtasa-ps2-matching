@@ -100,11 +100,11 @@ glabel func_003FD3D0
     /* 2FD6AC 003FD52C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2FD6B0 003FD530 E845150C */  jal        strcpy
     /* 2FD6B4 003FD534 2800A426 */   addiu     $a0, $s5, 0x28
-    /* 2FD6B8 003FD538 501E040C */  jal        func_00107940
+    /* 2FD6B8 003FD538 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 2FD6BC 003FD53C 2800A426 */   addiu     $a0, $s5, 0x28
     /* 2FD6C0 003FD540 05004010 */  beqz       $v0, .L003FD558
     /* 2FD6C4 003FD544 1000A426 */   addiu     $a0, $s5, 0x10
-    /* 2FD6C8 003FD548 A41E040C */  jal        func_00107A90
+    /* 2FD6C8 003FD548 A41E040C */  jal        GetAnimation__12CAnimManagerFPCcPC10CAnimBlock
     /* 2FD6CC 003FD54C 2D284000 */   daddu     $a1, $v0, $zero
     /* 2FD6D0 003FD550 03000010 */  b          .L003FD560
     /* 2FD6D4 003FD554 3C00A2AE */   sw        $v0, 0x3C($s5)

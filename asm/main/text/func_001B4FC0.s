@@ -33,7 +33,7 @@ glabel func_001B4FC0
     /* B5188 001B5008 080061C4 */  lwc1       $f1, 0x8($v1)
     /* B518C 001B500C 00080046 */  add.s      $f0, $f1, $f0
     /* B5190 001B5010 000001E6 */  swc1       $f1, 0x0($s0)
-    /* B5194 001B5014 4C90090C */  jal        func_00264130
+    /* B5194 001B5014 4C90090C */  jal        FindPlayerPed__Fi
     /* B5198 001B5018 000000E6 */   swc1      $f0, 0x0($s0)
     /* B519C 001B501C 80BF033C */  lui        $v1, (0xBF800000 >> 16)
     /* B51A0 001B5020 2D202002 */  daddu      $a0, $s1, $zero
@@ -43,7 +43,7 @@ glabel func_001B4FC0
     /* B51B0 001B5030 B000A727 */  addiu      $a3, $sp, 0xB0
     /* B51B4 001B5034 64000824 */  addiu      $t0, $zero, 0x64
     /* B51B8 001B5038 01000924 */  addiu      $t1, $zero, 0x1
-    /* B51BC 001B503C 78B8040C */  jal        func_0012E1E0
+    /* B51BC 001B503C 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* B51C0 001B5040 2D500000 */   daddu     $t2, $zero, $zero
     /* B51C4 001B5044 40012492 */  lbu        $a0, 0x140($s1)
     /* B51C8 001B5048 CA000324 */  addiu      $v1, $zero, 0xCA
@@ -84,7 +84,7 @@ glabel func_001B4FC0
     /* B524C 001B50CC 00008244 */  mtc1       $v0, $f0
     /* B5250 001B50D0 00000000 */  nop
     /* B5254 001B50D4 00080046 */  add.s      $f0, $f1, $f0
-    /* B5258 001B50D8 D240150C */  jal        func_00550348
+    /* B5258 001B50D8 D240150C */  jal        rand
     /* B525C 001B50DC 4C0020E6 */   swc1      $f0, 0x4C($s1)
     /* B5260 001B50E0 FF004330 */  andi       $v1, $v0, 0xFF
     /* B5264 001B50E4 80FF6324 */  addiu      $v1, $v1, -0x80
@@ -96,7 +96,7 @@ glabel func_001B4FC0
     /* B527C 001B50FC 440020C6 */  lwc1       $f0, 0x44($s1)
     /* B5280 001B5100 42080246 */  mul.s      $f1, $f1, $f2
     /* B5284 001B5104 00000146 */  add.s      $f0, $f0, $f1
-    /* B5288 001B5108 D240150C */  jal        func_00550348
+    /* B5288 001B5108 D240150C */  jal        rand
     /* B528C 001B510C 440020E6 */   swc1      $f0, 0x44($s1)
     /* B5290 001B5110 FF004430 */  andi       $a0, $v0, 0xFF
     /* B5294 001B5114 5139033C */  lui        $v1, (0x3951B717 >> 16)
@@ -163,9 +163,9 @@ glabel func_001B4FC0
     /* B5380 001B5200 30008524 */  addiu      $a1, $a0, 0x30
   .L001B5204:
     /* B5384 001B5204 9000A1C7 */  lwc1       $f1, 0x90($sp)
-    /* B5388 001B5208 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* B5388 001B5208 8400043C */  lui        $a0, %hi(g_fxMan)
     /* B538C 001B520C 0000A0C4 */  lwc1       $f0, 0x0($a1)
-    /* B5390 001B5210 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* B5390 001B5210 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* B5394 001B5214 9000A627 */  addiu      $a2, $sp, 0x90
     /* B5398 001B5218 2D380000 */  daddu      $a3, $zero, $zero
     /* B539C 001B521C 00080046 */  add.s      $f0, $f1, $f0
@@ -180,7 +180,7 @@ glabel func_001B4FC0
     /* B53C0 001B5240 000040E4 */  swc1       $f0, 0x0($v0)
     /* B53C4 001B5244 5C01228E */  lw         $v0, 0x15C($s1)
     /* B53C8 001B5248 3000458C */  lw         $a1, 0x30($v0)
-    /* B53CC 001B524C 14520F0C */  jal        func_003D4850
+    /* B53CC 001B524C 14520F0C */  jal        CreateFxSystem__11FxManager_cFP12FxSystemBP_cP5RwV3dP11RwMatrixTagUc
     /* B53D0 001B5250 2D400000 */   daddu     $t0, $zero, $zero
     /* B53D4 001B5254 04004010 */  beqz       $v0, .L001B5268
     /* B53D8 001B5258 2D204000 */   daddu     $a0, $v0, $zero
@@ -189,7 +189,7 @@ glabel func_001B4FC0
     /* B53E4 001B5264 00000000 */  nop
   .L001B5268:
     /* B53E8 001B5268 3000A427 */  addiu      $a0, $sp, 0x30
-    /* B53EC 001B526C E83A040C */  jal        func_0010EBA0
+    /* B53EC 001B526C E83A040C */  jal        __dt__7CMatrixFv
     /* B53F0 001B5270 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* B53F4 001B5274 00000000 */  nop
   .L001B5278:

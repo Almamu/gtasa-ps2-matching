@@ -45,7 +45,7 @@ glabel func_001C5D80
     /* C5F7C 001C5DFC FE170200 */  dsrl32     $v0, $v0, 31
     /* C5F80 001C5E00 11004010 */  beqz       $v0, .L001C5E48
     /* C5F84 001C5E04 00000000 */   nop
-    /* C5F88 001C5E08 5C480A0C */  jal        func_00292170
+    /* C5F88 001C5E08 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* C5F8C 001C5E0C 1800048E */   lw        $a0, 0x18($s0)
     /* C5F90 001C5E10 0D004014 */  bnez       $v0, .L001C5E48
     /* C5F94 001C5E14 2D200002 */   daddu     $a0, $s0, $zero
@@ -217,7 +217,7 @@ glabel func_001C5D80
     /* C61FC 001C607C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* C6200 001C6080 5400A0E7 */  swc1       $f0, 0x54($sp)
     /* C6204 001C6084 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* C6208 001C6088 48AA0B0C */  jal        func_002EA920
+    /* C6208 001C6088 48AA0B0C */  jal        IsPointWithinHideOutGarage__8CGaragesFR7CVector
     /* C620C 001C608C 5800A0E7 */   swc1      $f0, 0x58($sp)
     /* C6210 001C6090 1F004014 */  bnez       $v0, .L001C6110
     /* C6214 001C6094 2D200002 */   daddu     $a0, $s0, $zero
@@ -439,7 +439,7 @@ glabel func_001C5D80
     /* C6534 001C63B4 040040C4 */  lwc1       $f0, 0x4($v0)
     /* C6538 001C63B8 5400A0E7 */  swc1       $f0, 0x54($sp)
     /* C653C 001C63BC 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* C6540 001C63C0 48AA0B0C */  jal        func_002EA920
+    /* C6540 001C63C0 48AA0B0C */  jal        IsPointWithinHideOutGarage__8CGaragesFR7CVector
     /* C6544 001C63C4 5800A0E7 */   swc1      $f0, 0x58($sp)
     /* C6548 001C63C8 0D004014 */  bnez       $v0, .L001C6400
     /* C654C 001C63CC 2D200002 */   daddu     $a0, $s0, $zero
@@ -529,7 +529,7 @@ glabel func_001C5D80
     /* C6684 001C6504 040040C4 */  lwc1       $f0, 0x4($v0)
     /* C6688 001C6508 5400A0E7 */  swc1       $f0, 0x54($sp)
     /* C668C 001C650C 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* C6690 001C6510 48AA0B0C */  jal        func_002EA920
+    /* C6690 001C6510 48AA0B0C */  jal        IsPointWithinHideOutGarage__8CGaragesFR7CVector
     /* C6694 001C6514 5800A0E7 */   swc1      $f0, 0x58($sp)
     /* C6698 001C6518 0D004014 */  bnez       $v0, .L001C6550
     /* C669C 001C651C 2D200002 */   daddu     $a0, $s0, $zero

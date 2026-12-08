@@ -14,7 +14,7 @@ glabel func_0027C240
     /* 17C3C4 0027C244 2D480001 */  daddu      $t1, $t0, $zero
     /* 17C3C8 0027C248 2D30E000 */  daddu      $a2, $a3, $zero
     /* 17C3CC 0027C24C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 17C3D0 0027C250 78F20908 */  j          func_0027C9E0
+    /* 17C3D0 0027C250 78F20908 */  j          AddCrimeToQ__7CWantedF10eCrimeTypeiRC7CVectorbb
     /* 17C3D4 0027C254 2D384000 */   daddu     $a3, $v0, $zero
 endlabel func_0027C240
     /* 17C3D8 0027C258 00000000 */  nop

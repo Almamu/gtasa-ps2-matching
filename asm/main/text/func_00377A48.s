@@ -33,7 +33,7 @@ glabel func_00377A48
     /* 277C14 00377A94 2C005026 */   addiu     $s0, $s2, 0x2C
     /* 277C18 00377A98 2D202002 */  daddu      $a0, $s1, $zero
   .L00377A9C:
-    /* 277C1C 00377A9C 4CFE0C0C */  jal        func_0033F930
+    /* 277C1C 00377A9C 4CFE0C0C */  jal        RwFrameGetLTM
     /* 277C20 00377AA0 2C005026 */   addiu     $s0, $s2, 0x2C
     /* 277C24 00377AA4 2D884000 */  daddu      $s1, $v0, $zero
     /* 277C28 00377AA8 2D200002 */  daddu      $a0, $s0, $zero

@@ -68,7 +68,7 @@ glabel func_0022C7E0
     /* 12CA30 0022C8B0 1C02828C */  lw         $v0, 0x21C($a0)
     /* 12CA34 0022C8B4 12000011 */  beqz       $t0, .L0022C900
     /* 12CA38 0022C8B8 01000564 */   daddiu    $a1, $zero, 0x1
-    /* 12CA3C 0022C8BC A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 12CA3C 0022C8BC A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12CA40 0022C8C0 2D20E000 */  daddu      $a0, $a3, $zero
     /* 12CA44 0022C8C4 0000A0FF */  sd         $zero, 0x0($sp)
     /* 12CA48 0022C8C8 2D28C000 */  daddu      $a1, $a2, $zero
@@ -79,10 +79,10 @@ glabel func_0022C7E0
     /* 12CA5C 0022C8DC 2D402001 */  daddu      $t0, $t1, $zero
     /* 12CA60 0022C8E0 2D500000 */  daddu      $t2, $zero, $zero
     /* 12CA64 0022C8E4 2D580000 */  daddu      $t3, $zero, $zero
-    /* 12CA68 0022C8E8 90FE090C */  jal        func_0027FA40
+    /* 12CA68 0022C8E8 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 12CA6C 0022C8EC 1800A0FF */   sd        $zero, 0x18($sp)
     /* 12CA70 0022C8F0 2B100200 */  sltu       $v0, $zero, $v0
-    /* 12CA74 0022C8F4 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 12CA74 0022C8F4 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12CA78 0022C8F8 01004238 */  xori       $v0, $v0, 0x1
     /* 12CA7C 0022C8FC FF004530 */  andi       $a1, $v0, 0xFF
   .L0022C900:

@@ -46,7 +46,7 @@ glabel func_0044A920
     /* 34AB1C 0044A99C 04000426 */   addiu     $a0, $s0, 0x4
     /* 34AB20 0044A9A0 30004424 */  addiu      $a0, $v0, 0x30
   .L0044A9A4:
-    /* 34AB24 0044A9A4 BC13160C */  jal        func_00584EF0
+    /* 34AB24 0044A9A4 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 34AB28 0044A9A8 1C00258E */   lw        $a1, 0x1C($s1)
     /* 34AB2C 0044A9AC 1400038E */  lw         $v1, 0x14($s0)
     /* 34AB30 0044A9B0 02006010 */  beqz       $v1, .L0044A9BC

@@ -11,9 +11,9 @@ nonmatching func_002CE5B0, 0x148
 
 glabel func_002CE5B0
     /* 1CE730 002CE5B0 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 1CE734 002CE5B4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 1CE734 002CE5B4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1CE738 002CE5B8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1CE73C 002CE5BC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1CE73C 002CE5BC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1CE740 002CE5C0 0000B07F */  sq         $s0, 0x0($sp)
     /* 1CE744 002CE5C4 2D808000 */  daddu      $s0, $a0, $zero
     /* 1CE748 002CE5C8 80200400 */  sll        $a0, $a0, 2
@@ -23,7 +23,7 @@ glabel func_002CE5B0
     /* 1CE758 002CE5D8 01006330 */  andi       $v1, $v1, 0x1
     /* 1CE75C 002CE5DC 42006010 */  beqz       $v1, .L002CE6E8
     /* 1CE760 002CE5E0 00000000 */   nop
-    /* 1CE764 002CE5E4 D240150C */  jal        func_00550348
+    /* 1CE764 002CE5E4 D240150C */  jal        rand
     /* 1CE768 002CE5E8 00000000 */   nop
     /* 1CE76C 002CE5EC 01004330 */  andi       $v1, $v0, 0x1
     /* 1CE770 002CE5F0 3D006010 */  beqz       $v1, .L002CE6E8

@@ -13,7 +13,7 @@ glabel func_004F5A30
     /* 3F5BB0 004F5A30 30FFBD27 */  addiu      $sp, $sp, -0xD0
     /* 3F5BB4 004F5A34 8600063C */  lui        $a2, %hi(D_0085EA74)
     /* 3F5BB8 004F5A38 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 3F5BBC 004F5A3C 8600013C */  lui        $at, %hi(D_0085EA70)
+    /* 3F5BBC 004F5A3C 8600013C */  lui        $at, %hi(m_Peds__10CFormation)
     /* 3F5BC0 004F5A40 2000B27F */  sq         $s2, 0x20($sp)
     /* 3F5BC4 004F5A44 74EAC624 */  addiu      $a2, $a2, %lo(D_0085EA74)
     /* 3F5BC8 004F5A48 1000B17F */  sq         $s1, 0x10($sp)
@@ -22,7 +22,7 @@ glabel func_004F5A30
     /* 3F5BD4 004F5A54 04004726 */  addiu      $a3, $s2, 0x4
     /* 3F5BD8 004F5A58 0000838C */  lw         $v1, 0x0($a0)
     /* 3F5BDC 004F5A5C 0F000524 */  addiu      $a1, $zero, 0xF
-    /* 3F5BE0 004F5A60 70EA23AC */  sw         $v1, %lo(D_0085EA70)($at)
+    /* 3F5BE0 004F5A60 70EA23AC */  sw         $v1, %lo(m_Peds__10CFormation)($at)
     /* 3F5BE4 004F5A64 00000000 */  nop
   .L004F5A68:
     /* 3F5BE8 004F5A68 0000E48C */  lw         $a0, 0x0($a3)
@@ -33,14 +33,14 @@ glabel func_004F5A30
     /* 3F5BFC 004F5A7C 0400C3AC */  sw         $v1, 0x4($a2)
     /* 3F5C00 004F5A80 F9FFA01C */  bgtz       $a1, .L004F5A68
     /* 3F5C04 004F5A84 0800C624 */   addiu     $a2, $a2, 0x8
-    /* 3F5C08 004F5A88 8600013C */  lui        $at, %hi(D_0085EA70)
-    /* 3F5C0C 004F5A8C 70EA238C */  lw         $v1, %lo(D_0085EA70)($at)
+    /* 3F5C08 004F5A88 8600013C */  lui        $at, %hi(m_Peds__10CFormation)
+    /* 3F5C0C 004F5A8C 70EA238C */  lw         $v1, %lo(m_Peds__10CFormation)($at)
     /* 3F5C10 004F5A90 89006010 */  beqz       $v1, .L004F5CB8
-    /* 3F5C14 004F5A94 8600033C */   lui       $v1, %hi(D_0085EAF0)
+    /* 3F5C14 004F5A94 8600033C */   lui       $v1, %hi(m_aFinalPedLinkToDestinations__10CFormation)
     /* 3F5C18 004F5A98 2D280000 */  daddu      $a1, $zero, $zero
     /* 3F5C1C 004F5A9C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3F5C20 004F5AA0 05000010 */  b          .L004F5AB8
-    /* 3F5C24 004F5AA4 F0EA6324 */   addiu     $v1, $v1, %lo(D_0085EAF0)
+    /* 3F5C24 004F5AA4 F0EA6324 */   addiu     $v1, $v1, %lo(m_aFinalPedLinkToDestinations__10CFormation)
   .L004F5AA8:
     /* 3F5C28 004F5AA8 80100500 */  sll        $v0, $a1, 2
     /* 3F5C2C 004F5AAC 21106200 */  addu       $v0, $v1, $v0
@@ -50,15 +50,15 @@ glabel func_004F5A30
     /* 3F5C38 004F5AB8 0800A228 */  slti       $v0, $a1, 0x8
     /* 3F5C3C 004F5ABC FAFF4014 */  bnez       $v0, .L004F5AA8
     /* 3F5C40 004F5AC0 00000000 */   nop
-    /* 3F5C44 004F5AC4 8600013C */  lui        $at, %hi(D_0085E9F0)
+    /* 3F5C44 004F5AC4 8600013C */  lui        $at, %hi(m_DestinationPeds__10CFormation)
     /* 3F5C48 004F5AC8 000041C6 */  lwc1       $f1, 0x0($s2)
-    /* 3F5C4C 004F5ACC F0E920C4 */  lwc1       $f0, %lo(D_0085E9F0)($at)
+    /* 3F5C4C 004F5ACC F0E920C4 */  lwc1       $f0, %lo(m_DestinationPeds__10CFormation)($at)
     /* 3F5C50 004F5AD0 60088046 */  cvt.s.w    $f1, $f1
     /* 3F5C54 004F5AD4 20008046 */  cvt.s.w    $f0, $f0
     /* 3F5C58 004F5AD8 030B0046 */  div.s      $f12, $f1, $f0
     /* 3F5C5C 004F5ADC 00000000 */  nop
     /* 3F5C60 004F5AE0 00000000 */  nop
-    /* 3F5C64 004F5AE4 88EB140C */  jal        func_0053AE20
+    /* 3F5C64 004F5AE4 88EB140C */  jal        ceilf
     /* 3F5C68 004F5AE8 00000000 */   nop
     /* 3F5C6C 004F5AEC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3F5C70 004F5AF0 00000544 */  mfc1       $a1, $f0
@@ -78,23 +78,23 @@ glabel func_004F5A30
     /* 3F5CA0 004F5B20 01008424 */  addiu      $a0, $a0, 0x1
     /* 3F5CA4 004F5B24 400065AC */  sw         $a1, 0x40($v1)
   .L004F5B28:
-    /* 3F5CA8 004F5B28 8600013C */  lui        $at, %hi(D_0085E9F0)
-    /* 3F5CAC 004F5B2C F0E9238C */  lw         $v1, %lo(D_0085E9F0)($at)
+    /* 3F5CA8 004F5B28 8600013C */  lui        $at, %hi(m_DestinationPeds__10CFormation)
+    /* 3F5CAC 004F5B2C F0E9238C */  lw         $v1, %lo(m_DestinationPeds__10CFormation)($at)
     /* 3F5CB0 004F5B30 2A188300 */  slt        $v1, $a0, $v1
     /* 3F5CB4 004F5B34 F8FF6014 */  bnez       $v1, .L004F5B18
     /* 3F5CB8 004F5B38 7449033C */   lui       $v1, (0x497423FE >> 16)
-    /* 3F5CBC 004F5B3C 8600043C */  lui        $a0, %hi(D_0085EAF0)
+    /* 3F5CBC 004F5B3C 8600043C */  lui        $a0, %hi(m_aFinalPedLinkToDestinations__10CFormation)
     /* 3F5CC0 004F5B40 FE236534 */  ori        $a1, $v1, (0x497423FE & 0xFFFF)
     /* 3F5CC4 004F5B44 2D480000 */  daddu      $t1, $zero, $zero
     /* 3F5CC8 004F5B48 8600033C */  lui        $v1, %hi(D_0085E9F4)
     /* 3F5CCC 004F5B4C C000A627 */  addiu      $a2, $sp, 0xC0
     /* 3F5CD0 004F5B50 F4E96324 */  addiu      $v1, $v1, %lo(D_0085E9F4)
     /* 3F5CD4 004F5B54 54000010 */  b          .L004F5CA8
-    /* 3F5CD8 004F5B58 F0EA8424 */   addiu     $a0, $a0, %lo(D_0085EAF0)
+    /* 3F5CD8 004F5B58 F0EA8424 */   addiu     $a0, $a0, %lo(m_aFinalPedLinkToDestinations__10CFormation)
     /* 3F5CDC 004F5B5C 00000000 */  nop
   .L004F5B60:
-    /* 3F5CE0 004F5B60 8600013C */  lui        $at, %hi(D_0085E9F0)
-    /* 3F5CE4 004F5B64 F0E92B8C */  lw         $t3, %lo(D_0085E9F0)($at)
+    /* 3F5CE0 004F5B60 8600013C */  lui        $at, %hi(m_DestinationPeds__10CFormation)
+    /* 3F5CE4 004F5B64 F0E92B8C */  lw         $t3, %lo(m_DestinationPeds__10CFormation)($at)
     /* 3F5CE8 004F5B68 00308544 */  mtc1       $a1, $f6
     /* 3F5CEC 004F5B6C 40000010 */  b          .L004F5C70
     /* 3F5CF0 004F5B70 2D400000 */   daddu     $t0, $zero, $zero

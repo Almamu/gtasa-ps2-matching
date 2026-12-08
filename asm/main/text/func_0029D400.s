@@ -101,7 +101,7 @@ glabel func_0029D400
     /* 19D6C4 0029D544 16006214 */  bne        $v1, $v0, .L0029D5A0
     /* 19D6C8 0029D548 00000000 */   nop
     /* 19D6CC 0029D54C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 19D6D0 0029D550 4C90090C */  jal        func_00264130
+    /* 19D6D0 0029D550 4C90090C */  jal        FindPlayerPed__Fi
     /* 19D6D4 0029D554 700790AE */   sw        $s0, 0x770($s4)
     /* 19D6D8 0029D558 21006012 */  beqz       $s3, .L0029D5E0
     /* 19D6DC 0029D55C 00000000 */   nop
@@ -188,7 +188,7 @@ glabel func_0029D400
     /* 19D808 0029D688 07006330 */  andi       $v1, $v1, 0x7
     /* 19D80C 0029D68C 0A006214 */  bne        $v1, $v0, .L0029D6B8
     /* 19D810 0029D690 00000000 */   nop
-    /* 19D814 0029D694 1073060C */  jal        func_0019CC40
+    /* 19D814 0029D694 1073060C */  jal        IsPlayer__4CPedCFv
     /* 19D818 0029D698 2D208002 */   daddu     $a0, $s4, $zero
     /* 19D81C 0029D69C 06004010 */  beqz       $v0, .L0029D6B8
     /* 19D820 0029D6A0 00000000 */   nop
@@ -203,7 +203,7 @@ glabel func_0029D400
     /* 19D840 0029D6C0 07006330 */  andi       $v1, $v1, 0x7
     /* 19D844 0029D6C4 16006214 */  bne        $v1, $v0, .L0029D720
     /* 19D848 0029D6C8 00000000 */   nop
-    /* 19D84C 0029D6CC D240150C */  jal        func_00550348
+    /* 19D84C 0029D6CC D240150C */  jal        rand
     /* 19D850 0029D6D0 00000000 */   nop
     /* 19D854 0029D6D4 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 19D858 0029D6D8 00088344 */  mtc1       $v1, $f1
@@ -225,7 +225,7 @@ glabel func_0029D400
     /* 19D898 0029D718 15000010 */  b          .L0029D770
     /* 19D89C 0029D71C 180002AE */   sw        $v0, 0x18($s0)
   .L0029D720:
-    /* 19D8A0 0029D720 D240150C */  jal        func_00550348
+    /* 19D8A0 0029D720 D240150C */  jal        rand
     /* 19D8A4 0029D724 00000000 */   nop
     /* 19D8A8 0029D728 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 19D8AC 0029D72C 00088344 */  mtc1       $v1, $f1
@@ -256,7 +256,7 @@ glabel func_0029D400
     /* 19D908 0029D788 05008012 */  beqz       $s4, .L0029D7A0
     /* 19D90C 0029D78C 100014AE */   sw        $s4, 0x10($s0)
     /* 19D910 0029D790 1000048E */  lw         $a0, 0x10($s0)
-    /* 19D914 0029D794 74AE0B0C */  jal        func_002EB9D0
+    /* 19D914 0029D794 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 19D918 0029D798 10000526 */   addiu     $a1, $s0, 0x10
     /* 19D91C 0029D79C 00000000 */  nop
   .L0029D7A0:
@@ -270,7 +270,7 @@ glabel func_0029D400
     /* 19D938 0029D7B8 05006012 */  beqz       $s3, .L0029D7D0
     /* 19D93C 0029D7BC 140013AE */   sw        $s3, 0x14($s0)
     /* 19D940 0029D7C0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 19D944 0029D7C4 74AE0B0C */  jal        func_002EB9D0
+    /* 19D944 0029D7C4 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 19D948 0029D7C8 14000526 */   addiu     $a1, $s0, 0x14
     /* 19D94C 0029D7CC 00000000 */  nop
   .L0029D7D0:
@@ -289,7 +289,7 @@ glabel func_0029D400
     /* 19D980 0029D800 200005A2 */  sb         $a1, 0x20($s0)
     /* 19D984 0029D804 2D200002 */  daddu      $a0, $s0, $zero
     /* 19D988 0029D808 04000526 */  addiu      $a1, $s0, 0x4
-    /* 19D98C 0029D80C D4790A0C */  jal        func_0029E750
+    /* 19D98C 0029D80C D4790A0C */  jal        CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag
     /* 19D990 0029D810 2D300000 */   daddu     $a2, $zero, $zero
     /* 19D994 0029D814 00000000 */  nop
   .L0029D818:

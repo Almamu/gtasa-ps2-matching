@@ -25,14 +25,14 @@ glabel func_0041F660
     /* 31F810 0041F690 2D80E000 */   daddu     $s0, $a3, $zero
     /* 31F814 0041F694 0C00658E */  lw         $a1, 0xC($s3)
     /* 31F818 0041F698 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* 31F81C 0041F69C 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* 31F81C 0041F69C 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* 31F820 0041F6A0 1800648E */  lw         $a0, 0x18($s3)
-    /* 31F824 0041F6A4 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 31F824 0041F6A4 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 31F828 0041F6A8 1818A300 */  mult       $v1, $a1, $v1
     /* 31F82C 0041F6AC 21104300 */  addu       $v0, $v0, $v1
     /* 31F830 0041F6B0 0A008010 */  beqz       $a0, .L0041F6DC
     /* 31F834 0041F6B4 30005424 */   addiu     $s4, $v0, 0x30
-    /* 31F838 0041F6B8 68F20F0C */  jal        func_003FC9A0
+    /* 31F838 0041F6B8 68F20F0C */  jal        IsTaskPtr__5CTaskFPv
     /* 31F83C 0041F6BC 00000000 */   nop
     /* 31F840 0041F6C0 05004010 */  beqz       $v0, .L0041F6D8
     /* 31F844 0041F6C4 00000000 */   nop
@@ -46,7 +46,7 @@ glabel func_0041F660
     /* 31F85C 0041F6DC 2000648E */  lw         $a0, 0x20($s3)
     /* 31F860 0041F6E0 0A008010 */  beqz       $a0, .L0041F70C
     /* 31F864 0041F6E4 00000000 */   nop
-    /* 31F868 0041F6E8 68F20F0C */  jal        func_003FC9A0
+    /* 31F868 0041F6E8 68F20F0C */  jal        IsTaskPtr__5CTaskFPv
     /* 31F86C 0041F6EC 00000000 */   nop
     /* 31F870 0041F6F0 05004010 */  beqz       $v0, .L0041F708
     /* 31F874 0041F6F4 00000000 */   nop

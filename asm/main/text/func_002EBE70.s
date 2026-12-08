@@ -44,9 +44,9 @@ glabel func_002EBE70
     /* 1EC05C 002EBEDC 00000000 */   nop
     /* 1EC060 002EBEE0 0000E48C */  lw         $a0, 0x0($a3)
     /* 1EC064 002EBEE4 0000C4AC */  sw         $a0, 0x0($a2)
-    /* 1EC068 002EBEE8 CC0E838F */  lw         $v1, %gp_rel(D_0066C0BC)($gp)
+    /* 1EC068 002EBEE8 CC0E838F */  lw         $v1, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EC06C 002EBEEC 0000E3AC */  sw         $v1, 0x0($a3)
-    /* 1EC070 002EBEF0 CC0E87AF */  sw         $a3, %gp_rel(D_0066C0BC)($gp)
+    /* 1EC070 002EBEF0 CC0E87AF */  sw         $a3, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EC074 002EBEF4 0400E0AC */  sw         $zero, 0x4($a3)
     /* 1EC078 002EBEF8 03000010 */  b          .L002EBF08
     /* 1EC07C 002EBEFC 2D388000 */   daddu     $a3, $a0, $zero
@@ -98,9 +98,9 @@ glabel func_002EBE70
     /* 1EC114 002EBF94 00000000 */   nop
     /* 1EC118 002EBF98 0000048D */  lw         $a0, 0x0($t0)
     /* 1EC11C 002EBF9C 0000E4AC */  sw         $a0, 0x0($a3)
-    /* 1EC120 002EBFA0 CC0E838F */  lw         $v1, %gp_rel(D_0066C0BC)($gp)
+    /* 1EC120 002EBFA0 CC0E838F */  lw         $v1, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EC124 002EBFA4 000003AD */  sw         $v1, 0x0($t0)
-    /* 1EC128 002EBFA8 CC0E88AF */  sw         $t0, %gp_rel(D_0066C0BC)($gp)
+    /* 1EC128 002EBFA8 CC0E88AF */  sw         $t0, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EC12C 002EBFAC 040000AD */  sw         $zero, 0x4($t0)
     /* 1EC130 002EBFB0 03000010 */  b          .L002EBFC0
     /* 1EC134 002EBFB4 2D408000 */   daddu     $t0, $a0, $zero
@@ -150,9 +150,9 @@ glabel func_002EBE70
     /* 1EC1C4 002EC044 00000000 */   nop
     /* 1EC1C8 002EC048 0000058D */  lw         $a1, 0x0($t0)
     /* 1EC1CC 002EC04C 0000E5AC */  sw         $a1, 0x0($a3)
-    /* 1EC1D0 002EC050 CC0E838F */  lw         $v1, %gp_rel(D_0066C0BC)($gp)
+    /* 1EC1D0 002EC050 CC0E838F */  lw         $v1, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EC1D4 002EC054 000003AD */  sw         $v1, 0x0($t0)
-    /* 1EC1D8 002EC058 CC0E88AF */  sw         $t0, %gp_rel(D_0066C0BC)($gp)
+    /* 1EC1D8 002EC058 CC0E88AF */  sw         $t0, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EC1DC 002EC05C 040000AD */  sw         $zero, 0x4($t0)
     /* 1EC1E0 002EC060 03000010 */  b          .L002EC070
     /* 1EC1E4 002EC064 2D40A000 */   daddu     $t0, $a1, $zero

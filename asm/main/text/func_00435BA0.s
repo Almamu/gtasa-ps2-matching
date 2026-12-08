@@ -41,7 +41,7 @@ glabel func_00435BA0
     /* 335D88 00435C08 2D202002 */   daddu     $a0, $s1, $zero
     /* 335D8C 00435C0C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 335D90 00435C10 190020A2 */  sb         $zero, 0x19($s1)
-    /* 335D94 00435C14 4C90090C */  jal        func_00264130
+    /* 335D94 00435C14 4C90090C */  jal        FindPlayerPed__Fi
     /* 335D98 00435C18 01001224 */   addiu     $s2, $zero, 0x1
     /* 335D9C 00435C1C AF044590 */  lbu        $a1, 0x4AF($v0)
     /* 335DA0 00435C20 01004332 */  andi       $v1, $s2, 0x1

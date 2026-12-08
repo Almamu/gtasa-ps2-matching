@@ -33,12 +33,12 @@ glabel func_002D6DC0
     /* 1D6F8C 002D6E0C 7800A627 */  addiu      $a2, $sp, 0x78
     /* 1D6F90 002D6E10 48F9A524 */  addiu      $a1, $a1, %lo(D_005FF948)
     /* 1D6F94 002D6E14 2000A727 */  addiu      $a3, $sp, 0x20
-    /* 1D6F98 002D6E18 2A44150C */  jal        func_005510A8
+    /* 1D6F98 002D6E18 2A44150C */  jal        sscanf
     /* 1D6F9C 002D6E1C 7C00A827 */   addiu     $t0, $sp, 0x7C
     /* 1D6FA0 002D6E20 7800A38F */  lw         $v1, 0x78($sp)
-    /* 1D6FA4 002D6E24 8000023C */  lui        $v0, %hi(D_00802730)
+    /* 1D6FA4 002D6E24 8000023C */  lui        $v0, %hi(StatReactionValue__6CStats)
     /* 1D6FA8 002D6E28 7C00A0C7 */  lwc1       $f0, 0x7C($sp)
-    /* 1D6FAC 002D6E2C 30274224 */  addiu      $v0, $v0, %lo(D_00802730)
+    /* 1D6FAC 002D6E2C 30274224 */  addiu      $v0, $v0, %lo(StatReactionValue__6CStats)
     /* 1D6FB0 002D6E30 80180300 */  sll        $v1, $v1, 2
     /* 1D6FB4 002D6E34 21104300 */  addu       $v0, $v0, $v1
     /* 1D6FB8 002D6E38 000040E4 */  swc1       $f0, 0x0($v0)

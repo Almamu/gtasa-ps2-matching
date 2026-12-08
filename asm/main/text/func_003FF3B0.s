@@ -44,7 +44,7 @@ glabel func_003FF3B0
     /* 2FF5AC 003FF42C 1800648E */  lw         $a0, 0x18($s3)
     /* 2FF5B0 003FF430 04008010 */  beqz       $a0, .L003FF444
     /* 2FF5B4 003FF434 61EA0134 */   ori       $at, $zero, 0xEA61
-    /* 2FF5B8 003FF438 74AE0B0C */  jal        func_002EB9D0
+    /* 2FF5B8 003FF438 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2FF5BC 003FF43C 18006526 */   addiu     $a1, $s3, 0x18
     /* 2FF5C0 003FF440 61EA0134 */  ori        $at, $zero, 0xEA61
   .L003FF444:

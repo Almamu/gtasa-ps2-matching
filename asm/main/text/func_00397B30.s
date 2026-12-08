@@ -43,7 +43,7 @@ glabel func_00397B30
     /* 297D28 00397BA8 03050C46 */  div.s      $f20, $f0, $f12
     /* 297D2C 00397BAC 00000000 */  nop
   .L00397BB0:
-    /* 297D30 00397BB0 0AED140C */  jal        func_0053B428
+    /* 297D30 00397BB0 0AED140C */  jal        atan2f
     /* 297D34 00397BB4 0C000DC6 */   lwc1      $f13, 0xC($s0)
     /* 297D38 00397BB8 C6000046 */  mov.s      $f3, $f0
     /* 297D3C 00397BBC D48080C7 */  lwc1       $f0, %gp_rel(D_006632C4)($gp)

@@ -49,7 +49,7 @@ glabel func_001AECF0
     /* AEEF8 001AED78 00000000 */   nop
     /* AEEFC 001AED7C 00000000 */  nop
   .L001AED80:
-    /* AEF00 001AED80 78230B0C */  jal        func_002C8DE0
+    /* AEF00 001AED80 78230B0C */  jal        GetDefaultCabDriverModel__10CStreamingFv
     /* AEF04 001AED84 00000000 */   nop
     /* AEF08 001AED88 2D204000 */  daddu      $a0, $v0, $zero
     /* AEF0C 001AED8C 44050B0C */  jal        func_002C1510

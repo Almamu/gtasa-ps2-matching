@@ -42,7 +42,7 @@ glabel func_0015EB90
     /* 5ED84 0015EC04 1400048E */  lw         $a0, 0x14($s0)
     /* 5ED88 0015EC08 03008010 */  beqz       $a0, .L0015EC18
     /* 5ED8C 0015EC0C 14000526 */   addiu     $a1, $s0, 0x14
-    /* 5ED90 0015EC10 74AE0B0C */  jal        func_002EB9D0
+    /* 5ED90 0015EC10 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 5ED94 0015EC14 00000000 */   nop
   .L0015EC18:
     /* 5ED98 0015EC18 1C00038E */  lw         $v1, 0x1C($s0)

@@ -18,16 +18,16 @@ glabel func_0056EAC0
     /* 46EC54 0056EAD4 1000B07F */  sq         $s0, 0x10($sp)
     /* 46EC58 0056EAD8 2D888000 */  daddu      $s1, $a0, $zero
     /* 46EC5C 0056EADC 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 46EC60 0056EAE0 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 46EC64 0056EAE4 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 46EC60 0056EAE0 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 46EC64 0056EAE4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 46EC68 0056EAE8 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 46EC6C 0056EAEC 14000624 */  addiu      $a2, $zero, 0x14
     /* 46EC70 0056EAF0 E05F150C */  jal        func_00557F80
     /* 46EC74 0056EAF4 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 46EC78 0056EAF8 33004010 */  beqz       $v0, .L0056EBC8
-    /* 46EC7C 0056EAFC 8700043C */   lui       $a0, %hi(D_00876A90)
+    /* 46EC7C 0056EAFC 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 46EC80 0056EB00 27000524 */  addiu      $a1, $zero, 0x27
-    /* 46EC84 0056EB04 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 46EC84 0056EB04 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 46EC88 0056EB08 E05F150C */  jal        func_00557F80
     /* 46EC8C 0056EB0C 03000624 */   addiu     $a2, $zero, 0x3
     /* 46EC90 0056EB10 2D004010 */  beqz       $v0, .L0056EBC8
@@ -73,8 +73,8 @@ glabel func_0056EAC0
     /* 46ED28 0056EBA8 64A8150C */  jal        func_0056A190
     /* 46ED2C 0056EBAC 5E0022A6 */   sh        $v0, 0x5E($s1)
     /* 46ED30 0056EBB0 5D000224 */  addiu      $v0, $zero, 0x5D
-    /* 46ED34 0056EBB4 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 46ED38 0056EBB8 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 46ED34 0056EBB4 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 46ED38 0056EBB8 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 46ED3C 0056EBBC 140022AE */  sw         $v0, 0x14($s1)
     /* 46ED40 0056EBC0 E0B0150C */  jal        func_0056C380
     /* 46ED44 0056EBC4 08002526 */   addiu     $a1, $s1, 0x8

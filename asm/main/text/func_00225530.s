@@ -73,7 +73,7 @@ glabel func_00225530
     /* 125794 00225614 080004E6 */  swc1       $f4, 0x8($s0)
     /* 125798 00225618 3800A2AF */  sw         $v0, 0x38($sp)
     /* 12579C 0022561C 3000A0AF */  sw         $zero, 0x30($sp)
-    /* 1257A0 00225620 1840040C */  jal        func_00110060
+    /* 1257A0 00225620 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1257A4 00225624 3400A0AF */   sw        $zero, 0x34($sp)
     /* 1257A8 00225628 58A285C7 */  lwc1       $f5, %gp_rel(D_00665448)($gp)
     /* 1257AC 0022562C A040023C */  lui        $v0, (0x40A00000 >> 16)
@@ -101,7 +101,7 @@ glabel func_00225530
     /* 125804 00225684 00000CC6 */  lwc1       $f12, 0x0($s0)
     /* 125808 00225688 04000DC6 */  lwc1       $f13, 0x4($s0)
     /* 12580C 0022568C 08000EC6 */  lwc1       $f14, 0x8($s0)
-    /* 125810 00225690 281B0A0C */  jal        func_00286CA0
+    /* 125810 00225690 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 125814 00225694 2D280000 */   daddu     $a1, $zero, $zero
     /* 125818 00225698 6F00A293 */  lbu        $v0, 0x6F($sp)
     /* 12581C 0022569C 05004010 */  beqz       $v0, .L002256B4

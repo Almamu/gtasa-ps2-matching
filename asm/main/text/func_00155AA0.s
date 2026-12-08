@@ -28,11 +28,11 @@ glabel func_00155AA0
     /* 55C5C 00155ADC FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 55C60 00155AE0 6B016010 */  beqz       $v1, .L00156090
     /* 55C64 00155AE4 2D80C000 */   daddu     $s0, $a2, $zero
-    /* 55C68 00155AE8 4C90090C */  jal        func_00264130
+    /* 55C68 00155AE8 4C90090C */  jal        FindPlayerPed__Fi
     /* 55C6C 00155AEC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 55C70 00155AF0 05002212 */  beq        $s1, $v0, .L00155B08
     /* 55C74 00155AF4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 55C78 00155AF8 B48F090C */  jal        func_00263ED0
+    /* 55C78 00155AF8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 55C7C 00155AFC 2D280000 */   daddu     $a1, $zero, $zero
     /* 55C80 00155B00 21002216 */  bne        $s1, $v0, .L00155B88
     /* 55C84 00155B04 00000000 */   nop
@@ -56,7 +56,7 @@ glabel func_00155AA0
     /* 55CC8 00155B48 000083AC */  sw         $v1, 0x0($a0)
     /* 55CCC 00155B4C 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 55CD0 00155B50 00080046 */  add.s      $f0, $f1, $f0
-    /* 55CD4 00155B54 D240150C */  jal        func_00550348
+    /* 55CD4 00155B54 D240150C */  jal        rand
     /* 55CD8 00155B58 000040E4 */   swc1      $f0, 0x0($v0)
     /* 55CDC 00155B5C 70170324 */  addiu      $v1, $zero, 0x1770
     /* 55CE0 00155B60 7D000424 */  addiu      $a0, $zero, 0x7D
@@ -74,7 +74,7 @@ glabel func_00155AA0
     /* 55D0C 00155B8C E8010224 */  addiu      $v0, $zero, 0x1E8
     /* 55D10 00155B90 03006214 */  bne        $v1, $v0, .L00155BA0
     /* 55D14 00155B94 00000000 */   nop
-    /* 55D18 00155B98 800980A3 */  sb         $zero, %gp_rel(D_0066BB70)($gp)
+    /* 55D18 00155B98 800980A3 */  sb         $zero, %gp_rel(bUseNewsHeliInAdditionToPolice__7CWanted)($gp)
     /* 55D1C 00155B9C 00000000 */  nop
   .L00155BA0:
     /* 55D20 00155BA0 053E023C */  lui        $v0, (0x3E051EB8 >> 16)
@@ -291,7 +291,7 @@ glabel func_00155AA0
     /* 56048 00155EC8 1400538E */  lw         $s3, 0x14($s2)
     /* 5604C 00155ECC D4CA080C */  jal        func_00232B50
     /* 56050 00155ED0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 56054 00155ED4 D240150C */  jal        func_00550348
+    /* 56054 00155ED4 D240150C */  jal        rand
     /* 56058 00155ED8 2DA04000 */   daddu     $s4, $v0, $zero
     /* 5605C 00155EDC 00308244 */  mtc1       $v0, $f6
     /* 56060 00155EE0 004F033C */  lui        $v1, (0x4F000000 >> 16)
@@ -325,7 +325,7 @@ glabel func_00155AA0
     /* 560D0 00155F50 1400428E */  lw         $v0, 0x14($s2)
     /* 560D4 00155F54 D4CA080C */  jal        func_00232B50
     /* 560D8 00155F58 10005424 */   addiu     $s4, $v0, 0x10
-    /* 560DC 00155F5C D240150C */  jal        func_00550348
+    /* 560DC 00155F5C D240150C */  jal        rand
     /* 560E0 00155F60 2DA84000 */   daddu     $s5, $v0, $zero
     /* 560E4 00155F64 00008244 */  mtc1       $v0, $f0
     /* 560E8 00155F68 2D204002 */  daddu      $a0, $s2, $zero
@@ -353,7 +353,7 @@ glabel func_00155AA0
     /* 56140 00155FC0 00000346 */  add.s      $f0, $f0, $f3
     /* 56144 00155FC4 D4CA080C */  jal        func_00232B50
     /* 56148 00155FC8 000060E6 */   swc1      $f0, 0x0($s3)
-    /* 5614C 00155FCC D240150C */  jal        func_00550348
+    /* 5614C 00155FCC D240150C */  jal        rand
     /* 56150 00155FD0 2DA04000 */   daddu     $s4, $v0, $zero
     /* 56154 00155FD4 00008244 */  mtc1       $v0, $f0
     /* 56158 00155FD8 004F053C */  lui        $a1, (0x4F000000 >> 16)
@@ -389,7 +389,7 @@ glabel func_00155AA0
     /* 561CC 0015604C 05000624 */  addiu      $a2, $zero, 0x5
     /* 561D0 00156050 9000A727 */  addiu      $a3, $sp, 0x90
     /* 561D4 00156054 2D400000 */  daddu      $t0, $zero, $zero
-    /* 561D8 00156058 78B8040C */  jal        func_0012E1E0
+    /* 561D8 00156058 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 561DC 0015605C 01000924 */   addiu     $t1, $zero, 0x1
     /* 561E0 00156060 0B000010 */  b          .L00156090
     /* 561E4 00156064 00000000 */   nop
@@ -402,7 +402,7 @@ glabel func_00155AA0
     /* 561FC 0015607C 04000624 */  addiu      $a2, $zero, 0x4
     /* 56200 00156080 9000A727 */  addiu      $a3, $sp, 0x90
     /* 56204 00156084 2D400000 */  daddu      $t0, $zero, $zero
-    /* 56208 00156088 78B8040C */  jal        func_0012E1E0
+    /* 56208 00156088 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 5620C 0015608C 01000924 */   addiu     $t1, $zero, 0x1
   .L00156090:
     /* 56210 00156090 8000BFDF */  ld         $ra, 0x80($sp)

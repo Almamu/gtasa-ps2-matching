@@ -144,9 +144,9 @@ glabel func_00197B80
     /* 97EE4 00197D64 00A08044 */  mtc1       $zero, $f20
   .L00197D68:
     /* 97EE8 00197D68 BA002592 */  lbu        $a1, 0xBA($s1)
-    /* 97EEC 00197D6C 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 97EEC 00197D6C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 97EF0 00197D70 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
-    /* 97EF4 00197D74 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 97EF4 00197D74 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 97EF8 00197D78 0600412C */  sltiu      $at, $v0, 0x6
     /* 97EFC 00197D7C 34002010 */  beqz       $at, .L00197E50
     /* 97F00 00197D80 803F033C */   lui       $v1, (0x3F800000 >> 16)
@@ -158,7 +158,7 @@ glabel func_00197B80
     /* 97F18 00197D98 08006000 */  jr         $v1
     /* 97F1C 00197D9C 00000000 */   nop
   jlabel .L00197DA0
-    /* 97F20 00197DA0 D240150C */  jal        func_00550348
+    /* 97F20 00197DA0 D240150C */  jal        rand
     /* 97F24 00197DA4 00000000 */   nop
     /* 97F28 00197DA8 7F004330 */  andi       $v1, $v0, 0x7F
     /* 97F2C 00197DAC 0B006010 */  beqz       $v1, .L00197DDC
@@ -178,7 +178,7 @@ glabel func_00197B80
     /* 97F60 00197DE0 1D000010 */  b          .L00197E58
     /* 97F64 00197DE4 A88580C7 */   lwc1      $f0, %gp_rel(D_00663798)($gp)
   jlabel .L00197DE8
-    /* 97F68 00197DE8 D240150C */  jal        func_00550348
+    /* 97F68 00197DE8 D240150C */  jal        rand
     /* 97F6C 00197DEC 00000000 */   nop
     /* 97F70 00197DF0 3F004330 */  andi       $v1, $v0, 0x3F
     /* 97F74 00197DF4 09006010 */  beqz       $v1, .L00197E1C
@@ -234,7 +234,7 @@ glabel func_00197B80
     /* 98024 00197EA4 403F023C */   lui       $v0, (0x3F400000 >> 16)
     /* 98028 00197EA8 00A08244 */  mtc1       $v0, $f20
   .L00197EAC:
-    /* 9802C 00197EAC 10ED140C */  jal        func_0053B440
+    /* 9802C 00197EAC 10ED140C */  jal        log10f
     /* 98030 00197EB0 00000000 */   nop
     /* 98034 00197EB4 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 98038 00197EB8 34012426 */  addiu      $a0, $s1, 0x134
@@ -273,7 +273,7 @@ glabel func_00197B80
     /* 980B8 00197F38 403F023C */   lui       $v0, (0x3F400000 >> 16)
     /* 980BC 00197F3C 00A08244 */  mtc1       $v0, $f20
   .L00197F40:
-    /* 980C0 00197F40 10ED140C */  jal        func_0053B440
+    /* 980C0 00197F40 10ED140C */  jal        log10f
     /* 980C4 00197F44 00000000 */   nop
     /* 980C8 00197F48 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 980CC 00197F4C 34012426 */  addiu      $a0, $s1, 0x134
@@ -298,7 +298,7 @@ glabel func_00197B80
     /* 98114 00197F94 34000346 */  c.lt.s     $f0, $f3
     /* 98118 00197F98 CF000045 */  bc1f       .L001982D8
     /* 9811C 00197F9C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 98120 00197FA0 1073060C */  jal        func_0019CC40
+    /* 98120 00197FA0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 98124 00197FA4 00000000 */   nop
     /* 98128 00197FA8 97004010 */  beqz       $v0, .L00198208
     /* 9812C 00197FAC 00000000 */   nop
@@ -421,7 +421,7 @@ glabel func_00197B80
     /* 982DC 0019815C 04004010 */  beqz       $v0, .L00198170
     /* 982E0 00198160 00000000 */   nop
     /* 982E4 00198164 1400648E */  lw         $a0, 0x14($s3)
-    /* 982E8 00198168 74AE0B0C */  jal        func_002EB9D0
+    /* 982E8 00198168 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 982EC 0019816C 14006526 */   addiu     $a1, $s3, 0x14
   .L00198170:
     /* 982F0 00198170 1C00638E */  lw         $v1, 0x1C($s3)
@@ -597,7 +597,7 @@ glabel func_00197B80
     /* 98540 001983C0 1D006010 */  beqz       $v1, .L00198438
     /* 98544 001983C4 00000000 */   nop
     /* 98548 001983C8 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 9854C 001983CC F47E110C */  jal        func_0045FBD0
+    /* 9854C 001983CC F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 98550 001983D0 04004424 */   addiu     $a0, $v0, 0x4
     /* 98554 001983D4 0000598C */  lw         $t9, 0x0($v0)
     /* 98558 001983D8 2D804000 */  daddu      $s0, $v0, $zero

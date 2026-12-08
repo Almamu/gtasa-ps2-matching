@@ -69,9 +69,9 @@ glabel func_005759D0
     /* 475C20 00575AA0 66014586 */  lh         $a1, 0x166($s2)
     /* 475C24 00575AA4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 475C28 00575AA8 0500A210 */  beq        $a1, $v0, .L00575AC0
-    /* 475C2C 00575AAC 8800043C */   lui       $a0, %hi(D_00881D70)
+    /* 475C2C 00575AAC 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 475C30 00575AB0 0CB1150C */  jal        func_0056C430
-    /* 475C34 00575AB4 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 475C34 00575AB4 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 475C38 00575AB8 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 475C3C 00575ABC 660142A6 */  sh         $v0, 0x166($s2)
   .L00575AC0:
@@ -106,9 +106,9 @@ glabel func_005759D0
     /* 475CA8 00575B28 2D580000 */   daddu     $t3, $zero, $zero
     /* 475CAC 00575B2C F4D880C7 */  lwc1       $f0, %gp_rel(D_00668AE4)($gp)
     /* 475CB0 00575B30 04000224 */  addiu      $v0, $zero, 0x4
-    /* 475CB4 00575B34 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 475CB4 00575B34 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 475CB8 00575B38 A600A2A7 */  sh         $v0, 0xA6($sp)
-    /* 475CBC 00575B3C 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 475CBC 00575B3C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 475CC0 00575B40 5000A527 */  addiu      $a1, $sp, 0x50
     /* 475CC4 00575B44 6400B4E7 */  swc1       $f20, 0x64($sp)
     /* 475CC8 00575B48 6C00B5E7 */  swc1       $f21, 0x6C($sp)

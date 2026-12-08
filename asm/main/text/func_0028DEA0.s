@@ -16,16 +16,16 @@ glabel func_0028DEA0
     /* 18E02C 0028DEAC 0000B07F */  sq         $s0, 0x0($sp)
     /* 18E030 0028DEB0 2D888000 */  daddu      $s1, $a0, $zero
     /* 18E034 0028DEB4 0400848C */  lw         $a0, 0x4($a0)
-    /* 18E038 0028DEB8 CC47040C */  jal        func_00111F30
+    /* 18E038 0028DEB8 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18E03C 0028DEBC 04003026 */   addiu     $s0, $s1, 0x4
     /* 18E040 0028DEC0 2D204000 */  daddu      $a0, $v0, $zero
     /* 18E044 0028DEC4 2448150C */  jal        func_00552090
     /* 18E048 0028DEC8 00BB8527 */   addiu     $a1, $gp, %gp_rel(D_00666CF0)
     /* 18E04C 0028DECC 06004010 */  beqz       $v0, .L0028DEE8
-    /* 18E050 0028DED0 2900053C */   lui       $a1, %hi(func_00291820)
+    /* 18E050 0028DED0 2900053C */   lui       $a1, %hi(RenderVehicleReallyLowDetailCB_BigVehicle__18CVisibilityPluginsFP8RpAtomic)
     /* 18E054 0028DED4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 18E058 0028DED8 90470A0C */  jal        func_00291E40
-    /* 18E05C 0028DEDC 2018A524 */   addiu     $a1, $a1, %lo(func_00291820)
+    /* 18E058 0028DED8 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
+    /* 18E05C 0028DEDC 2018A524 */   addiu     $a1, $a1, %lo(RenderVehicleReallyLowDetailCB_BigVehicle__18CVisibilityPluginsFP8RpAtomic)
     /* 18E060 0028DEE0 13000010 */  b          .L0028DF30
     /* 18E064 0028DEE4 00000000 */   nop
   .L0028DEE8:
@@ -39,18 +39,18 @@ glabel func_0028DEA0
     /* 18E084 0028DF04 06004010 */  beqz       $v0, .L0028DF20
     /* 18E088 0028DF08 2900053C */   lui       $a1, %hi(func_00291680)
     /* 18E08C 0028DF0C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 18E090 0028DF10 90470A0C */  jal        func_00291E40
+    /* 18E090 0028DF10 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 18E094 0028DF14 8016A524 */   addiu     $a1, $a1, %lo(func_00291680)
     /* 18E098 0028DF18 05000010 */  b          .L0028DF30
     /* 18E09C 0028DF1C 00000000 */   nop
   .L0028DF20:
     /* 18E0A0 0028DF20 2900053C */  lui        $a1, %hi(func_00291530)
     /* 18E0A4 0028DF24 2D202002 */  daddu      $a0, $s1, $zero
-    /* 18E0A8 0028DF28 90470A0C */  jal        func_00291E40
+    /* 18E0A8 0028DF28 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 18E0AC 0028DF2C 3015A524 */   addiu     $a1, $a1, %lo(func_00291530)
   .L0028DF30:
     /* 18E0B0 0028DF30 0000108E */  lw         $s0, 0x0($s0)
-    /* 18E0B4 0028DF34 CC47040C */  jal        func_00111F30
+    /* 18E0B4 0028DF34 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18E0B8 0028DF38 2D200002 */   daddu     $a0, $s0, $zero
     /* 18E0BC 0028DF3C 2D204000 */  daddu      $a0, $v0, $zero
     /* 18E0C0 0028DF40 2448150C */  jal        func_00552090
@@ -58,20 +58,20 @@ glabel func_0028DEA0
     /* 18E0C8 0028DF48 07004010 */  beqz       $v0, .L0028DF68
     /* 18E0CC 0028DF4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 18E0D0 0028DF50 02000524 */  addiu      $a1, $zero, 0x2
-    /* 18E0D4 0028DF54 DC420A0C */  jal        func_00290B70
+    /* 18E0D4 0028DF54 DC420A0C */  jal        SetAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 18E0D8 0028DF58 020020A2 */   sb        $zero, 0x2($s1)
     /* 18E0DC 0028DF5C 0C000010 */  b          .L0028DF90
     /* 18E0E0 0028DF60 00000000 */   nop
     /* 18E0E4 0028DF64 00000000 */  nop
   .L0028DF68:
-    /* 18E0E8 0028DF68 CC47040C */  jal        func_00111F30
+    /* 18E0E8 0028DF68 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18E0EC 0028DF6C 2D200002 */   daddu     $a0, $s0, $zero
     /* 18E0F0 0028DF70 2D204000 */  daddu      $a0, $v0, $zero
     /* 18E0F4 0028DF74 2448150C */  jal        func_00552090
     /* 18E0F8 0028DF78 10BB8527 */   addiu     $a1, $gp, %gp_rel(D_00666D00)
     /* 18E0FC 0028DF7C 04004010 */  beqz       $v0, .L0028DF90
     /* 18E100 0028DF80 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18E104 0028DF84 DC420A0C */  jal        func_00290B70
+    /* 18E104 0028DF84 DC420A0C */  jal        SetAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 18E108 0028DF88 01000524 */   addiu     $a1, $zero, 0x1
     /* 18E10C 0028DF8C 00000000 */  nop
   .L0028DF90:

@@ -20,7 +20,7 @@ glabel func_0041E5E0
     /* 31E77C 0041E5FC 00608344 */  mtc1       $v1, $f12
     /* 31E780 0041E600 10270524 */  addiu      $a1, $zero, 0x2710
     /* 31E784 0041E604 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31E788 0041E608 F062100C */  jal        func_00418BC0
+    /* 31E788 0041E608 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 31E78C 0041E60C 2D380000 */   daddu     $a3, $zero, $zero
   .L0041E610:
     /* 31E790 0041E610 0000BFDF */  ld         $ra, 0x0($sp)

@@ -24,7 +24,7 @@ glabel func_003FC130
     /* 2FC2DC 003FC15C 00608244 */  mtc1       $v0, $f12
     /* 2FC2E0 003FC160 2D280000 */  daddu      $a1, $zero, $zero
     /* 2FC2E4 003FC164 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2FC2E8 003FC168 F062100C */  jal        func_00418BC0
+    /* 2FC2E8 003FC168 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 2FC2EC 003FC16C 2D380000 */   daddu     $a3, $zero, $zero
     /* 2FC2F0 003FC170 6600033C */  lui        $v1, %hi(D_0065FC90)
     /* 2FC2F4 003FC174 90FC6324 */  addiu      $v1, $v1, %lo(D_0065FC90)

@@ -52,7 +52,7 @@ glabel func_004677F0
     /* 367A08 00467888 2000448E */  lw         $a0, 0x20($s2)
     /* 367A0C 0046788C 03008010 */  beqz       $a0, .L0046789C
     /* 367A10 00467890 20004526 */   addiu     $a1, $s2, 0x20
-    /* 367A14 00467894 74AE0B0C */  jal        func_002EB9D0
+    /* 367A14 00467894 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 367A18 00467898 00000000 */   nop
   .L0046789C:
     /* 367A1C 0046789C 5C0040AE */  sw         $zero, 0x5C($s2)

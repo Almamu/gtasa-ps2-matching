@@ -15,7 +15,7 @@ glabel func_004B1E80
     /* 3B2008 004B1E88 1000B17F */  sq         $s1, 0x10($sp)
     /* 3B200C 004B1E8C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3B2010 004B1E90 2D888000 */  daddu      $s1, $a0, $zero
-    /* 3B2014 004B1E94 D240150C */  jal        func_00550348
+    /* 3B2014 004B1E94 D240150C */  jal        rand
     /* 3B2018 004B1E98 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3B201C 004B1E9C FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3B2020 004B1EA0 8047033C */  lui        $v1, (0x47800000 >> 16)

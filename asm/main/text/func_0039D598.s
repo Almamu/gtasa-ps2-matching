@@ -32,7 +32,7 @@ glabel func_0039D598
     /* 29D764 0039D5E4 0E004054 */  bnel       $v0, $zero, .L0039D620
     /* 29D768 0039D5E8 1000037A */   lq        $v1, 0x10($s0)
     /* 29D76C 0039D5EC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 29D770 0039D5F0 4CFE0C0C */  jal        func_0033F930
+    /* 29D770 0039D5F0 4CFE0C0C */  jal        RwFrameGetLTM
     /* 29D774 0039D5F4 00203432 */   andi      $s4, $s1, 0x2000
     /* 29D778 0039D5F8 00004378 */  lq         $v1, 0x0($v0)
     /* 29D77C 0039D5FC 4000B227 */  addiu      $s2, $sp, 0x40

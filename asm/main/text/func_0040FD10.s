@@ -38,7 +38,7 @@ glabel func_0040FD10
     /* 30FEF4 0040FD74 0C00648E */  lw         $a0, 0xC($s3)
     /* 30FEF8 0040FD78 13008010 */  beqz       $a0, .L0040FDC8
     /* 30FEFC 0040FD7C 00000000 */   nop
-    /* 30FF00 0040FD80 1073060C */  jal        func_0019CC40
+    /* 30FF00 0040FD80 1073060C */  jal        IsPlayer__4CPedCFv
     /* 30FF04 0040FD84 00000000 */   nop
     /* 30FF08 0040FD88 0F004010 */  beqz       $v0, .L0040FDC8
     /* 30FF0C 0040FD8C 00000000 */   nop

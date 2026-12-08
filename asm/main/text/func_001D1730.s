@@ -31,7 +31,7 @@ glabel func_001D1730
     /* D18F4 001D1774 00000000 */   nop
   jlabel .L001D1778
     /* D18F8 001D1778 2000A427 */  addiu      $a0, $sp, 0x20
-    /* D18FC 001D177C 608F090C */  jal        func_00263D80
+    /* D18FC 001D177C 608F090C */  jal        FindPlayerCoors__Fi
     /* D1900 001D1780 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* D1904 001D1784 D005028E */  lw         $v0, 0x5D0($s0)
     /* D1908 001D1788 2D200002 */  daddu      $a0, $s0, $zero

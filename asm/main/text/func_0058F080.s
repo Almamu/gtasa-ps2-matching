@@ -22,9 +22,9 @@ glabel func_0058F080
     /* 48F224 0058F0A4 16002010 */  beqz       $at, .L0058F100
     /* 48F228 0058F0A8 00000000 */   nop
     /* 48F22C 0058F0AC 1B006224 */  addiu      $v0, $v1, 0x1B
-    /* 48F230 0058F0B0 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 48F230 0058F0B0 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 48F234 0058F0B4 3C2C0200 */  dsll32     $a1, $v0, 16
-    /* 48F238 0058F0B8 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 48F238 0058F0B8 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 48F23C 0058F0BC 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 48F240 0058F0C0 ACB2150C */  jal        func_0056CAB0
     /* 48F244 0058F0C4 01000624 */   addiu     $a2, $zero, 0x1

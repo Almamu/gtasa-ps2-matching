@@ -91,7 +91,7 @@ glabel func_004937A0
     /* 393A38 004938B8 0400508C */  lw         $s0, 0x4($v0)
     /* 393A3C 004938BC 2E000012 */  beqz       $s0, .L00493978
     /* 393A40 004938C0 00000000 */   nop
-    /* 393A44 004938C4 D240150C */  jal        func_00550348
+    /* 393A44 004938C4 D240150C */  jal        rand
     /* 393A48 004938C8 00000000 */   nop
     /* 393A4C 004938CC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 393A50 004938D0 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -124,7 +124,7 @@ glabel func_004937A0
     /* 393ABC 0049393C A000A627 */  addiu      $a2, $sp, 0xA0
     /* 393AC0 00493940 0C004726 */  addiu      $a3, $s2, 0xC
     /* 393AC4 00493944 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 393AC8 00493948 7440120C */  jal        func_004901D0
+    /* 393AC8 00493948 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 393ACC 0049394C 2D480000 */   daddu     $t1, $zero, $zero
     /* 393AD0 00493950 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 393AD4 00493954 2D20C003 */  daddu      $a0, $fp, $zero

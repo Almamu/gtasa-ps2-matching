@@ -17,7 +17,7 @@ glabel func_00245A90
     /* 145C20 00245AA0 1000A427 */  addiu      $a0, $sp, 0x10
     /* 145C24 00245AA4 D8A2A524 */  addiu      $a1, $a1, %lo(D_005FA2D8)
     /* 145C28 00245AA8 68B08627 */  addiu      $a2, $gp, %gp_rel(D_00666258)
-    /* 145C2C 00245AAC 0444150C */  jal        func_00551010
+    /* 145C2C 00245AAC 0444150C */  jal        sprintf
     /* 145C30 00245AB0 E8A2E724 */   addiu     $a3, $a3, %lo(D_005FA2E8)
     /* 145C34 00245AB4 98FB140C */  jal        sceSifInitRpc
     /* 145C38 00245AB8 2D200000 */   daddu     $a0, $zero, $zero

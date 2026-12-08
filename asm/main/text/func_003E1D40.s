@@ -16,7 +16,7 @@ glabel func_003E1D40
     /* 2E1ECC 003E1D4C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E1ED0 003E1D50 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E1ED4 003E1D54 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2E1ED8 003E1D58 1073060C */  jal        func_0019CC40
+    /* 2E1ED8 003E1D58 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E1EDC 003E1D5C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E1EE0 003E1D60 06004010 */  beqz       $v0, .L003E1D7C
     /* 2E1EE4 003E1D64 00000000 */   nop
@@ -40,7 +40,7 @@ glabel func_003E1D40
     /* 2E1F24 003E1DA4 0700A530 */  andi       $a1, $a1, 0x7
     /* 2E1F28 003E1DA8 1900A314 */  bne        $a1, $v1, .L003E1E10
     /* 2E1F2C 003E1DAC 00000000 */   nop
-    /* 2E1F30 003E1DB0 1073060C */  jal        func_0019CC40
+    /* 2E1F30 003E1DB0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E1F34 003E1DB4 00000000 */   nop
     /* 2E1F38 003E1DB8 15004010 */  beqz       $v0, .L003E1E10
     /* 2E1F3C 003E1DBC 00000000 */   nop
@@ -67,7 +67,7 @@ glabel func_003E1D40
   .L003E1E10:
     /* 2E1F90 003E1E10 19000012 */  beqz       $s0, .L003E1E78
     /* 2E1F94 003E1E14 00000000 */   nop
-    /* 2E1F98 003E1E18 1073060C */  jal        func_0019CC40
+    /* 2E1F98 003E1E18 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E1F9C 003E1E1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E1FA0 003E1E20 15004010 */  beqz       $v0, .L003E1E78
     /* 2E1FA4 003E1E24 00000000 */   nop

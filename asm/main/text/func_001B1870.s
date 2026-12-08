@@ -11,9 +11,9 @@ nonmatching func_001B1870, 0xC90
 
 glabel func_001B1870
     /* B19F0 001B1870 A0FEBD27 */  addiu      $sp, $sp, -0x160
-    /* B19F4 001B1874 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* B19F4 001B1874 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B19F8 001B1878 5000BFFF */  sd         $ra, 0x50($sp)
-    /* B19FC 001B187C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* B19FC 001B187C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B1A00 001B1880 4000B37F */  sq         $s3, 0x40($sp)
     /* B1A04 001B1884 3000B27F */  sq         $s2, 0x30($sp)
     /* B1A08 001B1888 2000B17F */  sq         $s1, 0x20($sp)
@@ -514,7 +514,7 @@ glabel func_001B1870
     /* B2174 001B1FF4 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* B2178 001B1FF8 2B006010 */  beqz       $v1, .L001B20A8
     /* B217C 001B1FFC 00000000 */   nop
-    /* B2180 001B2000 D240150C */  jal        func_00550348
+    /* B2180 001B2000 D240150C */  jal        rand
     /* B2184 001B2004 00000000 */   nop
     /* B2188 001B2008 1F004430 */  andi       $a0, $v0, 0x1F
     /* B218C 001B200C 0A000324 */  addiu      $v1, $zero, 0xA
@@ -644,7 +644,7 @@ glabel func_001B1870
     /* B2370 001B21F0 00000000 */   nop
     /* B2374 001B21F4 100060C4 */  lwc1       $f0, 0x10($v1)
     /* B2378 001B21F8 14006DC4 */  lwc1       $f13, 0x14($v1)
-    /* B237C 001B21FC 0AED140C */  jal        func_0053B428
+    /* B237C 001B21FC 0AED140C */  jal        atan2f
     /* B2380 001B2200 07030046 */   neg.s     $f12, $f0
     /* B2384 001B2204 04000010 */  b          .L001B2218
     /* B2388 001B2208 00000000 */   nop
@@ -750,10 +750,10 @@ glabel func_001B1870
     /* B24F0 001B2370 7C1E0300 */  dsll32     $v1, $v1, 25
     /* B24F4 001B2374 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* B24F8 001B2378 05006010 */  beqz       $v1, .L001B2390
-    /* B24FC 001B237C 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* B24FC 001B237C 8900043C */   lui       $a0, %hi(AudioEngine)
     /* B2500 001B2380 2D284002 */  daddu      $a1, $s2, $zero
     /* B2504 001B2384 D003160C */  jal        func_00580F40
-    /* B2508 001B2388 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* B2508 001B2388 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* B250C 001B238C 00000000 */  nop
   .L001B2390:
     /* B2510 001B2390 1C004492 */  lbu        $a0, 0x1C($s2)

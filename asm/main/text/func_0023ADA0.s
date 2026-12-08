@@ -24,9 +24,9 @@ glabel func_0023ADA0
   .L0023ADCC:
     /* 13AF4C 0023ADCC F80F8393 */  lbu        $v1, %gp_rel(D_0066C1E8)($gp)
     /* 13AF50 0023ADD0 EF006014 */  bnez       $v1, .L0023B190
-    /* 13AF54 0023ADD4 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 13AF54 0023ADD4 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 13AF58 0023ADD8 2804160C */  jal        func_005810A0
-    /* 13AF5C 0023ADDC 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13AF5C 0023ADDC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13AF60 0023ADE0 EB004014 */  bnez       $v0, .L0023B190
     /* 13AF64 0023ADE4 2D200000 */   daddu     $a0, $zero, $zero
     /* 13AF68 0023ADE8 D823090C */  jal        func_00248F60
@@ -111,7 +111,7 @@ glabel func_0023ADA0
     /* 13B088 0023AF08 36000392 */  lbu        $v1, 0x36($s0)
     /* 13B08C 0023AF0C 03006014 */  bnez       $v1, .L0023AF1C
     /* 13B090 0023AF10 500A8427 */   addiu     $a0, $gp, %gp_rel(D_0066BC40)
-    /* 13B094 0023AF14 30530A0C */  jal        func_00294CC0
+    /* 13B094 0023AF14 30530A0C */  jal        ProcessAfterFrontEndShutDown__10CPlaceNameFv
     /* 13B098 0023AF18 00000000 */   nop
   .L0023AF1C:
     /* 13B09C 0023AF1C 39000392 */  lbu        $v1, 0x39($s0)
@@ -125,15 +125,15 @@ glabel func_0023ADA0
     /* 13B0B8 0023AF38 0B006014 */  bnez       $v1, .L0023AF68
     /* 13B0BC 0023AF3C 00000000 */   nop
     /* 13B0C0 0023AF40 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13B0C4 0023AF44 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B0C4 0023AF44 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B0C8 0023AF48 00608044 */  mtc1       $zero, $f12
-    /* 13B0CC 0023AF4C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13B0CC 0023AF4C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13B0D0 0023AF50 00688244 */  mtc1       $v0, $f13
-    /* 13B0D4 0023AF54 9C03160C */  jal        func_00580E70
+    /* 13B0D4 0023AF54 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13B0D8 0023AF58 2D280000 */   daddu     $a1, $zero, $zero
-    /* 13B0DC 0023AF5C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B0DC 0023AF5C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B0E0 0023AF60 0C02160C */  jal        func_00580830
-    /* 13B0E4 0023AF64 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13B0E4 0023AF64 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0023AF68:
     /* 13B0E8 0023AF68 68000392 */  lbu        $v1, 0x68($s0)
     /* 13B0EC 0023AF6C 2B180300 */  sltu       $v1, $zero, $v1
@@ -151,15 +151,15 @@ glabel func_0023ADA0
   .L0023AF98:
     /* 13B118 0023AF98 68000392 */  lbu        $v1, 0x68($s0)
     /* 13B11C 0023AF9C 58006014 */  bnez       $v1, .L0023B100
-    /* 13B120 0023AFA0 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 13B120 0023AFA0 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 13B124 0023AFA4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13B128 0023AFA8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13B128 0023AFA8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13B12C 0023AFAC FC03160C */  jal        func_00580FF0
     /* 13B130 0023AFB0 2D300000 */   daddu     $a2, $zero, $zero
     /* 13B134 0023AFB4 34000282 */  lb         $v0, 0x34($s0)
     /* 13B138 0023AFB8 05004004 */  bltz       $v0, .L0023AFD0
     /* 13B13C 0023AFBC FF004430 */   andi      $a0, $v0, 0xFF
-    /* 13B140 0023AFC0 0CB1140C */  jal        func_0052C430
+    /* 13B140 0023AFC0 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 13B144 0023AFC4 00000000 */   nop
     /* 13B148 0023AFC8 9DFF0224 */  addiu      $v0, $zero, -0x63
     /* 13B14C 0023AFCC 340002A2 */  sb         $v0, 0x34($s0)
@@ -180,9 +180,9 @@ glabel func_0023ADA0
   .L0023B000:
     /* 13B180 0023B000 11004014 */  bnez       $v0, .L0023B048
     /* 13B184 0023B004 1643023C */   lui       $v0, (0x43160000 >> 16)
-    /* 13B188 0023B008 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B188 0023B008 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B18C 0023B00C 0C02160C */  jal        func_00580830
-    /* 13B190 0023B010 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13B190 0023B010 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B194 0023B014 C490090C */  jal        func_00264310
     /* 13B198 0023B018 2D200000 */   daddu     $a0, $zero, $zero
     /* 13B19C 0023B01C 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -191,7 +191,7 @@ glabel func_0023ADA0
     /* 13B1A8 0023B028 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 13B1AC 0023B02C 000082E4 */  swc1       $f2, 0x0($a0)
     /* 13B1B0 0023B030 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 13B1B4 0023B034 34BC090C */  jal        func_0026F0D0
+    /* 13B1B4 0023B034 34BC090C */  jal        StreamRadarSections__6CRadarFRC7CVector
     /* 13B1B8 0023B038 080080E4 */   swc1      $f0, 0x8($a0)
     /* 13B1BC 0023B03C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 13B1C0 0023B040 2D200000 */   daddu     $a0, $zero, $zero
@@ -306,15 +306,15 @@ glabel func_0023ADA0
     /* 13B360 0023B1E0 CC18090C */  jal        func_00246330
     /* 13B364 0023B1E4 00000000 */   nop
     /* 13B368 0023B1E8 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13B36C 0023B1EC 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B36C 0023B1EC 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B370 0023B1F0 00608044 */  mtc1       $zero, $f12
-    /* 13B374 0023B1F4 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13B374 0023B1F4 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13B378 0023B1F8 00688244 */  mtc1       $v0, $f13
-    /* 13B37C 0023B1FC 9C03160C */  jal        func_00580E70
+    /* 13B37C 0023B1FC 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13B380 0023B200 2D280000 */   daddu     $a1, $zero, $zero
-    /* 13B384 0023B204 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B384 0023B204 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B388 0023B208 0C02160C */  jal        func_00580830
-    /* 13B38C 0023B20C 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13B38C 0023B20C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B390 0023B210 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 13B394 0023B214 30A88427 */  addiu      $a0, $gp, %gp_rel(D_00665A20)
     /* 13B398 0023B218 A01A0F0C */  jal        func_003C6A80

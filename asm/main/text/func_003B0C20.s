@@ -35,7 +35,7 @@ glabel func_003B0C20
     /* 2B0DF8 003B0C78 000000E6 */  swc1       $f0, 0x0($s0)
     /* 2B0DFC 003B0C7C 000023AE */  sw         $v1, 0x0($s1)
     /* 2B0E00 003B0C80 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 2B0E04 003B0C84 24080A0C */  jal        func_00282090
+    /* 2B0E04 003B0C84 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 2B0E08 003B0C88 0800A0FF */   sd        $zero, 0x8($sp)
     /* 2B0E0C 003B0C8C 08004010 */  beqz       $v0, .L003B0CB0
     /* 2B0E10 003B0C90 00000000 */   nop

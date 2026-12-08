@@ -16,8 +16,8 @@ glabel func_002A8E20
     /* 1A8FAC 002A8E2C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1A8FB0 002A8E30 4C0B83A3 */  sb         $v1, %gp_rel(D_0066BD3C)($gp)
     /* 1A8FB4 002A8E34 500B83A3 */  sb         $v1, %gp_rel(D_0066BD40)($gp)
-    /* 1A8FB8 002A8E38 140B80AF */  sw         $zero, %gp_rel(D_0066BD04)($gp)
-    /* 1A8FBC 002A8E3C 240B80AF */  sw         $zero, %gp_rel(D_0066BD14)($gp)
+    /* 1A8FB8 002A8E38 140B80AF */  sw         $zero, %gp_rel(m_pLastZoneName__4CHud)($gp)
+    /* 1A8FBC 002A8E3C 240B80AF */  sw         $zero, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1A8FC0 002A8E40 7C00073C */  lui        $a3, %hi(D_007C3090)
     /* 1A8FC4 002A8E44 7C00063C */  lui        $a2, %hi(D_007C3190)
     /* 1A8FC8 002A8E48 7C00043C */  lui        $a0, %hi(D_007C3290)
@@ -66,10 +66,10 @@ glabel func_002A8E20
     /* 1A906C 002A8EEC FAFF6014 */  bnez       $v1, .L002A8ED8
     /* 1A9070 002A8EF0 00000000 */   nop
     /* 1A9074 002A8EF4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1A9078 002A8EF8 7C00063C */  lui        $a2, %hi(D_007C3390)
-    /* 1A907C 002A8EFC 7C00043C */  lui        $a0, %hi(D_007C2990)
-    /* 1A9080 002A8F00 9033C624 */  addiu      $a2, $a2, %lo(D_007C3390)
-    /* 1A9084 002A8F04 90298424 */  addiu      $a0, $a0, %lo(D_007C2990)
+    /* 1A9078 002A8EF8 7C00063C */  lui        $a2, %hi(BigMessageInUse)
+    /* 1A907C 002A8EFC 7C00043C */  lui        $a0, %hi(m_BigMessage__4CHud)
+    /* 1A9080 002A8F00 9033C624 */  addiu      $a2, $a2, %lo(BigMessageInUse)
+    /* 1A9084 002A8F04 90298424 */  addiu      $a0, $a0, %lo(m_BigMessage__4CHud)
     /* 1A9088 002A8F08 80180700 */  sll        $v1, $a3, 2
   .L002A8F0C:
     /* 1A908C 002A8F0C 2D400000 */  daddu      $t0, $zero, $zero

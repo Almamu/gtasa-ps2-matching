@@ -28,9 +28,9 @@ glabel func_001B5D80
     /* B5F38 001B5DB8 39000010 */  b          .L001B5EA0
     /* B5F3C 001B5DBC 00000000 */   nop
   .L001B5DC0:
-    /* B5F40 001B5DC0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* B5F40 001B5DC0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B5F44 001B5DC4 80180300 */  sll        $v1, $v1, 2
-    /* B5F48 001B5DC8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* B5F48 001B5DC8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B5F4C 001B5DCC 21104300 */  addu       $v0, $v0, $v1
     /* B5F50 001B5DD0 0000518C */  lw         $s1, 0x0($v0)
     /* B5F54 001B5DD4 0000398E */  lw         $t9, 0x0($s1)
@@ -55,9 +55,9 @@ glabel func_001B5D80
   .L001B5E20:
     /* B5FA0 001B5E20 22000486 */  lh         $a0, 0x22($s0)
     /* B5FA4 001B5E24 A03F023C */  lui        $v0, (0x3FA00000 >> 16)
-    /* B5FA8 001B5E28 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* B5FA8 001B5E28 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B5FAC 001B5E2C 00008244 */  mtc1       $v0, $f0
-    /* B5FB0 001B5E30 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* B5FB0 001B5E30 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B5FB4 001B5E34 80100400 */  sll        $v0, $a0, 2
     /* B5FB8 001B5E38 21106200 */  addu       $v0, $v1, $v0
     /* B5FBC 001B5E3C 0000428C */  lw         $v0, 0x0($v0)

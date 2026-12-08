@@ -18,11 +18,11 @@ glabel func_00442710
     /* 3428A4 00442724 04138393 */  lbu        $v1, %gp_rel(D_0066C4F4)($gp)
     /* 3428A8 00442728 07016014 */  bnez       $v1, .L00442B48
     /* 3428AC 0044272C 6200043C */   lui       $a0, %hi(D_006255A0)
-    /* 3428B0 00442730 741E040C */  jal        func_001079D0
+    /* 3428B0 00442730 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3428B4 00442734 A0558424 */   addiu     $a0, $a0, %lo(D_006255A0)
     /* 3428B8 00442738 6200043C */  lui        $a0, %hi(D_006255B0)
     /* 3428BC 0044273C 2D904000 */  daddu      $s2, $v0, $zero
-    /* 3428C0 00442740 741E040C */  jal        func_001079D0
+    /* 3428C0 00442740 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3428C4 00442744 B0558424 */   addiu     $a0, $a0, %lo(D_006255B0)
     /* 3428C8 00442748 2D884000 */  daddu      $s1, $v0, $zero
     /* 3428CC 0044274C 20000524 */  addiu      $a1, $zero, 0x20
@@ -33,9 +33,9 @@ glabel func_00442710
     /* 3428E0 00442760 20000524 */   addiu     $a1, $zero, 0x20
     /* 3428E4 00442764 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3428E8 00442768 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3428EC 0044276C 0828040C */  jal        func_0010A020
+    /* 3428EC 0044276C 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 3428F0 00442770 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3428F4 00442774 0828040C */  jal        func_0010A020
+    /* 3428F4 00442774 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 3428F8 00442778 2D204002 */   daddu     $a0, $s2, $zero
     /* 3428FC 0044277C 2D200000 */  daddu      $a0, $zero, $zero
     /* 342900 00442780 DC1E040C */  jal        func_00107B70
@@ -287,9 +287,9 @@ glabel func_00442710
     /* 342CA8 00442B28 480320E4 */  swc1       $f0, %lo(D_00840348)($at)
     /* 342CAC 00442B2C 2D204002 */  daddu      $a0, $s2, $zero
   .L00442B30:
-    /* 342CB0 00442B30 1028040C */  jal        func_0010A040
+    /* 342CB0 00442B30 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 342CB4 00442B34 00000000 */   nop
-    /* 342CB8 00442B38 1028040C */  jal        func_0010A040
+    /* 342CB8 00442B38 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 342CBC 00442B3C 2D202002 */   daddu     $a0, $s1, $zero
     /* 342CC0 00442B40 01000324 */  addiu      $v1, $zero, 0x1
     /* 342CC4 00442B44 041383A3 */  sb         $v1, %gp_rel(D_0066C4F4)($gp)

@@ -62,7 +62,7 @@ glabel func_002204E0
     /* 120720 002205A0 2118A400 */  addu       $v1, $a1, $a0
     /* 120724 002205A4 21104400 */  addu       $v0, $v0, $a0
     /* 120728 002205A8 0000648C */  lw         $a0, 0x0($v1)
-    /* 12072C 002205AC 74AE0B0C */  jal        func_002EB9D0
+    /* 12072C 002205AC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 120730 002205B0 90034524 */   addiu     $a1, $v0, 0x390
     /* 120734 002205B4 01000224 */  addiu      $v0, $zero, 0x1
     /* 120738 002205B8 1B0022A2 */  sb         $v0, 0x1B($s1)

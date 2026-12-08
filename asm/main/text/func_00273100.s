@@ -34,7 +34,7 @@ glabel func_00273100
     /* 1732D0 00273150 00000000 */   nop
   .L00273154:
     /* 1732D4 00273154 0000A0C4 */  lwc1       $f0, 0x0($a1)
-    /* 1732D8 00273158 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 1732D8 00273158 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 1732DC 0027315C FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 1732E0 00273160 07000046 */  neg.s      $f0, $f0
     /* 1732E4 00273164 2A084100 */  slt        $at, $v0, $at
@@ -71,12 +71,12 @@ glabel func_00273100
     /* 173360 002731E0 A400A0E7 */   swc1      $f0, 0xA4($sp)
     /* 173364 002731E4 01004224 */  addiu      $v0, $v0, 0x1
     /* 173368 002731E8 05000010 */  b          .L00273200
-    /* 17336C 002731EC BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 17336C 002731EC BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L002731F0:
-    /* 173370 002731F0 F4100A0C */  jal        func_002843D0
+    /* 173370 002731F0 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 173374 002731F4 00000000 */   nop
     /* 173378 002731F8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 17337C 002731FC BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 17337C 002731FC BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00273200:
     /* 173380 00273200 05002016 */  bnez       $s1, .L00273218
     /* 173384 00273204 7000013C */   lui       $at, %hi(D_006FEF84)
@@ -249,7 +249,7 @@ glabel func_00273100
     /* 173614 00273494 7000A0C7 */  lwc1       $f0, 0x70($sp)
     /* 173618 00273498 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 17361C 0027349C 00388244 */  mtc1       $v0, $f7
-    /* 173620 002734A0 2700063C */  lui        $a2, %hi(func_00272E20)
+    /* 173620 002734A0 2700063C */  lui        $a2, %hi(ScanSectorList_RequestModels__9CRendererFii)
     /* 173624 002734A4 7400A4C7 */  lwc1       $f4, 0x74($sp)
     /* 173628 002734A8 5000A427 */  addiu      $a0, $sp, 0x50
     /* 17362C 002734AC AC00A3C7 */  lwc1       $f3, 0xAC($sp)
@@ -257,7 +257,7 @@ glabel func_00273100
     /* 173634 002734B4 B000A2C7 */  lwc1       $f2, 0xB0($sp)
     /* 173638 002734B8 03000524 */  addiu      $a1, $zero, 0x3
     /* 17363C 002734BC B800A1C7 */  lwc1       $f1, 0xB8($sp)
-    /* 173640 002734C0 202EC624 */  addiu      $a2, $a2, %lo(func_00272E20)
+    /* 173640 002734C0 202EC624 */  addiu      $a2, $a2, %lo(ScanSectorList_RequestModels__9CRendererFii)
     /* 173644 002734C4 43010746 */  div.s      $f5, $f0, $f7
     /* 173648 002734C8 BC00A0C7 */  lwc1       $f0, 0xBC($sp)
     /* 17364C 002734CC 00308244 */  mtc1       $v0, $f6

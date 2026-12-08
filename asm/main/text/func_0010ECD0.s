@@ -10,7 +10,7 @@
 nonmatching func_0010ECD0, 0x8
 
 glabel func_0010ECD0
-    /* EE50 0010ECD0 383B0408 */  j          func_0010ECE0
+    /* EE50 0010ECD0 383B0408 */  j          UpdateMatrix__7CMatrixFP11RwMatrixTag
     /* EE54 0010ECD4 0C00858C */   lw        $a1, 0xC($a0)
 endlabel func_0010ECD0
     /* EE58 0010ECD8 00000000 */  nop

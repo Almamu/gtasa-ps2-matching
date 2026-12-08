@@ -11,9 +11,9 @@ nonmatching func_00441AB0, 0x138
 
 glabel func_00441AB0
     /* 341C30 00441AB0 70FFBD27 */  addiu      $sp, $sp, -0x90
-    /* 341C34 00441AB4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 341C34 00441AB4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 341C38 00441AB8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 341C3C 00441ABC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 341C3C 00441ABC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 341C40 00441AC0 2000B07F */  sq         $s0, 0x20($sp)
     /* 341C44 00441AC4 22008384 */  lh         $v1, 0x22($a0)
     /* 341C48 00441AC8 2D808000 */  daddu      $s0, $a0, $zero
@@ -76,7 +76,7 @@ glabel func_00441AB0
     /* 341D24 00441BA4 0000A0FF */  sd         $zero, 0x0($sp)
     /* 341D28 00441BA8 0800A8FF */  sd         $t0, 0x8($sp)
     /* 341D2C 00441BAC 1000A8FF */  sd         $t0, 0x10($sp)
-    /* 341D30 00441BB0 90FE090C */  jal        func_0027FA40
+    /* 341D30 00441BB0 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 341D34 00441BB4 1800A0FF */   sd        $zero, 0x18($sp)
     /* 341D38 00441BB8 06004010 */  beqz       $v0, .L00441BD4
     /* 341D3C 00441BBC 00000000 */   nop

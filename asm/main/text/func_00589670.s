@@ -33,7 +33,7 @@ glabel func_00589670
     /* 489840 005896C0 55004014 */  bnez       $v0, .L00589818
     /* 489844 005896C4 00000000 */   nop
     /* 489848 005896C8 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 48984C 005896CC F47E110C */  jal        func_0045FBD0
+    /* 48984C 005896CC F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 489850 005896D0 04004424 */   addiu     $a0, $v0, 0x4
     /* 489854 005896D4 0000598C */  lw         $t9, 0x0($v0)
     /* 489858 005896D8 1800398F */  lw         $t9, 0x18($t9)
@@ -93,7 +93,7 @@ glabel func_00589670
     /* 48991C 0058979C 2D580000 */  daddu      $t3, $zero, $zero
     /* 489920 005897A0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 489924 005897A4 00008244 */  mtc1       $v0, $f0
-    /* 489928 005897A8 24080A0C */  jal        func_00282090
+    /* 489928 005897A8 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 48992C 005897AC 010B0046 */   sub.s     $f12, $f1, $f0
     /* 489930 005897B0 FF005230 */  andi       $s2, $v0, 0xFF
     /* 489934 005897B4 15004016 */  bnez       $s2, .L0058980C
@@ -113,7 +113,7 @@ glabel func_00589670
     /* 48996C 005897EC 2D500000 */  daddu      $t2, $zero, $zero
     /* 489970 005897F0 2D580000 */  daddu      $t3, $zero, $zero
     /* 489974 005897F4 01080046 */  sub.s      $f0, $f1, $f0
-    /* 489978 005897F8 9C210A0C */  jal        func_00288670
+    /* 489978 005897F8 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 48997C 005897FC 8800A0E7 */   swc1      $f0, 0x88($sp)
     /* 489980 00589800 02004010 */  beqz       $v0, .L0058980C
     /* 489984 00589804 00000000 */   nop

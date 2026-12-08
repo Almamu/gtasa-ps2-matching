@@ -18,6 +18,6 @@ glabel func_001A5A20
   .L001A5A34:
     /* A5BB4 001A5A34 2D200000 */  daddu      $a0, $zero, $zero
   .L001A5A38:
-    /* A5BB8 001A5A38 0CF10908 */  j          func_0027C430
+    /* A5BB8 001A5A38 0CF10908 */  j          SetWantedLevelNoDrop__7CWantedFi
     /* A5BBC 001A5A3C 00000000 */   nop
 endlabel func_001A5A20

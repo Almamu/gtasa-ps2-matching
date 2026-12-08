@@ -92,8 +92,8 @@ glabel func_0026D360
     /* 16D604 0026D484 6C00A627 */  addiu      $a2, $sp, 0x6C
     /* 16D608 0026D488 01A80246 */  sub.s      $f0, $f21, $f2
     /* 16D60C 0026D48C 80180200 */  sll        $v1, $v0, 2
-    /* 16D610 0026D490 7000023C */  lui        $v0, %hi(D_00703B70)
-    /* 16D614 0026D494 703B4224 */  addiu      $v0, $v0, %lo(D_00703B70)
+    /* 16D610 0026D490 7000023C */  lui        $v0, %hi(RadarBlipSprites__6CRadar)
+    /* 16D614 0026D494 703B4224 */  addiu      $v0, $v0, %lo(RadarBlipSprites__6CRadar)
     /* 16D618 0026D498 21204300 */  addu       $a0, $v0, $v1
     /* 16D61C 0026D49C 5000A0E7 */  swc1       $f0, 0x50($sp)
     /* 16D620 0026D4A0 00A80246 */  add.s      $f0, $f21, $f2

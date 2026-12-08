@@ -29,11 +29,11 @@ glabel func_0028ECE0
     /* 18EEA0 0028ED20 00000000 */   nop
     /* 18EEA4 0028ED24 00000000 */  nop
   .L0028ED28:
-    /* 18EEA8 0028ED28 340C8887 */  lh         $t0, %gp_rel(D_0066BE24)($gp)
+    /* 18EEA8 0028ED28 340C8887 */  lh         $t0, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 18EEAC 0028ED2C 10000324 */  addiu      $v1, $zero, 0x10
     /* 18EEB0 0028ED30 09000311 */  beq        $t0, $v1, .L0028ED58
     /* 18EEB4 0028ED34 00000000 */   nop
-    /* 18EEB8 0028ED38 380C8787 */  lh         $a3, %gp_rel(D_0066BE28)($gp)
+    /* 18EEB8 0028ED38 380C8787 */  lh         $a3, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 18EEBC 0028ED3C 0600E310 */  beq        $a3, $v1, .L0028ED58
     /* 18EEC0 0028ED40 00000000 */   nop
     /* 18EEC4 0028ED44 08000324 */  addiu      $v1, $zero, 0x8
@@ -90,11 +90,11 @@ glabel func_0028ECE0
     /* 18EF70 0028EDF0 00000000 */   nop
     /* 18EF74 0028EDF4 00000000 */  nop
   .L0028EDF8:
-    /* 18EF78 0028EDF8 340C8887 */  lh         $t0, %gp_rel(D_0066BE24)($gp)
+    /* 18EF78 0028EDF8 340C8887 */  lh         $t0, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 18EF7C 0028EDFC 10000324 */  addiu      $v1, $zero, 0x10
     /* 18EF80 0028EE00 09000311 */  beq        $t0, $v1, .L0028EE28
     /* 18EF84 0028EE04 00000000 */   nop
-    /* 18EF88 0028EE08 380C8787 */  lh         $a3, %gp_rel(D_0066BE28)($gp)
+    /* 18EF88 0028EE08 380C8787 */  lh         $a3, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 18EF8C 0028EE0C 0600E310 */  beq        $a3, $v1, .L0028EE28
     /* 18EF90 0028EE10 00000000 */   nop
     /* 18EF94 0028EE14 08000324 */  addiu      $v1, $zero, 0x8

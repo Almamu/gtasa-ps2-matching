@@ -25,10 +25,10 @@ glabel func_003E6210
     /* 2E63C0 003E6240 0C0051AE */  sw         $s1, 0xC($s2)
     /* 2E63C4 003E6244 100050AE */  sw         $s0, 0x10($s2)
     /* 2E63C8 003E6248 1000448E */  lw         $a0, 0x10($s2)
-    /* 2E63CC 003E624C 74AE0B0C */  jal        func_002EB9D0
+    /* 2E63CC 003E624C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2E63D0 003E6250 10004526 */   addiu     $a1, $s2, 0x10
     /* 2E63D4 003E6254 0C00448E */  lw         $a0, 0xC($s2)
-    /* 2E63D8 003E6258 74AE0B0C */  jal        func_002EB9D0
+    /* 2E63D8 003E6258 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2E63DC 003E625C 0C004526 */   addiu     $a1, $s2, 0xC
     /* 2E63E0 003E6260 2D104002 */  daddu      $v0, $s2, $zero
     /* 2E63E4 003E6264 3000BFDF */  ld         $ra, 0x30($sp)

@@ -174,7 +174,7 @@ glabel func_001E6950
     /* E6D40 001E6BC0 2D480000 */  daddu      $t1, $zero, $zero
     /* E6D44 001E6BC4 2D500000 */  daddu      $t2, $zero, $zero
     /* E6D48 001E6BC8 2D580000 */  daddu      $t3, $zero, $zero
-    /* E6D4C 001E6BCC C8A3070C */  jal        func_001E8F20
+    /* E6D4C 001E6BCC C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* E6D50 001E6BD0 0000A0FF */   sd        $zero, 0x0($sp)
     /* E6D54 001E6BD4 9001A497 */  lhu        $a0, 0x190($sp)
     /* E6D58 001E6BD8 9201A397 */  lhu        $v1, 0x192($sp)

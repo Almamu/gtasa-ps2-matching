@@ -37,9 +37,9 @@ glabel func_00567240
     /* 467420 005672A0 00000000 */   nop
     /* 467424 005672A4 00000000 */  nop
   .L005672A8:
-    /* 467428 005672A8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 467428 005672A8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 46742C 005672AC 0005160C */  jal        func_00581400
-    /* 467430 005672B0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 467430 005672B0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 467434 005672B4 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 467438 005672B8 3F1E0300 */  dsra32     $v1, $v1, 24
     /* 46743C 005672BC 3E006014 */  bnez       $v1, .L005673B8
@@ -142,18 +142,18 @@ glabel func_00567240
     /* 4675A8 00567428 2C95150C */  jal        func_005654B0
     /* 4675AC 0056742C 2D300000 */   daddu     $a2, $zero, $zero
     /* 4675B0 00567430 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 4675B4 00567434 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 4675B4 00567434 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4675B8 00567438 00608044 */  mtc1       $zero, $f12
-    /* 4675BC 0056743C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 4675BC 0056743C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 4675C0 00567440 00688244 */  mtc1       $v0, $f13
-    /* 4675C4 00567444 9C03160C */  jal        func_00580E70
+    /* 4675C4 00567444 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 4675C8 00567448 26000524 */   addiu     $a1, $zero, 0x26
     /* 4675CC 0056744C 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 4675D0 00567450 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 4675D0 00567450 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4675D4 00567454 00608044 */  mtc1       $zero, $f12
-    /* 4675D8 00567458 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 4675D8 00567458 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 4675DC 0056745C 00688244 */  mtc1       $v0, $f13
-    /* 4675E0 00567460 9C03160C */  jal        func_00580E70
+    /* 4675E0 00567460 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 4675E4 00567464 23000524 */   addiu     $a1, $zero, 0x23
     /* 4675E8 00567468 E2002682 */  lb         $a2, 0xE2($s1)
     /* 4675EC 0056746C 2D280002 */  daddu      $a1, $s0, $zero
@@ -167,11 +167,11 @@ glabel func_00567240
     /* 467608 00567488 E1002282 */  lb         $v0, 0xE1($s1)
     /* 46760C 0056748C 0A004314 */  bne        $v0, $v1, .L005674B8
     /* 467610 00567490 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 467614 00567494 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 467614 00567494 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 467618 00567498 00608044 */  mtc1       $zero, $f12
-    /* 46761C 0056749C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 46761C 0056749C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 467620 005674A0 00688244 */  mtc1       $v0, $f13
-    /* 467624 005674A4 9C03160C */  jal        func_00580E70
+    /* 467624 005674A4 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 467628 005674A8 25000524 */   addiu     $a1, $zero, 0x25
     /* 46762C 005674AC FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 467630 005674B0 05000010 */  b          .L005674C8
@@ -183,12 +183,12 @@ glabel func_00567240
     /* 467644 005674C4 2D300000 */   daddu     $a2, $zero, $zero
   .L005674C8:
     /* 467648 005674C8 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 46764C 005674CC 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 46764C 005674CC 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 467650 005674D0 22000524 */  addiu      $a1, $zero, 0x22
     /* 467654 005674D4 00688244 */  mtc1       $v0, $f13
     /* 467658 005674D8 00608044 */  mtc1       $zero, $f12
-    /* 46765C 005674DC 9C03160C */  jal        func_00580E70
-    /* 467660 005674E0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 46765C 005674DC 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
+    /* 467660 005674E0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 467664 005674E4 4C00238E */  lw         $v1, 0x4C($s1)
     /* 467668 005674E8 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 46766C 005674EC DC056324 */  addiu      $v1, $v1, 0x5DC

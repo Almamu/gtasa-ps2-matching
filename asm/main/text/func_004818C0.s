@@ -32,7 +32,7 @@ glabel func_004818C0
     /* 381A8C 0048190C 1E004014 */  bnez       $v0, .L00481988
     /* 381A90 00481910 00000000 */   nop
     /* 381A94 00481914 1800A48C */  lw         $a0, 0x18($a1)
-    /* 381A98 00481918 5C09040C */  jal        func_00102570
+    /* 381A98 00481918 5C09040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClumpUi
     /* 381A9C 0048191C 10000524 */   addiu     $a1, $zero, 0x10
     /* 381AA0 00481920 05000010 */  b          .L00481938
     /* 381AA4 00481924 2D804000 */   daddu     $s0, $v0, $zero
@@ -47,9 +47,9 @@ glabel func_004818C0
     /* 381AC0 00481940 0D004014 */  bnez       $v0, .L00481978
     /* 381AC4 00481944 00000000 */   nop
     /* 381AC8 00481948 1000038E */  lw         $v1, 0x10($s0)
-    /* 381ACC 0048194C 6700023C */  lui        $v0, %hi(D_00677EB0)
+    /* 381ACC 0048194C 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 381AD0 00481950 6200053C */  lui        $a1, %hi(D_006258D8)
-    /* 381AD4 00481954 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 381AD4 00481954 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 381AD8 00481958 D858A524 */  addiu      $a1, $a1, %lo(D_006258D8)
     /* 381ADC 0048195C 0C00638C */  lw         $v1, 0xC($v1)
     /* 381AE0 00481960 40190300 */  sll        $v1, $v1, 5

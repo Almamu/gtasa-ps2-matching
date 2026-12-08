@@ -29,7 +29,7 @@ glabel func_0041B690
     /* 31B850 0041B6D0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 31B854 0041B6D4 0C0003AE */  sw         $v1, 0xC($s0)
     /* 31B858 0041B6D8 100005AE */  sw         $a1, 0x10($s0)
-    /* 31B85C 0041B6DC 4C90090C */  jal        func_00264130
+    /* 31B85C 0041B6DC 4C90090C */  jal        FindPlayerPed__Fi
     /* 31B860 0041B6E0 140002A2 */   sb        $v0, 0x14($s0)
     /* 31B864 0041B6E4 0E002216 */  bne        $s1, $v0, .L0041B720
     /* 31B868 0041B6E8 00000000 */   nop

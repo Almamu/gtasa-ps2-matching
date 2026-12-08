@@ -34,7 +34,7 @@ glabel func_002D66F0
     /* 1D68C0 002D6740 B42220E4 */  swc1       $f0, %lo(D_008022B4)($at)
     /* 1D68C4 002D6744 28000246 */  max.s      $f0, $f0, $f2
     /* 1D68C8 002D6748 8000013C */  lui        $at, %hi(D_008022B4)
-    /* 1D68CC 002D674C B05A0B0C */  jal        func_002D6AC0
+    /* 1D68CC 002D674C B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D68D0 002D6750 B42220E4 */   swc1      $f0, %lo(D_008022B4)($at)
   .L002D6754:
     /* 1D68D4 002D6754 0000BFDF */  ld         $ra, 0x0($sp)

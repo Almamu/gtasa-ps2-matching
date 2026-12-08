@@ -62,14 +62,14 @@ glabel func_00127600
     /* 27824 001276A4 23184500 */  subu       $v1, $v0, $a1
     /* 27828 001276A8 2D880000 */  daddu      $s1, $zero, $zero
     /* 2782C 001276AC C0180300 */  sll        $v1, $v1, 3
-    /* 27830 001276B0 7100023C */  lui        $v0, %hi(D_00709A70)
+    /* 27830 001276B0 7100023C */  lui        $v0, %hi(ms_aSectors__6CWorld)
     /* 27834 001276B4 21188300 */  addu       $v1, $a0, $v1
-    /* 27838 001276B8 709A4224 */  addiu      $v0, $v0, %lo(D_00709A70)
+    /* 27838 001276B8 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 2783C 001276BC C0180300 */  sll        $v1, $v1, 3
     /* 27840 001276C0 2D280000 */  daddu      $a1, $zero, $zero
     /* 27844 001276C4 21104300 */  addu       $v0, $v0, $v1
     /* 27848 001276C8 0000528C */  lw         $s2, 0x0($v0)
-    /* 2784C 001276CC B48F090C */  jal        func_00263ED0
+    /* 2784C 001276CC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 27850 001276D0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 27854 001276D4 06004010 */  beqz       $v0, .L001276F0
     /* 27858 001276D8 2D180000 */   daddu     $v1, $zero, $zero
@@ -83,7 +83,7 @@ glabel func_00127600
     /* 27874 001276F4 FF007630 */   andi      $s6, $v1, 0xFF
   .L001276F8:
     /* 27878 001276F8 0000508E */  lw         $s0, 0x0($s2)
-    /* 2787C 001276FC BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 2787C 001276FC BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 27880 00127700 2C000296 */  lhu        $v0, 0x2C($s0)
     /* 27884 00127704 3E004310 */  beq        $v0, $v1, .L00127800
     /* 27888 00127708 00000000 */   nop
@@ -95,12 +95,12 @@ glabel func_00127600
     /* 278A0 00127720 00000000 */   nop
     /* 278A4 00127724 00000000 */  nop
   .L00127728:
-    /* 278A8 00127728 A809828F */  lw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 278A8 00127728 A809828F */  lw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 278AC 0012772C 34005010 */  beq        $v0, $s0, .L00127800
     /* 278B0 00127730 00000000 */   nop
     /* 278B4 00127734 22000386 */  lh         $v1, 0x22($s0)
-    /* 278B8 00127738 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 278BC 0012773C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 278B8 00127738 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 278BC 0012773C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 278C0 00127740 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 278C4 00127744 80180300 */  sll        $v1, $v1, 2
     /* 278C8 00127748 21104300 */  addu       $v0, $v0, $v1

@@ -22,7 +22,7 @@ glabel func_00425D90
     /* 325F34 00425DB4 1C000CC6 */  lwc1       $f12, 0x1C($s0)
     /* 325F38 00425DB8 18000692 */  lbu        $a2, 0x18($s0)
     /* 325F3C 00425DBC 19000792 */  lbu        $a3, 0x19($s0)
-    /* 325F40 00425DC0 F062100C */  jal        func_00418BC0
+    /* 325F40 00425DC0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 325F44 00425DC4 2D204000 */   daddu     $a0, $v0, $zero
   .L00425DC8:
     /* 325F48 00425DC8 1000BFDF */  ld         $ra, 0x10($sp)

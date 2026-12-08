@@ -15,7 +15,7 @@ glabel func_001A3210
     /* A3398 001A3218 1000B17F */  sq         $s1, 0x10($sp)
     /* A339C 001A321C 0000B07F */  sq         $s0, 0x0($sp)
     /* A33A0 001A3220 2D888000 */  daddu      $s1, $a0, $zero
-    /* A33A4 001A3224 18460B0C */  jal        func_002D1860
+    /* A33A4 001A3224 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* A33A8 001A3228 2D80A000 */   daddu     $s0, $a1, $zero
     /* A33AC 001A322C 08014014 */  bnez       $v0, .L001A3650
     /* A33B0 001A3230 00000000 */   nop

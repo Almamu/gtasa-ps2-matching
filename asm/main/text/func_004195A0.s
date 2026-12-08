@@ -48,10 +48,10 @@ glabel func_004195A0
     /* 3197AC 0041962C 2410A200 */  and        $v0, $a1, $v0
     /* 3197B0 00419630 25104300 */  or         $v0, $v0, $v1
     /* 3197B4 00419634 200042A2 */  sb         $v0, 0x20($s2)
-    /* 3197B8 00419638 501E040C */  jal        func_00107940
+    /* 3197B8 00419638 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 3197BC 0041963C 240040AE */   sw        $zero, 0x24($s2)
     /* 3197C0 00419640 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3197C4 00419644 A41E040C */  jal        func_00107A90
+    /* 3197C4 00419644 A41E040C */  jal        GetAnimation__12CAnimManagerFPCcPC10CAnimBlock
     /* 3197C8 00419648 2D284000 */   daddu     $a1, $v0, $zero
     /* 3197CC 0041964C 100042AE */  sw         $v0, 0x10($s2)
     /* 3197D0 00419650 2D104002 */  daddu      $v0, $s2, $zero

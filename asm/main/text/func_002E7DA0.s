@@ -55,7 +55,7 @@ glabel func_002E7DA0
   .L002E7E40:
     /* 1E7FC0 002E7E40 2B008012 */  beqz       $s4, .L002E7EF0
     /* 1E7FC4 002E7E44 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1E7FC8 002E7E48 B49D0B0C */  jal        func_002E76D0
+    /* 1E7FC8 002E7E48 B49D0B0C */  jal        IsEntityTouching3D__7CGarageFP7CEntity
     /* 1E7FCC 002E7E4C 2D288002 */   daddu     $a1, $s4, $zero
     /* 1E7FD0 002E7E50 27004010 */  beqz       $v0, .L002E7EF0
     /* 1E7FD4 002E7E54 2D208002 */   daddu     $a0, $s4, $zero
@@ -84,7 +84,7 @@ glabel func_002E7DA0
     /* 1E802C 002E7EAC 0800628E */  lw         $v0, 0x8($s3)
     /* 1E8030 002E7EB0 21105100 */  addu       $v0, $v0, $s1
     /* 1E8034 002E7EB4 0C004CC4 */  lwc1       $f12, 0xC($v0)
-    /* 1E8038 002E7EB8 64A90B0C */  jal        func_002EA590
+    /* 1E8038 002E7EB8 64A90B0C */  jal        IsPointInsideGarage__7CGarageF7CVectorf
     /* 1E803C 002E7EBC D000A527 */   addiu     $a1, $sp, 0xD0
     /* 1E8040 002E7EC0 03004014 */  bnez       $v0, .L002E7ED0
     /* 1E8044 002E7EC4 00000000 */   nop

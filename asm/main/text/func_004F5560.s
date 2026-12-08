@@ -31,12 +31,12 @@ glabel func_004F5560
     /* 3F5724 004F55A4 23104300 */  subu       $v0, $v0, $v1
     /* 3F5728 004F55A8 80100200 */  sll        $v0, $v0, 2
     /* 3F572C 004F55AC 21108200 */  addu       $v0, $a0, $v0
-    /* 3F5730 004F55B0 E4F5040C */  jal        func_0013D790
+    /* 3F5730 004F55B0 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 3F5734 004F55B4 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3F5738 004F55B8 09004014 */  bnez       $v0, .L004F55E0
     /* 3F573C 004F55BC 00000000 */   nop
     /* 3F5740 004F55C0 0400058E */  lw         $a1, 0x4($s0)
-    /* 3F5744 004F55C4 A4D5130C */  jal        func_004F5690
+    /* 3F5744 004F55C4 A4D5130C */  jal        AddMember__8CPedListFP4CPed
     /* 3F5748 004F55C8 2D206002 */   daddu     $a0, $s3, $zero
     /* 3F574C 004F55CC 040000AE */  sw         $zero, 0x4($s0)
     /* 3F5750 004F55D0 0000428E */  lw         $v0, 0x0($s2)

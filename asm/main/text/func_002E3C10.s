@@ -74,7 +74,7 @@ glabel func_002E3C10
     /* 1E3E74 002E3CF4 50000426 */  addiu      $a0, $s0, 0x50
     /* 1E3E78 002E3CF8 00688244 */  mtc1       $v0, $f13
     /* 1E3E7C 002E3CFC 00608044 */  mtc1       $zero, $f12
-    /* 1E3E80 002E3D00 7872160C */  jal        func_0059C9E0
+    /* 1E3E80 002E3D00 7872160C */  jal        AddAudioEvent__18CAEDoorAudioEntityFiR7CVectorff
     /* 1E3E84 002E3D04 A2000524 */   addiu     $a1, $zero, 0xA2
   .L002E3D08:
     /* 1E3E88 002E3D08 17000010 */  b          .L002E3D68
@@ -98,7 +98,7 @@ glabel func_002E3C10
     /* 1E3EC8 002E3D48 50000426 */  addiu      $a0, $s0, 0x50
     /* 1E3ECC 002E3D4C 00688244 */  mtc1       $v0, $f13
     /* 1E3ED0 002E3D50 00608044 */  mtc1       $zero, $f12
-    /* 1E3ED4 002E3D54 7872160C */  jal        func_0059C9E0
+    /* 1E3ED4 002E3D54 7872160C */  jal        AddAudioEvent__18CAEDoorAudioEntityFiR7CVectorff
     /* 1E3ED8 002E3D58 A1000524 */   addiu     $a1, $zero, 0xA1
     /* 1E3EDC 002E3D5C 00000000 */  nop
   .L002E3D60:

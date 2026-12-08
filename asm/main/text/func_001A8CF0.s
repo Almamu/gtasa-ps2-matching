@@ -17,7 +17,7 @@ glabel func_001A8CF0
     /* A8E80 001A8D00 1000B07F */  sq         $s0, 0x10($sp)
     /* A8E84 001A8D04 2D888000 */  daddu      $s1, $a0, $zero
     /* A8E88 001A8D08 2D80A000 */  daddu      $s0, $a1, $zero
-    /* A8E8C 001A8D0C 1073060C */  jal        func_0019CC40
+    /* A8E8C 001A8D0C 1073060C */  jal        IsPlayer__4CPedCFv
     /* A8E90 001A8D10 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* A8E94 001A8D14 EC004014 */  bnez       $v0, .L001A90C8
     /* A8E98 001A8D18 2D202002 */   daddu     $a0, $s1, $zero
@@ -48,7 +48,7 @@ glabel func_001A8CF0
     /* A8EF8 001A8D78 3175412A */  slti       $at, $s2, 0x7531
     /* A8EFC 001A8D7C 10002010 */  beqz       $at, .L001A8DC0
     /* A8F00 001A8D80 00000000 */   nop
-    /* A8F04 001A8D84 18460B0C */  jal        func_002D1860
+    /* A8F04 001A8D84 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* A8F08 001A8D88 00000000 */   nop
     /* A8F0C 001A8D8C 04004010 */  beqz       $v0, .L001A8DA0
     /* A8F10 001A8D90 993A412A */   slti      $at, $s2, 0x3A99
@@ -59,7 +59,7 @@ glabel func_001A8CF0
     /* A8F20 001A8DA0 411F412A */  slti       $at, $s2, 0x1F41
     /* A8F24 001A8DA4 0C002014 */  bnez       $at, .L001A8DD8
     /* A8F28 001A8DA8 00000000 */   nop
-    /* A8F2C 001A8DAC B488140C */  jal        func_005222D0
+    /* A8F2C 001A8DAC B488140C */  jal        GangWarFightingGoingOn__9CGangWarsFv
     /* A8F30 001A8DB0 00000000 */   nop
     /* A8F34 001A8DB4 08004010 */  beqz       $v0, .L001A8DD8
     /* A8F38 001A8DB8 00000000 */   nop
@@ -77,11 +77,11 @@ glabel func_001A8CF0
     /* A8F60 001A8DE0 FE170200 */  dsrl32     $v0, $v0, 31
     /* A8F64 001A8DE4 0A004010 */  beqz       $v0, .L001A8E10
     /* A8F68 001A8DE8 00000000 */   nop
-    /* A8F6C 001A8DEC 5C480A0C */  jal        func_00292170
+    /* A8F6C 001A8DEC 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* A8F70 001A8DF0 1800248E */   lw        $a0, 0x18($s1)
     /* A8F74 001A8DF4 06004014 */  bnez       $v0, .L001A8E10
     /* A8F78 001A8DF8 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8F7C 001A8DFC 64B1060C */  jal        func_001AC590
+    /* A8F7C 001A8DFC 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* A8F80 001A8E00 00000000 */   nop
     /* A8F84 001A8E04 B0000010 */  b          .L001A90C8
     /* A8F88 001A8E08 00000000 */   nop
@@ -273,7 +273,7 @@ glabel func_001A8CF0
     /* A9238 001A90B8 A80423A2 */   sb        $v1, 0x4A8($s1)
     /* A923C 001A90BC 00000000 */  nop
   .L001A90C0:
-    /* A9240 001A90C0 64B1060C */  jal        func_001AC590
+    /* A9240 001A90C0 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* A9244 001A90C4 2D202002 */   daddu     $a0, $s1, $zero
   .L001A90C8:
     /* A9248 001A90C8 4000BFDF */  ld         $ra, 0x40($sp)

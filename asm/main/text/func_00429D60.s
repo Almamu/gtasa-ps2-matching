@@ -24,7 +24,7 @@ glabel func_00429D60
   .L00429D88:
     /* 329F08 00429D88 0C00258E */  lw         $a1, 0xC($s1)
     /* 329F0C 00429D8C 1400268E */  lw         $a2, 0x14($s1)
-    /* 329F10 00429D90 E802110C */  jal        func_00440BA0
+    /* 329F10 00429D90 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 329F14 00429D94 3000A427 */   addiu     $a0, $sp, 0x30
     /* 329F18 00429D98 3000A3C7 */  lwc1       $f3, 0x30($sp)
     /* 329F1C 00429D9C 1C000424 */  addiu      $a0, $zero, 0x1C
@@ -38,7 +38,7 @@ glabel func_00429D60
     /* 329F3C 00429DBC 4400A1E7 */  swc1       $f1, 0x44($sp)
     /* 329F40 00429DC0 080001C6 */  lwc1       $f1, 0x8($s0)
     /* 329F44 00429DC4 01000146 */  sub.s      $f0, $f0, $f1
-    /* 329F48 00429DC8 C005040C */  jal        func_00101700
+    /* 329F48 00429DC8 C005040C */  jal        __nw__FUi
     /* 329F4C 00429DCC 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 329F50 00429DD0 2D204000 */  daddu      $a0, $v0, $zero
     /* 329F54 00429DD4 07008010 */  beqz       $a0, .L00429DF4

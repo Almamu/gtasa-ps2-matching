@@ -43,7 +43,7 @@ glabel func_004EE3F0
     /* 3EE5E0 004EE460 000040E4 */  swc1       $f0, 0x0($v0)
     /* 3EE5E4 004EE464 E440040C */  jal        Normalise__7CVectorFv
     /* 3EE5E8 004EE468 000040AC */   sw        $zero, 0x0($v0)
-    /* 3EE5EC 004EE46C D240150C */  jal        func_00550348
+    /* 3EE5EC 004EE46C D240150C */  jal        rand
     /* 3EE5F0 004EE470 00000000 */   nop
     /* 3EE5F4 004EE474 00088244 */  mtc1       $v0, $f1
     /* 3EE5F8 004EE478 00000000 */  nop
@@ -66,7 +66,7 @@ glabel func_004EE3F0
     /* 3EE63C 004EE4BC 06A30046 */  mov.s      $f12, $f20
     /* 3EE640 004EE4C0 9AEC140C */  jal        sinf
     /* 3EE644 004EE4C4 46050046 */   mov.s     $f21, $f0
-    /* 3EE648 004EE4C8 D240150C */  jal        func_00550348
+    /* 3EE648 004EE4C8 D240150C */  jal        rand
     /* 3EE64C 004EE4CC 06050046 */   mov.s     $f20, $f0
     /* 3EE650 004EE4D0 00008244 */  mtc1       $v0, $f0
     /* 3EE654 004EE4D4 4040033C */  lui        $v1, (0x40400000 >> 16)

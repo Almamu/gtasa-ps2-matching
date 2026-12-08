@@ -29,7 +29,7 @@ glabel func_004169B0
     /* 316B70 004169F0 37000010 */  b          .L00416AD0
     /* 316B74 004169F4 0800222A */   slti      $v0, $s1, 0x8
   .L004169F8:
-    /* 316B78 004169F8 543A120C */  jal        func_0048E950
+    /* 316B78 004169F8 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 316B7C 004169FC 2D282002 */   daddu     $a1, $s1, $zero
     /* 316B80 00416A00 2D804000 */  daddu      $s0, $v0, $zero
     /* 316B84 00416A04 30000012 */  beqz       $s0, .L00416AC8
@@ -41,11 +41,11 @@ glabel func_004169B0
     /* 316B9C 00416A1C 23104300 */  subu       $v0, $v0, $v1
     /* 316BA0 00416A20 80100200 */  sll        $v0, $v0, 2
     /* 316BA4 00416A24 21100202 */  addu       $v0, $s0, $v0
-    /* 316BA8 00416A28 E4F5040C */  jal        func_0013D790
+    /* 316BA8 00416A28 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 316BAC 00416A2C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 316BB0 00416A30 25004014 */  bnez       $v0, .L00416AC8
     /* 316BB4 00416A34 2D200002 */   daddu     $a0, $s0, $zero
-    /* 316BB8 00416A38 9877060C */  jal        func_0019DE60
+    /* 316BB8 00416A38 9877060C */  jal        IsAlive__4CPedCFv
     /* 316BBC 00416A3C 00000000 */   nop
     /* 316BC0 00416A40 21004010 */  beqz       $v0, .L00416AC8
     /* 316BC4 00416A44 00000000 */   nop

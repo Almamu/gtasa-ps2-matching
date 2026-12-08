@@ -41,7 +41,7 @@ glabel func_0046AD50
     /* 36AF38 0046ADB8 00000000 */   nop
     /* 36AF3C 0046ADBC 10008010 */  beqz       $a0, .L0046AE00
     /* 36AF40 0046ADC0 00000000 */   nop
-    /* 36AF44 0046ADC4 1073060C */  jal        func_0019CC40
+    /* 36AF44 0046ADC4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 36AF48 0046ADC8 00000000 */   nop
     /* 36AF4C 0046ADCC 0C004014 */  bnez       $v0, .L0046AE00
     /* 36AF50 0046ADD0 00000000 */   nop

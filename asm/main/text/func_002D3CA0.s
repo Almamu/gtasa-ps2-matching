@@ -144,9 +144,9 @@ glabel func_002D3CA0
     /* 1D4010 002D3E90 00000000 */  nop
     /* 1D4014 002D3E94 32180046 */  c.eq.s     $f3, $f0
     /* 1D4018 002D3E98 0C000145 */  bc1t       .L002D3ECC
-    /* 1D401C 002D3E9C 8000013C */   lui       $at, %hi(D_00802260)
+    /* 1D401C 002D3E9C 8000013C */   lui       $at, %hi(StatTypesFloat__6CStats)
     /* 1D4020 002D3EA0 7A44033C */  lui        $v1, (0x447A0000 >> 16)
-    /* 1D4024 002D3EA4 602222C4 */  lwc1       $f2, %lo(D_00802260)($at)
+    /* 1D4024 002D3EA4 602222C4 */  lwc1       $f2, %lo(StatTypesFloat__6CStats)($at)
     /* 1D4028 002D3EA8 00008244 */  mtc1       $v0, $f0
     /* 1D402C 002D3EAC 00088344 */  mtc1       $v1, $f1
     /* 1D4030 002D3EB0 00000000 */  nop

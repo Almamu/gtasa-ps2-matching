@@ -93,7 +93,7 @@ glabel func_005889C0
     /* 488C70 00588AF0 1E180346 */  madda.s    $f3, $f3
     /* 488C74 00588AF4 1C200446 */  madd.s     $f0, $f4, $f4
     /* 488C78 00588AF8 04030046 */  c1         0x304
-    /* 488C7C 00588AFC 0EEC140C */  jal        func_0053B038
+    /* 488C7C 00588AFC 0EEC140C */  jal        floorf
     /* 488C80 00588B00 00000000 */   nop
     /* 488C84 00588B04 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 488C88 00588B08 00001144 */  mfc1       $s1, $f0
@@ -171,7 +171,7 @@ glabel func_005889C0
     /* 488D94 00588C14 2D480000 */  daddu      $t1, $zero, $zero
     /* 488D98 00588C18 2D500000 */  daddu      $t2, $zero, $zero
     /* 488D9C 00588C1C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 488DA0 00588C20 24080A0C */  jal        func_00282090
+    /* 488DA0 00588C20 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 488DA4 00588C24 0800A0FF */   sd        $zero, 0x8($sp)
     /* 488DA8 00588C28 03004014 */  bnez       $v0, .L00588C38
     /* 488DAC 00588C2C 00000000 */   nop
@@ -197,7 +197,7 @@ glabel func_005889C0
     /* 488DF4 00588C74 2D480000 */  daddu      $t1, $zero, $zero
     /* 488DF8 00588C78 2D500000 */  daddu      $t2, $zero, $zero
     /* 488DFC 00588C7C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 488E00 00588C80 24080A0C */  jal        func_00282090
+    /* 488E00 00588C80 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 488E04 00588C84 010B0046 */   sub.s     $f12, $f1, $f0
     /* 488E08 00588C88 03004014 */  bnez       $v0, .L00588C98
     /* 488E0C 00588C8C 00000000 */   nop
@@ -248,7 +248,7 @@ glabel func_005889C0
     /* 488EB8 00588D38 0000A0FF */  sd         $zero, 0x0($sp)
     /* 488EBC 00588D3C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 488EC0 00588D40 2001A1C7 */  lwc1       $f1, 0x120($sp)
-    /* 488EC4 00588D44 24080A0C */  jal        func_00282090
+    /* 488EC4 00588D44 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 488EC8 00588D48 010B0046 */   sub.s     $f12, $f1, $f0
     /* 488ECC 00588D4C 03004014 */  bnez       $v0, .L00588D5C
     /* 488ED0 00588D50 00000000 */   nop

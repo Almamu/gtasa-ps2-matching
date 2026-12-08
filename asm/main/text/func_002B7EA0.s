@@ -16,7 +16,7 @@ glabel func_002B7EA0
     /* 1B802C 002B7EAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 1B8030 002B7EB0 2D888000 */  daddu      $s1, $a0, $zero
     /* 1B8034 002B7EB4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1B8038 002B7EB8 4C90090C */  jal        func_00264130
+    /* 1B8038 002B7EB8 4C90090C */  jal        FindPlayerPed__Fi
     /* 1B803C 002B7EBC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1B8040 002B7EC0 CC05438C */  lw         $v1, 0x5CC($v0)
     /* 1B8044 002B7EC4 84007110 */  beq        $v1, $s1, .L002B80D8
@@ -49,7 +49,7 @@ glabel func_002B7EA0
     /* 1B80A4 002B7F24 B8EA0A0C */  jal        func_002BAAE0
     /* 1B80A8 002B7F28 00000000 */   nop
     /* 1B80AC 002B7F2C FF005030 */  andi       $s0, $v0, 0xFF
-    /* 1B80B0 002B7F30 4C90090C */  jal        func_00264130
+    /* 1B80B0 002B7F30 4C90090C */  jal        FindPlayerPed__Fi
     /* 1B80B4 002B7F34 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1B80B8 002B7F38 A5044390 */  lbu        $v1, 0x4A5($v0)
     /* 1B80BC 002B7F3C 01006330 */  andi       $v1, $v1, 0x1
@@ -88,7 +88,7 @@ glabel func_002B7EA0
   .L002B7FB8:
     /* 1B8138 002B7FB8 0C0620AE */  sw         $zero, 0x60C($s1)
   .L002B7FBC:
-    /* 1B813C 002B7FBC D240150C */  jal        func_00550348
+    /* 1B813C 002B7FBC D240150C */  jal        rand
     /* 1B8140 002B7FC0 00000000 */   nop
     /* 1B8144 002B7FC4 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 1B8148 002B7FC8 00088344 */  mtc1       $v1, $f1
@@ -109,7 +109,7 @@ glabel func_002B7EA0
     /* 1B8184 002B8004 00000000 */   nop
     /* 1B8188 002B8008 0B001224 */  addiu      $s2, $zero, 0xB
   .L002B800C:
-    /* 1B818C 002B800C D240150C */  jal        func_00550348
+    /* 1B818C 002B800C D240150C */  jal        rand
     /* 1B8190 002B8010 00000000 */   nop
     /* 1B8194 002B8014 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 1B8198 002B8018 64004128 */  slti       $at, $v0, 0x64
@@ -144,7 +144,7 @@ glabel func_002B7EA0
     /* 1B8208 002B8088 0B0622A2 */  sb         $v0, 0x60B($s1)
     /* 1B820C 002B808C 0C0630AE */  sw         $s0, 0x60C($s1)
     /* 1B8210 002B8090 0C06248E */  lw         $a0, 0x60C($s1)
-    /* 1B8214 002B8094 74AE0B0C */  jal        func_002EB9D0
+    /* 1B8214 002B8094 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1B8218 002B8098 0C062526 */   addiu     $a1, $s1, 0x60C
     /* 1B821C 002B809C A4F20F0C */  jal        func_003FCA90
     /* 1B8220 002B80A0 1C000424 */   addiu     $a0, $zero, 0x1C

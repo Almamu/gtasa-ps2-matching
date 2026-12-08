@@ -50,7 +50,7 @@ glabel func_004B0600
     /* 3B0814 004B0694 0C00048E */  lw         $a0, 0xC($s0)
     /* 3B0818 004B0698 03008010 */  beqz       $a0, .L004B06A8
     /* 3B081C 004B069C 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 3B0820 004B06A0 74AE0B0C */  jal        func_002EB9D0
+    /* 3B0820 004B06A0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3B0824 004B06A4 00000000 */   nop
   .L004B06A8:
     /* 3B0828 004B06A8 2D100002 */  daddu      $v0, $s0, $zero

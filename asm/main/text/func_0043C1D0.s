@@ -123,7 +123,7 @@ glabel func_0043C1D0
     /* 33C4F0 0043C370 CC05058E */  lw         $a1, 0x5CC($s0)
     /* 33C4F4 0043C374 2D204000 */  daddu      $a0, $v0, $zero
     /* 33C4F8 0043C378 1000268E */  lw         $a2, 0x10($s1)
-    /* 33C4FC 0043C37C 2CE8100C */  jal        func_0043A0B0
+    /* 33C4FC 0043C37C 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 33C500 0043C380 01000724 */   addiu     $a3, $zero, 0x1
   .L0043C384:
     /* 33C504 0043C384 2000BFDF */  ld         $ra, 0x20($sp)

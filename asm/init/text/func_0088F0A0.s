@@ -56,7 +56,7 @@ glabel func_0088F0A0
     /* 17CC 0088F14C 2D400000 */   daddu     $t0, $zero, $zero
     /* 17D0 0088F150 7CA20A0C */  jal        func_002A89F0
     /* 17D4 0088F154 2C00A427 */   addiu     $a0, $sp, 0x2C
-    /* 17D8 0088F158 50A30A0C */  jal        func_002A8D40
+    /* 17D8 0088F158 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 17DC 0088F15C 01000424 */   addiu     $a0, $zero, 0x1
     /* 17E0 0088F160 4CA30A0C */  jal        func_002A8D30
     /* 17E4 0088F164 2D200000 */   daddu     $a0, $zero, $zero
@@ -69,7 +69,7 @@ glabel func_0088F0A0
     /* 1800 0088F180 D8A20A0C */  jal        func_002A8B60
     /* 1804 0088F184 00000000 */   nop
     /* 1808 0088F188 2D200000 */  daddu      $a0, $zero, $zero
-    /* 180C 0088F18C 34A30A0C */  jal        func_002A8CD0
+    /* 180C 0088F18C 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1810 0088F190 2D280000 */   daddu     $a1, $zero, $zero
     /* 1814 0088F194 80000524 */  addiu      $a1, $zero, 0x80
     /* 1818 0088F198 2800A427 */  addiu      $a0, $sp, 0x28
@@ -77,7 +77,7 @@ glabel func_0088F0A0
     /* 1820 0088F1A0 2D38A000 */  daddu      $a3, $a1, $zero
     /* 1824 0088F1A4 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1828 0088F1A8 2D40A000 */   daddu     $t0, $a1, $zero
-    /* 182C 0088F1AC 3CA30A0C */  jal        func_002A8CF0
+    /* 182C 0088F1AC 3CA30A0C */  jal        SetBackgroundColor__5CFontF5CRGBA
     /* 1830 0088F1B0 2800A427 */   addiu     $a0, $sp, 0x28
     /* 1834 0088F1B4 30A30A0C */  jal        func_002A8CC0
     /* 1838 0088F1B8 01000424 */   addiu     $a0, $zero, 0x1
@@ -90,7 +90,7 @@ glabel func_0088F0A0
     /* 1854 0088F1D4 00608244 */  mtc1       $v0, $f12
     /* 1858 0088F1D8 E0A20A0C */  jal        func_002A8B80
     /* 185C 0088F1DC 00000000 */   nop
-    /* 1860 0088F1E0 20A30A0C */  jal        func_002A8C80
+    /* 1860 0088F1E0 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 1864 0088F1E4 2D200000 */   daddu     $a0, $zero, $zero
     /* 1868 0088F1E8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 186C 0088F1EC 00000000 */   nop

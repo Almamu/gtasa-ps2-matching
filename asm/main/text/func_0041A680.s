@@ -38,7 +38,7 @@ glabel func_0041A680
     /* 31A860 0041A6E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 31A864 0041A6E4 2D380000 */  daddu      $a3, $zero, $zero
     /* 31A868 0041A6E8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 31A86C 0041A6EC 48B00B0C */  jal        func_002EC120
+    /* 31A86C 0041A6EC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 31A870 0041A6F0 2D480000 */   daddu     $t1, $zero, $zero
     /* 31A874 0041A6F4 2D000010 */  b          .L0041A7AC
     /* 31A878 0041A6F8 1000BFDF */   ld        $ra, 0x10($sp)
@@ -51,7 +51,7 @@ glabel func_0041A680
     /* 31A88C 0041A70C 2D300000 */  daddu      $a2, $zero, $zero
     /* 31A890 0041A710 2D380000 */  daddu      $a3, $zero, $zero
     /* 31A894 0041A714 2D400000 */  daddu      $t0, $zero, $zero
-    /* 31A898 0041A718 48B00B0C */  jal        func_002EC120
+    /* 31A898 0041A718 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 31A89C 0041A71C 2D480000 */   daddu     $t1, $zero, $zero
     /* 31A8A0 0041A720 21000010 */  b          .L0041A7A8
     /* 31A8A4 0041A724 00000000 */   nop
@@ -62,7 +62,7 @@ glabel func_0041A680
     /* 31A8B4 0041A734 2D300000 */  daddu      $a2, $zero, $zero
     /* 31A8B8 0041A738 2D380000 */  daddu      $a3, $zero, $zero
     /* 31A8BC 0041A73C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 31A8C0 0041A740 48B00B0C */  jal        func_002EC120
+    /* 31A8C0 0041A740 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 31A8C4 0041A744 2D480000 */   daddu     $t1, $zero, $zero
     /* 31A8C8 0041A748 4037120C */  jal        func_0048DD00
     /* 31A8CC 0041A74C 00000000 */   nop
@@ -87,7 +87,7 @@ glabel func_0041A680
     /* 31A914 0041A794 2D300000 */  daddu      $a2, $zero, $zero
     /* 31A918 0041A798 2D380000 */  daddu      $a3, $zero, $zero
     /* 31A91C 0041A79C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 31A920 0041A7A0 48B00B0C */  jal        func_002EC120
+    /* 31A920 0041A7A0 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 31A924 0041A7A4 2D480000 */   daddu     $t1, $zero, $zero
   .L0041A7A8:
     /* 31A928 0041A7A8 1000BFDF */  ld         $ra, 0x10($sp)

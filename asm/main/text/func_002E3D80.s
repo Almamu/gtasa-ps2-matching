@@ -16,12 +16,12 @@ glabel func_002E3D80
     /* 1E3F0C 002E3D8C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1E3F10 002E3D90 2D900000 */  daddu      $s2, $zero, $zero
     /* 1E3F14 002E3D94 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1E3F18 002E3D98 780E828F */  lw         $v0, %gp_rel(D_0066C068)($gp)
+    /* 1E3F18 002E3D98 780E828F */  lw         $v0, %gp_rel(NumGarages__8CGarages)($gp)
     /* 1E3F1C 002E3D9C 2B080200 */  sltu       $at, $zero, $v0
     /* 1E3F20 002E3DA0 13002010 */  beqz       $at, .L002E3DF0
     /* 1E3F24 002E3DA4 2D808000 */   daddu     $s0, $a0, $zero
-    /* 1E3F28 002E3DA8 8100113C */  lui        $s1, %hi(D_0080AF90)
-    /* 1E3F2C 002E3DAC 90AF3126 */  addiu      $s1, $s1, %lo(D_0080AF90)
+    /* 1E3F28 002E3DA8 8100113C */  lui        $s1, %hi(aGarages__8CGarages)
+    /* 1E3F2C 002E3DAC 90AF3126 */  addiu      $s1, $s1, %lo(aGarages__8CGarages)
   .L002E3DB0:
     /* 1E3F30 002E3DB0 2D200002 */  daddu      $a0, $s0, $zero
     /* 1E3F34 002E3DB4 B044150C */  jal        strcasecmp
@@ -32,7 +32,7 @@ glabel func_002E3D80
     /* 1E3F48 002E3DC8 2D104002 */   daddu     $v0, $s2, $zero
     /* 1E3F4C 002E3DCC 00000000 */  nop
   .L002E3DD0:
-    /* 1E3F50 002E3DD0 780E828F */  lw         $v0, %gp_rel(D_0066C068)($gp)
+    /* 1E3F50 002E3DD0 780E828F */  lw         $v0, %gp_rel(NumGarages__8CGarages)($gp)
     /* 1E3F54 002E3DD4 01004326 */  addiu      $v1, $s2, 0x1
     /* 1E3F58 002E3DD8 3C940300 */  dsll32     $s2, $v1, 16
     /* 1E3F5C 002E3DDC 3F941200 */  dsra32     $s2, $s2, 16

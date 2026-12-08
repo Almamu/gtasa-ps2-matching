@@ -24,9 +24,9 @@ glabel func_00423840
     /* 3239EC 0042386C 0C00238E */  lw         $v1, 0xC($s1)
     /* 3239F0 00423870 11006210 */  beq        $v1, $v0, .L004238B8
     /* 3239F4 00423874 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3239F8 00423878 8400023C */  lui        $v0, %hi(D_0083EFF0)
+    /* 3239F8 00423878 8400023C */  lui        $v0, %hi(ms_taskSequence__14CTaskSequences)
     /* 3239FC 0042387C 80190300 */  sll        $v1, $v1, 6
-    /* 323A00 00423880 F0EF4224 */  addiu      $v0, $v0, %lo(D_0083EFF0)
+    /* 323A00 00423880 F0EF4224 */  addiu      $v0, $v0, %lo(ms_taskSequence__14CTaskSequences)
     /* 323A04 00423884 21204300 */  addu       $a0, $v0, $v1
     /* 323A08 00423888 3C00828C */  lw         $v0, 0x3C($a0)
     /* 323A0C 0042388C FFFF4224 */  addiu      $v0, $v0, -0x1
@@ -37,7 +37,7 @@ glabel func_00423840
     /* 323A20 004238A0 38008290 */  lbu        $v0, 0x38($a0)
     /* 323A24 004238A4 03004010 */  beqz       $v0, .L004238B4
     /* 323A28 004238A8 00000000 */   nop
-    /* 323A2C 004238AC 687C100C */  jal        func_0041F1A0
+    /* 323A2C 004238AC 687C100C */  jal        Flush__20CTaskComplexSequenceFv
     /* 323A30 004238B0 380080A0 */   sb        $zero, 0x38($a0)
   .L004238B4:
     /* 323A34 004238B4 2D202002 */  daddu      $a0, $s1, $zero

@@ -11,9 +11,9 @@ nonmatching func_003C7450, 0xF8
 
 glabel func_003C7450
     /* 2C75D0 003C7450 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 2C75D4 003C7454 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 2C75D4 003C7454 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2C75D8 003C7458 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 2C75DC 003C745C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2C75DC 003C745C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C75E0 003C7460 2000B27F */  sq         $s2, 0x20($sp)
     /* 2C75E4 003C7464 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C75E8 003C7468 0000B07F */  sq         $s0, 0x0($sp)
@@ -27,14 +27,14 @@ glabel func_003C7450
     /* 2C7608 003C7488 09F82003 */  jalr       $t9
     /* 2C760C 003C748C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 2C7610 003C7490 0400248E */  lw         $a0, 0x4($s1)
-    /* 2C7614 003C7494 CC47040C */  jal        func_00111F30
+    /* 2C7614 003C7494 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 2C7618 003C7498 2D904000 */   daddu     $s2, $v0, $zero
     /* 2C761C 003C749C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2C7620 003C74A0 4000A527 */  addiu      $a1, $sp, 0x40
     /* 2C7624 003C74A4 CC1C0F0C */  jal        func_003C7330
     /* 2C7628 003C74A8 5F00A627 */   addiu     $a2, $sp, 0x5F
     /* 2C762C 003C74AC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2C7630 003C74B0 90470A0C */  jal        func_00291E40
+    /* 2C7630 003C74B0 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 2C7634 003C74B4 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C7638 003C74B8 5F00A293 */  lbu        $v0, 0x5F($sp)
     /* 2C763C 003C74BC 0A004010 */  beqz       $v0, .L003C74E8
@@ -65,7 +65,7 @@ glabel func_003C7450
     /* 2C7698 003C7518 D0E40D0C */  jal        func_00379340
     /* 2C769C 003C751C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C76A0 003C7520 E412858F */  lw         $a1, %gp_rel(D_0066C4D4)($gp)
-    /* 2C76A4 003C7524 C0420A0C */  jal        func_00290B00
+    /* 2C76A4 003C7524 C0420A0C */  jal        SetModelInfoIndex__18CVisibilityPluginsFP8RpAtomici
     /* 2C76A8 003C7528 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C76AC 003C752C 2D102002 */  daddu      $v0, $s1, $zero
     /* 2C76B0 003C7530 3000BFDF */  ld         $ra, 0x30($sp)

@@ -11,9 +11,9 @@ nonmatching func_0015B330, 0x15C
 
 glabel func_0015B330
     /* 5B4B0 0015B330 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 5B4B4 0015B334 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 5B4B4 0015B334 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 5B4B8 0015B338 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 5B4BC 0015B33C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 5B4BC 0015B33C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5B4C0 0015B340 1000B17F */  sq         $s1, 0x10($sp)
     /* 5B4C4 0015B344 02000524 */  addiu      $a1, $zero, 0x2
     /* 5B4C8 0015B348 0000B07F */  sq         $s0, 0x0($sp)

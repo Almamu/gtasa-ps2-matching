@@ -140,6 +140,9 @@ struct RwTexture
 typedef RwTexture *(*RwTextureCallBack)(RwTexture *texture, void *pData);
 typedef RwTexDictionary *(*RwTexDictionaryCallBack)(RwTexDictionary *dict, void *data);
 typedef RwTexture *(*RwTextureCallBackRead)(const RwChar *name, const RwChar *maskName);
+typedef RwTexture *(*RwTextureCallBackFind)(const RwChar *name);
+RwBool RwTextureSetFindCallBack(RwTextureCallBackFind fpCallBack);
+RwTextureCallBackFind RwTextureGetFindCallBack(void);
 
 #define rwTEXTUREFILTERMODEMASK 0x000000FF
 #define rwTEXTUREADDRESSINGUMASK 0x00000F00

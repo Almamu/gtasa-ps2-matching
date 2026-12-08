@@ -35,7 +35,7 @@ glabel func_003CFDF0
     /* 2CFFC0 003CFE40 08008424 */  addiu      $a0, $a0, 0x8
     /* 2CFFC4 003CFE44 544E0F0C */  jal        GetVal__16FxInterpInfo32_cFPff
     /* 2CFFC8 003CFE48 9000A527 */   addiu     $a1, $sp, 0x90
-    /* 2CFFCC 003CFE4C D240150C */  jal        func_00550348
+    /* 2CFFCC 003CFE4C D240150C */  jal        rand
     /* 2CFFD0 003CFE50 00000000 */   nop
     /* 2CFFD4 003CFE54 10270424 */  addiu      $a0, $zero, 0x2710
     /* 2CFFD8 003CFE58 5139033C */  lui        $v1, (0x3951B717 >> 16)
@@ -51,7 +51,7 @@ glabel func_003CFDF0
     /* 2D0000 003CFE80 A0108046 */  cvt.s.w    $f2, $f2
     /* 2D0004 003CFE84 42080246 */  mul.s      $f1, $f1, $f2
     /* 2D0008 003CFE88 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2D000C 003CFE8C D240150C */  jal        func_00550348
+    /* 2D000C 003CFE8C D240150C */  jal        rand
     /* 2D0010 003CFE90 D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* 2D0014 003CFE94 10270424 */  addiu      $a0, $zero, 0x2710
     /* 2D0018 003CFE98 5139033C */  lui        $v1, (0x3951B717 >> 16)
@@ -67,7 +67,7 @@ glabel func_003CFDF0
     /* 2D0040 003CFEC0 A0108046 */  cvt.s.w    $f2, $f2
     /* 2D0044 003CFEC4 42080246 */  mul.s      $f1, $f1, $f2
     /* 2D0048 003CFEC8 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2D004C 003CFECC D240150C */  jal        func_00550348
+    /* 2D004C 003CFECC D240150C */  jal        rand
     /* 2D0050 003CFED0 000080E6 */   swc1      $f0, 0x0($s4)
     /* 2D0054 003CFED4 10270424 */  addiu      $a0, $zero, 0x2710
     /* 2D0058 003CFED8 5139033C */  lui        $v1, (0x3951B717 >> 16)

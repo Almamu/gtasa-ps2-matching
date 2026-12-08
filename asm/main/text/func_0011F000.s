@@ -15,7 +15,7 @@ glabel func_0011F000
     /* 1F188 0011F008 2C00848C */  lw         $a0, 0x2C($a0)
     /* 1F18C 0011F00C 04008010 */  beqz       $a0, .L0011F020
     /* 1F190 0011F010 00000000 */   nop
-    /* 1F194 0011F014 0C7C040C */  jal        func_0011F030
+    /* 1F194 0011F014 0C7C040C */  jal        RemoveTrianglePlanes__10CCollisionFP14CCollisionData
     /* 1F198 0011F018 00000000 */   nop
     /* 1F19C 0011F01C 00000000 */  nop
   .L0011F020:

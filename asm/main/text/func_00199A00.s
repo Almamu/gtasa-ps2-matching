@@ -30,7 +30,7 @@ glabel func_00199A00
     /* 99BC0 00199A40 37001024 */  addiu      $s0, $zero, 0x37
     /* 99BC4 00199A44 7C007014 */  bne        $v1, $s0, .L00199C38
     /* 99BC8 00199A48 2D204002 */   daddu     $a0, $s2, $zero
-    /* 99BCC 00199A4C 1073060C */  jal        func_0019CC40
+    /* 99BCC 00199A4C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 99BD0 00199A50 00000000 */   nop
     /* 99BD4 00199A54 2F004010 */  beqz       $v0, .L00199B14
     /* 99BD8 00199A58 37000324 */   addiu     $v1, $zero, 0x37

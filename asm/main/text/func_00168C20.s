@@ -17,9 +17,9 @@ glabel func_00168C20
     /* 68DB0 00168C30 2D88A000 */  daddu      $s1, $a1, $zero
     /* 68DB4 00168C34 D8B6080C */  jal        func_0022DB60
     /* 68DB8 00168C38 2D808000 */   daddu     $s0, $a0, $zero
-    /* 68DBC 00168C3C 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 68DBC 00168C3C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 68DC0 00168C40 80181100 */  sll        $v1, $s1, 2
-    /* 68DC4 00168C44 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 68DC4 00168C44 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 68DC8 00168C48 21104300 */  addu       $v0, $v0, $v1
     /* 68DCC 00168C4C 0000458C */  lw         $a1, 0x0($v0)
     /* 68DD0 00168C50 58A3050C */  jal        func_00168D60

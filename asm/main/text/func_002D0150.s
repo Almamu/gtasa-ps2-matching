@@ -58,9 +58,9 @@ glabel func_002D0150
     /* 1D0384 002D0204 0000428C */  lw         $v0, 0x0($v0)
     /* 1D0388 002D0208 09F84000 */  jalr       $v0
     /* 1D038C 002D020C 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1D0390 002D0210 8000143C */  lui        $s4, %hi(D_007FEAE0)
+    /* 1D0390 002D0210 8000143C */  lui        $s4, %hi(aSkidmarks__10CSkidmarks)
     /* 1D0394 002D0214 2DB00000 */  daddu      $s6, $zero, $zero
-    /* 1D0398 002D0218 E0EA9426 */  addiu      $s4, $s4, %lo(D_007FEAE0)
+    /* 1D0398 002D0218 E0EA9426 */  addiu      $s4, $s4, %lo(aSkidmarks__10CSkidmarks)
     /* 1D039C 002D021C 00000000 */  nop
   .L002D0220:
     /* 1D03A0 002D0220 56018292 */  lbu        $v0, 0x156($s4)

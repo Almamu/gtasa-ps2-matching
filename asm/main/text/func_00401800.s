@@ -174,7 +174,7 @@ glabel func_00401800
     /* 301BEC 00401A6C 100570A2 */   sb        $s0, 0x510($s3)
     /* 301BF0 00401A70 140574AE */  sw         $s4, 0x514($s3)
     /* 301BF4 00401A74 1405648E */  lw         $a0, 0x514($s3)
-    /* 301BF8 00401A78 74AE0B0C */  jal        func_002EB9D0
+    /* 301BF8 00401A78 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 301BFC 00401A7C 14056526 */   addiu     $a1, $s3, 0x514
   .L00401A80:
     /* 301C00 00401A80 21008012 */  beqz       $s4, .L00401B08

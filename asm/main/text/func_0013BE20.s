@@ -371,9 +371,9 @@ glabel func_0013BE20
     /* 3C4EC 0013C36C A001A427 */  addiu      $a0, $sp, 0x1A0
     /* 3C4F0 0013C370 80180200 */  sll        $v1, $v0, 2
     /* 3C4F4 0013C374 9001A527 */  addiu      $a1, $sp, 0x190
-    /* 3C4F8 0013C378 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 3C4F8 0013C378 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3C4FC 0013C37C 21187D00 */  addu       $v1, $v1, $sp
-    /* 3C500 0013C380 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 3C500 0013C380 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3C504 0013C384 8001A0E7 */  swc1       $f0, 0x180($sp)
     /* 3C508 0013C388 0400E0C4 */  lwc1       $f0, 0x4($a3)
     /* 3C50C 0013C38C 8401A0E7 */  swc1       $f0, 0x184($sp)

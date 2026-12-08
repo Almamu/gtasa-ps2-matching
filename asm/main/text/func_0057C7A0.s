@@ -66,7 +66,7 @@ glabel func_0057C7A0
     /* 47C9E0 0057C860 1C05848C */  lw         $a0, 0x51C($a0)
     /* 47C9E4 0057C864 08008314 */  bne        $a0, $v1, .L0057C888
     /* 47C9E8 0057C868 2D200000 */   daddu     $a0, $zero, $zero
-    /* 47C9EC 0057C86C 2C65150C */  jal        func_005594B0
+    /* 47C9EC 0057C86C 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 47C9F0 0057C870 07000524 */   addiu     $a1, $zero, 0x7
     /* 47C9F4 0057C874 1000038E */  lw         $v1, 0x10($s0)
     /* 47C9F8 0057C878 3C240200 */  dsll32     $a0, $v0, 16

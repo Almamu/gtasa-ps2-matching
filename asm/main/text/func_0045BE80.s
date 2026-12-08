@@ -22,7 +22,7 @@ glabel func_0045BE80
     /* 35C024 0045BEA4 8A030324 */  addiu      $v1, $zero, 0x38A
     /* 35C028 0045BEA8 08004314 */  bne        $v0, $v1, .L0045BECC
     /* 35C02C 0045BEAC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 35C030 0045BEB0 286E110C */  jal        func_0045B8A0
+    /* 35C030 0045BEB0 286E110C */  jal        GetSubTaskType__29CTaskComplexFollowPatrolRouteFv
     /* 35C034 0045BEB4 00000000 */   nop
     /* 35C038 0045BEB8 2D200002 */  daddu      $a0, $s0, $zero
     /* 35C03C 0045BEBC F06E110C */  jal        func_0045BBC0
@@ -67,7 +67,7 @@ glabel func_0045BE80
     /* 35C0CC 0045BF4C 12000286 */  lh         $v0, 0x12($s0)
     /* 35C0D0 0045BF50 2D200002 */  daddu      $a0, $s0, $zero
     /* 35C0D4 0045BF54 01004224 */  addiu      $v0, $v0, 0x1
-    /* 35C0D8 0045BF58 286E110C */  jal        func_0045B8A0
+    /* 35C0D8 0045BF58 286E110C */  jal        GetSubTaskType__29CTaskComplexFollowPatrolRouteFv
     /* 35C0DC 0045BF5C 120002A6 */   sh        $v0, 0x12($s0)
     /* 35C0E0 0045BF60 2D200002 */  daddu      $a0, $s0, $zero
     /* 35C0E4 0045BF64 F06E110C */  jal        func_0045BBC0

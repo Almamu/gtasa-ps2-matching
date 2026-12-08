@@ -30,7 +30,7 @@ glabel func_0039E670
     /* 29E830 0039E6B0 30EAE724 */  addiu      $a3, $a3, %lo(func_0039EA30)
     /* 29E834 0039E6B4 1E010524 */  addiu      $a1, $zero, 0x11E
     /* 29E838 0039E6B8 18EB0825 */  addiu      $t0, $t0, %lo(func_0039EB18)
-    /* 29E83C 0039E6BC 40FF0C0C */  jal        func_0033FD00
+    /* 29E83C 0039E6BC 40FF0C0C */  jal        RwFrameRegisterPlugin
     /* 29E840 0039E6C0 08000424 */   addiu     $a0, $zero, 0x8
     /* 29E844 0039E6C4 3A00053C */  lui        $a1, %hi(func_0039CE08)
     /* 29E848 0039E6C8 3A00063C */  lui        $a2, %hi(func_0039CC80)

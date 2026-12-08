@@ -31,7 +31,7 @@ glabel func_0043B320
     /* 33B4E8 0043B368 05000045 */  bc1f       .L0043B380
     /* 33B4EC 0043B36C 00000000 */   nop
   .L0043B370:
-    /* 33B4F0 0043B370 6073060C */  jal        func_0019CD80
+    /* 33B4F0 0043B370 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 33B4F4 0043B374 00000000 */   nop
     /* 33B4F8 0043B378 17000010 */  b          .L0043B3D8
     /* 33B4FC 0043B37C 2000BFDF */   ld        $ra, 0x20($sp)
@@ -40,7 +40,7 @@ glabel func_0043B320
     /* 33B504 0043B384 0600E010 */  beqz       $a3, .L0043B3A0
     /* 33B508 0043B388 2D202002 */   daddu     $a0, $s1, $zero
     /* 33B50C 0043B38C 1C00248E */  lw         $a0, 0x1C($s1)
-    /* 33B510 0043B390 FC0A110C */  jal        func_00442BF0
+    /* 33B510 0043B390 FC0A110C */  jal        ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendAssociation
     /* 33B514 0043B394 2D280002 */   daddu     $a1, $s0, $zero
     /* 33B518 0043B398 0E000010 */  b          .L0043B3D4
     /* 33B51C 0043B39C 00000000 */   nop
@@ -55,7 +55,7 @@ glabel func_0043B320
     /* 33B53C 0043B3BC 1C00248E */  lw         $a0, 0x1C($s1)
     /* 33B540 0043B3C0 1000268E */  lw         $a2, 0x10($s1)
     /* 33B544 0043B3C4 0C00278E */  lw         $a3, 0xC($s1)
-    /* 33B548 0043B3C8 FC0A110C */  jal        func_00442BF0
+    /* 33B548 0043B3C8 FC0A110C */  jal        ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendAssociation
     /* 33B54C 0043B3CC 2D280002 */   daddu     $a1, $s0, $zero
     /* 33B550 0043B3D0 0C0020AE */  sw         $zero, 0xC($s1)
   .L0043B3D4:

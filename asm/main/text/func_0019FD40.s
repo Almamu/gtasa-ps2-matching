@@ -36,7 +36,7 @@ glabel func_0019FD40
     /* 9FF18 0019FD98 8F006010 */  beqz       $v1, .L0019FFD8
     /* 9FF1C 0019FD9C 2D204002 */   daddu     $a0, $s2, $zero
     /* 9FF20 0019FDA0 689F8527 */  addiu      $a1, $gp, %gp_rel(D_00665158)
-    /* 9FF24 0019FDA4 2A44150C */  jal        func_005510A8
+    /* 9FF24 0019FDA4 2A44150C */  jal        sscanf
     /* 9FF28 0019FDA8 5000A627 */   addiu     $a2, $sp, 0x50
     /* 9FF2C 0019FDAC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 9FF30 0019FDB0 9645150C */  jal        strcmp

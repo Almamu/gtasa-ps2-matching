@@ -78,19 +78,19 @@ glabel func_00270AF0
     /* 170D64 00270BE4 10005024 */  addiu      $s0, $v0, 0x10
     /* 170D68 00270BE8 64480A0C */  jal        func_00292190
     /* 170D6C 00270BEC C80880AF */   sw        $zero, %gp_rel(D_0066BAB8)($gp)
-    /* 170D70 00270BF0 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 170D70 00270BF0 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 170D74 00270BF4 FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 170D78 00270BF8 2A084100 */  slt        $at, $v0, $at
     /* 170D7C 00270BFC 04002010 */  beqz       $at, .L00270C10
     /* 170D80 00270C00 00000000 */   nop
     /* 170D84 00270C04 01004224 */  addiu      $v0, $v0, 0x1
     /* 170D88 00270C08 05000010 */  b          .L00270C20
-    /* 170D8C 00270C0C BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 170D8C 00270C0C BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00270C10:
-    /* 170D90 00270C10 F4100A0C */  jal        func_002843D0
+    /* 170D90 00270C10 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 170D94 00270C14 00000000 */   nop
     /* 170D98 00270C18 01000224 */  addiu      $v0, $zero, 0x1
-    /* 170D9C 00270C1C BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 170D9C 00270C1C BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00270C20:
     /* 170DA0 00270C20 7000013C */  lui        $at, %hi(D_006FE644)
     /* 170DA4 00270C24 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

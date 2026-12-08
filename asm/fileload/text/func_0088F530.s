@@ -55,7 +55,7 @@ glabel func_0088F530
     /* 1C54 0088F5D4 D000A827 */  addiu      $t0, $sp, 0xD0
     /* 1C58 0088F5D8 0801A927 */  addiu      $t1, $sp, 0x108
     /* 1C5C 0088F5DC C000AA27 */  addiu      $t2, $sp, 0xC0
-    /* 1C60 0088F5E0 2A44150C */  jal        func_005510A8
+    /* 1C60 0088F5E0 2A44150C */  jal        sscanf
     /* 1C64 0088F5E4 9000AB27 */   addiu     $t3, $sp, 0x90
     /* 1C68 0088F5E8 4C2F0A0C */  jal        func_0028BD30
     /* 1C6C 0088F5EC 2C01A48F */   lw        $a0, 0x12C($sp)

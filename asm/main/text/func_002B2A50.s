@@ -30,7 +30,7 @@ glabel func_002B2A50
     /* 1B2C0C 002B2A8C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1B2C10 002B2A90 2D480000 */  daddu      $t1, $zero, $zero
     /* 1B2C14 002B2A94 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1B2C18 002B2A98 9C210A0C */  jal        func_00288670
+    /* 1B2C18 002B2A98 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 1B2C1C 002B2A9C 2D580000 */   daddu     $t3, $zero, $zero
     /* 1B2C20 002B2AA0 2D804000 */  daddu      $s0, $v0, $zero
     /* 1B2C24 002B2AA4 3A000012 */  beqz       $s0, .L002B2B90
@@ -39,10 +39,10 @@ glabel func_002B2A50
     /* 1B2C30 002B2AB0 19006010 */  beqz       $v1, .L002B2B18
     /* 1B2C34 002B2AB4 00000000 */   nop
     /* 1B2C38 002B2AB8 22002386 */  lh         $v1, 0x22($s1)
-    /* 1B2C3C 002B2ABC 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 1B2C3C 002B2ABC 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1B2C40 002B2AC0 22000286 */  lh         $v0, 0x22($s0)
     /* 1B2C44 002B2AC4 7C00083C */  lui        $t0, %hi(D_007C35F0)
-    /* 1B2C48 002B2AC8 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 1B2C48 002B2AC8 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1B2C4C 002B2ACC 1400248E */  lw         $a0, 0x14($s1)
     /* 1B2C50 002B2AD0 1400068E */  lw         $a2, 0x14($s0)
     /* 1B2C54 002B2AD4 F0350825 */  addiu      $t0, $t0, %lo(D_007C35F0)
@@ -69,10 +69,10 @@ glabel func_002B2A50
     /* 1B2CA4 002B2B24 18006010 */  beqz       $v1, .L002B2B88
     /* 1B2CA8 002B2B28 00000000 */   nop
     /* 1B2CAC 002B2B2C 22002386 */  lh         $v1, 0x22($s1)
-    /* 1B2CB0 002B2B30 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 1B2CB0 002B2B30 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1B2CB4 002B2B34 22000286 */  lh         $v0, 0x22($s0)
     /* 1B2CB8 002B2B38 7C00083C */  lui        $t0, %hi(D_007C35F0)
-    /* 1B2CBC 002B2B3C 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 1B2CBC 002B2B3C 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1B2CC0 002B2B40 1400248E */  lw         $a0, 0x14($s1)
     /* 1B2CC4 002B2B44 1400068E */  lw         $a2, 0x14($s0)
     /* 1B2CC8 002B2B48 F0350825 */  addiu      $t0, $t0, %lo(D_007C35F0)

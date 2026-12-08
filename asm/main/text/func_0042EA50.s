@@ -31,13 +31,13 @@ glabel func_0042EA50
     /* 32EC18 0042EA98 0A000010 */  b          .L0042EAC4
     /* 32EC1C 0042EA9C 2D100002 */   daddu     $v0, $s0, $zero
   .L0042EAA0:
-    /* 32EC20 0042EAA0 24BB100C */  jal        func_0042EC90
+    /* 32EC20 0042EAA0 24BB100C */  jal        CreateSubTask__32CTaskComplexScreamInCarThenLeaveFiP4CPed
     /* 32EC24 0042EAA4 2D302002 */   daddu     $a2, $s1, $zero
     /* 32EC28 0042EAA8 05000010 */  b          .L0042EAC0
     /* 32EC2C 0042EAAC 2D804000 */   daddu     $s0, $v0, $zero
   .L0042EAB0:
     /* 32EC30 0042EAB0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 32EC34 0042EAB4 24BB100C */  jal        func_0042EC90
+    /* 32EC34 0042EAB4 24BB100C */  jal        CreateSubTask__32CTaskComplexScreamInCarThenLeaveFiP4CPed
     /* 32EC38 0042EAB8 16050524 */   addiu     $a1, $zero, 0x516
     /* 32EC3C 0042EABC 2D804000 */  daddu      $s0, $v0, $zero
   .L0042EAC0:

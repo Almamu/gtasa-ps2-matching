@@ -10,7 +10,7 @@
 nonmatching func_00580F30, 0x8
 
 glabel func_00580F30
-    /* 4810B0 00580F30 70601608 */  j          func_005981C0
+    /* 4810B0 00580F30 70601608 */  j          AddAudioEvent__26CAEGlobalWeaponAudioEntityFi11eWeaponTypeP9CPhysical
     /* 4810B4 00580F34 A0198424 */   addiu     $a0, $a0, 0x19A0
 endlabel func_00580F30
     /* 4810B8 00580F38 00000000 */  nop

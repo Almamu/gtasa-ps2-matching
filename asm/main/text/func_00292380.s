@@ -11,7 +11,7 @@ nonmatching func_00292380, 0xC
 
 glabel func_00292380
     /* 192500 00292380 7B00043C */  lui        $a0, %hi(D_007B7720)
-    /* 192504 00292384 E0490A08 */  j          func_00292780
+    /* 192504 00292384 E0490A08 */  j          RenderOrderedList__18CVisibilityPluginsFR50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_
     /* 192508 00292388 20778424 */   addiu     $a0, $a0, %lo(D_007B7720)
 endlabel func_00292380
     /* 19250C 0029238C 00000000 */  nop

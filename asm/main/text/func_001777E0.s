@@ -24,7 +24,7 @@ glabel func_001777E0
     /* 7798C 0017780C 00084230 */  andi       $v0, $v0, 0x800
     /* 77990 00177810 09004014 */  bnez       $v0, .L00177838
     /* 77994 00177814 2D202002 */   daddu     $a0, $s1, $zero
-    /* 77998 00177818 C4420A0C */  jal        func_00290B10
+    /* 77998 00177818 C4420A0C */  jal        GetModelInfoIndex__18CVisibilityPluginsFP8RpAtomic
     /* 7799C 0017781C 00000000 */   nop
     /* 779A0 00177820 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 779A4 00177824 04004310 */  beq        $v0, $v1, .L00177838

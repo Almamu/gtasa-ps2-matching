@@ -29,7 +29,7 @@ glabel func_003C8510
     /* 2C86D0 003C8550 1800A2FF */  sd         $v0, 0x18($sp)
     /* 2C86D4 003C8554 4800AB27 */  addiu      $t3, $sp, 0x48
     /* 2C86D8 003C8558 6400A227 */  addiu      $v0, $sp, 0x64
-    /* 2C86DC 003C855C 2A44150C */  jal        func_005510A8
+    /* 2C86DC 003C855C 2A44150C */  jal        sscanf
     /* 2C86E0 003C8560 2000A2FF */   sd        $v0, 0x20($sp)
     /* 2C86E4 003C8564 4000A427 */  addiu      $a0, $sp, 0x40
     /* 2C86E8 003C8568 8C210F0C */  jal        func_003C8630

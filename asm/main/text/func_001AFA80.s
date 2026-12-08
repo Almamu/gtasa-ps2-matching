@@ -102,9 +102,9 @@ glabel func_001AFA80
     /* AFD4C 001AFBCC 2D304002 */   daddu     $a2, $s2, $zero
     /* AFD50 001AFBD0 43004010 */  beqz       $v0, .L001AFCE0
     /* AFD54 001AFBD4 00000000 */   nop
-    /* AFD58 001AFBD8 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* AFD58 001AFBD8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AFD5C 001AFBDC 80181000 */  sll        $v1, $s0, 2
-    /* AFD60 001AFBE0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* AFD60 001AFBE0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AFD64 001AFBE4 2D280002 */  daddu      $a1, $s0, $zero
     /* AFD68 001AFBE8 21104300 */  addu       $v0, $v0, $v1
     /* AFD6C 001AFBEC 8000A627 */  addiu      $a2, $sp, 0x80
@@ -124,7 +124,7 @@ glabel func_001AFA80
     /* AFDA4 001AFC24 00000000 */  nop
   .L001AFC28:
     /* AFDA8 001AFC28 B404048E */  lw         $a0, 0x4B4($s0)
-    /* AFDAC 001AFC2C 7803120C */  jal        func_00480DE0
+    /* AFDAC 001AFC2C 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* AFDB0 001AFC30 2D282002 */   daddu     $a1, $s1, $zero
     /* AFDB4 001AFC34 2457110C */  jal        func_00455C90
     /* AFDB8 001AFC38 2D200002 */   daddu     $a0, $s0, $zero

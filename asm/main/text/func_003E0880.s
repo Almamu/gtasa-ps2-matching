@@ -18,7 +18,7 @@ glabel func_003E0880
     /* 2E0A14 003E0894 2D908000 */  daddu      $s2, $a0, $zero
     /* 2E0A18 003E0898 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2E0A1C 003E089C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2E0A20 003E08A0 9877060C */  jal        func_0019DE60
+    /* 2E0A20 003E08A0 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E0A24 003E08A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2E0A28 003E08A8 03004014 */  bnez       $v0, .L003E08B8
     /* 2E0A2C 003E08AC 00000000 */   nop
@@ -71,12 +71,12 @@ glabel func_003E0880
     /* 2E0AD4 003E0954 00000000 */   nop
   .L003E0958:
     /* 2E0AD8 003E0958 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2E0ADC 003E095C F47E110C */  jal        func_0045FBD0
+    /* 2E0ADC 003E095C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2E0AE0 003E0960 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E0AE4 003E0964 2D804000 */  daddu      $s0, $v0, $zero
     /* 2E0AE8 003E0968 5A000012 */  beqz       $s0, .L003E0AD4
     /* 2E0AEC 003E096C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2E0AF0 003E0970 88F20F0C */  jal        func_003FCA20
+    /* 2E0AF0 003E0970 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2E0AF4 003E0974 00000000 */   nop
     /* 2E0AF8 003E0978 56004010 */  beqz       $v0, .L003E0AD4
     /* 2E0AFC 003E097C 00000000 */   nop
@@ -86,7 +86,7 @@ glabel func_003E0880
     /* 2E0B0C 003E098C 0C001026 */   addiu     $s0, $s0, 0xC
     /* 2E0B10 003E0990 1400458E */  lw         $a1, 0x14($s2)
     /* 2E0B14 003E0994 2D984000 */  daddu      $s3, $v0, $zero
-    /* 2E0B18 003E0998 BC13160C */  jal        func_00584EF0
+    /* 2E0B18 003E0998 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 2E0B1C 003E099C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E0B20 003E09A0 4C006216 */  bne        $s3, $v0, .L003E0AD4
     /* 2E0B24 003E09A4 00000000 */   nop
@@ -210,7 +210,7 @@ glabel func_003E0880
     /* 2E0CC8 003E0B48 0D000282 */  lb         $v0, 0xD($s0)
     /* 2E0CCC 003E0B4C 2D200002 */  daddu      $a0, $s0, $zero
     /* 2E0CD0 003E0B50 BC160200 */  dsll32     $v0, $v0, 26
-    /* 2E0CD4 003E0B54 781E110C */  jal        func_004479E0
+    /* 2E0CD4 003E0B54 781E110C */  jal        SetNewVehicle__24CTaskComplexWalkRoundCarFP8CVehiclei
     /* 2E0CD8 003E0B58 3F370200 */   dsra32    $a2, $v0, 28
     /* 2E0CDC 003E0B5C 11000010 */  b          .L003E0BA4
     /* 2E0CE0 003E0B60 01000224 */   addiu     $v0, $zero, 0x1

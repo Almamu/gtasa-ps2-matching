@@ -53,7 +53,7 @@ glabel func_0018A340
     /* 8A560 0018A3E0 AC00A2E7 */  swc1       $f2, 0xAC($sp)
     /* 8A564 0018A3E4 A800A0E7 */  swc1       $f0, 0xA8($sp)
     /* 8A568 0018A3E8 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 8A56C 0018A3EC 24080A0C */  jal        func_00282090
+    /* 8A56C 0018A3EC 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 8A570 0018A3F0 0800A0FF */   sd        $zero, 0x8($sp)
     /* 8A574 0018A3F4 04004010 */  beqz       $v0, .L0018A408
     /* 8A578 0018A3F8 00000000 */   nop

@@ -112,7 +112,7 @@ glabel func_00265200
     /* 1654E8 00265368 B4012392 */  lbu        $v1, 0x1B4($s1)
     /* 1654EC 0026536C 06006010 */  beqz       $v1, .L00265388
     /* 1654F0 00265370 73010424 */   addiu     $a0, $zero, 0x173
-    /* 1654F4 00265374 5C1D0B0C */  jal        func_002C7570
+    /* 1654F4 00265374 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 1654F8 00265378 00000000 */   nop
     /* 1654FC 0026537C B40120A2 */  sb         $zero, 0x1B4($s1)
     /* 165500 00265380 B80120AE */  sw         $zero, 0x1B8($s1)

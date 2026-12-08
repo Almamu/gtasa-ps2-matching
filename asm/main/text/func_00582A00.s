@@ -50,9 +50,9 @@ glabel func_00582A00
     /* 482C08 00582A88 00000000 */   nop
     /* 482C0C 00582A8C 00000000 */  nop
   .L00582A90:
-    /* 482C10 00582A90 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 482C10 00582A90 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 482C14 00582A94 80200400 */  sll        $a0, $a0, 2
-    /* 482C18 00582A98 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 482C18 00582A98 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 482C1C 00582A9C 21186400 */  addu       $v1, $v1, $a0
     /* 482C20 00582AA0 0000638C */  lw         $v1, 0x0($v1)
     /* 482C24 00582AA4 1400638C */  lw         $v1, 0x14($v1)
@@ -120,27 +120,27 @@ glabel func_00582A00
     /* 482D0C 00582B8C 00000000 */  nop
   .L00582B90:
     /* 482D10 00582B90 29000424 */  addiu      $a0, $zero, 0x29
-    /* 482D14 00582B94 2C65150C */  jal        func_005594B0
+    /* 482D14 00582B94 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 482D18 00582B98 2C000524 */   addiu     $a1, $zero, 0x2C
     /* 482D1C 00582B9C 3C340200 */  dsll32     $a2, $v0, 16
     /* 482D20 00582BA0 15000010 */  b          .L00582BF8
     /* 482D24 00582BA4 3F340600 */   dsra32    $a2, $a2, 16
   .L00582BA8:
-    /* 482D28 00582BA8 2C65150C */  jal        func_005594B0
+    /* 482D28 00582BA8 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 482D2C 00582BAC 29000424 */   addiu     $a0, $zero, 0x29
     /* 482D30 00582BB0 3C340200 */  dsll32     $a2, $v0, 16
     /* 482D34 00582BB4 10000010 */  b          .L00582BF8
     /* 482D38 00582BB8 3F340600 */   dsra32    $a2, $a2, 16
     /* 482D3C 00582BBC 00000000 */  nop
   .L00582BC0:
-    /* 482D40 00582BC0 2C65150C */  jal        func_005594B0
+    /* 482D40 00582BC0 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 482D44 00582BC4 29000424 */   addiu     $a0, $zero, 0x29
     /* 482D48 00582BC8 3C340200 */  dsll32     $a2, $v0, 16
     /* 482D4C 00582BCC 0A000010 */  b          .L00582BF8
     /* 482D50 00582BD0 3F340600 */   dsra32    $a2, $a2, 16
     /* 482D54 00582BD4 00000000 */  nop
   .L00582BD8:
-    /* 482D58 00582BD8 2C65150C */  jal        func_005594B0
+    /* 482D58 00582BD8 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 482D5C 00582BDC 29000424 */   addiu     $a0, $zero, 0x29
     /* 482D60 00582BE0 3C340200 */  dsll32     $a2, $v0, 16
     /* 482D64 00582BE4 04000010 */  b          .L00582BF8
@@ -180,10 +180,10 @@ glabel func_00582A00
     /* 482DDC 00582C5C C6730046 */  mov.s      $f15, $f14
     /* 482DE0 00582C60 18A8150C */  jal        func_0056A060
     /* 482DE4 00582C64 2D580000 */   daddu     $t3, $zero, $zero
-    /* 482DE8 00582C68 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 482DE8 00582C68 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 482DEC 00582C6C 08002526 */  addiu      $a1, $s1, 0x8
     /* 482DF0 00582C70 E0B0150C */  jal        func_0056C380
-    /* 482DF4 00582C74 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 482DF4 00582C74 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L00582C78:
     /* 482DF8 00582C78 2000BFDF */  ld         $ra, 0x20($sp)
     /* 482DFC 00582C7C 1000B17B */  lq         $s1, 0x10($sp)

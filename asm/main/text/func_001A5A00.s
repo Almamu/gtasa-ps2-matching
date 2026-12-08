@@ -18,6 +18,6 @@ glabel func_001A5A00
   .L001A5A14:
     /* A5B94 001A5A14 2D200000 */  daddu      $a0, $zero, $zero
   .L001A5A18:
-    /* A5B98 001A5A18 B8F00908 */  j          func_0027C2E0
+    /* A5B98 001A5A18 B8F00908 */  j          SetWantedLevel__7CWantedFi
     /* A5B9C 001A5A1C 00000000 */   nop
 endlabel func_001A5A00

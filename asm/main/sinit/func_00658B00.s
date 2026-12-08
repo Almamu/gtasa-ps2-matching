@@ -12,17 +12,17 @@ nonmatching func_00658B00, 0x54
 glabel func_00658B00
     /* 558C80 00658B00 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 558C84 00658B04 6B00043C */  lui        $a0, %hi(D_006AC4C0)
-    /* 558C88 00658B08 1F00053C */  lui        $a1, %hi(func_001EFF90)
+    /* 558C88 00658B08 1F00053C */  lui        $a1, %hi(__ct__12CNodeAddressFv)
     /* 558C8C 00658B0C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 558C90 00658B10 C0C48424 */  addiu      $a0, $a0, %lo(D_006AC4C0)
-    /* 558C94 00658B14 90FFA524 */  addiu      $a1, $a1, %lo(func_001EFF90)
+    /* 558C94 00658B14 90FFA524 */  addiu      $a1, $a1, %lo(__ct__12CNodeAddressFv)
     /* 558C98 00658B18 2D300000 */  daddu      $a2, $zero, $zero
     /* 558C9C 00658B1C 04000724 */  addiu      $a3, $zero, 0x4
     /* 558CA0 00658B20 1859150C */  jal        __construct_array
     /* 558CA4 00658B24 45010824 */   addiu     $t0, $zero, 0x145
-    /* 558CA8 00658B28 6B00043C */  lui        $a0, %hi(D_006ACB30)
+    /* 558CA8 00658B28 6B00043C */  lui        $a0, %hi(aScriptRoadBlocks__11CRoadBlocks)
     /* 558CAC 00658B2C 1F00053C */  lui        $a1, %hi(func_001F51C0)
-    /* 558CB0 00658B30 30CB8424 */  addiu      $a0, $a0, %lo(D_006ACB30)
+    /* 558CB0 00658B30 30CB8424 */  addiu      $a0, $a0, %lo(aScriptRoadBlocks__11CRoadBlocks)
     /* 558CB4 00658B34 C051A524 */  addiu      $a1, $a1, %lo(func_001F51C0)
     /* 558CB8 00658B38 2D300000 */  daddu      $a2, $zero, $zero
     /* 558CBC 00658B3C 1C000724 */  addiu      $a3, $zero, 0x1C

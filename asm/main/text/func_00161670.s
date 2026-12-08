@@ -106,7 +106,7 @@ glabel func_00161670
     /* 61954 001617D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 61958 001617D8 06000624 */  addiu      $a2, $zero, 0x6
     /* 6195C 001617DC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 61960 001617E0 78B8040C */  jal        func_0012E1E0
+    /* 61960 001617E0 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 61964 001617E4 01000924 */   addiu     $t1, $zero, 0x1
     /* 61968 001617E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 6196C 001617EC 8C470B0C */  jal        func_002D1E30
@@ -143,7 +143,7 @@ glabel func_00161670
     /* 619E4 00161864 22000586 */  lh         $a1, 0x22($s0)
     /* 619E8 00161868 84D5060C */  jal        func_001B5610
     /* 619EC 0016186C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 619F0 00161870 4CFE0C0C */  jal        func_0033F930
+    /* 619F0 00161870 4CFE0C0C */  jal        RwFrameGetLTM
     /* 619F4 00161874 F405048E */   lw        $a0, 0x5F4($s0)
     /* 619F8 00161878 78FE0C0C */  jal        func_0033F9E0
     /* 619FC 0016187C 2D984000 */   daddu     $s3, $v0, $zero
@@ -187,7 +187,7 @@ glabel func_00161670
     /* 61A94 00161914 D0E40D0C */  jal        func_00379340
     /* 61A98 00161918 2D284002 */   daddu     $a1, $s2, $zero
     /* 61A9C 0016191C 6C00A48F */  lw         $a0, 0x6C($sp)
-    /* 61AA0 00161920 90470A0C */  jal        func_00291E40
+    /* 61AA0 00161920 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 61AA4 00161924 2D280000 */   daddu     $a1, $zero, $zero
     /* 61AA8 00161928 6C00A58F */  lw         $a1, 0x6C($sp)
     /* 61AAC 0016192C 2D202002 */  daddu      $a0, $s1, $zero

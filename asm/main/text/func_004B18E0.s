@@ -36,7 +36,7 @@ glabel func_004B18E0
     /* 3B1AB4 004B1934 0A001224 */  addiu      $s2, $zero, 0xA
     /* 3B1AB8 004B1938 2D880000 */  daddu      $s1, $zero, $zero
   .L004B193C:
-    /* 3B1ABC 004B193C D240150C */  jal        func_00550348
+    /* 3B1ABC 004B193C D240150C */  jal        rand
     /* 3B1AC0 004B1940 1400A0AE */   sw        $zero, 0x14($s5)
     /* 3B1AC4 004B1944 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3B1AC8 004B1948 8047043C */  lui        $a0, (0x47800000 >> 16)
@@ -55,7 +55,7 @@ glabel func_004B18E0
     /* 3B1AFC 004B197C 2A081302 */  slt        $at, $s0, $s3
     /* 3B1B00 004B1980 24002010 */  beqz       $at, .L004B1A14
     /* 3B1B04 004B1984 00000000 */   nop
-    /* 3B1B08 004B1988 D240150C */  jal        func_00550348
+    /* 3B1B08 004B1988 D240150C */  jal        rand
     /* 3B1B0C 004B198C 00000000 */   nop
     /* 3B1B10 004B1990 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 3B1B14 004B1994 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -120,7 +120,7 @@ glabel func_004B18E0
     /* 3B1BEC 004B1A6C 1400A626 */  addiu      $a2, $s5, 0x14
     /* 3B1BF0 004B1A70 D424140C */  jal        func_00509350
     /* 3B1BF4 004B1A74 1000A726 */   addiu     $a3, $s5, 0x10
-    /* 3B1BF8 004B1A78 D240150C */  jal        func_00550348
+    /* 3B1BF8 004B1A78 D240150C */  jal        rand
     /* 3B1BFC 004B1A7C 00000000 */   nop
     /* 3B1C00 004B1A80 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3B1C04 004B1A84 8047043C */  lui        $a0, (0x47800000 >> 16)

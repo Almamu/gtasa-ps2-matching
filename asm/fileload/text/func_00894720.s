@@ -183,7 +183,7 @@ glabel func_00894720
     /* 7018 00894998 09004014 */  bnez       $v0, .L008949C0
     /* 701C 0089499C AD00A427 */   addiu     $a0, $sp, 0xAD
     /* 7020 008949A0 B8F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AAA8)
-    /* 7024 008949A4 2A44150C */  jal        func_005510A8
+    /* 7024 008949A4 2A44150C */  jal        sscanf
     /* 7028 008949A8 D400A627 */   addiu     $a2, $sp, 0xD4
     /* 702C 008949AC D400A28F */  lw         $v0, 0xD4($sp)
     /* 7030 008949B0 01001164 */  daddiu     $s1, $zero, 0x1
@@ -212,7 +212,7 @@ glabel func_00894720
     /* 7084 00894A04 03000624 */   addiu     $a2, $zero, 0x3
     /* 7088 00894A08 09004014 */  bnez       $v0, .L00894A30
     /* 708C 00894A0C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 7090 00894A10 A0C6070C */  jal        func_001F1A80
+    /* 7090 00894A10 A0C6070C */  jal        RegisterRecordingFile__17CVehicleRecordingFPCc
     /* 7094 00894A14 00000000 */   nop
     /* 7098 00894A18 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 709C 00894A1C 01001164 */  daddiu     $s1, $zero, 0x1
@@ -228,7 +228,7 @@ glabel func_00894720
     /* 70C0 00894A40 0B004014 */  bnez       $v0, .L00894A70
     /* 70C4 00894A44 6F00043C */   lui       $a0, %hi(D_006F59A0)
     /* 70C8 00894A48 2D280002 */  daddu      $a1, $s0, $zero
-    /* 70CC 00894A4C B403140C */  jal        func_00500ED0
+    /* 70CC 00894A4C B403140C */  jal        RegisterScript__16CStreamedScriptsFPCc
     /* 70D0 00894A50 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
     /* 70D4 00894A54 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 70D8 00894A58 01001164 */  daddiu     $s1, $zero, 0x1

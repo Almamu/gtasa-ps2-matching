@@ -52,7 +52,7 @@ glabel func_0088E800
     /* F18 0088E898 0800A6FF */  sd         $a2, 0x8($sp)
     /* F1C 0088E89C 1000A6FF */  sd         $a2, 0x10($sp)
     /* F20 0088E8A0 3801A48F */  lw         $a0, 0x138($sp)
-    /* F24 0088E8A4 04130A0C */  jal        func_00284C10
+    /* F24 0088E8A4 04130A0C */  jal        FindObjectsOfTypeInRange__6CWorldFUiRC7CVectorfbPssPP7CEntitybbbbb
     /* F28 0088E8A8 2D580000 */   daddu     $t3, $zero, $zero
     /* F2C 0088E8AC 3E01A387 */  lh         $v1, 0x13E($sp)
     /* F30 0088E8B0 2A080300 */  slt        $at, $zero, $v1
@@ -72,7 +72,7 @@ glabel func_0088E800
     /* F64 0088E8E4 80180300 */  sll        $v1, $v1, 2
     /* F68 0088E8E8 21284300 */  addu       $a1, $v0, $v1
     /* F6C 0088E8EC 0000A4AC */  sw         $a0, 0x0($a1)
-    /* F70 0088E8F0 74AE0B0C */  jal        func_002EB9D0
+    /* F70 0088E8F0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* F74 0088E8F4 0000A48C */   lw        $a0, 0x0($a1)
     /* F78 0088E8F8 E81A868F */  lw         $a2, 0x1AE8($gp) /* Failed to symbolize address 0x0066CCD8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* F7C 0088E8FC 8900053C */  lui        $a1, %hi(D_00895270)

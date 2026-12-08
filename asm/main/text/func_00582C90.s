@@ -50,14 +50,14 @@ glabel func_00582C90
     /* 482E94 00582D14 38000624 */   addiu     $a2, $zero, 0x38
   jlabel .L00582D18
     /* 482E98 00582D18 0F000424 */  addiu      $a0, $zero, 0xF
-    /* 482E9C 00582D1C 2C65150C */  jal        func_005594B0
+    /* 482E9C 00582D1C 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 482EA0 00582D20 12000524 */   addiu     $a1, $zero, 0x12
     /* 482EA4 00582D24 3C340200 */  dsll32     $a2, $v0, 16
     /* 482EA8 00582D28 0D000010 */  b          .L00582D60
     /* 482EAC 00582D2C 3F340600 */   dsra32    $a2, $a2, 16
   jlabel .L00582D30
     /* 482EB0 00582D30 0F000424 */  addiu      $a0, $zero, 0xF
-    /* 482EB4 00582D34 2C65150C */  jal        func_005594B0
+    /* 482EB4 00582D34 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 482EB8 00582D38 12000524 */   addiu     $a1, $zero, 0x12
     /* 482EBC 00582D3C 3C340200 */  dsll32     $a2, $v0, 16
     /* 482EC0 00582D40 0F3F023C */  lui        $v0, (0x3F0F5C29 >> 16)
@@ -113,10 +113,10 @@ glabel func_00582C90
     /* 482F78 00582DF8 5E0062A6 */  sh         $v0, 0x5E($s3)
     /* 482F7C 00582DFC 00000000 */  nop
   .L00582E00:
-    /* 482F80 00582E00 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 482F80 00582E00 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 482F84 00582E04 08006526 */  addiu      $a1, $s3, 0x8
     /* 482F88 00582E08 E0B0150C */  jal        func_0056C380
-    /* 482F8C 00582E0C 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 482F8C 00582E0C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L00582E10:
     /* 482F90 00582E10 5000BFDF */  ld         $ra, 0x50($sp)
     /* 482F94 00582E14 4000B37B */  lq         $s3, 0x40($sp)

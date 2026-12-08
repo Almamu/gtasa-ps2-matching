@@ -23,11 +23,11 @@ glabel func_002CFA80
   .L002CFAA8:
     /* 1CFC28 002CFAA8 6A00043C */  lui        $a0, %hi(D_006A2A10)
     /* 1CFC2C 002CFAAC 102A8424 */  addiu      $a0, $a0, %lo(D_006A2A10)
-    /* 1CFC30 002CFAB0 5CC0060C */  jal        func_001B0170
+    /* 1CFC30 002CFAB0 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* 1CFC34 002CFAB4 2D280002 */   daddu     $a1, $s0, $zero
-    /* 1CFC38 002CFAB8 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 1CFC38 002CFAB8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFC3C 002CFABC 80200200 */  sll        $a0, $v0, 2
-    /* 1CFC40 002CFAC0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1CFC40 002CFAC0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFC44 002CFAC4 21186400 */  addu       $v1, $v1, $a0
     /* 1CFC48 002CFAC8 0000638C */  lw         $v1, 0x0($v1)
     /* 1CFC4C 002CFACC 08006384 */  lh         $v1, 0x8($v1)
@@ -95,11 +95,11 @@ glabel func_002CFA80
   .L002CFBB0:
     /* 1CFD30 002CFBB0 6A00043C */  lui        $a0, %hi(D_006A2A40)
     /* 1CFD34 002CFBB4 402A8424 */  addiu      $a0, $a0, %lo(D_006A2A40)
-    /* 1CFD38 002CFBB8 5CC0060C */  jal        func_001B0170
+    /* 1CFD38 002CFBB8 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* 1CFD3C 002CFBBC 2D280002 */   daddu     $a1, $s0, $zero
-    /* 1CFD40 002CFBC0 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 1CFD40 002CFBC0 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFD44 002CFBC4 80200200 */  sll        $a0, $v0, 2
-    /* 1CFD48 002CFBC8 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1CFD48 002CFBC8 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFD4C 002CFBCC 21186400 */  addu       $v1, $v1, $a0
     /* 1CFD50 002CFBD0 0000638C */  lw         $v1, 0x0($v1)
     /* 1CFD54 002CFBD4 08006384 */  lh         $v1, 0x8($v1)
@@ -169,11 +169,11 @@ glabel func_002CFA80
     /* 1CFE44 002CFCC4 00000000 */   nop
   .L002CFCC8:
     /* 1CFE48 002CFCC8 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 1CFE4C 002CFCCC 5CC0060C */  jal        func_001B0170
+    /* 1CFE4C 002CFCCC 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* 1CFE50 002CFCD0 2D280002 */   daddu     $a1, $s0, $zero
-    /* 1CFE54 002CFCD4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 1CFE54 002CFCD4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFE58 002CFCD8 80200200 */  sll        $a0, $v0, 2
-    /* 1CFE5C 002CFCDC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1CFE5C 002CFCDC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFE60 002CFCE0 21186400 */  addu       $v1, $v1, $a0
     /* 1CFE64 002CFCE4 0000638C */  lw         $v1, 0x0($v1)
     /* 1CFE68 002CFCE8 08006384 */  lh         $v1, 0x8($v1)

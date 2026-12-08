@@ -33,8 +33,8 @@ glabel func_003C9E50
     /* 2CA018 003C9E98 7043050C */  jal        func_00150DC0
     /* 2CA01C 003C9E9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2CA020 003C9EA0 22000386 */  lh         $v1, 0x22($s0)
-    /* 2CA024 003C9EA4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 2CA028 003C9EA8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2CA024 003C9EA4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2CA028 003C9EA8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2CA02C 003C9EAC 2D280000 */  daddu      $a1, $zero, $zero
     /* 2CA030 003C9EB0 7000A627 */  addiu      $a2, $sp, 0x70
     /* 2CA034 003C9EB4 2D380000 */  daddu      $a3, $zero, $zero
@@ -94,7 +94,7 @@ glabel func_003C9E50
     /* 2CA104 003C9F84 00000000 */  nop
   .L003C9F88:
     /* 2CA108 003C9F88 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2CA10C 003C9F8C E83A040C */  jal        func_0010EBA0
+    /* 2CA10C 003C9F8C E83A040C */  jal        __dt__7CMatrixFv
     /* 2CA110 003C9F90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2CA114 003C9F94 2000BFDF */  ld         $ra, 0x20($sp)
     /* 2CA118 003C9F98 1000B17B */  lq         $s1, 0x10($sp)

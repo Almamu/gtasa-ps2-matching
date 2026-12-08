@@ -68,7 +68,7 @@ glabel func_00207D30
   .L00207DFC:
     /* 107F7C 00207DFC 000030AE */  sw         $s0, 0x0($s1)
     /* 107F80 00207E00 0000248E */  lw         $a0, 0x0($s1)
-    /* 107F84 00207E04 74AE0B0C */  jal        func_002EB9D0
+    /* 107F84 00207E04 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 107F88 00207E08 2D282002 */   daddu     $a1, $s1, $zero
     /* 107F8C 00207E0C 0A000010 */  b          .L00207E38
     /* 107F90 00207E10 100034E6 */   swc1      $f20, 0x10($s1)

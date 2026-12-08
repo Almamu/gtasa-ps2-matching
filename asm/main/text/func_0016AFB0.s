@@ -87,7 +87,7 @@ glabel func_0016AFB0
     /* 6B24C 0016B0CC 00000000 */   nop
     /* 6B250 0016B0D0 6C0471AC */  sw         $s1, 0x46C($v1)
     /* 6B254 0016B0D4 6C04648C */  lw         $a0, 0x46C($v1)
-    /* 6B258 0016B0D8 74AE0B0C */  jal        func_002EB9D0
+    /* 6B258 0016B0D8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 6B25C 0016B0DC 6C046524 */   addiu     $a1, $v1, 0x46C
     /* 6B260 0016B0E0 8C044392 */  lbu        $v1, 0x48C($s2)
     /* 6B264 0016B0E4 01000264 */  daddiu     $v0, $zero, 0x1
@@ -172,7 +172,7 @@ glabel func_0016AFB0
     /* 6B388 0016B208 00000000 */   nop
     /* 6B38C 0016B20C 6C0471AC */  sw         $s1, 0x46C($v1)
     /* 6B390 0016B210 6C04648C */  lw         $a0, 0x46C($v1)
-    /* 6B394 0016B214 74AE0B0C */  jal        func_002EB9D0
+    /* 6B394 0016B214 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 6B398 0016B218 6C046524 */   addiu     $a1, $v1, 0x46C
     /* 6B39C 0016B21C 8C044392 */  lbu        $v1, 0x48C($s2)
     /* 6B3A0 0016B220 01000224 */  addiu      $v0, $zero, 0x1

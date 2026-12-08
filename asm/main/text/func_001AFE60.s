@@ -13,7 +13,7 @@ glabel func_001AFE60
     /* AFFE0 001AFE60 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* AFFE4 001AFE64 2000BFFF */  sd         $ra, 0x20($sp)
     /* AFFE8 001AFE68 1000B17F */  sq         $s1, 0x10($sp)
-    /* AFFEC 001AFE6C D240150C */  jal        func_00550348
+    /* AFFEC 001AFE6C D240150C */  jal        rand
     /* AFFF0 001AFE70 0000B07F */   sq        $s0, 0x0($sp)
     /* AFFF4 001AFE74 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* AFFF8 001AFE78 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -61,12 +61,12 @@ glabel func_001AFE60
   .L001AFF18:
     /* B0098 001AFF18 6A00043C */  lui        $a0, %hi(D_006A29E0)
     /* B009C 001AFF1C E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
-    /* B00A0 001AFF20 5CC0060C */  jal        func_001B0170
+    /* B00A0 001AFF20 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* B00A4 001AFF24 2D280002 */   daddu     $a1, $s0, $zero
     /* B00A8 001AFF28 11000006 */  bltz       $s0, .L001AFF70
-    /* B00AC 001AFF2C 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* B00AC 001AFF2C 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B00B0 001AFF30 80200200 */  sll        $a0, $v0, 2
-    /* B00B4 001AFF34 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* B00B4 001AFF34 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B00B8 001AFF38 21206400 */  addu       $a0, $v1, $a0
     /* B00BC 001AFF3C 0000848C */  lw         $a0, 0x0($a0)
     /* B00C0 001AFF40 05000324 */  addiu      $v1, $zero, 0x5
@@ -91,12 +91,12 @@ glabel func_001AFE60
   .L001AFF88:
     /* B0108 001AFF88 6A00043C */  lui        $a0, %hi(D_006A2A10)
     /* B010C 001AFF8C 102A8424 */  addiu      $a0, $a0, %lo(D_006A2A10)
-    /* B0110 001AFF90 5CC0060C */  jal        func_001B0170
+    /* B0110 001AFF90 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* B0114 001AFF94 2D280002 */   daddu     $a1, $s0, $zero
     /* B0118 001AFF98 11000006 */  bltz       $s0, .L001AFFE0
-    /* B011C 001AFF9C 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* B011C 001AFF9C 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B0120 001AFFA0 80200200 */  sll        $a0, $v0, 2
-    /* B0124 001AFFA4 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* B0124 001AFFA4 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B0128 001AFFA8 21206400 */  addu       $a0, $v1, $a0
     /* B012C 001AFFAC 0000848C */  lw         $a0, 0x0($a0)
     /* B0130 001AFFB0 05000324 */  addiu      $v1, $zero, 0x5

@@ -33,19 +33,19 @@ glabel func_008A1720
     /* 13DEC 008A176C 120080A4 */  sh         $zero, 0x12($a0)
     /* 13DF0 008A1770 F1FF4014 */  bnez       $v0, .L008A1738
     /* 13DF4 008A1774 14008424 */   addiu     $a0, $a0, 0x14
-    /* 13DF8 008A1778 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 13DF8 008A1778 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13DFC 008A177C 8A000524 */  addiu      $a1, $zero, 0x8A
-    /* 13E00 008A1780 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 13E00 008A1780 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 13E04 008A1784 905F150C */  jal        func_00557E40
     /* 13E08 008A1788 14000624 */   addiu     $a2, $zero, 0x14
-    /* 13E0C 008A178C 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 13E0C 008A178C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13E10 008A1790 0D000524 */  addiu      $a1, $zero, 0xD
-    /* 13E14 008A1794 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 13E14 008A1794 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 13E18 008A1798 905F150C */  jal        func_00557E40
     /* 13E1C 008A179C 13000624 */   addiu     $a2, $zero, 0x13
-    /* 13E20 008A17A0 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 13E20 008A17A0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13E24 008A17A4 4A000524 */  addiu      $a1, $zero, 0x4A
-    /* 13E28 008A17A8 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 13E28 008A17A8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 13E2C 008A17AC 905F150C */  jal        func_00557E40
     /* 13E30 008A17B0 12000624 */   addiu     $a2, $zero, 0x12
     /* 13E34 008A17B4 B41880AF */  sw         $zero, 0x18B4($gp) /* Failed to symbolize address 0x0066CAA4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

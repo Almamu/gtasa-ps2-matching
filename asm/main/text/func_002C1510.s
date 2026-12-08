@@ -88,9 +88,9 @@ glabel func_002C1510
     /* 1C17B4 002C1634 000028A5 */  sh         $t0, 0x0($t1)
     /* 1C17B8 002C1638 19002010 */  beqz       $at, .L002C16A0
     /* 1C17BC 002C163C 000008A6 */   sh        $t0, 0x0($s0)
-    /* 1C17C0 002C1640 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1C17C0 002C1640 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C17C4 002C1644 80180400 */  sll        $v1, $a0, 2
-    /* 1C17C8 002C1648 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C17C8 002C1648 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C17CC 002C164C 21984300 */  addu       $s3, $v0, $v1
     /* 1C17D0 002C1650 0000648E */  lw         $a0, 0x0($s3)
     /* 1C17D4 002C1654 0000998C */  lw         $t9, 0x0($a0)
@@ -168,9 +168,9 @@ glabel func_002C1510
     /* 1C18DC 002C175C E83A8128 */   slti      $at, $a0, 0x3AE8
     /* 1C18E0 002C1760 15002010 */  beqz       $at, .L002C17B8
     /* 1C18E4 002C1764 00000000 */   nop
-    /* 1C18E8 002C1768 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1C18E8 002C1768 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C18EC 002C176C 80180400 */  sll        $v1, $a0, 2
-    /* 1C18F0 002C1770 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C18F0 002C1770 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C18F4 002C1774 2D286002 */  daddu      $a1, $s3, $zero
     /* 1C18F8 002C1778 21104300 */  addu       $v0, $v0, $v1
     /* 1C18FC 002C177C 0000528C */  lw         $s2, 0x0($v0)
@@ -194,7 +194,7 @@ glabel func_002C1510
     /* 1C1940 002C17C0 02498128 */   slti      $at, $a0, 0x4902
     /* 1C1944 002C17C4 18002010 */  beqz       $at, .L002C1828
     /* 1C1948 002C17C8 00000000 */   nop
-    /* 1C194C 002C17CC 640F868F */  lw         $a2, %gp_rel(D_0066C154)($gp)
+    /* 1C194C 002C17CC 640F868F */  lw         $a2, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 1C1950 002C17D0 0400C38C */  lw         $v1, 0x4($a2)
     /* 1C1954 002C17D4 21188300 */  addu       $v1, $a0, $v1
     /* 1C1958 002C17D8 18C56390 */  lbu        $v1, -0x3AE8($v1)

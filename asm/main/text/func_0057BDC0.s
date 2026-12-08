@@ -23,9 +23,9 @@ glabel func_0057BDC0
     /* 47BF68 0057BDE8 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 47BF6C 0057BDEC D8008594 */  lhu        $a1, 0xD8($a0)
     /* 47BF70 0057BDF0 DC004686 */  lh         $a2, 0xDC($s2)
-    /* 47BF74 0057BDF4 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47BF74 0057BDF4 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47BF78 0057BDF8 E05F150C */  jal        func_00557F80
-    /* 47BF7C 0057BDFC 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47BF7C 0057BDFC 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47BF80 0057BE00 B3004010 */  beqz       $v0, .L0057C0D0
     /* 47BF84 0057BE04 00000000 */   nop
     /* 47BF88 0057BE08 1000238E */  lw         $v1, 0x10($s1)

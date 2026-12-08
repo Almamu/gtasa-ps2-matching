@@ -58,7 +58,7 @@ glabel func_00475550
     /* 375774 004755F4 45004010 */  beqz       $v0, .L0047570C
     /* 375778 004755F8 00000000 */   nop
     /* 37577C 004755FC B404228E */  lw         $v0, 0x4B4($s1)
-    /* 375780 00475600 F47E110C */  jal        func_0045FBD0
+    /* 375780 00475600 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 375784 00475604 04004424 */   addiu     $a0, $v0, 0x4
     /* 375788 00475608 2D804000 */  daddu      $s0, $v0, $zero
     /* 37578C 0047560C 09000012 */  beqz       $s0, .L00475634
@@ -120,7 +120,7 @@ glabel func_00475550
     /* 375858 004756D8 2C05120C */  jal        func_004814B0
     /* 37585C 004756DC B404248E */   lw        $a0, 0x4B4($s1)
     /* 375860 004756E0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 375864 004756E4 E416100C */  jal        func_00405B90
+    /* 375864 004756E4 E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed
     /* 375868 004756E8 2D282002 */   daddu     $a1, $s1, $zero
   .L004756EC:
     /* 37586C 004756EC A7042492 */  lbu        $a0, 0x4A7($s1)

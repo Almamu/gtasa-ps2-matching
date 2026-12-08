@@ -162,7 +162,7 @@ glabel func_001DC3A0
     /* DC72C 001DC5AC 34080046 */  c.lt.s     $f1, $f0
     /* DC730 001DC5B0 49000045 */  bc1f       .L001DC6D8
     /* DC734 001DC5B4 00000000 */   nop
-    /* DC738 001DC5B8 D240150C */  jal        func_00550348
+    /* DC738 001DC5B8 D240150C */  jal        rand
     /* DC73C 001DC5BC 00000000 */   nop
     /* DC740 001DC5C0 FF004530 */  andi       $a1, $v0, 0xFF
     /* DC744 001DC5C4 0F000424 */  addiu      $a0, $zero, 0xF
@@ -185,7 +185,7 @@ glabel func_001DC3A0
     /* DC784 001DC604 34000145 */  bc1t       .L001DC6D8
     /* DC788 001DC608 00000000 */   nop
     /* DC78C 001DC60C 10000224 */  addiu      $v0, $zero, 0x10
-    /* DC790 001DC610 D240150C */  jal        func_00550348
+    /* DC790 001DC610 D240150C */  jal        rand
     /* DC794 001DC614 C30322A2 */   sb        $v0, 0x3C3($s1)
     /* DC798 001DC618 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC79C 001DC61C FF034330 */  andi       $v1, $v0, 0x3FF
@@ -200,7 +200,7 @@ glabel func_001DC3A0
     /* DC7BC 001DC63C 26000145 */  bc1t       .L001DC6D8
     /* DC7C0 001DC640 00000000 */   nop
     /* DC7C4 001DC644 11000224 */  addiu      $v0, $zero, 0x11
-    /* DC7C8 001DC648 D240150C */  jal        func_00550348
+    /* DC7C8 001DC648 D240150C */  jal        rand
     /* DC7CC 001DC64C C30322A2 */   sb        $v0, 0x3C3($s1)
     /* DC7D0 001DC650 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC7D4 001DC654 FF014330 */  andi       $v1, $v0, 0x1FF
@@ -215,7 +215,7 @@ glabel func_001DC3A0
     /* DC7F4 001DC674 18000145 */  bc1t       .L001DC6D8
     /* DC7F8 001DC678 00000000 */   nop
     /* DC7FC 001DC67C 12000224 */  addiu      $v0, $zero, 0x12
-    /* DC800 001DC680 D240150C */  jal        func_00550348
+    /* DC800 001DC680 D240150C */  jal        rand
     /* DC804 001DC684 C30322A2 */   sb        $v0, 0x3C3($s1)
     /* DC808 001DC688 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC80C 001DC68C FF014330 */  andi       $v1, $v0, 0x1FF
@@ -231,7 +231,7 @@ glabel func_001DC3A0
     /* DC830 001DC6B0 36A00046 */  c.le.s     $f20, $f0
     /* DC834 001DC6B4 08000145 */  bc1t       .L001DC6D8
     /* DC838 001DC6B8 00000000 */   nop
-    /* DC83C 001DC6BC D240150C */  jal        func_00550348
+    /* DC83C 001DC6BC D240150C */  jal        rand
     /* DC840 001DC6C0 C30324A2 */   sb        $a0, 0x3C3($s1)
     /* DC844 001DC6C4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC848 001DC6C8 FF074330 */  andi       $v1, $v0, 0x7FF

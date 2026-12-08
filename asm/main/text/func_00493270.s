@@ -33,7 +33,7 @@ glabel func_00493270
     /* 39343C 004932BC FFFF1124 */   addiu     $s1, $zero, -0x1
     /* 393440 004932C0 05004010 */  beqz       $v0, .L004932D8
     /* 393444 004932C4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 393448 004932C8 0858120C */  jal        func_00496020
+    /* 393448 004932C8 0858120C */  jal        GetGroupId__10CPedGroupsFP9CPedGroup
     /* 39344C 004932CC 00000000 */   nop
     /* 393450 004932D0 2D884000 */  daddu      $s1, $v0, $zero
     /* 393454 004932D4 00000000 */  nop

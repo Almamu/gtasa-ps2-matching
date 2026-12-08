@@ -17,7 +17,7 @@ glabel func_00198EE0
     /* 99070 00198EF0 2D908000 */  daddu      $s2, $a0, $zero
     /* 99074 00198EF4 0000B07F */  sq         $s0, 0x0($sp)
     /* 99078 00198EF8 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 9907C 00198EFC 1073060C */  jal        func_0019CC40
+    /* 9907C 00198EFC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 99080 00198F00 2D80C000 */   daddu     $s0, $a2, $zero
     /* 99084 00198F04 0F004014 */  bnez       $v0, .L00198F44
     /* 99088 00198F08 00000000 */   nop

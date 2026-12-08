@@ -81,10 +81,10 @@ glabel func_0059BF00
     /* 49C180 0059C000 D000A527 */  addiu      $a1, $sp, 0xD0
     /* 49C184 0059C004 80DC070C */  jal        func_001F7200
     /* 49C188 0059C008 08000624 */   addiu     $a2, $zero, 0x8
-    /* 49C18C 0059C00C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 49C18C 0059C00C 6A00043C */  lui        $a0, %hi(TheText)
     /* 49C190 0059C010 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 49C194 0059C014 643B060C */  jal        func_0018ED90
-    /* 49C198 0059C018 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 49C194 0059C014 643B060C */  jal        Get__5CTextFPCc
+    /* 49C198 0059C018 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 49C19C 0059C01C 2D884000 */  daddu      $s1, $v0, $zero
     /* 49C1A0 0059C020 64A40A0C */  jal        func_002A9190
     /* 49C1A4 0059C024 2D800000 */   daddu     $s0, $zero, $zero
@@ -222,7 +222,7 @@ glabel func_0059BF00
     /* 49C380 0059C200 F4DD070C */  jal        func_001F77D0
     /* 49C384 0059C204 02000524 */   addiu     $a1, $zero, 0x2
     /* 49C388 0059C208 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49C38C 0059C20C 4C90090C */  jal        func_00264130
+    /* 49C38C 0059C20C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49C390 0059C210 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 49C394 0059C214 2D204000 */  daddu      $a0, $v0, $zero
     /* 49C398 0059C218 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -702,7 +702,7 @@ glabel func_0059BF00
     /* 49CA58 0059C8D8 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* 49CA5C 0059C8DC B0E02580 */  lb         $a1, %lo(D_006FE0B0)($at)
     /* 49CA60 0059C8E0 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
-    /* 49CA64 0059C8E4 EC3F130C */  jal        func_004CFFB0
+    /* 49CA64 0059C8E4 EC3F130C */  jal        SwitchAllObjectBrainsWithThisID__17CScriptsForBrainsFScb
     /* 49CA68 0059C8E8 01000624 */   addiu     $a2, $zero, 0x1
     /* 49CA6C 0059C8EC 08000010 */  b          .L0059C910
     /* 49CA70 0059C8F0 00000000 */   nop
@@ -712,7 +712,7 @@ glabel func_0059BF00
     /* 49CA7C 0059C8FC B0E02580 */  lb         $a1, %lo(D_006FE0B0)($at)
     /* 49CA80 0059C900 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* 49CA84 0059C904 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
-    /* 49CA88 0059C908 EC3F130C */  jal        func_004CFFB0
+    /* 49CA88 0059C908 EC3F130C */  jal        SwitchAllObjectBrainsWithThisID__17CScriptsForBrainsFScb
     /* 49CA8C 0059C90C 2D300000 */   daddu     $a2, $zero, $zero
   .L0059C910:
     /* 49CA90 0059C910 1B000010 */  b          .L0059C980

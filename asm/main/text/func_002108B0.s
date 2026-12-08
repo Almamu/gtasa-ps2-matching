@@ -127,7 +127,7 @@ glabel func_002108B0
     /* 110BD8 00210A58 D800A2AF */  sw         $v0, 0xD8($sp)
     /* 110BDC 00210A5C 10006524 */  addiu      $a1, $v1, 0x10
     /* 110BE0 00210A60 D000A0AF */  sw         $zero, 0xD0($sp)
-    /* 110BE4 00210A64 1840040C */  jal        func_00110060
+    /* 110BE4 00210A64 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 110BE8 00210A68 D400A0AF */   sw        $zero, 0xD4($sp)
     /* 110BEC 00210A6C E000A2C7 */  lwc1       $f2, 0xE0($sp)
     /* 110BF0 00210A70 1801A227 */  addiu      $v0, $sp, 0x118
@@ -152,7 +152,7 @@ glabel func_002108B0
     /* 110C3C 00210ABC 980142E6 */   swc1      $f2, 0x198($s2)
     /* 110C40 00210AC0 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 110C44 00210AC4 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 110C48 00210AC8 1840040C */  jal        func_00110060
+    /* 110C48 00210AC8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 110C4C 00210ACC 90014626 */   addiu     $a2, $s2, 0x190
     /* 110C50 00210AD0 C000A0C7 */  lwc1       $f0, 0xC0($sp)
     /* 110C54 00210AD4 B4014426 */  addiu      $a0, $s2, 0x1B4
@@ -185,7 +185,7 @@ glabel func_002108B0
     /* 110CBC 00210B3C 40B80246 */  add.s      $f1, $f23, $f2
     /* 110CC0 00210B40 00B00046 */  add.s      $f0, $f22, $f0
     /* 110CC4 00210B44 B400A1E7 */  swc1       $f1, 0xB4($sp)
-    /* 110CC8 00210B48 9C210A0C */  jal        func_00288670
+    /* 110CC8 00210B48 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 110CCC 00210B4C B800A0E7 */   swc1      $f0, 0xB8($sp)
     /* 110CD0 00210B50 05004014 */  bnez       $v0, .L00210B68
     /* 110CD4 00210B54 00000000 */   nop
@@ -212,7 +212,7 @@ glabel func_002108B0
     /* 110D20 00210BA0 9800A2AF */  sw         $v0, 0x98($sp)
     /* 110D24 00210BA4 10006524 */  addiu      $a1, $v1, 0x10
     /* 110D28 00210BA8 9000A0AF */  sw         $zero, 0x90($sp)
-    /* 110D2C 00210BAC 1840040C */  jal        func_00110060
+    /* 110D2C 00210BAC 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 110D30 00210BB0 9400A0AF */   sw        $zero, 0x94($sp)
     /* 110D34 00210BB4 A000A2C7 */  lwc1       $f2, 0xA0($sp)
     /* 110D38 00210BB8 1801A227 */  addiu      $v0, $sp, 0x118
@@ -307,7 +307,7 @@ glabel func_002108B0
     /* 110E8C 00210D0C 00B00046 */  add.s      $f0, $f22, $f0
     /* 110E90 00210D10 8000A2E7 */  swc1       $f2, 0x80($sp)
     /* 110E94 00210D14 8400A1E7 */  swc1       $f1, 0x84($sp)
-    /* 110E98 00210D18 9C210A0C */  jal        func_00288670
+    /* 110E98 00210D18 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 110E9C 00210D1C 8800A0E7 */   swc1      $f0, 0x88($sp)
     /* 110EA0 00210D20 03004014 */  bnez       $v0, .L00210D30
     /* 110EA4 00210D24 00000000 */   nop
@@ -383,7 +383,7 @@ glabel func_002108B0
     /* 110FA4 00210E24 980140E6 */   swc1      $f0, 0x198($s2)
     /* 110FA8 00210E28 7000A427 */  addiu      $a0, $sp, 0x70
     /* 110FAC 00210E2C 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 110FB0 00210E30 1840040C */  jal        func_00110060
+    /* 110FB0 00210E30 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 110FB4 00210E34 90014626 */   addiu     $a2, $s2, 0x190
     /* 110FB8 00210E38 7000A0C7 */  lwc1       $f0, 0x70($sp)
     /* 110FBC 00210E3C B4014426 */  addiu      $a0, $s2, 0x1B4

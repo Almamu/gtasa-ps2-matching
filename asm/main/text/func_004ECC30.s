@@ -64,7 +64,7 @@ glabel func_004ECC30
     /* 3ECE74 004ECCF4 00000000 */  nop
   .L004ECCF8:
     /* 3ECE78 004ECCF8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3ECE7C 004ECCFC 68B5130C */  jal        func_004ED5A0
+    /* 3ECE7C 004ECCFC 68B5130C */  jal        AbortArmIK__22CTaskComplexBeInCoupleFP4CPed
     /* 3ECE80 004ECD00 2D284002 */   daddu     $a1, $s2, $zero
     /* 3ECE84 004ECD04 4000BFDF */  ld         $ra, 0x40($sp)
     /* 3ECE88 004ECD08 01000224 */  addiu      $v0, $zero, 0x1

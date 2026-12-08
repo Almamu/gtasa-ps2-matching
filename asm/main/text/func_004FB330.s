@@ -24,7 +24,7 @@ glabel IsArmPointing__16IKChainManager_cFiP4CPed
     /* 3FB4DC 004FB35C 2D100000 */   daddu     $v0, $zero, $zero
   .L004FB360:
     /* 3FB4E0 004FB360 01000526 */  addiu      $a1, $s0, 0x1
-    /* 3FB4E4 004FB364 C084100C */  jal        func_00421300
+    /* 3FB4E4 004FB364 C084100C */  jal        GetTaskAtSlot__20CTaskSimpleIKManagerFi
     /* 3FB4E8 004FB368 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FB4EC 004FB36C 2B100200 */  sltu       $v0, $zero, $v0
   .L004FB370:

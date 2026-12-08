@@ -22,7 +22,7 @@ glabel func_004FE758
     /* 3FE8FC 004FE77C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 3FE900 004FE780 E000B37F */  sq         $s3, 0xE0($sp)
     /* 3FE904 004FE784 B000BFFF */  sd         $ra, 0xB0($sp)
-    /* 3FE908 004FE788 CEDE0C0C */  jal        func_00337B38
+    /* 3FE908 004FE788 CEDE0C0C */  jal        RwStreamRead
     /* 3FE90C 004FE78C 2001B4E7 */   swc1      $f20, 0x120($sp)
     /* 3FE910 004FE790 03004014 */  bnez       $v0, .L004FE7A0
     /* 3FE914 004FE794 6200043C */   lui       $a0, %hi(D_00627280)

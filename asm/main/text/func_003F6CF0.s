@@ -29,7 +29,7 @@ glabel func_003F6CF0
     /* 2F6EB0 003F6D30 00000000 */   nop
     /* 2F6EB4 003F6D34 1E004012 */  beqz       $s2, .L003F6DB0
     /* 2F6EB8 003F6D38 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2F6EBC 003F6D3C 88F20F0C */  jal        func_003FCA20
+    /* 2F6EBC 003F6D3C 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2F6EC0 003F6D40 00000000 */   nop
     /* 2F6EC4 003F6D44 1A004010 */  beqz       $v0, .L003F6DB0
     /* 2F6EC8 003F6D48 00000000 */   nop

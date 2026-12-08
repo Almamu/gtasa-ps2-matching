@@ -24,11 +24,11 @@ glabel func_00299360
     /* 19950C 0029938C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 199510 00299390 2D204000 */   daddu     $a0, $v0, $zero
     /* 199514 00299394 6000123C */  lui        $s2, %hi(D_005FE260)
-    /* 199518 00299398 7C00133C */  lui        $s3, %hi(D_007BFB80)
+    /* 199518 00299398 7C00133C */  lui        $s3, %hi(gpCoronaTexture)
     /* 19951C 0029939C 60E25226 */  addiu      $s2, $s2, %lo(D_005FE260)
     /* 199520 002993A0 6000113C */  lui        $s1, %hi(D_005FE370)
     /* 199524 002993A4 2DA00000 */  daddu      $s4, $zero, $zero
-    /* 199528 002993A8 80FB7326 */  addiu      $s3, $s3, %lo(D_007BFB80)
+    /* 199528 002993A8 80FB7326 */  addiu      $s3, $s3, %lo(gpCoronaTexture)
     /* 19952C 002993AC 70E33126 */  addiu      $s1, $s1, %lo(D_005FE370)
     /* 199530 002993B0 2D804002 */  daddu      $s0, $s2, $zero
     /* 199534 002993B4 00000000 */  nop

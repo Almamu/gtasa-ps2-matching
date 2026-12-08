@@ -95,13 +95,13 @@ glabel func_00375218
     /* 2754DC 0037535C 080026AE */  sw         $a2, 0x8($s1)
     /* 2754E0 00375360 0C0023AE */  sw         $v1, 0xC($s1)
     /* 2754E4 00375364 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2754E8 00375368 CEDE0C0C */  jal        func_00337B38
+    /* 2754E8 00375368 CEDE0C0C */  jal        RwStreamRead
     /* 2754EC 0037536C 2D300002 */   daddu     $a2, $s0, $zero
     /* 2754F0 00375370 17005014 */  bne        $v0, $s0, .L003753D0
     /* 2754F4 00375374 2D100000 */   daddu     $v0, $zero, $zero
     /* 2754F8 00375378 0C00258E */  lw         $a1, 0xC($s1)
     /* 2754FC 0037537C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 275500 00375380 CEDE0C0C */  jal        func_00337B38
+    /* 275500 00375380 CEDE0C0C */  jal        RwStreamRead
     /* 275504 00375384 2D306002 */   daddu     $a2, $s3, $zero
     /* 275508 00375388 11005314 */  bne        $v0, $s3, .L003753D0
     /* 27550C 0037538C 2D100000 */   daddu     $v0, $zero, $zero

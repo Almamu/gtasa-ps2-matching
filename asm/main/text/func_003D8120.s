@@ -62,11 +62,11 @@ glabel func_003D8120
     /* 2D835C 003D81DC 6804248E */  lw         $a0, 0x468($s1)
     /* 2D8360 003D81E0 D7018010 */  beqz       $a0, .L003D8940
     /* 2D8364 003D81E4 00000000 */   nop
-    /* 2D8368 003D81E8 1073060C */  jal        func_0019CC40
+    /* 2D8368 003D81E8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2D836C 003D81EC 00000000 */   nop
     /* 2D8370 003D81F0 D3014010 */  beqz       $v0, .L003D8940
     /* 2D8374 003D81F4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2D8378 003D81F8 50AF0B0C */  jal        func_002EBD40
+    /* 2D8378 003D81F8 50AF0B0C */  jal        PruneReferences__7CEntityFv
     /* 2D837C 003D81FC 00000000 */   nop
     /* 2D8380 003D8200 6804228E */  lw         $v0, 0x468($s1)
     /* 2D8384 003D8204 29030524 */  addiu      $a1, $zero, 0x329
@@ -108,7 +108,7 @@ glabel func_003D8120
   .L003D8290:
     /* 2D8410 003D8290 0F008010 */  beqz       $a0, .L003D82D0
     /* 2D8414 003D8294 2D800000 */   daddu     $s0, $zero, $zero
-    /* 2D8418 003D8298 1073060C */  jal        func_0019CC40
+    /* 2D8418 003D8298 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2D841C 003D829C 00000000 */   nop
     /* 2D8420 003D82A0 0B004010 */  beqz       $v0, .L003D82D0
     /* 2D8424 003D82A4 00000000 */   nop

@@ -481,7 +481,7 @@ glabel func_001D6870
     /* D70CC 001D6F4C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D70D0 001D6F50 2D202002 */  daddu      $a0, $s1, $zero
     /* D70D4 001D6F54 00008244 */  mtc1       $v0, $f0
-    /* D70D8 001D6F58 48B3070C */  jal        func_001ECD20
+    /* D70D8 001D6F58 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D70DC 001D6F5C 010D0046 */   sub.s     $f20, $f1, $f0
     /* D70E0 001D6F60 40A00046 */  add.s      $f1, $f20, $f0
     /* D70E4 001D6F64 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -510,7 +510,7 @@ glabel func_001D6870
     /* D7138 001D6FB8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D713C 001D6FBC 2D202002 */  daddu      $a0, $s1, $zero
     /* D7140 001D6FC0 00008244 */  mtc1       $v0, $f0
-    /* D7144 001D6FC4 48B3070C */  jal        func_001ECD20
+    /* D7144 001D6FC4 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D7148 001D6FC8 010D0046 */   sub.s     $f20, $f1, $f0
     /* D714C 001D6FCC 40A00046 */  add.s      $f1, $f20, $f0
     /* D7150 001D6FD0 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -540,7 +540,7 @@ glabel func_001D6870
     /* D71A8 001D7028 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D71AC 001D702C 2D202002 */  daddu      $a0, $s1, $zero
     /* D71B0 001D7030 00008244 */  mtc1       $v0, $f0
-    /* D71B4 001D7034 48B3070C */  jal        func_001ECD20
+    /* D71B4 001D7034 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D71B8 001D7038 010D0046 */   sub.s     $f20, $f1, $f0
     /* D71BC 001D703C 40A00046 */  add.s      $f1, $f20, $f0
     /* D71C0 001D7040 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -570,7 +570,7 @@ glabel func_001D6870
     /* D7218 001D7098 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D721C 001D709C 2D202002 */  daddu      $a0, $s1, $zero
     /* D7220 001D70A0 00008244 */  mtc1       $v0, $f0
-    /* D7224 001D70A4 48B3070C */  jal        func_001ECD20
+    /* D7224 001D70A4 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D7228 001D70A8 010D0046 */   sub.s     $f20, $f1, $f0
     /* D722C 001D70AC 40A00046 */  add.s      $f1, $f20, $f0
     /* D7230 001D70B0 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -654,7 +654,7 @@ glabel func_001D6870
     /* D7354 001D71D4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D7358 001D71D8 2D200002 */  daddu      $a0, $s0, $zero
     /* D735C 001D71DC 00008244 */  mtc1       $v0, $f0
-    /* D7360 001D71E0 48B3070C */  jal        func_001ECD20
+    /* D7360 001D71E0 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D7364 001D71E4 810D0046 */   sub.s     $f22, $f1, $f0
     /* D7368 001D71E8 00B00046 */  add.s      $f0, $f22, $f0
     /* D736C 001D71EC AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -682,7 +682,7 @@ glabel func_001D6870
     /* D73BC 001D723C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D73C0 001D7240 2D200002 */  daddu      $a0, $s0, $zero
     /* D73C4 001D7244 00008244 */  mtc1       $v0, $f0
-    /* D73C8 001D7248 48B3070C */  jal        func_001ECD20
+    /* D73C8 001D7248 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D73CC 001D724C 810D0046 */   sub.s     $f22, $f1, $f0
     /* D73D0 001D7250 00B00046 */  add.s      $f0, $f22, $f0
     /* D73D4 001D7254 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -710,7 +710,7 @@ glabel func_001D6870
     /* D7424 001D72A4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D7428 001D72A8 2D200002 */  daddu      $a0, $s0, $zero
     /* D742C 001D72AC 00008244 */  mtc1       $v0, $f0
-    /* D7430 001D72B0 48B3070C */  jal        func_001ECD20
+    /* D7430 001D72B0 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D7434 001D72B4 810D0046 */   sub.s     $f22, $f1, $f0
     /* D7438 001D72B8 00B00046 */  add.s      $f0, $f22, $f0
     /* D743C 001D72BC AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
@@ -738,7 +738,7 @@ glabel func_001D6870
     /* D748C 001D730C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D7490 001D7310 2D200002 */  daddu      $a0, $s0, $zero
     /* D7494 001D7314 00008244 */  mtc1       $v0, $f0
-    /* D7498 001D7318 48B3070C */  jal        func_001ECD20
+    /* D7498 001D7318 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D749C 001D731C 410F0046 */   sub.s     $f29, $f1, $f0
     /* D74A0 001D7320 00E80046 */  add.s      $f0, $f29, $f0
     /* D74A4 001D7324 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)

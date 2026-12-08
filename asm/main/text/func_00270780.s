@@ -20,7 +20,7 @@ glabel func_00270780
     /* 17091C 0027079C FE170200 */  dsrl32     $v0, $v0, 31
     /* 170920 002707A0 03004014 */  bnez       $v0, .L002707B0
     /* 170924 002707A4 00000000 */   nop
-    /* 170928 002707A8 F8900A0C */  jal        func_002A43E0
+    /* 170928 002707A8 F8900A0C */  jal        RemoveLightsAffectingObject__12CPointLightsFv
     /* 17092C 002707AC 00000000 */   nop
   .L002707B0:
     /* 170930 002707B0 9846040C */  jal        func_00111A60

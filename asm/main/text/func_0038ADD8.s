@@ -39,7 +39,7 @@ glabel func_0038ADD8
     /* 28AFC0 0038AE40 25800202 */  or         $s0, $s0, $v0
     /* 28AFC4 0038AE44 08000424 */  addiu      $a0, $zero, 0x8
     /* 28AFC8 0038AE48 09050524 */  addiu      $a1, $zero, 0x509
-    /* 28AFCC 0038AE4C 36E70D0C */  jal        func_00379CD8
+    /* 28AFCC 0038AE4C 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 28AFD0 0038AE50 B0C982AF */   sw        $v0, %gp_rel(D_00667BA0)($gp)
     /* 28AFD4 0038AE54 3900063C */  lui        $a2, %hi(func_0038C3E8)
     /* 28AFD8 0038AE58 3900073C */  lui        $a3, %hi(func_0038C458)
@@ -50,7 +50,7 @@ glabel func_0038ADD8
     /* 28AFEC 0038AE6C 25800202 */  or         $s0, $s0, $v0
     /* 28AFF0 0038AE70 08000424 */  addiu      $a0, $zero, 0x8
     /* 28AFF4 0038AE74 09050524 */  addiu      $a1, $zero, 0x509
-    /* 28AFF8 0038AE78 48E70D0C */  jal        func_00379D20
+    /* 28AFF8 0038AE78 48E70D0C */  jal        RpClumpRegisterPlugin
     /* 28AFFC 0038AE7C B4C982AF */   sw        $v0, %gp_rel(D_00667BA4)($gp)
     /* 28B000 0038AE80 3900063C */  lui        $a2, %hi(func_0038C460)
     /* 28B004 0038AE84 3900073C */  lui        $a3, %hi(func_0038C4C8)
@@ -133,7 +133,7 @@ glabel func_0038ADD8
     /* 28B138 0038AFB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 28B13C 0038AFBC 2D380000 */  daddu      $a3, $zero, $zero
     /* 28B140 0038AFC0 25800202 */  or         $s0, $s0, $v0
-    /* 28B144 0038AFC4 36E70D0C */  jal        func_00379CD8
+    /* 28B144 0038AFC4 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 28B148 0038AFC8 2D200000 */   daddu     $a0, $zero, $zero
     /* 28B14C 0038AFCC 3800053C */  lui        $a1, %hi(func_00378FE8)
     /* 28B150 0038AFD0 3800063C */  lui        $a2, %hi(func_00379058)

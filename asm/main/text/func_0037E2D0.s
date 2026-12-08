@@ -29,7 +29,7 @@ glabel func_0037E2D0
     /* 27E490 0037E310 1C000624 */   addiu     $a2, $zero, 0x1C
     /* 27E494 0037E314 1000A68F */  lw         $a2, 0x10($sp)
     /* 27E498 0037E318 2D202002 */  daddu      $a0, $s1, $zero
-    /* 27E49C 0037E31C CEDE0C0C */  jal        func_00337B38
+    /* 27E49C 0037E31C CEDE0C0C */  jal        RwStreamRead
     /* 27E4A0 0037E320 2D280002 */   daddu     $a1, $s0, $zero
     /* 27E4A4 0037E324 2D184000 */  daddu      $v1, $v0, $zero
     /* 27E4A8 0037E328 1000A28F */  lw         $v0, 0x10($sp)

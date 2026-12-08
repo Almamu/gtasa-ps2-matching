@@ -12,7 +12,7 @@ nonmatching func_003B8660, 0x10C
 glabel func_003B8660
     /* 2B87E0 003B8660 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2B87E4 003B8664 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2B87E8 003B8668 D240150C */  jal        func_00550348
+    /* 2B87E8 003B8668 D240150C */  jal        rand
     /* 2B87EC 003B866C 00000000 */   nop
     /* 2B87F0 003B8670 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2B87F4 003B8674 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -31,7 +31,7 @@ glabel func_003B8660
     /* 2B8828 003B86A8 50004128 */  slti       $at, $v0, 0x50
     /* 2B882C 003B86AC 12002010 */  beqz       $at, .L003B86F8
     /* 2B8830 003B86B0 00000000 */   nop
-    /* 2B8834 003B86B4 D240150C */  jal        func_00550348
+    /* 2B8834 003B86B4 D240150C */  jal        rand
     /* 2B8838 003B86B8 00000000 */   nop
     /* 2B883C 003B86BC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2B8840 003B86C0 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -52,7 +52,7 @@ glabel func_003B8660
     /* 2B8878 003B86F8 5A004128 */  slti       $at, $v0, 0x5A
     /* 2B887C 003B86FC 12002010 */  beqz       $at, .L003B8748
     /* 2B8880 003B8700 00000000 */   nop
-    /* 2B8884 003B8704 D240150C */  jal        func_00550348
+    /* 2B8884 003B8704 D240150C */  jal        rand
     /* 2B8888 003B8708 00000000 */   nop
     /* 2B888C 003B870C FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2B8890 003B8710 8047033C */  lui        $v1, (0x47800000 >> 16)

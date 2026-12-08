@@ -216,7 +216,7 @@ glabel func_002F8C70
     /* 1F9104 002F8F84 00000000 */   nop
   jlabel .L002F8F88
     /* 1F9108 002F8F88 E800A427 */  addiu      $a0, $sp, 0xE8
-    /* 1F910C 002F8F8C 608F090C */  jal        func_00263D80
+    /* 1F910C 002F8F8C 608F090C */  jal        FindPlayerCoors__Fi
     /* 1F9110 002F8F90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1F9114 002F8F94 180085C6 */  lwc1       $f5, 0x18($s4)
     /* 1F9118 002F8F98 F800A327 */  addiu      $v1, $sp, 0xF8

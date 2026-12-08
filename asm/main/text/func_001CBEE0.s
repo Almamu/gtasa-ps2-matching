@@ -128,9 +128,9 @@ glabel func_001CBEE0
     /* CC214 001CC094 2D100000 */   daddu     $v0, $zero, $zero
   .L001CC098:
     /* CC218 001CC098 22002586 */  lh         $a1, 0x22($s1)
-    /* CC21C 001CC09C 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* CC21C 001CC09C 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CC220 001CC0A0 05000324 */  addiu      $v1, $zero, 0x5
-    /* CC224 001CC0A4 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* CC224 001CC0A4 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CC228 001CC0A8 80280500 */  sll        $a1, $a1, 2
     /* CC22C 001CC0AC 21208500 */  addu       $a0, $a0, $a1
     /* CC230 001CC0B0 0000848C */  lw         $a0, 0x0($a0)
@@ -207,7 +207,7 @@ glabel func_001CBEE0
     /* CC344 001CC1C4 81180246 */  sub.s      $f2, $f3, $f2
     /* CC348 001CC1C8 01080046 */  sub.s      $f0, $f1, $f0
     /* CC34C 001CC1CC 9400A2E7 */  swc1       $f2, 0x94($sp)
-    /* CC350 001CC1D0 1840040C */  jal        func_00110060
+    /* CC350 001CC1D0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* CC354 001CC1D4 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* CC358 001CC1D8 B800A1C7 */  lwc1       $f1, 0xB8($sp)
     /* CC35C 001CC1DC 00008044 */  mtc1       $zero, $f0
@@ -226,9 +226,9 @@ glabel func_001CBEE0
     /* CC38C 001CC20C 2D100000 */   daddu     $v0, $zero, $zero
   .L001CC210:
     /* CC390 001CC210 22002486 */  lh         $a0, 0x22($s1)
-    /* CC394 001CC214 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* CC394 001CC214 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CC398 001CC218 05000224 */  addiu      $v0, $zero, 0x5
-    /* CC39C 001CC21C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* CC39C 001CC21C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CC3A0 001CC220 80200400 */  sll        $a0, $a0, 2
     /* CC3A4 001CC224 21186400 */  addu       $v1, $v1, $a0
     /* CC3A8 001CC228 0000638C */  lw         $v1, 0x0($v1)
@@ -379,9 +379,9 @@ glabel func_001CBEE0
     /* CC5C4 001CC444 2D100000 */   daddu     $v0, $zero, $zero
   .L001CC448:
     /* CC5C8 001CC448 22002486 */  lh         $a0, 0x22($s1)
-    /* CC5CC 001CC44C 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* CC5CC 001CC44C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CC5D0 001CC450 05000224 */  addiu      $v0, $zero, 0x5
-    /* CC5D4 001CC454 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* CC5D4 001CC454 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CC5D8 001CC458 80200400 */  sll        $a0, $a0, 2
     /* CC5DC 001CC45C 21186400 */  addu       $v1, $v1, $a0
     /* CC5E0 001CC460 0000638C */  lw         $v1, 0x0($v1)
@@ -451,9 +451,9 @@ glabel func_001CBEE0
   .L001CC550:
     /* CC6D0 001CC550 22002586 */  lh         $a1, 0x22($s1)
     /* CC6D4 001CC554 C03F033C */  lui        $v1, (0x3FC00000 >> 16)
-    /* CC6D8 001CC558 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* CC6D8 001CC558 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CC6DC 001CC55C 00008344 */  mtc1       $v1, $f0
-    /* CC6E0 001CC560 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* CC6E0 001CC560 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CC6E4 001CC564 80180500 */  sll        $v1, $a1, 2
     /* CC6E8 001CC568 21188300 */  addu       $v1, $a0, $v1
     /* CC6EC 001CC56C 0000638C */  lw         $v1, 0x0($v1)
@@ -495,9 +495,9 @@ glabel func_001CBEE0
   .L001CC5F0:
     /* CC770 001CC5F0 22002586 */  lh         $a1, 0x22($s1)
     /* CC774 001CC5F4 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* CC778 001CC5F8 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* CC778 001CC5F8 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CC77C 001CC5FC 00008344 */  mtc1       $v1, $f0
-    /* CC780 001CC600 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* CC780 001CC600 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CC784 001CC604 80180500 */  sll        $v1, $a1, 2
     /* CC788 001CC608 21188300 */  addu       $v1, $a0, $v1
     /* CC78C 001CC60C 0000638C */  lw         $v1, 0x0($v1)

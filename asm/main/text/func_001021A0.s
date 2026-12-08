@@ -19,7 +19,7 @@ glabel func_001021A0
     /* 2338 001021B8 01004224 */  addiu      $v0, $v0, 0x1
     /* 233C 001021BC 0000A2AC */  sw         $v0, 0x0($a1)
     /* 2340 001021C0 1000053C */  lui        $a1, %hi(func_001021A0)
-    /* 2344 001021C4 8AFD0C0C */  jal        func_0033F628
+    /* 2344 001021C4 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 2348 001021C8 A021A524 */   addiu     $a1, $a1, %lo(func_001021A0)
     /* 234C 001021CC 2D100002 */  daddu      $v0, $s0, $zero
     /* 2350 001021D0 1000BFDF */  ld         $ra, 0x10($sp)

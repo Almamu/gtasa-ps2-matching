@@ -28,7 +28,7 @@ glabel func_003A1A50
     /* 2A1C08 003A1A88 59000010 */  b          .L003A1BF0
     /* 2A1C0C 003A1A8C 01001064 */   daddiu    $s0, $zero, 0x1
   .L003A1A90:
-    /* 2A1C10 003A1A90 D240150C */  jal        func_00550348
+    /* 2A1C10 003A1A90 D240150C */  jal        rand
     /* 2A1C14 003A1A94 2D800000 */   daddu     $s0, $zero, $zero
     /* 2A1C18 003A1A98 00088244 */  mtc1       $v0, $f1
     /* 2A1C1C 003A1A9C 00000000 */  nop
@@ -49,7 +49,7 @@ glabel func_003A1A50
     /* 2A1C58 003A1AD8 06A30046 */  mov.s      $f12, $f20
     /* 2A1C5C 003A1ADC 9AEC140C */  jal        sinf
     /* 2A1C60 003A1AE0 46050046 */   mov.s     $f21, $f0
-    /* 2A1C64 003A1AE4 D240150C */  jal        func_00550348
+    /* 2A1C64 003A1AE4 D240150C */  jal        rand
     /* 2A1C68 003A1AE8 06050046 */   mov.s     $f20, $f0
     /* 2A1C6C 003A1AEC 00008244 */  mtc1       $v0, $f0
     /* 2A1C70 003A1AF0 004F053C */  lui        $a1, (0x4F000000 >> 16)

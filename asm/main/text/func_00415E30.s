@@ -106,7 +106,7 @@ glabel func_00415E30
     /* 31610C 00415F8C 80100200 */  sll        $v0, $v0, 2
     /* 316110 00415F90 2110A200 */  addu       $v0, $a1, $v0
     /* 316114 00415F94 E005468C */  lw         $a2, 0x5E0($v0)
-    /* 316118 00415F98 84860F0C */  jal        func_003E1A10
+    /* 316118 00415F98 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 31611C 00415F9C 20038046 */   cvt.s.w   $f12, $f0
     /* 316120 00415FA0 0C00258E */  lw         $a1, 0xC($s1)
     /* 316124 00415FA4 3000A427 */  addiu      $a0, $sp, 0x30
@@ -162,8 +162,8 @@ glabel func_00415E30
     /* 3161E8 00416068 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0041606C:
     /* 3161EC 0041606C 1800248E */  lw         $a0, 0x18($s1)
-    /* 3161F0 00416070 4100053C */  lui        $a1, %hi(func_004160A0)
-    /* 3161F4 00416074 A060A524 */  addiu      $a1, $a1, %lo(func_004160A0)
+    /* 3161F0 00416070 4100053C */  lui        $a1, %hi(FinishAnimStealthKillCB__22CTaskSimpleStealthKillFP21CAnimBlendAssociationPv)
+    /* 3161F4 00416074 A060A524 */  addiu      $a1, $a1, %lo(FinishAnimStealthKillCB__22CTaskSimpleStealthKillFP21CAnimBlendAssociationPv)
     /* 3161F8 00416078 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3161FC 0041607C 2D302002 */   daddu     $a2, $s1, $zero
     /* 316200 00416080 01000324 */  addiu      $v1, $zero, 0x1

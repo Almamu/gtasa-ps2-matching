@@ -37,7 +37,7 @@ glabel func_00322EA0
     /* 223078 00322EF8 04003126 */   addiu     $s1, $s1, 0x4
     /* 22307C 00322EFC 00000000 */  nop
   .L00322F00:
-    /* 223080 00322F00 E001040C */  jal        func_00100780
+    /* 223080 00322F00 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 223084 00322F04 F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322F08:
     /* 223088 00322F08 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)

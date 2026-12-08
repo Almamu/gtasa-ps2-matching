@@ -19,19 +19,19 @@ glabel func_004F4540
     /* 3F46D8 004F4558 2D800000 */  daddu      $s0, $zero, $zero
     /* 3F46DC 004F455C 00000000 */  nop
   .L004F4560:
-    /* 3F46E0 004F4560 D240150C */  jal        func_00550348
+    /* 3F46E0 004F4560 D240150C */  jal        rand
     /* 3F46E4 004F4564 00000000 */   nop
     /* 3F46E8 004F4568 FFFF4330 */  andi       $v1, $v0, 0xFFFF
-    /* 3F46EC 004F456C E014898F */  lw         $t1, %gp_rel(D_0066C6D0)($gp)
+    /* 3F46EC 004F456C E014898F */  lw         $t1, %gp_rel(m_nCurrentTimeIndex__9CPopCycle)($gp)
     /* 3F46F0 004F4570 00088344 */  mtc1       $v1, $f1
     /* 3F46F4 004F4574 8047023C */  lui        $v0, (0x47800000 >> 16)
     /* 3F46F8 004F4578 00008244 */  mtc1       $v0, $f0
-    /* 3F46FC 004F457C 8600083C */  lui        $t0, %hi(D_0085C6F0)
+    /* 3F46FC 004F457C 8600083C */  lui        $t0, %hi(m_nPercTypeGroup__9CPopCycle)
     /* 3F4700 004F4580 60088046 */  cvt.s.w    $f1, $f1
-    /* 3F4704 004F4584 E414878F */  lw         $a3, %gp_rel(D_0066C6D4)($gp)
-    /* 3F4708 004F4588 EC14828F */  lw         $v0, %gp_rel(D_0066C6DC)($gp)
+    /* 3F4704 004F4584 E414878F */  lw         $a3, %gp_rel(m_nCurrentTimeOfWeek__9CPopCycle)($gp)
+    /* 3F4708 004F4588 EC14828F */  lw         $v0, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 3F470C 004F458C C8420A3C */  lui        $t2, (0x42C80000 >> 16)
-    /* 3F4710 004F4590 F0C60825 */  addiu      $t0, $t0, %lo(D_0085C6F0)
+    /* 3F4710 004F4590 F0C60825 */  addiu      $t0, $t0, %lo(m_nPercTypeGroup__9CPopCycle)
     /* 3F4714 004F4594 2D200000 */  daddu      $a0, $zero, $zero
     /* 3F4718 004F4598 00310900 */  sll        $a2, $t1, 4
     /* 3F471C 004F459C 2348C900 */  subu       $t1, $a2, $t1
@@ -81,24 +81,24 @@ glabel func_004F4540
   .L004F4648:
     /* 3F47C8 004F4648 10004524 */  addiu      $a1, $v0, 0x10
     /* 3F47CC 004F464C 40100400 */  sll        $v0, $a0, 1
-    /* 3F47D0 004F4650 6A000A3C */  lui        $t2, %hi(D_006A2710)
+    /* 3F47D0 004F4650 6A000A3C */  lui        $t2, %hi(m_nNumPedsInGroup__11CPopulation)
     /* 3F47D4 004F4654 21104400 */  addu       $v0, $v0, $a0
     /* 3F47D8 004F4658 80180400 */  sll        $v1, $a0, 2
     /* 3F47DC 004F465C 80200200 */  sll        $a0, $v0, 2
     /* 3F47E0 004F4660 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3F47E4 004F4664 6000023C */  lui        $v0, %hi(D_005F9030)
-    /* 3F47E8 004F4668 10274A25 */  addiu      $t2, $t2, %lo(D_006A2710)
-    /* 3F47EC 004F466C 30904224 */  addiu      $v0, $v0, %lo(D_005F9030)
+    /* 3F47E4 004F4664 6000023C */  lui        $v0, %hi(m_TranslationArray__11CPopulation)
+    /* 3F47E8 004F4668 10274A25 */  addiu      $t2, $t2, %lo(m_nNumPedsInGroup__11CPopulation)
+    /* 3F47EC 004F466C 30904224 */  addiu      $v0, $v0, %lo(m_TranslationArray__11CPopulation)
     /* 3F47F0 004F4670 01000B24 */  addiu      $t3, $zero, 0x1
     /* 3F47F4 004F4674 21384400 */  addu       $a3, $v0, $a0
-    /* 3F47F8 004F4678 5803848F */  lw         $a0, %gp_rel(D_0066B548)($gp)
+    /* 3F47F8 004F4678 5803848F */  lw         $a0, %gp_rel(CurrentWorldZone__11CPopulation)($gp)
     /* 3F47FC 004F467C 8000023C */  lui        $v0, %hi(D_007FE7D0)
     /* 3F4800 004F4680 D0E74224 */  addiu      $v0, $v0, %lo(D_007FE7D0)
     /* 3F4804 004F4684 21304300 */  addu       $a2, $v0, $v1
-    /* 3F4808 004F4688 6A00033C */  lui        $v1, %hi(D_006A1790)
-    /* 3F480C 004F468C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 3F4810 004F4690 90176324 */  addiu      $v1, $v1, %lo(D_006A1790)
-    /* 3F4814 004F4694 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 3F4808 004F4688 6A00033C */  lui        $v1, %hi(m_PedGroups__11CPopulation)
+    /* 3F480C 004F468C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 3F4810 004F4690 90176324 */  addiu      $v1, $v1, %lo(m_PedGroups__11CPopulation)
+    /* 3F4814 004F4694 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3F4818 004F4698 80200400 */  sll        $a0, $a0, 2
     /* 3F481C 004F469C 30000010 */  b          .L004F4760
     /* 3F4820 004F46A0 21388700 */   addu      $a3, $a0, $a3

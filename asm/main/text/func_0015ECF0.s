@@ -26,9 +26,9 @@ glabel func_0015ECF0
     /* 5EEA4 0015ED24 000042AE */  sw         $v0, 0x0($s2)
     /* 5EEA8 0015ED28 9A39150C */  jal        memset
     /* 5EEAC 0015ED2C 18000624 */   addiu     $a2, $zero, 0x18
-    /* 5EEB0 0015ED30 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 5EEB0 0015ED30 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 5EEB4 0015ED34 80201000 */  sll        $a0, $s0, 2
-    /* 5EEB8 0015ED38 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 5EEB8 0015ED38 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5EEBC 0015ED3C 2D280002 */  daddu      $a1, $s0, $zero
     /* 5EEC0 0015ED40 21186400 */  addu       $v1, $v1, $a0
     /* 5EEC4 0015ED44 05000224 */  addiu      $v0, $zero, 0x5
@@ -68,7 +68,7 @@ glabel func_0015ECF0
     /* 5EF4C 0015EDCC 6900043C */  lui        $a0, %hi(D_0068ACF0)
     /* 5EF50 0015EDD0 FF000532 */  andi       $a1, $s0, 0xFF
     /* 5EF54 0015EDD4 900342AE */  sw         $v0, 0x390($s2)
-    /* 5EF58 0015EDD8 4C99050C */  jal        func_00166530
+    /* 5EF58 0015EDD8 4C99050C */  jal        GetBoatPointer__16cHandlingDataMgrFUc
     /* 5EF5C 0015EDDC F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
     /* 5EF60 0015EDE0 380642AE */  sw         $v0, 0x638($s2)
     /* 5EF64 0015EDE4 2D202002 */  daddu      $a0, $s1, $zero

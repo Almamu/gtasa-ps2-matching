@@ -22,7 +22,7 @@ glabel func_00425CF0
     /* 325E94 00425D14 00608244 */  mtc1       $v0, $f12
     /* 325E98 00425D18 2D280000 */  daddu      $a1, $zero, $zero
     /* 325E9C 00425D1C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 325EA0 00425D20 F062100C */  jal        func_00418BC0
+    /* 325EA0 00425D20 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 325EA4 00425D24 2D380000 */   daddu     $a3, $zero, $zero
     /* 325EA8 00425D28 6600023C */  lui        $v0, %hi(D_0065FC90)
     /* 325EAC 00425D2C 90FC4224 */  addiu      $v0, $v0, %lo(D_0065FC90)

@@ -54,13 +54,13 @@ glabel func_002287D0
     /* 1289F4 00228874 B80160AE */  sw         $zero, 0x1B8($s3)
     /* 1289F8 00228878 90016526 */  addiu      $a1, $s3, 0x190
     /* 1289FC 0022887C B4016626 */  addiu      $a2, $s3, 0x1B4
-    /* 128A00 00228880 1840040C */  jal        func_00110060
+    /* 128A00 00228880 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128A04 00228884 BC0176E6 */   swc1      $f22, 0x1BC($s3)
     /* 128A08 00228888 E440040C */  jal        Normalise__7CVectorFv
     /* 128A0C 0022888C E000A427 */   addiu     $a0, $sp, 0xE0
     /* 128A10 00228890 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 128A14 00228894 E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 128A18 00228898 1840040C */  jal        func_00110060
+    /* 128A18 00228898 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128A1C 0022889C 90016626 */   addiu     $a2, $s3, 0x190
     /* 128A20 002288A0 C000A0C7 */  lwc1       $f0, 0xC0($sp)
     /* 128A24 002288A4 00088044 */  mtc1       $zero, $f1
@@ -86,7 +86,7 @@ glabel func_002287D0
     /* 128A70 002288F0 B000A427 */  addiu      $a0, $sp, 0xB0
   .L002288F4:
     /* 128A74 002288F4 90016526 */  addiu      $a1, $s3, 0x190
-    /* 128A78 002288F8 1840040C */  jal        func_00110060
+    /* 128A78 002288F8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128A7C 002288FC B4016626 */   addiu     $a2, $s3, 0x1B4
     /* 128A80 00228900 B000A1C7 */  lwc1       $f1, 0xB0($sp)
     /* 128A84 00228904 E400B127 */  addiu      $s1, $sp, 0xE4
@@ -100,7 +100,7 @@ glabel func_002287D0
     /* 128AA4 00228924 000000E6 */   swc1      $f0, 0x0($s0)
     /* 128AA8 00228928 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 128AAC 0022892C E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 128AB0 00228930 1840040C */  jal        func_00110060
+    /* 128AB0 00228930 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128AB4 00228934 90016626 */   addiu     $a2, $s3, 0x190
     /* 128AB8 00228938 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* 128ABC 0022893C B40160E6 */  swc1       $f0, 0x1B4($s3)
@@ -152,7 +152,7 @@ glabel func_002287D0
     /* 128B74 002289F4 B80160AE */  sw         $zero, 0x1B8($s3)
     /* 128B78 002289F8 90016526 */  addiu      $a1, $s3, 0x190
     /* 128B7C 002289FC B4016626 */  addiu      $a2, $s3, 0x1B4
-    /* 128B80 00228A00 1840040C */  jal        func_00110060
+    /* 128B80 00228A00 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128B84 00228A04 BC0174E6 */   swc1      $f20, 0x1BC($s3)
     /* 128B88 00228A08 9000A1C7 */  lwc1       $f1, 0x90($sp)
     /* 128B8C 00228A0C E000A427 */  addiu      $a0, $sp, 0xE0
@@ -164,7 +164,7 @@ glabel func_002287D0
     /* 128BA4 00228A24 000000E6 */   swc1      $f0, 0x0($s0)
     /* 128BA8 00228A28 8000A427 */  addiu      $a0, $sp, 0x80
     /* 128BAC 00228A2C E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 128BB0 00228A30 1840040C */  jal        func_00110060
+    /* 128BB0 00228A30 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128BB4 00228A34 90016626 */   addiu     $a2, $s3, 0x190
     /* 128BB8 00228A38 8000A0C7 */  lwc1       $f0, 0x80($sp)
     /* 128BBC 00228A3C 00088044 */  mtc1       $zero, $f1
@@ -190,7 +190,7 @@ glabel func_002287D0
     /* 128C08 00228A88 7000A427 */  addiu      $a0, $sp, 0x70
   .L00228A8C:
     /* 128C0C 00228A8C 90016526 */  addiu      $a1, $s3, 0x190
-    /* 128C10 00228A90 1840040C */  jal        func_00110060
+    /* 128C10 00228A90 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128C14 00228A94 B4016626 */   addiu     $a2, $s3, 0x1B4
     /* 128C18 00228A98 7000A1C7 */  lwc1       $f1, 0x70($sp)
     /* 128C1C 00228A9C E000A427 */  addiu      $a0, $sp, 0xE0
@@ -202,7 +202,7 @@ glabel func_002287D0
     /* 128C34 00228AB4 000000E6 */   swc1      $f0, 0x0($s0)
     /* 128C38 00228AB8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 128C3C 00228ABC E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 128C40 00228AC0 1840040C */  jal        func_00110060
+    /* 128C40 00228AC0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128C44 00228AC4 90016626 */   addiu     $a2, $s3, 0x190
     /* 128C48 00228AC8 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 128C4C 00228ACC B40160E6 */  swc1       $f0, 0x1B4($s3)

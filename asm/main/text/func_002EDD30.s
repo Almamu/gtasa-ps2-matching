@@ -97,7 +97,7 @@ glabel func_002EDD30
     /* 1EDFE4 002EDE64 00008044 */  mtc1       $zero, $f0
     /* 1EDFE8 002EDE68 00000000 */  nop
     /* 1EDFEC 002EDE6C 28000146 */  max.s      $f0, $f0, $f1
-    /* 1EDFF0 002EDE70 540C81C7 */  lwc1       $f1, %gp_rel(D_0066BE44)($gp)
+    /* 1EDFF0 002EDE70 540C81C7 */  lwc1       $f1, %gp_rel(Foggyness__8CWeather)($gp)
     /* 1EDFF4 002EDE74 28000146 */  max.s      $f0, $f0, $f1
     /* 1EDFF8 002EDE78 0C098293 */  lbu        $v0, %gp_rel(D_0066BAFC)($gp)
     /* 1EDFFC 002EDE7C FF004230 */  andi       $v0, $v0, 0xFF

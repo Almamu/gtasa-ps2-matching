@@ -168,13 +168,13 @@ glabel func_0088EB60
     /* 1420 0088EDA0 30004526 */   addiu     $a1, $s2, 0x30
     /* 1424 0088EDA4 04004010 */  beqz       $v0, .L0088EDB8
     /* 1428 0088EDA8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 142C 0088EDAC 4CFE0C0C */  jal        func_0033F930
+    /* 142C 0088EDAC 4CFE0C0C */  jal        RwFrameGetLTM
     /* 1430 0088EDB0 00000000 */   nop
     /* 1434 0088EDB4 2DA04000 */  daddu      $s4, $v0, $zero
   .L0088EDB8:
-    /* 1438 0088EDB8 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 1438 0088EDB8 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 143C 0088EDBC 2D388002 */  daddu      $a3, $s4, $zero
-    /* 1440 0088EDC0 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 1440 0088EDC0 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 1444 0088EDC4 2D284002 */  daddu      $a1, $s2, $zero
     /* 1448 0088EDC8 9000A627 */  addiu      $a2, $sp, 0x90
     /* 144C 0088EDCC 70510F0C */  jal        func_003D45C0

@@ -43,7 +43,7 @@ glabel func_00494C70
     /* 394E60 00494CE0 2D280002 */   daddu     $a1, $s0, $zero
     /* 394E64 00494CE4 00000000 */  nop
   .L00494CE8:
-    /* 394E68 00494CE8 1073060C */  jal        func_0019CC40
+    /* 394E68 00494CE8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 394E6C 00494CEC 0000048E */   lw        $a0, 0x0($s0)
     /* 394E70 00494CF0 25004014 */  bnez       $v0, .L00494D88
     /* 394E74 00494CF4 00000000 */   nop
@@ -56,7 +56,7 @@ glabel func_00494C70
     /* 394E90 00494D10 887E060C */  jal        func_0019FA20
     /* 394E94 00494D14 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 394E98 00494D18 2D284000 */  daddu      $a1, $v0, $zero
-    /* 394E9C 00494D1C 80AE090C */  jal        func_0026BA00
+    /* 394E9C 00494D1C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 394EA0 00494D20 02000424 */   addiu     $a0, $zero, 0x2
     /* 394EA4 00494D24 0000058E */  lw         $a1, 0x0($s0)
     /* 394EA8 00494D28 01000230 */  andi       $v0, $zero, 0x1
@@ -69,7 +69,7 @@ glabel func_00494C70
     /* 394EC4 00494D44 00000000 */  nop
   .L00494D48:
     /* 394EC8 00494D48 0000028E */  lw         $v0, 0x0($s0)
-    /* 394ECC 00494D4C 9003120C */  jal        func_00480E40
+    /* 394ECC 00494D4C 9003120C */  jal        RestorePedDecisionMakerType__16CPedIntelligenceFv
     /* 394ED0 00494D50 B404448C */   lw        $a0, 0x4B4($v0)
     /* 394ED4 00494D54 2800828E */  lw         $v0, 0x28($s4)
     /* 394ED8 00494D58 0B004010 */  beqz       $v0, .L00494D88

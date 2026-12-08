@@ -106,7 +106,7 @@ glabel func_004529A0
     /* 352C78 00452AF8 2400228E */  lw         $v0, 0x24($s1)
     /* 352C7C 00452AFC 2D202002 */  daddu      $a0, $s1, $zero
     /* 352C80 00452B00 01004224 */  addiu      $v0, $v0, 0x1
-    /* 352C84 00452B04 F448110C */  jal        func_004523D0
+    /* 352C84 00452B04 F448110C */  jal        GetSubTaskType__28CTaskComplexFollowPointRouteFv
     /* 352C88 00452B08 240022AE */   sw        $v0, 0x24($s1)
     /* 352C8C 00452B0C 28002392 */  lbu        $v1, 0x28($s1)
     /* 352C90 00452B10 3C1F0300 */  dsll32     $v1, $v1, 28

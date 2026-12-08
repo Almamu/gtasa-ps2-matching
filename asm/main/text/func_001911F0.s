@@ -85,7 +85,7 @@ glabel func_001911F0
     /* 91478 001912F8 6802A0AF */  sw         $zero, 0x268($sp)
     /* 9147C 001912FC 1C000292 */  lbu        $v0, 0x1C($s0)
     /* 91480 00191300 01004230 */  andi       $v0, $v0, 0x1
-    /* 91484 00191304 A80994AF */  sw         $s4, %gp_rel(D_0066BB98)($gp)
+    /* 91484 00191304 A80994AF */  sw         $s4, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 91488 00191308 2BB00200 */  sltu       $s6, $zero, $v0
     /* 9148C 0019130C 1C000292 */  lbu        $v0, 0x1C($s0)
     /* 91490 00191310 24104500 */  and        $v0, $v0, $a1
@@ -159,7 +159,7 @@ glabel func_001911F0
     /* 91594 00191414 5C002012 */  beqz       $s1, .L00191588
     /* 91598 00191418 5002A427 */   addiu     $a0, $sp, 0x250
     /* 9159C 0019141C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 915A0 00191420 E802110C */  jal        func_00440BA0
+    /* 915A0 00191420 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 915A4 00191424 2D302002 */   daddu     $a2, $s1, $zero
     /* 915A8 00191428 5002A2C7 */  lwc1       $f2, 0x250($sp)
     /* 915AC 0019142C 5402A1C7 */  lwc1       $f1, 0x254($sp)
@@ -217,7 +217,7 @@ glabel func_001911F0
     /* 9166C 001914EC 09000624 */  addiu      $a2, $zero, 0x9
   .L001914F0:
     /* 91670 001914F0 4002A427 */  addiu      $a0, $sp, 0x240
-    /* 91674 001914F4 E802110C */  jal        func_00440BA0
+    /* 91674 001914F4 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 91678 001914F8 2D288002 */   daddu     $a1, $s4, $zero
     /* 9167C 001914FC 4002A2C7 */  lwc1       $f2, 0x240($sp)
     /* 91680 00191500 4402A1C7 */  lwc1       $f1, 0x244($sp)
@@ -836,7 +836,7 @@ glabel func_001911F0
     /* 91FA4 00191E24 00000000 */   nop
     /* 91FA8 00191E28 01001364 */  daddiu     $s3, $zero, 0x1
   .L00191E2C:
-    /* 91FAC 00191E2C A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 91FAC 00191E2C A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 91FB0 00191E30 FEFF0524 */  addiu      $a1, $zero, -0x2
     /* 91FB4 00191E34 1C000292 */  lbu        $v0, 0x1C($s0)
     /* 91FB8 00191E38 0100C432 */  andi       $a0, $s6, 0x1
@@ -899,28 +899,28 @@ glabel func_001911F0
     /* 92090 00191F10 0E01A012 */  beqz       $s5, .L0019234C
     /* 92094 00191F14 00000000 */   nop
     /* 92098 00191F18 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 9209C 00191F1C 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* 9209C 00191F1C 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 920A0 00191F20 44838CC7 */  lwc1       $f12, %gp_rel(D_00663534)($gp)
     /* 920A4 00191F24 AC02A427 */  addiu      $a0, $sp, 0x2AC
-    /* 920A8 00191F28 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* 920A8 00191F28 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* 920AC 00191F2C 9002A627 */  addiu      $a2, $sp, 0x290
     /* 920B0 00191F30 01000724 */  addiu      $a3, $zero, 0x1
     /* 920B4 00191F34 2D400000 */  daddu      $t0, $zero, $zero
     /* 920B8 00191F38 2D480000 */  daddu      $t1, $zero, $zero
     /* 920BC 00191F3C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 920C0 00191F40 C8A3070C */  jal        func_001E8F20
+    /* 920C0 00191F40 C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* 920C4 00191F44 2D580000 */   daddu     $t3, $zero, $zero
     /* 920C8 00191F48 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 920CC 00191F4C 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* 920CC 00191F4C 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 920D0 00191F50 44838CC7 */  lwc1       $f12, %gp_rel(D_00663534)($gp)
     /* 920D4 00191F54 A802A427 */  addiu      $a0, $sp, 0x2A8
-    /* 920D8 00191F58 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* 920D8 00191F58 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* 920DC 00191F5C 9002A627 */  addiu      $a2, $sp, 0x290
     /* 920E0 00191F60 2D380000 */  daddu      $a3, $zero, $zero
     /* 920E4 00191F64 2D400000 */  daddu      $t0, $zero, $zero
     /* 920E8 00191F68 2D480000 */  daddu      $t1, $zero, $zero
     /* 920EC 00191F6C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 920F0 00191F70 C8A3070C */  jal        func_001E8F20
+    /* 920F0 00191F70 C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* 920F4 00191F74 2D580000 */   daddu     $t3, $zero, $zero
     /* 920F8 00191F78 AC02A497 */  lhu        $a0, 0x2AC($sp)
     /* 920FC 00191F7C FFFF0334 */  ori        $v1, $zero, 0xFFFF
@@ -1124,7 +1124,7 @@ glabel func_001911F0
     /* 92400 00192280 00000000 */   nop
     /* 92404 00192284 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 92408 00192288 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 9240C 0019228C 0AED140C */  jal        func_0053B428
+    /* 9240C 0019228C 0AED140C */  jal        atan2f
     /* 92410 00192290 07030046 */   neg.s     $f12, $f0
     /* 92414 00192294 03000010 */  b          .L001922A4
     /* 92418 00192298 1400048E */   lw        $a0, 0x14($s0)

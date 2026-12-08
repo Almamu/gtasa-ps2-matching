@@ -14,9 +14,9 @@ glabel func_002EB6A0
     /* 1EB824 002EB6A4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1EB828 002EB6A8 1B008004 */  bltz       $a0, .L002EB718
     /* 1EB82C 002EB6AC 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1EB830 002EB6B0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1EB830 002EB6B0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1EB834 002EB6B4 80180400 */  sll        $v1, $a0, 2
-    /* 1EB838 002EB6B8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1EB838 002EB6B8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1EB83C 002EB6BC 21104300 */  addu       $v0, $v0, $v1
     /* 1EB840 002EB6C0 0000508C */  lw         $s0, 0x0($v0)
     /* 1EB844 002EB6C4 14000012 */  beqz       $s0, .L002EB718

@@ -23,7 +23,7 @@ glabel func_00494E10
     /* 394FB8 00494E38 2800908C */  lw         $s0, 0x28($a0)
     /* 394FBC 00494E3C 0C000012 */  beqz       $s0, .L00494E70
     /* 394FC0 00494E40 2DA0A000 */   daddu     $s4, $a1, $zero
-    /* 394FC4 00494E44 9877060C */  jal        func_0019DE60
+    /* 394FC4 00494E44 9877060C */  jal        IsAlive__4CPedCFv
     /* 394FC8 00494E48 2D200002 */   daddu     $a0, $s0, $zero
     /* 394FCC 00494E4C 08004010 */  beqz       $v0, .L00494E70
     /* 394FD0 00494E50 00000000 */   nop
@@ -68,25 +68,25 @@ glabel func_00494E10
     /* 395060 00494EE0 02000324 */  addiu      $v1, $zero, 0x2
     /* 395064 00494EE4 16008310 */  beq        $a0, $v1, .L00494F40
     /* 395068 00494EE8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 39506C 00494EEC 9877060C */  jal        func_0019DE60
+    /* 39506C 00494EEC 9877060C */  jal        IsAlive__4CPedCFv
     /* 395070 00494EF0 00000000 */   nop
     /* 395074 00494EF4 12004010 */  beqz       $v0, .L00494F40
     /* 395078 00494EF8 00000000 */   nop
     /* 39507C 00494EFC CC05448E */  lw         $a0, 0x5CC($s2)
-    /* 395080 00494F00 FC06110C */  jal        func_00441BF0
+    /* 395080 00494F00 FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 395084 00494F04 2D284002 */   daddu     $a1, $s2, $zero
     /* 395088 00494F08 CC05458E */  lw         $a1, 0x5CC($s2)
     /* 39508C 00494F0C 2D304000 */  daddu      $a2, $v0, $zero
     /* 395090 00494F10 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 395094 00494F14 2CE8100C */  jal        func_0043A0B0
+    /* 395094 00494F14 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 395098 00494F18 2D380000 */   daddu     $a3, $zero, $zero
     /* 39509C 00494F1C 01000224 */  addiu      $v0, $zero, 0x1
     /* 3950A0 00494F20 2D284002 */  daddu      $a1, $s2, $zero
     /* 3950A4 00494F24 000002A2 */  sb         $v0, 0x0($s0)
-    /* 3950A8 00494F28 88E9100C */  jal        func_0043A620
+    /* 3950A8 00494F28 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 3950AC 00494F2C 8000A427 */   addiu     $a0, $sp, 0x80
     /* 3950B0 00494F30 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 3950B4 00494F34 50E8100C */  jal        func_0043A140
+    /* 3950B4 00494F34 50E8100C */  jal        __dt__23CTaskSimpleCarSetPedOutFv
     /* 3950B8 00494F38 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3950BC 00494F3C 00000000 */  nop
   .L00494F40:
@@ -105,7 +105,7 @@ glabel func_00494E10
     /* 3950E8 00494F68 0C00B28E */  lw         $s2, 0xC($s5)
     /* 3950EC 00494F6C 38004012 */  beqz       $s2, .L00495050
     /* 3950F0 00494F70 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3950F4 00494F74 9877060C */  jal        func_0019DE60
+    /* 3950F4 00494F74 9877060C */  jal        IsAlive__4CPedCFv
     /* 3950F8 00494F78 00000000 */   nop
     /* 3950FC 00494F7C 34004010 */  beqz       $v0, .L00495050
     /* 395100 00494F80 00000000 */   nop

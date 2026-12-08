@@ -31,7 +31,7 @@ glabel func_00568080
     /* 468248 005680C8 08004000 */  jr         $v0
     /* 46824C 005680CC 00000000 */   nop
   jlabel .L005680D0
-    /* 468250 005680D0 C8A1150C */  jal        func_00568720
+    /* 468250 005680D0 C8A1150C */  jal        ChooseMusicTrackIndex__20CAERadioTrackManagerFSc
     /* 468254 005680D4 00000000 */   nop
     /* 468258 005680D8 00006782 */  lb         $a3, 0x0($s3)
     /* 46825C 005680DC 3C2E1000 */  dsll32     $a1, $s0, 24
@@ -78,7 +78,7 @@ glabel func_00568080
     /* 468300 00568180 21204400 */  addu       $a0, $v0, $a0
     /* 468304 00568184 21104300 */  addu       $v0, $v0, $v1
     /* 468308 00568188 0000458C */  lw         $a1, 0x0($v0)
-    /* 46830C 0056818C 2C65150C */  jal        func_005594B0
+    /* 46830C 0056818C 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 468310 00568190 0000848C */   lw        $a0, 0x0($a0)
     /* 468314 00568194 00006482 */  lb         $a0, 0x0($s3)
     /* 468318 00568198 05000324 */  addiu      $v1, $zero, 0x5
@@ -94,7 +94,7 @@ glabel func_00568080
     /* 468340 005681C0 000062A2 */   sb        $v0, 0x0($s3)
     /* 468344 005681C4 00000000 */  nop
   jlabel .L005681C8
-    /* 468348 005681C8 C8A1150C */  jal        func_00568720
+    /* 468348 005681C8 C8A1150C */  jal        ChooseMusicTrackIndex__20CAERadioTrackManagerFSc
     /* 46834C 005681CC 00000000 */   nop
     /* 468350 005681D0 00006682 */  lb         $a2, 0x0($s3)
     /* 468354 005681D4 3C8E1000 */  dsll32     $s1, $s0, 24
@@ -117,7 +117,7 @@ glabel func_00568080
     /* 468398 00568218 21204400 */  addu       $a0, $v0, $a0
     /* 46839C 0056821C 21104300 */  addu       $v0, $v0, $v1
     /* 4683A0 00568220 0000458C */  lw         $a1, 0x0($v0)
-    /* 4683A4 00568224 2C65150C */  jal        func_005594B0
+    /* 4683A4 00568224 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 4683A8 00568228 0000848C */   lw        $a0, 0x0($a0)
     /* 4683AC 0056822C 00006882 */  lb         $t0, 0x0($s3)
     /* 4683B0 00568230 40191100 */  sll        $v1, $s1, 5
@@ -173,7 +173,7 @@ glabel func_00568080
     /* 468478 005682F8 21204400 */  addu       $a0, $v0, $a0
     /* 46847C 005682FC 21104300 */  addu       $v0, $v0, $v1
     /* 468480 00568300 0000458C */  lw         $a1, 0x0($v0)
-    /* 468484 00568304 2C65150C */  jal        func_005594B0
+    /* 468484 00568304 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 468488 00568308 0000848C */   lw        $a0, 0x0($a0)
     /* 46848C 0056830C 00006482 */  lb         $a0, 0x0($s3)
     /* 468490 00568310 05000324 */  addiu      $v1, $zero, 0x5
@@ -189,7 +189,7 @@ glabel func_00568080
     /* 4684B8 00568338 000062A2 */   sb        $v0, 0x0($s3)
     /* 4684BC 0056833C 00000000 */  nop
   jlabel .L00568340
-    /* 4684C0 00568340 C8A1150C */  jal        func_00568720
+    /* 4684C0 00568340 C8A1150C */  jal        ChooseMusicTrackIndex__20CAERadioTrackManagerFSc
     /* 4684C4 00568344 00000000 */   nop
     /* 4684C8 00568348 3C2E1000 */  dsll32     $a1, $s0, 24
     /* 4684CC 0056834C 6400043C */  lui        $a0, %hi(D_00647F80)
@@ -212,7 +212,7 @@ glabel func_00568080
     /* 468510 00568390 21204400 */  addu       $a0, $v0, $a0
     /* 468514 00568394 21104300 */  addu       $v0, $v0, $v1
     /* 468518 00568398 0000458C */  lw         $a1, 0x0($v0)
-    /* 46851C 0056839C 2C65150C */  jal        func_005594B0
+    /* 46851C 0056839C 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 468520 005683A0 0000848C */   lw        $a0, 0x0($a0)
     /* 468524 005683A4 00006482 */  lb         $a0, 0x0($s3)
     /* 468528 005683A8 05000324 */  addiu      $v1, $zero, 0x5
@@ -248,7 +248,7 @@ glabel func_00568080
     /* 468598 00568418 000062A2 */   sb        $v0, 0x0($s3)
     /* 46859C 0056841C 00000000 */  nop
   jlabel .L00568420
-    /* 4685A0 00568420 F0A4150C */  jal        func_005693C0
+    /* 4685A0 00568420 F0A4150C */  jal        ChooseAdvertIndex__20CAERadioTrackManagerFSc
     /* 4685A4 00568424 00000000 */   nop
     /* 4685A8 00568428 00006482 */  lb         $a0, 0x0($s3)
     /* 4685AC 0056842C 01000324 */  addiu      $v1, $zero, 0x1

@@ -46,9 +46,9 @@ glabel func_004C5ED0
     /* 3C60CC 004C5F4C 2D900000 */  daddu      $s2, $zero, $zero
     /* 3C60D0 004C5F50 0000627C */  sq         $v0, 0x0($v1)
   .L004C5F54:
-    /* 3C60D4 004C5F54 D240150C */  jal        func_00550348
+    /* 3C60D4 004C5F54 D240150C */  jal        rand
     /* 3C60D8 004C5F58 00000000 */   nop
-    /* 3C60DC 004C5F5C D240150C */  jal        func_00550348
+    /* 3C60DC 004C5F5C D240150C */  jal        rand
     /* 3C60E0 004C5F60 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C60E4 004C5F64 03000332 */  andi       $v1, $s0, 0x3
     /* 3C60E8 004C5F68 03004230 */  andi       $v0, $v0, 0x3

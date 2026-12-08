@@ -56,7 +56,7 @@ glabel func_0089BF30
     /* E648 0089BFC8 0000E68E */  lw         $a2, 0x0($s7)
     /* E64C 0089BFCC 8A00053C */  lui        $a1, %hi(D_008A2B30)
     /* E650 0089BFD0 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* E654 0089BFD4 0444150C */  jal        func_00551010
+    /* E654 0089BFD4 0444150C */  jal        sprintf
     /* E658 0089BFD8 302BA524 */   addiu     $a1, $a1, %lo(D_008A2B30)
     /* E65C 0089BFDC 02000424 */  addiu      $a0, $zero, 0x2
     /* E660 0089BFE0 01000524 */  addiu      $a1, $zero, 0x1

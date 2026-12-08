@@ -17,7 +17,7 @@ glabel func_00456CF0
     /* 356E80 00456D00 1000B17F */  sq         $s1, 0x10($sp)
     /* 356E84 00456D04 0000B07F */  sq         $s0, 0x0($sp)
     /* 356E88 00456D08 2D888000 */  daddu      $s1, $a0, $zero
-    /* 356E8C 00456D0C 7C5C110C */  jal        func_004571F0
+    /* 356E8C 00456D0C 7C5C110C */  jal        ComputeTargetPos__18CTaskComplexWanderCFPC4CPedR7CVectorRC12CNodeAddress
     /* 356E90 00456D10 2D80A000 */   daddu     $s0, $a1, $zero
     /* 356E94 00456D14 1400028E */  lw         $v0, 0x14($s0)
     /* 356E98 00456D18 02004010 */  beqz       $v0, .L00456D24

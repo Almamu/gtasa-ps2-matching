@@ -24,7 +24,7 @@ glabel func_0029BC00
     /* 19BDA8 0029BC28 2D200002 */  daddu      $a0, $s0, $zero
     /* 19BDAC 0029BC2C 2410A200 */  and        $v0, $a1, $v0
     /* 19BDB0 0029BC30 25104300 */  or         $v0, $v0, $v1
-    /* 19BDB4 0029BC34 187A0A0C */  jal        func_0029E860
+    /* 19BDB4 0029BC34 187A0A0C */  jal        Extinguish__5CFireFv
     /* 19BDB8 0029BC38 000002A2 */   sb        $v0, 0x0($s0)
     /* 19BDBC 0029BC3C 01003126 */  addiu      $s1, $s1, 0x1
     /* 19BDC0 0029BC40 3200232A */  slti       $v1, $s1, 0x32

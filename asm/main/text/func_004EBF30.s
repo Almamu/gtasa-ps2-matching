@@ -52,7 +52,7 @@ glabel func_004EBF30
     /* 3EC144 004EBFC4 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EC148 004EBFC8 2D904000 */  daddu      $s2, $v0, $zero
     /* 3EC14C 004EBFCC 0C00A28E */  lw         $v0, 0xC($s5)
-    /* 3EC150 004EBFD0 CC0B120C */  jal        func_00482F30
+    /* 3EC150 004EBFD0 CC0B120C */  jal        GetMoveStateFromGoToTask__16CPedIntelligenceCFv
     /* 3EC154 004EBFD4 B404448C */   lw        $a0, 0x4B4($v0)
     /* 3EC158 004EBFD8 FCFF4224 */  addiu      $v0, $v0, -0x4
     /* 3EC15C 004EBFDC 0400412C */  sltiu      $at, $v0, 0x4
@@ -422,14 +422,14 @@ glabel func_004EBF30
     /* 3EC6BC 004EC53C 2B100200 */  sltu       $v0, $zero, $v0
     /* 3EC6C0 004EC540 01004238 */  xori       $v0, $v0, 0x1
     /* 3EC6C4 004EC544 06004014 */  bnez       $v0, .L004EC560
-    /* 3EC6C8 004EC548 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 3EC6C8 004EC548 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 3EC6CC 004EC54C 180001C6 */  lwc1       $f1, 0x18($s0)
-    /* 3EC6D0 004EC550 F01220C4 */  lwc1       $f0, %lo(D_006512F0)($at)
+    /* 3EC6D0 004EC550 F01220C4 */  lwc1       $f0, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 3EC6D4 004EC554 32080046 */  c.eq.s     $f1, $f0
     /* 3EC6D8 004EC558 17000145 */  bc1t       .L004EC5B8
     /* 3EC6DC 004EC55C 00000000 */   nop
   .L004EC560:
-    /* 3EC6E0 004EC560 6500013C */  lui        $at, %hi(D_006512F0)
+    /* 3EC6E0 004EC560 6500013C */  lui        $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 3EC6E4 004EC564 0001A0C7 */  lwc1       $f0, 0x100($sp)
     /* 3EC6E8 004EC568 F0FF0424 */  addiu      $a0, $zero, -0x10
     /* 3EC6EC 004EC56C 0F000530 */  andi       $a1, $zero, 0xF
@@ -440,7 +440,7 @@ glabel func_004EBF30
     /* 3EC700 004EC580 100000E6 */  swc1       $f0, 0x10($s0)
     /* 3EC704 004EC584 0801A0C7 */  lwc1       $f0, 0x108($sp)
     /* 3EC708 004EC588 140000E6 */  swc1       $f0, 0x14($s0)
-    /* 3EC70C 004EC58C F01220C4 */  lwc1       $f0, %lo(D_006512F0)($at)
+    /* 3EC70C 004EC58C F01220C4 */  lwc1       $f0, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 3EC710 004EC590 180000E6 */  swc1       $f0, 0x18($s0)
     /* 3EC714 004EC594 1C000692 */  lbu        $a2, 0x1C($s0)
     /* 3EC718 004EC598 2420C400 */  and        $a0, $a2, $a0

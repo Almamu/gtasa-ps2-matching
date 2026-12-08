@@ -23,7 +23,7 @@ glabel func_0040C320
     /* 30C4C8 0040C348 2D200002 */  daddu      $a0, $s0, $zero
     /* 30C4CC 0040C34C CC000524 */  addiu      $a1, $zero, 0xCC
     /* 30C4D0 0040C350 2D400000 */  daddu      $t0, $zero, $zero
-    /* 30C4D4 0040C354 48B00B0C */  jal        func_002EC120
+    /* 30C4D4 0040C354 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30C4D8 0040C358 2D480000 */   daddu     $t1, $zero, $zero
     /* 30C4DC 0040C35C 2D202002 */  daddu      $a0, $s1, $zero
     /* 30C4E0 0040C360 0C2B100C */  jal        func_0040AC30

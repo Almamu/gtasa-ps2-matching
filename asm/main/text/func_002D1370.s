@@ -14,7 +14,7 @@ glabel func_002D1370
     /* 1D14F4 002D1374 03000324 */  addiu      $v1, $zero, 0x3
     /* 1D14F8 002D1378 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1D14FC 002D137C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1D1500 002D1380 B80D8697 */  lhu        $a2, %gp_rel(D_0066BFA8)($gp)
+    /* 1D1500 002D1380 B80D8697 */  lhu        $a2, %gp_rel(Status__7CDarkel)($gp)
     /* 1D1504 002D1384 5E00C310 */  beq        $a2, $v1, .L002D1500
     /* 1D1508 002D1388 02000324 */   addiu     $v1, $zero, 0x2
     /* 1D150C 002D138C 5C00C310 */  beq        $a2, $v1, .L002D1500
@@ -30,7 +30,7 @@ glabel func_002D1370
     /* 1D1534 002D13B4 00000000 */   nop
   .L002D13B8:
     /* 1D1538 002D13B8 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1D153C 002D13BC DC0D838F */  lw         $v1, %gp_rel(D_0066BFCC)($gp)
+    /* 1D153C 002D13BC DC0D838F */  lw         $v1, %gp_rel(TimeOfFrenzyStart__7CDarkel)($gp)
     /* 1D1540 002D13C0 D40D848F */  lw         $a0, %gp_rel(D_0066BFC4)($gp)
     /* 1D1544 002D13C4 2318A300 */  subu       $v1, $a1, $v1
     /* 1D1548 002D13C8 23388300 */  subu       $a3, $a0, $v1
@@ -56,10 +56,10 @@ glabel func_002D1370
   .L002D1410:
     /* 1D1590 002D1410 03000324 */  addiu      $v1, $zero, 0x3
     /* 1D1594 002D1414 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 1D1598 002D1418 DC0D85AF */  sw         $a1, %gp_rel(D_0066BFCC)($gp)
-    /* 1D159C 002D141C B80D83A7 */  sh         $v1, %gp_rel(D_0066BFA8)($gp)
-    /* 1D15A0 002D1420 64490B0C */  jal        func_002D2590
-    /* 1D15A4 002D1424 C09F82AF */   sw        $v0, %gp_rel(D_006651B0)($gp)
+    /* 1D1598 002D1418 DC0D85AF */  sw         $a1, %gp_rel(TimeOfFrenzyStart__7CDarkel)($gp)
+    /* 1D159C 002D141C B80D83A7 */  sh         $v1, %gp_rel(Status__7CDarkel)($gp)
+    /* 1D15A0 002D1420 64490B0C */  jal        DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
+    /* 1D15A4 002D1424 C09F82AF */   sw        $v0, %gp_rel(m_AllRandomPedsThisType__11CPopulation)($gp)
     /* 1D15A8 002D1428 17000010 */  b          .L002D1488
     /* 1D15AC 002D142C 00000000 */   nop
   .L002D1430:
@@ -77,11 +77,11 @@ glabel func_002D1370
     /* 1D15DC 002D145C 08002010 */  beqz       $at, .L002D1480
     /* 1D15E0 002D1460 00000000 */   nop
     /* 1D15E4 002D1464 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1D15E8 002D1468 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1D15E8 002D1468 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1D15EC 002D146C 00608044 */  mtc1       $zero, $f12
-    /* 1D15F0 002D1470 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1D15F0 002D1470 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1D15F4 002D1474 00688244 */  mtc1       $v0, $f13
-    /* 1D15F8 002D1478 9C03160C */  jal        func_00580E70
+    /* 1D15F8 002D1478 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1D15FC 002D147C 21000524 */   addiu     $a1, $zero, 0x21
   .L002D1480:
     /* 1D1600 002D1480 D80D90AF */  sw         $s0, %gp_rel(D_0066BFC8)($gp)
@@ -90,7 +90,7 @@ glabel func_002D1370
     /* 1D1608 002D1488 D00D838F */  lw         $v1, %gp_rel(D_0066BFC0)($gp)
     /* 1D160C 002D148C 1C00601C */  bgtz       $v1, .L002D1500
     /* 1D1610 002D1490 00000000 */   nop
-    /* 1D1614 002D1494 B80D8397 */  lhu        $v1, %gp_rel(D_0066BFA8)($gp)
+    /* 1D1614 002D1494 B80D8397 */  lhu        $v1, %gp_rel(Status__7CDarkel)($gp)
     /* 1D1618 002D1498 04000224 */  addiu      $v0, $zero, 0x4
     /* 1D161C 002D149C 04006214 */  bne        $v1, $v0, .L002D14B0
     /* 1D1620 002D14A0 00000000 */   nop
@@ -99,9 +99,9 @@ glabel func_002D1370
     /* 1D162C 002D14AC B80A82AF */  sw         $v0, %gp_rel(D_0066BCA8)($gp)
   .L002D14B0:
     /* 1D1630 002D14B0 02000224 */  addiu      $v0, $zero, 0x2
-    /* 1D1634 002D14B4 B80D82A7 */  sh         $v0, %gp_rel(D_0066BFA8)($gp)
+    /* 1D1634 002D14B4 B80D82A7 */  sh         $v0, %gp_rel(Status__7CDarkel)($gp)
     /* 1D1638 002D14B8 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 1D163C 002D14BC C09F82AF */  sw         $v0, %gp_rel(D_006651B0)($gp)
+    /* 1D163C 002D14BC C09F82AF */  sw         $v0, %gp_rel(m_AllRandomPedsThisType__11CPopulation)($gp)
     /* 1D1640 002D14C0 F80D8293 */  lbu        $v0, %gp_rel(D_0066BFE8)($gp)
     /* 1D1644 002D14C4 04004010 */  beqz       $v0, .L002D14D8
     /* 1D1648 002D14C8 803F023C */   lui       $v0, (0x3F800000 >> 16)
@@ -111,12 +111,12 @@ glabel func_002D1370
   .L002D14D8:
     /* 1D1658 002D14D8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D165C 002D14DC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1D1660 002D14E0 4C90090C */  jal        func_00264130
-    /* 1D1664 002D14E4 DC0D82AF */   sw        $v0, %gp_rel(D_0066BFCC)($gp)
+    /* 1D1660 002D14E0 4C90090C */  jal        FindPlayerPed__Fi
+    /* 1D1664 002D14E4 DC0D82AF */   sw        $v0, %gp_rel(TimeOfFrenzyStart__7CDarkel)($gp)
     /* 1D1668 002D14E8 2D204000 */  daddu      $a0, $v0, $zero
     /* 1D166C 002D14EC 8096060C */  jal        func_001A5A00
     /* 1D1670 002D14F0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1D1674 002D14F4 64490B0C */  jal        func_002D2590
+    /* 1D1674 002D14F4 64490B0C */  jal        DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D1678 002D14F8 00000000 */   nop
     /* 1D167C 002D14FC 00000000 */  nop
   .L002D1500:

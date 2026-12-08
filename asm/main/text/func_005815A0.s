@@ -17,7 +17,7 @@ glabel func_005815A0
     /* 481730 005815B0 0000B07F */  sq         $s0, 0x0($sp)
     /* 481734 005815B4 8800043C */  lui        $a0, %hi(D_00880360)
     /* 481738 005815B8 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 48173C 005815BC BC66150C */  jal        func_00559AF0
+    /* 48173C 005815BC BC66150C */  jal        PlayPreloadedCutsceneTrack__23CAECutsceneTrackManagerFv
     /* 481740 005815C0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 481744 005815C4 000030A2 */  sb         $s0, 0x0($s1)
     /* 481748 005815C8 2000BFDF */  ld         $ra, 0x20($sp)

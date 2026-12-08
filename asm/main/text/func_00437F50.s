@@ -22,7 +22,7 @@ glabel func_00437F50
     /* 3380F4 00437F74 01004230 */  andi       $v0, $v0, 0x1
     /* 3380F8 00437F78 03004010 */  beqz       $v0, .L00437F88
     /* 3380FC 00437F7C 2D20A000 */   daddu     $a0, $a1, $zero
-    /* 338100 00437F80 6073060C */  jal        func_0019CD80
+    /* 338100 00437F80 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 338104 00437F84 00000000 */   nop
   .L00437F88:
     /* 338108 00437F88 0000BFDF */  ld         $ra, 0x0($sp)

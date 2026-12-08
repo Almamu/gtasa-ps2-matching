@@ -47,7 +47,7 @@ glabel func_003D57B0
     /* 2D59B0 003D5830 510040A2 */  sb         $zero, 0x51($s2)
     /* 2D59B4 003D5834 500040A2 */  sb         $zero, 0x50($s2)
     /* 2D59B8 003D5838 0800508E */  lw         $s0, 0x8($s2)
-    /* 2D59BC 003D583C D240150C */  jal        func_00550348
+    /* 2D59BC 003D583C D240150C */  jal        rand
     /* 2D59C0 003D5840 100014C6 */   lwc1      $f20, 0x10($s0)
     /* 2D59C4 003D5844 10270324 */  addiu      $v1, $zero, 0x2710
     /* 2D59C8 003D5848 F7FF0524 */  addiu      $a1, $zero, -0x9

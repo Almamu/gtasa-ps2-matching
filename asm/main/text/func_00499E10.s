@@ -25,13 +25,13 @@ glabel func_00499E10
     /* 399FC0 00499E40 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 399FC4 00499E44 86650046 */  mov.s      $f22, $f12
     /* 399FC8 00499E48 466D0046 */  mov.s      $f21, $f13
-    /* 399FCC 00499E4C 0C590C0C */  jal        func_00316430
+    /* 399FCC 00499E4C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 399FD0 00499E50 06750046 */   mov.s     $f20, $f14
     /* 399FD4 00499E54 32004004 */  bltz       $v0, .L00499F20
     /* 399FD8 00499E58 40210200 */   sll       $a0, $v0, 5
-    /* 399FDC 00499E5C 7000033C */  lui        $v1, %hi(D_006FD8D0)
+    /* 399FDC 00499E5C 7000033C */  lui        $v1, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 399FE0 00499E60 23208200 */  subu       $a0, $a0, $v0
-    /* 399FE4 00499E64 D0D86324 */  addiu      $v1, $v1, %lo(D_006FD8D0)
+    /* 399FE4 00499E64 D0D86324 */  addiu      $v1, $v1, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 399FE8 00499E68 80200400 */  sll        $a0, $a0, 2
     /* 399FEC 00499E6C 21986400 */  addu       $s3, $v1, $a0
     /* 399FF0 00499E70 080076E6 */  swc1       $f22, 0x8($s3)
@@ -53,7 +53,7 @@ glabel func_00499E10
     /* 39A028 00499EA8 05004012 */  beqz       $s2, .L00499EC0
     /* 39A02C 00499EAC 4C0072AE */   sw        $s2, 0x4C($s3)
     /* 39A030 00499EB0 4C00648E */  lw         $a0, 0x4C($s3)
-    /* 39A034 00499EB4 74AE0B0C */  jal        func_002EB9D0
+    /* 39A034 00499EB4 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 39A038 00499EB8 4C006526 */   addiu     $a1, $s3, 0x4C
     /* 39A03C 00499EBC 00000000 */  nop
   .L00499EC0:
@@ -67,7 +67,7 @@ glabel func_00499E10
     /* 39A058 00499ED8 05002012 */  beqz       $s1, .L00499EF0
     /* 39A05C 00499EDC 500071AE */   sw        $s1, 0x50($s3)
     /* 39A060 00499EE0 5000648E */  lw         $a0, 0x50($s3)
-    /* 39A064 00499EE4 74AE0B0C */  jal        func_002EB9D0
+    /* 39A064 00499EE4 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 39A068 00499EE8 50006526 */   addiu     $a1, $s3, 0x50
     /* 39A06C 00499EEC 00000000 */  nop
   .L00499EF0:
@@ -81,7 +81,7 @@ glabel func_00499E10
     /* 39A088 00499F08 05000012 */  beqz       $s0, .L00499F20
     /* 39A08C 00499F0C 540070AE */   sw        $s0, 0x54($s3)
     /* 39A090 00499F10 5400648E */  lw         $a0, 0x54($s3)
-    /* 39A094 00499F14 74AE0B0C */  jal        func_002EB9D0
+    /* 39A094 00499F14 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 39A098 00499F18 54006526 */   addiu     $a1, $s3, 0x54
     /* 39A09C 00499F1C 00000000 */  nop
   .L00499F20:

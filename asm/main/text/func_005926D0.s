@@ -42,19 +42,19 @@ glabel func_005926D0
     /* 4928C4 00592744 B0DB82AF */   sw        $v0, %gp_rel(D_00668DA0)($gp)
     /* 4928C8 00592748 F019848F */  lw         $a0, %gp_rel(D_0066CBE0)($gp)
     /* 4928CC 0059274C FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 4928D0 00592750 C003040C */  jal        func_00100F00
+    /* 4928D0 00592750 C003040C */  jal        FreeAlign__10CMemoryMgrFPv
     /* 4928D4 00592754 B8DB82AF */   sw        $v0, %gp_rel(D_00668DA8)($gp)
     /* 4928D8 00592758 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 4928DC 0059275C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 4928DC 0059275C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4928E0 00592760 00608044 */  mtc1       $zero, $f12
-    /* 4928E4 00592764 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 4928E4 00592764 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 4928E8 00592768 00688244 */  mtc1       $v0, $f13
     /* 4928EC 0059276C 33000524 */  addiu      $a1, $zero, 0x33
-    /* 4928F0 00592770 9C03160C */  jal        func_00580E70
+    /* 4928F0 00592770 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 4928F4 00592774 F01980AF */   sw        $zero, %gp_rel(D_0066CBE0)($gp)
-    /* 4928F8 00592778 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 4928F8 00592778 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4928FC 0059277C B002160C */  jal        func_00580AC0
-    /* 492900 00592780 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 492900 00592780 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 492904 00592784 8900103C */  lui        $s0, %hi(D_0088D180)
     /* 492908 00592788 2D880000 */  daddu      $s1, $zero, $zero
     /* 49290C 0059278C 80D11026 */  addiu      $s0, $s0, %lo(D_0088D180)
@@ -62,7 +62,7 @@ glabel func_005926D0
     /* 492910 00592790 0000038E */  lw         $v1, 0x0($s0)
     /* 492914 00592794 04006010 */  beqz       $v1, .L005927A8
     /* 492918 00592798 2D200002 */   daddu     $a0, $s0, $zero
-    /* 49291C 0059279C 10C20A0C */  jal        func_002B0840
+    /* 49291C 0059279C 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 492920 005927A0 00000000 */   nop
     /* 492924 005927A4 00000000 */  nop
   .L005927A8:

@@ -10,9 +10,9 @@
 nonmatching func_002E11C0, 0x60
 
 glabel func_002E11C0
-    /* 1E1340 002E11C0 8100053C */  lui        $a1, %hi(D_0080AC90)
+    /* 1E1340 002E11C0 8100053C */  lui        $a1, %hi(aArray__12CPlaneTrails)
     /* 1E1344 002E11C4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1E1348 002E11C8 90ACA524 */  addiu      $a1, $a1, %lo(D_0080AC90)
+    /* 1E1348 002E11C8 90ACA524 */  addiu      $a1, $a1, %lo(aArray__12CPlaneTrails)
     /* 1E134C 002E11CC 00000000 */  nop
   .L002E11D0:
     /* 1E1350 002E11D0 2D300000 */  daddu      $a2, $zero, $zero

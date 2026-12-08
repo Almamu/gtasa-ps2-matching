@@ -64,11 +64,11 @@ glabel func_001C9420
     /* C965C 001C94DC 32000045 */  bc1f       .L001C95A8
     /* C9660 001C94E0 00000000 */   nop
     /* C9664 001C94E4 22008484 */  lh         $a0, 0x22($a0)
-    /* C9668 001C94E8 7B00073C */  lui        $a3, %hi(D_007A8880)
+    /* C9668 001C94E8 7B00073C */  lui        $a3, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* C966C 001C94EC 2200A384 */  lh         $v1, 0x22($a1)
     /* C9670 001C94F0 000002C5 */  lwc1       $f2, 0x0($t0)
     /* C9674 001C94F4 040001C5 */  lwc1       $f1, 0x4($t0)
-    /* C9678 001C94F8 8088E724 */  addiu      $a3, $a3, %lo(D_007A8880)
+    /* C9678 001C94F8 8088E724 */  addiu      $a3, $a3, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* C967C 001C94FC 080000C5 */  lwc1       $f0, 0x8($t0)
     /* C9680 001C9500 80200400 */  sll        $a0, $a0, 2
     /* C9684 001C9504 2120E400 */  addu       $a0, $a3, $a0

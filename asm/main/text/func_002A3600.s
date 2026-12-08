@@ -13,7 +13,7 @@ glabel func_002A3600
     /* 1A3780 002A3600 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1A3784 002A3604 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 1A3788 002A3608 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1A378C 002A360C 608F090C */  jal        func_00263D80
+    /* 1A378C 002A360C 608F090C */  jal        FindPlayerCoors__Fi
     /* 1A3790 002A3610 1000A427 */   addiu     $a0, $sp, 0x10
     /* 1A3794 002A3614 1800A1C7 */  lwc1       $f1, 0x18($sp)
     /* 1A3798 002A3618 6D44023C */  lui        $v0, (0x446D8000 >> 16)
@@ -42,7 +42,7 @@ glabel func_002A3600
     /* 1A37EC 002A366C 00000000 */  nop
   .L002A3670:
     /* 1A37F0 002A3670 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 1A37F4 002A3674 608F090C */  jal        func_00263D80
+    /* 1A37F4 002A3674 608F090C */  jal        FindPlayerCoors__Fi
     /* 1A37F8 002A3678 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1A37FC 002A367C 2000A1C7 */  lwc1       $f1, 0x20($sp)
     /* 1A3800 002A3680 CA44023C */  lui        $v0, (0x44CA8000 >> 16)

@@ -31,10 +31,10 @@ glabel func_00167CE0
   .L00167D28:
     /* 67EA8 00167D28 22000686 */  lh         $a2, 0x22($s0)
     /* 67EAC 00167D2C 3C1C0500 */  dsll32     $v1, $a1, 16
-    /* 67EB0 00167D30 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 67EB0 00167D30 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 67EB4 00167D34 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 67EB8 00167D38 40200300 */  sll        $a0, $v1, 1
-    /* 67EBC 00167D3C 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 67EBC 00167D3C 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 67EC0 00167D40 D4050386 */  lh         $v1, 0x5D4($s0)
     /* 67EC4 00167D44 80300600 */  sll        $a2, $a2, 2
     /* 67EC8 00167D48 2128A600 */  addu       $a1, $a1, $a2

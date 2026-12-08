@@ -17,7 +17,7 @@ glabel func_002F9420
     /* 1F95B0 002F9430 3000B37F */  sq         $s3, 0x30($sp)
     /* 1F95B4 002F9434 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F95B8 002F9438 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1F95BC 002F943C 608F090C */  jal        func_00263D80
+    /* 1F95BC 002F943C 608F090C */  jal        FindPlayerCoors__Fi
     /* 1F95C0 002F9440 0000B07F */   sq        $s0, 0x0($sp)
     /* 1F95C4 002F9444 8200123C */  lui        $s2, %hi(D_00819D20)
     /* 1F95C8 002F9448 2D980000 */  daddu      $s3, $zero, $zero

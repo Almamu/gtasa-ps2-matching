@@ -46,8 +46,8 @@ glabel func_0026FA40
     /* 16FC40 0026FAC0 0D00A314 */  bne        $a1, $v1, .L0026FAF8
     /* 16FC44 0026FAC4 00000000 */   nop
     /* 16FC48 0026FAC8 22008584 */  lh         $a1, 0x22($a0)
-    /* 16FC4C 0026FACC 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 16FC50 0026FAD0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 16FC4C 0026FACC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 16FC50 0026FAD0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 16FC54 0026FAD4 80280500 */  sll        $a1, $a1, 2
     /* 16FC58 0026FAD8 21186500 */  addu       $v1, $v1, $a1
     /* 16FC5C 0026FADC 0000638C */  lw         $v1, 0x0($v1)

@@ -63,7 +63,7 @@ glabel func_002A2300
     /* 1A2534 002A23B4 23105100 */  subu       $v0, $v0, $s1
     /* 1A2538 002A23B8 80100200 */  sll        $v0, $v0, 2
     /* 1A253C 002A23BC 21105100 */  addu       $v0, $v0, $s1
-    /* 1A2540 002A23C0 747E0B0C */  jal        func_002DF9D0
+    /* 1A2540 002A23C0 747E0B0C */  jal        PassTime__8CPickupsFUi
     /* 1A2544 002A23C4 C0200200 */   sll       $a0, $v0, 3
     /* 1A2548 002A23C8 4000BFDF */  ld         $ra, 0x40($sp)
     /* 1A254C 002A23CC 3000B37B */  lq         $s3, 0x30($sp)

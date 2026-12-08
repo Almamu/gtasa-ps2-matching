@@ -19,9 +19,9 @@ glabel func_004E57A0
     /* 3E5938 004E57B8 1000B07F */  sq         $s0, 0x10($sp)
     /* 3E593C 004E57BC 2D888000 */  daddu      $s1, $a0, $zero
     /* 3E5940 004E57C0 0C00B7E7 */  swc1       $f23, 0xC($sp)
-    /* 3E5944 004E57C4 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* 3E5944 004E57C4 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3E5948 004E57C8 0800B6E7 */  swc1       $f22, 0x8($sp)
-    /* 3E594C 004E57CC 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 3E594C 004E57CC 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3E5950 004E57D0 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 3E5954 004E57D4 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3E5958 004E57D8 0C00A78C */  lw         $a3, 0xC($a1)

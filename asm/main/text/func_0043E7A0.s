@@ -34,7 +34,7 @@ glabel func_0043E7A0
     /* 33E974 0043E7F4 78000524 */  addiu      $a1, $zero, 0x78
     /* 33E978 0043E7F8 2D380000 */  daddu      $a3, $zero, $zero
     /* 33E97C 0043E7FC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33E980 0043E800 48B00B0C */  jal        func_002EC120
+    /* 33E980 0043E800 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 33E984 0043E804 2D480000 */   daddu     $t1, $zero, $zero
     /* 33E988 0043E808 3C140200 */  dsll32     $v0, $v0, 16
     /* 33E98C 0043E80C 30000010 */  b          .L0043E8D0
@@ -59,7 +59,7 @@ glabel func_0043E7A0
     /* 33E9D4 0043E854 79000524 */  addiu      $a1, $zero, 0x79
     /* 33E9D8 0043E858 2D380000 */  daddu      $a3, $zero, $zero
     /* 33E9DC 0043E85C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33E9E0 0043E860 48B00B0C */  jal        func_002EC120
+    /* 33E9E0 0043E860 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 33E9E4 0043E864 2D480000 */   daddu     $t1, $zero, $zero
     /* 33E9E8 0043E868 3C140200 */  dsll32     $v0, $v0, 16
     /* 33E9EC 0043E86C 18000010 */  b          .L0043E8D0
@@ -72,7 +72,7 @@ glabel func_0043E7A0
     /* 33EA04 0043E884 7A000524 */  addiu      $a1, $zero, 0x7A
     /* 33EA08 0043E888 2D380000 */  daddu      $a3, $zero, $zero
     /* 33EA0C 0043E88C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33EA10 0043E890 48B00B0C */  jal        func_002EC120
+    /* 33EA10 0043E890 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 33EA14 0043E894 2D480000 */   daddu     $t1, $zero, $zero
     /* 33EA18 0043E898 3C140200 */  dsll32     $v0, $v0, 16
     /* 33EA1C 0043E89C 0C000010 */  b          .L0043E8D0
@@ -85,7 +85,7 @@ glabel func_0043E7A0
     /* 33EA34 0043E8B4 7B000524 */  addiu      $a1, $zero, 0x7B
     /* 33EA38 0043E8B8 2D380000 */  daddu      $a3, $zero, $zero
     /* 33EA3C 0043E8BC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33EA40 0043E8C0 48B00B0C */  jal        func_002EC120
+    /* 33EA40 0043E8C0 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 33EA44 0043E8C4 2D480000 */   daddu     $t1, $zero, $zero
     /* 33EA48 0043E8C8 3C140200 */  dsll32     $v0, $v0, 16
     /* 33EA4C 0043E8CC 3F140200 */  dsra32     $v0, $v0, 16

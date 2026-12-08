@@ -15,14 +15,14 @@ glabel func_0088F260
     /* 18E8 0088F268 0000BFFF */  sd         $ra, 0x0($sp)
     /* 18EC 0088F26C 88F98527 */  addiu      $a1, $gp, %gp_rel(D_0066AB78)
     /* 18F0 0088F270 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 18F4 0088F274 0444150C */  jal        func_00551010
+    /* 18F4 0088F274 0444150C */  jal        sprintf
     /* 18F8 0088F278 1000A0A3 */   sb        $zero, 0x10($sp)
     /* 18FC 0088F27C 000E8293 */  lbu        $v0, 0xE00($gp) /* Failed to symbolize address 0x0066BFF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1900 0088F280 0B004010 */  beqz       $v0, .L0088F2B0
-    /* 1904 0088F284 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 1904 0088F284 6A00043C */   lui       $a0, %hi(TheText)
     /* 1908 0088F288 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0)
-    /* 190C 0088F28C 643B060C */  jal        func_0018ED90
-    /* 1910 0088F290 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 190C 0088F28C 643B060C */  jal        Get__5CTextFPCc
+    /* 1910 0088F290 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1914 0088F294 A837060C */  jal        func_0018DEA0
     /* 1918 0088F298 2D204000 */   daddu     $a0, $v0, $zero
     /* 191C 0088F29C 2D284000 */  daddu      $a1, $v0, $zero
@@ -33,17 +33,17 @@ glabel func_0088F260
   .L0088F2B0:
     /* 1930 0088F2B0 70078293 */  lbu        $v0, 0x770($gp) /* Failed to symbolize address 0x0066B960 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1934 0088F2B4 07004010 */  beqz       $v0, .L0088F2D4
-    /* 1938 0088F2B8 6A00043C */   lui       $a0, %hi(D_0069F390)
-    /* 193C 0088F2BC 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 1938 0088F2B8 6A00043C */   lui       $a0, %hi(TheText)
+    /* 193C 0088F2BC 6A00043C */  lui        $a0, %hi(TheText)
     /* 1940 0088F2C0 90F98527 */  addiu      $a1, $gp, %gp_rel(D_0066AB80)
-    /* 1944 0088F2C4 643B060C */  jal        func_0018ED90
-    /* 1948 0088F2C8 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 1944 0088F2C4 643B060C */  jal        Get__5CTextFPCc
+    /* 1948 0088F2C8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 194C 0088F2CC 05000010 */  b          .L0088F2E4
     /* 1950 0088F2D0 2D204000 */   daddu     $a0, $v0, $zero
   .L0088F2D4:
     /* 1954 0088F2D4 98F98527 */  addiu      $a1, $gp, %gp_rel(D_0066AB88)
-    /* 1958 0088F2D8 643B060C */  jal        func_0018ED90
-    /* 195C 0088F2DC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 1958 0088F2D8 643B060C */  jal        Get__5CTextFPCc
+    /* 195C 0088F2DC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1960 0088F2E0 2D204000 */  daddu      $a0, $v0, $zero
   .L0088F2E4:
     /* 1964 0088F2E4 A837060C */  jal        func_0018DEA0

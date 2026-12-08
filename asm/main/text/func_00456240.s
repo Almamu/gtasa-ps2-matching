@@ -134,7 +134,7 @@ glabel func_00456240
     /* 356588 00456408 00608344 */  mtc1       $v1, $f12
     /* 35658C 0045640C F4010524 */  addiu      $a1, $zero, 0x1F4
     /* 356590 00456410 2D300000 */  daddu      $a2, $zero, $zero
-    /* 356594 00456414 F062100C */  jal        func_00418BC0
+    /* 356594 00456414 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 356598 00456418 2D380000 */   daddu     $a3, $zero, $zero
     /* 35659C 0045641C 2D284000 */  daddu      $a1, $v0, $zero
   .L00456420:
@@ -179,7 +179,7 @@ glabel func_00456240
     /* 356630 004564B0 2D282002 */  daddu      $a1, $s1, $zero
     /* 356634 004564B4 2D204002 */  daddu      $a0, $s2, $zero
     /* 356638 004564B8 5000A627 */  addiu      $a2, $sp, 0x50
-    /* 35663C 004564BC 7C5C110C */  jal        func_004571F0
+    /* 35663C 004564BC 7C5C110C */  jal        ComputeTargetPos__18CTaskComplexWanderCFPC4CPedR7CVectorRC12CNodeAddress
     /* 356640 004564C0 1C004726 */   addiu     $a3, $s2, 0x1C
     /* 356644 004564C4 A4F20F0C */  jal        func_003FCA90
     /* 356648 004564C8 30000424 */   addiu     $a0, $zero, 0x30
@@ -199,7 +199,7 @@ glabel func_00456240
     /* 35667C 004564FC 59000010 */  b          .L00456664
     /* 356680 00456500 2D100002 */   daddu     $v0, $s0, $zero
   .L00456504:
-    /* 356684 00456504 5C5C110C */  jal        func_00457170
+    /* 356684 00456504 5C5C110C */  jal        ValidNodes__18CTaskComplexWanderCFv
     /* 356688 00456508 00000000 */   nop
     /* 35668C 0045650C 06004014 */  bnez       $v0, .L00456528
     /* 356690 00456510 2D204002 */   daddu     $a0, $s2, $zero
@@ -214,12 +214,12 @@ glabel func_00456240
     /* 3566B0 00456530 0F004010 */  beqz       $v0, .L00456570
     /* 3566B4 00456534 00000000 */   nop
     /* 3566B8 00456538 1800459A */  lwr        $a1, 0x18($s2)
-    /* 3566BC 0045653C 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 3566BC 0045653C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 3566C0 00456540 1C00469A */  lwr        $a2, 0x1C($s2)
     /* 3566C4 00456544 1B00458A */  lwl        $a1, 0x1B($s2)
     /* 3566C8 00456548 1F00468A */  lwl        $a2, 0x1F($s2)
-    /* 3566CC 0045654C 34AD070C */  jal        func_001EB4D0
-    /* 3566D0 00456550 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 3566CC 0045654C 34AD070C */  jal        TestForPedTrafficLight__9CPathFindF12CNodeAddress12CNodeAddress
+    /* 3566D0 00456550 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 3566D4 00456554 06004010 */  beqz       $v0, .L00456570
     /* 3566D8 00456558 2D204002 */   daddu     $a0, $s2, $zero
     /* 3566DC 0045655C 2D282002 */  daddu      $a1, $s1, $zero
@@ -233,12 +233,12 @@ glabel func_00456240
     /* 3566F8 00456578 10004010 */  beqz       $v0, .L004565BC
     /* 3566FC 0045657C 2D204002 */   daddu     $a0, $s2, $zero
     /* 356700 00456580 1800459A */  lwr        $a1, 0x18($s2)
-    /* 356704 00456584 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 356704 00456584 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 356708 00456588 1C00469A */  lwr        $a2, 0x1C($s2)
     /* 35670C 0045658C 1B00458A */  lwl        $a1, 0x1B($s2)
     /* 356710 00456590 1F00468A */  lwl        $a2, 0x1F($s2)
-    /* 356714 00456594 F0AE070C */  jal        func_001EBBC0
-    /* 356718 00456598 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 356714 00456594 F0AE070C */  jal        TestCrossesRoad__9CPathFindF12CNodeAddress12CNodeAddress
+    /* 356718 00456598 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 35671C 0045659C 06004010 */  beqz       $v0, .L004565B8
     /* 356720 004565A0 2D204002 */   daddu     $a0, $s2, $zero
     /* 356724 004565A4 2D282002 */  daddu      $a1, $s1, $zero
@@ -267,7 +267,7 @@ glabel func_00456240
     /* 356774 004565F4 4000398F */  lw         $t9, 0x40($t9)
     /* 356778 004565F8 09F82003 */  jalr       $t9
     /* 35677C 004565FC 10004926 */   addiu     $t1, $s2, 0x10
-    /* 356780 00456600 5C5C110C */  jal        func_00457170
+    /* 356780 00456600 5C5C110C */  jal        ValidNodes__18CTaskComplexWanderCFv
     /* 356784 00456604 2D204002 */   daddu     $a0, $s2, $zero
     /* 356788 00456608 07004010 */  beqz       $v0, .L00456628
     /* 35678C 0045660C 2D204002 */   daddu     $a0, $s2, $zero

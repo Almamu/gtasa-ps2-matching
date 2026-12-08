@@ -74,13 +74,13 @@ glabel func_003E7900
     /* 2E7B74 003E79F4 3800A48E */  lw         $a0, 0x38($s5)
     /* 2E7B78 003E79F8 03008010 */  beqz       $a0, .L003E7A08
     /* 2E7B7C 003E79FC 3800A526 */   addiu     $a1, $s5, 0x38
-    /* 2E7B80 003E7A00 74AE0B0C */  jal        func_002EB9D0
+    /* 2E7B80 003E7A00 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2E7B84 003E7A04 00000000 */   nop
   .L003E7A08:
     /* 2E7B88 003E7A08 3000A48E */  lw         $a0, 0x30($s5)
     /* 2E7B8C 003E7A0C 04008010 */  beqz       $a0, .L003E7A20
     /* 2E7B90 003E7A10 2D10A002 */   daddu     $v0, $s5, $zero
-    /* 2E7B94 003E7A14 74AE0B0C */  jal        func_002EB9D0
+    /* 2E7B94 003E7A14 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2E7B98 003E7A18 3000A526 */   addiu     $a1, $s5, 0x30
     /* 2E7B9C 003E7A1C 2D10A002 */  daddu      $v0, $s5, $zero
   .L003E7A20:

@@ -38,11 +38,11 @@ glabel func_002A9E10
     /* 1A9FF4 002A9E74 0C00438C */  lw         $v1, 0xC($v0)
     /* 1A9FF8 002A9E78 42006018 */  blez       $v1, .L002A9F84
     /* 1A9FFC 002A9E7C 80200300 */   sll       $a0, $v1, 2
-    /* 1AA000 002A9E80 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 1AA004 002A9E84 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1AA000 002A9E80 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1AA004 002A9E84 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1AA008 002A9E88 21186400 */  addu       $v1, $v1, $a0
     /* 1AA00C 002A9E8C 0000668C */  lw         $a2, 0x0($v1)
-    /* 1AA010 002A9E90 640F848F */  lw         $a0, %gp_rel(D_0066C154)($gp)
+    /* 1AA010 002A9E90 640F848F */  lw         $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 1AA014 002A9E94 0A00C584 */  lh         $a1, 0xA($a2)
     /* 1AA018 002A9E98 0400838C */  lw         $v1, 0x4($a0)
     /* 1AA01C 002A9E9C 21186500 */  addu       $v1, $v1, $a1

@@ -24,7 +24,7 @@ glabel func_001BE6E0
     /* BE88C 001BE70C 7C0380AF */  sw         $zero, %gp_rel(D_0066B56C)($gp)
     /* BE890 001BE710 800380AF */  sw         $zero, %gp_rel(D_0066B570)($gp)
     /* BE894 001BE714 840380AF */  sw         $zero, %gp_rel(D_0066B574)($gp)
-    /* BE898 001BE718 D240150C */  jal        func_00550348
+    /* BE898 001BE718 D240150C */  jal        rand
     /* BE89C 001BE71C 880380AF */   sw        $zero, %gp_rel(D_0066B578)($gp)
     /* BE8A0 001BE720 00008244 */  mtc1       $v0, $f0
     /* BE8A4 001BE724 1644033C */  lui        $v1, (0x44160000 >> 16)

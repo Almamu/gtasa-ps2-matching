@@ -12,9 +12,9 @@ nonmatching func_002E85F0, 0x148
 glabel func_002E85F0
     /* 1E8770 002E85F0 3C2C0400 */  dsll32     $a1, $a0, 16
     /* 1E8774 002E85F4 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 1E8778 002E85F8 8100043C */  lui        $a0, %hi(D_0080AF90)
+    /* 1E8778 002E85F8 8100043C */  lui        $a0, %hi(aGarages__8CGarages)
     /* 1E877C 002E85FC C0180500 */  sll        $v1, $a1, 3
-    /* 1E8780 002E8600 90AF8424 */  addiu      $a0, $a0, %lo(D_0080AF90)
+    /* 1E8780 002E8600 90AF8424 */  addiu      $a0, $a0, %lo(aGarages__8CGarages)
     /* 1E8784 002E8604 21286500 */  addu       $a1, $v1, $a1
     /* 1E8788 002E8608 01000330 */  andi       $v1, $zero, 0x1
     /* 1E878C 002E860C 40300300 */  sll        $a2, $v1, 1

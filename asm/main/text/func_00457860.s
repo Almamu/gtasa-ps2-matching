@@ -31,7 +31,7 @@ glabel func_00457860
     /* 357A28 004578A8 0C000010 */  b          .L004578DC
     /* 357A2C 004578AC 2000BFDF */   ld        $ra, 0x20($sp)
   .L004578B0:
-    /* 357A30 004578B0 E45D110C */  jal        func_00457790
+    /* 357A30 004578B0 E45D110C */  jal        QuitIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 357A34 004578B4 2D280002 */   daddu     $a1, $s0, $zero
     /* 357A38 004578B8 B0040592 */  lbu        $a1, 0x4B0($s0)
     /* 357A3C 004578BC 01000230 */  andi       $v0, $zero, 0x1

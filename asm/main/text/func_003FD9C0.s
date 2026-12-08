@@ -16,7 +16,7 @@ glabel func_003FD9C0
     /* 2FDB4C 003FD9CC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FDB50 003FD9D0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FDB54 003FD9D4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2FDB58 003FD9D8 BC2A040C */  jal        func_0010AAF0
+    /* 2FDB58 003FD9D8 BC2A040C */  jal        GetNode__21CAnimBlendAssociationFi
     /* 2FDB5C 003FD9DC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2FDB60 003FD9E0 00608044 */  mtc1       $zero, $f12
     /* 2FDB64 003FD9E4 2D204000 */  daddu      $a0, $v0, $zero

@@ -15,7 +15,7 @@ glabel func_004366F0
     /* 336878 004366F8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 33687C 004366FC 1000468C */  lw         $a2, 0x10($v0)
     /* 336880 00436700 0C00478C */  lw         $a3, 0xC($v0)
-    /* 336884 00436704 FC0A110C */  jal        func_00442BF0
+    /* 336884 00436704 FC0A110C */  jal        ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendAssociation
     /* 336888 00436708 1800848C */   lw        $a0, 0x18($a0)
     /* 33688C 0043670C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 336890 00436710 01000224 */  addiu      $v0, $zero, 0x1

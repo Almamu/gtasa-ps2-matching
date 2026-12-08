@@ -35,25 +35,25 @@ glabel func_001ADF30
     /* AE108 001ADF88 00000000 */   nop
     /* AE10C 001ADF8C 00000000 */  nop
   jlabel .L001ADF90
-    /* AE110 001ADF90 1003838F */  lw         $v1, %gp_rel(D_0066B500)($gp)
+    /* AE110 001ADF90 1003838F */  lw         $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
     /* AE114 001ADF94 01006324 */  addiu      $v1, $v1, 0x1
     /* AE118 001ADF98 5B000010 */  b          .L001AE108
-    /* AE11C 001ADF9C 100383AF */   sw        $v1, %gp_rel(D_0066B500)($gp)
+    /* AE11C 001ADF9C 100383AF */   sw        $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
   jlabel .L001ADFA0
-    /* AE120 001ADFA0 1403838F */  lw         $v1, %gp_rel(D_0066B504)($gp)
+    /* AE120 001ADFA0 1403838F */  lw         $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
     /* AE124 001ADFA4 01006324 */  addiu      $v1, $v1, 0x1
     /* AE128 001ADFA8 57000010 */  b          .L001AE108
-    /* AE12C 001ADFAC 140383AF */   sw        $v1, %gp_rel(D_0066B504)($gp)
+    /* AE12C 001ADFAC 140383AF */   sw        $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
   jlabel .L001ADFB0
-    /* AE130 001ADFB0 1803838F */  lw         $v1, %gp_rel(D_0066B508)($gp)
+    /* AE130 001ADFB0 1803838F */  lw         $v1, %gp_rel(ms_nNumCop__11CPopulation)($gp)
     /* AE134 001ADFB4 01006324 */  addiu      $v1, $v1, 0x1
     /* AE138 001ADFB8 53000010 */  b          .L001AE108
-    /* AE13C 001ADFBC 180383AF */   sw        $v1, %gp_rel(D_0066B508)($gp)
+    /* AE13C 001ADFBC 180383AF */   sw        $v1, %gp_rel(ms_nNumCop__11CPopulation)($gp)
   jlabel .L001ADFC0
-    /* AE140 001ADFC0 1C03838F */  lw         $v1, %gp_rel(D_0066B50C)($gp)
+    /* AE140 001ADFC0 1C03838F */  lw         $v1, %gp_rel(ms_nNumEmergency__11CPopulation)($gp)
     /* AE144 001ADFC4 01006324 */  addiu      $v1, $v1, 0x1
     /* AE148 001ADFC8 4F000010 */  b          .L001AE108
-    /* AE14C 001ADFCC 1C0383AF */   sw        $v1, %gp_rel(D_0066B50C)($gp)
+    /* AE14C 001ADFCC 1C0383AF */   sw        $v1, %gp_rel(ms_nNumEmergency__11CPopulation)($gp)
   jlabel .L001ADFD0
     /* AE150 001ADFD0 6A00033C */  lui        $v1, %hi(D_006A1744)
     /* AE154 001ADFD4 44176324 */  addiu      $v1, $v1, %lo(D_006A1744)
@@ -69,15 +69,15 @@ glabel func_001ADF30
     /* AE178 001ADFF8 43000010 */  b          .L001AE108
     /* AE17C 001ADFFC 200383AF */   sw        $v1, %gp_rel(D_0066B510)($gp)
   jlabel .L001AE000
-    /* AE180 001AE000 1003838F */  lw         $v1, %gp_rel(D_0066B500)($gp)
+    /* AE180 001AE000 1003838F */  lw         $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
     /* AE184 001AE004 01006324 */  addiu      $v1, $v1, 0x1
     /* AE188 001AE008 3F000010 */  b          .L001AE108
-    /* AE18C 001AE00C 100383AF */   sw        $v1, %gp_rel(D_0066B500)($gp)
+    /* AE18C 001AE00C 100383AF */   sw        $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
   jlabel .L001AE010
-    /* AE190 001AE010 1403838F */  lw         $v1, %gp_rel(D_0066B504)($gp)
+    /* AE190 001AE010 1403838F */  lw         $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
     /* AE194 001AE014 01006324 */  addiu      $v1, $v1, 0x1
     /* AE198 001AE018 3B000010 */  b          .L001AE108
-    /* AE19C 001AE01C 140383AF */   sw        $v1, %gp_rel(D_0066B504)($gp)
+    /* AE19C 001AE01C 140383AF */   sw        $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
   .L001AE020:
     /* AE1A0 001AE020 AC048690 */  lbu        $a2, 0x4AC($a0)
     /* AE1A4 001AE024 7C1F0600 */  dsll32     $v1, $a2, 29
@@ -102,25 +102,25 @@ glabel func_001ADF30
     /* AE1F0 001AE070 00000000 */   nop
     /* AE1F4 001AE074 00000000 */  nop
   jlabel .L001AE078
-    /* AE1F8 001AE078 1003838F */  lw         $v1, %gp_rel(D_0066B500)($gp)
+    /* AE1F8 001AE078 1003838F */  lw         $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
     /* AE1FC 001AE07C FFFF6324 */  addiu      $v1, $v1, -0x1
     /* AE200 001AE080 21000010 */  b          .L001AE108
-    /* AE204 001AE084 100383AF */   sw        $v1, %gp_rel(D_0066B500)($gp)
+    /* AE204 001AE084 100383AF */   sw        $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
   jlabel .L001AE088
-    /* AE208 001AE088 1403838F */  lw         $v1, %gp_rel(D_0066B504)($gp)
+    /* AE208 001AE088 1403838F */  lw         $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
     /* AE20C 001AE08C FFFF6324 */  addiu      $v1, $v1, -0x1
     /* AE210 001AE090 1D000010 */  b          .L001AE108
-    /* AE214 001AE094 140383AF */   sw        $v1, %gp_rel(D_0066B504)($gp)
+    /* AE214 001AE094 140383AF */   sw        $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
   jlabel .L001AE098
-    /* AE218 001AE098 1803838F */  lw         $v1, %gp_rel(D_0066B508)($gp)
+    /* AE218 001AE098 1803838F */  lw         $v1, %gp_rel(ms_nNumCop__11CPopulation)($gp)
     /* AE21C 001AE09C FFFF6324 */  addiu      $v1, $v1, -0x1
     /* AE220 001AE0A0 19000010 */  b          .L001AE108
-    /* AE224 001AE0A4 180383AF */   sw        $v1, %gp_rel(D_0066B508)($gp)
+    /* AE224 001AE0A4 180383AF */   sw        $v1, %gp_rel(ms_nNumCop__11CPopulation)($gp)
   jlabel .L001AE0A8
-    /* AE228 001AE0A8 1C03838F */  lw         $v1, %gp_rel(D_0066B50C)($gp)
+    /* AE228 001AE0A8 1C03838F */  lw         $v1, %gp_rel(ms_nNumEmergency__11CPopulation)($gp)
     /* AE22C 001AE0AC FFFF6324 */  addiu      $v1, $v1, -0x1
     /* AE230 001AE0B0 15000010 */  b          .L001AE108
-    /* AE234 001AE0B4 1C0383AF */   sw        $v1, %gp_rel(D_0066B50C)($gp)
+    /* AE234 001AE0B4 1C0383AF */   sw        $v1, %gp_rel(ms_nNumEmergency__11CPopulation)($gp)
   jlabel .L001AE0B8
     /* AE238 001AE0B8 6A00033C */  lui        $v1, %hi(D_006A1744)
     /* AE23C 001AE0BC 44176324 */  addiu      $v1, $v1, %lo(D_006A1744)
@@ -136,14 +136,14 @@ glabel func_001ADF30
     /* AE260 001AE0E0 09000010 */  b          .L001AE108
     /* AE264 001AE0E4 200383AF */   sw        $v1, %gp_rel(D_0066B510)($gp)
   jlabel .L001AE0E8
-    /* AE268 001AE0E8 1003838F */  lw         $v1, %gp_rel(D_0066B500)($gp)
+    /* AE268 001AE0E8 1003838F */  lw         $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
     /* AE26C 001AE0EC FFFF6324 */  addiu      $v1, $v1, -0x1
     /* AE270 001AE0F0 05000010 */  b          .L001AE108
-    /* AE274 001AE0F4 100383AF */   sw        $v1, %gp_rel(D_0066B500)($gp)
+    /* AE274 001AE0F4 100383AF */   sw        $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
   jlabel .L001AE0F8
-    /* AE278 001AE0F8 1403838F */  lw         $v1, %gp_rel(D_0066B504)($gp)
+    /* AE278 001AE0F8 1403838F */  lw         $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
     /* AE27C 001AE0FC FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* AE280 001AE100 140383AF */  sw         $v1, %gp_rel(D_0066B504)($gp)
+    /* AE280 001AE100 140383AF */  sw         $v1, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
     /* AE284 001AE104 00000000 */  nop
   jlabel .L001AE108
     /* AE288 001AE108 0800E003 */  jr         $ra

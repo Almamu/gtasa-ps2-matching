@@ -20,16 +20,16 @@ glabel func_00897A60
     /* A0FC 00897A7C C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* A100 00897A80 B1000424 */   addiu     $a0, $zero, 0xB1
     /* A104 00897A84 00608044 */  mtc1       $zero, $f12
-    /* A108 00897A88 004C0B0C */  jal        func_002D3000
+    /* A108 00897A88 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* A10C 00897A8C B0000424 */   addiu     $a0, $zero, 0xB0
-    /* A110 00897A90 8000043C */  lui        $a0, %hi(D_00802260)
+    /* A110 00897A90 8000043C */  lui        $a0, %hi(StatTypesFloat__6CStats)
     /* A114 00897A94 48010524 */  addiu      $a1, $zero, 0x148
     /* A118 00897A98 2039220C */  jal        func_0088E480
-    /* A11C 00897A9C 60228424 */   addiu     $a0, $a0, %lo(D_00802260)
-    /* A120 00897AA0 8000043C */  lui        $a0, %hi(D_008023B0)
+    /* A11C 00897A9C 60228424 */   addiu     $a0, $a0, %lo(StatTypesFloat__6CStats)
+    /* A120 00897AA0 8000043C */  lui        $a0, %hi(StatTypesInt__6CStats)
     /* A124 00897AA4 7C030524 */  addiu      $a1, $zero, 0x37C
     /* A128 00897AA8 2039220C */  jal        func_0088E480
-    /* A12C 00897AAC B0238424 */   addiu     $a0, $a0, %lo(D_008023B0)
+    /* A12C 00897AAC B0238424 */   addiu     $a0, $a0, %lo(StatTypesInt__6CStats)
     /* A130 00897AB0 8000043C */  lui        $a0, %hi(D_00802820)
     /* A134 00897AB4 80000524 */  addiu      $a1, $zero, 0x80
     /* A138 00897AB8 2039220C */  jal        func_0088E480

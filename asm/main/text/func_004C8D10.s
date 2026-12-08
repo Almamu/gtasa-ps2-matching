@@ -172,7 +172,7 @@ glabel func_004C8D10
     /* 3C90E0 004C8F60 00000000 */   nop
     /* 3C90E4 004C8F64 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 3C90E8 004C8F68 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 3C90EC 004C8F6C 0AED140C */  jal        func_0053B428
+    /* 3C90EC 004C8F6C 0AED140C */  jal        atan2f
     /* 3C90F0 004C8F70 07030046 */   neg.s     $f12, $f0
     /* 3C90F4 004C8F74 03000010 */  b          .L004C8F84
     /* 3C90F8 004C8F78 80B50046 */   add.s     $f22, $f22, $f0

@@ -98,7 +98,7 @@ glabel func_0024FC10
     /* 14FEDC 0024FD5C 00000000 */  nop
   .L0024FD60:
     /* 14FEE0 0024FD60 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 14FEE4 0024FD64 E83A040C */  jal        func_0010EBA0
+    /* 14FEE4 0024FD64 E83A040C */  jal        __dt__7CMatrixFv
     /* 14FEE8 0024FD68 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 14FEEC 0024FD6C 2D102002 */  daddu      $v0, $s1, $zero
     /* 14FEF0 0024FD70 4000BFDF */  ld         $ra, 0x40($sp)

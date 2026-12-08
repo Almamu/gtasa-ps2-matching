@@ -49,7 +49,7 @@ glabel func_004CE290
     /* 3CE498 004CE318 02001224 */   addiu     $s2, $zero, 0x2
     /* 3CE49C 004CE31C 00000000 */  nop
   .L004CE320:
-    /* 3CE4A0 004CE320 1073060C */  jal        func_0019CC40
+    /* 3CE4A0 004CE320 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CE4A4 004CE324 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CE4A8 004CE328 03004010 */  beqz       $v0, .L004CE338
     /* 3CE4AC 004CE32C 00000000 */   nop

@@ -39,7 +39,7 @@ glabel func_003C7E60
     /* 2C8048 003C7EC8 1000A0E4 */  swc1       $f0, 0x10($a1)
     /* 2C804C 003C7ECC 240080C4 */  lwc1       $f0, 0x24($a0)
     /* 2C8050 003C7ED0 1400A0E4 */  swc1       $f0, 0x14($a1)
-    /* 2C8054 003C7ED4 C005040C */  jal        func_00101700
+    /* 2C8054 003C7ED4 C005040C */  jal        __nw__FUi
     /* 2C8058 003C7ED8 20000424 */   addiu     $a0, $zero, 0x20
     /* 2C805C 003C7EDC 2D804000 */  daddu      $s0, $v0, $zero
     /* 2C8060 003C7EE0 05000012 */  beqz       $s0, .L003C7EF8

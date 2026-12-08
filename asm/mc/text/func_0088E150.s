@@ -219,7 +219,7 @@ glabel func_0088E150
     /* A98 0088E418 8A00053C */  lui        $a1, %hi(D_00898F00)
     /* A9C 0088E41C 2000A427 */  addiu      $a0, $sp, 0x20
     /* AA0 0088E420 008FA524 */  addiu      $a1, $a1, %lo(D_00898F00)
-    /* AA4 0088E424 0444150C */  jal        func_00551010
+    /* AA4 0088E424 0444150C */  jal        sprintf
     /* AA8 0088E428 9000A627 */   addiu     $a2, $sp, 0x90
     /* AAC 0088E42C 10000010 */  b          .L0088E470
     /* AB0 0088E430 00000000 */   nop
@@ -228,7 +228,7 @@ glabel func_0088E150
     /* AB8 0088E438 8A00053C */  lui        $a1, %hi(D_00898F20)
     /* ABC 0088E43C 2000A427 */  addiu      $a0, $sp, 0x20
     /* AC0 0088E440 208FA524 */  addiu      $a1, $a1, %lo(D_00898F20)
-    /* AC4 0088E444 0444150C */  jal        func_00551010
+    /* AC4 0088E444 0444150C */  jal        sprintf
     /* AC8 0088E448 9000A627 */   addiu     $a2, $sp, 0x90
     /* ACC 0088E44C 08000010 */  b          .L0088E470
     /* AD0 0088E450 00000000 */   nop
@@ -237,7 +237,7 @@ glabel func_0088E150
     /* AD8 0088E458 8A00053C */  lui        $a1, %hi(D_00898F40)
     /* ADC 0088E45C 2000A427 */  addiu      $a0, $sp, 0x20
     /* AE0 0088E460 408FA524 */  addiu      $a1, $a1, %lo(D_00898F40)
-    /* AE4 0088E464 0444150C */  jal        func_00551010
+    /* AE4 0088E464 0444150C */  jal        sprintf
     /* AE8 0088E468 9000A627 */   addiu     $a2, $sp, 0x90
     /* AEC 0088E46C 00000000 */  nop
   .L0088E470:

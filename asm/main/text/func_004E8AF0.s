@@ -58,7 +58,7 @@ glabel func_004E8AF0
     /* 3E8D24 004E8BA4 3800848E */  lw         $a0, 0x38($s4)
     /* 3E8D28 004E8BA8 03008010 */  beqz       $a0, .L004E8BB8
     /* 3E8D2C 004E8BAC 38008526 */   addiu     $a1, $s4, 0x38
-    /* 3E8D30 004E8BB0 74AE0B0C */  jal        func_002EB9D0
+    /* 3E8D30 004E8BB0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3E8D34 004E8BB4 00000000 */   nop
   .L004E8BB8:
     /* 3E8D38 004E8BB8 2D108002 */  daddu      $v0, $s4, $zero

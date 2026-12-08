@@ -16,13 +16,13 @@ glabel func_001EA6F0
     /* EA87C 001EA6FC 0000B07F */  sq         $s0, 0x0($sp)
     /* EA880 001EA700 2600AA27 */  addiu      $t2, $sp, 0x26
     /* EA884 001EA704 6500103C */  lui        $s0, %hi(jtbl_0064C5D0)
-    /* EA888 001EA708 6A00093C */  lui        $t1, %hi(D_006A6280)
+    /* EA888 001EA708 6A00093C */  lui        $t1, %hi(ThePaths)
     /* EA88C 001EA70C 2400A227 */  addiu      $v0, $sp, 0x24
     /* EA890 001EA710 D0C51026 */  addiu      $s0, $s0, %lo(jtbl_0064C5D0)
     /* EA894 001EA714 2C00A827 */  addiu      $t0, $sp, 0x2C
     /* EA898 001EA718 2000A727 */  addiu      $a3, $sp, 0x20
     /* EA89C 001EA71C 2800A327 */  addiu      $v1, $sp, 0x28
-    /* EA8A0 001EA720 80622925 */  addiu      $t1, $t1, %lo(D_006A6280)
+    /* EA8A0 001EA720 80622925 */  addiu      $t1, $t1, %lo(ThePaths)
     /* EA8A4 001EA724 00000000 */  nop
   .L001EA728:
     /* EA8A8 001EA728 1800AC90 */  lbu        $t4, 0x18($a1)

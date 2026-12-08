@@ -11,9 +11,9 @@ nonmatching func_008961C0, 0x578
 
 glabel func_008961C0
     /* 8840 008961C0 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 8844 008961C4 6B00053C */  lui        $a1, %hi(D_006B20F0)
+    /* 8844 008961C4 6B00053C */  lui        $a1, %hi(ScriptSpace__11CTheScripts)
     /* 8848 008961C8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 884C 008961CC F020A524 */  addiu      $a1, $a1, %lo(D_006B20F0)
+    /* 884C 008961CC F020A524 */  addiu      $a1, $a1, %lo(ScriptSpace__11CTheScripts)
     /* 8850 008961D0 2000B27F */  sq         $s2, 0x20($sp)
     /* 8854 008961D4 5C00A227 */  addiu      $v0, $sp, 0x5C
     /* 8858 008961D8 1000B17F */  sq         $s1, 0x10($sp)
@@ -57,8 +57,8 @@ glabel func_008961C0
     /* 88F0 00896270 0B000010 */  b          .L008962A0
     /* 88F4 00896274 2D800000 */   daddu     $s0, $zero, $zero
   .L00896278:
-    /* 88F8 00896278 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* 88FC 0089627C F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* 88F8 00896278 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* 88FC 0089627C F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 8900 00896280 00C80534 */  ori        $a1, $zero, 0xC800
     /* 8904 00896284 2039220C */  jal        func_0088E480
     /* 8908 00896288 21205000 */   addu      $a0, $v0, $s0
@@ -71,9 +71,9 @@ glabel func_008961C0
     /* 8920 008962A0 01C80134 */  ori        $at, $zero, 0xC801
     /* 8924 008962A4 2A082102 */  slt        $at, $s1, $at
     /* 8928 008962A8 F3FF2010 */  beqz       $at, .L00896278
-    /* 892C 008962AC 6B00023C */   lui       $v0, %hi(D_006B20F0)
+    /* 892C 008962AC 6B00023C */   lui       $v0, %hi(ScriptSpace__11CTheScripts)
     /* 8930 008962B0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 8934 008962B4 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* 8934 008962B4 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 8938 008962B8 2039220C */  jal        func_0088E480
     /* 893C 008962BC 21205000 */   addu      $a0, $v0, $s0
     /* 8940 008962C0 0B000010 */  b          .L008962F0
@@ -92,7 +92,7 @@ glabel func_008961C0
   .L008962F0:
     /* 8970 008962F0 4600422E */  sltiu      $v0, $s2, 0x46
     /* 8974 008962F4 F4FF4014 */  bnez       $v0, .L008962C8
-    /* 8978 008962F8 20048427 */   addiu     $a0, $gp, %gp_rel(D_0066B610)
+    /* 8978 008962F8 20048427 */   addiu     $a0, $gp, %gp_rel(OnAMissionFlag__11CTheScripts)
     /* 897C 008962FC 2039220C */  jal        func_0088E480
     /* 8980 00896300 04000524 */   addiu     $a1, $zero, 0x4
     /* 8984 00896304 24048427 */  addiu      $a0, $gp, %gp_rel(D_0066B614)
@@ -103,9 +103,9 @@ glabel func_008961C0
   .L00896318:
     /* 8998 00896318 40101200 */  sll        $v0, $s2, 1
     /* 899C 0089631C 21185200 */  addu       $v1, $v0, $s2
-    /* 89A0 00896320 7000023C */  lui        $v0, %hi(D_006FCEE0)
+    /* 89A0 00896320 7000023C */  lui        $v0, %hi(BuildingSwapArray__11CTheScripts)
     /* 89A4 00896324 80180300 */  sll        $v1, $v1, 2
-    /* 89A8 00896328 E0CE4224 */  addiu      $v0, $v0, %lo(D_006FCEE0)
+    /* 89A8 00896328 E0CE4224 */  addiu      $v0, $v0, %lo(BuildingSwapArray__11CTheScripts)
     /* 89AC 0089632C 21184300 */  addu       $v1, $v0, $v1
     /* 89B0 00896330 0000628C */  lw         $v0, 0x0($v1)
     /* 89B4 00896334 0A004010 */  beqz       $v0, .L00896360
@@ -130,18 +130,18 @@ glabel func_008961C0
     /* 89F8 00896378 2039220C */  jal        func_0088E480
     /* 89FC 0089637C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8A00 00896380 40181200 */  sll        $v1, $s2, 1
-    /* 8A04 00896384 7000023C */  lui        $v0, %hi(D_006FCEE0)
+    /* 8A04 00896384 7000023C */  lui        $v0, %hi(BuildingSwapArray__11CTheScripts)
     /* 8A08 00896388 21187200 */  addu       $v1, $v1, $s2
-    /* 8A0C 0089638C E0CE4224 */  addiu      $v0, $v0, %lo(D_006FCEE0)
+    /* 8A0C 0089638C E0CE4224 */  addiu      $v0, $v0, %lo(BuildingSwapArray__11CTheScripts)
     /* 8A10 00896390 80180300 */  sll        $v1, $v1, 2
     /* 8A14 00896394 04000524 */  addiu      $a1, $zero, 0x4
     /* 8A18 00896398 21104300 */  addu       $v0, $v0, $v1
     /* 8A1C 0089639C 2039220C */  jal        func_0088E480
     /* 8A20 008963A0 04004424 */   addiu     $a0, $v0, 0x4
     /* 8A24 008963A4 40181200 */  sll        $v1, $s2, 1
-    /* 8A28 008963A8 7000023C */  lui        $v0, %hi(D_006FCEE0)
+    /* 8A28 008963A8 7000023C */  lui        $v0, %hi(BuildingSwapArray__11CTheScripts)
     /* 8A2C 008963AC 21187200 */  addu       $v1, $v1, $s2
-    /* 8A30 008963B0 E0CE4224 */  addiu      $v0, $v0, %lo(D_006FCEE0)
+    /* 8A30 008963B0 E0CE4224 */  addiu      $v0, $v0, %lo(BuildingSwapArray__11CTheScripts)
     /* 8A34 008963B4 80180300 */  sll        $v1, $v1, 2
     /* 8A38 008963B8 04000524 */  addiu      $a1, $zero, 0x4
     /* 8A3C 008963BC 21104300 */  addu       $v0, $v0, $v1
@@ -157,9 +157,9 @@ glabel func_008961C0
     /* 8A60 008963E0 2D900000 */   daddu     $s2, $zero, $zero
     /* 8A64 008963E4 00000000 */  nop
   .L008963E8:
-    /* 8A68 008963E8 7000023C */  lui        $v0, %hi(D_006FD010)
+    /* 8A68 008963E8 7000023C */  lui        $v0, %hi(InvisibilitySettingArray__11CTheScripts)
     /* 8A6C 008963EC 80181200 */  sll        $v1, $s2, 2
-    /* 8A70 008963F0 10D04224 */  addiu      $v0, $v0, %lo(D_006FD010)
+    /* 8A70 008963F0 10D04224 */  addiu      $v0, $v0, %lo(InvisibilitySettingArray__11CTheScripts)
     /* 8A74 008963F4 21284300 */  addu       $a1, $v0, $v1
     /* 8A78 008963F8 0000A28C */  lw         $v0, 0x0($a1)
     /* 8A7C 008963FC 28004010 */  beqz       $v0, .L008964A0
@@ -225,9 +225,9 @@ glabel func_008961C0
     /* 8B58 008964D8 2D900000 */   daddu     $s2, $zero, $zero
     /* 8B5C 008964DC 00000000 */  nop
   .L008964E0:
-    /* 8B60 008964E0 7000023C */  lui        $v0, %hi(D_006FD100)
+    /* 8B60 008964E0 7000023C */  lui        $v0, %hi(VehicleModelsBlockedByScript__11CTheScripts)
     /* 8B64 008964E4 80181200 */  sll        $v1, $s2, 2
-    /* 8B68 008964E8 00D14224 */  addiu      $v0, $v0, %lo(D_006FD100)
+    /* 8B68 008964E8 00D14224 */  addiu      $v0, $v0, %lo(VehicleModelsBlockedByScript__11CTheScripts)
     /* 8B6C 008964EC 04000524 */  addiu      $a1, $zero, 0x4
     /* 8B70 008964F0 2039220C */  jal        func_0088E480
     /* 8B74 008964F4 21204300 */   addu      $a0, $v0, $v1
@@ -337,7 +337,7 @@ glabel func_008961C0
     /* 8CE8 00896668 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 8CEC 0089666C 28008314 */  bne        $a0, $v1, .L00896710
     /* 8CF0 00896670 2D202002 */   daddu     $a0, $s1, $zero
-    /* 8CF4 00896674 64E7070C */  jal        func_001F9D90
+    /* 8CF4 00896674 64E7070C */  jal        GetScriptIndexFromPointer__11CTheScriptsFP14CRunningScript
     /* 8CF8 00896678 00000000 */   nop
     /* 8CFC 0089667C 5E00A2A7 */  sh         $v0, 0x5E($sp)
     /* 8D00 00896680 5E00A427 */  addiu      $a0, $sp, 0x5E
@@ -347,8 +347,8 @@ glabel func_008961C0
     /* 8D10 00896690 2039220C */  jal        func_0088E480
     /* 8D14 00896694 E0000524 */   addiu     $a1, $zero, 0xE0
     /* 8D18 00896698 1400238E */  lw         $v1, 0x14($s1)
-    /* 8D1C 0089669C 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* 8D20 008966A0 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* 8D1C 0089669C 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* 8D20 008966A0 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 8D24 008966A4 4400A427 */  addiu      $a0, $sp, 0x44
     /* 8D28 008966A8 04000524 */  addiu      $a1, $zero, 0x4
     /* 8D2C 008966AC 23106200 */  subu       $v0, $v1, $v0
@@ -366,8 +366,8 @@ glabel func_008961C0
     /* 8D58 008966D8 4400A0AF */   sw        $zero, 0x44($sp)
     /* 8D5C 008966DC 00000000 */  nop
   .L008966E0:
-    /* 8D60 008966E0 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* 8D64 008966E4 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* 8D60 008966E0 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* 8D64 008966E4 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 8D68 008966E8 23106200 */  subu       $v0, $v1, $v0
     /* 8D6C 008966EC 4400A2AF */  sw         $v0, 0x44($sp)
   .L008966F0:

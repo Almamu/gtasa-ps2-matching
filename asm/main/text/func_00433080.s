@@ -25,7 +25,7 @@ glabel func_00433080
     /* 333230 004330B0 0C00448E */  lw         $a0, 0xC($s2)
     /* 333234 004330B4 0A008010 */  beqz       $a0, .L004330E0
     /* 333238 004330B8 01000224 */   addiu     $v0, $zero, 0x1
-    /* 33323C 004330BC 7C05110C */  jal        func_004415F0
+    /* 33323C 004330BC 7C05110C */  jal        IsVehicleHealthy__13CCarEnterExitFRC8CVehicle
     /* 333240 004330C0 00000000 */   nop
     /* 333244 004330C4 05004010 */  beqz       $v0, .L004330DC
     /* 333248 004330C8 2D202002 */   daddu     $a0, $s1, $zero

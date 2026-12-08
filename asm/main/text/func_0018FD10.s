@@ -90,16 +90,16 @@ glabel func_0018FD10
     /* 8FFC0 0018FE40 FAFF4014 */  bnez       $v0, .L0018FE2C
     /* 8FFC4 0018FE44 00000000 */   nop
     /* 8FFC8 0018FE48 44050426 */  addiu      $a0, $s0, 0x544
-    /* 8FFCC 0018FE4C 50CB0A0C */  jal        func_002B2D40
+    /* 8FFCC 0018FE4C 50CB0A0C */  jal        __ct__6CPedIKFP4CPed
     /* 8FFD0 0018FE50 2D280002 */   daddu     $a1, $s0, $zero
     /* 8FFD4 0018FE54 C842023C */  lui        $v0, (0x42C80000 >> 16)
-    /* 8FFD8 0018FE58 1900053C */  lui        $a1, %hi(func_00190AA0)
+    /* 8FFD8 0018FE58 1900053C */  lui        $a1, %hi(__ct__7CWeaponFv)
     /* 8FFDC 0018FE5C 800502AE */  sw         $v0, 0x580($s0)
     /* 8FFE0 0018FE60 1600063C */  lui        $a2, %hi(func_00159510)
     /* 8FFE4 0018FE64 840502AE */  sw         $v0, 0x584($s0)
     /* 8FFE8 0018FE68 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 8FFEC 0018FE6C 880500AE */  sw         $zero, 0x588($s0)
-    /* 8FFF0 0018FE70 A00AA524 */  addiu      $a1, $a1, %lo(func_00190AA0)
+    /* 8FFF0 0018FE70 A00AA524 */  addiu      $a1, $a1, %lo(__ct__7CWeaponFv)
     /* 8FFF4 0018FE74 1095C624 */  addiu      $a2, $a2, %lo(func_00159510)
     /* 8FFF8 0018FE78 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 8FFFC 0018FE7C 0D000824 */  addiu      $t0, $zero, 0xD
@@ -256,7 +256,7 @@ glabel func_0018FD10
     /* 90258 001900D8 A6040292 */  lbu        $v0, 0x4A6($s0)
     /* 9025C 001900DC 24105300 */  and        $v0, $v0, $s3
     /* 90260 001900E0 25105400 */  or         $v0, $v0, $s4
-    /* 90264 001900E4 D240150C */  jal        func_00550348
+    /* 90264 001900E4 D240150C */  jal        rand
     /* 90268 001900E8 A60402A2 */   sb        $v0, 0x4A6($s0)
     /* 9026C 001900EC A6040492 */  lbu        $a0, 0x4A6($s0)
     /* 90270 001900F0 01001330 */  andi       $s3, $zero, 0x1
@@ -747,7 +747,7 @@ glabel func_0018FD10
     /* 909FC 0019087C CC0700AE */  sw         $zero, 0x7CC($s0)
     /* 90A00 00190880 9C05040C */  jal        func_00101670
     /* 90A04 00190884 D80702AE */   sw        $v0, 0x7D8($s0)
-    /* 90A08 00190888 C005040C */  jal        func_00101700
+    /* 90A08 00190888 C005040C */  jal        __nw__FUi
     /* 90A0C 0019088C 94020424 */   addiu     $a0, $zero, 0x294
     /* 90A10 00190890 03004010 */  beqz       $v0, .L001908A0
     /* 90A14 00190894 2D204000 */   daddu     $a0, $v0, $zero
@@ -757,7 +757,7 @@ glabel func_0018FD10
     /* 90A20 001908A0 B40402AE */  sw         $v0, 0x4B4($s0)
     /* 90A24 001908A4 B005040C */  jal        func_001016C0
     /* 90A28 001908A8 B80400AE */   sw        $zero, 0x4B8($s0)
-    /* 90A2C 001908AC 1073060C */  jal        func_0019CC40
+    /* 90A2C 001908AC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 90A30 001908B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 90A34 001908B4 0D004014 */  bnez       $v0, .L001908EC
     /* 90A38 001908B8 20000424 */   addiu     $a0, $zero, 0x20
@@ -784,7 +784,7 @@ glabel func_0018FD10
     /* 90A84 00190904 00608344 */  mtc1       $v1, $f12
     /* 90A88 00190908 2D280000 */  daddu      $a1, $zero, $zero
     /* 90A8C 0019090C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 90A90 00190910 F062100C */  jal        func_00418BC0
+    /* 90A90 00190910 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 90A94 00190914 2D380000 */   daddu     $a3, $zero, $zero
     /* 90A98 00190918 2D284000 */  daddu      $a1, $v0, $zero
   .L0019091C:
@@ -816,7 +816,7 @@ glabel func_0018FD10
     /* 90B00 00190980 0FD82290 */  lbu        $v0, %lo(D_0088D80F)($at)
     /* 90B04 00190984 21004010 */  beqz       $v0, .L00190A0C
     /* 90B08 00190988 2D100002 */   daddu     $v0, $s0, $zero
-    /* 90B0C 0019098C 1073060C */  jal        func_0019CC40
+    /* 90B0C 0019098C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 90B10 00190990 2D200002 */   daddu     $a0, $s0, $zero
     /* 90B14 00190994 1C004014 */  bnez       $v0, .L00190A08
     /* 90B18 00190998 2D200000 */   daddu     $a0, $zero, $zero
@@ -826,7 +826,7 @@ glabel func_0018FD10
     /* 90B28 001909A8 18050426 */  addiu      $a0, $s0, 0x518
     /* 90B2C 001909AC 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 90B30 001909B0 04000524 */   addiu     $a1, $zero, 0x4
-    /* 90B34 001909B4 4C90090C */  jal        func_00264130
+    /* 90B34 001909B4 4C90090C */  jal        FindPlayerPed__Fi
     /* 90B38 001909B8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 90B3C 001909BC 2D284000 */  daddu      $a1, $v0, $zero
     /* 90B40 001909C0 D89C0F0C */  jal        func_003E7360

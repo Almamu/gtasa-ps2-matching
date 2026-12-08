@@ -18,7 +18,7 @@ glabel func_003E8DC0
     /* 2E8F54 003E8DD4 1400848C */  lw         $a0, 0x14($a0)
     /* 2E8F58 003E8DD8 32008010 */  beqz       $a0, .L003E8EA4
     /* 2E8F5C 003E8DDC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2E8F60 003E8DE0 1073060C */  jal        func_0019CC40
+    /* 2E8F60 003E8DE0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E8F64 003E8DE4 00000000 */   nop
     /* 2E8F68 003E8DE8 2E004010 */  beqz       $v0, .L003E8EA4
     /* 2E8F6C 003E8DEC 00000000 */   nop

@@ -77,7 +77,7 @@ glabel func_001942F0
     /* 94568 001943E8 00000000 */   nop
     /* 9456C 001943EC B404028E */  lw         $v0, 0x4B4($s0)
     /* 94570 001943F0 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 94574 001943F4 F47E110C */  jal        func_0045FBD0
+    /* 94574 001943F4 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 94578 001943F8 04004424 */   addiu     $a0, $v0, 0x4
     /* 9457C 001943FC 540040C4 */  lwc1       $f0, 0x54($v0)
     /* 94580 00194400 00001446 */  add.s      $f0, $f0, $f20
@@ -114,7 +114,7 @@ glabel func_001942F0
     /* 945F4 00194474 0000A0FF */  sd         $zero, 0x0($sp)
     /* 945F8 00194478 0800A0FF */  sd         $zero, 0x8($sp)
     /* 945FC 0019447C F000A1C7 */  lwc1       $f1, 0xF0($sp)
-    /* 94600 00194480 24080A0C */  jal        func_00282090
+    /* 94600 00194480 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 94604 00194484 010B0046 */   sub.s     $f12, $f1, $f0
     /* 94608 00194488 25004010 */  beqz       $v0, .L00194520
     /* 9460C 0019448C 00000000 */   nop
@@ -226,7 +226,7 @@ glabel func_001942F0
     /* 947AC 0019462C 02080046 */  mul.s      $f0, $f1, $f0
     /* 947B0 00194630 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 947B4 00194634 00000244 */  mfc1       $v0, $f0
-    /* 947B8 00194638 D240150C */  jal        func_00550348
+    /* 947B8 00194638 D240150C */  jal        rand
     /* 947BC 0019463C FF005130 */   andi      $s1, $v0, 0xFF
     /* 947C0 00194640 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 947C4 00194644 1801A327 */  addiu      $v1, $sp, 0x118
@@ -314,9 +314,9 @@ glabel func_001942F0
     /* 948FC 0019477C 0823120C */  jal        func_00488C20
     /* 94900 00194780 000020E6 */   swc1      $f0, 0x0($s1)
     /* 94904 00194784 CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
-    /* 94908 00194788 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 94908 00194788 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 9490C 0019478C 00608244 */  mtc1       $v0, $f12
-    /* 94910 00194790 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 94910 00194790 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 94914 00194794 2D280002 */  daddu      $a1, $s0, $zero
     /* 94918 00194798 B803160C */  jal        func_00580EE0
     /* 9491C 0019479C 01000624 */   addiu     $a2, $zero, 0x1
@@ -364,7 +364,7 @@ glabel func_001942F0
     /* 949B8 00194838 00000000 */   nop
     /* 949BC 0019483C 2D200002 */  daddu      $a0, $s0, $zero
   .L00194840:
-    /* 949C0 00194840 1073060C */  jal        func_0019CC40
+    /* 949C0 00194840 1073060C */  jal        IsPlayer__4CPedCFv
     /* 949C4 00194844 2D900000 */   daddu     $s2, $zero, $zero
     /* 949C8 00194848 3D004010 */  beqz       $v0, .L00194940
     /* 949CC 0019484C 00000000 */   nop
@@ -373,19 +373,19 @@ glabel func_001942F0
     /* 949D8 00194858 07004010 */  beqz       $v0, .L00194878
     /* 949DC 0019485C 00000000 */   nop
     /* 949E0 00194860 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 949E4 00194864 F47E110C */  jal        func_0045FBD0
+    /* 949E4 00194864 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 949E8 00194868 04004424 */   addiu     $a0, $v0, 0x4
     /* 949EC 0019486C 540040AC */  sw         $zero, 0x54($v0)
     /* 949F0 00194870 26000010 */  b          .L0019490C
     /* 949F4 00194874 01001264 */   daddiu    $s2, $zero, 0x1
   .L00194878:
     /* 949F8 00194878 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 949FC 0019487C F47E110C */  jal        func_0045FBD0
+    /* 949FC 0019487C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 94A00 00194880 04004424 */   addiu     $a0, $v0, 0x4
     /* 94A04 00194884 0D004010 */  beqz       $v0, .L001948BC
     /* 94A08 00194888 00000000 */   nop
     /* 94A0C 0019488C B404028E */  lw         $v0, 0x4B4($s0)
-    /* 94A10 00194890 F47E110C */  jal        func_0045FBD0
+    /* 94A10 00194890 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 94A14 00194894 04004424 */   addiu     $a0, $v0, 0x4
     /* 94A18 00194898 0000598C */  lw         $t9, 0x0($v0)
     /* 94A1C 0019489C 1800398F */  lw         $t9, 0x18($t9)
@@ -488,7 +488,7 @@ glabel func_001942F0
     /* 94B8C 00194A0C 00000000 */   nop
     /* 94B90 00194A10 B404028E */  lw         $v0, 0x4B4($s0)
     /* 94B94 00194A14 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 94B98 00194A18 F47E110C */  jal        func_0045FBD0
+    /* 94B98 00194A18 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 94B9C 00194A1C 04004424 */   addiu     $a0, $v0, 0x4
     /* 94BA0 00194A20 540040C4 */  lwc1       $f0, 0x54($v0)
     /* 94BA4 00194A24 00001446 */  add.s      $f0, $f0, $f20
@@ -534,7 +534,7 @@ glabel func_001942F0
     /* 94C3C 00194ABC 06004010 */  beqz       $v0, .L00194AD8
     /* 94C40 00194AC0 00000000 */   nop
     /* 94C44 00194AC4 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 94C48 00194AC8 F47E110C */  jal        func_0045FBD0
+    /* 94C48 00194AC8 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 94C4C 00194ACC 04004424 */   addiu     $a0, $v0, 0x4
     /* 94C50 00194AD0 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 94C54 00194AD4 540043AC */  sw         $v1, 0x54($v0)

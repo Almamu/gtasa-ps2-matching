@@ -28,7 +28,7 @@ glabel func_00476A10
     /* 376BC4 00476A44 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 376BC8 00476A48 300000E6 */  swc1       $f0, 0x30($s0)
     /* 376BCC 00476A4C 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 376BD0 00476A50 D240150C */  jal        func_00550348
+    /* 376BD0 00476A50 D240150C */  jal        rand
     /* 376BD4 00476A54 340000E6 */   swc1      $f0, 0x34($s0)
     /* 376BD8 00476A58 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 376BDC 00476A5C 2D302002 */  daddu      $a2, $s1, $zero

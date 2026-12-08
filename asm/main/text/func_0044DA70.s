@@ -97,7 +97,7 @@ glabel func_0044DA70
     /* 34DD24 0044DBA4 28000424 */   addiu     $a0, $zero, 0x28
     /* 34DD28 0044DBA8 19004010 */  beqz       $v0, .L0044DC10
     /* 34DD2C 0044DBAC 2D804000 */   daddu     $s0, $v0, $zero
-    /* 34DD30 0044DBB0 D240150C */  jal        func_00550348
+    /* 34DD30 0044DBB0 D240150C */  jal        rand
     /* 34DD34 0044DBB4 00000000 */   nop
     /* 34DD38 0044DBB8 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 34DD3C 0044DBBC 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -177,7 +177,7 @@ glabel func_0044DA70
     /* 34DE44 0044DCC4 00608344 */  mtc1       $v1, $f12
     /* 34DE48 0044DCC8 10270524 */  addiu      $a1, $zero, 0x2710
     /* 34DE4C 0044DCCC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 34DE50 0044DCD0 F062100C */  jal        func_00418BC0
+    /* 34DE50 0044DCD0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 34DE54 0044DCD4 2D380000 */   daddu     $a3, $zero, $zero
   .L0044DCD8:
     /* 34DE58 0044DCD8 1D000010 */  b          .L0044DD50

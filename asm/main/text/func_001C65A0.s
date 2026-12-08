@@ -211,7 +211,7 @@ glabel func_001C65A0
     /* C6A1C 001C689C 0000828C */  lw         $v0, 0x0($a0)
     /* C6A20 001C68A0 40180300 */  sll        $v1, $v1, 1
     /* C6A24 001C68A4 820D0046 */  mul.s      $f22, $f1, $f0
-    /* C6A28 001C68A8 48B3070C */  jal        func_001ECD20
+    /* C6A28 001C68A8 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* C6A2C 001C68AC 21204300 */   addu      $a0, $v0, $v1
     /* C6A30 001C68B0 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
     /* C6A34 001C68B4 BF030582 */  lb         $a1, 0x3BF($s0)
@@ -236,7 +236,7 @@ glabel func_001C65A0
     /* C6A80 001C6900 40180200 */  sll        $v1, $v0, 1
     /* C6A84 001C6904 0000828C */  lw         $v0, 0x0($a0)
     /* C6A88 001C6908 420D0046 */  mul.s      $f21, $f1, $f0
-    /* C6A8C 001C690C 48B3070C */  jal        func_001ECD20
+    /* C6A8C 001C690C 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* C6A90 001C6910 21204300 */   addu      $a0, $v0, $v1
     /* C6A94 001C6914 C0030482 */  lb         $a0, 0x3C0($s0)
     /* C6A98 001C6918 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)

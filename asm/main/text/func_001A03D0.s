@@ -52,7 +52,7 @@ glabel func_001A03D0
     /* A05E8 001A0468 F87D060C */  jal        func_0019F7E0
     /* A05EC 001A046C 5C0720AE */   sw        $zero, 0x75C($s1)
     /* A05F0 001A0470 6000043C */  lui        $a0, %hi(D_005F8F80)
-    /* A05F4 001A0474 741E040C */  jal        func_001079D0
+    /* A05F4 001A0474 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* A05F8 001A0478 808F8424 */   addiu     $a0, $a0, %lo(D_005F8F80)
     /* A05FC 001A047C 000382AF */  sw         $v0, %gp_rel(D_0066B4F0)($gp)
     /* A0600 001A0480 6455120C */  jal        func_00495590
@@ -60,18 +60,18 @@ glabel func_001A03D0
     /* A0608 001A0488 380002AE */  sw         $v0, 0x38($s0)
     /* A060C 001A048C D4020324 */  addiu      $v1, $zero, 0x2D4
     /* A0610 001A0490 B804248E */  lw         $a0, 0x4B8($s1)
-    /* A0614 001A0494 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* A0618 001A0498 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A0614 001A0494 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* A0618 001A0498 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A061C 001A049C 05000524 */  addiu      $a1, $zero, 0x5
     /* A0620 001A04A0 3800848C */  lw         $a0, 0x38($a0)
     /* A0624 001A04A4 18188300 */  mult       $v1, $a0, $v1
     /* A0628 001A04A8 21104300 */  addu       $v0, $v0, $v1
-    /* A062C 001A04AC A83F120C */  jal        func_0048FEA0
+    /* A062C 001A04AC A83F120C */  jal        SetDefaultTaskAllocatorType__21CPedGroupIntelligenceFi
     /* A0630 001A04B0 30004424 */   addiu     $a0, $v0, 0x30
     /* A0634 001A04B4 B804228E */  lw         $v0, 0x4B8($s1)
-    /* A0638 001A04B8 8500033C */  lui        $v1, %hi(D_0084A930)
+    /* A0638 001A04B8 8500033C */  lui        $v1, %hi(ms_groups__10CPedGroups)
     /* A063C 001A04BC D4020424 */  addiu      $a0, $zero, 0x2D4
-    /* A0640 001A04C0 30A96324 */  addiu      $v1, $v1, %lo(D_0084A930)
+    /* A0640 001A04C0 30A96324 */  addiu      $v1, $v1, %lo(ms_groups__10CPedGroups)
     /* A0644 001A04C4 01000624 */  addiu      $a2, $zero, 0x1
     /* A0648 001A04C8 2D282002 */  daddu      $a1, $s1, $zero
     /* A064C 001A04CC 3800428C */  lw         $v0, 0x38($v0)
@@ -85,12 +85,12 @@ glabel func_001A03D0
     /* A066C 001A04EC 8039120C */  jal        func_0048E600
     /* A0670 001A04F0 08004424 */   addiu     $a0, $v0, 0x8
     /* A0674 001A04F4 B804248E */  lw         $a0, 0x4B8($s1)
-    /* A0678 001A04F8 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A0678 001A04F8 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A067C 001A04FC D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A0680 001A0500 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A0680 001A0500 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A0684 001A0504 3800848C */  lw         $a0, 0x38($a0)
     /* A0688 001A0508 18188300 */  mult       $v1, $a0, $v1
-    /* A068C 001A050C 7853120C */  jal        func_00494DE0
+    /* A068C 001A050C 7853120C */  jal        Process__9CPedGroupFv
     /* A0690 001A0510 21204300 */   addu      $a0, $v0, $v1
     /* A0694 001A0514 B8042A8E */  lw         $t2, 0x4B8($s1)
     /* A0698 001A0518 01000830 */  andi       $t0, $zero, 0x1

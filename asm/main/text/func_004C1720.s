@@ -73,7 +73,7 @@ glabel func_004C1720
     /* 3C1978 004C17F8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C197C 004C17FC D8CF8427 */  addiu      $a0, $gp, %gp_rel(D_006681C8)
     /* 3C1980 004C1800 88130624 */  addiu      $a2, $zero, 0x1388
-    /* 3C1984 004C1804 F8A00B0C */  jal        func_002E83E0
+    /* 3C1984 004C1804 F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 3C1988 004C1808 2D38A000 */   daddu     $a3, $a1, $zero
     /* 3C198C 004C180C 0A000010 */  b          .L004C1838
     /* 3C1990 004C1810 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_004C1720
     /* 3C19A0 004C1820 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 3C19A4 004C1824 3F3C0700 */  dsra32     $a3, $a3, 16
     /* 3C19A8 004C1828 E0CF8427 */  addiu      $a0, $gp, %gp_rel(D_006681D0)
-    /* 3C19AC 004C182C F8A00B0C */  jal        func_002E83E0
+    /* 3C19AC 004C182C F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 3C19B0 004C1830 88130624 */   addiu     $a2, $zero, 0x1388
     /* 3C19B4 004C1834 00000000 */  nop
   .L004C1838:

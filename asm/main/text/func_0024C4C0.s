@@ -35,7 +35,7 @@ glabel func_0024C4C0
   .L0024C518:
     /* 14C698 0024C518 DC0051AE */  sw         $s1, 0xDC($s2)
     /* 14C69C 0024C51C DC00448E */  lw         $a0, 0xDC($s2)
-    /* 14C6A0 0024C520 74AE0B0C */  jal        func_002EB9D0
+    /* 14C6A0 0024C520 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 14C6A4 0024C524 DC004526 */   addiu     $a1, $s2, 0xDC
     /* 14C6A8 0024C528 000000C6 */  lwc1       $f0, 0x0($s0)
     /* 14C6AC 0024C52C 04000324 */  addiu      $v1, $zero, 0x4

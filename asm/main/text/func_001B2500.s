@@ -53,7 +53,7 @@ glabel func_001B2500
   .L001B2590:
     /* B2710 001B2590 2D204002 */  daddu      $a0, $s2, $zero
     /* B2714 001B2594 00A08044 */  mtc1       $zero, $f20
-    /* B2718 001B2598 A8BB0E0C */  jal        func_003AEEA0
+    /* B2718 001B2598 A8BB0E0C */  jal        FindRope__6CRopesFUi
     /* B271C 001B259C 2D880000 */   daddu     $s1, $zero, $zero
     /* B2720 001B25A0 6000A0AF */  sw         $zero, 0x60($sp)
     /* B2724 001B25A4 6400A427 */  addiu      $a0, $sp, 0x64
@@ -159,7 +159,7 @@ glabel func_001B2500
     /* B2894 001B2714 2D504002 */  daddu      $t2, $s2, $zero
     /* B2898 001B2718 204E0B24 */  addiu      $t3, $zero, 0x4E20
     /* B289C 001B271C 00001446 */  add.s      $f0, $f0, $f20
-    /* B28A0 001B2720 24AC0E0C */  jal        func_003AB090
+    /* B28A0 001B2720 24AC0E0C */  jal        RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali
     /* B28A4 001B2724 5800A0E7 */   swc1      $f0, 0x58($sp)
   .L001B2728:
     /* B28A8 001B2728 A8AD0B0C */  jal        func_002EB6A0

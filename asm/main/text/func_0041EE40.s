@@ -59,7 +59,7 @@ glabel func_0041EE40
     /* 31F06C 0041EEEC 1D000592 */  lbu        $a1, 0x1D($s0)
     /* 31F070 0041EEF0 2410A200 */  and        $v0, $a1, $v0
     /* 31F074 0041EEF4 25104300 */  or         $v0, $v0, $v1
-    /* 31F078 0041EEF8 4C90090C */  jal        func_00264130
+    /* 31F078 0041EEF8 4C90090C */  jal        FindPlayerPed__Fi
     /* 31F07C 0041EEFC 1D0002A2 */   sb        $v0, 0x1D($s0)
     /* 31F080 0041EF00 2D804000 */  daddu      $s0, $v0, $zero
     /* 31F084 0041EF04 06000012 */  beqz       $s0, .L0041EF20

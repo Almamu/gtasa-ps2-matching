@@ -18,7 +18,7 @@ glabel func_001BD8A0
     /* BDA34 001BD8B4 240485AC */  sw         $a1, 0x424($a0)
     /* BDA38 001BD8B8 06650046 */  mov.s      $f20, $f12
     /* BDA3C 001BD8BC 2D20A000 */  daddu      $a0, $a1, $zero
-    /* BDA40 001BD8C0 74AE0B0C */  jal        func_002EB9D0
+    /* BDA40 001BD8C0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* BDA44 001BD8C4 24040526 */   addiu     $a1, $s0, 0x424
     /* BDA48 001BD8C8 8082070C */  jal        func_001E0A00
     /* BDA4C 001BD8CC 2D200002 */   daddu     $a0, $s0, $zero

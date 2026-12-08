@@ -11,9 +11,9 @@ nonmatching func_0088E340, 0xD4
 
 glabel func_0088E340
     /* 9C0 0088E340 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 9C4 0088E344 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 9C4 0088E344 6A00043C */  lui        $a0, %hi(TheText)
     /* 9C8 0088E348 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 9CC 0088E34C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
+    /* 9CC 0088E34C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 9D0 0088E350 E437060C */  jal        func_0018DF90
     /* 9D4 0088E354 2D280000 */   daddu     $a1, $zero, $zero
     /* 9D8 0088E358 9C05040C */  jal        func_00101670

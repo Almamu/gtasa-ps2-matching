@@ -581,7 +581,7 @@ glabel func_002B0BF0
     /* 1B1574 002B13F4 24A00046 */   .word     0x4600A024                     # cvt.w.s   $f0, $f20 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1B1578 002B13F8 0801A427 */  addiu      $a0, $sp, 0x108
     /* 1B157C 002B13FC 00000644 */  mfc1       $a2, $f0
-    /* 1B1580 002B1400 0444150C */  jal        func_00551010
+    /* 1B1580 002B1400 0444150C */  jal        sprintf
     /* 1B1584 002B1404 F0BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666EE0)
     /* 1B1588 002B1408 0801A427 */  addiu      $a0, $sp, 0x108
     /* 1B158C 002B140C 34950A0C */  jal        func_002A54D0
@@ -611,7 +611,7 @@ glabel func_002B0BF0
     /* 1B15E4 002B1464 2D380000 */   daddu     $a3, $zero, $zero
     /* 1B15E8 002B1468 7CA20A0C */  jal        func_002A89F0
     /* 1B15EC 002B146C 2401A427 */   addiu     $a0, $sp, 0x124
-    /* 1B15F0 002B1470 28A30A0C */  jal        func_002A8CA0
+    /* 1B15F0 002B1470 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1B15F4 002B1474 2D200000 */   daddu     $a0, $zero, $zero
     /* 1B15F8 002B1478 B8A20A0C */  jal        func_002A8AE0
     /* 1B15FC 002B147C 01000424 */   addiu     $a0, $zero, 0x1
@@ -708,13 +708,13 @@ glabel func_002B0BF0
     /* 1B1740 002B15C0 34080046 */  c.lt.s     $f1, $f0
     /* 1B1744 002B15C4 06000045 */  bc1f       .L002B15E0
     /* 1B1748 002B15C8 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1B174C 002B15CC 50A30A0C */  jal        func_002A8D40
+    /* 1B174C 002B15CC 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1B1750 002B15D0 00000000 */   nop
     /* 1B1754 002B15D4 05000226 */  addiu      $v0, $s0, 0x5
     /* 1B1758 002B15D8 03000010 */  b          .L002B15E8
     /* 1B175C 002B15DC FFFF5030 */   andi      $s0, $v0, 0xFFFF
   .L002B15E0:
-    /* 1B1760 002B15E0 50A30A0C */  jal        func_002A8D40
+    /* 1B1760 002B15E0 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1B1764 002B15E4 02000424 */   addiu     $a0, $zero, 0x2
   .L002B15E8:
     /* 1B1768 002B15E8 04000006 */  bltz       $s0, .L002B15FC
@@ -733,7 +733,7 @@ glabel func_002B0BF0
     /* 1B1794 002B1614 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1B1798 002B1618 1801A427 */  addiu      $a0, $sp, 0x118
     /* 1B179C 002B161C 00008244 */  mtc1       $v0, $f0
-    /* 1B17A0 002B1620 C49B0A0C */  jal        func_002A6F10
+    /* 1B17A0 002B1620 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1B17A4 002B1624 40031546 */   add.s     $f13, $f0, $f21
   .L002B1628:
     /* 1B17A8 002B1628 8000BFDF */  ld         $ra, 0x80($sp)

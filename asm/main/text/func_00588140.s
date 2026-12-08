@@ -18,6 +18,6 @@ glabel func_00588140
   .L00588154:
     /* 4882D4 00588154 04008424 */  addiu      $a0, $a0, 0x4
   .L00588158:
-    /* 4882D8 00588158 58201608 */  j          func_00588160
+    /* 4882D8 00588158 58201608 */  j          ComputeClosestSurfacePoint__20CPedGeometryAnalyserFRC7CVectorR7CEntityR7CVector
     /* 4882DC 0058815C 00000000 */   nop
 endlabel func_00588140

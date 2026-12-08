@@ -147,7 +147,7 @@ glabel func_004F2BA0
   .L004F2DA4:
     /* 3F2F24 004F2DA4 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L004F2DA8:
-    /* 3F2F28 004F2DA8 5C90090C */  jal        func_00264170
+    /* 3F2F28 004F2DA8 5C90090C */  jal        FindPlayerWanted__Fi
     /* 3F2F2C 004F2DAC 00000000 */   nop
     /* 3F2F30 004F2DB0 24F1090C */  jal        func_0027C490
     /* 3F2F34 004F2DB4 2D204000 */   daddu     $a0, $v0, $zero
@@ -182,7 +182,7 @@ glabel func_004F2BA0
     /* 3F2FA0 004F2E20 0400648C */  lw         $a0, 0x4($v1)
     /* 3F2FA4 004F2E24 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 3F2FA8 004F2E28 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3F2FAC 004F2E2C 5C90090C */  jal        func_00264170
+    /* 3F2FAC 004F2E2C 5C90090C */  jal        FindPlayerWanted__Fi
     /* 3F2FB0 004F2E30 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3F2FB4 004F2E34 24F1090C */  jal        func_0027C490
     /* 3F2FB8 004F2E38 2D204000 */   daddu     $a0, $v0, $zero
@@ -266,7 +266,7 @@ glabel func_004F2BA0
     /* 3F30D4 004F2F54 1464060C */  jal        func_00199050
     /* 3F30D8 004F2F58 2D380000 */   daddu     $a3, $zero, $zero
     /* 3F30DC 004F2F5C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3F30E0 004F2F60 AC64060C */  jal        func_001992B0
+    /* 3F30E0 004F2F60 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 3F30E4 004F2F64 2D208002 */   daddu     $a0, $s4, $zero
     /* 3F30E8 004F2F68 2D208002 */  daddu      $a0, $s4, $zero
     /* 3F30EC 004F2F6C B864060C */  jal        func_001992E0

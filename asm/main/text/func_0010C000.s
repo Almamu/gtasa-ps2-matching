@@ -110,7 +110,7 @@ glabel CompressKeyframes__18CAnimBlendSequenceFPUc
     /* C2F4 0010C174 08006330 */  andi       $v1, $v1, 0x8
     /* C2F8 0010C178 03006014 */  bnez       $v1, .L0010C188
     /* C2FC 0010C17C 00000000 */   nop
-    /* C300 0010C180 E001040C */  jal        func_00100780
+    /* C300 0010C180 E001040C */  jal        Free__10CMemoryMgrFPv
     /* C304 0010C184 0800448E */   lw        $a0, 0x8($s2)
   .L0010C188:
     /* C308 0010C188 45000010 */  b          .L0010C2A0
@@ -184,7 +184,7 @@ glabel CompressKeyframes__18CAnimBlendSequenceFPUc
     /* C404 0010C284 08006330 */  andi       $v1, $v1, 0x8
     /* C408 0010C288 03006014 */  bnez       $v1, .L0010C298
     /* C40C 0010C28C 00000000 */   nop
-    /* C410 0010C290 E001040C */  jal        func_00100780
+    /* C410 0010C290 E001040C */  jal        Free__10CMemoryMgrFPv
     /* C414 0010C294 0800448E */   lw        $a0, 0x8($s2)
   .L0010C298:
     /* C418 0010C298 080050AE */  sw         $s0, 0x8($s2)

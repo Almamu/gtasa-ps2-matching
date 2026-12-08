@@ -13,24 +13,24 @@ glabel func_00290E50
     /* 190FD0 00290E50 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 190FD4 00290E54 1000BFFF */  sd         $ra, 0x10($sp)
     /* 190FD8 00290E58 0000B07F */  sq         $s0, 0x0($sp)
-    /* 190FDC 00290E5C 280A81C7 */  lwc1       $f1, %gp_rel(D_0066BC18)($gp)
-    /* 190FE0 00290E60 0C0A80C7 */  lwc1       $f0, %gp_rel(D_0066BBFC)($gp)
+    /* 190FDC 00290E5C 280A81C7 */  lwc1       $f1, %gp_rel(gVehicleDistanceFromCamera)($gp)
+    /* 190FE0 00290E60 0C0A80C7 */  lwc1       $f0, %gp_rel(ms_vehicleLod0Dist__18CVisibilityPlugins)($gp)
     /* 190FE4 00290E64 34080046 */  c.lt.s     $f1, $f0
     /* 190FE8 00290E68 0F000145 */  bc1t       .L00290EA8
     /* 190FEC 00290E6C 2D808000 */   daddu     $s0, $a0, $zero
-    /* 190FF0 00290E70 5C480A0C */  jal        func_00292170
+    /* 190FF0 00290E70 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* 190FF4 00290E74 3C00048E */   lw        $a0, 0x3C($s0)
     /* 190FF8 00290E78 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 190FFC 00290E7C 06004314 */  bne        $v0, $v1, .L00290E98
     /* 191000 00290E80 2D200002 */   daddu     $a0, $s0, $zero
-    /* 191004 00290E84 5EE40D0C */  jal        func_00379178
+    /* 191004 00290E84 5EE40D0C */  jal        AtomicDefaultRenderCallBack
     /* 191008 00290E88 00000000 */   nop
     /* 19100C 00290E8C 06000010 */  b          .L00290EA8
     /* 191010 00290E90 00000000 */   nop
     /* 191014 00290E94 00000000 */  nop
   .L00290E98:
     /* 191018 00290E98 2D284000 */  daddu      $a1, $v0, $zero
-    /* 19101C 00290E9C 48430A0C */  jal        func_00290D20
+    /* 19101C 00290E9C 48430A0C */  jal        RenderAtomicWithAlpha__18CVisibilityPluginsFP8RpAtomici
     /* 191020 00290EA0 2D200002 */   daddu     $a0, $s0, $zero
     /* 191024 00290EA4 00000000 */  nop
   .L00290EA8:

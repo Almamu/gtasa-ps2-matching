@@ -11,9 +11,9 @@ nonmatching func_003C8630, 0x6C0
 
 glabel func_003C8630
     /* 2C87B0 003C8630 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 2C87B4 003C8634 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 2C87B4 003C8634 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2C87B8 003C8638 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 2C87BC 003C863C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2C87BC 003C863C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C87C0 003C8640 2000B27F */  sq         $s2, 0x20($sp)
     /* 2C87C4 003C8644 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C87C8 003C8648 0000B07F */  sq         $s0, 0x0($sp)
@@ -54,8 +54,8 @@ glabel func_003C8630
     /* 2C884C 003C86CC 00000000 */   nop
   .L003C86D0:
     /* 2C8850 003C86D0 22000386 */  lh         $v1, 0x22($s0)
-    /* 2C8854 003C86D4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 2C8858 003C86D8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2C8854 003C86D4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2C8858 003C86D8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C885C 003C86DC 80180300 */  sll        $v1, $v1, 2
     /* 2C8860 003C86E0 21104300 */  addu       $v0, $v0, $v1
     /* 2C8864 003C86E4 0000448C */  lw         $a0, 0x0($v0)
@@ -87,8 +87,8 @@ glabel func_003C8630
     /* 2C88C0 003C8740 53004010 */  beqz       $v0, .L003C8890
     /* 2C88C4 003C8744 00000000 */   nop
     /* 2C88C8 003C8748 22000386 */  lh         $v1, 0x22($s0)
-    /* 2C88CC 003C874C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 2C88D0 003C8750 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2C88CC 003C874C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2C88D0 003C8750 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C88D4 003C8754 80180300 */  sll        $v1, $v1, 2
     /* 2C88D8 003C8758 21104300 */  addu       $v0, $v0, $v1
     /* 2C88DC 003C875C 0000428C */  lw         $v0, 0x0($v0)
@@ -388,8 +388,8 @@ glabel func_003C8630
     /* 2C8D1C 003C8B9C 00000000 */  nop
   .L003C8BA0:
     /* 2C8D20 003C8BA0 22000386 */  lh         $v1, 0x22($s0)
-    /* 2C8D24 003C8BA4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 2C8D28 003C8BA8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2C8D24 003C8BA4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2C8D28 003C8BA8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C8D2C 003C8BAC 80180300 */  sll        $v1, $v1, 2
     /* 2C8D30 003C8BB0 21104300 */  addu       $v0, $v0, $v1
     /* 2C8D34 003C8BB4 0000428C */  lw         $v0, 0x0($v0)
@@ -416,7 +416,7 @@ glabel func_003C8630
     /* 2C8D84 003C8C04 2C00398F */  lw         $t9, 0x2C($t9)
     /* 2C8D88 003C8C08 09F82003 */  jalr       $t9
     /* 2C8D8C 003C8C0C 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2C8D90 003C8C10 A07D0E0C */  jal        func_0039F680
+    /* 2C8D90 003C8C10 A07D0E0C */  jal        GetBoundingBox__9CColStoreFi
     /* 2C8D94 003C8C14 28004492 */   lbu       $a0, 0x28($s2)
     /* 2C8D98 003C8C18 4000A1C7 */  lwc1       $f1, 0x40($sp)
     /* 2C8D9C 003C8C1C 000040C4 */  lwc1       $f0, 0x0($v0)

@@ -11,13 +11,13 @@ nonmatching func_002AF110, 0x410
 
 glabel func_002AF110
     /* 1AF290 002AF110 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 1AF294 002AF114 7C00013C */  lui        $at, %hi(D_007C2990)
+    /* 1AF294 002AF114 7C00013C */  lui        $at, %hi(m_BigMessage__4CHud)
     /* 1AF298 002AF118 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1AF29C 002AF11C 90292390 */  lbu        $v1, %lo(D_007C2990)($at)
+    /* 1AF29C 002AF11C 90292390 */  lbu        $v1, %lo(m_BigMessage__4CHud)($at)
     /* 1AF2A0 002AF120 FB006010 */  beqz       $v1, .L002AF510
-    /* 1AF2A4 002AF124 7C00013C */   lui       $at, %hi(D_007C3390)
-    /* 1AF2A8 002AF128 7C00013C */  lui        $at, %hi(D_007C3390)
-    /* 1AF2AC 002AF12C 903321C4 */  lwc1       $f1, %lo(D_007C3390)($at)
+    /* 1AF2A4 002AF124 7C00013C */   lui       $at, %hi(BigMessageInUse)
+    /* 1AF2A8 002AF128 7C00013C */  lui        $at, %hi(BigMessageInUse)
+    /* 1AF2AC 002AF12C 903321C4 */  lwc1       $f1, %lo(BigMessageInUse)($at)
     /* 1AF2B0 002AF130 00008044 */  mtc1       $zero, $f0
     /* 1AF2B4 002AF134 00000000 */  nop
     /* 1AF2B8 002AF138 32080046 */  c.eq.s     $f1, $f0
@@ -29,8 +29,8 @@ glabel func_002AF110
     /* 1AF2D0 002AF150 7C00013C */  lui        $at, %hi(D_007C33B0)
     /* 1AF2D4 002AF154 B03323AC */  sw         $v1, %lo(D_007C33B0)($at)
     /* 1AF2D8 002AF158 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 1AF2DC 002AF15C 7C00013C */  lui        $at, %hi(D_007C3390)
-    /* 1AF2E0 002AF160 903323AC */  sw         $v1, %lo(D_007C3390)($at)
+    /* 1AF2DC 002AF15C 7C00013C */  lui        $at, %hi(BigMessageInUse)
+    /* 1AF2E0 002AF160 903323AC */  sw         $v1, %lo(BigMessageInUse)($at)
     /* 1AF2E4 002AF164 7C00013C */  lui        $at, %hi(D_007C2B10)
     /* 1AF2E8 002AF168 102B2390 */  lbu        $v1, %lo(D_007C2B10)($at)
     /* 1AF2EC 002AF16C 04006014 */  bnez       $v1, .L002AF180
@@ -49,10 +49,10 @@ glabel func_002AF110
     /* 1AF318 002AF198 00000000 */   nop
     /* 1AF31C 002AF19C 948B8DC7 */  lwc1       $f13, %gp_rel(D_00663D84)($gp)
     /* 1AF320 002AF1A0 A043023C */  lui        $v0, (0x43A00000 >> 16)
-    /* 1AF324 002AF1A4 7C00043C */  lui        $a0, %hi(D_007C2990)
+    /* 1AF324 002AF1A4 7C00043C */  lui        $a0, %hi(m_BigMessage__4CHud)
     /* 1AF328 002AF1A8 00608244 */  mtc1       $v0, $f12
-    /* 1AF32C 002AF1AC 309C0A0C */  jal        func_002A70C0
-    /* 1AF330 002AF1B0 90298424 */   addiu     $a0, $a0, %lo(D_007C2990)
+    /* 1AF32C 002AF1AC 309C0A0C */  jal        GetNumberLines__5CFontFffPc
+    /* 1AF330 002AF1B0 90298424 */   addiu     $a0, $a0, %lo(m_BigMessage__4CHud)
     /* 1AF334 002AF1B4 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 1AF338 002AF1B8 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 1AF33C 002AF1BC 02006128 */  slti       $at, $v1, 0x2
@@ -66,7 +66,7 @@ glabel func_002AF110
     /* 1AF358 002AF1D8 CE000010 */  b          .L002AF514
     /* 1AF35C 002AF1DC E4BC80E7 */   swc1      $f0, %gp_rel(D_00666ED4)($gp)
   .L002AF1E0:
-    /* 1AF360 002AF1E0 34A30A0C */  jal        func_002A8CD0
+    /* 1AF360 002AF1E0 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1AF364 002AF1E4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1AF368 002AF1E8 848B8DC7 */  lwc1       $f13, %gp_rel(D_00663D74)($gp)
     /* 1AF36C 002AF1EC 3CA20A0C */  jal        func_002A88F0
@@ -75,7 +75,7 @@ glabel func_002AF110
     /* 1AF378 002AF1F8 01000424 */   addiu     $a0, $zero, 0x1
     /* 1AF37C 002AF1FC 4CA30A0C */  jal        func_002A8D30
     /* 1AF380 002AF200 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1AF384 002AF204 50A30A0C */  jal        func_002A8D40
+    /* 1AF384 002AF204 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1AF388 002AF208 2D200000 */   daddu     $a0, $zero, $zero
     /* 1AF38C 002AF20C 4E020224 */  addiu      $v0, $zero, 0x24E
     /* 1AF390 002AF210 00008244 */  mtc1       $v0, $f0
@@ -83,7 +83,7 @@ glabel func_002AF110
     /* 1AF398 002AF218 20038046 */   cvt.s.w   $f12, $f0
     /* 1AF39C 002AF21C B8A20A0C */  jal        func_002A8AE0
     /* 1AF3A0 002AF220 03000424 */   addiu     $a0, $zero, 0x3
-    /* 1AF3A4 002AF224 28A30A0C */  jal        func_002A8CA0
+    /* 1AF3A4 002AF224 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1AF3A8 002AF228 02000424 */   addiu     $a0, $zero, 0x2
     /* 1AF3AC 002AF22C 7C00013C */  lui        $at, %hi(D_007C33D0)
     /* 1AF3B0 002AF230 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -149,7 +149,7 @@ glabel func_002AF110
     /* 1AF490 002AF310 00000000 */  nop
     /* 1AF494 002AF314 34080046 */  c.lt.s     $f1, $f0
     /* 1AF498 002AF318 36000045 */  bc1f       .L002AF3F4
-    /* 1AF49C 002AF31C 7C00013C */   lui       $at, %hi(D_007C3390)
+    /* 1AF49C 002AF31C 7C00013C */   lui       $at, %hi(BigMessageInUse)
     /* 1AF4A0 002AF320 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1AF4A4 002AF324 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 1AF4A8 002AF328 00188244 */  mtc1       $v0, $f3
@@ -209,19 +209,19 @@ glabel func_002AF110
     /* 1AF570 002AF3F0 D03320E4 */   swc1      $f0, %lo(D_007C33D0)($at)
   .L002AF3F4:
     /* 1AF574 002AF3F4 F042023C */  lui        $v0, (0x42F00000 >> 16)
-    /* 1AF578 002AF3F8 903321C4 */  lwc1       $f1, %lo(D_007C3390)($at)
+    /* 1AF578 002AF3F8 903321C4 */  lwc1       $f1, %lo(BigMessageInUse)($at)
     /* 1AF57C 002AF3FC 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1AF580 002AF400 00008244 */  mtc1       $v0, $f0
-    /* 1AF584 002AF404 7C00013C */  lui        $at, %hi(D_007C3390)
+    /* 1AF584 002AF404 7C00013C */  lui        $at, %hi(BigMessageInUse)
     /* 1AF588 002AF408 40080246 */  add.s      $f1, $f1, $f2
     /* 1AF58C 002AF40C 34080046 */  c.lt.s     $f1, $f0
     /* 1AF590 002AF410 2D000145 */  bc1t       .L002AF4C8
-    /* 1AF594 002AF414 903321E4 */   swc1      $f1, %lo(D_007C3390)($at)
+    /* 1AF594 002AF414 903321E4 */   swc1      $f1, %lo(BigMessageInUse)($at)
     /* 1AF598 002AF418 4842023C */  lui        $v0, (0x42480000 >> 16)
-    /* 1AF59C 002AF41C 7C00013C */  lui        $at, %hi(D_007C3390)
+    /* 1AF59C 002AF41C 7C00013C */  lui        $at, %hi(BigMessageInUse)
     /* 1AF5A0 002AF420 00088244 */  mtc1       $v0, $f1
     /* 1AF5A4 002AF424 00000000 */  nop
-    /* 1AF5A8 002AF428 903320E4 */  swc1       $f0, %lo(D_007C3390)($at)
+    /* 1AF5A8 002AF428 903320E4 */  swc1       $f0, %lo(BigMessageInUse)($at)
     /* 1AF5AC 002AF42C 43100146 */  div.s      $f1, $f2, $f1
     /* 1AF5B0 002AF430 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 1AF5B4 002AF434 00008244 */  mtc1       $v0, $f0
@@ -274,19 +274,19 @@ glabel func_002AF110
     /* 1AF65C 002AF4DC 04000045 */  bc1f       .L002AF4F0
     /* 1AF660 002AF4E0 7C00013C */   lui       $at, %hi(D_007C33D0)
     /* 1AF664 002AF4E4 D03320E4 */  swc1       $f0, %lo(D_007C33D0)($at)
-    /* 1AF668 002AF4E8 7C00013C */  lui        $at, %hi(D_007C2990)
-    /* 1AF66C 002AF4EC 902920A0 */  sb         $zero, %lo(D_007C2990)($at)
+    /* 1AF668 002AF4E8 7C00013C */  lui        $at, %hi(m_BigMessage__4CHud)
+    /* 1AF66C 002AF4EC 902920A0 */  sb         $zero, %lo(m_BigMessage__4CHud)($at)
   .L002AF4F0:
     /* 1AF670 002AF4F0 E4BC8DC7 */  lwc1       $f13, %gp_rel(D_00666ED4)($gp)
     /* 1AF674 002AF4F4 A043023C */  lui        $v0, (0x43A00000 >> 16)
-    /* 1AF678 002AF4F8 7C00043C */  lui        $a0, %hi(D_007C2990)
+    /* 1AF678 002AF4F8 7C00043C */  lui        $a0, %hi(m_BigMessage__4CHud)
     /* 1AF67C 002AF4FC 00608244 */  mtc1       $v0, $f12
-    /* 1AF680 002AF500 C49B0A0C */  jal        func_002A6F10
-    /* 1AF684 002AF504 90298424 */   addiu     $a0, $a0, %lo(D_007C2990)
+    /* 1AF680 002AF500 C49B0A0C */  jal        PrintString__5CFontFffPc
+    /* 1AF684 002AF504 90298424 */   addiu     $a0, $a0, %lo(m_BigMessage__4CHud)
     /* 1AF688 002AF508 03000010 */  b          .L002AF518
     /* 1AF68C 002AF50C 0000BFDF */   ld        $ra, 0x0($sp)
   .L002AF510:
-    /* 1AF690 002AF510 903320AC */  sw         $zero, %lo(D_007C3390)($at)
+    /* 1AF690 002AF510 903320AC */  sw         $zero, %lo(BigMessageInUse)($at)
   .L002AF514:
     /* 1AF694 002AF514 0000BFDF */  ld         $ra, 0x0($sp)
   .L002AF518:

@@ -57,7 +57,7 @@ glabel func_002FED80
     /* 1FEF98 002FEE18 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1FEF9C 002FEE1C 7400A0E7 */  swc1       $f0, 0x74($sp)
     /* 1FEFA0 002FEE20 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 1FEFA4 002FEE24 D240150C */  jal        func_00550348
+    /* 1FEFA4 002FEE24 D240150C */  jal        rand
     /* 1FEFA8 002FEE28 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 1FEFAC 002FEE2C FF004330 */  andi       $v1, $v0, 0xFF
     /* 1FEFB0 002FEE30 00088344 */  mtc1       $v1, $f1
@@ -204,7 +204,7 @@ glabel func_002FED80
     /* 1FF1CC 002FF04C 7800A0E7 */  swc1       $f0, 0x78($sp)
   .L002FF050:
     /* 1FF1D0 002FF050 7400ADC7 */  lwc1       $f13, 0x74($sp)
-    /* 1FF1D4 002FF054 AC1A0A0C */  jal        func_00286AB0
+    /* 1FF1D4 002FF054 AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* 1FF1D8 002FF058 7000ACC7 */   lwc1      $f12, 0x70($sp)
     /* 1FF1DC 002FF05C A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 1FF1E0 002FF060 00088244 */  mtc1       $v0, $f1
@@ -255,7 +255,7 @@ glabel func_002FED80
     /* 1FF288 002FF108 09000012 */  beqz       $s0, .L002FF130
     /* 1FF28C 002FF10C 29000224 */   addiu     $v0, $zero, 0x29
     /* 1FF290 002FF110 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1FF294 002FF114 4C90090C */  jal        func_00264130
+    /* 1FF294 002FF114 4C90090C */  jal        FindPlayerPed__Fi
     /* 1FF298 002FF118 C20322A2 */   sb        $v0, 0x3C2($s1)
     /* 1FF29C 002FF11C 240422AE */  sw         $v0, 0x424($s1)
     /* 1FF2A0 002FF120 23000224 */  addiu      $v0, $zero, 0x23

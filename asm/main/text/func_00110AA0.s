@@ -83,7 +83,7 @@ glabel func_00110AA0
     /* 10D2C 00110BAC 609A8293 */  lbu        $v0, %gp_rel(D_00664C50)($gp)
     /* 10D30 00110BB0 09004010 */  beqz       $v0, .L00110BD8
     /* 10D34 00110BB4 00000000 */   nop
-    /* 10D38 00110BB8 4CFE0C0C */  jal        func_0033F930
+    /* 10D38 00110BB8 4CFE0C0C */  jal        RwFrameGetLTM
     /* 10D3C 00110BBC 0400848E */   lw        $a0, 0x4($s4)
     /* 10D40 00110BC0 2D284000 */  daddu      $a1, $v0, $zero
     /* 10D44 00110BC4 EAD20C0C */  jal        func_00334BA8

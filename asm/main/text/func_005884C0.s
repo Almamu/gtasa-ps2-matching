@@ -55,7 +55,7 @@ glabel func_005884C0
     /* 4886E0 00588560 01080046 */  sub.s      $f0, $f1, $f0
     /* 4886E4 00588564 E000A4E7 */  swc1       $f4, 0xE0($sp)
     /* 4886E8 00588568 E400A2E7 */  swc1       $f2, 0xE4($sp)
-    /* 4886EC 0058856C 0041040C */  jal        func_00110400
+    /* 4886EC 0058856C 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 4886F0 00588570 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 4886F4 00588574 8000A427 */  addiu      $a0, $sp, 0x80
     /* 4886F8 00588578 0001A527 */  addiu      $a1, $sp, 0x100

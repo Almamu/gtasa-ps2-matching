@@ -11,9 +11,9 @@ nonmatching func_00156550, 0x294
 
 glabel func_00156550
     /* 566D0 00156550 70FFBD27 */  addiu      $sp, $sp, -0x90
-    /* 566D4 00156554 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 566D4 00156554 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 566D8 00156558 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 566DC 0015655C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 566DC 0015655C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 566E0 00156560 3000B37F */  sq         $s3, 0x30($sp)
     /* 566E4 00156564 2000B27F */  sq         $s2, 0x20($sp)
     /* 566E8 00156568 2D988000 */  daddu      $s3, $a0, $zero
@@ -169,7 +169,7 @@ glabel func_00156550
     /* 56934 001567B4 000022A6 */  sh         $v0, 0x0($s1)
   .L001567B8:
     /* 56938 001567B8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 5693C 001567BC E83A040C */  jal        func_0010EBA0
+    /* 5693C 001567BC E83A040C */  jal        __dt__7CMatrixFv
     /* 56940 001567C0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 56944 001567C4 01000224 */  addiu      $v0, $zero, 0x1
   .L001567C8:

@@ -205,7 +205,7 @@ glabel func_00319DC0
     /* 21A208 0031A088 04006010 */  beqz       $v1, .L0031A09C
     /* 21A20C 0031A08C 00000000 */   nop
   .L0031A090:
-    /* 21A210 0031A090 3C560F0C */  jal        func_003D58F0
+    /* 21A210 0031A090 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 21A214 0031A094 600A048E */   lw        $a0, 0xA60($s0)
     /* 21A218 0031A098 600A00AE */  sw         $zero, 0xA60($s0)
   .L0031A09C:

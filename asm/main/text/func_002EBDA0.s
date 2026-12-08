@@ -14,47 +14,47 @@ glabel func_002EBDA0
     /* 1EBF24 002EBDA4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1EBF28 002EBDA8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1EBF2C 002EBDAC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1EBF30 002EBDB0 B48F090C */  jal        func_00263ED0
+    /* 1EBF30 002EBDB0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1EBF34 002EBDB4 0000B07F */   sq        $s0, 0x0($sp)
     /* 1EBF38 002EBDB8 05004010 */  beqz       $v0, .L002EBDD0
     /* 1EBF3C 002EBDBC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1EBF40 002EBDC0 B48F090C */  jal        func_00263ED0
+    /* 1EBF40 002EBDC0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1EBF44 002EBDC4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1EBF48 002EBDC8 28AF0B0C */  jal        func_002EBCA0
     /* 1EBF4C 002EBDCC 2D204000 */   daddu     $a0, $v0, $zero
   .L002EBDD0:
-    /* 1EBF50 002EBDD0 4C90090C */  jal        func_00264130
+    /* 1EBF50 002EBDD0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1EBF54 002EBDD4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1EBF58 002EBDD8 1F004010 */  beqz       $v0, .L002EBE58
     /* 1EBF5C 002EBDDC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1EBF60 002EBDE0 4C90090C */  jal        func_00264130
+    /* 1EBF60 002EBDE0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1EBF64 002EBDE4 00000000 */   nop
     /* 1EBF68 002EBDE8 28AF0B0C */  jal        func_002EBCA0
     /* 1EBF6C 002EBDEC 2D204000 */   daddu     $a0, $v0, $zero
-    /* 1EBF70 002EBDF0 4C90090C */  jal        func_00264130
+    /* 1EBF70 002EBDF0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1EBF74 002EBDF4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1EBF78 002EBDF8 B804458C */  lw         $a1, 0x4B8($v0)
     /* 1EBF7C 002EBDFC D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 1EBF80 002EBE00 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1EBF84 002EBE04 3800A58C */  lw         $a1, 0x38($a1)
-    /* 1EBF88 002EBE08 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 1EBF8C 002EBE0C 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 1EBF88 002EBE08 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 1EBF8C 002EBE0C 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 1EBF90 002EBE10 1818A300 */  mult       $v1, $a1, $v1
     /* 1EBF94 002EBE14 21104300 */  addu       $v0, $v0, $v1
-    /* 1EBF98 002EBE18 4C90090C */  jal        func_00264130
+    /* 1EBF98 002EBE18 4C90090C */  jal        FindPlayerPed__Fi
     /* 1EBF9C 002EBE1C 08005024 */   addiu     $s0, $v0, 0x8
     /* 1EBFA0 002EBE20 2D200002 */  daddu      $a0, $s0, $zero
     /* 1EBFA4 002EBE24 8039120C */  jal        func_0048E600
     /* 1EBFA8 002EBE28 2D284000 */   daddu     $a1, $v0, $zero
-    /* 1EBFAC 002EBE2C 4C90090C */  jal        func_00264130
+    /* 1EBFAC 002EBE2C 4C90090C */  jal        FindPlayerPed__Fi
     /* 1EBFB0 002EBE30 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1EBFB4 002EBE34 B804448C */  lw         $a0, 0x4B8($v0)
     /* 1EBFB8 002EBE38 D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 1EBFBC 002EBE3C 3800848C */  lw         $a0, 0x38($a0)
-    /* 1EBFC0 002EBE40 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 1EBFC4 002EBE44 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 1EBFC0 002EBE40 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 1EBFC4 002EBE44 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 1EBFC8 002EBE48 18188300 */  mult       $v1, $a0, $v1
-    /* 1EBFCC 002EBE4C 7853120C */  jal        func_00494DE0
+    /* 1EBFCC 002EBE4C 7853120C */  jal        Process__9CPedGroupFv
     /* 1EBFD0 002EBE50 21204300 */   addu      $a0, $v0, $v1
     /* 1EBFD4 002EBE54 00000000 */  nop
   .L002EBE58:

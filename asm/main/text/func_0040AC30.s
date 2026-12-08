@@ -92,7 +92,7 @@ glabel func_0040AC30
     /* 30AED8 0040AD58 1E180346 */  madda.s    $f3, $f3
     /* 30AEDC 0040AD5C 1C200446 */  madd.s     $f0, $f4, $f4
     /* 30AEE0 0040AD60 04050046 */  c1         0x504
-    /* 30AEE4 0040AD64 1073060C */  jal        func_0019CC40
+    /* 30AEE4 0040AD64 1073060C */  jal        IsPlayer__4CPedCFv
     /* 30AEE8 0040AD68 1000448E */   lw        $a0, 0x10($s2)
     /* 30AEEC 0040AD6C 02004010 */  beqz       $v0, .L0040AD78
     /* 30AEF0 0040AD70 00000000 */   nop
@@ -231,7 +231,7 @@ glabel func_0040AC30
     /* 30B0E0 0040AF60 36080046 */  c.le.s     $f1, $f0
     /* 30B0E4 0040AF64 2C000045 */  bc1f       .L0040B018
     /* 30B0E8 0040AF68 2D282002 */   daddu     $a1, $s1, $zero
-    /* 30B0EC 0040AF6C 20AF050C */  jal        func_0016BC80
+    /* 30B0EC 0040AF6C 20AF050C */  jal        CanPedOpenLocks__8CVehicleCFPC4CPed
     /* 30B0F0 0040AF70 00000000 */   nop
     /* 30B0F4 0040AF74 29004010 */  beqz       $v0, .L0040B01C
     /* 30B0F8 0040AF78 2D204002 */   daddu     $a0, $s2, $zero
@@ -246,7 +246,7 @@ glabel func_0040AC30
     /* 30B11C 0040AF9C 23104300 */  subu       $v0, $v0, $v1
     /* 30B120 0040AFA0 80100200 */  sll        $v0, $v0, 2
     /* 30B124 0040AFA4 21102202 */  addu       $v0, $s1, $v0
-    /* 30B128 0040AFA8 E4F5040C */  jal        func_0013D790
+    /* 30B128 0040AFA8 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 30B12C 0040AFAC E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 30B130 0040AFB0 19004010 */  beqz       $v0, .L0040B018
     /* 30B134 0040AFB4 00000000 */   nop
@@ -257,7 +257,7 @@ glabel func_0040AC30
     /* 30B144 0040AFC4 CC05838C */  lw         $v1, 0x5CC($a0)
     /* 30B148 0040AFC8 13006210 */  beq        $v1, $v0, .L0040B018
     /* 30B14C 0040AFCC 00000000 */   nop
-    /* 30B150 0040AFD0 FC06110C */  jal        func_00441BF0
+    /* 30B150 0040AFD0 FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 30B154 0040AFD4 00000000 */   nop
     /* 30B158 0040AFD8 1000438E */  lw         $v1, 0x10($s2)
     /* 30B15C 0040AFDC 2D284000 */  daddu      $a1, $v0, $zero
@@ -308,7 +308,7 @@ glabel func_0040AC30
     /* 30B1FC 0040B07C 23104300 */  subu       $v0, $v0, $v1
     /* 30B200 0040B080 80100200 */  sll        $v0, $v0, 2
     /* 30B204 0040B084 21102202 */  addu       $v0, $s1, $v0
-    /* 30B208 0040B088 E4F5040C */  jal        func_0013D790
+    /* 30B208 0040B088 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 30B20C 0040B08C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 30B210 0040B090 07004010 */  beqz       $v0, .L0040B0B0
     /* 30B214 0040B094 2D204002 */   daddu     $a0, $s2, $zero

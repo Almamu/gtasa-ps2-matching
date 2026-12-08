@@ -11,13 +11,13 @@ nonmatching func_0026B280, 0x2A0
 
 glabel func_0026B280
     /* 16B400 0026B280 60FFBD27 */  addiu      $sp, $sp, -0xA0
-    /* 16B404 0026B284 7000063C */  lui        $a2, %hi(D_00702000)
+    /* 16B404 0026B284 7000063C */  lui        $a2, %hi(ms_RadarTrace__6CRadar)
     /* 16B408 0026B288 8000BE7F */  sq         $fp, 0x80($sp)
     /* 16B40C 0026B28C 9000A327 */  addiu      $v1, $sp, 0x90
     /* 16B410 0026B290 7000B77F */  sq         $s7, 0x70($sp)
     /* 16B414 0026B294 2D100000 */  daddu      $v0, $zero, $zero
     /* 16B418 0026B298 6000B67F */  sq         $s6, 0x60($sp)
-    /* 16B41C 0026B29C 0020C624 */  addiu      $a2, $a2, %lo(D_00702000)
+    /* 16B41C 0026B29C 0020C624 */  addiu      $a2, $a2, %lo(ms_RadarTrace__6CRadar)
     /* 16B420 0026B2A0 5000B57F */  sq         $s5, 0x50($sp)
     /* 16B424 0026B2A4 4000B47F */  sq         $s4, 0x40($sp)
     /* 16B428 0026B2A8 3000B37F */  sq         $s3, 0x30($sp)
@@ -55,9 +55,9 @@ glabel func_0026B280
     /* 16B49C 0026B31C 0300E830 */  andi       $t0, $a3, 0x3
     /* 16B4A0 0026B320 80500400 */  sll        $t2, $a0, 2
     /* 16B4A4 0026B324 7000123C */  lui        $s2, %hi(D_00702024)
-    /* 16B4A8 0026B328 7000043C */  lui        $a0, %hi(D_00702000)
+    /* 16B4A8 0026B328 7000043C */  lui        $a0, %hi(ms_RadarTrace__6CRadar)
     /* 16B4AC 0026B32C 7000163C */  lui        $s6, %hi(D_00702020)
-    /* 16B4B0 0026B330 00208424 */  addiu      $a0, $a0, %lo(D_00702000)
+    /* 16B4B0 0026B330 00208424 */  addiu      $a0, $a0, %lo(ms_RadarTrace__6CRadar)
     /* 16B4B4 0026B334 80A80200 */  sll        $s5, $v0, 2
     /* 16B4B8 0026B338 21A08300 */  addu       $s4, $a0, $v1
     /* 16B4BC 0026B33C C3FF0724 */  addiu      $a3, $zero, -0x3D

@@ -104,7 +104,7 @@ glabel func_0032C710
     /* 22C9EC 0032C86C 2D204002 */  daddu      $a0, $s2, $zero
     /* 22C9F0 0032C870 04000624 */  addiu      $a2, $zero, 0x4
     /* 22C9F4 0032C874 2D400000 */  daddu      $t0, $zero, $zero
-    /* 22C9F8 0032C878 78B8040C */  jal        func_0012E1E0
+    /* 22C9F8 0032C878 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 22C9FC 0032C87C 01000924 */   addiu     $t1, $zero, 0x1
     /* 22CA00 0032C880 2D204002 */  daddu      $a0, $s2, $zero
     /* 22CA04 0032C884 8C470B0C */  jal        func_002D1E30

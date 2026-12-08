@@ -50,8 +50,8 @@ glabel func_00377B78
     /* 277D88 00377C08 2C0000AE */  sw         $zero, 0x2C($s0)
     /* 277D8C 00377C0C 300000AE */  sw         $zero, 0x30($s0)
     /* 277D90 00377C10 340000AE */  sw         $zero, 0x34($s0)
-    /* 277D94 00377C14 3800023C */  lui        $v0, %hi(func_00379178)
-    /* 277D98 00377C18 78914224 */  addiu      $v0, $v0, %lo(func_00379178)
+    /* 277D94 00377C14 3800023C */  lui        $v0, %hi(AtomicDefaultRenderCallBack)
+    /* 277D98 00377C18 78914224 */  addiu      $v0, $v0, %lo(AtomicDefaultRenderCallBack)
     /* 277D9C 00377C1C 02004014 */  bnez       $v0, .L00377C28
     /* 277DA0 00377C20 480002AE */   sw        $v0, 0x48($s0)
     /* 277DA4 00377C24 480000AE */  sw         $zero, 0x48($s0)

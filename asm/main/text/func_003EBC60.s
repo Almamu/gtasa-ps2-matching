@@ -34,7 +34,7 @@ glabel func_003EBC60
     /* 2EBE30 003EBCB0 2D000010 */  b          .L003EBD68
     /* 2EBE34 003EBCB4 2D100000 */   daddu     $v0, $zero, $zero
   .L003EBCB8:
-    /* 2EBE38 003EBCB8 503A120C */  jal        func_0048E940
+    /* 2EBE38 003EBCB8 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 2EBE3C 003EBCBC 00000000 */   nop
     /* 2EBE40 003EBCC0 03004014 */  bnez       $v0, .L003EBCD0
     /* 2EBE44 003EBCC4 00000000 */   nop

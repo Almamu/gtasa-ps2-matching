@@ -75,7 +75,7 @@ glabel func_003CD9A0
     /* 2CDC0C 003CDA8C 42200146 */  mul.s      $f1, $f4, $f1
     /* 2CDC10 003CDA90 00000146 */  add.s      $f0, $f0, $f1
     /* 2CDC14 003CDA94 100020E6 */  swc1       $f0, 0x10($s1)
-    /* 2CDC18 003CDA98 740C81C7 */  lwc1       $f1, %gp_rel(D_0066BE64)($gp)
+    /* 2CDC18 003CDA98 740C81C7 */  lwc1       $f1, %gp_rel(Wind__8CWeather)($gp)
     /* 2CDC1C 003CDA9C 7801A0C7 */  lwc1       $f0, 0x178($sp)
     /* 2CDC20 003CDAA0 34080046 */  c.lt.s     $f1, $f0
     /* 2CDC24 003CDAA4 06000145 */  bc1t       .L003CDAC0
@@ -89,7 +89,7 @@ glabel func_003CD9A0
     /* 2CDC40 003CDAC0 75000010 */  b          .L003CDC98
     /* 2CDC44 003CDAC4 00000000 */   nop
   .L003CDAC8:
-    /* 2CDC48 003CDAC8 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 2CDC48 003CDAC8 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 2CDC4C 003CDACC 8001A0C7 */  lwc1       $f0, 0x180($sp)
     /* 2CDC50 003CDAD0 34080046 */  c.lt.s     $f1, $f0
     /* 2CDC54 003CDAD4 06000145 */  bc1t       .L003CDAF0

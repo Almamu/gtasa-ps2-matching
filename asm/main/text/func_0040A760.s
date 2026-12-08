@@ -71,7 +71,7 @@ glabel func_0040A760
     /* 30A9C0 0040A840 F2000010 */  b          .L0040AC0C
     /* 30A9C4 0040A844 2D804000 */   daddu     $s0, $v0, $zero
   .L0040A848:
-    /* 30A9C8 0040A848 1073060C */  jal        func_0019CC40
+    /* 30A9C8 0040A848 1073060C */  jal        IsPlayer__4CPedCFv
     /* 30A9CC 0040A84C 1000448E */   lw        $a0, 0x10($s2)
     /* 30A9D0 0040A850 02004010 */  beqz       $v0, .L0040A85C
     /* 30A9D4 0040A854 00000000 */   nop
@@ -194,7 +194,7 @@ glabel func_0040A760
     /* 30AB84 0040AA04 23104300 */  subu       $v0, $v0, $v1
     /* 30AB88 0040AA08 80100200 */  sll        $v0, $v0, 2
     /* 30AB8C 0040AA0C 21102202 */  addu       $v0, $s1, $v0
-    /* 30AB90 0040AA10 E4F5040C */  jal        func_0013D790
+    /* 30AB90 0040AA10 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 30AB94 0040AA14 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 30AB98 0040AA18 08004010 */  beqz       $v0, .L0040AA3C
     /* 30AB9C 0040AA1C 2D204002 */   daddu     $a0, $s2, $zero
@@ -225,7 +225,7 @@ glabel func_0040A760
     /* 30ABF8 0040AA78 23104300 */  subu       $v0, $v0, $v1
     /* 30ABFC 0040AA7C 80100200 */  sll        $v0, $v0, 2
     /* 30AC00 0040AA80 21102202 */  addu       $v0, $s1, $v0
-    /* 30AC04 0040AA84 E4F5040C */  jal        func_0013D790
+    /* 30AC04 0040AA84 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 30AC08 0040AA88 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 30AC0C 0040AA8C 08004010 */  beqz       $v0, .L0040AAB0
     /* 30AC10 0040AA90 2D204002 */   daddu     $a0, $s2, $zero
@@ -279,7 +279,7 @@ glabel func_0040A760
     /* 30ACB0 0040AB30 E0072292 */  lbu        $v0, 0x7E0($s1)
     /* 30ACB4 0040AB34 12004010 */  beqz       $v0, .L0040AB80
     /* 30ACB8 0040AB38 00000000 */   nop
-    /* 30ACBC 0040AB3C 5C90090C */  jal        func_00264170
+    /* 30ACBC 0040AB3C 5C90090C */  jal        FindPlayerWanted__Fi
     /* 30ACC0 0040AB40 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 30ACC4 0040AB44 1C004294 */  lhu        $v0, 0x1C($v0)
     /* 30ACC8 0040AB48 08004018 */  blez       $v0, .L0040AB6C
@@ -307,7 +307,7 @@ glabel func_0040A760
     /* 30AD18 0040AB98 FE170200 */  dsrl32     $v0, $v0, 31
     /* 30AD1C 0040AB9C 16004010 */  beqz       $v0, .L0040ABF8
     /* 30AD20 0040ABA0 00000000 */   nop
-    /* 30AD24 0040ABA4 5C90090C */  jal        func_00264170
+    /* 30AD24 0040ABA4 5C90090C */  jal        FindPlayerWanted__Fi
     /* 30AD28 0040ABA8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 30AD2C 0040ABAC 1E004290 */  lbu        $v0, 0x1E($v0)
     /* 30AD30 0040ABB0 7C170200 */  dsll32     $v0, $v0, 29

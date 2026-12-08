@@ -18,7 +18,7 @@ glabel func_00206C90
     /* 106E24 00206CA4 2D80A000 */  daddu      $s0, $a1, $zero
     /* 106E28 00206CA8 4E000012 */  beqz       $s0, .L00206DE4
     /* 106E2C 00206CAC 2D888000 */   daddu     $s1, $a0, $zero
-    /* 106E30 00206CB0 4C90090C */  jal        func_00264130
+    /* 106E30 00206CB0 4C90090C */  jal        FindPlayerPed__Fi
     /* 106E34 00206CB4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 106E38 00206CB8 03000216 */  bne        $s0, $v0, .L00206CC8
     /* 106E3C 00206CBC 2D202002 */   daddu     $a0, $s1, $zero
@@ -70,7 +70,7 @@ glabel func_00206C90
     /* 106EE8 00206D68 34080046 */  c.lt.s     $f1, $f0
     /* 106EEC 00206D6C 1B000145 */  bc1t       .L00206DDC
     /* 106EF0 00206D70 01000224 */   addiu     $v0, $zero, 0x1
-    /* 106EF4 00206D74 A809928F */  lw         $s2, %gp_rel(D_0066BB98)($gp)
+    /* 106EF4 00206D74 A809928F */  lw         $s2, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 106EF8 00206D78 01000624 */  addiu      $a2, $zero, 0x1
     /* 106EFC 00206D7C 6000A527 */  addiu      $a1, $sp, 0x60
     /* 106F00 00206D80 2D380000 */  daddu      $a3, $zero, $zero
@@ -78,14 +78,14 @@ glabel func_00206C90
     /* 106F08 00206D88 2D48C000 */  daddu      $t1, $a2, $zero
     /* 106F0C 00206D8C 2D500000 */  daddu      $t2, $zero, $zero
     /* 106F10 00206D90 2D580000 */  daddu      $t3, $zero, $zero
-    /* 106F14 00206D94 A80990AF */  sw         $s0, %gp_rel(D_0066BB98)($gp)
+    /* 106F14 00206D94 A80990AF */  sw         $s0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 106F18 00206D98 0000A6FF */  sd         $a2, 0x0($sp)
     /* 106F1C 00206D9C 9800228E */  lw         $v0, 0x98($s1)
     /* 106F20 00206DA0 34F8090C */  jal        func_0027E0D0
     /* 106F24 00206DA4 9C014424 */   addiu     $a0, $v0, 0x19C
     /* 106F28 00206DA8 FF004230 */  andi       $v0, $v0, 0xFF
     /* 106F2C 00206DAC 0A004014 */  bnez       $v0, .L00206DD8
-    /* 106F30 00206DB0 A80992AF */   sw        $s2, %gp_rel(D_0066BB98)($gp)
+    /* 106F30 00206DB0 A80992AF */   sw        $s2, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 106F34 00206DB4 5400238E */  lw         $v1, 0x54($s1)
     /* 106F38 00206DB8 01006224 */  addiu      $v0, $v1, 0x1
     /* 106F3C 00206DBC 540022AE */  sw         $v0, 0x54($s1)

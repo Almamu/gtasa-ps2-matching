@@ -24,7 +24,7 @@ glabel func_0010B910
     /* BABC 0010B93C 0800248E */  lw         $a0, 0x8($s1)
     /* BAC0 0010B940 03008010 */  beqz       $a0, .L0010B950
     /* BAC4 0010B944 00000000 */   nop
-    /* BAC8 0010B948 E001040C */  jal        func_00100780
+    /* BAC8 0010B948 E001040C */  jal        Free__10CMemoryMgrFPv
     /* BACC 0010B94C 00000000 */   nop
   .L0010B950:
     /* BAD0 0010B950 3C141000 */  dsll32     $v0, $s0, 16

@@ -113,7 +113,7 @@ glabel func_004E68B0
     /* 3E6BC0 004E6A40 25106200 */  or         $v0, $v1, $v0
     /* 3E6BC4 004E6A44 2C0002A6 */  sh         $v0, 0x2C($s0)
     /* 3E6BC8 004E6A48 0C00048E */  lw         $a0, 0xC($s0)
-    /* 3E6BCC 004E6A4C 74AE0B0C */  jal        func_002EB9D0
+    /* 3E6BCC 004E6A4C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3E6BD0 004E6A50 0C000526 */   addiu     $a1, $s0, 0xC
     /* 3E6BD4 004E6A54 2D100002 */  daddu      $v0, $s0, $zero
     /* 3E6BD8 004E6A58 9000BFDF */  ld         $ra, 0x90($sp)

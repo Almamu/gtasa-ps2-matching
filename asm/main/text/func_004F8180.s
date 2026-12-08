@@ -28,7 +28,7 @@ glabel func_004F8180
     /* 3F833C 004F81BC 0400848C */  lw         $a0, 0x4($a0)
     /* 3F8340 004F81C0 03008010 */  beqz       $a0, .L004F81D0
     /* 3F8344 004F81C4 00000000 */   nop
-    /* 3F8348 004F81C8 74AE0B0C */  jal        func_002EB9D0
+    /* 3F8348 004F81C8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3F834C 004F81CC 04000526 */   addiu     $a1, $s0, 0x4
   .L004F81D0:
     /* 3F8350 004F81D0 2D100002 */  daddu      $v0, $s0, $zero

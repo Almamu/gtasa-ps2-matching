@@ -160,7 +160,7 @@ glabel func_0017AB70
     /* 7AEE8 0017AD68 7000BFDF */   ld        $ra, 0x70($sp)
   .L0017AD6C:
     /* 7AEEC 0017AD6C 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 7AEF0 0017AD70 18CE040C */  jal        func_00133860
+    /* 7AEF0 0017AD70 18CE040C */  jal        __ct__7CWeaponF11eWeaponTypei
     /* 7AEF4 0017AD74 88130624 */   addiu     $a2, $zero, 0x1388
     /* 7AEF8 0017AD78 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 7AEFC 0017AD7C 2D288002 */  daddu      $a1, $s4, $zero
@@ -286,7 +286,7 @@ glabel func_0017AB70
     /* 7B0C8 0017AF48 6804848E */  lw         $a0, 0x468($s4)
     /* 7B0CC 0017AF4C 1C008010 */  beqz       $a0, .L0017AFC0
     /* 7B0D0 0017AF50 01000324 */   addiu     $v1, $zero, 0x1
-    /* 7B0D4 0017AF54 1073060C */  jal        func_0019CC40
+    /* 7B0D4 0017AF54 1073060C */  jal        IsPlayer__4CPedCFv
     /* 7B0D8 0017AF58 00000000 */   nop
     /* 7B0DC 0017AF5C 17004010 */  beqz       $v0, .L0017AFBC
     /* 7B0E0 0017AF60 00000000 */   nop

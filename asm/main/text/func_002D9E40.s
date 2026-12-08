@@ -97,7 +97,7 @@ glabel func_002D9E40
     /* 1DA104 002D9F84 1801A2E7 */  swc1       $f2, 0x118($sp)
     /* 1DA108 002D9F88 00000000 */  nop
     /* 1DA10C 002D9F8C 00000000 */  nop
-    /* 1DA110 002D9F90 608F090C */  jal        func_00263D80
+    /* 1DA110 002D9F90 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DA114 002D9F94 1001A0E7 */   swc1      $f0, 0x110($sp)
     /* 1DA118 002D9F98 2801A5C7 */  lwc1       $f5, 0x128($sp)
     /* 1DA11C 002D9F9C 3001A227 */  addiu      $v0, $sp, 0x130
@@ -438,9 +438,9 @@ glabel func_002D9E40
     /* 1DA5D0 002DA450 08000624 */  addiu      $a2, $zero, 0x8
     /* 1DA5D4 002DA454 2D400000 */  daddu      $t0, $zero, $zero
     /* 1DA5D8 002DA458 01000924 */  addiu      $t1, $zero, 0x1
-    /* 1DA5DC 002DA45C 78B8040C */  jal        func_0012E1E0
+    /* 1DA5DC 002DA45C 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 1DA5E0 002DA460 2D500000 */   daddu     $t2, $zero, $zero
-    /* 1DA5E4 002DA464 5C700B0C */  jal        func_002DC170
+    /* 1DA5E4 002DA464 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DA5E8 002DA468 2D208002 */   daddu     $a0, $s4, $zero
     /* 1DA5EC 002DA46C CA060010 */  b          .L002DBF98
     /* 1DA5F0 002DA470 00000000 */   nop
@@ -747,15 +747,15 @@ glabel func_002D9E40
     /* 1DAA28 002DA8A8 2D204002 */   daddu     $a0, $s2, $zero
     /* 1DAA2C 002DA8AC BA054010 */  beqz       $v0, .L002DBF98
     /* 1DAA30 002DA8B0 00000000 */   nop
-    /* 1DAA34 002DA8B4 5C700B0C */  jal        func_002DC170
+    /* 1DAA34 002DA8B4 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DAA38 002DA8B8 2D208002 */   daddu     $a0, $s4, $zero
     /* 1DAA3C 002DA8BC 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1DAA40 002DA8C0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DAA40 002DA8C0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DAA44 002DA8C4 00688244 */  mtc1       $v0, $f13
-    /* 1DAA48 002DA8C8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1DAA48 002DA8C8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DAA4C 002DA8CC 00608044 */  mtc1       $zero, $f12
     /* 1DAA50 002DA8D0 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1DAA54 002DA8D4 9C03160C */  jal        func_00580E70
+    /* 1DAA54 002DA8D4 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DAA58 002DA8D8 01001764 */   daddiu    $s7, $zero, 0x1
     /* 1DAA5C 002DA8DC AE050010 */  b          .L002DBF98
     /* 1DAA60 002DA8E0 00000000 */   nop
@@ -1026,7 +1026,7 @@ glabel func_002D9E40
   .L002DAC60:
     /* 1DADE0 002DAC60 A3004016 */  bnez       $s2, .L002DAEF0
     /* 1DADE4 002DAC64 00000000 */   nop
-    /* 1DADE8 002DAC68 9877060C */  jal        func_0019DE60
+    /* 1DADE8 002DAC68 9877060C */  jal        IsAlive__4CPedCFv
     /* 1DADEC 002DAC6C 2D206002 */   daddu     $a0, $s3, $zero
     /* 1DADF0 002DAC70 9F004010 */  beqz       $v0, .L002DAEF0
     /* 1DADF4 002DAC74 00000000 */   nop
@@ -1298,9 +1298,9 @@ glabel func_002D9E40
     /* 1DB18C 002DB00C 12006210 */  beq        $v1, $v0, .L002DB058
     /* 1DB190 002DB010 00000000 */   nop
     /* 1DB194 002DB014 00000000 */  nop
-    /* 1DB198 002DB018 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1DB198 002DB018 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1DB19C 002DB01C 80180300 */  sll        $v1, $v1, 2
-    /* 1DB1A0 002DB020 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1DB1A0 002DB020 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1DB1A4 002DB024 21104300 */  addu       $v0, $v0, $v1
     /* 1DB1A8 002DB028 0000508C */  lw         $s0, 0x0($v0)
     /* 1DB1AC 002DB02C 0000198E */  lw         $t9, 0x0($s0)
@@ -1323,7 +1323,7 @@ glabel func_002D9E40
     /* 1DB1E8 002DB068 2F00012A */  slti       $at, $s0, 0x2F
     /* 1DB1EC 002DB06C 0E002010 */  beqz       $at, .L002DB0A8
     /* 1DB1F0 002DB070 00000000 */   nop
-    /* 1DB1F4 002DB074 18460B0C */  jal        func_002D1860
+    /* 1DB1F4 002DB074 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* 1DB1F8 002DB078 00000000 */   nop
     /* 1DB1FC 002DB07C 0A004010 */  beqz       $v0, .L002DB0A8
     /* 1DB200 002DB080 00000000 */   nop
@@ -1430,7 +1430,7 @@ glabel func_002D9E40
     /* 1DB37C 002DB1FC 23105600 */  subu       $v0, $v0, $s6
     /* 1DB380 002DB200 80100200 */  sll        $v0, $v0, 2
     /* 1DB384 002DB204 21106202 */  addu       $v0, $s3, $v0
-    /* 1DB388 002DB208 3CF3040C */  jal        func_0013CCF0
+    /* 1DB388 002DB208 3CF3040C */  jal        Reload__7CWeaponFP4CPed
     /* 1DB38C 002DB20C E0054424 */   addiu     $a0, $v0, 0x5E0
   .L002DB210:
     /* 1DB390 002DB210 70820B0C */  jal        func_002E09C0
@@ -1446,7 +1446,7 @@ glabel func_002D9E40
     /* 1DB3B4 002DB234 2D204000 */   daddu     $a0, $v0, $zero
     /* 1DB3B8 002DB238 47004014 */  bnez       $v0, .L002DB358
     /* 1DB3BC 002DB23C 00000000 */   nop
-    /* 1DB3C0 002DB240 ECC18293 */  lbu        $v0, %gp_rel(D_006673DC)($gp)
+    /* 1DB3C0 002DB240 ECC18293 */  lbu        $v0, %gp_rel(DisplayHelpMessage__8CPickups)($gp)
     /* 1DB3C4 002DB244 44004010 */  beqz       $v0, .L002DB358
     /* 1DB3C8 002DB248 00000000 */   nop
     /* 1DB3CC 002DB24C 1D008292 */  lbu        $v0, 0x1D($s4)
@@ -1471,48 +1471,48 @@ glabel func_002D9E40
     /* 1DB418 002DB298 23000010 */  b          .L002DB328
     /* 1DB41C 002DB29C 00000000 */   nop
   .L002DB2A0:
-    /* 1DB420 002DB2A0 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 1DB424 002DB2A4 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 1DB428 002DB2A8 643B060C */  jal        func_0018ED90
+    /* 1DB420 002DB2A0 6A00043C */  lui        $a0, %hi(TheText)
+    /* 1DB424 002DB2A4 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 1DB428 002DB2A8 643B060C */  jal        Get__5CTextFPCc
     /* 1DB42C 002DB2AC F0C18527 */   addiu     $a1, $gp, %gp_rel(D_006673E0)
     /* 1DB430 002DB2B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DB434 002DB2B4 2D280000 */  daddu      $a1, $zero, $zero
     /* 1DB438 002DB2B8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DB43C 002DB2BC 98A40A0C */  jal        func_002A9260
+    /* 1DB43C 002DB2BC 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DB440 002DB2C0 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DB444 002DB2C4 18000010 */  b          .L002DB328
     /* 1DB448 002DB2C8 00000000 */   nop
     /* 1DB44C 002DB2CC 00000000 */  nop
   .L002DB2D0:
-    /* 1DB450 002DB2D0 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 1DB454 002DB2D4 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 1DB458 002DB2D8 643B060C */  jal        func_0018ED90
+    /* 1DB450 002DB2D0 6A00043C */  lui        $a0, %hi(TheText)
+    /* 1DB454 002DB2D4 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 1DB458 002DB2D8 643B060C */  jal        Get__5CTextFPCc
     /* 1DB45C 002DB2DC F8C18527 */   addiu     $a1, $gp, %gp_rel(D_006673E8)
     /* 1DB460 002DB2E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DB464 002DB2E4 2D280000 */  daddu      $a1, $zero, $zero
     /* 1DB468 002DB2E8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DB46C 002DB2EC 98A40A0C */  jal        func_002A9260
+    /* 1DB46C 002DB2EC 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DB470 002DB2F0 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DB474 002DB2F4 0C000010 */  b          .L002DB328
     /* 1DB478 002DB2F8 00000000 */   nop
     /* 1DB47C 002DB2FC 00000000 */  nop
   .L002DB300:
-    /* 1DB480 002DB300 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 1DB484 002DB304 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 1DB488 002DB308 643B060C */  jal        func_0018ED90
+    /* 1DB480 002DB300 6A00043C */  lui        $a0, %hi(TheText)
+    /* 1DB484 002DB304 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 1DB488 002DB308 643B060C */  jal        Get__5CTextFPCc
     /* 1DB48C 002DB30C 00C28527 */   addiu     $a1, $gp, %gp_rel(D_006673F0)
     /* 1DB490 002DB310 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DB494 002DB314 2D280000 */  daddu      $a1, $zero, $zero
     /* 1DB498 002DB318 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DB49C 002DB31C 98A40A0C */  jal        func_002A9260
+    /* 1DB49C 002DB31C 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DB4A0 002DB320 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DB4A4 002DB324 00000000 */  nop
   .L002DB328:
-    /* 1DB4A8 002DB328 ECC18293 */  lbu        $v0, %gp_rel(D_006673DC)($gp)
+    /* 1DB4A8 002DB328 ECC18293 */  lbu        $v0, %gp_rel(DisplayHelpMessage__8CPickups)($gp)
     /* 1DB4AC 002DB32C 04004018 */  blez       $v0, .L002DB340
     /* 1DB4B0 002DB330 00000000 */   nop
     /* 1DB4B4 002DB334 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 1DB4B8 002DB338 ECC182A3 */  sb         $v0, %gp_rel(D_006673DC)($gp)
+    /* 1DB4B8 002DB338 ECC182A3 */  sb         $v0, %gp_rel(DisplayHelpMessage__8CPickups)($gp)
     /* 1DB4BC 002DB33C 00000000 */  nop
   .L002DB340:
     /* 1DB4C0 002DB340 1D008492 */  lbu        $a0, 0x1D($s4)
@@ -1617,7 +1617,7 @@ glabel func_002D9E40
     /* 1DB628 002DB4A8 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB62C 002DB4AC 0E004314 */  bne        $v0, $v1, .L002DB4E8
     /* 1DB630 002DB4B0 00000000 */   nop
-    /* 1DB634 002DB4B4 4C90090C */  jal        func_00264130
+    /* 1DB634 002DB4B4 4C90090C */  jal        FindPlayerPed__Fi
     /* 1DB638 002DB4B8 2D200000 */   daddu     $a0, $zero, $zero
     /* 1DB63C 002DB4BC B804428C */  lw         $v0, 0x4B8($v0)
     /* 1DB640 002DB4C0 03004010 */  beqz       $v0, .L002DB4D0
@@ -1638,11 +1638,11 @@ glabel func_002D9E40
     /* 1DB670 002DB4F0 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB674 002DB4F4 0E004314 */  bne        $v0, $v1, .L002DB530
     /* 1DB678 002DB4F8 00000000 */   nop
-    /* 1DB67C 002DB4FC F8E8070C */  jal        func_001FA3E0
+    /* 1DB67C 002DB4FC F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 1DB680 002DB500 00000000 */   nop
     /* 1DB684 002DB504 A4024014 */  bnez       $v0, .L002DBF98
     /* 1DB688 002DB508 00000000 */   nop
-    /* 1DB68C 002DB50C 18460B0C */  jal        func_002D1860
+    /* 1DB68C 002DB50C 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* 1DB690 002DB510 00000000 */   nop
     /* 1DB694 002DB514 A0024014 */  bnez       $v0, .L002DBF98
     /* 1DB698 002DB518 00000000 */   nop
@@ -1680,7 +1680,7 @@ glabel func_002D9E40
     /* 1DB70C 002DB58C 15000224 */  addiu      $v0, $zero, 0x15
     /* 1DB710 002DB590 05006214 */  bne        $v1, $v0, .L002DB5A8
     /* 1DB714 002DB594 00000000 */   nop
-    /* 1DB718 002DB598 F8E8070C */  jal        func_001FA3E0
+    /* 1DB718 002DB598 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 1DB71C 002DB59C 00000000 */   nop
     /* 1DB720 002DB5A0 7D024014 */  bnez       $v0, .L002DBF98
     /* 1DB724 002DB5A4 00000000 */   nop
@@ -1740,9 +1740,9 @@ glabel func_002D9E40
     /* 1DB7E4 002DB664 12006210 */  beq        $v1, $v0, .L002DB6B0
     /* 1DB7E8 002DB668 00000000 */   nop
     /* 1DB7EC 002DB66C 00000000 */  nop
-    /* 1DB7F0 002DB670 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1DB7F0 002DB670 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1DB7F4 002DB674 80180300 */  sll        $v1, $v1, 2
-    /* 1DB7F8 002DB678 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1DB7F8 002DB678 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1DB7FC 002DB67C 21104300 */  addu       $v0, $v0, $v1
     /* 1DB800 002DB680 0000508C */  lw         $s0, 0x0($v0)
     /* 1DB804 002DB684 0000198E */  lw         $t9, 0x0($s0)
@@ -1830,13 +1830,13 @@ glabel func_002D9E40
     /* 1DB940 002DB7C0 B804628E */  lw         $v0, 0x4B8($s3)
     /* 1DB944 002DB7C4 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DB948 002DB7C8 20005180 */  lb         $s1, 0x20($v0)
-    /* 1DB94C 002DB7CC AC64060C */  jal        func_001992B0
+    /* 1DB94C 002DB7CC AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 1DB950 002DB7D0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1DB954 002DB7D4 28002216 */  bne        $s1, $v0, .L002DB878
     /* 1DB958 002DB7D8 00000000 */   nop
     /* 1DB95C 002DB7DC 2D280002 */  daddu      $a1, $s0, $zero
     /* 1DB960 002DB7E0 B804708E */  lw         $s0, 0x4B8($s3)
-    /* 1DB964 002DB7E4 AC64060C */  jal        func_001992B0
+    /* 1DB964 002DB7E4 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 1DB968 002DB7E8 2D206002 */   daddu     $a0, $s3, $zero
     /* 1DB96C 002DB7EC 22000010 */  b          .L002DB878
     /* 1DB970 002DB7F0 200002A2 */   sb        $v0, 0x20($s0)
@@ -1867,23 +1867,23 @@ glabel func_002D9E40
     /* 1DB9C8 002DB848 B804628E */  lw         $v0, 0x4B8($s3)
     /* 1DB9CC 002DB84C 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DB9D0 002DB850 20005180 */  lb         $s1, 0x20($v0)
-    /* 1DB9D4 002DB854 AC64060C */  jal        func_001992B0
+    /* 1DB9D4 002DB854 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 1DB9D8 002DB858 2D280000 */   daddu     $a1, $zero, $zero
     /* 1DB9DC 002DB85C 06002216 */  bne        $s1, $v0, .L002DB878
     /* 1DB9E0 002DB860 00000000 */   nop
     /* 1DB9E4 002DB864 2D280002 */  daddu      $a1, $s0, $zero
     /* 1DB9E8 002DB868 B804708E */  lw         $s0, 0x4B8($s3)
-    /* 1DB9EC 002DB86C AC64060C */  jal        func_001992B0
+    /* 1DB9EC 002DB86C AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 1DB9F0 002DB870 2D206002 */   daddu     $a0, $s3, $zero
     /* 1DB9F4 002DB874 200002A2 */  sb         $v0, 0x20($s0)
   .L002DB878:
     /* 1DB9F8 002DB878 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1DB9FC 002DB87C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DB9FC 002DB87C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DBA00 002DB880 06000524 */  addiu      $a1, $zero, 0x6
     /* 1DBA04 002DB884 00688244 */  mtc1       $v0, $f13
     /* 1DBA08 002DB888 00608044 */  mtc1       $zero, $f12
-    /* 1DBA0C 002DB88C 9C03160C */  jal        func_00580E70
-    /* 1DBA10 002DB890 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1DBA0C 002DB88C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
+    /* 1DBA10 002DB890 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1DBA14 002DB894 2A000010 */  b          .L002DB940
     /* 1DBA18 002DB898 00000000 */   nop
     /* 1DBA1C 002DB89C 00000000 */  nop
@@ -1896,16 +1896,16 @@ glabel func_002D9E40
     /* 1DBA34 002DB8B4 22004012 */  beqz       $s2, .L002DB940
     /* 1DBA38 002DB8B8 00000000 */   nop
     /* 1DBA3C 002DB8BC 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1DBA40 002DB8C0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DBA40 002DB8C0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DBA44 002DB8C4 00608044 */  mtc1       $zero, $f12
-    /* 1DBA48 002DB8C8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1DBA48 002DB8C8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DBA4C 002DB8CC 00688244 */  mtc1       $v0, $f13
-    /* 1DBA50 002DB8D0 9C03160C */  jal        func_00580E70
+    /* 1DBA50 002DB8D0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DBA54 002DB8D4 0B000524 */   addiu     $a1, $zero, 0xB
     /* 1DBA58 002DB8D8 01000224 */  addiu      $v0, $zero, 0x1
     /* 1DBA5C 002DB8DC FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1DBA60 002DB8E0 600E82A3 */  sb         $v0, %gp_rel(D_0066C050)($gp)
-    /* 1DBA64 002DB8E4 B48F090C */  jal        func_00263ED0
+    /* 1DBA64 002DB8E4 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1DBA68 002DB8E8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1DBA6C 002DB8EC 640E82AF */  sw         $v0, %gp_rel(D_0066C054)($gp)
     /* 1DBA70 002DB8F0 0400838E */  lw         $v1, 0x4($s4)
@@ -1968,7 +1968,7 @@ glabel func_002D9E40
     /* 1DBB3C 002DB9BC 00000000 */  nop
   .L002DB9C0:
     /* 1DBB40 002DB9C0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1DBB44 002DB9C4 1C710B0C */  jal        func_002DC470
+    /* 1DBB44 002DB9C4 1C710B0C */  jal        GetRidOfObjects__7CPickupFv
     /* 1DBB48 002DB9C8 01001764 */   daddiu    $s7, $zero, 0x1
     /* 1DBB4C 002DB9CC 1D008492 */  lbu        $a0, 0x1D($s4)
     /* 1DBB50 002DB9D0 FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -2033,13 +2033,13 @@ glabel func_002D9E40
     /* 1DBC28 002DBAA8 B804628E */  lw         $v0, 0x4B8($s3)
     /* 1DBC2C 002DBAAC 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DBC30 002DBAB0 20005180 */  lb         $s1, 0x20($v0)
-    /* 1DBC34 002DBAB4 AC64060C */  jal        func_001992B0
+    /* 1DBC34 002DBAB4 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 1DBC38 002DBAB8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1DBC3C 002DBABC 06002216 */  bne        $s1, $v0, .L002DBAD8
     /* 1DBC40 002DBAC0 00000000 */   nop
     /* 1DBC44 002DBAC4 2D280002 */  daddu      $a1, $s0, $zero
     /* 1DBC48 002DBAC8 B804708E */  lw         $s0, 0x4B8($s3)
-    /* 1DBC4C 002DBACC AC64060C */  jal        func_001992B0
+    /* 1DBC4C 002DBACC AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 1DBC50 002DBAD0 2D206002 */   daddu     $a0, $s3, $zero
     /* 1DBC54 002DBAD4 200002A2 */  sb         $v0, 0x20($s0)
   .L002DBAD8:
@@ -2051,19 +2051,19 @@ glabel func_002D9E40
     /* 1DBC6C 002DBAEC 2D200000 */  daddu      $a0, $zero, $zero
     /* 1DBC70 002DBAF0 01000524 */  addiu      $a1, $zero, 0x1
     /* 1DBC74 002DBAF4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DBC78 002DBAF8 98A40A0C */  jal        func_002A9260
+    /* 1DBC78 002DBAF8 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBC7C 002DBAFC 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DBC80 002DBB00 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1DBC84 002DBB04 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DBC84 002DBB04 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DBC88 002DBB08 00608044 */  mtc1       $zero, $f12
-    /* 1DBC8C 002DBB0C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1DBC8C 002DBB0C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DBC90 002DBB10 00688244 */  mtc1       $v0, $f13
-    /* 1DBC94 002DBB14 9C03160C */  jal        func_00580E70
+    /* 1DBC94 002DBB14 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DBC98 002DBB18 06000524 */   addiu     $a1, $zero, 0x6
     /* 1DBC9C 002DBB1C 00000000 */  nop
   .L002DBB20:
     /* 1DBCA0 002DBB20 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1DBCA4 002DBB24 5C700B0C */  jal        func_002DC170
+    /* 1DBCA4 002DBB24 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DBCA8 002DBB28 01001764 */   daddiu    $s7, $zero, 0x1
     /* 1DBCAC 002DBB2C 1A010010 */  b          .L002DBF98
     /* 1DBCB0 002DBB30 00000000 */   nop
@@ -2076,14 +2076,14 @@ glabel func_002D9E40
     /* 1DBCC8 002DBB48 01001764 */  daddiu     $s7, $zero, 0x1
     /* 1DBCCC 002DBB4C 7100013C */  lui        $at, %hi(D_007097B4)
     /* 1DBCD0 002DBB50 21106200 */  addu       $v0, $v1, $v0
-    /* 1DBCD4 002DBB54 5C700B0C */  jal        func_002DC170
+    /* 1DBCD4 002DBB54 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DBCD8 002DBB58 B49722AC */   sw        $v0, %lo(D_007097B4)($at)
     /* 1DBCDC 002DBB5C 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1DBCE0 002DBB60 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DBCE0 002DBB60 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DBCE4 002DBB64 00608044 */  mtc1       $zero, $f12
-    /* 1DBCE8 002DBB68 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1DBCE8 002DBB68 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DBCEC 002DBB6C 00688244 */  mtc1       $v0, $f13
-    /* 1DBCF0 002DBB70 9C03160C */  jal        func_00580E70
+    /* 1DBCF0 002DBB70 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DBCF4 002DBB74 07000524 */   addiu     $a1, $zero, 0x7
     /* 1DBCF8 002DBB78 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DBCFC 002DBB7C 2D206002 */  daddu      $a0, $s3, $zero
@@ -2092,7 +2092,7 @@ glabel func_002D9E40
     /* 1DBD08 002DBB88 2D300000 */  daddu      $a2, $zero, $zero
     /* 1DBD0C 002DBB8C 2D380000 */  daddu      $a3, $zero, $zero
     /* 1DBD10 002DBB90 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1DBD14 002DBB94 48B00B0C */  jal        func_002EC120
+    /* 1DBD14 002DBB94 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 1DBD18 002DBB98 2D480000 */   daddu     $t1, $zero, $zero
     /* 1DBD1C 002DBB9C FE000010 */  b          .L002DBF98
     /* 1DBD20 002DBBA0 00000000 */   nop
@@ -2107,9 +2107,9 @@ glabel func_002D9E40
     /* 1DBD40 002DBBC0 80280400 */  sll        $a1, $a0, 2
     /* 1DBD44 002DBBC4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DBD48 002DBBC8 21186500 */  addu       $v1, $v1, $a1
-    /* 1DBD4C 002DBBCC 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DBD4C 002DBBCC 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DBD50 002DBBD0 000061C4 */  lwc1       $f1, 0x0($v1)
-    /* 1DBD54 002DBBD4 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1DBD54 002DBBD4 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DBD58 002DBBD8 000080C6 */  lwc1       $f0, 0x0($s4)
     /* 1DBD5C 002DBBDC 07000524 */  addiu      $a1, $zero, 0x7
     /* 1DBD60 002DBBE0 00688244 */  mtc1       $v0, $f13
@@ -2120,7 +2120,7 @@ glabel func_002D9E40
     /* 1DBD74 002DBBF4 00000244 */  mfc1       $v0, $f0
     /* 1DBD78 002DBBF8 00000000 */  nop
     /* 1DBD7C 002DBBFC 000062AC */  sw         $v0, 0x0($v1)
-    /* 1DBD80 002DBC00 9C03160C */  jal        func_00580E70
+    /* 1DBD80 002DBC00 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DBD84 002DBC04 000080AE */   sw        $zero, 0x0($s4)
     /* 1DBD88 002DBC08 E3000010 */  b          .L002DBF98
     /* 1DBD8C 002DBC0C 00000000 */   nop
@@ -2137,16 +2137,16 @@ glabel func_002D9E40
     /* 1DBDB4 002DBC34 1D0082A2 */  sb         $v0, 0x1D($s4)
     /* 1DBDB8 002DBC38 1D008292 */  lbu        $v0, 0x1D($s4)
     /* 1DBDBC 002DBC3C 7C160200 */  dsll32     $v0, $v0, 25
-    /* 1DBDC0 002DBC40 A4820B0C */  jal        func_002E0A90
+    /* 1DBDC0 002DBC40 A4820B0C */  jal        FindStringForTextIndex__7CPickupFi
     /* 1DBDC4 002DBC44 7E270200 */   dsrl32    $a0, $v0, 29
-    /* 1DBDC8 002DBC48 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 1DBDC8 002DBC48 6A00043C */  lui        $a0, %hi(TheText)
     /* 1DBDCC 002DBC4C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1DBDD0 002DBC50 643B060C */  jal        func_0018ED90
-    /* 1DBDD4 002DBC54 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 1DBDD0 002DBC50 643B060C */  jal        Get__5CTextFPCc
+    /* 1DBDD4 002DBC54 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1DBDD8 002DBC58 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DBDDC 002DBC5C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1DBDE0 002DBC60 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DBDE4 002DBC64 98A40A0C */  jal        func_002A9260
+    /* 1DBDE4 002DBC64 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBDE8 002DBC68 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DBDEC 002DBC6C CA000010 */  b          .L002DBF98
     /* 1DBDF0 002DBC70 00000000 */   nop
@@ -2154,7 +2154,7 @@ glabel func_002D9E40
   .L002DBC78:
     /* 1DBDF8 002DBC78 1D008292 */  lbu        $v0, 0x1D($s4)
     /* 1DBDFC 002DBC7C 7C160200 */  dsll32     $v0, $v0, 25
-    /* 1DBE00 002DBC80 A4820B0C */  jal        func_002E0A90
+    /* 1DBE00 002DBC80 A4820B0C */  jal        FindStringForTextIndex__7CPickupFi
     /* 1DBE04 002DBC84 7E270200 */   dsrl32    $a0, $v0, 29
     /* 1DBE08 002DBC88 2D884000 */  daddu      $s1, $v0, $zero
     /* 1DBE0C 002DBC8C 2E46150C */  jal        strlen
@@ -2202,12 +2202,12 @@ glabel func_002D9E40
   .L002DBD28:
     /* 1DBEA8 002DBD28 1D008292 */  lbu        $v0, 0x1D($s4)
     /* 1DBEAC 002DBD2C 7C160200 */  dsll32     $v0, $v0, 25
-    /* 1DBEB0 002DBD30 A4820B0C */  jal        func_002E0A90
+    /* 1DBEB0 002DBD30 A4820B0C */  jal        FindStringForTextIndex__7CPickupFi
     /* 1DBEB4 002DBD34 7E270200 */   dsrl32    $a0, $v0, 29
-    /* 1DBEB8 002DBD38 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 1DBEB8 002DBD38 6A00043C */  lui        $a0, %hi(TheText)
     /* 1DBEBC 002DBD3C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1DBEC0 002DBD40 643B060C */  jal        func_0018ED90
-    /* 1DBEC4 002DBD44 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 1DBEC0 002DBD40 643B060C */  jal        Get__5CTextFPCc
+    /* 1DBEC4 002DBD44 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1DBEC8 002DBD48 0800858E */  lw         $a1, 0x8($s4)
     /* 1DBECC 002DBD4C 6A000B3C */  lui        $t3, %hi(D_0069FE20)
     /* 1DBED0 002DBD50 2D204000 */  daddu      $a0, $v0, $zero
@@ -2226,24 +2226,24 @@ glabel func_002D9E40
     /* 1DBF04 002DBD84 2D280000 */  daddu      $a1, $zero, $zero
     /* 1DBF08 002DBD88 20FE8424 */  addiu      $a0, $a0, %lo(D_0069FE20)
     /* 1DBF0C 002DBD8C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DBF10 002DBD90 98A40A0C */  jal        func_002A9260
+    /* 1DBF10 002DBD90 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBF14 002DBD94 2D380000 */   daddu     $a3, $zero, $zero
   .L002DBD98:
     /* 1DBF18 002DBD98 700E828F */  lw         $v0, %gp_rel(D_0066C060)($gp)
     /* 1DBF1C 002DBD9C 7E004010 */  beqz       $v0, .L002DBF98
     /* 1DBF20 002DBDA0 00000000 */   nop
-    /* 1DBF24 002DBDA4 F8E8070C */  jal        func_001FA3E0
+    /* 1DBF24 002DBDA4 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 1DBF28 002DBDA8 00000000 */   nop
     /* 1DBF2C 002DBDAC 0C004010 */  beqz       $v0, .L002DBDE0
     /* 1DBF30 002DBDB0 00000000 */   nop
-    /* 1DBF34 002DBDB4 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 1DBF34 002DBDB4 6A00043C */  lui        $a0, %hi(TheText)
     /* 1DBF38 002DBDB8 08C28527 */  addiu      $a1, $gp, %gp_rel(D_006673F8)
-    /* 1DBF3C 002DBDBC 643B060C */  jal        func_0018ED90
-    /* 1DBF40 002DBDC0 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 1DBF3C 002DBDBC 643B060C */  jal        Get__5CTextFPCc
+    /* 1DBF40 002DBDC0 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1DBF44 002DBDC4 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DBF48 002DBDC8 01000524 */  addiu      $a1, $zero, 0x1
     /* 1DBF4C 002DBDCC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DBF50 002DBDD0 98A40A0C */  jal        func_002A9260
+    /* 1DBF50 002DBDD0 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBF54 002DBDD4 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DBF58 002DBDD8 6F000010 */  b          .L002DBF98
     /* 1DBF5C 002DBDDC 00000000 */   nop
@@ -2267,22 +2267,22 @@ glabel func_002D9E40
     /* 1DBFA0 002DBE20 0000A2AC */  sw         $v0, 0x0($a1)
     /* 1DBFA4 002DBE24 2D200000 */  daddu      $a0, $zero, $zero
     /* 1DBFA8 002DBE28 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1DBFAC 002DBE2C 98A40A0C */  jal        func_002A9260
+    /* 1DBFAC 002DBE2C 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBFB0 002DBE30 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DBFB4 002DBE34 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1DBFB8 002DBE38 5C700B0C */  jal        func_002DC170
+    /* 1DBFB8 002DBE38 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DBFBC 002DBE3C 01001764 */   daddiu    $s7, $zero, 0x1
     /* 1DBFC0 002DBE40 55000010 */  b          .L002DBF98
     /* 1DBFC4 002DBE44 00000000 */   nop
   .L002DBE48:
-    /* 1DBFC8 002DBE48 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 1DBFCC 002DBE4C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 1DBFD0 002DBE50 643B060C */  jal        func_0018ED90
+    /* 1DBFC8 002DBE48 6A00043C */  lui        $a0, %hi(TheText)
+    /* 1DBFCC 002DBE4C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 1DBFD0 002DBE50 643B060C */  jal        Get__5CTextFPCc
     /* 1DBFD4 002DBE54 10C28527 */   addiu     $a1, $gp, %gp_rel(D_00667400)
     /* 1DBFD8 002DBE58 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DBFDC 002DBE5C 01000524 */  addiu      $a1, $zero, 0x1
     /* 1DBFE0 002DBE60 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DBFE4 002DBE64 98A40A0C */  jal        func_002A9260
+    /* 1DBFE4 002DBE64 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBFE8 002DBE68 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DBFEC 002DBE6C 4A000010 */  b          .L002DBF98
     /* 1DBFF0 002DBE70 00000000 */   nop
@@ -2297,23 +2297,23 @@ glabel func_002D9E40
     /* 1DC010 002DBE90 00000000 */   nop
     /* 1DC014 002DBE94 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DC018 002DBE98 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1DC01C 002DBE9C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1DC01C 002DBE9C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1DC020 002DBEA0 4C0B83A3 */  sb         $v1, %gp_rel(D_0066BD3C)($gp)
     /* 1DC024 002DBEA4 00688244 */  mtc1       $v0, $f13
-    /* 1DC028 002DBEA8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1DC028 002DBEA8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DC02C 002DBEAC 00608044 */  mtc1       $zero, $f12
-    /* 1DC030 002DBEB0 9C03160C */  jal        func_00580E70
+    /* 1DC030 002DBEB0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DC034 002DBEB4 07000524 */   addiu     $a1, $zero, 0x7
     /* 1DC038 002DBEB8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1DC03C 002DBEBC 5C700B0C */  jal        func_002DC170
+    /* 1DC03C 002DBEBC 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DC040 002DBEC0 01001764 */   daddiu    $s7, $zero, 0x1
     /* 1DC044 002DBEC4 2D200000 */  daddu      $a0, $zero, $zero
     /* 1DC048 002DBEC8 01000524 */  addiu      $a1, $zero, 0x1
     /* 1DC04C 002DBECC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DC050 002DBED0 98A40A0C */  jal        func_002A9260
+    /* 1DC050 002DBED0 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DC054 002DBED4 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DC058 002DBED8 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 1DC05C 002DBEDC 608F090C */  jal        func_00263D80
+    /* 1DC05C 002DBEDC 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DC060 002DBEE0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1DC064 002DBEE4 E000A2C7 */  lwc1       $f2, 0xE0($sp)
     /* 1DC068 002DBEE8 7C00013C */  lui        $at, %hi(D_007C19A0)
@@ -2324,14 +2324,14 @@ glabel func_002D9E40
     /* 1DC07C 002DBEFC 7C00013C */  lui        $at, %hi(D_007C19A4)
     /* 1DC080 002DBF00 A41921E4 */  swc1       $f1, %lo(D_007C19A4)($at)
     /* 1DC084 002DBF04 7C00013C */  lui        $at, %hi(D_007C19A8)
-    /* 1DC088 002DBF08 4C90090C */  jal        func_00264130
+    /* 1DC088 002DBF08 4C90090C */  jal        FindPlayerPed__Fi
     /* 1DC08C 002DBF0C A81920E4 */   swc1      $f0, %lo(D_007C19A8)($at)
     /* 1DC090 002DBF10 1400438C */  lw         $v1, 0x14($v0)
     /* 1DC094 002DBF14 08006010 */  beqz       $v1, .L002DBF38
     /* 1DC098 002DBF18 00000000 */   nop
     /* 1DC09C 002DBF1C 100060C4 */  lwc1       $f0, 0x10($v1)
     /* 1DC0A0 002DBF20 14006DC4 */  lwc1       $f13, 0x14($v1)
-    /* 1DC0A4 002DBF24 0AED140C */  jal        func_0053B428
+    /* 1DC0A4 002DBF24 0AED140C */  jal        atan2f
     /* 1DC0A8 002DBF28 07030046 */   neg.s     $f12, $f0
     /* 1DC0AC 002DBF2C 04000010 */  b          .L002DBF40
     /* 1DC0B0 002DBF30 00000000 */   nop
@@ -2352,15 +2352,15 @@ glabel func_002D9E40
     /* 1DC0E0 002DBF60 04000364 */  daddiu     $v1, $zero, 0x4
     /* 1DC0E4 002DBF64 24108200 */  and        $v0, $a0, $v0
     /* 1DC0E8 002DBF68 18C28527 */  addiu      $a1, $gp, %gp_rel(D_00667408)
-    /* 1DC0EC 002DBF6C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 1DC0EC 002DBF6C 6A00043C */  lui        $a0, %hi(TheText)
     /* 1DC0F0 002DBF70 25104300 */  or         $v0, $v0, $v1
-    /* 1DC0F4 002DBF74 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 1DC0F8 002DBF78 643B060C */  jal        func_0018ED90
+    /* 1DC0F4 002DBF74 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 1DC0F8 002DBF78 643B060C */  jal        Get__5CTextFPCc
     /* 1DC0FC 002DBF7C 1D0082A2 */   sb        $v0, 0x1D($s4)
     /* 1DC100 002DBF80 01000524 */  addiu      $a1, $zero, 0x1
     /* 1DC104 002DBF84 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DC108 002DBF88 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DC10C 002DBF8C 98A40A0C */  jal        func_002A9260
+    /* 1DC10C 002DBF8C 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DC110 002DBF90 2D38A000 */   daddu     $a3, $a1, $zero
     /* 1DC114 002DBF94 00000000 */  nop
   .L002DBF98:
@@ -2384,7 +2384,7 @@ glabel func_002D9E40
     /* 1DC158 002DBFD8 2B084300 */  sltu       $at, $v0, $v1
     /* 1DC15C 002DBFDC 54002010 */  beqz       $at, .L002DC130
     /* 1DC160 002DBFE0 00000000 */   nop
-    /* 1DC164 002DBFE4 5C700B0C */  jal        func_002DC170
+    /* 1DC164 002DBFE4 5C700B0C */  jal        Remove__7CPickupFv
     /* 1DC168 002DBFE8 2D208002 */   daddu     $a0, $s4, $zero
     /* 1DC16C 002DBFEC 50000010 */  b          .L002DC130
     /* 1DC170 002DBFF0 00000000 */   nop
@@ -2412,23 +2412,23 @@ glabel func_002D9E40
     /* 1DC1C4 002DC044 83050146 */  div.s      $f22, $f0, $f1
     /* 1DC1C8 002DC048 00000000 */  nop
     /* 1DC1CC 002DC04C 00000000 */  nop
-    /* 1DC1D0 002DC050 608F090C */  jal        func_00263D80
+    /* 1DC1D0 002DC050 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DC1D4 002DC054 00000000 */   nop
     /* 1DC1D8 002DC058 B400A0C7 */  lwc1       $f0, 0xB4($sp)
     /* 1DC1DC 002DC05C A000A427 */  addiu      $a0, $sp, 0xA0
     /* 1DC1E0 002DC060 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1DC1E4 002DC064 608F090C */  jal        func_00263D80
+    /* 1DC1E4 002DC064 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DC1E8 002DC068 01051546 */   sub.s     $f20, $f0, $f21
     /* 1DC1EC 002DC06C A400A0C7 */  lwc1       $f0, 0xA4($sp)
     /* 1DC1F0 002DC070 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 1DC1F4 002DC074 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 1DC1F8 002DC078 01001546 */  sub.s      $f0, $f0, $f21
-    /* 1DC1FC 002DC07C 608F090C */  jal        func_00263D80
+    /* 1DC1FC 002DC07C 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DC200 002DC080 42A50046 */   mul.s     $f21, $f20, $f0
     /* 1DC204 002DC084 D000A0C7 */  lwc1       $f0, 0xD0($sp)
     /* 1DC208 002DC088 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 1DC20C 002DC08C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1DC210 002DC090 608F090C */  jal        func_00263D80
+    /* 1DC210 002DC090 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DC214 002DC094 01051646 */   sub.s     $f20, $f0, $f22
     /* 1DC218 002DC098 C000A1C7 */  lwc1       $f1, 0xC0($sp)
     /* 1DC21C 002DC09C C842023C */  lui        $v0, (0x42C80000 >> 16)

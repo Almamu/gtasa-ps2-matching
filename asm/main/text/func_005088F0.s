@@ -20,7 +20,7 @@ glabel func_005088F0
     /* 408A8C 0050890C BCD3828F */  lw         $v0, %gp_rel(D_006685AC)($gp)
     /* 408A90 00508910 2D808000 */  daddu      $s0, $a0, $zero
     /* 408A94 00508914 2190C200 */  addu       $s2, $a2, $v0
-    /* 408A98 00508918 CEDE0C0C */  jal        func_00337B38
+    /* 408A98 00508918 CEDE0C0C */  jal        RwStreamRead
     /* 408A9C 0050891C 2D306000 */   daddu     $a2, $v1, $zero
     /* 408AA0 00508920 4000A0C7 */  lwc1       $f0, 0x40($sp)
     /* 408AA4 00508924 00088044 */  mtc1       $zero, $f1

@@ -31,7 +31,7 @@ glabel func_00423370
     /* 323538 004233B8 000060E4 */  swc1       $f0, 0x0($v1)
   .L004233BC:
     /* 32353C 004233BC B404248E */  lw         $a0, 0x4B4($s1)
-    /* 323540 004233C0 E404120C */  jal        func_00481390
+    /* 323540 004233C0 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 323544 004233C4 2D280000 */   daddu     $a1, $zero, $zero
     /* 323548 004233C8 04004010 */  beqz       $v0, .L004233DC
     /* 32354C 004233CC 2D204000 */   daddu     $a0, $v0, $zero

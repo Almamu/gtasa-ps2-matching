@@ -13,7 +13,7 @@ glabel func_002687D0
     /* 168950 002687D0 50FFBD27 */  addiu      $sp, $sp, -0xB0
     /* 168954 002687D4 80100400 */  sll        $v0, $a0, 2
     /* 168958 002687D8 6000BFFF */  sd         $ra, 0x60($sp)
-    /* 16895C 002687DC 7000033C */  lui        $v1, %hi(D_00702000)
+    /* 16895C 002687DC 7000033C */  lui        $v1, %hi(ms_RadarTrace__6CRadar)
     /* 168960 002687E0 5000B47F */  sq         $s4, 0x50($sp)
     /* 168964 002687E4 21104400 */  addu       $v0, $v0, $a0
     /* 168968 002687E8 4000B37F */  sq         $s3, 0x40($sp)
@@ -21,7 +21,7 @@ glabel func_002687D0
     /* 168970 002687F0 3000B27F */  sq         $s2, 0x30($sp)
     /* 168974 002687F4 C0200200 */  sll        $a0, $v0, 3
     /* 168978 002687F8 2000B17F */  sq         $s1, 0x20($sp)
-    /* 16897C 002687FC 00206324 */  addiu      $v1, $v1, %lo(D_00702000)
+    /* 16897C 002687FC 00206324 */  addiu      $v1, $v1, %lo(ms_RadarTrace__6CRadar)
     /* 168980 00268800 1000B07F */  sq         $s0, 0x10($sp)
     /* 168984 00268804 21906400 */  addu       $s2, $v1, $a0
     /* 168988 00268808 0000B4E7 */  swc1       $f20, 0x0($sp)
@@ -31,7 +31,7 @@ glabel func_002687D0
     /* 168998 00268818 3E1F0300 */  dsrl32     $v1, $v1, 28
     /* 16899C 0026881C 05006214 */  bne        $v1, $v0, .L00268834
     /* 1689A0 00268820 2D98A000 */   daddu     $s3, $a1, $zero
-    /* 1689A4 00268824 F8E8070C */  jal        func_001FA3E0
+    /* 1689A4 00268824 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 1689A8 00268828 00000000 */   nop
     /* 1689AC 0026882C 94004014 */  bnez       $v0, .L00268A80
     /* 1689B0 00268830 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_002687D0
     /* 168A58 002688D8 2000448E */  lw         $a0, 0x20($s2)
     /* 168A5C 002688DC 03008010 */  beqz       $a0, .L002688EC
     /* 168A60 002688E0 00000000 */   nop
-    /* 168A64 002688E4 5CF6120C */  jal        func_004BD970
+    /* 168A64 002688E4 5CF6120C */  jal        GetPositionRelativeToOutsideWorld__10CEntryExitFR7CVector
     /* 168A68 002688E8 00000000 */   nop
   .L002688EC:
     /* 168A6C 002688EC A000A1C7 */  lwc1       $f1, 0xA0($sp)
@@ -92,7 +92,7 @@ glabel func_002687D0
     /* 168A74 002688F4 A400A0C7 */  lwc1       $f0, 0xA4($sp)
     /* 168A78 002688F8 7800A527 */  addiu      $a1, $sp, 0x78
     /* 168A7C 002688FC 7800A1E7 */  swc1       $f1, 0x78($sp)
-    /* 168A80 00268900 ECAB090C */  jal        func_0026AFB0
+    /* 168A80 00268900 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 168A84 00268904 7C00A0E7 */   swc1      $f0, 0x7C($sp)
     /* 168A88 00268908 24AB090C */  jal        func_0026AC90
     /* 168A8C 0026890C 9800A427 */   addiu     $a0, $sp, 0x98
@@ -137,7 +137,7 @@ glabel func_002687D0
   .L002689A0:
     /* 168B20 002689A0 2D208002 */  daddu      $a0, $s4, $zero
   .L002689A4:
-    /* 168B24 002689A4 F0AE090C */  jal        func_0026BBC0
+    /* 168B24 002689A4 F0AE090C */  jal        HasThisBlipBeenRevealed__6CRadarFi
     /* 168B28 002689A8 00000000 */   nop
     /* 168B2C 002689AC 34004010 */  beqz       $v0, .L00268A80
     /* 168B30 002689B0 00000000 */   nop

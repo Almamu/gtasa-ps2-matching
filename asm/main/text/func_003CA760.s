@@ -13,7 +13,7 @@ glabel func_003CA760
     /* 2CA8E0 003CA760 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2CA8E4 003CA764 14000424 */  addiu      $a0, $zero, 0x14
     /* 2CA8E8 003CA768 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 2CA8EC 003CA76C C005040C */  jal        func_00101700
+    /* 2CA8EC 003CA76C C005040C */  jal        __nw__FUi
     /* 2CA8F0 003CA770 0000B07F */   sq        $s0, 0x0($sp)
     /* 2CA8F4 003CA774 06004010 */  beqz       $v0, .L003CA790
     /* 2CA8F8 003CA778 2D804000 */   daddu     $s0, $v0, $zero

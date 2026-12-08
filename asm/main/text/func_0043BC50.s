@@ -81,7 +81,7 @@ glabel func_0043BC50
     /* 33BED0 0043BD50 0C00058E */  lw         $a1, 0xC($s0)
     /* 33BED4 0043BD54 1000068E */  lw         $a2, 0x10($s0)
     /* 33BED8 0043BD58 2B100300 */  sltu       $v0, $zero, $v1
-    /* 33BEDC 0043BD5C 2CE8100C */  jal        func_0043A0B0
+    /* 33BEDC 0043BD5C 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 33BEE0 0043BD60 01004738 */   xori      $a3, $v0, 0x1
   .L0043BD64:
     /* 33BEE4 0043BD64 1000BFDF */  ld         $ra, 0x10($sp)

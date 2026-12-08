@@ -68,7 +68,7 @@ glabel func_00245820
     /* 145A74 002458F4 7000013C */  lui        $at, %hi(D_006FFACC)
     /* 145A78 002458F8 CCFA22A0 */  sb         $v0, %lo(D_006FFACC)($at)
     /* 145A7C 002458FC 7000013C */  lui        $at, %hi(D_006FFAD0)
-    /* 145A80 00245900 3437120C */  jal        func_0048DCD0
+    /* 145A80 00245900 3437120C */  jal        SetFrenchGame__13CLocalisationFv
     /* 145A84 00245904 D0FA22AC */   sw        $v0, %lo(D_006FFAD0)($at)
     /* 145A88 00245908 01000324 */  addiu      $v1, $zero, 0x1
     /* 145A8C 0024590C 7000013C */  lui        $at, %hi(D_006FFA88)

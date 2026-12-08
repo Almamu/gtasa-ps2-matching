@@ -18,8 +18,8 @@ glabel func_00559DF0
     /* 459F84 00559E04 2F000524 */  addiu      $a1, $zero, 0x2F
     /* 459F88 00559E08 800080A4 */  sh         $zero, 0x80($a0)
     /* 459F8C 00559E0C 7E0082A4 */  sh         $v0, 0x7E($a0)
-    /* 459F90 00559E10 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 459F90 00559E10 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 459F94 00559E14 D8B11508 */  j          func_0056C760
-    /* 459F98 00559E18 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 459F98 00559E18 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
 endlabel func_00559DF0
     /* 459F9C 00559E1C 00000000 */  nop

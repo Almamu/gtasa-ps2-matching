@@ -31,7 +31,7 @@ glabel func_005999C0
     /* 499B88 00599A08 6800A0C7 */  lwc1       $f0, 0x68($sp)
     /* 499B8C 00599A0C 7000A2E7 */  swc1       $f2, 0x70($sp)
     /* 499B90 00599A10 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 499B94 00599A14 ACA8150C */  jal        func_0056A2B0
+    /* 499B94 00599A14 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 499B98 00599A18 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 499B9C 00599A1C 00000000 */  nop
   .L00599A20:
@@ -82,7 +82,7 @@ glabel func_005999C0
     /* 499C40 00599AC0 140000E6 */   swc1      $f0, 0x14($s0)
     /* 499C44 00599AC4 00000000 */  nop
   .L00599AC8:
-    /* 499C48 00599AC8 98A8150C */  jal        func_0056A260
+    /* 499C48 00599AC8 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 499C4C 00599ACC 2D200002 */   daddu     $a0, $s0, $zero
     /* 499C50 00599AD0 25000010 */  b          .L00599B68
     /* 499C54 00599AD4 00000000 */   nop

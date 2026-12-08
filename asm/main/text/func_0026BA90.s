@@ -29,8 +29,8 @@ glabel func_0026BA90
     /* 16BC4C 0026BACC 21186500 */  addu       $v1, $v1, $a1
     /* 16BC50 0026BAD0 00006394 */  lhu        $v1, 0x0($v1)
     /* 16BC54 0026BAD4 08008314 */  bne        $a0, $v1, .L0026BAF8
-    /* 16BC58 0026BAD8 7000033C */   lui       $v1, %hi(D_00702000)
-    /* 16BC5C 0026BADC 00206324 */  addiu      $v1, $v1, %lo(D_00702000)
+    /* 16BC58 0026BAD8 7000033C */   lui       $v1, %hi(ms_RadarTrace__6CRadar)
+    /* 16BC5C 0026BADC 00206324 */  addiu      $v1, $v1, %lo(ms_RadarTrace__6CRadar)
     /* 16BC60 0026BAE0 21186500 */  addu       $v1, $v1, $a1
     /* 16BC64 0026BAE4 25006390 */  lbu        $v1, 0x25($v1)
     /* 16BC68 0026BAE8 BC1F0300 */  dsll32     $v1, $v1, 30
@@ -43,7 +43,7 @@ glabel func_0026BA90
     /* 16BC7C 0026BAFC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 16BC80 0026BB00 0300E310 */  beq        $a3, $v1, .L0026BB10
     /* 16BC84 0026BB04 2D20E000 */   daddu     $a0, $a3, $zero
-    /* 16BC88 0026BB08 1CAE090C */  jal        func_0026B870
+    /* 16BC88 0026BB08 1CAE090C */  jal        ClearActualBlip__6CRadarFi
     /* 16BC8C 0026BB0C 00000000 */   nop
   .L0026BB10:
     /* 16BC90 0026BB10 0000BFDF */  ld         $ra, 0x0($sp)

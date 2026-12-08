@@ -30,7 +30,7 @@ glabel func_003E9870
     /* 2E9A2C 003E98AC 16000010 */  b          .L003E9908
     /* 2E9A30 003E98B0 2D880000 */   daddu     $s1, $zero, $zero
   .L003E98B4:
-    /* 2E9A34 003E98B4 543A120C */  jal        func_0048E950
+    /* 2E9A34 003E98B4 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 2E9A38 003E98B8 2D282002 */   daddu     $a1, $s1, $zero
     /* 2E9A3C 003E98BC 11004010 */  beqz       $v0, .L003E9904
     /* 2E9A40 003E98C0 00000000 */   nop

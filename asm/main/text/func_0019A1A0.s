@@ -15,7 +15,7 @@ glabel func_0019A1A0
     /* 9A328 0019A1A8 23104300 */  subu       $v0, $v0, $v1
     /* 9A32C 0019A1AC 80100200 */  sll        $v0, $v0, 2
     /* 9A330 0019A1B0 21108200 */  addu       $v0, $a0, $v0
-    /* 9A334 0019A1B4 70680608 */  j          func_0019A1C0
+    /* 9A334 0019A1B4 70680608 */  j          GetWeaponSkill__4CPedF11eWeaponType
     /* 9A338 0019A1B8 E005458C */   lw        $a1, 0x5E0($v0)
 endlabel func_0019A1A0
     /* 9A33C 0019A1BC 00000000 */  nop

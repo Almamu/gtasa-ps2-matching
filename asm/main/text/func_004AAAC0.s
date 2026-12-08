@@ -56,8 +56,8 @@ glabel func_004AAAC0
     /* 3AACE4 004AAB64 2D80E002 */  daddu      $s0, $s7, $zero
   .L004AAB68:
     /* 3AACE8 004AAB68 0000258E */  lw         $a1, 0x0($s1)
-    /* 3AACEC 004AAB6C 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 3AACF0 004AAB70 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3AACEC 004AAB6C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 3AACF0 004AAB70 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3AACF4 004AAB74 2200A484 */  lh         $a0, 0x22($a1)
     /* 3AACF8 004AAB78 1800A28C */  lw         $v0, 0x18($a1)
     /* 3AACFC 004AAB7C 80200400 */  sll        $a0, $a0, 2

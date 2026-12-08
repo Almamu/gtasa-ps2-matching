@@ -22,7 +22,7 @@ dlabel D_0065C2D0
     /* 55C480 0065C300 80AF2800 */ .word func_0028AF80
     /* 55C484 0065C304 B0AE2800 */ .word func_0028AEB0
     /* 55C488 0065C308 C0B02800 */ .word func_0028B0C0
-    /* 55C48C 0065C30C 30B12800 */ .word func_0028B130
+    /* 55C48C 0065C30C 30B12800 */ .word ConvertAnimFileIndex__15CClumpModelInfoFv
     /* 55C490 0065C310 E0AB2800 */ .word func_0028ABE0
     /* 55C494 0065C314 60B52800 */ .word func_0028B560
     /* 55C498 0065C318 D0AC2800 */ .word SetClump__15CClumpModelInfoFP7RpClump

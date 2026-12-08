@@ -13,7 +13,7 @@ glabel func_00102460
     /* 25E0 00102460 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 25E4 00102464 1000BFFF */  sd         $ra, 0x10($sp)
     /* 25E8 00102468 0000B07F */  sq         $s0, 0x0($sp)
-    /* 25EC 0010246C C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* 25EC 0010246C C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 25F0 00102470 21108200 */  addu       $v0, $a0, $v0
     /* 25F4 00102474 0000508C */  lw         $s0, 0x0($v0)
     /* 25F8 00102478 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc

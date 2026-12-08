@@ -58,15 +58,15 @@ glabel func_00472B40
     /* 372D68 00472BE8 2C00238E */  lw         $v1, 0x2C($s1)
     /* 372D6C 00472BEC 0B006010 */  beqz       $v1, .L00472C1C
     /* 372D70 00472BF0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 372D74 00472BF4 6700023C */  lui        $v0, %hi(D_00677EB0)
-    /* 372D78 00472BF8 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 372D74 00472BF4 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 372D78 00472BF8 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 372D7C 00472BFC 23106200 */  subu       $v0, $v1, $v0
     /* 372D80 00472C00 03004104 */  bgez       $v0, .L00472C10
     /* 372D84 00472C04 43210200 */   sra       $a0, $v0, 5
     /* 372D88 00472C08 1F004224 */  addiu      $v0, $v0, 0x1F
     /* 372D8C 00472C0C 43210200 */  sra        $a0, $v0, 5
   .L00472C10:
-    /* 372D90 00472C10 1028040C */  jal        func_0010A040
+    /* 372D90 00472C10 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 372D94 00472C14 00000000 */   nop
     /* 372D98 00472C18 2D202002 */  daddu      $a0, $s1, $zero
   .L00472C1C:

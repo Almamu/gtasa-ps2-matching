@@ -10,10 +10,10 @@
 nonmatching func_00495EE0, 0x60
 
 glabel func_00495EE0
-    /* 396060 00495EE0 8500033C */  lui        $v1, %hi(D_0084A930)
+    /* 396060 00495EE0 8500033C */  lui        $v1, %hi(ms_groups__10CPedGroups)
     /* 396064 00495EE4 2D380000 */  daddu      $a3, $zero, $zero
     /* 396068 00495EE8 98138527 */  addiu      $a1, $gp, %gp_rel(D_0066C588)
-    /* 39606C 00495EEC 30A96324 */  addiu      $v1, $v1, %lo(D_0084A930)
+    /* 39606C 00495EEC 30A96324 */  addiu      $v1, $v1, %lo(ms_groups__10CPedGroups)
   .L00495EF0:
     /* 396070 00495EF0 0000A290 */  lbu        $v0, 0x0($a1)
     /* 396074 00495EF4 0A004010 */  beqz       $v0, .L00495F20

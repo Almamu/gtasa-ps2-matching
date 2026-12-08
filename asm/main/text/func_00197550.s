@@ -136,9 +136,9 @@ glabel func_00197550
     /* 978AC 0019772C A70422A2 */  sb         $v0, 0x4A7($s1)
   .L00197730:
     /* 978B0 00197730 BA002592 */  lbu        $a1, 0xBA($s1)
-    /* 978B4 00197734 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 978B4 00197734 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 978B8 00197738 A4D9090C */  jal        LeavesFootsteps__14SurfaceInfos_cFUi
-    /* 978BC 0019773C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 978BC 0019773C C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 978C0 00197740 44004010 */  beqz       $v0, .L00197854
     /* 978C4 00197744 00000000 */   nop
     /* 978C8 00197748 1400228E */  lw         $v0, 0x14($s1)
@@ -182,7 +182,7 @@ glabel func_00197550
     /* 97954 001977D4 34080046 */  c.lt.s     $f1, $f0
     /* 97958 001977D8 1E000045 */  bc1f       .L00197854
     /* 9795C 001977DC 00000000 */   nop
-    /* 97960 001977E0 1073060C */  jal        func_0019CC40
+    /* 97960 001977E0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 97964 001977E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 97968 001977E8 04004010 */  beqz       $v0, .L001977FC
     /* 9796C 001977EC D0070B24 */   addiu     $t3, $zero, 0x7D0
@@ -213,7 +213,7 @@ glabel func_00197550
     /* 979CC 0019784C 584D040C */  jal        func_00113560
     /* 979D0 00197850 C2130046 */   mul.s     $f15, $f2, $f0
   .L00197854:
-    /* 979D4 00197854 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 979D4 00197854 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 979D8 00197858 748580C7 */  lwc1       $f0, %gp_rel(D_00663764)($gp)
     /* 979DC 0019785C 36080046 */  c.le.s     $f1, $f0
     /* 979E0 00197860 11000145 */  bc1t       .L001978A8
@@ -342,9 +342,9 @@ glabel func_00197550
     /* 97BC0 00197A40 00000000 */   nop
   .L00197A44:
     /* 97BC4 00197A44 BA002592 */  lbu        $a1, 0xBA($s1)
-    /* 97BC8 00197A48 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 97BC8 00197A48 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 97BCC 00197A4C 5CD9090C */  jal        IsShallowWater__14SurfaceInfos_cFUi
-    /* 97BD0 00197A50 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 97BD0 00197A50 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 97BD4 00197A54 42004010 */  beqz       $v0, .L00197B60
     /* 97BD8 00197A58 00000000 */   nop
     /* 97BDC 00197A5C F000A427 */  addiu      $a0, $sp, 0xF0

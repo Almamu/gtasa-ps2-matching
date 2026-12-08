@@ -78,7 +78,7 @@ glabel func_0027D8D0
     /* 17DB3C 0027D9BC 64004010 */  beqz       $v0, .L0027DB50
     /* 17DB40 0027D9C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 17DB44 0027D9C4 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 17DB48 0027D9C8 08F7090C */  jal        func_0027DC20
+    /* 17DB48 0027D9C8 08F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
     /* 17DB4C 0027D9CC 6F00A627 */   addiu     $a2, $sp, 0x6F
     /* 17DB50 0027D9D0 03000016 */  bnez       $s0, .L0027D9E0
     /* 17DB54 0027D9D4 2D100000 */   daddu     $v0, $zero, $zero
@@ -98,7 +98,7 @@ glabel func_0027D8D0
     /* 17DB84 0027DA04 4E004010 */  beqz       $v0, .L0027DB40
     /* 17DB88 0027DA08 2D204000 */   daddu     $a0, $v0, $zero
     /* 17DB8C 0027DA0C 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 17DB90 0027DA10 08F7090C */  jal        func_0027DC20
+    /* 17DB90 0027DA10 08F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
     /* 17DB94 0027DA14 6F00A627 */   addiu     $a2, $sp, 0x6F
     /* 17DB98 0027DA18 03000016 */  bnez       $s0, .L0027DA28
     /* 17DB9C 0027DA1C 2D100000 */   daddu     $v0, $zero, $zero
@@ -118,7 +118,7 @@ glabel func_0027D8D0
     /* 17DBCC 0027DA4C 38004010 */  beqz       $v0, .L0027DB30
     /* 17DBD0 0027DA50 2D204000 */   daddu     $a0, $v0, $zero
     /* 17DBD4 0027DA54 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 17DBD8 0027DA58 08F7090C */  jal        func_0027DC20
+    /* 17DBD8 0027DA58 08F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
     /* 17DBDC 0027DA5C 6F00A627 */   addiu     $a2, $sp, 0x6F
     /* 17DBE0 0027DA60 03000016 */  bnez       $s0, .L0027DA70
     /* 17DBE4 0027DA64 2D100000 */   daddu     $v0, $zero, $zero
@@ -138,7 +138,7 @@ glabel func_0027D8D0
     /* 17DC14 0027DA94 22004010 */  beqz       $v0, .L0027DB20
     /* 17DC18 0027DA98 2D204000 */   daddu     $a0, $v0, $zero
     /* 17DC1C 0027DA9C 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 17DC20 0027DAA0 08F7090C */  jal        func_0027DC20
+    /* 17DC20 0027DAA0 08F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
     /* 17DC24 0027DAA4 6F00A627 */   addiu     $a2, $sp, 0x6F
     /* 17DC28 0027DAA8 03000016 */  bnez       $s0, .L0027DAB8
     /* 17DC2C 0027DAAC 2D100000 */   daddu     $v0, $zero, $zero
@@ -158,12 +158,12 @@ glabel func_0027D8D0
     /* 17DC5C 0027DADC 0C004010 */  beqz       $v0, .L0027DB10
     /* 17DC60 0027DAE0 2D204000 */   daddu     $a0, $v0, $zero
     /* 17DC64 0027DAE4 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 17DC68 0027DAE8 08F7090C */  jal        func_0027DC20
+    /* 17DC68 0027DAE8 08F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
     /* 17DC6C 0027DAEC 6F00A627 */   addiu     $a2, $sp, 0x6F
     /* 17DC70 0027DAF0 2D280002 */  daddu      $a1, $s0, $zero
     /* 17DC74 0027DAF4 2D202002 */  daddu      $a0, $s1, $zero
     /* 17DC78 0027DAF8 4000A627 */  addiu      $a2, $sp, 0x40
-    /* 17DC7C 0027DAFC 68F4090C */  jal        func_0027D1A0
+    /* 17DC7C 0027DAFC 68F4090C */  jal        CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17DC80 0027DB00 6F00A727 */   addiu     $a3, $sp, 0x6F
     /* 17DC84 0027DB04 04000010 */  b          .L0027DB18
     /* 17DC88 0027DB08 FF004230 */   andi      $v0, $v0, 0xFF
@@ -209,7 +209,7 @@ glabel func_0027D8D0
     /* 17DCF8 0027DB78 F4014526 */   addiu     $a1, $s2, 0x1F4
     /* 17DCFC 0027DB7C 2D204000 */  daddu      $a0, $v0, $zero
     /* 17DD00 0027DB80 F4014526 */  addiu      $a1, $s2, 0x1F4
-    /* 17DD04 0027DB84 08F7090C */  jal        func_0027DC20
+    /* 17DD04 0027DB84 08F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
     /* 17DD08 0027DB88 18004626 */   addiu     $a2, $s2, 0x18
     /* 17DD0C 0027DB8C 00000000 */  nop
   .L0027DB90:

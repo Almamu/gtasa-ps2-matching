@@ -29,7 +29,7 @@ glabel func_0010B580
     /* B740 0010B5C0 00000000 */   nop
     /* B744 0010B5C4 00000000 */  nop
   .L0010B5C8:
-    /* B748 0010B5C8 501E040C */  jal        func_00107940
+    /* B748 0010B5C8 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* B74C 0010B5CC 2D200002 */   daddu     $a0, $s0, $zero
     /* B750 0010B5D0 0000A2AE */  sw         $v0, 0x0($s5)
     /* B754 0010B5D4 80101200 */  sll        $v0, $s2, 2
@@ -37,10 +37,10 @@ glabel func_0010B580
     /* B75C 0010B5DC 80100200 */  sll        $v0, $v0, 2
     /* B760 0010B5E0 8006040C */  jal        func_00101A00
     /* B764 0010B5E4 10004424 */   addiu     $a0, $v0, 0x10
-    /* B768 0010B5E8 1100053C */  lui        $a1, %hi(func_0010A190)
+    /* B768 0010B5E8 1100053C */  lui        $a1, %hi(__ct__27CAnimBlendStaticAssociationFv)
     /* B76C 0010B5EC 1100063C */  lui        $a2, %hi(__dt__27CAnimBlendStaticAssociationFv)
     /* B770 0010B5F0 2D204000 */  daddu      $a0, $v0, $zero
-    /* B774 0010B5F4 90A1A524 */  addiu      $a1, $a1, %lo(func_0010A190)
+    /* B774 0010B5F4 90A1A524 */  addiu      $a1, $a1, %lo(__ct__27CAnimBlendStaticAssociationFv)
     /* B778 0010B5F8 C0A1C624 */  addiu      $a2, $a2, %lo(__dt__27CAnimBlendStaticAssociationFv)
     /* B77C 0010B5FC 14000724 */  addiu      $a3, $zero, 0x14
     /* B780 0010B600 6459150C */  jal        func_00556590
@@ -56,12 +56,12 @@ glabel func_0010B580
     /* B7A4 0010B624 00008390 */  lbu        $v1, 0x0($a0)
     /* B7A8 0010B628 13006010 */  beqz       $v1, .L0010B678
     /* B7AC 0010B62C 00000000 */   nop
-    /* B7B0 0010B630 A41E040C */  jal        func_00107A90
+    /* B7B0 0010B630 A41E040C */  jal        GetAnimation__12CAnimManagerFPCcPC10CAnimBlock
     /* B7B4 0010B634 0000A58E */   lw        $a1, 0x0($s5)
     /* B7B8 0010B638 0400A38E */  lw         $v1, 0x4($s5)
     /* B7BC 0010B63C 2D288002 */  daddu      $a1, $s4, $zero
     /* B7C0 0010B640 2D304000 */  daddu      $a2, $v0, $zero
-    /* B7C4 0010B644 8828040C */  jal        func_0010A220
+    /* B7C4 0010B644 8828040C */  jal        Init__27CAnimBlendStaticAssociationFP7RpClumpP19CAnimBlendHierarchy
     /* B7C8 0010B648 21207000 */   addu      $a0, $v1, $s0
     /* B7CC 0010B64C 0C00A48E */  lw         $a0, 0xC($s5)
     /* B7D0 0010B650 0400A38E */  lw         $v1, 0x4($s5)

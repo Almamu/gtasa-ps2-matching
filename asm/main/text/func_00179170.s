@@ -22,7 +22,7 @@ glabel func_00179170
     /* 79314 00179194 0B008314 */  bne        $a0, $v1, .L001791C4
     /* 79318 00179198 2D800000 */   daddu     $s0, $zero, $zero
     /* 7931C 0017919C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 79320 001791A0 B48F090C */  jal        func_00263ED0
+    /* 79320 001791A0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 79324 001791A4 2D280000 */   daddu     $a1, $zero, $zero
     /* 79328 001791A8 06006216 */  bne        $s3, $v0, .L001791C4
     /* 7932C 001791AC 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_00179170
     /* 794AC 0017932C 2404708E */   lw        $s0, 0x424($s3)
   .L00179330:
     /* 794B0 00179330 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 794B4 00179334 B48F090C */  jal        func_00263ED0
+    /* 794B4 00179334 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 794B8 00179338 2D280000 */   daddu     $a1, $zero, $zero
     /* 794BC 0017933C 2D804000 */  daddu      $s0, $v0, $zero
   .L00179340:

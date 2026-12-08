@@ -17,7 +17,7 @@ glabel func_00292090
     /* 192220 002920A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 192224 002920A4 0400838C */  lw         $v1, 0x4($a0)
     /* 192228 002920A8 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 19222C 002920AC 24BB828F */  lw         $v0, %gp_rel(D_00666D14)($gp)
+    /* 19222C 002920AC 24BB828F */  lw         $v0, %gp_rel(ms_framePluginOffset__18CVisibilityPlugins)($gp)
     /* 192230 002920B0 21106200 */  addu       $v0, $v1, $v0
     /* 192234 002920B4 000050AC */  sw         $s0, 0x0($v0)
     /* 192238 002920B8 0000B98C */  lw         $t9, 0x0($a1)
@@ -38,14 +38,14 @@ glabel func_00292090
     /* 192270 002920F0 07008314 */  bne        $a0, $v1, .L00292110
     /* 192274 002920F4 00000000 */   nop
   .L002920F8:
-    /* 192278 002920F8 28BB838F */  lw         $v1, %gp_rel(D_00666D18)($gp)
+    /* 192278 002920F8 28BB838F */  lw         $v1, %gp_rel(ms_clumpPluginOffset__18CVisibilityPlugins)($gp)
     /* 19227C 002920FC 2900043C */  lui        $a0, %hi(func_00292010)
     /* 192280 00292100 10208424 */  addiu      $a0, $a0, %lo(func_00292010)
     /* 192284 00292104 21182302 */  addu       $v1, $s1, $v1
     /* 192288 00292108 07000010 */  b          .L00292128
     /* 19228C 0029210C 000064AC */   sw        $a0, 0x0($v1)
   .L00292110:
-    /* 192290 00292110 28BB838F */  lw         $v1, %gp_rel(D_00666D18)($gp)
+    /* 192290 00292110 28BB838F */  lw         $v1, %gp_rel(ms_clumpPluginOffset__18CVisibilityPlugins)($gp)
     /* 192294 00292114 2900043C */  lui        $a0, %hi(func_00291F60)
     /* 192298 00292118 601F8424 */  addiu      $a0, $a0, %lo(func_00291F60)
     /* 19229C 0029211C 21182302 */  addu       $v1, $s1, $v1

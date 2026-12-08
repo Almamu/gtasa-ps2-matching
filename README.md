@@ -28,8 +28,8 @@ Put the disc image at `SLES-52541.iso` and extract it into `iso/` (neither is ev
 
 ### Build tools
 
-The compilers (Metrowerks for the game, ee-gcc 2.95.3 for RenderWare) and the parts of the PS2 SDK the build uses
-are packed in `gtasa-ps2-buildtools.zip` (`python tools/package-deps.py`, reproducible; its sha256 is in
+The compilers (Metrowerks for the game, ee-gcc 2.95.3 for RenderWare), the parts of the PS2 SDK the build uses and
+Metrowerks' Standard Library are packed in `gtasa-ps2-buildtools.zip` (`python tools/package-deps.py`, reproducible; its sha256 is in
 `tools/deps-zip.sha256`). Unzip it in the repository's root:
 
     curl -fLo build/gtasa-ps2-buildtools.zip "https://gtasa.alma.mu/gtasa-ps2-buildtools.zip?v=$(cut -c1-16 tools/deps-zip.sha256)"
@@ -98,13 +98,26 @@ The file's anonymous constants (floats, string literals: Metrowerks' `@NNNN`) an
 functions use are placed by address too, in the unit's `constants` (their names are the object's own, so the
 address is recorded): only when their bytes are the original's and they fill the asm file they replace exactly
 (up to the next file's alignment). The unit's object also gets the asm's name for each (`D_XXXXXXXX`), which
-code still in asm refers to. Not matched yet: functions that call static functions, inline copies, and functions
-under 4 instructions.
+code still in asm refers to. Inline copies and template instances (Metrowerks' binding 13: one per file that uses
+them) are matched too, by the first file found with them: the game has one copy of each, and the build makes that
+unit's the global definition over the others' weak ones. Template instances' names have their arguments in them
+(`vector<P4CPed,...>`), which neither splat nor a linker script takes: the build and auto-match rename them in each
+object (`mwobj.linker_name`: `vector_LT_P4CPed_CM_..._GT_`). Not matched yet: functions that call static functions,
+and functions under 4 instructions.
 
 The headers the PC sources need that the PS2 SDK doesn't provide, or provides only for gcc, are in `include/`:
 RenderWare 3.6's public API (`rwcore.h`, `rwplcore.h`, `rpworld.h`, the animation and skin plugins, written from
-its public API: layouts marked UNVERIFIED are guesses about the PS2 driver), and `math.h`, `stdarg.h`, `stddef.h`
-and `<new>` for Metrowerks. `include/ps2_prefix.h` maps the MSVC extensions the PC sources use.
+its public API: layouts marked UNVERIFIED are guesses about the PS2 driver), and `math.h`, `stdarg.h` and `stddef.h`
+for Metrowerks. `include/ps2_prefix.h` maps the MSVC extensions the PC sources use. `windows.h`, `mmsystem.h` and
+`prerelease/dinput.h`/`dsound.h` only declare the Win32 and DirectX types the shared headers' PC-only classes keep
+as members (DirectSound channels, DirectInput's pad, Win32 threads), so the files including them compile: that
+code isn't the PS2's and won't match.
+
+The C++ library is Metrowerks' own, as CodeWarrior for PS2 R3.04 ships it (the game's compiler is a build of R3.04):
+MSL C++ 0x8100, whose `std::vector` code is the game's byte for byte, over the SDK's C library (MSL C's PS2
+`<cstddef>` and the like include newlib's headers). It's the installer's `PS2_Support` folder (MSL and the C++
+runtime's sources), in `deps/codewarrior-ps2-r3.04/` (gitignored), from archive.org's `ps2_sdks` item
+(`CodeWarrior_for_PS2_3.04_MPTP1.zip`, an InstallShield installer: `7z x` it, then `unshield x Disk1/data1.cab`).
 
 ### Decompiling a function
 

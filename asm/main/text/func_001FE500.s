@@ -174,9 +174,9 @@ glabel func_001FE500
     /* FE8F0 001FE770 F4DD070C */  jal        func_001F77D0
     /* FE8F4 001FE774 01000524 */   addiu     $a1, $zero, 0x1
     /* FE8F8 001FE778 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* FE8FC 001FE77C 6B00023C */  lui        $v0, %hi(D_006B20F0)
+    /* FE8FC 001FE77C 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
     /* FE900 001FE780 B0E0238C */  lw         $v1, %lo(D_006FE0B0)($at)
-    /* FE904 001FE784 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* FE904 001FE784 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* FE908 001FE788 1C04908F */  lw         $s0, %gp_rel(D_0066B60C)($gp)
     /* FE90C 001FE78C 21884300 */  addu       $s1, $v0, $v1
     /* FE910 001FE790 0400038E */  lw         $v1, 0x4($s0)
@@ -196,7 +196,7 @@ glabel func_001FE500
     /* FE940 001FE7C0 040062AC */  sw         $v0, 0x4($v1)
     /* FE944 001FE7C4 00000000 */  nop
   .L001FE7C8:
-    /* FE948 001FE7C8 88E1070C */  jal        func_001F8620
+    /* FE948 001FE7C8 88E1070C */  jal        Init__14CRunningScriptFv
     /* FE94C 001FE7CC 2D200002 */   daddu     $a0, $s0, $zero
     /* FE950 001FE7D0 140011AE */  sw         $s1, 0x14($s0)
     /* FE954 001FE7D4 1804828F */  lw         $v0, %gp_rel(D_0066B608)($gp)
@@ -546,9 +546,9 @@ glabel func_001FE500
     /* FEE20 001FECA0 21104300 */  addu       $v0, $v0, $v1
     /* FEE24 001FECA4 0000448C */  lw         $a0, 0x0($v0)
   .L001FECA8:
-    /* FEE28 001FECA8 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* FEE28 001FECA8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* FEE2C 001FECAC 80280400 */  sll        $a1, $a0, 2
-    /* FEE30 001FECB0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* FEE30 001FECB0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* FEE34 001FECB4 21186500 */  addu       $v1, $v1, $a1
     /* FEE38 001FECB8 FF000224 */  addiu      $v0, $zero, 0xFF
     /* FEE3C 001FECBC 0000718C */  lw         $s1, 0x0($v1)
@@ -584,7 +584,7 @@ glabel func_001FE500
     /* FEEA8 001FED28 36A00046 */  c.le.s     $f20, $f0
     /* FEEAC 001FED2C 04000045 */  bc1f       .L001FED40
     /* FEEB0 001FED30 06B30046 */   mov.s     $f12, $f22
-    /* FEEB4 001FED34 AC1A0A0C */  jal        func_00286AB0
+    /* FEEB4 001FED34 AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* FEEB8 001FED38 46AB0046 */   mov.s     $f13, $f21
     /* FEEBC 001FED3C 06050046 */  mov.s      $f20, $f0
   .L001FED40:
@@ -863,7 +863,7 @@ glabel func_001FE500
     /* FF2A8 001FF128 F4DD070C */  jal        func_001F77D0
     /* FF2AC 001FF12C 02000524 */   addiu     $a1, $zero, 0x2
     /* FF2B0 001FF130 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* FF2B4 001FF134 5C90090C */  jal        func_00264170
+    /* FF2B4 001FF134 5C90090C */  jal        FindPlayerWanted__Fi
     /* FF2B8 001FF138 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* FF2BC 001FF13C 2C00438C */  lw         $v1, 0x2C($v0)
     /* FF2C0 001FF140 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -1157,12 +1157,12 @@ glabel func_001FE500
     /* FF6C4 001FF544 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* FF6C8 001FF548 E4F7090C */  jal        func_0027DF90
     /* FF6CC 001FF54C 2D204002 */   daddu     $a0, $s2, $zero
-    /* FF6D0 001FF550 3403828F */  lw         $v0, %gp_rel(D_0066B524)($gp)
+    /* FF6D0 001FF550 3403828F */  lw         $v0, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* FF6D4 001FF554 2D284002 */  daddu      $a1, $s2, $zero
     /* FF6D8 001FF558 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
     /* FF6DC 001FF55C 01004224 */  addiu      $v0, $v0, 0x1
     /* FF6E0 001FF560 887E060C */  jal        func_0019FA20
-    /* FF6E4 001FF564 340382AF */   sw        $v0, %gp_rel(D_0066B524)($gp)
+    /* FF6E4 001FF564 340382AF */   sw        $v0, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* FF6E8 001FF568 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* FF6EC 001FF56C 2D200002 */  daddu      $a0, $s0, $zero
     /* FF6F0 001FF570 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)

@@ -10,16 +10,16 @@
 nonmatching func_00522DB0, 0x2C
 
 glabel func_00522DB0
-    /* 422F30 00522DB0 D416838F */  lw         $v1, %gp_rel(D_0066C8C4)($gp)
-    /* 422F34 00522DB4 8700023C */  lui        $v0, %hi(D_0086ABE0)
-    /* 422F38 00522DB8 E0AB4224 */  addiu      $v0, $v0, %lo(D_0086ABE0)
+    /* 422F30 00522DB0 D416838F */  lw         $v1, %gp_rel(NumSpecificZones__9CGangWars)($gp)
+    /* 422F34 00522DB4 8700023C */  lui        $v0, %hi(aSpecificZones__9CGangWars)
+    /* 422F38 00522DB8 E0AB4224 */  addiu      $v0, $v0, %lo(aSpecificZones__9CGangWars)
     /* 422F3C 00522DBC 80180300 */  sll        $v1, $v1, 2
     /* 422F40 00522DC0 21104300 */  addu       $v0, $v0, $v1
     /* 422F44 00522DC4 000044AC */  sw         $a0, 0x0($v0)
-    /* 422F48 00522DC8 D416828F */  lw         $v0, %gp_rel(D_0066C8C4)($gp)
+    /* 422F48 00522DC8 D416828F */  lw         $v0, %gp_rel(NumSpecificZones__9CGangWars)($gp)
     /* 422F4C 00522DCC 2D200000 */  daddu      $a0, $zero, $zero
     /* 422F50 00522DD0 01004224 */  addiu      $v0, $v0, 0x1
-    /* 422F54 00522DD4 D8510A08 */  j          func_00294760
-    /* 422F58 00522DD8 D41682AF */   sw        $v0, %gp_rel(D_0066C8C4)($gp)
+    /* 422F54 00522DD4 D8510A08 */  j          FillZonesWithGangColours__9CTheZonesFb
+    /* 422F58 00522DD8 D41682AF */   sw        $v0, %gp_rel(NumSpecificZones__9CGangWars)($gp)
 endlabel func_00522DB0
     /* 422F5C 00522DDC 00000000 */  nop

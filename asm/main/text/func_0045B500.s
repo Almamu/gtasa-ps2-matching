@@ -29,7 +29,7 @@ glabel func_0045B500
     /* 35B6C0 0045B540 04000426 */  addiu      $a0, $s0, 0x4
     /* 35B6C4 0045B544 70B4A524 */  addiu      $a1, $a1, %lo(func_0045B470)
     /* 35B6C8 0045B548 28000624 */  addiu      $a2, $zero, 0x28
-    /* 35B6CC 0045B54C FC58150C */  jal        func_005563F0
+    /* 35B6CC 0045B54C FC58150C */  jal        __destroy_arr
     /* 35B6D0 0045B550 08000724 */   addiu     $a3, $zero, 0x8
     /* 35B6D4 0045B554 4459130C */  jal        func_004D6510
     /* 35B6D8 0045B558 2D200002 */   daddu     $a0, $s0, $zero

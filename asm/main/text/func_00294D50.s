@@ -44,14 +44,14 @@ glabel func_00294D50
     /* 194F44 00294DC4 10004010 */  beqz       $v0, .L00294E08
     /* 194F48 00294DC8 00000000 */   nop
     /* 194F4C 00294DCC 22004384 */  lh         $v1, 0x22($v0)
-    /* 194F50 00294DD0 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 194F54 00294DD4 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 194F58 00294DD8 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 194F50 00294DD0 6A00043C */  lui        $a0, %hi(TheText)
+    /* 194F54 00294DD4 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 194F58 00294DD8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 194F5C 00294DDC 80180300 */  sll        $v1, $v1, 2
-    /* 194F60 00294DE0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 194F60 00294DE0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 194F64 00294DE4 21104300 */  addu       $v0, $v0, $v1
     /* 194F68 00294DE8 0000428C */  lw         $v0, 0x0($v0)
-    /* 194F6C 00294DEC 643B060C */  jal        func_0018ED90
+    /* 194F6C 00294DEC 643B060C */  jal        Get__5CTextFPCc
     /* 194F70 00294DF0 32004524 */   addiu     $a1, $v0, 0x32
     /* 194F74 00294DF4 B4A50A0C */  jal        func_002A96D0
     /* 194F78 00294DF8 2D204000 */   daddu     $a0, $v0, $zero

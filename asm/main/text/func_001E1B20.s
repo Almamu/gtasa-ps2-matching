@@ -16,11 +16,11 @@ glabel func_001E1B20
     /* E1CAC 001E1B2C 4CA08393 */  lbu        $v1, %gp_rel(D_0066523C)($gp)
     /* E1CB0 001E1B30 85006010 */  beqz       $v1, .L001E1D48
     /* E1CB4 001E1B34 00000000 */   nop
-    /* E1CB8 001E1B38 B488140C */  jal        func_005222D0
+    /* E1CB8 001E1B38 B488140C */  jal        GangWarFightingGoingOn__9CGangWarsFv
     /* E1CBC 001E1B3C 00000000 */   nop
     /* E1CC0 001E1B40 81004014 */  bnez       $v0, .L001E1D48
     /* E1CC4 001E1B44 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* E1CC8 001E1B48 4C90090C */  jal        func_00264130
+    /* E1CC8 001E1B48 4C90090C */  jal        FindPlayerPed__Fi
     /* E1CCC 001E1B4C 00000000 */   nop
     /* E1CD0 001E1B50 B804438C */  lw         $v1, 0x4B8($v0)
     /* E1CD4 001E1B54 03006010 */  beqz       $v1, .L001E1B64
@@ -68,7 +68,7 @@ glabel func_001E1B20
     /* E1D74 001E1BF4 00000000 */   nop
     /* E1D78 001E1BF8 2D804000 */  daddu      $s0, $v0, $zero
     /* E1D7C 001E1BFC 3000A427 */  addiu      $a0, $sp, 0x30
-    /* E1D80 001E1C00 608F090C */  jal        func_00263D80
+    /* E1D80 001E1C00 608F090C */  jal        FindPlayerCoors__Fi
     /* E1D84 001E1C04 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* E1D88 001E1C08 2D200002 */  daddu      $a0, $s0, $zero
     /* E1D8C 001E1C0C 3000A527 */  addiu      $a1, $sp, 0x30
@@ -119,7 +119,7 @@ glabel func_001E1B20
     /* E1E30 001E1CB0 03004228 */  slti       $v0, $v0, 0x3
     /* E1E34 001E1CB4 22004014 */  bnez       $v0, .L001E1D40
     /* E1E38 001E1CB8 2000A427 */   addiu     $a0, $sp, 0x20
-    /* E1E3C 001E1CBC 608F090C */  jal        func_00263D80
+    /* E1E3C 001E1CBC 608F090C */  jal        FindPlayerCoors__Fi
     /* E1E40 001E1CC0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* E1E44 001E1CC4 7C00043C */  lui        $a0, %hi(gFireManager)
     /* E1E48 001E1CC8 01000624 */  addiu      $a2, $zero, 0x1

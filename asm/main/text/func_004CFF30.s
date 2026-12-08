@@ -13,7 +13,7 @@ glabel func_004CFF30
     /* 3D00B0 004CFF30 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3D00B4 004CFF34 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3D00B8 004CFF38 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3D00BC 004CFF3C D83F130C */  jal        func_004CFF60
+    /* 3D00BC 004CFF3C D83F130C */  jal        Init__17CScriptsForBrainsFv
     /* 3D00C0 004CFF40 2D808000 */   daddu     $s0, $a0, $zero
     /* 3D00C4 004CFF44 2D100002 */  daddu      $v0, $s0, $zero
     /* 3D00C8 004CFF48 1000BFDF */  ld         $ra, 0x10($sp)

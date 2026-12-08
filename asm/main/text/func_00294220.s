@@ -31,12 +31,12 @@ glabel func_00294220
     /* 1943E8 00294268 15000010 */  b          .L002942C0
     /* 1943EC 0029426C 00000000 */   nop
   .L00294270:
-    /* 1943F0 00294270 340A8297 */  lhu        $v0, %gp_rel(D_0066BC24)($gp)
+    /* 1943F0 00294270 340A8297 */  lhu        $v0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 1943F4 00294274 2A080200 */  slt        $at, $zero, $v0
     /* 1943F8 00294278 11002010 */  beqz       $at, .L002942C0
     /* 1943FC 0029427C 2D800000 */   daddu     $s0, $zero, $zero
   .L00294280:
-    /* 194400 00294280 58520A0C */  jal        func_00294960
+    /* 194400 00294280 58520A0C */  jal        GetNavigationZone__9CTheZonesFUs
     /* 194404 00294284 2D200002 */   daddu     $a0, $s0, $zero
     /* 194408 00294288 000043DC */  ld         $v1, 0x0($v0)
     /* 19440C 0029428C 2800A2DF */  ld         $v0, 0x28($sp)
@@ -49,7 +49,7 @@ glabel func_00294220
   .L002942A8:
     /* 194428 002942A8 01000226 */  addiu      $v0, $s0, 0x1
     /* 19442C 002942AC FFFF5030 */  andi       $s0, $v0, 0xFFFF
-    /* 194430 002942B0 340A8297 */  lhu        $v0, %gp_rel(D_0066BC24)($gp)
+    /* 194430 002942B0 340A8297 */  lhu        $v0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 194434 002942B4 2A100202 */  slt        $v0, $s0, $v0
     /* 194438 002942B8 F1FF4014 */  bnez       $v0, .L00294280
     /* 19443C 002942BC 00000000 */   nop

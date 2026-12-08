@@ -17,7 +17,7 @@ glabel func_004F32E0
     /* 3F3470 004F32F0 3000B37F */  sq         $s3, 0x30($sp)
     /* 3F3474 004F32F4 2000B27F */  sq         $s2, 0x20($sp)
     /* 3F3478 004F32F8 1000B17F */  sq         $s1, 0x10($sp)
-    /* 3F347C 004F32FC B48F090C */  jal        func_00263ED0
+    /* 3F347C 004F32FC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 3F3480 004F3300 0000B07F */   sq        $s0, 0x0($sp)
     /* 3F3484 004F3304 2D984000 */  daddu      $s3, $v0, $zero
     /* 3F3488 004F3308 2D900000 */  daddu      $s2, $zero, $zero
@@ -61,7 +61,7 @@ glabel func_004F32E0
     /* 3F3510 004F3390 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3F3514 004F3394 03008310 */  beq        $a0, $v1, .L004F33A4
     /* 3F3518 004F3398 00000000 */   nop
-    /* 3F351C 004F339C 5C1D0B0C */  jal        func_002C7570
+    /* 3F351C 004F339C 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3F3520 004F33A0 00000000 */   nop
   .L004F33A4:
     /* 3F3524 004F33A4 01001026 */  addiu      $s0, $s0, 0x1

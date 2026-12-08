@@ -10,7 +10,7 @@
 nonmatching func_0051F680, 0xC
 
 glabel func_0051F680
-    /* 41F800 0051F680 D816828F */  lw         $v0, %gp_rel(D_0066C8C8)($gp)
+    /* 41F800 0051F680 D816828F */  lw         $v0, %gp_rel(State__9CGangWars)($gp)
     /* 41F804 0051F684 0800E003 */  jr         $ra
     /* 41F808 0051F688 2B100200 */   sltu      $v0, $zero, $v0
 endlabel func_0051F680

@@ -37,7 +37,7 @@ glabel func_0033BDE8
     /* 23BFC8 0033BE48 4000A68F */   lw        $a2, 0x40($sp)
     /* 23BFCC 0033BE4C 2D202002 */  daddu      $a0, $s1, $zero
     /* 23BFD0 0033BE50 0000A0AF */  sw         $zero, 0x0($sp)
-    /* 23BFD4 0033BE54 CEDE0C0C */  jal        func_00337B38
+    /* 23BFD4 0033BE54 CEDE0C0C */  jal        RwStreamRead
     /* 23BFD8 0033BE58 2D28A003 */   daddu     $a1, $sp, $zero
     /* 23BFDC 0033BE5C 4000A38F */  lw         $v1, 0x40($sp)
     /* 23BFE0 0033BE60 8E004314 */  bne        $v0, $v1, .L0033C09C

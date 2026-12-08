@@ -15,8 +15,8 @@ glabel func_00291990
     /* 191B18 00291998 2000B27F */  sq         $s2, 0x20($sp)
     /* 191B1C 0029199C 1000B17F */  sq         $s1, 0x10($sp)
     /* 191B20 002919A0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 191B24 002919A4 280A81C7 */  lwc1       $f1, %gp_rel(D_0066BC18)($gp)
-    /* 191B28 002919A8 140A80C7 */  lwc1       $f0, %gp_rel(D_0066BC04)($gp)
+    /* 191B24 002919A4 280A81C7 */  lwc1       $f1, %gp_rel(gVehicleDistanceFromCamera)($gp)
+    /* 191B28 002919A8 140A80C7 */  lwc1       $f0, %gp_rel(ms_bigVehicleLod0Dist__18CVisibilityPlugins)($gp)
     /* 191B2C 002919AC 34080046 */  c.lt.s     $f1, $f0
     /* 191B30 002919B0 57000045 */  bc1f       .L00291B10
     /* 191B34 002919B4 2D888000 */   daddu     $s1, $a0, $zero
@@ -24,14 +24,14 @@ glabel func_00291990
     /* 191B3C 002919BC 34080046 */  c.lt.s     $f1, $f0
     /* 191B40 002919C0 07000045 */  bc1f       .L002919E0
     /* 191B44 002919C4 00000000 */   nop
-    /* 191B48 002919C8 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 191B48 002919C8 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 191B4C 002919CC 21182202 */  addu       $v1, $s1, $v0
     /* 191B50 002919D0 02006294 */  lhu        $v0, 0x2($v1)
     /* 191B54 002919D4 FFDF4230 */  andi       $v0, $v0, 0xDFFF
     /* 191B58 002919D8 07000010 */  b          .L002919F8
     /* 191B5C 002919DC 020062A4 */   sh        $v0, 0x2($v1)
   .L002919E0:
-    /* 191B60 002919E0 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 191B60 002919E0 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 191B64 002919E4 21182202 */  addu       $v1, $s1, $v0
     /* 191B68 002919E8 02006294 */  lhu        $v0, 0x2($v1)
     /* 191B6C 002919EC 00204234 */  ori        $v0, $v0, 0x2000
@@ -40,19 +40,19 @@ glabel func_00291990
   .L002919F8:
     /* 191B78 002919F8 3C00228E */  lw         $v0, 0x3C($s1)
     /* 191B7C 002919FC 0400508C */  lw         $s0, 0x4($v0)
-    /* 191B80 00291A00 4CFE0C0C */  jal        func_0033F930
+    /* 191B80 00291A00 4CFE0C0C */  jal        RwFrameGetLTM
     /* 191B84 00291A04 0400248E */   lw        $a0, 0x4($s1)
     /* 191B88 00291A08 2D904000 */  daddu      $s2, $v0, $zero
     /* 191B8C 00291A0C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 191B90 00291A10 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 191B90 00291A10 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 191B94 00291A14 21102202 */  addu       $v0, $s1, $v0
-    /* 191B98 00291A18 4CFE0C0C */  jal        func_0033F930
+    /* 191B98 00291A18 4CFE0C0C */  jal        RwFrameGetLTM
     /* 191B9C 00291A1C 02005094 */   lhu       $s0, 0x2($v0)
     /* 191BA0 00291A20 2D204002 */  daddu      $a0, $s2, $zero
     /* 191BA4 00291A24 2D284000 */  daddu      $a1, $v0, $zero
-    /* 191BA8 00291A28 B0430A0C */  jal        func_00290EC0
+    /* 191BA8 00291A28 B0430A0C */  jal        GetDotProductWithCameraVector__18CVisibilityPluginsFP11RwMatrixTagP11RwMatrixTagUi
     /* 191BAC 00291A2C 2D300002 */   daddu     $a2, $s0, $zero
-    /* 191BB0 00291A30 280A83C7 */  lwc1       $f3, %gp_rel(D_0066BC18)($gp)
+    /* 191BB0 00291A30 280A83C7 */  lwc1       $f3, %gp_rel(gVehicleDistanceFromCamera)($gp)
     /* 191BB4 00291A34 240A81C7 */  lwc1       $f1, %gp_rel(D_0066BC14)($gp)
     /* 191BB8 00291A38 36180146 */  c.le.s     $f3, $f1
     /* 191BBC 00291A3C 1E000145 */  bc1t       .L00291AB8
@@ -94,22 +94,22 @@ glabel func_00291990
     /* 191C44 00291AC4 2D202002 */  daddu      $a0, $s1, $zero
     /* 191C48 00291AC8 17B74234 */  ori        $v0, $v0, (0x38D1B717 & 0xFFFF)
     /* 191C4C 00291ACC 00008244 */  mtc1       $v0, $f0
-    /* 191C50 00291AD0 78480A0C */  jal        func_002921E0
+    /* 191C50 00291AD0 78480A0C */  jal        InsertAtomicIntoSortedList__18CVisibilityPluginsFP8RpAtomicf
     /* 191C54 00291AD4 011B0046 */   sub.s     $f12, $f3, $f0
     /* 191C58 00291AD8 03004014 */  bnez       $v0, .L00291AE8
     /* 191C5C 00291ADC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 191C60 00291AE0 5EE40D0C */  jal        func_00379178
+    /* 191C60 00291AE0 5EE40D0C */  jal        AtomicDefaultRenderCallBack
     /* 191C64 00291AE4 00000000 */   nop
   .L00291AE8:
     /* 191C68 00291AE8 0B000010 */  b          .L00291B18
     /* 191C6C 00291AEC 2D102002 */   daddu     $v0, $s1, $zero
   .L00291AF0:
     /* 191C70 00291AF0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 191C74 00291AF4 78480A0C */  jal        func_002921E0
+    /* 191C74 00291AF4 78480A0C */  jal        InsertAtomicIntoSortedList__18CVisibilityPluginsFP8RpAtomicf
     /* 191C78 00291AF8 001B0046 */   add.s     $f12, $f3, $f0
     /* 191C7C 00291AFC 04004014 */  bnez       $v0, .L00291B10
     /* 191C80 00291B00 2D202002 */   daddu     $a0, $s1, $zero
-    /* 191C84 00291B04 5EE40D0C */  jal        func_00379178
+    /* 191C84 00291B04 5EE40D0C */  jal        AtomicDefaultRenderCallBack
     /* 191C88 00291B08 00000000 */   nop
     /* 191C8C 00291B0C 00000000 */  nop
   .L00291B10:

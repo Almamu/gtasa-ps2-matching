@@ -93,7 +93,7 @@ glabel func_0042D250
   .L0042D388:
     /* 32D508 0042D388 2D204002 */  daddu      $a0, $s2, $zero
   .L0042D38C:
-    /* 32D50C 0042D38C A0B7100C */  jal        func_0042DE80
+    /* 32D50C 0042D38C A0B7100C */  jal        ComputeTargetDoor__20CTaskComplexLeaveCarFP4CPed
     /* 32D510 0042D390 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D514 0042D394 4F00A0A3 */  sb         $zero, 0x4F($sp)
     /* 32D518 0042D398 4F00A627 */  addiu      $a2, $sp, 0x4F

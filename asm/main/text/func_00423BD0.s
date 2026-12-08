@@ -18,7 +18,7 @@ glabel func_00423BD0
     /* 323D64 00423BE4 1D000010 */  b          .L00423C5C
     /* 323D68 00423BE8 0000BFDF */   ld        $ra, 0x0($sp)
   .L00423BEC:
-    /* 323D6C 00423BEC 2814828F */  lw         $v0, %gp_rel(D_0066C618)($gp)
+    /* 323D6C 00423BEC 2814828F */  lw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 323D70 00423BF0 0B004010 */  beqz       $v0, .L00423C20
     /* 323D74 00423BF4 00000000 */   nop
     /* 323D78 00423BF8 A504A290 */  lbu        $v0, 0x4A5($a1)
@@ -28,7 +28,7 @@ glabel func_00423BD0
     /* 323D88 00423C08 03000010 */  b          .L00423C18
     /* 323D8C 00423C0C 00000000 */   nop
   .L00423C10:
-    /* 323D90 00423C10 2C63100C */  jal        func_00418CB0
+    /* 323D90 00423C10 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 323D94 00423C14 00000000 */   nop
   .L00423C18:
     /* 323D98 00423C18 0F000010 */  b          .L00423C58
@@ -48,7 +48,7 @@ glabel func_00423BD0
     /* 323DC8 00423C48 03000010 */  b          .L00423C58
     /* 323DCC 00423C4C 00000000 */   nop
   .L00423C50:
-    /* 323DD0 00423C50 2C63100C */  jal        func_00418CB0
+    /* 323DD0 00423C50 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 323DD4 00423C54 00000000 */   nop
   .L00423C58:
     /* 323DD8 00423C58 0000BFDF */  ld         $ra, 0x0($sp)

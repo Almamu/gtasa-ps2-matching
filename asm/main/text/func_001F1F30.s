@@ -25,13 +25,13 @@ glabel func_001F1F30
     /* F20E0 001F1F60 0C01A0AF */  sw         $zero, 0x10C($sp)
     /* F20E4 001F1F64 1C01A0AF */  sw         $zero, 0x11C($sp)
     /* F20E8 001F1F68 CC00A0AF */  sw         $zero, 0xCC($sp)
-    /* F20EC 001F1F6C 5C90090C */  jal        func_00264170
+    /* F20EC 001F1F6C 5C90090C */  jal        FindPlayerWanted__Fi
     /* F20F0 001F1F70 DC00A0AF */   sw        $zero, 0xDC($sp)
     /* F20F4 001F1F74 1C004294 */  lhu        $v0, 0x1C($v0)
     /* F20F8 001F1F78 07004010 */  beqz       $v0, .L001F1F98
     /* F20FC 001F1F7C 00000000 */   nop
     /* F2100 001F1F80 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* F2104 001F1F84 B48F090C */  jal        func_00263ED0
+    /* F2104 001F1F84 B48F090C */  jal        FindPlayerVehicle__Fib
     /* F2108 001F1F88 2D280000 */   daddu     $a1, $zero, $zero
     /* F210C 001F1F8C 04004014 */  bnez       $v0, .L001F1FA0
     /* F2110 001F1F90 00000000 */   nop
@@ -133,7 +133,7 @@ glabel func_001F1F30
     /* F2274 001F20F4 82080246 */  mul.s      $f2, $f1, $f2
     /* F2278 001F20F8 02080046 */  mul.s      $f0, $f1, $f0
     /* F227C 001F20FC F803A2E7 */  swc1       $f2, 0x3F8($sp)
-    /* F2280 001F2100 608F090C */  jal        func_00263D80
+    /* F2280 001F2100 608F090C */  jal        FindPlayerCoors__Fi
     /* F2284 001F2104 F003A0E7 */   swc1      $f0, 0x3F0($sp)
     /* F2288 001F2108 000001C6 */  lwc1       $f1, 0x0($s0)
     /* F228C 001F210C B4C2023C */  lui        $v0, (0xC2B40000 >> 16)
@@ -169,7 +169,7 @@ glabel func_001F1F30
     /* F2304 001F2184 82080246 */  mul.s      $f2, $f1, $f2
     /* F2308 001F2188 02080046 */  mul.s      $f0, $f1, $f0
     /* F230C 001F218C D803A2E7 */  swc1       $f2, 0x3D8($sp)
-    /* F2310 001F2190 608F090C */  jal        func_00263D80
+    /* F2310 001F2190 608F090C */  jal        FindPlayerCoors__Fi
     /* F2314 001F2194 D003A0E7 */   swc1      $f0, 0x3D0($sp)
     /* F2318 001F2198 040001C6 */  lwc1       $f1, 0x4($s0)
     /* F231C 001F219C B4C2023C */  lui        $v0, (0xC2B40000 >> 16)
@@ -202,10 +202,10 @@ glabel func_001F1F30
     /* F2388 001F2208 BD024014 */  bnez       $v0, .L001F2D00
     /* F238C 001F220C 00000000 */   nop
     /* F2390 001F2210 01000224 */  addiu      $v0, $zero, 0x1
-    /* F2394 001F2214 D240150C */  jal        func_00550348
+    /* F2394 001F2214 D240150C */  jal        rand
     /* F2398 001F2218 000062A0 */   sb        $v0, 0x0($v1)
     /* F239C 001F221C 7F005030 */  andi       $s0, $v0, 0x7F
-    /* F23A0 001F2220 5C90090C */  jal        func_00264170
+    /* F23A0 001F2220 5C90090C */  jal        FindPlayerWanted__Fi
     /* F23A4 001F2224 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* F23A8 001F2228 1C004294 */  lhu        $v0, 0x1C($v0)
     /* F23AC 001F222C 2A080202 */  slt        $at, $s0, $v0
@@ -659,7 +659,7 @@ glabel func_001F1F30
     /* F2A9C 001F291C 0000A0FF */  sd         $zero, 0x0($sp)
     /* F2AA0 001F2920 0800A0FF */  sd         $zero, 0x8($sp)
     /* F2AA4 001F2924 1000A0FF */  sd         $zero, 0x10($sp)
-    /* F2AA8 001F2928 90FE090C */  jal        func_0027FA40
+    /* F2AA8 001F2928 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* F2AAC 001F292C 1800A0FF */   sd        $zero, 0x18($sp)
     /* F2AB0 001F2930 89004014 */  bnez       $v0, .L001F2B58
     /* F2AB4 001F2934 00000000 */   nop
@@ -977,8 +977,8 @@ glabel func_001F1F30
     /* F2F60 001F2DE0 40CB4224 */  addiu      $v0, $v0, %lo(D_006ACB40)
     /* F2F64 001F2DE4 4001A427 */  addiu      $a0, $sp, 0x140
     /* F2F68 001F2DE8 21184500 */  addu       $v1, $v0, $a1
-    /* F2F6C 001F2DEC 6B00023C */  lui        $v0, %hi(D_006ACB30)
-    /* F2F70 001F2DF0 30CB4224 */  addiu      $v0, $v0, %lo(D_006ACB30)
+    /* F2F6C 001F2DEC 6B00023C */  lui        $v0, %hi(aScriptRoadBlocks__11CRoadBlocks)
+    /* F2F70 001F2DF0 30CB4224 */  addiu      $v0, $v0, %lo(aScriptRoadBlocks__11CRoadBlocks)
     /* F2F74 001F2DF4 21104500 */  addu       $v0, $v0, $a1
     /* F2F78 001F2DF8 000041C4 */  lwc1       $f1, 0x0($v0)
     /* F2F7C 001F2DFC 000062C4 */  lwc1       $f2, 0x0($v1)
@@ -1009,7 +1009,7 @@ glabel func_001F1F30
     /* F2FE0 001F2E60 06100046 */  mov.s      $f0, $f2
     /* F2FE4 001F2E64 7001A2E7 */  swc1       $f2, 0x170($sp)
     /* F2FE8 001F2E68 1404A1E7 */  swc1       $f1, 0x414($sp)
-    /* F2FEC 001F2E6C 608F090C */  jal        func_00263D80
+    /* F2FEC 001F2E6C 608F090C */  jal        FindPlayerCoors__Fi
     /* F2FF0 001F2E70 1004A0E7 */   swc1      $f0, 0x410($sp)
     /* F2FF4 001F2E74 1804A5C7 */  lwc1       $f5, 0x418($sp)
     /* F2FF8 001F2E78 5001A227 */  addiu      $v0, $sp, 0x150
@@ -1047,9 +1047,9 @@ glabel func_001F1F30
     /* F3078 001F2EF8 1B004010 */  beqz       $v0, .L001F2F68
     /* F307C 001F2EFC 00000000 */   nop
     /* F3080 001F2F00 6B00023C */  lui        $v0, %hi(D_006ACB4A)
-    /* F3084 001F2F04 6B00033C */  lui        $v1, %hi(D_006ACB30)
+    /* F3084 001F2F04 6B00033C */  lui        $v1, %hi(aScriptRoadBlocks__11CRoadBlocks)
     /* F3088 001F2F08 4ACB4224 */  addiu      $v0, $v0, %lo(D_006ACB4A)
-    /* F308C 001F2F0C 30CB6324 */  addiu      $v1, $v1, %lo(D_006ACB30)
+    /* F308C 001F2F0C 30CB6324 */  addiu      $v1, $v1, %lo(aScriptRoadBlocks__11CRoadBlocks)
     /* F3090 001F2F10 21104500 */  addu       $v0, $v0, $a1
     /* F3094 001F2F14 21206500 */  addu       $a0, $v1, $a1
     /* F3098 001F2F18 00004690 */  lbu        $a2, 0x0($v0)
@@ -1075,10 +1075,10 @@ glabel func_001F1F30
     /* F30E4 001F2F64 000044A0 */  sb         $a0, 0x0($v0)
   .L001F2F68:
     /* F30E8 001F2F68 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* F30EC 001F2F6C E83A040C */  jal        func_0010EBA0
+    /* F30EC 001F2F6C E83A040C */  jal        __dt__7CMatrixFv
     /* F30F0 001F2F70 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* F30F4 001F2F74 0001A427 */  addiu      $a0, $sp, 0x100
-    /* F30F8 001F2F78 E83A040C */  jal        func_0010EBA0
+    /* F30F8 001F2F78 E83A040C */  jal        __dt__7CMatrixFv
     /* F30FC 001F2F7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* F3100 001F2F80 8000BFDF */  ld         $ra, 0x80($sp)
     /* F3104 001F2F84 2000B4C7 */  lwc1       $f20, 0x20($sp)

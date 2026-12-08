@@ -78,10 +78,10 @@ glabel func_001B01D0
     /* B043C 001B02BC 74002010 */  beqz       $at, .L001B0490
     /* B0440 001B02C0 020085A4 */   sh        $a1, 0x2($a0)
     /* B0444 001B02C4 2D586002 */  daddu      $t3, $s3, $zero
-    /* B0448 001B02C8 7B00083C */  lui        $t0, %hi(D_007A8880)
+    /* B0448 001B02C8 7B00083C */  lui        $t0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B044C 001B02CC 01000524 */  addiu      $a1, $zero, 0x1
     /* B0450 001B02D0 02000624 */  addiu      $a2, $zero, 0x2
-    /* B0454 001B02D4 80880825 */  addiu      $t0, $t0, %lo(D_007A8880)
+    /* B0454 001B02D4 80880825 */  addiu      $t0, $t0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B0458 001B02D8 08000724 */  addiu      $a3, $zero, 0x8
     /* B045C 001B02DC 00000000 */  nop
   .L001B02E0:
@@ -125,8 +125,8 @@ glabel func_001B01D0
     /* B04E8 001B0368 39002014 */  bnez       $at, .L001B0450
     /* B04EC 001B036C F8FF4825 */   addiu     $t0, $t2, -0x8
     /* B04F0 001B0370 2D386002 */  daddu      $a3, $s3, $zero
-    /* B04F4 001B0374 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* B04F8 001B0378 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* B04F4 001B0374 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* B04F8 001B0378 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B04FC 001B037C 00000000 */  nop
   .L001B0380:
     /* B0500 001B0380 0400E584 */  lh         $a1, 0x4($a3)
@@ -186,8 +186,8 @@ glabel func_001B01D0
     /* B05D4 001B0454 0E002010 */  beqz       $at, .L001B0490
     /* B05D8 001B0458 40100600 */   sll       $v0, $a2, 1
     /* B05DC 001B045C 21286202 */  addu       $a1, $s3, $v0
-    /* B05E0 001B0460 7B00043C */  lui        $a0, %hi(D_007A8880)
-    /* B05E4 001B0464 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* B05E0 001B0460 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* B05E4 001B0464 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
   .L001B0468:
     /* B05E8 001B0468 0000A384 */  lh         $v1, 0x0($a1)
     /* B05EC 001B046C 0100C624 */  addiu      $a2, $a2, 0x1
@@ -210,7 +210,7 @@ glabel func_001B01D0
     /* B0628 001B04A8 A000B727 */  addiu      $s7, $sp, 0xA0
     /* B062C 001B04AC 00000000 */  nop
   .L001B04B0:
-    /* B0630 001B04B0 D240150C */  jal        func_00550348
+    /* B0630 001B04B0 D240150C */  jal        rand
     /* B0634 001B04B4 00000000 */   nop
     /* B0638 001B04B8 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* B063C 001B04BC 00088344 */  mtc1       $v1, $f1
@@ -246,11 +246,11 @@ glabel func_001B01D0
     /* B06A8 001B0528 2A084600 */  slt        $at, $v0, $a2
     /* B06AC 001B052C F2FF2014 */  bnez       $at, .L001B04F8
     /* B06B0 001B0530 00000000 */   nop
-    /* B06B4 001B0534 943F130C */  jal        func_004CFE50
+    /* B06B4 001B0534 943F130C */  jal        HasCarModelBeenSuppressed__11CTheScriptsFi
     /* B06B8 001B0538 2D20C002 */   daddu     $a0, $s6, $zero
     /* B06BC 001B053C 12004014 */  bnez       $v0, .L001B0588
     /* B06C0 001B0540 2D20C002 */   daddu     $a0, $s6, $zero
-    /* B06C4 001B0544 B83F130C */  jal        func_004CFEE0
+    /* B06C4 001B0544 B83F130C */  jal        HasVehicleModelBeenBlockedByScript__11CTheScriptsFi
     /* B06C8 001B0548 00000000 */   nop
     /* B06CC 001B054C 0E004014 */  bnez       $v0, .L001B0588
     /* B06D0 001B0550 2D20C002 */   daddu     $a0, $s6, $zero
@@ -283,11 +283,11 @@ glabel func_001B01D0
   .L001B05B0:
     /* B0730 001B05B0 00007686 */  lh         $s6, 0x0($s3)
   .L001B05B4:
-    /* B0734 001B05B4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* B0734 001B05B4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B0738 001B05B8 2D28E002 */  daddu      $a1, $s7, $zero
     /* B073C 001B05BC 2D206002 */  daddu      $a0, $s3, $zero
     /* B0740 001B05C0 D5FF0010 */  b          .L001B0518
-    /* B0744 001B05C4 80886324 */   addiu     $v1, $v1, %lo(D_007A8880)
+    /* B0744 001B05C4 80886324 */   addiu     $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
   .L001B05C8:
     /* B0748 001B05C8 9000BFDF */  ld         $ra, 0x90($sp)
     /* B074C 001B05CC 8000BE7B */  lq         $fp, 0x80($sp)

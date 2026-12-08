@@ -40,7 +40,7 @@ glabel func_001CEA60
     /* CEC4C 001CEACC FFFF4430 */   andi      $a0, $v0, 0xFFFF
   .L001CEAD0:
     /* CEC50 001CEAD0 98036296 */  lhu        $v0, 0x398($s3)
-    /* CEC54 001CEAD4 400C8387 */  lh         $v1, %gp_rel(D_0066BE30)($gp)
+    /* CEC54 001CEAD4 400C8387 */  lh         $v1, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* CEC58 001CEAD8 9801A2A7 */  sh         $v0, 0x198($sp)
     /* CEC5C 001CEADC 9A036296 */  lhu        $v0, 0x39A($s3)
     /* CEC60 001CEAE0 9A01A2A7 */  sh         $v0, 0x19A($sp)
@@ -61,7 +61,7 @@ glabel func_001CEA60
     /* CEC94 001CEB14 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* CEC98 001CEB18 6A000C3C */  lui        $t4, %hi(D_006A6A84)
     /* CEC9C 001CEB1C 00088244 */  mtc1       $v0, $f1
-    /* CECA0 001CEB20 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* CECA0 001CEB20 6A00043C */  lui        $a0, %hi(ThePaths)
     /* CECA4 001CEB24 9401A527 */  addiu      $a1, $sp, 0x194
     /* CECA8 001CEB28 8401AD27 */  addiu      $t5, $sp, 0x184
     /* CECAC 001CEB2C 7449023C */  lui        $v0, (0x497423FE >> 16)
@@ -77,7 +77,7 @@ glabel func_001CEA60
     /* CECD4 001CEB54 0000A0C4 */  lwc1       $f0, 0x0($a1)
     /* CECD8 001CEB58 0001A627 */  addiu      $a2, $sp, 0x100
     /* CECDC 001CEB5C 00688244 */  mtc1       $v0, $f13
-    /* CECE0 001CEB60 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CECE0 001CEB60 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CECE4 001CEB64 06BB0046 */  mov.s      $f12, $f23
     /* CECE8 001CEB68 1001A927 */  addiu      $t1, $sp, 0x110
     /* CECEC 001CEB6C 9E01AA27 */  addiu      $t2, $sp, 0x19E
@@ -110,16 +110,16 @@ glabel func_001CEA60
     /* CED58 001CEBD8 0000A7FF */  sd         $a3, 0x0($sp)
     /* CED5C 001CEBDC 0800A0FF */  sd         $zero, 0x8($sp)
     /* CED60 001CEBE0 1000A0FF */  sd         $zero, 0x10($sp)
-    /* CED64 001CEBE4 E8038787 */  lh         $a3, %gp_rel(D_0066B5D8)($gp)
+    /* CED64 001CEBE4 E8038787 */  lh         $a3, %gp_rel(EmptyNodeAddress)($gp)
     /* CED68 001CEBE8 EA038287 */  lh         $v0, %gp_rel(D_0066B5DA)($gp)
     /* CED6C 001CEBEC 1800A7A7 */  sh         $a3, 0x18($sp)
     /* CED70 001CEBF0 1A00A2A7 */  sh         $v0, 0x1A($sp)
     /* CED74 001CEBF4 2000A3FF */  sd         $v1, 0x20($sp)
     /* CED78 001CEBF8 2800A0FF */  sd         $zero, 0x28($sp)
     /* CED7C 001CEBFC 9401A78F */  lw         $a3, 0x194($sp)
-    /* CED80 001CEC00 4C96070C */  jal        func_001E5930
+    /* CED80 001CEC00 4C96070C */  jal        DoPathSearch__9CPathFindFUc7CVector12CNodeAddress7CVectorP12CNodeAddressPsiPffP12CNodeAddressfb12CNodeAddressbb
     /* CED84 001CEC04 2D280000 */   daddu     $a1, $zero, $zero
-    /* CED88 001CEC08 400C8387 */  lh         $v1, %gp_rel(D_0066BE30)($gp)
+    /* CED88 001CEC08 400C8387 */  lh         $v1, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* CED8C 001CEC0C 04006010 */  beqz       $v1, .L001CEC20
     /* CED90 001CEC10 04000224 */   addiu     $v0, $zero, 0x4
     /* CED94 001CEC14 30006214 */  bne        $v1, $v0, .L001CECD8
@@ -963,11 +963,11 @@ glabel func_001CEA60
     /* CFA18 001CF898 E8036282 */  lb         $v0, 0x3E8($s3)
     /* CFA1C 001CF89C 1A004014 */  bnez       $v0, .L001CF908
     /* CFA20 001CF8A0 00000000 */   nop
-    /* CFA24 001CF8A4 D240150C */  jal        func_00550348
+    /* CFA24 001CF8A4 D240150C */  jal        rand
     /* CFA28 001CF8A8 00000000 */   nop
     /* CFA2C 001CF8AC 03004230 */  andi       $v0, $v0, 0x3
     /* CFA30 001CF8B0 04004224 */  addiu      $v0, $v0, 0x4
-    /* CFA34 001CF8B4 D240150C */  jal        func_00550348
+    /* CFA34 001CF8B4 D240150C */  jal        rand
     /* CFA38 001CF8B8 E80362A2 */   sb        $v0, 0x3E8($s3)
     /* CFA3C 001CF8BC FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* CFA40 001CF8C0 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -1063,7 +1063,7 @@ glabel func_001CEA60
     /* CFB74 001CF9F4 23104500 */  subu       $v0, $v0, $a1
     /* CFB78 001CF9F8 40180200 */  sll        $v1, $v0, 1
     /* CFB7C 001CF9FC 0000828C */  lw         $v0, 0x0($a0)
-    /* CFB80 001CFA00 48B3070C */  jal        func_001ECD20
+    /* CFB80 001CFA00 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* CFB84 001CFA04 21204300 */   addu      $a0, $v0, $v1
     /* CFB88 001CFA08 AE036286 */  lh         $v0, 0x3AE($s3)
     /* CFB8C 001CFA0C 2C01A427 */  addiu      $a0, $sp, 0x12C
@@ -1079,7 +1079,7 @@ glabel func_001CEA60
     /* CFBB4 001CFA34 23104500 */  subu       $v0, $v0, $a1
     /* CFBB8 001CFA38 40180200 */  sll        $v1, $v0, 1
     /* CFBBC 001CFA3C 0000828C */  lw         $v0, 0x0($a0)
-    /* CFBC0 001CFA40 48B3070C */  jal        func_001ECD20
+    /* CFBC0 001CFA40 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* CFBC4 001CFA44 21204300 */   addu      $a0, $v0, $v1
     /* CFBC8 001CFA48 2D100000 */  daddu      $v0, $zero, $zero
     /* CFBCC 001CFA4C 00000000 */  nop

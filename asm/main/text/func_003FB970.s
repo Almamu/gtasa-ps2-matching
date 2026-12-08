@@ -31,7 +31,7 @@ glabel func_003FB970
     /* 2FBB38 003FB9B8 00000000 */   nop
     /* 2FBB3C 003FB9BC 0F002012 */  beqz       $s1, .L003FB9FC
     /* 2FBB40 003FB9C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2FBB44 003FB9C4 88F20F0C */  jal        func_003FCA20
+    /* 2FBB44 003FB9C4 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2FBB48 003FB9C8 00000000 */   nop
     /* 2FBB4C 003FB9CC 0B004010 */  beqz       $v0, .L003FB9FC
     /* 2FBB50 003FB9D0 54000424 */   addiu     $a0, $zero, 0x54

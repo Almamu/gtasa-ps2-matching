@@ -36,13 +36,13 @@ glabel func_00400A50
     /* 300C2C 00400AAC 0000428C */  lw         $v0, 0x0($v0)
     /* 300C30 00400AB0 05004014 */  bnez       $v0, .L00400AC8
     /* 300C34 00400AB4 00000000 */   nop
-    /* 300C38 00400AB8 D41E040C */  jal        func_00107B50
+    /* 300C38 00400AB8 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* 300C3C 00400ABC 00000000 */   nop
-    /* 300C40 00400AC0 501E040C */  jal        func_00107940
+    /* 300C40 00400AC0 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 300C44 00400AC4 2D204000 */   daddu     $a0, $v0, $zero
   .L00400AC8:
-    /* 300C48 00400AC8 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* 300C4C 00400ACC B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 300C48 00400AC8 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 300C4C 00400ACC B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 300C50 00400AD0 23184300 */  subu       $v1, $v0, $v1
     /* 300C54 00400AD4 03006104 */  bgez       $v1, .L00400AE4
     /* 300C58 00400AD8 43210300 */   sra       $a0, $v1, 5
@@ -52,7 +52,7 @@ glabel func_00400A50
     /* 300C64 00400AE4 10004290 */  lbu        $v0, 0x10($v0)
     /* 300C68 00400AE8 05004010 */  beqz       $v0, .L00400B00
     /* 300C6C 00400AEC 00000000 */   nop
-    /* 300C70 00400AF0 0828040C */  jal        func_0010A020
+    /* 300C70 00400AF0 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 300C74 00400AF4 00000000 */   nop
     /* 300C78 00400AF8 01000224 */  addiu      $v0, $zero, 0x1
     /* 300C7C 00400AFC 0A0062A2 */  sb         $v0, 0xA($s3)
@@ -138,8 +138,8 @@ glabel func_00400A50
     /* 300D98 00400C18 80100400 */  sll        $v0, $a0, 2
     /* 300D9C 00400C1C 21204400 */  addu       $a0, $v0, $a0
     /* 300DA0 00400C20 80200400 */  sll        $a0, $a0, 2
-    /* 300DA4 00400C24 6700023C */  lui        $v0, %hi(D_00677EB0)
-    /* 300DA8 00400C28 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 300DA4 00400C24 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 300DA8 00400C28 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 300DAC 00400C2C 21186400 */  addu       $v1, $v1, $a0
     /* 300DB0 00400C30 0000638C */  lw         $v1, 0x0($v1)
     /* 300DB4 00400C34 23106200 */  subu       $v0, $v1, $v0
@@ -148,7 +148,7 @@ glabel func_00400A50
     /* 300DC0 00400C40 1F004224 */  addiu      $v0, $v0, 0x1F
     /* 300DC4 00400C44 43210200 */  sra        $a0, $v0, 5
   .L00400C48:
-    /* 300DC8 00400C48 1028040C */  jal        func_0010A040
+    /* 300DC8 00400C48 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 300DCC 00400C4C 00000000 */   nop
     /* 300DD0 00400C50 0A0060A2 */  sb         $zero, 0xA($s3)
   .L00400C54:
@@ -171,13 +171,13 @@ glabel func_00400A50
     /* 300E0C 00400C8C 0000428C */  lw         $v0, 0x0($v0)
     /* 300E10 00400C90 05004014 */  bnez       $v0, .L00400CA8
     /* 300E14 00400C94 00000000 */   nop
-    /* 300E18 00400C98 D41E040C */  jal        func_00107B50
+    /* 300E18 00400C98 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* 300E1C 00400C9C 00000000 */   nop
-    /* 300E20 00400CA0 501E040C */  jal        func_00107940
+    /* 300E20 00400CA0 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 300E24 00400CA4 2D204000 */   daddu     $a0, $v0, $zero
   .L00400CA8:
-    /* 300E28 00400CA8 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* 300E2C 00400CAC B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 300E28 00400CA8 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 300E2C 00400CAC B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 300E30 00400CB0 23184300 */  subu       $v1, $v0, $v1
     /* 300E34 00400CB4 03006104 */  bgez       $v1, .L00400CC4
     /* 300E38 00400CB8 43210300 */   sra       $a0, $v1, 5
@@ -187,7 +187,7 @@ glabel func_00400A50
     /* 300E44 00400CC4 10004290 */  lbu        $v0, 0x10($v0)
     /* 300E48 00400CC8 07004010 */  beqz       $v0, .L00400CE8
     /* 300E4C 00400CCC 00000000 */   nop
-    /* 300E50 00400CD0 0828040C */  jal        func_0010A020
+    /* 300E50 00400CD0 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 300E54 00400CD4 00000000 */   nop
     /* 300E58 00400CD8 01000324 */  addiu      $v1, $zero, 0x1
     /* 300E5C 00400CDC 2D102002 */  daddu      $v0, $s1, $zero

@@ -21,7 +21,7 @@ glabel func_004EC7D0
     /* 3EC970 004EC7F0 BD000010 */  b          .L004ECAE8
     /* 3EC974 004EC7F4 2D100000 */   daddu     $v0, $zero, $zero
   .L004EC7F8:
-    /* 3EC978 004EC7F8 9877060C */  jal        func_0019DE60
+    /* 3EC978 004EC7F8 9877060C */  jal        IsAlive__4CPedCFv
     /* 3EC97C 004EC7FC 00000000 */   nop
     /* 3EC980 004EC800 13004014 */  bnez       $v0, .L004EC850
     /* 3EC984 004EC804 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_004EC7D0
   .L004EC8B8:
     /* 3ECA38 004EC8B8 0C00228E */  lw         $v0, 0xC($s1)
     /* 3ECA3C 004EC8BC B404448C */  lw         $a0, 0x4B4($v0)
-    /* 3ECA40 004EC8C0 E404120C */  jal        func_00481390
+    /* 3ECA40 004EC8C0 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3ECA44 004EC8C4 B8040524 */   addiu     $a1, $zero, 0x4B8
     /* 3ECA48 004EC8C8 27004010 */  beqz       $v0, .L004EC968
     /* 3ECA4C 004EC8CC 00000000 */   nop

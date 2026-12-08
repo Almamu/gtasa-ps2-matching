@@ -47,12 +47,12 @@ glabel func_00488CF0
     /* 388EF0 00488D70 00000000 */  nop
     /* 388EF4 00488D74 36080046 */  c.le.s     $f1, $f0
     /* 388EF8 00488D78 0D000045 */  bc1f       .L00488DB0
-    /* 388EFC 00488D7C 8400043C */   lui       $a0, %hi(D_0083E660)
+    /* 388EFC 00488D7C 8400043C */   lui       $a0, %hi(g_fxMan)
     /* 388F00 00488D80 6200053C */  lui        $a1, %hi(D_00625AB8)
-    /* 388F04 00488D84 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 388F04 00488D84 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 388F08 00488D88 B85AA524 */  addiu      $a1, $a1, %lo(D_00625AB8)
     /* 388F0C 00488D8C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 388F10 00488D90 88510F0C */  jal        func_003D4620
+    /* 388F10 00488D90 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 388F14 00488D94 2D400000 */   daddu     $t0, $zero, $zero
     /* 388F18 00488D98 2D204000 */  daddu      $a0, $v0, $zero
     /* 388F1C 00488D9C 04008010 */  beqz       $a0, .L00488DB0

@@ -42,7 +42,7 @@ glabel func_00198CA0
     /* 98E90 00198D10 0C00508C */   lw        $s0, 0xC($v0)
     /* 98E94 00198D14 50480A0C */  jal        func_00292140
     /* 98E98 00198D18 00000000 */   nop
-    /* 98E9C 00198D1C 3C410A0C */  jal        func_002904F0
+    /* 98E9C 00198D1C 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 98EA0 00198D20 2D204000 */   daddu     $a0, $v0, $zero
     /* 98EA4 00198D24 B041040C */  jal        func_001106C0
     /* 98EA8 00198D28 3405448E */   lw        $a0, 0x534($s2)

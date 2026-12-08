@@ -14,9 +14,9 @@ glabel func_001C57F0
     /* C5974 001C57F4 1000BFFF */  sd         $ra, 0x10($sp)
     /* C5978 001C57F8 0000B07F */  sq         $s0, 0x0($sp)
     /* C597C 001C57FC 2D808000 */  daddu      $s0, $a0, $zero
-    /* C5980 001C5800 5C90090C */  jal        func_00264170
+    /* C5980 001C5800 5C90090C */  jal        FindPlayerWanted__Fi
     /* C5984 001C5804 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* C5988 001C5808 74F1090C */  jal        func_0027C5D0
+    /* C5988 001C5808 74F1090C */  jal        AreSwatRequired__7CWantedFv
     /* C598C 001C580C 2D204000 */   daddu     $a0, $v0, $zero
     /* C5990 001C5810 25004010 */  beqz       $v0, .L001C58A8
     /* C5994 001C5814 7C00013C */   lui       $at, %hi(D_007C517A)
@@ -30,7 +30,7 @@ glabel func_001C57F0
     /* C59B4 001C5834 07004230 */  andi       $v0, $v0, 0x7
     /* C59B8 001C5838 1B004314 */  bne        $v0, $v1, .L001C58A8
     /* C59BC 001C583C 00000000 */   nop
-    /* C59C0 001C5840 D240150C */  jal        func_00550348
+    /* C59C0 001C5840 D240150C */  jal        rand
     /* C59C4 001C5844 00000000 */   nop
     /* C59C8 001C5848 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* C59CC 001C584C 00088344 */  mtc1       $v1, $f1
@@ -59,9 +59,9 @@ glabel func_001C57F0
     /* C5A20 001C58A0 00000000 */   nop
     /* C5A24 001C58A4 00000000 */  nop
   .L001C58A8:
-    /* C5A28 001C58A8 5C90090C */  jal        func_00264170
+    /* C5A28 001C58A8 5C90090C */  jal        FindPlayerWanted__Fi
     /* C5A2C 001C58AC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* C5A30 001C58B0 80F1090C */  jal        func_0027C600
+    /* C5A30 001C58B0 80F1090C */  jal        AreFbiRequired__7CWantedFv
     /* C5A34 001C58B4 2D204000 */   daddu     $a0, $v0, $zero
     /* C5A38 001C58B8 0D004010 */  beqz       $v0, .L001C58F0
     /* C5A3C 001C58BC 7C00013C */   lui       $at, %hi(D_007C546E)
@@ -78,9 +78,9 @@ glabel func_001C57F0
     /* C5A68 001C58E8 23000010 */  b          .L001C5978
     /* C5A6C 001C58EC 00000000 */   nop
   .L001C58F0:
-    /* C5A70 001C58F0 5C90090C */  jal        func_00264170
+    /* C5A70 001C58F0 5C90090C */  jal        FindPlayerWanted__Fi
     /* C5A74 001C58F4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* C5A78 001C58F8 8CF1090C */  jal        func_0027C630
+    /* C5A78 001C58F8 8CF1090C */  jal        AreArmyRequired__7CWantedFv
     /* C5A7C 001C58FC 2D204000 */   daddu     $a0, $v0, $zero
     /* C5A80 001C5900 1B004010 */  beqz       $v0, .L001C5970
     /* C5A84 001C5904 7C00013C */   lui       $at, %hi(D_007C51B6)
@@ -98,7 +98,7 @@ glabel func_001C57F0
     /* C5AB4 001C5934 07004230 */  andi       $v0, $v0, 0x7
     /* C5AB8 001C5938 0D004314 */  bne        $v0, $v1, .L001C5970
     /* C5ABC 001C593C 00000000 */   nop
-    /* C5AC0 001C5940 D240150C */  jal        func_00550348
+    /* C5AC0 001C5940 D240150C */  jal        rand
     /* C5AC4 001C5944 00000000 */   nop
     /* C5AC8 001C5948 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* C5ACC 001C594C FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)

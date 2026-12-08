@@ -122,10 +122,10 @@ glabel func_0018BCD0
   .L0018BE70:
     /* 8BFF0 0018BE70 FFFF4432 */  andi       $a0, $s2, 0xFFFF
     /* 8BFF4 0018BE74 40180400 */  sll        $v1, $a0, 1
-    /* 8BFF8 0018BE78 6A00063C */  lui        $a2, %hi(D_0069EA50)
+    /* 8BFF8 0018BE78 6A00063C */  lui        $a2, %hi(BIGMessages__9CMessages)
     /* 8BFFC 0018BE7C 21186400 */  addu       $v1, $v1, $a0
     /* 8C000 0018BE80 6A00053C */  lui        $a1, %hi(D_0069EA54)
-    /* 8C004 0018BE84 50EAC624 */  addiu      $a2, $a2, %lo(D_0069EA50)
+    /* 8C004 0018BE84 50EAC624 */  addiu      $a2, $a2, %lo(BIGMessages__9CMessages)
     /* 8C008 0018BE88 80190300 */  sll        $v1, $v1, 6
     /* 8C00C 0018BE8C 6A00043C */  lui        $a0, %hi(D_0069EA58)
     /* 8C010 0018BE90 2138C300 */  addu       $a3, $a2, $v1

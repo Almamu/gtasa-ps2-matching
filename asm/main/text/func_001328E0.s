@@ -33,16 +33,16 @@ glabel func_001328E0
     /* 32AB0 00132930 46850046 */  mov.s      $f21, $f16
     /* 32AB4 00132934 068D0046 */  mov.s      $f20, $f17
   .L00132938:
-    /* 32AB8 00132938 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 32AB8 00132938 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 32ABC 0013293C 80181200 */  sll        $v1, $s2, 2
-    /* 32AC0 00132940 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 32AC0 00132940 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 32AC4 00132944 21184300 */  addu       $v1, $v0, $v1
     /* 32AC8 00132948 0000718C */  lw         $s1, 0x0($v1)
     /* 32ACC 0013294C C0101200 */  sll        $v0, $s2, 3
     /* 32AD0 00132950 21105200 */  addu       $v0, $v0, $s2
     /* 32AD4 00132954 80180200 */  sll        $v1, $v0, 2
-    /* 32AD8 00132958 6800023C */  lui        $v0, %hi(D_00686CA0)
-    /* 32ADC 0013295C A06C4224 */  addiu      $v0, $v0, %lo(D_00686CA0)
+    /* 32AD8 00132958 6800023C */  lui        $v0, %hi(gaProjectileInfo)
+    /* 32ADC 0013295C A06C4224 */  addiu      $v0, $v0, %lo(gaProjectileInfo)
     /* 32AE0 00132960 21804300 */  addu       $s0, $v0, $v1
     /* 32AE4 00132964 10000292 */  lbu        $v0, 0x10($s0)
     /* 32AE8 00132968 4B004010 */  beqz       $v0, .L00132A98
@@ -110,7 +110,7 @@ glabel func_001328E0
     /* 32BC4 00132A44 2000048E */  lw         $a0, 0x20($s0)
     /* 32BC8 00132A48 04008010 */  beqz       $a0, .L00132A5C
     /* 32BCC 00132A4C 00000000 */   nop
-    /* 32BD0 00132A50 3C560F0C */  jal        func_003D58F0
+    /* 32BD0 00132A50 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 32BD4 00132A54 00000000 */   nop
     /* 32BD8 00132A58 200000AE */  sw         $zero, 0x20($s0)
   .L00132A5C:
@@ -118,7 +118,7 @@ glabel func_001328E0
     /* 32BE0 00132A60 30CB040C */  jal        func_00132CC0
     /* 32BE4 00132A64 2D282002 */   daddu     $a1, $s1, $zero
     /* 32BE8 00132A68 2D284000 */  daddu      $a1, $v0, $zero
-    /* 32BEC 00132A6C 80AE090C */  jal        func_0026BA00
+    /* 32BEC 00132A6C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 32BF0 00132A70 03000424 */   addiu     $a0, $zero, 0x3
     /* 32BF4 00132A74 14F8090C */  jal        func_0027E050
     /* 32BF8 00132A78 2D202002 */   daddu     $a0, $s1, $zero

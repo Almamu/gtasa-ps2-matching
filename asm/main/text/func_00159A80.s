@@ -23,7 +23,7 @@ glabel func_00159A80
     /* 59C28 00159AA8 FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 59C2C 00159AAC 08006014 */  bnez       $v1, .L00159AD0
     /* 59C30 00159AB0 2D880000 */   daddu     $s1, $zero, $zero
-    /* 59C34 00159AB4 1073060C */  jal        func_0019CC40
+    /* 59C34 00159AB4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 59C38 00159AB8 6804648E */   lw        $a0, 0x468($s3)
     /* 59C3C 00159ABC 04004010 */  beqz       $v0, .L00159AD0
     /* 59C40 00159AC0 00000000 */   nop
@@ -208,14 +208,14 @@ glabel func_00159A80
     /* 59EE0 00159D60 D409648E */  lw         $a0, 0x9D4($s3)
     /* 59EE4 00159D64 04008010 */  beqz       $a0, .L00159D78
     /* 59EE8 00159D68 00000000 */   nop
-    /* 59EEC 00159D6C 3C560F0C */  jal        func_003D58F0
+    /* 59EEC 00159D6C 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 59EF0 00159D70 00000000 */   nop
     /* 59EF4 00159D74 D40960AE */  sw         $zero, 0x9D4($s3)
   .L00159D78:
     /* 59EF8 00159D78 D809648E */  lw         $a0, 0x9D8($s3)
     /* 59EFC 00159D7C 04008010 */  beqz       $a0, .L00159D90
     /* 59F00 00159D80 00000000 */   nop
-    /* 59F04 00159D84 3C560F0C */  jal        func_003D58F0
+    /* 59F04 00159D84 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 59F08 00159D88 00000000 */   nop
     /* 59F0C 00159D8C D80960AE */  sw         $zero, 0x9D8($s3)
   .L00159D90:

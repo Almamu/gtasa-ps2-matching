@@ -31,7 +31,7 @@ glabel func_004511C0
     /* 351388 00451208 2D100002 */   daddu     $v0, $s0, $zero
     /* 35138C 0045120C 05004012 */  beqz       $s2, .L00451224
     /* 351390 00451210 2D204002 */   daddu     $a0, $s2, $zero
-    /* 351394 00451214 D4F00F0C */  jal        func_003FC350
+    /* 351394 00451214 D4F00F0C */  jal        IsTemporaryEvent__13CEventHandlerFRC6CEvent
     /* 351398 00451218 00000000 */   nop
     /* 35139C 0045121C 0E004014 */  bnez       $v0, .L00451258
     /* 3513A0 00451220 00000000 */   nop

@@ -21,7 +21,7 @@ glabel func_0028AF80
     /* 18B120 0028AFA0 3F000010 */  b          .L0028B0A0
     /* 18B124 0028AFA4 2D100000 */   daddu     $v0, $zero, $zero
   .L0028AFA8:
-    /* 18B128 0028AFA8 34410A0C */  jal        func_002904D0
+    /* 18B128 0028AFA8 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 18B12C 0028AFAC 00000000 */   nop
     /* 18B130 0028AFB0 BCE50D0C */  jal        func_003796F0
     /* 18B134 0028AFB4 1C00248E */   lw        $a0, 0x1C($s1)
@@ -69,11 +69,11 @@ glabel func_0028AF80
     /* 18B1D0 0028B050 9808040C */  jal        func_00102260
     /* 18B1D4 0028B054 00000000 */   nop
     /* 18B1D8 0028B058 2000238E */  lw         $v1, 0x20($s1)
-    /* 18B1DC 0028B05C 6700023C */  lui        $v0, %hi(D_00677EB0)
+    /* 18B1DC 0028B05C 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 18B1E0 0028B060 0400248E */  lw         $a0, 0x4($s1)
-    /* 18B1E4 0028B064 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 18B1E4 0028B064 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 18B1E8 0028B068 40190300 */  sll        $v1, $v1, 5
-    /* 18B1EC 0028B06C B01E040C */  jal        func_00107AC0
+    /* 18B1EC 0028B06C B01E040C */  jal        GetAnimation__12CAnimManagerFUiPC10CAnimBlock
     /* 18B1F0 0028B070 21284300 */   addu      $a1, $v0, $v1
     /* 18B1F4 0028B074 06004010 */  beqz       $v0, .L0028B090
     /* 18B1F8 0028B078 2D284000 */   daddu     $a1, $v0, $zero
@@ -83,7 +83,7 @@ glabel func_0028AF80
     /* 18B208 0028B088 701F040C */  jal        func_00107DC0
     /* 18B20C 0028B08C 02000624 */   addiu     $a2, $zero, 0x2
   .L0028B090:
-    /* 18B210 0028B090 3C410A0C */  jal        func_002904F0
+    /* 18B210 0028B090 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 18B214 0028B094 2D202002 */   daddu     $a0, $s1, $zero
     /* 18B218 0028B098 2D100002 */  daddu      $v0, $s0, $zero
     /* 18B21C 0028B09C 00000000 */  nop

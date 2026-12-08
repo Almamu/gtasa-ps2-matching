@@ -34,14 +34,14 @@ glabel func_00319C80
     /* 219E50 00319CD0 0000448C */  lw         $a0, 0x0($v0)
     /* 219E54 00319CD4 09008010 */  beqz       $a0, .L00319CFC
     /* 219E58 00319CD8 00000000 */   nop
-    /* 219E5C 00319CDC 3C560F0C */  jal        func_003D58F0
+    /* 219E5C 00319CDC 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 219E60 00319CE0 00000000 */   nop
     /* 219E64 00319CE4 3C0A428E */  lw         $v0, 0xA3C($s2)
-    /* 219E68 00319CE8 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 219E68 00319CE8 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 219E6C 00319CEC 21105300 */  addu       $v0, $v0, $s3
     /* 219E70 00319CF0 0000458C */  lw         $a1, 0x0($v0)
-    /* 219E74 00319CF4 A0520F0C */  jal        func_003D4A80
-    /* 219E78 00319CF8 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 219E74 00319CF4 A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 219E78 00319CF8 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
   .L00319CFC:
     /* 219E7C 00319CFC 01001026 */  addiu      $s0, $s0, 0x1
   .L00319D00:
@@ -50,7 +50,7 @@ glabel func_00319C80
     /* 219E88 00319D08 2A100202 */  slt        $v0, $s0, $v0
     /* 219E8C 00319D0C EDFF4014 */  bnez       $v0, .L00319CC4
     /* 219E90 00319D10 00000000 */   nop
-    /* 219E94 00319D14 F806040C */  jal        func_00101BE0
+    /* 219E94 00319D14 F806040C */  jal        __dla__FPv
     /* 219E98 00319D18 3C0A448E */   lw        $a0, 0xA3C($s2)
     /* 219E9C 00319D1C 3C0A40AE */  sw         $zero, 0xA3C($s2)
     /* 219EA0 00319D20 2D980000 */  daddu      $s3, $zero, $zero
@@ -61,7 +61,7 @@ glabel func_00319C80
     /* 219EAC 00319D2C 500A448C */  lw         $a0, 0xA50($v0)
     /* 219EB0 00319D30 04008010 */  beqz       $a0, .L00319D44
     /* 219EB4 00319D34 500A5024 */   addiu     $s0, $v0, 0xA50
-    /* 219EB8 00319D38 3C560F0C */  jal        func_003D58F0
+    /* 219EB8 00319D38 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 219EBC 00319D3C 00000000 */   nop
     /* 219EC0 00319D40 000000AE */  sw         $zero, 0x0($s0)
   .L00319D44:
@@ -72,7 +72,7 @@ glabel func_00319C80
     /* 219ED4 00319D54 600A448E */  lw         $a0, 0xA60($s2)
     /* 219ED8 00319D58 04008010 */  beqz       $a0, .L00319D6C
     /* 219EDC 00319D5C 00000000 */   nop
-    /* 219EE0 00319D60 3C560F0C */  jal        func_003D58F0
+    /* 219EE0 00319D60 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 219EE4 00319D64 00000000 */   nop
     /* 219EE8 00319D68 600A40AE */  sw         $zero, 0xA60($s2)
   .L00319D6C:

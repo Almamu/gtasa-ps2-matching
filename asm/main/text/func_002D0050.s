@@ -10,9 +10,9 @@
 nonmatching func_002D0050, 0xF4
 
 glabel func_002D0050
-    /* 1D01D0 002D0050 8000073C */  lui        $a3, %hi(D_007FEAE0)
+    /* 1D01D0 002D0050 8000073C */  lui        $a3, %hi(aSkidmarks__10CSkidmarks)
     /* 1D01D4 002D0054 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1D01D8 002D0058 E0EAE724 */  addiu      $a3, $a3, %lo(D_007FEAE0)
+    /* 1D01D8 002D0058 E0EAE724 */  addiu      $a3, $a3, %lo(aSkidmarks__10CSkidmarks)
     /* 1D01DC 002D005C 01000524 */  addiu      $a1, $zero, 0x1
     /* 1D01E0 002D0060 02000624 */  addiu      $a2, $zero, 0x2
     /* 1D01E4 002D0064 00000000 */  nop

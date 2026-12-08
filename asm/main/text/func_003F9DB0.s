@@ -47,7 +47,7 @@ glabel func_003F9DB0
     /* 2F9FB8 003F9E38 2CB60F0C */  jal        func_003ED8B0
     /* 2F9FBC 003F9E3C 68004424 */   addiu     $a0, $v0, 0x68
     /* 2F9FC0 003F9E40 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2F9FC4 003F9E44 3038120C */  jal        func_0048E0C0
+    /* 2F9FC4 003F9E44 3038120C */  jal        GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
     /* 2F9FC8 003F9E48 2D804000 */   daddu     $s0, $v0, $zero
     /* 2F9FCC 003F9E4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F9FD0 003F9E50 59008010 */  beqz       $a0, .L003F9FB8
@@ -73,12 +73,12 @@ glabel func_003F9DB0
     /* 2FA01C 003F9E9C B404428C */  lw         $v0, 0x4B4($v0)
     /* 2FA020 003F9EA0 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 2FA024 003F9EA4 04004424 */   addiu     $a0, $v0, 0x4
-    /* 2FA028 003F9EA8 3038120C */  jal        func_0048E0C0
+    /* 2FA028 003F9EA8 3038120C */  jal        GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
     /* 2FA02C 003F9EAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2FA030 003F9EB0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA034 003F9EB4 40008010 */  beqz       $a0, .L003F9FB8
     /* 2FA038 003F9EB8 2D284002 */   daddu     $a1, $s2, $zero
-    /* 2FA03C 003F9EBC 0C38120C */  jal        func_0048E030
+    /* 2FA03C 003F9EBC 0C38120C */  jal        AssociateWithTask__26CPedScriptedTaskRecordDataFP5CTask
     /* 2FA040 003F9EC0 00000000 */   nop
     /* 2FA044 003F9EC4 3C000010 */  b          .L003F9FB8
     /* 2FA048 003F9EC8 00000000 */   nop
@@ -110,7 +110,7 @@ glabel func_003F9DB0
     /* 2FA0AC 003F9F2C 2CB60F0C */  jal        func_003ED8B0
     /* 2FA0B0 003F9F30 68004424 */   addiu     $a0, $v0, 0x68
     /* 2FA0B4 003F9F34 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2FA0B8 003F9F38 3038120C */  jal        func_0048E0C0
+    /* 2FA0B8 003F9F38 3038120C */  jal        GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
     /* 2FA0BC 003F9F3C 2D804000 */   daddu     $s0, $v0, $zero
     /* 2FA0C0 003F9F40 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA0C4 003F9F44 1C008010 */  beqz       $a0, .L003F9FB8
@@ -136,12 +136,12 @@ glabel func_003F9DB0
     /* 2FA110 003F9F90 B404428C */  lw         $v0, 0x4B4($v0)
     /* 2FA114 003F9F94 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 2FA118 003F9F98 04004424 */   addiu     $a0, $v0, 0x4
-    /* 2FA11C 003F9F9C 3038120C */  jal        func_0048E0C0
+    /* 2FA11C 003F9F9C 3038120C */  jal        GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
     /* 2FA120 003F9FA0 2D200002 */   daddu     $a0, $s0, $zero
     /* 2FA124 003F9FA4 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA128 003F9FA8 03008010 */  beqz       $a0, .L003F9FB8
     /* 2FA12C 003F9FAC 2D284002 */   daddu     $a1, $s2, $zero
-    /* 2FA130 003F9FB0 0C38120C */  jal        func_0048E030
+    /* 2FA130 003F9FB0 0C38120C */  jal        AssociateWithTask__26CPedScriptedTaskRecordDataFP5CTask
     /* 2FA134 003F9FB4 00000000 */   nop
   .L003F9FB8:
     /* 2FA138 003F9FB8 3000BFDF */  ld         $ra, 0x30($sp)

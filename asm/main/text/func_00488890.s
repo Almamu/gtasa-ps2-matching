@@ -131,13 +131,13 @@ glabel func_00488890
     /* 388BCC 00488A4C B000A0AF */  sw         $zero, 0xB0($sp)
   .L00488A50:
     /* 388BD0 00488A50 11000012 */  beqz       $s0, .L00488A98
-    /* 388BD4 00488A54 8400043C */   lui       $a0, %hi(D_0083E660)
+    /* 388BD4 00488A54 8400043C */   lui       $a0, %hi(g_fxMan)
     /* 388BD8 00488A58 6200053C */  lui        $a1, %hi(D_00625A70)
-    /* 388BDC 00488A5C 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 388BDC 00488A5C 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 388BE0 00488A60 705AA524 */  addiu      $a1, $a1, %lo(D_00625A70)
     /* 388BE4 00488A64 B000A627 */  addiu      $a2, $sp, 0xB0
     /* 388BE8 00488A68 2D384002 */  daddu      $a3, $s2, $zero
-    /* 388BEC 00488A6C 88510F0C */  jal        func_003D4620
+    /* 388BEC 00488A6C 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 388BF0 00488A70 2D400000 */   daddu     $t0, $zero, $zero
     /* 388BF4 00488A74 2D804000 */  daddu      $s0, $v0, $zero
     /* 388BF8 00488A78 07000012 */  beqz       $s0, .L00488A98
@@ -150,13 +150,13 @@ glabel func_00488890
     /* 388C10 00488A90 EC550F0C */  jal        func_003D57B0
     /* 388C14 00488A94 2D200002 */   daddu     $a0, $s0, $zero
   .L00488A98:
-    /* 388C18 00488A98 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 388C18 00488A98 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 388C1C 00488A9C 6200053C */  lui        $a1, %hi(D_00625A80)
     /* 388C20 00488AA0 2D384002 */  daddu      $a3, $s2, $zero
-    /* 388C24 00488AA4 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 388C24 00488AA4 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 388C28 00488AA8 805AA524 */  addiu      $a1, $a1, %lo(D_00625A80)
     /* 388C2C 00488AAC B000A627 */  addiu      $a2, $sp, 0xB0
-    /* 388C30 00488AB0 88510F0C */  jal        func_003D4620
+    /* 388C30 00488AB0 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 388C34 00488AB4 2D400000 */   daddu     $t0, $zero, $zero
     /* 388C38 00488AB8 2D804000 */  daddu      $s0, $v0, $zero
     /* 388C3C 00488ABC 08000012 */  beqz       $s0, .L00488AE0

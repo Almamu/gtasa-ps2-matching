@@ -16,9 +16,9 @@ glabel func_004F4B10
     /* 3F4C9C 004F4B1C 10C5A524 */  addiu      $a1, $a1, %lo(D_0085C510)
     /* 3F4CA0 004F4B20 1000B07F */  sq         $s0, 0x10($sp)
     /* 3F4CA4 004F4B24 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 3F4CA8 004F4B28 E014868F */  lw         $a2, %gp_rel(D_0066C6D0)($gp)
-    /* 3F4CAC 004F4B2C 6C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE5C)($gp)
-    /* 3F4CB0 004F4B30 E414848F */  lw         $a0, %gp_rel(D_0066C6D4)($gp)
+    /* 3F4CA8 004F4B28 E014868F */  lw         $a2, %gp_rel(m_nCurrentTimeIndex__9CPopCycle)($gp)
+    /* 3F4CAC 004F4B2C 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
+    /* 3F4CB0 004F4B30 E414848F */  lw         $a0, %gp_rel(m_nCurrentTimeOfWeek__9CPopCycle)($gp)
     /* 3F4CB4 004F4B34 E814828F */  lw         $v0, %gp_rel(D_0066C6D8)($gp)
     /* 3F4CB8 004F4B38 80180600 */  sll        $v1, $a2, 2
     /* 3F4CBC 004F4B3C 21306600 */  addu       $a2, $v1, $a2
@@ -38,11 +38,11 @@ glabel func_004F4B10
     /* 3F4CF4 004F4B74 00008244 */  mtc1       $v0, $f0
     /* 3F4CF8 004F4B78 00000000 */  nop
     /* 3F4CFC 004F4B7C 42080246 */  mul.s      $f1, $f1, $f2
-    /* 3F4D00 004F4B80 F8E8070C */  jal        func_001FA3E0
+    /* 3F4D00 004F4B80 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 3F4D04 004F4B84 00050146 */   add.s     $f20, $f0, $f1
     /* 3F4D08 004F4B88 15004010 */  beqz       $v0, .L004F4BE0
     /* 3F4D0C 004F4B8C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3F4D10 004F4B90 4C90090C */  jal        func_00264130
+    /* 3F4D10 004F4B90 4C90090C */  jal        FindPlayerPed__Fi
     /* 3F4D14 004F4B94 00000000 */   nop
     /* 3F4D18 004F4B98 11004010 */  beqz       $v0, .L004F4BE0
     /* 3F4D1C 004F4B9C 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_004F4B10
     /* 3F4D58 004F4BD8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3F4D5C 004F4BDC 00A08244 */  mtc1       $v0, $f20
   .L004F4BE0:
-    /* 3F4D60 004F4BE0 18460B0C */  jal        func_002D1860
+    /* 3F4D60 004F4BE0 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* 3F4D64 004F4BE4 00000000 */   nop
     /* 3F4D68 004F4BE8 03004010 */  beqz       $v0, .L004F4BF8
     /* 3F4D6C 004F4BEC 00000000 */   nop

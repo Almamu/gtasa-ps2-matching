@@ -79,7 +79,7 @@ glabel func_004C32E0
     /* 3C3554 004C33D4 2B084300 */  sltu       $at, $v0, $v1
     /* 3C3558 004C33D8 32002010 */  beqz       $at, .L004C34A4
     /* 3C355C 004C33DC 2D100000 */   daddu     $v0, $zero, $zero
-    /* 3C3560 004C33E0 1073060C */  jal        func_0019CC40
+    /* 3C3560 004C33E0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C3564 004C33E4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C3568 004C33E8 2D004010 */  beqz       $v0, .L004C34A0
     /* 3C356C 004C33EC 00000000 */   nop

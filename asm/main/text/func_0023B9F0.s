@@ -176,7 +176,7 @@ glabel func_0023B9F0
     /* 13BDC0 0023BC40 0000048E */  lw         $a0, 0x0($s0)
     /* 13BDC4 0023BC44 04008010 */  beqz       $a0, .L0023BC58
     /* 13BDC8 0023BC48 00000000 */   nop
-    /* 13BDCC 0023BC4C E001040C */  jal        func_00100780
+    /* 13BDCC 0023BC4C E001040C */  jal        Free__10CMemoryMgrFPv
     /* 13BDD0 0023BC50 00000000 */   nop
     /* 13BDD4 0023BC54 000000AE */  sw         $zero, 0x0($s0)
   .L0023BC58:
@@ -231,29 +231,29 @@ glabel func_0023B9F0
     /* 13BE90 0023BD10 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
     /* 13BE94 0023BD14 27004014 */  bnez       $v0, .L0023BDB4
     /* 13BE98 0023BD18 00000000 */   nop
-    /* 13BE9C 0023BD1C 8C048293 */  lbu        $v0, %gp_rel(D_0066B67C)($gp)
+    /* 13BE9C 0023BD1C 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
     /* 13BEA0 0023BD20 24004014 */  bnez       $v0, .L0023BDB4
     /* 13BEA4 0023BD24 00000000 */   nop
     /* 13BEA8 0023BD28 3000028E */  lw         $v0, 0x30($s0)
     /* 13BEAC 0023BD2C 0C004010 */  beqz       $v0, .L0023BD60
     /* 13BEB0 0023BD30 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 13BEB4 0023BD34 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13BEB8 0023BD38 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13BEB8 0023BD38 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13BEBC 0023BD3C 00608044 */  mtc1       $zero, $f12
-    /* 13BEC0 0023BD40 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13BEC0 0023BD40 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13BEC4 0023BD44 00688244 */  mtc1       $v0, $f13
-    /* 13BEC8 0023BD48 9C03160C */  jal        func_00580E70
+    /* 13BEC8 0023BD48 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13BECC 0023BD4C 02000524 */   addiu     $a1, $zero, 0x2
     /* 13BED0 0023BD50 A4AE090C */  jal        func_0026BA90
     /* 13BED4 0023BD54 3000048E */   lw        $a0, 0x30($s0)
     /* 13BED8 0023BD58 16000010 */  b          .L0023BDB4
     /* 13BEDC 0023BD5C 300000AE */   sw        $zero, 0x30($s0)
   .L0023BD60:
-    /* 13BEE0 0023BD60 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13BEE0 0023BD60 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13BEE4 0023BD64 00608044 */  mtc1       $zero, $f12
-    /* 13BEE8 0023BD68 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13BEE8 0023BD68 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13BEEC 0023BD6C 00688244 */  mtc1       $v0, $f13
-    /* 13BEF0 0023BD70 9C03160C */  jal        func_00580E70
+    /* 13BEF0 0023BD70 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13BEF4 0023BD74 01000524 */   addiu     $a1, $zero, 0x1
     /* 13BEF8 0023BD78 800001C6 */  lwc1       $f1, 0x80($s0)
     /* 13BEFC 0023BD7C 04000424 */  addiu      $a0, $zero, 0x4
@@ -283,7 +283,7 @@ glabel func_0023B9F0
     /* 13BF54 0023BDD4 0E004284 */  lh         $v0, 0xE($v0)
     /* 13BF58 0023BDD8 A7004014 */  bnez       $v0, .L0023C078
     /* 13BF5C 0023BDDC 00000000 */   nop
-    /* 13BF60 0023BDE0 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13BF60 0023BDE0 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13BF64 0023BDE4 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13BF68 0023BDE8 23106200 */  subu       $v0, $v1, $v0
     /* 13BF6C 0023BDEC 1500412C */  sltiu      $at, $v0, 0x15
@@ -294,7 +294,7 @@ glabel func_0023B9F0
     /* 13BF80 0023BE00 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13BF84 0023BE04 9801A527 */  addiu      $a1, $sp, 0x198
     /* 13BF88 0023BE08 9801A0E7 */  swc1       $f0, 0x198($sp)
-    /* 13BF8C 0023BE0C ECAB090C */  jal        func_0026AFB0
+    /* 13BF8C 0023BE0C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13BF90 0023BE10 9C01A1E7 */   swc1      $f1, 0x19C($sp)
     /* 13BF94 0023BE14 24AB090C */  jal        func_0026AC90
     /* 13BF98 0023BE18 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -342,7 +342,7 @@ glabel func_0023B9F0
     /* 13C038 0023BEB8 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C03C 0023BEBC 9001A527 */  addiu      $a1, $sp, 0x190
     /* 13C040 0023BEC0 9001A0E7 */  swc1       $f0, 0x190($sp)
-    /* 13C044 0023BEC4 ECAB090C */  jal        func_0026AFB0
+    /* 13C044 0023BEC4 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C048 0023BEC8 9401A1E7 */   swc1      $f1, 0x194($sp)
     /* 13C04C 0023BECC 24AB090C */  jal        func_0026AC90
     /* 13C050 0023BED0 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -362,7 +362,7 @@ glabel func_0023B9F0
     /* 13C084 0023BF04 800001C6 */  lwc1       $f1, 0x80($s0)
     /* 13C088 0023BF08 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C08C 0023BF0C 8801A0E7 */  swc1       $f0, 0x188($sp)
-    /* 13C090 0023BF10 ECAB090C */  jal        func_0026AFB0
+    /* 13C090 0023BF10 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C094 0023BF14 8C01A1E7 */   swc1      $f1, 0x18C($sp)
     /* 13C098 0023BF18 24AB090C */  jal        func_0026AC90
     /* 13C09C 0023BF1C B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -390,7 +390,7 @@ glabel func_0023B9F0
     /* 13C0EC 0023BF6C 800001C6 */  lwc1       $f1, 0x80($s0)
     /* 13C0F0 0023BF70 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C0F4 0023BF74 8001A0E7 */  swc1       $f0, 0x180($sp)
-    /* 13C0F8 0023BF78 ECAB090C */  jal        func_0026AFB0
+    /* 13C0F8 0023BF78 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C0FC 0023BF7C 8401A1E7 */   swc1      $f1, 0x184($sp)
     /* 13C100 0023BF80 24AB090C */  jal        func_0026AC90
     /* 13C104 0023BF84 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -417,7 +417,7 @@ glabel func_0023B9F0
     /* 13C150 0023BFD0 800001E6 */  swc1       $f1, 0x80($s0)
     /* 13C154 0023BFD4 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C158 0023BFD8 7801A0E7 */  swc1       $f0, 0x178($sp)
-    /* 13C15C 0023BFDC ECAB090C */  jal        func_0026AFB0
+    /* 13C15C 0023BFDC ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C160 0023BFE0 7C01A1E7 */   swc1      $f1, 0x17C($sp)
     /* 13C164 0023BFE4 24AB090C */  jal        func_0026AC90
     /* 13C168 0023BFE8 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -444,7 +444,7 @@ glabel func_0023B9F0
     /* 13C1B4 0023C034 800001E6 */  swc1       $f1, 0x80($s0)
     /* 13C1B8 0023C038 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C1BC 0023C03C 7001A0E7 */  swc1       $f0, 0x170($sp)
-    /* 13C1C0 0023C040 ECAB090C */  jal        func_0026AFB0
+    /* 13C1C0 0023C040 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C1C4 0023C044 7401A1E7 */   swc1      $f1, 0x174($sp)
     /* 13C1C8 0023C048 24AB090C */  jal        func_0026AC90
     /* 13C1CC 0023C04C B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -472,7 +472,7 @@ glabel func_0023B9F0
     /* 13C218 0023C098 0A004284 */  lh         $v0, 0xA($v0)
     /* 13C21C 0023C09C 1E004014 */  bnez       $v0, .L0023C118
     /* 13C220 0023C0A0 00000000 */   nop
-    /* 13C224 0023C0A4 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C224 0023C0A4 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C228 0023C0A8 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C22C 0023C0AC 23106200 */  subu       $v0, $v1, $v0
     /* 13C230 0023C0B0 1500412C */  sltiu      $at, $v0, 0x15
@@ -508,7 +508,7 @@ glabel func_0023B9F0
     /* 13C2A0 0023C120 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C2A4 0023C124 6801A527 */  addiu      $a1, $sp, 0x168
     /* 13C2A8 0023C128 6801A0E7 */  swc1       $f0, 0x168($sp)
-    /* 13C2AC 0023C12C ECAB090C */  jal        func_0026AFB0
+    /* 13C2AC 0023C12C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C2B0 0023C130 6C01A1E7 */   swc1      $f1, 0x16C($sp)
     /* 13C2B4 0023C134 24AB090C */  jal        func_0026AC90
     /* 13C2B8 0023C138 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -647,7 +647,7 @@ glabel func_0023B9F0
     /* 13C4B0 0023C330 1A000045 */  bc1f       .L0023C39C
     /* 13C4B4 0023C334 00000000 */   nop
   .L0023C338:
-    /* 13C4B8 0023C338 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C4B8 0023C338 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C4BC 0023C33C 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C4C0 0023C340 23106200 */  subu       $v0, $v1, $v0
     /* 13C4C4 0023C344 1500412C */  sltiu      $at, $v0, 0x15
@@ -673,7 +673,7 @@ glabel func_0023B9F0
     /* 13C514 0023C394 44000010 */  b          .L0023C4A8
     /* 13C518 0023C398 7C0000E6 */   swc1      $f0, 0x7C($s0)
   .L0023C39C:
-    /* 13C51C 0023C39C 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C51C 0023C39C 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C520 0023C3A0 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C524 0023C3A4 23106200 */  subu       $v0, $v1, $v0
     /* 13C528 0023C3A8 1500412C */  sltiu      $at, $v0, 0x15
@@ -697,7 +697,7 @@ glabel func_0023B9F0
     /* 13C56C 0023C3EC 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C570 0023C3F0 6001A527 */  addiu      $a1, $sp, 0x160
     /* 13C574 0023C3F4 6001A0E7 */  swc1       $f0, 0x160($sp)
-    /* 13C578 0023C3F8 ECAB090C */  jal        func_0026AFB0
+    /* 13C578 0023C3F8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C57C 0023C3FC 6401A1E7 */   swc1      $f1, 0x164($sp)
     /* 13C580 0023C400 24AB090C */  jal        func_0026AC90
     /* 13C584 0023C404 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -717,7 +717,7 @@ glabel func_0023B9F0
     /* 13C5B8 0023C438 800001C6 */  lwc1       $f1, 0x80($s0)
     /* 13C5BC 0023C43C 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C5C0 0023C440 5801A0E7 */  swc1       $f0, 0x158($sp)
-    /* 13C5C4 0023C444 ECAB090C */  jal        func_0026AFB0
+    /* 13C5C4 0023C444 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C5C8 0023C448 5C01A1E7 */   swc1      $f1, 0x15C($sp)
     /* 13C5CC 0023C44C 24AB090C */  jal        func_0026AC90
     /* 13C5D0 0023C450 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -762,7 +762,7 @@ glabel func_0023B9F0
     /* 13C660 0023C4E0 1B000145 */  bc1t       .L0023C550
     /* 13C664 0023C4E4 00000000 */   nop
   .L0023C4E8:
-    /* 13C668 0023C4E8 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C668 0023C4E8 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C66C 0023C4EC 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C670 0023C4F0 23106200 */  subu       $v0, $v1, $v0
     /* 13C674 0023C4F4 1500412C */  sltiu      $at, $v0, 0x15
@@ -789,7 +789,7 @@ glabel func_0023B9F0
     /* 13C6C8 0023C548 43000010 */  b          .L0023C658
     /* 13C6CC 0023C54C 7C0000E6 */   swc1      $f0, 0x7C($s0)
   .L0023C550:
-    /* 13C6D0 0023C550 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C6D0 0023C550 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C6D4 0023C554 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C6D8 0023C558 23106200 */  subu       $v0, $v1, $v0
     /* 13C6DC 0023C55C 1500412C */  sltiu      $at, $v0, 0x15
@@ -812,7 +812,7 @@ glabel func_0023B9F0
     /* 13C71C 0023C59C 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C720 0023C5A0 5001A527 */  addiu      $a1, $sp, 0x150
     /* 13C724 0023C5A4 5001A0E7 */  swc1       $f0, 0x150($sp)
-    /* 13C728 0023C5A8 ECAB090C */  jal        func_0026AFB0
+    /* 13C728 0023C5A8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C72C 0023C5AC 5401A1E7 */   swc1      $f1, 0x154($sp)
     /* 13C730 0023C5B0 24AB090C */  jal        func_0026AC90
     /* 13C734 0023C5B4 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -832,7 +832,7 @@ glabel func_0023B9F0
     /* 13C768 0023C5E8 800001C6 */  lwc1       $f1, 0x80($s0)
     /* 13C76C 0023C5EC 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C770 0023C5F0 4801A0E7 */  swc1       $f0, 0x148($sp)
-    /* 13C774 0023C5F4 ECAB090C */  jal        func_0026AFB0
+    /* 13C774 0023C5F4 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C778 0023C5F8 4C01A1E7 */   swc1      $f1, 0x14C($sp)
     /* 13C77C 0023C5FC 24AB090C */  jal        func_0026AC90
     /* 13C780 0023C600 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -880,7 +880,7 @@ glabel func_0023B9F0
     /* 13C818 0023C698 1B000045 */  bc1f       .L0023C708
     /* 13C81C 0023C69C 00000000 */   nop
   .L0023C6A0:
-    /* 13C820 0023C6A0 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C820 0023C6A0 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C824 0023C6A4 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C828 0023C6A8 23106200 */  subu       $v0, $v1, $v0
     /* 13C82C 0023C6AC 1500412C */  sltiu      $at, $v0, 0x15
@@ -907,7 +907,7 @@ glabel func_0023B9F0
     /* 13C880 0023C700 43000010 */  b          .L0023C810
     /* 13C884 0023C704 800000E6 */   swc1      $f0, 0x80($s0)
   .L0023C708:
-    /* 13C888 0023C708 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C888 0023C708 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C88C 0023C70C 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C890 0023C710 23106200 */  subu       $v0, $v1, $v0
     /* 13C894 0023C714 1500412C */  sltiu      $at, $v0, 0x15
@@ -931,7 +931,7 @@ glabel func_0023B9F0
     /* 13C8D8 0023C758 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C8DC 0023C75C 4001A527 */  addiu      $a1, $sp, 0x140
     /* 13C8E0 0023C760 4001A0E7 */  swc1       $f0, 0x140($sp)
-    /* 13C8E4 0023C764 ECAB090C */  jal        func_0026AFB0
+    /* 13C8E4 0023C764 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C8E8 0023C768 4401A1E7 */   swc1      $f1, 0x144($sp)
     /* 13C8EC 0023C76C 24AB090C */  jal        func_0026AC90
     /* 13C8F0 0023C770 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -950,7 +950,7 @@ glabel func_0023B9F0
     /* 13C920 0023C7A0 800001E6 */  swc1       $f1, 0x80($s0)
     /* 13C924 0023C7A4 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13C928 0023C7A8 3801A0E7 */  swc1       $f0, 0x138($sp)
-    /* 13C92C 0023C7AC ECAB090C */  jal        func_0026AFB0
+    /* 13C92C 0023C7AC ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C930 0023C7B0 3C01A1E7 */   swc1      $f1, 0x13C($sp)
     /* 13C934 0023C7B4 24AB090C */  jal        func_0026AC90
     /* 13C938 0023C7B8 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -995,7 +995,7 @@ glabel func_0023B9F0
     /* 13C9C8 0023C848 1A000145 */  bc1t       .L0023C8B4
     /* 13C9CC 0023C84C 00000000 */   nop
   .L0023C850:
-    /* 13C9D0 0023C850 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13C9D0 0023C850 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13C9D4 0023C854 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13C9D8 0023C858 23106200 */  subu       $v0, $v1, $v0
     /* 13C9DC 0023C85C 1500412C */  sltiu      $at, $v0, 0x15
@@ -1021,7 +1021,7 @@ glabel func_0023B9F0
     /* 13CA2C 0023C8AC 42000010 */  b          .L0023C9B8
     /* 13CA30 0023C8B0 800000E6 */   swc1      $f0, 0x80($s0)
   .L0023C8B4:
-    /* 13CA34 0023C8B4 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13CA34 0023C8B4 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13CA38 0023C8B8 2007828F */  lw         $v0, %gp_rel(D_0066B910)($gp)
     /* 13CA3C 0023C8BC 23106200 */  subu       $v0, $v1, $v0
     /* 13CA40 0023C8C0 1500412C */  sltiu      $at, $v0, 0x15
@@ -1044,7 +1044,7 @@ glabel func_0023B9F0
     /* 13CA80 0023C900 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13CA84 0023C904 3001A527 */  addiu      $a1, $sp, 0x130
     /* 13CA88 0023C908 3001A0E7 */  swc1       $f0, 0x130($sp)
-    /* 13CA8C 0023C90C ECAB090C */  jal        func_0026AFB0
+    /* 13CA8C 0023C90C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13CA90 0023C910 3401A1E7 */   swc1      $f1, 0x134($sp)
     /* 13CA94 0023C914 24AB090C */  jal        func_0026AC90
     /* 13CA98 0023C918 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -1063,7 +1063,7 @@ glabel func_0023B9F0
     /* 13CAC8 0023C948 800001E6 */  swc1       $f1, 0x80($s0)
     /* 13CACC 0023C94C 7C0000C6 */  lwc1       $f0, 0x7C($s0)
     /* 13CAD0 0023C950 2801A0E7 */  swc1       $f0, 0x128($sp)
-    /* 13CAD4 0023C954 ECAB090C */  jal        func_0026AFB0
+    /* 13CAD4 0023C954 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13CAD8 0023C958 2C01A1E7 */   swc1      $f1, 0x12C($sp)
     /* 13CADC 0023C95C 24AB090C */  jal        func_0026AC90
     /* 13CAE0 0023C960 B801A427 */   addiu     $a0, $sp, 0x1B8
@@ -1216,11 +1216,11 @@ glabel func_0023B9F0
     /* 13CCEC 0023CB6C 70008314 */  bne        $a0, $v1, .L0023CD30
     /* 13CCF0 0023CB70 00000000 */   nop
     /* 13CCF4 0023CB74 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13CCF8 0023CB78 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13CCF8 0023CB78 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13CCFC 0023CB7C 00608044 */  mtc1       $zero, $f12
-    /* 13CD00 0023CB80 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13CD00 0023CB80 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13CD04 0023CB84 00688244 */  mtc1       $v0, $f13
-    /* 13CD08 0023CB88 9C03160C */  jal        func_00580E70
+    /* 13CD08 0023CB88 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13CD0C 0023CB8C 01000524 */   addiu     $a1, $zero, 0x1
     /* 13CD10 0023CB90 9A42023C */  lui        $v0, (0x429A0000 >> 16)
     /* 13CD14 0023CB94 01000724 */  addiu      $a3, $zero, 0x1
@@ -1233,7 +1233,7 @@ glabel func_0023B9F0
     /* 13CD30 0023CBB0 00708244 */  mtc1       $v0, $f14
     /* 13CD34 0023CBB4 02000624 */  addiu      $a2, $zero, 0x2
     /* 13CD38 0023CBB8 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 13CD3C 0023CBBC 1CB0140C */  jal        func_0052C070
+    /* 13CD3C 0023CBBC 1CB0140C */  jal        CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
     /* 13CD40 0023CBC0 2D48E000 */   daddu     $t1, $a3, $zero
     /* 13CD44 0023CBC4 340002A2 */  sb         $v0, 0x34($s0)
     /* 13CD48 0023CBC8 2D280000 */  daddu      $a1, $zero, $zero
@@ -1340,7 +1340,7 @@ glabel func_0023B9F0
     /* 13CEB0 0023CD30 34000382 */  lb         $v1, 0x34($s0)
     /* 13CEB4 0023CD34 82006004 */  bltz       $v1, .L0023CF40
     /* 13CEB8 0023CD38 FF006430 */   andi      $a0, $v1, 0xFF
-    /* 13CEBC 0023CD3C 80B1140C */  jal        func_0052C600
+    /* 13CEBC 0023CD3C 80B1140C */  jal        CheckForAccept__11CMenuSystemFUc
     /* 13CEC0 0023CD40 00000000 */   nop
     /* 13CEC4 0023CD44 3C160200 */  dsll32     $v0, $v0, 24
     /* 13CEC8 0023CD48 3F160200 */  dsra32     $v0, $v0, 24
@@ -1435,7 +1435,7 @@ glabel func_0023B9F0
     /* 13D004 0023CE84 34000492 */  lbu        $a0, 0x34($s0)
     /* 13D008 0023CE88 D8BA140C */  jal        func_0052EB60
     /* 13D00C 0023CE8C B000A727 */   addiu     $a3, $sp, 0xB0
-    /* 13D010 0023CE90 90B1140C */  jal        func_0052C640
+    /* 13D010 0023CE90 90B1140C */  jal        CheckForSelected__11CMenuSystemFUc
     /* 13D014 0023CE94 34000492 */   lbu       $a0, 0x34($s0)
     /* 13D018 0023CE98 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 13D01C 0023CE9C 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -1443,19 +1443,19 @@ glabel func_0023B9F0
     /* 13D024 0023CEA4 06006214 */  bne        $v1, $v0, .L0023CEC0
     /* 13D028 0023CEA8 00000000 */   nop
     /* 13D02C 0023CEAC 34000492 */  lbu        $a0, 0x34($s0)
-    /* 13D030 0023CEB0 38BC140C */  jal        func_0052F0E0
+    /* 13D030 0023CEB0 38BC140C */  jal        SetActiveMenuItem__11CMenuSystemFUcSc
     /* 13D034 0023CEB4 2D280000 */   daddu     $a1, $zero, $zero
     /* 13D038 0023CEB8 0A000010 */  b          .L0023CEE4
     /* 13D03C 0023CEBC 00000000 */   nop
   .L0023CEC0:
-    /* 13D040 0023CEC0 90B1140C */  jal        func_0052C640
+    /* 13D040 0023CEC0 90B1140C */  jal        CheckForSelected__11CMenuSystemFUc
     /* 13D044 0023CEC4 34000492 */   lbu       $a0, 0x34($s0)
     /* 13D048 0023CEC8 34000492 */  lbu        $a0, 0x34($s0)
     /* 13D04C 0023CECC 3C160200 */  dsll32     $v0, $v0, 24
     /* 13D050 0023CED0 3F160200 */  dsra32     $v0, $v0, 24
     /* 13D054 0023CED4 01004224 */  addiu      $v0, $v0, 0x1
     /* 13D058 0023CED8 3C2E0200 */  dsll32     $a1, $v0, 24
-    /* 13D05C 0023CEDC 38BC140C */  jal        func_0052F0E0
+    /* 13D05C 0023CEDC 38BC140C */  jal        SetActiveMenuItem__11CMenuSystemFUcSc
     /* 13D060 0023CEE0 3F2E0500 */   dsra32    $a1, $a1, 24
   .L0023CEE4:
     /* 13D064 0023CEE4 2D200000 */  daddu      $a0, $zero, $zero
@@ -1473,18 +1473,18 @@ glabel func_0023B9F0
     /* 13D08C 0023CF0C 0C006010 */  beqz       $v1, .L0023CF40
     /* 13D090 0023CF10 00000000 */   nop
     /* 13D094 0023CF14 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 13D098 0023CF18 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13D098 0023CF18 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13D09C 0023CF1C 00608044 */  mtc1       $zero, $f12
-    /* 13D0A0 0023CF20 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 13D0A0 0023CF20 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 13D0A4 0023CF24 00688244 */  mtc1       $v0, $f13
-    /* 13D0A8 0023CF28 9C03160C */  jal        func_00580E70
+    /* 13D0A8 0023CF28 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13D0AC 0023CF2C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 13D0B0 0023CF30 0CB1140C */  jal        func_0052C430
+    /* 13D0B0 0023CF30 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 13D0B4 0023CF34 34000492 */   lbu       $a0, 0x34($s0)
     /* 13D0B8 0023CF38 9DFF0324 */  addiu      $v1, $zero, -0x63
     /* 13D0BC 0023CF3C 340003A2 */  sb         $v1, 0x34($s0)
   .L0023CF40:
-    /* 13D0C0 0023CF40 2C09848F */  lw         $a0, %gp_rel(D_0066BB1C)($gp)
+    /* 13D0C0 0023CF40 2C09848F */  lw         $a0, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13D0C4 0023CF44 2007838F */  lw         $v1, %gp_rel(D_0066B910)($gp)
     /* 13D0C8 0023CF48 23188300 */  subu       $v1, $a0, $v1
     /* 13D0CC 0023CF4C 1500612C */  sltiu      $at, $v1, 0x15

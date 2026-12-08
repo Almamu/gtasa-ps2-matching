@@ -17,7 +17,7 @@ glabel func_002FB120
     /* 1FB2B0 002FB130 2D888000 */  daddu      $s1, $a0, $zero
     /* 1FB2B4 002FB134 0A002012 */  beqz       $s1, .L002FB160
     /* 1FB2B8 002FB138 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 1FB2BC 002FB13C E83A040C */  jal        func_0010EBA0
+    /* 1FB2BC 002FB13C E83A040C */  jal        __dt__7CMatrixFv
     /* 1FB2C0 002FB140 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1FB2C4 002FB144 3C141000 */  dsll32     $v0, $s0, 16
     /* 1FB2C8 002FB148 3F140200 */  dsra32     $v0, $v0, 16

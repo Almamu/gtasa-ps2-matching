@@ -17,11 +17,11 @@ glabel func_004C12E0
     /* 3C1470 004C12F0 4C05130C */  jal        GetPlayerMotionGroupToLoad__8CClothesFv
     /* 3C1474 004C12F4 0000B07F */   sq        $s0, 0x0($sp)
     /* 3C1478 004C12F8 2D904000 */  daddu      $s2, $v0, $zero
-    /* 3C147C 004C12FC 741E040C */  jal        func_001079D0
+    /* 3C147C 004C12FC 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3C1480 004C1300 D0CF8427 */   addiu     $a0, $gp, %gp_rel(D_006681C0)
     /* 3C1484 004C1304 6200043C */  lui        $a0, %hi(D_00626268)
     /* 3C1488 004C1308 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3C148C 004C130C 741E040C */  jal        func_001079D0
+    /* 3C148C 004C130C 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3C1490 004C1310 68628424 */   addiu     $a0, $a0, %lo(D_00626268)
     /* 3C1494 004C1314 2D804000 */  daddu      $s0, $v0, $zero
     /* 3C1498 004C1318 37000224 */  addiu      $v0, $zero, 0x37
@@ -29,7 +29,7 @@ glabel func_004C12E0
     /* 3C14A0 004C1320 414B2426 */   addiu     $a0, $s1, 0x4B41
     /* 3C14A4 004C1324 44050B0C */  jal        func_002C1510
     /* 3C14A8 004C1328 48000524 */   addiu     $a1, $zero, 0x48
-    /* 3C14AC 004C132C 5C1D0B0C */  jal        func_002C7570
+    /* 3C14AC 004C132C 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3C14B0 004C1330 414B0426 */   addiu     $a0, $s0, 0x4B41
     /* 3C14B4 004C1334 10000010 */  b          .L004C1378
     /* 3C14B8 004C1338 00000000 */   nop
@@ -40,15 +40,15 @@ glabel func_004C12E0
     /* 3C14C8 004C1348 414B0426 */   addiu     $a0, $s0, 0x4B41
     /* 3C14CC 004C134C 44050B0C */  jal        func_002C1510
     /* 3C14D0 004C1350 48000524 */   addiu     $a1, $zero, 0x48
-    /* 3C14D4 004C1354 5C1D0B0C */  jal        func_002C7570
+    /* 3C14D4 004C1354 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3C14D8 004C1358 414B2426 */   addiu     $a0, $s1, 0x4B41
     /* 3C14DC 004C135C 06000010 */  b          .L004C1378
     /* 3C14E0 004C1360 00000000 */   nop
     /* 3C14E4 004C1364 00000000 */  nop
   .L004C1368:
-    /* 3C14E8 004C1368 5C1D0B0C */  jal        func_002C7570
+    /* 3C14E8 004C1368 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3C14EC 004C136C 414B0426 */   addiu     $a0, $s0, 0x4B41
-    /* 3C14F0 004C1370 5C1D0B0C */  jal        func_002C7570
+    /* 3C14F0 004C1370 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3C14F4 004C1374 414B2426 */   addiu     $a0, $s1, 0x4B41
   .L004C1378:
     /* 3C14F8 004C1378 3000BFDF */  ld         $ra, 0x30($sp)

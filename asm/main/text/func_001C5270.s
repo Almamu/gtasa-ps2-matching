@@ -35,7 +35,7 @@ glabel func_001C5270
     /* C5444 001C52C4 4AD82290 */  lbu        $v0, %lo(D_0088D84A)($at)
     /* C5448 001C52C8 15004010 */  beqz       $v0, .L001C5320
     /* C544C 001C52CC 00000000 */   nop
-    /* C5450 001C52D0 D240150C */  jal        func_00550348
+    /* C5450 001C52D0 D240150C */  jal        rand
     /* C5454 001C52D4 00000000 */   nop
     /* C5458 001C52D8 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* C545C 001C52DC 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -56,7 +56,7 @@ glabel func_001C5270
     /* C5498 001C5318 E9000010 */  b          .L001C56C0
     /* C549C 001C531C FFFF0224 */   addiu     $v0, $zero, -0x1
   .L001C5320:
-    /* C54A0 001C5320 D240150C */  jal        func_00550348
+    /* C54A0 001C5320 D240150C */  jal        rand
     /* C54A4 001C5324 00000000 */   nop
     /* C54A8 001C5328 00088244 */  mtc1       $v0, $f1
     /* C54AC 001C532C 1C1583C7 */  lwc1       $f3, %gp_rel(D_0066C70C)($gp)
@@ -120,14 +120,14 @@ glabel func_001C5270
     /* C5588 001C5408 89004010 */  beqz       $v0, .L001C5630
     /* C558C 001C540C 00000000 */   nop
   .L001C5410:
-    /* C5590 001C5410 3C038293 */  lbu        $v0, %gp_rel(D_0066B52C)($gp)
+    /* C5590 001C5410 3C038293 */  lbu        $v0, %gp_rel(m_bDontCreateRandomGangMembers__11CPopulation)($gp)
     /* C5594 001C5414 04004010 */  beqz       $v0, .L001C5428
     /* C5598 001C5418 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* C559C 001C541C A8000010 */  b          .L001C56C0
     /* C55A0 001C5420 00000000 */   nop
     /* C55A4 001C5424 00000000 */  nop
   .L001C5428:
-    /* C55A8 001C5428 EC14888F */  lw         $t0, %gp_rel(D_0066C6DC)($gp)
+    /* C55A8 001C5428 EC14888F */  lw         $t0, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* C55AC 001C542C 2D880000 */  daddu      $s1, $zero, $zero
     /* C55B0 001C5430 2D800000 */  daddu      $s0, $zero, $zero
     /* C55B4 001C5434 2D480000 */  daddu      $t1, $zero, $zero
@@ -151,7 +151,7 @@ glabel func_001C5270
     /* C55F8 001C5478 91000010 */  b          .L001C56C0
     /* C55FC 001C547C 00000000 */   nop
   .L001C5480:
-    /* C5600 001C5480 D240150C */  jal        func_00550348
+    /* C5600 001C5480 D240150C */  jal        rand
     /* C5604 001C5484 00000000 */   nop
     /* C5608 001C5488 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* C560C 001C548C 00088344 */  mtc1       $v1, $f1
@@ -159,7 +159,7 @@ glabel func_001C5270
     /* C5614 001C5494 00008244 */  mtc1       $v0, $f0
     /* C5618 001C5498 00000000 */  nop
     /* C561C 001C549C 60088046 */  cvt.s.w    $f1, $f1
-    /* C5620 001C54A0 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* C5620 001C54A0 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* C5624 001C54A4 43080046 */  div.s      $f1, $f1, $f0
     /* C5628 001C54A8 00006290 */  lbu        $v0, 0x0($v1)
     /* C562C 001C54AC 00009144 */  mtc1       $s1, $f0
@@ -187,7 +187,7 @@ glabel func_001C5270
     /* C567C 001C54FC 2BD82290 */  lbu        $v0, %lo(D_0088D82B)($at)
     /* C5680 001C5500 11004010 */  beqz       $v0, .L001C5548
     /* C5684 001C5504 00000000 */   nop
-    /* C5688 001C5508 D240150C */  jal        func_00550348
+    /* C5688 001C5508 D240150C */  jal        rand
     /* C568C 001C550C 00000000 */   nop
     /* C5690 001C5510 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* C5694 001C5514 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -224,7 +224,7 @@ glabel func_001C5270
     /* C5708 001C5588 21804300 */  addu       $s0, $v0, $v1
     /* C570C 001C558C 00000000 */  nop
   .L001C5590:
-    /* C5710 001C5590 D240150C */  jal        func_00550348
+    /* C5710 001C5590 D240150C */  jal        rand
     /* C5714 001C5594 00000000 */   nop
     /* C5718 001C5598 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* C571C 001C559C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -274,11 +274,11 @@ glabel func_001C5270
     /* C57C4 001C5644 34200046 */  c.lt.s     $f4, $f0
     /* C57C8 001C5648 0D000045 */  bc1f       .L001C5680
     /* C57CC 001C564C 00000000 */   nop
-    /* C57D0 001C5650 B488140C */  jal        func_005222D0
+    /* C57D0 001C5650 B488140C */  jal        GangWarFightingGoingOn__9CGangWarsFv
     /* C57D4 001C5654 00000000 */   nop
     /* C57D8 001C5658 17004014 */  bnez       $v0, .L001C56B8
     /* C57DC 001C565C 00000000 */   nop
-    /* C57E0 001C5660 44038293 */  lbu        $v0, %gp_rel(D_0066B534)($gp)
+    /* C57E0 001C5660 44038293 */  lbu        $v0, %gp_rel(m_bDontCreateRandomCops__11CPopulation)($gp)
     /* C57E4 001C5664 14004014 */  bnez       $v0, .L001C56B8
     /* C57E8 001C5668 0D000224 */   addiu     $v0, $zero, 0xD
     /* C57EC 001C566C 2D200000 */  daddu      $a0, $zero, $zero

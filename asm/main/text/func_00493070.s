@@ -89,7 +89,7 @@ glabel func_00493070
     /* 3932FC 0049317C F07C100C */  jal        func_0041F3C0
     /* 393300 00493180 5000A427 */   addiu     $a0, $sp, 0x50
     /* 393304 00493184 2000318E */  lw         $s1, 0x20($s1)
-    /* 393308 00493188 4C90090C */  jal        func_00264130
+    /* 393308 00493188 4C90090C */  jal        FindPlayerPed__Fi
     /* 39330C 0049318C 2D200000 */   daddu     $a0, $zero, $zero
     /* 393310 00493190 17002216 */  bne        $s1, $v0, .L004931F0
     /* 393314 00493194 30000424 */   addiu     $a0, $zero, 0x30
@@ -97,7 +97,7 @@ glabel func_00493070
     /* 39331C 0049319C 00000000 */   nop
     /* 393320 004931A0 0F004010 */  beqz       $v0, .L004931E0
     /* 393324 004931A4 2D884000 */   daddu     $s1, $v0, $zero
-    /* 393328 004931A8 4C90090C */  jal        func_00264130
+    /* 393328 004931A8 4C90090C */  jal        FindPlayerPed__Fi
     /* 39332C 004931AC 2D200000 */   daddu     $a0, $zero, $zero
     /* 393330 004931B0 1400438C */  lw         $v1, 0x14($v0)
     /* 393334 004931B4 02006010 */  beqz       $v1, .L004931C0
@@ -128,7 +128,7 @@ glabel func_00493070
     /* 39338C 0049320C 0C000726 */  addiu      $a3, $s0, 0xC
     /* 393390 00493210 5000A627 */  addiu      $a2, $sp, 0x50
     /* 393394 00493214 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 393398 00493218 7440120C */  jal        func_004901D0
+    /* 393398 00493218 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 39339C 0049321C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3933A0 00493220 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3933A4 00493224 9800A427 */  addiu      $a0, $sp, 0x98

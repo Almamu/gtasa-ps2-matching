@@ -40,7 +40,7 @@ glabel func_003C1758
     /* 2C1944 003C17C4 31010524 */  addiu      $a1, $zero, 0x131
     /* 2C1948 003C17C8 2D300000 */  daddu      $a2, $zero, $zero
     /* 2C194C 003C17CC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 2C1950 003C17D0 36E70D0C */  jal        func_00379CD8
+    /* 2C1950 003C17D0 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 2C1954 003C17D4 2D400000 */   daddu     $t0, $zero, $zero
     /* 2C1958 003C17D8 2D300000 */  daddu      $a2, $zero, $zero
     /* 2C195C 003C17DC 2D380000 */  daddu      $a3, $zero, $zero

@@ -55,7 +55,7 @@ glabel func_00899080
     /* B7A4 00899124 00010624 */   addiu     $a2, $zero, 0x100
     /* B7A8 00899128 C000A427 */  addiu      $a0, $sp, 0xC0
     /* B7AC 0089912C 60F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A350)
-    /* B7B0 00899130 2A44150C */  jal        func_005510A8
+    /* B7B0 00899130 2A44150C */  jal        sscanf
     /* B7B4 00899134 4000A627 */   addiu     $a2, $sp, 0x40
   .L00899138:
     /* B7B8 00899138 2D204002 */  daddu      $a0, $s2, $zero
@@ -68,7 +68,7 @@ glabel func_00899080
     /* B7D4 00899154 00010624 */   addiu     $a2, $zero, 0x100
     /* B7D8 00899158 C000A427 */  addiu      $a0, $sp, 0xC0
     /* B7DC 0089915C 64F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A354)
-    /* B7E0 00899160 2A44150C */  jal        func_005510A8
+    /* B7E0 00899160 2A44150C */  jal        sscanf
     /* B7E4 00899164 4000A627 */   addiu     $a2, $sp, 0x40
     /* B7E8 00899168 8A00053C */  lui        $a1, %hi(D_008A26C0)
     /* B7EC 0089916C 4000A427 */  addiu      $a0, $sp, 0x40

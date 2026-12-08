@@ -130,22 +130,22 @@ glabel func_0012D090
     /* 2D3CC 0012D24C 0C0040A2 */   sb        $zero, 0xC($s2)
   .L0012D250:
     /* 2D3D0 0012D250 01000824 */  addiu      $t0, $zero, 0x1
-    /* 2D3D4 0012D254 900988A3 */  sb         $t0, %gp_rel(D_0066BB80)($gp)
+    /* 2D3D4 0012D254 900988A3 */  sb         $t0, %gp_rel(bIncludeDeadPeds__6CWorld)($gp)
     /* 2D3D8 0012D258 5001A427 */  addiu      $a0, $sp, 0x150
-    /* 2D3DC 0012D25C 940988A3 */  sb         $t0, %gp_rel(D_0066BB84)($gp)
+    /* 2D3DC 0012D25C 940988A3 */  sb         $t0, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 2D3E0 0012D260 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 2D3E4 0012D264 980988A3 */  sb         $t0, %gp_rel(D_0066BB88)($gp)
+    /* 2D3E4 0012D264 980988A3 */  sb         $t0, %gp_rel(bIncludeBikers__6CWorld)($gp)
     /* 2D3E8 0012D268 B000A627 */  addiu      $a2, $sp, 0xB0
     /* 2D3EC 0012D26C 0400428E */  lw         $v0, 0x4($s2)
     /* 2D3F0 0012D270 5C01A727 */  addiu      $a3, $sp, 0x15C
     /* 2D3F4 0012D274 2D480001 */  daddu      $t1, $t0, $zero
     /* 2D3F8 0012D278 2D500001 */  daddu      $t2, $t0, $zero
     /* 2D3FC 0012D27C 2D580001 */  daddu      $t3, $t0, $zero
-    /* 2D400 0012D280 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 2D400 0012D280 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 2D404 0012D284 0000A8FF */  sd         $t0, 0x0($sp)
     /* 2D408 0012D288 0800A0FF */  sd         $zero, 0x8($sp)
     /* 2D40C 0012D28C 1000A0FF */  sd         $zero, 0x10($sp)
-    /* 2D410 0012D290 90FE090C */  jal        func_0027FA40
+    /* 2D410 0012D290 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 2D414 0012D294 1800A8FF */   sd        $t0, 0x18($sp)
     /* 2D418 0012D298 53034010 */  beqz       $v0, .L0012DFE8
     /* 2D41C 0012D29C 00000000 */   nop
@@ -246,7 +246,7 @@ glabel func_0012D090
     /* 2D584 0012D404 22006214 */  bne        $v1, $v0, .L0012D490
     /* 2D588 0012D408 00000000 */   nop
     /* 2D58C 0012D40C 1800248E */  lw         $a0, 0x18($s1)
-    /* 2D590 0012D410 5C09040C */  jal        func_00102570
+    /* 2D590 0012D410 5C09040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClumpUi
     /* 2D594 0012D414 00080524 */   addiu     $a1, $zero, 0x800
     /* 2D598 0012D418 09004010 */  beqz       $v0, .L0012D440
     /* 2D59C 0012D41C 00000000 */   nop
@@ -1041,11 +1041,11 @@ glabel func_0012D090
     /* 2E118 0012DF98 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 2E11C 0012DF9C 00108344 */  mtc1       $v1, $f2
     /* 2E120 0012DFA0 DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
-    /* 2E124 0012DFA4 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 2E124 0012DFA4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 2E128 0012DFA8 D300A693 */  lbu        $a2, 0xD3($sp)
     /* 2E12C 0012DFAC 02100046 */  mul.s      $f0, $f2, $f0
     /* 2E130 0012DFB0 5C01A58F */  lw         $a1, 0x15C($sp)
-    /* 2E134 0012DFB4 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 2E134 0012DFB4 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 2E138 0012DFB8 B000A727 */  addiu      $a3, $sp, 0xB0
     /* 2E13C 0012DFBC 00088244 */  mtc1       $v0, $f1
     /* 2E140 0012DFC0 00000000 */  nop
@@ -1060,11 +1060,11 @@ glabel func_0012D090
     /* 2E160 0012DFE0 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 2E164 0012DFE4 00000000 */  nop
   .L0012DFE8:
-    /* 2E168 0012DFE8 900980A3 */  sb         $zero, %gp_rel(D_0066BB80)($gp)
-    /* 2E16C 0012DFEC 940980A3 */  sb         $zero, %gp_rel(D_0066BB84)($gp)
+    /* 2E168 0012DFE8 900980A3 */  sb         $zero, %gp_rel(bIncludeDeadPeds__6CWorld)($gp)
+    /* 2E16C 0012DFEC 940980A3 */  sb         $zero, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 2E170 0012DFF0 22000324 */  addiu      $v1, $zero, 0x22
-    /* 2E174 0012DFF4 980980A3 */  sb         $zero, %gp_rel(D_0066BB88)($gp)
-    /* 2E178 0012DFF8 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 2E174 0012DFF4 980980A3 */  sb         $zero, %gp_rel(bIncludeBikers__6CWorld)($gp)
+    /* 2E178 0012DFF8 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 2E17C 0012DFFC 0000448E */  lw         $a0, 0x0($s2)
     /* 2E180 0012E000 19008314 */  bne        $a0, $v1, .L0012E068
     /* 2E184 0012E004 00000000 */   nop

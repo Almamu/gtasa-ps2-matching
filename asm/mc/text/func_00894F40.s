@@ -62,7 +62,7 @@ glabel func_00894F40
     /* 7684 00895004 2039220C */  jal        func_0088E480
     /* 7688 00895008 60000524 */   addiu     $a1, $zero, 0x60
     /* 768C 0089500C 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 7690 00895010 E83A040C */  jal        func_0010EBA0
+    /* 7690 00895010 E83A040C */  jal        __dt__7CMatrixFv
     /* 7694 00895014 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 7698 00895018 1000BFDF */  ld         $ra, 0x10($sp)
     /* 769C 0089501C 01000224 */  addiu      $v0, $zero, 0x1

@@ -11,9 +11,9 @@ nonmatching func_0043D750, 0x11C
 
 glabel func_0043D750
     /* 33D8D0 0043D750 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 33D8D4 0043D754 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 33D8D4 0043D754 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 33D8D8 0043D758 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 33D8DC 0043D75C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 33D8DC 0043D75C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 33D8E0 0043D760 2000B27F */  sq         $s2, 0x20($sp)
     /* 33D8E4 0043D764 05000224 */  addiu      $v0, $zero, 0x5
     /* 33D8E8 0043D768 1000B17F */  sq         $s1, 0x10($sp)

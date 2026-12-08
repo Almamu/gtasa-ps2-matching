@@ -36,9 +36,9 @@ glabel func_00437A90
     /* 337C6C 00437AEC 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 337C70 00437AF0 74010624 */   addiu     $a2, $zero, 0x174
     /* 337C74 00437AF4 0C0022AE */  sw         $v0, 0xC($s1)
-    /* 337C78 00437AF8 4300053C */  lui        $a1, %hi(func_00437B20)
+    /* 337C78 00437AF8 4300053C */  lui        $a1, %hi(FinishAnimCarShuffleCB__21CTaskSimpleCarShuffleFP21CAnimBlendAssociationPv)
     /* 337C7C 00437AFC 0C00248E */  lw         $a0, 0xC($s1)
-    /* 337C80 00437B00 207BA524 */  addiu      $a1, $a1, %lo(func_00437B20)
+    /* 337C80 00437B00 207BA524 */  addiu      $a1, $a1, %lo(FinishAnimCarShuffleCB__21CTaskSimpleCarShuffleFP21CAnimBlendAssociationPv)
     /* 337C84 00437B04 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 337C88 00437B08 2D302002 */   daddu     $a2, $s1, $zero
     /* 337C8C 00437B0C 2000BFDF */  ld         $ra, 0x20($sp)

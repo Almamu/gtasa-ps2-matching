@@ -36,7 +36,7 @@ glabel func_001C9DF0
     /* C9FCC 001C9E4C 9400B627 */  addiu      $s6, $sp, 0x94
   .L001C9E50:
     /* C9FD0 001C9E50 0000308E */  lw         $s0, 0x0($s1)
-    /* C9FD4 001C9E54 BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* C9FD4 001C9E54 BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* C9FD8 001C9E58 2C000396 */  lhu        $v1, 0x2C($s0)
     /* C9FDC 001C9E5C 5A006410 */  beq        $v1, $a0, .L001C9FC8
     /* C9FE0 001C9E60 0400318E */   lw        $s1, 0x4($s1)

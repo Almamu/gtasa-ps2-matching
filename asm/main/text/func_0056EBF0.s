@@ -56,7 +56,7 @@ glabel func_0056EBF0
     /* 46EE10 0056EC90 04006524 */   addiu     $a1, $v1, 0x4
     /* 46EE14 0056EC94 30004524 */  addiu      $a1, $v0, 0x30
   .L0056EC98:
-    /* 46EE18 0056EC98 ACA8150C */  jal        func_0056A2B0
+    /* 46EE18 0056EC98 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 46EE1C 0056EC9C 2D202002 */   daddu     $a0, $s1, $zero
     /* 46EE20 0056ECA0 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
     /* 46EE24 0056ECA4 003F033C */  lui        $v1, (0x3F000000 >> 16)
@@ -143,7 +143,7 @@ glabel func_0056EBF0
     /* 46EF44 0056EDC4 70EE150C */  jal        func_0057B9C0
     /* 46EF48 0056EDC8 2D284002 */   daddu     $a1, $s2, $zero
     /* 46EF4C 0056EDCC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 46EF50 0056EDD0 ACA8150C */  jal        func_0056A2B0
+    /* 46EF50 0056EDD0 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 46EF54 0056EDD4 5000A527 */   addiu     $a1, $sp, 0x50
     /* 46EF58 0056EDD8 09000010 */  b          .L0056EE00
     /* 46EF5C 0056EDDC 00000000 */   nop
@@ -154,7 +154,7 @@ glabel func_0056EBF0
     /* 46EF6C 0056EDEC 04006524 */   addiu     $a1, $v1, 0x4
     /* 46EF70 0056EDF0 30004524 */  addiu      $a1, $v0, 0x30
   .L0056EDF4:
-    /* 46EF74 0056EDF4 ACA8150C */  jal        func_0056A2B0
+    /* 46EF74 0056EDF4 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 46EF78 0056EDF8 2D202002 */   daddu     $a0, $s1, $zero
     /* 46EF7C 0056EDFC 00000000 */  nop
   .L0056EE00:

@@ -29,7 +29,7 @@ glabel func_001C56E0
     /* C58A0 001C5720 40180300 */  sll        $v1, $v1, 1
     /* C58A4 001C5724 21804300 */  addu       $s0, $v0, $v1
   .L001C5728:
-    /* C58A8 001C5728 D240150C */  jal        func_00550348
+    /* C58A8 001C5728 D240150C */  jal        rand
     /* C58AC 001C572C 00003386 */   lh        $s3, 0x0($s1)
     /* C58B0 001C5730 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* C58B4 001C5734 7C00043C */  lui        $a0, %hi(D_007C3D70)

@@ -144,11 +144,11 @@ glabel func_001D8F80
     /* D92DC 001D915C C20300A2 */   sb        $zero, 0x3C2($s0)
   .L001D9160:
     /* D92E0 001D9160 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* D92E4 001D9164 B48F090C */  jal        func_00263ED0
+    /* D92E4 001D9164 B48F090C */  jal        FindPlayerVehicle__Fib
     /* D92E8 001D9168 2D280000 */   daddu     $a1, $zero, $zero
     /* D92EC 001D916C 38004010 */  beqz       $v0, .L001D9250
     /* D92F0 001D9170 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* D92F4 001D9174 B48F090C */  jal        func_00263ED0
+    /* D92F4 001D9174 B48F090C */  jal        FindPlayerVehicle__Fib
     /* D92F8 001D9178 2D280000 */   daddu     $a1, $zero, $zero
     /* D92FC 001D917C 44004224 */  addiu      $v0, $v0, 0x44
     /* D9300 001D9180 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -212,17 +212,17 @@ glabel func_001D8F80
     /* D93D4 001D9254 00000000 */  nop
   .L001D9258:
     /* D93D8 001D9258 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* D93DC 001D925C B48F090C */  jal        func_00263ED0
+    /* D93DC 001D925C B48F090C */  jal        FindPlayerVehicle__Fib
     /* D93E0 001D9260 2D280000 */   daddu     $a1, $zero, $zero
     /* D93E4 001D9264 1C004010 */  beqz       $v0, .L001D92D8
     /* D93E8 001D9268 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* D93EC 001D926C B48F090C */  jal        func_00263ED0
+    /* D93EC 001D926C B48F090C */  jal        FindPlayerVehicle__Fib
     /* D93F0 001D9270 2D280000 */   daddu     $a1, $zero, $zero
     /* D93F4 001D9274 04AF050C */  jal        func_0016BC10
     /* D93F8 001D9278 2D204000 */   daddu     $a0, $v0, $zero
     /* D93FC 001D927C 16004014 */  bnez       $v0, .L001D92D8
     /* D9400 001D9280 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* D9404 001D9284 B48F090C */  jal        func_00263ED0
+    /* D9404 001D9284 B48F090C */  jal        FindPlayerVehicle__Fib
     /* D9408 001D9288 2D280000 */   daddu     $a1, $zero, $zero
     /* D940C 001D928C 44004324 */  addiu      $v1, $v0, 0x44
     /* D9410 001D9290 000062C4 */  lwc1       $f2, 0x0($v1)

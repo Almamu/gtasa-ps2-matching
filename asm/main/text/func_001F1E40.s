@@ -63,7 +63,7 @@ glabel func_001F1E40
     /* F2084 001F1F04 14050624 */   addiu     $a2, $zero, 0x514
     /* F2088 001F1F08 DCCC080C */  jal        func_00233370
     /* F208C 001F1F0C 2D200002 */   daddu     $a0, $s0, $zero
-    /* F2090 001F1F10 58D3070C */  jal        func_001F4D60
+    /* F2090 001F1F10 58D3070C */  jal        ClearScriptRoadBlocks__11CRoadBlocksFv
     /* F2094 001F1F14 00000000 */   nop
     /* F2098 001F1F18 1000BFDF */  ld         $ra, 0x10($sp)
     /* F209C 001F1F1C 0000B07B */  lq         $s0, 0x0($sp)

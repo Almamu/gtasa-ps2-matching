@@ -124,7 +124,7 @@ glabel func_004939C0
     /* 393CDC 00493B5C E000A627 */  addiu      $a2, $sp, 0xE0
     /* 393CE0 00493B60 0C004726 */  addiu      $a3, $s2, 0xC
     /* 393CE4 00493B64 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 393CE8 00493B68 7440120C */  jal        func_004901D0
+    /* 393CE8 00493B68 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 393CEC 00493B6C 2D480000 */   daddu     $t1, $zero, $zero
     /* 393CF0 00493B70 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 393CF4 00493B74 2D20C002 */  daddu      $a0, $s6, $zero
@@ -173,7 +173,7 @@ glabel func_004939C0
     /* 393D90 00493C10 B000A627 */  addiu      $a2, $sp, 0xB0
     /* 393D94 00493C14 0C004726 */  addiu      $a3, $s2, 0xC
     /* 393D98 00493C18 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 393D9C 00493C1C 7440120C */  jal        func_004901D0
+    /* 393D9C 00493C1C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 393DA0 00493C20 2D480000 */   daddu     $t1, $zero, $zero
     /* 393DA4 00493C24 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 393DA8 00493C28 2D20C002 */  daddu      $a0, $s6, $zero
@@ -204,7 +204,7 @@ glabel func_004939C0
     /* 393E08 00493C88 8000A627 */  addiu      $a2, $sp, 0x80
     /* 393E0C 00493C8C 0C004726 */  addiu      $a3, $s2, 0xC
     /* 393E10 00493C90 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 393E14 00493C94 7440120C */  jal        func_004901D0
+    /* 393E14 00493C94 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 393E18 00493C98 2D480000 */   daddu     $t1, $zero, $zero
     /* 393E1C 00493C9C 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 393E20 00493CA0 2D20C002 */  daddu      $a0, $s6, $zero

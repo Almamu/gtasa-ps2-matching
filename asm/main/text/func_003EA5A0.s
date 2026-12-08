@@ -30,13 +30,13 @@ glabel func_003EA5A0
     /* 2EA764 003EA5E4 1400648E */  lw         $a0, 0x14($s3)
     /* 2EA768 003EA5E8 03008010 */  beqz       $a0, .L003EA5F8
     /* 2EA76C 003EA5EC 14006526 */   addiu     $a1, $s3, 0x14
-    /* 2EA770 003EA5F0 74AE0B0C */  jal        func_002EB9D0
+    /* 2EA770 003EA5F0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2EA774 003EA5F4 00000000 */   nop
   .L003EA5F8:
     /* 2EA778 003EA5F8 1800648E */  lw         $a0, 0x18($s3)
     /* 2EA77C 003EA5FC 04008010 */  beqz       $a0, .L003EA610
     /* 2EA780 003EA600 2D106002 */   daddu     $v0, $s3, $zero
-    /* 2EA784 003EA604 74AE0B0C */  jal        func_002EB9D0
+    /* 2EA784 003EA604 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2EA788 003EA608 18006526 */   addiu     $a1, $s3, 0x18
     /* 2EA78C 003EA60C 2D106002 */  daddu      $v0, $s3, $zero
   .L003EA610:

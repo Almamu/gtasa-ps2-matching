@@ -59,7 +59,7 @@ glabel func_00592C20
     /* 492E50 00592CD0 11000010 */  b          .L00592D18
     /* 492E54 00592CD4 00000000 */   nop
   .L00592CD8:
-    /* 492E58 00592CD8 D240150C */  jal        func_00550348
+    /* 492E58 00592CD8 D240150C */  jal        rand
     /* 492E5C 00592CDC 00000000 */   nop
     /* 492E60 00592CE0 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 492E64 00592CE4 00088344 */  mtc1       $v1, $f1
@@ -108,7 +108,7 @@ glabel func_00592C20
     /* 492F00 00592D80 07004016 */  bnez       $s2, .L00592DA0
     /* 492F04 00592D84 6500053C */   lui       $a1, %hi(D_0064A580)
     /* 492F08 00592D88 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 492F0C 00592D8C 0444150C */  jal        func_00551010
+    /* 492F0C 00592D8C 0444150C */  jal        sprintf
     /* 492F10 00592D90 80A5A524 */   addiu     $a1, $a1, %lo(D_0064A580)
     /* 492F14 00592D94 08000010 */  b          .L00592DB8
     /* 492F18 00592D98 00000000 */   nop
@@ -117,12 +117,12 @@ glabel func_00592C20
     /* 492F20 00592DA0 00000692 */  lbu        $a2, 0x0($s0)
     /* 492F24 00592DA4 6500053C */  lui        $a1, %hi(D_0064A590)
     /* 492F28 00592DA8 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 492F2C 00592DAC 0444150C */  jal        func_00551010
+    /* 492F2C 00592DAC 0444150C */  jal        sprintf
     /* 492F30 00592DB0 90A5A524 */   addiu     $a1, $a1, %lo(D_0064A590)
     /* 492F34 00592DB4 00000000 */  nop
   .L00592DB8:
     /* 492F38 00592DB8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 492F3C 00592DBC 24C20A0C */  jal        func_002B0890
+    /* 492F3C 00592DBC 24C20A0C */  jal        SetTexture__9CSprite2dFPc
     /* 492F40 00592DC0 6000A527 */   addiu     $a1, $sp, 0x60
     /* 492F44 00592DC4 01005226 */  addiu      $s2, $s2, 0x1
     /* 492F48 00592DC8 01001026 */  addiu      $s0, $s0, 0x1
@@ -131,7 +131,7 @@ glabel func_00592C20
     /* 492F54 00592DD4 04007326 */   addiu     $s3, $s3, 0x4
     /* 492F58 00592DD8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 492F5C 00592DDC 00000000 */   nop
-    /* 492F60 00592DE0 2C050C0C */  jal        func_003014B0
+    /* 492F60 00592DE0 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 492F64 00592DE4 2D202002 */   daddu     $a0, $s1, $zero
     /* 492F68 00592DE8 A8030C0C */  jal        func_00300EA0
     /* 492F6C 00592DEC 2D202002 */   daddu     $a0, $s1, $zero

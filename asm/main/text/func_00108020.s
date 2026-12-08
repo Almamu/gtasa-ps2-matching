@@ -32,7 +32,7 @@ glabel BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 81EC 0010806C 2D900000 */  daddu      $s2, $zero, $zero
     /* 81F0 00108070 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 81F4 00108074 2D880000 */  daddu      $s1, $zero, $zero
-    /* 81F8 00108078 C800868F */  lw         $a2, %gp_rel(D_0066B2B8)($gp)
+    /* 81F8 00108078 C800868F */  lw         $a2, %gp_rel(ClumpOffset)($gp)
     /* 81FC 0010807C 06650046 */  mov.s      $f20, $f12
     /* 8200 00108080 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
     /* 8204 00108084 21308600 */  addu       $a2, $a0, $a2
@@ -153,7 +153,7 @@ glabel BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 83A8 00108228 80180300 */  sll        $v1, $v1, 2
     /* 83AC 0010822C 202E040C */  jal        func_0010B880
     /* 83B0 00108230 21204300 */   addu      $a0, $v0, $v1
-    /* 83B4 00108234 C800838F */  lw         $v1, %gp_rel(D_0066B2B8)($gp)
+    /* 83B4 00108234 C800838F */  lw         $v1, %gp_rel(ClumpOffset)($gp)
     /* 83B8 00108238 2D904000 */  daddu      $s2, $v0, $zero
     /* 83BC 0010823C 2A004294 */  lhu        $v0, 0x2A($v0)
     /* 83C0 00108240 2118C302 */  addu       $v1, $s6, $v1

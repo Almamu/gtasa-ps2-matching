@@ -89,7 +89,7 @@ glabel func_00130220
     /* 304C4 00130344 00000000 */   nop
     /* 304C8 00130348 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 304CC 0013034C 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 304D0 00130350 0AED140C */  jal        func_0053B428
+    /* 304D0 00130350 0AED140C */  jal        atan2f
     /* 304D4 00130354 07030046 */   neg.s     $f12, $f0
     /* 304D8 00130358 02000010 */  b          .L00130364
     /* 304DC 0013035C 00000000 */   nop
@@ -103,7 +103,7 @@ glabel func_00130220
     /* 304F4 00130374 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 304F8 00130378 86B30046 */   mov.s     $f14, $f22
     /* 304FC 0013037C C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 30500 00130380 503D040C */  jal        func_0010F540
+    /* 30500 00130380 503D040C */  jal        RotateZ__7CMatrixFf
     /* 30504 00130384 06BB0046 */   mov.s     $f12, $f23
     /* 30508 00130388 A801A3C7 */  lwc1       $f3, 0x1A8($sp)
     /* 3050C 0013038C F800A0C7 */  lwc1       $f0, 0xF8($sp)
@@ -171,7 +171,7 @@ glabel func_00130220
     /* 305F4 00130474 00000000 */   nop
     /* 305F8 00130478 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 305FC 0013047C 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 30600 00130480 0AED140C */  jal        func_0053B428
+    /* 30600 00130480 0AED140C */  jal        atan2f
     /* 30604 00130484 07030046 */   neg.s     $f12, $f0
     /* 30608 00130488 03000010 */  b          .L00130498
     /* 3060C 0013048C 36008392 */   lbu       $v1, 0x36($s4)
@@ -194,7 +194,7 @@ glabel func_00130220
     /* 30644 001304C4 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 30648 001304C8 86B30046 */   mov.s     $f14, $f22
     /* 3064C 001304CC C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 30650 001304D0 503D040C */  jal        func_0010F540
+    /* 30650 001304D0 503D040C */  jal        RotateZ__7CMatrixFf
     /* 30654 001304D4 06BB0046 */   mov.s     $f12, $f23
     /* 30658 001304D8 A801A3C7 */  lwc1       $f3, 0x1A8($sp)
     /* 3065C 001304DC F800A0C7 */  lwc1       $f0, 0xF8($sp)
@@ -272,7 +272,7 @@ glabel func_00130220
     /* 30770 001305F0 00000000 */   nop
     /* 30774 001305F4 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 30778 001305F8 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 3077C 001305FC 0AED140C */  jal        func_0053B428
+    /* 3077C 001305FC 0AED140C */  jal        atan2f
     /* 30780 00130600 07030046 */   neg.s     $f12, $f0
     /* 30784 00130604 02000010 */  b          .L00130610
     /* 30788 00130608 00000000 */   nop
@@ -286,7 +286,7 @@ glabel func_00130220
     /* 307A0 00130620 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 307A4 00130624 86B30046 */   mov.s     $f14, $f22
     /* 307A8 00130628 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 307AC 0013062C 503D040C */  jal        func_0010F540
+    /* 307AC 0013062C 503D040C */  jal        RotateZ__7CMatrixFf
     /* 307B0 00130630 06BB0046 */   mov.s     $f12, $f23
     /* 307B4 00130634 A801A3C7 */  lwc1       $f3, 0x1A8($sp)
     /* 307B8 00130638 F800A0C7 */  lwc1       $f0, 0xF8($sp)
@@ -375,7 +375,7 @@ glabel func_00130220
   .L00130770:
     /* 308F0 00130770 44006214 */  bne        $v1, $v0, .L00130884
     /* 308F4 00130774 00000000 */   nop
-    /* 308F8 00130778 1073060C */  jal        func_0019CC40
+    /* 308F8 00130778 1073060C */  jal        IsPlayer__4CPedCFv
     /* 308FC 0013077C 2D208002 */   daddu     $a0, $s4, $zero
     /* 30900 00130780 40004010 */  beqz       $v0, .L00130884
     /* 30904 00130784 00000000 */   nop
@@ -421,7 +421,7 @@ glabel func_00130220
     /* 309A4 00130824 0000E0C4 */  lwc1       $f0, 0x0($a3)
     /* 309A8 00130828 D800A0E7 */  swc1       $f0, 0xD8($sp)
     /* 309AC 0013082C 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* 309B0 00130830 1840040C */  jal        func_00110060
+    /* 309B0 00130830 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 309B4 00130834 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 309B8 00130838 3001A5C7 */  lwc1       $f5, 0x130($sp)
     /* 309BC 0013083C 3401A4C7 */  lwc1       $f4, 0x134($sp)
@@ -469,7 +469,7 @@ glabel func_00130220
     /* 30A5C 001308DC 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 30A60 001308E0 C400A0E7 */  swc1       $f0, 0xC4($sp)
     /* 30A64 001308E4 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 30A68 001308E8 1840040C */  jal        func_00110060
+    /* 30A68 001308E8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 30A6C 001308EC C800A0E7 */   swc1      $f0, 0xC8($sp)
     /* 30A70 001308F0 2001A5C7 */  lwc1       $f5, 0x120($sp)
     /* 30A74 001308F4 2401A4C7 */  lwc1       $f4, 0x124($sp)
@@ -522,7 +522,7 @@ glabel func_00130220
     /* 30B20 001309A0 21908300 */   addu      $s2, $a0, $v1
     /* 30B24 001309A4 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 30B28 001309A8 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 30B2C 001309AC 0AED140C */  jal        func_0053B428
+    /* 30B2C 001309AC 0AED140C */  jal        atan2f
     /* 30B30 001309B0 07030046 */   neg.s     $f12, $f0
   .L001309B4:
     /* 30B34 001309B4 440080C6 */  lwc1       $f0, 0x44($s4)
@@ -548,7 +548,7 @@ glabel func_00130220
     /* 30B80 00130A00 10277224 */   addiu     $s2, $v1, 0x2710
     /* 30B84 00130A04 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 30B88 00130A08 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 30B8C 00130A0C 0AED140C */  jal        func_0053B428
+    /* 30B8C 00130A0C 0AED140C */  jal        atan2f
     /* 30B90 00130A10 07030046 */   neg.s     $f12, $f0
   .L00130A14:
     /* 30B94 00130A14 440080C6 */  lwc1       $f0, 0x44($s4)
@@ -589,7 +589,7 @@ glabel func_00130220
     /* 30C10 00130A90 3A000224 */   addiu     $v0, $zero, 0x3A
     /* 30C14 00130A94 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 30C18 00130A98 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 30C1C 00130A9C E83A040C */  jal        func_0010EBA0
+    /* 30C1C 00130A9C E83A040C */  jal        __dt__7CMatrixFv
     /* 30C20 00130AA0 2D800000 */   daddu     $s0, $zero, $zero
     /* 30C24 00130AA4 B3010010 */  b          .L00131174
     /* 30C28 00130AA8 2D100002 */   daddu     $v0, $s0, $zero
@@ -636,18 +636,18 @@ glabel func_00130220
     /* 30CC0 00130B40 2D200002 */   daddu     $a0, $s0, $zero
     /* 30CC4 00130B44 2D804000 */  daddu      $s0, $v0, $zero
   .L00130B48:
-    /* 30CC8 00130B48 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 30CC8 00130B48 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30CCC 00130B4C 80181100 */  sll        $v1, $s1, 2
-    /* 30CD0 00130B50 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 30CD0 00130B50 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30CD4 00130B54 21104300 */  addu       $v0, $v0, $v1
     /* 30CD8 00130B58 000050AC */  sw         $s0, 0x0($v0)
     /* 30CDC 00130B5C 0000428C */  lw         $v0, 0x0($v0)
     /* 30CE0 00130B60 70004010 */  beqz       $v0, .L00130D24
     /* 30CE4 00130B64 00000000 */   nop
     /* 30CE8 00130B68 22004384 */  lh         $v1, 0x22($v0)
-    /* 30CEC 00130B6C 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 30CEC 00130B6C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 30CF0 00130B70 80180300 */  sll        $v1, $v1, 2
-    /* 30CF4 00130B74 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 30CF4 00130B74 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 30CF8 00130B78 21104300 */  addu       $v0, $v0, $v1
     /* 30CFC 00130B7C 0000428C */  lw         $v0, 0x0($v0)
     /* 30D00 00130B80 1400508C */  lw         $s0, 0x14($v0)
@@ -716,9 +716,9 @@ glabel func_00130220
     /* 30DF0 00130C70 2D200002 */   daddu     $a0, $s0, $zero
     /* 30DF4 00130C74 2D804000 */  daddu      $s0, $v0, $zero
   .L00130C78:
-    /* 30DF8 00130C78 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 30DF8 00130C78 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30DFC 00130C7C 80181100 */  sll        $v1, $s1, 2
-    /* 30E00 00130C80 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 30E00 00130C80 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30E04 00130C84 21104300 */  addu       $v0, $v0, $v1
     /* 30E08 00130C88 26000010 */  b          .L00130D24
     /* 30E0C 00130C8C 000050AC */   sw        $s0, 0x0($v0)
@@ -737,9 +737,9 @@ glabel func_00130220
     /* 30E3C 00130CBC 2D200002 */   daddu     $a0, $s0, $zero
     /* 30E40 00130CC0 2D804000 */  daddu      $s0, $v0, $zero
   .L00130CC4:
-    /* 30E44 00130CC4 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 30E44 00130CC4 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30E48 00130CC8 80181100 */  sll        $v1, $s1, 2
-    /* 30E4C 00130CCC 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 30E4C 00130CCC 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30E50 00130CD0 21104300 */  addu       $v0, $v0, $v1
     /* 30E54 00130CD4 13000010 */  b          .L00130D24
     /* 30E58 00130CD8 000050AC */   sw        $s0, 0x0($v0)
@@ -753,9 +753,9 @@ glabel func_00130220
     /* 30E74 00130CF4 84D9060C */  jal        func_001B6610
     /* 30E78 00130CF8 2D204000 */   daddu     $a0, $v0, $zero
   .L00130CFC:
-    /* 30E7C 00130CFC 6800033C */  lui        $v1, %hi(D_00687120)
+    /* 30E7C 00130CFC 6800033C */  lui        $v1, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30E80 00130D00 80201100 */  sll        $a0, $s1, 2
-    /* 30E84 00130D04 20716324 */  addiu      $v1, $v1, %lo(D_00687120)
+    /* 30E84 00130D04 20716324 */  addiu      $v1, $v1, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30E88 00130D08 21186400 */  addu       $v1, $v1, $a0
     /* 30E8C 00130D0C 000062AC */  sw         $v0, 0x0($v1)
     /* 30E90 00130D10 0000628C */  lw         $v0, 0x0($v1)
@@ -764,24 +764,24 @@ glabel func_00130220
     /* 30E9C 00130D1C 188380C7 */  lwc1       $f0, %gp_rel(D_00663508)($gp)
     /* 30EA0 00130D20 980040E4 */  swc1       $f0, 0x98($v0)
   .L00130D24:
-    /* 30EA4 00130D24 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 30EA4 00130D24 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30EA8 00130D28 80181100 */  sll        $v1, $s1, 2
-    /* 30EAC 00130D2C 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 30EAC 00130D2C 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30EB0 00130D30 21104300 */  addu       $v0, $v0, $v1
     /* 30EB4 00130D34 0000428C */  lw         $v0, 0x0($v0)
     /* 30EB8 00130D38 08004014 */  bnez       $v0, .L00130D5C
     /* 30EBC 00130D3C C0101100 */   sll       $v0, $s1, 3
     /* 30EC0 00130D40 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 30EC4 00130D44 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 30EC8 00130D48 E83A040C */  jal        func_0010EBA0
+    /* 30EC8 00130D48 E83A040C */  jal        __dt__7CMatrixFv
     /* 30ECC 00130D4C 2D800000 */   daddu     $s0, $zero, $zero
     /* 30ED0 00130D50 08010010 */  b          .L00131174
     /* 30ED4 00130D54 2D100002 */   daddu     $v0, $s0, $zero
     /* 30ED8 00130D58 C0101100 */  sll        $v0, $s1, 3
   .L00130D5C:
-    /* 30EDC 00130D5C 6800033C */  lui        $v1, %hi(D_00686CA0)
+    /* 30EDC 00130D5C 6800033C */  lui        $v1, %hi(gaProjectileInfo)
     /* 30EE0 00130D60 21205100 */  addu       $a0, $v0, $s1
-    /* 30EE4 00130D64 A06C6324 */  addiu      $v1, $v1, %lo(D_00686CA0)
+    /* 30EE4 00130D64 A06C6324 */  addiu      $v1, $v1, %lo(gaProjectileInfo)
     /* 30EE8 00130D68 6800023C */  lui        $v0, %hi(D_00686CA4)
     /* 30EEC 00130D6C 80200400 */  sll        $a0, $a0, 2
     /* 30EF0 00130D70 21186400 */  addu       $v1, $v1, $a0
@@ -790,11 +790,11 @@ glabel func_00130220
     /* 30EFC 00130D7C 000073AC */  sw         $s3, 0x0($v1)
     /* 30F00 00130D80 000054AC */  sw         $s4, 0x0($v0)
     /* 30F04 00130D84 0000448C */  lw         $a0, 0x0($v0)
-    /* 30F08 00130D88 74AE0B0C */  jal        func_002EB9D0
+    /* 30F08 00130D88 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 30F0C 00130D8C 04006524 */   addiu     $a1, $v1, 0x4
-    /* 30F10 00130D90 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 30F10 00130D90 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30F14 00130D94 80181100 */  sll        $v1, $s1, 2
-    /* 30F18 00130D98 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 30F18 00130D98 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30F1C 00130D9C 21104300 */  addu       $v0, $v0, $v1
     /* 30F20 00130DA0 0000448C */  lw         $a0, 0x0($v0)
     /* 30F24 00130DA4 2C7F090C */  jal        func_0025FCB0
@@ -803,9 +803,9 @@ glabel func_00130220
     /* 30F30 00130DB0 80201100 */  sll        $a0, $s1, 2
     /* 30F34 00130DB4 40380200 */  sll        $a3, $v0, 1
     /* 30F38 00130DB8 FDFF0624 */  addiu      $a2, $zero, -0x3
-    /* 30F3C 00130DBC 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 30F3C 00130DBC 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 30F40 00130DC0 FF00C332 */  andi       $v1, $s6, 0xFF
-    /* 30F44 00130DC4 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 30F44 00130DC4 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30F48 00130DC8 21484400 */  addu       $t1, $v0, $a0
     /* 30F4C 00130DCC 9001A0C7 */  lwc1       $f0, 0x190($sp)
     /* 30F50 00130DD0 0000288D */  lw         $t0, 0x0($t1)
@@ -845,10 +845,10 @@ glabel func_00130220
     /* 30FD4 00130E54 0000448C */  lw         $a0, 0x0($v0)
     /* 30FD8 00130E58 07008010 */  beqz       $a0, .L00130E78
     /* 30FDC 00130E5C C0101100 */   sll       $v0, $s1, 3
-    /* 30FE0 00130E60 6800023C */  lui        $v0, %hi(D_00686CA0)
-    /* 30FE4 00130E64 A06C4224 */  addiu      $v0, $v0, %lo(D_00686CA0)
+    /* 30FE0 00130E60 6800023C */  lui        $v0, %hi(gaProjectileInfo)
+    /* 30FE4 00130E64 A06C4224 */  addiu      $v0, $v0, %lo(gaProjectileInfo)
     /* 30FE8 00130E68 21104300 */  addu       $v0, $v0, $v1
-    /* 30FEC 00130E6C 74AE0B0C */  jal        func_002EB9D0
+    /* 30FEC 00130E6C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 30FF0 00130E70 08004524 */   addiu     $a1, $v0, 0x8
     /* 30FF4 00130E74 C0101100 */  sll        $v0, $s1, 3
   .L00130E78:
@@ -859,21 +859,21 @@ glabel func_00130220
     /* 31008 00130E88 B06C4224 */  addiu      $v0, $v0, %lo(D_00686CB0)
     /* 3100C 00130E8C 80181100 */  sll        $v1, $s1, 2
     /* 31010 00130E90 21204400 */  addu       $a0, $v0, $a0
-    /* 31014 00130E94 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 31014 00130E94 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 31018 00130E98 000085A0 */  sb         $a1, 0x0($a0)
-    /* 3101C 00130E9C 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 3101C 00130E9C 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31020 00130EA0 21104300 */  addu       $v0, $v0, $v1
     /* 31024 00130EA4 E4F7090C */  jal        func_0027DF90
     /* 31028 00130EA8 0000448C */   lw        $a0, 0x0($v0)
-    /* 3102C 00130EAC 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 3102C 00130EAC 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 31030 00130EB0 80181100 */  sll        $v1, $s1, 2
-    /* 31034 00130EB4 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 31034 00130EB4 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31038 00130EB8 21284300 */  addu       $a1, $v0, $v1
-    /* 3103C 00130EBC 74AE0B0C */  jal        func_002EB9D0
+    /* 3103C 00130EBC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 31040 00130EC0 0000A48C */   lw        $a0, 0x0($a1)
-    /* 31044 00130EC4 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 31044 00130EC4 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 31048 00130EC8 80181100 */  sll        $v1, $s1, 2
-    /* 3104C 00130ECC 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 3104C 00130ECC 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31050 00130ED0 21104300 */  addu       $v0, $v0, $v1
     /* 31054 00130ED4 0000438C */  lw         $v1, 0x0($v0)
     /* 31058 00130ED8 1400628C */  lw         $v0, 0x14($v1)
@@ -921,9 +921,9 @@ glabel func_00130220
     /* 310F8 00130F78 FAFF4014 */  bnez       $v0, .L00130F64
     /* 310FC 00130F7C 00000000 */   nop
   .L00130F80:
-    /* 31100 00130F80 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 31100 00130F80 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 31104 00130F84 80181100 */  sll        $v1, $s1, 2
-    /* 31108 00130F88 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 31108 00130F88 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 3110C 00130F8C 21104300 */  addu       $v0, $v0, $v1
     /* 31110 00130F90 0000428C */  lw         $v0, 0x0($v0)
     /* 31114 00130F94 1800428C */  lw         $v0, 0x18($v0)
@@ -934,12 +934,12 @@ glabel func_00130220
     /* 31128 00130FA8 10004724 */   addiu     $a3, $v0, 0x10
     /* 3112C 00130FAC 2D380000 */  daddu      $a3, $zero, $zero
   .L00130FB0:
-    /* 31130 00130FB0 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 31130 00130FB0 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 31134 00130FB4 5F00053C */  lui        $a1, %hi(D_005F79C8)
-    /* 31138 00130FB8 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 31138 00130FB8 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 3113C 00130FBC C879A524 */  addiu      $a1, $a1, %lo(D_005F79C8)
     /* 31140 00130FC0 7001A627 */  addiu      $a2, $sp, 0x170
-    /* 31144 00130FC4 88510F0C */  jal        func_003D4620
+    /* 31144 00130FC4 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 31148 00130FC8 2D400000 */   daddu     $t0, $zero, $zero
     /* 3114C 00130FCC C0201100 */  sll        $a0, $s1, 3
     /* 31150 00130FD0 6800033C */  lui        $v1, %hi(D_00686CC0)
@@ -951,12 +951,12 @@ glabel func_00130220
     /* 31168 00130FE8 0000648C */  lw         $a0, 0x0($v1)
     /* 3116C 00130FEC 03008010 */  beqz       $a0, .L00130FFC
     /* 31170 00130FF0 00000000 */   nop
-    /* 31174 00130FF4 80550F0C */  jal        func_003D5600
+    /* 31174 00130FF4 80550F0C */  jal        Play__10FxSystem_cFv
     /* 31178 00130FF8 00000000 */   nop
   .L00130FFC:
-    /* 3117C 00130FFC 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 3117C 00130FFC 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 31180 00131000 80181100 */  sll        $v1, $s1, 2
-    /* 31184 00131004 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 31184 00131004 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31188 00131008 21104300 */  addu       $v0, $v0, $v1
     /* 3118C 0013100C 0000458C */  lw         $a1, 0x0($v0)
     /* 31190 00131010 10000364 */  daddiu     $v1, $zero, 0x10
@@ -1002,9 +1002,9 @@ glabel func_00130220
   .L001310A0:
     /* 31220 001310A0 25006216 */  bne        $s3, $v0, .L00131138
     /* 31224 001310A4 00000000 */   nop
-    /* 31228 001310A8 6800023C */  lui        $v0, %hi(D_00687120)
+    /* 31228 001310A8 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
     /* 3122C 001310AC 80181100 */  sll        $v1, $s1, 2
-    /* 31230 001310B0 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 31230 001310B0 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31234 001310B4 21104300 */  addu       $v0, $v0, $v1
     /* 31238 001310B8 0000458C */  lw         $a1, 0x0($v0)
     /* 3123C 001310BC 30CB040C */  jal        func_00132CC0
@@ -1020,12 +1020,12 @@ glabel func_00130220
     /* 31264 001310E4 01000524 */  addiu      $a1, $zero, 0x1
     /* 31268 001310E8 88AF090C */  jal        func_0026BE20
     /* 3126C 001310EC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 31270 001310F0 4C90090C */  jal        func_00264130
+    /* 31270 001310F0 4C90090C */  jal        FindPlayerPed__Fi
     /* 31274 001310F4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 31278 001310F8 07008212 */  beq        $s4, $v0, .L00131118
     /* 3127C 001310FC 2D200002 */   daddu     $a0, $s0, $zero
     /* 31280 00131100 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 31284 00131104 B48F090C */  jal        func_00263ED0
+    /* 31284 00131104 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 31288 00131108 2D280000 */   daddu     $a1, $zero, $zero
     /* 3128C 0013110C 06008216 */  bne        $s4, $v0, .L00131128
     /* 31290 00131110 00000000 */   nop
@@ -1041,19 +1041,19 @@ glabel func_00130220
     /* 312B0 00131130 C8AE090C */  jal        func_0026BB20
     /* 312B4 00131134 FF004534 */   ori       $a1, $v0, (0xFF0000FF & 0xFFFF)
   .L00131138:
-    /* 312B8 00131138 6800023C */  lui        $v0, %hi(D_00687120)
-    /* 312BC 0013113C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 312B8 00131138 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
+    /* 312BC 0013113C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 312C0 00131140 80181100 */  sll        $v1, $s1, 2
-    /* 312C4 00131144 20714224 */  addiu      $v0, $v0, %lo(D_00687120)
+    /* 312C4 00131144 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 312C8 00131148 21104300 */  addu       $v0, $v0, $v1
     /* 312CC 0013114C 2D306002 */  daddu      $a2, $s3, $zero
     /* 312D0 00131150 0000478C */  lw         $a3, 0x0($v0)
-    /* 312D4 00131154 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 312D4 00131154 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 312D8 00131158 CC03160C */  jal        func_00580F30
     /* 312DC 0013115C 94000524 */   addiu     $a1, $zero, 0x94
     /* 312E0 00131160 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 312E4 00131164 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 312E8 00131168 E83A040C */  jal        func_0010EBA0
+    /* 312E8 00131168 E83A040C */  jal        __dt__7CMatrixFv
     /* 312EC 0013116C 01001064 */   daddiu    $s0, $zero, 0x1
     /* 312F0 00131170 2D100002 */  daddu      $v0, $s0, $zero
   .L00131174:

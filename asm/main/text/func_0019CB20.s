@@ -20,7 +20,7 @@ glabel func_0019CB20
     /* 9CCBC 0019CB3C 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* 9CCC0 0019CB40 000042E4 */  swc1       $f2, 0x0($v0)
     /* 9CCC4 0019CB44 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 9CCC8 0019CB48 1073060C */  jal        func_0019CC40
+    /* 9CCC8 0019CB48 1073060C */  jal        IsPlayer__4CPedCFv
     /* 9CCCC 0019CB4C 080040E4 */   swc1      $f0, 0x8($v0)
     /* 9CCD0 0019CB50 06004010 */  beqz       $v0, .L0019CB6C
     /* 9CCD4 0019CB54 00000000 */   nop

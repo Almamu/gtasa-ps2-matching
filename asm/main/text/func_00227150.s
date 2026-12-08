@@ -212,13 +212,13 @@ glabel func_00227150
     /* 1275E8 00227468 B80100AE */  sw         $zero, 0x1B8($s0)
     /* 1275EC 0022746C 90010526 */  addiu      $a1, $s0, 0x190
     /* 1275F0 00227470 B4010626 */  addiu      $a2, $s0, 0x1B4
-    /* 1275F4 00227474 1840040C */  jal        func_00110060
+    /* 1275F4 00227474 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1275F8 00227478 BC0114E6 */   swc1      $f20, 0x1BC($s0)
     /* 1275FC 0022747C E440040C */  jal        Normalise__7CVectorFv
     /* 127600 00227480 8000A427 */   addiu     $a0, $sp, 0x80
     /* 127604 00227484 7000A427 */  addiu      $a0, $sp, 0x70
     /* 127608 00227488 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 12760C 0022748C 1840040C */  jal        func_00110060
+    /* 12760C 0022748C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 127610 00227490 90010626 */   addiu     $a2, $s0, 0x190
     /* 127614 00227494 7000A0C7 */  lwc1       $f0, 0x70($sp)
     /* 127618 00227498 00088044 */  mtc1       $zero, $f1
@@ -244,7 +244,7 @@ glabel func_00227150
     /* 127664 002274E4 6000A427 */  addiu      $a0, $sp, 0x60
   .L002274E8:
     /* 127668 002274E8 90010526 */  addiu      $a1, $s0, 0x190
-    /* 12766C 002274EC 1840040C */  jal        func_00110060
+    /* 12766C 002274EC 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 127670 002274F0 B4010626 */   addiu     $a2, $s0, 0x1B4
     /* 127674 002274F4 6000A2C7 */  lwc1       $f2, 0x60($sp)
     /* 127678 002274F8 8000A427 */  addiu      $a0, $sp, 0x80
@@ -256,7 +256,7 @@ glabel func_00227150
     /* 127690 00227510 8800A0E7 */   swc1      $f0, 0x88($sp)
     /* 127694 00227514 5000A427 */  addiu      $a0, $sp, 0x50
     /* 127698 00227518 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 12769C 0022751C 1840040C */  jal        func_00110060
+    /* 12769C 0022751C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1276A0 00227520 90010626 */   addiu     $a2, $s0, 0x190
     /* 1276A4 00227524 5000A0C7 */  lwc1       $f0, 0x50($sp)
     /* 1276A8 00227528 B40100E6 */  swc1       $f0, 0x1B4($s0)

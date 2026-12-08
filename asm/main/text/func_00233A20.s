@@ -30,13 +30,13 @@ glabel func_00233A20
     /* 133BE4 00233A64 80101000 */  sll        $v0, $s0, 2
   .L00233A68:
     /* 133BE8 00233A68 21102202 */  addu       $v0, $s1, $v0
-    /* 133BEC 00233A6C 10C20A0C */  jal        func_002B0840
+    /* 133BEC 00233A6C 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 133BF0 00233A70 14014424 */   addiu     $a0, $v0, 0x114
     /* 133BF4 00233A74 01001026 */  addiu      $s0, $s0, 0x1
     /* 133BF8 00233A78 1700022A */  slti       $v0, $s0, 0x17
     /* 133BFC 00233A7C FAFF4014 */  bnez       $v0, .L00233A68
     /* 133C00 00233A80 80101000 */   sll       $v0, $s0, 2
-    /* 133C04 00233A84 2C050C0C */  jal        func_003014B0
+    /* 133C04 00233A84 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 133C08 00233A88 2D204002 */   daddu     $a0, $s2, $zero
     /* 133C0C 00233A8C 0400023C */  lui        $v0, (0x4C000 >> 16)
     /* 133C10 00233A90 D8150B0C */  jal        func_002C5760
@@ -100,13 +100,13 @@ glabel func_00233A20
     /* 133CEC 00233B6C 80101200 */  sll        $v0, $s2, 2
   .L00233B70:
     /* 133CF0 00233B70 21102202 */  addu       $v0, $s1, $v0
-    /* 133CF4 00233B74 10C20A0C */  jal        func_002B0840
+    /* 133CF4 00233B74 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 133CF8 00233B78 14014424 */   addiu     $a0, $v0, 0x114
     /* 133CFC 00233B7C 01005226 */  addiu      $s2, $s2, 0x1
     /* 133D00 00233B80 1500422A */  slti       $v0, $s2, 0x15
     /* 133D04 00233B84 FAFF4014 */  bnez       $v0, .L00233B70
     /* 133D08 00233B88 80101200 */   sll       $v0, $s2, 2
-    /* 133D0C 00233B8C 2C050C0C */  jal        func_003014B0
+    /* 133D0C 00233B8C 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 133D10 00233B90 2D200002 */   daddu     $a0, $s0, $zero
     /* 133D14 00233B94 D8150B0C */  jal        func_002C5760
     /* 133D18 00233B98 00680424 */   addiu     $a0, $zero, 0x6800

@@ -27,7 +27,7 @@ glabel func_00190DA0
     /* 90F58 00190DD8 80142CC4 */  lwc1       $f12, %lo(D_00651480)($at)
     /* 90F5C 00190DDC 9803120C */  jal        func_00480E60
     /* 90F60 00190DE0 B404048E */   lw        $a0, 0x4B4($s0)
-    /* 90F64 00190DE4 1073060C */  jal        func_0019CC40
+    /* 90F64 00190DE4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 90F68 00190DE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 90F6C 00190DEC 04004014 */  bnez       $v0, .L00190E00
     /* 90F70 00190DF0 00000000 */   nop

@@ -19,7 +19,7 @@ glabel func_0050DD40
     /* 40DED8 0050DD58 E015838F */  lw         $v1, %gp_rel(D_0066C7D0)($gp)
     /* 40DEDC 0050DD5C 65016010 */  beqz       $v1, .L0050E2F4
     /* 40DEE0 0050DD60 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 40DEE4 0050DD64 4C90090C */  jal        func_00264130
+    /* 40DEE4 0050DD64 4C90090C */  jal        FindPlayerPed__Fi
     /* 40DEE8 0050DD68 00000000 */   nop
     /* 40DEEC 0050DD6C 84098793 */  lbu        $a3, %gp_rel(D_0066BB74)($gp)
     /* 40DEF0 0050DD70 7100043C */  lui        $a0, %hi(D_007096D0)
@@ -264,11 +264,11 @@ glabel func_0050DD40
     /* 40E254 0050E0D4 E903A128 */   slti      $at, $a1, 0x3E9
     /* 40E258 0050E0D8 86002010 */  beqz       $at, .L0050E2F4
     /* 40E25C 0050E0DC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 40E260 0050E0E0 B48F090C */  jal        func_00263ED0
+    /* 40E260 0050E0E0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 40E264 0050E0E4 2D280000 */   daddu     $a1, $zero, $zero
     /* 40E268 0050E0E8 82004010 */  beqz       $v0, .L0050E2F4
     /* 40E26C 0050E0EC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 40E270 0050E0F0 B48F090C */  jal        func_00263ED0
+    /* 40E270 0050E0F0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 40E274 0050E0F4 2D280000 */   daddu     $a1, $zero, $zero
     /* 40E278 0050E0F8 E4CF050C */  jal        func_00173F90
     /* 40E27C 0050E0FC 2D204000 */   daddu     $a0, $v0, $zero
@@ -281,7 +281,7 @@ glabel func_0050DD40
     /* 40E298 0050E118 2D300000 */  daddu      $a2, $zero, $zero
     /* 40E29C 0050E11C 2D380000 */  daddu      $a3, $zero, $zero
     /* 40E2A0 0050E120 2D400000 */  daddu      $t0, $zero, $zero
-    /* 40E2A4 0050E124 48B00B0C */  jal        func_002EC120
+    /* 40E2A4 0050E124 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 40E2A8 0050E128 2D480000 */   daddu     $t1, $zero, $zero
     /* 40E2AC 0050E12C 71000010 */  b          .L0050E2F4
     /* 40E2B0 0050E130 00000000 */   nop
@@ -357,16 +357,16 @@ glabel func_0050DD40
     /* 40E3B4 0050E234 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 40E3B8 0050E238 E40020AE */  sw         $zero, 0xE4($s1)
   .L0050E23C:
-    /* 40E3BC 0050E23C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 40E3BC 0050E23C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 40E3C0 0050E240 00608044 */  mtc1       $zero, $f12
-    /* 40E3C4 0050E244 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 40E3C4 0050E244 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 40E3C8 0050E248 00688244 */  mtc1       $v0, $f13
-    /* 40E3CC 0050E24C 9C03160C */  jal        func_00580E70
+    /* 40E3CC 0050E24C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 40E3D0 0050E250 2B000524 */   addiu     $a1, $zero, 0x2B
-    /* 40E3D4 0050E254 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 40E3D4 0050E254 6A00043C */  lui        $a0, %hi(TheText)
     /* 40E3D8 0050E258 C8D38527 */  addiu      $a1, $gp, %gp_rel(D_006685B8)
-    /* 40E3DC 0050E25C 643B060C */  jal        func_0018ED90
-    /* 40E3E0 0050E260 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 40E3DC 0050E25C 643B060C */  jal        Get__5CTextFPCc
+    /* 40E3E0 0050E260 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 40E3E4 0050E264 2D204000 */  daddu      $a0, $v0, $zero
     /* 40E3E8 0050E268 03008010 */  beqz       $a0, .L0050E278
     /* 40E3EC 0050E26C 88130524 */   addiu     $a1, $zero, 0x1388
@@ -377,21 +377,21 @@ glabel func_0050DD40
     /* 40E3FC 0050E27C F815828F */  lw         $v0, %gp_rel(D_0066C7E8)($gp)
     /* 40E400 0050E280 0B006214 */  bne        $v1, $v0, .L0050E2B0
     /* 40E404 0050E284 00000000 */   nop
-    /* 40E408 0050E288 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 40E408 0050E288 6A00043C */  lui        $a0, %hi(TheText)
     /* 40E40C 0050E28C D0D38527 */  addiu      $a1, $gp, %gp_rel(D_006685C0)
-    /* 40E410 0050E290 643B060C */  jal        func_0018ED90
-    /* 40E414 0050E294 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 40E410 0050E290 643B060C */  jal        Get__5CTextFPCc
+    /* 40E414 0050E294 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 40E418 0050E298 2D204000 */  daddu      $a0, $v0, $zero
     /* 40E41C 0050E29C 04008010 */  beqz       $a0, .L0050E2B0
     /* 40E420 0050E2A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 40E424 0050E2A4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 40E428 0050E2A8 98A40A0C */  jal        func_002A9260
+    /* 40E428 0050E2A8 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 40E42C 0050E2AC 2D380000 */   daddu     $a3, $zero, $zero
   .L0050E2B0:
-    /* 40E430 0050E2B0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 40E430 0050E2B0 6A00043C */  lui        $a0, %hi(TheText)
     /* 40E434 0050E2B4 D8D38527 */  addiu      $a1, $gp, %gp_rel(D_006685C8)
-    /* 40E438 0050E2B8 643B060C */  jal        func_0018ED90
-    /* 40E43C 0050E2BC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 40E438 0050E2B8 643B060C */  jal        Get__5CTextFPCc
+    /* 40E43C 0050E2BC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 40E440 0050E2C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 40E444 0050E2C4 09008010 */  beqz       $a0, .L0050E2EC
     /* 40E448 0050E2C8 FFFF0824 */   addiu     $t0, $zero, -0x1

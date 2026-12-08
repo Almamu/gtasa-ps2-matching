@@ -25,7 +25,7 @@ glabel func_003E86A0
     /* 2E8850 003E86D0 840680AC */  sw         $zero, 0x684($a0)
     /* 2E8854 003E86D4 3800628E */  lw         $v0, 0x38($s3)
     /* 2E8858 003E86D8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2E885C 003E86DC 6073060C */  jal        func_0019CD80
+    /* 2E885C 003E86DC 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 2E8860 003E86E0 080640A0 */   sb        $zero, 0x608($v0)
   .L003E86E4:
     /* 2E8864 003E86E4 3800638E */  lw         $v1, 0x38($s3)
@@ -40,7 +40,7 @@ glabel func_003E86A0
     /* 2E8888 003E8708 00000000 */   nop
     /* 2E888C 003E870C 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 2E8890 003E8710 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 2E8894 003E8714 0AED140C */  jal        func_0053B428
+    /* 2E8894 003E8714 0AED140C */  jal        atan2f
     /* 2E8898 003E8718 07030046 */   neg.s     $f12, $f0
     /* 2E889C 003E871C 03000010 */  b          .L003E872C
     /* 2E88A0 003E8720 D08081C7 */   lwc1      $f1, %gp_rel(D_006632C0)($gp)
@@ -58,7 +58,7 @@ glabel func_003E86A0
     /* 2E88C4 003E8744 00000000 */   nop
     /* 2E88C8 003E8748 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 2E88CC 003E874C 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 2E88D0 003E8750 0AED140C */  jal        func_0053B428
+    /* 2E88D0 003E8750 0AED140C */  jal        atan2f
     /* 2E88D4 003E8754 07030046 */   neg.s     $f12, $f0
     /* 2E88D8 003E8758 03000010 */  b          .L003E8768
     /* 2E88DC 003E875C 9C0540E6 */   swc1      $f0, 0x59C($s2)
@@ -167,7 +167,7 @@ glabel func_003E86A0
     /* 2E8A54 003E88D4 01001064 */  daddiu     $s0, $zero, 0x1
   .L003E88D8:
     /* 2E8A58 003E88D8 3800628E */  lw         $v0, 0x38($s3)
-    /* 2E8A5C 003E88DC A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 2E8A5C 003E88DC A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 2E8A60 003E88E0 3800628E */  lw         $v0, 0x38($s3)
     /* 2E8A64 003E88E4 280142AE */  sw         $v0, 0x128($s2)
     /* 2E8A68 003E88E8 1400428E */  lw         $v0, 0x14($s2)
@@ -391,7 +391,7 @@ glabel func_003E86A0
     /* 2E8D80 003E8C00 25104300 */  or         $v0, $v0, $v1
     /* 2E8D84 003E8C04 A40442A2 */  sb         $v0, 0x4A4($s2)
   .L003E8C08:
-    /* 2E8D88 003E8C08 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 2E8D88 003E8C08 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 2E8D8C 003E8C0C 2D102002 */  daddu      $v0, $s1, $zero
     /* 2E8D90 003E8C10 5000BFDF */  ld         $ra, 0x50($sp)
     /* 2E8D94 003E8C14 4000B37B */  lq         $s3, 0x40($sp)

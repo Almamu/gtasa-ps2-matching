@@ -12,7 +12,7 @@ nonmatching func_0050DCB0, 0x48
 glabel func_0050DCB0
     /* 40DE30 0050DCB0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 40DE34 0050DCB4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 40DE38 0050DCB8 C005040C */  jal        func_00101700
+    /* 40DE38 0050DCB8 C005040C */  jal        __nw__FUi
     /* 40DE3C 0050DCBC 14000424 */   addiu     $a0, $zero, 0x14
     /* 40DE40 0050DCC0 2D204000 */  daddu      $a0, $v0, $zero
     /* 40DE44 0050DCC4 07008010 */  beqz       $a0, .L0050DCE4

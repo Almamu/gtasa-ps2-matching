@@ -10,9 +10,9 @@
 nonmatching func_001B6300, 0x310
 
 glabel func_001B6300
-    /* B6480 001B6300 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* B6480 001B6300 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B6484 001B6304 80300400 */  sll        $a2, $a0, 2
-    /* B6488 001B6308 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* B6488 001B6308 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B648C 001B630C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* B6490 001B6310 21186600 */  addu       $v1, $v1, $a2
     /* B6494 001B6314 0000668C */  lw         $a2, 0x0($v1)

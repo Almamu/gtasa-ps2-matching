@@ -90,11 +90,11 @@ glabel func_00565310
     /* 4655B8 00565438 06004128 */  slti       $at, $v0, 0x6
     /* 4655BC 0056543C 0E002010 */  beqz       $at, .L00565478
     /* 4655C0 00565440 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 4655C4 00565444 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 4655C4 00565444 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4655C8 00565448 00608044 */  mtc1       $zero, $f12
-    /* 4655CC 0056544C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 4655CC 0056544C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 4655D0 00565450 00688244 */  mtc1       $v0, $f13
-    /* 4655D4 00565454 9C03160C */  jal        func_00580E70
+    /* 4655D4 00565454 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 4655D8 00565458 22000524 */   addiu     $a1, $zero, 0x22
     /* 4655DC 0056545C 06000682 */  lb         $a2, 0x6($s0)
     /* 4655E0 00565460 2D202002 */  daddu      $a0, $s1, $zero

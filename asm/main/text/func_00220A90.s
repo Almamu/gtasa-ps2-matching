@@ -138,7 +138,7 @@ glabel func_00220A90
     /* 120DF8 00220C78 C0100200 */  sll        $v0, $v0, 3
     /* 120DFC 00220C7C 21105300 */  addu       $v0, $v0, $s3
     /* 120E00 00220C80 9003448C */  lw         $a0, 0x390($v0)
-    /* 120E04 00220C84 74AE0B0C */  jal        func_002EB9D0
+    /* 120E04 00220C84 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 120E08 00220C88 90034524 */   addiu     $a1, $v0, 0x390
     /* 120E0C 00220C8C 59006592 */  lbu        $a1, 0x59($s3)
     /* 120E10 00220C90 3C1C1200 */  dsll32     $v1, $s2, 16
@@ -225,20 +225,20 @@ glabel func_00220A90
   .L00220DD4:
     /* 120F54 00220DD4 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L00220DD8:
-    /* 120F58 00220DD8 B48F090C */  jal        func_00263ED0
+    /* 120F58 00220DD8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 120F5C 00220DDC 2D280000 */   daddu     $a1, $zero, $zero
     /* 120F60 00220DE0 15004010 */  beqz       $v0, .L00220E38
     /* 120F64 00220DE4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 120F68 00220DE8 B48F090C */  jal        func_00263ED0
+    /* 120F68 00220DE8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 120F6C 00220DEC 2D280000 */   daddu     $a1, $zero, $zero
     /* 120F70 00220DF0 1400428C */  lw         $v0, 0x14($v0)
     /* 120F74 00220DF4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 120F78 00220DF8 140054C4 */  lwc1       $f20, 0x14($v0)
-    /* 120F7C 00220DFC B48F090C */  jal        func_00263ED0
+    /* 120F7C 00220DFC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 120F80 00220E00 2D280000 */   daddu     $a1, $zero, $zero
     /* 120F84 00220E04 1400428C */  lw         $v0, 0x14($v0)
     /* 120F88 00220E08 10004CC4 */  lwc1       $f12, 0x10($v0)
-    /* 120F8C 00220E0C 0AED140C */  jal        func_0053B428
+    /* 120F8C 00220E0C 0AED140C */  jal        atan2f
     /* 120F90 00220E10 46A30046 */   mov.s     $f13, $f20
     /* 120F94 00220E14 59006392 */  lbu        $v1, 0x59($s3)
     /* 120F98 00220E18 C0100300 */  sll        $v0, $v1, 3
@@ -262,7 +262,7 @@ glabel func_00220A90
     /* 120FDC 00220E5C 0000428C */  lw         $v0, 0x0($v0)
     /* 120FE0 00220E60 1400428C */  lw         $v0, 0x14($v0)
     /* 120FE4 00220E64 10004CC4 */  lwc1       $f12, 0x10($v0)
-    /* 120FE8 00220E68 0AED140C */  jal        func_0053B428
+    /* 120FE8 00220E68 0AED140C */  jal        atan2f
     /* 120FEC 00220E6C 14004DC4 */   lwc1      $f13, 0x14($v0)
     /* 120FF0 00220E70 59006392 */  lbu        $v1, 0x59($s3)
     /* 120FF4 00220E74 C0100300 */  sll        $v0, $v1, 3
@@ -921,7 +921,7 @@ glabel func_00220A90
     /* 121970 002217F0 C0100200 */  sll        $v0, $v0, 3
     /* 121974 002217F4 21105300 */  addu       $v0, $v0, $s3
     /* 121978 002217F8 9003448C */  lw         $a0, 0x390($v0)
-    /* 12197C 002217FC 74AE0B0C */  jal        func_002EB9D0
+    /* 12197C 002217FC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 121980 00221800 90034524 */   addiu     $a1, $v0, 0x390
     /* 121984 00221804 01000324 */  addiu      $v1, $zero, 0x1
     /* 121988 00221808 580063A2 */  sb         $v1, 0x58($s3)

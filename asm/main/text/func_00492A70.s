@@ -35,7 +35,7 @@ glabel func_00492A70
     /* 392C48 00492AC8 D0028282 */  lb         $v0, 0x2D0($s4)
     /* 392C4C 00492ACC 18004014 */  bnez       $v0, .L00492B30
     /* 392C50 00492AD0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 392C54 00492AD4 1073060C */  jal        func_0019CC40
+    /* 392C54 00492AD4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 392C58 00492AD8 00000000 */   nop
     /* 392C5C 00492ADC 14004010 */  beqz       $v0, .L00492B30
     /* 392C60 00492AE0 00000000 */   nop
@@ -47,7 +47,7 @@ glabel func_00492A70
     /* 392C78 00492AF8 23104300 */  subu       $v0, $v0, $v1
     /* 392C7C 00492AFC 80100200 */  sll        $v0, $v0, 2
     /* 392C80 00492B00 21100202 */  addu       $v0, $s0, $v0
-    /* 392C84 00492B04 E4F5040C */  jal        func_0013D790
+    /* 392C84 00492B04 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 392C88 00492B08 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 392C8C 00492B0C 08004014 */  bnez       $v0, .L00492B30
     /* 392C90 00492B10 00000000 */   nop
@@ -77,7 +77,7 @@ glabel func_00492A70
     /* 392CE8 00492B68 2D208002 */  daddu      $a0, $s4, $zero
     /* 392CEC 00492B6C 2D282002 */  daddu      $a1, $s1, $zero
     /* 392CF0 00492B70 2D306002 */  daddu      $a2, $s3, $zero
-    /* 392CF4 00492B74 5C4D120C */  jal        func_00493570
+    /* 392CF4 00492B74 5C4D120C */  jal        ComputeKillThreatsBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 392CF8 00492B78 2D380000 */   daddu     $a3, $zero, $zero
     /* 392CFC 00492B7C 10000010 */  b          .L00492BC0
     /* 392D00 00492B80 2D904000 */   daddu     $s2, $v0, $zero
@@ -86,7 +86,7 @@ glabel func_00492A70
     /* 392D08 00492B88 2D208002 */  daddu      $a0, $s4, $zero
     /* 392D0C 00492B8C 2D282002 */  daddu      $a1, $s1, $zero
     /* 392D10 00492B90 2D306002 */  daddu      $a2, $s3, $zero
-    /* 392D14 00492B94 944F120C */  jal        func_00493E50
+    /* 392D14 00492B94 944F120C */  jal        ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 392D18 00492B98 2D380000 */   daddu     $a3, $zero, $zero
     /* 392D1C 00492B9C 08000010 */  b          .L00492BC0
     /* 392D20 00492BA0 2D904000 */   daddu     $s2, $v0, $zero

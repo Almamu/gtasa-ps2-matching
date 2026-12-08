@@ -229,7 +229,7 @@ glabel func_001E2760
     /* E2BFC 001E2A7C 00000000 */  nop
   .L001E2A80:
     /* E2C00 001E2A80 5000A427 */  addiu      $a0, $sp, 0x50
-    /* E2C04 001E2A84 608F090C */  jal        func_00263D80
+    /* E2C04 001E2A84 608F090C */  jal        FindPlayerCoors__Fi
     /* E2C08 001E2A88 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* E2C0C 001E2A8C 5000A2C7 */  lwc1       $f2, 0x50($sp)
     /* E2C10 001E2A90 5400A1C7 */  lwc1       $f1, 0x54($sp)
@@ -292,15 +292,15 @@ glabel func_001E2760
     /* E2CD8 001E2B58 7400A78F */  lw         $a3, 0x74($sp)
     /* E2CDC 001E2B5C 7449023C */  lui        $v0, (0x497423FE >> 16)
     /* E2CE0 001E2B60 FE234234 */  ori        $v0, $v0, (0x497423FE & 0xFFFF)
-    /* E2CE4 001E2B64 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* E2CE4 001E2B64 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E2CE8 001E2B68 00608244 */  mtc1       $v0, $f12
-    /* E2CEC 001E2B6C 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* E2CEC 001E2B6C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* E2CF0 001E2B70 2D280000 */  daddu      $a1, $zero, $zero
     /* E2CF4 001E2B74 6000A827 */  addiu      $t0, $sp, 0x60
     /* E2CF8 001E2B78 2D480000 */  daddu      $t1, $zero, $zero
     /* E2CFC 001E2B7C 7E00AA27 */  addiu      $t2, $sp, 0x7E
     /* E2D00 001E2B80 46630046 */  mov.s      $f13, $f12
-    /* E2D04 001E2B84 4C96070C */  jal        func_001E5930
+    /* E2D04 001E2B84 4C96070C */  jal        DoPathSearch__9CPathFindFUc7CVector12CNodeAddress7CVectorP12CNodeAddressPsiPffP12CNodeAddressfb12CNodeAddressbb
     /* E2D08 001E2B88 2D580000 */   daddu     $t3, $zero, $zero
     /* E2D0C 001E2B8C 7000A1C7 */  lwc1       $f1, 0x70($sp)
     /* E2D10 001E2B90 AF47033C */  lui        $v1, (0x47AFC800 >> 16)
@@ -350,15 +350,15 @@ glabel func_001E2760
     /* E2DB8 001E2C38 7400A78F */  lw         $a3, 0x74($sp)
     /* E2DBC 001E2C3C 7449023C */  lui        $v0, (0x497423FE >> 16)
     /* E2DC0 001E2C40 FE234234 */  ori        $v0, $v0, (0x497423FE & 0xFFFF)
-    /* E2DC4 001E2C44 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* E2DC4 001E2C44 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E2DC8 001E2C48 00608244 */  mtc1       $v0, $f12
-    /* E2DCC 001E2C4C 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* E2DCC 001E2C4C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* E2DD0 001E2C50 2D280000 */  daddu      $a1, $zero, $zero
     /* E2DD4 001E2C54 6000A827 */  addiu      $t0, $sp, 0x60
     /* E2DD8 001E2C58 00040926 */  addiu      $t1, $s0, 0x400
     /* E2DDC 001E2C5C 20040A26 */  addiu      $t2, $s0, 0x420
     /* E2DE0 001E2C60 46630046 */  mov.s      $f13, $f12
-    /* E2DE4 001E2C64 4C96070C */  jal        func_001E5930
+    /* E2DE4 001E2C64 4C96070C */  jal        DoPathSearch__9CPathFindFUc7CVector12CNodeAddress7CVectorP12CNodeAddressPsiPffP12CNodeAddressfb12CNodeAddressbb
     /* E2DE8 001E2C68 08000B24 */   addiu     $t3, $zero, 0x8
     /* E2DEC 001E2C6C F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* E2DF0 001E2C70 98030426 */   addiu     $a0, $s0, 0x398

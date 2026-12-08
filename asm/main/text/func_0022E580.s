@@ -11,9 +11,9 @@ nonmatching func_0022E580, 0x268
 
 glabel func_0022E580
     /* 12E700 0022E580 10FFBD27 */  addiu      $sp, $sp, -0xF0
-    /* 12E704 0022E584 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 12E704 0022E584 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12E708 0022E588 9000BFFF */  sd         $ra, 0x90($sp)
-    /* 12E70C 0022E58C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 12E70C 0022E58C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12E710 0022E590 8000BE7F */  sq         $fp, 0x80($sp)
     /* 12E714 0022E594 7000B77F */  sq         $s7, 0x70($sp)
     /* 12E718 0022E598 6000B67F */  sq         $s6, 0x60($sp)
@@ -61,7 +61,7 @@ glabel func_0022E580
     /* 12E7B8 0022E638 00000000 */   nop
     /* 12E7BC 0022E63C 8400043C */  lui        $a0, %hi(D_00840760)
     /* 12E7C0 0022E640 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12E7C4 0022E644 2824120C */  jal        func_004890A0
+    /* 12E7C4 0022E644 2824120C */  jal        DestroyEntityFx__4Fx_cFP7CEntity
     /* 12E7C8 0022E648 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
     /* 12E7CC 0022E64C 56000010 */  b          .L0022E7A8
     /* 12E7D0 0022E650 00000000 */   nop
@@ -134,7 +134,7 @@ glabel func_0022E580
     /* 12E8C4 0022E744 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 12E8C8 0022E748 17008310 */  beq        $a0, $v1, .L0022E7A8
     /* 12E8CC 0022E74C 00000000 */   nop
-    /* 12E8D0 0022E750 1C14858F */  lw         $a1, %gp_rel(D_0066C60C)($gp)
+    /* 12E8D0 0022E750 1C14858F */  lw         $a1, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 12E8D4 0022E754 0400A38C */  lw         $v1, 0x4($a1)
     /* 12E8D8 0022E758 21186400 */  addu       $v1, $v1, $a0
     /* 12E8DC 0022E75C 00006390 */  lbu        $v1, 0x0($v1)
@@ -157,7 +157,7 @@ glabel func_0022E580
     /* 12E918 0022E798 03000010 */  b          .L0022E7A8
     /* 12E91C 0022E79C 3000C3A4 */   sh        $v1, 0x30($a2)
   .L0022E7A0:
-    /* 12E920 0022E7A0 B0EF120C */  jal        func_004BBEC0
+    /* 12E920 0022E7A0 B0EF120C */  jal        DeleteOne__17CEntryExitManagerFi
     /* 12E924 0022E7A4 00000000 */   nop
   .L0022E7A8:
     /* 12E928 0022E7A8 01005226 */  addiu      $s2, $s2, 0x1

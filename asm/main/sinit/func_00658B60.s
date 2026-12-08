@@ -56,9 +56,9 @@ glabel func_00658B60
     /* 558D88 00658C08 100060A0 */  sb         $zero, 0x10($v1)
     /* 558D8C 00658C0C CC3F130C */  jal        func_004CFF30
     /* 558D90 00658C10 100040AC */   sw        $zero, 0x10($v0)
-    /* 558D94 00658C14 7000043C */  lui        $a0, %hi(D_006F93E0)
+    /* 558D94 00658C14 7000043C */  lui        $a0, %hi(ScriptSphereArray__11CTheScripts)
     /* 558D98 00658C18 2000053C */  lui        $a1, %hi(func_001FFCC0)
-    /* 558D9C 00658C1C E0938424 */  addiu      $a0, $a0, %lo(D_006F93E0)
+    /* 558D9C 00658C1C E0938424 */  addiu      $a0, $a0, %lo(ScriptSphereArray__11CTheScripts)
     /* 558DA0 00658C20 C0FCA524 */  addiu      $a1, $a1, %lo(func_001FFCC0)
     /* 558DA4 00658C24 2D300000 */  daddu      $a2, $zero, $zero
     /* 558DA8 00658C28 18000724 */  addiu      $a3, $zero, 0x18
@@ -82,18 +82,18 @@ glabel func_00658B60
     /* 558DF0 00658C70 3C000724 */  addiu      $a3, $zero, 0x3C
     /* 558DF4 00658C74 1859150C */  jal        __construct_array
     /* 558DF8 00658C78 80000824 */   addiu     $t0, $zero, 0x80
-    /* 558DFC 00658C7C 7000043C */  lui        $a0, %hi(D_006FCCE0)
+    /* 558DFC 00658C7C 7000043C */  lui        $a0, %hi(ScriptSprites__11CTheScripts)
     /* 558E00 00658C80 2B00053C */  lui        $a1, %hi(func_002B07D0)
     /* 558E04 00658C84 2B00063C */  lui        $a2, %hi(func_002B07E0)
-    /* 558E08 00658C88 E0CC8424 */  addiu      $a0, $a0, %lo(D_006FCCE0)
+    /* 558E08 00658C88 E0CC8424 */  addiu      $a0, $a0, %lo(ScriptSprites__11CTheScripts)
     /* 558E0C 00658C8C D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
     /* 558E10 00658C90 E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
     /* 558E14 00658C94 04000724 */  addiu      $a3, $zero, 0x4
     /* 558E18 00658C98 1859150C */  jal        __construct_array
     /* 558E1C 00658C9C 80000824 */   addiu     $t0, $zero, 0x80
-    /* 558E20 00658CA0 7000043C */  lui        $a0, %hi(D_006FD8D0)
+    /* 558E20 00658CA0 7000043C */  lui        $a0, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 558E24 00658CA4 2000053C */  lui        $a1, %hi(func_001FFBF0)
-    /* 558E28 00658CA8 D0D88424 */  addiu      $a0, $a0, %lo(D_006FD8D0)
+    /* 558E28 00658CA8 D0D88424 */  addiu      $a0, $a0, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 558E2C 00658CAC F0FBA524 */  addiu      $a1, $a1, %lo(func_001FFBF0)
     /* 558E30 00658CB0 2D300000 */  daddu      $a2, $zero, $zero
     /* 558E34 00658CB4 7C000724 */  addiu      $a3, $zero, 0x7C

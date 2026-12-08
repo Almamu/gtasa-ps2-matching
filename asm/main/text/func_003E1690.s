@@ -19,8 +19,8 @@ glabel func_003E1690
     /* 2E1828 003E16A8 01000224 */   addiu     $v0, $zero, 0x1
   .L003E16AC:
     /* 2E182C 003E16AC 22008584 */  lh         $a1, 0x22($a0)
-    /* 2E1830 003E16B0 7B00063C */  lui        $a2, %hi(D_007A8880)
-    /* 2E1834 003E16B4 8088C624 */  addiu      $a2, $a2, %lo(D_007A8880)
+    /* 2E1830 003E16B0 7B00063C */  lui        $a2, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2E1834 003E16B4 8088C624 */  addiu      $a2, $a2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2E1838 003E16B8 2000A327 */  addiu      $v1, $sp, 0x20
     /* 2E183C 003E16BC 1000A227 */  addiu      $v0, $sp, 0x10
     /* 2E1840 003E16C0 80280500 */  sll        $a1, $a1, 2

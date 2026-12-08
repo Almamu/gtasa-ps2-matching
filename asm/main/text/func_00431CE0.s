@@ -77,7 +77,7 @@ glabel func_00431CE0
     /* 331F50 00431DD0 04008010 */  beqz       $a0, .L00431DE4
     /* 331F54 00431DD4 00000000 */   nop
     /* 331F58 00431DD8 0C00028E */  lw         $v0, 0xC($s0)
-    /* 331F5C 00431DDC 74AE0B0C */  jal        func_002EB9D0
+    /* 331F5C 00431DDC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 331F60 00431DE0 24044524 */   addiu     $a1, $v0, 0x424
   .L00431DE4:
     /* 331F64 00431DE4 0C00068E */  lw         $a2, 0xC($s0)

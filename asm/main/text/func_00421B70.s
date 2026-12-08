@@ -42,7 +42,7 @@ glabel func_00421B70
     /* 321D60 00421BE0 2800848E */  lw         $a0, 0x28($s4)
     /* 321D64 00421BE4 06008010 */  beqz       $a0, .L00421C00
     /* 321D68 00421BE8 28008526 */   addiu     $a1, $s4, 0x28
-    /* 321D6C 00421BEC 74AE0B0C */  jal        func_002EB9D0
+    /* 321D6C 00421BEC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 321D70 00421BF0 00000000 */   nop
     /* 321D74 00421BF4 01000324 */  addiu      $v1, $zero, 0x1
     /* 321D78 00421BF8 02000010 */  b          .L00421C04
@@ -79,7 +79,7 @@ glabel func_00421B70
     /* 321DEC 00421C6C 2800858E */   lw        $a1, 0x28($s4)
     /* 321DF0 00421C70 1000848E */  lw         $a0, 0x10($s4)
     /* 321DF4 00421C74 2C00858E */  lw         $a1, 0x2C($s4)
-    /* 321DF8 00421C78 54E9130C */  jal        func_004FA550
+    /* 321DF8 00421C78 54E9130C */  jal        UpdateOffset__9IKChain_cFi5RwV3d
     /* 321DFC 00421C7C 30008626 */   addiu     $a2, $s4, 0x30
     /* 321E00 00421C80 1000848E */  lw         $a0, 0x10($s4)
     /* 321E04 00421C84 68E9130C */  jal        func_004FA5A0

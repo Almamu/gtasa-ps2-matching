@@ -26,7 +26,7 @@ glabel func_004FB3E0
     /* 3FB594 004FB414 2D100000 */   daddu     $v0, $zero, $zero
   .L004FB418:
     /* 3FB598 004FB418 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3FB59C 004FB41C C084100C */  jal        func_00421300
+    /* 3FB59C 004FB41C C084100C */  jal        GetTaskAtSlot__20CTaskSimpleIKManagerFi
     /* 3FB5A0 004FB420 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FB5A4 004FB424 44004010 */  beqz       $v0, .L004FB538
     /* 3FB5A8 004FB428 2D204000 */   daddu     $a0, $v0, $zero

@@ -96,7 +96,7 @@ glabel func_0039E470
     /* 29E70C 0039E58C 2D200002 */   daddu     $a0, $s0, $zero
     /* 29E710 0039E590 2D200002 */  daddu      $a0, $s0, $zero
     /* 29E714 0039E594 D8E74526 */  addiu      $a1, $s2, %lo(func_0039E7D8)
-    /* 29E718 0039E598 8AFD0C0C */  jal        func_0033F628
+    /* 29E718 0039E598 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 29E71C 0039E59C 2D306002 */   daddu     $a2, $s3, $zero
     /* 29E720 0039E5A0 2D102002 */  daddu      $v0, $s1, $zero
     /* 29E724 0039E5A4 5000B07B */  lq         $s0, 0x50($sp)

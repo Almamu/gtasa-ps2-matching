@@ -10,8 +10,8 @@
 nonmatching func_00580DC0, 0xC
 
 glabel func_00580DC0
-    /* 480F40 00580DC0 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 480F40 00580DC0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 480F44 00580DC4 C85D1508 */  j          func_00557720
-    /* 480F48 00580DC8 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 480F48 00580DC8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
 endlabel func_00580DC0
     /* 480F4C 00580DCC 00000000 */  nop

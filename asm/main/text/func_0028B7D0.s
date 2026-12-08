@@ -19,9 +19,9 @@ glabel GetModelInfo__10CModelInfoFPCcPi
     /* 18B968 0028B7E8 E83AC128 */  slti       $at, $a2, 0x3AE8
     /* 18B96C 0028B7EC 18002010 */  beqz       $at, .L0028B850
     /* 18B970 0028B7F0 2D28C000 */   daddu     $a1, $a2, $zero
-    /* 18B974 0028B7F4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 18B974 0028B7F4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 18B978 0028B7F8 80200600 */  sll        $a0, $a2, 2
-    /* 18B97C 0028B7FC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 18B97C 0028B7FC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18B980 0028B800 21206400 */  addu       $a0, $v1, $a0
     /* 18B984 0028B804 00000000 */  nop
   .L0028B808:
@@ -47,9 +47,9 @@ glabel GetModelInfo__10CModelInfoFPCcPi
     /* 18B9CC 0028B84C 04008424 */   addiu     $a0, $a0, 0x4
   .L0028B850:
     /* 18B9D0 0028B850 1700C004 */  bltz       $a2, .L0028B8B0
-    /* 18B9D4 0028B854 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* 18B9D4 0028B854 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 18B9D8 0028B858 80200600 */  sll        $a0, $a2, 2
-    /* 18B9DC 0028B85C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 18B9DC 0028B85C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18B9E0 0028B860 21286400 */  addu       $a1, $v1, $a0
     /* 18B9E4 0028B864 00000000 */  nop
   .L0028B868:

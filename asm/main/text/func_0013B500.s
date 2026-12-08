@@ -37,10 +37,10 @@ glabel func_0013B500
     /* 3B6E0 0013B560 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3B6E4 0013B564 01000524 */   addiu     $a1, $zero, 0x1
     /* 3B6E8 0013B568 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 3B6EC 0013B56C 4C90090C */  jal        func_00264130
+    /* 3B6EC 0013B56C 4C90090C */  jal        FindPlayerPed__Fi
     /* 3B6F0 0013B570 1C01A0AF */   sw        $zero, 0x11C($sp)
     /* 3B6F4 0013B574 2D984000 */  daddu      $s3, $v0, $zero
-    /* 3B6F8 0013B578 4C90090C */  jal        func_00264130
+    /* 3B6F8 0013B578 4C90090C */  jal        FindPlayerPed__Fi
     /* 3B6FC 0013B57C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3B700 0013B580 2D286002 */  daddu      $a1, $s3, $zero
     /* 3B704 0013B584 2D304000 */  daddu      $a2, $v0, $zero
@@ -91,8 +91,8 @@ glabel func_0013B500
     /* 3B7B0 0013B630 B08E0A0C */  jal        func_002A3AC0
     /* 3B7B4 0013B634 F800A0AF */   sw        $zero, 0xF8($sp)
     /* 3B7B8 0013B638 01000A24 */  addiu      $t2, $zero, 0x1
-    /* 3B7BC 0013B63C A80991AF */  sw         $s1, %gp_rel(D_0066BB98)($gp)
-    /* 3B7C0 0013B640 98098AA3 */  sb         $t2, %gp_rel(D_0066BB88)($gp)
+    /* 3B7BC 0013B63C A80991AF */  sw         $s1, %gp_rel(pIgnoreEntity__6CWorld)($gp)
+    /* 3B7C0 0013B640 98098AA3 */  sb         $t2, %gp_rel(bIncludeBikers__6CWorld)($gp)
     /* 3B7C4 0013B644 1001A427 */  addiu      $a0, $sp, 0x110
     /* 3B7C8 0013B648 0000AAFF */  sd         $t2, 0x0($sp)
     /* 3B7CC 0013B64C 0001A527 */  addiu      $a1, $sp, 0x100
@@ -104,9 +104,9 @@ glabel func_0013B500
     /* 3B7E4 0013B664 2D480002 */  daddu      $t1, $s0, $zero
     /* 3B7E8 0013B668 2000A0FF */  sd         $zero, 0x20($sp)
     /* 3B7EC 0013B66C 0000488E */  lw         $t0, 0x0($s2)
-    /* 3B7F0 0013B670 B0F9040C */  jal        func_0013E6C0
+    /* 3B7F0 0013B670 B0F9040C */  jal        ProcessLineOfSight__7CWeaponFRC7CVectorRC7CVectorR9CColPointRP7CEntity11eWeaponTypeP7CEntitybbbbbbb
     /* 3B7F4 0013B674 2D584001 */   daddu     $t3, $t2, $zero
-    /* 3B7F8 0013B678 88F7090C */  jal        func_0027DE20
+    /* 3B7F8 0013B678 88F7090C */  jal        ResetLineTestOptions__6CWorldFv
     /* 3B7FC 0013B67C 00000000 */   nop
     /* 3B800 0013B680 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 3B804 0013B684 03004230 */  andi       $v0, $v0, 0x3

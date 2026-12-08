@@ -23,7 +23,7 @@ glabel func_004A6730
   .L004A6758:
     /* 3A68D8 004A6758 0400518E */  lw         $s1, 0x4($s2)
     /* 3A68DC 004A675C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 3A68E0 004A6760 4C90090C */  jal        func_00264130
+    /* 3A68E0 004A6760 4C90090C */  jal        FindPlayerPed__Fi
     /* 3A68E4 004A6764 01001064 */   daddiu    $s0, $zero, 0x1
     /* 3A68E8 004A6768 1D004010 */  beqz       $v0, .L004A67E0
     /* 3A68EC 004A676C 2D204000 */   daddu     $a0, $v0, $zero

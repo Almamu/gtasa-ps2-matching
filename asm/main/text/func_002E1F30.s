@@ -743,7 +743,7 @@ glabel func_002E1F30
     /* 1E2B84 002E2A04 36100046 */  c.le.s     $f2, $f0
     /* 1E2B88 002E2A08 03000145 */  bc1t       .L002E2A18
     /* 1E2B8C 002E2A0C 00000000 */   nop
-    /* 1E2B90 002E2A10 908A0B0C */  jal        func_002E2A40
+    /* 1E2B90 002E2A10 908A0B0C */  jal        SwitchOff__10CEscalatorFv
     /* 1E2B94 002E2A14 2D204002 */   daddu     $a0, $s2, $zero
   .L002E2A18:
     /* 1E2B98 002E2A18 4000BFDF */  ld         $ra, 0x40($sp)

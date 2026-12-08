@@ -62,7 +62,7 @@ glabel func_0024CB00
     /* 14CD40 0024CBC0 00080046 */  add.s      $f0, $f1, $f0
     /* 14CD44 0024CBC4 4800A4E7 */  swc1       $f4, 0x48($sp)
     /* 14CD48 0024CBC8 4400A2E7 */  swc1       $f2, 0x44($sp)
-    /* 14CD4C 0024CBCC 1840040C */  jal        func_00110060
+    /* 14CD4C 0024CBCC 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14CD50 0024CBD0 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 14CD54 0024CBD4 4C0001C6 */  lwc1       $f1, 0x4C($s0)
     /* 14CD58 0024CBD8 5800A0C7 */  lwc1       $f0, 0x58($sp)

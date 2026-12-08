@@ -32,7 +32,7 @@ glabel func_002D7850
     /* 1D7A18 002D7898 00000000 */  nop
     /* 1D7A1C 002D789C 25208200 */  or         $a0, $a0, $v0
   .L002D78A0:
-    /* 1D7A20 002D78A0 545D0B0C */  jal        func_002D7550
+    /* 1D7A20 002D78A0 545D0B0C */  jal        UpdateFatAndMuscleStats__6CStatsFUi
     /* 1D7A24 002D78A4 00000000 */   nop
     /* 1D7A28 002D78A8 100E838F */  lw         $v1, %gp_rel(D_0066C000)($gp)
     /* 1D7A2C 002D78AC 04006004 */  bltz       $v1, .L002D78C0
@@ -64,7 +64,7 @@ glabel func_002D7850
     /* 1D7A8C 002D790C 8000013C */  lui        $at, %hi(D_00802738)
     /* 1D7A90 002D7910 01000424 */  addiu      $a0, $zero, 0x1
     /* 1D7A94 002D7914 38272CC4 */  lwc1       $f12, %lo(D_00802738)($at)
-    /* 1D7A98 002D7918 D8590B0C */  jal        func_002D6760
+    /* 1D7A98 002D7918 D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D7A9C 002D791C 16000524 */   addiu     $a1, $zero, 0x16
     /* 1D7AA0 002D7920 1B000010 */  b          .L002D7990
     /* 1D7AA4 002D7924 0000BFDF */   ld        $ra, 0x0($sp)

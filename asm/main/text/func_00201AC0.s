@@ -34,7 +34,7 @@ glabel func_00201AC0
     /* 101C90 00201B10 88EF228C */  lw         $v0, %lo(D_006FEF88)($at)
     /* 101C94 00201B14 1C0222AE */  sw         $v0, 0x21C($s1)
     /* 101C98 00201B18 1C02248E */  lw         $a0, 0x21C($s1)
-    /* 101C9C 00201B1C 74AE0B0C */  jal        func_002EB9D0
+    /* 101C9C 00201B1C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 101CA0 00201B20 1C022526 */   addiu     $a1, $s1, 0x21C
   .L00201B24:
     /* 101CA4 00201B24 6900013C */  lui        $at, %hi(D_00688378)
@@ -42,7 +42,7 @@ glabel func_00201AC0
     /* 101CAC 00201B2C 78832390 */  lbu        $v1, %lo(D_00688378)($at)
     /* 101CB0 00201B30 0F006214 */  bne        $v1, $v0, .L00201B70
     /* 101CB4 00201B34 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 101CB8 00201B38 4C90090C */  jal        func_00264130
+    /* 101CB8 00201B38 4C90090C */  jal        FindPlayerPed__Fi
     /* 101CBC 00201B3C 00000000 */   nop
     /* 101CC0 00201B40 09004010 */  beqz       $v0, .L00201B68
     /* 101CC4 00201B44 2D200000 */   daddu     $a0, $zero, $zero
@@ -300,11 +300,11 @@ glabel func_00201AC0
     /* 10205C 00201EDC 8E010010 */  b          .L00202518
     /* 102060 00201EE0 4AE622A0 */   sb        $v0, %lo(D_006FE64A)($at)
   .L00201EE4:
-    /* 102064 00201EE4 4C90090C */  jal        func_00264130
+    /* 102064 00201EE4 4C90090C */  jal        FindPlayerPed__Fi
     /* 102068 00201EE8 00000000 */   nop
     /* 10206C 00201EEC 3C010216 */  bne        $s0, $v0, .L002023E0
     /* 102070 00201EF0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 102074 00201EF4 4C90090C */  jal        func_00264130
+    /* 102074 00201EF4 4C90090C */  jal        FindPlayerPed__Fi
     /* 102078 00201EF8 00000000 */   nop
     /* 10207C 00201EFC 1400438C */  lw         $v1, 0x14($v0)
     /* 102080 00201F00 03006010 */  beqz       $v1, .L00201F10
@@ -321,18 +321,18 @@ glabel func_00201AC0
     /* 1020A4 00201F24 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 1020A8 00201F28 000042E4 */  swc1       $f2, 0x0($v0)
     /* 1020AC 00201F2C 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 1020B0 00201F30 4C90090C */  jal        func_00264130
+    /* 1020B0 00201F30 4C90090C */  jal        FindPlayerPed__Fi
     /* 1020B4 00201F34 080040E4 */   swc1      $f0, 0x8($v0)
     /* 1020B8 00201F38 1806120C */  jal        func_00481860
     /* 1020BC 00201F3C B404448C */   lw        $a0, 0x4B4($v0)
     /* 1020C0 00201F40 0C004010 */  beqz       $v0, .L00201F74
     /* 1020C4 00201F44 00000000 */   nop
-    /* 1020C8 00201F48 4C90090C */  jal        func_00264130
+    /* 1020C8 00201F48 4C90090C */  jal        FindPlayerPed__Fi
     /* 1020CC 00201F4C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1020D0 00201F50 1806120C */  jal        func_00481860
     /* 1020D4 00201F54 B404448C */   lw        $a0, 0x4B4($v0)
     /* 1020D8 00201F58 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1020DC 00201F5C 4C90090C */  jal        func_00264130
+    /* 1020DC 00201F5C 4C90090C */  jal        FindPlayerPed__Fi
     /* 1020E0 00201F60 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1020E4 00201F64 2D200002 */  daddu      $a0, $s0, $zero
     /* 1020E8 00201F68 2D284000 */  daddu      $a1, $v0, $zero
@@ -401,7 +401,7 @@ glabel func_00201AC0
     /* 1021DC 0020205C CA000010 */  b          .L00202388
     /* 1021E0 00202060 A801A0E7 */   swc1      $f0, 0x1A8($sp)
   .L00202064:
-    /* 1021E4 00202064 4C90090C */  jal        func_00264130
+    /* 1021E4 00202064 4C90090C */  jal        FindPlayerPed__Fi
     /* 1021E8 00202068 00000000 */   nop
     /* 1021EC 0020206C 1005120C */  jal        func_00481440
     /* 1021F0 00202070 B404448C */   lw        $a0, 0x4B4($v0)
@@ -489,7 +489,7 @@ glabel func_00201AC0
     /* 102334 002021B4 7000013C */  lui        $at, %hi(D_006FF478)
     /* 102338 002021B8 78F420C4 */  lwc1       $f0, %lo(D_006FF478)($at)
     /* 10233C 002021BC 42230146 */  mul.s      $f13, $f4, $f1
-    /* 102340 002021C0 F4A2040C */  jal        func_00128BD0
+    /* 102340 002021C0 F4A2040C */  jal        __ct__7CVectorFfff
     /* 102344 002021C4 82230046 */   mul.s     $f14, $f4, $f0
     /* 102348 002021C8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 10234C 002021CC 7000013C */  lui        $at, %hi(D_006FF468)

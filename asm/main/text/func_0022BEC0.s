@@ -90,15 +90,15 @@ glabel func_0022BEC0
     /* 12C164 0022BFE4 2D580000 */  daddu      $t3, $zero, $zero
     /* 12C168 0022BFE8 21182302 */  addu       $v1, $s1, $v1
     /* 12C16C 0022BFEC F0A383AF */  sw         $v1, %gp_rel(D_006655E0)($gp)
-    /* 12C170 0022BFF0 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 12C170 0022BFF0 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12C174 0022BFF4 0000A0FF */  sd         $zero, 0x0($sp)
     /* 12C178 0022BFF8 0800A0FF */  sd         $zero, 0x8($sp)
     /* 12C17C 0022BFFC 1000A0FF */  sd         $zero, 0x10($sp)
-    /* 12C180 0022C000 90FE090C */  jal        func_0027FA40
+    /* 12C180 0022C000 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 12C184 0022C004 1800A0FF */   sd        $zero, 0x18($sp)
     /* 12C188 0022C008 FF004230 */  andi       $v0, $v0, 0xFF
     /* 12C18C 0022C00C 06004010 */  beqz       $v0, .L0022C028
-    /* 12C190 0022C010 A80980AF */   sw        $zero, %gp_rel(D_0066BB98)($gp)
+    /* 12C190 0022C010 A80980AF */   sw        $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12C194 0022C014 01000324 */  addiu      $v1, $zero, 0x1
     /* 12C198 0022C018 7000013C */  lui        $at, %hi(D_006FF607)
     /* 12C19C 0022C01C 2D100000 */  daddu      $v0, $zero, $zero
@@ -106,7 +106,7 @@ glabel func_0022BEC0
     /* 12C1A4 0022C024 07F623A0 */   sb        $v1, %lo(D_006FF607)($at)
   .L0022C028:
     /* 12C1A8 0022C028 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 12C1AC 0022C02C D240150C */  jal        func_00550348
+    /* 12C1AC 0022C02C D240150C */  jal        rand
     /* 12C1B0 0022C030 940682AF */   sw        $v0, %gp_rel(D_0066B884)($gp)
     /* 12C1B4 0022C034 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 12C1B8 0022C038 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -121,7 +121,7 @@ glabel func_0022BEC0
     /* 12C1DC 0022C05C 940680E7 */  swc1       $f0, %gp_rel(D_0066B884)($gp)
   .L0022C060:
     /* 12C1E0 0022C060 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 12C1E4 0022C064 D240150C */  jal        func_00550348
+    /* 12C1E4 0022C064 D240150C */  jal        rand
     /* 12C1E8 0022C068 980682AF */   sw        $v0, %gp_rel(D_0066B888)($gp)
     /* 12C1EC 0022C06C FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 12C1F0 0022C070 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -135,7 +135,7 @@ glabel func_0022BEC0
     /* 12C210 0022C090 02000146 */  mul.s      $f0, $f0, $f1
     /* 12C214 0022C094 980680E7 */  swc1       $f0, %gp_rel(D_0066B888)($gp)
   .L0022C098:
-    /* 12C218 0022C098 D240150C */  jal        func_00550348
+    /* 12C218 0022C098 D240150C */  jal        rand
     /* 12C21C 0022C09C 00000000 */   nop
     /* 12C220 0022C0A0 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 12C224 0022C0A4 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -311,14 +311,14 @@ glabel func_0022BEC0
     /* 12C4C8 0022C348 00000446 */  add.s      $f0, $f0, $f4
     /* 12C4CC 0022C34C 000060E6 */  swc1       $f0, 0x0($s3)
     /* 12C4D0 0022C350 BC01A28F */  lw         $v0, 0x1BC($sp)
-    /* 12C4D4 0022C354 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 12C4D4 0022C354 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12C4D8 0022C358 0000A0FF */  sd         $zero, 0x0($sp)
     /* 12C4DC 0022C35C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 12C4E0 0022C360 1000A0FF */  sd         $zero, 0x10($sp)
-    /* 12C4E4 0022C364 90FE090C */  jal        func_0027FA40
+    /* 12C4E4 0022C364 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 12C4E8 0022C368 1800A0FF */   sd        $zero, 0x18($sp)
     /* 12C4EC 0022C36C 2B100200 */  sltu       $v0, $zero, $v0
-    /* 12C4F0 0022C370 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 12C4F0 0022C370 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12C4F4 0022C374 01004338 */  xori       $v1, $v0, 0x1
     /* 12C4F8 0022C378 A0068283 */  lb         $v0, %gp_rel(D_0066B890)($gp)
     /* 12C4FC 0022C37C 05004014 */  bnez       $v0, .L0022C394

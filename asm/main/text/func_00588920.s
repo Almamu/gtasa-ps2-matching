@@ -21,8 +21,8 @@ glabel func_00588920
     /* 488AC0 00588940 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 488AC4 00588944 2D304000 */   daddu     $a2, $v0, $zero
     /* 488AC8 00588948 22000486 */  lh         $a0, 0x22($s0)
-    /* 488ACC 0058894C 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 488AD0 00588950 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 488ACC 0058894C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 488AD0 00588950 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 488AD4 00588954 1400028E */  lw         $v0, 0x14($s0)
     /* 488AD8 00588958 80200400 */  sll        $a0, $a0, 2
     /* 488ADC 0058895C 21186400 */  addu       $v1, $v1, $a0

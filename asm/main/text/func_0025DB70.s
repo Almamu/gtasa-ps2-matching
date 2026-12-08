@@ -27,7 +27,7 @@ glabel func_0025DB70
   .L0025DBA8:
     /* 15DD28 0025DBA8 FC0072AE */  sw         $s2, 0xFC($s3)
     /* 15DD2C 0025DBAC FC00648E */  lw         $a0, 0xFC($s3)
-    /* 15DD30 0025DBB0 74AE0B0C */  jal        func_002EB9D0
+    /* 15DD30 0025DBB0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 15DD34 0025DBB4 FC006526 */   addiu     $a1, $s3, 0xFC
     /* 15DD38 0025DBB8 1400428E */  lw         $v0, 0x14($s2)
     /* 15DD3C 0025DBBC 06004014 */  bnez       $v0, .L0025DBD8
@@ -53,10 +53,10 @@ glabel func_0025DB70
     /* 15DD88 0025DC08 D806448E */  lw         $a0, 0x6D8($s2)
     /* 15DD8C 0025DC0C 06008010 */  beqz       $a0, .L0025DC28
     /* 15DD90 0025DC10 00000000 */   nop
-    /* 15DD94 0025DC14 4CFE0C0C */  jal        func_0033F930
+    /* 15DD94 0025DC14 4CFE0C0C */  jal        RwFrameGetLTM
     /* 15DD98 0025DC18 00000000 */   nop
     /* 15DD9C 0025DC1C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 15DDA0 0025DC20 383B040C */  jal        func_0010ECE0
+    /* 15DDA0 0025DC20 383B040C */  jal        UpdateMatrix__7CMatrixFP11RwMatrixTag
     /* 15DDA4 0025DC24 D000A427 */   addiu     $a0, $sp, 0xD0
   .L0025DC28:
     /* 15DDA8 0025DC28 09002012 */  beqz       $s1, .L0025DC50
@@ -137,13 +137,13 @@ glabel func_0025DB70
     /* 15DEC0 0025DD40 1C3F040C */  jal        func_0010FC70
     /* 15DEC4 0025DD44 9000A427 */   addiu     $a0, $sp, 0x90
     /* 15DEC8 0025DD48 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 15DECC 0025DD4C D83E040C */  jal        func_0010FB60
+    /* 15DECC 0025DD4C D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 15DED0 0025DD50 5000A527 */   addiu     $a1, $sp, 0x50
     /* 15DED4 0025DD54 18016426 */  addiu      $a0, $s3, 0x118
     /* 15DED8 0025DD58 8A5E0E0C */  jal        func_00397A28
     /* 15DEDC 0025DD5C 5000A527 */   addiu     $a1, $sp, 0x50
     /* 15DEE0 0025DD60 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 15DEE4 0025DD64 E83A040C */  jal        func_0010EBA0
+    /* 15DEE4 0025DD64 E83A040C */  jal        __dt__7CMatrixFv
     /* 15DEE8 0025DD68 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 15DEEC 0025DD6C 00000000 */  nop
   .L0025DD70:
@@ -224,7 +224,7 @@ glabel func_0025DB70
     /* 15E000 0025DE80 0C79090C */  jal        func_0025E430
     /* 15E004 0025DE84 280162AE */   sw        $v0, 0x128($s3)
     /* 15E008 0025DE88 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 15E00C 0025DE8C E83A040C */  jal        func_0010EBA0
+    /* 15E00C 0025DE8C E83A040C */  jal        __dt__7CMatrixFv
     /* 15E010 0025DE90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 15E014 0025DE94 2D104002 */  daddu      $v0, $s2, $zero
   .L0025DE98:

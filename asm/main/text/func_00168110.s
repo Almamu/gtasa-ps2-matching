@@ -334,7 +334,7 @@ glabel func_00168110
   .L001685B8:
     /* 68738 001685B8 9000A427 */  addiu      $a0, $sp, 0x90
   .L001685BC:
-    /* 6873C 001685BC E83A040C */  jal        func_0010EBA0
+    /* 6873C 001685BC E83A040C */  jal        __dt__7CMatrixFv
     /* 68740 001685C0 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001685C4:
     /* 68744 001685C4 00002392 */  lbu        $v1, 0x0($s1)

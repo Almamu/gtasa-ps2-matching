@@ -21,7 +21,7 @@ glabel func_0041B930
     /* 31BACC 0041B94C 0C00828C */  lw         $v0, 0xC($a0)
     /* 31BAD0 0041B950 04004014 */  bnez       $v0, .L0041B964
     /* 31BAD4 0041B954 2D100000 */   daddu     $v0, $zero, $zero
-    /* 31BAD8 0041B958 5C6E100C */  jal        func_0041B970
+    /* 31BAD8 0041B958 5C6E100C */  jal        StartAnim__18CTaskSimpleSitDownFP4CPed
     /* 31BADC 0041B95C 00000000 */   nop
     /* 31BAE0 0041B960 2D100000 */  daddu      $v0, $zero, $zero
   .L0041B964:

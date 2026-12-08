@@ -10,9 +10,9 @@
 nonmatching func_003AC5A0, 0x1A0
 
 glabel func_003AC5A0
-    /* 2AC720 003AC5A0 8300033C */  lui        $v1, %hi(D_0082B460)
+    /* 2AC720 003AC5A0 8300033C */  lui        $v1, %hi(aRopes__6CRopes)
     /* 2AC724 003AC5A4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 2AC728 003AC5A8 60B46324 */  addiu      $v1, $v1, %lo(D_0082B460)
+    /* 2AC728 003AC5A8 60B46324 */  addiu      $v1, $v1, %lo(aRopes__6CRopes)
     /* 2AC72C 003AC5AC 00000000 */  nop
   .L003AC5B0:
     /* 2AC730 003AC5B0 25036290 */  lbu        $v0, 0x325($v1)
@@ -44,9 +44,9 @@ glabel func_003AC5A0
     /* 2AC790 003AC610 1810E200 */  mult       $v0, $a3, $v0
     /* 2AC794 003AC614 68B40825 */  addiu      $t0, $t0, %lo(D_0082B468)
     /* 2AC798 003AC618 82000C46 */  mul.s      $f2, $f0, $f12
-    /* 2AC79C 003AC61C 8300043C */  lui        $a0, %hi(D_0082B460)
+    /* 2AC79C 003AC61C 8300043C */  lui        $a0, %hi(aRopes__6CRopes)
     /* 2AC7A0 003AC620 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 2AC7A4 003AC624 60B48424 */  addiu      $a0, $a0, %lo(D_0082B460)
+    /* 2AC7A4 003AC624 60B48424 */  addiu      $a0, $a0, %lo(aRopes__6CRopes)
     /* 2AC7A8 003AC628 21580201 */  addu       $t3, $t0, $v0
     /* 2AC7AC 003AC62C 8300073C */  lui        $a3, %hi(D_0082B464)
     /* 2AC7B0 003AC630 64B4E724 */  addiu      $a3, $a3, %lo(D_0082B464)

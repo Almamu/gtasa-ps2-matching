@@ -186,7 +186,7 @@ glabel func_0055F590
     /* 45F988 0055F808 00000000 */   nop
     /* 45F98C 0055F80C 00000000 */  nop
   .L0055F810:
-    /* 45F990 0055F810 9877060C */  jal        func_0019DE60
+    /* 45F990 0055F810 9877060C */  jal        IsAlive__4CPedCFv
     /* 45F994 0055F814 0400848E */   lw        $a0, 0x4($s4)
     /* 45F998 0055F818 07004014 */  bnez       $v0, .L0055F838
     /* 45F99C 0055F81C 2D208002 */   daddu     $a0, $s4, $zero
@@ -237,7 +237,7 @@ glabel func_0055F590
     /* 45FA40 0055F8C0 09004014 */  bnez       $v0, .L0055F8E8
     /* 45FA44 0055F8C4 00000000 */   nop
     /* 45FA48 0055F8C8 0400908E */  lw         $s0, 0x4($s4)
-    /* 45FA4C 0055F8CC 4C90090C */  jal        func_00264130
+    /* 45FA4C 0055F8CC 4C90090C */  jal        FindPlayerPed__Fi
     /* 45FA50 0055F8D0 2D200000 */   daddu     $a0, $zero, $zero
     /* 45FA54 0055F8D4 04000216 */  bne        $s0, $v0, .L0055F8E8
     /* 45FA58 0055F8D8 00000000 */   nop
@@ -246,7 +246,7 @@ glabel func_0055F590
     /* 45FA64 0055F8E4 00000000 */  nop
   .L0055F8E8:
     /* 45FA68 0055F8E8 0400908E */  lw         $s0, 0x4($s4)
-    /* 45FA6C 0055F8EC 4C90090C */  jal        func_00264130
+    /* 45FA6C 0055F8EC 4C90090C */  jal        FindPlayerPed__Fi
     /* 45FA70 0055F8F0 2D200000 */   daddu     $a0, $zero, $zero
     /* 45FA74 0055F8F4 04000212 */  beq        $s0, $v0, .L0055F908
     /* 45FA78 0055F8F8 00000000 */   nop

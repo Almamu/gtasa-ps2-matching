@@ -211,7 +211,7 @@ glabel func_003081C0
     /* 2085FC 0030847C 21206202 */  addu       $a0, $s3, $v0
     /* 208600 00308480 C0B31946 */  add.s      $f15, $f22, $f25
     /* 208604 00308484 06A30046 */  mov.s      $f12, $f20
-    /* 208608 00308488 9C2B0C0C */  jal        func_0030AE70
+    /* 208608 00308488 9C2B0C0C */  jal        HighlightImportantArea__11CTheScriptsFUifffff
     /* 20860C 0030848C 06AC0046 */   mov.s     $f16, $f21
     /* 208610 00308490 0B000010 */  b          .L003084C0
     /* 208614 00308494 00000000 */   nop
@@ -223,7 +223,7 @@ glabel func_003081C0
     /* 208628 003084A8 21206302 */  addu       $a0, $s3, $v1
     /* 20862C 003084AC C0B31946 */  add.s      $f15, $f22, $f25
     /* 208630 003084B0 00808244 */  mtc1       $v0, $f16
-    /* 208634 003084B4 9C2B0C0C */  jal        func_0030AE70
+    /* 208634 003084B4 9C2B0C0C */  jal        HighlightImportantArea__11CTheScriptsFUifffff
     /* 208638 003084B8 06A30046 */   mov.s     $f12, $f20
     /* 20863C 003084BC 00000000 */  nop
   .L003084C0:

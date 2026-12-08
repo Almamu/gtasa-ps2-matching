@@ -144,7 +144,7 @@ glabel func_00494490
     /* 3947E0 00494660 87000010 */  b          .L00494880
     /* 3947E4 00494664 2D100000 */   daddu     $v0, $zero, $zero
   .L00494668:
-    /* 3947E8 00494668 D240150C */  jal        func_00550348
+    /* 3947E8 00494668 D240150C */  jal        rand
     /* 3947EC 0049466C 00000000 */   nop
     /* 3947F0 00494670 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3947F4 00494674 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -182,7 +182,7 @@ glabel func_00494490
     /* 394874 004946F4 2D282002 */  daddu      $a1, $s1, $zero
     /* 394878 004946F8 D000A627 */  addiu      $a2, $sp, 0xD0
     /* 39487C 004946FC FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 394880 00494700 7440120C */  jal        func_004901D0
+    /* 394880 00494700 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 394884 00494704 2D480000 */   daddu     $t1, $zero, $zero
     /* 394888 00494708 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 39488C 0049470C 2D20C002 */  daddu      $a0, $s6, $zero
@@ -204,7 +204,7 @@ glabel func_00494490
     /* 3948CC 0049474C 1000448E */  lw         $a0, 0x10($s2)
     /* 3948D0 00494750 03008010 */  beqz       $a0, .L00494760
     /* 3948D4 00494754 10004526 */   addiu     $a1, $s2, 0x10
-    /* 3948D8 00494758 74AE0B0C */  jal        func_002EB9D0
+    /* 3948D8 00494758 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3948DC 0049475C 00000000 */   nop
   .L00494760:
     /* 3948E0 00494760 B404828E */  lw         $v0, 0x4B4($s4)
@@ -223,7 +223,7 @@ glabel func_00494490
     /* 394910 00494790 00000000 */   nop
     /* 394914 00494794 22005112 */  beq        $s2, $s1, .L00494820
     /* 394918 00494798 00000000 */   nop
-    /* 39491C 0049479C D240150C */  jal        func_00550348
+    /* 39491C 0049479C D240150C */  jal        rand
     /* 394920 004947A0 00000000 */   nop
     /* 394924 004947A4 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 394928 004947A8 8600043C */  lui        $a0, %hi(g_ikChainMan)
@@ -254,7 +254,7 @@ glabel func_00494490
     /* 39498C 0049480C 02080046 */  mul.s      $f0, $f1, $f0
     /* 394990 00494810 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 394994 00494814 00000244 */  mfc1       $v0, $f0
-    /* 394998 00494818 30EB130C */  jal        func_004FACC0
+    /* 394998 00494818 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 39499C 0049481C B80B4824 */   addiu     $t0, $v0, 0xBB8
   .L00494820:
     /* 3949A0 00494820 01001026 */  addiu      $s0, $s0, 0x1

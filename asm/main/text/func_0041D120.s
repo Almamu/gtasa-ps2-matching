@@ -35,24 +35,24 @@ glabel func_0041D120
     /* 31D2F8 0041D178 3400448E */  lw         $a0, 0x34($s2)
     /* 31D2FC 0041D17C 06008010 */  beqz       $a0, .L0041D198
     /* 31D300 0041D180 34004526 */   addiu     $a1, $s2, 0x34
-    /* 31D304 0041D184 74AE0B0C */  jal        func_002EB9D0
+    /* 31D304 0041D184 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 31D308 0041D188 00000000 */   nop
     /* 31D30C 0041D18C 3400428E */  lw         $v0, 0x34($s2)
     /* 31D310 0041D190 05000324 */  addiu      $v1, $zero, 0x5
     /* 31D314 0041D194 380143A0 */  sb         $v1, 0x138($v0)
   .L0041D198:
-    /* 31D318 0041D198 501E040C */  jal        func_00107940
+    /* 31D318 0041D198 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 31D31C 0041D19C 90CD8427 */   addiu     $a0, $gp, %gp_rel(D_00667F80)
     /* 31D320 0041D1A0 240042AE */  sw         $v0, 0x24($s2)
-    /* 31D324 0041D1A4 741E040C */  jal        func_001079D0
+    /* 31D324 0041D1A4 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 31D328 0041D1A8 98CD8427 */   addiu     $a0, $gp, %gp_rel(D_00667F88)
     /* 31D32C 0041D1AC 6200043C */  lui        $a0, %hi(D_006253E8)
     /* 31D330 0041D1B0 2C0042AE */  sw         $v0, 0x2C($s2)
-    /* 31D334 0041D1B4 501E040C */  jal        func_00107940
+    /* 31D334 0041D1B4 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 31D338 0041D1B8 E8538424 */   addiu     $a0, $a0, %lo(D_006253E8)
     /* 31D33C 0041D1BC 6200043C */  lui        $a0, %hi(D_006253F8)
     /* 31D340 0041D1C0 280042AE */  sw         $v0, 0x28($s2)
-    /* 31D344 0041D1C4 741E040C */  jal        func_001079D0
+    /* 31D344 0041D1C4 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 31D348 0041D1C8 F8538424 */   addiu     $a0, $a0, %lo(D_006253F8)
     /* 31D34C 0041D1CC 300042AE */  sw         $v0, 0x30($s2)
     /* 31D350 0041D1D0 2D104002 */  daddu      $v0, $s2, $zero

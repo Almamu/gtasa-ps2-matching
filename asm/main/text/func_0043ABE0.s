@@ -76,7 +76,7 @@ glabel func_0043ABE0
   .L0043ACC4:
     /* 33AE44 0043ACC4 1F004012 */  beqz       $s2, .L0043AD44
     /* 33AE48 0043ACC8 00000000 */   nop
-    /* 33AE4C 0043ACCC D240150C */  jal        func_00550348
+    /* 33AE4C 0043ACCC D240150C */  jal        rand
     /* 33AE50 0043ACD0 00000000 */   nop
     /* 33AE54 0043ACD4 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 33AE58 0043ACD8 01024128 */  slti       $at, $v0, 0x201

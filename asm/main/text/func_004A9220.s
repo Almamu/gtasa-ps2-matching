@@ -45,7 +45,7 @@ glabel func_004A9220
     /* 3A9418 004A9298 01000224 */   addiu     $v0, $zero, 0x1
     /* 3A941C 004A929C 00000000 */  nop
   .L004A92A0:
-    /* 3A9420 004A92A0 D240150C */  jal        func_00550348
+    /* 3A9420 004A92A0 D240150C */  jal        rand
     /* 3A9424 004A92A4 00000000 */   nop
     /* 3A9428 004A92A8 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3A942C 004A92AC 00088344 */  mtc1       $v1, $f1
@@ -89,7 +89,7 @@ glabel func_004A9220
     /* 3A94B8 004A9338 2D386002 */  daddu      $a3, $s3, $zero
     /* 3A94BC 004A933C 2D404002 */  daddu      $t0, $s2, $zero
     /* 3A94C0 004A9340 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3A94C4 004A9344 CCA3120C */  jal        func_004A8F30
+    /* 3A94C4 004A9344 CCA3120C */  jal        Shop_Place3PieceUnit__10Interior_cFiiiii
     /* 3A94C8 004A9348 2D480002 */   daddu     $t1, $s0, $zero
     /* 3A94CC 004A934C 2C000010 */  b          .L004A9400
     /* 3A94D0 004A9350 00000000 */   nop
@@ -102,7 +102,7 @@ glabel func_004A9220
     /* 3A94E8 004A9368 2D386002 */  daddu      $a3, $s3, $zero
     /* 3A94EC 004A936C 2D404002 */  daddu      $t0, $s2, $zero
     /* 3A94F0 004A9370 03000524 */  addiu      $a1, $zero, 0x3
-    /* 3A94F4 004A9374 CCA3120C */  jal        func_004A8F30
+    /* 3A94F4 004A9374 CCA3120C */  jal        Shop_Place3PieceUnit__10Interior_cFiiiii
     /* 3A94F8 004A9378 2D480002 */   daddu     $t1, $s0, $zero
     /* 3A94FC 004A937C 20000010 */  b          .L004A9400
     /* 3A9500 004A9380 00000000 */   nop
@@ -115,7 +115,7 @@ glabel func_004A9220
     /* 3A9518 004A9398 2D386002 */  daddu      $a3, $s3, $zero
     /* 3A951C 004A939C 2D404002 */  daddu      $t0, $s2, $zero
     /* 3A9520 004A93A0 06000524 */  addiu      $a1, $zero, 0x6
-    /* 3A9524 004A93A4 CCA3120C */  jal        func_004A8F30
+    /* 3A9524 004A93A4 CCA3120C */  jal        Shop_Place3PieceUnit__10Interior_cFiiiii
     /* 3A9528 004A93A8 2D480002 */   daddu     $t1, $s0, $zero
     /* 3A952C 004A93AC 14000010 */  b          .L004A9400
     /* 3A9530 004A93B0 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_004A9220
     /* 3A9540 004A93C0 2D386002 */  daddu      $a3, $s3, $zero
     /* 3A9544 004A93C4 2D404002 */  daddu      $t0, $s2, $zero
     /* 3A9548 004A93C8 09000524 */  addiu      $a1, $zero, 0x9
-    /* 3A954C 004A93CC CCA3120C */  jal        func_004A8F30
+    /* 3A954C 004A93CC CCA3120C */  jal        Shop_Place3PieceUnit__10Interior_cFiiiii
     /* 3A9550 004A93D0 2D480002 */   daddu     $t1, $s0, $zero
     /* 3A9554 004A93D4 0A000010 */  b          .L004A9400
     /* 3A9558 004A93D8 00000000 */   nop
@@ -137,7 +137,7 @@ glabel func_004A9220
     /* 3A9568 004A93E8 2D308002 */  daddu      $a2, $s4, $zero
     /* 3A956C 004A93EC 2D386002 */  daddu      $a3, $s3, $zero
     /* 3A9570 004A93F0 2D404002 */  daddu      $t0, $s2, $zero
-    /* 3A9574 004A93F4 CCA3120C */  jal        func_004A8F30
+    /* 3A9574 004A93F4 CCA3120C */  jal        Shop_Place3PieceUnit__10Interior_cFiiiii
     /* 3A9578 004A93F8 2D480002 */   daddu     $t1, $s0, $zero
     /* 3A957C 004A93FC 00000000 */  nop
   .L004A9400:

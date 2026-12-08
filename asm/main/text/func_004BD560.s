@@ -29,7 +29,7 @@ glabel func_004BD560
     /* 3BD718 004BD598 00000000 */   nop
     /* 3BD71C 004BD59C 00000000 */  nop
   .L004BD5A0:
-    /* 3BD720 004BD5A0 3414828F */  lw         $v0, %gp_rel(D_0066C624)($gp)
+    /* 3BD720 004BD5A0 3414828F */  lw         $v0, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
     /* 3BD724 004BD5A4 02004128 */  slti       $at, $v0, 0x2
     /* 3BD728 004BD5A8 0B002014 */  bnez       $at, .L004BD5D8
     /* 3BD72C 004BD5AC 80280200 */   sll       $a1, $v0, 2

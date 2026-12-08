@@ -11,9 +11,9 @@ nonmatching func_00142860, 0x1010
 
 glabel func_00142860
     /* 429E0 00142860 40FFBD27 */  addiu      $sp, $sp, -0xC0
-    /* 429E4 00142864 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 429E4 00142864 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 429E8 00142868 8000BFFF */  sd         $ra, 0x80($sp)
-    /* 429EC 0014286C 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 429EC 0014286C 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 429F0 00142870 7000B47F */  sq         $s4, 0x70($sp)
     /* 429F4 00142874 6000B37F */  sq         $s3, 0x60($sp)
     /* 429F8 00142878 5000B27F */  sq         $s2, 0x50($sp)
@@ -69,7 +69,7 @@ glabel func_00142860
     /* 42AB8 00142938 6804248E */  lw         $a0, 0x468($s1)
     /* 42ABC 0014293C 06008010 */  beqz       $a0, .L00142958
     /* 42AC0 00142940 00000000 */   nop
-    /* 42AC4 00142944 1073060C */  jal        func_0019CC40
+    /* 42AC4 00142944 1073060C */  jal        IsPlayer__4CPedCFv
     /* 42AC8 00142948 00000000 */   nop
     /* 42ACC 0014294C 02004010 */  beqz       $v0, .L00142958
     /* 42AD0 00142950 00000000 */   nop
@@ -604,7 +604,7 @@ glabel func_00142860
     /* 432AC 0014312C 00000000 */  nop
     /* 432B0 00143130 42080246 */  mul.s      $f1, $f1, $f2
     /* 432B4 00143134 830D0046 */  div.s      $f22, $f1, $f0
-    /* 432B8 00143138 0AED140C */  jal        func_0053B428
+    /* 432B8 00143138 0AED140C */  jal        atan2f
     /* 432BC 0014313C 06A30046 */   mov.s     $f12, $f20
     /* 432C0 00143140 FC9B81C7 */  lwc1       $f1, %gp_rel(D_00664DEC)($gp)
     /* 432C4 00143144 000D0046 */  add.s      $f20, $f1, $f0

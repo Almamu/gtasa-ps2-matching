@@ -31,7 +31,7 @@ glabel func_00391FF8
     /* 2921C0 00392040 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
     /* 2921C4 00392044 0A006294 */  lhu        $v0, 0xA($v1)
     /* 2921C8 00392048 01004224 */  addiu      $v0, $v0, 0x1
-    /* 2921CC 0039204C 4CFE0C0C */  jal        func_0033F930
+    /* 2921CC 0039204C 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2921D0 00392050 0A0062A4 */   sh        $v0, 0xA($v1)
     /* 2921D4 00392054 2D804000 */  daddu      $s0, $v0, $zero
     /* 2921D8 00392058 1000A427 */  addiu      $a0, $sp, 0x10
@@ -106,7 +106,7 @@ glabel func_00391FF8
     /* 2922D8 00392158 2A004050 */  beql       $v0, $zero, .L00392204
     /* 2922DC 0039215C 0000318E */   lw        $s1, 0x0($s1)
     /* 2922E0 00392160 0400648C */  lw         $a0, 0x4($v1)
-    /* 2922E4 00392164 4CFE0C0C */  jal        func_0033F930
+    /* 2922E4 00392164 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2922E8 00392168 3C0065A4 */   sh        $a1, 0x3C($v1)
     /* 2922EC 0039216C 2D804000 */  daddu      $s0, $v0, $zero
     /* 2922F0 00392170 92DE0D0C */  jal        func_00377A48

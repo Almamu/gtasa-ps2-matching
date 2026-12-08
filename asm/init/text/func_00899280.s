@@ -34,7 +34,7 @@ glabel func_00899280
     /* B954 008992D4 3005A427 */  addiu      $a0, $sp, 0x530
     /* B958 008992D8 70F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A360)
     /* B95C 008992DC 1005A627 */  addiu      $a2, $sp, 0x510
-    /* B960 008992E0 2A44150C */  jal        func_005510A8
+    /* B960 008992E0 2A44150C */  jal        sscanf
     /* B964 008992E4 9004A727 */   addiu     $a3, $sp, 0x490
   .L008992E8:
     /* B968 008992E8 2D206002 */  daddu      $a0, $s3, $zero
@@ -44,7 +44,7 @@ glabel func_00899280
     /* B978 008992F8 3005A427 */  addiu      $a0, $sp, 0x530
     /* B97C 008992FC 78F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A368)
     /* B980 00899300 1005A627 */  addiu      $a2, $sp, 0x510
-    /* B984 00899304 2A44150C */  jal        func_005510A8
+    /* B984 00899304 2A44150C */  jal        sscanf
     /* B988 00899308 7004A727 */   addiu     $a3, $sp, 0x470
     /* B98C 0089930C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* B990 00899310 7004A427 */   addiu     $a0, $sp, 0x470
@@ -56,7 +56,7 @@ glabel func_00899280
     /* B9A8 00899328 3005A427 */  addiu      $a0, $sp, 0x530
     /* B9AC 0089932C 80F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A370)
     /* B9B0 00899330 1005A627 */  addiu      $a2, $sp, 0x510
-    /* B9B4 00899334 2A44150C */  jal        func_005510A8
+    /* B9B4 00899334 2A44150C */  jal        sscanf
     /* B9B8 00899338 0C008726 */   addiu     $a3, $s4, 0xC
     /* B9BC 0089933C 6A00422A */  slti       $v0, $s2, 0x6A
     /* B9C0 00899340 15004014 */  bnez       $v0, .L00899398
@@ -67,7 +67,7 @@ glabel func_00899280
     /* B9D4 00899354 3005A427 */  addiu      $a0, $sp, 0x530
     /* B9D8 00899358 88F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A378)
     /* B9DC 0089935C 1005A627 */  addiu      $a2, $sp, 0x510
-    /* B9E0 00899360 2A44150C */  jal        func_005510A8
+    /* B9E0 00899360 2A44150C */  jal        sscanf
     /* B9E4 00899364 10008726 */   addiu     $a3, $s4, 0x10
     /* B9E8 00899368 2D206002 */  daddu      $a0, $s3, $zero
     /* B9EC 0089936C 3005A527 */  addiu      $a1, $sp, 0x530
@@ -76,7 +76,7 @@ glabel func_00899280
     /* B9F8 00899378 3005A427 */  addiu      $a0, $sp, 0x530
     /* B9FC 0089937C 90F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A380)
     /* BA00 00899380 1005A627 */  addiu      $a2, $sp, 0x510
-    /* BA04 00899384 2A44150C */  jal        func_005510A8
+    /* BA04 00899384 2A44150C */  jal        sscanf
     /* BA08 00899388 14008726 */   addiu     $a3, $s4, 0x14
     /* BA0C 0089938C 04000010 */  b          .L008993A0
     /* BA10 00899390 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_00899280
     /* BA30 008993B0 3005A427 */  addiu      $a0, $sp, 0x530
     /* BA34 008993B4 98F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A388)
     /* BA38 008993B8 1005A627 */  addiu      $a2, $sp, 0x510
-    /* BA3C 008993BC 2A44150C */  jal        func_005510A8
+    /* BA3C 008993BC 2A44150C */  jal        sscanf
     /* BA40 008993C0 4C06A727 */   addiu     $a3, $sp, 0x64C
     /* BA44 008993C4 4C06A28F */  lw         $v0, 0x64C($sp)
     /* BA48 008993C8 2D206002 */  daddu      $a0, $s3, $zero
@@ -103,7 +103,7 @@ glabel func_00899280
     /* BA5C 008993DC 3005A427 */  addiu      $a0, $sp, 0x530
     /* BA60 008993E0 A0F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A390)
     /* BA64 008993E4 1005A627 */  addiu      $a2, $sp, 0x510
-    /* BA68 008993E8 2A44150C */  jal        func_005510A8
+    /* BA68 008993E8 2A44150C */  jal        sscanf
     /* BA6C 008993EC 4806A727 */   addiu     $a3, $sp, 0x648
     /* BA70 008993F0 4806A0C7 */  lwc1       $f0, 0x648($sp)
     /* BA74 008993F4 8043023C */  lui        $v0, (0x43800000 >> 16)
@@ -125,7 +125,7 @@ glabel func_00899280
     /* BAB4 00899434 3006A727 */  addiu      $a3, $sp, 0x630
     /* BAB8 00899438 3406A827 */  addiu      $t0, $sp, 0x634
     /* BABC 0089943C 3806A927 */  addiu      $t1, $sp, 0x638
-    /* BAC0 00899440 2A44150C */  jal        func_005510A8
+    /* BAC0 00899440 2A44150C */  jal        sscanf
     /* BAC4 00899444 4406AA27 */   addiu     $t2, $sp, 0x644
     /* BAC8 00899448 200080AE */  sw         $zero, 0x20($s4)
     /* BACC 0089944C 2D208002 */  daddu      $a0, $s4, $zero
@@ -141,7 +141,7 @@ glabel func_00899280
     /* BAF0 00899470 3005A427 */  addiu      $a0, $sp, 0x530
     /* BAF4 00899474 A8F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A398)
     /* BAF8 00899478 1005A627 */  addiu      $a2, $sp, 0x510
-    /* BAFC 0089947C 2A44150C */  jal        func_005510A8
+    /* BAFC 0089947C 2A44150C */  jal        sscanf
     /* BB00 00899480 4C06A727 */   addiu     $a3, $sp, 0x64C
     /* BB04 00899484 4C06A28F */  lw         $v0, 0x64C($sp)
     /* BB08 00899488 8400043C */  lui        $a0, %hi(D_0083E6E8)
@@ -165,7 +165,7 @@ glabel func_00899280
     /* BB4C 008994CC 00010624 */   addiu     $a2, $zero, 0x100
     /* BB50 008994D0 3005A427 */  addiu      $a0, $sp, 0x530
     /* BB54 008994D4 B0F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3A0)
-    /* BB58 008994D8 2A44150C */  jal        func_005510A8
+    /* BB58 008994D8 2A44150C */  jal        sscanf
     /* BB5C 008994DC 1005A627 */   addiu     $a2, $sp, 0x510
     /* BB60 008994E0 8A00053C */  lui        $a1, %hi(D_008A26E0)
     /* BB64 008994E4 1005A427 */  addiu      $a0, $sp, 0x510
@@ -239,7 +239,7 @@ glabel func_00899280
     /* BC68 008995E8 3005A427 */  addiu      $a0, $sp, 0x530
     /* BC6C 008995EC B8F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3A8)
     /* BC70 008995F0 1005A627 */  addiu      $a2, $sp, 0x510
-    /* BC74 008995F4 2A44150C */  jal        func_005510A8
+    /* BC74 008995F4 2A44150C */  jal        sscanf
     /* BC78 008995F8 4006A727 */   addiu     $a3, $sp, 0x640
     /* BC7C 008995FC 00000000 */  nop
   .L00899600:
@@ -252,7 +252,7 @@ glabel func_00899280
     /* BC98 00899618 3005A427 */  addiu      $a0, $sp, 0x530
     /* BC9C 0089961C C0F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A3B0)
     /* BCA0 00899620 1005A627 */  addiu      $a2, $sp, 0x510
-    /* BCA4 00899624 2A44150C */  jal        func_005510A8
+    /* BCA4 00899624 2A44150C */  jal        sscanf
     /* BCA8 00899628 9004A727 */   addiu     $a3, $sp, 0x490
     /* BCAC 0089962C 00000000 */  nop
   .L00899630:

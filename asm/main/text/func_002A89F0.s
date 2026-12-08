@@ -15,8 +15,8 @@ glabel func_002A89F0
     /* 1A8B78 002A89F8 302421C4 */  lwc1       $f1, %lo(D_007C2430)($at)
     /* 1A8B7C 002A89FC 00008590 */  lbu        $a1, 0x0($a0)
     /* 1A8B80 002A8A00 00008344 */  mtc1       $v1, $f0
-    /* 1A8B84 002A8A04 7C00013C */  lui        $at, %hi(D_007C2410)
-    /* 1A8B88 002A8A08 102425A0 */  sb         $a1, %lo(D_007C2410)($at)
+    /* 1A8B84 002A8A04 7C00013C */  lui        $at, %hi(Details__5CFont)
+    /* 1A8B88 002A8A08 102425A0 */  sb         $a1, %lo(Details__5CFont)($at)
     /* 1A8B8C 002A8A0C 34080046 */  c.lt.s     $f1, $f0
     /* 1A8B90 002A8A10 01008390 */  lbu        $v1, 0x1($a0)
     /* 1A8B94 002A8A14 7C00013C */  lui        $at, %hi(D_007C2411)

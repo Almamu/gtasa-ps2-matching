@@ -56,28 +56,28 @@ glabel func_003E0340
     /* 2E0560 003E03E0 06000224 */  addiu      $v0, $zero, 0x6
     /* 2E0564 003E03E4 1C006214 */  bne        $v1, $v0, .L003E0458
     /* 2E0568 003E03E8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2E056C 003E03EC 5C90090C */  jal        func_00264170
+    /* 2E056C 003E03EC 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E0570 003E03F0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E0574 003E03F4 2C00428C */  lw         $v0, 0x2C($v0)
     /* 2E0578 003E03F8 16004018 */  blez       $v0, .L003E0454
     /* 2E057C 003E03FC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 2E0580 003E0400 5C90090C */  jal        func_00264170
+    /* 2E0580 003E0400 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E0584 003E0404 00000000 */   nop
     /* 2E0588 003E0408 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2E058C 003E040C 1CF7090C */  jal        func_0027DC70
+    /* 2E058C 003E040C 1CF7090C */  jal        IsInPursuit__7CWantedFP7CCopPed
     /* 2E0590 003E0410 2D280002 */   daddu     $a1, $s0, $zero
     /* 2E0594 003E0414 08004014 */  bnez       $v0, .L003E0438
     /* 2E0598 003E0418 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 2E059C 003E041C 5C90090C */  jal        func_00264170
+    /* 2E059C 003E041C 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E05A0 003E0420 00000000 */   nop
     /* 2E05A4 003E0424 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2E05A8 003E0428 34F4090C */  jal        func_0027D0D0
+    /* 2E05A8 003E0428 34F4090C */  jal        CanCopJoinPursuit__7CWantedCFP7CCopPed
     /* 2E05AC 003E042C 2D280002 */   daddu     $a1, $s0, $zero
     /* 2E05B0 003E0430 08004010 */  beqz       $v0, .L003E0454
     /* 2E05B4 003E0434 00000000 */   nop
   .L003E0438:
     /* 2E05B8 003E0438 1400328E */  lw         $s2, 0x14($s1)
-    /* 2E05BC 003E043C 4C90090C */  jal        func_00264130
+    /* 2E05BC 003E043C 4C90090C */  jal        FindPlayerPed__Fi
     /* 2E05C0 003E0440 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E05C4 003E0444 03004212 */  beq        $s2, $v0, .L003E0454
     /* 2E05C8 003E0448 00000000 */   nop
@@ -86,14 +86,14 @@ glabel func_003E0340
   .L003E0454:
     /* 2E05D4 003E0454 2D200002 */  daddu      $a0, $s0, $zero
   .L003E0458:
-    /* 2E05D8 003E0458 9877060C */  jal        func_0019DE60
+    /* 2E05D8 003E0458 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E05DC 003E045C 00000000 */   nop
     /* 2E05E0 003E0460 08004010 */  beqz       $v0, .L003E0484
     /* 2E05E4 003E0464 00000000 */   nop
     /* 2E05E8 003E0468 1400228E */  lw         $v0, 0x14($s1)
     /* 2E05EC 003E046C 06000212 */  beq        $s0, $v0, .L003E0488
     /* 2E05F0 003E0470 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2E05F4 003E0474 1073060C */  jal        func_0019CC40
+    /* 2E05F4 003E0474 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E05F8 003E0478 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E05FC 003E047C 04004010 */  beqz       $v0, .L003E0490
     /* 2E0600 003E0480 00000000 */   nop

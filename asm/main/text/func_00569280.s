@@ -28,15 +28,15 @@ glabel func_00569280
     /* 46943C 005692BC 0000438E */  lw         $v1, 0x0($s2)
     /* 469440 005692C0 35006210 */  beq        $v1, $v0, .L00569398
     /* 469444 005692C4 FFFF1424 */   addiu     $s4, $zero, -0x1
-    /* 469448 005692C8 8800023C */  lui        $v0, %hi(D_00880D70)
+    /* 469448 005692C8 8800023C */  lui        $v0, %hi(m_nIdentIndexHistory__20CAERadioTrackManager)
     /* 46944C 005692CC 40191300 */  sll        $v1, $s3, 5
-    /* 469450 005692D0 700D4224 */  addiu      $v0, $v0, %lo(D_00880D70)
+    /* 469450 005692D0 700D4224 */  addiu      $v0, $v0, %lo(m_nIdentIndexHistory__20CAERadioTrackManager)
     /* 469454 005692D4 04005126 */  addiu      $s1, $s2, 0x4
     /* 469458 005692D8 21804300 */  addu       $s0, $v0, $v1
     /* 46945C 005692DC 00000000 */  nop
   .L005692E0:
     /* 469460 005692E0 0000258E */  lw         $a1, 0x0($s1)
-    /* 469464 005692E4 2C65150C */  jal        func_005594B0
+    /* 469464 005692E4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 469468 005692E8 0000448E */   lw        $a0, 0x0($s2)
     /* 46946C 005692EC 2DA04000 */  daddu      $s4, $v0, $zero
     /* 469470 005692F0 06000224 */  addiu      $v0, $zero, 0x6

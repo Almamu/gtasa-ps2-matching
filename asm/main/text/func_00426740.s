@@ -39,23 +39,23 @@ glabel func_00426740
     /* 326924 004267A4 00608244 */  mtc1       $v0, $f12
     /* 326928 004267A8 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 32692C 004267AC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 326930 004267B0 F062100C */  jal        func_00418BC0
+    /* 326930 004267B0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 326934 004267B4 2D380000 */   daddu     $a3, $zero, $zero
     /* 326938 004267B8 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 32693C 004267BC 2C63100C */  jal        func_00418CB0
+    /* 32693C 004267BC 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 326940 004267C0 2D284002 */   daddu     $a1, $s2, $zero
     /* 326944 004267C4 1400668E */  lw         $a2, 0x14($s3)
     /* 326948 004267C8 0B00C010 */  beqz       $a2, .L004267F8
     /* 32694C 004267CC 00000000 */   nop
     /* 326950 004267D0 0C00658E */  lw         $a1, 0xC($s3)
     /* 326954 004267D4 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 326958 004267D8 2CE8100C */  jal        func_0043A0B0
+    /* 326958 004267D8 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 32695C 004267DC 2D380000 */   daddu     $a3, $zero, $zero
     /* 326960 004267E0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 326964 004267E4 88E9100C */  jal        func_0043A620
+    /* 326964 004267E4 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 326968 004267E8 2D284002 */   daddu     $a1, $s2, $zero
     /* 32696C 004267EC 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 326970 004267F0 50E8100C */  jal        func_0043A140
+    /* 326970 004267F0 50E8100C */  jal        __dt__23CTaskSimpleCarSetPedOutFv
     /* 326974 004267F4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L004267F8:
     /* 326978 004267F8 1400658E */  lw         $a1, 0x14($s3)
@@ -81,7 +81,7 @@ glabel func_00426740
   .L00426848:
     /* 3269C8 00426848 A000A427 */  addiu      $a0, $sp, 0xA0
   .L0042684C:
-    /* 3269CC 0042684C 1463100C */  jal        func_00418C50
+    /* 3269CC 0042684C 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 3269D0 00426850 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3269D4 00426854 12000010 */  b          .L004268A0
     /* 3269D8 00426858 01000224 */   addiu     $v0, $zero, 0x1

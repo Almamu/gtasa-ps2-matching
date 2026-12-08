@@ -17,15 +17,15 @@ glabel func_001A8790
     /* A8920 001A87A0 2D800000 */  daddu      $s0, $zero, $zero
     /* A8924 001A87A4 00000000 */  nop
   .L001A87A8:
-    /* A8928 001A87A8 1003838F */  lw         $v1, %gp_rel(D_0066B500)($gp)
-    /* A892C 001A87AC 1403828F */  lw         $v0, %gp_rel(D_0066B504)($gp)
-    /* A8930 001A87B0 6A00083C */  lui        $t0, %hi(D_006A1760)
-    /* A8934 001A87B4 2C0380AF */  sw         $zero, %gp_rel(D_0066B51C)($gp)
+    /* A8928 001A87A8 1003838F */  lw         $v1, %gp_rel(ms_nNumCivMale__11CPopulation)($gp)
+    /* A892C 001A87AC 1403828F */  lw         $v0, %gp_rel(ms_nNumCivFemale__11CPopulation)($gp)
+    /* A8930 001A87B0 6A00083C */  lui        $t0, %hi(ms_nNumGang__11CPopulation)
+    /* A8934 001A87B4 2C0380AF */  sw         $zero, %gp_rel(ms_nTotalGangPeds__11CPopulation)($gp)
     /* A8938 001A87B8 2D500000 */  daddu      $t2, $zero, $zero
     /* A893C 001A87BC 2D480000 */  daddu      $t1, $zero, $zero
-    /* A8940 001A87C0 60170825 */  addiu      $t0, $t0, %lo(D_006A1760)
+    /* A8940 001A87C0 60170825 */  addiu      $t0, $t0, %lo(ms_nNumGang__11CPopulation)
     /* A8944 001A87C4 21106200 */  addu       $v0, $v1, $v0
-    /* A8948 001A87C8 280382AF */  sw         $v0, %gp_rel(D_0066B518)($gp)
+    /* A8948 001A87C8 280382AF */  sw         $v0, %gp_rel(ms_nTotalCivPeds__11CPopulation)($gp)
     /* A894C 001A87CC 00000000 */  nop
   .L001A87D0:
     /* A8950 001A87D0 0000078D */  lw         $a3, 0x0($t0)
@@ -42,19 +42,19 @@ glabel func_001A8790
     /* A897C 001A87FC 21482301 */  addu       $t1, $t1, $v1
     /* A8980 001A8800 F3FF4014 */  bnez       $v0, .L001A87D0
     /* A8984 001A8804 14000825 */   addiu     $t0, $t0, 0x14
-    /* A8988 001A8808 2803858F */  lw         $a1, %gp_rel(D_0066B518)($gp)
-    /* A898C 001A880C 1803848F */  lw         $a0, %gp_rel(D_0066B508)($gp)
-    /* A8990 001A8810 1C03838F */  lw         $v1, %gp_rel(D_0066B50C)($gp)
-    /* A8994 001A8814 2403828F */  lw         $v0, %gp_rel(D_0066B514)($gp)
-    /* A8998 001A8818 2C0389AF */  sw         $t1, %gp_rel(D_0066B51C)($gp)
+    /* A8988 001A8808 2803858F */  lw         $a1, %gp_rel(ms_nTotalCivPeds__11CPopulation)($gp)
+    /* A898C 001A880C 1803848F */  lw         $a0, %gp_rel(ms_nNumCop__11CPopulation)($gp)
+    /* A8990 001A8810 1C03838F */  lw         $v1, %gp_rel(ms_nNumEmergency__11CPopulation)($gp)
+    /* A8994 001A8814 2403828F */  lw         $v0, %gp_rel(ms_nTotalCarPassengerPeds__11CPopulation)($gp)
+    /* A8998 001A8818 2C0389AF */  sw         $t1, %gp_rel(ms_nTotalGangPeds__11CPopulation)($gp)
     /* A899C 001A881C 2128A900 */  addu       $a1, $a1, $t1
     /* A89A0 001A8820 21208500 */  addu       $a0, $a0, $a1
     /* A89A4 001A8824 21186400 */  addu       $v1, $v1, $a0
-    /* A89A8 001A8828 300383AF */  sw         $v1, %gp_rel(D_0066B520)($gp)
-    /* A89AC 001A882C 3003838F */  lw         $v1, %gp_rel(D_0066B520)($gp)
+    /* A89A8 001A8828 300383AF */  sw         $v1, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
+    /* A89AC 001A882C 3003838F */  lw         $v1, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
     /* A89B0 001A8830 23106200 */  subu       $v0, $v1, $v0
     /* A89B4 001A8834 48B8060C */  jal        func_001AE120
-    /* A89B8 001A8838 300382AF */   sw        $v0, %gp_rel(D_0066B520)($gp)
+    /* A89B8 001A8838 300382AF */   sw        $v0, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
     /* A89BC 001A883C 4A42023C */  lui        $v0, (0x424A0000 >> 16)
     /* A89C0 001A8840 00088244 */  mtc1       $v0, $f1
     /* A89C4 001A8844 48B8060C */  jal        func_001AE120

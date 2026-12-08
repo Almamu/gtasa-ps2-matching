@@ -13,7 +13,7 @@ glabel func_00481860
     /* 3819E0 00481860 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3819E4 00481864 04008424 */  addiu      $a0, $a0, 0x4
     /* 3819E8 00481868 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 3819EC 0048186C F47E110C */  jal        func_0045FBD0
+    /* 3819EC 0048186C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3819F0 00481870 0000B07F */   sq        $s0, 0x0($sp)
     /* 3819F4 00481874 2D804000 */  daddu      $s0, $v0, $zero
     /* 3819F8 00481878 0B000012 */  beqz       $s0, .L004818A8

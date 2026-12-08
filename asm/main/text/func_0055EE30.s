@@ -82,10 +82,10 @@ glabel func_0055EE30
     /* 45F0A8 0055EF28 18A8150C */  jal        func_0056A060
     /* 45F0AC 0055EF2C 2D580000 */   daddu     $t3, $zero, $zero
     /* 45F0B0 0055EF30 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 45F0B4 0055EF34 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 45F0B4 0055EF34 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45F0B8 0055EF38 04000224 */  addiu      $v0, $zero, 0x4
     /* 45F0BC 0055EF3C 240003AE */  sw         $v1, 0x24($s0)
-    /* 45F0C0 0055EF40 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 45F0C0 0055EF40 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45F0C4 0055EF44 5E0002A6 */  sh         $v0, 0x5E($s0)
     /* 45F0C8 0055EF48 E0B0150C */  jal        func_0056C380
     /* 45F0CC 0055EF4C 08000526 */   addiu     $a1, $s0, 0x8
@@ -112,10 +112,10 @@ glabel func_0055EE30
     /* 45F11C 0055EF9C 18A8150C */  jal        func_0056A060
     /* 45F120 0055EFA0 2D580000 */   daddu     $t3, $zero, $zero
     /* 45F124 0055EFA4 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 45F128 0055EFA8 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 45F128 0055EFA8 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45F12C 0055EFAC 04000224 */  addiu      $v0, $zero, 0x4
     /* 45F130 0055EFB0 240003AE */  sw         $v1, 0x24($s0)
-    /* 45F134 0055EFB4 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 45F134 0055EFB4 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45F138 0055EFB8 5E0002A6 */  sh         $v0, 0x5E($s0)
     /* 45F13C 0055EFBC E0B0150C */  jal        func_0056C380
     /* 45F140 0055EFC0 08000526 */   addiu     $a1, $s0, 0x8
@@ -142,10 +142,10 @@ glabel func_0055EE30
     /* 45F190 0055F010 18A8150C */  jal        func_0056A060
     /* 45F194 0055F014 2D580000 */   daddu     $t3, $zero, $zero
     /* 45F198 0055F018 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 45F19C 0055F01C 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 45F19C 0055F01C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45F1A0 0055F020 04000224 */  addiu      $v0, $zero, 0x4
     /* 45F1A4 0055F024 240003AE */  sw         $v1, 0x24($s0)
-    /* 45F1A8 0055F028 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 45F1A8 0055F028 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45F1AC 0055F02C 5E0002A6 */  sh         $v0, 0x5E($s0)
     /* 45F1B0 0055F030 E0B0150C */  jal        func_0056C380
     /* 45F1B4 0055F034 08000526 */   addiu     $a1, $s0, 0x8

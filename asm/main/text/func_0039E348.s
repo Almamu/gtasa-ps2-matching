@@ -42,7 +42,7 @@ glabel func_0039E348
     /* 29E530 0039E3B0 3A00053C */  lui        $a1, %hi(func_0039E738)
     /* 29E534 0039E3B4 2D204002 */  daddu      $a0, $s2, $zero
     /* 29E538 0039E3B8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 29E53C 0039E3BC 8AFD0C0C */  jal        func_0033F628
+    /* 29E53C 0039E3BC 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 29E540 0039E3C0 38E7A524 */   addiu     $a1, $a1, %lo(func_0039E738)
     /* 29E544 0039E3C4 2D100002 */  daddu      $v0, $s0, $zero
     /* 29E548 0039E3C8 3000B17B */  lq         $s1, 0x30($sp)

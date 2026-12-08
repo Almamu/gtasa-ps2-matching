@@ -337,9 +337,9 @@ glabel func_001D5440
     /* D5A94 001D5914 E3038792 */  lbu        $a3, 0x3E3($s4)
     /* D5A98 001D5918 0100432C */  sltiu      $v1, $v0, 0x1
     /* D5A9C 001D591C 7449023C */  lui        $v0, (0x497423FE >> 16)
-    /* D5AA0 001D5920 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* D5AA0 001D5920 6A00043C */  lui        $a0, %hi(ThePaths)
     /* D5AA4 001D5924 FE234234 */  ori        $v0, $v0, (0x497423FE & 0xFFFF)
-    /* D5AA8 001D5928 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* D5AA8 001D5928 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* D5AAC 001D592C 00608244 */  mtc1       $v0, $f12
     /* D5AB0 001D5930 2D280000 */  daddu      $a1, $zero, $zero
     /* D5AB4 001D5934 F4038826 */  addiu      $t0, $s4, 0x3F4
@@ -350,7 +350,7 @@ glabel func_001D5440
     /* D5AC8 001D5948 FE170200 */  dsrl32     $v0, $v0, 31
     /* D5ACC 001D594C 2B100200 */  sltu       $v0, $zero, $v0
     /* D5AD0 001D5950 1000A2FF */  sd         $v0, 0x10($sp)
-    /* D5AD4 001D5954 E8038787 */  lh         $a3, %gp_rel(D_0066B5D8)($gp)
+    /* D5AD4 001D5954 E8038787 */  lh         $a3, %gp_rel(EmptyNodeAddress)($gp)
     /* D5AD8 001D5958 EA038287 */  lh         $v0, %gp_rel(D_0066B5DA)($gp)
     /* D5ADC 001D595C 1800A7A7 */  sh         $a3, 0x18($sp)
     /* D5AE0 001D5960 1A00A2A7 */  sh         $v0, 0x1A($sp)
@@ -358,7 +358,7 @@ glabel func_001D5440
     /* D5AE8 001D5968 2800A0FF */  sd         $zero, 0x28($sp)
     /* D5AEC 001D596C 9C03879A */  lwr        $a3, 0x39C($s4)
     /* D5AF0 001D5970 9F03878A */  lwl        $a3, 0x39F($s4)
-    /* D5AF4 001D5974 4C96070C */  jal        func_001E5930
+    /* D5AF4 001D5974 4C96070C */  jal        DoPathSearch__9CPathFindFUc7CVector12CNodeAddress7CVectorP12CNodeAddressPsiPffP12CNodeAddressfb12CNodeAddressbb
     /* D5AF8 001D5978 08000B24 */   addiu     $t3, $zero, 0x8
     /* D5AFC 001D597C 20048286 */  lh         $v0, 0x420($s4)
     /* D5B00 001D5980 03004018 */  blez       $v0, .L001D5990
@@ -599,7 +599,7 @@ glabel func_001D5440
   .L001D5CF8:
     /* D5E78 001D5CF8 2118BD00 */  addu       $v1, $a1, $sp
     /* D5E7C 001D5CFC C80062A4 */  sh         $v0, 0xC8($v1)
-    /* D5E80 001D5D00 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* D5E80 001D5D00 6A00053C */  lui        $a1, %hi(ThePaths)
     /* D5E84 001D5D04 9E01A297 */  lhu        $v0, 0x19E($sp)
     /* D5E88 001D5D08 9401A427 */  addiu      $a0, $sp, 0x194
     /* D5E8C 001D5D0C CA0062A4 */  sh         $v0, 0xCA($v1)
@@ -607,8 +607,8 @@ glabel func_001D5440
     /* D5E94 001D5D14 C8006798 */  lwr        $a3, 0xC8($v1)
     /* D5E98 001D5D18 C7006688 */  lwl        $a2, 0xC7($v1)
     /* D5E9C 001D5D1C CB006788 */  lwl        $a3, 0xCB($v1)
-    /* D5EA0 001D5D20 8CBE070C */  jal        func_001EFA30
-    /* D5EA4 001D5D24 8062A524 */   addiu     $a1, $a1, %lo(D_006A6280)
+    /* D5EA0 001D5D20 8CBE070C */  jal        FindLinkBetweenNodes__9CPathFindF12CNodeAddress12CNodeAddress
+    /* D5EA4 001D5D24 8062A524 */   addiu     $a1, $a1, %lo(ThePaths)
     /* D5EA8 001D5D28 9401A497 */  lhu        $a0, 0x194($sp)
     /* D5EAC 001D5D2C 40101500 */  sll        $v0, $s5, 1
     /* D5EB0 001D5D30 21185D00 */  addu       $v1, $v0, $sp

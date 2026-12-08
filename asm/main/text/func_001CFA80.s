@@ -42,7 +42,7 @@ glabel func_001CFA80
     /* CFC70 001CFAF0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* CFC74 001CFAF4 2B180300 */  sltu       $v1, $zero, $v1
     /* CFC78 001CFAF8 1000A3FF */  sd         $v1, 0x10($sp)
-    /* CFC7C 001CFAFC E8038487 */  lh         $a0, %gp_rel(D_0066B5D8)($gp)
+    /* CFC7C 001CFAFC E8038487 */  lh         $a0, %gp_rel(EmptyNodeAddress)($gp)
     /* CFC80 001CFB00 EA038387 */  lh         $v1, %gp_rel(D_0066B5DA)($gp)
     /* CFC84 001CFB04 1800A4A7 */  sh         $a0, 0x18($sp)
     /* CFC88 001CFB08 1A00A3A7 */  sh         $v1, 0x1A($sp)
@@ -57,16 +57,16 @@ glabel func_001CFA80
     /* CFCA4 001CFB24 9C03479A */  lwr        $a3, 0x39C($s2)
     /* CFCA8 001CFB28 7449023C */  lui        $v0, (0x497423FE >> 16)
     /* CFCAC 001CFB2C FE234234 */  ori        $v0, $v0, (0x497423FE & 0xFFFF)
-    /* CFCB0 001CFB30 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* CFCB0 001CFB30 6A00043C */  lui        $a0, %hi(ThePaths)
     /* CFCB4 001CFB34 00608244 */  mtc1       $v0, $f12
-    /* CFCB8 001CFB38 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CFCB8 001CFB38 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CFCBC 001CFB3C 2D280000 */  daddu      $a1, $zero, $zero
     /* CFCC0 001CFB40 F4034826 */  addiu      $t0, $s2, 0x3F4
     /* CFCC4 001CFB44 00044926 */  addiu      $t1, $s2, 0x400
     /* CFCC8 001CFB48 20044A26 */  addiu      $t2, $s2, 0x420
     /* CFCCC 001CFB4C 46630046 */  mov.s      $f13, $f12
     /* CFCD0 001CFB50 9F03478A */  lwl        $a3, 0x39F($s2)
-    /* CFCD4 001CFB54 4C96070C */  jal        func_001E5930
+    /* CFCD4 001CFB54 4C96070C */  jal        DoPathSearch__9CPathFindFUc7CVector12CNodeAddress7CVectorP12CNodeAddressPsiPffP12CNodeAddressfb12CNodeAddressbb
     /* CFCD8 001CFB58 08000B24 */   addiu     $t3, $zero, 0x8
     /* CFCDC 001CFB5C 20044286 */  lh         $v0, 0x420($s2)
     /* CFCE0 001CFB60 02004128 */  slti       $at, $v0, 0x2
@@ -130,10 +130,10 @@ glabel func_001CFA80
     /* CFDB0 001CFC30 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* CFDB4 001CFC34 9E0342A6 */   sh        $v0, 0x39E($s2)
     /* CFDB8 001CFC38 A403468E */  lw         $a2, 0x3A4($s2)
-    /* CFDBC 001CFC3C 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CFDBC 001CFC3C 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CFDC0 001CFC40 A803458E */  lw         $a1, 0x3A8($s2)
     /* CFDC4 001CFC44 DC00A427 */  addiu      $a0, $sp, 0xDC
-    /* CFDC8 001CFC48 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CFDC8 001CFC48 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CFDCC 001CFC4C 2D480000 */  daddu      $t1, $zero, $zero
     /* CFDD0 001CFC50 E600A827 */  addiu      $t0, $sp, 0xE6
     /* CFDD4 001CFC54 2128C500 */  addu       $a1, $a2, $a1
@@ -538,12 +538,12 @@ glabel func_001CFA80
     /* D03F0 001D0270 36080046 */  c.le.s     $f1, $f0
     /* D03F4 001D0274 16000145 */  bc1t       .L001D02D0
     /* D03F8 001D0278 00000000 */   nop
-    /* D03FC 001D027C D240150C */  jal        func_00550348
+    /* D03FC 001D027C D240150C */  jal        rand
     /* D0400 001D0280 00000000 */   nop
     /* D0404 001D0284 00064230 */  andi       $v0, $v0, 0x600
     /* D0408 001D0288 11004014 */  bnez       $v0, .L001D02D0
     /* D040C 001D028C 00000000 */   nop
-    /* D0410 001D0290 D240150C */  jal        func_00550348
+    /* D0410 001D0290 D240150C */  jal        rand
     /* D0414 001D0294 00000000 */   nop
     /* D0418 001D0298 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* D041C 001D029C FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -610,7 +610,7 @@ glabel func_001CFA80
     /* D04F4 001D0374 23104300 */  subu       $v0, $v0, $v1
     /* D04F8 001D0378 40180200 */  sll        $v1, $v0, 1
     /* D04FC 001D037C 0000828C */  lw         $v0, 0x0($a0)
-    /* D0500 001D0380 48B3070C */  jal        func_001ECD20
+    /* D0500 001D0380 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D0504 001D0384 21204300 */   addu      $a0, $v0, $v1
     /* D0508 001D0388 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
     /* D050C 001D038C BF034582 */  lb         $a1, 0x3BF($s2)
@@ -635,7 +635,7 @@ glabel func_001CFA80
     /* D0558 001D03D8 40180200 */  sll        $v1, $v0, 1
     /* D055C 001D03DC 0000828C */  lw         $v0, 0x0($a0)
     /* D0560 001D03E0 020D0046 */  mul.s      $f20, $f1, $f0
-    /* D0564 001D03E4 48B3070C */  jal        func_001ECD20
+    /* D0564 001D03E4 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* D0568 001D03E8 21204300 */   addu      $a0, $v0, $v1
     /* D056C 001D03EC AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
     /* D0570 001D03F0 C0034482 */  lb         $a0, 0x3C0($s2)

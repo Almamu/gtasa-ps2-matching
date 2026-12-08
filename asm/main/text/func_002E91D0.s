@@ -74,7 +74,7 @@ glabel func_002E91D0
     /* 1E9438 002E92B8 04006526 */   addiu     $a1, $s3, 0x4
     /* 1E943C 002E92BC 30004524 */  addiu      $a1, $v0, 0x30
   .L002E92C0:
-    /* 1E9440 002E92C0 84A80B0C */  jal        func_002EA210
+    /* 1E9440 002E92C0 84A80B0C */  jal        IsPointInsideGarage__7CGarageF7CVector
     /* 1E9444 002E92C4 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E9448 002E92C8 65004010 */  beqz       $v0, .L002E9460
     /* 1E944C 002E92CC 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_002E91D0
     /* 1E951C 002E939C 0800428E */  lw         $v0, 0x8($s2)
     /* 1E9520 002E93A0 21105100 */  addu       $v0, $v0, $s1
     /* 1E9524 002E93A4 0C0041C4 */  lwc1       $f1, 0xC($v0)
-    /* 1E9528 002E93A8 64A90B0C */  jal        func_002EA590
+    /* 1E9528 002E93A8 64A90B0C */  jal        IsPointInsideGarage__7CGarageF7CVectorf
     /* 1E952C 002E93AC 00030146 */   add.s     $f12, $f0, $f1
     /* 1E9530 002E93B0 03004014 */  bnez       $v0, .L002E93C0
     /* 1E9534 002E93B4 00000000 */   nop

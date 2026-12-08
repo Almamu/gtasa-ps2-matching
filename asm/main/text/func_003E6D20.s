@@ -11,9 +11,9 @@ nonmatching func_003E6D20, 0x9C
 
 glabel func_003E6D20
     /* 2E6EA0 003E6D20 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 2E6EA4 003E6D24 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 2E6EA4 003E6D24 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2E6EA8 003E6D28 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 2E6EAC 003E6D2C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2E6EAC 003E6D2C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2E6EB0 003E6D30 3000B37F */  sq         $s3, 0x30($sp)
     /* 2E6EB4 003E6D34 2000B27F */  sq         $s2, 0x20($sp)
     /* 2E6EB8 003E6D38 2D98A000 */  daddu      $s3, $a1, $zero

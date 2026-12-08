@@ -11,9 +11,9 @@ nonmatching func_00167BE0, 0x94
 
 glabel func_00167BE0
     /* 67D60 00167BE0 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 67D64 00167BE4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 67D64 00167BE4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 67D68 00167BE8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 67D6C 00167BEC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 67D6C 00167BEC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 67D70 00167BF0 2000B27F */  sq         $s2, 0x20($sp)
     /* 67D74 00167BF4 1000B17F */  sq         $s1, 0x10($sp)
     /* 67D78 00167BF8 2D908000 */  daddu      $s2, $a0, $zero

@@ -27,21 +27,21 @@ glabel func_001EE730
     /* EE8E8 001EE768 0000A3A4 */  sh         $v1, 0x0($a1)
     /* EE8EC 001EE76C 00000000 */  nop
   .L001EE770:
-    /* EE8F0 001EE770 0004838F */  lw         $v1, %gp_rel(D_0066B5F0)($gp)
+    /* EE8F0 001EE770 0004838F */  lw         $v1, %gp_rel(NumNodesGiven)($gp)
     /* EE8F4 001EE774 04006014 */  bnez       $v1, .L001EE788
     /* EE8F8 001EE778 00000000 */   nop
     /* EE8FC 001EE77C 2E030010 */  b          .L001EF438
-    /* EE900 001EE780 F40380A3 */   sb        $zero, %gp_rel(D_0066B5E4)($gp)
+    /* EE900 001EE780 F40380A3 */   sb        $zero, %gp_rel(bInteriorBeingBuilt)($gp)
     /* EE904 001EE784 00000000 */  nop
   .L001EE788:
-    /* EE908 001EE788 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
-    /* EE90C 001EE78C 0404828F */  lw         $v0, %gp_rel(D_0066B5F4)($gp)
+    /* EE908 001EE788 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
+    /* EE90C 001EE78C 0404828F */  lw         $v0, %gp_rel(NumLinksToExteriorNodes)($gp)
     /* EE910 001EE790 64006324 */  addiu      $v1, $v1, 0x64
     /* EE914 001EE794 10004018 */  blez       $v0, .L001EE7D8
     /* EE918 001EE798 FF007030 */   andi      $s0, $v1, 0xFF
-    /* EE91C 001EE79C 6B00033C */  lui        $v1, %hi(D_006AA4F0)
+    /* EE91C 001EE79C 6B00033C */  lui        $v1, %hi(aExteriorNodeLinkedTo)
     /* EE920 001EE7A0 6801A227 */  addiu      $v0, $sp, 0x168
-    /* EE924 001EE7A4 F0A46324 */  addiu      $v1, $v1, %lo(D_006AA4F0)
+    /* EE924 001EE7A4 F0A46324 */  addiu      $v1, $v1, %lo(aExteriorNodeLinkedTo)
     /* EE928 001EE7A8 000060C4 */  lwc1       $f0, 0x0($v1)
     /* EE92C 001EE7AC 000040E4 */  swc1       $f0, 0x0($v0)
     /* EE930 001EE7B0 6A01A497 */  lhu        $a0, 0x16A($sp)
@@ -55,38 +55,38 @@ glabel func_001EE730
     /* EE950 001EE7D0 21104300 */  addu       $v0, $v0, $v1
     /* EE954 001EE7D4 17005090 */  lbu        $s0, 0x17($v0)
   .L001EE7D8:
-    /* EE958 001EE7D8 FC03828F */  lw         $v0, %gp_rel(D_0066B5EC)($gp)
-    /* EE95C 001EE7DC F803838F */  lw         $v1, %gp_rel(D_0066B5E8)($gp)
+    /* EE958 001EE7D8 FC03828F */  lw         $v0, %gp_rel(NewInteriorSlot)($gp)
+    /* EE95C 001EE7DC F803838F */  lw         $v1, %gp_rel(InteriorIDBeingBuilt)($gp)
     /* EE960 001EE7E0 2D280000 */  daddu      $a1, $zero, $zero
     /* EE964 001EE7E4 80100200 */  sll        $v0, $v0, 2
     /* EE968 001EE7E8 21105100 */  addu       $v0, $v0, $s1
     /* EE96C 001EE7EC 483543AC */  sw         $v1, 0x3548($v0)
-    /* EE970 001EE7F0 0004838F */  lw         $v1, %gp_rel(D_0066B5F0)($gp)
+    /* EE970 001EE7F0 0004838F */  lw         $v1, %gp_rel(NumNodesGiven)($gp)
     /* EE974 001EE7F4 C0100300 */  sll        $v0, $v1, 3
     /* EE978 001EE7F8 23104300 */  subu       $v0, $v0, $v1
     /* EE97C 001EE7FC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EE980 001EE800 80200200 */   sll       $a0, $v0, 2
-    /* EE984 001EE804 FC03848F */  lw         $a0, %gp_rel(D_0066B5EC)($gp)
+    /* EE984 001EE804 FC03848F */  lw         $a0, %gp_rel(NewInteriorSlot)($gp)
     /* EE988 001EE808 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* EE98C 001EE80C 00188344 */  mtc1       $v1, $f3
     /* EE990 001EE810 03000B30 */  andi       $t3, $zero, 0x3
     /* EE994 001EE814 00990B00 */  sll        $s3, $t3, 4
-    /* EE998 001EE818 6B000E3C */  lui        $t6, %hi(D_006AA210)
+    /* EE998 001EE818 6B000E3C */  lui        $t6, %hi(ZCoorGiven)
     /* EE99C 001EE81C 01000330 */  andi       $v1, $zero, 0x1
-    /* EE9A0 001EE820 6B000D3C */  lui        $t5, %hi(D_006AA110)
-    /* EE9A4 001EE824 6B000C3C */  lui        $t4, %hi(D_006AA010)
+    /* EE9A0 001EE820 6B000D3C */  lui        $t5, %hi(YCoorGiven)
+    /* EE9A4 001EE824 6B000C3C */  lui        $t4, %hi(XCoorGiven)
     /* EE9A8 001EE828 0F000B30 */  andi       $t3, $zero, 0xF
     /* EE9AC 001EE82C 00510300 */  sll        $t2, $v1, 4
     /* EE9B0 001EE830 80290300 */  sll        $a1, $v1, 6
     /* EE9B4 001EE834 80200400 */  sll        $a0, $a0, 2
     /* EE9B8 001EE838 2DC00000 */  daddu      $t8, $zero, $zero
     /* EE9BC 001EE83C 21209100 */  addu       $a0, $a0, $s1
-    /* EE9C0 001EE840 10A2CE25 */  addiu      $t6, $t6, %lo(D_006AA210)
+    /* EE9C0 001EE840 10A2CE25 */  addiu      $t6, $t6, %lo(ZCoorGiven)
     /* EE9C4 001EE844 040982AC */  sw         $v0, 0x904($a0)
-    /* EE9C8 001EE848 10A1AD25 */  addiu      $t5, $t5, %lo(D_006AA110)
+    /* EE9C8 001EE848 10A1AD25 */  addiu      $t5, $t5, %lo(YCoorGiven)
     /* EE9CC 001EE84C C0210300 */  sll        $a0, $v1, 7
-    /* EE9D0 001EE850 6B00023C */  lui        $v0, %hi(D_006AA310)
-    /* EE9D4 001EE854 10A08C25 */  addiu      $t4, $t4, %lo(D_006AA010)
+    /* EE9D0 001EE850 6B00023C */  lui        $v0, %hi(DontWanderGiven)
+    /* EE9D4 001EE854 10A08C25 */  addiu      $t4, $t4, %lo(XCoorGiven)
     /* EE9D8 001EE858 EFFF0924 */  addiu      $t1, $zero, -0x11
     /* EE9DC 001EE85C 01000864 */  daddiu     $t0, $zero, 0x1
     /* EE9E0 001EE860 20000764 */  daddiu     $a3, $zero, 0x20
@@ -95,7 +95,7 @@ glabel func_001EE730
     /* EE9EC 001EE86C BFFF1924 */  addiu      $t9, $zero, -0x41
     /* EE9F0 001EE870 40180300 */  sll        $v1, $v1, 1
     /* EE9F4 001EE874 7FFF1E24 */  addiu      $fp, $zero, -0x81
-    /* EE9F8 001EE878 10A34224 */  addiu      $v0, $v0, %lo(D_006AA310)
+    /* EE9F8 001EE878 10A34224 */  addiu      $v0, $v0, %lo(DontWanderGiven)
     /* EE9FC 001EE87C A8000010 */  b          .L001EEB20
     /* EEA00 001EE880 00910B00 */   sll       $s2, $t3, 4
     /* EEA04 001EE884 00000000 */  nop
@@ -113,7 +113,7 @@ glabel func_001EE730
     /* EEA30 001EE8B0 80580B00 */  sll        $t3, $t3, 2
     /* EEA34 001EE8B4 21A05800 */  addu       $s4, $v0, $t8
     /* EEA38 001EE8B8 42180146 */  mul.s      $f1, $f3, $f1
-    /* EEA3C 001EE8BC FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEA3C 001EE8BC FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEA40 001EE8C0 A4080046 */  .word      0x460008A4                    # cvt.w.s    $f2, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* EEA44 001EE8C4 80780F00 */  sll        $t7, $t7, 2
     /* EEA48 001EE8C8 2178F101 */  addu       $t7, $t7, $s1
@@ -128,7 +128,7 @@ glabel func_001EE730
     /* EEA6C 001EE8EC 00001544 */  mfc1       $s5, $f0
     /* EEA70 001EE8F0 0A00F6A5 */  sh         $s6, 0xA($t7)
     /* EEA74 001EE8F4 0C00F5A5 */  sh         $s5, 0xC($t7)
-    /* EEA78 001EE8F8 FC03958F */  lw         $s5, %gp_rel(D_0066B5EC)($gp)
+    /* EEA78 001EE8F8 FC03958F */  lw         $s5, %gp_rel(NewInteriorSlot)($gp)
     /* EEA7C 001EE8FC 4000AF26 */  addiu      $t7, $s5, 0x40
     /* EEA80 001EE900 80A81500 */  sll        $s5, $s5, 2
     /* EEA84 001EE904 21A8B102 */  addu       $s5, $s5, $s1
@@ -136,20 +136,20 @@ glabel func_001EE730
     /* EEA8C 001EE90C 21A8AB02 */  addu       $s5, $s5, $t3
     /* EEA90 001EE910 1200AFA6 */  sh         $t7, 0x12($s5)
     /* EEA94 001EE914 1400B8A6 */  sh         $t8, 0x14($s5)
-    /* EEA98 001EE918 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEA98 001EE918 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEA9C 001EE91C 01001827 */  addiu      $t8, $t8, 0x1
     /* EEAA0 001EE920 80780F00 */  sll        $t7, $t7, 2
     /* EEAA4 001EE924 2178F101 */  addu       $t7, $t7, $s1
     /* EEAA8 001EE928 0409EF8D */  lw         $t7, 0x904($t7)
     /* EEAAC 001EE92C 21786F01 */  addu       $t7, $t3, $t7
     /* EEAB0 001EE930 1600E0A1 */  sb         $zero, 0x16($t7)
-    /* EEAB4 001EE934 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEAB4 001EE934 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEAB8 001EE938 80780F00 */  sll        $t7, $t7, 2
     /* EEABC 001EE93C 2178F101 */  addu       $t7, $t7, $s1
     /* EEAC0 001EE940 0409EF8D */  lw         $t7, 0x904($t7)
     /* EEAC4 001EE944 21786F01 */  addu       $t7, $t3, $t7
     /* EEAC8 001EE948 1700F0A1 */  sb         $s0, 0x17($t7)
-    /* EEACC 001EE94C FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEACC 001EE94C FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEAD0 001EE950 80780F00 */  sll        $t7, $t7, 2
     /* EEAD4 001EE954 2178F101 */  addu       $t7, $t7, $s1
     /* EEAD8 001EE958 0409EF8D */  lw         $t7, 0x904($t7)
@@ -158,7 +158,7 @@ glabel func_001EE730
     /* EEAE4 001EE964 24A8A902 */  and        $s5, $s5, $t1
     /* EEAE8 001EE968 25A8AA02 */  or         $s5, $s5, $t2
     /* EEAEC 001EE96C 1800F5A1 */  sb         $s5, 0x18($t7)
-    /* EEAF0 001EE970 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEAF0 001EE970 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEAF4 001EE974 80780F00 */  sll        $t7, $t7, 2
     /* EEAF8 001EE978 2178F101 */  addu       $t7, $t7, $s1
     /* EEAFC 001EE97C 0409EF8D */  lw         $t7, 0x904($t7)
@@ -167,7 +167,7 @@ glabel func_001EE730
     /* EEB08 001EE988 24A8A602 */  and        $s5, $s5, $a2
     /* EEB0C 001EE98C 25A8A702 */  or         $s5, $s5, $a3
     /* EEB10 001EE990 1800F5A1 */  sb         $s5, 0x18($t7)
-    /* EEB14 001EE994 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEB14 001EE994 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEB18 001EE998 80780F00 */  sll        $t7, $t7, 2
     /* EEB1C 001EE99C 2178F101 */  addu       $t7, $t7, $s1
     /* EEB20 001EE9A0 0409EF8D */  lw         $t7, 0x904($t7)
@@ -176,7 +176,7 @@ glabel func_001EE730
     /* EEB2C 001EE9AC 24A8B702 */  and        $s5, $s5, $s7
     /* EEB30 001EE9B0 25A8A802 */  or         $s5, $s5, $t0
     /* EEB34 001EE9B4 1900F5A1 */  sb         $s5, 0x19($t7)
-    /* EEB38 001EE9B8 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEB38 001EE9B8 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEB3C 001EE9BC 80780F00 */  sll        $t7, $t7, 2
     /* EEB40 001EE9C0 2178F101 */  addu       $t7, $t7, $s1
     /* EEB44 001EE9C4 0409EF8D */  lw         $t7, 0x904($t7)
@@ -185,7 +185,7 @@ glabel func_001EE730
     /* EEB50 001EE9D0 24A8B902 */  and        $s5, $s5, $t9
     /* EEB54 001EE9D4 25A8A502 */  or         $s5, $s5, $a1
     /* EEB58 001EE9D8 1800F5A1 */  sb         $s5, 0x18($t7)
-    /* EEB5C 001EE9DC FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEB5C 001EE9DC FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEB60 001EE9E0 80780F00 */  sll        $t7, $t7, 2
     /* EEB64 001EE9E4 2178F101 */  addu       $t7, $t7, $s1
     /* EEB68 001EE9E8 0409EF8D */  lw         $t7, 0x904($t7)
@@ -194,7 +194,7 @@ glabel func_001EE730
     /* EEB74 001EE9F4 24A8BE02 */  and        $s5, $s5, $fp
     /* EEB78 001EE9F8 25A8A402 */  or         $s5, $s5, $a0
     /* EEB7C 001EE9FC 1800F5A1 */  sb         $s5, 0x18($t7)
-    /* EEB80 001EEA00 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEB80 001EEA00 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEB84 001EEA04 80780F00 */  sll        $t7, $t7, 2
     /* EEB88 001EEA08 2178F101 */  addu       $t7, $t7, $s1
     /* EEB8C 001EEA0C 0409EF8D */  lw         $t7, 0x904($t7)
@@ -204,7 +204,7 @@ glabel func_001EE730
     /* EEB9C 001EEA1C 2478AF02 */  and        $t7, $s5, $t7
     /* EEBA0 001EEA20 2578E301 */  or         $t7, $t7, $v1
     /* EEBA4 001EEA24 1900CFA2 */  sb         $t7, 0x19($s6)
-    /* EEBA8 001EEA28 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEBA8 001EEA28 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEBAC 001EEA2C 00009492 */  lbu        $s4, 0x0($s4)
     /* EEBB0 001EEA30 80780F00 */  sll        $t7, $t7, 2
     /* EEBB4 001EEA34 2178F101 */  addu       $t7, $t7, $s1
@@ -218,7 +218,7 @@ glabel func_001EE730
     /* EEBD4 001EEA54 2578F401 */  or         $t7, $t7, $s4
     /* EEBD8 001EEA58 1900CFA2 */  sb         $t7, 0x19($s6)
     /* EEBDC 001EEA5C F7FF1424 */  addiu      $s4, $zero, -0x9
-    /* EEBE0 001EEA60 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEBE0 001EEA60 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEBE4 001EEA64 80780F00 */  sll        $t7, $t7, 2
     /* EEBE8 001EEA68 2178F101 */  addu       $t7, $t7, $s1
     /* EEBEC 001EEA6C 0409EF8D */  lw         $t7, 0x904($t7)
@@ -228,7 +228,7 @@ glabel func_001EE730
     /* EEBFC 001EEA7C 08001464 */  daddiu     $s4, $zero, 0x8
     /* EEC00 001EEA80 25A0B402 */  or         $s4, $s5, $s4
     /* EEC04 001EEA84 1900F4A1 */  sb         $s4, 0x19($t7)
-    /* EEC08 001EEA88 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEC08 001EEA88 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEC0C 001EEA8C 80780F00 */  sll        $t7, $t7, 2
     /* EEC10 001EEA90 2178F101 */  addu       $t7, $t7, $s1
     /* EEC14 001EEA94 0409EF8D */  lw         $t7, 0x904($t7)
@@ -239,7 +239,7 @@ glabel func_001EE730
     /* EEC28 001EEAA8 2578F301 */  or         $t7, $t7, $s3
     /* EEC2C 001EEAAC F0FF1424 */  addiu      $s4, $zero, -0x10
     /* EEC30 001EEAB0 1900AFA2 */  sb         $t7, 0x19($s5)
-    /* EEC34 001EEAB4 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEC34 001EEAB4 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEC38 001EEAB8 80780F00 */  sll        $t7, $t7, 2
     /* EEC3C 001EEABC 2178F101 */  addu       $t7, $t7, $s1
     /* EEC40 001EEAC0 0409EF8D */  lw         $t7, 0x904($t7)
@@ -249,7 +249,7 @@ glabel func_001EE730
     /* EEC50 001EEAD0 0F001464 */  daddiu     $s4, $zero, 0xF
     /* EEC54 001EEAD4 25A0B402 */  or         $s4, $s5, $s4
     /* EEC58 001EEAD8 1A00F4A1 */  sb         $s4, 0x1A($t7)
-    /* EEC5C 001EEADC FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEC5C 001EEADC FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEC60 001EEAE0 80780F00 */  sll        $t7, $t7, 2
     /* EEC64 001EEAE4 2178F101 */  addu       $t7, $t7, $s1
     /* EEC68 001EEAE8 0409EF8D */  lw         $t7, 0x904($t7)
@@ -259,7 +259,7 @@ glabel func_001EE730
     /* EEC78 001EEAF8 24788F02 */  and        $t7, $s4, $t7
     /* EEC7C 001EEAFC 2578F201 */  or         $t7, $t7, $s2
     /* EEC80 001EEB00 1A00AFA2 */  sb         $t7, 0x1A($s5)
-    /* EEC84 001EEB04 FC038F8F */  lw         $t7, %gp_rel(D_0066B5EC)($gp)
+    /* EEC84 001EEB04 FC038F8F */  lw         $t7, %gp_rel(NewInteriorSlot)($gp)
     /* EEC88 001EEB08 80780F00 */  sll        $t7, $t7, 2
     /* EEC8C 001EEB0C 2178F101 */  addu       $t7, $t7, $s1
     /* EEC90 001EEB10 0409EF8D */  lw         $t7, 0x904($t7)
@@ -267,14 +267,14 @@ glabel func_001EE730
     /* EEC98 001EEB18 FE7F0B24 */  addiu      $t3, $zero, 0x7FFE
     /* EEC9C 001EEB1C 0E00EBA5 */  sh         $t3, 0xE($t7)
   .L001EEB20:
-    /* EECA0 001EEB20 00048B8F */  lw         $t3, %gp_rel(D_0066B5F0)($gp)
+    /* EECA0 001EEB20 00048B8F */  lw         $t3, %gp_rel(NumNodesGiven)($gp)
     /* EECA4 001EEB24 2A580B03 */  slt        $t3, $t8, $t3
     /* EECA8 001EEB28 57FF6015 */  bnez       $t3, .L001EE888
     /* EECAC 001EEB2C 00000000 */   nop
-    /* EECB0 001EEB30 6B00043C */  lui        $a0, %hi(D_006AA350)
+    /* EECB0 001EEB30 6B00043C */  lui        $a0, %hi(ConnectsToGiven)
     /* EECB4 001EEB34 2DC00000 */  daddu      $t8, $zero, $zero
     /* EECB8 001EEB38 39000010 */  b          .L001EEC20
-    /* EECBC 001EEB3C 50A38424 */   addiu     $a0, $a0, %lo(D_006AA350)
+    /* EECBC 001EEB3C 50A38424 */   addiu     $a0, $a0, %lo(ConnectsToGiven)
   .L001EEB40:
     /* EECC0 001EEB40 40181800 */  sll        $v1, $t8, 1
     /* EECC4 001EEB44 21187800 */  addu       $v1, $v1, $t8
@@ -341,15 +341,15 @@ glabel func_001EE730
     /* EED98 001EEC18 00000000 */   nop
     /* EED9C 001EEC1C 01001827 */  addiu      $t8, $t8, 0x1
   .L001EEC20:
-    /* EEDA0 001EEC20 0004858F */  lw         $a1, %gp_rel(D_0066B5F0)($gp)
+    /* EEDA0 001EEC20 0004858F */  lw         $a1, %gp_rel(NumNodesGiven)($gp)
     /* EEDA4 001EEC24 2A100503 */  slt        $v0, $t8, $a1
     /* EEDA8 001EEC28 C5FF4014 */  bnez       $v0, .L001EEB40
     /* EEDAC 001EEC2C 00000000 */   nop
-    /* EEDB0 001EEC30 6B00043C */  lui        $a0, %hi(D_006AA350)
+    /* EEDB0 001EEC30 6B00043C */  lui        $a0, %hi(ConnectsToGiven)
     /* EEDB4 001EEC34 2D800000 */  daddu      $s0, $zero, $zero
     /* EEDB8 001EEC38 2DC00000 */  daddu      $t8, $zero, $zero
     /* EEDBC 001EEC3C 14000010 */  b          .L001EEC90
-    /* EEDC0 001EEC40 50A38424 */   addiu     $a0, $a0, %lo(D_006AA350)
+    /* EEDC0 001EEC40 50A38424 */   addiu     $a0, $a0, %lo(ConnectsToGiven)
     /* EEDC4 001EEC44 00000000 */  nop
   .L001EEC48:
     /* EEDC8 001EEC48 40101800 */  sll        $v0, $t8, 1
@@ -380,21 +380,21 @@ glabel func_001EE730
     /* EEE1C 001EEC9C 2D280000 */  daddu      $a1, $zero, $zero
     /* EEE20 001EECA0 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EEE24 001EECA4 80200200 */   sll       $a0, $v0, 2
-    /* EEE28 001EECA8 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EEE28 001EECA8 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EEE2C 001EECAC C0000426 */  addiu      $a0, $s0, 0xC0
     /* EEE30 001EECB0 2D280000 */  daddu      $a1, $zero, $zero
     /* EEE34 001EECB4 80180300 */  sll        $v1, $v1, 2
     /* EEE38 001EECB8 21187100 */  addu       $v1, $v1, $s1
     /* EEE3C 001EECBC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EEE40 001EECC0 440B62AC */   sw        $v0, 0xB44($v1)
-    /* EEE44 001EECC4 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EEE44 001EECC4 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EEE48 001EECC8 C0000426 */  addiu      $a0, $s0, 0xC0
     /* EEE4C 001EECCC 2D280000 */  daddu      $a1, $zero, $zero
     /* EEE50 001EECD0 80180300 */  sll        $v1, $v1, 2
     /* EEE54 001EECD4 21187100 */  addu       $v1, $v1, $s1
     /* EEE58 001EECD8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EEE5C 001EECDC 640C62AC */   sw        $v0, 0xC64($v1)
-    /* EEE60 001EECE0 FC03858F */  lw         $a1, %gp_rel(D_0066B5EC)($gp)
+    /* EEE60 001EECE0 FC03858F */  lw         $a1, %gp_rel(NewInteriorSlot)($gp)
     /* EEE64 001EECE4 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* EEE68 001EECE8 00288344 */  mtc1       $v1, $f5
     /* EEE6C 001EECEC 7F43043C */  lui        $a0, (0x437F0000 >> 16)
@@ -404,7 +404,7 @@ glabel func_001EE730
     /* EEE7C 001EECFC 6A00143C */  lui        $s4, %hi(D_006A6EE4)
     /* EEE80 001EED00 6A00133C */  lui        $s3, %hi(D_006A7004)
     /* EEE84 001EED04 6A00123C */  lui        $s2, %hi(D_006A6B84)
-    /* EEE88 001EED08 6B000B3C */  lui        $t3, %hi(D_006AA350)
+    /* EEE88 001EED08 6B000B3C */  lui        $t3, %hi(ConnectsToGiven)
     /* EEE8C 001EED0C 2DC80000 */  daddu      $t9, $zero, $zero
     /* EEE90 001EED10 80280500 */  sll        $a1, $a1, 2
     /* EEE94 001EED14 2DC00000 */  daddu      $t8, $zero, $zero
@@ -421,9 +421,9 @@ glabel func_001EE730
     /* EEEC0 001EED40 04707326 */  addiu      $s3, $s3, %lo(D_006A7004)
     /* EEEC4 001EED44 846B5226 */  addiu      $s2, $s2, %lo(D_006A6B84)
     /* EEEC8 001EED48 75010010 */  b          .L001EF320
-    /* EEECC 001EED4C 50A36B25 */   addiu     $t3, $t3, %lo(D_006AA350)
+    /* EEECC 001EED4C 50A36B25 */   addiu     $t3, $t3, %lo(ConnectsToGiven)
   .L001EED50:
-    /* EEED0 001EED50 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EEED0 001EED50 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EEED4 001EED54 C0201800 */  sll        $a0, $t8, 3
     /* EEED8 001EED58 3C3E1800 */  dsll32     $a3, $t8, 24
     /* EEEDC 001EED5C 23209800 */  subu       $a0, $a0, $t8
@@ -444,7 +444,7 @@ glabel func_001EE730
     /* EEF18 001EED98 40401800 */  sll        $t0, $t8, 1
     /* EEF1C 001EED9C 1000F9A4 */  sh         $t9, 0x10($a3)
     /* EEF20 001EEDA0 21401801 */  addu       $t0, $t0, $t8
-    /* EEF24 001EEDA4 FC03878F */  lw         $a3, %gp_rel(D_0066B5EC)($gp)
+    /* EEF24 001EEDA4 FC03878F */  lw         $a3, %gp_rel(NewInteriorSlot)($gp)
     /* EEF28 001EEDA8 40400800 */  sll        $t0, $t0, 1
     /* EEF2C 001EEDAC 21506801 */  addu       $t2, $t3, $t0
     /* EEF30 001EEDB0 80380700 */  sll        $a3, $a3, 2
@@ -464,7 +464,7 @@ glabel func_001EE730
     /* EEF64 001EEDE4 0000AD80 */  lb         $t5, 0x0($a1)
     /* EEF68 001EEDE8 4701A005 */  bltz       $t5, .L001EF308
     /* EEF6C 001EEDEC 00000000 */   nop
-    /* EEF70 001EEDF0 FC038C8F */  lw         $t4, %gp_rel(D_0066B5EC)($gp)
+    /* EEF70 001EEDF0 FC038C8F */  lw         $t4, %gp_rel(NewInteriorSlot)($gp)
     /* EEF74 001EEDF4 C0280D00 */  sll        $a1, $t5, 3
     /* EEF78 001EEDF8 2328AD00 */  subu       $a1, $a1, $t5
     /* EEF7C 001EEDFC 80401900 */  sll        $t0, $t9, 2
@@ -808,7 +808,7 @@ glabel func_001EE730
     /* EF498 001EF318 00000000 */   nop
     /* EF49C 001EF31C 01001827 */  addiu      $t8, $t8, 0x1
   .L001EF320:
-    /* EF4A0 001EF320 0004838F */  lw         $v1, %gp_rel(D_0066B5F0)($gp)
+    /* EF4A0 001EF320 0004838F */  lw         $v1, %gp_rel(NumNodesGiven)($gp)
     /* EF4A4 001EF324 2A180303 */  slt        $v1, $t8, $v1
     /* EF4A8 001EF328 89FE6014 */  bnez       $v1, .L001EED50
     /* EF4AC 001EF32C 2D780002 */   daddu     $t7, $s0, $zero
@@ -817,7 +817,7 @@ glabel func_001EE730
     /* EF4B8 001EF338 C0000426 */   addiu     $a0, $s0, 0xC0
     /* EF4BC 001EF33C 00000000 */  nop
   .L001EF340:
-    /* EF4C0 001EF340 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EF4C0 001EF340 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EF4C4 001EF344 80300F00 */  sll        $a2, $t7, 2
     /* EF4C8 001EF348 0100EF25 */  addiu      $t7, $t7, 0x1
     /* EF4CC 001EF34C 80180300 */  sll        $v1, $v1, 2
@@ -829,26 +829,26 @@ glabel func_001EE730
     /* EF4E0 001EF360 2A18E401 */  slt        $v1, $t7, $a0
     /* EF4E4 001EF364 F6FF6014 */  bnez       $v1, .L001EF340
     /* EF4E8 001EF368 00000000 */   nop
-    /* EF4EC 001EF36C FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EF4EC 001EF36C FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EF4F0 001EF370 2D900000 */  daddu      $s2, $zero, $zero
-    /* EF4F4 001EF374 0004848F */  lw         $a0, %gp_rel(D_0066B5F0)($gp)
+    /* EF4F4 001EF374 0004848F */  lw         $a0, %gp_rel(NumNodesGiven)($gp)
     /* EF4F8 001EF378 80180300 */  sll        $v1, $v1, 2
     /* EF4FC 001EF37C 21187100 */  addu       $v1, $v1, $s1
     /* EF500 001EF380 A41064AC */  sw         $a0, 0x10A4($v1)
-    /* EF504 001EF384 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EF504 001EF384 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EF508 001EF388 80180300 */  sll        $v1, $v1, 2
     /* EF50C 001EF38C 21187100 */  addu       $v1, $v1, $s1
     /* EF510 001EF390 C41160AC */  sw         $zero, 0x11C4($v1)
-    /* EF514 001EF394 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
-    /* EF518 001EF398 0004848F */  lw         $a0, %gp_rel(D_0066B5F0)($gp)
+    /* EF514 001EF394 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
+    /* EF518 001EF398 0004848F */  lw         $a0, %gp_rel(NumNodesGiven)($gp)
     /* EF51C 001EF39C 80180300 */  sll        $v1, $v1, 2
     /* EF520 001EF3A0 21187100 */  addu       $v1, $v1, $s1
     /* EF524 001EF3A4 E41264AC */  sw         $a0, 0x12E4($v1)
-    /* EF528 001EF3A8 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EF528 001EF3A8 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EF52C 001EF3AC 80180300 */  sll        $v1, $v1, 2
     /* EF530 001EF3B0 21187100 */  addu       $v1, $v1, $s1
     /* EF534 001EF3B4 041460AC */  sw         $zero, 0x1404($v1)
-    /* EF538 001EF3B8 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
+    /* EF538 001EF3B8 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
     /* EF53C 001EF3BC 80180300 */  sll        $v1, $v1, 2
     /* EF540 001EF3C0 21187100 */  addu       $v1, $v1, $s1
     /* EF544 001EF3C4 16000010 */  b          .L001EF420
@@ -858,12 +858,12 @@ glabel func_001EE730
     /* EF550 001EF3D0 FFFF0234 */  ori        $v0, $zero, 0xFFFF
     /* EF554 001EF3D4 6C01A2A7 */  sh         $v0, 0x16C($sp)
     /* EF558 001EF3D8 80281200 */  sll        $a1, $s2, 2
-    /* EF55C 001EF3DC 6B00023C */  lui        $v0, %hi(D_006AA4D0)
-    /* EF560 001EF3E0 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
-    /* EF564 001EF3E4 D0A44224 */  addiu      $v0, $v0, %lo(D_006AA4D0)
+    /* EF55C 001EF3DC 6B00023C */  lui        $v0, %hi(aInteriorNodeLinkedToExterior)
+    /* EF560 001EF3E0 FC03838F */  lw         $v1, %gp_rel(NewInteriorSlot)($gp)
+    /* EF564 001EF3E4 D0A44224 */  addiu      $v0, $v0, %lo(aInteriorNodeLinkedToExterior)
     /* EF568 001EF3E8 21204500 */  addu       $a0, $v0, $a1
-    /* EF56C 001EF3EC 6B00023C */  lui        $v0, %hi(D_006AA4F0)
-    /* EF570 001EF3F0 F0A44224 */  addiu      $v0, $v0, %lo(D_006AA4F0)
+    /* EF56C 001EF3EC 6B00023C */  lui        $v0, %hi(aExteriorNodeLinkedTo)
+    /* EF570 001EF3F0 F0A44224 */  addiu      $v0, $v0, %lo(aExteriorNodeLinkedTo)
     /* EF574 001EF3F4 21104500 */  addu       $v0, $v0, $a1
     /* EF578 001EF3F8 0000858C */  lw         $a1, 0x0($a0)
     /* EF57C 001EF3FC 40006324 */  addiu      $v1, $v1, 0x40
@@ -872,15 +872,15 @@ glabel func_001EE730
     /* EF588 001EF408 00004698 */  lwr        $a2, 0x0($v0)
     /* EF58C 001EF40C 6C01A58F */  lw         $a1, 0x16C($sp)
     /* EF590 001EF410 03004688 */  lwl        $a2, 0x3($v0)
-    /* EF594 001EF414 1CBD070C */  jal        func_001EF470
+    /* EF594 001EF414 1CBD070C */  jal        AddDynamicLinkBetween2Nodes__9CPathFindF12CNodeAddress12CNodeAddress
     /* EF598 001EF418 2D202002 */   daddu     $a0, $s1, $zero
     /* EF59C 001EF41C 01005226 */  addiu      $s2, $s2, 0x1
   .L001EF420:
-    /* EF5A0 001EF420 0404838F */  lw         $v1, %gp_rel(D_0066B5F4)($gp)
+    /* EF5A0 001EF420 0404838F */  lw         $v1, %gp_rel(NumLinksToExteriorNodes)($gp)
     /* EF5A4 001EF424 2A184302 */  slt        $v1, $s2, $v1
     /* EF5A8 001EF428 E9FF6014 */  bnez       $v1, .L001EF3D0
     /* EF5AC 001EF42C 00000000 */   nop
-    /* EF5B0 001EF430 F40380A3 */  sb         $zero, %gp_rel(D_0066B5E4)($gp)
+    /* EF5B0 001EF430 F40380A3 */  sb         $zero, %gp_rel(bInteriorBeingBuilt)($gp)
     /* EF5B4 001EF434 00000000 */  nop
   .L001EF438:
     /* EF5B8 001EF438 9000BFDF */  ld         $ra, 0x90($sp)

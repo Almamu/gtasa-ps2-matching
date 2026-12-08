@@ -16,12 +16,12 @@ glabel func_002D3EE0
     /* 1D406C 002D3EEC 00000000 */  nop
     /* 1D4070 002D3EF0 32000246 */  c.eq.s     $f0, $f2
     /* 1D4074 002D3EF4 03000045 */  bc1f       .L002D3F04
-    /* 1D4078 002D3EF8 8000013C */   lui       $at, %hi(D_00802260)
+    /* 1D4078 002D3EF8 8000013C */   lui       $at, %hi(StatTypesFloat__6CStats)
     /* 1D407C 002D3EFC 08000010 */  b          .L002D3F20
     /* 1D4080 002D3F00 C842023C */   lui       $v0, (0x42C80000 >> 16)
   .L002D3F04:
     /* 1D4084 002D3F04 C842023C */  lui        $v0, (0x42C80000 >> 16)
-    /* 1D4088 002D3F08 602220C4 */  lwc1       $f0, %lo(D_00802260)($at)
+    /* 1D4088 002D3F08 602220C4 */  lwc1       $f0, %lo(StatTypesFloat__6CStats)($at)
     /* 1D408C 002D3F0C 00088244 */  mtc1       $v0, $f1
     /* 1D4090 002D3F10 00000000 */  nop
     /* 1D4094 002D3F14 02080046 */  mul.s      $f0, $f1, $f0

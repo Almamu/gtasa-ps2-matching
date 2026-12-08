@@ -29,7 +29,7 @@ glabel func_004AA0E0
   .L004AA120:
     /* 3AA2A0 004AA120 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3AA2A4 004AA124 2DB80000 */  daddu      $s7, $zero, $zero
-    /* 3AA2A8 004AA128 4C90090C */  jal        func_00264130
+    /* 3AA2A8 004AA128 4C90090C */  jal        FindPlayerPed__Fi
     /* 3AA2AC 004AA12C 2DB00000 */   daddu     $s6, $zero, $zero
     /* 3AA2B0 004AA130 2D884000 */  daddu      $s1, $v0, $zero
     /* 3AA2B4 004AA134 2F004290 */  lbu        $v0, 0x2F($v0)
@@ -150,7 +150,7 @@ glabel func_004AA0E0
     /* 3AA454 004AA2D4 0000658E */  lw         $a1, 0x0($s3)
     /* 3AA458 004AA2D8 0800628E */  lw         $v0, 0x8($s3)
     /* 3AA45C 004AA2DC 11004680 */  lb         $a2, 0x11($v0)
-    /* 3AA460 004AA2E0 3424140C */  jal        func_005090D0
+    /* 3AA460 004AA2E0 3424140C */  jal        Init__15InteriorGroup_cFP7CEntityi
     /* 3AA464 004AA2E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3AA468 004AA2E8 A00A028E */  lw         $v0, 0xAA0($s0)
     /* 3AA46C 004AA2EC F0050426 */  addiu      $a0, $s0, 0x5F0
@@ -209,7 +209,7 @@ glabel func_004AA0E0
     /* 3AA52C 004AA3AC C494120C */  jal        func_004A5310
     /* 3AA530 004AA3B0 2D208002 */   daddu     $a0, $s4, $zero
     /* 3AA534 004AA3B4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 3AA538 004AA3B8 C024140C */  jal        func_00509300
+    /* 3AA538 004AA3B8 C024140C */  jal        AddInterior__15InteriorGroup_cFP10Interior_c
     /* 3AA53C 004AA3BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 3AA540 004AA3C0 01001664 */  daddiu     $s6, $zero, 0x1
     /* 3AA544 004AA3C4 00000000 */  nop
@@ -221,7 +221,7 @@ glabel func_004AA0E0
     /* 3AA558 004AA3D8 04005226 */   addiu     $s2, $s2, 0x4
     /* 3AA55C 004AA3DC 00000000 */  nop
   .L004AA3E0:
-    /* 3AA560 004AA3E0 B425140C */  jal        func_005096D0
+    /* 3AA560 004AA3E0 B425140C */  jal        Setup__15InteriorGroup_cFv
     /* 3AA564 004AA3E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3AA568 004AA3E8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3AA56C 004AA3EC B80A02AE */  sw         $v0, 0xAB8($s0)
@@ -236,7 +236,7 @@ glabel func_004AA0E0
     /* 3AA588 004AA408 00000000 */   nop
     /* 3AA58C 004AA40C 00000000 */  nop
   .L004AA410:
-    /* 3AA590 004AA410 A024140C */  jal        func_00509280
+    /* 3AA590 004AA410 A024140C */  jal        Update__15InteriorGroup_cFv
     /* 3AA594 004AA414 2D200002 */   daddu     $a0, $s0, $zero
     /* 3AA598 004AA418 0400108E */  lw         $s0, 0x4($s0)
     /* 3AA59C 004AA41C 00000000 */  nop

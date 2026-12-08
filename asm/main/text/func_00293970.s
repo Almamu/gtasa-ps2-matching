@@ -126,23 +126,23 @@ glabel func_00293970
     /* 193C90 00293B10 87000010 */  b          .L00293D30
     /* 193C94 00293B14 00000000 */   nop
   .L00293B18:
-    /* 193C98 00293B18 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
-    /* 193C9C 00293B1C 7B00023C */  lui        $v0, %hi(D_007B7900)
+    /* 193C98 00293B18 340A8397 */  lhu        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
+    /* 193C9C 00293B1C 7B00023C */  lui        $v0, %hi(NavigationZoneArray__9CTheZones)
     /* 193CA0 00293B20 7800A527 */  addiu      $a1, $sp, 0x78
-    /* 193CA4 00293B24 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
+    /* 193CA4 00293B24 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
     /* 193CA8 00293B28 40190300 */  sll        $v1, $v1, 5
     /* 193CAC 00293B2C E845150C */  jal        strcpy
     /* 193CB0 00293B30 21204300 */   addu      $a0, $v0, $v1
-    /* 193CB4 00293B34 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
-    /* 193CB8 00293B38 7B00023C */  lui        $v0, %hi(D_007B7900)
-    /* 193CBC 00293B3C 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
+    /* 193CB4 00293B34 340A8397 */  lhu        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
+    /* 193CB8 00293B38 7B00023C */  lui        $v0, %hi(NavigationZoneArray__9CTheZones)
+    /* 193CBC 00293B3C 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
     /* 193CC0 00293B40 7000A527 */  addiu      $a1, $sp, 0x70
     /* 193CC4 00293B44 40190300 */  sll        $v1, $v1, 5
     /* 193CC8 00293B48 21104300 */  addu       $v0, $v0, $v1
     /* 193CCC 00293B4C E845150C */  jal        strcpy
     /* 193CD0 00293B50 08004424 */   addiu     $a0, $v0, 0x8
     /* 193CD4 00293B54 24C80046 */  .word      0x4600C824                    # cvt.w.s    $f0, $f25 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 193CD8 00293B58 340A8497 */  lhu        $a0, %gp_rel(D_0066BC24)($gp)
+    /* 193CD8 00293B58 340A8497 */  lhu        $a0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 193CDC 00293B5C 7B000B3C */  lui        $t3, %hi(D_007B791E)
     /* 193CE0 00293B60 7B00093C */  lui        $t1, %hi(D_007B7910)
     /* 193CE4 00293B64 7B00083C */  lui        $t0, %hi(D_007B7912)
@@ -187,12 +187,12 @@ glabel func_00293970
     /* 193D80 00293C00 00000544 */  mfc1       $a1, $f0
     /* 193D84 00293C04 00000000 */  nop
     /* 193D88 00293C08 000065A4 */  sh         $a1, 0x0($v1)
-    /* 193D8C 00293C0C 5C4F0A0C */  jal        func_00293D70
+    /* 193D8C 00293C0C 5C4F0A0C */  jal        AssignZoneInfoForThisZone__9CTheZonesFUs
     /* 193D90 00293C10 000051A0 */   sb        $s1, 0x0($v0)
-    /* 193D94 00293C14 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
+    /* 193D94 00293C14 340A8397 */  lhu        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 193D98 00293C18 01006324 */  addiu      $v1, $v1, 0x1
     /* 193D9C 00293C1C 44000010 */  b          .L00293D30
-    /* 193DA0 00293C20 340A83A7 */   sh        $v1, %gp_rel(D_0066BC24)($gp)
+    /* 193DA0 00293C20 340A83A7 */   sh        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 193DA4 00293C24 00000000 */  nop
   .L00293C28:
     /* 193DA8 00293C28 400A8397 */  lhu        $v1, %gp_rel(D_0066BC30)($gp)

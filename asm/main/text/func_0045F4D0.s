@@ -147,7 +147,7 @@ glabel func_0045F4D0
     /* 35F848 0045F6C8 00608344 */  mtc1       $v1, $f12
     /* 35F84C 0045F6CC D0070524 */  addiu      $a1, $zero, 0x7D0
     /* 35F850 0045F6D0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 35F854 0045F6D4 F062100C */  jal        func_00418BC0
+    /* 35F854 0045F6D4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 35F858 0045F6D8 2D380000 */   daddu     $a3, $zero, $zero
     /* 35F85C 0045F6DC 2D804000 */  daddu      $s0, $v0, $zero
   .L0045F6E0:
@@ -194,7 +194,7 @@ glabel func_0045F4D0
     /* 35F8F0 0045F770 00608344 */  mtc1       $v1, $f12
     /* 35F8F4 0045F774 64000524 */  addiu      $a1, $zero, 0x64
     /* 35F8F8 0045F778 2D300000 */  daddu      $a2, $zero, $zero
-    /* 35F8FC 0045F77C F062100C */  jal        func_00418BC0
+    /* 35F8FC 0045F77C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 35F900 0045F780 2D380000 */   daddu     $a3, $zero, $zero
     /* 35F904 0045F784 2D284000 */  daddu      $a1, $v0, $zero
   .L0045F788:

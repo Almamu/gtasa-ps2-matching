@@ -45,7 +45,7 @@ glabel func_004B1FC0
     /* 3B21BC 004B203C 08000324 */  addiu      $v1, $zero, 0x8
     /* 3B21C0 004B2040 41008314 */  bne        $a0, $v1, .L004B2148
     /* 3B21C4 004B2044 09000324 */   addiu     $v1, $zero, 0x9
-    /* 3B21C8 004B2048 D240150C */  jal        func_00550348
+    /* 3B21C8 004B2048 D240150C */  jal        rand
     /* 3B21CC 004B204C 00000000 */   nop
     /* 3B21D0 004B2050 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3B21D4 004B2054 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -106,14 +106,14 @@ glabel func_004B1FC0
     /* 3B22AC 004B212C BC00A28F */  lw         $v0, 0xBC($sp)
     /* 3B22B0 004B2130 FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 3B22B4 004B2134 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 3B22B8 004B2138 30EB130C */  jal        func_004FACC0
+    /* 3B22B8 004B2138 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3B22BC 004B213C 04004A24 */   addiu     $t2, $v0, 0x4
     /* 3B22C0 004B2140 2D000010 */  b          .L004B21F8
     /* 3B22C4 004B2144 00000000 */   nop
   .L004B2148:
     /* 3B22C8 004B2148 2B008314 */  bne        $a0, $v1, .L004B21F8
     /* 3B22CC 004B214C 00000000 */   nop
-    /* 3B22D0 004B2150 D240150C */  jal        func_00550348
+    /* 3B22D0 004B2150 D240150C */  jal        rand
     /* 3B22D4 004B2154 00000000 */   nop
     /* 3B22D8 004B2158 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3B22DC 004B215C 8047043C */  lui        $a0, (0x47800000 >> 16)

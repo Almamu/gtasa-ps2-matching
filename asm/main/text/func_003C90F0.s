@@ -13,11 +13,11 @@ glabel func_003C90F0
     /* 2C9270 003C90F0 80FFBD27 */  addiu      $sp, $sp, -0x80
     /* 2C9274 003C90F4 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 2C9278 003C90F8 5000BFFF */  sd         $ra, 0x50($sp)
-    /* 2C927C 003C90FC 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 2C927C 003C90FC 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2C9280 003C9100 4000B47F */  sq         $s4, 0x40($sp)
     /* 2C9284 003C9104 00008344 */  mtc1       $v1, $f0
     /* 2C9288 003C9108 3000B37F */  sq         $s3, 0x30($sp)
-    /* 2C928C 003C910C 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 2C928C 003C910C 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C9290 003C9110 2000B27F */  sq         $s2, 0x20($sp)
     /* 2C9294 003C9114 2DA08000 */  daddu      $s4, $a0, $zero
     /* 2C9298 003C9118 1000B17F */  sq         $s1, 0x10($sp)
@@ -53,7 +53,7 @@ glabel func_003C90F0
     /* 2C930C 003C918C 01006330 */  andi       $v1, $v1, 0x1
     /* 2C9310 003C9190 0F006014 */  bnez       $v1, .L003C91D0
     /* 2C9314 003C9194 00000000 */   nop
-    /* 2C9318 003C9198 E001040C */  jal        func_00100780
+    /* 2C9318 003C9198 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 2C931C 003C919C 00000000 */   nop
     /* 2C9320 003C91A0 07002792 */  lbu        $a3, 0x7($s1)
     /* 2C9324 003C91A4 FEFF0324 */  addiu      $v1, $zero, -0x2

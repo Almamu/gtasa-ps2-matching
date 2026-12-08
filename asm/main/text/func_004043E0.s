@@ -50,7 +50,7 @@ glabel func_004043E0
     /* 3045F4 00404474 1C00848E */  lw         $a0, 0x1C($s4)
     /* 3045F8 00404478 03008010 */  beqz       $a0, .L00404488
     /* 3045FC 0040447C 1C008526 */   addiu     $a1, $s4, 0x1C
-    /* 304600 00404480 74AE0B0C */  jal        func_002EB9D0
+    /* 304600 00404480 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 304604 00404484 00000000 */   nop
   .L00404488:
     /* 304608 00404488 6000A0C7 */  lwc1       $f0, 0x60($sp)

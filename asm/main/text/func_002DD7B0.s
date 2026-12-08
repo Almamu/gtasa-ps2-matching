@@ -265,7 +265,7 @@ glabel func_002DD7B0
     /* 1DDCD8 002DDB58 09000B24 */  addiu      $t3, $zero, 0x9
     /* 1DDCDC 002DDB5C 7041023C */  lui        $v0, (0x41700000 >> 16)
     /* 1DDCE0 002DDB60 00808244 */  mtc1       $v0, $f16
-    /* 1DDCE4 002DDB64 1C650A0C */  jal        func_00299470
+    /* 1DDCE4 002DDB64 1C650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
     /* 1DDCE8 002DDB68 3800A0FF */   sd        $zero, 0x38($sp)
     /* 1DDCEC 002DDB6C 00000000 */  nop
   .L002DDB70:

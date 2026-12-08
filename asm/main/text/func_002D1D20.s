@@ -14,18 +14,18 @@ glabel func_002D1D20
     /* 1D1EA4 002D1D24 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1D1EA8 002D1D28 0000B07F */  sq         $s0, 0x0($sp)
     /* 1D1EAC 002D1D2C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 1D1EB0 002D1D30 4C90090C */  jal        func_00264130
+    /* 1D1EB0 002D1D30 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D1EB4 002D1D34 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D1EB8 002D1D38 1D000212 */  beq        $s0, $v0, .L002D1DB0
     /* 1D1EBC 002D1D3C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1D1EC0 002D1D40 4C90090C */  jal        func_00264130
+    /* 1D1EC0 002D1D40 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D1EC4 002D1D44 00000000 */   nop
     /* 1D1EC8 002D1D48 B804448C */  lw         $a0, 0x4B8($v0)
     /* 1D1ECC 002D1D4C D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 1D1ED0 002D1D50 2D280002 */  daddu      $a1, $s0, $zero
     /* 1D1ED4 002D1D54 3800848C */  lw         $a0, 0x38($a0)
-    /* 1D1ED8 002D1D58 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 1D1EDC 002D1D5C 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 1D1ED8 002D1D58 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 1D1EDC 002D1D5C 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 1D1EE0 002D1D60 18188300 */  mult       $v1, $a0, $v1
     /* 1D1EE4 002D1D64 21104300 */  addu       $v0, $v0, $v1
     /* 1D1EE8 002D1D68 743A120C */  jal        func_0048E9D0
@@ -34,7 +34,7 @@ glabel func_002D1D20
     /* 1D1EF4 002D1D74 00000000 */   nop
     /* 1D1EF8 002D1D78 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1D1EFC 002D1D7C 00608244 */  mtc1       $v0, $f12
-    /* 1D1F00 002D1D80 AC4B0B0C */  jal        func_002D2EB0
+    /* 1D1F00 002D1D80 AC4B0B0C */  jal        DecrementStat__6CStatsFUsf
     /* 1D1F04 002D1D84 44000424 */   addiu     $a0, $zero, 0x44
     /* 1D1F08 002D1D88 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1D1F0C 002D1D8C 00608244 */  mtc1       $v0, $f12
@@ -43,7 +43,7 @@ glabel func_002D1D20
     /* 1D1F18 002D1D98 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1D1F1C 002D1D9C 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D1F20 002D1DA0 00608244 */  mtc1       $v0, $f12
-    /* 1D1F24 002D1DA4 D8590B0C */  jal        func_002D6760
+    /* 1D1F24 002D1DA4 D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D1F28 002D1DA8 50010524 */   addiu     $a1, $zero, 0x150
     /* 1D1F2C 002D1DAC 00000000 */  nop
   .L002D1DB0:

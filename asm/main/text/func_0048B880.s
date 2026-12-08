@@ -41,7 +41,7 @@ glabel func_0048B880
     /* 38BA68 0048B8E8 04001026 */   addiu     $s0, $s0, 0x4
     /* 38BA6C 0048B8EC 00000000 */  nop
   .L0048B8F0:
-    /* 38BA70 0048B8F0 E001040C */  jal        func_00100780
+    /* 38BA70 0048B8F0 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 38BA74 0048B8F4 0400448E */   lw        $a0, 0x4($s2)
     /* 38BA78 0048B8F8 040040AE */  sw         $zero, 0x4($s2)
     /* 38BA7C 0048B8FC 080040A6 */  sh         $zero, 0x8($s2)

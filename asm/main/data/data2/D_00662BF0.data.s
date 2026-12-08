@@ -21,6 +21,6 @@ dlabel D_00662BF0
     /* 562D9C 00662C1C E0964E00 */ .word func_004E96E0
     /* 562DA0 00662C20 A0974E00 */ .word func_004E97A0
     /* 562DA4 00662C24 009E4E00 */ .word func_004E9E00
-    /* 562DA8 00662C28 909E4E00 */ .word func_004E9E90
+    /* 562DA8 00662C28 909E4E00 */ .word RemoveStreamedAnims__19CTaskComplexPartnerFv
     /* 562DAC 00662C2C E0AE4E00 */ .word func_004EAEE0
 enddlabel D_00662BF0

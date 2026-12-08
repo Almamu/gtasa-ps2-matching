@@ -43,7 +43,7 @@ glabel func_00434550
     /* 334740 004345C0 340022AE */  sw         $v0, 0x34($s1)
     /* 334744 004345C4 0C00258E */  lw         $a1, 0xC($s1)
     /* 334748 004345C8 3400268E */  lw         $a2, 0x34($s1)
-    /* 33474C 004345CC E802110C */  jal        func_00440BA0
+    /* 33474C 004345CC E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 334750 004345D0 4000A427 */   addiu     $a0, $sp, 0x40
     /* 334754 004345D4 4000A0C7 */  lwc1       $f0, 0x40($sp)
     /* 334758 004345D8 2D200002 */  daddu      $a0, $s0, $zero
@@ -220,7 +220,7 @@ glabel func_00434550
     /* 3349D8 00434858 340022AE */  sw         $v0, 0x34($s1)
     /* 3349DC 0043485C 0C00258E */  lw         $a1, 0xC($s1)
     /* 3349E0 00434860 3400268E */  lw         $a2, 0x34($s1)
-    /* 3349E4 00434864 E802110C */  jal        func_00440BA0
+    /* 3349E4 00434864 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 3349E8 00434868 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3349EC 0043486C 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 3349F0 00434870 01000224 */  addiu      $v0, $zero, 0x1

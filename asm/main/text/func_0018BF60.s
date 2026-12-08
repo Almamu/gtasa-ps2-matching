@@ -124,9 +124,9 @@ glabel func_0018BF60
     /* 8C284 0018C104 40180400 */  sll        $v1, $a0, 1
     /* 8C288 0018C108 2D400000 */  daddu      $t0, $zero, $zero
     /* 8C28C 0018C10C 21186400 */  addu       $v1, $v1, $a0
-    /* 8C290 0018C110 6A00043C */  lui        $a0, %hi(D_0069EA50)
+    /* 8C290 0018C110 6A00043C */  lui        $a0, %hi(BIGMessages__9CMessages)
     /* 8C294 0018C114 80190300 */  sll        $v1, $v1, 6
-    /* 8C298 0018C118 50EA8424 */  addiu      $a0, $a0, %lo(D_0069EA50)
+    /* 8C298 0018C118 50EA8424 */  addiu      $a0, $a0, %lo(BIGMessages__9CMessages)
     /* 8C29C 0018C11C 21388300 */  addu       $a3, $a0, $v1
     /* 8C2A0 0018C120 05000010 */  b          .L0018C138
     /* 8C2A4 0018C124 2D28E000 */   daddu     $a1, $a3, $zero

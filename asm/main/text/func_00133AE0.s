@@ -47,7 +47,7 @@ glabel func_00133AE0
     /* 33CE8 00133B68 00000000 */   nop
     /* 33CEC 00133B6C 0000858E */  lw         $a1, 0x0($s4)
     /* 33CF0 00133B70 2D206002 */  daddu      $a0, $s3, $zero
-    /* 33CF4 00133B74 7068060C */  jal        func_0019A1C0
+    /* 33CF4 00133B74 7068060C */  jal        GetWeaponSkill__4CPedF11eWeaponType
     /* 33CF8 00133B78 2DB86002 */   daddu     $s7, $s3, $zero
     /* 33CFC 00133B7C 0000848E */  lw         $a0, 0x0($s4)
     /* 33D00 00133B80 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -86,7 +86,7 @@ glabel func_00133AE0
     /* 33D78 00133BF8 00000000 */   nop
     /* 33D7C 00133BFC 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 33D80 00133C00 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 33D84 00133C04 0AED140C */  jal        func_0053B428
+    /* 33D84 00133C04 0AED140C */  jal        atan2f
     /* 33D88 00133C08 07030046 */   neg.s     $f12, $f0
     /* 33D8C 00133C0C 03000010 */  b          .L00133C1C
     /* 33D90 00133C10 3443023C */   lui       $v0, (0x43340000 >> 16)
@@ -136,7 +136,7 @@ glabel func_00133AE0
     /* 33E30 00133CB0 02000224 */  addiu      $v0, $zero, 0x2
     /* 33E34 00133CB4 05006210 */  beq        $v1, $v0, .L00133CCC
     /* 33E38 00133CB8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 33E3C 00133CBC 3CF3040C */  jal        func_0013CCF0
+    /* 33E3C 00133CBC 3CF3040C */  jal        Reload__7CWeaponFP4CPed
     /* 33E40 00133CC0 2D280000 */   daddu     $a1, $zero, $zero
     /* 33E44 00133CC4 05000010 */  b          .L00133CDC
     /* 33E48 00133CC8 0000828E */   lw        $v0, 0x0($s4)
@@ -346,7 +346,7 @@ glabel func_00133AE0
     /* 34124 00133FA4 36080046 */  c.le.s     $f1, $f0
     /* 34128 00133FA8 05000045 */  bc1f       .L00133FC0
     /* 3412C 00133FAC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 34130 00133FB0 1073060C */  jal        func_0019CC40
+    /* 34130 00133FB0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 34134 00133FB4 00000000 */   nop
     /* 34138 00133FB8 0A004010 */  beqz       $v0, .L00133FE4
     /* 3413C 00133FBC 2D800000 */   daddu     $s0, $zero, $zero
@@ -427,7 +427,7 @@ glabel func_00133AE0
     /* 3424C 001340CC 32000010 */  b          .L00134198
     /* 34250 001340D0 FF005030 */   andi      $s0, $v0, 0xFF
   .L001340D4:
-    /* 34254 001340D4 4C90090C */  jal        func_00264130
+    /* 34254 001340D4 4C90090C */  jal        FindPlayerPed__Fi
     /* 34258 001340D8 00000000 */   nop
     /* 3425C 001340DC 10006216 */  bne        $s3, $v0, .L00134120
     /* 34260 001340E0 00000000 */   nop
@@ -498,7 +498,7 @@ glabel func_00133AE0
     /* 34350 001341D0 2D206002 */  daddu      $a0, $s3, $zero
     /* 34354 001341D4 2410A200 */  and        $v0, $a1, $v0
     /* 34358 001341D8 25104300 */  or         $v0, $v0, $v1
-    /* 3435C 001341DC 1073060C */  jal        func_0019CC40
+    /* 3435C 001341DC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 34360 001341E0 A60462A2 */   sb        $v0, 0x4A6($s3)
     /* 34364 001341E4 02004010 */  beqz       $v0, .L001341F0
     /* 34368 001341E8 00000000 */   nop
@@ -527,7 +527,7 @@ glabel func_00133AE0
     /* 343BC 0013423C C8000624 */  addiu      $a2, $zero, 0xC8
     /* 343C0 00134240 2D380000 */  daddu      $a3, $zero, $zero
     /* 343C4 00134244 2D400000 */  daddu      $t0, $zero, $zero
-    /* 343C8 00134248 48B00B0C */  jal        func_002EC120
+    /* 343C8 00134248 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 343CC 0013424C 2D480000 */   daddu     $t1, $zero, $zero
   .L00134250:
     /* 343D0 00134250 0000838E */  lw         $v1, 0x0($s4)
@@ -539,7 +539,7 @@ glabel func_00133AE0
     /* 343E8 00134268 1464060C */  jal        func_00199050
     /* 343EC 0013426C 2D38C000 */   daddu     $a3, $a2, $zero
     /* 343F0 00134270 2D206002 */  daddu      $a0, $s3, $zero
-    /* 343F4 00134274 AC64060C */  jal        func_001992B0
+    /* 343F4 00134274 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 343F8 00134278 27000524 */   addiu     $a1, $zero, 0x27
     /* 343FC 0013427C C0180200 */  sll        $v1, $v0, 3
     /* 34400 00134280 23106200 */  subu       $v0, $v1, $v0
@@ -549,7 +549,7 @@ glabel func_00133AE0
     /* 34410 00134290 02004128 */  slti       $at, $v0, 0x2
     /* 34414 00134294 0B002010 */  beqz       $at, .L001342C4
     /* 34418 00134298 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3441C 0013429C AC64060C */  jal        func_001992B0
+    /* 3441C 0013429C AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 34420 001342A0 28000524 */   addiu     $a1, $zero, 0x28
     /* 34424 001342A4 C0180200 */  sll        $v1, $v0, 3
     /* 34428 001342A8 2D206002 */  daddu      $a0, $s3, $zero
@@ -665,7 +665,7 @@ glabel func_00133AE0
     /* 345B4 00134434 2409908F */   lw        $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 345B8 00134438 21100202 */  addu       $v0, $s0, $v0
     /* 345BC 0013443C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 345C0 00134440 4C90090C */  jal        func_00264130
+    /* 345C0 00134440 4C90090C */  jal        FindPlayerPed__Fi
     /* 345C4 00134444 100082AE */   sw        $v0, 0x10($s4)
     /* 345C8 00134448 16006216 */  bne        $s3, $v0, .L001344A4
     /* 345CC 0013444C 00000000 */   nop

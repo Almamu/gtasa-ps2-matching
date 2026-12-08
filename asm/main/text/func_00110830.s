@@ -27,7 +27,7 @@ glabel func_00110830
     /* 109E8 00110868 36DE0D0C */  jal        func_003778D8
     /* 109EC 0011086C 00000000 */   nop
   .L00110870:
-    /* 109F0 00110870 4CFE0C0C */  jal        func_0033F930
+    /* 109F0 00110870 4CFE0C0C */  jal        RwFrameGetLTM
     /* 109F4 00110874 0400048E */   lw        $a0, 0x4($s0)
     /* 109F8 00110878 2D384000 */  daddu      $a3, $v0, $zero
     /* 109FC 0011087C 4000A427 */  addiu      $a0, $sp, 0x40

@@ -54,7 +54,7 @@ glabel func_00563670
     /* 463884 00563704 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 463888 00563708 2B008310 */  beq        $a0, $v1, .L005637B8
     /* 46388C 0056370C 01000424 */   addiu     $a0, $zero, 0x1
-    /* 463890 00563710 2C65150C */  jal        func_005594B0
+    /* 463890 00563710 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 463894 00563714 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 463898 00563718 6400033C */  lui        $v1, %hi(D_006452AC)
     /* 46389C 0056371C 3C240200 */  dsll32     $a0, $v0, 16

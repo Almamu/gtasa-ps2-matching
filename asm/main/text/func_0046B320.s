@@ -112,7 +112,7 @@ glabel func_0046B320
     /* 36B618 0046B498 CC05448C */  lw         $a0, 0x5CC($v0)
     /* 36B61C 0046B49C 08008010 */  beqz       $a0, .L0046B4C0
     /* 36B620 0046B4A0 2D282002 */   daddu     $a1, $s1, $zero
-    /* 36B624 0046B4A4 20AF050C */  jal        func_0016BC80
+    /* 36B624 0046B4A4 20AF050C */  jal        CanPedOpenLocks__8CVehicleCFPC4CPed
     /* 36B628 0046B4A8 00000000 */   nop
     /* 36B62C 0046B4AC 04004014 */  bnez       $v0, .L0046B4C0
     /* 36B630 0046B4B0 00000000 */   nop
@@ -120,7 +120,7 @@ glabel func_0046B320
     /* 36B638 0046B4B8 CC05428C */  lw         $v0, 0x5CC($v0)
     /* 36B63C 0046B4BC 200042AE */  sw         $v0, 0x20($s2)
   .L0046B4C0:
-    /* 36B640 0046B4C0 9877060C */  jal        func_0019DE60
+    /* 36B640 0046B4C0 9877060C */  jal        IsAlive__4CPedCFv
     /* 36B644 0046B4C4 1000448E */   lw        $a0, 0x10($s2)
     /* 36B648 0046B4C8 06004014 */  bnez       $v0, .L0046B4E4
     /* 36B64C 0046B4CC 2D204002 */   daddu     $a0, $s2, $zero
@@ -181,7 +181,7 @@ glabel func_0046B320
     /* 36B714 0046B594 CC05448C */  lw         $a0, 0x5CC($v0)
     /* 36B718 0046B598 08008010 */  beqz       $a0, .L0046B5BC
     /* 36B71C 0046B59C 2D282002 */   daddu     $a1, $s1, $zero
-    /* 36B720 0046B5A0 20AF050C */  jal        func_0016BC80
+    /* 36B720 0046B5A0 20AF050C */  jal        CanPedOpenLocks__8CVehicleCFPC4CPed
     /* 36B724 0046B5A4 00000000 */   nop
     /* 36B728 0046B5A8 04004014 */  bnez       $v0, .L0046B5BC
     /* 36B72C 0046B5AC 00000000 */   nop
@@ -189,7 +189,7 @@ glabel func_0046B320
     /* 36B734 0046B5B4 CC05428C */  lw         $v0, 0x5CC($v0)
     /* 36B738 0046B5B8 200042AE */  sw         $v0, 0x20($s2)
   .L0046B5BC:
-    /* 36B73C 0046B5BC 9877060C */  jal        func_0019DE60
+    /* 36B73C 0046B5BC 9877060C */  jal        IsAlive__4CPedCFv
     /* 36B740 0046B5C0 1000448E */   lw        $a0, 0x10($s2)
     /* 36B744 0046B5C4 06004014 */  bnez       $v0, .L0046B5E0
     /* 36B748 0046B5C8 2D204002 */   daddu     $a0, $s2, $zero
@@ -526,7 +526,7 @@ glabel func_0046B320
     /* 36BC00 0046BA80 06000224 */  addiu      $v0, $zero, 0x6
     /* 36BC04 0046BA84 15006210 */  beq        $v1, $v0, .L0046BADC
     /* 36BC08 0046BA88 2D204002 */   daddu     $a0, $s2, $zero
-    /* 36BC0C 0046BA8C 1073060C */  jal        func_0019CC40
+    /* 36BC0C 0046BA8C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 36BC10 0046BA90 1000448E */   lw        $a0, 0x10($s2)
     /* 36BC14 0046BA94 10004010 */  beqz       $v0, .L0046BAD8
     /* 36BC18 0046BA98 00000000 */   nop

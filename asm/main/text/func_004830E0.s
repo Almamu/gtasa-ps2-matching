@@ -167,12 +167,12 @@ glabel func_004830E0
     /* 383494 00483314 00000000 */  nop
   .L00483318:
     /* 383498 00483318 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 38349C 0048331C 10BA0F0C */  jal        func_003EE840
+    /* 38349C 0048331C 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 3834A0 00483320 38004424 */   addiu     $a0, $v0, 0x38
     /* 3834A4 00483324 22004010 */  beqz       $v0, .L004833B0
     /* 3834A8 00483328 00000000 */   nop
     /* 3834AC 0048332C B404228E */  lw         $v0, 0x4B4($s1)
-    /* 3834B0 00483330 10BA0F0C */  jal        func_003EE840
+    /* 3834B0 00483330 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 3834B4 00483334 38004424 */   addiu     $a0, $v0, 0x38
     /* 3834B8 00483338 0000598C */  lw         $t9, 0x0($v0)
     /* 3834BC 0048333C 3000398F */  lw         $t9, 0x30($t9)

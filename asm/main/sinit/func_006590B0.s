@@ -34,8 +34,8 @@ glabel func_006590B0
     /* 559284 00659104 2D38A000 */  daddu      $a3, $a1, $zero
     /* 559288 00659108 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 55928C 0065910C FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 559290 00659110 340C8487 */  lh         $a0, %gp_rel(D_0066BE24)($gp)
-    /* 559294 00659114 380C8387 */  lh         $v1, %gp_rel(D_0066BE28)($gp)
+    /* 559290 00659110 340C8487 */  lh         $a0, %gp_rel(OldWeatherType__8CWeather)($gp)
+    /* 559294 00659114 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 559298 00659118 1C0984A7 */  sh         $a0, %gp_rel(D_0066BB0C)($gp)
     /* 55929C 0065911C 200983A7 */  sh         $v1, %gp_rel(D_0066BB10)($gp)
     /* 5592A0 00659120 0000BFDF */  ld         $ra, 0x0($sp)

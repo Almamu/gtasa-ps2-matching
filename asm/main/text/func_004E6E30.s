@@ -12,14 +12,14 @@ nonmatching func_004E6E30, 0x5C
 glabel func_004E6E30
     /* 3E6FB0 004E6E30 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 3E6FB4 004E6E34 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3E6FB8 004E6E38 4C90090C */  jal        func_00264130
+    /* 3E6FB8 004E6E38 4C90090C */  jal        FindPlayerPed__Fi
     /* 3E6FBC 004E6E3C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3E6FC0 004E6E40 B804438C */  lw         $v1, 0x4B8($v0)
     /* 3E6FC4 004E6E44 A000638C */  lw         $v1, 0xA0($v1)
     /* 3E6FC8 004E6E48 0D006010 */  beqz       $v1, .L004E6E80
     /* 3E6FCC 004E6E4C 00000000 */   nop
     /* 3E6FD0 004E6E50 B404648C */  lw         $a0, 0x4B4($v1)
-    /* 3E6FD4 004E6E54 E404120C */  jal        func_00481390
+    /* 3E6FD4 004E6E54 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3E6FD8 004E6E58 1D050524 */   addiu     $a1, $zero, 0x51D
     /* 3E6FDC 004E6E5C 08004010 */  beqz       $v0, .L004E6E80
     /* 3E6FE0 004E6E60 00000000 */   nop

@@ -14,7 +14,7 @@ glabel func_0058F190
     /* 48F314 0058F194 00688244 */  mtc1       $v0, $f13
     /* 48F318 0058F198 00608044 */  mtc1       $zero, $f12
     /* 48F31C 0058F19C 00000000 */  nop
-    /* 48F320 0058F1A0 783C1608 */  j          func_0058F1E0
+    /* 48F320 0058F1A0 783C1608 */  j          ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 48F324 0058F1A4 2D380000 */   daddu     $a3, $zero, $zero
 endlabel func_0058F190
     /* 48F328 0058F1A8 00000000 */  nop

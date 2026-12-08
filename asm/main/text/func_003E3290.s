@@ -52,7 +52,7 @@ glabel func_003E3290
     /* 2E34A8 003E3328 42000010 */  b          .L003E3434
     /* 2E34AC 003E332C 2D880000 */   daddu     $s1, $zero, $zero
   .L003E3330:
-    /* 2E34B0 003E3330 543A120C */  jal        func_0048E950
+    /* 2E34B0 003E3330 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 2E34B4 003E3334 2D282002 */   daddu     $a1, $s1, $zero
     /* 2E34B8 003E3338 2D804000 */  daddu      $s0, $v0, $zero
     /* 2E34BC 003E333C 3C000012 */  beqz       $s0, .L003E3430

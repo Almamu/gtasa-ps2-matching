@@ -27,7 +27,7 @@ glabel func_00260520
     /* 1606D4 00260554 0401248E */  lw         $a0, 0x104($s1)
     /* 1606D8 00260558 03008010 */  beqz       $a0, .L00260568
     /* 1606DC 0026055C 04012526 */   addiu     $a1, $s1, 0x104
-    /* 1606E0 00260560 74AE0B0C */  jal        func_002EB9D0
+    /* 1606E0 00260560 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1606E4 00260564 00000000 */   nop
   .L00260568:
     /* 1606E8 00260568 2000BFDF */  ld         $ra, 0x20($sp)

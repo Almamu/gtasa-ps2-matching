@@ -64,8 +64,8 @@ glabel func_00892640
     /* 4D84 00892704 06002010 */  beqz       $at, .L00892720
     /* 4D88 00892708 20009426 */   addiu     $s4, $s4, 0x20
     /* 4D8C 0089270C 80180200 */  sll        $v1, $v0, 2
-    /* 4D90 00892710 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 4D94 00892714 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 4D90 00892710 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 4D94 00892714 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 4D98 00892718 21104300 */  addu       $v0, $v0, $v1
     /* 4D9C 0089271C 0000518C */  lw         $s1, 0x0($v0)
   .L00892720:
@@ -86,7 +86,7 @@ glabel func_00892640
     /* 4DD0 00892750 25002012 */  beqz       $s1, .L008927E8
     /* 4DD4 00892754 00000000 */   nop
     /* 4DD8 00892758 BC00A58F */  lw         $a1, 0xBC($sp)
-    /* 4DDC 0089275C B47D0E0C */  jal        func_0039F6D0
+    /* 4DDC 0089275C B47D0E0C */  jal        IncludeModelIndex__9CColStoreFii
     /* 4DE0 00892760 2D20C002 */   daddu     $a0, $s6, $zero
     /* 4DE4 00892764 12002296 */  lhu        $v0, 0x12($s1)
     /* 4DE8 00892768 80004230 */  andi       $v0, $v0, 0x80

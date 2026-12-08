@@ -33,8 +33,8 @@ glabel func_00419A20
     /* 319BEC 00419A6C 240022AE */  sw         $v0, 0x24($s1)
   .L00419A70:
     /* 319BF0 00419A70 2400248E */  lw         $a0, 0x24($s1)
-    /* 319BF4 00419A74 4200053C */  lui        $a1, %hi(func_00419AE0)
-    /* 319BF8 00419A78 E09AA524 */  addiu      $a1, $a1, %lo(func_00419AE0)
+    /* 319BF4 00419A74 4200053C */  lui        $a1, %hi(FinishAnimDieCB__14CTaskSimpleDieFP21CAnimBlendAssociationPv)
+    /* 319BF8 00419A78 E09AA524 */  addiu      $a1, $a1, %lo(FinishAnimDieCB__14CTaskSimpleDieFP21CAnimBlendAssociationPv)
     /* 319BFC 00419A7C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 319C00 00419A80 2D302002 */   daddu     $a2, $s1, $zero
     /* 319C04 00419A84 2400238E */  lw         $v1, 0x24($s1)

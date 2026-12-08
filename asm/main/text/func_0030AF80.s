@@ -126,7 +126,7 @@ glabel func_0030AF80
     /* 20B294 0030B114 06000045 */  bc1f       .L0030B130
     /* 20B298 0030B118 00000000 */   nop
     /* 20B29C 0030B11C 00002DC6 */  lwc1       $f13, 0x0($s1)
-    /* 20B2A0 0030B120 AC1A0A0C */  jal        func_00286AB0
+    /* 20B2A0 0030B120 AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* 20B2A4 0030B124 4000ACC7 */   lwc1      $f12, 0x40($sp)
     /* 20B2A8 0030B128 03000010 */  b          .L0030B138
     /* 20B2AC 0030B12C 4800A0E7 */   swc1      $f0, 0x48($sp)
@@ -144,7 +144,7 @@ glabel func_0030AF80
     /* 20B2D4 0030B154 2D400000 */  daddu      $t0, $zero, $zero
     /* 20B2D8 0030B158 866B0046 */  mov.s      $f14, $f13
     /* 20B2DC 0030B15C C1031446 */  sub.s      $f15, $f0, $f20
-    /* 20B2E0 0030B160 3073040C */  jal        func_0011CCC0
+    /* 20B2E0 0030B160 3073040C */  jal        RenderIndicatorShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffs
     /* 20B2E4 0030B164 01AB0146 */   sub.s     $f12, $f21, $f1
     /* 20B2E8 0030B168 3000BFDF */  ld         $ra, 0x30($sp)
     /* 20B2EC 0030B16C 0400B5C7 */  lwc1       $f21, 0x4($sp)

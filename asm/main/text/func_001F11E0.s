@@ -60,7 +60,7 @@ glabel func_001F11E0
     /* F141C 001F129C 03000146 */  div.s      $f0, $f0, $f1
     /* F1420 001F12A0 00000000 */  nop
     /* F1424 001F12A4 00000000 */  nop
-    /* F1428 001F12A8 1840040C */  jal        func_00110060
+    /* F1428 001F12A8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* F142C 001F12AC 180000E6 */   swc1      $f0, 0x18($s0)
     /* F1430 001F12B0 5400A5C7 */  lwc1       $f5, 0x54($sp)
     /* F1434 001F12B4 7F46033C */  lui        $v1, (0x467FFE00 >> 16)

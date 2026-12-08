@@ -17,7 +17,7 @@ glabel func_0046D010
     /* 36D1A0 0046D020 2D908000 */  daddu      $s2, $a0, $zero
     /* 36D1A4 0046D024 2D88A000 */  daddu      $s1, $a1, $zero
     /* 36D1A8 0046D028 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 36D1AC 0046D02C 5C90090C */  jal        func_00264170
+    /* 36D1AC 0046D02C 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36D1B0 0046D030 0000B07F */   sq        $s0, 0x0($sp)
     /* 36D1B4 0046D034 800521C6 */  lwc1       $f1, 0x580($s1)
     /* 36D1B8 0046D038 00008044 */  mtc1       $zero, $f0
@@ -25,14 +25,14 @@ glabel func_0046D010
     /* 36D1C0 0046D040 36080046 */  c.le.s     $f1, $f0
     /* 36D1C4 0046D044 0C000045 */  bc1f       .L0046D078
     /* 36D1C8 0046D048 2D804000 */   daddu     $s0, $v0, $zero
-    /* 36D1CC 0046D04C 4C90090C */  jal        func_00264130
+    /* 36D1CC 0046D04C 4C90090C */  jal        FindPlayerPed__Fi
     /* 36D1D0 0046D050 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 36D1D4 0046D054 69004010 */  beqz       $v0, .L0046D1FC
     /* 36D1D8 0046D058 2D200002 */   daddu     $a0, $s0, $zero
-    /* 36D1DC 0046D05C 5C90090C */  jal        func_00264170
+    /* 36D1DC 0046D05C 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36D1E0 0046D060 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 36D1E4 0046D064 2D204000 */  daddu      $a0, $v0, $zero
-    /* 36D1E8 0046D068 00F7090C */  jal        func_0027DC00
+    /* 36D1E8 0046D068 00F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPed
     /* 36D1EC 0046D06C 2D282002 */   daddu     $a1, $s1, $zero
     /* 36D1F0 0046D070 61000010 */  b          .L0046D1F8
     /* 36D1F4 0046D074 00000000 */   nop
@@ -60,14 +60,14 @@ glabel func_0046D010
     /* 36D248 0046D0C8 0C004392 */  lbu        $v1, 0xC($s2)
     /* 36D24C 0046D0CC 24106200 */  and        $v0, $v1, $v0
     /* 36D250 0046D0D0 25104600 */  or         $v0, $v0, $a2
-    /* 36D254 0046D0D4 4C90090C */  jal        func_00264130
+    /* 36D254 0046D0D4 4C90090C */  jal        FindPlayerPed__Fi
     /* 36D258 0046D0D8 0C0042A2 */   sb        $v0, 0xC($s2)
     /* 36D25C 0046D0DC 46004010 */  beqz       $v0, .L0046D1F8
     /* 36D260 0046D0E0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 36D264 0046D0E4 5C90090C */  jal        func_00264170
+    /* 36D264 0046D0E4 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36D268 0046D0E8 00000000 */   nop
     /* 36D26C 0046D0EC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 36D270 0046D0F0 00F7090C */  jal        func_0027DC00
+    /* 36D270 0046D0F0 00F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPed
     /* 36D274 0046D0F4 2D282002 */   daddu     $a1, $s1, $zero
     /* 36D278 0046D0F8 3F000010 */  b          .L0046D1F8
     /* 36D27C 0046D0FC 00000000 */   nop
@@ -93,14 +93,14 @@ glabel func_0046D010
     /* 36D2C8 0046D148 0C004392 */  lbu        $v1, 0xC($s2)
     /* 36D2CC 0046D14C 24106200 */  and        $v0, $v1, $v0
     /* 36D2D0 0046D150 25104600 */  or         $v0, $v0, $a2
-    /* 36D2D4 0046D154 4C90090C */  jal        func_00264130
+    /* 36D2D4 0046D154 4C90090C */  jal        FindPlayerPed__Fi
     /* 36D2D8 0046D158 0C0042A2 */   sb        $v0, 0xC($s2)
     /* 36D2DC 0046D15C 26004010 */  beqz       $v0, .L0046D1F8
     /* 36D2E0 0046D160 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 36D2E4 0046D164 5C90090C */  jal        func_00264170
+    /* 36D2E4 0046D164 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36D2E8 0046D168 00000000 */   nop
     /* 36D2EC 0046D16C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 36D2F0 0046D170 00F7090C */  jal        func_0027DC00
+    /* 36D2F0 0046D170 00F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPed
     /* 36D2F4 0046D174 2D282002 */   daddu     $a1, $s1, $zero
     /* 36D2F8 0046D178 1F000010 */  b          .L0046D1F8
     /* 36D2FC 0046D17C 00000000 */   nop
@@ -126,14 +126,14 @@ glabel func_0046D010
     /* 36D348 0046D1C8 0C004392 */  lbu        $v1, 0xC($s2)
     /* 36D34C 0046D1CC 24106200 */  and        $v0, $v1, $v0
     /* 36D350 0046D1D0 25104500 */  or         $v0, $v0, $a1
-    /* 36D354 0046D1D4 4C90090C */  jal        func_00264130
+    /* 36D354 0046D1D4 4C90090C */  jal        FindPlayerPed__Fi
     /* 36D358 0046D1D8 0C0042A2 */   sb        $v0, 0xC($s2)
     /* 36D35C 0046D1DC 06004010 */  beqz       $v0, .L0046D1F8
     /* 36D360 0046D1E0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 36D364 0046D1E4 5C90090C */  jal        func_00264170
+    /* 36D364 0046D1E4 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36D368 0046D1E8 00000000 */   nop
     /* 36D36C 0046D1EC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 36D370 0046D1F0 00F7090C */  jal        func_0027DC00
+    /* 36D370 0046D1F0 00F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPed
     /* 36D374 0046D1F4 2D282002 */   daddu     $a1, $s1, $zero
   .L0046D1F8:
     /* 36D378 0046D1F8 2D200002 */  daddu      $a0, $s0, $zero
@@ -141,7 +141,7 @@ glabel func_0046D010
     /* 36D37C 0046D1FC 2CF7090C */  jal        func_0027DCB0
     /* 36D380 0046D200 00000000 */   nop
     /* 36D384 0046D204 2D200002 */  daddu      $a0, $s0, $zero
-    /* 36D388 0046D208 1CF7090C */  jal        func_0027DC70
+    /* 36D388 0046D208 1CF7090C */  jal        IsInPursuit__7CWantedFP7CCopPed
     /* 36D38C 0046D20C 2D282002 */   daddu     $a1, $s1, $zero
     /* 36D390 0046D210 3000BFDF */  ld         $ra, 0x30($sp)
     /* 36D394 0046D214 2000B27B */  lq         $s2, 0x20($sp)

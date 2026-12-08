@@ -10,7 +10,7 @@
 nonmatching func_005127A0, 0x30
 
 glabel func_005127A0
-    /* 412920 005127A0 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 412920 005127A0 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 412924 005127A4 00008044 */  mtc1       $zero, $f0
     /* 412928 005127A8 00000000 */  nop
     /* 41292C 005127AC 36080046 */  c.le.s     $f1, $f0

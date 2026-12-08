@@ -64,7 +64,7 @@ glabel func_00895380
     /* 7AC8 00895448 1002A227 */  addiu      $v0, $sp, 0x210
     /* 7ACC 0089544C 2000A2FF */  sd         $v0, 0x20($sp)
     /* 7AD0 00895450 6001A227 */  addiu      $v0, $sp, 0x160
-    /* 7AD4 00895454 2A44150C */  jal        func_005510A8
+    /* 7AD4 00895454 2A44150C */  jal        sscanf
     /* 7AD8 00895458 2800A2FF */   sd        $v0, 0x28($sp)
     /* 7ADC 0089545C 6C04050C */  jal        FindWeaponType__11CWeaponInfoFPCc
     /* 7AE0 00895460 C001A427 */   addiu     $a0, $sp, 0x1C0
@@ -106,7 +106,7 @@ glabel func_00895380
     /* 7B70 008954F0 11002010 */  beqz       $at, .L00895538
     /* 7B74 008954F4 2DA00000 */   daddu     $s4, $zero, $zero
   .L008954F8:
-    /* 7B78 008954F8 CC1E040C */  jal        func_00107B30
+    /* 7B78 008954F8 CC1E040C */  jal        GetAnimGroupName__12CAnimManagerF12AssocGroupId
     /* 7B7C 008954FC 2D208002 */   daddu     $a0, $s4, $zero
     /* 7B80 00895500 6001A427 */  addiu      $a0, $sp, 0x160
     /* 7B84 00895504 9645150C */  jal        strcmp
@@ -189,7 +189,7 @@ glabel func_00895380
     /* 7CAC 0089562C C001A727 */  addiu      $a3, $sp, 0x1C0
     /* 7CB0 00895630 B800A2FF */  sd         $v0, 0xB8($sp)
     /* 7CB4 00895634 6802AA27 */  addiu      $t2, $sp, 0x268
-    /* 7CB8 00895638 2A44150C */  jal        func_005510A8
+    /* 7CB8 00895638 2A44150C */  jal        sscanf
     /* 7CBC 0089563C 6402AB27 */   addiu     $t3, $sp, 0x264
     /* 7CC0 00895640 6C04050C */  jal        FindWeaponType__11CWeaponInfoFPCc
     /* 7CC4 00895644 C001A427 */   addiu     $a0, $sp, 0x1C0
@@ -325,7 +325,7 @@ glabel func_00895380
     /* 7EB8 00895838 2D880000 */   daddu     $s1, $zero, $zero
     /* 7EBC 0089583C 00000000 */  nop
   .L00895840:
-    /* 7EC0 00895840 CC1E040C */  jal        func_00107B30
+    /* 7EC0 00895840 CC1E040C */  jal        GetAnimGroupName__12CAnimManagerF12AssocGroupId
     /* 7EC4 00895844 2D202002 */   daddu     $a0, $s1, $zero
     /* 7EC8 00895848 6001A427 */  addiu      $a0, $sp, 0x160
     /* 7ECC 0089584C 9645150C */  jal        strcmp
@@ -379,7 +379,7 @@ glabel func_00895380
     /* 7F74 008958F4 43100146 */  div.s      $f1, $f2, $f1
     /* 7F78 008958F8 00000000 */  nop
     /* 7F7C 008958FC 00000000 */  nop
-    /* 7F80 00895900 0EEC140C */  jal        func_0053B038
+    /* 7F80 00895900 0EEC140C */  jal        floorf
     /* 7F84 00895904 00030146 */   add.s     $f12, $f0, $f1
     /* 7F88 00895908 A33C023C */  lui        $v0, (0x3CA3D70A >> 16)
     /* 7F8C 0089590C 50009726 */  addiu      $s7, $s4, 0x50
@@ -404,7 +404,7 @@ glabel func_00895380
     /* 7FD8 00895958 43080346 */  div.s      $f1, $f1, $f3
     /* 7FDC 0089595C 00000000 */  nop
     /* 7FE0 00895960 00000000 */  nop
-    /* 7FE4 00895964 0EEC140C */  jal        func_0053B038
+    /* 7FE4 00895964 0EEC140C */  jal        floorf
     /* 7FE8 00895968 00030146 */   add.s     $f12, $f0, $f1
     /* 7FEC 0089596C A33C023C */  lui        $v0, (0x3CA3D70A >> 16)
     /* 7FF0 00895970 0AD74334 */  ori        $v1, $v0, (0x3CA3D70A & 0xFFFF)
@@ -439,7 +439,7 @@ glabel func_00895380
     /* 8060 008959E0 6C02AA27 */  addiu      $t2, $sp, 0x26C
     /* 8064 008959E4 5002A227 */  addiu      $v0, $sp, 0x250
     /* 8068 008959E8 6802AB27 */  addiu      $t3, $sp, 0x268
-    /* 806C 008959EC 2A44150C */  jal        func_005510A8
+    /* 806C 008959EC 2A44150C */  jal        sscanf
     /* 8070 008959F0 1800A2FF */   sd        $v0, 0x18($sp)
     /* 8074 008959F4 C000828F */  lw         $v0, 0xC0($gp) /* Failed to symbolize address 0x0066B2B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8078 008959F8 2A080200 */  slt        $at, $zero, $v0
@@ -447,7 +447,7 @@ glabel func_00895380
     /* 8080 00895A00 2DA00000 */   daddu     $s4, $zero, $zero
     /* 8084 00895A04 00000000 */  nop
   .L00895A08:
-    /* 8088 00895A08 CC1E040C */  jal        func_00107B30
+    /* 8088 00895A08 CC1E040C */  jal        GetAnimGroupName__12CAnimManagerF12AssocGroupId
     /* 808C 00895A0C 2D208002 */   daddu     $a0, $s4, $zero
     /* 8090 00895A10 6001A427 */  addiu      $a0, $sp, 0x160
     /* 8094 00895A14 9645150C */  jal        strcmp
@@ -487,7 +487,7 @@ glabel func_00895380
   .L00895A98:
     /* 8118 00895A98 2D204000 */  daddu      $a0, $v0, $zero
     /* 811C 00895A9C F8F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A2E8)
-    /* 8120 00895AA0 2A44150C */  jal        func_005510A8
+    /* 8120 00895AA0 2A44150C */  jal        sscanf
     /* 8124 00895AA4 C001A627 */   addiu     $a2, $sp, 0x1C0
     /* 8128 00895AA8 8A00053C */  lui        $a1, %hi(D_008A25D0)
     /* 812C 00895AAC C001A427 */  addiu      $a0, $sp, 0x1C0
@@ -503,8 +503,8 @@ glabel func_00895380
     /* 8150 00895AD0 6402A28F */  lw         $v0, 0x264($sp)
     /* 8154 00895AD4 06004018 */  blez       $v0, .L00895AF0
     /* 8158 00895AD8 80180200 */   sll       $v1, $v0, 2
-    /* 815C 00895ADC 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 8160 00895AE0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 815C 00895ADC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 8160 00895AE0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 8164 00895AE4 21104300 */  addu       $v0, $v0, $v1
     /* 8168 00895AE8 0000428C */  lw         $v0, 0x0($v0)
     /* 816C 00895AEC 240053AC */  sw         $s3, 0x24($v0)

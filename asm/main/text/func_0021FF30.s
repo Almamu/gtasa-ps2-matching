@@ -26,7 +26,7 @@ glabel func_0021FF30
     /* 1200E4 0021FF64 330080A0 */  sb         $zero, 0x33($a0)
     /* 1200E8 0021FF68 500080A0 */  sb         $zero, 0x50($a0)
     /* 1200EC 0021FF6C B00080AC */  sw         $zero, 0xB0($a0)
-    /* 1200F0 0021FF70 B48F090C */  jal        func_00263ED0
+    /* 1200F0 0021FF70 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1200F4 0021FF74 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1200F8 0021FF78 18004014 */  bnez       $v0, .L0021FFDC
     /* 1200FC 0021FF7C 00000000 */   nop
@@ -50,7 +50,7 @@ glabel func_0021FF30
     /* 120140 0021FFC0 0000428C */  lw         $v0, 0x0($v0)
     /* 120144 0021FFC4 580902AE */  sw         $v0, 0x958($s0)
     /* 120148 0021FFC8 5809048E */  lw         $a0, 0x958($s0)
-    /* 12014C 0021FFCC 74AE0B0C */  jal        func_002EB9D0
+    /* 12014C 0021FFCC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 120150 0021FFD0 58090526 */   addiu     $a1, $s0, 0x958
     /* 120154 0021FFD4 10000010 */  b          .L00220018
     /* 120158 0021FFD8 84098693 */   lbu       $a2, %gp_rel(D_0066BB74)($gp)
@@ -64,11 +64,11 @@ glabel func_0021FF30
     /* 120174 0021FFF4 00000000 */   nop
   .L0021FFF8:
     /* 120178 0021FFF8 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 12017C 0021FFFC B48F090C */  jal        func_00263ED0
+    /* 12017C 0021FFFC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 120180 00220000 2D280000 */   daddu     $a1, $zero, $zero
     /* 120184 00220004 580902AE */  sw         $v0, 0x958($s0)
     /* 120188 00220008 5809048E */  lw         $a0, 0x958($s0)
-    /* 12018C 0022000C 74AE0B0C */  jal        func_002EB9D0
+    /* 12018C 0022000C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 120190 00220010 58090526 */   addiu     $a1, $s0, 0x958
     /* 120194 00220014 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
   .L00220018:
@@ -124,7 +124,7 @@ glabel func_0021FF30
     /* 12024C 002200CC 0000428C */  lw         $v0, 0x0($v0)
     /* 120250 002200D0 580902AE */  sw         $v0, 0x958($s0)
     /* 120254 002200D4 5809048E */  lw         $a0, 0x958($s0)
-    /* 120258 002200D8 74AE0B0C */  jal        func_002EB9D0
+    /* 120258 002200D8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 12025C 002200DC 58090526 */   addiu     $a1, $s0, 0x958
   .L002200E0:
     /* 120260 002200E0 5C09048E */  lw         $a0, 0x95C($s0)

@@ -42,11 +42,11 @@ glabel func_001E0A00
     /* E0BF0 001E0A70 04000626 */  addiu      $a2, $s0, 0x4
     /* E0BF4 001E0A74 00000000 */  nop
   .L001E0A78:
-    /* E0BF8 001E0A78 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* E0BF8 001E0A78 6A00053C */  lui        $a1, %hi(ThePaths)
     /* E0BFC 001E0A7C 00004CC4 */  lwc1       $f12, 0x0($v0)
     /* E0C00 001E0A80 7C01A427 */  addiu      $a0, $sp, 0x17C
     /* E0C04 001E0A84 04004DC4 */  lwc1       $f13, 0x4($v0)
-    /* E0C08 001E0A88 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* E0C08 001E0A88 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* E0C0C 001E0A8C B8A6070C */  jal        func_001E9AE0
     /* E0C10 001E0A90 2D380000 */   daddu     $a3, $zero, $zero
     /* E0C14 001E0A94 7C01A497 */  lhu        $a0, 0x17C($sp)

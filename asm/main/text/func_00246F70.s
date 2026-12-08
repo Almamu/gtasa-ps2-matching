@@ -37,7 +37,7 @@ glabel func_00246F70
     /* 147150 00246FD0 580F828F */  lw         $v0, %gp_rel(NumberOfSearchLights__5CHeli)($gp)
     /* 147154 00246FD4 04004014 */  bnez       $v0, .L00246FE8
     /* 147158 00246FD8 00000000 */   nop
-    /* 14715C 00246FDC D0048297 */  lhu        $v0, %gp_rel(D_0066B6C0)($gp)
+    /* 14715C 00246FDC D0048297 */  lhu        $v0, %gp_rel(NumberOfScriptSearchLights__11CTheScripts)($gp)
     /* 147160 00246FE0 09004010 */  beqz       $v0, .L00247008
     /* 147164 00246FE4 00000000 */   nop
   .L00246FE8:

@@ -20,7 +20,7 @@ glabel CreatePlateTexture__18CCustomCarPlateMgrFPcUc
     /* 3A49CC 004A484C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3A49D0 004A4850 17006214 */  bne        $v1, $v0, .L004A48B0
     /* 3A49D4 004A4854 2D888000 */   daddu     $s1, $a0, $zero
-    /* 3A49D8 004A4858 400C8487 */  lh         $a0, %gp_rel(D_0066BE30)($gp)
+    /* 3A49D8 004A4858 400C8487 */  lh         $a0, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* 3A49DC 004A485C 10008010 */  beqz       $a0, .L004A48A0
     /* 3A49E0 004A4860 02000324 */   addiu     $v1, $zero, 0x2
     /* 3A49E4 004A4864 0E008310 */  beq        $a0, $v1, .L004A48A0

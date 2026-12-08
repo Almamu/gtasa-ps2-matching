@@ -16,7 +16,7 @@ glabel func_004E6BB0
     /* 3E6D3C 004E6BBC 0000B07F */  sq         $s0, 0x0($sp)
     /* 3E6D40 004E6BC0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3E6D44 004E6BC4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3E6D48 004E6BC8 4C90090C */  jal        func_00264130
+    /* 3E6D48 004E6BC8 4C90090C */  jal        FindPlayerPed__Fi
     /* 3E6D4C 004E6BCC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3E6D50 004E6BD0 03005010 */  beq        $v0, $s0, .L004E6BE0
     /* 3E6D54 004E6BD4 00000000 */   nop
@@ -70,7 +70,7 @@ glabel func_004E6BB0
     /* 3E6DFC 004E6C7C 2D100000 */   daddu     $v0, $zero, $zero
   .L004E6C80:
     /* 3E6E00 004E6C80 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 3E6E04 004E6C84 F47E110C */  jal        func_0045FBD0
+    /* 3E6E04 004E6C84 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3E6E08 004E6C88 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E6E0C 004E6C8C 0000598C */  lw         $t9, 0x0($v0)
     /* 3E6E10 004E6C90 1800398F */  lw         $t9, 0x18($t9)
@@ -169,7 +169,7 @@ glabel func_004E6BB0
     /* 3E6F60 004E6DE0 0C000010 */  b          .L004E6E14
     /* 3E6F64 004E6DE4 2D100000 */   daddu     $v0, $zero, $zero
   .L004E6DE8:
-    /* 3E6F68 004E6DE8 F8E8070C */  jal        func_001FA3E0
+    /* 3E6F68 004E6DE8 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 3E6F6C 004E6DEC 00000000 */   nop
     /* 3E6F70 004E6DF0 05004014 */  bnez       $v0, .L004E6E08
     /* 3E6F74 004E6DF4 00000000 */   nop

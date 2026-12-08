@@ -18,7 +18,7 @@ glabel func_003E6DC0
     /* 2E6F54 003E6DD4 2D908000 */  daddu      $s2, $a0, $zero
     /* 2E6F58 003E6DD8 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2E6F5C 003E6DDC 2000B07F */  sq         $s0, 0x20($sp)
-    /* 2E6F60 003E6DE0 9877060C */  jal        func_0019DE60
+    /* 2E6F60 003E6DE0 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E6F64 003E6DE4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2E6F68 003E6DE8 03004014 */  bnez       $v0, .L003E6DF8
     /* 2E6F6C 003E6DEC 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_003E6DC0
     /* 2E6FDC 003E6E5C 2D100000 */   daddu     $v0, $zero, $zero
   .L003E6E60:
     /* 2E6FE0 003E6E60 B404248E */  lw         $a0, 0x4B4($s1)
-    /* 2E6FE4 003E6E64 E404120C */  jal        func_00481390
+    /* 2E6FE4 003E6E64 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 2E6FE8 003E6E68 BF040524 */   addiu     $a1, $zero, 0x4BF
     /* 2E6FEC 003E6E6C 03004010 */  beqz       $v0, .L003E6E7C
     /* 2E6FF0 003E6E70 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_003E6DC0
     /* 2E701C 003E6E9C 1B000324 */  addiu      $v1, $zero, 0x1B
     /* 2E7020 003E6EA0 16004314 */  bne        $v0, $v1, .L003E6EFC
     /* 2E7024 003E6EA4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 2E7028 003E6EA8 5C90090C */  jal        func_00264170
+    /* 2E7028 003E6EA8 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2E702C 003E6EAC 00000000 */   nop
     /* 2E7030 003E6EB0 2C00428C */  lw         $v0, 0x2C($v0)
     /* 2E7034 003E6EB4 03004010 */  beqz       $v0, .L003E6EC4
@@ -119,7 +119,7 @@ glabel func_003E6DC0
     /* 2E70C8 003E6F48 34006390 */  lbu        $v1, 0x34($v1)
     /* 2E70CC 003E6F4C 08006214 */  bne        $v1, $v0, .L003E6F70
     /* 2E70D0 003E6F50 00000000 */   nop
-    /* 2E70D4 003E6F54 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 2E70D4 003E6F54 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 2E70D8 003E6F58 A88580C7 */  lwc1       $f0, %gp_rel(D_00663798)($gp)
     /* 2E70DC 003E6F5C 34080046 */  c.lt.s     $f1, $f0
     /* 2E70E0 003E6F60 03000045 */  bc1f       .L003E6F70
@@ -133,7 +133,7 @@ glabel func_003E6DC0
     /* 2E70FC 003E6F7C 63000010 */  b          .L003E710C
     /* 2E7100 003E6F80 00000000 */   nop
   .L003E6F84:
-    /* 2E7104 003E6F84 D240150C */  jal        func_00550348
+    /* 2E7104 003E6F84 D240150C */  jal        rand
     /* 2E7108 003E6F88 00000000 */   nop
     /* 2E710C 003E6F8C FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 2E7110 003E6F90 00088344 */  mtc1       $v1, $f1
@@ -154,7 +154,7 @@ glabel func_003E6DC0
     /* 2E714C 003E6FCC 2A086200 */  slt        $at, $v1, $v0
     /* 2E7150 003E6FD0 4D002010 */  beqz       $at, .L003E7108
     /* 2E7154 003E6FD4 00000000 */   nop
-    /* 2E7158 003E6FD8 D240150C */  jal        func_00550348
+    /* 2E7158 003E6FD8 D240150C */  jal        rand
     /* 2E715C 003E6FDC 00000000 */   nop
     /* 2E7160 003E6FE0 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 2E7164 003E6FE4 00088344 */  mtc1       $v1, $f1
@@ -176,11 +176,11 @@ glabel func_003E6DC0
     /* 2E71A4 003E7024 36002010 */  beqz       $at, .L003E7100
     /* 2E71A8 003E7028 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 2E71AC 003E702C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2E71B0 003E7030 CCEB130C */  jal        func_004FAF30
+    /* 2E71B0 003E7030 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 2E71B4 003E7034 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2E71B8 003E7038 2F004014 */  bnez       $v0, .L003E70F8
     /* 2E71BC 003E703C 00000000 */   nop
-    /* 2E71C0 003E7040 D240150C */  jal        func_00550348
+    /* 2E71C0 003E7040 D240150C */  jal        rand
     /* 2E71C4 003E7044 00000000 */   nop
     /* 2E71C8 003E7048 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 2E71CC 003E704C 1800508E */  lw         $s0, 0x18($s2)
@@ -225,7 +225,7 @@ glabel func_003E6DC0
     /* 2E7264 003E70E4 FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 2E7268 003E70E8 7000AA27 */  addiu      $t2, $sp, 0x70
     /* 2E726C 003E70EC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2E7270 003E70F0 30EB130C */  jal        func_004FACC0
+    /* 2E7270 003E70F0 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2E7274 003E70F4 1000A0FF */   sd        $zero, 0x10($sp)
   .L003E70F8:
     /* 2E7278 003E70F8 04000010 */  b          .L003E710C

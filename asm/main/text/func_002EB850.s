@@ -13,7 +13,7 @@ glabel func_002EB850
     /* 1EB9D0 002EB850 8100043C */  lui        $a0, %hi(D_0080EDD0)
     /* 1EB9D4 002EB854 2D280000 */  daddu      $a1, $zero, $zero
     /* 1EB9D8 002EB858 D0ED8424 */  addiu      $a0, $a0, %lo(D_0080EDD0)
-    /* 1EB9DC 002EB85C CC0E84AF */  sw         $a0, %gp_rel(D_0066C0BC)($gp)
+    /* 1EB9DC 002EB85C CC0E84AF */  sw         $a0, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EB9E0 002EB860 2D188000 */  daddu      $v1, $a0, $zero
     /* 1EB9E4 002EB864 00000000 */  nop
   .L002EB868:

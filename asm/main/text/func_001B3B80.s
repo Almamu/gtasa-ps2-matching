@@ -40,7 +40,7 @@ glabel func_001B3B80
     /* B3D6C 001B3BEC 00000000 */   nop
     /* B3D70 001B3BF0 100060C4 */  lwc1       $f0, 0x10($v1)
     /* B3D74 001B3BF4 14006DC4 */  lwc1       $f13, 0x14($v1)
-    /* B3D78 001B3BF8 0AED140C */  jal        func_0053B428
+    /* B3D78 001B3BF8 0AED140C */  jal        atan2f
     /* B3D7C 001B3BFC 07030046 */   neg.s     $f12, $f0
     /* B3D80 001B3C00 03000010 */  b          .L001B3C10
     /* B3D84 001B3C04 00000000 */   nop

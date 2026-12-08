@@ -21,11 +21,11 @@ glabel func_002EA870
     /* 1EAA10 002EA890 2D880000 */  daddu      $s1, $zero, $zero
     /* 1EAA14 002EA894 FF009030 */  andi       $s0, $a0, 0xFF
   .L002EA898:
-    /* 1EAA18 002EA898 B8AA0B0C */  jal        func_002EAAE0
+    /* 1EAA18 002EA898 B8AA0B0C */  jal        FindSafeHouseIndexForGarageType__8CGaragesFi
     /* 1EAA1C 002EA89C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1EAA20 002EA8A0 001A0200 */  sll        $v1, $v0, 8
-    /* 1EAA24 002EA8A4 8100023C */  lui        $v0, %hi(D_0080D9D0)
-    /* 1EAA28 002EA8A8 D0D94224 */  addiu      $v0, $v0, %lo(D_0080D9D0)
+    /* 1EAA24 002EA8A4 8100023C */  lui        $v0, %hi(aCarsInSafeHouse__8CGarages)
+    /* 1EAA28 002EA8A8 D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
     /* 1EAA2C 002EA8AC 21104300 */  addu       $v0, $v0, $v1
     /* 1EAA30 002EA8B0 21102202 */  addu       $v0, $s1, $v0
     /* 1EAA34 002EA8B4 12004294 */  lhu        $v0, 0x12($v0)

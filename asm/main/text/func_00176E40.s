@@ -11,11 +11,11 @@ nonmatching func_00176E40, 0x23C
 
 glabel func_00176E40
     /* 76FC0 00176E40 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 76FC4 00176E44 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 76FC4 00176E44 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 76FC8 00176E48 4000BFFF */  sd         $ra, 0x40($sp)
     /* 76FCC 00176E4C 80300500 */  sll        $a2, $a1, 2
     /* 76FD0 00176E50 3000B37F */  sq         $s3, 0x30($sp)
-    /* 76FD4 00176E54 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 76FD4 00176E54 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 76FD8 00176E58 2000B27F */  sq         $s2, 0x20($sp)
     /* 76FDC 00176E5C 21186600 */  addu       $v1, $v1, $a2
     /* 76FE0 00176E60 1000B17F */  sq         $s1, 0x10($sp)
@@ -56,8 +56,8 @@ glabel func_00176E40
     /* 7706C 00176EEC 35000216 */  bne        $s0, $v0, .L00176FC4
     /* 77070 00176EF0 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 77074 00176EF4 22006386 */  lh         $v1, 0x22($s3)
-    /* 77078 00176EF8 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 7707C 00176EFC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 77078 00176EF8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 7707C 00176EFC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 77080 00176F00 2D206002 */  daddu      $a0, $s3, $zero
     /* 77084 00176F04 2D284002 */  daddu      $a1, $s2, $zero
     /* 77088 00176F08 05000624 */  addiu      $a2, $zero, 0x5
@@ -112,9 +112,9 @@ glabel func_00176E40
     /* 77140 00176FC0 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L00176FC4:
     /* 77144 00176FC4 12002212 */  beq        $s1, $v0, .L00177010
-    /* 77148 00176FC8 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* 77148 00176FC8 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 7714C 00176FCC 80181100 */  sll        $v1, $s1, 2
-    /* 77150 00176FD0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 77150 00176FD0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 77154 00176FD4 21104300 */  addu       $v0, $v0, $v1
     /* 77158 00176FD8 0000428C */  lw         $v0, 0x0($v0)
     /* 7715C 00176FDC 12004294 */  lhu        $v0, 0x12($v0)

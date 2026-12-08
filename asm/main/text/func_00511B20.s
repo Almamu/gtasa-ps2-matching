@@ -31,7 +31,7 @@ glabel func_00511B20
     /* 411CE8 00511B68 2D804000 */  daddu      $s0, $v0, $zero
     /* 411CEC 00511B6C 2D880000 */  daddu      $s1, $zero, $zero
   .L00511B70:
-    /* 411CF0 00511B70 D240150C */  jal        func_00550348
+    /* 411CF0 00511B70 D240150C */  jal        rand
     /* 411CF4 00511B74 00000000 */   nop
     /* 411CF8 00511B78 030002A2 */  sb         $v0, 0x3($s0)
     /* 411CFC 00511B7C 01003126 */  addiu      $s1, $s1, 0x1

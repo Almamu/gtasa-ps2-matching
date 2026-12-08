@@ -272,9 +272,9 @@ glabel func_00592EF0
     /* 493428 005932A8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 49342C 005932AC 00608244 */  mtc1       $v0, $f12
   .L005932B0:
-    /* 493430 005932B0 8900043C */  lui        $a0, %hi(D_00889D80)
-    /* 493434 005932B4 8802160C */  jal        func_00580A20
-    /* 493438 005932B8 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 493430 005932B0 8900043C */  lui        $a0, %hi(AudioEngine)
+    /* 493434 005932B4 8802160C */  jal        ServiceLoadingTune__12CAudioEngineFf
+    /* 493438 005932B8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 49343C 005932BC 00000000 */  nop
   .L005932C0:
     /* 493440 005932C0 0000BFDF */  ld         $ra, 0x0($sp)

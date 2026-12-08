@@ -251,14 +251,14 @@ glabel func_001CC710
   .L001CCAA0:
     /* CCC20 001CCAA0 E000A28F */  lw         $v0, 0xE0($sp)
     /* CCC24 001CCAA4 2D880000 */  daddu      $s1, $zero, $zero
-    /* CCC28 001CCAA8 D240150C */  jal        func_00550348
+    /* CCC28 001CCAA8 D240150C */  jal        rand
     /* CCC2C 001CCAAC B00382AF */   sw        $v0, %gp_rel(D_0066B5A0)($gp)
     /* CCC30 001CCAB0 B003838F */  lw         $v1, %gp_rel(D_0066B5A0)($gp)
     /* CCC34 001CCAB4 1A004300 */  div        $zero, $v0, $v1
     /* CCC38 001CCAB8 00000000 */  nop
     /* CCC3C 001CCABC 00000000 */  nop
     /* CCC40 001CCAC0 10100000 */  mfhi       $v0
-    /* CCC44 001CCAC4 D240150C */  jal        func_00550348
+    /* CCC44 001CCAC4 D240150C */  jal        rand
     /* CCC48 001CCAC8 B40382AF */   sw        $v0, %gp_rel(D_0066B5A4)($gp)
     /* CCC4C 001CCACC 10004330 */  andi       $v1, $v0, 0x10
     /* CCC50 001CCAD0 05006010 */  beqz       $v1, .L001CCAE8
@@ -306,11 +306,11 @@ glabel func_001CC710
     /* CCCE4 001CCB64 8C01A727 */  addiu      $a3, $sp, 0x18C
     /* CCCE8 001CCB68 6C02A527 */  addiu      $a1, $sp, 0x26C
     /* CCCEC 001CCB6C 000080E4 */  swc1       $f0, 0x0($a0)
-    /* CCCF0 001CCB70 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CCCF0 001CCB70 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CCCF4 001CCB74 B001A697 */  lhu        $a2, 0x1B0($sp)
     /* CCCF8 001CCB78 B201A427 */  addiu      $a0, $sp, 0x1B2
     /* CCCFC 001CCB7C 00008894 */  lhu        $t0, 0x0($a0)
-    /* CCD00 001CCB80 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CCD00 001CCB80 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CCD04 001CCB84 80300600 */  sll        $a2, $a2, 2
     /* CCD08 001CCB88 21486600 */  addu       $t1, $v1, $a2
     /* CCD0C 001CCB8C 9402A497 */  lhu        $a0, 0x294($sp)
@@ -357,11 +357,11 @@ glabel func_001CC710
     /* CCDB0 001CCC30 FF005630 */  andi       $s6, $v0, 0xFF
     /* CCDB4 001CCC34 2D400000 */  daddu      $t0, $zero, $zero
     /* CCDB8 001CCC38 0000A0E4 */  swc1       $f0, 0x0($a1)
-    /* CCDBC 001CCC3C 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CCDBC 001CCC3C 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CCDC0 001CCC40 06000046 */  mov.s      $f0, $f0
     /* CCDC4 001CCC44 AE01A527 */  addiu      $a1, $sp, 0x1AE
     /* CCDC8 001CCC48 000080E4 */  swc1       $f0, 0x0($a0)
-    /* CCDCC 001CCC4C 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CCDCC 001CCC4C 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CCDD0 001CCC50 AC01A997 */  lhu        $t1, 0x1AC($sp)
     /* CCDD4 001CCC54 0000AA94 */  lhu        $t2, 0x0($a1)
     /* CCDD8 001CCC58 9402A497 */  lhu        $a0, 0x294($sp)
@@ -407,8 +407,8 @@ glabel func_001CC710
     /* CCE74 001CCCF4 00006384 */  lh         $v1, 0x0($v1)
     /* CCE78 001CCCF8 FFFF8230 */  andi       $v0, $a0, 0xFFFF
     /* CCE7C 001CCCFC A801A427 */  addiu      $a0, $sp, 0x1A8
-    /* CCE80 001CCD00 6A00053C */  lui        $a1, %hi(D_006A6280)
-    /* CCE84 001CCD04 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* CCE80 001CCD00 6A00053C */  lui        $a1, %hi(ThePaths)
+    /* CCE84 001CCD04 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* CCE88 001CCD08 000083A4 */  sh         $v1, 0x0($a0)
     /* CCE8C 001CCD0C A801A497 */  lhu        $a0, 0x1A8($sp)
     /* CCE90 001CCD10 831A0400 */  sra        $v1, $a0, 10
@@ -435,10 +435,10 @@ glabel func_001CC710
     /* CCEE0 001CCD60 2D004010 */  beqz       $v0, .L001CCE18
     /* CCEE4 001CCD64 00000000 */   nop
     /* CCEE8 001CCD68 9002A227 */  addiu      $v0, $sp, 0x290
-    /* CCEEC 001CCD6C 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* CCEEC 001CCD6C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* CCEF0 001CCD70 00004284 */  lh         $v0, 0x0($v0)
     /* CCEF4 001CCD74 6402A327 */  addiu      $v1, $sp, 0x264
-    /* CCEF8 001CCD78 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CCEF8 001CCD78 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CCEFC 001CCD7C 000062A4 */  sh         $v0, 0x0($v1)
     /* CCF00 001CCD80 6402A397 */  lhu        $v1, 0x264($sp)
     /* CCF04 001CCD84 83120300 */  sra        $v0, $v1, 10
@@ -460,8 +460,8 @@ glabel func_001CC710
     /* CCF40 001CCDC0 9002A227 */  addiu      $v0, $sp, 0x290
     /* CCF44 001CCDC4 00004284 */  lh         $v0, 0x0($v0)
     /* CCF48 001CCDC8 6002A327 */  addiu      $v1, $sp, 0x260
-    /* CCF4C 001CCDCC 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* CCF50 001CCDD0 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CCF4C 001CCDCC 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* CCF50 001CCDD0 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CCF54 001CCDD4 000062A4 */  sh         $v0, 0x0($v1)
     /* CCF58 001CCDD8 6002A397 */  lhu        $v1, 0x260($sp)
     /* CCF5C 001CCDDC 83120300 */  sra        $v0, $v1, 10
@@ -483,8 +483,8 @@ glabel func_001CC710
     /* CCF98 001CCE18 9002A227 */  addiu      $v0, $sp, 0x290
     /* CCF9C 001CCE1C 00004284 */  lh         $v0, 0x0($v0)
     /* CCFA0 001CCE20 5C02A327 */  addiu      $v1, $sp, 0x25C
-    /* CCFA4 001CCE24 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* CCFA8 001CCE28 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CCFA4 001CCE24 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* CCFA8 001CCE28 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CCFAC 001CCE2C 000062A4 */  sh         $v0, 0x0($v1)
     /* CCFB0 001CCE30 5C02A397 */  lhu        $v1, 0x25C($sp)
     /* CCFB4 001CCE34 83120300 */  sra        $v0, $v1, 10
@@ -506,8 +506,8 @@ glabel func_001CC710
     /* CCFF0 001CCE70 9002A227 */  addiu      $v0, $sp, 0x290
     /* CCFF4 001CCE74 00004284 */  lh         $v0, 0x0($v0)
     /* CCFF8 001CCE78 5802A327 */  addiu      $v1, $sp, 0x258
-    /* CCFFC 001CCE7C 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* CD000 001CCE80 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CCFFC 001CCE7C 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* CD000 001CCE80 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CD004 001CCE84 000062A4 */  sh         $v0, 0x0($v1)
     /* CD008 001CCE88 5802A397 */  lhu        $v1, 0x258($sp)
     /* CD00C 001CCE8C 83120300 */  sra        $v0, $v1, 10
@@ -594,9 +594,9 @@ glabel func_001CC710
     /* CD134 001CCFB4 8801A727 */  addiu      $a3, $sp, 0x188
     /* CD138 001CCFB8 5402A427 */  addiu      $a0, $sp, 0x254
     /* CD13C 001CCFBC 0000A0E4 */  swc1       $f0, 0x0($a1)
-    /* CD140 001CCFC0 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CD140 001CCFC0 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CD144 001CCFC4 A401A697 */  lhu        $a2, 0x1A4($sp)
-    /* CD148 001CCFC8 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CD148 001CCFC8 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CD14C 001CCFCC 9402A597 */  lhu        $a1, 0x294($sp)
     /* CD150 001CCFD0 00006896 */  lhu        $t0, 0x0($s3)
     /* CD154 001CCFD4 80300600 */  sll        $a2, $a2, 2
@@ -641,9 +641,9 @@ glabel func_001CC710
     /* CD1F0 001CD070 5801A827 */  addiu      $t0, $sp, 0x158
     /* CD1F4 001CD074 5002A727 */  addiu      $a3, $sp, 0x250
     /* CD1F8 001CD078 000080E4 */  swc1       $f0, 0x0($a0)
-    /* CD1FC 001CD07C 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CD1FC 001CD07C 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CD200 001CD080 A001A997 */  lhu        $t1, 0x1A0($sp)
-    /* CD204 001CD084 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CD204 001CD084 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CD208 001CD088 9402A697 */  lhu        $a2, 0x294($sp)
     /* CD20C 001CD08C 0000CA96 */  lhu        $t2, 0x0($s6)
     /* CD210 001CD090 9402A497 */  lhu        $a0, 0x294($sp)
@@ -702,10 +702,10 @@ glabel func_001CC710
     /* CD2E0 001CD160 1D006010 */  beqz       $v1, .L001CD1D8
     /* CD2E4 001CD164 00000000 */   nop
     /* CD2E8 001CD168 5801A327 */  addiu      $v1, $sp, 0x158
-    /* CD2EC 001CD16C 6A00063C */  lui        $a2, %hi(D_006A6280)
+    /* CD2EC 001CD16C 6A00063C */  lui        $a2, %hi(ThePaths)
     /* CD2F0 001CD170 00006384 */  lh         $v1, 0x0($v1)
     /* CD2F4 001CD174 4C02A427 */  addiu      $a0, $sp, 0x24C
-    /* CD2F8 001CD178 8062C624 */  addiu      $a2, $a2, %lo(D_006A6280)
+    /* CD2F8 001CD178 8062C624 */  addiu      $a2, $a2, %lo(ThePaths)
     /* CD2FC 001CD17C 000083A4 */  sh         $v1, 0x0($a0)
     /* CD300 001CD180 4C02A497 */  lhu        $a0, 0x24C($sp)
     /* CD304 001CD184 831A0400 */  sra        $v1, $a0, 10
@@ -734,8 +734,8 @@ glabel func_001CC710
     /* CD358 001CD1D8 5801A327 */  addiu      $v1, $sp, 0x158
     /* CD35C 001CD1DC 00006384 */  lh         $v1, 0x0($v1)
     /* CD360 001CD1E0 4402A427 */  addiu      $a0, $sp, 0x244
-    /* CD364 001CD1E4 6A00063C */  lui        $a2, %hi(D_006A6280)
-    /* CD368 001CD1E8 8062C624 */  addiu      $a2, $a2, %lo(D_006A6280)
+    /* CD364 001CD1E4 6A00063C */  lui        $a2, %hi(ThePaths)
+    /* CD368 001CD1E8 8062C624 */  addiu      $a2, $a2, %lo(ThePaths)
     /* CD36C 001CD1EC 000083A4 */  sh         $v1, 0x0($a0)
     /* CD370 001CD1F0 4402A497 */  lhu        $a0, 0x244($sp)
     /* CD374 001CD1F4 831A0400 */  sra        $v1, $a0, 10
@@ -771,10 +771,10 @@ glabel func_001CC710
     /* CD3E4 001CD264 2A00A014 */  bnez       $a1, .L001CD310
     /* CD3E8 001CD268 00000000 */   nop
     /* CD3EC 001CD26C 9C038586 */  lh         $a1, 0x39C($s4)
-    /* CD3F0 001CD270 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CD3F0 001CD270 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CD3F4 001CD274 9E038486 */  lh         $a0, 0x39E($s4)
     /* CD3F8 001CD278 4002A627 */  addiu      $a2, $sp, 0x240
-    /* CD3FC 001CD27C 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CD3FC 001CD27C 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CD400 001CD280 0000C5A4 */  sh         $a1, 0x0($a2)
     /* CD404 001CD284 0200C4A4 */  sh         $a0, 0x2($a2)
     /* CD408 001CD288 4002A497 */  lhu        $a0, 0x240($sp)
@@ -827,9 +827,9 @@ glabel func_001CC710
     /* CD4B8 001CD338 D3002010 */  beqz       $at, .L001CD688
     /* CD4BC 001CD33C 2D800000 */   daddu     $s0, $zero, $zero
     /* CD4C0 001CD340 9602A327 */  addiu      $v1, $sp, 0x296
-    /* CD4C4 001CD344 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* CD4C4 001CD344 6A00043C */  lui        $a0, %hi(ThePaths)
     /* CD4C8 001CD348 00007E94 */  lhu        $fp, 0x0($v1)
-    /* CD4CC 001CD34C 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* CD4CC 001CD34C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* CD4D0 001CD350 9402B397 */  lhu        $s3, 0x294($sp)
     /* CD4D4 001CD354 9A02A327 */  addiu      $v1, $sp, 0x29A
     /* CD4D8 001CD358 00006394 */  lhu        $v1, 0x0($v1)
@@ -869,11 +869,11 @@ glabel func_001CC710
     /* CD554 001CD3D4 8401A727 */  addiu      $a3, $sp, 0x184
     /* CD558 001CD3D8 3802A527 */  addiu      $a1, $sp, 0x238
     /* CD55C 001CD3DC 000080E4 */  swc1       $f0, 0x0($a0)
-    /* CD560 001CD3E0 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CD560 001CD3E0 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CD564 001CD3E4 9801A697 */  lhu        $a2, 0x198($sp)
     /* CD568 001CD3E8 9A01A427 */  addiu      $a0, $sp, 0x19A
     /* CD56C 001CD3EC 00008894 */  lhu        $t0, 0x0($a0)
-    /* CD570 001CD3F0 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CD570 001CD3F0 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CD574 001CD3F4 80300600 */  sll        $a2, $a2, 2
     /* CD578 001CD3F8 21486600 */  addu       $t1, $v1, $a2
     /* CD57C 001CD3FC 0000C48E */  lw         $a0, 0x0($s6)
@@ -914,11 +914,11 @@ glabel func_001CC710
     /* CD608 001CD488 5C01A727 */  addiu      $a3, $sp, 0x15C
     /* CD60C 001CD48C 3402A627 */  addiu      $a2, $sp, 0x234
     /* CD610 001CD490 0000A0E4 */  swc1       $f0, 0x0($a1)
-    /* CD614 001CD494 6A00033C */  lui        $v1, %hi(D_006A6280)
+    /* CD614 001CD494 6A00033C */  lui        $v1, %hi(ThePaths)
     /* CD618 001CD498 9401A897 */  lhu        $t0, 0x194($sp)
     /* CD61C 001CD49C 9601A527 */  addiu      $a1, $sp, 0x196
     /* CD620 001CD4A0 0000A994 */  lhu        $t1, 0x0($a1)
-    /* CD624 001CD4A4 80626324 */  addiu      $v1, $v1, %lo(D_006A6280)
+    /* CD624 001CD4A4 80626324 */  addiu      $v1, $v1, %lo(ThePaths)
     /* CD628 001CD4A8 80400800 */  sll        $t0, $t0, 2
     /* CD62C 001CD4AC 21506800 */  addu       $t2, $v1, $t0
     /* CD630 001CD4B0 0000E58E */  lw         $a1, 0x0($s7)
@@ -969,10 +969,10 @@ glabel func_001CC710
     /* CD6E0 001CD560 1D006010 */  beqz       $v1, .L001CD5D8
     /* CD6E4 001CD564 00000000 */   nop
     /* CD6E8 001CD568 5C01A327 */  addiu      $v1, $sp, 0x15C
-    /* CD6EC 001CD56C 6A00063C */  lui        $a2, %hi(D_006A6280)
+    /* CD6EC 001CD56C 6A00063C */  lui        $a2, %hi(ThePaths)
     /* CD6F0 001CD570 00006384 */  lh         $v1, 0x0($v1)
     /* CD6F4 001CD574 3002A527 */  addiu      $a1, $sp, 0x230
-    /* CD6F8 001CD578 8062C624 */  addiu      $a2, $a2, %lo(D_006A6280)
+    /* CD6F8 001CD578 8062C624 */  addiu      $a2, $a2, %lo(ThePaths)
     /* CD6FC 001CD57C 0000A3A4 */  sh         $v1, 0x0($a1)
     /* CD700 001CD580 3002A597 */  lhu        $a1, 0x230($sp)
     /* CD704 001CD584 831A0500 */  sra        $v1, $a1, 10
@@ -1001,8 +1001,8 @@ glabel func_001CC710
     /* CD758 001CD5D8 5C01A327 */  addiu      $v1, $sp, 0x15C
     /* CD75C 001CD5DC 00006384 */  lh         $v1, 0x0($v1)
     /* CD760 001CD5E0 2802A527 */  addiu      $a1, $sp, 0x228
-    /* CD764 001CD5E4 6A00063C */  lui        $a2, %hi(D_006A6280)
-    /* CD768 001CD5E8 8062C624 */  addiu      $a2, $a2, %lo(D_006A6280)
+    /* CD764 001CD5E4 6A00063C */  lui        $a2, %hi(ThePaths)
+    /* CD768 001CD5E8 8062C624 */  addiu      $a2, $a2, %lo(ThePaths)
     /* CD76C 001CD5EC 0000A3A4 */  sh         $v1, 0x0($a1)
     /* CD770 001CD5F0 2802A597 */  lhu        $a1, 0x228($sp)
     /* CD774 001CD5F4 831A0500 */  sra        $v1, $a1, 10
@@ -1605,11 +1605,11 @@ glabel func_001CC710
     /* CE07C 001CDEFC E8038382 */  lb         $v1, 0x3E8($s4)
     /* CE080 001CDF00 15006014 */  bnez       $v1, .L001CDF58
     /* CE084 001CDF04 00000000 */   nop
-    /* CE088 001CDF08 D240150C */  jal        func_00550348
+    /* CE088 001CDF08 D240150C */  jal        rand
     /* CE08C 001CDF0C 00000000 */   nop
     /* CE090 001CDF10 03004230 */  andi       $v0, $v0, 0x3
     /* CE094 001CDF14 04004224 */  addiu      $v0, $v0, 0x4
-    /* CE098 001CDF18 D240150C */  jal        func_00550348
+    /* CE098 001CDF18 D240150C */  jal        rand
     /* CE09C 001CDF1C E80382A2 */   sb        $v0, 0x3E8($s4)
     /* CE0A0 001CDF20 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* CE0A4 001CDF24 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -1682,7 +1682,7 @@ glabel func_001CC710
     /* CE194 001CE014 23104300 */  subu       $v0, $v0, $v1
     /* CE198 001CE018 40180200 */  sll        $v1, $v0, 1
     /* CE19C 001CE01C 0000828C */  lw         $v0, 0x0($a0)
-    /* CE1A0 001CE020 48B3070C */  jal        func_001ECD20
+    /* CE1A0 001CE020 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* CE1A4 001CE024 21204300 */   addu      $a0, $v0, $v1
     /* CE1A8 001CE028 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
     /* CE1AC 001CE02C BF038582 */  lb         $a1, 0x3BF($s4)
@@ -1707,7 +1707,7 @@ glabel func_001CC710
     /* CE1F8 001CE078 40180200 */  sll        $v1, $v0, 1
     /* CE1FC 001CE07C 0000828C */  lw         $v0, 0x0($a0)
     /* CE200 001CE080 020D0046 */  mul.s      $f20, $f1, $f0
-    /* CE204 001CE084 48B3070C */  jal        func_001ECD20
+    /* CE204 001CE084 48B3070C */  jal        OneWayLaneOffset__12CCarPathLinkFv
     /* CE208 001CE088 21204300 */   addu      $a0, $v0, $v1
     /* CE20C 001CE08C AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
     /* CE210 001CE090 C0038482 */  lb         $a0, 0x3C0($s4)

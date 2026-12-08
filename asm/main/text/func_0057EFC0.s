@@ -32,9 +32,9 @@ glabel func_0057EFC0
     /* 47F18C 0057F00C 00000000 */  nop
   .L0057F010:
     /* 47F190 0057F010 D8002596 */  lhu        $a1, 0xD8($s1)
-    /* 47F194 0057F014 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47F194 0057F014 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47F198 0057F018 E05F150C */  jal        func_00557F80
-    /* 47F19C 0057F01C 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47F19C 0057F01C 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47F1A0 0057F020 1F004014 */  bnez       $v0, .L0057F0A0
     /* 47F1A4 0057F024 00000000 */   nop
     /* 47F1A8 0057F028 DC002386 */  lh         $v1, 0xDC($s1)

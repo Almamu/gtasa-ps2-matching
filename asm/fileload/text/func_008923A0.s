@@ -27,7 +27,7 @@ glabel func_008923A0
     /* 4A58 008923D8 7800A827 */  addiu      $t0, $sp, 0x78
     /* 4A5C 008923DC 7400A927 */  addiu      $t1, $sp, 0x74
     /* 4A60 008923E0 7000AA27 */  addiu      $t2, $sp, 0x70
-    /* 4A64 008923E4 2A44150C */  jal        func_005510A8
+    /* 4A64 008923E4 2A44150C */  jal        sscanf
     /* 4A68 008923E8 6C00AB27 */   addiu     $t3, $sp, 0x6C
     /* 4A6C 008923EC 09000324 */  addiu      $v1, $zero, 0x9
     /* 4A70 008923F0 0F004314 */  bne        $v0, $v1, .L00892430
@@ -57,7 +57,7 @@ glabel func_008923A0
     /* 4ACC 0089244C 7800A827 */  addiu      $t0, $sp, 0x78
     /* 4AD0 00892450 7400A927 */  addiu      $t1, $sp, 0x74
     /* 4AD4 00892454 7000AA27 */  addiu      $t2, $sp, 0x70
-    /* 4AD8 00892458 2A44150C */  jal        func_005510A8
+    /* 4AD8 00892458 2A44150C */  jal        sscanf
     /* 4ADC 0089245C 6C00AB27 */   addiu     $t3, $sp, 0x6C
     /* 4AE0 00892460 7800A28F */  lw         $v0, 0x78($sp)
     /* 4AE4 00892464 7400ACC7 */  lwc1       $f12, 0x74($sp)

@@ -28,7 +28,7 @@ glabel func_0041D8A0
     /* 31DA58 0041D8D8 10004290 */  lbu        $v0, 0x10($v0)
     /* 31DA5C 0041D8DC 06004010 */  beqz       $v0, .L0041D8F8
     /* 31DA60 0041D8E0 00000000 */   nop
-    /* 31DA64 0041D8E4 0828040C */  jal        func_0010A020
+    /* 31DA64 0041D8E4 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 31DA68 0041D8E8 2C00248E */   lw        $a0, 0x2C($s1)
     /* 31DA6C 0041D8EC 01000224 */  addiu      $v0, $zero, 0x1
     /* 31DA70 0041D8F0 05000010 */  b          .L0041D908
@@ -50,7 +50,7 @@ glabel func_0041D8A0
     /* 31DAA8 0041D928 10004290 */  lbu        $v0, 0x10($v0)
     /* 31DAAC 0041D92C 06004010 */  beqz       $v0, .L0041D948
     /* 31DAB0 0041D930 00000000 */   nop
-    /* 31DAB4 0041D934 0828040C */  jal        func_0010A020
+    /* 31DAB4 0041D934 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 31DAB8 0041D938 3000248E */   lw        $a0, 0x30($s1)
     /* 31DABC 0041D93C 01000224 */  addiu      $v0, $zero, 0x1
     /* 31DAC0 0041D940 05000010 */  b          .L0041D958
@@ -74,7 +74,7 @@ glabel func_0041D8A0
     /* 31DB00 0041D980 25104300 */  or         $v0, $v0, $v1
     /* 31DB04 0041D984 AE0402A2 */  sb         $v0, 0x4AE($s0)
   .L0041D988:
-    /* 31DB08 0041D988 AC77100C */  jal        func_0041DEB0
+    /* 31DB08 0041D988 AC77100C */  jal        CanSunbathe__20CTaskComplexSunbatheFv
     /* 31DB0C 0041D98C 00000000 */   nop
     /* 31DB10 0041D990 1D004014 */  bnez       $v0, .L0041DA08
     /* 31DB14 0041D994 00000000 */   nop

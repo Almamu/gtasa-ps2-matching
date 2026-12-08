@@ -11,9 +11,9 @@ nonmatching func_00167F50, 0x1B8
 
 glabel func_00167F50
     /* 680D0 00167F50 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 680D4 00167F54 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 680D4 00167F54 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 680D8 00167F58 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 680DC 00167F5C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 680DC 00167F5C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 680E0 00167F60 1000B17F */  sq         $s1, 0x10($sp)
     /* 680E4 00167F64 0000B07F */  sq         $s0, 0x0($sp)
     /* 680E8 00167F68 2D888000 */  daddu      $s1, $a0, $zero
@@ -48,7 +48,7 @@ glabel func_00167F50
     /* 68158 00167FD8 D60522A6 */  sh         $v0, 0x5D6($s1)
     /* 6815C 00167FDC 78050C0C */  jal        func_003015E0
     /* 68160 00167FE0 D4052486 */   lh        $a0, 0x5D4($s1)
-    /* 68164 00167FE4 640F838F */  lw         $v1, %gp_rel(D_0066C154)($gp)
+    /* 68164 00167FE4 640F838F */  lw         $v1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 68168 00167FE8 D4052486 */  lh         $a0, 0x5D4($s1)
     /* 6816C 00167FEC 0400628C */  lw         $v0, 0x4($v1)
     /* 68170 00167FF0 21104400 */  addu       $v0, $v0, $a0

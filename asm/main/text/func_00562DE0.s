@@ -15,7 +15,7 @@ glabel func_00562DE0
     /* 462F68 00562DE8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 462F6C 00562DEC 0000B07F */  sq         $s0, 0x0($sp)
     /* 462F70 00562DF0 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 462F74 00562DF4 2C65150C */  jal        func_005594B0
+    /* 462F74 00562DF4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 462F78 00562DF8 01000524 */   addiu     $a1, $zero, 0x1
     /* 462F7C 00562DFC 3C240200 */  dsll32     $a0, $v0, 16
     /* 462F80 00562E00 3C141000 */  dsll32     $v0, $s0, 16

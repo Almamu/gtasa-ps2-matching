@@ -41,7 +41,7 @@ glabel func_00306A00
     /* 206BEC 00306A6C 00000000 */  nop
   .L00306A70:
     /* 206BF0 00306A70 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 206BF4 00306A74 608F090C */  jal        func_00263D80
+    /* 206BF4 00306A74 608F090C */  jal        FindPlayerCoors__Fi
     /* 206BF8 00306A78 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 206BFC 00306A7C 1000A2C7 */  lwc1       $f2, 0x10($sp)
     /* 206C00 00306A80 2000A427 */  addiu      $a0, $sp, 0x20
@@ -58,13 +58,13 @@ glabel func_00306A00
     /* 206C2C 00306AAC 00106330 */  andi       $v1, $v1, 0x1000
     /* 206C30 00306AB0 0D006010 */  beqz       $v1, .L00306AE8
     /* 206C34 00306AB4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 206C38 00306AB8 4C90090C */  jal        func_00264130
+    /* 206C38 00306AB8 4C90090C */  jal        FindPlayerPed__Fi
     /* 206C3C 00306ABC 00000000 */   nop
-    /* 206C40 00306AC0 9877060C */  jal        func_0019DE60
+    /* 206C40 00306AC0 9877060C */  jal        IsAlive__4CPedCFv
     /* 206C44 00306AC4 2D204000 */   daddu     $a0, $v0, $zero
     /* 206C48 00306AC8 07004010 */  beqz       $v0, .L00306AE8
     /* 206C4C 00306ACC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 206C50 00306AD0 4C90090C */  jal        func_00264130
+    /* 206C50 00306AD0 4C90090C */  jal        FindPlayerPed__Fi
     /* 206C54 00306AD4 00000000 */   nop
     /* 206C58 00306AD8 2D204000 */  daddu      $a0, $v0, $zero
     /* 206C5C 00306ADC 8896060C */  jal        func_001A5A20

@@ -18,15 +18,15 @@ glabel func_002CFDA0
     /* 1CFF34 002CFDB4 6A00043C */  lui        $a0, %hi(D_006A29E0)
     /* 1CFF38 002CFDB8 2D284002 */  daddu      $a1, $s2, $zero
     /* 1CFF3C 002CFDBC E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
-    /* 1CFF40 002CFDC0 3CC0060C */  jal        func_001B00F0
+    /* 1CFF40 002CFDC0 3CC0060C */  jal        RemoveMember__15CLoadedCarGroupFi
     /* 1CFF44 002CFDC4 0000B07F */   sq        $s0, 0x0($sp)
     /* 1CFF48 002CFDC8 6A00043C */  lui        $a0, %hi(D_006A2A10)
     /* 1CFF4C 002CFDCC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1CFF50 002CFDD0 3CC0060C */  jal        func_001B00F0
+    /* 1CFF50 002CFDD0 3CC0060C */  jal        RemoveMember__15CLoadedCarGroupFi
     /* 1CFF54 002CFDD4 102A8424 */   addiu     $a0, $a0, %lo(D_006A2A10)
     /* 1CFF58 002CFDD8 6A00043C */  lui        $a0, %hi(D_006A2A40)
     /* 1CFF5C 002CFDDC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1CFF60 002CFDE0 3CC0060C */  jal        func_001B00F0
+    /* 1CFF60 002CFDE0 3CC0060C */  jal        RemoveMember__15CLoadedCarGroupFi
     /* 1CFF64 002CFDE4 402A8424 */   addiu     $a0, $a0, %lo(D_006A2A40)
     /* 1CFF68 002CFDE8 6A00103C */  lui        $s0, %hi(D_006A27E0)
     /* 1CFF6C 002CFDEC 2D880000 */  daddu      $s1, $zero, $zero
@@ -34,7 +34,7 @@ glabel func_002CFDA0
     /* 1CFF74 002CFDF4 00000000 */  nop
   .L002CFDF8:
     /* 1CFF78 002CFDF8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1CFF7C 002CFDFC 3CC0060C */  jal        func_001B00F0
+    /* 1CFF7C 002CFDFC 3CC0060C */  jal        RemoveMember__15CLoadedCarGroupFi
     /* 1CFF80 002CFE00 2D284002 */   daddu     $a1, $s2, $zero
     /* 1CFF84 002CFE04 01003126 */  addiu      $s1, $s1, 0x1
     /* 1CFF88 002CFE08 0B00222A */  slti       $v0, $s1, 0xB
@@ -42,9 +42,9 @@ glabel func_002CFDA0
     /* 1CFF90 002CFE10 2E001026 */   addiu     $s0, $s0, 0x2E
     /* 1CFF94 002CFE14 8000043C */  lui        $a0, %hi(D_007FE780)
     /* 1CFF98 002CFE18 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1CFF9C 002CFE1C 3CC0060C */  jal        func_001B00F0
+    /* 1CFF9C 002CFE1C 3CC0060C */  jal        RemoveMember__15CLoadedCarGroupFi
     /* 1CFFA0 002CFE20 80E78424 */   addiu     $a0, $a0, %lo(D_007FE780)
-    /* 1CFFA4 002CFE24 CCBB060C */  jal        func_001AEF30
+    /* 1CFFA4 002CFE24 CCBB060C */  jal        RemoveSpecificDriverModelsForCar__11CPopulationFi
     /* 1CFFA8 002CFE28 2D204002 */   daddu     $a0, $s2, $zero
     /* 1CFFAC 002CFE2C 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1CFFB0 002CFE30 2000B27B */  lq         $s2, 0x20($sp)

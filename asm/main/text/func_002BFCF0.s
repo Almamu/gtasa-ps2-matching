@@ -15,7 +15,7 @@ glabel func_002BFCF0
     /* 1BFE78 002BFCF8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1BFE7C 002BFCFC A0598424 */  addiu      $a0, $a0, %lo(D_006F59A0)
     /* 1BFE80 002BFD00 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1BFE84 002BFD04 A003140C */  jal        func_00500E80
+    /* 1BFE84 002BFD04 A003140C */  jal        ReInitialise__16CStreamedScriptsFv
     /* 1BFE88 002BFD08 0000B07F */   sq        $s0, 0x0($sp)
     /* 1BFE8C 002BFD0C 40100B0C */  jal        func_002C4100
     /* 1BFE90 002BFD10 00000000 */   nop
@@ -51,7 +51,7 @@ glabel func_002BFCF0
     /* 1BFEFC 002BFD7C FAFF6014 */  bnez       $v1, .L002BFD68
     /* 1BFF00 002BFD80 00000000 */   nop
     /* 1BFF04 002BFD84 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1BFF08 002BFD88 F40C80A3 */  sb         $zero, %gp_rel(D_0066BEE4)($gp)
+    /* 1BFF08 002BFD88 F40C80A3 */  sb         $zero, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 1BFF0C 002BFD8C 240D83AF */  sw         $v1, %gp_rel(D_0066BF14)($gp)
     /* 1BFF10 002BFD90 640D80A3 */  sb         $zero, %gp_rel(D_0066BF54)($gp)
     /* 1BFF14 002BFD94 780D80A3 */  sb         $zero, %gp_rel(D_0066BF68)($gp)

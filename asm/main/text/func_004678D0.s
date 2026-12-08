@@ -24,8 +24,8 @@ glabel func_004678D0
     /* 367A7C 004678FC 0C004010 */  beqz       $v0, .L00467930
     /* 367A80 00467900 00000000 */   nop
     /* 367A84 00467904 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
-    /* 367A88 00467908 6700023C */  lui        $v0, %hi(D_00677EB0)
-    /* 367A8C 0046790C B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 367A88 00467908 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 367A8C 0046790C B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 367A90 00467910 8C05638C */  lw         $v1, 0x58C($v1)
     /* 367A94 00467914 23106200 */  subu       $v0, $v1, $v0
     /* 367A98 00467918 03004104 */  bgez       $v0, .L00467928
@@ -33,7 +33,7 @@ glabel func_004678D0
     /* 367AA0 00467920 1F004224 */  addiu      $v0, $v0, 0x1F
     /* 367AA4 00467924 43210200 */  sra        $a0, $v0, 5
   .L00467928:
-    /* 367AA8 00467928 1028040C */  jal        func_0010A040
+    /* 367AA8 00467928 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 367AAC 0046792C 00000000 */   nop
   .L00467930:
     /* 367AB0 00467930 3800248E */  lw         $a0, 0x38($s1)

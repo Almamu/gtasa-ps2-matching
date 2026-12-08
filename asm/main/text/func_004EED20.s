@@ -79,7 +79,7 @@ glabel func_004EED20
     /* 3EEF94 004EEE14 04004314 */  bne        $v0, $v1, .L004EEE28
     /* 3EEF98 004EEE18 00000000 */   nop
     /* 3EEF9C 004EEE1C 0800258E */  lw         $a1, 0x8($s1)
-    /* 3EEFA0 004EEE20 4458110C */  jal        func_00456110
+    /* 3EEFA0 004EEE20 4458110C */  jal        ContinueFrom__18CTaskComplexWanderFRC18CTaskComplexWander
     /* 3EEFA4 004EEE24 2D200002 */   daddu     $a0, $s0, $zero
   .L004EEE28:
     /* 3EEFA8 004EEE28 A4F20F0C */  jal        func_003FCA90
@@ -90,7 +90,7 @@ glabel func_004EED20
     /* 3EEFBC 004EEE3C 00608344 */  mtc1       $v1, $f12
     /* 3EEFC0 004EEE40 2D280000 */  daddu      $a1, $zero, $zero
     /* 3EEFC4 004EEE44 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EEFC8 004EEE48 F062100C */  jal        func_00418BC0
+    /* 3EEFC8 004EEE48 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EEFCC 004EEE4C 2D380000 */   daddu     $a3, $zero, $zero
   .L004EEE50:
     /* 3EEFD0 004EEE50 29000010 */  b          .L004EEEF8

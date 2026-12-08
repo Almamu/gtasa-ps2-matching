@@ -10,8 +10,8 @@
 nonmatching func_0027B280, 0xC
 
 glabel func_0027B280
-    /* 17B400 0027B280 040980AF */  sw         $zero, %gp_rel(D_0066BAF4)($gp)
+    /* 17B400 0027B280 040980AF */  sw         $zero, %gp_rel(m_bExtraColourOn__10CTimeCycle)($gp)
     /* 17B404 0027B284 0800E003 */  jr         $ra
-    /* 17B408 0027B288 080980AF */   sw        $zero, %gp_rel(D_0066BAF8)($gp)
+    /* 17B408 0027B288 080980AF */   sw        $zero, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
 endlabel func_0027B280
     /* 17B40C 0027B28C 00000000 */  nop

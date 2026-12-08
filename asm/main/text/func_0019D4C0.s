@@ -42,7 +42,7 @@ glabel func_0019D4C0
   .L0019D530:
     /* 9D6B0 0019D530 FC0072AE */  sw         $s2, 0xFC($s3)
     /* 9D6B4 0019D534 FC00648E */  lw         $a0, 0xFC($s3)
-    /* 9D6B8 0019D538 74AE0B0C */  jal        func_002EB9D0
+    /* 9D6B8 0019D538 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 9D6BC 0019D53C FC006526 */   addiu     $a1, $s3, 0xFC
     /* 9D6C0 0019D540 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 9D6C4 0019D544 AC0760E6 */  swc1       $f0, 0x7AC($s3)

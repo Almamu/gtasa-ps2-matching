@@ -22,7 +22,7 @@ glabel func_00592530
     /* 4926D4 00592554 A4DB82AF */  sw         $v0, %gp_rel(D_00668D94)($gp)
     /* 4926D8 00592558 00100424 */  addiu      $a0, $zero, 0x1000
     /* 4926DC 0059255C 10000524 */  addiu      $a1, $zero, 0x10
-    /* 4926E0 00592560 5003040C */  jal        func_00100D40
+    /* 4926E0 00592560 5003040C */  jal        MallocAlign__10CMemoryMgrFUiUiUi
     /* 4926E4 00592564 2D300000 */   daddu     $a2, $zero, $zero
     /* 4926E8 00592568 F01982AF */  sw         $v0, %gp_rel(D_0066CBE0)($gp)
     /* 4926EC 0059256C AB000424 */  addiu      $a0, $zero, 0xAB

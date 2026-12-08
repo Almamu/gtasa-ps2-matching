@@ -43,7 +43,7 @@ glabel RemoveAnimSequences__19CAnimBlendHierarchyFv
     /* C94C 0010C7CC 080020A6 */  sh         $zero, 0x8($s1)
     /* C950 0010C7D0 03000012 */  beqz       $s0, .L0010C7E0
     /* C954 0010C7D4 100020AE */   sw        $zero, 0x10($s1)
-    /* C958 0010C7D8 E001040C */  jal        func_00100780
+    /* C958 0010C7D8 E001040C */  jal        Free__10CMemoryMgrFPv
     /* C95C 0010C7DC 2D200002 */   daddu     $a0, $s0, $zero
   .L0010C7E0:
     /* C960 0010C7E0 2000BFDF */  ld         $ra, 0x20($sp)

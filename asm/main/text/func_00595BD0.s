@@ -47,7 +47,7 @@ glabel func_00595BD0
     /* 495DD0 00595C50 2B088300 */  sltu       $at, $a0, $v1
     /* 495DD4 00595C54 06002010 */  beqz       $at, .L00595C70
     /* 495DD8 00595C58 2D200002 */   daddu     $a0, $s0, $zero
-    /* 495DDC 00595C5C 98A8150C */  jal        func_0056A260
+    /* 495DDC 00595C5C 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 495DE0 00595C60 00000000 */   nop
     /* 495DE4 00595C64 0E010010 */  b          .L005960A0
     /* 495DE8 00595C68 840020AE */   sw        $zero, 0x84($s1)
@@ -85,7 +85,7 @@ glabel func_00595BD0
     /* 495E58 00595CD8 2B088300 */  sltu       $at, $a0, $v1
     /* 495E5C 00595CDC F0002010 */  beqz       $at, .L005960A0
     /* 495E60 00595CE0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 495E64 00595CE4 98A8150C */  jal        func_0056A260
+    /* 495E64 00595CE4 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 495E68 00595CE8 00000000 */   nop
     /* 495E6C 00595CEC EC000010 */  b          .L005960A0
     /* 495E70 00595CF0 880020AE */   sw        $zero, 0x88($s1)
@@ -96,7 +96,7 @@ glabel func_00595BD0
     /* 495E80 00595D00 2B088300 */  sltu       $at, $a0, $v1
     /* 495E84 00595D04 06002010 */  beqz       $at, .L00595D20
     /* 495E88 00595D08 2D200002 */   daddu     $a0, $s0, $zero
-    /* 495E8C 00595D0C 98A8150C */  jal        func_0056A260
+    /* 495E8C 00595D0C 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 495E90 00595D10 00000000 */   nop
     /* 495E94 00595D14 E2000010 */  b          .L005960A0
     /* 495E98 00595D18 8C0020AE */   sw        $zero, 0x8C($s1)
@@ -141,7 +141,7 @@ glabel func_00595BD0
     /* 495F20 00595DA0 01000324 */   addiu     $v1, $zero, 0x1
     /* 495F24 00595DA4 BE008310 */  beq        $a0, $v1, .L005960A0
     /* 495F28 00595DA8 00000000 */   nop
-    /* 495F2C 00595DAC 98A8150C */  jal        func_0056A260
+    /* 495F2C 00595DAC 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 495F30 00595DB0 2D200002 */   daddu     $a0, $s0, $zero
     /* 495F34 00595DB4 BA000010 */  b          .L005960A0
     /* 495F38 00595DB8 7C0020A2 */   sb        $zero, 0x7C($s1)
@@ -160,7 +160,7 @@ glabel func_00595BD0
     /* 495F64 00595DE4 01000324 */  addiu      $v1, $zero, 0x1
     /* 495F68 00595DE8 AD008310 */  beq        $a0, $v1, .L005960A0
     /* 495F6C 00595DEC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 495F70 00595DF0 98A8150C */  jal        func_0056A260
+    /* 495F70 00595DF0 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 495F74 00595DF4 00000000 */   nop
     /* 495F78 00595DF8 A9000010 */  b          .L005960A0
     /* 495F7C 00595DFC 7D0020A2 */   sb        $zero, 0x7D($s1)
@@ -182,7 +182,7 @@ glabel func_00595BD0
     /* 495FB8 00595E38 99000010 */  b          .L005960A0
     /* 495FBC 00595E3C 140000E6 */   swc1      $f0, 0x14($s0)
   .L00595E40:
-    /* 495FC0 00595E40 98A8150C */  jal        func_0056A260
+    /* 495FC0 00595E40 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 495FC4 00595E44 2D200002 */   daddu     $a0, $s0, $zero
     /* 495FC8 00595E48 95000010 */  b          .L005960A0
     /* 495FCC 00595E4C 00000000 */   nop
@@ -199,7 +199,7 @@ glabel func_00595BD0
     /* 495FF0 00595E70 80002382 */  lb         $v1, 0x80($s1)
     /* 495FF4 00595E74 8A006010 */  beqz       $v1, .L005960A0
     /* 495FF8 00595E78 2D200002 */   daddu     $a0, $s0, $zero
-    /* 495FFC 00595E7C 98A8150C */  jal        func_0056A260
+    /* 495FFC 00595E7C 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 496000 00595E80 00000000 */   nop
     /* 496004 00595E84 86000010 */  b          .L005960A0
     /* 496008 00595E88 00000000 */   nop
@@ -279,7 +279,7 @@ glabel func_00595BD0
     /* 496110 00595F90 43000010 */  b          .L005960A0
     /* 496114 00595F94 00000000 */   nop
   .L00595F98:
-    /* 496118 00595F98 98A8150C */  jal        func_0056A260
+    /* 496118 00595F98 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 49611C 00595F9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 496120 00595FA0 3F000010 */  b          .L005960A0
     /* 496124 00595FA4 00000000 */   nop

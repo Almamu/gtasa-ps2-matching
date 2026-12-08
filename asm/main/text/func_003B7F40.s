@@ -21,7 +21,7 @@ glabel func_003B7F40
     /* 2B80E0 003B7F60 2000B17F */  sq         $s1, 0x20($sp)
     /* 2B80E4 003B7F64 1000B07F */  sq         $s0, 0x10($sp)
     /* 2B80E8 003B7F68 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 2B80EC 003B7F6C 4C90090C */  jal        func_00264130
+    /* 2B80EC 003B7F6C 4C90090C */  jal        FindPlayerPed__Fi
     /* 2B80F0 003B7F70 06650046 */   mov.s     $f20, $f12
     /* 2B80F4 003B7F74 B804438C */  lw         $v1, 0x4B8($v0)
     /* 2B80F8 003B7F78 8B006390 */  lbu        $v1, 0x8B($v1)
@@ -34,11 +34,11 @@ glabel func_003B7F40
     /* 2B8114 003B7F94 E9036128 */  slti       $at, $v1, 0x3E9
     /* 2B8118 003B7F98 7F012014 */  bnez       $at, .L003B8598
     /* 2B811C 003B7F9C 001A8426 */   addiu     $a0, $s4, 0x1A00
-    /* 2B8120 003B7FA0 20500F0C */  jal        func_003D4080
+    /* 2B8120 003B7FA0 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2B8124 003B7FA4 00000000 */   nop
     /* 2B8128 003B7FA8 7B014018 */  blez       $v0, .L003B8598
     /* 2B812C 003B7FAC 00000000 */   nop
-    /* 2B8130 003B7FB0 D240150C */  jal        func_00550348
+    /* 2B8130 003B7FB0 D240150C */  jal        rand
     /* 2B8134 003B7FB4 181A90AE */   sw        $s0, 0x1A18($s4)
     /* 2B8138 003B7FB8 00088244 */  mtc1       $v0, $f1
     /* 2B813C 003B7FBC 80BF033C */  lui        $v1, (0xBF800000 >> 16)
@@ -53,7 +53,7 @@ glabel func_003B7F40
     /* 2B8160 003B7FE0 00000000 */  nop
     /* 2B8164 003B7FE4 02100046 */  mul.s      $f0, $f2, $f0
     /* 2B8168 003B7FE8 00080046 */  add.s      $f0, $f1, $f0
-    /* 2B816C 003B7FEC D240150C */  jal        func_00550348
+    /* 2B816C 003B7FEC D240150C */  jal        rand
     /* 2B8170 003B7FF0 D800A0E7 */   swc1      $f0, 0xD8($sp)
     /* 2B8174 003B7FF4 00008244 */  mtc1       $v0, $f0
     /* 2B8178 003B7FF8 80BF033C */  lui        $v1, (0xBF800000 >> 16)
@@ -72,7 +72,7 @@ glabel func_003B7F40
     /* 2B81AC 003B802C 00080046 */  add.s      $f0, $f1, $f0
     /* 2B81B0 003B8030 E440040C */  jal        Normalise__7CVectorFv
     /* 2B81B4 003B8034 DC00A0E7 */   swc1      $f0, 0xDC($sp)
-    /* 2B81B8 003B8038 D240150C */  jal        func_00550348
+    /* 2B81B8 003B8038 D240150C */  jal        rand
     /* 2B81BC 003B803C 00000000 */   nop
     /* 2B81C0 003B8040 00008244 */  mtc1       $v0, $f0
     /* 2B81C4 003B8044 004F033C */  lui        $v1, (0x4F000000 >> 16)
@@ -374,7 +374,7 @@ glabel func_003B7F40
     /* 2B8618 003B8498 240041E4 */  swc1       $f1, 0x24($v0)
     /* 2B861C 003B849C 280040E4 */  swc1       $f0, 0x28($v0)
     /* 2B8620 003B84A0 A400B093 */  lbu        $s0, 0xA4($sp)
-    /* 2B8624 003B84A4 D240150C */  jal        func_00550348
+    /* 2B8624 003B84A4 D240150C */  jal        rand
     /* 2B8628 003B84A8 A500B193 */   lbu       $s1, 0xA5($sp)
     /* 2B862C 003B84AC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2B8630 003B84B0 23183002 */  subu       $v1, $s1, $s0
@@ -391,12 +391,12 @@ glabel func_003B7F40
     /* 2B865C 003B84DC 02080046 */  mul.s      $f0, $f1, $f0
     /* 2B8660 003B84E0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 2B8664 003B84E4 00000244 */  mfc1       $v0, $f0
-    /* 2B8668 003B84E8 20500F0C */  jal        func_003D4080
+    /* 2B8668 003B84E8 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2B866C 003B84EC 21900202 */   addu      $s2, $s0, $v0
     /* 2B8670 003B84F0 2A085200 */  slt        $at, $v0, $s2
     /* 2B8674 003B84F4 06002010 */  beqz       $at, .L003B8510
     /* 2B8678 003B84F8 001A8426 */   addiu     $a0, $s4, 0x1A00
-    /* 2B867C 003B84FC 20500F0C */  jal        func_003D4080
+    /* 2B867C 003B84FC 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2B8680 003B8500 00000000 */   nop
     /* 2B8684 003B8504 02000010 */  b          .L003B8510
     /* 2B8688 003B8508 2D904000 */   daddu     $s2, $v0, $zero

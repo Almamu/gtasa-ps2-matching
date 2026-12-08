@@ -26,7 +26,7 @@ glabel func_00323490
     /* 223644 003234C4 B89B050C */  jal        func_00166EE0
     /* 223648 003234C8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22364C 003234CC 10062426 */  addiu      $a0, $s1, 0x610
-    /* 223650 003234D0 E83A040C */  jal        func_0010EBA0
+    /* 223650 003234D0 E83A040C */  jal        __dt__7CMatrixFv
     /* 223654 003234D4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 223658 003234D8 2D202002 */  daddu      $a0, $s1, $zero
     /* 22365C 003234DC 2C9E050C */  jal        func_001678B0

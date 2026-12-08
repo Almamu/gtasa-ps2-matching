@@ -12,7 +12,7 @@ nonmatching func_001BD9A0, 0xDC
 glabel func_001BD9A0
     /* BDB20 001BD9A0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* BDB24 001BD9A4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* BDB28 001BD9A8 5C90090C */  jal        func_00264170
+    /* BDB28 001BD9A8 5C90090C */  jal        FindPlayerWanted__Fi
     /* BDB2C 001BD9AC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* BDB30 001BD9B0 2C00428C */  lw         $v0, 0x2C($v0)
     /* BDB34 001BD9B4 0700412C */  sltiu      $at, $v0, 0x7
@@ -28,7 +28,7 @@ glabel func_001BD9A0
     /* BDB58 001BD9D8 25000010 */  b          .L001BDA70
     /* BDB5C 001BD9DC 04000224 */   addiu     $v0, $zero, 0x4
   jlabel .L001BD9E0
-    /* BDB60 001BD9E0 D240150C */  jal        func_00550348
+    /* BDB60 001BD9E0 D240150C */  jal        rand
     /* BDB64 001BD9E4 00000000 */   nop
     /* BDB68 001BD9E8 03004230 */  andi       $v0, $v0, 0x3
     /* BDB6C 001BD9EC 03004128 */  slti       $at, $v0, 0x3
@@ -43,7 +43,7 @@ glabel func_001BD9A0
     /* BDB88 001BDA08 00000000 */   nop
     /* BDB8C 001BDA0C 00000000 */  nop
   jlabel .L001BDA10
-    /* BDB90 001BDA10 D240150C */  jal        func_00550348
+    /* BDB90 001BDA10 D240150C */  jal        rand
     /* BDB94 001BDA14 00000000 */   nop
     /* BDB98 001BDA18 03004230 */  andi       $v0, $v0, 0x3
     /* BDB9C 001BDA1C 02004128 */  slti       $at, $v0, 0x2
@@ -58,7 +58,7 @@ glabel func_001BD9A0
     /* BDBB8 001BDA38 00000000 */   nop
     /* BDBBC 001BDA3C 00000000 */  nop
   jlabel .L001BDA40
-    /* BDBC0 001BDA40 D240150C */  jal        func_00550348
+    /* BDBC0 001BDA40 D240150C */  jal        rand
     /* BDBC4 001BDA44 00000000 */   nop
     /* BDBC8 001BDA48 03004230 */  andi       $v0, $v0, 0x3
     /* BDBCC 001BDA4C 0300401C */  bgtz       $v0, .L001BDA5C

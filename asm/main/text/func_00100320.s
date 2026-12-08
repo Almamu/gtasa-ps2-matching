@@ -120,7 +120,7 @@ glabel func_00100320
   .L001004A8:
     /* 628 001004A8 2C39150C */  jal        memcpy
     /* 62C 001004AC 2D284002 */   daddu     $a1, $s2, $zero
-    /* 630 001004B0 E001040C */  jal        func_00100780
+    /* 630 001004B0 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 634 001004B4 2D204002 */   daddu     $a0, $s2, $zero
     /* 638 001004B8 41000010 */  b          .L001005C0
     /* 63C 001004BC 00000000 */   nop
@@ -194,7 +194,7 @@ glabel func_00100320
   .L001005B0:
     /* 730 001005B0 2C39150C */  jal        memcpy
     /* 734 001005B4 2D284002 */   daddu     $a1, $s2, $zero
-    /* 738 001005B8 E001040C */  jal        func_00100780
+    /* 738 001005B8 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 73C 001005BC 2D204002 */   daddu     $a0, $s2, $zero
   .L001005C0:
     /* 740 001005C0 2D100002 */  daddu      $v0, $s0, $zero

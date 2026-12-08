@@ -146,7 +146,7 @@ glabel func_00391AD8
   .L00391CE4:
     /* 291E64 00391CE4 06000013 */  beqz       $t8, .L00391D00
     /* 291E68 00391CE8 2D500000 */   daddu     $t2, $zero, $zero
-    /* 291E6C 00391CEC 4CFE0C0C */  jal        func_0033F930
+    /* 291E6C 00391CEC 4CFE0C0C */  jal        RwFrameGetLTM
     /* 291E70 00391CF0 2D200003 */   daddu     $a0, $t8, $zero
     /* 291E74 00391CF4 30004A24 */  addiu      $t2, $v0, 0x30
     /* 291E78 00391CF8 02000010 */  b          .L00391D04

@@ -19,7 +19,7 @@ glabel func_003E9FC0
     /* 2EA158 003E9FD8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2EA15C 003E9FDC 04004424 */   addiu     $a0, $v0, 0x4
     /* 2EA160 003E9FE0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2EA164 003E9FE4 1073060C */  jal        func_0019CC40
+    /* 2EA164 003E9FE4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2EA168 003E9FE8 2D202002 */   daddu     $a0, $s1, $zero
     /* 2EA16C 003E9FEC 0D004014 */  bnez       $v0, .L003EA024
     /* 2EA170 003E9FF0 2D202002 */   daddu     $a0, $s1, $zero
@@ -37,7 +37,7 @@ glabel func_003E9FC0
   .L003EA020:
     /* 2EA1A0 003EA020 2D202002 */  daddu      $a0, $s1, $zero
   .L003EA024:
-    /* 2EA1A4 003EA024 9877060C */  jal        func_0019DE60
+    /* 2EA1A4 003EA024 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EA1A8 003EA028 00000000 */   nop
   .L003EA02C:
     /* 2EA1AC 003EA02C 2000BFDF */  ld         $ra, 0x20($sp)

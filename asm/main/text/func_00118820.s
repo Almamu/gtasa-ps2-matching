@@ -52,7 +52,7 @@ glabel func_00118820
     /* 18A3C 001188BC 869D0046 */   mov.s     $f22, $f19
   .L001188C0:
     /* 18A40 001188C0 0000308E */  lw         $s0, 0x0($s1)
-    /* 18A44 001188C4 BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* 18A44 001188C4 BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 18A48 001188C8 2C000396 */  lhu        $v1, 0x2C($s0)
     /* 18A4C 001188CC 5C006410 */  beq        $v1, $a0, .L00118A40
     /* 18A50 001188D0 0400318E */   lw        $s1, 0x4($s1)
@@ -104,8 +104,8 @@ glabel func_00118820
     /* 18AFC 0011897C 30000145 */  bc1t       .L00118A40
     /* 18B00 00118980 00000000 */   nop
     /* 18B04 00118984 22000486 */  lh         $a0, 0x22($s0)
-    /* 18B08 00118988 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 18B0C 0011898C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 18B08 00118988 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 18B0C 0011898C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18B10 00118990 1400058E */  lw         $a1, 0x14($s0)
     /* 18B14 00118994 80200400 */  sll        $a0, $a0, 2
     /* 18B18 00118998 21186400 */  addu       $v1, $v1, $a0

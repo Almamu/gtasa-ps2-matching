@@ -37,9 +37,9 @@ glabel func_00121430
     /* 2160C 0012148C 08004012 */  beqz       $s2, .L001214B0
     /* 21610 00121490 21A8C203 */   addu      $s5, $fp, $v0
     /* 21614 00121494 0600A592 */  lbu        $a1, 0x6($s5)
-    /* 21618 00121498 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 21618 00121498 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 2161C 0012149C 3CD9090C */  jal        IsSeeThrough__14SurfaceInfos_cFUi
-    /* 21620 001214A0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 21620 001214A0 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 21624 001214A4 40004014 */  bnez       $v0, .L001215A8
     /* 21628 001214A8 00000000 */   nop
     /* 2162C 001214AC 00000000 */  nop
@@ -47,9 +47,9 @@ glabel func_00121430
     /* 21630 001214B0 0700C012 */  beqz       $s6, .L001214D0
     /* 21634 001214B4 00000000 */   nop
     /* 21638 001214B8 0600A592 */  lbu        $a1, 0x6($s5)
-    /* 2163C 001214BC 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 2163C 001214BC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 21640 001214C0 44D9090C */  jal        IsShootThrough__14SurfaceInfos_cFUi
-    /* 21644 001214C4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 21644 001214C4 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 21648 001214C8 37004014 */  bnez       $v0, .L001215A8
     /* 2164C 001214CC 00000000 */   nop
   .L001214D0:
@@ -122,9 +122,9 @@ glabel func_00121430
     /* 2174C 001215CC 08004012 */  beqz       $s2, .L001215F0
     /* 21750 001215D0 21A8C203 */   addu      $s5, $fp, $v0
     /* 21754 001215D4 0600A592 */  lbu        $a1, 0x6($s5)
-    /* 21758 001215D8 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 21758 001215D8 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 2175C 001215DC 3CD9090C */  jal        IsSeeThrough__14SurfaceInfos_cFUi
-    /* 21760 001215E0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 21760 001215E0 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 21764 001215E4 44004014 */  bnez       $v0, .L001216F8
     /* 21768 001215E8 00000000 */   nop
     /* 2176C 001215EC 00000000 */  nop
@@ -132,9 +132,9 @@ glabel func_00121430
     /* 21770 001215F0 0700C012 */  beqz       $s6, .L00121610
     /* 21774 001215F4 00000000 */   nop
     /* 21778 001215F8 0600A592 */  lbu        $a1, 0x6($s5)
-    /* 2177C 001215FC 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 2177C 001215FC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 21780 00121600 44D9090C */  jal        IsShootThrough__14SurfaceInfos_cFUi
-    /* 21784 00121604 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 21784 00121604 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 21788 00121608 3B004014 */  bnez       $v0, .L001216F8
     /* 2178C 0012160C 00000000 */   nop
   .L00121610:

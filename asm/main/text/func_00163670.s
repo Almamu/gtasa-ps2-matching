@@ -28,7 +28,7 @@ glabel func_00163670
     /* 6382C 001636AC 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 63830 001636B0 2D286002 */  daddu      $a1, $s3, $zero
     /* 63834 001636B4 2D304002 */  daddu      $a2, $s2, $zero
-    /* 63838 001636B8 1840040C */  jal        func_00110060
+    /* 63838 001636B8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 6383C 001636BC D000A427 */   addiu     $a0, $sp, 0xD0
     /* 63840 001636C0 080081C6 */  lwc1       $f1, 0x8($s4)
     /* 63844 001636C4 D800A0C7 */  lwc1       $f0, 0xD8($sp)
@@ -138,19 +138,19 @@ glabel func_00163670
   .L00163848:
     /* 639C8 00163848 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 639CC 0016384C F000A527 */  addiu      $a1, $sp, 0xF0
-    /* 639D0 00163850 1840040C */  jal        func_00110060
+    /* 639D0 00163850 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 639D4 00163854 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 639D8 00163858 07000010 */  b          .L00163878
     /* 639DC 0016385C C800B4C7 */   lwc1      $f20, 0xC8($sp)
   .L00163860:
     /* 639E0 00163860 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 639E4 00163864 F000A527 */  addiu      $a1, $sp, 0xF0
-    /* 639E8 00163868 1840040C */  jal        func_00110060
+    /* 639E8 00163868 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 639EC 0016386C E000A627 */   addiu     $a2, $sp, 0xE0
     /* 639F0 00163870 B000B4C7 */  lwc1       $f20, 0xB0($sp)
     /* 639F4 00163874 00000000 */  nop
   .L00163878:
-    /* 639F8 00163878 D240150C */  jal        func_00550348
+    /* 639F8 00163878 D240150C */  jal        rand
     /* 639FC 0016387C 00000000 */   nop
     /* 63A00 00163880 00008244 */  mtc1       $v0, $f0
     /* 63A04 00163884 01000364 */  daddiu     $v1, $zero, 0x1
@@ -176,7 +176,7 @@ glabel func_00163670
     /* 63A50 001638D0 36A00046 */  c.le.s     $f20, $f0
     /* 63A54 001638D4 06000145 */  bc1t       .L001638F0
     /* 63A58 001638D8 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 63A5C 001638DC E83A040C */  jal        func_0010EBA0
+    /* 63A5C 001638DC E83A040C */  jal        __dt__7CMatrixFv
     /* 63A60 001638E0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 63A64 001638E4 10000010 */  b          .L00163928
     /* 63A68 001638E8 01000224 */   addiu     $v0, $zero, 0x1
@@ -188,13 +188,13 @@ glabel func_00163670
     /* 63A7C 001638FC 34A00046 */  c.lt.s     $f20, $f0
     /* 63A80 00163900 05000045 */  bc1f       .L00163918
     /* 63A84 00163904 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 63A88 00163908 E83A040C */  jal        func_0010EBA0
+    /* 63A88 00163908 E83A040C */  jal        __dt__7CMatrixFv
     /* 63A8C 0016390C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 63A90 00163910 05000010 */  b          .L00163928
     /* 63A94 00163914 01000224 */   addiu     $v0, $zero, 0x1
   .L00163918:
     /* 63A98 00163918 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 63A9C 0016391C E83A040C */  jal        func_0010EBA0
+    /* 63A9C 0016391C E83A040C */  jal        __dt__7CMatrixFv
     /* 63AA0 00163920 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 63AA4 00163924 2D100000 */  daddu      $v0, $zero, $zero
   .L00163928:

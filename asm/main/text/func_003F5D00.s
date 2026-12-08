@@ -28,7 +28,7 @@ glabel func_003F5D00
     /* 2F5EBC 003F5D3C 07006330 */  andi       $v1, $v1, 0x7
     /* 2F5EC0 003F5D40 24006214 */  bne        $v1, $v0, .L003F5DD4
     /* 2F5EC4 003F5D44 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2F5EC8 003F5D48 1073060C */  jal        func_0019CC40
+    /* 2F5EC8 003F5D48 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F5ECC 003F5D4C 00000000 */   nop
     /* 2F5ED0 003F5D50 20004010 */  beqz       $v0, .L003F5DD4
     /* 2F5ED4 003F5D54 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_003F5D00
     /* 2F5F38 003F5DB8 D805478E */  lw         $a3, 0x5D8($s2)
     /* 2F5F3C 003F5DBC 64460B0C */  jal        func_002D1990
     /* 2F5F40 003F5DC0 2D300002 */   daddu     $a2, $s0, $zero
-    /* 2F5F44 003F5DC4 B057120C */  jal        func_00495EC0
+    /* 2F5F44 003F5DC4 B057120C */  jal        RegisterKillByPlayer__10CPedGroupsFv
     /* 2F5F48 003F5DC8 00000000 */   nop
     /* 2F5F4C 003F5DCC 16000010 */  b          .L003F5E28
     /* 2F5F50 003F5DD0 4000BFDF */   ld        $ra, 0x40($sp)
@@ -71,7 +71,7 @@ glabel func_003F5D00
     /* 2F5F64 003F5DE4 07006330 */  andi       $v1, $v1, 0x7
     /* 2F5F68 003F5DE8 0B006214 */  bne        $v1, $v0, .L003F5E18
     /* 2F5F6C 003F5DEC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 2F5F70 003F5DF0 B48F090C */  jal        func_00263ED0
+    /* 2F5F70 003F5DF0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 2F5F74 003F5DF4 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F5F78 003F5DF8 07004216 */  bne        $s2, $v0, .L003F5E18
     /* 2F5F7C 003F5DFC 00000000 */   nop

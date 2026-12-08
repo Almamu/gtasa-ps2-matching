@@ -21,9 +21,9 @@ glabel func_00499F50
   .L00499F70:
     /* 39A0F0 00499F70 FF002532 */  andi       $a1, $s1, 0xFF
     /* 39A0F4 00499F74 40210500 */  sll        $a0, $a1, 5
-    /* 39A0F8 00499F78 7000033C */  lui        $v1, %hi(D_006FD8D0)
+    /* 39A0F8 00499F78 7000033C */  lui        $v1, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 39A0FC 00499F7C 23208500 */  subu       $a0, $a0, $a1
-    /* 39A100 00499F80 D0D86324 */  addiu      $v1, $v1, %lo(D_006FD8D0)
+    /* 39A100 00499F80 D0D86324 */  addiu      $v1, $v1, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 39A104 00499F84 80200400 */  sll        $a0, $a0, 2
     /* 39A108 00499F88 21806400 */  addu       $s0, $v1, $a0
     /* 39A10C 00499F8C 00000392 */  lbu        $v1, 0x0($s0)
@@ -376,7 +376,7 @@ glabel func_00499F50
     /* 39A63C 0049A4BC A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 39A640 0049A4C0 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* 39A644 0049A4C4 A400ADC7 */  lwc1       $f13, 0xA4($sp)
-    /* 39A648 0049A4C8 0AED140C */  jal        func_0053B428
+    /* 39A648 0049A4C8 0AED140C */  jal        atan2f
     /* 39A64C 0049A4CC 07030046 */   neg.s     $f12, $f0
     /* 39A650 0049A4D0 46050046 */  mov.s      $f21, $f0
     /* 39A654 0049A4D4 A000A3C7 */  lwc1       $f3, 0xA0($sp)
@@ -387,7 +387,7 @@ glabel func_00499F50
     /* 39A668 0049A4E8 02080046 */  mul.s      $f0, $f1, $f0
     /* 39A66C 0049A4EC 00100046 */  add.s      $f0, $f2, $f0
     /* 39A670 0049A4F0 44030046 */  c1         0x344
-    /* 39A674 0049A4F4 0AED140C */  jal        func_0053B428
+    /* 39A674 0049A4F4 0AED140C */  jal        atan2f
     /* 39A678 0049A4F8 A800ACC7 */   lwc1      $f12, 0xA8($sp)
     /* 39A67C 0049A4FC 5400028E */  lw         $v0, 0x54($s0)
     /* 39A680 0049A500 06050046 */  mov.s      $f20, $f0
@@ -404,7 +404,7 @@ glabel func_00499F50
     /* 39A6AC 0049A52C 06A30046 */   mov.s     $f12, $f20
     /* 39A6B0 0049A530 5400028E */  lw         $v0, 0x54($s0)
     /* 39A6B4 0049A534 1400448C */  lw         $a0, 0x14($v0)
-    /* 39A6B8 0049A538 503D040C */  jal        func_0010F540
+    /* 39A6B8 0049A538 503D040C */  jal        RotateZ__7CMatrixFf
     /* 39A6BC 0049A53C 06AB0046 */   mov.s     $f12, $f21
     /* 39A6C0 0049A540 5400028E */  lw         $v0, 0x54($s0)
     /* 39A6C4 0049A544 9000A3C7 */  lwc1       $f3, 0x90($sp)
@@ -444,7 +444,7 @@ glabel func_00499F50
     /* 39A744 0049A5C4 06A30046 */   mov.s     $f12, $f20
     /* 39A748 0049A5C8 5000028E */  lw         $v0, 0x50($s0)
     /* 39A74C 0049A5CC 1400448C */  lw         $a0, 0x14($v0)
-    /* 39A750 0049A5D0 503D040C */  jal        func_0010F540
+    /* 39A750 0049A5D0 503D040C */  jal        RotateZ__7CMatrixFf
     /* 39A754 0049A5D4 06AB0046 */   mov.s     $f12, $f21
     /* 39A758 0049A5D8 5000028E */  lw         $v0, 0x50($s0)
     /* 39A75C 0049A5DC 9000A3C7 */  lwc1       $f3, 0x90($sp)

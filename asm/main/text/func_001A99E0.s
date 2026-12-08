@@ -50,8 +50,8 @@ glabel func_001A99E0
     /* A9BF4 001A9A74 00000000 */  nop
   .L001A9A78:
     /* A9BF8 001A9A78 22000386 */  lh         $v1, 0x22($s0)
-    /* A9BFC 001A9A7C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* A9C00 001A9A80 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* A9BFC 001A9A7C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* A9C00 001A9A80 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* A9C04 001A9A84 80180300 */  sll        $v1, $v1, 2
     /* A9C08 001A9A88 21104300 */  addu       $v0, $v0, $v1
     /* A9C0C 001A9A8C 0000448C */  lw         $a0, 0x0($v0)
@@ -83,8 +83,8 @@ glabel func_001A99E0
     /* A9C68 001A9AE8 15006010 */  beqz       $v1, .L001A9B40
     /* A9C6C 001A9AEC 00000000 */   nop
     /* A9C70 001A9AF0 22000486 */  lh         $a0, 0x22($s0)
-    /* A9C74 001A9AF4 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* A9C78 001A9AF8 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* A9C74 001A9AF4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* A9C78 001A9AF8 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* A9C7C 001A9AFC 80200400 */  sll        $a0, $a0, 2
     /* A9C80 001A9B00 21186400 */  addu       $v1, $v1, $a0
     /* A9C84 001A9B04 0000638C */  lw         $v1, 0x0($v1)

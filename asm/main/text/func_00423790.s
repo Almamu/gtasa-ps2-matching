@@ -14,7 +14,7 @@ glabel func_00423790
     /* 323914 00423794 2D108000 */  daddu      $v0, $a0, $zero
     /* 323918 00423798 0000BFFF */  sd         $ra, 0x0($sp)
     /* 32391C 0042379C B404A48C */  lw         $a0, 0x4B4($a1)
-    /* 323920 004237A0 7803120C */  jal        func_00480DE0
+    /* 323920 004237A0 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 323924 004237A4 0800458C */   lw        $a1, 0x8($v0)
     /* 323928 004237A8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 32392C 004237AC 01000224 */  addiu      $v0, $zero, 0x1

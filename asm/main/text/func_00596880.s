@@ -16,9 +16,9 @@ glabel func_00596880
     /* 496A0C 0059688C 98008584 */  lh         $a1, 0x98($a0)
     /* 496A10 00596890 0700A004 */  bltz       $a1, .L005968B0
     /* 496A14 00596894 2D808000 */   daddu     $s0, $a0, $zero
-    /* 496A18 00596898 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 496A18 00596898 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 496A1C 0059689C 0CB1150C */  jal        func_0056C430
-    /* 496A20 005968A0 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 496A20 005968A0 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 496A24 005968A4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 496A28 005968A8 07000010 */  b          .L005968C8
     /* 496A2C 005968AC 980003A6 */   sh        $v1, 0x98($s0)
@@ -26,7 +26,7 @@ glabel func_00596880
     /* 496A30 005968B0 9C00048E */  lw         $a0, 0x9C($s0)
     /* 496A34 005968B4 04008010 */  beqz       $a0, .L005968C8
     /* 496A38 005968B8 00000000 */   nop
-    /* 496A3C 005968BC 98A8150C */  jal        func_0056A260
+    /* 496A3C 005968BC 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 496A40 005968C0 00000000 */   nop
     /* 496A44 005968C4 9C0000AE */  sw         $zero, 0x9C($s0)
   .L005968C8:

@@ -115,7 +115,7 @@ glabel func_0048FEF0
     /* 3901DC 0049005C 0000258E */  lw         $a1, 0x0($s1)
     /* 3901E0 00490060 487D0F0C */  jal        func_003DF520
     /* 3901E4 00490064 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3901E8 00490068 D07E0F0C */  jal        func_003DFB40
+    /* 3901E8 00490068 D07E0F0C */  jal        WillRespond__22CEventEditableResponseCFv
     /* 3901EC 0049006C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3901F0 00490070 03004014 */  bnez       $v0, .L00490080
     /* 3901F4 00490074 00000000 */   nop

@@ -29,11 +29,11 @@ glabel func_0065AA60
     /* 55AC1C 0065AA9C 2B0180A0 */  sb         $zero, 0x12B($a0)
     /* 55AC20 0065AAA0 F5FF6014 */  bnez       $v1, .L0065AA78
     /* 55AC24 0065AAA4 08008424 */   addiu     $a0, $a0, 0x8
-    /* 55AC28 0065AAA8 8600013C */  lui        $at, %hi(D_0085E9F0)
-    /* 55AC2C 0065AAAC 8600043C */  lui        $a0, %hi(D_0085E9F0)
-    /* 55AC30 0065AAB0 F0E920AC */  sw         $zero, %lo(D_0085E9F0)($at)
+    /* 55AC28 0065AAA8 8600013C */  lui        $at, %hi(m_DestinationPeds__10CFormation)
+    /* 55AC2C 0065AAAC 8600043C */  lui        $a0, %hi(m_DestinationPeds__10CFormation)
+    /* 55AC30 0065AAB0 F0E920AC */  sw         $zero, %lo(m_DestinationPeds__10CFormation)($at)
     /* 55AC34 0065AAB4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 55AC38 0065AAB8 F0E98424 */  addiu      $a0, $a0, %lo(D_0085E9F0)
+    /* 55AC38 0065AAB8 F0E98424 */  addiu      $a0, $a0, %lo(m_DestinationPeds__10CFormation)
     /* 55AC3C 0065AABC 00000000 */  nop
   .L0065AAC0:
     /* 55AC40 0065AAC0 040080AC */  sw         $zero, 0x4($a0)
@@ -46,11 +46,11 @@ glabel func_0065AA60
     /* 55AC5C 0065AADC 180080AC */  sw         $zero, 0x18($a0)
     /* 55AC60 0065AAE0 F7FF6014 */  bnez       $v1, .L0065AAC0
     /* 55AC64 0065AAE4 18008424 */   addiu     $a0, $a0, 0x18
-    /* 55AC68 0065AAE8 8600013C */  lui        $at, %hi(D_0085EA70)
-    /* 55AC6C 0065AAEC 8600043C */  lui        $a0, %hi(D_0085EA70)
-    /* 55AC70 0065AAF0 70EA20AC */  sw         $zero, %lo(D_0085EA70)($at)
+    /* 55AC68 0065AAE8 8600013C */  lui        $at, %hi(m_Peds__10CFormation)
+    /* 55AC6C 0065AAEC 8600043C */  lui        $a0, %hi(m_Peds__10CFormation)
+    /* 55AC70 0065AAF0 70EA20AC */  sw         $zero, %lo(m_Peds__10CFormation)($at)
     /* 55AC74 0065AAF4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 55AC78 0065AAF8 70EA8424 */  addiu      $a0, $a0, %lo(D_0085EA70)
+    /* 55AC78 0065AAF8 70EA8424 */  addiu      $a0, $a0, %lo(m_Peds__10CFormation)
     /* 55AC7C 0065AAFC 00000000 */  nop
   .L0065AB00:
     /* 55AC80 0065AB00 040080AC */  sw         $zero, 0x4($a0)

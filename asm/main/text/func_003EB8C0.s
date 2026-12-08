@@ -12,12 +12,12 @@ nonmatching func_003EB8C0, 0x38
 glabel func_003EB8C0
     /* 2EBA40 003EB8C0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2EBA44 003EB8C4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2EBA48 003EB8C8 503A120C */  jal        func_0048E940
+    /* 2EBA48 003EB8C8 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 2EBA4C 003EB8CC 0800A424 */   addiu     $a0, $a1, 0x8
     /* 2EBA50 003EB8D0 2B180200 */  sltu       $v1, $zero, $v0
     /* 2EBA54 003EB8D4 04006010 */  beqz       $v1, .L003EB8E8
     /* 2EBA58 003EB8D8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2EBA5C 003EB8DC 1073060C */  jal        func_0019CC40
+    /* 2EBA5C 003EB8DC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2EBA60 003EB8E0 00000000 */   nop
     /* 2EBA64 003EB8E4 2B180200 */  sltu       $v1, $zero, $v0
   .L003EB8E8:

@@ -34,13 +34,13 @@ glabel func_00474B90
     /* 374D64 00474BE4 0000428C */  lw         $v0, 0x0($v0)
     /* 374D68 00474BE8 05004014 */  bnez       $v0, .L00474C00
     /* 374D6C 00474BEC 00000000 */   nop
-    /* 374D70 00474BF0 D41E040C */  jal        func_00107B50
+    /* 374D70 00474BF0 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* 374D74 00474BF4 00000000 */   nop
-    /* 374D78 00474BF8 501E040C */  jal        func_00107940
+    /* 374D78 00474BF8 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 374D7C 00474BFC 2D204000 */   daddu     $a0, $v0, $zero
   .L00474C00:
-    /* 374D80 00474C00 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* 374D84 00474C04 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 374D80 00474C00 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 374D84 00474C04 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 374D88 00474C08 23184300 */  subu       $v1, $v0, $v1
     /* 374D8C 00474C0C 03006104 */  bgez       $v1, .L00474C1C
     /* 374D90 00474C10 43210300 */   sra       $a0, $v1, 5
@@ -50,7 +50,7 @@ glabel func_00474B90
     /* 374D9C 00474C1C 10004290 */  lbu        $v0, 0x10($v0)
     /* 374DA0 00474C20 06004010 */  beqz       $v0, .L00474C3C
     /* 374DA4 00474C24 00000000 */   nop
-    /* 374DA8 00474C28 0828040C */  jal        func_0010A020
+    /* 374DA8 00474C28 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 374DAC 00474C2C 00000000 */   nop
     /* 374DB0 00474C30 01000224 */  addiu      $v0, $zero, 0x1
     /* 374DB4 00474C34 04000010 */  b          .L00474C48
@@ -141,7 +141,7 @@ glabel func_00474B90
     /* 374EE8 00474D68 000061C4 */  lwc1       $f1, 0x0($v1)
     /* 374EEC 00474D6C 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 374EF0 00474D70 01080046 */  sub.s      $f0, $f1, $f0
-    /* 374EF4 00474D74 0AED140C */  jal        func_0053B428
+    /* 374EF4 00474D74 0AED140C */  jal        atan2f
     /* 374EF8 00474D78 07030046 */   neg.s     $f12, $f0
     /* 374EFC 00474D7C 86050046 */  mov.s      $f22, $f0
     /* 374F00 00474D80 6800A0C7 */  lwc1       $f0, 0x68($sp)

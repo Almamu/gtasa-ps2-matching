@@ -28,9 +28,9 @@ glabel func_0026D6E0
     /* 16D898 0026D718 00000000 */   nop
     /* 16D89C 0026D71C 40180500 */  sll        $v1, $a1, 1
   .L0026D720:
-    /* 16D8A0 0026D720 7000063C */  lui        $a2, %hi(D_00701C40)
+    /* 16D8A0 0026D720 7000063C */  lui        $a2, %hi(gRadarTextures)
     /* 16D8A4 0026D724 21286500 */  addu       $a1, $v1, $a1
-    /* 16D8A8 0026D728 401CC624 */  addiu      $a2, $a2, %lo(D_00701C40)
+    /* 16D8A8 0026D728 401CC624 */  addiu      $a2, $a2, %lo(gRadarTextures)
     /* 16D8AC 0026D72C 80280500 */  sll        $a1, $a1, 2
     /* 16D8B0 0026D730 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 16D8B4 0026D734 21208500 */  addu       $a0, $a0, $a1

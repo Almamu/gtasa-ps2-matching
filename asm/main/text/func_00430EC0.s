@@ -22,7 +22,7 @@ glabel func_00430EC0
     /* 331064 00430EE4 2D80C000 */  daddu      $s0, $a2, $zero
     /* 331068 00430EE8 CC05A28C */  lw         $v0, 0x5CC($a1)
     /* 33106C 00430EEC 6804538C */  lw         $s3, 0x468($v0)
-    /* 331070 00430EF0 4C90090C */  jal        func_00264130
+    /* 331070 00430EF0 4C90090C */  jal        FindPlayerPed__Fi
     /* 331074 00430EF4 2D200000 */   daddu     $a0, $zero, $zero
     /* 331078 00430EF8 57006212 */  beq        $s3, $v0, .L00431058
     /* 33107C 00430EFC 00000000 */   nop
@@ -50,7 +50,7 @@ glabel func_00430EC0
     /* 3310D0 00430F50 BC042392 */  lbu        $v1, 0x4BC($s1)
     /* 3310D4 00430F54 40006410 */  beq        $v1, $a0, .L00431058
     /* 3310D8 00430F58 00000000 */   nop
-    /* 3310DC 00430F5C F0C0100C */  jal        func_004303C0
+    /* 3310DC 00430F5C F0C0100C */  jal        IsBopping__19CTaskSimpleCarDriveFv
     /* 3310E0 00430F60 2D204002 */   daddu     $a0, $s2, $zero
     /* 3310E4 00430F64 03004010 */  beqz       $v0, .L00430F74
     /* 3310E8 00430F68 00000000 */   nop
@@ -103,7 +103,7 @@ glabel func_00430EC0
     /* 331194 00431014 06A30046 */  mov.s      $f12, $f20
     /* 331198 00431018 64C2100C */  jal        func_00430990
     /* 33119C 0043101C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3311A0 00431020 F0C0100C */  jal        func_004303C0
+    /* 3311A0 00431020 F0C0100C */  jal        IsBopping__19CTaskSimpleCarDriveFv
     /* 3311A4 00431024 2D204002 */   daddu     $a0, $s2, $zero
     /* 3311A8 00431028 0B004010 */  beqz       $v0, .L00431058
     /* 3311AC 0043102C 00000000 */   nop

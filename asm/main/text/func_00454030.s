@@ -80,7 +80,7 @@ glabel func_00454030
     /* 3542B0 00454130 5000A427 */  addiu      $a0, $sp, 0x50
     /* 3542B4 00454134 2D286002 */  daddu      $a1, $s3, $zero
     /* 3542B8 00454138 21105000 */  addu       $v0, $v0, $s0
-    /* 3542BC 0045413C 1454110C */  jal        func_00455050
+    /* 3542BC 0045413C 1454110C */  jal        GetNextWaypoint__27CTaskComplexFollowNodeRouteFP4CPed
     /* 3542C0 00454140 04005024 */   addiu     $s0, $v0, 0x4
     /* 3542C4 00454144 040003C6 */  lwc1       $f3, 0x4($s0)
     /* 3542C8 00454148 7800A227 */  addiu      $v0, $sp, 0x78

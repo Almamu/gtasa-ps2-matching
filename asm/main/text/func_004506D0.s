@@ -53,7 +53,7 @@ glabel func_004506D0
     /* 3508EC 0045076C A874060C */  jal        func_0019D2A0
     /* 3508F0 00450770 9C0500E6 */   swc1      $f0, 0x59C($s0)
     /* 3508F4 00450774 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3508F8 00450778 F840110C */  jal        func_004503E0
+    /* 3508F8 00450778 F840110C */  jal        QuitIK__25CTaskSimpleAchieveHeadingFP4CPed
     /* 3508FC 0045077C 2D280002 */   daddu     $a1, $s0, $zero
     /* 350900 00450780 04000010 */  b          .L00450794
     /* 350904 00450784 01000224 */   addiu     $v0, $zero, 0x1

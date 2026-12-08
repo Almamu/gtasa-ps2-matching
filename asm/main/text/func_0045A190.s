@@ -17,7 +17,7 @@ glabel func_0045A190
     /* 35A320 0045A1A0 2D98A000 */  daddu      $s3, $a1, $zero
     /* 35A324 0045A1A4 1000B17F */  sq         $s1, 0x10($sp)
     /* 35A328 0045A1A8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 35A32C 0045A1AC 4462110C */  jal        func_00458910
+    /* 35A32C 0045A1AC 4462110C */  jal        ScanForStuff__26CTaskComplexWanderStandardFP4CPed
     /* 35A330 0045A1B0 2D808000 */   daddu     $s0, $a0, $zero
     /* 35A334 0045A1B4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35A338 0045A1B8 3800038E */  lw         $v1, 0x38($s0)
@@ -61,7 +61,7 @@ glabel func_0045A190
     /* 35A3C0 0045A240 A400838C */  lw         $v1, 0xA4($a0)
     /* 35A3C4 0045A244 45007310 */  beq        $v1, $s3, .L0045A35C
     /* 35A3C8 0045A248 00000000 */   nop
-    /* 35A3CC 0045A24C D240150C */  jal        func_00550348
+    /* 35A3CC 0045A24C D240150C */  jal        rand
     /* 35A3D0 0045A250 00000000 */   nop
     /* 35A3D4 0045A254 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 35A3D8 0045A258 8047033C */  lui        $v1, (0x47800000 >> 16)

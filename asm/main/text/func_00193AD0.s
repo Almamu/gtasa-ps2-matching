@@ -89,7 +89,7 @@ glabel func_00193AD0
     /* 93D68 00193BE8 A800A0AF */  sw         $zero, 0xA8($sp)
     /* 93D6C 00193BEC AC00A0AF */  sw         $zero, 0xAC($sp)
   .L00193BF0:
-    /* 93D70 00193BF0 1073060C */  jal        func_0019CC40
+    /* 93D70 00193BF0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 93D74 00193BF4 2D200002 */   daddu     $a0, $s0, $zero
     /* 93D78 00193BF8 75004014 */  bnez       $v0, .L00193DD0
     /* 93D7C 00193BFC 00000000 */   nop
@@ -147,7 +147,7 @@ glabel func_00193AD0
     /* 93E40 00193CC0 9000A0E7 */  swc1       $f0, 0x90($sp)
     /* 93E44 00193CC4 A805028E */  lw         $v0, 0x5A8($s0)
     /* 93E48 00193CC8 44005124 */  addiu      $s1, $v0, 0x44
-    /* 93E4C 00193CCC 1840040C */  jal        func_00110060
+    /* 93E4C 00193CCC 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 93E50 00193CD0 50004524 */   addiu     $a1, $v0, 0x50
     /* 93E54 00193CD4 080026C6 */  lwc1       $f6, 0x8($s1)
     /* 93E58 00193CD8 6800A5C7 */  lwc1       $f5, 0x68($sp)
@@ -253,9 +253,9 @@ glabel func_00193AD0
     /* 93FE0 00193E60 9C0500E6 */   swc1      $f0, 0x59C($s0)
   .L00193E64:
     /* 93FE4 00193E64 BA000592 */  lbu        $a1, 0xBA($s0)
-    /* 93FE8 00193E68 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 93FE8 00193E68 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 93FEC 00193E6C 6CD9090C */  jal        IsSteepSlope__14SurfaceInfos_cFUi
-    /* 93FF0 00193E70 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 93FF0 00193E70 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 93FF4 00193E74 44004010 */  beqz       $v0, .L00193F88
     /* 93FF8 00193E78 00000000 */   nop
     /* 93FFC 00193E7C B80500C6 */  lwc1       $f0, 0x5B8($s0)

@@ -86,7 +86,7 @@ glabel func_003BE450
     /* 2BE6F4 003BE574 0C00648E */  lw         $a0, 0xC($s3)
     /* 2BE6F8 003BE578 03008010 */  beqz       $a0, .L003BE588
     /* 2BE6FC 003BE57C 0C006526 */   addiu     $a1, $s3, 0xC
-    /* 2BE700 003BE580 74AE0B0C */  jal        func_002EB9D0
+    /* 2BE700 003BE580 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2BE704 003BE584 00000000 */   nop
   .L003BE588:
     /* 2BE708 003BE588 2D106002 */  daddu      $v0, $s3, $zero

@@ -60,7 +60,7 @@ glabel func_003E9A70
   .L003E9B20:
     /* 2E9CA0 003E9B20 2D200002 */  daddu      $a0, $s0, $zero
   .L003E9B24:
-    /* 2E9CA4 003E9B24 9877060C */  jal        func_0019DE60
+    /* 2E9CA4 003E9B24 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E9CA8 003E9B28 00000000 */   nop
     /* 2E9CAC 003E9B2C 03004014 */  bnez       $v0, .L003E9B3C
     /* 2E9CB0 003E9B30 00000000 */   nop

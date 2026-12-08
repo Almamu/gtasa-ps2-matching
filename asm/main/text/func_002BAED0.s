@@ -96,7 +96,7 @@ glabel func_002BAED0
     /* 1BB19C 002BB01C 0C00648E */  lw         $a0, 0xC($s3)
     /* 1BB1A0 002BB020 04008010 */  beqz       $a0, .L002BB034
     /* 1BB1A4 002BB024 2D106002 */   daddu     $v0, $s3, $zero
-    /* 1BB1A8 002BB028 74AE0B0C */  jal        func_002EB9D0
+    /* 1BB1A8 002BB028 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1BB1AC 002BB02C 0C006526 */   addiu     $a1, $s3, 0xC
     /* 1BB1B0 002BB030 2D106002 */  daddu      $v0, $s3, $zero
   .L002BB034:

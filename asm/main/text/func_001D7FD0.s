@@ -35,9 +35,9 @@ glabel func_001D7FD0
     /* D81A8 001D8028 D1010010 */  b          .L001D8770
     /* D81AC 001D802C C203A3A2 */   sb        $v1, 0x3C2($s5)
   .L001D8030:
-    /* D81B0 001D8030 6B00033C */  lui        $v1, %hi(D_006AA550)
+    /* D81B0 001D8030 6B00033C */  lui        $v1, %hi(pPlaybackBuffer__17CVehicleRecording)
     /* D81B4 001D8034 80281100 */  sll        $a1, $s1, 2
-    /* D81B8 001D8038 50A56324 */  addiu      $v1, $v1, %lo(D_006AA550)
+    /* D81B8 001D8038 50A56324 */  addiu      $v1, $v1, %lo(pPlaybackBuffer__17CVehicleRecording)
     /* D81BC 001D803C 21186500 */  addu       $v1, $v1, $a1
     /* D81C0 001D8040 0000648C */  lw         $a0, 0x0($v1)
     /* D81C4 001D8044 08008014 */  bnez       $a0, .L001D8068
@@ -50,8 +50,8 @@ glabel func_001D7FD0
     /* D81E0 001D8060 C3010010 */  b          .L001D8770
     /* D81E4 001D8064 C203A3A2 */   sb        $v1, 0x3C2($s5)
   .L001D8068:
-    /* D81E8 001D8068 6B00033C */  lui        $v1, %hi(D_006AA6B0)
-    /* D81EC 001D806C B0A66324 */  addiu      $v1, $v1, %lo(D_006AA6B0)
+    /* D81E8 001D8068 6B00033C */  lui        $v1, %hi(bPlaybackPaused__17CVehicleRecording)
+    /* D81EC 001D806C B0A66324 */  addiu      $v1, $v1, %lo(bPlaybackPaused__17CVehicleRecording)
     /* D81F0 001D8070 21187100 */  addu       $v1, $v1, $s1
     /* D81F4 001D8074 00006390 */  lbu        $v1, 0x0($v1)
     /* D81F8 001D8078 07006010 */  beqz       $v1, .L001D8098
@@ -147,8 +147,8 @@ glabel func_001D7FD0
     /* D834C 001D81CC 6B00023C */  lui        $v0, %hi(D_006AA5D0)
     /* D8350 001D81D0 D0A54224 */  addiu      $v0, $v0, %lo(D_006AA5D0)
     /* D8354 001D81D4 21204300 */  addu       $a0, $v0, $v1
-    /* D8358 001D81D8 6B00023C */  lui        $v0, %hi(D_006AA550)
-    /* D835C 001D81DC 50A54224 */  addiu      $v0, $v0, %lo(D_006AA550)
+    /* D8358 001D81D8 6B00023C */  lui        $v0, %hi(pPlaybackBuffer__17CVehicleRecording)
+    /* D835C 001D81DC 50A54224 */  addiu      $v0, $v0, %lo(pPlaybackBuffer__17CVehicleRecording)
     /* D8360 001D81E0 21184300 */  addu       $v1, $v0, $v1
     /* D8364 001D81E4 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* D8368 001D81E8 00008244 */  mtc1       $v0, $f0

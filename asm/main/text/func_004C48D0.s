@@ -71,7 +71,7 @@ glabel func_004C48D0
     /* 3C4B2C 004C49AC 36080046 */  c.le.s     $f1, $f0
     /* 3C4B30 004C49B0 1A000045 */  bc1f       .L004C4A1C
     /* 3C4B34 004C49B4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C4B38 004C49B8 1073060C */  jal        func_0019CC40
+    /* 3C4B38 004C49B8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C4B3C 004C49BC 00000000 */   nop
     /* 3C4B40 004C49C0 0C004010 */  beqz       $v0, .L004C49F4
     /* 3C4B44 004C49C4 00000000 */   nop
@@ -82,7 +82,7 @@ glabel func_004C48D0
     /* 3C4B58 004C49D8 2D300000 */  daddu      $a2, $zero, $zero
     /* 3C4B5C 004C49DC 2D380000 */  daddu      $a3, $zero, $zero
     /* 3C4B60 004C49E0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3C4B64 004C49E4 48B00B0C */  jal        func_002EC120
+    /* 3C4B64 004C49E4 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3C4B68 004C49E8 2D480000 */   daddu     $t1, $zero, $zero
     /* 3C4B6C 004C49EC 0B000010 */  b          .L004C4A1C
     /* 3C4B70 004C49F0 340020A2 */   sb        $zero, 0x34($s1)
@@ -94,7 +94,7 @@ glabel func_004C48D0
     /* 3C4B84 004C4A04 2D300000 */  daddu      $a2, $zero, $zero
     /* 3C4B88 004C4A08 2D380000 */  daddu      $a3, $zero, $zero
     /* 3C4B8C 004C4A0C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3C4B90 004C4A10 48B00B0C */  jal        func_002EC120
+    /* 3C4B90 004C4A10 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3C4B94 004C4A14 2D480000 */   daddu     $t1, $zero, $zero
     /* 3C4B98 004C4A18 340020A2 */  sb         $zero, 0x34($s1)
   .L004C4A1C:
@@ -164,9 +164,9 @@ glabel func_004C48D0
     /* 3C4C8C 004C4B0C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3C4C90 004C4B10 79000624 */   addiu     $a2, $zero, 0x79
     /* 3C4C94 004C4B14 1C0022AE */  sw         $v0, 0x1C($s1)
-    /* 3C4C98 004C4B18 4C00053C */  lui        $a1, %hi(func_004C51A0)
+    /* 3C4C98 004C4B18 4C00053C */  lui        $a1, %hi(DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv)
     /* 3C4C9C 004C4B1C 1C00248E */  lw         $a0, 0x1C($s1)
-    /* 3C4CA0 004C4B20 A051A524 */  addiu      $a1, $a1, %lo(func_004C51A0)
+    /* 3C4CA0 004C4B20 A051A524 */  addiu      $a1, $a1, %lo(DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv)
     /* 3C4CA4 004C4B24 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C4CA8 004C4B28 2D302002 */   daddu     $a2, $s1, $zero
     /* 3C4CAC 004C4B2C 1C00248E */  lw         $a0, 0x1C($s1)
@@ -213,10 +213,10 @@ glabel func_004C48D0
     /* 3C4D40 004C4BC0 1C00248E */  lw         $a0, 0x1C($s1)
   .L004C4BC4:
     /* 3C4D44 004C4BC4 04008010 */  beqz       $a0, .L004C4BD8
-    /* 3C4D48 004C4BC8 4C00053C */   lui       $a1, %hi(func_004C51A0)
+    /* 3C4D48 004C4BC8 4C00053C */   lui       $a1, %hi(DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv)
     /* 3C4D4C 004C4BCC 2D302002 */  daddu      $a2, $s1, $zero
     /* 3C4D50 004C4BD0 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
-    /* 3C4D54 004C4BD4 A051A524 */   addiu     $a1, $a1, %lo(func_004C51A0)
+    /* 3C4D54 004C4BD4 A051A524 */   addiu     $a1, $a1, %lo(DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv)
   .L004C4BD8:
     /* 3C4D58 004C4BD8 1C00248E */  lw         $a0, 0x1C($s1)
     /* 3C4D5C 004C4BDC 29008010 */  beqz       $a0, .L004C4C84
@@ -315,7 +315,7 @@ glabel func_004C48D0
     /* 3C4EBC 004C4D3C 2D480000 */  daddu      $t1, $zero, $zero
     /* 3C4EC0 004C4D40 2D40E000 */  daddu      $t0, $a3, $zero
     /* 3C4EC4 004C4D44 2D50E000 */  daddu      $t2, $a3, $zero
-    /* 3C4EC8 004C4D48 24080A0C */  jal        func_00282090
+    /* 3C4EC8 004C4D48 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 3C4ECC 004C4D4C 2D580000 */   daddu     $t3, $zero, $zero
     /* 3C4ED0 004C4D50 FF004430 */  andi       $a0, $v0, 0xFF
   .L004C4D54:
@@ -386,9 +386,9 @@ glabel func_004C48D0
     /* 3C4FC4 004C4E44 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3C4FC8 004C4E48 78000624 */   addiu     $a2, $zero, 0x78
     /* 3C4FCC 004C4E4C 1C0022AE */  sw         $v0, 0x1C($s1)
-    /* 3C4FD0 004C4E50 4C00053C */  lui        $a1, %hi(func_004C51A0)
+    /* 3C4FD0 004C4E50 4C00053C */  lui        $a1, %hi(DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv)
     /* 3C4FD4 004C4E54 1C00248E */  lw         $a0, 0x1C($s1)
-    /* 3C4FD8 004C4E58 A051A524 */  addiu      $a1, $a1, %lo(func_004C51A0)
+    /* 3C4FD8 004C4E58 A051A524 */  addiu      $a1, $a1, %lo(DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv)
     /* 3C4FDC 004C4E5C C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C4FE0 004C4E60 2D302002 */   daddu     $a2, $s1, $zero
     /* 3C4FE4 004C4E64 7B000010 */  b          .L004C5054
@@ -536,7 +536,7 @@ glabel func_004C48D0
     /* 3C51FC 004C507C 37000224 */   addiu     $v0, $zero, 0x37
     /* 3C5200 004C5080 3D006210 */  beq        $v1, $v0, .L004C5178
     /* 3C5204 004C5084 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C5208 004C5088 1073060C */  jal        func_0019CC40
+    /* 3C5208 004C5088 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C520C 004C508C 00000000 */   nop
     /* 3C5210 004C5090 39004010 */  beqz       $v0, .L004C5178
     /* 3C5214 004C5094 00000000 */   nop
@@ -584,7 +584,7 @@ glabel func_004C48D0
     /* 3C52B4 004C5134 3800248E */  lw         $a0, 0x38($s1)
     /* 3C52B8 004C5138 05008010 */  beqz       $a0, .L004C5150
     /* 3C52BC 004C513C 38002526 */   addiu     $a1, $s1, 0x38
-    /* 3C52C0 004C5140 74AE0B0C */  jal        func_002EB9D0
+    /* 3C52C0 004C5140 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3C52C4 004C5144 00000000 */   nop
     /* 3C52C8 004C5148 0B000010 */  b          .L004C5178
     /* 3C52CC 004C514C 00000000 */   nop

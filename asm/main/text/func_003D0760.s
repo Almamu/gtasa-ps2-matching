@@ -60,7 +60,7 @@ glabel func_003D0760
     /* 2D0994 003D0814 0800A0FF */  sd         $zero, 0x8($sp)
     /* 2D0998 003D0818 000061C6 */  lwc1       $f1, 0x0($s3)
     /* 2D099C 003D081C 140020C6 */  lwc1       $f0, 0x14($s1)
-    /* 2D09A0 003D0820 24080A0C */  jal        func_00282090
+    /* 2D09A0 003D0820 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 2D09A4 003D0824 010B0046 */   sub.s     $f12, $f1, $f0
     /* 2D09A8 003D0828 FF004330 */  andi       $v1, $v0, 0xFF
     /* 2D09AC 003D082C A2006010 */  beqz       $v1, .L003D0AB8
@@ -125,7 +125,7 @@ glabel func_003D0760
     /* 2D0A90 003D0910 000061C6 */  lwc1       $f1, 0x0($s3)
     /* 2D0A94 003D0914 02181446 */  mul.s      $f0, $f3, $f20
     /* 2D0A98 003D0918 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2D0A9C 003D091C D240150C */  jal        func_00550348
+    /* 2D0A9C 003D091C D240150C */  jal        rand
     /* 2D0AA0 003D0920 000060E6 */   swc1      $f0, 0x0($s3)
     /* 2D0AA4 003D0924 10270424 */  addiu      $a0, $zero, 0x2710
     /* 2D0AA8 003D0928 5139033C */  lui        $v1, (0x3951B717 >> 16)
@@ -141,7 +141,7 @@ glabel func_003D0760
     /* 2D0AD0 003D0950 A0108046 */  cvt.s.w    $f2, $f2
     /* 2D0AD4 003D0954 42080246 */  mul.s      $f1, $f1, $f2
     /* 2D0AD8 003D0958 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2D0ADC 003D095C D240150C */  jal        func_00550348
+    /* 2D0ADC 003D095C D240150C */  jal        rand
     /* 2D0AE0 003D0960 3001A0E7 */   swc1      $f0, 0x130($sp)
     /* 2D0AE4 003D0964 10270424 */  addiu      $a0, $zero, 0x2710
     /* 2D0AE8 003D0968 5139033C */  lui        $v1, (0x3951B717 >> 16)
@@ -157,7 +157,7 @@ glabel func_003D0760
     /* 2D0B10 003D0990 A0108046 */  cvt.s.w    $f2, $f2
     /* 2D0B14 003D0994 42080246 */  mul.s      $f1, $f1, $f2
     /* 2D0B18 003D0998 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2D0B1C 003D099C D240150C */  jal        func_00550348
+    /* 2D0B1C 003D099C D240150C */  jal        rand
     /* 2D0B20 003D09A0 000040E6 */   swc1      $f0, 0x0($s2)
     /* 2D0B24 003D09A4 10270424 */  addiu      $a0, $zero, 0x2710
     /* 2D0B28 003D09A8 5139033C */  lui        $v1, (0x3951B717 >> 16)

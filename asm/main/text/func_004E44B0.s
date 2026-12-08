@@ -18,7 +18,7 @@ glabel func_004E44B0
     /* 3E4644 004E44C4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E4648 004E44C8 180083AC */  sw         $v1, 0x18($a0)
     /* 3E464C 004E44CC 1C0085AC */  sw         $a1, 0x1C($a0)
-    /* 3E4650 004E44D0 D240150C */  jal        func_00550348
+    /* 3E4650 004E44D0 D240150C */  jal        rand
     /* 3E4654 004E44D4 200082A0 */   sb        $v0, 0x20($a0)
     /* 3E4658 004E44D8 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3E465C 004E44DC 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -42,7 +42,7 @@ glabel func_004E44B0
     /* 3E46A4 004E4524 00608344 */  mtc1       $v1, $f12
     /* 3E46A8 004E4528 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E46AC 004E452C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3E46B0 004E4530 F062100C */  jal        func_00418BC0
+    /* 3E46B0 004E4530 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3E46B4 004E4534 2D380000 */   daddu     $a3, $zero, $zero
   .L004E4538:
     /* 3E46B8 004E4538 1000BFDF */  ld         $ra, 0x10($sp)

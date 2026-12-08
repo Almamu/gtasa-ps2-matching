@@ -51,14 +51,14 @@ glabel func_004E6050
     /* 3E6268 004E60E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 3E626C 004E60EC 00608344 */  mtc1       $v1, $f12
     /* 3E6270 004E60F0 3F424534 */  ori        $a1, $v0, (0xF423F & 0xFFFF)
-    /* 3E6274 004E60F4 F062100C */  jal        func_00418BC0
+    /* 3E6274 004E60F4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3E6278 004E60F8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3E627C 004E60FC 06000010 */  b          .L004E6118
     /* 3E6280 004E6100 2000BFDF */   ld        $ra, 0x20($sp)
   .L004E6104:
     /* 3E6284 004E6104 2D202002 */  daddu      $a0, $s1, $zero
   .L004E6108:
-    /* 3E6288 004E6108 0098130C */  jal        func_004E6000
+    /* 3E6288 004E6108 0098130C */  jal        AbortIK__22CTaskComplexPassObjectFP4CPed
     /* 3E628C 004E610C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E6290 004E6110 2D100000 */  daddu      $v0, $zero, $zero
   .L004E6114:

@@ -32,7 +32,7 @@ glabel func_004934D0
     /* 39369C 0049351C 0C002726 */  addiu      $a3, $s1, 0xC
     /* 3936A0 00493520 3000A627 */  addiu      $a2, $sp, 0x30
     /* 3936A4 00493524 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3936A8 00493528 7440120C */  jal        func_004901D0
+    /* 3936A8 00493528 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 3936AC 0049352C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3936B0 00493530 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3936B4 00493534 5800A427 */  addiu      $a0, $sp, 0x58

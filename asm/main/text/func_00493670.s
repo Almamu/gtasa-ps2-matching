@@ -31,7 +31,7 @@ glabel func_00493670
     /* 393834 004936B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 393838 004936B8 2D286002 */  daddu      $a1, $s3, $zero
     /* 39383C 004936BC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 393840 004936C0 944F120C */  jal        func_00493E50
+    /* 393840 004936C0 944F120C */  jal        ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 393844 004936C4 2D380000 */   daddu     $a3, $zero, $zero
     /* 393848 004936C8 2B000010 */  b          .L00493778
     /* 39384C 004936CC 00000000 */   nop
@@ -61,7 +61,7 @@ glabel func_00493670
     /* 3938A4 00493724 6000A627 */  addiu      $a2, $sp, 0x60
     /* 3938A8 00493728 0C002726 */  addiu      $a3, $s1, 0xC
     /* 3938AC 0049372C FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3938B0 00493730 7440120C */  jal        func_004901D0
+    /* 3938B0 00493730 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 3938B4 00493734 2D480000 */   daddu     $t1, $zero, $zero
     /* 3938B8 00493738 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3938BC 0049373C 9800A427 */  addiu      $a0, $sp, 0x98

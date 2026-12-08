@@ -18,14 +18,14 @@ glabel func_00522AE0
     /* 422C74 00522AF4 2D900000 */  daddu      $s2, $zero, $zero
     /* 422C78 00522AF8 0000B07F */  sq         $s0, 0x0($sp)
     /* 422C7C 00522AFC 2D880000 */  daddu      $s1, $zero, $zero
-    /* 422C80 00522B00 340A8697 */  lhu        $a2, %gp_rel(D_0066BC24)($gp)
+    /* 422C80 00522B00 340A8697 */  lhu        $a2, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 422C84 00522B04 2A080600 */  slt        $at, $zero, $a2
     /* 422C88 00522B08 23002010 */  beqz       $at, .L00522B98
     /* 422C8C 00522B0C 2D800000 */   daddu     $s0, $zero, $zero
-    /* 422C90 00522B10 7B00073C */  lui        $a3, %hi(D_007B7900)
-    /* 422C94 00522B14 0079E724 */  addiu      $a3, $a3, %lo(D_007B7900)
-    /* 422C98 00522B18 7C00033C */  lui        $v1, %hi(D_007BA8F0)
-    /* 422C9C 00522B1C F0A86324 */  addiu      $v1, $v1, %lo(D_007BA8F0)
+    /* 422C90 00522B10 7B00073C */  lui        $a3, %hi(NavigationZoneArray__9CTheZones)
+    /* 422C94 00522B14 0079E724 */  addiu      $a3, $a3, %lo(NavigationZoneArray__9CTheZones)
+    /* 422C98 00522B18 7C00033C */  lui        $v1, %hi(ZoneInfoArray__9CTheZones)
+    /* 422C9C 00522B1C F0A86324 */  addiu      $v1, $v1, %lo(ZoneInfoArray__9CTheZones)
   .L00522B20:
     /* 422CA0 00522B20 1C00E294 */  lhu        $v0, 0x1C($a3)
     /* 422CA4 00522B24 18004010 */  beqz       $v0, .L00522B88
@@ -64,7 +64,7 @@ glabel func_00522AE0
   .L00522B98:
     /* 422D18 00522B98 EC000424 */  addiu      $a0, $zero, 0xEC
     /* 422D1C 00522B9C 00009244 */  mtc1       $s2, $f0
-    /* 422D20 00522BA0 004C0B0C */  jal        func_002D3000
+    /* 422D20 00522BA0 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 422D24 00522BA4 20038046 */   cvt.s.w   $f12, $f0
     /* 422D28 00522BA8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 422D2C 00522BAC ED000424 */   addiu     $a0, $zero, 0xED
@@ -81,7 +81,7 @@ glabel func_00522AE0
     /* 422D54 00522BD4 00000000 */   nop
   .L00522BD8:
     /* 422D58 00522BD8 06030046 */  mov.s      $f12, $f0
-    /* 422D5C 00522BDC 004C0B0C */  jal        func_002D3000
+    /* 422D5C 00522BDC 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 422D60 00522BE0 ED000424 */   addiu     $a0, $zero, 0xED
     /* 422D64 00522BE4 21185102 */  addu       $v1, $s2, $s1
     /* 422D68 00522BE8 21180302 */  addu       $v1, $s0, $v1

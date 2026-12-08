@@ -27,7 +27,7 @@ glabel func_001678B0
     /* 67A68 001678E8 C8FB050C */  jal        func_0017EF20
     /* 67A6C 001678EC 2D284002 */   daddu     $a1, $s2, $zero
     /* 67A70 001678F0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 67A74 001678F4 80AE090C */  jal        func_0026BA00
+    /* 67A74 001678F4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 67A78 001678F8 01000424 */   addiu     $a0, $zero, 0x1
     /* 67A7C 001678FC 6804448E */  lw         $a0, 0x468($s2)
     /* 67A80 00167900 06008010 */  beqz       $a0, .L0016791C
@@ -62,7 +62,7 @@ glabel func_001678B0
     /* 67AE4 00167964 9804448E */  lw         $a0, 0x498($s2)
     /* 67AE8 00167968 04008010 */  beqz       $a0, .L0016797C
     /* 67AEC 0016796C 00000000 */   nop
-    /* 67AF0 00167970 187A0A0C */  jal        func_0029E860
+    /* 67AF0 00167970 187A0A0C */  jal        Extinguish__5CFireFv
     /* 67AF4 00167974 00000000 */   nop
     /* 67AF8 00167978 980440AE */  sw         $zero, 0x498($s2)
   .L0016797C:
@@ -114,36 +114,36 @@ glabel func_001678B0
   .L00167A28:
     /* 67BA8 00167A28 B405458E */  lw         $a1, 0x5B4($s2)
     /* 67BAC 00167A2C 0400A010 */  beqz       $a1, .L00167A40
-    /* 67BB0 00167A30 8400043C */   lui       $a0, %hi(D_0083E660)
-    /* 67BB4 00167A34 A0520F0C */  jal        func_003D4A80
-    /* 67BB8 00167A38 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 67BB0 00167A30 8400043C */   lui       $a0, %hi(g_fxMan)
+    /* 67BB4 00167A34 A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 67BB8 00167A38 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 67BBC 00167A3C B40540AE */  sw         $zero, 0x5B4($s2)
   .L00167A40:
     /* 67BC0 00167A40 B805458E */  lw         $a1, 0x5B8($s2)
     /* 67BC4 00167A44 0400A010 */  beqz       $a1, .L00167A58
-    /* 67BC8 00167A48 8400043C */   lui       $a0, %hi(D_0083E660)
-    /* 67BCC 00167A4C A0520F0C */  jal        func_003D4A80
-    /* 67BD0 00167A50 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 67BC8 00167A48 8400043C */   lui       $a0, %hi(g_fxMan)
+    /* 67BCC 00167A4C A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 67BD0 00167A50 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 67BD4 00167A54 B80540AE */  sw         $zero, 0x5B8($s2)
   .L00167A58:
     /* 67BD8 00167A58 BC05458E */  lw         $a1, 0x5BC($s2)
     /* 67BDC 00167A5C 0600A010 */  beqz       $a1, .L00167A78
     /* 67BE0 00167A60 2D204002 */   daddu     $a0, $s2, $zero
-    /* 67BE4 00167A64 8400043C */  lui        $a0, %hi(D_0083E660)
-    /* 67BE8 00167A68 A0520F0C */  jal        func_003D4A80
-    /* 67BEC 00167A6C 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 67BE4 00167A64 8400043C */  lui        $a0, %hi(g_fxMan)
+    /* 67BE8 00167A68 A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 67BEC 00167A6C 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 67BF0 00167A70 BC0540AE */  sw         $zero, 0x5BC($s2)
     /* 67BF4 00167A74 2D204002 */  daddu      $a0, $s2, $zero
   .L00167A78:
     /* 67BF8 00167A78 80A3050C */  jal        func_00168E00
     /* 67BFC 00167A7C 00000000 */   nop
-    /* 67C00 00167A80 A8BB0E0C */  jal        func_003AEEA0
+    /* 67C00 00167A80 A8BB0E0C */  jal        FindRope__6CRopesFUi
     /* 67C04 00167A84 1D004426 */   addiu     $a0, $s2, 0x1D
     /* 67C08 00167A88 06004004 */  bltz       $v0, .L00167AA4
     /* 67C0C 00167A8C 28030424 */   addiu     $a0, $zero, 0x328
-    /* 67C10 00167A90 8300033C */  lui        $v1, %hi(D_0082B460)
+    /* 67C10 00167A90 8300033C */  lui        $v1, %hi(aRopes__6CRopes)
     /* 67C14 00167A94 18104400 */  mult       $v0, $v0, $a0
-    /* 67C18 00167A98 60B46324 */  addiu      $v1, $v1, %lo(D_0082B460)
+    /* 67C18 00167A98 60B46324 */  addiu      $v1, $v1, %lo(aRopes__6CRopes)
     /* 67C1C 00167A9C F8B90E0C */  jal        func_003AE7E0
     /* 67C20 00167AA0 21206200 */   addu      $a0, $v1, $v0
   .L00167AA4:

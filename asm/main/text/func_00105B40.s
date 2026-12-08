@@ -13,9 +13,9 @@ glabel func_00105B40
     /* 5CC0 00105B40 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 5CC4 00105B44 1000BFFF */  sd         $ra, 0x10($sp)
     /* 5CC8 00105B48 0000B07F */  sq         $s0, 0x0($sp)
-    /* 5CCC 00105B4C C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* 5CCC 00105B4C C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 5CD0 00105B50 21108200 */  addu       $v0, $a0, $v0
-    /* 5CD4 00105B54 D408040C */  jal        func_00102350
+    /* 5CD4 00105B54 D408040C */  jal        RpAnimBlendClumpIsInitialized__FP7RpClump
     /* 5CD8 00105B58 0000508C */   lw        $s0, 0x0($v0)
     /* 5CDC 00105B5C 03004010 */  beqz       $v0, .L00105B6C
     /* 5CE0 00105B60 00000000 */   nop

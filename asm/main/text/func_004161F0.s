@@ -26,7 +26,7 @@ glabel func_004161F0
     /* 3163A4 00416224 00608344 */  mtc1       $v1, $f12
     /* 3163A8 00416228 2D280000 */  daddu      $a1, $zero, $zero
     /* 3163AC 0041622C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 3163B0 00416230 F062100C */  jal        func_00418BC0
+    /* 3163B0 00416230 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3163B4 00416234 2D380000 */   daddu     $a3, $zero, $zero
   .L00416238:
     /* 3163B8 00416238 0000BFDF */  ld         $ra, 0x0($sp)

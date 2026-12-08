@@ -23,7 +23,7 @@ glabel func_00445970
     /* 345B18 00445998 2D200002 */  daddu      $a0, $s0, $zero
     /* 345B1C 0044599C 4A000524 */  addiu      $a1, $zero, 0x4A
     /* 345B20 004459A0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 345B24 004459A4 48B00B0C */  jal        func_002EC120
+    /* 345B24 004459A4 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 345B28 004459A8 2D480000 */   daddu     $t1, $zero, $zero
     /* 345B2C 004459AC 1800048E */  lw         $a0, 0x18($s0)
     /* 345B30 004459B0 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -47,7 +47,7 @@ glabel func_00445970
     /* 345B78 004459F8 6804A48C */  lw         $a0, 0x468($a1)
     /* 345B7C 004459FC 1E008010 */  beqz       $a0, .L00445A78
     /* 345B80 00445A00 00000000 */   nop
-    /* 345B84 00445A04 1073060C */  jal        func_0019CC40
+    /* 345B84 00445A04 1073060C */  jal        IsPlayer__4CPedCFv
     /* 345B88 00445A08 00000000 */   nop
     /* 345B8C 00445A0C 1A004010 */  beqz       $v0, .L00445A78
     /* 345B90 00445A10 00000000 */   nop
@@ -56,26 +56,26 @@ glabel func_00445970
     /* 345B9C 00445A1C 04001126 */   addiu     $s1, $s0, 0x4
     /* 345BA0 00445A20 30005124 */  addiu      $s1, $v0, 0x30
   .L00445A24:
-    /* 345BA4 00445A24 5C90090C */  jal        func_00264170
+    /* 345BA4 00445A24 5C90090C */  jal        FindPlayerWanted__Fi
     /* 345BA8 00445A28 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 345BAC 00445A2C 2D204000 */  daddu      $a0, $v0, $zero
     /* 345BB0 00445A30 2D302002 */  daddu      $a2, $s1, $zero
     /* 345BB4 00445A34 08000524 */  addiu      $a1, $zero, 0x8
     /* 345BB8 00445A38 2D380002 */  daddu      $a3, $s0, $zero
-    /* 345BBC 00445A3C 98F0090C */  jal        func_0027C260
+    /* 345BBC 00445A3C 98F0090C */  jal        RegisterCrime_Immediately__7CWantedF10eCrimeTypeRC7CVectorib
     /* 345BC0 00445A40 2D400000 */   daddu     $t0, $zero, $zero
     /* 345BC4 00445A44 1400028E */  lw         $v0, 0x14($s0)
     /* 345BC8 00445A48 02004010 */  beqz       $v0, .L00445A54
     /* 345BCC 00445A4C 04001126 */   addiu     $s1, $s0, 0x4
     /* 345BD0 00445A50 30005124 */  addiu      $s1, $v0, 0x30
   .L00445A54:
-    /* 345BD4 00445A54 5C90090C */  jal        func_00264170
+    /* 345BD4 00445A54 5C90090C */  jal        FindPlayerWanted__Fi
     /* 345BD8 00445A58 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 345BDC 00445A5C 2D302002 */  daddu      $a2, $s1, $zero
     /* 345BE0 00445A60 2D380002 */  daddu      $a3, $s0, $zero
     /* 345BE4 00445A64 2D204000 */  daddu      $a0, $v0, $zero
     /* 345BE8 00445A68 09000524 */  addiu      $a1, $zero, 0x9
-    /* 345BEC 00445A6C 98F0090C */  jal        func_0027C260
+    /* 345BEC 00445A6C 98F0090C */  jal        RegisterCrime_Immediately__7CWantedF10eCrimeTypeRC7CVectorib
     /* 345BF0 00445A70 2D400000 */   daddu     $t0, $zero, $zero
     /* 345BF4 00445A74 00000000 */  nop
   .L00445A78:

@@ -12,7 +12,7 @@ nonmatching func_00500A00, 0x138
 glabel func_00500A00
     /* 400B80 00500A00 000080AC */  sw         $zero, 0x0($a0)
     /* 400B84 00500A04 7000063C */  lui        $a2, %hi(D_006FDE50)
-    /* 400B88 00500A08 E8048597 */  lhu        $a1, %gp_rel(D_0066B6D8)($gp)
+    /* 400B88 00500A08 E8048597 */  lhu        $a1, %gp_rel(NumberOfEntriesInSwitchTable__11CTheScripts)($gp)
     /* 400B8C 00500A0C 2D580000 */  daddu      $t3, $zero, $zero
     /* 400B90 00500A10 2D180000 */  daddu      $v1, $zero, $zero
     /* 400B94 00500A14 50DEC624 */  addiu      $a2, $a2, %lo(D_006FDE50)
@@ -28,7 +28,7 @@ glabel func_00500A00
     /* 400BB8 00500A38 43280500 */  sra        $a1, $a1, 1
   .L00500A3C:
     /* 400BBC 00500A3C FF00A730 */  andi       $a3, $a1, 0xFF
-    /* 400BC0 00500A40 DC04888F */  lw         $t0, %gp_rel(D_0066B6CC)($gp)
+    /* 400BC0 00500A40 DC04888F */  lw         $t0, %gp_rel(ValueToCheckInSwitchStatement__11CTheScripts)($gp)
     /* 400BC4 00500A44 C0280700 */  sll        $a1, $a3, 3
     /* 400BC8 00500A48 2148C500 */  addu       $t1, $a2, $a1
     /* 400BCC 00500A4C 0000258D */  lw         $a1, 0x0($t1)
@@ -64,7 +64,7 @@ glabel func_00500A00
     /* 400C34 00500AB4 C0400500 */  sll        $t0, $a1, 3
     /* 400C38 00500AB8 50DEC624 */  addiu      $a2, $a2, %lo(D_006FDE50)
     /* 400C3C 00500ABC 2128C800 */  addu       $a1, $a2, $t0
-    /* 400C40 00500AC0 DC04878F */  lw         $a3, %gp_rel(D_0066B6CC)($gp)
+    /* 400C40 00500AC0 DC04878F */  lw         $a3, %gp_rel(ValueToCheckInSwitchStatement__11CTheScripts)($gp)
     /* 400C44 00500AC4 0000A58C */  lw         $a1, 0x0($a1)
     /* 400C48 00500AC8 0700E514 */  bne        $a3, $a1, .L00500AE8
     /* 400C4C 00500ACC 00000000 */   nop
@@ -88,15 +88,15 @@ glabel func_00500A00
     /* 400C90 00500B10 03000010 */  b          .L00500B20
     /* 400C94 00500B14 000083AC */   sw        $v1, 0x0($a0)
   .L00500B18:
-    /* 400C98 00500B18 E404838F */  lw         $v1, %gp_rel(D_0066B6D4)($gp)
+    /* 400C98 00500B18 E404838F */  lw         $v1, %gp_rel(SwitchDefaultAddress__11CTheScripts)($gp)
     /* 400C9C 00500B1C 000083AC */  sw         $v1, 0x0($a0)
   .L00500B20:
-    /* 400CA0 00500B20 D80480A7 */  sh         $zero, %gp_rel(D_0066B6C8)($gp)
-    /* 400CA4 00500B24 DC0480AF */  sw         $zero, %gp_rel(D_0066B6CC)($gp)
-    /* 400CA8 00500B28 E00480A3 */  sb         $zero, %gp_rel(D_0066B6D0)($gp)
-    /* 400CAC 00500B2C E40480AF */  sw         $zero, %gp_rel(D_0066B6D4)($gp)
+    /* 400CA0 00500B20 D80480A7 */  sh         $zero, %gp_rel(NumberOfEntriesStillToReadForSwitch__11CTheScripts)($gp)
+    /* 400CA4 00500B24 DC0480AF */  sw         $zero, %gp_rel(ValueToCheckInSwitchStatement__11CTheScripts)($gp)
+    /* 400CA8 00500B28 E00480A3 */  sb         $zero, %gp_rel(SwitchDefaultExists__11CTheScripts)($gp)
+    /* 400CAC 00500B2C E40480AF */  sw         $zero, %gp_rel(SwitchDefaultAddress__11CTheScripts)($gp)
     /* 400CB0 00500B30 0800E003 */  jr         $ra
-    /* 400CB4 00500B34 E80480A7 */   sh        $zero, %gp_rel(D_0066B6D8)($gp)
+    /* 400CB4 00500B34 E80480A7 */   sh        $zero, %gp_rel(NumberOfEntriesInSwitchTable__11CTheScripts)($gp)
 endlabel func_00500A00
     /* 400CB8 00500B38 00000000 */  nop
     /* 400CBC 00500B3C 00000000 */  nop

@@ -12,9 +12,9 @@ nonmatching func_002E3E10, 0xA0
 glabel func_002E3E10
     /* 1E3F90 002E3E10 3C340400 */  dsll32     $a2, $a0, 16
     /* 1E3F94 002E3E14 3F340600 */  dsra32     $a2, $a2, 16
-    /* 1E3F98 002E3E18 8100043C */  lui        $a0, %hi(D_0080AF90)
+    /* 1E3F98 002E3E18 8100043C */  lui        $a0, %hi(aGarages__8CGarages)
     /* 1E3F9C 002E3E1C C0180600 */  sll        $v1, $a2, 3
-    /* 1E3FA0 002E3E20 90AF8424 */  addiu      $a0, $a0, %lo(D_0080AF90)
+    /* 1E3FA0 002E3E20 90AF8424 */  addiu      $a0, $a0, %lo(aGarages__8CGarages)
     /* 1E3FA4 002E3E24 21386600 */  addu       $a3, $v1, $a2
     /* 1E3FA8 002E3E28 80300700 */  sll        $a2, $a3, 2
     /* 1E3FAC 002E3E2C 2B000324 */  addiu      $v1, $zero, 0x2B

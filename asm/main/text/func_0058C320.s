@@ -13,7 +13,7 @@ glabel func_0058C320
     /* 48C4A0 0058C320 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 48C4A4 0058C324 1000BFFF */  sd         $ra, 0x10($sp)
     /* 48C4A8 0058C328 0000B07F */  sq         $s0, 0x0($sp)
-    /* 48C4AC 0058C32C F4AC040C */  jal        func_0012B3D0
+    /* 48C4AC 0058C32C F4AC040C */  jal        __ct__12CBoundingBoxFv
     /* 48C4B0 0058C330 2D808000 */   daddu     $s0, $a0, $zero
     /* 48C4B4 0058C334 2D100002 */  daddu      $v0, $s0, $zero
     /* 48C4B8 0058C338 1000BFDF */  ld         $ra, 0x10($sp)

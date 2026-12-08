@@ -26,7 +26,7 @@ glabel func_004268C0
     /* 326A74 004268F4 9804828C */  lw         $v0, 0x498($a0)
     /* 326A78 004268F8 09004014 */  bnez       $v0, .L00426920
     /* 326A7C 004268FC 00000000 */   nop
-    /* 326A80 00426900 7C05110C */  jal        func_004415F0
+    /* 326A80 00426900 7C05110C */  jal        IsVehicleHealthy__13CCarEnterExitFRC8CVehicle
     /* 326A84 00426904 00000000 */   nop
     /* 326A88 00426908 06004010 */  beqz       $v0, .L00426924
     /* 326A8C 0042690C 2D204002 */   daddu     $a0, $s2, $zero
@@ -89,7 +89,7 @@ glabel func_004268C0
     /* 326B5C 004269DC 00000000 */   nop
     /* 326B60 004269E0 1F000012 */  beqz       $s0, .L00426A60
     /* 326B64 004269E4 08000426 */   addiu     $a0, $s0, 0x8
-    /* 326B68 004269E8 583A120C */  jal        func_0048E960
+    /* 326B68 004269E8 583A120C */  jal        IsLeader__19CPedGroupMembershipCFPC4CPed
     /* 326B6C 004269EC 2D282002 */   daddu     $a1, $s1, $zero
     /* 326B70 004269F0 1B004010 */  beqz       $v0, .L00426A60
     /* 326B74 004269F4 18000424 */   addiu     $a0, $zero, 0x18
@@ -107,7 +107,7 @@ glabel func_004268C0
     /* 326BA4 00426A24 1400848E */  lw         $a0, 0x14($s4)
     /* 326BA8 00426A28 03008010 */  beqz       $a0, .L00426A38
     /* 326BAC 00426A2C 14008526 */   addiu     $a1, $s4, 0x14
-    /* 326BB0 00426A30 74AE0B0C */  jal        func_002EB9D0
+    /* 326BB0 00426A30 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 326BB4 00426A34 00000000 */   nop
   .L00426A38:
     /* 326BB8 00426A38 2D308002 */  daddu      $a2, $s4, $zero

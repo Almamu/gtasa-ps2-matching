@@ -10,9 +10,9 @@
 nonmatching func_0030B980, 0x264
 
 glabel func_0030B980
-    /* 20BB00 0030B980 6B00043C */  lui        $a0, %hi(D_006B20F0)
+    /* 20BB00 0030B980 6B00043C */  lui        $a0, %hi(ScriptSpace__11CTheScripts)
     /* 20BB04 0030B984 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 20BB08 0030B988 F0208424 */  addiu      $a0, $a0, %lo(D_006B20F0)
+    /* 20BB08 0030B988 F0208424 */  addiu      $a0, $a0, %lo(ScriptSpace__11CTheScripts)
     /* 20BB0C 0030B98C 0E00A327 */  addiu      $v1, $sp, 0xE
     /* 20BB10 0030B990 00008880 */  lb         $t0, 0x0($a0)
     /* 20BB14 0030B994 000068A0 */  sb         $t0, 0x0($v1)
@@ -45,9 +45,9 @@ glabel func_0030B980
     /* 20BB80 0030BA00 0300C9A0 */  sb         $t1, 0x3($a2)
     /* 20BB84 0030BA04 04008424 */  addiu      $a0, $a0, 0x4
     /* 20BB88 0030BA08 00008580 */  lb         $a1, 0x0($a0)
-    /* 20BB8C 0030BA0C 6B00033C */  lui        $v1, %hi(D_006B20F0)
+    /* 20BB8C 0030BA0C 6B00033C */  lui        $v1, %hi(ScriptSpace__11CTheScripts)
     /* 20BB90 0030BA10 0400A78F */  lw         $a3, 0x4($sp)
-    /* 20BB94 0030BA14 F0206324 */  addiu      $v1, $v1, %lo(D_006B20F0)
+    /* 20BB94 0030BA14 F0206324 */  addiu      $v1, $v1, %lo(ScriptSpace__11CTheScripts)
     /* 20BB98 0030BA18 0C00A627 */  addiu      $a2, $sp, 0xC
     /* 20BB9C 0030BA1C 3C2E0500 */  dsll32     $a1, $a1, 24
     /* 20BBA0 0030BA20 01008424 */  addiu      $a0, $a0, 0x1
@@ -110,17 +110,17 @@ glabel func_0030B980
     /* 20BC84 0030BB04 0800A527 */  addiu      $a1, $sp, 0x8
     /* 20BC88 0030BB08 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 20BC8C 0030BB0C 3F1C0300 */  dsra32     $v1, $v1, 16
-    /* 20BC90 0030BB10 2C0483A7 */  sh         $v1, %gp_rel(D_0066B61C)($gp)
+    /* 20BC90 0030BB10 2C0483A7 */  sh         $v1, %gp_rel(NumberOfUsedObjects__11CTheScripts)($gp)
     /* 20BC94 0030BB14 00008880 */  lb         $t0, 0x0($a0)
     /* 20BC98 0030BB18 0000A8A0 */  sb         $t0, 0x0($a1)
     /* 20BC9C 0030BB1C 01008980 */  lb         $t1, 0x1($a0)
     /* 20BCA0 0030BB20 0100A9A0 */  sb         $t1, 0x1($a1)
     /* 20BCA4 0030BB24 6F00073C */  lui        $a3, %hi(D_006F68B8)
     /* 20BCA8 0030BB28 0800A587 */  lh         $a1, 0x8($sp)
-    /* 20BCAC 0030BB2C 6F00093C */  lui        $t1, %hi(D_006F68A0)
+    /* 20BCAC 0030BB2C 6F00093C */  lui        $t1, %hi(UsedObjectArray__11CTheScripts)
     /* 20BCB0 0030BB30 02008424 */  addiu      $a0, $a0, 0x2
     /* 20BCB4 0030BB34 2D180000 */  daddu      $v1, $zero, $zero
-    /* 20BCB8 0030BB38 A0682925 */  addiu      $t1, $t1, %lo(D_006F68A0)
+    /* 20BCB8 0030BB38 A0682925 */  addiu      $t1, $t1, %lo(UsedObjectArray__11CTheScripts)
     /* 20BCBC 0030BB3C B868E724 */  addiu      $a3, $a3, %lo(D_006F68B8)
     /* 20BCC0 0030BB40 3C2C0500 */  dsll32     $a1, $a1, 16
     /* 20BCC4 0030BB44 3F2C0500 */  dsra32     $a1, $a1, 16
@@ -160,7 +160,7 @@ glabel func_0030B980
     /* 20BD40 0030BBC0 2128E500 */  addu       $a1, $a3, $a1
     /* 20BD44 0030BBC4 0000A0AC */  sw         $zero, 0x0($a1)
   .L0030BBC8:
-    /* 20BD48 0030BBC8 2C048597 */  lhu        $a1, %gp_rel(D_0066B61C)($gp)
+    /* 20BD48 0030BBC8 2C048597 */  lhu        $a1, %gp_rel(NumberOfUsedObjects__11CTheScripts)($gp)
     /* 20BD4C 0030BBCC FFFF6630 */  andi       $a2, $v1, 0xFFFF
     /* 20BD50 0030BBD0 2A28C500 */  slt        $a1, $a2, $a1
     /* 20BD54 0030BBD4 E0FFA014 */  bnez       $a1, .L0030BB58

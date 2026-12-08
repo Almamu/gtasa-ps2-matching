@@ -23,14 +23,14 @@ glabel func_003CC2D0
     /* 2CC478 003CC2F8 2000B27F */  sq         $s2, 0x20($sp)
     /* 2CC47C 003CC2FC 1000B17F */  sq         $s1, 0x10($sp)
     /* 2CC480 003CC300 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2CC484 003CC304 20500F0C */  jal        func_003D4080
+    /* 2CC484 003CC304 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2CC488 003CC308 2D80A000 */   daddu     $s0, $a1, $zero
     /* 2CC48C 003CC30C 94024010 */  beqz       $v0, .L003CCD60
     /* 2CC490 003CC310 00000000 */   nop
     /* 2CC494 003CC314 0C00A28E */  lw         $v0, 0xC($s5)
     /* 2CC498 003CC318 2000A426 */  addiu      $a0, $s5, 0x20
     /* 2CC49C 003CC31C 0000428C */  lw         $v0, 0x0($v0)
-    /* 2CC4A0 003CC320 20500F0C */  jal        func_003D4080
+    /* 2CC4A0 003CC320 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2CC4A4 003CC324 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 2CC4A8 003CC328 8D024010 */  beqz       $v0, .L003CCD60
     /* 2CC4AC 003CC32C 00000000 */   nop

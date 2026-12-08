@@ -12,7 +12,7 @@ nonmatching func_0041ECE0, 0x38
 glabel func_0041ECE0
     /* 31EE60 0041ECE0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 31EE64 0041ECE4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 31EE68 0041ECE8 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 31EE68 0041ECE8 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 31EE6C 0041ECEC A88580C7 */  lwc1       $f0, %gp_rel(D_00663798)($gp)
     /* 31EE70 0041ECF0 34080046 */  c.lt.s     $f1, $f0
     /* 31EE74 0041ECF4 05000145 */  bc1t       .L0041ED0C

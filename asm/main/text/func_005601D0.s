@@ -21,7 +21,7 @@ glabel func_005601D0
   .L005601F0:
     /* 460370 005601F0 2409918F */  lw         $s1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 460374 005601F4 B80B0424 */  addiu      $a0, $zero, 0xBB8
-    /* 460378 005601F8 2C65150C */  jal        func_005594B0
+    /* 460378 005601F8 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 46037C 005601FC 581B0524 */   addiu     $a1, $zero, 0x1B58
     /* 460380 00560200 01004326 */  addiu      $v1, $s2, 0x1
     /* 460384 00560204 21202202 */  addu       $a0, $s1, $v0

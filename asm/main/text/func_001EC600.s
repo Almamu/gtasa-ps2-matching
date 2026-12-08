@@ -130,7 +130,7 @@ glabel func_001EC600
     /* EC944 001EC7C4 07030046 */  neg.s      $f12, $f0
     /* EC948 001EC7C8 000041C4 */  lwc1       $f1, 0x0($v0)
     /* EC94C 001EC7CC 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* EC950 001EC7D0 0AED140C */  jal        func_0053B428
+    /* EC950 001EC7D0 0AED140C */  jal        atan2f
     /* EC954 001EC7D4 410B0046 */   sub.s     $f13, $f1, $f0
     /* EC958 001EC7D8 3443043C */  lui        $a0, (0x43340000 >> 16)
     /* EC95C 001EC7DC 4940033C */  lui        $v1, (0x40490FDB >> 16)

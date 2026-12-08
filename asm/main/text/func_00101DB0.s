@@ -16,7 +16,7 @@ glabel func_00101DB0
     /* 1F3C 00101DBC 0000B07F */  sq         $s0, 0x0($sp)
     /* 1F40 00101DC0 2D888000 */  daddu      $s1, $a0, $zero
     /* 1F44 00101DC4 1000848C */  lw         $a0, 0x10($a0)
-    /* 1F48 00101DC8 CC47040C */  jal        func_00111F30
+    /* 1F48 00101DC8 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 1F4C 00101DCC 2D80A000 */   daddu     $s0, $a1, $zero
     /* 1F50 00101DD0 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1F54 00101DD4 2D204000 */   daddu     $a0, $v0, $zero

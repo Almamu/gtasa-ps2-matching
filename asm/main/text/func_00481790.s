@@ -14,11 +14,11 @@ glabel func_00481790
     /* 381914 00481794 1000BFFF */  sd         $ra, 0x10($sp)
     /* 381918 00481798 0000B07F */  sq         $s0, 0x0($sp)
     /* 38191C 0048179C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 381920 004817A0 1073060C */  jal        func_0019CC40
+    /* 381920 004817A0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 381924 004817A4 0000848C */   lw        $a0, 0x0($a0)
     /* 381928 004817A8 0F004010 */  beqz       $v0, .L004817E8
     /* 38192C 004817AC 04000426 */   addiu     $a0, $s0, 0x4
-    /* 381930 004817B0 F47E110C */  jal        func_0045FBD0
+    /* 381930 004817B0 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 381934 004817B4 00000000 */   nop
     /* 381938 004817B8 2D804000 */  daddu      $s0, $v0, $zero
     /* 38193C 004817BC 0A000012 */  beqz       $s0, .L004817E8

@@ -295,7 +295,7 @@ glabel func_003BEC60
     /* 2BF204 003BF084 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 2BF208 003BF088 2D804000 */  daddu      $s0, $v0, $zero
     /* 2BF20C 003BF08C 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 2BF210 003BF090 E83A040C */  jal        func_0010EBA0
+    /* 2BF210 003BF090 E83A040C */  jal        __dt__7CMatrixFv
     /* 2BF214 003BF094 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2BF218 003BF098 43010010 */  b          .L003BF5A8
     /* 2BF21C 003BF09C 2D100002 */   daddu     $v0, $s0, $zero
@@ -493,7 +493,7 @@ glabel func_003BEC60
     /* 2BF4E4 003BF364 1C008DC6 */  lwc1       $f13, 0x1C($s4)
     /* 2BF4E8 003BF368 D000A627 */  addiu      $a2, $sp, 0xD0
     /* 2BF4EC 003BF36C 24008EC6 */  lwc1       $f14, 0x24($s4)
-    /* 2BF4F0 003BF370 B44F110C */  jal        func_00453ED0
+    /* 2BF4F0 003BF370 B44F110C */  jal        SetTarget__27CTaskComplexFollowNodeRouteFPC4CPedRC7CVectorfffb
     /* 2BF4F4 003BF374 2D380000 */   daddu     $a3, $zero, $zero
     /* 2BF4F8 003BF378 55000010 */  b          .L003BF4D0
     /* 2BF4FC 003BF37C 00000000 */   nop
@@ -598,18 +598,18 @@ glabel func_003BEC60
     /* 2BF66C 003BF4EC 07006330 */  andi       $v1, $v1, 0x7
     /* 2BF670 003BF4F0 2B006214 */  bne        $v1, $v0, .L003BF5A0
     /* 2BF674 003BF4F4 00000000 */   nop
-    /* 2BF678 003BF4F8 1073060C */  jal        func_0019CC40
+    /* 2BF678 003BF4F8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2BF67C 003BF4FC 00000000 */   nop
     /* 2BF680 003BF500 27004010 */  beqz       $v0, .L003BF5A0
     /* 2BF684 003BF504 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 2BF688 003BF508 4C90090C */  jal        func_00264130
+    /* 2BF688 003BF508 4C90090C */  jal        FindPlayerPed__Fi
     /* 2BF68C 003BF50C 00000000 */   nop
     /* 2BF690 003BF510 B804448C */  lw         $a0, 0x4B8($v0)
     /* 2BF694 003BF514 D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 2BF698 003BF518 2D286002 */  daddu      $a1, $s3, $zero
     /* 2BF69C 003BF51C 3800848C */  lw         $a0, 0x38($a0)
-    /* 2BF6A0 003BF520 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 2BF6A4 003BF524 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 2BF6A0 003BF520 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 2BF6A4 003BF524 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 2BF6A8 003BF528 18188300 */  mult       $v1, $a0, $v1
     /* 2BF6AC 003BF52C 21104300 */  addu       $v0, $v0, $v1
     /* 2BF6B0 003BF530 743A120C */  jal        func_0048E9D0
@@ -639,7 +639,7 @@ glabel func_003BEC60
     /* 2BF70C 003BF58C 2D300000 */  daddu      $a2, $zero, $zero
     /* 2BF710 003BF590 2D380000 */  daddu      $a3, $zero, $zero
     /* 2BF714 003BF594 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2BF718 003BF598 48B00B0C */  jal        func_002EC120
+    /* 2BF718 003BF598 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2BF71C 003BF59C 2D480000 */   daddu     $t1, $zero, $zero
   .L003BF5A0:
     /* 2BF720 003BF5A0 2D104002 */  daddu      $v0, $s2, $zero

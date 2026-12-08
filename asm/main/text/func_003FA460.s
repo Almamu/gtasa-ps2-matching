@@ -14,7 +14,7 @@ glabel func_003FA460
     /* 2FA5E4 003FA464 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2FA5E8 003FA468 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FA5EC 003FA46C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2FA5F0 003FA470 1073060C */  jal        func_0019CC40
+    /* 2FA5F0 003FA470 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2FA5F4 003FA474 0000848C */   lw        $a0, 0x0($a0)
     /* 2FA5F8 003FA478 12004010 */  beqz       $v0, .L003FA4C4
     /* 2FA5FC 003FA47C 0C000424 */   addiu     $a0, $zero, 0xC

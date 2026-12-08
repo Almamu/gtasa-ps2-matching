@@ -14,10 +14,10 @@ glabel func_0019FC40
     /* 9FDC4 0019FC44 0000BFFF */  sd         $ra, 0x0($sp)
     /* 9FDC8 0019FC48 8006040C */  jal        func_00101A00
     /* 9FDCC 0019FC4C 90020424 */   addiu     $a0, $zero, 0x290
-    /* 9FDD0 0019FC50 1A00053C */  lui        $a1, %hi(func_0019FD10)
+    /* 9FDD0 0019FC50 1A00053C */  lui        $a1, %hi(__ct__8CPedTypeFv)
     /* 9FDD4 0019FC54 1A00063C */  lui        $a2, %hi(func_0019FCC0)
     /* 9FDD8 0019FC58 2D204000 */  daddu      $a0, $v0, $zero
-    /* 9FDDC 0019FC5C 10FDA524 */  addiu      $a1, $a1, %lo(func_0019FD10)
+    /* 9FDDC 0019FC5C 10FDA524 */  addiu      $a1, $a1, %lo(__ct__8CPedTypeFv)
     /* 9FDE0 0019FC60 C0FCC624 */  addiu      $a2, $a2, %lo(func_0019FCC0)
     /* 9FDE4 0019FC64 14000724 */  addiu      $a3, $zero, 0x14
     /* 9FDE8 0019FC68 6459150C */  jal        func_00556590

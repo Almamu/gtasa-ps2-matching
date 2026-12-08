@@ -63,7 +63,7 @@ glabel func_004154B0
     /* 3156E8 00415568 0D000010 */  b          .L004155A0
     /* 3156EC 0041556C 2D804000 */   daddu     $s0, $v0, $zero
   .L00415570:
-    /* 3156F0 00415570 74AE0B0C */  jal        func_002EB9D0
+    /* 3156F0 00415570 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3156F4 00415574 00000000 */   nop
     /* 3156F8 00415578 2D204002 */  daddu      $a0, $s2, $zero
     /* 3156FC 0041557C 2D302002 */  daddu      $a2, $s1, $zero

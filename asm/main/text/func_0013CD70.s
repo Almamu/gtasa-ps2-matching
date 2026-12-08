@@ -21,7 +21,7 @@ glabel func_0013CD70
     /* 3CF10 0013CD90 09006012 */  beqz       $s3, .L0013CDB8
     /* 3CF14 0013CD94 0000B07F */   sq        $s0, 0x0($sp)
     /* 3CF18 0013CD98 0000858E */  lw         $a1, 0x0($s4)
-    /* 3CF1C 0013CD9C 7068060C */  jal        func_0019A1C0
+    /* 3CF1C 0013CD9C 7068060C */  jal        GetWeaponSkill__4CPedF11eWeaponType
     /* 3CF20 0013CDA0 2D206002 */   daddu     $a0, $s3, $zero
     /* 3CF24 0013CDA4 0000848E */  lw         $a0, 0x0($s4)
     /* 3CF28 0013CDA8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -50,7 +50,7 @@ glabel func_0013CD70
     /* 3CF7C 0013CDFC 2D208002 */   daddu     $a0, $s4, $zero
   .L0013CE00:
     /* 3CF80 0013CE00 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3CF84 0013CE04 3CFC040C */  jal        func_0013F0F0
+    /* 3CF84 0013CE04 3CFC040C */  jal        StopWeaponEffect__7CWeaponFv
     /* 3CF88 0013CE08 040080AE */   sw        $zero, 0x4($s4)
     /* 3CF8C 0013CE0C 8B010010 */  b          .L0013D43C
     /* 3CF90 0013CE10 5000BFDF */   ld        $ra, 0x50($sp)
@@ -189,7 +189,7 @@ glabel func_0013CD70
     /* 3D17C 0013CFFC 00004290 */  lbu        $v0, 0x0($v0)
     /* 3D180 0013D000 05004010 */  beqz       $v0, .L0013D018
     /* 3D184 0013D004 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3D188 0013D008 1073060C */  jal        func_0019CC40
+    /* 3D188 0013D008 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3D18C 0013D00C 00000000 */   nop
     /* 3D190 0013D010 1E004014 */  bnez       $v0, .L0013D08C
     /* 3D194 0013D014 00000000 */   nop
@@ -451,7 +451,7 @@ glabel func_0013CD70
     /* 3D534 0013D3B4 09006012 */  beqz       $s3, .L0013D3DC
     /* 3D538 0013D3B8 00000000 */   nop
     /* 3D53C 0013D3BC 0000858E */  lw         $a1, 0x0($s4)
-    /* 3D540 0013D3C0 7068060C */  jal        func_0019A1C0
+    /* 3D540 0013D3C0 7068060C */  jal        GetWeaponSkill__4CPedF11eWeaponType
     /* 3D544 0013D3C4 2D206002 */   daddu     $a0, $s3, $zero
     /* 3D548 0013D3C8 0000848E */  lw         $a0, 0x0($s4)
     /* 3D54C 0013D3CC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -476,17 +476,17 @@ glabel func_0013CD70
     /* 3D588 0013D408 040080AE */  sw         $zero, 0x4($s4)
     /* 3D58C 0013D40C 2D208002 */  daddu      $a0, $s4, $zero
   .L0013D410:
-    /* 3D590 0013D410 3CFC040C */  jal        func_0013F0F0
+    /* 3D590 0013D410 3CFC040C */  jal        StopWeaponEffect__7CWeaponFv
     /* 3D594 0013D414 00000000 */   nop
     /* 3D598 0013D418 07000010 */  b          .L0013D438
     /* 3D59C 0013D41C 00000000 */   nop
   .L0013D420:
-    /* 3D5A0 0013D420 3CFC040C */  jal        func_0013F0F0
+    /* 3D5A0 0013D420 3CFC040C */  jal        StopWeaponEffect__7CWeaponFv
     /* 3D5A4 0013D424 2D208002 */   daddu     $a0, $s4, $zero
     /* 3D5A8 0013D428 03000010 */  b          .L0013D438
     /* 3D5AC 0013D42C 00000000 */   nop
   .L0013D430:
-    /* 3D5B0 0013D430 3CFC040C */  jal        func_0013F0F0
+    /* 3D5B0 0013D430 3CFC040C */  jal        StopWeaponEffect__7CWeaponFv
     /* 3D5B4 0013D434 00000000 */   nop
   .L0013D438:
     /* 3D5B8 0013D438 5000BFDF */  ld         $ra, 0x50($sp)

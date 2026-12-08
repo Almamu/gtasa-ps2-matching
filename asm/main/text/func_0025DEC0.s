@@ -96,13 +96,13 @@ glabel func_0025DEC0
     /* 15E178 0025DFF8 2801B3AE */  sw         $s3, 0x128($s5)
     /* 15E17C 0025DFFC 00000000 */  nop
   .L0025E000:
-    /* 15E180 0025E000 C43B040C */  jal        func_0010EF10
+    /* 15E180 0025E000 C43B040C */  jal        ResetOrientation__7CMatrixFv
     /* 15E184 0025E004 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 15E188 0025E008 06AB0046 */  mov.s      $f12, $f21
-    /* 15E18C 0025E00C 503D040C */  jal        func_0010F540
+    /* 15E18C 0025E00C 503D040C */  jal        RotateZ__7CMatrixFf
     /* 15E190 0025E010 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 15E194 0025E014 06B30046 */  mov.s      $f12, $f22
-    /* 15E198 0025E018 F03C040C */  jal        func_0010F3C0
+    /* 15E198 0025E018 F03C040C */  jal        RotateX__7CMatrixFf
     /* 15E19C 0025E01C E000A427 */   addiu     $a0, $sp, 0xE0
     /* 15E1A0 0025E020 1400628E */  lw         $v0, 0x14($s3)
     /* 15E1A4 0025E024 06004014 */  bnez       $v0, .L0025E040
@@ -269,10 +269,10 @@ glabel func_0025DEC0
     /* 15E410 0025E290 2001A0AE */  sw         $zero, 0x120($s5)
     /* 15E414 0025E294 0001A0AE */  sw         $zero, 0x100($s5)
     /* 15E418 0025E298 0401A0AE */  sw         $zero, 0x104($s5)
-    /* 15E41C 0025E29C E83A040C */  jal        func_0010EBA0
+    /* 15E41C 0025E29C E83A040C */  jal        __dt__7CMatrixFv
     /* 15E420 0025E2A0 0801A0AE */   sw        $zero, 0x108($s5)
     /* 15E424 0025E2A4 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 15E428 0025E2A8 E83A040C */  jal        func_0010EBA0
+    /* 15E428 0025E2A8 E83A040C */  jal        __dt__7CMatrixFv
     /* 15E42C 0025E2AC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 15E430 0025E2B0 9000BFDF */  ld         $ra, 0x90($sp)
     /* 15E434 0025E2B4 0800B6C7 */  lwc1       $f22, 0x8($sp)

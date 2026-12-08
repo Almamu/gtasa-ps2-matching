@@ -25,7 +25,7 @@ glabel func_001A90F0
     /* A92A0 001A9120 2D900000 */  daddu      $s2, $zero, $zero
     /* A92A4 001A9124 000062E4 */  swc1       $f2, 0x0($v1)
     /* A92A8 001A9128 040061E4 */  swc1       $f1, 0x4($v1)
-    /* A92AC 001A912C 4C90090C */  jal        func_00264130
+    /* A92AC 001A912C 4C90090C */  jal        FindPlayerPed__Fi
     /* A92B0 001A9130 080060E4 */   swc1      $f0, 0x8($v1)
     /* A92B4 001A9134 B404448C */  lw         $a0, 0x4B4($v0)
     /* A92B8 001A9138 6405120C */  jal        func_00481590

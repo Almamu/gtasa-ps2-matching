@@ -91,7 +91,7 @@ glabel func_00569EF0
     /* 46A1A4 0056A024 00000000 */   nop
     /* 46A1A8 0056A028 080022AE */  sw         $v0, 0x8($s1)
     /* 46A1AC 0056A02C 0800048E */  lw         $a0, 0x8($s0)
-    /* 46A1B0 0056A030 74AE0B0C */  jal        func_002EB9D0
+    /* 46A1B0 0056A030 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 46A1B4 0056A034 08002526 */   addiu     $a1, $s1, 0x8
   .L0056A038:
     /* 46A1B8 0056A038 2D102002 */  daddu      $v0, $s1, $zero

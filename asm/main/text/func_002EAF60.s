@@ -41,14 +41,14 @@ glabel func_002EAF60
   .L002EAFC8:
     /* 1EB148 002EAFC8 C0101000 */  sll        $v0, $s0, 3
     /* 1EB14C 002EAFCC 21305000 */  addu       $a2, $v0, $s0
-    /* 1EB150 002EAFD0 8100033C */  lui        $v1, %hi(D_0080AF90)
+    /* 1EB150 002EAFD0 8100033C */  lui        $v1, %hi(aGarages__8CGarages)
     /* 1EB154 002EAFD4 80200600 */  sll        $a0, $a2, 2
     /* 1EB158 002EAFD8 E040023C */  lui        $v0, (0x40E00000 >> 16)
     /* 1EB15C 002EAFDC 23208600 */  subu       $a0, $a0, $a2
-    /* 1EB160 002EAFE0 90AF6324 */  addiu      $v1, $v1, %lo(D_0080AF90)
+    /* 1EB160 002EAFE0 90AF6324 */  addiu      $v1, $v1, %lo(aGarages__8CGarages)
     /* 1EB164 002EAFE4 C0200400 */  sll        $a0, $a0, 3
     /* 1EB168 002EAFE8 00608244 */  mtc1       $v0, $f12
-    /* 1EB16C 002EAFEC 64A90B0C */  jal        func_002EA590
+    /* 1EB16C 002EAFEC 64A90B0C */  jal        IsPointInsideGarage__7CGarageF7CVectorf
     /* 1EB170 002EAFF0 21206400 */   addu      $a0, $v1, $a0
     /* 1EB174 002EAFF4 80004010 */  beqz       $v0, .L002EB1F8
     /* 1EB178 002EAFF8 C0181000 */   sll       $v1, $s0, 3
@@ -56,13 +56,13 @@ glabel func_002EAF60
     /* 1EB180 002EB000 21207000 */  addu       $a0, $v1, $s0
     /* 1EB184 002EB004 8100073C */  lui        $a3, %hi(D_0080AF94)
     /* 1EB188 002EB008 80180400 */  sll        $v1, $a0, 2
-    /* 1EB18C 002EB00C 8100063C */  lui        $a2, %hi(D_0080AF90)
+    /* 1EB18C 002EB00C 8100063C */  lui        $a2, %hi(aGarages__8CGarages)
     /* 1EB190 002EB010 23186400 */  subu       $v1, $v1, $a0
     /* 1EB194 002EB014 8100053C */  lui        $a1, %hi(D_0080AFB0)
     /* 1EB198 002EB018 98AF0825 */  addiu      $t0, $t0, %lo(D_0080AF98)
     /* 1EB19C 002EB01C C0180300 */  sll        $v1, $v1, 3
     /* 1EB1A0 002EB020 94AFE724 */  addiu      $a3, $a3, %lo(D_0080AF94)
-    /* 1EB1A4 002EB024 90AFC624 */  addiu      $a2, $a2, %lo(D_0080AF90)
+    /* 1EB1A4 002EB024 90AFC624 */  addiu      $a2, $a2, %lo(aGarages__8CGarages)
     /* 1EB1A8 002EB028 21400301 */  addu       $t0, $t0, $v1
     /* 1EB1AC 002EB02C 2138E300 */  addu       $a3, $a3, $v1
     /* 1EB1B0 002EB030 2130C300 */  addu       $a2, $a2, $v1
@@ -185,7 +185,7 @@ glabel func_002EAF60
     /* 1EB378 002EB1F8 01001026 */  addiu      $s0, $s0, 0x1
     /* 1EB37C 002EB1FC 00000000 */  nop
   .L002EB200:
-    /* 1EB380 002EB200 780E838F */  lw         $v1, %gp_rel(D_0066C068)($gp)
+    /* 1EB380 002EB200 780E838F */  lw         $v1, %gp_rel(NumGarages__8CGarages)($gp)
     /* 1EB384 002EB204 2B180302 */  sltu       $v1, $s0, $v1
     /* 1EB388 002EB208 67FF6014 */  bnez       $v1, .L002EAFA8
     /* 1EB38C 002EB20C 00000000 */   nop
@@ -210,15 +210,15 @@ glabel func_002EAF60
     /* 1EB3CC 002EB24C 0000A3C4 */  lwc1       $f3, 0x0($a1)
     /* 1EB3D0 002EB250 CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 1EB3D4 002EB254 0400A2C4 */  lwc1       $f2, 0x4($a1)
-    /* 1EB3D8 002EB258 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* 1EB3D8 002EB258 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1EB3DC 002EB25C 0800A1C4 */  lwc1       $f1, 0x8($a1)
     /* 1EB3E0 002EB260 D000A327 */  addiu      $v1, $sp, 0xD0
     /* 1EB3E4 002EB264 00008244 */  mtc1       $v0, $f0
-    /* 1EB3E8 002EB268 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 1EB3E8 002EB268 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1EB3EC 002EB26C 000063E4 */  swc1       $f3, 0x0($v1)
-    /* 1EB3F0 002EB270 8100053C */  lui        $a1, %hi(D_0080AF90)
+    /* 1EB3F0 002EB270 8100053C */  lui        $a1, %hi(aGarages__8CGarages)
     /* 1EB3F4 002EB274 040062E4 */  swc1       $f2, 0x4($v1)
-    /* 1EB3F8 002EB278 90AFA524 */  addiu      $a1, $a1, %lo(D_0080AF90)
+    /* 1EB3F8 002EB278 90AFA524 */  addiu      $a1, $a1, %lo(aGarages__8CGarages)
     /* 1EB3FC 002EB27C 080061E4 */  swc1       $f1, 0x8($v1)
     /* 1EB400 002EB280 22004286 */  lh         $v0, 0x22($s2)
     /* 1EB404 002EB284 43014382 */  lb         $v1, 0x143($s2)
@@ -321,7 +321,7 @@ glabel func_002EAF60
     /* 1EB578 002EB3F8 1400428E */  lw         $v0, 0x14($s2)
     /* 1EB57C 002EB3FC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1EB580 002EB400 6000A627 */  addiu      $a2, $sp, 0x60
-    /* 1EB584 002EB404 1840040C */  jal        func_00110060
+    /* 1EB584 002EB404 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1EB588 002EB408 10004524 */   addiu     $a1, $v0, 0x10
     /* 1EB58C 002EB40C 1400428E */  lw         $v0, 0x14($s2)
     /* 1EB590 002EB410 07004014 */  bnez       $v0, .L002EB430
@@ -457,8 +457,8 @@ glabel func_002EAF60
     /* 1EB770 002EB5F0 43014682 */  lb         $a2, 0x143($s2)
     /* 1EB774 002EB5F4 1C004392 */  lbu        $v1, 0x1C($s2)
     /* 1EB778 002EB5F8 FEFF0224 */  addiu      $v0, $zero, -0x2
-    /* 1EB77C 002EB5FC 8100043C */  lui        $a0, %hi(D_0080AF90)
-    /* 1EB780 002EB600 90AF8424 */  addiu      $a0, $a0, %lo(D_0080AF90)
+    /* 1EB77C 002EB5FC 8100043C */  lui        $a0, %hi(aGarages__8CGarages)
+    /* 1EB780 002EB600 90AF8424 */  addiu      $a0, $a0, %lo(aGarages__8CGarages)
     /* 1EB784 002EB604 C0280600 */  sll        $a1, $a2, 3
     /* 1EB788 002EB608 2128A600 */  addu       $a1, $a1, $a2
     /* 1EB78C 002EB60C 24106200 */  and        $v0, $v1, $v0

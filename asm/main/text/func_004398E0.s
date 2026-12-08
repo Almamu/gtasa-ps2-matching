@@ -91,7 +91,7 @@ glabel func_004398E0
     /* 339B7C 004399FC 06008014 */  bnez       $a0, .L00439A18
     /* 339B80 00439A00 00000000 */   nop
     /* 339B84 00439A04 2D202002 */  daddu      $a0, $s1, $zero
-    /* 339B88 00439A08 8CE7100C */  jal        func_00439E30
+    /* 339B88 00439A08 8CE7100C */  jal        StartAnim__21CTaskSimpleCarJumpOutFPC4CPed
     /* 339B8C 00439A0C 2D280002 */   daddu     $a1, $s0, $zero
     /* 339B90 00439A10 88000010 */  b          .L00439C34
     /* 339B94 00439A14 2D100000 */   daddu     $v0, $zero, $zero
@@ -119,14 +119,14 @@ glabel func_004398E0
     /* 339BDC 00439A5C 00000000 */   nop
     /* 339BE0 00439A60 1800268E */  lw         $a2, 0x18($s1)
     /* 339BE4 00439A64 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 339BE8 00439A68 2CE8100C */  jal        func_0043A0B0
+    /* 339BE8 00439A68 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 339BEC 00439A6C 01000724 */   addiu     $a3, $zero, 0x1
     /* 339BF0 00439A70 1C002292 */  lbu        $v0, 0x1C($s1)
     /* 339BF4 00439A74 3000A427 */  addiu      $a0, $sp, 0x30
     /* 339BF8 00439A78 2D280002 */  daddu      $a1, $s0, $zero
     /* 339BFC 00439A7C 4400A2A3 */  sb         $v0, 0x44($sp)
     /* 339C00 00439A80 1D002292 */  lbu        $v0, 0x1D($s1)
-    /* 339C04 00439A84 88E9100C */  jal        func_0043A620
+    /* 339C04 00439A84 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 339C08 00439A88 4500A2A3 */   sb        $v0, 0x45($sp)
     /* 339C0C 00439A8C 1C09110C */  jal        func_00442470
     /* 339C10 00439A90 2D200002 */   daddu     $a0, $s0, $zero
@@ -142,7 +142,7 @@ glabel func_004398E0
     /* 339C38 00439AB8 00000000 */   nop
     /* 339C3C 00439ABC 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 339C40 00439AC0 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 339C44 00439AC4 0AED140C */  jal        func_0053B428
+    /* 339C44 00439AC4 0AED140C */  jal        atan2f
     /* 339C48 00439AC8 07030046 */   neg.s     $f12, $f0
     /* 339C4C 00439ACC 03000010 */  b          .L00439ADC
     /* 339C50 00439AD0 D08081C7 */   lwc1      $f1, %gp_rel(D_006632C0)($gp)
@@ -160,7 +160,7 @@ glabel func_004398E0
     /* 339C74 00439AF4 00000000 */   nop
     /* 339C78 00439AF8 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 339C7C 00439AFC 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 339C80 00439B00 0AED140C */  jal        func_0053B428
+    /* 339C80 00439B00 0AED140C */  jal        atan2f
     /* 339C84 00439B04 07030046 */   neg.s     $f12, $f0
     /* 339C88 00439B08 03000010 */  b          .L00439B18
     /* 339C8C 00439B0C 9C0500E6 */   swc1      $f0, 0x59C($s0)
@@ -224,7 +224,7 @@ glabel func_004398E0
   .L00439BE0:
     /* 339D60 00439BE0 3000A427 */  addiu      $a0, $sp, 0x30
   .L00439BE4:
-    /* 339D64 00439BE4 50E8100C */  jal        func_0043A140
+    /* 339D64 00439BE4 50E8100C */  jal        __dt__23CTaskSimpleCarSetPedOutFv
     /* 339D68 00439BE8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 339D6C 00439BEC 11000010 */  b          .L00439C34
     /* 339D70 00439BF0 2D100000 */   daddu     $v0, $zero, $zero
@@ -232,7 +232,7 @@ glabel func_004398E0
     /* 339D74 00439BF4 0E006014 */  bnez       $v1, .L00439C30
     /* 339D78 00439BF8 2D202002 */   daddu     $a0, $s1, $zero
     /* 339D7C 00439BFC 4C00A527 */  addiu      $a1, $sp, 0x4C
-    /* 339D80 00439C00 60E7100C */  jal        func_00439D80
+    /* 339D80 00439C00 60E7100C */  jal        ComputeAnimID__21CTaskSimpleCarJumpOutFRiRi
     /* 339D84 00439C04 4800A627 */   addiu     $a2, $sp, 0x48
     /* 339D88 00439C08 1000248E */  lw         $a0, 0x10($s1)
     /* 339D8C 00439C0C 0C00228E */  lw         $v0, 0xC($s1)

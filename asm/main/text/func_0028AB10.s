@@ -53,7 +53,7 @@ glabel func_0028AB10
     /* 18AD24 0028ABA4 4000398F */  lw         $t9, 0x40($t9)
     /* 18AD28 0028ABA8 09F82003 */  jalr       $t9
     /* 18AD2C 0028ABAC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 18AD30 0028ABB0 1028040C */  jal        func_0010A040
+    /* 18AD30 0028ABB0 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 18AD34 0028ABB4 2D204000 */   daddu     $a0, $v0, $zero
   .L0028ABB8:
     /* 18AD38 0028ABB8 12000396 */  lhu        $v1, 0x12($s0)

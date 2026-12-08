@@ -182,7 +182,7 @@ glabel func_0017B610
     /* 7B9E8 0017B868 6804248E */  lw         $a0, 0x468($s1)
     /* 7B9EC 0017B86C 1C008010 */  beqz       $a0, .L0017B8E0
     /* 7B9F0 0017B870 01000324 */   addiu     $v1, $zero, 0x1
-    /* 7B9F4 0017B874 1073060C */  jal        func_0019CC40
+    /* 7B9F4 0017B874 1073060C */  jal        IsPlayer__4CPedCFv
     /* 7B9F8 0017B878 00000000 */   nop
     /* 7B9FC 0017B87C 17004010 */  beqz       $v0, .L0017B8DC
     /* 7BA00 0017B880 00000000 */   nop

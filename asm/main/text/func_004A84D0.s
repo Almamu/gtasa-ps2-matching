@@ -29,7 +29,7 @@ glabel func_004A84D0
   .L004A8510:
     /* 3A8690 004A8510 1400828E */  lw         $v0, 0x14($s4)
     /* 3A8694 004A8514 02004290 */  lbu        $v0, 0x2($v0)
-    /* 3A8698 004A8518 D240150C */  jal        func_00550348
+    /* 3A8698 004A8518 D240150C */  jal        rand
     /* 3A869C 004A851C 23A85300 */   subu      $s5, $v0, $s3
     /* 3A86A0 004A8520 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3A86A4 004A8524 00108244 */  mtc1       $v0, $f2
@@ -45,7 +45,7 @@ glabel func_004A84D0
     /* 3A86CC 004A854C 02080046 */  mul.s      $f0, $f1, $f0
     /* 3A86D0 004A8550 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3A86D4 004A8554 00001644 */  mfc1       $s6, $f0
-    /* 3A86D8 004A8558 D240150C */  jal        func_00550348
+    /* 3A86D8 004A8558 D240150C */  jal        rand
     /* 3A86DC 004A855C 23A85200 */   subu      $s5, $v0, $s2
     /* 3A86E0 004A8560 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3A86E4 004A8564 2D208002 */  daddu      $a0, $s4, $zero

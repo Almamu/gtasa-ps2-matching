@@ -18,30 +18,30 @@ glabel func_001F0BF0
     /* F0D84 001F0C04 7000B77F */  sq         $s7, 0x70($sp)
     /* F0D88 001F0C08 2DF00000 */  daddu      $fp, $zero, $zero
     /* F0D8C 001F0C0C 6000B67F */  sq         $s6, 0x60($sp)
-    /* F0D90 001F0C10 6B00173C */  lui        $s7, %hi(D_006AA690)
+    /* F0D90 001F0C10 6B00173C */  lui        $s7, %hi(bPlaybackGoingOn__17CVehicleRecording)
     /* F0D94 001F0C14 5000B57F */  sq         $s5, 0x50($sp)
     /* F0D98 001F0C18 6B00163C */  lui        $s6, %hi(D_006AA590)
     /* F0D9C 001F0C1C 4000B47F */  sq         $s4, 0x40($sp)
-    /* F0DA0 001F0C20 6B00153C */  lui        $s5, %hi(D_006AA510)
+    /* F0DA0 001F0C20 6B00153C */  lui        $s5, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F0DA4 001F0C24 3000B37F */  sq         $s3, 0x30($sp)
-    /* F0DA8 001F0C28 90A6F726 */  addiu      $s7, $s7, %lo(D_006AA690)
+    /* F0DA8 001F0C28 90A6F726 */  addiu      $s7, $s7, %lo(bPlaybackGoingOn__17CVehicleRecording)
     /* F0DAC 001F0C2C 2000B27F */  sq         $s2, 0x20($sp)
-    /* F0DB0 001F0C30 10A5B526 */  addiu      $s5, $s5, %lo(D_006AA510)
+    /* F0DB0 001F0C30 10A5B526 */  addiu      $s5, $s5, %lo(pVehicleForPlayback__17CVehicleRecording)
     /* F0DB4 001F0C34 1000B17F */  sq         $s1, 0x10($sp)
-    /* F0DB8 001F0C38 6B00123C */  lui        $s2, %hi(D_006AA550)
+    /* F0DB8 001F0C38 6B00123C */  lui        $s2, %hi(pPlaybackBuffer__17CVehicleRecording)
     /* F0DBC 001F0C3C 0000B07F */  sq         $s0, 0x0($sp)
     /* F0DC0 001F0C40 6B00113C */  lui        $s1, %hi(D_006AA5D0)
     /* F0DC4 001F0C44 E000A3AF */  sw         $v1, 0xE0($sp)
     /* F0DC8 001F0C48 6B00103C */  lui        $s0, %hi(D_006AA610)
     /* F0DCC 001F0C4C 6B00033C */  lui        $v1, %hi(D_006AA6C0)
-    /* F0DD0 001F0C50 50A55226 */  addiu      $s2, $s2, %lo(D_006AA550)
+    /* F0DD0 001F0C50 50A55226 */  addiu      $s2, $s2, %lo(pPlaybackBuffer__17CVehicleRecording)
     /* F0DD4 001F0C54 C0A66324 */  addiu      $v1, $v1, %lo(D_006AA6C0)
     /* F0DD8 001F0C58 D0A53126 */  addiu      $s1, $s1, %lo(D_006AA5D0)
     /* F0DDC 001F0C5C D000A3AF */  sw         $v1, 0xD0($sp)
     /* F0DE0 001F0C60 10A61026 */  addiu      $s0, $s0, %lo(D_006AA610)
-    /* F0DE4 001F0C64 6B00033C */  lui        $v1, %hi(D_006AA6B0)
+    /* F0DE4 001F0C64 6B00033C */  lui        $v1, %hi(bPlaybackPaused__17CVehicleRecording)
     /* F0DE8 001F0C68 90A5D626 */  addiu      $s6, $s6, %lo(D_006AA590)
-    /* F0DEC 001F0C6C B0A66324 */  addiu      $v1, $v1, %lo(D_006AA6B0)
+    /* F0DEC 001F0C6C B0A66324 */  addiu      $v1, $v1, %lo(bPlaybackPaused__17CVehicleRecording)
     /* F0DF0 001F0C70 C000A3AF */  sw         $v1, 0xC0($sp)
     /* F0DF4 001F0C74 6B00033C */  lui        $v1, %hi(D_006AA650)
     /* F0DF8 001F0C78 50A66324 */  addiu      $v1, $v1, %lo(D_006AA650)
@@ -79,9 +79,9 @@ glabel func_001F0BF0
   .L001F0CF0:
     /* F0E70 001F0CF0 0000A0AE */  sw         $zero, 0x0($s5)
     /* F0E74 001F0CF4 000040AE */  sw         $zero, 0x0($s2)
-    /* F0E78 001F0CF8 6B00043C */  lui        $a0, %hi(D_006AA710)
+    /* F0E78 001F0CF8 6B00043C */  lui        $a0, %hi(StreamingArray__17CVehicleRecording)
     /* F0E7C 001F0CFC 000020AE */  sw         $zero, 0x0($s1)
-    /* F0E80 001F0D00 10A78424 */  addiu      $a0, $a0, %lo(D_006AA710)
+    /* F0E80 001F0D00 10A78424 */  addiu      $a0, $a0, %lo(StreamingArray__17CVehicleRecording)
     /* F0E84 001F0D04 0000E0A2 */  sb         $zero, 0x0($s7)
     /* F0E88 001F0D08 E000A38F */  lw         $v1, 0xE0($sp)
     /* F0E8C 001F0D0C 0000738C */  lw         $s3, 0x0($v1)
@@ -93,7 +93,7 @@ glabel func_001F0BF0
     /* F0EA4 001F0D24 0C008390 */  lbu        $v1, 0xC($a0)
     /* F0EA8 001F0D28 09016014 */  bnez       $v1, .L001F1150
     /* F0EAC 001F0D2C 04009424 */   addiu     $s4, $a0, 0x4
-    /* F0EB0 001F0D30 E001040C */  jal        func_00100780
+    /* F0EB0 001F0D30 E001040C */  jal        Free__10CMemoryMgrFPv
     /* F0EB4 001F0D34 0400848C */   lw        $a0, 0x4($a0)
     /* F0EB8 001F0D38 F54B6426 */  addiu      $a0, $s3, 0x4BF5
     /* F0EBC 001F0D3C 4C060B0C */  jal        func_002C1930
@@ -230,12 +230,12 @@ glabel func_001F0BF0
     /* F108C 001F0F0C 00000000 */  nop
   .L001F0F10:
     /* F1090 001F0F10 0000A78E */  lw         $a3, 0x0($s5)
-    /* F1094 001F0F14 6B00063C */  lui        $a2, %hi(D_006AA690)
-    /* F1098 001F0F18 6B00053C */  lui        $a1, %hi(D_006AA510)
+    /* F1094 001F0F14 6B00063C */  lui        $a2, %hi(bPlaybackGoingOn__17CVehicleRecording)
+    /* F1098 001F0F18 6B00053C */  lui        $a1, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F109C 001F0F1C 2D200000 */  daddu      $a0, $zero, $zero
-    /* F10A0 001F0F20 90A6C624 */  addiu      $a2, $a2, %lo(D_006AA690)
+    /* F10A0 001F0F20 90A6C624 */  addiu      $a2, $a2, %lo(bPlaybackGoingOn__17CVehicleRecording)
     /* F10A4 001F0F24 06000010 */  b          .L001F0F40
-    /* F10A8 001F0F28 10A5A524 */   addiu     $a1, $a1, %lo(D_006AA510)
+    /* F10A8 001F0F28 10A5A524 */   addiu     $a1, $a1, %lo(pVehicleForPlayback__17CVehicleRecording)
     /* F10AC 001F0F2C 00000000 */  nop
   .L001F0F30:
     /* F10B0 001F0F30 0100C624 */  addiu      $a2, $a2, 0x1
@@ -256,9 +256,9 @@ glabel func_001F0BF0
   .L001F0F68:
     /* F10E8 001F0F68 10008128 */  slti       $at, $a0, 0x10
     /* F10EC 001F0F6C 78002010 */  beqz       $at, .L001F1150
-    /* F10F0 001F0F70 6B00053C */   lui       $a1, %hi(D_006AA510)
+    /* F10F0 001F0F70 6B00053C */   lui       $a1, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F10F4 001F0F74 80180400 */  sll        $v1, $a0, 2
-    /* F10F8 001F0F78 10A5A524 */  addiu      $a1, $a1, %lo(D_006AA510)
+    /* F10F8 001F0F78 10A5A524 */  addiu      $a1, $a1, %lo(pVehicleForPlayback__17CVehicleRecording)
     /* F10FC 001F0F7C 2148A300 */  addu       $t1, $a1, $v1
     /* F1100 001F0F80 0000278D */  lw         $a3, 0x0($t1)
     /* F1104 001F0F84 0A00E010 */  beqz       $a3, .L001F0FB0
@@ -273,16 +273,16 @@ glabel func_001F0BF0
     /* F1128 001F0FA8 2528A600 */  or         $a1, $a1, $a2
     /* F112C 001F0FAC 400005A1 */  sb         $a1, 0x40($t0)
   .L001F0FB0:
-    /* F1130 001F0FB0 6B00063C */  lui        $a2, %hi(D_006AA550)
-    /* F1134 001F0FB4 50A5C624 */  addiu      $a2, $a2, %lo(D_006AA550)
+    /* F1130 001F0FB0 6B00063C */  lui        $a2, %hi(pPlaybackBuffer__17CVehicleRecording)
+    /* F1134 001F0FB4 50A5C624 */  addiu      $a2, $a2, %lo(pPlaybackBuffer__17CVehicleRecording)
     /* F1138 001F0FB8 6B00053C */  lui        $a1, %hi(D_006AA5D0)
     /* F113C 001F0FBC D0A5A524 */  addiu      $a1, $a1, %lo(D_006AA5D0)
     /* F1140 001F0FC0 2138C300 */  addu       $a3, $a2, $v1
     /* F1144 001F0FC4 2130A300 */  addu       $a2, $a1, $v1
     /* F1148 001F0FC8 000020AD */  sw         $zero, 0x0($t1)
-    /* F114C 001F0FCC 6B00053C */  lui        $a1, %hi(D_006AA690)
+    /* F114C 001F0FCC 6B00053C */  lui        $a1, %hi(bPlaybackGoingOn__17CVehicleRecording)
     /* F1150 001F0FD0 0000E0AC */  sw         $zero, 0x0($a3)
-    /* F1154 001F0FD4 90A6A524 */  addiu      $a1, $a1, %lo(D_006AA690)
+    /* F1154 001F0FD4 90A6A524 */  addiu      $a1, $a1, %lo(bPlaybackGoingOn__17CVehicleRecording)
     /* F1158 001F0FD8 0000C0AC */  sw         $zero, 0x0($a2)
     /* F115C 001F0FDC 2120A400 */  addu       $a0, $a1, $a0
     /* F1160 001F0FE0 000080A0 */  sb         $zero, 0x0($a0)
@@ -290,8 +290,8 @@ glabel func_001F0BF0
     /* F1168 001F0FE8 D0A68424 */  addiu      $a0, $a0, %lo(D_006AA6D0)
     /* F116C 001F0FEC 21208300 */  addu       $a0, $a0, $v1
     /* F1170 001F0FF0 0000938C */  lw         $s3, 0x0($a0)
-    /* F1174 001F0FF4 6B00033C */  lui        $v1, %hi(D_006AA710)
-    /* F1178 001F0FF8 10A76324 */  addiu      $v1, $v1, %lo(D_006AA710)
+    /* F1174 001F0FF4 6B00033C */  lui        $v1, %hi(StreamingArray__17CVehicleRecording)
+    /* F1178 001F0FF8 10A76324 */  addiu      $v1, $v1, %lo(StreamingArray__17CVehicleRecording)
     /* F117C 001F0FFC 00211300 */  sll        $a0, $s3, 4
     /* F1180 001F1000 21206400 */  addu       $a0, $v1, $a0
     /* F1184 001F1004 0C008390 */  lbu        $v1, 0xC($a0)
@@ -300,7 +300,7 @@ glabel func_001F0BF0
     /* F1190 001F1010 0C008390 */  lbu        $v1, 0xC($a0)
     /* F1194 001F1014 4E006014 */  bnez       $v1, .L001F1150
     /* F1198 001F1018 04009424 */   addiu     $s4, $a0, 0x4
-    /* F119C 001F101C E001040C */  jal        func_00100780
+    /* F119C 001F101C E001040C */  jal        Free__10CMemoryMgrFPv
     /* F11A0 001F1020 0400848C */   lw        $a0, 0x4($a0)
     /* F11A4 001F1024 F54B6426 */  addiu      $a0, $s3, 0x4BF5
     /* F11A8 001F1028 4C060B0C */  jal        func_002C1930

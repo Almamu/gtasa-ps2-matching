@@ -19,7 +19,7 @@ glabel func_002FD820
     /* 1FD9B8 002FD838 0000B07F */  sq         $s0, 0x0($sp)
     /* 1FD9BC 002FD83C 2D880000 */  daddu      $s1, $zero, $zero
     /* 1FD9C0 002FD840 580F80AF */  sw         $zero, %gp_rel(NumberOfSearchLights__5CHeli)($gp)
-    /* 1FD9C4 002FD844 5C90090C */  jal        func_00264170
+    /* 1FD9C4 002FD844 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1FD9C8 002FD848 2D800000 */   daddu     $s0, $zero, $zero
     /* 1FD9CC 002FD84C 98F1090C */  jal        func_0027C660
     /* 1FD9D0 002FD850 2D204000 */   daddu     $a0, $v0, $zero
@@ -72,11 +72,11 @@ glabel func_002FD820
     /* 1FDA78 002FD8F8 00000000 */   nop
     /* 1FDA7C 002FD8FC 2D900000 */  daddu      $s2, $zero, $zero
   .L002FD900:
-    /* 1FDA80 002FD900 340C8387 */  lh         $v1, %gp_rel(D_0066BE24)($gp)
+    /* 1FDA80 002FD900 340C8387 */  lh         $v1, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 1FDA84 002FD904 13000424 */  addiu      $a0, $zero, 0x13
     /* 1FDA88 002FD908 05006410 */  beq        $v1, $a0, .L002FD920
     /* 1FDA8C 002FD90C 00000000 */   nop
-    /* 1FDA90 002FD910 380C8387 */  lh         $v1, %gp_rel(D_0066BE28)($gp)
+    /* 1FDA90 002FD910 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 1FDA94 002FD914 04006414 */  bne        $v1, $a0, .L002FD928
     /* 1FDA98 002FD918 00000000 */   nop
     /* 1FDA9C 002FD91C 00000000 */  nop
@@ -108,7 +108,7 @@ glabel func_002FD820
     /* 1FDAF0 002FD970 0200C328 */  slti       $v1, $a2, 0x2
     /* 1FDAF4 002FD974 F2FF6014 */  bnez       $v1, .L002FD940
     /* 1FDAF8 002FD978 00000000 */   nop
-    /* 1FDAFC 002FD97C 80098393 */  lbu        $v1, %gp_rel(D_0066BB70)($gp)
+    /* 1FDAFC 002FD97C 80098393 */  lbu        $v1, %gp_rel(bUseNewsHeliInAdditionToPolice__7CWanted)($gp)
     /* 1FDB00 002FD980 03006014 */  bnez       $v1, .L002FD990
     /* 1FDB04 002FD984 00000000 */   nop
     /* 1FDB08 002FD988 2D800000 */  daddu      $s0, $zero, $zero
@@ -140,7 +140,7 @@ glabel func_002FD820
     /* 1FDB64 002FD9E4 2A083202 */  slt        $at, $s1, $s2
     /* 1FDB68 002FD9E8 19002010 */  beqz       $at, .L002FDA50
     /* 1FDB6C 002FD9EC 5C0F83AF */   sw        $v1, %gp_rel(D_0066C14C)($gp)
-    /* 1FDB70 002FD9F0 4C90090C */  jal        func_00264130
+    /* 1FDB70 002FD9F0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1FDB74 002FD9F4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1FDB78 002FD9F8 2D280002 */  daddu      $a1, $s0, $zero
     /* 1FDB7C 002FD9FC 60FB0B0C */  jal        func_002FED80
@@ -150,7 +150,7 @@ glabel func_002FD820
     /* 1FDB8C 002FDA0C 00000000 */   nop
     /* 1FDB90 002FDA10 500F82AF */  sw         $v0, %gp_rel(pHelis__5CHeli)($gp)
     /* 1FDB94 002FDA14 500F848F */  lw         $a0, %gp_rel(pHelis__5CHeli)($gp)
-    /* 1FDB98 002FDA18 74AE0B0C */  jal        func_002EB9D0
+    /* 1FDB98 002FDA18 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1FDB9C 002FDA1C 500F8527 */   addiu     $a1, $gp, %gp_rel(pHelis__5CHeli)
     /* 1FDBA0 002FDA20 09000010 */  b          .L002FDA48
     /* 1FDBA4 002FDA24 00000000 */   nop
@@ -160,7 +160,7 @@ glabel func_002FD820
     /* 1FDBB0 002FDA30 00000000 */   nop
     /* 1FDBB4 002FDA34 540F82AF */  sw         $v0, %gp_rel(D_0066C144)($gp)
     /* 1FDBB8 002FDA38 540F848F */  lw         $a0, %gp_rel(D_0066C144)($gp)
-    /* 1FDBBC 002FDA3C 74AE0B0C */  jal        func_002EB9D0
+    /* 1FDBBC 002FDA3C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1FDBC0 002FDA40 540F8527 */   addiu     $a1, $gp, %gp_rel(D_0066C144)
     /* 1FDBC4 002FDA44 00000000 */  nop
   .L002FDA48:
@@ -213,7 +213,7 @@ glabel func_002FD820
     /* 1FDC6C 002FDAEC 00000000 */  nop
   .L002FDAF0:
     /* 1FDC70 002FDAF0 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 1FDC74 002FDAF4 608F090C */  jal        func_00263D80
+    /* 1FDC74 002FDAF4 608F090C */  jal        FindPlayerCoors__Fi
     /* 1FDC78 002FDAF8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1FDC7C 002FDAFC 080065C6 */  lwc1       $f5, 0x8($s3)
     /* 1FDC80 002FDB00 6000A327 */  addiu      $v1, $sp, 0x60

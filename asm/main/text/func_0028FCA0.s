@@ -10,10 +10,10 @@
 nonmatching func_0028FCA0, 0x1F8
 
 glabel func_0028FCA0
-    /* 18FE20 0028FCA0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 18FE20 0028FCA0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 18FE24 0028FCA4 6900033C */  lui        $v1, %hi(D_0068ACF0)
     /* 18FE28 0028FCA8 80280400 */  sll        $a1, $a0, 2
-    /* 18FE2C 0028FCAC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 18FE2C 0028FCAC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18FE30 0028FCB0 21284500 */  addu       $a1, $v0, $a1
     /* 18FE34 0028FCB4 F0AC6324 */  addiu      $v1, $v1, %lo(D_0068ACF0)
     /* 18FE38 0028FCB8 0000A88C */  lw         $t0, 0x0($a1)

@@ -36,7 +36,7 @@ glabel func_0019CC70
     /* 9CE44 0019CCC4 2B100200 */  sltu       $v0, $zero, $v0
     /* 9CE48 0019CCC8 05004014 */  bnez       $v0, .L0019CCE0
     /* 9CE4C 0019CCCC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 9CE50 0019CCD0 4C90090C */  jal        func_00264130
+    /* 9CE50 0019CCD0 4C90090C */  jal        FindPlayerPed__Fi
     /* 9CE54 0019CCD4 00000000 */   nop
     /* 9CE58 0019CCD8 26100202 */  xor        $v0, $s0, $v0
     /* 9CE5C 0019CCDC 0100422C */  sltiu      $v0, $v0, 0x1

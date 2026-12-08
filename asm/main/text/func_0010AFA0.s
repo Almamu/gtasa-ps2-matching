@@ -18,7 +18,7 @@ glabel func_0010AFA0
     /* B134 0010AFB4 1000848C */  lw         $a0, 0x10($a0)
     /* B138 0010AFB8 03008010 */  beqz       $a0, .L0010AFC8
     /* B13C 0010AFBC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* B140 0010AFC0 C003040C */  jal        func_00100F00
+    /* B140 0010AFC0 C003040C */  jal        FreeAlign__10CMemoryMgrFPv
     /* B144 0010AFC4 00000000 */   nop
   .L0010AFC8:
     /* B148 0010AFC8 40101000 */  sll        $v0, $s0, 1
@@ -29,7 +29,7 @@ glabel func_0010AFA0
     /* B15C 0010AFDC FFFF4224 */  addiu      $v0, $v0, -0x1
     /* B160 0010AFE0 82110200 */  srl        $v0, $v0, 6
     /* B164 0010AFE4 01004224 */  addiu      $v0, $v0, 0x1
-    /* B168 0010AFE8 5003040C */  jal        func_00100D40
+    /* B168 0010AFE8 5003040C */  jal        MallocAlign__10CMemoryMgrFUiUiUi
     /* B16C 0010AFEC 80210200 */   sll       $a0, $v0, 6
     /* B170 0010AFF0 100022AE */  sw         $v0, 0x10($s1)
     /* B174 0010AFF4 080030AE */  sw         $s0, 0x8($s1)

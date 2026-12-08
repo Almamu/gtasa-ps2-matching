@@ -16,7 +16,7 @@ glabel func_003EB700
     /* 2EB88C 003EB70C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EB890 003EB710 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2EB894 003EB714 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2EB898 003EB718 D4F00F0C */  jal        func_003FC350
+    /* 2EB898 003EB718 D4F00F0C */  jal        IsTemporaryEvent__13CEventHandlerFRC6CEvent
     /* 2EB89C 003EB71C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2EB8A0 003EB720 03004010 */  beqz       $v0, .L003EB730
     /* 2EB8A4 003EB724 00000000 */   nop

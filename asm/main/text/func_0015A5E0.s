@@ -56,11 +56,11 @@ glabel func_0015A5E0
     /* 5A7FC 0015A67C 360062A2 */  sb         $v0, 0x36($s3)
     /* 5A800 0015A680 CC0472AE */  sw         $s2, 0x4CC($s3)
     /* 5A804 0015A684 CC04648E */  lw         $a0, 0x4CC($s3)
-    /* 5A808 0015A688 74AE0B0C */  jal        func_002EB9D0
+    /* 5A808 0015A688 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 5A80C 0015A68C CC046526 */   addiu     $a1, $s3, 0x4CC
     /* 5A810 0015A690 D00453AE */  sw         $s3, 0x4D0($s2)
     /* 5A814 0015A694 D004448E */  lw         $a0, 0x4D0($s2)
-    /* 5A818 0015A698 74AE0B0C */  jal        func_002EB9D0
+    /* 5A818 0015A698 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 5A81C 0015A69C D0044526 */   addiu     $a1, $s2, 0x4D0
     /* 5A820 0015A6A0 1031090C */  jal        func_0024C440
     /* 5A824 0015A6A4 2D206002 */   daddu     $a0, $s3, $zero
@@ -97,7 +97,7 @@ glabel func_0015A5E0
     /* 5A898 0015A718 00000000 */   nop
     /* 5A89C 0015A71C 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 5A8A0 0015A720 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 5A8A4 0015A724 0AED140C */  jal        func_0053B428
+    /* 5A8A4 0015A724 0AED140C */  jal        atan2f
     /* 5A8A8 0015A728 07030046 */   neg.s     $f12, $f0
     /* 5A8AC 0015A72C 04000010 */  b          .L0015A740
     /* 5A8B0 0015A730 00000000 */   nop

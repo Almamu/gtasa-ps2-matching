@@ -81,7 +81,7 @@ glabel func_004E65B0
     /* 3E6830 004E66B0 00608344 */  mtc1       $v1, $f12
     /* 3E6834 004E66B4 FA000524 */  addiu      $a1, $zero, 0xFA
     /* 3E6838 004E66B8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3E683C 004E66BC F062100C */  jal        func_00418BC0
+    /* 3E683C 004E66BC F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3E6840 004E66C0 2D380000 */   daddu     $a3, $zero, $zero
   .L004E66C4:
     /* 3E6844 004E66C4 1000BFDF */  ld         $ra, 0x10($sp)

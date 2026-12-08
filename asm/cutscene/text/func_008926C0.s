@@ -71,7 +71,7 @@ glabel func_008926C0
     /* 4E14 00892794 3C002010 */  beqz       $at, .L00892888
     /* 4E18 00892798 04001026 */   addiu     $s0, $s0, 0x4
     /* 4E1C 0089279C 4C008527 */  addiu      $a1, $gp, %gp_rel(D_0066B23C)
-    /* 4E20 008927A0 2A44150C */  jal        func_005510A8
+    /* 4E20 008927A0 2A44150C */  jal        sscanf
     /* 4E24 008927A4 8C00A627 */   addiu     $a2, $sp, 0x8C
     /* 4E28 008927A8 03006012 */  beqz       $s3, .L008927B8
     /* 4E2C 008927AC 01000224 */   addiu     $v0, $zero, 0x1

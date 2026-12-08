@@ -41,7 +41,7 @@ glabel func_0088FB40
     /* 2230 0088FBB0 2000ADFF */  sd         $t5, 0x20($sp)
     /* 2234 0088FBB4 2800ACFF */  sd         $t4, 0x28($sp)
     /* 2238 0088FBB8 3000A3FF */  sd         $v1, 0x30($sp)
-    /* 223C 0088FBBC 2A44150C */  jal        func_005510A8
+    /* 223C 0088FBBC 2A44150C */  jal        sscanf
     /* 2240 0088FBC0 3800A2FF */   sd        $v0, 0x38($sp)
     /* 2244 0088FBC4 802F0A0C */  jal        func_0028BE00
     /* 2248 0088FBC8 DC01A48F */   lw        $a0, 0x1DC($sp)
@@ -73,7 +73,7 @@ glabel func_0088FB40
     /* 22B0 0088FC30 11002010 */  beqz       $at, .L0088FC78
     /* 22B4 0088FC34 2D800000 */   daddu     $s0, $zero, $zero
   .L0088FC38:
-    /* 22B8 0088FC38 CC1E040C */  jal        func_00107B30
+    /* 22B8 0088FC38 CC1E040C */  jal        GetAnimGroupName__12CAnimManagerF12AssocGroupId
     /* 22BC 0088FC3C 2D200002 */   daddu     $a0, $s0, $zero
     /* 22C0 0088FC40 7001A427 */  addiu      $a0, $sp, 0x170
     /* 22C4 0088FC44 9645150C */  jal        strcmp
@@ -105,17 +105,17 @@ glabel func_0088FB40
     /* 2324 0088FCA4 1857220C */  jal        func_00895C60
     /* 2328 0088FCA8 390043A2 */   sb        $v1, 0x39($s2)
     /* 232C 0088FCAC 3A0042A2 */  sb         $v0, 0x3A($s2)
-    /* 2330 0088FCB0 9483150C */  jal        func_00560E50
+    /* 2330 0088FCB0 9483150C */  jal        GetAudioPedType__23CAEPedSpeechAudioEntityFPc
     /* 2334 0088FCB4 0001A427 */   addiu     $a0, $sp, 0x100
     /* 2338 0088FCB8 3C840200 */  dsll32     $s0, $v0, 16
     /* 233C 0088FCBC 3C0042A6 */  sh         $v0, 0x3C($s2)
     /* 2340 0088FCC0 3F841000 */  dsra32     $s0, $s0, 16
     /* 2344 0088FCC4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 2348 0088FCC8 B483150C */  jal        func_00560ED0
+    /* 2348 0088FCC8 B483150C */  jal        GetVoice__23CAEPedSpeechAudioEntityFPcs
     /* 234C 0088FCCC 2D280002 */   daddu     $a1, $s0, $zero
     /* 2350 0088FCD0 2D280002 */  daddu      $a1, $s0, $zero
     /* 2354 0088FCD4 3E0042A6 */  sh         $v0, 0x3E($s2)
-    /* 2358 0088FCD8 B483150C */  jal        func_00560ED0
+    /* 2358 0088FCD8 B483150C */  jal        GetVoice__23CAEPedSpeechAudioEntityFPcs
     /* 235C 0088FCDC 8000A427 */   addiu     $a0, $sp, 0x80
     /* 2360 0088FCE0 400042A6 */  sh         $v0, 0x40($s2)
     /* 2364 0088FCE4 3E004286 */  lh         $v0, 0x3E($s2)

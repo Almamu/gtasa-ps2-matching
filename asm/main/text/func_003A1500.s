@@ -94,7 +94,7 @@ glabel func_003A1500
     /* 2A17AC 003A162C 00608344 */  mtc1       $v1, $f12
     /* 2A17B0 003A1630 2D282002 */  daddu      $a1, $s1, $zero
     /* 2A17B4 003A1634 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2A17B8 003A1638 F062100C */  jal        func_00418BC0
+    /* 2A17B8 003A1638 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 2A17BC 003A163C 2D380000 */   daddu     $a3, $zero, $zero
   .L003A1640:
     /* 2A17C0 003A1640 2D284000 */  daddu      $a1, $v0, $zero
@@ -151,7 +151,7 @@ glabel func_003A1500
     /* 2A1880 003A1700 000060C4 */  lwc1       $f0, 0x0($v1)
     /* 2A1884 003A1704 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2A1888 003A1708 D800A58F */  lw         $a1, 0xD8($sp)
-    /* 2A188C 003A170C 64950E0C */  jal        func_003A5590
+    /* 2A188C 003A170C 64950E0C */  jal        erase__Q23std64__vector_imp_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedTaskPair_GT__CM_0_GT_FP12CPedTaskPair
     /* 2A1890 003A1710 2400A426 */   addiu     $a0, $s5, 0x24
     /* 2A1894 003A1714 0C000010 */  b          .L003A1748
     /* 2A1898 003A1718 00000000 */   nop
@@ -177,7 +177,7 @@ glabel func_003A1500
     /* 2A18E0 003A1760 000060C4 */  lwc1       $f0, 0x0($v1)
     /* 2A18E4 003A1764 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2A18E8 003A1768 DC00A58F */  lw         $a1, 0xDC($sp)
-    /* 2A18EC 003A176C 1C940E0C */  jal        func_003A5070
+    /* 2A18EC 003A176C 1C940E0C */  jal        erase__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUi
     /* 2A18F0 003A1770 1800A426 */   addiu     $a0, $s5, 0x18
     /* 2A18F4 003A1774 1000B18E */  lw         $s1, 0x10($s5)
     /* 2A18F8 003A1778 2A081100 */  slt        $at, $zero, $s1

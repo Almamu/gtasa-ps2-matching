@@ -27,7 +27,7 @@ glabel func_00178180
     /* 78338 001781B8 0000048E */  lw         $a0, 0x0($s0)
     /* 7833C 001781BC 03008010 */  beqz       $a0, .L001781CC
     /* 78340 001781C0 FFFF0224 */   addiu     $v0, $zero, -0x1
-    /* 78344 001781C4 C4420A0C */  jal        func_00290B10
+    /* 78344 001781C4 C4420A0C */  jal        GetModelInfoIndex__18CVisibilityPluginsFP8RpAtomic
     /* 78348 001781C8 00000000 */   nop
   .L001781CC:
     /* 7834C 001781CC 1000BFDF */  ld         $ra, 0x10($sp)

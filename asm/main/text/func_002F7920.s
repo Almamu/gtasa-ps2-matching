@@ -325,7 +325,7 @@ glabel func_002F7920
     /* 1F7F2C 002F7DAC 0000A0FF */  sd         $zero, 0x0($sp)
     /* 1F7F30 002F7DB0 0800A0FF */  sd         $zero, 0x8($sp)
     /* 1F7F34 002F7DB4 1000A0FF */  sd         $zero, 0x10($sp)
-    /* 1F7F38 002F7DB8 90FE090C */  jal        func_0027FA40
+    /* 1F7F38 002F7DB8 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 1F7F3C 002F7DBC 1800A0FF */   sd        $zero, 0x18($sp)
     /* 1F7F40 002F7DC0 05004010 */  beqz       $v0, .L002F7DD8
     /* 1F7F44 002F7DC4 00000000 */   nop
@@ -607,7 +607,7 @@ glabel func_002F7920
     /* 1F8340 002F81C0 030B0046 */  div.s      $f12, $f1, $f0
     /* 1F8344 002F81C4 00000000 */  nop
     /* 1F8348 002F81C8 00000000 */  nop
-    /* 1F834C 002F81CC 503D040C */  jal        func_0010F540
+    /* 1F834C 002F81CC 503D040C */  jal        RotateZ__7CMatrixFf
     /* 1F8350 002F81D0 00000000 */   nop
     /* 1F8354 002F81D4 6801A0C7 */  lwc1       $f0, 0x168($sp)
     /* 1F8358 002F81D8 300000E6 */  swc1       $f0, 0x30($s0)
@@ -792,7 +792,7 @@ glabel func_002F7920
     /* 1F85F0 002F8470 30000CC6 */  lwc1       $f12, 0x30($s0)
     /* 1F85F4 002F8474 2D280000 */  daddu      $a1, $zero, $zero
     /* 1F85F8 002F8478 34000DC6 */  lwc1       $f13, 0x34($s0)
-    /* 1F85FC 002F847C 281B0A0C */  jal        func_00286CA0
+    /* 1F85FC 002F847C 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 1F8600 002F8480 80030146 */   add.s     $f14, $f0, $f1
     /* 1F8604 002F8484 AF01A293 */  lbu        $v0, 0x1AF($sp)
     /* 1F8608 002F8488 05004010 */  beqz       $v0, .L002F84A0
@@ -898,7 +898,7 @@ glabel func_002F7920
     /* 1F8780 002F8600 30000CC6 */  lwc1       $f12, 0x30($s0)
     /* 1F8784 002F8604 2D280000 */  daddu      $a1, $zero, $zero
     /* 1F8788 002F8608 34000DC6 */  lwc1       $f13, 0x34($s0)
-    /* 1F878C 002F860C 281B0A0C */  jal        func_00286CA0
+    /* 1F878C 002F860C 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 1F8790 002F8610 80030146 */   add.s     $f14, $f0, $f1
     /* 1F8794 002F8614 AE01A293 */  lbu        $v0, 0x1AE($sp)
     /* 1F8798 002F8618 07004010 */  beqz       $v0, .L002F8638
@@ -1075,7 +1075,7 @@ glabel func_002F7920
     /* 1F8A20 002F88A0 30000CC6 */  lwc1       $f12, 0x30($s0)
     /* 1F8A24 002F88A4 2D280000 */  daddu      $a1, $zero, $zero
     /* 1F8A28 002F88A8 34000DC6 */  lwc1       $f13, 0x34($s0)
-    /* 1F8A2C 002F88AC 281B0A0C */  jal        func_00286CA0
+    /* 1F8A2C 002F88AC 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 1F8A30 002F88B0 80030146 */   add.s     $f14, $f0, $f1
     /* 1F8A34 002F88B4 AD01A293 */  lbu        $v0, 0x1AD($sp)
     /* 1F8A38 002F88B8 07004010 */  beqz       $v0, .L002F88D8

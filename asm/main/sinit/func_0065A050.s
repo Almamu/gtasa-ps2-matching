@@ -10,9 +10,9 @@
 nonmatching func_0065A050, 0x20
 
 glabel func_0065A050
-    /* 55A1D0 0065A050 8300043C */  lui        $a0, %hi(D_0082B460)
+    /* 55A1D0 0065A050 8300043C */  lui        $a0, %hi(aRopes__6CRopes)
     /* 55A1D4 0065A054 3B00053C */  lui        $a1, %hi(func_003AEFE0)
-    /* 55A1D8 0065A058 60B48424 */  addiu      $a0, $a0, %lo(D_0082B460)
+    /* 55A1D8 0065A058 60B48424 */  addiu      $a0, $a0, %lo(aRopes__6CRopes)
     /* 55A1DC 0065A05C E0EFA524 */  addiu      $a1, $a1, %lo(func_003AEFE0)
     /* 55A1E0 0065A060 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A1E4 0065A064 28030724 */  addiu      $a3, $zero, 0x328

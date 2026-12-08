@@ -40,7 +40,7 @@ glabel func_003E0200
   .L003E026C:
     /* 2E03EC 003E026C 0400A010 */  beqz       $a1, .L003E0280
     /* 2E03F0 003E0270 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2E03F4 003E0274 1073060C */  jal        func_0019CC40
+    /* 2E03F4 003E0274 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E03F8 003E0278 00000000 */   nop
     /* 2E03FC 003E027C FF004230 */  andi       $v0, $v0, 0xFF
   .L003E0280:
@@ -57,7 +57,7 @@ glabel func_003E0200
   .L003E02A8:
     /* 2E0428 003E02A8 0400A010 */  beqz       $a1, .L003E02BC
     /* 2E042C 003E02AC 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2E0430 003E02B0 1073060C */  jal        func_0019CC40
+    /* 2E0430 003E02B0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E0434 003E02B4 00000000 */   nop
     /* 2E0438 003E02B8 FF004230 */  andi       $v0, $v0, 0xFF
   .L003E02BC:

@@ -11,19 +11,19 @@ nonmatching func_00658FD0, 0xBC
 
 glabel func_00658FD0
     /* 559150 00658FD0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 559154 00658FD4 7000043C */  lui        $a0, %hi(D_00701FE0)
+    /* 559154 00658FD4 7000043C */  lui        $a0, %hi(ArrowBlipColour__6CRadar)
     /* 559158 00658FD8 2700053C */  lui        $a1, %hi(__ct__5CRGBAFv)
     /* 55915C 00658FDC 1200063C */  lui        $a2, %hi(__dt__5CRGBAFv)
     /* 559160 00658FE0 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 559164 00658FE4 E01F8424 */  addiu      $a0, $a0, %lo(D_00701FE0)
+    /* 559164 00658FE4 E01F8424 */  addiu      $a0, $a0, %lo(ArrowBlipColour__6CRadar)
     /* 559168 00658FE8 60F5A524 */  addiu      $a1, $a1, %lo(__ct__5CRGBAFv)
     /* 55916C 00658FEC 80ECC624 */  addiu      $a2, $a2, %lo(__dt__5CRGBAFv)
     /* 559170 00658FF0 04000724 */  addiu      $a3, $zero, 0x4
     /* 559174 00658FF4 1859150C */  jal        __construct_array
     /* 559178 00658FF8 06000824 */   addiu     $t0, $zero, 0x6
-    /* 55917C 00658FFC 7000043C */  lui        $a0, %hi(D_00702000)
+    /* 55917C 00658FFC 7000043C */  lui        $a0, %hi(ms_RadarTrace__6CRadar)
     /* 559180 00659000 2700053C */  lui        $a1, %hi(func_0026F550)
-    /* 559184 00659004 00208424 */  addiu      $a0, $a0, %lo(D_00702000)
+    /* 559184 00659004 00208424 */  addiu      $a0, $a0, %lo(ms_RadarTrace__6CRadar)
     /* 559188 00659008 50F5A524 */  addiu      $a1, $a1, %lo(func_0026F550)
     /* 55918C 0065900C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559190 00659010 28000724 */  addiu      $a3, $zero, 0x28
@@ -34,13 +34,13 @@ glabel func_00658FD0
     /* 5591A4 00659024 40426334 */  ori        $v1, $v1, (0xF4240 & 0xFFFF)
     /* 5591A8 00659028 C0BD4234 */  ori        $v0, $v0, (0xFFF0BDC0 & 0xFFFF)
     /* 5591AC 0065902C 00088344 */  mtc1       $v1, $f1
-    /* 5591B0 00659030 7000043C */  lui        $a0, %hi(D_00703B70)
+    /* 5591B0 00659030 7000043C */  lui        $a0, %hi(RadarBlipSprites__6CRadar)
     /* 5591B4 00659034 00008244 */  mtc1       $v0, $f0
     /* 5591B8 00659038 2B00053C */  lui        $a1, %hi(func_002B07D0)
     /* 5591BC 0065903C 60088046 */  cvt.s.w    $f1, $f1
     /* 5591C0 00659040 7000013C */  lui        $at, %hi(D_00703B60)
     /* 5591C4 00659044 2B00063C */  lui        $a2, %hi(func_002B07E0)
-    /* 5591C8 00659048 703B8424 */  addiu      $a0, $a0, %lo(D_00703B70)
+    /* 5591C8 00659048 703B8424 */  addiu      $a0, $a0, %lo(RadarBlipSprites__6CRadar)
     /* 5591CC 0065904C D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
     /* 5591D0 00659050 E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
     /* 5591D4 00659054 04000724 */  addiu      $a3, $zero, 0x4

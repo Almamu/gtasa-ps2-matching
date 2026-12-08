@@ -48,7 +48,7 @@ glabel func_00412B10
     /* 312D18 00412B98 3400A2E7 */  swc1       $f2, 0x34($sp)
     /* 312D1C 00412B9C 3000A0E7 */  swc1       $f0, 0x30($sp)
     /* 312D20 00412BA0 3400028E */  lw         $v0, 0x34($s0)
-    /* 312D24 00412BA4 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 312D24 00412BA4 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 312D28 00412BA8 34F8090C */  jal        func_0027E0D0
     /* 312D2C 00412BAC 0000A0FF */   sd        $zero, 0x0($sp)
     /* 312D30 00412BB0 03004014 */  bnez       $v0, .L00412BC0
@@ -56,9 +56,9 @@ glabel func_00412B10
     /* 312D38 00412BB8 01000224 */  addiu      $v0, $zero, 0x1
     /* 312D3C 00412BBC 1C0002A2 */  sb         $v0, 0x1C($s0)
   .L00412BC0:
-    /* 312D40 00412BC0 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 312D40 00412BC0 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
   .L00412BC4:
-    /* 312D44 00412BC4 D240150C */  jal        func_00550348
+    /* 312D44 00412BC4 D240150C */  jal        rand
     /* 312D48 00412BC8 00000000 */   nop
     /* 312D4C 00412BCC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 312D50 00412BD0 00088344 */  mtc1       $v1, $f1

@@ -136,7 +136,7 @@ glabel func_0055FD60
     /* 4600B4 0055FF34 88A8150C */  jal        func_0056A220
     /* 4600B8 0055FF38 2D20A000 */   daddu     $a0, $a1, $zero
     /* 4600BC 0055FF3C 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 4600C0 0055FF40 E83A040C */  jal        func_0010EBA0
+    /* 4600C0 0055FF40 E83A040C */  jal        __dt__7CMatrixFv
     /* 4600C4 0055FF44 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4600C8 0055FF48 1B000010 */  b          .L0055FFB8
     /* 4600CC 0055FF4C 00000000 */   nop
@@ -155,20 +155,20 @@ glabel func_0055FD60
     /* 4600F8 0055FF78 04008224 */  addiu      $v0, $a0, 0x4
   .L0055FF7C:
     /* 4600FC 0055FF7C 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 460100 0055FF80 ACA8150C */  jal        func_0056A2B0
+    /* 460100 0055FF80 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 460104 0055FF84 2D284000 */   daddu     $a1, $v0, $zero
     /* 460108 0055FF88 07000010 */  b          .L0055FFA8
     /* 46010C 0055FF8C 00000000 */   nop
   .L0055FF90:
     /* 460110 0055FF90 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 460114 0055FF94 E83A040C */  jal        func_0010EBA0
+    /* 460114 0055FF94 E83A040C */  jal        __dt__7CMatrixFv
     /* 460118 0055FF98 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 46011C 0055FF9C 06000010 */  b          .L0055FFB8
     /* 460120 0055FFA0 00000000 */   nop
     /* 460124 0055FFA4 00000000 */  nop
   .L0055FFA8:
     /* 460128 0055FFA8 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 46012C 0055FFAC E83A040C */  jal        func_0010EBA0
+    /* 46012C 0055FFAC E83A040C */  jal        __dt__7CMatrixFv
     /* 460130 0055FFB0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 460134 0055FFB4 00000000 */  nop
   .L0055FFB8:

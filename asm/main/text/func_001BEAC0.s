@@ -12,14 +12,14 @@ nonmatching func_001BEAC0, 0x54
 glabel func_001BEAC0
     /* BEC40 001BEAC0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* BEC44 001BEAC4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* BEC48 001BEAC8 D240150C */  jal        func_00550348
+    /* BEC48 001BEAC8 D240150C */  jal        rand
     /* BEC4C 001BEACC B00384AF */   sw        $a0, %gp_rel(D_0066B5A0)($gp)
     /* BEC50 001BEAD0 B003838F */  lw         $v1, %gp_rel(D_0066B5A0)($gp)
     /* BEC54 001BEAD4 1A004300 */  div        $zero, $v0, $v1
     /* BEC58 001BEAD8 00000000 */  nop
     /* BEC5C 001BEADC 00000000 */  nop
     /* BEC60 001BEAE0 10100000 */  mfhi       $v0
-    /* BEC64 001BEAE4 D240150C */  jal        func_00550348
+    /* BEC64 001BEAE4 D240150C */  jal        rand
     /* BEC68 001BEAE8 B40382AF */   sw        $v0, %gp_rel(D_0066B5A4)($gp)
     /* BEC6C 001BEAEC 10004330 */  andi       $v1, $v0, 0x10
     /* BEC70 001BEAF0 03006010 */  beqz       $v1, .L001BEB00

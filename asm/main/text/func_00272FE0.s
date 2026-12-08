@@ -51,7 +51,7 @@ glabel func_00272FE0
     /* 1731F8 00273078 4800A0AF */  sw         $zero, 0x48($sp)
     /* 1731FC 0027307C 6800A0AF */  sw         $zero, 0x68($sp)
     /* 173200 00273080 6400A0AF */  sw         $zero, 0x64($sp)
-    /* 173204 00273084 2ED50C0C */  jal        func_003354B8
+    /* 173204 00273084 2ED50C0C */  jal        RwMatrixRotate
     /* 173208 00273088 6000A0AF */   sw        $zero, 0x60($sp)
     /* 17320C 0027308C 3443033C */  lui        $v1, (0x43340000 >> 16)
     /* 173210 00273090 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -65,11 +65,11 @@ glabel func_00272FE0
     /* 173230 002730B0 03080046 */  div.s      $f0, $f1, $f0
     /* 173234 002730B4 00000000 */  nop
     /* 173238 002730B8 00000000 */  nop
-    /* 17323C 002730BC 2ED50C0C */  jal        func_003354B8
+    /* 17323C 002730BC 2ED50C0C */  jal        RwMatrixRotate
     /* 173240 002730C0 00130046 */   add.s     $f12, $f2, $f0
     /* 173244 002730C4 2D280002 */  daddu      $a1, $s0, $zero
     /* 173248 002730C8 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 17324C 002730CC D8D30C0C */  jal        func_00334F60
+    /* 17324C 002730CC D8D30C0C */  jal        RwMatrixTranslate
     /* 173250 002730D0 02000624 */   addiu     $a2, $zero, 0x2
     /* 173254 002730D4 3000A427 */  addiu      $a0, $sp, 0x30
     /* 173258 002730D8 40CC090C */  jal        func_00273100

@@ -217,7 +217,7 @@ glabel func_001F6330
     /* F67A8 001F6628 7000A4E7 */  swc1       $f4, 0x70($sp)
     /* F67AC 001F662C 7400A3E7 */  swc1       $f3, 0x74($sp)
     /* F67B0 001F6630 7800A2E7 */  swc1       $f2, 0x78($sp)
-    /* F67B4 001F6634 64180A0C */  jal        func_00286190
+    /* F67B4 001F6634 64180A0C */  jal        FindMissionEntitiesIntersectingCube__6CWorldFRC7CVectorRC7CVectorPssPP7CEntitybbb
     /* F67B8 001F6638 6800A0E7 */   swc1      $f0, 0x68($sp)
     /* F67BC 001F663C 7E00A287 */  lh         $v0, 0x7E($sp)
     /* F67C0 001F6640 22004014 */  bnez       $v0, .L001F66CC

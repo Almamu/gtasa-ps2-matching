@@ -17,7 +17,7 @@ glabel func_003E7220
     /* 2E73B0 003E7230 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E73B4 003E7234 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E73B8 003E7238 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2E73BC 003E723C 9877060C */  jal        func_0019DE60
+    /* 2E73BC 003E723C 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E73C0 003E7240 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E73C4 003E7244 03004014 */  bnez       $v0, .L003E7254
     /* 2E73C8 003E7248 00000000 */   nop
@@ -30,12 +30,12 @@ glabel func_003E7220
     /* 2E73E0 003E7260 37000010 */  b          .L003E7340
     /* 2E73E4 003E7264 2D100000 */   daddu     $v0, $zero, $zero
   .L003E7268:
-    /* 2E73E8 003E7268 4C90090C */  jal        func_00264130
+    /* 2E73E8 003E7268 4C90090C */  jal        FindPlayerPed__Fi
     /* 2E73EC 003E726C 2D900000 */   daddu     $s2, $zero, $zero
     /* 2E73F0 003E7270 B404428C */  lw         $v0, 0x4B4($v0)
     /* 2E73F4 003E7274 03000524 */  addiu      $a1, $zero, 0x3
     /* 2E73F8 003E7278 BD020624 */  addiu      $a2, $zero, 0x2BD
-    /* 2E73FC 003E727C 647F110C */  jal        func_0045FD90
+    /* 2E73FC 003E727C 647F110C */  jal        FindTaskByType__12CTaskManagerCFii
     /* 2E7400 003E7280 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E7404 003E7284 02004010 */  beqz       $v0, .L003E7290
     /* 2E7408 003E7288 00000000 */   nop
@@ -47,12 +47,12 @@ glabel func_003E7220
     /* 2E741C 003E729C 3000BFDF */   ld        $ra, 0x30($sp)
   .L003E72A0:
     /* 2E7420 003E72A0 0C00328E */  lw         $s2, 0xC($s1)
-    /* 2E7424 003E72A4 4C90090C */  jal        func_00264130
+    /* 2E7424 003E72A4 4C90090C */  jal        FindPlayerPed__Fi
     /* 2E7428 003E72A8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E742C 003E72AC CC05428C */  lw         $v0, 0x5CC($v0)
     /* 2E7430 003E72B0 0D004216 */  bne        $s2, $v0, .L003E72E8
     /* 2E7434 003E72B4 00000000 */   nop
-    /* 2E7438 003E72B8 F8E8070C */  jal        func_001FA3E0
+    /* 2E7438 003E72B8 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 2E743C 003E72BC 00000000 */   nop
     /* 2E7440 003E72C0 07004014 */  bnez       $v0, .L003E72E0
     /* 2E7444 003E72C4 2D200000 */   daddu     $a0, $zero, $zero

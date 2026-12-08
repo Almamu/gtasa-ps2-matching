@@ -103,11 +103,11 @@ glabel func_004DB3F0
     /* 3DB6C4 004DB544 00000000 */  nop
   .L004DB548:
     /* 3DB6C8 004DB548 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3DB6CC 004DB54C CC31160C */  jal        func_0058C730
+    /* 3DB6CC 004DB54C CC31160C */  jal        setIplDef__9CColAccelFi6IplDef
     /* 3DB6D0 004DB550 2D284002 */   daddu     $a1, $s2, $zero
     /* 3DB6D4 004DB554 B414848F */  lw         $a0, %gp_rel(D_0066C6A4)($gp)
     /* 3DB6D8 004DB558 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3DB6DC 004DB55C F86A130C */  jal        func_004DABE0
+    /* 3DB6DC 004DB55C F86A130C */  jal        AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3DB6E0 004DB560 2D304002 */   daddu     $a2, $s2, $zero
     /* 3DB6E4 004DB564 00000000 */  nop
   .L004DB568:

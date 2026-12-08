@@ -35,11 +35,11 @@ glabel func_00434900
     /* 334AD0 00434950 04004426 */   addiu     $a0, $s2, 0x4
     /* 334AD4 00434954 30004424 */  addiu      $a0, $v0, 0x30
   .L00434958:
-    /* 334AD8 00434958 BC13160C */  jal        func_00584EF0
+    /* 334AD8 00434958 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 334ADC 0043495C 0C00658E */   lw        $a1, 0xC($s3)
     /* 334AE0 00434960 0C00658E */  lw         $a1, 0xC($s3)
     /* 334AE4 00434964 2D884000 */  daddu      $s1, $v0, $zero
-    /* 334AE8 00434968 BC13160C */  jal        func_00584EF0
+    /* 334AE8 00434968 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 334AEC 0043496C 38006426 */   addiu     $a0, $s3, 0x38
     /* 334AF0 00434970 2D804000 */  daddu      $s0, $v0, $zero
     /* 334AF4 00434974 1400428E */  lw         $v0, 0x14($s2)

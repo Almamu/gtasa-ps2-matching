@@ -24,7 +24,7 @@ glabel func_003FBAF0
     /* 2FBC9C 003FBB1C 2400B4C4 */  lwc1       $f20, 0x24($a1)
     /* 2FBCA0 003FBB20 43000012 */  beqz       $s0, .L003FBC30
     /* 2FBCA4 003FBB24 14009226 */   addiu     $s2, $s4, 0x14
-    /* 2FBCA8 003FBB28 88F20F0C */  jal        func_003FCA20
+    /* 2FBCA8 003FBB28 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2FBCAC 003FBB2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2FBCB0 003FBB30 04004014 */  bnez       $v0, .L003FBB44
     /* 2FBCB4 003FBB34 0C001126 */   addiu     $s1, $s0, 0xC

@@ -30,11 +30,11 @@ glabel func_002C2900
     /* 1C2AC4 002C2944 0A006210 */  beq        $v1, $v0, .L002C2970
     /* 1C2AC8 002C2948 E83A012A */   slti      $at, $s0, 0x3AE8
     /* 1C2ACC 002C294C 06002010 */  beqz       $at, .L002C2968
-    /* 1C2AD0 002C2950 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* 1C2AD0 002C2950 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C2AD4 002C2954 80181000 */  sll        $v1, $s0, 2
-    /* 1C2AD8 002C2958 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C2AD8 002C2958 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C2ADC 002C295C 21104300 */  addu       $v0, $v0, $v1
-    /* 1C2AE0 002C2960 3C410A0C */  jal        func_002904F0
+    /* 1C2AE0 002C2960 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 1C2AE4 002C2964 0000448C */   lw        $a0, 0x0($v0)
   .L002C2968:
     /* 1C2AE8 002C2968 83000010 */  b          .L002C2B78
@@ -55,9 +55,9 @@ glabel func_002C2900
     /* 1C2B20 002C29A0 E83A012A */  slti       $at, $s0, 0x3AE8
     /* 1C2B24 002C29A4 2A002010 */  beqz       $at, .L002C2A50
     /* 1C2B28 002C29A8 2D984000 */   daddu     $s3, $v0, $zero
-    /* 1C2B2C 002C29AC 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1C2B2C 002C29AC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C2B30 002C29B0 80181000 */  sll        $v1, $s0, 2
-    /* 1C2B34 002C29B4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C2B34 002C29B4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C2B38 002C29B8 21104300 */  addu       $v0, $v0, $v1
     /* 1C2B3C 002C29BC 0000528C */  lw         $s2, 0x0($v0)
     /* 1C2B40 002C29C0 9C05040C */  jal        func_00101670
@@ -77,7 +77,7 @@ glabel func_002C2900
   .L002C29F8:
     /* 1C2B78 002C29F8 B005040C */  jal        func_001016C0
     /* 1C2B7C 002C29FC 00000000 */   nop
-    /* 1C2B80 002C2A00 3C410A0C */  jal        func_002904F0
+    /* 1C2B80 002C2A00 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 1C2B84 002C2A04 2D204002 */   daddu     $a0, $s2, $zero
     /* 1C2B88 002C2A08 A8050C0C */  jal        func_003016A0
     /* 1C2B8C 002C2A0C 0A004486 */   lh        $a0, 0xA($s2)

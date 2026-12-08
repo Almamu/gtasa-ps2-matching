@@ -106,7 +106,7 @@ glabel func_002FB1D0
     /* 1FB4C0 002FB340 740A20AE */  sw         $zero, 0xA74($s1)
     /* 1FB4C4 002FB344 780A22A2 */  sb         $v0, 0xA78($s1)
     /* 1FB4C8 002FB348 200A20A2 */  sb         $zero, 0xA20($s1)
-    /* 1FB4CC 002FB34C D240150C */  jal        func_00550348
+    /* 1FB4CC 002FB34C D240150C */  jal        rand
     /* 1FB4D0 002FB350 790A20A2 */   sb        $zero, 0xA79($s1)
     /* 1FB4D4 002FB354 00088244 */  mtc1       $v0, $f1
     /* 1FB4D8 002FB358 C040043C */  lui        $a0, (0x40C00000 >> 16)

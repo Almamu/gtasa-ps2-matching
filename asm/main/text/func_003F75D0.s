@@ -24,7 +24,7 @@ glabel func_003F75D0
     /* 2F777C 003F75FC 2D300000 */  daddu      $a2, $zero, $zero
     /* 2F7780 003F7600 2D380000 */  daddu      $a3, $zero, $zero
     /* 2F7784 003F7604 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2F7788 003F7608 48B00B0C */  jal        func_002EC120
+    /* 2F7788 003F7608 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2F778C 003F760C 2D480000 */   daddu     $t1, $zero, $zero
     /* 2F7790 003F7610 A4F20F0C */  jal        func_003FCA90
     /* 2F7794 003F7614 40000424 */   addiu     $a0, $zero, 0x40

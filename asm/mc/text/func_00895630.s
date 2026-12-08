@@ -96,7 +96,7 @@ glabel func_00895630
     /* 7DE0 00895760 AC3A220C */  jal        func_0088EAB0
     /* 7DE4 00895764 30000524 */   addiu     $a1, $zero, 0x30
     /* 7DE8 00895768 1400658E */  lw         $a1, 0x14($s3)
-    /* 7DEC 0089576C A43F040C */  jal        func_0010FE90
+    /* 7DEC 0089576C A43F040C */  jal        DecompressIntoFullMatrix__27CCompressedMatrixNotAlignedFR7CMatrix
     /* 7DF0 00895770 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 7DF4 00895774 00004292 */  lbu        $v0, 0x0($s2)
     /* 7DF8 00895778 2D206002 */  daddu      $a0, $s3, $zero

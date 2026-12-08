@@ -46,10 +46,10 @@ glabel func_004E12F0
     /* 3E14EC 004E136C 09000045 */  bc1f       .L004E1394
     /* 3E14F0 004E1370 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E14F4 004E1374 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E14F8 004E1378 743E110C */  jal        func_0044F9D0
+    /* 3E14F8 004E1378 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 3E14FC 004E137C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E1500 004E1380 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E1504 004E1384 A084130C */  jal        func_004E1280
+    /* 3E1504 004E1384 A084130C */  jal        Finish__24CTaskSimpleGoToPointFineFP4CPed
     /* 3E1508 004E1388 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E150C 004E138C 1B000010 */  b          .L004E13FC
     /* 3E1510 004E1390 01000224 */   addiu     $v0, $zero, 0x1
@@ -59,10 +59,10 @@ glabel func_004E12F0
     /* 3E151C 004E139C 09004010 */  beqz       $v0, .L004E13C4
     /* 3E1520 004E13A0 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E1524 004E13A4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E1528 004E13A8 743E110C */  jal        func_0044F9D0
+    /* 3E1528 004E13A8 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 3E152C 004E13AC 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E1530 004E13B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E1534 004E13B4 A084130C */  jal        func_004E1280
+    /* 3E1534 004E13B4 A084130C */  jal        Finish__24CTaskSimpleGoToPointFineFP4CPed
     /* 3E1538 004E13B8 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E153C 004E13BC 0F000010 */  b          .L004E13FC
     /* 3E1540 004E13C0 01000224 */   addiu     $v0, $zero, 0x1

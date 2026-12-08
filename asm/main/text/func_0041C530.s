@@ -66,7 +66,7 @@ glabel func_0041C530
     /* 31C774 0041C5F4 00608344 */  mtc1       $v1, $f12
     /* 31C778 0041C5F8 64000524 */  addiu      $a1, $zero, 0x64
     /* 31C77C 0041C5FC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31C780 0041C600 F062100C */  jal        func_00418BC0
+    /* 31C780 0041C600 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 31C784 0041C604 2D380000 */   daddu     $a3, $zero, $zero
     /* 31C788 0041C608 1C000010 */  b          .L0041C67C
     /* 31C78C 0041C60C 00000000 */   nop

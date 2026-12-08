@@ -65,7 +65,7 @@ glabel func_00472780
     /* 3729CC 0047284C 25104300 */  or         $v0, $v0, $v1
     /* 3729D0 00472850 1D00C2A0 */  sb         $v0, 0x1D($a2)
     /* 3729D4 00472854 0800C48E */  lw         $a0, 0x8($s6)
-    /* 3729D8 00472858 74AE0B0C */  jal        func_002EB9D0
+    /* 3729D8 00472858 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3729DC 0047285C 0800C526 */   addiu     $a1, $s6, 0x8
     /* 3729E0 00472860 2D10C002 */  daddu      $v0, $s6, $zero
   .L00472864:

@@ -25,7 +25,7 @@ glabel func_00227FA0
     /* 128150 00227FD0 BC0180C4 */  lwc1       $f0, 0x1BC($a0)
     /* 128154 00227FD4 7000013C */  lui        $at, %hi(D_006FF5D8)
     /* 128158 00227FD8 D8F520E4 */  swc1       $f0, %lo(D_006FF5D8)($at)
-    /* 12815C 00227FDC 1840040C */  jal        func_00110060
+    /* 12815C 00227FDC 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 128160 00227FE0 2000A427 */   addiu     $a0, $sp, 0x20
     /* 128164 00227FE4 2000A2C7 */  lwc1       $f2, 0x20($sp)
     /* 128168 00227FE8 7000013C */  lui        $at, %hi(D_006FF5E0)

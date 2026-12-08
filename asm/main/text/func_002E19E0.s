@@ -15,8 +15,8 @@ glabel func_002E19E0
     /* 1E1B68 002E19E8 1000B17F */  sq         $s1, 0x10($sp)
     /* 1E1B6C 002E19EC 0000B07F */  sq         $s0, 0x0($sp)
     /* 1E1B70 002E19F0 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1E1B74 002E19F4 8100103C */  lui        $s0, %hi(D_00808290)
-    /* 1E1B78 002E19F8 90821026 */  addiu      $s0, $s0, %lo(D_00808290)
+    /* 1E1B74 002E19F4 8100103C */  lui        $s0, %hi(aArray__11CEscalators)
+    /* 1E1B78 002E19F8 90821026 */  addiu      $s0, $s0, %lo(aArray__11CEscalators)
     /* 1E1B7C 002E19FC 00000000 */  nop
   .L002E1A00:
     /* 1E1B80 002E1A00 70000392 */  lbu        $v1, 0x70($s0)

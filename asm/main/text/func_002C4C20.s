@@ -47,9 +47,9 @@ glabel func_002C4C20
     /* 1C4E1C 002C4C9C 00000000 */   nop
     /* 1C4E20 002C4CA0 22004586 */  lh         $a1, 0x22($s2)
     /* 1C4E24 002C4CA4 BC1E0400 */  dsll32     $v1, $a0, 26
-    /* 1C4E28 002C4CA8 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* 1C4E28 002C4CA8 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C4E2C 002C4CAC FE1F0300 */  dsrl32     $v1, $v1, 31
-    /* 1C4E30 002C4CB0 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 1C4E30 002C4CB0 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C4E34 002C4CB4 80280500 */  sll        $a1, $a1, 2
     /* 1C4E38 002C4CB8 21208500 */  addu       $a0, $a0, $a1
     /* 1C4E3C 002C4CBC 0A006014 */  bnez       $v1, .L002C4CE8

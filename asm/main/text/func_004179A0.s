@@ -184,13 +184,13 @@ glabel func_004179A0
     /* 317D94 00417C14 00608244 */  mtc1       $v0, $f12
     /* 317D98 00417C18 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 317D9C 00417C1C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 317DA0 00417C20 F062100C */  jal        func_00418BC0
+    /* 317DA0 00417C20 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 317DA4 00417C24 2D380000 */   daddu     $a3, $zero, $zero
     /* 317DA8 00417C28 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 317DAC 00417C2C 2C63100C */  jal        func_00418CB0
+    /* 317DAC 00417C2C 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 317DB0 00417C30 2D282002 */   daddu     $a1, $s1, $zero
     /* 317DB4 00417C34 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 317DB8 00417C38 1463100C */  jal        func_00418C50
+    /* 317DB8 00417C38 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 317DBC 00417C3C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 317DC0 00417C40 2D204002 */  daddu      $a0, $s2, $zero
     /* 317DC4 00417C44 2D302002 */  daddu      $a2, $s1, $zero

@@ -81,9 +81,9 @@ glabel func_0088DA00
     /* 170 0088DAF0 59000010 */  b          .L0088DC58
     /* 174 0088DAF4 00000000 */   nop
   jlabel .L0088DAF8
-    /* 178 0088DAF8 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 178 0088DAF8 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 17C 0088DAFC BC5B220C */  jal        func_00896EF0
-    /* 180 0088DB00 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 180 0088DB00 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 184 0088DB04 54000010 */  b          .L0088DC58
     /* 188 0088DB08 00000000 */   nop
     /* 18C 0088DB0C 00000000 */  nop

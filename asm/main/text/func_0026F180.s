@@ -24,7 +24,7 @@ glabel func_0026F180
     /* 16F32C 0026F1AC 640881C7 */  lwc1       $f1, %gp_rel(D_0066BA54)($gp)
     /* 16F330 0026F1B0 A0108046 */  cvt.s.w    $f2, $f2
     /* 16F334 0026F1B4 FA43023C */  lui        $v0, (0x43FA0000 >> 16)
-    /* 16F338 0026F1B8 600880C7 */  lwc1       $f0, %gp_rel(D_0066BA50)($gp)
+    /* 16F338 0026F1B8 600880C7 */  lwc1       $f0, %gp_rel(vec2DRadarOrigin__6CRadar)($gp)
     /* 16F33C 0026F1BC 00150146 */  add.s      $f20, $f2, $f1
     /* 16F340 0026F1C0 40100046 */  add.s      $f1, $f2, $f0
     /* 16F344 0026F1C4 00008244 */  mtc1       $v0, $f0
@@ -32,7 +32,7 @@ glabel func_0026F180
     /* 16F34C 0026F1CC 030B0046 */  div.s      $f12, $f1, $f0
     /* 16F350 0026F1D0 00000000 */  nop
     /* 16F354 0026F1D4 00000000 */  nop
-    /* 16F358 0026F1D8 0EEC140C */  jal        func_0053B038
+    /* 16F358 0026F1D8 0EEC140C */  jal        floorf
     /* 16F35C 0026F1DC 00000000 */   nop
     /* 16F360 0026F1E0 FA43033C */  lui        $v1, (0x43FA0000 >> 16)
     /* 16F364 0026F1E4 3041023C */  lui        $v0, (0x41300000 >> 16)
@@ -44,7 +44,7 @@ glabel func_0026F180
     /* 16F37C 0026F1FC 00008244 */  mtc1       $v0, $f0
     /* 16F380 0026F200 00000000 */  nop
     /* 16F384 0026F204 00000000 */  nop
-    /* 16F388 0026F208 88EB140C */  jal        func_0053AE20
+    /* 16F388 0026F208 88EB140C */  jal        ceilf
     /* 16F38C 0026F20C 01030146 */   sub.s     $f12, $f0, $f1
     /* 16F390 0026F210 FAFF4226 */  addiu      $v0, $s2, -0x6
     /* 16F394 0026F214 05000624 */  addiu      $a2, $zero, 0x5
@@ -92,7 +92,7 @@ glabel func_0026F180
     /* 16F43C 0026F2BC 00008244 */  mtc1       $v0, $f0
     /* 16F440 0026F2C0 7000013C */  lui        $at, %hi(D_00703B64)
     /* 16F444 0026F2C4 20008046 */  cvt.s.w    $f0, $f0
-    /* 16F448 0026F2C8 00B6090C */  jal        func_0026D800
+    /* 16F448 0026F2C8 00B6090C */  jal        StreamRadarSections__6CRadarFii
     /* 16F44C 0026F2CC 643B20E4 */   swc1      $f0, %lo(D_00703B64)($at)
     /* 16F450 0026F2D0 8200103C */  lui        $s0, %hi(D_008250D0)
     /* 16F454 0026F2D4 0E000424 */  addiu      $a0, $zero, 0xE
@@ -166,17 +166,17 @@ glabel func_0026F180
     /* 16F564 0026F3E4 48BA090C */  jal        func_0026E920
     /* 16F568 0026F3E8 2D200000 */   daddu     $a0, $zero, $zero
     /* 16F56C 0026F3EC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 16F570 0026F3F0 B48F090C */  jal        func_00263ED0
+    /* 16F570 0026F3F0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 16F574 0026F3F4 2D280000 */   daddu     $a1, $zero, $zero
     /* 16F578 0026F3F8 47004010 */  beqz       $v0, .L0026F518
     /* 16F57C 0026F3FC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 16F580 0026F400 B48F090C */  jal        func_00263ED0
+    /* 16F580 0026F400 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 16F584 0026F404 2D280000 */   daddu     $a1, $zero, $zero
     /* 16F588 0026F408 D005438C */  lw         $v1, 0x5D0($v0)
     /* 16F58C 0026F40C 04000224 */  addiu      $v0, $zero, 0x4
     /* 16F590 0026F410 41006214 */  bne        $v1, $v0, .L0026F518
     /* 16F594 0026F414 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 16F598 0026F418 B48F090C */  jal        func_00263ED0
+    /* 16F598 0026F418 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 16F59C 0026F41C 2D280000 */   daddu     $a1, $zero, $zero
     /* 16F5A0 0026F420 22004384 */  lh         $v1, 0x22($v0)
     /* 16F5A4 0026F424 1B020224 */  addiu      $v0, $zero, 0x21B
@@ -193,17 +193,17 @@ glabel func_0026F180
     /* 16F5D0 0026F450 700880E7 */   swc1      $f0, %gp_rel(D_0066BA60)($gp)
     /* 16F5D4 0026F454 740880E7 */  swc1       $f0, %gp_rel(D_0066BA64)($gp)
     /* 16F5D8 0026F458 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 16F5DC 0026F45C B48F090C */  jal        func_00263ED0
+    /* 16F5DC 0026F45C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 16F5E0 0026F460 2D280000 */   daddu     $a1, $zero, $zero
     /* 16F5E4 0026F464 1400428C */  lw         $v0, 0x14($v0)
     /* 16F5E8 0026F468 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 16F5EC 0026F46C 280056C4 */  lwc1       $f22, 0x28($v0)
-    /* 16F5F0 0026F470 B48F090C */  jal        func_00263ED0
+    /* 16F5F0 0026F470 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 16F5F4 0026F474 2D280000 */   daddu     $a1, $zero, $zero
     /* 16F5F8 0026F478 1400428C */  lw         $v0, 0x14($v0)
     /* 16F5FC 0026F47C 46B30046 */  mov.s      $f13, $f22
     /* 16F600 0026F480 180040C4 */  lwc1       $f0, 0x18($v0)
-    /* 16F604 0026F484 0AED140C */  jal        func_0053B428
+    /* 16F604 0026F484 0AED140C */  jal        atan2f
     /* 16F608 0026F488 07030046 */   neg.s     $f12, $f0
     /* 16F60C 0026F48C 14000524 */  addiu      $a1, $zero, 0x14
     /* 16F610 0026F490 6C00A427 */  addiu      $a0, $sp, 0x6C

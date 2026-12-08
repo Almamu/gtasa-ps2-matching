@@ -118,7 +118,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373C5C 00473ADC 4C0040C6 */  lwc1       $f0, 0x4C($s2)
     /* 373C60 00473AE0 4C0000E6 */  swc1       $f0, 0x4C($s0)
     /* 373C64 00473AE4 1400428E */  lw         $v0, 0x14($s2)
-    /* 373C68 00473AE8 D240150C */  jal        func_00550348
+    /* 373C68 00473AE8 D240150C */  jal        rand
     /* 373C6C 00473AEC 10005424 */   addiu     $s4, $v0, 0x10
     /* 373C70 00473AF0 00008244 */  mtc1       $v0, $f0
     /* 373C74 00473AF4 148385C7 */  lwc1       $f5, %gp_rel(D_00663504)($gp)
@@ -143,7 +143,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373CC0 00473B40 4C0000C6 */  lwc1       $f0, 0x4C($s0)
     /* 373CC4 00473B44 00000346 */  add.s      $f0, $f0, $f3
     /* 373CC8 00473B48 4C0000E6 */  swc1       $f0, 0x4C($s0)
-    /* 373CCC 00473B4C D240150C */  jal        func_00550348
+    /* 373CCC 00473B4C D240150C */  jal        rand
     /* 373CD0 00473B50 1400548E */   lw        $s4, 0x14($s2)
     /* 373CD4 00473B54 00008244 */  mtc1       $v0, $f0
     /* 373CD8 00473B58 2D200002 */  daddu      $a0, $s0, $zero
@@ -237,7 +237,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373E30 00473CB0 04004010 */  beqz       $v0, .L00473CC4
     /* 373E34 00473CB4 00000000 */   nop
     /* 373E38 00473CB8 1400248E */  lw         $a0, 0x14($s1)
-    /* 373E3C 00473CBC 74AE0B0C */  jal        func_002EB9D0
+    /* 373E3C 00473CBC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 373E40 00473CC0 14002526 */   addiu     $a1, $s1, 0x14
   .L00473CC4:
     /* 373E44 00473CC4 1C00238E */  lw         $v1, 0x1C($s1)

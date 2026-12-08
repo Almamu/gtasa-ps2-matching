@@ -92,7 +92,7 @@ glabel func_008A13B0
     /* 13B68 008A14E8 C8F68527 */  addiu      $a1, $gp, %gp_rel(D_0066A8B8)
     /* 13B6C 008A14EC 3F00A2A3 */  sb         $v0, 0x3F($sp)
     /* 13B70 008A14F0 3000A627 */  addiu      $a2, $sp, 0x30
-    /* 13B74 008A14F4 2A44150C */  jal        func_005510A8
+    /* 13B74 008A14F4 2A44150C */  jal        sscanf
     /* 13B78 008A14F8 3F00A727 */   addiu     $a3, $sp, 0x3F
     /* 13B7C 008A14FC 18004018 */  blez       $v0, .L008A1560
     /* 13B80 008A1500 00000000 */   nop

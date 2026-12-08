@@ -47,7 +47,7 @@ glabel func_00476E60
     /* 377064 00476EE4 00608344 */  mtc1       $v1, $f12
     /* 377068 00476EE8 E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 37706C 00476EEC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 377070 00476EF0 F062100C */  jal        func_00418BC0
+    /* 377070 00476EF0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 377074 00476EF4 2D380000 */   daddu     $a3, $zero, $zero
   .L00476EF8:
     /* 377078 00476EF8 2D804000 */  daddu      $s0, $v0, $zero
@@ -67,7 +67,7 @@ glabel func_00476E60
     /* 3770B0 00476F30 E8030824 */  addiu      $t0, $zero, 0x3E8
     /* 3770B4 00476F34 05000924 */  addiu      $t1, $zero, 0x5
     /* 3770B8 00476F38 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3770BC 00476F3C 30EB130C */  jal        func_004FACC0
+    /* 3770BC 00476F3C 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3770C0 00476F40 2D580000 */   daddu     $t3, $zero, $zero
     /* 3770C4 00476F44 78000010 */  b          .L00477128
     /* 3770C8 00476F48 00000000 */   nop
@@ -192,9 +192,9 @@ glabel func_00476E60
     /* 377270 004770F0 A4F20F0C */  jal        func_003FCA90
     /* 377274 004770F4 30000424 */   addiu     $a0, $zero, 0x30
     /* 377278 004770F8 09004010 */  beqz       $v0, .L00477120
-    /* 37727C 004770FC 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 37727C 004770FC 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 377280 00477100 2C004626 */  addiu      $a2, $s2, 0x2C
-    /* 377284 00477104 F0122CC4 */  lwc1       $f12, %lo(D_006512F0)($at)
+    /* 377284 00477104 F0122CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 377288 00477108 2D204000 */  daddu      $a0, $v0, $zero
     /* 37728C 0047710C 04000524 */  addiu      $a1, $zero, 0x4
     /* 377290 00477110 2D380000 */  daddu      $a3, $zero, $zero

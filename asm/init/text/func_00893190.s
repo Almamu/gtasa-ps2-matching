@@ -344,7 +344,7 @@ glabel func_00893190
     /* 5D2C 008936AC A405A827 */  addiu      $t0, $sp, 0x5A4
     /* 5D30 008936B0 A005A927 */  addiu      $t1, $sp, 0x5A0
     /* 5D34 008936B4 9C05AA27 */  addiu      $t2, $sp, 0x59C
-    /* 5D38 008936B8 2A44150C */  jal        func_005510A8
+    /* 5D38 008936B8 2A44150C */  jal        sscanf
     /* 5D3C 008936BC 9805AB27 */   addiu     $t3, $sp, 0x598
     /* 5D40 008936C0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 5D44 008936C4 AC05A38F */  lw         $v1, 0x5AC($sp)

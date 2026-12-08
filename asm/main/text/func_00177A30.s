@@ -11,9 +11,9 @@ nonmatching func_00177A30, 0x20C
 
 glabel func_00177A30
     /* 77BB0 00177A30 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 77BB4 00177A34 7B00073C */  lui        $a3, %hi(D_007A8880)
+    /* 77BB4 00177A34 7B00073C */  lui        $a3, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 77BB8 00177A38 6000BFFF */  sd         $ra, 0x60($sp)
-    /* 77BBC 00177A3C 8088E724 */  addiu      $a3, $a3, %lo(D_007A8880)
+    /* 77BBC 00177A3C 8088E724 */  addiu      $a3, $a3, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 77BC0 00177A40 5000B57F */  sq         $s5, 0x50($sp)
     /* 77BC4 00177A44 80100500 */  sll        $v0, $a1, 2
     /* 77BC8 00177A48 4000B47F */  sq         $s4, 0x40($sp)
@@ -130,12 +130,12 @@ glabel func_00177A30
     /* 77D5C 00177BDC 1700053C */  lui        $a1, %hi(func_00171480)
     /* 77D60 00177BE0 2D202002 */  daddu      $a0, $s1, $zero
     /* 77D64 00177BE4 8014A524 */  addiu      $a1, $a1, %lo(func_00171480)
-    /* 77D68 00177BE8 8AFD0C0C */  jal        func_0033F628
+    /* 77D68 00177BE8 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 77D6C 00177BEC 01000624 */   addiu     $a2, $zero, 0x1
   .L00177BF0:
     /* 77D70 00177BF0 2200A386 */  lh         $v1, 0x22($s5)
-    /* 77D74 00177BF4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 77D78 00177BF8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 77D74 00177BF4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 77D78 00177BF8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 77D7C 00177BFC 80180300 */  sll        $v1, $v1, 2
     /* 77D80 00177C00 21104300 */  addu       $v0, $v0, $v1
     /* 77D84 00177C04 0000428C */  lw         $v0, 0x0($v0)

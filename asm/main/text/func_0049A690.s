@@ -19,9 +19,9 @@ glabel func_0049A690
     /* 39A828 0049A6A8 2DA80000 */  daddu      $s5, $zero, $zero
     /* 39A82C 0049A6AC 4000B37F */  sq         $s3, 0x40($sp)
     /* 39A830 0049A6B0 3000B27F */  sq         $s2, 0x30($sp)
-    /* 39A834 0049A6B4 7000133C */  lui        $s3, %hi(D_006FD8D0)
+    /* 39A834 0049A6B4 7000133C */  lui        $s3, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 39A838 0049A6B8 2000B17F */  sq         $s1, 0x20($sp)
-    /* 39A83C 0049A6BC D0D87326 */  addiu      $s3, $s3, %lo(D_006FD8D0)
+    /* 39A83C 0049A6BC D0D87326 */  addiu      $s3, $s3, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 39A840 0049A6C0 1000B07F */  sq         $s0, 0x10($sp)
     /* 39A844 0049A6C4 9400B227 */  addiu      $s2, $sp, 0x94
     /* 39A848 0049A6C8 A400B127 */  addiu      $s1, $sp, 0xA4

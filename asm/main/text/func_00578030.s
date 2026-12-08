@@ -20,9 +20,9 @@ glabel func_00578030
     /* 4781CC 0057804C 2000BCE7 */  swc1       $f28, 0x20($sp)
     /* 4781D0 00578050 2D80A000 */  daddu      $s0, $a1, $zero
     /* 4781D4 00578054 1C00BBE7 */  swc1       $f27, 0x1C($sp)
-    /* 4781D8 00578058 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 4781D8 00578058 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4781DC 0057805C 1800BAE7 */  swc1       $f26, 0x18($sp)
-    /* 4781E0 00578060 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 4781E0 00578060 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 4781E4 00578064 1400B9E7 */  swc1       $f25, 0x14($sp)
     /* 4781E8 00578068 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 4781EC 0057806C 1000B8E7 */  swc1       $f24, 0x10($sp)
@@ -36,19 +36,19 @@ glabel func_00578030
     /* 47820C 0057808C 8C00A0AF */   sw        $zero, 0x8C($sp)
     /* 478210 00578090 05004014 */  bnez       $v0, .L005780A8
     /* 478214 00578094 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 478218 00578098 E83A040C */  jal        func_0010EBA0
+    /* 478218 00578098 E83A040C */  jal        __dt__7CMatrixFv
     /* 47821C 0057809C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 478220 005780A0 7F020010 */  b          .L00578AA0
     /* 478224 005780A4 00000000 */   nop
   .L005780A8:
     /* 478228 005780A8 DA002596 */  lhu        $a1, 0xDA($s1)
-    /* 47822C 005780AC 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47822C 005780AC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 478230 005780B0 29000624 */  addiu      $a2, $zero, 0x29
     /* 478234 005780B4 E05F150C */  jal        func_00557F80
-    /* 478238 005780B8 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 478238 005780B8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47823C 005780BC 06004014 */  bnez       $v0, .L005780D8
     /* 478240 005780C0 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 478244 005780C4 E83A040C */  jal        func_0010EBA0
+    /* 478244 005780C4 E83A040C */  jal        __dt__7CMatrixFv
     /* 478248 005780C8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47824C 005780CC 74020010 */  b          .L00578AA0
     /* 478250 005780D0 00000000 */   nop
@@ -79,7 +79,7 @@ glabel func_00578030
     /* 4782A8 00578128 0C004228 */  slti       $v0, $v0, 0xC
     /* 4782AC 0057812C F6FF4014 */  bnez       $v0, .L00578108
     /* 4782B0 00578130 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 4782B4 00578134 E83A040C */  jal        func_0010EBA0
+    /* 4782B4 00578134 E83A040C */  jal        __dt__7CMatrixFv
     /* 4782B8 00578138 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4782BC 0057813C 58020010 */  b          .L00578AA0
     /* 4782C0 00578140 00000000 */   nop
@@ -584,7 +584,7 @@ glabel func_00578030
     /* 4789F8 00578878 00000000 */   nop
     /* 4789FC 0057887C 80D9858F */  lw         $a1, %gp_rel(D_00668B70)($gp)
     /* 478A00 00578880 2409928F */  lw         $s2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 478A04 00578884 2C65150C */  jal        func_005594B0
+    /* 478A04 00578884 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 478A08 00578888 7CD9848F */   lw        $a0, %gp_rel(D_00668B6C)($gp)
     /* 478A0C 0057888C 21104202 */  addu       $v0, $s2, $v0
     /* 478A10 00578890 1D000010 */  b          .L00578908
@@ -592,7 +592,7 @@ glabel func_00578030
   .L00578898:
     /* 478A18 00578898 88D9858F */  lw         $a1, %gp_rel(D_00668B78)($gp)
     /* 478A1C 0057889C 2409928F */  lw         $s2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 478A20 005788A0 2C65150C */  jal        func_005594B0
+    /* 478A20 005788A0 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 478A24 005788A4 84D9848F */   lw        $a0, %gp_rel(D_00668B74)($gp)
     /* 478A28 005788A8 21104202 */  addu       $v0, $s2, $v0
     /* 478A2C 005788AC 16000010 */  b          .L00578908
@@ -607,7 +607,7 @@ glabel func_00578030
     /* 478A4C 005788CC 00000000 */   nop
     /* 478A50 005788D0 90D9858F */  lw         $a1, %gp_rel(D_00668B80)($gp)
     /* 478A54 005788D4 2409928F */  lw         $s2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 478A58 005788D8 2C65150C */  jal        func_005594B0
+    /* 478A58 005788D8 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 478A5C 005788DC 8CD9848F */   lw        $a0, %gp_rel(D_00668B7C)($gp)
     /* 478A60 005788E0 21104202 */  addu       $v0, $s2, $v0
     /* 478A64 005788E4 08000010 */  b          .L00578908
@@ -616,7 +616,7 @@ glabel func_00578030
   .L005788F0:
     /* 478A70 005788F0 98D9858F */  lw         $a1, %gp_rel(D_00668B88)($gp)
     /* 478A74 005788F4 2409928F */  lw         $s2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 478A78 005788F8 2C65150C */  jal        func_005594B0
+    /* 478A78 005788F8 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 478A7C 005788FC 94D9848F */   lw        $a0, %gp_rel(D_00668B84)($gp)
     /* 478A80 00578900 21104202 */  addu       $v0, $s2, $v0
     /* 478A84 00578904 B40022AE */  sw         $v0, 0xB4($s1)
@@ -731,7 +731,7 @@ glabel func_00578030
     /* 478C0C 00578A8C B4ED150C */  jal        func_0057B6D0
     /* 478C10 00578A90 10000724 */   addiu     $a3, $zero, 0x10
     /* 478C14 00578A94 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 478C18 00578A98 E83A040C */  jal        func_0010EBA0
+    /* 478C18 00578A98 E83A040C */  jal        __dt__7CMatrixFv
     /* 478C1C 00578A9C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00578AA0:
     /* 478C20 00578AA0 6000BFDF */  ld         $ra, 0x60($sp)

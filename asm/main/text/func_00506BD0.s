@@ -38,7 +38,7 @@ glabel func_00506BD0
     /* 406DB0 00506C30 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 406DB4 00506C34 8600013C */  lui        $at, %hi(D_00864838)
     /* 406DB8 00506C38 384820E4 */  swc1       $f0, %lo(D_00864838)($at)
-    /* 406DBC 00506C3C 4CFE0C0C */  jal        func_0033F930
+    /* 406DBC 00506C3C 4CFE0C0C */  jal        RwFrameGetLTM
     /* 406DC0 00506C40 0400848C */   lw        $a0, 0x4($a0)
     /* 406DC4 00506C44 8600043C */  lui        $a0, %hi(D_008647F0)
     /* 406DC8 00506C48 8600063C */  lui        $a2, %hi(D_008646E0)

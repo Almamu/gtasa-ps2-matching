@@ -28,7 +28,7 @@ glabel func_0059F0B0
     /* 49F26C 0059F0EC 00004378 */  lq         $v1, 0x0($v0)
     /* 49F270 0059F0F0 10004278 */  lq         $v0, 0x10($v0)
     /* 49F274 0059F0F4 0000837C */  sq         $v1, 0x0($a0)
-    /* 49F278 0059F0F8 DC3C0B0C */  jal        func_002CF370
+    /* 49F278 0059F0F8 DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 49F27C 0059F0FC 1000827C */   sq        $v0, 0x10($a0)
   .L0059F100:
     /* 49F280 0059F100 0000BFDF */  ld         $ra, 0x0($sp)

@@ -89,7 +89,7 @@ glabel func_00412DB0
     /* 313050 00412ED0 23104300 */  subu       $v0, $v0, $v1
     /* 313054 00412ED4 80100200 */  sll        $v0, $v0, 2
     /* 313058 00412ED8 21102202 */  addu       $v0, $s1, $v0
-    /* 31305C 00412EDC E4F5040C */  jal        func_0013D790
+    /* 31305C 00412EDC E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 313060 00412EE0 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 313064 00412EE4 07004010 */  beqz       $v0, .L00412F04
     /* 313068 00412EE8 2D204002 */   daddu     $a0, $s2, $zero
@@ -123,7 +123,7 @@ glabel func_00412DB0
     /* 3130C8 00412F48 23104300 */  subu       $v0, $v0, $v1
     /* 3130CC 00412F4C 80100200 */  sll        $v0, $v0, 2
     /* 3130D0 00412F50 21102202 */  addu       $v0, $s1, $v0
-    /* 3130D4 00412F54 E4F5040C */  jal        func_0013D790
+    /* 3130D4 00412F54 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 3130D8 00412F58 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3130DC 00412F5C 07004010 */  beqz       $v0, .L00412F7C
     /* 3130E0 00412F60 2D204002 */   daddu     $a0, $s2, $zero

@@ -23,14 +23,14 @@ glabel func_0016B330
   .L0016B358:
     /* 6B4D8 0016B358 680430AE */  sw         $s0, 0x468($s1)
     /* 6B4DC 0016B35C 6804248E */  lw         $a0, 0x468($s1)
-    /* 6B4E0 0016B360 74AE0B0C */  jal        func_002EB9D0
+    /* 6B4E0 0016B360 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 6B4E4 0016B364 68042526 */   addiu     $a1, $s1, 0x468
     /* 6B4E8 0016B368 30042292 */  lbu        $v0, 0x430($s1)
     /* 6B4EC 0016B36C 3C160200 */  dsll32     $v0, $v0, 24
     /* 6B4F0 0016B370 FE170200 */  dsrl32     $v0, $v0, 31
     /* 6B4F4 0016B374 76004010 */  beqz       $v0, .L0016B550
     /* 6B4F8 0016B378 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 6B4FC 0016B37C 4C90090C */  jal        func_00264130
+    /* 6B4FC 0016B37C 4C90090C */  jal        FindPlayerPed__Fi
     /* 6B500 0016B380 00000000 */   nop
     /* 6B504 0016B384 72000216 */  bne        $s0, $v0, .L0016B550
     /* 6B508 0016B388 00000000 */   nop
@@ -139,7 +139,7 @@ glabel func_0016B330
     /* 6B680 0016B500 13000010 */  b          .L0016B550
     /* 6B684 0016B504 880501E6 */   swc1      $f1, 0x588($s0)
   .L0016B508:
-    /* 6B688 0016B508 1073060C */  jal        func_0019CC40
+    /* 6B688 0016B508 1073060C */  jal        IsPlayer__4CPedCFv
     /* 6B68C 0016B50C 00000000 */   nop
     /* 6B690 0016B510 08004010 */  beqz       $v0, .L0016B534
     /* 6B694 0016B514 4D010424 */   addiu     $a0, $zero, 0x14D

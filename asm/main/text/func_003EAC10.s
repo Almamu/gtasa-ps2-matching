@@ -17,7 +17,7 @@ glabel func_003EAC10
     /* 2EADA0 003EAC20 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EADA4 003EAC24 2D888000 */  daddu      $s1, $a0, $zero
     /* 2EADA8 003EAC28 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2EADAC 003EAC2C 9877060C */  jal        func_0019DE60
+    /* 2EADAC 003EAC2C 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EADB0 003EAC30 2D200002 */   daddu     $a0, $s0, $zero
     /* 2EADB4 003EAC34 03004014 */  bnez       $v0, .L003EAC44
     /* 2EADB8 003EAC38 00000000 */   nop
@@ -32,12 +32,12 @@ glabel func_003EAC10
     /* 2EADD8 003EAC58 3000BFDF */   ld        $ra, 0x30($sp)
   .L003EAC5C:
     /* 2EADDC 003EAC5C B404028E */  lw         $v0, 0x4B4($s0)
-    /* 2EADE0 003EAC60 F47E110C */  jal        func_0045FBD0
+    /* 2EADE0 003EAC60 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2EADE4 003EAC64 04004424 */   addiu     $a0, $v0, 0x4
     /* 2EADE8 003EAC68 2D904000 */  daddu      $s2, $v0, $zero
     /* 2EADEC 003EAC6C 05004012 */  beqz       $s2, .L003EAC84
     /* 2EADF0 003EAC70 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2EADF4 003EAC74 88F20F0C */  jal        func_003FCA20
+    /* 2EADF4 003EAC74 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2EADF8 003EAC78 00000000 */   nop
     /* 2EADFC 003EAC7C 03004014 */  bnez       $v0, .L003EAC8C
     /* 2EAE00 003EAC80 00000000 */   nop

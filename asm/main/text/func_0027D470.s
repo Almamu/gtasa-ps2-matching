@@ -50,7 +50,7 @@ glabel func_0027D470
     /* 17D670 0027D4F0 0A006228 */  slti       $v0, $v1, 0xA
     /* 17D674 0027D4F4 F8FF4014 */  bnez       $v0, .L0027D4D8
     /* 17D678 0027D4F8 00000000 */   nop
-    /* 17D67C 0027D4FC 4C90090C */  jal        func_00264130
+    /* 17D67C 0027D4FC 4C90090C */  jal        FindPlayerPed__Fi
     /* 17D680 0027D500 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 17D684 0027D504 1400438C */  lw         $v1, 0x14($v0)
     /* 17D688 0027D508 03006010 */  beqz       $v1, .L0027D518

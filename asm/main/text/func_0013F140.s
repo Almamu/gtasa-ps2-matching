@@ -71,7 +71,7 @@ glabel func_0013F140
     /* 3F390 0013F210 07006330 */  andi       $v1, $v1, 0x7
     /* 3F394 0013F214 1D006214 */  bne        $v1, $v0, .L0013F28C
     /* 3F398 0013F218 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 3F39C 0013F21C 1073060C */  jal        func_0019CC40
+    /* 3F39C 0013F21C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3F3A0 0013F220 2D20A000 */   daddu     $a0, $a1, $zero
     /* 3F3A4 0013F224 18004010 */  beqz       $v0, .L0013F288
     /* 3F3A8 0013F228 7000013C */   lui       $at, %hi(D_006FE689)

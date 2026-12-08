@@ -37,7 +37,7 @@ glabel func_00564740
     /* 464920 005647A0 00000000 */   nop
     /* 464924 005647A4 00000000 */  nop
   jlabel .L005647A8
-    /* 464928 005647A8 4C58160C */  jal        func_00596130
+    /* 464928 005647A8 4C58160C */  jal        WeaponFire__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 46492C 005647AC 0000058D */   lw        $a1, 0x0($t0)
     /* 464930 005647B0 0D000010 */  b          .L005647E8
     /* 464934 005647B4 00000000 */   nop
@@ -47,7 +47,7 @@ glabel func_00564740
     /* 464940 005647C0 09000010 */  b          .L005647E8
     /* 464944 005647C4 00000000 */   nop
   jlabel .L005647C8
-    /* 464948 005647C8 5459160C */  jal        func_00596550
+    /* 464948 005647C8 5459160C */  jal        WeaponReload__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 46494C 005647CC 0000058D */   lw        $a1, 0x0($t0)
     /* 464950 005647D0 05000010 */  b          .L005647E8
     /* 464954 005647D4 00000000 */   nop

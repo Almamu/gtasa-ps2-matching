@@ -17,26 +17,26 @@ glabel func_00893E30
     /* 64C0 00893E40 000E8293 */  lbu        $v0, 0xE00($gp) /* Failed to symbolize address 0x0066BFF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 64C4 00893E44 08004010 */  beqz       $v0, .L00893E68
     /* 64C8 00893E48 2D808000 */   daddu     $s0, $a0, $zero
-    /* 64CC 00893E4C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 64CC 00893E4C 6A00043C */  lui        $a0, %hi(TheText)
     /* 64D0 00893E50 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0)
-    /* 64D4 00893E54 643B060C */  jal        func_0018ED90
-    /* 64D8 00893E58 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 64D4 00893E54 643B060C */  jal        Get__5CTextFPCc
+    /* 64D8 00893E58 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 64DC 00893E5C 10000010 */  b          .L00893EA0
     /* 64E0 00893E60 2D884000 */   daddu     $s1, $v0, $zero
     /* 64E4 00893E64 00000000 */  nop
   .L00893E68:
     /* 64E8 00893E68 70078293 */  lbu        $v0, 0x770($gp) /* Failed to symbolize address 0x0066B960 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 64EC 00893E6C 06004010 */  beqz       $v0, .L00893E88
-    /* 64F0 00893E70 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 64F0 00893E70 6A00043C */   lui       $a0, %hi(TheText)
     /* 64F4 00893E74 A0FA8527 */  addiu      $a1, $gp, %gp_rel(D_0066AC90)
-    /* 64F8 00893E78 643B060C */  jal        func_0018ED90
-    /* 64FC 00893E7C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 64F8 00893E78 643B060C */  jal        Get__5CTextFPCc
+    /* 64FC 00893E7C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 6500 00893E80 07000010 */  b          .L00893EA0
     /* 6504 00893E84 2D884000 */   daddu     $s1, $v0, $zero
   .L00893E88:
-    /* 6508 00893E88 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 650C 00893E8C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 6510 00893E90 643B060C */  jal        func_0018ED90
+    /* 6508 00893E88 6A00043C */  lui        $a0, %hi(TheText)
+    /* 650C 00893E8C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 6510 00893E90 643B060C */  jal        Get__5CTextFPCc
     /* 6514 00893E94 A8FA8527 */   addiu     $a1, $gp, %gp_rel(D_0066AC98)
     /* 6518 00893E98 2D884000 */  daddu      $s1, $v0, $zero
     /* 651C 00893E9C 00000000 */  nop

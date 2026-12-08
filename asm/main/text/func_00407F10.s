@@ -28,7 +28,7 @@ glabel func_00407F10
     /* 3080CC 00407F4C 2D904000 */   daddu     $s2, $v0, $zero
     /* 3080D0 00407F50 2D204002 */  daddu      $a0, $s2, $zero
     /* 3080D4 00407F54 04000524 */  addiu      $a1, $zero, 0x4
-    /* 3080D8 00407F58 D816100C */  jal        func_00405B60
+    /* 3080D8 00407F58 D816100C */  jal        StartCountDown__17CTaskSimpleUseGunFUcb
     /* 3080DC 00407F5C 01000624 */   addiu     $a2, $zero, 0x1
   .L00407F60:
     /* 3080E0 00407F60 A7046292 */  lbu        $v0, 0x4A7($s3)
@@ -127,7 +127,7 @@ glabel func_00407F10
     /* 30823C 004080BC 2C008986 */  lh         $t1, 0x2C($s4)
     /* 308240 004080C0 2D286002 */  daddu      $a1, $s3, $zero
     /* 308244 004080C4 10008726 */  addiu      $a3, $s4, 0x10
-    /* 308248 004080C8 6011100C */  jal        func_00404580
+    /* 308248 004080C8 6011100C */  jal        Reset__17CTaskSimpleUseGunFP4CPedP7CEntity7CVectorScs
     /* 30824C 004080CC 01000824 */   addiu     $t0, $zero, 0x1
   .L004080D0:
     /* 308250 004080D0 2C05120C */  jal        func_004814B0
@@ -295,7 +295,7 @@ glabel func_00407F10
     /* 3084A0 00408320 12100000 */  mflo       $v0
     /* 3084A4 00408324 2A088200 */  slt        $at, $a0, $v0
     /* 3084A8 00408328 0A204100 */  movz       $a0, $v0, $at
-    /* 3084AC 0040832C D240150C */  jal        func_00550348
+    /* 3084AC 0040832C D240150C */  jal        rand
     /* 3084B0 00408330 2C0084A6 */   sh        $a0, 0x2C($s4)
     /* 3084B4 00408334 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3084B8 00408338 00088344 */  mtc1       $v1, $f1
@@ -318,7 +318,7 @@ glabel func_00407F10
     /* 3084FC 0040837C 13000010 */  b          .L004083CC
     /* 308500 00408380 01000224 */   addiu     $v0, $zero, 0x1
   .L00408384:
-    /* 308504 00408384 D240150C */  jal        func_00550348
+    /* 308504 00408384 D240150C */  jal        rand
     /* 308508 00408388 00000000 */   nop
     /* 30850C 0040838C FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 308510 00408390 00088344 */  mtc1       $v1, $f1
@@ -495,7 +495,7 @@ glabel func_00407F10
     /* 30875C 004085DC 00000000 */   nop
     /* 308760 004085E0 2D204002 */  daddu      $a0, $s2, $zero
     /* 308764 004085E4 02000524 */  addiu      $a1, $zero, 0x2
-    /* 308768 004085E8 D816100C */  jal        func_00405B60
+    /* 308768 004085E8 D816100C */  jal        StartCountDown__17CTaskSimpleUseGunFUcb
     /* 30876C 004085EC 2D300000 */   daddu     $a2, $zero, $zero
     /* 308770 004085F0 01000224 */  addiu      $v0, $zero, 0x1
     /* 308774 004085F4 080082A2 */  sb         $v0, 0x8($s4)
@@ -533,7 +533,7 @@ glabel func_00407F10
     /* 3087E4 00408664 2D204002 */  daddu      $a0, $s2, $zero
     /* 3087E8 00408668 2E0087A2 */  sb         $a3, 0x2E($s4)
     /* 3087EC 0040866C 0C00868E */  lw         $a2, 0xC($s4)
-    /* 3087F0 00408670 4416100C */  jal        func_00405910
+    /* 3087F0 00408670 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3087F4 00408674 2D286002 */   daddu     $a1, $s3, $zero
   .L00408678:
     /* 3087F8 00408678 3400828E */  lw         $v0, 0x34($s4)
@@ -549,7 +549,7 @@ glabel func_00407F10
     /* 308820 004086A0 40100200 */  sll        $v0, $v0, 1
     /* 308824 004086A4 340082AE */  sw         $v0, 0x34($s4)
   .L004086A8:
-    /* 308828 004086A8 D240150C */  jal        func_00550348
+    /* 308828 004086A8 D240150C */  jal        rand
     /* 30882C 004086AC 00000000 */   nop
     /* 308830 004086B0 00088244 */  mtc1       $v0, $f1
     /* 308834 004086B4 003F033C */  lui        $v1, (0x3F000000 >> 16)
@@ -670,7 +670,7 @@ glabel func_00407F10
     /* 3089D4 00408854 3C3E1100 */  dsll32     $a3, $s1, 24
     /* 3089D8 00408858 3F3E0700 */  dsra32     $a3, $a3, 24
     /* 3089DC 0040885C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3089E0 00408860 4416100C */  jal        func_00405910
+    /* 3089E0 00408860 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3089E4 00408864 2D286002 */   daddu     $a1, $s3, $zero
   .L00408868:
     /* 3089E8 00408868 0C00828E */  lw         $v0, 0xC($s4)
@@ -755,7 +755,7 @@ glabel func_00407F10
   .L00408988:
     /* 308B08 00408988 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* 308B0C 0040898C A400ADC7 */  lwc1       $f13, 0xA4($sp)
-    /* 308B10 00408990 0AED140C */  jal        func_0053B428
+    /* 308B10 00408990 0AED140C */  jal        atan2f
     /* 308B14 00408994 07030046 */   neg.s     $f12, $f0
     /* 308B18 00408998 9C0560E6 */  swc1       $f0, 0x59C($s3)
     /* 308B1C 0040899C A000A227 */  addiu      $v0, $sp, 0xA0

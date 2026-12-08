@@ -58,22 +58,22 @@ glabel func_0047B2F0
     /* 37B514 0047B394 000085AC */  sw         $a1, 0x0($a0)
     /* 37B518 0047B398 040083AC */  sw         $v1, 0x4($a0)
     /* 37B51C 0047B39C 080082A0 */  sb         $v0, 0x8($a0)
-    /* 37B520 0047B3A0 CC0B120C */  jal        func_00482F30
+    /* 37B520 0047B3A0 CC0B120C */  jal        GetMoveStateFromGoToTask__16CPedIntelligenceCFv
     /* 37B524 0047B3A4 B404648E */   lw        $a0, 0x4B4($s3)
     /* 37B528 0047B3A8 2D904000 */  daddu      $s2, $v0, $zero
-    /* 37B52C 0047B3AC 1073060C */  jal        func_0019CC40
+    /* 37B52C 0047B3AC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 37B530 0047B3B0 2D206002 */   daddu     $a0, $s3, $zero
     /* 37B534 0047B3B4 EE004014 */  bnez       $v0, .L0047B770
     /* 37B538 0047B3B8 01000324 */   addiu     $v1, $zero, 0x1
     /* 37B53C 0047B3BC EC004312 */  beq        $s2, $v1, .L0047B770
     /* 37B540 0047B3C0 00000000 */   nop
     /* 37B544 0047B3C4 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 37B548 0047B3C8 F47E110C */  jal        func_0045FBD0
+    /* 37B548 0047B3C8 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 37B54C 0047B3CC 04004424 */   addiu     $a0, $v0, 0x4
     /* 37B550 0047B3D0 2D804000 */  daddu      $s0, $v0, $zero
     /* 37B554 0047B3D4 E6000012 */  beqz       $s0, .L0047B770
     /* 37B558 0047B3D8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 37B55C 0047B3DC 88F20F0C */  jal        func_003FCA20
+    /* 37B55C 0047B3DC 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 37B560 0047B3E0 00000000 */   nop
     /* 37B564 0047B3E4 E2004010 */  beqz       $v0, .L0047B770
     /* 37B568 0047B3E8 6600033C */   lui       $v1, %hi(D_00661E40)
@@ -107,7 +107,7 @@ glabel func_0047B2F0
     /* 37B5D0 0047B450 09006014 */  bnez       $v1, .L0047B478
     /* 37B5D4 0047B454 00000000 */   nop
   .L0047B458:
-    /* 37B5D8 0047B458 9877060C */  jal        func_0019DE60
+    /* 37B5D8 0047B458 9877060C */  jal        IsAlive__4CPedCFv
     /* 37B5DC 0047B45C 2D206002 */   daddu     $a0, $s3, $zero
     /* 37B5E0 0047B460 05004010 */  beqz       $v0, .L0047B478
     /* 37B5E4 0047B464 7000A427 */   addiu     $a0, $sp, 0x70
@@ -215,8 +215,8 @@ glabel func_0047B2F0
     /* 37B750 0047B5D0 80200400 */  sll        $a0, $a0, 2
     /* 37B754 0047B5D4 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 37B758 0047B5D8 00008344 */  mtc1       $v1, $f0
-    /* 37B75C 0047B5DC 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 37B760 0047B5E0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 37B75C 0047B5DC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 37B760 0047B5E0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 37B764 0047B5E4 21186400 */  addu       $v1, $v1, $a0
     /* 37B768 0047B5E8 0000638C */  lw         $v1, 0x0($v1)
     /* 37B76C 0047B5EC 80000146 */  add.s      $f2, $f0, $f1

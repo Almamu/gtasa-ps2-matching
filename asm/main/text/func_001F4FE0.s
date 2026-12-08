@@ -39,7 +39,7 @@ glabel func_001F4FE0
     /* F51C8 001F5048 040041E4 */  swc1       $f1, 0x4($v0)
     /* F51CC 001F504C 080040E4 */  swc1       $f0, 0x8($v0)
     /* F51D0 001F5050 0000AAFF */  sd         $t2, 0x0($sp)
-    /* F51D4 001F5054 E8150A0C */  jal        func_002857A0
+    /* F51D4 001F5054 E8150A0C */  jal        FindObjectsIntersectingCube__6CWorldFRC7CVectorRC7CVectorPssPP7CEntitybbbbb
     /* F51D8 001F5058 0800A0FF */   sd        $zero, 0x8($sp)
     /* F51DC 001F505C 8E00A287 */  lh         $v0, 0x8E($sp)
     /* F51E0 001F5060 03004128 */  slti       $at, $v0, 0x3

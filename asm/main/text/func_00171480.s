@@ -23,7 +23,7 @@ glabel func_00171480
     /* 71628 001714A8 1700053C */  lui        $a1, %hi(func_00171480)
     /* 7162C 001714AC 2D300002 */  daddu      $a2, $s0, $zero
     /* 71630 001714B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 71634 001714B4 8AFD0C0C */  jal        func_0033F628
+    /* 71634 001714B4 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 71638 001714B8 8014A524 */   addiu     $a1, $a1, %lo(func_00171480)
     /* 7163C 001714BC 2D102002 */  daddu      $v0, $s1, $zero
     /* 71640 001714C0 2000BFDF */  ld         $ra, 0x20($sp)

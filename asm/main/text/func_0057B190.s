@@ -20,9 +20,9 @@ glabel func_0057B190
     /* 47B32C 0057B1AC 2C00BFE7 */  swc1       $f31, 0x2C($sp)
     /* 47B330 0057B1B0 2D80C000 */  daddu      $s0, $a2, $zero
     /* 47B334 0057B1B4 2800BEE7 */  swc1       $f30, 0x28($sp)
-    /* 47B338 0057B1B8 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47B338 0057B1B8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47B33C 0057B1BC 2400BDE7 */  swc1       $f29, 0x24($sp)
-    /* 47B340 0057B1C0 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 47B340 0057B1C0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47B344 0057B1C4 2000BCE7 */  swc1       $f28, 0x20($sp)
     /* 47B348 0057B1C8 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 47B34C 0057B1CC 1C00BBE7 */  swc1       $f27, 0x1C($sp)
@@ -45,7 +45,7 @@ glabel func_0057B190
     /* 47B390 0057B210 7C00B0E7 */   swc1      $f16, 0x7C($sp)
     /* 47B394 0057B214 06004014 */  bnez       $v0, .L0057B230
     /* 47B398 0057B218 8000A427 */   addiu     $a0, $sp, 0x80
-    /* 47B39C 0057B21C E83A040C */  jal        func_0010EBA0
+    /* 47B39C 0057B21C E83A040C */  jal        __dt__7CMatrixFv
     /* 47B3A0 0057B220 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47B3A4 0057B224 16010010 */  b          .L0057B680
     /* 47B3A8 0057B228 00000000 */   nop
@@ -111,7 +111,7 @@ glabel func_0057B190
     /* 47B478 0057B2F8 0C00022A */  slti       $v0, $s0, 0xC
     /* 47B47C 0057B2FC F8FF4014 */  bnez       $v0, .L0057B2E0
     /* 47B480 0057B300 8000A427 */   addiu     $a0, $sp, 0x80
-    /* 47B484 0057B304 E83A040C */  jal        func_0010EBA0
+    /* 47B484 0057B304 E83A040C */  jal        __dt__7CMatrixFv
     /* 47B488 0057B308 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47B48C 0057B30C DC000010 */  b          .L0057B680
     /* 47B490 0057B310 00000000 */   nop
@@ -349,7 +349,7 @@ glabel func_0057B190
     /* 47B7EC 0057B66C B4ED150C */  jal        func_0057B6D0
     /* 47B7F0 0057B670 0E000724 */   addiu     $a3, $zero, 0xE
     /* 47B7F4 0057B674 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 47B7F8 0057B678 E83A040C */  jal        func_0010EBA0
+    /* 47B7F8 0057B678 E83A040C */  jal        __dt__7CMatrixFv
     /* 47B7FC 0057B67C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0057B680:
     /* 47B800 0057B680 6000BFDF */  ld         $ra, 0x60($sp)

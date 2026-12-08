@@ -147,7 +147,7 @@ glabel func_0040C380
     /* 30C6E8 0040C568 2D300000 */  daddu      $a2, $zero, $zero
     /* 30C6EC 0040C56C 2D380000 */  daddu      $a3, $zero, $zero
     /* 30C6F0 0040C570 2D400000 */  daddu      $t0, $zero, $zero
-    /* 30C6F4 0040C574 48B00B0C */  jal        func_002EC120
+    /* 30C6F4 0040C574 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30C6F8 0040C578 2D480000 */   daddu     $t1, $zero, $zero
     /* 30C6FC 0040C57C 400021C6 */  lwc1       $f1, 0x40($s1)
     /* 30C700 0040C580 C08380C7 */  lwc1       $f0, %gp_rel(D_006635B0)($gp)
@@ -227,7 +227,7 @@ glabel func_0040C380
     /* 30C820 0040C6A0 00608344 */  mtc1       $v1, $f12
     /* 30C824 0040C6A4 E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 30C828 0040C6A8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 30C82C 0040C6AC F062100C */  jal        func_00418BC0
+    /* 30C82C 0040C6AC F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 30C830 0040C6B0 2D380000 */   daddu     $a3, $zero, $zero
     /* 30C834 0040C6B4 2D284000 */  daddu      $a1, $v0, $zero
   .L0040C6B8:

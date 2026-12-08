@@ -55,7 +55,7 @@ glabel func_00405C30
     /* 305E4C 00405CCC 05000624 */  addiu      $a2, $zero, 0x5
     /* 305E50 00405CD0 AC77060C */  jal        func_0019DEB0
     /* 305E54 00405CD4 2D380000 */   daddu     $a3, $zero, $zero
-    /* 305E58 00405CD8 9877060C */  jal        func_0019DE60
+    /* 305E58 00405CD8 9877060C */  jal        IsAlive__4CPedCFv
     /* 305E5C 00405CDC 2D204002 */   daddu     $a0, $s2, $zero
     /* 305E60 00405CE0 97004010 */  beqz       $v0, .L00405F40
     /* 305E64 00405CE4 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_00405C30
     /* 305EDC 00405D5C 0B004010 */  beqz       $v0, .L00405D8C
     /* 305EE0 00405D60 00000000 */   nop
     /* 305EE4 00405D64 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 305EE8 00405D68 F47E110C */  jal        func_0045FBD0
+    /* 305EE8 00405D68 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 305EEC 00405D6C 04004424 */   addiu     $a0, $v0, 0x4
     /* 305EF0 00405D70 0000598C */  lw         $t9, 0x0($v0)
     /* 305EF4 00405D74 1800398F */  lw         $t9, 0x18($t9)

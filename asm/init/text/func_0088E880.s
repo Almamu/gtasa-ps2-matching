@@ -34,9 +34,9 @@ glabel func_0088E880
     /* F54 0088E8D4 2D300000 */   daddu     $a2, $zero, $zero
     /* F58 0088E8D8 9C05040C */  jal        func_00101670
     /* F5C 0088E8DC 1D000424 */   addiu     $a0, $zero, 0x1D
-    /* F60 0088E8E0 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* F60 0088E8E0 6A00043C */  lui        $a0, %hi(ThePaths)
     /* F64 0088E8E4 DC94070C */  jal        func_001E5370
-    /* F68 0088E8E8 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* F68 0088E8E8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* F6C 0088E8EC B005040C */  jal        func_001016C0
     /* F70 0088E8F0 00000000 */   nop
     /* F74 0088E8F4 7100103C */  lui        $s0, %hi(D_007096D0)
@@ -126,15 +126,15 @@ glabel func_0088E880
     /* 10BC 0088EA3C 501EA524 */  addiu      $a1, $a1, %lo(D_008A1E50)
     /* 10C0 0088EA40 B419090C */  jal        func_002466D0
     /* 10C4 0088EA44 2D300000 */   daddu     $a2, $zero, $zero
-    /* 10C8 0088EA48 D49E090C */  jal        func_00267B50
+    /* 10C8 0088EA48 D49E090C */  jal        Initialise__6CRadarFv
     /* 10CC 0088EA4C 00000000 */   nop
-    /* 10D0 0088EA50 009F090C */  jal        func_00267C00
+    /* 10D0 0088EA50 009F090C */  jal        LoadTextures__6CRadarFv
     /* 10D4 0088EA54 00000000 */   nop
     /* 10D8 0088EA58 2D200000 */  daddu      $a0, $zero, $zero
     /* 10DC 0088EA5C 2D280000 */  daddu      $a1, $zero, $zero
     /* 10E0 0088EA60 B419090C */  jal        func_002466D0
     /* 10E4 0088EA64 2D300000 */   daddu     $a2, $zero, $zero
-    /* 10E8 0088EA68 34CE040C */  jal        func_001338D0
+    /* 10E8 0088EA68 34CE040C */  jal        InitialiseWeapons__7CWeaponFv
     /* 10EC 0088EA6C 00000000 */   nop
     /* 10F0 0088EA70 90C7070C */  jal        func_001F1E40
     /* 10F4 0088EA74 00000000 */   nop
@@ -142,7 +142,7 @@ glabel func_0088E880
     /* 10FC 0088EA7C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1100 0088EA80 B419090C */  jal        func_002466D0
     /* 1104 0088EA84 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1108 0088EA88 08A1060C */  jal        func_001A8420
+    /* 1108 0088EA88 08A1060C */  jal        Initialise__11CPopulationFv
     /* 110C 0088EA8C 00000000 */   nop
     /* 1110 0088EA90 2D200000 */  daddu      $a0, $zero, $zero
     /* 1114 0088EA94 2D280000 */  daddu      $a1, $zero, $zero
@@ -162,7 +162,7 @@ glabel func_0088E880
     /* 114C 0088EACC 00000000 */   nop
     /* 1150 0088EAD0 4C7D0C0C */  jal        func_0031F530
     /* 1154 0088EAD4 00000000 */   nop
-    /* 1158 0088EAD8 2C8B0B0C */  jal        func_002E2CB0
+    /* 1158 0088EAD8 2C8B0B0C */  jal        Init_AfterRestart__8CGaragesFv
     /* 115C 0088EADC 00000000 */   nop
     /* 1160 0088EAE0 8A00043C */  lui        $a0, %hi(D_008A1E70)
     /* 1164 0088EAE4 8A00053C */  lui        $a1, %hi(D_008A1E88)
@@ -214,7 +214,7 @@ glabel func_0088E880
     /* 121C 0088EB9C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1220 0088EBA0 B419090C */  jal        func_002466D0
     /* 1224 0088EBA4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1228 0088EBA8 C8AB0E0C */  jal        func_003AAF20
+    /* 1228 0088EBA8 C8AB0E0C */  jal        Init__6CRopesFv
     /* 122C 0088EBAC 00000000 */   nop
     /* 1230 0088EBB0 7C0C0C0C */  jal        func_003031F0
     /* 1234 0088EBB4 00000000 */   nop

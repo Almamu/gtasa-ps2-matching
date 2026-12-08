@@ -13,7 +13,7 @@ glabel func_0059E050
     /* 49E1D0 0059E050 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 49E1D4 0059E054 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 49E1D8 0059E058 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 49E1DC 0059E05C 4C90090C */  jal        func_00264130
+    /* 49E1DC 0059E05C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49E1E0 0059E060 0000B07F */   sq        $s0, 0x0($sp)
     /* 49E1E4 0059E064 3078160C */  jal        func_0059E0C0
     /* 49E1E8 0059E068 2D204000 */   daddu     $a0, $v0, $zero
@@ -21,16 +21,16 @@ glabel func_0059E050
     /* 49E1F0 0059E070 06004128 */  slti       $at, $v0, 0x6
     /* 49E1F4 0059E074 06002010 */  beqz       $at, .L0059E090
     /* 49E1F8 0059E078 06001024 */   addiu     $s0, $zero, 0x6
-    /* 49E1FC 0059E07C 4C90090C */  jal        func_00264130
+    /* 49E1FC 0059E07C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49E200 0059E080 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49E204 0059E084 3078160C */  jal        func_0059E0C0
     /* 49E208 0059E088 2D204000 */   daddu     $a0, $v0, $zero
     /* 49E20C 0059E08C 02005024 */  addiu      $s0, $v0, 0x2
   .L0059E090:
-    /* 49E210 0059E090 4C90090C */  jal        func_00264130
+    /* 49E210 0059E090 4C90090C */  jal        FindPlayerPed__Fi
     /* 49E214 0059E094 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49E218 0059E098 2D280002 */  daddu      $a1, $s0, $zero
-    /* 49E21C 0059E09C 9096060C */  jal        func_001A5A40
+    /* 49E21C 0059E09C 9096060C */  jal        CheatWantedLevel__10CPlayerPedFi
     /* 49E220 0059E0A0 2D204000 */   daddu     $a0, $v0, $zero
     /* 49E224 0059E0A4 1000BFDF */  ld         $ra, 0x10($sp)
     /* 49E228 0059E0A8 0000B07B */  lq         $s0, 0x0($sp)

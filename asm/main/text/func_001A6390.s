@@ -24,7 +24,7 @@ glabel func_001A6390
     /* A653C 001A63BC 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
     /* A6540 001A63C0 088394C7 */  lwc1       $f20, %gp_rel(D_006634F8)($gp)
     /* A6544 001A63C4 0800718E */  lw         $s1, 0x8($s3)
-    /* A6548 001A63C8 608F090C */  jal        func_00263D80
+    /* A6548 001A63C8 608F090C */  jal        FindPlayerCoors__Fi
     /* A654C 001A63CC 2D900000 */   daddu     $s2, $zero, $zero
     /* A6550 001A63D0 7000033C */  lui        $v1, %hi(D_006FEFC0)
     /* A6554 001A63D4 C842023C */  lui        $v0, (0x42C80000 >> 16)
@@ -68,18 +68,18 @@ glabel func_001A6390
   .L001A6464:
     /* A65E4 001A6464 5E000012 */  beqz       $s0, .L001A65E0
     /* A65E8 001A6468 2D102002 */   daddu     $v0, $s1, $zero
-    /* A65EC 001A646C 1073060C */  jal        func_0019CC40
+    /* A65EC 001A646C 1073060C */  jal        IsPlayer__4CPedCFv
     /* A65F0 001A6470 2D200002 */   daddu     $a0, $s0, $zero
     /* A65F4 001A6474 59004014 */  bnez       $v0, .L001A65DC
     /* A65F8 001A6478 2D200002 */   daddu     $a0, $s0, $zero
-    /* A65FC 001A647C 9877060C */  jal        func_0019DE60
+    /* A65FC 001A647C 9877060C */  jal        IsAlive__4CPedCFv
     /* A6600 001A6480 00000000 */   nop
     /* A6604 001A6484 55004010 */  beqz       $v0, .L001A65DC
     /* A6608 001A6488 00000000 */   nop
     /* A660C 001A648C B804848E */  lw         $a0, 0x4B8($s4)
-    /* A6610 001A6490 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A6610 001A6490 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A6614 001A6494 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A6618 001A6498 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A6618 001A6498 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A661C 001A649C 2D280002 */  daddu      $a1, $s0, $zero
     /* A6620 001A64A0 3800848C */  lw         $a0, 0x38($a0)
     /* A6624 001A64A4 18188300 */  mult       $v1, $a0, $v1

@@ -14,15 +14,15 @@ glabel func_0059EFB0
     /* 49F134 0059EFB4 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 49F138 0059EFB8 00608244 */  mtc1       $v0, $f12
     /* 49F13C 0059EFBC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 49F140 0059EFC0 004C0B0C */  jal        func_002D3000
+    /* 49F140 0059EFC0 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 49F144 0059EFC4 15000424 */   addiu     $a0, $zero, 0x15
-    /* 49F148 0059EFC8 4C90090C */  jal        func_00264130
+    /* 49F148 0059EFC8 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F14C 0059EFCC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F150 0059EFD0 6805448C */  lw         $a0, 0x568($v0)
     /* 49F154 0059EFD4 32000324 */  addiu      $v1, $zero, 0x32
     /* 49F158 0059EFD8 05008310 */  beq        $a0, $v1, .L0059EFF0
     /* 49F15C 0059EFDC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49F160 0059EFE0 4C90090C */  jal        func_00264130
+    /* 49F160 0059EFE0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F164 0059EFE4 00000000 */   nop
     /* 49F168 0059EFE8 E403130C */  jal        func_004C0F90
     /* 49F16C 0059EFEC 2D204000 */   daddu     $a0, $v0, $zero

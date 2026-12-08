@@ -14,7 +14,7 @@ glabel func_005817E0
     /* 481964 005817E4 00688244 */  mtc1       $v0, $f13
     /* 481968 005817E8 00608044 */  mtc1       $zero, $f12
     /* 48196C 005817EC 00000000 */  nop
-    /* 481970 005817F0 6C3C1608 */  j          func_0058F1B0
+    /* 481970 005817F0 6C3C1608 */  j          ReportMissionAudioEvent__20CAEScriptAudioEntityFUsP9CPhysicalff
     /* 481974 005817F4 AC028424 */   addiu     $a0, $a0, 0x2AC
 endlabel func_005817E0
     /* 481978 005817F8 00000000 */  nop

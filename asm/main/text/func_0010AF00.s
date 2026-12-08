@@ -35,7 +35,7 @@ glabel func_0010AF00
     /* B0D0 0010AF50 1000248E */  lw         $a0, 0x10($s1)
     /* B0D4 0010AF54 04008010 */  beqz       $a0, .L0010AF68
     /* B0D8 0010AF58 00000000 */   nop
-    /* B0DC 0010AF5C C003040C */  jal        func_00100F00
+    /* B0DC 0010AF5C C003040C */  jal        FreeAlign__10CMemoryMgrFPv
     /* B0E0 0010AF60 00000000 */   nop
     /* B0E4 0010AF64 00000000 */  nop
   .L0010AF68:

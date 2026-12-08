@@ -19,7 +19,7 @@ glabel func_00239FD0
     /* 13A168 00239FE8 8007038E */  lw         $v1, 0x780($s0)
     /* 13A16C 00239FEC 08006010 */  beqz       $v1, .L0023A010
     /* 13A170 00239FF0 00000000 */   nop
-    /* 13A174 00239FF4 2C09828F */  lw         $v0, %gp_rel(D_0066BB1C)($gp)
+    /* 13A174 00239FF4 2C09828F */  lw         $v0, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13A178 00239FF8 23104300 */  subu       $v0, $v0, $v1
     /* 13A17C 00239FFC F501412C */  sltiu      $at, $v0, 0x1F5
     /* 13A180 0023A000 03002014 */  bnez       $at, .L0023A010

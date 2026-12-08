@@ -43,11 +43,11 @@ glabel func_003FC440
     /* 2FC630 003FC4B0 0D000010 */  b          .L003FC4E8
     /* 2FC634 003FC4B4 00000000 */   nop
   .L003FC4B8:
-    /* 2FC638 003FC4B8 E4F5040C */  jal        func_0013D790
+    /* 2FC638 003FC4B8 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 2FC63C 003FC4BC 00000000 */   nop
     /* 2FC640 003FC4C0 07004010 */  beqz       $v0, .L003FC4E0
     /* 2FC644 003FC4C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2FC648 003FC4C8 E4F5040C */  jal        func_0013D790
+    /* 2FC648 003FC4C8 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 2FC64C 003FC4CC 00000000 */   nop
     /* 2FC650 003FC4D0 03004014 */  bnez       $v0, .L003FC4E0
     /* 2FC654 003FC4D4 00000000 */   nop

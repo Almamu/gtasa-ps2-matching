@@ -22,11 +22,11 @@ glabel func_0048E730
     /* 38E8D4 0048E754 2D80A000 */  daddu      $s0, $a1, $zero
     /* 38E8D8 0048E758 2410C200 */  and        $v0, $a2, $v0
     /* 38E8DC 0048E75C 25104300 */  or         $v0, $v0, $v1
-    /* 38E8E0 0048E760 503A120C */  jal        func_0048E940
+    /* 38E8E0 0048E760 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 38E8E4 0048E764 AF04A2A0 */   sb        $v0, 0x4AF($a1)
     /* 38E8E8 0048E768 0D004010 */  beqz       $v0, .L0048E7A0
     /* 38E8EC 0048E76C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 38E8F0 0048E770 503A120C */  jal        func_0048E940
+    /* 38E8F0 0048E770 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 38E8F4 0048E774 00000000 */   nop
     /* 38E8F8 0048E778 B804428C */  lw         $v0, 0x4B8($v0)
     /* 38E8FC 0048E77C 08004010 */  beqz       $v0, .L0048E7A0
@@ -63,7 +63,7 @@ glabel func_0048E730
     /* 38E968 0048E7E8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 38E96C 0048E7EC 3200C310 */  beq        $a2, $v1, .L0048E8B8
     /* 38E970 0048E7F0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 38E974 0048E7F4 843B120C */  jal        func_0048EE10
+    /* 38E974 0048E7F4 843B120C */  jal        AddMember__19CPedGroupMembershipFP4CPedi
     /* 38E978 0048E7F8 2D280002 */   daddu     $a1, $s0, $zero
     /* 38E97C 0048E7FC 0000238E */  lw         $v1, 0x0($s1)
     /* 38E980 0048E800 D0026380 */  lb         $v1, 0x2D0($v1)
@@ -77,7 +77,7 @@ glabel func_0048E730
     /* 38E9A0 0048E820 E005638C */  lw         $v1, 0x5E0($v1)
     /* 38E9A4 0048E824 24006014 */  bnez       $v1, .L0048E8B8
     /* 38E9A8 0048E828 00000000 */   nop
-    /* 38E9AC 0048E82C D240150C */  jal        func_00550348
+    /* 38E9AC 0048E82C D240150C */  jal        rand
     /* 38E9B0 0048E830 00000000 */   nop
     /* 38E9B4 0048E834 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 38E9B8 0048E838 8047043C */  lui        $a0, (0x47800000 >> 16)

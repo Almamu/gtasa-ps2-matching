@@ -12,14 +12,14 @@ nonmatching func_002E1A90, 0x94
 glabel func_002E1A90
     /* 1E1C10 002E1A90 2D78A000 */  daddu      $t7, $a1, $zero
     /* 1E1C14 002E1A94 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 1E1C18 002E1A98 8100053C */  lui        $a1, %hi(D_00808290)
+    /* 1E1C18 002E1A98 8100053C */  lui        $a1, %hi(aArray__11CEscalators)
     /* 1E1C1C 002E1A9C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1E1C20 002E1AA0 2D70C000 */  daddu      $t6, $a2, $zero
     /* 1E1C24 002E1AA4 2D68E000 */  daddu      $t5, $a3, $zero
     /* 1E1C28 002E1AA8 2D600001 */  daddu      $t4, $t0, $zero
     /* 1E1C2C 002E1AAC 2D502001 */  daddu      $t2, $t1, $zero
     /* 1E1C30 002E1AB0 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1E1C34 002E1AB4 9082A524 */  addiu      $a1, $a1, %lo(D_00808290)
+    /* 1E1C34 002E1AB4 9082A524 */  addiu      $a1, $a1, %lo(aArray__11CEscalators)
   .L002E1AB8:
     /* 1E1C38 002E1AB8 7000A390 */  lbu        $v1, 0x70($a1)
     /* 1E1C3C 002E1ABC 12006014 */  bnez       $v1, .L002E1B08
@@ -29,9 +29,9 @@ glabel func_002E1A90
     /* 1E1C4C 002E1ACC 23204B00 */  subu       $a0, $v0, $t3
     /* 1E1C50 002E1AD0 2D30E001 */  daddu      $a2, $t7, $zero
     /* 1E1C54 002E1AD4 80180400 */  sll        $v1, $a0, 2
-    /* 1E1C58 002E1AD8 8100023C */  lui        $v0, %hi(D_00808290)
+    /* 1E1C58 002E1AD8 8100023C */  lui        $v0, %hi(aArray__11CEscalators)
     /* 1E1C5C 002E1ADC 23186400 */  subu       $v1, $v1, $a0
-    /* 1E1C60 002E1AE0 90824224 */  addiu      $v0, $v0, %lo(D_00808290)
+    /* 1E1C60 002E1AE0 90824224 */  addiu      $v0, $v0, %lo(aArray__11CEscalators)
     /* 1E1C64 002E1AE4 00190300 */  sll        $v1, $v1, 4
     /* 1E1C68 002E1AE8 2D38C001 */  daddu      $a3, $t6, $zero
     /* 1E1C6C 002E1AEC 2D40A001 */  daddu      $t0, $t5, $zero

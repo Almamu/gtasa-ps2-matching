@@ -11,11 +11,11 @@ nonmatching func_0022DBA0, 0x124
 
 glabel func_0022DBA0
     /* 12DD20 0022DBA0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 12DD24 0022DBA4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 12DD24 0022DBA4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12DD28 0022DBA8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 12DD2C 0022DBAC 80180500 */  sll        $v1, $a1, 2
     /* 12DD30 0022DBB0 1000B17F */  sq         $s1, 0x10($sp)
-    /* 12DD34 0022DBB4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12DD34 0022DBB4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12DD38 0022DBB8 0000B07F */  sq         $s0, 0x0($sp)
     /* 12DD3C 0022DBBC 21104300 */  addu       $v0, $v0, $v1
     /* 12DD40 0022DBC0 0000508C */  lw         $s0, 0x0($v0)

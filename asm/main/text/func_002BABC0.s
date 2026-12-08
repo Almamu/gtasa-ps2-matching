@@ -42,7 +42,7 @@ glabel func_002BABC0
     /* 1BADA8 002BAC28 40180400 */  sll        $v1, $a0, 1
     /* 1BADAC 002BAC2C 21186400 */  addu       $v1, $v1, $a0
     /* 1BADB0 002BAC30 80180300 */  sll        $v1, $v1, 2
-    /* 1BADB4 002BAC34 B8500A0C */  jal        func_002942E0
+    /* 1BADB4 002BAC34 B8500A0C */  jal        GetLevelFromPosition__9CTheZonesFPC7CVector
     /* 1BADB8 002BAC38 21204300 */   addu      $a0, $v0, $v1
     /* 1BADBC 002BAC3C 2D884000 */  daddu      $s1, $v0, $zero
     /* 1BADC0 002BAC40 9C4A0B0C */  jal        GetStatValue__6CStatsFUs

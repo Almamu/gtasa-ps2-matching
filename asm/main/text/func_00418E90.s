@@ -13,7 +13,7 @@ glabel func_00418E90
     /* 319010 00418E90 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 319014 00418E94 1000BFFF */  sd         $ra, 0x10($sp)
     /* 319018 00418E98 0000B07F */  sq         $s0, 0x0($sp)
-    /* 31901C 00418E9C 2C63100C */  jal        func_00418CB0
+    /* 31901C 00418E9C 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 319020 00418EA0 2D80A000 */   daddu     $s0, $a1, $zero
     /* 319024 00418EA4 C405048E */  lw         $a0, 0x5C4($s0)
     /* 319028 00418EA8 13008010 */  beqz       $a0, .L00418EF8

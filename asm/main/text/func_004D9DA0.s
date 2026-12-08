@@ -15,7 +15,7 @@ glabel func_004D9DA0
     /* 3D9F28 004D9DA8 AC14838F */  lw         $v1, %gp_rel(D_0066C69C)($gp)
     /* 3D9F2C 004D9DAC 0C006014 */  bnez       $v1, .L004D9DE0
     /* 3D9F30 004D9DB0 14000424 */   addiu     $a0, $zero, 0x14
-    /* 3D9F34 004D9DB4 C005040C */  jal        func_00101700
+    /* 3D9F34 004D9DB4 C005040C */  jal        __nw__FUi
     /* 3D9F38 004D9DB8 00000000 */   nop
     /* 3D9F3C 004D9DBC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3D9F40 004D9DC0 05008010 */  beqz       $a0, .L004D9DD8

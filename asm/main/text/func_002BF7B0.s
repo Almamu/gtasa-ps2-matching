@@ -142,7 +142,7 @@ glabel func_002BF7B0
     /* 1BFB1C 002BF99C 00000000 */  nop
   .L002BF9A0:
     /* 1BFB20 002BF9A0 233C033C */  lui        $v1, (0x3C23D70A >> 16)
-    /* 1BFB24 002BF9A4 680C81C7 */  lwc1       $f1, %gp_rel(D_0066BE58)($gp)
+    /* 1BFB24 002BF9A4 680C81C7 */  lwc1       $f1, %gp_rel(InTunnelness__8CWeather)($gp)
     /* 1BFB28 002BF9A8 0AD76334 */  ori        $v1, $v1, (0x3C23D70A & 0xFFFF)
     /* 1BFB2C 002BF9AC 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1BFB30 002BF9B0 00008344 */  mtc1       $v1, $f0
@@ -154,7 +154,7 @@ glabel func_002BF7B0
     /* 1BFB48 002BF9C8 03000045 */  bc1f       .L002BF9D8
     /* 1BFB4C 002BF9CC 00000000 */   nop
     /* 1BFB50 002BF9D0 0B000010 */  b          .L002BFA00
-    /* 1BFB54 002BF9D4 680C95E7 */   swc1      $f21, %gp_rel(D_0066BE58)($gp)
+    /* 1BFB54 002BF9D4 680C95E7 */   swc1      $f21, %gp_rel(InTunnelness__8CWeather)($gp)
   .L002BF9D8:
     /* 1BFB58 002BF9D8 00008044 */  mtc1       $zero, $f0
     /* 1BFB5C 002BF9DC 00000000 */  nop
@@ -162,11 +162,11 @@ glabel func_002BF7B0
     /* 1BFB64 002BF9E4 04000045 */  bc1f       .L002BF9F8
     /* 1BFB68 002BF9E8 01080246 */   sub.s     $f0, $f1, $f2
     /* 1BFB6C 002BF9EC 04000010 */  b          .L002BFA00
-    /* 1BFB70 002BF9F0 680C80E7 */   swc1      $f0, %gp_rel(D_0066BE58)($gp)
+    /* 1BFB70 002BF9F0 680C80E7 */   swc1      $f0, %gp_rel(InTunnelness__8CWeather)($gp)
     /* 1BFB74 002BF9F4 00000000 */  nop
   .L002BF9F8:
     /* 1BFB78 002BF9F8 00080246 */  add.s      $f0, $f1, $f2
-    /* 1BFB7C 002BF9FC 680C80E7 */  swc1       $f0, %gp_rel(D_0066BE58)($gp)
+    /* 1BFB7C 002BF9FC 680C80E7 */  swc1       $f0, %gp_rel(InTunnelness__8CWeather)($gp)
   .L002BFA00:
     /* 1BFB80 002BFA00 1000BFDF */  ld         $ra, 0x10($sp)
     /* 1BFB84 002BFA04 0800B6C7 */  lwc1       $f22, 0x8($sp)

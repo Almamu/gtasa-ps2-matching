@@ -29,7 +29,7 @@ glabel func_00891A00
     /* 40C0 00891A40 1800A2FF */  sd         $v0, 0x18($sp)
     /* 40C4 00891A44 5800AB27 */  addiu      $t3, $sp, 0x58
     /* 40C8 00891A48 4000A227 */  addiu      $v0, $sp, 0x40
-    /* 40CC 00891A4C 2A44150C */  jal        func_005510A8
+    /* 40CC 00891A4C 2A44150C */  jal        sscanf
     /* 40D0 00891A50 2000A2FF */   sd        $v0, 0x20($sp)
     /* 40D4 00891A54 0B000324 */  addiu      $v1, $zero, 0xB
     /* 40D8 00891A58 0F004314 */  bne        $v0, $v1, .L00891A98

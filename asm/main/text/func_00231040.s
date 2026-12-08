@@ -11,7 +11,7 @@ nonmatching func_00231040, 0x31C
 
 glabel func_00231040
     /* 1311C0 00231040 40FFBD27 */  addiu      $sp, $sp, -0xC0
-    /* 1311C4 00231044 7C00053C */  lui        $a1, %hi(D_007C3D10)
+    /* 1311C4 00231044 7C00053C */  lui        $a1, %hi(WindDir__8CWeather)
     /* 1311C8 00231048 6000BFFF */  sd         $ra, 0x60($sp)
     /* 1311CC 0023104C 233C023C */  lui        $v0, (0x3C23D70A >> 16)
     /* 1311D0 00231050 5000B47F */  sq         $s4, 0x50($sp)
@@ -21,7 +21,7 @@ glabel func_00231040
     /* 1311E0 00231060 3000B27F */  sq         $s2, 0x30($sp)
     /* 1311E4 00231064 00088244 */  mtc1       $v0, $f1
     /* 1311E8 00231068 2000B17F */  sq         $s1, 0x20($sp)
-    /* 1311EC 0023106C 103DA524 */  addiu      $a1, $a1, %lo(D_007C3D10)
+    /* 1311EC 0023106C 103DA524 */  addiu      $a1, $a1, %lo(WindDir__8CWeather)
     /* 1311F0 00231070 1000B07F */  sq         $s0, 0x10($sp)
     /* 1311F4 00231074 CCBD023C */  lui        $v0, (0xBDCCCCCD >> 16)
     /* 1311F8 00231078 0800B6E7 */  swc1       $f22, 0x8($sp)
@@ -58,7 +58,7 @@ glabel func_00231040
     /* 131274 002310F4 8000A527 */  addiu      $a1, $sp, 0x80
     /* 131278 002310F8 B000A627 */  addiu      $a2, $sp, 0xB0
     /* 13127C 002310FC 8000A0AF */  sw         $zero, 0x80($sp)
-    /* 131280 00231100 1840040C */  jal        func_00110060
+    /* 131280 00231100 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 131284 00231104 8400A0AF */   sw        $zero, 0x84($sp)
     /* 131288 00231108 9000A1C7 */  lwc1       $f1, 0x90($sp)
     /* 13128C 0023110C A400B127 */  addiu      $s1, $sp, 0xA4
@@ -72,7 +72,7 @@ glabel func_00231040
     /* 1312AC 0023112C 000000E6 */   swc1      $f0, 0x0($s0)
     /* 1312B0 00231130 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1312B4 00231134 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 1312B8 00231138 1840040C */  jal        func_00110060
+    /* 1312B8 00231138 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1312BC 0023113C A000A627 */   addiu     $a2, $sp, 0xA0
     /* 1312C0 00231140 1400838E */  lw         $v1, 0x14($s4)
     /* 1312C4 00231144 7400B5C7 */  lwc1       $f21, 0x74($sp)

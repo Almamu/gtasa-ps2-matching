@@ -16,7 +16,7 @@ glabel func_002E0E00
     /* 1E0F8C 002E0E0C 00000000 */   nop
     /* 1E0F90 002E0E10 7C8E0A0C */  jal        func_002A39F0
     /* 1E0F94 002E0E14 00000000 */   nop
-    /* 1E0F98 002E0E18 44860B0C */  jal        func_002E1910
+    /* 1E0F98 002E0E18 44860B0C */  jal        Init__11CEscalatorsFv
     /* 1E0F9C 002E0E1C 00000000 */   nop
     /* 1E0FA0 002E0E20 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1E0FA4 002E0E24 0800E003 */  jr         $ra

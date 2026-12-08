@@ -40,7 +40,7 @@ glabel func_004EB770
   .L004EB7D8:
     /* 3EB958 004EB7D8 1000428E */  lw         $v0, 0x10($s2)
     /* 3EB95C 004EB7DC B404448C */  lw         $a0, 0x4B4($v0)
-    /* 3EB960 004EB7E0 E404120C */  jal        func_00481390
+    /* 3EB960 004EB7E0 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3EB964 004EB7E4 C2040524 */   addiu     $a1, $zero, 0x4C2
     /* 3EB968 004EB7E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3EB96C 004EB7EC 08000012 */  beqz       $s0, .L004EB810

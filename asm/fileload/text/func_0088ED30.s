@@ -24,7 +24,7 @@ glabel func_0088ED30
     /* 13DC 0088ED5C 5000A827 */  addiu      $t0, $sp, 0x50
     /* 13E0 0088ED60 A800A927 */  addiu      $t1, $sp, 0xA8
     /* 13E4 0088ED64 A400AA27 */  addiu      $t2, $sp, 0xA4
-    /* 13E8 0088ED68 2A44150C */  jal        func_005510A8
+    /* 13E8 0088ED68 2A44150C */  jal        sscanf
     /* 13EC 0088ED6C A000AB27 */   addiu     $t3, $sp, 0xA0
     /* 13F0 0088ED70 07000324 */  addiu      $v1, $zero, 0x7
     /* 13F4 0088ED74 08004314 */  bne        $v0, $v1, .L0088ED98
@@ -43,7 +43,7 @@ glabel func_0088ED30
     /* 1424 0088EDA4 AC00A627 */  addiu      $a2, $sp, 0xAC
     /* 1428 0088EDA8 7000A727 */  addiu      $a3, $sp, 0x70
     /* 142C 0088EDAC 5000A827 */  addiu      $t0, $sp, 0x50
-    /* 1430 0088EDB0 2A44150C */  jal        func_005510A8
+    /* 1430 0088EDB0 2A44150C */  jal        sscanf
     /* 1434 0088EDB4 9800A927 */   addiu     $t1, $sp, 0x98
     /* 1438 0088EDB8 04000324 */  addiu      $v1, $zero, 0x4
     /* 143C 0088EDBC 04004310 */  beq        $v0, $v1, .L0088EDD0
@@ -77,7 +77,7 @@ glabel func_0088ED30
     /* 14A4 0088EE24 5000A827 */  addiu      $t0, $sp, 0x50
     /* 14A8 0088EE28 9800A927 */  addiu      $t1, $sp, 0x98
     /* 14AC 0088EE2C A800AA27 */  addiu      $t2, $sp, 0xA8
-    /* 14B0 0088EE30 2A44150C */  jal        func_005510A8
+    /* 14B0 0088EE30 2A44150C */  jal        sscanf
     /* 14B4 0088EE34 A400AB27 */   addiu     $t3, $sp, 0xA4
     /* 14B8 0088EE38 25000010 */  b          .L0088EED0
     /* 14BC 0088EE3C 00000000 */   nop
@@ -96,7 +96,7 @@ glabel func_0088ED30
     /* 14EC 0088EE6C 5000A827 */  addiu      $t0, $sp, 0x50
     /* 14F0 0088EE70 9800A927 */  addiu      $t1, $sp, 0x98
     /* 14F4 0088EE74 A800AA27 */  addiu      $t2, $sp, 0xA8
-    /* 14F8 0088EE78 2A44150C */  jal        func_005510A8
+    /* 14F8 0088EE78 2A44150C */  jal        sscanf
     /* 14FC 0088EE7C 9000AB27 */   addiu     $t3, $sp, 0x90
     /* 1500 0088EE80 13000010 */  b          .L0088EED0
     /* 1504 0088EE84 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_0088ED30
     /* 153C 0088EEBC 5000A827 */  addiu      $t0, $sp, 0x50
     /* 1540 0088EEC0 9800A927 */  addiu      $t1, $sp, 0x98
     /* 1544 0088EEC4 A800AA27 */  addiu      $t2, $sp, 0xA8
-    /* 1548 0088EEC8 2A44150C */  jal        func_005510A8
+    /* 1548 0088EEC8 2A44150C */  jal        sscanf
     /* 154C 0088EECC 9000AB27 */   addiu     $t3, $sp, 0x90
   .L0088EED0:
     /* 1550 0088EED0 EC2E0A0C */  jal        func_0028BBB0

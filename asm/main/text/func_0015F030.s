@@ -25,7 +25,7 @@ glabel func_0015F030
     /* 5F1E0 0015F060 B805648E */  lw         $a0, 0x5B8($s3)
     /* 5F1E4 0015F064 04008010 */  beqz       $a0, .L0015F078
     /* 5F1E8 0015F068 00000000 */   nop
-    /* 5F1EC 0015F06C 3C560F0C */  jal        func_003D58F0
+    /* 5F1EC 0015F06C 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 5F1F0 0015F070 00000000 */   nop
     /* 5F1F4 0015F074 B80560AE */  sw         $zero, 0x5B8($s3)
   .L0015F078:
@@ -35,7 +35,7 @@ glabel func_0015F030
     /* 5F200 0015F080 6806048E */  lw         $a0, 0x668($s0)
     /* 5F204 0015F084 04008010 */  beqz       $a0, .L0015F098
     /* 5F208 0015F088 00000000 */   nop
-    /* 5F20C 0015F08C 3C560F0C */  jal        func_003D58F0
+    /* 5F20C 0015F08C 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 5F210 0015F090 00000000 */   nop
     /* 5F214 0015F094 680600AE */  sw         $zero, 0x668($s0)
   .L0015F098:

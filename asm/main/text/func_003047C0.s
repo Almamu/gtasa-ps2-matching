@@ -22,7 +22,7 @@ glabel func_003047C0
     /* 204964 003047E4 A80F80A3 */   sb        $zero, %gp_rel(D_0066C198)($gp)
     /* 204968 003047E8 48210B0C */  jal        func_002C8520
     /* 20496C 003047EC 00000000 */   nop
-    /* 204970 003047F0 4C90090C */  jal        func_00264130
+    /* 204970 003047F0 4C90090C */  jal        FindPlayerPed__Fi
     /* 204974 003047F4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 204978 003047F8 AC0F838F */  lw         $v1, %gp_rel(D_0066C19C)($gp)
     /* 20497C 003047FC 2DA84000 */  daddu      $s5, $v0, $zero
@@ -73,7 +73,7 @@ glabel func_003047C0
     /* 204A28 003048A8 08006232 */  andi       $v0, $s3, 0x8
     /* 204A2C 003048AC 04004014 */  bnez       $v0, .L003048C0
     /* 204A30 003048B0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 204A34 003048B4 5C1D0B0C */  jal        func_002C7570
+    /* 204A34 003048B4 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 204A38 003048B8 00000000 */   nop
     /* 204A3C 003048BC 00000000 */  nop
   .L003048C0:

@@ -62,7 +62,7 @@ glabel func_00288560
     /* 188798 00288618 E804C48C */  lw         $a0, 0x4E8($a2)
     /* 18879C 0028861C 04008010 */  beqz       $a0, .L00288630
     /* 1887A0 00288620 00000000 */   nop
-    /* 1887A4 00288624 74AE0B0C */  jal        func_002EB9D0
+    /* 1887A4 00288624 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1887A8 00288628 E804C524 */   addiu     $a1, $a2, 0x4E8
     /* 1887AC 0028862C 00000000 */  nop
   .L00288630:

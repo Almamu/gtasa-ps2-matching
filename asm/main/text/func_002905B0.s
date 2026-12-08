@@ -10,9 +10,9 @@
 nonmatching func_002905B0, 0x18
 
 glabel func_002905B0
-    /* 190730 002905B0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 190730 002905B0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 190734 002905B4 80180400 */  sll        $v1, $a0, 2
-    /* 190738 002905B8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 190738 002905B8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 19073C 002905BC 21104300 */  addu       $v0, $v0, $v1
     /* 190740 002905C0 0800E003 */  jr         $ra
     /* 190744 002905C4 0000428C */   lw        $v0, 0x0($v0)

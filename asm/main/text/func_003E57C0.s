@@ -16,7 +16,7 @@ glabel func_003E57C0
     /* 2E594C 003E57CC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E5950 003E57D0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E5954 003E57D4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2E5958 003E57D8 9877060C */  jal        func_0019DE60
+    /* 2E5958 003E57D8 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E595C 003E57DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E5960 003E57E0 03004014 */  bnez       $v0, .L003E57F0
     /* 2E5964 003E57E4 00000000 */   nop

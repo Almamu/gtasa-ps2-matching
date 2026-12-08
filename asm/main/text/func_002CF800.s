@@ -95,9 +95,9 @@ glabel func_002CF800
     /* 1CFABC 002CF93C 00000000 */   nop
   .L002CF940:
     /* 1CFAC0 002CF940 0000058E */  lw         $a1, 0x0($s0)
-    /* 1CFAC4 002CF944 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* 1CFAC4 002CF944 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFAC8 002CF948 7C00033C */  lui        $v1, %hi(D_007C3D70)
-    /* 1CFACC 002CF94C 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 1CFACC 002CF94C 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1CFAD0 002CF950 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
     /* 1CFAD4 002CF954 80280500 */  sll        $a1, $a1, 2
     /* 1CFAD8 002CF958 21208500 */  addu       $a0, $a0, $a1

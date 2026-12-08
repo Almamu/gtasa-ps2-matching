@@ -17,9 +17,9 @@ glabel func_0010A570
     /* A700 0010A580 2D888000 */  daddu      $s1, $a0, $zero
     /* A704 0010A584 20002012 */  beqz       $s1, .L0010A608
     /* A708 0010A588 2D80A000 */   daddu     $s0, $a1, $zero
-    /* A70C 0010A58C 6600023C */  lui        $v0, %hi(D_0065B6F0)
-    /* A710 0010A590 F0B64224 */  addiu      $v0, $v0, %lo(D_0065B6F0)
-    /* A714 0010A594 3C2A040C */  jal        func_0010A8F0
+    /* A70C 0010A58C 6600023C */  lui        $v0, %hi(__vt__21CAnimBlendAssociation)
+    /* A710 0010A590 F0B64224 */  addiu      $v0, $v0, %lo(__vt__21CAnimBlendAssociation)
+    /* A714 0010A594 3C2A040C */  jal        FreeAnimBlendNodeArray__21CAnimBlendAssociationFv
     /* A718 0010A598 380022AE */   sw        $v0, 0x38($s1)
     /* A71C 0010A59C 0400238E */  lw         $v1, 0x4($s1)
     /* A720 0010A5A0 03006010 */  beqz       $v1, .L0010A5B0
@@ -41,7 +41,7 @@ glabel func_0010A570
     /* A758 0010A5D8 05004010 */  beqz       $v0, .L0010A5F0
     /* A75C 0010A5DC 00000000 */   nop
     /* A760 0010A5E0 1000228E */  lw         $v0, 0x10($s1)
-    /* A764 0010A5E4 1028040C */  jal        func_0010A040
+    /* A764 0010A5E4 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* A768 0010A5E8 0C00448C */   lw        $a0, 0xC($v0)
     /* A76C 0010A5EC 00000000 */  nop
   .L0010A5F0:

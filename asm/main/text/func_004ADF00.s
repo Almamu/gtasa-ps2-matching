@@ -51,9 +51,9 @@ glabel func_004ADF00
     /* 3AE114 004ADF94 62004314 */  bne        $v0, $v1, .L004AE120
     /* 3AE118 004ADF98 00000000 */   nop
     /* 3AE11C 004ADF9C 1000438E */  lw         $v1, 0x10($s2)
-    /* 3AE120 004ADFA0 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 3AE120 004ADFA0 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3AE124 004ADFA4 0800448E */  lw         $a0, 0x8($s2)
-    /* 3AE128 004ADFA8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 3AE128 004ADFA8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3AE12C 004ADFAC CC05638C */  lw         $v1, 0x5CC($v1)
     /* 3AE130 004ADFB0 180080C4 */  lwc1       $f0, 0x18($a0)
     /* 3AE134 004ADFB4 22006384 */  lh         $v1, 0x22($v1)
@@ -137,10 +137,10 @@ glabel func_004ADF00
     /* 3AE258 004AE0D8 00608244 */  mtc1       $v0, $f12
     /* 3AE25C 004AE0DC 2D280000 */  daddu      $a1, $zero, $zero
     /* 3AE260 004AE0E0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3AE264 004AE0E4 F062100C */  jal        func_00418BC0
+    /* 3AE264 004AE0E4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3AE268 004AE0E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3AE26C 004AE0EC 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3AE270 004AE0F0 2C63100C */  jal        func_00418CB0
+    /* 3AE270 004AE0F0 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 3AE274 004AE0F4 2D282002 */   daddu     $a1, $s1, $zero
     /* 3AE278 004AE0F8 2D204002 */  daddu      $a0, $s2, $zero
     /* 3AE27C 004AE0FC 2D302002 */  daddu      $a2, $s1, $zero
@@ -148,7 +148,7 @@ glabel func_004ADF00
     /* 3AE284 004AE104 CA000524 */   addiu     $a1, $zero, 0xCA
     /* 3AE288 004AE108 2D804000 */  daddu      $s0, $v0, $zero
     /* 3AE28C 004AE10C 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3AE290 004AE110 1463100C */  jal        func_00418C50
+    /* 3AE290 004AE110 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 3AE294 004AE114 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3AE298 004AE118 BD000010 */  b          .L004AE410
     /* 3AE29C 004AE11C 00000000 */   nop
@@ -166,8 +166,8 @@ glabel func_004ADF00
     /* 3AE2C8 004AE148 B1004014 */  bnez       $v0, .L004AE410
     /* 3AE2CC 004AE14C 00000000 */   nop
     /* 3AE2D0 004AE150 1000458E */  lw         $a1, 0x10($s2)
-    /* 3AE2D4 004AE154 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 3AE2D8 004AE158 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3AE2D4 004AE154 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 3AE2D8 004AE158 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3AE2DC 004AE15C CC05A48C */  lw         $a0, 0x5CC($a1)
     /* 3AE2E0 004AE160 1400A28C */  lw         $v0, 0x14($a1)
     /* 3AE2E4 004AE164 22008484 */  lh         $a0, 0x22($a0)

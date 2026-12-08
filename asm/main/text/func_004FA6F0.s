@@ -21,19 +21,19 @@ glabel func_004FA6F0
     /* 3FA890 004FA710 0000B07F */  sq         $s0, 0x0($sp)
     /* 3FA894 004FA714 00000000 */  nop
   .L004FA718:
-    /* 3FA898 004FA718 BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 3FA898 004FA718 BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 3FA89C 004FA71C FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 3FA8A0 004FA720 2A086100 */  slt        $at, $v1, $at
     /* 3FA8A4 004FA724 04002010 */  beqz       $at, .L004FA738
     /* 3FA8A8 004FA728 00000000 */   nop
     /* 3FA8AC 004FA72C 01006324 */  addiu      $v1, $v1, 0x1
     /* 3FA8B0 004FA730 05000010 */  b          .L004FA748
-    /* 3FA8B4 004FA734 BC0983A7 */   sh        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 3FA8B4 004FA734 BC0983A7 */   sh        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L004FA738:
-    /* 3FA8B8 004FA738 F4100A0C */  jal        func_002843D0
+    /* 3FA8B8 004FA738 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 3FA8BC 004FA73C 00000000 */   nop
     /* 3FA8C0 004FA740 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3FA8C4 004FA744 BC0983A7 */  sh         $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 3FA8C4 004FA744 BC0983A7 */  sh         $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L004FA748:
     /* 3FA8C8 004FA748 000B928E */  lw         $s2, 0xB00($s4)
     /* 3FA8CC 004FA74C 3A004012 */  beqz       $s2, .L004FA838
@@ -47,12 +47,12 @@ glabel func_004FA6F0
     /* 3FA8E8 004FA768 0B008010 */  beqz       $a0, .L004FA798
     /* 3FA8EC 004FA76C 00000000 */   nop
     /* 3FA8F0 004FA770 2C008394 */  lhu        $v1, 0x2C($a0)
-    /* 3FA8F4 004FA774 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 3FA8F4 004FA774 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 3FA8F8 004FA778 07006210 */  beq        $v1, $v0, .L004FA798
     /* 3FA8FC 004FA77C 00000000 */   nop
     /* 3FA900 004FA780 28BD080C */  jal        func_0022F4A0
     /* 3FA904 004FA784 00000000 */   nop
-    /* 3FA908 004FA788 BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 3FA908 004FA788 BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 3FA90C 004FA78C 0800428E */  lw         $v0, 0x8($s2)
     /* 3FA910 004FA790 2C0043A4 */  sh         $v1, 0x2C($v0)
     /* 3FA914 004FA794 00000000 */  nop

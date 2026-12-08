@@ -22,7 +22,7 @@ glabel func_002C6CE0
     /* 1C6E84 002C6D04 00000000 */  nop
   .L002C6D08:
     /* 1C6E88 002C6D08 0000518E */  lw         $s1, 0x0($s2)
-    /* 1C6E8C 002C6D0C BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* 1C6E8C 002C6D0C BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 1C6E90 002C6D10 2C002296 */  lhu        $v0, 0x2C($s1)
     /* 1C6E94 002C6D14 32004310 */  beq        $v0, $v1, .L002C6DE0
     /* 1C6E98 002C6D18 0400528E */   lw        $s2, 0x4($s2)
@@ -49,7 +49,7 @@ glabel func_002C6CE0
     /* 1C6EEC 002C6D6C 00004284 */  lh         $v0, 0x0($v0)
     /* 1C6EF0 002C6D70 1B004410 */  beq        $v0, $a0, .L002C6DE0
     /* 1C6EF4 002C6D74 00000000 */   nop
-    /* 1C6EF8 002C6D78 4C90090C */  jal        func_00264130
+    /* 1C6EF8 002C6D78 4C90090C */  jal        FindPlayerPed__Fi
     /* 1C6EFC 002C6D7C 00000000 */   nop
     /* 1C6F00 002C6D80 C405428C */  lw         $v0, 0x5C4($v0)
     /* 1C6F04 002C6D84 16005110 */  beq        $v0, $s1, .L002C6DE0
@@ -58,9 +58,9 @@ glabel func_002C6CE0
     /* 1C6F10 002C6D90 2800398F */  lw         $t9, 0x28($t9)
     /* 1C6F14 002C6D94 09F82003 */  jalr       $t9
     /* 1C6F18 002C6D98 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C6F1C 002C6D9C 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1C6F1C 002C6D9C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C6F20 002C6DA0 80181000 */  sll        $v1, $s0, 2
-    /* 1C6F24 002C6DA4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1C6F24 002C6DA4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C6F28 002C6DA8 21104300 */  addu       $v0, $v0, $v1
     /* 1C6F2C 002C6DAC 0000428C */  lw         $v0, 0x0($v0)
     /* 1C6F30 002C6DB0 08004284 */  lh         $v0, 0x8($v0)

@@ -180,7 +180,7 @@ glabel func_0013E770
     /* 3EB64 0013E9E4 54002012 */  beqz       $s1, .L0013EB38
     /* 3EB68 0013E9E8 2D100002 */   daddu     $v0, $s0, $zero
     /* 3EB6C 0013E9EC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 3EB70 0013E9F0 B48F090C */  jal        func_00263ED0
+    /* 3EB70 0013E9F0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 3EB74 0013E9F4 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EB78 0013E9F8 4E002212 */  beq        $s1, $v0, .L0013EB34
     /* 3EB7C 0013E9FC 2D202002 */   daddu     $a0, $s1, $zero

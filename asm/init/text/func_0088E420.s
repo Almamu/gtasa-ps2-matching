@@ -17,9 +17,9 @@ glabel func_0088E420
     /* AB0 0088E430 6900043C */  lui        $a0, %hi(D_0068ACF0)
     /* AB4 0088E434 D841220C */  jal        func_00890760
     /* AB8 0088E438 F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
-    /* ABC 0088E43C 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* ABC 0088E43C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* AC0 0088E440 30D0090C */  jal        func_002740C0
-    /* AC4 0088E444 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* AC4 0088E444 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* AC8 0088E448 E046220C */  jal        func_00891B80
     /* ACC 0088E44C 00000000 */   nop
     /* AD0 0088E450 644C220C */  jal        func_00893190
@@ -36,9 +36,9 @@ glabel func_0088E420
     /* AFC 0088E47C 2D300000 */   daddu     $a2, $zero, $zero
     /* B00 0088E480 9C05040C */  jal        func_00101670
     /* B04 0088E484 1F000424 */   addiu     $a0, $zero, 0x1F
-    /* B08 0088E488 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* B08 0088E488 8900043C */  lui        $a0, %hi(AudioEngine)
     /* B0C 0088E48C B080220C */  jal        func_008A02C0
-    /* B10 0088E490 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* B10 0088E490 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* B14 0088E494 B005040C */  jal        func_001016C0
     /* B18 0088E498 00000000 */   nop
     /* B1C 0088E49C 8A00043C */  lui        $a0, %hi(D_008A1B80)
@@ -50,7 +50,7 @@ glabel func_0088E420
     /* B34 0088E4B4 9C05040C */  jal        func_00101670
     /* B38 0088E4B8 17000424 */   addiu     $a0, $zero, 0x17
     /* B3C 0088E4BC 8400043C */  lui        $a0, %hi(D_00840760)
-    /* B40 0088E4C0 7C13120C */  jal        func_00484DF0
+    /* B40 0088E4C0 7C13120C */  jal        Init__4Fx_cFv
     /* B44 0088E4C4 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
     /* B48 0088E4C8 B005040C */  jal        func_001016C0
     /* B4C 0088E4CC 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_0088E420
     /* B88 0088E508 64E6130C */  jal        Init__17BoneNodeManager_cFv
     /* B8C 0088E50C 10EB8424 */   addiu     $a0, $a0, %lo(D_0085EB10)
     /* B90 0088E510 8600043C */  lui        $a0, %hi(g_ikChainMan)
-    /* B94 0088E514 6CE9130C */  jal        func_004FA5B0
+    /* B94 0088E514 6CE9130C */  jal        Init__16IKChainManager_cFv
     /* B98 0088E518 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* B9C 0088E51C 0000BFDF */  ld         $ra, 0x0($sp)
     /* BA0 0088E520 01000224 */  addiu      $v0, $zero, 0x1

@@ -47,7 +47,7 @@ glabel func_0042A1F0
     /* 32A3F0 0042A270 CC05428C */  lw         $v0, 0x5CC($v0)
     /* 32A3F4 0042A274 0C0022AE */  sw         $v0, 0xC($s1)
     /* 32A3F8 0042A278 0C00248E */  lw         $a0, 0xC($s1)
-    /* 32A3FC 0042A27C 74AE0B0C */  jal        func_002EB9D0
+    /* 32A3FC 0042A27C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 32A400 0042A280 0C002526 */   addiu     $a1, $s1, 0xC
     /* 32A404 0042A284 0C00238E */  lw         $v1, 0xC($s1)
     /* 32A408 0042A288 5000228E */  lw         $v0, 0x50($s1)
@@ -104,7 +104,7 @@ glabel func_0042A1F0
     /* 32A4C8 0042A348 04000010 */  b          .L0042A35C
     /* 32A4CC 0042A34C 1C0020AE */   sw        $zero, 0x1C($s1)
   .L0042A350:
-    /* 32A4D0 0042A350 FC06110C */  jal        func_00441BF0
+    /* 32A4D0 0042A350 FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 32A4D4 0042A354 00000000 */   nop
     /* 32A4D8 0042A358 1C0022AE */  sw         $v0, 0x1C($s1)
   .L0042A35C:

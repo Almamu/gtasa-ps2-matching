@@ -42,9 +42,9 @@ glabel func_001F7110
     /* F7304 001F7184 0080C630 */  andi       $a2, $a2, 0x8000
     /* F7308 001F7188 0900C010 */  beqz       $a2, .L001F71B0
     /* F730C 001F718C 02006324 */   addiu     $v1, $v1, 0x2
-    /* F7310 001F7190 6B00063C */  lui        $a2, %hi(D_006B20F0)
+    /* F7310 001F7190 6B00063C */  lui        $a2, %hi(ScriptSpace__11CTheScripts)
     /* F7314 001F7194 FFFF6831 */  andi       $t0, $t3, 0xFFFF
-    /* F7318 001F7198 F020C624 */  addiu      $a2, $a2, %lo(D_006B20F0)
+    /* F7318 001F7198 F020C624 */  addiu      $a2, $a2, %lo(ScriptSpace__11CTheScripts)
     /* F731C 001F719C 2130C800 */  addu       $a2, $a2, $t0
     /* F7320 001F71A0 0000C68C */  lw         $a2, 0x0($a2)
     /* F7324 001F71A4 10000010 */  b          .L001F71E8
@@ -54,8 +54,8 @@ glabel func_001F7110
     /* F7330 001F71B0 DC008690 */  lbu        $a2, 0xDC($a0)
     /* F7334 001F71B4 0600C010 */  beqz       $a2, .L001F71D0
     /* F7338 001F71B8 FFFF6831 */   andi      $t0, $t3, 0xFFFF
-    /* F733C 001F71BC 6F00063C */  lui        $a2, %hi(D_006F3BC0)
-    /* F7340 001F71C0 C03BC624 */  addiu      $a2, $a2, %lo(D_006F3BC0)
+    /* F733C 001F71BC 6F00063C */  lui        $a2, %hi(LocalVariablesForCurrentMission__11CTheScripts)
+    /* F7340 001F71C0 C03BC624 */  addiu      $a2, $a2, %lo(LocalVariablesForCurrentMission__11CTheScripts)
     /* F7344 001F71C4 80400800 */  sll        $t0, $t0, 2
     /* F7348 001F71C8 05000010 */  b          .L001F71E0
     /* F734C 001F71CC 2130C800 */   addu      $a2, $a2, $t0

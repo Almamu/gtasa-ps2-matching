@@ -10,8 +10,8 @@
 nonmatching func_00580DB0, 0x10
 
 glabel func_00580DB0
-    /* 480F30 00580DB0 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 480F30 00580DB0 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 480F34 00580DB4 2D280000 */  daddu      $a1, $zero, $zero
     /* 480F38 00580DB8 B4A91508 */  j          func_0056A6D0
-    /* 480F3C 00580DBC 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 480F3C 00580DBC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
 endlabel func_00580DB0

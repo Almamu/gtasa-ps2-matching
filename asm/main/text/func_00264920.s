@@ -32,7 +32,7 @@ glabel func_00264920
     /* 164AE8 00264968 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 164AEC 0026496C 8A006014 */  bnez       $v1, .L00264B98
     /* 164AF0 00264970 00000000 */   nop
-    /* 164AF4 00264974 54178393 */  lbu        $v1, %gp_rel(D_0066C944)($gp)
+    /* 164AF4 00264974 54178393 */  lbu        $v1, %gp_rel(num_menus_in_use__11CMenuSystem)($gp)
     /* 164AF8 00264978 87006014 */  bnez       $v1, .L00264B98
     /* 164AFC 0026497C 7000013C */   lui       $at, %hi(D_006FE66D)
     /* 164B00 00264980 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
@@ -83,7 +83,7 @@ glabel func_00264920
     /* 164BAC 00264A2C 2D300000 */  daddu      $a2, $zero, $zero
     /* 164BB0 00264A30 2D380000 */  daddu      $a3, $zero, $zero
     /* 164BB4 00264A34 2D400000 */  daddu      $t0, $zero, $zero
-    /* 164BB8 00264A38 48B00B0C */  jal        func_002EC120
+    /* 164BB8 00264A38 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 164BBC 00264A3C 2D480000 */   daddu     $t1, $zero, $zero
   .L00264A40:
     /* 164BC0 00264A40 D823090C */  jal        func_00248F60
@@ -95,14 +95,14 @@ glabel func_00264920
     /* 164BD8 00264A58 2D380000 */   daddu     $a3, $zero, $zero
     /* 164BDC 00264A5C 0C088293 */  lbu        $v0, %gp_rel(D_0066B9FC)($gp)
     /* 164BE0 00264A60 0D004014 */  bnez       $v0, .L00264A98
-    /* 164BE4 00264A64 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 164BE4 00264A64 6A00043C */   lui       $a0, %hi(TheText)
     /* 164BE8 00264A68 50B18527 */  addiu      $a1, $gp, %gp_rel(D_00666340)
-    /* 164BEC 00264A6C 643B060C */  jal        func_0018ED90
-    /* 164BF0 00264A70 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 164BEC 00264A6C 643B060C */  jal        Get__5CTextFPCc
+    /* 164BF0 00264A70 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 164BF4 00264A74 01000524 */  addiu      $a1, $zero, 0x1
     /* 164BF8 00264A78 2D204000 */  daddu      $a0, $v0, $zero
     /* 164BFC 00264A7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 164C00 00264A80 98A40A0C */  jal        func_002A9260
+    /* 164C00 00264A80 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 164C04 00264A84 2D38A000 */   daddu     $a3, $a1, $zero
     /* 164C08 00264A88 01000324 */  addiu      $v1, $zero, 0x1
     /* 164C0C 00264A8C 3C000010 */  b          .L00264B80
@@ -118,12 +118,12 @@ glabel func_00264920
     /* 164C30 00264AB0 0F000145 */  bc1t       .L00264AF0
     /* 164C34 00264AB4 C841023C */   lui       $v0, (0x41C80000 >> 16)
     /* 164C38 00264AB8 00608244 */  mtc1       $v0, $f12
-    /* 164C3C 00264ABC AC4B0B0C */  jal        func_002D2EB0
+    /* 164C3C 00264ABC AC4B0B0C */  jal        DecrementStat__6CStatsFUsf
     /* 164C40 00264AC0 15000424 */   addiu     $a0, $zero, 0x15
     /* 164C44 00264AC4 C841023C */  lui        $v0, (0x41C80000 >> 16)
     /* 164C48 00264AC8 2D200000 */  daddu      $a0, $zero, $zero
     /* 164C4C 00264ACC 00608244 */  mtc1       $v0, $f12
-    /* 164C50 00264AD0 D8590B0C */  jal        func_002D6760
+    /* 164C50 00264AD0 D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 164C54 00264AD4 15000524 */   addiu     $a1, $zero, 0x15
     /* 164C58 00264AD8 18088293 */  lbu        $v0, %gp_rel(D_0066BA08)($gp)
     /* 164C5C 00264ADC 04004014 */  bnez       $v0, .L00264AF0
@@ -149,12 +149,12 @@ glabel func_00264920
   .L00264B28:
     /* 164CA8 00264B28 C841023C */  lui        $v0, (0x41C80000 >> 16)
     /* 164CAC 00264B2C 00608244 */  mtc1       $v0, $f12
-    /* 164CB0 00264B30 AC4B0B0C */  jal        func_002D2EB0
+    /* 164CB0 00264B30 AC4B0B0C */  jal        DecrementStat__6CStatsFUsf
     /* 164CB4 00264B34 17000424 */   addiu     $a0, $zero, 0x17
     /* 164CB8 00264B38 C841023C */  lui        $v0, (0x41C80000 >> 16)
     /* 164CBC 00264B3C 2D200000 */  daddu      $a0, $zero, $zero
     /* 164CC0 00264B40 00608244 */  mtc1       $v0, $f12
-    /* 164CC4 00264B44 D8590B0C */  jal        func_002D6760
+    /* 164CC4 00264B44 D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 164CC8 00264B48 17000524 */   addiu     $a1, $zero, 0x17
     /* 164CCC 00264B4C 01001064 */  daddiu     $s0, $zero, 0x1
   .L00264B50:

@@ -115,11 +115,11 @@ glabel func_00299D20
     /* 19A030 00299EB0 7000013C */  lui        $at, %hi(D_007068F0)
     /* 19A034 00299EB4 F06821C4 */  lwc1       $f1, %lo(D_007068F0)($at)
     /* 19A038 00299EB8 43080246 */  div.s      $f1, $f1, $f2
-    /* 19A03C 00299EBC 7C00013C */  lui        $at, %hi(D_007BFB80)
-    /* 19A040 00299EC0 80FB2B8C */  lw         $t3, %lo(D_007BFB80)($at)
+    /* 19A03C 00299EBC 7C00013C */  lui        $at, %hi(gpCoronaTexture)
+    /* 19A040 00299EC0 80FB2B8C */  lw         $t3, %lo(gpCoronaTexture)($at)
     /* 19A044 00299EC4 00000000 */  nop
     /* 19A048 00299EC8 00000000 */  nop
-    /* 19A04C 00299ECC 38650A0C */  jal        func_002994E0
+    /* 19A04C 00299ECC 38650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
     /* 19A050 00299ED0 02030146 */   mul.s     $f12, $f0, $f1
     /* 19A054 00299ED4 F408848F */  lw         $a0, %gp_rel(D_0066BAE4)($gp)
     /* 19A058 00299ED8 7100023C */  lui        $v0, %hi(D_00709488)
@@ -168,11 +168,11 @@ glabel func_00299D20
     /* 19A104 00299F84 7000013C */  lui        $at, %hi(D_007068F0)
     /* 19A108 00299F88 F06821C4 */  lwc1       $f1, %lo(D_007068F0)($at)
     /* 19A10C 00299F8C 43080246 */  div.s      $f1, $f1, $f2
-    /* 19A110 00299F90 7C00013C */  lui        $at, %hi(D_007BFB80)
-    /* 19A114 00299F94 80FB2B8C */  lw         $t3, %lo(D_007BFB80)($at)
+    /* 19A110 00299F90 7C00013C */  lui        $at, %hi(gpCoronaTexture)
+    /* 19A114 00299F94 80FB2B8C */  lw         $t3, %lo(gpCoronaTexture)($at)
     /* 19A118 00299F98 00000000 */  nop
     /* 19A11C 00299F9C 00000000 */  nop
-    /* 19A120 00299FA0 38650A0C */  jal        func_002994E0
+    /* 19A120 00299FA0 38650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
     /* 19A124 00299FA4 02030146 */   mul.s     $f12, $f0, $f1
   .L00299FA8:
     /* 19A128 00299FA8 01000824 */  addiu      $t0, $zero, 0x1

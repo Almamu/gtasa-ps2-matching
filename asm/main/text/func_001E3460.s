@@ -31,7 +31,7 @@ glabel func_001E3460
     /* E3628 001E34A8 00000000 */   nop
     /* E362C 001E34AC 00000000 */  nop
   .L001E34B0:
-    /* E3630 001E34B0 D240150C */  jal        func_00550348
+    /* E3630 001E34B0 D240150C */  jal        rand
     /* E3634 001E34B4 00000000 */   nop
     /* E3638 001E34B8 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* E363C 001E34BC 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -123,7 +123,7 @@ glabel func_001E3460
     /* E3790 001E3610 06000046 */  mov.s      $f0, $f0
     /* E3794 001E3614 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* E3798 001E3618 0000A0FF */  sd         $zero, 0x0($sp)
-    /* E379C 001E361C 24080A0C */  jal        func_00282090
+    /* E379C 001E361C 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* E37A0 001E3620 0800A0FF */   sd        $zero, 0x8($sp)
     /* E37A4 001E3624 02004010 */  beqz       $v0, .L001E3630
     /* E37A8 001E3628 00000000 */   nop
@@ -140,7 +140,7 @@ glabel func_001E3460
     /* E37D0 001E3650 2D480000 */  daddu      $t1, $zero, $zero
     /* E37D4 001E3654 2D500000 */  daddu      $t2, $zero, $zero
     /* E37D8 001E3658 2D58E000 */  daddu      $t3, $a3, $zero
-    /* E37DC 001E365C 24080A0C */  jal        func_00282090
+    /* E37DC 001E365C 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* E37E0 001E3660 0800A0FF */   sd        $zero, 0x8($sp)
     /* E37E4 001E3664 1A004010 */  beqz       $v0, .L001E36D0
     /* E37E8 001E3668 00000000 */   nop
@@ -194,8 +194,8 @@ glabel func_001E3460
     /* E3898 001E3718 09F82003 */  jalr       $t9
     /* E389C 001E371C 2D202002 */   daddu     $a0, $s1, $zero
     /* E38A0 001E3720 00A00046 */  add.s      $f0, $f20, $f0
-    /* E38A4 001E3724 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* E38A8 001E3728 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* E38A4 001E3724 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* E38A8 001E3728 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* E38AC 001E372C 3001A0E7 */  swc1       $f0, 0x130($sp)
     /* E38B0 001E3730 22002386 */  lh         $v1, 0x22($s1)
     /* E38B4 001E3734 80180300 */  sll        $v1, $v1, 2

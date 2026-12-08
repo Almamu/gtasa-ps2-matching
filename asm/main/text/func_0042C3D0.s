@@ -54,7 +54,7 @@ glabel func_0042C3D0
     /* 32C5EC 0042C46C 05004010 */  beqz       $v0, .L0042C484
     /* 32C5F0 0042C470 2D204002 */   daddu     $a0, $s2, $zero
     /* 32C5F4 0042C474 2D302002 */  daddu      $a2, $s1, $zero
-    /* 32C5F8 0042C478 28B1100C */  jal        func_0042C4A0
+    /* 32C5F8 0042C478 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C5FC 0042C47C CA000524 */   addiu     $a1, $zero, 0xCA
     /* 32C600 0042C480 2D804000 */  daddu      $s0, $v0, $zero
   .L0042C484:

@@ -51,7 +51,7 @@ glabel func_0046BB30
     /* 36BD3C 0046BBBC 23104300 */  subu       $v0, $v0, $v1
     /* 36BD40 0046BBC0 80100200 */  sll        $v0, $v0, 2
     /* 36BD44 0046BBC4 21100202 */  addu       $v0, $s0, $v0
-    /* 36BD48 0046BBC8 E4F5040C */  jal        func_0013D790
+    /* 36BD48 0046BBC8 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 36BD4C 0046BBCC E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 36BD50 0046BBD0 18004010 */  beqz       $v0, .L0046BC34
     /* 36BD54 0046BBD4 2D202002 */   daddu     $a0, $s1, $zero

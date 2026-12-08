@@ -47,7 +47,7 @@ glabel func_004CB610
   .L004CB694:
     /* 3CB814 004CB694 2D202002 */  daddu      $a0, $s1, $zero
   .L004CB698:
-    /* 3CB818 004CB698 1073060C */  jal        func_0019CC40
+    /* 3CB818 004CB698 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CB81C 004CB69C 00000000 */   nop
     /* 3CB820 004CB6A0 0A004010 */  beqz       $v0, .L004CB6CC
     /* 3CB824 004CB6A4 00000000 */   nop
@@ -74,7 +74,7 @@ glabel func_004CB610
     /* 3CB870 004CB6F0 0C004292 */  lbu        $v0, 0xC($s2)
     /* 3CB874 004CB6F4 09004010 */  beqz       $v0, .L004CB71C
     /* 3CB878 004CB6F8 01000224 */   addiu     $v0, $zero, 0x1
-    /* 3CB87C 004CB6FC 1073060C */  jal        func_0019CC40
+    /* 3CB87C 004CB6FC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3CB880 004CB700 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CB884 004CB704 04004010 */  beqz       $v0, .L004CB718
     /* 3CB888 004CB708 2D202002 */   daddu     $a0, $s1, $zero
@@ -85,9 +85,9 @@ glabel func_004CB610
     /* 3CB898 004CB718 01000224 */  addiu      $v0, $zero, 0x1
   .L004CB71C:
     /* 3CB89C 004CB71C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3CB8A0 004CB720 3C35130C */  jal        func_004CD4F0
+    /* 3CB8A0 004CB720 3C35130C */  jal        StopJetPackEffect__18CTaskSimpleJetPackFv
     /* 3CB8A4 004CB724 080042A2 */   sb        $v0, 0x8($s2)
-    /* 3CB8A8 004CB728 147C150C */  jal        func_0055F050
+    /* 3CB8A8 004CB728 147C150C */  jal        TurnOffJetPack__17CAEPedAudioEntityFv
     /* 3CB8AC 004CB72C 34012426 */   addiu     $a0, $s1, 0x134
     /* 3CB8B0 004CB730 01000224 */  addiu      $v0, $zero, 0x1
   .L004CB734:

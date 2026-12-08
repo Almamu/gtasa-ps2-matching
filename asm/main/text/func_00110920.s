@@ -41,7 +41,7 @@ glabel func_00110920
     /* 10B0C 0011098C 00000000 */  nop
   .L00110990:
     /* 10B10 00110990 0400248E */  lw         $a0, 0x4($s1)
-    /* 10B14 00110994 4CFE0C0C */  jal        func_0033F930
+    /* 10B14 00110994 4CFE0C0C */  jal        RwFrameGetLTM
     /* 10B18 00110998 1C007126 */   addiu     $s1, $s3, 0x1C
     /* 10B1C 0011099C 2D282002 */  daddu      $a1, $s1, $zero
     /* 10B20 001109A0 2D384000 */  daddu      $a3, $v0, $zero

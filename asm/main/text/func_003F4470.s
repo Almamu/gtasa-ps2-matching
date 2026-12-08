@@ -21,7 +21,7 @@ glabel func_003F4470
     /* 2F4610 003F4490 2D80E000 */  daddu      $s0, $a3, $zero
     /* 2F4614 003F4494 19000012 */  beqz       $s0, .L003F44FC
     /* 2F4618 003F4498 2D98A000 */   daddu     $s3, $a1, $zero
-    /* 2F461C 003F449C 88F20F0C */  jal        func_003FCA20
+    /* 2F461C 003F449C 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2F4620 003F44A0 2D200002 */   daddu     $a0, $s0, $zero
     /* 2F4624 003F44A4 15004010 */  beqz       $v0, .L003F44FC
     /* 2F4628 003F44A8 00000000 */   nop

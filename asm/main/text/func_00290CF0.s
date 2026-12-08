@@ -13,7 +13,7 @@ glabel func_00290CF0
     /* 190E70 00290CF0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 190E74 00290CF4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 190E78 00290CF8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 190E7C 00290CFC 5EE40D0C */  jal        func_00379178
+    /* 190E7C 00290CFC 5EE40D0C */  jal        AtomicDefaultRenderCallBack
     /* 190E80 00290D00 2D808000 */   daddu     $s0, $a0, $zero
     /* 190E84 00290D04 2D100002 */  daddu      $v0, $s0, $zero
     /* 190E88 00290D08 1000BFDF */  ld         $ra, 0x10($sp)

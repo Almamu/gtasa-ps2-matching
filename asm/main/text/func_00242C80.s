@@ -19,9 +19,9 @@ glabel func_00242C80
     /* 142E18 00242C98 0000B07F */   sq        $s0, 0x0($sp)
     /* 142E1C 00242C9C D0800A0C */  jal        func_002A0340
     /* 142E20 00242CA0 00000000 */   nop
-    /* 142E24 00242CA4 CC77140C */  jal        func_0051DF30
+    /* 142E24 00242CA4 CC77140C */  jal        InitAtStartOfGame__9CGangWarsFv
     /* 142E28 00242CA8 00000000 */   nop
-    /* 142E2C 00242CAC C4EE090C */  jal        func_0027BB10
+    /* 142E2C 00242CAC C4EE090C */  jal        InitialiseStaticVariables__7CWantedFv
     /* 142E30 00242CB0 00000000 */   nop
     /* 142E34 00242CB4 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 142E38 00242CB8 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
@@ -35,11 +35,11 @@ glabel func_00242C80
     /* 142E58 00242CD8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 142E5C 00242CDC 00000000 */  nop
   .L00242CE0:
-    /* 142E60 00242CE0 F83F0B0C */  jal        func_002CFFE0
+    /* 142E60 00242CE0 F83F0B0C */  jal        Clear__10CSkidmarksFv
     /* 142E64 00242CE4 00000000 */   nop
-    /* 142E68 00242CE8 64F10A0C */  jal        func_002BC590
+    /* 142E68 00242CE8 64F10A0C */  jal        Init__8CWeatherFv
     /* 142E6C 00242CEC 00000000 */   nop
-    /* 142E70 00242CF0 382F140C */  jal        func_0050BCE0
+    /* 142E70 00242CF0 382F140C */  jal        Init__6CCoverFv
     /* 142E74 00242CF4 00000000 */   nop
     /* 142E78 00242CF8 48530A0C */  jal        func_00294D20
     /* 142E7C 00242CFC 00000000 */   nop
@@ -51,13 +51,13 @@ glabel func_00242C80
     /* 142E94 00242D14 00000000 */   nop
     /* 142E98 00242D18 88A30A0C */  jal        func_002A8E20
     /* 142E9C 00242D1C 880980A3 */   sb        $zero, %gp_rel(D_0066BB78)($gp)
-    /* 142EA0 00242D20 D49E090C */  jal        func_00267B50
+    /* 142EA0 00242D20 D49E090C */  jal        Initialise__6CRadarFv
     /* 142EA4 00242D24 00000000 */   nop
     /* 142EA8 00242D28 F4F9060C */  jal        func_001BE7D0
     /* 142EAC 00242D2C 00000000 */   nop
-    /* 142EB0 00242D30 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* 142EB4 00242D34 D094070C */  jal        func_001E5340
-    /* 142EB8 00242D38 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 142EB0 00242D30 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* 142EB4 00242D34 D094070C */  jal        ReInit__9CPathFindFv
+    /* 142EB8 00242D38 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 142EBC 00242D3C 644C220C */  jal        func_893190
     /* 142EC0 00242D40 01000424 */   addiu     $a0, $zero, 0x1
     /* 142EC4 00242D44 2850220C */  jal        func_8940A0
@@ -70,9 +70,9 @@ glabel func_00242C80
     /* 142EE0 00242D60 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
     /* 142EE4 00242D64 5C43060C */  jal        func_00190D70
     /* 142EE8 00242D68 F80082AF */   sw        $v0, %gp_rel(D_0066B2E8)($gp)
-    /* 142EEC 00242D6C 34CE040C */  jal        func_001338D0
+    /* 142EEC 00242D6C 34CE040C */  jal        InitialiseWeapons__7CWeaponFv
     /* 142EF0 00242D70 00000000 */   nop
-    /* 142EF4 00242D74 08A1060C */  jal        func_001A8420
+    /* 142EF4 00242D74 08A1060C */  jal        Initialise__11CPopulationFv
     /* 142EF8 00242D78 00000000 */   nop
     /* 142EFC 00242D7C 7100103C */  lui        $s0, %hi(D_007096D0)
     /* 142F00 00242D80 2D880000 */  daddu      $s1, $zero, $zero
@@ -98,7 +98,7 @@ glabel func_00242C80
     /* 142F4C 00242DCC E8AF8427 */  addiu      $a0, $gp, %gp_rel(D_006661D8)
     /* 142F50 00242DD0 A01A0F0C */  jal        func_003C6A80
     /* 142F54 00242DD4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 142F58 00242DD8 04B0140C */  jal        func_0052C010
+    /* 142F58 00242DD8 04B0140C */  jal        Initialise__11CMenuSystemFv
     /* 142F5C 00242DDC 00000000 */   nop
     /* 142F60 00242DE0 CC000C0C */  jal        Initialise__6CGangsFv
     /* 142F64 00242DE4 00000000 */   nop
@@ -118,7 +118,7 @@ glabel func_00242C80
     /* 142F9C 00242E1C 00000000 */   nop
     /* 142FA0 00242E20 4C4A0B0C */  jal        func_002D2930
     /* 142FA4 00242E24 00000000 */   nop
-    /* 142FA8 00242E28 2C8B0B0C */  jal        func_002E2CB0
+    /* 142FA8 00242E28 2C8B0B0C */  jal        Init_AfterRestart__8CGaragesFv
     /* 142FAC 00242E2C 00000000 */   nop
     /* 142FB0 00242E30 90C7070C */  jal        func_001F1E40
     /* 142FB4 00242E34 00000000 */   nop
@@ -126,13 +126,13 @@ glabel func_00242C80
     /* 142FBC 00242E3C 2D200000 */   daddu     $a0, $zero, $zero
     /* 142FC0 00242E40 98CB0B0C */  jal        func_002F2E60
     /* 142FC4 00242E44 00000000 */   nop
-    /* 142FC8 00242E48 C8AB0E0C */  jal        func_003AAF20
+    /* 142FC8 00242E48 C8AB0E0C */  jal        Init__6CRopesFv
     /* 142FCC 00242E4C 00000000 */   nop
     /* 142FD0 00242E50 7C0C0C0C */  jal        func_003031F0
     /* 142FD4 00242E54 00000000 */   nop
-    /* 142FD8 00242E58 6CF7110C */  jal        func_0047DDB0
+    /* 142FD8 00242E58 6CF7110C */  jal        ReStart__29CDecisionMakerTypesFileLoaderFv
     /* 142FDC 00242E5C 00000000 */   nop
-    /* 142FE0 00242E60 00C0070C */  jal        func_001F0000
+    /* 142FE0 00242E60 00C0070C */  jal        Init__17CVehicleRecordingFv
     /* 142FE4 00242E64 00000000 */   nop
     /* 142FE8 00242E68 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 142FEC 00242E6C BC6E0A0C */  jal        func_0029BAF0
@@ -141,16 +141,16 @@ glabel func_00242C80
     /* 142FF8 00242E78 347D220C */  jal        func_89F4D0
     /* 142FFC 00242E7C 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
     /* 143000 00242E80 8600043C */  lui        $a0, %hi(g_procObjMan)
-    /* 143004 00242E84 9445140C */  jal        func_00511650
+    /* 143004 00242E84 9445140C */  jal        Init__15ProcObjectMan_cFv
     /* 143008 00242E88 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 14300C 00242E8C 8300043C */  lui        $a0, %hi(D_008344E0)
-    /* 143010 00242E90 90DF0E0C */  jal        func_003B7E40
+    /* 143010 00242E90 90DF0E0C */  jal        Init__22WaterCreatureManager_cFv
     /* 143014 00242E94 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
     /* 143018 00242E98 3C320B0C */  jal        func_002CC8F0
     /* 14301C 00242E9C 00000000 */   nop
-    /* 143020 00242EA0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 143020 00242EA0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 143024 00242EA4 6803160C */  jal        func_00580DA0
-    /* 143028 00242EA8 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 143028 00242EA8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 14302C 00242EAC 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 143030 00242EB0 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
     /* 143034 00242EB4 0C004014 */  bnez       $v0, .L00242EE8

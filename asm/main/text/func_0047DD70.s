@@ -15,7 +15,7 @@ glabel func_0047DD70
     /* 37DEF8 0047DD78 40574224 */  addiu      $v0, $v0, %lo(D_00625740)
     /* 37DEFC 0047DD7C 2D20A000 */  daddu      $a0, $a1, $zero
     /* 37DF00 0047DD80 21104300 */  addu       $v0, $v0, $v1
-    /* 37DF04 0047DD84 04441508 */  j          func_00551010
+    /* 37DF04 0047DD84 04441508 */  j          sprintf
     /* 37DF08 0047DD88 0000458C */   lw        $a1, 0x0($v0)
 endlabel func_0047DD70
     /* 37DF0C 0047DD8C 00000000 */  nop

@@ -15,7 +15,7 @@ glabel func_00294D20
     /* 194EA8 00294D28 0000BFFF */  sd         $ra, 0x0($sp)
     /* 194EAC 00294D2C 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
     /* 194EB0 00294D30 500A80AF */  sw         $zero, %gp_rel(D_0066BC40)($gp)
-    /* 194EB4 00294D34 884B0A0C */  jal        func_00292E20
+    /* 194EB4 00294D34 884B0A0C */  jal        Init__14COnscreenTimerFv
     /* 194EB8 00294D38 540A80A7 */   sh        $zero, %gp_rel(D_0066BC44)($gp)
     /* 194EBC 00294D3C 580A80AF */  sw         $zero, %gp_rel(D_0066BC48)($gp)
     /* 194EC0 00294D40 0000BFDF */  ld         $ra, 0x0($sp)

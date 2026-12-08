@@ -44,7 +44,7 @@ glabel func_0028D770
     /* 18D964 0028D7E4 C0002426 */  addiu      $a0, $s1, 0xC0
     /* 18D968 0028D7E8 60D1A524 */  addiu      $a1, $a1, %lo(func_0028D160)
     /* 18D96C 0028D7EC 30000624 */  addiu      $a2, $zero, 0x30
-    /* 18D970 0028D7F0 FC58150C */  jal        func_005563F0
+    /* 18D970 0028D7F0 FC58150C */  jal        __destroy_arr
     /* 18D974 0028D7F4 12000724 */   addiu     $a3, $zero, 0x12
     /* 18D978 0028D7F8 C409848F */  lw         $a0, %gp_rel(D_0066BBB4)($gp)
     /* 18D97C 0028D7FC 98400A0C */  jal        func_00290260

@@ -19,11 +19,11 @@ glabel func_0041F510
     /* 31F6A4 0041F524 2D380000 */  daddu      $a3, $zero, $zero
     /* 31F6A8 0041F528 20000624 */  addiu      $a2, $zero, 0x20
   .L0041F52C:
-    /* 31F6AC 0041F52C 8400043C */  lui        $a0, %hi(D_0083EFF0)
-    /* 31F6B0 0041F530 8400053C */  lui        $a1, %hi(D_0083EFB0)
-    /* 31F6B4 0041F534 F0EF8424 */  addiu      $a0, $a0, %lo(D_0083EFF0)
+    /* 31F6AC 0041F52C 8400043C */  lui        $a0, %hi(ms_taskSequence__14CTaskSequences)
+    /* 31F6B0 0041F530 8400053C */  lui        $a1, %hi(ms_bIsOpened__14CTaskSequences)
+    /* 31F6B4 0041F534 F0EF8424 */  addiu      $a0, $a0, %lo(ms_taskSequence__14CTaskSequences)
     /* 31F6B8 0041F538 0E000010 */  b          .L0041F574
-    /* 31F6BC 0041F53C B0EFA524 */   addiu     $a1, $a1, %lo(D_0083EFB0)
+    /* 31F6BC 0041F53C B0EFA524 */   addiu     $a1, $a1, %lo(ms_bIsOpened__14CTaskSequences)
   .L0041F540:
     /* 31F6C0 0041F540 00006390 */  lbu        $v1, 0x0($v1)
     /* 31F6C4 0041F544 0A006014 */  bnez       $v1, .L0041F570

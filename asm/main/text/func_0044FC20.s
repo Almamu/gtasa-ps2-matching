@@ -38,7 +38,7 @@ glabel func_0044FC20
     /* 34FE04 0044FC84 2D286002 */  daddu      $a1, $s3, $zero
     /* 34FE08 0044FC88 25104300 */  or         $v0, $v0, $v1
     /* 34FE0C 0044FC8C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 34FE10 0044FC90 743E110C */  jal        func_0044F9D0
+    /* 34FE10 0044FC90 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 34FE14 0044FC94 200082A2 */   sb        $v0, 0x20($s4)
     /* 34FE18 0044FC98 8D010010 */  b          .L004502D0
     /* 34FE1C 0044FC9C 01000224 */   addiu     $v0, $zero, 0x1
@@ -165,7 +165,7 @@ glabel func_0044FC20
     /* 34FFE0 0044FE60 0800858E */  lw         $a1, 0x8($s4)
     /* 34FFE4 0044FE64 744A060C */  jal        func_001929D0
     /* 34FFE8 0044FE68 2D206002 */   daddu     $a0, $s3, $zero
-    /* 34FFEC 0044FE6C 1073060C */  jal        func_0019CC40
+    /* 34FFEC 0044FE6C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 34FFF0 0044FE70 2D206002 */   daddu     $a0, $s3, $zero
     /* 34FFF4 0044FE74 61004010 */  beqz       $v0, .L0044FFFC
     /* 34FFF8 0044FE78 2D200000 */   daddu     $a0, $zero, $zero
@@ -216,9 +216,9 @@ glabel func_0044FC20
     /* 3500A4 0044FF24 11004014 */  bnez       $v0, .L0044FF6C
     /* 3500A8 0044FF28 21A86400 */   addu      $s5, $v1, $a0
     /* 3500AC 0044FF2C BA006592 */  lbu        $a1, 0xBA($s3)
-    /* 3500B0 0044FF30 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 3500B0 0044FF30 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 3500B4 0044FF34 9CD9090C */  jal        CantSprintOn__14SurfaceInfos_cFUi
-    /* 3500B8 0044FF38 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 3500B8 0044FF38 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 3500BC 0044FF3C 0B004014 */  bnez       $v0, .L0044FF6C
     /* 3500C0 0044FF40 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3500C4 0044FF44 E82D040C */  jal        GetAnimation__20CAnimBlendAssocGroupFUi
@@ -352,7 +352,7 @@ glabel func_0044FC20
     /* 350290 00450110 2D208002 */  daddu      $a0, $s4, $zero
     /* 350294 00450114 2410C200 */  and        $v0, $a2, $v0
     /* 350298 00450118 25104300 */  or         $v0, $v0, $v1
-    /* 35029C 0045011C 743E110C */  jal        func_0044F9D0
+    /* 35029C 0045011C 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 3502A0 00450120 200082A2 */   sb        $v0, 0x20($s4)
     /* 3502A4 00450124 6A000010 */  b          .L004502D0
     /* 3502A8 00450128 01000224 */   addiu     $v0, $zero, 0x1
@@ -415,7 +415,7 @@ glabel func_0044FC20
     /* 350388 00450208 2D286002 */  daddu      $a1, $s3, $zero
     /* 35038C 0045020C 25104300 */  or         $v0, $v0, $v1
     /* 350390 00450210 2D208002 */  daddu      $a0, $s4, $zero
-    /* 350394 00450214 743E110C */  jal        func_0044F9D0
+    /* 350394 00450214 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 350398 00450218 200082A2 */   sb        $v0, 0x20($s4)
     /* 35039C 0045021C 2C000010 */  b          .L004502D0
     /* 3503A0 00450220 01000224 */   addiu     $v0, $zero, 0x1
@@ -425,7 +425,7 @@ glabel func_0044FC20
     /* 3503AC 0045022C FE170200 */  dsrl32     $v0, $v0, 31
     /* 3503B0 00450230 05004010 */  beqz       $v0, .L00450248
     /* 3503B4 00450234 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3503B8 00450238 743E110C */  jal        func_0044F9D0
+    /* 3503B8 00450238 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 3503BC 0045023C 2D286002 */   daddu     $a1, $s3, $zero
     /* 3503C0 00450240 23000010 */  b          .L004502D0
     /* 3503C4 00450244 01000224 */   addiu     $v0, $zero, 0x1
@@ -445,7 +445,7 @@ glabel func_0044FC20
     /* 3503F4 00450274 0C004010 */  beqz       $v0, .L004502A8
     /* 3503F8 00450278 2D286002 */   daddu     $a1, $s3, $zero
     /* 3503FC 0045027C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 350400 00450280 743E110C */  jal        func_0044F9D0
+    /* 350400 00450280 743E110C */  jal        QuitIK__15CTaskSimpleGoToFP4CPed
     /* 350404 00450284 2D286002 */   daddu     $a1, $s3, $zero
     /* 350408 00450288 1C008492 */  lbu        $a0, 0x1C($s4)
     /* 35040C 0045028C 01000230 */  andi       $v0, $zero, 0x1

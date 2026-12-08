@@ -34,7 +34,7 @@ glabel func_0042A910
   .L0042A964:
     /* 32AAE4 0042A964 05004012 */  beqz       $s2, .L0042A97C
     /* 32AAE8 0042A968 2D204002 */   daddu     $a0, $s2, $zero
-    /* 32AAEC 0042A96C D4F00F0C */  jal        func_003FC350
+    /* 32AAEC 0042A96C D4F00F0C */  jal        IsTemporaryEvent__13CEventHandlerFRC6CEvent
     /* 32AAF0 0042A970 00000000 */   nop
     /* 32AAF4 0042A974 0F004014 */  bnez       $v0, .L0042A9B4
     /* 32AAF8 0042A978 00000000 */   nop

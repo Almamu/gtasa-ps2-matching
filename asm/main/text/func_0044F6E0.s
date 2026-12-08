@@ -45,7 +45,7 @@ glabel func_0044F6E0
     /* 34F8E0 0044F760 5000BFDF */   ld        $ra, 0x50($sp)
     /* 34F8E4 0044F764 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L0044F768:
-    /* 34F8E8 0044F768 4C90090C */  jal        func_00264130
+    /* 34F8E8 0044F768 4C90090C */  jal        FindPlayerPed__Fi
     /* 34F8EC 0044F76C 00000000 */   nop
     /* 34F8F0 0044F770 04002216 */  bne        $s1, $v0, .L0044F784
     /* 34F8F4 0044F774 00000000 */   nop
@@ -189,7 +189,7 @@ glabel func_0044F6E0
     /* 34FB04 0044F984 080040E5 */  swc1       $f0, 0x8($t2)
     /* 34FB08 0044F988 0000ACFF */  sd         $t4, 0x0($sp)
     /* 34FB0C 0044F98C 0800A3FF */  sd         $v1, 0x8($sp)
-    /* 34FB10 0044F990 30EB130C */  jal        func_004FACC0
+    /* 34FB10 0044F990 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 34FB14 0044F994 1000A0FF */   sd        $zero, 0x10($sp)
     /* 34FB18 0044F998 1C004592 */  lbu        $a1, 0x1C($s2)
     /* 34FB1C 0044F99C EFFF0324 */  addiu      $v1, $zero, -0x11

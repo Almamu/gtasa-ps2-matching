@@ -79,7 +79,7 @@ glabel func_0027BB60
     /* 17BDD4 0027BC54 20038046 */  cvt.s.w    $f12, $f0
     /* 17BDD8 0027BC58 00630C46 */  add.s      $f12, $f12, $f12
   .L0027BC5C:
-    /* 17BDDC 0027BC5C 004C0B0C */  jal        func_002D3000
+    /* 17BDDC 0027BC5C 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 17BDE0 0027BC60 34000424 */   addiu     $a0, $zero, 0x34
     /* 17BDE4 0027BC64 280040A2 */  sb         $zero, 0x28($s2)
   .L0027BC68:
@@ -98,7 +98,7 @@ glabel func_0027BB60
     /* 17BE14 0027BC94 E903612C */  sltiu      $at, $v1, 0x3E9
     /* 17BE18 0027BC98 93002014 */  bnez       $at, .L0027BEE8
     /* 17BE1C 0027BC9C 00000000 */   nop
-    /* 17BE20 0027BCA0 400C8387 */  lh         $v1, %gp_rel(D_0066BE30)($gp)
+    /* 17BE20 0027BCA0 400C8387 */  lh         $v1, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* 17BE24 0027BCA4 06006010 */  beqz       $v1, .L0027BCC0
     /* 17BE28 0027BCA8 01001064 */   daddiu    $s0, $zero, 0x1
     /* 17BE2C 0027BCAC 04000224 */  addiu      $v0, $zero, 0x4
@@ -119,23 +119,23 @@ glabel func_0027BB60
     /* 17BE64 0027BCE4 00000000 */  nop
   .L0027BCE8:
     /* 17BE68 0027BCE8 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 17BE6C 0027BCEC B48F090C */  jal        func_00263ED0
+    /* 17BE6C 0027BCEC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 17BE70 0027BCF0 2D280000 */   daddu     $a1, $zero, $zero
     /* 17BE74 0027BCF4 14004010 */  beqz       $v0, .L0027BD48
     /* 17BE78 0027BCF8 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 17BE7C 0027BCFC B48F090C */  jal        func_00263ED0
+    /* 17BE7C 0027BCFC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 17BE80 0027BD00 2D280000 */   daddu     $a1, $zero, $zero
     /* 17BE84 0027BD04 80B1050C */  jal        func_0016C600
     /* 17BE88 0027BD08 2D204000 */   daddu     $a0, $v0, $zero
     /* 17BE8C 0027BD0C 2E004014 */  bnez       $v0, .L0027BDC8
     /* 17BE90 0027BD10 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 17BE94 0027BD14 B48F090C */  jal        func_00263ED0
+    /* 17BE94 0027BD14 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 17BE98 0027BD18 2D280000 */   daddu     $a1, $zero, $zero
     /* 17BE9C 0027BD1C D005438C */  lw         $v1, 0x5D0($v0)
     /* 17BEA0 0027BD20 04000224 */  addiu      $v0, $zero, 0x4
     /* 17BEA4 0027BD24 28006210 */  beq        $v1, $v0, .L0027BDC8
     /* 17BEA8 0027BD28 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 17BEAC 0027BD2C B48F090C */  jal        func_00263ED0
+    /* 17BEAC 0027BD2C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 17BEB0 0027BD30 2D280000 */   daddu     $a1, $zero, $zero
     /* 17BEB4 0027BD34 D005438C */  lw         $v1, 0x5D0($v0)
     /* 17BEB8 0027BD38 03000224 */  addiu      $v0, $zero, 0x3
@@ -144,7 +144,7 @@ glabel func_0027BB60
     /* 17BEC4 0027BD44 00000000 */  nop
   .L0027BD48:
     /* 17BEC8 0027BD48 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 17BECC 0027BD4C 608F090C */  jal        func_00263D80
+    /* 17BECC 0027BD4C 608F090C */  jal        FindPlayerCoors__Fi
     /* 17BED0 0027BD50 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 17BED4 0027BD54 9041023C */  lui        $v0, (0x41900000 >> 16)
     /* 17BED8 0027BD58 00608244 */  mtc1       $v0, $f12
@@ -172,7 +172,7 @@ glabel func_0027BB60
     /* 17BF28 0027BDA8 2D100000 */  daddu      $v0, $zero, $zero
   .L0027BDAC:
     /* 17BF2C 0027BDAC 000042AE */  sw         $v0, 0x0($s2)
-    /* 17BF30 0027BDB0 E4EF090C */  jal        func_0027BF90
+    /* 17BF30 0027BDB0 E4EF090C */  jal        UpdateWantedLevel__7CWantedFv
     /* 17BF34 0027BDB4 2D204002 */   daddu     $a0, $s2, $zero
     /* 17BF38 0027BDB8 488B0A0C */  jal        func_002A2D20
     /* 17BF3C 0027BDBC 01000424 */   addiu     $a0, $zero, 0x1
@@ -182,7 +182,7 @@ glabel func_0027BB60
     /* 17BF48 0027BDC8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17BF4C 0027BDCC 080042AE */  sw         $v0, 0x8($s2)
   .L0027BDD0:
-    /* 17BF50 0027BDD0 B8F2090C */  jal        func_0027CAE0
+    /* 17BF50 0027BDD0 B8F2090C */  jal        UpdateCrimesQ__7CWantedFv
     /* 17BF54 0027BDD4 2D204002 */   daddu     $a0, $s2, $zero
     /* 17BF58 0027BDD8 2D880000 */  daddu      $s1, $zero, $zero
     /* 17BF5C 0027BDDC 2D280000 */  daddu      $a1, $zero, $zero
@@ -281,7 +281,7 @@ glabel func_0027BB60
     /* 17C0A0 0027BF20 FF006330 */  andi       $v1, $v1, 0xFF
     /* 17C0A4 0027BF24 1200A310 */  beq        $a1, $v1, .L0027BF70
     /* 17C0A8 0027BF28 2D204002 */   daddu     $a0, $s2, $zero
-    /* 17C0AC 0027BF2C E4EF090C */  jal        func_0027BF90
+    /* 17C0AC 0027BF2C E4EF090C */  jal        UpdateWantedLevel__7CWantedFv
     /* 17C0B0 0027BF30 00000000 */   nop
     /* 17C0B4 0027BF34 1E004492 */  lbu        $a0, 0x1E($s2)
     /* 17C0B8 0027BF38 01008330 */  andi       $v1, $a0, 0x1

@@ -14,7 +14,7 @@ glabel func_00207CF0
     /* 107E74 00207CF4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 107E78 00207CF8 0000B07F */  sq         $s0, 0x0($sp)
     /* 107E7C 00207CFC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 107E80 00207D00 4C90090C */  jal        func_00264130
+    /* 107E80 00207D00 4C90090C */  jal        FindPlayerPed__Fi
     /* 107E84 00207D04 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 107E88 00207D08 2D200002 */  daddu      $a0, $s0, $zero
     /* 107E8C 00207D0C 4C1F080C */  jal        func_00207D30

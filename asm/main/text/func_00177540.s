@@ -21,7 +21,7 @@ glabel func_00177540
     /* 776E0 00177560 00084230 */  andi       $v0, $v0, 0x800
     /* 776E4 00177564 1A004010 */  beqz       $v0, .L001775D0
     /* 776E8 00177568 2D200002 */   daddu     $a0, $s0, $zero
-    /* 776EC 0017756C C8420A0C */  jal        func_00290B20
+    /* 776EC 0017756C C8420A0C */  jal        GetModelInfo__18CVisibilityPluginsFP8RpAtomic
     /* 776F0 00177570 00000000 */   nop
     /* 776F4 00177574 12004394 */  lhu        $v1, 0x12($v0)
     /* 776F8 00177578 007C6230 */  andi       $v0, $v1, 0x7C00
@@ -31,7 +31,7 @@ glabel func_00177540
     /* 77708 00177588 00016230 */  andi       $v0, $v1, 0x100
     /* 7770C 0017758C 11004014 */  bnez       $v0, .L001775D4
     /* 77710 00177590 2D100002 */   daddu     $v0, $s0, $zero
-    /* 77714 00177594 C8420A0C */  jal        func_00290B20
+    /* 77714 00177594 C8420A0C */  jal        GetModelInfo__18CVisibilityPluginsFP8RpAtomic
     /* 77718 00177598 2D200002 */   daddu     $a0, $s0, $zero
     /* 7771C 0017759C 3C00048E */  lw         $a0, 0x3C($s0)
     /* 77720 001775A0 2D904000 */  daddu      $s2, $v0, $zero
@@ -44,7 +44,7 @@ glabel func_00177540
     /* 7773C 001775BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 77740 001775C0 03004012 */  beqz       $s2, .L001775D0
     /* 77744 001775C4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 77748 001775C8 3C410A0C */  jal        func_002904F0
+    /* 77748 001775C8 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 7774C 001775CC 00000000 */   nop
   .L001775D0:
     /* 77750 001775D0 2D100002 */  daddu      $v0, $s0, $zero

@@ -75,7 +75,7 @@ glabel func_004F06A0
     /* 3F0914 004F0794 0C00048E */  lw         $a0, 0xC($s0)
     /* 3F0918 004F0798 03008010 */  beqz       $a0, .L004F07A8
     /* 3F091C 004F079C 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 3F0920 004F07A0 74AE0B0C */  jal        func_002EB9D0
+    /* 3F0920 004F07A0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3F0924 004F07A4 00000000 */   nop
   .L004F07A8:
     /* 3F0928 004F07A8 6600023C */  lui        $v0, %hi(D_00662D30)
@@ -90,7 +90,7 @@ glabel func_004F06A0
     /* 3F094C 004F07CC 0C00048E */  lw         $a0, 0xC($s0)
     /* 3F0950 004F07D0 03008010 */  beqz       $a0, .L004F07E0
     /* 3F0954 004F07D4 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 3F0958 004F07D8 74AE0B0C */  jal        func_002EB9D0
+    /* 3F0958 004F07D8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3F095C 004F07DC 00000000 */   nop
   .L004F07E0:
     /* 3F0960 004F07E0 59000010 */  b          .L004F0948
@@ -100,7 +100,7 @@ glabel func_004F06A0
     /* 3F096C 004F07EC 28000424 */   addiu     $a0, $zero, 0x28
     /* 3F0970 004F07F0 19004010 */  beqz       $v0, .L004F0858
     /* 3F0974 004F07F4 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3F0978 004F07F8 D240150C */  jal        func_00550348
+    /* 3F0978 004F07F8 D240150C */  jal        rand
     /* 3F097C 004F07FC 00000000 */   nop
     /* 3F0980 004F0800 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3F0984 004F0804 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -161,9 +161,9 @@ glabel func_004F06A0
     /* 3F0A48 004F08C8 1D004010 */  beqz       $v0, .L004F0940
     /* 3F0A4C 004F08CC 00000000 */   nop
     /* 3F0A50 004F08D0 9000A0AF */  sw         $zero, 0x90($sp)
-    /* 3F0A54 004F08D4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 3F0A54 004F08D4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3F0A58 004F08D8 9400A0AF */  sw         $zero, 0x94($sp)
-    /* 3F0A5C 004F08DC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3F0A5C 004F08DC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3F0A60 004F08E0 9800A0AF */  sw         $zero, 0x98($sp)
     /* 3F0A64 004F08E4 5000278E */  lw         $a3, 0x50($s1)
     /* 3F0A68 004F08E8 2200E484 */  lh         $a0, 0x22($a3)

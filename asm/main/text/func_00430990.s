@@ -22,11 +22,11 @@ glabel func_00430990
     /* 330B34 004309B4 2D88A000 */  daddu      $s1, $a1, $zero
     /* 330B38 004309B8 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 330B3C 004309BC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 330B40 004309C0 1073060C */  jal        func_0019CC40
+    /* 330B40 004309C0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 330B44 004309C4 06650046 */   mov.s     $f20, $f12
     /* 330B48 004309C8 32014014 */  bnez       $v0, .L00430E94
     /* 330B4C 004309CC 00000000 */   nop
-    /* 330B50 004309D0 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 330B50 004309D0 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 330B54 004309D4 00008044 */  mtc1       $zero, $f0
     /* 330B58 004309D8 00000000 */  nop
     /* 330B5C 004309DC 36080046 */  c.le.s     $f1, $f0
@@ -99,7 +99,7 @@ glabel func_00430990
     /* 330C48 00430AC8 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 330C4C 00430ACC 99006014 */  bnez       $v1, .L00430D34
     /* 330C50 00430AD0 00000000 */   nop
-    /* 330C54 00430AD4 D240150C */  jal        func_00550348
+    /* 330C54 00430AD4 D240150C */  jal        rand
     /* 330C58 00430AD8 00000000 */   nop
     /* 330C5C 00430ADC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 330C60 00430AE0 8047043C */  lui        $a0, (0x47800000 >> 16)
@@ -122,7 +122,7 @@ glabel func_00430990
     /* 330CA4 00430B24 D005838C */  lw         $v1, 0x5D0($a0)
     /* 330CA8 00430B28 68006014 */  bnez       $v1, .L00430CCC
     /* 330CAC 00430B2C 01001464 */   daddiu    $s4, $zero, 0x1
-    /* 330CB0 00430B30 FC06110C */  jal        func_00441BF0
+    /* 330CB0 00430B30 FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 330CB4 00430B34 2D282002 */   daddu     $a1, $s1, $zero
     /* 330CB8 00430B38 2D984000 */  daddu      $s3, $v0, $zero
     /* 330CBC 00430B3C 0800428E */  lw         $v0, 0x8($s2)
@@ -150,8 +150,8 @@ glabel func_00430990
     /* 330D0C 00430B8C 2DA00000 */  daddu      $s4, $zero, $zero
   .L00430B90:
     /* 330D10 00430B90 0800468E */  lw         $a2, 0x8($s2)
-    /* 330D14 00430B94 7B00043C */  lui        $a0, %hi(D_007A8880)
-    /* 330D18 00430B98 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 330D14 00430B94 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 330D18 00430B98 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 330D1C 00430B9C 8000A327 */  addiu      $v1, $sp, 0x80
     /* 330D20 00430BA0 00088044 */  mtc1       $zero, $f1
     /* 330D24 00430BA4 2200C584 */  lh         $a1, 0x22($a2)
@@ -242,7 +242,7 @@ glabel func_00430990
     /* 330E60 00430CE0 2D300002 */  daddu      $a2, $s0, $zero
     /* 330E64 00430CE4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 330E68 00430CE8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 330E6C 00430CEC F0C0100C */  jal        func_004303C0
+    /* 330E6C 00430CEC F0C0100C */  jal        IsBopping__19CTaskSimpleCarDriveFv
     /* 330E70 00430CF0 2D204002 */   daddu     $a0, $s2, $zero
     /* 330E74 00430CF4 06004014 */  bnez       $v0, .L00430D10
     /* 330E78 00430CF8 2D282002 */   daddu     $a1, $s1, $zero
@@ -311,7 +311,7 @@ glabel func_00430990
     /* 330F58 00430DD8 8913612C */  sltiu      $at, $v1, 0x1389
     /* 330F5C 00430DDC 2D002014 */  bnez       $at, .L00430E94
     /* 330F60 00430DE0 00000000 */   nop
-    /* 330F64 00430DE4 D240150C */  jal        func_00550348
+    /* 330F64 00430DE4 D240150C */  jal        rand
     /* 330F68 00430DE8 00000000 */   nop
     /* 330F6C 00430DEC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 330F70 00430DF0 8047043C */  lui        $a0, (0x47800000 >> 16)

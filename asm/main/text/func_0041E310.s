@@ -28,7 +28,7 @@ glabel func_0041E310
     /* 31E4C8 0041E348 1800448E */  lw         $a0, 0x18($s2)
     /* 31E4CC 0041E34C 03008010 */  beqz       $a0, .L0041E35C
     /* 31E4D0 0041E350 18004526 */   addiu     $a1, $s2, 0x18
-    /* 31E4D4 0041E354 74AE0B0C */  jal        func_002EB9D0
+    /* 31E4D4 0041E354 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 31E4D8 0041E358 00000000 */   nop
   .L0041E35C:
     /* 31E4DC 0041E35C 20004292 */  lbu        $v0, 0x20($s2)

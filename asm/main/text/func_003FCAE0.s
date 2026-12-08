@@ -27,7 +27,7 @@ glabel func_003FCAE0
     /* 2FCC94 003FCB14 3F140200 */  dsra32     $v0, $v0, 16
     /* 2FCC98 003FCB18 05004018 */  blez       $v0, .L003FCB30
     /* 2FCC9C 003FCB1C 00000000 */   nop
-    /* 2FCCA0 003FCB20 4008848F */  lw         $a0, %gp_rel(D_0066BA30)($gp)
+    /* 2FCCA0 003FCB20 4008848F */  lw         $a0, %gp_rel(ms_pTaskPool__6CPools)($gp)
     /* 2FCCA4 003FCB24 28F30F0C */  jal        func_003FCCA0
     /* 2FCCA8 003FCB28 2D280002 */   daddu     $a1, $s0, $zero
     /* 2FCCAC 003FCB2C 00000000 */  nop

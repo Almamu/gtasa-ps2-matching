@@ -57,7 +57,7 @@ glabel func_00495090
     /* 3952BC 0049513C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3952C0 00495140 2D380000 */  daddu      $a3, $zero, $zero
     /* 3952C4 00495144 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3952C8 00495148 48B00B0C */  jal        func_002EC120
+    /* 3952C8 00495148 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3952CC 0049514C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3952D0 00495150 0B000010 */  b          .L00495180
     /* 3952D4 00495154 00000000 */   nop
@@ -69,7 +69,7 @@ glabel func_00495090
     /* 3952E8 00495168 2D300000 */  daddu      $a2, $zero, $zero
     /* 3952EC 0049516C 2D380000 */  daddu      $a3, $zero, $zero
     /* 3952F0 00495170 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3952F4 00495174 48B00B0C */  jal        func_002EC120
+    /* 3952F4 00495174 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3952F8 00495178 2D480000 */   daddu     $t1, $zero, $zero
     /* 3952FC 0049517C 00000000 */  nop
   .L00495180:

@@ -129,7 +129,7 @@ glabel func_00192390
     /* 926B8 00192538 D400A3E7 */  swc1       $f3, 0xD4($sp)
     /* 926BC 0019253C D000A2E7 */  swc1       $f2, 0xD0($sp)
     /* 926C0 00192540 1401A1E7 */  swc1       $f1, 0x114($sp)
-    /* 926C4 00192544 9C210A0C */  jal        func_00288670
+    /* 926C4 00192544 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 926C8 00192548 1001A0E7 */   swc1      $f0, 0x110($sp)
     /* 926CC 0019254C 49004014 */  bnez       $v0, .L00192674
     /* 926D0 00192550 00000000 */   nop
@@ -173,7 +173,7 @@ glabel func_00192390
     /* 92760 001925E0 2D400000 */  daddu      $t0, $zero, $zero
     /* 92764 001925E4 2D480000 */  daddu      $t1, $zero, $zero
     /* 92768 001925E8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 9276C 001925EC 9C210A0C */  jal        func_00288670
+    /* 9276C 001925EC 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 92770 001925F0 2D580000 */   daddu     $t3, $zero, $zero
     /* 92774 001925F4 2DF04000 */  daddu      $fp, $v0, $zero
     /* 92778 001925F8 1000C017 */  bnez       $fp, .L0019263C

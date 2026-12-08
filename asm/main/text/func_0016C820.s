@@ -32,7 +32,7 @@ glabel func_0016C820
     /* 6C9EC 0016C86C E804048E */  lw         $a0, 0x4E8($s0)
     /* 6C9F0 0016C870 03008010 */  beqz       $a0, .L0016C880
     /* 6C9F4 0016C874 E8040526 */   addiu     $a1, $s0, 0x4E8
-    /* 6C9F8 0016C878 74AE0B0C */  jal        func_002EB9D0
+    /* 6C9F8 0016C878 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 6C9FC 0016C87C 00000000 */   nop
   .L0016C880:
     /* 6CA00 0016C880 34040592 */  lbu        $a1, 0x434($s0)

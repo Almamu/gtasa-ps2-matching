@@ -120,7 +120,7 @@ glabel func_0048F310
     /* 38F620 0048F4A0 2D800000 */   daddu     $s0, $zero, $zero
     /* 38F624 0048F4A4 00000000 */  nop
   .L0048F4A8:
-    /* 38F628 0048F4A8 D240150C */  jal        func_00550348
+    /* 38F628 0048F4A8 D240150C */  jal        rand
     /* 38F62C 0048F4AC 00000000 */   nop
     /* 38F630 0048F4B0 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 38F634 0048F4B4 00088344 */  mtc1       $v1, $f1
@@ -135,7 +135,7 @@ glabel func_0048F310
     /* 38F658 0048F4D8 02080046 */  mul.s      $f0, $f1, $f0
     /* 38F65C 0048F4DC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 38F660 0048F4E0 00001744 */  mfc1       $s7, $f0
-    /* 38F664 0048F4E4 D240150C */  jal        func_00550348
+    /* 38F664 0048F4E4 D240150C */  jal        rand
     /* 38F668 0048F4E8 00000000 */   nop
     /* 38F66C 0048F4EC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 38F670 0048F4F0 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -197,7 +197,7 @@ glabel func_0048F310
     /* 38F744 0048F5C4 00608344 */  mtc1       $v1, $f12
     /* 38F748 0048F5C8 2D288002 */  daddu      $a1, $s4, $zero
     /* 38F74C 0048F5CC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 38F750 0048F5D0 F062100C */  jal        func_00418BC0
+    /* 38F750 0048F5D0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 38F754 0048F5D4 2D380000 */   daddu     $a3, $zero, $zero
   .L0048F5D8:
     /* 38F758 0048F5D8 80191200 */  sll        $v1, $s2, 6

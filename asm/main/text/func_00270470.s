@@ -20,7 +20,7 @@ glabel func_00270470
     /* 17060C 0027048C A4AB0E0C */  jal        func_003AAE90
     /* 170610 00270490 00000000 */   nop
     /* 170614 00270494 2D202002 */  daddu      $a0, $s1, $zero
-    /* 170618 00270498 80C1090C */  jal        func_00270600
+    /* 170618 00270498 80C1090C */  jal        RemoveVehiclePedLights__9CRendererFP9CPhysicalb
     /* 17061C 0027049C 2D280002 */   daddu     $a1, $s0, $zero
     /* 170620 002704A0 9846040C */  jal        func_00111A60
     /* 170624 002704A4 00000000 */   nop

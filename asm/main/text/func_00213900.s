@@ -84,7 +84,7 @@ glabel func_00213900
     /* 113B88 00213A08 080024E6 */   swc1      $f4, 0x8($s1)
   .L00213A0C:
     /* 113B8C 00213A0C 90014526 */  addiu      $a1, $s2, 0x190
-    /* 113B90 00213A10 1840040C */  jal        func_00110060
+    /* 113B90 00213A10 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 113B94 00213A14 B4014626 */   addiu     $a2, $s2, 0x1B4
     /* 113B98 00213A18 3C8282C7 */  lwc1       $f2, %gp_rel(D_0066342C)($gp)
     /* 113B9C 00213A1C 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -119,7 +119,7 @@ glabel func_00213900
     /* 113C10 00213A90 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 113C14 00213A94 021B0246 */  mul.s      $f12, $f3, $f2
     /* 113C18 00213A98 421B0146 */  mul.s      $f13, $f3, $f1
-    /* 113C1C 00213A9C F4A2040C */  jal        func_00128BD0
+    /* 113C1C 00213A9C F4A2040C */  jal        __ct__7CVectorFfff
     /* 113C20 00213AA0 821B0046 */   mul.s     $f14, $f3, $f0
     /* 113C24 00213AA4 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 113C28 00213AA8 6400A2C7 */  lwc1       $f2, 0x64($sp)

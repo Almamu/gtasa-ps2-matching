@@ -10,9 +10,9 @@
 nonmatching func_00561E60, 0x90
 
 glabel func_00561E60
-    /* 461FE0 00561E60 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 461FE0 00561E60 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 461FE4 00561E64 80180500 */  sll        $v1, $a1, 2
-    /* 461FE8 00561E68 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 461FE8 00561E68 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 461FEC 00561E6C 21104300 */  addu       $v0, $v0, $v1
     /* 461FF0 00561E70 0000468C */  lw         $a2, 0x0($v0)
     /* 461FF4 00561E74 3C00C384 */  lh         $v1, 0x3C($a2)

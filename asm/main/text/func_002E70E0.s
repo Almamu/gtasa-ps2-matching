@@ -152,7 +152,7 @@ glabel func_002E70E0
     /* 1E7450 002E72D0 0800428E */  lw         $v0, 0x8($s2)
     /* 1E7454 002E72D4 21105100 */  addu       $v0, $v0, $s1
     /* 1E7458 002E72D8 0C0040C4 */  lwc1       $f0, 0xC($v0)
-    /* 1E745C 002E72DC 64A90B0C */  jal        func_002EA590
+    /* 1E745C 002E72DC 64A90B0C */  jal        IsPointInsideGarage__7CGarageF7CVectorf
     /* 1E7460 002E72E0 01A30046 */   sub.s     $f12, $f20, $f0
     /* 1E7464 002E72E4 04004014 */  bnez       $v0, .L002E72F8
     /* 1E7468 002E72E8 00000000 */   nop

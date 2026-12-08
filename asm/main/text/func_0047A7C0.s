@@ -60,9 +60,9 @@ glabel func_0047A7C0
     /* 37A9F8 0047A878 6F008316 */  bne        $s4, $v1, .L0047AA38
     /* 37A9FC 0047A87C 00000000 */   nop
   .L0047A880:
-    /* 37AA00 0047A880 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 37AA00 0047A880 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 37AA04 0047A884 80180300 */  sll        $v1, $v1, 2
-    /* 37AA08 0047A888 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 37AA08 0047A888 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 37AA0C 0047A88C 21104300 */  addu       $v0, $v0, $v1
     /* 37AA10 0047A890 0000578C */  lw         $s7, 0x0($v0)
     /* 37AA14 0047A894 64000010 */  b          .L0047AA28

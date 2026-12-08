@@ -194,7 +194,7 @@ glabel func_004EA5B0
     /* 3EA9C8 004EA848 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3EA9CC 004EA84C 00000000 */  nop
   .L004EA850:
-    /* 3EA9D0 004EA850 D240150C */  jal        func_00550348
+    /* 3EA9D0 004EA850 D240150C */  jal        rand
     /* 3EA9D4 004EA854 00000000 */   nop
     /* 3EA9D8 004EA858 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3EA9DC 004EA85C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -209,7 +209,7 @@ glabel func_004EA5B0
     /* 3EAA00 004EA880 02080046 */  mul.s      $f0, $f1, $f0
     /* 3EAA04 004EA884 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3EAA08 004EA888 00000244 */  mfc1       $v0, $f0
-    /* 3EAA0C 004EA88C D240150C */  jal        func_00550348
+    /* 3EAA0C 004EA88C D240150C */  jal        rand
     /* 3EAA10 004EA890 B80B5424 */   addiu     $s4, $v0, 0xBB8
     /* 3EAA14 004EA894 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3EAA18 004EA898 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -224,7 +224,7 @@ glabel func_004EA5B0
     /* 3EAA3C 004EA8BC 02080046 */  mul.s      $f0, $f1, $f0
     /* 3EAA40 004EA8C0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3EAA44 004EA8C4 00000244 */  mfc1       $v0, $f0
-    /* 3EAA48 004EA8C8 D240150C */  jal        func_00550348
+    /* 3EAA48 004EA8C8 D240150C */  jal        rand
     /* 3EAA4C 004EA8CC B80B5324 */   addiu     $s3, $v0, 0xBB8
     /* 3EAA50 004EA8D0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3EAA54 004EA8D4 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -239,7 +239,7 @@ glabel func_004EA5B0
     /* 3EAA78 004EA8F8 02080046 */  mul.s      $f0, $f1, $f0
     /* 3EAA7C 004EA8FC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3EAA80 004EA900 00000244 */  mfc1       $v0, $f0
-    /* 3EAA84 004EA904 D240150C */  jal        func_00550348
+    /* 3EAA84 004EA904 D240150C */  jal        rand
     /* 3EAA88 004EA908 B80B5224 */   addiu     $s2, $v0, 0xBB8
     /* 3EAA8C 004EA90C FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3EAA90 004EA910 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -254,7 +254,7 @@ glabel func_004EA5B0
     /* 3EAAB4 004EA934 02080046 */  mul.s      $f0, $f1, $f0
     /* 3EAAB8 004EA938 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3EAABC 004EA93C 00000244 */  mfc1       $v0, $f0
-    /* 3EAAC0 004EA940 D240150C */  jal        func_00550348
+    /* 3EAAC0 004EA940 D240150C */  jal        rand
     /* 3EAAC4 004EA944 B80B5124 */   addiu     $s1, $v0, 0xBB8
     /* 3EAAC8 004EA948 58000392 */  lbu        $v1, 0x58($s0)
     /* 3EAACC 004EA94C FF3F043C */  lui        $a0, (0x3FFFFFFF >> 16)
@@ -280,7 +280,7 @@ glabel func_004EA5B0
     /* 3EAB18 004EA998 00608344 */  mtc1       $v1, $f12
     /* 3EAB1C 004EA99C E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 3EAB20 004EA9A0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EAB24 004EA9A4 F062100C */  jal        func_00418BC0
+    /* 3EAB24 004EA9A4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EAB28 004EA9A8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3EAB2C 004EA9AC 00000000 */  nop
   .L004EA9B0:
@@ -295,7 +295,7 @@ glabel func_004EA5B0
     /* 3EAB50 004EA9D0 00608344 */  mtc1       $v1, $f12
     /* 3EAB54 004EA9D4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EAB58 004EA9D8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EAB5C 004EA9DC F062100C */  jal        func_00418BC0
+    /* 3EAB5C 004EA9DC F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EAB60 004EA9E0 2D380000 */   daddu     $a3, $zero, $zero
     /* 3EAB64 004EA9E4 00000000 */  nop
   .L004EA9E8:
@@ -337,7 +337,7 @@ glabel func_004EA5B0
     /* 3EABF0 004EAA70 00608344 */  mtc1       $v1, $f12
     /* 3EABF4 004EAA74 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EABF8 004EAA78 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EABFC 004EAA7C F062100C */  jal        func_00418BC0
+    /* 3EABFC 004EAA7C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EAC00 004EAA80 2D380000 */   daddu     $a3, $zero, $zero
     /* 3EAC04 004EAA84 00000000 */  nop
   .L004EAA88:
@@ -381,7 +381,7 @@ glabel func_004EA5B0
     /* 3EAC94 004EAB14 00608344 */  mtc1       $v1, $f12
     /* 3EAC98 004EAB18 E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 3EAC9C 004EAB1C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EACA0 004EAB20 F062100C */  jal        func_00418BC0
+    /* 3EACA0 004EAB20 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EACA4 004EAB24 2D380000 */   daddu     $a3, $zero, $zero
   .L004EAB28:
     /* 3EACA8 004EAB28 2D284000 */  daddu      $a1, $v0, $zero
@@ -431,7 +431,7 @@ glabel func_004EA5B0
     /* 3EAD50 004EABD0 00608344 */  mtc1       $v1, $f12
     /* 3EAD54 004EABD4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EAD58 004EABD8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EAD5C 004EABDC F062100C */  jal        func_00418BC0
+    /* 3EAD5C 004EABDC F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EAD60 004EABE0 2D380000 */   daddu     $a3, $zero, $zero
     /* 3EAD64 004EABE4 00000000 */  nop
   .L004EABE8:
@@ -448,7 +448,7 @@ glabel func_004EA5B0
     /* 3EAD90 004EAC10 00608344 */  mtc1       $v1, $f12
     /* 3EAD94 004EAC14 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EAD98 004EAC18 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3EAD9C 004EAC1C F062100C */  jal        func_00418BC0
+    /* 3EAD9C 004EAC1C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3EADA0 004EAC20 2D380000 */   daddu     $a3, $zero, $zero
     /* 3EADA4 004EAC24 00000000 */  nop
   .L004EAC28:

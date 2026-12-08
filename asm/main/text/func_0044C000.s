@@ -31,7 +31,7 @@ glabel func_0044C000
     /* 34C1C8 0044C048 0800248E */  lw         $a0, 0x8($s1)
     /* 34C1CC 0044C04C 04008010 */  beqz       $a0, .L0044C060
     /* 34C1D0 0044C050 08002526 */   addiu     $a1, $s1, 0x8
-    /* 34C1D4 0044C054 74AE0B0C */  jal        func_002EB9D0
+    /* 34C1D4 0044C054 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 34C1D8 0044C058 00000000 */   nop
     /* 34C1DC 0044C05C 00000000 */  nop
   .L0044C060:

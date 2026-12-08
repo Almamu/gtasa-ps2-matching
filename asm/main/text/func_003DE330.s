@@ -124,7 +124,7 @@ glabel func_003DE330
     /* 2DE650 003DE4D0 46050046 */  mov.s      $f21, $f0
     /* 2DE654 003DE4D4 02AB1546 */  mul.s      $f12, $f21, $f21
   .L003DE4D8:
-    /* 2DE658 003DE4D8 10ED140C */  jal        func_0053B440
+    /* 2DE658 003DE4D8 10ED140C */  jal        log10f
     /* 2DE65C 003DE4DC 00000000 */   nop
     /* 2DE660 003DE4E0 0000398E */  lw         $t9, 0x0($s1)
     /* 2DE664 003DE4E4 06050046 */  mov.s      $f20, $f0

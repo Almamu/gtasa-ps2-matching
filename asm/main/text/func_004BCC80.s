@@ -42,7 +42,7 @@ glabel func_004BCC80
     /* 3BCE70 004BCCF0 4F004010 */  beqz       $v0, .L004BCE30
     /* 3BCE74 004BCCF4 00000000 */   nop
   .L004BCCF8:
-    /* 3BCE78 004BCCF8 2814838F */  lw         $v1, %gp_rel(D_0066C618)($gp)
+    /* 3BCE78 004BCCF8 2814838F */  lw         $v1, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BCE7C 004BCCFC 02000224 */  addiu      $v0, $zero, 0x2
     /* 3BCE80 004BCD00 39006210 */  beq        $v1, $v0, .L004BCDE8
     /* 3BCE84 004BCD04 00000000 */   nop
@@ -66,7 +66,7 @@ glabel func_004BCC80
     /* 3BCEC8 004BCD48 02000224 */  addiu      $v0, $zero, 0x2
     /* 3BCECC 004BCD4C 2D204002 */  daddu      $a0, $s2, $zero
     /* 3BCED0 004BCD50 D057120C */  jal        func_00495F40
-    /* 3BCED4 004BCD54 281482AF */   sw        $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BCED4 004BCD54 281482AF */   sw        $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BCED8 004BCD58 2D884000 */  daddu      $s1, $v0, $zero
     /* 3BCEDC 004BCD5C 16002012 */  beqz       $s1, .L004BCDB8
     /* 3BCEE0 004BCD60 10000424 */   addiu     $a0, $zero, 0x10
@@ -96,12 +96,12 @@ glabel func_004BCC80
     /* 3BCF38 004BCDB8 58F5120C */  jal        func_004BD560
     /* 3BCF3C 004BCDBC 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BCF40 004BCDC0 07004010 */  beqz       $v0, .L004BCDE0
-    /* 3BCF44 004BCDC4 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 3BCF44 004BCDC4 6A00043C */   lui       $a0, %hi(TheText)
     /* 3BCF48 004BCDC8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3BCF4C 004BCDCC 643B060C */  jal        func_0018ED90
-    /* 3BCF50 004BCDD0 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 3BCF4C 004BCDCC 643B060C */  jal        Get__5CTextFPCc
+    /* 3BCF50 004BCDD0 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 3BCF54 004BCDD4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3BCF58 004BCDD8 8CA40A0C */  jal        func_002A9230
+    /* 3BCF58 004BCDD8 8CA40A0C */  jal        SetZoneName__4CHudFPcUc
     /* 3BCF5C 004BCDDC 01000524 */   addiu     $a1, $zero, 0x1
   .L004BCDE0:
     /* 3BCF60 004BCDE0 D7010010 */  b          .L004BD540
@@ -117,7 +117,7 @@ glabel func_004BCC80
     /* 3BCF84 004BCE04 00000000 */  nop
   .L004BCE08:
     /* 3BCF88 004BCE08 03000224 */  addiu      $v0, $zero, 0x3
-    /* 3BCF8C 004BCE0C 281482AF */  sw         $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BCF8C 004BCE0C 281482AF */  sw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BCF90 004BCE10 CB010010 */  b          .L004BD540
     /* 3BCF94 004BCE14 2D100000 */   daddu     $v0, $zero, $zero
   .L004BCE18:
@@ -125,7 +125,7 @@ glabel func_004BCC80
     /* 3BCF9C 004BCE1C 32004290 */  lbu        $v0, 0x32($v0)
     /* 3BCFA0 004BCE20 780782AF */  sw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BCFA4 004BCE24 6E000010 */  b          .L004BCFE0
-    /* 3BCFA8 004BCE28 201480AF */   sw        $zero, %gp_rel(D_0066C610)($gp)
+    /* 3BCFA8 004BCE28 201480AF */   sw        $zero, %gp_rel(ms_numVisibleEntities__17CEntryExitManager)($gp)
     /* 3BCFAC 004BCE2C 00000000 */  nop
   .L004BCE30:
     /* 3BCFB0 004BCE30 D47D0E0C */  jal        func_0039F750
@@ -140,12 +140,12 @@ glabel func_004BCC80
     /* 3BCFD4 004BCE54 C00880A3 */   sb        $zero, %gp_rel(D_0066BAB0)($gp)
     /* 3BCFD8 004BCE58 7CF5120C */  jal        func_004BD5F0
     /* 3BCFDC 004BCE5C 0814848F */   lw        $a0, %gp_rel(D_0066C5F8)($gp)
-    /* 3BCFE0 004BCE60 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 3BCFE0 004BCE60 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 3BCFE4 004BCE64 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 3BCFE8 004BCE68 8CB3070C */  jal        func_001ECE30
-    /* 3BCFEC 004BCE6C 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 3BCFEC 004BCE6C 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
   .L004BCE70:
-    /* 3BCFF0 004BCE70 2814838F */  lw         $v1, %gp_rel(D_0066C618)($gp)
+    /* 3BCFF0 004BCE70 2814838F */  lw         $v1, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BCFF4 004BCE74 02000224 */  addiu      $v0, $zero, 0x2
     /* 3BCFF8 004BCE78 4F006210 */  beq        $v1, $v0, .L004BCFB8
     /* 3BCFFC 004BCE7C 01000224 */   addiu     $v0, $zero, 0x1
@@ -160,7 +160,7 @@ glabel func_004BCC80
     /* 3BD01C 004BCE9C 00000000 */   nop
     /* 3BD020 004BCEA0 0814828F */  lw         $v0, %gp_rel(D_0066C5F8)($gp)
     /* 3BD024 004BCEA4 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3BD028 004BCEA8 281483AF */  sw         $v1, %gp_rel(D_0066C618)($gp)
+    /* 3BD028 004BCEA8 281483AF */  sw         $v1, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BD02C 004BCEAC 2D204002 */  daddu      $a0, $s2, $zero
     /* 3BD030 004BCEB0 32004290 */  lbu        $v0, 0x32($v0)
     /* 3BD034 004BCEB4 D057120C */  jal        func_00495F40
@@ -219,17 +219,17 @@ glabel func_004BCC80
     /* 3BD0F8 004BCF78 486A080C */  jal        func_0021A920
     /* 3BD0FC 004BCF7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3BD100 004BCF80 02000224 */  addiu      $v0, $zero, 0x2
-    /* 3BD104 004BCF84 281482AF */  sw         $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BD104 004BCF84 281482AF */  sw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
   .L004BCF88:
     /* 3BD108 004BCF88 58F5120C */  jal        func_004BD560
     /* 3BD10C 004BCF8C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BD110 004BCF90 07004010 */  beqz       $v0, .L004BCFB0
-    /* 3BD114 004BCF94 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 3BD114 004BCF94 6A00043C */   lui       $a0, %hi(TheText)
     /* 3BD118 004BCF98 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3BD11C 004BCF9C 643B060C */  jal        func_0018ED90
-    /* 3BD120 004BCFA0 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 3BD11C 004BCF9C 643B060C */  jal        Get__5CTextFPCc
+    /* 3BD120 004BCFA0 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 3BD124 004BCFA4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3BD128 004BCFA8 8CA40A0C */  jal        func_002A9230
+    /* 3BD128 004BCFA8 8CA40A0C */  jal        SetZoneName__4CHudFPcUc
     /* 3BD12C 004BCFAC 01000524 */   addiu     $a1, $zero, 0x1
   .L004BCFB0:
     /* 3BD130 004BCFB0 63010010 */  b          .L004BD540
@@ -245,7 +245,7 @@ glabel func_004BCC80
     /* 3BD154 004BCFD4 00000000 */  nop
   .L004BCFD8:
     /* 3BD158 004BCFD8 03000224 */  addiu      $v0, $zero, 0x3
-    /* 3BD15C 004BCFDC 281482AF */  sw         $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BD15C 004BCFDC 281482AF */  sw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
   .L004BCFE0:
     /* 3BD160 004BCFE0 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BD164 004BCFE4 2F0042A2 */  sb         $v0, 0x2F($s2)
@@ -275,7 +275,7 @@ glabel func_004BCC80
     /* 3BD1B8 004BD038 2D286002 */   daddu     $a1, $s3, $zero
     /* 3BD1BC 004BD03C 2D284000 */  daddu      $a1, $v0, $zero
   .L004BD040:
-    /* 3BD1C0 004BD040 3414848F */  lw         $a0, %gp_rel(D_0066C624)($gp)
+    /* 3BD1C0 004BD040 3414848F */  lw         $a0, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
     /* 3BD1C4 004BD044 0A008018 */  blez       $a0, .L004BD070
     /* 3BD1C8 004BD048 8500023C */   lui       $v0, %hi(D_0085669C)
     /* 3BD1CC 004BD04C 80180400 */  sll        $v1, $a0, 2
@@ -286,23 +286,23 @@ glabel func_004BCC80
     /* 3BD1E0 004BD060 00000000 */   nop
     /* 3BD1E4 004BD064 FFFF8224 */  addiu      $v0, $a0, -0x1
     /* 3BD1E8 004BD068 0F000010 */  b          .L004BD0A8
-    /* 3BD1EC 004BD06C 341482AF */   sw        $v0, %gp_rel(D_0066C624)($gp)
+    /* 3BD1EC 004BD06C 341482AF */   sw        $v0, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
   .L004BD070:
     /* 3BD1F0 004BD070 3200A290 */  lbu        $v0, 0x32($a1)
     /* 3BD1F4 004BD074 04004014 */  bnez       $v0, .L004BD088
     /* 3BD1F8 004BD078 00000000 */   nop
     /* 3BD1FC 004BD07C 0A000010 */  b          .L004BD0A8
-    /* 3BD200 004BD080 341480AF */   sw        $zero, %gp_rel(D_0066C624)($gp)
+    /* 3BD200 004BD080 341480AF */   sw        $zero, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
     /* 3BD204 004BD084 00000000 */  nop
   .L004BD088:
-    /* 3BD208 004BD088 8500023C */  lui        $v0, %hi(D_008566A0)
+    /* 3BD208 004BD088 8500023C */  lui        $v0, %hi(ms_entryExitStack__17CEntryExitManager)
     /* 3BD20C 004BD08C 80180400 */  sll        $v1, $a0, 2
-    /* 3BD210 004BD090 A0664224 */  addiu      $v0, $v0, %lo(D_008566A0)
+    /* 3BD210 004BD090 A0664224 */  addiu      $v0, $v0, %lo(ms_entryExitStack__17CEntryExitManager)
     /* 3BD214 004BD094 21104300 */  addu       $v0, $v0, $v1
     /* 3BD218 004BD098 000053AC */  sw         $s3, 0x0($v0)
-    /* 3BD21C 004BD09C 3414828F */  lw         $v0, %gp_rel(D_0066C624)($gp)
+    /* 3BD21C 004BD09C 3414828F */  lw         $v0, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
     /* 3BD220 004BD0A0 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3BD224 004BD0A4 341482AF */  sw         $v0, %gp_rel(D_0066C624)($gp)
+    /* 3BD224 004BD0A4 341482AF */  sw         $v0, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
   .L004BD0A8:
     /* 3BD228 004BD0A8 AF044592 */  lbu        $a1, 0x4AF($s2)
     /* 3BD22C 004BD0AC FBFF0224 */  addiu      $v0, $zero, -0x5
@@ -361,7 +361,7 @@ glabel func_004BCC80
     /* 3BD2F4 004BD174 00000000 */   nop
     /* 3BD2F8 004BD178 A8A90B0C */  jal        func_002EA6A0
     /* 3BD2FC 004BD17C 00000000 */   nop
-    /* 3BD300 004BD180 28F9120C */  jal        func_004BE4A0
+    /* 3BD300 004BD180 28F9120C */  jal        ResetAreaCodeForVisibleObjects__17CEntryExitManagerFv
     /* 3BD304 004BD184 00000000 */   nop
     /* 3BD308 004BD188 8500043C */  lui        $a0, %hi(D_00851600)
     /* 3BD30C 004BD18C 2D286002 */  daddu      $a1, $s3, $zero
@@ -415,13 +415,13 @@ glabel func_004BCC80
     /* 3BD3C4 004BD244 33004290 */  lbu        $v0, 0x33($v0)
     /* 3BD3C8 004BD248 0500401C */  bgtz       $v0, .L004BD260
     /* 3BD3CC 004BD24C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3BD3D0 004BD250 A0EB090C */  jal        func_0027AE80
+    /* 3BD3D0 004BD250 A0EB090C */  jal        StopExtraColour__10CTimeCycleFb
     /* 3BD3D4 004BD254 00000000 */   nop
     /* 3BD3D8 004BD258 05000010 */  b          .L004BD270
     /* 3BD3DC 004BD25C 00000000 */   nop
   .L004BD260:
     /* 3BD3E0 004BD260 FFFF4424 */  addiu      $a0, $v0, -0x1
-    /* 3BD3E4 004BD264 88EB090C */  jal        func_0027AE20
+    /* 3BD3E4 004BD264 88EB090C */  jal        StartExtraColour__10CTimeCycleFib
     /* 3BD3E8 004BD268 2D280000 */   daddu     $a1, $zero, $zero
     /* 3BD3EC 004BD26C 00000000 */  nop
   .L004BD270:
@@ -578,8 +578,8 @@ glabel func_004BCC80
     /* 3BD628 004BD4A8 1B004010 */  beqz       $v0, .L004BD518
     /* 3BD62C 004BD4AC 00000000 */   nop
     /* 3BD630 004BD4B0 74F9120C */  jal        func_004BE5D0
-    /* 3BD634 004BD4B4 1C14848F */   lw        $a0, %gp_rel(D_0066C60C)($gp)
-    /* 3BD638 004BD4B8 1C14858F */  lw         $a1, %gp_rel(D_0066C60C)($gp)
+    /* 3BD634 004BD4B4 1C14848F */   lw        $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
+    /* 3BD638 004BD4B8 1C14858F */  lw         $a1, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BD63C 004BD4BC 01000324 */  addiu      $v1, $zero, 0x1
     /* 3BD640 004BD4C0 0400A48C */  lw         $a0, 0x4($a1)
     /* 3BD644 004BD4C4 21208200 */  addu       $a0, $a0, $v0
@@ -602,7 +602,7 @@ glabel func_004BCC80
   .L004BD504:
     /* 3BD684 004BD504 806B130C */  jal        func_004DAE00
     /* 3BD688 004BD508 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3BD68C 004BD50C 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BD68C 004BD50C 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BD690 004BD510 80F9120C */  jal        func_004BE600
     /* 3BD694 004BD514 2D280002 */   daddu     $a1, $s0, $zero
   .L004BD518:

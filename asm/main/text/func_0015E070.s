@@ -62,13 +62,13 @@ glabel func_0015E070
     /* 5E2A4 0015E124 2D480000 */  daddu      $t1, $zero, $zero
     /* 5E2A8 0015E128 2D500000 */  daddu      $t2, $zero, $zero
     /* 5E2AC 0015E12C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 5E2B0 0015E130 24080A0C */  jal        func_00282090
+    /* 5E2B0 0015E130 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 5E2B4 0015E134 0800A0FF */   sd        $zero, 0x8($sp)
     /* 5E2B8 0015E138 A300A593 */  lbu        $a1, 0xA3($sp)
-    /* 5E2BC 0015E13C 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 5E2BC 0015E13C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 5E2C0 0015E140 8800B5C7 */  lwc1       $f21, 0x88($sp)
     /* 5E2C4 0015E144 4CD9090C */  jal        IsSand__14SurfaceInfos_cFUi
-    /* 5E2C8 0015E148 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 5E2C8 0015E148 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 5E2CC 0015E14C FF005130 */  andi       $s1, $v0, 0xFF
     /* 5E2D0 0015E150 1400428E */  lw         $v0, 0x14($s2)
     /* 5E2D4 0015E154 04004010 */  beqz       $v0, .L0015E168
@@ -236,16 +236,16 @@ glabel func_0015E070
   .L0015E390:
     /* 5E510 0015E390 BC05438E */  lw         $v1, 0x5BC($s2)
     /* 5E514 0015E394 14006014 */  bnez       $v1, .L0015E3E8
-    /* 5E518 0015E398 8400043C */   lui       $a0, %hi(D_0083E660)
+    /* 5E518 0015E398 8400043C */   lui       $a0, %hi(g_fxMan)
     /* 5E51C 0015E39C 5F00053C */  lui        $a1, %hi(D_005F7D00)
-    /* 5E520 0015E3A0 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 5E520 0015E3A0 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 5E524 0015E3A4 007DA524 */  addiu      $a1, $a1, %lo(D_005F7D00)
     /* 5E528 0015E3A8 D800A627 */  addiu      $a2, $sp, 0xD8
     /* 5E52C 0015E3AC 2D380000 */  daddu      $a3, $zero, $zero
     /* 5E530 0015E3B0 01000824 */  addiu      $t0, $zero, 0x1
     /* 5E534 0015E3B4 D800A0AF */  sw         $zero, 0xD8($sp)
     /* 5E538 0015E3B8 DC00A0AF */  sw         $zero, 0xDC($sp)
-    /* 5E53C 0015E3BC 88510F0C */  jal        func_003D4620
+    /* 5E53C 0015E3BC 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 5E540 0015E3C0 E000A0AF */   sw        $zero, 0xE0($sp)
     /* 5E544 0015E3C4 BC0542AE */  sw         $v0, 0x5BC($s2)
     /* 5E548 0015E3C8 BC05448E */  lw         $a0, 0x5BC($s2)
@@ -253,7 +253,7 @@ glabel func_0015E070
     /* 5E550 0015E3D0 01000524 */   addiu     $a1, $zero, 0x1
     /* 5E554 0015E3D4 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 5E558 0015E3D8 00000000 */   nop
-    /* 5E55C 0015E3DC 80550F0C */  jal        func_003D5600
+    /* 5E55C 0015E3DC 80550F0C */  jal        Play__10FxSystem_cFv
     /* 5E560 0015E3E0 BC05448E */   lw        $a0, 0x5BC($s2)
     /* 5E564 0015E3E4 00000000 */  nop
   .L0015E3E8:
@@ -385,7 +385,7 @@ glabel func_0015E070
     /* 5E730 0015E5B0 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E734 0015E5B4 0E008010 */  beqz       $a0, .L0015E5F0
     /* 5E738 0015E5B8 00000000 */   nop
-    /* 5E73C 0015E5BC 3C560F0C */  jal        func_003D58F0
+    /* 5E73C 0015E5BC 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 5E740 0015E5C0 00000000 */   nop
     /* 5E744 0015E5C4 BC0540AE */  sw         $zero, 0x5BC($s2)
     /* 5E748 0015E5C8 09000010 */  b          .L0015E5F0
@@ -394,7 +394,7 @@ glabel func_0015E070
     /* 5E750 0015E5D0 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E754 0015E5D4 06008010 */  beqz       $a0, .L0015E5F0
     /* 5E758 0015E5D8 00000000 */   nop
-    /* 5E75C 0015E5DC 3C560F0C */  jal        func_003D58F0
+    /* 5E75C 0015E5DC 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 5E760 0015E5E0 00000000 */   nop
     /* 5E764 0015E5E4 BC0540AE */  sw         $zero, 0x5BC($s2)
     /* 5E768 0015E5E8 E00940AE */  sw         $zero, 0x9E0($s2)

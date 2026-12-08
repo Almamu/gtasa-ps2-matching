@@ -11,9 +11,9 @@ nonmatching func_0032C8E0, 0x318
 
 glabel func_0032C8E0
     /* 22CA60 0032C8E0 00FFBD27 */  addiu      $sp, $sp, -0x100
-    /* 22CA64 0032C8E4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 22CA64 0032C8E4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 22CA68 0032C8E8 9000BFFF */  sd         $ra, 0x90($sp)
-    /* 22CA6C 0032C8EC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 22CA6C 0032C8EC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 22CA70 0032C8F0 8000BE7F */  sq         $fp, 0x80($sp)
     /* 22CA74 0032C8F4 7000B77F */  sq         $s7, 0x70($sp)
     /* 22CA78 0032C8F8 6000B67F */  sq         $s6, 0x60($sp)

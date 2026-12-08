@@ -27,9 +27,9 @@ glabel func_003DA1D0
     /* 2DA384 003DA204 22000785 */  lh         $a3, 0x22($t0)
     /* 2DA388 003DA208 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 2DA38C 003DA20C 00008244 */  mtc1       $v0, $f0
-    /* 2DA390 003DA210 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 2DA390 003DA210 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2DA394 003DA214 4CBD033C */  lui        $v1, (0xBD4CCCCD >> 16)
-    /* 2DA398 003DA218 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 2DA398 003DA218 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2DA39C 003DA21C CDCC6334 */  ori        $v1, $v1, (0xBD4CCCCD & 0xFFFF)
     /* 2DA3A0 003DA220 2000A427 */  addiu      $a0, $sp, 0x20
     /* 2DA3A4 003DA224 00088344 */  mtc1       $v1, $f1

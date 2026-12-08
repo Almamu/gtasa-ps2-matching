@@ -15,7 +15,7 @@ glabel func_001C7780
     /* C7908 001C7788 A000BFFF */  sd         $ra, 0xA0($sp)
     /* C790C 001C778C 00088244 */  mtc1       $v0, $f1
     /* C7910 001C7790 9000B67F */  sq         $s6, 0x90($sp)
-    /* C7914 001C7794 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* C7914 001C7794 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* C7918 001C7798 8000B57F */  sq         $s5, 0x80($sp)
     /* C791C 001C779C 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* C7920 001C77A0 7000B47F */  sq         $s4, 0x70($sp)
@@ -25,7 +25,7 @@ glabel func_001C7780
     /* C7930 001C77B0 5000B27F */  sq         $s2, 0x50($sp)
     /* C7934 001C77B4 2D98C000 */  daddu      $s3, $a2, $zero
     /* C7938 001C77B8 4000B17F */  sq         $s1, 0x40($sp)
-    /* C793C 001C77BC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* C793C 001C77BC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* C7940 001C77C0 3000B07F */  sq         $s0, 0x30($sp)
     /* C7944 001C77C4 2DA0A000 */  daddu      $s4, $a1, $zero
     /* C7948 001C77C8 2C00BFE7 */  swc1       $f31, 0x2C($sp)
@@ -75,7 +75,7 @@ glabel func_001C7780
     /* C79F8 001C7878 FF005130 */  andi       $s1, $v0, 0xFF
     /* C79FC 001C787C 01000224 */  addiu      $v0, $zero, 0x1
     /* C7A00 001C7880 42050146 */  mul.s      $f21, $f0, $f1
-    /* C7A04 001C7884 B48F090C */  jal        func_00263ED0
+    /* C7A04 001C7884 B48F090C */  jal        FindPlayerVehicle__Fib
     /* C7A08 001C7888 FF005030 */   andi      $s0, $v0, 0xFF
     /* C7A0C 001C788C 10008212 */  beq        $s4, $v0, .L001C78D0
     /* C7A10 001C7890 00000000 */   nop
@@ -124,9 +124,9 @@ glabel func_001C7780
     /* C7AAC 001C792C 00000000 */  nop
   .L001C7930:
     /* C7AB0 001C7930 22008486 */  lh         $a0, 0x22($s4)
-    /* C7AB4 001C7934 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* C7AB4 001C7934 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* C7AB8 001C7938 FF005632 */  andi       $s6, $s2, 0xFF
-    /* C7ABC 001C793C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* C7ABC 001C793C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* C7AC0 001C7940 80200400 */  sll        $a0, $a0, 2
     /* C7AC4 001C7944 21186400 */  addu       $v1, $v1, $a0
     /* C7AC8 001C7948 0000638C */  lw         $v1, 0x0($v1)
@@ -137,7 +137,7 @@ glabel func_001C7780
     /* C7ADC 001C795C 00000000 */  nop
   .L001C7960:
     /* C7AE0 001C7960 0000518E */  lw         $s1, 0x0($s2)
-    /* C7AE4 001C7964 BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* C7AE4 001C7964 BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* C7AE8 001C7968 2C002396 */  lhu        $v1, 0x2C($s1)
     /* C7AEC 001C796C 2C026410 */  beq        $v1, $a0, .L001C8220
     /* C7AF0 001C7970 0400528E */   lw        $s2, 0x4($s2)
@@ -364,7 +364,7 @@ glabel func_001C7780
   .L001C7C90:
     /* C7E10 001C7C90 11002012 */  beqz       $s1, .L001C7CD8
     /* C7E14 001C7C94 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* C7E18 001C7C98 4C90090C */  jal        func_00264130
+    /* C7E18 001C7C98 4C90090C */  jal        FindPlayerPed__Fi
     /* C7E1C 001C7C9C 00000000 */   nop
     /* C7E20 001C7CA0 0D002216 */  bne        $s1, $v0, .L001C7CD8
     /* C7E24 001C7CA4 00000000 */   nop
@@ -568,7 +568,7 @@ glabel func_001C7780
     /* C80F8 001C7F78 07008430 */  andi       $a0, $a0, 0x7
     /* C80FC 001C7F7C A8008314 */  bne        $a0, $v1, .L001C8220
     /* C8100 001C7F80 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* C8104 001C7F84 B48F090C */  jal        func_00263ED0
+    /* C8104 001C7F84 B48F090C */  jal        FindPlayerVehicle__Fib
     /* C8108 001C7F88 2D280000 */   daddu     $a1, $zero, $zero
     /* C810C 001C7F8C 38008216 */  bne        $s4, $v0, .L001C8070
     /* C8110 001C7F90 00000000 */   nop
@@ -704,7 +704,7 @@ glabel func_001C7780
     /* C82F4 001C8174 6804848E */  lw         $a0, 0x468($s4)
     /* C82F8 001C8178 25008010 */  beqz       $a0, .L001C8210
     /* C82FC 001C817C 00000000 */   nop
-    /* C8300 001C8180 1073060C */  jal        func_0019CC40
+    /* C8300 001C8180 1073060C */  jal        IsPlayer__4CPedCFv
     /* C8304 001C8184 00000000 */   nop
     /* C8308 001C8188 21004010 */  beqz       $v0, .L001C8210
     /* C830C 001C818C 00000000 */   nop

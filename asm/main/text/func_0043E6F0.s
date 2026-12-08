@@ -29,7 +29,7 @@ glabel func_0043E6F0
     /* 33E8B0 0043E730 75000524 */  addiu      $a1, $zero, 0x75
     /* 33E8B4 0043E734 2D380000 */  daddu      $a3, $zero, $zero
     /* 33E8B8 0043E738 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33E8BC 0043E73C 48B00B0C */  jal        func_002EC120
+    /* 33E8BC 0043E73C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 33E8C0 0043E740 2D480000 */   daddu     $t1, $zero, $zero
     /* 33E8C4 0043E744 0B000010 */  b          .L0043E774
     /* 33E8C8 0043E748 2000BFDF */   ld        $ra, 0x20($sp)
@@ -41,7 +41,7 @@ glabel func_0043E6F0
     /* 33E8DC 0043E75C 76000524 */  addiu      $a1, $zero, 0x76
     /* 33E8E0 0043E760 2D380000 */  daddu      $a3, $zero, $zero
     /* 33E8E4 0043E764 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33E8E8 0043E768 48B00B0C */  jal        func_002EC120
+    /* 33E8E8 0043E768 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 33E8EC 0043E76C 2D480000 */   daddu     $t1, $zero, $zero
     /* 33E8F0 0043E770 2000BFDF */  ld         $ra, 0x20($sp)
   .L0043E774:

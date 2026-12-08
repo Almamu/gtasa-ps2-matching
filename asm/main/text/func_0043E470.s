@@ -29,10 +29,10 @@ glabel func_0043E470
     /* 33E62C 0043E4AC 2D280000 */  daddu      $a1, $zero, $zero
     /* 33E630 0043E4B0 2D300000 */  daddu      $a2, $zero, $zero
     /* 33E634 0043E4B4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 33E638 0043E4B8 F062100C */  jal        func_00418BC0
+    /* 33E638 0043E4B8 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 33E63C 0043E4BC 0C0020A2 */   sb        $zero, 0xC($s1)
     /* 33E640 0043E4C0 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 33E644 0043E4C4 2C63100C */  jal        func_00418CB0
+    /* 33E644 0043E4C4 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 33E648 0043E4C8 2D280002 */   daddu     $a1, $s0, $zero
     /* 33E64C 0043E4CC 10002CC6 */  lwc1       $f12, 0x10($s1)
     /* 33E650 0043E4D0 14002DC6 */  lwc1       $f13, 0x14($s1)
@@ -43,7 +43,7 @@ glabel func_0043E470
     /* 33E664 0043E4E4 06030046 */   mov.s     $f12, $f0
     /* 33E668 0043E4E8 9C0500E6 */  swc1       $f0, 0x59C($s0)
     /* 33E66C 0043E4EC 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 33E670 0043E4F0 1463100C */  jal        func_00418C50
+    /* 33E670 0043E4F0 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 33E674 0043E4F4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0043E4F8:
     /* 33E678 0043E4F8 0800228E */  lw         $v0, 0x8($s1)

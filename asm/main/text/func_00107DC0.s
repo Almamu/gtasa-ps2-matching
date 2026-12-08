@@ -29,7 +29,7 @@ glabel func_00107DC0
     /* 7F80 00107E00 2D90C000 */  daddu      $s2, $a2, $zero
     /* 7F84 00107E04 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 7F88 00107E08 2DA08000 */  daddu      $s4, $a0, $zero
-    /* 7F8C 00107E0C C800868F */  lw         $a2, %gp_rel(D_0066B2B8)($gp)
+    /* 7F8C 00107E0C C800868F */  lw         $a2, %gp_rel(ClumpOffset)($gp)
     /* 7F90 00107E10 00208244 */  mtc1       $v0, $f4
     /* 7F94 00107E14 06650046 */  mov.s      $f20, $f12
     /* 7F98 00107E18 2D880000 */  daddu      $s1, $zero, $zero
@@ -97,18 +97,18 @@ glabel func_00107DC0
     /* 8074 00107EF4 00000000 */   nop
     /* 8078 00107EF8 27000016 */  bnez       $s0, .L00107F98
     /* 807C 00107EFC 00000000 */   nop
-    /* 8080 00107F00 C005040C */  jal        func_00101700
+    /* 8080 00107F00 C005040C */  jal        __nw__FUi
     /* 8084 00107F04 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 8088 00107F08 05004010 */  beqz       $v0, .L00107F20
     /* 808C 00107F0C 00000000 */   nop
     /* 8090 00107F10 2D288002 */  daddu      $a1, $s4, $zero
     /* 8094 00107F14 2D204000 */  daddu      $a0, $v0, $zero
-    /* 8098 00107F18 2429040C */  jal        func_0010A490
+    /* 8098 00107F18 2429040C */  jal        __ct__21CAnimBlendAssociationFP7RpClumpP19CAnimBlendHierarchy
     /* 809C 00107F1C 2D306002 */   daddu     $a2, $s3, $zero
   .L00107F20:
     /* 80A0 00107F20 2D804000 */  daddu      $s0, $v0, $zero
     /* 80A4 00107F24 2A0052A4 */  sh         $s2, 0x2A($v0)
-    /* 80A8 00107F28 482A040C */  jal        func_0010A920
+    /* 80A8 00107F28 482A040C */  jal        ReferenceAnimBlock__21CAnimBlendAssociationFv
     /* 80AC 00107F2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 80B0 00107F30 E81D040C */  jal        func_001077A0
     /* 80B4 00107F34 2D206002 */   daddu     $a0, $s3, $zero

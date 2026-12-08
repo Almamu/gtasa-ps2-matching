@@ -23,7 +23,7 @@ glabel func_00565F00
     /* 4660A8 00565F28 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
     /* 4660AC 00565F2C 06006014 */  bnez       $v1, .L00565F48
     /* 4660B0 00565F30 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 4660B4 00565F34 B48F090C */  jal        func_00263ED0
+    /* 4660B4 00565F34 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 4660B8 00565F38 2D280000 */   daddu     $a1, $zero, $zero
     /* 4660BC 00565F3C 04004014 */  bnez       $v0, .L00565F50
     /* 4660C0 00565F40 00000000 */   nop
@@ -78,12 +78,12 @@ glabel func_00565F00
   .L00565FF0:
     /* 466170 00565FF0 FFFF6624 */  addiu      $a2, $v1, -0x1
     /* 466174 00565FF4 3800A427 */  addiu      $a0, $sp, 0x38
-    /* 466178 00565FF8 0444150C */  jal        func_00551010
+    /* 466178 00565FF8 0444150C */  jal        sprintf
     /* 46617C 00565FFC B8D78527 */   addiu     $a1, $gp, %gp_rel(D_006689A8)
   .L00566000:
-    /* 466180 00566000 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 466184 00566004 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 466188 00566008 643B060C */  jal        func_0018ED90
+    /* 466180 00566000 6A00043C */  lui        $a0, %hi(TheText)
+    /* 466184 00566004 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 466188 00566008 643B060C */  jal        Get__5CTextFPCc
     /* 46618C 0056600C 3800A527 */   addiu     $a1, $sp, 0x38
     /* 466190 00566010 03000010 */  b          .L00566020
     /* 466194 00566014 2D804000 */   daddu     $s0, $v0, $zero
@@ -96,7 +96,7 @@ glabel func_00565F00
     /* 4661A8 00566028 4CA30A0C */  jal        func_002A8D30
     /* 4661AC 0056602C 2D200000 */   daddu     $a0, $zero, $zero
     /* 4661B0 00566030 2D200000 */  daddu      $a0, $zero, $zero
-    /* 4661B4 00566034 34A30A0C */  jal        func_002A8CD0
+    /* 4661B4 00566034 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 4661B8 00566038 2D280000 */   daddu     $a1, $zero, $zero
     /* 4661BC 0056603C 193F033C */  lui        $v1, (0x3F19999A >> 16)
     /* 4661C0 00566040 663F023C */  lui        $v0, (0x3F666666 >> 16)
@@ -108,12 +108,12 @@ glabel func_00565F00
     /* 4661D8 00566058 00000000 */   nop
     /* 4661DC 0056605C 30A30A0C */  jal        func_002A8CC0
     /* 4661E0 00566060 01000424 */   addiu     $a0, $zero, 0x1
-    /* 4661E4 00566064 50A30A0C */  jal        func_002A8D40
+    /* 4661E4 00566064 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 4661E8 00566068 2D200000 */   daddu     $a0, $zero, $zero
     /* 4661EC 0056606C 00608044 */  mtc1       $zero, $f12
     /* 4661F0 00566070 DCA20A0C */  jal        func_002A8B70
     /* 4661F4 00566074 00000000 */   nop
-    /* 4661F8 00566078 28A30A0C */  jal        func_002A8CA0
+    /* 4661F8 00566078 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 4661FC 0056607C 01000424 */   addiu     $a0, $zero, 0x1
     /* 466200 00566080 4C00A427 */  addiu      $a0, $sp, 0x4C
     /* 466204 00566084 2D280000 */  daddu      $a1, $zero, $zero
@@ -154,7 +154,7 @@ glabel func_00565F00
     /* 466284 00566104 B041023C */  lui        $v0, (0x41B00000 >> 16)
     /* 466288 00566108 00608344 */  mtc1       $v1, $f12
     /* 46628C 0056610C 00688244 */  mtc1       $v0, $f13
-    /* 466290 00566110 C49B0A0C */  jal        func_002A6F10
+    /* 466290 00566110 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 466294 00566114 2D200002 */   daddu     $a0, $s0, $zero
     /* 466298 00566118 C4A10A0C */  jal        func_002A8710
     /* 46629C 0056611C 00000000 */   nop

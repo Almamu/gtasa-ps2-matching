@@ -29,11 +29,11 @@ glabel func_001780D0
     /* 78290 00178110 1700053C */  lui        $a1, %hi(func_00177710)
     /* 78294 00178114 2D200002 */  daddu      $a0, $s0, $zero
     /* 78298 00178118 1077A524 */  addiu      $a1, $a1, %lo(func_00177710)
-    /* 7829C 0017811C 8AFD0C0C */  jal        func_0033F628
+    /* 7829C 0017811C 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 782A0 00178120 4C00A627 */   addiu     $a2, $sp, 0x4C
     /* 782A4 00178124 22002386 */  lh         $v1, 0x22($s1)
-    /* 782A8 00178128 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 782AC 0017812C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 782A8 00178128 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 782AC 0017812C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 782B0 00178130 80180300 */  sll        $v1, $v1, 2
     /* 782B4 00178134 21104300 */  addu       $v0, $v0, $v1
     /* 782B8 00178138 0000428C */  lw         $v0, 0x0($v0)

@@ -23,7 +23,7 @@ glabel func_0046ACD0
     /* 36AE78 0046ACF8 6200043C */  lui        $a0, %hi(D_006256B0)
     /* 36AE7C 0046ACFC B0164224 */  addiu      $v0, $v0, %lo(D_006616B0)
     /* 36AE80 0046AD00 B0568424 */  addiu      $a0, $a0, %lo(D_006256B0)
-    /* 36AE84 0046AD04 741E040C */  jal        func_001079D0
+    /* 36AE84 0046AD04 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 36AE88 0046AD08 000002AE */   sw        $v0, 0x0($s0)
     /* 36AE8C 0046AD0C 080002AE */  sw         $v0, 0x8($s0)
     /* 36AE90 0046AD10 140000AE */  sw         $zero, 0x14($s0)

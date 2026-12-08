@@ -46,7 +46,7 @@ glabel func_003CA8B0
   .L003CA930:
     /* 2CAAB0 003CA930 09006010 */  beqz       $v1, .L003CA958
     /* 2CAAB4 003CA934 20008426 */   addiu     $a0, $s4, 0x20
-    /* 2CAAB8 003CA938 20500F0C */  jal        func_003D4080
+    /* 2CAAB8 003CA938 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2CAABC 003CA93C 00000000 */   nop
     /* 2CAAC0 003CA940 03004018 */  blez       $v0, .L003CA950
     /* 2CAAC4 003CA944 01000324 */   addiu     $v1, $zero, 0x1
@@ -56,14 +56,14 @@ glabel func_003CA8B0
     /* 2CAAD0 003CA950 4F060010 */  b          .L003CC290
     /* 2CAAD4 003CA954 00000000 */   nop
   .L003CA958:
-    /* 2CAAD8 003CA958 20500F0C */  jal        func_003D4080
+    /* 2CAAD8 003CA958 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2CAADC 003CA95C 20008426 */   addiu     $a0, $s4, 0x20
     /* 2CAAE0 003CA960 4B064010 */  beqz       $v0, .L003CC290
     /* 2CAAE4 003CA964 00000000 */   nop
     /* 2CAAE8 003CA968 0C00828E */  lw         $v0, 0xC($s4)
     /* 2CAAEC 003CA96C 20008426 */  addiu      $a0, $s4, 0x20
     /* 2CAAF0 003CA970 0000428C */  lw         $v0, 0x0($v0)
-    /* 2CAAF4 003CA974 20500F0C */  jal        func_003D4080
+    /* 2CAAF4 003CA974 20500F0C */  jal        GetNumItems__6List_cFv
     /* 2CAAF8 003CA978 D000A2AF */   sw        $v0, 0xD0($sp)
     /* 2CAAFC 003CA97C 44064010 */  beqz       $v0, .L003CC290
     /* 2CAB00 003CA980 00000000 */   nop
@@ -177,7 +177,7 @@ glabel func_003CA8B0
     /* 2CAC9C 003CAB1C 84002014 */  bnez       $at, .L003CAD30
     /* 2CACA0 003CAB20 E001A227 */   addiu     $v0, $sp, 0x1E0
     /* 2CACA4 003CAB24 000054C4 */  lwc1       $f20, 0x0($v0)
-    /* 2CACA8 003CAB28 D240150C */  jal        func_00550348
+    /* 2CACA8 003CAB28 D240150C */  jal        rand
     /* 2CACAC 003CAB2C 87A50046 */   neg.s     $f22, $f20
     /* 2CACB0 003CAB30 00108244 */  mtc1       $v0, $f2
     /* 2CACB4 003CAB34 2001A427 */  addiu      $a0, $sp, 0x120

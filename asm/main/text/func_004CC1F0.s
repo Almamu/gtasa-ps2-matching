@@ -47,7 +47,7 @@ glabel func_004CC1F0
     /* 3CC3E8 004CC268 2D380000 */  daddu      $a3, $zero, $zero
     /* 3CC3EC 004CC26C 2D400000 */  daddu      $t0, $zero, $zero
     /* 3CC3F0 004CC270 01000924 */  addiu      $t1, $zero, 0x1
-    /* 3CC3F4 004CC274 0C660B0C */  jal        func_002D9830
+    /* 3CC3F4 004CC274 0C660B0C */  jal        GenerateNewOne__8CPickupsF7CVectorUiUcUiUibPc
     /* 3CC3F8 004CC278 2D500000 */   daddu     $t2, $zero, $zero
   .L004CC27C:
     /* 3CC3FC 004CC27C 0000398E */  lw         $t9, 0x0($s1)

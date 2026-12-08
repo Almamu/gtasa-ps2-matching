@@ -50,7 +50,7 @@ glabel func_003F8BA0
     /* 2F8DB4 003F8C34 4001A427 */  addiu      $a0, $sp, 0x140
     /* 2F8DB8 003F8C38 36000624 */  addiu      $a2, $zero, 0x36
     /* 2F8DBC 003F8C3C 03000724 */  addiu      $a3, $zero, 0x3
-    /* 2F8DC0 003F8C40 84860F0C */  jal        func_003E1A10
+    /* 2F8DC0 003F8C40 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 2F8DC4 003F8C44 01000824 */   addiu     $t0, $zero, 0x1
     /* 2F8DC8 003F8C48 0000858E */  lw         $a1, 0x0($s4)
     /* 2F8DCC 003F8C4C 4001A427 */  addiu      $a0, $sp, 0x140
@@ -195,7 +195,7 @@ glabel func_003F8BA0
     /* 2F8FD8 003F8E58 02180046 */  mul.s      $f0, $f3, $f0
     /* 2F8FDC 003F8E5C 0802A2E7 */  swc1       $f2, 0x208($sp)
     /* 2F8FE0 003F8E60 0402A1E7 */  swc1       $f1, 0x204($sp)
-    /* 2F8FE4 003F8E64 D240150C */  jal        func_00550348
+    /* 2F8FE4 003F8E64 D240150C */  jal        rand
     /* 2F8FE8 003F8E68 0002A0E7 */   swc1      $f0, 0x200($sp)
     /* 2F8FEC 003F8E6C FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2F8FF0 003F8E70 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -507,7 +507,7 @@ glabel func_003F8BA0
     /* 2F945C 003F92DC 3400A012 */  beqz       $s5, .L003F93B0
     /* 2F9460 003F92E0 00000000 */   nop
     /* 2F9464 003F92E4 0000858E */  lw         $a1, 0x0($s4)
-    /* 2F9468 003F92E8 583A120C */  jal        func_0048E960
+    /* 2F9468 003F92E8 583A120C */  jal        IsLeader__19CPedGroupMembershipCFPC4CPed
     /* 2F946C 003F92EC 0800A426 */   addiu     $a0, $s5, 0x8
     /* 2F9470 003F92F0 2F004014 */  bnez       $v0, .L003F93B0
     /* 2F9474 003F92F4 00000000 */   nop
@@ -518,7 +518,7 @@ glabel func_003F8BA0
     /* 2F9488 003F9308 00000000 */   nop
     /* 2F948C 003F930C 28004012 */  beqz       $s2, .L003F93B0
     /* 2F9490 003F9310 0800A426 */   addiu     $a0, $s5, 0x8
-    /* 2F9494 003F9314 503A120C */  jal        func_0048E940
+    /* 2F9494 003F9314 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 2F9498 003F9318 00000000 */   nop
     /* 2F949C 003F931C 3E004010 */  beqz       $v0, .L003F9418
     /* 2F94A0 003F9320 00000000 */   nop
@@ -563,7 +563,7 @@ glabel func_003F8BA0
     /* 2F9530 003F93B0 1900A012 */  beqz       $s5, .L003F9418
     /* 2F9534 003F93B4 00000000 */   nop
     /* 2F9538 003F93B8 0000858E */  lw         $a1, 0x0($s4)
-    /* 2F953C 003F93BC 583A120C */  jal        func_0048E960
+    /* 2F953C 003F93BC 583A120C */  jal        IsLeader__19CPedGroupMembershipCFPC4CPed
     /* 2F9540 003F93C0 0800A426 */   addiu     $a0, $s5, 0x8
     /* 2F9544 003F93C4 14004010 */  beqz       $v0, .L003F9418
     /* 2F9548 003F93C8 14000424 */   addiu     $a0, $zero, 0x14

@@ -350,12 +350,20 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
 #define rwMatrixSetFlags(m, flagsbit) ((m)->flags = (flagsbit))
 #define rwMatrixTestFlags(m, flag) ((m)->flags & (RwInt32)(flag))
 #define RwMatrixCopy(dst, src) (*(dst) = *(src))
-#define RwMatrixSetIdentity(m) \
-    ((m)->right.x = (RwReal)1, (m)->right.y = (RwReal)0, (m)->right.z = (RwReal)0, \
-     (m)->up.x = (RwReal)0, (m)->up.y = (RwReal)1, (m)->up.z = (RwReal)0, \
-     (m)->at.x = (RwReal)0, (m)->at.y = (RwReal)0, (m)->at.z = (RwReal)1, \
-     (m)->pos.x = (RwReal)0, (m)->pos.y = (RwReal)0, (m)->pos.z = (RwReal)0, \
-     rwMatrixSetFlags((m), rwMatrixGetFlags(m) | (rwMATRIXINTERNALIDENTITY | rwMATRIXTYPEORTHONORMAL)))
+// a plugin's data in an object: _offset bytes into it
+#define RWPLUGINOFFSET(_type, _base, _offset) ((_type *)((RwUInt8 *)(_base) + (_offset)))
+#define RWPLUGINOFFSETCONST(_type, _base, _offset) ((const _type *)((const RwUInt8 *)(_base) + (_offset)))
+// RenderWare's form (rwplcore.h): the diagonal, then the zeros, in this order
+#define RwMatrixSetIdentityMacro(m) \
+    do \
+    { \
+        (m)->right.x = (m)->up.y = (m)->at.z = (RwReal)((1.0)); \
+        (m)->right.y = (m)->right.z = (m)->up.x = (RwReal)((0.0)); \
+        (m)->up.z = (m)->at.x = (m)->at.y = (RwReal)((0.0)); \
+        (m)->pos.x = (m)->pos.y = (m)->pos.z = (RwReal)((0.0)); \
+        rwMatrixSetFlags((m), rwMatrixGetFlags(m) | (rwMATRIXINTERNALIDENTITY | rwMATRIXTYPEORTHONORMAL)); \
+    } while (0)
+#define RwMatrixSetIdentity(m) RwMatrixSetIdentityMacro(m)
 
 #define RwV3dAdd(o, a, b) ((o)->x = (a)->x + (b)->x, (o)->y = (a)->y + (b)->y, (o)->z = (a)->z + (b)->z)
 #define RwV3dSub(o, a, b) ((o)->x = (a)->x - (b)->x, (o)->y = (a)->y - (b)->y, (o)->z = (a)->z - (b)->z)

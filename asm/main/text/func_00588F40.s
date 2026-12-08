@@ -45,9 +45,9 @@ glabel func_00588F40
     /* 489138 00588FB8 2D100000 */   daddu     $v0, $zero, $zero
   .L00588FBC:
     /* 48913C 00588FBC BA002592 */  lbu        $a1, 0xBA($s1)
-    /* 489140 00588FC0 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 489140 00588FC0 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 489144 00588FC4 5CD9090C */  jal        IsShallowWater__14SurfaceInfos_cFUi
-    /* 489148 00588FC8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 489148 00588FC8 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 48914C 00588FCC 03004010 */  beqz       $v0, .L00588FDC
     /* 489150 00588FD0 00000000 */   nop
     /* 489154 00588FD4 F0000010 */  b          .L00589398
@@ -66,8 +66,8 @@ glabel func_00588F40
     /* 489184 00589004 3000BFDF */   ld        $ra, 0x30($sp)
   .L00589008:
     /* 489188 00589008 22002386 */  lh         $v1, 0x22($s1)
-    /* 48918C 0058900C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 489190 00589010 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 48918C 0058900C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 489190 00589010 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 489194 00589014 C800A0C7 */  lwc1       $f0, 0xC8($sp)
     /* 489198 00589018 80180300 */  sll        $v1, $v1, 2
     /* 48919C 0058901C 21104300 */  addu       $v0, $v0, $v1
@@ -287,7 +287,7 @@ glabel func_00588F40
     /* 4894D0 00589350 A400A2E7 */  swc1       $f2, 0xA4($sp)
     /* 4894D4 00589354 46130046 */  mov.s      $f13, $f2
     /* 4894D8 00589358 A000A0E7 */  swc1       $f0, 0xA0($sp)
-    /* 4894DC 0058935C 281B0A0C */  jal        func_00286CA0
+    /* 4894DC 0058935C 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 4894E0 00589360 06030046 */   mov.s     $f12, $f0
     /* 4894E4 00589364 A800A1C7 */  lwc1       $f1, 0xA8($sp)
     /* 4894E8 00589368 CF00A293 */  lbu        $v0, 0xCF($sp)

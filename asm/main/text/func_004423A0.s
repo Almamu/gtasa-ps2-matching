@@ -34,7 +34,7 @@ glabel func_004423A0
     /* 342570 004423F0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 342574 004423F4 10006014 */  bnez       $v1, .L00442438
     /* 342578 004423F8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 34257C 004423FC FC06110C */  jal        func_00441BF0
+    /* 34257C 004423FC FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 342580 00442400 2D280002 */   daddu     $a1, $s0, $zero
     /* 342584 00442404 2D384000 */  daddu      $a3, $v0, $zero
     /* 342588 00442408 6000A427 */  addiu      $a0, $sp, 0x60

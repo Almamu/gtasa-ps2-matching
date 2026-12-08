@@ -329,7 +329,7 @@ glabel func_001B2E30
     /* B343C 001B32BC 00000000 */  nop
   .L001B32C0:
     /* B3440 001B32C0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* B3444 001B32C4 E83A040C */  jal        func_0010EBA0
+    /* B3444 001B32C4 E83A040C */  jal        __dt__7CMatrixFv
     /* B3448 001B32C8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* B344C 001B32CC 32000010 */  b          .L001B3398
     /* B3450 001B32D0 00000000 */   nop

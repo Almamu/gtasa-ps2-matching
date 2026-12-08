@@ -423,7 +423,7 @@ glabel func_0022A480
     /* 12AC10 0022AA90 00088344 */  mtc1       $v1, $f1
     /* 12AC14 0022AA94 140042C4 */  lwc1       $f2, 0x14($v0)
     /* 12AC18 0022AA98 02080046 */  mul.s      $f0, $f1, $f0
-    /* 12AC1C 0022AA9C D240150C */  jal        func_00550348
+    /* 12AC1C 0022AA9C D240150C */  jal        rand
     /* 12AC20 0022AAA0 01150046 */   sub.s     $f20, $f2, $f0
     /* 12AC24 0022AAA4 00008244 */  mtc1       $v0, $f0
     /* 12AC28 0022AAA8 500AA427 */  addiu      $a0, $sp, 0xA50
@@ -566,7 +566,7 @@ glabel func_0022A480
     /* 12AE3C 0022ACBC 00088344 */  mtc1       $v1, $f1
     /* 12AE40 0022ACC0 140042C4 */  lwc1       $f2, 0x14($v0)
     /* 12AE44 0022ACC4 02080046 */  mul.s      $f0, $f1, $f0
-    /* 12AE48 0022ACC8 D240150C */  jal        func_00550348
+    /* 12AE48 0022ACC8 D240150C */  jal        rand
     /* 12AE4C 0022ACCC 01150046 */   sub.s     $f20, $f2, $f0
     /* 12AE50 0022ACD0 00008244 */  mtc1       $v0, $f0
     /* 12AE54 0022ACD4 01000624 */  addiu      $a2, $zero, 0x1
@@ -861,17 +861,17 @@ glabel func_0022A480
     /* 12B2B8 0022B138 2D480001 */  daddu      $t1, $t0, $zero
     /* 12B2BC 0022B13C 2D500000 */  daddu      $t2, $zero, $zero
     /* 12B2C0 0022B140 2D580000 */  daddu      $t3, $zero, $zero
-    /* 12B2C4 0022B144 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 12B2C4 0022B144 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12B2C8 0022B148 0000A0FF */  sd         $zero, 0x0($sp)
     /* 12B2CC 0022B14C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 12B2D0 0022B150 1000A0FF */  sd         $zero, 0x10($sp)
-    /* 12B2D4 0022B154 90FE090C */  jal        func_0027FA40
+    /* 12B2D4 0022B154 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 12B2D8 0022B158 1800A0FF */   sd        $zero, 0x18($sp)
     /* 12B2DC 0022B15C 2B100200 */  sltu       $v0, $zero, $v0
     /* 12B2E0 0022B160 01004238 */  xori       $v0, $v0, 0x1
     /* 12B2E4 0022B164 FF004230 */  andi       $v0, $v0, 0xFF
     /* 12B2E8 0022B168 0C004014 */  bnez       $v0, .L0022B19C
-    /* 12B2EC 0022B16C A80980AF */   sw        $zero, %gp_rel(D_0066BB98)($gp)
+    /* 12B2EC 0022B16C A80980AF */   sw        $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12B2F0 0022B170 6806838F */  lw         $v1, %gp_rel(D_0066B858)($gp)
     /* 12B2F4 0022B174 FFFF6224 */  addiu      $v0, $v1, -0x1
     /* 12B2F8 0022B178 0F006014 */  bnez       $v1, .L0022B1B8

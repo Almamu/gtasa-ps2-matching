@@ -47,7 +47,7 @@ glabel func_00399B08
     /* 299D10 00399B90 D0ACE724 */  addiu      $a3, $a3, %lo(func_0039ACD0)
     /* 299D14 00399B94 E8AC0825 */  addiu      $t0, $t0, %lo(func_0039ACE8)
     /* 299D18 00399B98 04000424 */  addiu      $a0, $zero, 0x4
-    /* 299D1C 00399B9C 36E70D0C */  jal        func_00379CD8
+    /* 299D1C 00399B9C 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 299D20 00399BA0 20010524 */   addiu     $a1, $zero, 0x120
     /* 299D24 00399BA4 20004004 */  bltz       $v0, .L00399C28
     /* 299D28 00399BA8 70CA82AF */   sw        $v0, %gp_rel(D_00667C60)($gp)

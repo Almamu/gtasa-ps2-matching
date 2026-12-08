@@ -33,7 +33,7 @@ glabel func_001F9C00
     /* F9DC8 001F9C48 040062AC */  sw         $v0, 0x4($v1)
     /* F9DCC 001F9C4C 00000000 */  nop
   .L001F9C50:
-    /* F9DD0 001F9C50 88E1070C */  jal        func_001F8620
+    /* F9DD0 001F9C50 88E1070C */  jal        Init__14CRunningScriptFv
     /* F9DD4 001F9C54 2D200002 */   daddu     $a0, $s0, $zero
     /* F9DD8 001F9C58 140011AE */  sw         $s1, 0x14($s0)
     /* F9DDC 001F9C5C 1804828F */  lw         $v0, %gp_rel(D_0066B608)($gp)

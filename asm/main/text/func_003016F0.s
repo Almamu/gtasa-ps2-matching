@@ -10,7 +10,7 @@
 nonmatching func_003016F0, 0x44
 
 glabel func_003016F0
-    /* 201870 003016F0 640F838F */  lw         $v1, %gp_rel(D_0066C154)($gp)
+    /* 201870 003016F0 640F838F */  lw         $v1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 201874 003016F4 0400628C */  lw         $v0, 0x4($v1)
     /* 201878 003016F8 21104400 */  addu       $v0, $v0, $a0
     /* 20187C 003016FC 00004290 */  lbu        $v0, 0x0($v0)

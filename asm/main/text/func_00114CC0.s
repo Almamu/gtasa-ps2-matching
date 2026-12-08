@@ -272,14 +272,14 @@ glabel func_00114CC0
     /* 151F0 00115070 36080046 */  c.le.s     $f1, $f0
     /* 151F4 00115074 06000045 */  bc1f       .L00115090
     /* 151F8 00115078 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 151FC 0011507C B48F090C */  jal        func_00263ED0
+    /* 151FC 0011507C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 15200 00115080 2D280000 */   daddu     $a1, $zero, $zero
     /* 15204 00115084 1C008216 */  bne        $s4, $v0, .L001150F8
     /* 15208 00115088 00000000 */   nop
     /* 1520C 0011508C 00000000 */  nop
   .L00115090:
     /* 15210 00115090 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 15214 00115094 B48F090C */  jal        func_00263ED0
+    /* 15214 00115094 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 15218 00115098 2D280000 */   daddu     $a1, $zero, $zero
     /* 1521C 0011509C 26188202 */  xor        $v1, $s4, $v0
     /* 15220 001150A0 0000A0FF */  sd         $zero, 0x0($sp)

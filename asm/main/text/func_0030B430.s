@@ -128,7 +128,7 @@ glabel func_0030B430
     /* 20B764 0030B5E4 2D282002 */   daddu     $a1, $s1, $zero
     /* 20B768 0030B5E8 03004010 */  beqz       $v0, .L0030B5F8
     /* 20B76C 0030B5EC 08004426 */   addiu     $a0, $s2, 0x8
-    /* 20B770 0030B5F0 343A120C */  jal        func_0048E8D0
+    /* 20B770 0030B5F0 343A120C */  jal        RemoveMember__19CPedGroupMembershipFP4CPed
     /* 20B774 0030B5F4 2D282002 */   daddu     $a1, $s1, $zero
   .L0030B5F8:
     /* 20B778 0030B5F8 8B000012 */  beqz       $s0, .L0030B828
@@ -279,9 +279,9 @@ glabel func_0030B430
     /* 20B9A0 0030B820 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 20B9A4 0030B824 00000000 */  nop
   .L0030B828:
-    /* 20B9A8 0030B828 3403838F */  lw         $v1, %gp_rel(D_0066B524)($gp)
+    /* 20B9A8 0030B828 3403838F */  lw         $v1, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* 20B9AC 0030B82C FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 20B9B0 0030B830 340383AF */  sw         $v1, %gp_rel(D_0066B524)($gp)
+    /* 20B9B0 0030B830 340383AF */  sw         $v1, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* 20B9B4 0030B834 00000000 */  nop
   .L0030B838:
     /* 20B9B8 0030B838 4000BFDF */  ld         $ra, 0x40($sp)

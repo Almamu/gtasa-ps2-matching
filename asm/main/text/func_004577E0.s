@@ -22,7 +22,7 @@ glabel func_004577E0
     /* 357984 00457804 2D80A000 */   daddu     $s0, $a1, $zero
     /* 357988 00457808 0C004010 */  beqz       $v0, .L0045783C
     /* 35798C 0045780C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 357990 00457810 E45D110C */  jal        func_00457790
+    /* 357990 00457810 E45D110C */  jal        QuitIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 357994 00457814 2D280002 */   daddu     $a1, $s0, $zero
     /* 357998 00457818 B0040592 */  lbu        $a1, 0x4B0($s0)
     /* 35799C 0045781C 01000230 */  andi       $v0, $zero, 0x1

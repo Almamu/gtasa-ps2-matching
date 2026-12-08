@@ -85,7 +85,7 @@ glabel func_003FBC60
     /* 2FBEEC 003FBD6C 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FBEF0 003FBD70 18002012 */  beqz       $s1, .L003FBDD4
     /* 2FBEF4 003FBD74 00000000 */   nop
-    /* 2FBEF8 003FBD78 D240150C */  jal        func_00550348
+    /* 2FBEF8 003FBD78 D240150C */  jal        rand
     /* 2FBEFC 003FBD7C 00000000 */   nop
     /* 2FBF00 003FBD80 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2FBF04 003FBD84 2D202002 */  daddu      $a0, $s1, $zero

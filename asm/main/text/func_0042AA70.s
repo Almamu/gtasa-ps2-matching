@@ -80,7 +80,7 @@ glabel func_0042AA70
     /* 32ACE8 0042AB68 0C00258E */  lw         $a1, 0xC($s1)
     /* 32ACEC 0042AB6C 2D204000 */  daddu      $a0, $v0, $zero
     /* 32ACF0 0042AB70 1400268E */  lw         $a2, 0x14($s1)
-    /* 32ACF4 0042AB74 24E1100C */  jal        func_00438490
+    /* 32ACF4 0042AB74 24E1100C */  jal        __ct__33CTaskSimpleCarSetPedInAsPassengerFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 32ACF8 0042AB78 2D380000 */   daddu     $a3, $zero, $zero
     /* 32ACFC 0042AB7C 01000324 */  addiu      $v1, $zero, 0x1
   .L0042AB80:

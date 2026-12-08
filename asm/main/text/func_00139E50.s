@@ -94,11 +94,11 @@ glabel func_00139E50
     /* 3A110 00139F90 080047C4 */  lwc1       $f7, 0x8($v0)
     /* 3A114 00139F94 0801A4C7 */  lwc1       $f4, 0x108($sp)
     /* 3A118 00139F98 42310546 */  mul.s      $f5, $f6, $f5
-    /* 3A11C 00139F9C 90098AA3 */  sb         $t2, %gp_rel(D_0066BB80)($gp)
-    /* 3A120 00139FA0 94098AA3 */  sb         $t2, %gp_rel(D_0066BB84)($gp)
+    /* 3A11C 00139F9C 90098AA3 */  sb         $t2, %gp_rel(bIncludeDeadPeds__6CWorld)($gp)
+    /* 3A120 00139FA0 94098AA3 */  sb         $t2, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 3A124 00139FA4 42300146 */  mul.s      $f1, $f6, $f1
-    /* 3A128 00139FA8 98098AA3 */  sb         $t2, %gp_rel(D_0066BB88)($gp)
-    /* 3A12C 00139FAC A80991AF */  sw         $s1, %gp_rel(D_0066BB98)($gp)
+    /* 3A128 00139FA8 98098AA3 */  sb         $t2, %gp_rel(bIncludeBikers__6CWorld)($gp)
+    /* 3A12C 00139FAC A80991AF */  sw         $s1, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 3A130 00139FB0 02300046 */  mul.s      $f0, $f6, $f0
     /* 3A134 00139FB4 D000A5E7 */  swc1       $f5, 0xD0($sp)
     /* 3A138 00139FB8 CC00A1E7 */  swc1       $f1, 0xCC($sp)
@@ -132,7 +132,7 @@ glabel func_00139E50
     /* 3A1A8 0013A028 1800AAFF */  sd         $t2, 0x18($sp)
     /* 3A1AC 0013A02C 2000A0FF */  sd         $zero, 0x20($sp)
     /* 3A1B0 0013A030 0000488E */  lw         $t0, 0x0($s2)
-    /* 3A1B4 0013A034 B0F9040C */  jal        func_0013E6C0
+    /* 3A1B4 0013A034 B0F9040C */  jal        ProcessLineOfSight__7CWeaponFRC7CVectorRC7CVectorR9CColPointRP7CEntity11eWeaponTypeP7CEntitybbbbbbb
     /* 3A1B8 0013A038 2D584001 */   daddu     $t3, $t2, $zero
     /* 3A1BC 0013A03C 07004010 */  beqz       $v0, .L0013A05C
     /* 3A1C0 0013A040 00000000 */   nop
@@ -148,12 +148,12 @@ glabel func_00139E50
     /* 3A1E4 0013A064 89E62590 */  lbu        $a1, %lo(D_006FE689)($at)
     /* 3A1E8 0013A068 7000023C */  lui        $v0, %hi(D_006FE938)
     /* 3A1EC 0013A06C 34E96324 */  addiu      $v1, $v1, %lo(D_006FE934)
-    /* 3A1F0 0013A070 900980A3 */  sb         $zero, %gp_rel(D_0066BB80)($gp)
-    /* 3A1F4 0013A074 940980A3 */  sb         $zero, %gp_rel(D_0066BB84)($gp)
+    /* 3A1F0 0013A070 900980A3 */  sb         $zero, %gp_rel(bIncludeDeadPeds__6CWorld)($gp)
+    /* 3A1F4 0013A074 940980A3 */  sb         $zero, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 3A1F8 0013A078 38E94224 */  addiu      $v0, $v0, %lo(D_006FE938)
-    /* 3A1FC 0013A07C 980980A3 */  sb         $zero, %gp_rel(D_0066BB88)($gp)
+    /* 3A1FC 0013A07C 980980A3 */  sb         $zero, %gp_rel(bIncludeBikers__6CWorld)($gp)
     /* 3A200 0013A080 00008044 */  mtc1       $zero, $f0
-    /* 3A204 0013A084 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 3A204 0013A084 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 3A208 0013A088 C0200500 */  sll        $a0, $a1, 3
     /* 3A20C 0013A08C 21208500 */  addu       $a0, $a0, $a1
     /* 3A210 0013A090 C0200400 */  sll        $a0, $a0, 3
@@ -247,14 +247,14 @@ glabel func_00139E50
   .L0013A1DC:
     /* 3A35C 0013A1DC 048394C7 */  lwc1       $f20, %gp_rel(D_006634F4)($gp)
   .L0013A1E0:
-    /* 3A360 0013A1E0 4C90090C */  jal        func_00264130
+    /* 3A360 0013A1E0 4C90090C */  jal        FindPlayerPed__Fi
     /* 3A364 0013A1E4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3A368 0013A1E8 A7044290 */  lbu        $v0, 0x4A7($v0)
     /* 3A36C 0013A1EC 7C170200 */  dsll32     $v0, $v0, 29
     /* 3A370 0013A1F0 FE170200 */  dsrl32     $v0, $v0, 31
     /* 3A374 0013A1F4 06004014 */  bnez       $v0, .L0013A210
     /* 3A378 0013A1F8 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3A37C 0013A1FC 4C90090C */  jal        func_00264130
+    /* 3A37C 0013A1FC 4C90090C */  jal        FindPlayerPed__Fi
     /* 3A380 0013A200 00000000 */   nop
     /* 3A384 0013A204 FC00428C */  lw         $v0, 0xFC($v0)
     /* 3A388 0013A208 03004010 */  beqz       $v0, .L0013A218
@@ -263,7 +263,7 @@ glabel func_00139E50
     /* 3A390 0013A210 308180C7 */  lwc1       $f0, %gp_rel(D_00663320)($gp)
     /* 3A394 0013A214 02A50046 */  mul.s      $f20, $f20, $f0
   .L0013A218:
-    /* 3A398 0013A218 D240150C */  jal        func_00550348
+    /* 3A398 0013A218 D240150C */  jal        rand
     /* 3A39C 0013A21C 00000000 */   nop
     /* 3A3A0 0013A220 7F004230 */  andi       $v0, $v0, 0x7F
     /* 3A3A4 0013A224 7000013C */  lui        $at, %hi(D_006FE689)
@@ -282,7 +282,7 @@ glabel func_00139E50
     /* 3A3D8 0013A258 21104300 */  addu       $v0, $v0, $v1
     /* 3A3DC 0013A25C 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 3A3E0 0013A260 00000146 */  add.s      $f0, $f0, $f1
-    /* 3A3E4 0013A264 D240150C */  jal        func_00550348
+    /* 3A3E4 0013A264 D240150C */  jal        rand
     /* 3A3E8 0013A268 000040E4 */   swc1      $f0, 0x0($v0)
     /* 3A3EC 0013A26C 7000013C */  lui        $at, %hi(D_006FE689)
     /* 3A3F0 0013A270 7F004230 */  andi       $v0, $v0, 0x7F

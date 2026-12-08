@@ -130,7 +130,7 @@ glabel func_004DC070
     /* 3DC3AC 004DC22C E845150C */  jal        strcpy
     /* 3DC3B0 004DC230 E0D08527 */   addiu     $a1, $gp, %gp_rel(D_006682D0)
     /* 3DC3B4 004DC234 AC00A28F */  lw         $v0, 0xAC($sp)
-    /* 3DC3B8 004DC238 EC30160C */  jal        func_0058C3B0
+    /* 3DC3B8 004DC238 EC30160C */  jal        isCacheLoading__9CColAccelFv
     /* 3DC3BC 004DC23C C01482AF */   sw        $v0, %gp_rel(D_0066C6B0)($gp)
     /* 3DC3C0 004DC240 65004010 */  beqz       $v0, .L004DC3D8
     /* 3DC3C4 004DC244 00000000 */   nop
@@ -168,7 +168,7 @@ glabel func_004DC070
     /* 3DC438 004DC2B8 2D304000 */   daddu     $a2, $v0, $zero
     /* 3DC43C 004DC2BC 3E004014 */  bnez       $v0, .L004DC3B8
     /* 3DC440 004DC2C0 B000A427 */   addiu     $a0, $sp, 0xB0
-    /* 3DC444 004DC2C4 0C32160C */  jal        func_0058C830
+    /* 3DC444 004DC2C4 0C32160C */  jal        getIplDef__9CColAccelFi
     /* 3DC448 004DC2C8 2D284002 */   daddu     $a1, $s2, $zero
     /* 3DC44C 004DC2CC B000A227 */  addiu      $v0, $sp, 0xB0
     /* 3DC450 004DC2D0 10002526 */  addiu      $a1, $s1, 0x10
@@ -227,7 +227,7 @@ glabel func_004DC070
     /* 3DC520 004DC3A0 2C0033A2 */  sb         $s3, 0x2C($s1)
     /* 3DC524 004DC3A4 2D0020A2 */  sb         $zero, 0x2D($s1)
     /* 3DC528 004DC3A8 B414848F */  lw         $a0, %gp_rel(D_0066C6A4)($gp)
-    /* 3DC52C 004DC3AC F86A130C */  jal        func_004DABE0
+    /* 3DC52C 004DC3AC F86A130C */  jal        AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3DC530 004DC3B0 2D302002 */   daddu     $a2, $s1, $zero
     /* 3DC534 004DC3B4 00000000 */  nop
   .L004DC3B8:

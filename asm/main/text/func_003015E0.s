@@ -10,7 +10,7 @@
 nonmatching func_003015E0, 0x48
 
 glabel func_003015E0
-    /* 201760 003015E0 640F858F */  lw         $a1, %gp_rel(D_0066C154)($gp)
+    /* 201760 003015E0 640F858F */  lw         $a1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 201764 003015E4 0400A38C */  lw         $v1, 0x4($a1)
     /* 201768 003015E8 21186400 */  addu       $v1, $v1, $a0
     /* 20176C 003015EC 00006390 */  lbu        $v1, 0x0($v1)

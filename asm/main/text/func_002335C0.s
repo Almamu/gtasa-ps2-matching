@@ -21,7 +21,7 @@ glabel func_002335C0
     /* 133760 002335E0 1C0080AC */  sw         $zero, 0x1C($a0)
     /* 133764 002335E4 180080AC */  sw         $zero, 0x18($a0)
     /* 133768 002335E8 140080AC */  sw         $zero, 0x14($a0)
-    /* 13376C 002335EC C04D0A0C */  jal        func_00293700
+    /* 13376C 002335EC C04D0A0C */  jal        SetCurrentZoneAsUnlocked__9CTheZonesFv
     /* 133770 002335F0 100080AC */   sw        $zero, 0x10($a0)
     /* 133774 002335F4 4C040224 */  addiu      $v0, $zero, 0x44C
     /* 133778 002335F8 800700AE */  sw         $zero, 0x780($s0)
@@ -108,9 +108,9 @@ glabel func_002335C0
     /* 1338A8 00233728 840003A2 */  sb         $v1, 0x84($s0)
     /* 1338AC 0023372C 780102A2 */  sb         $v0, 0x178($s0)
   .L00233730:
-    /* 1338B0 00233730 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1338B0 00233730 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1338B4 00233734 3C04160C */  jal        func_005810F0
-    /* 1338B8 00233738 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1338B8 00233738 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1338BC 0023373C 5B0002A2 */  sb         $v0, 0x5B($s0)
     /* 1338C0 00233740 94A58427 */  addiu      $a0, $gp, %gp_rel(D_00665784)
     /* 1338C4 00233744 9DFF0224 */  addiu      $v0, $zero, -0x63

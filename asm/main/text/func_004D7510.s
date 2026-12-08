@@ -13,7 +13,7 @@ glabel func_004D7510
     /* 3D7690 004D7510 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 3D7694 004D7514 80148527 */  addiu      $a1, $gp, %gp_rel(D_0066C670)
     /* 3D7698 004D7518 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3D769C 004D751C 74AE0B0C */  jal        func_002EB9D0
+    /* 3D769C 004D751C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3D76A0 004D7520 801484AF */   sw        $a0, %gp_rel(D_0066C670)($gp)
     /* 3D76A4 004D7524 01000324 */  addiu      $v1, $zero, 0x1
     /* 3D76A8 004D7528 841480AF */  sw         $zero, %gp_rel(D_0066C674)($gp)

@@ -28,7 +28,7 @@ glabel func_00136640
     /* 367FC 0013667C C000A427 */  addiu      $a0, $sp, 0xC0
     /* 36800 00136680 2D400000 */  daddu      $t0, $zero, $zero
     /* 36804 00136684 2D382002 */  daddu      $a3, $s1, $zero
-    /* 36808 00136688 84860F0C */  jal        func_003E1A10
+    /* 36808 00136688 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 3680C 0013668C 01001064 */   daddiu    $s0, $zero, 0x1
     /* 36810 00136690 A5048292 */  lbu        $v0, 0x4A5($s4)
     /* 36814 00136694 FF00A932 */  andi       $t1, $s5, 0xFF
@@ -56,12 +56,12 @@ glabel func_00136640
     /* 3686C 001366EC 30004010 */  beqz       $v0, .L001367B0
     /* 36870 001366F0 00000000 */   nop
     /* 36874 001366F4 B404828E */  lw         $v0, 0x4B4($s4)
-    /* 36878 001366F8 F47E110C */  jal        func_0045FBD0
+    /* 36878 001366F8 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3687C 001366FC 04004424 */   addiu     $a0, $v0, 0x4
     /* 36880 00136700 2B004010 */  beqz       $v0, .L001367B0
     /* 36884 00136704 00000000 */   nop
     /* 36888 00136708 B404828E */  lw         $v0, 0x4B4($s4)
-    /* 3688C 0013670C F47E110C */  jal        func_0045FBD0
+    /* 3688C 0013670C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 36890 00136710 04004424 */   addiu     $a0, $v0, 0x4
     /* 36894 00136714 0000598C */  lw         $t9, 0x0($v0)
     /* 36898 00136718 1800398F */  lw         $t9, 0x18($t9)
@@ -71,7 +71,7 @@ glabel func_00136640
     /* 368A8 00136728 21004314 */  bne        $v0, $v1, .L001367B0
     /* 368AC 0013672C 00000000 */   nop
     /* 368B0 00136730 1800848E */  lw         $a0, 0x18($s4)
-    /* 368B4 00136734 5C09040C */  jal        func_00102570
+    /* 368B4 00136734 5C09040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClumpUi
     /* 368B8 00136738 00080524 */   addiu     $a1, $zero, 0x800
     /* 368BC 0013673C 09004010 */  beqz       $v0, .L00136764
     /* 368C0 00136740 00000000 */   nop
@@ -107,7 +107,7 @@ glabel func_00136640
   .L001367B0:
     /* 36930 001367B0 2D208002 */  daddu      $a0, $s4, $zero
   .L001367B4:
-    /* 36934 001367B4 9877060C */  jal        func_0019DE60
+    /* 36934 001367B4 9877060C */  jal        IsAlive__4CPedCFv
     /* 36938 001367B8 00000000 */   nop
     /* 3693C 001367BC BA004010 */  beqz       $v0, .L00136AA8
     /* 36940 001367C0 7000A427 */   addiu     $a0, $sp, 0x70
@@ -125,7 +125,7 @@ glabel func_00136640
     /* 36970 001367F0 B4000010 */  b          .L00136AC4
     /* 36974 001367F4 2D100000 */   daddu     $v0, $zero, $zero
   .L001367F8:
-    /* 36978 001367F8 4C90090C */  jal        func_00264130
+    /* 36978 001367F8 4C90090C */  jal        FindPlayerPed__Fi
     /* 3697C 001367FC 00000000 */   nop
     /* 36980 00136800 06006216 */  bne        $s3, $v0, .L0013681C
     /* 36984 00136804 C000A427 */   addiu     $a0, $sp, 0xC0

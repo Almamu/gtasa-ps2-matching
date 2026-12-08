@@ -373,7 +373,7 @@ glabel func_0038CE08
     /* 28D4B0 0038D330 2D208002 */  daddu      $a0, $s4, $zero
     /* 28D4B4 0038D334 00000000 */  nop
   .L0038D338:
-    /* 28D4B8 0038D338 B6F10D0C */  jal        func_0037C6D8
+    /* 28D4B8 0038D338 B6F10D0C */  jal        StopBeatTrack__12CAudioEngineFv
     /* 28D4BC 0038D33C 01003126 */   addiu     $s1, $s1, 0x1
     /* 28D4C0 0038D340 1800638E */  lw         $v1, 0x18($s3)
     /* 28D4C4 0038D344 FFFF6324 */  addiu      $v1, $v1, -0x1

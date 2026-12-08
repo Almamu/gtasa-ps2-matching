@@ -28,8 +28,8 @@ glabel func_0026BE20
     /* 16BFD8 0026BE58 00006394 */  lhu        $v1, 0x0($v1)
     /* 16BFDC 0026BE5C 09008314 */  bne        $a0, $v1, .L0026BE84
     /* 16BFE0 0026BE60 00000000 */   nop
-    /* 16BFE4 0026BE64 7000033C */  lui        $v1, %hi(D_00702000)
-    /* 16BFE8 0026BE68 00206324 */  addiu      $v1, $v1, %lo(D_00702000)
+    /* 16BFE4 0026BE64 7000033C */  lui        $v1, %hi(ms_RadarTrace__6CRadar)
+    /* 16BFE8 0026BE68 00206324 */  addiu      $v1, $v1, %lo(ms_RadarTrace__6CRadar)
     /* 16BFEC 0026BE6C 21186600 */  addu       $v1, $v1, $a2
     /* 16BFF0 0026BE70 25006390 */  lbu        $v1, 0x25($v1)
     /* 16BFF4 0026BE74 BC1F0300 */  dsll32     $v1, $v1, 30

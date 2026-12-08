@@ -23,12 +23,12 @@ glabel func_00433320
     /* 3334C8 00433348 0800048E */  lw         $a0, 0x8($s0)
     /* 3334CC 0043334C 04008010 */  beqz       $a0, .L00433360
     /* 3334D0 00433350 2D282002 */   daddu     $a1, $s1, $zero
-    /* 3334D4 00433354 74AE0B0C */  jal        func_002EB9D0
+    /* 3334D4 00433354 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3334D8 00433358 08000526 */   addiu     $a1, $s0, 0x8
   .L0043335C:
     /* 3334DC 0043335C 2D282002 */  daddu      $a1, $s1, $zero
   .L00433360:
-    /* 3334E0 00433360 10BD100C */  jal        func_0042F440
+    /* 3334E0 00433360 10BD100C */  jal        ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 3334E4 00433364 2D200002 */   daddu     $a0, $s0, $zero
     /* 3334E8 00433368 FF004230 */  andi       $v0, $v0, 0xFF
     /* 3334EC 0043336C 0A004010 */  beqz       $v0, .L00433398

@@ -77,7 +77,7 @@ glabel func_0048FBC0
     /* 38FE2C 0048FCAC F00160AC */  sw         $zero, 0x1F0($v1)
     /* 38FE30 0048FCB0 F5FF4014 */  bnez       $v0, .L0048FC88
     /* 38FE34 0048FCB4 14006324 */   addiu     $v1, $v1, 0x14
-    /* 38FE38 0048FCB8 D83E120C */  jal        func_0048FB60
+    /* 38FE38 0048FCB8 D83E120C */  jal        Get__30CPedGroupDefaultTaskAllocatorsFi
     /* 38FE3C 0048FCBC 02000424 */   addiu     $a0, $zero, 0x2
     /* 38FE40 0048FCC0 8C0202AE */  sw         $v0, 0x28C($s0)
     /* 38FE44 0048FCC4 900200AE */  sw         $zero, 0x290($s0)

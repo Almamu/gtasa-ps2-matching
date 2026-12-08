@@ -458,8 +458,8 @@ glabel func_0024CF30
     /* 14D73C 0024D5BC 24010145 */  bc1t       .L0024DA50
     /* 14D740 0024D5C0 00000000 */   nop
     /* 14D744 0024D5C4 22002386 */  lh         $v1, 0x22($s1)
-    /* 14D748 0024D5C8 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 14D74C 0024D5CC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 14D748 0024D5C8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 14D74C 0024D5CC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 14D750 0024D5D0 B800A2C7 */  lwc1       $f2, 0xB8($sp)
     /* 14D754 0024D5D4 B400A1C7 */  lwc1       $f1, 0xB4($sp)
     /* 14D758 0024D5D8 B000A0C7 */  lwc1       $f0, 0xB0($sp)
@@ -518,9 +518,9 @@ glabel func_0024CF30
     /* 14D824 0024D6A4 04000224 */  addiu      $v0, $zero, 0x4
     /* 14D828 0024D6A8 07006330 */  andi       $v1, $v1, 0x7
     /* 14D82C 0024D6AC E8006214 */  bne        $v1, $v0, .L0024DA50
-    /* 14D830 0024D6B0 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 14D830 0024D6B0 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 14D834 0024D6B4 F8030524 */  addiu      $a1, $zero, 0x3F8
-    /* 14D838 0024D6B8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 14D838 0024D6B8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 14D83C 0024D6BC F005160C */  jal        func_005817C0
     /* 14D840 0024D6C0 2D302002 */   daddu     $a2, $s1, $zero
     /* 14D844 0024D6C4 44012382 */  lb         $v1, 0x144($s1)
@@ -557,7 +557,7 @@ glabel func_0024CF30
     /* 14D8B8 0024D738 00000000 */   nop
     /* 14D8BC 0024D73C 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 14D8C0 0024D740 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 14D8C4 0024D744 0AED140C */  jal        func_0053B428
+    /* 14D8C4 0024D744 0AED140C */  jal        atan2f
     /* 14D8C8 0024D748 07030046 */   neg.s     $f12, $f0
     /* 14D8CC 0024D74C 04000010 */  b          .L0024D760
     /* 14D8D0 0024D750 00000000 */   nop
@@ -705,7 +705,7 @@ glabel func_0024CF30
     /* 14DAE0 0024D960 00000000 */   nop
     /* 14DAE4 0024D964 100060C4 */  lwc1       $f0, 0x10($v1)
     /* 14DAE8 0024D968 14006DC4 */  lwc1       $f13, 0x14($v1)
-    /* 14DAEC 0024D96C 0AED140C */  jal        func_0053B428
+    /* 14DAEC 0024D96C 0AED140C */  jal        atan2f
     /* 14DAF0 0024D970 07030046 */   neg.s     $f12, $f0
     /* 14DAF4 0024D974 04000010 */  b          .L0024D988
     /* 14DAF8 0024D978 00000000 */   nop

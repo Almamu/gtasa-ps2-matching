@@ -12,7 +12,7 @@ nonmatching func_0059F7C0, 0xA0
 glabel func_0059F7C0
     /* 49F940 0059F7C0 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 49F944 0059F7C4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 49F948 0059F7C8 4C90090C */  jal        func_00264130
+    /* 49F948 0059F7C8 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F94C 0059F7CC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F950 0059F7D0 0879160C */  jal        func_0059E420
     /* 49F954 0059F7D4 2D204000 */   daddu     $a0, $v0, $zero
@@ -37,7 +37,7 @@ glabel func_0059F7C0
     /* 49F99C 0059F81C 03000524 */  addiu      $a1, $zero, 0x3
     /* 49F9A0 0059F820 34A40F0C */  jal        func_003E90D0
     /* 49F9A4 0059F824 2D380000 */   daddu     $a3, $zero, $zero
-    /* 49F9A8 0059F828 4C90090C */  jal        func_00264130
+    /* 49F9A8 0059F828 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F9AC 0059F82C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F9B0 0059F830 0879160C */  jal        func_0059E420
     /* 49F9B4 0059F834 2D204000 */   daddu     $a0, $v0, $zero

@@ -11,7 +11,7 @@ nonmatching func_002D1850, 0x8
 
 glabel func_002D1850
     /* 1D19D0 002D1850 0800E003 */  jr         $ra
-    /* 1D19D4 002D1854 B80D8297 */   lhu       $v0, %gp_rel(D_0066BFA8)($gp)
+    /* 1D19D4 002D1854 B80D8297 */   lhu       $v0, %gp_rel(Status__7CDarkel)($gp)
 endlabel func_002D1850
     /* 1D19D8 002D1858 00000000 */  nop
     /* 1D19DC 002D185C 00000000 */  nop

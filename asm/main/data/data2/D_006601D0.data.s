@@ -14,7 +14,7 @@ dlabel D_006601D0
     /* 560360 006601E0 70B02B00 */ .word func_002BB070
     /* 560364 006601E4 80B02B00 */ .word func_002BB080
     /* 560368 006601E8 B03C4300 */ .word func_00433CB0
-    /* 56036C 006601EC A0AB4200 */ .word func_0042ABA0
+    /* 56036C 006601EC A0AB4200 */ .word StopTimer__36CTaskComplexEnterCarAsPassengerTimedFPC6CEvent
     /* 560370 006601F0 10A94200 */ .word func_0042A910
     /* 560374 006601F4 20CC3F00 */ .word func_003FCC20
     /* 560378 006601F8 E0A94200 */ .word func_0042A9E0

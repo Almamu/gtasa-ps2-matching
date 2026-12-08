@@ -20,7 +20,7 @@ glabel func_001F99C0
     /* F9B5C 001F99DC 2D888000 */   daddu     $s1, $a0, $zero
     /* F9B60 001F99E0 1000258E */  lw         $a1, 0x10($s1)
     /* F9B64 001F99E4 6F00043C */  lui        $a0, %hi(D_006F59A0)
-    /* F9B68 001F99E8 5C05140C */  jal        func_00501570
+    /* F9B68 001F99E8 5C05140C */  jal        GetStreamedScriptWithThisStartAddress__16CStreamedScriptsFPUc
     /* F9B6C 001F99EC A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
     /* F9B70 001F99F0 6F00033C */  lui        $v1, %hi(D_006F59A4)
     /* F9B74 001F99F4 40210200 */  sll        $a0, $v0, 5
@@ -45,8 +45,8 @@ glabel func_001F99C0
     /* F9BB8 001F9A38 DC002292 */  lbu        $v0, 0xDC($s1)
     /* F9BBC 001F9A3C 03004010 */  beqz       $v0, .L001F9A4C
     /* F9BC0 001F9A40 3C002226 */   addiu     $v0, $s1, 0x3C
-    /* F9BC4 001F9A44 6F00023C */  lui        $v0, %hi(D_006F3BC0)
-    /* F9BC8 001F9A48 C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* F9BC4 001F9A44 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
+    /* F9BC8 001F9A48 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
   .L001F9A4C:
     /* F9BCC 001F9A4C 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
     /* F9BD0 001F9A50 ECFE070C */  jal        func_001FFBB0
@@ -88,8 +88,8 @@ glabel func_001F99C0
     /* F9C58 001F9AD8 DC002292 */  lbu        $v0, 0xDC($s1)
     /* F9C5C 001F9ADC 03004010 */  beqz       $v0, .L001F9AEC
     /* F9C60 001F9AE0 3C002226 */   addiu     $v0, $s1, 0x3C
-    /* F9C64 001F9AE4 6F00023C */  lui        $v0, %hi(D_006F3BC0)
-    /* F9C68 001F9AE8 C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* F9C64 001F9AE4 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
+    /* F9C68 001F9AE8 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
   .L001F9AEC:
     /* F9C6C 001F9AEC 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
     /* F9C70 001F9AF0 CCFE070C */  jal        func_001FFB30

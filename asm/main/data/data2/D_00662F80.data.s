@@ -12,7 +12,7 @@ dlabel D_00662F80
     /* 563108 00662F88 50664F00 */ .word func_004F6650
     /* 56310C 00662F8C E0664F00 */ .word func_004F66E0
     /* 563110 00662F90 900F4900 */ .word func_00490F90
-    /* 563114 00662F94 F06D4F00 */ .word func_004F6DF0
+    /* 563114 00662F94 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
     /* 563118 00662F98 00884F00 */ .word func_004F8800
     /* 56311C 00662F9C B0894F00 */ .word func_004F89B0
 enddlabel D_00662F80

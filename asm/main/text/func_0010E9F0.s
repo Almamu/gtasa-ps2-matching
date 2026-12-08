@@ -20,10 +20,10 @@ glabel func_0010E9F0
     /* EB8C 0010EA0C 60E8C624 */  addiu      $a2, $a2, %lo(func_0010E860)
     /* EB90 0010EA10 FBF24534 */  ori        $a1, $v0, (0x253F2FB & 0xFFFF)
     /* EB94 0010EA14 00E8E724 */  addiu      $a3, $a3, %lo(func_0010E800)
-    /* EB98 0010EA18 48E70D0C */  jal        func_00379D20
+    /* EB98 0010EA18 48E70D0C */  jal        RpClumpRegisterPlugin
     /* EB9C 0010EA1C C0E80825 */   addiu     $t0, $t0, %lo(func_0010E8C0)
-    /* EBA0 0010EA20 C80082AF */  sw         $v0, %gp_rel(D_0066B2B8)($gp)
-    /* EBA4 0010EA24 C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* EBA0 0010EA20 C80082AF */  sw         $v0, %gp_rel(ClumpOffset)($gp)
+    /* EBA4 0010EA24 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* EBA8 0010EA28 03004104 */  bgez       $v0, .L0010EA38
     /* EBAC 0010EA2C 00000000 */   nop
     /* EBB0 0010EA30 25000010 */  b          .L0010EAC8

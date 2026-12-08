@@ -57,7 +57,7 @@ glabel func_004690B0
     /* 3692D8 00469158 F805448C */  lw         $a0, 0x5F8($v0)
     /* 3692DC 0046915C 09008010 */  beqz       $a0, .L00469184
     /* 3692E0 00469160 00000000 */   nop
-    /* 3692E4 00469164 3C560F0C */  jal        func_003D58F0
+    /* 3692E4 00469164 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 3692E8 00469168 00000000 */   nop
     /* 3692EC 0046916C 58072382 */  lb         $v1, 0x758($s1)
     /* 3692F0 00469170 C0100300 */  sll        $v0, $v1, 3
@@ -67,7 +67,7 @@ glabel func_004690B0
     /* 369300 00469180 F80540AC */  sw         $zero, 0x5F8($v0)
   .L00469184:
     /* 369304 00469184 2D202002 */  daddu      $a0, $s1, $zero
-    /* 369308 00469188 1073060C */  jal        func_0019CC40
+    /* 369308 00469188 1073060C */  jal        IsPlayer__4CPedCFv
     /* 36930C 0046918C 4C00A0AF */   sw        $zero, 0x4C($sp)
     /* 369310 00469190 46004010 */  beqz       $v0, .L004692AC
     /* 369314 00469194 00000000 */   nop
@@ -155,13 +155,13 @@ glabel func_004690B0
     /* 36943C 004692BC 8C05428C */  lw         $v0, 0x58C($v0)
     /* 369440 004692C0 05004014 */  bnez       $v0, .L004692D8
     /* 369444 004692C4 00000000 */   nop
-    /* 369448 004692C8 D41E040C */  jal        func_00107B50
+    /* 369448 004692C8 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* 36944C 004692CC 47000424 */   addiu     $a0, $zero, 0x47
-    /* 369450 004692D0 501E040C */  jal        func_00107940
+    /* 369450 004692D0 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 369454 004692D4 2D204000 */   daddu     $a0, $v0, $zero
   .L004692D8:
-    /* 369458 004692D8 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* 36945C 004692DC B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 369458 004692D8 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 36945C 004692DC B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 369460 004692E0 23184300 */  subu       $v1, $v0, $v1
     /* 369464 004692E4 03006104 */  bgez       $v1, .L004692F4
     /* 369468 004692E8 43210300 */   sra       $a0, $v1, 5
@@ -178,7 +178,7 @@ glabel func_004690B0
     /* 369490 00469310 06000010 */  b          .L0046932C
     /* 369494 00469314 08004392 */   lbu       $v1, 0x8($s2)
   .L00469318:
-    /* 369498 00469318 0828040C */  jal        func_0010A020
+    /* 369498 00469318 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 36949C 0046931C 00000000 */   nop
     /* 3694A0 00469320 01000324 */  addiu      $v1, $zero, 0x1
     /* 3694A4 00469324 090043A2 */  sb         $v1, 0x9($s2)
@@ -329,7 +329,7 @@ glabel func_004690B0
     /* 3696B0 00469530 3800448E */  lw         $a0, 0x38($s2)
     /* 3696B4 00469534 47018010 */  beqz       $a0, .L00469A54
     /* 3696B8 00469538 00000000 */   nop
-    /* 3696BC 0046953C 74AE0B0C */  jal        func_002EB9D0
+    /* 3696BC 0046953C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3696C0 00469540 38004526 */   addiu     $a1, $s2, 0x38
     /* 3696C4 00469544 44010010 */  b          .L00469A58
     /* 3696C8 00469548 B804238E */   lw        $v1, 0x4B8($s1)
@@ -549,7 +549,7 @@ glabel func_004690B0
     /* 3699CC 0046984C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3699D0 00469850 17000012 */  beqz       $s0, .L004698B0
     /* 3699D4 00469854 00000000 */   nop
-    /* 3699D8 00469858 1073060C */  jal        func_0019CC40
+    /* 3699D8 00469858 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3699DC 0046985C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3699E0 00469860 05004010 */  beqz       $v0, .L00469878
     /* 3699E4 00469864 00000000 */   nop
@@ -711,7 +711,7 @@ glabel func_004690B0
     /* 369C10 00469A90 04004338 */  xori       $v1, $v0, 0x4
     /* 369C14 00469A94 02004238 */  xori       $v0, $v0, 0x2
     /* 369C18 00469A98 0100642C */  sltiu      $a0, $v1, 0x1
-    /* 369C1C 00469A9C A45F0B0C */  jal        func_002D7E90
+    /* 369C1C 00469A9C A45F0B0C */  jal        UpdateStatsWhenSwimming__6CStatsFbb
     /* 369C20 00469AA0 0100452C */   sltiu     $a1, $v0, 0x1
   .L00469AA4:
     /* 369C24 00469AA4 3000BFDF */  ld         $ra, 0x30($sp)

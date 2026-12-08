@@ -17,7 +17,7 @@ glabel func_004BC070
     /* 3BC200 004BC080 2000B27F */  sq         $s2, 0x20($sp)
     /* 3BC204 004BC084 1000B17F */  sq         $s1, 0x10($sp)
     /* 3BC208 004BC088 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3BC20C 004BC08C 1C14838F */  lw         $v1, %gp_rel(D_0066C60C)($gp)
+    /* 3BC20C 004BC08C 1C14838F */  lw         $v1, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BC210 004BC090 0800748C */  lw         $s4, 0x8($v1)
     /* 3BC214 004BC094 2D188002 */  daddu      $v1, $s4, $zero
     /* 3BC218 004BC098 5D006010 */  beqz       $v1, .L004BC210
@@ -27,7 +27,7 @@ glabel func_004BC070
     /* 3BC228 004BC0A8 80880300 */  sll        $s1, $v1, 2
     /* 3BC22C 004BC0AC 00000000 */  nop
   .L004BC0B0:
-    /* 3BC230 004BC0B0 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BC230 004BC0B0 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BC234 004BC0B4 0400838C */  lw         $v1, 0x4($a0)
     /* 3BC238 004BC0B8 21187400 */  addu       $v1, $v1, $s4
     /* 3BC23C 004BC0BC 00006390 */  lbu        $v1, 0x0($v1)
@@ -58,7 +58,7 @@ glabel func_004BC070
     /* 3BC298 004BC118 80800300 */  sll        $s0, $v1, 2
     /* 3BC29C 004BC11C 00000000 */  nop
   .L004BC120:
-    /* 3BC2A0 004BC120 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BC2A0 004BC120 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BC2A4 004BC124 0400838C */  lw         $v1, 0x4($a0)
     /* 3BC2A8 004BC128 21187200 */  addu       $v1, $v1, $s2
     /* 3BC2AC 004BC12C 00006390 */  lbu        $v1, 0x0($v1)
@@ -96,7 +96,7 @@ glabel func_004BC070
     /* 3BC318 004BC198 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3BC31C 004BC19C 18004312 */  beq        $s2, $v1, .L004BC200
     /* 3BC320 004BC1A0 00000000 */   nop
-    /* 3BC324 004BC1A4 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BC324 004BC1A4 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BC328 004BC1A8 0400838C */  lw         $v1, 0x4($a0)
     /* 3BC32C 004BC1AC 21187200 */  addu       $v1, $v1, $s2
     /* 3BC330 004BC1B0 00006390 */  lbu        $v1, 0x0($v1)

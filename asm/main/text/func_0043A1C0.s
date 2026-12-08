@@ -29,7 +29,7 @@ glabel func_0043A1C0
     /* 33A37C 0043A1FC 00000000 */   nop
     /* 33A380 0043A200 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 33A384 0043A204 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 33A388 0043A208 0AED140C */  jal        func_0053B428
+    /* 33A388 0043A208 0AED140C */  jal        atan2f
     /* 33A38C 0043A20C 07030046 */   neg.s     $f12, $f0
     /* 33A390 0043A210 03000010 */  b          .L0043A220
     /* 33A394 0043A214 9C0560E6 */   swc1      $f0, 0x59C($s3)
@@ -187,12 +187,12 @@ glabel func_0043A1C0
     /* 33A5D8 0043A458 00000000 */   nop
     /* 33A5DC 0043A45C 2D202002 */  daddu      $a0, $s1, $zero
     /* 33A5E0 0043A460 A8056526 */  addiu      $a1, $s3, 0x5A8
-    /* 33A5E4 0043A464 74AE0B0C */  jal        func_002EB9D0
+    /* 33A5E4 0043A464 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 33A5E8 0043A468 A80571AE */   sw        $s1, 0x5A8($s3)
     /* 33A5EC 0043A46C 62000010 */  b          .L0043A5F8
     /* 33A5F0 0043A470 00000000 */   nop
   .L0043A474:
-    /* 33A5F4 0043A474 A80991AF */  sw         $s1, %gp_rel(D_0066BB98)($gp)
+    /* 33A5F4 0043A474 A80991AF */  sw         $s1, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 33A5F8 0043A478 1400628E */  lw         $v0, 0x14($s3)
     /* 33A5FC 0043A47C 03004010 */  beqz       $v0, .L0043A48C
     /* 33A600 0043A480 2D800000 */   daddu     $s0, $zero, $zero
@@ -220,7 +220,7 @@ glabel func_0043A1C0
     /* 33A650 0043A4D0 01000146 */  sub.s      $f0, $f0, $f1
     /* 33A654 0043A4D4 7800A3E7 */  swc1       $f3, 0x78($sp)
     /* 33A658 0043A4D8 7400A2E7 */  swc1       $f2, 0x74($sp)
-    /* 33A65C 0043A4DC 9C210A0C */  jal        func_00288670
+    /* 33A65C 0043A4DC 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 33A660 0043A4E0 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 33A664 0043A4E4 05004010 */  beqz       $v0, .L0043A4FC
     /* 33A668 0043A4E8 00000000 */   nop
@@ -256,7 +256,7 @@ glabel func_0043A1C0
     /* 33A6D4 0043A554 00000146 */  add.s      $f0, $f0, $f1
     /* 33A6D8 0043A558 6800A3E7 */  swc1       $f3, 0x68($sp)
     /* 33A6DC 0043A55C 6400A2E7 */  swc1       $f2, 0x64($sp)
-    /* 33A6E0 0043A560 9C210A0C */  jal        func_00288670
+    /* 33A6E0 0043A560 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 33A6E4 0043A564 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 33A6E8 0043A568 05004010 */  beqz       $v0, .L0043A580
     /* 33A6EC 0043A56C 00000000 */   nop
@@ -299,7 +299,7 @@ glabel func_0043A1C0
     /* 33A76C 0043A5EC 7C44060C */  jal        func_001911F0
     /* 33A770 0043A5F0 01000724 */   addiu     $a3, $zero, 0x1
   .L0043A5F4:
-    /* 33A774 0043A5F4 A80980AF */  sw         $zero, %gp_rel(D_0066BB98)($gp)
+    /* 33A774 0043A5F4 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
   .L0043A5F8:
     /* 33A778 0043A5F8 5000BFDF */  ld         $ra, 0x50($sp)
   .L0043A5FC:

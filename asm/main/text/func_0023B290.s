@@ -28,12 +28,12 @@ glabel func_0023B290
     /* 13B448 0023B2C8 68000292 */  lbu        $v0, 0x68($s0)
     /* 13B44C 0023B2CC 05004010 */  beqz       $v0, .L0023B2E4
     /* 13B450 0023B2D0 01000424 */   addiu     $a0, $zero, 0x1
-    /* 13B454 0023B2D4 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B454 0023B2D4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B458 0023B2D8 BC02160C */  jal        func_00580AF0
-    /* 13B45C 0023B2DC 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13B45C 0023B2DC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B460 0023B2E0 01000424 */  addiu      $a0, $zero, 0x1
   .L0023B2E4:
-    /* 13B464 0023B2E4 2C65150C */  jal        func_005594B0
+    /* 13B464 0023B2E4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 13B468 0023B2E8 0C000524 */   addiu     $a1, $zero, 0xC
     /* 13B46C 0023B2EC 5B0002A2 */  sb         $v0, 0x5B($s0)
     /* 13B470 0023B2F0 01000224 */  addiu      $v0, $zero, 0x1

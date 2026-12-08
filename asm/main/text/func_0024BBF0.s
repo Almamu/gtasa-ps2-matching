@@ -45,7 +45,7 @@ glabel func_0024BBF0
     /* 14BDEC 0024BC6C 43080246 */  div.s      $f1, $f1, $f2
     /* 14BDF0 0024BC70 00000000 */  nop
     /* 14BDF4 0024BC74 00000000 */  nop
-    /* 14BDF8 0024BC78 0EEC140C */  jal        func_0053B038
+    /* 14BDF8 0024BC78 0EEC140C */  jal        floorf
     /* 14BDFC 0024BC7C 00030146 */   add.s     $f12, $f0, $f1
     /* 14BE00 0024BC80 CC00A1C7 */  lwc1       $f1, 0xCC($sp)
     /* 14BE04 0024BC84 4842043C */  lui        $a0, (0x42480000 >> 16)
@@ -58,7 +58,7 @@ glabel func_0024BBF0
     /* 14BE20 0024BCA0 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 14BE24 0024BCA4 00000000 */  nop
     /* 14BE28 0024BCA8 00000000 */  nop
-    /* 14BE2C 0024BCAC 0EEC140C */  jal        func_0053B038
+    /* 14BE2C 0024BCAC 0EEC140C */  jal        floorf
     /* 14BE30 0024BCB0 00030146 */   add.s     $f12, $f0, $f1
     /* 14BE34 0024BCB4 C800A1C7 */  lwc1       $f1, 0xC8($sp)
     /* 14BE38 0024BCB8 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -70,7 +70,7 @@ glabel func_0024BBF0
     /* 14BE50 0024BCD0 43080246 */  div.s      $f1, $f1, $f2
     /* 14BE54 0024BCD4 00000000 */  nop
     /* 14BE58 0024BCD8 00000000 */  nop
-    /* 14BE5C 0024BCDC 0EEC140C */  jal        func_0053B038
+    /* 14BE5C 0024BCDC 0EEC140C */  jal        floorf
     /* 14BE60 0024BCE0 00030146 */   add.s     $f12, $f0, $f1
     /* 14BE64 0024BCE4 C400A1C7 */  lwc1       $f1, 0xC4($sp)
     /* 14BE68 0024BCE8 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -82,7 +82,7 @@ glabel func_0024BBF0
     /* 14BE80 0024BD00 00008244 */  mtc1       $v0, $f0
     /* 14BE84 0024BD04 00000000 */  nop
     /* 14BE88 0024BD08 00000000 */  nop
-    /* 14BE8C 0024BD0C 0EEC140C */  jal        func_0053B038
+    /* 14BE8C 0024BD0C 0EEC140C */  jal        floorf
     /* 14BE90 0024BD10 00030146 */   add.s     $f12, $f0, $f1
     /* 14BE94 0024BD14 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 14BE98 0024BD18 00001744 */  mfc1       $s7, $f0
@@ -99,9 +99,9 @@ glabel func_0024BBF0
   .L0024BD40:
     /* 14BEC0 0024BD40 3600A392 */  lbu        $v1, 0x36($s5)
     /* 14BEC4 0024BD44 0F006232 */  andi       $v0, $s3, 0xF
-    /* 14BEC8 0024BD48 7200043C */  lui        $a0, %hi(D_00725C70)
+    /* 14BEC8 0024BD48 7200043C */  lui        $a0, %hi(ms_aRepeatSectors__6CWorld)
     /* 14BECC 0024BD4C 21285E00 */  addu       $a1, $v0, $fp
-    /* 14BED0 0024BD50 705C8424 */  addiu      $a0, $a0, %lo(D_00725C70)
+    /* 14BED0 0024BD50 705C8424 */  addiu      $a0, $a0, %lo(ms_aRepeatSectors__6CWorld)
     /* 14BED4 0024BD54 40100500 */  sll        $v0, $a1, 1
     /* 14BED8 0024BD58 21284500 */  addu       $a1, $v0, $a1
     /* 14BEDC 0024BD5C 80280500 */  sll        $a1, $a1, 2

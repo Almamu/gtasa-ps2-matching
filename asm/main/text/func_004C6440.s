@@ -19,7 +19,7 @@ glabel func_004C6440
     /* 3C65D8 004C6458 20008290 */  lbu        $v0, 0x20($a0)
     /* 3C65DC 004C645C 67004010 */  beqz       $v0, .L004C65FC
     /* 3C65E0 004C6460 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3C65E4 004C6464 1073060C */  jal        func_0019CC40
+    /* 3C65E4 004C6464 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C65E8 004C6468 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C65EC 004C646C 04004014 */  bnez       $v0, .L004C6480
     /* 3C65F0 004C6470 00000000 */   nop
@@ -52,7 +52,7 @@ glabel func_004C6440
     /* 3C6650 004C64D0 48000010 */  b          .L004C65F4
     /* 3C6654 004C64D4 01000224 */   addiu     $v0, $zero, 0x1
   .L004C64D8:
-    /* 3C6658 004C64D8 1073060C */  jal        func_0019CC40
+    /* 3C6658 004C64D8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3C665C 004C64DC 00000000 */   nop
     /* 3C6660 004C64E0 43004010 */  beqz       $v0, .L004C65F0
     /* 3C6664 004C64E4 4000B127 */   addiu     $s1, $sp, 0x40
@@ -82,7 +82,7 @@ glabel func_004C6440
     /* 3C66C4 004C6544 04004010 */  beqz       $v0, .L004C6558
     /* 3C66C8 004C6548 00000000 */   nop
     /* 3C66CC 004C654C 1400248E */  lw         $a0, 0x14($s1)
-    /* 3C66D0 004C6550 74AE0B0C */  jal        func_002EB9D0
+    /* 3C66D0 004C6550 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3C66D4 004C6554 14002526 */   addiu     $a1, $s1, 0x14
   .L004C6558:
     /* 3C66D8 004C6558 1C00238E */  lw         $v1, 0x1C($s1)

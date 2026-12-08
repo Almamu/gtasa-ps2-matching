@@ -37,7 +37,7 @@ glabel func_00447E80
   .L00447EE0:
     /* 348060 00447EE0 2D204002 */  daddu      $a0, $s2, $zero
     /* 348064 00447EE4 C8001124 */  addiu      $s1, $zero, 0xC8
-    /* 348068 00447EE8 1073060C */  jal        func_0019CC40
+    /* 348068 00447EE8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 34806C 00447EEC 2D800000 */   daddu     $s0, $zero, $zero
     /* 348070 00447EF0 17004010 */  beqz       $v0, .L00447F50
     /* 348074 00447EF4 00000000 */   nop

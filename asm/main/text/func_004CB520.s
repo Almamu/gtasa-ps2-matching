@@ -25,7 +25,7 @@ glabel func_004CB520
     /* 3CB6D0 004CB550 00000000 */   nop
     /* 3CB6D4 004CB554 50480A0C */  jal        func_00292140
     /* 3CB6D8 004CB558 00000000 */   nop
-    /* 3CB6DC 004CB55C 3C410A0C */  jal        func_002904F0
+    /* 3CB6DC 004CB55C 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 3CB6E0 004CB560 2D204000 */   daddu     $a0, $v0, $zero
     /* 3CB6E4 004CB564 B041040C */  jal        func_001106C0
     /* 3CB6E8 004CB568 4000248E */   lw        $a0, 0x40($s1)
@@ -50,7 +50,7 @@ glabel func_004CB520
     /* 3CB728 004CB5A8 4000248E */   lw        $a0, 0x40($s1)
     /* 3CB72C 004CB5AC 400020AE */  sw         $zero, 0x40($s1)
   .L004CB5B0:
-    /* 3CB730 004CB5B0 3C35130C */  jal        func_004CD4F0
+    /* 3CB730 004CB5B0 3C35130C */  jal        StopJetPackEffect__18CTaskSimpleJetPackFv
     /* 3CB734 004CB5B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CB738 004CB5B8 6000248E */  lw         $a0, 0x60($s1)
     /* 3CB73C 004CB5BC 03008010 */  beqz       $a0, .L004CB5CC

@@ -14,7 +14,7 @@ glabel func_004E3CC0
     /* 3E3E44 004E3CC4 2000BFFF */  sd         $ra, 0x20($sp)
     /* 3E3E48 004E3CC8 1000B07F */  sq         $s0, 0x10($sp)
     /* 3E3E4C 004E3CCC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3E3E50 004E3CD0 D240150C */  jal        func_00550348
+    /* 3E3E50 004E3CD0 D240150C */  jal        rand
     /* 3E3E54 004E3CD4 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3E3E58 004E3CD8 00088244 */  mtc1       $v0, $f1
     /* 3E3E5C 004E3CDC 0800048E */  lw         $a0, 0x8($s0)

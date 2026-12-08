@@ -55,7 +55,7 @@ glabel func_00478220
     /* 378440 004782C0 0B000045 */  bc1f       .L004782F0
     /* 378444 004782C4 00000000 */   nop
   .L004782C8:
-    /* 378448 004782C8 1073060C */  jal        func_0019CC40
+    /* 378448 004782C8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 37844C 004782CC 2D204002 */   daddu     $a0, $s2, $zero
     /* 378450 004782D0 3B034010 */  beqz       $v0, .L00478FC0
     /* 378454 004782D4 00000000 */   nop
@@ -330,7 +330,7 @@ glabel func_00478220
     /* 378820 004786A0 0000A0FF */  sd         $zero, 0x0($sp)
     /* 378824 004786A4 00008244 */  mtc1       $v0, $f0
     /* 378828 004786A8 0800A0FF */  sd         $zero, 0x8($sp)
-    /* 37882C 004786AC 24080A0C */  jal        func_00282090
+    /* 37882C 004786AC 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 378830 004786B0 010B0046 */   sub.s     $f12, $f1, $f0
     /* 378834 004786B4 44024010 */  beqz       $v0, .L00478FC8
     /* 378838 004786B8 00000000 */   nop
@@ -531,7 +531,7 @@ glabel func_00478220
     /* 378B00 00478980 6401A2E7 */  swc1       $f2, 0x164($sp)
     /* 378B04 00478984 6001A0E7 */  swc1       $f0, 0x160($sp)
     /* 378B08 00478988 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 378B0C 0047898C 24080A0C */  jal        func_00282090
+    /* 378B0C 0047898C 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 378B10 00478990 0800A0FF */   sd        $zero, 0x8($sp)
     /* 378B14 00478994 2A004010 */  beqz       $v0, .L00478A40
     /* 378B18 00478998 00000000 */   nop
@@ -619,7 +619,7 @@ glabel func_00478220
     /* 378C40 00478AC0 4401A2E7 */  swc1       $f2, 0x144($sp)
     /* 378C44 00478AC4 4001A0E7 */  swc1       $f0, 0x140($sp)
     /* 378C48 00478AC8 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 378C4C 00478ACC 24080A0C */  jal        func_00282090
+    /* 378C4C 00478ACC 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 378C50 00478AD0 0800A0FF */   sd        $zero, 0x8($sp)
     /* 378C54 00478AD4 2A004010 */  beqz       $v0, .L00478B80
     /* 378C58 00478AD8 00000000 */   nop

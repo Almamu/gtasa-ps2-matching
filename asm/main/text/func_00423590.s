@@ -15,11 +15,11 @@ glabel func_00423590
     /* 323718 00423598 1000B17F */  sq         $s1, 0x10($sp)
     /* 32371C 0042359C 0000B07F */  sq         $s0, 0x0($sp)
     /* 323720 004235A0 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 323724 004235A4 1073060C */  jal        func_0019CC40
+    /* 323724 004235A4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 323728 004235A8 2D200002 */   daddu     $a0, $s0, $zero
     /* 32372C 004235AC 06004014 */  bnez       $v0, .L004235C8
     /* 323730 004235B0 64000424 */   addiu     $a0, $zero, 0x64
-    /* 323734 004235B4 8CB8060C */  jal        func_001AE230
+    /* 323734 004235B4 8CB8060C */  jal        IsSunbather__11CPopulationFi
     /* 323738 004235B8 22000486 */   lh        $a0, 0x22($s0)
     /* 32373C 004235BC 0C004010 */  beqz       $v0, .L004235F0
     /* 323740 004235C0 00000000 */   nop
@@ -66,11 +66,11 @@ glabel func_00423590
     /* 3237D8 00423658 2D884000 */  daddu      $s1, $v0, $zero
     /* 3237DC 0042365C 18002012 */  beqz       $s1, .L004236C0
     /* 3237E0 00423660 00000000 */   nop
-    /* 3237E4 00423664 503A120C */  jal        func_0048E940
+    /* 3237E4 00423664 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3237E8 00423668 08002426 */   addiu     $a0, $s1, 0x8
     /* 3237EC 0042366C 14004010 */  beqz       $v0, .L004236C0
     /* 3237F0 00423670 00000000 */   nop
-    /* 3237F4 00423674 503A120C */  jal        func_0048E940
+    /* 3237F4 00423674 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3237F8 00423678 08002426 */   addiu     $a0, $s1, 0x8
     /* 3237FC 0042367C B804428C */  lw         $v0, 0x4B8($v0)
     /* 323800 00423680 0F004010 */  beqz       $v0, .L004236C0
@@ -80,7 +80,7 @@ glabel func_00423590
     /* 323810 00423690 2D804000 */  daddu      $s0, $v0, $zero
     /* 323814 00423694 08000012 */  beqz       $s0, .L004236B8
     /* 323818 00423698 00000000 */   nop
-    /* 32381C 0042369C 503A120C */  jal        func_0048E940
+    /* 32381C 0042369C 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 323820 004236A0 08002426 */   addiu     $a0, $s1, 0x8
     /* 323824 004236A4 2D200002 */  daddu      $a0, $s0, $zero
     /* 323828 004236A8 2D280000 */  daddu      $a1, $zero, $zero
@@ -96,12 +96,12 @@ glabel func_00423590
     /* 323848 004236C8 1B006214 */  bne        $v1, $v0, .L00423738
     /* 32384C 004236CC 20000424 */   addiu     $a0, $zero, 0x20
     /* 323850 004236D0 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 323854 004236D4 E404120C */  jal        func_00481390
+    /* 323854 004236D4 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 323858 004236D8 84030524 */   addiu     $a1, $zero, 0x384
     /* 32385C 004236DC 15004010 */  beqz       $v0, .L00423734
     /* 323860 004236E0 00000000 */   nop
     /* 323864 004236E4 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 323868 004236E8 E404120C */  jal        func_00481390
+    /* 323868 004236E8 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 32386C 004236EC 84030524 */   addiu     $a1, $zero, 0x384
     /* 323870 004236F0 0C0042C4 */  lwc1       $f2, 0xC($v0)
     /* 323874 004236F4 3000A327 */  addiu      $v1, $sp, 0x30

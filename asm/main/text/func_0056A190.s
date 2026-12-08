@@ -20,7 +20,7 @@ glabel func_0056A190
     /* 46A32C 0056A1AC 04000012 */  beqz       $s0, .L0056A1C0
     /* 46A330 0056A1B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 46A334 0056A1B4 08002526 */  addiu      $a1, $s1, 0x8
-    /* 46A338 0056A1B8 74AE0B0C */  jal        func_002EB9D0
+    /* 46A338 0056A1B8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 46A33C 0056A1BC 080030AE */   sw        $s0, 0x8($s1)
   .L0056A1C0:
     /* 46A340 0056A1C0 2000BFDF */  ld         $ra, 0x20($sp)

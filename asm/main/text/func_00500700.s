@@ -133,7 +133,7 @@ glabel func_00500700
     /* 400A30 005008B0 00000000 */   nop
     /* 400A34 005008B4 00041036 */  ori        $s0, $s0, 0x400
   .L005008B8:
-    /* 400A38 005008B8 A0CD828F */  lw         $v0, %gp_rel(D_00667F90)($gp)
+    /* 400A38 005008B8 A0CD828F */  lw         $v0, %gp_rel(ms_iActiveSequence__14CTaskSequences)($gp)
     /* 400A3C 005008BC 02004004 */  bltz       $v0, .L005008C8
     /* 400A40 005008C0 2DB00000 */   daddu     $s6, $zero, $zero
     /* 400A44 005008C4 01001664 */  daddiu     $s6, $zero, 0x1

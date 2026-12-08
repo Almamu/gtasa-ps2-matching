@@ -45,7 +45,7 @@ glabel func_004FB030
     /* 3FB228 004FB0A8 49000010 */  b          .L004FB1D0
     /* 3FB22C 004FB0AC 2D180000 */   daddu     $v1, $zero, $zero
   .L004FB0B0:
-    /* 3FB230 004FB0B0 9877060C */  jal        func_0019DE60
+    /* 3FB230 004FB0B0 9877060C */  jal        IsAlive__4CPedCFv
     /* 3FB234 004FB0B4 2D206002 */   daddu     $a0, $s3, $zero
     /* 3FB238 004FB0B8 03004014 */  bnez       $v0, .L004FB0C8
     /* 3FB23C 004FB0BC 2D180000 */   daddu     $v1, $zero, $zero
@@ -175,7 +175,7 @@ glabel func_004FB030
     /* 3FB3FC 004FB27C B800A0E7 */  swc1       $f0, 0xB8($sp)
   .L004FB280:
     /* 3FB400 004FB280 01008526 */  addiu      $a1, $s4, 0x1
-    /* 3FB404 004FB284 C084100C */  jal        func_00421300
+    /* 3FB404 004FB284 C084100C */  jal        GetTaskAtSlot__20CTaskSimpleIKManagerFi
     /* 3FB408 004FB288 2D200002 */   daddu     $a0, $s0, $zero
     /* 3FB40C 004FB28C 0A004010 */  beqz       $v0, .L004FB2B8
     /* 3FB410 004FB290 2D28A002 */   daddu     $a1, $s5, $zero
@@ -204,7 +204,7 @@ glabel func_004FB030
   .L004FB2E8:
     /* 3FB468 004FB2E8 01008626 */  addiu      $a2, $s4, 0x1
     /* 3FB46C 004FB2EC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3FB470 004FB2F0 A884100C */  jal        func_004212A0
+    /* 3FB470 004FB2F0 A884100C */  jal        AddIKChainTask__20CTaskSimpleIKManagerFP18CTaskSimpleIKChaini
     /* 3FB474 004FB2F4 2D284000 */   daddu     $a1, $v0, $zero
   .L004FB2F8:
     /* 3FB478 004FB2F8 9000BFDF */  ld         $ra, 0x90($sp)

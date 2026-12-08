@@ -32,7 +32,7 @@ glabel func_00273940
     /* 173B08 00273988 00000000 */   nop
   .L0027398C:
     /* 173B0C 0027398C 000080C4 */  lwc1       $f0, 0x0($a0)
-    /* 173B10 00273990 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 173B10 00273990 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 173B14 00273994 FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 173B18 00273998 07000046 */  neg.s      $f0, $f0
     /* 173B1C 0027399C 2A084100 */  slt        $at, $v0, $at
@@ -69,12 +69,12 @@ glabel func_00273940
     /* 173B98 00273A18 9400A0E7 */   swc1      $f0, 0x94($sp)
     /* 173B9C 00273A1C 01004224 */  addiu      $v0, $v0, 0x1
     /* 173BA0 00273A20 05000010 */  b          .L00273A38
-    /* 173BA4 00273A24 BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 173BA4 00273A24 BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00273A28:
-    /* 173BA8 00273A28 F4100A0C */  jal        func_002843D0
+    /* 173BA8 00273A28 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 173BAC 00273A2C 00000000 */   nop
     /* 173BB0 00273A30 01000224 */  addiu      $v0, $zero, 0x1
-    /* 173BB4 00273A34 BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 173BB4 00273A34 BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00273A38:
     /* 173BB8 00273A38 05000016 */  bnez       $s0, .L00273A50
     /* 173BBC 00273A3C 7000013C */   lui       $at, %hi(D_006FEF84)

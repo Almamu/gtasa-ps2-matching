@@ -14,7 +14,7 @@ glabel func_0010E800
     /* E984 0010E804 2000BFFF */  sd         $ra, 0x20($sp)
     /* E988 0010E808 1000B17F */  sq         $s1, 0x10($sp)
     /* E98C 0010E80C 0000B07F */  sq         $s0, 0x0($sp)
-    /* E990 0010E810 C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* E990 0010E810 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* E994 0010E814 21108200 */  addu       $v0, $a0, $v0
     /* E998 0010E818 0000508C */  lw         $s0, 0x0($v0)
     /* E99C 0010E81C 0A000012 */  beqz       $s0, .L0010E848
@@ -24,7 +24,7 @@ glabel func_0010E800
     /* E9AC 0010E82C 2D200002 */  daddu      $a0, $s0, $zero
     /* E9B0 0010E830 C02B040C */  jal        func_0010AF00
     /* E9B4 0010E834 01000524 */   addiu     $a1, $zero, 0x1
-    /* E9B8 0010E838 C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* E9B8 0010E838 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* E9BC 0010E83C 21102202 */  addu       $v0, $s1, $v0
     /* E9C0 0010E840 000040AC */  sw         $zero, 0x0($v0)
     /* E9C4 0010E844 00000000 */  nop

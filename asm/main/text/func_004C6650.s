@@ -39,8 +39,8 @@ glabel func_004C6650
     /* 3C6830 004C66B0 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 3C6834 004C66B4 1400658E */  lw         $a1, 0x14($s3)
     /* 3C6838 004C66B8 00188244 */  mtc1       $v0, $f3
-    /* 3C683C 004C66BC 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 3C6840 004C66C0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3C683C 004C66BC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 3C6840 004C66C0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3C6844 004C66C4 80100400 */  sll        $v0, $a0, 2
     /* 3C6848 004C66C8 21106200 */  addu       $v0, $v1, $v0
     /* 3C684C 004C66CC 0000428C */  lw         $v0, 0x0($v0)
@@ -84,7 +84,7 @@ glabel func_004C6650
     /* 3C68DC 004C675C 300041C4 */  lwc1       $f1, 0x30($v0)
     /* 3C68E0 004C6760 40600146 */  add.s      $f1, $f12, $f1
     /* 3C68E4 004C6764 00000146 */  add.s      $f0, $f0, $f1
-    /* 3C68E8 004C6768 9C210A0C */  jal        func_00288670
+    /* 3C68E8 004C6768 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 3C68EC 004C676C 000020E6 */   swc1      $f0, 0x0($s1)
     /* 3C68F0 004C6770 2B100200 */  sltu       $v0, $zero, $v0
     /* 3C68F4 004C6774 220082A2 */  sb         $v0, 0x22($s4)

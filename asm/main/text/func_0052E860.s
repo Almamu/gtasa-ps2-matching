@@ -13,7 +13,7 @@ glabel func_0052E860
     /* 42E9E0 0052E860 FF008730 */  andi       $a3, $a0, 0xFF
     /* 42E9E4 0052E864 FF00A330 */  andi       $v1, $a1, 0xFF
     /* 42E9E8 0052E868 80280700 */  sll        $a1, $a3, 2
-    /* 42E9EC 0052E86C 58178427 */  addiu      $a0, $gp, %gp_rel(D_0066C948)
+    /* 42E9EC 0052E86C 58178427 */  addiu      $a0, $gp, %gp_rel(MenuNumber)
     /* 42E9F0 0052E870 21408500 */  addu       $t0, $a0, $a1
     /* 42E9F4 0052E874 0000048D */  lw         $a0, 0x0($t0)
     /* 42E9F8 0052E878 21186400 */  addu       $v1, $v1, $a0
@@ -49,7 +49,7 @@ glabel func_0052E860
     /* 42EA64 0052E8E4 00000000 */   nop
   .L0052E8E8:
     /* 42EA68 0052E8E8 80200700 */  sll        $a0, $a3, 2
-    /* 42EA6C 0052E8EC 58178327 */  addiu      $v1, $gp, %gp_rel(D_0066C948)
+    /* 42EA6C 0052E8EC 58178327 */  addiu      $v1, $gp, %gp_rel(MenuNumber)
     /* 42EA70 0052E8F0 21386400 */  addu       $a3, $v1, $a0
     /* 42EA74 0052E8F4 0000E38C */  lw         $v1, 0x0($a3)
     /* 42EA78 0052E8F8 15046480 */  lb         $a0, 0x415($v1)

@@ -45,7 +45,7 @@ glabel func_0016C9F0
     /* 6CBF0 0016CA70 6804648E */  lw         $a0, 0x468($s3)
     /* 6CBF4 0016CA74 08008010 */  beqz       $a0, .L0016CA98
     /* 6CBF8 0016CA78 00000000 */   nop
-    /* 6CBFC 0016CA7C 1073060C */  jal        func_0019CC40
+    /* 6CBFC 0016CA7C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 6CC00 0016CA80 00000000 */   nop
     /* 6CC04 0016CA84 04004010 */  beqz       $v0, .L0016CA98
     /* 6CC08 0016CA88 00000000 */   nop
@@ -70,10 +70,10 @@ glabel func_0016C9F0
     /* 6CC50 0016CAD0 7C00013C */  lui        $at, %hi(D_007C3D14)
     /* 6CC54 0016CAD4 143D20C4 */  lwc1       $f0, %lo(D_007C3D14)($at)
     /* 6CC58 0016CAD8 02310446 */  mul.s      $f4, $f6, $f4
-    /* 6CC5C 0016CADC 7C00013C */  lui        $at, %hi(D_007C3D10)
+    /* 6CC5C 0016CADC 7C00013C */  lui        $at, %hi(WindDir__8CWeather)
     /* 6CC60 0016CAE0 4806A4E7 */  swc1       $f4, 0x648($sp)
     /* 6CC64 0016CAE4 02310046 */  mul.s      $f4, $f6, $f0
-    /* 6CC68 0016CAE8 103D22C4 */  lwc1       $f2, %lo(D_007C3D10)($at)
+    /* 6CC68 0016CAE8 103D22C4 */  lwc1       $f2, %lo(WindDir__8CWeather)($at)
     /* 6CC6C 0016CAEC 4806A0C7 */  lwc1       $f0, 0x648($sp)
     /* 6CC70 0016CAF0 4406A4E7 */  swc1       $f4, 0x644($sp)
     /* 6CC74 0016CAF4 82310246 */  mul.s      $f6, $f6, $f2
@@ -524,7 +524,7 @@ glabel func_0016C9F0
   .L0016D1AC:
     /* 6D32C 0016D1AC 06A30046 */  mov.s      $f12, $f20
   .L0016D1B0:
-    /* 6D330 0016D1B0 0AED140C */  jal        func_0053B428
+    /* 6D330 0016D1B0 0AED140C */  jal        atan2f
     /* 6D334 0016D1B4 46AB0046 */   mov.s     $f13, $f21
     /* 6D338 0016D1B8 E08581C7 */  lwc1       $f1, %gp_rel(D_006637D0)($gp)
     /* 6D33C 0016D1BC 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -1249,7 +1249,7 @@ glabel func_0016C9F0
     /* 6DDEC 0016DC6C D404A0AF */  sw         $zero, 0x4D4($sp)
     /* 6DDF0 0016DC70 E004A427 */  addiu      $a0, $sp, 0x4E0
     /* 6DDF4 0016DC74 1400628E */  lw         $v0, 0x14($s3)
-    /* 6DDF8 0016DC78 1840040C */  jal        func_00110060
+    /* 6DDF8 0016DC78 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 6DDFC 0016DC7C 10004524 */   addiu     $a1, $v0, 0x10
     /* 6DE00 0016DC80 E004A3C7 */  lwc1       $f3, 0x4E0($sp)
     /* 6DE04 0016DC84 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -2500,10 +2500,10 @@ glabel func_0016C9F0
     /* 6F038 0016EEB8 7C00013C */  lui        $at, %hi(D_007C3D14)
     /* 6F03C 0016EEBC 143D20C4 */  lwc1       $f0, %lo(D_007C3D14)($at)
     /* 6F040 0016EEC0 02310446 */  mul.s      $f4, $f6, $f4
-    /* 6F044 0016EEC4 7C00013C */  lui        $at, %hi(D_007C3D10)
+    /* 6F044 0016EEC4 7C00013C */  lui        $at, %hi(WindDir__8CWeather)
     /* 6F048 0016EEC8 3803A4E7 */  swc1       $f4, 0x338($sp)
     /* 6F04C 0016EECC 02310046 */  mul.s      $f4, $f6, $f0
-    /* 6F050 0016EED0 103D22C4 */  lwc1       $f2, %lo(D_007C3D10)($at)
+    /* 6F050 0016EED0 103D22C4 */  lwc1       $f2, %lo(WindDir__8CWeather)($at)
     /* 6F054 0016EED4 3803A0C7 */  lwc1       $f0, 0x338($sp)
     /* 6F058 0016EED8 3403A4E7 */  swc1       $f4, 0x334($sp)
     /* 6F05C 0016EEDC 82310246 */  mul.s      $f6, $f6, $f2

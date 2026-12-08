@@ -244,7 +244,7 @@ glabel func_00476AC0
     /* 376FA0 00476E20 2D300000 */  daddu      $a2, $zero, $zero
     /* 376FA4 00476E24 2D380000 */  daddu      $a3, $zero, $zero
     /* 376FA8 00476E28 2D400000 */  daddu      $t0, $zero, $zero
-    /* 376FAC 00476E2C 48B00B0C */  jal        func_002EC120
+    /* 376FAC 00476E2C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 376FB0 00476E30 2D480000 */   daddu     $t1, $zero, $zero
     /* 376FB4 00476E34 00000000 */  nop
   .L00476E38:

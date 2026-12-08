@@ -11,7 +11,7 @@ nonmatching func_0041F230, 0xC
 
 glabel func_0041F230
     /* 31F3B0 0041F230 0C008624 */  addiu      $a2, $a0, 0xC
-    /* 31F3B4 0041F234 907C1008 */  j          func_0041F240
+    /* 31F3B4 0041F234 907C1008 */  j          CreateNextSubTask__20CTaskComplexSequenceFP4CPedRiRi
     /* 31F3B8 0041F238 34008724 */   addiu     $a3, $a0, 0x34
 endlabel func_0041F230
     /* 31F3BC 0041F23C 00000000 */  nop

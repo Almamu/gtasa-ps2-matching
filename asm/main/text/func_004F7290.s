@@ -62,7 +62,7 @@ glabel func_004F7290
     /* 3F74C4 004F7344 04004010 */  beqz       $v0, .L004F7358
     /* 3F74C8 004F7348 4000A627 */   addiu     $a2, $sp, 0x40
     /* 3F74CC 004F734C 0400C48C */  lw         $a0, 0x4($a2)
-    /* 3F74D0 004F7350 74AE0B0C */  jal        func_002EB9D0
+    /* 3F74D0 004F7350 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3F74D4 004F7354 0400C524 */   addiu     $a1, $a2, 0x4
   .L004F7358:
     /* 3F74D8 004F7358 4000A427 */  addiu      $a0, $sp, 0x40

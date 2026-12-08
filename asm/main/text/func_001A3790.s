@@ -23,7 +23,7 @@ glabel func_001A3790
     /* A3938 001A37B8 E0054424 */  addiu      $a0, $v0, 0x5E0
     /* A393C 001A37BC 03008010 */  beqz       $a0, .L001A37CC
     /* A3940 001A37C0 2D80A000 */   daddu     $s0, $a1, $zero
-    /* A3944 001A37C4 3CFC040C */  jal        func_0013F0F0
+    /* A3944 001A37C4 3CFC040C */  jal        StopWeaponEffect__7CWeaponFv
     /* A3948 001A37C8 00000000 */   nop
   .L001A37CC:
     /* A394C 001A37CC 6805238E */  lw         $v1, 0x568($s1)

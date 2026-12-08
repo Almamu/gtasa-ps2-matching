@@ -30,9 +30,9 @@ glabel func_00474350
     /* 374510 00474390 13004010 */  beqz       $v0, .L004743E0
     /* 374514 00474394 2D202002 */   daddu     $a0, $s1, $zero
     /* 374518 00474398 2C00258E */  lw         $a1, 0x2C($s1)
-    /* 37451C 0047439C 6700023C */  lui        $v0, %hi(D_00677EB0)
+    /* 37451C 0047439C 6700023C */  lui        $v0, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 374520 004743A0 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
-    /* 374524 004743A4 B07E4224 */  addiu      $v0, $v0, %lo(D_00677EB0)
+    /* 374524 004743A4 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 374528 004743A8 80200500 */  sll        $a0, $a1, 2
     /* 37452C 004743AC 21208500 */  addu       $a0, $a0, $a1
     /* 374530 004743B0 80200400 */  sll        $a0, $a0, 2
@@ -44,7 +44,7 @@ glabel func_00474350
     /* 374548 004743C8 1F004224 */  addiu      $v0, $v0, 0x1F
     /* 37454C 004743CC 43210200 */  sra        $a0, $v0, 5
   .L004743D0:
-    /* 374550 004743D0 1028040C */  jal        func_0010A040
+    /* 374550 004743D0 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 374554 004743D4 00000000 */   nop
     /* 374558 004743D8 300020A2 */  sb         $zero, 0x30($s1)
     /* 37455C 004743DC 2D202002 */  daddu      $a0, $s1, $zero

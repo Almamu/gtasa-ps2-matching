@@ -116,7 +116,7 @@ glabel func_00453A10
     /* 353D1C 00453B9C 2C0062AE */  sw         $v0, 0x2C($s3)
     /* 353D20 00453BA0 FFFF0234 */  ori        $v0, $zero, 0xFFFF
     /* 353D24 00453BA4 340062A6 */  sh         $v0, 0x34($s3)
-    /* 353D28 00453BA8 E8038397 */  lhu        $v1, %gp_rel(D_0066B5D8)($gp)
+    /* 353D28 00453BA8 E8038397 */  lhu        $v1, %gp_rel(EmptyNodeAddress)($gp)
     /* 353D2C 00453BAC 2D106002 */  daddu      $v0, $s3, $zero
     /* 353D30 00453BB0 280063A6 */  sh         $v1, 0x28($s3)
     /* 353D34 00453BB4 EA038397 */  lhu        $v1, %gp_rel(D_0066B5DA)($gp)

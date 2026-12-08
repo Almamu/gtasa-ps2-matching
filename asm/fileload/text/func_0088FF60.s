@@ -42,7 +42,7 @@ glabel func_0088FF60
     /* 2654 0088FFD4 9C00A227 */  addiu      $v0, $sp, 0x9C
     /* 2658 0088FFD8 2800A2FF */  sd         $v0, 0x28($sp)
     /* 265C 0088FFDC B000A227 */  addiu      $v0, $sp, 0xB0
-    /* 2660 0088FFE0 2A44150C */  jal        func_005510A8
+    /* 2660 0088FFE0 2A44150C */  jal        sscanf
     /* 2664 0088FFE4 3000A2FF */   sd        $v0, 0x30($sp)
     /* 2668 0088FFE8 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 266C 0088FFEC 36004216 */  bne        $s2, $v0, .L008900C8
@@ -84,7 +84,7 @@ glabel func_0088FF60
     /* 26F4 00890074 2B500200 */  sltu       $t2, $zero, $v0
     /* 26F8 00890078 2D282002 */  daddu      $a1, $s1, $zero
     /* 26FC 0089007C 04008230 */  andi       $v0, $a0, 0x4
-    /* 2700 00890080 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 2700 00890080 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 2704 00890084 2B580200 */  sltu       $t3, $zero, $v0
     /* 2708 00890088 0000A6FF */  sd         $a2, 0x0($sp)
     /* 270C 0089008C 0800A3FF */  sd         $v1, 0x8($sp)
@@ -99,7 +99,7 @@ glabel func_0088FF60
     /* 2730 008900B0 BC00A983 */  lb         $t1, 0xBC($sp)
     /* 2734 008900B4 C800A78F */  lw         $a3, 0xC8($sp)
     /* 2738 008900B8 B8A9070C */  jal        func_001EA6E0
-    /* 273C 008900BC 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 273C 008900BC 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 2740 008900C0 3B000010 */  b          .L008901B0
     /* 2744 008900C4 00000000 */   nop
   .L008900C8:
@@ -143,7 +143,7 @@ glabel func_0088FF60
     /* 27D4 00890154 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 27D8 00890158 02008230 */  andi       $v0, $a0, 0x2
     /* 27DC 0089015C 3F340600 */  dsra32     $a2, $a2, 16
-    /* 27E0 00890160 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* 27E0 00890160 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 27E4 00890164 2B100200 */  sltu       $v0, $zero, $v0
     /* 27E8 00890168 0000A8FF */  sd         $t0, 0x0($sp)
     /* 27EC 0089016C BC00A883 */  lb         $t0, 0xBC($sp)
@@ -161,7 +161,7 @@ glabel func_0088FF60
     /* 281C 0089019C A000ACC7 */  lwc1       $f12, 0xA0($sp)
     /* 2820 008901A0 C800A883 */  lb         $t0, 0xC8($sp)
     /* 2824 008901A4 ACA9070C */  jal        func_001EA6B0
-    /* 2828 008901A8 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* 2828 008901A8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 282C 008901AC 00000000 */  nop
   .L008901B0:
     /* 2830 008901B0 8000BFDF */  ld         $ra, 0x80($sp)

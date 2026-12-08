@@ -11,9 +11,9 @@ nonmatching func_002D3370, 0x70
 
 glabel func_002D3370
     /* 1D34F0 002D3370 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 1D34F4 002D3374 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1D34F4 002D3374 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1D34F8 002D3378 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1D34FC 002D337C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1D34FC 002D337C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1D3500 002D3380 0000B07F */  sq         $s0, 0x0($sp)
     /* 1D3504 002D3384 3404160C */  jal        func_005810D0
     /* 1D3508 002D3388 01001064 */   daddiu    $s0, $zero, 0x1

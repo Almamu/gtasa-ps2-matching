@@ -15,7 +15,7 @@ glabel func_004F5700
     /* 3F5888 004F5708 2000B27F */  sq         $s2, 0x20($sp)
     /* 3F588C 004F570C 6000A327 */  addiu      $v1, $sp, 0x60
     /* 3F5890 004F5710 1000B17F */  sq         $s1, 0x10($sp)
-    /* 3F5894 004F5714 8600013C */  lui        $at, %hi(D_0085EA70)
+    /* 3F5894 004F5714 8600013C */  lui        $at, %hi(m_Peds__10CFormation)
     /* 3F5898 004F5718 0000B07F */  sq         $s0, 0x0($sp)
     /* 3F589C 004F571C 04008724 */  addiu      $a3, $a0, 0x4
     /* 3F58A0 004F5720 0000A2C4 */  lwc1       $f2, 0x0($a1)
@@ -27,7 +27,7 @@ glabel func_004F5700
     /* 3F58B8 004F5738 040061E4 */  swc1       $f1, 0x4($v1)
     /* 3F58BC 004F573C 080060E4 */  swc1       $f0, 0x8($v1)
     /* 3F58C0 004F5740 0000838C */  lw         $v1, 0x0($a0)
-    /* 3F58C4 004F5744 70EA23AC */  sw         $v1, %lo(D_0085EA70)($at)
+    /* 3F58C4 004F5744 70EA23AC */  sw         $v1, %lo(m_Peds__10CFormation)($at)
   .L004F5748:
     /* 3F58C8 004F5748 0000E48C */  lw         $a0, 0x0($a3)
     /* 3F58CC 004F574C FFFFA524 */  addiu      $a1, $a1, -0x1
@@ -37,15 +37,15 @@ glabel func_004F5700
     /* 3F58DC 004F575C 0400C3AC */  sw         $v1, 0x4($a2)
     /* 3F58E0 004F5760 F9FFA01C */  bgtz       $a1, .L004F5748
     /* 3F58E4 004F5764 0800C624 */   addiu     $a2, $a2, 0x8
-    /* 3F58E8 004F5768 8600013C */  lui        $at, %hi(D_0085EA70)
-    /* 3F58EC 004F576C 70EA238C */  lw         $v1, %lo(D_0085EA70)($at)
+    /* 3F58E8 004F5768 8600013C */  lui        $at, %hi(m_Peds__10CFormation)
+    /* 3F58EC 004F576C 70EA238C */  lw         $v1, %lo(m_Peds__10CFormation)($at)
     /* 3F58F0 004F5770 A7006010 */  beqz       $v1, .L004F5A10
     /* 3F58F4 004F5774 00000000 */   nop
-    /* 3F58F8 004F5778 8600043C */  lui        $a0, %hi(D_0085EAF0)
+    /* 3F58F8 004F5778 8600043C */  lui        $a0, %hi(m_aFinalPedLinkToDestinations__10CFormation)
     /* 3F58FC 004F577C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3F5900 004F5780 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 3F5904 004F5784 06000010 */  b          .L004F57A0
-    /* 3F5908 004F5788 F0EA8424 */   addiu     $a0, $a0, %lo(D_0085EAF0)
+    /* 3F5908 004F5788 F0EA8424 */   addiu     $a0, $a0, %lo(m_aFinalPedLinkToDestinations__10CFormation)
     /* 3F590C 004F578C 00000000 */  nop
   .L004F5790:
     /* 3F5910 004F5790 80180600 */  sll        $v1, $a2, 2
@@ -66,7 +66,7 @@ glabel func_004F5700
     /* 3F5948 004F57C8 8600043C */  lui        $a0, %hi(D_0085EA74)
     /* 3F594C 004F57CC 2D700000 */  daddu      $t6, $zero, $zero
     /* 3F5950 004F57D0 BCE80825 */  addiu      $t0, $t0, %lo(D_0085E8BC)
-    /* 3F5954 004F57D4 8600033C */  lui        $v1, %hi(D_0085EAF0)
+    /* 3F5954 004F57D4 8600033C */  lui        $v1, %hi(m_aFinalPedLinkToDestinations__10CFormation)
     /* 3F5958 004F57D8 B8E8E724 */  addiu      $a3, $a3, %lo(D_0085E8B8)
     /* 3F595C 004F57DC B4E8C624 */  addiu      $a2, $a2, %lo(D_0085E8B4)
     /* 3F5960 004F57E0 5000AB27 */  addiu      $t3, $sp, 0x50
@@ -74,13 +74,13 @@ glabel func_004F5700
     /* 3F5968 004F57E8 4000AA27 */  addiu      $t2, $sp, 0x40
     /* 3F596C 004F57EC 74EA8424 */  addiu      $a0, $a0, %lo(D_0085EA74)
     /* 3F5970 004F57F0 81000010 */  b          .L004F59F8
-    /* 3F5974 004F57F4 F0EA6324 */   addiu     $v1, $v1, %lo(D_0085EAF0)
+    /* 3F5974 004F57F4 F0EA6324 */   addiu     $v1, $v1, %lo(m_aFinalPedLinkToDestinations__10CFormation)
   .L004F57F8:
     /* 3F5978 004F57F8 40600E00 */  sll        $t4, $t6, 1
     /* 3F597C 004F57FC 21608E01 */  addu       $t4, $t4, $t6
-    /* 3F5980 004F5800 8600013C */  lui        $at, %hi(D_0085EA70)
+    /* 3F5980 004F5800 8600013C */  lui        $at, %hi(m_Peds__10CFormation)
     /* 3F5984 004F5804 80780C00 */  sll        $t7, $t4, 2
-    /* 3F5988 004F5808 70EA388C */  lw         $t8, %lo(D_0085EA70)($at)
+    /* 3F5988 004F5808 70EA388C */  lw         $t8, %lo(m_Peds__10CFormation)($at)
     /* 3F598C 004F580C 21600F01 */  addu       $t4, $t0, $t7
     /* 3F5990 004F5810 2168EF00 */  addu       $t5, $a3, $t7
     /* 3F5994 004F5814 000085C5 */  lwc1       $f5, 0x0($t4)

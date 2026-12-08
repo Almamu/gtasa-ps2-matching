@@ -17,7 +17,7 @@ glabel func_003AE7E0
     /* 2AE970 003AE7F0 1803838C */  lw         $v1, 0x318($a0)
     /* 2AE974 003AE7F4 04006010 */  beqz       $v1, .L003AE808
     /* 2AE978 003AE7F8 2D808000 */   daddu     $s0, $a0, $zero
-    /* 2AE97C 003AE7FC BCBB0E0C */  jal        func_003AEEF0
+    /* 2AE97C 003AE7FC BCBB0E0C */  jal        ReleasePickedUpObject__5CRopeFv
     /* 2AE980 003AE800 00000000 */   nop
     /* 2AE984 003AE804 00000000 */  nop
   .L003AE808:

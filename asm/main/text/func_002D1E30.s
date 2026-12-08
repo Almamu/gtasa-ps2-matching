@@ -22,19 +22,19 @@ glabel func_002D1E30
     /* 1D1FD4 002D1E54 D00D838F */  lw         $v1, %gp_rel(D_0066BFC0)($gp)
     /* 1D1FD8 002D1E58 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1D1FDC 002D1E5C 00688244 */  mtc1       $v0, $f13
-    /* 1D1FE0 002D1E60 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1D1FE0 002D1E60 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1D1FE4 002D1E64 00608044 */  mtc1       $zero, $f12
-    /* 1D1FE8 002D1E68 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 1D1FE8 002D1E68 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1D1FEC 002D1E6C 2B000524 */  addiu      $a1, $zero, 0x2B
     /* 1D1FF0 002D1E70 FFFF6224 */  addiu      $v0, $v1, -0x1
-    /* 1D1FF4 002D1E74 9C03160C */  jal        func_00580E70
+    /* 1D1FF4 002D1E74 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1D1FF8 002D1E78 D00D82AF */   sw        $v0, %gp_rel(D_0066BFC0)($gp)
     /* 1D1FFC 002D1E7C 00000000 */  nop
   .L002D1E80:
     /* 1D2000 002D1E80 22000586 */  lh         $a1, 0x22($s0)
-    /* 1D2004 002D1E84 8000033C */  lui        $v1, %hi(D_008015E0)
+    /* 1D2004 002D1E84 8000033C */  lui        $v1, %hi(RegisteredKills__7CDarkel)
     /* 1D2008 002D1E88 40101100 */  sll        $v0, $s1, 1
-    /* 1D200C 002D1E8C E0156324 */  addiu      $v1, $v1, %lo(D_008015E0)
+    /* 1D200C 002D1E8C E0156324 */  addiu      $v1, $v1, %lo(RegisteredKills__7CDarkel)
     /* 1D2010 002D1E90 2D200002 */  daddu      $a0, $s0, $zero
     /* 1D2014 002D1E94 80280500 */  sll        $a1, $a1, 2
     /* 1D2018 002D1E98 21186500 */  addu       $v1, $v1, $a1
@@ -79,7 +79,7 @@ glabel func_002D1E30
     /* 1D20A8 002D1F28 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D20AC 002D1F2C 7C000424 */   addiu     $a0, $zero, 0x7C
   .L002D1F30:
-    /* 1D20B0 002D1F30 B80D8497 */  lhu        $a0, %gp_rel(D_0066BFA8)($gp)
+    /* 1D20B0 002D1F30 B80D8497 */  lhu        $a0, %gp_rel(Status__7CDarkel)($gp)
     /* 1D20B4 002D1F34 01000324 */  addiu      $v1, $zero, 0x1
     /* 1D20B8 002D1F38 03008310 */  beq        $a0, $v1, .L002D1F48
     /* 1D20BC 002D1F3C 04000324 */   addiu     $v1, $zero, 0x4

@@ -29,7 +29,7 @@ glabel func_00240DB0
     /* 140F70 00240DF0 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 140F74 00240DF4 6000053C */  lui        $a1, %hi(D_005FA1B8)
     /* 140F78 00240DF8 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 140F7C 00240DFC 0444150C */  jal        func_00551010
+    /* 140F7C 00240DFC 0444150C */  jal        sprintf
     /* 140F80 00240E00 B8A1A524 */   addiu     $a1, $a1, %lo(D_005FA1B8)
     /* 140F84 00240E04 7000053C */  lui        $a1, %hi(D_006FF700)
     /* 140F88 00240E08 2D200000 */  daddu      $a0, $zero, $zero
@@ -57,7 +57,7 @@ glabel func_00240DB0
     /* 140FDC 00240E5C 2D480000 */  daddu      $t1, $zero, $zero
     /* 140FE0 00240E60 9643023C */  lui        $v0, (0x43960000 >> 16)
     /* 140FE4 00240E64 00708244 */  mtc1       $v0, $f14
-    /* 140FE8 00240E68 1CB0140C */  jal        func_0052C070
+    /* 140FE8 00240E68 1CB0140C */  jal        CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
     /* 140FEC 00240E6C 02001164 */   daddiu    $s1, $zero, 0x2
     /* 140FF0 00240E70 0000A0FF */  sd         $zero, 0x0($sp)
     /* 140FF4 00240E74 FF005030 */  andi       $s0, $v0, 0xFF
@@ -116,15 +116,15 @@ glabel func_00240DB0
     /* 1410C4 00240F44 01000724 */   addiu     $a3, $zero, 0x1
     /* 1410C8 00240F48 8C1E090C */  jal        func_00247A30
     /* 1410CC 00240F4C 00000000 */   nop
-    /* 1410D0 00240F50 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1410D0 00240F50 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1410D4 00240F54 0C02160C */  jal        func_00580830
-    /* 1410D8 00240F58 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1410D8 00240F58 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1410DC 00240F5C 2D204002 */  daddu      $a0, $s2, $zero
     /* 1410E0 00240F60 4C04090C */  jal        func_00241130
     /* 1410E4 00240F64 2D280000 */   daddu     $a1, $zero, $zero
     /* 1410E8 00240F68 32004014 */  bnez       $v0, .L00241034
     /* 1410EC 00240F6C 9DFF0424 */   addiu     $a0, $zero, -0x63
-    /* 1410F0 00240F70 38B1140C */  jal        func_0052C4E0
+    /* 1410F0 00240F70 38B1140C */  jal        Process__11CMenuSystemFSc
     /* 1410F4 00240F74 00000000 */   nop
     /* 1410F8 00240F78 2D204002 */  daddu      $a0, $s2, $zero
     /* 1410FC 00240F7C 2D280000 */  daddu      $a1, $zero, $zero
@@ -138,7 +138,7 @@ glabel func_00240DB0
     /* 14111C 00240F9C 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 141120 00240FA0 6000053C */  lui        $a1, %hi(D_005FA1C8)
     /* 141124 00240FA4 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 141128 00240FA8 0444150C */  jal        func_00551010
+    /* 141128 00240FA8 0444150C */  jal        sprintf
     /* 14112C 00240FAC C8A1A524 */   addiu     $a1, $a1, %lo(D_005FA1C8)
     /* 141130 00240FB0 7000053C */  lui        $a1, %hi(D_006FF700)
     /* 141134 00240FB4 2D200000 */  daddu      $a0, $zero, $zero
@@ -155,7 +155,7 @@ glabel func_00240DB0
     /* 14115C 00240FDC 01000224 */  addiu      $v0, $zero, 0x1
     /* 141160 00240FE0 14006210 */  beq        $v1, $v0, .L00241034
     /* 141164 00240FE4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 141168 00240FE8 80B1140C */  jal        func_0052C600
+    /* 141168 00240FE8 80B1140C */  jal        CheckForAccept__11CMenuSystemFUc
     /* 14116C 00240FEC 00000000 */   nop
     /* 141170 00240FF0 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 141174 00240FF4 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -188,7 +188,7 @@ glabel func_00240DB0
     /* 1411D0 00241050 2D200000 */   daddu     $a0, $zero, $zero
     /* 1411D4 00241054 74EE090C */  jal        func_0027B9D0
     /* 1411D8 00241058 00000000 */   nop
-    /* 1411DC 0024105C 0CB1140C */  jal        func_0052C430
+    /* 1411DC 0024105C 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 1411E0 00241060 2D200002 */   daddu     $a0, $s0, $zero
     /* 1411E4 00241064 E41A0F0C */  jal        func_003C6B90
     /* 1411E8 00241068 00000000 */   nop

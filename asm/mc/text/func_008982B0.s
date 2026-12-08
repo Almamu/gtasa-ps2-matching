@@ -11,7 +11,7 @@ nonmatching func_008982B0, 0x148
 
 glabel func_008982B0
     /* A930 008982B0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* A934 008982B4 34148427 */  addiu      $a0, $gp, %gp_rel(D_0066C624)
+    /* A934 008982B4 34148427 */  addiu      $a0, $gp, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)
     /* A938 008982B8 3000BFFF */  sd         $ra, 0x30($sp)
     /* A93C 008982BC 04000524 */  addiu      $a1, $zero, 0x4
     /* A940 008982C0 2000B27F */  sq         $s2, 0x20($sp)
@@ -22,8 +22,8 @@ glabel func_008982B0
     /* A954 008982D4 2A080200 */  slt        $at, $zero, $v0
     /* A958 008982D8 0F002010 */  beqz       $at, .L00898318
     /* A95C 008982DC 2D880000 */   daddu     $s1, $zero, $zero
-    /* A960 008982E0 8500103C */  lui        $s0, %hi(D_008566A0)
-    /* A964 008982E4 A0661026 */  addiu      $s0, $s0, %lo(D_008566A0)
+    /* A960 008982E0 8500103C */  lui        $s0, %hi(ms_entryExitStack__17CEntryExitManager)
+    /* A964 008982E4 A0661026 */  addiu      $s0, $s0, %lo(ms_entryExitStack__17CEntryExitManager)
   .L008982E8:
     /* A968 008982E8 0000058E */  lw         $a1, 0x0($s0)
     /* A96C 008982EC E062220C */  jal        func_00898B80

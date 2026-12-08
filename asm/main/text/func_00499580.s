@@ -11,9 +11,9 @@ nonmatching func_00499580, 0x2AC
 
 glabel func_00499580
     /* 399700 00499580 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 399704 00499584 7000033C */  lui        $v1, %hi(D_006FD8D0)
+    /* 399704 00499584 7000033C */  lui        $v1, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 399708 00499588 5000BFFF */  sd         $ra, 0x50($sp)
-    /* 39970C 0049958C D0D86324 */  addiu      $v1, $v1, %lo(D_006FD8D0)
+    /* 39970C 0049958C D0D86324 */  addiu      $v1, $v1, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 399710 00499590 4000B47F */  sq         $s4, 0x40($sp)
     /* 399714 00499594 3000B37F */  sq         $s3, 0x30($sp)
     /* 399718 00499598 2000B27F */  sq         $s2, 0x20($sp)
@@ -38,9 +38,9 @@ glabel func_00499580
     /* 399758 004995D8 40111200 */  sll        $v0, $s2, 5
     /* 39975C 004995DC 23185200 */  subu       $v1, $v0, $s2
     /* 399760 004995E0 80000424 */  addiu      $a0, $zero, 0x80
-    /* 399764 004995E4 7000023C */  lui        $v0, %hi(D_006FD8D0)
+    /* 399764 004995E4 7000023C */  lui        $v0, %hi(ScriptSearchLightArray__11CTheScripts)
     /* 399768 004995E8 80800300 */  sll        $s0, $v1, 2
-    /* 39976C 004995EC D0D84224 */  addiu      $v0, $v0, %lo(D_006FD8D0)
+    /* 39976C 004995EC D0D84224 */  addiu      $v0, $v0, %lo(ScriptSearchLightArray__11CTheScripts)
     /* 399770 004995F0 01000324 */  addiu      $v1, $zero, 0x1
     /* 399774 004995F4 21885000 */  addu       $s1, $v0, $s0
     /* 399778 004995F8 7000023C */  lui        $v0, %hi(D_006FD8D1)
@@ -140,7 +140,7 @@ glabel func_00499580
     /* 3998E8 00499768 05006012 */  beqz       $s3, .L00499780
     /* 3998EC 0049976C 000093AE */   sw        $s3, 0x0($s4)
     /* 3998F0 00499770 0000848E */  lw         $a0, 0x0($s4)
-    /* 3998F4 00499774 74AE0B0C */  jal        func_002EB9D0
+    /* 3998F4 00499774 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3998F8 00499778 44002526 */   addiu     $a1, $s1, 0x44
     /* 3998FC 0049977C 00000000 */  nop
   .L00499780:
@@ -176,12 +176,12 @@ glabel func_00499580
     /* 39996C 004997EC 00000000 */  nop
   .L004997F0:
     /* 399970 004997F0 000000AE */  sw         $zero, 0x0($s0)
-    /* 399974 004997F4 D0048297 */  lhu        $v0, %gp_rel(D_0066B6C0)($gp)
+    /* 399974 004997F4 D0048297 */  lhu        $v0, %gp_rel(NumberOfScriptSearchLights__11CTheScripts)($gp)
     /* 399978 004997F8 2D204002 */  daddu      $a0, $s2, $zero
     /* 39997C 004997FC 02000524 */  addiu      $a1, $zero, 0x2
     /* 399980 00499800 01004224 */  addiu      $v0, $v0, 0x1
-    /* 399984 00499804 F0550C0C */  jal        func_003157C0
-    /* 399988 00499808 D00482A7 */   sh        $v0, %gp_rel(D_0066B6C0)($gp)
+    /* 399984 00499804 F0550C0C */  jal        GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
+    /* 399988 00499808 D00482A7 */   sh        $v0, %gp_rel(NumberOfScriptSearchLights__11CTheScripts)($gp)
     /* 39998C 0049980C 5000BFDF */  ld         $ra, 0x50($sp)
     /* 399990 00499810 4000B47B */  lq         $s4, 0x40($sp)
     /* 399994 00499814 3000B37B */  lq         $s3, 0x30($sp)

@@ -26,7 +26,7 @@ glabel func_003EB910
     /* 2EBAC0 003EB940 0D000010 */  b          .L003EB978
     /* 2EBAC4 003EB944 2D880000 */   daddu     $s1, $zero, $zero
   .L003EB948:
-    /* 2EBAC8 003EB948 543A120C */  jal        func_0048E950
+    /* 2EBAC8 003EB948 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 2EBACC 003EB94C 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EBAD0 003EB950 08004010 */  beqz       $v0, .L003EB974
     /* 2EBAD4 003EB954 00000000 */   nop

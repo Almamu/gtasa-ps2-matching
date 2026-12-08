@@ -27,7 +27,7 @@ glabel func_0048B710
   .L0048B748:
     /* 38B8C8 0048B748 000032AE */  sw         $s2, 0x0($s1)
     /* 38B8CC 0048B74C 0000248E */  lw         $a0, 0x0($s1)
-    /* 38B8D0 0048B750 74AE0B0C */  jal        func_002EB9D0
+    /* 38B8D0 0048B750 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 38B8D4 0048B754 2D282002 */   daddu     $a1, $s1, $zero
     /* 38B8D8 0048B758 04001086 */  lh         $s0, 0x4($s0)
     /* 38B8DC 0048B75C 3E00001A */  blez       $s0, .L0048B858

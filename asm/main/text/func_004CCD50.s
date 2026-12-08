@@ -68,14 +68,14 @@ glabel func_004CCD50
     /* 3CCFAC 004CCE2C 440021E6 */  swc1       $f1, 0x44($s1)
     /* 3CCFB0 004CCE30 480020E6 */  swc1       $f0, 0x48($s1)
     /* 3CCFB4 004CCE34 FC00428C */  lw         $v0, 0xFC($v0)
-    /* 3CCFB8 004CCE38 D8D30C0C */  jal        func_00334F60
+    /* 3CCFB8 004CCE38 D8D30C0C */  jal        RwMatrixTranslate
     /* 3CCFBC 004CCE3C 4C0022AE */   sw        $v0, 0x4C($s1)
     /* 3CCFC0 004CCE40 B442023C */  lui        $v0, (0x42B40000 >> 16)
     /* 3CCFC4 004CCE44 6200053C */  lui        $a1, %hi(D_00626340)
     /* 3CCFC8 004CCE48 00608244 */  mtc1       $v0, $f12
     /* 3CCFCC 004CCE4C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CCFD0 004CCE50 4063A524 */  addiu      $a1, $a1, %lo(D_00626340)
-    /* 3CCFD4 004CCE54 2ED50C0C */  jal        func_003354B8
+    /* 3CCFD4 004CCE54 2ED50C0C */  jal        RwMatrixRotate
     /* 3CCFD8 004CCE58 01000624 */   addiu     $a2, $zero, 0x1
     /* 3CCFDC 004CCE5C 3C0062C6 */  lwc1       $f2, 0x3C($s3)
     /* 3CCFE0 004CCE60 D08081C7 */  lwc1       $f1, %gp_rel(D_006632C0)($gp)
@@ -212,13 +212,13 @@ glabel func_004CCD50
     /* 3CD1C0 004CD040 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CD1C4 004CD044 06A30046 */  mov.s      $f12, $f20
     /* 3CD1C8 004CD048 98EAA524 */  addiu      $a1, $a1, %lo(D_005FEA98)
-    /* 3CD1CC 004CD04C 2ED50C0C */  jal        func_003354B8
+    /* 3CD1CC 004CD04C 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD1D0 004CD050 2D300000 */   daddu     $a2, $zero, $zero
     /* 3CD1D4 004CD054 6000053C */  lui        $a1, %hi(D_005FEAA8)
     /* 3CD1D8 004CD058 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CD1DC 004CD05C 06B30046 */  mov.s      $f12, $f22
     /* 3CD1E0 004CD060 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
-    /* 3CD1E4 004CD064 2ED50C0C */  jal        func_003354B8
+    /* 3CD1E4 004CD064 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD1E8 004CD068 01000624 */   addiu     $a2, $zero, 0x1
     /* 3CD1EC 004CD06C 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 3CD1F0 004CD070 300000E6 */  swc1       $f0, 0x30($s0)
@@ -320,13 +320,13 @@ glabel func_004CCD50
     /* 3CD354 004CD1D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CD358 004CD1D8 06A30046 */  mov.s      $f12, $f20
     /* 3CD35C 004CD1DC 98EAA524 */  addiu      $a1, $a1, %lo(D_005FEA98)
-    /* 3CD360 004CD1E0 2ED50C0C */  jal        func_003354B8
+    /* 3CD360 004CD1E0 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD364 004CD1E4 2D300000 */   daddu     $a2, $zero, $zero
     /* 3CD368 004CD1E8 6000053C */  lui        $a1, %hi(D_005FEAA8)
     /* 3CD36C 004CD1EC 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CD370 004CD1F0 06B30046 */  mov.s      $f12, $f22
     /* 3CD374 004CD1F4 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
-    /* 3CD378 004CD1F8 2ED50C0C */  jal        func_003354B8
+    /* 3CD378 004CD1F8 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD37C 004CD1FC 01000624 */   addiu     $a2, $zero, 0x1
     /* 3CD380 004CD200 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 3CD384 004CD204 300000E6 */  swc1       $f0, 0x30($s0)
@@ -348,7 +348,7 @@ glabel func_004CCD50
   .L004CD240:
     /* 3CD3C0 004CD240 2D206002 */  daddu      $a0, $s3, $zero
   .L004CD244:
-    /* 3CD3C4 004CD244 3C35130C */  jal        func_004CD4F0
+    /* 3CD3C4 004CD244 3C35130C */  jal        StopJetPackEffect__18CTaskSimpleJetPackFv
     /* 3CD3C8 004CD248 00000000 */   nop
     /* 3CD3CC 004CD24C 980540C6 */  lwc1       $f0, 0x598($s2)
   .L004CD250:

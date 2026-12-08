@@ -18,7 +18,7 @@ glabel func_00522600
     /* 422794 00522614 1000B17F */  sq         $s1, 0x10($sp)
     /* 422798 00522618 0000B07F */  sq         $s0, 0x0($sp)
     /* 42279C 0052261C B0FA060C */  jal        func_001BEAC0
-    /* 4227A0 00522620 340A8497 */   lhu       $a0, %gp_rel(D_0066BC24)($gp)
+    /* 4227A0 00522620 340A8497 */   lhu       $a0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 4227A4 00522624 C8000010 */  b          .L00522948
     /* 4227A8 00522628 2DA00000 */   daddu     $s4, $zero, $zero
     /* 4227AC 0052262C 00000000 */  nop
@@ -33,10 +33,10 @@ glabel func_00522600
     /* 4227CC 0052264C 00004294 */  lhu        $v0, 0x0($v0)
     /* 4227D0 00522650 BB004010 */  beqz       $v0, .L00522940
     /* 4227D4 00522654 FFFF5230 */   andi      $s2, $v0, 0xFFFF
-    /* 4227D8 00522658 7C00033C */  lui        $v1, %hi(D_007BA8F0)
+    /* 4227D8 00522658 7C00033C */  lui        $v1, %hi(ZoneInfoArray__9CTheZones)
     /* 4227DC 0052265C 00211200 */  sll        $a0, $s2, 4
     /* 4227E0 00522660 7C00023C */  lui        $v0, %hi(D_007BA8F2)
-    /* 4227E4 00522664 F0A86324 */  addiu      $v1, $v1, %lo(D_007BA8F0)
+    /* 4227E4 00522664 F0A86324 */  addiu      $v1, $v1, %lo(ZoneInfoArray__9CTheZones)
     /* 4227E8 00522668 21209200 */  addu       $a0, $a0, $s2
     /* 4227EC 0052266C F2A84224 */  addiu      $v0, $v0, %lo(D_007BA8F2)
     /* 4227F0 00522670 21186400 */  addu       $v1, $v1, $a0
@@ -114,9 +114,9 @@ glabel func_00522600
     /* 422908 00522788 00004290 */  lbu        $v0, 0x0($v0)
     /* 42290C 0052278C 10004128 */  slti       $at, $v0, 0x10
     /* 422910 00522790 65002014 */  bnez       $at, .L00522928
-    /* 422914 00522794 7B00023C */   lui       $v0, %hi(D_007B7900)
+    /* 422914 00522794 7B00023C */   lui       $v0, %hi(NavigationZoneArray__9CTheZones)
     /* 422918 00522798 40191300 */  sll        $v1, $s3, 5
-    /* 42291C 0052279C 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
+    /* 42291C 0052279C 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
     /* 422920 005227A0 21204300 */  addu       $a0, $v0, $v1
     /* 422924 005227A4 60520A0C */  jal        func_00294980
     /* 422928 005227A8 21284500 */   addu      $a1, $v0, $a1
@@ -126,9 +126,9 @@ glabel func_00522600
     /* 422938 005227B8 34000146 */  c.lt.s     $f0, $f1
     /* 42293C 005227BC 5A000045 */  bc1f       .L00522928
     /* 422940 005227C0 00111200 */   sll       $v0, $s2, 4
-    /* 422944 005227C4 7C00033C */  lui        $v1, %hi(D_007BA8F0)
+    /* 422944 005227C4 7C00033C */  lui        $v1, %hi(ZoneInfoArray__9CTheZones)
     /* 422948 005227C8 21205200 */  addu       $a0, $v0, $s2
-    /* 42294C 005227CC F0A86324 */  addiu      $v1, $v1, %lo(D_007BA8F0)
+    /* 42294C 005227CC F0A86324 */  addiu      $v1, $v1, %lo(ZoneInfoArray__9CTheZones)
     /* 422950 005227D0 7C00023C */  lui        $v0, %hi(D_007BA8F2)
     /* 422954 005227D4 21186400 */  addu       $v1, $v1, $a0
     /* 422958 005227D8 F2A84224 */  addiu      $v0, $v0, %lo(D_007BA8F2)
@@ -139,24 +139,24 @@ glabel func_00522600
     /* 42296C 005227EC 04002010 */  beqz       $at, .L00522800
     /* 422970 005227F0 00000000 */   nop
     /* 422974 005227F4 04000010 */  b          .L00522808
-    /* 422978 005227F8 C41680AF */   sw        $zero, %gp_rel(D_0066C8B4)($gp)
+    /* 422978 005227F8 C41680AF */   sw        $zero, %gp_rel(Gang1__9CGangWars)($gp)
     /* 42297C 005227FC 00000000 */  nop
   .L00522800:
     /* 422980 00522800 02000224 */  addiu      $v0, $zero, 0x2
-    /* 422984 00522804 C41682AF */  sw         $v0, %gp_rel(D_0066C8B4)($gp)
+    /* 422984 00522804 C41682AF */  sw         $v0, %gp_rel(Gang1__9CGangWars)($gp)
   .L00522808:
     /* 422988 00522808 00111000 */  sll        $v0, $s0, 4
     /* 42298C 0052280C 21185000 */  addu       $v1, $v0, $s0
     /* 422990 00522810 8700013C */  lui        $at, %hi(D_0086AC10)
-    /* 422994 00522814 7C00023C */  lui        $v0, %hi(D_007BA8F0)
+    /* 422994 00522814 7C00023C */  lui        $v0, %hi(ZoneInfoArray__9CTheZones)
     /* 422998 00522818 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 42299C 0052281C F0A84224 */  addiu      $v0, $v0, %lo(D_007BA8F0)
+    /* 42299C 0052281C F0A84224 */  addiu      $v0, $v0, %lo(ZoneInfoArray__9CTheZones)
     /* 4229A0 00522820 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 4229A4 00522824 21104300 */  addu       $v0, $v0, $v1
-    /* 4229A8 00522828 BC1682AF */  sw         $v0, %gp_rel(D_0066C8AC)($gp)
+    /* 4229A8 00522828 BC1682AF */  sw         $v0, %gp_rel(pZoneInfoToFightOver__9CGangWars)($gp)
     /* 4229AC 0052282C 40191100 */  sll        $v1, $s1, 5
-    /* 4229B0 00522830 7B00023C */  lui        $v0, %hi(D_007B7900)
-    /* 4229B4 00522834 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
+    /* 4229B0 00522830 7B00023C */  lui        $v0, %hi(NavigationZoneArray__9CTheZones)
+    /* 4229B4 00522834 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
     /* 4229B8 00522838 21184300 */  addu       $v1, $v0, $v1
     /* 4229BC 0052283C C01683AF */  sw         $v1, %gp_rel(D_0066C8B0)($gp)
     /* 4229C0 00522840 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -186,7 +186,7 @@ glabel func_00522600
     /* 422A20 005228A0 8700013C */  lui        $at, %hi(D_0086AC08)
     /* 422A24 005228A4 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* 422A28 005228A8 06000046 */  mov.s      $f0, $f0
-    /* 422A2C 005228AC 608F090C */  jal        func_00263D80
+    /* 422A2C 005228AC 608F090C */  jal        FindPlayerCoors__Fi
     /* 422A30 005228B0 08AC20E4 */   swc1      $f0, %lo(D_0086AC08)($at)
     /* 422A34 005228B4 8700013C */  lui        $at, %hi(D_0086AC10)
     /* 422A38 005228B8 7000A227 */  addiu      $v0, $sp, 0x70
@@ -221,7 +221,7 @@ glabel func_00522600
     /* 422AA8 00522928 01003126 */  addiu      $s1, $s1, 0x1
     /* 422AAC 0052292C 00000000 */  nop
   .L00522930:
-    /* 422AB0 00522930 340A8297 */  lhu        $v0, %gp_rel(D_0066BC24)($gp)
+    /* 422AB0 00522930 340A8297 */  lhu        $v0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 422AB4 00522934 2A102202 */  slt        $v0, $s1, $v0
     /* 422AB8 00522938 57FF4014 */  bnez       $v0, .L00522698
     /* 422ABC 0052293C 00000000 */   nop
@@ -229,7 +229,7 @@ glabel func_00522600
     /* 422AC0 00522940 01009426 */  addiu      $s4, $s4, 0x1
     /* 422AC4 00522944 00000000 */  nop
   .L00522948:
-    /* 422AC8 00522948 340A8297 */  lhu        $v0, %gp_rel(D_0066BC24)($gp)
+    /* 422AC8 00522948 340A8297 */  lhu        $v0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 422ACC 0052294C 2A108202 */  slt        $v0, $s4, $v0
     /* 422AD0 00522950 37FF4014 */  bnez       $v0, .L00522630
     /* 422AD4 00522954 2D100000 */   daddu     $v0, $zero, $zero

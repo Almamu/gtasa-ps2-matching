@@ -29,451 +29,451 @@ glabel func_00269CA0
     /* 169E60 00269CE0 08006000 */  jr         $v1
     /* 169E64 00269CE4 00000000 */   nop
   jlabel .L00269CE8
-    /* 169E68 00269CE8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169E68 00269CE8 6A00043C */  lui        $a0, %hi(TheText)
     /* 169E6C 00269CEC A0B28527 */  addiu      $a1, $gp, %gp_rel(D_00666490)
-    /* 169E70 00269CF0 643B060C */  jal        func_0018ED90
-    /* 169E74 00269CF4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169E70 00269CF0 643B060C */  jal        Get__5CTextFPCc
+    /* 169E74 00269CF4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169E78 00269CF8 79010010 */  b          .L0026A2E0
     /* 169E7C 00269CFC 00000000 */   nop
   jlabel .L00269D00
-    /* 169E80 00269D00 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169E80 00269D00 6A00043C */  lui        $a0, %hi(TheText)
     /* 169E84 00269D04 A8B28527 */  addiu      $a1, $gp, %gp_rel(D_00666498)
-    /* 169E88 00269D08 643B060C */  jal        func_0018ED90
-    /* 169E8C 00269D0C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169E88 00269D08 643B060C */  jal        Get__5CTextFPCc
+    /* 169E8C 00269D0C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169E90 00269D10 73010010 */  b          .L0026A2E0
     /* 169E94 00269D14 00000000 */   nop
   jlabel .L00269D18
-    /* 169E98 00269D18 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169E98 00269D18 6A00043C */  lui        $a0, %hi(TheText)
     /* 169E9C 00269D1C B0B28527 */  addiu      $a1, $gp, %gp_rel(D_006664A0)
-    /* 169EA0 00269D20 643B060C */  jal        func_0018ED90
-    /* 169EA4 00269D24 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169EA0 00269D20 643B060C */  jal        Get__5CTextFPCc
+    /* 169EA4 00269D24 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169EA8 00269D28 6D010010 */  b          .L0026A2E0
     /* 169EAC 00269D2C 00000000 */   nop
   jlabel .L00269D30
-    /* 169EB0 00269D30 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169EB0 00269D30 6A00043C */  lui        $a0, %hi(TheText)
     /* 169EB4 00269D34 B8B28527 */  addiu      $a1, $gp, %gp_rel(D_006664A8)
-    /* 169EB8 00269D38 643B060C */  jal        func_0018ED90
-    /* 169EBC 00269D3C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169EB8 00269D38 643B060C */  jal        Get__5CTextFPCc
+    /* 169EBC 00269D3C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169EC0 00269D40 67010010 */  b          .L0026A2E0
     /* 169EC4 00269D44 00000000 */   nop
   jlabel .L00269D48
-    /* 169EC8 00269D48 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169EC8 00269D48 6A00043C */  lui        $a0, %hi(TheText)
     /* 169ECC 00269D4C C0B28527 */  addiu      $a1, $gp, %gp_rel(D_006664B0)
-    /* 169ED0 00269D50 643B060C */  jal        func_0018ED90
-    /* 169ED4 00269D54 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169ED0 00269D50 643B060C */  jal        Get__5CTextFPCc
+    /* 169ED4 00269D54 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169ED8 00269D58 61010010 */  b          .L0026A2E0
     /* 169EDC 00269D5C 00000000 */   nop
   jlabel .L00269D60
-    /* 169EE0 00269D60 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169EE0 00269D60 6A00043C */  lui        $a0, %hi(TheText)
     /* 169EE4 00269D64 C8B28527 */  addiu      $a1, $gp, %gp_rel(D_006664B8)
-    /* 169EE8 00269D68 643B060C */  jal        func_0018ED90
-    /* 169EEC 00269D6C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169EE8 00269D68 643B060C */  jal        Get__5CTextFPCc
+    /* 169EEC 00269D6C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169EF0 00269D70 5B010010 */  b          .L0026A2E0
     /* 169EF4 00269D74 00000000 */   nop
   jlabel .L00269D78
-    /* 169EF8 00269D78 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169EF8 00269D78 6A00043C */  lui        $a0, %hi(TheText)
     /* 169EFC 00269D7C D0B28527 */  addiu      $a1, $gp, %gp_rel(D_006664C0)
-    /* 169F00 00269D80 643B060C */  jal        func_0018ED90
-    /* 169F04 00269D84 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F00 00269D80 643B060C */  jal        Get__5CTextFPCc
+    /* 169F04 00269D84 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F08 00269D88 55010010 */  b          .L0026A2E0
     /* 169F0C 00269D8C 00000000 */   nop
   jlabel .L00269D90
-    /* 169F10 00269D90 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169F10 00269D90 6A00043C */  lui        $a0, %hi(TheText)
     /* 169F14 00269D94 D8B28527 */  addiu      $a1, $gp, %gp_rel(D_006664C8)
-    /* 169F18 00269D98 643B060C */  jal        func_0018ED90
-    /* 169F1C 00269D9C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F18 00269D98 643B060C */  jal        Get__5CTextFPCc
+    /* 169F1C 00269D9C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F20 00269DA0 4F010010 */  b          .L0026A2E0
     /* 169F24 00269DA4 00000000 */   nop
   jlabel .L00269DA8
-    /* 169F28 00269DA8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169F28 00269DA8 6A00043C */  lui        $a0, %hi(TheText)
     /* 169F2C 00269DAC E0B28527 */  addiu      $a1, $gp, %gp_rel(D_006664D0)
-    /* 169F30 00269DB0 643B060C */  jal        func_0018ED90
-    /* 169F34 00269DB4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F30 00269DB0 643B060C */  jal        Get__5CTextFPCc
+    /* 169F34 00269DB4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F38 00269DB8 49010010 */  b          .L0026A2E0
     /* 169F3C 00269DBC 00000000 */   nop
   jlabel .L00269DC0
-    /* 169F40 00269DC0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169F40 00269DC0 6A00043C */  lui        $a0, %hi(TheText)
     /* 169F44 00269DC4 E8B28527 */  addiu      $a1, $gp, %gp_rel(D_006664D8)
-    /* 169F48 00269DC8 643B060C */  jal        func_0018ED90
-    /* 169F4C 00269DCC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F48 00269DC8 643B060C */  jal        Get__5CTextFPCc
+    /* 169F4C 00269DCC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F50 00269DD0 43010010 */  b          .L0026A2E0
     /* 169F54 00269DD4 00000000 */   nop
   jlabel .L00269DD8
-    /* 169F58 00269DD8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169F58 00269DD8 6A00043C */  lui        $a0, %hi(TheText)
     /* 169F5C 00269DDC F0B28527 */  addiu      $a1, $gp, %gp_rel(D_006664E0)
-    /* 169F60 00269DE0 643B060C */  jal        func_0018ED90
-    /* 169F64 00269DE4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F60 00269DE0 643B060C */  jal        Get__5CTextFPCc
+    /* 169F64 00269DE4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F68 00269DE8 3D010010 */  b          .L0026A2E0
     /* 169F6C 00269DEC 00000000 */   nop
   jlabel .L00269DF0
-    /* 169F70 00269DF0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169F70 00269DF0 6A00043C */  lui        $a0, %hi(TheText)
     /* 169F74 00269DF4 F8B28527 */  addiu      $a1, $gp, %gp_rel(D_006664E8)
-    /* 169F78 00269DF8 643B060C */  jal        func_0018ED90
-    /* 169F7C 00269DFC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F78 00269DF8 643B060C */  jal        Get__5CTextFPCc
+    /* 169F7C 00269DFC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F80 00269E00 37010010 */  b          .L0026A2E0
     /* 169F84 00269E04 00000000 */   nop
   jlabel .L00269E08
-    /* 169F88 00269E08 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169F88 00269E08 6A00043C */  lui        $a0, %hi(TheText)
     /* 169F8C 00269E0C 00B38527 */  addiu      $a1, $gp, %gp_rel(D_006664F0)
-    /* 169F90 00269E10 643B060C */  jal        func_0018ED90
-    /* 169F94 00269E14 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169F90 00269E10 643B060C */  jal        Get__5CTextFPCc
+    /* 169F94 00269E14 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169F98 00269E18 31010010 */  b          .L0026A2E0
     /* 169F9C 00269E1C 00000000 */   nop
   jlabel .L00269E20
-    /* 169FA0 00269E20 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169FA0 00269E20 6A00043C */  lui        $a0, %hi(TheText)
     /* 169FA4 00269E24 08B38527 */  addiu      $a1, $gp, %gp_rel(D_006664F8)
-    /* 169FA8 00269E28 643B060C */  jal        func_0018ED90
-    /* 169FAC 00269E2C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169FA8 00269E28 643B060C */  jal        Get__5CTextFPCc
+    /* 169FAC 00269E2C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169FB0 00269E30 2B010010 */  b          .L0026A2E0
     /* 169FB4 00269E34 00000000 */   nop
   jlabel .L00269E38
-    /* 169FB8 00269E38 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169FB8 00269E38 6A00043C */  lui        $a0, %hi(TheText)
     /* 169FBC 00269E3C 10B38527 */  addiu      $a1, $gp, %gp_rel(D_00666500)
-    /* 169FC0 00269E40 643B060C */  jal        func_0018ED90
-    /* 169FC4 00269E44 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169FC0 00269E40 643B060C */  jal        Get__5CTextFPCc
+    /* 169FC4 00269E44 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169FC8 00269E48 25010010 */  b          .L0026A2E0
     /* 169FCC 00269E4C 00000000 */   nop
   jlabel .L00269E50
-    /* 169FD0 00269E50 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169FD0 00269E50 6A00043C */  lui        $a0, %hi(TheText)
     /* 169FD4 00269E54 18B38527 */  addiu      $a1, $gp, %gp_rel(D_00666508)
-    /* 169FD8 00269E58 643B060C */  jal        func_0018ED90
-    /* 169FDC 00269E5C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169FD8 00269E58 643B060C */  jal        Get__5CTextFPCc
+    /* 169FDC 00269E5C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169FE0 00269E60 1F010010 */  b          .L0026A2E0
     /* 169FE4 00269E64 00000000 */   nop
   jlabel .L00269E68
-    /* 169FE8 00269E68 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 169FE8 00269E68 6A00043C */  lui        $a0, %hi(TheText)
     /* 169FEC 00269E6C 20B38527 */  addiu      $a1, $gp, %gp_rel(D_00666510)
-    /* 169FF0 00269E70 643B060C */  jal        func_0018ED90
-    /* 169FF4 00269E74 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 169FF0 00269E70 643B060C */  jal        Get__5CTextFPCc
+    /* 169FF4 00269E74 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 169FF8 00269E78 19010010 */  b          .L0026A2E0
     /* 169FFC 00269E7C 00000000 */   nop
   jlabel .L00269E80
-    /* 16A000 00269E80 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A000 00269E80 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A004 00269E84 28B38527 */  addiu      $a1, $gp, %gp_rel(D_00666518)
-    /* 16A008 00269E88 643B060C */  jal        func_0018ED90
-    /* 16A00C 00269E8C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A008 00269E88 643B060C */  jal        Get__5CTextFPCc
+    /* 16A00C 00269E8C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A010 00269E90 13010010 */  b          .L0026A2E0
     /* 16A014 00269E94 00000000 */   nop
   jlabel .L00269E98
-    /* 16A018 00269E98 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A018 00269E98 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A01C 00269E9C 30B38527 */  addiu      $a1, $gp, %gp_rel(D_00666520)
-    /* 16A020 00269EA0 643B060C */  jal        func_0018ED90
-    /* 16A024 00269EA4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A020 00269EA0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A024 00269EA4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A028 00269EA8 0D010010 */  b          .L0026A2E0
     /* 16A02C 00269EAC 00000000 */   nop
   jlabel .L00269EB0
-    /* 16A030 00269EB0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A030 00269EB0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A034 00269EB4 38B38527 */  addiu      $a1, $gp, %gp_rel(D_00666528)
-    /* 16A038 00269EB8 643B060C */  jal        func_0018ED90
-    /* 16A03C 00269EBC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A038 00269EB8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A03C 00269EBC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A040 00269EC0 07010010 */  b          .L0026A2E0
     /* 16A044 00269EC4 00000000 */   nop
   jlabel .L00269EC8
-    /* 16A048 00269EC8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A048 00269EC8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A04C 00269ECC 40B38527 */  addiu      $a1, $gp, %gp_rel(D_00666530)
-    /* 16A050 00269ED0 643B060C */  jal        func_0018ED90
-    /* 16A054 00269ED4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A050 00269ED0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A054 00269ED4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A058 00269ED8 01010010 */  b          .L0026A2E0
     /* 16A05C 00269EDC 00000000 */   nop
   jlabel .L00269EE0
-    /* 16A060 00269EE0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A060 00269EE0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A064 00269EE4 48B38527 */  addiu      $a1, $gp, %gp_rel(D_00666538)
-    /* 16A068 00269EE8 643B060C */  jal        func_0018ED90
-    /* 16A06C 00269EEC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A068 00269EE8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A06C 00269EEC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A070 00269EF0 FB000010 */  b          .L0026A2E0
     /* 16A074 00269EF4 00000000 */   nop
   jlabel .L00269EF8
-    /* 16A078 00269EF8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A078 00269EF8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A07C 00269EFC 50B38527 */  addiu      $a1, $gp, %gp_rel(D_00666540)
-    /* 16A080 00269F00 643B060C */  jal        func_0018ED90
-    /* 16A084 00269F04 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A080 00269F00 643B060C */  jal        Get__5CTextFPCc
+    /* 16A084 00269F04 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A088 00269F08 F5000010 */  b          .L0026A2E0
     /* 16A08C 00269F0C 00000000 */   nop
   jlabel .L00269F10
-    /* 16A090 00269F10 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A090 00269F10 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A094 00269F14 58B38527 */  addiu      $a1, $gp, %gp_rel(D_00666548)
-    /* 16A098 00269F18 643B060C */  jal        func_0018ED90
-    /* 16A09C 00269F1C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A098 00269F18 643B060C */  jal        Get__5CTextFPCc
+    /* 16A09C 00269F1C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A0A0 00269F20 EF000010 */  b          .L0026A2E0
     /* 16A0A4 00269F24 00000000 */   nop
   jlabel .L00269F28
-    /* 16A0A8 00269F28 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A0A8 00269F28 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A0AC 00269F2C 60B38527 */  addiu      $a1, $gp, %gp_rel(D_00666550)
-    /* 16A0B0 00269F30 643B060C */  jal        func_0018ED90
-    /* 16A0B4 00269F34 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A0B0 00269F30 643B060C */  jal        Get__5CTextFPCc
+    /* 16A0B4 00269F34 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A0B8 00269F38 E9000010 */  b          .L0026A2E0
     /* 16A0BC 00269F3C 00000000 */   nop
   jlabel .L00269F40
-    /* 16A0C0 00269F40 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A0C0 00269F40 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A0C4 00269F44 68B38527 */  addiu      $a1, $gp, %gp_rel(D_00666558)
-    /* 16A0C8 00269F48 643B060C */  jal        func_0018ED90
-    /* 16A0CC 00269F4C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A0C8 00269F48 643B060C */  jal        Get__5CTextFPCc
+    /* 16A0CC 00269F4C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A0D0 00269F50 E3000010 */  b          .L0026A2E0
     /* 16A0D4 00269F54 00000000 */   nop
   jlabel .L00269F58
-    /* 16A0D8 00269F58 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A0D8 00269F58 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A0DC 00269F5C 70B38527 */  addiu      $a1, $gp, %gp_rel(D_00666560)
-    /* 16A0E0 00269F60 643B060C */  jal        func_0018ED90
-    /* 16A0E4 00269F64 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A0E0 00269F60 643B060C */  jal        Get__5CTextFPCc
+    /* 16A0E4 00269F64 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A0E8 00269F68 DD000010 */  b          .L0026A2E0
     /* 16A0EC 00269F6C 00000000 */   nop
   jlabel .L00269F70
-    /* 16A0F0 00269F70 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A0F0 00269F70 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A0F4 00269F74 78B38527 */  addiu      $a1, $gp, %gp_rel(D_00666568)
-    /* 16A0F8 00269F78 643B060C */  jal        func_0018ED90
-    /* 16A0FC 00269F7C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A0F8 00269F78 643B060C */  jal        Get__5CTextFPCc
+    /* 16A0FC 00269F7C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A100 00269F80 D7000010 */  b          .L0026A2E0
     /* 16A104 00269F84 00000000 */   nop
   jlabel .L00269F88
-    /* 16A108 00269F88 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A108 00269F88 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A10C 00269F8C 80B38527 */  addiu      $a1, $gp, %gp_rel(D_00666570)
-    /* 16A110 00269F90 643B060C */  jal        func_0018ED90
-    /* 16A114 00269F94 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A110 00269F90 643B060C */  jal        Get__5CTextFPCc
+    /* 16A114 00269F94 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A118 00269F98 D1000010 */  b          .L0026A2E0
     /* 16A11C 00269F9C 00000000 */   nop
   jlabel .L00269FA0
-    /* 16A120 00269FA0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A120 00269FA0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A124 00269FA4 88B38527 */  addiu      $a1, $gp, %gp_rel(D_00666578)
-    /* 16A128 00269FA8 643B060C */  jal        func_0018ED90
-    /* 16A12C 00269FAC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A128 00269FA8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A12C 00269FAC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A130 00269FB0 CB000010 */  b          .L0026A2E0
     /* 16A134 00269FB4 00000000 */   nop
   jlabel .L00269FB8
-    /* 16A138 00269FB8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A138 00269FB8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A13C 00269FBC 90B38527 */  addiu      $a1, $gp, %gp_rel(D_00666580)
-    /* 16A140 00269FC0 643B060C */  jal        func_0018ED90
-    /* 16A144 00269FC4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A140 00269FC0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A144 00269FC4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A148 00269FC8 C5000010 */  b          .L0026A2E0
     /* 16A14C 00269FCC 00000000 */   nop
   jlabel .L00269FD0
-    /* 16A150 00269FD0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A150 00269FD0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A154 00269FD4 98B38527 */  addiu      $a1, $gp, %gp_rel(D_00666588)
-    /* 16A158 00269FD8 643B060C */  jal        func_0018ED90
-    /* 16A15C 00269FDC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A158 00269FD8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A15C 00269FDC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A160 00269FE0 BF000010 */  b          .L0026A2E0
     /* 16A164 00269FE4 00000000 */   nop
   jlabel .L00269FE8
-    /* 16A168 00269FE8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A168 00269FE8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A16C 00269FEC A0B38527 */  addiu      $a1, $gp, %gp_rel(D_00666590)
-    /* 16A170 00269FF0 643B060C */  jal        func_0018ED90
-    /* 16A174 00269FF4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A170 00269FF0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A174 00269FF4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A178 00269FF8 B9000010 */  b          .L0026A2E0
     /* 16A17C 00269FFC 00000000 */   nop
   jlabel .L0026A000
-    /* 16A180 0026A000 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A180 0026A000 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A184 0026A004 A8B38527 */  addiu      $a1, $gp, %gp_rel(D_00666598)
-    /* 16A188 0026A008 643B060C */  jal        func_0018ED90
-    /* 16A18C 0026A00C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A188 0026A008 643B060C */  jal        Get__5CTextFPCc
+    /* 16A18C 0026A00C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A190 0026A010 B3000010 */  b          .L0026A2E0
     /* 16A194 0026A014 00000000 */   nop
   jlabel .L0026A018
-    /* 16A198 0026A018 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A198 0026A018 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A19C 0026A01C B0B38527 */  addiu      $a1, $gp, %gp_rel(D_006665A0)
-    /* 16A1A0 0026A020 643B060C */  jal        func_0018ED90
-    /* 16A1A4 0026A024 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A1A0 0026A020 643B060C */  jal        Get__5CTextFPCc
+    /* 16A1A4 0026A024 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A1A8 0026A028 AD000010 */  b          .L0026A2E0
     /* 16A1AC 0026A02C 00000000 */   nop
   jlabel .L0026A030
-    /* 16A1B0 0026A030 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A1B0 0026A030 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A1B4 0026A034 B8B38527 */  addiu      $a1, $gp, %gp_rel(D_006665A8)
-    /* 16A1B8 0026A038 643B060C */  jal        func_0018ED90
-    /* 16A1BC 0026A03C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A1B8 0026A038 643B060C */  jal        Get__5CTextFPCc
+    /* 16A1BC 0026A03C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A1C0 0026A040 A7000010 */  b          .L0026A2E0
     /* 16A1C4 0026A044 00000000 */   nop
   jlabel .L0026A048
-    /* 16A1C8 0026A048 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A1C8 0026A048 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A1CC 0026A04C C0B38527 */  addiu      $a1, $gp, %gp_rel(D_006665B0)
-    /* 16A1D0 0026A050 643B060C */  jal        func_0018ED90
-    /* 16A1D4 0026A054 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A1D0 0026A050 643B060C */  jal        Get__5CTextFPCc
+    /* 16A1D4 0026A054 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A1D8 0026A058 A1000010 */  b          .L0026A2E0
     /* 16A1DC 0026A05C 00000000 */   nop
   jlabel .L0026A060
-    /* 16A1E0 0026A060 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A1E0 0026A060 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A1E4 0026A064 C8B38527 */  addiu      $a1, $gp, %gp_rel(D_006665B8)
-    /* 16A1E8 0026A068 643B060C */  jal        func_0018ED90
-    /* 16A1EC 0026A06C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A1E8 0026A068 643B060C */  jal        Get__5CTextFPCc
+    /* 16A1EC 0026A06C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A1F0 0026A070 9B000010 */  b          .L0026A2E0
     /* 16A1F4 0026A074 00000000 */   nop
   jlabel .L0026A078
-    /* 16A1F8 0026A078 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A1F8 0026A078 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A1FC 0026A07C D0B38527 */  addiu      $a1, $gp, %gp_rel(D_006665C0)
-    /* 16A200 0026A080 643B060C */  jal        func_0018ED90
-    /* 16A204 0026A084 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A200 0026A080 643B060C */  jal        Get__5CTextFPCc
+    /* 16A204 0026A084 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A208 0026A088 95000010 */  b          .L0026A2E0
     /* 16A20C 0026A08C 00000000 */   nop
   jlabel .L0026A090
-    /* 16A210 0026A090 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A210 0026A090 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A214 0026A094 D8B38527 */  addiu      $a1, $gp, %gp_rel(D_006665C8)
-    /* 16A218 0026A098 643B060C */  jal        func_0018ED90
-    /* 16A21C 0026A09C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A218 0026A098 643B060C */  jal        Get__5CTextFPCc
+    /* 16A21C 0026A09C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A220 0026A0A0 8F000010 */  b          .L0026A2E0
     /* 16A224 0026A0A4 00000000 */   nop
   jlabel .L0026A0A8
-    /* 16A228 0026A0A8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A228 0026A0A8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A22C 0026A0AC E0B38527 */  addiu      $a1, $gp, %gp_rel(D_006665D0)
-    /* 16A230 0026A0B0 643B060C */  jal        func_0018ED90
-    /* 16A234 0026A0B4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A230 0026A0B0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A234 0026A0B4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A238 0026A0B8 89000010 */  b          .L0026A2E0
     /* 16A23C 0026A0BC 00000000 */   nop
   jlabel .L0026A0C0
-    /* 16A240 0026A0C0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A240 0026A0C0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A244 0026A0C4 E8B38527 */  addiu      $a1, $gp, %gp_rel(D_006665D8)
-    /* 16A248 0026A0C8 643B060C */  jal        func_0018ED90
-    /* 16A24C 0026A0CC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A248 0026A0C8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A24C 0026A0CC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A250 0026A0D0 83000010 */  b          .L0026A2E0
     /* 16A254 0026A0D4 00000000 */   nop
   jlabel .L0026A0D8
-    /* 16A258 0026A0D8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A258 0026A0D8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A25C 0026A0DC F0B38527 */  addiu      $a1, $gp, %gp_rel(D_006665E0)
-    /* 16A260 0026A0E0 643B060C */  jal        func_0018ED90
-    /* 16A264 0026A0E4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A260 0026A0E0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A264 0026A0E4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A268 0026A0E8 7D000010 */  b          .L0026A2E0
     /* 16A26C 0026A0EC 00000000 */   nop
   jlabel .L0026A0F0
-    /* 16A270 0026A0F0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A270 0026A0F0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A274 0026A0F4 F8B38527 */  addiu      $a1, $gp, %gp_rel(D_006665E8)
-    /* 16A278 0026A0F8 643B060C */  jal        func_0018ED90
-    /* 16A27C 0026A0FC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A278 0026A0F8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A27C 0026A0FC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A280 0026A100 77000010 */  b          .L0026A2E0
     /* 16A284 0026A104 00000000 */   nop
   jlabel .L0026A108
-    /* 16A288 0026A108 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A288 0026A108 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A28C 0026A10C 00B48527 */  addiu      $a1, $gp, %gp_rel(D_006665F0)
-    /* 16A290 0026A110 643B060C */  jal        func_0018ED90
-    /* 16A294 0026A114 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A290 0026A110 643B060C */  jal        Get__5CTextFPCc
+    /* 16A294 0026A114 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A298 0026A118 71000010 */  b          .L0026A2E0
     /* 16A29C 0026A11C 00000000 */   nop
   jlabel .L0026A120
-    /* 16A2A0 0026A120 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A2A0 0026A120 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A2A4 0026A124 08B48527 */  addiu      $a1, $gp, %gp_rel(D_006665F8)
-    /* 16A2A8 0026A128 643B060C */  jal        func_0018ED90
-    /* 16A2AC 0026A12C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A2A8 0026A128 643B060C */  jal        Get__5CTextFPCc
+    /* 16A2AC 0026A12C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A2B0 0026A130 6B000010 */  b          .L0026A2E0
     /* 16A2B4 0026A134 00000000 */   nop
   jlabel .L0026A138
-    /* 16A2B8 0026A138 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A2B8 0026A138 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A2BC 0026A13C 10B48527 */  addiu      $a1, $gp, %gp_rel(D_00666600)
-    /* 16A2C0 0026A140 643B060C */  jal        func_0018ED90
-    /* 16A2C4 0026A144 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A2C0 0026A140 643B060C */  jal        Get__5CTextFPCc
+    /* 16A2C4 0026A144 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A2C8 0026A148 65000010 */  b          .L0026A2E0
     /* 16A2CC 0026A14C 00000000 */   nop
   jlabel .L0026A150
-    /* 16A2D0 0026A150 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A2D0 0026A150 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A2D4 0026A154 18B48527 */  addiu      $a1, $gp, %gp_rel(D_00666608)
-    /* 16A2D8 0026A158 643B060C */  jal        func_0018ED90
-    /* 16A2DC 0026A15C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A2D8 0026A158 643B060C */  jal        Get__5CTextFPCc
+    /* 16A2DC 0026A15C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A2E0 0026A160 5F000010 */  b          .L0026A2E0
     /* 16A2E4 0026A164 00000000 */   nop
   jlabel .L0026A168
-    /* 16A2E8 0026A168 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A2E8 0026A168 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A2EC 0026A16C 20B48527 */  addiu      $a1, $gp, %gp_rel(D_00666610)
-    /* 16A2F0 0026A170 643B060C */  jal        func_0018ED90
-    /* 16A2F4 0026A174 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A2F0 0026A170 643B060C */  jal        Get__5CTextFPCc
+    /* 16A2F4 0026A174 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A2F8 0026A178 59000010 */  b          .L0026A2E0
     /* 16A2FC 0026A17C 00000000 */   nop
   jlabel .L0026A180
-    /* 16A300 0026A180 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A300 0026A180 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A304 0026A184 28B48527 */  addiu      $a1, $gp, %gp_rel(D_00666618)
-    /* 16A308 0026A188 643B060C */  jal        func_0018ED90
-    /* 16A30C 0026A18C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A308 0026A188 643B060C */  jal        Get__5CTextFPCc
+    /* 16A30C 0026A18C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A310 0026A190 53000010 */  b          .L0026A2E0
     /* 16A314 0026A194 00000000 */   nop
   jlabel .L0026A198
-    /* 16A318 0026A198 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A318 0026A198 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A31C 0026A19C 30B48527 */  addiu      $a1, $gp, %gp_rel(D_00666620)
-    /* 16A320 0026A1A0 643B060C */  jal        func_0018ED90
-    /* 16A324 0026A1A4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A320 0026A1A0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A324 0026A1A4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A328 0026A1A8 4D000010 */  b          .L0026A2E0
     /* 16A32C 0026A1AC 00000000 */   nop
   jlabel .L0026A1B0
-    /* 16A330 0026A1B0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A330 0026A1B0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A334 0026A1B4 38B48527 */  addiu      $a1, $gp, %gp_rel(D_00666628)
-    /* 16A338 0026A1B8 643B060C */  jal        func_0018ED90
-    /* 16A33C 0026A1BC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A338 0026A1B8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A33C 0026A1BC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A340 0026A1C0 47000010 */  b          .L0026A2E0
     /* 16A344 0026A1C4 00000000 */   nop
   jlabel .L0026A1C8
-    /* 16A348 0026A1C8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A348 0026A1C8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A34C 0026A1CC 40B48527 */  addiu      $a1, $gp, %gp_rel(D_00666630)
-    /* 16A350 0026A1D0 643B060C */  jal        func_0018ED90
-    /* 16A354 0026A1D4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A350 0026A1D0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A354 0026A1D4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A358 0026A1D8 41000010 */  b          .L0026A2E0
     /* 16A35C 0026A1DC 00000000 */   nop
   jlabel .L0026A1E0
-    /* 16A360 0026A1E0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A360 0026A1E0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A364 0026A1E4 48B48527 */  addiu      $a1, $gp, %gp_rel(D_00666638)
-    /* 16A368 0026A1E8 643B060C */  jal        func_0018ED90
-    /* 16A36C 0026A1EC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A368 0026A1E8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A36C 0026A1EC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A370 0026A1F0 3B000010 */  b          .L0026A2E0
     /* 16A374 0026A1F4 00000000 */   nop
   jlabel .L0026A1F8
-    /* 16A378 0026A1F8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A378 0026A1F8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A37C 0026A1FC 50B48527 */  addiu      $a1, $gp, %gp_rel(D_00666640)
-    /* 16A380 0026A200 643B060C */  jal        func_0018ED90
-    /* 16A384 0026A204 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A380 0026A200 643B060C */  jal        Get__5CTextFPCc
+    /* 16A384 0026A204 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A388 0026A208 35000010 */  b          .L0026A2E0
     /* 16A38C 0026A20C 00000000 */   nop
   jlabel .L0026A210
-    /* 16A390 0026A210 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A390 0026A210 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A394 0026A214 58B48527 */  addiu      $a1, $gp, %gp_rel(D_00666648)
-    /* 16A398 0026A218 643B060C */  jal        func_0018ED90
-    /* 16A39C 0026A21C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A398 0026A218 643B060C */  jal        Get__5CTextFPCc
+    /* 16A39C 0026A21C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A3A0 0026A220 2F000010 */  b          .L0026A2E0
     /* 16A3A4 0026A224 00000000 */   nop
   jlabel .L0026A228
-    /* 16A3A8 0026A228 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A3A8 0026A228 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A3AC 0026A22C 60B48527 */  addiu      $a1, $gp, %gp_rel(D_00666650)
-    /* 16A3B0 0026A230 643B060C */  jal        func_0018ED90
-    /* 16A3B4 0026A234 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A3B0 0026A230 643B060C */  jal        Get__5CTextFPCc
+    /* 16A3B4 0026A234 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A3B8 0026A238 29000010 */  b          .L0026A2E0
     /* 16A3BC 0026A23C 00000000 */   nop
   jlabel .L0026A240
-    /* 16A3C0 0026A240 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A3C0 0026A240 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A3C4 0026A244 68B48527 */  addiu      $a1, $gp, %gp_rel(D_00666658)
-    /* 16A3C8 0026A248 643B060C */  jal        func_0018ED90
-    /* 16A3CC 0026A24C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A3C8 0026A248 643B060C */  jal        Get__5CTextFPCc
+    /* 16A3CC 0026A24C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A3D0 0026A250 23000010 */  b          .L0026A2E0
     /* 16A3D4 0026A254 00000000 */   nop
   jlabel .L0026A258
-    /* 16A3D8 0026A258 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A3D8 0026A258 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A3DC 0026A25C 70B48527 */  addiu      $a1, $gp, %gp_rel(D_00666660)
-    /* 16A3E0 0026A260 643B060C */  jal        func_0018ED90
-    /* 16A3E4 0026A264 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A3E0 0026A260 643B060C */  jal        Get__5CTextFPCc
+    /* 16A3E4 0026A264 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A3E8 0026A268 1D000010 */  b          .L0026A2E0
     /* 16A3EC 0026A26C 00000000 */   nop
   jlabel .L0026A270
-    /* 16A3F0 0026A270 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A3F0 0026A270 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A3F4 0026A274 78B48527 */  addiu      $a1, $gp, %gp_rel(D_00666668)
-    /* 16A3F8 0026A278 643B060C */  jal        func_0018ED90
-    /* 16A3FC 0026A27C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A3F8 0026A278 643B060C */  jal        Get__5CTextFPCc
+    /* 16A3FC 0026A27C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A400 0026A280 17000010 */  b          .L0026A2E0
     /* 16A404 0026A284 00000000 */   nop
   jlabel .L0026A288
-    /* 16A408 0026A288 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A408 0026A288 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A40C 0026A28C 80B48527 */  addiu      $a1, $gp, %gp_rel(D_00666670)
-    /* 16A410 0026A290 643B060C */  jal        func_0018ED90
-    /* 16A414 0026A294 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A410 0026A290 643B060C */  jal        Get__5CTextFPCc
+    /* 16A414 0026A294 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A418 0026A298 11000010 */  b          .L0026A2E0
     /* 16A41C 0026A29C 00000000 */   nop
   jlabel .L0026A2A0
-    /* 16A420 0026A2A0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A420 0026A2A0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A424 0026A2A4 88B48527 */  addiu      $a1, $gp, %gp_rel(D_00666678)
-    /* 16A428 0026A2A8 643B060C */  jal        func_0018ED90
-    /* 16A42C 0026A2AC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A428 0026A2A8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A42C 0026A2AC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A430 0026A2B0 0B000010 */  b          .L0026A2E0
     /* 16A434 0026A2B4 00000000 */   nop
   jlabel .L0026A2B8
-    /* 16A438 0026A2B8 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A438 0026A2B8 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A43C 0026A2BC 90B48527 */  addiu      $a1, $gp, %gp_rel(D_00666680)
-    /* 16A440 0026A2C0 643B060C */  jal        func_0018ED90
-    /* 16A444 0026A2C4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A440 0026A2C0 643B060C */  jal        Get__5CTextFPCc
+    /* 16A444 0026A2C4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 16A448 0026A2C8 05000010 */  b          .L0026A2E0
     /* 16A44C 0026A2CC 00000000 */   nop
   jlabel .L0026A2D0
-    /* 16A450 0026A2D0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 16A450 0026A2D0 6A00043C */  lui        $a0, %hi(TheText)
     /* 16A454 0026A2D4 98B48527 */  addiu      $a1, $gp, %gp_rel(D_00666688)
-    /* 16A458 0026A2D8 643B060C */  jal        func_0018ED90
-    /* 16A45C 0026A2DC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 16A458 0026A2D8 643B060C */  jal        Get__5CTextFPCc
+    /* 16A45C 0026A2DC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
   jlabel .L0026A2E0
     /* 16A460 0026A2E0 00109244 */  mtc1       $s2, $f2
     /* 16A464 0026A2E4 A041043C */  lui        $a0, (0x41A00000 >> 16)
@@ -485,7 +485,7 @@ glabel func_00269CA0
     /* 16A47C 0026A2FC 2D204000 */  daddu      $a0, $v0, $zero
     /* 16A480 0026A300 00088344 */  mtc1       $v1, $f1
     /* 16A484 0026A304 001B0246 */  add.s      $f12, $f3, $f2
-    /* 16A488 0026A308 C49B0A0C */  jal        func_002A6F10
+    /* 16A488 0026A308 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 16A48C 0026A30C 400B0046 */   add.s     $f13, $f1, $f0
     /* 16A490 0026A310 1D000006 */  bltz       $s0, .L0026A388
     /* 16A494 0026A314 23201000 */   negu      $a0, $s0
@@ -496,12 +496,12 @@ glabel func_00269CA0
     /* 16A4A8 0026A328 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16A4AC 0026A32C 2D40A000 */   daddu     $t0, $a1, $zero
     /* 16A4B0 0026A330 00009144 */  mtc1       $s1, $f0
-    /* 16A4B4 0026A334 7000023C */  lui        $v0, %hi(D_00703B70)
+    /* 16A4B4 0026A334 7000023C */  lui        $v0, %hi(RadarBlipSprites__6CRadar)
     /* 16A4B8 0026A338 00089244 */  mtc1       $s2, $f1
     /* 16A4BC 0026A33C 8041073C */  lui        $a3, (0x41800000 >> 16)
     /* 16A4C0 0026A340 A0008046 */  cvt.s.w    $f2, $f0
     /* 16A4C4 0026A344 80181000 */  sll        $v1, $s0, 2
-    /* 16A4C8 0026A348 703B4224 */  addiu      $v0, $v0, %lo(D_00703B70)
+    /* 16A4C8 0026A348 703B4224 */  addiu      $v0, $v0, %lo(RadarBlipSprites__6CRadar)
     /* 16A4CC 0026A34C 6000A527 */  addiu      $a1, $sp, 0x60
     /* 16A4D0 0026A350 21204300 */  addu       $a0, $v0, $v1
     /* 16A4D4 0026A354 8800A627 */  addiu      $a2, $sp, 0x88
@@ -518,8 +518,8 @@ glabel func_00269CA0
     /* 16A500 0026A380 B1000010 */  b          .L0026A648
     /* 16A504 0026A384 3000BFDF */   ld        $ra, 0x30($sp)
   .L0026A388:
-    /* 16A508 0026A388 7000033C */  lui        $v1, %hi(D_00701FE0)
-    /* 16A50C 0026A38C E01F6324 */  addiu      $v1, $v1, %lo(D_00701FE0)
+    /* 16A508 0026A388 7000033C */  lui        $v1, %hi(ArrowBlipColour__6CRadar)
+    /* 16A50C 0026A38C E01F6324 */  addiu      $v1, $v1, %lo(ArrowBlipColour__6CRadar)
     /* 16A510 0026A390 80200400 */  sll        $a0, $a0, 2
     /* 16A514 0026A394 21186400 */  addu       $v1, $v1, $a0
     /* 16A518 0026A398 8C00A727 */  addiu      $a3, $sp, 0x8C
@@ -531,7 +531,7 @@ glabel func_00269CA0
     /* 16A530 0026A3B0 0100E5A0 */  sb         $a1, 0x1($a3)
     /* 16A534 0026A3B4 0200E4A0 */  sb         $a0, 0x2($a3)
     /* 16A538 0026A3B8 0300E3A0 */  sb         $v1, 0x3($a3)
-    /* 16A53C 0026A3BC 2C09848F */  lw         $a0, %gp_rel(D_0066BB1C)($gp)
+    /* 16A53C 0026A3BC 2C09848F */  lw         $a0, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 16A540 0026A3C0 9808838F */  lw         $v1, %gp_rel(D_0066BA88)($gp)
     /* 16A544 0026A3C4 23188300 */  subu       $v1, $a0, $v1
     /* 16A548 0026A3C8 5902612C */  sltiu      $at, $v1, 0x259

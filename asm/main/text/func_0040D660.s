@@ -82,7 +82,7 @@ glabel func_0040D660
     /* 30D8E4 0040D764 23104300 */  subu       $v0, $v0, $v1
     /* 30D8E8 0040D768 80100200 */  sll        $v0, $v0, 2
     /* 30D8EC 0040D76C 21108200 */  addu       $v0, $a0, $v0
-    /* 30D8F0 0040D770 E4F5040C */  jal        func_0013D790
+    /* 30D8F0 0040D770 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 30D8F4 0040D774 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 30D8F8 0040D778 2B180200 */  sltu       $v1, $zero, $v0
     /* 30D8FC 0040D77C A6046292 */  lbu        $v0, 0x4A6($s3)
@@ -91,7 +91,7 @@ glabel func_0040D660
     /* 30D908 0040D788 FE170200 */  dsrl32     $v0, $v0, 31
     /* 30D90C 0040D78C 55004014 */  bnez       $v0, .L0040D8E4
     /* 30D910 0040D790 FF007030 */   andi      $s0, $v1, 0xFF
-    /* 30D914 0040D794 D240150C */  jal        func_00550348
+    /* 30D914 0040D794 D240150C */  jal        rand
     /* 30D918 0040D798 00000000 */   nop
     /* 30D91C 0040D79C 01004230 */  andi       $v0, $v0, 0x1
     /* 30D920 0040D7A0 50004010 */  beqz       $v0, .L0040D8E4

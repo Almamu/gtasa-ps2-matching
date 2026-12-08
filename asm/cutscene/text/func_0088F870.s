@@ -31,7 +31,7 @@ glabel func_0088F870
     /* 1F38 0088F8B8 2D200000 */  daddu      $a0, $zero, $zero
     /* 1F3C 0088F8BC 01000524 */  addiu      $a1, $zero, 0x1
     /* 1F40 0088F8C0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F44 0088F8C4 98A40A0C */  jal        func_002A9260
+    /* 1F44 0088F8C4 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1F48 0088F8C8 2D380000 */   daddu     $a3, $zero, $zero
     /* 1F4C 0088F8CC 7000013C */  lui        $at, (0x700000 >> 16)
     /* 1F50 0088F8D0 44E6228C */  lw         $v0, -0x19BC($at)

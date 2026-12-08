@@ -16,14 +16,14 @@ glabel func_003EAEC0
     /* 2EB04C 003EAECC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EB050 003EAED0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2EB054 003EAED4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2EB058 003EAED8 1073060C */  jal        func_0019CC40
+    /* 2EB058 003EAED8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2EB05C 003EAEDC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2EB060 003EAEE0 03004010 */  beqz       $v0, .L003EAEF0
     /* 2EB064 003EAEE4 2D200002 */   daddu     $a0, $s0, $zero
     /* 2EB068 003EAEE8 67000010 */  b          .L003EB088
     /* 2EB06C 003EAEEC 2D100000 */   daddu     $v0, $zero, $zero
   .L003EAEF0:
-    /* 2EB070 003EAEF0 9877060C */  jal        func_0019DE60
+    /* 2EB070 003EAEF0 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EB074 003EAEF4 00000000 */   nop
     /* 2EB078 003EAEF8 03004014 */  bnez       $v0, .L003EAF08
     /* 2EB07C 003EAEFC 00000000 */   nop

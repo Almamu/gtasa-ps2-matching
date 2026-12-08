@@ -33,7 +33,7 @@ glabel func_004BDA30
     /* 3BDC00 004BDA80 0000A0E4 */  swc1       $f0, 0x0($a1)
     /* 3BDC04 004BDA84 0400A2E4 */  swc1       $f2, 0x4($a1)
     /* 3BDC08 004BDA88 0800A1E4 */  swc1       $f1, 0x8($a1)
-    /* 3BDC0C 004BDA8C 9C210A0C */  jal        func_00288670
+    /* 3BDC0C 004BDA8C 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 3BDC10 004BDA90 2D280000 */   daddu     $a1, $zero, $zero
     /* 3BDC14 004BDA94 52004010 */  beqz       $v0, .L004BDBE0
     /* 3BDC18 004BDA98 2D800000 */   daddu     $s0, $zero, $zero
@@ -85,7 +85,7 @@ glabel func_004BDA30
     /* 3BDCCC 004BDB4C 000021E6 */  swc1       $f1, 0x0($s1)
     /* 3BDCD0 004BDB50 040021C6 */  lwc1       $f1, 0x4($s1)
     /* 3BDCD4 004BDB54 00080046 */  add.s      $f0, $f1, $f0
-    /* 3BDCD8 004BDB58 9C210A0C */  jal        func_00288670
+    /* 3BDCD8 004BDB58 9C210A0C */  jal        TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
     /* 3BDCDC 004BDB5C 040020E6 */   swc1      $f0, 0x4($s1)
     /* 3BDCE0 004BDB60 0D004014 */  bnez       $v0, .L004BDB98
     /* 3BDCE4 004BDB64 01000624 */   addiu     $a2, $zero, 0x1

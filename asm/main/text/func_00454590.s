@@ -50,7 +50,7 @@ glabel func_00454590
     /* 354798 00454618 2D280002 */  daddu      $a1, $s0, $zero
     /* 35479C 0045461C 24002EC6 */  lwc1       $f14, 0x24($s1)
     /* 3547A0 00454620 0C002626 */  addiu      $a2, $s1, 0xC
-    /* 3547A4 00454624 B44F110C */  jal        func_00453ED0
+    /* 3547A4 00454624 B44F110C */  jal        SetTarget__27CTaskComplexFollowNodeRouteFPC4CPedRC7CVectorfffb
     /* 3547A8 00454628 01000724 */   addiu     $a3, $zero, 0x1
     /* 3547AC 0045462C 4C002492 */  lbu        $a0, 0x4C($s1)
     /* 3547B0 00454630 01000230 */  andi       $v0, $zero, 0x1
@@ -64,7 +64,7 @@ glabel func_00454590
     /* 3547D0 00454650 3000268E */  lw         $a2, 0x30($s1)
     /* 3547D4 00454654 BC170200 */  dsll32     $v0, $v0, 30
     /* 3547D8 00454658 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 3547DC 0045465C CC50110C */  jal        func_00454330
+    /* 3547DC 0045465C CC50110C */  jal        GetSubTaskType__27CTaskComplexFollowNodeRouteFibRC11CPointRoute
     /* 3547E0 00454660 2B280200 */   sltu      $a1, $zero, $v0
     /* 3547E4 00454664 4C002392 */  lbu        $v1, 0x4C($s1)
     /* 3547E8 00454668 3C1F0300 */  dsll32     $v1, $v1, 28

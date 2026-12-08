@@ -59,7 +59,7 @@ glabel func_0029BC60
     /* 19BE88 0029BD08 2D200002 */  daddu      $a0, $s0, $zero
     /* 19BE8C 0029BD0C 2410A200 */  and        $v0, $a1, $v0
     /* 19BE90 0029BD10 25104300 */  or         $v0, $v0, $v1
-    /* 19BE94 0029BD14 187A0A0C */  jal        func_0029E860
+    /* 19BE94 0029BD14 187A0A0C */  jal        Extinguish__5CFireFv
     /* 19BE98 0029BD18 000002A2 */   sb        $v0, 0x0($s0)
     /* 19BE9C 0029BD1C 08000010 */  b          .L0029BD40
     /* 19BEA0 0029BD20 2D100002 */   daddu     $v0, $s0, $zero

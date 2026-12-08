@@ -10,7 +10,7 @@
 nonmatching func_00292390, 0x8
 
 glabel func_00292390
-    /* 192510 00292390 5EE40D08 */  j          func_00379178
+    /* 192510 00292390 5EE40D08 */  j          AtomicDefaultRenderCallBack
     /* 192514 00292394 00000000 */   nop
 endlabel func_00292390
     /* 192518 00292398 00000000 */  nop

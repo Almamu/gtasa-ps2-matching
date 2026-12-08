@@ -46,7 +46,7 @@ glabel func_002B2BB0
     /* 1B2DB4 002B2C34 06AD0046 */  mov.s      $f20, $f21
     /* 1B2DB8 002B2C38 080081C4 */  lwc1       $f1, 0x8($a0)
     /* 1B2DBC 002B2C3C 010B0046 */  sub.s      $f12, $f1, $f0
-    /* 1B2DC0 002B2C40 24080A0C */  jal        func_00282090
+    /* 1B2DC0 002B2C40 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 1B2DC4 002B2C44 8000A427 */   addiu     $a0, $sp, 0x80
     /* 1B2DC8 002B2C48 03004010 */  beqz       $v0, .L002B2C58
     /* 1B2DCC 002B2C4C 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_002B2BB0
     /* 1B2E24 002B2CA4 0000A0FF */  sd         $zero, 0x0($sp)
     /* 1B2E28 002B2CA8 0800A0FF */  sd         $zero, 0x8($sp)
     /* 1B2E2C 002B2CAC 080001C6 */  lwc1       $f1, 0x8($s0)
-    /* 1B2E30 002B2CB0 24080A0C */  jal        func_00282090
+    /* 1B2E30 002B2CB0 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 1B2E34 002B2CB4 010B0046 */   sub.s     $f12, $f1, $f0
     /* 1B2E38 002B2CB8 03004010 */  beqz       $v0, .L002B2CC8
     /* 1B2E3C 002B2CBC 00000000 */   nop

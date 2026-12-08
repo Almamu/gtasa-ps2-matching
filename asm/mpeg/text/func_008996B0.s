@@ -180,7 +180,7 @@ glabel func_008996B0
     /* BFC0 00899940 2D200000 */  daddu      $a0, $zero, $zero
     /* BFC4 00899944 AC22150C */  jal        sceGsSyncPath
     /* BFC8 00899948 2D280000 */   daddu     $a1, $zero, $zero
-    /* BFCC 0089994C E001040C */  jal        func_00100780
+    /* BFCC 0089994C E001040C */  jal        Free__10CMemoryMgrFPv
     /* BFD0 00899950 2D200002 */   daddu     $a0, $s0, $zero
     /* BFD4 00899954 7000BFDF */  ld         $ra, 0x70($sp)
     /* BFD8 00899958 6000B67B */  lq         $s6, 0x60($sp)

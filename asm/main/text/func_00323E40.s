@@ -18,7 +18,7 @@ glabel func_00323E40
     /* 223FD4 00323E54 E005428C */  lw         $v0, 0x5E0($v0)
     /* 223FD8 00323E58 11004010 */  beqz       $v0, .L00323EA0
     /* 223FDC 00323E5C 2D80C000 */   daddu     $s0, $a2, $zero
-    /* 223FE0 00323E60 4CFE0C0C */  jal        func_0033F930
+    /* 223FE0 00323E60 4CFE0C0C */  jal        RwFrameGetLTM
     /* 223FE4 00323E64 2D204000 */   daddu     $a0, $v0, $zero
     /* 223FE8 00323E68 300040C4 */  lwc1       $f0, 0x30($v0)
     /* 223FEC 00323E6C 2000A0E7 */  swc1       $f0, 0x20($sp)

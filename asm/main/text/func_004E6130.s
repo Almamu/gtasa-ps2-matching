@@ -18,17 +18,17 @@ glabel func_004E6130
     /* 3E62C4 004E6144 0C00828C */  lw         $v0, 0xC($a0)
     /* 3E62C8 004E6148 7B004010 */  beqz       $v0, .L004E6338
     /* 3E62CC 004E614C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3E62D0 004E6150 1073060C */  jal        func_0019CC40
+    /* 3E62D0 004E6150 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3E62D4 004E6154 2D200002 */   daddu     $a0, $s0, $zero
     /* 3E62D8 004E6158 06004014 */  bnez       $v0, .L004E6174
     /* 3E62DC 004E615C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3E62E0 004E6160 1073060C */  jal        func_0019CC40
+    /* 3E62E0 004E6160 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3E62E4 004E6164 0C00248E */   lw        $a0, 0xC($s1)
     /* 3E62E8 004E6168 06004010 */  beqz       $v0, .L004E6184
     /* 3E62EC 004E616C 00000000 */   nop
     /* 3E62F0 004E6170 2D202002 */  daddu      $a0, $s1, $zero
   .L004E6174:
-    /* 3E62F4 004E6174 0098130C */  jal        func_004E6000
+    /* 3E62F4 004E6174 0098130C */  jal        AbortIK__22CTaskComplexPassObjectFP4CPed
     /* 3E62F8 004E6178 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E62FC 004E617C 72000010 */  b          .L004E6348
     /* 3E6300 004E6180 2D100000 */   daddu     $v0, $zero, $zero
@@ -49,7 +49,7 @@ glabel func_004E6130
     /* 3E6330 004E61B0 2C00248E */  lw         $a0, 0x2C($s1)
     /* 3E6334 004E61B4 03008010 */  beqz       $a0, .L004E61C4
     /* 3E6338 004E61B8 00000000 */   nop
-    /* 3E633C 004E61BC 74AE0B0C */  jal        func_002EB9D0
+    /* 3E633C 004E61BC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3E6340 004E61C0 2C002526 */   addiu     $a1, $s1, 0x2C
   .L004E61C4:
     /* 3E6344 004E61C4 1400028E */  lw         $v0, 0x14($s0)
@@ -153,7 +153,7 @@ glabel func_004E6130
   .L004E6338:
     /* 3E64B8 004E6338 2D202002 */  daddu      $a0, $s1, $zero
   .L004E633C:
-    /* 3E64BC 004E633C 0098130C */  jal        func_004E6000
+    /* 3E64BC 004E633C 0098130C */  jal        AbortIK__22CTaskComplexPassObjectFP4CPed
     /* 3E64C0 004E6340 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E64C4 004E6344 2D100000 */  daddu      $v0, $zero, $zero
   .L004E6348:

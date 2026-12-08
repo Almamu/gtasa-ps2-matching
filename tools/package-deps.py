@@ -39,6 +39,9 @@ PATHS = [
     f"{GCC_LIB}/crtn.o",
     f"{GCC_LIB}/crtbegin.o",
     f"{GCC_LIB}/crtend.o",
+    # Metrowerks' Standard Library and C++ runtime from CodeWarrior for PS2 R3.04 (archive.org's ps2_sdks,
+    # CodeWarrior_for_PS2_3.04_MPTP1.zip: its installer's PS2_Support), which the game's std::vector comes from
+    "deps/codewarrior-ps2-r3.04/PS2_Support",
 ]
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 

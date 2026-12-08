@@ -18,13 +18,13 @@ glabel func_005598D0
     /* 459A64 005598E4 2D808000 */  daddu      $s0, $a0, $zero
     /* 459A68 005598E8 90D682AF */  sw         $v0, %gp_rel(D_00668880)($gp)
     /* 459A6C 005598EC 280085AC */  sw         $a1, 0x28($a0)
-    /* 459A70 005598F0 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 459A70 005598F0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 459A74 005598F4 185F150C */  jal        func_00557C60
-    /* 459A78 005598F8 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
-    /* 459A7C 005598FC 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 459A78 005598F8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
+    /* 459A7C 005598FC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 459A80 00559900 2C0002AE */  sw         $v0, 0x2C($s0)
     /* 459A84 00559904 745F150C */  jal        func_00557DD0
-    /* 459A88 00559908 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 459A88 00559908 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 459A8C 0055990C 240002AE */  sw         $v0, 0x24($s0)
     /* 459A90 00559910 0800038E */  lw         $v1, 0x8($s0)
     /* 459A94 00559914 0800612C */  sltiu      $at, $v1, 0x8
@@ -39,9 +39,9 @@ glabel func_005598D0
   jlabel .L00559938
     /* 459AB8 00559938 0C00058E */  lw         $a1, 0xC($s0)
     /* 459ABC 0055993C 1400078E */  lw         $a3, 0x14($s0)
-    /* 459AC0 00559940 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 459AC0 00559940 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 459AC4 00559944 1C000892 */  lbu        $t0, 0x1C($s0)
-    /* 459AC8 00559948 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 459AC8 00559948 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 459ACC 0055994C 7C61150C */  jal        func_005585F0
     /* 459AD0 00559950 FFFF0624 */   addiu     $a2, $zero, -0x1
     /* 459AD4 00559954 01000324 */  addiu      $v1, $zero, 0x1
@@ -71,10 +71,10 @@ glabel func_005598D0
   .L005599A8:
     /* 459B28 005599A8 04000586 */  lh         $a1, 0x4($s0)
     /* 459B2C 005599AC CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
-    /* 459B30 005599B0 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 459B30 005599B0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 459B34 005599B4 00608244 */  mtc1       $v0, $f12
     /* 459B38 005599B8 FFFF2632 */  andi       $a2, $s1, 0xFFFF
-    /* 459B3C 005599BC 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 459B3C 005599BC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 459B40 005599C0 EC60150C */  jal        func_005583B0
     /* 459B44 005599C4 2D380000 */   daddu     $a3, $zero, $zero
     /* 459B48 005599C8 01003126 */  addiu      $s1, $s1, 0x1
@@ -88,10 +88,10 @@ glabel func_005598D0
     /* 459B64 005599E4 00000000 */  nop
   .L005599E8:
     /* 459B68 005599E8 04000586 */  lh         $a1, 0x4($s0)
-    /* 459B6C 005599EC 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 459B6C 005599EC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 459B70 005599F0 FFFF2632 */  andi       $a2, $s1, 0xFFFF
     /* 459B74 005599F4 D060150C */  jal        func_00558340
-    /* 459B78 005599F8 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 459B78 005599F8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 459B7C 005599FC 01003126 */  addiu      $s1, $s1, 0x1
     /* 459B80 00559A00 0200232A */  slti       $v1, $s1, 0x2
     /* 459B84 00559A04 F8FF6014 */  bnez       $v1, .L005599E8
@@ -100,9 +100,9 @@ glabel func_005598D0
     /* 459B90 00559A10 080003AE */   sw        $v1, 0x8($s0)
     /* 459B94 00559A14 00000000 */  nop
   jlabel .L00559A18
-    /* 459B98 00559A18 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 459B98 00559A18 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 459B9C 00559A1C 9061150C */  jal        func_00558640
-    /* 459BA0 00559A20 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 459BA0 00559A20 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 459BA4 00559A24 07000324 */  addiu      $v1, $zero, 0x7
     /* 459BA8 00559A28 09000010 */  b          .L00559A50
     /* 459BAC 00559A2C 080003AE */   sw        $v1, 0x8($s0)

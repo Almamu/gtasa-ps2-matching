@@ -21,8 +21,8 @@ glabel func_002FCF00
     /* 1FD0A0 002FCF20 809F050C */  jal        func_00167E00
     /* 1FD0A4 002FCF24 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1FD0A8 002FCF28 22008386 */  lh         $v1, 0x22($s4)
-    /* 1FD0AC 002FCF2C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 1FD0B0 002FCF30 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1FD0AC 002FCF2C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1FD0B0 002FCF30 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1FD0B4 002FCF34 80180300 */  sll        $v1, $v1, 2
     /* 1FD0B8 002FCF38 21104300 */  addu       $v0, $v0, $v1
     /* 1FD0BC 002FCF3C 0000538C */  lw         $s3, 0x0($v0)
@@ -395,7 +395,7 @@ glabel func_002FCF00
     /* 1FD62C 002FD4AC A850040C */  jal        func_001142A0
     /* 1FD630 002FD4B0 02000524 */   addiu     $a1, $zero, 0x2
     /* 1FD634 002FD4B4 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 1FD638 002FD4B8 E83A040C */  jal        func_0010EBA0
+    /* 1FD638 002FD4B8 E83A040C */  jal        __dt__7CMatrixFv
     /* 1FD63C 002FD4BC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1FD640 002FD4C0 6000BFDF */  ld         $ra, 0x60($sp)
     /* 1FD644 002FD4C4 0000B4C7 */  lwc1       $f20, 0x0($sp)

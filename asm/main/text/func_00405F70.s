@@ -267,8 +267,8 @@ glabel func_00405F70
     /* 306480 00406300 2A0062A4 */  sh         $v0, 0x2A($v1)
   .L00406304:
     /* 306484 00406304 2C00448E */  lw         $a0, 0x2C($s2)
-    /* 306488 00406308 4000053C */  lui        $a1, %hi(func_00407BF0)
-    /* 30648C 0040630C F07BA524 */  addiu      $a1, $a1, %lo(func_00407BF0)
+    /* 306488 00406308 4000053C */  lui        $a1, %hi(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)
+    /* 30648C 0040630C F07BA524 */  addiu      $a1, $a1, %lo(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)
     /* 306490 00406310 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 306494 00406314 2D304002 */   daddu     $a2, $s2, $zero
     /* 306498 00406318 AC000010 */  b          .L004065CC
@@ -366,8 +366,8 @@ glabel func_00405F70
     /* 3065D8 00406458 C42A040C */  jal        func_0010AB10
     /* 3065DC 0040645C 2C00448E */   lw        $a0, 0x2C($s2)
     /* 3065E0 00406460 2C00448E */  lw         $a0, 0x2C($s2)
-    /* 3065E4 00406464 4000053C */  lui        $a1, %hi(func_00407BF0)
-    /* 3065E8 00406468 F07BA524 */  addiu      $a1, $a1, %lo(func_00407BF0)
+    /* 3065E4 00406464 4000053C */  lui        $a1, %hi(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)
+    /* 3065E8 00406468 F07BA524 */  addiu      $a1, $a1, %lo(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)
     /* 3065EC 0040646C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3065F0 00406470 2D304002 */   daddu     $a2, $s2, $zero
     /* 3065F4 00406474 36004386 */  lh         $v1, 0x36($s2)
@@ -442,9 +442,9 @@ glabel func_00405F70
     /* 3066E4 00406564 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3066E8 00406568 0A306200 */   movz      $a2, $v1, $v0
     /* 3066EC 0040656C 2C0042AE */  sw         $v0, 0x2C($s2)
-    /* 3066F0 00406570 4000053C */  lui        $a1, %hi(func_00407BF0)
+    /* 3066F0 00406570 4000053C */  lui        $a1, %hi(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)
     /* 3066F4 00406574 2C00448E */  lw         $a0, 0x2C($s2)
-    /* 3066F8 00406578 F07BA524 */  addiu      $a1, $a1, %lo(func_00407BF0)
+    /* 3066F8 00406578 F07BA524 */  addiu      $a1, $a1, %lo(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)
     /* 3066FC 0040657C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 306700 00406580 2D304002 */   daddu     $a2, $s2, $zero
     /* 306704 00406584 10000010 */  b          .L004065C8

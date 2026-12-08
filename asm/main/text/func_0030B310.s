@@ -76,9 +76,9 @@ glabel func_0030B310
   .L0030B400:
     /* 20B580 0030B400 05000012 */  beqz       $s0, .L0030B418
     /* 20B584 0030B404 00000000 */   nop
-    /* 20B588 0030B408 3403838F */  lw         $v1, %gp_rel(D_0066B524)($gp)
+    /* 20B588 0030B408 3403838F */  lw         $v1, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* 20B58C 0030B40C FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 20B590 0030B410 340383AF */  sw         $v1, %gp_rel(D_0066B524)($gp)
+    /* 20B590 0030B410 340383AF */  sw         $v1, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* 20B594 0030B414 00000000 */  nop
   .L0030B418:
     /* 20B598 0030B418 2000BFDF */  ld         $ra, 0x20($sp)

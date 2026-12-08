@@ -44,7 +44,7 @@ glabel func_004AEE40
     /* 3AF034 004AEEB4 00608344 */  mtc1       $v1, $f12
     /* 3AF038 004AEEB8 D0070524 */  addiu      $a1, $zero, 0x7D0
     /* 3AF03C 004AEEBC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3AF040 004AEEC0 F062100C */  jal        func_00418BC0
+    /* 3AF040 004AEEC0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3AF044 004AEEC4 2D380000 */   daddu     $a3, $zero, $zero
   .L004AEEC8:
     /* 3AF048 004AEEC8 1B000010 */  b          .L004AEF38

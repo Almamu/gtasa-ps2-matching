@@ -11,17 +11,17 @@ nonmatching func_00897B40, 0xAC
 
 glabel func_00897B40
     /* A1C0 00897B40 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* A1C4 00897B44 8000043C */  lui        $a0, %hi(D_00802260)
+    /* A1C4 00897B44 8000043C */  lui        $a0, %hi(StatTypesFloat__6CStats)
     /* A1C8 00897B48 2000BFFF */  sd         $ra, 0x20($sp)
-    /* A1CC 00897B4C 60228424 */  addiu      $a0, $a0, %lo(D_00802260)
+    /* A1CC 00897B4C 60228424 */  addiu      $a0, $a0, %lo(StatTypesFloat__6CStats)
     /* A1D0 00897B50 1000B17F */  sq         $s1, 0x10($sp)
     /* A1D4 00897B54 48010524 */  addiu      $a1, $zero, 0x148
     /* A1D8 00897B58 AC3A220C */  jal        func_0088EAB0
     /* A1DC 00897B5C 0000B07F */   sq        $s0, 0x0($sp)
-    /* A1E0 00897B60 8000043C */  lui        $a0, %hi(D_008023B0)
+    /* A1E0 00897B60 8000043C */  lui        $a0, %hi(StatTypesInt__6CStats)
     /* A1E4 00897B64 7C030524 */  addiu      $a1, $zero, 0x37C
     /* A1E8 00897B68 AC3A220C */  jal        func_0088EAB0
-    /* A1EC 00897B6C B0238424 */   addiu     $a0, $a0, %lo(D_008023B0)
+    /* A1EC 00897B6C B0238424 */   addiu     $a0, $a0, %lo(StatTypesInt__6CStats)
     /* A1F0 00897B70 8000043C */  lui        $a0, %hi(D_00802820)
     /* A1F4 00897B74 80000524 */  addiu      $a1, $zero, 0x80
     /* A1F8 00897B78 AC3A220C */  jal        func_0088EAB0

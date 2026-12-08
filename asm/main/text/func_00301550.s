@@ -10,7 +10,7 @@
 nonmatching SetCurrentTxd__9CTxdStoreFi, 0x44
 
 glabel SetCurrentTxd__9CTxdStoreFi
-    /* 2016D0 00301550 640F838F */  lw         $v1, %gp_rel(D_0066C154)($gp)
+    /* 2016D0 00301550 640F838F */  lw         $v1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 2016D4 00301554 0400628C */  lw         $v0, 0x4($v1)
     /* 2016D8 00301558 21104400 */  addu       $v0, $v0, $a0
     /* 2016DC 0030155C 00004290 */  lbu        $v0, 0x0($v0)

@@ -230,7 +230,7 @@ glabel func_00584570
     /* 484A20 005848A0 06030046 */  mov.s      $f12, $f0
     /* 484A24 005848A4 00000000 */  nop
   .L005848A8:
-    /* 484A28 005848A8 10ED140C */  jal        func_0053B440
+    /* 484A28 005848A8 10ED140C */  jal        log10f
     /* 484A2C 005848AC 00000000 */   nop
     /* 484A30 005848B0 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 484A34 005848B4 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
@@ -325,7 +325,7 @@ glabel func_00584570
     /* 484B74 005849F4 00000000 */  nop
   .L005849F8:
     /* 484B78 005849F8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 484B7C 005849FC ACA8150C */  jal        func_0056A2B0
+    /* 484B7C 005849FC ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 484B80 00584A00 2D280002 */   daddu     $a1, $s0, $zero
     /* 484B84 00584A04 3000BFDF */  ld         $ra, 0x30($sp)
     /* 484B88 00584A08 0000B4C7 */  lwc1       $f20, 0x0($sp)

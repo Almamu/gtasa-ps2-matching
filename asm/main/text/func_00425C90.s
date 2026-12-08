@@ -20,7 +20,7 @@ glabel func_00425C90
     /* 325E2C 00425CAC 6600023C */  lui        $v0, %hi(D_0065FC90)
     /* 325E30 00425CB0 2D280000 */  daddu      $a1, $zero, $zero
     /* 325E34 00425CB4 90FC4224 */  addiu      $v0, $v0, %lo(D_0065FC90)
-    /* 325E38 00425CB8 1463100C */  jal        func_00418C50
+    /* 325E38 00425CB8 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 325E3C 00425CBC 000022AE */   sw        $v0, 0x0($s1)
     /* 325E40 00425CC0 3C141000 */  dsll32     $v0, $s0, 16
     /* 325E44 00425CC4 3F140200 */  dsra32     $v0, $v0, 16

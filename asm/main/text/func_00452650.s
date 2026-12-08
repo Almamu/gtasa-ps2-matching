@@ -226,7 +226,7 @@ glabel func_00452650
     /* 352AE0 00452960 00608344 */  mtc1       $v1, $f12
     /* 352AE4 00452964 2D204000 */  daddu      $a0, $v0, $zero
     /* 352AE8 00452968 2D300000 */  daddu      $a2, $zero, $zero
-    /* 352AEC 0045296C F062100C */  jal        func_00418BC0
+    /* 352AEC 0045296C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 352AF0 00452970 2D380000 */   daddu     $a3, $zero, $zero
     /* 352AF4 00452974 2D804000 */  daddu      $s0, $v0, $zero
   .L00452978:

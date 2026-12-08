@@ -221,13 +221,13 @@ glabel func_002782D0
     /* 178750 002785D0 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 178754 002785D4 24482801 */  and        $t1, $t1, $t0
     /* 178758 002785D8 00A88944 */  mtc1       $t1, $f21
-    /* 17875C 002785DC 480C80C7 */  lwc1       $f0, %gp_rel(D_0066BE38)($gp)
+    /* 17875C 002785DC 480C80C7 */  lwc1       $f0, %gp_rel(InterpolationValue__8CWeather)($gp)
     /* 178760 002785E0 00000944 */  mfc1       $t1, $f0
     /* 178764 002785E4 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 178768 002785E8 24482801 */  and        $t1, $t1, $t0
     /* 17876C 002785EC 00B08944 */  mtc1       $t1, $f22
-    /* 178770 002785F0 340C8487 */  lh         $a0, %gp_rel(D_0066BE24)($gp)
-    /* 178774 002785F4 380C8387 */  lh         $v1, %gp_rel(D_0066BE28)($gp)
+    /* 178770 002785F0 340C8487 */  lh         $a0, %gp_rel(OldWeatherType__8CWeather)($gp)
+    /* 178774 002785F4 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 178778 002785F8 940CA28F */  lw         $v0, 0xC94($sp)
     /* 17877C 002785FC 1C0984A7 */  sh         $a0, %gp_rel(D_0066BB0C)($gp)
     /* 178780 00278600 11004010 */  beqz       $v0, .L00278648
@@ -260,21 +260,21 @@ glabel func_002782D0
     /* 1787DC 0027865C FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 1787E0 00278660 24482801 */  and        $t1, $t1, $t0
     /* 1787E4 00278664 00B88944 */  mtc1       $t1, $f23
-    /* 1787E8 00278668 340C8287 */  lh         $v0, %gp_rel(D_0066BE24)($gp)
+    /* 1787E8 00278668 340C8287 */  lh         $v0, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 1787EC 0027866C 800AA427 */  addiu      $a0, $sp, 0xA80
     /* 1787F0 00278670 2D286002 */  daddu      $a1, $s3, $zero
     /* 1787F4 00278674 3C340200 */  dsll32     $a2, $v0, 16
     /* 1787F8 00278678 6CDA090C */  jal        func_002769B0
     /* 1787FC 0027867C 3F340600 */   dsra32    $a2, $a2, 16
-    /* 178800 00278680 340C8687 */  lh         $a2, %gp_rel(D_0066BE24)($gp)
+    /* 178800 00278680 340C8687 */  lh         $a2, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 178804 00278684 E009A427 */  addiu      $a0, $sp, 0x9E0
     /* 178808 00278688 6CDA090C */  jal        func_002769B0
     /* 17880C 0027868C 2D284002 */   daddu     $a1, $s2, $zero
-    /* 178810 00278690 380C8687 */  lh         $a2, %gp_rel(D_0066BE28)($gp)
+    /* 178810 00278690 380C8687 */  lh         $a2, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 178814 00278694 4009A427 */  addiu      $a0, $sp, 0x940
     /* 178818 00278698 6CDA090C */  jal        func_002769B0
     /* 17881C 0027869C 2D286002 */   daddu     $a1, $s3, $zero
-    /* 178820 002786A0 380C8687 */  lh         $a2, %gp_rel(D_0066BE28)($gp)
+    /* 178820 002786A0 380C8687 */  lh         $a2, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 178824 002786A4 A008A427 */  addiu      $a0, $sp, 0x8A0
     /* 178828 002786A8 6CDA090C */  jal        func_002769B0
     /* 17882C 002786AC 2D284002 */   daddu     $a1, $s2, $zero
@@ -315,7 +315,7 @@ glabel func_002782D0
     /* 1788B0 00278730 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 1788B4 00278734 24482801 */  and        $t1, $t1, $t0
     /* 1788B8 00278738 00C08944 */  mtc1       $t1, $f24
-    /* 1788BC 0027873C 340C8387 */  lh         $v1, %gp_rel(D_0066BE24)($gp)
+    /* 1788BC 0027873C 340C8387 */  lh         $v1, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 1788C0 00278740 03000224 */  addiu      $v0, $zero, 0x3
     /* 1788C4 00278744 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 1788C8 00278748 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -375,7 +375,7 @@ glabel func_002782D0
     /* 178998 00278818 A8DC090C */  jal        func_002772A0
     /* 17899C 0027881C 46CB0046 */   mov.s     $f13, $f25
   .L00278820:
-    /* 1789A0 00278820 380C8387 */  lh         $v1, %gp_rel(D_0066BE28)($gp)
+    /* 1789A0 00278820 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 1789A4 00278824 03000224 */  addiu      $v0, $zero, 0x3
     /* 1789A8 00278828 1D006210 */  beq        $v1, $v0, .L002788A0
     /* 1789AC 0027882C 02000224 */   addiu     $v0, $zero, 0x2
@@ -2007,7 +2007,7 @@ glabel func_002782D0
     /* 17A190 0027A010 02008228 */  slti       $v0, $a0, 0x2
     /* 17A194 0027A014 D6FF4014 */  bnez       $v0, .L00279F70
     /* 17A198 0027A018 00000000 */   nop
-    /* 17A19C 0027A01C 0409828F */  lw         $v0, %gp_rel(D_0066BAF4)($gp)
+    /* 17A19C 0027A01C 0409828F */  lw         $v0, %gp_rel(m_bExtraColourOn__10CTimeCycle)($gp)
     /* 17A1A0 0027A020 13004010 */  beqz       $v0, .L0027A070
     /* 17A1A4 0027A024 00000000 */   nop
     /* 17A1A8 0027A028 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
@@ -2020,13 +2020,13 @@ glabel func_002782D0
     /* 17A1C4 0027A044 24482801 */  and        $t1, $t1, $t0
     /* 17A1C8 0027A048 00108944 */  mtc1       $t1, $f2
     /* 17A1CC 0027A04C 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 17A1D0 0027A050 080980C7 */  lwc1       $f0, %gp_rel(D_0066BAF8)($gp)
+    /* 17A1D0 0027A050 080980C7 */  lwc1       $f0, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A1D4 0027A054 00088244 */  mtc1       $v0, $f1
     /* 17A1D8 0027A058 00000000 */  nop
     /* 17A1DC 0027A05C 00000246 */  add.s      $f0, $f0, $f2
     /* 17A1E0 0027A060 29080046 */  min.s      $f0, $f1, $f0
     /* 17A1E4 0027A064 12000010 */  b          .L0027A0B0
-    /* 17A1E8 0027A068 080980E7 */   swc1      $f0, %gp_rel(D_0066BAF8)($gp)
+    /* 17A1E8 0027A068 080980E7 */   swc1      $f0, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A1EC 0027A06C 00000000 */  nop
   .L0027A070:
     /* 17A1F0 0027A070 F042023C */  lui        $v0, (0x42F00000 >> 16)
@@ -2038,21 +2038,21 @@ glabel func_002782D0
     /* 17A208 0027A088 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 17A20C 0027A08C 24482801 */  and        $t1, $t1, $t0
     /* 17A210 0027A090 00108944 */  mtc1       $t1, $f2
-    /* 17A214 0027A094 080980C7 */  lwc1       $f0, %gp_rel(D_0066BAF8)($gp)
+    /* 17A214 0027A094 080980C7 */  lwc1       $f0, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A218 0027A098 00088044 */  mtc1       $zero, $f1
     /* 17A21C 0027A09C 00000000 */  nop
     /* 17A220 0027A0A0 01000246 */  sub.s      $f0, $f0, $f2
     /* 17A224 0027A0A4 28080046 */  max.s      $f0, $f1, $f0
-    /* 17A228 0027A0A8 080980E7 */  swc1       $f0, %gp_rel(D_0066BAF8)($gp)
+    /* 17A228 0027A0A8 080980E7 */  swc1       $f0, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A22C 0027A0AC 00000000 */  nop
   .L0027A0B0:
-    /* 17A230 0027A0B0 080981C7 */  lwc1       $f1, %gp_rel(D_0066BAF8)($gp)
+    /* 17A230 0027A0B0 080981C7 */  lwc1       $f1, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A234 0027A0B4 00008044 */  mtc1       $zero, $f0
     /* 17A238 0027A0B8 00000000 */  nop
     /* 17A23C 0027A0BC 36080046 */  c.le.s     $f1, $f0
     /* 17A240 0027A0C0 3D000145 */  bc1t       .L0027A1B8
     /* 17A244 0027A0C4 00000000 */   nop
-    /* 17A248 0027A0C8 080980C7 */  lwc1       $f0, %gp_rel(D_0066BAF8)($gp)
+    /* 17A248 0027A0C8 080980C7 */  lwc1       $f0, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A24C 0027A0CC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 17A250 0027A0D0 00088244 */  mtc1       $v0, $f1
     /* 17A254 0027A0D4 00000000 */  nop
@@ -2061,14 +2061,14 @@ glabel func_002782D0
     /* 17A260 0027A0E0 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 17A264 0027A0E4 24482801 */  and        $t1, $t1, $t0
     /* 17A268 0027A0E8 00B08944 */  mtc1       $t1, $f22
-    /* 17A26C 0027A0EC FC08858F */  lw         $a1, %gp_rel(D_0066BAEC)($gp)
-    /* 17A270 0027A0F0 0009868F */  lw         $a2, %gp_rel(D_0066BAF0)($gp)
+    /* 17A26C 0027A0EC FC08858F */  lw         $a1, %gp_rel(m_ExtraColour__10CTimeCycle)($gp)
+    /* 17A270 0027A0F0 0009868F */  lw         $a2, %gp_rel(m_ExtraColourWeatherType__10CTimeCycle)($gp)
     /* 17A274 0027A0F4 6CDA090C */  jal        func_002769B0
     /* 17A278 0027A0F8 0003A427 */   addiu     $a0, $sp, 0x300
-    /* 17A27C 0027A0FC FC08868F */  lw         $a2, %gp_rel(D_0066BAEC)($gp)
+    /* 17A27C 0027A0FC FC08868F */  lw         $a2, %gp_rel(m_ExtraColour__10CTimeCycle)($gp)
     /* 17A280 0027A100 7000033C */  lui        $v1, %hi(D_00706DE0)
     /* 17A284 0027A104 01000264 */  daddiu     $v0, $zero, 0x1
-    /* 17A288 0027A108 0009848F */  lw         $a0, %gp_rel(D_0066BAF0)($gp)
+    /* 17A288 0027A108 0009848F */  lw         $a0, %gp_rel(m_ExtraColourWeatherType__10CTimeCycle)($gp)
     /* 17A28C 0027A10C E06D6324 */  addiu      $v1, $v1, %lo(D_00706DE0)
     /* 17A290 0027A110 40280600 */  sll        $a1, $a2, 1
     /* 17A294 0027A114 2128A600 */  addu       $a1, $a1, $a2
@@ -2091,9 +2091,9 @@ glabel func_002782D0
   .L0027A158:
     /* 17A2D8 0027A158 0F00E014 */  bnez       $a3, .L0027A198
     /* 17A2DC 0027A15C 00000000 */   nop
-    /* 17A2E0 0027A160 FC08868F */  lw         $a2, %gp_rel(D_0066BAEC)($gp)
+    /* 17A2E0 0027A160 FC08868F */  lw         $a2, %gp_rel(m_ExtraColour__10CTimeCycle)($gp)
     /* 17A2E4 0027A164 7000043C */  lui        $a0, %hi(D_00706F60)
-    /* 17A2E8 0027A168 0009838F */  lw         $v1, %gp_rel(D_0066BAF0)($gp)
+    /* 17A2E8 0027A168 0009838F */  lw         $v1, %gp_rel(m_ExtraColourWeatherType__10CTimeCycle)($gp)
     /* 17A2EC 0027A16C 606F8424 */  addiu      $a0, $a0, %lo(D_00706F60)
     /* 17A2F0 0027A170 40280600 */  sll        $a1, $a2, 1
     /* 17A2F4 0027A174 2128A600 */  addu       $a1, $a1, $a2
@@ -2107,7 +2107,7 @@ glabel func_002782D0
     /* 17A314 0027A194 2D100000 */  daddu      $v0, $zero, $zero
   .L0027A198:
     /* 17A318 0027A198 2B100200 */  sltu       $v0, $zero, $v0
-    /* 17A31C 0027A19C 08098DC7 */  lwc1       $f13, %gp_rel(D_0066BAF8)($gp)
+    /* 17A31C 0027A19C 08098DC7 */  lwc1       $f13, %gp_rel(m_ExtraColourInter__10CTimeCycle)($gp)
     /* 17A320 0027A1A0 01004738 */  xori       $a3, $v0, 0x1
     /* 17A324 0027A1A4 06B30046 */  mov.s      $f12, $f22
     /* 17A328 0027A1A8 2D208002 */  daddu      $a0, $s4, $zero
@@ -2182,13 +2182,13 @@ glabel func_002782D0
     /* 17A438 0027A2B8 A8DC090C */  jal        func_002772A0
     /* 17A43C 0027A2BC 010B0046 */   sub.s     $f12, $f1, $f0
   .L0027A2C0:
-    /* 17A440 0027A2C0 680C81C7 */  lwc1       $f1, %gp_rel(D_0066BE58)($gp)
+    /* 17A440 0027A2C0 680C81C7 */  lwc1       $f1, %gp_rel(InTunnelness__8CWeather)($gp)
     /* 17A444 0027A2C4 00008044 */  mtc1       $zero, $f0
     /* 17A448 0027A2C8 00000000 */  nop
     /* 17A44C 0027A2CC 36080046 */  c.le.s     $f1, $f0
     /* 17A450 0027A2D0 45000145 */  bc1t       .L0027A3E8
     /* 17A454 0027A2D4 00000000 */   nop
-    /* 17A458 0027A2D8 680C80C7 */  lwc1       $f0, %gp_rel(D_0066BE58)($gp)
+    /* 17A458 0027A2D8 680C80C7 */  lwc1       $f0, %gp_rel(InTunnelness__8CWeather)($gp)
     /* 17A45C 0027A2DC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 17A460 0027A2E0 00088244 */  mtc1       $v0, $f1
     /* 17A464 0027A2E4 00000000 */  nop
@@ -2253,7 +2253,7 @@ glabel func_002782D0
     /* 17A544 0027A3C4 00000000 */  nop
   .L0027A3C8:
     /* 17A548 0027A3C8 2B100200 */  sltu       $v0, $zero, $v0
-    /* 17A54C 0027A3CC 680C8DC7 */  lwc1       $f13, %gp_rel(D_0066BE58)($gp)
+    /* 17A54C 0027A3CC 680C8DC7 */  lwc1       $f13, %gp_rel(InTunnelness__8CWeather)($gp)
     /* 17A550 0027A3D0 01004738 */  xori       $a3, $v0, 0x1
     /* 17A554 0027A3D4 06B30046 */  mov.s      $f12, $f22
     /* 17A558 0027A3D8 2D208002 */  daddu      $a0, $s4, $zero
@@ -2422,7 +2422,7 @@ glabel func_002782D0
     /* 17A7E0 0027A660 34080046 */  c.lt.s     $f1, $f0
     /* 17A7E4 0027A664 10000145 */  bc1t       .L0027A6A8
     /* 17A7E8 0027A668 00000000 */   nop
-    /* 17A7EC 0027A66C C00C8293 */  lbu        $v0, %gp_rel(D_0066BEB0)($gp)
+    /* 17A7EC 0027A66C C00C8293 */  lbu        $v0, %gp_rel(bScriptsForceRain__8CWeather)($gp)
     /* 17A7F0 0027A670 19004014 */  bnez       $v0, .L0027A6D8
     /* 17A7F4 0027A674 00000000 */   nop
     /* 17A7F8 0027A678 301E0C0C */  jal        func_003078C0

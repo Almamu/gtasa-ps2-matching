@@ -26,13 +26,13 @@ glabel func_004119F0
     /* 311BA4 00411A24 0000428C */  lw         $v0, 0x0($v0)
     /* 311BA8 00411A28 05004014 */  bnez       $v0, .L00411A40
     /* 311BAC 00411A2C 2D88A000 */   daddu     $s1, $a1, $zero
-    /* 311BB0 00411A30 D41E040C */  jal        func_00107B50
+    /* 311BB0 00411A30 D41E040C */  jal        GetAnimBlockName__12CAnimManagerF12AssocGroupId
     /* 311BB4 00411A34 00000000 */   nop
-    /* 311BB8 00411A38 501E040C */  jal        func_00107940
+    /* 311BB8 00411A38 501E040C */  jal        GetAnimationBlock__12CAnimManagerFPCc
     /* 311BBC 00411A3C 2D204000 */   daddu     $a0, $v0, $zero
   .L00411A40:
-    /* 311BC0 00411A40 6700033C */  lui        $v1, %hi(D_00677EB0)
-    /* 311BC4 00411A44 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 311BC0 00411A40 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
+    /* 311BC4 00411A44 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 311BC8 00411A48 23184300 */  subu       $v1, $v0, $v1
     /* 311BCC 00411A4C 03006104 */  bgez       $v1, .L00411A5C
     /* 311BD0 00411A50 43210300 */   sra       $a0, $v1, 5
@@ -52,7 +52,7 @@ glabel func_004119F0
     /* 311C00 00411A80 09004292 */  lbu        $v0, 0x9($s2)
     /* 311C04 00411A84 05004014 */  bnez       $v0, .L00411A9C
     /* 311C08 00411A88 00000000 */   nop
-    /* 311C0C 00411A8C 0828040C */  jal        func_0010A020
+    /* 311C0C 00411A8C 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 311C10 00411A90 00000000 */   nop
     /* 311C14 00411A94 01000224 */  addiu      $v0, $zero, 0x1
     /* 311C18 00411A98 090042A2 */  sb         $v0, 0x9($s2)
@@ -114,9 +114,9 @@ glabel func_004119F0
     /* 311CE0 00411B60 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 311CE4 00411B64 1800248E */   lw        $a0, 0x18($s1)
     /* 311CE8 00411B68 2C0042AE */  sw         $v0, 0x2C($s2)
-    /* 311CEC 00411B6C 4100053C */  lui        $a1, %hi(func_00412C40)
+    /* 311CEC 00411B6C 4100053C */  lui        $a1, %hi(FinishAnimGangDriveByCB__22CTaskSimpleGangDriveByFP21CAnimBlendAssociationPv)
     /* 311CF0 00411B70 2C00448E */  lw         $a0, 0x2C($s2)
-    /* 311CF4 00411B74 402CA524 */  addiu      $a1, $a1, %lo(func_00412C40)
+    /* 311CF4 00411B74 402CA524 */  addiu      $a1, $a1, %lo(FinishAnimGangDriveByCB__22CTaskSimpleGangDriveByFP21CAnimBlendAssociationPv)
     /* 311CF8 00411B78 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 311CFC 00411B7C 2D304002 */   daddu     $a2, $s2, $zero
     /* 311D00 00411B80 0F004382 */  lb         $v1, 0xF($s2)
@@ -128,7 +128,7 @@ glabel func_004119F0
     /* 311D18 00411B98 16002010 */  beqz       $at, .L00411BF4
     /* 311D1C 00411B9C 00000000 */   nop
     /* 311D20 00411BA0 3000428E */  lw         $v0, 0x30($s2)
-    /* 311D24 00411BA4 D240150C */  jal        func_00550348
+    /* 311D24 00411BA4 D240150C */  jal        rand
     /* 311D28 00411BA8 20005384 */   lh        $s3, 0x20($v0)
     /* 311D2C 00411BAC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 311D30 00411BB0 00088344 */  mtc1       $v1, $f1
@@ -161,7 +161,7 @@ glabel func_004119F0
     /* 311D98 00411C18 FEFF6330 */  andi       $v1, $v1, 0xFFFE
     /* 311D9C 00411C1C 2A00A3A4 */  sh         $v1, 0x2A($a1)
     /* 311DA0 00411C20 100042A2 */  sb         $v0, 0x10($s2)
-    /* 311DA4 00411C24 1073060C */  jal        func_0019CC40
+    /* 311DA4 00411C24 1073060C */  jal        IsPlayer__4CPedCFv
     /* 311DA8 00411C28 0F0040A2 */   sb        $zero, 0xF($s2)
     /* 311DAC 00411C2C 07004014 */  bnez       $v0, .L00411C4C
     /* 311DB0 00411C30 00000000 */   nop

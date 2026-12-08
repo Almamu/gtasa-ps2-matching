@@ -14,7 +14,7 @@ glabel func_0059FF40
     /* 4A00C4 0059FF44 1000BFFF */  sd         $ra, 0x10($sp)
     /* 4A00C8 0059FF48 0000B07F */  sq         $s0, 0x0($sp)
     /* 4A00CC 0059FF4C 040085AC */  sw         $a1, 0x4($a0)
-    /* 4A00D0 0059FF50 9880160C */  jal        func_005A0260
+    /* 4A00D0 0059FF50 9880160C */  jal        ClearSplashInfo__25CAEWaterCannonAudioEntityFv
     /* 4A00D4 0059FF54 2D808000 */   daddu     $s0, $a0, $zero
     /* 4A00D8 0059FF58 01000324 */  addiu      $v1, $zero, 0x1
     /* 4A00DC 0059FF5C 7C0003A2 */  sb         $v1, 0x7C($s0)

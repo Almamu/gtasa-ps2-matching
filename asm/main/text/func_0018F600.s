@@ -14,7 +14,7 @@ glabel func_0018F600
     /* 8F784 0018F604 3000BFFF */  sd         $ra, 0x30($sp)
     /* 8F788 0018F608 2000B07F */  sq         $s0, 0x20($sp)
     /* 8F78C 0018F60C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 8F790 0018F610 5C90090C */  jal        func_00264170
+    /* 8F790 0018F610 5C90090C */  jal        FindPlayerWanted__Fi
     /* 8F794 0018F614 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 8F798 0018F618 2C00428C */  lw         $v0, 0x2C($v0)
     /* 8F79C 0018F61C 08004010 */  beqz       $v0, .L0018F640
@@ -24,7 +24,7 @@ glabel func_0018F600
     /* 8F7AC 0018F62C B400838C */  lw         $v1, 0xB4($a0)
     /* 8F7B0 0018F630 03006214 */  bne        $v1, $v0, .L0018F640
     /* 8F7B4 0018F634 01000524 */   addiu     $a1, $zero, 0x1
-    /* 8F7B8 0018F638 7803120C */  jal        func_00480DE0
+    /* 8F7B8 0018F638 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 8F7BC 0018F63C 00000000 */   nop
   .L0018F640:
     /* 8F7C0 0018F640 C052060C */  jal        func_00194B00
@@ -60,7 +60,7 @@ glabel func_0018F600
     /* 8F838 0018F6B8 2D300000 */  daddu      $a2, $zero, $zero
     /* 8F83C 0018F6BC 2D380000 */  daddu      $a3, $zero, $zero
     /* 8F840 0018F6C0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 8F844 0018F6C4 48B00B0C */  jal        func_002EC120
+    /* 8F844 0018F6C4 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 8F848 0018F6C8 2D480000 */   daddu     $t1, $zero, $zero
     /* 8F84C 0018F6CC 00000000 */  nop
   .L0018F6D0:
@@ -120,7 +120,7 @@ glabel func_0018F600
     /* 8F91C 0018F79C 2D480000 */  daddu      $t1, $zero, $zero
     /* 8F920 0018F7A0 2D500000 */  daddu      $t2, $zero, $zero
     /* 8F924 0018F7A4 2D580000 */  daddu      $t3, $zero, $zero
-    /* 8F928 0018F7A8 90FE090C */  jal        func_0027FA40
+    /* 8F928 0018F7A8 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 8F92C 0018F7AC 1800A0FF */   sd        $zero, 0x18($sp)
     /* 8F930 0018F7B0 7C00A38F */  lw         $v1, 0x7C($sp)
     /* 8F934 0018F7B4 06006010 */  beqz       $v1, .L0018F7D0

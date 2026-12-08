@@ -42,7 +42,7 @@ glabel func_00493430
     /* 393618 00493498 2D202002 */  daddu      $a0, $s1, $zero
     /* 39361C 0049349C 2D300002 */  daddu      $a2, $s0, $zero
     /* 393620 004934A0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 393624 004934A4 944F120C */  jal        func_00493E50
+    /* 393624 004934A4 944F120C */  jal        ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 393628 004934A8 2D380000 */   daddu     $a3, $zero, $zero
     /* 39362C 004934AC 2D284000 */  daddu      $a1, $v0, $zero
   .L004934B0:

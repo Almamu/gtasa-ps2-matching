@@ -11,9 +11,9 @@ nonmatching func_0022F3B0, 0xBC
 
 glabel func_0022F3B0
     /* 12F530 0022F3B0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 12F534 0022F3B4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 12F534 0022F3B4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12F538 0022F3B8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 12F53C 0022F3BC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 12F53C 0022F3BC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12F540 0022F3C0 0000B07F */  sq         $s0, 0x0($sp)
     /* 12F544 0022F3C4 2D808000 */  daddu      $s0, $a0, $zero
     /* 12F548 0022F3C8 1400A28C */  lw         $v0, 0x14($a1)

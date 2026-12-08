@@ -83,11 +83,11 @@ glabel func_004E3EC0
     /* 3E4144 004E3FC4 00000000 */   nop
     /* 3E4148 004E3FC8 1F004010 */  beqz       $v0, .L004E4048
     /* 3E414C 004E3FCC 00000000 */   nop
-    /* 3E4150 004E3FD0 741E040C */  jal        func_001079D0
+    /* 3E4150 004E3FD0 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3E4154 004E3FD4 58D18427 */   addiu     $a0, $gp, %gp_rel(D_00668348)
-    /* 3E4158 004E3FD8 6700033C */  lui        $v1, %hi(D_00677EB0)
+    /* 3E4158 004E3FD8 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 3E415C 004E3FDC 40210200 */  sll        $a0, $v0, 5
-    /* 3E4160 004E3FE0 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 3E4160 004E3FE0 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 3E4164 004E3FE4 21206400 */  addu       $a0, $v1, $a0
     /* 3E4168 004E3FE8 10008490 */  lbu        $a0, 0x10($a0)
     /* 3E416C 004E3FEC 01000324 */  addiu      $v1, $zero, 0x1
@@ -100,7 +100,7 @@ glabel func_004E3EC0
     /* 3E4188 004E4008 1C002292 */   lbu       $v0, 0x1C($s1)
     /* 3E418C 004E400C 2D204000 */  daddu      $a0, $v0, $zero
   .L004E4010:
-    /* 3E4190 004E4010 0828040C */  jal        func_0010A020
+    /* 3E4190 004E4010 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 3E4194 004E4014 00000000 */   nop
     /* 3E4198 004E4018 01000224 */  addiu      $v0, $zero, 0x1
     /* 3E419C 004E401C 0A000010 */  b          .L004E4048
@@ -110,9 +110,9 @@ glabel func_004E3EC0
     /* 3E41A8 004E4028 00000000 */   nop
     /* 3E41AC 004E402C 06004014 */  bnez       $v0, .L004E4048
     /* 3E41B0 004E4030 00000000 */   nop
-    /* 3E41B4 004E4034 741E040C */  jal        func_001079D0
+    /* 3E41B4 004E4034 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3E41B8 004E4038 60D18427 */   addiu     $a0, $gp, %gp_rel(D_00668350)
-    /* 3E41BC 004E403C 1028040C */  jal        func_0010A040
+    /* 3E41BC 004E403C 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 3E41C0 004E4040 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E41C4 004E4044 1C0020A2 */  sb         $zero, 0x1C($s1)
   .L004E4048:
@@ -130,7 +130,7 @@ glabel func_004E3EC0
     /* 3E41F0 004E4070 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E41F4 004E4074 3F004014 */  bnez       $v0, .L004E4174
     /* 3E41F8 004E4078 00000000 */   nop
-    /* 3E41FC 004E407C D240150C */  jal        func_00550348
+    /* 3E41FC 004E407C D240150C */  jal        rand
     /* 3E4200 004E4080 00000000 */   nop
     /* 3E4204 004E4084 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3E4208 004E4088 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -208,7 +208,7 @@ glabel func_004E3EC0
     /* 3E4310 004E4190 2D300000 */  daddu      $a2, $zero, $zero
     /* 3E4314 004E4194 2D380000 */  daddu      $a3, $zero, $zero
     /* 3E4318 004E4198 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3E431C 004E419C 48B00B0C */  jal        func_002EC120
+    /* 3E431C 004E419C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3E4320 004E41A0 2D480000 */   daddu     $t1, $zero, $zero
     /* 3E4324 004E41A4 0B000010 */  b          .L004E41D4
     /* 3E4328 004E41A8 0800228E */   lw        $v0, 0x8($s1)

@@ -21,12 +21,12 @@ glabel func_004C11D0
     /* 3C1370 004C11F0 2D88E000 */  daddu      $s1, $a3, $zero
     /* 3C1374 004C11F4 20EE090C */  jal        func_0027B880
     /* 3C1378 004C11F8 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3C137C 004C11FC 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 3C137C 004C11FC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3C1380 004C1200 80181000 */  sll        $v1, $s0, 2
-    /* 3C1384 004C1204 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 3C1384 004C1204 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3C1388 004C1208 21104300 */  addu       $v0, $v0, $v1
     /* 3C138C 004C120C 0000508C */  lw         $s0, 0x0($v0)
-    /* 3C1390 004C1210 640F838F */  lw         $v1, %gp_rel(D_0066C154)($gp)
+    /* 3C1390 004C1210 640F838F */  lw         $v1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 3C1394 004C1214 0A000586 */  lh         $a1, 0xA($s0)
     /* 3C1398 004C1218 0400628C */  lw         $v0, 0x4($v1)
     /* 3C139C 004C121C 21104500 */  addu       $v0, $v0, $a1

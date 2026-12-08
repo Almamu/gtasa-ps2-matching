@@ -29,8 +29,8 @@ glabel func_001FA720
     /* FA8E0 001FA760 05000010 */  b          .L001FA778
     /* FA8E4 001FA764 140002AE */   sw        $v0, 0x14($s0)
   .L001FA768:
-    /* FA8E8 001FA768 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* FA8EC 001FA76C F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* FA8E8 001FA768 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* FA8EC 001FA76C F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* FA8F0 001FA770 21104300 */  addu       $v0, $v0, $v1
     /* FA8F4 001FA774 140002AE */  sw         $v0, 0x14($s0)
   .L001FA778:
@@ -79,7 +79,7 @@ glabel func_001FA720
     /* FA990 001FA810 140002AE */  sw         $v0, 0x14($s0)
     /* FA994 001FA814 00000000 */  nop
   .L001FA818:
-    /* FA998 001FA818 7802140C */  jal        func_005009E0
+    /* FA998 001FA818 7802140C */  jal        ReinitialiseSwitchStatementData__11CTheScriptsFv
     /* FA99C 001FA81C 00000000 */   nop
     /* FA9A0 001FA820 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* FA9A4 001FA824 CC00028E */  lw         $v0, 0xCC($s0)

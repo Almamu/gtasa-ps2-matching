@@ -130,7 +130,7 @@ glabel func_001A0CD0
   .L001A0E74:
     /* A0FF4 001A0E74 D8EE090C */  jal        func_0027BB60
     /* A0FF8 001A0E78 00000000 */   nop
-    /* A0FFC 001A0E7C 50AF0B0C */  jal        func_002EBD40
+    /* A0FFC 001A0E7C 50AF0B0C */  jal        PruneReferences__7CEntityFv
     /* A1000 001A0E80 2D202002 */   daddu     $a0, $s1, $zero
     /* A1004 001A0E84 58072482 */  lb         $a0, 0x758($s1)
     /* A1008 001A0E88 26000224 */  addiu      $v0, $zero, 0x26
@@ -287,7 +287,7 @@ glabel func_001A0CD0
     /* A1240 001A10C0 8C04050C */  jal        GetTargetHeadRange__11CWeaponInfoFv
     /* A1244 001A10C4 00000000 */   nop
     /* A1248 001A10C8 46050046 */  mov.s      $f21, $f0
-    /* A124C 001A10CC 9877060C */  jal        func_0019DE60
+    /* A124C 001A10CC 9877060C */  jal        IsAlive__4CPedCFv
     /* A1250 001A10D0 2D204002 */   daddu     $a0, $s2, $zero
     /* A1254 001A10D4 33004010 */  beqz       $v0, .L001A11A4
     /* A1258 001A10D8 00000000 */   nop
@@ -763,11 +763,11 @@ glabel func_001A0CD0
     /* A1934 001A17B4 0A004216 */  bne        $s2, $v0, .L001A17E0
     /* A1938 001A17B8 23000224 */   addiu     $v0, $zero, 0x23
     /* A193C 001A17BC 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* A1940 001A17C0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* A1940 001A17C0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* A1944 001A17C4 00608044 */  mtc1       $zero, $f12
-    /* A1948 001A17C8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* A1948 001A17C8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* A194C 001A17CC 00688244 */  mtc1       $v0, $f13
-    /* A1950 001A17D0 9C03160C */  jal        func_00580E70
+    /* A1950 001A17D0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* A1954 001A17D4 29000524 */   addiu     $a1, $zero, 0x29
     /* A1958 001A17D8 0D000010 */  b          .L001A1810
     /* A195C 001A17DC 00000000 */   nop
@@ -779,11 +779,11 @@ glabel func_001A0CD0
     /* A1970 001A17F0 00000000 */   nop
   .L001A17F4:
     /* A1974 001A17F4 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* A1978 001A17F8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* A1978 001A17F8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* A197C 001A17FC 00608044 */  mtc1       $zero, $f12
-    /* A1980 001A1800 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* A1980 001A1800 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* A1984 001A1804 00688244 */  mtc1       $v0, $f13
-    /* A1988 001A1808 9C03160C */  jal        func_00580E70
+    /* A1988 001A1808 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* A198C 001A180C 2A000524 */   addiu     $a1, $zero, 0x2A
   .L001A1810:
     /* A1990 001A1810 1C000012 */  beqz       $s0, .L001A1884
@@ -855,7 +855,7 @@ glabel func_001A0CD0
     /* A1A90 001A1910 21186400 */  addu       $v1, $v1, $a0
     /* A1A94 001A1914 000040C4 */  lwc1       $f0, 0x0($v0)
     /* A1A98 001A1918 00006DC4 */  lwc1       $f13, 0x0($v1)
-    /* A1A9C 001A191C 0AED140C */  jal        func_0053B428
+    /* A1A9C 001A191C 0AED140C */  jal        atan2f
     /* A1AA0 001A1920 07030046 */   neg.s     $f12, $f0
     /* A1AA4 001A1924 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* A1AA8 001A1928 06030046 */   mov.s     $f12, $f0
@@ -1070,7 +1070,7 @@ glabel func_001A0CD0
     /* A1D9C 001A1C1C 85004290 */  lbu        $v0, 0x85($v0)
     /* A1DA0 001A1C20 0D004010 */  beqz       $v0, .L001A1C58
     /* A1DA4 001A1C24 2D202002 */   daddu     $a0, $s1, $zero
-    /* A1DA8 001A1C28 1073060C */  jal        func_0019CC40
+    /* A1DA8 001A1C28 1073060C */  jal        IsPlayer__4CPedCFv
     /* A1DAC 001A1C2C 00000000 */   nop
     /* A1DB0 001A1C30 09004010 */  beqz       $v0, .L001A1C58
     /* A1DB4 001A1C34 2D200000 */   daddu     $a0, $zero, $zero
@@ -1257,7 +1257,7 @@ glabel func_001A0CD0
     /* A2040 001A1EC0 8F004014 */  bnez       $v0, .L001A2100
     /* A2044 001A1EC4 2D202002 */   daddu     $a0, $s1, $zero
     /* A2048 001A1EC8 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* A204C 001A1ECC B48F090C */  jal        func_00263ED0
+    /* A204C 001A1ECC B48F090C */  jal        FindPlayerVehicle__Fib
     /* A2050 001A1ED0 2D280000 */   daddu     $a1, $zero, $zero
     /* A2054 001A1ED4 89004014 */  bnez       $v0, .L001A20FC
     /* A2058 001A1ED8 00000000 */   nop
@@ -1270,18 +1270,18 @@ glabel func_001A0CD0
     /* A2074 001A1EF4 21104300 */  addu       $v0, $v0, $v1
     /* A2078 001A1EF8 00004290 */  lbu        $v0, 0x0($v0)
     /* A207C 001A1EFC 7F004010 */  beqz       $v0, .L001A20FC
-    /* A2080 001A1F00 8500023C */   lui       $v0, %hi(D_0084A930)
-    /* A2084 001A1F04 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A2080 001A1F00 8500023C */   lui       $v0, %hi(ms_groups__10CPedGroups)
+    /* A2084 001A1F04 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A2088 001A1F08 21104300 */  addu       $v0, $v0, $v1
-    /* A208C 001A1F0C A03A120C */  jal        func_0048EA80
+    /* A208C 001A1F0C A03A120C */  jal        CountMembersExcludingLeader__19CPedGroupMembershipCFv
     /* A2090 001A1F10 08004424 */   addiu     $a0, $v0, 0x8
     /* A2094 001A1F14 2D804000 */  daddu      $s0, $v0, $zero
     /* A2098 001A1F18 7800001A */  blez       $s0, .L001A20FC
     /* A209C 001A1F1C 00000000 */   nop
     /* A20A0 001A1F20 B804248E */  lw         $a0, 0x4B8($s1)
-    /* A20A4 001A1F24 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A20A4 001A1F24 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A20A8 001A1F28 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A20AC 001A1F2C 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A20AC 001A1F2C 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A20B0 001A1F30 2D280000 */  daddu      $a1, $zero, $zero
     /* A20B4 001A1F34 3800848C */  lw         $a0, 0x38($a0)
     /* A20B8 001A1F38 18188300 */  mult       $v1, $a0, $v1
@@ -1294,9 +1294,9 @@ glabel func_001A0CD0
     /* A20D4 001A1F54 69000145 */  bc1t       .L001A20FC
     /* A20D8 001A1F58 00000000 */   nop
     /* A20DC 001A1F5C B804248E */  lw         $a0, 0x4B8($s1)
-    /* A20E0 001A1F60 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A20E0 001A1F60 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A20E4 001A1F64 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A20E8 001A1F68 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A20E8 001A1F68 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A20EC 001A1F6C 2D280000 */  daddu      $a1, $zero, $zero
     /* A20F0 001A1F70 3800848C */  lw         $a0, 0x38($a0)
     /* A20F4 001A1F74 18188300 */  mult       $v1, $a0, $v1
@@ -1320,7 +1320,7 @@ glabel func_001A0CD0
     /* A213C 001A1FBC 2D300000 */  daddu      $a2, $zero, $zero
     /* A2140 001A1FC0 2D380000 */  daddu      $a3, $zero, $zero
     /* A2144 001A1FC4 2D400000 */  daddu      $t0, $zero, $zero
-    /* A2148 001A1FC8 48B00B0C */  jal        func_002EC120
+    /* A2148 001A1FC8 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* A214C 001A1FCC 2D480000 */   daddu     $t1, $zero, $zero
     /* A2150 001A1FD0 0B000010 */  b          .L001A2000
     /* A2154 001A1FD4 2D800000 */   daddu     $s0, $zero, $zero
@@ -1332,7 +1332,7 @@ glabel func_001A0CD0
     /* A2168 001A1FE8 2D300000 */  daddu      $a2, $zero, $zero
     /* A216C 001A1FEC 2D380000 */  daddu      $a3, $zero, $zero
     /* A2170 001A1FF0 2D400000 */  daddu      $t0, $zero, $zero
-    /* A2174 001A1FF4 48B00B0C */  jal        func_002EC120
+    /* A2174 001A1FF4 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* A2178 001A1FF8 2D480000 */   daddu     $t1, $zero, $zero
     /* A217C 001A1FFC 2D800000 */  daddu      $s0, $zero, $zero
   .L001A2000:
@@ -1340,19 +1340,19 @@ glabel func_001A0CD0
     /* A2184 001A2004 0700022A */   slti      $v0, $s0, 0x7
   .L001A2008:
     /* A2188 001A2008 B804248E */  lw         $a0, 0x4B8($s1)
-    /* A218C 001A200C 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A218C 001A200C 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A2190 001A2010 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A2194 001A2014 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A2194 001A2014 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A2198 001A2018 2D280002 */  daddu      $a1, $s0, $zero
     /* A219C 001A201C 3800848C */  lw         $a0, 0x38($a0)
     /* A21A0 001A2020 18188300 */  mult       $v1, $a0, $v1
     /* A21A4 001A2024 21104300 */  addu       $v0, $v0, $v1
-    /* A21A8 001A2028 543A120C */  jal        func_0048E950
+    /* A21A8 001A2028 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* A21AC 001A202C 08004424 */   addiu     $a0, $v0, 0x8
     /* A21B0 001A2030 2D904000 */  daddu      $s2, $v0, $zero
     /* A21B4 001A2034 2D004012 */  beqz       $s2, .L001A20EC
     /* A21B8 001A2038 00000000 */   nop
-    /* A21BC 001A203C D240150C */  jal        func_00550348
+    /* A21BC 001A203C D240150C */  jal        rand
     /* A21C0 001A2040 00000000 */   nop
     /* A21C4 001A2044 00088244 */  mtc1       $v0, $f1
     /* A21C8 001A2048 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -1372,7 +1372,7 @@ glabel func_001A0CD0
     /* A2200 001A2080 34080046 */  c.lt.s     $f1, $f0
     /* A2204 001A2084 19000045 */  bc1f       .L001A20EC
     /* A2208 001A2088 00000000 */   nop
-    /* A220C 001A208C D240150C */  jal        func_00550348
+    /* A220C 001A208C D240150C */  jal        rand
     /* A2210 001A2090 00000000 */   nop
     /* A2214 001A2094 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* A2218 001A2098 DC050324 */  addiu      $v1, $zero, 0x5DC
@@ -1394,7 +1394,7 @@ glabel func_001A0CD0
     /* A2258 001A20D8 02080046 */  mul.s      $f0, $f1, $f0
     /* A225C 001A20DC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* A2260 001A20E0 00000244 */  mfc1       $v0, $f0
-    /* A2264 001A20E4 48B00B0C */  jal        func_002EC120
+    /* A2264 001A20E4 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* A2268 001A20E8 B80B4624 */   addiu     $a2, $v0, 0xBB8
   .L001A20EC:
     /* A226C 001A20EC 01001026 */  addiu      $s0, $s0, 0x1
@@ -1420,7 +1420,7 @@ glabel func_001A0CD0
     /* A22B0 001A2130 2D300000 */  daddu      $a2, $zero, $zero
     /* A22B4 001A2134 2D380000 */  daddu      $a3, $zero, $zero
     /* A22B8 001A2138 2D400000 */  daddu      $t0, $zero, $zero
-    /* A22BC 001A213C 48B00B0C */  jal        func_002EC120
+    /* A22BC 001A213C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* A22C0 001A2140 2D480000 */   daddu     $t1, $zero, $zero
   .L001A2144:
     /* A22C4 001A2144 5000BFDF */  ld         $ra, 0x50($sp)

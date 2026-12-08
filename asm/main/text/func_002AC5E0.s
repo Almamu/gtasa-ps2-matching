@@ -88,7 +88,7 @@ glabel func_002AC5E0
     /* 1AC88C 002AC70C 2C00A1E7 */  swc1       $f1, 0x2C($sp)
     /* 1AC890 002AC710 94C20A0C */  jal        func_002B0A50
     /* 1AC894 002AC714 2400A0E7 */   swc1      $f0, 0x24($sp)
-    /* 1AC898 002AC718 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 1AC898 002AC718 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 1AC89C 002AC71C F40B828F */  lw         $v0, %gp_rel(D_0066BDE4)($gp)
     /* 1AC8A0 002AC720 23106200 */  subu       $v0, $v1, $v0
     /* 1AC8A4 002AC724 BD02412C */  sltiu      $at, $v0, 0x2BD
@@ -124,12 +124,12 @@ glabel func_002AC5E0
     /* 1AC918 002AC798 1400A0E7 */   swc1      $f0, 0x14($sp)
     /* 1AC91C 002AC79C 2D200000 */  daddu      $a0, $zero, $zero
   .L002AC7A0:
-    /* 1AC920 002AC7A0 34A30A0C */  jal        func_002A8CD0
+    /* 1AC920 002AC7A0 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1AC924 002AC7A4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1AC928 002AC7A8 5C8B8DC7 */  lwc1       $f13, %gp_rel(D_00663D4C)($gp)
     /* 1AC92C 002AC7AC 3CA20A0C */  jal        func_002A88F0
     /* 1AC930 002AC7B0 58868CC7 */   lwc1      $f12, %gp_rel(D_00663848)($gp)
-    /* 1AC934 002AC7B4 50A30A0C */  jal        func_002A8D40
+    /* 1AC934 002AC7B4 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1AC938 002AC7B8 2D200000 */   daddu     $a0, $zero, $zero
     /* 1AC93C 002AC7BC 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 1AC940 002AC7C0 00608244 */  mtc1       $v0, $f12
@@ -137,7 +137,7 @@ glabel func_002AC5E0
     /* 1AC948 002AC7C8 00000000 */   nop
     /* 1AC94C 002AC7CC 30A30A0C */  jal        func_002A8CC0
     /* 1AC950 002AC7D0 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1AC954 002AC7D4 28A30A0C */  jal        func_002A8CA0
+    /* 1AC954 002AC7D4 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1AC958 002AC7D8 01000424 */   addiu     $a0, $zero, 0x1
     /* 1AC95C 002AC7DC 6800A427 */  addiu      $a0, $sp, 0x68
     /* 1AC960 002AC7E0 2D280000 */  daddu      $a1, $zero, $zero
@@ -156,14 +156,14 @@ glabel func_002AC5E0
     /* 1AC994 002AC814 04000624 */   addiu     $a2, $zero, 0x4
     /* 1AC998 002AC818 7CA20A0C */  jal        func_002A89F0
     /* 1AC99C 002AC81C 6400A427 */   addiu     $a0, $sp, 0x64
-    /* 1AC9A0 002AC820 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 1AC9A0 002AC820 6A00043C */  lui        $a0, %hi(TheText)
     /* 1AC9A4 002AC824 C8BC8527 */  addiu      $a1, $gp, %gp_rel(D_00666EB8)
-    /* 1AC9A8 002AC828 643B060C */  jal        func_0018ED90
-    /* 1AC9AC 002AC82C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 1AC9A8 002AC828 643B060C */  jal        Get__5CTextFPCc
+    /* 1AC9AC 002AC82C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1AC9B0 002AC830 608B8DC7 */  lwc1       $f13, %gp_rel(D_00663D50)($gp)
     /* 1AC9B4 002AC834 AC42033C */  lui        $v1, (0x42AC0000 >> 16)
     /* 1AC9B8 002AC838 00608344 */  mtc1       $v1, $f12
-    /* 1AC9BC 002AC83C C49B0A0C */  jal        func_002A6F10
+    /* 1AC9BC 002AC83C C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1AC9C0 002AC840 2D204000 */   daddu     $a0, $v0, $zero
     /* 1AC9C4 002AC844 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1AC9C8 002AC848 0800E003 */  jr         $ra

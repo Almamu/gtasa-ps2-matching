@@ -30,21 +30,21 @@ glabel func_002B0320
     /* 1B04E4 002B0364 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
     /* 1B04E8 002B0368 34006014 */  bnez       $v1, .L002B043C
     /* 1B04EC 002B036C 00000000 */   nop
-    /* 1B04F0 002B0370 A8018393 */  lbu        $v1, %gp_rel(D_0066B398)($gp)
+    /* 1B04F0 002B0370 A8018393 */  lbu        $v1, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)
     /* 1B04F4 002B0374 31006014 */  bnez       $v1, .L002B043C
     /* 1B04F8 002B0378 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1B04FC 002B037C B48F090C */  jal        func_00263ED0
+    /* 1B04FC 002B037C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1B0500 002B0380 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B0504 002B0384 0E004010 */  beqz       $v0, .L002B03C0
     /* 1B0508 002B0388 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1B050C 002B038C B48F090C */  jal        func_00263ED0
+    /* 1B050C 002B038C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1B0510 002B0390 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B0514 002B0394 D005438C */  lw         $v1, 0x5D0($v0)
     /* 1B0518 002B0398 04000224 */  addiu      $v0, $zero, 0x4
     /* 1B051C 002B039C 18006210 */  beq        $v1, $v0, .L002B0400
     /* 1B0520 002B03A0 00000000 */   nop
     /* 1B0524 002B03A4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1B0528 002B03A8 B48F090C */  jal        func_00263ED0
+    /* 1B0528 002B03A8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1B052C 002B03AC 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B0530 002B03B0 D005438C */  lw         $v1, 0x5D0($v0)
     /* 1B0534 002B03B4 03000224 */  addiu      $v0, $zero, 0x3
@@ -68,8 +68,8 @@ glabel func_002B0320
     /* 1B0578 002B03F8 A4B30A0C */  jal        func_002ACE90
     /* 1B057C 002B03FC 00000000 */   nop
   .L002B0400:
-    /* 1B0580 002B0400 7C00013C */  lui        $at, %hi(D_007C2990)
-    /* 1B0584 002B0404 90292290 */  lbu        $v0, %lo(D_007C2990)($at)
+    /* 1B0580 002B0400 7C00013C */  lui        $at, %hi(m_BigMessage__4CHud)
+    /* 1B0584 002B0404 90292290 */  lbu        $v0, %lo(m_BigMessage__4CHud)($at)
     /* 1B0588 002B0408 03004014 */  bnez       $v0, .L002B0418
     /* 1B058C 002B040C 2D200000 */   daddu     $a0, $zero, $zero
     /* 1B0590 002B0410 14BB0A0C */  jal        func_002AEC50

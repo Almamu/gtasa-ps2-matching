@@ -61,7 +61,7 @@ glabel func_0028A600
     /* 18A834 0028A6B4 01000224 */  addiu      $v0, $zero, 0x1
     /* 18A838 0028A6B8 5D006214 */  bne        $v1, $v0, .L0028A830
     /* 18A83C 0028A6BC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18A840 0028A6C0 9877060C */  jal        func_0019DE60
+    /* 18A840 0028A6C0 9877060C */  jal        IsAlive__4CPedCFv
     /* 18A844 0028A6C4 00000000 */   nop
     /* 18A848 0028A6C8 59004010 */  beqz       $v0, .L0028A830
     /* 18A84C 0028A6CC 00000000 */   nop

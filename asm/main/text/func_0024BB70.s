@@ -19,8 +19,8 @@ glabel func_0024BB70
     /* 14BD08 0024BB88 ECBC080C */  jal        func_0022F3B0
     /* 14BD0C 0024BB8C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 14BD10 0024BB90 22002486 */  lh         $a0, 0x22($s1)
-    /* 14BD14 0024BB94 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 14BD18 0024BB98 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 14BD14 0024BB94 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 14BD18 0024BB98 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 14BD1C 0024BB9C 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 14BD20 0024BBA0 3400A2C7 */  lwc1       $f2, 0x34($sp)
     /* 14BD24 0024BBA4 80200400 */  sll        $a0, $a0, 2

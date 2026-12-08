@@ -195,13 +195,13 @@ glabel func_003BE740
     /* 2BEB60 003BE9E0 4000A427 */  addiu      $a0, $sp, 0x40
     /* 2BEB64 003BE9E4 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 2BEB68 003BE9E8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2BEB6C 003BE9EC F062100C */  jal        func_00418BC0
+    /* 2BEB6C 003BE9EC F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 2BEB70 003BE9F0 2D380000 */   daddu     $a3, $zero, $zero
     /* 2BEB74 003BE9F4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 2BEB78 003BE9F8 2C63100C */  jal        func_00418CB0
+    /* 2BEB78 003BE9F8 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 2BEB7C 003BE9FC 2D282002 */   daddu     $a1, $s1, $zero
     /* 2BEB80 003BEA00 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 2BEB84 003BEA04 1463100C */  jal        func_00418C50
+    /* 2BEB84 003BEA04 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 2BEB88 003BEA08 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2BEB8C 003BEA0C 2D204002 */  daddu      $a0, $s2, $zero
     /* 2BEB90 003BEA10 2D302002 */  daddu      $a2, $s1, $zero

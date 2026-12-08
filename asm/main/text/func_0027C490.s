@@ -18,11 +18,11 @@ glabel func_0027C490
     /* 17C624 0027C4A4 20038046 */  cvt.s.w    $f12, $f0
     /* 17C628 0027C4A8 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 17C62C 0027C4AC 84000424 */   addiu     $a0, $zero, 0x84
-    /* 17C630 0027C4B0 5C90090C */  jal        func_00264170
+    /* 17C630 0027C4B0 5C90090C */  jal        FindPlayerWanted__Fi
     /* 17C634 0027C4B4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 17C638 0027C4B8 0000428C */  lw         $v0, 0x0($v0)
     /* 17C63C 0027C4BC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 17C640 0027C4C0 5C90090C */  jal        func_00264170
+    /* 17C640 0027C4C0 5C90090C */  jal        FindPlayerWanted__Fi
     /* 17C644 0027C4C4 040002AE */   sw        $v0, 0x4($s0)
     /* 17C648 0027C4C8 2C00428C */  lw         $v0, 0x2C($v0)
     /* 17C64C 0027C4CC 2D200002 */  daddu      $a0, $s0, $zero

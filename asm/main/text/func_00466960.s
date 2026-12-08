@@ -211,7 +211,7 @@ glabel func_00466960
     /* 366DD0 00466C50 8000A4E7 */  swc1       $f4, 0x80($sp)
     /* 366DD4 00466C54 7C00A2E7 */  swc1       $f2, 0x7C($sp)
     /* 366DD8 00466C58 46130046 */  mov.s      $f13, $f2
-    /* 366DDC 00466C5C 0AED140C */  jal        func_0053B428
+    /* 366DDC 00466C5C 0AED140C */  jal        atan2f
     /* 366DE0 00466C60 07030046 */   neg.s     $f12, $f0
     /* 366DE4 00466C64 9C0540E6 */  swc1       $f0, 0x59C($s2)
   .L00466C68:

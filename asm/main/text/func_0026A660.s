@@ -14,7 +14,7 @@ glabel func_0026A660
     /* 16A7E4 0026A664 01000224 */  addiu      $v0, $zero, 0x1
     /* 16A7E8 0026A668 0000BFFF */  sd         $ra, 0x0($sp)
     /* 16A7EC 0026A66C 7000013C */  lui        $at, %hi(D_006FFAA5)
-    /* 16A7F0 0026A670 28A0090C */  jal        func_002680A0
+    /* 16A7F0 0026A670 28A0090C */  jal        InitFrontEndMap__6CRadarFv
     /* 16A7F4 0026A674 A5FA22A0 */   sb        $v0, %lo(D_006FFAA5)($at)
     /* 16A7F8 0026A678 1800A427 */  addiu      $a0, $sp, 0x18
     /* 16A7FC 0026A67C 3491090C */  jal        func_002644D0
@@ -22,7 +22,7 @@ glabel func_0026A660
     /* 16A804 0026A684 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
     /* 16A808 0026A688 04004014 */  bnez       $v0, .L0026A69C
     /* 16A80C 0026A68C 00000000 */   nop
-    /* 16A810 0026A690 8C048293 */  lbu        $v0, %gp_rel(D_0066B67C)($gp)
+    /* 16A810 0026A690 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
     /* 16A814 0026A694 03004010 */  beqz       $v0, .L0026A6A4
     /* 16A818 0026A698 00000000 */   nop
   .L0026A69C:
@@ -34,7 +34,7 @@ glabel func_0026A660
     /* 16A82C 0026A6AC 1C00A0C7 */  lwc1       $f0, 0x1C($sp)
     /* 16A830 0026A6B0 1000A527 */  addiu      $a1, $sp, 0x10
     /* 16A834 0026A6B4 1000A1E7 */  swc1       $f1, 0x10($sp)
-    /* 16A838 0026A6B8 ECAB090C */  jal        func_0026AFB0
+    /* 16A838 0026A6B8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 16A83C 0026A6BC 1400A0E7 */   swc1      $f0, 0x14($sp)
     /* 16A840 0026A6C0 24AB090C */  jal        func_0026AC90
     /* 16A844 0026A6C4 2800A427 */   addiu     $a0, $sp, 0x28

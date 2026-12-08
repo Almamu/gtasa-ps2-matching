@@ -14,9 +14,9 @@ glabel func_00179740
     /* 798C4 00179744 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 798C8 00179748 0000A327 */  addiu      $v1, $sp, 0x0
     /* 798CC 0017974C 00088044 */  mtc1       $zero, $f1
-    /* 798D0 00179750 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 798D0 00179750 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 798D4 00179754 80380800 */  sll        $a3, $t0, 2
-    /* 798D8 00179758 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 798D8 00179758 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 798DC 0017975C 2128A700 */  addu       $a1, $a1, $a3
     /* 798E0 00179760 0000A58C */  lw         $a1, 0x0($a1)
     /* 798E4 00179764 5C00A58C */  lw         $a1, 0x5C($a1)

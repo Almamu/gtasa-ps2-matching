@@ -22,11 +22,11 @@ glabel func_004F75B0
     /* 3F7754 004F75D4 2D88A000 */  daddu      $s1, $a1, $zero
     /* 3F7758 004F75D8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3F775C 004F75DC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3F7760 004F75E0 1044120C */  jal        func_00491040
+    /* 3F7760 004F75E0 1044120C */  jal        FlushTasks__21CPedGroupIntelligenceFP12CPedTaskPairP4CPed
     /* 3F7764 004F75E4 0C002526 */   addiu     $a1, $s1, 0xC
     /* 3F7768 004F75E8 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F776C 004F75EC AC002526 */  addiu      $a1, $s1, 0xAC
-    /* 3F7770 004F75F0 1044120C */  jal        func_00491040
+    /* 3F7770 004F75F0 1044120C */  jal        FlushTasks__21CPedGroupIntelligenceFP12CPedTaskPairP4CPed
     /* 3F7774 004F75F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 3F7778 004F75F8 0000338E */  lw         $s3, 0x0($s1)
     /* 3F777C 004F75FC 0400448E */  lw         $a0, 0x4($s2)
@@ -36,13 +36,13 @@ glabel func_004F75B0
     /* 3F778C 004F760C 00000000 */   nop
     /* 3F7790 004F7610 47004010 */  beqz       $v0, .L004F7730
     /* 3F7794 004F7614 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3F7798 004F7618 0858120C */  jal        func_00496020
+    /* 3F7798 004F7618 0858120C */  jal        GetGroupId__10CPedGroupsFP9CPedGroup
     /* 3F779C 004F761C 00000000 */   nop
     /* 3F77A0 004F7620 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3F77A4 004F7624 D4020224 */  addiu      $v0, $zero, 0x2D4
     /* 3F77A8 004F7628 18188202 */  mult       $v1, $s4, $v0
-    /* 3F77AC 004F762C 8500023C */  lui        $v0, %hi(D_0084A930)
-    /* 3F77B0 004F7630 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 3F77AC 004F762C 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
+    /* 3F77B0 004F7630 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 3F77B4 004F7634 21284300 */  addu       $a1, $v0, $v1
     /* 3F77B8 004F7638 0500B314 */  bne        $a1, $s3, .L004F7650
     /* 3F77BC 004F763C 6200043C */   lui       $a0, %hi(D_00626C60)
@@ -59,12 +59,12 @@ glabel func_004F75B0
     /* 3F77E4 004F7664 00000000 */  nop
   .L004F7668:
     /* 3F77E8 004F7668 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F77EC 004F766C 543A120C */  jal        func_0048E950
+    /* 3F77EC 004F766C 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 3F77F0 004F7670 2D286002 */   daddu     $a1, $s3, $zero
     /* 3F77F4 004F7674 2DA84000 */  daddu      $s5, $v0, $zero
     /* 3F77F8 004F7678 1F00A012 */  beqz       $s5, .L004F76F8
     /* 3F77FC 004F767C 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3F7800 004F7680 1073060C */  jal        func_0019CC40
+    /* 3F7800 004F7680 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3F7804 004F7684 00000000 */   nop
     /* 3F7808 004F7688 1B004014 */  bnez       $v0, .L004F76F8
     /* 3F780C 004F768C 00000000 */   nop
@@ -83,7 +83,7 @@ glabel func_004F75B0
     /* 3F7840 004F76C0 B000A727 */  addiu      $a3, $sp, 0xB0
     /* 3F7844 004F76C4 2D400000 */  daddu      $t0, $zero, $zero
     /* 3F7848 004F76C8 F800A927 */  addiu      $t1, $sp, 0xF8
-    /* 3F784C 004F76CC 4840120C */  jal        func_00490120
+    /* 3F784C 004F76CC 4840120C */  jal        SetEventResponseTask__21CPedGroupIntelligenceFP4CPedbRC5CTaskbRC5CTaski
     /* 3F7850 004F76D0 FFFF0A24 */   addiu     $t2, $zero, -0x1
     /* 3F7854 004F76D4 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3F7858 004F76D8 F800A427 */  addiu      $a0, $sp, 0xF8
@@ -99,7 +99,7 @@ glabel func_004F75B0
     /* 3F787C 004F76FC 0800622A */  slti       $v0, $s3, 0x8
     /* 3F7880 004F7700 D9FF4014 */  bnez       $v0, .L004F7668
     /* 3F7884 004F7704 04005226 */   addiu     $s2, $s2, 0x4
-    /* 3F7888 004F7708 503A120C */  jal        func_0048E940
+    /* 3F7888 004F7708 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3F788C 004F770C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F7890 004F7710 8400043C */  lui        $a0, %hi(D_00840600)
     /* 3F7894 004F7714 18000524 */  addiu      $a1, $zero, 0x18
@@ -114,12 +114,12 @@ glabel func_004F75B0
     /* 3F78B4 004F7734 00000000 */  nop
   .L004F7738:
     /* 3F78B8 004F7738 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F78BC 004F773C 543A120C */  jal        func_0048E950
+    /* 3F78BC 004F773C 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 3F78C0 004F7740 2D28A002 */   daddu     $a1, $s5, $zero
     /* 3F78C4 004F7744 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3F78C8 004F7748 51008012 */  beqz       $s4, .L004F7890
     /* 3F78CC 004F774C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3F78D0 004F7750 1073060C */  jal        func_0019CC40
+    /* 3F78D0 004F7750 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3F78D4 004F7754 00000000 */   nop
     /* 3F78D8 004F7758 4D004014 */  bnez       $v0, .L004F7890
     /* 3F78DC 004F775C 7000A427 */   addiu     $a0, $sp, 0x70
@@ -145,7 +145,7 @@ glabel func_004F75B0
     /* 3F7928 004F77A8 34000424 */   addiu     $a0, $zero, 0x34
     /* 3F792C 004F77AC 1E004010 */  beqz       $v0, .L004F7828
     /* 3F7930 004F77B0 2D984000 */   daddu     $s3, $v0, $zero
-    /* 3F7934 004F77B4 D240150C */  jal        func_00550348
+    /* 3F7934 004F77B4 D240150C */  jal        rand
     /* 3F7938 004F77B8 00000000 */   nop
     /* 3F793C 004F77BC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3F7940 004F77C0 6500093C */  lui        $t1, %hi(D_00650A78)
@@ -189,7 +189,7 @@ glabel func_004F75B0
     /* 3F79D4 004F7854 7000A727 */  addiu      $a3, $sp, 0x70
     /* 3F79D8 004F7858 2D400000 */  daddu      $t0, $zero, $zero
     /* 3F79DC 004F785C F000A927 */  addiu      $t1, $sp, 0xF0
-    /* 3F79E0 004F7860 4840120C */  jal        func_00490120
+    /* 3F79E0 004F7860 4840120C */  jal        SetEventResponseTask__21CPedGroupIntelligenceFP4CPedbRC5CTaskbRC5CTaski
     /* 3F79E4 004F7864 FFFF0A24 */   addiu     $t2, $zero, -0x1
     /* 3F79E8 004F7868 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3F79EC 004F786C F000A427 */  addiu      $a0, $sp, 0xF0
@@ -206,7 +206,7 @@ glabel func_004F75B0
     /* 3F7A14 004F7894 0800A22A */  slti       $v0, $s5, 0x8
     /* 3F7A18 004F7898 A7FF4014 */  bnez       $v0, .L004F7738
     /* 3F7A1C 004F789C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3F7A20 004F78A0 503A120C */  jal        func_0048E940
+    /* 3F7A20 004F78A0 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3F7A24 004F78A4 00000000 */   nop
     /* 3F7A28 004F78A8 8400043C */  lui        $a0, %hi(D_00840600)
     /* 3F7A2C 004F78AC 17000524 */  addiu      $a1, $zero, 0x17

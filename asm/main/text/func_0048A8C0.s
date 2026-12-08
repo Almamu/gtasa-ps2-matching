@@ -278,14 +278,14 @@ glabel func_0048A8C0
     /* 38AE44 0048ACC4 00000000 */   nop
   .L0048ACC8:
     /* 38AE48 0048ACC8 06004592 */  lbu        $a1, 0x6($s2)
-    /* 38AE4C 0048ACCC 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 38AE4C 0048ACCC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 38AE50 0048ACD0 F4D9090C */  jal        CreatesPlants__14SurfaceInfos_cFUi
-    /* 38AE54 0048ACD4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 38AE54 0048ACD4 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 38AE58 0048ACD8 06004592 */  lbu        $a1, 0x6($s2)
-    /* 38AE5C 0048ACDC 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 38AE5C 0048ACDC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 38AE60 0048ACE0 FF005030 */  andi       $s0, $v0, 0xFF
     /* 38AE64 0048ACE4 FCD9090C */  jal        CreatesObjects__14SurfaceInfos_cFUi
-    /* 38AE68 0048ACE8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 38AE68 0048ACE8 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 38AE6C 0048ACEC 04000016 */  bnez       $s0, .L0048AD00
     /* 38AE70 0048ACF0 FF004B30 */   andi      $t3, $v0, 0xFF
     /* 38AE74 0048ACF4 2C006011 */  beqz       $t3, .L0048ADA8
@@ -312,7 +312,7 @@ glabel func_0048A8C0
     /* 38AEC4 0048AD44 18006010 */  beqz       $v1, .L0048ADA8
     /* 38AEC8 0048AD48 8600043C */   lui       $a0, %hi(g_procObjMan)
     /* 38AECC 0048AD4C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 38AED0 0048AD50 F045140C */  jal        func_005117C0
+    /* 38AED0 0048AD50 F045140C */  jal        ProcessTriangleAdded__15ProcObjectMan_cFP12CPlantLocTri
     /* 38AED4 0048AD54 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 38AED8 0048AD58 09004010 */  beqz       $v0, .L0048AD80
     /* 38AEDC 0048AD5C 00000000 */   nop

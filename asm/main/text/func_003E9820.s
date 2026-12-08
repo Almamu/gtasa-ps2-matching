@@ -10,7 +10,7 @@
 nonmatching func_003E9820, 0x8
 
 glabel func_003E9820
-    /* 2E99A0 003E9820 98770608 */  j          func_0019DE60
+    /* 2E99A0 003E9820 98770608 */  j          IsAlive__4CPedCFv
     /* 2E99A4 003E9824 2D20A000 */   daddu     $a0, $a1, $zero
 endlabel func_003E9820
     /* 2E99A8 003E9828 00000000 */  nop

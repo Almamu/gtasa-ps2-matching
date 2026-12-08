@@ -47,7 +47,7 @@ glabel func_0042C660
     /* 32C868 0042C6E8 0C00A48E */  lw         $a0, 0xC($s5)
     /* 32C86C 0042C6EC 04008010 */  beqz       $a0, .L0042C700
     /* 32C870 0042C6F0 2D10A002 */   daddu     $v0, $s5, $zero
-    /* 32C874 0042C6F4 74AE0B0C */  jal        func_002EB9D0
+    /* 32C874 0042C6F4 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 32C878 0042C6F8 0C00A526 */   addiu     $a1, $s5, 0xC
     /* 32C87C 0042C6FC 2D10A002 */  daddu      $v0, $s5, $zero
   .L0042C700:

@@ -42,7 +42,7 @@ glabel func_0059DFB0
     /* 49E1A0 0059E020 20058046 */  cvt.s.w    $f20, $f0
     /* 49E1A4 0059E024 00A51446 */  add.s      $f20, $f20, $f20
   .L0059E028:
-    /* 49E1A8 0059E028 4C90090C */  jal        func_00264130
+    /* 49E1A8 0059E028 4C90090C */  jal        FindPlayerPed__Fi
     /* 49E1AC 0059E02C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49E1B0 0059E030 9477160C */  jal        func_0059DE50
     /* 49E1B4 0059E034 880554E4 */   swc1      $f20, 0x588($v0)

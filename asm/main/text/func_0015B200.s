@@ -79,7 +79,7 @@ glabel func_0015B200
     /* 5B47C 0015B2FC 543B040C */  jal        func_0010ED50
     /* 5B480 0015B300 6800A0E7 */   swc1      $f0, 0x68($sp)
     /* 5B484 0015B304 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 5B488 0015B308 E83A040C */  jal        func_0010EBA0
+    /* 5B488 0015B308 E83A040C */  jal        __dt__7CMatrixFv
     /* 5B48C 0015B30C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0015B310:
     /* 5B490 0015B310 2000BFDF */  ld         $ra, 0x20($sp)

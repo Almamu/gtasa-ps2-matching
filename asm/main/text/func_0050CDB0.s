@@ -15,7 +15,7 @@ glabel func_0050CDB0
     /* 40CF38 0050CDB8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 40CF3C 0050CDBC 0000B07F */  sq         $s0, 0x0($sp)
     /* 40CF40 0050CDC0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 40CF44 0050CDC4 608F090C */  jal        func_00263D80
+    /* 40CF44 0050CDC4 608F090C */  jal        FindPlayerCoors__Fi
     /* 40CF48 0050CDC8 2000A427 */   addiu     $a0, $sp, 0x20
     /* 40CF4C 0050CDCC 3000A427 */  addiu      $a0, $sp, 0x30
     /* 40CF50 0050CDD0 ECBC080C */  jal        func_0022F3B0
@@ -41,9 +41,9 @@ glabel func_0050CDB0
     /* 40CFA0 0050CE20 1C200446 */  madd.s     $f0, $f4, $f4
     /* 40CFA4 0050CE24 22000486 */  lh         $a0, 0x22($s0)
     /* 40CFA8 0050CE28 84000046 */  c1         0x84
-    /* 40CFAC 0050CE2C 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 40CFAC 0050CE2C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 40CFB0 0050CE30 F041023C */  lui        $v0, (0x41F00000 >> 16)
-    /* 40CFB4 0050CE34 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 40CFB4 0050CE34 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 40CFB8 0050CE38 3C240400 */  dsll32     $a0, $a0, 16
     /* 40CFBC 0050CE3C 3F240400 */  dsra32     $a0, $a0, 16
     /* 40CFC0 0050CE40 80200400 */  sll        $a0, $a0, 2

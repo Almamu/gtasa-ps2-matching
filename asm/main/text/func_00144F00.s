@@ -124,7 +124,7 @@ glabel func_00144F00
     /* 45230 001450B0 05004010 */  beqz       $v0, .L001450C8
     /* 45234 001450B4 00000000 */   nop
     /* 45238 001450B8 1400248E */  lw         $a0, 0x14($s1)
-    /* 4523C 001450BC 74AE0B0C */  jal        func_002EB9D0
+    /* 4523C 001450BC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 45240 001450C0 14002526 */   addiu     $a1, $s1, 0x14
     /* 45244 001450C4 00000000 */  nop
   .L001450C8:
@@ -239,7 +239,7 @@ glabel func_00144F00
     /* 453DC 0014525C 04004010 */  beqz       $v0, .L00145270
     /* 453E0 00145260 00000000 */   nop
     /* 453E4 00145264 1400248E */  lw         $a0, 0x14($s1)
-    /* 453E8 00145268 74AE0B0C */  jal        func_002EB9D0
+    /* 453E8 00145268 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 453EC 0014526C 14002526 */   addiu     $a1, $s1, 0x14
   .L00145270:
     /* 453F0 00145270 1C00238E */  lw         $v1, 0x1C($s1)
@@ -313,7 +313,7 @@ glabel func_00144F00
     /* 454EC 0014536C 543B040C */  jal        func_0010ED50
     /* 454F0 00145370 4801A0E7 */   swc1      $f0, 0x148($sp)
     /* 454F4 00145374 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 454F8 00145378 E83A040C */  jal        func_0010EBA0
+    /* 454F8 00145378 E83A040C */  jal        __dt__7CMatrixFv
     /* 454FC 0014537C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 45500 00145380 A000BFDF */  ld         $ra, 0xA0($sp)
     /* 45504 00145384 0000B4C7 */  lwc1       $f20, 0x0($sp)

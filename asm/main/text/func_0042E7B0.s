@@ -90,9 +90,9 @@ glabel func_0042E7B0
     /* 32EA50 0042E8D0 00000000 */   nop
     /* 32EA54 0042E8D4 09004010 */  beqz       $v0, .L0042E8FC
     /* 32EA58 0042E8D8 00000000 */   nop
-    /* 32EA5C 0042E8DC 6500013C */  lui        $at, %hi(D_006512F0)
+    /* 32EA5C 0042E8DC 6500013C */  lui        $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 32EA60 0042E8E0 14000626 */  addiu      $a2, $s0, 0x14
-    /* 32EA64 0042E8E4 F0122CC4 */  lwc1       $f12, %lo(D_006512F0)($at)
+    /* 32EA64 0042E8E4 F0122CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 32EA68 0042E8E8 2D204000 */  daddu      $a0, $v0, $zero
     /* 32EA6C 0042E8EC 06000524 */  addiu      $a1, $zero, 0x6
     /* 32EA70 0042E8F0 2D380000 */  daddu      $a3, $zero, $zero

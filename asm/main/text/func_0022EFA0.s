@@ -24,9 +24,9 @@ glabel func_0022EFA0
     /* 12F14C 0022EFCC 00244334 */  ori        $v1, $v0, (0xC9742400 & 0xFFFF)
     /* 12F150 0022EFD0 6C00A4AF */  sw         $a0, 0x6C($sp)
     /* 12F154 0022EFD4 6800A3AF */  sw         $v1, 0x68($sp)
-    /* 12F158 0022EFD8 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 12F158 0022EFD8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12F15C 0022EFDC 6400A3AF */  sw         $v1, 0x64($sp)
-    /* 12F160 0022EFE0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12F160 0022EFE0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12F164 0022EFE4 2200A384 */  lh         $v1, 0x22($a1)
     /* 12F168 0022EFE8 80180300 */  sll        $v1, $v1, 2
     /* 12F16C 0022EFEC 21104300 */  addu       $v0, $v0, $v1
@@ -37,9 +37,9 @@ glabel func_0022EFA0
     /* 12F180 0022F000 0800498C */  lw         $t1, 0x8($v0)
     /* 12F184 0022F004 89532871 */  pcpyld     $t2, $t1, $t0
     /* 12F188 0022F008 0000CA7C */  sq         $t2, 0x0($a2)
-    /* 12F18C 0022F00C 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 12F18C 0022F00C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12F190 0022F010 22000386 */  lh         $v1, 0x22($s0)
-    /* 12F194 0022F014 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12F194 0022F014 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12F198 0022F018 4000A427 */  addiu      $a0, $sp, 0x40
     /* 12F19C 0022F01C 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 12F1A0 0022F020 3F1C0300 */  dsra32     $v1, $v1, 16

@@ -32,7 +32,7 @@ glabel func_004BD640
     /* 3BD808 004BD688 00004378 */  lq         $v1, 0x0($v0)
     /* 3BD80C 004BD68C 10004278 */  lq         $v0, 0x10($v0)
     /* 3BD810 004BD690 0000837C */  sq         $v1, 0x0($a0)
-    /* 3BD814 004BD694 DC3C0B0C */  jal        func_002CF370
+    /* 3BD814 004BD694 DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 3BD818 004BD698 1000827C */   sq        $v0, 0x10($a0)
     /* 3BD81C 004BD69C 00000000 */  nop
   .L004BD6A0:
@@ -47,7 +47,7 @@ glabel func_004BD640
     /* 3BD840 004BD6C0 00004378 */  lq         $v1, 0x0($v0)
     /* 3BD844 004BD6C4 10004278 */  lq         $v0, 0x10($v0)
     /* 3BD848 004BD6C8 0000837C */  sq         $v1, 0x0($a0)
-    /* 3BD84C 004BD6CC DC3C0B0C */  jal        func_002CF370
+    /* 3BD84C 004BD6CC DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 3BD850 004BD6D0 1000827C */   sq        $v0, 0x10($a0)
     /* 3BD854 004BD6D4 00000000 */  nop
   .L004BD6D8:
@@ -62,7 +62,7 @@ glabel func_004BD640
     /* 3BD878 004BD6F8 00004378 */  lq         $v1, 0x0($v0)
     /* 3BD87C 004BD6FC 10004278 */  lq         $v0, 0x10($v0)
     /* 3BD880 004BD700 0000837C */  sq         $v1, 0x0($a0)
-    /* 3BD884 004BD704 DC3C0B0C */  jal        func_002CF370
+    /* 3BD884 004BD704 DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 3BD888 004BD708 1000827C */   sq        $v0, 0x10($a0)
     /* 3BD88C 004BD70C 00000000 */  nop
   .L004BD710:
@@ -77,7 +77,7 @@ glabel func_004BD640
     /* 3BD8B0 004BD730 00004378 */  lq         $v1, 0x0($v0)
     /* 3BD8B4 004BD734 10004278 */  lq         $v0, 0x10($v0)
     /* 3BD8B8 004BD738 0000837C */  sq         $v1, 0x0($a0)
-    /* 3BD8BC 004BD73C DC3C0B0C */  jal        func_002CF370
+    /* 3BD8BC 004BD73C DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 3BD8C0 004BD740 1000827C */   sq        $v0, 0x10($a0)
     /* 3BD8C4 004BD744 00000000 */  nop
   .L004BD748:
@@ -92,7 +92,7 @@ glabel func_004BD640
     /* 3BD8E8 004BD768 00004378 */  lq         $v1, 0x0($v0)
     /* 3BD8EC 004BD76C 10004278 */  lq         $v0, 0x10($v0)
     /* 3BD8F0 004BD770 0000837C */  sq         $v1, 0x0($a0)
-    /* 3BD8F4 004BD774 DC3C0B0C */  jal        func_002CF370
+    /* 3BD8F4 004BD774 DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 3BD8F8 004BD778 1000827C */   sq        $v0, 0x10($a0)
     /* 3BD8FC 004BD77C 00000000 */  nop
   .L004BD780:

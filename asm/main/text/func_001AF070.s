@@ -108,11 +108,11 @@ glabel func_001AF070
   .L001AF1D8:
     /* AF358 001AF1D8 FFFF0234 */  ori        $v0, $zero, 0xFFFF
     /* AF35C 001AF1DC AC00A2A7 */  sh         $v0, 0xAC($sp)
-    /* AF360 001AF1E0 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* AF360 001AF1E0 6A00043C */  lui        $a0, %hi(ThePaths)
     /* AF364 001AF1E4 A800A2A7 */  sh         $v0, 0xA8($sp)
     /* AF368 001AF1E8 9000ACC7 */  lwc1       $f12, 0x90($sp)
     /* AF36C 001AF1EC 0000CDC6 */  lwc1       $f13, 0x0($s6)
-    /* AF370 001AF1F0 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* AF370 001AF1F0 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* AF374 001AF1F4 8000A527 */  addiu      $a1, $sp, 0x80
     /* AF378 001AF1F8 AC00A627 */  addiu      $a2, $sp, 0xAC
     /* AF37C 001AF1FC A800A727 */  addiu      $a3, $sp, 0xA8
@@ -142,14 +142,14 @@ glabel func_001AF070
     /* AF3DC 001AF25C B404448C */  lw         $a0, 0x4B4($v0)
     /* AF3E0 001AF260 2D804000 */  daddu      $s0, $v0, $zero
     /* AF3E4 001AF264 07000524 */  addiu      $a1, $zero, 0x7
-    /* AF3E8 001AF268 7803120C */  jal        func_00480DE0
+    /* AF3E8 001AF268 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* AF3EC 001AF26C FFFF5226 */   addiu     $s2, $s2, -0x1
     /* AF3F0 001AF270 2DA00000 */  daddu      $s4, $zero, $zero
     /* AF3F4 001AF274 0E000010 */  b          .L001AF2B0
     /* AF3F8 001AF278 2D980000 */   daddu     $s3, $zero, $zero
     /* AF3FC 001AF27C 00000000 */  nop
   .L001AF280:
-    /* AF400 001AF280 CC1E040C */  jal        func_00107B30
+    /* AF400 001AF280 CC1E040C */  jal        GetAnimGroupName__12CAnimManagerF12AssocGroupId
     /* AF404 001AF284 2D208002 */   daddu     $a0, $s4, $zero
     /* AF408 001AF288 20A08427 */  addiu      $a0, $gp, %gp_rel(D_00665210)
     /* AF40C 001AF28C B044150C */  jal        strcasecmp
@@ -177,7 +177,7 @@ glabel func_001AF070
     /* AF458 001AF2D8 0D000010 */  b          .L001AF310
     /* AF45C 001AF2DC 2D980000 */   daddu     $s3, $zero, $zero
   .L001AF2E0:
-    /* AF460 001AF2E0 CC1E040C */  jal        func_00107B30
+    /* AF460 001AF2E0 CC1E040C */  jal        GetAnimGroupName__12CAnimManagerF12AssocGroupId
     /* AF464 001AF2E4 2D208002 */   daddu     $a0, $s4, $zero
     /* AF468 001AF2E8 28A08427 */  addiu      $a0, $gp, %gp_rel(D_00665218)
     /* AF46C 001AF2EC B044150C */  jal        strcasecmp

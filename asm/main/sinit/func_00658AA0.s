@@ -12,20 +12,20 @@ nonmatching func_00658AA0, 0x5C
 glabel func_00658AA0
     /* 558C20 00658AA0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 558C24 00658AA4 6B00043C */  lui        $a0, %hi(D_006A9F00)
-    /* 558C28 00658AA8 1F00053C */  lui        $a1, %hi(func_001EFF90)
+    /* 558C28 00658AA8 1F00053C */  lui        $a1, %hi(__ct__12CNodeAddressFv)
     /* 558C2C 00658AAC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 558C30 00658AB0 FFFF0234 */  ori        $v0, $zero, 0xFFFF
     /* 558C34 00658AB4 009F8424 */  addiu      $a0, $a0, %lo(D_006A9F00)
-    /* 558C38 00658AB8 E80382A7 */  sh         $v0, %gp_rel(D_0066B5D8)($gp)
-    /* 558C3C 00658ABC 90FFA524 */  addiu      $a1, $a1, %lo(func_001EFF90)
+    /* 558C38 00658AB8 E80382A7 */  sh         $v0, %gp_rel(EmptyNodeAddress)($gp)
+    /* 558C3C 00658ABC 90FFA524 */  addiu      $a1, $a1, %lo(__ct__12CNodeAddressFv)
     /* 558C40 00658AC0 2D300000 */  daddu      $a2, $zero, $zero
     /* 558C44 00658AC4 04000724 */  addiu      $a3, $zero, 0x4
     /* 558C48 00658AC8 1859150C */  jal        __construct_array
     /* 558C4C 00658ACC 20000824 */   addiu     $t0, $zero, 0x20
-    /* 558C50 00658AD0 6B00043C */  lui        $a0, %hi(D_006AA4F0)
-    /* 558C54 00658AD4 1F00053C */  lui        $a1, %hi(func_001EFF90)
-    /* 558C58 00658AD8 F0A48424 */  addiu      $a0, $a0, %lo(D_006AA4F0)
-    /* 558C5C 00658ADC 90FFA524 */  addiu      $a1, $a1, %lo(func_001EFF90)
+    /* 558C50 00658AD0 6B00043C */  lui        $a0, %hi(aExteriorNodeLinkedTo)
+    /* 558C54 00658AD4 1F00053C */  lui        $a1, %hi(__ct__12CNodeAddressFv)
+    /* 558C58 00658AD8 F0A48424 */  addiu      $a0, $a0, %lo(aExteriorNodeLinkedTo)
+    /* 558C5C 00658ADC 90FFA524 */  addiu      $a1, $a1, %lo(__ct__12CNodeAddressFv)
     /* 558C60 00658AE0 2D300000 */  daddu      $a2, $zero, $zero
     /* 558C64 00658AE4 04000724 */  addiu      $a3, $zero, 0x4
     /* 558C68 00658AE8 1859150C */  jal        __construct_array

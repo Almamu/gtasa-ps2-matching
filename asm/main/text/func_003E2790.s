@@ -27,7 +27,7 @@ glabel func_003E2790
     /* 2E2948 003E27C8 400020A2 */  sb         $zero, 0x40($s1)
     /* 2E294C 003E27CC 410020A2 */  sb         $zero, 0x41($s1)
     /* 2E2950 003E27D0 420020A2 */  sb         $zero, 0x42($s1)
-    /* 2E2954 003E27D4 1C8A0F0C */  jal        func_003E2870
+    /* 2E2954 003E27D4 1C8A0F0C */  jal        From__12CEventDamageFRC12CEventDamage
     /* 2E2958 003E27D8 430020A2 */   sb        $zero, 0x43($s1)
     /* 2E295C 003E27DC 2D102002 */  daddu      $v0, $s1, $zero
     /* 2E2960 003E27E0 2000BFDF */  ld         $ra, 0x20($sp)

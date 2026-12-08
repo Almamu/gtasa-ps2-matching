@@ -20,9 +20,9 @@ glabel func_00896740
     /* 8DDC 0089675C 7800A427 */  addiu      $a0, $sp, 0x78
     /* 8DE0 00896760 AC3A220C */  jal        func_0088EAB0
     /* 8DE4 00896764 04000524 */   addiu     $a1, $zero, 0x4
-    /* 8DE8 00896768 6B00053C */  lui        $a1, %hi(D_006B20F0)
+    /* 8DE8 00896768 6B00053C */  lui        $a1, %hi(ScriptSpace__11CTheScripts)
     /* 8DEC 0089676C 5800A427 */  addiu      $a0, $sp, 0x58
-    /* 8DF0 00896770 F020A524 */  addiu      $a1, $a1, %lo(D_006B20F0)
+    /* 8DF0 00896770 F020A524 */  addiu      $a1, $a1, %lo(ScriptSpace__11CTheScripts)
     /* 8DF4 00896774 2C39150C */  jal        memcpy
     /* 8DF8 00896778 08000624 */   addiu     $a2, $zero, 0x8
     /* 8DFC 0089677C 7800B28F */  lw         $s2, 0x78($sp)
@@ -30,8 +30,8 @@ glabel func_00896740
     /* 8E04 00896784 2A084102 */  slt        $at, $s2, $at
     /* 8E08 00896788 0F002014 */  bnez       $at, .L008967C8
     /* 8E0C 0089678C 2D880000 */   daddu     $s1, $zero, $zero
-    /* 8E10 00896790 6B00103C */  lui        $s0, %hi(D_006B20F0)
-    /* 8E14 00896794 F0201026 */  addiu      $s0, $s0, %lo(D_006B20F0)
+    /* 8E10 00896790 6B00103C */  lui        $s0, %hi(ScriptSpace__11CTheScripts)
+    /* 8E14 00896794 F0201026 */  addiu      $s0, $s0, %lo(ScriptSpace__11CTheScripts)
   .L00896798:
     /* 8E18 00896798 2D200002 */  daddu      $a0, $s0, $zero
     /* 8E1C 0089679C AC3A220C */  jal        func_0088EAB0
@@ -46,8 +46,8 @@ glabel func_00896740
     /* 8E40 008967C0 F5FF2010 */  beqz       $at, .L00896798
     /* 8E44 008967C4 01487024 */   addiu     $s0, $v1, 0x4801
   .L008967C8:
-    /* 8E48 008967C8 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* 8E4C 008967CC F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* 8E48 008967C8 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* 8E4C 008967CC F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 8E50 008967D0 2D284002 */  daddu      $a1, $s2, $zero
     /* 8E54 008967D4 AC3A220C */  jal        func_0088EAB0
     /* 8E58 008967D8 21205100 */   addu      $a0, $v0, $s1
@@ -62,15 +62,15 @@ glabel func_00896740
     /* 8E78 008967F8 4600222E */  sltiu      $v0, $s1, 0x46
     /* 8E7C 008967FC FAFF4014 */  bnez       $v0, .L008967E8
     /* 8E80 00896800 14001026 */   addiu     $s0, $s0, 0x14
-    /* 8E84 00896804 20048427 */  addiu      $a0, $gp, %gp_rel(D_0066B610)
+    /* 8E84 00896804 20048427 */  addiu      $a0, $gp, %gp_rel(OnAMissionFlag__11CTheScripts)
     /* 8E88 00896808 AC3A220C */  jal        func_0088EAB0
     /* 8E8C 0089680C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8E90 00896810 24048427 */  addiu      $a0, $gp, %gp_rel(D_0066B614)
     /* 8E94 00896814 AC3A220C */  jal        func_0088EAB0
     /* 8E98 00896818 04000524 */   addiu     $a1, $zero, 0x4
-    /* 8E9C 0089681C 7000113C */  lui        $s1, %hi(D_006FCEE0)
+    /* 8E9C 0089681C 7000113C */  lui        $s1, %hi(BuildingSwapArray__11CTheScripts)
     /* 8EA0 00896820 2D800000 */  daddu      $s0, $zero, $zero
-    /* 8EA4 00896824 E0CE3126 */  addiu      $s1, $s1, %lo(D_006FCEE0)
+    /* 8EA4 00896824 E0CE3126 */  addiu      $s1, $s1, %lo(BuildingSwapArray__11CTheScripts)
   .L00896828:
     /* 8EA8 00896828 7000A427 */  addiu      $a0, $sp, 0x70
     /* 8EAC 0089682C AC3A220C */  jal        func_0088EAB0
@@ -132,7 +132,7 @@ glabel func_00896740
     /* 8F74 008968F4 14F8090C */  jal        func_0027E050
     /* 8F78 008968F8 00000000 */   nop
     /* 8F7C 008968FC 0400258E */  lw         $a1, 0x4($s1)
-    /* 8F80 00896900 CC05080C */  jal        func_00201730
+    /* 8F80 00896900 CC05080C */  jal        ReplaceWithNewModel__9CBuildingFi
     /* 8F84 00896904 2D204002 */   daddu     $a0, $s2, $zero
     /* 8F88 00896908 E4F7090C */  jal        func_0027DF90
     /* 8F8C 0089690C 2D204002 */   daddu     $a0, $s2, $zero
@@ -141,9 +141,9 @@ glabel func_00896740
     /* 8F94 00896914 1900022E */  sltiu      $v0, $s0, 0x19
     /* 8F98 00896918 C3FF4014 */  bnez       $v0, .L00896828
     /* 8F9C 0089691C 0C003126 */   addiu     $s1, $s1, 0xC
-    /* 8FA0 00896920 7000113C */  lui        $s1, %hi(D_006FD010)
+    /* 8FA0 00896920 7000113C */  lui        $s1, %hi(InvisibilitySettingArray__11CTheScripts)
     /* 8FA4 00896924 2D800000 */  daddu      $s0, $zero, $zero
-    /* 8FA8 00896928 10D03126 */  addiu      $s1, $s1, %lo(D_006FD010)
+    /* 8FA8 00896928 10D03126 */  addiu      $s1, $s1, %lo(InvisibilitySettingArray__11CTheScripts)
     /* 8FAC 0089692C 00000000 */  nop
   .L00896930:
     /* 8FB0 00896930 7000A427 */  addiu      $a0, $sp, 0x70
@@ -269,9 +269,9 @@ glabel func_00896740
     /* 915C 00896ADC 1400022E */  sltiu      $v0, $s0, 0x14
     /* 9160 00896AE0 93FF4014 */  bnez       $v0, .L00896930
     /* 9164 00896AE4 04003126 */   addiu     $s1, $s1, 0x4
-    /* 9168 00896AE8 7000113C */  lui        $s1, %hi(D_006FD100)
+    /* 9168 00896AE8 7000113C */  lui        $s1, %hi(VehicleModelsBlockedByScript__11CTheScripts)
     /* 916C 00896AEC 2D800000 */  daddu      $s0, $zero, $zero
-    /* 9170 00896AF0 00D13126 */  addiu      $s1, $s1, %lo(D_006FD100)
+    /* 9170 00896AF0 00D13126 */  addiu      $s1, $s1, %lo(VehicleModelsBlockedByScript__11CTheScripts)
     /* 9174 00896AF4 00000000 */  nop
   .L00896AF8:
     /* 9178 00896AF8 2D202002 */  daddu      $a0, $s1, $zero
@@ -372,8 +372,8 @@ glabel func_00896740
     /* 92DC 00896C5C AC3A220C */  jal        func_0088EAB0
     /* 92E0 00896C60 040032AE */   sw        $s2, 0x4($s1)
     /* 92E4 00896C64 6000A38F */  lw         $v1, 0x60($sp)
-    /* 92E8 00896C68 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* 92EC 00896C6C F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* 92E8 00896C68 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* 92EC 00896C6C F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 92F0 00896C70 2D900000 */  daddu      $s2, $zero, $zero
     /* 92F4 00896C74 21104300 */  addu       $v0, $v0, $v1
     /* 92F8 00896C78 140022AE */  sw         $v0, 0x14($s1)
@@ -388,8 +388,8 @@ glabel func_00896740
     /* 9318 00896C98 05000010 */  b          .L00896CB0
     /* 931C 00896C9C 180020AE */   sw        $zero, 0x18($s1)
   .L00896CA0:
-    /* 9320 00896CA0 6B00033C */  lui        $v1, %hi(D_006B20F0)
-    /* 9324 00896CA4 F0206324 */  addiu      $v1, $v1, %lo(D_006B20F0)
+    /* 9320 00896CA0 6B00033C */  lui        $v1, %hi(ScriptSpace__11CTheScripts)
+    /* 9324 00896CA4 F0206324 */  addiu      $v1, $v1, %lo(ScriptSpace__11CTheScripts)
     /* 9328 00896CA8 21186400 */  addu       $v1, $v1, $a0
     /* 932C 00896CAC 180023AE */  sw         $v1, 0x18($s1)
   .L00896CB0:

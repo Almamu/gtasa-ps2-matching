@@ -18,9 +18,9 @@ glabel func_002EA6A0
     /* 1EA834 002EA6B4 3000B37F */  sq         $s3, 0x30($sp)
     /* 1EA838 002EA6B8 2000B27F */  sq         $s2, 0x20($sp)
     /* 1EA83C 002EA6BC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1EA840 002EA6C0 8100113C */  lui        $s1, %hi(D_0080AF90)
+    /* 1EA840 002EA6C0 8100113C */  lui        $s1, %hi(aGarages__8CGarages)
     /* 1EA844 002EA6C4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1EA848 002EA6C8 90AF3126 */  addiu      $s1, $s1, %lo(D_0080AF90)
+    /* 1EA848 002EA6C8 90AF3126 */  addiu      $s1, $s1, %lo(aGarages__8CGarages)
     /* 1EA84C 002EA6CC 00000000 */  nop
   .L002EA6D0:
     /* 1EA850 002EA6D0 4C002492 */  lbu        $a0, 0x4C($s1)
@@ -42,13 +42,13 @@ glabel func_002EA6A0
     /* 1EA88C 002EA70C 48006010 */  beqz       $v1, .L002EA830
     /* 1EA890 002EA710 00000000 */   nop
     /* 1EA894 002EA714 4D0020A2 */  sb         $zero, 0x4D($s1)
-    /* 1EA898 002EA718 B8AA0B0C */  jal        func_002EAAE0
+    /* 1EA898 002EA718 B8AA0B0C */  jal        FindSafeHouseIndexForGarageType__8CGaragesFi
     /* 1EA89C 002EA71C 4C002492 */   lbu       $a0, 0x4C($s1)
     /* 1EA8A0 002EA720 001A0200 */  sll        $v1, $v0, 8
     /* 1EA8A4 002EA724 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1EA8A8 002EA728 8100023C */  lui        $v0, %hi(D_0080D9D0)
+    /* 1EA8A8 002EA728 8100023C */  lui        $v0, %hi(aCarsInSafeHouse__8CGarages)
     /* 1EA8AC 002EA72C 04000624 */  addiu      $a2, $zero, 0x4
-    /* 1EA8B0 002EA730 D0D94224 */  addiu      $v0, $v0, %lo(D_0080D9D0)
+    /* 1EA8B0 002EA730 D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
     /* 1EA8B4 002EA734 74A40B0C */  jal        func_002E91D0
     /* 1EA8B8 002EA738 21284300 */   addu      $a1, $v0, $v1
     /* 1EA8BC 002EA73C 2C08948F */  lw         $s4, %gp_rel(D_0066BA1C)($gp)
@@ -77,7 +77,7 @@ glabel func_002EA6A0
   .L002EA790:
     /* 1EA910 002EA790 21004012 */  beqz       $s2, .L002EA818
     /* 1EA914 002EA794 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1EA918 002EA798 B49D0B0C */  jal        func_002E76D0
+    /* 1EA918 002EA798 B49D0B0C */  jal        IsEntityTouching3D__7CGarageFP7CEntity
     /* 1EA91C 002EA79C 2D284002 */   daddu     $a1, $s2, $zero
     /* 1EA920 002EA7A0 1D004010 */  beqz       $v0, .L002EA818
     /* 1EA924 002EA7A4 00000000 */   nop
@@ -86,7 +86,7 @@ glabel func_002EA6A0
     /* 1EA930 002EA7B0 04004526 */   addiu     $a1, $s2, 0x4
     /* 1EA934 002EA7B4 30004524 */  addiu      $a1, $v0, 0x30
   .L002EA7B8:
-    /* 1EA938 002EA7B8 84A80B0C */  jal        func_002EA210
+    /* 1EA938 002EA7B8 84A80B0C */  jal        IsPointInsideGarage__7CGarageF7CVector
     /* 1EA93C 002EA7BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 1EA940 002EA7C0 15004014 */  bnez       $v0, .L002EA818
     /* 1EA944 002EA7C4 00000000 */   nop

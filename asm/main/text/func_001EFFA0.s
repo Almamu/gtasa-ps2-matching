@@ -10,9 +10,9 @@
 nonmatching func_001EFFA0, 0x60
 
 glabel func_001EFFA0
-    /* F0120 001EFFA0 6B00033C */  lui        $v1, %hi(D_006AA710)
+    /* F0120 001EFFA0 6B00033C */  lui        $v1, %hi(StreamingArray__17CVehicleRecording)
     /* F0124 001EFFA4 2D200000 */  daddu      $a0, $zero, $zero
-    /* F0128 001EFFA8 10A76324 */  addiu      $v1, $v1, %lo(D_006AA710)
+    /* F0128 001EFFA8 10A76324 */  addiu      $v1, $v1, %lo(StreamingArray__17CVehicleRecording)
     /* F012C 001EFFAC 00000000 */  nop
   .L001EFFB0:
     /* F0130 001EFFB0 040060AC */  sw         $zero, 0x4($v1)
@@ -33,6 +33,6 @@ glabel func_001EFFA0
     /* F016C 001EFFEC 21104300 */  addu       $v0, $v0, $v1
     /* F0170 001EFFF0 000040AC */  sw         $zero, 0x0($v0)
     /* F0174 001EFFF4 100040AC */  sw         $zero, 0x10($v0)
-    /* F0178 001EFFF8 00C00708 */  j          func_001F0000
+    /* F0178 001EFFF8 00C00708 */  j          Init__17CVehicleRecordingFv
     /* F017C 001EFFFC 200040AC */   sw        $zero, 0x20($v0)
 endlabel func_001EFFA0

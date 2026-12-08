@@ -54,7 +54,7 @@ glabel func_002E7F40
     /* 1E8158 002E7FD8 04006524 */   addiu     $a1, $v1, 0x4
     /* 1E815C 002E7FDC 30004524 */  addiu      $a1, $v0, 0x30
   .L002E7FE0:
-    /* 1E8160 002E7FE0 84A80B0C */  jal        func_002EA210
+    /* 1E8160 002E7FE0 84A80B0C */  jal        IsPointInsideGarage__7CGarageF7CVector
     /* 1E8164 002E7FE4 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1E8168 002E7FE8 03004010 */  beqz       $v0, .L002E7FF8
     /* 1E816C 002E7FEC 00000000 */   nop

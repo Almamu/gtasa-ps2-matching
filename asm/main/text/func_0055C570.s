@@ -37,7 +37,7 @@ glabel func_0055C570
     /* 45C748 0055C5C8 04006224 */  addiu      $v0, $v1, 0x4
   .L0055C5CC:
     /* 45C74C 0055C5CC 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 45C750 0055C5D0 ACA8150C */  jal        func_0056A2B0
+    /* 45C750 0055C5D0 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C754 0055C5D4 2D284000 */   daddu     $a1, $v0, $zero
     /* 45C758 0055C5D8 A7000010 */  b          .L0055C878
     /* 45C75C 0055C5DC 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_0055C570
     /* 45C7A8 0055C628 04006224 */  addiu      $v0, $v1, 0x4
   .L0055C62C:
     /* 45C7AC 0055C62C 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 45C7B0 0055C630 ACA8150C */  jal        func_0056A2B0
+    /* 45C7B0 0055C630 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C7B4 0055C634 2D284000 */   daddu     $a1, $v0, $zero
     /* 45C7B8 0055C638 8F000010 */  b          .L0055C878
     /* 45C7BC 0055C63C 00000000 */   nop
@@ -93,7 +93,7 @@ glabel func_0055C570
     /* 45C808 0055C688 04006224 */  addiu      $v0, $v1, 0x4
   .L0055C68C:
     /* 45C80C 0055C68C 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 45C810 0055C690 ACA8150C */  jal        func_0056A2B0
+    /* 45C810 0055C690 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C814 0055C694 2D284000 */   daddu     $a1, $v0, $zero
     /* 45C818 0055C698 77000010 */  b          .L0055C878
     /* 45C81C 0055C69C 00000000 */   nop
@@ -179,7 +179,7 @@ glabel func_0055C570
     /* 45C940 0055C7C0 2D000010 */  b          .L0055C878
     /* 45C944 0055C7C4 1400A2E4 */   swc1      $f2, 0x14($a1)
   .L0055C7C8:
-    /* 45C948 0055C7C8 98A8150C */  jal        func_0056A260
+    /* 45C948 0055C7C8 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 45C94C 0055C7CC 2D20A000 */   daddu     $a0, $a1, $zero
     /* 45C950 0055C7D0 29000010 */  b          .L0055C878
     /* 45C954 0055C7D4 800000AE */   sw        $zero, 0x80($s0)

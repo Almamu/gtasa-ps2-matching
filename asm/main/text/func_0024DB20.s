@@ -23,9 +23,9 @@ glabel func_0024DB20
     /* 14DCC8 0024DB48 8800A2AF */  sw         $v0, 0x88($sp)
     /* 14DCCC 0024DB4C 8000A0C7 */  lwc1       $f0, 0x80($sp)
     /* 14DCD0 0024DB50 8400A0AF */  sw         $zero, 0x84($sp)
-    /* 14DCD4 0024DB54 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 14DCD4 0024DB54 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 14DCD8 0024DB58 22000386 */  lh         $v1, 0x22($s0)
-    /* 14DCDC 0024DB5C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 14DCDC 0024DB5C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 14DCE0 0024DB60 8800A2C7 */  lwc1       $f2, 0x88($sp)
     /* 14DCE4 0024DB64 8400A1C7 */  lwc1       $f1, 0x84($sp)
     /* 14DCE8 0024DB68 80180300 */  sll        $v1, $v1, 2

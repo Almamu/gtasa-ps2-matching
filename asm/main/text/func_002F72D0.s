@@ -13,9 +13,9 @@ glabel func_002F72D0
     /* 1F7450 002F72D0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1F7454 002F72D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1F7458 002F72D8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1F745C 002F72DC C8420A0C */  jal        func_00290B20
+    /* 1F745C 002F72DC C8420A0C */  jal        GetModelInfo__18CVisibilityPluginsFP8RpAtomic
     /* 1F7460 002F72E0 2D808000 */   daddu     $s0, $a0, $zero
-    /* 1F7464 002F72E4 3C410A0C */  jal        func_002904F0
+    /* 1F7464 002F72E4 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 1F7468 002F72E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 1F746C 002F72EC 2D100002 */  daddu      $v0, $s0, $zero
     /* 1F7470 002F72F0 1000BFDF */  ld         $ra, 0x10($sp)

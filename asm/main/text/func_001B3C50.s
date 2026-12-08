@@ -56,36 +56,36 @@ glabel func_001B3C50
     /* B3E6C 001B3CEC 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* B3E70 001B3CF0 06050046 */  mov.s      $f20, $f0
     /* B3E74 001B3CF4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* B3E78 001B3CF8 B48F090C */  jal        func_00263ED0
+    /* B3E78 001B3CF8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B3E7C 001B3CFC 2D280000 */   daddu     $a1, $zero, $zero
     /* B3E80 001B3D00 13004010 */  beqz       $v0, .L001B3D50
     /* B3E84 001B3D04 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B3E88 001B3D08 B48F090C */  jal        func_00263ED0
+    /* B3E88 001B3D08 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B3E8C 001B3D0C 2D280000 */   daddu     $a1, $zero, $zero
     /* B3E90 001B3D10 E8A2050C */  jal        func_00168BA0
     /* B3E94 001B3D14 2D204000 */   daddu     $a0, $v0, $zero
     /* B3E98 001B3D18 02000324 */  addiu      $v1, $zero, 0x2
     /* B3E9C 001B3D1C 0C004310 */  beq        $v0, $v1, .L001B3D50
     /* B3EA0 001B3D20 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B3EA4 001B3D24 B48F090C */  jal        func_00263ED0
+    /* B3EA4 001B3D24 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B3EA8 001B3D28 2D280000 */   daddu     $a1, $zero, $zero
     /* B3EAC 001B3D2C E8A2050C */  jal        func_00168BA0
     /* B3EB0 001B3D30 2D204000 */   daddu     $a0, $v0, $zero
     /* B3EB4 001B3D34 01000324 */  addiu      $v1, $zero, 0x1
     /* B3EB8 001B3D38 05004310 */  beq        $v0, $v1, .L001B3D50
     /* B3EBC 001B3D3C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B3EC0 001B3D40 B48F090C */  jal        func_00263ED0
+    /* B3EC0 001B3D40 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B3EC4 001B3D44 2D280000 */   daddu     $a1, $zero, $zero
     /* B3EC8 001B3D48 0B000010 */  b          .L001B3D78
     /* B3ECC 001B3D4C 2D804000 */   daddu     $s0, $v0, $zero
   .L001B3D50:
-    /* B3ED0 001B3D50 4C90090C */  jal        func_00264130
+    /* B3ED0 001B3D50 4C90090C */  jal        FindPlayerPed__Fi
     /* B3ED4 001B3D54 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* B3ED8 001B3D58 E405120C */  jal        func_00481790
     /* B3EDC 001B3D5C B404448C */   lw        $a0, 0x4B4($v0)
     /* B3EE0 001B3D60 05004010 */  beqz       $v0, .L001B3D78
     /* B3EE4 001B3D64 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B3EE8 001B3D68 4C90090C */  jal        func_00264130
+    /* B3EE8 001B3D68 4C90090C */  jal        FindPlayerPed__Fi
     /* B3EEC 001B3D6C 00000000 */   nop
     /* B3EF0 001B3D70 2D804000 */  daddu      $s0, $v0, $zero
     /* B3EF4 001B3D74 00000000 */  nop

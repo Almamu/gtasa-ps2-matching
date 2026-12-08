@@ -15,7 +15,7 @@ glabel func_004F4DA0
     /* 3F4F28 004F4DA8 2000B27F */  sq         $s2, 0x20($sp)
     /* 3F4F2C 004F4DAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 3F4F30 004F4DB0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3F4F34 004F4DB4 B4168393 */  lbu        $v1, %gp_rel(D_0066C8A4)($gp)
+    /* 3F4F34 004F4DB4 B4168393 */  lbu        $v1, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* 3F4F38 004F4DB8 4B006010 */  beqz       $v1, .L004F4EE8
     /* 3F4F3C 004F4DBC 00000000 */   nop
     /* 3F4F40 004F4DC0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -33,12 +33,12 @@ glabel func_004F4DA0
     /* 3F4F70 004F4DF0 821B0300 */  srl        $v1, $v1, 14
     /* 3F4F74 004F4DF4 3C008310 */  beq        $a0, $v1, .L004F4EE8
     /* 3F4F78 004F4DF8 00000000 */   nop
-    /* 3F4F7C 004F4DFC 3C0A8397 */  lhu        $v1, %gp_rel(D_0066BC2C)($gp)
+    /* 3F4F7C 004F4DFC 3C0A8397 */  lhu        $v1, %gp_rel(TotalNumberOfZoneInfos__9CTheZones)($gp)
     /* 3F4F80 004F4E00 2A080300 */  slt        $at, $zero, $v1
     /* 3F4F84 004F4E04 38002010 */  beqz       $at, .L004F4EE8
     /* 3F4F88 004F4E08 2D880000 */   daddu     $s1, $zero, $zero
-    /* 3F4F8C 004F4E0C 7C00103C */  lui        $s0, %hi(D_007BA8F0)
-    /* 3F4F90 004F4E10 F0A81026 */  addiu      $s0, $s0, %lo(D_007BA8F0)
+    /* 3F4F8C 004F4E0C 7C00103C */  lui        $s0, %hi(ZoneInfoArray__9CTheZones)
+    /* 3F4F90 004F4E10 F0A81026 */  addiu      $s0, $s0, %lo(ZoneInfoArray__9CTheZones)
     /* 3F4F94 004F4E14 00000000 */  nop
   .L004F4E18:
     /* 3F4F98 004F4E18 01000392 */  lbu        $v1, 0x1($s0)
@@ -63,7 +63,7 @@ glabel func_004F4DA0
   .L004F4E60:
     /* 3F4FE0 004F4E60 0E001224 */  addiu      $s2, $zero, 0xE
   .L004F4E64:
-    /* 3F4FE4 004F4E64 D240150C */  jal        func_00550348
+    /* 3F4FE4 004F4E64 D240150C */  jal        rand
     /* 3F4FE8 004F4E68 00000000 */   nop
     /* 3F4FEC 004F4E6C 00208244 */  mtc1       $v0, $f4
     /* 3F4FF0 004F4E70 004F033C */  lui        $v1, (0x4F000000 >> 16)
@@ -91,7 +91,7 @@ glabel func_004F4DA0
     /* 3F5048 004F4EC8 0A0003A2 */  sb         $v1, 0xA($s0)
     /* 3F504C 004F4ECC 00000000 */  nop
   .L004F4ED0:
-    /* 3F5050 004F4ED0 3C0A8397 */  lhu        $v1, %gp_rel(D_0066BC2C)($gp)
+    /* 3F5050 004F4ED0 3C0A8397 */  lhu        $v1, %gp_rel(TotalNumberOfZoneInfos__9CTheZones)($gp)
     /* 3F5054 004F4ED4 01003126 */  addiu      $s1, $s1, 0x1
     /* 3F5058 004F4ED8 2A182302 */  slt        $v1, $s1, $v1
     /* 3F505C 004F4EDC CEFF6014 */  bnez       $v1, .L004F4E18

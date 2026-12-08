@@ -27,7 +27,7 @@ glabel func_002F0C30
     /* 1F0DE8 002F0C68 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1F0DEC 002F0C6C 06006014 */  bnez       $v1, .L002F0C88
     /* 1F0DF0 002F0C70 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1F0DF4 002F0C74 4C90090C */  jal        func_00264130
+    /* 1F0DF4 002F0C74 4C90090C */  jal        FindPlayerPed__Fi
     /* 1F0DF8 002F0C78 00000000 */   nop
     /* 1F0DFC 002F0C7C 2F004390 */  lbu        $v1, 0x2F($v0)
     /* 1F0E00 002F0C80 03006010 */  beqz       $v1, .L002F0C90
@@ -152,11 +152,11 @@ glabel func_002F0C30
     /* 1F0FB4 002F0E34 A8130F0C */  jal        func_003C4EA0
     /* 1F0FB8 002F0E38 00000000 */   nop
     /* 1F0FBC 002F0E3C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1F0FC0 002F0E40 B48F090C */  jal        func_00263ED0
+    /* 1F0FC0 002F0E40 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1F0FC4 002F0E44 2D280000 */   daddu     $a1, $zero, $zero
     /* 1F0FC8 002F0E48 2D804000 */  daddu      $s0, $v0, $zero
     /* 1F0FCC 002F0E4C 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 1F0FD0 002F0E50 608F090C */  jal        func_00263D80
+    /* 1F0FD0 002F0E50 608F090C */  jal        FindPlayerCoors__Fi
     /* 1F0FD4 002F0E54 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1F0FD8 002F0E58 FC0E8283 */  lb         $v0, %gp_rel(D_0066C0EC)($gp)
     /* 1F0FDC 002F0E5C 02004014 */  bnez       $v0, .L002F0E68
@@ -327,7 +327,7 @@ glabel func_002F0C30
     /* 1F1244 002F10C4 00A88244 */  mtc1       $v0, $f21
     /* 1F1248 002F10C8 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 1F124C 002F10CC 00A08244 */  mtc1       $v0, $f20
-    /* 1F1250 002F10D0 D240150C */  jal        func_00550348
+    /* 1F1250 002F10D0 D240150C */  jal        rand
     /* 1F1254 002F10D4 00000000 */   nop
     /* 1F1258 002F10D8 00108244 */  mtc1       $v0, $f2
     /* 1F125C 002F10DC 6001A0C7 */  lwc1       $f0, 0x160($sp)
@@ -341,7 +341,7 @@ glabel func_002F0C30
     /* 1F127C 002F10FC 47A80046 */  neg.s      $f1, $f21
     /* 1F1280 002F1100 40080246 */  add.s      $f1, $f1, $f2
     /* 1F1284 002F1104 00000146 */  add.s      $f0, $f0, $f1
-    /* 1F1288 002F1108 D240150C */  jal        func_00550348
+    /* 1F1288 002F1108 D240150C */  jal        rand
     /* 1F128C 002F110C 6001A0E7 */   swc1      $f0, 0x160($sp)
     /* 1F1290 002F1110 00108244 */  mtc1       $v0, $f2
     /* 1F1294 002F1114 6401A0C7 */  lwc1       $f0, 0x164($sp)
@@ -355,7 +355,7 @@ glabel func_002F0C30
     /* 1F12B4 002F1134 47A80046 */  neg.s      $f1, $f21
     /* 1F12B8 002F1138 40080246 */  add.s      $f1, $f1, $f2
     /* 1F12BC 002F113C 00000146 */  add.s      $f0, $f0, $f1
-    /* 1F12C0 002F1140 D240150C */  jal        func_00550348
+    /* 1F12C0 002F1140 D240150C */  jal        rand
     /* 1F12C4 002F1144 6401A0E7 */   swc1      $f0, 0x164($sp)
     /* 1F12C8 002F1148 00108244 */  mtc1       $v0, $f2
     /* 1F12CC 002F114C 6001A427 */  addiu      $a0, $sp, 0x160
@@ -456,7 +456,7 @@ glabel func_002F0C30
     /* 1F143C 002F12BC 1C200446 */  madd.s     $f0, $f4, $f4
     /* 1F1440 002F12C0 40101300 */  sll        $v0, $s3, 1
     /* 1F1444 002F12C4 04010046 */  c1         0x104
-    /* 1F1448 002F12C8 7C00013C */  lui        $at, %hi(D_007C3D10)
+    /* 1F1448 002F12C8 7C00013C */  lui        $at, %hi(WindDir__8CWeather)
     /* 1F144C 002F12CC 21105300 */  addu       $v0, $v0, $s3
     /* 1F1450 002F12D0 80180200 */  sll        $v1, $v0, 2
     /* 1F1454 002F12D4 8100023C */  lui        $v0, %hi(D_00813588)
@@ -471,7 +471,7 @@ glabel func_002F0C30
     /* 1F1478 002F12F8 8100023C */  lui        $v0, %hi(D_008134D4)
     /* 1F147C 002F12FC D4344224 */  addiu      $v0, $v0, %lo(D_008134D4)
     /* 1F1480 002F1300 21105300 */  addu       $v0, $v0, $s3
-    /* 1F1484 002F1304 103D21C4 */  lwc1       $f1, %lo(D_007C3D10)($at)
+    /* 1F1484 002F1304 103D21C4 */  lwc1       $f1, %lo(WindDir__8CWeather)($at)
     /* 1F1488 002F1308 20C380C7 */  lwc1       $f0, %gp_rel(D_00667510)($gp)
     /* 1F148C 002F130C 000082C4 */  lwc1       $f2, 0x0($a0)
     /* 1F1490 002F1310 7C00013C */  lui        $at, %hi(D_007C3D14)

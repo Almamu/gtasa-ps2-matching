@@ -22,7 +22,7 @@ glabel func_0043BF50
     /* 33C0F4 0043BF74 6804648C */  lw         $a0, 0x468($v1)
     /* 33C0F8 0043BF78 0D008010 */  beqz       $a0, .L0043BFB0
     /* 33C0FC 0043BF7C 00000000 */   nop
-    /* 33C100 0043BF80 1073060C */  jal        func_0019CC40
+    /* 33C100 0043BF80 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33C104 0043BF84 00000000 */   nop
     /* 33C108 0043BF88 09004010 */  beqz       $v0, .L0043BFB0
     /* 33C10C 0043BF8C 00000000 */   nop

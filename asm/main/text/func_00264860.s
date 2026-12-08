@@ -16,12 +16,12 @@ glabel func_00264860
     /* 1649EC 0026486C 12006014 */  bnez       $v1, .L002648B8
     /* 1649F0 00264870 00000000 */   nop
     /* 1649F4 00264874 01000224 */  addiu      $v0, $zero, 0x1
-    /* 1649F8 00264878 24460B0C */  jal        func_002D1890
+    /* 1649F8 00264878 24460B0C */  jal        ResetOnPlayerDeath__7CDarkelFv
     /* 1649FC 0026487C 080182A0 */   sb        $v0, 0x108($a0)
-    /* 164A00 00264880 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 164A00 00264880 6A00043C */  lui        $a0, %hi(TheText)
     /* 164A04 00264884 48B18527 */  addiu      $a1, $gp, %gp_rel(D_00666338)
-    /* 164A08 00264888 643B060C */  jal        func_0018ED90
-    /* 164A0C 0026488C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 164A08 00264888 643B060C */  jal        Get__5CTextFPCc
+    /* 164A0C 0026488C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 164A10 00264890 2D204000 */  daddu      $a0, $v0, $zero
     /* 164A14 00264894 A00F0524 */  addiu      $a1, $zero, 0xFA0
     /* 164A18 00264898 342F060C */  jal        func_0018BCD0
@@ -30,7 +30,7 @@ glabel func_00264860
     /* 164A24 002648A4 00608244 */  mtc1       $v0, $f12
     /* 164A28 002648A8 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 164A2C 002648AC 87000424 */   addiu     $a0, $zero, 0x87
-    /* 164A30 002648B0 A47D140C */  jal        func_0051F690
+    /* 164A30 002648B0 A47D140C */  jal        EndGangWar__9CGangWarsFb
     /* 164A34 002648B4 2D200000 */   daddu     $a0, $zero, $zero
   .L002648B8:
     /* 164A38 002648B8 0000BFDF */  ld         $ra, 0x0($sp)

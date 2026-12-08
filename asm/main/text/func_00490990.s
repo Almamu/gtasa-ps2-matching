@@ -16,7 +16,7 @@ glabel func_00490990
     /* 390B1C 0049099C 1000B17F */  sq         $s1, 0x10($sp)
     /* 390B20 004909A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 390B24 004909A4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 390B28 004909A8 5C90090C */  jal        func_00264170
+    /* 390B28 004909A8 5C90090C */  jal        FindPlayerWanted__Fi
     /* 390B2C 004909AC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 390B30 004909B0 1E004390 */  lbu        $v1, 0x1E($v0)
     /* 390B34 004909B4 7C1F0300 */  dsll32     $v1, $v1, 29
@@ -55,7 +55,7 @@ glabel func_00490990
     /* 390BB4 00490A34 00000000 */  nop
   .L00490A38:
     /* 390BB8 00490A38 2000528E */  lw         $s2, 0x20($s2)
-    /* 390BBC 00490A3C 4C90090C */  jal        func_00264130
+    /* 390BBC 00490A3C 4C90090C */  jal        FindPlayerPed__Fi
     /* 390BC0 00490A40 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 390BC4 00490A44 04005214 */  bne        $v0, $s2, .L00490A58
     /* 390BC8 00490A48 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_00490990
     /* 390C20 00490AA0 07004010 */  beqz       $v0, .L00490AC0
     /* 390C24 00490AA4 00000000 */   nop
     /* 390C28 00490AA8 2800528C */  lw         $s2, 0x28($v0)
-    /* 390C2C 00490AAC 4C90090C */  jal        func_00264130
+    /* 390C2C 00490AAC 4C90090C */  jal        FindPlayerPed__Fi
     /* 390C30 00490AB0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 390C34 00490AB4 02004216 */  bne        $s2, $v0, .L00490AC0
     /* 390C38 00490AB8 00000000 */   nop
@@ -117,11 +117,11 @@ glabel func_00490990
     /* 390C98 00490B18 2D202002 */  daddu      $a0, $s1, $zero
     /* 390C9C 00490B1C 0C002526 */  addiu      $a1, $s1, 0xC
     /* 390CA0 00490B20 2D300000 */  daddu      $a2, $zero, $zero
-    /* 390CA4 00490B24 1044120C */  jal        func_00491040
+    /* 390CA4 00490B24 1044120C */  jal        FlushTasks__21CPedGroupIntelligenceFP12CPedTaskPairP4CPed
     /* 390CA8 00490B28 940220AE */   sw        $zero, 0x294($s1)
     /* 390CAC 00490B2C 2D202002 */  daddu      $a0, $s1, $zero
     /* 390CB0 00490B30 AC002526 */  addiu      $a1, $s1, 0xAC
-    /* 390CB4 00490B34 1044120C */  jal        func_00491040
+    /* 390CB4 00490B34 1044120C */  jal        FlushTasks__21CPedGroupIntelligenceFP12CPedTaskPairP4CPed
     /* 390CB8 00490B38 2D300000 */   daddu     $a2, $zero, $zero
     /* 390CBC 00490B3C 00000000 */  nop
   .L00490B40:

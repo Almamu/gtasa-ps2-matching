@@ -83,14 +83,14 @@ glabel func_004923A0
   .L00492498:
     /* 392618 00492498 2D20A000 */  daddu      $a0, $a1, $zero
     /* 39261C 0049249C 2D288001 */  daddu      $a1, $t4, $zero
-    /* 392620 004924A0 5C4D120C */  jal        func_00493570
+    /* 392620 004924A0 5C4D120C */  jal        ComputeKillThreatsBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 392624 004924A4 2D380000 */   daddu     $a3, $zero, $zero
     /* 392628 004924A8 23000010 */  b          .L00492538
     /* 39262C 004924AC 00000000 */   nop
   .L004924B0:
     /* 392630 004924B0 2D20A000 */  daddu      $a0, $a1, $zero
     /* 392634 004924B4 2D288001 */  daddu      $a1, $t4, $zero
-    /* 392638 004924B8 944F120C */  jal        func_00493E50
+    /* 392638 004924B8 944F120C */  jal        ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 39263C 004924BC 2D380000 */   daddu     $a3, $zero, $zero
     /* 392640 004924C0 1D000010 */  b          .L00492538
     /* 392644 004924C4 00000000 */   nop

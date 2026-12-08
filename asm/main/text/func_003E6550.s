@@ -19,7 +19,7 @@ glabel func_003E6550
     /* 2E66E8 003E6568 05000010 */  b          .L003E6580
     /* 2E66EC 003E656C 2D100000 */   daddu     $v0, $zero, $zero
   .L003E6570:
-    /* 2E66F0 003E6570 9877060C */  jal        func_0019DE60
+    /* 2E66F0 003E6570 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E66F4 003E6574 00000000 */   nop
     /* 2E66F8 003E6578 2B100200 */  sltu       $v0, $zero, $v0
     /* 2E66FC 003E657C 01004238 */  xori       $v0, $v0, 0x1

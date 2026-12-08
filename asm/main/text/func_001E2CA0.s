@@ -40,10 +40,10 @@ glabel func_001E2CA0
     /* E2E88 001E2D08 0400A226 */  addiu      $v0, $s5, 0x4
     /* E2E8C 001E2D0C 00000000 */  nop
   .L001E2D10:
-    /* E2E90 001E2D10 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* E2E90 001E2D10 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E2E94 001E2D14 00004CC4 */  lwc1       $f12, 0x0($v0)
-    /* E2E98 001E2D18 A0AF070C */  jal        func_001EBE80
-    /* E2E9C 001E2D1C 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* E2E98 001E2D18 A0AF070C */  jal        FindXRegionForCoors__9CPathFindFf
+    /* E2E9C 001E2D1C 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* E2EA0 001E2D20 2DA04000 */  daddu      $s4, $v0, $zero
     /* E2EA4 001E2D24 1400A28E */  lw         $v0, 0x14($s5)
     /* E2EA8 001E2D28 03004010 */  beqz       $v0, .L001E2D38
@@ -54,10 +54,10 @@ glabel func_001E2CA0
     /* E2EB8 001E2D38 0400A226 */  addiu      $v0, $s5, 0x4
     /* E2EBC 001E2D3C 00000000 */  nop
   .L001E2D40:
-    /* E2EC0 001E2D40 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* E2EC0 001E2D40 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E2EC4 001E2D44 04004CC4 */  lwc1       $f12, 0x4($v0)
-    /* E2EC8 001E2D48 BCAF070C */  jal        func_001EBEF0
-    /* E2ECC 001E2D4C 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* E2EC8 001E2D48 BCAF070C */  jal        FindYRegionForCoors__9CPathFindFf
+    /* E2ECC 001E2D4C 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* E2ED0 001E2D50 2D984000 */  daddu      $s3, $v0, $zero
     /* E2ED4 001E2D54 1400A28E */  lw         $v0, 0x14($s5)
     /* E2ED8 001E2D58 03004010 */  beqz       $v0, .L001E2D68
@@ -68,9 +68,9 @@ glabel func_001E2CA0
     /* E2EE8 001E2D68 0400B026 */  addiu      $s0, $s5, 0x4
     /* E2EEC 001E2D6C 00000000 */  nop
   .L001E2D70:
-    /* E2EF0 001E2D70 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* E2EF4 001E2D74 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
-    /* E2EF8 001E2D78 D8AF070C */  jal        func_001EBF60
+    /* E2EF0 001E2D70 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* E2EF4 001E2D74 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
+    /* E2EF8 001E2D78 D8AF070C */  jal        FindXCoorsForRegion__9CPathFindFi
     /* E2EFC 001E2D7C 2D288002 */   daddu     $a1, $s4, $zero
     /* E2F00 001E2D80 000001C6 */  lwc1       $f1, 0x0($s0)
     /* E2F04 001E2D84 1400A28E */  lw         $v0, 0x14($s5)
@@ -82,9 +82,9 @@ glabel func_001E2CA0
     /* E2F18 001E2D98 0400B026 */  addiu      $s0, $s5, 0x4
     /* E2F1C 001E2D9C 00000000 */  nop
   .L001E2DA0:
-    /* E2F20 001E2DA0 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* E2F24 001E2DA4 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
-    /* E2F28 001E2DA8 E4AF070C */  jal        func_001EBF90
+    /* E2F20 001E2DA0 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* E2F24 001E2DA4 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
+    /* E2F28 001E2DA8 E4AF070C */  jal        FindYCoorsForRegion__9CPathFindFi
     /* E2F2C 001E2DAC 2D286002 */   daddu     $a1, $s3, $zero
     /* E2F30 001E2DB0 040002C6 */  lwc1       $f2, 0x4($s0)
     /* E2F34 001E2DB4 4843033C */  lui        $v1, (0x43480000 >> 16)

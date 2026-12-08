@@ -10,8 +10,8 @@
 nonmatching func_006586E0, 0xC
 
 glabel func_006586E0
-    /* 558860 006586E0 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 558860 006586E0 6A00043C */  lui        $a0, %hi(TheText)
     /* 558864 006586E4 003C0608 */  j          func_0018F000
-    /* 558868 006586E8 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 558868 006586E8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
 endlabel func_006586E0
     /* 55886C 006586EC 00000000 */  nop

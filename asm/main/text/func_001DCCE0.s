@@ -151,14 +151,14 @@ glabel func_001DCCE0
     /* DD050 001DCED0 41030146 */   sub.s     $f13, $f0, $f1
     /* DD054 001DCED4 1C0A20E6 */  swc1       $f0, 0xA1C($s1)
     /* DD058 001DCED8 B800A0C7 */  lwc1       $f0, 0xB8($sp)
-    /* DD05C 001DCEDC D240150C */  jal        func_00550348
+    /* DD05C 001DCEDC D240150C */  jal        rand
     /* DD060 001DCEE0 100A20E6 */   swc1      $f0, 0xA10($s1)
     /* DD064 001DCEE4 FF034330 */  andi       $v1, $v0, 0x3FF
     /* DD068 001DCEE8 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* DD06C 001DCEEC 2A006214 */  bne        $v1, $v0, .L001DCF98
     /* DD070 001DCEF0 00000000 */   nop
     /* DD074 001DCEF4 01000224 */  addiu      $v0, $zero, 0x1
-    /* DD078 001DCEF8 D240150C */  jal        func_00550348
+    /* DD078 001DCEF8 D240150C */  jal        rand
     /* DD07C 001DCEFC 2D0422A2 */   sb        $v0, 0x42D($s1)
     /* DD080 001DCF00 00008244 */  mtc1       $v0, $f0
     /* DD084 001DCF04 96C3033C */  lui        $v1, (0xC3960000 >> 16)
@@ -174,7 +174,7 @@ glabel func_001DCCE0
     /* DD0AC 001DCF2C 42180146 */  mul.s      $f1, $f3, $f1
     /* DD0B0 001DCF30 40100146 */  add.s      $f1, $f2, $f1
     /* DD0B4 001DCF34 00000146 */  add.s      $f0, $f0, $f1
-    /* DD0B8 001DCF38 D240150C */  jal        func_00550348
+    /* DD0B8 001DCF38 D240150C */  jal        rand
     /* DD0BC 001DCF3C F40320E6 */   swc1      $f0, 0x3F4($s1)
     /* DD0C0 001DCF40 00008244 */  mtc1       $v0, $f0
     /* DD0C4 001DCF44 96C3043C */  lui        $a0, (0xC3960000 >> 16)

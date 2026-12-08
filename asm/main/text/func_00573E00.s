@@ -89,8 +89,8 @@ glabel func_00573E00
     /* 474094 00573F14 18A8150C */  jal        func_0056A060
     /* 474098 00573F18 C66B0046 */   mov.s     $f15, $f13
     /* 47409C 00573F1C 04000224 */  addiu      $v0, $zero, 0x4
-    /* 4740A0 00573F20 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 4740A4 00573F24 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 4740A0 00573F20 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 4740A4 00573F24 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 4740A8 00573F28 8600A2A7 */  sh         $v0, 0x86($sp)
     /* 4740AC 00573F2C 3000A527 */  addiu      $a1, $sp, 0x30
     /* 4740B0 00573F30 4400B5E7 */  swc1       $f21, 0x44($sp)

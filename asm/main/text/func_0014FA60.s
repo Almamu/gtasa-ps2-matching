@@ -274,7 +274,7 @@ glabel func_0014FA60
     /* 4FFCC 0014FE4C 04000624 */   addiu     $a2, $zero, 0x4
     /* 4FFD0 0014FE50 5B000012 */  beqz       $s0, .L0014FFC0
     /* 4FFD4 0014FE54 00000000 */   nop
-    /* 4FFD8 0014FE58 D240150C */  jal        func_00550348
+    /* 4FFD8 0014FE58 D240150C */  jal        rand
     /* 4FFDC 0014FE5C 00000000 */   nop
     /* 4FFE0 0014FE60 01004230 */  andi       $v0, $v0, 0x1
     /* 4FFE4 0014FE64 24004010 */  beqz       $v0, .L0014FEF8
@@ -368,12 +368,12 @@ glabel func_0014FA60
     /* 5013C 0014FFBC F000A0E7 */   swc1      $f0, 0xF0($sp)
   .L0014FFC0:
     /* 50140 0014FFC0 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 50144 0014FFC4 E83A040C */  jal        func_0010EBA0
+    /* 50144 0014FFC4 E83A040C */  jal        __dt__7CMatrixFv
     /* 50148 0014FFC8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 5014C 0014FFCC 00000000 */  nop
   .L0014FFD0:
     /* 50150 0014FFD0 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 50154 0014FFD4 E83A040C */  jal        func_0010EBA0
+    /* 50154 0014FFD4 E83A040C */  jal        __dt__7CMatrixFv
     /* 50158 0014FFD8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 5015C 0014FFDC 00000000 */  nop
   .L0014FFE0:

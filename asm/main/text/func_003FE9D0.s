@@ -32,7 +32,7 @@ glabel func_003FE9D0
     /* 2FEB9C 003FEA1C FF170200 */  dsra32     $v0, $v0, 31
     /* 2FEBA0 003FEA20 0F004014 */  bnez       $v0, .L003FEA60
     /* 2FEBA4 003FEA24 7B00013C */   lui       $at, %hi(D_007A8EB0)
-    /* 2FEBA8 003FEA28 34410A0C */  jal        func_002904D0
+    /* 2FEBA8 003FEA28 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 2FEBAC 003FEA2C B08E248C */   lw        $a0, %lo(D_007A8EB0)($at)
     /* 2FEBB0 003FEA30 14000482 */  lb         $a0, 0x14($s0)
     /* 2FEBB4 003FEA34 FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -59,7 +59,7 @@ glabel func_003FE9D0
     /* 2FEC00 003FEA80 FF170200 */  dsra32     $v0, $v0, 31
     /* 2FEC04 003FEA84 3E004014 */  bnez       $v0, .L003FEB80
     /* 2FEC08 003FEA88 7B00013C */   lui       $at, %hi(D_007A8EB4)
-    /* 2FEC0C 003FEA8C 34410A0C */  jal        func_002904D0
+    /* 2FEC0C 003FEA8C 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 2FEC10 003FEA90 B48E248C */   lw        $a0, %lo(D_007A8EB4)($at)
     /* 2FEC14 003FEA94 14000482 */  lb         $a0, 0x14($s0)
     /* 2FEC18 003FEA98 FDFF0224 */  addiu      $v0, $zero, -0x3
@@ -85,7 +85,7 @@ glabel func_003FE9D0
     /* 2FEC60 003FEAE0 FF170200 */  dsra32     $v0, $v0, 31
     /* 2FEC64 003FEAE4 0E004014 */  bnez       $v0, .L003FEB20
     /* 2FEC68 003FEAE8 7B00013C */   lui       $at, %hi(D_007A8EA8)
-    /* 2FEC6C 003FEAEC 34410A0C */  jal        func_002904D0
+    /* 2FEC6C 003FEAEC 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 2FEC70 003FEAF0 A88E248C */   lw        $a0, %lo(D_007A8EA8)($at)
     /* 2FEC74 003FEAF4 14000482 */  lb         $a0, 0x14($s0)
     /* 2FEC78 003FEAF8 FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -111,7 +111,7 @@ glabel func_003FE9D0
     /* 2FECC0 003FEB40 FF170200 */  dsra32     $v0, $v0, 31
     /* 2FECC4 003FEB44 0E004014 */  bnez       $v0, .L003FEB80
     /* 2FECC8 003FEB48 7B00013C */   lui       $at, %hi(D_007A8EAC)
-    /* 2FECCC 003FEB4C 34410A0C */  jal        func_002904D0
+    /* 2FECCC 003FEB4C 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 2FECD0 003FEB50 AC8E248C */   lw        $a0, %lo(D_007A8EAC)($at)
     /* 2FECD4 003FEB54 14000482 */  lb         $a0, 0x14($s0)
     /* 2FECD8 003FEB58 FDFF0224 */  addiu      $v0, $zero, -0x3
@@ -138,7 +138,7 @@ glabel func_003FE9D0
     /* 2FED24 003FEBA4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 2FED28 003FEBA8 05006214 */  bne        $v1, $v0, .L003FEBC0
     /* 2FED2C 003FEBAC 08CD8427 */   addiu     $a0, $gp, %gp_rel(D_00667EF8)
-    /* 2FED30 003FEBB0 741E040C */  jal        func_001079D0
+    /* 2FED30 003FEBB0 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 2FED34 003FEBB4 00000000 */   nop
     /* 2FED38 003FEBB8 00CD82AF */  sw         $v0, %gp_rel(D_00667EF0)($gp)
     /* 2FED3C 003FEBBC 00000000 */  nop
@@ -161,7 +161,7 @@ glabel func_003FE9D0
     /* 2FED7C 003FEBFC FF170200 */  dsra32     $v0, $v0, 31
     /* 2FED80 003FEC00 0F004014 */  bnez       $v0, .L003FEC40
     /* 2FED84 003FEC04 00000000 */   nop
-    /* 2FED88 003FEC08 0828040C */  jal        func_0010A020
+    /* 2FED88 003FEC08 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 2FED8C 003FEC0C 00000000 */   nop
     /* 2FED90 003FEC10 14000482 */  lb         $a0, 0x14($s0)
     /* 2FED94 003FEC14 FBFF0224 */  addiu      $v0, $zero, -0x5
@@ -205,7 +205,7 @@ glabel func_003FE9D0
     /* 2FEE20 003FECA0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FEE24 003FECA4 18002012 */  beqz       $s1, .L003FED08
     /* 2FEE28 003FECA8 00000000 */   nop
-    /* 2FEE2C 003FECAC D240150C */  jal        func_00550348
+    /* 2FEE2C 003FECAC D240150C */  jal        rand
     /* 2FEE30 003FECB0 00000000 */   nop
     /* 2FEE34 003FECB4 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2FEE38 003FECB8 2D202002 */  daddu      $a0, $s1, $zero
@@ -224,7 +224,7 @@ glabel func_003FE9D0
     /* 2FEE6C 003FECEC 02080046 */  mul.s      $f0, $f1, $f0
     /* 2FEE70 003FECF0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 2FEE74 003FECF4 00000544 */  mfc1       $a1, $f0
-    /* 2FEE78 003FECF8 F062100C */  jal        func_00418BC0
+    /* 2FEE78 003FECF8 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 2FEE7C 003FECFC 2D380000 */   daddu     $a3, $zero, $zero
     /* 2FEE80 003FED00 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FEE84 003FED04 00000000 */  nop

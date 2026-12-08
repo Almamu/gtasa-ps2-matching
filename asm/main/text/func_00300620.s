@@ -72,7 +72,7 @@ glabel func_00300620
     /* 200874 003006F4 06BB0046 */  mov.s      $f12, $f23
     /* 200878 003006F8 2D280000 */  daddu      $a1, $zero, $zero
     /* 20087C 003006FC 80031546 */  add.s      $f14, $f0, $f21
-    /* 200880 00300700 281B0A0C */  jal        func_00286CA0
+    /* 200880 00300700 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 200884 00300704 46B30046 */   mov.s     $f13, $f22
     /* 200888 00300708 46050046 */  mov.s      $f21, $f0
     /* 20088C 0030070C 70C9080C */  jal        func_002325C0
@@ -161,11 +161,11 @@ glabel func_00300620
     /* 2009C0 00300840 E4F7090C */  jal        func_0027DF90
     /* 2009C4 00300844 2D200002 */   daddu     $a0, $s0, $zero
     /* 2009C8 00300848 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 2009CC 0030084C B48F090C */  jal        func_00263ED0
+    /* 2009CC 0030084C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 2009D0 00300850 2D280000 */   daddu     $a1, $zero, $zero
     /* 2009D4 00300854 0A004010 */  beqz       $v0, .L00300880
     /* 2009D8 00300858 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 2009DC 0030085C B48F090C */  jal        func_00263ED0
+    /* 2009DC 0030085C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 2009E0 00300860 2D280000 */   daddu     $a1, $zero, $zero
     /* 2009E4 00300864 36004590 */  lbu        $a1, 0x36($v0)
     /* 2009E8 00300868 07FF0324 */  addiu      $v1, $zero, -0xF9
@@ -189,7 +189,7 @@ glabel func_00300620
     /* 200A2C 003008AC 21104400 */  addu       $v0, $v0, $a0
     /* 200A30 003008B0 000070AC */  sw         $s0, 0x0($v1)
     /* 200A34 003008B4 0000648C */  lw         $a0, 0x0($v1)
-    /* 200A38 003008B8 74AE0B0C */  jal        func_002EB9D0
+    /* 200A38 003008B8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 200A3C 003008BC AC004524 */   addiu     $a1, $v0, 0xAC
     /* 200A40 003008C0 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 200A44 003008C4 01000724 */  addiu      $a3, $zero, 0x1

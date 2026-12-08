@@ -18,7 +18,7 @@ glabel func_0022CC30
     /* 12CDC4 0022CC44 0A002012 */  beqz       $s1, .L0022CC70
     /* 12CDC8 0022CC48 2D80A000 */   daddu     $s0, $a1, $zero
     /* 12CDCC 0022CC4C 40002426 */  addiu      $a0, $s1, 0x40
-    /* 12CDD0 0022CC50 E83A040C */  jal        func_0010EBA0
+    /* 12CDD0 0022CC50 E83A040C */  jal        __dt__7CMatrixFv
     /* 12CDD4 0022CC54 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 12CDD8 0022CC58 3C141000 */  dsll32     $v0, $s0, 16
     /* 12CDDC 0022CC5C 3F140200 */  dsra32     $v0, $v0, 16

@@ -14,16 +14,16 @@ glabel func_002A5950
     /* 1A5AD4 002A5954 000B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCF0)
     /* 1A5AD8 002A5958 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1A5ADC 002A595C 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1A5AE0 002A5960 10C20A0C */  jal        func_002B0840
+    /* 1A5AE0 002A5960 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 1A5AE4 002A5964 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1A5AE8 002A5968 10C20A0C */  jal        func_002B0840
+    /* 1A5AE8 002A5968 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 1A5AEC 002A596C 040B8427 */   addiu     $a0, $gp, %gp_rel(D_0066BCF4)
     /* 1A5AF0 002A5970 7C00103C */  lui        $s0, %hi(D_007C2484)
     /* 1A5AF4 002A5974 01001164 */  daddiu     $s1, $zero, 0x1
     /* 1A5AF8 002A5978 84241026 */  addiu      $s0, $s0, %lo(D_007C2484)
     /* 1A5AFC 002A597C 00000000 */  nop
   .L002A5980:
-    /* 1A5B00 002A5980 10C20A0C */  jal        func_002B0840
+    /* 1A5B00 002A5980 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 1A5B04 002A5984 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A5B08 002A5988 01002226 */  addiu      $v0, $s1, 0x1
     /* 1A5B0C 002A598C FF005130 */  andi       $s1, $v0, 0xFF

@@ -83,7 +83,7 @@ glabel func_0010C800
   .L0010C900:
     /* CA80 0010C900 03008012 */  beqz       $s4, .L0010C910
     /* CA84 0010C904 2D208002 */   daddu     $a0, $s4, $zero
-    /* CA88 0010C908 E001040C */  jal        func_00100780
+    /* CA88 0010C908 E001040C */  jal        Free__10CMemoryMgrFPv
     /* CA8C 0010C90C 00000000 */   nop
   .L0010C910:
     /* CA90 0010C910 B005040C */  jal        func_001016C0

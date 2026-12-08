@@ -22,7 +22,7 @@ glabel func_004E3D90
     /* 3E3F34 004E3DB4 3A000010 */  b          .L004E3EA0
     /* 3E3F38 004E3DB8 2D100000 */   daddu     $v0, $zero, $zero
   .L004E3DBC:
-    /* 3E3F3C 004E3DBC D240150C */  jal        func_00550348
+    /* 3E3F3C 004E3DBC D240150C */  jal        rand
     /* 3E3F40 004E3DC0 00000000 */   nop
     /* 3E3F44 004E3DC4 00088244 */  mtc1       $v0, $f1
     /* 3E3F48 004E3DC8 0040033C */  lui        $v1, (0x40000000 >> 16)
@@ -38,7 +38,7 @@ glabel func_004E3D90
     /* 3E3F70 004E3DF0 00008244 */  mtc1       $v0, $f0
     /* 3E3F74 004E3DF4 00000000 */  nop
     /* 3E3F78 004E3DF8 42100146 */  mul.s      $f1, $f2, $f1
-    /* 3E3F7C 004E3DFC D240150C */  jal        func_00550348
+    /* 3E3F7C 004E3DFC D240150C */  jal        rand
     /* 3E3F80 004E3E00 00050146 */   add.s     $f20, $f0, $f1
     /* 3E3F84 004E3E04 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3E3F88 004E3E08 23185002 */  subu       $v1, $s2, $s0

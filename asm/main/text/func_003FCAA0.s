@@ -12,6 +12,6 @@ nonmatching func_003FCAA0, 0xC
 glabel func_003FCAA0
     /* 2FCC20 003FCAA0 2D288000 */  daddu      $a1, $a0, $zero
     /* 2FCC24 003FCAA4 28F30F08 */  j          func_003FCCA0
-    /* 2FCC28 003FCAA8 4008848F */   lw        $a0, %gp_rel(D_0066BA30)($gp)
+    /* 2FCC28 003FCAA8 4008848F */   lw        $a0, %gp_rel(ms_pTaskPool__6CPools)($gp)
 endlabel func_003FCAA0
     /* 2FCC2C 003FCAAC 00000000 */  nop

@@ -59,7 +59,7 @@ glabel func_0041E7E0
     /* 31EA14 0041E894 CD000010 */  b          .L0041EBCC
     /* 31EA18 0041E898 00000000 */   nop
   jlabel .L0041E89C
-    /* 31EA1C 0041E89C D240150C */  jal        func_00550348
+    /* 31EA1C 0041E89C D240150C */  jal        rand
     /* 31EA20 0041E8A0 00000000 */   nop
     /* 31EA24 0041E8A4 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31EA28 0041E8A8 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -82,7 +82,7 @@ glabel func_0041E7E0
     /* 31EA6C 0041E8EC 13000010 */  b          .L0041E93C
     /* 31EA70 0041E8F0 7F965334 */   ori       $s3, $v0, (0x98967F & 0xFFFF)
   .L0041E8F4:
-    /* 31EA74 0041E8F4 D240150C */  jal        func_00550348
+    /* 31EA74 0041E8F4 D240150C */  jal        rand
     /* 31EA78 0041E8F8 00000000 */   nop
     /* 31EA7C 0041E8FC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31EA80 0041E900 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -134,7 +134,7 @@ glabel func_0041E7E0
     /* 31EB2C 0041E9AC 87000010 */  b          .L0041EBCC
     /* 31EB30 0041E9B0 00000000 */   nop
   jlabel .L0041E9B4
-    /* 31EB34 0041E9B4 D240150C */  jal        func_00550348
+    /* 31EB34 0041E9B4 D240150C */  jal        rand
     /* 31EB38 0041E9B8 00000000 */   nop
     /* 31EB3C 0041E9BC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31EB40 0041E9C0 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -160,7 +160,7 @@ glabel func_0041E7E0
     /* 31EB90 0041EA10 00608344 */  mtc1       $v1, $f12
     /* 31EB94 0041EA14 2D204000 */  daddu      $a0, $v0, $zero
     /* 31EB98 0041EA18 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31EB9C 0041EA1C F062100C */  jal        func_00418BC0
+    /* 31EB9C 0041EA1C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 31EBA0 0041EA20 2D380000 */   daddu     $a3, $zero, $zero
   .L0041EA24:
     /* 31EBA4 0041EA24 69000010 */  b          .L0041EBCC
@@ -227,7 +227,7 @@ glabel func_0041E7E0
     /* 31EC80 0041EB00 32000010 */  b          .L0041EBCC
     /* 31EC84 0041EB04 00000000 */   nop
   jlabel .L0041EB08
-    /* 31EC88 0041EB08 D240150C */  jal        func_00550348
+    /* 31EC88 0041EB08 D240150C */  jal        rand
     /* 31EC8C 0041EB0C 00000000 */   nop
     /* 31EC90 0041EB10 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31EC94 0041EB14 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -253,7 +253,7 @@ glabel func_0041E7E0
     /* 31ECE4 0041EB64 00608344 */  mtc1       $v1, $f12
     /* 31ECE8 0041EB68 2D204000 */  daddu      $a0, $v0, $zero
     /* 31ECEC 0041EB6C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31ECF0 0041EB70 F062100C */  jal        func_00418BC0
+    /* 31ECF0 0041EB70 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 31ECF4 0041EB74 2D380000 */   daddu     $a3, $zero, $zero
   .L0041EB78:
     /* 31ECF8 0041EB78 14000010 */  b          .L0041EBCC

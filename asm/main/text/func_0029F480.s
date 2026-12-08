@@ -27,7 +27,7 @@ glabel func_0029F480
     /* 19F634 0029F4B4 40180300 */  sll        $v1, $v1, 1
     /* 19F638 0029F4B8 25104300 */  or         $v0, $v0, $v1
     /* 19F63C 0029F4BC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 19F640 0029F4C0 187A0A0C */  jal        func_0029E860
+    /* 19F640 0029F4C0 187A0A0C */  jal        Extinguish__5CFireFv
     /* 19F644 0029F4C4 000002A2 */   sb        $v0, 0x0($s0)
   .L0029F4C8:
     /* 19F648 0029F4C8 01003126 */  addiu      $s1, $s1, 0x1

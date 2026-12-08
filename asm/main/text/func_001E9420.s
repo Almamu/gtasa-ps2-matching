@@ -101,7 +101,7 @@ glabel func_001E9420
     /* E96E4 001E9564 2D482002 */  daddu      $t1, $s1, $zero
     /* E96E8 001E9568 01000A24 */  addiu      $t2, $zero, 0x1
     /* E96EC 001E956C 2D58C002 */  daddu      $t3, $s6, $zero
-    /* E96F0 001E9570 C8A3070C */  jal        func_001E8F20
+    /* E96F0 001E9570 C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* E96F4 001E9574 0000A2FF */   sd        $v0, 0x0($sp)
     /* E96F8 001E9578 D800A397 */  lhu        $v1, 0xD8($sp)
     /* E96FC 001E957C DC00A3A7 */  sh         $v1, 0xDC($sp)
@@ -155,7 +155,7 @@ glabel func_001E9420
     /* E97B0 001E9630 2D58C002 */  daddu      $t3, $s6, $zero
     /* E97B4 001E9634 C800A627 */  addiu      $a2, $sp, 0xC8
     /* E97B8 001E9638 01000A24 */  addiu      $t2, $zero, 0x1
-    /* E97BC 001E963C C8A3070C */  jal        func_001E8F20
+    /* E97BC 001E963C C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* E97C0 001E9640 0000A0FF */   sd        $zero, 0x0($sp)
     /* E97C4 001E9644 00000000 */  nop
   .L001E9648:

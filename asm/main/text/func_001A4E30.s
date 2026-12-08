@@ -414,7 +414,7 @@ glabel func_001A4E30
     /* A554C 001A53CC 04000012 */  beqz       $s0, .L001A53E0
     /* A5550 001A53D0 5C0730AE */   sw        $s0, 0x75C($s1)
     /* A5554 001A53D4 2D200002 */  daddu      $a0, $s0, $zero
-    /* A5558 001A53D8 74AE0B0C */  jal        func_002EB9D0
+    /* A5558 001A53D8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* A555C 001A53DC 5C072526 */   addiu     $a1, $s1, 0x75C
   .L001A53E0:
     /* A5560 001A53E0 B804238E */  lw         $v1, 0x4B8($s1)

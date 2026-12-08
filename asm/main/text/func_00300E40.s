@@ -15,7 +15,7 @@ glabel func_00300E40
     /* 200FC8 00300E48 0000B07F */  sq         $s0, 0x0($sp)
     /* 200FCC 00300E4C 2D808000 */  daddu      $s0, $a0, $zero
     /* 200FD0 00300E50 58060C0C */  jal        func_00301960
-    /* 200FD4 00300E54 640F848F */   lw        $a0, %gp_rel(D_0066C154)($gp)
+    /* 200FD4 00300E54 640F848F */   lw        $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 200FD8 00300E58 000040AC */  sw         $zero, 0x0($v0)
     /* 200FDC 00300E5C 2D200002 */  daddu      $a0, $s0, $zero
     /* 200FE0 00300E60 040040A4 */  sh         $zero, 0x4($v0)
@@ -24,7 +24,7 @@ glabel func_00300E40
     /* 200FEC 00300E6C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 200FF0 00300E70 060043A4 */   sh        $v1, 0x6($v0)
     /* 200FF4 00300E74 080002AE */  sw         $v0, 0x8($s0)
-    /* 200FF8 00300E78 640F848F */  lw         $a0, %gp_rel(D_0066C154)($gp)
+    /* 200FF8 00300E78 640F848F */  lw         $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 200FFC 00300E7C 34060C0C */  jal        func_003018D0
     /* 201000 00300E80 2D280002 */   daddu     $a1, $s0, $zero
     /* 201004 00300E84 1000BFDF */  ld         $ra, 0x10($sp)

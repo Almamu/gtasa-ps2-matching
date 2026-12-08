@@ -16,7 +16,7 @@ glabel func_0031EF00
     /* 21F08C 0031EF0C 2000B27F */  sq         $s2, 0x20($sp)
     /* 21F090 0031EF10 1000B17F */  sq         $s1, 0x10($sp)
     /* 21F094 0031EF14 0000B07F */  sq         $s0, 0x0($sp)
-    /* 21F098 0031EF18 48C68393 */  lbu        $v1, %gp_rel(D_00667838)($gp)
+    /* 21F098 0031EF18 48C68393 */  lbu        $v1, %gp_rel(GenPlane_Active__6CPlane)($gp)
     /* 21F09C 0031EF1C 2D006010 */  beqz       $v1, .L0031EFD4
     /* 21F0A0 0031EF20 2D988000 */   daddu     $s3, $a0, $zero
     /* 21F0A4 0031EF24 2B006016 */  bnez       $s3, .L0031EFD4
@@ -70,7 +70,7 @@ glabel func_0031EF00
     /* 21F14C 0031EFCC DAFF6014 */  bnez       $v1, .L0031EF38
     /* 21F150 0031EFD0 FFFF3126 */   addiu     $s1, $s1, -0x1
   .L0031EFD4:
-    /* 21F154 0031EFD4 48C693A3 */  sb         $s3, %gp_rel(D_00667838)($gp)
+    /* 21F154 0031EFD4 48C693A3 */  sb         $s3, %gp_rel(GenPlane_Active__6CPlane)($gp)
     /* 21F158 0031EFD8 4000BFDF */  ld         $ra, 0x40($sp)
     /* 21F15C 0031EFDC 3000B37B */  lq         $s3, 0x30($sp)
     /* 21F160 0031EFE0 2000B27B */  lq         $s2, 0x20($sp)

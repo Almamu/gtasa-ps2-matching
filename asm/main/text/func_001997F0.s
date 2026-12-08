@@ -22,7 +22,7 @@ glabel func_001997F0
     /* 99994 00199814 2D800000 */   daddu     $s0, $zero, $zero
     /* 99998 00199818 50480A0C */  jal        func_00292140
     /* 9999C 0019981C 00000000 */   nop
-    /* 999A0 00199820 3C410A0C */  jal        func_002904F0
+    /* 999A0 00199820 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 999A4 00199824 2D204000 */   daddu     $a0, $v0, $zero
     /* 999A8 00199828 B041040C */  jal        func_001106C0
     /* 999AC 0019982C 3405248E */   lw        $a0, 0x534($s1)
@@ -61,7 +61,7 @@ glabel func_001997F0
     /* 99A18 00199898 23104300 */  subu       $v0, $v0, $v1
     /* 99A1C 0019989C 80100200 */  sll        $v0, $v0, 2
     /* 99A20 001998A0 21102202 */  addu       $v0, $s1, $v0
-    /* 99A24 001998A4 90CE040C */  jal        func_00133A40
+    /* 99A24 001998A4 90CE040C */  jal        Shutdown__7CWeaponFv
     /* 99A28 001998A8 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 99A2C 001998AC 01000226 */  addiu      $v0, $s0, 0x1
     /* 99A30 001998B0 3C840200 */  dsll32     $s0, $v0, 16

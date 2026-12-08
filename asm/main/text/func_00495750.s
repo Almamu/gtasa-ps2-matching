@@ -24,9 +24,9 @@ glabel func_00495750
     /* 3958FC 0049577C 0000A390 */  lbu        $v1, 0x0($a1)
     /* 395900 00495780 49006010 */  beqz       $v1, .L004958A8
     /* 395904 00495784 D4020324 */   addiu     $v1, $zero, 0x2D4
-    /* 395908 00495788 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* 395908 00495788 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* 39590C 0049578C 18B08300 */  mult       $s6, $a0, $v1
-    /* 395910 00495790 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 395910 00495790 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 395914 00495794 0000A0A0 */  sb         $zero, 0x0($a1)
     /* 395918 00495798 2DA80000 */  daddu      $s5, $zero, $zero
     /* 39591C 0049579C 21985600 */  addu       $s3, $v0, $s6
@@ -46,7 +46,7 @@ glabel func_00495750
     /* 395950 004957D0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 395954 004957D4 04004524 */   addiu     $a1, $v0, 0x4
   .L004957D8:
-    /* 395958 004957D8 1073060C */  jal        func_0019CC40
+    /* 395958 004957D8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 39595C 004957DC 0000048E */   lw        $a0, 0x0($s0)
     /* 395960 004957E0 25004014 */  bnez       $v0, .L00495878
     /* 395964 004957E4 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_00495750
     /* 395980 00495800 887E060C */  jal        func_0019FA20
     /* 395984 00495804 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 395988 00495808 2D284000 */  daddu      $a1, $v0, $zero
-    /* 39598C 0049580C 80AE090C */  jal        func_0026BA00
+    /* 39598C 0049580C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 395990 00495810 02000424 */   addiu     $a0, $zero, 0x2
     /* 395994 00495814 0000058E */  lw         $a1, 0x0($s0)
     /* 395998 00495818 01000230 */  andi       $v0, $zero, 0x1
@@ -72,7 +72,7 @@ glabel func_00495750
     /* 3959B4 00495834 00000000 */  nop
   .L00495838:
     /* 3959B8 00495838 0000028E */  lw         $v0, 0x0($s0)
-    /* 3959BC 0049583C 9003120C */  jal        func_00480E40
+    /* 3959BC 0049583C 9003120C */  jal        RestorePedDecisionMakerType__16CPedIntelligenceFv
     /* 3959C0 00495840 B404448C */   lw        $a0, 0x4B4($v0)
     /* 3959C4 00495844 0000228E */  lw         $v0, 0x0($s1)
     /* 3959C8 00495848 0B004010 */  beqz       $v0, .L00495878

@@ -27,7 +27,7 @@ glabel func_00177660
     /* 77818 00177698 00084230 */  andi       $v0, $v0, 0x800
     /* 7781C 0017769C 14004014 */  bnez       $v0, .L001776F0
     /* 77820 001776A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 77824 001776A4 C8420A0C */  jal        func_00290B20
+    /* 77824 001776A4 C8420A0C */  jal        GetModelInfo__18CVisibilityPluginsFP8RpAtomic
     /* 77828 001776A8 00000000 */   nop
     /* 7782C 001776AC 3C00048E */  lw         $a0, 0x3C($s0)
     /* 77830 001776B0 2D904000 */  daddu      $s2, $v0, $zero
@@ -36,7 +36,7 @@ glabel func_00177660
     /* 7783C 001776BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 77840 001776C0 F8E50D0C */  jal        func_003797E0
     /* 77844 001776C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 77848 001776C8 D0470A0C */  jal        func_00291F40
+    /* 77848 001776C8 D0470A0C */  jal        GetFrameHierarchyId__18CVisibilityPluginsFP7RwFrame
     /* 7784C 001776CC 2D202002 */   daddu     $a0, $s1, $zero
     /* 77850 001776D0 03004014 */  bnez       $v0, .L001776E0
     /* 77854 001776D4 2D202002 */   daddu     $a0, $s1, $zero
@@ -45,7 +45,7 @@ glabel func_00177660
   .L001776E0:
     /* 77860 001776E0 04004012 */  beqz       $s2, .L001776F4
     /* 77864 001776E4 2D100002 */   daddu     $v0, $s0, $zero
-    /* 77868 001776E8 3C410A0C */  jal        func_002904F0
+    /* 77868 001776E8 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 7786C 001776EC 2D204002 */   daddu     $a0, $s2, $zero
   .L001776F0:
     /* 77870 001776F0 2D100002 */  daddu      $v0, $s0, $zero

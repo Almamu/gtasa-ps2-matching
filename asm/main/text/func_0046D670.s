@@ -102,7 +102,7 @@ glabel func_0046D670
     /* 36D93C 0046D7BC 3000398F */  lw         $t9, 0x30($t9)
     /* 36D940 0046D7C0 09F82003 */  jalr       $t9
     /* 36D944 0046D7C4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 36D948 0046D7C8 1073060C */  jal        func_0019CC40
+    /* 36D948 0046D7C8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 36D94C 0046D7CC 2D204000 */   daddu     $a0, $v0, $zero
     /* 36D950 0046D7D0 4A004014 */  bnez       $v0, .L0046D8FC
     /* 36D954 0046D7D4 00000000 */   nop

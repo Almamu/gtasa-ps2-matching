@@ -12,7 +12,7 @@ nonmatching func_00301630, 0x6C
 glabel func_00301630
     /* 2017B0 00301630 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2017B4 00301634 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2017B8 00301638 640F858F */  lw         $a1, %gp_rel(D_0066C154)($gp)
+    /* 2017B8 00301638 640F858F */  lw         $a1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 2017BC 0030163C 0400A38C */  lw         $v1, 0x4($a1)
     /* 2017C0 00301640 21186400 */  addu       $v1, $v1, $a0
     /* 2017C4 00301644 00006390 */  lbu        $v1, 0x0($v1)

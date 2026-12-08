@@ -140,7 +140,7 @@ glabel func_002F4480
     /* 1F47F0 002F4670 E001A427 */   addiu     $a0, $sp, 0x1E0
     /* 1F47F4 002F4674 D001A427 */  addiu      $a0, $sp, 0x1D0
     /* 1F47F8 002F4678 F001A527 */  addiu      $a1, $sp, 0x1F0
-    /* 1F47FC 002F467C 1840040C */  jal        func_00110060
+    /* 1F47FC 002F467C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1F4800 002F4680 E001A627 */   addiu     $a2, $sp, 0x1E0
     /* 1F4804 002F4684 E440040C */  jal        Normalise__7CVectorFv
     /* 1F4808 002F4688 D001A427 */   addiu     $a0, $sp, 0x1D0

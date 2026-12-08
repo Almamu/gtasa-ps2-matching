@@ -25,9 +25,9 @@ glabel func_002CFF30
     /* 1D00E0 002CFF60 68F28424 */   addiu     $a0, $a0, %lo(D_005FF268)
     /* 1D00E4 002CFF64 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1D00E8 002CFF68 B40D82AF */   sw        $v0, %gp_rel(D_0066BFA4)($gp)
-    /* 1D00EC 002CFF6C 8000043C */  lui        $a0, %hi(D_007FEAE0)
+    /* 1D00EC 002CFF6C 8000043C */  lui        $a0, %hi(aSkidmarks__10CSkidmarks)
     /* 1D00F0 002CFF70 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1D00F4 002CFF74 E0EA8424 */  addiu      $a0, $a0, %lo(D_007FEAE0)
+    /* 1D00F4 002CFF74 E0EA8424 */  addiu      $a0, $a0, %lo(aSkidmarks__10CSkidmarks)
   .L002CFF78:
     /* 1D00F8 002CFF78 560180A0 */  sb         $zero, 0x156($a0)
     /* 1D00FC 002CFF7C 570180A0 */  sb         $zero, 0x157($a0)

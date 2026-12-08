@@ -41,7 +41,7 @@ glabel func_00492CA0
     /* 392E90 00492D10 29000010 */  b          .L00492DB8
     /* 392E94 00492D14 00000000 */   nop
   .L00492D18:
-    /* 392E98 00492D18 1073060C */  jal        func_0019CC40
+    /* 392E98 00492D18 1073060C */  jal        IsPlayer__4CPedCFv
     /* 392E9C 00492D1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 392EA0 00492D20 11004010 */  beqz       $v0, .L00492D68
     /* 392EA4 00492D24 00000000 */   nop
@@ -57,7 +57,7 @@ glabel func_00492CA0
     /* 392ECC 00492D4C 2D204002 */   daddu     $a0, $s2, $zero
     /* 392ED0 00492D50 2D280002 */  daddu      $a1, $s0, $zero
     /* 392ED4 00492D54 2D302002 */  daddu      $a2, $s1, $zero
-    /* 392ED8 00492D58 944F120C */  jal        func_00493E50
+    /* 392ED8 00492D58 944F120C */  jal        ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 392EDC 00492D5C 2D380000 */   daddu     $a3, $zero, $zero
     /* 392EE0 00492D60 15000010 */  b          .L00492DB8
     /* 392EE4 00492D64 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_00492CA0
     /* 392EE8 00492D68 2D204002 */  daddu      $a0, $s2, $zero
     /* 392EEC 00492D6C 2D280002 */  daddu      $a1, $s0, $zero
     /* 392EF0 00492D70 2D302002 */  daddu      $a2, $s1, $zero
-    /* 392EF4 00492D74 5C4D120C */  jal        func_00493570
+    /* 392EF4 00492D74 5C4D120C */  jal        ComputeKillThreatsBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 392EF8 00492D78 2D380000 */   daddu     $a3, $zero, $zero
     /* 392EFC 00492D7C 0E000010 */  b          .L00492DB8
     /* 392F00 00492D80 00000000 */   nop
@@ -73,7 +73,7 @@ glabel func_00492CA0
   .L00492D88:
     /* 392F08 00492D88 2D204002 */  daddu      $a0, $s2, $zero
     /* 392F0C 00492D8C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 392F10 00492D90 944F120C */  jal        func_00493E50
+    /* 392F10 00492D90 944F120C */  jal        ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 392F14 00492D94 2D380000 */   daddu     $a3, $zero, $zero
     /* 392F18 00492D98 07000010 */  b          .L00492DB8
     /* 392F1C 00492D9C 00000000 */   nop

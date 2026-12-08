@@ -21,7 +21,7 @@ glabel func_00288D40
     /* 188EE0 00288D60 25000010 */  b          .L00288DF8
     /* 188EE4 00288D64 00000000 */   nop
   .L00288D68:
-    /* 188EE8 00288D68 4C90090C */  jal        func_00264130
+    /* 188EE8 00288D68 4C90090C */  jal        FindPlayerPed__Fi
     /* 188EEC 00288D6C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 188EF0 00288D70 1D005014 */  bne        $v0, $s0, .L00288DE8
     /* 188EF4 00288D74 00000000 */   nop
@@ -55,7 +55,7 @@ glabel func_00288D40
     /* 188F60 00288DE0 00000000 */   nop
     /* 188F64 00288DE4 00000000 */  nop
   .L00288DE8:
-    /* 188F68 00288DE8 64B1060C */  jal        func_001AC590
+    /* 188F68 00288DE8 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* 188F6C 00288DEC 2D200002 */   daddu     $a0, $s0, $zero
     /* 188F70 00288DF0 23000010 */  b          .L00288E80
     /* 188F74 00288DF4 00000000 */   nop

@@ -10,12 +10,12 @@
 nonmatching func_001F0700, 0x78
 
 glabel func_001F0700
-    /* F0880 001F0700 6B00063C */  lui        $a2, %hi(D_006AA690)
-    /* F0884 001F0704 6B00053C */  lui        $a1, %hi(D_006AA510)
+    /* F0880 001F0700 6B00063C */  lui        $a2, %hi(bPlaybackGoingOn__17CVehicleRecording)
+    /* F0884 001F0704 6B00053C */  lui        $a1, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F0888 001F0708 2D380000 */  daddu      $a3, $zero, $zero
-    /* F088C 001F070C 90A6C624 */  addiu      $a2, $a2, %lo(D_006AA690)
+    /* F088C 001F070C 90A6C624 */  addiu      $a2, $a2, %lo(bPlaybackGoingOn__17CVehicleRecording)
     /* F0890 001F0710 05000010 */  b          .L001F0728
-    /* F0894 001F0714 10A5A524 */   addiu     $a1, $a1, %lo(D_006AA510)
+    /* F0894 001F0714 10A5A524 */   addiu     $a1, $a1, %lo(pVehicleForPlayback__17CVehicleRecording)
   .L001F0718:
     /* F0898 001F0718 0100C624 */  addiu      $a2, $a2, 0x1
     /* F089C 001F071C 0400A524 */  addiu      $a1, $a1, 0x4

@@ -487,7 +487,7 @@ glabel func_00466160
     /* 3669C0 00466840 3C361000 */   dsll32    $a2, $s0, 24
     /* 3669C4 00466844 2D204002 */  daddu      $a0, $s2, $zero
     /* 3669C8 00466848 3F360600 */  dsra32     $a2, $a2, 24
-    /* 3669CC 0046684C 1C00100C */  jal        func_00400070
+    /* 3669CC 0046684C 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 3669D0 00466850 2D280000 */   daddu     $a1, $zero, $zero
     /* 3669D4 00466854 34000010 */  b          .L00466928
     /* 3669D8 00466858 8000BFDF */   ld        $ra, 0x80($sp)
@@ -514,13 +514,13 @@ glabel func_00466160
     /* 366A28 004668A8 2D204002 */   daddu     $a0, $s2, $zero
     /* 366A2C 004668AC 2D204002 */  daddu      $a0, $s2, $zero
     /* 366A30 004668B0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 366A34 004668B4 1C00100C */  jal        func_00400070
+    /* 366A34 004668B4 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 366A38 004668B8 03000624 */   addiu     $a2, $zero, 0x3
     /* 366A3C 004668BC 19000010 */  b          .L00466924
     /* 366A40 004668C0 00000000 */   nop
   .L004668C4:
     /* 366A44 004668C4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 366A48 004668C8 1C00100C */  jal        func_00400070
+    /* 366A48 004668C8 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 366A4C 004668CC 05000624 */   addiu     $a2, $zero, 0x5
     /* 366A50 004668D0 14000010 */  b          .L00466924
     /* 366A54 004668D4 00000000 */   nop
@@ -537,13 +537,13 @@ glabel func_00466160
     /* 366A7C 004668FC 2D204002 */   daddu     $a0, $s2, $zero
     /* 366A80 00466900 2D204002 */  daddu      $a0, $s2, $zero
     /* 366A84 00466904 2D280000 */  daddu      $a1, $zero, $zero
-    /* 366A88 00466908 1C00100C */  jal        func_00400070
+    /* 366A88 00466908 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 366A8C 0046690C 06000624 */   addiu     $a2, $zero, 0x6
     /* 366A90 00466910 04000010 */  b          .L00466924
     /* 366A94 00466914 00000000 */   nop
   .L00466918:
     /* 366A98 00466918 2D280000 */  daddu      $a1, $zero, $zero
-    /* 366A9C 0046691C 1C00100C */  jal        func_00400070
+    /* 366A9C 0046691C 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 366AA0 00466920 04000624 */   addiu     $a2, $zero, 0x4
   .L00466924:
     /* 366AA4 00466924 8000BFDF */  ld         $ra, 0x80($sp)

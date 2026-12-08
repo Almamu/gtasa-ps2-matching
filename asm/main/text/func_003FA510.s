@@ -24,10 +24,10 @@ glabel func_003FA510
     /* 2FA6BC 003FA53C 1800B024 */  addiu      $s0, $a1, 0x18
     /* 2FA6C0 003FA540 53010524 */  addiu      $a1, $zero, 0x153
     /* 2FA6C4 003FA544 2D400000 */  daddu      $t0, $zero, $zero
-    /* 2FA6C8 003FA548 48B00B0C */  jal        func_002EC120
+    /* 2FA6C8 003FA548 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2FA6CC 003FA54C 2D480000 */   daddu     $t1, $zero, $zero
     /* 2FA6D0 003FA550 0000248E */  lw         $a0, 0x0($s1)
-    /* 2FA6D4 003FA554 7813160C */  jal        func_00584DE0
+    /* 2FA6D4 003FA554 7813160C */  jal        ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC7CVector
     /* 2FA6D8 003FA558 2D280002 */   daddu     $a1, $s0, $zero
     /* 2FA6DC 003FA55C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2FA6E0 003FA560 A4F20F0C */  jal        func_003FCA90

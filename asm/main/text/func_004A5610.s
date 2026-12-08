@@ -71,7 +71,7 @@ glabel func_004A5610
     /* 3A586C 004A56EC 40004CAC */  sw         $t4, 0x40($v0)
     /* 3A5870 004A56F0 0C00A294 */  lhu        $v0, 0xC($a1)
     /* 3A5874 004A56F4 0E00A694 */  lhu        $a2, 0xE($a1)
-    /* 3A5878 004A56F8 0096120C */  jal        func_004A5800
+    /* 3A5878 004A56F8 0096120C */  jal        FindBoundingBox__10Interior_cFiiPiPiPiPiPi
     /* 3A587C 004A56FC 2D284000 */   daddu     $a1, $v0, $zero
     /* 3A5880 004A5700 5C0EA1C7 */  lwc1       $f1, 0xE5C($sp)
     /* 3A5884 004A5704 003F023C */  lui        $v0, (0x3F000000 >> 16)

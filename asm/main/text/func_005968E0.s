@@ -18,27 +18,27 @@ glabel func_005968E0
     /* 496A74 005968F4 1000B07F */  sq         $s0, 0x10($sp)
     /* 496A78 005968F8 2D88A000 */  daddu      $s1, $a1, $zero
     /* 496A7C 005968FC 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 496A80 00596900 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 496A84 00596904 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 496A80 00596900 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 496A84 00596904 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 496A88 00596908 24000524 */  addiu      $a1, $zero, 0x24
     /* 496A8C 0059690C 29000624 */  addiu      $a2, $zero, 0x29
     /* 496A90 00596910 E05F150C */  jal        func_00557F80
     /* 496A94 00596914 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 496A98 00596918 13004014 */  bnez       $v0, .L00596968
-    /* 496A9C 0059691C 8800043C */   lui       $a0, %hi(D_00881D70)
+    /* 496A9C 0059691C 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 496AA0 00596920 29000524 */  addiu      $a1, $zero, 0x29
     /* 496AA4 00596924 28B1150C */  jal        func_0056C4A0
-    /* 496AA8 00596928 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 496AA8 00596928 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 496AAC 0059692C 06004010 */  beqz       $v0, .L00596948
-    /* 496AB0 00596930 8800043C */   lui       $a0, %hi(D_00881D70)
+    /* 496AB0 00596930 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 496AB4 00596934 29000524 */  addiu      $a1, $zero, 0x29
-    /* 496AB8 00596938 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 496AB8 00596938 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 496ABC 0059693C ACB2150C */  jal        func_0056CAB0
     /* 496AC0 00596940 2D300000 */   daddu     $a2, $zero, $zero
     /* 496AC4 00596944 00000000 */  nop
   .L00596948:
-    /* 496AC8 00596948 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 496ACC 0059694C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 496AC8 00596948 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 496ACC 0059694C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 496AD0 00596950 24000524 */  addiu      $a1, $zero, 0x24
     /* 496AD4 00596954 905F150C */  jal        func_00557E40
     /* 496AD8 00596958 29000624 */   addiu     $a2, $zero, 0x29
@@ -68,10 +68,10 @@ glabel func_005968E0
     /* 496B30 005969B0 65008014 */  bnez       $a0, .L00596B48
     /* 496B34 005969B4 00000000 */   nop
   .L005969B8:
-    /* 496B38 005969B8 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 496B3C 005969BC 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 496B38 005969B8 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 496B3C 005969BC 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 496B40 005969C0 09000524 */  addiu      $a1, $zero, 0x9
-    /* 496B44 005969C4 5CB1150C */  jal        func_0056C570
+    /* 496B44 005969C4 5CB1150C */  jal        AreSoundsOfThisEventPlayingForThisEntity__15CAESoundManagerFsP14CAEAudioEntity
     /* 496B48 005969C8 2D304002 */   daddu     $a2, $s2, $zero
     /* 496B4C 005969CC 1E004014 */  bnez       $v0, .L00596A48
     /* 496B50 005969D0 00000000 */   nop
@@ -100,8 +100,8 @@ glabel func_005968E0
     /* 496BA8 00596A28 64A8150C */  jal        func_0056A190
     /* 496BAC 00596A2C 08004426 */   addiu     $a0, $s2, 0x8
     /* 496BB0 00596A30 09000224 */  addiu      $v0, $zero, 0x9
-    /* 496BB4 00596A34 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 496BB8 00596A38 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 496BB4 00596A34 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 496BB8 00596A38 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 496BBC 00596A3C 140042AE */  sw         $v0, 0x14($s2)
     /* 496BC0 00596A40 E0B0150C */  jal        func_0056C380
     /* 496BC4 00596A44 08004526 */   addiu     $a1, $s2, 0x8
@@ -120,10 +120,10 @@ glabel func_005968E0
     /* 496BF0 00596A70 35008314 */  bne        $a0, $v1, .L00596B48
     /* 496BF4 00596A74 00000000 */   nop
   .L00596A78:
-    /* 496BF8 00596A78 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 496BFC 00596A7C 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 496BF8 00596A78 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 496BFC 00596A7C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 496C00 00596A80 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 496C04 00596A84 5CB1150C */  jal        func_0056C570
+    /* 496C04 00596A84 5CB1150C */  jal        AreSoundsOfThisEventPlayingForThisEntity__15CAESoundManagerFsP14CAEAudioEntity
     /* 496C08 00596A88 2D304002 */   daddu     $a2, $s2, $zero
     /* 496C0C 00596A8C 1E004014 */  bnez       $v0, .L00596B08
     /* 496C10 00596A90 00000000 */   nop
@@ -151,8 +151,8 @@ glabel func_005968E0
     /* 496C64 00596AE4 64A8150C */  jal        func_0056A190
     /* 496C68 00596AE8 08004426 */   addiu     $a0, $s2, 0x8
     /* 496C6C 00596AEC 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 496C70 00596AF0 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 496C74 00596AF4 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 496C70 00596AF0 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 496C74 00596AF4 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 496C78 00596AF8 140042AE */  sw         $v0, 0x14($s2)
     /* 496C7C 00596AFC E0B0150C */  jal        func_0056C380
     /* 496C80 00596B00 08004526 */   addiu     $a1, $s2, 0x8

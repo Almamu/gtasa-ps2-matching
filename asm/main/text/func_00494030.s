@@ -165,7 +165,7 @@ glabel func_00494030
     /* 3943D0 00494250 2D280002 */  daddu      $a1, $s0, $zero
     /* 3943D4 00494254 C000A627 */  addiu      $a2, $sp, 0xC0
     /* 3943D8 00494258 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3943DC 0049425C 7440120C */  jal        func_004901D0
+    /* 3943DC 0049425C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 3943E0 00494260 2D480000 */   daddu     $t1, $zero, $zero
     /* 3943E4 00494264 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3943E8 00494268 2D202002 */  daddu      $a0, $s1, $zero
@@ -186,7 +186,7 @@ glabel func_00494030
     /* 394424 004942A4 1000248E */  lw         $a0, 0x10($s1)
     /* 394428 004942A8 03008010 */  beqz       $a0, .L004942B8
     /* 39442C 004942AC 10002526 */   addiu     $a1, $s1, 0x10
-    /* 394430 004942B0 74AE0B0C */  jal        func_002EB9D0
+    /* 394430 004942B0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 394434 004942B4 00000000 */   nop
   .L004942B8:
     /* 394438 004942B8 B404828E */  lw         $v0, 0x4B4($s4)
@@ -205,7 +205,7 @@ glabel func_00494030
     /* 394468 004942E8 00000000 */   nop
     /* 39446C 004942EC 22005012 */  beq        $s2, $s0, .L00494378
     /* 394470 004942F0 00000000 */   nop
-    /* 394474 004942F4 D240150C */  jal        func_00550348
+    /* 394474 004942F4 D240150C */  jal        rand
     /* 394478 004942F8 00000000 */   nop
     /* 39447C 004942FC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 394480 00494300 8600043C */  lui        $a0, %hi(g_ikChainMan)
@@ -236,7 +236,7 @@ glabel func_00494030
     /* 3944E4 00494364 02080046 */  mul.s      $f0, $f1, $f0
     /* 3944E8 00494368 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3944EC 0049436C 00000244 */  mfc1       $v0, $f0
-    /* 3944F0 00494370 30EB130C */  jal        func_004FACC0
+    /* 3944F0 00494370 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3944F4 00494374 B80B4824 */   addiu     $t0, $v0, 0xBB8
   .L00494378:
     /* 3944F8 00494378 01003126 */  addiu      $s1, $s1, 0x1

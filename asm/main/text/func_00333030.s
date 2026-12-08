@@ -13,7 +13,7 @@ glabel func_00333030
     /* 2331B0 00333030 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 2331B4 00333034 2000B07F */  sq         $s0, 0x20($sp)
     /* 2331B8 00333038 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 2331BC 0033303C CEDE0C0C */  jal        func_00337B38
+    /* 2331BC 0033303C CEDE0C0C */  jal        RwStreamRead
     /* 2331C0 00333040 2D808000 */   daddu     $s0, $a0, $zero
     /* 2331C4 00333044 0A004014 */  bnez       $v0, .L00333070
     /* 2331C8 00333048 2D100002 */   daddu     $v0, $s0, $zero

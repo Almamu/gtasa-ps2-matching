@@ -10,7 +10,7 @@
 nonmatching func_002E0E70, 0x8
 
 glabel func_002E0E70
-    /* 1E0FF0 002E0E70 88840B08 */  j          func_002E1220
+    /* 1E0FF0 002E0E70 88840B08 */  j          Render__12CPlaneTrailsFv
     /* 1E0FF4 002E0E74 00000000 */   nop
 endlabel func_002E0E70
     /* 1E0FF8 002E0E78 00000000 */  nop

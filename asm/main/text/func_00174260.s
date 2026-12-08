@@ -23,9 +23,9 @@ glabel func_00174260
     /* 74408 00174288 0900C014 */  bnez       $a2, .L001742B0
     /* 7440C 0017428C 2D80E000 */   daddu     $s0, $a3, $zero
     /* 74410 00174290 23002592 */  lbu        $a1, 0x23($s1)
-    /* 74414 00174294 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 74414 00174294 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 74418 00174298 4CD9090C */  jal        IsSand__14SurfaceInfos_cFUi
-    /* 7441C 0017429C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 7441C 0017429C C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 74420 001742A0 03004014 */  bnez       $v0, .L001742B0
     /* 74424 001742A4 00000000 */   nop
     /* 74428 001742A8 A9000010 */  b          .L00174550
@@ -45,9 +45,9 @@ glabel func_00174260
     /* 7445C 001742DC 2D100000 */   daddu     $v0, $zero, $zero
   .L001742E0:
     /* 74460 001742E0 23002592 */  lbu        $a1, 0x23($s1)
-    /* 74464 001742E4 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 74464 001742E4 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 74468 001742E8 C4D9090C */  jal        CreatesWheelGrass__14SurfaceInfos_cFUi
-    /* 7446C 001742EC C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 7446C 001742EC C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 74470 001742F0 0A004010 */  beqz       $v0, .L0017431C
     /* 74474 001742F4 00000000 */   nop
     /* 74478 001742F8 2C014CC6 */  lwc1       $f12, 0x12C($s2)
@@ -61,9 +61,9 @@ glabel func_00174260
     /* 74498 00174318 2D100000 */   daddu     $v0, $zero, $zero
   .L0017431C:
     /* 7449C 0017431C 23002592 */  lbu        $a1, 0x23($s1)
-    /* 744A0 00174320 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 744A0 00174320 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 744A4 00174324 CCD9090C */  jal        CreatesWheelGravel__14SurfaceInfos_cFUi
-    /* 744A8 00174328 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 744A8 00174328 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 744AC 0017432C 0A004010 */  beqz       $v0, .L00174358
     /* 744B0 00174330 00000000 */   nop
     /* 744B4 00174334 2C014CC6 */  lwc1       $f12, 0x12C($s2)
@@ -77,9 +77,9 @@ glabel func_00174260
     /* 744D4 00174354 01000224 */   addiu     $v0, $zero, 0x1
   .L00174358:
     /* 744D8 00174358 23002592 */  lbu        $a1, 0x23($s1)
-    /* 744DC 0017435C 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 744DC 0017435C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 744E0 00174360 D4D9090C */  jal        CreatesWheelMud__14SurfaceInfos_cFUi
-    /* 744E4 00174364 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 744E4 00174364 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 744E8 00174368 0A004010 */  beqz       $v0, .L00174394
     /* 744EC 0017436C 00000000 */   nop
     /* 744F0 00174370 2C014CC6 */  lwc1       $f12, 0x12C($s2)
@@ -93,9 +93,9 @@ glabel func_00174260
     /* 74510 00174390 2D100000 */   daddu     $v0, $zero, $zero
   .L00174394:
     /* 74514 00174394 23002592 */  lbu        $a1, 0x23($s1)
-    /* 74518 00174398 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 74518 00174398 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 7451C 0017439C DCD9090C */  jal        CreatesWheelDust__14SurfaceInfos_cFUi
-    /* 74520 001743A0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 74520 001743A0 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 74524 001743A4 24004010 */  beqz       $v0, .L00174438
     /* 74528 001743A8 00000000 */   nop
     /* 7452C 001743AC 4C0C94C7 */  lwc1       $f20, %gp_rel(D_0066BE3C)($gp)
@@ -104,7 +104,7 @@ glabel func_00174260
     /* 74538 001743B8 36A00046 */  c.le.s     $f20, $f0
     /* 7453C 001743BC 15000145 */  bc1t       .L00174414
     /* 74540 001743C0 00000000 */   nop
-    /* 74544 001743C4 D240150C */  jal        func_00550348
+    /* 74544 001743C4 D240150C */  jal        rand
     /* 74548 001743C8 00000000 */   nop
     /* 7454C 001743CC 00108244 */  mtc1       $v0, $f2
     /* 74550 001743D0 7C8780C7 */  lwc1       $f0, %gp_rel(D_0066396C)($gp)
@@ -136,9 +136,9 @@ glabel func_00174260
     /* 745B4 00174434 2D100000 */   daddu     $v0, $zero, $zero
   .L00174438:
     /* 745B8 00174438 23002592 */  lbu        $a1, 0x23($s1)
-    /* 745BC 0017443C 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 745BC 0017443C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 745C0 00174440 E4D9090C */  jal        CreatesWheelSand__14SurfaceInfos_cFUi
-    /* 745C4 00174444 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 745C4 00174444 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 745C8 00174448 24004010 */  beqz       $v0, .L001744DC
     /* 745CC 0017444C 00000000 */   nop
     /* 745D0 00174450 4C0C94C7 */  lwc1       $f20, %gp_rel(D_0066BE3C)($gp)
@@ -147,7 +147,7 @@ glabel func_00174260
     /* 745DC 0017445C 36A00046 */  c.le.s     $f20, $f0
     /* 745E0 00174460 15000145 */  bc1t       .L001744B8
     /* 745E4 00174464 00000000 */   nop
-    /* 745E8 00174468 D240150C */  jal        func_00550348
+    /* 745E8 00174468 D240150C */  jal        rand
     /* 745EC 0017446C 00000000 */   nop
     /* 745F0 00174470 00108244 */  mtc1       $v0, $f2
     /* 745F4 00174474 7C8780C7 */  lwc1       $f0, %gp_rel(D_0066396C)($gp)
@@ -179,9 +179,9 @@ glabel func_00174260
     /* 74658 001744D8 2D100000 */   daddu     $v0, $zero, $zero
   .L001744DC:
     /* 7465C 001744DC 23002592 */  lbu        $a1, 0x23($s1)
-    /* 74660 001744E0 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 74660 001744E0 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 74664 001744E4 ECD9090C */  jal        CreatesWheelSpray__14SurfaceInfos_cFUi
-    /* 74668 001744E8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 74668 001744E8 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 7466C 001744EC 17004010 */  beqz       $v0, .L0017454C
     /* 74670 001744F0 00000000 */   nop
     /* 74674 001744F4 4C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE3C)($gp)

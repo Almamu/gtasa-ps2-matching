@@ -140,7 +140,7 @@ glabel func_003C9FB0
   .L003CA190:
     /* 2CA310 003CA190 2D208002 */  daddu      $a0, $s4, $zero
     /* 2CA314 003CA194 44094526 */  addiu      $a1, $s2, 0x944
-    /* 2CA318 003CA198 74AE0B0C */  jal        func_002EB9D0
+    /* 2CA318 003CA198 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2CA31C 003CA19C 440954AE */   sw        $s4, 0x944($s2)
     /* 2CA320 003CA1A0 1400828E */  lw         $v0, 0x14($s4)
     /* 2CA324 003CA1A4 02004010 */  beqz       $v0, .L003CA1B0

@@ -20,10 +20,10 @@ glabel func_005A0520
     /* 4A06BC 005A053C 6600023C */  lui        $v0, %hi(D_006630E0)
     /* 4A06C0 005A0540 E0304224 */  addiu      $v0, $v0, %lo(D_006630E0)
     /* 4A06C4 005A0544 000022AE */  sw         $v0, 0x0($s1)
-    /* 4A06C8 005A0548 301A828F */  lw         $v0, %gp_rel(D_0066CC20)($gp)
+    /* 4A06C8 005A0548 301A828F */  lw         $v0, %gp_rel(s_pPSControlling__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A06CC 005A054C 04005114 */  bne        $v0, $s1, .L005A0560
     /* 4A06D0 005A0550 01000424 */   addiu     $a0, $zero, 0x1
-    /* 4A06D4 005A0554 4C85160C */  jal        func_005A1530
+    /* 4A06D4 005A0554 4C85160C */  jal        StopScanner__27CAEPoliceScannerAudioEntityFUc
     /* 4A06D8 005A0558 00000000 */   nop
     /* 4A06DC 005A055C 00000000 */  nop
   .L005A0560:

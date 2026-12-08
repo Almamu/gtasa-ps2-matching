@@ -378,7 +378,7 @@ glabel func_001142A0
   jlabel .L001147F0
     /* 14970 001147F0 1801928F */  lw         $s2, %gp_rel(D_0066B308)($gp)
     /* 14974 001147F4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 14978 001147F8 B48F090C */  jal        func_00263ED0
+    /* 14978 001147F8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1497C 001147FC 2D280000 */   daddu     $a1, $zero, $zero
     /* 14980 00114800 1D008216 */  bne        $s4, $v0, .L00114878
     /* 14984 00114804 00000000 */   nop
@@ -391,7 +391,7 @@ glabel func_001142A0
     /* 1499C 0011481C 2001928F */  lw         $s2, %gp_rel(D_0066B310)($gp)
     /* 149A0 00114820 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 149A4 00114824 FC683184 */  lh         $s1, %lo(D_007068FC)($at)
-    /* 149A8 00114828 B48F090C */  jal        func_00263ED0
+    /* 149A8 00114828 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 149AC 0011482C 2D280000 */   daddu     $a1, $zero, $zero
     /* 149B0 00114830 11008216 */  bne        $s4, $v0, .L00114878
     /* 149B4 00114834 00000000 */   nop
@@ -427,7 +427,7 @@ glabel func_001142A0
     /* 14A20 001148A0 9000A0AF */  sw         $zero, 0x90($sp)
     /* 14A24 001148A4 9400A0AF */  sw         $zero, 0x94($sp)
     /* 14A28 001148A8 1400828E */  lw         $v0, 0x14($s4)
-    /* 14A2C 001148AC 1840040C */  jal        func_00110060
+    /* 14A2C 001148AC 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14A30 001148B0 10004524 */   addiu     $a1, $v0, 0x10
     /* 14A34 001148B4 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 14A38 001148B8 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -536,7 +536,7 @@ glabel func_001142A0
     /* 14BBC 00114A3C 00000000 */  nop
   .L00114A40:
     /* 14BC0 00114A40 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 14BC4 00114A44 B48F090C */  jal        func_00263ED0
+    /* 14BC4 00114A44 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 14BC8 00114A48 2D280000 */   daddu     $a1, $zero, $zero
     /* 14BCC 00114A4C 26588202 */  xor        $t3, $s4, $v0
     /* 14BD0 00114A50 01006B2D */  sltiu      $t3, $t3, 0x1

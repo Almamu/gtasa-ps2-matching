@@ -12,33 +12,33 @@ nonmatching func_0058C3C0, 0x74
 glabel func_0058C3C0
     /* 48C540 0058C3C0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 48C544 0058C3C4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 48C548 0058C3C8 F806040C */  jal        func_00101BE0
+    /* 48C548 0058C3C8 F806040C */  jal        __dla__FPv
     /* 48C54C 0058C3CC 7019848F */   lw        $a0, %gp_rel(D_0066CB60)($gp)
     /* 48C550 0058C3D0 6419828F */  lw         $v0, %gp_rel(D_0066CB54)($gp)
     /* 48C554 0058C3D4 04004010 */  beqz       $v0, .L0058C3E8
     /* 48C558 0058C3D8 701980AF */   sw        $zero, %gp_rel(D_0066CB60)($gp)
-    /* 48C55C 0058C3DC F806040C */  jal        func_00101BE0
+    /* 48C55C 0058C3DC F806040C */  jal        __dla__FPv
     /* 48C560 0058C3E0 F0FF4424 */   addiu     $a0, $v0, -0x10
     /* 48C564 0058C3E4 00000000 */  nop
   .L0058C3E8:
     /* 48C568 0058C3E8 7C19848F */  lw         $a0, %gp_rel(D_0066CB6C)($gp)
-    /* 48C56C 0058C3EC F806040C */  jal        func_00101BE0
+    /* 48C56C 0058C3EC F806040C */  jal        __dla__FPv
     /* 48C570 0058C3F0 641980AF */   sw        $zero, %gp_rel(D_0066CB54)($gp)
-    /* 48C574 0058C3F4 8019838F */  lw         $v1, %gp_rel(D_0066CB70)($gp)
+    /* 48C574 0058C3F4 8019838F */  lw         $v1, %gp_rel(m_iplDefs__9CColAccel)($gp)
     /* 48C578 0058C3F8 03006010 */  beqz       $v1, .L0058C408
     /* 48C57C 0058C3FC 7C1980AF */   sw        $zero, %gp_rel(D_0066CB6C)($gp)
-    /* 48C580 0058C400 F806040C */  jal        func_00101BE0
+    /* 48C580 0058C400 F806040C */  jal        __dla__FPv
     /* 48C584 0058C404 F0FF6424 */   addiu     $a0, $v1, -0x10
   .L0058C408:
-    /* 48C588 0058C408 8419838F */  lw         $v1, %gp_rel(D_0066CB74)($gp)
+    /* 48C588 0058C408 8419838F */  lw         $v1, %gp_rel(m_colBounds__9CColAccel)($gp)
     /* 48C58C 0058C40C 04006010 */  beqz       $v1, .L0058C420
-    /* 48C590 0058C410 801980AF */   sw        $zero, %gp_rel(D_0066CB70)($gp)
-    /* 48C594 0058C414 F806040C */  jal        func_00101BE0
+    /* 48C590 0058C410 801980AF */   sw        $zero, %gp_rel(m_iplDefs__9CColAccel)($gp)
+    /* 48C594 0058C414 F806040C */  jal        __dla__FPv
     /* 48C598 0058C418 F0FF6424 */   addiu     $a0, $v1, -0x10
     /* 48C59C 0058C41C 00000000 */  nop
   .L0058C420:
-    /* 48C5A0 0058C420 841980AF */  sw         $zero, %gp_rel(D_0066CB74)($gp)
-    /* 48C5A4 0058C424 601980AF */  sw         $zero, %gp_rel(D_0066CB50)($gp)
+    /* 48C5A0 0058C420 841980AF */  sw         $zero, %gp_rel(m_colBounds__9CColAccel)($gp)
+    /* 48C5A4 0058C424 601980AF */  sw         $zero, %gp_rel(m_iCacheState__9CColAccel)($gp)
     /* 48C5A8 0058C428 0000BFDF */  ld         $ra, 0x0($sp)
     /* 48C5AC 0058C42C 0800E003 */  jr         $ra
     /* 48C5B0 0058C430 1000BD27 */   addiu     $sp, $sp, 0x10

@@ -25,7 +25,7 @@ glabel func_0019F7E0
     /* 9F98C 0019F80C C807248E */  lw         $a0, 0x7C8($s1)
     /* 9F990 0019F810 04008010 */  beqz       $a0, .L0019F824
     /* 9F994 0019F814 2D282002 */   daddu     $a1, $s1, $zero
-    /* 9F998 0019F818 EC36140C */  jal        func_0050DBB0
+    /* 9F998 0019F818 EC36140C */  jal        ReleaseCoverPointForPed__11CCoverPointFP4CPed
     /* 9F99C 0019F81C 00000000 */   nop
     /* 9F9A0 0019F820 C80720AE */  sw         $zero, 0x7C8($s1)
   .L0019F824:
@@ -38,7 +38,7 @@ glabel func_0019F7E0
     /* 9F9BC 0019F83C 887E060C */  jal        func_0019FA20
     /* 9F9C0 0019F840 2D282002 */   daddu     $a1, $s1, $zero
     /* 9F9C4 0019F844 02000424 */  addiu      $a0, $zero, 0x2
-    /* 9F9C8 0019F848 80AE090C */  jal        func_0026BA00
+    /* 9F9C8 0019F848 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 9F9CC 0019F84C 2D284000 */   daddu     $a1, $v0, $zero
   .L0019F850:
     /* 9F9D0 0019F850 680530AE */  sw         $s0, 0x568($s1)

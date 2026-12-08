@@ -13,7 +13,7 @@ glabel func_004D9740
     /* 3D98C0 004D9740 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3D98C4 004D9744 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3D98C8 004D9748 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 3D98CC 004D974C 4C90090C */  jal        func_00264130
+    /* 3D98CC 004D974C 4C90090C */  jal        FindPlayerPed__Fi
     /* 3D98D0 004D9750 0000B07F */   sq        $s0, 0x0($sp)
     /* 3D98D4 004D9754 2D804000 */  daddu      $s0, $v0, $zero
     /* 3D98D8 004D9758 3881150C */  jal        func_005604E0
@@ -27,26 +27,26 @@ glabel func_004D9740
   .L004D9778:
     /* 3D98F8 004D9778 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D98FC 004D977C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 3D9900 004D9780 CCEB130C */  jal        func_004FAF30
+    /* 3D9900 004D9780 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 3D9904 004D9784 2D280002 */   daddu     $a1, $s0, $zero
     /* 3D9908 004D9788 05004010 */  beqz       $v0, .L004D97A0
     /* 3D990C 004D978C 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 3D9910 004D9790 2D280002 */  daddu      $a1, $s0, $zero
     /* 3D9914 004D9794 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 3D9918 004D9798 F8EB130C */  jal        func_004FAFE0
+    /* 3D9918 004D9798 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
     /* 3D991C 004D979C FA000624 */   addiu     $a2, $zero, 0xFA
   .L004D97A0:
     /* 3D9920 004D97A0 9014858F */  lw         $a1, %gp_rel(D_0066C680)($gp)
     /* 3D9924 004D97A4 0A00A010 */  beqz       $a1, .L004D97D0
     /* 3D9928 004D97A8 8600043C */   lui       $a0, %hi(g_ikChainMan)
-    /* 3D992C 004D97AC CCEB130C */  jal        func_004FAF30
+    /* 3D992C 004D97AC CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 3D9930 004D97B0 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3D9934 004D97B4 06004010 */  beqz       $v0, .L004D97D0
     /* 3D9938 004D97B8 00000000 */   nop
     /* 3D993C 004D97BC 9014858F */  lw         $a1, %gp_rel(D_0066C680)($gp)
     /* 3D9940 004D97C0 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D9944 004D97C4 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 3D9948 004D97C8 F8EB130C */  jal        func_004FAFE0
+    /* 3D9948 004D97C8 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
     /* 3D994C 004D97CC FA000624 */   addiu     $a2, $zero, 0xFA
   .L004D97D0:
     /* 3D9950 004D97D0 1000BFDF */  ld         $ra, 0x10($sp)

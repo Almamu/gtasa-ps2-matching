@@ -35,9 +35,9 @@ glabel func_0065B220
     /* 55B3F8 0065B278 4001C0AD */  sw         $zero, 0x140($t6)
     /* 55B3FC 0065B27C FFFF0A24 */  addiu      $t2, $zero, -0x1
     /* 55B400 0065B280 4401C0AD */  sw         $zero, 0x144($t6)
-    /* 55B404 0065B284 8900103C */  lui        $s0, %hi(D_00889D80)
+    /* 55B404 0065B284 8900103C */  lui        $s0, %hi(AudioEngine)
     /* 55B408 0065B288 4801CAA5 */  sh         $t2, 0x148($t6)
-    /* 55B40C 0065B28C 809D1026 */  addiu      $s0, $s0, %lo(D_00889D80)
+    /* 55B40C 0065B28C 809D1026 */  addiu      $s0, $s0, %lo(AudioEngine)
     /* 55B410 0065B290 4A01CAA5 */  sh         $t2, 0x14A($t6)
     /* 55B414 0065B294 6600053C */  lui        $a1, %hi(D_00663060)
     /* 55B418 0065B298 4C01CCAD */  sw         $t4, 0x14C($t6)

@@ -20,7 +20,7 @@ glabel func_00111EC0
     /* 1205C 00111EDC 701DC624 */  addiu      $a2, $a2, %lo(func_00111D70)
     /* 12060 00111EE0 FEF24534 */  ori        $a1, $v0, (0x253F2FE & 0xFFFF)
     /* 12064 00111EE4 901DE724 */  addiu      $a3, $a3, %lo(func_00111D90)
-    /* 12068 00111EE8 40FF0C0C */  jal        func_0033FD00
+    /* 12068 00111EE8 40FF0C0C */  jal        RwFrameRegisterPlugin
     /* 1206C 00111EEC A01D0825 */   addiu     $t0, $t0, %lo(func_00111DA0)
     /* 12070 00111EF0 D80082AF */  sw         $v0, %gp_rel(D_0066B2C8)($gp)
     /* 12074 00111EF4 1100053C */  lui        $a1, %hi(func_00111E20)

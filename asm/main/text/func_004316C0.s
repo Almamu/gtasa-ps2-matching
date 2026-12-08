@@ -72,7 +72,7 @@ glabel func_004316C0
     /* 33191C 0043179C 00000000 */   nop
     /* 331920 004317A0 0C0043AE */  sw         $v1, 0xC($s2)
     /* 331924 004317A4 0C00448E */  lw         $a0, 0xC($s2)
-    /* 331928 004317A8 74AE0B0C */  jal        func_002EB9D0
+    /* 331928 004317A8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 33192C 004317AC 0C004526 */   addiu     $a1, $s2, 0xC
     /* 331930 004317B0 2D204002 */  daddu      $a0, $s2, $zero
     /* 331934 004317B4 2D302002 */  daddu      $a2, $s1, $zero

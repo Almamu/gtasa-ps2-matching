@@ -11,11 +11,11 @@ nonmatching func_0028C030, 0x88
 
 glabel func_0028C030
     /* 18C1B0 0028C030 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 18C1B4 0028C034 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 18C1B4 0028C034 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 18C1B8 0028C038 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18C1BC 0028C03C 80180400 */  sll        $v1, $a0, 2
     /* 18C1C0 0028C040 0000B07F */  sq         $s0, 0x0($sp)
-    /* 18C1C4 0028C044 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 18C1C4 0028C044 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18C1C8 0028C048 21804300 */  addu       $s0, $v0, $v1
     /* 18C1CC 0028C04C 0000048E */  lw         $a0, 0x0($s0)
     /* 18C1D0 0028C050 03008014 */  bnez       $a0, .L0028C060

@@ -13,7 +13,7 @@ glabel func_001B1850
     /* B19D0 001B1850 6C0185AC */  sw         $a1, 0x16C($a0)
     /* B19D4 001B1854 2D108000 */  daddu      $v0, $a0, $zero
     /* B19D8 001B1858 2D20A000 */  daddu      $a0, $a1, $zero
-    /* B19DC 001B185C 74AE0B08 */  j          func_002EB9D0
+    /* B19DC 001B185C 74AE0B08 */  j          RegisterReference__7CEntityFPP7CEntity
     /* B19E0 001B1860 6C014524 */   addiu     $a1, $v0, 0x16C
 endlabel func_001B1850
     /* B19E4 001B1864 00000000 */  nop

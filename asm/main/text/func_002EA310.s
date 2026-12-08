@@ -10,9 +10,9 @@
 nonmatching func_002EA310, 0x274
 
 glabel func_002EA310
-    /* 1EA490 002EA310 8100033C */  lui        $v1, %hi(D_0080AF90)
+    /* 1EA490 002EA310 8100033C */  lui        $v1, %hi(aGarages__8CGarages)
     /* 1EA494 002EA314 0000C0AC */  sw         $zero, 0x0($a2)
-    /* 1EA498 002EA318 90AF6324 */  addiu      $v1, $v1, %lo(D_0080AF90)
+    /* 1EA498 002EA318 90AF6324 */  addiu      $v1, $v1, %lo(aGarages__8CGarages)
     /* 1EA49C 002EA31C 0000A0AC */  sw         $zero, 0x0($a1)
     /* 1EA4A0 002EA320 23388300 */  subu       $a3, $a0, $v1
     /* 1EA4A4 002EA324 A0FFBD27 */  addiu      $sp, $sp, -0x60

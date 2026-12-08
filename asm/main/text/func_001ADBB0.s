@@ -27,7 +27,7 @@ glabel func_001ADBB0
     /* ADD68 001ADBE8 2D88C000 */  daddu      $s1, $a2, $zero
     /* ADD6C 001ADBEC 2D80E000 */  daddu      $s0, $a3, $zero
     /* ADD70 001ADBF0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* ADD74 001ADBF4 608F090C */  jal        func_00263D80
+    /* ADD74 001ADBF4 608F090C */  jal        FindPlayerCoors__Fi
     /* ADD78 001ADBF8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* ADD7C 001ADBFC 1400628E */  lw         $v0, 0x14($s3)
     /* ADD80 001ADC00 03004010 */  beqz       $v0, .L001ADC10
@@ -59,9 +59,9 @@ glabel func_001ADBB0
     /* ADDE0 001ADC60 07008430 */  andi       $a0, $a0, 0x7
     /* ADDE4 001ADC64 08008314 */  bne        $a0, $v1, .L001ADC88
     /* ADDE8 001ADC68 00000000 */   nop
-    /* ADDEC 001ADC6C 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* ADDEC 001ADC6C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* ADDF0 001ADC70 80200200 */  sll        $a0, $v0, 2
-    /* ADDF4 001ADC74 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* ADDF4 001ADC74 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* ADDF8 001ADC78 21186400 */  addu       $v1, $v1, $a0
     /* ADDFC 001ADC7C 0000638C */  lw         $v1, 0x0($v1)
     /* ADE00 001ADC80 71000010 */  b          .L001ADE48
@@ -149,16 +149,16 @@ glabel func_001ADBB0
     /* ADF24 001ADDA4 2D40C000 */  daddu      $t0, $a2, $zero
     /* ADF28 001ADDA8 01000A24 */  addiu      $t2, $zero, 0x1
     /* ADF2C 001ADDAC 2D580000 */  daddu      $t3, $zero, $zero
-    /* ADF30 001ADDB0 DCB2060C */  jal        func_001ACB70
+    /* ADF30 001ADDB0 DCB2060C */  jal        ChooseCivilianOccupation__11CPopulationFbbiiibbbPc
     /* ADF34 001ADDB4 0000A0FF */   sd        $zero, 0x0($sp)
     /* ADF38 001ADDB8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* ADF3C 001ADDBC 02004314 */  bne        $v0, $v1, .L001ADDC8
     /* ADF40 001ADDC0 00000000 */   nop
     /* ADF44 001ADDC4 07000224 */  addiu      $v0, $zero, 0x7
   .L001ADDC8:
-    /* ADF48 001ADDC8 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* ADF48 001ADDC8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* ADF4C 001ADDCC 80200200 */  sll        $a0, $v0, 2
-    /* ADF50 001ADDD0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* ADF50 001ADDD0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* ADF54 001ADDD4 21186400 */  addu       $v1, $v1, $a0
     /* ADF58 001ADDD8 0000638C */  lw         $v1, 0x0($v1)
     /* ADF5C 001ADDDC 1A000010 */  b          .L001ADE48
@@ -185,9 +185,9 @@ glabel func_001ADBB0
     /* ADFA8 001ADE28 00000000 */   nop
     /* ADFAC 001ADE2C 07000224 */  addiu      $v0, $zero, 0x7
   .L001ADE30:
-    /* ADFB0 001ADE30 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* ADFB0 001ADE30 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* ADFB4 001ADE34 80200200 */  sll        $a0, $v0, 2
-    /* ADFB8 001ADE38 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* ADFB8 001ADE38 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* ADFBC 001ADE3C 21186400 */  addu       $v1, $v1, $a0
     /* ADFC0 001ADE40 0000638C */  lw         $v1, 0x0($v1)
     /* ADFC4 001ADE44 2800758C */  lw         $s5, 0x28($v1)
@@ -199,9 +199,9 @@ glabel func_001ADBB0
   .L001ADE58:
     /* ADFD8 001ADE58 FF008332 */  andi       $v1, $s4, 0xFF
     /* ADFDC 001ADE5C 0C006014 */  bnez       $v1, .L001ADE90
-    /* ADFE0 001ADE60 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* ADFE0 001ADE60 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* ADFE4 001ADE64 80200200 */  sll        $a0, $v0, 2
-    /* ADFE8 001ADE68 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* ADFE8 001ADE68 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* ADFEC 001ADE6C 21186400 */  addu       $v1, $v1, $a0
     /* ADFF0 001ADE70 0000638C */  lw         $v1, 0x0($v1)
     /* ADFF4 001ADE74 1C00638C */  lw         $v1, 0x1C($v1)

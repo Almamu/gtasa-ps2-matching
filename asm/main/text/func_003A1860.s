@@ -40,7 +40,7 @@ glabel func_003A1860
     /* 2A1A48 003A18C8 000060C4 */  lwc1       $f0, 0x0($v1)
     /* 2A1A4C 003A18CC 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2A1A50 003A18D0 3400A58F */  lw         $a1, 0x34($sp)
-    /* 2A1A54 003A18D4 64950E0C */  jal        func_003A5590
+    /* 2A1A54 003A18D4 64950E0C */  jal        erase__Q23std64__vector_imp_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedTaskPair_GT__CM_0_GT_FP12CPedTaskPair
     /* 2A1A58 003A18D8 24002426 */   addiu     $a0, $s1, 0x24
     /* 2A1A5C 003A18DC 0C000010 */  b          .L003A1910
     /* 2A1A60 003A18E0 00000000 */   nop
@@ -78,7 +78,7 @@ glabel func_003A1860
     /* 2A1AD4 003A1954 3000A227 */  addiu      $v0, $sp, 0x30
     /* 2A1AD8 003A1958 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2A1ADC 003A195C 3000A58F */  lw         $a1, 0x30($sp)
-    /* 2A1AE0 003A1960 1C940E0C */  jal        func_003A5070
+    /* 2A1AE0 003A1960 1C940E0C */  jal        erase__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUi
     /* 2A1AE4 003A1964 0C002426 */   addiu     $a0, $s1, 0xC
     /* 2A1AE8 003A1968 11000010 */  b          .L003A19B0
     /* 2A1AEC 003A196C 01000224 */   addiu     $v0, $zero, 0x1

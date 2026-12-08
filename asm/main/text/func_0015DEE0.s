@@ -13,8 +13,8 @@ glabel func_0015DEE0
     /* 5E060 0015DEE0 22008384 */  lh         $v1, 0x22($a0)
     /* 5E064 0015DEE4 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 5E068 0015DEE8 00008244 */  mtc1       $v0, $f0
-    /* 5E06C 0015DEEC 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 5E070 0015DEF0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 5E06C 0015DEEC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 5E070 0015DEF0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5E074 0015DEF4 80180300 */  sll        $v1, $v1, 2
     /* 5E078 0015DEF8 21104300 */  addu       $v0, $v0, $v1
     /* 5E07C 0015DEFC 0300A010 */  beqz       $a1, .L0015DF0C

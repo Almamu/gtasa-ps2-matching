@@ -41,7 +41,7 @@ glabel func_003D5E80
     /* 2D6068 003D5EE8 F1FF4014 */  bnez       $v0, .L003D5EB0
     /* 2D606C 003D5EEC 04001026 */   addiu     $s0, $s0, 0x4
   .L003D5EF0:
-    /* 2D6070 003D5EF0 F806040C */  jal        func_00101BE0
+    /* 2D6070 003D5EF0 F806040C */  jal        __dla__FPv
     /* 2D6074 003D5EF4 7800448E */   lw        $a0, 0x78($s2)
     /* 2D6078 003D5EF8 F065160C */  jal        func_005997C0
     /* 2D607C 003D5EFC 7C004426 */   addiu     $a0, $s2, 0x7C

@@ -36,7 +36,7 @@ glabel func_004166C0
     /* 316890 00416710 6C5A100C */  jal        func_004169B0
     /* 316894 00416714 2D202002 */   daddu     $a0, $s1, $zero
     /* 316898 00416718 140022AE */  sw         $v0, 0x14($s1)
-    /* 31689C 0041671C 285A100C */  jal        func_004168A0
+    /* 31689C 0041671C 285A100C */  jal        GetTargetPed__36CTaskComplexSeekCoverUntilTargetDeadCFv
     /* 3168A0 00416720 2D202002 */   daddu     $a0, $s1, $zero
     /* 3168A4 00416724 100022AE */  sw         $v0, 0x10($s1)
     /* 3168A8 00416728 1400228E */  lw         $v0, 0x14($s1)
@@ -45,10 +45,10 @@ glabel func_004166C0
     /* 3168B4 00416734 1000248E */  lw         $a0, 0x10($s1)
     /* 3168B8 00416738 52008010 */  beqz       $a0, .L00416884
     /* 3168BC 0041673C 2D100000 */   daddu     $v0, $zero, $zero
-    /* 3168C0 00416740 74AE0B0C */  jal        func_002EB9D0
+    /* 3168C0 00416740 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3168C4 00416744 10002526 */   addiu     $a1, $s1, 0x10
     /* 3168C8 00416748 1400248E */  lw         $a0, 0x14($s1)
-    /* 3168CC 0041674C 74AE0B0C */  jal        func_002EB9D0
+    /* 3168CC 0041674C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3168D0 00416750 14002526 */   addiu     $a1, $s1, 0x14
     /* 3168D4 00416754 A4F20F0C */  jal        func_003FCA90
     /* 3168D8 00416758 40000424 */   addiu     $a0, $zero, 0x40
@@ -118,7 +118,7 @@ glabel func_004166C0
     /* 3169CC 0041684C 00608344 */  mtc1       $v1, $f12
     /* 3169D0 00416850 D0070524 */  addiu      $a1, $zero, 0x7D0
     /* 3169D4 00416854 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3169D8 00416858 F062100C */  jal        func_00418BC0
+    /* 3169D8 00416858 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3169DC 0041685C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3169E0 00416860 2D284000 */  daddu      $a1, $v0, $zero
   .L00416864:

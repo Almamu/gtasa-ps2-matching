@@ -19,7 +19,7 @@ glabel func_0059EE00
     /* 49EF98 0059EE18 2D300000 */  daddu      $a2, $zero, $zero
     /* 49EF9C 0059EE1C 03000724 */  addiu      $a3, $zero, 0x3
     /* 49EFA0 0059EE20 2D400000 */  daddu      $t0, $zero, $zero
-    /* 49EFA4 0059EE24 84860F0C */  jal        func_003E1A10
+    /* 49EFA4 0059EE24 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 49EFA8 0059EE28 0000B07F */   sq        $s0, 0x0($sp)
     /* 49EFAC 0059EE2C C87B160C */  jal        func_0059EF20
     /* 49EFB0 0059EE30 00000000 */   nop
@@ -32,14 +32,14 @@ glabel func_0059EE00
     /* 49EFCC 0059EE4C 2D500000 */  daddu      $t2, $zero, $zero
     /* 49EFD0 0059EE50 64890F0C */  jal        func_003E2590
     /* 49EFD4 0059EE54 2D580000 */   daddu     $t3, $zero, $zero
-    /* 49EFD8 0059EE58 4C90090C */  jal        func_00264130
+    /* 49EFD8 0059EE58 4C90090C */  jal        FindPlayerPed__Fi
     /* 49EFDC 0059EE5C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49EFE0 0059EE60 2000A427 */  addiu      $a0, $sp, 0x20
     /* 49EFE4 0059EE64 588B0F0C */  jal        func_003E2D60
     /* 49EFE8 0059EE68 2D284000 */   daddu     $a1, $v0, $zero
     /* 49EFEC 0059EE6C 0D004010 */  beqz       $v0, .L0059EEA4
     /* 49EFF0 0059EE70 2000A427 */   addiu     $a0, $sp, 0x20
-    /* 49EFF4 0059EE74 4C90090C */  jal        func_00264130
+    /* 49EFF4 0059EE74 4C90090C */  jal        FindPlayerPed__Fi
     /* 49EFF8 0059EE78 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49EFFC 0059EE7C 2D804000 */  daddu      $s0, $v0, $zero
     /* 49F000 0059EE80 C47B160C */  jal        func_0059EF10
@@ -58,7 +58,7 @@ glabel func_0059EE00
     /* 49F030 0059EEB0 2D204000 */   daddu     $a0, $v0, $zero
     /* 49F034 0059EEB4 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L0059EEB8:
-    /* 49F038 0059EEB8 4C90090C */  jal        func_00264130
+    /* 49F038 0059EEB8 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F03C 0059EEBC 00000000 */   nop
     /* 49F040 0059EEC0 0879160C */  jal        func_0059E420
     /* 49F044 0059EEC4 2D204000 */   daddu     $a0, $v0, $zero

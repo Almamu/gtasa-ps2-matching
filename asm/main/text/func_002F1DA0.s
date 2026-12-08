@@ -41,7 +41,7 @@ glabel func_002F1DA0
     /* 1F1F90 002F1E10 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1F1F94 002F1E14 06006014 */  bnez       $v1, .L002F1E30
     /* 1F1F98 002F1E18 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1F1F9C 002F1E1C 4C90090C */  jal        func_00264130
+    /* 1F1F9C 002F1E1C 4C90090C */  jal        FindPlayerPed__Fi
     /* 1F1FA0 002F1E20 00000000 */   nop
     /* 1F1FA4 002F1E24 2F004390 */  lbu        $v1, 0x2F($v0)
     /* 1F1FA8 002F1E28 03006010 */  beqz       $v1, .L002F1E38

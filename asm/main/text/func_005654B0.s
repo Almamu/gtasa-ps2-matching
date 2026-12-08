@@ -176,7 +176,7 @@ glabel func_005654B0
     /* 4658AC 0056572C 0800A310 */  beq        $a1, $v1, .L00565750
     /* 4658B0 00565730 00000000 */   nop
     /* 4658B4 00565734 21209100 */  addu       $a0, $a0, $s1
-    /* 4658B8 00565738 2C09858F */  lw         $a1, %gp_rel(D_0066BB1C)($gp)
+    /* 4658B8 00565738 2C09858F */  lw         $a1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 4658BC 0056573C 1800838C */  lw         $v1, 0x18($a0)
     /* 4658C0 00565740 2328A700 */  subu       $a1, $a1, $a3
     /* 4658C4 00565744 21186500 */  addu       $v1, $v1, $a1
@@ -523,7 +523,7 @@ glabel func_005654B0
     /* 465DE8 00565C68 2B000012 */  beqz       $s0, .L00565D18
     /* 465DEC 00565C6C 00000000 */   nop
     /* 465DF0 00565C70 680020AE */  sw         $zero, 0x68($s1)
-    /* 465DF4 00565C74 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 465DF4 00565C74 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 465DF8 00565C78 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 465DFC 00565C7C 6C0020AE */  sw         $zero, 0x6C($s1)
     /* 465E00 00565C80 780022AE */  sw         $v0, 0x78($s1)
@@ -531,9 +531,9 @@ glabel func_005654B0
     /* 465E08 00565C88 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 465E0C 00565C8C 010020A2 */  sb         $zero, 0x1($s1)
     /* 465E10 00565C90 00688244 */  mtc1       $v0, $f13
-    /* 465E14 00565C94 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 465E14 00565C94 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 465E18 00565C98 23000524 */  addiu      $a1, $zero, 0x23
-    /* 465E1C 00565C9C 9C03160C */  jal        func_00580E70
+    /* 465E1C 00565C9C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 465E20 00565CA0 060020A2 */   sb        $zero, 0x6($s1)
     /* 465E24 00565CA4 E1002382 */  lb         $v1, 0xE1($s1)
     /* 465E28 00565CA8 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -561,7 +561,7 @@ glabel func_005654B0
     /* 465E78 00565CF8 E1002382 */  lb         $v1, 0xE1($s1)
     /* 465E7C 00565CFC 0C006014 */  bnez       $v1, .L00565D30
     /* 465E80 00565D00 01000424 */   addiu     $a0, $zero, 0x1
-    /* 465E84 00565D04 2C65150C */  jal        func_005594B0
+    /* 465E84 00565D04 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 465E88 00565D08 0C000524 */   addiu     $a1, $zero, 0xC
     /* 465E8C 00565D0C 08000010 */  b          .L00565D30
     /* 465E90 00565D10 E10022A2 */   sb        $v0, 0xE1($s1)

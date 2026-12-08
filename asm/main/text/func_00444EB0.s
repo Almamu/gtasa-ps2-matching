@@ -73,12 +73,12 @@ glabel func_00444EB0
     /* 345110 00444F90 2D300002 */  daddu      $a2, $s0, $zero
     /* 345114 00444F94 6000A427 */  addiu      $a0, $sp, 0x60
     /* 345118 00444F98 2D286002 */  daddu      $a1, $s3, $zero
-    /* 34511C 00444F9C 24E1100C */  jal        func_00438490
+    /* 34511C 00444F9C 24E1100C */  jal        __ct__33CTaskSimpleCarSetPedInAsPassengerFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 345120 00444FA0 2D380000 */   daddu     $a3, $zero, $zero
     /* 345124 00444FA4 01000224 */  addiu      $v0, $zero, 0x1
     /* 345128 00444FA8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 34512C 00444FAC 7C00A2A3 */  sb         $v0, 0x7C($sp)
-    /* 345130 00444FB0 68E1100C */  jal        func_004385A0
+    /* 345130 00444FB0 68E1100C */  jal        ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 345134 00444FB4 2D288002 */   daddu     $a1, $s4, $zero
     /* 345138 00444FB8 CC05638E */  lw         $v1, 0x5CC($s3)
     /* 34513C 00444FBC 09000224 */  addiu      $v0, $zero, 0x9
@@ -167,7 +167,7 @@ glabel func_00444EB0
     /* 345264 004450E4 E3FF4014 */  bnez       $v0, .L00445074
     /* 345268 004450E8 80101100 */   sll       $v0, $s1, 2
     /* 34526C 004450EC 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 345270 004450F0 48E1100C */  jal        func_00438520
+    /* 345270 004450F0 48E1100C */  jal        __dt__33CTaskSimpleCarSetPedInAsPassengerFv
     /* 345274 004450F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 345278 004450F8 5000BFDF */  ld         $ra, 0x50($sp)
   .L004450FC:

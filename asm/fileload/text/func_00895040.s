@@ -32,9 +32,9 @@ glabel func_00895040
     /* 770C 0089508C C4CC080C */  jal        func_00233310
     /* 7710 00895090 00040624 */   addiu     $a2, $zero, 0x400
     /* 7714 00895094 2E014010 */  beqz       $v0, .L00895550
-    /* 7718 00895098 7B00133C */   lui       $s3, %hi(D_007B7420)
+    /* 7718 00895098 7B00133C */   lui       $s3, %hi(ms_vehicleColourTable__17CVehicleModelInfo)
     /* 771C 0089509C F401B227 */  addiu      $s2, $sp, 0x1F4
-    /* 7720 008950A0 20747326 */  addiu      $s3, $s3, %lo(D_007B7420)
+    /* 7720 008950A0 20747326 */  addiu      $s3, $s3, %lo(ms_vehicleColourTable__17CVehicleModelInfo)
     /* 7724 008950A4 F001B627 */  addiu      $s6, $sp, 0x1F0
     /* 7728 008950A8 E401B727 */  addiu      $s7, $sp, 0x1E4
     /* 772C 008950AC E001BE27 */  addiu      $fp, $sp, 0x1E0
@@ -164,7 +164,7 @@ glabel func_00895040
     /* 78E8 00895268 C879A524 */  addiu      $a1, $a1, %lo(D_008979C8)
     /* 78EC 0089526C 4C06A627 */  addiu      $a2, $sp, 0x64C
     /* 78F0 00895270 4806A727 */  addiu      $a3, $sp, 0x648
-    /* 78F4 00895274 2A44150C */  jal        func_005510A8
+    /* 78F4 00895274 2A44150C */  jal        sscanf
     /* 78F8 00895278 4406A827 */   addiu     $t0, $sp, 0x644
     /* 78FC 0089527C 4C06A48F */  lw         $a0, 0x64C($sp)
     /* 7900 00895280 FF000224 */  addiu      $v0, $zero, 0xFF
@@ -220,7 +220,7 @@ glabel func_00895040
     /* 79BC 0089533C 3800BEFF */  sd         $fp, 0x38($sp)
     /* 79C0 00895340 4000B7FF */  sd         $s7, 0x40($sp)
     /* 79C4 00895344 4800B6FF */  sd         $s6, 0x48($sp)
-    /* 79C8 00895348 2A44150C */  jal        func_005510A8
+    /* 79C8 00895348 2A44150C */  jal        sscanf
     /* 79CC 0089534C 5000B2FF */   sd        $s2, 0x50($sp)
     /* 79D0 00895350 2D884000 */  daddu      $s1, $v0, $zero
     /* 79D4 00895354 0002A427 */  addiu      $a0, $sp, 0x200
@@ -315,7 +315,7 @@ glabel func_00895040
     /* 7B2C 008954AC C000B2FF */  sd         $s2, 0xC0($sp)
     /* 7B30 008954B0 C800A2FF */  sd         $v0, 0xC8($sp)
     /* 7B34 008954B4 FC01A227 */  addiu      $v0, $sp, 0x1FC
-    /* 7B38 008954B8 2A44150C */  jal        func_005510A8
+    /* 7B38 008954B8 2A44150C */  jal        sscanf
     /* 7B3C 008954BC D000A2FF */   sd        $v0, 0xD0($sp)
     /* 7B40 008954C0 2D884000 */  daddu      $s1, $v0, $zero
     /* 7B44 008954C4 0002A427 */  addiu      $a0, $sp, 0x200

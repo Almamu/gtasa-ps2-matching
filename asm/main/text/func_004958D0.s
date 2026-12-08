@@ -25,8 +25,8 @@ glabel func_004958D0
     /* 395A80 00495900 D4020324 */   addiu     $v1, $zero, 0x2D4
     /* 395A84 00495904 2DA80000 */  daddu      $s5, $zero, $zero
     /* 395A88 00495908 18208300 */  mult       $a0, $a0, $v1
-    /* 395A8C 0049590C 8500033C */  lui        $v1, %hi(D_0084A930)
-    /* 395A90 00495910 30A96324 */  addiu      $v1, $v1, %lo(D_0084A930)
+    /* 395A8C 0049590C 8500033C */  lui        $v1, %hi(ms_groups__10CPedGroups)
+    /* 395A90 00495910 30A96324 */  addiu      $v1, $v1, %lo(ms_groups__10CPedGroups)
     /* 395A94 00495914 21A06400 */  addu       $s4, $v1, $a0
     /* 395A98 00495918 2D988002 */  daddu      $s3, $s4, $zero
     /* 395A9C 0049591C 08009226 */  addiu      $s2, $s4, 0x8
@@ -48,7 +48,7 @@ glabel func_004958D0
     /* 395AD8 00495958 04004524 */   addiu     $a1, $v0, 0x4
     /* 395ADC 0049595C 00000000 */  nop
   .L00495960:
-    /* 395AE0 00495960 1073060C */  jal        func_0019CC40
+    /* 395AE0 00495960 1073060C */  jal        IsPlayer__4CPedCFv
     /* 395AE4 00495964 0000048E */   lw        $a0, 0x0($s0)
     /* 395AE8 00495968 25004014 */  bnez       $v0, .L00495A00
     /* 395AEC 0049596C 00000000 */   nop
@@ -61,7 +61,7 @@ glabel func_004958D0
     /* 395B08 00495988 887E060C */  jal        func_0019FA20
     /* 395B0C 0049598C 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 395B10 00495990 2D284000 */  daddu      $a1, $v0, $zero
-    /* 395B14 00495994 80AE090C */  jal        func_0026BA00
+    /* 395B14 00495994 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 395B18 00495998 02000424 */   addiu     $a0, $zero, 0x2
     /* 395B1C 0049599C 0000058E */  lw         $a1, 0x0($s0)
     /* 395B20 004959A0 01000230 */  andi       $v0, $zero, 0x1
@@ -74,7 +74,7 @@ glabel func_004958D0
     /* 395B3C 004959BC 00000000 */  nop
   .L004959C0:
     /* 395B40 004959C0 0000028E */  lw         $v0, 0x0($s0)
-    /* 395B44 004959C4 9003120C */  jal        func_00480E40
+    /* 395B44 004959C4 9003120C */  jal        RestorePedDecisionMakerType__16CPedIntelligenceFv
     /* 395B48 004959C8 B404448C */   lw        $a0, 0x4B4($v0)
     /* 395B4C 004959CC 0000238E */  lw         $v1, 0x0($s1)
     /* 395B50 004959D0 0B006010 */  beqz       $v1, .L00495A00

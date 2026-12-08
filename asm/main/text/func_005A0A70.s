@@ -18,11 +18,11 @@ glabel func_005A0A70
     /* 4A0C04 005A0A84 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4A0C08 005A0A88 0D00C314 */  bne        $a2, $v1, .L005A0AC0
     /* 4A0C0C 005A0A8C 2D808000 */   daddu     $s0, $a0, $zero
-    /* 4A0C10 005A0A90 4C1A8293 */  lbu        $v0, %gp_rel(D_0066CC3C)($gp)
+    /* 4A0C10 005A0A90 4C1A8293 */  lbu        $v0, %gp_rel(s_bStoppingScanner__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A0C14 005A0A94 441A83A7 */  sh         $v1, %gp_rel(D_0066CC34)($gp)
     /* 4A0C18 005A0A98 05004010 */  beqz       $v0, .L005A0AB0
     /* 4A0C1C 005A0A9C 481A80AF */   sw        $zero, %gp_rel(D_0066CC38)($gp)
-    /* 4A0C20 005A0AA0 4C85160C */  jal        func_005A1530
+    /* 4A0C20 005A0AA0 4C85160C */  jal        StopScanner__27CAEPoliceScannerAudioEntityFUc
     /* 4A0C24 005A0AA4 01000424 */   addiu     $a0, $zero, 0x1
     /* 4A0C28 005A0AA8 21000010 */  b          .L005A0B30
     /* 4A0C2C 005A0AAC 00000000 */   nop
@@ -32,7 +32,7 @@ glabel func_005A0A70
     /* 4A0C38 005A0AB8 1D000010 */  b          .L005A0B30
     /* 4A0C3C 005A0ABC 00000000 */   nop
   .L005A0AC0:
-    /* 4A0C40 005A0AC0 4C1A8393 */  lbu        $v1, %gp_rel(D_0066CC3C)($gp)
+    /* 4A0C40 005A0AC0 4C1A8393 */  lbu        $v1, %gp_rel(s_bStoppingScanner__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A0C44 005A0AC4 06006010 */  beqz       $v1, .L005A0AE0
     /* 4A0C48 005A0AC8 00000000 */   nop
     /* 4A0C4C 005A0ACC 1400A1C4 */  lwc1       $f1, 0x14($a1)

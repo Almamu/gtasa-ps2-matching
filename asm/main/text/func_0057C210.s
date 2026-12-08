@@ -49,9 +49,9 @@ glabel func_0057C210
     /* 47C41C 0057C29C 00000000 */   nop
   .L0057C2A0:
     /* 47C420 0057C2A0 D8000596 */  lhu        $a1, 0xD8($s0)
-    /* 47C424 0057C2A4 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47C424 0057C2A4 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47C428 0057C2A8 E05F150C */  jal        func_00557F80
-    /* 47C42C 0057C2AC 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47C42C 0057C2AC 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47C430 0057C2B0 1D004014 */  bnez       $v0, .L0057C328
     /* 47C434 0057C2B4 7000A427 */   addiu     $a0, $sp, 0x70
     /* 47C438 0057C2B8 A4A7150C */  jal        func_00569E90
@@ -60,10 +60,10 @@ glabel func_0057C210
     /* 47C444 0057C2C4 00000000 */   nop
   .L0057C2C8:
     /* 47C448 0057C2C8 DA000596 */  lhu        $a1, 0xDA($s0)
-    /* 47C44C 0057C2CC 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47C44C 0057C2CC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47C450 0057C2D0 29000624 */  addiu      $a2, $zero, 0x29
     /* 47C454 0057C2D4 E05F150C */  jal        func_00557F80
-    /* 47C458 0057C2D8 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47C458 0057C2D8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47C45C 0057C2DC 12004014 */  bnez       $v0, .L0057C328
     /* 47C460 0057C2E0 7000A427 */   addiu     $a0, $sp, 0x70
     /* 47C464 0057C2E4 A4A7150C */  jal        func_00569E90
@@ -72,9 +72,9 @@ glabel func_0057C210
     /* 47C470 0057C2F0 00000000 */   nop
     /* 47C474 0057C2F4 00000000 */  nop
   .L0057C2F8:
-    /* 47C478 0057C2F8 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47C478 0057C2F8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47C47C 0057C2FC 2D304000 */  daddu      $a2, $v0, $zero
-    /* 47C480 0057C300 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 47C480 0057C300 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47C484 0057C304 E05F150C */  jal        func_00557F80
     /* 47C488 0057C308 27000524 */   addiu     $a1, $zero, 0x27
     /* 47C48C 0057C30C 06004014 */  bnez       $v0, .L0057C328
@@ -98,7 +98,7 @@ glabel func_0057C210
     /* 47C4D0 0057C350 83000010 */  b          .L0057C560
     /* 47C4D4 0057C354 00000000 */   nop
   .L0057C358:
-    /* 47C4D8 0057C358 2C65150C */  jal        func_005594B0
+    /* 47C4D8 0057C358 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 47C4DC 0057C35C 2D200000 */   daddu     $a0, $zero, $zero
     /* 47C4E0 0057C360 3C140200 */  dsll32     $v0, $v0, 16
     /* 47C4E4 0057C364 6500033C */  lui        $v1, %hi(D_006495D0)
@@ -131,8 +131,8 @@ glabel func_0057C210
     /* 47C54C 0057C3CC 18A8150C */  jal        func_0056A060
     /* 47C550 0057C3D0 2D580000 */   daddu     $t3, $zero, $zero
     /* 47C554 0057C3D4 24000224 */  addiu      $v0, $zero, 0x24
-    /* 47C558 0057C3D8 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 47C55C 0057C3DC 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 47C558 0057C3D8 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 47C55C 0057C3DC 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 47C560 0057C3E0 C600A2A7 */  sh         $v0, 0xC6($sp)
     /* 47C564 0057C3E4 7000A527 */  addiu      $a1, $sp, 0x70
     /* 47C568 0057C3E8 CA00B2A7 */  sh         $s2, 0xCA($sp)
@@ -219,9 +219,9 @@ glabel func_0057C210
     /* 47C694 0057C514 00000000 */   nop
   .L0057C518:
     /* 47C698 0057C518 04000224 */  addiu      $v0, $zero, 0x4
-    /* 47C69C 0057C51C 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 47C69C 0057C51C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 47C6A0 0057C520 C600A2A7 */  sh         $v0, 0xC6($sp)
-    /* 47C6A4 0057C524 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 47C6A4 0057C524 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 47C6A8 0057C528 7000A527 */  addiu      $a1, $sp, 0x70
     /* 47C6AC 0057C52C 8400B5E7 */  swc1       $f21, 0x84($sp)
     /* 47C6B0 0057C530 E0B0150C */  jal        func_0056C380

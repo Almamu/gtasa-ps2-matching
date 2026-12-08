@@ -18,8 +18,8 @@ glabel func_00456DF0
     /* 356F80 00456E00 2200C784 */  lh         $a3, 0x22($a2)
     /* 356F84 00456E04 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 356F88 00456E08 00008344 */  mtc1       $v1, $f0
-    /* 356F8C 00456E0C 7B00043C */  lui        $a0, %hi(D_007A8880)
-    /* 356F90 00456E10 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 356F8C 00456E0C 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 356F90 00456E10 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 356F94 00456E14 1400C28C */  lw         $v0, 0x14($a2)
     /* 356F98 00456E18 80180700 */  sll        $v1, $a3, 2
     /* 356F9C 00456E1C 21188300 */  addu       $v1, $a0, $v1

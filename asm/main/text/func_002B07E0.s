@@ -17,7 +17,7 @@ glabel func_002B07E0
     /* 1B0970 002B07F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 1B0974 002B07F4 0A002012 */  beqz       $s1, .L002B0820
     /* 1B0978 002B07F8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 1B097C 002B07FC 10C20A0C */  jal        func_002B0840
+    /* 1B097C 002B07FC 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 1B0980 002B0800 00000000 */   nop
     /* 1B0984 002B0804 3C141000 */  dsll32     $v0, $s0, 16
     /* 1B0988 002B0808 3F140200 */  dsra32     $v0, $v0, 16

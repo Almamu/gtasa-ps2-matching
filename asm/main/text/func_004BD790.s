@@ -21,8 +21,8 @@ glabel func_004BD790
     /* 3BD930 004BD7B0 0814838F */  lw         $v1, %gp_rel(D_0066C5F8)($gp)
     /* 3BD934 004BD7B4 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 3BD938 004BD7B8 DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
-    /* 3BD93C 004BD7BC C89F80AF */  sw         $zero, %gp_rel(D_006651B8)($gp)
-    /* 3BD940 004BD7C0 500380A3 */  sb         $zero, %gp_rel(D_0066B540)($gp)
+    /* 3BD93C 004BD7BC C89F80AF */  sw         $zero, %gp_rel(NumberOfPedsInUseInterior__11CPopulation)($gp)
+    /* 3BD940 004BD7C0 500380A3 */  sb         $zero, %gp_rel(bInPoliceStation__11CPopulation)($gp)
     /* 3BD944 004BD7C4 00108244 */  mtc1       $v0, $f2
     /* 3BD948 004BD7C8 2D200002 */  daddu      $a0, $s0, $zero
     /* 3BD94C 004BD7CC 3443023C */  lui        $v0, (0x43340000 >> 16)
@@ -40,7 +40,7 @@ glabel func_004BD790
     /* 3BD978 004BD7F8 08CF8427 */  addiu      $a0, $gp, %gp_rel(D_006680F8)
     /* 3BD97C 004BD7FC 2D282002 */  daddu      $a1, $s1, $zero
     /* 3BD980 004BD800 B044150C */  jal        strcasecmp
-    /* 3BD984 004BD804 500380A3 */   sb        $zero, %gp_rel(D_0066B540)($gp)
+    /* 3BD984 004BD804 500380A3 */   sb        $zero, %gp_rel(bInPoliceStation__11CPopulation)($gp)
     /* 3BD988 004BD808 0D004010 */  beqz       $v0, .L004BD840
     /* 3BD98C 004BD80C 10CF8427 */   addiu     $a0, $gp, %gp_rel(D_00668100)
     /* 3BD990 004BD810 B044150C */  jal        strcasecmp
@@ -57,7 +57,7 @@ glabel func_004BD790
     /* 3BD9BC 004BD83C 00000000 */   nop
   .L004BD840:
     /* 3BD9C0 004BD840 01000224 */  addiu      $v0, $zero, 0x1
-    /* 3BD9C4 004BD844 500382A3 */  sb         $v0, %gp_rel(D_0066B540)($gp)
+    /* 3BD9C4 004BD844 500382A3 */  sb         $v0, %gp_rel(bInPoliceStation__11CPopulation)($gp)
   .L004BD848:
     /* 3BD9C8 004BD848 3800228E */  lw         $v0, 0x38($s1)
     /* 3BD9CC 004BD84C 03004010 */  beqz       $v0, .L004BD85C
@@ -69,7 +69,7 @@ glabel func_004BD790
   .L004BD860:
     /* 3BD9E0 004BD860 2D280002 */  daddu      $a1, $s0, $zero
     /* 3BD9E4 004BD864 1CBC060C */  jal        func_001AF070
-    /* 3BD9E8 004BD868 C89F84AF */   sw        $a0, %gp_rel(D_006651B8)($gp)
+    /* 3BD9E8 004BD868 C89F84AF */   sw        $a0, %gp_rel(NumberOfPedsInUseInterior__11CPopulation)($gp)
     /* 3BD9EC 004BD86C 00000000 */  nop
   .L004BD870:
     /* 3BD9F0 004BD870 2000BFDF */  ld         $ra, 0x20($sp)

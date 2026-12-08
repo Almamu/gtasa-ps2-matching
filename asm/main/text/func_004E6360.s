@@ -86,7 +86,7 @@ glabel func_004E6360
   .L004E6474:
     /* 3E65F4 004E6474 2D202002 */  daddu      $a0, $s1, $zero
   .L004E6478:
-    /* 3E65F8 004E6478 0098130C */  jal        func_004E6000
+    /* 3E65F8 004E6478 0098130C */  jal        AbortIK__22CTaskComplexPassObjectFP4CPed
     /* 3E65FC 004E647C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E6600 004E6480 06000010 */  b          .L004E649C
     /* 3E6604 004E6484 2D100000 */   daddu     $v0, $zero, $zero
@@ -94,7 +94,7 @@ glabel func_004E6360
     /* 3E6608 004E6488 04000010 */  b          .L004E649C
     /* 3E660C 004E648C 0800228E */   lw        $v0, 0x8($s1)
   .L004E6490:
-    /* 3E6610 004E6490 0098130C */  jal        func_004E6000
+    /* 3E6610 004E6490 0098130C */  jal        AbortIK__22CTaskComplexPassObjectFP4CPed
     /* 3E6614 004E6494 00000000 */   nop
     /* 3E6618 004E6498 2D100000 */  daddu      $v0, $zero, $zero
   .L004E649C:

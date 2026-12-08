@@ -13,7 +13,7 @@ glabel func_00307150
     /* 2072D0 00307150 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 2072D4 00307154 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 2072D8 00307158 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2072DC 0030715C 608F090C */  jal        func_00263D80
+    /* 2072DC 0030715C 608F090C */  jal        FindPlayerCoors__Fi
     /* 2072E0 00307160 3000A427 */   addiu     $a0, $sp, 0x30
     /* 2072E4 00307164 B00F838F */  lw         $v1, %gp_rel(NumAttributeZones__10CCullZones)($gp)
     /* 2072E8 00307168 2A080300 */  slt        $at, $zero, $v1

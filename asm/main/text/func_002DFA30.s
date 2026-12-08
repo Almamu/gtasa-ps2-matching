@@ -19,12 +19,12 @@ glabel func_002DFA30
     /* 1DFBC8 002DFA48 0000B07F */  sq         $s0, 0x0($sp)
     /* 1DFBCC 002DFA4C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 1DFBD0 002DFA50 0000A0AC */  sw         $zero, 0x0($a1)
-    /* 1DFBD4 002DFA54 800F848F */  lw         $a0, %gp_rel(D_0066C170)($gp)
+    /* 1DFBD4 002DFA54 800F848F */  lw         $a0, %gp_rel(ms_cutsceneLoadStatus__12CCutsceneMgr)($gp)
     /* 1DFBD8 002DFA58 19018310 */  beq        $a0, $v1, .L002DFEC0
     /* 1DFBDC 002DFA5C 2D80C000 */   daddu     $s0, $a2, $zero
     /* 1DFBE0 002DFA60 18004396 */  lhu        $v1, 0x18($s2)
-    /* 1DFBE4 002DFA64 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 1DFBE8 002DFA68 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1DFBE4 002DFA64 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1DFBE8 002DFA68 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1DFBEC 002DFA6C 80180300 */  sll        $v1, $v1, 2
     /* 1DFBF0 002DFA70 21104300 */  addu       $v0, $v0, $v1
     /* 1DFBF4 002DFA74 0000448C */  lw         $a0, 0x0($v0)
@@ -37,8 +37,8 @@ glabel func_002DFA30
     /* 1DFC10 002DFA90 0B006214 */  bne        $v1, $v0, .L002DFAC0
     /* 1DFC14 002DFA94 00000000 */   nop
     /* 1DFC18 002DFA98 18004396 */  lhu        $v1, 0x18($s2)
-    /* 1DFC1C 002DFA9C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 1DFC20 002DFAA0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1DFC1C 002DFA9C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1DFC20 002DFAA0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1DFC24 002DFAA4 80180300 */  sll        $v1, $v1, 2
     /* 1DFC28 002DFAA8 21104300 */  addu       $v0, $v0, $v1
     /* 1DFC2C 002DFAAC 0000428C */  lw         $v0, 0x0($v0)
@@ -248,7 +248,7 @@ glabel func_002DFA30
     /* 1DFF2C 002DFDAC 25104300 */  or         $v0, $v0, $v1
     /* 1DFF30 002DFDB0 1F00C2A0 */  sb         $v0, 0x1F($a2)
     /* 1DFF34 002DFDB4 0000248E */  lw         $a0, 0x0($s1)
-    /* 1DFF38 002DFDB8 74AE0B0C */  jal        func_002EB9D0
+    /* 1DFF38 002DFDB8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1DFF3C 002DFDBC 2D282002 */   daddu     $a1, $s1, $zero
     /* 1DFF40 002DFDC0 18004496 */  lhu        $a0, 0x18($s2)
     /* 1DFF44 002DFDC4 54C48397 */  lhu        $v1, %gp_rel(D_00667644)($gp)

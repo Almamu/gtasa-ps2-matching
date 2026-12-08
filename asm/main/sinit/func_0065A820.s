@@ -16,9 +16,9 @@ glabel func_0065A820
     /* 55A9AC 0065A82C 4B00063C */  lui        $a2, %hi(func_004AC020)
     /* 55A9B0 0065A830 0000B07F */  sq         $s0, 0x0($sp)
     /* 55A9B4 0065A834 80C0A524 */  addiu      $a1, $a1, %lo(func_004AC080)
-    /* 55A9B8 0065A838 8500103C */  lui        $s0, %hi(D_008520C0)
+    /* 55A9B8 0065A838 8500103C */  lui        $s0, %hi(g_furnitureMan)
     /* 55A9BC 0065A83C 20C0C624 */  addiu      $a2, $a2, %lo(func_004AC020)
-    /* 55A9C0 0065A840 C0201026 */  addiu      $s0, $s0, %lo(D_008520C0)
+    /* 55A9C0 0065A840 C0201026 */  addiu      $s0, $s0, %lo(g_furnitureMan)
     /* 55A9C4 0065A844 0C000724 */  addiu      $a3, $zero, 0xC
     /* 55A9C8 0065A848 2D200002 */  daddu      $a0, $s0, $zero
     /* 55A9CC 0065A84C 1859150C */  jal        __construct_array
@@ -34,12 +34,12 @@ glabel func_0065A820
     /* 55A9F4 0065A874 00020824 */   addiu     $t0, $zero, 0x200
     /* 55A9F8 0065A878 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A9FC 0065A87C 6C200426 */   addiu     $a0, $s0, 0x206C
-    /* 55AA00 0065A880 8500043C */  lui        $a0, %hi(D_00854140)
-    /* 55AA04 0065A884 4B00053C */  lui        $a1, %hi(func_004ABF60)
-    /* 55AA08 0065A888 4B00063C */  lui        $a2, %hi(func_004ABEF0)
-    /* 55AA0C 0065A88C 40418424 */  addiu      $a0, $a0, %lo(D_00854140)
-    /* 55AA10 0065A890 60BFA524 */  addiu      $a1, $a1, %lo(func_004ABF60)
-    /* 55AA14 0065A894 F0BEC624 */  addiu      $a2, $a2, %lo(func_004ABEF0)
+    /* 55AA00 0065A880 8500043C */  lui        $a0, %hi(g_subGroupStore)
+    /* 55AA04 0065A884 4B00053C */  lui        $a1, %hi(__ct__19FurnitureSubGroup_cFv)
+    /* 55AA08 0065A888 4B00063C */  lui        $a2, %hi(__dt__19FurnitureSubGroup_cFv)
+    /* 55AA0C 0065A88C 40418424 */  addiu      $a0, $a0, %lo(g_subGroupStore)
+    /* 55AA10 0065A890 60BFA524 */  addiu      $a1, $a1, %lo(__ct__19FurnitureSubGroup_cFv)
+    /* 55AA14 0065A894 F0BEC624 */  addiu      $a2, $a2, %lo(__dt__19FurnitureSubGroup_cFv)
     /* 55AA18 0065A898 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 55AA1C 0065A89C 1859150C */  jal        __construct_array
     /* 55AA20 0065A8A0 80000824 */   addiu     $t0, $zero, 0x80

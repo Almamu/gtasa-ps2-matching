@@ -14,15 +14,15 @@ glabel func_0059F000
     /* 49F184 0059F004 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 49F188 0059F008 00608244 */  mtc1       $v0, $f12
     /* 49F18C 0059F00C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 49F190 0059F010 004C0B0C */  jal        func_002D3000
+    /* 49F190 0059F010 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 49F194 0059F014 17000424 */   addiu     $a0, $zero, 0x17
-    /* 49F198 0059F018 4C90090C */  jal        func_00264130
+    /* 49F198 0059F018 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F19C 0059F01C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F1A0 0059F020 6805448C */  lw         $a0, 0x568($v0)
     /* 49F1A4 0059F024 32000324 */  addiu      $v1, $zero, 0x32
     /* 49F1A8 0059F028 05008310 */  beq        $a0, $v1, .L0059F040
     /* 49F1AC 0059F02C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49F1B0 0059F030 4C90090C */  jal        func_00264130
+    /* 49F1B0 0059F030 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F1B4 0059F034 00000000 */   nop
     /* 49F1B8 0059F038 E403130C */  jal        func_004C0F90
     /* 49F1BC 0059F03C 2D204000 */   daddu     $a0, $v0, $zero

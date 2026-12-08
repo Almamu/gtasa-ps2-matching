@@ -16,7 +16,7 @@ glabel func_00273E00
     /* 173F8C 00273E0C 18006534 */  ori        $a1, $v1, (0x70000018 & 0xFFFF)
     /* 173F90 00273E10 1000B17F */  sq         $s1, 0x10($sp)
     /* 173F94 00273E14 0000B07F */  sq         $s0, 0x0($sp)
-    /* 173F98 00273E18 CC08868F */  lw         $a2, %gp_rel(D_0066BABC)($gp)
+    /* 173F98 00273E18 CC08868F */  lw         $a2, %gp_rel(ms_pLodRenderList__9CRenderer)($gp)
     /* 173F9C 00273E1C 1000C510 */  beq        $a2, $a1, .L00273E60
     /* 173FA0 00273E20 00000000 */   nop
     /* 173FA4 00273E24 00000000 */  nop
@@ -32,7 +32,7 @@ glabel func_00273E00
     /* 173FC8 00273E48 350080A0 */  sb         $zero, 0x35($a0)
     /* 173FCC 00273E4C 0000A0AC */  sw         $zero, 0x0($a1)
   .L00273E50:
-    /* 173FD0 00273E50 CC08868F */  lw         $a2, %gp_rel(D_0066BABC)($gp)
+    /* 173FD0 00273E50 CC08868F */  lw         $a2, %gp_rel(ms_pLodRenderList__9CRenderer)($gp)
     /* 173FD4 00273E54 0800A524 */  addiu      $a1, $a1, 0x8
     /* 173FD8 00273E58 F3FFA614 */  bne        $a1, $a2, .L00273E28
     /* 173FDC 00273E5C 00000000 */   nop
@@ -61,8 +61,8 @@ glabel func_00273E00
     /* 17402C 00273EAC 2600A010 */  beqz       $a1, .L00273F48
     /* 174030 00273EB0 00000000 */   nop
     /* 174034 00273EB4 2200C484 */  lh         $a0, 0x22($a2)
-    /* 174038 00273EB8 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 17403C 00273EBC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 174038 00273EB8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 17403C 00273EBC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 174040 00273EC0 80200400 */  sll        $a0, $a0, 2
     /* 174044 00273EC4 21186400 */  addu       $v1, $v1, $a0
     /* 174048 00273EC8 0000638C */  lw         $v1, 0x0($v1)
@@ -103,7 +103,7 @@ glabel func_00273E00
     /* 1740C8 00273F48 08001026 */  addiu      $s0, $s0, 0x8
     /* 1740CC 00273F4C 00000000 */  nop
   .L00273F50:
-    /* 1740D0 00273F50 CC08868F */  lw         $a2, %gp_rel(D_0066BABC)($gp)
+    /* 1740D0 00273F50 CC08868F */  lw         $a2, %gp_rel(ms_pLodRenderList__9CRenderer)($gp)
     /* 1740D4 00273F54 C6FF0616 */  bne        $s0, $a2, .L00273E70
     /* 1740D8 00273F58 00000000 */   nop
     /* 1740DC 00273F5C 00000000 */  nop
@@ -130,7 +130,7 @@ glabel func_00273E00
     /* 174128 00273FA8 3500C0A0 */  sb         $zero, 0x35($a2)
     /* 17412C 00273FAC 0000E0AC */  sw         $zero, 0x0($a3)
   .L00273FB0:
-    /* 174130 00273FB0 CC08868F */  lw         $a2, %gp_rel(D_0066BABC)($gp)
+    /* 174130 00273FB0 CC08868F */  lw         $a2, %gp_rel(ms_pLodRenderList__9CRenderer)($gp)
     /* 174134 00273FB4 0800E724 */  addiu      $a3, $a3, 0x8
     /* 174138 00273FB8 F1FFE614 */  bne        $a3, $a2, .L00273F80
     /* 17413C 00273FBC 00000000 */   nop
@@ -167,9 +167,9 @@ glabel func_00273E00
   .L00274028:
     /* 1741A8 00274028 22000886 */  lh         $t0, 0x22($s0)
     /* 1741AC 0027402C 1F000692 */  lbu        $a2, 0x1F($s0)
-    /* 1741B0 00274030 7B00073C */  lui        $a3, %hi(D_007A8880)
+    /* 1741B0 00274030 7B00073C */  lui        $a3, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1741B4 00274034 FDFF0324 */  addiu      $v1, $zero, -0x3
-    /* 1741B8 00274038 8088E724 */  addiu      $a3, $a3, %lo(D_007A8880)
+    /* 1741B8 00274038 8088E724 */  addiu      $a3, $a3, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1741BC 0027403C 02000464 */  daddiu     $a0, $zero, 0x2
     /* 1741C0 00274040 FF000224 */  addiu      $v0, $zero, 0xFF
     /* 1741C4 00274044 80400800 */  sll        $t0, $t0, 2
@@ -196,7 +196,7 @@ glabel func_00273E00
     /* 174210 00274090 350000A2 */  sb         $zero, 0x35($s0)
     /* 174214 00274094 00000000 */  nop
   .L00274098:
-    /* 174218 00274098 CC08838F */  lw         $v1, %gp_rel(D_0066BABC)($gp)
+    /* 174218 00274098 CC08838F */  lw         $v1, %gp_rel(ms_pLodRenderList__9CRenderer)($gp)
     /* 17421C 0027409C 08003126 */  addiu      $s1, $s1, 0x8
     /* 174220 002740A0 D7FF2316 */  bne        $s1, $v1, .L00274000
     /* 174224 002740A4 00000000 */   nop

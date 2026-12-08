@@ -91,7 +91,7 @@ glabel func_0010CAC0
   .L0010CBD8:
     /* CD58 0010CBD8 03008012 */  beqz       $s4, .L0010CBE8
     /* CD5C 0010CBDC 2D208002 */   daddu     $a0, $s4, $zero
-    /* CD60 0010CBE0 E001040C */  jal        func_00100780
+    /* CD60 0010CBE0 E001040C */  jal        Free__10CMemoryMgrFPv
     /* CD64 0010CBE4 00000000 */   nop
   .L0010CBE8:
     /* CD68 0010CBE8 B005040C */  jal        func_001016C0

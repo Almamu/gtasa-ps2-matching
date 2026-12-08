@@ -143,7 +143,7 @@ glabel func_004F0280
     /* 3F05E8 004F0468 4C0046AE */  sw         $a2, 0x4C($s2)
     /* 3F05EC 004F046C 500042A2 */  sb         $v0, 0x50($s2)
     /* 3F05F0 004F0470 0C00468E */  lw         $a2, 0xC($s2)
-    /* 3F05F4 004F0474 4416100C */  jal        func_00405910
+    /* 3F05F4 004F0474 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3F05F8 004F0478 06000724 */   addiu     $a3, $zero, 0x6
     /* 3F05FC 004F047C 08000010 */  b          .L004F04A0
     /* 3F0600 004F0480 00000000 */   nop
@@ -152,7 +152,7 @@ glabel func_004F0280
     /* 3F0608 004F0488 0C00468E */  lw         $a2, 0xC($s2)
     /* 3F060C 004F048C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3F0610 004F0490 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3F0614 004F0494 4416100C */  jal        func_00405910
+    /* 3F0614 004F0494 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 3F0618 004F0498 03000724 */   addiu     $a3, $zero, 0x3
     /* 3F061C 004F049C 00000000 */  nop
   .L004F04A0:

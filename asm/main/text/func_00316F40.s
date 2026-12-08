@@ -40,18 +40,18 @@ glabel func_00316F40
     /* 21711C 00316F9C 00000000 */   nop
     /* 217120 00316FA0 2500A010 */  beqz       $a1, .L00317038
     /* 217124 00316FA4 FFFF0431 */   andi      $a0, $t0, 0xFFFF
-    /* 217128 00316FA8 7000033C */  lui        $v1, %hi(D_006FD010)
-    /* 21712C 00316FAC 10D06324 */  addiu      $v1, $v1, %lo(D_006FD010)
+    /* 217128 00316FA8 7000033C */  lui        $v1, %hi(InvisibilitySettingArray__11CTheScripts)
+    /* 21712C 00316FAC 10D06324 */  addiu      $v1, $v1, %lo(InvisibilitySettingArray__11CTheScripts)
     /* 217130 00316FB0 80200400 */  sll        $a0, $a0, 2
     /* 217134 00316FB4 21186400 */  addu       $v1, $v1, $a0
     /* 217138 00316FB8 1F000010 */  b          .L00317038
     /* 21713C 00316FBC 000060AC */   sw        $zero, 0x0($v1)
   .L00316FC0:
     /* 217140 00316FC0 1D00A014 */  bnez       $a1, .L00317038
-    /* 217144 00316FC4 7000063C */   lui       $a2, %hi(D_006FD010)
+    /* 217144 00316FC4 7000063C */   lui       $a2, %hi(InvisibilitySettingArray__11CTheScripts)
     /* 217148 00316FC8 2D280000 */  daddu      $a1, $zero, $zero
     /* 21714C 00316FCC 0C000010 */  b          .L00317000
-    /* 217150 00316FD0 10D0C624 */   addiu     $a2, $a2, %lo(D_006FD010)
+    /* 217150 00316FD0 10D0C624 */   addiu     $a2, $a2, %lo(InvisibilitySettingArray__11CTheScripts)
     /* 217154 00316FD4 00000000 */  nop
   .L00316FD8:
     /* 217158 00316FD8 0000C38C */  lw         $v1, 0x0($a2)
@@ -76,8 +76,8 @@ glabel func_00316F40
     /* 217198 00317018 0700E010 */  beqz       $a3, .L00317038
     /* 21719C 0031701C 00000000 */   nop
     /* 2171A0 00317020 FFFFA530 */  andi       $a1, $a1, 0xFFFF
-    /* 2171A4 00317024 7000033C */  lui        $v1, %hi(D_006FD010)
-    /* 2171A8 00317028 10D06324 */  addiu      $v1, $v1, %lo(D_006FD010)
+    /* 2171A4 00317024 7000033C */  lui        $v1, %hi(InvisibilitySettingArray__11CTheScripts)
+    /* 2171A8 00317028 10D06324 */  addiu      $v1, $v1, %lo(InvisibilitySettingArray__11CTheScripts)
     /* 2171AC 0031702C 80280500 */  sll        $a1, $a1, 2
     /* 2171B0 00317030 21186500 */  addu       $v1, $v1, $a1
     /* 2171B4 00317034 000064AC */  sw         $a0, 0x0($v1)
@@ -85,9 +85,9 @@ glabel func_00316F40
     /* 2171B8 00317038 05000010 */  b          .L00317050
     /* 2171BC 0031703C 00000000 */   nop
   .L00317040:
-    /* 2171C0 00317040 7000063C */  lui        $a2, %hi(D_006FD010)
+    /* 2171C0 00317040 7000063C */  lui        $a2, %hi(InvisibilitySettingArray__11CTheScripts)
     /* 2171C4 00317044 CEFF0010 */  b          .L00316F80
-    /* 2171C8 00317048 10D0C624 */   addiu     $a2, $a2, %lo(D_006FD010)
+    /* 2171C8 00317048 10D0C624 */   addiu     $a2, $a2, %lo(InvisibilitySettingArray__11CTheScripts)
     /* 2171CC 0031704C 00000000 */  nop
   .L00317050:
     /* 2171D0 00317050 0800E003 */  jr         $ra

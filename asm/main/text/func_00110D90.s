@@ -21,7 +21,7 @@ glabel func_00110D90
     /* 10F30 00110DB0 1100053C */   lui       $a1, %hi(func_00110CB0)
     /* 10F34 00110DB4 2D200002 */  daddu      $a0, $s0, $zero
     /* 10F38 00110DB8 B00CA524 */  addiu      $a1, $a1, %lo(func_00110CB0)
-    /* 10F3C 00110DBC 8AFD0C0C */  jal        func_0033F628
+    /* 10F3C 00110DBC 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 10F40 00110DC0 2C00A627 */   addiu     $a2, $sp, 0x2C
     /* 10F44 00110DC4 04000010 */  b          .L00110DD8
     /* 10F48 00110DC8 00000000 */   nop
@@ -40,7 +40,7 @@ glabel func_00110D90
     /* 10F70 00110DF0 1100053C */  lui        $a1, %hi(func_00110CB0)
     /* 10F74 00110DF4 2D200002 */  daddu      $a0, $s0, $zero
     /* 10F78 00110DF8 B00CA524 */  addiu      $a1, $a1, %lo(func_00110CB0)
-    /* 10F7C 00110DFC 8AFD0C0C */  jal        func_0033F628
+    /* 10F7C 00110DFC 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 10F80 00110E00 2C00A627 */   addiu     $a2, $sp, 0x2C
     /* 10F84 00110E04 2C00A28F */  lw         $v0, 0x2C($sp)
   .L00110E08:

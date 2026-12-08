@@ -33,7 +33,7 @@ glabel func_003E5EB0
     /* 2E6080 003E5F00 200072AE */  sw         $s2, 0x20($s3)
     /* 2E6084 003E5F04 240070AE */  sw         $s0, 0x24($s3)
     /* 2E6088 003E5F08 2000648E */  lw         $a0, 0x20($s3)
-    /* 2E608C 003E5F0C 74AE0B0C */  jal        func_002EB9D0
+    /* 2E608C 003E5F0C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2E6090 003E5F10 20006526 */   addiu     $a1, $s3, 0x20
     /* 2E6094 003E5F14 2D106002 */  daddu      $v0, $s3, $zero
     /* 2E6098 003E5F18 4000BFDF */  ld         $ra, 0x40($sp)

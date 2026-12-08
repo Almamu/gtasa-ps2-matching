@@ -19,9 +19,9 @@ glabel func_0028B970
     /* 18BB08 0028B988 2D80C000 */   daddu     $s0, $a2, $zero
     /* 18BB0C 0028B98C 2A081102 */  slt        $at, $s0, $s1
     /* 18BB10 0028B990 11002014 */  bnez       $at, .L0028B9D8
-    /* 18BB14 0028B994 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* 18BB14 0028B994 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 18BB18 0028B998 80201100 */  sll        $a0, $s1, 2
-    /* 18BB1C 0028B99C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 18BB1C 0028B99C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18BB20 0028B9A0 21206400 */  addu       $a0, $v1, $a0
     /* 18BB24 0028B9A4 00000000 */  nop
   .L0028B9A8:

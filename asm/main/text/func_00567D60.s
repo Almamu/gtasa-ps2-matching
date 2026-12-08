@@ -93,7 +93,7 @@ glabel func_00567D60
     /* 468014 00567E94 2D202002 */  daddu      $a0, $s1, $zero
     /* 468018 00567E98 21105100 */  addu       $v0, $v0, $s1
     /* 46801C 00567E9C B1004680 */  lb         $a2, 0xB1($v0)
-    /* 468020 00567EA0 A4A6150C */  jal        func_00569A90
+    /* 468020 00567EA0 A4A6150C */  jal        AddMusicTrackIndexToHistory__20CAERadioTrackManagerFScSc
     /* 468024 00567EA4 2D280002 */   daddu     $a1, $s0, $zero
     /* 468028 00567EA8 3C161000 */  dsll32     $v0, $s0, 24
     /* 46802C 00567EAC 3F160200 */  dsra32     $v0, $v0, 24

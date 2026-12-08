@@ -53,7 +53,7 @@ glabel func_00521C90
     /* 421EA4 00521D24 26006210 */  beq        $v1, $v0, .L00521DC0
     /* 421EA8 00521D28 6000A427 */   addiu     $a0, $sp, 0x60
     /* 421EAC 00521D2C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 421EB0 00521D30 608F090C */  jal        func_00263D80
+    /* 421EB0 00521D30 608F090C */  jal        FindPlayerCoors__Fi
     /* 421EB4 00521D34 01009426 */   addiu     $s4, $s4, 0x1
     /* 421EB8 00521D38 1400228E */  lw         $v0, 0x14($s1)
     /* 421EBC 00521D3C 04004010 */  beqz       $v0, .L00521D50

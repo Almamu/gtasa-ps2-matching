@@ -10,7 +10,7 @@
 nonmatching func_00102640, 0x1C
 
 glabel func_00102640
-    /* 27C0 00102640 C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
+    /* 27C0 00102640 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 27C4 00102644 21108200 */  addu       $v0, $a0, $v0
     /* 27C8 00102648 0000438C */  lw         $v1, 0x0($v0)
     /* 27CC 0010264C 0000628C */  lw         $v0, 0x0($v1)

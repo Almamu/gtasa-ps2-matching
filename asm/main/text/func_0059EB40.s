@@ -10,7 +10,7 @@
 nonmatching func_0059EB40, 0x8
 
 glabel func_0059EB40
-    /* 49ECC0 0059EB40 F0A60408 */  j          func_00129BC0
+    /* 49ECC0 0059EB40 F0A60408 */  j          __ml__FfRC7CVector
     /* 49ECC4 0059EB44 00000000 */   nop
 endlabel func_0059EB40
     /* 49ECC8 0059EB48 00000000 */  nop

@@ -11,11 +11,11 @@ nonmatching func_0041F750, 0xB4
 
 glabel func_0041F750
     /* 31F8D0 0041F750 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 31F8D4 0041F754 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* 31F8D4 0041F754 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* 31F8D8 0041F758 3000BFFF */  sd         $ra, 0x30($sp)
     /* 31F8DC 0041F75C D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 31F8E0 0041F760 2000B27F */  sq         $s2, 0x20($sp)
-    /* 31F8E4 0041F764 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 31F8E4 0041F764 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 31F8E8 0041F768 1000B17F */  sq         $s1, 0x10($sp)
     /* 31F8EC 0041F76C 0000B07F */  sq         $s0, 0x0($sp)
     /* 31F8F0 0041F770 2D888000 */  daddu      $s1, $a0, $zero
@@ -28,7 +28,7 @@ glabel func_0041F750
     /* 31F90C 0041F78C 1841120C */  jal        func_00490460
     /* 31F910 0041F790 2D204002 */   daddu     $a0, $s2, $zero
     /* 31F914 0041F794 2D204002 */  daddu      $a0, $s2, $zero
-    /* 31F918 0041F798 C440120C */  jal        func_00490310
+    /* 31F918 0041F798 C440120C */  jal        GetTaskMain__21CPedGroupIntelligenceCFP4CPed
     /* 31F91C 0041F79C 2D280002 */   daddu     $a1, $s0, $zero
     /* 31F920 0041F7A0 2D804000 */  daddu      $s0, $v0, $zero
     /* 31F924 0041F7A4 0D000012 */  beqz       $s0, .L0041F7DC

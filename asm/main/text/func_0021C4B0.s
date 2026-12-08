@@ -86,14 +86,14 @@ glabel func_0021C4B0
     /* 11C744 0021C5C4 2D480000 */  daddu      $t1, $zero, $zero
     /* 11C748 0021C5C8 2D500000 */  daddu      $t2, $zero, $zero
     /* 11C74C 0021C5CC 2D58E000 */  daddu      $t3, $a3, $zero
-    /* 11C750 0021C5D0 24080A0C */  jal        func_00282090
+    /* 11C750 0021C5D0 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 11C754 0021C5D4 0800A0FF */   sd        $zero, 0x8($sp)
     /* 11C758 0021C5D8 49004010 */  beqz       $v0, .L0021C700
     /* 11C75C 0021C5DC 00000000 */   nop
     /* 11C760 0021C5E0 4800A0C7 */  lwc1       $f0, 0x48($sp)
-    /* 11C764 0021C5E4 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 11C764 0021C5E4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 11C768 0021C5E8 7C00A58F */  lw         $a1, 0x7C($sp)
-    /* 11C76C 0021C5EC 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 11C76C 0021C5EC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 11C770 0021C5F0 F40580E7 */  swc1       $f0, %gp_rel(D_0066B7E4)($gp)
     /* 11C774 0021C5F4 2200A484 */  lh         $a0, 0x22($a1)
     /* 11C778 0021C5F8 1400A28C */  lw         $v0, 0x14($a1)
@@ -109,9 +109,9 @@ glabel func_0021C4B0
     /* 11C79C 0021C61C 0400A224 */  addiu      $v0, $a1, 0x4
   .L0021C620:
     /* 11C7A0 0021C620 080080C4 */  lwc1       $f0, 0x8($a0)
-    /* 11C7A4 0021C624 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 11C7A4 0021C624 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 11C7A8 0021C628 080041C4 */  lwc1       $f1, 0x8($v0)
-    /* 11C7AC 0021C62C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 11C7AC 0021C62C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 11C7B0 0021C630 7C00A48F */  lw         $a0, 0x7C($sp)
     /* 11C7B4 0021C634 00080046 */  add.s      $f0, $f1, $f0
     /* 11C7B8 0021C638 F042023C */  lui        $v0, (0x42F00000 >> 16)
@@ -150,9 +150,9 @@ glabel func_0021C4B0
     /* 11C82C 0021C6AC 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 11C830 0021C6B0 7C00A38F */  lw         $v1, 0x7C($sp)
     /* 11C834 0021C6B4 F80580E7 */  swc1       $f0, %gp_rel(D_0066B7E8)($gp)
-    /* 11C838 0021C6B8 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 11C838 0021C6B8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 11C83C 0021C6BC 22006384 */  lh         $v1, 0x22($v1)
-    /* 11C840 0021C6C0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 11C840 0021C6C0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 11C844 0021C6C4 F80580C7 */  lwc1       $f0, %gp_rel(D_0066B7E8)($gp)
     /* 11C848 0021C6C8 80180300 */  sll        $v1, $v1, 2
     /* 11C84C 0021C6CC 21104300 */  addu       $v0, $v0, $v1

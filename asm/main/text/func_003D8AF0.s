@@ -17,8 +17,8 @@ glabel func_003D8AF0
     /* 2D8C80 003D8B00 7043050C */  jal        func_00150DC0
     /* 2D8C84 003D8B04 2D808000 */   daddu     $s0, $a0, $zero
     /* 2D8C88 003D8B08 22000386 */  lh         $v1, 0x22($s0)
-    /* 2D8C8C 003D8B0C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 2D8C90 003D8B10 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2D8C8C 003D8B0C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 2D8C90 003D8B10 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2D8C94 003D8B14 01000524 */  addiu      $a1, $zero, 0x1
     /* 2D8C98 003D8B18 7000A627 */  addiu      $a2, $sp, 0x70
     /* 2D8C9C 003D8B1C 2D380000 */  daddu      $a3, $zero, $zero
@@ -58,7 +58,7 @@ glabel func_003D8AF0
     /* 2D8D24 003D8BA4 8800A1E7 */  swc1       $f1, 0x88($sp)
     /* 2D8D28 003D8BA8 940801C6 */  lwc1       $f1, 0x894($s0)
     /* 2D8D2C 003D8BAC 010B0046 */  sub.s      $f12, $f1, $f0
-    /* 2D8D30 003D8BB0 0AED140C */  jal        func_0053B428
+    /* 2D8D30 003D8BB0 0AED140C */  jal        atan2f
     /* 2D8D34 003D8BB4 45130046 */   abs.s     $f13, $f2
     /* 2D8D38 003D8BB8 06030046 */  mov.s      $f12, $f0
     /* 2D8D3C 003D8BBC 403C040C */  jal        func_0010F100
@@ -96,7 +96,7 @@ glabel func_003D8AF0
     /* 2D8DB8 003D8C38 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 2D8DBC 003D8C3C 8800A1E7 */  swc1       $f1, 0x88($sp)
     /* 2D8DC0 003D8C40 9C0801C6 */  lwc1       $f1, 0x89C($s0)
-    /* 2D8DC4 003D8C44 0AED140C */  jal        func_0053B428
+    /* 2D8DC4 003D8C44 0AED140C */  jal        atan2f
     /* 2D8DC8 003D8C48 010B0046 */   sub.s     $f12, $f1, $f0
     /* 2D8DCC 003D8C4C 07030046 */  neg.s      $f12, $f0
     /* 2D8DD0 003D8C50 403C040C */  jal        func_0010F100
@@ -150,7 +150,7 @@ glabel func_003D8AF0
     /* 2D8E8C 003D8D0C 6800A0E7 */   swc1      $f0, 0x68($sp)
   .L003D8D10:
     /* 2D8E90 003D8D10 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2D8E94 003D8D14 E83A040C */  jal        func_0010EBA0
+    /* 2D8E94 003D8D14 E83A040C */  jal        __dt__7CMatrixFv
     /* 2D8E98 003D8D18 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2D8E9C 003D8D1C 2000BFDF */  ld         $ra, 0x20($sp)
     /* 2D8EA0 003D8D20 1000B17B */  lq         $s1, 0x10($sp)

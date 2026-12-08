@@ -50,7 +50,7 @@ glabel func_00493330
     /* 393540 004933C0 6000A627 */  addiu      $a2, $sp, 0x60
     /* 393544 004933C4 0C002726 */  addiu      $a3, $s1, 0xC
     /* 393548 004933C8 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 39354C 004933CC 7440120C */  jal        func_004901D0
+    /* 39354C 004933CC 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 393550 004933D0 2D480000 */   daddu     $t1, $zero, $zero
     /* 393554 004933D4 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 393558 004933D8 B800A427 */  addiu      $a0, $sp, 0xB8

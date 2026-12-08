@@ -98,7 +98,7 @@ glabel func_00476840
     /* 376AF4 00476974 2D300002 */  daddu      $a2, $s0, $zero
     /* 376AF8 00476978 05000924 */  addiu      $t1, $zero, 0x5
     /* 376AFC 0047697C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 376B00 00476980 30EB130C */  jal        func_004FACC0
+    /* 376B00 00476980 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 376B04 00476984 2D580000 */   daddu     $t3, $zero, $zero
     /* 376B08 00476988 2D202002 */  daddu      $a0, $s1, $zero
     /* 376B0C 0047698C 2D300002 */  daddu      $a2, $s0, $zero

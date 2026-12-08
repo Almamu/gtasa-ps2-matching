@@ -46,8 +46,8 @@ glabel func_0026FBF0
     /* 16FDF0 0026FC70 0B006214 */  bne        $v1, $v0, .L0026FCA0
     /* 16FDF4 0026FC74 00000000 */   nop
     /* 16FDF8 0026FC78 22002386 */  lh         $v1, 0x22($s1)
-    /* 16FDFC 0026FC7C 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 16FE00 0026FC80 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 16FDFC 0026FC7C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 16FE00 0026FC80 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 16FE04 0026FC84 80180300 */  sll        $v1, $v1, 2
     /* 16FE08 0026FC88 21104300 */  addu       $v0, $v0, $v1
     /* 16FE0C 0026FC8C 0000428C */  lw         $v0, 0x0($v0)
@@ -63,7 +63,7 @@ glabel func_0026FBF0
     /* 16FE30 0026FCB0 03000224 */   addiu     $v0, $zero, 0x3
     /* 16FE34 0026FCB4 94006214 */  bne        $v1, $v0, .L0026FF08
     /* 16FE38 0026FCB8 00000000 */   nop
-    /* 16FE3C 0026FCBC 5C480A0C */  jal        func_00292170
+    /* 16FE3C 0026FCBC 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* 16FE40 0026FCC0 1800248E */   lw        $a0, 0x18($s1)
     /* 16FE44 0026FCC4 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 16FE48 0026FCC8 8F004310 */  beq        $v0, $v1, .L0026FF08
@@ -104,7 +104,7 @@ glabel func_0026FBF0
     /* 16FED0 0026FD50 00000000 */   nop
     /* 16FED4 0026FD54 00000000 */  nop
   .L0026FD58:
-    /* 16FED8 0026FD58 5C480A0C */  jal        func_00292170
+    /* 16FED8 0026FD58 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* 16FEDC 0026FD5C 1800248E */   lw        $a0, 0x18($s1)
     /* 16FEE0 0026FD60 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 16FEE4 0026FD64 0A004314 */  bne        $v0, $v1, .L0026FD90

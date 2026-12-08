@@ -17,14 +17,14 @@ glabel func_004DCCD0
     /* 3DCE60 004DCCE0 2000B27F */  sq         $s2, 0x20($sp)
     /* 3DCE64 004DCCE4 1000B17F */  sq         $s1, 0x10($sp)
     /* 3DCE68 004DCCE8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3DCE6C 004DCCEC F40C8393 */  lbu        $v1, %gp_rel(D_0066BEE4)($gp)
+    /* 3DCE6C 004DCCEC F40C8393 */  lbu        $v1, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 3DCE70 004DCCF0 65006014 */  bnez       $v1, .L004DCE88
     /* 3DCE74 004DCCF4 2DA08000 */   daddu     $s4, $a0, $zero
-    /* 3DCE78 004DCCF8 4C90090C */  jal        func_00264130
+    /* 3DCE78 004DCCF8 4C90090C */  jal        FindPlayerPed__Fi
     /* 3DCE7C 004DCCFC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3DCE80 004DCD00 05004010 */  beqz       $v0, .L004DCD18
     /* 3DCE84 004DCD04 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3DCE88 004DCD08 4C90090C */  jal        func_00264130
+    /* 3DCE88 004DCD08 4C90090C */  jal        FindPlayerPed__Fi
     /* 3DCE8C 004DCD0C 00000000 */   nop
     /* 3DCE90 004DCD10 03000010 */  b          .L004DCD20
     /* 3DCE94 004DCD14 2F004490 */   lbu       $a0, 0x2F($v0)

@@ -16,7 +16,7 @@ glabel func_003EA6D0
     /* 2EA85C 003EA6DC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EA860 003EA6E0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2EA864 003EA6E4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2EA868 003EA6E8 9877060C */  jal        func_0019DE60
+    /* 2EA868 003EA6E8 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EA86C 003EA6EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2EA870 003EA6F0 03004014 */  bnez       $v0, .L003EA700
     /* 2EA874 003EA6F4 00000000 */   nop

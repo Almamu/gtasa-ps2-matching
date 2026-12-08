@@ -13,7 +13,7 @@ glabel func_003A1C80
     /* 2A1E00 003A1C80 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2A1E04 003A1C84 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2A1E08 003A1C88 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2A1E0C 003A1C8C D240150C */  jal        func_00550348
+    /* 2A1E0C 003A1C8C D240150C */  jal        rand
     /* 2A1E10 003A1C90 2D80C000 */   daddu     $s0, $a2, $zero
     /* 2A1E14 003A1C94 00088244 */  mtc1       $v0, $f1
     /* 2A1E18 003A1C98 004F033C */  lui        $v1, (0x4F000000 >> 16)

@@ -23,7 +23,7 @@ glabel func_003C68F0
     /* 2C6A98 003C6918 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 2C6A9C 003C691C 6200053C */  lui        $a1, %hi(D_00624AE0)
     /* 2C6AA0 003C6920 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 2C6AA4 003C6924 0444150C */  jal        func_00551010
+    /* 2C6AA4 003C6924 0444150C */  jal        sprintf
     /* 2C6AA8 003C6928 E04AA524 */   addiu     $a1, $a1, %lo(D_00624AE0)
     /* 2C6AAC 003C692C 08000010 */  b          .L003C6950
     /* 2C6AB0 003C6930 00000000 */   nop
@@ -32,7 +32,7 @@ glabel func_003C68F0
     /* 2C6AB8 003C6938 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 2C6ABC 003C693C 6200053C */  lui        $a1, %hi(D_00624AF0)
     /* 2C6AC0 003C6940 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 2C6AC4 003C6944 0444150C */  jal        func_00551010
+    /* 2C6AC4 003C6944 0444150C */  jal        sprintf
     /* 2C6AC8 003C6948 F04AA524 */   addiu     $a1, $a1, %lo(D_00624AF0)
     /* 2C6ACC 003C694C 00000000 */  nop
   .L003C6950:

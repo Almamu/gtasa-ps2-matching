@@ -24,7 +24,7 @@ glabel func_003F8940
     /* 2F8AEC 003F896C 81006012 */  beqz       $s3, .L003F8B74
     /* 2F8AF0 003F8970 2DA0A000 */   daddu     $s4, $a1, $zero
     /* 2F8AF4 003F8974 2D20E000 */  daddu      $a0, $a3, $zero
-    /* 2F8AF8 003F8978 88F20F0C */  jal        func_003FCA20
+    /* 2F8AF8 003F8978 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2F8AFC 003F897C 04001224 */   addiu     $s2, $zero, 0x4
     /* 2F8B00 003F8980 02004010 */  beqz       $v0, .L003F898C
     /* 2F8B04 003F8984 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_003F8940
     /* 2F8B94 003F8A14 04000010 */  b          .L003F8A28
     /* 2F8B98 003F8A18 7005308E */   lw        $s0, 0x570($s1)
   .L003F8A1C:
-    /* 2F8B9C 003F8A1C CC0B120C */  jal        func_00482F30
+    /* 2F8B9C 003F8A1C CC0B120C */  jal        GetMoveStateFromGoToTask__16CPedIntelligenceCFv
     /* 2F8BA0 003F8A20 B404248E */   lw        $a0, 0x4B4($s1)
     /* 2F8BA4 003F8A24 2D804000 */  daddu      $s0, $v0, $zero
   .L003F8A28:

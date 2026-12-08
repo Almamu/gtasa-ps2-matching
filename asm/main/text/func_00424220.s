@@ -33,7 +33,7 @@ glabel func_00424220
     /* 3243EC 0042426C 1B000010 */  b          .L004242DC
     /* 3243F0 00424270 2D100000 */   daddu     $v0, $zero, $zero
   .L00424274:
-    /* 3243F4 00424274 B08F100C */  jal        func_00423EC0
+    /* 3243F4 00424274 B08F100C */  jal        GetTask__23CScriptedBrainTaskStoreFPC4CPed
     /* 3243F8 00424278 00000000 */   nop
     /* 3243FC 0042427C 07004010 */  beqz       $v0, .L0042429C
     /* 324400 00424280 180022AE */   sw        $v0, 0x18($s1)

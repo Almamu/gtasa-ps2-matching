@@ -11,9 +11,9 @@ nonmatching func_0019D410, 0xB0
 
 glabel func_0019D410
     /* 9D590 0019D410 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 9D594 0019D414 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 9D594 0019D414 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 9D598 0019D418 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 9D59C 0019D41C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 9D59C 0019D41C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 9D5A0 0019D420 1000B17F */  sq         $s1, 0x10($sp)
     /* 9D5A4 0019D424 0000B07F */  sq         $s0, 0x0($sp)
     /* 9D5A8 0019D428 22008584 */  lh         $a1, 0x22($a0)
@@ -37,7 +37,7 @@ glabel func_0019D410
     /* 9D5E8 0019D468 6804638C */  lw         $v1, 0x468($v1)
     /* 9D5EC 0019D46C 0F007014 */  bne        $v1, $s0, .L0019D4AC
     /* 9D5F0 0019D470 00000000 */   nop
-    /* 9D5F4 0019D474 D240150C */  jal        func_00550348
+    /* 9D5F4 0019D474 D240150C */  jal        rand
     /* 9D5F8 0019D478 00000000 */   nop
     /* 9D5FC 0019D47C FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 9D600 0019D480 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)

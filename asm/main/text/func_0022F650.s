@@ -11,9 +11,9 @@ nonmatching func_0022F650, 0x2DC
 
 glabel func_0022F650
     /* 12F7D0 0022F650 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 12F7D4 0022F654 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 12F7D4 0022F654 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12F7D8 0022F658 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 12F7DC 0022F65C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12F7DC 0022F65C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12F7E0 0022F660 1000B17F */  sq         $s1, 0x10($sp)
     /* 12F7E4 0022F664 0000B07F */  sq         $s0, 0x0($sp)
     /* 12F7E8 0022F668 2D808000 */  daddu      $s0, $a0, $zero
@@ -52,7 +52,7 @@ glabel func_0022F650
     /* 12F860 0022F6E0 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 12F864 0022F6E4 5C006210 */  beq        $v1, $v0, .L0022F858
     /* 12F868 0022F6E8 00000000 */   nop
-    /* 12F86C 0022F6EC 24C48297 */  lhu        $v0, %gp_rel(D_00667614)($gp)
+    /* 12F86C 0022F6EC 24C48297 */  lhu        $v0, %gp_rel(MI_MONEY)($gp)
     /* 12F870 0022F6F0 59006210 */  beq        $v1, $v0, .L0022F858
     /* 12F874 0022F6F4 00000000 */   nop
     /* 12F878 0022F6F8 28C48297 */  lhu        $v0, %gp_rel(D_00667618)($gp)
@@ -105,8 +105,8 @@ glabel func_0022F650
     /* 12F934 0022F7B4 00000000 */  nop
   .L0022F7B8:
     /* 12F938 0022F7B8 22000386 */  lh         $v1, 0x22($s0)
-    /* 12F93C 0022F7BC 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12F940 0022F7C0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12F93C 0022F7BC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12F940 0022F7C0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12F944 0022F7C4 80180300 */  sll        $v1, $v1, 2
     /* 12F948 0022F7C8 21104300 */  addu       $v0, $v0, $v1
     /* 12F94C 0022F7CC 0000448C */  lw         $a0, 0x0($v0)
@@ -151,7 +151,7 @@ glabel func_0022F650
     /* 12F9D8 0022F858 2F000010 */  b          .L0022F918
     /* 12F9DC 0022F85C 01000224 */   addiu     $v0, $zero, 0x1
   .L0022F860:
-    /* 12F9E0 0022F860 9005080C */  jal        func_00201640
+    /* 12F9E0 0022F860 9005080C */  jal        IsMITrafficLight__14CTrafficLightsFi
     /* 12F9E4 0022F864 22000486 */   lh        $a0, 0x22($s0)
     /* 12F9E8 0022F868 0F004014 */  bnez       $v0, .L0022F8A8
     /* 12F9EC 0022F86C 00000000 */   nop
@@ -174,8 +174,8 @@ glabel func_0022F650
     /* 12FA2C 0022F8AC 01000224 */   addiu     $v0, $zero, 0x1
   .L0022F8B0:
     /* 12FA30 0022F8B0 22000386 */  lh         $v1, 0x22($s0)
-    /* 12FA34 0022F8B4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 12FA38 0022F8B8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 12FA34 0022F8B4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 12FA38 0022F8B8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 12FA3C 0022F8BC 80180300 */  sll        $v1, $v1, 2
     /* 12FA40 0022F8C0 21104300 */  addu       $v0, $v0, $v1
     /* 12FA44 0022F8C4 0000518C */  lw         $s1, 0x0($v0)

@@ -18,9 +18,9 @@ glabel func_0028B3C0
     /* 18B554 0028B3D4 000000AE */  sw         $zero, 0x0($s0)
     /* 18B558 0028B3D8 2800A5AF */  sw         $a1, 0x28($sp)
     /* 18B55C 0028B3DC 0400848C */  lw         $a0, 0x4($a0)
-    /* 18B560 0028B3E0 2900053C */  lui        $a1, %hi(func_0028B2E0)
-    /* 18B564 0028B3E4 8AFD0C0C */  jal        func_0033F628
-    /* 18B568 0028B3E8 E0B2A524 */   addiu     $a1, $a1, %lo(func_0028B2E0)
+    /* 18B560 0028B3E0 2900053C */  lui        $a1, %hi(FindFrameFromIdCB__15CClumpModelInfoFP7RwFramePv)
+    /* 18B564 0028B3E4 8AFD0C0C */  jal        RwFrameForAllChildren
+    /* 18B568 0028B3E8 E0B2A524 */   addiu     $a1, $a1, %lo(FindFrameFromIdCB__15CClumpModelInfoFP7RwFramePv)
     /* 18B56C 0028B3EC 0000028E */  lw         $v0, 0x0($s0)
     /* 18B570 0028B3F0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 18B574 0028B3F4 0000B07B */  lq         $s0, 0x0($sp)

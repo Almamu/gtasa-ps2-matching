@@ -20,7 +20,7 @@ glabel func_003F9530
     /* 2F96CC 003F954C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2F96D0 003F9550 1400B08C */  lw         $s0, 0x14($a1)
     /* 2F96D4 003F9554 0000848C */  lw         $a0, 0x0($a0)
-    /* 2F96D8 003F9558 1073060C */  jal        func_0019CC40
+    /* 2F96D8 003F9558 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F96DC 003F955C 2D88A000 */   daddu     $s1, $a1, $zero
     /* 2F96E0 003F9560 09024014 */  bnez       $v0, .L003F9D88
     /* 2F96E4 003F9564 00000000 */   nop
@@ -112,13 +112,13 @@ glabel func_003F9530
     /* 2F9824 003F96A4 23104300 */  subu       $v0, $v0, $v1
     /* 2F9828 003F96A8 80100200 */  sll        $v0, $v0, 2
     /* 2F982C 003F96AC 2110A200 */  addu       $v0, $a1, $v0
-    /* 2F9830 003F96B0 E4F5040C */  jal        func_0013D790
+    /* 2F9830 003F96B0 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 2F9834 003F96B4 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 2F9838 003F96B8 0E004014 */  bnez       $v0, .L003F96F4
     /* 2F983C 003F96BC 00000000 */   nop
     /* 2F9840 003F96C0 0C000012 */  beqz       $s0, .L003F96F4
     /* 2F9844 003F96C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2F9848 003F96C8 1073060C */  jal        func_0019CC40
+    /* 2F9848 003F96C8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F984C 003F96CC 00000000 */   nop
     /* 2F9850 003F96D0 08004010 */  beqz       $v0, .L003F96F4
     /* 2F9854 003F96D4 00000000 */   nop
@@ -295,7 +295,7 @@ glabel func_003F9530
     /* 2F9AC8 003F9948 0F010010 */  b          .L003F9D88
     /* 2F9ACC 003F994C 240044AE */   sw        $a0, 0x24($s2)
   .L003F9950:
-    /* 2F9AD0 003F9950 1073060C */  jal        func_0019CC40
+    /* 2F9AD0 003F9950 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2F9AD4 003F9954 2D200002 */   daddu     $a0, $s0, $zero
     /* 2F9AD8 003F9958 03004010 */  beqz       $v0, .L003F9968
     /* 2F9ADC 003F995C 00000000 */   nop

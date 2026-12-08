@@ -22,9 +22,9 @@ glabel func_00582930
     /* 482AD4 00582954 2D808000 */  daddu      $s0, $a0, $zero
     /* 482AD8 00582958 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 482ADC 0058295C 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 482AE0 00582960 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 482AE0 00582960 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 482AE4 00582964 06650046 */  mov.s      $f20, $f12
-    /* 482AE8 00582968 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 482AE8 00582968 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 482AEC 0058296C E05F150C */  jal        func_00557F80
     /* 482AF0 00582970 04000624 */   addiu     $a2, $zero, 0x4
     /* 482AF4 00582974 18004010 */  beqz       $v0, .L005829D8

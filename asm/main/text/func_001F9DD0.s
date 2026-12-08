@@ -155,7 +155,7 @@ glabel func_001F9DD0
     /* FA150 001F9FD0 6F00043C */  lui        $a0, %hi(D_006F4BC0)
     /* FA154 001F9FD4 74D4070C */  jal        func_001F51D0
     /* FA158 001F9FD8 C04B8424 */   addiu     $a0, $a0, %lo(D_006F4BC0)
-    /* FA15C 001F9FDC F45A0C0C */  jal        func_00316BD0
+    /* FA15C 001F9FDC F45A0C0C */  jal        DrawScriptSpheres__11CTheScriptsFv
     /* FA160 001F9FE0 00000000 */   nop
     /* FA164 001F9FE4 D467120C */  jal        func_00499F50
     /* FA168 001F9FE8 00000000 */   nop
@@ -361,7 +361,7 @@ glabel func_001F9DD0
     /* FA464 001FA2E4 00000000 */   nop
     /* FA468 001FA2E8 B404A48C */  lw         $a0, 0x4B4($a1)
     /* FA46C 001FA2EC 2D300000 */  daddu      $a2, $zero, $zero
-    /* FA470 001FA2F0 1C0D120C */  jal        func_00483470
+    /* FA470 001FA2F0 1C0D120C */  jal        RecordEventForScript__16CPedIntelligenceFii
     /* FA474 001FA2F4 2D280000 */   daddu     $a1, $zero, $zero
   .L001FA2F8:
     /* FA478 001FA2F8 2D182002 */  daddu      $v1, $s1, $zero

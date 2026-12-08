@@ -29,7 +29,7 @@ glabel func_00423B50
     /* 323D10 00423B90 00000000 */   nop
   .L00423B94:
     /* 323D14 00423B94 2D202002 */  daddu      $a0, $s1, $zero
-    /* 323D18 00423B98 1463100C */  jal        func_00418C50
+    /* 323D18 00423B98 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 323D1C 00423B9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 323D20 00423BA0 3C141000 */  dsll32     $v0, $s0, 16
     /* 323D24 00423BA4 3F140200 */  dsra32     $v0, $v0, 16

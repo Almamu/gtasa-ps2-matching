@@ -25,7 +25,7 @@ glabel func_004FF090
     /* 3FF240 004FF0C0 0E000012 */  beqz       $s0, .L004FF0FC
     /* 3FF244 004FF0C4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3FF248 004FF0C8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3FF24C 004FF0CC CEDE0C0C */  jal        func_00337B38
+    /* 3FF24C 004FF0CC CEDE0C0C */  jal        RwStreamRead
     /* 3FF250 004FF0D0 20000624 */   addiu     $a2, $zero, 0x20
     /* 3FF254 004FF0D4 09004010 */  beqz       $v0, .L004FF0FC
     /* 3FF258 004FF0D8 2D202002 */   daddu     $a0, $s1, $zero

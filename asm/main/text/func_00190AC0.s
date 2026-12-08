@@ -41,7 +41,7 @@ glabel func_00190AC0
     /* 90CB0 00190B30 25104300 */  or         $v0, $v0, $v1
     /* 90CB4 00190B34 AF0422A2 */  sb         $v0, 0x4AF($s1)
     /* 90CB8 00190B38 D4072586 */  lh         $a1, 0x7D4($s1)
-    /* 90CBC 00190B3C 4C43130C */  jal        func_004D0D30
+    /* 90CBC 00190B3C 4C43130C */  jal        RemoveFromWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
     /* 90CC0 00190B40 2D202002 */   daddu     $a0, $s1, $zero
     /* 90CC4 00190B44 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 90CC8 00190B48 D40722A6 */  sh         $v0, 0x7D4($s1)
@@ -53,7 +53,7 @@ glabel func_00190AC0
     /* 90CDC 00190B5C 887E060C */  jal        func_0019FA20
     /* 90CE0 00190B60 2D282002 */   daddu     $a1, $s1, $zero
     /* 90CE4 00190B64 2D284000 */  daddu      $a1, $v0, $zero
-    /* 90CE8 00190B68 80AE090C */  jal        func_0026BA00
+    /* 90CE8 00190B68 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 90CEC 00190B6C 02000424 */   addiu     $a0, $zero, 0x2
     /* 90CF0 00190B70 BC5E130C */  jal        func_004D7AF0
     /* 90CF4 00190B74 2D202002 */   daddu     $a0, $s1, $zero
@@ -67,7 +67,7 @@ glabel func_00190AC0
     /* 90D10 00190B90 7007248E */  lw         $a0, 0x770($s1)
     /* 90D14 00190B94 03008010 */  beqz       $a0, .L00190BA4
     /* 90D18 00190B98 00000000 */   nop
-    /* 90D1C 00190B9C 187A0A0C */  jal        func_0029E860
+    /* 90D1C 00190B9C 187A0A0C */  jal        Extinguish__5CFireFv
     /* 90D20 00190BA0 00000000 */   nop
   .L00190BA4:
     /* 90D24 00190BA4 3478060C */  jal        func_0019E0D0
@@ -110,7 +110,7 @@ glabel func_00190AC0
     /* 90DAC 00190C2C E0052426 */  addiu      $a0, $s1, 0x5E0
     /* 90DB0 00190C30 1095A524 */  addiu      $a1, $a1, %lo(func_00159510)
     /* 90DB4 00190C34 1C000624 */  addiu      $a2, $zero, 0x1C
-    /* 90DB8 00190C38 FC58150C */  jal        func_005563F0
+    /* 90DB8 00190C38 FC58150C */  jal        __destroy_arr
     /* 90DBC 00190C3C 0D000724 */   addiu     $a3, $zero, 0xD
     /* 90DC0 00190C40 B0032326 */  addiu      $v1, $s1, 0x3B0
     /* 90DC4 00190C44 0E006010 */  beqz       $v1, .L00190C80

@@ -53,7 +53,7 @@ glabel func_00890F10
     /* 3628 00890FA8 00040724 */   addiu     $a3, $zero, 0x400
     /* 362C 00890FAC 04000012 */  beqz       $s0, .L00890FC0
     /* 3630 00890FB0 00000000 */   nop
-    /* 3634 00890FB4 F806040C */  jal        func_00101BE0
+    /* 3634 00890FB4 F806040C */  jal        __dla__FPv
     /* 3638 00890FB8 C812848F */   lw        $a0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 363C 00890FBC C81280AF */  sw         $zero, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L00890FC0:

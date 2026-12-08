@@ -54,10 +54,10 @@ glabel func_0046A3D0
     /* 36A5E8 0046A468 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 36A5EC 0046A46C 86630046 */   mov.s     $f14, $f12
     /* 36A5F0 0046A470 28002CC6 */  lwc1       $f12, 0x28($s1)
-    /* 36A5F4 0046A474 203D040C */  jal        func_0010F480
+    /* 36A5F4 0046A474 203D040C */  jal        RotateY__7CMatrixFf
     /* 36A5F8 0046A478 3000A427 */   addiu     $a0, $sp, 0x30
     /* 36A5FC 0046A47C 24002CC6 */  lwc1       $f12, 0x24($s1)
-    /* 36A600 0046A480 F03C040C */  jal        func_0010F3C0
+    /* 36A600 0046A480 F03C040C */  jal        RotateX__7CMatrixFf
     /* 36A604 0046A484 3000A427 */   addiu     $a0, $sp, 0x30
     /* 36A608 0046A488 7000A427 */  addiu      $a0, $sp, 0x70
     /* 36A60C 0046A48C 1C3F040C */  jal        func_0010FC70
@@ -67,10 +67,10 @@ glabel func_0046A3D0
     /* 36A61C 0046A49C 1CBD080C */  jal        func_0022F470
     /* 36A620 0046A4A0 2D200002 */   daddu     $a0, $s0, $zero
     /* 36A624 0046A4A4 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 36A628 0046A4A8 E83A040C */  jal        func_0010EBA0
+    /* 36A628 0046A4A8 E83A040C */  jal        __dt__7CMatrixFv
     /* 36A62C 0046A4AC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36A630 0046A4B0 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 36A634 0046A4B4 E83A040C */  jal        func_0010EBA0
+    /* 36A634 0046A4B4 E83A040C */  jal        __dt__7CMatrixFv
     /* 36A638 0046A4B8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36A63C 0046A4BC 2000BFDF */  ld         $ra, 0x20($sp)
     /* 36A640 0046A4C0 1000B17B */  lq         $s1, 0x10($sp)

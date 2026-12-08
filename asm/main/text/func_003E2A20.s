@@ -22,7 +22,7 @@ glabel func_003E2A20
     /* 2E2BC4 003E2A44 07006330 */  andi       $v1, $v1, 0x7
     /* 2E2BC8 003E2A48 05006214 */  bne        $v1, $v0, .L003E2A60
     /* 2E2BCC 003E2A4C 00000000 */   nop
-    /* 2E2BD0 003E2A50 1073060C */  jal        func_0019CC40
+    /* 2E2BD0 003E2A50 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E2BD4 003E2A54 00000000 */   nop
     /* 2E2BD8 003E2A58 0C004014 */  bnez       $v0, .L003E2A8C
     /* 2E2BDC 003E2A5C 00000000 */   nop
@@ -34,7 +34,7 @@ glabel func_003E2A20
     /* 2E2BF0 003E2A70 08006214 */  bne        $v1, $v0, .L003E2A94
     /* 2E2BF4 003E2A74 00000000 */   nop
     /* 2E2BF8 003E2A78 6804908C */  lw         $s0, 0x468($a0)
-    /* 2E2BFC 003E2A7C 4C90090C */  jal        func_00264130
+    /* 2E2BFC 003E2A7C 4C90090C */  jal        FindPlayerPed__Fi
     /* 2E2C00 003E2A80 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E2C04 003E2A84 03000216 */  bne        $s0, $v0, .L003E2A94
     /* 2E2C08 003E2A88 00000000 */   nop

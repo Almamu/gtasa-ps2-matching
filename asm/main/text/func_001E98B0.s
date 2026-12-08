@@ -105,7 +105,7 @@ glabel func_001E98B0
     /* E9B84 001E9A04 0000A2FF */  sd         $v0, 0x0($sp)
     /* E9B88 001E9A08 C700A993 */  lbu        $t1, 0xC7($sp)
     /* E9B8C 001E9A0C C600AB93 */  lbu        $t3, 0xC6($sp)
-    /* E9B90 001E9A10 C8A3070C */  jal        func_001E8F20
+    /* E9B90 001E9A10 C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* E9B94 001E9A14 01000A24 */   addiu     $t2, $zero, 0x1
     /* E9B98 001E9A18 D800A497 */  lhu        $a0, 0xD8($sp)
     /* E9B9C 001E9A1C FFFF0334 */  ori        $v1, $zero, 0xFFFF

@@ -364,7 +364,7 @@ glabel func_0013B6F0
     /* 3BD94 0013BC14 9801A727 */  addiu      $a3, $sp, 0x198
     /* 3BD98 0013BC18 2D480000 */  daddu      $t1, $zero, $zero
     /* 3BD9C 0013BC1C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3BDA0 0013BC20 90FE090C */  jal        func_0027FA40
+    /* 3BDA0 0013BC20 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 3BDA4 0013BC24 2D580000 */   daddu     $t3, $zero, $zero
     /* 3BDA8 0013BC28 6F004014 */  bnez       $v0, .L0013BDE8
     /* 3BDAC 0013BC2C 00000000 */   nop

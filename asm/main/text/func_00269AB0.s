@@ -20,9 +20,9 @@ glabel func_00269AB0
     /* 169C4C 00269ACC 22008010 */  beqz       $a0, .L00269B58
     /* 169C50 00269AD0 3F4E0900 */   dsra32    $t1, $t1, 24
     /* 169C54 00269AD4 80180500 */  sll        $v1, $a1, 2
-    /* 169C58 00269AD8 7000063C */  lui        $a2, %hi(D_00702000)
+    /* 169C58 00269AD8 7000063C */  lui        $a2, %hi(ms_RadarTrace__6CRadar)
     /* 169C5C 00269ADC 21386500 */  addu       $a3, $v1, $a1
-    /* 169C60 00269AE0 0020C624 */  addiu      $a2, $a2, %lo(D_00702000)
+    /* 169C60 00269AE0 0020C624 */  addiu      $a2, $a2, %lo(ms_RadarTrace__6CRadar)
     /* 169C64 00269AE4 C0380700 */  sll        $a3, $a3, 3
     /* 169C68 00269AE8 03000324 */  addiu      $v1, $zero, 0x3
     /* 169C6C 00269AEC 2138C700 */  addu       $a3, $a2, $a3
@@ -61,8 +61,8 @@ glabel func_00269AB0
     /* 169CE0 00269B60 2D400000 */  daddu      $t0, $zero, $zero
     /* 169CE4 00269B64 2D380000 */  daddu      $a3, $zero, $zero
     /* 169CE8 00269B68 3F861000 */  dsra32     $s0, $s0, 24
-    /* 169CEC 00269B6C 7000063C */  lui        $a2, %hi(D_00701E80)
-    /* 169CF0 00269B70 801EC624 */  addiu      $a2, $a2, %lo(D_00701E80)
+    /* 169CEC 00269B6C 7000063C */  lui        $a2, %hi(MapLegendList__6CRadar)
+    /* 169CF0 00269B70 801EC624 */  addiu      $a2, $a2, %lo(MapLegendList__6CRadar)
   .L00269B74:
     /* 169CF4 00269B74 FFFFE330 */  andi       $v1, $a3, 0xFFFF
     /* 169CF8 00269B78 40180300 */  sll        $v1, $v1, 1
@@ -78,22 +78,22 @@ glabel func_00269AB0
     /* 169D1C 00269B9C 00000000 */   nop
     /* 169D20 00269BA0 38000015 */  bnez       $t0, .L00269C84
     /* 169D24 00269BA4 00000000 */   nop
-    /* 169D28 00269BA8 58088697 */  lhu        $a2, %gp_rel(D_0066BA48)($gp)
-    /* 169D2C 00269BAC 7000033C */  lui        $v1, %hi(D_00701E80)
+    /* 169D28 00269BA8 58088697 */  lhu        $a2, %gp_rel(MapLegendCounter__6CRadar)($gp)
+    /* 169D2C 00269BAC 7000033C */  lui        $v1, %hi(MapLegendList__6CRadar)
     /* 169D30 00269BB0 3C3E0900 */  dsll32     $a3, $t1, 24
-    /* 169D34 00269BB4 801E6324 */  addiu      $v1, $v1, %lo(D_00701E80)
+    /* 169D34 00269BB4 801E6324 */  addiu      $v1, $v1, %lo(MapLegendList__6CRadar)
     /* 169D38 00269BB8 3F3E0700 */  dsra32     $a3, $a3, 24
     /* 169D3C 00269BBC 40300600 */  sll        $a2, $a2, 1
     /* 169D40 00269BC0 21186600 */  addu       $v1, $v1, $a2
     /* 169D44 00269BC4 000067A4 */  sh         $a3, 0x0($v1)
-    /* 169D48 00269BC8 58088397 */  lhu        $v1, %gp_rel(D_0066BA48)($gp)
+    /* 169D48 00269BC8 58088397 */  lhu        $v1, %gp_rel(MapLegendCounter__6CRadar)($gp)
     /* 169D4C 00269BCC 01006324 */  addiu      $v1, $v1, 0x1
     /* 169D50 00269BD0 2C008010 */  beqz       $a0, .L00269C84
-    /* 169D54 00269BD4 580883A7 */   sh        $v1, %gp_rel(D_0066BA48)($gp)
+    /* 169D54 00269BD4 580883A7 */   sh        $v1, %gp_rel(MapLegendCounter__6CRadar)($gp)
     /* 169D58 00269BD8 80180500 */  sll        $v1, $a1, 2
-    /* 169D5C 00269BDC 7000023C */  lui        $v0, %hi(D_00702000)
+    /* 169D5C 00269BDC 7000023C */  lui        $v0, %hi(ms_RadarTrace__6CRadar)
     /* 169D60 00269BE0 21186500 */  addu       $v1, $v1, $a1
-    /* 169D64 00269BE4 00204224 */  addiu      $v0, $v0, %lo(D_00702000)
+    /* 169D64 00269BE4 00204224 */  addiu      $v0, $v0, %lo(ms_RadarTrace__6CRadar)
     /* 169D68 00269BE8 C0180300 */  sll        $v1, $v1, 3
     /* 169D6C 00269BEC 21104300 */  addu       $v0, $v0, $v1
     /* 169D70 00269BF0 0000448C */  lw         $a0, 0x0($v0)
@@ -114,8 +114,8 @@ glabel func_00269AB0
     /* 169DAC 00269C2C 2C00A793 */  lbu        $a3, 0x2C($sp)
     /* 169DB0 00269C30 23181000 */  negu       $v1, $s0
     /* 169DB4 00269C34 80400300 */  sll        $t0, $v1, 2
-    /* 169DB8 00269C38 7000033C */  lui        $v1, %hi(D_00701FE0)
-    /* 169DBC 00269C3C E01F6324 */  addiu      $v1, $v1, %lo(D_00701FE0)
+    /* 169DB8 00269C38 7000033C */  lui        $v1, %hi(ArrowBlipColour__6CRadar)
+    /* 169DBC 00269C3C E01F6324 */  addiu      $v1, $v1, %lo(ArrowBlipColour__6CRadar)
     /* 169DC0 00269C40 21306800 */  addu       $a2, $v1, $t0
     /* 169DC4 00269C44 7000033C */  lui        $v1, %hi(D_00701FE1)
     /* 169DC8 00269C48 0000C7A0 */  sb         $a3, 0x0($a2)

@@ -31,7 +31,7 @@ glabel func_0051A8D0
     /* 41AA94 0051A914 2D280000 */  daddu      $a1, $zero, $zero
     /* 41AA98 0051A918 F80C0D0C */  jal        func_003433E0
     /* 41AA9C 0051A91C 01000624 */   addiu     $a2, $zero, 0x1
-    /* 41AAA0 0051A920 D240150C */  jal        func_00550348
+    /* 41AAA0 0051A920 D240150C */  jal        rand
     /* 41AAA4 0051A924 8400A2AF */   sw        $v0, 0x84($sp)
     /* 41AAA8 0051A928 3C100200 */  dsll32     $v0, $v0, 0
     /* 41AAAC 0051A92C 7000A327 */  addiu      $v1, $sp, 0x70

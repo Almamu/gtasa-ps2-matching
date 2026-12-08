@@ -136,7 +136,7 @@ glabel func_0021AA90
     /* 11ADF8 0021AC78 C0100200 */  sll        $v0, $v0, 3
     /* 11ADFC 0021AC7C 21104202 */  addu       $v0, $s2, $v0
     /* 11AE00 0021AC80 04034524 */  addiu      $a1, $v0, 0x304
-    /* 11AE04 0021AC84 1840040C */  jal        func_00110060
+    /* 11AE04 0021AC84 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 11AE08 0021AC88 28034624 */   addiu     $a2, $v0, 0x328
     /* 11AE0C 0021AC8C 5000A1C7 */  lwc1       $f1, 0x50($sp)
     /* 11AE10 0021AC90 2D200002 */  daddu      $a0, $s0, $zero

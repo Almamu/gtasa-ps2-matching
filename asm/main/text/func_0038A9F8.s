@@ -30,7 +30,7 @@ glabel func_0038A9F8
     /* 28ABBC 0038AA3C 7001BFFF */  sd         $ra, 0x170($sp)
     /* 28ABC0 0038AA40 B0C9828F */  lw         $v0, %gp_rel(D_00667BA0)($gp)
     /* 28ABC4 0038AA44 0400048E */  lw         $a0, 0x4($s0)
-    /* 28ABC8 0038AA48 4CFE0C0C */  jal        func_0033F930
+    /* 28ABC8 0038AA48 4CFE0C0C */  jal        RwFrameGetLTM
     /* 28ABCC 0038AA4C 21A00202 */   addu      $s4, $s0, $v0
     /* 28ABD0 0038AA50 1001A327 */  addiu      $v1, $sp, 0x110
     /* 28ABD4 0038AA54 2001A427 */  addiu      $a0, $sp, 0x120

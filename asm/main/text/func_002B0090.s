@@ -13,7 +13,7 @@ glabel func_002B0090
     /* 1B0210 002B0090 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1B0214 002B0094 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1B0218 002B0098 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1B021C 002B009C A8018393 */  lbu        $v1, %gp_rel(D_0066B398)($gp)
+    /* 1B021C 002B009C A8018393 */  lbu        $v1, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)
     /* 1B0220 002B00A0 9B006014 */  bnez       $v1, .L002B0310
     /* 1B0224 002B00A4 7000013C */   lui       $at, %hi(D_006FFA77)
     /* 1B0228 002B00A8 77FA2390 */  lbu        $v1, %lo(D_006FFA77)($at)
@@ -102,14 +102,14 @@ glabel func_002B0090
     /* 1B0368 002B01E8 D823090C */  jal        func_00248F60
     /* 1B036C 002B01EC 00000000 */   nop
     /* 1B0370 002B01F0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1B0374 002B01F4 4C90090C */  jal        func_00264130
+    /* 1B0374 002B01F4 4C90090C */  jal        FindPlayerPed__Fi
     /* 1B0378 002B01F8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1B037C 002B01FC 2D200002 */  daddu      $a0, $s0, $zero
     /* 1B0380 002B0200 6C2A090C */  jal        func_0024A9B0
     /* 1B0384 002B0204 2D284000 */   daddu     $a1, $v0, $zero
     /* 1B0388 002B0208 0A004010 */  beqz       $v0, .L002B0234
     /* 1B038C 002B020C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1B0390 002B0210 B48F090C */  jal        func_00263ED0
+    /* 1B0390 002B0210 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1B0394 002B0214 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B0398 002B0218 04004014 */  bnez       $v0, .L002B022C
     /* 1B039C 002B021C 00000000 */   nop
@@ -155,14 +155,14 @@ glabel func_002B0090
   .L002B02A4:
     /* 1B0424 002B02A4 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
     /* 1B0428 002B02A8 19006014 */  bnez       $v1, .L002B0310
-    /* 1B042C 002B02AC 7C00013C */   lui       $at, %hi(D_007C2990)
-    /* 1B0430 002B02B0 90292290 */  lbu        $v0, %lo(D_007C2990)($at)
+    /* 1B042C 002B02AC 7C00013C */   lui       $at, %hi(m_BigMessage__4CHud)
+    /* 1B0430 002B02B0 90292290 */  lbu        $v0, %lo(m_BigMessage__4CHud)($at)
     /* 1B0434 002B02B4 09004014 */  bnez       $v0, .L002B02DC
     /* 1B0438 002B02B8 00000000 */   nop
-    /* 1B043C 002B02BC 54178293 */  lbu        $v0, %gp_rel(D_0066C944)($gp)
+    /* 1B043C 002B02BC 54178293 */  lbu        $v0, %gp_rel(num_menus_in_use__11CMenuSystem)($gp)
     /* 1B0440 002B02C0 04004010 */  beqz       $v0, .L002B02D4
     /* 1B0444 002B02C4 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1B0448 002B02C8 38B1140C */  jal        func_0052C4E0
+    /* 1B0448 002B02C8 38B1140C */  jal        Process__11CMenuSystemFSc
     /* 1B044C 002B02CC 9DFF0424 */   addiu     $a0, $zero, -0x63
     /* 1B0450 002B02D0 01000424 */  addiu      $a0, $zero, 0x1
   .L002B02D4:

@@ -19,7 +19,7 @@ glabel func_0043CC70
     /* 33CE08 0043CC88 01004230 */  andi       $v0, $v0, 0x1
     /* 33CE0C 0043CC8C 03004010 */  beqz       $v0, .L0043CC9C
     /* 33CE10 0043CC90 2D20A000 */   daddu     $a0, $a1, $zero
-    /* 33CE14 0043CC94 6073060C */  jal        func_0019CD80
+    /* 33CE14 0043CC94 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 33CE18 0043CC98 00000000 */   nop
   .L0043CC9C:
     /* 33CE1C 0043CC9C 0000BFDF */  ld         $ra, 0x0($sp)

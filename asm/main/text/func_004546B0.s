@@ -132,7 +132,7 @@ glabel func_004546B0
     /* 3549EC 0045486C 3000468E */  lw         $a2, 0x30($s2)
     /* 3549F0 00454870 BC170200 */  dsll32     $v0, $v0, 30
     /* 3549F4 00454874 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 3549F8 00454878 CC50110C */  jal        func_00454330
+    /* 3549F8 00454878 CC50110C */  jal        GetSubTaskType__27CTaskComplexFollowNodeRouteFibRC11CPointRoute
     /* 3549FC 0045487C 2B280200 */   sltu      $a1, $zero, $v0
     /* 354A00 00454880 4C004392 */  lbu        $v1, 0x4C($s2)
     /* 354A04 00454884 3C1F0300 */  dsll32     $v1, $v1, 28
@@ -159,7 +159,7 @@ glabel func_004546B0
     /* 354A50 004548D0 3000468E */  lw         $a2, 0x30($s2)
     /* 354A54 004548D4 BC170200 */  dsll32     $v0, $v0, 30
     /* 354A58 004548D8 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 354A5C 004548DC CC50110C */  jal        func_00454330
+    /* 354A5C 004548DC CC50110C */  jal        GetSubTaskType__27CTaskComplexFollowNodeRouteFibRC11CPointRoute
     /* 354A60 004548E0 2B280200 */   sltu      $a1, $zero, $v0
     /* 354A64 004548E4 4C004392 */  lbu        $v1, 0x4C($s2)
     /* 354A68 004548E8 3C1F0300 */  dsll32     $v1, $v1, 28
@@ -196,7 +196,7 @@ glabel func_004546B0
     /* 354AD8 00454958 2D282002 */  daddu      $a1, $s1, $zero
     /* 354ADC 0045495C 24004EC6 */  lwc1       $f14, 0x24($s2)
     /* 354AE0 00454960 0C004626 */  addiu      $a2, $s2, 0xC
-    /* 354AE4 00454964 B44F110C */  jal        func_00453ED0
+    /* 354AE4 00454964 B44F110C */  jal        SetTarget__27CTaskComplexFollowNodeRouteFPC4CPedRC7CVectorfffb
     /* 354AE8 00454968 01000724 */   addiu     $a3, $zero, 0x1
     /* 354AEC 0045496C 0000598E */  lw         $t9, 0x0($s2)
     /* 354AF0 00454970 2D282002 */  daddu      $a1, $s1, $zero
@@ -220,7 +220,7 @@ glabel func_004546B0
     /* 354B34 004549B4 3000468E */  lw         $a2, 0x30($s2)
     /* 354B38 004549B8 BC170200 */  dsll32     $v0, $v0, 30
     /* 354B3C 004549BC FE170200 */  dsrl32     $v0, $v0, 31
-    /* 354B40 004549C0 CC50110C */  jal        func_00454330
+    /* 354B40 004549C0 CC50110C */  jal        GetSubTaskType__27CTaskComplexFollowNodeRouteFibRC11CPointRoute
     /* 354B44 004549C4 2B280200 */   sltu      $a1, $zero, $v0
     /* 354B48 004549C8 4C004392 */  lbu        $v1, 0x4C($s2)
     /* 354B4C 004549CC 3C1F0300 */  dsll32     $v1, $v1, 28

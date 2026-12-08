@@ -16,7 +16,7 @@ glabel func_0039F4E0
     /* 29F66C 0039F4EC 2000B27F */  sq         $s2, 0x20($sp)
     /* 29F670 0039F4F0 1000B17F */  sq         $s1, 0x10($sp)
     /* 29F674 0039F4F4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 29F678 0039F4F8 2412858F */  lw         $a1, %gp_rel(D_0066C414)($gp)
+    /* 29F678 0039F4F8 2412858F */  lw         $a1, %gp_rel(ms_pColPool__9CColStore)($gp)
     /* 29F67C 0039F4FC 0400A38C */  lw         $v1, 0x4($a1)
     /* 29F680 0039F500 21186400 */  addu       $v1, $v1, $a0
     /* 29F684 0039F504 00006390 */  lbu        $v1, 0x0($v1)
@@ -39,9 +39,9 @@ glabel func_0039F4E0
     /* 29F6C0 0039F540 24004386 */  lh         $v1, 0x24($s2)
     /* 29F6C4 0039F544 2A087100 */  slt        $at, $v1, $s1
     /* 29F6C8 0039F548 1B002014 */  bnez       $at, .L0039F5B8
-    /* 29F6CC 0039F54C 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* 29F6CC 0039F54C 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 29F6D0 0039F550 80201100 */  sll        $a0, $s1, 2
-    /* 29F6D4 0039F554 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 29F6D4 0039F554 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 29F6D8 0039F558 21806400 */  addu       $s0, $v1, $a0
     /* 29F6DC 0039F55C 00000000 */  nop
   .L0039F560:
@@ -58,7 +58,7 @@ glabel func_0039F4E0
     /* 29F708 0039F588 28008390 */  lbu        $v1, 0x28($a0)
     /* 29F70C 0039F58C 04006316 */  bne        $s3, $v1, .L0039F5A0
     /* 29F710 0039F590 00000000 */   nop
-    /* 29F714 0039F594 B0B0040C */  jal        func_0012C2C0
+    /* 29F714 0039F594 B0B0040C */  jal        RemoveCollisionVolumes__9CColModelFv
     /* 29F718 0039F598 00000000 */   nop
     /* 29F71C 0039F59C 00000000 */  nop
   .L0039F5A0:

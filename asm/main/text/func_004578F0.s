@@ -43,12 +43,12 @@ glabel func_004578F0
     /* 357ADC 0045795C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 357AE0 00457960 140020E6 */  swc1       $f0, 0x14($s1)
     /* 357AE4 00457964 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 357AE8 00457968 AC5F110C */  jal        func_00457EB0
+    /* 357AE8 00457968 AC5F110C */  jal        ComputeDetourTarget__39CTaskComplexAvoidOtherPedWhileWanderingFRC4CPed
     /* 357AEC 0045796C 180020E6 */   swc1      $f0, 0x18($s1)
     /* 357AF0 00457970 FF004230 */  andi       $v0, $v0, 0xFF
     /* 357AF4 00457974 0C004014 */  bnez       $v0, .L004579A8
     /* 357AF8 00457978 2D202002 */   daddu     $a0, $s1, $zero
-    /* 357AFC 0045797C E45D110C */  jal        func_00457790
+    /* 357AFC 0045797C E45D110C */  jal        QuitIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 357B00 00457980 2D280002 */   daddu     $a1, $s0, $zero
     /* 357B04 00457984 B0040592 */  lbu        $a1, 0x4B0($s0)
     /* 357B08 00457988 01000230 */  andi       $v0, $zero, 0x1
@@ -69,9 +69,9 @@ glabel func_004578F0
     /* 357B40 004579C0 A4F20F0C */  jal        func_003FCA90
     /* 357B44 004579C4 B00402A2 */   sb        $v0, 0x4B0($s0)
     /* 357B48 004579C8 08004010 */  beqz       $v0, .L004579EC
-    /* 357B4C 004579CC 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 357B4C 004579CC 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 357B50 004579D0 5800258E */  lw         $a1, 0x58($s1)
-    /* 357B54 004579D4 F0122CC4 */  lwc1       $f12, %lo(D_006512F0)($at)
+    /* 357B54 004579D4 F0122CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 357B58 004579D8 2D204000 */  daddu      $a0, $v0, $zero
     /* 357B5C 004579DC 28002626 */  addiu      $a2, $s1, 0x28
     /* 357B60 004579E0 2D380000 */  daddu      $a3, $zero, $zero

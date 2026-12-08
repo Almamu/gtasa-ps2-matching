@@ -30,7 +30,7 @@ glabel func_00374680
     /* 274844 003746C4 C84BC624 */  addiu      $a2, $a2, %lo(func_00374BC8)
     /* 274848 003746C8 E04BE724 */  addiu      $a3, $a3, %lo(func_00374BE0)
     /* 27484C 003746CC 16010524 */  addiu      $a1, $zero, 0x116
-    /* 274850 003746D0 36E70D0C */  jal        func_00379CD8
+    /* 274850 003746D0 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 274854 003746D4 04000424 */   addiu     $a0, $zero, 0x4
     /* 274858 003746D8 3700053C */  lui        $a1, %hi(func_003742A0)
     /* 27485C 003746DC 3700063C */  lui        $a2, %hi(func_00374E20)

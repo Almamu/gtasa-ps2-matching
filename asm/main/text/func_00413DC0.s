@@ -52,13 +52,13 @@ glabel func_00413DC0
     /* 313FD4 00413E54 00608244 */  mtc1       $v0, $f12
     /* 313FD8 00413E58 2D280000 */  daddu      $a1, $zero, $zero
     /* 313FDC 00413E5C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 313FE0 00413E60 F062100C */  jal        func_00418BC0
+    /* 313FE0 00413E60 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 313FE4 00413E64 2D380000 */   daddu     $a3, $zero, $zero
     /* 313FE8 00413E68 2D280002 */  daddu      $a1, $s0, $zero
-    /* 313FEC 00413E6C 2C63100C */  jal        func_00418CB0
+    /* 313FEC 00413E6C 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 313FF0 00413E70 3000A427 */   addiu     $a0, $sp, 0x30
     /* 313FF4 00413E74 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 313FF8 00413E78 1463100C */  jal        func_00418C50
+    /* 313FF8 00413E78 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 313FFC 00413E7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 314000 00413E80 3000238E */  lw         $v1, 0x30($s1)
     /* 314004 00413E84 FFFF0224 */  addiu      $v0, $zero, -0x1

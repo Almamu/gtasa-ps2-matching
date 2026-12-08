@@ -45,7 +45,7 @@ glabel func_001BE140
     /* BE340 001BE1C0 66667034 */  ori        $s0, $v1, (0xBF666666 & 0xFFFF)
     /* BE344 001BE1C4 A040163C */  lui        $s6, (0x40A00000 >> 16)
     /* BE348 001BE1C8 4C3F033C */  lui        $v1, (0x3F4CCCCD >> 16)
-    /* BE34C 001BE1CC 7B000A3C */  lui        $t2, %hi(D_007A8880)
+    /* BE34C 001BE1CC 7B000A3C */  lui        $t2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* BE350 001BE1D0 CDCC7234 */  ori        $s2, $v1, (0x3F4CCCCD & 0xFFFF)
     /* BE354 001BE1D4 02000D24 */  addiu      $t5, $zero, 0x2
     /* BE358 001BE1D8 14000824 */  addiu      $t0, $zero, 0x14
@@ -55,7 +55,7 @@ glabel func_001BE140
     /* BE368 001BE1E8 18000564 */  daddiu     $a1, $zero, 0x18
     /* BE36C 001BE1EC 07FF0324 */  addiu      $v1, $zero, -0xF9
     /* BE370 001BE1F0 0C000624 */  addiu      $a2, $zero, 0xC
-    /* BE374 001BE1F4 80884A25 */  addiu      $t2, $t2, %lo(D_007A8880)
+    /* BE374 001BE1F4 80884A25 */  addiu      $t2, $t2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* BE378 001BE1F8 05000924 */  addiu      $t1, $zero, 0x5
     /* BE37C 001BE1FC 03000C24 */  addiu      $t4, $zero, 0x3
     /* BE380 001BE200 09000E24 */  addiu      $t6, $zero, 0x9

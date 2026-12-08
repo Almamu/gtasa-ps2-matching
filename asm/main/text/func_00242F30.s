@@ -29,9 +29,9 @@ glabel func_00242F30
     /* 1430EC 00242F6C 0200222A */  slti       $v0, $s1, 0x2
     /* 1430F0 00242F70 F9FF4014 */  bnez       $v0, .L00242F58
     /* 1430F4 00242F74 BC011026 */   addiu     $s0, $s0, 0x1BC
-    /* 1430F8 00242F78 7C00043C */  lui        $a0, %hi(D_007BA880)
+    /* 1430F8 00242F78 7C00043C */  lui        $a0, %hi(ZonesVisited__9CTheZones)
     /* 1430FC 00242F7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 143100 00242F80 80A88424 */  addiu      $a0, $a0, %lo(D_007BA880)
+    /* 143100 00242F80 80A88424 */  addiu      $a0, $a0, %lo(ZonesVisited__9CTheZones)
     /* 143104 00242F84 00000000 */  nop
   .L00242F88:
     /* 143108 00242F88 2D280000 */  daddu      $a1, $zero, $zero
@@ -50,9 +50,9 @@ glabel func_00242F30
     /* 143138 00242FB8 0A00C228 */  slti       $v0, $a2, 0xA
     /* 14313C 00242FBC F2FF4014 */  bnez       $v0, .L00242F88
     /* 143140 00242FC0 0A008424 */   addiu     $a0, $a0, 0xA
-    /* 143144 00242FC4 185C0C0C */  jal        func_00317060
+    /* 143144 00242FC4 185C0C0C */  jal        UndoBuildingSwaps__11CTheScriptsFv
     /* 143148 00242FC8 00000000 */   nop
-    /* 14314C 00242FCC 345C0C0C */  jal        func_003170D0
+    /* 14314C 00242FCC 345C0C0C */  jal        UndoEntityInvisibilitySettings__11CTheScriptsFv
     /* 143150 00242FD0 00000000 */   nop
     /* 143154 00242FD4 8500043C */  lui        $a0, %hi(D_00851600)
     /* 143158 00242FD8 1CA8120C */  jal        func_004AA070
@@ -92,7 +92,7 @@ glabel func_00242F30
     /* 1431E0 00243060 006F0A0C */  jal        func_0029BC00
     /* 1431E4 00243064 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 1431E8 00243068 8400043C */  lui        $a0, %hi(D_00840760)
-    /* 1431EC 0024306C A013120C */  jal        func_00484E80
+    /* 1431EC 0024306C A013120C */  jal        Reset__4Fx_cFv
     /* 1431F0 00243070 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
     /* 1431F4 00243074 8500043C */  lui        $a0, %hi(D_0084CC60)
     /* 1431F8 00243078 608B120C */  jal        func_004A2D80
@@ -103,9 +103,9 @@ glabel func_00242F30
     /* 14320C 0024308C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 143210 00243090 84E9130C */  jal        func_004FA610
     /* 143214 00243094 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
-    /* 143218 00243098 A84D0A0C */  jal        func_002936A0
+    /* 143218 00243098 A84D0A0C */  jal        ResetZonesRevealed__9CTheZonesFv
     /* 14321C 0024309C 00000000 */   nop
-    /* 143220 002430A0 44EC120C */  jal        func_004BB110
+    /* 143220 002430A0 44EC120C */  jal        ShutdownForRestart__17CEntryExitManagerFv
     /* 143224 002430A4 00000000 */   nop
     /* 143228 002430A8 D0C5130C */  jal        ShutdownForRestart__9CShoppingFv
     /* 14322C 002430AC 00000000 */   nop

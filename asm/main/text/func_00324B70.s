@@ -181,7 +181,7 @@ glabel func_00324B70
     /* 224F78 00324DF8 24108200 */  and        $v0, $a0, $v0
     /* 224F7C 00324DFC 25104300 */  or         $v0, $v0, $v1
     /* 224F80 00324E00 4300A2A0 */  sb         $v0, 0x43($a1)
-    /* 224F84 00324E04 1073060C */  jal        func_0019CC40
+    /* 224F84 00324E04 1073060C */  jal        IsPlayer__4CPedCFv
     /* 224F88 00324E08 6804248E */   lw        $a0, 0x468($s1)
     /* 224F8C 00324E0C 06004014 */  bnez       $v0, .L00324E28
     /* 224F90 00324E10 00000000 */   nop
@@ -191,7 +191,7 @@ glabel func_00324B70
     /* 224FA0 00324E20 79006014 */  bnez       $v1, .L00325008
     /* 224FA4 00324E24 00000000 */   nop
   .L00324E28:
-    /* 224FA8 00324E28 1073060C */  jal        func_0019CC40
+    /* 224FA8 00324E28 1073060C */  jal        IsPlayer__4CPedCFv
     /* 224FAC 00324E2C 6804248E */   lw        $a0, 0x468($s1)
     /* 224FB0 00324E30 07004010 */  beqz       $v0, .L00324E50
     /* 224FB4 00324E34 00000000 */   nop
@@ -223,7 +223,7 @@ glabel func_00324B70
     /* 225018 00324E98 00000000 */   nop
     /* 22501C 00324E9C 00000000 */  nop
   .L00324EA0:
-    /* 225020 00324EA0 1073060C */  jal        func_0019CC40
+    /* 225020 00324EA0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 225024 00324EA4 6804248E */   lw        $a0, 0x468($s1)
     /* 225028 00324EA8 57004014 */  bnez       $v0, .L00325008
     /* 22502C 00324EAC 00000000 */   nop
@@ -232,7 +232,7 @@ glabel func_00324B70
     /* 225038 00324EB8 2D282002 */  daddu      $a1, $s1, $zero
     /* 22503C 00324EBC 35000624 */  addiu      $a2, $zero, 0x35
     /* 225040 00324EC0 03000724 */  addiu      $a3, $zero, 0x3
-    /* 225044 00324EC4 84860F0C */  jal        func_003E1A10
+    /* 225044 00324EC4 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 225048 00324EC8 2D400000 */   daddu     $t0, $zero, $zero
     /* 22504C 00324ECC 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 225050 00324ED0 4001A427 */  addiu      $a0, $sp, 0x140
@@ -332,7 +332,7 @@ glabel func_00324B70
     /* 2251B0 00325030 24108200 */  and        $v0, $a0, $v0
     /* 2251B4 00325034 25104300 */  or         $v0, $v0, $v1
     /* 2251B8 00325038 4300A2A0 */  sb         $v0, 0x43($a1)
-    /* 2251BC 0032503C 1073060C */  jal        func_0019CC40
+    /* 2251BC 0032503C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2251C0 00325040 6C04C48C */   lw        $a0, 0x46C($a2)
     /* 2251C4 00325044 08004010 */  beqz       $v0, .L00325068
     /* 2251C8 00325048 80181000 */   sll       $v1, $s0, 2
@@ -346,7 +346,7 @@ glabel func_00324B70
   .L00325068:
     /* 2251E8 00325068 80101000 */  sll        $v0, $s0, 2
     /* 2251EC 0032506C 21105100 */  addu       $v0, $v0, $s1
-    /* 2251F0 00325070 1073060C */  jal        func_0019CC40
+    /* 2251F0 00325070 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2251F4 00325074 6C04448C */   lw        $a0, 0x46C($v0)
     /* 2251F8 00325078 07004014 */  bnez       $v0, .L00325098
     /* 2251FC 0032507C 00000000 */   nop
@@ -380,7 +380,7 @@ glabel func_00324B70
   .L003250E8:
     /* 225268 003250E8 80101000 */  sll        $v0, $s0, 2
     /* 22526C 003250EC 21105100 */  addu       $v0, $v0, $s1
-    /* 225270 003250F0 1073060C */  jal        func_0019CC40
+    /* 225270 003250F0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 225274 003250F4 6C04448C */   lw        $a0, 0x46C($v0)
     /* 225278 003250F8 4D004014 */  bnez       $v0, .L00325230
     /* 22527C 003250FC 00000000 */   nop
@@ -389,7 +389,7 @@ glabel func_00324B70
     /* 225288 00325108 2D282002 */  daddu      $a1, $s1, $zero
     /* 22528C 0032510C 35000624 */  addiu      $a2, $zero, 0x35
     /* 225290 00325110 03000724 */  addiu      $a3, $zero, 0x3
-    /* 225294 00325114 84860F0C */  jal        func_003E1A10
+    /* 225294 00325114 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 225298 00325118 2D400000 */   daddu     $t0, $zero, $zero
     /* 22529C 0032511C 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2252A0 00325120 9000A427 */  addiu      $a0, $sp, 0x90

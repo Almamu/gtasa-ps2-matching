@@ -150,7 +150,7 @@ glabel func_0040B0F0
     /* 30B470 0040B2F0 00608344 */  mtc1       $v1, $f12
     /* 30B474 0040B2F4 2D280000 */  daddu      $a1, $zero, $zero
     /* 30B478 0040B2F8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 30B47C 0040B2FC F062100C */  jal        func_00418BC0
+    /* 30B47C 0040B2FC F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 30B480 0040B300 2D380000 */   daddu     $a3, $zero, $zero
     /* 30B484 0040B304 2D804000 */  daddu      $s0, $v0, $zero
   .L0040B308:
@@ -201,7 +201,7 @@ glabel func_0040B0F0
     /* 30B528 0040B3A8 00000000 */   nop
   .L0040B3AC:
     /* 30B52C 0040B3AC 1000508E */  lw         $s0, 0x10($s2)
-    /* 30B530 0040B3B0 4C90090C */  jal        func_00264130
+    /* 30B530 0040B3B0 4C90090C */  jal        FindPlayerPed__Fi
     /* 30B534 0040B3B4 2D200000 */   daddu     $a0, $zero, $zero
     /* 30B538 0040B3B8 0D000216 */  bne        $s0, $v0, .L0040B3F0
     /* 30B53C 0040B3BC 2D200002 */   daddu     $a0, $s0, $zero
@@ -212,7 +212,7 @@ glabel func_0040B0F0
     /* 30B550 0040B3D0 2D300000 */  daddu      $a2, $zero, $zero
     /* 30B554 0040B3D4 2D380000 */  daddu      $a3, $zero, $zero
     /* 30B558 0040B3D8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 30B55C 0040B3DC 48B00B0C */  jal        func_002EC120
+    /* 30B55C 0040B3DC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30B560 0040B3E0 2D480000 */   daddu     $t1, $zero, $zero
     /* 30B564 0040B3E4 18000010 */  b          .L0040B448
     /* 30B568 0040B3E8 00000000 */   nop
@@ -224,10 +224,10 @@ glabel func_0040B0F0
     /* 30B57C 0040B3FC 00000000 */   nop
     /* 30B580 0040B400 D057120C */  jal        func_00495F40
     /* 30B584 0040B404 1000448E */   lw        $a0, 0x10($s2)
-    /* 30B588 0040B408 503A120C */  jal        func_0048E940
+    /* 30B588 0040B408 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 30B58C 0040B40C 08004424 */   addiu     $a0, $v0, 0x8
     /* 30B590 0040B410 2D804000 */  daddu      $s0, $v0, $zero
-    /* 30B594 0040B414 4C90090C */  jal        func_00264130
+    /* 30B594 0040B414 4C90090C */  jal        FindPlayerPed__Fi
     /* 30B598 0040B418 2D200000 */   daddu     $a0, $zero, $zero
     /* 30B59C 0040B41C 0A000212 */  beq        $s0, $v0, .L0040B448
     /* 30B5A0 0040B420 00000000 */   nop
@@ -239,10 +239,10 @@ glabel func_0040B0F0
     /* 30B5B4 0040B434 2D300000 */  daddu      $a2, $zero, $zero
     /* 30B5B8 0040B438 2D380000 */  daddu      $a3, $zero, $zero
     /* 30B5BC 0040B43C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 30B5C0 0040B440 48B00B0C */  jal        func_002EC120
+    /* 30B5C0 0040B440 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30B5C4 0040B444 2D480000 */   daddu     $t1, $zero, $zero
   .L0040B448:
-    /* 30B5C8 0040B448 D240150C */  jal        func_00550348
+    /* 30B5C8 0040B448 D240150C */  jal        rand
     /* 30B5CC 0040B44C 00000000 */   nop
     /* 30B5D0 0040B450 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 30B5D4 0040B454 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -276,10 +276,10 @@ glabel func_0040B0F0
     /* 30B63C 0040B4BC 00608244 */  mtc1       $v0, $f12
     /* 30B640 0040B4C0 2D280000 */  daddu      $a1, $zero, $zero
     /* 30B644 0040B4C4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 30B648 0040B4C8 F062100C */  jal        func_00418BC0
+    /* 30B648 0040B4C8 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 30B64C 0040B4CC 2D380000 */   daddu     $a3, $zero, $zero
     /* 30B650 0040B4D0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 30B654 0040B4D4 2C63100C */  jal        func_00418CB0
+    /* 30B654 0040B4D4 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 30B658 0040B4D8 4000A427 */   addiu     $a0, $sp, 0x40
     /* 30B65C 0040B4DC 0C004392 */  lbu        $v1, 0xC($s2)
     /* 30B660 0040B4E0 BC160300 */  dsll32     $v0, $v1, 26
@@ -328,7 +328,7 @@ glabel func_0040B0F0
   .L0040B584:
     /* 30B704 0040B584 4000A427 */  addiu      $a0, $sp, 0x40
   .L0040B588:
-    /* 30B708 0040B588 1463100C */  jal        func_00418C50
+    /* 30B708 0040B588 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 30B70C 0040B58C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 30B710 0040B590 0D000010 */  b          .L0040B5C8
     /* 30B714 0040B594 00000000 */   nop

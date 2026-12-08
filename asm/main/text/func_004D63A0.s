@@ -19,7 +19,7 @@ glabel func_004D63A0
     /* 3D6538 004D63B8 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3D653C 004D63BC 2D300002 */  daddu      $a2, $s0, $zero
     /* 3D6540 004D63C0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3D6544 004D63C4 CEDE0C0C */  jal        func_00337B38
+    /* 3D6544 004D63C4 CEDE0C0C */  jal        RwStreamRead
     /* 3D6548 004D63C8 0070053C */   lui       $a1, (0x70000000 >> 16)
     /* 3D654C 004D63CC D4AF040C */  jal        func_0012BF50
     /* 3D6550 004D63D0 30000424 */   addiu     $a0, $zero, 0x30

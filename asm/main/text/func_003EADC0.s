@@ -23,7 +23,7 @@ glabel func_003EADC0
     /* 2EAF68 003EADE8 03000010 */  b          .L003EADF8
     /* 2EAF6C 003EADEC 2D100000 */   daddu     $v0, $zero, $zero
   .L003EADF0:
-    /* 2EAF70 003EADF0 9877060C */  jal        func_0019DE60
+    /* 2EAF70 003EADF0 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EAF74 003EADF4 00000000 */   nop
   .L003EADF8:
     /* 2EAF78 003EADF8 1000BFDF */  ld         $ra, 0x10($sp)

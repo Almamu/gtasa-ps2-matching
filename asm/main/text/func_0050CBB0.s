@@ -17,8 +17,8 @@ glabel func_0050CBB0
     /* 40CD40 0050CBC0 2D908000 */  daddu      $s2, $a0, $zero
     /* 40CD44 0050CBC4 0000B07F */  sq         $s0, 0x0($sp)
     /* 40CD48 0050CBC8 2D880000 */  daddu      $s1, $zero, $zero
-    /* 40CD4C 0050CBCC 8600103C */  lui        $s0, %hi(D_00864840)
-    /* 40CD50 0050CBD0 40481026 */  addiu      $s0, $s0, %lo(D_00864840)
+    /* 40CD4C 0050CBCC 8600103C */  lui        $s0, %hi(m_aPoints__6CCover)
+    /* 40CD50 0050CBD0 40481026 */  addiu      $s0, $s0, %lo(m_aPoints__6CCover)
     /* 40CD54 0050CBD4 00000000 */  nop
   .L0050CBD8:
     /* 40CD58 0050CBD8 00000382 */  lb         $v1, 0x0($s0)
@@ -36,9 +36,9 @@ glabel func_0050CBB0
   .L0050CC08:
     /* 40CD88 0050CC08 000000A2 */  sb         $zero, 0x0($s0)
     /* 40CD8C 0050CC0C 100000AE */  sw         $zero, 0x10($s0)
-    /* 40CD90 0050CC10 D815838F */  lw         $v1, %gp_rel(D_0066C7C8)($gp)
+    /* 40CD90 0050CC10 D815838F */  lw         $v1, %gp_rel(m_NumPoints__6CCover)($gp)
     /* 40CD94 0050CC14 FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 40CD98 0050CC18 D81583AF */  sw         $v1, %gp_rel(D_0066C7C8)($gp)
+    /* 40CD98 0050CC18 D81583AF */  sw         $v1, %gp_rel(m_NumPoints__6CCover)($gp)
     /* 40CD9C 0050CC1C 00000000 */  nop
   .L0050CC20:
     /* 40CDA0 0050CC20 01003126 */  addiu      $s1, $s1, 0x1

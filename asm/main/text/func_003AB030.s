@@ -15,8 +15,8 @@ glabel func_003AB030
     /* 2AB1B8 003AB038 1000B17F */  sq         $s1, 0x10($sp)
     /* 2AB1BC 003AB03C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2AB1C0 003AB040 2D880000 */  daddu      $s1, $zero, $zero
-    /* 2AB1C4 003AB044 8300103C */  lui        $s0, %hi(D_0082B460)
-    /* 2AB1C8 003AB048 60B41026 */  addiu      $s0, $s0, %lo(D_0082B460)
+    /* 2AB1C4 003AB044 8300103C */  lui        $s0, %hi(aRopes__6CRopes)
+    /* 2AB1C8 003AB048 60B41026 */  addiu      $s0, $s0, %lo(aRopes__6CRopes)
     /* 2AB1CC 003AB04C 00000000 */  nop
   .L003AB050:
     /* 2AB1D0 003AB050 25030392 */  lbu        $v1, 0x325($s0)

@@ -73,7 +73,7 @@ glabel func_00452B60
     /* 352DC8 00452C48 5000A427 */  addiu      $a0, $sp, 0x50
     /* 352DCC 00452C4C 2D286002 */  daddu      $a1, $s3, $zero
     /* 352DD0 00452C50 21105000 */  addu       $v0, $v0, $s0
-    /* 352DD4 00452C54 604D110C */  jal        func_00453580
+    /* 352DD4 00452C54 604D110C */  jal        GetNextWaypoint__28CTaskComplexFollowPointRouteFP4CPed
     /* 352DD8 00452C58 04005024 */   addiu     $s0, $v0, 0x4
     /* 352DDC 00452C5C 040003C6 */  lwc1       $f3, 0x4($s0)
     /* 352DE0 00452C60 7800A227 */  addiu      $v0, $sp, 0x78

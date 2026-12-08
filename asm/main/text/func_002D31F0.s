@@ -16,8 +16,8 @@ glabel func_002D31F0
     /* 1D337C 002D31FC 07002010 */  beqz       $at, .L002D321C
     /* 1D3380 002D3200 0000BFFF */   sd        $ra, 0x0($sp)
     /* 1D3384 002D3204 80180200 */  sll        $v1, $v0, 2
-    /* 1D3388 002D3208 8000023C */  lui        $v0, %hi(D_00802260)
-    /* 1D338C 002D320C 60224224 */  addiu      $v0, $v0, %lo(D_00802260)
+    /* 1D3388 002D3208 8000023C */  lui        $v0, %hi(StatTypesFloat__6CStats)
+    /* 1D338C 002D320C 60224224 */  addiu      $v0, $v0, %lo(StatTypesFloat__6CStats)
     /* 1D3390 002D3210 21104300 */  addu       $v0, $v0, $v1
     /* 1D3394 002D3214 07000010 */  b          .L002D3234
     /* 1D3398 002D3218 000041C4 */   lwc1      $f1, 0x0($v0)
@@ -40,11 +40,11 @@ glabel func_002D31F0
     /* 1D33D4 002D3254 00000000 */   nop
     /* 1D33D8 002D3258 00008544 */  mtc1       $a1, $f0
     /* 1D33DC 002D325C 80180200 */  sll        $v1, $v0, 2
-    /* 1D33E0 002D3260 8000023C */  lui        $v0, %hi(D_00802260)
+    /* 1D33E0 002D3260 8000023C */  lui        $v0, %hi(StatTypesFloat__6CStats)
     /* 1D33E4 002D3264 20008046 */  cvt.s.w    $f0, $f0
-    /* 1D33E8 002D3268 60224224 */  addiu      $v0, $v0, %lo(D_00802260)
+    /* 1D33E8 002D3268 60224224 */  addiu      $v0, $v0, %lo(StatTypesFloat__6CStats)
     /* 1D33EC 002D326C 21104300 */  addu       $v0, $v0, $v1
-    /* 1D33F0 002D3270 B05A0B0C */  jal        func_002D6AC0
+    /* 1D33F0 002D3270 B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D33F4 002D3274 000040E4 */   swc1      $f0, 0x0($v0)
     /* 1D33F8 002D3278 3A000010 */  b          .L002D3364
     /* 1D33FC 002D327C 0000BFDF */   ld        $ra, 0x0($sp)
@@ -60,7 +60,7 @@ glabel func_002D31F0
     /* 1D3420 002D32A0 00000000 */  nop
     /* 1D3424 002D32A4 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 1D3428 002D32A8 3F1C0300 */  dsra32     $v1, $v1, 16
-    /* 1D342C 002D32AC B05A0B0C */  jal        func_002D6AC0
+    /* 1D342C 002D32AC B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D3430 002D32B0 000043AC */   sw        $v1, 0x0($v0)
     /* 1D3434 002D32B4 2A000010 */  b          .L002D3360
     /* 1D3438 002D32B8 00000000 */   nop
@@ -69,8 +69,8 @@ glabel func_002D31F0
     /* 1D3440 002D32C0 07002010 */  beqz       $at, .L002D32E0
     /* 1D3444 002D32C4 80180200 */   sll       $v1, $v0, 2
     /* 1D3448 002D32C8 80180200 */  sll        $v1, $v0, 2
-    /* 1D344C 002D32CC 8000023C */  lui        $v0, %hi(D_00802260)
-    /* 1D3450 002D32D0 60224224 */  addiu      $v0, $v0, %lo(D_00802260)
+    /* 1D344C 002D32CC 8000023C */  lui        $v0, %hi(StatTypesFloat__6CStats)
+    /* 1D3450 002D32D0 60224224 */  addiu      $v0, $v0, %lo(StatTypesFloat__6CStats)
     /* 1D3454 002D32D4 21104300 */  addu       $v0, $v0, $v1
     /* 1D3458 002D32D8 06000010 */  b          .L002D32F4
     /* 1D345C 002D32DC 000041C4 */   lwc1      $f1, 0x0($v0)
@@ -90,10 +90,10 @@ glabel func_002D31F0
     /* 1D348C 002D330C 52004128 */  slti       $at, $v0, 0x52
     /* 1D3490 002D3310 08002010 */  beqz       $at, .L002D3334
     /* 1D3494 002D3314 80180200 */   sll       $v1, $v0, 2
-    /* 1D3498 002D3318 8000023C */  lui        $v0, %hi(D_00802260)
-    /* 1D349C 002D331C 60224224 */  addiu      $v0, $v0, %lo(D_00802260)
+    /* 1D3498 002D3318 8000023C */  lui        $v0, %hi(StatTypesFloat__6CStats)
+    /* 1D349C 002D331C 60224224 */  addiu      $v0, $v0, %lo(StatTypesFloat__6CStats)
     /* 1D34A0 002D3320 21104300 */  addu       $v0, $v0, $v1
-    /* 1D34A4 002D3324 B05A0B0C */  jal        func_002D6AC0
+    /* 1D34A4 002D3324 B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D34A8 002D3328 000040E4 */   swc1      $f0, 0x0($v0)
     /* 1D34AC 002D332C 0C000010 */  b          .L002D3360
     /* 1D34B0 002D3330 00000000 */   nop
@@ -107,7 +107,7 @@ glabel func_002D31F0
     /* 1D34CC 002D334C 00000000 */  nop
     /* 1D34D0 002D3350 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 1D34D4 002D3354 3F1C0300 */  dsra32     $v1, $v1, 16
-    /* 1D34D8 002D3358 B05A0B0C */  jal        func_002D6AC0
+    /* 1D34D8 002D3358 B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D34DC 002D335C 000043AC */   sw        $v1, 0x0($v0)
   .L002D3360:
     /* 1D34E0 002D3360 0000BFDF */  ld         $ra, 0x0($sp)

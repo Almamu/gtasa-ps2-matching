@@ -90,7 +90,7 @@ glabel func_00470140
   .L0047025C:
     /* 3703DC 0047025C 0C0053AE */  sw         $s3, 0xC($s2)
     /* 3703E0 00470260 0C00448E */  lw         $a0, 0xC($s2)
-    /* 3703E4 00470264 74AE0B0C */  jal        func_002EB9D0
+    /* 3703E4 00470264 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3703E8 00470268 0C004526 */   addiu     $a1, $s2, 0xC
     /* 3703EC 0047026C 06000010 */  b          .L00470288
     /* 3703F0 00470270 05000224 */   addiu     $v0, $zero, 0x5
@@ -116,7 +116,7 @@ glabel func_00470140
     /* 370430 004702B0 08004010 */  beqz       $v0, .L004702D4
     /* 370434 004702B4 00000000 */   nop
     /* 370438 004702B8 B404648C */  lw         $a0, 0x4B4($v1)
-    /* 37043C 004702BC E404120C */  jal        func_00481390
+    /* 37043C 004702BC E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 370440 004702C0 51040524 */   addiu     $a1, $zero, 0x451
     /* 370444 004702C4 03004010 */  beqz       $v0, .L004702D4
     /* 370448 004702C8 2D204000 */   daddu     $a0, $v0, $zero

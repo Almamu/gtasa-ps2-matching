@@ -29,7 +29,7 @@ glabel func_004AA480
     /* 3AA638 004AA4B8 1000048E */  lw         $a0, 0x10($s0)
     /* 3AA63C 004AA4BC 0C008010 */  beqz       $a0, .L004AA4F0
     /* 3AA640 004AA4C0 2D288002 */   daddu     $a1, $s4, $zero
-    /* 3AA644 004AA4C4 7095120C */  jal        func_004A55C0
+    /* 3AA644 004AA4C4 7095120C */  jal        GetFurnitureEntity__10Interior_cFP7CEntity
     /* 3AA648 004AA4C8 00000000 */   nop
     /* 3AA64C 004AA4CC 08004010 */  beqz       $v0, .L004AA4F0
     /* 3AA650 004AA4D0 80181100 */   sll       $v1, $s1, 2

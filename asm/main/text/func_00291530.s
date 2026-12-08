@@ -15,8 +15,8 @@ glabel func_00291530
     /* 1916B8 00291538 2000B27F */  sq         $s2, 0x20($sp)
     /* 1916BC 0029153C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1916C0 00291540 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1916C4 00291544 280A81C7 */  lwc1       $f1, %gp_rel(D_0066BC18)($gp)
-    /* 1916C8 00291548 140A80C7 */  lwc1       $f0, %gp_rel(D_0066BC04)($gp)
+    /* 1916C4 00291544 280A81C7 */  lwc1       $f1, %gp_rel(gVehicleDistanceFromCamera)($gp)
+    /* 1916C8 00291548 140A80C7 */  lwc1       $f0, %gp_rel(ms_bigVehicleLod0Dist__18CVisibilityPlugins)($gp)
     /* 1916CC 0029154C 34080046 */  c.lt.s     $f1, $f0
     /* 1916D0 00291550 43000045 */  bc1f       .L00291660
     /* 1916D4 00291554 2D888000 */   daddu     $s1, $a0, $zero
@@ -24,23 +24,23 @@ glabel func_00291530
     /* 1916DC 0029155C 34080046 */  c.lt.s     $f1, $f0
     /* 1916E0 00291560 07000045 */  bc1f       .L00291580
     /* 1916E4 00291564 00000000 */   nop
-    /* 1916E8 00291568 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 1916E8 00291568 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 1916EC 0029156C 21182202 */  addu       $v1, $s1, $v0
     /* 1916F0 00291570 02006294 */  lhu        $v0, 0x2($v1)
     /* 1916F4 00291574 FFDF4230 */  andi       $v0, $v0, 0xDFFF
     /* 1916F8 00291578 07000010 */  b          .L00291598
     /* 1916FC 0029157C 020062A4 */   sh        $v0, 0x2($v1)
   .L00291580:
-    /* 191700 00291580 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 191700 00291580 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 191704 00291584 21182202 */  addu       $v1, $s1, $v0
     /* 191708 00291588 02006294 */  lhu        $v0, 0x2($v1)
     /* 19170C 0029158C 00204234 */  ori        $v0, $v0, 0x2000
     /* 191710 00291590 020062A4 */  sh         $v0, 0x2($v1)
     /* 191714 00291594 00000000 */  nop
   .L00291598:
-    /* 191718 00291598 20BB828F */  lw         $v0, %gp_rel(D_00666D10)($gp)
+    /* 191718 00291598 20BB828F */  lw         $v0, %gp_rel(ms_atomicPluginOffset__18CVisibilityPlugins)($gp)
     /* 19171C 0029159C 3C00238E */  lw         $v1, 0x3C($s1)
-    /* 191720 002915A0 280A81C7 */  lwc1       $f1, %gp_rel(D_0066BC18)($gp)
+    /* 191720 002915A0 280A81C7 */  lwc1       $f1, %gp_rel(gVehicleDistanceFromCamera)($gp)
     /* 191724 002915A4 200A80C7 */  lwc1       $f0, %gp_rel(D_0066BC10)($gp)
     /* 191728 002915A8 21102202 */  addu       $v0, $s1, $v0
     /* 19172C 002915AC 02005294 */  lhu        $s2, 0x2($v0)
@@ -58,14 +58,14 @@ glabel func_00291530
     /* 19175C 002915DC 34080046 */  c.lt.s     $f1, $f0
     /* 191760 002915E0 1D000045 */  bc1f       .L00291658
     /* 191764 002915E4 00000000 */   nop
-    /* 191768 002915E8 4CFE0C0C */  jal        func_0033F930
+    /* 191768 002915E8 4CFE0C0C */  jal        RwFrameGetLTM
     /* 19176C 002915EC 0400248E */   lw        $a0, 0x4($s1)
     /* 191770 002915F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 191774 002915F4 4CFE0C0C */  jal        func_0033F930
+    /* 191774 002915F4 4CFE0C0C */  jal        RwFrameGetLTM
     /* 191778 002915F8 2D804000 */   daddu     $s0, $v0, $zero
     /* 19177C 002915FC 2D200002 */  daddu      $a0, $s0, $zero
     /* 191780 00291600 2D284000 */  daddu      $a1, $v0, $zero
-    /* 191784 00291604 B0430A0C */  jal        func_00290EC0
+    /* 191784 00291604 B0430A0C */  jal        GetDotProductWithCameraVector__18CVisibilityPluginsFP11RwMatrixTagP11RwMatrixTagUi
     /* 191788 00291608 2D304002 */   daddu     $a2, $s2, $zero
     /* 19178C 0029160C 00088044 */  mtc1       $zero, $f1
     /* 191790 00291610 00000000 */  nop
@@ -76,7 +76,7 @@ glabel func_00291530
     /* 1917A4 00291624 82000046 */   mul.s     $f2, $f0, $f0
     /* 1917A8 00291628 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 1917AC 0029162C CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    /* 1917B0 00291630 280A80C7 */  lwc1       $f0, %gp_rel(D_0066BC18)($gp)
+    /* 1917B0 00291630 280A80C7 */  lwc1       $f0, %gp_rel(gVehicleDistanceFromCamera)($gp)
     /* 1917B4 00291634 00088244 */  mtc1       $v0, $f1
     /* 1917B8 00291638 00000000 */  nop
     /* 1917BC 0029163C 02080046 */  mul.s      $f0, $f1, $f0
@@ -88,7 +88,7 @@ glabel func_00291530
     /* 1917D0 00291650 05000010 */  b          .L00291668
     /* 1917D4 00291654 2D102002 */   daddu     $v0, $s1, $zero
   .L00291658:
-    /* 1917D8 00291658 5EE40D0C */  jal        func_00379178
+    /* 1917D8 00291658 5EE40D0C */  jal        AtomicDefaultRenderCallBack
     /* 1917DC 0029165C 2D202002 */   daddu     $a0, $s1, $zero
   .L00291660:
     /* 1917E0 00291660 2D102002 */  daddu      $v0, $s1, $zero

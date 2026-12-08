@@ -33,8 +33,8 @@ glabel func_0011B4F0
     /* 1B6C0 0011B540 7048220C */  jal        func_8921C0
     /* 1B6C4 0011B544 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B6C8 0011B548 22008486 */  lh         $a0, 0x22($s4)
-    /* 1B6CC 0011B54C 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 1B6D0 0011B550 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1B6CC 0011B54C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1B6D0 0011B550 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1B6D4 0011B554 80200400 */  sll        $a0, $a0, 2
     /* 1B6D8 0011B558 21186400 */  addu       $v1, $v1, $a0
     /* 1B6DC 0011B55C 0000638C */  lw         $v1, 0x0($v1)
@@ -91,7 +91,7 @@ glabel func_0011B4F0
     /* 1B7A8 0011B628 000062DC */  ld         $v0, 0x0($v1)
     /* 1B7AC 0011B62C 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 1B7B0 0011B630 0000A2FC */  sd         $v0, 0x0($a1)
-    /* 1B7B4 0011B634 2ED50C0C */  jal        func_003354B8
+    /* 1B7B4 0011B634 2ED50C0C */  jal        RwMatrixRotate
     /* 1B7B8 0011B638 0800A0E4 */   swc1      $f0, 0x8($a1)
     /* 1B7BC 0011B63C 0000A2C6 */  lwc1       $f2, 0x0($s5)
     /* 1B7C0 0011B640 5402A1C7 */  lwc1       $f1, 0x254($sp)
@@ -110,7 +110,7 @@ glabel func_0011B4F0
     /* 1B7F4 0011B674 00000000 */  nop
   .L0011B678:
     /* 1B7F8 0011B678 1400848E */  lw         $a0, 0x14($s4)
-    /* 1B7FC 0011B67C D83E040C */  jal        func_0010FB60
+    /* 1B7FC 0011B67C D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1B800 0011B680 F001A527 */   addiu     $a1, $sp, 0x1F0
     /* 1B804 0011B684 A001B527 */  addiu      $s5, $sp, 0x1A0
     /* 1B808 0011B688 3002A527 */  addiu      $a1, $sp, 0x230
@@ -147,7 +147,7 @@ glabel func_0011B4F0
     /* 1B884 0011B704 A002A527 */  addiu      $a1, $sp, 0x2A0
     /* 1B888 0011B708 02000624 */  addiu      $a2, $zero, 0x2
     /* 1B88C 0011B70C A402A0AF */  sw         $zero, 0x2A4($sp)
-    /* 1B890 0011B710 D8D30C0C */  jal        func_00334F60
+    /* 1B890 0011B710 D8D30C0C */  jal        RwMatrixTranslate
     /* 1B894 0011B714 A802A0AF */   sw        $zero, 0x2A8($sp)
     /* 1B898 0011B718 E001B2A3 */  sb         $s2, 0x1E0($sp)
     /* 1B89C 0011B71C E401A0AF */  sw         $zero, 0x1E4($sp)
@@ -161,7 +161,7 @@ glabel func_0011B4F0
     /* 1B8BC 0011B73C 04008426 */   addiu     $a0, $s4, 0x4
   .L0011B740:
     /* 1B8C0 0011B740 1400848E */  lw         $a0, 0x14($s4)
-    /* 1B8C4 0011B744 D83E040C */  jal        func_0010FB60
+    /* 1B8C4 0011B744 D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1B8C8 0011B748 5001A527 */   addiu     $a1, $sp, 0x150
     /* 1B8CC 0011B74C 1001A427 */  addiu      $a0, $sp, 0x110
     /* 1B8D0 0011B750 EAD20C0C */  jal        func_00334BA8

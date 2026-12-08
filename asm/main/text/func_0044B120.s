@@ -23,7 +23,7 @@ glabel func_0044B120
     /* 34B2C8 0044B148 2D202002 */   daddu     $a0, $s1, $zero
     /* 34B2CC 0044B14C FC00248E */  lw         $a0, 0xFC($s1)
     /* 34B2D0 0044B150 2D804000 */  daddu      $s0, $v0, $zero
-    /* 34B2D4 0044B154 1014160C */  jal        func_00585040
+    /* 34B2D4 0044B154 1014160C */  jal        ComputeEntityDirs__20CPedGeometryAnalyserFRC7CEntityP7CVector
     /* 34B2D8 0044B158 8000A527 */   addiu     $a1, $sp, 0x80
     /* 34B2DC 0044B15C 40181000 */  sll        $v1, $s0, 1
     /* 34B2E0 0044B160 02000224 */  addiu      $v0, $zero, 0x2
@@ -198,7 +198,7 @@ glabel func_0044B120
     /* 34B550 0044B3D0 0800248E */  lw         $a0, 0x8($s1)
     /* 34B554 0044B3D4 04008010 */  beqz       $a0, .L0044B3E8
     /* 34B558 0044B3D8 08002526 */   addiu     $a1, $s1, 0x8
-    /* 34B55C 0044B3DC 74AE0B0C */  jal        func_002EB9D0
+    /* 34B55C 0044B3DC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 34B560 0044B3E0 00000000 */   nop
     /* 34B564 0044B3E4 00000000 */  nop
   .L0044B3E8:

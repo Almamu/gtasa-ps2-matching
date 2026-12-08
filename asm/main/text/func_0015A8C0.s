@@ -44,7 +44,7 @@ glabel func_0015A8C0
     /* 5AAB0 0015A930 6804048E */  lw         $a0, 0x468($s0)
     /* 5AAB4 0015A934 16008010 */  beqz       $a0, .L0015A990
     /* 5AAB8 0015A938 00000000 */   nop
-    /* 5AABC 0015A93C 1073060C */  jal        func_0019CC40
+    /* 5AABC 0015A93C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 5AAC0 0015A940 00000000 */   nop
     /* 5AAC4 0015A944 0A004010 */  beqz       $v0, .L0015A970
     /* 5AAC8 0015A948 00000000 */   nop

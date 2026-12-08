@@ -46,9 +46,9 @@ glabel func_0017D210
     /* 7D40C 0017D28C 22008786 */  lh         $a3, 0x22($s4)
     /* 7D410 0017D290 40101300 */  sll        $v0, $s3, 1
     /* 7D414 0017D294 01004524 */  addiu      $a1, $v0, 0x1
-    /* 7D418 0017D298 7B00063C */  lui        $a2, %hi(D_007A8880)
+    /* 7D418 0017D298 7B00063C */  lui        $a2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 7D41C 0017D29C 40200500 */  sll        $a0, $a1, 1
-    /* 7D420 0017D2A0 8088C624 */  addiu      $a2, $a2, %lo(D_007A8880)
+    /* 7D420 0017D2A0 8088C624 */  addiu      $a2, $a2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 7D424 0017D2A4 21208500 */  addu       $a0, $a0, $a1
     /* 7D428 0017D2A8 1001A327 */  addiu      $v1, $sp, 0x110
     /* 7D42C 0017D2AC 80280400 */  sll        $a1, $a0, 2
@@ -124,7 +124,7 @@ glabel func_0017D210
     /* 7D530 0017D3B0 01080046 */  sub.s      $f0, $f1, $f0
     /* 7D534 0017D3B4 F800A4E7 */  swc1       $f4, 0xF8($sp)
     /* 7D538 0017D3B8 F400A2E7 */  swc1       $f2, 0xF4($sp)
-    /* 7D53C 0017D3BC 0041040C */  jal        func_00110400
+    /* 7D53C 0017D3BC 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 7D540 0017D3C0 F000A0E7 */   swc1      $f0, 0xF0($sp)
     /* 7D544 0017D3C4 46050046 */  mov.s      $f21, $f0
     /* 7D548 0017D3C8 FF002332 */  andi       $v1, $s1, 0xFF
@@ -172,7 +172,7 @@ glabel func_0017D210
     /* 7D5F0 0017D470 07006214 */  bne        $v1, $v0, .L0017D490
     /* 7D5F4 0017D474 003F023C */   lui       $v0, (0x3F000000 >> 16)
     /* 7D5F8 0017D478 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 7D5FC 0017D47C B48F090C */  jal        func_00263ED0
+    /* 7D5FC 0017D47C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 7D600 0017D480 2D280000 */   daddu     $a1, $zero, $zero
     /* 7D604 0017D484 60008212 */  beq        $s4, $v0, .L0017D608
     /* 7D608 0017D488 00000000 */   nop
@@ -275,7 +275,7 @@ glabel func_0017D210
     /* 7D774 0017D5F4 86A30046 */  mov.s      $f14, $f20
     /* 7D778 0017D5F8 80000924 */  addiu      $t1, $zero, 0x80
     /* 7D77C 0017D5FC 0001AA27 */  addiu      $t2, $sp, 0x100
-    /* 7D780 0017D600 1C650A0C */  jal        func_00299470
+    /* 7D780 0017D600 1C650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
     /* 7D784 0017D604 420B0046 */   mul.s     $f13, $f1, $f0
   .L0017D608:
     /* 7D788 0017D608 2D100000 */  daddu      $v0, $zero, $zero

@@ -50,9 +50,9 @@ glabel func_0057DEE0
     /* 47E0F4 0057DF74 00000000 */   nop
   .L0057DF78:
     /* 47E0F8 0057DF78 D8006596 */  lhu        $a1, 0xD8($s3)
-    /* 47E0FC 0057DF7C 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47E0FC 0057DF7C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47E100 0057DF80 E05F150C */  jal        func_00557F80
-    /* 47E104 0057DF84 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47E104 0057DF84 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47E108 0057DF88 69004010 */  beqz       $v0, .L0057E130
     /* 47E10C 0057DF8C 00000000 */   nop
     /* 47E110 0057DF90 0400638E */  lw         $v1, 0x4($s3)
@@ -89,9 +89,9 @@ glabel func_0057DEE0
     /* 47E184 0057E004 00000000 */  nop
   .L0057E008:
     /* 47E188 0057E008 D8006596 */  lhu        $a1, 0xD8($s3)
-    /* 47E18C 0057E00C 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47E18C 0057E00C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47E190 0057E010 E05F150C */  jal        func_00557F80
-    /* 47E194 0057E014 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 47E194 0057E014 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47E198 0057E018 45004010 */  beqz       $v0, .L0057E130
     /* 47E19C 0057E01C 00000000 */   nop
     /* 47E1A0 0057E020 0400638E */  lw         $v1, 0x4($s3)
@@ -154,14 +154,14 @@ glabel func_0057DEE0
     /* 47E270 0057E0F0 0F000010 */  b          .L0057E130
     /* 47E274 0057E0F4 00000000 */   nop
   .L0057E0F8:
-    /* 47E278 0057E0F8 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 47E278 0057E0F8 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 47E27C 0057E0FC 1C0074E6 */  swc1       $f20, 0x1C($s3)
     /* 47E280 0057E100 04000224 */  addiu      $v0, $zero, 0x4
     /* 47E284 0057E104 240075E6 */  swc1       $f21, 0x24($s3)
     /* 47E288 0057E108 08006526 */  addiu      $a1, $s3, 0x8
     /* 47E28C 0057E10C 5E0062A6 */  sh         $v0, 0x5E($s3)
     /* 47E290 0057E110 E0B0150C */  jal        func_0056C380
-    /* 47E294 0057E114 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 47E294 0057E114 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47E298 0057E118 05000010 */  b          .L0057E130
     /* 47E29C 0057E11C 000002A6 */   sh        $v0, 0x0($s0)
   .L0057E120:

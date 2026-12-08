@@ -17,13 +17,13 @@ glabel func_004F2A20
     /* 3F2BB0 004F2A30 1000B17F */  sq         $s1, 0x10($sp)
     /* 3F2BB4 004F2A34 2D888000 */  daddu      $s1, $a0, $zero
     /* 3F2BB8 004F2A38 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3F2BBC 004F2A3C B48F090C */  jal        func_00263ED0
+    /* 3F2BBC 004F2A3C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 3F2BC0 004F2A40 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3F2BC4 004F2A44 22004684 */  lh         $a2, 0x22($v0)
     /* 3F2BC8 004F2A48 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3F2BCC 004F2A4C 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 3F2BCC 004F2A4C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3F2BD0 004F2A50 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3F2BD4 004F2A54 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3F2BD4 004F2A54 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3F2BD8 004F2A58 80101100 */  sll        $v0, $s1, 2
     /* 3F2BDC 004F2A5C 21106200 */  addu       $v0, $v1, $v0
     /* 3F2BE0 004F2A60 0000518C */  lw         $s1, 0x0($v0)

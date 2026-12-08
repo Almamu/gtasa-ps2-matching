@@ -69,7 +69,7 @@ glabel func_00492240
     /* 392494 00492314 8000A627 */  addiu      $a2, $sp, 0x80
     /* 392498 00492318 0C00A726 */  addiu      $a3, $s5, 0xC
     /* 39249C 0049231C FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3924A0 00492320 7440120C */  jal        func_004901D0
+    /* 3924A0 00492320 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 3924A4 00492324 2D480000 */   daddu     $t1, $zero, $zero
     /* 3924A8 00492328 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 3924AC 0049232C B800A427 */  addiu      $a0, $sp, 0xB8

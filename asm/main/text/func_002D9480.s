@@ -43,9 +43,9 @@ glabel func_002D9480
   .L002D94F4:
     /* 1D9674 002D94F4 2A085002 */  slt        $at, $s2, $s0
     /* 1D9678 002D94F8 33002010 */  beqz       $at, .L002D95C8
-    /* 1D967C 002D94FC 8000023C */   lui       $v0, %hi(D_00803270)
+    /* 1D967C 002D94FC 8000023C */   lui       $v0, %hi(aPickUps__8CPickups)
     /* 1D9680 002D9500 40191200 */  sll        $v1, $s2, 5
-    /* 1D9684 002D9504 70324224 */  addiu      $v0, $v0, %lo(D_00803270)
+    /* 1D9684 002D9504 70324224 */  addiu      $v0, $v0, %lo(aPickUps__8CPickups)
     /* 1D9688 002D9508 21884300 */  addu       $s1, $v0, $v1
     /* 1D968C 002D950C 00000000 */  nop
   .L002D9510:
@@ -90,7 +90,7 @@ glabel func_002D9480
     /* 1D9724 002D95A4 0400228E */  lw         $v0, 0x4($s1)
     /* 1D9728 002D95A8 03004010 */  beqz       $v0, .L002D95B8
     /* 1D972C 002D95AC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1D9730 002D95B0 1C710B0C */  jal        func_002DC470
+    /* 1D9730 002D95B0 1C710B0C */  jal        GetRidOfObjects__7CPickupFv
     /* 1D9734 002D95B4 00000000 */   nop
   .L002D95B8:
     /* 1D9738 002D95B8 01005226 */  addiu      $s2, $s2, 0x1
@@ -184,9 +184,9 @@ glabel func_002D9480
     /* 1D9878 002D96F8 21886400 */  addu       $s1, $v1, $a0
     /* 1D987C 002D96FC 2A081102 */  slt        $at, $s0, $s1
     /* 1D9880 002D9700 3F002010 */  beqz       $at, .L002D9800
-    /* 1D9884 002D9704 8000033C */   lui       $v1, %hi(D_00803270)
+    /* 1D9884 002D9704 8000033C */   lui       $v1, %hi(aPickUps__8CPickups)
     /* 1D9888 002D9708 40211000 */  sll        $a0, $s0, 5
-    /* 1D988C 002D970C 70326324 */  addiu      $v1, $v1, %lo(D_00803270)
+    /* 1D988C 002D970C 70326324 */  addiu      $v1, $v1, %lo(aPickUps__8CPickups)
     /* 1D9890 002D9710 21906400 */  addu       $s2, $v1, $a0
     /* 1D9894 002D9714 00000000 */  nop
   .L002D9718:
@@ -200,11 +200,11 @@ glabel func_002D9480
     /* 1D98B4 002D9734 00000000 */   nop
     /* 1D98B8 002D9738 13008012 */  beqz       $s4, .L002D9788
     /* 1D98BC 002D973C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1D98C0 002D9740 4C90090C */  jal        func_00264130
+    /* 1D98C0 002D9740 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D98C4 002D9744 00000000 */   nop
     /* 1D98C8 002D9748 2DA84000 */  daddu      $s5, $v0, $zero
     /* 1D98CC 002D974C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1D98D0 002D9750 B48F090C */  jal        func_00263ED0
+    /* 1D98D0 002D9750 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1D98D4 002D9754 2D280000 */   daddu     $a1, $zero, $zero
     /* 1D98D8 002D9758 84098793 */  lbu        $a3, %gp_rel(D_0066BB74)($gp)
     /* 1D98DC 002D975C 2D28A002 */  daddu      $a1, $s5, $zero
@@ -213,7 +213,7 @@ glabel func_002D9480
     /* 1D98E8 002D9768 2D304000 */   daddu     $a2, $v0, $zero
     /* 1D98EC 002D976C 06004010 */  beqz       $v0, .L002D9788
     /* 1D98F0 002D9770 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1D98F4 002D9774 B87F0B0C */  jal        func_002DFEE0
+    /* 1D98F4 002D9774 B87F0B0C */  jal        AddToCollectedPickupsArray__8CPickupsFi
     /* 1D98F8 002D9778 00000000 */   nop
     /* 1D98FC 002D977C 1C000010 */  b          .L002D97F0
     /* 1D9900 002D9780 00000000 */   nop
@@ -229,11 +229,11 @@ glabel func_002D9480
     /* 1D9924 002D97A4 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1D9928 002D97A8 11006010 */  beqz       $v1, .L002D97F0
     /* 1D992C 002D97AC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1D9930 002D97B0 4C90090C */  jal        func_00264130
+    /* 1D9930 002D97B0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D9934 002D97B4 00000000 */   nop
     /* 1D9938 002D97B8 2DA84000 */  daddu      $s5, $v0, $zero
     /* 1D993C 002D97BC 01000424 */  addiu      $a0, $zero, 0x1
-    /* 1D9940 002D97C0 B48F090C */  jal        func_00263ED0
+    /* 1D9940 002D97C0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1D9944 002D97C4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1D9948 002D97C8 2D28A002 */  daddu      $a1, $s5, $zero
     /* 1D994C 002D97CC 2D204002 */  daddu      $a0, $s2, $zero
@@ -242,7 +242,7 @@ glabel func_002D9480
     /* 1D9958 002D97D8 01000724 */   addiu     $a3, $zero, 0x1
     /* 1D995C 002D97DC 04004010 */  beqz       $v0, .L002D97F0
     /* 1D9960 002D97E0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1D9964 002D97E4 B87F0B0C */  jal        func_002DFEE0
+    /* 1D9964 002D97E4 B87F0B0C */  jal        AddToCollectedPickupsArray__8CPickupsFi
     /* 1D9968 002D97E8 00000000 */   nop
     /* 1D996C 002D97EC 00000000 */  nop
   .L002D97F0:

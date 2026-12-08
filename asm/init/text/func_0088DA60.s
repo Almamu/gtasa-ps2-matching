@@ -213,7 +213,7 @@ glabel func_0088DA60
     /* 3CC 0088DD4C CC00A68F */  lw         $a2, 0xCC($sp)
     /* 3D0 0088DD50 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 3D4 0088DD54 40EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A130)
-    /* 3D8 0088DD58 0444150C */  jal        func_00551010
+    /* 3D8 0088DD58 0444150C */  jal        sprintf
     /* 3DC 0088DD5C 2D382002 */   daddu     $a3, $s1, $zero
     /* 3E0 0088DD60 1000228E */  lw         $v0, 0x10($s1)
     /* 3E4 0088DD64 FF074224 */  addiu      $v0, $v0, 0x7FF

@@ -11,10 +11,10 @@ nonmatching func_002945A0, 0x1C0
 
 glabel func_002945A0
     /* 194720 002945A0 7B00013C */  lui        $at, %hi(D_007B7916)
-    /* 194724 002945A4 7B00063C */  lui        $a2, %hi(D_007B7900)
+    /* 194724 002945A4 7B00063C */  lui        $a2, %hi(NavigationZoneArray__9CTheZones)
     /* 194728 002945A8 16792A84 */  lh         $t2, %lo(D_007B7916)($at)
-    /* 19472C 002945AC 0079C624 */  addiu      $a2, $a2, %lo(D_007B7900)
-    /* 194730 002945B0 340A8297 */  lhu        $v0, %gp_rel(D_0066BC24)($gp)
+    /* 19472C 002945AC 0079C624 */  addiu      $a2, $a2, %lo(NavigationZoneArray__9CTheZones)
+    /* 194730 002945B0 340A8297 */  lhu        $v0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 194734 002945B4 01000364 */  daddiu     $v1, $zero, 0x1
     /* 194738 002945B8 7B00013C */  lui        $at, %hi(D_007B7910)
     /* 19473C 002945BC 10792984 */  lh         $t1, %lo(D_007B7910)($at)
@@ -113,8 +113,8 @@ glabel func_002945A0
     /* 19489C 0029471C 00000000 */  nop
   .L00294720:
     /* 1948A0 00294720 1C00C494 */  lhu        $a0, 0x1C($a2)
-    /* 1948A4 00294724 7C00023C */  lui        $v0, %hi(D_007BA8F0)
-    /* 1948A8 00294728 F0A84224 */  addiu      $v0, $v0, %lo(D_007BA8F0)
+    /* 1948A4 00294724 7C00023C */  lui        $v0, %hi(ZoneInfoArray__9CTheZones)
+    /* 1948A8 00294728 F0A84224 */  addiu      $v0, $v0, %lo(ZoneInfoArray__9CTheZones)
     /* 1948AC 0029472C 00190400 */  sll        $v1, $a0, 4
     /* 1948B0 00294730 21186400 */  addu       $v1, $v1, $a0
     /* 1948B4 00294734 08000010 */  b          .L00294758
@@ -122,12 +122,12 @@ glabel func_002945A0
     /* 1948BC 0029473C 00000000 */  nop
   .L00294740:
     /* 1948C0 00294740 0300A010 */  beqz       $a1, .L00294750
-    /* 1948C4 00294744 7B00023C */   lui       $v0, %hi(D_007B7900)
-    /* 1948C8 00294748 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
+    /* 1948C4 00294744 7B00023C */   lui       $v0, %hi(NavigationZoneArray__9CTheZones)
+    /* 1948C8 00294748 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
     /* 1948CC 0029474C 0000A2AC */  sw         $v0, 0x0($a1)
   .L00294750:
-    /* 1948D0 00294750 7C00023C */  lui        $v0, %hi(D_007BA8F0)
-    /* 1948D4 00294754 F0A84224 */  addiu      $v0, $v0, %lo(D_007BA8F0)
+    /* 1948D0 00294750 7C00023C */  lui        $v0, %hi(ZoneInfoArray__9CTheZones)
+    /* 1948D4 00294754 F0A84224 */  addiu      $v0, $v0, %lo(ZoneInfoArray__9CTheZones)
   .L00294758:
     /* 1948D8 00294758 0800E003 */  jr         $ra
     /* 1948DC 0029475C 00000000 */   nop

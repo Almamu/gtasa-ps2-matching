@@ -48,7 +48,7 @@ glabel func_0041C8F0
     /* 31CAF4 0041C974 90010324 */  addiu      $v1, $zero, 0x190
     /* 31CAF8 0041C978 1E004314 */  bne        $v0, $v1, .L0041C9F4
     /* 31CAFC 0041C97C 00000000 */   nop
-    /* 31CB00 0041C980 D240150C */  jal        func_00550348
+    /* 31CB00 0041C980 D240150C */  jal        rand
     /* 31CB04 0041C984 00000000 */   nop
     /* 31CB08 0041C988 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31CB0C 0041C98C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -73,7 +73,7 @@ glabel func_0041C8F0
     /* 31CB58 0041C9D8 00608344 */  mtc1       $v1, $f12
     /* 31CB5C 0041C9DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 31CB60 0041C9E0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31CB64 0041C9E4 F062100C */  jal        func_00418BC0
+    /* 31CB64 0041C9E4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 31CB68 0041C9E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 31CB6C 0041C9EC 02000010 */  b          .L0041C9F8
     /* 31CB70 0041C9F0 00000000 */   nop

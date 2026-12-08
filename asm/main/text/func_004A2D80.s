@@ -48,7 +48,7 @@ glabel func_004A2D80
     /* 3A2F80 004A2E00 5000448C */  lw         $a0, 0x50($v0)
     /* 3A2F84 004A2E04 04008010 */  beqz       $a0, .L004A2E18
     /* 3A2F88 004A2E08 00000000 */   nop
-    /* 3A2F8C 004A2E0C F806040C */  jal        func_00101BE0
+    /* 3A2F8C 004A2E0C F806040C */  jal        __dla__FPv
     /* 3A2F90 004A2E10 00000000 */   nop
     /* 3A2F94 004A2E14 00000000 */  nop
   .L004A2E18:
@@ -59,7 +59,7 @@ glabel func_004A2D80
     /* 3A2FA8 004A2E28 80001026 */   addiu     $s0, $s0, 0x80
     /* 3A2FAC 004A2E2C 00000000 */  nop
   .L004A2E30:
-    /* 3A2FB0 004A2E30 F806040C */  jal        func_00101BE0
+    /* 3A2FB0 004A2E30 F806040C */  jal        __dla__FPv
     /* 3A2FB4 004A2E34 0800248E */   lw        $a0, 0x8($s1)
   .L004A2E38:
     /* 3A2FB8 004A2E38 010020A2 */  sb         $zero, 0x1($s1)

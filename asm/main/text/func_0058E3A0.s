@@ -20,10 +20,10 @@ glabel func_0058E3A0
     /* 48E53C 0058E3BC 2001838C */  lw         $v1, 0x120($a0)
     /* 48E540 0058E3C0 17006010 */  beqz       $v1, .L0058E420
     /* 48E544 0058E3C4 2D808000 */   daddu     $s0, $a0, $zero
-    /* 48E548 0058E3C8 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 48E548 0058E3C8 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 48E54C 0058E3CC FB030524 */  addiu      $a1, $zero, 0x3FB
-    /* 48E550 0058E3D0 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
-    /* 48E554 0058E3D4 5CB1150C */  jal        func_0056C570
+    /* 48E550 0058E3D0 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
+    /* 48E554 0058E3D4 5CB1150C */  jal        AreSoundsOfThisEventPlayingForThisEntity__15CAESoundManagerFsP14CAEAudioEntity
     /* 48E558 0058E3D8 2D300002 */   daddu     $a2, $s0, $zero
     /* 48E55C 0058E3DC 10004014 */  bnez       $v0, .L0058E420
     /* 48E560 0058E3E0 00000000 */   nop

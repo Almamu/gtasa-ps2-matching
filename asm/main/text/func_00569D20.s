@@ -41,20 +41,20 @@ glabel func_00569D20
     /* 469F00 00569D80 8CA7150C */  jal        func_00569E30
     /* 469F04 00569D84 00000000 */   nop
     /* 469F08 00569D88 11004014 */  bnez       $v0, .L00569DD0
-    /* 469F0C 00569D8C 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 469F0C 00569D8C 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 469F10 00569D90 BC05160C */  jal        func_005816F0
-    /* 469F14 00569D94 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 469F14 00569D94 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 469F18 00569D98 0D004014 */  bnez       $v0, .L00569DD0
     /* 469F1C 00569D9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 469F20 00569DA0 2D280000 */  daddu      $a1, $zero, $zero
     /* 469F24 00569DA4 2C95150C */  jal        func_005654B0
     /* 469F28 00569DA8 2D300000 */   daddu     $a2, $zero, $zero
     /* 469F2C 00569DAC 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 469F30 00569DB0 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 469F30 00569DB0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 469F34 00569DB4 00608044 */  mtc1       $zero, $f12
-    /* 469F38 00569DB8 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 469F38 00569DB8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 469F3C 00569DBC 00688244 */  mtc1       $v0, $f13
-    /* 469F40 00569DC0 9C03160C */  jal        func_00580E70
+    /* 469F40 00569DC0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 469F44 00569DC4 23000524 */   addiu     $a1, $zero, 0x23
     /* 469F48 00569DC8 11000010 */  b          .L00569E10
     /* 469F4C 00569DCC 050000A2 */   sb        $zero, 0x5($s0)
@@ -68,9 +68,9 @@ glabel func_00569D20
     /* 469F64 00569DE4 00000000 */  nop
   .L00569DE8:
     /* 469F68 00569DE8 60000586 */  lh         $a1, 0x60($s0)
-    /* 469F6C 00569DEC 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 469F6C 00569DEC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 469F70 00569DF0 FFFF2632 */  andi       $a2, $s1, 0xFFFF
-    /* 469F74 00569DF4 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 469F74 00569DF4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 469F78 00569DF8 2861150C */  jal        func_005584A0
     /* 469F7C 00569DFC 06A30046 */   mov.s     $f12, $f20
     /* 469F80 00569E00 01003126 */  addiu      $s1, $s1, 0x1

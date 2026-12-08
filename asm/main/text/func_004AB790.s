@@ -22,11 +22,11 @@ glabel func_004AB790
     /* 3AB934 004AB7B4 07000424 */   addiu     $a0, $zero, 0x7
     /* 3AB938 004AB7B8 8006040C */  jal        func_00101A00
     /* 3AB93C 004AB7BC 103D0424 */   addiu     $a0, $zero, 0x3D10
-    /* 3AB940 004AB7C0 4A00053C */  lui        $a1, %hi(func_004A5260)
-    /* 3AB944 004AB7C4 4A00063C */  lui        $a2, %hi(func_004A52A0)
+    /* 3AB940 004AB7C0 4A00053C */  lui        $a1, %hi(__ct__10Interior_cFv)
+    /* 3AB944 004AB7C4 4A00063C */  lui        $a2, %hi(__dt__10Interior_cFv)
     /* 3AB948 004AB7C8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3AB94C 004AB7CC 6052A524 */  addiu      $a1, $a1, %lo(func_004A5260)
-    /* 3AB950 004AB7D0 A052C624 */  addiu      $a2, $a2, %lo(func_004A52A0)
+    /* 3AB94C 004AB7CC 6052A524 */  addiu      $a1, $a1, %lo(__ct__10Interior_cFv)
+    /* 3AB950 004AB7D0 A052C624 */  addiu      $a2, $a2, %lo(__dt__10Interior_cFv)
     /* 3AB954 004AB7D4 A0070724 */  addiu      $a3, $zero, 0x7A0
     /* 3AB958 004AB7D8 6459150C */  jal        func_00556590
     /* 3AB95C 004AB7DC 08000824 */   addiu     $t0, $zero, 0x8

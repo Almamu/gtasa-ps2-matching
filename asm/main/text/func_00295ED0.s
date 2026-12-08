@@ -11,11 +11,11 @@ nonmatching func_00295ED0, 0x298
 
 glabel func_00295ED0
     /* 196050 00295ED0 80FFBD27 */  addiu      $sp, $sp, -0x80
-    /* 196054 00295ED4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 196054 00295ED4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 196058 00295ED8 4000BFFF */  sd         $ra, 0x40($sp)
     /* 19605C 00295EDC 80180500 */  sll        $v1, $a1, 2
     /* 196060 00295EE0 3000B27F */  sq         $s2, 0x30($sp)
-    /* 196064 00295EE4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 196064 00295EE4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 196068 00295EE8 2000B17F */  sq         $s1, 0x20($sp)
     /* 19606C 00295EEC 1000B07F */  sq         $s0, 0x10($sp)
     /* 196070 00295EF0 21884300 */  addu       $s1, $v0, $v1
@@ -65,9 +65,9 @@ glabel func_00295ED0
     /* 196118 00295F98 5000AA27 */  addiu      $t2, $sp, 0x50
     /* 19611C 00295F9C 0041043C */  lui        $a0, (0x41000000 >> 16)
     /* 196120 00295FA0 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 196124 00295FA4 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 196124 00295FA4 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 196128 00295FA8 00208444 */  mtc1       $a0, $f4
-    /* 19612C 00295FAC 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 19612C 00295FAC 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 196130 00295FB0 00188344 */  mtc1       $v1, $f3
     /* 196134 00295FB4 00000000 */  nop
   .L00295FB8:

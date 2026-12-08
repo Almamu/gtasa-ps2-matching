@@ -240,7 +240,7 @@ glabel func_00154790
     /* 54C54 00154AD4 21105400 */  addu       $v0, $v0, $s4
     /* 54C58 00154AD8 2D206002 */  daddu      $a0, $s3, $zero
     /* 54C5C 00154ADC 440953AC */  sw         $s3, 0x944($v0)
-    /* 54C60 00154AE0 74AE0B0C */  jal        func_002EB9D0
+    /* 54C60 00154AE0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 54C64 00154AE4 44094524 */   addiu     $a1, $v0, 0x944
     /* 54C68 00154AE8 1400628E */  lw         $v0, 0x14($s3)
     /* 54C6C 00154AEC 04004010 */  beqz       $v0, .L00154B00
@@ -524,13 +524,13 @@ glabel func_00154790
     /* 55070 00154EF0 8B004014 */  bnez       $v0, .L00155120
     /* 55074 00154EF4 00000000 */   nop
     /* 55078 00154EF8 40101000 */  sll        $v0, $s0, 1
-    /* 5507C 00154EFC 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 5507C 00154EFC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 55080 00154F00 21105000 */  addu       $v0, $v0, $s0
     /* 55084 00154F04 00110200 */  sll        $v0, $v0, 4
     /* 55088 00154F08 21105400 */  addu       $v0, $v0, $s4
     /* 5508C 00154F0C 93074590 */  lbu        $a1, 0x793($v0)
     /* 55090 00154F10 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
-    /* 55094 00154F14 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 55094 00154F14 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 55098 00154F18 04000324 */  addiu      $v1, $zero, 0x4
     /* 5509C 00154F1C 80004310 */  beq        $v0, $v1, .L00155120
     /* 550A0 00154F20 40181000 */   sll       $v1, $s0, 1

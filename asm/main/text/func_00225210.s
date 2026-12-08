@@ -53,7 +53,7 @@ glabel func_00225210
     /* 125424 002252A4 01080046 */  sub.s      $f0, $f1, $f0
     /* 125428 002252A8 9800A4E7 */  swc1       $f4, 0x98($sp)
     /* 12542C 002252AC 9400A2E7 */  swc1       $f2, 0x94($sp)
-    /* 125430 002252B0 1840040C */  jal        func_00110060
+    /* 125430 002252B0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 125434 002252B4 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 125438 002252B8 E440040C */  jal        Normalise__7CVectorFv
     /* 12543C 002252BC 8000A427 */   addiu     $a0, $sp, 0x80

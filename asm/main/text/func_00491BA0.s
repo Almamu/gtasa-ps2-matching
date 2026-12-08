@@ -45,7 +45,7 @@ glabel func_00491BA0
     /* 391D9C 00491C1C 2D986000 */   daddu     $s3, $v1, $zero
   .L00491C20:
     /* 391DA0 00491C20 B404448E */  lw         $a0, 0x4B4($s2)
-    /* 391DA4 00491C24 E404120C */  jal        func_00481390
+    /* 391DA4 00491C24 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 391DA8 00491C28 CE020524 */   addiu     $a1, $zero, 0x2CE
     /* 391DAC 00491C2C 02004010 */  beqz       $v0, .L00491C38
     /* 391DB0 00491C30 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_00491BA0
     /* 391DB8 00491C38 07006016 */  bnez       $s3, .L00491C58
     /* 391DBC 00491C3C 00000000 */   nop
     /* 391DC0 00491C40 B404448E */  lw         $a0, 0x4B4($s2)
-    /* 391DC4 00491C44 E404120C */  jal        func_00481390
+    /* 391DC4 00491C44 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 391DC8 00491C48 BC020524 */   addiu     $a1, $zero, 0x2BC
     /* 391DCC 00491C4C 02004010 */  beqz       $v0, .L00491C58
     /* 391DD0 00491C50 00000000 */   nop
@@ -120,7 +120,7 @@ glabel func_00491BA0
     /* 391EB0 00491D30 2001A627 */  addiu      $a2, $sp, 0x120
     /* 391EB4 00491D34 0C00A726 */  addiu      $a3, $s5, 0xC
     /* 391EB8 00491D38 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 391EBC 00491D3C 7440120C */  jal        func_004901D0
+    /* 391EBC 00491D3C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391EC0 00491D40 2D480000 */   daddu     $t1, $zero, $zero
     /* 391EC4 00491D44 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 391EC8 00491D48 7801A427 */  addiu      $a0, $sp, 0x178
@@ -147,7 +147,7 @@ glabel func_00491BA0
     /* 391F18 00491D98 1001A627 */  addiu      $a2, $sp, 0x110
     /* 391F1C 00491D9C 0C00A726 */  addiu      $a3, $s5, 0xC
     /* 391F20 00491DA0 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 391F24 00491DA4 7440120C */  jal        func_004901D0
+    /* 391F24 00491DA4 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391F28 00491DA8 2D480000 */   daddu     $t1, $zero, $zero
     /* 391F2C 00491DAC 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 391F30 00491DB0 7001A427 */  addiu      $a0, $sp, 0x170
@@ -168,7 +168,7 @@ glabel func_00491BA0
     /* 391F68 00491DE8 00000000 */   nop
     /* 391F6C 00491DEC 4C004014 */  bnez       $v0, .L00491F20
     /* 391F70 00491DF0 00000000 */   nop
-    /* 391F74 00491DF4 D240150C */  jal        func_00550348
+    /* 391F74 00491DF4 D240150C */  jal        rand
     /* 391F78 00491DF8 00000000 */   nop
     /* 391F7C 00491DFC FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 391F80 00491E00 D000A427 */  addiu      $a0, $sp, 0xD0
@@ -232,7 +232,7 @@ glabel func_00491BA0
     /* 392060 00491EE0 D000A627 */  addiu      $a2, $sp, 0xD0
     /* 392064 00491EE4 0C00A726 */  addiu      $a3, $s5, 0xC
     /* 392068 00491EE8 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 39206C 00491EEC 7440120C */  jal        func_004901D0
+    /* 39206C 00491EEC 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 392070 00491EF0 2D480000 */   daddu     $t1, $zero, $zero
     /* 392074 00491EF4 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 392078 00491EF8 6801A427 */  addiu      $a0, $sp, 0x168
@@ -246,7 +246,7 @@ glabel func_00491BA0
     /* 392098 00491F18 2F000010 */  b          .L00491FD8
     /* 39209C 00491F1C 00000000 */   nop
   .L00491F20:
-    /* 3920A0 00491F20 D240150C */  jal        func_00550348
+    /* 3920A0 00491F20 D240150C */  jal        rand
     /* 3920A4 00491F24 00000000 */   nop
     /* 3920A8 00491F28 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3920AC 00491F2C FA43033C */  lui        $v1, (0x43FA0000 >> 16)
@@ -281,7 +281,7 @@ glabel func_00491BA0
     /* 392120 00491FA0 9000A627 */  addiu      $a2, $sp, 0x90
     /* 392124 00491FA4 0C00A726 */  addiu      $a3, $s5, 0xC
     /* 392128 00491FA8 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 39212C 00491FAC 7440120C */  jal        func_004901D0
+    /* 39212C 00491FAC 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 392130 00491FB0 2D480000 */   daddu     $t1, $zero, $zero
     /* 392134 00491FB4 6600023C */  lui        $v0, %hi(D_0065C090)
     /* 392138 00491FB8 6001A427 */  addiu      $a0, $sp, 0x160

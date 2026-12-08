@@ -185,7 +185,7 @@ glabel func_002DDF70
     /* 1DE378 002DE1F8 8000AA27 */  addiu      $t2, $sp, 0x80
     /* 1DE37C 002DE1FC 00808244 */  mtc1       $v0, $f16
     /* 1DE380 002DE200 09000B24 */  addiu      $t3, $zero, 0x9
-    /* 1DE384 002DE204 1C650A0C */  jal        func_00299470
+    /* 1DE384 002DE204 1C650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
     /* 1DE388 002DE208 3800A0FF */   sd        $zero, 0x38($sp)
     /* 1DE38C 002DE20C 00000000 */  nop
   .L002DE210:

@@ -65,7 +65,7 @@ glabel func_0055BDE0
     /* 45C02C 0055BEAC 00008244 */  mtc1       $v0, $f0
     /* 45C030 0055BEB0 00000000 */  nop
     /* 45C034 0055BEB4 00000146 */  add.s      $f0, $f0, $f1
-    /* 45C038 0055BEB8 ACA8150C */  jal        func_0056A2B0
+    /* 45C038 0055BEB8 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C03C 0055BEBC 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 45C040 0055BEC0 75000010 */  b          .L0055C098
     /* 45C044 0055BEC4 00000000 */   nop
@@ -96,7 +96,7 @@ glabel func_0055BDE0
     /* 45C0A4 0055BF24 00008244 */  mtc1       $v0, $f0
     /* 45C0A8 0055BF28 00000000 */  nop
     /* 45C0AC 0055BF2C 01000146 */  sub.s      $f0, $f0, $f1
-    /* 45C0B0 0055BF30 ACA8150C */  jal        func_0056A2B0
+    /* 45C0B0 0055BF30 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C0B4 0055BF34 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 45C0B8 0055BF38 57000010 */  b          .L0055C098
     /* 45C0BC 0055BF3C 00000000 */   nop
@@ -127,7 +127,7 @@ glabel func_0055BDE0
     /* 45C11C 0055BF9C 00008244 */  mtc1       $v0, $f0
     /* 45C120 0055BFA0 00000000 */  nop
     /* 45C124 0055BFA4 00000146 */  add.s      $f0, $f0, $f1
-    /* 45C128 0055BFA8 ACA8150C */  jal        func_0056A2B0
+    /* 45C128 0055BFA8 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C12C 0055BFAC 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 45C130 0055BFB0 39000010 */  b          .L0055C098
     /* 45C134 0055BFB4 00000000 */   nop
@@ -158,7 +158,7 @@ glabel func_0055BDE0
     /* 45C194 0055C014 00008244 */  mtc1       $v0, $f0
     /* 45C198 0055C018 00000000 */  nop
     /* 45C19C 0055C01C 01000146 */  sub.s      $f0, $f0, $f1
-    /* 45C1A0 0055C020 ACA8150C */  jal        func_0056A2B0
+    /* 45C1A0 0055C020 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 45C1A4 0055C024 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 45C1A8 0055C028 1B000010 */  b          .L0055C098
     /* 45C1AC 0055C02C 00000000 */   nop
@@ -173,7 +173,7 @@ glabel func_0055BDE0
     /* 45C1CC 0055C04C 2B086400 */  sltu       $at, $v1, $a0
     /* 45C1D0 0055C050 11002010 */  beqz       $at, .L0055C098
     /* 45C1D4 0055C054 2D202002 */   daddu     $a0, $s1, $zero
-    /* 45C1D8 0055C058 98A8150C */  jal        func_0056A260
+    /* 45C1D8 0055C058 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 45C1DC 0055C05C 00000000 */   nop
     /* 45C1E0 0055C060 0D000010 */  b          .L0055C098
     /* 45C1E4 0055C064 00000000 */   nop
@@ -188,7 +188,7 @@ glabel func_0055BDE0
     /* 45C204 0055C084 2B086400 */  sltu       $at, $v1, $a0
     /* 45C208 0055C088 03002010 */  beqz       $at, .L0055C098
     /* 45C20C 0055C08C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 45C210 0055C090 98A8150C */  jal        func_0056A260
+    /* 45C210 0055C090 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 45C214 0055C094 00000000 */   nop
   .L0055C098:
     /* 45C218 0055C098 9C00438E */  lw         $v1, 0x9C($s2)

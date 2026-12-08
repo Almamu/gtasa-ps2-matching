@@ -30,7 +30,7 @@ glabel func_004DEEE0
     /* 3DF0A4 004DEF24 05002014 */  bnez       $at, .L004DEF3C
     /* 3DF0A8 004DEF28 00000000 */   nop
   .L004DEF2C:
-    /* 3DF0AC 004DEF2C 1073060C */  jal        func_0019CC40
+    /* 3DF0AC 004DEF2C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3DF0B0 004DEF30 00000000 */   nop
     /* 3DF0B4 004DEF34 64004010 */  beqz       $v0, .L004DF0C8
     /* 3DF0B8 004DEF38 00000000 */   nop
@@ -46,14 +46,14 @@ glabel func_004DEEE0
     /* 3DF0DC 004DEF5C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF0E0 004DEF60 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF0E4 004DEF64 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF0E8 004DEF68 48B00B0C */  jal        func_002EC120
+    /* 3DF0E8 004DEF68 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF0EC 004DEF6C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF0F0 004DEF70 56000010 */  b          .L004DF0CC
     /* 3DF0F4 004DEF74 2000BFDF */   ld        $ra, 0x20($sp)
   .L004DEF78:
     /* 3DF0F8 004DEF78 05006210 */  beq        $v1, $v0, .L004DEF90
     /* 3DF0FC 004DEF7C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3DF100 004DEF80 1073060C */  jal        func_0019CC40
+    /* 3DF100 004DEF80 1073060C */  jal        IsPlayer__4CPedCFv
     /* 3DF104 004DEF84 00000000 */   nop
     /* 3DF108 004DEF88 0C004010 */  beqz       $v0, .L004DEFBC
     /* 3DF10C 004DEF8C 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_004DEEE0
     /* 3DF120 004DEFA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF124 004DEFA4 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF128 004DEFA8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF12C 004DEFAC 48B00B0C */  jal        func_002EC120
+    /* 3DF12C 004DEFAC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF130 004DEFB0 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF134 004DEFB4 44000010 */  b          .L004DF0C8
     /* 3DF138 004DEFB8 00000000 */   nop
@@ -81,7 +81,7 @@ glabel func_004DEEE0
     /* 3DF15C 004DEFDC 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF160 004DEFE0 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF164 004DEFE4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF168 004DEFE8 48B00B0C */  jal        func_002EC120
+    /* 3DF168 004DEFE8 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF16C 004DEFEC 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF170 004DEFF0 35000010 */  b          .L004DF0C8
     /* 3DF174 004DEFF4 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_004DEEE0
     /* 3DF190 004DF010 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF194 004DF014 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF198 004DF018 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF19C 004DF01C 48B00B0C */  jal        func_002EC120
+    /* 3DF19C 004DF01C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF1A0 004DF020 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF1A4 004DF024 28000010 */  b          .L004DF0C8
     /* 3DF1A8 004DF028 00000000 */   nop
@@ -110,7 +110,7 @@ glabel func_004DEEE0
     /* 3DF1C8 004DF048 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF1CC 004DF04C 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF1D0 004DF050 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF1D4 004DF054 48B00B0C */  jal        func_002EC120
+    /* 3DF1D4 004DF054 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF1D8 004DF058 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF1DC 004DF05C 1A000010 */  b          .L004DF0C8
     /* 3DF1E0 004DF060 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_004DEEE0
     /* 3DF1FC 004DF07C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF200 004DF080 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF204 004DF084 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF208 004DF088 48B00B0C */  jal        func_002EC120
+    /* 3DF208 004DF088 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF20C 004DF08C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DF210 004DF090 0D000010 */  b          .L004DF0C8
     /* 3DF214 004DF094 00000000 */   nop
@@ -139,7 +139,7 @@ glabel func_004DEEE0
     /* 3DF234 004DF0B4 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DF238 004DF0B8 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DF23C 004DF0BC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3DF240 004DF0C0 48B00B0C */  jal        func_002EC120
+    /* 3DF240 004DF0C0 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3DF244 004DF0C4 2D480000 */   daddu     $t1, $zero, $zero
   .L004DF0C8:
     /* 3DF248 004DF0C8 2000BFDF */  ld         $ra, 0x20($sp)

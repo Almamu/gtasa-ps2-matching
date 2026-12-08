@@ -31,7 +31,7 @@ glabel func_003C6F30
     /* 2C70F0 003C6F70 2D200000 */  daddu      $a0, $zero, $zero
     /* 2C70F4 003C6F74 D096228C */  lw         $v0, %lo(D_007096D0)($at)
     /* 2C70F8 003C6F78 20008046 */  cvt.s.w    $f0, $f0
-    /* 2C70FC 003C6F7C A47D140C */  jal        func_0051F690
+    /* 2C70FC 003C6F7C A47D140C */  jal        EndGangWar__9CGangWarsFb
     /* 2C7100 003C6F80 800540E4 */   swc1      $f0, 0x580($v0)
     /* 2C7104 003C6F84 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2C7108 003C6F88 00608244 */  mtc1       $v0, $f12
@@ -49,11 +49,11 @@ glabel func_003C6F30
     /* 2C7138 003C6FB8 23186500 */  subu       $v1, $v1, $a1
     /* 2C713C 003C6FBC 80180300 */  sll        $v1, $v1, 2
     /* 2C7140 003C6FC0 21104300 */  addu       $v0, $v0, $v1
-    /* 2C7144 003C6FC4 4C90090C */  jal        func_00264130
+    /* 2C7144 003C6FC4 4C90090C */  jal        FindPlayerPed__Fi
     /* 2C7148 003C6FC8 000040A4 */   sh        $zero, 0x0($v0)
     /* 2C714C 003C6FCC 609E060C */  jal        func_001A7980
     /* 2C7150 003C6FD0 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2C7154 003C6FD4 4C90090C */  jal        func_00264130
+    /* 2C7154 003C6FD4 4C90090C */  jal        FindPlayerPed__Fi
     /* 2C7158 003C6FD8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2C715C 003C6FDC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2C7160 003C6FE0 8096060C */  jal        func_001A5A00

@@ -25,7 +25,7 @@ glabel func_0016B610
     /* 6B7C0 0016B640 6804248E */  lw         $a0, 0x468($s1)
     /* 6B7C4 0016B644 05008010 */  beqz       $a0, .L0016B65C
     /* 6B7C8 0016B648 00000000 */   nop
-    /* 6B7CC 0016B64C 1073060C */  jal        func_0019CC40
+    /* 6B7CC 0016B64C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 6B7D0 0016B650 00000000 */   nop
     /* 6B7D4 0016B654 08004014 */  bnez       $v0, .L0016B678
     /* 6B7D8 0016B658 00000000 */   nop
@@ -39,7 +39,7 @@ glabel func_0016B610
     /* 6B7F4 0016B674 300422A2 */  sb         $v0, 0x430($s1)
   .L0016B678:
     /* 6B7F8 0016B678 6804308E */  lw         $s0, 0x468($s1)
-    /* 6B7FC 0016B67C 4C90090C */  jal        func_00264130
+    /* 6B7FC 0016B67C 4C90090C */  jal        FindPlayerPed__Fi
     /* 6B800 0016B680 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 6B804 0016B684 4B000216 */  bne        $s0, $v0, .L0016B7B4
     /* 6B808 0016B688 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_0016B610
     /* 6B8D8 0016B758 300422A2 */  sb         $v0, 0x430($s1)
     /* 6B8DC 0016B75C 5D010424 */  addiu      $a0, $zero, 0x15D
   .L0016B760:
-    /* 6B8E0 0016B760 5C1D0B0C */  jal        func_002C7570
+    /* 6B8E0 0016B760 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 6B8E4 0016B764 00000000 */   nop
     /* 6B8E8 0016B768 12000010 */  b          .L0016B7B4
     /* 6B8EC 0016B76C 00000000 */   nop
@@ -121,7 +121,7 @@ glabel func_0016B610
     /* 6B924 0016B7A4 2D38C000 */   daddu     $a3, $a2, $zero
     /* 6B928 0016B7A8 4D010424 */  addiu      $a0, $zero, 0x14D
   .L0016B7AC:
-    /* 6B92C 0016B7AC 5C1D0B0C */  jal        func_002C7570
+    /* 6B92C 0016B7AC 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 6B930 0016B7B0 00000000 */   nop
   .L0016B7B4:
     /* 6B934 0016B7B4 6804248E */  lw         $a0, 0x468($s1)

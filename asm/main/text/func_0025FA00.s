@@ -17,7 +17,7 @@ glabel func_0025FA00
     /* 15FB90 0025FA10 2D888000 */  daddu      $s1, $a0, $zero
     /* 15FB94 0025FA14 0A002012 */  beqz       $s1, .L0025FA40
     /* 15FB98 0025FA18 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 15FB9C 0025FA1C E83A040C */  jal        func_0010EBA0
+    /* 15FB9C 0025FA1C E83A040C */  jal        __dt__7CMatrixFv
     /* 15FBA0 0025FA20 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 15FBA4 0025FA24 3C141000 */  dsll32     $v0, $s0, 16
     /* 15FBA8 0025FA28 3F140200 */  dsra32     $v0, $v0, 16

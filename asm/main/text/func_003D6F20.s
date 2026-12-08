@@ -10,7 +10,7 @@
 nonmatching func_003D6F20, 0x8
 
 glabel func_003D6F20
-    /* 2D70A0 003D6F20 E8400A08 */  j          func_002903A0
+    /* 2D70A0 003D6F20 E8400A08 */  j          Init__16CAtomicModelInfoFv
     /* 2D70A4 003D6F24 00000000 */   nop
 endlabel func_003D6F20
     /* 2D70A8 003D6F28 00000000 */  nop

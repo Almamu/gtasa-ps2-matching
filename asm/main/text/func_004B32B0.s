@@ -41,7 +41,7 @@ glabel func_004B32B0
     /* 3B3498 004B3318 2F004010 */  beqz       $v0, .L004B33D8
     /* 3B349C 004B331C 8500043C */   lui       $a0, %hi(D_00851600)
     /* 3B34A0 004B3320 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B34A4 004B3324 50A9120C */  jal        func_004AA540
+    /* 3B34A4 004B3324 50A9120C */  jal        AreAnimsLoaded__17InteriorManager_cFi
     /* 3B34A8 004B3328 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
     /* 3B34AC 004B332C 03004014 */  bnez       $v0, .L004B333C
     /* 3B34B0 004B3330 00000000 */   nop
@@ -73,9 +73,9 @@ glabel func_004B32B0
     /* 3B3510 004B3390 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B3514 004B3394 58010624 */   addiu     $a2, $zero, 0x158
     /* 3B3518 004B3398 140042AE */  sw         $v0, 0x14($s2)
-    /* 3B351C 004B339C 4B00053C */  lui        $a1, %hi(func_004B3A50)
+    /* 3B351C 004B339C 4B00053C */  lui        $a1, %hi(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3520 004B33A0 1400448E */  lw         $a0, 0x14($s2)
-    /* 3B3524 004B33A4 503AA524 */  addiu      $a1, $a1, %lo(func_004B3A50)
+    /* 3B3524 004B33A4 503AA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3528 004B33A8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B352C 004B33AC 2D304002 */   daddu     $a2, $s2, $zero
     /* 3B3530 004B33B0 01000324 */  addiu      $v1, $zero, 0x1
@@ -94,7 +94,7 @@ glabel func_004B32B0
     /* 3B355C 004B33DC 4B004014 */  bnez       $v0, .L004B350C
     /* 3B3560 004B33E0 8500043C */   lui       $a0, %hi(D_00851600)
     /* 3B3564 004B33E4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B3568 004B33E8 50A9120C */  jal        func_004AA540
+    /* 3B3568 004B33E8 50A9120C */  jal        AreAnimsLoaded__17InteriorManager_cFi
     /* 3B356C 004B33EC 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
     /* 3B3570 004B33F0 2B014010 */  beqz       $v0, .L004B38A0
     /* 3B3574 004B33F4 00000000 */   nop
@@ -121,9 +121,9 @@ glabel func_004B32B0
     /* 3B35C4 004B3444 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B35C8 004B3448 59010624 */   addiu     $a2, $zero, 0x159
     /* 3B35CC 004B344C 140042AE */  sw         $v0, 0x14($s2)
-    /* 3B35D0 004B3450 4B00053C */  lui        $a1, %hi(func_004B3A50)
+    /* 3B35D0 004B3450 4B00053C */  lui        $a1, %hi(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B35D4 004B3454 1400448E */  lw         $a0, 0x14($s2)
-    /* 3B35D8 004B3458 503AA524 */  addiu      $a1, $a1, %lo(func_004B3A50)
+    /* 3B35D8 004B3458 503AA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B35DC 004B345C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B35E0 004B3460 2D304002 */   daddu     $a2, $s2, $zero
     /* 3B35E4 004B3464 01000224 */  addiu      $v0, $zero, 0x1
@@ -137,9 +137,9 @@ glabel func_004B32B0
     /* 3B3600 004B3480 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B3604 004B3484 57010624 */   addiu     $a2, $zero, 0x157
     /* 3B3608 004B3488 140042AE */  sw         $v0, 0x14($s2)
-    /* 3B360C 004B348C 4B00053C */  lui        $a1, %hi(func_004B3A50)
+    /* 3B360C 004B348C 4B00053C */  lui        $a1, %hi(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3610 004B3490 1400448E */  lw         $a0, 0x14($s2)
-    /* 3B3614 004B3494 503AA524 */  addiu      $a1, $a1, %lo(func_004B3A50)
+    /* 3B3614 004B3494 503AA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3618 004B3498 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B361C 004B349C 2D304002 */   daddu     $a2, $s2, $zero
     /* 3B3620 004B34A0 00010010 */  b          .L004B38A4
@@ -163,9 +163,9 @@ glabel func_004B32B0
     /* 3B3660 004B34E0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B3664 004B34E4 59010624 */   addiu     $a2, $zero, 0x159
     /* 3B3668 004B34E8 140042AE */  sw         $v0, 0x14($s2)
-    /* 3B366C 004B34EC 4B00053C */  lui        $a1, %hi(func_004B3A50)
+    /* 3B366C 004B34EC 4B00053C */  lui        $a1, %hi(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3670 004B34F0 1400448E */  lw         $a0, 0x14($s2)
-    /* 3B3674 004B34F4 503AA524 */  addiu      $a1, $a1, %lo(func_004B3A50)
+    /* 3B3674 004B34F4 503AA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3678 004B34F8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B367C 004B34FC 2D304002 */   daddu     $a2, $s2, $zero
     /* 3B3680 004B3500 01000224 */  addiu      $v0, $zero, 0x1
@@ -291,9 +291,9 @@ glabel func_004B32B0
     /* 3B3830 004B36B0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B3834 004B36B4 58010624 */   addiu     $a2, $zero, 0x158
     /* 3B3838 004B36B8 140042AE */  sw         $v0, 0x14($s2)
-    /* 3B383C 004B36BC 4B00053C */  lui        $a1, %hi(func_004B3A50)
+    /* 3B383C 004B36BC 4B00053C */  lui        $a1, %hi(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3840 004B36C0 1400448E */  lw         $a0, 0x14($s2)
-    /* 3B3844 004B36C4 503AA524 */  addiu      $a1, $a1, %lo(func_004B3A50)
+    /* 3B3844 004B36C4 503AA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__23CTaskInteriorSitInChairFP21CAnimBlendAssociationPv)
     /* 3B3848 004B36C8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B384C 004B36CC 2D304002 */   daddu     $a2, $s2, $zero
     /* 3B3850 004B36D0 01000224 */  addiu      $v0, $zero, 0x1
@@ -426,11 +426,11 @@ glabel func_004B32B0
     /* 3B3A38 004B38B8 2D282002 */   daddu     $a1, $s1, $zero
     /* 3B3A3C 004B38BC 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3B3A40 004B38C0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3B3A44 004B38C4 CCEB130C */  jal        func_004FAF30
+    /* 3B3A44 004B38C4 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 3B3A48 004B38C8 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3B3A4C 004B38CC 57004014 */  bnez       $v0, .L004B3A2C
     /* 3B3A50 004B38D0 00000000 */   nop
-    /* 3B3A54 004B38D4 D240150C */  jal        func_00550348
+    /* 3B3A54 004B38D4 D240150C */  jal        rand
     /* 3B3A58 004B38D8 00000000 */   nop
     /* 3B3A5C 004B38DC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3B3A60 004B38E0 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -472,7 +472,7 @@ glabel func_004B32B0
     /* 3B3AEC 004B396C 0C01A28F */  lw         $v0, 0x10C($sp)
     /* 3B3AF0 004B3970 2F004010 */  beqz       $v0, .L004B3A30
     /* 3B3AF4 004B3974 2D100000 */   daddu     $v0, $zero, $zero
-    /* 3B3AF8 004B3978 D240150C */  jal        func_00550348
+    /* 3B3AF8 004B3978 D240150C */  jal        rand
     /* 3B3AFC 004B397C 00000000 */   nop
     /* 3B3B00 004B3980 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3B3B04 004B3984 8600043C */  lui        $a0, %hi(g_ikChainMan)
@@ -504,20 +504,20 @@ glabel func_004B32B0
     /* 3B3B6C 004B39EC 02080046 */  mul.s      $f0, $f1, $f0
     /* 3B3B70 004B39F0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3B3B74 004B39F4 00000244 */  mfc1       $v0, $f0
-    /* 3B3B78 004B39F8 30EB130C */  jal        func_004FACC0
+    /* 3B3B78 004B39F8 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3B3B7C 004B39FC 10274824 */   addiu     $t0, $v0, 0x2710
     /* 3B3B80 004B3A00 0A000010 */  b          .L004B3A2C
     /* 3B3B84 004B3A04 00000000 */   nop
   .L004B3A08:
     /* 3B3B88 004B3A08 2D282002 */  daddu      $a1, $s1, $zero
   .L004B3A0C:
-    /* 3B3B8C 004B3A0C CCEB130C */  jal        func_004FAF30
+    /* 3B3B8C 004B3A0C CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 3B3B90 004B3A10 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3B3B94 004B3A14 05004010 */  beqz       $v0, .L004B3A2C
     /* 3B3B98 004B3A18 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 3B3B9C 004B3A1C 2D282002 */  daddu      $a1, $s1, $zero
     /* 3B3BA0 004B3A20 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 3B3BA4 004B3A24 F8EB130C */  jal        func_004FAFE0
+    /* 3B3BA4 004B3A24 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
     /* 3B3BA8 004B3A28 FA000624 */   addiu     $a2, $zero, 0xFA
   .L004B3A2C:
     /* 3B3BAC 004B3A2C 2D100000 */  daddu      $v0, $zero, $zero

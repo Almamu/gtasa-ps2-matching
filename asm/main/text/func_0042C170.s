@@ -20,7 +20,7 @@ glabel func_0042C170
     /* 32C30C 0042C18C 06004014 */  bnez       $v0, .L0042C1A8
     /* 32C310 0042C190 2D88A000 */   daddu     $s1, $a1, $zero
     /* 32C314 0042C194 16050524 */  addiu      $a1, $zero, 0x516
-    /* 32C318 0042C198 28B1100C */  jal        func_0042C4A0
+    /* 32C318 0042C198 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C31C 0042C19C 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C320 0042C1A0 6C000010 */  b          .L0042C354
     /* 32C324 0042C1A4 3000BFDF */   ld        $ra, 0x30($sp)
@@ -52,7 +52,7 @@ glabel func_0042C170
     /* 32C384 0042C204 24004010 */  beqz       $v0, .L0042C298
     /* 32C388 0042C208 00000000 */   nop
     /* 32C38C 0042C20C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32C390 0042C210 28B1100C */  jal        func_0042C4A0
+    /* 32C390 0042C210 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C394 0042C214 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C398 0042C218 D805238E */  lw         $v1, 0x5D8($s1)
     /* 32C39C 0042C21C 2D804000 */  daddu      $s0, $v0, $zero
@@ -66,13 +66,13 @@ glabel func_0042C170
     /* 32C3BC 0042C23C 2D300000 */  daddu      $a2, $zero, $zero
     /* 32C3C0 0042C240 2D380000 */  daddu      $a3, $zero, $zero
     /* 32C3C4 0042C244 2D400000 */  daddu      $t0, $zero, $zero
-    /* 32C3C8 0042C248 48B00B0C */  jal        func_002EC120
+    /* 32C3C8 0042C248 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 32C3CC 0042C24C 2D480000 */   daddu     $t1, $zero, $zero
   .L0042C250:
     /* 32C3D0 0042C250 1C00448E */  lw         $a0, 0x1C($s2)
     /* 32C3D4 0042C254 3D008010 */  beqz       $a0, .L0042C34C
     /* 32C3D8 0042C258 00000000 */   nop
-    /* 32C3DC 0042C25C 1073060C */  jal        func_0019CC40
+    /* 32C3DC 0042C25C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 32C3E0 0042C260 00000000 */   nop
     /* 32C3E4 0042C264 39004014 */  bnez       $v0, .L0042C34C
     /* 32C3E8 0042C268 00000000 */   nop
@@ -83,19 +83,19 @@ glabel func_0042C170
     /* 32C3FC 0042C27C 2D300000 */  daddu      $a2, $zero, $zero
     /* 32C400 0042C280 2D380000 */  daddu      $a3, $zero, $zero
     /* 32C404 0042C284 2D400000 */  daddu      $t0, $zero, $zero
-    /* 32C408 0042C288 48B00B0C */  jal        func_002EC120
+    /* 32C408 0042C288 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 32C40C 0042C28C 2D480000 */   daddu     $t1, $zero, $zero
     /* 32C410 0042C290 2E000010 */  b          .L0042C34C
     /* 32C414 0042C294 00000000 */   nop
   .L0042C298:
     /* 32C418 0042C298 16050524 */  addiu      $a1, $zero, 0x516
-    /* 32C41C 0042C29C 28B1100C */  jal        func_0042C4A0
+    /* 32C41C 0042C29C 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C420 0042C2A0 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C424 0042C2A4 29000010 */  b          .L0042C34C
     /* 32C428 0042C2A8 2D804000 */   daddu     $s0, $v0, $zero
   .L0042C2AC:
     /* 32C42C 0042C2AC 2D286000 */  daddu      $a1, $v1, $zero
-    /* 32C430 0042C2B0 28B1100C */  jal        func_0042C4A0
+    /* 32C430 0042C2B0 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C434 0042C2B4 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C438 0042C2B8 D805238E */  lw         $v1, 0x5D8($s1)
     /* 32C43C 0042C2BC 2D804000 */  daddu      $s0, $v0, $zero
@@ -128,13 +128,13 @@ glabel func_0042C170
     /* 32C4A4 0042C324 2D204002 */  daddu      $a0, $s2, $zero
   .L0042C328:
     /* 32C4A8 0042C328 16050524 */  addiu      $a1, $zero, 0x516
-    /* 32C4AC 0042C32C 28B1100C */  jal        func_0042C4A0
+    /* 32C4AC 0042C32C 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C4B0 0042C330 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C4B4 0042C334 05000010 */  b          .L0042C34C
     /* 32C4B8 0042C338 2D804000 */   daddu     $s0, $v0, $zero
   .L0042C33C:
     /* 32C4BC 0042C33C 16050524 */  addiu      $a1, $zero, 0x516
-    /* 32C4C0 0042C340 28B1100C */  jal        func_0042C4A0
+    /* 32C4C0 0042C340 28B1100C */  jal        CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C4C4 0042C344 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C4C8 0042C348 2D804000 */  daddu      $s0, $v0, $zero
   .L0042C34C:

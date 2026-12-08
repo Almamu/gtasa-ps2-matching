@@ -120,7 +120,7 @@ glabel func_002644D0
     /* 1647BC 0026463C 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 1647C0 00264640 000082E4 */  swc1       $f2, 0x0($a0)
     /* 1647C4 00264644 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 1647C8 00264648 B0F0120C */  jal        func_004BC2C0
+    /* 1647C8 00264648 B0F0120C */  jal        GetPositionRelativeToOutsideWorld__17CEntryExitManagerFR7CVector
     /* 1647CC 0026464C 080080E4 */   swc1      $f0, 0x8($a0)
     /* 1647D0 00264650 2000A327 */  addiu      $v1, $sp, 0x20
     /* 1647D4 00264654 000062C4 */  lwc1       $f2, 0x0($v1)

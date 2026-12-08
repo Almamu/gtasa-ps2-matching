@@ -19,7 +19,7 @@ glabel func_001BD730
     /* BD8C8 001BD748 1F006010 */  beqz       $v1, .L001BD7C8
     /* BD8CC 001BD74C 2D908000 */   daddu     $s2, $a0, $zero
     /* BD8D0 001BD750 B404648C */  lw         $a0, 0x4B4($v1)
-    /* BD8D4 001BD754 E404120C */  jal        func_00481390
+    /* BD8D4 001BD754 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* BD8D8 001BD758 52040524 */   addiu     $a1, $zero, 0x452
     /* BD8DC 001BD75C 08004010 */  beqz       $v0, .L001BD780
     /* BD8E0 001BD760 00000000 */   nop
@@ -62,7 +62,7 @@ glabel func_001BD730
     /* BD964 001BD7E4 22006010 */  beqz       $v1, .L001BD870
     /* BD968 001BD7E8 00000000 */   nop
     /* BD96C 001BD7EC B404648C */  lw         $a0, 0x4B4($v1)
-    /* BD970 001BD7F0 E404120C */  jal        func_00481390
+    /* BD970 001BD7F0 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* BD974 001BD7F4 52040524 */   addiu     $a1, $zero, 0x452
     /* BD978 001BD7F8 09004010 */  beqz       $v0, .L001BD820
     /* BD97C 001BD7FC 00000000 */   nop
@@ -93,7 +93,7 @@ glabel func_001BD730
     /* BD9D8 001BD858 B404428C */  lw         $v0, 0x4B4($v0)
     /* BD9DC 001BD85C 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD9E0 001BD860 04004424 */   addiu     $a0, $v0, 0x4
-    /* BD9E4 001BD864 D240150C */  jal        func_00550348
+    /* BD9E4 001BD864 D240150C */  jal        rand
     /* BD9E8 001BD868 00000000 */   nop
     /* BD9EC 001BD86C 00000000 */  nop
   .L001BD870:

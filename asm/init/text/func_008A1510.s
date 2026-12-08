@@ -93,7 +93,7 @@ glabel func_008A1510
   .L008A1648:
     /* 13CC8 008A1648 2409928F */  lw         $s2, 0x924($gp) /* Failed to symbolize address 0x0066BB14 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 13CCC 008A164C B80B0424 */  addiu      $a0, $zero, 0xBB8
-    /* 13CD0 008A1650 2C65150C */  jal        func_005594B0
+    /* 13CD0 008A1650 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 13CD4 008A1654 581B0524 */   addiu     $a1, $zero, 0x1B58
     /* 13CD8 008A1658 01000326 */  addiu      $v1, $s0, 0x1
     /* 13CDC 008A165C 21204202 */  addu       $a0, $s2, $v0

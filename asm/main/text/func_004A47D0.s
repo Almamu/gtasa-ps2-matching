@@ -10,7 +10,7 @@
 nonmatching GetMapRegionPlateDesign__18CCustomCarPlateMgrFv, 0x58
 
 glabel GetMapRegionPlateDesign__18CCustomCarPlateMgrFv
-    /* 3A4950 004A47D0 400C8487 */  lh         $a0, %gp_rel(D_0066BE30)($gp)
+    /* 3A4950 004A47D0 400C8487 */  lh         $a0, %gp_rel(WeatherRegion__8CWeather)($gp)
     /* 3A4954 004A47D4 10008010 */  beqz       $a0, .L004A4818
     /* 3A4958 004A47D8 02000324 */   addiu     $v1, $zero, 0x2
     /* 3A495C 004A47DC 0E008310 */  beq        $a0, $v1, .L004A4818

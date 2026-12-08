@@ -13,13 +13,13 @@ glabel func_003044E0
     /* 204660 003044E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 204664 003044E4 10000424 */  addiu      $a0, $zero, 0x10
     /* 204668 003044E8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 20466C 003044EC 800F80AF */  sw         $zero, %gp_rel(D_0066C170)($gp)
+    /* 20466C 003044EC 800F80AF */  sw         $zero, %gp_rel(ms_cutsceneLoadStatus__12CCutsceneMgr)($gp)
     /* 204670 003044F0 880F80A3 */  sb         $zero, %gp_rel(D_0066C178)($gp)
     /* 204674 003044F4 840F80A3 */  sb         $zero, %gp_rel(D_0066C174)($gp)
     /* 204678 003044F8 8C0F80A3 */  sb         $zero, %gp_rel(D_0066C17C)($gp)
     /* 20467C 003044FC 900F80A3 */  sb         $zero, %gp_rel(D_0066C180)($gp)
     /* 204680 00304500 980F80A3 */  sb         $zero, %gp_rel(D_0066C188)($gp)
-    /* 204684 00304504 C005040C */  jal        func_00101700
+    /* 204684 00304504 C005040C */  jal        __nw__FUi
     /* 204688 00304508 9C0F80A3 */   sb        $zero, %gp_rel(D_0066C18C)($gp)
     /* 20468C 0030450C 2D204000 */  daddu      $a0, $v0, $zero
     /* 204690 00304510 05008010 */  beqz       $a0, .L00304528

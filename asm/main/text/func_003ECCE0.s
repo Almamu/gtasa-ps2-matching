@@ -16,7 +16,7 @@ glabel func_003ECCE0
     /* 2ECE6C 003ECCEC 6804448C */  lw         $a0, 0x468($v0)
     /* 2ECE70 003ECCF0 07008010 */  beqz       $a0, .L003ECD10
     /* 2ECE74 003ECCF4 00000000 */   nop
-    /* 2ECE78 003ECCF8 1073060C */  jal        func_0019CC40
+    /* 2ECE78 003ECCF8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2ECE7C 003ECCFC 00000000 */   nop
     /* 2ECE80 003ECD00 03004010 */  beqz       $v0, .L003ECD10
     /* 2ECE84 003ECD04 00000000 */   nop

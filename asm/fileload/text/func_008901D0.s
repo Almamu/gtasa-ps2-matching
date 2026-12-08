@@ -15,7 +15,7 @@ glabel func_008901D0
     /* 2858 008901D8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 285C 008901DC 4000A627 */  addiu      $a2, $sp, 0x40
     /* 2860 008901E0 2000A727 */  addiu      $a3, $sp, 0x20
-    /* 2864 008901E4 2A44150C */  jal        func_005510A8
+    /* 2864 008901E4 2A44150C */  jal        sscanf
     /* 2868 008901E8 0000B07F */   sq        $s0, 0x0($sp)
     /* 286C 008901EC D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 2870 008901F0 4000A427 */   addiu     $a0, $sp, 0x40

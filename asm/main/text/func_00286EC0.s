@@ -23,22 +23,22 @@ glabel func_00286EC0
     /* 187068 00286EE8 C800ACE7 */  swc1       $f12, 0xC8($sp)
     /* 18706C 00286EEC 00002DE6 */  swc1       $f13, 0x0($s1)
     /* 187070 00286EF0 00004EE6 */  swc1       $f14, 0x0($s2)
-    /* 187074 00286EF4 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 187074 00286EF4 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 187078 00286EF8 2A084100 */  slt        $at, $v0, $at
     /* 18707C 00286EFC 04002010 */  beqz       $at, .L00286F10
     /* 187080 00286F00 2D808000 */   daddu     $s0, $a0, $zero
     /* 187084 00286F04 01004224 */  addiu      $v0, $v0, 0x1
     /* 187088 00286F08 05000010 */  b          .L00286F20
-    /* 18708C 00286F0C BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 18708C 00286F0C BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00286F10:
-    /* 187090 00286F10 F4100A0C */  jal        func_002843D0
+    /* 187090 00286F10 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 187094 00286F14 00000000 */   nop
     /* 187098 00286F18 01000224 */  addiu      $v0, $zero, 0x1
-    /* 18709C 00286F1C BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 18709C 00286F1C BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00286F20:
     /* 1870A0 00286F20 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 1870A4 00286F24 C800A1C7 */  lwc1       $f1, 0xC8($sp)
-    /* 1870A8 00286F28 B00980AF */  sw         $zero, %gp_rel(D_0066BBA0)($gp)
+    /* 1870A8 00286F28 B00980AF */  sw         $zero, %gp_rel(ms_iProcessLineNumCrossings__6CWorld)($gp)
     /* 1870AC 00286F2C 00108244 */  mtc1       $v0, $f2
     /* 1870B0 00286F30 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 1870B4 00286F34 00008244 */  mtc1       $v0, $f0
@@ -46,7 +46,7 @@ glabel func_00286EC0
     /* 1870BC 00286F3C 43080246 */  div.s      $f1, $f1, $f2
     /* 1870C0 00286F40 00000000 */  nop
     /* 1870C4 00286F44 00000000 */  nop
-    /* 1870C8 00286F48 0EEC140C */  jal        func_0053B038
+    /* 1870C8 00286F48 0EEC140C */  jal        floorf
     /* 1870CC 00286F4C 00030146 */   add.s     $f12, $f0, $f1
     /* 1870D0 00286F50 CC00B327 */  addiu      $s3, $sp, 0xCC
     /* 1870D4 00286F54 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -59,7 +59,7 @@ glabel func_00286EC0
     /* 1870F0 00286F70 00008244 */  mtc1       $v0, $f0
     /* 1870F4 00286F74 00000000 */  nop
     /* 1870F8 00286F78 00000000 */  nop
-    /* 1870FC 00286F7C 0EEC140C */  jal        func_0053B038
+    /* 1870FC 00286F7C 0EEC140C */  jal        floorf
     /* 187100 00286F80 00030146 */   add.s     $f12, $f0, $f1
     /* 187104 00286F84 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 187108 00286F88 00000444 */  mfc1       $a0, $f0
@@ -96,9 +96,9 @@ glabel func_00286EC0
   .L00286FE8:
     /* 187168 00286FE8 00110400 */  sll        $v0, $a0, 4
     /* 18716C 00286FEC 23104400 */  subu       $v0, $v0, $a0
-    /* 187170 00286FF0 7100033C */  lui        $v1, %hi(D_00709A70)
+    /* 187170 00286FF0 7100033C */  lui        $v1, %hi(ms_aSectors__6CWorld)
     /* 187174 00286FF4 C0200200 */  sll        $a0, $v0, 3
-    /* 187178 00286FF8 709A6324 */  addiu      $v1, $v1, %lo(D_00709A70)
+    /* 187178 00286FF8 709A6324 */  addiu      $v1, $v1, %lo(ms_aSectors__6CWorld)
     /* 18717C 00286FFC 21288402 */  addu       $a1, $s4, $a0
     /* 187180 00287000 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 187184 00287004 C0300500 */  sll        $a2, $a1, 3
@@ -119,7 +119,7 @@ glabel func_00286EC0
     /* 1871C0 00287040 D800A727 */  addiu      $a3, $sp, 0xD8
     /* 1871C4 00287044 DC00A827 */  addiu      $t0, $sp, 0xDC
     /* 1871C8 00287048 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1871CC 0028704C 0C090A0C */  jal        func_00282430
+    /* 1871CC 0028704C 0C090A0C */  jal        ProcessVerticalLineSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfRP7CEntitybP15CStoredCollPoly
     /* 1871D0 00287050 2D500000 */   daddu     $t2, $zero, $zero
     /* 1871D4 00287054 04008426 */  addiu      $a0, $s4, 0x4
     /* 1871D8 00287058 6000A527 */  addiu      $a1, $sp, 0x60
@@ -127,7 +127,7 @@ glabel func_00286EC0
     /* 1871E0 00287060 D800A727 */  addiu      $a3, $sp, 0xD8
     /* 1871E4 00287064 DC00A827 */  addiu      $t0, $sp, 0xDC
     /* 1871E8 00287068 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1871EC 0028706C 0C090A0C */  jal        func_00282430
+    /* 1871EC 0028706C 0C090A0C */  jal        ProcessVerticalLineSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfRP7CEntitybP15CStoredCollPoly
     /* 1871F0 00287070 2D500000 */   daddu     $t2, $zero, $zero
     /* 1871F4 00287074 D800A1C7 */  lwc1       $f1, 0xD8($sp)
     /* 1871F8 00287078 803F023C */  lui        $v0, (0x3F800000 >> 16)

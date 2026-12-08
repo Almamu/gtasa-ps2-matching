@@ -16,7 +16,7 @@ glabel func_00128BF0
     /* 28D7C 00128BFC 4000B37F */  sq         $s3, 0x40($sp)
     /* 28D80 00128C00 2DA08000 */  daddu      $s4, $a0, $zero
     /* 28D84 00128C04 3000B27F */  sq         $s2, 0x30($sp)
-    /* 28D88 00128C08 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 28D88 00128C08 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 28D8C 00128C0C 2000B17F */  sq         $s1, 0x20($sp)
     /* 28D90 00128C10 2D98A000 */  daddu      $s3, $a1, $zero
     /* 28D94 00128C14 1000B07F */  sq         $s0, 0x10($sp)
@@ -26,7 +26,7 @@ glabel func_00128BF0
     /* 28DA4 00128C24 0600C590 */  lbu        $a1, 0x6($a2)
     /* 28DA8 00128C28 2D800001 */  daddu      $s0, $t0, $zero
     /* 28DAC 00128C2C 3CD9090C */  jal        IsSeeThrough__14SurfaceInfos_cFUi
-    /* 28DB0 00128C30 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 28DB0 00128C30 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 28DB4 00128C34 04004010 */  beqz       $v0, .L00128C48
     /* 28DB8 00128C38 00000000 */   nop
     /* 28DBC 00128C3C D6030010 */  b          .L00129B98
@@ -423,7 +423,7 @@ glabel func_00128BF0
     /* 293B8 00129238 D800AEE7 */   swc1      $f14, 0xD8($sp)
     /* 293BC 0012923C 00000000 */  nop
   .L00129240:
-    /* 293C0 00129240 F0A6040C */  jal        func_00129BC0
+    /* 293C0 00129240 F0A6040C */  jal        __ml__FfRC7CVector
     /* 293C4 00129244 3002A427 */   addiu     $a0, $sp, 0x230
     /* 293C8 00129248 9401A5C7 */  lwc1       $f5, 0x194($sp)
     /* 293CC 0012924C 3802A4C7 */  lwc1       $f4, 0x238($sp)
@@ -518,7 +518,7 @@ glabel func_00128BF0
     /* 29528 001293A8 E400AEE7 */   swc1      $f14, 0xE4($sp)
     /* 2952C 001293AC 00000000 */  nop
   .L001293B0:
-    /* 29530 001293B0 F0A6040C */  jal        func_00129BC0
+    /* 29530 001293B0 F0A6040C */  jal        __ml__FfRC7CVector
     /* 29534 001293B4 F001A427 */   addiu     $a0, $sp, 0x1F0
     /* 29538 001293B8 A001A5C7 */  lwc1       $f5, 0x1A0($sp)
     /* 2953C 001293BC F801A4C7 */  lwc1       $f4, 0x1F8($sp)
@@ -613,7 +613,7 @@ glabel func_00128BF0
     /* 29698 00129518 F000AEE7 */   swc1      $f14, 0xF0($sp)
     /* 2969C 0012951C 00000000 */  nop
   .L00129520:
-    /* 296A0 00129520 F0A6040C */  jal        func_00129BC0
+    /* 296A0 00129520 F0A6040C */  jal        __ml__FfRC7CVector
     /* 296A4 00129524 B001A427 */   addiu     $a0, $sp, 0x1B0
     /* 296A8 00129528 8801A5C7 */  lwc1       $f5, 0x188($sp)
     /* 296AC 0012952C B801A4C7 */  lwc1       $f4, 0x1B8($sp)

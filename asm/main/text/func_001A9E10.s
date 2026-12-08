@@ -11,9 +11,9 @@ nonmatching func_001A9E10, 0x688
 
 glabel func_001A9E10
     /* A9F90 001A9E10 D0FEBD27 */  addiu      $sp, $sp, -0x130
-    /* A9F94 001A9E14 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* A9F94 001A9E14 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* A9F98 001A9E18 A000BFFF */  sd         $ra, 0xA0($sp)
-    /* A9F9C 001A9E1C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* A9F9C 001A9E1C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* A9FA0 001A9E20 9000BE7F */  sq         $fp, 0x90($sp)
     /* A9FA4 001A9E24 8000B77F */  sq         $s7, 0x80($sp)
     /* A9FA8 001A9E28 7000B67F */  sq         $s6, 0x70($sp)
@@ -50,7 +50,7 @@ glabel func_001A9E10
     /* AA01C 001A9E9C 00008244 */  mtc1       $v0, $f0
     /* AA020 001A9EA0 00000000 */  nop
     /* AA024 001A9EA4 00000000 */  nop
-    /* AA028 001A9EA8 0EEC140C */  jal        func_0053B038
+    /* AA028 001A9EA8 0EEC140C */  jal        floorf
     /* AA02C 001A9EAC 00030146 */   add.s     $f12, $f0, $f1
     /* AA030 001A9EB0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA034 001A9EB4 00000244 */  mfc1       $v0, $f0
@@ -76,7 +76,7 @@ glabel func_001A9E10
     /* AA07C 001A9EFC 00008244 */  mtc1       $v0, $f0
     /* AA080 001A9F00 00000000 */  nop
     /* AA084 001A9F04 00000000 */  nop
-    /* AA088 001A9F08 0EEC140C */  jal        func_0053B038
+    /* AA088 001A9F08 0EEC140C */  jal        floorf
     /* AA08C 001A9F0C 00030146 */   add.s     $f12, $f0, $f1
     /* AA090 001A9F10 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA094 001A9F14 00001644 */  mfc1       $s6, $f0
@@ -106,7 +106,7 @@ glabel func_001A9E10
     /* AA0E4 001A9F64 00008244 */  mtc1       $v0, $f0
     /* AA0E8 001A9F68 00000000 */  nop
     /* AA0EC 001A9F6C 00000000 */  nop
-    /* AA0F0 001A9F70 0EEC140C */  jal        func_0053B038
+    /* AA0F0 001A9F70 0EEC140C */  jal        floorf
     /* AA0F4 001A9F74 00030146 */   add.s     $f12, $f0, $f1
     /* AA0F8 001A9F78 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA0FC 001A9F7C 00000244 */  mfc1       $v0, $f0
@@ -132,7 +132,7 @@ glabel func_001A9E10
     /* AA144 001A9FC4 00008244 */  mtc1       $v0, $f0
     /* AA148 001A9FC8 00000000 */  nop
     /* AA14C 001A9FCC 00000000 */  nop
-    /* AA150 001A9FD0 0EEC140C */  jal        func_0053B038
+    /* AA150 001A9FD0 0EEC140C */  jal        floorf
     /* AA154 001A9FD4 00030146 */   add.s     $f12, $f0, $f1
     /* AA158 001A9FD8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA15C 001A9FDC 00001244 */  mfc1       $s2, $f0
@@ -162,7 +162,7 @@ glabel func_001A9E10
     /* AA1AC 001AA02C 00008244 */  mtc1       $v0, $f0
     /* AA1B0 001AA030 00000000 */  nop
     /* AA1B4 001AA034 00000000 */  nop
-    /* AA1B8 001AA038 0EEC140C */  jal        func_0053B038
+    /* AA1B8 001AA038 0EEC140C */  jal        floorf
     /* AA1BC 001AA03C 00030146 */   add.s     $f12, $f0, $f1
     /* AA1C0 001AA040 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA1C4 001AA044 00000244 */  mfc1       $v0, $f0
@@ -190,7 +190,7 @@ glabel func_001A9E10
     /* AA214 001AA094 00008244 */  mtc1       $v0, $f0
     /* AA218 001AA098 00000000 */  nop
     /* AA21C 001AA09C 00000000 */  nop
-    /* AA220 001AA0A0 0EEC140C */  jal        func_0053B038
+    /* AA220 001AA0A0 0EEC140C */  jal        floorf
     /* AA224 001AA0A4 00030146 */   add.s     $f12, $f0, $f1
     /* AA228 001AA0A8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA22C 001AA0AC 00001744 */  mfc1       $s7, $f0
@@ -220,7 +220,7 @@ glabel func_001A9E10
     /* AA27C 001AA0FC 00008244 */  mtc1       $v0, $f0
     /* AA280 001AA100 00000000 */  nop
     /* AA284 001AA104 00000000 */  nop
-    /* AA288 001AA108 0EEC140C */  jal        func_0053B038
+    /* AA288 001AA108 0EEC140C */  jal        floorf
     /* AA28C 001AA10C 00030146 */   add.s     $f12, $f0, $f1
     /* AA290 001AA110 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA294 001AA114 00000244 */  mfc1       $v0, $f0
@@ -248,7 +248,7 @@ glabel func_001A9E10
     /* AA2E4 001AA164 00008244 */  mtc1       $v0, $f0
     /* AA2E8 001AA168 00000000 */  nop
     /* AA2EC 001AA16C 00000000 */  nop
-    /* AA2F0 001AA170 0EEC140C */  jal        func_0053B038
+    /* AA2F0 001AA170 0EEC140C */  jal        floorf
     /* AA2F4 001AA174 00030146 */   add.s     $f12, $f0, $f1
     /* AA2F8 001AA178 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AA2FC 001AA17C 00001E44 */  mfc1       $fp, $f0
@@ -259,9 +259,9 @@ glabel func_001A9E10
     /* AA30C 001AA18C 00000000 */  nop
   .L001AA190:
     /* AA310 001AA190 22008486 */  lh         $a0, 0x22($s4)
-    /* AA314 001AA194 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* AA314 001AA194 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AA318 001AA198 1400828E */  lw         $v0, 0x14($s4)
-    /* AA31C 001AA19C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* AA31C 001AA19C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AA320 001AA1A0 80200400 */  sll        $a0, $a0, 2
     /* AA324 001AA1A4 21186400 */  addu       $v1, $v1, $a0
     /* AA328 001AA1A8 0000638C */  lw         $v1, 0x0($v1)
@@ -322,9 +322,9 @@ glabel func_001A9E10
     /* AA3EC 001AA26C 0F002432 */  andi       $a0, $s1, 0xF
     /* AA3F0 001AA270 00190300 */  sll        $v1, $v1, 4
     /* AA3F4 001AA274 21208300 */  addu       $a0, $a0, $v1
-    /* AA3F8 001AA278 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* AA3F8 001AA278 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* AA3FC 001AA27C 40180400 */  sll        $v1, $a0, 1
-    /* AA400 001AA280 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* AA400 001AA280 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* AA404 001AA284 21186400 */  addu       $v1, $v1, $a0
     /* AA408 001AA288 80180300 */  sll        $v1, $v1, 2
     /* AA40C 001AA28C 21104300 */  addu       $v0, $v0, $v1
@@ -332,13 +332,13 @@ glabel func_001A9E10
     /* AA414 001AA294 0000558C */   lw        $s5, 0x0($v0)
   .L001AA298:
     /* AA418 001AA298 0000B08E */  lw         $s0, 0x0($s5)
-    /* AA41C 001AA29C BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* AA41C 001AA29C BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* AA420 001AA2A0 2C000296 */  lhu        $v0, 0x2C($s0)
     /* AA424 001AA2A4 62004310 */  beq        $v0, $v1, .L001AA430
     /* AA428 001AA2A8 0400B58E */   lw        $s5, 0x4($s5)
     /* AA42C 001AA2AC 22000486 */  lh         $a0, 0x22($s0)
-    /* AA430 001AA2B0 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* AA434 001AA2B4 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* AA430 001AA2B0 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* AA434 001AA2B4 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AA438 001AA2B8 1400028E */  lw         $v0, 0x14($s0)
     /* AA43C 001AA2BC 46A50046 */  mov.s      $f21, $f20
     /* AA440 001AA2C0 80200400 */  sll        $a0, $a0, 2
@@ -372,9 +372,9 @@ glabel func_001A9E10
     /* AA4AC 001AA32C 00000000 */  nop
   .L001AA330:
     /* AA4B0 001AA330 22000386 */  lh         $v1, 0x22($s0)
-    /* AA4B4 001AA334 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* AA4B4 001AA334 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* AA4B8 001AA338 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* AA4BC 001AA33C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* AA4BC 001AA33C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* AA4C0 001AA340 E000A427 */  addiu      $a0, $sp, 0xE0
     /* AA4C4 001AA344 80180300 */  sll        $v1, $v1, 2
     /* AA4C8 001AA348 21104300 */  addu       $v0, $v0, $v1
@@ -397,7 +397,7 @@ glabel func_001A9E10
     /* AA50C 001AA38C 34080046 */  c.lt.s     $f1, $f0
     /* AA510 001AA390 27000045 */  bc1f       .L001AA430
     /* AA514 001AA394 00000000 */   nop
-    /* AA518 001AA398 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* AA518 001AA398 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* AA51C 001AA39C 2C0002A6 */  sh         $v0, 0x2C($s0)
     /* AA520 001AA3A0 1400828E */  lw         $v0, 0x14($s4)
     /* AA524 001AA3A4 06004014 */  bnez       $v0, .L001AA3C0

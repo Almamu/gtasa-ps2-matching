@@ -11,13 +11,13 @@ nonmatching func_0065A670, 0x6C
 
 glabel func_0065A670
     /* 55A7F0 0065A670 6600023C */  lui        $v0, %hi(D_00661F20)
-    /* 55A7F4 0065A674 8500043C */  lui        $a0, %hi(D_0084A930)
+    /* 55A7F4 0065A674 8500043C */  lui        $a0, %hi(ms_groups__10CPedGroups)
     /* 55A7F8 0065A678 201F4224 */  addiu      $v0, $v0, %lo(D_00661F20)
     /* 55A7FC 0065A67C 4900053C */  lui        $a1, %hi(func_00494C00)
     /* 55A800 0065A680 801382AF */  sw         $v0, %gp_rel(D_0066C570)($gp)
     /* 55A804 0065A684 4900063C */  lui        $a2, %hi(func_00494C70)
     /* 55A808 0065A688 6600023C */  lui        $v0, %hi(D_00661F10)
-    /* 55A80C 0065A68C 30A98424 */  addiu      $a0, $a0, %lo(D_0084A930)
+    /* 55A80C 0065A68C 30A98424 */  addiu      $a0, $a0, %lo(ms_groups__10CPedGroups)
     /* 55A810 0065A690 101F4224 */  addiu      $v0, $v0, %lo(D_00661F10)
     /* 55A814 0065A694 004CA524 */  addiu      $a1, $a1, %lo(func_00494C00)
     /* 55A818 0065A698 841382AF */  sw         $v0, %gp_rel(D_0066C574)($gp)

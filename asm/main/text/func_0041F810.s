@@ -18,16 +18,16 @@ glabel func_0041F810
     /* 31F9A4 0041F824 2D808000 */  daddu      $s0, $a0, $zero
     /* 31F9A8 0041F828 140091AC */  sw         $s1, 0x14($a0)
     /* 31F9AC 0041F82C 1400848C */  lw         $a0, 0x14($a0)
-    /* 31F9B0 0041F830 74AE0B0C */  jal        func_002EB9D0
+    /* 31F9B0 0041F830 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 31F9B4 0041F834 14000526 */   addiu     $a1, $s0, 0x14
     /* 31F9B8 0041F838 0C00048E */  lw         $a0, 0xC($s0)
     /* 31F9BC 0041F83C D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* 31F9C0 0041F840 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* 31F9C0 0041F840 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* 31F9C4 0041F844 2D282002 */  daddu      $a1, $s1, $zero
-    /* 31F9C8 0041F848 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 31F9C8 0041F848 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 31F9CC 0041F84C 18188300 */  mult       $v1, $a0, $v1
     /* 31F9D0 0041F850 21104300 */  addu       $v0, $v0, $v1
-    /* 31F9D4 0041F854 C440120C */  jal        func_00490310
+    /* 31F9D4 0041F854 C440120C */  jal        GetTaskMain__21CPedGroupIntelligenceCFP4CPed
     /* 31F9D8 0041F858 30004424 */   addiu     $a0, $v0, 0x30
     /* 31F9DC 0041F85C 2D884000 */  daddu      $s1, $v0, $zero
     /* 31F9E0 0041F860 0D002012 */  beqz       $s1, .L0041F898

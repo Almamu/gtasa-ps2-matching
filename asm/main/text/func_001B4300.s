@@ -119,9 +119,9 @@ glabel func_001B4300
   .L001B4488:
     /* B4608 001B4488 4041023C */  lui        $v0, (0x41400000 >> 16)
     /* B460C 001B448C 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* B4610 001B4490 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* B4610 001B4490 6A00043C */  lui        $a0, %hi(ThePaths)
     /* B4614 001B4494 00088244 */  mtc1       $v0, $f1
-    /* B4618 001B4498 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* B4618 001B4498 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* B461C 001B449C 2D280000 */  daddu      $a1, $zero, $zero
     /* B4620 001B44A0 C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* B4624 001B44A4 040060C4 */  lwc1       $f0, 0x4($v1)
@@ -158,9 +158,9 @@ glabel func_001B4300
   .L001B4518:
     /* B4698 001B4518 4041023C */  lui        $v0, (0x41400000 >> 16)
     /* B469C 001B451C 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* B46A0 001B4520 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* B46A0 001B4520 6A00043C */  lui        $a0, %hi(ThePaths)
     /* B46A4 001B4524 00088244 */  mtc1       $v0, $f1
-    /* B46A8 001B4528 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* B46A8 001B4528 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* B46AC 001B452C 01000524 */  addiu      $a1, $zero, 0x1
     /* B46B0 001B4530 C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* B46B4 001B4534 040060C4 */  lwc1       $f0, 0x4($v1)
@@ -235,7 +235,7 @@ glabel func_001B4300
     /* B47B0 001B4630 7800A2AF */  sw         $v0, 0x78($sp)
     /* B47B4 001B4634 2D302002 */  daddu      $a2, $s1, $zero
     /* B47B8 001B4638 7000A0AF */  sw         $zero, 0x70($sp)
-    /* B47BC 001B463C 1840040C */  jal        func_00110060
+    /* B47BC 001B463C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* B47C0 001B4640 7400A0AF */   sw        $zero, 0x74($sp)
     /* B47C4 001B4644 CEEB140C */  jal        cosf
     /* B47C8 001B4648 06A30046 */   mov.s     $f12, $f20
@@ -276,7 +276,7 @@ glabel func_001B4300
     /* B4854 001B46D4 6400A5E7 */  swc1       $f5, 0x64($sp)
     /* B4858 001B46D8 9800A4E7 */  swc1       $f4, 0x98($sp)
     /* B485C 001B46DC 9400A2E7 */  swc1       $f2, 0x94($sp)
-    /* B4860 001B46E0 1840040C */  jal        func_00110060
+    /* B4860 001B46E0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* B4864 001B46E4 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* B4868 001B46E8 8000A0C7 */  lwc1       $f0, 0x80($sp)
     /* B486C 001B46EC 200020E6 */  swc1       $f0, 0x20($s1)

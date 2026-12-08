@@ -24,7 +24,7 @@ glabel func_002EC220
     /* 1EC3CC 002EC24C 6F126334 */  ori        $v1, $v1, (0x3A83126F & 0xFFFF)
     /* 1EC3D0 002EC250 7042043C */  lui        $a0, (0x42700000 >> 16)
     /* 1EC3D4 002EC254 00188344 */  mtc1       $v1, $f3
-    /* 1EC3D8 002EC258 740C84C7 */  lwc1       $f4, %gp_rel(D_0066BE64)($gp)
+    /* 1EC3D8 002EC258 740C84C7 */  lwc1       $f4, %gp_rel(Wind__8CWeather)($gp)
     /* 1EC3DC 002EC25C 02180046 */  mul.s      $f0, $f3, $f0
     /* 1EC3E0 002EC260 993E033C */  lui        $v1, (0x3E99999A >> 16)
     /* 1EC3E4 002EC264 9A996534 */  ori        $a1, $v1, (0x3E99999A & 0xFFFF)

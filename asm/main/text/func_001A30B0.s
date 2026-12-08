@@ -63,7 +63,7 @@ glabel func_001A30B0
     /* A32E0 001A3160 58078282 */  lb         $v0, 0x758($s4)
     /* A32E4 001A3164 15005114 */  bne        $v0, $s1, .L001A31BC
     /* A32E8 001A3168 2D208002 */   daddu     $a0, $s4, $zero
-    /* A32EC 001A316C 7068060C */  jal        func_0019A1C0
+    /* A32EC 001A316C 7068060C */  jal        GetWeaponSkill__4CPedF11eWeaponType
     /* A32F0 001A3170 2D280002 */   daddu     $a1, $s0, $zero
     /* A32F4 001A3174 2D200002 */  daddu      $a0, $s0, $zero
     /* A32F8 001A3178 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -72,7 +72,7 @@ glabel func_001A30B0
     /* A3304 001A3184 02004230 */  andi       $v0, $v0, 0x2
     /* A3308 001A3188 0C004010 */  beqz       $v0, .L001A31BC
     /* A330C 001A318C 2D208002 */   daddu     $a0, $s4, $zero
-    /* A3310 001A3190 7068060C */  jal        func_0019A1C0
+    /* A3310 001A3190 7068060C */  jal        GetWeaponSkill__4CPedF11eWeaponType
     /* A3314 001A3194 2D280002 */   daddu     $a1, $s0, $zero
     /* A3318 001A3198 2D200002 */  daddu      $a0, $s0, $zero
     /* A331C 001A319C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc

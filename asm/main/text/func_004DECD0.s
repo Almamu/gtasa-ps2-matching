@@ -19,19 +19,19 @@ glabel func_004DECD0
     /* 3DEE68 004DECE8 B0C58297 */  lhu        $v0, %gp_rel(D_006677A0)($gp)
     /* 3DEE6C 004DECEC 1D006214 */  bne        $v1, $v0, .L004DED64
     /* 3DEE70 004DECF0 00000000 */   nop
-    /* 3DEE74 004DECF4 D240150C */  jal        func_00550348
+    /* 3DEE74 004DECF4 D240150C */  jal        rand
     /* 3DEE78 004DECF8 00000000 */   nop
     /* 3DEE7C 004DECFC FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 3DEE80 004DED00 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
     /* 3DEE84 004DED04 2A084100 */  slt        $at, $v0, $at
     /* 3DEE88 004DED08 05002010 */  beqz       $at, .L004DED20
     /* 3DEE8C 004DED0C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3DEE90 004DED10 1C7B130C */  jal        func_004DEC70
+    /* 3DEE90 004DED10 1C7B130C */  jal        GetDrinkAnim__22CTaskComplexGangLeaderFP4CPed
     /* 3DEE94 004DED14 00000000 */   nop
     /* 3DEE98 004DED18 43000010 */  b          .L004DEE28
     /* 3DEE9C 004DED1C 1000BFDF */   ld        $ra, 0x10($sp)
   .L004DED20:
-    /* 3DEEA0 004DED20 D240150C */  jal        func_00550348
+    /* 3DEEA0 004DED20 D240150C */  jal        rand
     /* 3DEEA4 004DED24 00000000 */   nop
     /* 3DEEA8 004DED28 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3DEEAC 004DED2C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -52,19 +52,19 @@ glabel func_004DECD0
     /* 3DEEE4 004DED64 B4C58297 */  lhu        $v0, %gp_rel(D_006677A4)($gp)
     /* 3DEEE8 004DED68 1D006214 */  bne        $v1, $v0, .L004DEDE0
     /* 3DEEEC 004DED6C 00000000 */   nop
-    /* 3DEEF0 004DED70 D240150C */  jal        func_00550348
+    /* 3DEEF0 004DED70 D240150C */  jal        rand
     /* 3DEEF4 004DED74 00000000 */   nop
     /* 3DEEF8 004DED78 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 3DEEFC 004DED7C FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
     /* 3DEF00 004DED80 2A084100 */  slt        $at, $v0, $at
     /* 3DEF04 004DED84 05002010 */  beqz       $at, .L004DED9C
     /* 3DEF08 004DED88 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3DEF0C 004DED8C 287B130C */  jal        func_004DECA0
+    /* 3DEF0C 004DED8C 287B130C */  jal        GetSmokeAnim__22CTaskComplexGangLeaderFP4CPed
     /* 3DEF10 004DED90 00000000 */   nop
     /* 3DEF14 004DED94 23000010 */  b          .L004DEE24
     /* 3DEF18 004DED98 00000000 */   nop
   .L004DED9C:
-    /* 3DEF1C 004DED9C D240150C */  jal        func_00550348
+    /* 3DEF1C 004DED9C D240150C */  jal        rand
     /* 3DEF20 004DEDA0 00000000 */   nop
     /* 3DEF24 004DEDA4 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3DEF28 004DEDA8 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -82,7 +82,7 @@ glabel func_004DECD0
     /* 3DEF58 004DEDD8 12000010 */  b          .L004DEE24
     /* 3DEF5C 004DEDDC 17014224 */   addiu     $v0, $v0, 0x117
   .L004DEDE0:
-    /* 3DEF60 004DEDE0 D240150C */  jal        func_00550348
+    /* 3DEF60 004DEDE0 D240150C */  jal        rand
     /* 3DEF64 004DEDE4 00000000 */   nop
     /* 3DEF68 004DEDE8 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3DEF6C 004DEDEC 8047033C */  lui        $v1, (0x47800000 >> 16)

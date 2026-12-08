@@ -30,7 +30,7 @@ glabel func_001E8000
     /* E81C4 001E8044 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* E81C8 001E8048 46650046 */  mov.s      $f21, $f12
     /* E81CC 001E804C 6801A2A7 */  sh         $v0, 0x168($sp)
-    /* E81D0 001E8050 6CAF070C */  jal        func_001EBDB0
+    /* E81D0 001E8050 6CAF070C */  jal        FindRegionForCoors__9CPathFindFff
     /* E81D4 001E8054 066D0046 */   mov.s     $f20, $f13
     /* E81D8 001E8058 31010010 */  b          .L001E8520
     /* E81DC 001E805C 2D904000 */   daddu     $s2, $v0, $zero
@@ -43,7 +43,7 @@ glabel func_001E8000
     /* E81F4 001E8074 E411628C */  lw         $v0, 0x11E4($v1)
     /* E81F8 001E8078 27014010 */  beqz       $v0, .L001E8518
     /* E81FC 001E807C 00000000 */   nop
-    /* E8200 001E8080 D240150C */  jal        func_00550348
+    /* E8200 001E8080 D240150C */  jal        rand
     /* E8204 001E8084 00000000 */   nop
     /* E8208 001E8088 83490200 */  sra        $t1, $v0, 6
     /* E820C 001E808C 1C45063C */  lui        $a2, (0x451C4000 >> 16)
@@ -221,7 +221,7 @@ glabel func_001E8000
     /* E84B8 001E8338 6D000010 */  b          .L001E84F0
     /* E84BC 001E833C 21804300 */   addu      $s0, $v0, $v1
   .L001E8340:
-    /* E84C0 001E8340 D240150C */  jal        func_00550348
+    /* E84C0 001E8340 D240150C */  jal        rand
     /* E84C4 001E8344 00000000 */   nop
     /* E84C8 001E8348 FF004330 */  andi       $v1, $v0, 0xFF
     /* E84CC 001E834C 003E063C */  lui        $a2, (0x3E000000 >> 16)
@@ -309,7 +309,7 @@ glabel func_001E8000
     /* E8614 001E8494 080081E6 */  swc1       $f1, 0x8($s4)
     /* E8618 001E8498 00008CC6 */  lwc1       $f12, 0x0($s4)
     /* E861C 001E849C 04008DC6 */  lwc1       $f13, 0x4($s4)
-    /* E8620 001E84A0 281B0A0C */  jal        func_00286CA0
+    /* E8620 001E84A0 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* E8624 001E84A4 80030146 */   add.s     $f14, $f0, $f1
     /* E8628 001E84A8 6F01A293 */  lbu        $v0, 0x16F($sp)
     /* E862C 001E84AC 0E004010 */  beqz       $v0, .L001E84E8

@@ -212,7 +212,7 @@ glabel func_004750D0
     /* 375524 004753A4 2C05120C */  jal        func_004814B0
     /* 375528 004753A8 B404448E */   lw        $a0, 0x4B4($s2)
     /* 37552C 004753AC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 375530 004753B0 E416100C */  jal        func_00405B90
+    /* 375530 004753B0 E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed
     /* 375534 004753B4 2D284002 */   daddu     $a1, $s2, $zero
   .L004753B8:
     /* 375538 004753B8 01000224 */  addiu      $v0, $zero, 0x1

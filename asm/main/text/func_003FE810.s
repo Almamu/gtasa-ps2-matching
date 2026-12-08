@@ -123,7 +123,7 @@ glabel func_003FE810
     /* 2FEB14 003FE994 00608344 */  mtc1       $v1, $f12
     /* 2FEB18 003FE998 2D280000 */  daddu      $a1, $zero, $zero
     /* 2FEB1C 003FE99C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2FEB20 003FE9A0 F062100C */  jal        func_00418BC0
+    /* 2FEB20 003FE9A0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 2FEB24 003FE9A4 2D380000 */   daddu     $a3, $zero, $zero
   .L003FE9A8:
     /* 2FEB28 003FE9A8 2000BFDF */  ld         $ra, 0x20($sp)

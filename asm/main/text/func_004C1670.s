@@ -11,9 +11,9 @@ nonmatching func_004C1670, 0xAC
 
 glabel func_004C1670
     /* 3C17F0 004C1670 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 3C17F4 004C1674 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 3C17F4 004C1674 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3C17F8 004C1678 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 3C17FC 004C167C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 3C17FC 004C167C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3C1800 004C1680 1000B17F */  sq         $s1, 0x10($sp)
     /* 3C1804 004C1684 0000B07F */  sq         $s0, 0x0($sp)
     /* 3C1808 004C1688 22008384 */  lh         $v1, 0x22($a0)

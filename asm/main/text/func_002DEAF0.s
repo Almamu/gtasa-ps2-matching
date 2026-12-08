@@ -41,7 +41,7 @@ glabel func_002DEAF0
     /* 1DECDC 002DEB5C EC05828C */  lw         $v0, 0x5EC($a0)
     /* 1DECE0 002DEB60 05004014 */  bnez       $v0, .L002DEB78
     /* 1DECE4 002DEB64 00000000 */   nop
-    /* 1DECE8 002DEB68 E4F5040C */  jal        func_0013D790
+    /* 1DECE8 002DEB68 E4F5040C */  jal        IsTypeMelee__7CWeaponCFv
     /* 1DECEC 002DEB6C E0058424 */   addiu     $a0, $a0, 0x5E0
     /* 1DECF0 002DEB70 DF004010 */  beqz       $v0, .L002DEEF0
     /* 1DECF4 002DEB74 00000000 */   nop
@@ -96,13 +96,13 @@ glabel func_002DEAF0
     /* 1DEDAC 002DEC2C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1DEDB0 002DEC30 080060E4 */   swc1      $f0, 0x8($v1)
     /* 1DEDB4 002DEC34 0C004C8C */  lw         $t4, 0xC($v0)
-    /* 1DEDB8 002DEC38 8000053C */  lui        $a1, %hi(D_00803270)
+    /* 1DEDB8 002DEC38 8000053C */  lui        $a1, %hi(aPickUps__8CPickups)
     /* 1DEDBC 002DEC3C 8000063C */  lui        $a2, %hi(D_00803288)
     /* 1DEDC0 002DEC40 8000083C */  lui        $t0, %hi(D_0080328C)
     /* 1DEDC4 002DEC44 8800A6C7 */  lwc1       $f6, 0x88($sp)
     /* 1DEDC8 002DEC48 2D580000 */  daddu      $t3, $zero, $zero
     /* 1DEDCC 002DEC4C 8400A5C7 */  lwc1       $f5, 0x84($sp)
-    /* 1DEDD0 002DEC50 7032A524 */  addiu      $a1, $a1, %lo(D_00803270)
+    /* 1DEDD0 002DEC50 7032A524 */  addiu      $a1, $a1, %lo(aPickUps__8CPickups)
     /* 1DEDD4 002DEC54 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 1DEDD8 002DEC58 7000AA27 */  addiu      $t2, $sp, 0x70
     /* 1DEDDC 002DEC5C 8832C624 */  addiu      $a2, $a2, %lo(D_00803288)
@@ -225,7 +225,7 @@ glabel func_002DEAF0
     /* 1DEF98 002DEE18 04000624 */  addiu      $a2, $zero, 0x4
     /* 1DEF9C 002DEE1C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1DEFA0 002DEE20 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1DEFA4 002DEE24 0C660B0C */  jal        func_002D9830
+    /* 1DEFA4 002DEE24 0C660B0C */  jal        GenerateNewOne__8CPickupsF7CVectorUiUcUiUibPc
     /* 1DEFA8 002DEE28 2D500000 */   daddu     $t2, $zero, $zero
     /* 1DEFAC 002DEE2C 30000010 */  b          .L002DEEF0
     /* 1DEFB0 002DEE30 00000000 */   nop
@@ -276,7 +276,7 @@ glabel func_002DEAF0
     /* 1DF058 002DEED8 16000624 */  addiu      $a2, $zero, 0x16
     /* 1DF05C 002DEEDC 2D400000 */  daddu      $t0, $zero, $zero
     /* 1DF060 002DEEE0 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1DF064 002DEEE4 0C660B0C */  jal        func_002D9830
+    /* 1DF064 002DEEE4 0C660B0C */  jal        GenerateNewOne__8CPickupsF7CVectorUiUcUiUibPc
     /* 1DF068 002DEEE8 2D500000 */   daddu     $t2, $zero, $zero
     /* 1DF06C 002DEEEC 00000000 */  nop
   .L002DEEF0:

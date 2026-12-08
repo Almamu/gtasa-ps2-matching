@@ -31,7 +31,7 @@ glabel func_00569930
     /* 469AF8 00569978 2D200000 */  daddu      $a0, $zero, $zero
     /* 469AFC 0056997C 23104500 */  subu       $v0, $v0, $a1
     /* 469B00 00569980 01005324 */  addiu      $s3, $v0, 0x1
-    /* 469B04 00569984 2C65150C */  jal        func_005594B0
+    /* 469B04 00569984 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 469B08 00569988 FFFF6526 */   addiu     $a1, $s3, -0x1
     /* 469B0C 0056998C 2A081300 */  slt        $at, $zero, $s3
     /* 469B10 00569990 2F002010 */  beqz       $at, .L00569A50
@@ -41,8 +41,8 @@ glabel func_00569930
     /* 469B20 005699A0 0000A88C */  lw         $t0, 0x0($a1)
     /* 469B24 005699A4 23209100 */  subu       $a0, $a0, $s1
     /* 469B28 005699A8 80280400 */  sll        $a1, $a0, 2
-    /* 469B2C 005699AC 8800043C */  lui        $a0, %hi(D_00881730)
-    /* 469B30 005699B0 30178424 */  addiu      $a0, $a0, %lo(D_00881730)
+    /* 469B2C 005699AC 8800043C */  lui        $a0, %hi(m_nDJBanterIndexHistory__20CAERadioTrackManager)
+    /* 469B30 005699B0 30178424 */  addiu      $a0, $a0, %lo(m_nDJBanterIndexHistory__20CAERadioTrackManager)
     /* 469B34 005699B4 21388500 */  addu       $a3, $a0, $a1
     /* 469B38 005699B8 6400043C */  lui        $a0, %hi(D_00646AE0)
     /* 469B3C 005699BC E06A8424 */  addiu      $a0, $a0, %lo(D_00646AE0)

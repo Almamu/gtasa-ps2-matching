@@ -16,9 +16,9 @@ glabel func_002E0B20
     /* 1E0CAC 002E0B2C 3000B17F */  sq         $s1, 0x30($sp)
     /* 1E0CB0 002E0B30 2D900000 */  daddu      $s2, $zero, $zero
     /* 1E0CB4 002E0B34 2000B07F */  sq         $s0, 0x20($sp)
-    /* 1E0CB8 002E0B38 8000113C */  lui        $s1, %hi(D_00803270)
+    /* 1E0CB8 002E0B38 8000113C */  lui        $s1, %hi(aPickUps__8CPickups)
     /* 1E0CBC 002E0B3C 1400B9E7 */  swc1       $f25, 0x14($sp)
-    /* 1E0CC0 002E0B40 70323126 */  addiu      $s1, $s1, %lo(D_00803270)
+    /* 1E0CC0 002E0B40 70323126 */  addiu      $s1, $s1, %lo(aPickUps__8CPickups)
     /* 1E0CC4 002E0B44 1000B8E7 */  swc1       $f24, 0x10($sp)
     /* 1E0CC8 002E0B48 2D800000 */  daddu      $s0, $zero, $zero
     /* 1E0CCC 002E0B4C 0C00B7E7 */  swc1       $f23, 0xC($sp)
@@ -82,14 +82,14 @@ glabel func_002E0B20
     /* 1E0DB0 002E0C30 1F000226 */  addiu      $v0, $s0, 0x1F
     /* 1E0DB4 002E0C34 43290200 */  sra        $a1, $v0, 5
   .L002E0C38:
-    /* 1E0DB8 002E0C38 8000023C */  lui        $v0, %hi(D_00803270)
+    /* 1E0DB8 002E0C38 8000023C */  lui        $v0, %hi(aPickUps__8CPickups)
     /* 1E0DBC 002E0C3C 40190500 */  sll        $v1, $a1, 5
-    /* 1E0DC0 002E0C40 70324224 */  addiu      $v0, $v0, %lo(D_00803270)
+    /* 1E0DC0 002E0C40 70324224 */  addiu      $v0, $v0, %lo(aPickUps__8CPickups)
     /* 1E0DC4 002E0C44 07000424 */  addiu      $a0, $zero, 0x7
     /* 1E0DC8 002E0C48 21104300 */  addu       $v0, $v0, $v1
     /* 1E0DCC 002E0C4C 1A004294 */  lhu        $v0, 0x1A($v0)
     /* 1E0DD0 002E0C50 00140200 */  sll        $v0, $v0, 16
-    /* 1E0DD4 002E0C54 80AE090C */  jal        func_0026BA00
+    /* 1E0DD4 002E0C54 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 1E0DD8 002E0C58 2528A200 */   or        $a1, $a1, $v0
     /* 1E0DDC 002E0C5C 0400248E */  lw         $a0, 0x4($s1)
     /* 1E0DE0 002E0C60 0D008010 */  beqz       $a0, .L002E0C98

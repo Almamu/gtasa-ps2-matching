@@ -99,8 +99,8 @@ glabel func_00118AA0
     /* 18D64 00118BE4 00000000 */  nop
   .L00118BE8:
     /* 18D68 00118BE8 22008486 */  lh         $a0, 0x22($s4)
-    /* 18D6C 00118BEC 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 18D70 00118BF0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 18D6C 00118BEC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 18D70 00118BF0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 18D74 00118BF4 80200400 */  sll        $a0, $a0, 2
     /* 18D78 00118BF8 21186400 */  addu       $v1, $v1, $a0
     /* 18D7C 00118BFC 0000638C */  lw         $v1, 0x0($v1)

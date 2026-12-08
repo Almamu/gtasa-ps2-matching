@@ -10,10 +10,10 @@
 nonmatching func_00495F40, 0xE0
 
 glabel func_00495F40
-    /* 3960C0 00495F40 8500063C */  lui        $a2, %hi(D_0084A930)
+    /* 3960C0 00495F40 8500063C */  lui        $a2, %hi(ms_groups__10CPedGroups)
     /* 3960C4 00495F44 2D580000 */  daddu      $t3, $zero, $zero
     /* 3960C8 00495F48 98138727 */  addiu      $a3, $gp, %gp_rel(D_0066C588)
-    /* 3960CC 00495F4C 30A9C624 */  addiu      $a2, $a2, %lo(D_0084A930)
+    /* 3960CC 00495F4C 30A9C624 */  addiu      $a2, $a2, %lo(ms_groups__10CPedGroups)
     /* 3960D0 00495F50 2B280400 */  sltu       $a1, $zero, $a0
     /* 3960D4 00495F54 00000000 */  nop
   .L00495F58:
@@ -61,9 +61,9 @@ glabel func_00495F40
     /* 396160 00495FE0 07006010 */  beqz       $v1, .L00496000
     /* 396164 00495FE4 00000000 */   nop
     /* 396168 00495FE8 D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* 39616C 00495FEC 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* 39616C 00495FEC 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* 396170 00495FF0 18186301 */  mult       $v1, $t3, $v1
-    /* 396174 00495FF4 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 396174 00495FF4 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 396178 00495FF8 07000010 */  b          .L00496018
     /* 39617C 00495FFC 21104300 */   addu      $v0, $v0, $v1
   .L00496000:

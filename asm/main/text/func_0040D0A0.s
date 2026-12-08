@@ -25,7 +25,7 @@ glabel func_0040D0A0
     /* 30D250 0040D0D0 2D380000 */  daddu      $a3, $zero, $zero
     /* 30D254 0040D0D4 2D400000 */  daddu      $t0, $zero, $zero
     /* 30D258 0040D0D8 2D480000 */  daddu      $t1, $zero, $zero
-    /* 30D25C 0040D0DC 48B00B0C */  jal        func_002EC120
+    /* 30D25C 0040D0DC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30D260 0040D0E0 2D202002 */   daddu     $a0, $s1, $zero
     /* 30D264 0040D0E4 31004292 */  lbu        $v0, 0x31($s2)
     /* 30D268 0040D0E8 08004010 */  beqz       $v0, .L0040D10C

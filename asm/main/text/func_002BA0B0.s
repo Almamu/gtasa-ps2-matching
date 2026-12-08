@@ -309,8 +309,8 @@ glabel func_002BA0B0
     /* 1BA6B0 002BA530 01080246 */  sub.s      $f0, $f1, $f2
     /* 1BA6B4 002BA534 4040053C */  lui        $a1, (0x40400000 >> 16)
     /* 1BA6B8 002BA538 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 1BA6BC 002BA53C 7B00043C */  lui        $a0, %hi(D_007A8880)
-    /* 1BA6C0 002BA540 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 1BA6BC 002BA53C 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1BA6C0 002BA540 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1BA6C4 002BA544 00108544 */  mtc1       $a1, $f2
     /* 1BA6C8 002BA548 02A80046 */  mul.s      $f0, $f21, $f0
     /* 1BA6CC 002BA54C 83180246 */  div.s      $f2, $f3, $f2
@@ -403,7 +403,7 @@ glabel func_002BA0B0
     /* 1BA81C 002BA69C 80100500 */  sll        $v0, $a1, 2
     /* 1BA820 002BA6A0 21108200 */  addu       $v0, $a0, $v0
     /* 1BA824 002BA6A4 0000428C */  lw         $v0, 0x0($v0)
-    /* 1BA828 002BA6A8 4CD10A0C */  jal        func_002B4530
+    /* 1BA828 002BA6A8 4CD10A0C */  jal        GetLightingFromCollision__10CTrainNodeFv
     /* 1BA82C 002BA6AC 21204300 */   addu      $a0, $v0, $v1
     /* 1BA830 002BA6B0 FF004330 */  andi       $v1, $v0, 0xFF
     /* 1BA834 002BA6B4 00064592 */  lbu        $a1, 0x600($s2)
@@ -438,7 +438,7 @@ glabel func_002BA0B0
     /* 1BA8A8 002BA728 00000000 */  nop
     /* 1BA8AC 002BA72C 01000446 */  sub.s      $f0, $f0, $f4
     /* 1BA8B0 002BA730 1A280046 */  mula.s     $f5, $f0
-    /* 1BA8B4 002BA734 4CD10A0C */  jal        func_002B4530
+    /* 1BA8B4 002BA734 4CD10A0C */  jal        GetLightingFromCollision__10CTrainNodeFv
     /* 1BA8B8 002BA738 1C0D0446 */   madd.s    $f20, $f1, $f4
     /* 1BA8BC 002BA73C FF004430 */  andi       $a0, $v0, 0xFF
     /* 1BA8C0 002BA740 003F033C */  lui        $v1, (0x3F000000 >> 16)

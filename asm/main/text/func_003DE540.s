@@ -45,7 +45,7 @@ glabel func_003DE540
     /* 2DE738 003DE5B8 03031446 */  div.s      $f12, $f0, $f20
     /* 2DE73C 003DE5BC 00000000 */  nop
     /* 2DE740 003DE5C0 00000000 */  nop
-    /* 2DE744 003DE5C4 10ED140C */  jal        func_0053B440
+    /* 2DE744 003DE5C4 10ED140C */  jal        log10f
     /* 2DE748 003DE5C8 00000000 */   nop
     /* 2DE74C 003DE5CC 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 2DE750 003DE5D0 00088244 */  mtc1       $v0, $f1

@@ -57,7 +57,7 @@ glabel func_0019C840
     /* 9CA68 0019C8E8 24106200 */  and        $v0, $v1, $v0
     /* 9CA6C 0019C8EC 600502AE */  sw         $v0, 0x560($s0)
   .L0019C8F0:
-    /* 9CA70 0019C8F0 1073060C */  jal        func_0019CC40
+    /* 9CA70 0019C8F0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 9CA74 0019C8F4 00000000 */   nop
     /* 9CA78 0019C8F8 05004010 */  beqz       $v0, .L0019C910
     /* 9CA7C 0019C8FC 00000000 */   nop
@@ -120,7 +120,7 @@ glabel func_0019C840
     /* 9CB4C 0019C9CC 24106200 */  and        $v0, $v1, $v0
     /* 9CB50 0019C9D0 600502AE */  sw         $v0, 0x560($s0)
   .L0019C9D4:
-    /* 9CB54 0019C9D4 1073060C */  jal        func_0019CC40
+    /* 9CB54 0019C9D4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 9CB58 0019C9D8 00000000 */   nop
     /* 9CB5C 0019C9DC 05004010 */  beqz       $v0, .L0019C9F4
     /* 9CB60 0019C9E0 00000000 */   nop
@@ -183,7 +183,7 @@ glabel func_0019C840
     /* 9CC30 0019CAB0 24106200 */  and        $v0, $v1, $v0
     /* 9CC34 0019CAB4 600502AE */  sw         $v0, 0x560($s0)
   .L0019CAB8:
-    /* 9CC38 0019CAB8 1073060C */  jal        func_0019CC40
+    /* 9CC38 0019CAB8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 9CC3C 0019CABC 00000000 */   nop
     /* 9CC40 0019CAC0 05004010 */  beqz       $v0, .L0019CAD8
     /* 9CC44 0019CAC4 00000000 */   nop

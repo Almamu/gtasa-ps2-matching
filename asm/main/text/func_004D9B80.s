@@ -42,7 +42,7 @@ glabel func_004D9B80
     /* 3D9D74 004D9BF4 7C3B040C */  jal        func_0010EDF0
     /* 3D9D78 004D9BF8 4000A527 */   addiu     $a1, $sp, 0x40
     /* 3D9D7C 004D9BFC 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3D9D80 004D9C00 E83A040C */  jal        func_0010EBA0
+    /* 3D9D80 004D9C00 E83A040C */  jal        __dt__7CMatrixFv
     /* 3D9D84 004D9C04 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3D9D88 004D9C08 7C01438E */  lw         $v1, 0x17C($s2)
     /* 3D9D8C 004D9C0C 40001026 */  addiu      $s0, $s0, 0x40

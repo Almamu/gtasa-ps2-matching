@@ -10,7 +10,7 @@
 nonmatching func_002D1FC0, 0x88
 
 glabel func_002D1FC0
-    /* 1D2140 002D1FC0 B80D8397 */  lhu        $v1, %gp_rel(D_0066BFA8)($gp)
+    /* 1D2140 002D1FC0 B80D8397 */  lhu        $v1, %gp_rel(Status__7CDarkel)($gp)
     /* 1D2144 002D1FC4 01000224 */  addiu      $v0, $zero, 0x1
     /* 1D2148 002D1FC8 03006210 */  beq        $v1, $v0, .L002D1FD8
     /* 1D214C 002D1FCC 04000224 */   addiu     $v0, $zero, 0x4

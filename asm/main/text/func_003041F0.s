@@ -47,7 +47,7 @@ glabel func_003041F0
     /* 2043F0 00304270 040040A0 */  sb         $zero, 0x4($v0)
     /* 2043F4 00304274 050040A0 */  sb         $zero, 0x5($v0)
     /* 2043F8 00304278 0000448C */  lw         $a0, 0x0($v0)
-    /* 2043FC 0030427C 74AE0B0C */  jal        func_002EB9D0
+    /* 2043FC 0030427C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 204400 00304280 2D284000 */   daddu     $a1, $v0, $zero
     /* 204404 00304284 00000000 */  nop
   .L00304288:

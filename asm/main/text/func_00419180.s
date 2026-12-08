@@ -44,7 +44,7 @@ glabel func_00419180
     /* 319378 004191F8 2C05120C */  jal        func_004814B0
     /* 31937C 004191FC B404048E */   lw        $a0, 0x4B4($s0)
     /* 319380 00419200 2D204000 */  daddu      $a0, $v0, $zero
-    /* 319384 00419204 E416100C */  jal        func_00405B90
+    /* 319384 00419204 E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed
     /* 319388 00419208 2D280002 */   daddu     $a1, $s0, $zero
     /* 31938C 0041920C 6A000010 */  b          .L004193B8
     /* 319390 00419210 2000BFDF */   ld        $ra, 0x20($sp)
@@ -58,12 +58,12 @@ glabel func_00419180
   .L0041922C:
     /* 3193AC 0041922C B404028E */  lw         $v0, 0x4B4($s0)
     /* 3193B0 00419230 2D880000 */  daddu      $s1, $zero, $zero
-    /* 3193B4 00419234 F47E110C */  jal        func_0045FBD0
+    /* 3193B4 00419234 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3193B8 00419238 04004424 */   addiu     $a0, $v0, 0x4
     /* 3193BC 0041923C 0F004010 */  beqz       $v0, .L0041927C
     /* 3193C0 00419240 00000000 */   nop
     /* 3193C4 00419244 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 3193C8 00419248 F47E110C */  jal        func_0045FBD0
+    /* 3193C8 00419248 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3193CC 0041924C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3193D0 00419250 0000598C */  lw         $t9, 0x0($v0)
     /* 3193D4 00419254 1800398F */  lw         $t9, 0x18($t9)
@@ -73,7 +73,7 @@ glabel func_00419180
     /* 3193E4 00419264 05004314 */  bne        $v0, $v1, .L0041927C
     /* 3193E8 00419268 00000000 */   nop
     /* 3193EC 0041926C B404028E */  lw         $v0, 0x4B4($s0)
-    /* 3193F0 00419270 F47E110C */  jal        func_0045FBD0
+    /* 3193F0 00419270 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3193F4 00419274 04004424 */   addiu     $a0, $v0, 0x4
     /* 3193F8 00419278 2D884000 */  daddu      $s1, $v0, $zero
   .L0041927C:
@@ -115,7 +115,7 @@ glabel func_00419180
     /* 319480 00419300 2C05120C */  jal        func_004814B0
     /* 319484 00419304 B404048E */   lw        $a0, 0x4B4($s0)
     /* 319488 00419308 2D204000 */  daddu      $a0, $v0, $zero
-    /* 31948C 0041930C E416100C */  jal        func_00405B90
+    /* 31948C 0041930C E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed
     /* 319490 00419310 2D280002 */   daddu     $a1, $s0, $zero
     /* 319494 00419314 27000010 */  b          .L004193B4
     /* 319498 00419318 00000000 */   nop

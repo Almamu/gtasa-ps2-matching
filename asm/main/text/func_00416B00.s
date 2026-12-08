@@ -18,7 +18,7 @@ glabel func_00416B00
     /* 316C94 00416B14 1000848C */  lw         $a0, 0x10($a0)
     /* 316C98 00416B18 05008010 */  beqz       $a0, .L00416B30
     /* 316C9C 00416B1C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 316CA0 00416B20 9877060C */  jal        func_0019DE60
+    /* 316CA0 00416B20 9877060C */  jal        IsAlive__4CPedCFv
     /* 316CA4 00416B24 00000000 */   nop
     /* 316CA8 00416B28 29004014 */  bnez       $v0, .L00416BD0
     /* 316CAC 00416B2C 00000000 */   nop
@@ -31,13 +31,13 @@ glabel func_00416B00
     /* 316CC4 00416B44 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 316CC8 00416B48 10002526 */   addiu     $a1, $s1, 0x10
   .L00416B4C:
-    /* 316CCC 00416B4C 285A100C */  jal        func_004168A0
+    /* 316CCC 00416B4C 285A100C */  jal        GetTargetPed__36CTaskComplexSeekCoverUntilTargetDeadCFv
     /* 316CD0 00416B50 2D202002 */   daddu     $a0, $s1, $zero
     /* 316CD4 00416B54 100022AE */  sw         $v0, 0x10($s1)
     /* 316CD8 00416B58 1000248E */  lw         $a0, 0x10($s1)
     /* 316CDC 00416B5C 03008010 */  beqz       $a0, .L00416B6C
     /* 316CE0 00416B60 00000000 */   nop
-    /* 316CE4 00416B64 74AE0B0C */  jal        func_002EB9D0
+    /* 316CE4 00416B64 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 316CE8 00416B68 10002526 */   addiu     $a1, $s1, 0x10
   .L00416B6C:
     /* 316CEC 00416B6C 1000228E */  lw         $v0, 0x10($s1)
@@ -61,7 +61,7 @@ glabel func_00416B00
     /* 316D34 00416BB4 00608344 */  mtc1       $v1, $f12
     /* 316D38 00416BB8 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 316D3C 00416BBC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 316D40 00416BC0 F062100C */  jal        func_00418BC0
+    /* 316D40 00416BC0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 316D44 00416BC4 2D380000 */   daddu     $a3, $zero, $zero
     /* 316D48 00416BC8 86000010 */  b          .L00416DE4
     /* 316D4C 00416BCC 2000BFDF */   ld        $ra, 0x20($sp)
@@ -69,7 +69,7 @@ glabel func_00416B00
     /* 316D50 00416BD0 1400248E */  lw         $a0, 0x14($s1)
     /* 316D54 00416BD4 05008010 */  beqz       $a0, .L00416BEC
     /* 316D58 00416BD8 00000000 */   nop
-    /* 316D5C 00416BDC 9877060C */  jal        func_0019DE60
+    /* 316D5C 00416BDC 9877060C */  jal        IsAlive__4CPedCFv
     /* 316D60 00416BE0 00000000 */   nop
     /* 316D64 00416BE4 7D004014 */  bnez       $v0, .L00416DDC
     /* 316D68 00416BE8 00000000 */   nop
@@ -82,13 +82,13 @@ glabel func_00416B00
     /* 316D80 00416C00 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 316D84 00416C04 14002526 */   addiu     $a1, $s1, 0x14
   .L00416C08:
-    /* 316D88 00416C08 285A100C */  jal        func_004168A0
+    /* 316D88 00416C08 285A100C */  jal        GetTargetPed__36CTaskComplexSeekCoverUntilTargetDeadCFv
     /* 316D8C 00416C0C 2D202002 */   daddu     $a0, $s1, $zero
     /* 316D90 00416C10 140022AE */  sw         $v0, 0x14($s1)
     /* 316D94 00416C14 1400248E */  lw         $a0, 0x14($s1)
     /* 316D98 00416C18 03008010 */  beqz       $a0, .L00416C28
     /* 316D9C 00416C1C 00000000 */   nop
-    /* 316DA0 00416C20 74AE0B0C */  jal        func_002EB9D0
+    /* 316DA0 00416C20 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 316DA4 00416C24 14002526 */   addiu     $a1, $s1, 0x14
   .L00416C28:
     /* 316DA8 00416C28 1400228E */  lw         $v0, 0x14($s1)
@@ -112,7 +112,7 @@ glabel func_00416B00
     /* 316DF0 00416C70 00608344 */  mtc1       $v1, $f12
     /* 316DF4 00416C74 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 316DF8 00416C78 2D300000 */  daddu      $a2, $zero, $zero
-    /* 316DFC 00416C7C F062100C */  jal        func_00418BC0
+    /* 316DFC 00416C7C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 316E00 00416C80 2D380000 */   daddu     $a3, $zero, $zero
     /* 316E04 00416C84 56000010 */  b          .L00416DE0
     /* 316E08 00416C88 00000000 */   nop
@@ -194,7 +194,7 @@ glabel func_00416B00
     /* 316F28 00416DA8 00608344 */  mtc1       $v1, $f12
     /* 316F2C 00416DAC D0070524 */  addiu      $a1, $zero, 0x7D0
     /* 316F30 00416DB0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 316F34 00416DB4 F062100C */  jal        func_00418BC0
+    /* 316F34 00416DB4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 316F38 00416DB8 2D380000 */   daddu     $a3, $zero, $zero
     /* 316F3C 00416DBC 2D284000 */  daddu      $a1, $v0, $zero
   .L00416DC0:

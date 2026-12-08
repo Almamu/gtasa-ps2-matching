@@ -17,14 +17,14 @@ glabel func_00159A30
     /* 59BC0 00159A40 D409848C */  lw         $a0, 0x9D4($a0)
     /* 59BC4 00159A44 04008010 */  beqz       $a0, .L00159A58
     /* 59BC8 00159A48 00000000 */   nop
-    /* 59BCC 00159A4C 3C560F0C */  jal        func_003D58F0
+    /* 59BCC 00159A4C 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 59BD0 00159A50 00000000 */   nop
     /* 59BD4 00159A54 D40900AE */  sw         $zero, 0x9D4($s0)
   .L00159A58:
     /* 59BD8 00159A58 D809048E */  lw         $a0, 0x9D8($s0)
     /* 59BDC 00159A5C 04008010 */  beqz       $a0, .L00159A70
     /* 59BE0 00159A60 00000000 */   nop
-    /* 59BE4 00159A64 3C560F0C */  jal        func_003D58F0
+    /* 59BE4 00159A64 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 59BE8 00159A68 00000000 */   nop
     /* 59BEC 00159A6C D80900AE */  sw         $zero, 0x9D8($s0)
   .L00159A70:

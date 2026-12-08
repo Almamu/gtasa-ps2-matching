@@ -20,13 +20,13 @@ glabel func_001A7290
     /* A742C 001A72AC 27006010 */  beqz       $v1, .L001A734C
     /* A7430 001A72B0 2D88A000 */   daddu     $s1, $a1, $zero
     /* A7434 001A72B4 B804448E */  lw         $a0, 0x4B8($s2)
-    /* A7438 001A72B8 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A7438 001A72B8 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A743C 001A72BC D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A7440 001A72C0 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A7440 001A72C0 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A7444 001A72C4 3800848C */  lw         $a0, 0x38($a0)
     /* A7448 001A72C8 18188300 */  mult       $v1, $a0, $v1
     /* A744C 001A72CC 21104300 */  addu       $v0, $v0, $v1
-    /* A7450 001A72D0 A03A120C */  jal        func_0048EA80
+    /* A7450 001A72D0 A03A120C */  jal        CountMembersExcludingLeader__19CPedGroupMembershipCFv
     /* A7454 001A72D4 08004424 */   addiu     $a0, $v0, 0x8
     /* A7458 001A72D8 1C004018 */  blez       $v0, .L001A734C
     /* A745C 001A72DC 00000000 */   nop
@@ -48,9 +48,9 @@ glabel func_001A7290
     /* A749C 001A731C 2D304000 */  daddu      $a2, $v0, $zero
     /* A74A0 001A7320 24950F0C */  jal        func_003E5490
     /* A74A4 001A7324 4000A427 */   addiu     $a0, $sp, 0x40
-    /* A74A8 001A7328 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* A74A8 001A7328 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* A74AC 001A732C 4000A527 */  addiu      $a1, $sp, 0x40
-    /* A74B0 001A7330 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* A74B0 001A7330 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* A74B4 001A7334 21105000 */  addu       $v0, $v0, $s0
     /* A74B8 001A7338 BC3F120C */  jal        func_0048FEF0
     /* A74BC 001A733C 30004424 */   addiu     $a0, $v0, 0x30

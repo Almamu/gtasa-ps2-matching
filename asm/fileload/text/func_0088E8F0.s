@@ -20,7 +20,7 @@ glabel func_0088E8F0
     /* F8C 0088E90C 5000A727 */  addiu      $a3, $sp, 0x50
     /* F90 0088E910 3000A827 */  addiu      $t0, $sp, 0x30
     /* F94 0088E914 7800A927 */  addiu      $t1, $sp, 0x78
-    /* F98 0088E918 2A44150C */  jal        func_005510A8
+    /* F98 0088E918 2A44150C */  jal        sscanf
     /* F9C 0088E91C 7400AA27 */   addiu     $t2, $sp, 0x74
     /* FA0 0088E920 05000324 */  addiu      $v1, $zero, 0x5
     /* FA4 0088E924 08004314 */  bne        $v0, $v1, .L0088E948
@@ -39,7 +39,7 @@ glabel func_0088E8F0
     /* FD4 0088E954 7C00A627 */  addiu      $a2, $sp, 0x7C
     /* FD8 0088E958 5000A727 */  addiu      $a3, $sp, 0x50
     /* FDC 0088E95C 3000A827 */  addiu      $t0, $sp, 0x30
-    /* FE0 0088E960 2A44150C */  jal        func_005510A8
+    /* FE0 0088E960 2A44150C */  jal        sscanf
     /* FE4 0088E964 7000A927 */   addiu     $t1, $sp, 0x70
     /* FE8 0088E968 04000324 */  addiu      $v1, $zero, 0x4
     /* FEC 0088E96C 04004310 */  beq        $v0, $v1, .L0088E980
@@ -69,7 +69,7 @@ glabel func_0088E8F0
     /* 1044 0088E9C4 3000A827 */  addiu      $t0, $sp, 0x30
     /* 1048 0088E9C8 7000A927 */  addiu      $t1, $sp, 0x70
     /* 104C 0088E9CC 7800AA27 */  addiu      $t2, $sp, 0x78
-    /* 1050 0088E9D0 2A44150C */  jal        func_005510A8
+    /* 1050 0088E9D0 2A44150C */  jal        sscanf
     /* 1054 0088E9D4 7400AB27 */   addiu     $t3, $sp, 0x74
     /* 1058 0088E9D8 1D000010 */  b          .L0088EA50
     /* 105C 0088E9DC 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_0088E8F0
     /* 107C 0088E9FC 3000A827 */  addiu      $t0, $sp, 0x30
     /* 1080 0088EA00 7000A927 */  addiu      $t1, $sp, 0x70
     /* 1084 0088EA04 7800AA27 */  addiu      $t2, $sp, 0x78
-    /* 1088 0088EA08 2A44150C */  jal        func_005510A8
+    /* 1088 0088EA08 2A44150C */  jal        sscanf
     /* 108C 0088EA0C 6800AB27 */   addiu     $t3, $sp, 0x68
     /* 1090 0088EA10 0F000010 */  b          .L0088EA50
     /* 1094 0088EA14 00000000 */   nop
@@ -101,7 +101,7 @@ glabel func_0088E8F0
     /* 10BC 0088EA3C 3000A827 */  addiu      $t0, $sp, 0x30
     /* 10C0 0088EA40 7000A927 */  addiu      $t1, $sp, 0x70
     /* 10C4 0088EA44 7800AA27 */  addiu      $t2, $sp, 0x78
-    /* 10C8 0088EA48 2A44150C */  jal        func_005510A8
+    /* 10C8 0088EA48 2A44150C */  jal        sscanf
     /* 10CC 0088EA4C 6800AB27 */   addiu     $t3, $sp, 0x68
   .L0088EA50:
     /* 10D0 0088EA50 7400A28F */  lw         $v0, 0x74($sp)

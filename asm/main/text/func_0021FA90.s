@@ -27,15 +27,15 @@ glabel func_0021FA90
     /* 11FC48 0021FAC8 FC0C2292 */  lbu        $v0, 0xCFC($s1)
     /* 11FC4C 0021FACC 0B004014 */  bnez       $v0, .L0021FAFC
     /* 11FC50 0021FAD0 FFFF6224 */   addiu     $v0, $v1, -0x1
-    /* 11FC54 0021FAD4 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 11FC58 0021FAD8 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
+    /* 11FC54 0021FAD4 6A00043C */  lui        $a0, %hi(TheText)
+    /* 11FC58 0021FAD8 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 11FC5C 0021FADC C0A082A3 */  sb         $v0, %gp_rel(D_006652B0)($gp)
-    /* 11FC60 0021FAE0 643B060C */  jal        func_0018ED90
+    /* 11FC60 0021FAE0 643B060C */  jal        Get__5CTextFPCc
     /* 11FC64 0021FAE4 28A38527 */   addiu     $a1, $gp, %gp_rel(D_00665518)
     /* 11FC68 0021FAE8 2D204000 */  daddu      $a0, $v0, $zero
     /* 11FC6C 0021FAEC 01000524 */  addiu      $a1, $zero, 0x1
     /* 11FC70 0021FAF0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 11FC74 0021FAF4 98A40A0C */  jal        func_002A9260
+    /* 11FC74 0021FAF4 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 11FC78 0021FAF8 2D380000 */   daddu     $a3, $zero, $zero
   .L0021FAFC:
     /* 11FC7C 0021FAFC 14058293 */  lbu        $v0, %gp_rel(D_0066B704)($gp)

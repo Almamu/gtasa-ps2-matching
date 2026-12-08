@@ -11,9 +11,9 @@ nonmatching func_004AB230, 0xE8
 
 glabel func_004AB230
     /* 3AB3B0 004AB230 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 3AB3B4 004AB234 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 3AB3B4 004AB234 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3AB3B8 004AB238 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 3AB3BC 004AB23C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3AB3BC 004AB23C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3AB3C0 004AB240 2000B27F */  sq         $s2, 0x20($sp)
     /* 3AB3C4 004AB244 1000B17F */  sq         $s1, 0x10($sp)
     /* 3AB3C8 004AB248 2D90A000 */  daddu      $s2, $a1, $zero

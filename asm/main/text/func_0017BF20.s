@@ -57,7 +57,7 @@ glabel func_0017BF20
   .L0017BFC4:
     /* 7C144 0017BFC4 50C30234 */  ori        $v0, $zero, 0xC350
     /* 7C148 0017BFC8 00088244 */  mtc1       $v0, $f1
-    /* 7C14C 0017BFCC 540C80C7 */  lwc1       $f0, %gp_rel(D_0066BE44)($gp)
+    /* 7C14C 0017BFCC 540C80C7 */  lwc1       $f0, %gp_rel(Foggyness__8CWeather)($gp)
     /* 7C150 0017BFD0 60088046 */  cvt.s.w    $f1, $f1
     /* 7C154 0017BFD4 43100146 */  div.s      $f1, $f2, $f1
     /* 7C158 0017BFD8 00000000 */  nop
@@ -98,7 +98,7 @@ glabel func_0017BF20
     /* 7C1D8 0017C058 01004230 */  andi       $v0, $v0, 0x1
     /* 7C1DC 0017C05C 05004010 */  beqz       $v0, .L0017C074
     /* 7C1E0 0017C060 00000000 */   nop
-    /* 7C1E4 0017C064 F8148293 */  lbu        $v0, %gp_rel(D_0066C6E8)($gp)
+    /* 7C1E4 0017C064 F8148293 */  lbu        $v0, %gp_rel(m_bCurrentZoneIsGangArea__9CPopCycle)($gp)
     /* 7C1E8 0017C068 02004010 */  beqz       $v0, .L0017C074
     /* 7C1EC 0017C06C 00000000 */   nop
     /* 7C1F0 0017C070 2D800000 */  daddu      $s0, $zero, $zero

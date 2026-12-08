@@ -42,7 +42,7 @@ glabel func_004341A0
   .L00434214:
     /* 334394 00434214 0C00458E */  lw         $a1, 0xC($s2)
     /* 334398 00434218 3400468E */  lw         $a2, 0x34($s2)
-    /* 33439C 0043421C E802110C */  jal        func_00440BA0
+    /* 33439C 0043421C E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 3343A0 00434220 5000A427 */   addiu     $a0, $sp, 0x50
     /* 3343A4 00434224 5000A0C7 */  lwc1       $f0, 0x50($sp)
     /* 3343A8 00434228 2D302002 */  daddu      $a2, $s1, $zero

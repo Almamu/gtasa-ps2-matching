@@ -31,11 +31,11 @@ glabel func_004BB070
   .L004BB0B8:
     /* 3BB238 004BB0B8 141482AF */  sw         $v0, %gp_rel(D_0066C604)($gp)
     /* 3BB23C 004BB0BC 14000424 */  addiu      $a0, $zero, 0x14
-    /* 3BB240 004BB0C0 281480AF */  sw         $zero, %gp_rel(D_0066C618)($gp)
-    /* 3BB244 004BB0C4 2C1480A3 */  sb         $zero, %gp_rel(D_0066C61C)($gp)
-    /* 3BB248 004BB0C8 341480AF */  sw         $zero, %gp_rel(D_0066C624)($gp)
-    /* 3BB24C 004BB0CC C005040C */  jal        func_00101700
-    /* 3BB250 004BB0D0 301480A3 */   sb        $zero, %gp_rel(D_0066C620)($gp)
+    /* 3BB240 004BB0C0 281480AF */  sw         $zero, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
+    /* 3BB244 004BB0C4 2C1480A3 */  sb         $zero, %gp_rel(ms_bDisabled__17CEntryExitManager)($gp)
+    /* 3BB248 004BB0C8 341480AF */  sw         $zero, %gp_rel(ms_entryExitStackPosn__17CEntryExitManager)($gp)
+    /* 3BB24C 004BB0CC C005040C */  jal        __nw__FUi
+    /* 3BB250 004BB0D0 301480A3 */   sb        $zero, %gp_rel(ms_bBurglaryHousesEnabled__17CEntryExitManager)($gp)
     /* 3BB254 004BB0D4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3BB258 004BB0D8 05008010 */  beqz       $a0, .L004BB0F0
     /* 3BB25C 004BB0DC 6200063C */   lui       $a2, %hi(D_00626080)
@@ -44,7 +44,7 @@ glabel func_004BB070
     /* 3BB268 004BB0E8 8060C624 */   addiu     $a2, $a2, %lo(D_00626080)
     /* 3BB26C 004BB0EC 2D204000 */  daddu      $a0, $v0, $zero
   .L004BB0F0:
-    /* 3BB270 004BB0F0 1C1484AF */  sw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BB270 004BB0F0 1C1484AF */  sw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BB274 004BB0F4 01000324 */  addiu      $v1, $zero, 0x1
     /* 3BB278 004BB0F8 110083A0 */  sb         $v1, 0x11($a0)
     /* 3BB27C 004BB0FC 0000BFDF */  ld         $ra, 0x0($sp)

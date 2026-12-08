@@ -31,24 +31,24 @@ glabel func_0050CE90
   .L0050CED8:
     /* 40D058 0050CED8 C0101000 */  sll        $v0, $s0, 3
     /* 40D05C 0050CEDC 23185000 */  subu       $v1, $v0, $s0
-    /* 40D060 0050CEE0 8600023C */  lui        $v0, %hi(D_00864840)
+    /* 40D060 0050CEE0 8600023C */  lui        $v0, %hi(m_aPoints__6CCover)
     /* 40D064 0050CEE4 80180300 */  sll        $v1, $v1, 2
-    /* 40D068 0050CEE8 40484224 */  addiu      $v0, $v0, %lo(D_00864840)
-    /* 40D06C 0050CEEC 3036140C */  jal        func_0050D8C0
+    /* 40D068 0050CEE8 40484224 */  addiu      $v0, $v0, %lo(m_aPoints__6CCover)
+    /* 40D06C 0050CEEC 3036140C */  jal        RemoveCoverPointIfEntityLost__6CCoverFP11CCoverPoint
     /* 40D070 0050CEF0 21204300 */   addu      $a0, $v0, $v1
     /* 40D074 0050CEF4 C0181000 */  sll        $v1, $s0, 3
-    /* 40D078 0050CEF8 8600023C */  lui        $v0, %hi(D_00864840)
+    /* 40D078 0050CEF8 8600023C */  lui        $v0, %hi(m_aPoints__6CCover)
     /* 40D07C 0050CEFC 23187000 */  subu       $v1, $v1, $s0
-    /* 40D080 0050CF00 40484224 */  addiu      $v0, $v0, %lo(D_00864840)
+    /* 40D080 0050CF00 40484224 */  addiu      $v0, $v0, %lo(m_aPoints__6CCover)
     /* 40D084 0050CF04 80180300 */  sll        $v1, $v1, 2
-    /* 40D088 0050CF08 B436140C */  jal        func_0050DAD0
+    /* 40D088 0050CF08 B436140C */  jal        CanAccomodateAnotherPed__11CCoverPointFv
     /* 40D08C 0050CF0C 21204300 */   addu      $a0, $v0, $v1
     /* 40D090 0050CF10 01014010 */  beqz       $v0, .L0050D318
     /* 40D094 0050CF14 00000000 */   nop
     /* 40D098 0050CF18 C0101000 */  sll        $v0, $s0, 3
-    /* 40D09C 0050CF1C 8600033C */  lui        $v1, %hi(D_00864840)
+    /* 40D09C 0050CF1C 8600033C */  lui        $v1, %hi(m_aPoints__6CCover)
     /* 40D0A0 0050CF20 23205000 */  subu       $a0, $v0, $s0
-    /* 40D0A4 0050CF24 40486324 */  addiu      $v1, $v1, %lo(D_00864840)
+    /* 40D0A4 0050CF24 40486324 */  addiu      $v1, $v1, %lo(m_aPoints__6CCover)
     /* 40D0A8 0050CF28 80200400 */  sll        $a0, $a0, 2
     /* 40D0AC 0050CF2C 03000224 */  addiu      $v0, $zero, 0x3
     /* 40D0B0 0050CF30 21186400 */  addu       $v1, $v1, $a0
@@ -108,9 +108,9 @@ glabel func_0050CE90
   .L0050CFF8:
     /* 40D178 0050CFF8 C0101000 */  sll        $v0, $s0, 3
     /* 40D17C 0050CFFC 23105000 */  subu       $v0, $v0, $s0
-    /* 40D180 0050D000 8600033C */  lui        $v1, %hi(D_00864840)
+    /* 40D180 0050D000 8600033C */  lui        $v1, %hi(m_aPoints__6CCover)
     /* 40D184 0050D004 80200200 */  sll        $a0, $v0, 2
-    /* 40D188 0050D008 40486324 */  addiu      $v1, $v1, %lo(D_00864840)
+    /* 40D188 0050D008 40486324 */  addiu      $v1, $v1, %lo(m_aPoints__6CCover)
     /* 40D18C 0050D00C 21186400 */  addu       $v1, $v1, $a0
     /* 40D190 0050D010 03000224 */  addiu      $v0, $zero, 0x3
     /* 40D194 0050D014 00006380 */  lb         $v1, 0x0($v1)
@@ -140,7 +140,7 @@ glabel func_0050CE90
     /* 40D1F4 0050D074 A400A2E7 */  swc1       $f2, 0xA4($sp)
     /* 40D1F8 0050D078 A000A0E7 */  swc1       $f0, 0xA0($sp)
     /* 40D1FC 0050D07C 00004590 */  lbu        $a1, 0x0($v0)
-    /* 40D200 0050D080 0836140C */  jal        func_0050D820
+    /* 40D200 0050D080 0836140C */  jal        FindVectorFromDir__6CCoverFUc
     /* 40D204 0050D084 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 40D208 0050D088 B000A6C7 */  lwc1       $f6, 0xB0($sp)
     /* 40D20C 0050D08C A000A5C7 */  lwc1       $f5, 0xA0($sp)
@@ -331,15 +331,15 @@ glabel func_0050CE90
     /* 40D4B0 0050D330 C0101100 */   sll       $v0, $s1, 3
     /* 40D4B4 0050D334 2D288002 */  daddu      $a1, $s4, $zero
     /* 40D4B8 0050D338 23185100 */  subu       $v1, $v0, $s1
-    /* 40D4BC 0050D33C 8600023C */  lui        $v0, %hi(D_00864840)
+    /* 40D4BC 0050D33C 8600023C */  lui        $v0, %hi(m_aPoints__6CCover)
     /* 40D4C0 0050D340 80180300 */  sll        $v1, $v1, 2
-    /* 40D4C4 0050D344 40484224 */  addiu      $v0, $v0, %lo(D_00864840)
+    /* 40D4C4 0050D344 40484224 */  addiu      $v0, $v0, %lo(m_aPoints__6CCover)
     /* 40D4C8 0050D348 D036140C */  jal        func_0050DB40
     /* 40D4CC 0050D34C 21204300 */   addu      $a0, $v0, $v1
     /* 40D4D0 0050D350 C0181100 */  sll        $v1, $s1, 3
-    /* 40D4D4 0050D354 8600023C */  lui        $v0, %hi(D_00864840)
+    /* 40D4D4 0050D354 8600023C */  lui        $v0, %hi(m_aPoints__6CCover)
     /* 40D4D8 0050D358 23187100 */  subu       $v1, $v1, $s1
-    /* 40D4DC 0050D35C 40484224 */  addiu      $v0, $v0, %lo(D_00864840)
+    /* 40D4DC 0050D35C 40484224 */  addiu      $v0, $v0, %lo(m_aPoints__6CCover)
     /* 40D4E0 0050D360 80180300 */  sll        $v1, $v1, 2
     /* 40D4E4 0050D364 04000010 */  b          .L0050D378
     /* 40D4E8 0050D368 21104300 */   addu      $v0, $v0, $v1

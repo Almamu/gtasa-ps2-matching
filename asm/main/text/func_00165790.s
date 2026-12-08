@@ -324,7 +324,7 @@ glabel func_00165790
     /* 65DD0 00165C50 D400A3E7 */  swc1       $f3, 0xD4($sp)
     /* 65DD4 00165C54 D000A2E7 */  swc1       $f2, 0xD0($sp)
     /* 65DD8 00165C58 F401A1E7 */  swc1       $f1, 0x1F4($sp)
-    /* 65DDC 00165C5C D240150C */  jal        func_00550348
+    /* 65DDC 00165C5C D240150C */  jal        rand
     /* 65DE0 00165C60 F001A0E7 */   swc1      $f0, 0x1F0($sp)
     /* 65DE4 00165C64 00008244 */  mtc1       $v0, $f0
     /* 65DE8 00165C68 8400013C */  lui        $at, %hi(D_00840798)
@@ -522,10 +522,10 @@ glabel func_00165790
     /* 660CC 00165F4C 00000000 */  nop
   .L00165F50:
     /* 660D0 00165F50 CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
-    /* 660D4 00165F54 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 660D4 00165F54 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 660D8 00165F58 2D284002 */  daddu      $a1, $s2, $zero
     /* 660DC 00165F5C 00608244 */  mtc1       $v0, $f12
-    /* 660E0 00165F60 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 660E0 00165F60 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 660E4 00165F64 B803160C */  jal        func_00580EE0
     /* 660E8 00165F68 2D300000 */   daddu     $a2, $zero, $zero
     /* 660EC 00165F6C 00000000 */  nop

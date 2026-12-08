@@ -131,8 +131,8 @@ glabel func_001D1810
     /* D1B48 001D19C8 04000226 */  addiu      $v0, $s0, 0x4
   .L001D19CC:
     /* D1B4C 001D19CC 040041C4 */  lwc1       $f1, 0x4($v0)
-    /* D1B50 001D19D0 6A00043C */  lui        $a0, %hi(D_006A6280)
-    /* D1B54 001D19D4 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* D1B50 001D19D0 6A00043C */  lui        $a0, %hi(ThePaths)
+    /* D1B54 001D19D4 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* D1B58 001D19D8 8743023C */  lui        $v0, (0x43870000 >> 16)
     /* D1B5C 001D19DC 00008244 */  mtc1       $v0, $f0
     /* D1B60 001D19E0 1CB7070C */  jal        func_001EDC70
@@ -162,7 +162,7 @@ glabel func_001D1810
     /* D1BBC 001D1A3C 00000000 */   nop
   jlabel .L001D1A40
     /* D1BC0 001D1A40 3000A427 */  addiu      $a0, $sp, 0x30
-    /* D1BC4 001D1A44 608F090C */  jal        func_00263D80
+    /* D1BC4 001D1A44 608F090C */  jal        FindPlayerCoors__Fi
     /* D1BC8 001D1A48 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* D1BCC 001D1A4C D005028E */  lw         $v0, 0x5D0($s0)
     /* D1BD0 001D1A50 2D200002 */  daddu      $a0, $s0, $zero

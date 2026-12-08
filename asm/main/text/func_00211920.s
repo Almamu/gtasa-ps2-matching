@@ -43,7 +43,7 @@ glabel func_00211920
     /* 111B10 00211990 01000824 */  addiu      $t0, $zero, 0x1
     /* 111B14 00211994 2D480000 */  daddu      $t1, $zero, $zero
     /* 111B18 00211998 2D500000 */  daddu      $t2, $zero, $zero
-    /* 111B1C 0021199C 90FE090C */  jal        func_0027FA40
+    /* 111B1C 0021199C 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 111B20 002119A0 2D580000 */   daddu     $t3, $zero, $zero
     /* 111B24 002119A4 03004010 */  beqz       $v0, .L002119B4
     /* 111B28 002119A8 7100013C */   lui       $at, %hi(D_0070988C)
@@ -69,7 +69,7 @@ glabel func_00211920
     /* 111B6C 002119EC 01000824 */  addiu      $t0, $zero, 0x1
     /* 111B70 002119F0 2D480000 */  daddu      $t1, $zero, $zero
     /* 111B74 002119F4 2D500000 */  daddu      $t2, $zero, $zero
-    /* 111B78 002119F8 90FE090C */  jal        func_0027FA40
+    /* 111B78 002119F8 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 111B7C 002119FC 2D580000 */   daddu     $t3, $zero, $zero
     /* 111B80 00211A00 03004010 */  beqz       $v0, .L00211A10
     /* 111B84 00211A04 00000000 */   nop

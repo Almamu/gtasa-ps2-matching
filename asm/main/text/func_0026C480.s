@@ -28,8 +28,8 @@ glabel func_0026C480
     /* 16C638 0026C4B8 00006394 */  lhu        $v1, 0x0($v1)
     /* 16C63C 0026C4BC 09008314 */  bne        $a0, $v1, .L0026C4E4
     /* 16C640 0026C4C0 00000000 */   nop
-    /* 16C644 0026C4C4 7000033C */  lui        $v1, %hi(D_00702000)
-    /* 16C648 0026C4C8 00206324 */  addiu      $v1, $v1, %lo(D_00702000)
+    /* 16C644 0026C4C4 7000033C */  lui        $v1, %hi(ms_RadarTrace__6CRadar)
+    /* 16C648 0026C4C8 00206324 */  addiu      $v1, $v1, %lo(ms_RadarTrace__6CRadar)
     /* 16C64C 0026C4CC 21186600 */  addu       $v1, $v1, $a2
     /* 16C650 0026C4D0 25006390 */  lbu        $v1, 0x25($v1)
     /* 16C654 0026C4D4 BC1F0300 */  dsll32     $v1, $v1, 30
@@ -42,9 +42,9 @@ glabel func_0026C480
     /* 16C668 0026C4E8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 16C66C 0026C4EC 17000311 */  beq        $t0, $v1, .L0026C54C
     /* 16C670 0026C4F0 80180800 */   sll       $v1, $t0, 2
-    /* 16C674 0026C4F4 7000043C */  lui        $a0, %hi(D_00702000)
+    /* 16C674 0026C4F4 7000043C */  lui        $a0, %hi(ms_RadarTrace__6CRadar)
     /* 16C678 0026C4F8 21306800 */  addu       $a2, $v1, $t0
-    /* 16C67C 0026C4FC 00208424 */  addiu      $a0, $a0, %lo(D_00702000)
+    /* 16C67C 0026C4FC 00208424 */  addiu      $a0, $a0, %lo(ms_RadarTrace__6CRadar)
     /* 16C680 0026C500 C0300600 */  sll        $a2, $a2, 3
     /* 16C684 0026C504 04000324 */  addiu      $v1, $zero, 0x4
     /* 16C688 0026C508 21308600 */  addu       $a2, $a0, $a2

@@ -12,6 +12,6 @@ nonmatching func_002BDFA0, 0xC
 glabel func_002BDFA0
     /* 1BE120 002BDFA0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1BE124 002BDFA4 0800E003 */  jr         $ra
-    /* 1BE128 002BDFA8 3C0C83A7 */   sh        $v1, %gp_rel(D_0066BE2C)($gp)
+    /* 1BE128 002BDFA8 3C0C83A7 */   sh        $v1, %gp_rel(ForcedWeatherType__8CWeather)($gp)
 endlabel func_002BDFA0
     /* 1BE12C 002BDFAC 00000000 */  nop

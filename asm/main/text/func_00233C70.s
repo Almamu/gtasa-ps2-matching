@@ -18,30 +18,30 @@ glabel func_00233C70
     /* 133E04 00233C84 2D808000 */   daddu     $s0, $a0, $zero
     /* 133E08 00233C88 5CEE090C */  jal        func_0027B970
     /* 133E0C 00233C8C 040100A2 */   sb        $zero, 0x104($s0)
-    /* 133E10 00233C90 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 133E10 00233C90 6A00043C */  lui        $a0, %hi(TheText)
     /* 133E14 00233C94 2800A527 */  addiu      $a1, $sp, 0x28
     /* 133E18 00233C98 F839060C */  jal        func_0018E7E0
-    /* 133E1C 00233C9C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 133E1C 00233C9C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 133E20 00233CA0 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
     /* 133E24 00233CA4 07004018 */  blez       $v0, .L00233CC4
-    /* 133E28 00233CA8 6A00043C */   lui       $a0, %hi(D_0069F390)
-    /* 133E2C 00233CAC 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 133E28 00233CA8 6A00043C */   lui       $a0, %hi(TheText)
+    /* 133E2C 00233CAC 6A00043C */  lui        $a0, %hi(TheText)
     /* 133E30 00233CB0 01000524 */  addiu      $a1, $zero, 0x1
     /* 133E34 00233CB4 E437060C */  jal        func_0018DF90
-    /* 133E38 00233CB8 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 133E38 00233CB8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 133E3C 00233CBC 05000010 */  b          .L00233CD4
     /* 133E40 00233CC0 2800A293 */   lbu       $v0, 0x28($sp)
   .L00233CC4:
     /* 133E44 00233CC4 2D280000 */  daddu      $a1, $zero, $zero
     /* 133E48 00233CC8 E437060C */  jal        func_0018DF90
-    /* 133E4C 00233CCC 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 133E4C 00233CCC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 133E50 00233CD0 2800A293 */  lbu        $v0, 0x28($sp)
   .L00233CD4:
     /* 133E54 00233CD4 04004010 */  beqz       $v0, .L00233CE8
-    /* 133E58 00233CD8 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 133E58 00233CD8 6A00043C */   lui       $a0, %hi(TheText)
     /* 133E5C 00233CDC 2800A527 */  addiu      $a1, $sp, 0x28
     /* 133E60 00233CE0 FC39060C */  jal        func_0018E7F0
-    /* 133E64 00233CE4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 133E64 00233CE4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
   .L00233CE8:
     /* 133E68 00233CE8 50ED090C */  jal        func_0027B540
     /* 133E6C 00233CEC 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_00233C70
     /* 133EC8 00233D48 07000010 */  b          .L00233D68
     /* 133ECC 00233D4C 00000000 */   nop
   .L00233D50:
-    /* 133ED0 00233D50 3437120C */  jal        func_0048DCD0
+    /* 133ED0 00233D50 3437120C */  jal        SetFrenchGame__13CLocalisationFv
     /* 133ED4 00233D54 00000000 */   nop
     /* 133ED8 00233D58 03000010 */  b          .L00233D68
     /* 133EDC 00233D5C 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_00233C70
     /* 133EEC 00233D6C 01000324 */  addiu      $v1, $zero, 0x1
     /* 133EF0 00233D70 03008314 */  bne        $a0, $v1, .L00233D80
     /* 133EF4 00233D74 00000000 */   nop
-    /* 133EF8 00233D78 3437120C */  jal        func_0048DCD0
+    /* 133EF8 00233D78 3437120C */  jal        SetFrenchGame__13CLocalisationFv
     /* 133EFC 00233D7C 00000000 */   nop
   .L00233D80:
     /* 133F00 00233D80 1000BFDF */  ld         $ra, 0x10($sp)

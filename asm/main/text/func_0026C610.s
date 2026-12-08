@@ -28,8 +28,8 @@ glabel func_0026C610
     /* 16C7C8 0026C648 00006394 */  lhu        $v1, 0x0($v1)
     /* 16C7CC 0026C64C 09008314 */  bne        $a0, $v1, .L0026C674
     /* 16C7D0 0026C650 00000000 */   nop
-    /* 16C7D4 0026C654 7000033C */  lui        $v1, %hi(D_00702000)
-    /* 16C7D8 0026C658 00206324 */  addiu      $v1, $v1, %lo(D_00702000)
+    /* 16C7D4 0026C654 7000033C */  lui        $v1, %hi(ms_RadarTrace__6CRadar)
+    /* 16C7D8 0026C658 00206324 */  addiu      $v1, $v1, %lo(ms_RadarTrace__6CRadar)
     /* 16C7DC 0026C65C 21186600 */  addu       $v1, $v1, $a2
     /* 16C7E0 0026C660 25006390 */  lbu        $v1, 0x25($v1)
     /* 16C7E4 0026C664 BC1F0300 */  dsll32     $v1, $v1, 30

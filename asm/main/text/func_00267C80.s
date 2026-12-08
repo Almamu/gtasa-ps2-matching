@@ -29,8 +29,8 @@ glabel func_00267C80
     /* 167E3C 00267CBC 00006394 */  lhu        $v1, 0x0($v1)
     /* 167E40 00267CC0 0A008314 */  bne        $a0, $v1, .L00267CEC
     /* 167E44 00267CC4 00000000 */   nop
-    /* 167E48 00267CC8 7000033C */  lui        $v1, %hi(D_00702000)
-    /* 167E4C 00267CCC 00206324 */  addiu      $v1, $v1, %lo(D_00702000)
+    /* 167E48 00267CC8 7000033C */  lui        $v1, %hi(ms_RadarTrace__6CRadar)
+    /* 167E4C 00267CCC 00206324 */  addiu      $v1, $v1, %lo(ms_RadarTrace__6CRadar)
     /* 167E50 00267CD0 21186500 */  addu       $v1, $v1, $a1
     /* 167E54 00267CD4 25006390 */  lbu        $v1, 0x25($v1)
     /* 167E58 00267CD8 BC1F0300 */  dsll32     $v1, $v1, 30

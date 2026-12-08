@@ -39,11 +39,11 @@ glabel func_002223D0
     /* 1225B0 00222430 15004016 */  bnez       $s2, .L00222488
     /* 1225B4 00222434 B00068AE */   sw        $t0, 0xB0($s3)
     /* 1225B8 00222438 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1225BC 0022243C B48F090C */  jal        func_00263ED0
+    /* 1225BC 0022243C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1225C0 00222440 2D280000 */   daddu     $a1, $zero, $zero
     /* 1225C4 00222444 05004010 */  beqz       $v0, .L0022245C
     /* 1225C8 00222448 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1225CC 0022244C B48F090C */  jal        func_00263ED0
+    /* 1225CC 0022244C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1225D0 00222450 2D280000 */   daddu     $a1, $zero, $zero
     /* 1225D4 00222454 1B000010 */  b          .L002224C4
     /* 1225D8 00222458 2D904000 */   daddu     $s2, $v0, $zero
@@ -86,14 +86,14 @@ glabel func_002223D0
   .L002224DC:
     /* 12265C 002224DC 580972AE */  sw         $s2, 0x958($s3)
     /* 122660 002224E0 5809648E */  lw         $a0, 0x958($s3)
-    /* 122664 002224E4 74AE0B0C */  jal        func_002EB9D0
+    /* 122664 002224E4 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 122668 002224E8 58096526 */   addiu     $a1, $s3, 0x958
     /* 12266C 002224EC 440C71A6 */  sh         $s1, 0xC44($s3)
     /* 122670 002224F0 01000224 */  addiu      $v0, $zero, 0x1
     /* 122674 002224F4 480C70A6 */  sh         $s0, 0xC48($s3)
     /* 122678 002224F8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 12267C 002224FC 2B0060A2 */  sb         $zero, 0x2B($s3)
-    /* 122680 00222500 4C90090C */  jal        func_00264130
+    /* 122680 00222500 4C90090C */  jal        FindPlayerPed__Fi
     /* 122684 00222504 320062A2 */   sb        $v0, 0x32($s3)
   .L00222508:
     /* 122688 00222508 4000BFDF */  ld         $ra, 0x40($sp)

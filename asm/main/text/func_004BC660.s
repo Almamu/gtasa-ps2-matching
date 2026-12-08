@@ -20,7 +20,7 @@ glabel func_004BC660
     /* 3BC7FC 004BC67C 00404230 */  andi       $v0, $v0, 0x4000
     /* 3BC800 004BC680 09004010 */  beqz       $v0, .L004BC6A8
     /* 3BC804 004BC684 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3BC808 004BC688 2814828F */  lw         $v0, %gp_rel(D_0066C618)($gp)
+    /* 3BC808 004BC688 2814828F */  lw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BC80C 004BC68C 06004014 */  bnez       $v0, .L004BC6A8
     /* 3BC810 004BC690 00000000 */   nop
     /* 3BC814 004BC694 35002592 */  lbu        $a1, 0x35($s1)

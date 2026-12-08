@@ -143,7 +143,7 @@ glabel func_004DFB70
     /* 3DFEE0 004DFD60 00608344 */  mtc1       $v1, $f12
     /* 3DFEE4 004DFD64 F4010524 */  addiu      $a1, $zero, 0x1F4
     /* 3DFEE8 004DFD68 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3DFEEC 004DFD6C F062100C */  jal        func_00418BC0
+    /* 3DFEEC 004DFD6C F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3DFEF0 004DFD70 2D380000 */   daddu     $a3, $zero, $zero
   .L004DFD74:
     /* 3DFEF4 004DFD74 2000BFDF */  ld         $ra, 0x20($sp)

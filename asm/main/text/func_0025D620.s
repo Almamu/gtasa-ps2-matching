@@ -11,9 +11,9 @@ nonmatching func_0025D620, 0x150
 
 glabel func_0025D620
     /* 15D7A0 0025D620 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 15D7A4 0025D624 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 15D7A4 0025D624 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 15D7A8 0025D628 6000BFFF */  sd         $ra, 0x60($sp)
-    /* 15D7AC 0025D62C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 15D7AC 0025D62C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 15D7B0 0025D630 5000B57F */  sq         $s5, 0x50($sp)
     /* 15D7B4 0025D634 4000B47F */  sq         $s4, 0x40($sp)
     /* 15D7B8 0025D638 3000B37F */  sq         $s3, 0x30($sp)

@@ -52,10 +52,10 @@ glabel func_0018CF60
   .L0018CFF8:
     /* 8D178 0018CFF8 FFFFE432 */  andi       $a0, $s7, 0xFFFF
     /* 8D17C 0018CFFC 40180400 */  sll        $v1, $a0, 1
-    /* 8D180 0018D000 6A00063C */  lui        $a2, %hi(D_0069EA50)
+    /* 8D180 0018D000 6A00063C */  lui        $a2, %hi(BIGMessages__9CMessages)
     /* 8D184 0018D004 21186400 */  addu       $v1, $v1, $a0
     /* 8D188 0018D008 6A00053C */  lui        $a1, %hi(D_0069EA54)
-    /* 8D18C 0018D00C 50EAC624 */  addiu      $a2, $a2, %lo(D_0069EA50)
+    /* 8D18C 0018D00C 50EAC624 */  addiu      $a2, $a2, %lo(BIGMessages__9CMessages)
     /* 8D190 0018D010 80190300 */  sll        $v1, $v1, 6
     /* 8D194 0018D014 6A00043C */  lui        $a0, %hi(D_0069EA58)
     /* 8D198 0018D018 2138C300 */  addu       $a3, $a2, $v1

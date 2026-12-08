@@ -105,6 +105,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path, help="write the report as JSON")
     ap.add_argument("--decompilationl", type=Path, help="write the report in decompilati.onl's format")
+    ap.add_argument("--commit", help="the commit the report is for (decompilati.onl shows it as the last change)")
+    ap.add_argument("--message", help="its subject line")
     args = ap.parse_args()
     reports = {name: report(name) for name in build.TARGETS}
     total = {k: sum(r[k] for r in reports.values()) for k in next(iter(reports.values()))}
@@ -116,10 +118,10 @@ def main() -> None:
     if args.json:
         args.json.write_text(json.dumps({"version": 1, "total": total, "targets": reports}, indent=2) + "\n")
     if args.decompilationl:
-        args.decompilationl.write_text(json.dumps(decompilationl(reports, total), indent=2) + "\n")
+        args.decompilationl.write_text(json.dumps(decompilationl(reports, total, args.commit, args.message), indent=2) + "\n")
 
 
-def decompilationl(reports: dict, total: dict) -> dict:
+def decompilationl(reports: dict, total: dict, commit: str | None = None, message: str | None = None) -> dict:
     """https://decompilati.onl/docs/report-format: bytes of code and data, functions, an area per executable"""
     def numbers(r: dict) -> dict:
         return {
@@ -128,6 +130,8 @@ def decompilationl(reports: dict, total: dict) -> dict:
         }
     names = {name: build.TARGETS[name]["out"] for name in reports}
     return {
+        **({"commit": commit} if commit else {}),
+        **({"message": message.splitlines()[0]} if message else {}),
         "unit": "bytes",
         **numbers(total),
         "functions": {"total": total["functions"], "matching": total["functions_matched"]},

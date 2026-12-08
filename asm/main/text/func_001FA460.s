@@ -44,8 +44,8 @@ glabel func_001FA460
     /* FA658 001FA4D8 DC008292 */  lbu        $v0, 0xDC($s4)
     /* FA65C 001FA4DC 03004010 */  beqz       $v0, .L001FA4EC
     /* FA660 001FA4E0 3C008226 */   addiu     $v0, $s4, 0x3C
-    /* FA664 001FA4E4 6F00023C */  lui        $v0, %hi(D_006F3BC0)
-    /* FA668 001FA4E8 C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* FA664 001FA4E4 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
+    /* FA668 001FA4E8 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
   .L001FA4EC:
     /* FA66C 001FA4EC 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
     /* FA670 001FA4F0 ECFE070C */  jal        func_001FFBB0
@@ -87,9 +87,9 @@ glabel func_001FA460
     /* FA6F4 001FA574 2D282002 */  daddu      $a1, $s1, $zero
     /* FA6F8 001FA578 21186200 */  addu       $v1, $v1, $v0
     /* FA6FC 001FA57C 2D304002 */  daddu      $a2, $s2, $zero
-    /* FA700 001FA580 8500023C */  lui        $v0, %hi(D_00849F30)
+    /* FA700 001FA580 8500023C */  lui        $v0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA704 001FA584 80180300 */  sll        $v1, $v1, 2
-    /* FA708 001FA588 309F4224 */  addiu      $v0, $v0, %lo(D_00849F30)
+    /* FA708 001FA588 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA70C 001FA58C 2D386002 */  daddu      $a3, $s3, $zero
     /* FA710 001FA590 B837120C */  jal        func_0048DEE0
     /* FA714 001FA594 21204300 */   addu      $a0, $v0, $v1
@@ -98,7 +98,7 @@ glabel func_001FA460
   .L001FA5A0:
     /* FA720 001FA5A0 21000012 */  beqz       $s0, .L001FA628
     /* FA724 001FA5A4 2D202002 */   daddu     $a0, $s1, $zero
-    /* FA728 001FA5A8 1073060C */  jal        func_0019CC40
+    /* FA728 001FA5A8 1073060C */  jal        IsPlayer__4CPedCFv
     /* FA72C 001FA5AC 00000000 */   nop
     /* FA730 001FA5B0 1D004014 */  bnez       $v0, .L001FA628
     /* FA734 001FA5B4 30000426 */   addiu     $a0, $s0, 0x30
@@ -114,9 +114,9 @@ glabel func_001FA460
     /* FA75C 001FA5DC 2D282002 */  daddu      $a1, $s1, $zero
     /* FA760 001FA5E0 21186200 */  addu       $v1, $v1, $v0
     /* FA764 001FA5E4 2D304002 */  daddu      $a2, $s2, $zero
-    /* FA768 001FA5E8 8500023C */  lui        $v0, %hi(D_00849F30)
+    /* FA768 001FA5E8 8500023C */  lui        $v0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA76C 001FA5EC 80180300 */  sll        $v1, $v1, 2
-    /* FA770 001FA5F0 309F4224 */  addiu      $v0, $v0, %lo(D_00849F30)
+    /* FA770 001FA5F0 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA774 001FA5F4 2D380002 */  daddu      $a3, $s0, $zero
     /* FA778 001FA5F8 E037120C */  jal        func_0048DF80
     /* FA77C 001FA5FC 21204300 */   addu      $a0, $v0, $v1
@@ -150,9 +150,9 @@ glabel func_001FA460
     /* FA7E8 001FA668 2D282002 */  daddu      $a1, $s1, $zero
     /* FA7EC 001FA66C 21186200 */  addu       $v1, $v1, $v0
     /* FA7F0 001FA670 2D304002 */  daddu      $a2, $s2, $zero
-    /* FA7F4 001FA674 8500023C */  lui        $v0, %hi(D_00849F30)
+    /* FA7F4 001FA674 8500023C */  lui        $v0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA7F8 001FA678 80180300 */  sll        $v1, $v1, 2
-    /* FA7FC 001FA67C 309F4224 */  addiu      $v0, $v0, %lo(D_00849F30)
+    /* FA7FC 001FA67C 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA800 001FA680 2D380002 */  daddu      $a3, $s0, $zero
     /* FA804 001FA684 6C37120C */  jal        func_0048DDB0
     /* FA808 001FA688 21204300 */   addu      $a0, $v0, $v1
@@ -165,10 +165,10 @@ glabel func_001FA460
     /* FA820 001FA6A0 00000000 */   nop
     /* FA824 001FA6A4 00000000 */  nop
   .L001FA6A8:
-    /* FA828 001FA6A8 A0CD838F */  lw         $v1, %gp_rel(D_00667F90)($gp)
-    /* FA82C 001FA6AC 8400023C */  lui        $v0, %hi(D_0083EFF0)
+    /* FA828 001FA6A8 A0CD838F */  lw         $v1, %gp_rel(ms_iActiveSequence__14CTaskSequences)($gp)
+    /* FA82C 001FA6AC 8400023C */  lui        $v0, %hi(ms_taskSequence__14CTaskSequences)
     /* FA830 001FA6B0 2D286002 */  daddu      $a1, $s3, $zero
-    /* FA834 001FA6B4 F0EF4224 */  addiu      $v0, $v0, %lo(D_0083EFF0)
+    /* FA834 001FA6B4 F0EF4224 */  addiu      $v0, $v0, %lo(ms_taskSequence__14CTaskSequences)
     /* FA838 001FA6B8 80190300 */  sll        $v1, $v1, 6
     /* FA83C 001FA6BC F07C100C */  jal        func_0041F3C0
     /* FA840 001FA6C0 21204300 */   addu      $a0, $v0, $v1

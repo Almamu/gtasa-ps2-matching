@@ -155,7 +155,7 @@ glabel func_00451990
     /* 351D24 00451BA4 85030324 */  addiu      $v1, $zero, 0x385
     /* 351D28 00451BA8 11004314 */  bne        $v0, $v1, .L00451BF0
     /* 351D2C 00451BAC 00000000 */   nop
-    /* 351D30 00451BB0 D240150C */  jal        func_00550348
+    /* 351D30 00451BB0 D240150C */  jal        rand
     /* 351D34 00451BB4 00000000 */   nop
     /* 351D38 00451BB8 3F004230 */  andi       $v0, $v0, 0x3F
     /* 351D3C 00451BBC 0C004014 */  bnez       $v0, .L00451BF0
@@ -167,7 +167,7 @@ glabel func_00451990
     /* 351D54 00451BD4 1000668E */  lw         $a2, 0x10($s3)
     /* 351D58 00451BD8 2D204000 */  daddu      $a0, $v0, $zero
     /* 351D5C 00451BDC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 351D60 00451BE0 4416100C */  jal        func_00405910
+    /* 351D60 00451BE0 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 351D64 00451BE4 02000724 */   addiu     $a3, $zero, 0x2
     /* 351D68 00451BE8 66000010 */  b          .L00451D84
     /* 351D6C 00451BEC 00000000 */   nop
@@ -179,7 +179,7 @@ glabel func_00451990
     /* 351D80 00451C00 1000668E */  lw         $a2, 0x10($s3)
     /* 351D84 00451C04 2D204000 */  daddu      $a0, $v0, $zero
     /* 351D88 00451C08 2D284002 */  daddu      $a1, $s2, $zero
-    /* 351D8C 00451C0C 4416100C */  jal        func_00405910
+    /* 351D8C 00451C0C 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 351D90 00451C10 01000724 */   addiu     $a3, $zero, 0x1
     /* 351D94 00451C14 5B000010 */  b          .L00451D84
     /* 351D98 00451C18 00000000 */   nop

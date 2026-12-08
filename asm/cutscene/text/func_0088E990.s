@@ -13,7 +13,7 @@ glabel func_0088E990
     /* 1010 0088E990 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1014 0088E994 2D200000 */  daddu      $a0, $zero, $zero
     /* 1018 0088E998 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 101C 0088E99C 5036060C */  jal        func_0018D940
+    /* 101C 0088E99C 5036060C */  jal        ClearThisBigPrintNow__9CMessagesFUi
     /* 1020 0088E9A0 0000B07F */   sq        $s0, 0x0($sp)
     /* 1024 0088E9A4 8900063C */  lui        $a2, %hi(D_00893B30)
     /* 1028 0088E9A8 02000424 */  addiu      $a0, $zero, 0x2
@@ -27,7 +27,7 @@ glabel func_0088E990
     /* 1048 0088E9C8 2D804000 */  daddu      $s0, $v0, $zero
     /* 104C 0088E9CC 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
     /* 1050 0088E9D0 18008527 */  addiu      $a1, $gp, %gp_rel(D_0066B208)
-    /* 1054 0088E9D4 0444150C */  jal        func_00551010
+    /* 1054 0088E9D4 0444150C */  jal        sprintf
     /* 1058 0088E9D8 C01A8627 */   addiu     $a2, $gp, %gp_rel(D_0066CCB0)
     /* 105C 0088E9DC A00F848F */  lw         $a0, 0xFA0($gp) /* Failed to symbolize address 0x0066C190 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1060 0088E9E0 7000053C */  lui        $a1, %hi(D_006FF700)
@@ -81,7 +81,7 @@ glabel func_0088E990
     /* 1118 0088EA98 2D804000 */  daddu      $s0, $v0, $zero
     /* 111C 0088EA9C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
     /* 1120 0088EAA0 28008527 */  addiu      $a1, $gp, %gp_rel(D_0066B218)
-    /* 1124 0088EAA4 0444150C */  jal        func_00551010
+    /* 1124 0088EAA4 0444150C */  jal        sprintf
     /* 1128 0088EAA8 C01A8627 */   addiu     $a2, $gp, %gp_rel(D_0066CCB0)
     /* 112C 0088EAAC A00F848F */  lw         $a0, 0xFA0($gp) /* Failed to symbolize address 0x0066C190 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1130 0088EAB0 7000053C */  lui        $a1, %hi(D_006FF700)
@@ -117,14 +117,14 @@ glabel func_0088E990
     /* 11A0 0088EB20 02000224 */  addiu      $v0, $zero, 0x2
     /* 11A4 0088EB24 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 11A8 0088EB28 800F82AF */  sw         $v0, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 11AC 0088EB2C 4C90090C */  jal        func_00264130
+    /* 11AC 0088EB2C 4C90090C */  jal        FindPlayerPed__Fi
     /* 11B0 0088EB30 CC1A80AF */   sw        $zero, 0x1ACC($gp) /* Failed to symbolize address 0x0066CCBC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 11B4 0088EB34 B804428C */  lw         $v0, 0x4B8($v0)
     /* 11B8 0088EB38 02004010 */  beqz       $v0, .L0088EB44
     /* 11BC 0088EB3C 2D200000 */   daddu     $a0, $zero, $zero
     /* 11C0 0088EB40 0000448C */  lw         $a0, 0x0($v0)
   .L0088EB44:
-    /* 11C4 0088EB44 68F2090C */  jal        func_0027C9A0
+    /* 11C4 0088EB44 68F2090C */  jal        ClearQdCrimes__7CWantedFv
     /* 11C8 0088EB48 00000000 */   nop
     /* 11CC 0088EB4C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 11D0 0088EB50 0000B07B */  lq         $s0, 0x0($sp)

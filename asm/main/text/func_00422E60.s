@@ -26,7 +26,7 @@ glabel func_00422E60
     /* 323014 00422E94 AE04A690 */  lbu        $a2, 0x4AE($a1)
     /* 323018 00422E98 2410C200 */  and        $v0, $a2, $v0
     /* 32301C 00422E9C 25104300 */  or         $v0, $v0, $v1
-    /* 323020 00422EA0 1073060C */  jal        func_0019CC40
+    /* 323020 00422EA0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 323024 00422EA4 AE04A2A0 */   sb        $v0, 0x4AE($a1)
     /* 323028 00422EA8 03004010 */  beqz       $v0, .L00422EB8
     /* 32302C 00422EAC 2D200002 */   daddu     $a0, $s0, $zero
@@ -54,7 +54,7 @@ glabel func_00422E60
     /* 32307C 00422EFC 01000224 */  addiu      $v0, $zero, 0x1
     /* 323080 00422F00 850062A0 */  sb         $v0, 0x85($v1)
   .L00422F04:
-    /* 323084 00422F04 1073060C */  jal        func_0019CC40
+    /* 323084 00422F04 1073060C */  jal        IsPlayer__4CPedCFv
     /* 323088 00422F08 00000000 */   nop
     /* 32308C 00422F0C 03004010 */  beqz       $v0, .L00422F1C
     /* 323090 00422F10 7000043C */   lui       $a0, %hi(D_006FE630)
@@ -66,10 +66,10 @@ glabel func_00422E60
     /* 3230A4 00422F24 00608244 */  mtc1       $v0, $f12
     /* 3230A8 00422F28 2D280000 */  daddu      $a1, $zero, $zero
     /* 3230AC 00422F2C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3230B0 00422F30 F062100C */  jal        func_00418BC0
+    /* 3230B0 00422F30 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3230B4 00422F34 2D380000 */   daddu     $a3, $zero, $zero
     /* 3230B8 00422F38 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3230BC 00422F3C 2C63100C */  jal        func_00418CB0
+    /* 3230BC 00422F3C 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 3230C0 00422F40 2000A427 */   addiu     $a0, $sp, 0x20
     /* 3230C4 00422F44 A4F20F0C */  jal        func_003FCA90
     /* 3230C8 00422F48 20000424 */   addiu     $a0, $zero, 0x20
@@ -88,7 +88,7 @@ glabel func_00422E60
     /* 3230FC 00422F7C 2D804000 */  daddu      $s0, $v0, $zero
     /* 323100 00422F80 2000A427 */  addiu      $a0, $sp, 0x20
   .L00422F84:
-    /* 323104 00422F84 1463100C */  jal        func_00418C50
+    /* 323104 00422F84 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 323108 00422F88 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 32310C 00422F8C 2D100002 */  daddu      $v0, $s0, $zero
     /* 323110 00422F90 1000BFDF */  ld         $ra, 0x10($sp)

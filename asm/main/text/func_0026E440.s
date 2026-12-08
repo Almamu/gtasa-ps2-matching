@@ -46,9 +46,9 @@ glabel func_0026E440
   .L0026E4B8:
     /* 16E638 0026E4B8 4D00C014 */  bnez       $a2, .L0026E5F0
     /* 16E63C 0026E4BC 40380500 */   sll       $a3, $a1, 1
-    /* 16E640 0026E4C0 7000063C */  lui        $a2, %hi(D_00701C40)
+    /* 16E640 0026E4C0 7000063C */  lui        $a2, %hi(gRadarTextures)
     /* 16E644 0026E4C4 2138E500 */  addu       $a3, $a3, $a1
-    /* 16E648 0026E4C8 401CC624 */  addiu      $a2, $a2, %lo(D_00701C40)
+    /* 16E648 0026E4C8 401CC624 */  addiu      $a2, $a2, %lo(gRadarTextures)
     /* 16E64C 0026E4CC 80380700 */  sll        $a3, $a3, 2
     /* 16E650 0026E4D0 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 16E654 0026E4D4 21208700 */  addu       $a0, $a0, $a3
@@ -57,7 +57,7 @@ glabel func_0026E440
     /* 16E660 0026E4E0 0000868C */  lw         $a2, 0x0($a0)
     /* 16E664 0026E4E4 4200C510 */  beq        $a2, $a1, .L0026E5F0
     /* 16E668 0026E4E8 00000000 */   nop
-    /* 16E66C 0026E4EC 640F858F */  lw         $a1, %gp_rel(D_0066C154)($gp)
+    /* 16E66C 0026E4EC 640F858F */  lw         $a1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 16E670 0026E4F0 0400A48C */  lw         $a0, 0x4($a1)
     /* 16E674 0026E4F4 21208600 */  addu       $a0, $a0, $a2
     /* 16E678 0026E4F8 00008490 */  lbu        $a0, 0x0($a0)

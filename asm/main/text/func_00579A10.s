@@ -27,24 +27,24 @@ glabel func_00579A10
     /* 479BC8 00579A48 5C00A0AF */  sw         $zero, 0x5C($sp)
     /* 479BCC 00579A4C 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 479BD0 00579A50 DA008594 */  lhu        $a1, 0xDA($a0)
-    /* 479BD4 00579A54 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 479BD4 00579A54 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 479BD8 00579A58 E05F150C */  jal        func_00557F80
-    /* 479BDC 00579A5C 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 479BDC 00579A5C 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 479BE0 00579A60 05004014 */  bnez       $v0, .L00579A78
     /* 479BE4 00579A64 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 479BE8 00579A68 E83A040C */  jal        func_0010EBA0
+    /* 479BE8 00579A68 E83A040C */  jal        __dt__7CMatrixFv
     /* 479BEC 00579A6C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 479BF0 00579A70 9D010010 */  b          .L0057A0E8
     /* 479BF4 00579A74 00000000 */   nop
   .L00579A78:
-    /* 479BF8 00579A78 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 479BFC 00579A7C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 479BF8 00579A78 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 479BFC 00579A7C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 479C00 00579A80 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 479C04 00579A84 E05F150C */  jal        func_00557F80
     /* 479C08 00579A88 14000624 */   addiu     $a2, $zero, 0x14
     /* 479C0C 00579A8C 06004014 */  bnez       $v0, .L00579AA8
     /* 479C10 00579A90 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 479C14 00579A94 E83A040C */  jal        func_0010EBA0
+    /* 479C14 00579A94 E83A040C */  jal        __dt__7CMatrixFv
     /* 479C18 00579A98 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 479C1C 00579A9C 92010010 */  b          .L0057A0E8
     /* 479C20 00579AA0 00000000 */   nop
@@ -477,7 +477,7 @@ glabel func_00579A10
     /* 47A250 0057A0D0 B4ED150C */  jal        func_0057B6D0
     /* 47A254 0057A0D4 03000724 */   addiu     $a3, $zero, 0x3
     /* 47A258 0057A0D8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 47A25C 0057A0DC E83A040C */  jal        func_0010EBA0
+    /* 47A25C 0057A0DC E83A040C */  jal        __dt__7CMatrixFv
     /* 47A260 0057A0E0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47A264 0057A0E4 00000000 */  nop
   .L0057A0E8:

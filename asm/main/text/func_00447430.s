@@ -28,7 +28,7 @@ glabel func_00447430
     /* 3475EC 0044746C 0800248E */  lw         $a0, 0x8($s1)
     /* 3475F0 00447470 03008010 */  beqz       $a0, .L00447480
     /* 3475F4 00447474 08002526 */   addiu     $a1, $s1, 0x8
-    /* 3475F8 00447478 74AE0B0C */  jal        func_002EB9D0
+    /* 3475F8 00447478 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3475FC 0044747C 00000000 */   nop
   .L00447480:
     /* 347600 00447480 2D102002 */  daddu      $v0, $s1, $zero

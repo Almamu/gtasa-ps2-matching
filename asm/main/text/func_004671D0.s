@@ -159,9 +159,9 @@ glabel func_004671D0
     /* 367578 004673F8 1B004014 */  bnez       $v0, .L00467468
     /* 36757C 004673FC 21886400 */   addu      $s1, $v1, $a0
     /* 367580 00467400 BA006592 */  lbu        $a1, 0xBA($s3)
-    /* 367584 00467404 7000043C */  lui        $a0, %hi(D_00705FC0)
+    /* 367584 00467404 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* 367588 00467408 9CD9090C */  jal        CantSprintOn__14SurfaceInfos_cFUi
-    /* 36758C 0046740C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
+    /* 36758C 0046740C C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 367590 00467410 16004014 */  bnez       $v0, .L0046746C
     /* 367594 00467414 2D200002 */   daddu     $a0, $s0, $zero
     /* 367598 00467418 2D202002 */  daddu      $a0, $s1, $zero

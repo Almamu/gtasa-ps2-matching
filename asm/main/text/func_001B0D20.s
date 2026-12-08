@@ -43,7 +43,7 @@ glabel func_001B0D20
     /* B0F18 001B0D98 25104300 */  or         $v0, $v0, $v1
     /* B0F1C 001B0D9C 3E0122A2 */  sb         $v0, 0x13E($s1)
     /* B0F20 001B0DA0 64012586 */  lh         $a1, 0x164($s1)
-    /* B0F24 001B0DA4 4C43130C */  jal        func_004D0D30
+    /* B0F24 001B0DA4 4C43130C */  jal        RemoveFromWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
     /* B0F28 001B0DA8 2D202002 */   daddu     $a0, $s1, $zero
     /* B0F2C 001B0DAC FFFF0224 */  addiu      $v0, $zero, -0x1
     /* B0F30 001B0DB0 640122A6 */  sh         $v0, 0x164($s1)
@@ -54,13 +54,13 @@ glabel func_001B0D20
     /* B0F40 001B0DC0 0B004010 */  beqz       $v0, .L001B0DF0
     /* B0F44 001B0DC4 00000000 */   nop
     /* B0F48 001B0DC8 22002386 */  lh         $v1, 0x22($s1)
-    /* B0F4C 001B0DCC 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* B0F50 001B0DD0 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* B0F4C 001B0DCC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* B0F50 001B0DD0 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B0F54 001B0DD4 80180300 */  sll        $v1, $v1, 2
     /* B0F58 001B0DD8 21104300 */  addu       $v0, $v0, $v1
     /* B0F5C 001B0DDC 0000428C */  lw         $v0, 0x0($v0)
     /* B0F60 001B0DE0 1400428C */  lw         $v0, 0x14($v0)
-    /* B0F64 001B0DE4 8C7D0E0C */  jal        func_0039F630
+    /* B0F64 001B0DE4 8C7D0E0C */  jal        RemoveRef__9CColStoreFi
     /* B0F68 001B0DE8 28004490 */   lbu       $a0, 0x28($v0)
     /* B0F6C 001B0DEC 00000000 */  nop
   .L001B0DF0:
@@ -68,16 +68,16 @@ glabel func_001B0D20
     /* B0F74 001B0DF4 30CB040C */  jal        func_00132CC0
     /* B0F78 001B0DF8 2D282002 */   daddu     $a1, $s1, $zero
     /* B0F7C 001B0DFC 2D284000 */  daddu      $a1, $v0, $zero
-    /* B0F80 001B0E00 80AE090C */  jal        func_0026BA00
+    /* B0F80 001B0E00 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* B0F84 001B0E04 03000424 */   addiu     $a0, $zero, 0x3
     /* B0F88 001B0E08 46012386 */  lh         $v1, 0x146($s1)
     /* B0F8C 001B0E0C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* B0F90 001B0E10 07006210 */  beq        $v1, $v0, .L001B0E30
-    /* B0F94 001B0E14 7B00023C */   lui       $v0, %hi(D_007A8880)
+    /* B0F94 001B0E14 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B0F98 001B0E18 80180300 */  sll        $v1, $v1, 2
-    /* B0F9C 001B0E1C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* B0F9C 001B0E1C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B0FA0 001B0E20 21104300 */  addu       $v0, $v0, $v1
-    /* B0FA4 001B0E24 3C410A0C */  jal        func_002904F0
+    /* B0FA4 001B0E24 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* B0FA8 001B0E28 0000448C */   lw        $a0, 0x0($v0)
     /* B0FAC 001B0E2C 00000000 */  nop
   .L001B0E30:
@@ -119,9 +119,9 @@ glabel func_001B0D20
     /* B1030 001B0EB0 2D280000 */  daddu      $a1, $zero, $zero
     /* B1034 001B0EB4 00008244 */  mtc1       $v0, $f0
     /* B1038 001B0EB8 000063E4 */  swc1       $f3, 0x0($v1)
-    /* B103C 001B0EBC 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* B103C 001B0EBC 6A00043C */  lui        $a0, %hi(ThePaths)
     /* B1040 001B0EC0 040062E4 */  swc1       $f2, 0x4($v1)
-    /* B1044 001B0EC4 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* B1044 001B0EC4 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* B1048 001B0EC8 080061E4 */  swc1       $f1, 0x8($v1)
     /* B104C 001B0ECC 3400A2C7 */  lwc1       $f2, 0x34($sp)
     /* B1050 001B0ED0 3000A1C7 */  lwc1       $f1, 0x30($sp)
@@ -134,7 +134,7 @@ glabel func_001B0D20
     /* B1068 001B0EE8 6001248E */  lw         $a0, 0x160($s1)
     /* B106C 001B0EEC 04008010 */  beqz       $a0, .L001B0F00
     /* B1070 001B0EF0 00000000 */   nop
-    /* B1074 001B0EF4 187A0A0C */  jal        func_0029E860
+    /* B1074 001B0EF4 187A0A0C */  jal        Extinguish__5CFireFv
     /* B1078 001B0EF8 00000000 */   nop
     /* B107C 001B0EFC 00000000 */  nop
   .L001B0F00:

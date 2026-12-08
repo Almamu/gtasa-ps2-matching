@@ -29,7 +29,7 @@ glabel func_00467AC0
     /* 367C80 00467B00 01000224 */  addiu      $v0, $zero, 0x1
     /* 367C84 00467B04 2D202002 */  daddu      $a0, $s1, $zero
     /* 367C88 00467B08 700502AE */  sw         $v0, 0x570($s0)
-    /* 367C8C 00467B0C 34A9110C */  jal        func_0046A4D0
+    /* 367C8C 00467B0C 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367C90 00467B10 740502AE */   sw        $v0, 0x574($s0)
     /* 367C94 00467B14 27010010 */  b          .L00467FB4
     /* 367C98 00467B18 01000224 */   addiu     $v0, $zero, 0x1
@@ -91,7 +91,7 @@ glabel func_00467AC0
     /* 367D5C 00467BDC 1800048E */   lw        $a0, 0x18($s0)
     /* 367D60 00467BE0 A874060C */  jal        func_0019D2A0
     /* 367D64 00467BE4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 367D68 00467BE8 34A9110C */  jal        func_0046A4D0
+    /* 367D68 00467BE8 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367D6C 00467BEC 2D202002 */   daddu     $a0, $s1, $zero
     /* 367D70 00467BF0 F0000010 */  b          .L00467FB4
     /* 367D74 00467BF4 01000224 */   addiu     $v0, $zero, 0x1
@@ -101,7 +101,7 @@ glabel func_00467AC0
     /* 367D80 00467C00 40180300 */  sll        $v1, $v1, 1
     /* 367D84 00467C04 25104300 */  or         $v0, $v0, $v1
     /* 367D88 00467C08 2D200002 */  daddu      $a0, $s0, $zero
-    /* 367D8C 00467C0C 1073060C */  jal        func_0019CC40
+    /* 367D8C 00467C0C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 367D90 00467C10 A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 367D94 00467C14 AC004010 */  beqz       $v0, .L00467EC8
     /* 367D98 00467C18 2D202002 */   daddu     $a0, $s1, $zero
@@ -219,7 +219,7 @@ glabel func_00467AC0
     /* 367F38 00467DB8 03000624 */   addiu     $a2, $zero, 0x3
     /* 367F3C 00467DBC A874060C */  jal        func_0019D2A0
     /* 367F40 00467DC0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 367F44 00467DC4 34A9110C */  jal        func_0046A4D0
+    /* 367F44 00467DC4 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367F48 00467DC8 2D202002 */   daddu     $a0, $s1, $zero
     /* 367F4C 00467DCC 79000010 */  b          .L00467FB4
     /* 367F50 00467DD0 01000224 */   addiu     $v0, $zero, 0x1
@@ -283,7 +283,7 @@ glabel func_00467AC0
     /* 368020 00467EA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 368024 00467EA4 2D380000 */  daddu      $a3, $zero, $zero
     /* 368028 00467EA8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 36802C 00467EAC 48B00B0C */  jal        func_002EC120
+    /* 36802C 00467EAC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 368030 00467EB0 2D480000 */   daddu     $t1, $zero, $zero
   .L00467EB4:
     /* 368034 00467EB4 2D200002 */  daddu      $a0, $s0, $zero
@@ -304,7 +304,7 @@ glabel func_00467AC0
     /* 368068 00467EE8 2D280000 */  daddu      $a1, $zero, $zero
     /* 36806C 00467EEC 35000624 */  addiu      $a2, $zero, 0x35
     /* 368070 00467EF0 03000724 */  addiu      $a3, $zero, 0x3
-    /* 368074 00467EF4 84860F0C */  jal        func_003E1A10
+    /* 368074 00467EF4 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 368078 00467EF8 2D400000 */   daddu     $t0, $zero, $zero
     /* 36807C 00467EFC A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 368080 00467F00 5000A427 */  addiu      $a0, $sp, 0x50

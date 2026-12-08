@@ -14,7 +14,7 @@ glabel func_00173EC0
     /* 74044 00173EC4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 74048 00173EC8 0000B07F */  sq         $s0, 0x0($sp)
     /* 7404C 00173ECC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 74050 00173ED0 5C480A0C */  jal        func_00292170
+    /* 74050 00173ED0 5C480A0C */  jal        GetClumpAlpha__18CVisibilityPluginsFP7RpClump
     /* 74054 00173ED4 1800848C */   lw        $a0, 0x18($a0)
     /* 74058 00173ED8 32040392 */  lbu        $v1, 0x432($s0)
     /* 7405C 00173EDC 7C1F0300 */  dsll32     $v1, $v1, 29
@@ -36,7 +36,7 @@ glabel func_00173EC0
     /* 74098 00173F18 FF000224 */  addiu      $v0, $zero, 0xFF
   .L00173F1C:
     /* 7409C 00173F1C 1800048E */  lw         $a0, 0x18($s0)
-    /* 740A0 00173F20 58480A0C */  jal        func_00292160
+    /* 740A0 00173F20 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* 740A4 00173F24 2D284000 */   daddu     $a1, $v0, $zero
     /* 740A8 00173F28 1000BFDF */  ld         $ra, 0x10($sp)
     /* 740AC 00173F2C 0000B07B */  lq         $s0, 0x0($sp)

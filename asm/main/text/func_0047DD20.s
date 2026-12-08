@@ -25,7 +25,7 @@ glabel func_0047DD20
     /* 37DED0 0047DD50 23186800 */  subu       $v1, $v1, $t0
     /* 37DED4 0047DD54 80180300 */  sll        $v1, $v1, 2
     /* 37DED8 0047DD58 21106200 */  addu       $v0, $v1, $v0
-    /* 37DEDC 0047DD5C CCF31108 */  j          func_0047CF30
+    /* 37DEDC 0047DD5C CCF31108 */  j          Add__9CDecisionFiPfPi
     /* 37DEE0 0047DD60 04004424 */   addiu     $a0, $v0, 0x4
 endlabel func_0047DD20
     /* 37DEE4 0047DD64 00000000 */  nop

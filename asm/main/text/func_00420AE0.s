@@ -40,7 +40,7 @@ glabel func_00420AE0
     /* 320CC8 00420B48 030B0046 */  div.s      $f12, $f1, $f0
     /* 320CCC 00420B4C 00000000 */  nop
     /* 320CD0 00420B50 00000000 */  nop
-    /* 320CD4 00420B54 84860F0C */  jal        func_003E1A10
+    /* 320CD4 00420B54 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 320CD8 00420B58 00000000 */   nop
     /* 320CDC 00420B5C 2D282002 */  daddu      $a1, $s1, $zero
     /* 320CE0 00420B60 2D300002 */  daddu      $a2, $s0, $zero

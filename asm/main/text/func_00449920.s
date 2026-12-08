@@ -26,7 +26,7 @@ glabel func_00449920
     /* 349AD4 00449954 2C00B7E7 */  swc1       $f23, 0x2C($sp)
     /* 349AD8 00449958 2800B6E7 */  swc1       $f22, 0x28($sp)
     /* 349ADC 0044995C 2400B5E7 */  swc1       $f21, 0x24($sp)
-    /* 349AE0 00449960 D240150C */  jal        func_00550348
+    /* 349AE0 00449960 D240150C */  jal        rand
     /* 349AE4 00449964 2000B4E7 */   swc1      $f20, 0x20($sp)
     /* 349AE8 00449968 00008244 */  mtc1       $v0, $f0
     /* 349AEC 0044996C 0001A427 */  addiu      $a0, $sp, 0x100
@@ -50,11 +50,11 @@ glabel func_00449920
     /* 349B34 004499B4 F400A0AF */  sw         $zero, 0xF4($sp)
     /* 349B38 004499B8 421E0246 */  mul.s      $f25, $f3, $f2
     /* 349B3C 004499BC 021E0146 */  mul.s      $f24, $f3, $f1
-    /* 349B40 004499C0 1840040C */  jal        func_00110060
+    /* 349B40 004499C0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 349B44 004499C4 C21D0046 */   mul.s     $f23, $f3, $f0
     /* 349B48 004499C8 0401B5C7 */  lwc1       $f21, 0x104($sp)
     /* 349B4C 004499CC 0801B4C7 */  lwc1       $f20, 0x108($sp)
-    /* 349B50 004499D0 D240150C */  jal        func_00550348
+    /* 349B50 004499D0 D240150C */  jal        rand
     /* 349B54 004499D4 0001B6C7 */   lwc1      $f22, 0x100($sp)
     /* 349B58 004499D8 00088244 */  mtc1       $v0, $f1
     /* 349B5C 004499DC 0040033C */  lui        $v1, (0x40000000 >> 16)
@@ -118,7 +118,7 @@ glabel func_00449920
     /* 349C3C 00449ABC 0000A0FF */  sd         $zero, 0x0($sp)
     /* 349C40 00449AC0 0800A0FF */  sd         $zero, 0x8($sp)
     /* 349C44 00449AC4 1000A0FF */  sd         $zero, 0x10($sp)
-    /* 349C48 00449AC8 90FE090C */  jal        func_0027FA40
+    /* 349C48 00449AC8 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 349C4C 00449ACC 1800A0FF */   sd        $zero, 0x18($sp)
     /* 349C50 00449AD0 2B180200 */  sltu       $v1, $zero, $v0
     /* 349C54 00449AD4 01006338 */  xori       $v1, $v1, 0x1
@@ -168,7 +168,7 @@ glabel func_00449920
     /* 349CFC 00449B7C 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 349D00 00449B80 0000C1C6 */  lwc1       $f1, 0x0($s6)
     /* 349D04 00449B84 01080046 */  sub.s      $f0, $f1, $f0
-    /* 349D08 00449B88 0041040C */  jal        func_00110400
+    /* 349D08 00449B88 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 349D0C 00449B8C 1801A0E7 */   swc1      $f0, 0x118($sp)
     /* 349D10 00449B90 B33E033C */  lui        $v1, (0x3EB33333 >> 16)
     /* 349D14 00449B94 33336334 */  ori        $v1, $v1, (0x3EB33333 & 0xFFFF)

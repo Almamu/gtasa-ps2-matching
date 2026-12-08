@@ -68,8 +68,8 @@ glabel func_002E8B80
     /* 1E8DCC 002E8C4C 70A40B0C */  jal        func_002E91C0
     /* 1E8DD0 002E8C50 37002482 */   lb        $a0, 0x37($s1)
     /* 1E8DD4 002E8C54 12002396 */  lhu        $v1, 0x12($s1)
-    /* 1E8DD8 002E8C58 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 1E8DDC 002E8C5C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1E8DD8 002E8C58 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 1E8DDC 002E8C5C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1E8DE0 002E8C60 80180300 */  sll        $v1, $v1, 2
     /* 1E8DE4 002E8C64 21104300 */  addu       $v0, $v0, $v1
     /* 1E8DE8 002E8C68 0000428C */  lw         $v0, 0x0($v0)

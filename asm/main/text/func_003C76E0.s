@@ -11,11 +11,11 @@ nonmatching func_003C76E0, 0x1F0
 
 glabel func_003C76E0
     /* 2C7860 003C76E0 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 2C7864 003C76E4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 2C7864 003C76E4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2C7868 003C76E8 5000BFFF */  sd         $ra, 0x50($sp)
     /* 2C786C 003C76EC 80180500 */  sll        $v1, $a1, 2
     /* 2C7870 003C76F0 4000B47F */  sq         $s4, 0x40($sp)
-    /* 2C7874 003C76F4 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 2C7874 003C76F4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2C7878 003C76F8 3000B37F */  sq         $s3, 0x30($sp)
     /* 2C787C 003C76FC 21104300 */  addu       $v0, $v0, $v1
     /* 2C7880 003C7700 2000B27F */  sq         $s2, 0x20($sp)

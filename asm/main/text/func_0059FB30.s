@@ -35,9 +35,9 @@ glabel func_0059FB30
     /* 49FD04 0059FB84 00000000 */   nop
     /* 49FD08 0059FB88 000080C4 */  lwc1       $f0, 0x0($a0)
     /* 49FD0C 0059FB8C 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 49FD10 0059FB90 DC3C0B0C */  jal        func_002CF370
+    /* 49FD10 0059FB90 DC3C0B0C */  jal        StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 49FD14 0059FB94 0000A0E4 */   swc1      $f0, 0x0($a1)
-    /* 49FD18 0059FB98 4C90090C */  jal        func_00264130
+    /* 49FD18 0059FB98 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD1C 0059FB9C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49FD20 0059FBA0 E47C160C */  jal        func_0059F390
     /* 49FD24 0059FBA4 2D204000 */   daddu     $a0, $v0, $zero
@@ -47,7 +47,7 @@ glabel func_0059FB30
     /* 49FD34 0059FBB4 40DC8627 */  addiu      $a2, $gp, %gp_rel(D_00668E30)
     /* 49FD38 0059FBB8 4001130C */  jal        func_004C0500
     /* 49FD3C 0059FBBC 03000724 */   addiu     $a3, $zero, 0x3
-    /* 49FD40 0059FBC0 4C90090C */  jal        func_00264130
+    /* 49FD40 0059FBC0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD44 0059FBC4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49FD48 0059FBC8 E47C160C */  jal        func_0059F390
     /* 49FD4C 0059FBCC 2D204000 */   daddu     $a0, $v0, $zero
@@ -58,7 +58,7 @@ glabel func_0059FB30
     /* 49FD60 0059FBE0 78AAC624 */  addiu      $a2, $a2, %lo(D_0064AA78)
     /* 49FD64 0059FBE4 4001130C */  jal        func_004C0500
     /* 49FD68 0059FBE8 10000724 */   addiu     $a3, $zero, 0x10
-    /* 49FD6C 0059FBEC 4C90090C */  jal        func_00264130
+    /* 49FD6C 0059FBEC 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD70 0059FBF0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49FD74 0059FBF4 E47C160C */  jal        func_0059F390
     /* 49FD78 0059FBF8 2D204000 */   daddu     $a0, $v0, $zero
@@ -69,13 +69,13 @@ glabel func_0059FB30
     /* 49FD8C 0059FC0C 98AAC624 */  addiu      $a2, $a2, %lo(D_0064AA98)
     /* 49FD90 0059FC10 4001130C */  jal        func_004C0500
     /* 49FD94 0059FC14 11000724 */   addiu     $a3, $zero, 0x11
-    /* 49FD98 0059FC18 4C90090C */  jal        func_00264130
+    /* 49FD98 0059FC18 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD9C 0059FC1C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49FDA0 0059FC20 6805438C */  lw         $v1, 0x568($v0)
     /* 49FDA4 0059FC24 32000224 */  addiu      $v0, $zero, 0x32
     /* 49FDA8 0059FC28 06006210 */  beq        $v1, $v0, .L0059FC44
     /* 49FDAC 0059FC2C 4B000424 */   addiu     $a0, $zero, 0x4B
-    /* 49FDB0 0059FC30 4C90090C */  jal        func_00264130
+    /* 49FDB0 0059FC30 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FDB4 0059FC34 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49FDB8 0059FC38 E403130C */  jal        func_004C0F90
     /* 49FDBC 0059FC3C 2D204000 */   daddu     $a0, $v0, $zero

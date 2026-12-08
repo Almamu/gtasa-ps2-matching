@@ -34,7 +34,7 @@ glabel func_00429C30
   .L00429C80:
     /* 329E00 00429C80 480020E6 */  swc1       $f0, 0x48($s1)
   .L00429C84:
-    /* 329E04 00429C84 1073060C */  jal        func_0019CC40
+    /* 329E04 00429C84 1073060C */  jal        IsPlayer__4CPedCFv
     /* 329E08 00429C88 2D200002 */   daddu     $a0, $s0, $zero
     /* 329E0C 00429C8C 0C004010 */  beqz       $v0, .L00429CC0
     /* 329E10 00429C90 00000000 */   nop
@@ -45,7 +45,7 @@ glabel func_00429C30
     /* 329E24 00429CA4 00000000 */   nop
     /* 329E28 00429CA8 0C00248E */  lw         $a0, 0xC($s1)
     /* 329E2C 00429CAC 1400258E */  lw         $a1, 0x14($s1)
-    /* 329E30 00429CB0 4405110C */  jal        func_00441510
+    /* 329E30 00429CB0 4405110C */  jal        CarHasOpenableDoor__13CCarEnterExitFRC8CVehicleiRC4CPed
     /* 329E34 00429CB4 2D300002 */   daddu     $a2, $s0, $zero
     /* 329E38 00429CB8 03004010 */  beqz       $v0, .L00429CC8
     /* 329E3C 00429CBC 00000000 */   nop

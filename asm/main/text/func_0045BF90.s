@@ -239,7 +239,7 @@ glabel func_0045BF90
     /* 35C46C 0045C2EC 40180300 */  sll        $v1, $v1, 1
     /* 35C470 0045C2F0 25104300 */  or         $v0, $v0, $v1
     /* 35C474 0045C2F4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 35C478 0045C2F8 286E110C */  jal        func_0045B8A0
+    /* 35C478 0045C2F8 286E110C */  jal        GetSubTaskType__29CTaskComplexFollowPatrolRouteFv
     /* 35C47C 0045C2FC 200082A2 */   sb        $v0, 0x20($s4)
     /* 35C480 0045C300 2D208002 */  daddu      $a0, $s4, $zero
     /* 35C484 0045C304 F06E110C */  jal        func_0045BBC0

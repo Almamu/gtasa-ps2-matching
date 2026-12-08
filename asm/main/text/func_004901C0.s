@@ -12,6 +12,6 @@ nonmatching func_004901C0, 0x10
 glabel func_004901C0
     /* 390340 004901C0 EC018724 */  addiu      $a3, $a0, 0x1EC
     /* 390344 004901C4 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 390348 004901C8 74401208 */  j          func_004901D0
+    /* 390348 004901C8 74401208 */  j          SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 39034C 004901CC 2D480000 */   daddu     $t1, $zero, $zero
 endlabel func_004901C0

@@ -12,9 +12,9 @@ nonmatching func_00580DD0, 0x30
 glabel func_00580DD0
     /* 480F50 00580DD0 00088544 */  mtc1       $a1, $f1
     /* 480F54 00580DD4 8042023C */  lui        $v0, (0x42800000 >> 16)
-    /* 480F58 00580DD8 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 480F58 00580DD8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 480F5C 00580DDC 60088046 */  cvt.s.w    $f1, $f1
-    /* 480F60 00580DE0 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 480F60 00580DE0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 480F64 00580DE4 00008244 */  mtc1       $v0, $f0
     /* 480F68 00580DE8 00000000 */  nop
     /* 480F6C 00580DEC 030B0046 */  div.s      $f12, $f1, $f0

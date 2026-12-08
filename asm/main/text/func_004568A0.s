@@ -89,7 +89,7 @@ glabel func_004568A0
     /* 356B44 004569C4 1C004726 */  addiu      $a3, $s2, 0x1C
     /* 356B48 004569C8 24100201 */  and        $v0, $t0, $v0
     /* 356B4C 004569CC 25104300 */  or         $v0, $v0, $v1
-    /* 356B50 004569D0 7C5C110C */  jal        func_004571F0
+    /* 356B50 004569D0 7C5C110C */  jal        ComputeTargetPos__18CTaskComplexWanderCFPC4CPedR7CVectorRC12CNodeAddress
     /* 356B54 004569D4 240042A2 */   sb        $v0, 0x24($s2)
     /* 356B58 004569D8 0800478E */  lw         $a3, 0x8($s2)
     /* 356B5C 004569DC 4000A0C7 */  lwc1       $f0, 0x40($sp)
@@ -119,15 +119,15 @@ glabel func_004568A0
   .L00456A34:
     /* 356BB4 00456A34 01004238 */  xori       $v0, $v0, 0x1
     /* 356BB8 00456A38 06004014 */  bnez       $v0, .L00456A54
-    /* 356BBC 00456A3C 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 356BBC 00456A3C 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 356BC0 00456A40 1800E1C4 */  lwc1       $f1, 0x18($a3)
-    /* 356BC4 00456A44 F01220C4 */  lwc1       $f0, %lo(D_006512F0)($at)
+    /* 356BC4 00456A44 F01220C4 */  lwc1       $f0, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 356BC8 00456A48 32080046 */  c.eq.s     $f1, $f0
     /* 356BCC 00456A4C 15000145 */  bc1t       .L00456AA4
     /* 356BD0 00456A50 00000000 */   nop
   .L00456A54:
     /* 356BD4 00456A54 0C00E2E4 */  swc1       $f2, 0xC($a3)
-    /* 356BD8 00456A58 6500013C */  lui        $at, %hi(D_006512F0)
+    /* 356BD8 00456A58 6500013C */  lui        $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 356BDC 00456A5C 4400A0C7 */  lwc1       $f0, 0x44($sp)
     /* 356BE0 00456A60 F0FF0424 */  addiu      $a0, $zero, -0x10
     /* 356BE4 00456A64 0F000530 */  andi       $a1, $zero, 0xF
@@ -136,7 +136,7 @@ glabel func_004568A0
     /* 356BF0 00456A70 1000E0E4 */  swc1       $f0, 0x10($a3)
     /* 356BF4 00456A74 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 356BF8 00456A78 1400E0E4 */  swc1       $f0, 0x14($a3)
-    /* 356BFC 00456A7C F01220C4 */  lwc1       $f0, %lo(D_006512F0)($at)
+    /* 356BFC 00456A7C F01220C4 */  lwc1       $f0, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 356C00 00456A80 1800E0E4 */  swc1       $f0, 0x18($a3)
     /* 356C04 00456A84 1C00E690 */  lbu        $a2, 0x1C($a3)
     /* 356C08 00456A88 2420C400 */  and        $a0, $a2, $a0
@@ -181,7 +181,7 @@ glabel func_004568A0
     /* 356C94 00456B14 2D300000 */  daddu      $a2, $zero, $zero
     /* 356C98 00456B18 2D380000 */  daddu      $a3, $zero, $zero
     /* 356C9C 00456B1C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 356CA0 00456B20 48B00B0C */  jal        func_002EC120
+    /* 356CA0 00456B20 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 356CA4 00456B24 2D480000 */   daddu     $t1, $zero, $zero
   .L00456B28:
     /* 356CA8 00456B28 B404238E */  lw         $v1, 0x4B4($s1)

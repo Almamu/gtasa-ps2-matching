@@ -57,7 +57,7 @@ glabel func_00894D50
     /* 7480 00894E00 2D202002 */  daddu      $a0, $s1, $zero
     /* 7484 00894E04 504CA524 */  addiu      $a1, $a1, %lo(func_00894C50)
     /* 7488 00894E08 1C000624 */  addiu      $a2, $zero, 0x1C
-    /* 748C 00894E0C FC58150C */  jal        func_005563F0
+    /* 748C 00894E0C FC58150C */  jal        __destroy_arr
     /* 7490 00894E10 0D000724 */   addiu     $a3, $zero, 0xD
     /* 7494 00894E14 4C02A427 */  addiu      $a0, $sp, 0x24C
     /* 7498 00894E18 2039220C */  jal        func_0088E480

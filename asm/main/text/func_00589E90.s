@@ -48,11 +48,11 @@ glabel func_00589E90
     /* 48A090 00589F10 7000A3C7 */  lwc1       $f3, 0x70($sp)
     /* 48A094 00589F14 22008384 */  lh         $v1, 0x22($a0)
     /* 48A098 00589F18 7400A2C7 */  lwc1       $f2, 0x74($sp)
-    /* 48A09C 00589F1C 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 48A09C 00589F1C 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 48A0A0 00589F20 7400A0C7 */  lwc1       $f0, 0x74($sp)
-    /* 48A0A4 00589F24 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 48A0A8 00589F28 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
-    /* 48A0AC 00589F2C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 48A0A4 00589F24 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 48A0A8 00589F28 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
+    /* 48A0AC 00589F2C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 48A0B0 00589F30 42600C46 */  mul.s      $f1, $f12, $f12
     /* 48A0B4 00589F34 3C340600 */  dsll32     $a2, $a2, 16
     /* 48A0B8 00589F38 3F340600 */  dsra32     $a2, $a2, 16

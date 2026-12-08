@@ -36,7 +36,7 @@ glabel func_004BBB30
     /* 3BBD0C 004BBB8C 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 3BBD10 004BBB90 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 3BBD14 004BBB94 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 3BBD18 004BBB98 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BBD18 004BBB98 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BBD1C 004BBB9C C6660046 */  mov.s      $f27, $f12
     /* 3BBD20 004BBBA0 866E0046 */  mov.s      $f26, $f13
     /* 3BBD24 004BBBA4 06750046 */  mov.s      $f20, $f14
@@ -61,7 +61,7 @@ glabel func_004BBB30
     /* 3BBD68 004BBBE8 00048232 */  andi       $v0, $s4, 0x400
     /* 3BBD6C 004BBBEC 0A004010 */  beqz       $v0, .L004BBC18
     /* 3BBD70 004BBBF0 00000000 */   nop
-    /* 3BBD74 004BBBF4 D240150C */  jal        func_00550348
+    /* 3BBD74 004BBBF4 D240150C */  jal        rand
     /* 3BBD78 004BBBF8 00000000 */   nop
     /* 3BBD7C 004BBBFC FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 3BBD80 004BBC00 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -71,7 +71,7 @@ glabel func_004BBB30
     /* 3BBD90 004BBC10 2D980000 */  daddu      $s3, $zero, $zero
     /* 3BBD94 004BBC14 2D900000 */  daddu      $s2, $zero, $zero
   .L004BBC18:
-    /* 3BBD98 004BBC18 30148293 */  lbu        $v0, %gp_rel(D_0066C620)($gp)
+    /* 3BBD98 004BBC18 30148293 */  lbu        $v0, %gp_rel(ms_bBurglaryHousesEnabled__17CEntryExitManager)($gp)
     /* 3BBD9C 004BBC1C 04004014 */  bnez       $v0, .L004BBC30
     /* 3BBDA0 004BBC20 00000000 */   nop
     /* 3BBDA4 004BBC24 0400A016 */  bnez       $s5, .L004BBC38
@@ -214,7 +214,7 @@ glabel func_004BBB30
   .L004BBE28:
     /* 3BBFA8 004BBE28 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
     /* 3BBFAC 004BBE2C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3BBFB0 004BBE30 F86A130C */  jal        func_004DABE0
+    /* 3BBFB0 004BBE30 F86A130C */  jal        AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3BBFB4 004BBE34 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 3BBFB8 004BBE38 30000296 */  lhu        $v0, 0x30($s0)
     /* 3BBFBC 004BBE3C 04004230 */  andi       $v0, $v0, 0x4
@@ -223,12 +223,12 @@ glabel func_004BBB30
     /* 3BBFC8 004BBE48 D0EF120C */  jal        func_004BBF40
     /* 3BBFCC 004BBE4C 00000000 */   nop
   .L004BBE50:
-    /* 3BBFD0 004BBE50 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BBFD0 004BBE50 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BBFD4 004BBE54 74F9120C */  jal        func_004BE5D0
     /* 3BBFD8 004BBE58 2D280002 */   daddu     $a1, $s0, $zero
     /* 3BBFDC 004BBE5C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3BBFE0 004BBE60 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 3BBFE4 004BBE64 E83A040C */  jal        func_0010EBA0
+    /* 3BBFE4 004BBE64 E83A040C */  jal        __dt__7CMatrixFv
     /* 3BBFE8 004BBE68 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3BBFEC 004BBE6C 2D100002 */  daddu      $v0, $s0, $zero
   .L004BBE70:

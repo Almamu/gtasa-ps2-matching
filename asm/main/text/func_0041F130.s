@@ -19,7 +19,7 @@ glabel func_0041F130
     /* 31F2C8 0041F148 2D80A000 */   daddu     $s0, $a1, $zero
     /* 31F2CC 0041F14C 6600023C */  lui        $v0, %hi(D_0065F5A0)
     /* 31F2D0 0041F150 A0F54224 */  addiu      $v0, $v0, %lo(D_0065F5A0)
-    /* 31F2D4 0041F154 687C100C */  jal        func_0041F1A0
+    /* 31F2D4 0041F154 687C100C */  jal        Flush__20CTaskComplexSequenceFv
     /* 31F2D8 0041F158 000022AE */   sw        $v0, 0x0($s1)
     /* 31F2DC 0041F15C 2D202002 */  daddu      $a0, $s1, $zero
     /* 31F2E0 0041F160 E0F20F0C */  jal        func_003FCB80

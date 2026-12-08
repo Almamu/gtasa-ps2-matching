@@ -99,7 +99,7 @@ glabel func_004AEB30
     /* 3AEDF4 004AEC74 00608344 */  mtc1       $v1, $f12
     /* 3AEDF8 004AEC78 D0070524 */  addiu      $a1, $zero, 0x7D0
     /* 3AEDFC 004AEC7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3AEE00 004AEC80 F062100C */  jal        func_00418BC0
+    /* 3AEE00 004AEC80 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3AEE04 004AEC84 2D380000 */   daddu     $a3, $zero, $zero
   .L004AEC88:
     /* 3AEE08 004AEC88 21000010 */  b          .L004AED10
@@ -132,7 +132,7 @@ glabel func_004AEB30
     /* 3AEE70 004AECF0 1000648E */  lw         $a0, 0x10($s3)
     /* 3AEE74 004AECF4 04008010 */  beqz       $a0, .L004AED08
     /* 3AEE78 004AECF8 10006526 */   addiu     $a1, $s3, 0x10
-    /* 3AEE7C 004AECFC 74AE0B0C */  jal        func_002EB9D0
+    /* 3AEE7C 004AECFC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3AEE80 004AED00 00000000 */   nop
     /* 3AEE84 004AED04 00000000 */  nop
   .L004AED08:

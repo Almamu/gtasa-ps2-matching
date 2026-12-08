@@ -155,7 +155,7 @@ glabel func_003FADE0
     /* 2FB16C 003FAFEC E6008314 */  bne        $a0, $v1, .L003FB388
     /* 2FB170 003FAFF0 00000000 */   nop
   .L003FAFF4:
-    /* 2FB174 003FAFF4 4C90090C */  jal        func_00264130
+    /* 2FB174 003FAFF4 4C90090C */  jal        FindPlayerPed__Fi
     /* 2FB178 003FAFF8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2FB17C 003FAFFC 0000398E */  lw         $t9, 0x0($s1)
     /* 2FB180 003FB000 2D984000 */  daddu      $s3, $v0, $zero
@@ -164,7 +164,7 @@ glabel func_003FADE0
     /* 2FB18C 003FB00C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2FB190 003FB010 21006216 */  bne        $s3, $v0, .L003FB098
     /* 2FB194 003FB014 2C000424 */   addiu     $a0, $zero, 0x2C
-    /* 2FB198 003FB018 F8E8070C */  jal        func_001FA3E0
+    /* 2FB198 003FB018 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 2FB19C 003FB01C 00000000 */   nop
     /* 2FB1A0 003FB020 1C004010 */  beqz       $v0, .L003FB094
     /* 2FB1A4 003FB024 00000000 */   nop
@@ -331,7 +331,7 @@ glabel func_003FADE0
     /* 2FB3F0 003FB270 07008430 */  andi       $a0, $a0, 0x7
     /* 2FB3F4 003FB274 11008314 */  bne        $a0, $v1, .L003FB2BC
     /* 2FB3F8 003FB278 02000324 */   addiu     $v1, $zero, 0x2
-    /* 2FB3FC 003FB27C 1073060C */  jal        func_0019CC40
+    /* 2FB3FC 003FB27C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2FB400 003FB280 2D200002 */   daddu     $a0, $s0, $zero
     /* 2FB404 003FB284 03004010 */  beqz       $v0, .L003FB294
     /* 2FB408 003FB288 20000424 */   addiu     $a0, $zero, 0x20
@@ -355,7 +355,7 @@ glabel func_003FADE0
     /* 2FB444 003FB2C4 6804048E */  lw         $a0, 0x468($s0)
     /* 2FB448 003FB2C8 07008010 */  beqz       $a0, .L003FB2E8
     /* 2FB44C 003FB2CC 68041126 */   addiu     $s1, $s0, 0x468
-    /* 2FB450 003FB2D0 1073060C */  jal        func_0019CC40
+    /* 2FB450 003FB2D0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2FB454 003FB2D4 00000000 */   nop
     /* 2FB458 003FB2D8 04004010 */  beqz       $v0, .L003FB2EC
     /* 2FB45C 003FB2DC 20000424 */   addiu     $a0, $zero, 0x20

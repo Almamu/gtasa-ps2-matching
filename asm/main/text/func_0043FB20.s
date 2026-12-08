@@ -39,11 +39,11 @@ glabel func_0043FB20
   .L0043FB80:
     /* 33FD00 0043FB80 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 33FD04 0043FB84 2D286002 */  daddu      $a1, $s3, $zero
-    /* 33FD08 0043FB88 E802110C */  jal        func_00440BA0
+    /* 33FD08 0043FB88 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 33FD0C 0043FB8C 0A000624 */   addiu     $a2, $zero, 0xA
     /* 33FD10 0043FB90 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 33FD14 0043FB94 2D286002 */  daddu      $a1, $s3, $zero
-    /* 33FD18 0043FB98 E802110C */  jal        func_00440BA0
+    /* 33FD18 0043FB98 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 33FD1C 0043FB9C 08000624 */   addiu     $a2, $zero, 0x8
     /* 33FD20 0043FBA0 CC05638E */  lw         $v1, 0x5CC($s3)
     /* 33FD24 0043FBA4 09000224 */  addiu      $v0, $zero, 0x9
@@ -105,14 +105,14 @@ glabel func_0043FB20
     /* 33FDF0 0043FC70 A800A4E7 */  swc1       $f4, 0xA8($sp)
     /* 33FDF4 0043FC74 A400A2E7 */  swc1       $f2, 0xA4($sp)
     /* 33FDF8 0043FC78 46130046 */  mov.s      $f13, $f2
-    /* 33FDFC 0043FC7C 0AED140C */  jal        func_0053B428
+    /* 33FDFC 0043FC7C 0AED140C */  jal        atan2f
     /* 33FE00 0043FC80 07030046 */   neg.s     $f12, $f0
     /* 33FE04 0043FC84 1400628E */  lw         $v0, 0x14($s3)
     /* 33FE08 0043FC88 07004010 */  beqz       $v0, .L0043FCA8
     /* 33FE0C 0043FC8C 06050046 */   mov.s     $f20, $f0
     /* 33FE10 0043FC90 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 33FE14 0043FC94 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 33FE18 0043FC98 0AED140C */  jal        func_0053B428
+    /* 33FE18 0043FC98 0AED140C */  jal        atan2f
     /* 33FE1C 0043FC9C 07030046 */   neg.s     $f12, $f0
     /* 33FE20 0043FCA0 03000010 */  b          .L0043FCB0
     /* 33FE24 0043FCA4 01A50046 */   sub.s     $f20, $f20, $f0
@@ -140,7 +140,7 @@ glabel func_0043FB20
     /* 33FE6C 0043FCEC 34080046 */  c.lt.s     $f1, $f0
     /* 33FE70 0043FCF0 43000045 */  bc1f       .L0043FE00
     /* 33FE74 0043FCF4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 33FE78 0043FCF8 1073060C */  jal        func_0019CC40
+    /* 33FE78 0043FCF8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33FE7C 0043FCFC 00000000 */   nop
     /* 33FE80 0043FD00 0C004010 */  beqz       $v0, .L0043FD34
     /* 33FE84 0043FD04 2D208002 */   daddu     $a0, $s4, $zero
@@ -157,7 +157,7 @@ glabel func_0043FB20
   .L0043FD30:
     /* 33FEB0 0043FD30 2D208002 */  daddu      $a0, $s4, $zero
   .L0043FD34:
-    /* 33FEB4 0043FD34 1073060C */  jal        func_0019CC40
+    /* 33FEB4 0043FD34 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33FEB8 0043FD38 00000000 */   nop
     /* 33FEBC 0043FD3C 10004014 */  bnez       $v0, .L0043FD80
     /* 33FEC0 0043FD40 00000000 */   nop
@@ -191,7 +191,7 @@ glabel func_0043FB20
     /* 33FF24 0043FDA4 12000624 */   addiu     $a2, $zero, 0x12
     /* 33FF28 0043FDA8 2D286002 */  daddu      $a1, $s3, $zero
     /* 33FF2C 0043FDAC 000026AE */  sw         $a2, 0x0($s1)
-    /* 33FF30 0043FDB0 E802110C */  jal        func_00440BA0
+    /* 33FF30 0043FDB0 E802110C */  jal        GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 33FF34 0043FDB4 8000A427 */   addiu     $a0, $sp, 0x80
     /* 33FF38 0043FDB8 8000A0C7 */  lwc1       $f0, 0x80($sp)
     /* 33FF3C 0043FDBC 01000224 */  addiu      $v0, $zero, 0x1

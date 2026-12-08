@@ -66,7 +66,7 @@ glabel func_001560C0
     /* 5630C 0015618C E8010224 */  addiu      $v0, $zero, 0x1E8
     /* 56310 00156190 03006214 */  bne        $v1, $v0, .L001561A0
     /* 56314 00156194 00000000 */   nop
-    /* 56318 00156198 800980A3 */  sb         $zero, %gp_rel(D_0066BB70)($gp)
+    /* 56318 00156198 800980A3 */  sb         $zero, %gp_rel(bUseNewsHeliInAdditionToPolice__7CWanted)($gp)
     /* 5631C 0015619C 00000000 */  nop
   .L001561A0:
     /* 56320 001561A0 09004016 */  bnez       $s2, .L001561C8
@@ -292,7 +292,7 @@ glabel func_001560C0
     /* 56660 001564E0 2D280000 */  daddu      $a1, $zero, $zero
     /* 56664 001564E4 01000624 */  addiu      $a2, $zero, 0x1
     /* 56668 001564E8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 5666C 001564EC 78B8040C */  jal        func_0012E1E0
+    /* 5666C 001564EC 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 56670 001564F0 2D500000 */   daddu     $t2, $zero, $zero
     /* 56674 001564F4 00000000 */  nop
   .L001564F8:

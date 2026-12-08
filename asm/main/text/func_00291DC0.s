@@ -20,7 +20,7 @@ glabel RenderWeaponCB__18CVisibilityPluginsFP8RpAtomic
     /* 191F5C 00291DDC 50480A0C */  jal        func_00292140
     /* 191F60 00291DE0 2D202002 */   daddu     $a0, $s1, $zero
     /* 191F64 00291DE4 0400248E */  lw         $a0, 0x4($s1)
-    /* 191F68 00291DE8 844A0A0C */  jal        func_00292A10
+    /* 191F68 00291DE8 844A0A0C */  jal        GetDistanceSquaredFromCamera__18CVisibilityPluginsFP7RwFrame
     /* 191F6C 00291DEC 2D804000 */   daddu     $s0, $v0, $zero
     /* 191F70 00291DF0 7000013C */  lui        $at, %hi(D_006FE720)
     /* 191F74 00291DF4 180002C6 */  lwc1       $f2, 0x18($s0)
@@ -30,7 +30,7 @@ glabel RenderWeaponCB__18CVisibilityPluginsFP8RpAtomic
     /* 191F84 00291E04 34000146 */  c.lt.s     $f0, $f1
     /* 191F88 00291E08 03000045 */  bc1f       .L00291E18
     /* 191F8C 00291E0C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 191F90 00291E10 5EE40D0C */  jal        func_00379178
+    /* 191F90 00291E10 5EE40D0C */  jal        AtomicDefaultRenderCallBack
     /* 191F94 00291E14 00000000 */   nop
   .L00291E18:
     /* 191F98 00291E18 2D104002 */  daddu      $v0, $s2, $zero

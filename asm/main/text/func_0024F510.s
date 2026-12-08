@@ -22,19 +22,19 @@ glabel func_0024F510
     /* 14F6B4 0024F534 2410A200 */  and        $v0, $a1, $v0
     /* 14F6B8 0024F538 25104300 */  or         $v0, $v0, $v1
     /* 14F6BC 0024F53C 1C0082A0 */  sb         $v0, 0x1C($a0)
-    /* 14F6C0 0024F540 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14F6C0 0024F540 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 14F6C4 0024F544 2A084100 */  slt        $at, $v0, $at
     /* 14F6C8 0024F548 05002010 */  beqz       $at, .L0024F560
     /* 14F6CC 0024F54C 2D808000 */   daddu     $s0, $a0, $zero
     /* 14F6D0 0024F550 01004224 */  addiu      $v0, $v0, 0x1
     /* 14F6D4 0024F554 06000010 */  b          .L0024F570
-    /* 14F6D8 0024F558 BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14F6D8 0024F558 BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 14F6DC 0024F55C 00000000 */  nop
   .L0024F560:
-    /* 14F6E0 0024F560 F4100A0C */  jal        func_002843D0
+    /* 14F6E0 0024F560 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 14F6E4 0024F564 00000000 */   nop
     /* 14F6E8 0024F568 01000224 */  addiu      $v0, $zero, 0x1
-    /* 14F6EC 0024F56C BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14F6EC 0024F56C BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L0024F570:
     /* 14F6F0 0024F570 B000118E */  lw         $s1, 0xB0($s0)
     /* 14F6F4 0024F574 10002012 */  beqz       $s1, .L0024F5B8

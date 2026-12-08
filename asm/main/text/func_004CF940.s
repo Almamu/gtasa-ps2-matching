@@ -19,7 +19,7 @@ glabel func_004CF940
     /* 3CFAD8 004CF958 0000448C */  lw         $a0, 0x0($v0)
     /* 3CFADC 004CF95C 04008010 */  beqz       $a0, .L004CF970
     /* 3CFAE0 004CF960 00000000 */   nop
-    /* 3CFAE4 004CF964 E001040C */  jal        func_00100780
+    /* 3CFAE4 004CF964 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 3CFAE8 004CF968 00000000 */   nop
     /* 3CFAEC 004CF96C 00000000 */  nop
   .L004CF970:

@@ -14,7 +14,7 @@ glabel func_001BDB20
     /* BDCA4 001BDB24 1000BFFF */  sd         $ra, 0x10($sp)
     /* BDCA8 001BDB28 0000B07F */  sq         $s0, 0x0($sp)
     /* BDCAC 001BDB2C 2D808000 */  daddu      $s0, $a0, $zero
-    /* BDCB0 001BDB30 5C90090C */  jal        func_00264170
+    /* BDCB0 001BDB30 5C90090C */  jal        FindPlayerWanted__Fi
     /* BDCB4 001BDB34 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* BDCB8 001BDB38 2C00428C */  lw         $v0, 0x2C($v0)
     /* BDCBC 001BDB3C 0700412C */  sltiu      $at, $v0, 0x7
@@ -27,7 +27,7 @@ glabel func_001BDB20
     /* BDCD8 001BDB58 08004000 */  jr         $v0
     /* BDCDC 001BDB5C 00000000 */   nop
   jlabel .L001BDB60
-    /* BDCE0 001BDB60 D240150C */  jal        func_00550348
+    /* BDCE0 001BDB60 D240150C */  jal        rand
     /* BDCE4 001BDB64 00000000 */   nop
     /* BDCE8 001BDB68 00088244 */  mtc1       $v0, $f1
     /* BDCEC 001BDB6C 8040033C */  lui        $v1, (0x40800000 >> 16)

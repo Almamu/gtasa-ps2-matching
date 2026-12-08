@@ -75,9 +75,9 @@ glabel func_004E5B80
     /* 3E5DE4 004E5C64 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3E5DE8 004E5C68 31010624 */   addiu     $a2, $zero, 0x131
     /* 3E5DEC 004E5C6C 140042AE */  sw         $v0, 0x14($s2)
-    /* 3E5DF0 004E5C70 4E00053C */  lui        $a1, %hi(func_004E5E80)
+    /* 3E5DF0 004E5C70 4E00053C */  lui        $a1, %hi(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5DF4 004E5C74 1400448E */  lw         $a0, 0x14($s2)
-    /* 3E5DF8 004E5C78 805EA524 */  addiu      $a1, $a1, %lo(func_004E5E80)
+    /* 3E5DF8 004E5C78 805EA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5DFC 004E5C7C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3E5E00 004E5C80 2D304002 */   daddu     $a2, $s2, $zero
     /* 3E5E04 004E5C84 76000010 */  b          .L004E5E60
@@ -115,9 +115,9 @@ glabel func_004E5B80
     /* 3E5E78 004E5CF8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3E5E7C 004E5CFC 30010624 */   addiu     $a2, $zero, 0x130
     /* 3E5E80 004E5D00 140042AE */  sw         $v0, 0x14($s2)
-    /* 3E5E84 004E5D04 4E00053C */  lui        $a1, %hi(func_004E5E80)
+    /* 3E5E84 004E5D04 4E00053C */  lui        $a1, %hi(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5E88 004E5D08 1400448E */  lw         $a0, 0x14($s2)
-    /* 3E5E8C 004E5D0C 805EA524 */  addiu      $a1, $a1, %lo(func_004E5E80)
+    /* 3E5E8C 004E5D0C 805EA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5E90 004E5D10 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3E5E94 004E5D14 2D304002 */   daddu     $a2, $s2, $zero
     /* 3E5E98 004E5D18 51000010 */  b          .L004E5E60
@@ -130,9 +130,9 @@ glabel func_004E5B80
     /* 3E5EB0 004E5D30 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3E5EB4 004E5D34 2F010624 */   addiu     $a2, $zero, 0x12F
     /* 3E5EB8 004E5D38 140042AE */  sw         $v0, 0x14($s2)
-    /* 3E5EBC 004E5D3C 4E00053C */  lui        $a1, %hi(func_004E5E80)
+    /* 3E5EBC 004E5D3C 4E00053C */  lui        $a1, %hi(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5EC0 004E5D40 1400448E */  lw         $a0, 0x14($s2)
-    /* 3E5EC4 004E5D44 805EA524 */  addiu      $a1, $a1, %lo(func_004E5E80)
+    /* 3E5EC4 004E5D44 805EA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5EC8 004E5D48 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3E5ECC 004E5D4C 2D304002 */   daddu     $a2, $s2, $zero
     /* 3E5ED0 004E5D50 42000010 */  b          .L004E5E5C
@@ -156,9 +156,9 @@ glabel func_004E5B80
     /* 3E5F10 004E5D90 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3E5F14 004E5D94 30010624 */   addiu     $a2, $zero, 0x130
     /* 3E5F18 004E5D98 140042AE */  sw         $v0, 0x14($s2)
-    /* 3E5F1C 004E5D9C 4E00053C */  lui        $a1, %hi(func_004E5E80)
+    /* 3E5F1C 004E5D9C 4E00053C */  lui        $a1, %hi(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5F20 004E5DA0 1400448E */  lw         $a0, 0x14($s2)
-    /* 3E5F24 004E5DA4 805EA524 */  addiu      $a1, $a1, %lo(func_004E5E80)
+    /* 3E5F24 004E5DA4 805EA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5F28 004E5DA8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3E5F2C 004E5DAC 2D304002 */   daddu     $a2, $s2, $zero
     /* 3E5F30 004E5DB0 2A000010 */  b          .L004E5E5C
@@ -203,9 +203,9 @@ glabel func_004E5B80
     /* 3E5FBC 004E5E3C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3E5FC0 004E5E40 31010624 */   addiu     $a2, $zero, 0x131
     /* 3E5FC4 004E5E44 140042AE */  sw         $v0, 0x14($s2)
-    /* 3E5FC8 004E5E48 4E00053C */  lui        $a1, %hi(func_004E5E80)
+    /* 3E5FC8 004E5E48 4E00053C */  lui        $a1, %hi(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5FCC 004E5E4C 1400448E */  lw         $a0, 0x14($s2)
-    /* 3E5FD0 004E5E50 805EA524 */  addiu      $a1, $a1, %lo(func_004E5E80)
+    /* 3E5FD0 004E5E50 805EA524 */  addiu      $a1, $a1, %lo(FinishAnimCB__18CTaskLeanOnVehicleFP21CAnimBlendAssociationPv)
     /* 3E5FD4 004E5E54 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3E5FD8 004E5E58 2D304002 */   daddu     $a2, $s2, $zero
   .L004E5E5C:

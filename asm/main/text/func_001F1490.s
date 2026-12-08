@@ -68,7 +68,7 @@ glabel func_001F1490
     /* F16EC 001F156C 03000146 */  div.s      $f0, $f0, $f1
     /* F16F0 001F1570 00000000 */  nop
     /* F16F4 001F1574 00000000 */  nop
-    /* F16F8 001F1578 1840040C */  jal        func_00110060
+    /* F16F8 001F1578 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* F16FC 001F157C E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* F1700 001F1580 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* F1704 001F1584 F000A327 */  addiu      $v1, $sp, 0xF0
@@ -173,7 +173,7 @@ glabel func_001F1490
     /* F1890 001F1710 7C3B040C */  jal        func_0010EDF0
     /* F1894 001F1714 5000A527 */   addiu     $a1, $sp, 0x50
     /* F1898 001F1718 5000A427 */  addiu      $a0, $sp, 0x50
-    /* F189C 001F171C E83A040C */  jal        func_0010EBA0
+    /* F189C 001F171C E83A040C */  jal        __dt__7CMatrixFv
     /* F18A0 001F1720 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* F18A4 001F1724 04002386 */  lh         $v1, 0x4($s1)
     /* F18A8 001F1728 7F46023C */  lui        $v0, (0x467FFE00 >> 16)
@@ -206,10 +206,10 @@ glabel func_001F1490
     /* F1914 001F1794 43080246 */  div.s      $f1, $f1, $f2
     /* F1918 001F1798 1AA80146 */  mula.s     $f21, $f1
     /* F191C 001F179C 1CA00046 */  madd.s     $f0, $f20, $f0
-    /* F1920 001F17A0 E83A040C */  jal        func_0010EBA0
+    /* F1920 001F17A0 E83A040C */  jal        __dt__7CMatrixFv
     /* F1924 001F17A4 4C0040E6 */   swc1      $f0, 0x4C($s2)
     /* F1928 001F17A8 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* F192C 001F17AC E83A040C */  jal        func_0010EBA0
+    /* F192C 001F17AC E83A040C */  jal        __dt__7CMatrixFv
     /* F1930 001F17B0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* F1934 001F17B4 4000BFDF */  ld         $ra, 0x40($sp)
     /* F1938 001F17B8 0400B5C7 */  lwc1       $f21, 0x4($sp)

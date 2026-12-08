@@ -153,7 +153,7 @@ glabel func_0032FF10
     /* 2302B8 00330138 0D040010 */  b          .L00331170
     /* 2302BC 0033013C 2D100000 */   daddu     $v0, $zero, $zero
   .L00330140:
-    /* 2302C0 00330140 102F060C */  jal        func_0018BC40
+    /* 2302C0 00330140 102F060C */  jal        ClearSmallMessagesOnly__9CMessagesFv
     /* 2302C4 00330144 00000000 */   nop
     /* 2302C8 00330148 09040010 */  b          .L00331170
     /* 2302CC 0033014C 2D100000 */   daddu     $v0, $zero, $zero
@@ -285,7 +285,7 @@ glabel func_0032FF10
     /* 230498 00330318 E4250A0C */  jal        func_00289790
     /* 23049C 0033031C 2D200000 */   daddu     $a0, $zero, $zero
     /* 2304A0 00330320 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 2304A4 00330324 608F090C */  jal        func_00263D80
+    /* 2304A4 00330324 608F090C */  jal        FindPlayerCoors__Fi
     /* 2304A8 00330328 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2304AC 0033032C 7A45023C */  lui        $v0, (0x457A0000 >> 16)
     /* 2304B0 00330330 00608244 */  mtc1       $v0, $f12
@@ -493,7 +493,7 @@ glabel func_0032FF10
     /* 2307A0 00330620 D3020010 */  b          .L00331170
     /* 2307A4 00330624 2D100000 */   daddu     $v0, $zero, $zero
   .L00330628:
-    /* 2307A8 00330628 3C37120C */  jal        func_0048DCF0
+    /* 2307A8 00330628 3C37120C */  jal        GermanGame__13CLocalisationFv
     /* 2307AC 0033062C 2D800000 */   daddu     $s0, $zero, $zero
     /* 2307B0 00330630 03004010 */  beqz       $v0, .L00330640
     /* 2307B4 00330634 00000000 */   nop
@@ -510,9 +510,9 @@ glabel func_0032FF10
     /* 2307D8 00330658 F4DD070C */  jal        func_001F77D0
     /* 2307DC 0033065C 01000524 */   addiu     $a1, $zero, 0x1
     /* 2307E0 00330660 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2307E4 00330664 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 2307E4 00330664 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 2307E8 00330668 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
-    /* 2307EC 0033066C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 2307EC 0033066C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 2307F0 00330670 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 2307F4 00330674 D805160C */  jal        func_00581760
     /* 2307F8 00330678 FF004530 */   andi      $a1, $v0, 0xFF
@@ -596,7 +596,7 @@ glabel func_0032FF10
     /* 230910 00330790 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 230914 00330794 6000053C */  lui        $a1, %hi(D_00600260)
     /* 230918 00330798 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 23091C 0033079C 0444150C */  jal        func_00551010
+    /* 23091C 0033079C 0444150C */  jal        sprintf
     /* 230920 003307A0 6002A524 */   addiu     $a1, $a1, %lo(D_00600260)
     /* 230924 003307A4 7000053C */  lui        $a1, %hi(D_006FF700)
     /* 230928 003307A8 2D200000 */  daddu      $a0, $zero, $zero
@@ -620,7 +620,7 @@ glabel func_0032FF10
     /* 230970 003307F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 230974 003307F4 1000401A */  blez       $s2, .L00330838
     /* 230978 003307F8 00000000 */   nop
-    /* 23097C 003307FC 5CE6070C */  jal        func_001F9970
+    /* 23097C 003307FC 5CE6070C */  jal        WipeLocalVariableMemoryForMissionScript__11CTheScriptsFv
     /* 230980 00330800 00000000 */   nop
     /* 230984 00330804 6E00043C */  lui        $a0, %hi(D_006E2E30)
     /* 230988 00330808 00E7070C */  jal        func_001F9C00
@@ -663,7 +663,7 @@ glabel func_0032FF10
     /* 230A10 00330890 880D4634 */   ori       $a2, $v0, (0x10D88 & 0xFFFF)
     /* 230A14 00330894 DCCC080C */  jal        func_00233370
     /* 230A18 00330898 2D202002 */   daddu     $a0, $s1, $zero
-    /* 230A1C 0033089C 5CE6070C */  jal        func_001F9970
+    /* 230A1C 0033089C 5CE6070C */  jal        WipeLocalVariableMemoryForMissionScript__11CTheScriptsFv
     /* 230A20 003308A0 00000000 */   nop
     /* 230A24 003308A4 6E00043C */  lui        $a0, %hi(D_006E2E30)
     /* 230A28 003308A8 00E7070C */  jal        func_001F9C00
@@ -764,9 +764,9 @@ glabel func_0032FF10
     /* 230B80 00330A00 B0E0238C */  lw         $v1, %lo(D_006FE0B0)($at)
     /* 230B84 00330A04 06006210 */  beq        $v1, $v0, .L00330A20
     /* 230B88 00330A08 01006224 */   addiu     $v0, $v1, 0x1
-    /* 230B8C 00330A0C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 230B8C 00330A0C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 230B90 00330A10 3C2E0200 */  dsll32     $a1, $v0, 24
-    /* 230B94 00330A14 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 230B94 00330A14 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 230B98 00330A18 0004160C */  jal        func_00581000
     /* 230B9C 00330A1C 3F2E0500 */   dsra32    $a1, $a1, 24
   .L00330A20:
@@ -892,7 +892,7 @@ glabel func_0032FF10
     /* 230D48 00330BC8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 230D4C 00330BCC 94000424 */  addiu      $a0, $zero, 0x94
     /* 230D50 00330BD0 B0E020C4 */  lwc1       $f0, %lo(D_006FE0B0)($at)
-    /* 230D54 00330BD4 004C0B0C */  jal        func_002D3000
+    /* 230D54 00330BD4 004C0B0C */  jal        SetStatValue__6CStatsFUsf
     /* 230D58 00330BD8 20038046 */   cvt.s.w   $f12, $f0
     /* 230D5C 00330BDC 64010010 */  b          .L00331170
     /* 230D60 00330BE0 2D100000 */   daddu     $v0, $zero, $zero
@@ -958,15 +958,15 @@ glabel func_0032FF10
     /* 230E3C 00330CBC 2D282002 */  daddu      $a1, $s1, $zero
     /* 230E40 00330CC0 2D304002 */  daddu      $a2, $s2, $zero
     /* 230E44 00330CC4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 230E48 00330CC8 24E1100C */  jal        func_00438490
+    /* 230E48 00330CC8 24E1100C */  jal        __ct__33CTaskSimpleCarSetPedInAsPassengerFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 230E4C 00330CCC 2D380000 */   daddu     $a3, $zero, $zero
     /* 230E50 00330CD0 01000224 */  addiu      $v0, $zero, 0x1
     /* 230E54 00330CD4 2D280002 */  daddu      $a1, $s0, $zero
     /* 230E58 00330CD8 5C00A2A3 */  sb         $v0, 0x5C($sp)
-    /* 230E5C 00330CDC 68E1100C */  jal        func_004385A0
+    /* 230E5C 00330CDC 68E1100C */  jal        ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 230E60 00330CE0 4000A427 */   addiu     $a0, $sp, 0x40
     /* 230E64 00330CE4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 230E68 00330CE8 48E1100C */  jal        func_00438520
+    /* 230E68 00330CE8 48E1100C */  jal        __dt__33CTaskSimpleCarSetPedInAsPassengerFv
     /* 230E6C 00330CEC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 230E70 00330CF0 1F010010 */  b          .L00331170
     /* 230E74 00330CF4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1179,7 +1179,7 @@ glabel func_0032FF10
     /* 231150 00330FD0 17006214 */  bne        $v1, $v0, .L00331030
     /* 231154 00330FD4 00000000 */   nop
     /* 231158 00330FD8 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 23115C 00330FDC F47E110C */  jal        func_0045FBD0
+    /* 23115C 00330FDC F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 231160 00330FE0 04004424 */   addiu     $a0, $v0, 0x4
     /* 231164 00330FE4 2D904000 */  daddu      $s2, $v0, $zero
     /* 231168 00330FE8 11004012 */  beqz       $s2, .L00331030
@@ -1220,7 +1220,7 @@ glabel func_0032FF10
     /* 2311E8 00331068 17006010 */  beqz       $v1, .L003310C8
     /* 2311EC 0033106C 2D800000 */   daddu     $s0, $zero, $zero
     /* 2311F0 00331070 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2311F4 00331074 F47E110C */  jal        func_0045FBD0
+    /* 2311F4 00331074 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2311F8 00331078 04004424 */   addiu     $a0, $v0, 0x4
     /* 2311FC 0033107C 2D904000 */  daddu      $s2, $v0, $zero
     /* 231200 00331080 11004012 */  beqz       $s2, .L003310C8

@@ -15,14 +15,14 @@ glabel func_001F0160
     /* F02E8 001F0168 1000B17F */  sq         $s1, 0x10($sp)
     /* F02EC 001F016C 0000B07F */  sq         $s0, 0x0($sp)
     /* F02F0 001F0170 2D880000 */  daddu      $s1, $zero, $zero
-    /* F02F4 001F0174 6B00103C */  lui        $s0, %hi(D_006AA710)
-    /* F02F8 001F0178 10A71026 */  addiu      $s0, $s0, %lo(D_006AA710)
+    /* F02F4 001F0174 6B00103C */  lui        $s0, %hi(StreamingArray__17CVehicleRecording)
+    /* F02F8 001F0178 10A71026 */  addiu      $s0, $s0, %lo(StreamingArray__17CVehicleRecording)
     /* F02FC 001F017C 00000000 */  nop
   .L001F0180:
     /* F0300 001F0180 0400048E */  lw         $a0, 0x4($s0)
     /* F0304 001F0184 06008010 */  beqz       $a0, .L001F01A0
     /* F0308 001F0188 00000000 */   nop
-    /* F030C 001F018C E001040C */  jal        func_00100780
+    /* F030C 001F018C E001040C */  jal        Free__10CMemoryMgrFPv
     /* F0310 001F0190 00000000 */   nop
     /* F0314 001F0194 F54B2426 */  addiu      $a0, $s1, 0x4BF5
     /* F0318 001F0198 4C060B0C */  jal        func_002C1930

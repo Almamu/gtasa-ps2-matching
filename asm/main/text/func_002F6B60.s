@@ -32,7 +32,7 @@ glabel func_002F6B60
     /* 1F6D2C 002F6BAC 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1F6D30 002F6BB0 4C0085AC */  sw         $a1, 0x4C($a0)
     /* 1F6D34 002F6BB4 46650046 */  mov.s      $f21, $f12
-    /* 1F6D38 002F6BB8 B43B040C */  jal        func_0010EED0
+    /* 1F6D38 002F6BB8 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 1F6D3C 002F6BBC 066D0046 */   mov.s     $f20, $f13
     /* 1F6D40 002F6BC0 FFFF6332 */  andi       $v1, $s3, 0xFFFF
     /* 1F6D44 002F6BC4 02000224 */  addiu      $v0, $zero, 0x2
@@ -77,7 +77,7 @@ glabel func_002F6B60
     /* 1F6DD4 002F6C54 D0E40D0C */  jal        func_00379340
     /* 1F6DD8 002F6C58 2D202002 */   daddu     $a0, $s1, $zero
     /* 1F6DDC 002F6C5C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1F6DE0 002F6C60 90470A0C */  jal        func_00291E40
+    /* 1F6DE0 002F6C60 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 1F6DE4 002F6C64 2D280000 */   daddu     $a1, $zero, $zero
     /* 1F6DE8 002F6C68 1800308E */  lw         $s0, 0x18($s1)
     /* 1F6DEC 002F6C6C 2D208002 */  daddu      $a0, $s4, $zero

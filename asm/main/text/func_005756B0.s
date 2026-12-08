@@ -43,7 +43,7 @@ glabel func_005756B0
   .L00575724:
     /* 4758A4 00575724 8C010426 */  addiu      $a0, $s0, 0x18C
     /* 4758A8 00575728 06A30046 */  mov.s      $f12, $f20
-    /* 4758AC 0057572C E4B4150C */  jal        func_0056D390
+    /* 4758AC 0057572C E4B4150C */  jal        UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
     /* 4758B0 00575730 46AB0046 */   mov.s     $f13, $f21
     /* 4758B4 00575734 6000A427 */  addiu      $a0, $sp, 0x60
     /* 4758B8 00575738 A4A7150C */  jal        func_00569E90

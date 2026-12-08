@@ -13,8 +13,8 @@ glabel func_0065A280
     /* 55A400 0065A280 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 55A404 0065A284 1000BFFF */  sd         $ra, 0x10($sp)
     /* 55A408 0065A288 0000B07F */  sq         $s0, 0x0($sp)
-    /* 55A40C 0065A28C 8400103C */  lui        $s0, %hi(D_0083E660)
-    /* 55A410 0065A290 60E61026 */  addiu      $s0, $s0, %lo(D_0083E660)
+    /* 55A40C 0065A28C 8400103C */  lui        $s0, %hi(g_fxMan)
+    /* 55A410 0065A290 60E61026 */  addiu      $s0, $s0, %lo(g_fxMan)
     /* 55A414 0065A294 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A418 0065A298 2D200002 */   daddu     $a0, $s0, $zero
     /* 55A41C 0065A29C 8400043C */  lui        $a0, %hi(D_0083E66C)

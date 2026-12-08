@@ -87,7 +87,7 @@ glabel func_00434C10
     /* 334EAC 00434D2C 00608344 */  mtc1       $v1, $f12
     /* 334EB0 00434D30 01000524 */  addiu      $a1, $zero, 0x1
     /* 334EB4 00434D34 2D300000 */  daddu      $a2, $zero, $zero
-    /* 334EB8 00434D38 F062100C */  jal        func_00418BC0
+    /* 334EB8 00434D38 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 334EBC 00434D3C 2D380000 */   daddu     $a3, $zero, $zero
     /* 334EC0 00434D40 34000010 */  b          .L00434E14
     /* 334EC4 00434D44 00000000 */   nop

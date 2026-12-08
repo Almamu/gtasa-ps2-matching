@@ -199,7 +199,7 @@ glabel func_00463CA0
     /* 3640D4 00463F54 00000000 */   nop
     /* 3640D8 00463F58 2C05120C */  jal        func_004814B0
     /* 3640DC 00463F5C B404848E */   lw        $a0, 0x4B4($s4)
-    /* 3640E0 00463F60 7016100C */  jal        func_004059C0
+    /* 3640E0 00463F60 7016100C */  jal        PlayerPassiveControlGun__17CTaskSimpleUseGunFv
     /* 3640E4 00463F64 2D204000 */   daddu     $a0, $v0, $zero
   .L00463F68:
     /* 3640E8 00463F68 B804868E */  lw         $a2, 0x4B8($s4)
@@ -534,7 +534,7 @@ glabel func_00463CA0
     /* 3645A8 00464428 80100200 */  sll        $v0, $v0, 2
     /* 3645AC 0046442C 21108202 */  addu       $v0, $s4, $v0
     /* 3645B0 00464430 E005468C */  lw         $a2, 0x5E0($v0)
-    /* 3645B4 00464434 84860F0C */  jal        func_003E1A10
+    /* 3645B4 00464434 84860F0C */  jal        __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
     /* 3645B8 00464438 2D400000 */   daddu     $t0, $zero, $zero
     /* 3645BC 0046443C 58078782 */  lb         $a3, 0x758($s4)
     /* 3645C0 00464440 F000A427 */  addiu      $a0, $sp, 0xF0
@@ -623,7 +623,7 @@ glabel func_00463CA0
     /* 3646FC 0046457C 04004424 */   addiu     $a0, $v0, 0x4
     /* 364700 00464580 2D204000 */  daddu      $a0, $v0, $zero
     /* 364704 00464584 2D280002 */  daddu      $a1, $s0, $zero
-    /* 364708 00464588 1C00100C */  jal        func_00400070
+    /* 364708 00464588 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 36470C 0046458C 2D302002 */   daddu     $a2, $s1, $zero
     /* 364710 00464590 DB010010 */  b          .L00464D00
     /* 364714 00464594 00000000 */   nop
@@ -647,7 +647,7 @@ glabel func_00463CA0
     /* 364758 004645D8 00000000 */   nop
     /* 36475C 004645DC 5C07858E */  lw         $a1, 0x75C($s4)
     /* 364760 004645E0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 364764 004645E4 1C00100C */  jal        func_00400070
+    /* 364764 004645E4 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 364768 004645E8 0F000624 */   addiu     $a2, $zero, 0xF
     /* 36476C 004645EC C4010010 */  b          .L00464D00
     /* 364770 004645F0 00000000 */   nop
@@ -659,14 +659,14 @@ glabel func_00463CA0
     /* 364784 00464604 00000000 */   nop
     /* 364788 00464608 5C07858E */  lw         $a1, 0x75C($s4)
     /* 36478C 0046460C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 364790 00464610 1C00100C */  jal        func_00400070
+    /* 364790 00464610 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 364794 00464614 01000624 */   addiu     $a2, $zero, 0x1
     /* 364798 00464618 B9010010 */  b          .L00464D00
     /* 36479C 0046461C 00000000 */   nop
   .L00464620:
     /* 3647A0 00464620 5C07858E */  lw         $a1, 0x75C($s4)
     /* 3647A4 00464624 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3647A8 00464628 1C00100C */  jal        func_00400070
+    /* 3647A8 00464628 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 3647AC 0046462C 2D300000 */   daddu     $a2, $zero, $zero
     /* 3647B0 00464630 B3010010 */  b          .L00464D00
     /* 3647B4 00464634 00000000 */   nop
@@ -867,7 +867,7 @@ glabel func_00463CA0
     /* 364A88 00464908 2D204000 */  daddu      $a0, $v0, $zero
     /* 364A8C 0046490C 2D302002 */  daddu      $a2, $s1, $zero
     /* 364A90 00464910 2D380002 */  daddu      $a3, $s0, $zero
-    /* 364A94 00464914 4416100C */  jal        func_00405910
+    /* 364A94 00464914 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 364A98 00464918 2D288002 */   daddu     $a1, $s4, $zero
   .L0046491C:
     /* 364A9C 0046491C 2D206002 */  daddu      $a0, $s3, $zero
@@ -983,7 +983,7 @@ glabel func_00463CA0
     /* 364C34 00464AB4 2D204000 */  daddu      $a0, $v0, $zero
     /* 364C38 00464AB8 2D302002 */  daddu      $a2, $s1, $zero
     /* 364C3C 00464ABC 2D380002 */  daddu      $a3, $s0, $zero
-    /* 364C40 00464AC0 4416100C */  jal        func_00405910
+    /* 364C40 00464AC0 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 364C44 00464AC4 2D288002 */   daddu     $a1, $s4, $zero
     /* 364C48 00464AC8 8D000010 */  b          .L00464D00
     /* 364C4C 00464ACC 00000000 */   nop
@@ -1064,7 +1064,7 @@ glabel func_00463CA0
     /* 364D68 00464BE8 2D200002 */  daddu      $a0, $s0, $zero
     /* 364D6C 00464BEC 2D284000 */  daddu      $a1, $v0, $zero
     /* 364D70 00464BF0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 364D74 00464BF4 2424100C */  jal        func_00409090
+    /* 364D74 00464BF4 2424100C */  jal        ControlThrow__26CTaskSimpleThrowProjectileFbP7CEntityP7CVector
     /* 364D78 00464BF8 2D380000 */   daddu     $a3, $zero, $zero
     /* 364D7C 00464BFC 40000010 */  b          .L00464D00
     /* 364D80 00464C00 00000000 */   nop
@@ -1131,7 +1131,7 @@ glabel func_00463CA0
     /* 364E6C 00464CEC 2D204000 */  daddu      $a0, $v0, $zero
     /* 364E70 00464CF0 01000524 */  addiu      $a1, $zero, 0x1
     /* 364E74 00464CF4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 364E78 00464CF8 2424100C */  jal        func_00409090
+    /* 364E78 00464CF8 2424100C */  jal        ControlThrow__26CTaskSimpleThrowProjectileFbP7CEntityP7CVector
     /* 364E7C 00464CFC 2D380000 */   daddu     $a3, $zero, $zero
   .L00464D00:
     /* 364E80 00464D00 58078482 */  lb         $a0, 0x758($s4)
@@ -1165,7 +1165,7 @@ glabel func_00463CA0
     /* 364EE8 00464D68 2D204000 */  daddu      $a0, $v0, $zero
     /* 364EEC 00464D6C 2D300002 */  daddu      $a2, $s0, $zero
     /* 364EF0 00464D70 2D288002 */  daddu      $a1, $s4, $zero
-    /* 364EF4 00464D74 4416100C */  jal        func_00405910
+    /* 364EF4 00464D74 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 364EF8 00464D78 04000724 */   addiu     $a3, $zero, 0x4
     /* 364EFC 00464D7C 86000010 */  b          .L00464F98
     /* 364F00 00464D80 00000000 */   nop
@@ -1612,7 +1612,7 @@ glabel func_00463CA0
     /* 36554C 004653CC 2D300000 */  daddu      $a2, $zero, $zero
     /* 365550 004653D0 2D380000 */  daddu      $a3, $zero, $zero
     /* 365554 004653D4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 365558 004653D8 48B00B0C */  jal        func_002EC120
+    /* 365558 004653D8 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 36555C 004653DC 2D480000 */   daddu     $t1, $zero, $zero
     /* 365560 004653E0 2D200002 */  daddu      $a0, $s0, $zero
   .L004653E4:
@@ -1886,7 +1886,7 @@ glabel func_00463CA0
     /* 36593C 004657BC 2D300002 */  daddu      $a2, $s0, $zero
     /* 365940 004657C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 365944 004657C4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 365948 004657C8 4416100C */  jal        func_00405910
+    /* 365948 004657C8 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 36594C 004657CC 01000724 */   addiu     $a3, $zero, 0x1
     /* 365950 004657D0 DD000010 */  b          .L00465B48
     /* 365954 004657D4 00000000 */   nop
@@ -1955,7 +1955,7 @@ glabel func_00463CA0
     /* 365A3C 004658BC 2D300002 */  daddu      $a2, $s0, $zero
     /* 365A40 004658C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 365A44 004658C4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 365A48 004658C8 4416100C */  jal        func_00405910
+    /* 365A48 004658C8 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 365A4C 004658CC 01000724 */   addiu     $a3, $zero, 0x1
     /* 365A50 004658D0 9D000010 */  b          .L00465B48
     /* 365A54 004658D4 00000000 */   nop
@@ -1985,7 +1985,7 @@ glabel func_00463CA0
     /* 365AAC 0046592C B404848E */   lw        $a0, 0x4B4($s4)
     /* 365AB0 00465930 2D204000 */  daddu      $a0, $v0, $zero
     /* 365AB4 00465934 2D280000 */  daddu      $a1, $zero, $zero
-    /* 365AB8 00465938 1C00100C */  jal        func_00400070
+    /* 365AB8 00465938 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 365ABC 0046593C 10000624 */   addiu     $a2, $zero, 0x10
     /* 365AC0 00465940 08000010 */  b          .L00465964
     /* 365AC4 00465944 B404848E */   lw        $a0, 0x4B4($s4)
@@ -1994,7 +1994,7 @@ glabel func_00463CA0
     /* 365ACC 0046594C B404848E */   lw        $a0, 0x4B4($s4)
     /* 365AD0 00465950 2D204000 */  daddu      $a0, $v0, $zero
     /* 365AD4 00465954 2D280000 */  daddu      $a1, $zero, $zero
-    /* 365AD8 00465958 1C00100C */  jal        func_00400070
+    /* 365AD8 00465958 1C00100C */  jal        ControlFight__16CTaskSimpleFightFP7CEntitySc
     /* 365ADC 0046595C 0F000624 */   addiu     $a2, $zero, 0xF
   .L00465960:
     /* 365AE0 00465960 B404848E */  lw         $a0, 0x4B4($s4)
@@ -2058,14 +2058,14 @@ glabel func_00463CA0
     /* 365BC0 00465A40 2D300002 */  daddu      $a2, $s0, $zero
     /* 365BC4 00465A44 2D204000 */  daddu      $a0, $v0, $zero
     /* 365BC8 00465A48 2D288002 */  daddu      $a1, $s4, $zero
-    /* 365BCC 00465A4C 4416100C */  jal        func_00405910
+    /* 365BCC 00465A4C 4416100C */  jal        ControlGun__17CTaskSimpleUseGunFP4CPedP7CEntitySc
     /* 365BD0 00465A50 07000724 */   addiu     $a3, $zero, 0x7
     /* 365BD4 00465A54 06000010 */  b          .L00465A70
     /* 365BD8 00465A58 1800438E */   lw        $v1, 0x18($s2)
   .L00465A5C:
     /* 365BDC 00465A5C 2C05120C */  jal        func_004814B0
     /* 365BE0 00465A60 B404848E */   lw        $a0, 0x4B4($s4)
-    /* 365BE4 00465A64 7016100C */  jal        func_004059C0
+    /* 365BE4 00465A64 7016100C */  jal        PlayerPassiveControlGun__17CTaskSimpleUseGunFv
     /* 365BE8 00465A68 2D204000 */   daddu     $a0, $v0, $zero
     /* 365BEC 00465A6C 1800438E */  lw         $v1, 0x18($s2)
   .L00465A70:
@@ -2093,7 +2093,7 @@ glabel func_00463CA0
     /* 365C44 00465AC4 21186500 */  addu       $v1, $v1, $a1
     /* 365C48 00465AC8 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 365C4C 00465ACC 00006DC4 */  lwc1       $f13, 0x0($v1)
-    /* 365C50 00465AD0 0AED140C */  jal        func_0053B428
+    /* 365C50 00465AD0 0AED140C */  jal        atan2f
     /* 365C54 00465AD4 07030046 */   neg.s     $f12, $f0
     /* 365C58 00465AD8 9C0580E6 */  swc1       $f0, 0x59C($s4)
   .L00465ADC:
@@ -2110,7 +2110,7 @@ glabel func_00463CA0
     /* 365C80 00465B00 2C05120C */  jal        func_004814B0
     /* 365C84 00465B04 B404848E */   lw        $a0, 0x4B4($s4)
     /* 365C88 00465B08 2D204000 */  daddu      $a0, $v0, $zero
-    /* 365C8C 00465B0C 9011100C */  jal        func_00404640
+    /* 365C8C 00465B0C 9011100C */  jal        AbortIK__17CTaskSimpleUseGunFP4CPed
     /* 365C90 00465B10 2D288002 */   daddu     $a1, $s4, $zero
   .L00465B14:
     /* 365C94 00465B14 5C07838E */  lw         $v1, 0x75C($s4)
@@ -2245,7 +2245,7 @@ glabel func_00463CA0
     /* 365E64 00465CE4 25000145 */  bc1t       .L00465D7C
     /* 365E68 00465CE8 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 365E6C 00465CEC 2D288002 */  daddu      $a1, $s4, $zero
-    /* 365E70 00465CF0 CCEB130C */  jal        func_004FAF30
+    /* 365E70 00465CF0 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 365E74 00465CF4 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 365E78 00465CF8 06004010 */  beqz       $v0, .L00465D14
     /* 365E7C 00465CFC 8600043C */   lui       $a0, %hi(g_ikChainMan)
@@ -2278,7 +2278,7 @@ glabel func_00463CA0
     /* 365EE0 00465D60 7F964834 */  ori        $t0, $v0, (0x98967F & 0xFFFF)
     /* 365EE4 00465D64 2D500000 */  daddu      $t2, $zero, $zero
     /* 365EE8 00465D68 2D580000 */  daddu      $t3, $zero, $zero
-    /* 365EEC 00465D6C 30EB130C */  jal        func_004FACC0
+    /* 365EEC 00465D6C 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 365EF0 00465D70 1000A0FF */   sd        $zero, 0x10($sp)
     /* 365EF4 00465D74 04000010 */  b          .L00465D88
     /* 365EF8 00465D78 00000000 */   nop
@@ -2294,7 +2294,7 @@ glabel func_00463CA0
     /* 365F14 00465D94 10006010 */  beqz       $v1, .L00465DD8
     /* 365F18 00465D98 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 365F1C 00465D9C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 365F20 00465DA0 CCEB130C */  jal        func_004FAF30
+    /* 365F20 00465DA0 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 365F24 00465DA4 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 365F28 00465DA8 0B004010 */  beqz       $v0, .L00465DD8
     /* 365F2C 00465DAC 8600043C */   lui       $a0, %hi(g_ikChainMan)
@@ -2306,7 +2306,7 @@ glabel func_00463CA0
     /* 365F44 00465DC4 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 365F48 00465DC8 2D288002 */  daddu      $a1, $s4, $zero
     /* 365F4C 00465DCC 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 365F50 00465DD0 F8EB130C */  jal        func_004FAFE0
+    /* 365F50 00465DD0 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
     /* 365F54 00465DD4 FA000624 */   addiu     $a2, $zero, 0xFA
   .L00465DD8:
     /* 365F58 00465DD8 1800B3AE */  sw         $s3, 0x18($s5)

@@ -21,13 +21,13 @@ glabel func_00891D00
     /* 43A0 00891D20 3000B27F */  sq         $s2, 0x30($sp)
     /* 43A4 00891D24 2D98A000 */  daddu      $s3, $a1, $zero
     /* 43A8 00891D28 2000B17F */  sq         $s1, 0x20($sp)
-    /* 43AC 00891D2C 7B00123C */  lui        $s2, %hi(D_007A8880)
+    /* 43AC 00891D2C 7B00123C */  lui        $s2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 43B0 00891D30 1000B07F */  sq         $s0, 0x10($sp)
     /* 43B4 00891D34 2D888000 */  daddu      $s1, $a0, $zero
     /* 43B8 00891D38 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 43BC 00891D3C 8A00103C */  lui        $s0, %hi(D_00898DA0)
     /* 43C0 00891D40 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 43C4 00891D44 80885226 */  addiu      $s2, $s2, %lo(D_007A8880)
+    /* 43C4 00891D44 80885226 */  addiu      $s2, $s2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 43C8 00891D48 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 43CC 00891D4C A08D1026 */  addiu      $s0, $s0, %lo(D_00898DA0)
     /* 43D0 00891D50 86650046 */  mov.s      $f22, $f12

@@ -10,7 +10,7 @@
 nonmatching func_004903B0, 0x8
 
 glabel func_004903B0
-    /* 390530 004903B0 F0401208 */  j          func_004903C0
+    /* 390530 004903B0 F0401208 */  j          GetTask__21CPedGroupIntelligenceCFP4CPedPC12CPedTaskPair
     /* 390534 004903B4 EC018624 */   addiu     $a2, $a0, 0x1EC
 endlabel func_004903B0
     /* 390538 004903B8 00000000 */  nop

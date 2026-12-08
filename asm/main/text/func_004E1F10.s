@@ -138,7 +138,7 @@ glabel func_004E1F10
     /* 3E2258 004E20D8 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E225C 004E20DC 0800308E */  lw         $s0, 0x8($s1)
     /* 3E2260 004E20E0 44002526 */  addiu      $a1, $s1, 0x44
-    /* 3E2264 004E20E4 8886130C */  jal        func_004E1A20
+    /* 3E2264 004E20E4 8886130C */  jal        SetTargetPos__24CTaskSimpleGoToPointFineF7CVector
     /* 3E2268 004E20E8 2D200002 */   daddu     $a0, $s0, $zero
     /* 3E226C 004E20EC 3C002CC6 */  lwc1       $f12, 0x3C($s1)
     /* 3E2270 004E20F0 C886130C */  jal        func_004E1B20

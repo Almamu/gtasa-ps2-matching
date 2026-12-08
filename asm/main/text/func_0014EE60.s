@@ -110,7 +110,7 @@ glabel func_0014EE60
     /* 4F154 0014EFD4 1C002692 */  lbu        $a2, 0x1C($s1)
     /* 4F158 0014EFD8 2410C200 */  and        $v0, $a2, $v0
     /* 4F15C 0014EFDC 25104300 */  or         $v0, $v0, $v1
-    /* 4F160 0014EFE0 E83A040C */  jal        func_0010EBA0
+    /* 4F160 0014EFE0 E83A040C */  jal        __dt__7CMatrixFv
     /* 4F164 0014EFE4 1C0022A2 */   sb        $v0, 0x1C($s1)
     /* 4F168 0014EFE8 2000BFDF */  ld         $ra, 0x20($sp)
     /* 4F16C 0014EFEC 1000B17B */  lq         $s1, 0x10($sp)

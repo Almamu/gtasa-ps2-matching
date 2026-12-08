@@ -25,7 +25,7 @@ glabel func_00448200
     /* 3483B0 00448230 2D206002 */   daddu     $a0, $s3, $zero
     /* 3483B4 00448234 1C00858E */  lw         $a1, 0x1C($s4)
     /* 3483B8 00448238 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3483BC 0044823C BC13160C */  jal        func_00584EF0
+    /* 3483BC 0044823C BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 3483C0 00448240 10008426 */   addiu     $a0, $s4, 0x10
     /* 3483C4 00448244 34000216 */  bne        $s0, $v0, .L00448318
     /* 3483C8 00448248 00000000 */   nop
@@ -39,7 +39,7 @@ glabel func_00448200
     /* 3483E8 00448268 3001A627 */   addiu     $a2, $sp, 0x130
     /* 3483EC 0044826C 1C00858E */  lw         $a1, 0x1C($s4)
     /* 3483F0 00448270 10008426 */  addiu      $a0, $s4, 0x10
-    /* 3483F4 00448274 5820160C */  jal        func_00588160
+    /* 3483F4 00448274 5820160C */  jal        ComputeClosestSurfacePoint__20CPedGeometryAnalyserFRC7CVectorR7CEntityR7CVector
     /* 3483F8 00448278 2001A627 */   addiu     $a2, $sp, 0x120
     /* 3483FC 0044827C 90DB94E7 */  swc1       $f20, %gp_rel(D_00668D80)($gp)
     /* 348400 00448280 2000848E */  lw         $a0, 0x20($s4)
@@ -92,7 +92,7 @@ glabel func_00448200
     /* 3484B4 00448334 1001A627 */   addiu     $a2, $sp, 0x110
     /* 3484B8 00448338 1C00858E */  lw         $a1, 0x1C($s4)
     /* 3484BC 0044833C 10008426 */  addiu      $a0, $s4, 0x10
-    /* 3484C0 00448340 5820160C */  jal        func_00588160
+    /* 3484C0 00448340 5820160C */  jal        ComputeClosestSurfacePoint__20CPedGeometryAnalyserFRC7CVectorR7CEntityR7CVector
     /* 3484C4 00448344 0001A627 */   addiu     $a2, $sp, 0x100
     /* 3484C8 00448348 90DB94E7 */  swc1       $f20, %gp_rel(D_00668D80)($gp)
     /* 3484CC 0044834C 1400628E */  lw         $v0, 0x14($s3)
@@ -249,7 +249,7 @@ glabel func_00448200
     /* 3486FC 0044857C 10008426 */  addiu      $a0, $s4, 0x10
     /* 348700 00448580 90DB82AF */  sw         $v0, %gp_rel(D_00668D80)($gp)
     /* 348704 00448584 1C00858E */  lw         $a1, 0x1C($s4)
-    /* 348708 00448588 5820160C */  jal        func_00588160
+    /* 348708 00448588 5820160C */  jal        ComputeClosestSurfacePoint__20CPedGeometryAnalyserFRC7CVectorR7CEntityR7CVector
     /* 34870C 0044858C 1001A627 */   addiu     $a2, $sp, 0x110
     /* 348710 00448590 90DB94E7 */  swc1       $f20, %gp_rel(D_00668D80)($gp)
     /* 348714 00448594 2000848E */  lw         $a0, 0x20($s4)

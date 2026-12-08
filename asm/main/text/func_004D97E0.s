@@ -32,7 +32,7 @@ glabel func_004D97E0
   .L004D9828:
     /* 3D99A8 004D9828 0F002012 */  beqz       $s1, .L004D9868
     /* 3D99AC 004D982C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3D99B0 004D9830 4C90090C */  jal        func_00264130
+    /* 3D99B0 004D9830 4C90090C */  jal        FindPlayerPed__Fi
     /* 3D99B4 004D9834 00000000 */   nop
     /* 3D99B8 004D9838 B804428C */  lw         $v0, 0x4B8($v0)
     /* 3D99BC 004D983C 03004010 */  beqz       $v0, .L004D984C
@@ -68,7 +68,7 @@ glabel func_004D97E0
     /* 3D9A20 004D98A0 11006210 */  beq        $v1, $v0, .L004D98E8
     /* 3D9A24 004D98A4 00000000 */   nop
     /* 3D9A28 004D98A8 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 3D9A2C 004D98AC E404120C */  jal        func_00481390
+    /* 3D9A2C 004D98AC E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3D9A30 004D98B0 B4040524 */   addiu     $a1, $zero, 0x4B4
     /* 3D9A34 004D98B4 04004010 */  beqz       $v0, .L004D98C8
     /* 3D9A38 004D98B8 00000000 */   nop

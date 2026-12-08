@@ -10,8 +10,8 @@
 nonmatching func_00484E60, 0xC
 
 glabel func_00484E60
-    /* 384FE0 00484E60 8400043C */  lui        $a0, %hi(D_0083E660)
-    /* 384FE4 00484E64 04510F08 */  j          func_003D4410
-    /* 384FE8 00484E68 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 384FE0 00484E60 8400043C */  lui        $a0, %hi(g_fxMan)
+    /* 384FE4 00484E64 04510F08 */  j          Update__11FxManager_cFP8RwCameraf
+    /* 384FE8 00484E68 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
 endlabel func_00484E60
     /* 384FEC 00484E6C 00000000 */  nop

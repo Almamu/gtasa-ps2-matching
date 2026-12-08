@@ -68,7 +68,7 @@ glabel func_0019B990
     /* 9BBE4 0019BA64 02000224 */  addiu      $v0, $zero, 0x2
     /* 9BBE8 0019BA68 43006210 */  beq        $v1, $v0, .L0019BB78
     /* 9BBEC 0019BA6C 00000000 */   nop
-    /* 9BBF0 0019BA70 1073060C */  jal        func_0019CC40
+    /* 9BBF0 0019BA70 1073060C */  jal        IsPlayer__4CPedCFv
     /* 9BBF4 0019BA74 2D200002 */   daddu     $a0, $s0, $zero
     /* 9BBF8 0019BA78 3F004014 */  bnez       $v0, .L0019BB78
     /* 9BBFC 0019BA7C 00000000 */   nop
@@ -285,14 +285,14 @@ glabel func_0019B990
     /* 9BF0C 0019BD8C 6000053C */  lui        $a1, %hi(D_005F8DC8)
     /* 9BF10 0019BD90 2D202002 */  daddu      $a0, $s1, $zero
     /* 9BF14 0019BD94 C88DA524 */  addiu      $a1, $a1, %lo(D_005F8DC8)
-    /* 9BF18 0019BD98 D8D30C0C */  jal        func_00334F60
+    /* 9BF18 0019BD98 D8D30C0C */  jal        RwMatrixTranslate
     /* 9BF1C 0019BD9C 01000624 */   addiu     $a2, $zero, 0x1
     /* 9BF20 0019BDA0 B442023C */  lui        $v0, (0x42B40000 >> 16)
     /* 9BF24 0019BDA4 6000053C */  lui        $a1, %hi(D_005FEAA8)
     /* 9BF28 0019BDA8 00608244 */  mtc1       $v0, $f12
     /* 9BF2C 0019BDAC 2D202002 */  daddu      $a0, $s1, $zero
     /* 9BF30 0019BDB0 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
-    /* 9BF34 0019BDB4 2ED50C0C */  jal        func_003354B8
+    /* 9BF34 0019BDB4 2ED50C0C */  jal        RwMatrixRotate
     /* 9BF38 0019BDB8 01000624 */   addiu     $a2, $zero, 0x1
     /* 9BF3C 0019BDBC 00000000 */  nop
   .L0019BDC0:
@@ -309,7 +309,7 @@ glabel func_0019B990
     /* 9BF68 0019BDE8 80100200 */  sll        $v0, $v0, 2
     /* 9BF6C 0019BDEC 21100202 */  addu       $v0, $s0, $v0
     /* 9BF70 0019BDF0 E005458C */  lw         $a1, 0x5E0($v0)
-    /* 9BF74 0019BDF4 7068060C */  jal        func_0019A1C0
+    /* 9BF74 0019BDF4 7068060C */  jal        GetWeaponSkill__4CPedF11eWeaponType
     /* 9BF78 0019BDF8 2D200002 */   daddu     $a0, $s0, $zero
     /* 9BF7C 0019BDFC 58070382 */  lb         $v1, 0x758($s0)
     /* 9BF80 0019BE00 3C2E0200 */  dsll32     $a1, $v0, 24
@@ -368,12 +368,12 @@ glabel func_0019B990
     /* 9C054 0019BED4 340021E6 */  swc1       $f1, 0x34($s1)
     /* 9C058 0019BED8 380020E6 */  swc1       $f0, 0x38($s1)
     /* 9C05C 0019BEDC 3C00E28C */  lw         $v0, 0x3C($a3)
-    /* 9C060 0019BEE0 2ED50C0C */  jal        func_003354B8
+    /* 9C060 0019BEE0 2ED50C0C */  jal        RwMatrixRotate
     /* 9C064 0019BEE4 3C0022AE */   sw        $v0, 0x3C($s1)
     /* 9C068 0019BEE8 6000053C */  lui        $a1, %hi(D_005F8DE8)
     /* 9C06C 0019BEEC 2D202002 */  daddu      $a0, $s1, $zero
     /* 9C070 0019BEF0 E88DA524 */  addiu      $a1, $a1, %lo(D_005F8DE8)
-    /* 9C074 0019BEF4 D8D30C0C */  jal        func_00334F60
+    /* 9C074 0019BEF4 D8D30C0C */  jal        RwMatrixTranslate
     /* 9C078 0019BEF8 01000624 */   addiu     $a2, $zero, 0x1
     /* 9C07C 0019BEFC 2D200002 */  daddu      $a0, $s0, $zero
     /* 9C080 0019BF00 1C68060C */  jal        func_0019A070

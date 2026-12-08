@@ -59,7 +59,7 @@ glabel func_00294B60
     /* 194D84 00294C04 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 194D88 00294C08 2400A0E7 */  swc1       $f0, 0x24($sp)
     /* 194D8C 00294C0C 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 194D90 00294C10 B0F0120C */  jal        func_004BC2C0
+    /* 194D90 00294C10 B0F0120C */  jal        GetPositionRelativeToOutsideWorld__17CEntryExitManagerFR7CVector
     /* 194D94 00294C14 2800A0E7 */   swc1      $f0, 0x28($sp)
   .L00294C18:
     /* 194D98 00294C18 2000A427 */  addiu      $a0, $sp, 0x20
@@ -104,7 +104,7 @@ glabel func_00294B60
     /* 194E20 00294CA0 040002A6 */  sh         $v0, 0x4($s0)
     /* 194E24 00294CA4 00000000 */  nop
   .L00294CA8:
-    /* 194E28 00294CA8 38530A0C */  jal        func_00294CE0
+    /* 194E28 00294CA8 38530A0C */  jal        Display__10CPlaceNameFv
     /* 194E2C 00294CAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 194E30 00294CB0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 194E34 00294CB4 0000B07B */  lq         $s0, 0x0($sp)

@@ -22,7 +22,7 @@ glabel func_0047DCE0
     /* 37DE84 0047DD04 23186500 */  subu       $v1, $v1, $a1
     /* 37DE88 0047DD08 80180300 */  sll        $v1, $v1, 2
     /* 37DE8C 0047DD0C 21106200 */  addu       $v0, $v1, $v0
-    /* 37DE90 0047DD10 68F31108 */  j          func_0047CDA0
+    /* 37DE90 0047DD10 68F31108 */  j          SetDefault__9CDecisionFv
     /* 37DE94 0047DD14 04004424 */   addiu     $a0, $v0, 0x4
 endlabel func_0047DCE0
     /* 37DE98 0047DD18 00000000 */  nop

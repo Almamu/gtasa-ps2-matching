@@ -56,7 +56,7 @@ glabel func_00244410
   .L002444B8:
     /* 144638 002444B8 07002012 */  beqz       $s1, .L002444D8
     /* 14463C 002444BC 4000A427 */   addiu     $a0, $sp, 0x40
-    /* 144640 002444C0 608F090C */  jal        func_00263D80
+    /* 144640 002444C0 608F090C */  jal        FindPlayerCoors__Fi
     /* 144644 002444C4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 144648 002444C8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 14464C 002444CC 347E0E0C */  jal        LoadCollision__9CColStoreF7CVectorb

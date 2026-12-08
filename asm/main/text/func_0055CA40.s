@@ -32,7 +32,7 @@ glabel func_0055CA40
     /* 45CC0C 0055CA8C 46C50046 */  mov.s      $f21, $f24
     /* 45CC10 0055CA90 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 45CC14 0055CA94 00B08244 */  mtc1       $v0, $f22
-    /* 45CC18 0055CA98 1073060C */  jal        func_0019CC40
+    /* 45CC18 0055CA98 1073060C */  jal        IsPlayer__4CPedCFv
     /* 45CC1C 0055CA9C 06C50046 */   mov.s     $f20, $f24
     /* 45CC20 0055CAA0 41014010 */  beqz       $v0, .L0055CFA8
     /* 45CC24 0055CAA4 00000000 */   nop

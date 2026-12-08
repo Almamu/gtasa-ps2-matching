@@ -11,11 +11,11 @@ nonmatching func_004157E0, 0x250
 
 glabel func_004157E0
     /* 315960 004157E0 60FFBD27 */  addiu      $sp, $sp, -0xA0
-    /* 315964 004157E4 8500023C */  lui        $v0, %hi(D_0084A930)
+    /* 315964 004157E4 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
     /* 315968 004157E8 8000BFFF */  sd         $ra, 0x80($sp)
     /* 31596C 004157EC D4020324 */  addiu      $v1, $zero, 0x2D4
     /* 315970 004157F0 7000B67F */  sq         $s6, 0x70($sp)
-    /* 315974 004157F4 30A94224 */  addiu      $v0, $v0, %lo(D_0084A930)
+    /* 315974 004157F4 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 315978 004157F8 6000B57F */  sq         $s5, 0x60($sp)
     /* 31597C 004157FC 5000B47F */  sq         $s4, 0x50($sp)
     /* 315980 00415800 4000B37F */  sq         $s3, 0x40($sp)
@@ -36,7 +36,7 @@ glabel func_004157E0
     /* 3159BC 0041583C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3159C0 00415840 14004010 */  beqz       $v0, .L00415894
     /* 3159C4 00415844 08004424 */   addiu     $a0, $v0, 0x8
-    /* 3159C8 00415848 503A120C */  jal        func_0048E940
+    /* 3159C8 00415848 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3159CC 0041584C 00000000 */   nop
     /* 3159D0 00415850 10004010 */  beqz       $v0, .L00415894
     /* 3159D4 00415854 00000000 */   nop
@@ -62,14 +62,14 @@ glabel func_004157E0
     /* 315A1C 0041589C 51000010 */  b          .L004159E4
     /* 315A20 004158A0 2DA80000 */   daddu     $s5, $zero, $zero
   .L004158A4:
-    /* 315A24 004158A4 543A120C */  jal        func_0048E950
+    /* 315A24 004158A4 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 315A28 004158A8 2D28A002 */   daddu     $a1, $s5, $zero
     /* 315A2C 004158AC 2DA04000 */  daddu      $s4, $v0, $zero
     /* 315A30 004158B0 4B008012 */  beqz       $s4, .L004159E0
     /* 315A34 004158B4 00000000 */   nop
     /* 315A38 004158B8 49009112 */  beq        $s4, $s1, .L004159E0
     /* 315A3C 004158BC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 315A40 004158C0 9877060C */  jal        func_0019DE60
+    /* 315A40 004158C0 9877060C */  jal        IsAlive__4CPedCFv
     /* 315A44 004158C4 00000000 */   nop
     /* 315A48 004158C8 45004010 */  beqz       $v0, .L004159E0
     /* 315A4C 004158CC 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_004157E0
     /* 315AEC 0041596C 34A81446 */  c.lt.s     $f21, $f20
     /* 315AF0 00415970 1B000045 */  bc1f       .L004159E0
     /* 315AF4 00415974 2D208002 */   daddu     $a0, $s4, $zero
-    /* 315AF8 00415978 1073060C */  jal        func_0019CC40
+    /* 315AF8 00415978 1073060C */  jal        IsPlayer__4CPedCFv
     /* 315AFC 0041597C 01001364 */   daddiu    $s3, $zero, 0x1
     /* 315B00 00415980 13004010 */  beqz       $v0, .L004159D0
     /* 315B04 00415984 00000000 */   nop

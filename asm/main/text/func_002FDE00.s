@@ -102,7 +102,7 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FE0E4 002FDF64 2D480000 */  daddu      $t1, $zero, $zero
     /* 1FE0E8 002FDF68 2D500000 */  daddu      $t2, $zero, $zero
     /* 1FE0EC 002FDF6C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1FE0F0 002FDF70 90FE090C */  jal        func_0027FA40
+    /* 1FE0F0 002FDF70 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 1FE0F4 002FDF74 1800A0FF */   sd        $zero, 0x18($sp)
     /* 1FE0F8 002FDF78 09004010 */  beqz       $v0, .L002FDFA0
     /* 1FE0FC 002FDF7C 00000000 */   nop
@@ -229,7 +229,7 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FE2C8 002FE148 00708044 */  mtc1       $zero, $f14
     /* 1FE2CC 002FE14C F005AA27 */  addiu      $t2, $sp, 0x5F0
     /* 1FE2D0 002FE150 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1FE2D4 002FE154 1C650A0C */  jal        func_00299470
+    /* 1FE2D4 002FE154 1C650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
     /* 1FE2D8 002FE158 3800A0FF */   sd        $zero, 0x38($sp)
     /* 1FE2DC 002FE15C 00B08044 */  mtc1       $zero, $f22
     /* 1FE2E0 002FE160 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
@@ -243,13 +243,13 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FE2FC 002FE17C D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 1FE300 002FE180 A005A627 */  addiu      $a2, $sp, 0x5A0
     /* 1FE304 002FE184 A005A0AF */  sw         $zero, 0x5A0($sp)
-    /* 1FE308 002FE188 1840040C */  jal        func_00110060
+    /* 1FE308 002FE188 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1FE30C 002FE18C A405A0AF */   sw        $zero, 0x5A4($sp)
     /* 1FE310 002FE190 E440040C */  jal        Normalise__7CVectorFv
     /* 1FE314 002FE194 9005A427 */   addiu     $a0, $sp, 0x590
     /* 1FE318 002FE198 8005A427 */  addiu      $a0, $sp, 0x580
     /* 1FE31C 002FE19C 9005A527 */  addiu      $a1, $sp, 0x590
-    /* 1FE320 002FE1A0 1840040C */  jal        func_00110060
+    /* 1FE320 002FE1A0 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 1FE324 002FE1A4 D005A627 */   addiu     $a2, $sp, 0x5D0
     /* 1FE328 002FE1A8 E440040C */  jal        Normalise__7CVectorFv
     /* 1FE32C 002FE1AC 8005A427 */   addiu     $a0, $sp, 0x580

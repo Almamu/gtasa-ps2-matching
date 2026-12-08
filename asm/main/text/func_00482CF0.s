@@ -14,16 +14,16 @@ glabel func_00482CF0
     /* 382E74 00482CF4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 382E78 00482CF8 0000B07F */  sq         $s0, 0x0($sp)
     /* 382E7C 00482CFC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 382E80 00482D00 F47E110C */  jal        func_0045FBD0
+    /* 382E80 00482D00 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 382E84 00482D04 04000426 */   addiu     $a0, $s0, 0x4
     /* 382E88 00482D08 79004010 */  beqz       $v0, .L00482EF0
     /* 382E8C 00482D0C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 382E90 00482D10 88F20F0C */  jal        func_003FCA20
+    /* 382E90 00482D10 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 382E94 00482D14 00000000 */   nop
     /* 382E98 00482D18 75004010 */  beqz       $v0, .L00482EF0
     /* 382E9C 00482D1C 00000000 */   nop
     /* 382EA0 00482D20 0000028E */  lw         $v0, 0x0($s0)
-    /* 382EA4 00482D24 CC0B120C */  jal        func_00482F30
+    /* 382EA4 00482D24 CC0B120C */  jal        GetMoveStateFromGoToTask__16CPedIntelligenceCFv
     /* 382EA8 00482D28 B404448C */   lw        $a0, 0x4B4($v0)
     /* 382EAC 00482D2C 04000524 */  addiu      $a1, $zero, 0x4
     /* 382EB0 00482D30 07004510 */  beq        $v0, $a1, .L00482D50

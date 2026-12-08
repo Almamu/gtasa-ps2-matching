@@ -45,19 +45,19 @@ glabel func_0055DF50
     /* 45E150 0055DFD0 E0057024 */  addiu      $s0, $v1, 0x5E0
     /* 45E154 0055DFD4 F2010012 */  beqz       $s0, .L0055E7A0
     /* 45E158 0055DFD8 46650046 */   mov.s     $f21, $f12
-    /* 45E15C 0055DFDC 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 45E15C 0055DFDC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45E160 0055DFE0 8F000524 */  addiu      $a1, $zero, 0x8F
-    /* 45E164 0055DFE4 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 45E164 0055DFE4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45E168 0055DFE8 E05F150C */  jal        func_00557F80
     /* 45E16C 0055DFEC 2D30E002 */   daddu     $a2, $s7, $zero
     /* 45E170 0055DFF0 0B004014 */  bnez       $v0, .L0055E020
-    /* 45E174 0055DFF4 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 45E174 0055DFF4 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 45E178 0055DFF8 AC02160C */  jal        func_00580AB0
-    /* 45E17C 0055DFFC 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 45E17C 0055DFFC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 45E180 0055E000 05004014 */  bnez       $v0, .L0055E018
-    /* 45E184 0055E004 8700043C */   lui       $a0, %hi(D_00876A90)
+    /* 45E184 0055E004 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45E188 0055E008 8F000524 */  addiu      $a1, $zero, 0x8F
-    /* 45E18C 0055E00C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 45E18C 0055E00C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45E190 0055E010 905F150C */  jal        func_00557E40
     /* 45E194 0055E014 2D30E002 */   daddu     $a2, $s7, $zero
   .L0055E018:
@@ -166,8 +166,8 @@ glabel func_0055DF50
     /* 45E2F0 0055E170 1D010010 */  b          .L0055E5E8
     /* 45E2F4 0055E174 01A50046 */   sub.s     $f20, $f20, $f0
   .L0055E178:
-    /* 45E2F8 0055E178 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 45E2FC 0055E17C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 45E2F8 0055E178 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 45E2FC 0055E17C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45E300 0055E180 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 45E304 0055E184 E05F150C */  jal        func_00557F80
     /* 45E308 0055E188 04000624 */   addiu     $a2, $zero, 0x4
@@ -175,7 +175,7 @@ glabel func_0055DF50
     /* 45E310 0055E190 07000424 */   addiu     $a0, $zero, 0x7
     /* 45E314 0055E194 09000524 */  addiu      $a1, $zero, 0x9
     /* 45E318 0055E198 FFFF1124 */  addiu      $s1, $zero, -0x1
-    /* 45E31C 0055E19C 2C65150C */  jal        func_005594B0
+    /* 45E31C 0055E19C 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E320 0055E1A0 04001724 */   addiu     $s7, $zero, 0x4
     /* 45E324 0055E1A4 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E328 0055E1A8 0F010010 */  b          .L0055E5E8
@@ -192,7 +192,7 @@ glabel func_0055DF50
     /* 45E348 0055E1C8 20C1023C */  lui        $v0, (0xC1200000 >> 16)
     /* 45E34C 0055E1CC 00B88244 */  mtc1       $v0, $f23
     /* 45E350 0055E1D0 28000424 */  addiu      $a0, $zero, 0x28
-    /* 45E354 0055E1D4 2C65150C */  jal        func_005594B0
+    /* 45E354 0055E1D4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E358 0055E1D8 2B000524 */   addiu     $a1, $zero, 0x2B
     /* 45E35C 0055E1DC 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E360 0055E1E0 01010010 */  b          .L0055E5E8
@@ -201,7 +201,7 @@ glabel func_0055DF50
     /* 45E368 0055E1E8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 45E36C 0055E1EC 00B88244 */  mtc1       $v0, $f23
     /* 45E370 0055E1F0 28000424 */  addiu      $a0, $zero, 0x28
-    /* 45E374 0055E1F4 2C65150C */  jal        func_005594B0
+    /* 45E374 0055E1F4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E378 0055E1F8 2B000524 */   addiu     $a1, $zero, 0x2B
     /* 45E37C 0055E1FC 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E380 0055E200 F9000010 */  b          .L0055E5E8
@@ -210,7 +210,7 @@ glabel func_0055DF50
     /* 45E388 0055E208 70C1023C */  lui        $v0, (0xC1700000 >> 16)
     /* 45E38C 0055E20C 00B88244 */  mtc1       $v0, $f23
     /* 45E390 0055E210 28000424 */  addiu      $a0, $zero, 0x28
-    /* 45E394 0055E214 2C65150C */  jal        func_005594B0
+    /* 45E394 0055E214 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E398 0055E218 2B000524 */   addiu     $a1, $zero, 0x2B
     /* 45E39C 0055E21C 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E3A0 0055E220 F1000010 */  b          .L0055E5E8
@@ -242,8 +242,8 @@ glabel func_0055DF50
     /* 45E400 0055E280 D9000010 */  b          .L0055E5E8
     /* 45E404 0055E284 01A50046 */   sub.s     $f20, $f20, $f0
   .L0055E288:
-    /* 45E408 0055E288 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 45E40C 0055E28C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 45E408 0055E288 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 45E40C 0055E28C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45E410 0055E290 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 45E414 0055E294 E05F150C */  jal        func_00557F80
     /* 45E418 0055E298 04000624 */   addiu     $a2, $zero, 0x4
@@ -251,7 +251,7 @@ glabel func_0055DF50
     /* 45E420 0055E2A0 07000424 */   addiu     $a0, $zero, 0x7
     /* 45E424 0055E2A4 09000524 */  addiu      $a1, $zero, 0x9
     /* 45E428 0055E2A8 FFFF1124 */  addiu      $s1, $zero, -0x1
-    /* 45E42C 0055E2AC 2C65150C */  jal        func_005594B0
+    /* 45E42C 0055E2AC 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E430 0055E2B0 04001724 */   addiu     $s7, $zero, 0x4
     /* 45E434 0055E2B4 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E438 0055E2B8 CB000010 */  b          .L0055E5E8
@@ -268,7 +268,7 @@ glabel func_0055DF50
     /* 45E458 0055E2D8 20C1023C */  lui        $v0, (0xC1200000 >> 16)
     /* 45E45C 0055E2DC 00B88244 */  mtc1       $v0, $f23
     /* 45E460 0055E2E0 24000424 */  addiu      $a0, $zero, 0x24
-    /* 45E464 0055E2E4 2C65150C */  jal        func_005594B0
+    /* 45E464 0055E2E4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E468 0055E2E8 27000524 */   addiu     $a1, $zero, 0x27
     /* 45E46C 0055E2EC 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E470 0055E2F0 BD000010 */  b          .L0055E5E8
@@ -277,7 +277,7 @@ glabel func_0055DF50
     /* 45E478 0055E2F8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 45E47C 0055E2FC 00B88244 */  mtc1       $v0, $f23
     /* 45E480 0055E300 24000424 */  addiu      $a0, $zero, 0x24
-    /* 45E484 0055E304 2C65150C */  jal        func_005594B0
+    /* 45E484 0055E304 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E488 0055E308 27000524 */   addiu     $a1, $zero, 0x27
     /* 45E48C 0055E30C 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E490 0055E310 B5000010 */  b          .L0055E5E8
@@ -286,7 +286,7 @@ glabel func_0055DF50
     /* 45E498 0055E318 70C1023C */  lui        $v0, (0xC1700000 >> 16)
     /* 45E49C 0055E31C 00B88244 */  mtc1       $v0, $f23
     /* 45E4A0 0055E320 24000424 */  addiu      $a0, $zero, 0x24
-    /* 45E4A4 0055E324 2C65150C */  jal        func_005594B0
+    /* 45E4A4 0055E324 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E4A8 0055E328 27000524 */   addiu     $a1, $zero, 0x27
     /* 45E4AC 0055E32C 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E4B0 0055E330 AD000010 */  b          .L0055E5E8
@@ -316,8 +316,8 @@ glabel func_0055DF50
     /* 45E508 0055E388 97000010 */  b          .L0055E5E8
     /* 45E50C 0055E38C 01A50046 */   sub.s     $f20, $f20, $f0
   .L0055E390:
-    /* 45E510 0055E390 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 45E514 0055E394 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 45E510 0055E390 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 45E514 0055E394 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45E518 0055E398 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 45E51C 0055E39C E05F150C */  jal        func_00557F80
     /* 45E520 0055E3A0 04000624 */   addiu     $a2, $zero, 0x4
@@ -325,7 +325,7 @@ glabel func_0055DF50
     /* 45E528 0055E3A8 07000424 */   addiu     $a0, $zero, 0x7
     /* 45E52C 0055E3AC 09000524 */  addiu      $a1, $zero, 0x9
     /* 45E530 0055E3B0 FFFF1124 */  addiu      $s1, $zero, -0x1
-    /* 45E534 0055E3B4 2C65150C */  jal        func_005594B0
+    /* 45E534 0055E3B4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E538 0055E3B8 04001724 */   addiu     $s7, $zero, 0x4
     /* 45E53C 0055E3BC 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E540 0055E3C0 89000010 */  b          .L0055E5E8
@@ -366,7 +366,7 @@ glabel func_0055DF50
   jlabel .L0055E438
     /* 45E5B8 0055E438 28000424 */  addiu      $a0, $zero, 0x28
     /* 45E5BC 0055E43C 2B000524 */  addiu      $a1, $zero, 0x2B
-    /* 45E5C0 0055E440 2C65150C */  jal        func_005594B0
+    /* 45E5C0 0055E440 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E5C4 0055E444 39001124 */   addiu     $s1, $zero, 0x39
     /* 45E5C8 0055E448 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E5CC 0055E44C 66000010 */  b          .L0055E5E8
@@ -375,7 +375,7 @@ glabel func_0055DF50
   jlabel .L0055E458
     /* 45E5D8 0055E458 24000424 */  addiu      $a0, $zero, 0x24
     /* 45E5DC 0055E45C 27000524 */  addiu      $a1, $zero, 0x27
-    /* 45E5E0 0055E460 2C65150C */  jal        func_005594B0
+    /* 45E5E0 0055E460 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E5E4 0055E464 39001124 */   addiu     $s1, $zero, 0x39
     /* 45E5E8 0055E468 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E5EC 0055E46C 5E000010 */  b          .L0055E5E8
@@ -384,7 +384,7 @@ glabel func_0055DF50
   jlabel .L0055E478
     /* 45E5F8 0055E478 3A000424 */  addiu      $a0, $zero, 0x3A
     /* 45E5FC 0055E47C 3D000524 */  addiu      $a1, $zero, 0x3D
-    /* 45E600 0055E480 2C65150C */  jal        func_005594B0
+    /* 45E600 0055E480 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 45E604 0055E484 FFFF1124 */   addiu     $s1, $zero, -0x1
     /* 45E608 0055E488 3C840200 */  dsll32     $s0, $v0, 16
     /* 45E60C 0055E48C 56000010 */  b          .L0055E5E8
@@ -410,7 +410,7 @@ glabel func_0055DF50
     /* 45E650 0055E4D0 0E000424 */  addiu      $a0, $zero, 0xE
     /* 45E654 0055E4D4 44006410 */  beq        $v1, $a0, .L0055E5E8
     /* 45E658 0055E4D8 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 45E65C 0055E4DC 300E160C */  jal        func_005838C0
+    /* 45E65C 0055E4DC 300E160C */  jal        GetSurfaceHardnessVolumeOffset__23CAECollisionAudioEntityFUc
     /* 45E660 0055E4E0 00000000 */   nop
     /* 45E664 0055E4E4 1400428E */  lw         $v0, 0x14($s2)
     /* 45E668 0055E4E8 C6050046 */  mov.s      $f23, $f0
@@ -424,10 +424,10 @@ glabel func_0055DF50
     /* 45E680 0055E500 9400858E */  lw         $a1, 0x94($s4)
     /* 45E684 0055E504 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 45E688 0055E508 00608244 */  mtc1       $v0, $f12
-    /* 45E68C 0055E50C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 45E68C 0055E50C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 45E690 0055E510 2D304002 */  daddu      $a2, $s2, $zero
     /* 45E694 0055E514 2D40A002 */  daddu      $t0, $s5, $zero
-    /* 45E698 0055E518 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 45E698 0055E518 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 45E69C 0055E51C 3E000724 */  addiu      $a3, $zero, 0x3E
     /* 45E6A0 0055E520 2D500000 */  daddu      $t2, $zero, $zero
     /* 45E6A4 0055E524 01000B24 */  addiu      $t3, $zero, 0x1
@@ -448,10 +448,10 @@ glabel func_0055DF50
     /* 45E6D4 0055E554 9400858E */  lw         $a1, 0x94($s4)
     /* 45E6D8 0055E558 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 45E6DC 0055E55C 00608244 */  mtc1       $v0, $f12
-    /* 45E6E0 0055E560 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 45E6E0 0055E560 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 45E6E4 0055E564 2D304002 */  daddu      $a2, $s2, $zero
     /* 45E6E8 0055E568 2D40A002 */  daddu      $t0, $s5, $zero
-    /* 45E6EC 0055E56C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 45E6EC 0055E56C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 45E6F0 0055E570 3E000724 */  addiu      $a3, $zero, 0x3E
     /* 45E6F4 0055E574 2D500000 */  daddu      $t2, $zero, $zero
     /* 45E6F8 0055E578 01000B24 */  addiu      $t3, $zero, 0x1
@@ -462,7 +462,7 @@ glabel func_0055DF50
     /* 45E70C 0055E58C 00000000 */  nop
   jlabel .L0055E590
     /* 45E710 0055E590 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 45E714 0055E594 300E160C */  jal        func_005838C0
+    /* 45E714 0055E594 300E160C */  jal        GetSurfaceHardnessVolumeOffset__23CAECollisionAudioEntityFUc
     /* 45E718 0055E598 39001124 */   addiu     $s1, $zero, 0x39
     /* 45E71C 0055E59C 1400428E */  lw         $v0, 0x14($s2)
     /* 45E720 0055E5A0 C6050046 */  mov.s      $f23, $f0
@@ -476,10 +476,10 @@ glabel func_0055DF50
     /* 45E738 0055E5B8 9400858E */  lw         $a1, 0x94($s4)
     /* 45E73C 0055E5BC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 45E740 0055E5C0 00608244 */  mtc1       $v0, $f12
-    /* 45E744 0055E5C4 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 45E744 0055E5C4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 45E748 0055E5C8 2D304002 */  daddu      $a2, $s2, $zero
     /* 45E74C 0055E5CC 2D40A002 */  daddu      $t0, $s5, $zero
-    /* 45E750 0055E5D0 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 45E750 0055E5D0 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 45E754 0055E5D4 3E000724 */  addiu      $a3, $zero, 0x3E
     /* 45E758 0055E5D8 2D500000 */  daddu      $t2, $zero, $zero
     /* 45E75C 0055E5DC 01000B24 */  addiu      $t3, $zero, 0x1
@@ -540,8 +540,8 @@ glabel func_0055DF50
     /* 45E828 0055E6A8 140093AE */   sw        $s3, 0x14($s4)
     /* 45E82C 0055E6AC 00000000 */  nop
   .L0055E6B0:
-    /* 45E830 0055E6B0 8800043C */  lui        $a0, %hi(D_00881D70)
-    /* 45E834 0055E6B4 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 45E830 0055E6B0 8800043C */  lui        $a0, %hi(AESoundManager)
+    /* 45E834 0055E6B4 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45E838 0055E6B8 E0B0150C */  jal        func_0056C380
     /* 45E83C 0055E6BC 08008526 */   addiu     $a1, $s4, 0x8
   .L0055E6C0:
@@ -601,10 +601,10 @@ glabel func_0055DF50
     /* 45E908 0055E788 140093AE */   sw        $s3, 0x14($s4)
     /* 45E90C 0055E78C 00000000 */  nop
   .L0055E790:
-    /* 45E910 0055E790 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 45E910 0055E790 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45E914 0055E794 08008526 */  addiu      $a1, $s4, 0x8
     /* 45E918 0055E798 E0B0150C */  jal        func_0056C380
-    /* 45E91C 0055E79C 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 45E91C 0055E79C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L0055E7A0:
     /* 45E920 0055E7A0 A000BFDF */  ld         $ra, 0xA0($sp)
     /* 45E924 0055E7A4 9000B77B */  lq         $s7, 0x90($sp)

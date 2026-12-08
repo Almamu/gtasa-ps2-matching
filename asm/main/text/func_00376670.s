@@ -61,7 +61,7 @@ glabel func_00376670
     /* 2768AC 0037672C 34000624 */   addiu     $a2, $zero, 0x34
     /* 2768B0 00376730 E000A68F */  lw         $a2, 0xE0($sp)
     /* 2768B4 00376734 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2768B8 00376738 CEDE0C0C */  jal        func_00337B38
+    /* 2768B8 00376738 CEDE0C0C */  jal        RwStreamRead
     /* 2768BC 0037673C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2768C0 00376740 E000A38F */  lw         $v1, 0xE0($sp)
     /* 2768C4 00376744 37014314 */  bne        $v0, $v1, .L00376C24
@@ -89,7 +89,7 @@ glabel func_00376670
     /* 27691C 0037679C 2400A7AF */   sw        $a3, 0x24($sp)
   .L003767A0:
     /* 276920 003767A0 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 276924 003767A4 CEDE0C0C */  jal        func_00337B38
+    /* 276924 003767A4 CEDE0C0C */  jal        RwStreamRead
     /* 276928 003767A8 2D28A003 */   daddu     $a1, $sp, $zero
     /* 27692C 003767AC E000A38F */  lw         $v1, 0xE0($sp)
     /* 276930 003767B0 1C014314 */  bne        $v0, $v1, .L00376C24

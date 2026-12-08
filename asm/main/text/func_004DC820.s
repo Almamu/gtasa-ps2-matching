@@ -17,7 +17,7 @@ glabel func_004DC820
     /* 3DC9B0 004DC830 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3DC9B4 004DC834 0C00A414 */  bne        $a1, $a0, .L004DC868
     /* 3DC9B8 004DC838 00000000 */   nop
-    /* 3DC9BC 004DC83C 4C90090C */  jal        func_00264130
+    /* 3DC9BC 004DC83C 4C90090C */  jal        FindPlayerPed__Fi
     /* 3DC9C0 004DC840 00000000 */   nop
     /* 3DC9C4 004DC844 04004010 */  beqz       $v0, .L004DC858
     /* 3DC9C8 004DC848 00000000 */   nop

@@ -83,7 +83,7 @@ glabel func_00442210
     /* 34249C 0044231C 0800228E */  lw         $v0, 0x8($s1)
     /* 3424A0 00442320 21104300 */  addu       $v0, $v0, $v1
     /* 3424A4 00442324 0C0040C4 */  lwc1       $f0, 0xC($v0)
-    /* 3424A8 00442328 C87F040C */  jal        func_0011FF20
+    /* 3424A8 00442328 C87F040C */  jal        TestLineSphere__10CCollisionFRC8CColLineRC10CColSphere
     /* 3424AC 0044232C 7C00A0E7 */   swc1      $f0, 0x7C($sp)
     /* 3424B0 00442330 FF004230 */  andi       $v0, $v0, 0xFF
     /* 3424B4 00442334 06004014 */  bnez       $v0, .L00442350
@@ -99,12 +99,12 @@ glabel func_00442210
     /* 3424D4 00442354 06004212 */  beq        $s2, $v0, .L00442370
     /* 3424D8 00442358 9000A427 */   addiu     $a0, $sp, 0x90
     /* 3424DC 0044235C 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 3424E0 00442360 E83A040C */  jal        func_0010EBA0
+    /* 3424E0 00442360 E83A040C */  jal        __dt__7CMatrixFv
     /* 3424E4 00442364 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3424E8 00442368 04000010 */  b          .L0044237C
     /* 3424EC 0044236C 01000224 */   addiu     $v0, $zero, 0x1
   .L00442370:
-    /* 3424F0 00442370 E83A040C */  jal        func_0010EBA0
+    /* 3424F0 00442370 E83A040C */  jal        __dt__7CMatrixFv
     /* 3424F4 00442374 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3424F8 00442378 2D100000 */  daddu      $v0, $zero, $zero
   .L0044237C:

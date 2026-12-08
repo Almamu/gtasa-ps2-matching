@@ -15,8 +15,8 @@ glabel func_002E0900
     /* 1E0A88 002E0908 1000B17F */  sq         $s1, 0x10($sp)
     /* 1E0A8C 002E090C 0000B07F */  sq         $s0, 0x0($sp)
     /* 1E0A90 002E0910 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1E0A94 002E0914 8000103C */  lui        $s0, %hi(D_00803270)
-    /* 1E0A98 002E0918 70321026 */  addiu      $s0, $s0, %lo(D_00803270)
+    /* 1E0A94 002E0914 8000103C */  lui        $s0, %hi(aPickUps__8CPickups)
+    /* 1E0A98 002E0918 70321026 */  addiu      $s0, $s0, %lo(aPickUps__8CPickups)
     /* 1E0A9C 002E091C 00000000 */  nop
   .L002E0920:
     /* 1E0AA0 002E0920 1C000392 */  lbu        $v1, 0x1C($s0)

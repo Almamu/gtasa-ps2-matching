@@ -129,29 +129,29 @@ glabel func_0023B3A0
     /* 13B6CC 0023B54C 96000624 */  addiu      $a2, $zero, 0x96
     /* 13B6D0 0023B550 0C1E090C */  jal        func_00247830
     /* 13B6D4 0023B554 2D380000 */   daddu     $a3, $zero, $zero
-    /* 13B6D8 0023B558 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 13B6D8 0023B558 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13B6DC 0023B55C 13000010 */  b          .L0023B5AC
     /* 13B6E0 0023B560 800703AE */   sw        $v1, 0x780($s0)
   .L0023B564:
     /* 13B6E4 0023B564 55000292 */  lbu        $v0, 0x55($s0)
-    /* 13B6E8 0023B568 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B6E8 0023B568 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B6EC 0023B56C 2B100200 */  sltu       $v0, $zero, $v0
     /* 13B6F0 0023B570 01004238 */  xori       $v0, $v0, 0x1
     /* 13B6F4 0023B574 550002A2 */  sb         $v0, 0x55($s0)
     /* 13B6F8 0023B578 55000592 */  lbu        $a1, 0x55($s0)
     /* 13B6FC 0023B57C 1004160C */  jal        func_00581040
-    /* 13B700 0023B580 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13B700 0023B580 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B704 0023B584 09000010 */  b          .L0023B5AC
     /* 13B708 0023B588 00000000 */   nop
   .L0023B58C:
     /* 13B70C 0023B58C 5A000292 */  lbu        $v0, 0x5A($s0)
-    /* 13B710 0023B590 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 13B710 0023B590 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13B714 0023B594 2B100200 */  sltu       $v0, $zero, $v0
     /* 13B718 0023B598 01004238 */  xori       $v0, $v0, 0x1
     /* 13B71C 0023B59C 5A0002A2 */  sb         $v0, 0x5A($s0)
     /* 13B720 0023B5A0 5A000592 */  lbu        $a1, 0x5A($s0)
     /* 13B724 0023B5A4 1404160C */  jal        func_00581050
-    /* 13B728 0023B5A8 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 13B728 0023B5A8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0023B5AC:
     /* 13B72C 0023B5AC 1000BFDF */  ld         $ra, 0x10($sp)
   .L0023B5B0:

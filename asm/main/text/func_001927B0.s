@@ -129,7 +129,7 @@ glabel func_001927B0
     /* 92AD0 00192950 8C00A727 */  addiu      $a3, $sp, 0x8C
     /* 92AD4 00192954 2D480000 */  daddu      $t1, $zero, $zero
     /* 92AD8 00192958 2D500000 */  daddu      $t2, $zero, $zero
-    /* 92ADC 0019295C 90FE090C */  jal        func_0027FA40
+    /* 92ADC 0019295C 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 92AE0 00192960 2D580001 */   daddu     $t3, $t0, $zero
     /* 92AE4 00192964 14004010 */  beqz       $v0, .L001929B8
     /* 92AE8 00192968 00000000 */   nop
@@ -147,7 +147,7 @@ glabel func_001927B0
     /* 92B14 00192994 2D480000 */  daddu      $t1, $zero, $zero
     /* 92B18 00192998 2D500000 */  daddu      $t2, $zero, $zero
     /* 92B1C 0019299C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 92B20 001929A0 90FE090C */  jal        func_0027FA40
+    /* 92B20 001929A0 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* 92B24 001929A4 1800A0FF */   sd        $zero, 0x18($sp)
     /* 92B28 001929A8 03004010 */  beqz       $v0, .L001929B8
     /* 92B2C 001929AC 00000000 */   nop

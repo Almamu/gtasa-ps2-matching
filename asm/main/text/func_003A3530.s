@@ -66,7 +66,7 @@ glabel func_003A3530
     /* 2A3778 003A35F8 00000000 */   nop
     /* 2A377C 003A35FC 00000000 */  nop
   jlabel .L003A3600
-    /* 2A3780 003A3600 C005040C */  jal        func_00101700
+    /* 2A3780 003A3600 C005040C */  jal        __nw__FUi
     /* 2A3784 003A3604 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3788 003A3608 19004010 */  beqz       $v0, .L003A3670
     /* 2A378C 003A360C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -108,7 +108,7 @@ glabel func_003A3530
     /* 2A3818 003A3698 00000000 */   nop
     /* 2A381C 003A369C 00000000 */  nop
   jlabel .L003A36A0
-    /* 2A3820 003A36A0 C005040C */  jal        func_00101700
+    /* 2A3820 003A36A0 C005040C */  jal        __nw__FUi
     /* 2A3824 003A36A4 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3828 003A36A8 19004010 */  beqz       $v0, .L003A3710
     /* 2A382C 003A36AC 2DA84000 */   daddu     $s5, $v0, $zero
@@ -150,7 +150,7 @@ glabel func_003A3530
     /* 2A38B8 003A3738 00000000 */   nop
     /* 2A38BC 003A373C 00000000 */  nop
   jlabel .L003A3740
-    /* 2A38C0 003A3740 C005040C */  jal        func_00101700
+    /* 2A38C0 003A3740 C005040C */  jal        __nw__FUi
     /* 2A38C4 003A3744 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A38C8 003A3748 19004010 */  beqz       $v0, .L003A37B0
     /* 2A38CC 003A374C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -192,7 +192,7 @@ glabel func_003A3530
     /* 2A3958 003A37D8 00000000 */   nop
     /* 2A395C 003A37DC 00000000 */  nop
   jlabel .L003A37E0
-    /* 2A3960 003A37E0 C005040C */  jal        func_00101700
+    /* 2A3960 003A37E0 C005040C */  jal        __nw__FUi
     /* 2A3964 003A37E4 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3968 003A37E8 19004010 */  beqz       $v0, .L003A3850
     /* 2A396C 003A37EC 2DA84000 */   daddu     $s5, $v0, $zero
@@ -234,7 +234,7 @@ glabel func_003A3530
     /* 2A39F8 003A3878 00000000 */   nop
     /* 2A39FC 003A387C 00000000 */  nop
   jlabel .L003A3880
-    /* 2A3A00 003A3880 C005040C */  jal        func_00101700
+    /* 2A3A00 003A3880 C005040C */  jal        __nw__FUi
     /* 2A3A04 003A3884 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3A08 003A3888 19004010 */  beqz       $v0, .L003A38F0
     /* 2A3A0C 003A388C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -276,7 +276,7 @@ glabel func_003A3530
     /* 2A3A98 003A3918 00000000 */   nop
     /* 2A3A9C 003A391C 00000000 */  nop
   jlabel .L003A3920
-    /* 2A3AA0 003A3920 C005040C */  jal        func_00101700
+    /* 2A3AA0 003A3920 C005040C */  jal        __nw__FUi
     /* 2A3AA4 003A3924 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3AA8 003A3928 19004010 */  beqz       $v0, .L003A3990
     /* 2A3AAC 003A392C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -318,7 +318,7 @@ glabel func_003A3530
     /* 2A3B38 003A39B8 00000000 */   nop
     /* 2A3B3C 003A39BC 00000000 */  nop
   jlabel .L003A39C0
-    /* 2A3B40 003A39C0 C005040C */  jal        func_00101700
+    /* 2A3B40 003A39C0 C005040C */  jal        __nw__FUi
     /* 2A3B44 003A39C4 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3B48 003A39C8 19004010 */  beqz       $v0, .L003A3A30
     /* 2A3B4C 003A39CC 2DA84000 */   daddu     $s5, $v0, $zero
@@ -360,7 +360,7 @@ glabel func_003A3530
     /* 2A3BD8 003A3A58 00000000 */   nop
     /* 2A3BDC 003A3A5C 00000000 */  nop
   jlabel .L003A3A60
-    /* 2A3BE0 003A3A60 C005040C */  jal        func_00101700
+    /* 2A3BE0 003A3A60 C005040C */  jal        __nw__FUi
     /* 2A3BE4 003A3A64 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3BE8 003A3A68 19004010 */  beqz       $v0, .L003A3AD0
     /* 2A3BEC 003A3A6C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -402,7 +402,7 @@ glabel func_003A3530
     /* 2A3C78 003A3AF8 00000000 */   nop
     /* 2A3C7C 003A3AFC 00000000 */  nop
   jlabel .L003A3B00
-    /* 2A3C80 003A3B00 C005040C */  jal        func_00101700
+    /* 2A3C80 003A3B00 C005040C */  jal        __nw__FUi
     /* 2A3C84 003A3B04 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3C88 003A3B08 19004010 */  beqz       $v0, .L003A3B70
     /* 2A3C8C 003A3B0C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -444,7 +444,7 @@ glabel func_003A3530
     /* 2A3D18 003A3B98 00000000 */   nop
     /* 2A3D1C 003A3B9C 00000000 */  nop
   jlabel .L003A3BA0
-    /* 2A3D20 003A3BA0 C005040C */  jal        func_00101700
+    /* 2A3D20 003A3BA0 C005040C */  jal        __nw__FUi
     /* 2A3D24 003A3BA4 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3D28 003A3BA8 19004010 */  beqz       $v0, .L003A3C10
     /* 2A3D2C 003A3BAC 2DA84000 */   daddu     $s5, $v0, $zero

@@ -30,7 +30,7 @@ glabel func_0045CAC0
     /* 35CC84 0045CB04 FE170200 */  dsrl32     $v0, $v0, 31
     /* 35CC88 0045CB08 0C004010 */  beqz       $v0, .L0045CB3C
     /* 35CC8C 0045CB0C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 35CC90 0045CB10 1073060C */  jal        func_0019CC40
+    /* 35CC90 0045CB10 1073060C */  jal        IsPlayer__4CPedCFv
     /* 35CC94 0045CB14 00000000 */   nop
     /* 35CC98 0045CB18 06004010 */  beqz       $v0, .L0045CB34
     /* 35CC9C 0045CB1C 2D200000 */   daddu     $a0, $zero, $zero

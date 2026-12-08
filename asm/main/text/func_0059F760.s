@@ -17,14 +17,14 @@ glabel func_0059F760
     /* 49F8F0 0059F770 08000524 */   addiu     $a1, $zero, 0x8
     /* 49F8F4 0059F774 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49F8F8 0059F778 2D200000 */   daddu     $a0, $zero, $zero
-    /* 49F8FC 0059F77C 4C90090C */  jal        func_00264130
+    /* 49F8FC 0059F77C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F900 0059F780 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F904 0059F784 2D204000 */  daddu      $a0, $v0, $zero
     /* 49F908 0059F788 2E000524 */  addiu      $a1, $zero, 0x2E
     /* 49F90C 0059F78C 2D300000 */  daddu      $a2, $zero, $zero
     /* 49F910 0059F790 1464060C */  jal        func_00199050
     /* 49F914 0059F794 01000724 */   addiu     $a3, $zero, 0x1
-    /* 49F918 0059F798 4C90090C */  jal        func_00264130
+    /* 49F918 0059F798 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F91C 0059F79C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F920 0059F7A0 2D204000 */  daddu      $a0, $v0, $zero
     /* 49F924 0059F7A4 EC64060C */  jal        func_001993B0

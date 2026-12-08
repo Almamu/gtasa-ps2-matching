@@ -31,10 +31,10 @@ glabel func_001FA340
     /* FA500 001FA380 040062AC */  sw         $v0, 0x4($v1)
     /* FA504 001FA384 00000000 */  nop
   .L001FA388:
-    /* FA508 001FA388 88E1070C */  jal        func_001F8620
+    /* FA508 001FA388 88E1070C */  jal        Init__14CRunningScriptFv
     /* FA50C 001FA38C 2D200002 */   daddu     $a0, $s0, $zero
-    /* FA510 001FA390 6B00033C */  lui        $v1, %hi(D_006B20F0)
-    /* FA514 001FA394 F0206324 */  addiu      $v1, $v1, %lo(D_006B20F0)
+    /* FA510 001FA390 6B00033C */  lui        $v1, %hi(ScriptSpace__11CTheScripts)
+    /* FA514 001FA394 F0206324 */  addiu      $v1, $v1, %lo(ScriptSpace__11CTheScripts)
     /* FA518 001FA398 140003AE */  sw         $v1, 0x14($s0)
     /* FA51C 001FA39C 1804838F */  lw         $v1, %gp_rel(D_0066B608)($gp)
     /* FA520 001FA3A0 000003AE */  sw         $v1, 0x0($s0)

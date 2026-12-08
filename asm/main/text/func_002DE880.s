@@ -54,7 +54,7 @@ glabel func_002DE880
     /* 1DEA98 002DE918 04000426 */   addiu     $a0, $s0, 0x4
     /* 1DEA9C 002DE91C 30004424 */  addiu      $a0, $v0, 0x30
   .L002DE920:
-    /* 1DEAA0 002DE920 507A0B0C */  jal        func_002DE940
+    /* 1DEAA0 002DE920 507A0B0C */  jal        CreateSomeMoney__8CPickupsF7CVectori
     /* 1DEAA4 002DE924 FFFFA530 */   andi      $a1, $a1, 0xFFFF
     /* 1DEAA8 002DE928 960700A6 */  sh         $zero, 0x796($s0)
     /* 1DEAAC 002DE92C 00000000 */  nop

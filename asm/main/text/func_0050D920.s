@@ -44,9 +44,9 @@ glabel func_0050D920
     /* 40DB14 0050D994 06004014 */  bnez       $v0, .L0050D9B0
     /* 40DB18 0050D998 00000000 */   nop
     /* 40DB1C 0050D99C 000080A0 */  sb         $zero, 0x0($a0)
-    /* 40DB20 0050D9A0 D815828F */  lw         $v0, %gp_rel(D_0066C7C8)($gp)
+    /* 40DB20 0050D9A0 D815828F */  lw         $v0, %gp_rel(m_NumPoints__6CCover)($gp)
     /* 40DB24 0050D9A4 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 40DB28 0050D9A8 D81582AF */  sw         $v0, %gp_rel(D_0066C7C8)($gp)
+    /* 40DB28 0050D9A8 D81582AF */  sw         $v0, %gp_rel(m_NumPoints__6CCover)($gp)
     /* 40DB2C 0050D9AC 00000000 */  nop
   .L0050D9B0:
     /* 40DB30 0050D9B0 00008380 */  lb         $v1, 0x0($a0)

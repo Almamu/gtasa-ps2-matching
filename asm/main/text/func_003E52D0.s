@@ -26,7 +26,7 @@ glabel func_003E52D0
     /* 2E5480 003E5300 5D000010 */  b          .L003E5478
     /* 2E5484 003E5304 2D100000 */   daddu     $v0, $zero, $zero
   .L003E5308:
-    /* 2E5488 003E5308 9877060C */  jal        func_0019DE60
+    /* 2E5488 003E5308 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E548C 003E530C 00000000 */   nop
     /* 2E5490 003E5310 03004014 */  bnez       $v0, .L003E5320
     /* 2E5494 003E5314 8600043C */   lui       $a0, %hi(g_ikChainMan)
@@ -34,7 +34,7 @@ glabel func_003E52D0
     /* 2E549C 003E531C 2D100000 */   daddu     $v0, $zero, $zero
   .L003E5320:
     /* 2E54A0 003E5320 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2E54A4 003E5324 CCEB130C */  jal        func_004FAF30
+    /* 2E54A4 003E5324 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 2E54A8 003E5328 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2E54AC 003E532C 09004010 */  beqz       $v0, .L003E5354
     /* 2E54B0 003E5330 8600043C */   lui       $a0, %hi(g_ikChainMan)

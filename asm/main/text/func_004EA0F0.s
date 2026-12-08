@@ -20,11 +20,11 @@ glabel func_004EA0F0
     /* 3EA28C 004EA10C 00000000 */   nop
     /* 3EA290 004EA110 1F004010 */  beqz       $v0, .L004EA190
     /* 3EA294 004EA114 5E000426 */   addiu     $a0, $s0, 0x5E
-    /* 3EA298 004EA118 741E040C */  jal        func_001079D0
+    /* 3EA298 004EA118 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3EA29C 004EA11C 00000000 */   nop
-    /* 3EA2A0 004EA120 6700033C */  lui        $v1, %hi(D_00677EB0)
+    /* 3EA2A0 004EA120 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
     /* 3EA2A4 004EA124 40210200 */  sll        $a0, $v0, 5
-    /* 3EA2A8 004EA128 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* 3EA2A8 004EA128 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 3EA2AC 004EA12C 21206400 */  addu       $a0, $v1, $a0
     /* 3EA2B0 004EA130 10008490 */  lbu        $a0, 0x10($a0)
     /* 3EA2B4 004EA134 01000324 */  addiu      $v1, $zero, 0x1
@@ -35,7 +35,7 @@ glabel func_004EA0F0
     /* 3EA2C8 004EA148 11000010 */  b          .L004EA190
     /* 3EA2CC 004EA14C 00000000 */   nop
   .L004EA150:
-    /* 3EA2D0 004EA150 0828040C */  jal        func_0010A020
+    /* 3EA2D0 004EA150 0828040C */  jal        AddAnimBlockRef__12CAnimManagerFi
     /* 3EA2D4 004EA154 2D204000 */   daddu     $a0, $v0, $zero
     /* 3EA2D8 004EA158 01000324 */  addiu      $v1, $zero, 0x1
     /* 3EA2DC 004EA15C 0C000010 */  b          .L004EA190
@@ -46,9 +46,9 @@ glabel func_004EA0F0
     /* 3EA2EC 004EA16C 00000000 */   nop
     /* 3EA2F0 004EA170 07004014 */  bnez       $v0, .L004EA190
     /* 3EA2F4 004EA174 5E000426 */   addiu     $a0, $s0, 0x5E
-    /* 3EA2F8 004EA178 741E040C */  jal        func_001079D0
+    /* 3EA2F8 004EA178 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3EA2FC 004EA17C 00000000 */   nop
-    /* 3EA300 004EA180 1028040C */  jal        func_0010A040
+    /* 3EA300 004EA180 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 3EA304 004EA184 2D204000 */   daddu     $a0, $v0, $zero
     /* 3EA308 004EA188 6E0000A2 */  sb         $zero, 0x6E($s0)
     /* 3EA30C 004EA18C 00000000 */  nop

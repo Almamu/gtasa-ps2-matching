@@ -606,7 +606,7 @@ glabel func_0031A0C0
     /* 21AAE8 0031A968 2410A200 */  and        $v0, $a1, $v0
     /* 21AAEC 0031A96C 25104300 */  or         $v0, $v0, $v1
     /* 21AAF0 0031A970 300422A2 */  sb         $v0, 0x430($s1)
-    /* 21AAF4 0031A974 4C90090C */  jal        func_00264130
+    /* 21AAF4 0031A974 4C90090C */  jal        FindPlayerPed__Fi
     /* 21AAF8 0031A978 A40420AE */   sw        $zero, 0x4A4($s1)
     /* 21AAFC 0031A97C 3497060C */  jal        func_001A5CD0
     /* 21AB00 0031A980 2D204000 */   daddu     $a0, $v0, $zero

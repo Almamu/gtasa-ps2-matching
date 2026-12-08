@@ -32,7 +32,7 @@ glabel func_0015DDF0
     /* 5DFBC 0015DE3C 00000000 */  nop
   .L0015DE40:
     /* 5DFC0 0015DE40 1400828C */  lw         $v0, 0x14($a0)
-    /* 5DFC4 0015DE44 0AED140C */  jal        func_0053B428
+    /* 5DFC4 0015DE44 0AED140C */  jal        atan2f
     /* 5DFC8 0015DE48 08004CC4 */   lwc1      $f12, 0x8($v0)
     /* 5DFCC 0015DE4C 46030046 */  mov.s      $f13, $f0
     /* 5DFD0 0015DE50 3443023C */  lui        $v0, (0x43340000 >> 16)

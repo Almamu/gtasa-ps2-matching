@@ -10,9 +10,9 @@
 nonmatching func_0030BC70, 0x31C
 
 glabel func_0030BC70
-    /* 20BDF0 0030BC70 6B00033C */  lui        $v1, %hi(D_006B20F0)
+    /* 20BDF0 0030BC70 6B00033C */  lui        $v1, %hi(ScriptSpace__11CTheScripts)
     /* 20BDF4 0030BC74 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 20BDF8 0030BC78 F0206324 */  addiu      $v1, $v1, %lo(D_006B20F0)
+    /* 20BDF8 0030BC78 F0206324 */  addiu      $v1, $v1, %lo(ScriptSpace__11CTheScripts)
     /* 20BDFC 0030BC7C 2E00A427 */  addiu      $a0, $sp, 0x2E
     /* 20BE00 0030BC80 00006880 */  lb         $t0, 0x0($v1)
     /* 20BE04 0030BC84 000088A0 */  sb         $t0, 0x0($a0)
@@ -45,8 +45,8 @@ glabel func_0030BC70
     /* 20BE70 0030BCF0 0300C9A0 */  sb         $t1, 0x3($a2)
     /* 20BE74 0030BCF4 04006324 */  addiu      $v1, $v1, 0x4
     /* 20BE78 0030BCF8 2000A58F */  lw         $a1, 0x20($sp)
-    /* 20BE7C 0030BCFC 6B00033C */  lui        $v1, %hi(D_006B20F0)
-    /* 20BE80 0030BD00 F0206324 */  addiu      $v1, $v1, %lo(D_006B20F0)
+    /* 20BE7C 0030BCFC 6B00033C */  lui        $v1, %hi(ScriptSpace__11CTheScripts)
+    /* 20BE80 0030BD00 F0206324 */  addiu      $v1, $v1, %lo(ScriptSpace__11CTheScripts)
     /* 20BE84 0030BD04 2C00A427 */  addiu      $a0, $sp, 0x2C
     /* 20BE88 0030BD08 21186500 */  addu       $v1, $v1, $a1
     /* 20BE8C 0030BD0C 00006880 */  lb         $t0, 0x0($v1)
@@ -80,8 +80,8 @@ glabel func_0030BC70
     /* 20BEFC 0030BD7C 0300C9A0 */  sb         $t1, 0x3($a2)
     /* 20BF00 0030BD80 04006324 */  addiu      $v1, $v1, 0x4
     /* 20BF04 0030BD84 1C00A58F */  lw         $a1, 0x1C($sp)
-    /* 20BF08 0030BD88 6B00033C */  lui        $v1, %hi(D_006B20F0)
-    /* 20BF0C 0030BD8C F0206324 */  addiu      $v1, $v1, %lo(D_006B20F0)
+    /* 20BF08 0030BD88 6B00033C */  lui        $v1, %hi(ScriptSpace__11CTheScripts)
+    /* 20BF0C 0030BD8C F0206324 */  addiu      $v1, $v1, %lo(ScriptSpace__11CTheScripts)
     /* 20BF10 0030BD90 2A00A427 */  addiu      $a0, $sp, 0x2A
     /* 20BF14 0030BD94 21186500 */  addu       $v1, $v1, $a1
     /* 20BF18 0030BD98 00006880 */  lb         $t0, 0x0($v1)

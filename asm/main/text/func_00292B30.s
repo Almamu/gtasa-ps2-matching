@@ -16,7 +16,7 @@ glabel func_00292B30
     /* 192CBC 00292B3C 5000838C */  lw         $v1, 0x50($a0)
     /* 192CC0 00292B40 03006010 */  beqz       $v1, .L00292B50
     /* 192CC4 00292B44 2D808000 */   daddu     $s0, $a0, $zero
-    /* 192CC8 00292B48 F806040C */  jal        func_00101BE0
+    /* 192CC8 00292B48 F806040C */  jal        __dla__FPv
     /* 192CCC 00292B4C F0FF6424 */   addiu     $a0, $v1, -0x10
   .L00292B50:
     /* 192CD0 00292B50 500000AE */  sw         $zero, 0x50($s0)

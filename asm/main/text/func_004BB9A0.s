@@ -23,7 +23,7 @@ glabel func_004BB9A0
     /* 3BBB48 004BB9C8 2000B27F */  sq         $s2, 0x20($sp)
     /* 3BBB4C 004BB9CC 1000B17F */  sq         $s1, 0x10($sp)
     /* 3BBB50 004BB9D0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3BBB54 004BB9D4 1C14838F */  lw         $v1, %gp_rel(D_0066C60C)($gp)
+    /* 3BBB54 004BB9D4 1C14838F */  lw         $v1, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BBB58 004BB9D8 0800738C */  lw         $s3, 0x8($v1)
     /* 3BBB5C 004BB9DC 2A081300 */  slt        $at, $zero, $s3
     /* 3BBB60 004BB9E0 25002010 */  beqz       $at, .L004BBA78
@@ -31,7 +31,7 @@ glabel func_004BB9A0
     /* 3BBB68 004BB9E8 2D800000 */  daddu      $s0, $zero, $zero
     /* 3BBB6C 004BB9EC 27B88002 */  not        $s7, $s4
   .L004BB9F0:
-    /* 3BBB70 004BB9F0 1C14848F */  lw         $a0, %gp_rel(D_0066C60C)($gp)
+    /* 3BBB70 004BB9F0 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BBB74 004BB9F4 0400838C */  lw         $v1, 0x4($a0)
     /* 3BBB78 004BB9F8 21187200 */  addu       $v1, $v1, $s2
     /* 3BBB7C 004BB9FC 00006390 */  lbu        $v1, 0x0($v1)

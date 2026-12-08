@@ -37,7 +37,7 @@ glabel func_004952C0
     /* 39549C 0049531C 00000000 */   nop
   .L00495320:
     /* 3954A0 00495320 B404248E */  lw         $a0, 0x4B4($s1)
-    /* 3954A4 00495324 E404120C */  jal        func_00481390
+    /* 3954A4 00495324 E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3954A8 00495328 BD020524 */   addiu     $a1, $zero, 0x2BD
     /* 3954AC 0049532C 06004010 */  beqz       $v0, .L00495348
     /* 3954B0 00495330 00000000 */   nop
@@ -48,7 +48,7 @@ glabel func_004952C0
     /* 3954C4 00495344 01000224 */   addiu     $v0, $zero, 0x1
   .L00495348:
     /* 3954C8 00495348 B404248E */  lw         $a0, 0x4B4($s1)
-    /* 3954CC 0049534C E404120C */  jal        func_00481390
+    /* 3954CC 0049534C E404120C */  jal        FindTaskByType__16CPedIntelligenceCFi
     /* 3954D0 00495350 BC020524 */   addiu     $a1, $zero, 0x2BC
     /* 3954D4 00495354 06004010 */  beqz       $v0, .L00495370
     /* 3954D8 00495358 00000000 */   nop

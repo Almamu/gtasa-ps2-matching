@@ -11,10 +11,10 @@ nonmatching func_00294410, 0x190
 
 glabel func_00294410
     /* 194590 00294410 7B00013C */  lui        $at, %hi(D_007B7916)
-    /* 194594 00294414 7B00023C */  lui        $v0, %hi(D_007B7900)
+    /* 194594 00294414 7B00023C */  lui        $v0, %hi(NavigationZoneArray__9CTheZones)
     /* 194598 00294418 16792A84 */  lh         $t2, %lo(D_007B7916)($at)
-    /* 19459C 0029441C 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
-    /* 1945A0 00294420 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
+    /* 19459C 0029441C 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
+    /* 1945A0 00294420 340A8397 */  lhu        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 1945A4 00294424 01000764 */  daddiu     $a3, $zero, 0x1
     /* 1945A8 00294428 7B00013C */  lui        $at, %hi(D_007B7910)
     /* 1945AC 0029442C 10792984 */  lh         $t1, %lo(D_007B7910)($at)

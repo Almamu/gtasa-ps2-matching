@@ -105,7 +105,7 @@ glabel func_003D4680
     /* 2D4958 003D47D8 13000010 */  b          .L003D4828
     /* 2D495C 003D47DC 2D100000 */   daddu     $v0, $zero, $zero
   .L003D47E0:
-    /* 2D4960 003D47E0 C005040C */  jal        func_00101700
+    /* 2D4960 003D47E0 C005040C */  jal        __nw__FUi
     /* 2D4964 003D47E4 10010424 */   addiu     $a0, $zero, 0x110
     /* 2D4968 003D47E8 2DA04000 */  daddu      $s4, $v0, $zero
     /* 2D496C 003D47EC 04008012 */  beqz       $s4, .L003D4800

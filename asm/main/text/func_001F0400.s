@@ -20,8 +20,8 @@ glabel func_001F0400
     /* F059C 001F041C 2D480000 */  daddu      $t1, $zero, $zero
     /* F05A0 001F0420 1000A827 */  addiu      $t0, $sp, 0x10
     /* F05A4 001F0424 FE236534 */  ori        $a1, $v1, (0x497423FE & 0xFFFF)
-    /* F05A8 001F0428 6B00033C */  lui        $v1, %hi(D_006AA550)
-    /* F05AC 001F042C 50A56324 */  addiu      $v1, $v1, %lo(D_006AA550)
+    /* F05A8 001F0428 6B00033C */  lui        $v1, %hi(pPlaybackBuffer__17CVehicleRecording)
+    /* F05AC 001F042C 50A56324 */  addiu      $v1, $v1, %lo(pPlaybackBuffer__17CVehicleRecording)
     /* F05B0 001F0430 21306400 */  addu       $a2, $v1, $a0
     /* F05B4 001F0434 6B00033C */  lui        $v1, %hi(D_006AA590)
     /* F05B8 001F0438 0000E2E4 */  swc1       $f2, 0x0($a3)

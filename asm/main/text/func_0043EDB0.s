@@ -21,7 +21,7 @@ glabel func_0043EDB0
     /* 33EF50 0043EDD0 0800058E */  lw         $a1, 0x8($s0)
     /* 33EF54 0043EDD4 0C00068E */  lw         $a2, 0xC($s0)
     /* 33EF58 0043EDD8 10000792 */  lbu        $a3, 0x10($s0)
-    /* 33EF5C 0043EDDC 2CE8100C */  jal        func_0043A0B0
+    /* 33EF5C 0043EDDC 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 33EF60 0043EDE0 2D204000 */   daddu     $a0, $v0, $zero
     /* 33EF64 0043EDE4 00000000 */  nop
   .L0043EDE8:

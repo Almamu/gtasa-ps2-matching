@@ -12,7 +12,7 @@ nonmatching func_001BDA90, 0x84
 glabel func_001BDA90
     /* BDC10 001BDA90 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* BDC14 001BDA94 0000BFFF */  sd         $ra, 0x0($sp)
-    /* BDC18 001BDA98 5C90090C */  jal        func_00264170
+    /* BDC18 001BDA98 5C90090C */  jal        FindPlayerWanted__Fi
     /* BDC1C 001BDA9C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* BDC20 001BDAA0 2C00428C */  lw         $v0, 0x2C($v0)
     /* BDC24 001BDAA4 0700412C */  sltiu      $at, $v0, 0x7
@@ -26,7 +26,7 @@ glabel func_001BDA90
     /* BDC44 001BDAC4 00000000 */   nop
   jlabel .L001BDAC8
     /* BDC48 001BDAC8 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* BDC4C 001BDACC B48F090C */  jal        func_00263ED0
+    /* BDC4C 001BDACC B48F090C */  jal        FindPlayerVehicle__Fib
     /* BDC50 001BDAD0 2D280000 */   daddu     $a1, $zero, $zero
     /* BDC54 001BDAD4 04000424 */  addiu      $a0, $zero, 0x4
     /* BDC58 001BDAD8 40000324 */  addiu      $v1, $zero, 0x40
@@ -35,7 +35,7 @@ glabel func_001BDA90
     /* BDC64 001BDAE4 2D108000 */   daddu     $v0, $a0, $zero
   jlabel .L001BDAE8
     /* BDC68 001BDAE8 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* BDC6C 001BDAEC B48F090C */  jal        func_00263ED0
+    /* BDC6C 001BDAEC B48F090C */  jal        FindPlayerVehicle__Fib
     /* BDC70 001BDAF0 2D280000 */   daddu     $a1, $zero, $zero
     /* BDC74 001BDAF4 15000424 */  addiu      $a0, $zero, 0x15
     /* BDC78 001BDAF8 40000324 */  addiu      $v1, $zero, 0x40

@@ -256,7 +256,7 @@ glabel func_004F1BC0
     /* 3F20C4 004F1F44 506B4224 */  addiu      $v0, $v0, %lo(D_00626B50)
     /* 3F20C8 004F1F48 80180300 */  sll        $v1, $v1, 2
     /* 3F20CC 004F1F4C 21104300 */  addu       $v0, $v0, $v1
-    /* 3F20D0 004F1F50 741E040C */  jal        func_001079D0
+    /* 3F20D0 004F1F50 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3F20D4 004F1F54 0000448C */   lw        $a0, 0x0($v0)
     /* 3F20D8 004F1F58 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3F20DC 004F1F5C 05004310 */  beq        $v0, $v1, .L004F1F74

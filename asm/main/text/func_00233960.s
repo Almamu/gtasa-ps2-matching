@@ -28,13 +28,13 @@ glabel func_00233960
     /* 133B1C 0023399C 80101100 */  sll        $v0, $s1, 2
   .L002339A0:
     /* 133B20 002339A0 21100202 */  addu       $v0, $s0, $v0
-    /* 133B24 002339A4 10C20A0C */  jal        func_002B0840
+    /* 133B24 002339A4 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 133B28 002339A8 14014424 */   addiu     $a0, $v0, 0x114
     /* 133B2C 002339AC 01003126 */  addiu      $s1, $s1, 0x1
     /* 133B30 002339B0 0D00222A */  slti       $v0, $s1, 0xD
     /* 133B34 002339B4 FAFF4014 */  bnez       $v0, .L002339A0
     /* 133B38 002339B8 80101100 */   sll       $v0, $s1, 2
-    /* 133B3C 002339BC 2C050C0C */  jal        func_003014B0
+    /* 133B3C 002339BC 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 133B40 002339C0 2D204002 */   daddu     $a0, $s2, $zero
     /* 133B44 002339C4 6000043C */  lui        $a0, %hi(D_005F9F78)
     /* 133B48 002339C8 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
@@ -44,13 +44,13 @@ glabel func_00233960
     /* 133B58 002339D8 80101200 */  sll        $v0, $s2, 2
   .L002339DC:
     /* 133B5C 002339DC 21100202 */  addu       $v0, $s0, $v0
-    /* 133B60 002339E0 10C20A0C */  jal        func_002B0840
+    /* 133B60 002339E0 10C20A0C */  jal        Delete__9CSprite2dFv
     /* 133B64 002339E4 14014424 */   addiu     $a0, $v0, 0x114
     /* 133B68 002339E8 01005226 */  addiu      $s2, $s2, 0x1
     /* 133B6C 002339EC 1500422A */  slti       $v0, $s2, 0x15
     /* 133B70 002339F0 FAFF4014 */  bnez       $v0, .L002339DC
     /* 133B74 002339F4 80101200 */   sll       $v0, $s2, 2
-    /* 133B78 002339F8 2C050C0C */  jal        func_003014B0
+    /* 133B78 002339F8 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 133B7C 002339FC 2D202002 */   daddu     $a0, $s1, $zero
     /* 133B80 00233A00 700100A2 */  sb         $zero, 0x170($s0)
   .L00233A04:

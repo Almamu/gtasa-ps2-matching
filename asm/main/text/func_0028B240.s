@@ -15,11 +15,11 @@ glabel func_0028B240
     /* 18B3C8 0028B248 1000B17F */  sq         $s1, 0x10($sp)
     /* 18B3CC 0028B24C 0000B07F */  sq         $s0, 0x0($sp)
     /* 18B3D0 0028B250 2D888000 */  daddu      $s1, $a0, $zero
-    /* 18B3D4 0028B254 D0470A0C */  jal        func_00291F40
+    /* 18B3D4 0028B254 D0470A0C */  jal        GetFrameHierarchyId__18CVisibilityPluginsFP7RwFrame
     /* 18B3D8 0028B258 2D80A000 */   daddu     $s0, $a1, $zero
     /* 18B3DC 0028B25C 0C004014 */  bnez       $v0, .L0028B290
     /* 18B3E0 0028B260 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18B3E4 0028B264 CC47040C */  jal        func_00111F30
+    /* 18B3E4 0028B264 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18B3E8 0028B268 00000000 */   nop
     /* 18B3EC 0028B26C 0000048E */  lw         $a0, 0x0($s0)
     /* 18B3F0 0028B270 B044150C */  jal        strcasecmp
@@ -34,7 +34,7 @@ glabel func_0028B240
     /* 18B410 0028B290 2900053C */  lui        $a1, %hi(func_0028B240)
     /* 18B414 0028B294 2D202002 */  daddu      $a0, $s1, $zero
     /* 18B418 0028B298 40B2A524 */  addiu      $a1, $a1, %lo(func_0028B240)
-    /* 18B41C 0028B29C 8AFD0C0C */  jal        func_0033F628
+    /* 18B41C 0028B29C 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 18B420 0028B2A0 2D300002 */   daddu     $a2, $s0, $zero
     /* 18B424 0028B2A4 0400028E */  lw         $v0, 0x4($s0)
     /* 18B428 0028B2A8 03004010 */  beqz       $v0, .L0028B2B8

@@ -71,7 +71,7 @@ glabel func_0038A718
     /* 28A97C 0038A7FC ECFF1416 */  bne        $s0, $s4, .L0038A7B0
     /* 28A980 0038A800 F4FF0626 */   addiu     $a2, $s0, -0xC
   .L0038A804:
-    /* 28A984 0038A804 4CFE0C0C */  jal        func_0033F930
+    /* 28A984 0038A804 4CFE0C0C */  jal        RwFrameGetLTM
     /* 28A988 0038A808 2D20A002 */   daddu     $a0, $s5, $zero
     /* 28A98C 0038A80C 37004368 */  ldl        $v1, 0x37($v0)
     /* 28A990 0038A810 3000436C */  ldr        $v1, 0x30($v0)

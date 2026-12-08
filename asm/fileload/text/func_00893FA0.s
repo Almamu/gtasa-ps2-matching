@@ -212,10 +212,10 @@ glabel func_00893FA0
     /* 6934 008942B4 B400C2AC */  sw         $v0, 0xB4($a2)
     /* 6938 008942B8 EDFF6014 */  bnez       $v1, .L00894270
     /* 693C 008942BC 2000C624 */   addiu     $a2, $a2, 0x20
-    /* 6940 008942C0 7B00123C */  lui        $s2, %hi(D_007A8880)
+    /* 6940 008942C0 7B00123C */  lui        $s2, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 6944 008942C4 7C00113C */  lui        $s1, %hi(D_007C3D70)
     /* 6948 008942C8 2D800000 */  daddu      $s0, $zero, $zero
-    /* 694C 008942CC 80885226 */  addiu      $s2, $s2, %lo(D_007A8880)
+    /* 694C 008942CC 80885226 */  addiu      $s2, $s2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 6950 008942D0 703D3126 */  addiu      $s1, $s1, %lo(D_007C3D70)
     /* 6954 008942D4 00000000 */  nop
   .L008942D8:
@@ -336,7 +336,7 @@ glabel func_00893FA0
     /* 6AFC 0089447C 140080AC */  sw         $zero, 0x14($a0)
     /* 6B00 00894480 F7FF4014 */  bnez       $v0, .L00894460
     /* 6B04 00894484 18008424 */   addiu     $a0, $a0, 0x18
-    /* 6B08 00894488 C005040C */  jal        func_00101700
+    /* 6B08 00894488 C005040C */  jal        __nw__FUi
     /* 6B0C 0089448C 10000424 */   addiu     $a0, $zero, 0x10
     /* 6B10 00894490 03004010 */  beqz       $v0, .L008944A0
     /* 6B14 00894494 2D204000 */   daddu     $a0, $v0, $zero
@@ -350,7 +350,7 @@ glabel func_00893FA0
     /* 6B30 008944B0 A0598424 */  addiu      $a0, $a0, %lo(D_006F59A0)
     /* 6B34 008944B4 340D82AF */  sw         $v0, 0xD34($gp) /* Failed to symbolize address 0x0066BF24 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6B38 008944B8 2C0D80A7 */  sh         $zero, 0xD2C($gp) /* Failed to symbolize address 0x0066BF1C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 6B3C 008944BC 6003140C */  jal        func_00500D80
+    /* 6B3C 008944BC 6003140C */  jal        Initialise__16CStreamedScriptsFv
     /* 6B40 008944C0 380D80AF */   sw        $zero, 0xD38($gp) /* Failed to symbolize address 0x0066BF28 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6B44 008944C4 8700043C */  lui        $a0, %hi(D_0086BDA0)
     /* 6B48 008944C8 8900053C */  lui        $a1, %hi(D_00897840)
@@ -373,7 +373,7 @@ glabel func_00893FA0
     /* 6B88 00894508 540D828F */  lw         $v0, 0xD54($gp) /* Failed to symbolize address 0x0066BF44 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6B8C 0089450C 40000524 */  addiu      $a1, $zero, 0x40
     /* 6B90 00894510 2D300000 */  daddu      $a2, $zero, $zero
-    /* 6B94 00894514 5003040C */  jal        func_00100D40
+    /* 6B94 00894514 5003040C */  jal        MallocAlign__10CMemoryMgrFUiUiUi
     /* 6B98 00894518 C0220200 */   sll       $a0, $v0, 11
     /* 6B9C 0089451C 540D838F */  lw         $v1, 0xD54($gp) /* Failed to symbolize address 0x0066BF44 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6BA0 00894520 580D82AF */  sw         $v0, 0xD58($gp) /* Failed to symbolize address 0x0066BF48 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

@@ -43,7 +43,7 @@ glabel func_004FCDC0
     /* 3FCFB8 004FCE38 C000B07B */   lq        $s0, 0xC0($sp)
   .L004FCE3C:
     /* 3FCFBC 004FCE3C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3FCFC0 004FCE40 CEDE0C0C */  jal        func_00337B38
+    /* 3FCFC0 004FCE40 CEDE0C0C */  jal        RwStreamRead
     /* 3FCFC4 004FCE44 2800A527 */   addiu     $a1, $sp, 0x28
     /* 3FCFC8 004FCE48 03004014 */  bnez       $v0, .L004FCE58
     /* 3FCFCC 004FCE4C 8200023C */   lui       $v0, %hi(D_008250B0)

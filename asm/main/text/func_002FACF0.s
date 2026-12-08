@@ -190,7 +190,7 @@ glabel func_002FACF0
     /* 1FB11C 002FAF9C 8344023C */  lui        $v0, (0x4483C000 >> 16)
     /* 1FB120 002FAFA0 00C04234 */  ori        $v0, $v0, (0x4483C000 & 0xFFFF)
     /* 1FB124 002FAFA4 00708244 */  mtc1       $v0, $f14
-    /* 1FB128 002FAFA8 003C040C */  jal        func_0010F000
+    /* 1FB128 002FAFA8 003C040C */  jal        SetTranslateOnly__7CMatrixFfff
     /* 1FB12C 002FAFAC 2D200002 */   daddu     $a0, $s0, $zero
   .L002FAFB0:
     /* 1FB130 002FAFB0 1000BFDF */  ld         $ra, 0x10($sp)

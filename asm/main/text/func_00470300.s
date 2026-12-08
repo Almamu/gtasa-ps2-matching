@@ -52,19 +52,19 @@ glabel func_00470300
     /* 37051C 0047039C 0C00648E */  lw         $a0, 0xC($s3)
     /* 370520 004703A0 03008010 */  beqz       $a0, .L004703B0
     /* 370524 004703A4 0C006526 */   addiu     $a1, $s3, 0xC
-    /* 370528 004703A8 74AE0B0C */  jal        func_002EB9D0
+    /* 370528 004703A8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 37052C 004703AC 00000000 */   nop
   .L004703B0:
     /* 370530 004703B0 1000648E */  lw         $a0, 0x10($s3)
     /* 370534 004703B4 03008010 */  beqz       $a0, .L004703C4
     /* 370538 004703B8 10006526 */   addiu     $a1, $s3, 0x10
-    /* 37053C 004703BC 74AE0B0C */  jal        func_002EB9D0
+    /* 37053C 004703BC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 370540 004703C0 00000000 */   nop
   .L004703C4:
     /* 370544 004703C4 1400648E */  lw         $a0, 0x14($s3)
     /* 370548 004703C8 04008010 */  beqz       $a0, .L004703DC
     /* 37054C 004703CC 2D106002 */   daddu     $v0, $s3, $zero
-    /* 370550 004703D0 74AE0B0C */  jal        func_002EB9D0
+    /* 370550 004703D0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 370554 004703D4 14006526 */   addiu     $a1, $s3, 0x14
     /* 370558 004703D8 2D106002 */  daddu      $v0, $s3, $zero
   .L004703DC:

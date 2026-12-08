@@ -55,7 +55,7 @@ glabel func_003ED8B0
     /* 2EDAD8 003ED958 2D20A002 */  daddu      $a0, $s5, $zero
     /* 2EDADC 003ED95C C47B0F0C */  jal        func_003DEF10
     /* 2EDAE0 003ED960 2D300000 */   daddu     $a2, $zero, $zero
-    /* 2EDAE4 003ED964 D07E0F0C */  jal        func_003DFB40
+    /* 2EDAE4 003ED964 D07E0F0C */  jal        WillRespond__22CEventEditableResponseCFv
     /* 2EDAE8 003ED968 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2EDAEC 003ED96C 0E004014 */  bnez       $v0, .L003ED9A8
     /* 2EDAF0 003ED970 00000000 */   nop
@@ -145,7 +145,7 @@ glabel func_003ED8B0
     /* 2EDC20 003EDAA0 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2EDC24 003EDAA4 2D202002 */  daddu      $a0, $s1, $zero
     /* 2EDC28 003EDAA8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2EDC2C 003EDAAC 1C0D120C */  jal        func_00483470
+    /* 2EDC2C 003EDAAC 1C0D120C */  jal        RecordEventForScript__16CPedIntelligenceFii
     /* 2EDC30 003EDAB0 2D304000 */   daddu     $a2, $v0, $zero
     /* 2EDC34 003EDAB4 00000000 */  nop
   .L003EDAB8:

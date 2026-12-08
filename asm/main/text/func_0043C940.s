@@ -80,7 +80,7 @@ glabel func_0043C940
     /* 33CBC0 0043CA40 84000010 */  b          .L0043CC54
     /* 33CBC4 0043CA44 00000000 */   nop
   .L0043CA48:
-    /* 33CBC8 0043CA48 1073060C */  jal        func_0019CC40
+    /* 33CBC8 0043CA48 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33CBCC 0043CA4C 00000000 */   nop
     /* 33CBD0 0043CA50 09004014 */  bnez       $v0, .L0043CA78
     /* 33CBD4 0043CA54 2D200002 */   daddu     $a0, $s0, $zero
@@ -94,7 +94,7 @@ glabel func_0043C940
   .L0043CA74:
     /* 33CBF4 0043CA74 2D200002 */  daddu      $a0, $s0, $zero
   .L0043CA78:
-    /* 33CBF8 0043CA78 1073060C */  jal        func_0019CC40
+    /* 33CBF8 0043CA78 1073060C */  jal        IsPlayer__4CPedCFv
     /* 33CBFC 0043CA7C 00000000 */   nop
     /* 33CC00 0043CA80 06004010 */  beqz       $v0, .L0043CA9C
     /* 33CC04 0043CA84 00000000 */   nop
@@ -142,7 +142,7 @@ glabel func_0043C940
   .L0043CB20:
     /* 33CCA0 0043CB20 1F006010 */  beqz       $v1, .L0043CBA0
     /* 33CCA4 0043CB24 00000000 */   nop
-    /* 33CCA8 0043CB28 D240150C */  jal        func_00550348
+    /* 33CCA8 0043CB28 D240150C */  jal        rand
     /* 33CCAC 0043CB2C 00000000 */   nop
     /* 33CCB0 0043CB30 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 33CCB4 0043CB34 01024128 */  slti       $at, $v0, 0x201
@@ -187,9 +187,9 @@ glabel func_0043C940
     /* 33CD44 0043CBC4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 33CD48 0043CBC8 C9000624 */   addiu     $a2, $zero, 0xC9
     /* 33CD4C 0043CBCC 0C0022AE */  sw         $v0, 0xC($s1)
-    /* 33CD50 0043CBD0 4400053C */  lui        $a1, %hi(func_0043CCB0)
+    /* 33CD50 0043CBD0 4400053C */  lui        $a1, %hi(FinishAnimBikeHitCB__21CTaskSimpleBikeJackedFP21CAnimBlendAssociationPv)
     /* 33CD54 0043CBD4 0C00248E */  lw         $a0, 0xC($s1)
-    /* 33CD58 0043CBD8 B0CCA524 */  addiu      $a1, $a1, %lo(func_0043CCB0)
+    /* 33CD58 0043CBD8 B0CCA524 */  addiu      $a1, $a1, %lo(FinishAnimBikeHitCB__21CTaskSimpleBikeJackedFP21CAnimBlendAssociationPv)
     /* 33CD5C 0043CBDC D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 33CD60 0043CBE0 2D302002 */   daddu     $a2, $s1, $zero
     /* 33CD64 0043CBE4 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -206,7 +206,7 @@ glabel func_0043C940
     /* 33CD8C 0043CC0C 2800228E */  lw         $v0, 0x28($s1)
     /* 33CD90 0043CC10 10004014 */  bnez       $v0, .L0043CC54
     /* 33CD94 0043CC14 2D100000 */   daddu     $v0, $zero, $zero
-    /* 33CD98 0043CC18 C005040C */  jal        func_00101700
+    /* 33CD98 0043CC18 C005040C */  jal        __nw__FUi
     /* 33CD9C 0043CC1C 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 33CDA0 0043CC20 0A004010 */  beqz       $v0, .L0043CC4C
     /* 33CDA4 0043CC24 00000000 */   nop

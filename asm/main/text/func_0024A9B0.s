@@ -40,12 +40,12 @@ glabel func_0024A9B0
     /* 14AB94 0024AA14 01001064 */   daddiu    $s0, $zero, 0x1
   .L0024AA18:
     /* 14AB98 0024AA18 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 14AB9C 0024AA1C F47E110C */  jal        func_0045FBD0
+    /* 14AB9C 0024AA1C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 14ABA0 0024AA20 04004424 */   addiu     $a0, $v0, 0x4
     /* 14ABA4 0024AA24 0C004010 */  beqz       $v0, .L0024AA58
     /* 14ABA8 0024AA28 00000000 */   nop
     /* 14ABAC 0024AA2C B404428E */  lw         $v0, 0x4B4($s2)
-    /* 14ABB0 0024AA30 F47E110C */  jal        func_0045FBD0
+    /* 14ABB0 0024AA30 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 14ABB4 0024AA34 04004424 */   addiu     $a0, $v0, 0x4
     /* 14ABB8 0024AA38 0000598C */  lw         $t9, 0x0($v0)
     /* 14ABBC 0024AA3C 1800398F */  lw         $t9, 0x18($t9)

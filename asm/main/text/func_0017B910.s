@@ -35,8 +35,8 @@ glabel func_0017B910
     /* 7BAE0 0017B960 00000000 */   nop
   .L0017B964:
     /* 7BAE4 0017B964 22008484 */  lh         $a0, 0x22($a0)
-    /* 7BAE8 0017B968 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 7BAEC 0017B96C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 7BAE8 0017B968 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 7BAEC 0017B96C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 7BAF0 0017B970 05000224 */  addiu      $v0, $zero, 0x5
     /* 7BAF4 0017B974 80200400 */  sll        $a0, $a0, 2
     /* 7BAF8 0017B978 21186400 */  addu       $v1, $v1, $a0

@@ -10,7 +10,7 @@
 nonmatching func_002CBED0, 0x3E0
 
 glabel func_002CBED0
-    /* 1CC050 002CBED0 EC14858F */  lw         $a1, %gp_rel(D_0066C6DC)($gp)
+    /* 1CC050 002CBED0 EC14858F */  lw         $a1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CC054 002CBED4 0400A014 */  bnez       $a1, .L002CBEE8
     /* 1CC058 002CBED8 2D100000 */   daddu     $v0, $zero, $zero
     /* 1CC05C 002CBEDC F2000010 */  b          .L002CC2A8
@@ -191,13 +191,13 @@ glabel func_002CBED0
     /* 1CC2A0 002CC120 61000010 */  b          .L002CC2A8
     /* 1CC2A4 002CC124 00000000 */   nop
   .L002CC128:
-    /* 1CC2A8 002CC128 E0148B8F */  lw         $t3, %gp_rel(D_0066C6D0)($gp)
-    /* 1CC2AC 002CC12C 86000A3C */  lui        $t2, %hi(D_0085C6F0)
+    /* 1CC2A8 002CC128 E0148B8F */  lw         $t3, %gp_rel(m_nCurrentTimeIndex__9CPopCycle)($gp)
+    /* 1CC2AC 002CC12C 86000A3C */  lui        $t2, %hi(m_nPercTypeGroup__9CPopCycle)
     /* 1CC2B0 002CC130 6A00033C */  lui        $v1, %hi(D_006A20F0)
-    /* 1CC2B4 002CC134 E414898F */  lw         $t1, %gp_rel(D_0066C6D4)($gp)
+    /* 1CC2B4 002CC134 E414898F */  lw         $t1, %gp_rel(m_nCurrentTimeOfWeek__9CPopCycle)($gp)
     /* 1CC2B8 002CC138 6A00023C */  lui        $v0, %hi(D_006A2790)
     /* 1CC2BC 002CC13C 0F00A790 */  lbu        $a3, 0xF($a1)
-    /* 1CC2C0 002CC140 F0C64A25 */  addiu      $t2, $t2, %lo(D_0085C6F0)
+    /* 1CC2C0 002CC140 F0C64A25 */  addiu      $t2, $t2, %lo(m_nPercTypeGroup__9CPopCycle)
     /* 1CC2C4 002CC144 2D300000 */  daddu      $a2, $zero, $zero
     /* 1CC2C8 002CC148 F0206324 */  addiu      $v1, $v1, %lo(D_006A20F0)
     /* 1CC2CC 002CC14C 90274224 */  addiu      $v0, $v0, %lo(D_006A2790)

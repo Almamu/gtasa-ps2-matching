@@ -144,22 +144,22 @@ glabel func_0024F5E0
     /* 14F950 0024F7D0 8000A427 */   addiu     $a0, $sp, 0x80
     /* 14F954 0024F7D4 CC33090C */  jal        func_0024CF30
     /* 14F958 0024F7D8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 14F95C 0024F7DC 003E040C */  jal        func_0010F800
+    /* 14F95C 0024F7DC 003E040C */  jal        Reorthogonalise__7CMatrixFv
     /* 14F960 0024F7E0 1400848E */   lw        $a0, 0x14($s4)
-    /* 14F964 0024F7E4 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14F964 0024F7E4 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 14F968 0024F7E8 FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 14F96C 0024F7EC 2A084100 */  slt        $at, $v0, $at
     /* 14F970 0024F7F0 05002010 */  beqz       $at, .L0024F808
     /* 14F974 0024F7F4 00000000 */   nop
     /* 14F978 0024F7F8 01004224 */  addiu      $v0, $v0, 0x1
     /* 14F97C 0024F7FC 06000010 */  b          .L0024F818
-    /* 14F980 0024F800 BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14F980 0024F800 BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 14F984 0024F804 00000000 */  nop
   .L0024F808:
-    /* 14F988 0024F808 F4100A0C */  jal        func_002843D0
+    /* 14F988 0024F808 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 14F98C 0024F80C 00000000 */   nop
     /* 14F990 0024F810 01000224 */  addiu      $v0, $zero, 0x1
-    /* 14F994 0024F814 BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14F994 0024F814 BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L0024F818:
     /* 14F998 0024F818 36008392 */  lbu        $v1, 0x36($s4)
     /* 14F99C 0024F81C 02000224 */  addiu      $v0, $zero, 0x2
@@ -183,7 +183,7 @@ glabel func_0024F5E0
     /* 14F9E0 0024F860 43080246 */  div.s      $f1, $f1, $f2
     /* 14F9E4 0024F864 00000000 */  nop
     /* 14F9E8 0024F868 00000000 */  nop
-    /* 14F9EC 0024F86C 0EEC140C */  jal        func_0053B038
+    /* 14F9EC 0024F86C 0EEC140C */  jal        floorf
     /* 14F9F0 0024F870 00030146 */   add.s     $f12, $f0, $f1
     /* 14F9F4 0024F874 CC00A1C7 */  lwc1       $f1, 0xCC($sp)
     /* 14F9F8 0024F878 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -195,7 +195,7 @@ glabel func_0024F5E0
     /* 14FA10 0024F890 00008244 */  mtc1       $v0, $f0
     /* 14FA14 0024F894 00000000 */  nop
     /* 14FA18 0024F898 00000000 */  nop
-    /* 14FA1C 0024F89C 0EEC140C */  jal        func_0053B038
+    /* 14FA1C 0024F89C 0EEC140C */  jal        floorf
     /* 14FA20 0024F8A0 00030146 */   add.s     $f12, $f0, $f1
     /* 14FA24 0024F8A4 C800A1C7 */  lwc1       $f1, 0xC8($sp)
     /* 14FA28 0024F8A8 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -207,7 +207,7 @@ glabel func_0024F5E0
     /* 14FA40 0024F8C0 00008244 */  mtc1       $v0, $f0
     /* 14FA44 0024F8C4 00000000 */  nop
     /* 14FA48 0024F8C8 00000000 */  nop
-    /* 14FA4C 0024F8CC 0EEC140C */  jal        func_0053B038
+    /* 14FA4C 0024F8CC 0EEC140C */  jal        floorf
     /* 14FA50 0024F8D0 00030146 */   add.s     $f12, $f0, $f1
     /* 14FA54 0024F8D4 C400A1C7 */  lwc1       $f1, 0xC4($sp)
     /* 14FA58 0024F8D8 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -219,7 +219,7 @@ glabel func_0024F5E0
     /* 14FA70 0024F8F0 00008244 */  mtc1       $v0, $f0
     /* 14FA74 0024F8F4 00000000 */  nop
     /* 14FA78 0024F8F8 00000000 */  nop
-    /* 14FA7C 0024F8FC 0EEC140C */  jal        func_0053B038
+    /* 14FA7C 0024F8FC 0EEC140C */  jal        floorf
     /* 14FA80 0024F900 00030146 */   add.s     $f12, $f0, $f1
     /* 14FA84 0024F904 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 14FA88 0024F908 00001644 */  mfc1       $s6, $f0
@@ -264,19 +264,19 @@ glabel func_0024F5E0
     /* 14FB10 0024F990 6B006214 */  bne        $v1, $v0, .L0024FB40
     /* 14FB14 0024F994 00000000 */   nop
   .L0024F998:
-    /* 14FB18 0024F998 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14FB18 0024F998 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 14FB1C 0024F99C FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 14FB20 0024F9A0 2A084100 */  slt        $at, $v0, $at
     /* 14FB24 0024F9A4 04002010 */  beqz       $at, .L0024F9B8
     /* 14FB28 0024F9A8 00000000 */   nop
     /* 14FB2C 0024F9AC 01004224 */  addiu      $v0, $v0, 0x1
     /* 14FB30 0024F9B0 05000010 */  b          .L0024F9C8
-    /* 14FB34 0024F9B4 BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14FB34 0024F9B4 BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L0024F9B8:
-    /* 14FB38 0024F9B8 F4100A0C */  jal        func_002843D0
+    /* 14FB38 0024F9B8 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 14FB3C 0024F9BC 00000000 */   nop
     /* 14FB40 0024F9C0 01000224 */  addiu      $v0, $zero, 0x1
-    /* 14FB44 0024F9C4 BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 14FB44 0024F9C4 BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L0024F9C8:
     /* 14FB48 0024F9C8 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 14FB4C 0024F9CC C000A1C7 */  lwc1       $f1, 0xC0($sp)
@@ -288,7 +288,7 @@ glabel func_0024F5E0
     /* 14FB64 0024F9E4 43080246 */  div.s      $f1, $f1, $f2
     /* 14FB68 0024F9E8 00000000 */  nop
     /* 14FB6C 0024F9EC 00000000 */  nop
-    /* 14FB70 0024F9F0 0EEC140C */  jal        func_0053B038
+    /* 14FB70 0024F9F0 0EEC140C */  jal        floorf
     /* 14FB74 0024F9F4 00030146 */   add.s     $f12, $f0, $f1
     /* 14FB78 0024F9F8 CC00A1C7 */  lwc1       $f1, 0xCC($sp)
     /* 14FB7C 0024F9FC 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -300,7 +300,7 @@ glabel func_0024F5E0
     /* 14FB94 0024FA14 00008244 */  mtc1       $v0, $f0
     /* 14FB98 0024FA18 00000000 */  nop
     /* 14FB9C 0024FA1C 00000000 */  nop
-    /* 14FBA0 0024FA20 0EEC140C */  jal        func_0053B038
+    /* 14FBA0 0024FA20 0EEC140C */  jal        floorf
     /* 14FBA4 0024FA24 00030146 */   add.s     $f12, $f0, $f1
     /* 14FBA8 0024FA28 C800A1C7 */  lwc1       $f1, 0xC8($sp)
     /* 14FBAC 0024FA2C 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -312,7 +312,7 @@ glabel func_0024F5E0
     /* 14FBC4 0024FA44 00008244 */  mtc1       $v0, $f0
     /* 14FBC8 0024FA48 00000000 */  nop
     /* 14FBCC 0024FA4C 00000000 */  nop
-    /* 14FBD0 0024FA50 0EEC140C */  jal        func_0053B038
+    /* 14FBD0 0024FA50 0EEC140C */  jal        floorf
     /* 14FBD4 0024FA54 00030146 */   add.s     $f12, $f0, $f1
     /* 14FBD8 0024FA58 C400A1C7 */  lwc1       $f1, 0xC4($sp)
     /* 14FBDC 0024FA5C 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -324,7 +324,7 @@ glabel func_0024F5E0
     /* 14FBF4 0024FA74 00008244 */  mtc1       $v0, $f0
     /* 14FBF8 0024FA78 00000000 */  nop
     /* 14FBFC 0024FA7C 00000000 */  nop
-    /* 14FC00 0024FA80 0EEC140C */  jal        func_0053B038
+    /* 14FC00 0024FA80 0EEC140C */  jal        floorf
     /* 14FC04 0024FA84 00030146 */   add.s     $f12, $f0, $f1
     /* 14FC08 0024FA88 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 14FC0C 0024FA8C 00001644 */  mfc1       $s6, $f0
@@ -351,7 +351,7 @@ glabel func_0024F5E0
     /* 14FC54 0024FAD4 7C3B040C */  jal        func_0010EDF0
     /* 14FC58 0024FAD8 8000A527 */   addiu     $a1, $sp, 0x80
     /* 14FC5C 0024FADC 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 14FC60 0024FAE0 E83A040C */  jal        func_0010EBA0
+    /* 14FC60 0024FAE0 E83A040C */  jal        __dt__7CMatrixFv
     /* 14FC64 0024FAE4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 14FC68 0024FAE8 3D000010 */  b          .L0024FBE0
     /* 14FC6C 0024FAEC 00000000 */   nop
@@ -373,7 +373,7 @@ glabel func_0024F5E0
     /* 14FCA0 0024FB20 7C3B040C */  jal        func_0010EDF0
     /* 14FCA4 0024FB24 8000A527 */   addiu     $a1, $sp, 0x80
     /* 14FCA8 0024FB28 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 14FCAC 0024FB2C E83A040C */  jal        func_0010EBA0
+    /* 14FCAC 0024FB2C E83A040C */  jal        __dt__7CMatrixFv
     /* 14FCB0 0024FB30 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 14FCB4 0024FB34 2A000010 */  b          .L0024FBE0
     /* 14FCB8 0024FB38 00000000 */   nop
@@ -417,7 +417,7 @@ glabel func_0024F5E0
     /* 14FD4C 0024FBCC EC2F090C */  jal        func_0024BFB0
     /* 14FD50 0024FBD0 D40080E6 */   swc1      $f0, 0xD4($s4)
     /* 14FD54 0024FBD4 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 14FD58 0024FBD8 E83A040C */  jal        func_0010EBA0
+    /* 14FD58 0024FBD8 E83A040C */  jal        __dt__7CMatrixFv
     /* 14FD5C 0024FBDC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0024FBE0:
     /* 14FD60 0024FBE0 7000BFDF */  ld         $ra, 0x70($sp)

@@ -729,7 +729,7 @@ glabel func_004BA3E0
     /* 3BAFDC 004BAE5C 00000000 */  nop
   .L004BAE60:
     /* 3BAFE0 004BAE60 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 3BAFE4 004BAE64 E83A040C */  jal        func_0010EBA0
+    /* 3BAFE4 004BAE64 E83A040C */  jal        __dt__7CMatrixFv
     /* 3BAFE8 004BAE68 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3BAFEC 004BAE6C 00000000 */  nop
   .L004BAE70:

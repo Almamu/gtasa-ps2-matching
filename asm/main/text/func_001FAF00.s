@@ -54,8 +54,8 @@ glabel func_001FAF00
     /* FB118 001FAF98 05000010 */  b          .L001FAFB0
     /* FB11C 001FAF9C 140042AE */   sw        $v0, 0x14($s2)
   .L001FAFA0:
-    /* FB120 001FAFA0 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* FB124 001FAFA4 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* FB120 001FAFA0 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* FB124 001FAFA4 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* FB128 001FAFA8 21104300 */  addu       $v0, $v0, $v1
     /* FB12C 001FAFAC 140042AE */  sw         $v0, 0x14($s2)
   .L001FAFB0:
@@ -1103,8 +1103,8 @@ glabel func_001FAF00
     /* FC020 001FBEA0 05000010 */  b          .L001FBEB8
     /* FC024 001FBEA4 140042AE */   sw        $v0, 0x14($s2)
   .L001FBEA8:
-    /* FC028 001FBEA8 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* FC02C 001FBEAC F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* FC028 001FBEA8 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* FC02C 001FBEAC F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* FC030 001FBEB0 21104300 */  addu       $v0, $v0, $v1
     /* FC034 001FBEB4 140042AE */  sw         $v0, 0x14($s2)
   .L001FBEB8:
@@ -1177,10 +1177,10 @@ glabel func_001FAF00
     /* FC118 001FBF98 040062AC */  sw         $v0, 0x4($v1)
     /* FC11C 001FBF9C 00000000 */  nop
   .L001FBFA0:
-    /* FC120 001FBFA0 88E1070C */  jal        func_001F8620
+    /* FC120 001FBFA0 88E1070C */  jal        Init__14CRunningScriptFv
     /* FC124 001FBFA4 2D200002 */   daddu     $a0, $s0, $zero
-    /* FC128 001FBFA8 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* FC12C 001FBFAC F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* FC128 001FBFA8 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* FC12C 001FBFAC F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* FC130 001FBFB0 21105100 */  addu       $v0, $v0, $s1
     /* FC134 001FBFB4 140002AE */  sw         $v0, 0x14($s0)
     /* FC138 001FBFB8 1804828F */  lw         $v0, %gp_rel(D_0066B608)($gp)
@@ -1220,8 +1220,8 @@ glabel func_001FAF00
     /* FC1B8 001FC038 140042AE */   sw        $v0, 0x14($s2)
     /* FC1BC 001FC03C 00000000 */  nop
   .L001FC040:
-    /* FC1C0 001FC040 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* FC1C4 001FC044 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* FC1C0 001FC040 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* FC1C4 001FC044 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* FC1C8 001FC048 21104300 */  addu       $v0, $v0, $v1
     /* FC1CC 001FC04C 140042AE */  sw         $v0, 0x14($s2)
   .L001FC050:
@@ -1287,7 +1287,7 @@ glabel func_001FAF00
     /* FC2AC 001FC12C 36A00046 */  c.le.s     $f20, $f0
     /* FC2B0 001FC130 05000045 */  bc1f       .L001FC148
     /* FC2B4 001FC134 06B30046 */   mov.s     $f12, $f22
-    /* FC2B8 001FC138 AC1A0A0C */  jal        func_00286AB0
+    /* FC2B8 001FC138 AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* FC2BC 001FC13C 46AB0046 */   mov.s     $f13, $f21
     /* FC2C0 001FC140 06050046 */  mov.s      $f20, $f0
     /* FC2C4 001FC144 00000000 */  nop

@@ -130,7 +130,7 @@ glabel func_0024C8B0
     /* 14CBF0 0024CA70 01000346 */  sub.s      $f0, $f0, $f3
     /* 14CBF4 0024CA74 3000A2E7 */  swc1       $f2, 0x30($sp)
     /* 14CBF8 0024CA78 3400A1E7 */  swc1       $f1, 0x34($sp)
-    /* 14CBFC 0024CA7C 1840040C */  jal        func_00110060
+    /* 14CBFC 0024CA7C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 14CC00 0024CA80 3800A0E7 */   swc1      $f0, 0x38($sp)
     /* 14CC04 0024CA84 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 14CC08 0024CA88 00188344 */  mtc1       $v1, $f3

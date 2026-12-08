@@ -50,9 +50,9 @@ glabel func_002DC1F0
     /* 1DC3F4 002DC274 12006210 */  beq        $v1, $v0, .L002DC2C0
     /* 1DC3F8 002DC278 00000000 */   nop
     /* 1DC3FC 002DC27C 00000000 */  nop
-    /* 1DC400 002DC280 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 1DC400 002DC280 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1DC404 002DC284 80180300 */  sll        $v1, $v1, 2
-    /* 1DC408 002DC288 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 1DC408 002DC288 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1DC40C 002DC28C 21104300 */  addu       $v0, $v0, $v1
     /* 1DC410 002DC290 0000508C */  lw         $s0, 0x0($v0)
     /* 1DC414 002DC294 0000198E */  lw         $t9, 0x0($s0)

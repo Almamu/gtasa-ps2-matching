@@ -350,7 +350,7 @@ glabel func_00562150
     /* 4627B8 00562638 3C940300 */  dsll32     $s2, $v1, 16
     /* 4627BC 0056263C 3F941200 */  dsra32     $s2, $s2, 16
     /* 4627C0 00562640 2D200000 */  daddu      $a0, $zero, $zero
-    /* 4627C4 00562644 2C65150C */  jal        func_005594B0
+    /* 4627C4 00562644 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 4627C8 00562648 23285102 */   subu      $a1, $s2, $s1
     /* 4627CC 0056264C 3C240200 */  dsll32     $a0, $v0, 16
     /* 4627D0 00562650 01004226 */  addiu      $v0, $s2, 0x1

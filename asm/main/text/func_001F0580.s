@@ -11,11 +11,11 @@ nonmatching func_001F0580, 0xF4
 
 glabel func_001F0580
     /* F0700 001F0580 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* F0704 001F0584 6B00033C */  lui        $v1, %hi(D_006AA510)
+    /* F0704 001F0584 6B00033C */  lui        $v1, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F0708 001F0588 2000BFFF */  sd         $ra, 0x20($sp)
     /* F070C 001F058C 80480400 */  sll        $t1, $a0, 2
     /* F0710 001F0590 1000B17F */  sq         $s1, 0x10($sp)
-    /* F0714 001F0594 10A56324 */  addiu      $v1, $v1, %lo(D_006AA510)
+    /* F0714 001F0594 10A56324 */  addiu      $v1, $v1, %lo(pVehicleForPlayback__17CVehicleRecording)
     /* F0718 001F0598 0000B07F */  sq         $s0, 0x0($sp)
     /* F071C 001F059C 21406900 */  addu       $t0, $v1, $t1
     /* F0720 001F05A0 0000068D */  lw         $a2, 0x0($t0)
@@ -31,16 +31,16 @@ glabel func_001F0580
     /* F0748 001F05C8 25186500 */  or         $v1, $v1, $a1
     /* F074C 001F05CC 4000E3A0 */  sb         $v1, 0x40($a3)
   .L001F05D0:
-    /* F0750 001F05D0 6B00053C */  lui        $a1, %hi(D_006AA550)
-    /* F0754 001F05D4 50A5A524 */  addiu      $a1, $a1, %lo(D_006AA550)
+    /* F0750 001F05D0 6B00053C */  lui        $a1, %hi(pPlaybackBuffer__17CVehicleRecording)
+    /* F0754 001F05D4 50A5A524 */  addiu      $a1, $a1, %lo(pPlaybackBuffer__17CVehicleRecording)
     /* F0758 001F05D8 6B00033C */  lui        $v1, %hi(D_006AA5D0)
     /* F075C 001F05DC D0A56324 */  addiu      $v1, $v1, %lo(D_006AA5D0)
     /* F0760 001F05E0 2130A900 */  addu       $a2, $a1, $t1
     /* F0764 001F05E4 21286900 */  addu       $a1, $v1, $t1
     /* F0768 001F05E8 000000AD */  sw         $zero, 0x0($t0)
-    /* F076C 001F05EC 6B00033C */  lui        $v1, %hi(D_006AA690)
+    /* F076C 001F05EC 6B00033C */  lui        $v1, %hi(bPlaybackGoingOn__17CVehicleRecording)
     /* F0770 001F05F0 0000C0AC */  sw         $zero, 0x0($a2)
-    /* F0774 001F05F4 90A66324 */  addiu      $v1, $v1, %lo(D_006AA690)
+    /* F0774 001F05F4 90A66324 */  addiu      $v1, $v1, %lo(bPlaybackGoingOn__17CVehicleRecording)
     /* F0778 001F05F8 0000A0AC */  sw         $zero, 0x0($a1)
     /* F077C 001F05FC 21186400 */  addu       $v1, $v1, $a0
     /* F0780 001F0600 000060A0 */  sb         $zero, 0x0($v1)
@@ -61,7 +61,7 @@ glabel func_001F0580
     /* F07BC 001F063C 6B00023C */  lui        $v0, %hi(D_006AA714)
     /* F07C0 001F0640 14A74224 */  addiu      $v0, $v0, %lo(D_006AA714)
     /* F07C4 001F0644 21884400 */  addu       $s1, $v0, $a0
-    /* F07C8 001F0648 E001040C */  jal        func_00100780
+    /* F07C8 001F0648 E001040C */  jal        Free__10CMemoryMgrFPv
     /* F07CC 001F064C 0000248E */   lw        $a0, 0x0($s1)
     /* F07D0 001F0650 F54B0426 */  addiu      $a0, $s0, 0x4BF5
     /* F07D4 001F0654 4C060B0C */  jal        func_002C1930

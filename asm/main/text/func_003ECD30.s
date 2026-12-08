@@ -34,7 +34,7 @@ glabel func_003ECD30
   .L003ECD84:
     /* 2ECF04 003ECD84 04003026 */  addiu      $s0, $s1, 0x4
   .L003ECD88:
-    /* 2ECF08 003ECD88 5C90090C */  jal        func_00264170
+    /* 2ECF08 003ECD88 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2ECF0C 003ECD8C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2ECF10 003ECD90 6804278E */  lw         $a3, 0x468($s1)
     /* 2ECF14 003ECD94 2D300002 */  daddu      $a2, $s0, $zero
@@ -54,7 +54,7 @@ glabel func_003ECD30
   .L003ECDC8:
     /* 2ECF48 003ECDC8 04003026 */  addiu      $s0, $s1, 0x4
   .L003ECDCC:
-    /* 2ECF4C 003ECDCC 5C90090C */  jal        func_00264170
+    /* 2ECF4C 003ECDCC 5C90090C */  jal        FindPlayerWanted__Fi
     /* 2ECF50 003ECDD0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2ECF54 003ECDD4 6804278E */  lw         $a3, 0x468($s1)
     /* 2ECF58 003ECDD8 2D300002 */  daddu      $a2, $s0, $zero

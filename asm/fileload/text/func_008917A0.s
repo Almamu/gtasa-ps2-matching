@@ -48,7 +48,7 @@ glabel func_008917A0
     /* 3EAC 0089182C D400A827 */  addiu      $t0, $sp, 0xD4
     /* 3EB0 00891830 D000A927 */  addiu      $t1, $sp, 0xD0
     /* 3EB4 00891834 CC00AA27 */  addiu      $t2, $sp, 0xCC
-    /* 3EB8 00891838 2A44150C */  jal        func_005510A8
+    /* 3EB8 00891838 2A44150C */  jal        sscanf
     /* 3EBC 0089183C C800AB27 */   addiu     $t3, $sp, 0xC8
     /* 3EC0 00891840 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3EC4 00891844 1048150C */  jal        func_00552040

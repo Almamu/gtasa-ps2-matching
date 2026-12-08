@@ -33,7 +33,7 @@ glabel func_003DEB00
     /* 2DECCC 003DEB4C 2D884000 */  daddu      $s1, $v0, $zero
     /* 2DECD0 003DEB50 19002012 */  beqz       $s1, .L003DEBB8
     /* 2DECD4 003DEB54 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2DECD8 003DEB58 0858120C */  jal        func_00496020
+    /* 2DECD8 003DEB58 0858120C */  jal        GetGroupId__10CPedGroupsFP9CPedGroup
     /* 2DECDC 003DEB5C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DECE0 003DEB60 14004004 */  bltz       $v0, .L003DEBB4
     /* 2DECE4 003DEB64 98138327 */   addiu     $v1, $gp, %gp_rel(D_0066C588)

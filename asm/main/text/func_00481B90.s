@@ -85,7 +85,7 @@ glabel func_00481B90
     /* 381E1C 00481C9C 00000000 */  nop
   .L00481CA0:
     /* 381E20 00481CA0 0000058E */  lw         $a1, 0x0($s0)
-    /* 381E24 00481CA4 E416100C */  jal        func_00405B90
+    /* 381E24 00481CA4 E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed
     /* 381E28 00481CA8 2D204000 */   daddu     $a0, $v0, $zero
     /* 381E2C 00481CAC 00000000 */  nop
   .L00481CB0:

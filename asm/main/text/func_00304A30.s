@@ -13,7 +13,7 @@ glabel func_00304A30
     /* 204BB0 00304A30 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 204BB4 00304A34 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 204BB8 00304A38 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 204BBC 00304A3C 4C90090C */  jal        func_00264130
+    /* 204BBC 00304A3C 4C90090C */  jal        FindPlayerPed__Fi
     /* 204BC0 00304A40 0000B07F */   sq        $s0, 0x0($sp)
     /* 204BC4 00304A44 2D804000 */  daddu      $s0, $v0, $zero
     /* 204BC8 00304A48 5404130C */  jal        func_004C1150

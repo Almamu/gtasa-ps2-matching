@@ -11,11 +11,11 @@ nonmatching func_0029F7D0, 0x1DC
 
 glabel func_0029F7D0
     /* 19F950 0029F7D0 40FFBD27 */  addiu      $sp, $sp, -0xC0
-    /* 19F954 0029F7D4 7C00023C */  lui        $v0, %hi(D_007C1290)
+    /* 19F954 0029F7D4 7C00023C */  lui        $v0, %hi(m_aFireStatus__13CCreepingFire)
     /* 19F958 0029F7D8 6000BFFF */  sd         $ra, 0x60($sp)
     /* 19F95C 0029F7DC B000A327 */  addiu      $v1, $sp, 0xB0
     /* 19F960 0029F7E0 5000B47F */  sq         $s4, 0x50($sp)
-    /* 19F964 0029F7E4 90124224 */  addiu      $v0, $v0, %lo(D_007C1290)
+    /* 19F964 0029F7E4 90124224 */  addiu      $v0, $v0, %lo(m_aFireStatus__13CCreepingFire)
     /* 19F968 0029F7E8 4000B37F */  sq         $s3, 0x40($sp)
     /* 19F96C 0029F7EC 2DA0A000 */  daddu      $s4, $a1, $zero
     /* 19F970 0029F7F0 3000B27F */  sq         $s2, 0x30($sp)
@@ -85,7 +85,7 @@ glabel func_0029F7D0
     /* 19FA64 0029F8E4 0000A0FF */  sd         $zero, 0x0($sp)
     /* 19FA68 0029F8E8 0800A0FF */  sd         $zero, 0x8($sp)
     /* 19FA6C 0029F8EC 000000C6 */  lwc1       $f0, 0x0($s0)
-    /* 19FA70 0029F8F0 24080A0C */  jal        func_00282090
+    /* 19FA70 0029F8F0 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 19FA74 0029F8F4 01030C46 */   sub.s     $f12, $f0, $f12
     /* 19FA78 0029F8F8 23004010 */  beqz       $v0, .L0029F988
     /* 19FA7C 0029F8FC 00000000 */   nop

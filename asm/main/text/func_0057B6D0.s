@@ -187,9 +187,9 @@ glabel func_0057B6D0
     /* 47BADC 0057B95C 4800A2AF */  sw         $v0, 0x48($sp)
   jlabel .L0057B960
     /* 47BAE0 0057B960 04000224 */  addiu      $v0, $zero, 0x4
-    /* 47BAE4 0057B964 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 47BAE4 0057B964 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 47BAE8 0057B968 8600A2A7 */  sh         $v0, 0x86($sp)
-    /* 47BAEC 0057B96C 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 47BAEC 0057B96C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 47BAF0 0057B970 3000A527 */  addiu      $a1, $sp, 0x30
     /* 47BAF4 0057B974 4400B5E7 */  swc1       $f21, 0x44($sp)
     /* 47BAF8 0057B978 E0B0150C */  jal        func_0056C380

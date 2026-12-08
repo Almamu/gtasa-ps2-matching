@@ -23,7 +23,7 @@ glabel func_00141FC0
     /* 42168 00141FE8 B805248E */  lw         $a0, 0x5B8($s1)
     /* 4216C 00141FEC 04008010 */  beqz       $a0, .L00142000
     /* 42170 00141FF0 00000000 */   nop
-    /* 42174 00141FF4 3C560F0C */  jal        func_003D58F0
+    /* 42174 00141FF4 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 42178 00141FF8 00000000 */   nop
     /* 4217C 00141FFC B80520AE */  sw         $zero, 0x5B8($s1)
   .L00142000:

@@ -294,7 +294,7 @@ glabel func_0019C0D0
     /* 9C650 0019C4D0 01000224 */   addiu     $v0, $zero, 0x1
     /* 9C654 0019C4D4 000022A1 */  sb         $v0, 0x0($t1)
   .L0019C4D8:
-    /* 9C658 0019C4D8 1073060C */  jal        func_0019CC40
+    /* 9C658 0019C4D8 1073060C */  jal        IsPlayer__4CPedCFv
     /* 9C65C 0019C4DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 9C660 0019C4E0 0B004010 */  beqz       $v0, .L0019C510
     /* 9C664 0019C4E4 00000000 */   nop

@@ -11,7 +11,7 @@ nonmatching func_002BDF30, 0x8
 
 glabel func_002BDF30
     /* 1BE0B0 002BDF30 0800E003 */  jr         $ra
-    /* 1BE0B4 002BDF34 3C0C84A7 */   sh        $a0, %gp_rel(D_0066BE2C)($gp)
+    /* 1BE0B4 002BDF34 3C0C84A7 */   sh        $a0, %gp_rel(ForcedWeatherType__8CWeather)($gp)
 endlabel func_002BDF30
     /* 1BE0B8 002BDF38 00000000 */  nop
     /* 1BE0BC 002BDF3C 00000000 */  nop

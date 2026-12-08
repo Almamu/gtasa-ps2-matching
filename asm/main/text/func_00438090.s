@@ -29,9 +29,9 @@ glabel func_00438090
     /* 338250 004380D0 A4F20F0C */  jal        func_003FCA90
     /* 338254 004380D4 000082AE */   sw        $v0, 0x0($s4)
     /* 338258 004380D8 08004010 */  beqz       $v0, .L004380FC
-    /* 33825C 004380DC 6500013C */   lui       $at, %hi(D_006512F0)
+    /* 33825C 004380DC 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
     /* 338260 004380E0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 338264 004380E4 F0122CC4 */  lwc1       $f12, %lo(D_006512F0)($at)
+    /* 338264 004380E4 F0122CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__15CTaskSimpleGoTo)($at)
     /* 338268 004380E8 2D302002 */  daddu      $a2, $s1, $zero
     /* 33826C 004380EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 338270 004380F0 2D380000 */  daddu      $a3, $zero, $zero

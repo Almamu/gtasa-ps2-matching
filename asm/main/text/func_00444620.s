@@ -11,9 +11,9 @@ nonmatching func_00444620, 0x888
 
 glabel func_00444620
     /* 3447A0 00444620 00FFBD27 */  addiu      $sp, $sp, -0x100
-    /* 3447A4 00444624 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 3447A4 00444624 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3447A8 00444628 8000BFFF */  sd         $ra, 0x80($sp)
-    /* 3447AC 0044462C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3447AC 0044462C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3447B0 00444630 7000B67F */  sq         $s6, 0x70($sp)
     /* 3447B4 00444634 6000B57F */  sq         $s5, 0x60($sp)
     /* 3447B8 00444638 2DB08000 */  daddu      $s6, $a0, $zero

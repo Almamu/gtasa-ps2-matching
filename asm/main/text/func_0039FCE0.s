@@ -17,14 +17,14 @@ glabel func_0039FCE0
     /* 29FE70 0039FCF0 2000B27F */  sq         $s2, 0x20($sp)
     /* 29FE74 0039FCF4 1000B17F */  sq         $s1, 0x10($sp)
     /* 29FE78 0039FCF8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 29FE7C 0039FCFC F40C8393 */  lbu        $v1, %gp_rel(D_0066BEE4)($gp)
+    /* 29FE7C 0039FCFC F40C8393 */  lbu        $v1, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 29FE80 0039FD00 83006014 */  bnez       $v1, .L0039FF10
     /* 29FE84 0039FD04 2DA08000 */   daddu     $s4, $a0, $zero
-    /* 29FE88 0039FD08 4C90090C */  jal        func_00264130
+    /* 29FE88 0039FD08 4C90090C */  jal        FindPlayerPed__Fi
     /* 29FE8C 0039FD0C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 29FE90 0039FD10 05004010 */  beqz       $v0, .L0039FD28
     /* 29FE94 0039FD14 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 29FE98 0039FD18 4C90090C */  jal        func_00264130
+    /* 29FE98 0039FD18 4C90090C */  jal        FindPlayerPed__Fi
     /* 29FE9C 0039FD1C 00000000 */   nop
     /* 29FEA0 0039FD20 03000010 */  b          .L0039FD30
     /* 29FEA4 0039FD24 2F004490 */   lbu       $a0, 0x2F($v0)
@@ -35,7 +35,7 @@ glabel func_0039FCE0
     /* 29FEB0 0039FD30 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 29FEB4 0039FD34 76008314 */  bne        $a0, $v1, .L0039FF10
     /* 29FEB8 0039FD38 00000000 */   nop
-    /* 29FEBC 0039FD3C 4C90090C */  jal        func_00264130
+    /* 29FEBC 0039FD3C 4C90090C */  jal        FindPlayerPed__Fi
     /* 29FEC0 0039FD40 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 29FEC4 0039FD44 04004010 */  beqz       $v0, .L0039FD58
     /* 29FEC8 0039FD48 00000000 */   nop
@@ -51,10 +51,10 @@ glabel func_0039FCE0
     /* 29FEE8 0039FD68 0D006214 */  bne        $v1, $v0, .L0039FDA0
     /* 29FEEC 0039FD6C 00000000 */   nop
     /* 29FEF0 0039FD70 000080C6 */  lwc1       $f0, 0x0($s4)
-    /* 29FEF4 0039FD74 3A00063C */  lui        $a2, %hi(func_0039F780)
-    /* 29FEF8 0039FD78 2812848F */  lw         $a0, %gp_rel(D_0066C418)($gp)
+    /* 29FEF4 0039FD74 3A00063C */  lui        $a2, %hi(SetIfCollisionIsRequired__FRC9CVector2DPv)
+    /* 29FEF8 0039FD78 2812848F */  lw         $a0, %gp_rel(ms_pQuadTree__9CColStore)($gp)
     /* 29FEFC 0039FD7C 6800A527 */  addiu      $a1, $sp, 0x68
-    /* 29FF00 0039FD80 80F7C624 */  addiu      $a2, $a2, %lo(func_0039F780)
+    /* 29FF00 0039FD80 80F7C624 */  addiu      $a2, $a2, %lo(SetIfCollisionIsRequired__FRC9CVector2DPv)
     /* 29FF04 0039FD84 6800A0E7 */  swc1       $f0, 0x68($sp)
     /* 29FF08 0039FD88 040080C6 */  lwc1       $f0, 0x4($s4)
     /* 29FF0C 0039FD8C C469130C */  jal        func_004DA710
@@ -63,11 +63,11 @@ glabel func_0039FCE0
     /* 29FF18 0039FD98 00000000 */   nop
     /* 29FF1C 0039FD9C 00000000 */  nop
   .L0039FDA0:
-    /* 29FF20 0039FDA0 3A00063C */  lui        $a2, %hi(func_0039F810)
+    /* 29FF20 0039FDA0 3A00063C */  lui        $a2, %hi(SetIfCollisionIsRequiredReducedBB__FRC9CVector2DPv)
     /* 29FF24 0039FDA4 000080C6 */  lwc1       $f0, 0x0($s4)
-    /* 29FF28 0039FDA8 2812848F */  lw         $a0, %gp_rel(D_0066C418)($gp)
+    /* 29FF28 0039FDA8 2812848F */  lw         $a0, %gp_rel(ms_pQuadTree__9CColStore)($gp)
     /* 29FF2C 0039FDAC 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 29FF30 0039FDB0 10F8C624 */  addiu      $a2, $a2, %lo(func_0039F810)
+    /* 29FF30 0039FDB0 10F8C624 */  addiu      $a2, $a2, %lo(SetIfCollisionIsRequiredReducedBB__FRC9CVector2DPv)
     /* 29FF34 0039FDB4 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* 29FF38 0039FDB8 040080C6 */  lwc1       $f0, 0x4($s4)
     /* 29FF3C 0039FDBC C469130C */  jal        func_004DA710
@@ -79,7 +79,7 @@ glabel func_0039FCE0
     /* 29FF50 0039FDD0 2C001124 */  addiu      $s1, $zero, 0x2C
     /* 29FF54 0039FDD4 7C3D1026 */  addiu      $s0, $s0, %lo(D_007C3D7C)
   .L0039FDD8:
-    /* 29FF58 0039FDD8 2412848F */  lw         $a0, %gp_rel(D_0066C414)($gp)
+    /* 29FF58 0039FDD8 2412848F */  lw         $a0, %gp_rel(ms_pColPool__9CColStore)($gp)
     /* 29FF5C 0039FDDC 0400838C */  lw         $v1, 0x4($a0)
     /* 29FF60 0039FDE0 21187300 */  addu       $v1, $v1, $s3
     /* 29FF64 0039FDE4 00006390 */  lbu        $v1, 0x0($v1)

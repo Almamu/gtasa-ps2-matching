@@ -34,11 +34,11 @@ glabel func_0028EED0
     /* 18F0A0 0028EF20 00000000 */   nop
     /* 18F0A4 0028EF24 00000000 */  nop
   .L0028EF28:
-    /* 18F0A8 0028EF28 340C8487 */  lh         $a0, %gp_rel(D_0066BE24)($gp)
+    /* 18F0A8 0028EF28 340C8487 */  lh         $a0, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 18F0AC 0028EF2C 10000224 */  addiu      $v0, $zero, 0x10
     /* 18F0B0 0028EF30 09008210 */  beq        $a0, $v0, .L0028EF58
     /* 18F0B4 0028EF34 00000000 */   nop
-    /* 18F0B8 0028EF38 380C8387 */  lh         $v1, %gp_rel(D_0066BE28)($gp)
+    /* 18F0B8 0028EF38 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 18F0BC 0028EF3C 06006210 */  beq        $v1, $v0, .L0028EF58
     /* 18F0C0 0028EF40 00000000 */   nop
     /* 18F0C4 0028EF44 08000224 */  addiu      $v0, $zero, 0x8
@@ -88,7 +88,7 @@ glabel func_0028EED0
     /* 18F158 0028EFD8 F9FF8014 */  bnez       $a0, .L0028EFC0
     /* 18F15C 0028EFDC 00000000 */   nop
   .L0028EFE0:
-    /* 18F160 0028EFE0 D240150C */  jal        func_00550348
+    /* 18F160 0028EFE0 D240150C */  jal        rand
     /* 18F164 0028EFE4 00000000 */   nop
     /* 18F168 0028EFE8 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 18F16C 0028EFEC 00088344 */  mtc1       $v1, $f1
@@ -124,7 +124,7 @@ glabel func_0028EED0
     /* 18F1D8 0028F058 F9FF8014 */  bnez       $a0, .L0028F040
     /* 18F1DC 0028F05C 00000000 */   nop
   .L0028F060:
-    /* 18F1E0 0028F060 D240150C */  jal        func_00550348
+    /* 18F1E0 0028F060 D240150C */  jal        rand
     /* 18F1E4 0028F064 00000000 */   nop
     /* 18F1E8 0028F068 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 18F1EC 0028F06C 00088344 */  mtc1       $v1, $f1
@@ -160,7 +160,7 @@ glabel func_0028EED0
     /* 18F258 0028F0D8 F9FF8014 */  bnez       $a0, .L0028F0C0
     /* 18F25C 0028F0DC 00000000 */   nop
   .L0028F0E0:
-    /* 18F260 0028F0E0 D240150C */  jal        func_00550348
+    /* 18F260 0028F0E0 D240150C */  jal        rand
     /* 18F264 0028F0E4 00000000 */   nop
     /* 18F268 0028F0E8 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 18F26C 0028F0EC 00088344 */  mtc1       $v1, $f1
@@ -190,7 +190,7 @@ glabel func_0028EED0
     /* 18F2C8 0028F148 15000010 */  b          .L0028F1A0
     /* 18F2CC 0028F14C 0F005130 */   andi      $s1, $v0, 0xF
   .L0028F150:
-    /* 18F2D0 0028F150 D240150C */  jal        func_00550348
+    /* 18F2D0 0028F150 D240150C */  jal        rand
     /* 18F2D4 0028F154 00000000 */   nop
     /* 18F2D8 0028F158 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 18F2DC 0028F15C 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -215,7 +215,7 @@ glabel func_0028EED0
     /* 18F320 0028F1A0 2F000010 */  b          .L0028F260
     /* 18F324 0028F1A4 00000000 */   nop
   .L0028F1A8:
-    /* 18F328 0028F1A8 D240150C */  jal        func_00550348
+    /* 18F328 0028F1A8 D240150C */  jal        rand
     /* 18F32C 0028F1AC 00000000 */   nop
     /* 18F330 0028F1B0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 18F334 0028F1B4 8047033C */  lui        $v1, (0x47800000 >> 16)
@@ -242,7 +242,7 @@ glabel func_0028EED0
     /* 18F388 0028F208 2D804000 */  daddu      $s0, $v0, $zero
     /* 18F38C 0028F20C 14000012 */  beqz       $s0, .L0028F260
     /* 18F390 0028F210 00000000 */   nop
-    /* 18F394 0028F214 D240150C */  jal        func_00550348
+    /* 18F394 0028F214 D240150C */  jal        rand
     /* 18F398 0028F218 00000000 */   nop
     /* 18F39C 0028F21C FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 18F3A0 0028F220 00088344 */  mtc1       $v1, $f1

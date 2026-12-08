@@ -230,7 +230,7 @@ glabel func_0017B250
     /* 7B6E0 0017B560 6804448E */  lw         $a0, 0x468($s2)
     /* 7B6E4 0017B564 1C008010 */  beqz       $a0, .L0017B5D8
     /* 7B6E8 0017B568 01000324 */   addiu     $v1, $zero, 0x1
-    /* 7B6EC 0017B56C 1073060C */  jal        func_0019CC40
+    /* 7B6EC 0017B56C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 7B6F0 0017B570 00000000 */   nop
     /* 7B6F4 0017B574 17004010 */  beqz       $v0, .L0017B5D4
     /* 7B6F8 0017B578 00000000 */   nop

@@ -25,16 +25,16 @@ glabel func_003E5940
     /* 2E5AF0 003E5970 BD020524 */   addiu     $a1, $zero, 0x2BD
     /* 2E5AF4 003E5974 2D884000 */  daddu      $s1, $v0, $zero
     /* 2E5AF8 003E5978 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 2E5AFC 003E597C F47E110C */  jal        func_0045FBD0
+    /* 2E5AFC 003E597C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2E5B00 003E5980 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E5B04 003E5984 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2E5B08 003E5988 1073060C */  jal        func_0019CC40
+    /* 2E5B08 003E5988 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E5B0C 003E598C 2D204002 */   daddu     $a0, $s2, $zero
     /* 2E5B10 003E5990 0A004010 */  beqz       $v0, .L003E59BC
     /* 2E5B14 003E5994 2D204002 */   daddu     $a0, $s2, $zero
     /* 2E5B18 003E5998 07002016 */  bnez       $s1, .L003E59B8
     /* 2E5B1C 003E599C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2E5B20 003E59A0 88F20F0C */  jal        func_003FCA20
+    /* 2E5B20 003E59A0 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 2E5B24 003E59A4 00000000 */   nop
     /* 2E5B28 003E59A8 03004014 */  bnez       $v0, .L003E59B8
     /* 2E5B2C 003E59AC 00000000 */   nop
@@ -43,7 +43,7 @@ glabel func_003E5940
   .L003E59B8:
     /* 2E5B38 003E59B8 2D204002 */  daddu      $a0, $s2, $zero
   .L003E59BC:
-    /* 2E5B3C 003E59BC 9877060C */  jal        func_0019DE60
+    /* 2E5B3C 003E59BC 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E5B40 003E59C0 00000000 */   nop
     /* 2E5B44 003E59C4 03004014 */  bnez       $v0, .L003E59D4
     /* 2E5B48 003E59C8 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_003E5940
     /* 2E5BDC 003E5A5C 0D004380 */  lb         $v1, 0xD($v0)
     /* 2E5BE0 003E5A60 2D204000 */  daddu      $a0, $v0, $zero
     /* 2E5BE4 003E5A64 BC160300 */  dsll32     $v0, $v1, 26
-    /* 2E5BE8 003E5A68 781E110C */  jal        func_004479E0
+    /* 2E5BE8 003E5A68 781E110C */  jal        SetNewVehicle__24CTaskComplexWalkRoundCarFP8CVehiclei
     /* 2E5BEC 003E5A6C 3F370200 */   dsra32    $a2, $v0, 28
   .L003E5A70:
     /* 2E5BF0 003E5A70 4F000010 */  b          .L003E5BB0
@@ -174,11 +174,11 @@ glabel func_003E5940
     /* 2E5CF8 003E5B78 5020160C */  jal        func_00588140
     /* 2E5CFC 003E5B7C 7000A627 */   addiu     $a2, $sp, 0x70
     /* 2E5D00 003E5B80 1400658E */  lw         $a1, 0x14($s3)
-    /* 2E5D04 003E5B84 BC13160C */  jal        func_00584EF0
+    /* 2E5D04 003E5B84 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 2E5D08 003E5B88 7000A427 */   addiu     $a0, $sp, 0x70
     /* 2E5D0C 003E5B8C 1400658E */  lw         $a1, 0x14($s3)
     /* 2E5D10 003E5B90 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2E5D14 003E5B94 BC13160C */  jal        func_00584EF0
+    /* 2E5D14 003E5B94 BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 2E5D18 003E5B98 8000A427 */   addiu     $a0, $sp, 0x80
     /* 2E5D1C 003E5B9C 03000216 */  bne        $s0, $v0, .L003E5BAC
     /* 2E5D20 003E5BA0 00000000 */   nop

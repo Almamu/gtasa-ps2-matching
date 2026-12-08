@@ -19,10 +19,10 @@ glabel func_0028D460
     /* 18D5F8 0028D478 B400848C */  lw         $a0, 0xB4($a0)
     /* 18D5FC 0028D47C 08008310 */  beq        $a0, $v1, .L0028D4A0
     /* 18D600 0028D480 00000000 */   nop
-    /* 18D604 0028D484 741E040C */  jal        func_001079D0
+    /* 18D604 0028D484 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 18D608 0028D488 00000000 */   nop
     /* 18D60C 0028D48C B400248E */  lw         $a0, 0xB4($s1)
-    /* 18D610 0028D490 F806040C */  jal        func_00101BE0
+    /* 18D610 0028D490 F806040C */  jal        __dla__FPv
     /* 18D614 0028D494 2D804000 */   daddu     $s0, $v0, $zero
     /* 18D618 0028D498 B40030AE */  sw         $s0, 0xB4($s1)
     /* 18D61C 0028D49C 00000000 */  nop

@@ -130,7 +130,7 @@ glabel func_00221AF0
     /* 121E28 00221CA8 0000A0FF */  sd         $zero, 0x0($sp)
     /* 121E2C 00221CAC 0800A0FF */  sd         $zero, 0x8($sp)
     /* 121E30 00221CB0 000000C6 */  lwc1       $f0, 0x0($s0)
-    /* 121E34 00221CB4 24080A0C */  jal        func_00282090
+    /* 121E34 00221CB4 24080A0C */  jal        ProcessVerticalLine__6CWorldFRC7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly
     /* 121E38 00221CB8 000B0046 */   add.s     $f12, $f1, $f0
     /* 121E3C 00221CBC 06004010 */  beqz       $v0, .L00221CD8
     /* 121E40 00221CC0 A041033C */   lui       $v1, (0x41A00000 >> 16)

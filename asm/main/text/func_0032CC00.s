@@ -74,7 +74,7 @@ glabel func_0032CC00
     /* 22CE5C 0032CCDC 00000000 */   nop
     /* 22CE60 0032CCE0 E8C694C7 */  lwc1       $f20, %gp_rel(D_006678D8)($gp)
     /* 22CE64 0032CCE4 1400508E */  lw         $s0, 0x14($s2)
-    /* 22CE68 0032CCE8 D240150C */  jal        func_00550348
+    /* 22CE68 0032CCE8 D240150C */  jal        rand
     /* 22CE6C 0032CCEC 47A50046 */   neg.s     $f21, $f20
     /* 22CE70 0032CCF0 00008244 */  mtc1       $v0, $f0
     /* 22CE74 0032CCF4 1001A527 */  addiu      $a1, $sp, 0x110
@@ -101,7 +101,7 @@ glabel func_0032CC00
     /* 22CEC8 0032CD48 1400538E */  lw         $s3, 0x14($s2)
     /* 22CECC 0032CD4C E8C694C7 */  lwc1       $f20, %gp_rel(D_006678D8)($gp)
     /* 22CED0 0032CD50 10007026 */  addiu      $s0, $s3, 0x10
-    /* 22CED4 0032CD54 D240150C */  jal        func_00550348
+    /* 22CED4 0032CD54 D240150C */  jal        rand
     /* 22CED8 0032CD58 47A50046 */   neg.s     $f21, $f20
     /* 22CEDC 0032CD5C 00308244 */  mtc1       $v0, $f6
     /* 22CEE0 0032CD60 004F033C */  lui        $v1, (0x4F000000 >> 16)

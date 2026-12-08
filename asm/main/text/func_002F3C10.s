@@ -511,7 +511,7 @@ glabel func_002F3C10
     /* 1F44D8 002F4358 00000000 */   nop
     /* 1F44DC 002F435C 00000000 */  nop
   .L002F4360:
-    /* 1F44E0 002F4360 10ED140C */  jal        func_0053B440
+    /* 1F44E0 002F4360 10ED140C */  jal        log10f
     /* 1F44E4 002F4364 00000000 */   nop
     /* 1F44E8 002F4368 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 1F44EC 002F436C 00088244 */  mtc1       $v0, $f1
@@ -524,21 +524,21 @@ glabel func_002F3C10
     /* 1F4504 002F4384 36080046 */  c.le.s     $f1, $f0
     /* 1F4508 002F4388 09000145 */  bc1t       .L002F43B0
     /* 1F450C 002F438C 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 1F4510 002F4390 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1F4510 002F4390 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1F4514 002F4394 00688244 */  mtc1       $v0, $f13
-    /* 1F4518 002F4398 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
-    /* 1F451C 002F439C 9C03160C */  jal        func_00580E70
+    /* 1F4518 002F4398 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
+    /* 1F451C 002F439C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1F4520 002F43A0 1E000524 */   addiu     $a1, $zero, 0x1E
     /* 1F4524 002F43A4 30000010 */  b          .L002F4468
     /* 1F4528 002F43A8 00000000 */   nop
     /* 1F452C 002F43AC 00000000 */  nop
   .L002F43B0:
     /* 1F4530 002F43B0 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1F4534 002F43B4 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1F4534 002F43B4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1F4538 002F43B8 1D000524 */  addiu      $a1, $zero, 0x1D
     /* 1F453C 002F43BC 00688244 */  mtc1       $v0, $f13
-    /* 1F4540 002F43C0 9C03160C */  jal        func_00580E70
-    /* 1F4544 002F43C4 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1F4540 002F43C0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
+    /* 1F4544 002F43C4 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1F4548 002F43C8 27000010 */  b          .L002F4468
     /* 1F454C 002F43CC 00000000 */   nop
   .L002F43D0:
@@ -555,7 +555,7 @@ glabel func_002F3C10
     /* 1F4578 002F43F8 00000000 */   nop
     /* 1F457C 002F43FC 00000000 */  nop
   .L002F4400:
-    /* 1F4580 002F4400 10ED140C */  jal        func_0053B440
+    /* 1F4580 002F4400 10ED140C */  jal        log10f
     /* 1F4584 002F4404 00000000 */   nop
     /* 1F4588 002F4408 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 1F458C 002F440C 00088244 */  mtc1       $v0, $f1
@@ -568,21 +568,21 @@ glabel func_002F3C10
     /* 1F45A4 002F4424 36080046 */  c.le.s     $f1, $f0
     /* 1F45A8 002F4428 09000145 */  bc1t       .L002F4450
     /* 1F45AC 002F442C 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 1F45B0 002F4430 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1F45B0 002F4430 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1F45B4 002F4434 00688244 */  mtc1       $v0, $f13
-    /* 1F45B8 002F4438 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
-    /* 1F45BC 002F443C 9C03160C */  jal        func_00580E70
+    /* 1F45B8 002F4438 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
+    /* 1F45BC 002F443C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1F45C0 002F4440 1C000524 */   addiu     $a1, $zero, 0x1C
     /* 1F45C4 002F4444 08000010 */  b          .L002F4468
     /* 1F45C8 002F4448 00000000 */   nop
     /* 1F45CC 002F444C 00000000 */  nop
   .L002F4450:
     /* 1F45D0 002F4450 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1F45D4 002F4454 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1F45D4 002F4454 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1F45D8 002F4458 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 1F45DC 002F445C 00688244 */  mtc1       $v0, $f13
-    /* 1F45E0 002F4460 9C03160C */  jal        func_00580E70
-    /* 1F45E4 002F4464 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1F45E0 002F4460 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
+    /* 1F45E4 002F4464 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L002F4468:
     /* 1F45E8 002F4468 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1F45EC 002F446C 0800E003 */  jr         $ra

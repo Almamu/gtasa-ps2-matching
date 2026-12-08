@@ -69,8 +69,8 @@ glabel func_0029A130
     /* 19A384 0029A204 00000000 */   nop
   .L0029A208:
     /* 19A388 0029A208 22008486 */  lh         $a0, 0x22($s4)
-    /* 19A38C 0029A20C 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 19A390 0029A210 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 19A38C 0029A20C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 19A390 0029A210 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 19A394 0029A214 80200400 */  sll        $a0, $a0, 2
     /* 19A398 0029A218 21186400 */  addu       $v1, $v1, $a0
     /* 19A39C 0029A21C 0000778C */  lw         $s7, 0x0($v1)
@@ -332,7 +332,7 @@ glabel func_0029A130
     /* 19A734 0029A5B4 00000000 */  nop
   jlabel .L0029A5B8
     /* 19A738 0029A5B8 D138023C */  lui        $v0, (0x38D1B717 >> 16)
-    /* 19A73C 0029A5BC 6C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE5C)($gp)
+    /* 19A73C 0029A5BC 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
     /* 19A740 0029A5C0 17B74234 */  ori        $v0, $v0, (0x38D1B717 & 0xFFFF)
     /* 19A744 0029A5C4 00008244 */  mtc1       $v0, $f0
     /* 19A748 0029A5C8 00000000 */  nop
@@ -558,7 +558,7 @@ glabel func_0029A130
     /* 19AA74 0029A8F4 80004230 */  andi       $v0, $v0, 0x80
     /* 19AA78 0029A8F8 11004010 */  beqz       $v0, .L0029A940
     /* 19AA7C 0029A8FC 00000000 */   nop
-    /* 19AA80 0029A900 D240150C */  jal        func_00550348
+    /* 19AA80 0029A900 D240150C */  jal        rand
     /* 19AA84 0029A904 00000000 */   nop
     /* 19AA88 0029A908 1F004330 */  andi       $v1, $v0, 0x1F
     /* 19AA8C 0029A90C 00088344 */  mtc1       $v1, $f1
@@ -773,7 +773,7 @@ glabel func_0029A130
     /* 19AD84 0029AC04 1C002CC6 */  lwc1       $f12, 0x1C($s1)
     /* 19AD88 0029AC08 30002B8E */  lw         $t3, 0x30($s1)
     /* 19AD8C 0029AC0C 14002DC6 */  lwc1       $f13, 0x14($s1)
-    /* 19AD90 0029AC10 38650A0C */  jal        func_002994E0
+    /* 19AD90 0029AC10 38650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
     /* 19AD94 0029AC14 B001AA27 */   addiu     $t2, $sp, 0x1B0
     /* 19AD98 0029AC18 7D000010 */  b          .L0029AE10
     /* 19AD9C 0029AC1C 00000000 */   nop
@@ -809,7 +809,7 @@ glabel func_0029A130
     /* 19AE10 0029AC90 1C002CC6 */  lwc1       $f12, 0x1C($s1)
     /* 19AE14 0029AC94 30002B8E */  lw         $t3, 0x30($s1)
     /* 19AE18 0029AC98 14002DC6 */  lwc1       $f13, 0x14($s1)
-    /* 19AE1C 0029AC9C 38650A0C */  jal        func_002994E0
+    /* 19AE1C 0029AC9C 38650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
     /* 19AE20 0029ACA0 B001AA27 */   addiu     $t2, $sp, 0x1B0
     /* 19AE24 0029ACA4 5A000010 */  b          .L0029AE10
     /* 19AE28 0029ACA8 00000000 */   nop
@@ -1667,7 +1667,7 @@ glabel func_0029A130
     /* 19BA60 0029B8E0 F0420C3C */  lui        $t4, (0x42F00000 >> 16)
     /* 19BA64 0029B8E4 C03F033C */  lui        $v1, (0x3FC00000 >> 16)
     /* 19BA68 0029B8E8 7041023C */  lui        $v0, (0x41700000 >> 16)
-    /* 19BA6C 0029B8EC 7C00013C */  lui        $at, %hi(D_007BFB80)
+    /* 19BA6C 0029B8EC 7C00013C */  lui        $at, %hi(gpCoronaTexture)
     /* 19BA70 0029B8F0 2D280000 */  daddu      $a1, $zero, $zero
     /* 19BA74 0029B8F4 FF000924 */  addiu      $t1, $zero, 0xFF
     /* 19BA78 0029B8F8 B001AA27 */  addiu      $t2, $sp, 0x1B0
@@ -1686,8 +1686,8 @@ glabel func_0029A130
     /* 19BAAC 0029B92C 2800A0FF */  sd         $zero, 0x28($sp)
     /* 19BAB0 0029B930 3000A0FF */  sd         $zero, 0x30($sp)
     /* 19BAB4 0029B934 3800A0FF */  sd         $zero, 0x38($sp)
-    /* 19BAB8 0029B938 80FB2B8C */  lw         $t3, %lo(D_007BFB80)($at)
-    /* 19BABC 0029B93C 38650A0C */  jal        func_002994E0
+    /* 19BAB8 0029B938 80FB2B8C */  lw         $t3, %lo(gpCoronaTexture)($at)
+    /* 19BABC 0029B93C 38650A0C */  jal        RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
     /* 19BAC0 0029B940 02030246 */   mul.s     $f12, $f0, $f2
     /* 19BAC4 0029B944 00000000 */  nop
   .L0029B948:

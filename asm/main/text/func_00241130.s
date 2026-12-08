@@ -14,7 +14,7 @@ glabel func_00241130
     /* 1412B4 00241134 2D300000 */  daddu      $a2, $zero, $zero
     /* 1412B8 00241138 0A00A010 */  beqz       $a1, .L00241164
     /* 1412BC 0024113C 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 1412C0 00241140 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 1412C0 00241140 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 1412C4 00241144 98AD828F */  lw         $v0, %gp_rel(D_00665F88)($gp)
     /* 1412C8 00241148 23106200 */  subu       $v0, $v1, $v0
     /* 1412CC 0024114C D107412C */  sltiu      $at, $v0, 0x7D1

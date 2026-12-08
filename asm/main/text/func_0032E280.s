@@ -40,12 +40,12 @@ glabel func_0032E280
     /* 22E46C 0032E2EC 6400A0AF */  sw         $zero, 0x64($sp)
     /* 22E470 0032E2F0 1400828C */  lw         $v0, 0x14($a0)
     /* 22E474 0032E2F4 10004524 */  addiu      $a1, $v0, 0x10
-    /* 22E478 0032E2F8 1840040C */  jal        func_00110060
+    /* 22E478 0032E2F8 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 22E47C 0032E2FC 8000A427 */   addiu     $a0, $sp, 0x80
     /* 22E480 0032E300 1400228E */  lw         $v0, 0x14($s1)
     /* 22E484 0032E304 7000A427 */  addiu      $a0, $sp, 0x70
     /* 22E488 0032E308 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 22E48C 0032E30C 1840040C */  jal        func_00110060
+    /* 22E48C 0032E30C 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 22E490 0032E310 10004624 */   addiu     $a2, $v0, 0x10
     /* 22E494 0032E314 1400228E */  lw         $v0, 0x14($s1)
     /* 22E498 0032E318 8400B227 */  addiu      $s2, $sp, 0x84

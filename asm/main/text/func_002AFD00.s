@@ -33,20 +33,20 @@ glabel func_002AFD00
     /* 1AFED0 002AFD50 01000524 */  addiu      $a1, $zero, 0x1
     /* 1AFED4 002AFD54 2D300000 */  daddu      $a2, $zero, $zero
     /* 1AFED8 002AFD58 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1AFEDC 002AFD5C 240B80AF */  sw         $zero, %gp_rel(D_0066BD14)($gp)
-    /* 1AFEE0 002AFD60 98A40A0C */  jal        func_002A9260
+    /* 1AFEDC 002AFD5C 240B80AF */  sw         $zero, %gp_rel(m_ZoneState__4CHud)($gp)
+    /* 1AFEE0 002AFD60 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1AFEE4 002AFD64 200B80AF */   sw        $zero, %gp_rel(D_0066BD10)($gp)
     /* 1AFEE8 002AFD68 C6000010 */  b          .L002B0084
     /* 1AFEEC 002AFD6C 0000BFDF */   ld        $ra, 0x0($sp)
   .L002AFD70:
-    /* 1AFEF0 002AFD70 34A30A0C */  jal        func_002A8CD0
+    /* 1AFEF0 002AFD70 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1AFEF4 002AFD74 2D280000 */   daddu     $a1, $zero, $zero
     /* 1AFEF8 002AFD78 30A30A0C */  jal        func_002A8CC0
     /* 1AFEFC 002AFD7C 01000424 */   addiu     $a0, $zero, 0x1
     /* 1AFF00 002AFD80 00608044 */  mtc1       $zero, $f12
     /* 1AFF04 002AFD84 DCA20A0C */  jal        func_002A8B70
     /* 1AFF08 002AFD88 00000000 */   nop
-    /* 1AFF0C 002AFD8C 50A30A0C */  jal        func_002A8D40
+    /* 1AFF0C 002AFD8C 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1AFF10 002AFD90 02000424 */   addiu     $a0, $zero, 0x2
     /* 1AFF14 002AFD94 B8A20A0C */  jal        func_002A8AE0
     /* 1AFF18 002AFD98 03000424 */   addiu     $a0, $zero, 0x3
@@ -184,7 +184,7 @@ glabel func_002AFD00
   .L002AFF80:
     /* 1B0100 002AFF80 02000424 */  addiu      $a0, $zero, 0x2
   .L002AFF84:
-    /* 1B0104 002AFF84 28A30A0C */  jal        func_002A8CA0
+    /* 1B0104 002AFF84 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1B0108 002AFF88 00000000 */   nop
     /* 1B010C 002AFF8C 7C00013C */  lui        $at, %hi(D_007C33D4)
     /* 1B0110 002AFF90 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -244,9 +244,9 @@ glabel func_002AFD00
     /* 1B01D8 002B0058 1B44023C */  lui        $v0, (0x441B0000 >> 16)
     /* 1B01DC 002B005C 7C00043C */  lui        $a0, %hi(D_007C2A10)
     /* 1B01E0 002B0060 00608244 */  mtc1       $v0, $f12
-    /* 1B01E4 002B0064 909B0A0C */  jal        func_002A6E40
+    /* 1B01E4 002B0064 909B0A0C */  jal        PrintStringFromBottom__5CFontFffPc
     /* 1B01E8 002B0068 102A8424 */   addiu     $a0, $a0, %lo(D_007C2A10)
-    /* 1B01EC 002B006C 28A30A0C */  jal        func_002A8CA0
+    /* 1B01EC 002B006C 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1B01F0 002B0070 2D200000 */   daddu     $a0, $zero, $zero
     /* 1B01F4 002B0074 02000010 */  b          .L002B0080
     /* 1B01F8 002B0078 00000000 */   nop

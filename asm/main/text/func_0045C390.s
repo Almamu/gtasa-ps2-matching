@@ -53,7 +53,7 @@ glabel func_0045C390
     /* 35C5B0 0045C430 0C00048E */  lw         $a0, 0xC($s0)
     /* 35C5B4 0045C434 04008010 */  beqz       $a0, .L0045C448
     /* 35C5B8 0045C438 2D100002 */   daddu     $v0, $s0, $zero
-    /* 35C5BC 0045C43C 74AE0B0C */  jal        func_002EB9D0
+    /* 35C5BC 0045C43C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 35C5C0 0045C440 0C000526 */   addiu     $a1, $s0, 0xC
     /* 35C5C4 0045C444 2D100002 */  daddu      $v0, $s0, $zero
   .L0045C448:

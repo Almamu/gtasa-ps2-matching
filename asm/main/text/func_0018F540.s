@@ -20,14 +20,14 @@ glabel func_0018F540
     /* 8F6DC 0018F55C 6600023C */  lui        $v0, %hi(D_0065BBC0)
     /* 8F6E0 0018F560 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 8F6E4 0018F564 C0BB4224 */  addiu      $v0, $v0, %lo(D_0065BBC0)
-    /* 8F6E8 0018F568 4C90090C */  jal        func_00264130
+    /* 8F6E8 0018F568 4C90090C */  jal        FindPlayerPed__Fi
     /* 8F6EC 0018F56C 000022AE */   sw        $v0, 0x0($s1)
     /* 8F6F0 0018F570 07004010 */  beqz       $v0, .L0018F590
     /* 8F6F4 0018F574 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 8F6F8 0018F578 5C90090C */  jal        func_00264170
+    /* 8F6F8 0018F578 5C90090C */  jal        FindPlayerWanted__Fi
     /* 8F6FC 0018F57C 00000000 */   nop
     /* 8F700 0018F580 2D204000 */  daddu      $a0, $v0, $zero
-    /* 8F704 0018F584 00F7090C */  jal        func_0027DC00
+    /* 8F704 0018F584 00F7090C */  jal        RemovePursuitCop__7CWantedFP7CCopPed
     /* 8F708 0018F588 2D282002 */   daddu     $a1, $s1, $zero
     /* 8F70C 0018F58C 00000000 */  nop
   .L0018F590:

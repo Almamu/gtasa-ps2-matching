@@ -19,9 +19,9 @@ glabel func_00495BD0
     /* 395D68 00495BE8 2DB00000 */  daddu      $s6, $zero, $zero
     /* 395D6C 00495BEC 4000B47F */  sq         $s4, 0x40($sp)
     /* 395D70 00495BF0 3000B37F */  sq         $s3, 0x30($sp)
-    /* 395D74 00495BF4 8500143C */  lui        $s4, %hi(D_0084A930)
+    /* 395D74 00495BF4 8500143C */  lui        $s4, %hi(ms_groups__10CPedGroups)
     /* 395D78 00495BF8 2000B27F */  sq         $s2, 0x20($sp)
-    /* 395D7C 00495BFC 30A99426 */  addiu      $s4, $s4, %lo(D_0084A930)
+    /* 395D7C 00495BFC 30A99426 */  addiu      $s4, $s4, %lo(ms_groups__10CPedGroups)
     /* 395D80 00495C00 1000B17F */  sq         $s1, 0x10($sp)
     /* 395D84 00495C04 2D98E002 */  daddu      $s3, $s7, $zero
     /* 395D88 00495C08 0000B07F */  sq         $s0, 0x0($sp)
@@ -30,9 +30,9 @@ glabel func_00495BD0
     /* 395D90 00495C10 0000E292 */  lbu        $v0, 0x0($s7)
     /* 395D94 00495C14 54004010 */  beqz       $v0, .L00495D68
     /* 395D98 00495C18 08008426 */   addiu     $a0, $s4, 0x8
-    /* 395D9C 00495C1C AC3A120C */  jal        func_0048EAB0
+    /* 395D9C 00495C1C AC3A120C */  jal        Process__19CPedGroupMembershipFv
     /* 395DA0 00495C20 00000000 */   nop
-    /* 395DA4 00495C24 D842120C */  jal        func_00490B60
+    /* 395DA4 00495C24 D842120C */  jal        Process__21CPedGroupIntelligenceFv
     /* 395DA8 00495C28 30008426 */   addiu     $a0, $s4, 0x30
     /* 395DAC 00495C2C 08008526 */  addiu      $a1, $s4, 0x8
     /* 395DB0 00495C30 2D200000 */  daddu      $a0, $zero, $zero
@@ -67,7 +67,7 @@ glabel func_00495BD0
     /* 395E18 00495C98 2D280002 */   daddu     $a1, $s0, $zero
     /* 395E1C 00495C9C 00000000 */  nop
   .L00495CA0:
-    /* 395E20 00495CA0 1073060C */  jal        func_0019CC40
+    /* 395E20 00495CA0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 395E24 00495CA4 0000048E */   lw        $a0, 0x0($s0)
     /* 395E28 00495CA8 25004014 */  bnez       $v0, .L00495D40
     /* 395E2C 00495CAC 00000000 */   nop
@@ -80,7 +80,7 @@ glabel func_00495BD0
     /* 395E48 00495CC8 887E060C */  jal        func_0019FA20
     /* 395E4C 00495CCC 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 395E50 00495CD0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 395E54 00495CD4 80AE090C */  jal        func_0026BA00
+    /* 395E54 00495CD4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 395E58 00495CD8 02000424 */   addiu     $a0, $zero, 0x2
     /* 395E5C 00495CDC 0000058E */  lw         $a1, 0x0($s0)
     /* 395E60 00495CE0 01000230 */  andi       $v0, $zero, 0x1
@@ -93,7 +93,7 @@ glabel func_00495BD0
     /* 395E7C 00495CFC 00000000 */  nop
   .L00495D00:
     /* 395E80 00495D00 0000028E */  lw         $v0, 0x0($s0)
-    /* 395E84 00495D04 9003120C */  jal        func_00480E40
+    /* 395E84 00495D04 9003120C */  jal        RestorePedDecisionMakerType__16CPedIntelligenceFv
     /* 395E88 00495D08 B404448C */   lw        $a0, 0x4B4($v0)
     /* 395E8C 00495D0C 2800428E */  lw         $v0, 0x28($s2)
     /* 395E90 00495D10 0B004010 */  beqz       $v0, .L00495D40
@@ -128,41 +128,41 @@ glabel func_00495BD0
     /* 395EF8 00495D78 01007326 */  addiu      $s3, $s3, 0x1
     /* 395EFC 00495D7C A4FF4014 */  bnez       $v0, .L00495C10
     /* 395F00 00495D80 D4025226 */   addiu     $s2, $s2, 0x2D4
-    /* 395F04 00495D84 F8E8070C */  jal        func_001FA3E0
+    /* 395F04 00495D84 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 395F08 00495D88 14001024 */   addiu     $s0, $zero, 0x14
     /* 395F0C 00495D8C 08004010 */  beqz       $v0, .L00495DB0
     /* 395F10 00495D90 00000000 */   nop
-    /* 395F14 00495D94 A0138293 */  lbu        $v0, %gp_rel(D_0066C590)($gp)
+    /* 395F14 00495D94 A0138293 */  lbu        $v0, %gp_rel(ms_bIsPlayerOnAMission__10CPedGroups)($gp)
     /* 395F18 00495D98 05004014 */  bnez       $v0, .L00495DB0
     /* 395F1C 00495D9C 00000000 */   nop
-    /* 395F20 00495DA0 A41380AF */  sw         $zero, %gp_rel(D_0066C594)($gp)
+    /* 395F20 00495DA0 A41380AF */  sw         $zero, %gp_rel(ms_iNoOfPlayerKills__10CPedGroups)($gp)
     /* 395F24 00495DA4 1C000010 */  b          .L00495E18
     /* 395F28 00495DA8 09001024 */   addiu     $s0, $zero, 0x9
     /* 395F2C 00495DAC 00000000 */  nop
   .L00495DB0:
-    /* 395F30 00495DB0 F8E8070C */  jal        func_001FA3E0
+    /* 395F30 00495DB0 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 395F34 00495DB4 00000000 */   nop
     /* 395F38 00495DB8 07004014 */  bnez       $v0, .L00495DD8
     /* 395F3C 00495DBC 00000000 */   nop
-    /* 395F40 00495DC0 A0138293 */  lbu        $v0, %gp_rel(D_0066C590)($gp)
+    /* 395F40 00495DC0 A0138293 */  lbu        $v0, %gp_rel(ms_bIsPlayerOnAMission__10CPedGroups)($gp)
     /* 395F44 00495DC4 04004010 */  beqz       $v0, .L00495DD8
     /* 395F48 00495DC8 00000000 */   nop
-    /* 395F4C 00495DCC A41380AF */  sw         $zero, %gp_rel(D_0066C594)($gp)
+    /* 395F4C 00495DCC A41380AF */  sw         $zero, %gp_rel(ms_iNoOfPlayerKills__10CPedGroups)($gp)
     /* 395F50 00495DD0 11000010 */  b          .L00495E18
     /* 395F54 00495DD4 FFFF1024 */   addiu     $s0, $zero, -0x1
   .L00495DD8:
-    /* 395F58 00495DD8 F8E8070C */  jal        func_001FA3E0
+    /* 395F58 00495DD8 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 395F5C 00495DDC 00000000 */   nop
     /* 395F60 00495DE0 07004010 */  beqz       $v0, .L00495E00
     /* 395F64 00495DE4 00000000 */   nop
-    /* 395F68 00495DE8 A413838F */  lw         $v1, %gp_rel(D_0066C594)($gp)
+    /* 395F68 00495DE8 A413838F */  lw         $v1, %gp_rel(ms_iNoOfPlayerKills__10CPedGroups)($gp)
     /* 395F6C 00495DEC 08000224 */  addiu      $v0, $zero, 0x8
     /* 395F70 00495DF0 03006214 */  bne        $v1, $v0, .L00495E00
     /* 395F74 00495DF4 00000000 */   nop
     /* 395F78 00495DF8 07000010 */  b          .L00495E18
     /* 395F7C 00495DFC FFFF1024 */   addiu     $s0, $zero, -0x1
   .L00495E00:
-    /* 395F80 00495E00 F8E8070C */  jal        func_001FA3E0
+    /* 395F80 00495E00 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 395F84 00495E04 00000000 */   nop
     /* 395F88 00495E08 03004010 */  beqz       $v0, .L00495E18
     /* 395F8C 00495E0C 00000000 */   nop
@@ -171,10 +171,10 @@ glabel func_00495BD0
   .L00495E18:
     /* 395F98 00495E18 14000224 */  addiu      $v0, $zero, 0x14
     /* 395F9C 00495E1C 12000212 */  beq        $s0, $v0, .L00495E68
-    /* 395FA0 00495E20 8500043C */   lui       $a0, %hi(D_0084A930)
+    /* 395FA0 00495E20 8500043C */   lui       $a0, %hi(ms_groups__10CPedGroups)
     /* 395FA4 00495E24 2D180000 */  daddu      $v1, $zero, $zero
     /* 395FA8 00495E28 98138527 */  addiu      $a1, $gp, %gp_rel(D_0066C588)
-    /* 395FAC 00495E2C 30A98424 */  addiu      $a0, $a0, %lo(D_0084A930)
+    /* 395FAC 00495E2C 30A98424 */  addiu      $a0, $a0, %lo(ms_groups__10CPedGroups)
   .L00495E30:
     /* 395FB0 00495E30 0000A290 */  lbu        $v0, 0x0($a1)
     /* 395FB4 00495E34 06004010 */  beqz       $v0, .L00495E50
@@ -192,14 +192,14 @@ glabel func_00495BD0
     /* 395FE0 00495E60 D4028424 */   addiu     $a0, $a0, 0x2D4
     /* 395FE4 00495E64 00000000 */  nop
   .L00495E68:
-    /* 395FE8 00495E68 F8E8070C */  jal        func_001FA3E0
+    /* 395FE8 00495E68 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 395FEC 00495E6C 00000000 */   nop
     /* 395FF0 00495E70 2B180200 */  sltu       $v1, $zero, $v0
-    /* 395FF4 00495E74 A01383A3 */  sb         $v1, %gp_rel(D_0066C590)($gp)
-    /* 395FF8 00495E78 A0138393 */  lbu        $v1, %gp_rel(D_0066C590)($gp)
+    /* 395FF4 00495E74 A01383A3 */  sb         $v1, %gp_rel(ms_bIsPlayerOnAMission__10CPedGroups)($gp)
+    /* 395FF8 00495E78 A0138393 */  lbu        $v1, %gp_rel(ms_bIsPlayerOnAMission__10CPedGroups)($gp)
     /* 395FFC 00495E7C 02006014 */  bnez       $v1, .L00495E88
     /* 396000 00495E80 00000000 */   nop
-    /* 396004 00495E84 A41380AF */  sw         $zero, %gp_rel(D_0066C594)($gp)
+    /* 396004 00495E84 A41380AF */  sw         $zero, %gp_rel(ms_iNoOfPlayerKills__10CPedGroups)($gp)
   .L00495E88:
     /* 396008 00495E88 8000BFDF */  ld         $ra, 0x80($sp)
     /* 39600C 00495E8C 7000B77B */  lq         $s7, 0x70($sp)

@@ -162,14 +162,14 @@ glabel func_004BC3D0
     /* 3BC788 004BC608 07000045 */  bc1f       .L004BC628
     /* 3BC78C 004BC60C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3BC790 004BC610 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 3BC794 004BC614 E83A040C */  jal        func_0010EBA0
+    /* 3BC794 004BC614 E83A040C */  jal        __dt__7CMatrixFv
     /* 3BC798 004BC618 01001064 */   daddiu    $s0, $zero, 0x1
     /* 3BC79C 004BC61C 08000010 */  b          .L004BC640
     /* 3BC7A0 004BC620 2D100002 */   daddu     $v0, $s0, $zero
     /* 3BC7A4 004BC624 00000000 */  nop
   .L004BC628:
     /* 3BC7A8 004BC628 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 3BC7AC 004BC62C E83A040C */  jal        func_0010EBA0
+    /* 3BC7AC 004BC62C E83A040C */  jal        __dt__7CMatrixFv
     /* 3BC7B0 004BC630 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3BC7B4 004BC634 00000000 */  nop
   .L004BC638:

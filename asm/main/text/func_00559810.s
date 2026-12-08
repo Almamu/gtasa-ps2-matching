@@ -14,10 +14,10 @@ glabel func_00559810
     /* 459994 00559814 1000BFFF */  sd         $ra, 0x10($sp)
     /* 459998 00559818 0000B07F */  sq         $s0, 0x0($sp)
     /* 45999C 0055981C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
-    /* 4599A0 00559820 B48F090C */  jal        func_00263ED0
+    /* 4599A0 00559820 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 4599A4 00559824 01000524 */   addiu     $a1, $zero, 0x1
     /* 4599A8 00559828 2D804000 */  daddu      $s0, $v0, $zero
-    /* 4599AC 0055982C 4C90090C */  jal        func_00264130
+    /* 4599AC 0055982C 4C90090C */  jal        FindPlayerPed__Fi
     /* 4599B0 00559830 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 4599B4 00559834 0C000016 */  bnez       $s0, .L00559868
     /* 4599B8 00559838 00000000 */   nop

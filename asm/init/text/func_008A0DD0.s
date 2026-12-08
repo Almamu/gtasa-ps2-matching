@@ -24,15 +24,15 @@ glabel func_008A0DD0
     /* 1347C 008A0DFC 18000426 */  addiu      $a0, $s0, 0x18
     /* 13480 008A0E00 2C39150C */  jal        memcpy
     /* 13484 008A0E04 34000624 */   addiu     $a2, $zero, 0x34
-    /* 13488 008A0E08 88000B3C */  lui        $t3, %hi(D_00880C60)
-    /* 1348C 008A0E0C 88000A3C */  lui        $t2, %hi(D_00880D70)
-    /* 13490 008A0E10 8800093C */  lui        $t1, %hi(D_00880F10)
-    /* 13494 008A0E14 8800083C */  lui        $t0, %hi(D_00881730)
+    /* 13488 008A0E08 88000B3C */  lui        $t3, %hi(m_nMusicTrackIndexHistory__20CAERadioTrackManager)
+    /* 1348C 008A0E0C 88000A3C */  lui        $t2, %hi(m_nIdentIndexHistory__20CAERadioTrackManager)
+    /* 13490 008A0E10 8800093C */  lui        $t1, %hi(m_nAdvertIndexHistory__20CAERadioTrackManager)
+    /* 13494 008A0E14 8800083C */  lui        $t0, %hi(m_nDJBanterIndexHistory__20CAERadioTrackManager)
     /* 13498 008A0E18 2D600000 */  daddu      $t4, $zero, $zero
-    /* 1349C 008A0E1C 600C6B25 */  addiu      $t3, $t3, %lo(D_00880C60)
-    /* 134A0 008A0E20 700D4A25 */  addiu      $t2, $t2, %lo(D_00880D70)
-    /* 134A4 008A0E24 100F2925 */  addiu      $t1, $t1, %lo(D_00880F10)
-    /* 134A8 008A0E28 30170825 */  addiu      $t0, $t0, %lo(D_00881730)
+    /* 1349C 008A0E1C 600C6B25 */  addiu      $t3, $t3, %lo(m_nMusicTrackIndexHistory__20CAERadioTrackManager)
+    /* 134A0 008A0E20 700D4A25 */  addiu      $t2, $t2, %lo(m_nIdentIndexHistory__20CAERadioTrackManager)
+    /* 134A4 008A0E24 100F2925 */  addiu      $t1, $t1, %lo(m_nAdvertIndexHistory__20CAERadioTrackManager)
+    /* 134A8 008A0E28 30170825 */  addiu      $t0, $t0, %lo(m_nDJBanterIndexHistory__20CAERadioTrackManager)
     /* 134AC 008A0E2C 2D380002 */  daddu      $a3, $s0, $zero
     /* 134B0 008A0E30 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 134B4 008A0E34 06000424 */  addiu      $a0, $zero, 0x6
@@ -110,7 +110,7 @@ glabel func_008A0DD0
     /* 135C4 008A0F44 BCFF4014 */  bnez       $v0, .L008A0E38
     /* 135C8 008A0F48 2C00E724 */   addiu     $a3, $a3, 0x2C
     /* 135CC 008A0F4C 01000424 */  addiu      $a0, $zero, 0x1
-    /* 135D0 008A0F50 2C65150C */  jal        func_005594B0
+    /* 135D0 008A0F50 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
     /* 135D4 008A0F54 0C000524 */   addiu     $a1, $zero, 0xC
     /* 135D8 008A0F58 A90002A2 */  sb         $v0, 0xA9($s0)
     /* 135DC 008A0F5C FFFF0324 */  addiu      $v1, $zero, -0x1

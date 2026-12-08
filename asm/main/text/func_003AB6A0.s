@@ -61,7 +61,7 @@ glabel func_003AB6A0
   .L003AB740:
     /* 2AB8C0 003AB740 140302AE */  sw         $v0, 0x314($s0)
     /* 2AB8C4 003AB744 1403048E */  lw         $a0, 0x314($s0)
-    /* 2AB8C8 003AB748 74AE0B0C */  jal        func_002EB9D0
+    /* 2AB8C8 003AB748 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2AB8CC 003AB74C 14030526 */   addiu     $a1, $s0, 0x314
     /* 2AB8D0 003AB750 1403038E */  lw         $v1, 0x314($s0)
     /* 2AB8D4 003AB754 780101C6 */  lwc1       $f1, 0x178($s0)

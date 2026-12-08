@@ -29,7 +29,7 @@ glabel func_004E4B40
     /* 3E4D00 004E4B80 0C00448E */  lw         $a0, 0xC($s2)
     /* 3E4D04 004E4B84 04008010 */  beqz       $a0, .L004E4B98
     /* 3E4D08 004E4B88 2D104002 */   daddu     $v0, $s2, $zero
-    /* 3E4D0C 004E4B8C 74AE0B0C */  jal        func_002EB9D0
+    /* 3E4D0C 004E4B8C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3E4D10 004E4B90 0C004526 */   addiu     $a1, $s2, 0xC
     /* 3E4D14 004E4B94 2D104002 */  daddu      $v0, $s2, $zero
   .L004E4B98:

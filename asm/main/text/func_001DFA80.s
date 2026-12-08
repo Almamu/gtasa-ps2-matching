@@ -29,13 +29,13 @@ glabel func_001DFA80
     /* DFC38 001DFAB8 30005024 */  addiu      $s0, $v0, 0x30
   .L001DFABC:
     /* DFC3C 001DFABC 6000A427 */  addiu      $a0, $sp, 0x60
-    /* DFC40 001DFAC0 608F090C */  jal        func_00263D80
+    /* DFC40 001DFAC0 608F090C */  jal        FindPlayerCoors__Fi
     /* DFC44 001DFAC4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* DFC48 001DFAC8 000020C6 */  lwc1       $f0, 0x0($s1)
     /* DFC4C 001DFACC 5000A427 */  addiu      $a0, $sp, 0x50
     /* DFC50 001DFAD0 6000A1C7 */  lwc1       $f1, 0x60($sp)
     /* DFC54 001DFAD4 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* DFC58 001DFAD8 608F090C */  jal        func_00263D80
+    /* DFC58 001DFAD8 608F090C */  jal        FindPlayerCoors__Fi
     /* DFC5C 001DFADC 010D0046 */   sub.s     $f20, $f1, $f0
     /* DFC60 001DFAE0 040000C6 */  lwc1       $f0, 0x4($s0)
     /* DFC64 001DFAE4 5400A1C7 */  lwc1       $f1, 0x54($sp)

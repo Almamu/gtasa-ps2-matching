@@ -39,7 +39,7 @@ glabel func_001FF640
     /* FF820 001FF6A0 36A00046 */  c.le.s     $f20, $f0
     /* FF824 001FF6A4 04000045 */  bc1f       .L001FF6B8
     /* FF828 001FF6A8 06B30046 */   mov.s     $f12, $f22
-    /* FF82C 001FF6AC AC1A0A0C */  jal        func_00286AB0
+    /* FF82C 001FF6AC AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* FF830 001FF6B0 46AB0046 */   mov.s     $f13, $f21
     /* FF834 001FF6B4 06050046 */  mov.s      $f20, $f0
   .L001FF6B8:
@@ -117,7 +117,7 @@ glabel func_001FF640
     /* FF940 001FF7C0 2D804000 */  daddu      $s0, $v0, $zero
     /* FF944 001FF7C4 0E000012 */  beqz       $s0, .L001FF800
     /* FF948 001FF7C8 08000426 */   addiu     $a0, $s0, 0x8
-    /* FF94C 001FF7CC 583A120C */  jal        func_0048E960
+    /* FF94C 001FF7CC 583A120C */  jal        IsLeader__19CPedGroupMembershipCFPC4CPed
     /* FF950 001FF7D0 2D286002 */   daddu     $a1, $s3, $zero
     /* FF954 001FF7D4 0A004010 */  beqz       $v0, .L001FF800
     /* FF958 001FF7D8 00000000 */   nop

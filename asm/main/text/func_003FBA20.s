@@ -30,7 +30,7 @@ glabel func_003FBA20
     /* 2FBBE4 003FBA64 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FBBE8 003FBA68 19002012 */  beqz       $s1, .L003FBAD0
     /* 2FBBEC 003FBA6C 00000000 */   nop
-    /* 2FBBF0 003FBA70 D240150C */  jal        func_00550348
+    /* 2FBBF0 003FBA70 D240150C */  jal        rand
     /* 2FBBF4 003FBA74 00000000 */   nop
     /* 2FBBF8 003FBA78 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 2FBBFC 003FBA7C 9643033C */  lui        $v1, (0x43960000 >> 16)

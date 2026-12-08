@@ -189,7 +189,7 @@ glabel func_004CF330
     /* 3CF730 004CF5B0 4C0002AE */  sw         $v0, 0x4C($s0)
     /* 3CF734 004CF5B4 B050228C */  lw         $v0, %lo(D_008250B0)($at)
     /* 3CF738 004CF5B8 0400048E */  lw         $a0, 0x4($s0)
-    /* 3CF73C 004CF5BC 4CFE0C0C */  jal        func_0033F930
+    /* 3CF73C 004CF5BC 4CFE0C0C */  jal        RwFrameGetLTM
     /* 3CF740 004CF5C0 20005324 */   addiu     $s3, $v0, 0x20
     /* 3CF744 004CF5C4 0000248E */  lw         $a0, 0x0($s1)
     /* 3CF748 004CF5C8 2D284000 */  daddu      $a1, $v0, $zero

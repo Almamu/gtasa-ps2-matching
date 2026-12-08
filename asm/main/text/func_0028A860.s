@@ -17,7 +17,7 @@ glabel func_0028A860
     /* 18A9F0 0028A870 2D888000 */  daddu      $s1, $a0, $zero
     /* 18A9F4 0028A874 0A002012 */  beqz       $s1, .L0028A8A0
     /* 18A9F8 0028A878 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 18A9FC 0028A87C EC9D090C */  jal        func_002677B0
+    /* 18A9FC 0028A87C EC9D090C */  jal        Flush__18CPtrListSingleLinkFv
     /* 18AA00 0028A880 00000000 */   nop
     /* 18AA04 0028A884 3C141000 */  dsll32     $v0, $s0, 16
     /* 18AA08 0028A888 3F140200 */  dsra32     $v0, $v0, 16

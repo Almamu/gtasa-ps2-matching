@@ -23,8 +23,8 @@ glabel func_002923A0
     /* 192548 002923C8 E3006010 */  beqz       $v1, .L00292758
     /* 19254C 002923CC 06650046 */   mov.s     $f20, $f12
     /* 192550 002923D0 22002386 */  lh         $v1, 0x22($s1)
-    /* 192554 002923D4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 192558 002923D8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 192554 002923D4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 192558 002923D8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 19255C 002923DC 80180300 */  sll        $v1, $v1, 2
     /* 192560 002923E0 21104300 */  addu       $v0, $v0, $v1
     /* 192564 002923E4 0000528C */  lw         $s2, 0x0($v0)
@@ -165,7 +165,7 @@ glabel func_002923A0
     /* 19275C 002925DC 03000424 */   addiu     $a0, $zero, 0x3
   .L002925E0:
     /* 192760 002925E0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 192764 002925E4 48430A0C */  jal        func_00290D20
+    /* 192764 002925E4 48430A0C */  jal        RenderAtomicWithAlpha__18CVisibilityPluginsFP8RpAtomici
     /* 192768 002925E8 2D288002 */   daddu     $a1, $s4, $zero
     /* 19276C 002925EC 300A858F */  lw         $a1, %gp_rel(D_0066BC20)($gp)
     /* 192770 002925F0 40430D0C */  jal        func_00350D00
@@ -212,9 +212,9 @@ glabel func_002923A0
     /* 192808 00292688 40430D0C */  jal        func_00350D00
     /* 19280C 0029268C 03000424 */   addiu     $a0, $zero, 0x3
   .L00292690:
-    /* 192810 00292690 2900053C */  lui        $a1, %hi(func_00290E00)
+    /* 192810 00292690 2900053C */  lui        $a1, %hi(RenderAtomicWithAlphaCB__18CVisibilityPluginsFP8RpAtomicPv)
     /* 192814 00292694 2D208002 */  daddu      $a0, $s4, $zero
-    /* 192818 00292698 000EA524 */  addiu      $a1, $a1, %lo(func_00290E00)
+    /* 192818 00292698 000EA524 */  addiu      $a1, $a1, %lo(RenderAtomicWithAlphaCB__18CVisibilityPluginsFP8RpAtomicPv)
     /* 19281C 0029269C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 192820 002926A0 7C00A627 */   addiu     $a2, $sp, 0x7C
     /* 192824 002926A4 300A858F */  lw         $a1, %gp_rel(D_0066BC20)($gp)

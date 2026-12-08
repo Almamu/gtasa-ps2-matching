@@ -34,7 +34,7 @@ glabel func_003EF540
     /* 2EF714 003EF594 00000000 */   nop
     /* 2EF718 003EF598 0000828E */  lw         $v0, 0x0($s4)
     /* 2EF71C 003EF59C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2EF720 003EF5A0 F47E110C */  jal        func_0045FBD0
+    /* 2EF720 003EF5A0 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2EF724 003EF5A4 04004424 */   addiu     $a0, $v0, 0x4
     /* 2EF728 003EF5A8 03000010 */  b          .L003EF5B8
     /* 2EF72C 003EF5AC 2D804000 */   daddu     $s0, $v0, $zero

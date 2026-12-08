@@ -121,8 +121,8 @@ glabel func_0032BAD0
     /* 22BDE4 0032BC64 D03A040C */  jal        func_0010EB40
     /* 22BDE8 0032BC68 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 22BDEC 0032BC6C 22004486 */  lh         $a0, 0x22($s2)
-    /* 22BDF0 0032BC70 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 22BDF4 0032BC74 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 22BDF0 0032BC70 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 22BDF4 0032BC74 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 22BDF8 0032BC78 05000224 */  addiu      $v0, $zero, 0x5
     /* 22BDFC 0032BC7C 80200400 */  sll        $a0, $a0, 2
     /* 22BE00 0032BC80 21186400 */  addu       $v1, $v1, $a0
@@ -230,7 +230,7 @@ glabel func_0032BAD0
     /* 22BF7C 0032BDFC 00000000 */  nop
   .L0032BE00:
     /* 22BF80 0032BE00 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 22BF84 0032BE04 E83A040C */  jal        func_0010EBA0
+    /* 22BF84 0032BE04 E83A040C */  jal        __dt__7CMatrixFv
     /* 22BF88 0032BE08 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22BF8C 0032BE0C 00000000 */  nop
   .L0032BE10:
@@ -277,7 +277,7 @@ glabel func_0032BAD0
   .L0032BEA8:
     /* 22C028 0032BEA8 2D202002 */  daddu      $a0, $s1, $zero
     /* 22C02C 0032BEAC 1008A526 */  addiu      $a1, $s5, 0x810
-    /* 22C030 0032BEB0 74AE0B0C */  jal        func_002EB9D0
+    /* 22C030 0032BEB0 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 22C034 0032BEB4 1008B1AE */   sw        $s1, 0x810($s5)
     /* 22C038 0032BEB8 1400228E */  lw         $v0, 0x14($s1)
     /* 22C03C 0032BEBC 02004010 */  beqz       $v0, .L0032BEC8

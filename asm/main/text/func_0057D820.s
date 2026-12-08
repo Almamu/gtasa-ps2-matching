@@ -38,9 +38,9 @@ glabel func_0057D820
     /* 47DA00 0057D880 E2006584 */  lh         $a1, 0xE2($v1)
     /* 47DA04 0057D884 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47DA08 0057D888 0700A310 */  beq        $a1, $v1, .L0057D8A8
-    /* 47DA0C 0057D88C 8800043C */   lui       $a0, %hi(D_00881D70)
+    /* 47DA0C 0057D88C 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 47DA10 0057D890 0CB1150C */  jal        func_0056C430
-    /* 47DA14 0057D894 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 47DA14 0057D894 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47DA18 0057D898 21181202 */  addu       $v1, $s0, $s2
     /* 47DA1C 0057D89C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 47DA20 0057D8A0 E20064A4 */  sh         $a0, 0xE2($v1)

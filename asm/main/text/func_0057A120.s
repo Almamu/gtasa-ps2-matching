@@ -27,26 +27,26 @@ glabel func_0057A120
     /* 47A2D8 0057A158 DA008384 */  lh         $v1, 0xDA($a0)
     /* 47A2DC 0057A15C 0C006214 */  bne        $v1, $v0, .L0057A190
     /* 47A2E0 0057A160 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 47A2E4 0057A164 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 47A2E4 0057A164 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47A2E8 0057A168 0D000524 */  addiu      $a1, $zero, 0xD
-    /* 47A2EC 0057A16C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 47A2EC 0057A16C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47A2F0 0057A170 E05F150C */  jal        func_00557F80
     /* 47A2F4 0057A174 13000624 */   addiu     $a2, $zero, 0x13
     /* 47A2F8 0057A178 05004014 */  bnez       $v0, .L0057A190
     /* 47A2FC 0057A17C 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 47A300 0057A180 E83A040C */  jal        func_0010EBA0
+    /* 47A300 0057A180 E83A040C */  jal        __dt__7CMatrixFv
     /* 47A304 0057A184 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47A308 0057A188 DB010010 */  b          .L0057A8F8
     /* 47A30C 0057A18C 00000000 */   nop
   .L0057A190:
-    /* 47A310 0057A190 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 47A314 0057A194 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 47A310 0057A190 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 47A314 0057A194 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47A318 0057A198 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 47A31C 0057A19C E05F150C */  jal        func_00557F80
     /* 47A320 0057A1A0 14000624 */   addiu     $a2, $zero, 0x14
     /* 47A324 0057A1A4 06004014 */  bnez       $v0, .L0057A1C0
     /* 47A328 0057A1A8 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 47A32C 0057A1AC E83A040C */  jal        func_0010EBA0
+    /* 47A32C 0057A1AC E83A040C */  jal        __dt__7CMatrixFv
     /* 47A330 0057A1B0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47A334 0057A1B4 D0010010 */  b          .L0057A8F8
     /* 47A338 0057A1B8 00000000 */   nop
@@ -544,7 +544,7 @@ glabel func_0057A120
     /* 47AA64 0057A8E4 03000724 */   addiu     $a3, $zero, 0x3
   .L0057A8E8:
     /* 47AA68 0057A8E8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 47AA6C 0057A8EC E83A040C */  jal        func_0010EBA0
+    /* 47AA6C 0057A8EC E83A040C */  jal        __dt__7CMatrixFv
     /* 47AA70 0057A8F0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47AA74 0057A8F4 00000000 */  nop
   .L0057A8F8:

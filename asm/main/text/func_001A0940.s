@@ -42,7 +42,7 @@ glabel func_001A0940
     /* A0B34 001A09B4 7007048E */  lw         $a0, 0x770($s0)
     /* A0B38 001A09B8 03008010 */  beqz       $a0, .L001A09C8
     /* A0B3C 001A09BC 00000000 */   nop
-    /* A0B40 001A09C0 187A0A0C */  jal        func_0029E860
+    /* A0B40 001A09C0 187A0A0C */  jal        Extinguish__5CFireFv
     /* A0B44 001A09C4 00000000 */   nop
   .L001A09C8:
     /* A0B48 001A09C8 2D200002 */  daddu      $a0, $s0, $zero

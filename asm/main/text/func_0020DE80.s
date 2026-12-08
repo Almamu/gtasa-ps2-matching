@@ -235,7 +235,7 @@ glabel func_0020DE80
     /* 10E350 0020E1D0 88EF228C */  lw         $v0, %lo(D_006FEF88)($at)
     /* 10E354 0020E1D4 93000012 */  beqz       $s0, .L0020E424
     /* 10E358 0020E1D8 9C0540E4 */   swc1      $f0, 0x59C($v0)
-    /* 10E35C 0020E1DC 4C90090C */  jal        func_00264130
+    /* 10E35C 0020E1DC 4C90090C */  jal        FindPlayerPed__Fi
     /* 10E360 0020E1E0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 10E364 0020E1E4 B804508C */  lw         $s0, 0x4B8($v0)
     /* 10E368 0020E1E8 2DA04000 */  daddu      $s4, $v0, $zero

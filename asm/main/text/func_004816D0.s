@@ -37,7 +37,7 @@ glabel func_004816D0
   .L00481730:
     /* 3818B0 00481730 0F000016 */  bnez       $s0, .L00481770
     /* 3818B4 00481734 04002426 */   addiu     $a0, $s1, 0x4
-    /* 3818B8 00481738 F47E110C */  jal        func_0045FBD0
+    /* 3818B8 00481738 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 3818BC 0048173C 00000000 */   nop
     /* 3818C0 00481740 2D804000 */  daddu      $s0, $v0, $zero
     /* 3818C4 00481744 0A000012 */  beqz       $s0, .L00481770

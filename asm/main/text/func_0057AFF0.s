@@ -34,20 +34,20 @@ glabel func_0057AFF0
     /* 47B1C0 0057B040 0C00222A */  slti       $v0, $s1, 0xC
     /* 47B1C4 0057B044 F8FF4014 */  bnez       $v0, .L0057B028
     /* 47B1C8 0057B048 3000A427 */   addiu     $a0, $sp, 0x30
-    /* 47B1CC 0057B04C E83A040C */  jal        func_0010EBA0
+    /* 47B1CC 0057B04C E83A040C */  jal        __dt__7CMatrixFv
     /* 47B1D0 0057B050 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47B1D4 0057B054 48000010 */  b          .L0057B178
     /* 47B1D8 0057B058 00000000 */   nop
     /* 47B1DC 0057B05C 00000000 */  nop
   .L0057B060:
-    /* 47B1E0 0057B060 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 47B1E4 0057B064 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 47B1E0 0057B060 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 47B1E4 0057B064 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47B1E8 0057B068 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 47B1EC 0057B06C E05F150C */  jal        func_00557F80
     /* 47B1F0 0057B070 14000624 */   addiu     $a2, $zero, 0x14
     /* 47B1F4 0057B074 06004014 */  bnez       $v0, .L0057B090
     /* 47B1F8 0057B078 3000A427 */   addiu     $a0, $sp, 0x30
-    /* 47B1FC 0057B07C E83A040C */  jal        func_0010EBA0
+    /* 47B1FC 0057B07C E83A040C */  jal        __dt__7CMatrixFv
     /* 47B200 0057B080 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47B204 0057B084 3C000010 */  b          .L0057B178
     /* 47B208 0057B088 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_0057AFF0
     /* 47B2E4 0057B164 B4ED150C */  jal        func_0057B6D0
     /* 47B2E8 0057B168 000B0046 */   add.s     $f12, $f1, $f0
     /* 47B2EC 0057B16C 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 47B2F0 0057B170 E83A040C */  jal        func_0010EBA0
+    /* 47B2F0 0057B170 E83A040C */  jal        __dt__7CMatrixFv
     /* 47B2F4 0057B174 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0057B178:
     /* 47B2F8 0057B178 2000BFDF */  ld         $ra, 0x20($sp)

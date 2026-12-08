@@ -147,9 +147,9 @@ glabel func_004CFB60
     /* 3CFED4 004CFD54 2D282002 */  daddu      $a1, $s1, $zero
     /* 3CFED8 004CFD58 21186200 */  addu       $v1, $v1, $v0
     /* 3CFEDC 004CFD5C 2D308002 */  daddu      $a2, $s4, $zero
-    /* 3CFEE0 004CFD60 8500023C */  lui        $v0, %hi(D_00849F30)
+    /* 3CFEE0 004CFD60 8500023C */  lui        $v0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* 3CFEE4 004CFD64 80180300 */  sll        $v1, $v1, 2
-    /* 3CFEE8 004CFD68 309F4224 */  addiu      $v0, $v0, %lo(D_00849F30)
+    /* 3CFEE8 004CFD68 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* 3CFEEC 004CFD6C 2D380002 */  daddu      $a3, $s0, $zero
     /* 3CFEF0 004CFD70 9037120C */  jal        func_0048DE40
     /* 3CFEF4 004CFD74 21204300 */   addu      $a0, $v0, $v1
@@ -169,10 +169,10 @@ glabel func_004CFB60
     /* 3CFF28 004CFDA8 04000624 */   addiu     $a2, $zero, 0x4
     /* 3CFF2C 004CFDAC 00000000 */  nop
   .L004CFDB0:
-    /* 3CFF30 004CFDB0 A0CD848F */  lw         $a0, %gp_rel(D_00667F90)($gp)
-    /* 3CFF34 004CFDB4 8400033C */  lui        $v1, %hi(D_0083EFF0)
+    /* 3CFF30 004CFDB0 A0CD848F */  lw         $a0, %gp_rel(ms_iActiveSequence__14CTaskSequences)($gp)
+    /* 3CFF34 004CFDB4 8400033C */  lui        $v1, %hi(ms_taskSequence__14CTaskSequences)
     /* 3CFF38 004CFDB8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3CFF3C 004CFDBC F0EF6324 */  addiu      $v1, $v1, %lo(D_0083EFF0)
+    /* 3CFF3C 004CFDBC F0EF6324 */  addiu      $v1, $v1, %lo(ms_taskSequence__14CTaskSequences)
     /* 3CFF40 004CFDC0 80110400 */  sll        $v0, $a0, 6
     /* 3CFF44 004CFDC4 F07C100C */  jal        func_0041F3C0
     /* 3CFF48 004CFDC8 21206200 */   addu      $a0, $v1, $v0

@@ -85,7 +85,7 @@ glabel func_00459F10
     /* 35A198 0045A018 00000000 */   nop
     /* 35A19C 0045A01C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35A1A0 0045A020 30754224 */  addiu      $v0, $v0, 0x7530
-    /* 35A1A4 0045A024 D240150C */  jal        func_00550348
+    /* 35A1A4 0045A024 D240150C */  jal        rand
     /* 35A1A8 0045A028 340082AE */   sw        $v0, 0x34($s4)
     /* 35A1AC 0045A02C 00008244 */  mtc1       $v0, $f0
     /* 35A1B0 0045A030 004F033C */  lui        $v1, (0x4F000000 >> 16)

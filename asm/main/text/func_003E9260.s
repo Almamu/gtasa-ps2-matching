@@ -18,7 +18,7 @@ glabel func_003E9260
     /* 2E93F4 003E9274 04000010 */  b          .L003E9288
     /* 2E93F8 003E9278 0000BFDF */   ld        $ra, 0x0($sp)
   .L003E927C:
-    /* 2E93FC 003E927C 9877060C */  jal        func_0019DE60
+    /* 2E93FC 003E927C 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E9400 003E9280 2D20A000 */   daddu     $a0, $a1, $zero
     /* 2E9404 003E9284 0000BFDF */  ld         $ra, 0x0($sp)
   .L003E9288:

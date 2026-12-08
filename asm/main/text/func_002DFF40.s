@@ -26,6 +26,6 @@ glabel func_002DFF40
     /* 1E00F0 002DFF70 01000224 */  addiu      $v0, $zero, 0x1
     /* 1E00F4 002DFF74 000062A4 */  sh         $v0, 0x0($v1)
   .L002DFF78:
-    /* 1E00F8 002DFF78 E07F0B08 */  j          func_002DFF80
+    /* 1E00F8 002DFF78 E07F0B08 */  j          GetUniquePickupIndex__8CPickupsFi
     /* 1E00FC 002DFF7C 00000000 */   nop
 endlabel func_002DFF40

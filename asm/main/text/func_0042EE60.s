@@ -65,12 +65,12 @@ glabel func_0042EE60
     /* 32F0B0 0042EF30 0800448E */  lw         $a0, 0x8($s2)
     /* 32F0B4 0042EF34 03008010 */  beqz       $a0, .L0042EF44
     /* 32F0B8 0042EF38 08004526 */   addiu     $a1, $s2, 0x8
-    /* 32F0BC 0042EF3C 74AE0B0C */  jal        func_002EB9D0
+    /* 32F0BC 0042EF3C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 32F0C0 0042EF40 00000000 */   nop
   .L0042EF44:
     /* 32F0C4 0042EF44 0F000012 */  beqz       $s0, .L0042EF84
     /* 32F0C8 0042EF48 1C000424 */   addiu     $a0, $zero, 0x1C
-    /* 32F0CC 0042EF4C C005040C */  jal        func_00101700
+    /* 32F0CC 0042EF4C C005040C */  jal        __nw__FUi
     /* 32F0D0 0042EF50 00000000 */   nop
     /* 32F0D4 0042EF54 0A004010 */  beqz       $v0, .L0042EF80
     /* 32F0D8 0042EF58 00000000 */   nop

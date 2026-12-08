@@ -11,11 +11,11 @@ nonmatching func_00329BD0, 0x96C
 
 glabel func_00329BD0
     /* 229D50 00329BD0 70FFBD27 */  addiu      $sp, $sp, -0x90
-    /* 229D54 00329BD4 7B00083C */  lui        $t0, %hi(D_007A8880)
+    /* 229D54 00329BD4 7B00083C */  lui        $t0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 229D58 00329BD8 4000BFFF */  sd         $ra, 0x40($sp)
     /* 229D5C 00329BDC 01000630 */  andi       $a2, $zero, 0x1
     /* 229D60 00329BE0 3000B27F */  sq         $s2, 0x30($sp)
-    /* 229D64 00329BE4 80880825 */  addiu      $t0, $t0, %lo(D_007A8880)
+    /* 229D64 00329BE4 80880825 */  addiu      $t0, $t0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 229D68 00329BE8 2000B17F */  sq         $s1, 0x20($sp)
     /* 229D6C 00329BEC FDFF0224 */  addiu      $v0, $zero, -0x3
     /* 229D70 00329BF0 1000B07F */  sq         $s0, 0x10($sp)
@@ -88,13 +88,13 @@ glabel func_00329BD0
     /* 229E74 00329CF4 50064592 */  lbu        $a1, 0x650($s2)
     /* 229E78 00329CF8 2410A200 */  and        $v0, $a1, $v0
     /* 229E7C 00329CFC 25104300 */  or         $v0, $v0, $v1
-    /* 229E80 00329D00 4C90090C */  jal        func_00264130
+    /* 229E80 00329D00 4C90090C */  jal        FindPlayerPed__Fi
     /* 229E84 00329D04 500642A2 */   sb        $v0, 0x650($s2)
     /* 229E88 00329D08 6805438C */  lw         $v1, 0x568($v0)
     /* 229E8C 00329D0C 3D000224 */  addiu      $v0, $zero, 0x3D
     /* 229E90 00329D10 E3006210 */  beq        $v1, $v0, .L0032A0A0
     /* 229E94 00329D14 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 229E98 00329D18 4C90090C */  jal        func_00264130
+    /* 229E98 00329D18 4C90090C */  jal        FindPlayerPed__Fi
     /* 229E9C 00329D1C 00000000 */   nop
     /* 229EA0 00329D20 6805438C */  lw         $v1, 0x568($v0)
     /* 229EA4 00329D24 3A000224 */  addiu      $v0, $zero, 0x3A
@@ -313,7 +313,7 @@ glabel func_00329BD0
     /* 22A1E0 0032A060 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 22A1E4 0032A064 00000000 */  nop
   .L0032A068:
-    /* 22A1E8 0032A068 50AF0B0C */  jal        func_002EBD40
+    /* 22A1E8 0032A068 50AF0B0C */  jal        PruneReferences__7CEntityFv
     /* 22A1EC 0032A06C 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A1F0 0032A070 36004292 */  lbu        $v0, 0x36($s2)
     /* 22A1F4 0032A074 3C160200 */  dsll32     $v0, $v0, 24

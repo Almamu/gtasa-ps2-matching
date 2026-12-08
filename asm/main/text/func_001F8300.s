@@ -64,8 +64,8 @@ glabel func_001F8300
     /* F8548 001F83C8 01006980 */  lb         $t1, 0x1($v1)
     /* F854C 001F83CC 010049A0 */  sb         $t1, 0x1($v0)
     /* F8550 001F83D0 1400238E */  lw         $v1, 0x14($s1)
-    /* F8554 001F83D4 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* F8558 001F83D8 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* F8554 001F83D4 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* F8558 001F83D8 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* F855C 001F83DC 02006324 */  addiu      $v1, $v1, 0x2
     /* F8560 001F83E0 140023AE */  sw         $v1, 0x14($s1)
     /* F8564 001F83E4 3C00A397 */  lhu        $v1, 0x3C($sp)
@@ -91,8 +91,8 @@ glabel func_001F8300
     /* F85B0 001F8430 07004010 */  beqz       $v0, .L001F8450
     /* F85B4 001F8434 FFFF6330 */   andi      $v1, $v1, 0xFFFF
     /* F85B8 001F8438 FFFF6330 */  andi       $v1, $v1, 0xFFFF
-    /* F85BC 001F843C 6F00023C */  lui        $v0, %hi(D_006F3BC0)
-    /* F85C0 001F8440 C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* F85BC 001F843C 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
+    /* F85C0 001F8440 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
     /* F85C4 001F8444 80180300 */  sll        $v1, $v1, 2
     /* F85C8 001F8448 05000010 */  b          .L001F8460
     /* F85CC 001F844C 21104300 */   addu      $v0, $v0, $v1
@@ -116,9 +116,9 @@ glabel func_001F8300
     /* F8608 001F8488 09006214 */  bne        $v1, $v0, .L001F84B0
     /* F860C 001F848C 00000000 */   nop
     /* F8610 001F8490 3400A38F */  lw         $v1, 0x34($sp)
-    /* F8614 001F8494 6B00023C */  lui        $v0, %hi(D_006B20F0)
+    /* F8614 001F8494 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
     /* F8618 001F8498 3E00A497 */  lhu        $a0, 0x3E($sp)
-    /* F861C 001F849C F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* F861C 001F849C F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* F8620 001F84A0 00190300 */  sll        $v1, $v1, 4
     /* F8624 001F84A4 21188300 */  addu       $v1, $a0, $v1
     /* F8628 001F84A8 57000010 */  b          .L001F8608
@@ -128,9 +128,9 @@ glabel func_001F8300
     /* F8634 001F84B4 0A006214 */  bne        $v1, $v0, .L001F84E0
     /* F8638 001F84B8 00000000 */   nop
     /* F863C 001F84BC 3400A38F */  lw         $v1, 0x34($sp)
-    /* F8640 001F84C0 6B00023C */  lui        $v0, %hi(D_006B20F0)
+    /* F8640 001F84C0 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
     /* F8644 001F84C4 3E00A497 */  lhu        $a0, 0x3E($sp)
-    /* F8648 001F84C8 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* F8648 001F84C8 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* F864C 001F84CC C0180300 */  sll        $v1, $v1, 3
     /* F8650 001F84D0 21188300 */  addu       $v1, $a0, $v1
     /* F8654 001F84D4 4C000010 */  b          .L001F8608
@@ -139,8 +139,8 @@ glabel func_001F8300
   .L001F84E0:
     /* F8660 001F84E0 3400A38F */  lw         $v1, 0x34($sp)
     /* F8664 001F84E4 3E00A497 */  lhu        $a0, 0x3E($sp)
-    /* F8668 001F84E8 6B00023C */  lui        $v0, %hi(D_006B20F0)
-    /* F866C 001F84EC F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
+    /* F8668 001F84E8 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
+    /* F866C 001F84EC F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* F8670 001F84F0 80180300 */  sll        $v1, $v1, 2
     /* F8674 001F84F4 21188300 */  addu       $v1, $a0, $v1
     /* F8678 001F84F8 43000010 */  b          .L001F8608
@@ -162,9 +162,9 @@ glabel func_001F8300
     /* F86B4 001F8534 80180300 */  sll        $v1, $v1, 2
     /* F86B8 001F8538 07004010 */  beqz       $v0, .L001F8558
     /* F86BC 001F853C 21188300 */   addu      $v1, $a0, $v1
-    /* F86C0 001F8540 6F00023C */  lui        $v0, %hi(D_006F3BC0)
+    /* F86C0 001F8540 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
     /* F86C4 001F8544 80180300 */  sll        $v1, $v1, 2
-    /* F86C8 001F8548 C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* F86C8 001F8548 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
     /* F86CC 001F854C 06000010 */  b          .L001F8568
     /* F86D0 001F8550 21104300 */   addu      $v0, $v0, $v1
     /* F86D4 001F8554 00000000 */  nop
@@ -186,9 +186,9 @@ glabel func_001F8300
     /* F8708 001F8588 40180300 */  sll        $v1, $v1, 1
     /* F870C 001F858C 06004010 */  beqz       $v0, .L001F85A8
     /* F8710 001F8590 21188300 */   addu      $v1, $a0, $v1
-    /* F8714 001F8594 6F00023C */  lui        $v0, %hi(D_006F3BC0)
+    /* F8714 001F8594 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
     /* F8718 001F8598 80180300 */  sll        $v1, $v1, 2
-    /* F871C 001F859C C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* F871C 001F859C C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
     /* F8720 001F85A0 05000010 */  b          .L001F85B8
     /* F8724 001F85A4 21104300 */   addu      $v0, $v0, $v1
   .L001F85A8:
@@ -205,9 +205,9 @@ glabel func_001F8300
     /* F8748 001F85C8 DC002292 */  lbu        $v0, 0xDC($s1)
     /* F874C 001F85CC 06004010 */  beqz       $v0, .L001F85E8
     /* F8750 001F85D0 21186400 */   addu      $v1, $v1, $a0
-    /* F8754 001F85D4 6F00023C */  lui        $v0, %hi(D_006F3BC0)
+    /* F8754 001F85D4 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
     /* F8758 001F85D8 80180300 */  sll        $v1, $v1, 2
-    /* F875C 001F85DC C03B4224 */  addiu      $v0, $v0, %lo(D_006F3BC0)
+    /* F875C 001F85DC C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
     /* F8760 001F85E0 05000010 */  b          .L001F85F8
     /* F8764 001F85E4 21104300 */   addu      $v0, $v0, $v1
   .L001F85E8:

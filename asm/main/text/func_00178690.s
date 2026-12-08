@@ -311,7 +311,7 @@ glabel func_00178690
     /* 78C84 00178B04 01080046 */  sub.s      $f0, $f1, $f0
     /* 78C88 00178B08 5800A4E7 */  swc1       $f4, 0x58($sp)
     /* 78C8C 00178B0C 5400A2E7 */  swc1       $f2, 0x54($sp)
-    /* 78C90 00178B10 1840040C */  jal        func_00110060
+    /* 78C90 00178B10 1840040C */  jal        CrossProduct__FRC7CVectorRC7CVector
     /* 78C94 00178B14 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 78C98 00178B18 6000A227 */  addiu      $v0, $sp, 0x60
     /* 78C9C 00178B1C 000042C4 */  lwc1       $f2, 0x0($v0)

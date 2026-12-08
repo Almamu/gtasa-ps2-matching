@@ -9,6 +9,6 @@ nonmatching D_00663070
 dlabel D_00663070
     /* 5631F0 00663070 00000000 */ .word 0x00000000
     /* 5631F4 00663074 00000000 */ .word 0x00000000
-    /* 5631F8 00663078 70C05800 */ .word func_0058C070
+    /* 5631F8 00663078 70C05800 */ .word UpdateParameters__23CAEExplosionAudioEntityFP8CAESounds
     /* 5631FC 0066307C 60185800 */ .word func_00581860
 enddlabel D_00663070

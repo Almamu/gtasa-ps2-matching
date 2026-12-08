@@ -99,7 +99,7 @@ glabel func_0029FF30
     /* 1A0200 002A0080 75000010 */  b          .L002A0258
     /* 1A0204 002A0084 000060E6 */   swc1      $f0, 0x0($s3)
   .L002A0088:
-    /* 1A0208 002A0088 B8500A0C */  jal        func_002942E0
+    /* 1A0208 002A0088 B8500A0C */  jal        GetLevelFromPosition__9CTheZonesFPC7CVector
     /* 1A020C 002A008C A000A427 */   addiu     $a0, $sp, 0xA0
     /* 1A0210 002A0090 C347033C */  lui        $v1, (0x47C34FF3 >> 16)
     /* 1A0214 002A0094 2D804000 */  daddu      $s0, $v0, $zero
@@ -168,7 +168,7 @@ glabel func_0029FF30
     /* 1A030C 002A018C 44050046 */  c1         0x544
     /* 1A0310 002A0190 09000012 */  beqz       $s0, .L002A01B8
     /* 1A0314 002A0194 00000000 */   nop
-    /* 1A0318 002A0198 B8500A0C */  jal        func_002942E0
+    /* 1A0318 002A0198 B8500A0C */  jal        GetLevelFromPosition__9CTheZonesFPC7CVector
     /* 1A031C 002A019C 00000000 */   nop
     /* 1A0320 002A01A0 05000212 */  beq        $s0, $v0, .L002A01B8
     /* 1A0324 002A01A4 C040033C */   lui       $v1, (0x40C00000 >> 16)

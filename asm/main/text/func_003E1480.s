@@ -17,14 +17,14 @@ glabel func_003E1480
     /* 2E1610 003E1490 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E1614 003E1494 2D80A000 */  daddu      $s0, $a1, $zero
     /* 2E1618 003E1498 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2E161C 003E149C 1073060C */  jal        func_0019CC40
+    /* 2E161C 003E149C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2E1620 003E14A0 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 2E1624 003E14A4 03004010 */  beqz       $v0, .L003E14B4
     /* 2E1628 003E14A8 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E162C 003E14AC 70000010 */  b          .L003E1670
     /* 2E1630 003E14B0 2D100000 */   daddu     $v0, $zero, $zero
   .L003E14B4:
-    /* 2E1634 003E14B4 9877060C */  jal        func_0019DE60
+    /* 2E1634 003E14B4 9877060C */  jal        IsAlive__4CPedCFv
     /* 2E1638 003E14B8 00000000 */   nop
     /* 2E163C 003E14BC 03004014 */  bnez       $v0, .L003E14CC
     /* 2E1640 003E14C0 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_003E1480
     /* 2E1724 003E15A4 10004314 */  bne        $v0, $v1, .L003E15E8
     /* 2E1728 003E15A8 00000000 */   nop
     /* 2E172C 003E15AC B404028E */  lw         $v0, 0x4B4($s0)
-    /* 2E1730 003E15B0 10BA0F0C */  jal        func_003EE840
+    /* 2E1730 003E15B0 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 2E1734 003E15B4 38004424 */   addiu     $a0, $v0, 0x38
     /* 2E1738 003E15B8 1400438C */  lw         $v1, 0x14($v0)
     /* 2E173C 003E15BC 1400228E */  lw         $v0, 0x14($s1)
@@ -114,7 +114,7 @@ glabel func_003E1480
     /* 2E1778 003E15F8 10004314 */  bne        $v0, $v1, .L003E163C
     /* 2E177C 003E15FC 00000000 */   nop
     /* 2E1780 003E1600 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 2E1784 003E1604 10BA0F0C */  jal        func_003EE840
+    /* 2E1784 003E1604 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 2E1788 003E1608 38004424 */   addiu     $a0, $v0, 0x38
     /* 2E178C 003E160C 1400438C */  lw         $v1, 0x14($v0)
     /* 2E1790 003E1610 1400228E */  lw         $v0, 0x14($s1)

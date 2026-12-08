@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - run: python tools/progress.py --decompilationl report.json
+      - run: python tools/progress.py --decompilationl report.json --commit "$GITHUB_SHA" --message "$(git log -1 --format=%s)"
       - name: upload
         env:
           API_KEY: ${{ secrets.DECOMPILATIONL_API_KEY }}

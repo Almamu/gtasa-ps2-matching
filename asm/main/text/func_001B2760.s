@@ -13,11 +13,11 @@ glabel func_001B2760
     /* B28E0 001B2760 B0FEBD27 */  addiu      $sp, $sp, -0x150
     /* B28E4 001B2764 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* B28E8 001B2768 B000BFFF */  sd         $ra, 0xB0($sp)
-    /* B28EC 001B276C 7B00073C */  lui        $a3, %hi(D_007A8880)
+    /* B28EC 001B276C 7B00073C */  lui        $a3, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* B28F0 001B2770 A000BE7F */  sq         $fp, 0xA0($sp)
     /* B28F4 001B2774 00008344 */  mtc1       $v1, $f0
     /* B28F8 001B2778 9000B77F */  sq         $s7, 0x90($sp)
-    /* B28FC 001B277C 8088E724 */  addiu      $a3, $a3, %lo(D_007A8880)
+    /* B28FC 001B277C 8088E724 */  addiu      $a3, $a3, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* B2900 001B2780 8000B67F */  sq         $s6, 0x80($sp)
     /* B2904 001B2784 4001A627 */  addiu      $a2, $sp, 0x140
     /* B2908 001B2788 7000B57F */  sq         $s5, 0x70($sp)
@@ -73,7 +73,7 @@ glabel func_001B2760
     /* B29D0 001B2850 71000010 */  b          .L001B2A18
     /* B29D4 001B2854 00000000 */   nop
   .L001B2858:
-    /* B29D8 001B2858 D240150C */  jal        func_00550348
+    /* B29D8 001B2858 D240150C */  jal        rand
     /* B29DC 001B285C 00000000 */   nop
     /* B29E0 001B2860 00108244 */  mtc1       $v0, $f2
     /* B29E4 001B2864 4001A0C7 */  lwc1       $f0, 0x140($sp)
@@ -84,7 +84,7 @@ glabel func_001B2760
     /* B29F8 001B2878 43100146 */  div.s      $f1, $f2, $f1
     /* B29FC 001B287C 42081646 */  mul.s      $f1, $f1, $f22
     /* B2A00 001B2880 00000146 */  add.s      $f0, $f0, $f1
-    /* B2A04 001B2884 D240150C */  jal        func_00550348
+    /* B2A04 001B2884 D240150C */  jal        rand
     /* B2A08 001B2888 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* B2A0C 001B288C 00088244 */  mtc1       $v0, $f1
     /* B2A10 001B2890 00000000 */  nop
@@ -95,7 +95,7 @@ glabel func_001B2760
     /* B2A24 001B28A4 03080046 */  div.s      $f0, $f1, $f0
     /* B2A28 001B28A8 02001546 */  mul.s      $f0, $f0, $f21
     /* B2A2C 001B28AC 00C00046 */  add.s      $f0, $f24, $f0
-    /* B2A30 001B28B0 D240150C */  jal        func_00550348
+    /* B2A30 001B28B0 D240150C */  jal        rand
     /* B2A34 001B28B4 000040E6 */   swc1      $f0, 0x0($s2)
     /* B2A38 001B28B8 00088244 */  mtc1       $v0, $f1
     /* B2A3C 001B28BC 0001A427 */  addiu      $a0, $sp, 0x100

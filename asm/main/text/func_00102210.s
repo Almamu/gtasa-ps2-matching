@@ -21,7 +21,7 @@ glabel func_00102210
     /* 23B0 00102230 18004224 */  addiu      $v0, $v0, 0x18
     /* 23B4 00102234 0000A2AC */  sw         $v0, 0x0($a1)
     /* 23B8 00102238 1000053C */  lui        $a1, %hi(func_00102210)
-    /* 23BC 0010223C 8AFD0C0C */  jal        func_0033F628
+    /* 23BC 0010223C 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 23C0 00102240 1022A524 */   addiu     $a1, $a1, %lo(func_00102210)
     /* 23C4 00102244 2D100002 */  daddu      $v0, $s0, $zero
     /* 23C8 00102248 1000BFDF */  ld         $ra, 0x10($sp)

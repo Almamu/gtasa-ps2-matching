@@ -45,7 +45,7 @@ glabel func_002D8410
     /* 1D8608 002D8488 8000013C */  lui        $at, %hi(D_00802744)
     /* 1D860C 002D848C 01000424 */  addiu      $a0, $zero, 0x1
     /* 1D8610 002D8490 44272CC4 */  lwc1       $f12, %lo(D_00802744)($at)
-    /* 1D8614 002D8494 D8590B0C */  jal        func_002D6760
+    /* 1D8614 002D8494 D8590B0C */  jal        DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D8618 002D8498 DF000524 */   addiu     $a1, $zero, 0xDF
     /* 1D861C 002D849C A2000010 */  b          .L002D8728
     /* 1D8620 002D84A0 0000BFDF */   ld        $ra, 0x0($sp)

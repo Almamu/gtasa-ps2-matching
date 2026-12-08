@@ -11,7 +11,7 @@ nonmatching func_00522DA0, 0xC
 
 glabel func_00522DA0
     /* 422F20 00522DA0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 422F24 00522DA4 D8510A08 */  j          func_00294760
-    /* 422F28 00522DA8 D41680AF */   sw        $zero, %gp_rel(D_0066C8C4)($gp)
+    /* 422F24 00522DA4 D8510A08 */  j          FillZonesWithGangColours__9CTheZonesFb
+    /* 422F28 00522DA8 D41680AF */   sw        $zero, %gp_rel(NumSpecificZones__9CGangWars)($gp)
 endlabel func_00522DA0
     /* 422F2C 00522DAC 00000000 */  nop

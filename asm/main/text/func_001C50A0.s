@@ -35,7 +35,7 @@ glabel func_001C50A0
     /* C5278 001C50F8 36A00046 */  c.le.s     $f20, $f0
     /* C527C 001C50FC 04000045 */  bc1f       .L001C5110
     /* C5280 001C5100 06B30046 */   mov.s     $f12, $f22
-    /* C5284 001C5104 AC1A0A0C */  jal        func_00286AB0
+    /* C5284 001C5104 AC1A0A0C */  jal        FindGroundZForCoord__6CWorldFff
     /* C5288 001C5108 46AB0046 */   mov.s     $f13, $f21
     /* C528C 001C510C 06050046 */  mov.s      $f20, $f0
   .L001C5110:

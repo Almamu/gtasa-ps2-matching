@@ -21,7 +21,7 @@ glabel func_0026D4F0
     /* 16D690 0026D510 06660046 */  mov.s      $f24, $f12
     /* 16D694 0026D514 0B008010 */  beqz       $a0, .L0026D544
     /* 16D698 0026D518 C66D0046 */   mov.s     $f23, $f13
-    /* 16D69C 0026D51C 2C09858F */  lw         $a1, %gp_rel(D_0066BB1C)($gp)
+    /* 16D69C 0026D51C 2C09858F */  lw         $a1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 16D6A0 0026D520 A008838F */  lw         $v1, %gp_rel(D_0066BA90)($gp)
     /* 16D6A4 0026D524 2318A300 */  subu       $v1, $a1, $v1
     /* 16D6A8 0026D528 F501612C */  sltiu      $at, $v1, 0x1F5
@@ -32,7 +32,7 @@ glabel func_0026D4F0
     /* 16D6BC 0026D53C 0A000010 */  b          .L0026D568
     /* 16D6C0 0026D540 A8B483A3 */   sb        $v1, %gp_rel(D_00666698)($gp)
   .L0026D544:
-    /* 16D6C4 0026D544 2C09858F */  lw         $a1, %gp_rel(D_0066BB1C)($gp)
+    /* 16D6C4 0026D544 2C09858F */  lw         $a1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 16D6C8 0026D548 A008838F */  lw         $v1, %gp_rel(D_0066BA90)($gp)
     /* 16D6CC 0026D54C 2318A300 */  subu       $v1, $a1, $v1
     /* 16D6D0 0026D550 C900612C */  sltiu      $at, $v1, 0xC9
@@ -77,16 +77,16 @@ glabel func_0026D4F0
     /* 16D768 0026D5E8 3CB4090C */  jal        func_0026D0F0
     /* 16D76C 0026D5EC 41BB0046 */   sub.s     $f13, $f23, $f0
   .L0026D5F0:
-    /* 16D770 0026D5F0 58088497 */  lhu        $a0, %gp_rel(D_0066BA48)($gp)
-    /* 16D774 0026D5F4 7000033C */  lui        $v1, %hi(D_00701E80)
-    /* 16D778 0026D5F8 801E6324 */  addiu      $v1, $v1, %lo(D_00701E80)
+    /* 16D770 0026D5F0 58088497 */  lhu        $a0, %gp_rel(MapLegendCounter__6CRadar)($gp)
+    /* 16D774 0026D5F4 7000033C */  lui        $v1, %hi(MapLegendList__6CRadar)
+    /* 16D778 0026D5F8 801E6324 */  addiu      $v1, $v1, %lo(MapLegendList__6CRadar)
     /* 16D77C 0026D5FC 03000524 */  addiu      $a1, $zero, 0x3
     /* 16D780 0026D600 40200400 */  sll        $a0, $a0, 1
     /* 16D784 0026D604 21186400 */  addu       $v1, $v1, $a0
     /* 16D788 0026D608 000065A4 */  sh         $a1, 0x0($v1)
-    /* 16D78C 0026D60C 58088397 */  lhu        $v1, %gp_rel(D_0066BA48)($gp)
+    /* 16D78C 0026D60C 58088397 */  lhu        $v1, %gp_rel(MapLegendCounter__6CRadar)($gp)
     /* 16D790 0026D610 01006324 */  addiu      $v1, $v1, 0x1
-    /* 16D794 0026D614 580883A7 */  sh         $v1, %gp_rel(D_0066BA48)($gp)
+    /* 16D794 0026D614 580883A7 */  sh         $v1, %gp_rel(MapLegendCounter__6CRadar)($gp)
     /* 16D798 0026D618 2000BFDF */  ld         $ra, 0x20($sp)
     /* 16D79C 0026D61C 1000B8C7 */  lwc1       $f24, 0x10($sp)
     /* 16D7A0 0026D620 0C00B7C7 */  lwc1       $f23, 0xC($sp)

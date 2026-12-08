@@ -29,14 +29,14 @@ glabel func_001E12D0
   .L001E1310:
     /* E1490 001E1310 04000626 */  addiu      $a2, $s0, 0x4
   .L001E1314:
-    /* E1494 001E1314 E80380C7 */  lwc1       $f0, %gp_rel(D_0066B5D8)($gp)
+    /* E1494 001E1314 E80380C7 */  lwc1       $f0, %gp_rel(EmptyNodeAddress)($gp)
     /* E1498 001E1318 1B026238 */  xori       $v0, $v1, 0x21B
     /* E149C 001E131C 0100432C */  sltiu      $v1, $v0, 0x1
     /* E14A0 001E1320 5C00AD27 */  addiu      $t5, $sp, 0x5C
     /* E14A4 001E1324 7449023C */  lui        $v0, (0x497423FE >> 16)
-    /* E14A8 001E1328 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* E14A8 001E1328 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E14AC 001E132C FE234234 */  ori        $v0, $v0, (0x497423FE & 0xFFFF)
-    /* E14B0 001E1330 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* E14B0 001E1330 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* E14B4 001E1334 00608244 */  mtc1       $v0, $f12
     /* E14B8 001E1338 2D280000 */  daddu      $a1, $zero, $zero
     /* E14BC 001E133C 00040926 */  addiu      $t1, $s0, 0x400
@@ -57,16 +57,16 @@ glabel func_001E12D0
     /* E14F8 001E1378 2000A3FF */  sd         $v1, 0x20($sp)
     /* E14FC 001E137C 2800A7FF */  sd         $a3, 0x28($sp)
     /* E1500 001E1380 5C00A78F */  lw         $a3, 0x5C($sp)
-    /* E1504 001E1384 4C96070C */  jal        func_001E5930
+    /* E1504 001E1384 4C96070C */  jal        DoPathSearch__9CPathFindFUc7CVector12CNodeAddress7CVectorP12CNodeAddressPsiPffP12CNodeAddressfb12CNodeAddressbb
     /* E1508 001E1388 46630046 */   mov.s     $f13, $f12
     /* E150C 001E138C 1400028E */  lw         $v0, 0x14($s0)
     /* E1510 001E1390 02004010 */  beqz       $v0, .L001E139C
     /* E1514 001E1394 04000526 */   addiu     $a1, $s0, 0x4
     /* E1518 001E1398 30004524 */  addiu      $a1, $v0, 0x30
   .L001E139C:
-    /* E151C 001E139C 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* E151C 001E139C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E1520 001E13A0 00040626 */  addiu      $a2, $s0, 0x400
-    /* E1524 001E13A4 80628424 */  addiu      $a0, $a0, %lo(D_006A6280)
+    /* E1524 001E13A4 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* E1528 001E13A8 CC99070C */  jal        func_001E6730
     /* E152C 001E13AC 20040726 */   addiu     $a3, $s0, 0x420
     /* E1530 001E13B0 20040286 */  lh         $v0, 0x420($s0)

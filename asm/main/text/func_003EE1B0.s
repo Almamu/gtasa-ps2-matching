@@ -15,7 +15,7 @@ glabel func_003EE1B0
     /* 2EE338 003EE1B8 0013828F */  lw         $v0, %gp_rel(D_0066C4F0)($gp)
     /* 2EE33C 003EE1BC 0A004014 */  bnez       $v0, .L003EE1E8
     /* 2EE340 003EE1C0 4C000424 */   addiu     $a0, $zero, 0x4C
-    /* 2EE344 003EE1C4 C005040C */  jal        func_00101700
+    /* 2EE344 003EE1C4 C005040C */  jal        __nw__FUi
     /* 2EE348 003EE1C8 00000000 */   nop
     /* 2EE34C 003EE1CC 04004010 */  beqz       $v0, .L003EE1E0
     /* 2EE350 003EE1D0 2D204000 */   daddu     $a0, $v0, $zero

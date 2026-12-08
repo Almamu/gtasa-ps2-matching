@@ -48,7 +48,7 @@ glabel func_00232A90
     /* 132C88 00232B08 0D000010 */  b          .L00232B40
     /* 132C8C 00232B0C 00000000 */   nop
   jlabel .L00232B10
-    /* 132C90 00232B10 08D8060C */  jal        func_001B6020
+    /* 132C90 00232B10 08D8060C */  jal        IsObjectPointerValid__FP7CObject
     /* 132C94 00232B14 00000000 */   nop
     /* 132C98 00232B18 09000010 */  b          .L00232B40
     /* 132C9C 00232B1C 00000000 */   nop

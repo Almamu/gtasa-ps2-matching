@@ -20,7 +20,7 @@ glabel func_00423AE0
     /* 323C7C 00423AFC 2D888000 */  daddu      $s1, $a0, $zero
     /* 323C80 00423B00 2D80A000 */  daddu      $s0, $a1, $zero
     /* 323C84 00423B04 2D380000 */  daddu      $a3, $zero, $zero
-    /* 323C88 00423B08 F062100C */  jal        func_00418BC0
+    /* 323C88 00423B08 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 323C8C 00423B0C E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 323C90 00423B10 6600023C */  lui        $v0, %hi(D_0065F080)
     /* 323C94 00423B14 80F04224 */  addiu      $v0, $v0, %lo(D_0065F080)
@@ -29,7 +29,7 @@ glabel func_00423AE0
     /* 323CA0 00423B20 2000248E */  lw         $a0, 0x20($s1)
     /* 323CA4 00423B24 04008010 */  beqz       $a0, .L00423B38
     /* 323CA8 00423B28 2D102002 */   daddu     $v0, $s1, $zero
-    /* 323CAC 00423B2C 74AE0B0C */  jal        func_002EB9D0
+    /* 323CAC 00423B2C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 323CB0 00423B30 20002526 */   addiu     $a1, $s1, 0x20
     /* 323CB4 00423B34 2D102002 */  daddu      $v0, $s1, $zero
   .L00423B38:

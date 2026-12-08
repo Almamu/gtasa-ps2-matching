@@ -93,7 +93,7 @@ glabel func_00322B50
     /* 222DF0 00322C70 04003126 */   addiu     $s1, $s1, 0x4
     /* 222DF4 00322C74 00000000 */  nop
   .L00322C78:
-    /* 222DF8 00322C78 E001040C */  jal        func_00100780
+    /* 222DF8 00322C78 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 222DFC 00322C7C F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322C80:
     /* 222E00 00322C80 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
@@ -145,7 +145,7 @@ glabel func_00322B50
     /* 222EA8 00322D28 04003126 */   addiu     $s1, $s1, 0x4
     /* 222EAC 00322D2C 00000000 */  nop
   .L00322D30:
-    /* 222EB0 00322D30 E001040C */  jal        func_00100780
+    /* 222EB0 00322D30 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 222EB4 00322D34 F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322D38:
     /* 222EB8 00322D38 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
@@ -188,7 +188,7 @@ glabel func_00322B50
     /* 222F40 00322DC0 04003126 */   addiu     $s1, $s1, 0x4
     /* 222F44 00322DC4 00000000 */  nop
   .L00322DC8:
-    /* 222F48 00322DC8 E001040C */  jal        func_00100780
+    /* 222F48 00322DC8 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 222F4C 00322DCC F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322DD0:
     /* 222F50 00322DD0 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
@@ -234,7 +234,7 @@ glabel func_00322B50
     /* 222FE0 00322E60 04003126 */   addiu     $s1, $s1, 0x4
     /* 222FE4 00322E64 00000000 */  nop
   .L00322E68:
-    /* 222FE8 00322E68 E001040C */  jal        func_00100780
+    /* 222FE8 00322E68 E001040C */  jal        Free__10CMemoryMgrFPv
     /* 222FEC 00322E6C F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322E70:
     /* 222FF0 00322E70 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)

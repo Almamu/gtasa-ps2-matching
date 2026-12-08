@@ -51,18 +51,18 @@ glabel func_003E7D20
     /* 2E7F24 003E7DA4 3700A680 */  lb         $a2, 0x37($a1)
     /* 2E7F28 003E7DA8 2000A427 */  addiu      $a0, $sp, 0x20
     /* 2E7F2C 003E7DAC 3800A58C */  lw         $a1, 0x38($a1)
-    /* 2E7F30 003E7DB0 2CE8100C */  jal        func_0043A0B0
+    /* 2E7F30 003E7DB0 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 2E7F34 003E7DB4 01000724 */   addiu     $a3, $zero, 0x1
     /* 2E7F38 003E7DB8 01000224 */  addiu      $v0, $zero, 0x1
     /* 2E7F3C 003E7DBC 2000A427 */  addiu      $a0, $sp, 0x20
     /* 2E7F40 003E7DC0 3300A2A3 */  sb         $v0, 0x33($sp)
     /* 2E7F44 003E7DC4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2E7F48 003E7DC8 88E9100C */  jal        func_0043A620
+    /* 2E7F48 003E7DC8 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 2E7F4C 003E7DCC 3000A0A3 */   sb        $zero, 0x30($sp)
     /* 2E7F50 003E7DD0 1C09110C */  jal        func_00442470
     /* 2E7F54 003E7DD4 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E7F58 003E7DD8 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 2E7F5C 003E7DDC 50E8100C */  jal        func_0043A140
+    /* 2E7F5C 003E7DDC 50E8100C */  jal        __dt__23CTaskSimpleCarSetPedOutFv
     /* 2E7F60 003E7DE0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2E7F64 003E7DE4 1000BFDF */  ld         $ra, 0x10($sp)
     /* 2E7F68 003E7DE8 0000B07B */  lq         $s0, 0x0($sp)

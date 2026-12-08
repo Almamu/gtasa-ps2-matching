@@ -17,7 +17,7 @@ glabel func_0019E0D0
     /* 9E260 0019E0E0 C807848C */  lw         $a0, 0x7C8($a0)
     /* 9E264 0019E0E4 04008010 */  beqz       $a0, .L0019E0F8
     /* 9E268 0019E0E8 2D280002 */   daddu     $a1, $s0, $zero
-    /* 9E26C 0019E0EC EC36140C */  jal        func_0050DBB0
+    /* 9E26C 0019E0EC EC36140C */  jal        ReleaseCoverPointForPed__11CCoverPointFP4CPed
     /* 9E270 0019E0F0 00000000 */   nop
     /* 9E274 0019E0F4 C80700AE */  sw         $zero, 0x7C8($s0)
   .L0019E0F8:

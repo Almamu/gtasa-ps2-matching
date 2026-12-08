@@ -27,11 +27,11 @@ glabel func_00272C50
     /* 172E08 00272C88 00008644 */  mtc1       $a2, $f0
     /* 172E0C 00272C8C 23186500 */  subu       $v1, $v1, $a1
     /* 172E10 00272C90 40180300 */  sll        $v1, $v1, 1
-    /* 172E14 00272C94 7200073C */  lui        $a3, %hi(D_00726870)
+    /* 172E14 00272C94 7200073C */  lui        $a3, %hi(ms_aLodPtrLists__6CWorld)
     /* 172E18 00272C98 A0008046 */  cvt.s.w    $f2, $f0
     /* 172E1C 00272C9C 21188300 */  addu       $v1, $a0, $v1
     /* 172E20 00272CA0 80200300 */  sll        $a0, $v1, 2
-    /* 172E24 00272CA4 7068E724 */  addiu      $a3, $a3, %lo(D_00726870)
+    /* 172E24 00272CA4 7068E724 */  addiu      $a3, $a3, %lo(ms_aLodPtrLists__6CWorld)
     /* 172E28 00272CA8 2138E400 */  addu       $a3, $a3, $a0
     /* 172E2C 00272CAC 4843033C */  lui        $v1, (0x43480000 >> 16)
     /* 172E30 00272CB0 C842043C */  lui        $a0, (0x42C80000 >> 16)
@@ -63,7 +63,7 @@ glabel func_00272C50
     /* 172E98 00272D18 39000010 */  b          .L00272E00
     /* 172E9C 00272D1C 01001164 */   daddiu    $s1, $zero, 0x1
   .L00272D20:
-    /* 172EA0 00272D20 0AED140C */  jal        func_0053B428
+    /* 172EA0 00272D20 0AED140C */  jal        atan2f
     /* 172EA4 00272D24 07230046 */   neg.s     $f12, $f4
     /* 172EA8 00272D28 A80881C7 */  lwc1       $f1, %gp_rel(D_0066BA98)($gp)
     /* 172EAC 00272D2C 01000146 */  sub.s      $f0, $f0, $f1
@@ -79,7 +79,7 @@ glabel func_00272C50
     /* 172ED4 00272D54 01001164 */   daddiu    $s1, $zero, 0x1
   .L00272D58:
     /* 172ED8 00272D58 0000508E */  lw         $s0, 0x0($s2)
-    /* 172EDC 00272D5C BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* 172EDC 00272D5C BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 172EE0 00272D60 2C000396 */  lhu        $v1, 0x2C($s0)
     /* 172EE4 00272D64 24006410 */  beq        $v1, $a0, .L00272DF8
     /* 172EE8 00272D68 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_00272C50
     /* 172F10 00272D90 19000010 */  b          .L00272DF8
     /* 172F14 00272D94 00000000 */   nop
   .L00272D98:
-    /* 172F18 00272D98 F40C8393 */  lbu        $v1, %gp_rel(D_0066BEE4)($gp)
+    /* 172F18 00272D98 F40C8393 */  lbu        $v1, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 172F1C 00272D9C 16006014 */  bnez       $v1, .L00272DF8
     /* 172F20 00272DA0 00000000 */   nop
     /* 172F24 00272DA4 14002012 */  beqz       $s1, .L00272DF8

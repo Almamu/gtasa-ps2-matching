@@ -52,7 +52,7 @@ glabel func_00375F88
     /* 2761A0 00376020 18000624 */   addiu     $a2, $zero, 0x18
     /* 2761A4 00376024 8000A68F */  lw         $a2, 0x80($sp)
     /* 2761A8 00376028 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2761AC 0037602C CEDE0C0C */  jal        func_00337B38
+    /* 2761AC 0037602C CEDE0C0C */  jal        RwStreamRead
     /* 2761B0 00376030 2D28A003 */   daddu     $a1, $sp, $zero
     /* 2761B4 00376034 8000A38F */  lw         $v1, 0x80($sp)
     /* 2761B8 00376038 B0004314 */  bne        $v0, $v1, .L003762FC

@@ -41,8 +41,8 @@ glabel func_00589D30
     /* 489F18 00589D98 1E180346 */  madda.s    $f3, $f3
     /* 489F1C 00589D9C 5C200446 */  madd.s     $f1, $f4, $f4
     /* 489F20 00589DA0 2200C384 */  lh         $v1, 0x22($a2)
-    /* 489F24 00589DA4 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 489F28 00589DA8 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 489F24 00589DA4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 489F28 00589DA8 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 489F2C 00589DAC 3C1C0300 */  dsll32     $v1, $v1, 16
     /* 489F30 00589DB0 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 489F34 00589DB4 80180300 */  sll        $v1, $v1, 2

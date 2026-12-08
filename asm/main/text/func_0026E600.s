@@ -109,10 +109,10 @@ glabel func_0026E600
     /* 16E8E8 0026E768 7000013C */  lui        $at, %hi(D_006FFAB0)
     /* 16E8EC 0026E76C B0FA22C4 */  lwc1       $f2, %lo(D_006FFAB0)($at)
     /* 16E8F0 0026E770 00588244 */  mtc1       $v0, $f11
-    /* 16E8F4 0026E774 680885C7 */  lwc1       $f5, %gp_rel(D_0066BA58)($gp)
+    /* 16E8F4 0026E774 680885C7 */  lwc1       $f5, %gp_rel(m_radarRange__6CRadar)($gp)
     /* 16E8F8 0026E778 9842023C */  lui        $v0, (0x42980000 >> 16)
     /* 16E8FC 0026E77C 00508244 */  mtc1       $v0, $f10
-    /* 16E900 0026E780 600884C7 */  lwc1       $f4, %gp_rel(D_0066BA50)($gp)
+    /* 16E900 0026E780 600884C7 */  lwc1       $f4, %gp_rel(vec2DRadarOrigin__6CRadar)($gp)
     /* 16E904 0026E784 7000013C */  lui        $at, %hi(D_006FFAB4)
     /* 16E908 0026E788 BF43023C */  lui        $v0, (0x43BF0000 >> 16)
     /* 16E90C 0026E78C B4FA21C4 */  lwc1       $f1, %lo(D_006FFAB4)($at)
@@ -200,11 +200,11 @@ glabel func_0026E600
     /* 16EA44 0026E8C4 0E000010 */  b          .L0026E900
     /* 16EA48 0026E8C8 3000BFDF */   ld        $ra, 0x30($sp)
   .L0026E8CC:
-    /* 16EA4C 0026E8CC 680880C7 */  lwc1       $f0, %gp_rel(D_0066BA58)($gp)
+    /* 16EA4C 0026E8CC 680880C7 */  lwc1       $f0, %gp_rel(m_radarRange__6CRadar)($gp)
     /* 16EA50 0026E8D0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 16EA54 0026E8D4 00088244 */  mtc1       $v0, $f1
     /* 16EA58 0026E8D8 700884C7 */  lwc1       $f4, %gp_rel(D_0066BA60)($gp)
-    /* 16EA5C 0026E8DC 600886C7 */  lwc1       $f6, %gp_rel(D_0066BA50)($gp)
+    /* 16EA5C 0026E8DC 600886C7 */  lwc1       $f6, %gp_rel(vec2DRadarOrigin__6CRadar)($gp)
     /* 16EA60 0026E8E0 640885C7 */  lwc1       $f5, %gp_rel(D_0066BA54)($gp)
     /* 16EA64 0026E8E4 740883C7 */  lwc1       $f3, %gp_rel(D_0066BA64)($gp)
     /* 16EA68 0026E8E8 030A0046 */  div.s      $f8, $f1, $f0

@@ -42,7 +42,7 @@ glabel func_002B8C90
     /* 1B8E78 002B8CF8 06000324 */  addiu      $v1, $zero, 0x6
     /* 1B8E7C 002B8CFC 13008314 */  bne        $a0, $v1, .L002B8D4C
     /* 1B8E80 002B8D00 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1B8E84 002B8D04 B48F090C */  jal        func_00263ED0
+    /* 1B8E84 002B8D04 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1B8E88 002B8D08 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B8E8C 002B8D0C 0F000212 */  beq        $s0, $v0, .L002B8D4C
     /* 1B8E90 002B8D10 00000000 */   nop

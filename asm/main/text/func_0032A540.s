@@ -110,7 +110,7 @@ glabel func_0032A540
     /* 22A834 0032A6B4 1C002692 */  lbu        $a2, 0x1C($s1)
     /* 22A838 0032A6B8 2410C200 */  and        $v0, $a2, $v0
     /* 22A83C 0032A6BC 25104300 */  or         $v0, $v0, $v1
-    /* 22A840 0032A6C0 E83A040C */  jal        func_0010EBA0
+    /* 22A840 0032A6C0 E83A040C */  jal        __dt__7CMatrixFv
     /* 22A844 0032A6C4 1C0022A2 */   sb        $v0, 0x1C($s1)
     /* 22A848 0032A6C8 2000BFDF */  ld         $ra, 0x20($sp)
     /* 22A84C 0032A6CC 1000B17B */  lq         $s1, 0x10($sp)

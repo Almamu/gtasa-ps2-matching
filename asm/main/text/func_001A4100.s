@@ -88,7 +88,7 @@ glabel func_001A4100
     /* A438C 001A420C 9C00A727 */  addiu      $a3, $sp, 0x9C
     /* A4390 001A4210 2D480000 */  daddu      $t1, $zero, $zero
     /* A4394 001A4214 2D500000 */  daddu      $t2, $zero, $zero
-    /* A4398 001A4218 90FE090C */  jal        func_0027FA40
+    /* A4398 001A4218 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* A439C 001A421C 2D580001 */   daddu     $t3, $t0, $zero
     /* A43A0 001A4220 FF004230 */  andi       $v0, $v0, 0xFF
     /* A43A4 001A4224 03004014 */  bnez       $v0, .L001A4234

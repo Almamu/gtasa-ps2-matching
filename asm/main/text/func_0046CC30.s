@@ -14,7 +14,7 @@ glabel func_0046CC30
     /* 36CDB4 0046CC34 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 36CDB8 0046CC38 1000BFFF */  sd         $ra, 0x10($sp)
     /* 36CDBC 0046CC3C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 36CDC0 0046CC40 5C90090C */  jal        func_00264170
+    /* 36CDC0 0046CC40 5C90090C */  jal        FindPlayerWanted__Fi
     /* 36CDC4 0046CC44 2D80A000 */   daddu     $s0, $a1, $zero
     /* 36CDC8 0046CC48 2C00458C */  lw         $a1, 0x2C($v0)
     /* 36CDCC 0046CC4C 0200A128 */  slti       $at, $a1, 0x2
@@ -47,7 +47,7 @@ glabel func_0046CC30
   .L0046CCB0:
     /* 36CE30 0046CCB0 3A00A314 */  bne        $a1, $v1, .L0046CD9C
     /* 36CE34 0046CCB4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 36CE38 0046CCB8 4C90090C */  jal        func_00264130
+    /* 36CE38 0046CCB8 4C90090C */  jal        FindPlayerPed__Fi
     /* 36CE3C 0046CCBC 00000000 */   nop
     /* 36CE40 0046CCC0 A805438C */  lw         $v1, 0x5A8($v0)
     /* 36CE44 0046CCC4 35006014 */  bnez       $v1, .L0046CD9C
@@ -60,7 +60,7 @@ glabel func_0046CC30
     /* 36CE60 0046CCE0 03000524 */   addiu     $a1, $zero, 0x3
     /* 36CE64 0046CCE4 22004010 */  beqz       $v0, .L0046CD70
     /* 36CE68 0046CCE8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 36CE6C 0046CCEC 4C90090C */  jal        func_00264130
+    /* 36CE6C 0046CCEC 4C90090C */  jal        FindPlayerPed__Fi
     /* 36CE70 0046CCF0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 36CE74 0046CCF4 58074480 */  lb         $a0, 0x758($v0)
     /* 36CE78 0046CCF8 C0180400 */  sll        $v1, $a0, 3
@@ -74,7 +74,7 @@ glabel func_0046CC30
     /* 36CE98 0046CD18 01000224 */  addiu      $v0, $zero, 0x1
     /* 36CE9C 0046CD1C 13006210 */  beq        $v1, $v0, .L0046CD6C
     /* 36CEA0 0046CD20 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 36CEA4 0046CD24 4C90090C */  jal        func_00264130
+    /* 36CEA4 0046CD24 4C90090C */  jal        FindPlayerPed__Fi
     /* 36CEA8 0046CD28 00000000 */   nop
     /* 36CEAC 0046CD2C 58074480 */  lb         $a0, 0x758($v0)
     /* 36CEB0 0046CD30 C0180400 */  sll        $v1, $a0, 3

@@ -17,7 +17,7 @@ glabel func_0047C460
     /* 37C5F0 0047C470 2D908000 */  daddu      $s2, $a0, $zero
     /* 37C5F4 0047C474 2D88A000 */  daddu      $s1, $a1, $zero
     /* 37C5F8 0047C478 0000B07F */  sq         $s0, 0x0($sp)
-    /* 37C5FC 0047C47C 9877060C */  jal        func_0019DE60
+    /* 37C5FC 0047C47C 9877060C */  jal        IsAlive__4CPedCFv
     /* 37C600 0047C480 2D202002 */   daddu     $a0, $s1, $zero
     /* 37C604 0047C484 04004014 */  bnez       $v0, .L0047C498
     /* 37C608 0047C488 2D800000 */   daddu     $s0, $zero, $zero
@@ -42,7 +42,7 @@ glabel func_0047C460
     /* 37C650 0047C4D0 01001064 */  daddiu     $s0, $zero, 0x1
     /* 37C654 0047C4D4 00000000 */  nop
   .L0047C4D8:
-    /* 37C658 0047C4D8 1039120C */  jal        func_0048E440
+    /* 37C658 0047C4D8 1039120C */  jal        GetStatus__22CPedScriptedTaskRecordFPC4CPed
     /* 37C65C 0047C4DC 2D202002 */   daddu     $a0, $s1, $zero
     /* 37C660 0047C4E0 0B004010 */  beqz       $v0, .L0047C510
     /* 37C664 0047C4E4 00000000 */   nop
@@ -62,7 +62,7 @@ glabel func_0047C460
     /* 37C690 0047C510 23000012 */  beqz       $s0, .L0047C5A0
     /* 37C694 0047C514 00000000 */   nop
     /* 37C698 0047C518 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 37C69C 0047C51C 10BA0F0C */  jal        func_003EE840
+    /* 37C69C 0047C51C 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
     /* 37C6A0 0047C520 38004424 */   addiu     $a0, $v0, 0x38
     /* 37C6A4 0047C524 2D904000 */  daddu      $s2, $v0, $zero
     /* 37C6A8 0047C528 1D004012 */  beqz       $s2, .L0047C5A0

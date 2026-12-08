@@ -24,7 +24,7 @@ glabel func_00291E70
     /* 19201C 00291E9C 3442033C */  lui        $v1, (0x42340000 >> 16)
     /* 192020 00291EA0 4000A524 */  addiu      $a1, $a1, 0x40
     /* 192024 00291EA4 1643043C */  lui        $a0, (0x43160000 >> 16)
-    /* 192028 00291EA8 040A85AF */  sw         $a1, %gp_rel(D_0066BBF4)($gp)
+    /* 192028 00291EA8 040A85AF */  sw         $a1, %gp_rel(ms_pCameraPosn__18CVisibilityPlugins)($gp)
     /* 19202C 00291EAC 42080146 */  mul.s      $f1, $f1, $f1
     /* 192030 00291EB0 C2180546 */  mul.s      $f3, $f3, $f5
     /* 192034 00291EB4 00008344 */  mtc1       $v1, $f0
@@ -46,13 +46,13 @@ glabel func_00291E70
     /* 192074 00291EF4 00008344 */  mtc1       $v1, $f0
     /* 192078 00291EF8 00000000 */  nop
     /* 19207C 00291EFC 100A81E7 */  swc1       $f1, %gp_rel(D_0066BC00)($gp)
-    /* 192080 00291F00 140A81E7 */  swc1       $f1, %gp_rel(D_0066BC04)($gp)
+    /* 192080 00291F00 140A81E7 */  swc1       $f1, %gp_rel(ms_bigVehicleLod0Dist__18CVisibilityPlugins)($gp)
     /* 192084 00291F04 42180346 */  mul.s      $f1, $f3, $f3
     /* 192088 00291F08 02000546 */  mul.s      $f0, $f0, $f5
-    /* 19208C 00291F0C 0C0A81E7 */  swc1       $f1, %gp_rel(D_0066BBFC)($gp)
+    /* 19208C 00291F0C 0C0A81E7 */  swc1       $f1, %gp_rel(ms_vehicleLod0Dist__18CVisibilityPlugins)($gp)
     /* 192090 00291F10 02000046 */  mul.s      $f0, $f0, $f0
     /* 192094 00291F14 42100546 */  mul.s      $f1, $f2, $f5
-    /* 192098 00291F18 180A80E7 */  swc1       $f0, %gp_rel(D_0066BC08)($gp)
+    /* 192098 00291F18 180A80E7 */  swc1       $f0, %gp_rel(ms_pedLodDist__18CVisibilityPlugins)($gp)
     /* 19209C 00291F1C 02080146 */  mul.s      $f0, $f1, $f1
     /* 1920A0 00291F20 0800E003 */  jr         $ra
     /* 1920A4 00291F24 1C0A80E7 */   swc1      $f0, %gp_rel(D_0066BC0C)($gp)

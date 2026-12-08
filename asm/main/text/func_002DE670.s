@@ -87,10 +87,10 @@ glabel func_002DE670
     /* 1DE910 002DE790 1F00C224 */   addiu     $v0, $a2, 0x1F
     /* 1DE914 002DE794 43210200 */  sra        $a0, $v0, 5
   .L002DE798:
-    /* 1DE918 002DE798 E07F0B0C */  jal        func_002DFF80
+    /* 1DE918 002DE798 E07F0B0C */  jal        GetUniquePickupIndex__8CPickupsFi
     /* 1DE91C 002DE79C 00000000 */   nop
     /* 1DE920 002DE7A0 07000424 */  addiu      $a0, $zero, 0x7
-    /* 1DE924 002DE7A4 80AE090C */  jal        func_0026BA00
+    /* 1DE924 002DE7A4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 1DE928 002DE7A8 2D284000 */   daddu     $a1, $v0, $zero
     /* 1DE92C 002DE7AC 8000033C */  lui        $v1, %hi(D_00803274)
     /* 1DE930 002DE7B0 40211000 */  sll        $a0, $s0, 5
@@ -122,10 +122,10 @@ glabel func_002DE670
     /* 1DE994 002DE814 00000000 */  nop
   .L002DE818:
     /* 1DE998 002DE818 8000043C */  lui        $a0, %hi(D_0080328C)
-    /* 1DE99C 002DE81C 8000033C */  lui        $v1, %hi(D_00803270)
+    /* 1DE99C 002DE81C 8000033C */  lui        $v1, %hi(aPickUps__8CPickups)
     /* 1DE9A0 002DE820 40291000 */  sll        $a1, $s0, 5
     /* 1DE9A4 002DE824 8C328424 */  addiu      $a0, $a0, %lo(D_0080328C)
-    /* 1DE9A8 002DE828 70326324 */  addiu      $v1, $v1, %lo(D_00803270)
+    /* 1DE9A8 002DE828 70326324 */  addiu      $v1, $v1, %lo(aPickUps__8CPickups)
     /* 1DE9AC 002DE82C 21208500 */  addu       $a0, $a0, $a1
     /* 1DE9B0 002DE830 21306500 */  addu       $a2, $v1, $a1
     /* 1DE9B4 002DE834 000080A0 */  sb         $zero, 0x0($a0)

@@ -71,9 +71,9 @@ glabel func_0088FB80
     /* 22D8 0088FC58 B044150C */  jal        strcasecmp
     /* 22DC 0088FC5C C81A80AF */   sw        $zero, 0x1AC8($gp) /* Failed to symbolize address 0x0066CCB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 22E0 0088FC60 03004010 */  beqz       $v0, .L0088FC70
-    /* 22E4 0088FC64 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 22E4 0088FC64 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 22E8 0088FC68 A804160C */  jal        func_005812A0
-    /* 22EC 0088FC6C 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 22EC 0088FC6C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0088FC70:
     /* 22F0 0088FC70 880F8393 */  lbu        $v1, 0xF88($gp) /* Failed to symbolize address 0x0066C178 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 22F4 0088FC74 CA006010 */  beqz       $v1, .L0088FFA0
@@ -130,7 +130,7 @@ glabel func_0088FB80
     /* 23B8 0088FD38 69002392 */  lbu        $v1, 0x69($s1)
     /* 23BC 0088FD3C 06006014 */  bnez       $v1, .L0088FD58
     /* 23C0 0088FD40 00000000 */   nop
-    /* 23C4 0088FD44 80550F0C */  jal        func_003D5600
+    /* 23C4 0088FD44 80550F0C */  jal        Play__10FxSystem_cFv
     /* 23C8 0088FD48 00000000 */   nop
     /* 23CC 0088FD4C 01000324 */  addiu      $v1, $zero, 0x1
     /* 23D0 0088FD50 680023A2 */  sb         $v1, 0x68($s1)
@@ -156,12 +156,12 @@ glabel func_0088FB80
     /* 2418 0088FD98 15002010 */  beqz       $at, .L0088FDF0
     /* 241C 0088FD9C 00000000 */   nop
     /* 2420 0088FDA0 8900023C */  lui        $v0, %hi(D_00894AD0)
-    /* 2424 0088FDA4 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 2424 0088FDA4 6A00043C */  lui        $a0, %hi(TheText)
     /* 2428 0088FDA8 C0180500 */  sll        $v1, $a1, 3
     /* 242C 0088FDAC D04A4224 */  addiu      $v0, $v0, %lo(D_00894AD0)
     /* 2430 0088FDB0 21284300 */  addu       $a1, $v0, $v1
-    /* 2434 0088FDB4 643B060C */  jal        func_0018ED90
-    /* 2438 0088FDB8 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 2434 0088FDB4 643B060C */  jal        Get__5CTextFPCc
+    /* 2438 0088FDB8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 243C 0088FDBC DC1A858F */  lw         $a1, 0x1ADC($gp) /* Failed to symbolize address 0x0066CCCC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2440 0088FDC0 8900033C */  lui        $v1, %hi(D_00894DD0)
     /* 2444 0088FDC4 2D204000 */  daddu      $a0, $v0, $zero

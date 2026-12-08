@@ -93,7 +93,7 @@ glabel func_004AE430
     /* 3AE6E4 004AE564 00608344 */  mtc1       $v1, $f12
     /* 3AE6E8 004AE568 F4010524 */  addiu      $a1, $zero, 0x1F4
     /* 3AE6EC 004AE56C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3AE6F0 004AE570 F062100C */  jal        func_00418BC0
+    /* 3AE6F0 004AE570 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 3AE6F4 004AE574 2D380000 */   daddu     $a3, $zero, $zero
   .L004AE578:
     /* 3AE6F8 004AE578 AD000010 */  b          .L004AE830
@@ -114,9 +114,9 @@ glabel func_004AE430
     /* 3AE72C 004AE5AC 00000000 */   nop
   .L004AE5B0:
     /* 3AE730 004AE5B0 0C00428E */  lw         $v0, 0xC($s2)
-    /* 3AE734 004AE5B4 943A120C */  jal        func_0048EA50
+    /* 3AE734 004AE5B4 943A120C */  jal        CountMembers__19CPedGroupMembershipCFv
     /* 3AE738 004AE5B8 08004424 */   addiu     $a0, $v0, 0x8
-    /* 3AE73C 004AE5BC D240150C */  jal        func_00550348
+    /* 3AE73C 004AE5BC D240150C */  jal        rand
     /* 3AE740 004AE5C0 2D804000 */   daddu     $s0, $v0, $zero
     /* 3AE744 004AE5C4 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3AE748 004AE5C8 00108244 */  mtc1       $v0, $f2
@@ -131,20 +131,20 @@ glabel func_004AE430
     /* 3AE76C 004AE5EC 02080046 */  mul.s      $f0, $f1, $f0
     /* 3AE770 004AE5F0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3AE774 004AE5F4 00000544 */  mfc1       $a1, $f0
-    /* 3AE778 004AE5F8 543A120C */  jal        func_0048E950
+    /* 3AE778 004AE5F8 543A120C */  jal        GetMember__19CPedGroupMembershipCFi
     /* 3AE77C 004AE5FC 08004424 */   addiu     $a0, $v0, 0x8
     /* 3AE780 004AE600 2D804000 */  daddu      $s0, $v0, $zero
     /* 3AE784 004AE604 06001116 */  bne        $s0, $s1, .L004AE620
     /* 3AE788 004AE608 00000000 */   nop
     /* 3AE78C 004AE60C 0C00428E */  lw         $v0, 0xC($s2)
-    /* 3AE790 004AE610 503A120C */  jal        func_0048E940
+    /* 3AE790 004AE610 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3AE794 004AE614 08004424 */   addiu     $a0, $v0, 0x8
     /* 3AE798 004AE618 2D804000 */  daddu      $s0, $v0, $zero
     /* 3AE79C 004AE61C 00000000 */  nop
   .L004AE620:
     /* 3AE7A0 004AE620 4B000012 */  beqz       $s0, .L004AE750
     /* 3AE7A4 004AE624 00000000 */   nop
-    /* 3AE7A8 004AE628 D240150C */  jal        func_00550348
+    /* 3AE7A8 004AE628 D240150C */  jal        rand
     /* 3AE7AC 004AE62C 00000000 */   nop
     /* 3AE7B0 004AE630 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 3AE7B4 004AE634 00088344 */  mtc1       $v1, $f1

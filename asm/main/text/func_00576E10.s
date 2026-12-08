@@ -17,8 +17,8 @@ glabel func_00576E10
     /* 476FA0 00576E20 0000B07F */  sq         $s0, 0x0($sp)
     /* 476FA4 00576E24 2D888000 */  daddu      $s1, $a0, $zero
     /* 476FA8 00576E28 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 476FAC 00576E2C 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 476FB0 00576E30 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 476FAC 00576E2C 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 476FB0 00576E30 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 476FB4 00576E34 E05F150C */  jal        func_00557F80
     /* 476FB8 00576E38 8A000524 */   addiu     $a1, $zero, 0x8A
     /* 476FBC 00576E3C 82004010 */  beqz       $v0, .L00577048

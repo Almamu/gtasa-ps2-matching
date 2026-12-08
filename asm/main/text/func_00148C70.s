@@ -69,7 +69,7 @@ glabel func_00148C70
   .L00148D40:
     /* 48EC0 00148D40 80101500 */  sll        $v0, $s5, 2
     /* 48EC4 00148D44 21105400 */  addu       $v0, $v0, $s4
-    /* 48EC8 00148D48 4CFE0C0C */  jal        func_0033F930
+    /* 48EC8 00148D48 4CFE0C0C */  jal        RwFrameGetLTM
     /* 48ECC 00148D4C 8806448C */   lw        $a0, 0x688($v0)
     /* 48ED0 00148D50 2D884000 */  daddu      $s1, $v0, $zero
     /* 48ED4 00148D54 12000224 */  addiu      $v0, $zero, 0x12
@@ -216,7 +216,7 @@ glabel func_00148C70
     /* 490E8 00148F68 B400A0C7 */  lwc1       $f0, 0xB4($sp)
     /* 490EC 00148F6C A80040E6 */  swc1       $f0, 0xA8($s2)
     /* 490F0 00148F70 B800A0C7 */  lwc1       $f0, 0xB8($sp)
-    /* 490F4 00148F74 E83A040C */  jal        func_0010EBA0
+    /* 490F4 00148F74 E83A040C */  jal        __dt__7CMatrixFv
     /* 490F8 00148F78 AC0040E6 */   swc1      $f0, 0xAC($s2)
     /* 490FC 00148F7C 08000010 */  b          .L00148FA0
     /* 49100 00148F80 00000000 */   nop
@@ -274,7 +274,7 @@ glabel func_00148C70
     /* 491C8 00149048 D0E40D0C */  jal        func_00379340
     /* 491CC 0014904C 2D280002 */   daddu     $a1, $s0, $zero
     /* 491D0 00149050 5C01A48F */  lw         $a0, 0x15C($sp)
-    /* 491D4 00149054 90470A0C */  jal        func_00291E40
+    /* 491D4 00149054 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
     /* 491D8 00149058 2D280000 */   daddu     $a1, $zero, $zero
     /* 491DC 0014905C 5C01A58F */  lw         $a1, 0x15C($sp)
     /* 491E0 00149060 2D204002 */  daddu      $a0, $s2, $zero
@@ -725,9 +725,9 @@ glabel func_00148C70
     /* 4985C 001496DC F800A0E7 */   swc1      $f0, 0xF8($sp)
   .L001496E0:
     /* 49860 001496E0 22004386 */  lh         $v1, 0x22($s2)
-    /* 49864 001496E4 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 49864 001496E4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 49868 001496E8 1400918E */  lw         $s1, 0x14($s4)
-    /* 4986C 001496EC 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 4986C 001496EC 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 49870 001496F0 1400508E */  lw         $s0, 0x14($s2)
     /* 49874 001496F4 80180300 */  sll        $v1, $v1, 2
     /* 49878 001496F8 21104300 */  addu       $v0, $v0, $v1

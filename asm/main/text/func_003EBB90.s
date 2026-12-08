@@ -62,7 +62,7 @@ glabel func_003EBB90
     /* 2EBDC0 003EBC40 03000010 */  b          .L003EBC50
     /* 2EBDC4 003EBC44 2D100000 */   daddu     $v0, $zero, $zero
   .L003EBC48:
-    /* 2EBDC8 003EBC48 9877060C */  jal        func_0019DE60
+    /* 2EBDC8 003EBC48 9877060C */  jal        IsAlive__4CPedCFv
     /* 2EBDCC 003EBC4C 2D20A000 */   daddu     $a0, $a1, $zero
   .L003EBC50:
     /* 2EBDD0 003EBC50 0000BFDF */  ld         $ra, 0x0($sp)

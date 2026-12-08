@@ -21,17 +21,17 @@ glabel func_0043DB60
     /* 33DD00 0043DB80 0000A0FF */  sd         $zero, 0x0($sp)
     /* 33DD04 0043DB84 2D80A000 */  daddu      $s0, $a1, $zero
     /* 33DD08 0043DB88 44838CC7 */  lwc1       $f12, %gp_rel(D_00663534)($gp)
-    /* 33DD0C 0043DB8C 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* 33DD0C 0043DB8C 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 33DD10 0043DB90 D800A427 */  addiu      $a0, $sp, 0xD8
-    /* 33DD14 0043DB94 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* 33DD14 0043DB94 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* 33DD18 0043DB98 08002626 */  addiu      $a2, $s1, 0x8
     /* 33DD1C 0043DB9C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 33DD20 0043DBA0 C8A3070C */  jal        func_001E8F20
+    /* 33DD20 0043DBA0 C8A3070C */  jal        FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
     /* 33DD24 0043DBA4 2D580000 */   daddu     $t3, $zero, $zero
     /* 33DD28 0043DBA8 D800A68F */  lw         $a2, 0xD8($sp)
-    /* 33DD2C 0043DBAC 6A00053C */  lui        $a1, %hi(D_006A6280)
+    /* 33DD2C 0043DBAC 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 33DD30 0043DBB0 C800A427 */  addiu      $a0, $sp, 0xC8
-    /* 33DD34 0043DBB4 8062A524 */  addiu      $a1, $a1, %lo(D_006A6280)
+    /* 33DD34 0043DBB4 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
     /* 33DD38 0043DBB8 28B0070C */  jal        func_001EC0A0
     /* 33DD3C 0043DBBC DF00A727 */   addiu     $a3, $sp, 0xDF
     /* 33DD40 0043DBC0 DF00A293 */  lbu        $v0, 0xDF($sp)
@@ -263,8 +263,8 @@ glabel func_0043DB60
     /* 33E07C 0043DEFC AE004014 */  bnez       $v0, .L0043E1B8
     /* 33E080 0043DF00 00000000 */   nop
     /* 33E084 0043DF04 22000486 */  lh         $a0, 0x22($s0)
-    /* 33E088 0043DF08 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 33E08C 0043DF0C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 33E088 0043DF08 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 33E08C 0043DF0C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 33E090 0043DF10 1400028E */  lw         $v0, 0x14($s0)
     /* 33E094 0043DF14 80200400 */  sll        $a0, $a0, 2
     /* 33E098 0043DF18 21186400 */  addu       $v1, $v1, $a0
@@ -479,10 +479,10 @@ glabel func_0043DB60
     /* 33E388 0043E208 00608244 */  mtc1       $v0, $f12
     /* 33E38C 0043E20C 2D280000 */  daddu      $a1, $zero, $zero
     /* 33E390 0043E210 2D300000 */  daddu      $a2, $zero, $zero
-    /* 33E394 0043E214 F062100C */  jal        func_00418BC0
+    /* 33E394 0043E214 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 33E398 0043E218 2D380000 */   daddu     $a3, $zero, $zero
     /* 33E39C 0043E21C A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 33E3A0 0043E220 2C63100C */  jal        func_00418CB0
+    /* 33E3A0 0043E220 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 33E3A4 0043E224 2D280002 */   daddu     $a1, $s0, $zero
     /* 33E3A8 0043E228 1400248E */  lw         $a0, 0x14($s1)
     /* 33E3AC 0043E22C 7C00023C */  lui        $v0, %hi(D_007C3D76)
@@ -500,7 +500,7 @@ glabel func_0043DB60
     /* 33E3DC 0043E25C 00000000 */   nop
     /* 33E3E0 0043E260 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 33E3E4 0043E264 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 33E3E8 0043E268 1463100C */  jal        func_00418C50
+    /* 33E3E8 0043E268 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 33E3EC 0043E26C 2D800000 */   daddu     $s0, $zero, $zero
     /* 33E3F0 0043E270 36000010 */  b          .L0043E34C
     /* 33E3F4 0043E274 2D100002 */   daddu     $v0, $s0, $zero
@@ -552,13 +552,13 @@ glabel func_0043DB60
     /* 33E4A0 0043E320 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 33E4A4 0043E324 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 33E4A8 0043E328 180020AE */  sw         $zero, 0x18($s1)
-    /* 33E4AC 0043E32C 1463100C */  jal        func_00418C50
+    /* 33E4AC 0043E32C 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 33E4B0 0043E330 01001064 */   daddiu    $s0, $zero, 0x1
     /* 33E4B4 0043E334 05000010 */  b          .L0043E34C
     /* 33E4B8 0043E338 2D100002 */   daddu     $v0, $s0, $zero
   .L0043E33C:
     /* 33E4BC 0043E33C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 33E4C0 0043E340 1463100C */  jal        func_00418C50
+    /* 33E4C0 0043E340 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 33E4C4 0043E344 2D800000 */   daddu     $s0, $zero, $zero
     /* 33E4C8 0043E348 2D100002 */  daddu      $v0, $s0, $zero
   .L0043E34C:

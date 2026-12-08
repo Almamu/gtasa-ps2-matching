@@ -13,7 +13,7 @@ glabel func_00292010
     /* 192190 00292010 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 192194 00292014 0000BFFF */  sd         $ra, 0x0($sp)
     /* 192198 00292018 0400848C */  lw         $a0, 0x4($a0)
-    /* 19219C 0029201C 24BB828F */  lw         $v0, %gp_rel(D_00666D14)($gp)
+    /* 19219C 0029201C 24BB828F */  lw         $v0, %gp_rel(ms_framePluginOffset__18CVisibilityPlugins)($gp)
     /* 1921A0 00292020 21108200 */  addu       $v0, $a0, $v0
     /* 1921A4 00292024 0000438C */  lw         $v1, 0x0($v0)
     /* 1921A8 00292028 1400628C */  lw         $v0, 0x14($v1)
@@ -27,7 +27,7 @@ glabel func_00292010
     /* 1921C8 00292048 1400A0E7 */  swc1       $f0, 0x14($sp)
     /* 1921CC 0029204C 1400628C */  lw         $v0, 0x14($v1)
     /* 1921D0 00292050 200040C4 */  lwc1       $f0, 0x20($v0)
-    /* 1921D4 00292054 4CFE0C0C */  jal        func_0033F930
+    /* 1921D4 00292054 4CFE0C0C */  jal        RwFrameGetLTM
     /* 1921D8 00292058 1800A0E7 */   swc1      $f0, 0x18($sp)
     /* 1921DC 0029205C 1000A427 */  addiu      $a0, $sp, 0x10
     /* 1921E0 00292060 2D384000 */  daddu      $a3, $v0, $zero

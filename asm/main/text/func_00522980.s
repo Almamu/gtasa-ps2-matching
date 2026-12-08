@@ -13,11 +13,11 @@ glabel func_00522980
     /* 422B00 00522980 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 422B04 00522984 1000BFFF */  sd         $ra, 0x10($sp)
     /* 422B08 00522988 0000B07F */  sq         $s0, 0x0($sp)
-    /* 422B0C 0052298C F016838F */  lw         $v1, %gp_rel(D_0066C8E0)($gp)
+    /* 422B0C 0052298C F016838F */  lw         $v1, %gp_rel(State2__9CGangWars)($gp)
     /* 422B10 00522990 25006010 */  beqz       $v1, .L00522A28
     /* 422B14 00522994 2D808000 */   daddu     $s0, $a0, $zero
     /* 422B18 00522998 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 422B1C 0052299C 608F090C */  jal        func_00263D80
+    /* 422B1C 0052299C 608F090C */  jal        FindPlayerCoors__Fi
     /* 422B20 005229A0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 422B24 005229A4 8700013C */  lui        $at, %hi(D_0086AC10)
     /* 422B28 005229A8 3000A327 */  addiu      $v1, $sp, 0x30
@@ -46,7 +46,7 @@ glabel func_00522980
     /* 422B84 00522A04 34080046 */  c.lt.s     $f1, $f0
     /* 422B88 00522A08 07000045 */  bc1f       .L00522A28
     /* 422B8C 00522A0C 00000000 */   nop
-    /* 422B90 00522A10 C416848F */  lw         $a0, %gp_rel(D_0066C8B4)($gp)
+    /* 422B90 00522A10 C416848F */  lw         $a0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 422B94 00522A14 01000524 */  addiu      $a1, $zero, 0x1
     /* 422B98 00522A18 0000038E */  lw         $v1, 0x0($s0)
     /* 422B9C 00522A1C 04208500 */  sllv       $a0, $a1, $a0

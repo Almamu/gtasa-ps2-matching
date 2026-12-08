@@ -20,7 +20,7 @@ glabel func_00284AF0
     /* 184C8C 00284B0C 00000000 */  nop
   .L00284B10:
     /* 184C90 00284B10 00008B8D */  lw         $t3, 0x0($t4)
-    /* 184C94 00284B14 BC098897 */  lhu        $t0, %gp_rel(D_0066BBAC)($gp)
+    /* 184C94 00284B14 BC098897 */  lhu        $t0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 184C98 00284B18 2C006395 */  lhu        $v1, 0x2C($t3)
     /* 184C9C 00284B1C 38006810 */  beq        $v1, $t0, .L00284C00
     /* 184CA0 00284B20 04008C8D */   lw        $t4, 0x4($t4)

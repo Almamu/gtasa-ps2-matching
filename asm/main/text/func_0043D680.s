@@ -36,7 +36,7 @@ glabel func_0043D680
     /* 33D858 0043D6D8 00608344 */  mtc1       $v1, $f12
     /* 33D85C 0043D6DC FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 33D860 0043D6E0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 33D864 0043D6E4 F062100C */  jal        func_00418BC0
+    /* 33D864 0043D6E4 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 33D868 0043D6E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 33D86C 0043D6EC 11000010 */  b          .L0043D734
     /* 33D870 0043D6F0 00000000 */   nop

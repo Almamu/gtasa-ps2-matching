@@ -68,7 +68,7 @@ glabel func_004B6E60
     /* 3B70AC 004B6F2C 2D280000 */  daddu      $a1, $zero, $zero
     /* 3B70B0 004B6F30 410B0046 */  sub.s      $f13, $f1, $f0
     /* 3B70B4 004B6F34 FFFF0624 */  addiu      $a2, $zero, -0x1
-    /* 3B70B8 004B6F38 08A2120C */  jal        func_004A8820
+    /* 3B70B8 004B6F38 08A2120C */  jal        AddInteriorInfo__10Interior_cFiffiP7CEntity
     /* 3B70BC 004B6F3C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3B70C0 004B6F40 8B000010 */  b          .L004B7170
     /* 3B70C4 004B6F44 00000000 */   nop
@@ -120,7 +120,7 @@ glabel func_004B6E60
     /* 3B7168 004B6FE8 2D280000 */  daddu      $a1, $zero, $zero
     /* 3B716C 004B6FEC 010B0046 */  sub.s      $f12, $f1, $f0
     /* 3B7170 004B6FF0 FFFF0624 */  addiu      $a2, $zero, -0x1
-    /* 3B7174 004B6FF4 08A2120C */  jal        func_004A8820
+    /* 3B7174 004B6FF4 08A2120C */  jal        AddInteriorInfo__10Interior_cFiffiP7CEntity
     /* 3B7178 004B6FF8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3B717C 004B6FFC 5C000010 */  b          .L004B7170
     /* 3B7180 004B7000 00000000 */   nop
@@ -138,7 +138,7 @@ glabel func_004B6E60
     /* 3B71AC 004B702C 00BD0C46 */  add.s      $f20, $f23, $f12
     /* 3B71B0 004B7030 46630046 */  mov.s      $f13, $f12
     /* 3B71B4 004B7034 46BD0046 */  mov.s      $f21, $f23
-    /* 3B71B8 004B7038 08A2120C */  jal        func_004A8820
+    /* 3B71B8 004B7038 08A2120C */  jal        AddInteriorInfo__10Interior_cFiffiP7CEntity
     /* 3B71BC 004B703C 86BD0046 */   mov.s     $f22, $f23
     /* 3B71C0 004B7040 4B000010 */  b          .L004B7170
     /* 3B71C4 004B7044 00000000 */   nop
@@ -222,17 +222,17 @@ glabel func_004B6E60
     /* 3B72D8 004B7158 2D280000 */  daddu      $a1, $zero, $zero
     /* 3B72DC 004B715C FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 3B72E0 004B7160 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3B72E4 004B7164 08A2120C */  jal        func_004A8820
+    /* 3B72E4 004B7164 08A2120C */  jal        AddInteriorInfo__10Interior_cFiffiP7CEntity
     /* 3B72E8 004B7168 410B0046 */   sub.s     $f13, $f1, $f0
     /* 3B72EC 004B716C 00000000 */  nop
   .L004B7170:
     /* 3B72F0 004B7170 1400228E */  lw         $v0, 0x14($s1)
-    /* 3B72F4 004B7174 8500043C */  lui        $a0, %hi(D_008520C0)
+    /* 3B72F4 004B7174 8500043C */  lui        $a0, %hi(g_furnitureMan)
     /* 3B72F8 004B7178 02000524 */  addiu      $a1, $zero, 0x2
-    /* 3B72FC 004B717C C0208424 */  addiu      $a0, $a0, %lo(D_008520C0)
+    /* 3B72FC 004B717C C0208424 */  addiu      $a0, $a0, %lo(g_furnitureMan)
     /* 3B7300 004B7180 03000624 */  addiu      $a2, $zero, 0x3
     /* 3B7304 004B7184 1F004890 */  lbu        $t0, 0x1F($v0)
-    /* 3B7308 004B7188 60AF120C */  jal        func_004ABD80
+    /* 3B7308 004B7188 60AF120C */  jal        GetFurniture__18FurnitureManager_cFiisUc
     /* 3B730C 004B718C FFFF0724 */   addiu     $a3, $zero, -0x1
     /* 3B7310 004B7190 00009044 */  mtc1       $s0, $f0
     /* 3B7314 004B7194 B442073C */  lui        $a3, (0x42B40000 >> 16)
@@ -248,9 +248,9 @@ glabel func_004B6E60
     /* 3B733C 004B71BC 00008244 */  mtc1       $v0, $f0
     /* 3B7340 004B71C0 00708344 */  mtc1       $v1, $f14
     /* 3B7344 004B71C4 C0031646 */  add.s      $f15, $f0, $f22
-    /* 3B7348 004B71C8 449D120C */  jal        func_004A7510
+    /* 3B7348 004B71C8 449D120C */  jal        PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3B734C 004B71CC 06BB0046 */   mov.s     $f12, $f23
-    /* 3B7350 004B71D0 D240150C */  jal        func_00550348
+    /* 3B7350 004B71D0 D240150C */  jal        rand
     /* 3B7354 004B71D4 00000000 */   nop
     /* 3B7358 004B71D8 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* 3B735C 004B71DC FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -258,12 +258,12 @@ glabel func_004B6E60
     /* 3B7364 004B71E4 14002010 */  beqz       $at, .L004B7238
     /* 3B7368 004B71E8 00000000 */   nop
     /* 3B736C 004B71EC 1400228E */  lw         $v0, 0x14($s1)
-    /* 3B7370 004B71F0 8500043C */  lui        $a0, %hi(D_008520C0)
-    /* 3B7374 004B71F4 C0208424 */  addiu      $a0, $a0, %lo(D_008520C0)
+    /* 3B7370 004B71F0 8500043C */  lui        $a0, %hi(g_furnitureMan)
+    /* 3B7374 004B71F4 C0208424 */  addiu      $a0, $a0, %lo(g_furnitureMan)
     /* 3B7378 004B71F8 02000524 */  addiu      $a1, $zero, 0x2
     /* 3B737C 004B71FC 07000624 */  addiu      $a2, $zero, 0x7
     /* 3B7380 004B7200 1F004890 */  lbu        $t0, 0x1F($v0)
-    /* 3B7384 004B7204 60AF120C */  jal        func_004ABD80
+    /* 3B7384 004B7204 60AF120C */  jal        GetFurniture__18FurnitureManager_cFiisUc
     /* 3B7388 004B7208 FFFF0724 */   addiu     $a3, $zero, -0x1
     /* 3B738C 004B720C 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 3B7390 004B7210 2D202002 */  daddu      $a0, $s1, $zero
@@ -272,18 +272,18 @@ glabel func_004B6E60
     /* 3B739C 004B721C 06AB0046 */  mov.s      $f12, $f21
     /* 3B73A0 004B7220 2D304000 */  daddu      $a2, $v0, $zero
     /* 3B73A4 004B7224 46A30046 */  mov.s      $f13, $f20
-    /* 3B73A8 004B7228 449D120C */  jal        func_004A7510
+    /* 3B73A8 004B7228 449D120C */  jal        PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3B73AC 004B722C C6B30046 */   mov.s     $f15, $f22
     /* 3B73B0 004B7230 13000010 */  b          .L004B7280
     /* 3B73B4 004B7234 00000000 */   nop
   .L004B7238:
     /* 3B73B8 004B7238 1400228E */  lw         $v0, 0x14($s1)
-    /* 3B73BC 004B723C 8500043C */  lui        $a0, %hi(D_008520C0)
+    /* 3B73BC 004B723C 8500043C */  lui        $a0, %hi(g_furnitureMan)
     /* 3B73C0 004B7240 02000524 */  addiu      $a1, $zero, 0x2
-    /* 3B73C4 004B7244 C0208424 */  addiu      $a0, $a0, %lo(D_008520C0)
+    /* 3B73C4 004B7244 C0208424 */  addiu      $a0, $a0, %lo(g_furnitureMan)
     /* 3B73C8 004B7248 09000624 */  addiu      $a2, $zero, 0x9
     /* 3B73CC 004B724C 1F004890 */  lbu        $t0, 0x1F($v0)
-    /* 3B73D0 004B7250 60AF120C */  jal        func_004ABD80
+    /* 3B73D0 004B7250 60AF120C */  jal        GetFurniture__18FurnitureManager_cFiisUc
     /* 3B73D4 004B7254 FFFF0724 */   addiu     $a3, $zero, -0x1
     /* 3B73D8 004B7258 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 3B73DC 004B725C 2D202002 */  daddu      $a0, $s1, $zero
@@ -292,7 +292,7 @@ glabel func_004B6E60
     /* 3B73E8 004B7268 06AB0046 */  mov.s      $f12, $f21
     /* 3B73EC 004B726C 2D304000 */  daddu      $a2, $v0, $zero
     /* 3B73F0 004B7270 46A30046 */  mov.s      $f13, $f20
-    /* 3B73F4 004B7274 449D120C */  jal        func_004A7510
+    /* 3B73F4 004B7274 449D120C */  jal        PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3B73F8 004B7278 C6B30046 */   mov.s     $f15, $f22
     /* 3B73FC 004B727C 00000000 */  nop
   .L004B7280:

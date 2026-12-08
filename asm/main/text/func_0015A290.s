@@ -60,8 +60,8 @@ glabel func_0015A290
   .L0015A340:
     /* 5A4C0 0015A340 000000AE */  sw         $zero, 0x0($s0)
     /* 5A4C4 0015A344 22004484 */  lh         $a0, 0x22($v0)
-    /* 5A4C8 0015A348 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 5A4CC 0015A34C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 5A4C8 0015A348 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 5A4CC 0015A34C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5A4D0 0015A350 80200400 */  sll        $a0, $a0, 2
     /* 5A4D4 0015A354 21186400 */  addu       $v1, $v1, $a0
     /* 5A4D8 0015A358 0000638C */  lw         $v1, 0x0($v1)
@@ -182,7 +182,7 @@ glabel func_0015A290
     /* 5A678 0015A4F8 D806448C */  lw         $a0, 0x6D8($v0)
     /* 5A67C 0015A4FC 12008010 */  beqz       $a0, .L0015A548
     /* 5A680 0015A500 00000000 */   nop
-    /* 5A684 0015A504 4CFE0C0C */  jal        func_0033F930
+    /* 5A684 0015A504 4CFE0C0C */  jal        RwFrameGetLTM
     /* 5A688 0015A508 00000000 */   nop
     /* 5A68C 0015A50C 300040C4 */  lwc1       $f0, 0x30($v0)
     /* 5A690 0015A510 3000A0E7 */  swc1       $f0, 0x30($sp)
@@ -206,10 +206,10 @@ glabel func_0015A290
     /* 5A6D4 0015A554 00BF033C */  lui        $v1, (0xBF000000 >> 16)
     /* 5A6D8 0015A558 22004784 */  lh         $a3, 0x22($v0)
     /* 5A6DC 0015A55C 00088344 */  mtc1       $v1, $f1
-    /* 5A6E0 0015A560 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* 5A6E0 0015A560 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 5A6E4 0015A564 2000A427 */  addiu      $a0, $sp, 0x20
     /* 5A6E8 0015A568 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 5A6EC 0015A56C 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* 5A6EC 0015A56C 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 5A6F0 0015A570 00008344 */  mtc1       $v1, $f0
     /* 5A6F4 0015A574 80180700 */  sll        $v1, $a3, 2
     /* 5A6F8 0015A578 2118A300 */  addu       $v1, $a1, $v1

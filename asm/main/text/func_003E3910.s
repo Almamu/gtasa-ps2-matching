@@ -108,12 +108,12 @@ glabel func_003E3910
     /* 2E3BF0 003E3A70 2A000045 */  bc1f       .L003E3B1C
     /* 2E3BF4 003E3A74 00000000 */   nop
     /* 2E3BF8 003E3A78 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2E3BFC 003E3A7C F47E110C */  jal        func_0045FBD0
+    /* 2E3BFC 003E3A7C F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2E3C00 003E3A80 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E3C04 003E3A84 25004010 */  beqz       $v0, .L003E3B1C
     /* 2E3C08 003E3A88 00000000 */   nop
     /* 2E3C0C 003E3A8C B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2E3C10 003E3A90 F47E110C */  jal        func_0045FBD0
+    /* 2E3C10 003E3A90 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2E3C14 003E3A94 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E3C18 003E3A98 0000598C */  lw         $t9, 0x0($v0)
     /* 2E3C1C 003E3A9C 1800398F */  lw         $t9, 0x18($t9)
@@ -123,7 +123,7 @@ glabel func_003E3910
     /* 2E3C2C 003E3AAC 0B004310 */  beq        $v0, $v1, .L003E3ADC
     /* 2E3C30 003E3AB0 00000000 */   nop
     /* 2E3C34 003E3AB4 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2E3C38 003E3AB8 F47E110C */  jal        func_0045FBD0
+    /* 2E3C38 003E3AB8 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
     /* 2E3C3C 003E3ABC 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E3C40 003E3AC0 0000598C */  lw         $t9, 0x0($v0)
     /* 2E3C44 003E3AC4 1800398F */  lw         $t9, 0x18($t9)
@@ -140,7 +140,7 @@ glabel func_003E3910
     /* 2E3C6C 003E3AEC 25104300 */  or         $v0, $v0, $v1
     /* 2E3C70 003E3AF0 250042A2 */  sb         $v0, 0x25($s2)
     /* 2E3C74 003E3AF4 1800248E */  lw         $a0, 0x18($s1)
-    /* 2E3C78 003E3AF8 5C09040C */  jal        func_00102570
+    /* 2E3C78 003E3AF8 5C09040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClumpUi
     /* 2E3C7C 003E3AFC 00080524 */   addiu     $a1, $zero, 0x800
     /* 2E3C80 003E3B00 04004010 */  beqz       $v0, .L003E3B14
     /* 2E3C84 003E3B04 24000324 */   addiu     $v1, $zero, 0x24

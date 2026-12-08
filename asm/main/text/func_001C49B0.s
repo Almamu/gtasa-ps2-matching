@@ -34,7 +34,7 @@ glabel func_001C49B0
     /* C4B84 001C4A04 1800412A */  slti       $at, $s2, 0x18
     /* C4B88 001C4A08 0D002010 */  beqz       $at, .L001C4A40
     /* C4B8C 001C4A0C 00000000 */   nop
-    /* C4B90 001C4A10 D240150C */  jal        func_00550348
+    /* C4B90 001C4A10 D240150C */  jal        rand
     /* C4B94 001C4A14 00000000 */   nop
     /* C4B98 001C4A18 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* C4B9C 001C4A1C FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)
@@ -54,7 +54,7 @@ glabel func_001C49B0
     /* C4BD0 001C4A50 1F002010 */  beqz       $at, .L001C4AD0
     /* C4BD4 001C4A54 2DA02002 */   daddu     $s4, $s1, $zero
   .L001C4A58:
-    /* C4BD8 001C4A58 D240150C */  jal        func_00550348
+    /* C4BD8 001C4A58 D240150C */  jal        rand
     /* C4BDC 001C4A5C 00000000 */   nop
     /* C4BE0 001C4A60 00088244 */  mtc1       $v0, $f1
     /* C4BE4 001C4A64 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -94,12 +94,12 @@ glabel func_001C49B0
     /* C4C60 001C4AE0 2D208002 */   daddu     $a0, $s4, $zero
     /* C4C64 001C4AE4 14004010 */  beqz       $v0, .L001C4B38
     /* C4C68 001C4AE8 00000000 */   nop
-    /* C4C6C 001C4AEC 741E040C */  jal        func_001079D0
+    /* C4C6C 001C4AEC 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* C4C70 001C4AF0 50A08427 */   addiu     $a0, $gp, %gp_rel(D_00665240)
     /* C4C74 001C4AF4 80181400 */  sll        $v1, $s4, 2
     /* C4C78 001C4AF8 2DA04000 */  daddu      $s4, $v0, $zero
-    /* C4C7C 001C4AFC 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* C4C80 001C4B00 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* C4C7C 001C4AFC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* C4C80 001C4B00 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* C4C84 001C4B04 21104300 */  addu       $v0, $v0, $v1
     /* C4C88 001C4B08 0000448C */  lw         $a0, 0x0($v0)
     /* C4C8C 001C4B0C 0000998C */  lw         $t9, 0x0($a0)
@@ -137,7 +137,7 @@ glabel func_001C49B0
     /* C4D00 001C4B80 1800412A */  slti       $at, $s2, 0x18
     /* C4D04 001C4B84 0C002010 */  beqz       $at, .L001C4BB8
     /* C4D08 001C4B88 00000000 */   nop
-    /* C4D0C 001C4B8C D240150C */  jal        func_00550348
+    /* C4D0C 001C4B8C D240150C */  jal        rand
     /* C4D10 001C4B90 00000000 */   nop
     /* C4D14 001C4B94 FF3F013C */  lui        $at, (0x3FFFFFFF >> 16)
     /* C4D18 001C4B98 FFFF2134 */  ori        $at, $at, (0x3FFFFFFF & 0xFFFF)

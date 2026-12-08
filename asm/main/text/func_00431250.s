@@ -145,7 +145,7 @@ glabel func_00431250
     /* 3315AC 0043142C CC05228E */  lw         $v0, 0x5CC($s1)
     /* 3315B0 00431430 0C0042AE */  sw         $v0, 0xC($s2)
     /* 3315B4 00431434 0C00448E */  lw         $a0, 0xC($s2)
-    /* 3315B8 00431438 74AE0B0C */  jal        func_002EB9D0
+    /* 3315B8 00431438 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3315BC 0043143C 0C004526 */   addiu     $a1, $s2, 0xC
     /* 3315C0 00431440 2D204002 */  daddu      $a0, $s2, $zero
     /* 3315C4 00431444 2D302002 */  daddu      $a2, $s1, $zero
@@ -180,7 +180,7 @@ glabel func_00431250
     /* 33162C 004314AC 00000000 */   nop
     /* 331630 004314B0 0C0043AE */  sw         $v1, 0xC($s2)
     /* 331634 004314B4 0C00448E */  lw         $a0, 0xC($s2)
-    /* 331638 004314B8 74AE0B0C */  jal        func_002EB9D0
+    /* 331638 004314B8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 33163C 004314BC 0C004526 */   addiu     $a1, $s2, 0xC
     /* 331640 004314C0 2D204002 */  daddu      $a0, $s2, $zero
     /* 331644 004314C4 2D302002 */  daddu      $a2, $s1, $zero

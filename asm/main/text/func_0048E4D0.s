@@ -35,7 +35,7 @@ glabel func_0048E4D0
     /* 38E6A4 0048E524 00000000 */  nop
   .L0048E528:
     /* 38E6A8 0048E528 2D206002 */  daddu      $a0, $s3, $zero
-    /* 38E6AC 0048E52C 483B120C */  jal        func_0048ED20
+    /* 38E6AC 0048E52C 483B120C */  jal        RemoveMember__19CPedGroupMembershipFi
     /* 38E6B0 0048E530 2D282002 */   daddu     $a1, $s1, $zero
     /* 38E6B4 0048E534 00000000 */  nop
   .L0048E538:

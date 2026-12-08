@@ -25,7 +25,7 @@ glabel func_001CB170
     /* CB320 001CB1A0 C203A480 */  lb         $a0, 0x3C2($a1)
     /* CB324 001CB1A4 06008314 */  bne        $a0, $v1, .L001CB1C0
     /* CB328 001CB1A8 2D80E000 */   daddu     $s0, $a3, $zero
-    /* CB32C 001CB1AC 4C90090C */  jal        func_00264130
+    /* CB32C 001CB1AC 4C90090C */  jal        FindPlayerPed__Fi
     /* CB330 001CB1B0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* CB334 001CB1B4 D6006212 */  beq        $s3, $v0, .L001CB510
     /* CB338 001CB1B8 00000000 */   nop
@@ -100,9 +100,9 @@ glabel func_001CB170
     /* CB424 001CB2A4 22004686 */  lh         $a2, 0x22($s2)
     /* CB428 001CB2A8 4C3F033C */  lui        $v1, (0x3F4CCCCD >> 16)
     /* CB42C 001CB2AC CDCC6334 */  ori        $v1, $v1, (0x3F4CCCCD & 0xFFFF)
-    /* CB430 001CB2B0 7B00053C */  lui        $a1, %hi(D_007A8880)
+    /* CB430 001CB2B0 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* CB434 001CB2B4 00288344 */  mtc1       $v1, $f5
-    /* CB438 001CB2B8 8088A524 */  addiu      $a1, $a1, %lo(D_007A8880)
+    /* CB438 001CB2B8 8088A524 */  addiu      $a1, $a1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* CB43C 001CB2BC 000021C6 */  lwc1       $f1, 0x0($s1)
     /* CB440 001CB2C0 1940033C */  lui        $v1, (0x4019999A >> 16)
     /* CB444 001CB2C4 9A996334 */  ori        $v1, $v1, (0x4019999A & 0xFFFF)

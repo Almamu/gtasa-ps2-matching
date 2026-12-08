@@ -16,7 +16,7 @@ glabel func_00101F00
     /* 208C 00101F0C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2090 00101F10 2D888000 */  daddu      $s1, $a0, $zero
     /* 2094 00101F14 1000848C */  lw         $a0, 0x10($a0)
-    /* 2098 00101F18 D0470A0C */  jal        func_00291F40
+    /* 2098 00101F18 D0470A0C */  jal        GetFrameHierarchyId__18CVisibilityPluginsFP7RwFrame
     /* 209C 00101F1C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 20A0 00101F20 80180200 */  sll        $v1, $v0, 2
     /* 20A4 00101F24 21180302 */  addu       $v1, $s0, $v1

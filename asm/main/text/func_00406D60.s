@@ -101,7 +101,7 @@ glabel func_00406D60
     /* 307024 00406EA4 60000012 */  beqz       $s0, .L00407028
     /* 307028 00406EA8 740523AE */   sw        $v1, 0x574($s1)
     /* 30702C 00406EAC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 307030 00406EB0 1073060C */  jal        func_0019CC40
+    /* 307030 00406EB0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 307034 00406EB4 2D800000 */   daddu     $s0, $zero, $zero
     /* 307038 00406EB8 04004010 */  beqz       $v0, .L00406ECC
     /* 30703C 00406EBC 2D202002 */   daddu     $a0, $s1, $zero

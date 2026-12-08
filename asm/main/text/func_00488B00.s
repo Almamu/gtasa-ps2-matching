@@ -64,13 +64,13 @@ glabel func_00488B00
     /* 388D40 00488BC0 FAFF4014 */  bnez       $v0, .L00488BAC
     /* 388D44 00488BC4 00000000 */   nop
   .L00488BC8:
-    /* 388D48 00488BC8 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 388D48 00488BC8 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 388D4C 00488BCC 6200053C */  lui        $a1, %hi(D_00625A90)
-    /* 388D50 00488BD0 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 388D50 00488BD0 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 388D54 00488BD4 905AA524 */  addiu      $a1, $a1, %lo(D_00625A90)
     /* 388D58 00488BD8 6000A627 */  addiu      $a2, $sp, 0x60
     /* 388D5C 00488BDC 2000A727 */  addiu      $a3, $sp, 0x20
-    /* 388D60 00488BE0 88510F0C */  jal        func_003D4620
+    /* 388D60 00488BE0 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 388D64 00488BE4 2D400000 */   daddu     $t0, $zero, $zero
     /* 388D68 00488BE8 2D804000 */  daddu      $s0, $v0, $zero
     /* 388D6C 00488BEC 06000012 */  beqz       $s0, .L00488C08

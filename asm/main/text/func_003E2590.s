@@ -85,7 +85,7 @@ glabel func_003E2590
     /* 2E2830 003E26B0 1400C48E */  lw         $a0, 0x14($s6)
     /* 2E2834 003E26B4 03008010 */  beqz       $a0, .L003E26C4
     /* 2E2838 003E26B8 1400C526 */   addiu     $a1, $s6, 0x14
-    /* 2E283C 003E26BC 74AE0B0C */  jal        func_002EB9D0
+    /* 2E283C 003E26BC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 2E2840 003E26C0 00000000 */   nop
   .L003E26C4:
     /* 2E2844 003E26C4 2500C592 */  lbu        $a1, 0x25($s6)

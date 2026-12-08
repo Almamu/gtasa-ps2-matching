@@ -44,7 +44,7 @@ glabel func_0016C6A0
     /* 6C894 0016C714 24108200 */  and        $v0, $a0, $v0
     /* 6C898 0016C718 25104300 */  or         $v0, $v0, $v1
     /* 6C89C 0016C71C 0000A2A0 */  sb         $v0, 0x0($a1)
-    /* 6C8A0 0016C720 187A0A0C */  jal        func_0029E860
+    /* 6C8A0 0016C720 187A0A0C */  jal        Extinguish__5CFireFv
     /* 6C8A4 0016C724 9804048E */   lw        $a0, 0x498($s0)
     /* 6C8A8 0016C728 980400AE */  sw         $zero, 0x498($s0)
   .L0016C72C:

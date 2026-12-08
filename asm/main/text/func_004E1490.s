@@ -119,7 +119,7 @@ glabel func_004E1490
     /* 3E17A0 004E1620 00608244 */  mtc1       $v0, $f12
     /* 3E17A4 004E1624 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3E17A8 004E1628 03000624 */   addiu     $a2, $zero, 0x3
-    /* 3E17AC 004E162C D240150C */  jal        func_00550348
+    /* 3E17AC 004E162C D240150C */  jal        rand
     /* 3E17B0 004E1630 00000000 */   nop
     /* 3E17B4 004E1634 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 3E17B8 004E1638 8047033C */  lui        $v1, (0x47800000 >> 16)

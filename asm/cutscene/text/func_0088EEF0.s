@@ -30,12 +30,12 @@ glabel func_0088EEF0
     /* 15B4 0088EF34 06004010 */  beqz       $v0, .L0088EF50
     /* 15B8 0088EF38 44A080E7 */   swc1      $f0, -0x5FBC($gp) /* Failed to symbolize address 0x00665234 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 15BC 0088EF3C F01A848F */  lw         $a0, 0x1AF0($gp) /* Failed to symbolize address 0x0066CCE0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 15C0 0088EF40 88EB090C */  jal        func_0027AE20
+    /* 15C0 0088EF40 88EB090C */  jal        StartExtraColour__10CTimeCycleFib
     /* 15C4 0088EF44 2D280000 */   daddu     $a1, $zero, $zero
     /* 15C8 0088EF48 03000010 */  b          .L0088EF58
     /* 15CC 0088EF4C 00000000 */   nop
   .L0088EF50:
-    /* 15D0 0088EF50 A0EB090C */  jal        func_0027AE80
+    /* 15D0 0088EF50 A0EB090C */  jal        StopExtraColour__10CTimeCycleFb
     /* 15D4 0088EF54 2D200000 */   daddu     $a0, $zero, $zero
   .L0088EF58:
     /* 15D8 0088EF58 E81A828F */  lw         $v0, 0x1AE8($gp) /* Failed to symbolize address 0x0066CCD8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -81,9 +81,9 @@ glabel func_0088EEF0
   .L0088EFE8:
     /* 1668 0088EFE8 2000258E */  lw         $a1, 0x20($s1)
     /* 166C 0088EFEC 0400A010 */  beqz       $a1, .L0088F000
-    /* 1670 0088EFF0 8400043C */   lui       $a0, %hi(D_0083E660)
-    /* 1674 0088EFF4 A0520F0C */  jal        func_003D4A80
-    /* 1678 0088EFF8 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 1670 0088EFF0 8400043C */   lui       $a0, %hi(g_fxMan)
+    /* 1674 0088EFF4 A0520F0C */  jal        DestroyFxSystem__11FxManager_cFP10FxSystem_c
+    /* 1678 0088EFF8 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 167C 0088EFFC 00000000 */  nop
   .L0088F000:
     /* 1680 0088F000 200020AE */  sw         $zero, 0x20($s1)
@@ -94,7 +94,7 @@ glabel func_0088EEF0
     /* 1694 0088F014 6C003126 */   addiu     $s1, $s1, 0x6C
   .L0088F018:
     /* 1698 0088F018 2D200000 */  daddu      $a0, $zero, $zero
-    /* 169C 0088F01C D02E060C */  jal        func_0018BB40
+    /* 169C 0088F01C D02E060C */  jal        ClearMessages__9CMessagesFUc
     /* 16A0 0088F020 EC1A80AF */   sw        $zero, 0x1AEC($gp) /* Failed to symbolize address 0x0066CCDC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 16A4 0088F024 10AE0B0C */  jal        func_002EB840
     /* 16A8 0088F028 01000424 */   addiu     $a0, $zero, 0x1
@@ -151,7 +151,7 @@ glabel func_0088EEF0
     /* 1768 0088F0E8 840F8293 */  lbu        $v0, 0xF84($gp) /* Failed to symbolize address 0x0066C174 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 176C 0088F0EC 04004010 */  beqz       $v0, .L0088F100
     /* 1770 0088F0F0 D01A80AF */   sw        $zero, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1774 0088F0F4 9827040C */  jal        func_00109E60
+    /* 1774 0088F0F4 9827040C */  jal        RemoveLastAnimFile__12CAnimManagerFv
     /* 1778 0088F0F8 00000000 */   nop
     /* 177C 0088F0FC 00000000 */  nop
   .L0088F100:
@@ -178,7 +178,7 @@ glabel func_0088EEF0
     /* 17CC 0088F14C 00000000 */   nop
     /* 17D0 0088F150 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 17D4 0088F154 800F80AF */  sw         $zero, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 17D8 0088F158 4C90090C */  jal        func_00264130
+    /* 17D8 0088F158 4C90090C */  jal        FindPlayerPed__Fi
     /* 17DC 0088F15C 880F80A3 */   sb        $zero, 0xF88($gp) /* Failed to symbolize address 0x0066C178 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17E0 0088F160 84098993 */  lbu        $t1, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17E4 0088F164 7100073C */  lui        $a3, %hi(D_007096D0)
@@ -210,13 +210,13 @@ glabel func_0088EEF0
     /* 184C 0088F1CC B044150C */  jal        strcasecmp
     /* 1850 0088F1D0 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
     /* 1854 0088F1D4 0A004010 */  beqz       $v0, .L0088F200
-    /* 1858 0088F1D8 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 1858 0088F1D8 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 185C 0088F1DC 01000524 */  addiu      $a1, $zero, 0x1
     /* 1860 0088F1E0 AC04160C */  jal        func_005812B0
-    /* 1864 0088F1E4 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
-    /* 1868 0088F1E8 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 1864 0088F1E4 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
+    /* 1868 0088F1E8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 186C 0088F1EC 9803160C */  jal        func_00580E60
-    /* 1870 0088F1F0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* 1870 0088F1F0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1874 0088F1F4 3084150C */  jal        func_005610C0
     /* 1878 0088F1F8 00000000 */   nop
     /* 187C 0088F1FC 00000000 */  nop
@@ -255,7 +255,7 @@ glabel func_0088EEF0
     /* 18F4 0088F274 18350B0C */  jal        func_002CD460
     /* 18F8 0088F278 00000000 */   nop
     /* 18FC 0088F27C FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1900 0088F280 4C90090C */  jal        func_00264130
+    /* 1900 0088F280 4C90090C */  jal        FindPlayerPed__Fi
     /* 1904 0088F284 001B80A3 */   sb        $zero, 0x1B00($gp) /* Failed to symbolize address 0x0066CCF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1908 0088F288 2DA84000 */  daddu      $s5, $v0, $zero
     /* 190C 0088F28C 081B828F */  lw         $v0, 0x1B08($gp) /* Failed to symbolize address 0x0066CCF8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -306,7 +306,7 @@ glabel func_0088EEF0
     /* 19B8 0088F338 08006232 */  andi       $v0, $s3, 0x8
     /* 19BC 0088F33C 04004014 */  bnez       $v0, .L0088F350
     /* 19C0 0088F340 2D204002 */   daddu     $a0, $s2, $zero
-    /* 19C4 0088F344 5C1D0B0C */  jal        func_002C7570
+    /* 19C4 0088F344 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 19C8 0088F348 00000000 */   nop
     /* 19CC 0088F34C 00000000 */  nop
   .L0088F350:
@@ -336,7 +336,7 @@ glabel func_0088EEF0
     /* 1A20 0088F3A0 0000058E */  lw         $a1, 0x0($s0)
     /* 1A24 0088F3A4 6F00043C */  lui        $a0, %hi(D_006F5610)
     /* 1A28 0088F3A8 02000624 */  addiu      $a2, $zero, 0x2
-    /* 1A2C 0088F3AC 4C03140C */  jal        func_00500D30
+    /* 1A2C 0088F3AC 4C03140C */  jal        HasResourceBeenRequested__22CScriptResourceManagerFiUi
     /* 1A30 0088F3B0 10568424 */   addiu     $a0, $a0, %lo(D_006F5610)
     /* 1A34 0088F3B4 04004014 */  bnez       $v0, .L0088F3C8
     /* 1A38 0088F3B8 00000000 */   nop
@@ -354,7 +354,7 @@ glabel func_0088EEF0
     /* 1A60 0088F3E0 EC1D0B0C */  jal        func_002C77B0
     /* 1A64 0088F3E4 01000424 */   addiu     $a0, $zero, 0x1
     /* 1A68 0088F3E8 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 1A6C 0088F3EC 608F090C */  jal        func_00263D80
+    /* 1A6C 0088F3EC 608F090C */  jal        FindPlayerCoors__Fi
     /* 1A70 0088F3F0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1A74 0088F3F4 702A0B0C */  jal        func_002CA9C0
     /* 1A78 0088F3F8 7000A427 */   addiu     $a0, $sp, 0x70

@@ -27,7 +27,7 @@ glabel func_001C7210
     /* C73C8 001C7248 0C00B7E7 */  swc1       $f23, 0xC($sp)
     /* C73CC 001C724C 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* C73D0 001C7250 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* C73D4 001C7254 B48F090C */  jal        func_00263ED0
+    /* C73D4 001C7254 B48F090C */  jal        FindPlayerVehicle__Fib
     /* C73D8 001C7258 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* C73DC 001C725C 05004216 */  bne        $s2, $v0, .L001C7274
     /* C73E0 001C7260 00000000 */   nop
@@ -83,14 +83,14 @@ glabel func_001C7210
     /* C7480 001C7300 00008244 */  mtc1       $v0, $f0
     /* C7484 001C7304 00000000 */  nop
     /* C7488 001C7308 00060146 */  add.s      $f24, $f0, $f1
-    /* C748C 001C730C 0EEC140C */  jal        func_0053B038
+    /* C748C 001C730C 0EEC140C */  jal        floorf
     /* C7490 001C7310 06C30046 */   mov.s     $f12, $f24
     /* C7494 001C7314 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C7498 001C7318 00000244 */  mfc1       $v0, $f0
     /* C749C 001C731C 00000000 */  nop
     /* C74A0 001C7320 07004018 */  blez       $v0, .L001C7340
     /* C74A4 001C7324 06C30046 */   mov.s     $f12, $f24
-    /* C74A8 001C7328 0EEC140C */  jal        func_0053B038
+    /* C74A8 001C7328 0EEC140C */  jal        floorf
     /* C74AC 001C732C 00000000 */   nop
     /* C74B0 001C7330 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C74B4 001C7334 00001744 */  mfc1       $s7, $f0
@@ -108,14 +108,14 @@ glabel func_001C7210
     /* C74DC 001C735C 00008244 */  mtc1       $v0, $f0
     /* C74E0 001C7360 00000000 */  nop
     /* C74E4 001C7364 00060146 */  add.s      $f24, $f0, $f1
-    /* C74E8 001C7368 0EEC140C */  jal        func_0053B038
+    /* C74E8 001C7368 0EEC140C */  jal        floorf
     /* C74EC 001C736C 06C30046 */   mov.s     $f12, $f24
     /* C74F0 001C7370 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C74F4 001C7374 00000244 */  mfc1       $v0, $f0
     /* C74F8 001C7378 00000000 */  nop
     /* C74FC 001C737C 08004018 */  blez       $v0, .L001C73A0
     /* C7500 001C7380 06C30046 */   mov.s     $f12, $f24
-    /* C7504 001C7384 0EEC140C */  jal        func_0053B038
+    /* C7504 001C7384 0EEC140C */  jal        floorf
     /* C7508 001C7388 00000000 */   nop
     /* C750C 001C738C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C7510 001C7390 00001444 */  mfc1       $s4, $f0
@@ -134,7 +134,7 @@ glabel func_001C7210
     /* C753C 001C73BC 00008244 */  mtc1       $v0, $f0
     /* C7540 001C73C0 00000000 */  nop
     /* C7544 001C73C4 00060146 */  add.s      $f24, $f0, $f1
-    /* C7548 001C73C8 0EEC140C */  jal        func_0053B038
+    /* C7548 001C73C8 0EEC140C */  jal        floorf
     /* C754C 001C73CC 06C30046 */   mov.s     $f12, $f24
     /* C7550 001C73D0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C7554 001C73D4 00000244 */  mfc1       $v0, $f0
@@ -142,7 +142,7 @@ glabel func_001C7210
     /* C755C 001C73DC 77004128 */  slti       $at, $v0, 0x77
     /* C7560 001C73E0 07002010 */  beqz       $at, .L001C7400
     /* C7564 001C73E4 06C30046 */   mov.s     $f12, $f24
-    /* C7568 001C73E8 0EEC140C */  jal        func_0053B038
+    /* C7568 001C73E8 0EEC140C */  jal        floorf
     /* C756C 001C73EC 00000000 */   nop
     /* C7570 001C73F0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C7574 001C73F4 00001144 */  mfc1       $s1, $f0
@@ -160,7 +160,7 @@ glabel func_001C7210
     /* C759C 001C741C 00008244 */  mtc1       $v0, $f0
     /* C75A0 001C7420 00000000 */  nop
     /* C75A4 001C7424 00060146 */  add.s      $f24, $f0, $f1
-    /* C75A8 001C7428 0EEC140C */  jal        func_0053B038
+    /* C75A8 001C7428 0EEC140C */  jal        floorf
     /* C75AC 001C742C 06C30046 */   mov.s     $f12, $f24
     /* C75B0 001C7430 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C75B4 001C7434 00000344 */  mfc1       $v1, $f0
@@ -168,7 +168,7 @@ glabel func_001C7210
     /* C75BC 001C743C 77006128 */  slti       $at, $v1, 0x77
     /* C75C0 001C7440 07002010 */  beqz       $at, .L001C7460
     /* C75C4 001C7444 06C30046 */   mov.s     $f12, $f24
-    /* C75C8 001C7448 0EEC140C */  jal        func_0053B038
+    /* C75C8 001C7448 0EEC140C */  jal        floorf
     /* C75CC 001C744C 00000000 */   nop
     /* C75D0 001C7450 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* C75D4 001C7454 00001044 */  mfc1       $s0, $f0
@@ -178,19 +178,19 @@ glabel func_001C7210
     /* C75E0 001C7460 77001024 */  addiu      $s0, $zero, 0x77
     /* C75E4 001C7464 00000000 */  nop
   .L001C7468:
-    /* C75E8 001C7468 BC098397 */  lhu        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* C75E8 001C7468 BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* C75EC 001C746C FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* C75F0 001C7470 2A086100 */  slt        $at, $v1, $at
     /* C75F4 001C7474 04002010 */  beqz       $at, .L001C7488
     /* C75F8 001C7478 00000000 */   nop
     /* C75FC 001C747C 01006324 */  addiu      $v1, $v1, 0x1
     /* C7600 001C7480 05000010 */  b          .L001C7498
-    /* C7604 001C7484 BC0983A7 */   sh        $v1, %gp_rel(D_0066BBAC)($gp)
+    /* C7604 001C7484 BC0983A7 */   sh        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L001C7488:
-    /* C7608 001C7488 F4100A0C */  jal        func_002843D0
+    /* C7608 001C7488 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* C760C 001C748C 00000000 */   nop
     /* C7610 001C7490 01000324 */  addiu      $v1, $zero, 0x1
-    /* C7614 001C7494 BC0983A7 */  sh         $v1, %gp_rel(D_0066BBAC)($gp)
+    /* C7614 001C7494 BC0983A7 */  sh         $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L001C7498:
     /* C7618 001C7498 D8034392 */  lbu        $v1, 0x3D8($s2)
     /* C761C 001C749C 04006004 */  bltz       $v1, .L001C74B0
@@ -229,9 +229,9 @@ glabel func_001C7210
     /* C768C 001C750C 00841046 */  add.s      $f16, $f16, $f16
   .L001C7510:
     /* C7690 001C7510 0F00A332 */  andi       $v1, $s5, 0xF
-    /* C7694 001C7514 7200023C */  lui        $v0, %hi(D_00725C70)
+    /* C7694 001C7514 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
     /* C7698 001C7518 21207300 */  addu       $a0, $v1, $s3
-    /* C769C 001C751C 705C4224 */  addiu      $v0, $v0, %lo(D_00725C70)
+    /* C769C 001C751C 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* C76A0 001C7520 40180400 */  sll        $v1, $a0, 1
     /* C76A4 001C7524 2D284002 */  daddu      $a1, $s2, $zero
     /* C76A8 001C7528 21186400 */  addu       $v1, $v1, $a0

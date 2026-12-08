@@ -88,7 +88,7 @@ glabel func_0039E7D8
     /* 29EA54 0039E8D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 29EA58 0039E8D8 D8E76526 */  addiu      $a1, $s3, %lo(func_0039E7D8)
     /* 29EA5C 0039E8DC 2D304002 */  daddu      $a2, $s2, $zero
-    /* 29EA60 0039E8E0 8AFD0C0C */  jal        func_0033F628
+    /* 29EA60 0039E8E0 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 29EA64 0039E8E4 2D200002 */   daddu     $a0, $s0, $zero
     /* 29EA68 0039E8E8 2D100002 */  daddu      $v0, $s0, $zero
     /* 29EA6C 0039E8EC 3000B17B */  lq         $s1, 0x30($sp)

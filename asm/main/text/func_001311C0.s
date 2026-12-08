@@ -18,16 +18,16 @@ glabel func_001311C0
     /* 31354 001311D4 2D880000 */  daddu      $s1, $zero, $zero
     /* 31358 001311D8 C0201100 */  sll        $a0, $s1, 3
   .L001311DC:
-    /* 3135C 001311DC 6800033C */  lui        $v1, %hi(D_00686CA0)
+    /* 3135C 001311DC 6800033C */  lui        $v1, %hi(gaProjectileInfo)
     /* 31360 001311E0 21209100 */  addu       $a0, $a0, $s1
-    /* 31364 001311E4 A06C6324 */  addiu      $v1, $v1, %lo(D_00686CA0)
+    /* 31364 001311E4 A06C6324 */  addiu      $v1, $v1, %lo(gaProjectileInfo)
     /* 31368 001311E8 80200400 */  sll        $a0, $a0, 2
     /* 3136C 001311EC 21806400 */  addu       $s0, $v1, $a0
     /* 31370 001311F0 10000392 */  lbu        $v1, 0x10($s0)
     /* 31374 001311F4 26006010 */  beqz       $v1, .L00131290
-    /* 31378 001311F8 6800033C */   lui       $v1, %hi(D_00687120)
+    /* 31378 001311F8 6800033C */   lui       $v1, %hi(ms_apProjectile__15CProjectileInfo)
     /* 3137C 001311FC 80201100 */  sll        $a0, $s1, 2
-    /* 31380 00131200 20716324 */  addiu      $v1, $v1, %lo(D_00687120)
+    /* 31380 00131200 20716324 */  addiu      $v1, $v1, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31384 00131204 21186400 */  addu       $v1, $v1, $a0
     /* 31388 00131208 0000728C */  lw         $s2, 0x0($v1)
     /* 3138C 0013120C 0000048E */  lw         $a0, 0x0($s0)
@@ -46,13 +46,13 @@ glabel func_001311C0
     /* 313BC 0013123C 2D300000 */  daddu      $a2, $zero, $zero
     /* 313C0 00131240 2D400000 */  daddu      $t0, $zero, $zero
     /* 313C4 00131244 01000924 */  addiu      $t1, $zero, 0x1
-    /* 313C8 00131248 78B8040C */  jal        func_0012E1E0
+    /* 313C8 00131248 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 313CC 0013124C 2D500000 */   daddu     $t2, $zero, $zero
     /* 313D0 00131250 100000A2 */  sb         $zero, 0x10($s0)
     /* 313D4 00131254 2000048E */  lw         $a0, 0x20($s0)
     /* 313D8 00131258 04008010 */  beqz       $a0, .L0013126C
     /* 313DC 0013125C 00000000 */   nop
-    /* 313E0 00131260 3C560F0C */  jal        func_003D58F0
+    /* 313E0 00131260 3C560F0C */  jal        Kill__10FxSystem_cFv
     /* 313E4 00131264 00000000 */   nop
     /* 313E8 00131268 200000AE */  sw         $zero, 0x20($s0)
   .L0013126C:

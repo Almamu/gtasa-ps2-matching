@@ -116,7 +116,7 @@ glabel func_0042CDF0
     /* 32D0F4 0042CF74 18000292 */  lbu        $v0, 0x18($s0)
     /* 32D0F8 0042CF78 1D004010 */  beqz       $v0, .L0042CFF0
     /* 32D0FC 0042CF7C 14000424 */   addiu     $a0, $zero, 0x14
-    /* 32D100 0042CF80 1073060C */  jal        func_0019CC40
+    /* 32D100 0042CF80 1073060C */  jal        IsPlayer__4CPedCFv
     /* 32D104 0042CF84 2D20C000 */   daddu     $a0, $a2, $zero
     /* 32D108 0042CF88 0D004010 */  beqz       $v0, .L0042CFC0
     /* 32D10C 0042CF8C 14000424 */   addiu     $a0, $zero, 0x14
@@ -228,7 +228,7 @@ glabel func_0042CDF0
     /* 32D27C 0042D0FC 0C00058E */  lw         $a1, 0xC($s0)
     /* 32D280 0042D100 1000068E */  lw         $a2, 0x10($s0)
     /* 32D284 0042D104 18000792 */  lbu        $a3, 0x18($s0)
-    /* 32D288 0042D108 2CE8100C */  jal        func_0043A0B0
+    /* 32D288 0042D108 2CE8100C */  jal        __ct__23CTaskSimpleCarSetPedOutFP8CVehicleib
     /* 32D28C 0042D10C 2D204000 */   daddu     $a0, $v0, $zero
     /* 32D290 0042D110 2D904000 */  daddu      $s2, $v0, $zero
   .L0042D114:

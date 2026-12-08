@@ -41,7 +41,7 @@ glabel func_003FAD20
     /* 2FAF10 003FAD90 2D480000 */   daddu     $t1, $zero, $zero
   .L003FAD94:
     /* 2FAF14 003FAD94 240042AE */  sw         $v0, 0x24($s2)
-    /* 2FAF18 003FAD98 1073060C */  jal        func_0019CC40
+    /* 2FAF18 003FAD98 1073060C */  jal        IsPlayer__4CPedCFv
     /* 2FAF1C 003FAD9C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2FAF20 003FADA0 07004010 */  beqz       $v0, .L003FADC0
     /* 2FAF24 003FADA4 00000000 */   nop
@@ -50,7 +50,7 @@ glabel func_003FAD20
     /* 2FAF30 003FADB0 2D200000 */   daddu     $a0, $zero, $zero
     /* 2FAF34 003FADB4 0000448C */  lw         $a0, 0x0($v0)
   .L003FADB8:
-    /* 2FAF38 003FADB8 0CF1090C */  jal        func_0027C430
+    /* 2FAF38 003FADB8 0CF1090C */  jal        SetWantedLevelNoDrop__7CWantedFi
     /* 2FAF3C 003FADBC 01000524 */   addiu     $a1, $zero, 0x1
   .L003FADC0:
     /* 2FAF40 003FADC0 3000BFDF */  ld         $ra, 0x30($sp)

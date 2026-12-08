@@ -35,7 +35,7 @@ glabel func_0042DD80
     /* 32DF58 0042DDD8 6804448C */  lw         $a0, 0x468($v0)
     /* 32DF5C 0042DDDC 0F008010 */  beqz       $a0, .L0042DE1C
     /* 32DF60 0042DDE0 00000000 */   nop
-    /* 32DF64 0042DDE4 1073060C */  jal        func_0019CC40
+    /* 32DF64 0042DDE4 1073060C */  jal        IsPlayer__4CPedCFv
     /* 32DF68 0042DDE8 00000000 */   nop
     /* 32DF6C 0042DDEC 0C004014 */  bnez       $v0, .L0042DE20
     /* 32DF70 0042DDF0 2D200002 */   daddu     $a0, $s0, $zero
@@ -52,7 +52,7 @@ glabel func_0042DD80
   .L0042DE1C:
     /* 32DF9C 0042DE1C 2D200002 */  daddu      $a0, $s0, $zero
   .L0042DE20:
-    /* 32DFA0 0042DE20 1073060C */  jal        func_0019CC40
+    /* 32DFA0 0042DE20 1073060C */  jal        IsPlayer__4CPedCFv
     /* 32DFA4 0042DE24 00000000 */   nop
     /* 32DFA8 0042DE28 0B004010 */  beqz       $v0, .L0042DE58
     /* 32DFAC 0042DE2C 00000000 */   nop

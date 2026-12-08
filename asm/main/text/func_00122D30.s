@@ -117,7 +117,7 @@ glabel func_00122D30
     /* 23048 00122EC8 07004014 */  bnez       $v0, .L00122EE8
     /* 2304C 00122ECC 2001A427 */   addiu     $a0, $sp, 0x120
     /* 23050 00122ED0 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 23054 00122ED4 E83A040C */  jal        func_0010EBA0
+    /* 23054 00122ED4 E83A040C */  jal        __dt__7CMatrixFv
     /* 23058 00122ED8 2D800000 */   daddu     $s0, $zero, $zero
     /* 2305C 00122EDC E2000010 */  b          .L00123268
     /* 23060 00122EE0 2D100002 */   daddu     $v0, $s0, $zero
@@ -349,14 +349,14 @@ glabel func_00122D30
     /* 233B4 00123234 3C02A0C7 */  lwc1       $f0, 0x23C($sp)
     /* 233B8 00123238 01001064 */  daddiu     $s0, $zero, 0x1
     /* 233BC 0012323C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 233C0 00123240 E83A040C */  jal        func_0010EBA0
+    /* 233C0 00123240 E83A040C */  jal        __dt__7CMatrixFv
     /* 233C4 00123244 000060E6 */   swc1      $f0, 0x0($s3)
     /* 233C8 00123248 07000010 */  b          .L00123268
     /* 233CC 0012324C 2D100002 */   daddu     $v0, $s0, $zero
   .L00123250:
     /* 233D0 00123250 2001A427 */  addiu      $a0, $sp, 0x120
     /* 233D4 00123254 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 233D8 00123258 E83A040C */  jal        func_0010EBA0
+    /* 233D8 00123258 E83A040C */  jal        __dt__7CMatrixFv
     /* 233DC 0012325C 2D800000 */   daddu     $s0, $zero, $zero
     /* 233E0 00123260 2D100002 */  daddu      $v0, $s0, $zero
     /* 233E4 00123264 00000000 */  nop

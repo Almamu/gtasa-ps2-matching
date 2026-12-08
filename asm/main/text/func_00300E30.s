@@ -10,7 +10,7 @@
 nonmatching func_00300E30, 0xC
 
 glabel func_00300E30
-    /* 200FB0 00300E30 640F848F */  lw         $a0, %gp_rel(D_0066C154)($gp)
+    /* 200FB0 00300E30 640F848F */  lw         $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 200FB4 00300E34 04060C08 */  j          func_00301810
     /* 200FB8 00300E38 01000524 */   addiu     $a1, $zero, 0x1
 endlabel func_00300E30

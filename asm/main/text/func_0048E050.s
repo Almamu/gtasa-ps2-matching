@@ -10,10 +10,10 @@
 nonmatching func_0048E050, 0x68
 
 glabel func_0048E050
-    /* 38E1D0 0048E050 8500043C */  lui        $a0, %hi(D_00849F30)
+    /* 38E1D0 0048E050 8500043C */  lui        $a0, %hi(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* 38E1D4 0048E054 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 38E1D8 0048E058 2D280000 */  daddu      $a1, $zero, $zero
-    /* 38E1DC 0048E05C 309F8424 */  addiu      $a0, $a0, %lo(D_00849F30)
+    /* 38E1DC 0048E05C 309F8424 */  addiu      $a0, $a0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
   .L0048E060:
     /* 38E1E0 0048E060 0400838C */  lw         $v1, 0x4($a0)
     /* 38E1E4 0048E064 2B180300 */  sltu       $v1, $zero, $v1

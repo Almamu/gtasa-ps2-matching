@@ -28,7 +28,7 @@ glabel func_0032E140
     /* 22E2FC 0032E17C 203C040C */  jal        func_0010F080
     /* 22E300 0032E180 02030146 */   mul.s     $f12, $f0, $f1
     /* 22E304 0032E184 84060CC6 */  lwc1       $f12, 0x684($s0)
-    /* 22E308 0032E188 203D040C */  jal        func_0010F480
+    /* 22E308 0032E188 203D040C */  jal        RotateY__7CMatrixFf
     /* 22E30C 0032E18C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 22E310 0032E190 1400058E */  lw         $a1, 0x14($s0)
     /* 22E314 0032E194 7C3B040C */  jal        func_0010EDF0
@@ -77,7 +77,7 @@ glabel func_0032E140
     /* 22E3C0 0032E240 8800A0C7 */  lwc1       $f0, 0x88($sp)
     /* 22E3C4 0032E244 00080046 */  add.s      $f0, $f1, $f0
     /* 22E3C8 0032E248 480600E6 */  swc1       $f0, 0x648($s0)
-    /* 22E3CC 0032E24C E83A040C */  jal        func_0010EBA0
+    /* 22E3CC 0032E24C E83A040C */  jal        __dt__7CMatrixFv
     /* 22E3D0 0032E250 080602A2 */   sb        $v0, 0x608($s0)
     /* 22E3D4 0032E254 00000000 */  nop
   .L0032E258:

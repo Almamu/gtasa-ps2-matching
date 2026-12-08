@@ -40,11 +40,11 @@ glabel func_001B5290
     /* B5474 001B52F4 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* B5478 001B52F8 09006010 */  beqz       $v1, .L001B5320
     /* B547C 001B52FC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B5480 001B5300 4C90090C */  jal        func_00264130
+    /* B5480 001B5300 4C90090C */  jal        FindPlayerPed__Fi
     /* B5484 001B5304 00000000 */   nop
     /* B5488 001B5308 05000212 */  beq        $s0, $v0, .L001B5320
     /* B548C 001B530C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B5490 001B5310 B48F090C */  jal        func_00263ED0
+    /* B5490 001B5310 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B5494 001B5314 2D280000 */   daddu     $a1, $zero, $zero
     /* B5498 001B5318 A7000216 */  bne        $s0, $v0, .L001B55B8
     /* B549C 001B531C 00000000 */   nop
@@ -135,10 +135,10 @@ glabel func_001B5290
     /* B55DC 001B545C 7C170200 */  dsll32     $v0, $v0, 29
     /* B55E0 001B5460 FE170200 */  dsrl32     $v0, $v0, 31
     /* B55E4 001B5464 04004014 */  bnez       $v0, .L001B5478
-    /* B55E8 001B5468 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* B55E8 001B5468 8900043C */   lui       $a0, %hi(AudioEngine)
     /* B55EC 001B546C 2D282002 */  daddu      $a1, $s1, $zero
     /* B55F0 001B5470 B003160C */  jal        func_00580EC0
-    /* B55F4 001B5474 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
+    /* B55F4 001B5474 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L001B5478:
     /* B55F8 001B5478 3000A327 */  addiu      $v1, $sp, 0x30
     /* B55FC 001B547C 08006010 */  beqz       $v1, .L001B54A0

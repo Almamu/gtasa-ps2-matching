@@ -88,13 +88,13 @@ glabel func_0026DEF0
   .L0026E010:
     /* 16E190 0026E010 27000016 */  bnez       $s0, .L0026E0B0
     /* 16E194 0026E014 2D200000 */   daddu     $a0, $zero, $zero
-    /* 16E198 0026E018 8C048393 */  lbu        $v1, %gp_rel(D_0066B67C)($gp)
+    /* 16E198 0026E018 8C048393 */  lbu        $v1, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
     /* 16E19C 0026E01C 23006014 */  bnez       $v1, .L0026E0AC
     /* 16E1A0 0026E020 00000000 */   nop
     /* 16E1A4 0026E024 40181300 */  sll        $v1, $s3, 1
-    /* 16E1A8 0026E028 7000043C */  lui        $a0, %hi(D_00701C40)
+    /* 16E1A8 0026E028 7000043C */  lui        $a0, %hi(gRadarTextures)
     /* 16E1AC 0026E02C 21287300 */  addu       $a1, $v1, $s3
-    /* 16E1B0 0026E030 401C8424 */  addiu      $a0, $a0, %lo(D_00701C40)
+    /* 16E1B0 0026E030 401C8424 */  addiu      $a0, $a0, %lo(gRadarTextures)
     /* 16E1B4 0026E034 80280500 */  sll        $a1, $a1, 2
     /* 16E1B8 0026E038 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 16E1BC 0026E03C 21288502 */  addu       $a1, $s4, $a1
@@ -103,7 +103,7 @@ glabel func_0026DEF0
     /* 16E1C8 0026E048 0000858C */  lw         $a1, 0x0($a0)
     /* 16E1CC 0026E04C F200A310 */  beq        $a1, $v1, .L0026E418
     /* 16E1D0 0026E050 00000000 */   nop
-    /* 16E1D4 0026E054 640F848F */  lw         $a0, %gp_rel(D_0066C154)($gp)
+    /* 16E1D4 0026E054 640F848F */  lw         $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 16E1D8 0026E058 0400838C */  lw         $v1, 0x4($a0)
     /* 16E1DC 0026E05C 21186500 */  addu       $v1, $v1, $a1
     /* 16E1E0 0026E060 00006390 */  lbu        $v1, 0x0($v1)
@@ -132,7 +132,7 @@ glabel func_0026DEF0
     /* 16E22C 0026E0AC 2D200000 */  daddu      $a0, $zero, $zero
   .L0026E0B0:
     /* 16E230 0026E0B0 CE000010 */  b          .L0026E3EC
-    /* 16E234 0026E0B4 680880C7 */   lwc1      $f0, %gp_rel(D_0066BA58)($gp)
+    /* 16E234 0026E0B4 680880C7 */   lwc1      $f0, %gp_rel(m_radarRange__6CRadar)($gp)
     /* 16E238 0026E0B8 C0100400 */  sll        $v0, $a0, 3
   .L0026E0BC:
     /* 16E23C 0026E0BC 21105D00 */  addu       $v0, $v0, $sp
@@ -197,8 +197,8 @@ glabel func_0026DEF0
     /* 16E324 0026E1A4 81290146 */  sub.s      $f6, $f5, $f1
     /* 16E328 0026E1A8 70088BC7 */  lwc1       $f11, %gp_rel(D_0066BA60)($gp)
     /* 16E32C 0026E1AC 74088AC7 */  lwc1       $f10, %gp_rel(D_0066BA64)($gp)
-    /* 16E330 0026E1B0 680889C7 */  lwc1       $f9, %gp_rel(D_0066BA58)($gp)
-    /* 16E334 0026E1B4 600888C7 */  lwc1       $f8, %gp_rel(D_0066BA50)($gp)
+    /* 16E330 0026E1B0 680889C7 */  lwc1       $f9, %gp_rel(m_radarRange__6CRadar)($gp)
+    /* 16E334 0026E1B4 600888C7 */  lwc1       $f8, %gp_rel(vec2DRadarOrigin__6CRadar)($gp)
     /* 16E338 0026E1B8 640887C7 */  lwc1       $f7, %gp_rel(D_0066BA54)($gp)
     /* 16E33C 0026E1BC B8FA22C4 */  lwc1       $f2, %lo(D_006FFAB8)($at)
     /* 16E340 0026E1C0 00808844 */  mtc1       $t0, $f16
@@ -295,7 +295,7 @@ glabel func_0026DEF0
     /* 16E49C 0026E31C 27000010 */  b          .L0026E3BC
     /* 16E4A0 0026E320 0300412A */   slti      $at, $s2, 0x3
   .L0026E324:
-    /* 16E4A4 0026E324 8C048293 */  lbu        $v0, %gp_rel(D_0066B67C)($gp)
+    /* 16E4A4 0026E324 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
     /* 16E4A8 0026E328 13004010 */  beqz       $v0, .L0026E378
     /* 16E4AC 0026E32C 00000000 */   nop
     /* 16E4B0 0026E330 8200013C */  lui        $at, %hi(D_008250D0)
@@ -347,12 +347,12 @@ glabel func_0026DEF0
     /* 16E55C 0026E3DC F033A524 */   addiu     $a1, $a1, %lo(D_007C33F0)
     /* 16E560 0026E3E0 0E000010 */  b          .L0026E41C
     /* 16E564 0026E3E4 5000BFDF */   ld        $ra, 0x50($sp)
-    /* 16E568 0026E3E8 680880C7 */  lwc1       $f0, %gp_rel(D_0066BA58)($gp)
+    /* 16E568 0026E3E8 680880C7 */  lwc1       $f0, %gp_rel(m_radarRange__6CRadar)($gp)
   .L0026E3EC:
     /* 16E56C 0026E3EC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 16E570 0026E3F0 00088244 */  mtc1       $v0, $f1
     /* 16E574 0026E3F4 700884C7 */  lwc1       $f4, %gp_rel(D_0066BA60)($gp)
-    /* 16E578 0026E3F8 600886C7 */  lwc1       $f6, %gp_rel(D_0066BA50)($gp)
+    /* 16E578 0026E3F8 600886C7 */  lwc1       $f6, %gp_rel(vec2DRadarOrigin__6CRadar)($gp)
     /* 16E57C 0026E3FC 640885C7 */  lwc1       $f5, %gp_rel(D_0066BA54)($gp)
     /* 16E580 0026E400 740883C7 */  lwc1       $f3, %gp_rel(D_0066BA64)($gp)
     /* 16E584 0026E404 030A0046 */  div.s      $f8, $f1, $f0

@@ -11,9 +11,9 @@ nonmatching func_0047DB00, 0x170
 
 glabel func_0047DB00
     /* 37DC80 0047DB00 80FFBD27 */  addiu      $sp, $sp, -0x80
-    /* 37DC84 0047DB04 8400033C */  lui        $v1, %hi(D_00840590)
+    /* 37DC84 0047DB04 8400033C */  lui        $v1, %hi(m_bIsActive__19CDecisionMakerTypes)
     /* 37DC88 0047DB08 7000BFFF */  sd         $ra, 0x70($sp)
-    /* 37DC8C 0047DB0C 90056324 */  addiu      $v1, $v1, %lo(D_00840590)
+    /* 37DC8C 0047DB0C 90056324 */  addiu      $v1, $v1, %lo(m_bIsActive__19CDecisionMakerTypes)
     /* 37DC90 0047DB10 6000B67F */  sq         $s6, 0x60($sp)
     /* 37DC94 0047DB14 5000B57F */  sq         $s5, 0x50($sp)
     /* 37DC98 0047DB18 4000B47F */  sq         $s4, 0x40($sp)
@@ -26,8 +26,8 @@ glabel func_0047DB00
     /* 37DCB4 0047DB34 00008392 */  lbu        $v1, 0x0($s4)
     /* 37DCB8 0047DB38 43006010 */  beqz       $v1, .L0047DC48
     /* 37DCBC 0047DB3C 2D88A000 */   daddu     $s1, $a1, $zero
-    /* 37DCC0 0047DB40 8400033C */  lui        $v1, %hi(D_008405E0)
-    /* 37DCC4 0047DB44 E0056324 */  addiu      $v1, $v1, %lo(D_008405E0)
+    /* 37DCC0 0047DB40 8400033C */  lui        $v1, %hi(m_types__19CDecisionMakerTypes)
+    /* 37DCC4 0047DB44 E0056324 */  addiu      $v1, $v1, %lo(m_types__19CDecisionMakerTypes)
     /* 37DCC8 0047DB48 21987100 */  addu       $s3, $v1, $s1
     /* 37DCCC 0047DB4C 00006392 */  lbu        $v1, 0x0($s3)
     /* 37DCD0 0047DB50 27006014 */  bnez       $v1, .L0047DBF0
@@ -60,7 +60,7 @@ glabel func_0047DB00
     /* 37DD30 0047DBB0 05002316 */  bne        $s1, $v1, .L0047DBC8
     /* 37DD34 0047DBB4 00000000 */   nop
     /* 37DD38 0047DBB8 DC05A28C */  lw         $v0, 0x5DC($a1)
-    /* 37DD3C 0047DBBC 7803120C */  jal        func_00480DE0
+    /* 37DD3C 0047DBBC 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 37DD40 0047DBC0 32004580 */   lb        $a1, 0x32($v0)
     /* 37DD44 0047DBC4 00000000 */  nop
   .L0047DBC8:
@@ -76,10 +76,10 @@ glabel func_0047DB00
     /* 37DD68 0047DBE8 17000010 */  b          .L0047DC48
     /* 37DD6C 0047DBEC 000043AE */   sw        $v1, 0x0($s2)
   .L0047DBF0:
-    /* 37DD70 0047DBF0 8500153C */  lui        $s5, %hi(D_0084A930)
+    /* 37DD70 0047DBF0 8500153C */  lui        $s5, %hi(ms_groups__10CPedGroups)
     /* 37DD74 0047DBF4 2D800000 */  daddu      $s0, $zero, $zero
     /* 37DD78 0047DBF8 98139627 */  addiu      $s6, $gp, %gp_rel(D_0066C588)
-    /* 37DD7C 0047DBFC 30A9B526 */  addiu      $s5, $s5, %lo(D_0084A930)
+    /* 37DD7C 0047DBFC 30A9B526 */  addiu      $s5, $s5, %lo(ms_groups__10CPedGroups)
   .L0047DC00:
     /* 37DD80 0047DC00 0000C392 */  lbu        $v1, 0x0($s6)
     /* 37DD84 0047DC04 06006010 */  beqz       $v1, .L0047DC20

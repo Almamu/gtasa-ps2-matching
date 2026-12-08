@@ -17,12 +17,12 @@ glabel func_004F21E0
     /* 3F2370 004F21F0 C814838F */  lw         $v1, %gp_rel(D_0066C6B8)($gp)
     /* 3F2374 004F21F4 80180300 */  sll        $v1, $v1, 2
     /* 3F2378 004F21F8 21104300 */  addu       $v0, $v0, $v1
-    /* 3F237C 004F21FC 741E040C */  jal        func_001079D0
+    /* 3F237C 004F21FC 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 3F2380 004F2200 0000448C */   lw        $a0, 0x0($v0)
     /* 3F2384 004F2204 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3F2388 004F2208 03004310 */  beq        $v0, $v1, .L004F2218
     /* 3F238C 004F220C 414B4424 */   addiu     $a0, $v0, 0x4B41
-    /* 3F2390 004F2210 5C1D0B0C */  jal        func_002C7570
+    /* 3F2390 004F2210 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3F2394 004F2214 00000000 */   nop
   .L004F2218:
     /* 3F2398 004F2218 C81480AF */  sw         $zero, %gp_rel(D_0066C6B8)($gp)

@@ -23,7 +23,7 @@ glabel func_004DB1F0
     /* 3DB398 004DB218 1000A3AF */  sw         $v1, 0x10($sp)
     /* 3DB39C 004DB21C 0C004014 */  bnez       $v0, .L004DB250
     /* 3DB3A0 004DB220 1C00A3AF */   sw        $v1, 0x1C($sp)
-    /* 3DB3A4 004DB224 C005040C */  jal        func_00101700
+    /* 3DB3A4 004DB224 C005040C */  jal        __nw__FUi
     /* 3DB3A8 004DB228 14000424 */   addiu     $a0, $zero, 0x14
     /* 3DB3AC 004DB22C 06004010 */  beqz       $v0, .L004DB248
     /* 3DB3B0 004DB230 6200063C */   lui       $a2, %hi(D_00626878)

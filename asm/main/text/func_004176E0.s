@@ -88,7 +88,7 @@ glabel func_004176E0
     /* 31798C 0041780C 0C00648E */  lw         $a0, 0xC($s3)
     /* 317990 00417810 04008010 */  beqz       $a0, .L00417824
     /* 317994 00417814 2D106002 */   daddu     $v0, $s3, $zero
-    /* 317998 00417818 74AE0B0C */  jal        func_002EB9D0
+    /* 317998 00417818 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 31799C 0041781C 0C006526 */   addiu     $a1, $s3, 0xC
     /* 3179A0 00417820 2D106002 */  daddu      $v0, $s3, $zero
   .L00417824:

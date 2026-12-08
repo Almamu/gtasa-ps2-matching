@@ -15,7 +15,7 @@ glabel func_001107C0
     /* 10948 001107C8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1094C 001107CC B007A524 */  addiu      $a1, $a1, %lo(func_001107B0)
     /* 10950 001107D0 1000A627 */  addiu      $a2, $sp, 0x10
-    /* 10954 001107D4 8AFD0C0C */  jal        func_0033F628
+    /* 10954 001107D4 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 10958 001107D8 1000A0AF */   sw        $zero, 0x10($sp)
     /* 1095C 001107DC 1000A28F */  lw         $v0, 0x10($sp)
     /* 10960 001107E0 0000BFDF */  ld         $ra, 0x0($sp)

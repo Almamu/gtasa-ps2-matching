@@ -18,6 +18,6 @@ glabel func_00584ED0
   .L00584EE4:
     /* 485064 00584EE4 04008424 */  addiu      $a0, $a0, 0x4
   .L00584EE8:
-    /* 485068 00584EE8 BC131608 */  j          func_00584EF0
+    /* 485068 00584EE8 BC131608 */  j          ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
     /* 48506C 00584EEC 00000000 */   nop
 endlabel func_00584ED0

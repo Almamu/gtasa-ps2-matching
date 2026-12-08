@@ -43,7 +43,7 @@ glabel func_0051F810
   .L0051F880:
     /* 41FA00 0051F880 A1002012 */  beqz       $s1, .L0051FB08
     /* 41FA04 0051F884 2D202002 */   daddu     $a0, $s1, $zero
-    /* 41FA08 0051F888 1073060C */  jal        func_0019CC40
+    /* 41FA08 0051F888 1073060C */  jal        IsPlayer__4CPedCFv
     /* 41FA0C 0051F88C 00000000 */   nop
     /* 41FA10 0051F890 9D004014 */  bnez       $v0, .L0051FB08
     /* 41FA14 0051F894 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_0051F810
     /* 41FA50 0051F8D0 00000000 */   nop
     /* 41FA54 0051F8D4 00000000 */  nop
   .L0051F8D8:
-    /* 41FA58 0051F8D8 4C90090C */  jal        func_00264130
+    /* 41FA58 0051F8D8 4C90090C */  jal        FindPlayerPed__Fi
     /* 41FA5C 0051F8DC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 41FA60 0051F8E0 2DA84000 */  daddu      $s5, $v0, $zero
     /* 41FA64 0051F8E4 A4F20F0C */  jal        func_003FCA90
@@ -171,7 +171,7 @@ glabel func_0051F810
     /* 41FBE0 0051FA60 2DA84000 */  daddu      $s5, $v0, $zero
     /* 41FBE4 0051FA64 1A00A012 */  beqz       $s5, .L0051FAD0
     /* 41FBE8 0051FA68 00000000 */   nop
-    /* 41FBEC 0051FA6C D240150C */  jal        func_00550348
+    /* 41FBEC 0051FA6C D240150C */  jal        rand
     /* 41FBF0 0051FA70 00000000 */   nop
     /* 41FBF4 0051FA74 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 41FBF8 0051FA78 6500013C */  lui        $at, %hi(D_00651358)

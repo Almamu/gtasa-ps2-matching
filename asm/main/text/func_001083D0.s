@@ -11,9 +11,9 @@ nonmatching func_001083D0, 0x2AC
 
 glabel func_001083D0
     /* 8550 001083D0 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 8554 001083D4 5F00023C */  lui        $v0, %hi(D_005F56B0)
+    /* 8554 001083D4 5F00023C */  lui        $v0, %hi(ms_aAnimAssocDefinitions__12CAnimManager)
     /* 8558 001083D8 5000BFFF */  sd         $ra, 0x50($sp)
-    /* 855C 001083DC B0564224 */  addiu      $v0, $v0, %lo(D_005F56B0)
+    /* 855C 001083DC B0564224 */  addiu      $v0, $v0, %lo(ms_aAnimAssocDefinitions__12CAnimManager)
     /* 8560 001083E0 4000B47F */  sq         $s4, 0x40($sp)
     /* 8564 001083E4 3000B37F */  sq         $s3, 0x30($sp)
     /* 8568 001083E8 2DA0A000 */  daddu      $s4, $a1, $zero
@@ -42,8 +42,8 @@ glabel func_001083D0
   .L00108440:
     /* 85C0 00108440 2D288000 */  daddu      $a1, $a0, $zero
     /* 85C4 00108444 C000848F */  lw         $a0, %gp_rel(D_0066B2B0)($gp)
-    /* 85C8 00108448 5F00023C */  lui        $v0, %hi(D_005F56B0)
-    /* 85CC 0010844C B0564224 */  addiu      $v0, $v0, %lo(D_005F56B0)
+    /* 85C8 00108448 5F00023C */  lui        $v0, %hi(ms_aAnimAssocDefinitions__12CAnimManager)
+    /* 85CC 0010844C B0564224 */  addiu      $v0, $v0, %lo(ms_aAnimAssocDefinitions__12CAnimManager)
     /* 85D0 00108450 40180400 */  sll        $v1, $a0, 1
     /* 85D4 00108454 21186400 */  addu       $v1, $v1, $a0
     /* 85D8 00108458 00190300 */  sll        $v1, $v1, 4
@@ -171,9 +171,9 @@ glabel func_001083D0
     /* 87B0 00108630 91008128 */  slti       $at, $a0, 0x91
     /* 87B4 00108634 08002010 */  beqz       $at, .L00108658
     /* 87B8 00108638 40180400 */   sll       $v1, $a0, 1
-    /* 87BC 0010863C 5F00023C */  lui        $v0, %hi(D_005F56B0)
+    /* 87BC 0010863C 5F00023C */  lui        $v0, %hi(ms_aAnimAssocDefinitions__12CAnimManager)
     /* 87C0 00108640 21186400 */  addu       $v1, $v1, $a0
-    /* 87C4 00108644 B0564224 */  addiu      $v0, $v0, %lo(D_005F56B0)
+    /* 87C4 00108644 B0564224 */  addiu      $v0, $v0, %lo(ms_aAnimAssocDefinitions__12CAnimManager)
     /* 87C8 00108648 00190300 */  sll        $v1, $v1, 4
     /* 87CC 0010864C 21104300 */  addu       $v0, $v0, $v1
     /* 87D0 00108650 000040A0 */  sb         $zero, 0x0($v0)

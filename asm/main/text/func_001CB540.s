@@ -32,7 +32,7 @@ glabel func_001CB540
     /* CB70C 001CB58C 067D0046 */   mov.s     $f20, $f15
   .L001CB590:
     /* CB710 001CB590 0000308E */  lw         $s0, 0x0($s1)
-    /* CB714 001CB594 BC098497 */  lhu        $a0, %gp_rel(D_0066BBAC)($gp)
+    /* CB714 001CB594 BC098497 */  lhu        $a0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* CB718 001CB598 2C000396 */  lhu        $v1, 0x2C($s0)
     /* CB71C 001CB59C 62006410 */  beq        $v1, $a0, .L001CB728
     /* CB720 001CB5A0 0400318E */   lw        $s1, 0x4($s1)

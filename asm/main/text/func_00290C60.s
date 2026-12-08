@@ -18,10 +18,10 @@ glabel func_00290C60
     /* 190DF4 00290C74 1A00A314 */  bne        $a1, $v1, .L00290CE0
     /* 190DF8 00290C78 00000000 */   nop
     /* 190DFC 00290C7C 0400908C */  lw         $s0, 0x4($a0)
-    /* 190E00 00290C80 844A0A0C */  jal        func_00292A10
+    /* 190E00 00290C80 844A0A0C */  jal        GetDistanceSquaredFromCamera__18CVisibilityPluginsFP7RwFrame
     /* 190E04 00290C84 2D200002 */   daddu     $a0, $s0, $zero
-    /* 190E08 00290C88 040A828F */  lw         $v0, %gp_rel(D_0066BBF4)($gp)
-    /* 190E0C 00290C8C 280A80E7 */  swc1       $f0, %gp_rel(D_0066BC18)($gp)
+    /* 190E08 00290C88 040A828F */  lw         $v0, %gp_rel(ms_pCameraPosn__18CVisibilityPlugins)($gp)
+    /* 190E0C 00290C8C 280A80E7 */  swc1       $f0, %gp_rel(gVehicleDistanceFromCamera)($gp)
     /* 190E10 00290C90 400000C6 */  lwc1       $f0, 0x40($s0)
     /* 190E14 00290C94 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 190E18 00290C98 01080046 */  sub.s      $f0, $f1, $f0
@@ -39,7 +39,7 @@ glabel func_00290C60
     /* 190E48 00290CC8 1C000046 */  madd.s     $f0, $f0, $f0
     /* 190E4C 00290CCC 2800A1E7 */  swc1       $f1, 0x28($sp)
     /* 190E50 00290CD0 44030046 */  c1         0x344
-    /* 190E54 00290CD4 0AED140C */  jal        func_0053B428
+    /* 190E54 00290CD4 0AED140C */  jal        atan2f
     /* 190E58 00290CD8 2800ACC7 */   lwc1      $f12, 0x28($sp)
     /* 190E5C 00290CDC 2C0A80E7 */  swc1       $f0, %gp_rel(D_0066BC1C)($gp)
   .L00290CE0:

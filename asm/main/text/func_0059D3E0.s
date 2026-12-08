@@ -75,27 +75,27 @@ glabel func_0059D3E0
     /* 49D64C 0059D4CC 21105200 */  addu       $v0, $v0, $s2
     /* 49D650 0059D4D0 00004290 */  lbu        $v0, 0x0($v0)
     /* 49D654 0059D4D4 0C004010 */  beqz       $v0, .L0059D508
-    /* 49D658 0059D4D8 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 49D658 0059D4D8 6A00043C */   lui       $a0, %hi(TheText)
     /* 49D65C 0059D4DC E0DB8527 */  addiu      $a1, $gp, %gp_rel(D_00668DD0)
-    /* 49D660 0059D4E0 643B060C */  jal        func_0018ED90
-    /* 49D664 0059D4E4 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
+    /* 49D660 0059D4E0 643B060C */  jal        Get__5CTextFPCc
+    /* 49D664 0059D4E4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 49D668 0059D4E8 2D204000 */  daddu      $a0, $v0, $zero
     /* 49D66C 0059D4EC 01000524 */  addiu      $a1, $zero, 0x1
     /* 49D670 0059D4F0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 49D674 0059D4F4 98A40A0C */  jal        func_002A9260
+    /* 49D674 0059D4F4 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 49D678 0059D4F8 2D380000 */   daddu     $a3, $zero, $zero
     /* 49D67C 0059D4FC 0C000010 */  b          .L0059D530
     /* 49D680 0059D500 00000000 */   nop
     /* 49D684 0059D504 00000000 */  nop
   .L0059D508:
-    /* 49D688 0059D508 6A00043C */  lui        $a0, %hi(D_0069F390)
-    /* 49D68C 0059D50C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
-    /* 49D690 0059D510 643B060C */  jal        func_0018ED90
+    /* 49D688 0059D508 6A00043C */  lui        $a0, %hi(TheText)
+    /* 49D68C 0059D50C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
+    /* 49D690 0059D510 643B060C */  jal        Get__5CTextFPCc
     /* 49D694 0059D514 E8DB8527 */   addiu     $a1, $gp, %gp_rel(D_00668DD8)
     /* 49D698 0059D518 2D204000 */  daddu      $a0, $v0, $zero
     /* 49D69C 0059D51C 01000524 */  addiu      $a1, $zero, 0x1
     /* 49D6A0 0059D520 2D300000 */  daddu      $a2, $zero, $zero
-    /* 49D6A4 0059D524 98A40A0C */  jal        func_002A9260
+    /* 49D6A4 0059D524 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 49D6A8 0059D528 2D380000 */   daddu     $a3, $zero, $zero
     /* 49D6AC 0059D52C 00000000 */  nop
   .L0059D530:

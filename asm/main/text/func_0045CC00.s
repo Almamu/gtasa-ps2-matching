@@ -54,7 +54,7 @@ glabel func_0045CC00
     /* 35CE14 0045CC94 2D380000 */   daddu     $a3, $zero, $zero
     /* 35CE18 0045CC98 0C004010 */  beqz       $v0, .L0045CCCC
     /* 35CE1C 0045CC9C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 35CE20 0045CCA0 1073060C */  jal        func_0019CC40
+    /* 35CE20 0045CCA0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 35CE24 0045CCA4 00000000 */   nop
     /* 35CE28 0045CCA8 06004010 */  beqz       $v0, .L0045CCC4
     /* 35CE2C 0045CCAC 2D200000 */   daddu     $a0, $zero, $zero

@@ -41,7 +41,7 @@ glabel func_0011EF30
     /* 1F11C 0011EF9C 0E000016 */  bnez       $s0, .L0011EFD8
     /* 1F120 0011EFA0 6800013C */   lui       $at, %hi(D_00685C80)
     /* 1F124 0011EFA4 805C308C */  lw         $s0, %lo(D_00685C80)($at)
-    /* 1F128 0011EFA8 70AF040C */  jal        func_0012BDC0
+    /* 1F128 0011EFA8 70AF040C */  jal        RemoveTrianglePlanes__14CCollisionDataFv
     /* 1F12C 0011EFAC 0000048E */   lw        $a0, 0x0($s0)
     /* 1F130 0011EFB0 6800043C */  lui        $a0, %hi(D_00685C70)
     /* 1F134 0011EFB4 2D280002 */  daddu      $a1, $s0, $zero

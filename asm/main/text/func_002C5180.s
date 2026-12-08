@@ -69,9 +69,9 @@ glabel func_002C5180
   .L002C524C:
     /* 1C53CC 002C524C E83A012A */  slti       $at, $s0, 0x3AE8
     /* 1C53D0 002C5250 19002010 */  beqz       $at, .L002C52B8
-    /* 1C53D4 002C5254 7B00033C */   lui       $v1, %hi(D_007A8880)
+    /* 1C53D4 002C5254 7B00033C */   lui       $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C53D8 002C5258 80201000 */  sll        $a0, $s0, 2
-    /* 1C53DC 002C525C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1C53DC 002C525C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C53E0 002C5260 21186400 */  addu       $v1, $v1, $a0
     /* 1C53E4 002C5264 0000638C */  lw         $v1, 0x0($v1)
     /* 1C53E8 002C5268 08006384 */  lh         $v1, 0x8($v1)

@@ -62,8 +62,8 @@ glabel func_00583920
     /* 483B58 005839D8 11000216 */  bne        $s0, $v0, .L00583A20
     /* 483B5C 005839DC 00000000 */   nop
     /* 483B60 005839E0 1E001224 */  addiu      $s2, $zero, 0x1E
-    /* 483B64 005839E4 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 483B68 005839E8 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 483B64 005839E4 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 483B68 005839E8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 483B6C 005839EC 19010524 */  addiu      $a1, $zero, 0x119
     /* 483B70 005839F0 E05F150C */  jal        func_00557F80
     /* 483B74 005839F4 2D304002 */   daddu     $a2, $s2, $zero
@@ -97,8 +97,8 @@ glabel func_00583920
     /* 483BD4 00583A54 0E002216 */  bne        $s1, $v0, .L00583A90
     /* 483BD8 00583A58 00000000 */   nop
     /* 483BDC 00583A5C 1E001224 */  addiu      $s2, $zero, 0x1E
-    /* 483BE0 00583A60 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 483BE4 00583A64 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 483BE0 00583A60 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 483BE4 00583A64 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 483BE8 00583A68 27010524 */  addiu      $a1, $zero, 0x127
     /* 483BEC 00583A6C E05F150C */  jal        func_00557F80
     /* 483BF0 00583A70 2D304002 */   daddu     $a2, $s2, $zero
@@ -114,8 +114,8 @@ glabel func_00583920
     /* 483C14 00583A94 0E002216 */  bne        $s1, $v0, .L00583AD0
     /* 483C18 00583A98 00000000 */   nop
     /* 483C1C 00583A9C 1E001224 */  addiu      $s2, $zero, 0x1E
-    /* 483C20 00583AA0 8700043C */  lui        $a0, %hi(D_00876A90)
-    /* 483C24 00583AA4 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 483C20 00583AA0 8700043C */  lui        $a0, %hi(AEAudioHardware)
+    /* 483C24 00583AA4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 483C28 00583AA8 32010524 */  addiu      $a1, $zero, 0x132
     /* 483C2C 00583AAC E05F150C */  jal        func_00557F80
     /* 483C30 00583AB0 2D304002 */   daddu     $a2, $s2, $zero
@@ -135,9 +135,9 @@ glabel func_00583920
     /* 483C64 00583AE4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 483C68 00583AE8 8100A212 */  beq        $s5, $v0, .L00583CF0
     /* 483C6C 00583AEC FF006332 */   andi      $v1, $s3, 0xFF
-    /* 483C70 00583AF0 6500023C */  lui        $v0, %hi(D_00649680)
+    /* 483C70 00583AF0 6500023C */  lui        $v0, %hi(gCollisionLookup)
     /* 483C74 00583AF4 00210300 */  sll        $a0, $v1, 4
-    /* 483C78 00583AF8 80964224 */  addiu      $v0, $v0, %lo(D_00649680)
+    /* 483C78 00583AF8 80964224 */  addiu      $v0, $v0, %lo(gCollisionLookup)
     /* 483C7C 00583AFC 21204400 */  addu       $a0, $v0, $a0
     /* 483C80 00583B00 C842033C */  lui        $v1, (0x42C80000 >> 16)
     /* 483C84 00583B04 0C0081C4 */  lwc1       $f1, 0xC($a0)
@@ -162,7 +162,7 @@ glabel func_00583920
     /* 483CCC 00583B4C 00008244 */  mtc1       $v0, $f0
     /* 483CD0 00583B50 00000000 */  nop
     /* 483CD4 00583B54 42050146 */  mul.s      $f21, $f0, $f1
-    /* 483CD8 00583B58 0EEC140C */  jal        func_0053B038
+    /* 483CD8 00583B58 0EEC140C */  jal        floorf
     /* 483CDC 00583B5C 06AB0046 */   mov.s     $f12, $f21
     /* 483CE0 00583B60 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 483CE4 00583B64 00000244 */  mfc1       $v0, $f0
@@ -175,7 +175,7 @@ glabel func_00583920
     /* 483D00 00583B80 09000010 */  b          .L00583BA8
     /* 483D04 00583B84 00000000 */   nop
   .L00583B88:
-    /* 483D08 00583B88 0EEC140C */  jal        func_0053B038
+    /* 483D08 00583B88 0EEC140C */  jal        floorf
     /* 483D0C 00583B8C 06AB0046 */   mov.s     $f12, $f21
     /* 483D10 00583B90 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 483D14 00583B94 00000244 */  mfc1       $v0, $f0
@@ -196,8 +196,8 @@ glabel func_00583920
     /* 483D4C 00583BCC 00008244 */  mtc1       $v0, $f0
     /* 483D50 00583BD0 FF008232 */  andi       $v0, $s4, 0xFF
     /* 483D54 00583BD4 00290200 */  sll        $a1, $v0, 4
-    /* 483D58 00583BD8 6500023C */  lui        $v0, %hi(D_00649680)
-    /* 483D5C 00583BDC 80964224 */  addiu      $v0, $v0, %lo(D_00649680)
+    /* 483D58 00583BD8 6500023C */  lui        $v0, %hi(gCollisionLookup)
+    /* 483D5C 00583BDC 80964224 */  addiu      $v0, $v0, %lo(gCollisionLookup)
     /* 483D60 00583BE0 21104500 */  addu       $v0, $v0, $a1
     /* 483D64 00583BE4 0800458C */  lw         $a1, 0x8($v0)
     /* 483D68 00583BE8 08005024 */  addiu      $s0, $v0, 0x8
@@ -218,7 +218,7 @@ glabel func_00583920
     /* 483DA4 00583C24 030B0046 */  div.s      $f12, $f1, $f0
     /* 483DA8 00583C28 00000000 */  nop
     /* 483DAC 00583C2C 00000000 */  nop
-    /* 483DB0 00583C30 10ED140C */  jal        func_0053B440
+    /* 483DB0 00583C30 10ED140C */  jal        log10f
     /* 483DB4 00583C34 00000000 */   nop
     /* 483DB8 00583C38 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 483DBC 00583C3C 00000B86 */  lh         $t3, 0x0($s0)
@@ -249,15 +249,15 @@ glabel func_00583920
     /* 483E1C 00583C9C 00808244 */  mtc1       $v0, $f16
     /* 483E20 00583CA0 18A8150C */  jal        func_0056A060
     /* 483E24 00583CA4 C6730046 */   mov.s     $f15, $f14
-    /* 483E28 00583CA8 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 483E28 00583CA8 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 483E2C 00583CAC E000A527 */  addiu      $a1, $sp, 0xE0
     /* 483E30 00583CB0 E0B0150C */  jal        func_0056C380
-    /* 483E34 00583CB4 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
+    /* 483E34 00583CB4 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 483E38 00583CB8 3C840200 */  dsll32     $s0, $v0, 16
     /* 483E3C 00583CBC 2D288002 */  daddu      $a1, $s4, $zero
     /* 483E40 00583CC0 2D30A002 */  daddu      $a2, $s5, $zero
     /* 483E44 00583CC4 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 483E48 00583CC8 D012160C */  jal        func_00584B40
+    /* 483E48 00583CC8 D012160C */  jal        AddCollisionSoundIDToHistory__23CAECollisionAudioEntityFUcs
     /* 483E4C 00583CCC 3F841000 */   dsra32    $s0, $s0, 16
     /* 483E50 00583CD0 D000A58F */  lw         $a1, 0xD0($sp)
     /* 483E54 00583CD4 2D480002 */  daddu      $t1, $s0, $zero

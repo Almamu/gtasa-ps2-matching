@@ -15,17 +15,17 @@ glabel func_001DCC80
     /* DCE08 001DCC88 1000BFFF */  sd         $ra, 0x10($sp)
     /* DCE0C 001DCC8C 0000B07F */  sq         $s0, 0x0($sp)
     /* DCE10 001DCC90 2D808000 */  daddu      $s0, $a0, $zero
-    /* DCE14 001DCC94 B48F090C */  jal        func_00263ED0
+    /* DCE14 001DCC94 B48F090C */  jal        FindPlayerVehicle__Fib
     /* DCE18 001DCC98 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DCE1C 001DCC9C 06004010 */  beqz       $v0, .L001DCCB8
     /* DCE20 001DCCA0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* DCE24 001DCCA4 B48F090C */  jal        func_00263ED0
+    /* DCE24 001DCCA4 B48F090C */  jal        FindPlayerVehicle__Fib
     /* DCE28 001DCCA8 2D280000 */   daddu     $a1, $zero, $zero
     /* DCE2C 001DCCAC 06000010 */  b          .L001DCCC8
     /* DCE30 001DCCB0 240402AE */   sw        $v0, 0x424($s0)
     /* DCE34 001DCCB4 00000000 */  nop
   .L001DCCB8:
-    /* DCE38 001DCCB8 4C90090C */  jal        func_00264130
+    /* DCE38 001DCCB8 4C90090C */  jal        FindPlayerPed__Fi
     /* DCE3C 001DCCBC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DCE40 001DCCC0 240402AE */  sw         $v0, 0x424($s0)
     /* DCE44 001DCCC4 00000000 */  nop

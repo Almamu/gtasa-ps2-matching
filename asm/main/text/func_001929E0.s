@@ -98,7 +98,7 @@ glabel func_001929E0
     /* 92C98 00192B18 00000000 */   nop
   .L00192B1C:
     /* 92C9C 00192B1C 1800448E */  lw         $a0, 0x18($s2)
-    /* 92CA0 00192B20 5C09040C */  jal        func_00102570
+    /* 92CA0 00192B20 5C09040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClumpUi
     /* 92CA4 00192B24 10000524 */   addiu     $a1, $zero, 0x10
     /* 92CA8 00192B28 10000010 */  b          .L00192B6C
     /* 92CAC 00192B2C 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_001929E0
     /* 92CDC 00192B5C 2A0043A4 */  sh         $v1, 0x2A($v0)
   .L00192B60:
     /* 92CE0 00192B60 2D204000 */  daddu      $a0, $v0, $zero
-    /* 92CE4 00192B64 7C09040C */  jal        func_001025F0
+    /* 92CE4 00192B64 7C09040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociationUi
     /* 92CE8 00192B68 10000524 */   addiu     $a1, $zero, 0x10
   .L00192B6C:
     /* 92CEC 00192B6C F0FF4014 */  bnez       $v0, .L00192B30
@@ -203,13 +203,13 @@ glabel func_001929E0
     /* 92E0C 00192C8C 00000000 */   nop
     /* 92E10 00192C90 D057120C */  jal        func_00495F40
     /* 92E14 00192C94 2D204002 */   daddu     $a0, $s2, $zero
-    /* 92E18 00192C98 503A120C */  jal        func_0048E940
+    /* 92E18 00192C98 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 92E1C 00192C9C 08004424 */   addiu     $a0, $v0, 0x8
     /* 92E20 00192CA0 11004010 */  beqz       $v0, .L00192CE8
     /* 92E24 00192CA4 00000000 */   nop
     /* 92E28 00192CA8 D057120C */  jal        func_00495F40
     /* 92E2C 00192CAC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 92E30 00192CB0 503A120C */  jal        func_0048E940
+    /* 92E30 00192CB0 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 92E34 00192CB4 08004424 */   addiu     $a0, $v0, 0x8
     /* 92E38 00192CB8 7005428C */  lw         $v0, 0x570($v0)
     /* 92E3C 00192CBC 06004228 */  slti       $v0, $v0, 0x6

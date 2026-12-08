@@ -61,7 +61,7 @@ glabel func_0045D350
     /* 35D584 0045D404 2D300000 */  daddu      $a2, $zero, $zero
     /* 35D588 0045D408 2D380000 */  daddu      $a3, $zero, $zero
     /* 35D58C 0045D40C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 35D590 0045D410 48B00B0C */  jal        func_002EC120
+    /* 35D590 0045D410 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 35D594 0045D414 2D480000 */   daddu     $t1, $zero, $zero
     /* 35D598 0045D418 A4F20F0C */  jal        func_003FCA90
     /* 35D59C 0045D41C 20000424 */   addiu     $a0, $zero, 0x20

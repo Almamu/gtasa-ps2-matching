@@ -49,7 +49,7 @@ glabel func_00157050
     /* 57258 001570D8 210503A2 */   sb        $v1, 0x521($s0)
     /* 5725C 001570DC 00000000 */  nop
   .L001570E0:
-    /* 57260 001570E0 D240150C */  jal        func_00550348
+    /* 57260 001570E0 D240150C */  jal        rand
     /* 57264 001570E4 00000000 */   nop
     /* 57268 001570E8 7F004330 */  andi       $v1, $v0, 0x7F
     /* 5726C 001570EC 96006324 */  addiu      $v1, $v1, 0x96
@@ -80,7 +80,7 @@ glabel func_00157050
     /* 572CC 0015714C 2D300000 */  daddu      $a2, $zero, $zero
     /* 572D0 00157150 2D380000 */  daddu      $a3, $zero, $zero
     /* 572D4 00157154 2D400000 */  daddu      $t0, $zero, $zero
-    /* 572D8 00157158 48B00B0C */  jal        func_002EC120
+    /* 572D8 00157158 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 572DC 0015715C 2D480000 */   daddu     $t1, $zero, $zero
   .L00157160:
     /* 572E0 00157160 2D000324 */  addiu      $v1, $zero, 0x2D
@@ -97,7 +97,7 @@ glabel func_00157050
     /* 57308 00157188 2D300000 */  daddu      $a2, $zero, $zero
     /* 5730C 0015718C 2D380000 */  daddu      $a3, $zero, $zero
     /* 57310 00157190 2D400000 */  daddu      $t0, $zero, $zero
-    /* 57314 00157194 48B00B0C */  jal        func_002EC120
+    /* 57314 00157194 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 57318 00157198 2D480000 */   daddu     $t1, $zero, $zero
     /* 5731C 0015719C 00000000 */  nop
   .L001571A0:

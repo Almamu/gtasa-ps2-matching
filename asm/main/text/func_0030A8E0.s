@@ -16,11 +16,11 @@ glabel func_0030A8E0
     /* 20AA6C 0030A8EC D3008390 */  lbu        $v1, 0xD3($a0)
     /* 20AA70 0030A8F0 3D006010 */  beqz       $v1, .L0030A9E8
     /* 20AA74 0030A8F4 2D808000 */   daddu     $s0, $a0, $zero
-    /* 20AA78 0030A8F8 2004858F */  lw         $a1, %gp_rel(D_0066B610)($gp)
+    /* 20AA78 0030A8F8 2004858F */  lw         $a1, %gp_rel(OnAMissionFlag__11CTheScripts)($gp)
     /* 20AA7C 0030A8FC 3A00A010 */  beqz       $a1, .L0030A9E8
-    /* 20AA80 0030A900 6B00043C */   lui       $a0, %hi(D_006B20F0)
+    /* 20AA80 0030A900 6B00043C */   lui       $a0, %hi(ScriptSpace__11CTheScripts)
     /* 20AA84 0030A904 01000324 */  addiu      $v1, $zero, 0x1
-    /* 20AA88 0030A908 F0208424 */  addiu      $a0, $a0, %lo(D_006B20F0)
+    /* 20AA88 0030A908 F0208424 */  addiu      $a0, $a0, %lo(ScriptSpace__11CTheScripts)
     /* 20AA8C 0030A90C 21208500 */  addu       $a0, $a0, $a1
     /* 20AA90 0030A910 0000848C */  lw         $a0, 0x0($a0)
     /* 20AA94 0030A914 34008314 */  bne        $a0, $v1, .L0030A9E8
@@ -68,11 +68,11 @@ glabel func_0030A8E0
     /* 20AB34 0030A9B4 80100200 */  sll        $v0, $v0, 2
     /* 20AB38 0030A9B8 21105000 */  addu       $v0, $v0, $s0
     /* 20AB3C 0030A9BC 1800428C */  lw         $v0, 0x18($v0)
-    /* 20AB40 0030A9C0 102F060C */  jal        func_0018BC40
+    /* 20AB40 0030A9C0 102F060C */  jal        ClearSmallMessagesOnly__9CMessagesFv
     /* 20AB44 0030A9C4 140002AE */   sw        $v0, 0x14($s0)
-    /* 20AB48 0030A9C8 2004858F */  lw         $a1, %gp_rel(D_0066B610)($gp)
-    /* 20AB4C 0030A9CC 6B00043C */  lui        $a0, %hi(D_006B20F0)
-    /* 20AB50 0030A9D0 F0208424 */  addiu      $a0, $a0, %lo(D_006B20F0)
+    /* 20AB48 0030A9C8 2004858F */  lw         $a1, %gp_rel(OnAMissionFlag__11CTheScripts)($gp)
+    /* 20AB4C 0030A9CC 6B00043C */  lui        $a0, %hi(ScriptSpace__11CTheScripts)
+    /* 20AB50 0030A9D0 F0208424 */  addiu      $a0, $a0, %lo(ScriptSpace__11CTheScripts)
     /* 20AB54 0030A9D4 01000324 */  addiu      $v1, $zero, 0x1
     /* 20AB58 0030A9D8 21208500 */  addu       $a0, $a0, $a1
     /* 20AB5C 0030A9DC 000080AC */  sw         $zero, 0x0($a0)

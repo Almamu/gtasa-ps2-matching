@@ -26,7 +26,7 @@ glabel func_0018A490
     /* 8A644 0018A4C4 46006128 */  slti       $at, $v1, 0x46
     /* 8A648 0018A4C8 63002010 */  beqz       $at, .L0018A658
     /* 8A64C 0018A4CC 5800A427 */   addiu     $a0, $sp, 0x58
-    /* 8A650 0018A4D0 608F090C */  jal        func_00263D80
+    /* 8A650 0018A4D0 608F090C */  jal        FindPlayerCoors__Fi
     /* 8A654 0018A4D4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 8A658 0018A4D8 00089344 */  mtc1       $s3, $f1
     /* 8A65C 0018A4DC 6C00A427 */  addiu      $a0, $sp, 0x6C

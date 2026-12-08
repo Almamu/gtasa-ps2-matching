@@ -59,7 +59,7 @@ glabel func_0031DB80
     /* 21DDB8 0031DC38 543B040C */  jal        func_0010ED50
     /* 21DDBC 0031DC3C 4000A427 */   addiu     $a0, $sp, 0x40
     /* 21DDC0 0031DC40 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 21DDC4 0031DC44 E83A040C */  jal        func_0010EBA0
+    /* 21DDC4 0031DC44 E83A040C */  jal        __dt__7CMatrixFv
     /* 21DDC8 0031DC48 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0031DC4C:
     /* 21DDCC 0031DC4C 3000BFDF */  ld         $ra, 0x30($sp)

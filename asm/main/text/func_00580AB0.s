@@ -10,7 +10,7 @@
 nonmatching func_00580AB0, 0x8
 
 glabel func_00580AB0
-    /* 480C30 00580AB0 88671508 */  j          func_00559E20
+    /* 480C30 00580AB0 88671508 */  j          IsLoadingTuneActive__22CAEFrontendAudioEntityFv
     /* 480C34 00580AB4 B4008424 */   addiu     $a0, $a0, 0xB4
 endlabel func_00580AB0
     /* 480C38 00580AB8 00000000 */  nop

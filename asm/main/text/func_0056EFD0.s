@@ -101,19 +101,19 @@ glabel func_0056EFD0
   .L0056F118:
     /* 46F298 0056F118 3C940300 */  dsll32     $s2, $v1, 16
     /* 46F29C 0056F11C 3F941200 */  dsra32     $s2, $s2, 16
-    /* 46F2A0 0056F120 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 46F2A0 0056F120 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 46F2A4 0056F124 08005126 */  addiu      $s1, $s2, 0x8
-    /* 46F2A8 0056F128 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
+    /* 46F2A8 0056F128 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 46F2AC 0056F12C 3C2C1100 */  dsll32     $a1, $s1, 16
     /* 46F2B0 0056F130 01000624 */  addiu      $a2, $zero, 0x1
     /* 46F2B4 0056F134 ACB2150C */  jal        func_0056CAB0
     /* 46F2B8 0056F138 3F2C0500 */   dsra32    $a1, $a1, 16
     /* 46F2BC 0056F13C 3C341100 */  dsll32     $a2, $s1, 16
-    /* 46F2C0 0056F140 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 46F2C0 0056F140 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 46F2C4 0056F144 FFFF0532 */  andi       $a1, $s0, 0xFFFF
     /* 46F2C8 0056F148 3F340600 */  dsra32     $a2, $a2, 16
     /* 46F2CC 0056F14C 905F150C */  jal        func_00557E40
-    /* 46F2D0 0056F150 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
+    /* 46F2D0 0056F150 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 46F2D4 0056F154 8900033C */  lui        $v1, %hi(D_00889D52)
     /* 46F2D8 0056F158 3C141100 */  dsll32     $v0, $s1, 16
     /* 46F2DC 0056F15C 80301200 */  sll        $a2, $s2, 2

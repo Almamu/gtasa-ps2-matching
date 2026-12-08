@@ -366,7 +366,7 @@ glabel func_001E9E70
     /* EA53C 001EA3BC F000A0E7 */   swc1      $f0, 0xF0($sp)
     /* EA540 001EA3C0 F000A0C7 */  lwc1       $f0, 0xF0($sp)
     /* EA544 001EA3C4 F400ADC7 */  lwc1       $f13, 0xF4($sp)
-    /* EA548 001EA3C8 0AED140C */  jal        func_0053B428
+    /* EA548 001EA3C8 0AED140C */  jal        atan2f
     /* EA54C 001EA3CC 07030046 */   neg.s     $f12, $f0
     /* EA550 001EA3D0 3443043C */  lui        $a0, (0x43340000 >> 16)
     /* EA554 001EA3D4 4940033C */  lui        $v1, (0x40490FDB >> 16)

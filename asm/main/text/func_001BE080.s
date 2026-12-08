@@ -14,7 +14,7 @@ glabel func_001BE080
     /* BE204 001BE084 1000BFFF */  sd         $ra, 0x10($sp)
     /* BE208 001BE088 0000B07F */  sq         $s0, 0x0($sp)
     /* BE20C 001BE08C 2D808000 */  daddu      $s0, $a0, $zero
-    /* BE210 001BE090 5C90090C */  jal        func_00264170
+    /* BE210 001BE090 5C90090C */  jal        FindPlayerWanted__Fi
     /* BE214 001BE094 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* BE218 001BE098 2C00438C */  lw         $v1, 0x2C($v0)
     /* BE21C 001BE09C 0700612C */  sltiu      $at, $v1, 0x7

@@ -186,7 +186,7 @@ glabel func_00894D10
     /* 761C 00894F9C 6800A2AF */  sw         $v0, 0x68($sp)
     /* 7620 00894FA0 2D200002 */  daddu      $a0, $s0, $zero
     /* 7624 00894FA4 10F98527 */  addiu      $a1, $gp, %gp_rel(D_0066AB00)
-    /* 7628 00894FA8 2A44150C */  jal        func_005510A8
+    /* 7628 00894FA8 2A44150C */  jal        sscanf
     /* 762C 00894FAC 6C00A627 */   addiu     $a2, $sp, 0x6C
     /* 7630 00894FB0 2D200002 */  daddu      $a0, $s0, $zero
     /* 7634 00894FB4 204C150C */  jal        func_00553080

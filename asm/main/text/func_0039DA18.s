@@ -98,7 +98,7 @@ glabel func_0039DA18
     /* 29DCDC 0039DB5C 2D808000 */   daddu     $s0, $a0, $zero
     /* 29DCE0 0039DB60 0C004054 */  bnel       $v0, $zero, .L0039DB94
     /* 29DCE4 0039DB64 1000037A */   lq        $v1, 0x10($s0)
-    /* 29DCE8 0039DB68 4CFE0C0C */  jal        func_0033F930
+    /* 29DCE8 0039DB68 4CFE0C0C */  jal        RwFrameGetLTM
     /* 29DCEC 0039DB6C 2D200002 */   daddu     $a0, $s0, $zero
     /* 29DCF0 0039DB70 00004378 */  lq         $v1, 0x0($v0)
     /* 29DCF4 0039DB74 0000A37F */  sq         $v1, 0x0($sp)

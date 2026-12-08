@@ -104,9 +104,9 @@ glabel func_004DB820
   .L004DB978:
     /* 3DBAF8 004DB978 22004486 */  lh         $a0, 0x22($s2)
     /* 3DBAFC 004DB97C 1643023C */  lui        $v0, (0x43160000 >> 16)
-    /* 3DBB00 004DB980 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 3DBB00 004DB980 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3DBB04 004DB984 00008244 */  mtc1       $v0, $f0
-    /* 3DBB08 004DB988 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3DBB08 004DB988 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3DBB0C 004DB98C 80100400 */  sll        $v0, $a0, 2
     /* 3DBB10 004DB990 21106200 */  addu       $v0, $v1, $v0
     /* 3DBB14 004DB994 0000428C */  lw         $v0, 0x0($v0)
@@ -245,9 +245,9 @@ glabel func_004DB820
   .L004DBB80:
     /* 3DBD00 004DBB80 22000486 */  lh         $a0, 0x22($s0)
     /* 3DBD04 004DBB84 1643023C */  lui        $v0, (0x43160000 >> 16)
-    /* 3DBD08 004DBB88 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 3DBD08 004DBB88 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 3DBD0C 004DBB8C 00008244 */  mtc1       $v0, $f0
-    /* 3DBD10 004DBB90 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 3DBD10 004DBB90 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 3DBD14 004DBB94 80100400 */  sll        $v0, $a0, 2
     /* 3DBD18 004DBB98 21106200 */  addu       $v0, $v1, $v0
     /* 3DBD1C 004DBB9C 0000428C */  lw         $v0, 0x0($v0)

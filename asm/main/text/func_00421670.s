@@ -94,7 +94,7 @@ glabel func_00421670
     /* 32191C 0042179C 68E9130C */  jal        func_004FA5A0
     /* 321920 004217A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 321924 004217A4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 321928 004217A8 8885100C */  jal        func_00421620
+    /* 321928 004217A8 8885100C */  jal        BlendOut__18CTaskSimpleIKChainFi
     /* 32192C 004217AC FA000524 */   addiu     $a1, $zero, 0xFA
   .L004217B0:
     /* 321930 004217B0 0800438E */  lw         $v1, 0x8($s2)

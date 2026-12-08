@@ -15,7 +15,7 @@ glabel func_0027BB30
     /* 17BCB8 0027BB38 0000B07F */  sq         $s0, 0x0($sp)
     /* 17BCBC 0027BB3C C0F1090C */  jal        func_0027C700
     /* 17BCC0 0027BB40 2D808000 */   daddu     $s0, $a0, $zero
-    /* 17BCC4 0027BB44 78EE090C */  jal        func_0027B9E0
+    /* 17BCC4 0027BB44 78EE090C */  jal        Initialise__7CWantedFv
     /* 17BCC8 0027BB48 2D200002 */   daddu     $a0, $s0, $zero
     /* 17BCCC 0027BB4C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 17BCD0 0027BB50 0000B07B */  lq         $s0, 0x0($sp)

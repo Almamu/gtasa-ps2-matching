@@ -32,9 +32,9 @@ glabel func_004AA070
     /* 3AA234 004AA0B4 F0052426 */   addiu     $a0, $s1, 0x5F0
     /* 3AA238 004AA0B8 18500F0C */  jal        RemoveAll__6List_cFv
     /* 3AA23C 004AA0BC FC052426 */   addiu     $a0, $s1, 0x5FC
-    /* 3AA240 004AA0C0 8500043C */  lui        $a0, %hi(D_008520C0)
+    /* 3AA240 004AA0C0 8500043C */  lui        $a0, %hi(g_furnitureMan)
     /* 3AA244 004AA0C4 3CAF120C */  jal        func_004ABCF0
-    /* 3AA248 004AA0C8 C0208424 */   addiu     $a0, $a0, %lo(D_008520C0)
+    /* 3AA248 004AA0C8 C0208424 */   addiu     $a0, $a0, %lo(g_furnitureMan)
     /* 3AA24C 004AA0CC 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3AA250 004AA0D0 1000B17B */  lq         $s1, 0x10($sp)
     /* 3AA254 004AA0D4 0000B07B */  lq         $s0, 0x0($sp)

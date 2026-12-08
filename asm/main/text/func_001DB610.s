@@ -338,7 +338,7 @@ glabel func_001DB610
     /* DBC38 001DBAB8 0000A0FF */  sd         $zero, 0x0($sp)
     /* DBC3C 001DBABC 0800A0FF */  sd         $zero, 0x8($sp)
     /* DBC40 001DBAC0 1000A0FF */  sd         $zero, 0x10($sp)
-    /* DBC44 001DBAC4 90FE090C */  jal        func_0027FA40
+    /* DBC44 001DBAC4 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* DBC48 001DBAC8 1800A8FF */   sd        $t0, 0x18($sp)
     /* DBC4C 001DBACC 04004010 */  beqz       $v0, .L001DBAE0
     /* DBC50 001DBAD0 00000000 */   nop
@@ -801,7 +801,7 @@ glabel func_001DB610
     /* DC2B4 001DC134 00000000 */  nop
   .L001DC138:
     /* DC2B8 001DC138 1400628E */  lw         $v0, 0x14($s3)
-    /* DC2BC 001DC13C 0AED140C */  jal        func_0053B428
+    /* DC2BC 001DC13C 0AED140C */  jal        atan2f
     /* DC2C0 001DC140 08004CC4 */   lwc1      $f12, 0x8($v0)
     /* DC2C4 001DC144 04000010 */  b          .L001DC158
     /* DC2C8 001DC148 46030046 */   mov.s     $f13, $f0

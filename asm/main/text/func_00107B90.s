@@ -22,7 +22,7 @@ glabel func_00107B90
     /* 7D34 00107BB4 2D28C000 */  daddu      $a1, $a2, $zero
     /* 7D38 00107BB8 202E040C */  jal        func_0010B880
     /* 7D3C 00107BBC 21204300 */   addu      $a0, $v0, $v1
-    /* 7D40 00107BC0 C800838F */  lw         $v1, %gp_rel(D_0066B2B8)($gp)
+    /* 7D40 00107BC0 C800838F */  lw         $v1, %gp_rel(ClumpOffset)($gp)
     /* 7D44 00107BC4 2D804000 */  daddu      $s0, $v0, $zero
     /* 7D48 00107BC8 2A004294 */  lhu        $v0, 0x2A($v0)
     /* 7D4C 00107BCC 21182302 */  addu       $v1, $s1, $v1

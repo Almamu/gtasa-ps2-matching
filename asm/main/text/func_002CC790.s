@@ -62,9 +62,9 @@ glabel func_002CC790
     /* 1CC9C0 002CC840 8000083C */  lui        $t0, %hi(D_007FE7B0)
     /* 1CC9C4 002CC844 2D480000 */  daddu      $t1, $zero, $zero
     /* 1CC9C8 002CC848 B0E70825 */  addiu      $t0, $t0, %lo(D_007FE7B0)
-    /* 1CC9CC 002CC84C 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 1CC9CC 002CC84C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1CC9D0 002CC850 7C00073C */  lui        $a3, %hi(D_007C3D70)
-    /* 1CC9D4 002CC854 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 1CC9D4 002CC854 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1CC9D8 002CC858 703DE724 */  addiu      $a3, $a3, %lo(D_007C3D70)
     /* 1CC9DC 002CC85C 01000524 */  addiu      $a1, $zero, 0x1
   .L002CC860:

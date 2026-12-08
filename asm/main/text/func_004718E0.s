@@ -31,7 +31,7 @@ glabel func_004718E0
     /* 371AA8 00471928 0800248E */  lw         $a0, 0x8($s1)
     /* 371AAC 0047192C 04008010 */  beqz       $a0, .L00471940
     /* 371AB0 00471930 08002526 */   addiu     $a1, $s1, 0x8
-    /* 371AB4 00471934 74AE0B0C */  jal        func_002EB9D0
+    /* 371AB4 00471934 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 371AB8 00471938 00000000 */   nop
     /* 371ABC 0047193C 00000000 */  nop
   .L00471940:

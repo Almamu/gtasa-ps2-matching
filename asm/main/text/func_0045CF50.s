@@ -57,12 +57,12 @@ glabel func_0045CF50
     /* 35D174 0045CFF4 00608244 */  mtc1       $v0, $f12
     /* 35D178 0045CFF8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 35D17C 0045CFFC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 35D180 0045D000 F062100C */  jal        func_00418BC0
+    /* 35D180 0045D000 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 35D184 0045D004 2D380000 */   daddu     $a3, $zero, $zero
     /* 35D188 0045D008 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 35D18C 0045D00C 2C63100C */  jal        func_00418CB0
+    /* 35D18C 0045D00C 2C63100C */  jal        ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 35D190 0045D010 2D282002 */   daddu     $a1, $s1, $zero
-    /* 35D194 0045D014 1073060C */  jal        func_0019CC40
+    /* 35D194 0045D014 1073060C */  jal        IsPlayer__4CPedCFv
     /* 35D198 0045D018 2D202002 */   daddu     $a0, $s1, $zero
     /* 35D19C 0045D01C 09004010 */  beqz       $v0, .L0045D044
     /* 35D1A0 0045D020 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_0045CF50
     /* 35D1DC 0045D05C 78004692 */  lbu        $a2, 0x78($s2)
     /* 35D1E0 0045D060 2410C200 */  and        $v0, $a2, $v0
     /* 35D1E4 0045D064 25104300 */  or         $v0, $v0, $v1
-    /* 35D1E8 0045D068 1463100C */  jal        func_00418C50
+    /* 35D1E8 0045D068 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 35D1EC 0045D06C 780042A2 */   sb        $v0, 0x78($s2)
   .L0045D070:
     /* 35D1F0 0045D070 1400228E */  lw         $v0, 0x14($s1)

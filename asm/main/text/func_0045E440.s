@@ -96,7 +96,7 @@ glabel func_0045E440
     /* 35E70C 0045E58C 0C00648E */  lw         $a0, 0xC($s3)
     /* 35E710 0045E590 04008010 */  beqz       $a0, .L0045E5A4
     /* 35E714 0045E594 2D106002 */   daddu     $v0, $s3, $zero
-    /* 35E718 0045E598 74AE0B0C */  jal        func_002EB9D0
+    /* 35E718 0045E598 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 35E71C 0045E59C 0C006526 */   addiu     $a1, $s3, 0xC
     /* 35E720 0045E5A0 2D106002 */  daddu      $v0, $s3, $zero
   .L0045E5A4:

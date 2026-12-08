@@ -85,7 +85,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28260 001280E0 43080246 */  div.s      $f1, $f1, $f2
     /* 28264 001280E4 00000000 */  nop
     /* 28268 001280E8 00000000 */  nop
-    /* 2826C 001280EC 0EEC140C */  jal        func_0053B038
+    /* 2826C 001280EC 0EEC140C */  jal        floorf
     /* 28270 001280F0 00030146 */   add.s     $f12, $f0, $f1
     /* 28274 001280F4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 28278 001280F8 00000244 */  mfc1       $v0, $f0
@@ -101,7 +101,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 282A0 00128120 43080246 */  div.s      $f1, $f1, $f2
     /* 282A4 00128124 00000000 */  nop
     /* 282A8 00128128 00000000 */  nop
-    /* 282AC 0012812C 0EEC140C */  jal        func_0053B038
+    /* 282AC 0012812C 0EEC140C */  jal        floorf
     /* 282B0 00128130 00030146 */   add.s     $f12, $f0, $f1
     /* 282B4 00128134 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 282B8 00128138 00001244 */  mfc1       $s2, $f0
@@ -121,7 +121,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 282E8 00128168 43080246 */  div.s      $f1, $f1, $f2
     /* 282EC 0012816C 00000000 */  nop
     /* 282F0 00128170 00000000 */  nop
-    /* 282F4 00128174 0EEC140C */  jal        func_0053B038
+    /* 282F4 00128174 0EEC140C */  jal        floorf
     /* 282F8 00128178 00030146 */   add.s     $f12, $f0, $f1
     /* 282FC 0012817C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 28300 00128180 00000244 */  mfc1       $v0, $f0
@@ -137,7 +137,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28328 001281A8 43080246 */  div.s      $f1, $f1, $f2
     /* 2832C 001281AC 00000000 */  nop
     /* 28330 001281B0 00000000 */  nop
-    /* 28334 001281B4 0EEC140C */  jal        func_0053B038
+    /* 28334 001281B4 0EEC140C */  jal        floorf
     /* 28338 001281B8 00030146 */   add.s     $f12, $f0, $f1
     /* 2833C 001281BC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 28340 001281C0 00001144 */  mfc1       $s1, $f0
@@ -157,7 +157,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28370 001281F0 43080246 */  div.s      $f1, $f1, $f2
     /* 28374 001281F4 00000000 */  nop
     /* 28378 001281F8 00000000 */  nop
-    /* 2837C 001281FC 0EEC140C */  jal        func_0053B038
+    /* 2837C 001281FC 0EEC140C */  jal        floorf
     /* 28380 00128200 00030146 */   add.s     $f12, $f0, $f1
     /* 28384 00128204 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 28388 00128208 00000244 */  mfc1       $v0, $f0
@@ -174,7 +174,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 283B4 00128234 43080246 */  div.s      $f1, $f1, $f2
     /* 283B8 00128238 00000000 */  nop
     /* 283BC 0012823C 00000000 */  nop
-    /* 283C0 00128240 0EEC140C */  jal        func_0053B038
+    /* 283C0 00128240 0EEC140C */  jal        floorf
     /* 283C4 00128244 00030146 */   add.s     $f12, $f0, $f1
     /* 283C8 00128248 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 283CC 0012824C 00001544 */  mfc1       $s5, $f0
@@ -193,7 +193,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 283F8 00128278 43080246 */  div.s      $f1, $f1, $f2
     /* 283FC 0012827C 00000000 */  nop
     /* 28400 00128280 00000000 */  nop
-    /* 28404 00128284 0EEC140C */  jal        func_0053B038
+    /* 28404 00128284 0EEC140C */  jal        floorf
     /* 28408 00128288 00030146 */   add.s     $f12, $f0, $f1
     /* 2840C 0012828C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 28410 00128290 00000244 */  mfc1       $v0, $f0
@@ -210,7 +210,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 2843C 001282BC 43080246 */  div.s      $f1, $f1, $f2
     /* 28440 001282C0 00000000 */  nop
     /* 28444 001282C4 00000000 */  nop
-    /* 28448 001282C8 0EEC140C */  jal        func_0053B038
+    /* 28448 001282C8 0EEC140C */  jal        floorf
     /* 2844C 001282CC 00030146 */   add.s     $f12, $f0, $f1
     /* 28450 001282D0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 28454 001282D4 00001644 */  mfc1       $s6, $f0
@@ -220,7 +220,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28460 001282E0 77001624 */  addiu      $s6, $zero, 0x77
     /* 28464 001282E4 00000000 */  nop
   .L001282E8:
-    /* 28468 001282E8 BC098297 */  lhu        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 28468 001282E8 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 2846C 001282EC FFFF0134 */  ori        $at, $zero, 0xFFFF
     /* 28470 001282F0 840192AF */  sw         $s2, %gp_rel(gnLeft)($gp)
     /* 28474 001282F4 880191AF */  sw         $s1, %gp_rel(gnBottom)($gp)
@@ -230,16 +230,16 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28484 00128304 900196AF */   sw        $s6, %gp_rel(gnTop)($gp)
     /* 28488 00128308 01004224 */  addiu      $v0, $v0, 0x1
     /* 2848C 0012830C 06000010 */  b          .L00128328
-    /* 28490 00128310 BC0982A7 */   sh        $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 28490 00128310 BC0982A7 */   sh        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 28494 00128314 00000000 */  nop
   .L00128318:
-    /* 28498 00128318 F4100A0C */  jal        func_002843D0
+    /* 28498 00128318 F4100A0C */  jal        ClearScanCodes__6CWorldFv
     /* 2849C 0012831C 00000000 */   nop
     /* 284A0 00128320 01000224 */  addiu      $v0, $zero, 0x1
-    /* 284A4 00128324 BC0982A7 */  sh         $v0, %gp_rel(D_0066BBAC)($gp)
+    /* 284A4 00128324 BC0982A7 */  sh         $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
   .L00128328:
     /* 284A8 00128328 AC9A8293 */  lbu        $v0, %gp_rel(D_00664C9C)($gp)
-    /* 284AC 0012832C A8099E8F */  lw         $fp, %gp_rel(D_0066BB98)($gp)
+    /* 284AC 0012832C A8099E8F */  lw         $fp, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 284B0 00128330 2DB80000 */  daddu      $s7, $zero, $zero
     /* 284B4 00128334 7C0180AF */  sw         $zero, %gp_rel(gNumColCacheEntries)($gp)
     /* 284B8 00128338 D000A2A3 */  sb         $v0, 0xD0($sp)
@@ -248,7 +248,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 284C4 00128344 A89A8293 */  lbu        $v0, %gp_rel(D_00664C98)($gp)
     /* 284C8 00128348 1500C017 */  bnez       $fp, .L001283A0
     /* 284CC 0012834C B000A2A3 */   sb        $v0, 0xB0($sp)
-    /* 284D0 00128350 4C90090C */  jal        func_00264130
+    /* 284D0 00128350 4C90090C */  jal        FindPlayerPed__Fi
     /* 284D4 00128354 2D200000 */   daddu     $a0, $zero, $zero
     /* 284D8 00128358 2D804000 */  daddu      $s0, $v0, $zero
     /* 284DC 0012835C BD020524 */  addiu      $a1, $zero, 0x2BD
@@ -267,12 +267,12 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 2850C 0012838C 2D204000 */   daddu     $a0, $v0, $zero
     /* 28510 00128390 9499100C */  jal        func_00426650
     /* 28514 00128394 00000000 */   nop
-    /* 28518 00128398 A80982AF */  sw         $v0, %gp_rel(D_0066BB98)($gp)
+    /* 28518 00128398 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 2851C 0012839C 00000000 */  nop
   .L001283A0:
     /* 28520 001283A0 2D200000 */  daddu      $a0, $zero, $zero
     /* 28524 001283A4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 28528 001283A8 B48F090C */  jal        func_00263ED0
+    /* 28528 001283A8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 2852C 001283AC A000A0AF */   sw        $zero, 0xA0($sp)
     /* 28530 001283B0 0B004010 */  beqz       $v0, .L001283E0
     /* 28534 001283B4 2D200000 */   daddu     $a0, $zero, $zero
@@ -350,7 +350,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28630 001284B0 2A08D102 */  slt        $at, $s6, $s1
     /* 28634 001284B4 CCFF2010 */  beqz       $at, .L001283E8
     /* 28638 001284B8 00000000 */   nop
-    /* 2863C 001284BC A8099EAF */  sw         $fp, %gp_rel(D_0066BB98)($gp)
+    /* 2863C 001284BC A8099EAF */  sw         $fp, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 28640 001284C0 2D10E002 */  daddu      $v0, $s7, $zero
     /* 28644 001284C4 9000BFDF */  ld         $ra, 0x90($sp)
     /* 28648 001284C8 8000BE7B */  lq         $fp, 0x80($sp)

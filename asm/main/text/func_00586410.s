@@ -27,7 +27,7 @@ glabel func_00586410
   .L00586444:
     /* 4865C4 00586444 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 4865C8 00586448 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4865CC 0058644C 9C14160C */  jal        func_00585270
+    /* 4865CC 0058644C 9C14160C */  jal        ComputeEntityBoundingBoxCorners__20CPedGeometryAnalyserFfR7CEntityP7CVector
     /* 4865D0 00586450 4000A527 */   addiu     $a1, $sp, 0x40
     /* 4865D4 00586454 1400428E */  lw         $v0, 0x14($s2)
     /* 4865D8 00586458 03004010 */  beqz       $v0, .L00586468

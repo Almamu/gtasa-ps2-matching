@@ -11,9 +11,9 @@ nonmatching func_0017CE60, 0x1D0
 
 glabel func_0017CE60
     /* 7CFE0 0017CE60 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 7CFE4 0017CE64 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 7CFE4 0017CE64 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 7CFE8 0017CE68 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 7CFEC 0017CE6C 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 7CFEC 0017CE6C 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 7CFF0 0017CE70 22008784 */  lh         $a3, 0x22($a0)
     /* 7CFF4 0017CE74 2000A227 */  addiu      $v0, $sp, 0x20
     /* 7CFF8 0017CE78 80380700 */  sll        $a3, $a3, 2

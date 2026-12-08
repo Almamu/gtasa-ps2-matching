@@ -13,15 +13,15 @@ glabel func_004D7270
     /* 3D73F0 004D7270 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3D73F4 004D7274 2D308000 */  daddu      $a2, $a0, $zero
     /* 3D73F8 004D7278 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 3D73FC 004D727C 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 3D73FC 004D727C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 3D7400 004D7280 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3D7404 004D7284 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 3D7404 004D7284 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 3D7408 004D7288 2D80A000 */  daddu      $s0, $a1, $zero
     /* 3D740C 004D728C C005160C */  jal        func_00581700
     /* 3D7410 004D7290 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3D7414 004D7294 8900043C */  lui        $a0, %hi(D_00889D80)
+    /* 3D7414 004D7294 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 3D7418 004D7298 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3D741C 004D729C 809D8424 */  addiu      $a0, $a0, %lo(D_00889D80)
+    /* 3D741C 004D729C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 3D7420 004D72A0 E005160C */  jal        func_00581780
     /* 3D7424 004D72A4 2D280000 */   daddu     $a1, $zero, $zero
     /* 3D7428 004D72A8 01000324 */  addiu      $v1, $zero, 0x1

@@ -71,11 +71,11 @@ glabel func_005641A0
     /* 464400 00564280 04006224 */  addiu      $v0, $v1, 0x4
   .L00564284:
     /* 464404 00564284 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 464408 00564288 ACA8150C */  jal        func_0056A2B0
+    /* 464408 00564288 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 46440C 0056428C 2D284000 */   daddu     $a1, $v0, $zero
   .L00564290:
     /* 464410 00564290 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 464414 00564294 E83A040C */  jal        func_0010EBA0
+    /* 464414 00564294 E83A040C */  jal        __dt__7CMatrixFv
     /* 464418 00564298 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 46441C 0056429C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 464420 005642A0 0800E003 */  jr         $ra

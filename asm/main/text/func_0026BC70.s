@@ -18,7 +18,7 @@ glabel func_0026BC70
     /* 16BE04 0026BC84 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 16BE08 0026BC88 06004014 */  bnez       $v0, .L0026BCA4
     /* 16BE0C 0026BC8C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 16BE10 0026BC90 4C90090C */  jal        func_00264130
+    /* 16BE10 0026BC90 4C90090C */  jal        FindPlayerPed__Fi
     /* 16BE14 0026BC94 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 16BE18 0026BC98 2F004290 */  lbu        $v0, 0x2F($v0)
     /* 16BE1C 0026BC9C 21004010 */  beqz       $v0, .L0026BD24

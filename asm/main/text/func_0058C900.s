@@ -17,7 +17,7 @@ glabel func_0058C900
     /* 48CA90 0058C910 1000B17F */  sq         $s1, 0x10($sp)
     /* 48CA94 0058C914 0000B07F */  sq         $s0, 0x0($sp)
     /* 48CA98 0058C918 2D808000 */  daddu      $s0, $a0, $zero
-    /* 48CA9C 0058C91C 6019848F */  lw         $a0, %gp_rel(D_0066CB50)($gp)
+    /* 48CA9C 0058C91C 6019848F */  lw         $a0, %gp_rel(m_iCacheState__9CColAccel)($gp)
     /* 48CAA0 0058C920 6F008314 */  bne        $a0, $v1, .L0058CAE0
     /* 48CAA4 0058C924 00000000 */   nop
     /* 48CAA8 0058C928 7819848F */  lw         $a0, %gp_rel(D_0066CB68)($gp)
@@ -63,8 +63,8 @@ glabel func_0058C900
     /* 48CB40 0058C9C0 0B006010 */  beqz       $v1, .L0058C9F0
     /* 48CB44 0058C9C4 00000000 */   nop
     /* 48CB48 0058C9C8 0800848C */  lw         $a0, 0x8($a0)
-    /* 48CB4C 0058C9CC 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 48CB50 0058C9D0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 48CB4C 0058C9CC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 48CB50 0058C9D0 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 48CB54 0058C9D4 80200400 */  sll        $a0, $a0, 2
     /* 48CB58 0058C9D8 21186400 */  addu       $v1, $v1, $a0
     /* 48CB5C 0058C9DC 0000648C */  lw         $a0, 0x0($v1)
@@ -84,8 +84,8 @@ glabel func_0058C900
     /* 48CB90 0058CA10 09006010 */  beqz       $v1, .L0058CA38
     /* 48CB94 0058CA14 00000000 */   nop
     /* 48CB98 0058CA18 0800848C */  lw         $a0, 0x8($a0)
-    /* 48CB9C 0058CA1C 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 48CBA0 0058CA20 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 48CB9C 0058CA1C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 48CBA0 0058CA20 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 48CBA4 0058CA24 C843053C */  lui        $a1, (0x43C80000 >> 16)
     /* 48CBA8 0058CA28 80200400 */  sll        $a0, $a0, 2
     /* 48CBAC 0058CA2C 21186400 */  addu       $v1, $v1, $a0
@@ -103,9 +103,9 @@ glabel func_0058C900
     /* 48CBD8 0058CA58 11006010 */  beqz       $v1, .L0058CAA0
     /* 48CBDC 0058CA5C 00000000 */   nop
     /* 48CBE0 0058CA60 0C00A28C */  lw         $v0, 0xC($a1)
-    /* 48CBE4 0058CA64 7B00043C */  lui        $a0, %hi(D_007A8880)
+    /* 48CBE4 0058CA64 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 48CBE8 0058CA68 0800A38C */  lw         $v1, 0x8($a1)
-    /* 48CBEC 0058CA6C 80888424 */  addiu      $a0, $a0, %lo(D_007A8880)
+    /* 48CBEC 0058CA6C 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 48CBF0 0058CA70 80100200 */  sll        $v0, $v0, 2
     /* 48CBF4 0058CA74 80180300 */  sll        $v1, $v1, 2
     /* 48CBF8 0058CA78 21108200 */  addu       $v0, $a0, $v0

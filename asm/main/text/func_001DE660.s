@@ -104,7 +104,7 @@ glabel func_001DE660
     /* DE944 001DE7C4 0000A0FF */  sd         $zero, 0x0($sp)
     /* DE948 001DE7C8 0800A0FF */  sd         $zero, 0x8($sp)
     /* DE94C 001DE7CC 1000A0FF */  sd         $zero, 0x10($sp)
-    /* DE950 001DE7D0 90FE090C */  jal        func_0027FA40
+    /* DE950 001DE7D0 90FE090C */  jal        ProcessLineOfSight__6CWorldFRC7CVectorRC7CVectorR9CColPointRP7CEntitybbbbbbbb
     /* DE954 001DE7D4 1800A8FF */   sd        $t0, 0x18($sp)
     /* DE958 001DE7D8 0D004010 */  beqz       $v0, .L001DE810
     /* DE95C 001DE7DC 00000000 */   nop
@@ -165,7 +165,7 @@ glabel func_001DE660
     /* DEA20 001DE8A0 00080046 */  add.s      $f0, $f1, $f0
     /* DEA24 001DE8A4 000A00E6 */  swc1       $f0, 0xA00($s0)
   .L001DE8A8:
-    /* DEA28 001DE8A8 D240150C */  jal        func_00550348
+    /* DEA28 001DE8A8 D240150C */  jal        rand
     /* DEA2C 001DE8AC 00000000 */   nop
     /* DEA30 001DE8B0 0F004330 */  andi       $v1, $v0, 0xF
     /* DEA34 001DE8B4 E040043C */  lui        $a0, (0x40E00000 >> 16)

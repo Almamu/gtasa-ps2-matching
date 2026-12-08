@@ -13,11 +13,11 @@ glabel func_0018D9C0
     /* 8DB40 0018D9C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 8DB44 0018D9C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 8DB48 0018D9C8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 8DB4C 0018D9CC D02E060C */  jal        func_0018BB40
+    /* 8DB4C 0018D9CC D02E060C */  jal        ClearMessages__9CMessagesFUc
     /* 8DB50 0018D9D0 2D808000 */   daddu     $s0, $a0, $zero
-    /* 8DB54 0018D9D4 6A00033C */  lui        $v1, %hi(D_0069F110)
+    /* 8DB54 0018D9D4 6A00033C */  lui        $v1, %hi(PreviousBriefs__9CMessages)
     /* 8DB58 0018D9D8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 8DB5C 0018D9DC 10F16324 */  addiu      $v1, $v1, %lo(D_0069F110)
+    /* 8DB5C 0018D9DC 10F16324 */  addiu      $v1, $v1, %lo(PreviousBriefs__9CMessages)
   .L0018D9E0:
     /* 8DB60 0018D9E0 000060AC */  sw         $zero, 0x0($v1)
     /* 8DB64 0018D9E4 1C0060AC */  sw         $zero, 0x1C($v1)

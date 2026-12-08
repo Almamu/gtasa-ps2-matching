@@ -15,12 +15,12 @@ glabel func_0055C9E0
     /* 45CB68 0055C9E8 0000B07F */  sq         $s0, 0x0($sp)
     /* 45CB6C 0055C9EC 7C0080A0 */  sb         $zero, 0x7C($a0)
     /* 45CB70 0055C9F0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 45CB74 0055C9F4 DC7C150C */  jal        func_0055F370
+    /* 45CB74 0055C9F4 DC7C150C */  jal        StopJetPackSound__17CAEPedAudioEntityFv
     /* 45CB78 0055C9F8 940080AC */   sw        $zero, 0x94($a0)
-    /* 45CB7C 0055C9FC 8800043C */  lui        $a0, %hi(D_00881D70)
+    /* 45CB7C 0055C9FC 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45CB80 0055CA00 2D280002 */  daddu      $a1, $s0, $zero
-    /* 45CB84 0055CA04 701D8424 */  addiu      $a0, $a0, %lo(D_00881D70)
-    /* 45CB88 0055CA08 14B3150C */  jal        func_0056CC50
+    /* 45CB84 0055CA04 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
+    /* 45CB88 0055CA08 14B3150C */  jal        CancelSoundsOwnedByAudioEntity__15CAESoundManagerFP14CAEAudioEntityUc
     /* 45CB8C 0055CA0C 01000624 */   addiu     $a2, $zero, 0x1
     /* 45CB90 0055CA10 3C010396 */  lhu        $v1, 0x13C($s0)
     /* 45CB94 0055CA14 04006010 */  beqz       $v1, .L0055CA28

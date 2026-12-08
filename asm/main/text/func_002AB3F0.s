@@ -31,7 +31,7 @@ glabel func_002AB3F0
     /* 1AB5B8 002AB438 31006214 */  bne        $v1, $v0, .L002AB500
     /* 1AB5BC 002AB43C 0000928C */   lw        $s2, 0x0($a0)
     /* 1AB5C0 002AB440 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1AB5C4 002AB444 34A30A0C */  jal        func_002A8CD0
+    /* 1AB5C4 002AB444 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1AB5C8 002AB448 2D280000 */   daddu     $a1, $zero, $zero
     /* 1AB5CC 002AB44C D48A8DC7 */  lwc1       $f13, %gp_rel(D_00663CC4)($gp)
     /* 1AB5D0 002AB450 3CA20A0C */  jal        func_002A88F0
@@ -40,12 +40,12 @@ glabel func_002AB3F0
     /* 1AB5DC 002AB45C 2D200000 */   daddu     $a0, $zero, $zero
     /* 1AB5E0 002AB460 B8A20A0C */  jal        func_002A8AE0
     /* 1AB5E4 002AB464 03000424 */   addiu     $a0, $zero, 0x3
-    /* 1AB5E8 002AB468 50A30A0C */  jal        func_002A8D40
+    /* 1AB5E8 002AB468 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1AB5EC 002AB46C 02000424 */   addiu     $a0, $zero, 0x2
     /* 1AB5F0 002AB470 00608044 */  mtc1       $zero, $f12
     /* 1AB5F4 002AB474 DCA20A0C */  jal        func_002A8B70
     /* 1AB5F8 002AB478 00000000 */   nop
-    /* 1AB5FC 002AB47C 28A30A0C */  jal        func_002A8CA0
+    /* 1AB5FC 002AB47C 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1AB600 002AB480 02000424 */   addiu     $a0, $zero, 0x2
     /* 1AB604 002AB484 0C02A427 */  addiu      $a0, $sp, 0x20C
     /* 1AB608 002AB488 2D280000 */  daddu      $a1, $zero, $zero
@@ -59,7 +59,7 @@ glabel func_002AB3F0
     /* 1AB628 002AB4A8 6000053C */  lui        $a1, %hi(D_005FEA60)
     /* 1AB62C 002AB4AC C0068793 */  lbu        $a3, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 1AB630 002AB4B0 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 1AB634 002AB4B4 0444150C */  jal        func_00551010
+    /* 1AB634 002AB4B4 0444150C */  jal        sprintf
     /* 1AB638 002AB4B8 60EAA524 */   addiu     $a1, $a1, %lo(D_005FEA60)
     /* 1AB63C 002AB4BC 3001A427 */  addiu      $a0, $sp, 0x130
     /* 1AB640 002AB4C0 34950A0C */  jal        func_002A54D0
@@ -74,9 +74,9 @@ glabel func_002AB3F0
     /* 1AB664 002AB4E4 DC8A8DC7 */  lwc1       $f13, %gp_rel(D_00663CCC)($gp)
     /* 1AB668 002AB4E8 1844023C */  lui        $v0, (0x44180000 >> 16)
     /* 1AB66C 002AB4EC 00608244 */  mtc1       $v0, $f12
-    /* 1AB670 002AB4F0 C49B0A0C */  jal        func_002A6F10
+    /* 1AB670 002AB4F0 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1AB674 002AB4F4 6000A427 */   addiu     $a0, $sp, 0x60
-    /* 1AB678 002AB4F8 28A30A0C */  jal        func_002A8CA0
+    /* 1AB678 002AB4F8 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1AB67C 002AB4FC 2D200000 */   daddu     $a0, $zero, $zero
   .L002AB500:
     /* 1AB680 002AB500 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
@@ -367,7 +367,7 @@ glabel func_002AB3F0
     /* 1ABAB4 002AB934 23300600 */  negu       $a2, $a2
   .L002AB938:
     /* 1ABAB8 002AB938 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 1ABABC 002AB93C 0444150C */  jal        func_00551010
+    /* 1ABABC 002AB93C 0444150C */  jal        sprintf
     /* 1ABAC0 002AB940 60BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E50)
     /* 1ABAC4 002AB944 28000010 */  b          .L002AB9E8
     /* 1ABAC8 002AB948 3001A427 */   addiu     $a0, $sp, 0x130
@@ -411,7 +411,7 @@ glabel func_002AB3F0
     /* 1ABB54 002AB9D4 23300600 */  negu       $a2, $a2
   .L002AB9D8:
     /* 1ABB58 002AB9D8 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 1ABB5C 002AB9DC 0444150C */  jal        func_00551010
+    /* 1ABB5C 002AB9DC 0444150C */  jal        sprintf
     /* 1ABB60 002AB9E0 68BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E58)
     /* 1ABB64 002AB9E4 3001A427 */  addiu      $a0, $sp, 0x130
   .L002AB9E8:
@@ -420,21 +420,21 @@ glabel func_002AB3F0
     /* 1ABB70 002AB9F0 30A30A0C */  jal        func_002A8CC0
     /* 1ABB74 002AB9F4 2D200000 */   daddu     $a0, $zero, $zero
     /* 1ABB78 002AB9F8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1ABB7C 002AB9FC 34A30A0C */  jal        func_002A8CD0
+    /* 1ABB7C 002AB9FC 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1ABB80 002ABA00 2D280000 */   daddu     $a1, $zero, $zero
     /* 1ABB84 002ABA04 D48A8DC7 */  lwc1       $f13, %gp_rel(D_00663CC4)($gp)
     /* 1ABB88 002ABA08 3CA20A0C */  jal        func_002A88F0
     /* 1ABB8C 002ABA0C D88A8CC7 */   lwc1      $f12, %gp_rel(D_00663CC8)($gp)
-    /* 1ABB90 002ABA10 50A30A0C */  jal        func_002A8D40
+    /* 1ABB90 002ABA10 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1ABB94 002ABA14 02000424 */   addiu     $a0, $zero, 0x2
     /* 1ABB98 002ABA18 00608044 */  mtc1       $zero, $f12
     /* 1ABB9C 002ABA1C DCA20A0C */  jal        func_002A8B70
     /* 1ABBA0 002ABA20 00000000 */   nop
     /* 1ABBA4 002ABA24 B8A20A0C */  jal        func_002A8AE0
     /* 1ABBA8 002ABA28 03000424 */   addiu     $a0, $zero, 0x3
-    /* 1ABBAC 002ABA2C 20A30A0C */  jal        func_002A8C80
+    /* 1ABBAC 002ABA2C 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 1ABBB0 002ABA30 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1ABBB4 002ABA34 28A30A0C */  jal        func_002A8CA0
+    /* 1ABBB4 002ABA34 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1ABBB8 002ABA38 02000424 */   addiu     $a0, $zero, 0x2
     /* 1ABBBC 002ABA3C 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 1ABBC0 002ABA40 00008244 */  mtc1       $v0, $f0
@@ -468,9 +468,9 @@ glabel func_002AB3F0
     /* 1ABC28 002ABAA8 1844023C */  lui        $v0, (0x44180000 >> 16)
     /* 1ABC2C 002ABAAC 6000A427 */  addiu      $a0, $sp, 0x60
     /* 1ABC30 002ABAB0 00608244 */  mtc1       $v0, $f12
-    /* 1ABC34 002ABAB4 C49B0A0C */  jal        func_002A6F10
+    /* 1ABC34 002ABAB4 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1ABC38 002ABAB8 46030046 */   mov.s     $f13, $f0
-    /* 1ABC3C 002ABABC 28A30A0C */  jal        func_002A8CA0
+    /* 1ABC3C 002ABABC 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1ABC40 002ABAC0 2D200000 */   daddu     $a0, $zero, $zero
   .L002ABAC4:
     /* 1ABC44 002ABAC4 58074382 */  lb         $v1, 0x758($s2)

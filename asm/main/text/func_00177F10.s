@@ -32,11 +32,11 @@ glabel func_00177F10
     /* 780DC 00177F5C 1700053C */  lui        $a1, %hi(func_00177710)
     /* 780E0 00177F60 2D202002 */  daddu      $a0, $s1, $zero
     /* 780E4 00177F64 1077A524 */  addiu      $a1, $a1, %lo(func_00177710)
-    /* 780E8 00177F68 8AFD0C0C */  jal        func_0033F628
+    /* 780E8 00177F68 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 780EC 00177F6C 5C00A627 */   addiu     $a2, $sp, 0x5C
-    /* 780F0 00177F70 7B00023C */  lui        $v0, %hi(D_007A8880)
+    /* 780F0 00177F70 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 780F4 00177F74 80181000 */  sll        $v1, $s0, 2
-    /* 780F8 00177F78 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 780F8 00177F78 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 780FC 00177F7C 5C00A78F */  lw         $a3, 0x5C($sp)
     /* 78100 00177F80 21104300 */  addu       $v0, $v0, $v1
     /* 78104 00177F84 2D206002 */  daddu      $a0, $s3, $zero
@@ -79,8 +79,8 @@ glabel func_00177F10
     /* 78190 00178010 00000000 */   nop
   .L00178014:
     /* 78194 00178014 22006386 */  lh         $v1, 0x22($s3)
-    /* 78198 00178018 7B00023C */  lui        $v0, %hi(D_007A8880)
-    /* 7819C 0017801C 80884224 */  addiu      $v0, $v0, %lo(D_007A8880)
+    /* 78198 00178018 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 7819C 0017801C 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 781A0 00178020 80180300 */  sll        $v1, $v1, 2
     /* 781A4 00178024 21104300 */  addu       $v0, $v0, $v1
     /* 781A8 00178028 0000428C */  lw         $v0, 0x0($v0)
@@ -111,7 +111,7 @@ glabel func_00177F10
     /* 78208 00178088 1700053C */  lui        $a1, %hi(func_00171480)
     /* 7820C 0017808C 2D202002 */  daddu      $a0, $s1, $zero
     /* 78210 00178090 8014A524 */  addiu      $a1, $a1, %lo(func_00171480)
-    /* 78214 00178094 8AFD0C0C */  jal        func_0033F628
+    /* 78214 00178094 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 78218 00178098 01000624 */   addiu     $a2, $zero, 0x1
   .L0017809C:
     /* 7821C 0017809C 4000BFDF */  ld         $ra, 0x40($sp)

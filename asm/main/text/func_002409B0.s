@@ -93,7 +93,7 @@ glabel func_002409B0
     /* 140C6C 00240AEC 00708244 */  mtc1       $v0, $f14
     /* 140C70 00240AF0 2D480000 */  daddu      $t1, $zero, $zero
     /* 140C74 00240AF4 2D38C000 */  daddu      $a3, $a2, $zero
-    /* 140C78 00240AF8 1CB0140C */  jal        func_0052C070
+    /* 140C78 00240AF8 1CB0140C */  jal        CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
     /* 140C7C 00240AFC 2D40C000 */   daddu     $t0, $a2, $zero
     /* 140C80 00240B00 0000A0FF */  sd         $zero, 0x0($sp)
     /* 140C84 00240B04 FF005030 */  andi       $s0, $v0, 0xFF
@@ -218,13 +218,13 @@ glabel func_002409B0
     /* 140E40 00240CC0 2D300000 */  daddu      $a2, $zero, $zero
     /* 140E44 00240CC4 B4FA080C */  jal        func_0023EAD0
     /* 140E48 00240CC8 01000724 */   addiu     $a3, $zero, 0x1
-    /* 140E4C 00240CCC 38B1140C */  jal        func_0052C4E0
+    /* 140E4C 00240CCC 38B1140C */  jal        Process__11CMenuSystemFSc
     /* 140E50 00240CD0 9DFF0424 */   addiu     $a0, $zero, -0x63
     /* 140E54 00240CD4 2D208002 */  daddu      $a0, $s4, $zero
     /* 140E58 00240CD8 2D280000 */  daddu      $a1, $zero, $zero
     /* 140E5C 00240CDC A404090C */  jal        func_00241290
     /* 140E60 00240CE0 01000624 */   addiu     $a2, $zero, 0x1
-    /* 140E64 00240CE4 80B1140C */  jal        func_0052C600
+    /* 140E64 00240CE4 80B1140C */  jal        CheckForAccept__11CMenuSystemFUc
     /* 140E68 00240CE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 140E6C 00240CEC 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 140E70 00240CF0 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -262,7 +262,7 @@ glabel func_002409B0
     /* 140ED8 00240D58 00000000 */   nop
     /* 140EDC 00240D5C 5CEE090C */  jal        func_0027B970
     /* 140EE0 00240D60 00000000 */   nop
-    /* 140EE4 00240D64 0CB1140C */  jal        func_0052C430
+    /* 140EE4 00240D64 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 140EE8 00240D68 2D200002 */   daddu     $a0, $s0, $zero
     /* 140EEC 00240D6C D823090C */  jal        func_00248F60
     /* 140EF0 00240D70 2D200000 */   daddu     $a0, $zero, $zero

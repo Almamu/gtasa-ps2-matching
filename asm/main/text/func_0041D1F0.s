@@ -35,14 +35,14 @@ glabel func_0041D1F0
     /* 31D3C0 0041D240 0E000292 */  lbu        $v0, 0xE($s0)
     /* 31D3C4 0041D244 04004010 */  beqz       $v0, .L0041D258
     /* 31D3C8 0041D248 00000000 */   nop
-    /* 31D3CC 0041D24C 1028040C */  jal        func_0010A040
+    /* 31D3CC 0041D24C 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 31D3D0 0041D250 2C00048E */   lw        $a0, 0x2C($s0)
     /* 31D3D4 0041D254 0E0000A2 */  sb         $zero, 0xE($s0)
   .L0041D258:
     /* 31D3D8 0041D258 0F000292 */  lbu        $v0, 0xF($s0)
     /* 31D3DC 0041D25C 05004010 */  beqz       $v0, .L0041D274
     /* 31D3E0 0041D260 2D200002 */   daddu     $a0, $s0, $zero
-    /* 31D3E4 0041D264 1028040C */  jal        func_0010A040
+    /* 31D3E4 0041D264 1028040C */  jal        RemoveAnimBlockRef__12CAnimManagerFi
     /* 31D3E8 0041D268 3000048E */   lw        $a0, 0x30($s0)
     /* 31D3EC 0041D26C 0F0000A2 */  sb         $zero, 0xF($s0)
     /* 31D3F0 0041D270 2D200002 */  daddu      $a0, $s0, $zero

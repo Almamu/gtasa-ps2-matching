@@ -10,9 +10,9 @@
 nonmatching func_004F4A50, 0x40
 
 glabel func_004F4A50
-    /* 3F4BD0 004F4A50 E014868F */  lw         $a2, %gp_rel(D_0066C6D0)($gp)
+    /* 3F4BD0 004F4A50 E014868F */  lw         $a2, %gp_rel(m_nCurrentTimeIndex__9CPopCycle)($gp)
     /* 3F4BD4 004F4A54 8600053C */  lui        $a1, %hi(D_0085BF70)
-    /* 3F4BD8 004F4A58 E414848F */  lw         $a0, %gp_rel(D_0066C6D4)($gp)
+    /* 3F4BD8 004F4A58 E414848F */  lw         $a0, %gp_rel(m_nCurrentTimeOfWeek__9CPopCycle)($gp)
     /* 3F4BDC 004F4A5C 70BFA524 */  addiu      $a1, $a1, %lo(D_0085BF70)
     /* 3F4BE0 004F4A60 E814828F */  lw         $v0, %gp_rel(D_0066C6D8)($gp)
     /* 3F4BE4 004F4A64 80180600 */  sll        $v1, $a2, 2

@@ -19,20 +19,20 @@ glabel func_004CD280
     /* 3CD418 004CD298 17006014 */  bnez       $v1, .L004CD2F8
     /* 3CD41C 004CD29C 2D808000 */   daddu     $s0, $a0, $zero
     /* 3CD420 004CD2A0 4000A0AF */  sw         $zero, 0x40($sp)
-    /* 3CD424 004CD2A4 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 3CD424 004CD2A4 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 3CD428 004CD2A8 4400A0AF */  sw         $zero, 0x44($sp)
-    /* 3CD42C 004CD2AC 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 3CD42C 004CD2AC 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 3CD430 004CD2B0 4800A0AF */  sw         $zero, 0x48($sp)
     /* 3CD434 004CD2B4 70D08527 */  addiu      $a1, $gp, %gp_rel(D_00668260)
     /* 3CD438 004CD2B8 1400278E */  lw         $a3, 0x14($s1)
     /* 3CD43C 004CD2BC 4000A627 */  addiu      $a2, $sp, 0x40
-    /* 3CD440 004CD2C0 88510F0C */  jal        func_003D4620
+    /* 3CD440 004CD2C0 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 3CD444 004CD2C4 2D400000 */   daddu     $t0, $zero, $zero
     /* 3CD448 004CD2C8 640002AE */  sw         $v0, 0x64($s0)
     /* 3CD44C 004CD2CC 6400048E */  lw         $a0, 0x64($s0)
     /* 3CD450 004CD2D0 09008010 */  beqz       $a0, .L004CD2F8
     /* 3CD454 004CD2D4 00000000 */   nop
-    /* 3CD458 004CD2D8 80550F0C */  jal        func_003D5600
+    /* 3CD458 004CD2D8 80550F0C */  jal        Play__10FxSystem_cFv
     /* 3CD45C 004CD2DC 00000000 */   nop
     /* 3CD460 004CD2E0 6400048E */  lw         $a0, 0x64($s0)
     /* 3CD464 004CD2E4 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
@@ -45,20 +45,20 @@ glabel func_004CD280
     /* 3CD47C 004CD2FC 17006014 */  bnez       $v1, .L004CD35C
     /* 3CD480 004CD300 00000000 */   nop
     /* 3CD484 004CD304 3000A0AF */  sw         $zero, 0x30($sp)
-    /* 3CD488 004CD308 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 3CD488 004CD308 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 3CD48C 004CD30C 3400A0AF */  sw         $zero, 0x34($sp)
-    /* 3CD490 004CD310 60E68424 */  addiu      $a0, $a0, %lo(D_0083E660)
+    /* 3CD490 004CD310 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 3CD494 004CD314 3800A0AF */  sw         $zero, 0x38($sp)
     /* 3CD498 004CD318 78D08527 */  addiu      $a1, $gp, %gp_rel(D_00668268)
     /* 3CD49C 004CD31C 1400278E */  lw         $a3, 0x14($s1)
     /* 3CD4A0 004CD320 3000A627 */  addiu      $a2, $sp, 0x30
-    /* 3CD4A4 004CD324 88510F0C */  jal        func_003D4620
+    /* 3CD4A4 004CD324 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 3CD4A8 004CD328 2D400000 */   daddu     $t0, $zero, $zero
     /* 3CD4AC 004CD32C 680002AE */  sw         $v0, 0x68($s0)
     /* 3CD4B0 004CD330 6800048E */  lw         $a0, 0x68($s0)
     /* 3CD4B4 004CD334 09008010 */  beqz       $a0, .L004CD35C
     /* 3CD4B8 004CD338 00000000 */   nop
-    /* 3CD4BC 004CD33C 80550F0C */  jal        func_003D5600
+    /* 3CD4BC 004CD33C 80550F0C */  jal        Play__10FxSystem_cFv
     /* 3CD4C0 004CD340 00000000 */   nop
     /* 3CD4C4 004CD344 6800048E */  lw         $a0, 0x68($s0)
     /* 3CD4C8 004CD348 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
@@ -87,7 +87,7 @@ glabel func_004CD280
     /* 3CD51C 004CD39C 6200053C */  lui        $a1, %hi(D_00626370)
     /* 3CD520 004CD3A0 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 3CD524 004CD3A4 7063A524 */   addiu     $a1, $a1, %lo(D_00626370)
-    /* 3CD528 004CD3A8 4CFE0C0C */  jal        func_0033F930
+    /* 3CD528 004CD3A8 4CFE0C0C */  jal        RwFrameGetLTM
     /* 3CD52C 004CD3AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3CD530 004CD3B0 6400048E */  lw         $a0, 0x64($s0)
     /* 3CD534 004CD3B4 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
@@ -104,7 +104,7 @@ glabel func_004CD280
     /* 3CD55C 004CD3DC 6200053C */  lui        $a1, %hi(D_00626380)
     /* 3CD560 004CD3E0 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 3CD564 004CD3E4 8063A524 */   addiu     $a1, $a1, %lo(D_00626380)
-    /* 3CD568 004CD3E8 4CFE0C0C */  jal        func_0033F930
+    /* 3CD568 004CD3E8 4CFE0C0C */  jal        RwFrameGetLTM
     /* 3CD56C 004CD3EC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3CD570 004CD3F0 6800048E */  lw         $a0, 0x68($s0)
     /* 3CD574 004CD3F4 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag

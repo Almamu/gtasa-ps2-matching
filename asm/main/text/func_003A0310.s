@@ -21,7 +21,7 @@ glabel func_003A0310
     /* 2A04B0 003A0330 7C3D1026 */  addiu      $s0, $s0, %lo(D_007C3D7C)
     /* 2A04B4 003A0334 00000000 */  nop
   .L003A0338:
-    /* 2A04B8 003A0338 2412848F */  lw         $a0, %gp_rel(D_0066C414)($gp)
+    /* 2A04B8 003A0338 2412848F */  lw         $a0, %gp_rel(ms_pColPool__9CColStore)($gp)
     /* 2A04BC 003A033C 0400838C */  lw         $v1, 0x4($a0)
     /* 2A04C0 003A0340 21187200 */  addu       $v1, $v1, $s2
     /* 2A04C4 003A0344 00006390 */  lbu        $v1, 0x0($v1)

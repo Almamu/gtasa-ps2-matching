@@ -20,9 +20,9 @@ glabel func_00659930
     /* 559ACC 0065994C 30000724 */  addiu      $a3, $zero, 0x30
     /* 559AD0 00659950 1859150C */  jal        __construct_array
     /* 559AD4 00659954 20000824 */   addiu     $t0, $zero, 0x20
-    /* 559AD8 00659958 7C00043C */  lui        $a0, %hi(D_007C2210)
+    /* 559AD8 00659958 7C00043C */  lui        $a0, %hi(aCachedMapReads__12CPointLights)
     /* 559ADC 0065995C 2800053C */  lui        $a1, %hi(func_0027B480)
-    /* 559AE0 00659960 10228424 */  addiu      $a0, $a0, %lo(D_007C2210)
+    /* 559AE0 00659960 10228424 */  addiu      $a0, $a0, %lo(aCachedMapReads__12CPointLights)
     /* 559AE4 00659964 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
     /* 559AE8 00659968 2D300000 */  daddu      $a2, $zero, $zero
     /* 559AEC 0065996C 0C000724 */  addiu      $a3, $zero, 0xC

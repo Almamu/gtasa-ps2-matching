@@ -20,7 +20,7 @@ glabel func_00565D50
     /* 465EE8 00565D68 3C1E0500 */  dsll32     $v1, $a1, 24
     /* 465EEC 00565D6C 3F1E0300 */  dsra32     $v1, $v1, 24
     /* 465EF0 00565D70 740083AC */  sw         $v1, 0x74($a0)
-    /* 465EF4 00565D74 2C09838F */  lw         $v1, %gp_rel(D_0066BB1C)($gp)
+    /* 465EF4 00565D74 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 465EF8 00565D78 05000010 */  b          .L00565D90
     /* 465EFC 00565D7C 580083AC */   sw        $v1, 0x58($a0)
   .L00565D80:

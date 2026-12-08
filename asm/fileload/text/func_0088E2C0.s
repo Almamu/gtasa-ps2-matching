@@ -32,7 +32,7 @@ glabel func_0088E2C0
     /* 988 0088E308 2D804000 */  daddu      $s0, $v0, $zero
     /* 98C 0088E30C 12000012 */  beqz       $s0, .L0088E358
     /* 990 0088E310 00000000 */   nop
-    /* 994 0088E314 CC47040C */  jal        func_00111F30
+    /* 994 0088E314 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 998 0088E318 0400048E */   lw        $a0, 0x4($s0)
     /* 99C 0088E31C 2D204000 */  daddu      $a0, $v0, $zero
     /* 9A0 0088E320 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi

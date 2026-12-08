@@ -86,8 +86,8 @@ glabel func_0042B3F0
     /* 32B684 0042B504 0C00258E */  lw         $a1, 0xC($s1)
     /* 32B688 0042B508 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 32B68C 0042B50C 00008244 */  mtc1       $v0, $f0
-    /* 32B690 0042B510 7B00033C */  lui        $v1, %hi(D_007A8880)
-    /* 32B694 0042B514 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
+    /* 32B690 0042B510 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
+    /* 32B694 0042B514 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 32B698 0042B518 28000424 */  addiu      $a0, $zero, 0x28
     /* 32B69C 0042B51C 2200A284 */  lh         $v0, 0x22($a1)
     /* 32B6A0 0042B520 80100200 */  sll        $v0, $v0, 2
@@ -205,7 +205,7 @@ glabel func_0042B3F0
     /* 32B834 0042B6B4 00608344 */  mtc1       $v1, $f12
     /* 32B838 0042B6B8 E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 32B83C 0042B6BC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32B840 0042B6C0 F062100C */  jal        func_00418BC0
+    /* 32B840 0042B6C0 F062100C */  jal        __ct__21CTaskSimpleStandStillFibbf
     /* 32B844 0042B6C4 2D380000 */   daddu     $a3, $zero, $zero
     /* 32B848 0042B6C8 2D284000 */  daddu      $a1, $v0, $zero
   .L0042B6CC:

@@ -11,11 +11,11 @@ nonmatching func_00109F40, 0xD8
 
 glabel func_00109F40
     /* A0C0 00109F40 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* A0C4 00109F44 6700033C */  lui        $v1, %hi(D_00677EB0)
+    /* A0C4 00109F44 6700033C */  lui        $v1, %hi(ms_aAnimBlocks__12CAnimManager)
     /* A0C8 00109F48 3000BFFF */  sd         $ra, 0x30($sp)
     /* A0CC 00109F4C 40210400 */  sll        $a0, $a0, 5
     /* A0D0 00109F50 2000B27F */  sq         $s2, 0x20($sp)
-    /* A0D4 00109F54 B07E6324 */  addiu      $v1, $v1, %lo(D_00677EB0)
+    /* A0D4 00109F54 B07E6324 */  addiu      $v1, $v1, %lo(ms_aAnimBlocks__12CAnimManager)
     /* A0D8 00109F58 1000B17F */  sq         $s1, 0x10($sp)
     /* A0DC 00109F5C 21906400 */  addu       $s2, $v1, $a0
     /* A0E0 00109F60 0000B07F */  sq         $s0, 0x0($sp)
@@ -47,8 +47,8 @@ glabel func_00109F40
     /* A13C 00109FBC 2D800000 */   daddu     $s0, $zero, $zero
   .L00109FC0:
     /* A140 00109FC0 1400438E */  lw         $v1, 0x14($s2)
-    /* A144 00109FC4 6700023C */  lui        $v0, %hi(D_0066D140)
-    /* A148 00109FC8 40D14224 */  addiu      $v0, $v0, %lo(D_0066D140)
+    /* A144 00109FC4 6700023C */  lui        $v0, %hi(ms_aAnimations__12CAnimManager)
+    /* A148 00109FC8 40D14224 */  addiu      $v0, $v0, %lo(ms_aAnimations__12CAnimManager)
     /* A14C 00109FCC 21200302 */  addu       $a0, $s0, $v1
     /* A150 00109FD0 40180400 */  sll        $v1, $a0, 1
     /* A154 00109FD4 21186400 */  addu       $v1, $v1, $a0

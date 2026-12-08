@@ -51,7 +51,7 @@ glabel func_0059E260
     /* 49E470 0059E2F0 2D904000 */  daddu      $s2, $v0, $zero
     /* 49E474 0059E2F4 25004012 */  beqz       $s2, .L0059E38C
     /* 49E478 0059E2F8 2D180002 */   daddu     $v1, $s0, $zero
-    /* 49E47C 0059E2FC 1073060C */  jal        func_0019CC40
+    /* 49E47C 0059E2FC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 49E480 0059E300 2D204002 */   daddu     $a0, $s2, $zero
     /* 49E484 0059E304 20004014 */  bnez       $v0, .L0059E388
     /* 49E488 0059E308 04001124 */   addiu     $s1, $zero, 0x4

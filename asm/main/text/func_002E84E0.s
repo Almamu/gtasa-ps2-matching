@@ -34,15 +34,15 @@ glabel func_002E84E0
     /* 1E86B0 002E8530 D0AF6324 */  addiu      $v1, $v1, %lo(D_0080AFD0)
     /* 1E86B4 002E8534 21304400 */  addu       $a2, $v0, $a0
     /* 1E86B8 002E8538 80200600 */  sll        $a0, $a2, 2
-    /* 1E86BC 002E853C 8100023C */  lui        $v0, %hi(D_0080AF90)
+    /* 1E86BC 002E853C 8100023C */  lui        $v0, %hi(aGarages__8CGarages)
     /* 1E86C0 002E8540 23208600 */  subu       $a0, $a0, $a2
-    /* 1E86C4 002E8544 90AF4224 */  addiu      $v0, $v0, %lo(D_0080AF90)
+    /* 1E86C4 002E8544 90AF4224 */  addiu      $v0, $v0, %lo(aGarages__8CGarages)
     /* 1E86C8 002E8548 C0800400 */  sll        $s0, $a0, 3
     /* 1E86CC 002E854C 21187000 */  addu       $v1, $v1, $s0
     /* 1E86D0 002E8550 21105000 */  addu       $v0, $v0, $s0
     /* 1E86D4 002E8554 000065AC */  sw         $a1, 0x0($v1)
     /* 1E86D8 002E8558 0000648C */  lw         $a0, 0x0($v1)
-    /* 1E86DC 002E855C 74AE0B0C */  jal        func_002EB9D0
+    /* 1E86DC 002E855C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1E86E0 002E8560 40004524 */   addiu     $a1, $v0, 0x40
     /* 1E86E4 002E8564 8100043C */  lui        $a0, %hi(D_0080AFDD)
     /* 1E86E8 002E8568 05000324 */  addiu      $v1, $zero, 0x5

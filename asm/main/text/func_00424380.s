@@ -17,7 +17,7 @@ glabel func_00424380
     /* 324510 00424390 2D908000 */  daddu      $s2, $a0, $zero
     /* 324514 00424394 2D88A000 */  daddu      $s1, $a1, $zero
     /* 324518 00424398 0000B07F */  sq         $s0, 0x0($sp)
-    /* 32451C 0042439C B08F100C */  jal        func_00423EC0
+    /* 32451C 0042439C B08F100C */  jal        GetTask__23CScriptedBrainTaskStoreFPC4CPed
     /* 324520 004243A0 2D202002 */   daddu     $a0, $s1, $zero
     /* 324524 004243A4 2D804000 */  daddu      $s0, $v0, $zero
     /* 324528 004243A8 1800428E */  lw         $v0, 0x18($s2)

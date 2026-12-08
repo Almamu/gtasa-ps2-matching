@@ -20,7 +20,7 @@ glabel func_002BEB00
     /* 1BEC9C 002BEB1C 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 1BECA0 002BEB20 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1BECA4 002BEB24 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1BECA8 002BEB28 6C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE5C)($gp)
+    /* 1BECA8 002BEB28 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
     /* 1BECAC 002BEB2C 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
     /* 1BECB0 002BEB30 02080046 */  mul.s      $f0, $f1, $f0
     /* 1BECB4 002BEB34 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
@@ -31,7 +31,7 @@ glabel func_002BEB00
     /* 1BECC8 002BEB48 8042033C */  lui        $v1, (0x42800000 >> 16)
     /* 1BECCC 002BEB4C 00108344 */  mtc1       $v1, $f2
     /* 1BECD0 002BEB50 00008444 */  mtc1       $a0, $f0
-    /* 1BECD4 002BEB54 B80C838F */  lw         $v1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BECD4 002BEB54 B80C838F */  lw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BECD8 002BEB58 20008046 */  cvt.s.w    $f0, $f0
     /* 1BECDC 002BEB5C 60088046 */  cvt.s.w    $f1, $f1
     /* 1BECE0 002BEB60 41100146 */  sub.s      $f1, $f2, $f1
@@ -44,25 +44,25 @@ glabel func_002BEB00
     /* 1BECFC 002BEB7C 04002010 */  beqz       $at, .L002BEB90
     /* 1BED00 002BEB80 00000000 */   nop
     /* 1BED04 002BEB84 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1BED08 002BEB88 B80C83AF */  sw         $v1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BED08 002BEB88 B80C83AF */  sw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BED0C 002BEB8C 00000000 */  nop
   .L002BEB90:
-    /* 1BED10 002BEB90 B80C838F */  lw         $v1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BED10 002BEB90 B80C838F */  lw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BED14 002BEB94 2A088300 */  slt        $at, $a0, $v1
     /* 1BED18 002BEB98 03002010 */  beqz       $at, .L002BEBA8
     /* 1BED1C 002BEB9C 00000000 */   nop
     /* 1BED20 002BEBA0 FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 1BED24 002BEBA4 B80C83AF */  sw         $v1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BED24 002BEBA4 B80C83AF */  sw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
   .L002BEBA8:
-    /* 1BED28 002BEBA8 B80C838F */  lw         $v1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BED28 002BEBA8 B80C838F */  lw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BED2C 002BEBAC 2A086000 */  slt        $at, $v1, $zero
     /* 1BED30 002BEBB0 03002010 */  beqz       $at, .L002BEBC0
     /* 1BED34 002BEBB4 00000000 */   nop
     /* 1BED38 002BEBB8 01000010 */  b          .L002BEBC0
     /* 1BED3C 002BEBBC 2D180000 */   daddu     $v1, $zero, $zero
   .L002BEBC0:
-    /* 1BED40 002BEBC0 B80C83AF */  sw         $v1, %gp_rel(D_0066BEA8)($gp)
-    /* 1BED44 002BEBC4 B80C838F */  lw         $v1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BED40 002BEBC0 B80C83AF */  sw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
+    /* 1BED44 002BEBC4 B80C838F */  lw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BED48 002BEBC8 A9026010 */  beqz       $v1, .L002BF670
     /* 1BED4C 002BEBCC 00000000 */   nop
     /* 1BED50 002BEBD0 2C1E0C0C */  jal        func_003078B0
@@ -138,7 +138,7 @@ glabel func_002BEB00
     /* 1BEE54 002BECD4 E00C838F */  lw         $v1, %gp_rel(D_0066BED0)($gp)
     /* 1BEE58 002BECD8 21186500 */  addu       $v1, $v1, $a1
     /* 1BEE5C 002BECDC 000060AC */  sw         $zero, 0x0($v1)
-    /* 1BEE60 002BECE0 B80C81C7 */  lwc1       $f1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BEE60 002BECE0 B80C81C7 */  lwc1       $f1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BEE64 002BECE4 60088046 */  cvt.s.w    $f1, $f1
     /* 1BEE68 002BECE8 42100146 */  mul.s      $f1, $f2, $f1
     /* 1BEE6C 002BECEC 36000146 */  c.le.s     $f0, $f1
@@ -250,7 +250,7 @@ glabel func_002BEB00
     /* 1BEFE8 002BEE68 00000000 */   nop
     /* 1BEFEC 002BEE6C 00000000 */  nop
   .L002BEE70:
-    /* 1BEFF0 002BEE70 D240150C */  jal        func_00550348
+    /* 1BEFF0 002BEE70 D240150C */  jal        rand
     /* 1BEFF4 002BEE74 00000000 */   nop
     /* 1BEFF8 002BEE78 00088244 */  mtc1       $v0, $f1
     /* 1BEFFC 002BEE7C A040033C */  lui        $v1, (0x40A00000 >> 16)
@@ -288,7 +288,7 @@ glabel func_002BEB00
     /* 1BF074 002BEEF4 00180046 */  add.s      $f0, $f3, $f0
     /* 1BF078 002BEEF8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1BF07C 002BEEFC 00000344 */  mfc1       $v1, $f0
-    /* 1BF080 002BEF00 D240150C */  jal        func_00550348
+    /* 1BF080 002BEF00 D240150C */  jal        rand
     /* 1BF084 002BEF04 000043AC */   sw        $v1, 0x0($v0)
     /* 1BF088 002BEF08 00088244 */  mtc1       $v0, $f1
     /* 1BF08C 002BEF0C A040033C */  lui        $v1, (0x40A00000 >> 16)
@@ -326,7 +326,7 @@ glabel func_002BEB00
     /* 1BF104 002BEF84 00180046 */  add.s      $f0, $f3, $f0
     /* 1BF108 002BEF88 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1BF10C 002BEF8C 00000344 */  mfc1       $v1, $f0
-    /* 1BF110 002BEF90 D240150C */  jal        func_00550348
+    /* 1BF110 002BEF90 D240150C */  jal        rand
     /* 1BF114 002BEF94 000043AC */   sw        $v1, 0x0($v0)
     /* 1BF118 002BEF98 00088244 */  mtc1       $v0, $f1
     /* 1BF11C 002BEF9C A040033C */  lui        $v1, (0x40A00000 >> 16)
@@ -371,7 +371,7 @@ glabel func_002BEB00
     /* 1BF1B0 002BF030 00080344 */  mfc1       $v1, $f1
     /* 1BF1B4 002BF034 21108500 */  addu       $v0, $a0, $a1
     /* 1BF1B8 002BF038 000043AC */  sw         $v1, 0x0($v0)
-    /* 1BF1BC 002BF03C B80C81C7 */  lwc1       $f1, %gp_rel(D_0066BEA8)($gp)
+    /* 1BF1BC 002BF03C B80C81C7 */  lwc1       $f1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BF1C0 002BF040 60088046 */  cvt.s.w    $f1, $f1
     /* 1BF1C4 002BF044 42100146 */  mul.s      $f1, $f2, $f1
     /* 1BF1C8 002BF048 36000146 */  c.le.s     $f0, $f1
@@ -396,13 +396,13 @@ glabel func_002BEB00
     /* 1BF208 002BF088 01000232 */  andi       $v0, $s0, 0x1
     /* 1BF20C 002BF08C 20004010 */  beqz       $v0, .L002BF110
     /* 1BF210 002BF090 00000000 */   nop
-    /* 1BF214 002BF094 740C83C7 */  lwc1       $f3, %gp_rel(D_0066BE64)($gp)
+    /* 1BF214 002BF094 740C83C7 */  lwc1       $f3, %gp_rel(Wind__8CWeather)($gp)
     /* 1BF218 002BF098 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
-    /* 1BF21C 002BF09C 7C00013C */  lui        $at, %hi(D_007C3D10)
+    /* 1BF21C 002BF09C 7C00013C */  lui        $at, %hi(WindDir__8CWeather)
     /* 1BF220 002BF0A0 CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 1BF224 002BF0A4 00208244 */  mtc1       $v0, $f4
     /* 1BF228 002BF0A8 DC0C848F */  lw         $a0, %gp_rel(D_0066BECC)($gp)
-    /* 1BF22C 002BF0AC 103D21C4 */  lwc1       $f1, %lo(D_007C3D10)($at)
+    /* 1BF22C 002BF0AC 103D21C4 */  lwc1       $f1, %lo(WindDir__8CWeather)($at)
     /* 1BF230 002BF0B0 80281000 */  sll        $a1, $s0, 2
     /* 1BF234 002BF0B4 D80C838F */  lw         $v1, %gp_rel(D_0066BEC8)($gp)
     /* 1BF238 002BF0B8 E00C828F */  lw         $v0, %gp_rel(D_0066BED0)($gp)
@@ -429,15 +429,15 @@ glabel func_002BEB00
     /* 1BF28C 002BF10C 810D0046 */   sub.s     $f22, $f1, $f0
   .L002BF110:
     /* 1BF290 002BF110 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
-    /* 1BF294 002BF114 6C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE5C)($gp)
-    /* 1BF298 002BF118 7C00013C */  lui        $at, %hi(D_007C3D10)
+    /* 1BF294 002BF114 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
+    /* 1BF298 002BF118 7C00013C */  lui        $at, %hi(WindDir__8CWeather)
     /* 1BF29C 002BF11C CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 1BF2A0 002BF120 DC0C848F */  lw         $a0, %gp_rel(D_0066BECC)($gp)
-    /* 1BF2A4 002BF124 103D24C4 */  lwc1       $f4, %lo(D_007C3D10)($at)
+    /* 1BF2A4 002BF124 103D24C4 */  lwc1       $f4, %lo(WindDir__8CWeather)($at)
     /* 1BF2A8 002BF128 80281000 */  sll        $a1, $s0, 2
     /* 1BF2AC 002BF12C 00188244 */  mtc1       $v0, $f3
     /* 1BF2B0 002BF130 D80C838F */  lw         $v1, %gp_rel(D_0066BEC8)($gp)
-    /* 1BF2B4 002BF134 740C81C7 */  lwc1       $f1, %gp_rel(D_0066BE64)($gp)
+    /* 1BF2B4 002BF134 740C81C7 */  lwc1       $f1, %gp_rel(Wind__8CWeather)($gp)
     /* 1BF2B8 002BF138 E00C828F */  lw         $v0, %gp_rel(D_0066BED0)($gp)
     /* 1BF2BC 002BF13C 42190046 */  mul.s      $f5, $f3, $f0
     /* 1BF2C0 002BF140 21208500 */  addu       $a0, $a0, $a1
@@ -461,7 +461,7 @@ glabel func_002BEB00
     /* 1BF308 002BF188 C11D0246 */  sub.s      $f23, $f3, $f2
     /* 1BF30C 002BF18C 810D0046 */  sub.s      $f22, $f1, $f0
   .L002BF190:
-    /* 1BF310 002BF190 D240150C */  jal        func_00550348
+    /* 1BF310 002BF190 D240150C */  jal        rand
     /* 1BF314 002BF194 00000000 */   nop
     /* 1BF318 002BF198 00088244 */  mtc1       $v0, $f1
     /* 1BF31C 002BF19C 5401848F */  lw         $a0, %gp_rel(D_0066B344)($gp)
@@ -492,7 +492,7 @@ glabel func_002BEB00
     /* 1BF380 002BF200 00000000 */  nop
     /* 1BF384 002BF204 02100046 */  mul.s      $f0, $f2, $f0
     /* 1BF388 002BF208 00A08244 */  mtc1       $v0, $f20
-    /* 1BF38C 002BF20C D240150C */  jal        func_00550348
+    /* 1BF38C 002BF20C D240150C */  jal        rand
     /* 1BF390 002BF210 400D0046 */   add.s     $f21, $f1, $f0
     /* 1BF394 002BF214 00088244 */  mtc1       $v0, $f1
     /* 1BF398 002BF218 00000000 */  nop
@@ -505,7 +505,7 @@ glabel func_002BEB00
     /* 1BF3B4 002BF234 42080046 */  mul.s      $f1, $f1, $f0
     /* 1BF3B8 002BF238 07A00046 */  neg.s      $f0, $f20
     /* 1BF3BC 002BF23C 00000146 */  add.s      $f0, $f0, $f1
-    /* 1BF3C0 002BF240 D240150C */  jal        func_00550348
+    /* 1BF3C0 002BF240 D240150C */  jal        rand
     /* 1BF3C4 002BF244 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 1BF3C8 002BF248 00088244 */  mtc1       $v0, $f1
     /* 1BF3CC 002BF24C 00000000 */  nop
@@ -518,7 +518,7 @@ glabel func_002BEB00
     /* 1BF3E8 002BF268 42080046 */  mul.s      $f1, $f1, $f0
     /* 1BF3EC 002BF26C 07A00046 */  neg.s      $f0, $f20
     /* 1BF3F0 002BF270 00000146 */  add.s      $f0, $f0, $f1
-    /* 1BF3F4 002BF274 D240150C */  jal        func_00550348
+    /* 1BF3F4 002BF274 D240150C */  jal        rand
     /* 1BF3F8 002BF278 6400A0E7 */   swc1      $f0, 0x64($sp)
     /* 1BF3FC 002BF27C 00208244 */  mtc1       $v0, $f4
     /* 1BF400 002BF280 004F083C */  lui        $t0, (0x4F000000 >> 16)
@@ -626,7 +626,7 @@ glabel func_002BEB00
     /* 1BF598 002BF418 02006324 */  addiu      $v1, $v1, 0x2
     /* 1BF59C 002BF41C 02004224 */  addiu      $v0, $v0, 0x2
     /* 1BF5A0 002BF420 580183AF */  sw         $v1, %gp_rel(D_0066B348)($gp)
-    /* 1BF5A4 002BF424 D240150C */  jal        func_00550348
+    /* 1BF5A4 002BF424 D240150C */  jal        rand
     /* 1BF5A8 002BF428 540182AF */   sw        $v0, %gp_rel(D_0066B344)($gp)
     /* 1BF5AC 002BF42C 00088244 */  mtc1       $v0, $f1
     /* 1BF5B0 002BF430 80181000 */  sll        $v1, $s0, 2
@@ -651,7 +651,7 @@ glabel func_002BEB00
     /* 1BF5FC 002BF47C 01000146 */  sub.s      $f0, $f0, $f1
     /* 1BF600 002BF480 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1BF604 002BF484 00000244 */  mfc1       $v0, $f0
-    /* 1BF608 002BF488 D240150C */  jal        func_00550348
+    /* 1BF608 002BF488 D240150C */  jal        rand
     /* 1BF60C 002BF48C 000062AC */   sw        $v0, 0x0($v1)
     /* 1BF610 002BF490 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 1BF614 002BF494 8047033C */  lui        $v1, (0x47800000 >> 16)

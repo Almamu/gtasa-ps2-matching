@@ -438,7 +438,7 @@ glabel func_008907C0
     /* 3428 00890DA8 D2000824 */   addiu     $t0, $zero, 0xD2
     /* 342C 00890DAC 2D884000 */  daddu      $s1, $v0, $zero
     /* 3430 00890DB0 FF004530 */  andi       $a1, $v0, 0xFF
-    /* 3434 00890DB4 4C99050C */  jal        func_00166530
+    /* 3434 00890DB4 4C99050C */  jal        GetBoatPointer__16cHandlingDataMgrFUc
     /* 3438 00890DB8 2D20A002 */   daddu     $a0, $s5, $zero
     /* 343C 00890DBC 000051AC */  sw         $s1, 0x0($v0)
     /* 3440 00890DC0 55000010 */  b          .L00890F18
@@ -1354,14 +1354,14 @@ glabel func_008907C0
   jlabel .L00891AA0
     /* 4120 00891AA0 2D204000 */  daddu      $a0, $v0, $zero
     /* 4124 00891AA4 68F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A258)
-    /* 4128 00891AA8 2A44150C */  jal        func_005510A8
+    /* 4128 00891AA8 2A44150C */  jal        sscanf
     /* 412C 00891AAC CC008626 */   addiu     $a2, $s4, 0xCC
     /* 4130 00891AB0 15000010 */  b          .L00891B08
     /* 4134 00891AB4 00000000 */   nop
   jlabel .L00891AB8
     /* 4138 00891AB8 2D204000 */  daddu      $a0, $v0, $zero
     /* 413C 00891ABC 6CF08527 */  addiu      $a1, $gp, %gp_rel(D_0066A25C)
-    /* 4140 00891AC0 2A44150C */  jal        func_005510A8
+    /* 4140 00891AC0 2A44150C */  jal        sscanf
     /* 4144 00891AC4 D0008626 */   addiu     $a2, $s4, 0xD0
     /* 4148 00891AC8 D000828E */  lw         $v0, 0xD0($s4)
     /* 414C 00891ACC 0E000010 */  b          .L00891B08

@@ -16,12 +16,12 @@ glabel func_005A13C0
     /* 4A154C 005A13CC 2000B27F */  sq         $s2, 0x20($sp)
     /* 4A1550 005A13D0 1000B17F */  sq         $s1, 0x10($sp)
     /* 4A1554 005A13D4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4A1558 005A13D8 341A838F */  lw         $v1, %gp_rel(D_0066CC24)($gp)
+    /* 4A1558 005A13D8 341A838F */  lw         $v1, %gp_rel(s_pCurrentSlots__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A155C 005A13DC 4A006010 */  beqz       $v1, .L005A1508
     /* 4A1560 005A13E0 01001264 */   daddiu    $s2, $zero, 0x1
-    /* 4A1564 005A13E4 8900113C */  lui        $s1, %hi(D_0088D8A8)
+    /* 4A1564 005A13E4 8900113C */  lui        $s1, %hi(s_SlotState__27CAEPoliceScannerAudioEntity)
     /* 4A1568 005A13E8 2D980000 */  daddu      $s3, $zero, $zero
-    /* 4A156C 005A13EC A8D83126 */  addiu      $s1, $s1, %lo(D_0088D8A8)
+    /* 4A156C 005A13EC A8D83126 */  addiu      $s1, $s1, %lo(s_SlotState__27CAEPoliceScannerAudioEntity)
     /* 4A1570 005A13F0 2D800000 */  daddu      $s0, $zero, $zero
     /* 4A1574 005A13F4 00000000 */  nop
   .L005A13F8:
@@ -34,7 +34,7 @@ glabel func_005A13C0
     /* 4A1590 005A1410 33000010 */  b          .L005A14E0
     /* 4A1594 005A1414 00000000 */   nop
   .L005A1418:
-    /* 4A1598 005A1418 341A838F */  lw         $v1, %gp_rel(D_0066CC24)($gp)
+    /* 4A1598 005A1418 341A838F */  lw         $v1, %gp_rel(s_pCurrentSlots__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A159C 005A141C 21207000 */  addu       $a0, $v1, $s0
     /* 4A15A0 005A1420 00008384 */  lh         $v1, 0x0($a0)
     /* 4A15A4 005A1424 18006004 */  bltz       $v1, .L005A1488
@@ -46,12 +46,12 @@ glabel func_005A13C0
     /* 4A15BC 005A143C 00000000 */   nop
     /* 4A15C0 005A1440 0F004014 */  bnez       $v0, .L005A1480
     /* 4A15C4 005A1444 00000000 */   nop
-    /* 4A15C8 005A1448 341A838F */  lw         $v1, %gp_rel(D_0066CC24)($gp)
+    /* 4A15C8 005A1448 341A838F */  lw         $v1, %gp_rel(s_pCurrentSlots__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A15CC 005A144C 3C141300 */  dsll32     $v0, $s3, 16
     /* 4A15D0 005A1450 3F140200 */  dsra32     $v0, $v0, 16
-    /* 4A15D4 005A1454 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 4A15D4 005A1454 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4A15D8 005A1458 22004224 */  addiu      $v0, $v0, 0x22
-    /* 4A15DC 005A145C 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 4A15DC 005A145C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 4A15E0 005A1460 3C3C0200 */  dsll32     $a3, $v0, 16
     /* 4A15E4 005A1464 21107000 */  addu       $v0, $v1, $s0
     /* 4A15E8 005A1468 00004594 */  lhu        $a1, 0x0($v0)
@@ -69,11 +69,11 @@ glabel func_005A13C0
     /* 4A1610 005A1490 000023A6 */   sh        $v1, 0x0($s1)
     /* 4A1614 005A1494 00000000 */  nop
   .L005A1498:
-    /* 4A1618 005A1498 341A838F */  lw         $v1, %gp_rel(D_0066CC24)($gp)
+    /* 4A1618 005A1498 341A838F */  lw         $v1, %gp_rel(s_pCurrentSlots__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A161C 005A149C 3C141300 */  dsll32     $v0, $s3, 16
-    /* 4A1620 005A14A0 8700043C */  lui        $a0, %hi(D_00876A90)
+    /* 4A1620 005A14A0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4A1624 005A14A4 3F140200 */  dsra32     $v0, $v0, 16
-    /* 4A1628 005A14A8 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 4A1628 005A14A8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 4A162C 005A14AC 22004224 */  addiu      $v0, $v0, 0x22
     /* 4A1630 005A14B0 3C3C0200 */  dsll32     $a3, $v0, 16
     /* 4A1634 005A14B4 21107000 */  addu       $v0, $v1, $s0
@@ -98,7 +98,7 @@ glabel func_005A13C0
     /* 4A1678 005A14F8 04001026 */   addiu     $s0, $s0, 0x4
     /* 4A167C 005A14FC 02004012 */  beqz       $s2, .L005A1508
     /* 4A1680 005A1500 04000324 */   addiu     $v1, $zero, 0x4
-    /* 4A1684 005A1504 2C1A83A7 */  sh         $v1, %gp_rel(D_0066CC1C)($gp)
+    /* 4A1684 005A1504 2C1A83A7 */  sh         $v1, %gp_rel(s_nScannerPlaybackState__27CAEPoliceScannerAudioEntity)($gp)
   .L005A1508:
     /* 4A1688 005A1508 4000BFDF */  ld         $ra, 0x40($sp)
     /* 4A168C 005A150C 3000B37B */  lq         $s3, 0x30($sp)

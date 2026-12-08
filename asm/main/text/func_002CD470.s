@@ -12,7 +12,7 @@ nonmatching func_002CD470, 0x4C
 glabel func_002CD470
     /* 1CD5F0 002CD470 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1CD5F4 002CD474 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1CD5F8 002CD478 EC14838F */  lw         $v1, %gp_rel(D_0066C6DC)($gp)
+    /* 1CD5F8 002CD478 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CD5FC 002CD47C 0C006010 */  beqz       $v1, .L002CD4B0
     /* 1CD600 002CD480 2D280000 */   daddu     $a1, $zero, $zero
     /* 1CD604 002CD484 68510A0C */  jal        func_002945A0

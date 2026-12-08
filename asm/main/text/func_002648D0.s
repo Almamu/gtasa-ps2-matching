@@ -17,13 +17,13 @@ glabel func_002648D0
     /* 164A60 002648E0 00000000 */   nop
     /* 164A64 002648E4 02000224 */  addiu      $v0, $zero, 0x2
     /* 164A68 002648E8 080182A0 */  sb         $v0, 0x108($a0)
-    /* 164A6C 002648EC 24460B0C */  jal        func_002D1890
+    /* 164A6C 002648EC 24460B0C */  jal        ResetOnPlayerDeath__7CDarkelFv
     /* 164A70 002648F0 800180A0 */   sb        $zero, 0x180($a0)
     /* 164A74 002648F4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 164A78 002648F8 00608244 */  mtc1       $v0, $f12
     /* 164A7C 002648FC C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 164A80 00264900 85000424 */   addiu     $a0, $zero, 0x85
-    /* 164A84 00264904 A47D140C */  jal        func_0051F690
+    /* 164A84 00264904 A47D140C */  jal        EndGangWar__9CGangWarsFb
     /* 164A88 00264908 2D200000 */   daddu     $a0, $zero, $zero
     /* 164A8C 0026490C 00000000 */  nop
   .L00264910:

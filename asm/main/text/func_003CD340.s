@@ -23,10 +23,10 @@ glabel func_003CD340
     /* 2CD4E4 003CD364 20008424 */  addiu      $a0, $a0, 0x20
     /* 2CD4E8 003CD368 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 2CD4EC 003CD36C 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2CD4F0 003CD370 8400043C */  lui        $a0, %hi(D_0083E660)
+    /* 2CD4F0 003CD370 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 2CD4F4 003CD374 2D280002 */  daddu      $a1, $s0, $zero
     /* 2CD4F8 003CD378 1C530F0C */  jal        func_003D4C70
-    /* 2CD4FC 003CD37C 60E68424 */   addiu     $a0, $a0, %lo(D_0083E660)
+    /* 2CD4FC 003CD37C 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 2CD500 003CD380 05000010 */  b          .L003CD398
     /* 2CD504 003CD384 01000224 */   addiu     $v0, $zero, 0x1
   .L003CD388:
