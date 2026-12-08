@@ -642,7 +642,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 397D04 00497B84 2D280002 */   daddu     $a1, $s0, $zero
     /* 397D08 00497B88 2D20C002 */  daddu      $a0, $s6, $zero
     /* 397D0C 00497B8C 4001A627 */  addiu      $a2, $sp, 0x140
-    /* 397D10 00497B90 58AF060C */  jal        func_001ABD60
+    /* 397D10 00497B90 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 397D14 00497B94 2D380000 */   daddu     $a3, $zero, $zero
     /* 397D18 00497B98 2D804000 */  daddu      $s0, $v0, $zero
     /* 397D1C 00497B9C 12000012 */  beqz       $s0, .L00497BE8

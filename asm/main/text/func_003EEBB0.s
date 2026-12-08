@@ -365,7 +365,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF214 003EF094 00000000 */  nop
   .L003EF098:
     /* 2EF218 003EF098 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF21C 003EF09C 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
+    /* 2EF21C 003EF09C 84BA0F0C */  jal        func_003EEA10
     /* 2EF220 003EF0A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF224 003EF0A4 2D282002 */  daddu      $a1, $s1, $zero
     /* 2EF228 003EF0A8 DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
@@ -391,7 +391,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF274 003EF0F4 00000000 */  nop
   .L003EF0F8:
     /* 2EF278 003EF0F8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF27C 003EF0FC 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
+    /* 2EF27C 003EF0FC 84BA0F0C */  jal        func_003EEA10
     /* 2EF280 003EF100 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF284 003EF104 2D282002 */  daddu      $a1, $s1, $zero
     /* 2EF288 003EF108 DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
@@ -415,7 +415,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF2CC 003EF14C 00000000 */  nop
   .L003EF150:
     /* 2EF2D0 003EF150 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF2D4 003EF154 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
+    /* 2EF2D4 003EF154 84BA0F0C */  jal        func_003EEA10
     /* 2EF2D8 003EF158 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF2DC 003EF15C 2D282002 */  daddu      $a1, $s1, $zero
     /* 2EF2E0 003EF160 DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent

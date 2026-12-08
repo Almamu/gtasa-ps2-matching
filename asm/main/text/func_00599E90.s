@@ -1669,7 +1669,7 @@ glabel func_00599E90
     /* 49B7EC 0059B66C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0059B670
     /* 49B7F0 0059B670 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 49B7F4 0059B674 78F8080C */  jal        func_0023E1E0
+    /* 49B7F4 0059B674 78F8080C */  jal        HasLanguageChanged__12CMenuManagerFv
     /* 49B7F8 0059B678 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 49B7FC 0059B67C FF005230 */  andi       $s2, $v0, 0xFF
     /* 49B800 0059B680 2D206002 */  daddu      $a0, $s3, $zero

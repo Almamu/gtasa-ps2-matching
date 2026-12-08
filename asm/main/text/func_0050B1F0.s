@@ -147,7 +147,7 @@ glabel func_0050B1F0
     /* 40B56C 0050B3EC 36004282 */  lb         $v0, 0x36($s2)
     /* 40B570 0050B3F0 80100200 */  sll        $v0, $v0, 2
     /* 40B574 0050B3F4 21104202 */  addu       $v0, $s2, $v0
-    /* 40B578 0050B3F8 58AF060C */  jal        func_001ABD60
+    /* 40B578 0050B3F8 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 40B57C 0050B3FC 38005024 */   addiu     $s0, $v0, 0x38
     /* 40B580 0050B400 000002AE */  sw         $v0, 0x0($s0)
     /* 40B584 0050B404 0000038E */  lw         $v1, 0x0($s0)

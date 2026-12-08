@@ -215,7 +215,7 @@ glabel AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* AE010 001ADE90 2D20A002 */  daddu      $a0, $s5, $zero
     /* AE014 001ADE94 2D284000 */  daddu      $a1, $v0, $zero
     /* AE018 001ADE98 A000A627 */  addiu      $a2, $sp, 0xA0
-    /* AE01C 001ADE9C 58AF060C */  jal        func_001ABD60
+    /* AE01C 001ADE9C 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AE020 001ADEA0 2D380000 */   daddu     $a3, $zero, $zero
     /* AE024 001ADEA4 03000106 */  bgez       $s0, .L001ADEB4
     /* AE028 001ADEA8 2D884000 */   daddu     $s1, $v0, $zero

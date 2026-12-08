@@ -1728,7 +1728,7 @@ glabel func_00525800
     /* 42723C 005270BC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L005270C0
     /* 427240 005270C0 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 427244 005270C4 7805160C */  jal        func_005815E0
+    /* 427244 005270C4 7805160C */  jal        StopBeatTrack__12CAudioEngineFv
     /* 427248 005270C8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 42724C 005270CC 16010010 */  b          .L00527528
     /* 427250 005270D0 2D100000 */   daddu     $v0, $zero, $zero

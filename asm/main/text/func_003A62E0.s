@@ -1625,7 +1625,7 @@ glabel func_003A62E0
     /* 2A7BD8 003A7A58 2D284002 */  daddu      $a1, $s2, $zero
     /* 2A7BDC 003A7A5C 2D984000 */  daddu      $s3, $v0, $zero
     /* 2A7BE0 003A7A60 4002A627 */  addiu      $a2, $sp, 0x240
-    /* 2A7BE4 003A7A64 58AF060C */  jal        func_001ABD60
+    /* 2A7BE4 003A7A64 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 2A7BE8 003A7A68 01000724 */   addiu     $a3, $zero, 0x1
     /* 2A7BEC 003A7A6C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2A7BF0 003A7A70 A4F20F0C */  jal        __nw__5CTaskFUi

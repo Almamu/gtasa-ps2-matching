@@ -64,9 +64,9 @@ glabel func_0039BB90
   .L0039BC50:
     /* 29BDD0 0039BC50 0B00A014 */  bnez       $a1, .L0039BC80
     /* 29BDD4 0039BC54 00000000 */   nop
-    /* 29BDD8 0039BC58 3A00053C */  lui        $a1, %hi(CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed)
+    /* 29BDD8 0039BC58 3A00053C */  lui        $a1, %hi(destroyTexture__FP9RwTexturePv)
     /* 29BDDC 0039BC5C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 29BDE0 0039BC60 50B8A524 */  addiu      $a1, $a1, %lo(CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed)
+    /* 29BDE0 0039BC60 50B8A524 */  addiu      $a1, $a1, %lo(destroyTexture__FP9RwTexturePv)
     /* 29BDE4 0039BC64 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 29BDE8 0039BC68 2D300000 */   daddu     $a2, $zero, $zero
     /* 29BDEC 0039BC6C 16190D0C */  jal        RwTexDictionaryDestroy

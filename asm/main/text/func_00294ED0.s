@@ -804,7 +804,7 @@ glabel func_00294ED0
     /* 195BB4 00295A34 01000346 */  sub.s      $f0, $f0, $f3
     /* 195BB8 00295A38 C800A2E7 */  swc1       $f2, 0xC8($sp)
     /* 195BBC 00295A3C C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 195BC0 00295A40 58AF060C */  jal        func_001ABD60
+    /* 195BC0 00295A40 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 195BC4 00295A44 C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 195BC8 00295A48 2D904000 */  daddu      $s2, $v0, $zero
     /* 195BCC 00295A4C 1C004012 */  beqz       $s2, .L00295AC0

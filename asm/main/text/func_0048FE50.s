@@ -16,8 +16,8 @@ glabel func_0048FE50
     /* 38FFDC 0048FE5C 2D808000 */  daddu      $s0, $a0, $zero
     /* 38FFE0 0048FE60 09000012 */  beqz       $s0, .L0048FE88
     /* 38FFE4 0048FE64 3C140500 */   dsll32    $v0, $a1, 16
-    /* 38FFE8 0048FE68 6600033C */  lui        $v1, %hi(D_00662F40)
-    /* 38FFEC 0048FE6C 402F6324 */  addiu      $v1, $v1, %lo(D_00662F40)
+    /* 38FFE8 0048FE68 6600033C */  lui        $v1, %hi(__vt__14CTaskAllocator)
+    /* 38FFEC 0048FE6C 402F6324 */  addiu      $v1, $v1, %lo(__vt__14CTaskAllocator)
     /* 38FFF0 0048FE70 3F140200 */  dsra32     $v0, $v0, 16
     /* 38FFF4 0048FE74 04004018 */  blez       $v0, .L0048FE88
     /* 38FFF8 0048FE78 000003AE */   sw        $v1, 0x0($s0)

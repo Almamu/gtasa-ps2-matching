@@ -19,7 +19,7 @@ glabel func_004B17D0
     /* 3B1968 004B17E8 04004010 */  beqz       $v0, .L004B17FC
     /* 3B196C 004B17EC 00000000 */   nop
     /* 3B1970 004B17F0 0C00058E */  lw         $a1, 0xC($s0)
-    /* 3B1974 004B17F4 C8C5120C */  jal        func_004B1720
+    /* 3B1974 004B17F4 C8C5120C */  jal        __ct__22CTaskInteriorBeInHouseFP15InteriorGroup_c
     /* 3B1978 004B17F8 2D204000 */   daddu     $a0, $v0, $zero
   .L004B17FC:
     /* 3B197C 004B17FC 1000BFDF */  ld         $ra, 0x10($sp)

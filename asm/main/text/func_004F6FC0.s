@@ -185,8 +185,8 @@ glabel func_004F6FC0
     /* 3F73D0 004F7250 00000000 */   nop
     /* 3F73D4 004F7254 00000000 */  nop
   .L004F7258:
-    /* 3F73D8 004F7258 6600033C */  lui        $v1, %hi(D_00662F40)
-    /* 3F73DC 004F725C 402F6324 */  addiu      $v1, $v1, %lo(D_00662F40)
+    /* 3F73D8 004F7258 6600033C */  lui        $v1, %hi(__vt__14CTaskAllocator)
+    /* 3F73DC 004F725C 402F6324 */  addiu      $v1, $v1, %lo(__vt__14CTaskAllocator)
     /* 3F73E0 004F7260 1001A3AF */  sw         $v1, 0x110($sp)
     /* 3F73E4 004F7264 00000000 */  nop
   .L004F7268:

@@ -17,7 +17,7 @@ glabel func_00301810
     /* 2019A0 00301820 2D888000 */  daddu      $s1, $a0, $zero
     /* 2019A4 00301824 0A002012 */  beqz       $s1, .L00301850
     /* 2019A8 00301828 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2019AC 0030182C 1C060C0C */  jal        Flush__22CPool_LT_6ColDef_CM_6ColDef_GT_Fv
+    /* 2019AC 0030182C 1C060C0C */  jal        Flush__22CPool_LT_6IplDef_CM_6IplDef_GT_Fv
     /* 2019B0 00301830 00000000 */   nop
     /* 2019B4 00301834 3C141000 */  dsll32     $v0, $s0, 16
     /* 2019B8 00301838 3F140200 */  dsra32     $v0, $v0, 16

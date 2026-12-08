@@ -445,7 +445,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 396AC4 00496944 2D380000 */  daddu      $a3, $zero, $zero
     /* 396AC8 00496948 3001A1E7 */  swc1       $f1, 0x130($sp)
     /* 396ACC 0049694C 3401A0E7 */  swc1       $f0, 0x134($sp)
-    /* 396AD0 00496950 58AF060C */  jal        func_001ABD60
+    /* 396AD0 00496950 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 396AD4 00496954 3801B4E7 */   swc1      $f20, 0x138($sp)
     /* 396AD8 00496958 2D984000 */  daddu      $s3, $v0, $zero
     /* 396ADC 0049695C 04006016 */  bnez       $s3, .L00496970
@@ -481,7 +481,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 396B4C 004969CC 2D380000 */  daddu      $a3, $zero, $zero
     /* 396B50 004969D0 2001A1E7 */  swc1       $f1, 0x120($sp)
     /* 396B54 004969D4 2401A0E7 */  swc1       $f0, 0x124($sp)
-    /* 396B58 004969D8 58AF060C */  jal        func_001ABD60
+    /* 396B58 004969D8 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 396B5C 004969DC 2801B4E7 */   swc1      $f20, 0x128($sp)
     /* 396B60 004969E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 396B64 004969E4 9E000012 */  beqz       $s0, .L00496C60

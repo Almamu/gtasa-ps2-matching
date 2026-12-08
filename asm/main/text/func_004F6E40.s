@@ -52,8 +52,8 @@ glabel AllocateTasks__20CTaskAllocatorAttackFP21CPedGroupIntelligence
     /* 3F7058 004F6ED8 00000000 */   nop
     /* 3F705C 004F6EDC 00000000 */  nop
   .L004F6EE0:
-    /* 3F7060 004F6EE0 6600033C */  lui        $v1, %hi(D_00662F40)
-    /* 3F7064 004F6EE4 402F6324 */  addiu      $v1, $v1, %lo(D_00662F40)
+    /* 3F7060 004F6EE0 6600033C */  lui        $v1, %hi(__vt__14CTaskAllocator)
+    /* 3F7064 004F6EE4 402F6324 */  addiu      $v1, $v1, %lo(__vt__14CTaskAllocator)
     /* 3F7068 004F6EE8 3000A3AF */  sw         $v1, 0x30($sp)
     /* 3F706C 004F6EEC 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3F7070 004F6EF0 1000B17B */  lq         $s1, 0x10($sp)

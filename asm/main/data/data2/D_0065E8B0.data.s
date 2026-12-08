@@ -10,7 +10,7 @@ dlabel __vt__46CTaskComplexUseClosestFreeScriptedAttractorRun
     /* 55EA30 0065E8B0 00000000 */ .word 0x00000000
     /* 55EA34 0065E8B4 00000000 */ .word 0x00000000
     /* 55EA38 0065E8B8 A0C73F00 */ .word func_003FC7A0
-    /* 55EA3C 0065E8BC 00C83F00 */ .word Clone__46CTaskComplexUseClosestFreeScriptedAttractorRunCFv
+    /* 55EA3C 0065E8BC 00C83F00 */ .word func_003FC800
     /* 55EA40 0065E8C0 70B02B00 */ .word func_002BB070
     /* 55EA44 0065E8C4 80B02B00 */ .word func_002BB080
     /* 55EA48 0065E8C8 60C83F00 */ .word func_003FC860

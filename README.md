@@ -125,6 +125,10 @@ The Metrowerks linker folds identical functions into one copy (every `CPool<...>
 other names are aliases, in `config/symbol_aliases.auto.txt`, which the linker script assigns (splat takes one
 name an address).
 
+A name auto-match derived is kept on later runs, even one read through a layout fixed since: after layout changes,
+`python tools/auto-match.py --fresh` derives `symbol_addrs.auto.txt` anew (then run it once more without `--fresh`:
+short functions are only matched at names already known).
+
 `python tools/auto-match.py -v` says why each function found isn't matched, and `python tools/near-misses.py`
 lists the functions whose address is known but whose code doesn't match yet, closest first (`--guess` adds
 those whose address isn't known, at the closest code among the unmatched functions in their file's range): one or two

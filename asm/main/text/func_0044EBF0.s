@@ -17,9 +17,9 @@ glabel func_0044EBF0
     /* 34ED80 0044EC00 2D888000 */  daddu      $s1, $a0, $zero
     /* 34ED84 0044EC04 0C002012 */  beqz       $s1, .L0044EC38
     /* 34ED88 0044EC08 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 34ED8C 0044EC0C 6600023C */  lui        $v0, %hi(__vt__25CTaskComplexTreatAccident)
+    /* 34ED8C 0044EC0C 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexUseWaterCannon)
     /* 34ED90 0044EC10 2D280000 */  daddu      $a1, $zero, $zero
-    /* 34ED94 0044EC14 D00D4224 */  addiu      $v0, $v0, %lo(__vt__25CTaskComplexTreatAccident)
+    /* 34ED94 0044EC14 D00D4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexUseWaterCannon)
     /* 34ED98 0044EC18 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 34ED9C 0044EC1C 000022AE */   sw        $v0, 0x0($s1)
     /* 34EDA0 0044EC20 3C141000 */  dsll32     $v0, $s0, 16

@@ -91,9 +91,9 @@ glabel RwTexDictionaryGtaStreamRead1__FP8RwStream
   .L0039BB00:
     /* 29BC80 0039BB00 0B00A014 */  bnez       $a1, .L0039BB30
     /* 29BC84 0039BB04 00000000 */   nop
-    /* 29BC88 0039BB08 3A00053C */  lui        $a1, %hi(CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed)
+    /* 29BC88 0039BB08 3A00053C */  lui        $a1, %hi(destroyTexture__FP9RwTexturePv)
     /* 29BC8C 0039BB0C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 29BC90 0039BB10 50B8A524 */  addiu      $a1, $a1, %lo(CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed)
+    /* 29BC90 0039BB10 50B8A524 */  addiu      $a1, $a1, %lo(destroyTexture__FP9RwTexturePv)
     /* 29BC94 0039BB14 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 29BC98 0039BB18 2D300000 */   daddu     $a2, $zero, $zero
     /* 29BC9C 0039BB1C 16190D0C */  jal        RwTexDictionaryDestroy

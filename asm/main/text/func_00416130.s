@@ -17,8 +17,8 @@ glabel func_00416130
     /* 3162C0 00416140 2D888000 */  daddu      $s1, $a0, $zero
     /* 3162C4 00416144 14002012 */  beqz       $s1, .L00416198
     /* 3162C8 00416148 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3162CC 0041614C 6600023C */  lui        $v0, %hi(D_0065EB70)
-    /* 3162D0 00416150 70EB4224 */  addiu      $v0, $v0, %lo(D_0065EB70)
+    /* 3162CC 0041614C 6600023C */  lui        $v0, %hi(__vt__27CTaskComplexKillPedFromBoat)
+    /* 3162D0 00416150 70EB4224 */  addiu      $v0, $v0, %lo(__vt__27CTaskComplexKillPedFromBoat)
     /* 3162D4 00416154 000022AE */  sw         $v0, 0x0($s1)
     /* 3162D8 00416158 0C00248E */  lw         $a0, 0xC($s1)
     /* 3162DC 0041615C 05008010 */  beqz       $a0, .L00416174

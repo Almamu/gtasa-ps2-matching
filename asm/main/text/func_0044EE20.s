@@ -22,8 +22,8 @@ glabel func_0044EE20
     /* 34EFC4 0044EE44 0C00108E */  lw         $s0, 0xC($s0)
     /* 34EFC8 0044EE48 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34EFCC 0044EE4C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34EFD0 0044EE50 6600023C */  lui        $v0, %hi(__vt__25CTaskComplexTreatAccident)
-    /* 34EFD4 0044EE54 D00D4224 */  addiu      $v0, $v0, %lo(__vt__25CTaskComplexTreatAccident)
+    /* 34EFD0 0044EE50 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexUseWaterCannon)
+    /* 34EFD4 0044EE54 D00D4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexUseWaterCannon)
     /* 34EFD8 0044EE58 000022AE */  sw         $v0, 0x0($s1)
     /* 34EFDC 0044EE5C 0C0030AE */  sw         $s0, 0xC($s1)
   .L0044EE60:

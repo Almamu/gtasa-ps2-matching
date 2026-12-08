@@ -137,7 +137,7 @@ glabel func_001AF070
     /* AF3C8 001AF248 0000A0E6 */  swc1       $f0, 0x0($s5)
     /* AF3CC 001AF24C 9C00A58F */  lw         $a1, 0x9C($sp)
     /* AF3D0 001AF250 A000A48F */  lw         $a0, 0xA0($sp)
-    /* AF3D4 001AF254 58AF060C */  jal        func_001ABD60
+    /* AF3D4 001AF254 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AF3D8 001AF258 01000724 */   addiu     $a3, $zero, 0x1
     /* AF3DC 001AF25C B404448C */  lw         $a0, 0x4B4($v0)
     /* AF3E0 001AF260 2D804000 */  daddu      $s0, $v0, $zero

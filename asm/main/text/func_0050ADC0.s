@@ -23,7 +23,7 @@ glabel SetupPeds__15InteriorGroup_cFv
     /* 40AF68 0050ADE8 0E000582 */  lb         $a1, 0xE($s0)
     /* 40AF6C 0050ADEC 0600A014 */  bnez       $a1, .L0050AE08
     /* 40AF70 0050ADF0 00000000 */   nop
-    /* 40AF74 0050ADF4 982B140C */  jal        func_0050AE60
+    /* 40AF74 0050ADF4 982B140C */  jal        SetupHousePeds__15InteriorGroup_cFv
     /* 40AF78 0050ADF8 00000000 */   nop
     /* 40AF7C 0050ADFC 10000010 */  b          .L0050AE40
     /* 40AF80 0050AE00 00000000 */   nop

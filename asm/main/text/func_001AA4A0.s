@@ -1114,7 +1114,7 @@ glabel func_001AA4A0
     /* AB618 001AB498 6402A58F */  lw         $a1, 0x264($sp)
     /* AB61C 001AB49C 1802A627 */  addiu      $a2, $sp, 0x218
     /* AB620 001AB4A0 6802A48F */  lw         $a0, 0x268($sp)
-    /* AB624 001AB4A4 58AF060C */  jal        func_001ABD60
+    /* AB624 001AB4A4 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AB628 001AB4A8 01000724 */   addiu     $a3, $zero, 0x1
     /* AB62C 001AB4AC 6402A48F */  lw         $a0, 0x264($sp)
     /* AB630 001AB4B0 2D884000 */  daddu      $s1, $v0, $zero

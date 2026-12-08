@@ -82,7 +82,7 @@ glabel func_0088E880
     /* 100C 0088E98C 901DA524 */  addiu      $a1, $a1, %lo(D_008A1D90)
     /* 1010 0088E990 B419090C */  jal        func_002466D0
     /* 1014 0088E994 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1018 0088E998 18350B0C */  jal        EmptyStreamingFunction0__Fv
+    /* 1018 0088E998 18350B0C */  jal        func_002CD460
     /* 101C 0088E99C 00000000 */   nop
     /* 1020 0088E9A0 3C210B0C */  jal        LoadInitialPeds__10CStreamingFv
     /* 1024 0088E9A4 00000000 */   nop

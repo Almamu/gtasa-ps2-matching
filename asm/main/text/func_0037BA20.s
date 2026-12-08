@@ -78,7 +78,7 @@ glabel func_0037BA20
     /* 27BC98 0037BB18 2C004054 */  bnel       $v0, $zero, .L0037BBCC
     /* 27BC9C 0037BB1C 0800228E */   lw        $v0, 0x8($s1)
     /* 27BCA0 0037BB20 FFFFA524 */  addiu      $a1, $a1, -0x1
-    /* 27BCA4 0037BB24 50E90D0C */  jal        StopCutsceneTrack__12CAudioEngineFUc
+    /* 27BCA4 0037BB24 50E90D0C */  jal        func_0037A540
     /* 27BCA8 0037BB28 2D202002 */   daddu     $a0, $s1, $zero
     /* 27BCAC 0037BB2C 27004304 */  bgezl      $v0, .L0037BBCC
     /* 27BCB0 0037BB30 0800228E */   lw        $v0, 0x8($s1)

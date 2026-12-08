@@ -43,8 +43,8 @@ glabel func_004F88D0
     /* 3F8AC4 004F8944 00000000 */  nop
   .L004F8948:
     /* 3F8AC8 004F8948 03002012 */  beqz       $s1, .L004F8958
-    /* 3F8ACC 004F894C 6600023C */   lui       $v0, %hi(D_00662F40)
-    /* 3F8AD0 004F8950 402F4224 */  addiu      $v0, $v0, %lo(D_00662F40)
+    /* 3F8ACC 004F894C 6600023C */   lui       $v0, %hi(__vt__14CTaskAllocator)
+    /* 3F8AD0 004F8950 402F4224 */  addiu      $v0, $v0, %lo(__vt__14CTaskAllocator)
     /* 3F8AD4 004F8954 000022AE */  sw         $v0, 0x0($s1)
   .L004F8958:
     /* 3F8AD8 004F8958 3C141000 */  dsll32     $v0, $s0, 16

@@ -201,7 +201,7 @@ glabel func_0050B6D0
     /* 40BB00 0050B980 80180800 */  sll        $v1, $t0, 2
     /* 40BB04 0050B984 2800448C */  lw         $a0, 0x28($v0)
     /* 40BB08 0050B988 21186302 */  addu       $v1, $s3, $v1
-    /* 40BB0C 0050B98C 58AF060C */  jal        func_001ABD60
+    /* 40BB0C 0050B98C 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 40BB10 0050B990 38007024 */   addiu     $s0, $v1, 0x38
     /* 40BB14 0050B994 000002AE */  sw         $v0, 0x0($s0)
     /* 40BB18 0050B998 0000038E */  lw         $v1, 0x0($s0)
@@ -221,7 +221,7 @@ glabel func_0050B6D0
     /* 40BB50 0050B9D0 18000424 */   addiu     $a0, $zero, 0x18
     /* 40BB54 0050B9D4 04004010 */  beqz       $v0, .L0050B9E8
     /* 40BB58 0050B9D8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 40BB5C 0050B9DC D0C6120C */  jal        __ct__22CTaskInteriorBeInHouseFP15InteriorGroup_c
+    /* 40BB5C 0050B9DC D0C6120C */  jal        func_004B1B40
     /* 40BB60 0050B9E0 2D286002 */   daddu     $a1, $s3, $zero
     /* 40BB64 0050B9E4 00000000 */  nop
   .L0050B9E8:

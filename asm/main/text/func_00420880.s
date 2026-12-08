@@ -17,9 +17,9 @@ glabel func_00420880
     /* 320A10 00420890 2D888000 */  daddu      $s1, $a0, $zero
     /* 320A14 00420894 0C002012 */  beqz       $s1, .L004208C8
     /* 320A18 00420898 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 320A1C 0042089C 6600023C */  lui        $v0, %hi(D_0065F420)
+    /* 320A1C 0042089C 6600023C */  lui        $v0, %hi(__vt__18CTaskComplexOnFire)
     /* 320A20 004208A0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 320A24 004208A4 20F44224 */  addiu      $v0, $v0, %lo(D_0065F420)
+    /* 320A24 004208A4 20F44224 */  addiu      $v0, $v0, %lo(__vt__18CTaskComplexOnFire)
     /* 320A28 004208A8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 320A2C 004208AC 000022AE */   sw        $v0, 0x0($s1)
     /* 320A30 004208B0 3C141000 */  dsll32     $v0, $s0, 16

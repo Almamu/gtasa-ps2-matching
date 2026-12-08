@@ -263,7 +263,7 @@ glabel RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A2440 002A22C0 5000A527 */   addiu     $a1, $sp, 0x50
     /* 1A2444 002A22C4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1A2448 002A22C8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1A244C 002A22CC 1006160C */  jal        func_00581840
+    /* 1A244C 002A22CC 1006160C */  jal        StopPoliceScanner__12CAudioEngineFUc
     /* 1A2450 002A22D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1A2454 002A22D4 C421060C */  jal        FindNearestWaterAndItsFlow__11CWaterLevelFv
     /* 1A2458 002A22D8 00000000 */   nop

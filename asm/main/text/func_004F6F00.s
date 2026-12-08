@@ -22,9 +22,9 @@ glabel func_004F6F00
     /* 3F70A4 004F6F24 2D80E000 */  daddu      $s0, $a3, $zero
     /* 3F70A8 004F6F28 4C90090C */  jal        FindPlayerPed__Fi
     /* 3F70AC 004F6F2C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3F70B0 004F6F30 6600043C */  lui        $a0, %hi(D_00662F40)
+    /* 3F70B0 004F6F30 6600043C */  lui        $a0, %hi(__vt__14CTaskAllocator)
     /* 3F70B4 004F6F34 6600033C */  lui        $v1, %hi(D_00662F60)
-    /* 3F70B8 004F6F38 402F8424 */  addiu      $a0, $a0, %lo(D_00662F40)
+    /* 3F70B8 004F6F38 402F8424 */  addiu      $a0, $a0, %lo(__vt__14CTaskAllocator)
     /* 3F70BC 004F6F3C 602F6324 */  addiu      $v1, $v1, %lo(D_00662F60)
     /* 3F70C0 004F6F40 000064AE */  sw         $a0, 0x0($s3)
     /* 3F70C4 004F6F44 000063AE */  sw         $v1, 0x0($s3)

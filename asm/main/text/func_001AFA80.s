@@ -110,7 +110,7 @@ glabel func_001AFA80
     /* AFD6C 001AFBEC 8000A627 */  addiu      $a2, $sp, 0x80
     /* AFD70 001AFBF0 0000428C */  lw         $v0, 0x0($v0)
     /* AFD74 001AFBF4 2800448C */  lw         $a0, 0x28($v0)
-    /* AFD78 001AFBF8 58AF060C */  jal        func_001ABD60
+    /* AFD78 001AFBF8 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AFD7C 001AFBFC 2D380000 */   daddu     $a3, $zero, $zero
     /* AFD80 001AFC00 2D804000 */  daddu      $s0, $v0, $zero
     /* AFD84 001AFC04 36000012 */  beqz       $s0, .L001AFCE0

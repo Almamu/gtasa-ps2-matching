@@ -17,9 +17,9 @@ glabel func_0041EC80
     /* 31EE10 0041EC90 2D888000 */  daddu      $s1, $a0, $zero
     /* 31EE14 0041EC94 0C002012 */  beqz       $s1, .L0041ECC8
     /* 31EE18 0041EC98 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31EE1C 0041EC9C 6600023C */  lui        $v0, %hi(D_0065F650)
+    /* 31EE1C 0041EC9C 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexWaitForDryWeather)
     /* 31EE20 0041ECA0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31EE24 0041ECA4 50F64224 */  addiu      $v0, $v0, %lo(D_0065F650)
+    /* 31EE24 0041ECA4 50F64224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexWaitForDryWeather)
     /* 31EE28 0041ECA8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 31EE2C 0041ECAC 000022AE */   sw        $v0, 0x0($s1)
     /* 31EE30 0041ECB0 3C141000 */  dsll32     $v0, $s0, 16

@@ -233,7 +233,7 @@ glabel func_0037B018
   .L0037B33C:
     /* 27B4BC 0037B33C 2D202002 */  daddu      $a0, $s1, $zero
   .L0037B340:
-    /* 27B4C0 0037B340 50E90D0C */  jal        StopCutsceneTrack__12CAudioEngineFUc
+    /* 27B4C0 0037B340 50E90D0C */  jal        func_0037A540
     /* 27B4C4 0037B344 01000524 */   addiu     $a1, $zero, 0x1
     /* 27B4C8 0037B348 05004004 */  bltz       $v0, .L0037B360
     /* 27B4CC 0037B34C 2012C427 */   addiu     $a0, $fp, %lo(D_00601220)

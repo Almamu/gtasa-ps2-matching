@@ -217,7 +217,7 @@ glabel func_002FF5E0
     /* 1FFA58 002FF8D8 06000424 */   addiu     $a0, $zero, 0x6
     /* 1FFA5C 002FF8DC 03000524 */  addiu      $a1, $zero, 0x3
     /* 1FFA60 002FF8E0 D000A627 */  addiu      $a2, $sp, 0xD0
-    /* 1FFA64 002FF8E4 58AF060C */  jal        func_001ABD60
+    /* 1FFA64 002FF8E4 58AF060C */  jal        AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* 1FFA68 002FF8E8 01000724 */   addiu     $a3, $zero, 0x1
     /* 1FFA6C 002FF8EC 2D904000 */  daddu      $s2, $v0, $zero
     /* 1FFA70 002FF8F0 A4F20F0C */  jal        __nw__5CTaskFUi

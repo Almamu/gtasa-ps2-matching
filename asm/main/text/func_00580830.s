@@ -47,7 +47,7 @@ glabel func_00580830
     /* 480A34 005808B4 FCFF0224 */   addiu     $v0, $zero, -0x4
     /* 480A38 005808B8 05002216 */  bne        $s1, $v0, .L005808D0
     /* 480A3C 005808BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 480A40 005808C0 AC04160C */  jal        func_005812B0
+    /* 480A40 005808C0 AC04160C */  jal        StopCutsceneTrack__12CAudioEngineFUc
     /* 480A44 005808C4 2D280000 */   daddu     $a1, $zero, $zero
     /* 480A48 005808C8 11000010 */  b          .L00580910
     /* 480A4C 005808CC 00000000 */   nop

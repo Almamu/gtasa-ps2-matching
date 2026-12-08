@@ -21,8 +21,8 @@ glabel func_004F8810
     /* 3F89B0 004F8830 E02E4224 */  addiu      $v0, $v0, %lo(__vt__41CTaskAllocatorKillThreatsBasicRandomGroup)
     /* 3F89B4 004F8834 10002012 */  beqz       $s1, .L004F8878
     /* 3F89B8 004F8838 000022AE */   sw        $v0, 0x0($s1)
-    /* 3F89BC 004F883C 6600023C */  lui        $v0, %hi(D_00662F00)
-    /* 3F89C0 004F8840 002F4224 */  addiu      $v0, $v0, %lo(D_00662F00)
+    /* 3F89BC 004F883C 6600023C */  lui        $v0, %hi(__vt__30CTaskAllocatorKillThreatsBasic)
+    /* 3F89C0 004F8840 002F4224 */  addiu      $v0, $v0, %lo(__vt__30CTaskAllocatorKillThreatsBasic)
     /* 3F89C4 004F8844 000022AE */  sw         $v0, 0x0($s1)
     /* 3F89C8 004F8848 0400248E */  lw         $a0, 0x4($s1)
     /* 3F89CC 004F884C 06008010 */  beqz       $a0, .L004F8868
@@ -34,8 +34,8 @@ glabel func_004F8810
     /* 3F89E4 004F8864 00000000 */  nop
   .L004F8868:
     /* 3F89E8 004F8868 03002012 */  beqz       $s1, .L004F8878
-    /* 3F89EC 004F886C 6600023C */   lui       $v0, %hi(D_00662F40)
-    /* 3F89F0 004F8870 402F4224 */  addiu      $v0, $v0, %lo(D_00662F40)
+    /* 3F89EC 004F886C 6600023C */   lui       $v0, %hi(__vt__14CTaskAllocator)
+    /* 3F89F0 004F8870 402F4224 */  addiu      $v0, $v0, %lo(__vt__14CTaskAllocator)
     /* 3F89F4 004F8874 000022AE */  sw         $v0, 0x0($s1)
   .L004F8878:
     /* 3F89F8 004F8878 3C141000 */  dsll32     $v0, $s0, 16

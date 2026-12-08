@@ -17,9 +17,9 @@ glabel func_004B1770
     /* 3B1900 004B1780 2D888000 */  daddu      $s1, $a0, $zero
     /* 3B1904 004B1784 0C002012 */  beqz       $s1, .L004B17B8
     /* 3B1908 004B1788 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3B190C 004B178C 6600023C */  lui        $v0, %hi(D_006622D0)
+    /* 3B190C 004B178C 6600023C */  lui        $v0, %hi(__vt__22CTaskInteriorBeInHouse)
     /* 3B1910 004B1790 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B1914 004B1794 D0224224 */  addiu      $v0, $v0, %lo(D_006622D0)
+    /* 3B1914 004B1794 D0224224 */  addiu      $v0, $v0, %lo(__vt__22CTaskInteriorBeInHouse)
     /* 3B1918 004B1798 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 3B191C 004B179C 000022AE */   sw        $v0, 0x0($s1)
     /* 3B1920 004B17A0 3C141000 */  dsll32     $v0, $s0, 16

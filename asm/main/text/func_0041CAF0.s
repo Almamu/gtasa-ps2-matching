@@ -17,9 +17,9 @@ glabel func_0041CAF0
     /* 31CC80 0041CB00 2D888000 */  daddu      $s1, $a0, $zero
     /* 31CC84 0041CB04 0C002012 */  beqz       $s1, .L0041CB38
     /* 31CC88 0041CB08 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31CC8C 0041CB0C 6600023C */  lui        $v0, %hi(D_0065F8D0)
+    /* 31CC8C 0041CB0C 6600023C */  lui        $v0, %hi(__vt__49CTaskComplexObserveTrafficLightsAndAchieveHeading)
     /* 31CC90 0041CB10 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31CC94 0041CB14 D0F84224 */  addiu      $v0, $v0, %lo(D_0065F8D0)
+    /* 31CC94 0041CB14 D0F84224 */  addiu      $v0, $v0, %lo(__vt__49CTaskComplexObserveTrafficLightsAndAchieveHeading)
     /* 31CC98 0041CB18 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 31CC9C 0041CB1C 000022AE */   sw        $v0, 0x0($s1)
     /* 31CCA0 0041CB20 3C141000 */  dsll32     $v0, $s0, 16

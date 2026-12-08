@@ -212,7 +212,7 @@ glabel func_0088EEF0
     /* 1854 0088F1D4 0A004010 */  beqz       $v0, .L0088F200
     /* 1858 0088F1D8 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 185C 0088F1DC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1860 0088F1E0 AC04160C */  jal        func_005812B0
+    /* 1860 0088F1E0 AC04160C */  jal        StopCutsceneTrack__12CAudioEngineFUc
     /* 1864 0088F1E4 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1868 0088F1E8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 186C 0088F1EC 9803160C */  jal        func_00580E60
@@ -252,7 +252,7 @@ glabel func_0088EEF0
     /* 18E8 0088F268 00000000 */   nop
     /* 18EC 0088F26C 48210B0C */  jal        LoadInitialWeapons__10CStreamingFv
     /* 18F0 0088F270 00000000 */   nop
-    /* 18F4 0088F274 18350B0C */  jal        EmptyStreamingFunction0__Fv
+    /* 18F4 0088F274 18350B0C */  jal        func_002CD460
     /* 18F8 0088F278 00000000 */   nop
     /* 18FC 0088F27C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1900 0088F280 4C90090C */  jal        FindPlayerPed__Fi
