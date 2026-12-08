@@ -75,7 +75,7 @@ glabel func_00593370
     /* 4935DC 0059345C EC198293 */  lbu        $v0, %gp_rel(D_0066CBDC)($gp)
     /* 4935E0 00593460 D3FF4010 */  beqz       $v0, .L005933B0
     /* 4935E4 00593464 00000000 */   nop
-    /* 4935E8 00593468 BC198293 */  lbu        $v0, %gp_rel(D_0066CBAC)($gp)
+    /* 4935E8 00593468 BC198293 */  lbu        $v0, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 4935EC 0059346C D0FF4014 */  bnez       $v0, .L005933B0
     /* 4935F0 00593470 00000000 */   nop
     /* 4935F4 00593474 00000000 */  nop

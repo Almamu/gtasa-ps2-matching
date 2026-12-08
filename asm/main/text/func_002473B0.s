@@ -57,7 +57,7 @@ glabel func_002473B0
     /* 1475D8 00247458 01000224 */   addiu     $v0, $zero, 0x1
     /* 1475DC 0024745C 00000000 */  nop
   .L00247460:
-    /* 1475E0 00247460 8036220C */  jal        func_88DA00
+    /* 1475E0 00247460 8036220C */  jal        RenderCredits__8CCreditsFv
     /* 1475E4 00247464 2D200002 */   daddu     $a0, $s0, $zero
     /* 1475E8 00247468 01000324 */  addiu      $v1, $zero, 0x1
     /* 1475EC 0024746C 0A180200 */  movz       $v1, $zero, $v0

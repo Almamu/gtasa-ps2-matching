@@ -1548,7 +1548,7 @@ glabel func_00313480
   jlabel .L00314AB8
     /* 214C38 00314AB8 F4DD070C */  jal        func_001F77D0
     /* 214C3C 00314ABC 04000524 */   addiu     $a1, $zero, 0x4
-    /* 214C40 00314AC0 6803828F */  lw         $v0, %gp_rel(D_0066B558)($gp)
+    /* 214C40 00314AC0 6803828F */  lw         $v0, %gp_rel(NumRandomCars__8CCarCtrl)($gp)
     /* 214C44 00314AC4 1E004128 */  slti       $at, $v0, 0x1E
     /* 214C48 00314AC8 EF002010 */  beqz       $at, .L00314E88
     /* 214C4C 00314ACC 6A00043C */   lui       $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
@@ -1881,14 +1881,14 @@ glabel func_00313480
     /* 2150E8 00314F68 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2150EC 00314F6C B4E036C4 */  lwc1       $f22, %lo(D_006FE0B4)($at)
     /* 2150F0 00314F70 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 2150F4 00314F74 5CEE090C */  jal        func_0027B970
+    /* 2150F4 00314F74 5CEE090C */  jal        Stop__6CTimerFv
     /* 2150F8 00314F78 B8E035C4 */   lwc1      $f21, %lo(D_006FE0B8)($at)
     /* 2150FC 00314F7C 4001A427 */  addiu      $a0, $sp, 0x140
     /* 215100 00314F80 4001B7E7 */  swc1       $f23, 0x140($sp)
     /* 215104 00314F84 4401B6E7 */  swc1       $f22, 0x144($sp)
     /* 215108 00314F88 A4100B0C */  jal        func_002C4290
     /* 21510C 00314F8C 4801B5E7 */   swc1      $f21, 0x148($sp)
-    /* 215110 00314F90 50ED090C */  jal        func_0027B540
+    /* 215110 00314F90 50ED090C */  jal        Update__6CTimerFv
     /* 215114 00314F94 00000000 */   nop
     /* 215118 00314F98 ED010010 */  b          .L00315750
     /* 21511C 00314F9C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1960,7 +1960,7 @@ glabel func_00313480
     /* 215210 00315090 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 215214 00315094 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 215218 00315098 B4E0268C */  lw         $a2, %lo(D_006FE0B4)($at)
-    /* 21521C 0031509C C005160C */  jal        func_00581700
+    /* 21521C 0031509C C005160C */  jal        PreloadMissionAudio__12CAudioEngineFUci
     /* 215220 003150A0 FF004530 */   andi      $a1, $v0, 0xFF
     /* 215224 003150A4 AA010010 */  b          .L00315750
     /* 215228 003150A8 2D100000 */   daddu     $v0, $zero, $zero

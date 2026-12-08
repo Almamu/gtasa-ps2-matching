@@ -28,13 +28,13 @@ glabel func_002DE400
     /* 1DE5B8 002DE438 1C00068E */  lw         $a2, 0x1C($s0)
     /* 1DE5BC 002DE43C 0E00C010 */  beqz       $a2, .L002DE478
     /* 1DE5C0 002DE440 2D880000 */   daddu     $s1, $zero, $zero
-    /* 1DE5C4 002DE444 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1DE5C4 002DE444 7000043C */  lui        $a0, %hi(gString)
     /* 1DE5C8 002DE448 20C28527 */  addiu      $a1, $gp, %gp_rel(D_00667410)
     /* 1DE5CC 002DE44C 0444150C */  jal        sprintf
-    /* 1DE5D0 002DE450 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
-    /* 1DE5D4 002DE454 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1DE5D0 002DE450 00F78424 */   addiu     $a0, $a0, %lo(gString)
+    /* 1DE5D4 002DE454 7000043C */  lui        $a0, %hi(gString)
     /* 1DE5D8 002DE458 6A00053C */  lui        $a1, %hi(D_0069FE20)
-    /* 1DE5DC 002DE45C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1DE5DC 002DE45C 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1DE5E0 002DE460 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1DE5E4 002DE464 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1DE5E8 002DE468 6A00113C */  lui        $s1, %hi(D_0069FE20)

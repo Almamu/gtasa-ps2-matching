@@ -10,9 +10,9 @@
 nonmatching func_004D6940, 0x220
 
 glabel func_004D6940
-    /* 3D6AC0 004D6940 8600053C */  lui        $a1, %hi(D_00858370)
+    /* 3D6AC0 004D6940 8600053C */  lui        $a1, %hi(m_aConversations__14CConversations)
     /* 3D6AC4 004D6944 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3D6AC8 004D6948 7083A524 */  addiu      $a1, $a1, %lo(D_00858370)
+    /* 3D6AC8 004D6948 7083A524 */  addiu      $a1, $a1, %lo(m_aConversations__14CConversations)
     /* 3D6ACC 004D694C FFFF0424 */  addiu      $a0, $zero, -0x1
   .L004D6950:
     /* 3D6AD0 004D6950 0000A4AC */  sw         $a0, 0x0($a1)
@@ -54,9 +54,9 @@ glabel func_004D6940
     /* 3D6B60 004D69E0 B400A0AC */  sw         $zero, 0xB4($a1)
     /* 3D6B64 004D69E4 DAFF6014 */  bnez       $v1, .L004D6950
     /* 3D6B68 004D69E8 C400A524 */   addiu     $a1, $a1, 0xC4
-    /* 3D6B6C 004D69EC 8500053C */  lui        $a1, %hi(D_00857CB0)
+    /* 3D6B6C 004D69EC 8500053C */  lui        $a1, %hi(m_aNodes__14CConversations)
     /* 3D6B70 004D69F0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 3D6B74 004D69F4 B07CA524 */  addiu      $a1, $a1, %lo(D_00857CB0)
+    /* 3D6B74 004D69F4 B07CA524 */  addiu      $a1, $a1, %lo(m_aNodes__14CConversations)
     /* 3D6B78 004D69F8 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 3D6B7C 004D69FC 00000000 */  nop
   .L004D6A00:
@@ -113,9 +113,9 @@ glabel func_004D6940
     /* 3D6C48 004D6AC8 CDFF6014 */  bnez       $v1, .L004D6A00
     /* 3D6C4C 004D6ACC C000A524 */   addiu     $a1, $a1, 0xC0
     /* 3D6C50 004D6AD0 40180400 */  sll        $v1, $a0, 1
-    /* 3D6C54 004D6AD4 8500053C */  lui        $a1, %hi(D_00857CB0)
+    /* 3D6C54 004D6AD4 8500053C */  lui        $a1, %hi(m_aNodes__14CConversations)
     /* 3D6C58 004D6AD8 21186400 */  addu       $v1, $v1, $a0
-    /* 3D6C5C 004D6ADC B07CA524 */  addiu      $a1, $a1, %lo(D_00857CB0)
+    /* 3D6C5C 004D6ADC B07CA524 */  addiu      $a1, $a1, %lo(m_aNodes__14CConversations)
     /* 3D6C60 004D6AE0 C0500300 */  sll        $t2, $v1, 3
     /* 3D6C64 004D6AE4 8500043C */  lui        $a0, %hi(D_00857CBA)
     /* 3D6C68 004D6AE8 8500033C */  lui        $v1, %hi(D_00857CB8)
@@ -145,7 +145,7 @@ glabel func_004D6940
     /* 3D6CC8 004D6B48 1800A0AC */  sw         $zero, 0x18($a1)
     /* 3D6CCC 004D6B4C 180080AC */  sw         $zero, 0x18($a0)
     /* 3D6CD0 004D6B50 180060AC */  sw         $zero, 0x18($v1)
-    /* 3D6CD4 004D6B54 7C1480A3 */  sb         $zero, %gp_rel(D_0066C66C)($gp)
+    /* 3D6CD4 004D6B54 7C1480A3 */  sb         $zero, %gp_rel(m_bSettingUpConversation__14CConversations)($gp)
     /* 3D6CD8 004D6B58 0800E003 */  jr         $ra
-    /* 3D6CDC 004D6B5C 881480AF */   sw        $zero, %gp_rel(D_0066C678)($gp)
+    /* 3D6CDC 004D6B5C 881480AF */   sw        $zero, %gp_rel(m_AwkwardSayStatus__14CConversations)($gp)
 endlabel func_004D6940

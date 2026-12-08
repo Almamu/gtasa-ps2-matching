@@ -17,7 +17,7 @@ glabel func_005088F0
     /* 408A80 00508900 2000B27F */  sq         $s2, 0x20($sp)
     /* 408A84 00508904 1000B17F */  sq         $s1, 0x10($sp)
     /* 408A88 00508908 0000B07F */  sq         $s0, 0x0($sp)
-    /* 408A8C 0050890C BCD3828F */  lw         $v0, %gp_rel(D_006685AC)($gp)
+    /* 408A8C 0050890C BCD3828F */  lw         $v0, %gp_rel(ms_specularMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 408A90 00508910 2D808000 */  daddu      $s0, $a0, $zero
     /* 408A94 00508914 2190C200 */  addu       $s2, $a2, $v0
     /* 408A98 00508918 CEDE0C0C */  jal        RwStreamRead

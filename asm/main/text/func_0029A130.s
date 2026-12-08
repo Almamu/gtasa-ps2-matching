@@ -445,7 +445,7 @@ glabel func_0029A130
     /* 19A8D0 0029A750 2D900000 */  daddu      $s2, $zero, $zero
     /* 19A8D4 0029A754 00000000 */  nop
   jlabel .L0029A758
-    /* 19A8D8 0029A758 808D0A0C */  jal        func_002A3600
+    /* 19A8D8 0029A758 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 19A8DC 0029A75C 00000000 */   nop
     /* 19A8E0 0029A760 1D004010 */  beqz       $v0, .L0029A7D8
     /* 19A8E4 0029A764 00000000 */   nop

@@ -39,8 +39,8 @@ glabel func_002B4620
     /* 1B4804 002B4684 21204400 */  addu       $a0, $v0, $a0
     /* 1B4808 002B4688 2D284002 */  daddu      $a1, $s2, $zero
     /* 1B480C 002B468C 0000908C */  lw         $s0, 0x0($a0)
-    /* 1B4810 002B4690 6900023C */  lui        $v0, %hi(D_0068ACF0)
-    /* 1B4814 002B4694 F0AC4224 */  addiu      $v0, $v0, %lo(D_0068ACF0)
+    /* 1B4810 002B4690 6900023C */  lui        $v0, %hi(mod_HandlingManager)
+    /* 1B4814 002B4694 F0AC4224 */  addiu      $v0, $v0, %lo(mod_HandlingManager)
     /* 1B4818 002B4698 D00523AE */  sw         $v1, 0x5D0($s1)
     /* 1B481C 002B469C CC0523AE */  sw         $v1, 0x5CC($s1)
     /* 1B4820 002B46A0 4A000692 */  lbu        $a2, 0x4A($s0)

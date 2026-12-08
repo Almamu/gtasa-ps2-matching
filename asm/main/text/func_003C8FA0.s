@@ -14,7 +14,7 @@ glabel func_003C8FA0
     /* 2C9124 003C8FA4 02000524 */  addiu      $a1, $zero, 0x2
     /* 2C9128 003C8FA8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2C912C 003C8FAC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2C9130 003C8FB0 6844040C */  jal        func_001111A0
+    /* 2C9130 003C8FB0 6844040C */  jal        SetFilterModeOnAtomicsTextures__FP8RpAtomic19RwTextureFilterMode
     /* 2C9134 003C8FB4 2D808000 */   daddu     $s0, $a0, $zero
     /* 2C9138 003C8FB8 8801140C */  jal        func_00500620
     /* 2C913C 003C8FBC 2D200002 */   daddu     $a0, $s0, $zero

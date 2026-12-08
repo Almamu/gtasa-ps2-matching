@@ -22,7 +22,7 @@ glabel func_0033D7F0
     /* 23D994 0033D814 49000010 */  b          .L0033D93C
     /* 23D998 0033D818 2D100000 */   daddu     $v0, $zero, $zero
   .L0033D81C:
-    /* 23D99C 0033D81C E21A0D0C */  jal        func_00346B88
+    /* 23D99C 0033D81C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 23D9A0 0033D820 2D200002 */   daddu     $a0, $s0, $zero
     /* 23D9A4 0033D824 680020C6 */  lwc1       $f0, 0x68($s1)
     /* 23D9A8 0033D828 8200043C */  lui        $a0, %hi(D_008250B0)

@@ -117,7 +117,7 @@ glabel func_001C50A0
     /* C53A4 001C5224 6400B5E7 */  swc1       $f21, 0x64($sp)
     /* C53A8 001C5228 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* C53AC 001C522C 6800B4E7 */   swc1      $f20, 0x68($sp)
-    /* C53B0 001C5230 CC45070C */  jal        func_001D1730
+    /* C53B0 001C5230 CC45070C */  jal        JoinCarWithRoadAccordingToMission__8CCarCtrlFP8CVehicle
     /* C53B4 001C5234 2D202002 */   daddu     $a0, $s1, $zero
   .L001C5238:
     /* C53B8 001C5238 C30320A2 */  sb         $zero, 0x3C3($s1)

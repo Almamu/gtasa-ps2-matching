@@ -1385,10 +1385,10 @@ glabel func_00559E50
     /* 45B480 0055B300 00000000 */   nop
     /* 45B484 0055B304 00000000 */  nop
   .L0055B308:
-    /* 45B488 0055B308 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 45B488 0055B308 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 45B48C 0055B30C 04004014 */  bnez       $v0, .L0055B320
     /* 45B490 0055B310 00000000 */   nop
-    /* 45B494 0055B314 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 45B494 0055B314 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 45B498 0055B318 19004010 */  beqz       $v0, .L0055B380
     /* 45B49C 0055B31C 00000000 */   nop
   .L0055B320:
@@ -1442,10 +1442,10 @@ glabel func_00559E50
     /* 45B558 0055B3D8 00000000 */   nop
     /* 45B55C 0055B3DC 00000000 */  nop
   .L0055B3E0:
-    /* 45B560 0055B3E0 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 45B560 0055B3E0 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 45B564 0055B3E4 04004014 */  bnez       $v0, .L0055B3F8
     /* 45B568 0055B3E8 00000000 */   nop
-    /* 45B56C 0055B3EC 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 45B56C 0055B3EC 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 45B570 0055B3F0 09004010 */  beqz       $v0, .L0055B418
     /* 45B574 0055B3F4 00000000 */   nop
   .L0055B3F8:

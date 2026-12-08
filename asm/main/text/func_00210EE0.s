@@ -653,11 +653,11 @@ glabel func_00210EE0
     /* 111984 00211804 A40140E6 */  swc1       $f0, 0x1A4($s2)
   .L00211808:
     /* 111988 00211808 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 11198C 0021180C E40A828F */  lw         $v0, %gp_rel(D_0066BCD4)($gp)
+    /* 11198C 0021180C E40A828F */  lw         $v0, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
     /* 111990 00211810 2B084300 */  sltu       $at, $v0, $v1
     /* 111994 00211814 14002010 */  beqz       $at, .L00211868
     /* 111998 00211818 00000000 */   nop
-    /* 11199C 0021181C E80A828F */  lw         $v0, %gp_rel(D_0066BCD8)($gp)
+    /* 11199C 0021181C E80A828F */  lw         $v0, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
     /* 1119A0 00211820 0600412C */  sltiu      $at, $v0, 0x6
     /* 1119A4 00211824 10002010 */  beqz       $at, .L00211868
     /* 1119A8 00211828 6A00043C */   lui       $a0, %hi(TheText)
@@ -670,12 +670,12 @@ glabel func_00210EE0
     /* 1119C4 00211844 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1119C8 00211848 2D380000 */   daddu     $a3, $zero, $zero
     /* 1119CC 0021184C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1119D0 00211850 E80A828F */  lw         $v0, %gp_rel(D_0066BCD8)($gp)
+    /* 1119D0 00211850 E80A828F */  lw         $v0, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
     /* 1119D4 00211854 FF7F6324 */  addiu      $v1, $v1, 0x7FFF
     /* 1119D8 00211858 616A6324 */  addiu      $v1, $v1, 0x6A61
     /* 1119DC 0021185C 01004224 */  addiu      $v0, $v0, 0x1
-    /* 1119E0 00211860 E40A83AF */  sw         $v1, %gp_rel(D_0066BCD4)($gp)
-    /* 1119E4 00211864 E80A82AF */  sw         $v0, %gp_rel(D_0066BCD8)($gp)
+    /* 1119E0 00211860 E40A83AF */  sw         $v1, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
+    /* 1119E4 00211864 E80A82AF */  sw         $v0, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
   .L00211868:
     /* 1119E8 00211868 C000A0AF */  sw         $zero, 0xC0($sp)
     /* 1119EC 0021186C 803F023C */  lui        $v0, (0x3F800000 >> 16)

@@ -32,7 +32,7 @@ glabel func_005927D0
     /* 492998 00592818 00000000 */  nop
     /* 49299C 0059281C FAFF4014 */  bnez       $v0, .L00592808
     /* 4929A0 00592820 00000000 */   nop
-    /* 4929A4 00592824 C04C160C */  jal        func_00593300
+    /* 4929A4 00592824 C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 4929A8 00592828 01000424 */   addiu     $a0, $zero, 0x1
     /* 4929AC 0059282C D41980E7 */  swc1       $f0, %gp_rel(D_0066CBC4)($gp)
   .L00592830:

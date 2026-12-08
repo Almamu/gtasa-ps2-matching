@@ -656,7 +656,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 1832FC 0028317C 02C00046 */  mul.s      $f0, $f24, $f0
     /* 183300 00283180 2D280002 */  daddu      $a1, $s0, $zero
     /* 183304 00283184 0003A627 */  addiu      $a2, $sp, 0x300
-    /* 183308 00283188 C032090C */  jal        func_0024CB00
+    /* 183308 00283188 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 18330C 0028318C 82B50046 */   mul.s     $f22, $f22, $f0
     /* 183310 00283190 4802A7C7 */  lwc1       $f7, 0x248($sp)
     /* 183314 00283194 4040033C */  lui        $v1, (0x40400000 >> 16)

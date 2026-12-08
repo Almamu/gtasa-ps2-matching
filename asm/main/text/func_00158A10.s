@@ -124,7 +124,7 @@ glabel func_00158A10
     /* 58D48 00158BC8 B0010324 */  addiu      $v1, $zero, 0x1B0
     /* 58D4C 00158BCC 46028314 */  bne        $a0, $v1, .L001594E8
     /* 58D50 00158BD0 00000000 */   nop
-    /* 58D54 00158BD4 B40A8393 */  lbu        $v1, %gp_rel(D_0066BCA4)($gp)
+    /* 58D54 00158BD4 B40A8393 */  lbu        $v1, %gp_rel(GameState__10CGameLogic)($gp)
     /* 58D58 00158BD8 43026014 */  bnez       $v1, .L001594E8
     /* 58D5C 00158BDC 00000000 */   nop
     /* 58D60 00158BE0 6804248E */  lw         $a0, 0x468($s1)
@@ -472,7 +472,7 @@ glabel func_00158A10
     /* 59274 001590F4 2C01A3E7 */  swc1       $f3, 0x12C($sp)
     /* 59278 001590F8 2801A2E7 */  swc1       $f2, 0x128($sp)
     /* 5927C 001590FC D401A1E7 */  swc1       $f1, 0x1D4($sp)
-    /* 59280 00159100 C032090C */  jal        func_0024CB00
+    /* 59280 00159100 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 59284 00159104 D001A0E7 */   swc1      $f0, 0x1D0($sp)
     /* 59288 00159108 2001A0C7 */  lwc1       $f0, 0x120($sp)
     /* 5928C 0015910C 1C01A1C7 */  lwc1       $f1, 0x11C($sp)

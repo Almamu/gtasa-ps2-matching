@@ -1,6 +1,6 @@
 #include "FileMgr.h"
 #include <rwcore.h>
-#include <direct.h>
+#include <unistd.h>  // the PC's direct.h: chdir, getcwd
 #include <stdio.h>
 #include <string.h>
 

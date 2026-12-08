@@ -35,7 +35,7 @@ glabel func_004D7DC0
     /* 3D7F98 004D7E18 A4148527 */   addiu     $a1, $gp, %gp_rel(D_0066C694)
     /* 3D7F9C 004D7E1C 00000000 */  nop
   .L004D7E20:
-    /* 3D7FA0 004D7E20 8C14848F */  lw         $a0, %gp_rel(D_0066C67C)($gp)
+    /* 3D7FA0 004D7E20 8C14848F */  lw         $a0, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D7FA4 004D7E24 03000324 */  addiu      $v1, $zero, 0x3
     /* 3D7FA8 004D7E28 2F068310 */  beq        $a0, $v1, .L004D96E8
     /* 3D7FAC 004D7E2C 02000324 */   addiu     $v1, $zero, 0x2
@@ -50,7 +50,7 @@ glabel func_004D7DC0
     /* 3D7FD0 004D7E50 00000000 */   nop
     /* 3D7FD4 004D7E54 00000000 */  nop
   .L004D7E58:
-    /* 3D7FD8 004D7E58 9C14838F */  lw         $v1, %gp_rel(D_0066C68C)($gp)
+    /* 3D7FD8 004D7E58 9C14838F */  lw         $v1, %gp_rel(m_TimeOfLastPlayerConversation__25CPedToPlayerConversations)($gp)
     /* 3D7FDC 004D7E5C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D7FE0 004D7E60 30756324 */  addiu      $v1, $v1, 0x7530
     /* 3D7FE4 004D7E64 2B086400 */  sltu       $at, $v1, $a0
@@ -976,16 +976,16 @@ glabel func_004D7DC0
   jlabel .L004D8BF8
     /* 3D8D78 004D8BF8 35000012 */  beqz       $s0, .L004D8CD0
     /* 3D8D7C 004D8BFC 00000000 */   nop
-    /* 3D8D80 004D8C00 901491AF */  sw         $s1, %gp_rel(D_0066C680)($gp)
+    /* 3D8D80 004D8C00 901491AF */  sw         $s1, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D8D84 004D8C04 01000224 */  addiu      $v0, $zero, 0x1
-    /* 3D8D88 004D8C08 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
-    /* 3D8D8C 004D8C0C 90148527 */  addiu      $a1, $gp, %gp_rel(D_0066C680)
+    /* 3D8D88 004D8C08 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
+    /* 3D8D8C 004D8C0C 90148527 */  addiu      $a1, $gp, %gp_rel(m_pPed__25CPedToPlayerConversations)
     /* 3D8D90 004D8C10 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
-    /* 3D8D94 004D8C14 8C1482AF */   sw        $v0, %gp_rel(D_0066C67C)($gp)
+    /* 3D8D94 004D8C14 8C1482AF */   sw        $v0, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D8D98 004D8C18 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D8D9C 004D8C1C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D8DA0 004D8C20 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3D8DA4 004D8C24 9C1482AF */  sw         $v0, %gp_rel(D_0066C68C)($gp)
+    /* 3D8DA4 004D8C24 9C1482AF */  sw         $v0, %gp_rel(m_TimeOfLastPlayerConversation__25CPedToPlayerConversations)($gp)
     /* 3D8DA8 004D8C28 28B00B0C */  jal        func_002EC0A0
     /* 3D8DAC 004D8C2C 981482AF */   sw        $v0, %gp_rel(D_0066C688)($gp)
     /* 3D8DB0 004D8C30 F4010224 */  addiu      $v0, $zero, 0x1F4
@@ -1058,11 +1058,11 @@ glabel func_004D7DC0
     /* 3D8EB0 004D8D30 00000000 */   nop
     /* 3D8EB4 004D8D34 00000000 */  nop
   .L004D8D38:
-    /* 3D8EB8 004D8D38 9014828F */  lw         $v0, %gp_rel(D_0066C680)($gp)
+    /* 3D8EB8 004D8D38 9014828F */  lw         $v0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D8EBC 004D8D3C 10004014 */  bnez       $v0, .L004D8D80
     /* 3D8EC0 004D8D40 00000000 */   nop
-    /* 3D8EC4 004D8D44 3881150C */  jal        func_005604E0
-    /* 3D8EC8 004D8D48 8C1480AF */   sw        $zero, %gp_rel(D_0066C67C)($gp)
+    /* 3D8EC4 004D8D44 3881150C */  jal        ReleasePlayerConversation__23CAEPedSpeechAudioEntityFv
+    /* 3D8EC8 004D8D48 8C1480AF */   sw        $zero, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D8ECC 004D8D4C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D8ED0 004D8D50 2D288002 */  daddu      $a1, $s4, $zero
     /* 3D8ED4 004D8D54 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
@@ -1083,10 +1083,10 @@ glabel func_004D7DC0
     /* 3D8F0C 004D8D8C 2B084300 */  sltu       $at, $v0, $v1
     /* 3D8F10 004D8D90 29002010 */  beqz       $at, .L004D8E38
     /* 3D8F14 004D8D94 00000000 */   nop
-    /* 3D8F18 004D8D98 3881150C */  jal        func_005604E0
-    /* 3D8F1C 004D8D9C 8C1480AF */   sw        $zero, %gp_rel(D_0066C67C)($gp)
-    /* 3D8F20 004D8DA0 2CB00B0C */  jal        func_002EC0B0
-    /* 3D8F24 004D8DA4 9014848F */   lw        $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D8F18 004D8D98 3881150C */  jal        ReleasePlayerConversation__23CAEPedSpeechAudioEntityFv
+    /* 3D8F1C 004D8D9C 8C1480AF */   sw        $zero, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
+    /* 3D8F20 004D8DA0 2CB00B0C */  jal        EnablePedSpeech__4CPedFv
+    /* 3D8F24 004D8DA4 9014848F */   lw        $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D8F28 004D8DA8 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D8F2C 004D8DAC 2D288002 */  daddu      $a1, $s4, $zero
     /* 3D8F30 004D8DB0 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
@@ -1098,13 +1098,13 @@ glabel func_004D7DC0
     /* 3D8F48 004D8DC8 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
     /* 3D8F4C 004D8DCC FA000624 */   addiu     $a2, $zero, 0xFA
   .L004D8DD0:
-    /* 3D8F50 004D8DD0 9014858F */  lw         $a1, %gp_rel(D_0066C680)($gp)
+    /* 3D8F50 004D8DD0 9014858F */  lw         $a1, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D8F54 004D8DD4 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D8F58 004D8DD8 CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
     /* 3D8F5C 004D8DDC 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3D8F60 004D8DE0 4D024010 */  beqz       $v0, .L004D9718
     /* 3D8F64 004D8DE4 00000000 */   nop
-    /* 3D8F68 004D8DE8 9014858F */  lw         $a1, %gp_rel(D_0066C680)($gp)
+    /* 3D8F68 004D8DE8 9014858F */  lw         $a1, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D8F6C 004D8DEC 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D8F70 004D8DF0 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3D8F74 004D8DF4 F8EB130C */  jal        AbortLookAt__16IKChainManager_cFP4CPedi
@@ -1112,7 +1112,7 @@ glabel func_004D7DC0
     /* 3D8F7C 004D8DFC A0148393 */  lbu        $v1, %gp_rel(D_0066C690)($gp)
     /* 3D8F80 004D8E00 45026010 */  beqz       $v1, .L004D9718
     /* 3D8F84 004D8E04 00000000 */   nop
-    /* 3D8F88 004D8E08 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D8F88 004D8E08 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D8F8C 004D8E0C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3D8F90 004D8E10 00608244 */  mtc1       $v0, $f12
     /* 3D8F94 004D8E14 38000524 */  addiu      $a1, $zero, 0x38
@@ -1127,7 +1127,7 @@ glabel func_004D7DC0
   .L004D8E38:
     /* 3D8FB8 004D8E38 D823090C */  jal        GetPad__4CPadFi
     /* 3D8FBC 004D8E3C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3D8FC0 004D8E40 882D090C */  jal        func_0024B620
+    /* 3D8FC0 004D8E40 882D090C */  jal        ConversationYesJustDown__4CPadFv
     /* 3D8FC4 004D8E44 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D8FC8 004D8E48 39014010 */  beqz       $v0, .L004D9330
     /* 3D8FCC 004D8E4C 00000000 */   nop
@@ -1321,7 +1321,7 @@ glabel func_004D7DC0
     /* 3D928C 004D910C 03000524 */  addiu      $a1, $zero, 0x3
     /* 3D9290 004D9110 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 3D9294 004D9114 2D380000 */   daddu     $a3, $zero, $zero
-    /* 3D9298 004D9118 9014828F */  lw         $v0, %gp_rel(D_0066C680)($gp)
+    /* 3D9298 004D9118 9014828F */  lw         $v0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D929C 004D911C E000A527 */  addiu      $a1, $sp, 0xE0
     /* 3D92A0 004D9120 2D300000 */  daddu      $a2, $zero, $zero
     /* 3D92A4 004D9124 B404428C */  lw         $v0, 0x4B4($v0)
@@ -1332,7 +1332,7 @@ glabel func_004D7DC0
     /* 3D92B8 004D9138 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3D92BC 004D913C 00000000 */  nop
   .L004D9140:
-    /* 3D92C0 004D9140 D065130C */  jal        func_004D9740
+    /* 3D92C0 004D9140 D065130C */  jal        EndConversation__25CPedToPlayerConversationsFv
     /* 3D92C4 004D9144 00000000 */   nop
     /* 3D92C8 004D9148 73010010 */  b          .L004D9718
     /* 3D92CC 004D914C 00000000 */   nop
@@ -1408,7 +1408,7 @@ glabel func_004D7DC0
     /* 3D93D4 004D9254 03000524 */  addiu      $a1, $zero, 0x3
     /* 3D93D8 004D9258 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 3D93DC 004D925C 2D380000 */   daddu     $a3, $zero, $zero
-    /* 3D93E0 004D9260 9014828F */  lw         $v0, %gp_rel(D_0066C680)($gp)
+    /* 3D93E0 004D9260 9014828F */  lw         $v0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D93E4 004D9264 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 3D93E8 004D9268 2D300000 */  daddu      $a2, $zero, $zero
     /* 3D93EC 004D926C B404428C */  lw         $v0, 0x4B4($v0)
@@ -1419,12 +1419,12 @@ glabel func_004D7DC0
     /* 3D9400 004D9280 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3D9404 004D9284 00000000 */  nop
   .L004D9288:
-    /* 3D9408 004D9288 D065130C */  jal        func_004D9740
+    /* 3D9408 004D9288 D065130C */  jal        EndConversation__25CPedToPlayerConversationsFv
     /* 3D940C 004D928C 00000000 */   nop
     /* 3D9410 004D9290 21010010 */  b          .L004D9718
     /* 3D9414 004D9294 00000000 */   nop
   .L004D9298:
-    /* 3D9418 004D9298 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D9418 004D9298 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D941C 004D929C 16000224 */  addiu      $v0, $zero, 0x16
     /* 3D9420 004D92A0 D805848C */  lw         $a0, 0x5D8($a0)
     /* 3D9424 004D92A4 06008210 */  beq        $a0, $v0, .L004D92C0
@@ -1460,7 +1460,7 @@ glabel func_004D7DC0
     /* 3D9494 004D9314 00000000 */  nop
   .L004D9318:
     /* 3D9498 004D9318 03000324 */  addiu      $v1, $zero, 0x3
-    /* 3D949C 004D931C 8C1483AF */  sw         $v1, %gp_rel(D_0066C67C)($gp)
+    /* 3D949C 004D931C 8C1483AF */  sw         $v1, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D94A0 004D9320 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D94A4 004D9324 FC000010 */  b          .L004D9718
     /* 3D94A8 004D9328 981483AF */   sw        $v1, %gp_rel(D_0066C688)($gp)
@@ -1468,7 +1468,7 @@ glabel func_004D7DC0
   .L004D9330:
     /* 3D94B0 004D9330 D823090C */  jal        GetPad__4CPadFi
     /* 3D94B4 004D9334 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3D94B8 004D9338 982D090C */  jal        func_0024B660
+    /* 3D94B8 004D9338 982D090C */  jal        ConversationNoJustDown__4CPadFv
     /* 3D94BC 004D933C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D94C0 004D9340 F5004010 */  beqz       $v0, .L004D9718
     /* 3D94C4 004D9344 00000000 */   nop
@@ -1494,7 +1494,7 @@ glabel func_004D7DC0
     /* 3D9510 004D9390 2D400000 */  daddu      $t0, $zero, $zero
     /* 3D9514 004D9394 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3D9518 004D9398 2D480000 */   daddu     $t1, $zero, $zero
-    /* 3D951C 004D939C D065130C */  jal        func_004D9740
+    /* 3D951C 004D939C D065130C */  jal        EndConversation__25CPedToPlayerConversationsFv
     /* 3D9520 004D93A0 00000000 */   nop
     /* 3D9524 004D93A4 DC000010 */  b          .L004D9718
     /* 3D9528 004D93A8 00000000 */   nop
@@ -1509,13 +1509,13 @@ glabel func_004D7DC0
     /* 3D9548 004D93C8 2D400000 */  daddu      $t0, $zero, $zero
     /* 3D954C 004D93CC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 3D9550 004D93D0 2D480000 */   daddu     $t1, $zero, $zero
-    /* 3D9554 004D93D4 D065130C */  jal        func_004D9740
+    /* 3D9554 004D93D4 D065130C */  jal        EndConversation__25CPedToPlayerConversationsFv
     /* 3D9558 004D93D8 00000000 */   nop
     /* 3D955C 004D93DC CE000010 */  b          .L004D9718
     /* 3D9560 004D93E0 00000000 */   nop
     /* 3D9564 004D93E4 00000000 */  nop
   .L004D93E8:
-    /* 3D9568 004D93E8 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D9568 004D93E8 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D956C 004D93EC 16000224 */  addiu      $v0, $zero, 0x16
     /* 3D9570 004D93F0 D805848C */  lw         $a0, 0x5D8($a0)
     /* 3D9574 004D93F4 06008210 */  beq        $a0, $v0, .L004D9410
@@ -1551,13 +1551,13 @@ glabel func_004D7DC0
     /* 3D95E4 004D9464 00000000 */  nop
   .L004D9468:
     /* 3D95E8 004D9468 02000324 */  addiu      $v1, $zero, 0x2
-    /* 3D95EC 004D946C 8C1483AF */  sw         $v1, %gp_rel(D_0066C67C)($gp)
+    /* 3D95EC 004D946C 8C1483AF */  sw         $v1, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D95F0 004D9470 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D95F4 004D9474 A8000010 */  b          .L004D9718
     /* 3D95F8 004D9478 981483AF */   sw        $v1, %gp_rel(D_0066C688)($gp)
     /* 3D95FC 004D947C 00000000 */  nop
   .L004D9480:
-    /* 3D9600 004D9480 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D9600 004D9480 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D9604 004D9484 16000224 */  addiu      $v0, $zero, 0x16
     /* 3D9608 004D9488 D805848C */  lw         $a0, 0x5D8($a0)
     /* 3D960C 004D948C 06008210 */  beq        $a0, $v0, .L004D94A8
@@ -1592,7 +1592,7 @@ glabel func_004D7DC0
     /* 3D9678 004D94F8 2D480000 */   daddu     $t1, $zero, $zero
     /* 3D967C 004D94FC 00000000 */  nop
   .L004D9500:
-    /* 3D9680 004D9500 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D9680 004D9500 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D9684 004D9504 08000324 */  addiu      $v1, $zero, 0x8
     /* 3D9688 004D9508 D805848C */  lw         $a0, 0x5D8($a0)
     /* 3D968C 004D950C 46008310 */  beq        $a0, $v1, .L004D9628
@@ -1659,7 +1659,7 @@ glabel func_004D7DC0
     /* 3D9774 004D95F4 03000524 */  addiu      $a1, $zero, 0x3
     /* 3D9778 004D95F8 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 3D977C 004D95FC 2D380000 */   daddu     $a3, $zero, $zero
-    /* 3D9780 004D9600 9014828F */  lw         $v0, %gp_rel(D_0066C680)($gp)
+    /* 3D9780 004D9600 9014828F */  lw         $v0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D9784 004D9604 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 3D9788 004D9608 2D300000 */  daddu      $a2, $zero, $zero
     /* 3D978C 004D960C B404428C */  lw         $v0, 0x4B4($v0)
@@ -1671,17 +1671,17 @@ glabel func_004D7DC0
     /* 3D97A4 004D9624 00000000 */  nop
   .L004D9628:
     /* 3D97A8 004D9628 03000324 */  addiu      $v1, $zero, 0x3
-    /* 3D97AC 004D962C 8C1483AF */  sw         $v1, %gp_rel(D_0066C67C)($gp)
+    /* 3D97AC 004D962C 8C1483AF */  sw         $v1, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D97B0 004D9630 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D97B4 004D9634 38000010 */  b          .L004D9718
     /* 3D97B8 004D9638 981483AF */   sw        $v1, %gp_rel(D_0066C688)($gp)
     /* 3D97BC 004D963C 00000000 */  nop
   .L004D9640:
-    /* 3D97C0 004D9640 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D97C0 004D9640 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D97C4 004D9644 10008014 */  bnez       $a0, .L004D9688
     /* 3D97C8 004D9648 00000000 */   nop
-    /* 3D97CC 004D964C 3881150C */  jal        func_005604E0
-    /* 3D97D0 004D9650 8C1480AF */   sw        $zero, %gp_rel(D_0066C67C)($gp)
+    /* 3D97CC 004D964C 3881150C */  jal        ReleasePlayerConversation__23CAEPedSpeechAudioEntityFv
+    /* 3D97D0 004D9650 8C1480AF */   sw        $zero, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D97D4 004D9654 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3D97D8 004D9658 2D288002 */  daddu      $a1, $s4, $zero
     /* 3D97DC 004D965C CCEB130C */  jal        IsLooking__16IKChainManager_cFP4CPed
@@ -1706,7 +1706,7 @@ glabel func_004D7DC0
     /* 3D9824 004D96A4 00000000 */   nop
     /* 3D9828 004D96A8 1B004014 */  bnez       $v0, .L004D9718
     /* 3D982C 004D96AC 00000000 */   nop
-    /* 3D9830 004D96B0 9014848F */  lw         $a0, %gp_rel(D_0066C680)($gp)
+    /* 3D9830 004D96B0 9014848F */  lw         $a0, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D9834 004D96B4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3D9838 004D96B8 00608244 */  mtc1       $v0, $f12
     /* 3D983C 004D96BC 84000524 */  addiu      $a1, $zero, 0x84
@@ -1717,7 +1717,7 @@ glabel func_004D7DC0
     /* 3D9850 004D96D0 2D480000 */   daddu     $t1, $zero, $zero
     /* 3D9854 004D96D4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D9858 004D96D8 03000324 */  addiu      $v1, $zero, 0x3
-    /* 3D985C 004D96DC 8C1483AF */  sw         $v1, %gp_rel(D_0066C67C)($gp)
+    /* 3D985C 004D96DC 8C1483AF */  sw         $v1, %gp_rel(m_State__25CPedToPlayerConversations)($gp)
     /* 3D9860 004D96E0 0D000010 */  b          .L004D9718
     /* 3D9864 004D96E4 981484AF */   sw        $a0, %gp_rel(D_0066C688)($gp)
   .L004D96E8:
@@ -1727,12 +1727,12 @@ glabel func_004D7DC0
     /* 3D9874 004D96F4 2B086400 */  sltu       $at, $v1, $a0
     /* 3D9878 004D96F8 05002014 */  bnez       $at, .L004D9710
     /* 3D987C 004D96FC 00000000 */   nop
-    /* 3D9880 004D9700 9014838F */  lw         $v1, %gp_rel(D_0066C680)($gp)
+    /* 3D9880 004D9700 9014838F */  lw         $v1, %gp_rel(m_pPed__25CPedToPlayerConversations)($gp)
     /* 3D9884 004D9704 04006014 */  bnez       $v1, .L004D9718
     /* 3D9888 004D9708 00000000 */   nop
     /* 3D988C 004D970C 00000000 */  nop
   .L004D9710:
-    /* 3D9890 004D9710 D065130C */  jal        func_004D9740
+    /* 3D9890 004D9710 D065130C */  jal        EndConversation__25CPedToPlayerConversationsFv
     /* 3D9894 004D9714 00000000 */   nop
   .L004D9718:
     /* 3D9898 004D9718 9000BFDF */  ld         $ra, 0x90($sp)

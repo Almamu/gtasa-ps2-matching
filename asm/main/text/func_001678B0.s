@@ -74,12 +74,12 @@ glabel __dt__8CVehicleFv
     /* 67B10 00167990 FE170200 */  dsrl32     $v0, $v0, 31
     /* 67B14 00167994 0B004010 */  beqz       $v0, .L001679C4
     /* 67B18 00167998 00000000 */   nop
-    /* 67B1C 0016799C 7C03848F */  lw         $a0, %gp_rel(D_0066B56C)($gp)
+    /* 67B1C 0016799C 7C03848F */  lw         $a0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
     /* 67B20 001679A0 01000230 */  andi       $v0, $zero, 0x1
     /* 67B24 001679A4 40180200 */  sll        $v1, $v0, 1
     /* 67B28 001679A8 FDFF0224 */  addiu      $v0, $zero, -0x3
     /* 67B2C 001679AC FFFF8424 */  addiu      $a0, $a0, -0x1
-    /* 67B30 001679B0 7C0384AF */  sw         $a0, %gp_rel(D_0066B56C)($gp)
+    /* 67B30 001679B0 7C0384AF */  sw         $a0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
     /* 67B34 001679B4 30044492 */  lbu        $a0, 0x430($s2)
     /* 67B38 001679B8 24108200 */  and        $v0, $a0, $v0
     /* 67B3C 001679BC 25104300 */  or         $v0, $v0, $v1
@@ -90,12 +90,12 @@ glabel __dt__8CVehicleFv
     /* 67B4C 001679CC FE170200 */  dsrl32     $v0, $v0, 31
     /* 67B50 001679D0 0B004010 */  beqz       $v0, .L00167A00
     /* 67B54 001679D4 00000000 */   nop
-    /* 67B58 001679D8 8003848F */  lw         $a0, %gp_rel(D_0066B570)($gp)
+    /* 67B58 001679D8 8003848F */  lw         $a0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* 67B5C 001679DC 01000230 */  andi       $v0, $zero, 0x1
     /* 67B60 001679E0 80180200 */  sll        $v1, $v0, 2
     /* 67B64 001679E4 FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 67B68 001679E8 FFFF8424 */  addiu      $a0, $a0, -0x1
-    /* 67B6C 001679EC 800384AF */  sw         $a0, %gp_rel(D_0066B570)($gp)
+    /* 67B6C 001679EC 800384AF */  sw         $a0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* 67B70 001679F0 30044492 */  lbu        $a0, 0x430($s2)
     /* 67B74 001679F4 24108200 */  and        $v0, $a0, $v0
     /* 67B78 001679F8 25104300 */  or         $v0, $v0, $v1
@@ -189,7 +189,7 @@ glabel __dt__8CVehicleFv
   .L00167B34:
     /* 67CB4 00167B34 2D204002 */  daddu      $a0, $s2, $zero
   .L00167B38:
-    /* 67CB8 00167B38 BC2E090C */  jal        func_0024BAF0
+    /* 67CB8 00167B38 BC2E090C */  jal        __dt__9CPhysicalFv
     /* 67CBC 00167B3C 2D280000 */   daddu     $a1, $zero, $zero
     /* 67CC0 00167B40 3C141100 */  dsll32     $v0, $s1, 16
     /* 67CC4 00167B44 3F140200 */  dsra32     $v0, $v0, 16

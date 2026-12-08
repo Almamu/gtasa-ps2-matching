@@ -125,8 +125,7 @@ private:
     static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__);
     static RxPipeline *CreateCustomD3D9ObjPipe();
     static void CustomPipeRenderCB(RwResEntry *repEntry, void *object, RwUInt8 type, RwUInt32 flags);
-    static RwBool CustomPipeInstanceCB(void *object, RwResEntry *resEntry,
-                                       RxD3D9AllInOneInstanceCallBack instanceCallback);
+    // (the PC's CustomPipeInstanceCB, a Direct3D 9 instance callback, is gone: Direct3D only)
 public:
     CCustomCarEnvMapPipeline();
     ~CCustomCarEnvMapPipeline();

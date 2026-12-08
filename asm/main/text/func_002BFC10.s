@@ -33,14 +33,14 @@ glabel AddImageToList__10CStreamingFPCcb
     /* 1BFDDC 002BFC5C 2D286002 */  daddu      $a1, $s3, $zero
     /* 1BFDE0 002BFC60 E845150C */  jal        strcpy
     /* 1BFDE4 002BFC64 21205000 */   addu      $a0, $v0, $s0
-    /* 1BFDE8 002BFC68 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1BFDE8 002BFC68 7000043C */  lui        $a0, %hi(gString)
     /* 1BFDEC 002BFC6C 2D286002 */  daddu      $a1, $s3, $zero
     /* 1BFDF0 002BFC70 E448040C */  jal        func_00112390
-    /* 1BFDF4 002BFC74 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
-    /* 1BFDF8 002BFC78 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 1BFDF4 002BFC74 00F78424 */   addiu     $a0, $a0, %lo(gString)
+    /* 1BFDF8 002BFC78 7000053C */  lui        $a1, %hi(gString)
     /* 1BFDFC 002BFC7C 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1BFE00 002BFC80 8448040C */  jal        func_00112210
-    /* 1BFE04 002BFC84 00F7A524 */   addiu     $a1, $a1, %lo(D_006FF700)
+    /* 1BFE04 002BFC84 00F7A524 */   addiu     $a1, $a1, %lo(gString)
     /* 1BFE08 002BFC88 07004010 */  beqz       $v0, .L002BFCA8
     /* 1BFE0C 002BFC8C 00000000 */   nop
     /* 1BFE10 002BFC90 5000A38F */  lw         $v1, 0x50($sp)

@@ -139,7 +139,7 @@ glabel func_001B0D20
     /* B107C 001B0EFC 00000000 */  nop
   .L001B0F00:
     /* B1080 001B0F00 2D202002 */  daddu      $a0, $s1, $zero
-    /* B1084 001B0F04 BC2E090C */  jal        func_0024BAF0
+    /* B1084 001B0F04 BC2E090C */  jal        __dt__9CPhysicalFv
     /* B1088 001B0F08 2D280000 */   daddu     $a1, $zero, $zero
     /* B108C 001B0F0C 3C141000 */  dsll32     $v0, $s0, 16
     /* B1090 001B0F10 3F140200 */  dsra32     $v0, $v0, 16

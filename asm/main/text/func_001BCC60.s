@@ -100,7 +100,7 @@ glabel func_001BCC60
     /* BCF20 001BCDA0 F80320E6 */  swc1       $f0, 0x3F8($s1)
     /* BCF24 001BCDA4 080000C6 */  lwc1       $f0, 0x8($s0)
     /* BCF28 001BCDA8 FC0320E6 */  swc1       $f0, 0x3FC($s1)
-    /* BCF2C 001BCDAC B484070C */  jal        func_001E12D0
+    /* BCF2C 001BCDAC B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* BCF30 001BCDB0 C20322A2 */   sb        $v0, 0x3C2($s1)
     /* BCF34 001BCDB4 00000000 */  nop
   .L001BCDB8:

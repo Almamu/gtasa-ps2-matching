@@ -28,10 +28,10 @@ glabel func_004FFC08
     /* 3FFDC4 004FFC44 B6F4130C */  jal        func_004FD2D8
     /* 3FFDC8 004FFC48 441582AF */   sw        $v0, %gp_rel(D_0066C734)($gp)
     /* 3FFDCC 004FFC4C 6200043C */  lui        $a0, %hi(D_006272B8)
-    /* 3FFDD0 004FFC50 6C020F0C */  jal        func_003C09B0
+    /* 3FFDD0 004FFC50 6C020F0C */  jal        RtAnimRegisterInterpolationScheme
     /* 3FFDD4 004FFC54 B8728424 */   addiu     $a0, $a0, %lo(D_006272B8)
     /* 3FFDD8 004FFC58 6200043C */  lui        $a0, %hi(D_006272E8)
-    /* 3FFDDC 004FFC5C 6C020F0C */  jal        func_003C09B0
+    /* 3FFDDC 004FFC5C 6C020F0C */  jal        RtAnimRegisterInterpolationScheme
     /* 3FFDE0 004FFC60 E8728424 */   addiu     $a0, $a0, %lo(D_006272E8)
     /* 3FFDE4 004FFC64 84D3838F */  lw         $v1, %gp_rel(D_00668574)($gp)
     /* 3FFDE8 004FFC68 2D100002 */  daddu      $v0, $s0, $zero

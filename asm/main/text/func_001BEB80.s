@@ -394,23 +394,23 @@ glabel func_001BEB80
     /* BF2B0 001BF130 18002292 */  lbu        $v0, 0x18($s1)
     /* BF2B4 001BF134 0F005E30 */  andi       $fp, $v0, 0xF
     /* BF2B8 001BF138 D240150C */  jal        rand
-    /* BF2BC 001BF13C B0039EAF */   sw        $fp, %gp_rel(D_0066B5A0)($gp)
-    /* BF2C0 001BF140 B003838F */  lw         $v1, %gp_rel(D_0066B5A0)($gp)
+    /* BF2BC 001BF13C B0039EAF */   sw        $fp, %gp_rel(SequenceElements)($gp)
+    /* BF2C0 001BF140 B003838F */  lw         $v1, %gp_rel(SequenceElements)($gp)
     /* BF2C4 001BF144 1A004300 */  div        $zero, $v0, $v1
     /* BF2C8 001BF148 00000000 */  nop
     /* BF2CC 001BF14C 00000000 */  nop
     /* BF2D0 001BF150 10100000 */  mfhi       $v0
     /* BF2D4 001BF154 D240150C */  jal        rand
-    /* BF2D8 001BF158 B40382AF */   sw        $v0, %gp_rel(D_0066B5A4)($gp)
+    /* BF2D8 001BF158 B40382AF */   sw        $v0, %gp_rel(SequenceRandomOffset)($gp)
     /* BF2DC 001BF15C 10004230 */  andi       $v0, $v0, 0x10
     /* BF2E0 001BF160 05004010 */  beqz       $v0, .L001BF178
     /* BF2E4 001BF164 00000000 */   nop
     /* BF2E8 001BF168 01000224 */  addiu      $v0, $zero, 0x1
     /* BF2EC 001BF16C 04000010 */  b          .L001BF180
-    /* BF2F0 001BF170 B80382A3 */   sb        $v0, %gp_rel(D_0066B5A8)($gp)
+    /* BF2F0 001BF170 B80382A3 */   sb        $v0, %gp_rel(bSequenceOtherWay)($gp)
     /* BF2F4 001BF174 00000000 */  nop
   .L001BF178:
-    /* BF2F8 001BF178 B80380A3 */  sb         $zero, %gp_rel(D_0066B5A8)($gp)
+    /* BF2F8 001BF178 B80380A3 */  sb         $zero, %gp_rel(bSequenceOtherWay)($gp)
     /* BF2FC 001BF17C 00000000 */  nop
   .L001BF180:
     /* BF300 001BF180 6A000A3C */  lui        $t2, %hi(D_006A6CC4)
@@ -426,11 +426,11 @@ glabel func_001BEB80
     /* BF328 001BF1A8 846AE724 */   addiu     $a3, $a3, %lo(D_006A6A84)
     /* BF32C 001BF1AC 00000000 */  nop
   .L001BF1B0:
-    /* BF330 001BF1B0 B8038293 */  lbu        $v0, %gp_rel(D_0066B5A8)($gp)
+    /* BF330 001BF1B0 B8038293 */  lbu        $v0, %gp_rel(bSequenceOtherWay)($gp)
     /* BF334 001BF1B4 0A004010 */  beqz       $v0, .L001BF1E0
     /* BF338 001BF1B8 00000000 */   nop
-    /* BF33C 001BF1BC B403838F */  lw         $v1, %gp_rel(D_0066B5A4)($gp)
-    /* BF340 001BF1C0 B003828F */  lw         $v0, %gp_rel(D_0066B5A0)($gp)
+    /* BF33C 001BF1BC B403838F */  lw         $v1, %gp_rel(SequenceRandomOffset)($gp)
+    /* BF340 001BF1C0 B003828F */  lw         $v0, %gp_rel(SequenceElements)($gp)
     /* BF344 001BF1C4 21186E00 */  addu       $v1, $v1, $t6
     /* BF348 001BF1C8 1A006200 */  div        $zero, $v1, $v0
     /* BF34C 001BF1CC 00000000 */  nop
@@ -439,8 +439,8 @@ glabel func_001BEB80
     /* BF358 001BF1D8 09000010 */  b          .L001BF200
     /* BF35C 001BF1DC 00000000 */   nop
   .L001BF1E0:
-    /* BF360 001BF1E0 B403828F */  lw         $v0, %gp_rel(D_0066B5A4)($gp)
-    /* BF364 001BF1E4 B003838F */  lw         $v1, %gp_rel(D_0066B5A0)($gp)
+    /* BF360 001BF1E0 B403828F */  lw         $v0, %gp_rel(SequenceRandomOffset)($gp)
+    /* BF364 001BF1E4 B003838F */  lw         $v1, %gp_rel(SequenceElements)($gp)
     /* BF368 001BF1E8 23104E00 */  subu       $v0, $v0, $t6
     /* BF36C 001BF1EC 21106200 */  addu       $v0, $v1, $v0
     /* BF370 001BF1F0 1A004300 */  div        $zero, $v0, $v1
@@ -1587,11 +1587,11 @@ glabel func_001BEB80
   .L001C02D8:
     /* C0458 001C02D8 02004996 */  lhu        $t1, 0x2($s2)
     /* C045C 001C02DC 00004896 */  lhu        $t0, 0x0($s2)
-    /* C0460 001C02E0 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* C0460 001C02E0 7000043C */  lui        $a0, %hi(gString)
     /* C0464 001C02E4 02006796 */  lhu        $a3, 0x2($s3)
     /* C0468 001C02E8 6000053C */  lui        $a1, %hi(D_005F91C0)
     /* C046C 001C02EC 00006696 */  lhu        $a2, 0x0($s3)
-    /* C0470 001C02F0 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* C0470 001C02F0 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* C0474 001C02F4 0444150C */  jal        sprintf
     /* C0478 001C02F8 C091A524 */   addiu     $a1, $a1, %lo(D_005F91C0)
     /* C047C 001C02FC 5C000010 */  b          .L001C0470

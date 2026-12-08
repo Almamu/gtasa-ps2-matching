@@ -17,7 +17,7 @@ glabel func_00242C80
     /* 142E10 00242C90 1000B17F */  sq         $s1, 0x10($sp)
     /* 142E14 00242C94 E851220C */  jal        func_8947A0
     /* 142E18 00242C98 0000B07F */   sq        $s0, 0x0($sp)
-    /* 142E1C 00242C9C D0800A0C */  jal        func_002A0340
+    /* 142E1C 00242C9C D0800A0C */  jal        InitAtStartOfGame__10CGameLogicFv
     /* 142E20 00242CA0 00000000 */   nop
     /* 142E24 00242CA4 CC77140C */  jal        InitAtStartOfGame__9CGangWarsFv
     /* 142E28 00242CA8 00000000 */   nop
@@ -47,13 +47,13 @@ glabel func_00242C80
     /* 142E84 00242D04 00000000 */   nop
     /* 142E88 00242D08 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* 142E8C 00242D0C 00000000 */   nop
-    /* 142E90 00242D10 804C140C */  jal        func_00513200
+    /* 142E90 00242D10 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
     /* 142E94 00242D14 00000000 */   nop
     /* 142E98 00242D18 88A30A0C */  jal        func_002A8E20
     /* 142E9C 00242D1C 880980A3 */   sb        $zero, %gp_rel(D_0066BB78)($gp)
     /* 142EA0 00242D20 D49E090C */  jal        Initialise__6CRadarFv
     /* 142EA4 00242D24 00000000 */   nop
-    /* 142EA8 00242D28 F4F9060C */  jal        func_001BE7D0
+    /* 142EA8 00242D28 F4F9060C */  jal        ReInit__8CCarCtrlFv
     /* 142EAC 00242D2C 00000000 */   nop
     /* 142EB0 00242D30 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 142EB4 00242D34 D094070C */  jal        ReInit__9CPathFindFv
@@ -91,7 +91,7 @@ glabel func_00242C80
     /* 142F30 00242DB0 13000424 */  addiu      $a0, $zero, 0x13
     /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(D_0066B990)($gp)
     /* 142F38 00242DB8 9C05040C */  jal        func_00101670
-    /* 142F3C 00242DBC 9C0780A3 */   sb        $zero, %gp_rel(D_0066B98C)($gp)
+    /* 142F3C 00242DBC 9C0780A3 */   sb        $zero, %gp_rel(gbLARiots)($gp)
     /* 142F40 00242DC0 B4E2070C */  jal        func_001F8AD0
     /* 142F44 00242DC4 00000000 */   nop
     /* 142F48 00242DC8 8900053C */  lui        $a1, %hi(_overlay_load)
@@ -104,7 +104,7 @@ glabel func_00242C80
     /* 142F64 00242DE4 00000000 */   nop
     /* 142F68 00242DE8 B005040C */  jal        func_001016C0
     /* 142F6C 00242DEC 00000000 */   nop
-    /* 142F70 00242DF0 2CED090C */  jal        func_0027B4B0
+    /* 142F70 00242DF0 2CED090C */  jal        Initialise__6CTimerFv
     /* 142F74 00242DF4 00000000 */   nop
     /* 142F78 00242DF8 30B3080C */  jal        Initialise__6CClockFUi
     /* 142F7C 00242DFC E8030424 */   addiu     $a0, $zero, 0x3E8
@@ -171,13 +171,13 @@ glabel func_00242C80
     /* 14306C 00242EEC 2D200000 */   daddu     $a0, $zero, $zero
     /* 143070 00242EF0 01000524 */  addiu      $a1, $zero, 0x1
     /* 143074 00242EF4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 143078 00242EF8 A81D090C */  jal        func_002476A0
+    /* 143078 00242EF8 A81D090C */  jal        Clear__4CPadFbb
     /* 14307C 00242EFC 2D30A000 */   daddu     $a2, $a1, $zero
     /* 143080 00242F00 D823090C */  jal        GetPad__4CPadFi
     /* 143084 00242F04 01000424 */   addiu     $a0, $zero, 0x1
     /* 143088 00242F08 01000524 */  addiu      $a1, $zero, 0x1
     /* 14308C 00242F0C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 143090 00242F10 A81D090C */  jal        func_002476A0
+    /* 143090 00242F10 A81D090C */  jal        Clear__4CPadFbb
     /* 143094 00242F14 2D30A000 */   daddu     $a2, $a1, $zero
     /* 143098 00242F18 2000BFDF */  ld         $ra, 0x20($sp)
     /* 14309C 00242F1C 1000B17B */  lq         $s1, 0x10($sp)

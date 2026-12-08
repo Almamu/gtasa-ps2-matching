@@ -748,7 +748,7 @@ glabel func_00301F50
     /* 202C10 00302A90 5001A2A3 */  sb         $v0, 0x150($sp)
     /* 202C14 00302A94 00000000 */  nop
   .L00302A98:
-    /* 202C18 00302A98 A82D090C */  jal        func_0024B6A0
+    /* 202C18 00302A98 A82D090C */  jal        LittleTest__Fv
     /* 202C1C 00302A9C 00000000 */   nop
     /* 202C20 00302AA0 8200043C */  lui        $a0, %hi(D_0081BFF0)
     /* 202C24 00302AA4 0C000524 */  addiu      $a1, $zero, 0xC

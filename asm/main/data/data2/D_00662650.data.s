@@ -10,15 +10,15 @@ dlabel __vt__11CHandObject
     /* 5627D0 00662650 00000000 */ .word 0x00000000
     /* 5627D4 00662654 00000000 */ .word 0x00000000
     /* 5627D8 00662658 60E03F00 */ .word func_003FE060
-    /* 5627DC 0066265C F0BB2400 */ .word func_0024BBF0
+    /* 5627DC 0066265C F0BB2400 */ .word Add__9CPhysicalFv
     /* 5627E0 00662660 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 5627E4 00662664 A0BE2400 */ .word func_0024BEA0
+    /* 5627E4 00662664 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 5627E8 00662668 803B1B00 */ .word func_001B3B80
     /* 5627EC 0066266C 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 5627F0 00662670 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 5627F4 00662674 B0171B00 */ .word func_001B17B0
     /* 5627F8 00662678 B0ED2200 */ .word DeleteRwObject__7CEntityFv
-    /* 5627FC 0066267C 70BB2400 */ .word func_0024BB70
+    /* 5627FC 0066267C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 562800 00662680 F09A4D00 */ .word func_004D9AF0
     /* 562804 00662684 40E52400 */ .word func_0024E540
     /* 562808 00662688 E0F52400 */ .word func_0024F5E0
@@ -31,7 +31,7 @@ dlabel __vt__11CHandObject
     /* 562824 006626A4 D0032700 */ .word func_002703D0
     /* 562828 006626A8 70042700 */ .word func_00270470
     /* 56282C 006626AC 60FB1800 */ .word func_0018FB60
-    /* 562830 006626B0 20D62500 */ .word func_0025D620
+    /* 562830 006626B0 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 562834 006626B4 00000000 */ .word 0x00000000
     /* 562838 006626B8 00000000 */ .word 0x00000000
     /* 56283C 006626BC 00000000 */ .word 0x00000000

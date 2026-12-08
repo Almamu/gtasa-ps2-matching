@@ -10,7 +10,7 @@
 nonmatching func_001DD360, 0x8
 
 glabel func_001DD360
-    /* DD4E0 001DD360 846D0708 */  j          func_001DB610
+    /* DD4E0 001DD360 846D0708 */  j          FlyAIPlaneInCertainDirection__8CCarCtrlFP6CPlane
     /* DD4E4 001DD364 00000000 */   nop
 endlabel func_001DD360
     /* DD4E8 001DD368 00000000 */  nop

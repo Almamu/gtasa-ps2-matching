@@ -27,7 +27,7 @@ glabel func_0028D4C0
     /* 18D674 0028D4F4 2D280002 */  daddu      $a1, $s0, $zero
     /* 18D678 0028D4F8 342B0A0C */  jal        SetClump__15CClumpModelInfoFP7RpClump
     /* 18D67C 0028D4FC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18D680 0028D500 EC370A0C */  jal        func_0028DFB0
+    /* 18D680 0028D500 EC370A0C */  jal        SetAtomicRenderCallbacks__17CVehicleModelInfoFv
     /* 18D684 0028D504 2D202002 */   daddu     $a0, $s1, $zero
     /* 18D688 0028D508 3C00238E */  lw         $v1, 0x3C($s1)
     /* 18D68C 0028D50C 6000023C */  lui        $v0, %hi(D_005FE190)
@@ -45,7 +45,7 @@ glabel func_0028D4C0
     /* 18D6BC 0028D53C 2D202002 */   daddu     $a0, $s1, $zero
     /* 18D6C0 0028D540 A83D0A0C */  jal        func_0028F6A0
     /* 18D6C4 0028D544 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18D6C8 0028D548 F03E0A0C */  jal        func_0028FBC0
+    /* 18D6C8 0028D548 F03E0A0C */  jal        SetCarCustomPlate__17CVehicleModelInfoFv
     /* 18D6CC 0028D54C 2D202002 */   daddu     $a0, $s1, $zero
     /* 18D6D0 0028D550 2000BFDF */  ld         $ra, 0x20($sp)
     /* 18D6D4 0028D554 1000B17B */  lq         $s1, 0x10($sp)

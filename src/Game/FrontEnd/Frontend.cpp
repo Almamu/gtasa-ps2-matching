@@ -127,7 +127,7 @@ CMenuManager::CMenuManager()
     m_fieldec = NULL;
     pControlEdit = NULL;
     m_field1ae8 = false;
-    OS_Language = LANG_ENGLISH;
+    // (the PC's OS_Language = LANG_ENGLISH, a windows.h constant, is gone: the PS2 has no OS language)
     m_PrefsLastUserTrackID = 0;
     m_ControlMethod = 0;
     CCamera::m_bUseMouse3rdPerson = true;
@@ -175,7 +175,7 @@ void CMenuManager::Initialise()
     m_field15f = 0;
     if (m_field1ade)
     {
-        RwD3D9ChangeMultiSamplingLevels(m_PrefsAntiAliasing);
+        // (the PC's RwD3D9ChangeMultiSamplingLevels is gone: Direct3D only)
         CSettings__SetCurrentVideoMode(m_PrefsResolution);
         m_field1ade = false;
     }

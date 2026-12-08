@@ -2320,14 +2320,14 @@ glabel func_00260580
     /* 1627E4 00262664 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1627E8 00262668 E071080C */  jal        func_0021C780
     /* 1627EC 0026266C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
-    /* 1627F0 00262670 5CEE090C */  jal        func_0027B970
+    /* 1627F0 00262670 5CEE090C */  jal        Stop__6CTimerFv
     /* 1627F4 00262674 00000000 */   nop
     /* 1627F8 00262678 2D200000 */  daddu      $a0, $zero, $zero
     /* 1627FC 0026267C 40CC090C */  jal        RequestObjectsInFrustum__9CRendererFP11RwMatrixTagi
     /* 162800 00262680 2D280000 */   daddu     $a1, $zero, $zero
     /* 162804 00262684 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 162808 00262688 2D200000 */   daddu     $a0, $zero, $zero
-    /* 16280C 0026268C 50ED090C */  jal        func_0027B540
+    /* 16280C 0026268C 50ED090C */  jal        Update__6CTimerFv
     /* 162810 00262690 00000000 */   nop
     /* 162814 00262694 00000000 */  nop
   .L00262698:

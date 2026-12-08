@@ -70,7 +70,7 @@ glabel func_0047BD70
   .L0047BE48:
     /* 37BFC8 0047BE48 09008014 */  bnez       $a0, .L0047BE70
     /* 37BFCC 0047BE4C 00000000 */   nop
-    /* 37BFD0 0047BE50 808D0A0C */  jal        func_002A3600
+    /* 37BFD0 0047BE50 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 37BFD4 0047BE54 00000000 */   nop
     /* 37BFD8 0047BE58 39004010 */  beqz       $v0, .L0047BF40
     /* 37BFDC 0047BE5C 2D208002 */   daddu     $a0, $s4, $zero

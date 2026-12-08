@@ -66,7 +66,7 @@ glabel func_00100320
     /* 564 001003E4 08002010 */  beqz       $at, .L00100408
     /* 568 001003E8 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* 56C 001003EC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 570 001003F0 B433040C */  jal        func_0010CED0
+    /* 570 001003F0 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 574 001003F4 D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 578 001003F8 03004010 */  beqz       $v0, .L00100408
     /* 57C 001003FC 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_00100320
   .L00100408:
     /* 588 00100408 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 58C 0010040C 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 590 00100410 B433040C */  jal        func_0010CED0
+    /* 590 00100410 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 594 00100414 2D282002 */   daddu     $a1, $s1, $zero
   .L00100418:
     /* 598 00100418 2D804000 */  daddu      $s0, $v0, $zero
@@ -140,7 +140,7 @@ glabel func_00100320
     /* 66C 001004EC 08002010 */  beqz       $at, .L00100510
     /* 670 001004F0 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* 674 001004F4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 678 001004F8 B433040C */  jal        func_0010CED0
+    /* 678 001004F8 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 67C 001004FC D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 680 00100500 03004010 */  beqz       $v0, .L00100510
     /* 684 00100504 00000000 */   nop
@@ -149,7 +149,7 @@ glabel func_00100320
   .L00100510:
     /* 690 00100510 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 694 00100514 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 698 00100518 B433040C */  jal        func_0010CED0
+    /* 698 00100518 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 69C 0010051C 2D282002 */   daddu     $a1, $s1, $zero
   .L00100520:
     /* 6A0 00100520 2D804000 */  daddu      $s0, $v0, $zero

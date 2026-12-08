@@ -18,8 +18,8 @@ glabel func_002D1900
     /* 1D1A94 002D1914 00000000 */   nop
     /* 1D1A98 002D1918 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D1A9C 002D191C 03000324 */  addiu      $v1, $zero, 0x3
-    /* 1D1AA0 002D1920 B40A83A3 */  sb         $v1, %gp_rel(D_0066BCA4)($gp)
-    /* 1D1AA4 002D1924 B80A82AF */  sw         $v0, %gp_rel(D_0066BCA8)($gp)
+    /* 1D1AA0 002D1920 B40A83A3 */  sb         $v1, %gp_rel(GameState__10CGameLogic)($gp)
+    /* 1D1AA4 002D1924 B80A82AF */  sw         $v0, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
   .L002D1928:
     /* 1D1AA8 002D1928 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D1AAC 002D192C 01000524 */  addiu      $a1, $zero, 0x1

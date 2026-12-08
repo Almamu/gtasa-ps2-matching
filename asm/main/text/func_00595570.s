@@ -346,7 +346,7 @@ glabel func_00595570
   .L00595A18:
     /* 495B98 00595A18 80101000 */  sll        $v0, $s0, 2
     /* 495B9C 00595A1C 21105100 */  addu       $v0, $v0, $s1
-    /* 495BA0 00595A20 4CEE090C */  jal        func_0027B930
+    /* 495BA0 00595A20 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 495BA4 00595A24 5C0054C4 */   lwc1      $f20, 0x5C($v0)
     /* 495BA8 00595A28 04004004 */  bltz       $v0, .L00595A3C
     /* 495BAC 00595A2C 42200200 */   srl       $a0, $v0, 1

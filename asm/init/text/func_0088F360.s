@@ -37,7 +37,7 @@ glabel func_0088F360
   .L0088F3C0:
     /* 1A40 0088F3C0 0000258E */  lw         $a1, 0x0($s1)
     /* 1A44 0088F3C4 0400268E */  lw         $a2, 0x4($s1)
-    /* 1A48 0088F3C8 3CC20A0C */  jal        func_002B08F0
+    /* 1A48 0088F3C8 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1A4C 0088F3CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A50 0088F3D0 01004226 */  addiu      $v0, $s2, 0x1
     /* 1A54 0088F3D4 08003126 */  addiu      $s1, $s1, 0x8

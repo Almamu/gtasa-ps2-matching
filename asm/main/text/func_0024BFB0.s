@@ -26,7 +26,7 @@ glabel func_0024BFB0
     /* 14C164 0024BFE4 01004230 */  andi       $v0, $v0, 0x1
     /* 14C168 0024BFE8 07004010 */  beqz       $v0, .L0024C008
     /* 14C16C 0024BFEC 2DA88000 */   daddu     $s5, $a0, $zero
-    /* 14C170 0024BFF0 84C7080C */  jal        func_00231E10
+    /* 14C170 0024BFF0 84C7080C */  jal        Remove__7CEntityFv
     /* 14C174 0024BFF4 00000000 */   nop
     /* 14C178 0024BFF8 2CC6080C */  jal        Add__7CEntityFv
     /* 14C17C 0024BFFC 2D20A002 */   daddu     $a0, $s5, $zero
@@ -187,7 +187,7 @@ glabel func_0024BFB0
     /* 14C3B4 0024C234 00000000 */  nop
   .L0024C238:
     /* 14C3B8 0024C238 14000424 */  addiu      $a0, $zero, 0x14
-    /* 14C3BC 0024C23C 8CCB080C */  jal        func_00232E30
+    /* 14C3BC 0024C23C 8CCB080C */  jal        __nw__14CEntryInfoNodeFUi
     /* 14C3C0 0024C240 000070AE */   sw        $s0, 0x0($s3)
     /* 14C3C4 0024C244 04004010 */  beqz       $v0, .L0024C258
     /* 14C3C8 0024C248 00000000 */   nop
@@ -269,7 +269,7 @@ glabel func_0024BFB0
     /* 14C4C8 0024C348 0C0062AC */  sw         $v0, 0xC($v1)
     /* 14C4CC 0024C34C 00000000 */  nop
   .L0024C350:
-    /* 14C4D0 0024C350 90CB080C */  jal        func_00232E40
+    /* 14C4D0 0024C350 90CB080C */  jal        __dl__14CEntryInfoNodeFPv
     /* 14C4D4 0024C354 00000000 */   nop
     /* 14C4D8 0024C358 D5FF8016 */  bnez       $s4, .L0024C2B0
     /* 14C4DC 0024C35C 00000000 */   nop

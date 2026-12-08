@@ -1375,7 +1375,7 @@ glabel func_00317150
     /* 218678 003184F8 09004012 */  beqz       $s2, .L00318520
     /* 21867C 003184FC 00000000 */   nop
     /* 218680 00318500 2D204002 */  daddu      $a0, $s2, $zero
-    /* 218684 00318504 A03F090C */  jal        func_0024FE80
+    /* 218684 00318504 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 218688 00318508 2D280002 */   daddu     $a1, $s0, $zero
     /* 21868C 0031850C 0A004010 */  beqz       $v0, .L00318538
     /* 218690 00318510 00000000 */   nop
@@ -1384,7 +1384,7 @@ glabel func_00317150
     /* 21869C 0031851C 00000000 */  nop
   .L00318520:
     /* 2186A0 00318520 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2186A4 00318524 A03F090C */  jal        func_0024FE80
+    /* 2186A4 00318524 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 2186A8 00318528 2D280002 */   daddu     $a1, $s0, $zero
     /* 2186AC 0031852C 02004010 */  beqz       $v0, .L00318538
     /* 2186B0 00318530 00000000 */   nop

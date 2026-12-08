@@ -80,7 +80,7 @@ glabel func_004FFD30
     /* 3FFFA0 004FFE20 25188300 */  or         $v1, $a0, $v1
     /* 3FFFA4 004FFE24 3200C210 */  beq        $a2, $v0, .L004FFEF0
     /* 3FFFA8 004FFE28 440003AE */   sw        $v1, 0x44($s0)
-    /* 3FFFAC 004FFE2C F0098227 */  addiu      $v0, $gp, %gp_rel(D_0066BBE0)
+    /* 3FFFAC 004FFE2C F0098227 */  addiu      $v0, $gp, %gp_rel(ms_lightsOn__17CVehicleModelInfo)
     /* 3FFFB0 004FFE30 21104600 */  addu       $v0, $v0, $a2
     /* 3FFFB4 004FFE34 00004290 */  lbu        $v0, 0x0($v0)
     /* 3FFFB8 004FFE38 2D004010 */  beqz       $v0, .L004FFEF0

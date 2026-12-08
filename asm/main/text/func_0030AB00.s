@@ -202,7 +202,7 @@ glabel ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 20AF38 0030ADB8 04007326 */   addiu     $s3, $s3, 0x4
     /* 20AF3C 0030ADBC 00000000 */  nop
   .L0030ADC0:
-    /* 20AF40 0030ADC0 3082070C */  jal        func_001E08C0
+    /* 20AF40 0030ADC0 3082070C */  jal        RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
     /* 20AF44 0030ADC4 2D20A002 */   daddu     $a0, $s5, $zero
     /* 20AF48 0030ADC8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 20AF4C 0030ADCC 2D20A002 */   daddu     $a0, $s5, $zero

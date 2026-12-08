@@ -103,13 +103,13 @@ glabel func_0088E530
     /* D0C 0088E68C 00012931 */  andi       $t1, $t1, 0x100
     /* D10 0088E690 F3FF2015 */  bnez       $t1, .L0088E660
     /* D14 0088E694 00000000 */   nop
-    /* D18 0088E698 D0800A0C */  jal        func_002A0340
+    /* D18 0088E698 D0800A0C */  jal        InitAtStartOfGame__10CGameLogicFv
     /* D1C 0088E69C 00000000 */   nop
     /* D20 0088E6A0 CC77140C */  jal        InitAtStartOfGame__9CGangWarsFv
     /* D24 0088E6A4 00000000 */   nop
     /* D28 0088E6A8 505A130C */  jal        func_004D6940
     /* D2C 0088E6AC 00000000 */   nop
-    /* D30 0088E6B0 605F130C */  jal        func_004D7D80
+    /* D30 0088E6B0 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* D34 0088E6B4 00000000 */   nop
     /* D38 0088E6B8 6867130C */  jal        func_004D9DA0
     /* D3C 0088E6BC 00000000 */   nop
@@ -183,7 +183,7 @@ glabel func_0088E530
     /* E44 0088E7C4 00000000 */   nop
     /* E48 0088E7C8 9C05040C */  jal        func_00101670
     /* E4C 0088E7CC 14000424 */   addiu     $a0, $zero, 0x14
-    /* E50 0088E7D0 B8F9060C */  jal        func_001BE6E0
+    /* E50 0088E7D0 B8F9060C */  jal        Init__8CCarCtrlFv
     /* E54 0088E7D4 00000000 */   nop
     /* E58 0088E7D8 B005040C */  jal        func_001016C0
     /* E5C 0088E7DC 00000000 */   nop

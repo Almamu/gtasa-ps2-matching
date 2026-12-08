@@ -290,7 +290,7 @@ glabel func_00598970
     /* 498EFC 00598D7C 00608244 */  mtc1       $v0, $f12
     /* 498F00 00598D80 C040023C */  lui        $v0, (0x40C00000 >> 16)
     /* 498F04 00598D84 00688244 */  mtc1       $v0, $f13
-    /* 498F08 00598D88 4865150C */  jal        func_00559520
+    /* 498F08 00598D88 4865150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFff
     /* 498F0C 00598D8C 00000000 */   nop
     /* 498F10 00598D90 D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 498F14 00598D94 70C1023C */  lui        $v0, (0xC1700000 >> 16)
@@ -414,7 +414,7 @@ glabel func_00598970
     /* 4990D4 00598F54 00608244 */  mtc1       $v0, $f12
     /* 4990D8 00598F58 C040023C */  lui        $v0, (0x40C00000 >> 16)
     /* 4990DC 00598F5C 00688244 */  mtc1       $v0, $f13
-    /* 4990E0 00598F60 4865150C */  jal        func_00559520
+    /* 4990E0 00598F60 4865150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFff
     /* 4990E4 00598F64 00000000 */   nop
     /* 4990E8 00598F68 D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 4990EC 00598F6C 70C1023C */  lui        $v0, (0xC1700000 >> 16)

@@ -13,13 +13,13 @@ glabel ClearSkip__10CGameLogicFb
     /* 1A2640 002A24C0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1A2644 002A24C4 06008010 */  beqz       $a0, .L002A24E0
     /* 1A2648 002A24C8 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 1A264C 002A24CC C40A848F */  lw         $a0, %gp_rel(D_0066BCB4)($gp)
+    /* 1A264C 002A24CC C40A848F */  lw         $a0, %gp_rel(SkipState__10CGameLogic)($gp)
     /* 1A2650 002A24D0 04000324 */  addiu      $v1, $zero, 0x4
     /* 1A2654 002A24D4 18008310 */  beq        $a0, $v1, .L002A2538
     /* 1A2658 002A24D8 00000000 */   nop
     /* 1A265C 002A24DC 00000000 */  nop
   .L002A24E0:
-    /* 1A2660 002A24E0 C40A838F */  lw         $v1, %gp_rel(D_0066BCB4)($gp)
+    /* 1A2660 002A24E0 C40A838F */  lw         $v1, %gp_rel(SkipState__10CGameLogic)($gp)
     /* 1A2664 002A24E4 02000224 */  addiu      $v0, $zero, 0x2
     /* 1A2668 002A24E8 0D006214 */  bne        $v1, $v0, .L002A2520
     /* 1A266C 002A24EC 7000043C */   lui       $a0, %hi(TheCamera)
@@ -38,7 +38,7 @@ glabel ClearSkip__10CGameLogicFb
   .L002A2520:
     /* 1A26A0 002A2520 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A26A4 002A2524 D823090C */  jal        GetPad__4CPadFi
-    /* 1A26A8 002A2528 C40A80AF */   sw        $zero, %gp_rel(D_0066BCB4)($gp)
+    /* 1A26A8 002A2528 C40A80AF */   sw        $zero, %gp_rel(SkipState__10CGameLogic)($gp)
     /* 1A26AC 002A252C 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 1A26B0 002A2530 FFFE6330 */  andi       $v1, $v1, 0xFEFF
     /* 1A26B4 002A2534 6E0043A4 */  sh         $v1, 0x6E($v0)

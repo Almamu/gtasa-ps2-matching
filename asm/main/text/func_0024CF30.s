@@ -227,7 +227,7 @@ glabel func_0024CF30
     /* 14D3E0 0024D260 380040E4 */  swc1       $f0, 0x38($v0)
     /* 14D3E4 0024D264 00000000 */  nop
   .L0024D268:
-    /* 14D3E8 0024D268 3433090C */  jal        func_0024CCD0
+    /* 14D3E8 0024D268 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 14D3EC 0024D26C 2D202002 */   daddu     $a0, $s1, $zero
     /* 14D3F0 0024D270 1400238E */  lw         $v1, 0x14($s1)
     /* 14D3F4 0024D274 7100013C */  lui        $at, %hi(D_00709A4C)
@@ -371,7 +371,7 @@ glabel func_0024CF30
     /* 14D5F8 0024D478 380040E4 */  swc1       $f0, 0x38($v0)
     /* 14D5FC 0024D47C 00000000 */  nop
   .L0024D480:
-    /* 14D600 0024D480 3433090C */  jal        func_0024CCD0
+    /* 14D600 0024D480 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 14D604 0024D484 2D202002 */   daddu     $a0, $s1, $zero
     /* 14D608 0024D488 1400238E */  lw         $v1, 0x14($s1)
     /* 14D60C 0024D48C 7100013C */  lui        $at, %hi(D_00709A48)
@@ -637,7 +637,7 @@ glabel func_0024CF30
     /* 14D9E0 0024D860 34A00046 */  c.lt.s     $f20, $f0
     /* 14D9E4 0024D864 10000145 */  bc1t       .L0024D8A8
     /* 14D9E8 0024D868 2D202002 */   daddu     $a0, $s1, $zero
-    /* 14D9EC 0024D86C 3433090C */  jal        func_0024CCD0
+    /* 14D9EC 0024D86C 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 14D9F0 0024D870 400994E7 */   swc1      $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14D9F4 0024D874 580022C6 */  lwc1       $f2, 0x58($s1)
     /* 14D9F8 0024D878 BFFF0224 */  addiu      $v0, $zero, -0x41
@@ -692,7 +692,7 @@ glabel func_0024CF30
     /* 14DAB0 0024D930 380040E4 */  swc1       $f0, 0x38($v0)
     /* 14DAB4 0024D934 00000000 */  nop
   .L0024D938:
-    /* 14DAB8 0024D938 3433090C */  jal        func_0024CCD0
+    /* 14DAB8 0024D938 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 14DABC 0024D93C 2D202002 */   daddu     $a0, $s1, $zero
     /* 14DAC0 0024D940 400997E7 */  swc1       $f23, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14DAC4 0024D944 3D012392 */  lbu        $v1, 0x13D($s1)
@@ -809,7 +809,7 @@ glabel func_0024CF30
     /* 14DC58 0024DAD8 380040E4 */  swc1       $f0, 0x38($v0)
     /* 14DC5C 0024DADC 00000000 */  nop
   .L0024DAE0:
-    /* 14DC60 0024DAE0 3433090C */  jal        func_0024CCD0
+    /* 14DC60 0024DAE0 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 14DC64 0024DAE4 2D202002 */   daddu     $a0, $s1, $zero
     /* 14DC68 0024DAE8 400997E7 */  swc1       $f23, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14DC6C 0024DAEC 00000000 */  nop

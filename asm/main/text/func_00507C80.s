@@ -15,7 +15,7 @@ glabel func_00507C80
     /* 407E08 00507C88 1000B17F */  sq         $s1, 0x10($sp)
     /* 407E0C 00507C8C 0000B07F */  sq         $s0, 0x0($sp)
     /* 407E10 00507C90 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 407E14 00507C94 B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 407E14 00507C94 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 407E18 00507C98 2D808000 */  daddu      $s0, $a0, $zero
     /* 407E1C 00507C9C 2820140C */  jal        func_005080A0
     /* 407E20 00507CA0 21208200 */   addu      $a0, $a0, $v0
@@ -64,9 +64,9 @@ glabel func_00507C80
     /* 407EBC 00507D3C 00000000 */   nop
     /* 407EC0 00507D40 9822140C */  jal        func_00508A60
     /* 407EC4 00507D44 5015848F */   lw        $a0, %gp_rel(D_0066C740)($gp)
-    /* 407EC8 00507D48 B4D3848F */  lw         $a0, %gp_rel(D_006685A4)($gp)
-    /* 407ECC 00507D4C 8600033C */  lui        $v1, %hi(D_008646D0)
-    /* 407ED0 00507D50 D0466324 */  addiu      $v1, $v1, %lo(D_008646D0)
+    /* 407EC8 00507D48 B4D3848F */  lw         $a0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
+    /* 407ECC 00507D4C 8600033C */  lui        $v1, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
+    /* 407ED0 00507D50 D0466324 */  addiu      $v1, $v1, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 407ED4 00507D54 21200402 */  addu       $a0, $s0, $a0
     /* 407ED8 00507D58 000083AC */  sw         $v1, 0x0($a0)
     /* 407EDC 00507D5C 04000010 */  b          .L00507D70

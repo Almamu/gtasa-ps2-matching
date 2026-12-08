@@ -46,7 +46,7 @@ glabel RpAnimBlendClumpInit__FP7RpClump
     /* 2458 001022D8 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 245C 001022DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2460 001022E0 3C00A58F */  lw         $a1, 0x3C($sp)
-    /* 2464 001022E4 E82B040C */  jal        func_0010AFA0
+    /* 2464 001022E4 E82B040C */  jal        SetNumberOfBones__19CAnimBlendClumpDataFi
     /* 2468 001022E8 2D202002 */   daddu     $a0, $s1, $zero
     /* 246C 001022EC 1000228E */  lw         $v0, 0x10($s1)
     /* 2470 001022F0 1000053C */  lui        $a1, %hi(func_00102210)

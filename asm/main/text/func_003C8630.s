@@ -123,7 +123,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C894C 003C87CC 00000000 */   nop
     /* 2C8950 003C87D0 07004010 */  beqz       $v0, .L003C87F0
     /* 2C8954 003C87D4 2D804000 */   daddu     $s0, $v0, $zero
-    /* 2C8958 003C87D8 B005080C */  jal        func_002016C0
+    /* 2C8958 003C87D8 B005080C */  jal        __ct__9CBuildingFv
     /* 2C895C 003C87DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C8960 003C87E0 6600033C */  lui        $v1, %hi(D_0065C0C0)
     /* 2C8964 003C87E4 2D100002 */  daddu      $v0, $s0, $zero
@@ -137,7 +137,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C897C 003C87FC 38000424 */   addiu     $a0, $zero, 0x38
     /* 2C8980 003C8800 03004010 */  beqz       $v0, .L003C8810
     /* 2C8984 003C8804 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2C8988 003C8808 B005080C */  jal        func_002016C0
+    /* 2C8988 003C8808 B005080C */  jal        __ct__9CBuildingFv
     /* 2C898C 003C880C 00000000 */   nop
   .L003C8810:
     /* 2C8990 003C8810 2D804000 */  daddu      $s0, $v0, $zero

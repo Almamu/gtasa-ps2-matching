@@ -12,12 +12,12 @@ nonmatching func_00513250, 0x28
 glabel func_00513250
     /* 4133D0 00513250 05008010 */  beqz       $a0, .L00513268
     /* 4133D4 00513254 01000324 */   addiu     $v1, $zero, 0x1
-    /* 4133D8 00513258 241680A3 */  sb         $zero, %gp_rel(D_0066C814)($gp)
+    /* 4133D8 00513258 241680A3 */  sb         $zero, %gp_rel(m_bNightVision__12CPostEffects)($gp)
     /* 4133DC 0051325C 04000010 */  b          .L00513270
-    /* 4133E0 00513260 2C1683A3 */   sb        $v1, %gp_rel(D_0066C81C)($gp)
+    /* 4133E0 00513260 2C1683A3 */   sb        $v1, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
     /* 4133E4 00513264 00000000 */  nop
   .L00513268:
-    /* 4133E8 00513268 2C1680A3 */  sb         $zero, %gp_rel(D_0066C81C)($gp)
+    /* 4133E8 00513268 2C1680A3 */  sb         $zero, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
     /* 4133EC 0051326C 00000000 */  nop
   .L00513270:
     /* 4133F0 00513270 0800E003 */  jr         $ra

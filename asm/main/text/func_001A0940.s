@@ -78,7 +78,7 @@ glabel func_001A0940
     /* A0BC0 001A0A40 AC0402A2 */  sb         $v0, 0x4AC($s0)
     /* A0BC4 001A0A44 E00B120C */  jal        func_00482F80
     /* A0BC8 001A0A48 B404048E */   lw        $a0, 0x4B4($s0)
-    /* A0BCC 001A0A4C F408040C */  jal        func_001023D0
+    /* A0BCC 001A0A4C F408040C */  jal        RpAnimBlendClumpRemoveAllAssociations__FP7RpClump
     /* A0BD0 001A0A50 1800048E */   lw        $a0, 0x18($s0)
     /* A0BD4 001A0A54 A4F20F0C */  jal        __nw__5CTaskFUi
     /* A0BD8 001A0A58 1C000424 */   addiu     $a0, $zero, 0x1C

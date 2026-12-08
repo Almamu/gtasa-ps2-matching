@@ -277,7 +277,7 @@ glabel ProcessPlayerHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4797F8 00579678 D4D98DC7 */  lwc1       $f13, %gp_rel(D_00668BC4)($gp)
     /* 4797FC 0057967C 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 479800 00579680 00008244 */  mtc1       $v0, $f0
-    /* 479804 00579684 4865150C */  jal        func_00559520
+    /* 479804 00579684 4865150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFff
     /* 479808 00579688 02030D46 */   mul.s     $f12, $f0, $f13
     /* 47980C 0057968C D0D981C7 */  lwc1       $f1, %gp_rel(D_00668BC0)($gp)
     /* 479810 00579690 00080046 */  add.s      $f0, $f1, $f0

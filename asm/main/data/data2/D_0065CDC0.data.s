@@ -10,15 +10,15 @@ dlabel __vt__13CMonsterTruck
     /* 55CF40 0065CDC0 00000000 */ .word 0x00000000
     /* 55CF44 0065CDC4 00000000 */ .word 0x00000000
     /* 55CF48 0065CDC8 90903C00 */ .word __dt__13CMonsterTruckFv
-    /* 55CF4C 0065CDCC F0BB2400 */ .word func_0024BBF0
+    /* 55CF4C 0065CDCC F0BB2400 */ .word Add__9CPhysicalFv
     /* 55CF50 0065CDD0 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55CF54 0065CDD4 A0BE2400 */ .word func_0024BEA0
+    /* 55CF54 0065CDD4 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55CF58 0065CDD8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55CF5C 0065CDDC 50201400 */ .word func_00142050
     /* 55CF60 0065CDE0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55CF64 0065CDE4 F0E72200 */ .word func_0022E7F0
     /* 55CF68 0065CDE8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
-    /* 55CF6C 0065CDEC 70BB2400 */ .word func_0024BB70
+    /* 55CF6C 0065CDEC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55CF70 0065CDF0 50953C00 */ .word ProcessControl__13CMonsterTruckFv
     /* 55CF74 0065CDF4 40E52400 */ .word func_0024E540
     /* 55CF78 0065CDF8 E0F52400 */ .word func_0024F5E0

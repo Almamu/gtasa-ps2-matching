@@ -151,19 +151,19 @@ glabel func_002C1F10
   .L002C2120:
     /* 1C22A0 002C2120 B005040C */  jal        func_001016C0
     /* 1C22A4 002C2124 00000000 */   nop
-    /* 1C22A8 002C2128 9405040C */  jal        func_00101650
+    /* 1C22A8 002C2128 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22AC 002C212C 07000424 */   addiu     $a0, $zero, 0x7
     /* 1C22B0 002C2130 2DB04000 */  daddu      $s6, $v0, $zero
-    /* 1C22B4 002C2134 9405040C */  jal        func_00101650
+    /* 1C22B4 002C2134 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22B8 002C2138 08000424 */   addiu     $a0, $zero, 0x8
     /* 1C22BC 002C213C 21B0C202 */  addu       $s6, $s6, $v0
-    /* 1C22C0 002C2140 9405040C */  jal        func_00101650
+    /* 1C22C0 002C2140 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22C4 002C2144 0B000424 */   addiu     $a0, $zero, 0xB
     /* 1C22C8 002C2148 21B05600 */  addu       $s6, $v0, $s6
-    /* 1C22CC 002C214C 9405040C */  jal        func_00101650
+    /* 1C22CC 002C214C 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22D0 002C2150 0C000424 */   addiu     $a0, $zero, 0xC
     /* 1C22D4 002C2154 21B05600 */  addu       $s6, $v0, $s6
-    /* 1C22D8 002C2158 9405040C */  jal        func_00101650
+    /* 1C22D8 002C2158 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22DC 002C215C 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C22E0 002C2160 21185600 */  addu       $v1, $v0, $s6
     /* 1C22E4 002C2164 1C0D83AF */  sw         $v1, %gp_rel(D_0066BF0C)($gp)
@@ -325,19 +325,19 @@ glabel func_002C1F10
   .L002C23A8:
     /* 1C2528 002C23A8 B005040C */  jal        func_001016C0
     /* 1C252C 002C23AC 00000000 */   nop
-    /* 1C2530 002C23B0 9405040C */  jal        func_00101650
+    /* 1C2530 002C23B0 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C2534 002C23B4 07000424 */   addiu     $a0, $zero, 0x7
     /* 1C2538 002C23B8 2DB04000 */  daddu      $s6, $v0, $zero
-    /* 1C253C 002C23BC 9405040C */  jal        func_00101650
+    /* 1C253C 002C23BC 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C2540 002C23C0 08000424 */   addiu     $a0, $zero, 0x8
     /* 1C2544 002C23C4 21B0C202 */  addu       $s6, $s6, $v0
-    /* 1C2548 002C23C8 9405040C */  jal        func_00101650
+    /* 1C2548 002C23C8 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C254C 002C23CC 0B000424 */   addiu     $a0, $zero, 0xB
     /* 1C2550 002C23D0 21B05600 */  addu       $s6, $v0, $s6
-    /* 1C2554 002C23D4 9405040C */  jal        func_00101650
+    /* 1C2554 002C23D4 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C2558 002C23D8 0C000424 */   addiu     $a0, $zero, 0xC
     /* 1C255C 002C23DC 21B05600 */  addu       $s6, $v0, $s6
-    /* 1C2560 002C23E0 9405040C */  jal        func_00101650
+    /* 1C2560 002C23E0 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C2564 002C23E4 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C2568 002C23E8 21185600 */  addu       $v1, $v0, $s6
     /* 1C256C 002C23EC FF000232 */  andi       $v0, $s0, 0xFF
@@ -417,7 +417,7 @@ glabel func_002C1F10
     /* 1C2688 002C2508 00000000 */   nop
     /* 1C268C 002C250C 2D28C002 */  daddu      $a1, $s6, $zero
     /* 1C2690 002C2510 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 1C2694 002C2514 FC6C130C */  jal        func_004DB3F0
+    /* 1C2694 002C2514 FC6C130C */  jal        LoadIpl__9CIplStoreFiPUci
     /* 1C2698 002C2518 FFB58426 */   addiu     $a0, $s4, -0x4A01
     /* 1C269C 002C251C B005040C */  jal        func_001016C0
     /* 1C26A0 002C2520 FF005530 */   andi      $s5, $v0, 0xFF

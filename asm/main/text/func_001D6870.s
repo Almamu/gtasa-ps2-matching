@@ -812,7 +812,7 @@ glabel func_001D6870
     /* D75A0 001D7420 06C40046 */  mov.s      $f16, $f24
     /* D75A4 001D7424 46BC0046 */  mov.s      $f17, $f23
     /* D75A8 001D7428 86DC0046 */  mov.s      $f18, $f27
-    /* D75AC 001D742C 5C5E070C */  jal        func_001D7970
+    /* D75AC 001D742C 5C5E070C */  jal        FindIntersection2Lines__8CCarCtrlFffffffffPfPf
     /* D75B0 001D7430 C6D40046 */   mov.s     $f19, $f26
     /* D75B4 001D7434 00000000 */  nop
   .L001D7438:

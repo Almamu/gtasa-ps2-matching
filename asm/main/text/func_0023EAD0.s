@@ -28,7 +28,7 @@ glabel func_0023EAD0
     /* 13EC8C 0023EB0C 6800A427 */   addiu     $a0, $sp, 0x68
     /* 13EC90 0023EB10 12004012 */  beqz       $s2, .L0023EB5C
     /* 13EC94 0023EB14 00000000 */   nop
-    /* 13EC98 0023EB18 C4A10A0C */  jal        func_002A8710
+    /* 13EC98 0023EB18 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 13EC9C 0023EB1C 00000000 */   nop
     /* 13ECA0 0023EB20 6C00A427 */  addiu      $a0, $sp, 0x6C
     /* 13ECA4 0023EB24 2D280000 */  daddu      $a1, $zero, $zero

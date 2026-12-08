@@ -86,8 +86,8 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 45198 00145018 801F050C */  jal        func_00147E00
     /* 4519C 0014501C 00000000 */   nop
     /* 451A0 00145020 0000248E */  lw         $a0, 0x0($s1)
-    /* 451A4 00145024 2900053C */  lui        $a1, %hi(func_0028E0A0)
-    /* 451A8 00145028 A0E0A524 */  addiu      $a1, $a1, %lo(func_0028E0A0)
+    /* 451A4 00145024 2900053C */  lui        $a1, %hi(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
+    /* 451A8 00145028 A0E0A524 */  addiu      $a1, $a1, %lo(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
     /* 451AC 0014502C 42FC0C0C */  jal        RwFrameForAllObjects
     /* 451B0 00145030 00040624 */   addiu     $a2, $zero, 0x400
     /* 451B4 00145034 4C00E012 */  beqz       $s7, .L00145168

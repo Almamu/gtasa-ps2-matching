@@ -19,7 +19,7 @@ glabel func_0037A148
     /* 27A2E0 0037A160 2D280002 */  daddu      $a1, $s0, $zero
     /* 27A2E4 0037A164 72E50D0C */  jal        func_003795C8
     /* 27A2E8 0037A168 0000448C */   lw        $a0, 0x0($v0)
-    /* 27A2EC 0037A16C 82F60C0C */  jal        func_0033DA08
+    /* 27A2EC 0037A16C 82F60C0C */  jal        RwCameraDestroy
     /* 27A2F0 0037A170 2D200002 */   daddu     $a0, $s0, $zero
     /* 27A2F4 0037A174 2D100002 */  daddu      $v0, $s0, $zero
     /* 27A2F8 0037A178 0000BFDF */  ld         $ra, 0x0($sp)

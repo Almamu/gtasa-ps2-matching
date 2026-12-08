@@ -12,14 +12,14 @@ struct AnimBlendInterpolatorInfo
     RwInt32 typeID;
     RwInt32 interpKeyFrameSize;
     RwInt32 animKeyFrameSize;
-    RtAnimKeyFrameApplyCallBack keyFrameApplyCB;
-    RtAnimKeyFrameBlendCallBack keyFrameBlendCB;
-    RtAnimKeyFrameInterpolateCallBack keyFrameInterpolateCB;
-    RtAnimKeyFrameAddCallBack keyFrameAddCB;
-    RtAnimKeyFrameMulRecipCallBack keyFrameMulRecipCB;
-    RtAnimKeyFrameStreamReadCallBack keyFrameStreamReadCB;
-    RtAnimKeyFrameStreamWriteCallBack keyFrameStreamWriteCB;
-    RtAnimKeyFrameStreamGetSizeCallBack keyFrameStreamGetSizeCB;
+    RtAnimKeyFrameApplyCallBack *keyFrameApplyCB;
+    RtAnimKeyFrameBlendCallBack *keyFrameBlendCB;
+    RtAnimKeyFrameInterpolateCallBack *keyFrameInterpolateCB;
+    RtAnimKeyFrameAddCallBack *keyFrameAddCB;
+    RtAnimKeyFrameMulRecipCallBack *keyFrameMulRecipCB;
+    RtAnimKeyFrameStreamReadCallBack *keyFrameStreamReadCB;
+    RtAnimKeyFrameStreamWriteCallBack *keyFrameStreamWriteCB;
+    RtAnimKeyFrameStreamGetSizeCallBack *keyFrameStreamGetSizeCB;
     RwInt32 customDataSize;
 };
 

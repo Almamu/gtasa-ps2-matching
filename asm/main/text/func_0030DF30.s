@@ -420,7 +420,7 @@ glabel func_0030DF30
     /* 20E6D8 0030E558 2D380000 */  daddu      $a3, $zero, $zero
     /* 20E6DC 0030E55C 5001B6E7 */  swc1       $f22, 0x150($sp)
     /* 20E6E0 0030E560 5401B5E7 */  swc1       $f21, 0x154($sp)
-    /* 20E6E4 0030E564 B484070C */  jal        func_001E12D0
+    /* 20E6E4 0030E564 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* 20E6E8 0030E568 5801B4E7 */   swc1      $f20, 0x158($sp)
     /* 20E6EC 0030E56C 0A004010 */  beqz       $v0, .L0030E598
     /* 20E6F0 0030E570 00000000 */   nop

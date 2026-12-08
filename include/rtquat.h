@@ -6,7 +6,8 @@
 
 typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
 
-#define RtQuatInit(o, x, y, z, w) ((o)->imag.x = (x), (o)->imag.y = (y), (o)->imag.z = (z), (o)->real = (w))
+/* real first, as RenderWare's RtQuatInitMacro (CPhysical::DettachAutoAttachedEntity, 25e2f0) */
+#define RtQuatInit(o, _x, _y, _z, _w) ((o)->real = (_w), (o)->imag.x = (_x), (o)->imag.y = (_y), (o)->imag.z = (_z))
 #define RtQuatAssign(o, i) (*(o) = *(i))
 #define RtQuatAdd(o, a, b) (RwV3dAdd(&(o)->imag, &(a)->imag, &(b)->imag), (o)->real = (a)->real + (b)->real)
 #define RtQuatScale(o, i, s) (RwV3dScale(&(o)->imag, &(i)->imag, (s)), (o)->real = (i)->real * (s))

@@ -26,10 +26,10 @@ glabel func_00564900
     /* 464AB4 00564934 745F150C */  jal        func_00557DD0
     /* 464AB8 00564938 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 464ABC 0056493C D00002AE */  sw         $v0, 0xD0($s0)
-    /* 464AC0 00564940 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 464AC0 00564940 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 464AC4 00564944 04004014 */  bnez       $v0, .L00564958
     /* 464AC8 00564948 00000000 */   nop
-    /* 464ACC 0056494C 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 464ACC 0056494C 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 464AD0 00564950 05004010 */  beqz       $v0, .L00564968
     /* 464AD4 00564954 00000000 */   nop
   .L00564958:

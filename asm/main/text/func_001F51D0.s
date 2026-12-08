@@ -63,7 +63,7 @@ glabel func_001F51D0
   .L001F5288:
     /* F5408 001F5288 04000426 */  addiu      $a0, $s0, 0x4
   .L001F528C:
-    /* F540C 001F528C AC73130C */  jal        func_004DCEB0
+    /* F540C 001F528C AC73130C */  jal        HaveIplsLoaded__9CIplStoreFRC7CVectori
     /* F5410 001F5290 FF006530 */   andi      $a1, $v1, 0xFF
     /* F5414 001F5294 96004010 */  beqz       $v0, .L001F54F0
     /* F5418 001F5298 00000000 */   nop
@@ -147,7 +147,7 @@ glabel func_001F51D0
   .L001F53B0:
     /* F5530 001F53B0 04000426 */  addiu      $a0, $s0, 0x4
   .L001F53B4:
-    /* F5534 001F53B4 AC73130C */  jal        func_004DCEB0
+    /* F5534 001F53B4 AC73130C */  jal        HaveIplsLoaded__9CIplStoreFRC7CVectori
     /* F5538 001F53B8 FF006530 */   andi      $a1, $v1, 0xFF
     /* F553C 001F53BC 4C004010 */  beqz       $v0, .L001F54F0
     /* F5540 001F53C0 00000000 */   nop
@@ -207,7 +207,7 @@ glabel func_001F51D0
   .L001F5488:
     /* F5608 001F5488 04000426 */  addiu      $a0, $s0, 0x4
   .L001F548C:
-    /* F560C 001F548C AC73130C */  jal        func_004DCEB0
+    /* F560C 001F548C AC73130C */  jal        HaveIplsLoaded__9CIplStoreFRC7CVectori
     /* F5610 001F5490 FF006530 */   andi      $a1, $v1, 0xFF
     /* F5614 001F5494 16004010 */  beqz       $v0, .L001F54F0
     /* F5618 001F5498 00000000 */   nop

@@ -43,14 +43,14 @@ glabel func_002F30D0
     /* 1F32C8 002F3148 B8A20A0C */  jal        func_002A8AE0
     /* 1F32CC 002F314C 01000424 */   addiu     $a0, $zero, 0x1
     /* 1F32D0 002F3150 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
-    /* 1F32D4 002F3154 7000043C */  lui        $a0, %hi(D_006FF700)
-    /* 1F32D8 002F3158 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1F32D4 002F3154 7000043C */  lui        $a0, %hi(gString)
+    /* 1F32D8 002F3158 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1F32DC 002F315C 4CC38527 */  addiu      $a1, $gp, %gp_rel(D_0066753C)
     /* 1F32E0 002F3160 0444150C */  jal        sprintf
     /* 1F32E4 002F3164 3F004630 */   andi      $a2, $v0, 0x3F
-    /* 1F32E8 002F3168 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1F32E8 002F3168 7000043C */  lui        $a0, %hi(gString)
     /* 1F32EC 002F316C 6A00053C */  lui        $a1, %hi(D_0069FE20)
-    /* 1F32F0 002F3170 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1F32F0 002F3170 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1F32F4 002F3174 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1F32F8 002F3178 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1F32FC 002F317C 0044033C */  lui        $v1, (0x44000000 >> 16)

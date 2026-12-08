@@ -130,7 +130,7 @@ glabel func_004BCC80
   .L004BCE30:
     /* 3BCFB0 004BCE30 D47D0E0C */  jal        AddCollisionNeededAtPosn__9CColStoreFRC7CVector
     /* 3BCFB4 004BCE34 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* 3BCFB8 004BCE38 0C70130C */  jal        func_004DC030
+    /* 3BCFB8 004BCE38 0C70130C */  jal        AddIplsNeededAtPosn__9CIplStoreFRC7CVector
     /* 3BCFBC 004BCE3C A000A427 */   addiu     $a0, $sp, 0xA0
     /* 3BCFC0 004BCE40 10148293 */  lbu        $v0, %gp_rel(D_0066C600)($gp)
     /* 3BCFC4 004BCE44 0A004010 */  beqz       $v0, .L004BCE70

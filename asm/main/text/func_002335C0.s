@@ -120,7 +120,7 @@ glabel func_002335C0
     /* 1338D4 00233754 2D280000 */  daddu      $a1, $zero, $zero
     /* 1338D8 00233758 C049220C */  jal        func_892700
     /* 1338DC 0023375C 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
-    /* 1338E0 00233760 70EE090C */  jal        func_0027B9C0
+    /* 1338E0 00233760 70EE090C */  jal        StartUserPause__6CTimerFv
     /* 1338E4 00233764 00000000 */   nop
     /* 1338E8 00233768 1000BFDF */  ld         $ra, 0x10($sp)
     /* 1338EC 0023376C 0000B07B */  lq         $s0, 0x0($sp)

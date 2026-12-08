@@ -20,10 +20,10 @@ glabel func_00580830
     /* 4809CC 0058084C 1F000524 */  addiu      $a1, $zero, 0x1F
     /* 4809D0 00580850 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 4809D4 00580854 2D808000 */   daddu     $s0, $a0, $zero
-    /* 4809D8 00580858 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 4809D8 00580858 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 4809DC 0058085C 0A004014 */  bnez       $v0, .L00580888
     /* 4809E0 00580860 00000000 */   nop
-    /* 4809E4 00580864 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 4809E4 00580864 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 4809E8 00580868 07004014 */  bnez       $v0, .L00580888
     /* 4809EC 0058086C 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 4809F0 00580870 2D200002 */  daddu      $a0, $s0, $zero
@@ -90,10 +90,10 @@ glabel func_00580830
   .L00580958:
     /* 480AD8 00580958 1C0D160C */  jal        func_00583470
     /* 480ADC 0058095C D8040426 */   addiu     $a0, $s0, 0x4D8
-    /* 480AE0 00580960 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 480AE0 00580960 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 480AE4 00580964 04004014 */  bnez       $v0, .L00580978
     /* 480AE8 00580968 00000000 */   nop
-    /* 480AEC 0058096C 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 480AEC 0058096C 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 480AF0 00580970 0F004010 */  beqz       $v0, .L005809B0
     /* 480AF4 00580974 00000000 */   nop
   .L00580978:

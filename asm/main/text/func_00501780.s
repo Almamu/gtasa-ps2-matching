@@ -1574,7 +1574,7 @@ glabel func_00501780
     /* 402F6C 00502DEC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00502DF0
     /* 402F70 00502DF0 03000324 */  addiu      $v1, $zero, 0x3
-    /* 402F74 00502DF4 8C9D80A3 */  sb         $zero, %gp_rel(D_00664F7C)($gp)
+    /* 402F74 00502DF4 8C9D80A3 */  sb         $zero, %gp_rel(m_bWaterFogScript__11CWaterLevel)($gp)
     /* 402F78 00502DF8 2D100000 */  daddu      $v0, $zero, $zero
     /* 402F7C 00502DFC B6050010 */  b          .L005044D8
     /* 402F80 00502E00 441283AF */   sw        $v1, %gp_rel(PlayerControlsCrane__6CRopes)($gp)

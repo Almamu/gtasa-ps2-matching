@@ -16,10 +16,10 @@ glabel func_00592E20
     /* 492FAC 00592E2C A0DB848F */  lw         $a0, %gp_rel(D_00668D90)($gp)
     /* 492FB0 00592E30 0F008310 */  beq        $a0, $v1, .L00592E70
     /* 492FB4 00592E34 00000000 */   nop
-    /* 492FB8 00592E38 BC198393 */  lbu        $v1, %gp_rel(D_0066CBAC)($gp)
+    /* 492FB8 00592E38 BC198393 */  lbu        $v1, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 492FBC 00592E3C 0C006014 */  bnez       $v1, .L00592E70
     /* 492FC0 00592E40 00000000 */   nop
-    /* 492FC4 00592E44 B44C160C */  jal        func_005932D0
+    /* 492FC4 00592E44 B44C160C */  jal        StartFading__14CLoadingScreenFv
     /* 492FC8 00592E48 00000000 */   nop
     /* 492FCC 00592E4C C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 492FD0 00592E50 03006010 */  beqz       $v1, .L00592E60

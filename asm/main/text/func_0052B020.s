@@ -25,7 +25,7 @@ glabel func_0052B020
     /* 42B1CC 0052B04C 1000B17F */  sq         $s1, 0x10($sp)
     /* 42B1D0 0052B050 0000B07F */  sq         $s0, 0x0($sp)
     /* 42B1D4 0052B054 2C00878C */  lw         $a3, 0x2C($a0)
-    /* 42B1D8 0052B058 B4D3868F */  lw         $a2, %gp_rel(D_006685A4)($gp)
+    /* 42B1D8 0052B058 B4D3868F */  lw         $a2, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 42B1DC 0052B05C 40C885DF */  ld         $a1, %gp_rel(D_00667A30)($gp)
     /* 42B1E0 0052B060 68C883DF */  ld         $v1, %gp_rel(D_00667A58)($gp)
     /* 42B1E4 0052B064 50C882DF */  ld         $v0, %gp_rel(D_00667A40)($gp)

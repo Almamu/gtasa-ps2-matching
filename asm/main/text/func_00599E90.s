@@ -244,7 +244,7 @@ glabel func_00599E90
     /* 49A37C 0059A1FC DCFE070C */  jal        func_001FFB70
     /* 49A380 0059A200 2DA04000 */   daddu     $s4, $v0, $zero
     /* 49A384 0059A204 2D208002 */  daddu      $a0, $s4, $zero
-    /* 49A388 0059A208 A03F090C */  jal        func_0024FE80
+    /* 49A388 0059A208 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 49A38C 0059A20C 2D284000 */   daddu     $a1, $v0, $zero
     /* 49A390 0059A210 FF005230 */  andi       $s2, $v0, 0xFF
     /* 49A394 0059A214 2D206002 */  daddu      $a0, $s3, $zero
@@ -666,7 +666,7 @@ glabel func_00599E90
     /* 49A99C 0059A81C 06A30046 */  mov.s      $f12, $f20
     /* 49A9A0 0059A820 2D308002 */  daddu      $a2, $s4, $zero
     /* 49A9A4 0059A824 2D280000 */  daddu      $a1, $zero, $zero
-    /* 49A9A8 0059A828 FC880A0C */  jal        func_002A23F0
+    /* 49A9A8 0059A828 FC880A0C */  jal        SetUpSkip__10CGameLogicF7CVectorfbP8CVehicleb
     /* 49A9AC 0059A82C 2D380000 */   daddu     $a3, $zero, $zero
     /* 49A9B0 0059A830 A9050010 */  b          .L0059BED8
     /* 49A9B4 0059A834 2D100000 */   daddu     $v0, $zero, $zero
@@ -676,9 +676,9 @@ glabel func_00599E90
     /* 49A9C0 0059A840 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 49A9C4 0059A844 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 49A9C8 0059A848 B0E0268C */  lw         $a2, %lo(D_006FE0B0)($at)
-    /* 49A9CC 0059A84C 6900023C */  lui        $v0, %hi(D_0068ACF0)
+    /* 49A9CC 0059A84C 6900023C */  lui        $v0, %hi(mod_HandlingManager)
     /* 49A9D0 0059A850 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 49A9D4 0059A854 F0AC4224 */  addiu      $v0, $v0, %lo(D_0068ACF0)
+    /* 49A9D4 0059A854 F0AC4224 */  addiu      $v0, $v0, %lo(mod_HandlingManager)
     /* 49A9D8 0059A858 2D206002 */  daddu      $a0, $s3, $zero
     /* 49A9DC 0059A85C 01000524 */  addiu      $a1, $zero, 0x1
     /* 49A9E0 0059A860 80300600 */  sll        $a2, $a2, 2
@@ -1612,7 +1612,7 @@ glabel func_00599E90
     /* 49B714 0059B594 4402A1E7 */  swc1       $f1, 0x244($sp)
     /* 49B718 0059B598 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 49B71C 0059B59C BCE034C4 */  lwc1       $f20, %lo(D_006FE0BC)($at)
-    /* 49B720 0059B5A0 5CEE090C */  jal        func_0027B970
+    /* 49B720 0059B5A0 5CEE090C */  jal        Stop__6CTimerFv
     /* 49B724 0059B5A4 4802A0E7 */   swc1      $f0, 0x248($sp)
     /* 49B728 0059B5A8 4940033C */  lui        $v1, (0x40490FDB >> 16)
     /* 49B72C 0059B5AC 3443023C */  lui        $v0, (0x43340000 >> 16)
@@ -1630,7 +1630,7 @@ glabel func_00599E90
     /* 49B75C 0059B5DC 00000000 */   nop
     /* 49B760 0059B5E0 A4100B0C */  jal        func_002C4290
     /* 49B764 0059B5E4 4002A427 */   addiu     $a0, $sp, 0x240
-    /* 49B768 0059B5E8 50ED090C */  jal        func_0027B540
+    /* 49B768 0059B5E8 50ED090C */  jal        Update__6CTimerFv
     /* 49B76C 0059B5EC 00000000 */   nop
     /* 49B770 0059B5F0 39020010 */  b          .L0059BED8
     /* 49B774 0059B5F4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1833,7 +1833,7 @@ glabel func_00599E90
     /* 49BA50 0059B8D0 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 49BA54 0059B8D4 23400300 */  negu       $t0, $v1
     /* 49BA58 0059B8D8 B8E0228C */  lw         $v0, %lo(D_006FE0B8)($at)
-    /* 49BA5C 0059B8DC 185E130C */  jal        func_004D7860
+    /* 49BA5C 0059B8DC 185E130C */  jal        SetUpConversationNode__14CConversationsFPcPcPciii
     /* 49BA60 0059B8E0 23480200 */   negu      $t1, $v0
     /* 49BA64 0059B8E4 7C010010 */  b          .L0059BED8
     /* 49BA68 0059B8E8 2D100000 */   daddu     $v0, $zero, $zero
@@ -1887,7 +1887,7 @@ glabel func_00599E90
     /* 49BB14 0059B994 00000000 */   nop
     /* 49BB18 0059B998 0F000012 */  beqz       $s0, .L0059B9D8
     /* 49BB1C 0059B99C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 49BB20 0059B9A0 A03F090C */  jal        func_0024FE80
+    /* 49BB20 0059B9A0 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 49BB24 0059B9A4 2D280002 */   daddu     $a1, $s0, $zero
     /* 49BB28 0059B9A8 03004010 */  beqz       $v0, .L0059B9B8
     /* 49BB2C 0059B9AC 00000000 */   nop
@@ -1895,7 +1895,7 @@ glabel func_00599E90
     /* 49BB34 0059B9B4 01001264 */   daddiu    $s2, $zero, 0x1
   .L0059B9B8:
     /* 49BB38 0059B9B8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 49BB3C 0059B9BC A03F090C */  jal        func_0024FE80
+    /* 49BB3C 0059B9BC A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 49BB40 0059B9C0 2D288002 */   daddu     $a1, $s4, $zero
     /* 49BB44 0059B9C4 1A004010 */  beqz       $v0, .L0059BA30
     /* 49BB48 0059B9C8 00000000 */   nop
@@ -1905,7 +1905,7 @@ glabel func_00599E90
   .L0059B9D8:
     /* 49BB58 0059B9D8 07008012 */  beqz       $s4, .L0059B9F8
     /* 49BB5C 0059B9DC 2D288002 */   daddu     $a1, $s4, $zero
-    /* 49BB60 0059B9E0 A03F090C */  jal        func_0024FE80
+    /* 49BB60 0059B9E0 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 49BB64 0059B9E4 2D204000 */   daddu     $a0, $v0, $zero
     /* 49BB68 0059B9E8 11004010 */  beqz       $v0, .L0059BA30
     /* 49BB6C 0059B9EC 00000000 */   nop
@@ -1914,7 +1914,7 @@ glabel func_00599E90
   .L0059B9F8:
     /* 49BB78 0059B9F8 07000012 */  beqz       $s0, .L0059BA18
     /* 49BB7C 0059B9FC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 49BB80 0059BA00 A03F090C */  jal        func_0024FE80
+    /* 49BB80 0059BA00 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 49BB84 0059BA04 2D280002 */   daddu     $a1, $s0, $zero
     /* 49BB88 0059BA08 09004010 */  beqz       $v0, .L0059BA30
     /* 49BB8C 0059BA0C 00000000 */   nop
@@ -1922,7 +1922,7 @@ glabel func_00599E90
     /* 49BB94 0059BA14 01001264 */   daddiu    $s2, $zero, 0x1
   .L0059BA18:
     /* 49BB98 0059BA18 2D202002 */  daddu      $a0, $s1, $zero
-    /* 49BB9C 0059BA1C A03F090C */  jal        func_0024FE80
+    /* 49BB9C 0059BA1C A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 49BBA0 0059BA20 2D284000 */   daddu     $a1, $v0, $zero
     /* 49BBA4 0059BA24 02004010 */  beqz       $v0, .L0059BA30
     /* 49BBA8 0059BA28 00000000 */   nop

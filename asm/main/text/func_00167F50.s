@@ -98,7 +98,7 @@ glabel func_00167F50
     /* 68208 00168088 3F042892 */  lbu        $t0, 0x43F($s1)
     /* 6820C 0016808C B03D0A0C */  jal        SetVehicleColour__17CVehicleModelInfoFUcUcUcUc
     /* 68210 00168090 2D200002 */   daddu     $a0, $s0, $zero
-    /* 68214 00168094 80400A0C */  jal        func_00290200
+    /* 68214 00168094 80400A0C */  jal        SetupLightFlags__17CVehicleModelInfoFP8CVehicle
     /* 68218 00168098 2D202002 */   daddu     $a0, $s1, $zero
     /* 6821C 0016809C D805238E */  lw         $v1, 0x5D8($s1)
     /* 68220 001680A0 004F023C */  lui        $v0, (0x4F000000 >> 16)

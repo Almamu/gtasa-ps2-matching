@@ -48,9 +48,9 @@ glabel func_0032A540
     /* 22A74C 0032A5CC 680722AE */  sw         $v0, 0x768($s1)
     /* 22A750 0032A5D0 1D000012 */  beqz       $s0, .L0032A648
     /* 22A754 0032A5D4 6C0722AE */   sw        $v0, 0x76C($s1)
-    /* 22A758 0032A5D8 0C33090C */  jal        func_0024CC30
+    /* 22A758 0032A5D8 0C33090C */  jal        ApplyMoveSpeed__9CPhysicalFv
     /* 22A75C 0032A5DC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 22A760 0032A5E0 3433090C */  jal        func_0024CCD0
+    /* 22A760 0032A5E0 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 22A764 0032A5E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 22A768 0032A5E8 09000010 */  b          .L0032A610
     /* 22A76C 0032A5EC 2D800000 */   daddu     $s0, $zero, $zero
@@ -58,9 +58,9 @@ glabel func_0032A540
     /* 22A770 0032A5F0 1400248E */  lw         $a0, 0x14($s1)
     /* 22A774 0032A5F4 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 22A778 0032A5F8 3000A527 */   addiu     $a1, $sp, 0x30
-    /* 22A77C 0032A5FC 0C33090C */  jal        func_0024CC30
+    /* 22A77C 0032A5FC 0C33090C */  jal        ApplyMoveSpeed__9CPhysicalFv
     /* 22A780 0032A600 2D202002 */   daddu     $a0, $s1, $zero
-    /* 22A784 0032A604 3433090C */  jal        func_0024CCD0
+    /* 22A784 0032A604 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 22A788 0032A608 2D202002 */   daddu     $a0, $s1, $zero
     /* 22A78C 0032A60C 00000000 */  nop
   .L0032A610:

@@ -55,7 +55,7 @@ glabel func_001C5B90
   .L001C5C30:
     /* C5DB0 001C5C30 3B002012 */  beqz       $s1, .L001C5D20
     /* C5DB4 001C5C34 2D202002 */   daddu     $a0, $s1, $zero
-    /* C5DB8 001C5C38 1C82070C */  jal        func_001E0870
+    /* C5DB8 001C5C38 1C82070C */  jal        IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
     /* C5DBC 001C5C3C 00000000 */   nop
     /* C5DC0 001C5C40 37004014 */  bnez       $v0, .L001C5D20
     /* C5DC4 001C5C44 00000000 */   nop

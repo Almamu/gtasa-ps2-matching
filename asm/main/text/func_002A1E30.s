@@ -16,7 +16,7 @@ glabel func_002A1E30
     /* 1A1FBC 002A1E3C 1000B07F */  sq         $s0, 0x10($sp)
     /* 1A1FC0 002A1E40 2D888000 */  daddu      $s1, $a0, $zero
     /* 1A1FC4 002A1E44 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1A1FC8 002A1E48 5CEE090C */  jal        func_0027B970
+    /* 1A1FC8 002A1E48 5CEE090C */  jal        Stop__6CTimerFv
     /* 1A1FCC 002A1E4C 06650046 */   mov.s     $f20, $f12
     /* 1A1FD0 002A1E50 2D800000 */  daddu      $s0, $zero, $zero
     /* 1A1FD4 002A1E54 00000000 */  nop
@@ -55,7 +55,7 @@ glabel func_002A1E30
     /* 1A2054 002A1ED4 80000524 */   addiu     $a1, $zero, 0x80
     /* 1A2058 002A1ED8 A4100B0C */  jal        func_002C4290
     /* 1A205C 002A1EDC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1A2060 002A1EE0 50ED090C */  jal        func_0027B540
+    /* 1A2060 002A1EE0 50ED090C */  jal        Update__6CTimerFv
     /* 1A2064 002A1EE4 00000000 */   nop
     /* 1A2068 002A1EE8 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1A206C 002A1EEC 0000B4C7 */  lwc1       $f20, 0x0($sp)

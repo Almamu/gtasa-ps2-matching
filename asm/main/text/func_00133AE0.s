@@ -651,7 +651,7 @@ glabel func_00133AE0
     /* 34584 00134404 2D200000 */   daddu     $a0, $zero, $zero
     /* 34588 00134408 2D204000 */  daddu      $a0, $v0, $zero
     /* 3458C 0013440C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 34590 00134410 A81D090C */  jal        func_002476A0
+    /* 34590 00134410 A81D090C */  jal        Clear__4CPadFbb
     /* 34594 00134414 01000624 */   addiu     $a2, $zero, 0x1
     /* 34598 00134418 01000224 */  addiu      $v0, $zero, 0x1
   .L0013441C:

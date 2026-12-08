@@ -190,7 +190,7 @@ glabel func_001B33F0
     /* B3804 001B3684 C000A427 */   addiu     $a0, $sp, 0xC0
     /* B3808 001B3688 2D282002 */  daddu      $a1, $s1, $zero
     /* B380C 001B368C 9000A427 */  addiu      $a0, $sp, 0x90
-    /* B3810 001B3690 C032090C */  jal        func_0024CB00
+    /* B3810 001B3690 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* B3814 001B3694 C000A627 */   addiu     $a2, $sp, 0xC0
     /* B3818 001B3698 9000A2C7 */  lwc1       $f2, 0x90($sp)
     /* B381C 001B369C C000A227 */  addiu      $v0, $sp, 0xC0
@@ -302,7 +302,7 @@ glabel func_001B33F0
     /* B39B4 001B3834 B000A627 */  addiu      $a2, $sp, 0xB0
     /* B39B8 001B3838 A000A2E7 */  swc1       $f2, 0xA0($sp)
     /* B39BC 001B383C A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* B39C0 001B3840 C032090C */  jal        func_0024CB00
+    /* B39C0 001B3840 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* B39C4 001B3844 A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* B39C8 001B3848 6000A2C7 */  lwc1       $f2, 0x60($sp)
     /* B39CC 001B384C 2D282002 */  daddu      $a1, $s1, $zero
@@ -312,7 +312,7 @@ glabel func_001B33F0
     /* B39DC 001B385C A000A627 */  addiu      $a2, $sp, 0xA0
     /* B39E0 001B3860 B000A2E7 */  swc1       $f2, 0xB0($sp)
     /* B39E4 001B3864 B400A1E7 */  swc1       $f1, 0xB4($sp)
-    /* B39E8 001B3868 C032090C */  jal        func_0024CB00
+    /* B39E8 001B3868 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* B39EC 001B386C B800A0E7 */   swc1      $f0, 0xB8($sp)
     /* B39F0 001B3870 5000A2C7 */  lwc1       $f2, 0x50($sp)
     /* B39F4 001B3874 B000A227 */  addiu      $v0, $sp, 0xB0

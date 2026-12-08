@@ -72,7 +72,7 @@ glabel func_0024E540
     /* 14E7A4 0024E624 FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 14E7A8 0024E628 29006214 */  bne        $v1, $v0, .L0024E6D0
     /* 14E7AC 0024E62C 00000000 */   nop
-    /* 14E7B0 0024E630 443D090C */  jal        func_0024F510
+    /* 14E7B0 0024E630 443D090C */  jal        CheckCollision_SimpleCar__9CPhysicalFv
     /* 14E7B4 0024E634 00000000 */   nop
     /* 14E7B8 0024E638 13004010 */  beqz       $v0, .L0024E688
     /* 14E7BC 0024E63C 00000000 */   nop

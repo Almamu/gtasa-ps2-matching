@@ -145,7 +145,7 @@ glabel func_0047B790
   .L0047B978:
     /* 37BAF8 0047B978 09008016 */  bnez       $s4, .L0047B9A0
     /* 37BAFC 0047B97C 00000000 */   nop
-    /* 37BB00 0047B980 808D0A0C */  jal        func_002A3600
+    /* 37BB00 0047B980 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 37BB04 0047B984 00000000 */   nop
     /* 37BB08 0047B988 C3004010 */  beqz       $v0, .L0047BC98
     /* 37BB0C 0047B98C 2D204002 */   daddu     $a0, $s2, $zero
@@ -173,7 +173,7 @@ glabel func_0047B790
     /* 37BB5C 0047B9DC DC00A227 */  addiu      $v0, $sp, 0xDC
     /* 37BB60 0047B9E0 000043AC */  sw         $v1, 0x0($v0)
     /* 37BB64 0047B9E4 28000324 */  addiu      $v1, $zero, 0x28
-    /* 37BB68 0047B9E8 808D0A0C */  jal        func_002A3600
+    /* 37BB68 0047B9E8 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 37BB6C 0047B9EC 000043AC */   sw        $v1, 0x0($v0)
     /* 37BB70 0047B9F0 05004010 */  beqz       $v0, .L0047BA08
     /* 37BB74 0047B9F4 2D204002 */   daddu     $a0, $s2, $zero

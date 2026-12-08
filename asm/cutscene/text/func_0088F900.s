@@ -169,9 +169,9 @@ glabel func_0088F900
     /* 21C0 0088FB40 83FF4014 */  bnez       $v0, .L0088F950
     /* 21C4 0088FB44 FFFF3126 */   addiu     $s1, $s1, -0x1
   .L0088FB48:
-    /* 21C8 0088FB48 50ED090C */  jal        func_0027B540
+    /* 21C8 0088FB48 50ED090C */  jal        Update__6CTimerFv
     /* 21CC 0088FB4C 00000000 */   nop
-    /* 21D0 0088FB50 50ED090C */  jal        func_0027B540
+    /* 21D0 0088FB50 50ED090C */  jal        Update__6CTimerFv
     /* 21D4 0088FB54 00000000 */   nop
     /* 21D8 0088FB58 01000324 */  addiu      $v1, $zero, 0x1
     /* 21DC 0088FB5C CC1A80AF */  sw         $zero, 0x1ACC($gp) /* Failed to symbolize address 0x0066CCBC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

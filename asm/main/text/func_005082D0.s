@@ -11,9 +11,9 @@ nonmatching func_005082D0, 0x64
 
 glabel func_005082D0
     /* 408450 005082D0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 408454 005082D4 8600023C */  lui        $v0, %hi(D_008646D0)
+    /* 408454 005082D4 8600023C */  lui        $v0, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408458 005082D8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 40845C 005082DC D0464224 */  addiu      $v0, $v0, %lo(D_008646D0)
+    /* 40845C 005082DC D0464224 */  addiu      $v0, $v0, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408460 005082E0 1000B17F */  sq         $s1, 0x10($sp)
     /* 408464 005082E4 0000B07F */  sq         $s0, 0x0($sp)
     /* 408468 005082E8 21808500 */  addu       $s0, $a0, $a1

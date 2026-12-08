@@ -980,7 +980,7 @@ glabel func_0030BF90
     /* 20CF10 0030CD90 07000010 */  b          .L0030CDB0
     /* 20CF14 0030CD94 2D880000 */   daddu     $s1, $zero, $zero
   .L0030CD98:
-    /* 20CF18 0030CD98 A03F090C */  jal        func_0024FE80
+    /* 20CF18 0030CD98 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 20CF1C 0030CD9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 20CF20 0030CDA0 03004010 */  beqz       $v0, .L0030CDB0
     /* 20CF24 0030CDA4 00000000 */   nop

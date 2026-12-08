@@ -43,7 +43,7 @@ glabel RemoveReferencesToDeletedObject__6CWorldFP7CEntity
     /* 18731C 0028719C 00000000 */   nop
     /* 187320 002871A0 07009012 */  beq        $s4, $s0, .L002871C0
     /* 187324 002871A4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 187328 002871A8 DC75090C */  jal        func_0025D770
+    /* 187328 002871A8 DC75090C */  jal        RemoveRefsToEntity__9CPhysicalFP7CEntity
     /* 18732C 002871AC 2D280002 */   daddu     $a1, $s0, $zero
     /* 187330 002871B0 A805838E */  lw         $v1, 0x5A8($s4)
     /* 187334 002871B4 02007014 */  bne        $v1, $s0, .L002871C0
@@ -82,7 +82,7 @@ glabel RemoveReferencesToDeletedObject__6CWorldFP7CEntity
     /* 1873A4 00287224 00000000 */   nop
     /* 1873A8 00287228 09009012 */  beq        $s4, $s0, .L00287250
     /* 1873AC 0028722C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1873B0 00287230 DC75090C */  jal        func_0025D770
+    /* 1873B0 00287230 DC75090C */  jal        RemoveRefsToEntity__9CPhysicalFP7CEntity
     /* 1873B4 00287234 2D280002 */   daddu     $a1, $s0, $zero
     /* 1873B8 00287238 0000998E */  lw         $t9, 0x0($s4)
     /* 1873BC 0028723C 2D208002 */  daddu      $a0, $s4, $zero
@@ -121,7 +121,7 @@ glabel RemoveReferencesToDeletedObject__6CWorldFP7CEntity
     /* 18742C 002872AC 00000000 */   nop
     /* 187430 002872B0 03009010 */  beq        $a0, $s0, .L002872C0
     /* 187434 002872B4 2D280002 */   daddu     $a1, $s0, $zero
-    /* 187438 002872B8 DC75090C */  jal        func_0025D770
+    /* 187438 002872B8 DC75090C */  jal        RemoveRefsToEntity__9CPhysicalFP7CEntity
     /* 18743C 002872BC 00000000 */   nop
   .L002872C0:
     /* 187440 002872C0 2D182002 */  daddu      $v1, $s1, $zero

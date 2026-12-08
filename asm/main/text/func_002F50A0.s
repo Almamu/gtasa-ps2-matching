@@ -134,7 +134,7 @@ glabel func_002F50A0
     /* 1F5400 002F5280 8200013C */  lui        $at, %hi(D_0081AEB0)
     /* 1F5404 002F5284 B0AE22E4 */  swc1       $f2, %lo(D_0081AEB0)($at)
     /* 1F5408 002F5288 8200013C */  lui        $at, %hi(D_0081AEB4)
-    /* 1F540C 002F528C A82D090C */  jal        func_0024B6A0
+    /* 1F540C 002F528C A82D090C */  jal        LittleTest__Fv
     /* 1F5410 002F5290 B4AE21E4 */   swc1      $f1, %lo(D_0081AEB4)($at)
     /* 1F5414 002F5294 8200043C */  lui        $a0, %hi(D_0081AE40)
     /* 1F5418 002F5298 04000524 */  addiu      $a1, $zero, 0x4

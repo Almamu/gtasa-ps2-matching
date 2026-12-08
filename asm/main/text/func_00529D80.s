@@ -25,7 +25,7 @@ glabel func_00529D80
     /* 429F2C 00529DAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 429F30 00529DB0 0000B07F */  sq         $s0, 0x0($sp)
     /* 429F34 00529DB4 2C00878C */  lw         $a3, 0x2C($a0)
-    /* 429F38 00529DB8 B4D3868F */  lw         $a2, %gp_rel(D_006685A4)($gp)
+    /* 429F38 00529DB8 B4D3868F */  lw         $a2, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 429F3C 00529DBC 40C885DF */  ld         $a1, %gp_rel(D_00667A30)($gp)
     /* 429F40 00529DC0 68C883DF */  ld         $v1, %gp_rel(D_00667A58)($gp)
     /* 429F44 00529DC4 50C882DF */  ld         $v0, %gp_rel(D_00667A40)($gp)
@@ -161,7 +161,7 @@ glabel func_00529D80
     /* 42A130 00529FB0 0000E57D */  sq         $a1, 0x0($t7)
     /* 42A134 00529FB4 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 42A138 00529FB8 1000EF25 */  addiu      $t7, $t7, 0x10
-    /* 42A13C 00529FBC 701482C7 */  lwc1       $f2, %gp_rel(D_0066C660)($gp)
+    /* 42A13C 00529FBC 701482C7 */  lwc1       $f2, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 42A140 00529FC0 01080046 */  sub.s      $f0, $f1, $f0
     /* 42A144 00529FC4 A000A2E7 */  swc1       $f2, 0xA0($sp)
     /* 42A148 00529FC8 A400A0E7 */  swc1       $f0, 0xA4($sp)

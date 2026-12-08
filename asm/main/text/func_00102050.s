@@ -29,7 +29,7 @@ glabel func_00102050
     /* 2210 00102090 2D204000 */   daddu     $a0, $v0, $zero
     /* 2214 00102094 2D884000 */  daddu      $s1, $v0, $zero
     /* 2218 00102098 2D204002 */  daddu      $a0, $s2, $zero
-    /* 221C 0010209C E82B040C */  jal        func_0010AFA0
+    /* 221C 0010209C E82B040C */  jal        SetNumberOfBones__19CAnimBlendClumpDataFi
     /* 2220 001020A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 2224 001020A4 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 2228 001020A8 2D206002 */   daddu     $a0, $s3, $zero

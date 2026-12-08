@@ -74,7 +74,7 @@ glabel func_0010CD50
     /* CFC0 0010CE40 180065AE */   sw        $a1, 0x18($s3)
     /* CFC4 0010CE44 2D206002 */  daddu      $a0, $s3, $zero
     /* CFC8 0010CE48 000F0524 */  addiu      $a1, $zero, 0xF00
-    /* CFCC 0010CE4C B433040C */  jal        func_0010CED0
+    /* CFCC 0010CE4C B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* CFD0 0010CE50 380060AE */   sw        $zero, 0x38($s3)
     /* CFD4 0010CE54 380062AE */  sw         $v0, 0x38($s3)
     /* CFD8 0010CE58 0F000010 */  b          .L0010CE98

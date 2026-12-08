@@ -74,7 +74,7 @@ glabel func_001DC760
     /* DC9C4 001DC844 1C0A20E6 */  swc1       $f0, 0xA1C($s1)
     /* DC9C8 001DC848 2D202002 */  daddu      $a0, $s1, $zero
     /* DC9CC 001DC84C B800A0C7 */  lwc1       $f0, 0xB8($sp)
-    /* DC9D0 001DC850 846D070C */  jal        func_001DB610
+    /* DC9D0 001DC850 846D070C */  jal        FlyAIPlaneInCertainDirection__8CCarCtrlFP6CPlane
     /* DC9D4 001DC854 100A20E6 */   swc1      $f0, 0xA10($s1)
     /* DC9D8 001DC858 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* DC9DC 001DC85C B48F090C */  jal        FindPlayerVehicle__Fib

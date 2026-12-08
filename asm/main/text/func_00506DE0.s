@@ -26,7 +26,7 @@ glabel func_00506DE0
     /* 406F90 00506E10 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 406F94 00506E14 2C00838C */  lw         $v1, 0x2C($a0)
     /* 406F98 00506E18 0800978C */  lw         $s7, 0x8($a0)
-    /* 406F9C 00506E1C B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 406F9C 00506E1C B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 406FA0 00506E20 0800768C */  lw         $s6, 0x8($v1)
     /* 406FA4 00506E24 2110C202 */  addu       $v0, $s6, $v0
     /* 406FA8 00506E28 0000538C */  lw         $s3, 0x0($v0)
@@ -92,7 +92,7 @@ glabel func_00506DE0
     /* 407080 00506F00 25188300 */  or         $v1, $a0, $v1
     /* 407084 00506F04 3200C210 */  beq        $a2, $v0, .L00506FD0
     /* 407088 00506F08 440083AE */   sw        $v1, 0x44($s4)
-    /* 40708C 00506F0C F0098227 */  addiu      $v0, $gp, %gp_rel(D_0066BBE0)
+    /* 40708C 00506F0C F0098227 */  addiu      $v0, $gp, %gp_rel(ms_lightsOn__17CVehicleModelInfo)
     /* 407090 00506F10 21104600 */  addu       $v0, $v0, $a2
     /* 407094 00506F14 00004290 */  lbu        $v0, 0x0($v0)
     /* 407098 00506F18 2D004010 */  beqz       $v0, .L00506FD0
@@ -252,7 +252,7 @@ glabel func_00506DE0
   .L00507160:
     /* 4072E0 00507160 1900C017 */  bnez       $fp, .L005071C8
     /* 4072E4 00507164 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 4072E8 00507168 701F140C */  jal        func_00507DC0
+    /* 4072E8 00507168 701F140C */  jal        GetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
     /* 4072EC 0050716C 00000000 */   nop
     /* 4072F0 00507170 2D804000 */  daddu      $s0, $v0, $zero
     /* 4072F4 00507174 10000012 */  beqz       $s0, .L005071B8
@@ -283,7 +283,7 @@ glabel func_00506DE0
     /* 407350 005071D0 2DA80000 */   daddu     $s5, $zero, $zero
     /* 407354 005071D4 1A00C017 */  bnez       $fp, .L00507240
     /* 407358 005071D8 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 40735C 005071DC AC1F140C */  jal        func_00507EB0
+    /* 40735C 005071DC AC1F140C */  jal        GetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
     /* 407360 005071E0 00000000 */   nop
     /* 407364 005071E4 2DA84000 */  daddu      $s5, $v0, $zero
     /* 407368 005071E8 1100A012 */  beqz       $s5, .L00507230
@@ -459,7 +459,7 @@ glabel func_00506DE0
     /* 4075E4 00507464 3001A527 */  addiu      $a1, $sp, 0x130
     /* 4075E8 00507468 F41A140C */  jal        func_00506BD0
     /* 4075EC 0050746C 2001A627 */   addiu     $a2, $sp, 0x120
-    /* 4075F0 00507470 B81F140C */  jal        func_00507EE0
+    /* 4075F0 00507470 B81F140C */  jal        GetFxSpecSpecularity__24CCustomCarEnvMapPipelineFP10RpMaterial
     /* 4075F4 00507474 2D20C002 */   daddu     $a0, $s6, $zero
     /* 4075F8 00507478 06050046 */  mov.s      $f20, $f0
     /* 4075FC 0050747C 00000000 */  nop

@@ -27,10 +27,10 @@ glabel func_005650C0
     /* 465278 005650F8 2D88E000 */   daddu     $s1, $a3, $zero
     /* 46527C 005650FC 0C001324 */  addiu      $s3, $zero, 0xC
   .L00565100:
-    /* 465280 00565100 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 465280 00565100 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 465284 00565104 04006014 */  bnez       $v1, .L00565118
     /* 465288 00565108 00000000 */   nop
-    /* 46528C 0056510C 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 46528C 0056510C 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 465290 00565110 15006010 */  beqz       $v1, .L00565168
     /* 465294 00565114 00000000 */   nop
   .L00565118:
@@ -64,10 +64,10 @@ glabel func_005650C0
     /* 465300 00565180 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 465304 00565184 18004010 */  beqz       $v0, .L005651E8
     /* 465308 00565188 00000000 */   nop
-    /* 46530C 0056518C 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 46530C 0056518C 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 465310 00565190 11004014 */  bnez       $v0, .L005651D8
     /* 465314 00565194 00000000 */   nop
-    /* 465318 00565198 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 465318 00565198 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 46531C 0056519C 0E004014 */  bnez       $v0, .L005651D8
     /* 465320 005651A0 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 465324 005651A4 B805160C */  jal        DoesAmbienceTrackOverrideRadio__12CAudioEngineFv

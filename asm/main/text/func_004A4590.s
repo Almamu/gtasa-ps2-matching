@@ -29,7 +29,7 @@ glabel func_004A4590
     /* 3A4750 004A45D0 00000000 */   nop
     /* 3A4754 004A45D4 B813868F */  lw         $a2, %gp_rel(D_0066C5A8)($gp)
     /* 3A4758 004A45D8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3A475C 004A45DC 7444040C */  jal        func_001111D0
+    /* 3A475C 004A45DC 7444040C */  jal        RpGeometryReplaceOldMaterialWithNewMaterial__FP10RpGeometryP10RpMaterialP10RpMaterial
     /* 3A4760 004A45E0 2D284002 */   daddu     $a1, $s2, $zero
     /* 3A4764 004A45E4 0C000010 */  b          .L004A4618
     /* 3A4768 004A45E8 00000000 */   nop

@@ -22,7 +22,7 @@ glabel __nw__FUi
     /* 18A4 00101724 08002010 */  beqz       $at, .L00101748
     /* 18A8 00101728 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* 18AC 0010172C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 18B0 00101730 B433040C */  jal        func_0010CED0
+    /* 18B0 00101730 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 18B4 00101734 D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 18B8 00101738 03004010 */  beqz       $v0, .L00101748
     /* 18BC 0010173C 00000000 */   nop
@@ -31,7 +31,7 @@ glabel __nw__FUi
   .L00101748:
     /* 18C8 00101748 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 18CC 0010174C 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 18D0 00101750 B433040C */  jal        func_0010CED0
+    /* 18D0 00101750 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 18D4 00101754 2D284002 */   daddu     $a1, $s2, $zero
   .L00101758:
     /* 18D8 00101758 2D804000 */  daddu      $s0, $v0, $zero
@@ -90,7 +90,7 @@ glabel __nw__FUi
     /* 199C 0010181C 08002010 */  beqz       $at, .L00101840
     /* 19A0 00101820 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* 19A4 00101824 2D284002 */  daddu      $a1, $s2, $zero
-    /* 19A8 00101828 B433040C */  jal        func_0010CED0
+    /* 19A8 00101828 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 19AC 0010182C D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 19B0 00101830 03004010 */  beqz       $v0, .L00101840
     /* 19B4 00101834 00000000 */   nop
@@ -99,7 +99,7 @@ glabel __nw__FUi
   .L00101840:
     /* 19C0 00101840 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 19C4 00101844 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 19C8 00101848 B433040C */  jal        func_0010CED0
+    /* 19C8 00101848 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 19CC 0010184C 2D284002 */   daddu     $a1, $s2, $zero
   .L00101850:
     /* 19D0 00101850 C5FF4010 */  beqz       $v0, .L00101768
@@ -116,7 +116,7 @@ glabel __nw__FUi
     /* 19F8 00101878 900084AF */  sw         $a0, %gp_rel(_fbss)($gp)
     /* 19FC 0010187C 0C00A210 */  beq        $a1, $v0, .L001018B0
     /* 1A00 00101880 9C0083AF */   sw        $v1, %gp_rel(D_0066B28C)($gp)
-    /* 1A04 00101884 9800828F */  lw         $v0, %gp_rel(D_0066B288)($gp)
+    /* 1A04 00101884 9800828F */  lw         $v0, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 1A08 00101888 80200500 */  sll        $a0, $a1, 2
     /* 1A0C 0010188C 21184400 */  addu       $v1, $v0, $a0
     /* 1A10 00101890 0000628C */  lw         $v0, 0x0($v1)

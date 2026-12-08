@@ -433,7 +433,7 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA894 002BA714 21204300 */  addu       $a0, $v0, $v1
     /* 1BA898 002BA718 42080346 */  mul.s      $f1, $f1, $f3
     /* 1BA89C 002BA71C 43080246 */  div.s      $f1, $f1, $f2
-    /* 1BA8A0 002BA720 701484C7 */  lwc1       $f4, %gp_rel(D_0066C660)($gp)
+    /* 1BA8A0 002BA720 701484C7 */  lwc1       $f4, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1BA8A4 002BA724 00008644 */  mtc1       $a2, $f0
     /* 1BA8A8 002BA728 00000000 */  nop
     /* 1BA8AC 002BA72C 01000446 */  sub.s      $f0, $f0, $f4
@@ -459,7 +459,7 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA8FC 002BA77C 42080346 */  mul.s      $f1, $f1, $f3
     /* 1BA900 002BA780 43010246 */  div.s      $f5, $f0, $f2
     /* 1BA904 002BA784 43080246 */  div.s      $f1, $f1, $f2
-    /* 1BA908 002BA788 701484C7 */  lwc1       $f4, %gp_rel(D_0066C660)($gp)
+    /* 1BA908 002BA788 701484C7 */  lwc1       $f4, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1BA90C 002BA78C 00008344 */  mtc1       $v1, $f0
     /* 1BA910 002BA790 00000000 */  nop
     /* 1BA914 002BA794 01000446 */  sub.s      $f0, $f0, $f4

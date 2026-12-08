@@ -304,13 +304,13 @@ glabel func_0059BF00
     /* 49C4B0 0059C330 2D304000 */  daddu      $a2, $v0, $zero
     /* 49C4B4 0059C334 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 49C4B8 0059C338 2D280000 */  daddu      $a1, $zero, $zero
-    /* 49C4BC 0059C33C FC880A0C */  jal        func_002A23F0
+    /* 49C4BC 0059C33C FC880A0C */  jal        SetUpSkip__10CGameLogicF7CVectorfbP8CVehicleb
     /* 49C4C0 0059C340 01000724 */   addiu     $a3, $zero, 0x1
     /* 49C4C4 0059C344 8E010010 */  b          .L0059C980
     /* 49C4C8 0059C348 2D100000 */   daddu     $v0, $zero, $zero
     /* 49C4CC 0059C34C 00000000 */  nop
   jlabel .L0059C350
-    /* 49C4D0 0059C350 3C8B0A0C */  jal        func_002A2CF0
+    /* 49C4D0 0059C350 3C8B0A0C */  jal        IsSkipWaitingForScriptToFadeIn__10CGameLogicFv
     /* 49C4D4 0059C354 00000000 */   nop
     /* 49C4D8 0059C358 2B280200 */  sltu       $a1, $zero, $v0
     /* 49C4DC 0059C35C 381E0C0C */  jal        func_003078E0
@@ -405,7 +405,7 @@ glabel func_0059BF00
     /* 49C620 0059C4A0 2D300000 */  daddu      $a2, $zero, $zero
     /* 49C624 0059C4A4 2D400000 */  daddu      $t0, $zero, $zero
     /* 49C628 0059C4A8 2D480000 */  daddu      $t1, $zero, $zero
-    /* 49C62C 0059C4AC 185E130C */  jal        func_004D7860
+    /* 49C62C 0059C4AC 185E130C */  jal        SetUpConversationNode__14CConversationsFPcPcPciii
     /* 49C630 0059C4B0 23380200 */   negu      $a3, $v0
     /* 49C634 0059C4B4 32010010 */  b          .L0059C980
     /* 49C638 0059C4B8 2D100000 */   daddu     $v0, $zero, $zero
@@ -605,9 +605,9 @@ glabel func_0059BF00
     /* 49C908 0059C788 03004010 */  beqz       $v0, .L0059C798
     /* 49C90C 0059C78C 01000224 */   addiu     $v0, $zero, 0x1
     /* 49C910 0059C790 03000010 */  b          .L0059C7A0
-    /* 49C914 0059C794 BC0A82A3 */   sb        $v0, %gp_rel(D_0066BCAC)($gp)
+    /* 49C914 0059C794 BC0A82A3 */   sb        $v0, %gp_rel(bScriptCoopGameGoingOn__10CGameLogic)($gp)
   .L0059C798:
-    /* 49C918 0059C798 BC0A80A3 */  sb         $zero, %gp_rel(D_0066BCAC)($gp)
+    /* 49C918 0059C798 BC0A80A3 */  sb         $zero, %gp_rel(bScriptCoopGameGoingOn__10CGameLogic)($gp)
     /* 49C91C 0059C79C 00000000 */  nop
   .L0059C7A0:
     /* 49C920 0059C7A0 77000010 */  b          .L0059C980
@@ -718,7 +718,7 @@ glabel func_0059BF00
     /* 49CA90 0059C910 1B000010 */  b          .L0059C980
     /* 49CA94 0059C914 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0059C918
-    /* 49CA98 0059C918 505D130C */  jal        func_004D7540
+    /* 49CA98 0059C918 505D130C */  jal        DoneSettingUpConversation__14CConversationsFb
     /* 49CA9C 0059C91C 01000424 */   addiu     $a0, $zero, 0x1
     /* 49CAA0 0059C920 17000010 */  b          .L0059C980
     /* 49CAA4 0059C924 2D100000 */   daddu     $v0, $zero, $zero

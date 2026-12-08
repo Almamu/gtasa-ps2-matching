@@ -13,11 +13,11 @@ glabel func_0028E370
     /* 18E4F0 0028E370 00FFBD27 */  addiu      $sp, $sp, -0x100
     /* 18E4F4 0028E374 6000033C */  lui        $v1, %hi(D_005FE190)
     /* 18E4F8 0028E378 9000BFFF */  sd         $ra, 0x90($sp)
-    /* 18E4FC 0028E37C 6900053C */  lui        $a1, %hi(D_0068ACF0)
+    /* 18E4FC 0028E37C 6900053C */  lui        $a1, %hi(mod_HandlingManager)
     /* 18E500 0028E380 8000BE7F */  sq         $fp, 0x80($sp)
     /* 18E504 0028E384 90E16324 */  addiu      $v1, $v1, %lo(D_005FE190)
     /* 18E508 0028E388 7000B77F */  sq         $s7, 0x70($sp)
-    /* 18E50C 0028E38C F0ACA524 */  addiu      $a1, $a1, %lo(D_0068ACF0)
+    /* 18E50C 0028E38C F0ACA524 */  addiu      $a1, $a1, %lo(mod_HandlingManager)
     /* 18E510 0028E390 6000B67F */  sq         $s6, 0x60($sp)
     /* 18E514 0028E394 2DB80000 */  daddu      $s7, $zero, $zero
     /* 18E518 0028E398 5000B57F */  sq         $s5, 0x50($sp)
@@ -181,7 +181,7 @@ glabel func_0028E370
     /* 18E77C 0028E5FC 2D288002 */  daddu      $a1, $s4, $zero
     /* 18E780 0028E600 21105000 */  addu       $v0, $v0, $s0
     /* 18E784 0028E604 0800468C */  lw         $a2, 0x8($v0)
-    /* 18E788 0028E608 58380A0C */  jal        func_0028E160
+    /* 18E788 0028E608 58380A0C */  jal        SetVehicleComponentFlags__17CVehicleModelInfoFP7RwFrameUi
     /* 18E78C 0028E60C 2D206002 */   daddu     $a0, $s3, $zero
     /* 18E790 0028E610 5C00658E */  lw         $a1, 0x5C($s3)
     /* 18E794 0028E614 3804A380 */  lb         $v1, 0x438($a1)
@@ -323,15 +323,15 @@ glabel func_0028E370
     /* 18E988 0028E808 00000000 */   nop
   .L0028E80C:
     /* 18E98C 0028E80C 0000248E */  lw         $a0, 0x0($s1)
-    /* 18E990 0028E810 2900053C */  lui        $a1, %hi(func_0028D840)
-    /* 18E994 0028E814 40D8A524 */  addiu      $a1, $a1, %lo(func_0028D840)
+    /* 18E990 0028E810 2900053C */  lui        $a1, %hi(CollapseFramesCB__17CVehicleModelInfoFP7RwFramePv)
+    /* 18E994 0028E814 40D8A524 */  addiu      $a1, $a1, %lo(CollapseFramesCB__17CVehicleModelInfoFP7RwFramePv)
     /* 18E998 0028E818 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 18E99C 0028E81C 2D308000 */   daddu     $a2, $a0, $zero
     /* 18E9A0 0028E820 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 18E9A4 0028E824 0000248E */   lw        $a0, 0x0($s1)
     /* 18E9A8 0028E828 0000248E */  lw         $a0, 0x0($s1)
-    /* 18E9AC 0028E82C 2900053C */  lui        $a1, %hi(func_0028E100)
-    /* 18E9B0 0028E830 00E1A524 */  addiu      $a1, $a1, %lo(func_0028E100)
+    /* 18E9AC 0028E82C 2900053C */  lui        $a1, %hi(GetOkAndDamagedAtomicCB__FP8RwObjectPv)
+    /* 18E9B0 0028E830 00E1A524 */  addiu      $a1, $a1, %lo(GetOkAndDamagedAtomicCB__FP8RwObjectPv)
     /* 18E9B4 0028E834 42FC0C0C */  jal        RwFrameForAllObjects
     /* 18E9B8 0028E838 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 18E9BC 0028E83C E000A28F */  lw         $v0, 0xE0($sp)
@@ -367,7 +367,7 @@ glabel func_0028E370
     /* 18EA2C 0028E8AC 0000258E */  lw         $a1, 0x0($s1)
     /* 18EA30 0028E8B0 21105400 */  addu       $v0, $v0, $s4
     /* 18EA34 0028E8B4 0800468C */  lw         $a2, 0x8($v0)
-    /* 18EA38 0028E8B8 58380A0C */  jal        func_0028E160
+    /* 18EA38 0028E8B8 58380A0C */  jal        SetVehicleComponentFlags__17CVehicleModelInfoFP7RwFrameUi
     /* 18EA3C 0028E8BC 2D206002 */   daddu     $a0, $s3, $zero
     /* 18EA40 0028E8C0 0000458E */  lw         $a1, 0x0($s2)
     /* 18EA44 0028E8C4 0100043C */  lui        $a0, (0x10004 >> 16)
@@ -457,8 +457,8 @@ glabel func_0028E370
     /* 18EB94 0028EA14 00000000 */  nop
   .L0028EA18:
     /* 18EB98 0028EA18 0000248E */  lw         $a0, 0x0($s1)
-    /* 18EB9C 0028EA1C 2900053C */  lui        $a1, %hi(func_0028D840)
-    /* 18EBA0 0028EA20 40D8A524 */  addiu      $a1, $a1, %lo(func_0028D840)
+    /* 18EB9C 0028EA1C 2900053C */  lui        $a1, %hi(CollapseFramesCB__17CVehicleModelInfoFP7RwFramePv)
+    /* 18EBA0 0028EA20 40D8A524 */  addiu      $a1, $a1, %lo(CollapseFramesCB__17CVehicleModelInfoFP7RwFramePv)
     /* 18EBA4 0028EA24 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 18EBA8 0028EA28 2D308000 */   daddu     $a2, $a0, $zero
     /* 18EBAC 0028EA2C 5CFE0C0C */  jal        RwFrameUpdateObjects

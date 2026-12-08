@@ -12,7 +12,7 @@ dlabel D_0065C0C0
     /* 55C248 0065C0C8 10182000 */ .word func_00201810
     /* 55C24C 0065C0CC B0182300 */ .word Add__7CEntityFv
     /* 55C250 0065C0D0 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55C254 0065C0D4 101E2300 */ .word func_00231E10
+    /* 55C254 0065C0D4 101E2300 */ .word Remove__7CEntityFv
     /* 55C258 0065C0D8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55C25C 0065C0DC 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 55C260 0065C0E0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
@@ -20,13 +20,13 @@ dlabel D_0065C0C0
     /* 55C268 0065C0E8 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 55C26C 0065C0EC A0EF2200 */ .word func_0022EFA0
     /* 55C270 0065C0F0 90182000 */ .word func_00201890
-    /* 55C274 0065C0F4 A0182000 */ .word func_002018A0
+    /* 55C274 0065C0F4 A0182000 */ .word ProcessCollision__17CAnimatedBuildingFv
     /* 55C278 0065C0F8 20FB1800 */ .word func_0018FB20
     /* 55C27C 0065C0FC 30FB1800 */ .word func_0018FB30
     /* 55C280 0065C100 10EF1700 */ .word func_0017EF10
     /* 55C284 0065C104 40FB1800 */ .word func_0018FB40
     /* 55C288 0065C108 50FB1800 */ .word func_0018FB50
-    /* 55C28C 0065C10C D0172000 */ .word func_002017D0
+    /* 55C28C 0065C10C D0172000 */ .word PreRender__17CAnimatedBuildingFv
     /* 55C290 0065C110 60132300 */ .word Render__7CEntityFv
     /* 55C294 0065C114 10032700 */ .word func_00270310
     /* 55C298 0065C118 90032700 */ .word func_00270390

@@ -82,7 +82,7 @@ glabel func_00242F30
     /* 1431B8 00243038 00000000 */   nop
     /* 1431BC 0024303C 505A130C */  jal        func_004D6940
     /* 1431C0 00243040 00000000 */   nop
-    /* 1431C4 00243044 605F130C */  jal        func_004D7D80
+    /* 1431C4 00243044 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* 1431C8 00243048 00000000 */   nop
     /* 1431CC 0024304C 4C7F060C */  jal        func_0019FD30
     /* 1431D0 00243050 00000000 */   nop

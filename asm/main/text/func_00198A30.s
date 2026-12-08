@@ -93,11 +93,11 @@ glabel PutOnGoggles__4CPedFv
     /* 98CDC 00198B5C 2D206002 */  daddu      $a0, $s3, $zero
     /* 98CE0 00198B60 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 98CE4 00198B64 340542AE */   sw        $v0, 0x534($s2)
-    /* 98CE8 00198B68 2C168427 */  addiu      $a0, $gp, %gp_rel(D_0066C81C)
+    /* 98CE8 00198B68 2C168427 */  addiu      $a0, $gp, %gp_rel(m_bInfraredVision__12CPostEffects)
     /* 98CEC 00198B6C 01000324 */  addiu      $v1, $zero, 0x1
     /* 98CF0 00198B70 380544AE */  sw         $a0, 0x538($s2)
     /* 98CF4 00198B74 34000010 */  b          .L00198C48
-    /* 98CF8 00198B78 2C1683A3 */   sb        $v1, %gp_rel(D_0066C81C)($gp)
+    /* 98CF8 00198B78 2C1683A3 */   sb        $v1, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
   .L00198B7C:
     /* 98CFC 00198B7C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 98D00 00198B80 31000312 */  beq        $s0, $v1, .L00198C48
@@ -150,10 +150,10 @@ glabel PutOnGoggles__4CPedFv
     /* 98DAC 00198C2C 2D206002 */  daddu      $a0, $s3, $zero
     /* 98DB0 00198C30 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 98DB4 00198C34 340542AE */   sw        $v0, 0x534($s2)
-    /* 98DB8 00198C38 24168427 */  addiu      $a0, $gp, %gp_rel(D_0066C814)
+    /* 98DB8 00198C38 24168427 */  addiu      $a0, $gp, %gp_rel(m_bNightVision__12CPostEffects)
     /* 98DBC 00198C3C 01000324 */  addiu      $v1, $zero, 0x1
     /* 98DC0 00198C40 380544AE */  sw         $a0, 0x538($s2)
-    /* 98DC4 00198C44 241683A3 */  sb         $v1, %gp_rel(D_0066C814)($gp)
+    /* 98DC4 00198C44 241683A3 */  sb         $v1, %gp_rel(m_bNightVision__12CPostEffects)($gp)
   .L00198C48:
     /* 98DC8 00198C48 01000324 */  addiu      $v1, $zero, 0x1
   .L00198C4C:

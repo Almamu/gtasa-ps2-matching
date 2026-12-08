@@ -174,7 +174,7 @@ glabel func_0088EEF0
     /* 17C0 0088F140 544D220C */  jal        func_00893550
     /* 17C4 0088F144 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L0088F148:
-    /* 17C8 0088F148 1870130C */  jal        func_004DC060
+    /* 17C8 0088F148 1870130C */  jal        ClearIplsNeededAtPosn__9CIplStoreFv
     /* 17CC 0088F14C 00000000 */   nop
     /* 17D0 0088F150 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 17D4 0088F154 800F80AF */  sw         $zero, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -243,7 +243,7 @@ glabel func_0088EEF0
     /* 18C4 0088F244 2D200000 */   daddu     $a0, $zero, $zero
     /* 18C8 0088F248 2D204000 */  daddu      $a0, $v0, $zero
     /* 18CC 0088F24C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 18D0 0088F250 A81D090C */  jal        func_002476A0
+    /* 18D0 0088F250 A81D090C */  jal        Clear__4CPadFbb
     /* 18D4 0088F254 2D300000 */   daddu     $a2, $zero, $zero
     /* 18D8 0088F258 001B8293 */  lbu        $v0, 0x1B00($gp) /* Failed to symbolize address 0x0066CCF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 18DC 0088F25C 4A004010 */  beqz       $v0, .L0088F388

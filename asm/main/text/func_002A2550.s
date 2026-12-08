@@ -26,7 +26,7 @@ glabel func_002A2550
     /* 1A2700 002A2580 41000010 */  b          .L002A2688
     /* 1A2704 002A2584 00000000 */   nop
   .L002A2588:
-    /* 1A2708 002A2588 C40A838F */  lw         $v1, %gp_rel(D_0066BCB4)($gp)
+    /* 1A2708 002A2588 C40A838F */  lw         $v1, %gp_rel(SkipState__10CGameLogic)($gp)
     /* 1A270C 002A258C 01000224 */  addiu      $v0, $zero, 0x1
     /* 1A2710 002A2590 03006210 */  beq        $v1, $v0, .L002A25A0
     /* 1A2714 002A2594 04000224 */   addiu     $v0, $zero, 0x4
@@ -68,7 +68,7 @@ glabel func_002A2550
     /* 1A27A0 002A2620 0B006214 */  bne        $v1, $v0, .L002A2650
     /* 1A27A4 002A2624 00000000 */   nop
   .L002A2628:
-    /* 1A27A8 002A2628 CC0A908F */  lw         $s0, %gp_rel(D_0066BCBC)($gp)
+    /* 1A27A8 002A2628 CC0A908F */  lw         $s0, %gp_rel(SkipVehicle__10CGameLogic)($gp)
     /* 1A27AC 002A262C 06000012 */  beqz       $s0, .L002A2648
     /* 1A27B0 002A2630 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A27B4 002A2634 B48F090C */  jal        FindPlayerVehicle__Fib
@@ -80,7 +80,7 @@ glabel func_002A2550
     /* 1A27C8 002A2648 0F000010 */  b          .L002A2688
     /* 1A27CC 002A264C 01000224 */   addiu     $v0, $zero, 0x1
   .L002A2650:
-    /* 1A27D0 002A2650 C40A838F */  lw         $v1, %gp_rel(D_0066BCB4)($gp)
+    /* 1A27D0 002A2650 C40A838F */  lw         $v1, %gp_rel(SkipState__10CGameLogic)($gp)
     /* 1A27D4 002A2654 04000224 */  addiu      $v0, $zero, 0x4
     /* 1A27D8 002A2658 09006214 */  bne        $v1, $v0, .L002A2680
     /* 1A27DC 002A265C FFFF0424 */   addiu     $a0, $zero, -0x1

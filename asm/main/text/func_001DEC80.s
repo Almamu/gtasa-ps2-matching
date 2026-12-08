@@ -106,7 +106,7 @@ glabel func_001DEC80
     /* DEF40 001DEDC0 44030146 */  c1         0x10344
     /* DEF44 001DEDC4 2D200002 */  daddu      $a0, $s0, $zero
     /* DEF48 001DEDC8 01000524 */  addiu      $a1, $zero, 0x1
-    /* DEF4C 001DEDCC 4075070C */  jal        func_001DD500
+    /* DEF4C 001DEDCC 4075070C */  jal        FlyAIHeliInCertainDirection__8CCarCtrlFP5CHeliffb
     /* DEF50 001DEDD0 06030046 */   mov.s     $f12, $f0
     /* DEF54 001DEDD4 00000000 */  nop
   .L001DEDD8:

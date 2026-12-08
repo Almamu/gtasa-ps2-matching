@@ -61,7 +61,7 @@ glabel func_0088EED0
     /* 1610 0088EF90 00000000 */   nop
     /* 1614 0088EF94 D000848F */  lw         $a0, 0xD0($gp) /* Failed to symbolize address 0x0066B2C0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1618 0088EF98 2D904000 */  daddu      $s2, $v0, $zero
-    /* 161C 0088EF9C E21A0D0C */  jal        func_00346B88
+    /* 161C 0088EF9C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 1620 0088EFA0 2D284002 */   daddu     $a1, $s2, $zero
     /* 1624 0088EFA4 2043023C */  lui        $v0, (0x43200000 >> 16)
     /* 1628 0088EFA8 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -103,7 +103,7 @@ glabel func_0088EED0
     /* 16B4 0088F034 78FE0C0C */  jal        RwFrameCreate
     /* 16B8 0088F038 00000000 */   nop
     /* 16BC 0088F03C 0000448E */  lw         $a0, 0x0($s2)
-    /* 16C0 0088F040 E21A0D0C */  jal        func_00346B88
+    /* 16C0 0088F040 E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 16C4 0088F044 2D284000 */   daddu     $a1, $v0, $zero
     /* 16C8 0088F048 0000458E */  lw         $a1, 0x0($s2)
     /* 16CC 0088F04C 822D0E0C */  jal        func_0038B608

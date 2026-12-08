@@ -168,14 +168,7 @@ void CControllerConfigManager::ReinitControls()
     ControlsManager.InitDefaultControlConfiguration();
     ControlsManager.InitDefaultControlConfigMouse(MousePointerStateHelper.GetMouseSetUp(),
                                                   FrontEndMenuManager.m_ControlMethod == CONTROL_METHOD_MOUSE_KEYBOARD);
-
-    if (AllValidWinJoys.JoyStickNum[0].bJoyAttachedToPort)
-    {
-        DIDEVCAPS devCaps;
-        devCaps.dwSize = sizeof(DIDEVCAPS);
-        ((IDirectInputDevice8 *)PSGLOBAL(m_field20))->GetCapabilities(&devCaps);
-        ControlsManager.InitDefaultControlConfigJoyPad(devCaps.dwButtons);
-    }
+    // (the PC's DirectInput joystick's buttons are gone here: the PS2 has none)
 }
 
 void CControllerConfigManager::InitDefaultControlConfiguration()

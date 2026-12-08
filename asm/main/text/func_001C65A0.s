@@ -20,7 +20,7 @@ glabel func_001C65A0
     /* C673C 001C65BC 0C00B7E7 */  swc1       $f23, 0xC($sp)
     /* C6740 001C65C0 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* C6744 001C65C4 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* C6748 001C65C8 904D070C */  jal        func_001D3640
+    /* C6748 001C65C8 904D070C */  jal        StopCarIfNodesAreInvalid__8CCarCtrlFP8CVehicle
     /* C674C 001C65CC 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* C6750 001C65D0 E4030392 */  lbu        $v1, 0x3E4($s0)
     /* C6754 001C65D4 01006330 */  andi       $v1, $v1, 0x1
@@ -79,7 +79,7 @@ glabel func_001C65A0
     /* C6818 001C6698 2A18A300 */  slt        $v1, $a1, $v1
     /* C681C 001C669C 04006014 */  bnez       $v1, .L001C66B0
     /* C6820 001C66A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* C6824 001C66A4 2C2F070C */  jal        func_001CBCB0
+    /* C6824 001C66A4 2C2F070C */  jal        PickNextNodeAccordingStrategy__8CCarCtrlFP8CVehicle
     /* C6828 001C66A8 00000000 */   nop
     /* C682C 001C66AC 00000000 */  nop
   .L001C66B0:

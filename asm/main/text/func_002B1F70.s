@@ -10,13 +10,13 @@
 nonmatching func_002B1F70, 0x148
 
 glabel func_002B1F70
-    /* 1B20F0 002B1F70 000C81C7 */  lwc1       $f1, %gp_rel(D_0066BDF0)($gp)
+    /* 1B20F0 002B1F70 000C81C7 */  lwc1       $f1, %gp_rel(NearScreenZ__9CSprite2d)($gp)
     /* 1B20F4 002B1F74 2A080400 */  slt        $at, $zero, $a0
     /* 1B20F8 002B1F78 4D002010 */  beqz       $at, .L002B20B0
     /* 1B20FC 002B1F7C 2D500000 */   daddu     $t2, $zero, $zero
-    /* 1B2100 002B1F80 FC0B82C7 */  lwc1       $f2, %gp_rel(D_0066BDEC)($gp)
-    /* 1B2104 002B1F84 7C00093C */  lui        $t1, %hi(D_007C33F0)
-    /* 1B2108 002B1F88 F0332925 */  addiu      $t1, $t1, %lo(D_007C33F0)
+    /* 1B2100 002B1F80 FC0B82C7 */  lwc1       $f2, %gp_rel(RecipNearClip__9CSprite2d)($gp)
+    /* 1B2104 002B1F84 7C00093C */  lui        $t1, %hi(maVertices__9CSprite2d)
+    /* 1B2108 002B1F88 F0332925 */  addiu      $t1, $t1, %lo(maVertices__9CSprite2d)
     /* 1B210C 002B1F8C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 1B2110 002B1F90 00008344 */  mtc1       $v1, $f0
     /* 1B2114 002B1F94 00000000 */  nop

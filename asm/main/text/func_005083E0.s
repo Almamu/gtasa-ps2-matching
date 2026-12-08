@@ -66,10 +66,10 @@ glabel func_005083E0
     /* 408630 005084B0 25186200 */  or         $v1, $v1, $v0
     /* 408634 005084B4 5400A28F */  lw         $v0, 0x54($sp)
   .L005084B8:
-    /* 408638 005084B8 8600053C */  lui        $a1, %hi(D_008646D0)
+    /* 408638 005084B8 8600053C */  lui        $a1, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 40863C 005084BC 6400A3A3 */  sb         $v1, 0x64($sp)
     /* 408640 005084C0 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 408644 005084C4 D046A524 */  addiu      $a1, $a1, %lo(D_008646D0)
+    /* 408644 005084C4 D046A524 */  addiu      $a1, $a1, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408648 005084C8 0C000624 */  addiu      $a2, $zero, 0xC
     /* 40864C 005084CC 6600A0A7 */  sh         $zero, 0x66($sp)
     /* 408650 005084D0 0639150C */  jal        func_0054E418
@@ -78,8 +78,8 @@ glabel func_005083E0
     /* 40865C 005084DC 0100422C */  sltiu      $v0, $v0, 0x1
     /* 408660 005084E0 05004010 */  beqz       $v0, .L005084F8
     /* 408664 005084E4 00000000 */   nop
-    /* 408668 005084E8 8600023C */  lui        $v0, %hi(D_008646D0)
-    /* 40866C 005084EC D0464224 */  addiu      $v0, $v0, %lo(D_008646D0)
+    /* 408668 005084E8 8600023C */  lui        $v0, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
+    /* 40866C 005084EC D0464224 */  addiu      $v0, $v0, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408670 005084F0 0F000010 */  b          .L00508530
     /* 408674 005084F4 000002AE */   sw        $v0, 0x0($s0)
   .L005084F8:
@@ -88,9 +88,9 @@ glabel func_005083E0
     /* 408680 00508500 000002AE */  sw         $v0, 0x0($s0)
     /* 408684 00508504 0000048E */  lw         $a0, 0x0($s0)
     /* 408688 00508508 05008014 */  bnez       $a0, .L00508520
-    /* 40868C 0050850C 8600033C */   lui       $v1, %hi(D_008646D0)
+    /* 40868C 0050850C 8600033C */   lui       $v1, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408690 00508510 2D102002 */  daddu      $v0, $s1, $zero
-    /* 408694 00508514 D0466324 */  addiu      $v1, $v1, %lo(D_008646D0)
+    /* 408694 00508514 D0466324 */  addiu      $v1, $v1, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408698 00508518 07000010 */  b          .L00508538
     /* 40869C 0050851C 000003AE */   sw        $v1, 0x0($s0)
   .L00508520:

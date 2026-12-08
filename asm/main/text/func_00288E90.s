@@ -241,14 +241,14 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 189348 002891C8 04007326 */   addiu     $s3, $s3, 0x4
     /* 18934C 002891CC 00000000 */  nop
   .L002891D0:
-    /* 189350 002891D0 1C82070C */  jal        func_001E0870
+    /* 189350 002891D0 1C82070C */  jal        IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
     /* 189354 002891D4 2D20A002 */   daddu     $a0, $s5, $zero
     /* 189358 002891D8 03004010 */  beqz       $v0, .L002891E8
     /* 18935C 002891DC 2D20A002 */   daddu     $a0, $s5, $zero
     /* 189360 002891E0 18AB0B0C */  jal        func_002EAC60
     /* 189364 002891E4 00000000 */   nop
   .L002891E8:
-    /* 189368 002891E8 3082070C */  jal        func_001E08C0
+    /* 189368 002891E8 3082070C */  jal        RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
     /* 18936C 002891EC 2D20A002 */   daddu     $a0, $s5, $zero
     /* 189370 002891F0 0000B98E */  lw         $t9, 0x0($s5)
     /* 189374 002891F4 1400398F */  lw         $t9, 0x14($t9)

@@ -62,7 +62,7 @@ glabel func_001B2A90
     /* B2CC4 001B2B44 00108344 */  mtc1       $v1, $f2
     /* B2CC8 001B2B48 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* B2CCC 001B2B4C 00188244 */  mtc1       $v0, $f3
-    /* B2CD0 001B2B50 701484C7 */  lwc1       $f4, %gp_rel(D_0066C660)($gp)
+    /* B2CD0 001B2B50 701484C7 */  lwc1       $f4, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* B2CD4 001B2B54 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* B2CD8 001B2B58 00008244 */  mtc1       $v0, $f0
     /* B2CDC 001B2B5C 0F008330 */  andi       $v1, $a0, 0xF
@@ -107,7 +107,7 @@ glabel func_001B2A90
     /* B2D70 001B2BF0 2D284000 */   daddu     $a1, $v0, $zero
     /* B2D74 001B2BF4 00000000 */  nop
   .L001B2BF8:
-    /* B2D78 001B2BF8 80BE080C */  jal        func_0022FA00
+    /* B2D78 001B2BF8 80BE080C */  jal        PreRender__7CEntityFv
     /* B2D7C 001B2BFC 2D200002 */   daddu     $a0, $s0, $zero
     /* B2D80 001B2C00 580101C6 */  lwc1       $f1, 0x158($s0)
     /* B2D84 001B2C04 803F033C */  lui        $v1, (0x3F800000 >> 16)

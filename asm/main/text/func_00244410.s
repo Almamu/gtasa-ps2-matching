@@ -24,7 +24,7 @@ glabel DrasticTidyUpMemory__5CGameFb
     /* 1445BC 0024443C 2D284002 */  daddu      $a1, $s2, $zero
     /* 1445C0 00244440 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1445C4 00244444 840784A3 */   sb        $a0, %gp_rel(D_0066B974)($gp)
-    /* 1445C8 00244448 5004040C */  jal        func_00101140
+    /* 1445C8 00244448 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* 1445CC 0024444C 00000000 */   nop
     /* 1445D0 00244450 0300013C */  lui        $at, (0x3D090 >> 16)
     /* 1445D4 00244454 90D02134 */  ori        $at, $at, (0x3D090 & 0xFFFF)
@@ -39,7 +39,7 @@ glabel DrasticTidyUpMemory__5CGameFb
     /* 1445F8 00244478 01001164 */   daddiu    $s1, $zero, 0x1
     /* 1445FC 0024447C 00000000 */  nop
   .L00244480:
-    /* 144600 00244480 5004040C */  jal        func_00101140
+    /* 144600 00244480 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* 144604 00244484 00000000 */   nop
     /* 144608 00244488 0300013C */  lui        $at, (0x3D090 >> 16)
     /* 14460C 0024448C 90D02134 */  ori        $at, $at, (0x3D090 & 0xFFFF)

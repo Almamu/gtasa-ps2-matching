@@ -129,9 +129,9 @@ glabel __ct__11CAutomobileFiUcUc
     /* 41730 001415B0 09F82003 */  jalr       $t9
     /* 41734 001415B4 2D204002 */   daddu     $a0, $s2, $zero
     /* 41738 001415B8 FF006532 */  andi       $a1, $s3, 0xFF
-    /* 4173C 001415BC 6900033C */  lui        $v1, %hi(D_0068ACF0)
+    /* 4173C 001415BC 6900033C */  lui        $v1, %hi(mod_HandlingManager)
     /* 41740 001415C0 C0200500 */  sll        $a0, $a1, 3
-    /* 41744 001415C4 F0AC6324 */  addiu      $v1, $v1, %lo(D_0068ACF0)
+    /* 41744 001415C4 F0AC6324 */  addiu      $v1, $v1, %lo(mod_HandlingManager)
     /* 41748 001415C8 23208500 */  subu       $a0, $a0, $a1
     /* 4174C 001415CC 0100023C */  lui        $v0, (0x10000 >> 16)
     /* 41750 001415D0 40210400 */  sll        $a0, $a0, 5
@@ -155,10 +155,10 @@ glabel __ct__11CAutomobileFiUcUc
     /* 41798 00141618 2D204002 */   daddu     $a0, $s2, $zero
     /* 4179C 0014161C 00000000 */  nop
   .L00141620:
-    /* 417A0 00141620 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 417A0 00141620 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 417A4 00141624 FF006532 */  andi       $a1, $s3, 0xFF
     /* 417A8 00141628 3899050C */  jal        GetFlyingPointer__16cHandlingDataMgrFUc
-    /* 417AC 0014162C F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
+    /* 417AC 0014162C F0AC8424 */   addiu     $a0, $a0, %lo(mod_HandlingManager)
     /* 417B0 00141630 900342AE */  sw         $v0, 0x390($s2)
     /* 417B4 00141634 2D208002 */  daddu      $a0, $s4, $zero
     /* 417B8 00141638 A041023C */  lui        $v0, (0x41A00000 >> 16)

@@ -167,7 +167,7 @@ glabel func_0058A0E0
     /* 48A498 0058A318 0000447C */  sq         $a0, 0x0($v0)
     /* 48A49C 0058A31C 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 48A4A0 0058A320 10004224 */  addiu      $v0, $v0, 0x10
-    /* 48A4A4 0058A324 701482C7 */  lwc1       $f2, %gp_rel(D_0066C660)($gp)
+    /* 48A4A4 0058A324 701482C7 */  lwc1       $f2, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 48A4A8 0058A328 01080046 */  sub.s      $f0, $f1, $f0
     /* 48A4AC 0058A32C 5000A2E7 */  swc1       $f2, 0x50($sp)
     /* 48A4B0 0058A330 5400A0E7 */  swc1       $f0, 0x54($sp)

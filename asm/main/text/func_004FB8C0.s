@@ -75,7 +75,7 @@ glabel func_004FB8C0
     /* 3FBB20 004FB9A0 0000248E */  lw         $a0, 0x0($s1)
     /* 3FBB24 004FB9A4 04008010 */  beqz       $a0, .L004FB9B8
     /* 3FBB28 004FB9A8 00000000 */   nop
-    /* 3FBB2C 004FB9AC 28F80D0C */  jal        func_0037E0A0
+    /* 3FBB2C 004FB9AC 28F80D0C */  jal        RpMaterialDestroy
     /* 3FBB30 004FB9B0 00000000 */   nop
     /* 3FBB34 004FB9B4 00000000 */  nop
   .L004FB9B8:
@@ -151,7 +151,7 @@ glabel func_004FB8C0
     /* 3FBC30 004FBAB0 0000248E */  lw         $a0, 0x0($s1)
     /* 3FBC34 004FBAB4 04008010 */  beqz       $a0, .L004FBAC8
     /* 3FBC38 004FBAB8 00000000 */   nop
-    /* 3FBC3C 004FBABC 28F80D0C */  jal        func_0037E0A0
+    /* 3FBC3C 004FBABC 28F80D0C */  jal        RpMaterialDestroy
     /* 3FBC40 004FBAC0 00000000 */   nop
     /* 3FBC44 004FBAC4 00000000 */  nop
   .L004FBAC8:
@@ -193,7 +193,7 @@ glabel func_004FB8C0
     /* 3FBCC8 004FBB48 0000048E */  lw         $a0, 0x0($s0)
     /* 3FBCCC 004FBB4C 04008010 */  beqz       $a0, .L004FBB60
     /* 3FBCD0 004FBB50 00000000 */   nop
-    /* 3FBCD4 004FBB54 28F80D0C */  jal        func_0037E0A0
+    /* 3FBCD4 004FBB54 28F80D0C */  jal        RpMaterialDestroy
     /* 3FBCD8 004FBB58 00000000 */   nop
     /* 3FBCDC 004FBB5C 00000000 */  nop
   .L004FBB60:
@@ -643,7 +643,7 @@ glabel func_004FB8C0
     /* 3FC358 004FC1D8 0000268E */  lw         $a2, 0x0($s1)
     /* 3FC35C 004FC1DC C4F10D0C */  jal        func_0037C710
     /* 3FC360 004FC1E0 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3FC364 004FC1E4 28F80D0C */  jal        func_0037E0A0
+    /* 3FC364 004FC1E4 28F80D0C */  jal        RpMaterialDestroy
     /* 3FC368 004FC1E8 0000248E */   lw        $a0, 0x0($s1)
     /* 3FC36C 004FC1EC 000020AE */  sw         $zero, 0x0($s1)
     /* 3FC370 004FC1F0 01009426 */  addiu      $s4, $s4, 0x1
@@ -687,7 +687,7 @@ glabel func_004FB8C0
     /* 3FC400 004FC280 0000248E */  lw         $a0, 0x0($s1)
     /* 3FC404 004FC284 04008010 */  beqz       $a0, .L004FC298
     /* 3FC408 004FC288 00000000 */   nop
-    /* 3FC40C 004FC28C 28F80D0C */  jal        func_0037E0A0
+    /* 3FC40C 004FC28C 28F80D0C */  jal        RpMaterialDestroy
     /* 3FC410 004FC290 00000000 */   nop
     /* 3FC414 004FC294 00000000 */  nop
   .L004FC298:
@@ -720,7 +720,7 @@ glabel func_004FB8C0
     /* 3FC470 004FC2F0 0000248E */  lw         $a0, 0x0($s1)
     /* 3FC474 004FC2F4 04008010 */  beqz       $a0, .L004FC308
     /* 3FC478 004FC2F8 00000000 */   nop
-    /* 3FC47C 004FC2FC 28F80D0C */  jal        func_0037E0A0
+    /* 3FC47C 004FC2FC 28F80D0C */  jal        RpMaterialDestroy
     /* 3FC480 004FC300 00000000 */   nop
     /* 3FC484 004FC304 00000000 */  nop
   .L004FC308:

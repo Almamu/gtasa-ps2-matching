@@ -53,9 +53,9 @@ glabel func_0015ECF0
     /* 5EF10 0015ED90 09F82003 */  jalr       $t9
     /* 5EF14 0015ED94 2D204002 */   daddu     $a0, $s2, $zero
     /* 5EF18 0015ED98 FF000532 */  andi       $a1, $s0, 0xFF
-    /* 5EF1C 0015ED9C 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 5EF1C 0015ED9C 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 5EF20 0015EDA0 C0100500 */  sll        $v0, $a1, 3
-    /* 5EF24 0015EDA4 F0AC8424 */  addiu      $a0, $a0, %lo(D_0068ACF0)
+    /* 5EF24 0015EDA4 F0AC8424 */  addiu      $a0, $a0, %lo(mod_HandlingManager)
     /* 5EF28 0015EDA8 23104500 */  subu       $v0, $v0, $a1
     /* 5EF2C 0015EDAC 40110200 */  sll        $v0, $v0, 5
     /* 5EF30 0015EDB0 21108200 */  addu       $v0, $a0, $v0
@@ -65,11 +65,11 @@ glabel func_0015ECF0
     /* 5EF40 0015EDC0 D000428C */  lw         $v0, 0xD0($v0)
     /* 5EF44 0015EDC4 3899050C */  jal        GetFlyingPointer__16cHandlingDataMgrFUc
     /* 5EF48 0015EDC8 940342AE */   sw        $v0, 0x394($s2)
-    /* 5EF4C 0015EDCC 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 5EF4C 0015EDCC 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 5EF50 0015EDD0 FF000532 */  andi       $a1, $s0, 0xFF
     /* 5EF54 0015EDD4 900342AE */  sw         $v0, 0x390($s2)
     /* 5EF58 0015EDD8 4C99050C */  jal        GetBoatPointer__16cHandlingDataMgrFUc
-    /* 5EF5C 0015EDDC F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
+    /* 5EF5C 0015EDDC F0AC8424 */   addiu     $a0, $a0, %lo(mod_HandlingManager)
     /* 5EF60 0015EDE0 380642AE */  sw         $v0, 0x638($s2)
     /* 5EF64 0015EDE4 2D202002 */  daddu      $a0, $s1, $zero
     /* 5EF68 0015EDE8 3C044526 */  addiu      $a1, $s2, 0x43C

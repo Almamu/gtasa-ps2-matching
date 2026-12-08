@@ -249,7 +249,7 @@ glabel func_001CBEE0
     /* CC3E0 001CC260 2D100000 */   daddu     $v0, $zero, $zero
     /* CC3E4 001CC264 00000000 */  nop
   .L001CC268:
-    /* CC3E8 001CC268 E88C070C */  jal        func_001E33A0
+    /* CC3E8 001CC268 E88C070C */  jal        IsAnyoneParking__8CCarCtrlFv
     /* CC3EC 001CC26C 00000000 */   nop
     /* CC3F0 001CC270 03004010 */  beqz       $v0, .L001CC280
     /* CC3F4 001CC274 00000000 */   nop
@@ -402,7 +402,7 @@ glabel func_001CBEE0
     /* CC618 001CC498 2D100000 */   daddu     $v0, $zero, $zero
     /* CC61C 001CC49C 00000000 */  nop
   .L001CC4A0:
-    /* CC620 001CC4A0 E88C070C */  jal        func_001E33A0
+    /* CC620 001CC4A0 E88C070C */  jal        IsAnyoneParking__8CCarCtrlFv
     /* CC624 001CC4A4 00000000 */   nop
     /* CC628 001CC4A8 03004010 */  beqz       $v0, .L001CC4B8
     /* CC62C 001CC4AC 00000000 */   nop

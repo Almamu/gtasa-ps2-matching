@@ -43,7 +43,7 @@ glabel func_00242AB0
     /* 142CA4 00242B24 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 142CA8 00242B28 A0230E0C */  jal        func_00388E80
     /* 142CAC 00242B2C 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
-    /* 142CB0 00242B30 5448040C */  jal        func_00112150
+    /* 142CB0 00242B30 5448040C */  jal        CameraDestroy__FP8RwCamera
     /* 142CB4 00242B34 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 142CB8 00242B38 081280AF */  sw         $zero, %gp_rel(Scene)($gp)
     /* 142CBC 00242B3C AC420A0C */  jal        func_00290AB0

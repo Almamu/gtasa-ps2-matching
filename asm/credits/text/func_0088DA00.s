@@ -7005,7 +7005,7 @@ glabel func_0088DA00
     /* 6DB8 00894738 86A30046 */  mov.s      $f14, $f20
     /* 6DBC 0089473C 0C52220C */  jal        func_00894830
     /* 6DC0 00894740 46630046 */   mov.s     $f13, $f12
-    /* 6DC4 00894744 C4A10A0C */  jal        func_002A8710
+    /* 6DC4 00894744 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 6DC8 00894748 00000000 */   nop
     /* 6DCC 0089474C 7000013C */  lui        $at, (0x700000 >> 16)
     /* 6DD0 00894750 6DE62390 */  lbu        $v1, -0x1993($at)

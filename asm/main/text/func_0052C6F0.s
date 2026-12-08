@@ -54,10 +54,10 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42C900 0052C780 00000000 */   nop
     /* 42C904 0052C784 00000000 */  nop
   .L0052C788:
-    /* 42C908 0052C788 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 42C908 0052C788 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 42C90C 0052C78C 16004014 */  bnez       $v0, .L0052C7E8
     /* 42C910 0052C790 00000000 */   nop
-    /* 42C914 0052C794 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 42C914 0052C794 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 42C918 0052C798 13004014 */  bnez       $v0, .L0052C7E8
     /* 42C91C 0052C79C 2D200000 */   daddu     $a0, $zero, $zero
     /* 42C920 0052C7A0 D823090C */  jal        GetPad__4CPadFi
@@ -92,10 +92,10 @@ glabel InputStandardMenu__11CMenuSystemFUc
   .L0052C80C:
     /* 42C98C 0052C80C 1A006010 */  beqz       $v1, .L0052C878
     /* 42C990 0052C810 00000000 */   nop
-    /* 42C994 0052C814 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 42C994 0052C814 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 42C998 0052C818 0B006014 */  bnez       $v1, .L0052C848
     /* 42C99C 0052C81C 00000000 */   nop
-    /* 42C9A0 0052C820 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 42C9A0 0052C820 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 42C9A4 0052C824 08006014 */  bnez       $v1, .L0052C848
     /* 42C9A8 0052C828 00000000 */   nop
     /* 42C9AC 0052C82C 803F023C */  lui        $v0, (0x3F800000 >> 16)

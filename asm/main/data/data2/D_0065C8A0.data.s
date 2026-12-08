@@ -10,15 +10,15 @@ dlabel __vt__5CBike
     /* 55CA20 0065C8A0 00000000 */ .word 0x00000000
     /* 55CA24 0065C8A4 00000000 */ .word 0x00000000
     /* 55CA28 0065C8A8 90343200 */ .word __dt__5CBikeFv
-    /* 55CA2C 0065C8AC F0BB2400 */ .word func_0024BBF0
+    /* 55CA2C 0065C8AC F0BB2400 */ .word Add__9CPhysicalFv
     /* 55CA30 0065C8B0 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55CA34 0065C8B4 A0BE2400 */ .word func_0024BEA0
+    /* 55CA34 0065C8B4 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55CA38 0065C8B8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55CA3C 0065C8BC 20353200 */ .word SetModelIndex__5CBikeFUi
     /* 55CA40 0065C8C0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55CA44 0065C8C4 F0E72200 */ .word func_0022E7F0
     /* 55CA48 0065C8C8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
-    /* 55CA4C 0065C8CC 70BB2400 */ .word func_0024BB70
+    /* 55CA4C 0065C8CC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55CA50 0065C8D0 F0523200 */ .word ProcessControl__5CBikeFv
     /* 55CA54 0065C8D4 40E52400 */ .word func_0024E540
     /* 55CA58 0065C8D8 E0F52400 */ .word func_0024F5E0

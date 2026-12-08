@@ -10,15 +10,15 @@ dlabel D_0065BA40
     /* 55BBC0 0065BA40 00000000 */ .word 0x00000000
     /* 55BBC4 0065BA44 00000000 */ .word 0x00000000
     /* 55BBC8 0065BA48 B0781600 */ .word __dt__8CVehicleFv
-    /* 55BBCC 0065BA4C F0BB2400 */ .word func_0024BBF0
+    /* 55BBCC 0065BA4C F0BB2400 */ .word Add__9CPhysicalFv
     /* 55BBD0 0065BA50 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55BBD4 0065BA54 A0BE2400 */ .word func_0024BEA0
+    /* 55BBD4 0065BA54 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55BBD8 0065BA58 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55BBDC 0065BA5C 208C1600 */ .word SetModelIndex__8CVehicleFUi
     /* 55BBE0 0065BA60 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55BBE4 0065BA64 F0E72200 */ .word func_0022E7F0
     /* 55BBE8 0065BA68 A07B1600 */ .word DeleteRwObject__8CVehicleFv
-    /* 55BBEC 0065BA6C 70BB2400 */ .word func_0024BB70
+    /* 55BBEC 0065BA6C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55BBF0 0065BA70 00E22400 */ .word func_0024E200
     /* 55BBF4 0065BA74 40E52400 */ .word func_0024E540
     /* 55BBF8 0065BA78 E0F52400 */ .word func_0024F5E0
@@ -31,7 +31,7 @@ dlabel D_0065BA40
     /* 55BC14 0065BA94 D0072700 */ .word func_002707D0
     /* 55BC18 0065BA98 10092700 */ .word func_00270910
     /* 55BC1C 0065BA9C C0EA1500 */ .word func_0015EAC0
-    /* 55BC20 0065BAA0 20D62500 */ .word func_0025D620
+    /* 55BC20 0065BAA0 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55BC24 0065BAA4 30221600 */ .word func_00162230
     /* 55BC28 0065BAA8 E0EE1700 */ .word func_0017EEE0
     /* 55BC2C 0065BAAC F0EE1700 */ .word func_0017EEF0

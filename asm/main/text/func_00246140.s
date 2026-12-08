@@ -12,10 +12,10 @@ nonmatching func_00246140, 0x1E4
 glabel func_00246140
     /* 1462C0 00246140 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1462C4 00246144 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1462C8 00246148 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 1462C8 00246148 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1462CC 0024614C 04006014 */  bnez       $v1, .L00246160
     /* 1462D0 00246150 00000000 */   nop
-    /* 1462D4 00246154 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 1462D4 00246154 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1462D8 00246158 03006010 */  beqz       $v1, .L00246168
     /* 1462DC 0024615C 00000000 */   nop
   .L00246160:

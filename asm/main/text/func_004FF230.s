@@ -37,7 +37,7 @@ glabel func_004FF230
     /* 3FF408 004FF288 2D300000 */  daddu      $a2, $zero, $zero
     /* 3FF40C 004FF28C E872448C */  lw         $a0, %lo(D_006272E8)($v0)
   .L004FF290:
-    /* 3FF410 004FF290 3E030F0C */  jal        func_003C0CF8
+    /* 3FF410 004FF290 3E030F0C */  jal        RtAnimAnimationCreate
     /* 3FF414 004FF294 00000000 */   nop
     /* 3FF418 004FF298 2D884000 */  daddu      $s1, $v0, $zero
   .L004FF29C:

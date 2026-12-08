@@ -59,7 +59,7 @@ glabel func_00592A40
     /* 492C70 00592AF0 32080046 */  c.eq.s     $f1, $f0
     /* 492C74 00592AF4 04000045 */  bc1f       .L00592B08
     /* 492C78 00592AF8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 492C7C 00592AFC C04C160C */  jal        func_00593300
+    /* 492C7C 00592AFC C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 492C80 00592B00 00000000 */   nop
     /* 492C84 00592B04 F41980E7 */  swc1       $f0, %gp_rel(D_0066CBE4)($gp)
   .L00592B08:
@@ -70,7 +70,7 @@ glabel func_00592A40
     /* 492C98 00592B18 36080046 */  c.le.s     $f1, $f0
     /* 492C9C 00592B1C 0E000145 */  bc1t       .L00592B58
     /* 492CA0 00592B20 2D200000 */   daddu     $a0, $zero, $zero
-    /* 492CA4 00592B24 C04C160C */  jal        func_00593300
+    /* 492CA4 00592B24 C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 492CA8 00592B28 00000000 */   nop
     /* 492CAC 00592B2C F41982C7 */  lwc1       $f2, %gp_rel(D_0066CBE4)($gp)
     /* 492CB0 00592B30 993E033C */  lui        $v1, (0x3E99999A >> 16)
@@ -127,7 +127,7 @@ glabel func_00592A40
     /* 492D70 00592BF0 32080046 */  c.eq.s     $f1, $f0
     /* 492D74 00592BF4 04000045 */  bc1f       .L00592C08
     /* 492D78 00592BF8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 492D7C 00592BFC C04C160C */  jal        func_00593300
+    /* 492D7C 00592BFC C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 492D80 00592C00 00000000 */   nop
     /* 492D84 00592C04 E41980E7 */  swc1       $f0, %gp_rel(D_0066CBD4)($gp)
   .L00592C08:

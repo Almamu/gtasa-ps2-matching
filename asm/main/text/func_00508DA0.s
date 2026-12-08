@@ -17,7 +17,7 @@ glabel func_00508DA0
     /* 408F30 00508DB0 0000B07F */  sq         $s0, 0x0($sp)
     /* 408F34 00508DB4 2D888000 */  daddu      $s1, $a0, $zero
     /* 408F38 00508DB8 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 408F3C 00508DBC E8D10D0C */  jal        func_003747A0
+    /* 408F3C 00508DBC E8D10D0C */  jal        RpSkinAtomicGetHAnimHierarchy
     /* 408F40 00508DC0 0000A2AC */   sw        $v0, 0x0($a1)
     /* 408F44 00508DC4 84790E0C */  jal        func_0039E610
     /* 408F48 00508DC8 2D204000 */   daddu     $a0, $v0, $zero

@@ -561,7 +561,7 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FE7E0 002FE660 040041E4 */  swc1       $f1, 0x4($v0)
     /* 1FE7E4 002FE664 2805A1C7 */  lwc1       $f1, 0x528($sp)
     /* 1FE7E8 002FE668 080041E4 */  swc1       $f1, 0x8($v0)
-    /* 1FE7EC 002FE66C 701486C7 */  lwc1       $f6, %gp_rel(D_0066C660)($gp)
+    /* 1FE7EC 002FE66C 701486C7 */  lwc1       $f6, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1FE7F0 002FE670 7805A5C7 */  lwc1       $f5, 0x578($sp)
     /* 1FE7F4 002FE674 F805A4C7 */  lwc1       $f4, 0x5F8($sp)
     /* 1FE7F8 002FE678 7405A3C7 */  lwc1       $f3, 0x574($sp)

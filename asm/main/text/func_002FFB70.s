@@ -258,9 +258,9 @@ glabel func_002FFB70
     /* 2000A0 002FFF20 24108200 */  and        $v0, $a0, $v0
     /* 2000A4 002FFF24 25104300 */  or         $v0, $v0, $v1
     /* 2000A8 002FFF28 300422A2 */  sb         $v0, 0x430($s1)
-    /* 2000AC 002FFF2C 7C03828F */  lw         $v0, %gp_rel(D_0066B56C)($gp)
+    /* 2000AC 002FFF2C 7C03828F */  lw         $v0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
     /* 2000B0 002FFF30 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 2000B4 002FFF34 7C0382AF */  sw         $v0, %gp_rel(D_0066B56C)($gp)
+    /* 2000B4 002FFF34 7C0382AF */  sw         $v0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
   .L002FFF38:
     /* 2000B8 002FFF38 30042492 */  lbu        $a0, 0x430($s1)
     /* 2000BC 002FFF3C 7C170400 */  dsll32     $v0, $a0, 29
@@ -272,9 +272,9 @@ glabel func_002FFB70
     /* 2000D4 002FFF54 80180300 */  sll        $v1, $v1, 2
     /* 2000D8 002FFF58 25104300 */  or         $v0, $v0, $v1
     /* 2000DC 002FFF5C 300422A2 */  sb         $v0, 0x430($s1)
-    /* 2000E0 002FFF60 8003828F */  lw         $v0, %gp_rel(D_0066B570)($gp)
+    /* 2000E0 002FFF60 8003828F */  lw         $v0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* 2000E4 002FFF64 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 2000E8 002FFF68 800382AF */  sw         $v0, %gp_rel(D_0066B570)($gp)
+    /* 2000E8 002FFF68 800382AF */  sw         $v0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* 2000EC 002FFF6C 00000000 */  nop
   .L002FFF70:
     /* 2000F0 002FFF70 2D202002 */  daddu      $a0, $s1, $zero

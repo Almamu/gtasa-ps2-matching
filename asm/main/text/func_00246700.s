@@ -20,7 +20,7 @@ glabel func_00246700
     /* 14689C 0024671C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1468A0 00246720 9C05040C */  jal        func_00101670
     /* 1468A4 00246724 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1468A8 00246728 2CED090C */  jal        func_0027B4B0
+    /* 1468A8 00246728 2CED090C */  jal        Initialise__6CTimerFv
     /* 1468AC 0024672C 00000000 */   nop
     /* 1468B0 00246730 6000043C */  lui        $a0, %hi(D_005FA598)
     /* 1468B4 00246734 E40A090C */  jal        func_00242B90
@@ -29,7 +29,7 @@ glabel func_00246700
     /* 1468C0 00246740 A8A58424 */  addiu      $a0, $a0, %lo(D_005FA5A8)
     /* 1468C4 00246744 04008010 */  beqz       $a0, .L00246758
     /* 1468C8 00246748 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1468CC 0024674C A04B160C */  jal        func_00592E80
+    /* 1468CC 0024674C A04B160C */  jal        SetLoadingBarMsg__14CLoadingScreenFPCcPCc
     /* 1468D0 00246750 00000000 */   nop
     /* 1468D4 00246754 00000000 */  nop
   .L00246758:
@@ -59,7 +59,7 @@ glabel func_00246700
     /* 14692C 002467AC 00000000 */  nop
   .L002467B0:
     /* 146930 002467B0 7000013C */  lui        $at, %hi(D_006FFAAC)
-    /* 146934 002467B4 50ED090C */  jal        func_0027B540
+    /* 146934 002467B4 50ED090C */  jal        Update__6CTimerFv
     /* 146938 002467B8 ACFA20A0 */   sb        $zero, %lo(D_006FFAAC)($at)
     /* 14693C 002467BC B449160C */  jal        func_005926D0
     /* 146940 002467C0 2D200000 */   daddu     $a0, $zero, $zero
@@ -243,7 +243,7 @@ glabel func_00246700
     /* 146BEC 00246A6C 00000000 */   nop
     /* 146BF0 00246A70 241B090C */  jal        func_00246C90
     /* 146BF4 00246A74 00000000 */   nop
-    /* 146BF8 00246A78 D81B090C */  jal        func_00246F60
+    /* 146BF8 00246A78 D81B090C */  jal        EmptyMainFunction2__Fv
     /* 146BFC 00246A7C 00000000 */   nop
     /* 146C00 00246A80 DC1B090C */  jal        func_00246F70
     /* 146C04 00246A84 00000000 */   nop
@@ -312,7 +312,7 @@ glabel func_00246700
   .L00246B70:
     /* 146CF0 00246B70 5018090C */  jal        func_00246140
     /* 146CF4 00246B74 00000000 */   nop
-    /* 146CF8 00246B78 D81C090C */  jal        func_00247360
+    /* 146CF8 00246B78 D81C090C */  jal        Render2dStuffAfterFade__Fv
     /* 146CFC 00246B7C 00000000 */   nop
     /* 146D00 00246B80 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 146D04 00246B84 E056160C */  jal        func_00595B80
@@ -325,7 +325,7 @@ glabel func_00246700
     /* 146D20 00246BA0 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146D24 00246BA4 086D0E0C */  jal        func_0039B420
     /* 146D28 00246BA8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146D2C 00246BAC 50ED090C */  jal        func_0027B540
+    /* 146D2C 00246BAC 50ED090C */  jal        Update__6CTimerFv
     /* 146D30 00246BB0 00000000 */   nop
     /* 146D34 00246BB4 B005040C */  jal        func_001016C0
     /* 146D38 00246BB8 00000000 */   nop
@@ -346,7 +346,7 @@ glabel func_00246700
     /* 146D6C 00246BEC 00000000 */   nop
     /* 146D70 00246BF0 CC0B090C */  jal        func_00242F30
     /* 146D74 00246BF4 00000000 */   nop
-    /* 146D78 00246BF8 5CEE090C */  jal        func_0027B970
+    /* 146D78 00246BF8 5CEE090C */  jal        Stop__6CTimerFv
     /* 146D7C 00246BFC 00000000 */   nop
     /* 146D80 00246C00 7000013C */  lui        $at, %hi(D_006FFAA9)
     /* 146D84 00246C04 01000324 */  addiu      $v1, $zero, 0x1

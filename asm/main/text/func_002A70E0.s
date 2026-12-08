@@ -251,19 +251,19 @@ glabel func_002A70E0
     /* 1A75B8 002A7438 46B30046 */   mov.s     $f13, $f22
     /* 1A75BC 002A743C 9F01A293 */  lbu        $v0, 0x19F($sp)
     /* 1A75C0 002A7440 37004010 */  beqz       $v0, .L002A7520
-    /* 1A75C4 002A7444 7000043C */   lui       $a0, %hi(D_006FF700)
+    /* 1A75C4 002A7444 7000043C */   lui       $a0, %hi(gString)
     /* 1A75C8 002A7448 FF004630 */  andi       $a2, $v0, 0xFF
-    /* 1A75CC 002A744C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1A75CC 002A744C 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1A75D0 002A7450 0444150C */  jal        sprintf
     /* 1A75D4 002A7454 20BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E10)
-    /* 1A75D8 002A7458 7000013C */  lui        $at, %hi(D_006FF700)
-    /* 1A75DC 002A745C 7000053C */  lui        $a1, %hi(D_006FF700)
-    /* 1A75E0 002A7460 00F72390 */  lbu        $v1, %lo(D_006FF700)($at)
+    /* 1A75D8 002A7458 7000013C */  lui        $at, %hi(gString)
+    /* 1A75DC 002A745C 7000053C */  lui        $a1, %hi(gString)
+    /* 1A75E0 002A7460 00F72390 */  lbu        $v1, %lo(gString)($at)
     /* 1A75E4 002A7464 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 1A75E8 002A7468 7000013C */  lui        $at, %hi(D_006FF700)
-    /* 1A75EC 002A746C 00F72290 */  lbu        $v0, %lo(D_006FF700)($at)
+    /* 1A75E8 002A7468 7000013C */  lui        $at, %hi(gString)
+    /* 1A75EC 002A746C 00F72290 */  lbu        $v0, %lo(gString)($at)
     /* 1A75F0 002A7470 09004010 */  beqz       $v0, .L002A7498
-    /* 1A75F4 002A7474 00F7A524 */   addiu     $a1, $a1, %lo(D_006FF700)
+    /* 1A75F4 002A7474 00F7A524 */   addiu     $a1, $a1, %lo(gString)
   .L002A7478:
     /* 1A75F8 002A7478 000083A0 */  sb         $v1, 0x0($a0)
     /* 1A75FC 002A747C 0100A524 */  addiu      $a1, $a1, 0x1

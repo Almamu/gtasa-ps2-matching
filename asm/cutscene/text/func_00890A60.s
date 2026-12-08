@@ -25,7 +25,7 @@ glabel func_00890A60
     /* 3110 00890A90 78FE0C0C */  jal        RwFrameCreate
     /* 3114 00890A94 00000000 */   nop
     /* 3118 00890A98 0000048E */  lw         $a0, 0x0($s0)
-    /* 311C 00890A9C E21A0D0C */  jal        func_00346B88
+    /* 311C 00890A9C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 3120 00890AA0 2D284000 */   daddu     $a1, $v0, $zero
     /* 3124 00890AA4 0000028E */  lw         $v0, 0x0($s0)
     /* 3128 00890AA8 0400428C */  lw         $v0, 0x4($v0)

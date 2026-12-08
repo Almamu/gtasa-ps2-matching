@@ -15,7 +15,7 @@ glabel func_002F5CB0
     /* 1F5E38 002F5CB8 5401838F */  lw         $v1, %gp_rel(D_0066B344)($gp)
     /* 1F5E3C 002F5CBC 12006010 */  beqz       $v1, .L002F5D08
     /* 1F5E40 002F5CC0 00000000 */   nop
-    /* 1F5E44 002F5CC4 A82D090C */  jal        func_0024B6A0
+    /* 1F5E44 002F5CC4 A82D090C */  jal        LittleTest__Fv
     /* 1F5E48 002F5CC8 00000000 */   nop
     /* 1F5E4C 002F5CCC 5801858F */  lw         $a1, %gp_rel(D_0066B348)($gp)
     /* 1F5E50 002F5CD0 2D300000 */  daddu      $a2, $zero, $zero

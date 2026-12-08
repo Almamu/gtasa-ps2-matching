@@ -71,11 +71,11 @@ glabel func_00592530
     /* 492798 00592618 01000224 */  addiu      $v0, $zero, 0x1
     /* 49279C 0059261C 28EE140C */  jal        func_0053B8A0
     /* 4927A0 00592620 000002AE */   sw        $v0, 0x0($s0)
-    /* 4927A4 00592624 8900013C */  lui        $at, %hi(D_0088D1A0)
+    /* 4927A4 00592624 8900013C */  lui        $at, %hi(m_LoadingGxtMsg1__14CLoadingScreen)
     /* 4927A8 00592628 B4DB82AF */  sw         $v0, %gp_rel(D_00668DA4)($gp)
-    /* 4927AC 0059262C A0D120A0 */  sb         $zero, %lo(D_0088D1A0)($at)
-    /* 4927B0 00592630 8900013C */  lui        $at, %hi(D_0088D1F0)
-    /* 4927B4 00592634 F0D120A0 */  sb         $zero, %lo(D_0088D1F0)($at)
+    /* 4927AC 0059262C A0D120A0 */  sb         $zero, %lo(m_LoadingGxtMsg1__14CLoadingScreen)($at)
+    /* 4927B0 00592630 8900013C */  lui        $at, %hi(m_LoadingGxtMsg2__14CLoadingScreen)
+    /* 4927B4 00592634 F0D120A0 */  sb         $zero, %lo(m_LoadingGxtMsg2__14CLoadingScreen)($at)
     /* 4927B8 00592638 8900013C */  lui        $at, %hi(D_0088D240)
     /* 4927BC 0059263C 4803040C */  jal        func_00100D20
     /* 4927C0 00592640 40D220A0 */   sb        $zero, %lo(D_0088D240)($at)
@@ -85,7 +85,7 @@ glabel func_00592530
     /* 4927D0 00592650 07002012 */  beqz       $s1, .L00592670
     /* 4927D4 00592654 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 4927D8 00592658 2D200000 */  daddu      $a0, $zero, $zero
-    /* 4927DC 0059265C C04C160C */  jal        func_00593300
+    /* 4927DC 0059265C C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 4927E0 00592660 A0DB82AF */   sw        $v0, %gp_rel(D_00668D90)($gp)
     /* 4927E4 00592664 E01980E7 */  swc1       $f0, %gp_rel(D_0066CBD0)($gp)
     /* 4927E8 00592668 D81980AF */  sw         $zero, %gp_rel(D_0066CBC8)($gp)

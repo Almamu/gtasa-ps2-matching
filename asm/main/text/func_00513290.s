@@ -12,7 +12,7 @@ nonmatching func_00513290, 0x48
 glabel func_00513290
     /* 413410 00513290 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 413414 00513294 0400A314 */  bne        $a1, $v1, .L005132A8
-    /* 413418 00513298 401684A3 */   sb        $a0, %gp_rel(D_0066C830)($gp)
+    /* 413418 00513298 401684A3 */   sb        $a0, %gp_rel(m_bDarknessFilter__12CPostEffects)($gp)
     /* 41341C 0051329C 48D4838F */  lw         $v1, %gp_rel(D_00668638)($gp)
     /* 413420 005132A0 0B000010 */  b          .L005132D0
     /* 413424 005132A4 441683AF */   sw        $v1, %gp_rel(D_0066C834)($gp)

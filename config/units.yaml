@@ -791,16 +791,8 @@ main:
     bTestSkipClampDefault$177: 0x00668558
 - src: src/Game/Renderer/CustomCarPlateMgr.cpp
   matched:
-  - SetupClump__18CCustomCarPlateMgrFP7RpClumpPcUc
   - SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
   - SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc
-  constants:
-    '@910': 0x00625CB0
-    '@911': 0x00625CC0
-    SetCarPlateMatCB__FP10RpMaterialPv: 0x004A4470
-    SetCustomCarPlateCB__FP8RpAtomicPv: 0x004A4520
-    currentCarPlateDesign: 0x0066C5AC
-    pPlateMaterial: 0x0066C5A8
 - src: src/Game/Renderer/Shadows.cpp
   matched:
   - GunShotSetsOilOnFire__8CShadowsFPC7CVectorPC7CVector
@@ -1554,6 +1546,7 @@ main:
   - ReleasePickedUpObject__5CRopeFv
   - Remove__5CRopeFv
   - SetSpeedOfTopNode__6CRopesFUi7CVector
+  - Shutdown__6CRopesFv
   constants:
     RopeNum$8861: 0x0066C438
 - src: src/Game/Core/TimeCycle.cpp
@@ -1772,6 +1765,7 @@ main:
   - __ct__28CPedDamageResponseCalculatorFPC7CEntityf11eWeaponType14ePedPieceTypesb
   - __ct__6CEventFv
   - __dt__11CEventDeathFv
+  - __dt__12CEventDamageFv
   - __dt__13CEventRevivedFv
   - __dt__17CEventVehicleDiedFv
   - __dt__19CEventDraggedOutCarFv
@@ -3107,7 +3101,6 @@ main:
 - src: src/Game/Control/cheat.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
-  - Clone__22CEventEditableResponseCFv
   - DrivebyCheat__6CCheatFv
   - DuskCheat__6CCheatFv
   - GangLandCheat__6CCheatFv
@@ -3127,9 +3120,6 @@ main:
   - WeaponSkillsCheat__6CCheatFv
   constants:
     '@10791': 0x0064A8E0
-- src: src/Game/Control/curves.cpp
-  matched:
-  - __ml__FfRC7CVector
 - src: src/Game/Control/darkel.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -3155,7 +3145,6 @@ main:
   matched:
   - AddEntryExitToStack__17CEntryExitManagerFP10CEntryExit
   - EnableBurglaryHouses__17CEntryExitManagerFb
-  - GetHeightAboveRoad__8CVehicleCFv
   - GetPositionRelativeToOutsideWorld__17CEntryExitManagerFR7CVector
   - ProcessStealableObjects__10CEntryExitFP4CPed
   - RequestObjectsInFrustum__10CEntryExitFv
@@ -3207,7 +3196,6 @@ main:
   - ClearScriptRoadBlocks__11CRoadBlocksFv
   - ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
   - RegisterScriptRoadBlock__11CRoadBlocksF7CVector7CVectorb
-  - SetIsStatic__7CEntityFb
 - src: src/Game/Control/script11.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -3389,7 +3377,6 @@ main:
   - StopPlayingHandSignal__4CPedFv
   - Teleport__4CPedF7CVectorUc
   - WorkOutHeadingForMovingFirstPerson__4CPedFf
-  - __ct__7CWeaponFv
   constants:
     '@14788': 0x006638D0
     '@15287': 0x006632C0
@@ -3559,7 +3546,6 @@ main:
 - src: src/Game/Vehicles/Bike.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
-  - AddMovingCollisionSpeed__8CVehicleFR7CVector
   - FindWheelWidth__5CBikeFb
   - Fix__5CBikeFv
   - IsComponentPresent__5CBikeCFi
@@ -4387,3 +4373,285 @@ main:
   - ResetSuspension__8CTrailerFv
   - __ct__8CTrailerFiUc
   - __dt__8CTrailerFv
+- src: src/Game/Animation/AnimBlendClumpData.cpp
+  matched:
+  - ForAllFrames__19CAnimBlendClumpDataFPFP18AnimBlendFrameDataPv_vPv
+  - SetNumberOfBones__19CAnimBlendClumpDataFi
+  - __dt__19CAnimBlendClumpDataFv
+- src: src/Game/Animation/RpAnimBlend.cpp
+  matched:
+  - RpAnimBlendCreateAnimationForHierarchy__FP16RpHAnimHierarchy
+  - RpAnimBlendKeyFrameInterpolate__FPvPvPvfPv
+  - RpAnimBlendPluginAttach__Fv
+  constants:
+    AnimBlendClumpCopy__FPvPCvii: 0x0010E8C0
+    AnimBlendClumpCreate__FPvii: 0x0010E860
+    AnimBlendClumpDestroy__FPvii: 0x0010E800
+- src: src/Game/Audio/AEAudioUtility.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - FindVehicleOfPlayer__15CAEAudioUtilityFv
+  - GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
+  - GetRandomNumberInRange__15CAEAudioUtilityFff
+  - GetRandomNumberInRange__15CAEAudioUtilityFii
+- src: src/Game/Buildings/Building.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - PreRender__17CAnimatedBuildingFv
+  - ProcessCollision__17CAnimatedBuildingFv
+  - ReplaceWithNewModel__9CBuildingFi
+  - SetIsStatic__7CEntityFb
+  - __ct__9CBuildingFv
+- src: src/Game/Buildings/IplStore.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AddIplsNeededAtPosn__9CIplStoreFRC7CVector
+  - ClearIplsNeededAtPosn__9CIplStoreFv
+  - FindIplSlot__9CIplStoreFPCc
+  - GetIplEntityIndexArray__9CIplStoreFi
+  - GetNewIplEntityIndexArray__9CIplStoreFi
+  - HaveIplsLoaded__9CIplStoreFRC7CVectori
+  - LoadAllRemainingIpls__9CIplStoreFv
+  - LoadIplBoundingBox__9CIplStoreFiPUci
+  - LoadIpl__9CIplStoreFiPUci
+  - RemoveIplAndIgnore__9CIplStoreFi
+  - RemoveIplWhenFarAway__9CIplStoreFi
+  - RemoveRelatedIpls__9CIplStoreFi
+  - RequestIplAndIgnore__9CIplStoreFi
+  - SetIfInteriorIplIsRequired__FRC9CVector2DPv
+  - SetIfIplIsRequiredReducedBB__FRC9CVector2DPv
+  - SetIfIplIsRequired__FRC9CVector2DPv
+  - SetIplsRequired__9CIplStoreFRC7CVectori
+  constants:
+    '@6001': 0x006682A0
+    '@6214': 0x006682A8
+    entityAreaCode: 0x0066C6B4
+    gCheckIplPosn: 0x0066C6A8
+    gIplPosn: 0x008584F8
+    numEntityIndexArrays: 0x0066C6AC
+    ppEntityArrayToUpdate: 0x0066C6B0
+    ppEntityIndexArray: 0x00858510
+- src: src/Game/Control/carctrl.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - ChooseCarModelToLoad__8CCarCtrlFi
+  - ChooseModel__8CCarCtrlFPi
+  - ClearInterestingVehicleList__8CCarCtrlFv
+  - Clone__22CEventEditableResponseCFv
+  - DebugLog__6CDebugFPCce
+  - FindIntersection2Lines__8CCarCtrlFffffffffPfPf
+  - FindSpeedMultiplierWithSpeedFromNodes__8CCarCtrlFSc
+  - GetAIPlaneToDoDogFightAgainstPlayer__8CCarCtrlFP11CAutomobile
+  - GetHeightAboveRoad__8CVehicleCFv
+  - InitSequence__8CCarCtrlFi
+  - Init__8CCarCtrlFv
+  - IsAnyoneParking__8CCarCtrlFv
+  - IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
+  - JoinCarWithRoadAccordingToMission__8CCarCtrlFP8CVehicle
+  - JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
+  - PickNextNodeAccordingStrategy__8CCarCtrlFP8CVehicle
+  - PruneVehiclesOfInterest__8CCarCtrlFv
+  - ReInit__8CCarCtrlFv
+  - RegisterVehicleOfInterest__8CCarCtrlFP8CVehicle
+  - RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
+  - ScriptGenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
+  - SlowCarDownForCarsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
+  - SteerAIHeliFlyingAwayFromPlayer__8CCarCtrlFP11CAutomobile
+  - SteerAIHeliToCrashAndBurn__8CCarCtrlFP11CAutomobile
+  - SteerAIPlaneToFollowEntity__8CCarCtrlFP11CAutomobile
+  - SteerAIPlaneTowardsTargetCoors__8CCarCtrlFP11CAutomobile
+  - StopCarIfNodesAreInvalid__8CCarCtrlFP8CVehicle
+  - SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
+  - TestCollisionBetween2MovingRects_OnlyFrontBumper__8CCarCtrlFP8CVehicleP8CVehicleffP7CVectorP7CVector
+  - ThisVehicleShouldTryNotToTurn__8CCarCtrlFP8CVehicle
+  - UpdateCarCount__8CCarCtrlFP8CVehicleUc
+  - WeaveThroughCarsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
+  - WeaveThroughObjectsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPfPf
+  - WeaveThroughPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
+  - __ml__FfRC7CVector
+  constants:
+    '@28968': 0x0064C200
+- src: src/Game/Control/conversations.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AwkwardSay__14CConversationsFiP4CPed
+  - ClearRecursively__17CConversationNodeFv
+  - Clear__17CConversationNodeFv
+  - Clear__25CPedToPlayerConversationsFv
+  - DoneSettingUpConversation__14CConversationsFb
+  - EndConversation__25CPedToPlayerConversationsFv
+  - FindConversationForPed__14CConversationsFP4CPed
+  - FindFreeConversationSlot__14CConversationsFv
+  - FindFreeNodeSlot__14CConversationsFv
+  - IsConversationAtNode__14CConversationsFPcP4CPed
+  - SetUpConversationNode__14CConversationsFPcPcPciii
+  - StartSettingUpConversation__14CConversationsFP4CPed
+  - Update__19CConversationForPedFv
+  constants:
+    '@11939': 0x00668290
+    '@11940': 0x00668294
+- src: src/Game/Control/gamelogic.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - DoWeaponStuffAtStartOf2PlayerGame__10CGameLogicFb
+  - ForceDeathRestart__10CGameLogicFv
+  - InitAtStartOfGame__10CGameLogicFv
+  - IsCoopGameGoingOn__10CGameLogicFv
+  - IsScriptCoopGameGoingOn__10CGameLogicFv
+  - IsSkipWaitingForScriptToFadeIn__10CGameLogicFv
+  - LaRiotsActiveHere__10CGameLogicFv
+  - RestorePedsWeapons__10CGameLogicFP4CPed
+  - SetUpSkip__10CGameLogicF7CVectorfbP8CVehicleb
+  - StopPlayerMovingFromDirection__10CGameLogicFi7CVector
+  - StorePedsWeapons__10CGameLogicFP4CPed
+  - __ct__7CWeaponFv
+- src: src/Game/Core/FileMgr.cpp
+  matched:
+  - ChangeDir__8CFileMgrFPCc
+  - SetDir__8CFileMgrFPCc
+  constants:
+    '@29': 0x006656C0
+    '@39': 0x006656C4
+- src: src/Game/Core/Main.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - EmptyMainFunction2__Fv
+  - IdleThread__FPv
+  - Render2dStuffAfterFade__Fv
+- src: src/Game/Core/Pad.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - LittleTest__Fv
+  - __ct__4CPadFv
+  constants:
+    Cunt$7752: 0x0066B9E8
+- src: src/Game/Core/Physical.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AddCollisionRecord__9CPhysicalFP7CEntity
+  - AddMovingCollisionSpeed__8CVehicleFR7CVector
+  - Add__9CPhysicalFv
+  - ApplyMoveForce__9CPhysicalF7CVector
+  - ApplyMoveSpeed__9CPhysicalFv
+  - ApplyTurnSpeed__9CPhysicalFv
+  - AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
+  - CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc
+  - CheckCollision_SimpleCar__9CPhysicalFv
+  - DettachAutoAttachedEntity__9CPhysicalFv
+  - GetBoundRect__9CPhysicalCFv
+  - GetHasCollidedWith__9CPhysicalFP7CEntity
+  - GetLightingFromCol__9CPhysicalCFb
+  - GetSpeed__9CPhysicalF7CVector
+  - ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
+  - RemoveRefsToEntity__9CPhysicalFP7CEntity
+  - Remove__9CPhysicalFv
+  - __dt__9CPhysicalFv
+  constants:
+    '@9110': 0x0064CFA0
+- src: src/Game/Core/Timer.cpp
+  matched:
+  - GetCurrentTimeInCycles__6CTimerFv
+  - GetCyclesPerMillisecond__6CTimerFv
+  - GetIsSlowMotionActive__6CTimerFv
+  - Initialise__6CTimerFv
+  - Resume__6CTimerFv
+  - StartUserPause__6CTimerFv
+  - Stop__6CTimerFv
+  - Suspend__6CTimerFv
+  - Update__6CTimerFv
+  constants:
+    gSuspendDepth: 0x0066BB4C
+    gTimerRunning: 0x0066BB50
+    oldTimerValue: 0x0066BB58
+    suspendTimerValue: 0x0066BB60
+- src: src/Game/FrontEnd/loadingscreen.cpp
+  matched:
+  - SetLoadingBarMsg__14CLoadingScreenFPCcPCc
+  - StartFading__14CLoadingScreenFv
+- src: src/Game/ModelInfo/VehicleModelInfo.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AddUpgradeLink__Q217CVehicleModelInfo18CLinkedUpgradeListFss
+  - AddWheelUpgrade__17CVehicleModelInfoFii
+  - CollapseFramesCB__17CVehicleModelInfoFP7RwFramePv
+  - FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
+  - GetMatFXEffectMaterialCB__17CVehicleModelInfoFP10RpMaterialPv
+  - GetMaximumNumberOfPassengersFromNumberOfDoors__17CVehicleModelInfoFi
+  - GetOkAndDamagedAtomicCB__FP8RwObjectPv
+  - GetOriginalCompPosition__17CVehicleModelInfoFR7CVectori
+  - GetWheelUpgrade__17CVehicleModelInfoFii
+  - HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv
+  - HideAllComponentsAtomicCB__17CVehicleModelInfoFP8RpAtomicPv
+  - MoveObjectsCB__17CVehicleModelInfoFP8RwObjectPv
+  - SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv
+  - SetAtomicRenderCallbacks__17CVehicleModelInfoFv
+  - SetCarCustomPlate__17CVehicleModelInfoFv
+  - SetCustomCarPlateText__17CVehicleModelInfoFPc
+  - SetEnvironmentMapAtomicCB__17CVehicleModelInfoFP8RpAtomicPv
+  - SetVehicleComponentFlags__17CVehicleModelInfoFP7RwFrameUi
+  - SetupLightFlags__17CVehicleModelInfoFP8CVehicle
+  - StopUsingCommonVehicleTexDicationary__17CVehicleModelInfoFv
+  - UseCommonVehicleTexDicationary__17CVehicleModelInfoFv
+  constants:
+    '@5920': 0x005FE238
+    gDefaultFindCB: 0x0066BBE4
+- src: src/Game/Pipes/MBR/CustomCarEnvMapPipeline.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - GetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
+  - GetFxSpecSpecularity__24CCustomCarEnvMapPipelineFP10RpMaterial
+  - GetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
+  - pluginEnvAtmConstructorCB__24CCustomCarEnvMapPipelineFPvii
+  - pluginEnvMatConstructorCB__24CCustomCarEnvMapPipelineFPvii
+  - pluginEnvMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii
+  - pluginSpecMatConstructorCB__24CCustomCarEnvMapPipelineFPvii
+  - pluginSpecMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii
+- src: src/Game/Renderer/PostEffects.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - FilterFX_RestoreDayNightBalance__12CPostEffectsFv
+  - FilterFX_StoreAndSetDayNightBalance__12CPostEffectsFv
+  - InfraredVisionStoreAndSetLightsForHeatObjects__12CPostEffectsFP4CPed
+  - IsVisionFXActive__12CPostEffectsFv
+  - ScriptHeatHazeFXSwitch__12CPostEffectsFb
+  - ScriptResetForEffects__12CPostEffectsFv
+  constants:
+    fDayNightBalanceParamOld: 0x0066C890
+- src: src/Game/Renderer/sprite2d.cpp
+  matched:
+  - Delete__9CSprite2dFv
+  - SetMaskVertices__9CSprite2dFiPff
+  - SetTexture__9CSprite2dFPcPc
+  - SetVertices__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
+  - SetVertices__9CSprite2dFffffffffRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
+- src: src/Game/RwStuff/MemoryMgr.cpp
+  matched:
+  - GetLargestFreeBlock__10CMemoryMgrFv
+  - GetMemoryUsed__10CMemoryMgrFi
+  - MallocFromScratchPad__10CMemoryMgrFUi
+  - SetRestrictMemoryMove__10CMemoryMgrFb
+  constants:
+    gMainHeap: 0x0066CD80
+    gScratchPadHeap: 0x0066CE20
+    gSmallHeap: 0x0066CDD0
+- src: src/Game/RwStuff/RwCam.cpp
+  matched:
+  - CameraDestroy__FP8RwCamera
+- src: src/Game/RwStuff/handy.cpp
+  matched:
+  - AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv
+  - Get2DEffectAtomicCallback__FP8RpAtomicPv
+  - Get2DEffectAtomic__FP7RpClump
+  - GetAnimHierarchyFromSkinClump__FP7RpClump
+  - GetFirstAtomicCallback__FP8RpAtomicPv
+  - GetFirstAtomic__FP7RpClump
+  - GetFirstObjectCallback__FP8RwObjectPv
+  - GetFirstObject__FP7RwFrame
+  - GetFirstTextureCallback__FP9RwTexturePv
+  - GetFirstTexture__FP15RwTexDictionary
+  - RpGeometryReplaceOldMaterialWithNewMaterial__FP10RpGeometryP10RpMaterialP10RpMaterial
+  - RwTexDictionaryFindHashNamedTexture__FP15RwTexDictionaryUi
+  - SetFilterModeOnAtomicsTextures__FP8RpAtomic19RwTextureFilterMode
+  - forceLinearFilteringMatTexturesCB__FP10RpMaterialPv
+  constants:
+    GetSkinHierarchy__FP8RpAtomicPv: 0x00110C50

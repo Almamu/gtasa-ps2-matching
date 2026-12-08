@@ -10,8 +10,8 @@
 nonmatching func_00233000, 0xC
 
 glabel func_00233000
-    /* 133180 00233000 6000043C */  lui        $a0, %hi(D_005F9CB0)
-    /* 133184 00233004 E0480408 */  j          func_00112380
-    /* 133188 00233008 B09C8424 */   addiu     $a0, $a0, %lo(D_005F9CB0)
+    /* 133180 00233000 6000043C */  lui        $a0, %hi(ms_rootDirName__8CFileMgr)
+    /* 133184 00233004 E0480408 */  j          chdir
+    /* 133188 00233008 B09C8424 */   addiu     $a0, $a0, %lo(ms_rootDirName__8CFileMgr)
 endlabel func_00233000
     /* 13318C 0023300C 00000000 */  nop

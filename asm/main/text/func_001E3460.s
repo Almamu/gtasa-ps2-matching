@@ -20,7 +20,7 @@ glabel func_001E3460
     /* E35FC 001E347C 1400B5E7 */  swc1       $f21, 0x14($sp)
     /* E3600 001E3480 2D80A000 */  daddu      $s0, $a1, $zero
     /* E3604 001E3484 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* E3608 001E3488 201580C7 */  lwc1       $f0, %gp_rel(D_0066C710)($gp)
+    /* E3608 001E3488 201580C7 */  lwc1       $f0, %gp_rel(m_NumGangs_Cars__9CPopCycle)($gp)
     /* E360C 001E348C 32080046 */  c.eq.s     $f1, $f0
     /* E3610 001E3490 19000145 */  bc1t       .L001E34F8
     /* E3614 001E3494 6C00A6AF */   sw        $a2, 0x6C($sp)
@@ -50,7 +50,7 @@ glabel func_001E3460
     /* E3670 001E34F0 5F024014 */  bnez       $v0, .L001E3E70
     /* E3674 001E34F4 00000000 */   nop
   .L001E34F8:
-    /* E3678 001E34F8 FC15070C */  jal        func_001C57F0
+    /* E3678 001E34F8 FC15070C */  jal        ChoosePoliceCarModel__8CCarCtrlFUi
     /* E367C 001E34FC 01000424 */   addiu     $a0, $zero, 0x1
     /* E3680 001E3500 00004128 */  slti       $at, $v0, 0x0
     /* E3684 001E3504 5A022014 */  bnez       $at, .L001E3E70

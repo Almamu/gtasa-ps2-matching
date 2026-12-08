@@ -1108,7 +1108,7 @@ glabel func_001A0CD0
     /* A1E28 001A1CA8 01004230 */  andi       $v0, $v0, 0x1
     /* A1E2C 001A1CAC 03004010 */  beqz       $v0, .L001A1CBC
     /* A1E30 001A1CB0 00000000 */   nop
-    /* A1E34 001A1CB4 CC81070C */  jal        func_001E0730
+    /* A1E34 001A1CB4 CC81070C */  jal        RegisterVehicleOfInterest__8CCarCtrlFP8CVehicle
     /* A1E38 001A1CB8 CC05248E */   lw        $a0, 0x5CC($s1)
   .L001A1CBC:
     /* A1E3C 001A1CBC 1C002292 */  lbu        $v0, 0x1C($s1)

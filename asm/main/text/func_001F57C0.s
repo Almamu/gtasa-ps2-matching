@@ -29,7 +29,7 @@ glabel func_001F57C0
     /* F5980 001F5800 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* F5984 001F5804 BC9F83AF */  sw         $v1, %gp_rel(PedDensityMultiplier__11CPopulation)($gp)
     /* F5988 001F5808 07004010 */  beqz       $v0, .L001F5828
-    /* F598C 001F580C 44A083AF */   sw        $v1, %gp_rel(D_00665234)($gp)
+    /* F598C 001F580C 44A083AF */   sw        $v1, %gp_rel(CarDensityMultiplier__8CCarCtrl)($gp)
     /* F5990 001F5810 B4168293 */  lbu        $v0, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* F5994 001F5814 B81680A3 */  sb         $zero, %gp_rel(bTrainingMission__9CGangWars)($gp)
     /* F5998 001F5818 2B100200 */  sltu       $v0, $zero, $v0
@@ -103,10 +103,10 @@ glabel func_001F57C0
     /* F5AA4 001F5924 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(D_0066B700)($gp)
     /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(gCurDistForCam)($gp)
-    /* F5AB0 001F5930 BC0A80A3 */  sb         $zero, %gp_rel(D_0066BCAC)($gp)
+    /* F5AB0 001F5930 BC0A80A3 */  sb         $zero, %gp_rel(bScriptCoopGameGoingOn__10CGameLogic)($gp)
     /* F5AB4 001F5934 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
     /* F5AB8 001F5938 180F80A3 */  sb         $zero, %gp_rel(D_0066C108)($gp)
-    /* F5ABC 001F593C 804C140C */  jal        func_00513200
+    /* F5ABC 001F593C 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
     /* F5AC0 001F5940 1C0F80A3 */   sb        $zero, %gp_rel(D_0066C10C)($gp)
     /* F5AC4 001F5944 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* F5AC8 001F5948 03004014 */  bnez       $v0, .L001F5958
@@ -145,7 +145,7 @@ glabel func_001F57C0
     /* F5B40 001F59C0 00000000 */   nop
     /* F5B44 001F59C4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* F5B48 001F59C8 7000013C */  lui        $at, %hi(D_006FFA78)
-    /* F5B4C 001F59CC B80482AF */  sw         $v0, %gp_rel(D_0066B6A8)($gp)
+    /* F5B4C 001F59CC B80482AF */  sw         $v0, %gp_rel(ForceRandomCarModel__11CTheScripts)($gp)
     /* F5B50 001F59D0 2D200000 */  daddu      $a0, $zero, $zero
     /* F5B54 001F59D4 0C0B82A7 */  sh         $v0, %gp_rel(D_0066BCFC)($gp)
     /* F5B58 001F59D8 F40C80A3 */  sb         $zero, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
@@ -227,7 +227,7 @@ glabel func_001F57C0
     /* F5C88 001F5B08 7100013C */  lui        $at, %hi(D_00709716)
     /* F5C8C 001F5B0C 169720A0 */  sb         $zero, %lo(D_00709716)($at)
     /* F5C90 001F5B10 7100013C */  lui        $at, %hi(Players__6CWorld)
-    /* F5C94 001F5B14 2CB00B0C */  jal        func_002EC0B0
+    /* F5C94 001F5B14 2CB00B0C */  jal        EnablePedSpeech__4CPedFv
     /* F5C98 001F5B18 D096248C */   lw        $a0, %lo(Players__6CWorld)($at)
     /* F5C9C 001F5B1C 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* F5CA0 001F5B20 34B00B0C */  jal        func_002EC0D0
@@ -289,7 +289,7 @@ glabel func_001F57C0
     /* F5D7C 001F5BFC 180280A3 */  sb         $zero, %gp_rel(D_0066B408)($gp)
     /* F5D80 001F5C00 30890A0C */  jal        ClearSkip__10CGameLogicFb
     /* F5D84 001F5C04 1C0280A3 */   sb        $zero, %gp_rel(D_0066B40C)($gp)
-    /* F5D88 001F5C08 B40A8393 */  lbu        $v1, %gp_rel(D_0066BCA4)($gp)
+    /* F5D88 001F5C08 B40A8393 */  lbu        $v1, %gp_rel(GameState__10CGameLogic)($gp)
     /* F5D8C 001F5C0C 02000224 */  addiu      $v0, $zero, 0x2
     /* F5D90 001F5C10 11006210 */  beq        $v1, $v0, .L001F5C58
     /* F5D94 001F5C14 01000224 */   addiu     $v0, $zero, 0x1

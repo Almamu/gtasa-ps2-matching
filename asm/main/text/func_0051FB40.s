@@ -1214,7 +1214,7 @@ glabel func_0051FB40
     /* 420E34 00520CB4 0817828F */  lw         $v0, %gp_rel(pDriveByCar)($gp)
     /* 420E38 00520CB8 BF004014 */  bnez       $v0, .L00520FB8
     /* 420E3C 00520CBC 00000000 */   nop
-    /* 420E40 00520CC0 8CBF060C */  jal        func_001AFE30
+    /* 420E40 00520CC0 8CBF060C */  jal        PickGangCar__11CPopulationFi
     /* 420E44 00520CC4 C416848F */   lw        $a0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 420E48 00520CC8 2D804000 */  daddu      $s0, $v0, $zero
     /* 420E4C 00520CCC BA000006 */  bltz       $s0, .L00520FB8
@@ -1233,7 +1233,7 @@ glabel func_0051FB40
     /* 420E80 00520D00 608F090C */  jal        FindPlayerCoors__Fi
     /* 420E84 00520D04 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 420E88 00520D08 2D200002 */  daddu      $a0, $s0, $zero
-    /* 420E8C 00520D0C 5887070C */  jal        func_001E1D60
+    /* 420E8C 00520D0C 5887070C */  jal        GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* 420E90 00520D10 4801A527 */   addiu     $a1, $sp, 0x148
     /* 420E94 00520D14 081782AF */  sw         $v0, %gp_rel(pDriveByCar)($gp)
     /* 420E98 00520D18 0817848F */  lw         $a0, %gp_rel(pDriveByCar)($gp)
@@ -1247,7 +1247,7 @@ glabel func_0051FB40
     /* 420EB8 00520D38 0817848F */  lw         $a0, %gp_rel(pDriveByCar)($gp)
     /* 420EBC 00520D3C 3801A527 */  addiu      $a1, $sp, 0x138
     /* 420EC0 00520D40 2D300000 */  daddu      $a2, $zero, $zero
-    /* 420EC4 00520D44 B484070C */  jal        func_001E12D0
+    /* 420EC4 00520D44 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* 420EC8 00520D48 2D380000 */   daddu     $a3, $zero, $zero
     /* 420ECC 00520D4C 0817888F */  lw         $t0, %gp_rel(pDriveByCar)($gp)
     /* 420ED0 00520D50 F7FF0224 */  addiu      $v0, $zero, -0x9

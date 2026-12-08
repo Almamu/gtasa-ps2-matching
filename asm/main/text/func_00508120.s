@@ -12,18 +12,18 @@ nonmatching func_00508120, 0x18C
 glabel func_00508120
     /* 4082A0 00508120 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4082A4 00508124 5302023C */  lui        $v0, (0x253F2FC >> 16)
-    /* 4082A8 00508128 5100063C */  lui        $a2, %hi(func_005082B0)
+    /* 4082A8 00508128 5100063C */  lui        $a2, %hi(pluginEnvMatConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4082AC 0050812C 5100073C */  lui        $a3, %hi(func_005082D0)
     /* 4082B0 00508130 5100083C */  lui        $t0, %hi(func_00508340)
     /* 4082B4 00508134 0000BFFF */  sd         $ra, 0x0($sp)
     /* 4082B8 00508138 04000424 */  addiu      $a0, $zero, 0x4
-    /* 4082BC 0050813C B082C624 */  addiu      $a2, $a2, %lo(func_005082B0)
+    /* 4082BC 0050813C B082C624 */  addiu      $a2, $a2, %lo(pluginEnvMatConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4082C0 00508140 FCF24534 */  ori        $a1, $v0, (0x253F2FC & 0xFFFF)
     /* 4082C4 00508144 D082E724 */  addiu      $a3, $a3, %lo(func_005082D0)
     /* 4082C8 00508148 5EF80D0C */  jal        func_0037E178
     /* 4082CC 0050814C 40830825 */   addiu     $t0, $t0, %lo(func_00508340)
-    /* 4082D0 00508150 B4D382AF */  sw         $v0, %gp_rel(D_006685A4)($gp)
-    /* 4082D4 00508154 B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 4082D0 00508150 B4D382AF */  sw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
+    /* 4082D4 00508154 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 4082D8 00508158 03004104 */  bgez       $v0, .L00508168
     /* 4082DC 0050815C 00000000 */   nop
     /* 4082E0 00508160 4F000010 */  b          .L005082A0
@@ -32,33 +32,33 @@ glabel func_00508120
     /* 4082E8 00508168 5302023C */  lui        $v0, (0x253F2FC >> 16)
     /* 4082EC 0050816C 5100053C */  lui        $a1, %hi(func_005083E0)
     /* 4082F0 00508170 5100063C */  lui        $a2, %hi(func_00508550)
-    /* 4082F4 00508174 5100073C */  lui        $a3, %hi(func_00508640)
+    /* 4082F4 00508174 5100073C */  lui        $a3, %hi(pluginEnvMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii)
     /* 4082F8 00508178 FCF24434 */  ori        $a0, $v0, (0x253F2FC & 0xFFFF)
     /* 4082FC 0050817C E083A524 */  addiu      $a1, $a1, %lo(func_005083E0)
     /* 408300 00508180 5085C624 */  addiu      $a2, $a2, %lo(func_00508550)
     /* 408304 00508184 70F80D0C */  jal        func_0037E1C0
-    /* 408308 00508188 4086E724 */   addiu     $a3, $a3, %lo(func_00508640)
+    /* 408308 00508188 4086E724 */   addiu     $a3, $a3, %lo(pluginEnvMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii)
     /* 40830C 0050818C 04004104 */  bgez       $v0, .L005081A0
     /* 408310 00508190 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 408314 00508194 2D100000 */  daddu      $v0, $zero, $zero
     /* 408318 00508198 41000010 */  b          .L005082A0
-    /* 40831C 0050819C B4D383AF */   sw        $v1, %gp_rel(D_006685A4)($gp)
+    /* 40831C 0050819C B4D383AF */   sw        $v1, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
   .L005081A0:
     /* 408320 005081A0 8600013C */  lui        $at, %hi(D_008646D8)
     /* 408324 005081A4 D84620AC */  sw         $zero, %lo(D_008646D8)($at)
-    /* 408328 005081A8 5100063C */  lui        $a2, %hi(func_005086B0)
+    /* 408328 005081A8 5100063C */  lui        $a2, %hi(pluginEnvAtmConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 40832C 005081AC 8600013C */  lui        $at, %hi(D_008646D6)
     /* 408330 005081B0 5100073C */  lui        $a3, %hi(func_005086C0)
     /* 408334 005081B4 D64620A4 */  sh         $zero, %lo(D_008646D6)($at)
     /* 408338 005081B8 5100083C */  lui        $t0, %hi(func_00508710)
     /* 40833C 005081BC 08000324 */  addiu      $v1, $zero, 0x8
-    /* 408340 005081C0 8600013C */  lui        $at, %hi(D_008646D0)
-    /* 408344 005081C4 D04623A0 */  sb         $v1, %lo(D_008646D0)($at)
+    /* 408340 005081C0 8600013C */  lui        $at, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
+    /* 408344 005081C4 D04623A0 */  sb         $v1, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)($at)
     /* 408348 005081C8 FF000224 */  addiu      $v0, $zero, 0xFF
     /* 40834C 005081CC 8600013C */  lui        $at, %hi(D_008646D4)
     /* 408350 005081D0 04000424 */  addiu      $a0, $zero, 0x4
     /* 408354 005081D4 D44622A0 */  sb         $v0, %lo(D_008646D4)($at)
-    /* 408358 005081D8 B086C624 */  addiu      $a2, $a2, %lo(func_005086B0)
+    /* 408358 005081D8 B086C624 */  addiu      $a2, $a2, %lo(pluginEnvAtmConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 40835C 005081DC 8600013C */  lui        $at, %hi(D_008646D1)
     /* 408360 005081E0 5302023C */  lui        $v0, (0x253F2F4 >> 16)
     /* 408364 005081E4 D14623A0 */  sb         $v1, %lo(D_008646D1)($at)
@@ -78,17 +78,17 @@ glabel func_00508120
     /* 40839C 0050821C 2D100000 */   daddu     $v0, $zero, $zero
   .L00508220:
     /* 4083A0 00508220 5302023C */  lui        $v0, (0x253F2F6 >> 16)
-    /* 4083A4 00508224 5100063C */  lui        $a2, %hi(func_005087B0)
+    /* 4083A4 00508224 5100063C */  lui        $a2, %hi(pluginSpecMatConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4083A8 00508228 5100073C */  lui        $a3, %hi(func_005087D0)
     /* 4083AC 0050822C 5100083C */  lui        $t0, %hi(func_00508840)
     /* 4083B0 00508230 04000424 */  addiu      $a0, $zero, 0x4
-    /* 4083B4 00508234 B087C624 */  addiu      $a2, $a2, %lo(func_005087B0)
+    /* 4083B4 00508234 B087C624 */  addiu      $a2, $a2, %lo(pluginSpecMatConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4083B8 00508238 F6F24534 */  ori        $a1, $v0, (0x253F2F6 & 0xFFFF)
     /* 4083BC 0050823C D087E724 */  addiu      $a3, $a3, %lo(func_005087D0)
     /* 4083C0 00508240 5EF80D0C */  jal        func_0037E178
     /* 4083C4 00508244 40880825 */   addiu     $t0, $t0, %lo(func_00508840)
-    /* 4083C8 00508248 BCD382AF */  sw         $v0, %gp_rel(D_006685AC)($gp)
-    /* 4083CC 0050824C BCD3828F */  lw         $v0, %gp_rel(D_006685AC)($gp)
+    /* 4083C8 00508248 BCD382AF */  sw         $v0, %gp_rel(ms_specularMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
+    /* 4083CC 0050824C BCD3828F */  lw         $v0, %gp_rel(ms_specularMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 4083D0 00508250 03004104 */  bgez       $v0, .L00508260
     /* 4083D4 00508254 00000000 */   nop
     /* 4083D8 00508258 11000010 */  b          .L005082A0
@@ -97,17 +97,17 @@ glabel func_00508120
     /* 4083E0 00508260 5302023C */  lui        $v0, (0x253F2F6 >> 16)
     /* 4083E4 00508264 5100053C */  lui        $a1, %hi(func_005088F0)
     /* 4083E8 00508268 5100063C */  lui        $a2, %hi(func_005089A0)
-    /* 4083EC 0050826C 5100073C */  lui        $a3, %hi(func_00508A40)
+    /* 4083EC 0050826C 5100073C */  lui        $a3, %hi(pluginSpecMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii)
     /* 4083F0 00508270 F6F24434 */  ori        $a0, $v0, (0x253F2F6 & 0xFFFF)
     /* 4083F4 00508274 F088A524 */  addiu      $a1, $a1, %lo(func_005088F0)
     /* 4083F8 00508278 A089C624 */  addiu      $a2, $a2, %lo(func_005089A0)
     /* 4083FC 0050827C 70F80D0C */  jal        func_0037E1C0
-    /* 408400 00508280 408AE724 */   addiu     $a3, $a3, %lo(func_00508A40)
+    /* 408400 00508280 408AE724 */   addiu     $a3, $a3, %lo(pluginSpecMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii)
     /* 408404 00508284 04004104 */  bgez       $v0, .L00508298
     /* 408408 00508288 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 40840C 0050828C 2D100000 */  daddu      $v0, $zero, $zero
     /* 408410 00508290 03000010 */  b          .L005082A0
-    /* 408414 00508294 BCD383AF */   sw        $v1, %gp_rel(D_006685AC)($gp)
+    /* 408414 00508294 BCD383AF */   sw        $v1, %gp_rel(ms_specularMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
   .L00508298:
     /* 408418 00508298 01000224 */  addiu      $v0, $zero, 0x1
     /* 40841C 0050829C 00000000 */  nop

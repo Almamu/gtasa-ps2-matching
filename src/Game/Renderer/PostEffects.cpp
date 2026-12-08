@@ -42,6 +42,8 @@
 #include "../Weapons/Weapon.h"
 
 #include "../Core/Globals.h"
+// newlib's sys/types.h (through <stdlib.h>) defines quad as quad_t, which would rename ms_imf.quad
+#undef quad
 
 // the globals set at startup (their static initialisers)
 float CPostEffects::m_fNightVisionSwitchOnFXCount = m_fNightVisionSwitchOnFXTime;

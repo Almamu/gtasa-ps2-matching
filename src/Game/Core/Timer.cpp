@@ -3,7 +3,8 @@
 // them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
 #include "../../Game/Audio/AEUserRadioTrackManager.h"
 #include "Timer.h"
-#include <windows.h>
+// libkernl's (eekernel.h: u_long, 64 bits)
+extern "C" uint64 GetTimerSystemTime(void);
 #include "../Renderer/specialfx.h"
 #include "../Maths/Maths.h"
 #include "../skeleton/skeleton.h"
@@ -42,12 +43,11 @@ static uint64 oldTimerValue;
 static uint64 suspendTimerValue;
 TimerDefinition timerDef;
 
+// the PS2's counter is the kernel's system time (func_0027B4A0 jumps to GetTimerSystemTime): the PC's
+// QueryPerformanceCounter
 uint64 GetPerformanceTime()
 {
-    LARGE_INTEGER counter;
-
-    QueryPerformanceCounter(&counter);
-    return counter.QuadPart;
+    return GetTimerSystemTime();
 }
 
 uint64 GetMillisecondTime()
@@ -59,42 +59,28 @@ void SetupPerformanceCounters()
 {
 }
 
+// the PS2's (27b4b0): no performance counter test, the system time's ticks a millisecond (147456, the bus clock's
+// 147.456MHz) and none of the PC's older times or frame rate
 void CTimer::Initialise()
 {
-    LARGE_INTEGER frequency;
-    uint64 (*GetTime)();
-
     m_UserPause = false;
     m_CodePause = false;
     bSlowMotionActive = false;
     bSkipProcessThisFrame = false;
     m_snTimeInMillisecondsNonClipped = 1;
     m_snTimeInMillisecondsPauseMode = 1;
-    m_snPreviousTimeInMilliseconds = m_snPPreviousTimeInMilliseconds = m_snPPPreviousTimeInMilliseconds =
-        m_snPPPPreviousTimeInMilliseconds = 0;
+    m_snPreviousTimeInMilliseconds = 0;
     m_snPreviousTimeInMillisecondsNonClipped = 0;
     ms_fTimeStep = ms_fTimeScale = 1.0f;
-    ms_fOldTimeStep = 1.0f;
     ms_fSlowMotionScale = -1.0f;
     m_snTimeInMilliseconds = 0;
     m_FrameCounter = 0;
     gSuspendDepth = 0;
     gTimerRunning = false;
-    game_FPS = 0.0f;
 
-    if (QueryPerformanceFrequency(&frequency))
-    {
-        GetTime = GetPerformanceTime;
-        timerDef.millisecondRatio = frequency.LowPart / 1000;
-    }
-    else
-    {
-        GetTime = GetMillisecondTime;
-        timerDef.millisecondRatio = 1;
-    }
-
-    timerDef.GetTime = GetTime;
-    oldTimerValue = GetTime();
+    timerDef.GetTime = GetPerformanceTime;
+    timerDef.millisecondRatio = 147456;
+    oldTimerValue = timerDef.GetTime();
 }
 
 void CTimer::Shutdown()
@@ -104,15 +90,9 @@ void CTimer::Shutdown()
 
 void CTimer::Update()
 {
-    if (!timerDef.GetTime)
-        return;
-
+    // the PS2's (27b540) has no GetTime test, frame rate or older times
     gTimerRunning = true;
-    game_FPS = 1000.0f / (m_snTimeInMillisecondsNonClipped - m_snPreviousTimeInMillisecondsNonClipped);
 
-    m_snPPPPreviousTimeInMilliseconds = m_snPPPreviousTimeInMilliseconds;
-    m_snPPPreviousTimeInMilliseconds = m_snPPreviousTimeInMilliseconds;
-    m_snPPreviousTimeInMilliseconds = m_snPreviousTimeInMilliseconds;
     m_snPreviousTimeInMilliseconds = m_snTimeInMilliseconds;
     m_snPreviousTimeInMillisecondsNonClipped = m_snTimeInMillisecondsNonClipped;
 
@@ -202,13 +182,12 @@ uint32 CTimer::GetCyclesPerFrame()
 
 uint32 CTimer::GetCurrentTimeInCycles()
 {
-    return (uint32)(GetPerformanceTime() - oldTimerValue);
+    return (uint32)(GetTimerSystemTime() - oldTimerValue);  // the PS2 calls it directly (27b940)
 }
 
 void CTimer::Stop()
 {
-    m_snPreviousTimeInMilliseconds = m_snPPreviousTimeInMilliseconds = m_snPPPreviousTimeInMilliseconds =
-        m_snPPPPreviousTimeInMilliseconds = m_snTimeInMilliseconds;
+    m_snPreviousTimeInMilliseconds = m_snTimeInMilliseconds;  // the PS2 has no older times (27b970)
     gTimerRunning = false;
     m_snPreviousTimeInMillisecondsNonClipped = m_snTimeInMillisecondsNonClipped;
 }

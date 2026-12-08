@@ -15,7 +15,7 @@ glabel func_004BFDB0
     /* 3BFF38 004BFDB8 1000B17F */  sq         $s1, 0x10($sp)
     /* 3BFF3C 004BFDBC 0000B07F */  sq         $s0, 0x0($sp)
     /* 3BFF40 004BFDC0 FF00B130 */  andi       $s1, $a1, 0xFF
-    /* 3BFF44 004BFDC4 90680E0C */  jal        func_0039A240
+    /* 3BFF44 004BFDC4 90680E0C */  jal        RpMatFXMaterialGetEffects__FPC10RpMaterial
     /* 3BFF48 004BFDC8 2D808000 */   daddu     $s0, $a0, $zero
     /* 3BFF4C 004BFDCC 05004238 */  xori       $v0, $v0, 0x5
     /* 3BFF50 004BFDD0 0100422C */  sltiu      $v0, $v0, 0x1
@@ -34,7 +34,7 @@ glabel func_004BFDB0
     /* 3BFF80 004BFE00 35000010 */  b          .L004BFED8
     /* 3BFF84 004BFE04 00000000 */   nop
   .L004BFE08:
-    /* 3BFF88 004BFE08 90680E0C */  jal        func_0039A240
+    /* 3BFF88 004BFE08 90680E0C */  jal        RpMatFXMaterialGetEffects__FPC10RpMaterial
     /* 3BFF8C 004BFE0C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3BFF90 004BFE10 02004238 */  xori       $v0, $v0, 0x2
     /* 3BFF94 004BFE14 0100422C */  sltiu      $v0, $v0, 0x1

@@ -76,7 +76,7 @@ glabel func_00233A20
     /* 133C90 00233B10 0400668C */  lw         $a2, 0x4($v1)
     /* 133C94 00233B14 21102202 */  addu       $v0, $s1, $v0
     /* 133C98 00233B18 14015224 */  addiu      $s2, $v0, 0x114
-    /* 133C9C 00233B1C 3CC20A0C */  jal        func_002B08F0
+    /* 133C9C 00233B1C 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 133CA0 00233B20 2D204002 */   daddu     $a0, $s2, $zero
     /* 133CA4 00233B24 2D204002 */  daddu      $a0, $s2, $zero
     /* 133CA8 00233B28 4CC20A0C */  jal        func_002B0930
@@ -145,7 +145,7 @@ glabel func_00233A20
     /* 133D94 00233C14 0400668C */  lw         $a2, 0x4($v1)
     /* 133D98 00233C18 21102202 */  addu       $v0, $s1, $v0
     /* 133D9C 00233C1C 14015224 */  addiu      $s2, $v0, 0x114
-    /* 133DA0 00233C20 3CC20A0C */  jal        func_002B08F0
+    /* 133DA0 00233C20 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 133DA4 00233C24 2D204002 */   daddu     $a0, $s2, $zero
     /* 133DA8 00233C28 2D204002 */  daddu      $a0, $s2, $zero
     /* 133DAC 00233C2C 4CC20A0C */  jal        func_002B0930

@@ -264,13 +264,13 @@ glabel func_00236760
     /* 136CAC 00236B2C B8A20A0C */  jal        func_002A8AE0
     /* 136CB0 00236B30 00000000 */   nop
     /* 136CB4 00236B34 1800868E */  lw         $a2, 0x18($s4)
-    /* 136CB8 00236B38 7000043C */  lui        $a0, %hi(D_006FF700)
-    /* 136CBC 00236B3C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 136CB8 00236B38 7000043C */  lui        $a0, %hi(gString)
+    /* 136CBC 00236B3C 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 136CC0 00236B40 0444150C */  jal        sprintf
     /* 136CC4 00236B44 50A78527 */   addiu     $a1, $gp, %gp_rel(D_00665940)
-    /* 136CC8 00236B48 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 136CC8 00236B48 7000043C */  lui        $a0, %hi(gString)
     /* 136CCC 00236B4C 6A00053C */  lui        $a1, %hi(D_0069FE20)
-    /* 136CD0 00236B50 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 136CD0 00236B50 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 136CD4 00236B54 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 136CD8 00236B58 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 136CDC 00236B5C 90838CC7 */  lwc1       $f12, %gp_rel(D_00663580)($gp)
@@ -382,7 +382,7 @@ glabel func_00236760
     /* 136E74 00236CF4 2D300000 */  daddu      $a2, $zero, $zero
     /* 136E78 00236CF8 B4FA080C */  jal        func_0023EAD0
     /* 136E7C 00236CFC 2D380000 */   daddu     $a3, $zero, $zero
-    /* 136E80 00236D00 C4A10A0C */  jal        func_002A8710
+    /* 136E80 00236D00 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 136E84 00236D04 00000000 */   nop
   .L00236D08:
     /* 136E88 00236D08 00078293 */  lbu        $v0, %gp_rel(D_0066B8F0)($gp)
@@ -1021,10 +1021,10 @@ glabel func_00236760
     /* 1377FC 0023767C 01004624 */  addiu      $a2, $v0, 0x1
     /* 137800 00237680 2A08C700 */  slt        $at, $a2, $a3
     /* 137804 00237684 0A30E100 */  movz       $a2, $a3, $at
-    /* 137808 00237688 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 137808 00237688 7000043C */  lui        $a0, %hi(gString)
     /* 13780C 0023768C 98A78527 */  addiu      $a1, $gp, %gp_rel(D_00665988)
     /* 137810 00237690 0444150C */  jal        sprintf
-    /* 137814 00237694 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
+    /* 137814 00237694 00F78424 */   addiu     $a0, $a0, %lo(gString)
     /* 137818 00237698 0C000010 */  b          .L002376CC
     /* 13781C 0023769C 00000000 */   nop
   .L002376A0:
@@ -1034,15 +1034,15 @@ glabel func_00236760
     /* 13782C 002376AC 2A08C700 */  slt        $at, $a2, $a3
     /* 137830 002376B0 0A30E100 */  movz       $a2, $a3, $at
     /* 137834 002376B4 1400888E */  lw         $t0, 0x14($s4)
-    /* 137838 002376B8 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 137838 002376B8 7000043C */  lui        $a0, %hi(gString)
     /* 13783C 002376BC 6000053C */  lui        $a1, %hi(D_005FA078)
-    /* 137840 002376C0 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 137840 002376C0 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 137844 002376C4 0444150C */  jal        sprintf
     /* 137848 002376C8 78A0A524 */   addiu     $a1, $a1, %lo(D_005FA078)
   .L002376CC:
-    /* 13784C 002376CC 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 13784C 002376CC 7000043C */  lui        $a0, %hi(gString)
     /* 137850 002376D0 6A00053C */  lui        $a1, %hi(D_0069FE20)
-    /* 137854 002376D4 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 137854 002376D4 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 137858 002376D8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 13785C 002376DC 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 137860 002376E0 E2FF0326 */  addiu      $v1, $s0, -0x1E
@@ -1063,7 +1063,7 @@ glabel func_00236760
   .L00237718:
     /* 137898 00237718 8C1E090C */  jal        func_00247A30
     /* 13789C 0023771C 00000000 */   nop
-    /* 1378A0 00237720 50ED090C */  jal        func_0027B540
+    /* 1378A0 00237720 50ED090C */  jal        Update__6CTimerFv
     /* 1378A4 00237724 00000000 */   nop
     /* 1378A8 00237728 08078293 */  lbu        $v0, %gp_rel(D_0066B8F8)($gp)
     /* 1378AC 0023772C 82014010 */  beqz       $v0, .L00237D38

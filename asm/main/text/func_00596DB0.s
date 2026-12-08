@@ -306,7 +306,7 @@ glabel PlayGunSounds__20CAEWeaponAudioEntityFP9CPhysicalsssssifff
     /* 497374 005971F4 0AD74234 */  ori        $v0, $v0, (0x3CA3D70A & 0xFFFF)
     /* 497378 005971F8 00608344 */  mtc1       $v1, $f12
     /* 49737C 005971FC 00688244 */  mtc1       $v0, $f13
-    /* 497380 00597200 4865150C */  jal        func_00559520
+    /* 497380 00597200 4865150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFff
     /* 497384 00597204 00000000 */   nop
     /* 497388 00597208 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 49738C 0059720C 3C241200 */  dsll32     $a0, $s2, 16

@@ -970,14 +970,14 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B8BC 0014B73C CC010224 */  addiu      $v0, $zero, 0x1CC
     /* 4B8C0 0014B740 23006214 */  bne        $v1, $v0, .L0014B7D0
     /* 4B8C4 0014B744 7B00023C */   lui       $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 4B8C8 0014B748 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 4B8C8 0014B748 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 4B8CC 0014B74C 80180300 */  sll        $v1, $v1, 2
     /* 4B8D0 0014B750 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 4B8D4 0014B754 21104300 */  addu       $v0, $v0, $v1
     /* 4B8D8 0014B758 0000428C */  lw         $v0, 0x0($v0)
     /* 4B8DC 0014B75C 4A004590 */  lbu        $a1, 0x4A($v0)
     /* 4B8E0 0014B760 4C99050C */  jal        GetBoatPointer__16cHandlingDataMgrFUc
-    /* 4B8E4 0014B764 F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
+    /* 4B8E4 0014B764 F0AC8424 */   addiu     $a0, $a0, %lo(mod_HandlingManager)
     /* 4B8E8 0014B768 2D284000 */  daddu      $a1, $v0, $zero
     /* 4B8EC 0014B76C 2D38C002 */  daddu      $a3, $s6, $zero
     /* 4B8F0 0014B770 2D400002 */  daddu      $t0, $s0, $zero
@@ -1239,7 +1239,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4BC9C 0014BB1C 80100200 */  sll        $v0, $v0, 2
     /* 4BCA0 0014BB20 2D288002 */  daddu      $a1, $s4, $zero
     /* 4BCA4 0014BB24 21105D00 */  addu       $v0, $v0, $sp
-    /* 4BCA8 0014BB28 C032090C */  jal        func_0024CB00
+    /* 4BCA8 0014BB28 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 4BCAC 0014BB2C E0004624 */   addiu     $a2, $v0, 0xE0
     /* 4BCB0 0014BB30 F801A0C7 */  lwc1       $f0, 0x1F8($sp)
     /* 4BCB4 0014BB34 40101000 */  sll        $v0, $s0, 1
@@ -1257,7 +1257,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4BCE4 0014BB64 1800A010 */  beqz       $a1, .L0014BBC8
     /* 4BCE8 0014BB68 21108402 */   addu      $v0, $s4, $a0
     /* 4BCEC 0014BB6C E801A427 */  addiu      $a0, $sp, 0x1E8
-    /* 4BCF0 0014BB70 C032090C */  jal        func_0024CB00
+    /* 4BCF0 0014BB70 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 4BCF4 0014BB74 54094624 */   addiu     $a2, $v0, 0x954
     /* 4BCF8 0014BB78 40101000 */  sll        $v0, $s0, 1
     /* 4BCFC 0014BB7C 21185000 */  addu       $v1, $v0, $s0

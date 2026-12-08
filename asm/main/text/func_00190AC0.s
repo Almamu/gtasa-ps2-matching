@@ -164,7 +164,7 @@ glabel func_00190AC0
   .L00190CF8:
     /* 90E78 00190CF8 2D202002 */  daddu      $a0, $s1, $zero
   .L00190CFC:
-    /* 90E7C 00190CFC BC2E090C */  jal        func_0024BAF0
+    /* 90E7C 00190CFC BC2E090C */  jal        __dt__9CPhysicalFv
     /* 90E80 00190D00 2D280000 */   daddu     $a1, $zero, $zero
     /* 90E84 00190D04 3C141000 */  dsll32     $v0, $s0, 16
     /* 90E88 00190D08 3F140200 */  dsra32     $v0, $v0, 16

@@ -936,7 +936,7 @@ glabel func_00318A00
     /* 2198E4 00319764 2D100000 */  daddu      $v0, $zero, $zero
     /* 2198E8 00319768 B0E020C4 */  lwc1       $f0, %lo(D_006FE0B0)($at)
     /* 2198EC 0031976C 64000010 */  b          .L00319900
-    /* 2198F0 00319770 44A080E7 */   swc1      $f0, %gp_rel(D_00665234)($gp)
+    /* 2198F0 00319770 44A080E7 */   swc1      $f0, %gp_rel(CarDensityMultiplier__8CCarCtrl)($gp)
     /* 2198F4 00319774 00000000 */  nop
   .L00319778:
     /* 2198F8 00319778 F4DD070C */  jal        func_001F77D0

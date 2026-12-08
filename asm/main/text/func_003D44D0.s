@@ -24,7 +24,7 @@ glabel func_003D44D0
     /* 2D467C 003D44FC CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 2D4680 003D4500 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 2D4684 003D4504 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
-    /* 2D4688 003D4508 701481C7 */  lwc1       $f1, %gp_rel(D_0066C660)($gp)
+    /* 2D4688 003D4508 701481C7 */  lwc1       $f1, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 2D468C 003D450C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2D4690 003D4510 00108344 */  mtc1       $v1, $f2
     /* 2D4694 003D4514 D0507326 */  addiu      $s3, $s3, %lo(D_008250D0)

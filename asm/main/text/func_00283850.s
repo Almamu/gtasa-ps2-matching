@@ -490,9 +490,9 @@ glabel func_00283850
     /* 18407C 00283EFC 480021E6 */  swc1       $f1, 0x48($s1)
     /* 184080 00283F00 4C0021C6 */  lwc1       $f1, 0x4C($s1)
     /* 184084 00283F04 02080046 */  mul.s      $f0, $f1, $f0
-    /* 184088 00283F08 0C33090C */  jal        func_0024CC30
+    /* 184088 00283F08 0C33090C */  jal        ApplyMoveSpeed__9CPhysicalFv
     /* 18408C 00283F0C 4C0020E6 */   swc1      $f0, 0x4C($s1)
-    /* 184090 00283F10 3433090C */  jal        func_0024CCD0
+    /* 184090 00283F10 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 184094 00283F14 2D202002 */   daddu     $a0, $s1, $zero
   .L00283F18:
     /* 184098 00283F18 C5FF0016 */  bnez       $s0, .L00283E30

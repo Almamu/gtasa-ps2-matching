@@ -71,7 +71,7 @@ glabel func_0040A370
     /* 30A5C4 0040A444 2D200002 */   daddu     $a0, $s0, $zero
     /* 30A5C8 0040A448 28B00B0C */  jal        func_002EC0A0
     /* 30A5CC 0040A44C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 30A5D0 0040A450 2CB00B0C */  jal        func_002EC0B0
+    /* 30A5D0 0040A450 2CB00B0C */  jal        EnablePedSpeech__4CPedFv
     /* 30A5D4 0040A454 2D200002 */   daddu     $a0, $s0, $zero
     /* 30A5D8 0040A458 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 30A5DC 0040A45C 2D200002 */  daddu      $a0, $s0, $zero

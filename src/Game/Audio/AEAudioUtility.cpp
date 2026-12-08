@@ -1,4 +1,3 @@
-#include <windows.h>
 
 #include "AEAudioUtility.h"
 #include "PC/SoundBanks.h"
@@ -40,7 +39,7 @@ float CAEAudioUtility::m_sfLogLookup[AE_LOG_LOOKUP_SIZE][2];
 // precompiled header lays out the last defined first
 // real name unknown: named from its use in CAEAudioUtility::GetCurrentTimeInMilliseconds (was unk_b610f8)
 uint64 StartTimeInMilliseconds;
-LARGE_INTEGER Frequency;
+// (the PC's Frequency, a LARGE_INTEGER for QueryPerformanceFrequency, is gone: the PS2 has none)
 
 Int32 CAEAudioUtility::GetRandomNumberInRange(Int32 Min, Int32 Max)
 {
@@ -141,14 +140,7 @@ float CAEAudioUtility::AudioLog10(float fRatio)
     return -5.0f;
 }
 
-uint64 CAEAudioUtility::GetCurrentTimeInMilliseconds()
-{
-    LARGE_INTEGER Counter;
-
-    QueryPerformanceCounter(&Counter);
-
-    return (uint64)((float)Counter.QuadPart / (float)Frequency.QuadPart * 1000.0f - StartTimeInMilliseconds);
-}
+// (the PC's GetCurrentTimeInMilliseconds, on QueryPerformanceCounter for its streaming threads, is gone: PC-only)
 
 Int32 CAEAudioUtility::ConvertFromBytesToMS(UInt32 NumBytes, UInt32 SamplesPerSecond, UInt16 NumChannels)
 {

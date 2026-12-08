@@ -13,7 +13,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <windows.h>
 
 // The numbers left bare in this file (#4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
 // (the fades and the loading tune's volume follow it), seconds as RsTimer's milliseconds / 1000.0f, the white
@@ -148,7 +147,6 @@ void CLoadingScreen::LoadSplashes(bool8 use_splash_id, uint8 id)
     int32 choice;
     char texName[20];
     int32 txdId;
-    LARGE_INTEGER seed;
 
     CFileMgr::SetDir("MODELS\\TXD\\");
 
@@ -163,8 +161,7 @@ void CLoadingScreen::LoadSplashes(bool8 use_splash_id, uint8 id)
     for (i = 0; i < NUM_LOADSCS_SPLASHES; i++)
         choices[i] = i;
 
-    QueryPerformanceCounter(&seed);
-    srand(seed.LowPart);
+    // (the PC seeds rand from QueryPerformanceCounter here: no PS2 counterpart found, the PS2 loading screen differs)
 
     for (i = 0, lastChoice = NUM_LOADSCS_SPLASHES - 1; i < NUM_LOADSCS_SPLASHES; lastChoice--, i++)
     {

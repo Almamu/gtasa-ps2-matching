@@ -34,34 +34,34 @@ glabel func_0037F010
     /* 27F1E4 0037F064 0000048E */   lw        $a0, 0x0($s0)
     /* 27F1E8 0037F068 0000448E */  lw         $a0, 0x0($s2)
     /* 27F1EC 0037F06C 04005026 */  addiu      $s0, $s2, 0x4
-    /* 27F1F0 0037F070 28F80D0C */  jal        func_0037E0A0
+    /* 27F1F0 0037F070 28F80D0C */  jal        RpMaterialDestroy
     /* 27F1F4 0037F074 FFFF3126 */   addiu     $s1, $s1, -0x1
     /* 27F1F8 0037F078 000040AE */  sw         $zero, 0x0($s2)
     /* 27F1FC 0037F07C 0000048E */  lw         $a0, 0x0($s0)
   .L0037F080:
-    /* 27F200 0037F080 28F80D0C */  jal        func_0037E0A0
+    /* 27F200 0037F080 28F80D0C */  jal        RpMaterialDestroy
     /* 27F204 0037F084 FFFF3126 */   addiu     $s1, $s1, -0x1
     /* 27F208 0037F088 000000AE */  sw         $zero, 0x0($s0)
     /* 27F20C 0037F08C 04001026 */  addiu      $s0, $s0, 0x4
   .L0037F090:
     /* 27F210 0037F090 0000048E */  lw         $a0, 0x0($s0)
-    /* 27F214 0037F094 28F80D0C */  jal        func_0037E0A0
+    /* 27F214 0037F094 28F80D0C */  jal        RpMaterialDestroy
     /* 27F218 0037F098 FFFF3126 */   addiu     $s1, $s1, -0x1
     /* 27F21C 0037F09C 000000AE */  sw         $zero, 0x0($s0)
     /* 27F220 0037F0A0 10002012 */  beqz       $s1, .L0037F0E4
     /* 27F224 0037F0A4 04001026 */   addiu     $s0, $s0, 0x4
   .L0037F0A8:
     /* 27F228 0037F0A8 0000048E */  lw         $a0, 0x0($s0)
-    /* 27F22C 0037F0AC 28F80D0C */  jal        func_0037E0A0
+    /* 27F22C 0037F0AC 28F80D0C */  jal        RpMaterialDestroy
     /* 27F230 0037F0B0 FCFF3126 */   addiu     $s1, $s1, -0x4
     /* 27F234 0037F0B4 0400048E */  lw         $a0, 0x4($s0)
-    /* 27F238 0037F0B8 28F80D0C */  jal        func_0037E0A0
+    /* 27F238 0037F0B8 28F80D0C */  jal        RpMaterialDestroy
     /* 27F23C 0037F0BC 000000AE */   sw        $zero, 0x0($s0)
     /* 27F240 0037F0C0 0800048E */  lw         $a0, 0x8($s0)
-    /* 27F244 0037F0C4 28F80D0C */  jal        func_0037E0A0
+    /* 27F244 0037F0C4 28F80D0C */  jal        RpMaterialDestroy
     /* 27F248 0037F0C8 040000AE */   sw        $zero, 0x4($s0)
     /* 27F24C 0037F0CC 080000AE */  sw         $zero, 0x8($s0)
-    /* 27F250 0037F0D0 28F80D0C */  jal        func_0037E0A0
+    /* 27F250 0037F0D0 28F80D0C */  jal        RpMaterialDestroy
     /* 27F254 0037F0D4 0C00048E */   lw        $a0, 0xC($s0)
     /* 27F258 0037F0D8 0C0000AE */  sw         $zero, 0xC($s0)
     /* 27F25C 0037F0DC F2FF2016 */  bnez       $s1, .L0037F0A8

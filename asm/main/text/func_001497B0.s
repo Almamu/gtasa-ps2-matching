@@ -1083,7 +1083,7 @@ glabel func_001497B0
     /* 4A918 0014A798 5402A3E7 */  swc1       $f3, 0x254($sp)
     /* 4A91C 0014A79C 5002A2E7 */  swc1       $f2, 0x250($sp)
     /* 4A920 0014A7A0 8402A1E7 */  swc1       $f1, 0x284($sp)
-    /* 4A924 0014A7A4 C032090C */  jal        func_0024CB00
+    /* 4A924 0014A7A4 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 4A928 0014A7A8 8002A0E7 */   swc1      $f0, 0x280($sp)
     /* 4A92C 0014A7AC 2802A1C7 */  lwc1       $f1, 0x228($sp)
     /* 4A930 0014A7B0 9002A327 */  addiu      $v1, $sp, 0x290

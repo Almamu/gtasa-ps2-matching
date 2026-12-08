@@ -50,8 +50,8 @@ glabel func_002D1370
     /* 1D1578 002D13F8 04000224 */  addiu      $v0, $zero, 0x4
     /* 1D157C 002D13FC 0400C214 */  bne        $a2, $v0, .L002D1410
     /* 1D1580 002D1400 03000224 */   addiu     $v0, $zero, 0x3
-    /* 1D1584 002D1404 B80A85AF */  sw         $a1, %gp_rel(D_0066BCA8)($gp)
-    /* 1D1588 002D1408 B40A82A3 */  sb         $v0, %gp_rel(D_0066BCA4)($gp)
+    /* 1D1584 002D1404 B80A85AF */  sw         $a1, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
+    /* 1D1588 002D1408 B40A82A3 */  sb         $v0, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1D158C 002D140C 00000000 */  nop
   .L002D1410:
     /* 1D1590 002D1410 03000324 */  addiu      $v1, $zero, 0x3
@@ -94,9 +94,9 @@ glabel func_002D1370
     /* 1D1618 002D1498 04000224 */  addiu      $v0, $zero, 0x4
     /* 1D161C 002D149C 04006214 */  bne        $v1, $v0, .L002D14B0
     /* 1D1620 002D14A0 00000000 */   nop
-    /* 1D1624 002D14A4 B40A82A3 */  sb         $v0, %gp_rel(D_0066BCA4)($gp)
+    /* 1D1624 002D14A4 B40A82A3 */  sb         $v0, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1D1628 002D14A8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1D162C 002D14AC B80A82AF */  sw         $v0, %gp_rel(D_0066BCA8)($gp)
+    /* 1D162C 002D14AC B80A82AF */  sw         $v0, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
   .L002D14B0:
     /* 1D1630 002D14B0 02000224 */  addiu      $v0, $zero, 0x2
     /* 1D1634 002D14B4 B80D82A7 */  sh         $v0, %gp_rel(Status__7CDarkel)($gp)

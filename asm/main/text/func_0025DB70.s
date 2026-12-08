@@ -221,7 +221,7 @@ glabel func_0025DB70
   .L0025DE78:
     /* 15DFF8 0025DE78 FC00628E */  lw         $v0, 0xFC($s3)
     /* 15DFFC 0025DE7C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 15E000 0025DE80 0C79090C */  jal        func_0025E430
+    /* 15E000 0025DE80 0C79090C */  jal        PositionAttachedEntity__9CPhysicalFv
     /* 15E004 0025DE84 280162AE */   sw        $v0, 0x128($s3)
     /* 15E008 0025DE88 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 15E00C 0025DE8C E83A040C */  jal        __dt__7CMatrixFv

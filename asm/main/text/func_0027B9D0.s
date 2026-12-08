@@ -11,7 +11,7 @@ nonmatching func_0027B9D0, 0x8
 
 glabel func_0027B9D0
     /* 17BB50 0027B9D0 0800E003 */  jr         $ra
-    /* 17BB54 0027B9D4 4C0980A3 */   sb        $zero, %gp_rel(D_0066BB3C)($gp)
+    /* 17BB54 0027B9D4 4C0980A3 */   sb        $zero, %gp_rel(m_UserPause__6CTimer)($gp)
 endlabel func_0027B9D0
     /* 17BB58 0027B9D8 00000000 */  nop
     /* 17BB5C 0027B9DC 00000000 */  nop

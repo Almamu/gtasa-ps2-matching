@@ -78,9 +78,7 @@
 class CWeapon_ { public: };
 class CWorldPeds { public: };
 
-// The DirectX 9.0b SDK's d3d9.h (#3339's way to deps) for Terminate3D's device, its gamma ramp and D3DSGR_CALIBRATE; the
-// original's file has none of its IIDs (no <initguid.h>)
-#include "../../../deps/dx90bsdk/sdk/Include/d3d9.h"
+// (the PC's d3d9.h, for Terminate3D's gamma ramp, is gone: Direct3D only)
 
 // savedGamma, the gamma ramp that was in use before the game changed it, and bGammaSaved, whether it has
 #include "../win/osw.h"
@@ -312,7 +310,7 @@ RwBool PluginAttach()
     if (!CCarFXRenderer::RegisterPlugins())
         return FALSE;
 
-    RpAnisotPluginAttach();
+    // (the PC's RpAnisotPluginAttach is gone: the PS2 has no RpAnisot)
 
     if (!BreakablePluginAttach())
         return FALSE;
@@ -333,13 +331,7 @@ void Terminate3D(void *param)
 {
     CGame::ShutdownRenderWare();
 
-    if (bGammaSaved)
-    {
-        IDirect3DDevice9 *pDevice = (IDirect3DDevice9 *)RwD3D9GetCurrentD3DDevice();
-        if (pDevice)
-            pDevice->SetGammaRamp(0, D3DSGR_CALIBRATE, &savedGamma);
-        bGammaSaved = false;
-    }
+    // (the PC's restoring of the saved Direct3D gamma ramp is gone: Direct3D only)
 
     RsRwTerminate();
 }

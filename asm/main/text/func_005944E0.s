@@ -794,7 +794,7 @@ glabel func_005944E0
     /* 495138 00594FB8 A9000010 */  b          .L00595260
     /* 49513C 00594FBC 1C0042E6 */   swc1      $f2, 0x1C($s2)
   .L00594FC0:
-    /* 495140 00594FC0 808D0A0C */  jal        func_002A3600
+    /* 495140 00594FC0 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 495144 00594FC4 00000000 */   nop
     /* 495148 00594FC8 43004010 */  beqz       $v0, .L005950D8
     /* 49514C 00594FCC 00000000 */   nop

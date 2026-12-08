@@ -237,9 +237,9 @@ glabel func_004D4470
     /* 3D4928 004D47A8 5001A527 */  addiu      $a1, $sp, 0x150
     /* 3D492C 004D47AC 80DC070C */  jal        func_001F7200
     /* 3D4930 004D47B0 12000624 */   addiu     $a2, $zero, 0x12
-    /* 3D4934 004D47B4 CC6C130C */  jal        func_004DB330
+    /* 3D4934 004D47B4 CC6C130C */  jal        FindIplSlot__9CIplStoreFPCc
     /* 3D4938 004D47B8 5001A427 */   addiu     $a0, $sp, 0x150
-    /* 3D493C 004D47BC 9874130C */  jal        func_004DD260
+    /* 3D493C 004D47BC 9874130C */  jal        RequestIplAndIgnore__9CIplStoreFi
     /* 3D4940 004D47C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D4944 004D47C4 66060010 */  b          .L004D6160
     /* 3D4948 004D47C8 2D100000 */   daddu     $v0, $zero, $zero
@@ -248,9 +248,9 @@ glabel func_004D4470
     /* 3D4950 004D47D0 5001A527 */  addiu      $a1, $sp, 0x150
     /* 3D4954 004D47D4 80DC070C */  jal        func_001F7200
     /* 3D4958 004D47D8 12000624 */   addiu     $a2, $zero, 0x12
-    /* 3D495C 004D47DC CC6C130C */  jal        func_004DB330
+    /* 3D495C 004D47DC CC6C130C */  jal        FindIplSlot__9CIplStoreFPCc
     /* 3D4960 004D47E0 5001A427 */   addiu     $a0, $sp, 0x150
-    /* 3D4964 004D47E4 B874130C */  jal        func_004DD2E0
+    /* 3D4964 004D47E4 B874130C */  jal        RemoveIplAndIgnore__9CIplStoreFi
     /* 3D4968 004D47E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D496C 004D47EC 5C060010 */  b          .L004D6160
     /* 3D4970 004D47F0 2D100000 */   daddu     $v0, $zero, $zero
@@ -259,9 +259,9 @@ glabel func_004D4470
     /* 3D4978 004D47F8 5001A527 */  addiu      $a1, $sp, 0x150
     /* 3D497C 004D47FC 80DC070C */  jal        func_001F7200
     /* 3D4980 004D4800 12000624 */   addiu     $a2, $zero, 0x12
-    /* 3D4984 004D4804 CC6C130C */  jal        func_004DB330
+    /* 3D4984 004D4804 CC6C130C */  jal        FindIplSlot__9CIplStoreFPCc
     /* 3D4988 004D4808 5001A427 */   addiu     $a0, $sp, 0x150
-    /* 3D498C 004D480C D474130C */  jal        func_004DD350
+    /* 3D498C 004D480C D474130C */  jal        RemoveIplWhenFarAway__9CIplStoreFi
     /* 3D4990 004D4810 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D4994 004D4814 52060010 */  b          .L004D6160
     /* 3D4998 004D4818 2D100000 */   daddu     $v0, $zero, $zero
@@ -898,14 +898,14 @@ glabel func_004D4470
     /* 3D528C 004D510C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D5110
     /* 3D5290 004D5110 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3D5294 004D5114 8C9D80A3 */  sb         $zero, %gp_rel(D_00664F7C)($gp)
+    /* 3D5294 004D5114 8C9D80A3 */  sb         $zero, %gp_rel(m_bWaterFogScript__11CWaterLevel)($gp)
     /* 3D5298 004D5118 2D100000 */  daddu      $v0, $zero, $zero
     /* 3D529C 004D511C 10040010 */  b          .L004D6160
     /* 3D52A0 004D5120 441283AF */   sw        $v1, %gp_rel(PlayerControlsCrane__6CRopes)($gp)
     /* 3D52A4 004D5124 00000000 */  nop
   jlabel .L004D5128
     /* 3D52A8 004D5128 02000324 */  addiu      $v1, $zero, 0x2
-    /* 3D52AC 004D512C 8C9D80A3 */  sb         $zero, %gp_rel(D_00664F7C)($gp)
+    /* 3D52AC 004D512C 8C9D80A3 */  sb         $zero, %gp_rel(m_bWaterFogScript__11CWaterLevel)($gp)
     /* 3D52B0 004D5130 2D100000 */  daddu      $v0, $zero, $zero
     /* 3D52B4 004D5134 0A040010 */  b          .L004D6160
     /* 3D52B8 004D5138 441283AF */   sw        $v1, %gp_rel(PlayerControlsCrane__6CRopes)($gp)
@@ -915,7 +915,7 @@ glabel func_004D4470
     /* 3D52C4 004D5144 441280AF */  sw         $zero, %gp_rel(PlayerControlsCrane__6CRopes)($gp)
     /* 3D52C8 004D5148 2D100000 */  daddu      $v0, $zero, $zero
     /* 3D52CC 004D514C 04040010 */  b          .L004D6160
-    /* 3D52D0 004D5150 8C9D83A3 */   sb        $v1, %gp_rel(D_00664F7C)($gp)
+    /* 3D52D0 004D5150 8C9D83A3 */   sb        $v1, %gp_rel(m_bWaterFogScript__11CWaterLevel)($gp)
     /* 3D52D4 004D5154 00000000 */  nop
   jlabel .L004D5158
     /* 3D52D8 004D5158 F4DD070C */  jal        func_001F77D0
@@ -1346,7 +1346,7 @@ glabel func_004D4470
     /* 3D58D0 004D5750 20B6A524 */  addiu      $a1, $a1, %lo(ms_shopLoaded__9CShopping)
     /* 3D58D4 004D5754 A047150C */  jal        strncpy
     /* 3D58D8 004D5758 08000624 */   addiu     $a2, $zero, 0x8
-    /* 3D58DC 004D575C 80950A0C */  jal        func_002A5600
+    /* 3D58DC 004D575C 80950A0C */  jal        MakeUpperCase__FPc
     /* 3D58E0 004D5760 8801A427 */   addiu     $a0, $sp, 0x188
     /* 3D58E4 004D5764 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D58E8 004D5768 C0E0070C */  jal        func_001F8300

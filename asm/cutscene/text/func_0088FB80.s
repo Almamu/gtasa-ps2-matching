@@ -19,7 +19,7 @@ glabel func_0088FB80
     /* 2218 0088FB98 3000B27F */  sq         $s2, 0x30($sp)
     /* 221C 0088FB9C 2000B17F */  sq         $s1, 0x20($sp)
     /* 2220 0088FBA0 1000B07F */  sq         $s0, 0x10($sp)
-    /* 2224 0088FBA4 0C70130C */  jal        func_004DC030
+    /* 2224 0088FBA4 0C70130C */  jal        AddIplsNeededAtPosn__9CIplStoreFRC7CVector
     /* 2228 0088FBA8 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 222C 0088FBAC 800F838F */  lw         $v1, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2230 0088FBB0 01000624 */  addiu      $a2, $zero, 0x1
@@ -170,7 +170,7 @@ glabel func_0088FB80
     /* 2450 0088FDD0 80100500 */  sll        $v0, $a1, 2
     /* 2454 0088FDD4 21106200 */  addu       $v0, $v1, $v0
     /* 2458 0088FDD8 0000458C */  lw         $a1, 0x0($v0)
-    /* 245C 0088FDDC 2C2E060C */  jal        func_0018B8B0
+    /* 245C 0088FDDC 2C2E060C */  jal        AddMessageJumpQ__9CMessagesFPcUiUsb
     /* 2460 0088FDE0 2D38C000 */   daddu     $a3, $a2, $zero
     /* 2464 0088FDE4 DC1A838F */  lw         $v1, 0x1ADC($gp) /* Failed to symbolize address 0x0066CCCC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2468 0088FDE8 01006324 */  addiu      $v1, $v1, 0x1

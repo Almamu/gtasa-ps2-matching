@@ -23,14 +23,14 @@ glabel func_00203240
     /* 1033E4 00203264 2D100000 */   daddu     $v0, $zero, $zero
   .L00203268:
     /* 1033E8 00203268 80180200 */  sll        $v1, $v0, 2
-    /* 1033EC 0020326C 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 1033EC 0020326C 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 1033F0 00203270 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1033F4 00203274 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1033F8 00203278 21104300 */  addu       $v0, $v0, $v1
     /* 1033FC 0020327C 0000428C */  lw         $v0, 0x0($v0)
     /* 103400 00203280 4A004590 */  lbu        $a1, 0x4A($v0)
     /* 103404 00203284 4C99050C */  jal        GetBoatPointer__16cHandlingDataMgrFUc
-    /* 103408 00203288 F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
+    /* 103408 00203288 F0AC8424 */   addiu     $a0, $a0, %lo(mod_HandlingManager)
     /* 10340C 0020328C 05004010 */  beqz       $v0, .L002032A4
     /* 103410 00203290 00000000 */   nop
     /* 103414 00203294 200040C4 */  lwc1       $f0, 0x20($v0)

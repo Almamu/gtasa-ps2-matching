@@ -12,7 +12,7 @@
 #include "../Text/text.h"
 #include "../skeleton/skeleton.h"
 #include <rwcore.h>
-#include <rpanisot.h>
+#include <string.h>
 // the original's file works out Camera.h's constants at startup (8556a0, #383)
 #include "../Core/Camera.h"
 
@@ -54,7 +54,8 @@ RwTexture *destroyTexture(RwTexture *pTexture, void *data)
     return NULL;
 }
 
-RwTexture *RwTextureGtaStreamRead(RwStream *stream)
+// inline on the PS2: its callers have its code (39b9e0)
+inline RwTexture *RwTextureGtaStreamRead(RwStream *stream)
 {
     RwUInt32 size, version;
     RwTexture *pTexture;
@@ -71,36 +72,10 @@ RwTexture *RwTextureGtaStreamRead(RwStream *stream)
         return NULL;
     }
 
-    if (gGameState == 8)  // GameState.h's GS_INIT_PLAYING_GAME (a header this unit doesn't include)
-    {
-        t = CTimer::GetCurrentTimeInCycles() / (float)CTimer::GetCyclesPerMillisecond() - t;
-        texLoadTime = (texLoadTime * texNumLoaded + t) / (texNumLoaded + 1);
-        texNumLoaded++;
-    }
-
-    // PC's returns early here, where Android's wraps the filter mode in if (pTexture), and sets the anisotropy too
+    // the PS2's (inlined in RwTexDictionaryGtaStreamRead1, 39b9e0) keeps no load times and leaves the filter mode
     if (!pTexture)
     {
         return NULL;
-    }
-
-    uint32 texFilterMode = RwTextureGetFilterMode(pTexture);
-
-    if (texFilterMode == rwFILTERNEAREST)
-    {
-        RwTextureSetFilterMode(pTexture, rwFILTERLINEAR);
-    }
-    else if (texFilterMode == rwFILTERMIPNEAREST)
-    {
-        RwTextureSetFilterMode(pTexture, rwFILTERMIPLINEAR);
-    }
-
-    if (AnisoAvailable)
-    {
-        if (RpAnisotTextureGetMaxAnisotropy(pTexture) >= 1 && g_fx.GetFxQuality() >= FX_QUALITY_HIGH)
-        {
-            RpAnisotTextureSetMaxAnisotropy(pTexture, RpAnisotGetMaxSupportedMaxAnisotropy());
-        }
     }
 
     return pTexture;

@@ -191,14 +191,14 @@ glabel func_001F8AD0
     /* F8F04 001F8D84 245E0F0C */  jal        func_003D7890
     /* F8F08 001F8D88 00000000 */   nop
     /* F8F0C 001F8D8C 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
-    /* F8F10 001F8D90 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* F8F10 001F8D90 7000043C */  lui        $a0, %hi(gString)
     /* F8F14 001F8D94 6000053C */  lui        $a1, %hi(D_005F9288)
-    /* F8F18 001F8D98 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* F8F18 001F8D98 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* F8F1C 001F8D9C 0444150C */  jal        sprintf
     /* F8F20 001F8DA0 8892A524 */   addiu     $a1, $a1, %lo(D_005F9288)
-    /* F8F24 001F8DA4 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* F8F24 001F8DA4 7000053C */  lui        $a1, %hi(gString)
     /* F8F28 001F8DA8 2D200000 */  daddu      $a0, $zero, $zero
-    /* F8F2C 001F8DAC 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* F8F2C 001F8DAC 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* F8F30 001F8DB0 705E0F0C */  jal        func_003D79C0
     /* F8F34 001F8DB4 01000624 */   addiu     $a2, $zero, 0x1
     /* F8F38 001F8DB8 2D804000 */  daddu      $s0, $v0, $zero
@@ -328,7 +328,7 @@ glabel func_001F8AD0
     /* F9104 001F8F84 780480AF */  sw         $zero, %gp_rel(D_0066B668)($gp)
     /* F9108 001F8F88 E093A524 */  addiu      $a1, $a1, %lo(ScriptSphereArray__11CTheScripts)
     /* F910C 001F8F8C 7C0480A3 */  sb         $zero, %gp_rel(D_0066B66C)($gp)
-    /* F9110 001F8F90 B80482AF */  sw         $v0, %gp_rel(D_0066B6A8)($gp)
+    /* F9110 001F8F90 B80482AF */  sw         $v0, %gp_rel(ForceRandomCarModel__11CTheScripts)($gp)
     /* F9114 001F8F94 800483A3 */  sb         $v1, %gp_rel(D_0066B670)($gp)
     /* F9118 001F8F98 840480A3 */  sb         $zero, %gp_rel(D_0066B674)($gp)
     /* F911C 001F8F9C 880480A3 */  sb         $zero, %gp_rel(D_0066B678)($gp)

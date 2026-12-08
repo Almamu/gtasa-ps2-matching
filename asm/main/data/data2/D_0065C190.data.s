@@ -12,7 +12,7 @@ dlabel __vt__6CDummy
     /* 55C318 0065C198 70D52200 */ .word __dt__6CDummyFv
     /* 55C31C 0065C19C B0182300 */ .word Add__7CEntityFv
     /* 55C320 0065C1A0 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55C324 0065C1A4 101E2300 */ .word func_00231E10
+    /* 55C324 0065C1A4 101E2300 */ .word Remove__7CEntityFv
     /* 55C328 0065C1A8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55C32C 0065C1AC 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 55C330 0065C1B0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
@@ -26,7 +26,7 @@ dlabel __vt__6CDummy
     /* 55C350 0065C1D0 10EF1700 */ .word func_0017EF10
     /* 55C354 0065C1D4 40FB1800 */ .word func_0018FB40
     /* 55C358 0065C1D8 50FB1800 */ .word func_0018FB50
-    /* 55C35C 0065C1DC 00FA2200 */ .word func_0022FA00
+    /* 55C35C 0065C1DC 00FA2200 */ .word PreRender__7CEntityFv
     /* 55C360 0065C1E0 60132300 */ .word Render__7CEntityFv
     /* 55C364 0065C1E4 10032700 */ .word func_00270310
     /* 55C368 0065C1E8 90032700 */ .word func_00270390

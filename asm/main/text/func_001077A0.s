@@ -74,7 +74,7 @@ glabel func_001077A0
     /* 7A04 00107884 140062AC */  sw         $v0, 0x14($v1)
     /* 7A08 00107888 0032040C */  jal        func_0010C800
     /* 7A0C 0010788C 2C00A48F */   lw        $a0, 0x2C($sp)
-    /* 7A10 00107890 9405040C */  jal        func_00101650
+    /* 7A10 00107890 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 7A14 00107894 04000424 */   addiu     $a0, $zero, 0x4
     /* 7A18 00107898 0400013C */  lui        $at, (0x4B001 >> 16)
     /* 7A1C 0010789C 01B02134 */  ori        $at, $at, (0x4B001 & 0xFFFF)

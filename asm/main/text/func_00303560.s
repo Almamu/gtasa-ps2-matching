@@ -607,7 +607,7 @@ glabel FireTruckControl__11CAutomobileFP5CFire
     /* 203F84 00303E04 7400A3E7 */  swc1       $f3, 0x74($sp)
     /* 203F88 00303E08 7000A2E7 */  swc1       $f2, 0x70($sp)
     /* 203F8C 00303E0C 3401A1E7 */  swc1       $f1, 0x134($sp)
-    /* 203F90 00303E10 C032090C */  jal        func_0024CB00
+    /* 203F90 00303E10 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 203F94 00303E14 3001A0E7 */   swc1      $f0, 0x130($sp)
     /* 203F98 00303E18 6800A0C7 */  lwc1       $f0, 0x68($sp)
     /* 203F9C 00303E1C 6400A1C7 */  lwc1       $f1, 0x64($sp)

@@ -134,7 +134,7 @@ glabel func_004DC070
     /* 3DC3BC 004DC23C C01482AF */   sw        $v0, %gp_rel(D_0066C6B0)($gp)
     /* 3DC3C0 004DC240 65004010 */  beqz       $v0, .L004DC3D8
     /* 3DC3C4 004DC244 00000000 */   nop
-    /* 3DC3C8 004DC248 B014828F */  lw         $v0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC3C8 004DC248 B014828F */  lw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC3CC 004DC24C 0800428C */  lw         $v0, 0x8($v0)
     /* 3DC3D0 004DC250 2A080200 */  slt        $at, $zero, $v0
     /* 3DC3D4 004DC254 94002010 */  beqz       $at, .L004DC4A8
@@ -145,7 +145,7 @@ glabel func_004DC070
     /* 3DC3E8 004DC268 D400B727 */  addiu      $s7, $sp, 0xD4
     /* 3DC3EC 004DC26C D600BE27 */  addiu      $fp, $sp, 0xD6
   .L004DC270:
-    /* 3DC3F0 004DC270 B014838F */  lw         $v1, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC3F0 004DC270 B014838F */  lw         $v1, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC3F4 004DC274 0400628C */  lw         $v0, 0x4($v1)
     /* 3DC3F8 004DC278 21105200 */  addu       $v0, $v0, $s2
     /* 3DC3FC 004DC27C 00004290 */  lbu        $v0, 0x0($v0)
@@ -226,12 +226,12 @@ glabel func_004DC070
     /* 3DC51C 004DC39C 2A0034A6 */  sh         $s4, 0x2A($s1)
     /* 3DC520 004DC3A0 2C0033A2 */  sb         $s3, 0x2C($s1)
     /* 3DC524 004DC3A4 2D0020A2 */  sb         $zero, 0x2D($s1)
-    /* 3DC528 004DC3A8 B414848F */  lw         $a0, %gp_rel(D_0066C6A4)($gp)
+    /* 3DC528 004DC3A8 B414848F */  lw         $a0, %gp_rel(ms_pQuadTree__9CIplStore)($gp)
     /* 3DC52C 004DC3AC F86A130C */  jal        AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3DC530 004DC3B0 2D302002 */   daddu     $a2, $s1, $zero
     /* 3DC534 004DC3B4 00000000 */  nop
   .L004DC3B8:
-    /* 3DC538 004DC3B8 B014828F */  lw         $v0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC538 004DC3B8 B014828F */  lw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC53C 004DC3BC 01005226 */  addiu      $s2, $s2, 0x1
     /* 3DC540 004DC3C0 0800428C */  lw         $v0, 0x8($v0)
     /* 3DC544 004DC3C4 2A104202 */  slt        $v0, $s2, $v0
@@ -240,14 +240,14 @@ glabel func_004DC070
     /* 3DC550 004DC3D0 35000010 */  b          .L004DC4A8
     /* 3DC554 004DC3D4 00000000 */   nop
   .L004DC3D8:
-    /* 3DC558 004DC3D8 B014828F */  lw         $v0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC558 004DC3D8 B014828F */  lw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC55C 004DC3DC 0800428C */  lw         $v0, 0x8($v0)
     /* 3DC560 004DC3E0 2A080200 */  slt        $at, $zero, $v0
     /* 3DC564 004DC3E4 2E002010 */  beqz       $at, .L004DC4A0
     /* 3DC568 004DC3E8 2D880000 */   daddu     $s1, $zero, $zero
     /* 3DC56C 004DC3EC 2D800000 */  daddu      $s0, $zero, $zero
   .L004DC3F0:
-    /* 3DC570 004DC3F0 B014838F */  lw         $v1, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC570 004DC3F0 B014838F */  lw         $v1, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC574 004DC3F4 0400628C */  lw         $v0, 0x4($v1)
     /* 3DC578 004DC3F8 21105100 */  addu       $v0, $v0, $s1
     /* 3DC57C 004DC3FC 00004290 */  lbu        $v0, 0x0($v0)
@@ -272,7 +272,7 @@ glabel func_004DC070
     /* 3DC5C0 004DC440 00000000 */   nop
     /* 3DC5C4 004DC444 2A0054A6 */  sh         $s4, 0x2A($s2)
     /* 3DC5C8 004DC448 2C0053A2 */  sb         $s3, 0x2C($s2)
-    /* 3DC5CC 004DC44C B014838F */  lw         $v1, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC5CC 004DC44C B014838F */  lw         $v1, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC5D0 004DC450 0400628C */  lw         $v0, 0x4($v1)
     /* 3DC5D4 004DC454 21105100 */  addu       $v0, $v0, $s1
     /* 3DC5D8 004DC458 00004290 */  lbu        $v0, 0x0($v0)
@@ -290,7 +290,7 @@ glabel func_004DC070
     /* 3DC600 004DC480 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DC604 004DC484 20000524 */   addiu     $a1, $zero, 0x20
   .L004DC488:
-    /* 3DC608 004DC488 B014828F */  lw         $v0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DC608 004DC488 B014828F */  lw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DC60C 004DC48C 01003126 */  addiu      $s1, $s1, 0x1
     /* 3DC610 004DC490 0800428C */  lw         $v0, 0x8($v0)
     /* 3DC614 004DC494 2A102202 */  slt        $v0, $s1, $v0

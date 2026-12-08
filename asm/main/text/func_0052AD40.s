@@ -10,7 +10,7 @@
 nonmatching func_0052AD40, 0x28
 
 glabel func_0052AD40
-    /* 42AEC0 0052AD40 B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 42AEC0 0052AD40 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 42AEC4 0052AD44 21108200 */  addu       $v0, $a0, $v0
     /* 42AEC8 0052AD48 0000428C */  lw         $v0, 0x0($v0)
     /* 42AECC 0052AD4C 03004010 */  beqz       $v0, .L0052AD5C

@@ -20,10 +20,10 @@ glabel func_00659640
     /* 5597DC 0065965C 0C000724 */  addiu      $a3, $zero, 0xC
     /* 5597E0 00659660 1859150C */  jal        __construct_array
     /* 5597E4 00659664 10000824 */   addiu     $t0, $zero, 0x10
-    /* 5597E8 00659668 7C00043C */  lui        $a0, %hi(D_007C19B0)
+    /* 5597E8 00659668 7C00043C */  lui        $a0, %hi(SavedWeaponSlots__10CGameLogic)
     /* 5597EC 0065966C 1900053C */  lui        $a1, %hi(__ct__7CWeaponFv)
     /* 5597F0 00659670 1600063C */  lui        $a2, %hi(func_00159510)
-    /* 5597F4 00659674 B0198424 */  addiu      $a0, $a0, %lo(D_007C19B0)
+    /* 5597F4 00659674 B0198424 */  addiu      $a0, $a0, %lo(SavedWeaponSlots__10CGameLogic)
     /* 5597F8 00659678 A00AA524 */  addiu      $a1, $a1, %lo(__ct__7CWeaponFv)
     /* 5597FC 0065967C 1095C624 */  addiu      $a2, $a2, %lo(func_00159510)
     /* 559800 00659680 1C000724 */  addiu      $a3, $zero, 0x1C

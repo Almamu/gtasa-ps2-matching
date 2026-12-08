@@ -116,13 +116,13 @@ glabel func_0026E440
     /* 16E740 0026E5C0 2C00A527 */  addiu      $a1, $sp, 0x2C
     /* 16E744 0026E5C4 2800A627 */  addiu      $a2, $sp, 0x28
     /* 16E748 0026E5C8 2400A727 */  addiu      $a3, $sp, 0x24
-    /* 16E74C 0026E5CC 98C50A0C */  jal        func_002B1660
+    /* 16E74C 0026E5CC 98C50A0C */  jal        SetVertices__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
     /* 16E750 0026E5D0 2000A827 */   addiu     $t0, $sp, 0x20
     /* 16E754 0026E5D4 8200013C */  lui        $at, %hi(D_008250E0)
-    /* 16E758 0026E5D8 7C00053C */  lui        $a1, %hi(D_007C33F0)
+    /* 16E758 0026E5D8 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)
     /* 16E75C 0026E5DC E050228C */  lw         $v0, %lo(D_008250E0)($at)
     /* 16E760 0026E5E0 05000424 */  addiu      $a0, $zero, 0x5
-    /* 16E764 0026E5E4 F033A524 */  addiu      $a1, $a1, %lo(D_007C33F0)
+    /* 16E764 0026E5E4 F033A524 */  addiu      $a1, $a1, %lo(maVertices__9CSprite2d)
     /* 16E768 0026E5E8 09F84000 */  jalr       $v0
     /* 16E76C 0026E5EC 04000624 */   addiu     $a2, $zero, 0x4
   .L0026E5F0:

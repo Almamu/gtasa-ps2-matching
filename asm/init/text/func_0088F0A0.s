@@ -28,11 +28,11 @@ glabel func_0088F0A0
     /* 175C 0088F0DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1760 0088F0E0 000B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCF0)
     /* 1764 0088F0E4 68EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A158)
-    /* 1768 0088F0E8 3CC20A0C */  jal        func_002B08F0
+    /* 1768 0088F0E8 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 176C 0088F0EC 70EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A160)
     /* 1770 0088F0F0 040B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCF4)
     /* 1774 0088F0F4 78EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A168)
-    /* 1778 0088F0F8 3CC20A0C */  jal        func_002B08F0
+    /* 1778 0088F0F8 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 177C 0088F0FC 80EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A170)
     /* 1780 0088F100 94950A0C */  jal        LoadFontValues__5CFontFv
     /* 1784 0088F104 00000000 */   nop
@@ -110,74 +110,74 @@ glabel func_0088F0A0
     /* 18A4 0088F224 7C00043C */  lui        $a0, %hi(D_007C2484)
     /* 18A8 0088F228 90EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A180)
     /* 18AC 0088F22C 84248424 */  addiu      $a0, $a0, %lo(D_007C2484)
-    /* 18B0 0088F230 3CC20A0C */  jal        func_002B08F0
+    /* 18B0 0088F230 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 18B4 0088F234 98EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A188)
     /* 18B8 0088F238 7C00043C */  lui        $a0, %hi(D_007C2488)
     /* 18BC 0088F23C A0EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A190)
     /* 18C0 0088F240 88248424 */  addiu      $a0, $a0, %lo(D_007C2488)
-    /* 18C4 0088F244 3CC20A0C */  jal        func_002B08F0
+    /* 18C4 0088F244 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 18C8 0088F248 A8EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A198)
     /* 18CC 0088F24C 7C00043C */  lui        $a0, %hi(D_007C2490)
     /* 18D0 0088F250 8A00053C */  lui        $a1, %hi(D_008A2058)
     /* 18D4 0088F254 8A00063C */  lui        $a2, %hi(D_008A2068)
     /* 18D8 0088F258 90248424 */  addiu      $a0, $a0, %lo(D_007C2490)
     /* 18DC 0088F25C 5820A524 */  addiu      $a1, $a1, %lo(D_008A2058)
-    /* 18E0 0088F260 3CC20A0C */  jal        func_002B08F0
+    /* 18E0 0088F260 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 18E4 0088F264 6820C624 */   addiu     $a2, $a2, %lo(D_008A2068)
     /* 18E8 0088F268 7C00043C */  lui        $a0, %hi(D_007C248C)
     /* 18EC 0088F26C B0EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A1A0)
     /* 18F0 0088F270 8C248424 */  addiu      $a0, $a0, %lo(D_007C248C)
-    /* 18F4 0088F274 3CC20A0C */  jal        func_002B08F0
+    /* 18F4 0088F274 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 18F8 0088F278 B8EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A1A8)
     /* 18FC 0088F27C 7C00043C */  lui        $a0, %hi(D_007C2494)
     /* 1900 0088F280 C0EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A1B0)
     /* 1904 0088F284 94248424 */  addiu      $a0, $a0, %lo(D_007C2494)
-    /* 1908 0088F288 3CC20A0C */  jal        func_002B08F0
+    /* 1908 0088F288 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 190C 0088F28C C4EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A1B4)
     /* 1910 0088F290 7C00043C */  lui        $a0, %hi(D_007C2498)
     /* 1914 0088F294 C8EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A1B8)
     /* 1918 0088F298 98248424 */  addiu      $a0, $a0, %lo(D_007C2498)
-    /* 191C 0088F29C 3CC20A0C */  jal        func_002B08F0
+    /* 191C 0088F29C 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1920 0088F2A0 D0EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A1C0)
     /* 1924 0088F2A4 7C00043C */  lui        $a0, %hi(D_007C249C)
     /* 1928 0088F2A8 D8EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A1C8)
     /* 192C 0088F2AC 9C248424 */  addiu      $a0, $a0, %lo(D_007C249C)
-    /* 1930 0088F2B0 3CC20A0C */  jal        func_002B08F0
+    /* 1930 0088F2B0 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1934 0088F2B4 E0EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A1D0)
     /* 1938 0088F2B8 7C00043C */  lui        $a0, %hi(D_007C24A0)
     /* 193C 0088F2BC E8EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A1D8)
     /* 1940 0088F2C0 A0248424 */  addiu      $a0, $a0, %lo(D_007C24A0)
-    /* 1944 0088F2C4 3CC20A0C */  jal        func_002B08F0
+    /* 1944 0088F2C4 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1948 0088F2C8 F0EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A1E0)
     /* 194C 0088F2CC 7C00043C */  lui        $a0, %hi(D_007C24A4)
     /* 1950 0088F2D0 F8EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A1E8)
     /* 1954 0088F2D4 A4248424 */  addiu      $a0, $a0, %lo(D_007C24A4)
-    /* 1958 0088F2D8 3CC20A0C */  jal        func_002B08F0
+    /* 1958 0088F2D8 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 195C 0088F2DC FCEF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A1EC)
     /* 1960 0088F2E0 7C00043C */  lui        $a0, %hi(D_007C24A8)
     /* 1964 0088F2E4 00F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A1F0)
     /* 1968 0088F2E8 A8248424 */  addiu      $a0, $a0, %lo(D_007C24A8)
-    /* 196C 0088F2EC 3CC20A0C */  jal        func_002B08F0
+    /* 196C 0088F2EC 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1970 0088F2F0 04F08627 */   addiu     $a2, $gp, %gp_rel(D_0066A1F4)
     /* 1974 0088F2F4 7C00043C */  lui        $a0, %hi(D_007C24AC)
     /* 1978 0088F2F8 08F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A1F8)
     /* 197C 0088F2FC AC248424 */  addiu      $a0, $a0, %lo(D_007C24AC)
-    /* 1980 0088F300 3CC20A0C */  jal        func_002B08F0
+    /* 1980 0088F300 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1984 0088F304 0CF08627 */   addiu     $a2, $gp, %gp_rel(D_0066A1FC)
     /* 1988 0088F308 7C00043C */  lui        $a0, %hi(D_007C24B0)
     /* 198C 0088F30C 10F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A200)
     /* 1990 0088F310 B0248424 */  addiu      $a0, $a0, %lo(D_007C24B0)
-    /* 1994 0088F314 3CC20A0C */  jal        func_002B08F0
+    /* 1994 0088F314 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1998 0088F318 14F08627 */   addiu     $a2, $gp, %gp_rel(D_0066A204)
     /* 199C 0088F31C 7C00043C */  lui        $a0, %hi(D_007C24B4)
     /* 19A0 0088F320 18F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A208)
     /* 19A4 0088F324 B4248424 */  addiu      $a0, $a0, %lo(D_007C24B4)
-    /* 19A8 0088F328 3CC20A0C */  jal        func_002B08F0
+    /* 19A8 0088F328 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 19AC 0088F32C 1CF08627 */   addiu     $a2, $gp, %gp_rel(D_0066A20C)
     /* 19B0 0088F330 7C00043C */  lui        $a0, %hi(D_007C24B8)
     /* 19B4 0088F334 20F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A210)
     /* 19B8 0088F338 B8248424 */  addiu      $a0, $a0, %lo(D_007C24B8)
-    /* 19BC 0088F33C 3CC20A0C */  jal        func_002B08F0
+    /* 19BC 0088F33C 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 19C0 0088F340 24F08627 */   addiu     $a2, $gp, %gp_rel(D_0066A214)
     /* 19C4 0088F344 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 19C8 0088F348 00000000 */   nop

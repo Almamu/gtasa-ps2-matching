@@ -11,7 +11,7 @@ nonmatching func_0028FAD0, 0x14
 
 glabel func_0028FAD0
     /* 18FC50 0028FAD0 40180400 */  sll        $v1, $a0, 1
-    /* 18FC54 0028FAD4 D8098227 */  addiu      $v0, $gp, %gp_rel(D_0066BBC8)
+    /* 18FC54 0028FAD4 D8098227 */  addiu      $v0, $gp, %gp_rel(ms_numWheelUpgrades__17CVehicleModelInfo)
     /* 18FC58 0028FAD8 21104300 */  addu       $v0, $v0, $v1
     /* 18FC5C 0028FADC 0800E003 */  jr         $ra
     /* 18FC60 0028FAE0 00004284 */   lh        $v0, 0x0($v0)

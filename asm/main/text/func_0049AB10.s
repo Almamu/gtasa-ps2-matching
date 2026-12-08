@@ -2277,7 +2277,7 @@ glabel func_0049AB10
     /* 39CD34 0049CBB4 6804A2E7 */  swc1       $f2, 0x468($sp)
     /* 39CD38 0049CBB8 00000000 */  nop
     /* 39CD3C 0049CBBC 6C04A1E7 */  swc1       $f1, 0x46C($sp)
-    /* 39CD40 0049CBC0 6076090C */  jal        func_0025D980
+    /* 39CD40 0049CBC0 6076090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
     /* 39CD44 0049CBC4 7004A0E7 */   swc1      $f0, 0x470($sp)
     /* 39CD48 0049CBC8 07030010 */  b          .L0049D7E8
     /* 39CD4C 0049CBCC 2D100000 */   daddu     $v0, $zero, $zero
@@ -2419,7 +2419,7 @@ glabel func_0049AB10
     /* 39CF58 0049CDD8 2D200002 */  daddu      $a0, $s0, $zero
     /* 39CF5C 0049CDDC 2D284000 */  daddu      $a1, $v0, $zero
     /* 39CF60 0049CDE0 7804A627 */  addiu      $a2, $sp, 0x478
-    /* 39CF64 0049CDE4 6076090C */  jal        func_0025D980
+    /* 39CF64 0049CDE4 6076090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
     /* 39CF68 0049CDE8 6804A727 */   addiu     $a3, $sp, 0x468
     /* 39CF6C 0049CDEC 00000000 */  nop
   .L0049CDF0:
@@ -2969,7 +2969,7 @@ glabel func_0049AB10
     /* 39D774 0049D5F4 6804A2E7 */  swc1       $f2, 0x468($sp)
     /* 39D778 0049D5F8 00000000 */  nop
     /* 39D77C 0049D5FC 6C04A1E7 */  swc1       $f1, 0x46C($sp)
-    /* 39D780 0049D600 6076090C */  jal        func_0025D980
+    /* 39D780 0049D600 6076090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
     /* 39D784 0049D604 7004A0E7 */   swc1      $f0, 0x470($sp)
     /* 39D788 0049D608 77000010 */  b          .L0049D7E8
     /* 39D78C 0049D60C 2D100000 */   daddu     $v0, $zero, $zero
@@ -3018,7 +3018,7 @@ glabel func_0049AB10
     /* 39D834 0049D6B4 6804A2E7 */  swc1       $f2, 0x468($sp)
     /* 39D838 0049D6B8 00000000 */  nop
     /* 39D83C 0049D6BC 6C04A1E7 */  swc1       $f1, 0x46C($sp)
-    /* 39D840 0049D6C0 6076090C */  jal        func_0025D980
+    /* 39D840 0049D6C0 6076090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
     /* 39D844 0049D6C4 7004A0E7 */   swc1      $f0, 0x470($sp)
     /* 39D848 0049D6C8 47000010 */  b          .L0049D7E8
     /* 39D84C 0049D6CC 2D100000 */   daddu     $v0, $zero, $zero

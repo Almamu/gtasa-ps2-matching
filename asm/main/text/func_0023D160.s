@@ -938,14 +938,14 @@ glabel func_0023D160
     /* 13DFD0 0023DE50 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
     /* 13DFD4 0023DE54 1200C018 */  blez       $a2, .L0023DEA0
     /* 13DFD8 0023DE58 01001164 */   daddiu    $s1, $zero, 0x1
-    /* 13DFDC 0023DE5C 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 13DFDC 0023DE5C 7000043C */  lui        $a0, %hi(gString)
     /* 13DFE0 0023DE60 6000053C */  lui        $a1, %hi(D_005FA1A8)
-    /* 13DFE4 0023DE64 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 13DFE4 0023DE64 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 13DFE8 0023DE68 0444150C */  jal        sprintf
     /* 13DFEC 0023DE6C A8A1A524 */   addiu     $a1, $a1, %lo(D_005FA1A8)
-    /* 13DFF0 0023DE70 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 13DFF0 0023DE70 7000053C */  lui        $a1, %hi(gString)
     /* 13DFF4 0023DE74 2D200000 */  daddu      $a0, $zero, $zero
-    /* 13DFF8 0023DE78 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 13DFF8 0023DE78 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 13DFFC 0023DE7C 705E0F0C */  jal        func_003D79C0
     /* 13E000 0023DE80 01000624 */   addiu     $a2, $zero, 0x1
     /* 13E004 0023DE84 05004004 */  bltz       $v0, .L0023DE9C

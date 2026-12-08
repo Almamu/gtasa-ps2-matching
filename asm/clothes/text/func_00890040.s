@@ -287,7 +287,7 @@ glabel func_00890040
     /* 2AB0 00890430 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2AB4 00890434 2D804000 */   daddu     $s0, $v0, $zero
     /* 2AB8 00890438 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2ABC 0089043C E8D10D0C */  jal        func_003747A0
+    /* 2ABC 0089043C E8D10D0C */  jal        RpSkinAtomicGetHAnimHierarchy
     /* 2AC0 00890440 2D804000 */   daddu     $s0, $v0, $zero
     /* 2AC4 00890444 2D984000 */  daddu      $s3, $v0, $zero
     /* 2AC8 00890448 9C01A527 */  addiu      $a1, $sp, 0x19C
@@ -387,7 +387,7 @@ glabel func_00890040
     /* 2C38 008905B8 0000448E */  lw         $a0, 0x0($s2)
     /* 2C3C 008905BC 04008010 */  beqz       $a0, .L008905D0
     /* 2C40 008905C0 00000000 */   nop
-    /* 2C44 008905C4 28F80D0C */  jal        func_0037E0A0
+    /* 2C44 008905C4 28F80D0C */  jal        RpMaterialDestroy
     /* 2C48 008905C8 00000000 */   nop
     /* 2C4C 008905CC 00000000 */  nop
   .L008905D0:

@@ -113,11 +113,11 @@ glabel func_00178BC0
     /* 78EB8 00178D38 01000146 */  sub.s      $f0, $f0, $f1
     /* 78EBC 00178D3C 1801A0E7 */  swc1       $f0, 0x118($sp)
     /* 78EC0 00178D40 D004458E */  lw         $a1, 0x4D0($s2)
-    /* 78EC4 00178D44 C032090C */  jal        func_0024CB00
+    /* 78EC4 00178D44 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 78EC8 00178D48 0001A627 */   addiu     $a2, $sp, 0x100
     /* 78ECC 00178D4C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 78ED0 00178D50 2D284002 */  daddu      $a1, $s2, $zero
-    /* 78ED4 00178D54 C032090C */  jal        func_0024CB00
+    /* 78ED4 00178D54 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 78ED8 00178D58 1001A627 */   addiu     $a2, $sp, 0x110
     /* 78EDC 00178D5C E800A5C7 */  lwc1       $f5, 0xE8($sp)
     /* 78EE0 00178D60 D800A4C7 */  lwc1       $f4, 0xD8($sp)

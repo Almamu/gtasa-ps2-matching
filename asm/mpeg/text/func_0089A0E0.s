@@ -46,7 +46,7 @@ glabel func_0089A0E0
     /* C7E4 0089A164 2D200000 */   daddu     $a0, $zero, $zero
     /* C7E8 0089A168 2D204000 */  daddu      $a0, $v0, $zero
     /* C7EC 0089A16C 2D280000 */  daddu      $a1, $zero, $zero
-    /* C7F0 0089A170 A81D090C */  jal        func_002476A0
+    /* C7F0 0089A170 A81D090C */  jal        Clear__4CPadFbb
     /* C7F4 0089A174 01000624 */   addiu     $a2, $zero, 0x1
     /* C7F8 0089A178 2000BFDF */  ld         $ra, 0x20($sp)
     /* C7FC 0089A17C 1000B17B */  lq         $s1, 0x10($sp)

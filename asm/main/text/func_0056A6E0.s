@@ -44,10 +44,10 @@ glabel Service__15CAESoundManagerFv
     /* 46A8D4 0056A754 2A106200 */  slt        $v0, $v1, $v0
     /* 46A8D8 0056A758 F1FF4014 */  bnez       $v0, .L0056A720
     /* 46A8DC 0056A75C 00000000 */   nop
-    /* 46A8E0 0056A760 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 46A8E0 0056A760 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 46A8E4 0056A764 08004014 */  bnez       $v0, .L0056A788
     /* 46A8E8 0056A768 00000000 */   nop
-    /* 46A8EC 0056A76C 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 46A8EC 0056A76C 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 46A8F0 0056A770 05004014 */  bnez       $v0, .L0056A788
     /* 46A8F4 0056A774 00000000 */   nop
     /* 46A8F8 0056A778 D57F6292 */  lbu        $v0, 0x7FD5($s3)
@@ -180,10 +180,10 @@ glabel Service__15CAESoundManagerFv
     /* 46AAC8 0056A948 5C226394 */  lhu        $v1, 0x225C($v1)
     /* 46AACC 0056A94C 84006010 */  beqz       $v1, .L0056AB60
     /* 46AAD0 0056A950 00000000 */   nop
-    /* 46AAD4 0056A954 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 46AAD4 0056A954 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 46AAD8 0056A958 07006014 */  bnez       $v1, .L0056A978
     /* 46AADC 0056A95C 00000000 */   nop
-    /* 46AAE0 0056A960 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 46AAE0 0056A960 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 46AAE4 0056A964 04006014 */  bnez       $v1, .L0056A978
     /* 46AAE8 0056A968 00000000 */   nop
     /* 46AAEC 0056A96C D57F6392 */  lbu        $v1, 0x7FD5($s3)
@@ -768,7 +768,7 @@ glabel Service__15CAESoundManagerFv
     /* 46B35C 0056B1DC 00000000 */   nop
     /* 46B360 0056B1E0 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 46B364 0056B1E4 00008244 */  mtc1       $v0, $f0
-    /* 46B368 0056B1E8 4865150C */  jal        func_00559520
+    /* 46B368 0056B1E8 4865150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFff
     /* 46B36C 0056B1EC 02030D46 */   mul.s     $f12, $f0, $f13
     /* 46B370 0056B1F0 3C1C1200 */  dsll32     $v1, $s2, 16
     /* 46B374 0056B1F4 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -1667,7 +1667,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C018 0056BE98 17000010 */  b          .L0056BEF8
     /* 46C01C 0056BE9C 00000000 */   nop
   .L0056BEA0:
-    /* 46C020 0056BEA0 64EE090C */  jal        func_0027B990
+    /* 46C020 0056BEA0 64EE090C */  jal        GetIsSlowMotionActive__6CTimerFv
     /* 46C024 0056BEA4 00000000 */   nop
     /* 46C028 0056BEA8 11004010 */  beqz       $v0, .L0056BEF0
     /* 46C02C 0056BEAC 7000013C */   lui       $at, %hi(D_006FE689)
@@ -1746,10 +1746,10 @@ glabel Service__15CAESoundManagerFv
     /* 46C134 0056BFB4 5C224294 */  lhu        $v0, 0x225C($v0)
     /* 46C138 0056BFB8 D9004010 */  beqz       $v0, .L0056C320
     /* 46C13C 0056BFBC 00000000 */   nop
-    /* 46C140 0056BFC0 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 46C140 0056BFC0 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 46C144 0056BFC4 4E004014 */  bnez       $v0, .L0056C100
     /* 46C148 0056BFC8 00000000 */   nop
-    /* 46C14C 0056BFCC 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 46C14C 0056BFCC 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 46C150 0056BFD0 4B004014 */  bnez       $v0, .L0056C100
     /* 46C154 0056BFD4 00000000 */   nop
     /* 46C158 0056BFD8 D57F6292 */  lbu        $v0, 0x7FD5($s3)
@@ -1803,7 +1803,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C200 0056C080 17000010 */  b          .L0056C0E0
     /* 46C204 0056C084 00000000 */   nop
   .L0056C088:
-    /* 46C208 0056C088 64EE090C */  jal        func_0027B990
+    /* 46C208 0056C088 64EE090C */  jal        GetIsSlowMotionActive__6CTimerFv
     /* 46C20C 0056C08C 00000000 */   nop
     /* 46C210 0056C090 11004010 */  beqz       $v0, .L0056C0D8
     /* 46C214 0056C094 7000013C */   lui       $at, %hi(D_006FE689)
@@ -1909,7 +1909,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C378 0056C1F8 17000010 */  b          .L0056C258
     /* 46C37C 0056C1FC 00000000 */   nop
   .L0056C200:
-    /* 46C380 0056C200 64EE090C */  jal        func_0027B990
+    /* 46C380 0056C200 64EE090C */  jal        GetIsSlowMotionActive__6CTimerFv
     /* 46C384 0056C204 00000000 */   nop
     /* 46C388 0056C208 11004010 */  beqz       $v0, .L0056C250
     /* 46C38C 0056C20C 7000013C */   lui       $at, %hi(D_006FE689)

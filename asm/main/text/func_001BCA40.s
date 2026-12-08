@@ -92,7 +92,7 @@ glabel func_001BCA40
     /* BCCE0 001BCB60 2D202002 */  daddu      $a0, $s1, $zero
     /* BCCE4 001BCB64 2D280002 */  daddu      $a1, $s0, $zero
     /* BCCE8 001BCB68 2D300000 */  daddu      $a2, $zero, $zero
-    /* BCCEC 001BCB6C B484070C */  jal        func_001E12D0
+    /* BCCEC 001BCB6C B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* BCCF0 001BCB70 2D380000 */   daddu     $a3, $zero, $zero
     /* BCCF4 001BCB74 04004010 */  beqz       $v0, .L001BCB88
     /* BCCF8 001BCB78 00000000 */   nop

@@ -23,7 +23,7 @@ glabel func_00290110
     /* 1902B8 00290138 00000000 */   nop
     /* 1902BC 0029013C 14000224 */  addiu      $v0, $zero, 0x14
     /* 1902C0 00290140 50000424 */  addiu      $a0, $zero, 0x50
-    /* 1902C4 00290144 3803040C */  jal        func_00100CE0
+    /* 1902C4 00290144 3803040C */  jal        MallocFromScratchPad__10CMemoryMgrFUi
     /* 1902C8 00290148 5800A2AF */   sw        $v0, 0x58($sp)
     /* 1902CC 0029014C 5000A2AF */  sw         $v0, 0x50($sp)
     /* 1902D0 00290150 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
@@ -54,7 +54,7 @@ glabel func_00290110
   .L002901B0:
     /* 190330 002901B0 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 190334 002901B4 00000000 */   nop
-    /* 190338 002901B8 4CEE090C */  jal        func_0027B930
+    /* 190338 002901B8 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 19033C 002901BC 00000000 */   nop
     /* 190340 002901C0 04FC0D0C */  jal        func_0037F010
     /* 190344 002901C4 5000A427 */   addiu     $a0, $sp, 0x50

@@ -558,7 +558,7 @@ glabel Update__11CBulletInfoFv
     /* 2DA04 0012D884 D500A393 */  lbu        $v1, 0xD5($sp)
     /* 2DA08 0012D888 00208244 */  mtc1       $v0, $f4
     /* 2DA0C 0012D88C 8400043C */  lui        $a0, %hi(D_00840760)
-    /* 2DA10 0012D890 701485C7 */  lwc1       $f5, %gp_rel(D_0066C660)($gp)
+    /* 2DA10 0012D890 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 2DA14 0012D894 D300A793 */  lbu        $a3, 0xD3($sp)
     /* 2DA18 0012D898 7041023C */  lui        $v0, (0x41700000 >> 16)
     /* 2DA1C 0012D89C 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
@@ -794,7 +794,7 @@ glabel Update__11CBulletInfoFv
     /* 2DD6C 0012DBEC D500A393 */  lbu        $v1, 0xD5($sp)
     /* 2DD70 0012DBF0 00208244 */  mtc1       $v0, $f4
     /* 2DD74 0012DBF4 8400043C */  lui        $a0, %hi(D_00840760)
-    /* 2DD78 0012DBF8 701485C7 */  lwc1       $f5, %gp_rel(D_0066C660)($gp)
+    /* 2DD78 0012DBF8 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 2DD7C 0012DBFC D300A793 */  lbu        $a3, 0xD3($sp)
     /* 2DD80 0012DC00 7041023C */  lui        $v0, (0x41700000 >> 16)
     /* 2DD84 0012DC04 60078424 */  addiu      $a0, $a0, %lo(D_00840760)

@@ -23,15 +23,15 @@ glabel func_0088E990
     /* 1038 0088E9B8 44A080AF */  sw         $zero, -0x5FBC($gp) /* Failed to symbolize address 0x00665234 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 103C 0088E9BC 0CE00C0C */  jal        func_00338030
     /* 1040 0088E9C0 F40C80A3 */   sb        $zero, 0xCF4($gp) /* Failed to symbolize address 0x0066BEE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1044 0088E9C4 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1044 0088E9C4 7000043C */  lui        $a0, %hi(gString)
     /* 1048 0088E9C8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 104C 0088E9CC 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 104C 0088E9CC 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1050 0088E9D0 18008527 */  addiu      $a1, $gp, %gp_rel(D_0066B208)
     /* 1054 0088E9D4 0444150C */  jal        sprintf
     /* 1058 0088E9D8 C01A8627 */   addiu     $a2, $gp, %gp_rel(D_0066CCB0)
     /* 105C 0088E9DC A00F848F */  lw         $a0, 0xFA0($gp) /* Failed to symbolize address 0x0066C190 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1060 0088E9E0 7000053C */  lui        $a1, %hi(D_006FF700)
-    /* 1064 0088E9E4 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 1060 0088E9E0 7000053C */  lui        $a1, %hi(gString)
+    /* 1064 0088E9E4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1068 0088E9E8 2800A627 */  addiu      $a2, $sp, 0x28
     /* 106C 0088E9EC 44130C0C */  jal        func_00304D10
     /* 1070 0088E9F0 2C00A727 */   addiu     $a3, $sp, 0x2C
@@ -77,15 +77,15 @@ glabel func_0088E990
     /* 1108 0088EA88 20008527 */  addiu      $a1, $gp, %gp_rel(D_0066B210)
     /* 110C 0088EA8C 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 1110 0088EA90 403B8424 */   addiu     $a0, $a0, %lo(D_00893B40)
-    /* 1114 0088EA94 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1114 0088EA94 7000043C */  lui        $a0, %hi(gString)
     /* 1118 0088EA98 2D804000 */  daddu      $s0, $v0, $zero
-    /* 111C 0088EA9C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 111C 0088EA9C 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1120 0088EAA0 28008527 */  addiu      $a1, $gp, %gp_rel(D_0066B218)
     /* 1124 0088EAA4 0444150C */  jal        sprintf
     /* 1128 0088EAA8 C01A8627 */   addiu     $a2, $gp, %gp_rel(D_0066CCB0)
     /* 112C 0088EAAC A00F848F */  lw         $a0, 0xFA0($gp) /* Failed to symbolize address 0x0066C190 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1130 0088EAB0 7000053C */  lui        $a1, %hi(D_006FF700)
-    /* 1134 0088EAB4 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 1130 0088EAB0 7000053C */  lui        $a1, %hi(gString)
+    /* 1134 0088EAB4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1138 0088EAB8 2800A627 */  addiu      $a2, $sp, 0x28
     /* 113C 0088EABC 44130C0C */  jal        func_00304D10
     /* 1140 0088EAC0 2C00A727 */   addiu     $a3, $sp, 0x2C

@@ -70,6 +70,49 @@ enum RpGeometryFlag
 };
 typedef enum RpGeometryFlag RpGeometryFlag;
 #define rwMAXTEXTURECOORDS 8
+enum RpGeometryLockMode
+{
+    rpGEOMETRYLOCKPOLYGONS = 0x01,
+    rpGEOMETRYLOCKVERTICES = 0x02,
+    rpGEOMETRYLOCKNORMALS = 0x04,
+    rpGEOMETRYLOCKPRELIGHT = 0x08,
+    rpGEOMETRYLOCKTEXCOORDS = 0x10,
+    rpGEOMETRYLOCKTEXCOORDS1 = 0x10,
+    rpGEOMETRYLOCKTEXCOORDS2 = 0x20,
+    rpGEOMETRYLOCKTEXCOORDSALL = 0xF0,
+    rpGEOMETRYLOCKALL = 0xFF,
+    rpGEOMETRYLOCKMODEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef enum RpGeometryLockMode RpGeometryLockMode;
+enum RwTextureCoordinateIndex
+{
+    rwNARWTEXTURECOORDINATEINDEX = 0,
+    rwTEXTURECOORDINATEINDEX0,
+    rwTEXTURECOORDINATEINDEX1,
+    rwTEXTURECOORDINATEINDEX2,
+    rwTEXTURECOORDINATEINDEX3,
+    rwTEXTURECOORDINATEINDEX4,
+    rwTEXTURECOORDINATEINDEX5,
+    rwTEXTURECOORDINATEINDEX6,
+    rwTEXTURECOORDINATEINDEX7,
+    rwTEXTURECOORDINATEINDEXFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef enum RwTextureCoordinateIndex RwTextureCoordinateIndex;
+/* meshes */
+typedef struct RpMesh
+{
+    RwImVertexIndex *indices;
+    RwUInt32 numIndices;
+    RpMaterial *material;
+} RpMesh;
+struct RpMeshHeader
+{
+    RwUInt32 flags;
+    RwUInt16 numMeshes;
+    RwUInt16 serialNum;
+    RwUInt32 totalIndicesInMesh;
+    RwUInt32 firstMeshOffset;
+};
 struct RpGeometry
 {
     RwObject object;
@@ -102,6 +145,8 @@ typedef RpGeometry *(*RpGeometryCallBack)(RpGeometry *geometry, void *data);
 #define RpGeometryGetVertexTexCoords(g, idx) ((g)->texCoords[(idx) - 1])
 #define RpGeometryGetTriangles(g) ((g)->triangles)
 #define RpGeometryAddRef(g) ((g)->refCount++, (g))
+#define _rpGeometryAddRef(g) ((g)->refCount++)
+#define RpMorphTargetSetBoundingSphere(m, s) ((m)->boundingSphere = *(s), (m))
 #define RpMorphTargetGetVertices(m) ((m)->verts)
 #define RpMorphTargetGetVertexNormals(m) ((m)->normals)
 #define RpMorphTargetGetBoundingSphere(m) (&((m)->boundingSphere))
@@ -116,6 +161,11 @@ typedef struct RpInterpolator
     RwReal recipTime;
     RwReal position;
 } RpInterpolator;
+enum RpAtomicSetGeomFlag
+{
+    rpATOMICSAMEBOUNDINGSPHERE = 0x01,
+    rpATOMICSETGEOMFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
 enum RpAtomicFlag
 {
     rpATOMICCOLLISIONTEST = 0x01,
@@ -166,6 +216,14 @@ struct RpClump
 #define RpClumpGetCallBack(c) ((c)->callback)
 #define RpClumpSetCallBack(c, cb) ((c)->callback = (cb), (c))
 
+/* a clump's stream header (rwID_STRUCT) */
+typedef struct RpClumpChunkInfo
+{
+    RwInt32 numAtomics;
+    RwInt32 numLights;
+    RwInt32 numCameras;
+} RpClumpChunkInfo;
+
 /* lights */
 enum RpLightType
 {
@@ -209,6 +267,7 @@ extern "C" {
 extern RpMaterial *RpMaterialCreate(void);
 extern RwBool RpMaterialDestroy(RpMaterial *material);
 extern RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture);
+extern RpWorld *RpWorldCreate(RwBBox *boundingBox);
 extern RwBool RpWorldDestroy(RpWorld *world);
 extern RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *triangle, RpMaterial *material);
 extern RpMaterial *RpMaterialSetSurfaceProperties(RpMaterial *material, const RwSurfaceProperties *surfaceProperties);
@@ -232,6 +291,13 @@ extern RpGeometry *RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUIn
 extern RwBool RpGeometryDestroy(RpGeometry *geometry);
 extern RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode);
 extern RpGeometry *RpGeometryUnlock(RpGeometry *geometry);
+extern const RpGeometry *RpGeometryTriangleSetVertexIndices(const RpGeometry *geometry, RpTriangle *triangle,
+                                                           RwUInt16 vert1, RwUInt16 vert2, RwUInt16 vert3);
+extern const RpMorphTarget *RpMorphTargetCalcBoundingSphere(const RpMorphTarget *morphTarget, RwSphere *boundingSphere);
+extern RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList *matList, const RpMaterial *material);
+extern RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *material);
+extern RpMaterialList *_rpMaterialListInitialize(RpMaterialList *matList);
+extern RpMaterialList *_rpMaterialListDeinitialize(RpMaterialList *matList);
 extern RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData);
 extern RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                         RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
@@ -241,7 +307,7 @@ extern RpAtomic *RpAtomicClone(RpAtomic *atomic);
 extern RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame);
 extern RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags);
 extern RpAtomic *RpAtomicSetRenderCallBack(RpAtomic *atomic, RpAtomicCallBackRender callback);
-extern const RwSphere *RpAtomicGetBoundingSphere(RpAtomic *atomic);
+extern RwSphere *RpAtomicGetBoundingSphere(RpAtomic *atomic);
 extern RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic);
 extern RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                       RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
@@ -255,6 +321,8 @@ extern RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, vo
 extern RpClump *RpClumpRender(RpClump *clump);
 extern RwInt32 RpClumpGetNumAtomics(RpClump *clump);
 extern RpClump *RpClumpStreamRead(RwStream *stream);
+extern RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream);
+extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
 extern RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RpLight *RpLightCreate(RwInt32 type);

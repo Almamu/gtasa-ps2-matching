@@ -40,7 +40,7 @@ glabel func_00525800
     /* 4259E4 00525864 01000524 */   addiu     $a1, $zero, 0x1
     /* 4259E8 00525868 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 4259EC 0052586C B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
-    /* 4259F0 00525870 A04C140C */  jal        func_00513280
+    /* 4259F0 00525870 A04C140C */  jal        ScriptHeatHazeFXSwitch__12CPostEffectsFb
     /* 4259F4 00525874 2B200200 */   sltu      $a0, $zero, $v0
     /* 4259F8 00525878 2B070010 */  b          .L00527528
     /* 4259FC 0052587C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1238,7 +1238,7 @@ glabel func_00525800
     /* 426B24 005269A4 1001A2E7 */  swc1       $f2, 0x110($sp)
     /* 426B28 005269A8 00000000 */  nop
     /* 426B2C 005269AC 1401A1E7 */  swc1       $f1, 0x114($sp)
-    /* 426B30 005269B0 6076090C */  jal        func_0025D980
+    /* 426B30 005269B0 6076090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
     /* 426B34 005269B4 1801A0E7 */   swc1      $f0, 0x118($sp)
     /* 426B38 005269B8 DB020010 */  b          .L00527528
     /* 426B3C 005269BC 2D100000 */   daddu     $v0, $zero, $zero
@@ -1512,7 +1512,7 @@ glabel func_00525800
     /* 426F1C 00526D9C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 426F20 00526DA0 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 426F24 00526DA4 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 426F28 00526DA8 E005160C */  jal        func_00581780
+    /* 426F28 00526DA8 E005160C */  jal        AttachMissionAudioToPed__12CAudioEngineFUcP4CPed
     /* 426F2C 00526DAC FF004530 */   andi      $a1, $v0, 0xFF
     /* 426F30 00526DB0 DD010010 */  b          .L00527528
     /* 426F34 00526DB4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1663,7 +1663,7 @@ glabel func_00525800
     /* 42714C 00526FCC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 427150 00526FD0 ECFE070C */  jal        func_001FFBB0
     /* 427154 00526FD4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 427158 00526FD8 2CB00B0C */  jal        func_002EC0B0
+    /* 427158 00526FD8 2CB00B0C */  jal        EnablePedSpeech__4CPedFv
     /* 42715C 00526FDC 2D204000 */   daddu     $a0, $v0, $zero
     /* 427160 00526FE0 51010010 */  b          .L00527528
     /* 427164 00526FE4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1686,7 +1686,7 @@ glabel func_00525800
     /* 4271A4 00527024 BCE020C4 */  lwc1       $f0, %lo(D_006FE0BC)($at)
     /* 4271A8 00527028 0801A1E7 */  swc1       $f1, 0x108($sp)
     /* 4271AC 0052702C 3801A0E7 */  swc1       $f0, 0x138($sp)
-    /* 4271B0 00527030 FC880A0C */  jal        func_002A23F0
+    /* 4271B0 00527030 FC880A0C */  jal        SetUpSkip__10CGameLogicF7CVectorfbP8CVehicleb
     /* 4271B4 00527034 06030046 */   mov.s     $f12, $f0
     /* 4271B8 00527038 3B010010 */  b          .L00527528
     /* 4271BC 0052703C 2D100000 */   daddu     $v0, $zero, $zero

@@ -191,12 +191,12 @@ glabel func_0026E600
     /* 16EA20 0026E8A0 16002014 */  bnez       $at, .L0026E8FC
     /* 16EA24 0026E8A4 00000000 */   nop
     /* 16EA28 0026E8A8 8200013C */  lui        $at, %hi(D_008250E0)
-    /* 16EA2C 0026E8AC 7C00053C */  lui        $a1, %hi(D_007C33F0)
+    /* 16EA2C 0026E8AC 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)
     /* 16EA30 0026E8B0 E050228C */  lw         $v0, %lo(D_008250E0)($at)
     /* 16EA34 0026E8B4 2D300002 */  daddu      $a2, $s0, $zero
     /* 16EA38 0026E8B8 05000424 */  addiu      $a0, $zero, 0x5
     /* 16EA3C 0026E8BC 09F84000 */  jalr       $v0
-    /* 16EA40 0026E8C0 F033A524 */   addiu     $a1, $a1, %lo(D_007C33F0)
+    /* 16EA40 0026E8C0 F033A524 */   addiu     $a1, $a1, %lo(maVertices__9CSprite2d)
     /* 16EA44 0026E8C4 0E000010 */  b          .L0026E900
     /* 16EA48 0026E8C8 3000BFDF */   ld        $ra, 0x30($sp)
   .L0026E8CC:

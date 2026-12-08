@@ -24,22 +24,22 @@ glabel func_0039E908
     /* 29EAB4 0039E934 4ED70C0C */  jal        func_00335D38
     /* 29EAB8 0039E938 24000424 */   addiu     $a0, $zero, 0x24
     /* 29EABC 0039E93C 3A00053C */  lui        $a1, %hi(func_0039BD78)
-    /* 29EAC0 0039E940 3A00063C */  lui        $a2, %hi(func_0039C358)
+    /* 29EAC0 0039E940 3A00063C */  lui        $a2, %hi(RpHAnimKeyFrameBlend)
     /* 29EAC4 0039E944 3A00073C */  lui        $a3, %hi(func_0039BE88)
-    /* 29EAC8 0039E948 3A00083C */  lui        $t0, %hi(func_0039C980)
-    /* 29EACC 0039E94C 3A00093C */  lui        $t1, %hi(func_0039C818)
-    /* 29EAD0 0039E950 3A000A3C */  lui        $t2, %hi(func_0039CAD0)
-    /* 29EAD4 0039E954 3A000B3C */  lui        $t3, %hi(func_0039CBB0)
-    /* 29EAD8 0039E958 3A000C3C */  lui        $t4, %hi(func_0039CC70)
+    /* 29EAC8 0039E948 3A00083C */  lui        $t0, %hi(RpHAnimKeyFrameAdd)
+    /* 29EACC 0039E94C 3A00093C */  lui        $t1, %hi(RpHAnimKeyFrameMulRecip)
+    /* 29EAD0 0039E950 3A000A3C */  lui        $t2, %hi(RpHAnimKeyFrameStreamRead)
+    /* 29EAD4 0039E954 3A000B3C */  lui        $t3, %hi(RpHAnimKeyFrameStreamWrite)
+    /* 29EAD8 0039E958 3A000C3C */  lui        $t4, %hi(RpHAnimKeyFrameStreamGetSize)
     /* 29EADC 0039E95C 24000D24 */  addiu      $t5, $zero, 0x24
     /* 29EAE0 0039E960 78BDA524 */  addiu      $a1, $a1, %lo(func_0039BD78)
-    /* 29EAE4 0039E964 58C3C624 */  addiu      $a2, $a2, %lo(func_0039C358)
+    /* 29EAE4 0039E964 58C3C624 */  addiu      $a2, $a2, %lo(RpHAnimKeyFrameBlend)
     /* 29EAE8 0039E968 88BEE724 */  addiu      $a3, $a3, %lo(func_0039BE88)
-    /* 29EAEC 0039E96C 80C90825 */  addiu      $t0, $t0, %lo(func_0039C980)
-    /* 29EAF0 0039E970 18C82925 */  addiu      $t1, $t1, %lo(func_0039C818)
-    /* 29EAF4 0039E974 D0CA4A25 */  addiu      $t2, $t2, %lo(func_0039CAD0)
-    /* 29EAF8 0039E978 B0CB6B25 */  addiu      $t3, $t3, %lo(func_0039CBB0)
-    /* 29EAFC 0039E97C 70CC8C25 */  addiu      $t4, $t4, %lo(func_0039CC70)
+    /* 29EAEC 0039E96C 80C90825 */  addiu      $t0, $t0, %lo(RpHAnimKeyFrameAdd)
+    /* 29EAF0 0039E970 18C82925 */  addiu      $t1, $t1, %lo(RpHAnimKeyFrameMulRecip)
+    /* 29EAF4 0039E974 D0CA4A25 */  addiu      $t2, $t2, %lo(RpHAnimKeyFrameStreamRead)
+    /* 29EAF8 0039E978 B0CB6B25 */  addiu      $t3, $t3, %lo(RpHAnimKeyFrameStreamWrite)
+    /* 29EAFC 0039E97C 70CC8C25 */  addiu      $t4, $t4, %lo(RpHAnimKeyFrameStreamGetSize)
     /* 29EB00 0039E980 01000324 */  addiu      $v1, $zero, 0x1
     /* 29EB04 0039E984 0A800200 */  movz       $s0, $zero, $v0
     /* 29EB08 0039E988 0000A3AF */  sw         $v1, 0x0($sp)
@@ -55,7 +55,7 @@ glabel func_0039E908
     /* 29EB30 0039E9B0 0400ADAF */  sw         $t5, 0x4($sp)
     /* 29EB34 0039E9B4 2C00A0AF */  sw         $zero, 0x2C($sp)
     /* 29EB38 0039E9B8 1C1282AF */  sw         $v0, %gp_rel(D_0066C40C)($gp)
-    /* 29EB3C 0039E9BC 6C020F0C */  jal        func_003C09B0
+    /* 29EB3C 0039E9BC 6C020F0C */  jal        RtAnimRegisterInterpolationScheme
     /* 29EB40 0039E9C0 2D20A003 */   daddu     $a0, $sp, $zero
     /* 29EB44 0039E9C4 2D100002 */  daddu      $v0, $s0, $zero
     /* 29EB48 0039E9C8 3000BFDF */  ld         $ra, 0x30($sp)

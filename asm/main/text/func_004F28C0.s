@@ -37,7 +37,7 @@ glabel IsValidModForVehicle__FUiP8CVehicle
     /* 3F2AA0 004F2920 08000010 */  b          .L004F2944
     /* 3F2AA4 004F2924 2D900000 */   daddu     $s2, $zero, $zero
   .L004F2928:
-    /* 3F2AA8 004F2928 BC3E0A0C */  jal        func_0028FAF0
+    /* 3F2AA8 004F2928 BC3E0A0C */  jal        GetWheelUpgrade__17CVehicleModelInfoFii
     /* 3F2AAC 004F292C 2D284002 */   daddu     $a1, $s2, $zero
     /* 3F2AB0 004F2930 03000216 */  bne        $s0, $v0, .L004F2940
     /* 3F2AB4 004F2934 00000000 */   nop

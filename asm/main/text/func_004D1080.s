@@ -948,7 +948,7 @@ glabel func_004D1080
     /* 3D1F40 004D1DC0 ECFE070C */  jal        func_001FFBB0
     /* 3D1F44 004D1DC4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 3D1F48 004D1DC8 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3D1F4C 004D1DCC 445D130C */  jal        func_004D7510
+    /* 3D1F4C 004D1DCC 445D130C */  jal        StartSettingUpConversation__14CConversationsFP4CPed
     /* 3D1F50 004D1DD0 2D202002 */   daddu     $a0, $s1, $zero
     /* 3D1F54 004D1DD4 96090010 */  b          .L004D4430
     /* 3D1F58 004D1DD8 2D100000 */   daddu     $v0, $zero, $zero
@@ -957,7 +957,7 @@ glabel func_004D1080
     /* 3D1F60 004D1DE0 93090010 */  b          .L004D4430
     /* 3D1F64 004D1DE4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D1DE8
-    /* 3D1F68 004D1DE8 505D130C */  jal        func_004D7540
+    /* 3D1F68 004D1DE8 505D130C */  jal        DoneSettingUpConversation__14CConversationsFb
     /* 3D1F6C 004D1DEC 2D200000 */   daddu     $a0, $zero, $zero
     /* 3D1F70 004D1DF0 8F090010 */  b          .L004D4430
     /* 3D1F74 004D1DF4 2D100000 */   daddu     $v0, $zero, $zero
@@ -975,7 +975,7 @@ glabel func_004D1080
     /* 3D1FA0 004D1E20 08000624 */   addiu     $a2, $zero, 0x8
     /* 3D1FA4 004D1E24 2D282002 */  daddu      $a1, $s1, $zero
     /* 3D1FA8 004D1E28 2002A427 */  addiu      $a0, $sp, 0x220
-    /* 3D1FAC 004D1E2C 945E130C */  jal        func_004D7A50
+    /* 3D1FAC 004D1E2C 945E130C */  jal        IsConversationAtNode__14CConversationsFPcP4CPed
     /* 3D1FB0 004D1E30 2D980000 */   daddu     $s3, $zero, $zero
     /* 3D1FB4 004D1E34 02004010 */  beqz       $v0, .L004D1E40
     /* 3D1FB8 004D1E38 00000000 */   nop

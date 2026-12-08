@@ -11,7 +11,7 @@ nonmatching func_002B22F0, 0x6B4
 
 glabel func_002B22F0
     /* 1B2470 002B22F0 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 1B2474 002B22F4 7C00013C */  lui        $at, %hi(D_007C33F0)
+    /* 1B2474 002B22F4 7C00013C */  lui        $at, %hi(maVertices__9CSprite2d)
     /* 1B2478 002B22F8 6000BFFF */  sd         $ra, 0x60($sp)
     /* 1B247C 002B22FC 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1B2480 002B2300 5000B47F */  sq         $s4, 0x50($sp)
@@ -26,9 +26,9 @@ glabel func_002B22F0
     /* 1B24A4 002B2324 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1B24A8 002B2328 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1B24AC 002B232C 000081C4 */  lwc1       $f1, 0x0($a0)
-    /* 1B24B0 002B2330 000C80C7 */  lwc1       $f0, %gp_rel(D_0066BDF0)($gp)
-    /* 1B24B4 002B2334 FC0B82C7 */  lwc1       $f2, %gp_rel(D_0066BDEC)($gp)
-    /* 1B24B8 002B2338 F03321E4 */  swc1       $f1, %lo(D_007C33F0)($at)
+    /* 1B24B0 002B2330 000C80C7 */  lwc1       $f0, %gp_rel(NearScreenZ__9CSprite2d)($gp)
+    /* 1B24B4 002B2334 FC0B82C7 */  lwc1       $f2, %gp_rel(RecipNearClip__9CSprite2d)($gp)
+    /* 1B24B8 002B2338 F03321E4 */  swc1       $f1, %lo(maVertices__9CSprite2d)($at)
     /* 1B24BC 002B233C 040081C4 */  lwc1       $f1, 0x4($a0)
     /* 1B24C0 002B2340 7C00013C */  lui        $at, %hi(D_007C33F4)
     /* 1B24C4 002B2344 F43321E4 */  swc1       $f1, %lo(D_007C33F4)($at)
@@ -212,8 +212,8 @@ glabel func_002B22F0
     /* 1B2758 002B25D8 7C00013C */  lui        $at, (0x7C0000 >> 16)
     /* 1B275C 002B25DC 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 1B2760 002B25E0 040084C6 */  lwc1       $f4, 0x4($s4)
-    /* 1B2764 002B25E4 000C81C7 */  lwc1       $f1, %gp_rel(D_0066BDF0)($gp)
-    /* 1B2768 002B25E8 FC0B80C7 */  lwc1       $f0, %gp_rel(D_0066BDEC)($gp)
+    /* 1B2764 002B25E4 000C81C7 */  lwc1       $f1, %gp_rel(NearScreenZ__9CSprite2d)($gp)
+    /* 1B2768 002B25E8 FC0B80C7 */  lwc1       $f0, %gp_rel(RecipNearClip__9CSprite2d)($gp)
     /* 1B276C 002B25EC C2B00646 */  mul.s      $f3, $f22, $f6
     /* 1B2770 002B25F0 383421E4 */  swc1       $f1, 0x3438($at)
     /* 1B2774 002B25F4 7C00013C */  lui        $at, %hi(D_007C3448)
@@ -434,12 +434,12 @@ glabel func_002B22F0
     /* 1B2A84 002B2904 00000046 */  add.s      $f0, $f0, $f0
   .L002B2908:
     /* 1B2A88 002B2908 7C00013C */  lui        $at, %hi(D_007C349C)
-    /* 1B2A8C 002B290C 7C00043C */  lui        $a0, %hi(D_007C33F0)
+    /* 1B2A8C 002B290C 7C00043C */  lui        $a0, %hi(maVertices__9CSprite2d)
     /* 1B2A90 002B2910 9C3420E4 */  swc1       $f0, %lo(D_007C349C)($at)
     /* 1B2A94 002B2914 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1B2A98 002B2918 00008244 */  mtc1       $v0, $f0
     /* 1B2A9C 002B291C 7C00013C */  lui        $at, %hi(D_007C3480)
-    /* 1B2AA0 002B2920 F0338424 */  addiu      $a0, $a0, %lo(D_007C33F0)
+    /* 1B2AA0 002B2920 F0338424 */  addiu      $a0, $a0, %lo(maVertices__9CSprite2d)
     /* 1B2AA4 002B2924 03000524 */  addiu      $a1, $zero, 0x3
     /* 1B2AA8 002B2928 40000546 */  add.s      $f1, $f0, $f5
     /* 1B2AAC 002B292C 0040023C */  lui        $v0, (0x40000000 >> 16)

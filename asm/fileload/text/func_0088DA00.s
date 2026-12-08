@@ -63,15 +63,15 @@ glabel func_0088DA00
     /* 140 0088DAC0 5000A627 */   addiu     $a2, $sp, 0x50
     /* 144 0088DAC4 01004624 */  addiu      $a2, $v0, 0x1
   .L0088DAC8:
-    /* 148 0088DAC8 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 148 0088DAC8 7000043C */  lui        $a0, %hi(gString)
     /* 14C 0088DACC 8900053C */  lui        $a1, %hi(D_00896390)
-    /* 150 0088DAD0 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 150 0088DAD0 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 154 0088DAD4 0444150C */  jal        sprintf
     /* 158 0088DAD8 9063A524 */   addiu     $a1, $a1, %lo(D_00896390)
     /* 15C 0088DADC 8900043C */  lui        $a0, %hi(D_008963A0)
-    /* 160 0088DAE0 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 160 0088DAE0 7000053C */  lui        $a1, %hi(gString)
     /* 164 0088DAE4 A0638424 */  addiu      $a0, $a0, %lo(D_008963A0)
-    /* 168 0088DAE8 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 168 0088DAE8 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 16C 0088DAEC B419090C */  jal        func_002466D0
     /* 170 0088DAF0 2D300000 */   daddu     $a2, $zero, $zero
     /* 174 0088DAF4 1038220C */  jal        func_0088E040
@@ -121,15 +121,15 @@ glabel func_0088DA00
     /* 21C 0088DB9C 2D304002 */   daddu     $a2, $s2, $zero
     /* 220 0088DBA0 01004624 */  addiu      $a2, $v0, 0x1
   .L0088DBA4:
-    /* 224 0088DBA4 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 224 0088DBA4 7000043C */  lui        $a0, %hi(gString)
     /* 228 0088DBA8 8900053C */  lui        $a1, %hi(D_008963D8)
-    /* 22C 0088DBAC 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 22C 0088DBAC 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 230 0088DBB0 0444150C */  jal        sprintf
     /* 234 0088DBB4 D863A524 */   addiu     $a1, $a1, %lo(D_008963D8)
     /* 238 0088DBB8 8900043C */  lui        $a0, %hi(D_008963F0)
-    /* 23C 0088DBBC 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 23C 0088DBBC 7000053C */  lui        $a1, %hi(gString)
     /* 240 0088DBC0 F0638424 */  addiu      $a0, $a0, %lo(D_008963F0)
-    /* 244 0088DBC4 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 244 0088DBC4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 248 0088DBC8 B419090C */  jal        func_002466D0
     /* 24C 0088DBCC 2D300000 */   daddu     $a2, $zero, $zero
     /* 250 0088DBD0 2D204002 */  daddu      $a0, $s2, $zero
@@ -154,15 +154,15 @@ glabel func_0088DA00
     /* 298 0088DC18 2D304002 */   daddu     $a2, $s2, $zero
     /* 29C 0088DC1C 01004624 */  addiu      $a2, $v0, 0x1
   .L0088DC20:
-    /* 2A0 0088DC20 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 2A0 0088DC20 7000043C */  lui        $a0, %hi(gString)
     /* 2A4 0088DC24 8900053C */  lui        $a1, %hi(D_00896418)
-    /* 2A8 0088DC28 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 2A8 0088DC28 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 2AC 0088DC2C 0444150C */  jal        sprintf
     /* 2B0 0088DC30 1864A524 */   addiu     $a1, $a1, %lo(D_00896418)
     /* 2B4 0088DC34 8900043C */  lui        $a0, %hi(D_00896430)
-    /* 2B8 0088DC38 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 2B8 0088DC38 7000053C */  lui        $a1, %hi(gString)
     /* 2BC 0088DC3C 30648424 */  addiu      $a0, $a0, %lo(D_00896430)
-    /* 2C0 0088DC40 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 2C0 0088DC40 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 2C4 0088DC44 B419090C */  jal        func_002466D0
     /* 2C8 0088DC48 2D300000 */   daddu     $a2, $zero, $zero
     /* 2CC 0088DC4C 8C38220C */  jal        func_0088E230
@@ -186,15 +186,15 @@ glabel func_0088DA00
     /* 310 0088DC90 2D304002 */   daddu     $a2, $s2, $zero
     /* 314 0088DC94 01004624 */  addiu      $a2, $v0, 0x1
   .L0088DC98:
-    /* 318 0088DC98 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 318 0088DC98 7000043C */  lui        $a0, %hi(gString)
     /* 31C 0088DC9C 8900053C */  lui        $a1, %hi(D_00896458)
-    /* 320 0088DCA0 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 320 0088DCA0 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 324 0088DCA4 0444150C */  jal        sprintf
     /* 328 0088DCA8 5864A524 */   addiu     $a1, $a1, %lo(D_00896458)
     /* 32C 0088DCAC 8900043C */  lui        $a0, %hi(D_00896470)
-    /* 330 0088DCB0 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 330 0088DCB0 7000053C */  lui        $a1, %hi(gString)
     /* 334 0088DCB4 70648424 */  addiu      $a0, $a0, %lo(D_00896470)
-    /* 338 0088DCB8 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 338 0088DCB8 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 33C 0088DCBC B419090C */  jal        func_002466D0
     /* 340 0088DCC0 2D300000 */   daddu     $a2, $zero, $zero
     /* 344 0088DCC4 B038220C */  jal        func_0088E2C0
@@ -217,15 +217,15 @@ glabel func_0088DA00
     /* 384 0088DD04 2D304002 */   daddu     $a2, $s2, $zero
     /* 388 0088DD08 01004624 */  addiu      $a2, $v0, 0x1
   .L0088DD0C:
-    /* 38C 0088DD0C 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 38C 0088DD0C 7000043C */  lui        $a0, %hi(gString)
     /* 390 0088DD10 8900053C */  lui        $a1, %hi(D_00896488)
-    /* 394 0088DD14 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 394 0088DD14 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 398 0088DD18 0444150C */  jal        sprintf
     /* 39C 0088DD1C 8864A524 */   addiu     $a1, $a1, %lo(D_00896488)
     /* 3A0 0088DD20 8900043C */  lui        $a0, %hi(D_008964A0)
-    /* 3A4 0088DD24 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 3A4 0088DD24 7000053C */  lui        $a1, %hi(gString)
     /* 3A8 0088DD28 A0648424 */  addiu      $a0, $a0, %lo(D_008964A0)
-    /* 3AC 0088DD2C 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 3AC 0088DD2C 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 3B0 0088DD30 B419090C */  jal        func_002466D0
     /* 3B4 0088DD34 2D300000 */   daddu     $a2, $zero, $zero
     /* 3B8 0088DD38 E838220C */  jal        func_0088E3A0
@@ -259,16 +259,16 @@ glabel func_0088DA00
     /* 420 0088DDA0 00000000 */   nop
     /* 424 0088DDA4 01005024 */  addiu      $s0, $v0, 0x1
   .L0088DDA8:
-    /* 428 0088DDA8 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 428 0088DDA8 7000043C */  lui        $a0, %hi(gString)
     /* 42C 0088DDAC 8900053C */  lui        $a1, %hi(D_008964C8)
     /* 430 0088DDB0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 434 0088DDB4 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 434 0088DDB4 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 438 0088DDB8 0444150C */  jal        sprintf
     /* 43C 0088DDBC C864A524 */   addiu     $a1, $a1, %lo(D_008964C8)
     /* 440 0088DDC0 8900043C */  lui        $a0, %hi(D_008964E0)
-    /* 444 0088DDC4 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 444 0088DDC4 7000053C */  lui        $a1, %hi(gString)
     /* 448 0088DDC8 E0648424 */  addiu      $a0, $a0, %lo(D_008964E0)
-    /* 44C 0088DDCC 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 44C 0088DDCC 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 450 0088DDD0 B419090C */  jal        func_002466D0
     /* 454 0088DDD4 2D300000 */   daddu     $a2, $zero, $zero
     /* 458 0088DDD8 9C05040C */  jal        func_00101670
@@ -286,16 +286,16 @@ glabel func_0088DA00
     /* 488 0088DE08 00000000 */   nop
     /* 48C 0088DE0C 01005024 */  addiu      $s0, $v0, 0x1
   .L0088DE10:
-    /* 490 0088DE10 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 490 0088DE10 7000043C */  lui        $a0, %hi(gString)
     /* 494 0088DE14 8900053C */  lui        $a1, %hi(D_00896528)
     /* 498 0088DE18 2D300002 */  daddu      $a2, $s0, $zero
-    /* 49C 0088DE1C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 49C 0088DE1C 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 4A0 0088DE20 0444150C */  jal        sprintf
     /* 4A4 0088DE24 2865A524 */   addiu     $a1, $a1, %lo(D_00896528)
     /* 4A8 0088DE28 8900043C */  lui        $a0, %hi(D_00896540)
-    /* 4AC 0088DE2C 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 4AC 0088DE2C 7000053C */  lui        $a1, %hi(gString)
     /* 4B0 0088DE30 40658424 */  addiu      $a0, $a0, %lo(D_00896540)
-    /* 4B4 0088DE34 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 4B4 0088DE34 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 4B8 0088DE38 B419090C */  jal        func_002466D0
     /* 4BC 0088DE3C 2D300000 */   daddu     $a2, $zero, $zero
     /* 4C0 0088DE40 E852220C */  jal        func_00894BA0
@@ -309,16 +309,16 @@ glabel func_0088DA00
     /* 4E0 0088DE60 00000000 */   nop
     /* 4E4 0088DE64 01005024 */  addiu      $s0, $v0, 0x1
   .L0088DE68:
-    /* 4E8 0088DE68 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 4E8 0088DE68 7000043C */  lui        $a0, %hi(gString)
     /* 4EC 0088DE6C 8900053C */  lui        $a1, %hi(D_00896568)
     /* 4F0 0088DE70 2D300002 */  daddu      $a2, $s0, $zero
-    /* 4F4 0088DE74 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 4F4 0088DE74 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 4F8 0088DE78 0444150C */  jal        sprintf
     /* 4FC 0088DE7C 6865A524 */   addiu     $a1, $a1, %lo(D_00896568)
     /* 500 0088DE80 8900043C */  lui        $a0, %hi(D_00896580)
-    /* 504 0088DE84 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 504 0088DE84 7000053C */  lui        $a1, %hi(gString)
     /* 508 0088DE88 80658424 */  addiu      $a0, $a0, %lo(D_00896580)
-    /* 50C 0088DE8C 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 50C 0088DE8C 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 510 0088DE90 B419090C */  jal        func_002466D0
     /* 514 0088DE94 2D300000 */   daddu     $a2, $zero, $zero
     /* 518 0088DE98 E84F220C */  jal        func_00893FA0
@@ -336,16 +336,16 @@ glabel func_0088DA00
     /* 548 0088DEC8 00000000 */   nop
     /* 54C 0088DECC 01005024 */  addiu      $s0, $v0, 0x1
   .L0088DED0:
-    /* 550 0088DED0 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 550 0088DED0 7000043C */  lui        $a0, %hi(gString)
     /* 554 0088DED4 8900053C */  lui        $a1, %hi(D_008965A8)
     /* 558 0088DED8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 55C 0088DEDC 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 55C 0088DEDC 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 560 0088DEE0 0444150C */  jal        sprintf
     /* 564 0088DEE4 A865A524 */   addiu     $a1, $a1, %lo(D_008965A8)
     /* 568 0088DEE8 8900043C */  lui        $a0, %hi(D_008965C0)
-    /* 56C 0088DEEC 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 56C 0088DEEC 7000053C */  lui        $a1, %hi(gString)
     /* 570 0088DEF0 C0658424 */  addiu      $a0, $a0, %lo(D_008965C0)
-    /* 574 0088DEF4 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 574 0088DEF4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 578 0088DEF8 B419090C */  jal        func_002466D0
     /* 57C 0088DEFC 2D300000 */   daddu     $a2, $zero, $zero
     /* 580 0088DF00 F4800E0C */  jal        LoadAllBoundingBoxes__9CColStoreFv
@@ -382,15 +382,15 @@ glabel func_0088DA00
     /* 5F0 0088DF70 5000A627 */   addiu     $a2, $sp, 0x50
     /* 5F4 0088DF74 01004624 */  addiu      $a2, $v0, 0x1
   .L0088DF78:
-    /* 5F8 0088DF78 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 5F8 0088DF78 7000043C */  lui        $a0, %hi(gString)
     /* 5FC 0088DF7C 8900053C */  lui        $a1, %hi(D_008965D8)
-    /* 600 0088DF80 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 600 0088DF80 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 604 0088DF84 0444150C */  jal        sprintf
     /* 608 0088DF88 D865A524 */   addiu     $a1, $a1, %lo(D_008965D8)
     /* 60C 0088DF8C 8900043C */  lui        $a0, %hi(D_008965F0)
-    /* 610 0088DF90 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 610 0088DF90 7000053C */  lui        $a1, %hi(gString)
     /* 614 0088DF94 F0658424 */  addiu      $a0, $a0, %lo(D_008965F0)
-    /* 618 0088DF98 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 618 0088DF98 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 61C 0088DF9C B419090C */  jal        func_002466D0
     /* 620 0088DFA0 2D300000 */   daddu     $a2, $zero, $zero
     /* 624 0088DFA4 6843220C */  jal        func_00890DA0
@@ -417,7 +417,7 @@ glabel func_0088DA00
     /* 66C 0088DFEC 2D202002 */   daddu     $a0, $s1, $zero
     /* 670 0088DFF0 09000012 */  beqz       $s0, .L0088E018
     /* 674 0088DFF4 00000000 */   nop
-    /* 678 0088DFF8 1074130C */  jal        func_004DD040
+    /* 678 0088DFF8 1074130C */  jal        LoadAllRemainingIpls__9CIplStoreFv
     /* 67C 0088DFFC 00000000 */   nop
     /* 680 0088E000 28810E0C */  jal        BoundingBoxesPostProcess__9CColStoreFv
     /* 684 0088E004 00000000 */   nop

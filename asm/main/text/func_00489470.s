@@ -336,7 +336,7 @@ glabel func_00489470
     /* 389A90 00489910 F8FF0524 */  addiu      $a1, $zero, -0x8
     /* 389A94 00489914 7041033C */  lui        $v1, (0x41700000 >> 16)
     /* 389A98 00489918 00208344 */  mtc1       $v1, $f4
-    /* 389A9C 0048991C 701487C7 */  lwc1       $f7, %gp_rel(D_0066C660)($gp)
+    /* 389A9C 0048991C 701487C7 */  lwc1       $f7, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 389AA0 00489920 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* 389AA4 00489924 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 389AA8 00489928 040063C6 */  lwc1       $f3, 0x4($s3)

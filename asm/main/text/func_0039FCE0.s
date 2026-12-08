@@ -57,7 +57,7 @@ glabel func_0039FCE0
     /* 29FF00 0039FD80 80F7C624 */  addiu      $a2, $a2, %lo(SetIfCollisionIsRequired__FRC9CVector2DPv)
     /* 29FF04 0039FD84 6800A0E7 */  swc1       $f0, 0x68($sp)
     /* 29FF08 0039FD88 040080C6 */  lwc1       $f0, 0x4($s4)
-    /* 29FF0C 0039FD8C C469130C */  jal        func_004DA710
+    /* 29FF0C 0039FD8C C469130C */  jal        ForAllMatching__13CQuadTreeNodeFRC9CVector2DPFRC9CVector2DPv_v
     /* 29FF10 0039FD90 6C00A0E7 */   swc1      $f0, 0x6C($sp)
     /* 29FF14 0039FD94 0C000010 */  b          .L0039FDC8
     /* 29FF18 0039FD98 00000000 */   nop
@@ -70,7 +70,7 @@ glabel func_0039FCE0
     /* 29FF30 0039FDB0 10F8C624 */  addiu      $a2, $a2, %lo(SetIfCollisionIsRequiredReducedBB__FRC9CVector2DPv)
     /* 29FF34 0039FDB4 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* 29FF38 0039FDB8 040080C6 */  lwc1       $f0, 0x4($s4)
-    /* 29FF3C 0039FDBC C469130C */  jal        func_004DA710
+    /* 29FF3C 0039FDBC C469130C */  jal        ForAllMatching__13CQuadTreeNodeFRC9CVector2DPFRC9CVector2DPv_v
     /* 29FF40 0039FDC0 6400A0E7 */   swc1      $f0, 0x64($sp)
     /* 29FF44 0039FDC4 00000000 */  nop
   .L0039FDC8:

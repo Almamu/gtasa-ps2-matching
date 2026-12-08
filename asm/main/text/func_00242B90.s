@@ -23,9 +23,9 @@ glabel func_00242B90
     /* 142D38 00242BB8 3430160C */  jal        func_0058C0D0
     /* 142D3C 00242BBC 00000000 */   nop
     /* 142D40 00242BC0 6000043C */  lui        $a0, %hi(D_005FA250)
-    /* 142D44 00242BC4 8036220C */  jal        func_88DA00
+    /* 142D44 00242BC4 8036220C */  jal        RenderCredits__8CCreditsFv
     /* 142D48 00242BC8 50A28424 */   addiu     $a0, $a0, %lo(D_005FA250)
-    /* 142D4C 00242BCC 8036220C */  jal        func_88DA00
+    /* 142D4C 00242BCC 8036220C */  jal        RenderCredits__8CCreditsFv
     /* 142D50 00242BD0 2D200002 */   daddu     $a0, $s0, $zero
     /* 142D54 00242BD4 F030160C */  jal        func_0058C3C0
     /* 142D58 00242BD8 00000000 */   nop

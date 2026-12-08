@@ -20,9 +20,9 @@ glabel func_002B0980
     /* 1B0B1C 002B099C 800061C4 */  lwc1       $f1, 0x80($v1)
     /* 1B0B20 002B09A0 43100146 */  div.s      $f1, $f2, $f1
     /* 1B0B24 002B09A4 00000000 */  nop
-    /* 1B0B28 002B09A8 000C80E7 */  swc1       $f0, %gp_rel(D_0066BDF0)($gp)
+    /* 1B0B28 002B09A8 000C80E7 */  swc1       $f0, %gp_rel(NearScreenZ__9CSprite2d)($gp)
     /* 1B0B2C 002B09AC 0800E003 */  jr         $ra
-    /* 1B0B30 002B09B0 FC0B81E7 */   swc1      $f1, %gp_rel(D_0066BDEC)($gp)
+    /* 1B0B30 002B09B0 FC0B81E7 */   swc1      $f1, %gp_rel(RecipNearClip__9CSprite2d)($gp)
 endlabel func_002B0980
     /* 1B0B34 002B09B4 00000000 */  nop
     /* 1B0B38 002B09B8 00000000 */  nop

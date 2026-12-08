@@ -24,9 +24,9 @@ glabel func_006583D0
     /* 558578 006583F8 C4644224 */  addiu      $v0, $v0, %lo(D_006964C4)
     /* 55857C 006583FC FAFF0216 */  bne        $s0, $v0, .L006583E8
     /* 558580 00658400 00000000 */   nop
-    /* 558584 00658404 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 558584 00658404 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 558588 00658408 2D280000 */  daddu      $a1, $zero, $zero
-    /* 55858C 0065840C F0AC8424 */  addiu      $a0, $a0, %lo(D_0068ACF0)
+    /* 55858C 0065840C F0AC8424 */  addiu      $a0, $a0, %lo(mod_HandlingManager)
     /* 558590 00658410 9A39150C */  jal        memset
     /* 558594 00658414 24C60634 */   ori       $a2, $zero, 0xC624
     /* 558598 00658418 1000BFDF */  ld         $ra, 0x10($sp)

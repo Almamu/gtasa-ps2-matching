@@ -78,7 +78,7 @@ glabel func_00241290
     /* 141514 00241394 00008244 */  mtc1       $v0, $f0
     /* 141518 00241398 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 14151C 0024139C 60038046 */   cvt.s.w   $f13, $f0
-    /* 141520 002413A0 C4A10A0C */  jal        func_002A8710
+    /* 141520 002413A0 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 141524 002413A4 00000000 */   nop
     /* 141528 002413A8 B1020010 */  b          .L00241E70
     /* 14152C 002413AC 4000BFDF */   ld        $ra, 0x40($sp)

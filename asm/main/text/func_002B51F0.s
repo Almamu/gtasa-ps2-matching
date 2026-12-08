@@ -1711,7 +1711,7 @@ glabel func_002B51F0
     /* 1B6C0C 002B6A8C 21202202 */  addu       $a0, $s1, $v0
     /* 1B6C10 002B6A90 83100146 */  div.s      $f2, $f2, $f1
     /* 1B6C14 002B6A94 00008744 */  mtc1       $a3, $f0
-    /* 1B6C18 002B6A98 701484C7 */  lwc1       $f4, %gp_rel(D_0066C660)($gp)
+    /* 1B6C18 002B6A98 701484C7 */  lwc1       $f4, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1B6C1C 002B6A9C 20008046 */  cvt.s.w    $f0, $f0
     /* 1B6C20 002B6AA0 02000346 */  mul.s      $f0, $f0, $f3
     /* 1B6C24 002B6AA4 43000146 */  div.s      $f1, $f0, $f1
@@ -1740,7 +1740,7 @@ glabel func_002B51F0
     /* 1B6C80 002B6B00 42080346 */  mul.s      $f1, $f1, $f3
     /* 1B6C84 002B6B04 43010246 */  div.s      $f5, $f0, $f2
     /* 1B6C88 002B6B08 43080246 */  div.s      $f1, $f1, $f2
-    /* 1B6C8C 002B6B0C 701484C7 */  lwc1       $f4, %gp_rel(D_0066C660)($gp)
+    /* 1B6C8C 002B6B0C 701484C7 */  lwc1       $f4, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1B6C90 002B6B10 00008244 */  mtc1       $v0, $f0
     /* 1B6C94 002B6B14 00000000 */  nop
     /* 1B6C98 002B6B18 01000446 */  sub.s      $f0, $f0, $f4
@@ -1865,7 +1865,7 @@ glabel func_002B51F0
     /* 1B6E5C 002B6CDC 7C01A0C7 */  lwc1       $f0, 0x17C($sp)
     /* 1B6E60 002B6CE0 540040E6 */  swc1       $f0, 0x54($s2)
     /* 1B6E64 002B6CE4 8001A0C7 */  lwc1       $f0, 0x180($sp)
-    /* 1B6E68 002B6CE8 0C33090C */  jal        func_0024CC30
+    /* 1B6E68 002B6CE8 0C33090C */  jal        ApplyMoveSpeed__9CPhysicalFv
     /* 1B6E6C 002B6CEC 580040E6 */   swc1      $f0, 0x58($s2)
     /* 1B6E70 002B6CF0 440040C6 */  lwc1       $f0, 0x44($s2)
     /* 1B6E74 002B6CF4 80BF023C */  lui        $v0, (0xBF800000 >> 16)

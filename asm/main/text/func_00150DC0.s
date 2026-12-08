@@ -2375,7 +2375,7 @@ glabel PreRender__11CAutomobileFv
     /* 531B0 00153030 2402A0C7 */  lwc1       $f0, 0x224($sp)
     /* 531B4 00153034 140140E4 */  swc1       $f0, 0x114($v0)
     /* 531B8 00153038 2802A0C7 */  lwc1       $f0, 0x228($sp)
-    /* 531BC 0015303C C032090C */  jal        func_0024CB00
+    /* 531BC 0015303C C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 531C0 00153040 180140E4 */   swc1      $f0, 0x118($v0)
     /* 531C4 00153044 1002A0C7 */  lwc1       $f0, 0x210($sp)
     /* 531C8 00153048 FFFF2332 */  andi       $v1, $s1, 0xFFFF

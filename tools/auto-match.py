@@ -308,7 +308,7 @@ def main() -> None:
     # constants are its own symbols, so an address is placed by one file
     const_owner: dict[int, str] = {}
     for unit in build.units("main"):
-        if unit["src"] not in sources:
+        if unit["src"] not in sources and (ROOT / unit["src"]).exists():  # a deleted file's claims go with it
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
             const_owner.update({a: unit["src"] for a in (unit.get("constants") or {}).values()})
     for src in sources:
@@ -381,6 +381,14 @@ def main() -> None:
             # this one refers to it by the name it has there (tools/build.py's shared constants)
             borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src}
             consts = {c: a for c, a in consts.items() if c not in borrowed}
+            # code has one owner: a static function at an address another file's static function or a named function
+            # has, or a function at a static function's address (callbacks differ only in the relocated fields)
+            if any(TEXT[0] <= a < TEXT[1] for a in borrowed.values()) or \
+                    any(TEXT[0] <= a < TEXT[1] and by_addr.get(a) and not AUTO_NAME.match(by_addr[a])
+                        for a in consts.values()) or \
+                    addr in const_owner:
+                skip("code another file places differently", src, name)
+                continue
             if claimed.get(name, src) != src:
                 skip("an inline copy another file places", src, name)
                 continue
@@ -511,7 +519,7 @@ def write_units(unit_matches: dict) -> None:
             unit["shared"] = {sym: shared[sym] for sym in sorted(shared)}
         else:
             unit.pop("shared", None)
-    units[:] = [u for u in units if u.get("matched")]
+    units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists()]
     header = build.UNITS.read_text().split("\nmain:")[0]
     body = yaml.safe_dump({"main": units}, sort_keys=False, width=120)
     # constants' addresses in hex (YAML reads 0x... as a number too)

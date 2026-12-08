@@ -80,7 +80,7 @@ glabel func_0088E1C0
     /* 948 0088E2C8 0812848F */  lw         $a0, 0x1208($gp) /* Failed to symbolize address 0x0066C3F8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 94C 0088E2CC 06008014 */  bnez       $a0, .L0088E2E8
     /* 950 0088E2D0 00000000 */   nop
-    /* 954 0088E2D4 5448040C */  jal        func_00112150
+    /* 954 0088E2D4 5448040C */  jal        CameraDestroy__FP8RwCamera
     /* 958 0088E2D8 0C12848F */   lw        $a0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 95C 0088E2DC 0C1280AF */  sw         $zero, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 960 0088E2E0 13000010 */  b          .L0088E330

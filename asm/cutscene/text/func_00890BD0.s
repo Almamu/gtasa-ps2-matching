@@ -21,7 +21,7 @@ glabel func_00890BD0
     /* 3270 00890BF0 0400908C */  lw         $s0, 0x4($a0)
     /* 3274 00890BF4 06000012 */  beqz       $s0, .L00890C10
     /* 3278 00890BF8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 327C 00890BFC E21A0D0C */  jal        func_00346B88
+    /* 327C 00890BFC E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 3280 00890C00 00000000 */   nop
     /* 3284 00890C04 C4FE0C0C */  jal        RwFrameDestroy
     /* 3288 00890C08 2D200002 */   daddu     $a0, $s0, $zero
@@ -54,7 +54,7 @@ glabel func_00890BD0
     /* 32E8 00890C68 0400248E */   lw        $a0, 0x4($s1)
     /* 32EC 00890C6C 040020AE */  sw         $zero, 0x4($s1)
   .L00890C70:
-    /* 32F0 00890C70 82F60C0C */  jal        func_0033DA08
+    /* 32F0 00890C70 82F60C0C */  jal        RwCameraDestroy
     /* 32F4 00890C74 0000248E */   lw        $a0, 0x0($s1)
     /* 32F8 00890C78 000020AE */  sw         $zero, 0x0($s1)
     /* 32FC 00890C7C 00000000 */  nop

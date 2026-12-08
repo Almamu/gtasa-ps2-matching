@@ -7,6 +7,7 @@
 // (#1328); with these ahead of it GetAIHeliToAttackPlayer keeps its bytes. Android's include list is sorted by path, so
 // its order isn't evidence
 #include <math.h>
+#include <stdio.h>
 #include "../Core/Debug.h"
 #include "../Maths/Vector2D.h"
 #include "../Maths/matrix.h"
@@ -96,15 +97,7 @@
 #include "../Vehicles/WaterLevel.h"
 #include "../Weapons/ProjectileInfo.h"
 #include "../Core/ModelIds.h"
-// the original's file defines dplobby.h's 22 GUIDs at 858d08-858e68, after its plain .rdata (MAX_HORIZ_MOUSE_ACCEL to
-// PED_HORN_DISTANCE_SQR) and before its vtables, in its .rdata's run: the DirectX 9.0b SDK's dplobby.h read under
-// INITGUID gives exactly those, in that order. It reads dplay.h, whose 12 come out after them here, as the original's
-// first object, Building.cpp, has them at 858438 (LINK keeps the first object's copy). dxguid.lib has the same GUIDs,
-// which LINK would pull and put among the libraries' data. windows.h comes in ahead of <initguid.h>, or its own
-// headers' GUIDs would be made too
-#include <windows.h>
-#include <initguid.h>
-#include "../../../deps/dx90bsdk/sdk/Include/dplobby.h"
+// (the PC's dplobby.h GUIDs, under <initguid.h>, are gone: the PS2 has none)
 
 // Android's definitions (its 79-107), in its order, which the original's .bss (969070-9690e8) follows. Under the
 // precompiled header the plain ones come out last defined first (bSequenceOtherWay at 969070 to apCarsToKeep at
@@ -141,10 +134,7 @@ Int32 SequenceElements;
 Int32 SequenceRandomOffset;
 bool bSequenceOtherWay;
 
-// The vehicle pool's out-of-line GetIndex. The original reads the flags as [index + flags] (movzx eax, byte ptr
-// [edx + ecx]), where cl puts the flags first; the protection rewrote this function (the cracked exe has jumps
-// throughout it), so the swapped base and index may be its doing
-template int32 CPool<CVehicle, CHeli>::GetIndex(CVehicle *pT);
+// (the PC's explicit CPool<CVehicle, CHeli>::GetIndex instance is gone: Metrowerks rejects it)
 
 // the player's horn makes peds this close (squared) think they might get run over
 static const float PED_HORN_DISTANCE_SQR = 49.0f;

@@ -16,7 +16,7 @@ glabel func_00233C70
     /* 133DFC 00233C7C 04018390 */  lbu        $v1, 0x104($a0)
     /* 133E00 00233C80 3F006010 */  beqz       $v1, .L00233D80
     /* 133E04 00233C84 2D808000 */   daddu     $s0, $a0, $zero
-    /* 133E08 00233C88 5CEE090C */  jal        func_0027B970
+    /* 133E08 00233C88 5CEE090C */  jal        Stop__6CTimerFv
     /* 133E0C 00233C8C 040100A2 */   sb        $zero, 0x104($s0)
     /* 133E10 00233C90 6A00043C */  lui        $a0, %hi(TheText)
     /* 133E14 00233C94 2800A527 */  addiu      $a1, $sp, 0x28
@@ -43,7 +43,7 @@ glabel func_00233C70
     /* 133E60 00233CE0 FC39060C */  jal        func_0018E7F0
     /* 133E64 00233CE4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
   .L00233CE8:
-    /* 133E68 00233CE8 50ED090C */  jal        func_0027B540
+    /* 133E68 00233CE8 50ED090C */  jal        Update__6CTimerFv
     /* 133E6C 00233CEC 00000000 */   nop
     /* 133E70 00233CF0 9000048E */  lw         $a0, 0x90($s0)
     /* 133E74 00233CF4 01000524 */  addiu      $a1, $zero, 0x1

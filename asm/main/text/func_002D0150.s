@@ -163,7 +163,7 @@ glabel func_002D0150
     /* 1D0514 002D0394 00000000 */  nop
   .L002D0398:
     /* 1D0518 002D0398 CC3E023C */  lui        $v0, (0x3ECC0000 >> 16)
-    /* 1D051C 002D039C 701482C7 */  lwc1       $f2, %gp_rel(D_0066C660)($gp)
+    /* 1D051C 002D039C 701482C7 */  lwc1       $f2, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1D0520 002D03A0 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 1D0524 002D03A4 CDCC4234 */  ori        $v0, $v0, 0xCCCD
     /* 1D0528 002D03A8 00188344 */  mtc1       $v1, $f3

@@ -35,6 +35,8 @@ typedef __int128 RwInt128;
 #define rwstrlen strlen
 #define rwstrcmp strcmp
 #define rwstrcat strcat
+#define rwsscanf sscanf
+#define rwPI ((RwReal)(3.1415926535f))
 
 /* vectors, matrices, colours */
 typedef struct RwV2d { RwReal x, y; } RwV2d;
@@ -145,6 +147,12 @@ typedef struct RwMemoryFunctions
     void *(*rwcalloc)(size_t numObj, size_t sizeObj, RwUInt32 hint);
 } RwMemoryFunctions;
 typedef struct RwFreeList RwFreeList;
+/* a plugin module's globals' place in RwEngineInstance */
+typedef struct RwModuleInfo
+{
+    RwInt32 globalsOffset;
+    RwInt32 numInstances;
+} RwModuleInfo;
 
 #ifdef __cplusplus
 extern "C" {
@@ -160,8 +168,121 @@ extern RwFreeList *RwFreeListFree(RwFreeList *freelist, void *pMem);
 
 /* RwEngineInstance: the globals RenderWare reaches through RWSRCGLOBAL */
 typedef struct RwGlobals RwGlobals;
-extern void *RwEngineInstance;
-#define RWSRCGLOBAL(variable) (((RwGlobals *)RwEngineInstance)->variable)
+typedef RwBool (*RwStandardFunc)(void *pOut, void *pInOut, RwInt32 nI);
+enum RwStandard
+{
+    rwSTANDARDNASTANDARD = 0,
+    rwSTANDARDCAMERABEGINUPDATE,
+    rwSTANDARDRGBTODEVICE,
+    rwSTANDARDDEVICETORGB,
+    rwSTANDARDRASTERCREATE,
+    rwSTANDARDRASTERDESTROY,
+    rwSTANDARDIMAGEGETRASTER,
+    rwSTANDARDRASTERSETIMAGE,
+    rwSTANDARDTEXTURESETRASTER,
+    rwSTANDARDIMAGEFINDRASTERFORMAT,
+    rwSTANDARDCAMERAENDUPDATE,
+    rwSTANDARDSETRASTERCONTEXT,
+    rwSTANDARDRASTERSUBRASTER,
+    rwSTANDARDRASTERCLEARRECT,
+    rwSTANDARDRASTERCLEAR,
+    rwSTANDARDRASTERLOCK,
+    rwSTANDARDRASTERUNLOCK,
+    rwSTANDARDRASTERRENDER,
+    rwSTANDARDRASTERRENDERSCALED,
+    rwSTANDARDRASTERRENDERFAST,
+    rwSTANDARDRASTERSHOWRASTER,
+    rwSTANDARDCAMERACLEAR,
+    rwSTANDARDHINTRENDERF2B,
+    rwSTANDARDRASTERLOCKPALETTE,
+    rwSTANDARDRASTERUNLOCKPALETTE,
+    rwSTANDARDNATIVETEXTUREGETSIZE,
+    rwSTANDARDNATIVETEXTUREREAD,
+    rwSTANDARDNATIVETEXTUREWRITE,
+    rwSTANDARDRASTERGETMIPLEVELS,
+    rwSTANDARDNUMOFSTANDARD,
+    rwSTANDARDFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef enum RwStandard RwStandard;
+/* file and string interfaces (RwOsGetFileInterface, RWSRCGLOBAL(stringFuncs)) */
+typedef struct RwFileFunctions
+{
+    RwBool (*rwfexist)(const char *name);
+    void *(*rwfopen)(const char *name, const char *mode);
+    int (*rwfclose)(void *fptr);
+    size_t (*rwfread)(void *addr, size_t size, size_t count, void *fptr);
+    size_t (*rwfwrite)(const void *addr, size_t size, size_t count, void *fptr);
+    char *(*rwfgets)(char *buffer, int maxLen, void *fptr);
+    int (*rwfputs)(const char *buffer, void *fptr);
+    int (*rwfeof)(void *fptr);
+    int (*rwfseek)(void *fptr, long offset, int origin);
+    int (*rwfflush)(void *fptr);
+    int (*rwftell)(void *fptr);
+} RwFileFunctions;
+typedef struct RwStringFunctions
+{
+    int (*vecSprintf)(char *buffer, const char *format, ...);
+    int (*vecVsprintf)(char *buffer, const char *format, void *argptr);
+    char *(*vecStrcpy)(char *dst, const char *src);
+    char *(*vecStrncpy)(char *dst, const char *src, size_t n);
+    char *(*vecStrcat)(char *dst, const char *src);
+    char *(*vecStrncat)(char *dst, const char *src, size_t n);
+    char *(*vecStrrchr)(const char *s, int c);
+    char *(*vecStrchr)(const char *s, int c);
+    char *(*vecStrstr)(const char *s, const char *ss);
+    int (*vecStrcmp)(const char *s1, const char *s2);
+    int (*vecStrncmp)(const char *s1, const char *s2, size_t n);
+    int (*vecStricmp)(const char *s1, const char *s2);
+    size_t (*vecStrlen)(const char *s);
+    char *(*vecStrUpr)(char *s);
+    char *(*vecStrLwr)(char *s);
+    char *(*vecStrtok)(char *s, const char *delim);
+    int (*vecSscanf)(const char *buffer, const char *format, ...);
+} RwStringFunctions;
+/* RenderWare 3.6's RwDevice and the start of RwGlobals (UNVERIFIED: the PS2 driver's layout is a guess from the
+   generic core's) */
+typedef struct RwDevice
+{
+    RwReal gammaCorrection;
+    void *fpSystem;
+    RwReal zBufferNear;
+    RwReal zBufferFar;
+    void *fpRenderStateSet;
+    void *fpRenderStateGet;
+    void *fpIm2DRenderLine;
+    void *fpIm2DRenderTriangle;
+    void *fpIm2DRenderPrimitive;
+    void *fpIm2DRenderIndexedPrimitive;
+    void *fpIm3DRenderLine;
+    void *fpIm3DRenderTriangle;
+    void *fpIm3DRenderPrimitive;
+    void *fpIm3DRenderIndexedPrimitive;
+} RwDevice;
+struct RwGlobals
+{
+    void *curCamera;
+    void *curWorld;
+    RwUInt16 renderFrame;
+    RwUInt16 lightFrame;
+    RwUInt16 pad[2];
+    RwDevice dOpenDevice;
+    RwStandardFunc stdFunc[rwSTANDARDNUMOFSTANDARD];
+    RwLinkList dirtyFrameList;
+    RwFileFunctions fileFuncs;
+    RwStringFunctions stringFuncs;
+    RwMemoryFunctions memoryFuncs;
+};
+/* the PS2 build's globals are a static struct (8250b0: RwTexDictionaryGtaStreamRead1's native texture read calls
+   through 825160, stdFunc[rwSTANDARDNATIVETEXTUREREAD], directly), not the PC's allocated RwEngineInstance */
+extern RwGlobals RwEngineInstance;
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern RwFileFunctions *RwOsGetFileInterface(void);
+#ifdef __cplusplus
+}
+#endif
+#define RWSRCGLOBAL(variable) (RwEngineInstance.variable)
 
 #define RwMalloc(_s, _h) ((RWSRCGLOBAL(memoryFuncs).rwmalloc)((_s), (_h)))
 #define RwFree(_p) ((RWSRCGLOBAL(memoryFuncs).rwfree)((_p)))

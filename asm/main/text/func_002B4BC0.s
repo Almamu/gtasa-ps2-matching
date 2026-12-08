@@ -36,10 +36,10 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4D9C 002B4C1C 30B50634 */  ori        $a2, $zero, 0xB530
     /* 1B4DA0 002B4C20 50CC080C */  jal        func_00233140
     /* 1B4DA4 002B4C24 FCBC8727 */   addiu     $a3, $gp, %gp_rel(D_00666EEC)
-    /* 1B4DA8 002B4C28 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 1B4DA8 002B4C28 7000053C */  lui        $a1, %hi(gString)
     /* 1B4DAC 002B4C2C 2D880000 */  daddu      $s1, $zero, $zero
     /* 1B4DB0 002B4C30 2D100000 */  daddu      $v0, $zero, $zero
-    /* 1B4DB4 002B4C34 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 1B4DB4 002B4C34 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1B4DB8 002B4C38 06000010 */  b          .L002B4C54
     /* 1B4DBC 002B4C3C 0A000324 */   addiu     $v1, $zero, 0xA
   .L002B4C40:
@@ -53,9 +53,9 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4DD8 002B4C58 00008490 */  lbu        $a0, 0x0($a0)
     /* 1B4DDC 002B4C5C F8FF8314 */  bne        $a0, $v1, .L002B4C40
     /* 1B4DE0 002B4C60 21301102 */   addu      $a2, $s0, $s1
-    /* 1B4DE4 002B4C64 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 1B4DE4 002B4C64 7000053C */  lui        $a1, %hi(gString)
     /* 1B4DE8 002B4C68 6000043C */  lui        $a0, %hi(D_005FEAC8)
-    /* 1B4DEC 002B4C6C 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 1B4DEC 002B4C6C 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1B4DF0 002B4C70 C8EA8424 */  addiu      $a0, $a0, %lo(D_005FEAC8)
     /* 1B4DF4 002B4C74 2110A200 */  addu       $v0, $a1, $v0
     /* 1B4DF8 002B4C78 01003126 */  addiu      $s1, $s1, 0x1
@@ -63,9 +63,9 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4E00 002B4C80 000040A0 */   sb        $zero, 0x0($v0)
     /* 1B4E04 002B4C84 14004014 */  bnez       $v0, .L002B4CD8
     /* 1B4E08 002B4C88 00000000 */   nop
-    /* 1B4E0C 002B4C8C 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 1B4E0C 002B4C8C 7000053C */  lui        $a1, %hi(gString)
     /* 1B4E10 002B4C90 2D100000 */  daddu      $v0, $zero, $zero
-    /* 1B4E14 002B4C94 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 1B4E14 002B4C94 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1B4E18 002B4C98 06000010 */  b          .L002B4CB4
     /* 1B4E1C 002B4C9C 0A000324 */   addiu     $v1, $zero, 0xA
   .L002B4CA0:
@@ -79,15 +79,15 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4E38 002B4CB8 00008490 */  lbu        $a0, 0x0($a0)
     /* 1B4E3C 002B4CBC F8FF8314 */  bne        $a0, $v1, .L002B4CA0
     /* 1B4E40 002B4CC0 21301102 */   addu      $a2, $s0, $s1
-    /* 1B4E44 002B4CC4 7000033C */  lui        $v1, %hi(D_006FF700)
+    /* 1B4E44 002B4CC4 7000033C */  lui        $v1, %hi(gString)
     /* 1B4E48 002B4CC8 01003126 */  addiu      $s1, $s1, 0x1
-    /* 1B4E4C 002B4CCC 00F76324 */  addiu      $v1, $v1, %lo(D_006FF700)
+    /* 1B4E4C 002B4CCC 00F76324 */  addiu      $v1, $v1, %lo(gString)
     /* 1B4E50 002B4CD0 21106200 */  addu       $v0, $v1, $v0
     /* 1B4E54 002B4CD4 000040A0 */  sb         $zero, 0x0($v0)
   .L002B4CD8:
-    /* 1B4E58 002B4CD8 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1B4E58 002B4CD8 7000043C */  lui        $a0, %hi(gString)
     /* 1B4E5C 002B4CDC 00BD8527 */  addiu      $a1, $gp, %gp_rel(D_00666EF0)
-    /* 1B4E60 002B4CE0 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1B4E60 002B4CE0 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1B4E64 002B4CE4 2A44150C */  jal        sscanf
     /* 1B4E68 002B4CE8 2D306002 */   daddu     $a2, $s3, $zero
     /* 1B4E6C 002B4CEC 0000758E */  lw         $s5, 0x0($s3)
@@ -108,7 +108,7 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4EA8 002B4D28 2DA80000 */   daddu     $s5, $zero, $zero
   .L002B4D2C:
     /* 1B4EAC 002B4D2C 2D100000 */  daddu      $v0, $zero, $zero
-    /* 1B4EB0 002B4D30 00F7A524 */  addiu      $a1, $a1, %lo(D_006FF700)
+    /* 1B4EB0 002B4D30 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1B4EB4 002B4D34 06000010 */  b          .L002B4D50
     /* 1B4EB8 002B4D38 0A000324 */   addiu     $v1, $zero, 0xA
   .L002B4D3C:
@@ -122,9 +122,9 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4ED4 002B4D54 00008490 */  lbu        $a0, 0x0($a0)
     /* 1B4ED8 002B4D58 F8FF8314 */  bne        $a0, $v1, .L002B4D3C
     /* 1B4EDC 002B4D5C 21301102 */   addu      $a2, $s0, $s1
-    /* 1B4EE0 002B4D60 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1B4EE0 002B4D60 7000043C */  lui        $a0, %hi(gString)
     /* 1B4EE4 002B4D64 6000053C */  lui        $a1, %hi(D_005FEAD8)
-    /* 1B4EE8 002B4D68 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1B4EE8 002B4D68 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1B4EEC 002B4D6C D8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAD8)
     /* 1B4EF0 002B4D70 AC00A627 */  addiu      $a2, $sp, 0xAC
     /* 1B4EF4 002B4D74 A800A727 */  addiu      $a3, $sp, 0xA8
@@ -189,7 +189,7 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4FD8 002B4E58 0000628E */  lw         $v0, 0x0($s3)
     /* 1B4FDC 002B4E5C 2A10A202 */  slt        $v0, $s5, $v0
     /* 1B4FE0 002B4E60 B2FF4014 */  bnez       $v0, .L002B4D2C
-    /* 1B4FE4 002B4E64 7000053C */   lui       $a1, %hi(D_006FF700)
+    /* 1B4FE4 002B4E64 7000053C */   lui       $a1, %hi(gString)
     /* 1B4FE8 002B4E68 F806040C */  jal        __dla__FPv
     /* 1B4FEC 002B4E6C 2D200002 */   daddu     $a0, $s0, $zero
   .L002B4E70:

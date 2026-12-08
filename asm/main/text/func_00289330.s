@@ -139,14 +139,14 @@ glabel func_00289330
     /* 189680 00289500 04003126 */   addiu     $s1, $s1, 0x4
     /* 189684 00289504 00000000 */  nop
   .L00289508:
-    /* 189688 00289508 1C82070C */  jal        func_001E0870
+    /* 189688 00289508 1C82070C */  jal        IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
     /* 18968C 0028950C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 189690 00289510 03004010 */  beqz       $v0, .L00289520
     /* 189694 00289514 2D20A002 */   daddu     $a0, $s5, $zero
     /* 189698 00289518 18AB0B0C */  jal        func_002EAC60
     /* 18969C 0028951C 00000000 */   nop
   .L00289520:
-    /* 1896A0 00289520 3082070C */  jal        func_001E08C0
+    /* 1896A0 00289520 3082070C */  jal        RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
     /* 1896A4 00289524 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1896A8 00289528 0000B98E */  lw         $t9, 0x0($s5)
     /* 1896AC 0028952C 1400398F */  lw         $t9, 0x14($t9)

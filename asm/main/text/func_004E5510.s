@@ -65,7 +65,7 @@ glabel func_004E5510
     /* 3E5748 004E55C8 3400A2E7 */  swc1       $f2, 0x34($sp)
     /* 3E574C 004E55CC 3000A0E7 */  swc1       $f0, 0x30($sp)
     /* 3E5750 004E55D0 0C00258E */  lw         $a1, 0xC($s1)
-    /* 3E5754 004E55D4 C032090C */  jal        func_0024CB00
+    /* 3E5754 004E55D4 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 3E5758 004E55D8 3000A627 */   addiu     $a2, $sp, 0x30
     /* 3E575C 004E55DC 4000A227 */  addiu      $v0, $sp, 0x40
     /* 3E5760 004E55E0 000042C4 */  lwc1       $f2, 0x0($v0)

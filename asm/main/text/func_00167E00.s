@@ -17,7 +17,7 @@ glabel PreRender__8CVehicleFv
     /* 67F90 00167E10 CC05838C */  lw         $v1, 0x5CC($a0)
     /* 67F94 00167E14 25006210 */  beq        $v1, $v0, .L00167EAC
     /* 67F98 00167E18 2D808000 */   daddu     $s0, $a0, $zero
-    /* 67F9C 00167E1C 701485C7 */  lwc1       $f5, %gp_rel(D_0066C660)($gp)
+    /* 67F9C 00167E1C 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 67FA0 00167E20 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 67FA4 00167E24 00008244 */  mtc1       $v0, $f0
     /* 67FA8 00167E28 2D280000 */  daddu      $a1, $zero, $zero

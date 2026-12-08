@@ -13,7 +13,7 @@ glabel RpAtomicSetFrame
     /* 2794C0 00379340 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2794C4 00379344 1000B07F */  sq         $s0, 0x10($sp)
     /* 2794C8 00379348 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2794CC 0037934C E21A0D0C */  jal        func_00346B88
+    /* 2794CC 0037934C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 2794D0 00379350 2D808000 */   daddu     $s0, $a0, $zero
     /* 2794D4 00379354 03000392 */  lbu        $v1, 0x3($s0)
     /* 2794D8 00379358 2D100002 */  daddu      $v0, $s0, $zero

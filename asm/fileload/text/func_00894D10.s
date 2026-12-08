@@ -176,7 +176,7 @@ glabel func_00894D10
     /* 75F8 00894F78 7400A587 */  lh         $a1, 0x74($sp)
     /* 75FC 00894F7C 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 7600 00894F80 7000A687 */  lh         $a2, 0x70($sp)
-    /* 7604 00894F84 70340A0C */  jal        func_0028D1C0
+    /* 7604 00894F84 70340A0C */  jal        AddUpgradeLink__Q217CVehicleModelInfo18CLinkedUpgradeListFss
     /* 7608 00894F88 A0768424 */   addiu     $a0, $a0, %lo(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 760C 00894F8C 1E000010 */  b          .L00895008
     /* 7610 00894F90 00000000 */   nop
@@ -204,7 +204,7 @@ glabel func_00894D10
     /* 7660 00894FE0 585C0F0C */  jal        func_003D7160
     /* 7664 00894FE4 2D280002 */   daddu     $a1, $s0, $zero
     /* 7668 00894FE8 6800A58F */  lw         $a1, 0x68($sp)
-    /* 766C 00894FEC A03E0A0C */  jal        func_0028FA80
+    /* 766C 00894FEC A03E0A0C */  jal        AddWheelUpgrade__17CVehicleModelInfoFii
     /* 7670 00894FF0 6C00A48F */   lw        $a0, 0x6C($sp)
     /* 7674 00894FF4 2D200000 */  daddu      $a0, $zero, $zero
     /* 7678 00894FF8 204C150C */  jal        strtok

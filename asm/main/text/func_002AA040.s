@@ -36,7 +36,7 @@ glabel func_002AA040
     /* 1AA21C 002AA09C 20004284 */  lh         $v0, 0x20($v0)
     /* 1AA220 002AA0A0 02004128 */  slti       $at, $v0, 0x2
     /* 1AA224 002AA0A4 2F002014 */  bnez       $at, .L002AA164
-    /* 1AA228 002AA0A8 7000043C */   lui       $a0, %hi(D_006FF700)
+    /* 1AA228 002AA0A8 7000043C */   lui       $a0, %hi(gString)
     /* 1AA22C 002AA0AC E8034128 */  slti       $at, $v0, 0x3E8
     /* 1AA230 002AA0B0 2D002010 */  beqz       $at, .L002AA168
     /* 1AA234 002AA0B4 58BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E48)
@@ -63,9 +63,9 @@ glabel func_002AA040
     /* 1AA288 002AA108 0F270624 */  addiu      $a2, $zero, 0x270F
   .L002AA10C:
     /* 1AA28C 002AA10C 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 1AA290 002AA110 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1AA290 002AA110 7000043C */  lui        $a0, %hi(gString)
     /* 1AA294 002AA114 1A00A200 */  div        $zero, $a1, $v0
-    /* 1AA298 002AA118 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1AA298 002AA118 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1AA29C 002AA11C 00000000 */  nop
     /* 1AA2A0 002AA120 12380000 */  mflo       $a3
     /* 1AA2A4 002AA124 0444150C */  jal        sprintf
@@ -80,22 +80,22 @@ glabel func_002AA040
     /* 1AA2C4 002AA144 00000000 */   nop
     /* 1AA2C8 002AA148 0F270624 */  addiu      $a2, $zero, 0x270F
   .L002AA14C:
-    /* 1AA2CC 002AA14C 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1AA2CC 002AA14C 7000043C */  lui        $a0, %hi(gString)
     /* 1AA2D0 002AA150 50BC8527 */  addiu      $a1, $gp, %gp_rel(D_00666E40)
     /* 1AA2D4 002AA154 0444150C */  jal        sprintf
-    /* 1AA2D8 002AA158 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
+    /* 1AA2D8 002AA158 00F78424 */   addiu     $a0, $a0, %lo(gString)
     /* 1AA2DC 002AA15C 05000010 */  b          .L002AA174
     /* 1AA2E0 002AA160 00000000 */   nop
   .L002AA164:
     /* 1AA2E4 002AA164 58BC8527 */  addiu      $a1, $gp, %gp_rel(D_00666E48)
   .L002AA168:
-    /* 1AA2E8 002AA168 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1AA2E8 002AA168 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1AA2EC 002AA16C 0444150C */  jal        sprintf
     /* 1AA2F0 002AA170 2D300002 */   daddu     $a2, $s0, $zero
   .L002AA174:
-    /* 1AA2F4 002AA174 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 1AA2F4 002AA174 7000043C */  lui        $a0, %hi(gString)
     /* 1AA2F8 002AA178 6A00053C */  lui        $a1, %hi(D_0069FE20)
-    /* 1AA2FC 002AA17C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1AA2FC 002AA17C 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1AA300 002AA180 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1AA304 002AA184 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1AA308 002AA188 2D200000 */  daddu      $a0, $zero, $zero

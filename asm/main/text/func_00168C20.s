@@ -28,7 +28,7 @@ glabel SetModelIndex__8CVehicleFUi
     /* 68DDC 00168C5C 2D202002 */  daddu      $a0, $s1, $zero
     /* 68DE0 00168C60 400402A2 */  sb         $v0, 0x440($s0)
     /* 68DE4 00168C64 E1098283 */  lb         $v0, %gp_rel(D_0066BBD1)($gp)
-    /* 68DE8 00168C68 283F0A0C */  jal        func_0028FCA0
+    /* 68DE8 00168C68 283F0A0C */  jal        GetMaximumNumberOfPassengersFromNumberOfDoors__17CVehicleModelInfoFi
     /* 68DEC 00168C6C 410402A2 */   sb        $v0, 0x441($s0)
     /* 68DF0 00168C70 900402A2 */  sb         $v0, 0x490($s0)
     /* 68DF4 00168C74 34020324 */  addiu      $v1, $zero, 0x234

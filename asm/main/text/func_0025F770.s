@@ -38,11 +38,11 @@ glabel GetLightingTotal__9CPhysicalCFv
     /* 15F950 0025F7D0 01001064 */  daddiu     $s0, $zero, 0x1
     /* 15F954 0025F7D4 00000000 */  nop
   .L0025F7D8:
-    /* 15F958 0025F7D8 FCEC090C */  jal        func_0027B3F0
+    /* 15F958 0025F7D8 FCEC090C */  jal        GetAmbientRed_BeforeBrightness__10CTimeCycleFv
     /* 15F95C 0025F7DC 2C0134C6 */   lwc1      $f20, 0x12C($s1)
-    /* 15F960 0025F7E0 04ED090C */  jal        func_0027B410
+    /* 15F960 0025F7E0 04ED090C */  jal        GetAmbientGreen_BeforeBrightness__10CTimeCycleFv
     /* 15F964 0025F7E4 46050046 */   mov.s     $f21, $f0
-    /* 15F968 0025F7E8 0CED090C */  jal        func_0027B430
+    /* 15F968 0025F7E8 0CED090C */  jal        GetAmbientBlue_BeforeBrightness__10CTimeCycleFv
     /* 15F96C 0025F7EC 40AD0046 */   add.s     $f21, $f21, $f0
     /* 15F970 0025F7F0 40001546 */  add.s      $f1, $f0, $f21
     /* 15F974 0025F7F4 AA3E023C */  lui        $v0, (0x3EAAAA9F >> 16)
@@ -57,7 +57,7 @@ glabel GetLightingTotal__9CPhysicalCFv
     /* 15F998 0025F818 346927C4 */  lwc1       $f7, %lo(D_00706934)($at)
     /* 15F99C 0025F81C 00404234 */  ori        $v0, $v0, (0x443F4000 & 0xFFFF)
     /* 15F9A0 0025F820 00208244 */  mtc1       $v0, $f4
-    /* 15F9A4 0025F824 3CB188C7 */  lwc1       $f8, %gp_rel(D_0066632C)($gp)
+    /* 15F9A4 0025F824 3CB188C7 */  lwc1       $f8, %gp_rel(TEST_ADD_AMBIENT_LIGHT_FRAC)($gp)
     /* 15F9A8 0025F828 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 15F9AC 0025F82C 00188244 */  mtc1       $v0, $f3
     /* 15F9B0 0025F830 7000013C */  lui        $at, %hi(D_0070692C)

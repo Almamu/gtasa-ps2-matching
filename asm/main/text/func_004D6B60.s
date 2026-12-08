@@ -15,7 +15,7 @@ glabel func_004D6B60
     /* 3D6CE8 004D6B68 2000BFFF */  sd         $ra, 0x20($sp)
     /* 3D6CEC 004D6B6C 1000B17F */  sq         $s1, 0x10($sp)
     /* 3D6CF0 004D6B70 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3D6CF4 004D6B74 8814838F */  lw         $v1, %gp_rel(D_0066C678)($gp)
+    /* 3D6CF4 004D6B74 8814838F */  lw         $v1, %gp_rel(m_AwkwardSayStatus__14CConversations)($gp)
     /* 3D6CF8 004D6B78 17006210 */  beq        $v1, $v0, .L004D6BD8
     /* 3D6CFC 004D6B7C 01000224 */   addiu     $v0, $zero, 0x1
     /* 3D6D00 004D6B80 05006210 */  beq        $v1, $v0, .L004D6B98
@@ -37,7 +37,7 @@ glabel func_004D6B60
     /* 3D6D3C 004D6BBC C805160C */  jal        func_00581720
     /* 3D6D40 004D6BC0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 3D6D44 004D6BC4 02000324 */  addiu      $v1, $zero, 0x2
-    /* 3D6D48 004D6BC8 881483AF */  sw         $v1, %gp_rel(D_0066C678)($gp)
+    /* 3D6D48 004D6BC8 881483AF */  sw         $v1, %gp_rel(m_AwkwardSayStatus__14CConversations)($gp)
     /* 3D6D4C 004D6BCC 00000000 */  nop
   .L004D6BD0:
     /* 3D6D50 004D6BD0 17000010 */  b          .L004D6C30
@@ -50,17 +50,17 @@ glabel func_004D6B60
     /* 3D6D68 004D6BE8 03004010 */  beqz       $v0, .L004D6BF8
     /* 3D6D6C 004D6BEC 00000000 */   nop
     /* 3D6D70 004D6BF0 03000010 */  b          .L004D6C00
-    /* 3D6D74 004D6BF4 881480AF */   sw        $zero, %gp_rel(D_0066C678)($gp)
+    /* 3D6D74 004D6BF4 881480AF */   sw        $zero, %gp_rel(m_AwkwardSayStatus__14CConversations)($gp)
   .L004D6BF8:
     /* 3D6D78 004D6BF8 0D000010 */  b          .L004D6C30
     /* 3D6D7C 004D6BFC 00000000 */   nop
   .L004D6C00:
-    /* 3D6D80 004D6C00 8600103C */  lui        $s0, %hi(D_00858370)
+    /* 3D6D80 004D6C00 8600103C */  lui        $s0, %hi(m_aConversations__14CConversations)
     /* 3D6D84 004D6C04 2D880000 */  daddu      $s1, $zero, $zero
-    /* 3D6D88 004D6C08 70831026 */  addiu      $s0, $s0, %lo(D_00858370)
+    /* 3D6D88 004D6C08 70831026 */  addiu      $s0, $s0, %lo(m_aConversations__14CConversations)
     /* 3D6D8C 004D6C0C 00000000 */  nop
   .L004D6C10:
-    /* 3D6D90 004D6C10 145B130C */  jal        func_004D6C50
+    /* 3D6D90 004D6C10 145B130C */  jal        Update__19CConversationForPedFv
     /* 3D6D94 004D6C14 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D6D98 004D6C18 01003126 */  addiu      $s1, $s1, 0x1
     /* 3D6D9C 004D6C1C 1C001026 */  addiu      $s0, $s0, 0x1C

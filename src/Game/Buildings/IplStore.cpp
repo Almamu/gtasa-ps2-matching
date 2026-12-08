@@ -36,14 +36,7 @@
 #include "../Vehicles/Heli.h"
 #include "../Vehicles/Vehicle.h"
 #include "../Vehicles/cargen.h"
-// the original's file defines dinput.h's 51 GUIDs at 858634-858964, ahead of its MAX_HORIZ_MOUSE_ACCEL and right after
-// Building.cpp's .rdata, in its own .rdata's run: dinput.h read under INITGUID gives exactly those, in that order. cl
-// writes the last definition first and the file's plain .rdata where its last member is, so they're read after the
-// header constants (handlingMgr.h's, which Vehicle.h reads): Frontend.h, which reads dinput.h through
-// controllerconfig.h, comes last. windows.h comes in ahead of <initguid.h>, or its own headers' GUIDs, which the run
-// doesn't have, would be made too. dxguid.lib has the same GUIDs, which LINK would pull and put among the libraries' data
-#include <windows.h>
-#include <initguid.h>
+// (the PC's windows.h and <initguid.h> for dinput.h's GUIDs are gone: the PS2 has none)
 #include "../FrontEnd/Frontend.h"
 
 #include <string.h>

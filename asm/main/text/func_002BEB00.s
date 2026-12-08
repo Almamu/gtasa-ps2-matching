@@ -21,7 +21,7 @@ glabel func_002BEB00
     /* 1BECA0 002BEB20 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1BECA4 002BEB24 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1BECA8 002BEB28 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
-    /* 1BECAC 002BEB2C 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 1BECAC 002BEB2C 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1BECB0 002BEB30 02080046 */  mul.s      $f0, $f1, $f0
     /* 1BECB4 002BEB34 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1BECB8 002BEB38 00000444 */  mfc1       $a0, $f0

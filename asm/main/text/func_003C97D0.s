@@ -176,7 +176,7 @@ glabel func_003C97D0
     /* 2C9BAC 003C9A2C 80100200 */  sll        $v0, $v0, 2
     /* 2C9BB0 003C9A30 2D282002 */  daddu      $a1, $s1, $zero
     /* 2C9BB4 003C9A34 21105D00 */  addu       $v0, $v0, $sp
-    /* 2C9BB8 003C9A38 C032090C */  jal        func_0024CB00
+    /* 2C9BB8 003C9A38 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 2C9BBC 003C9A3C 30004624 */   addiu     $a2, $v0, 0x30
     /* 2C9BC0 003C9A40 3001A0C7 */  lwc1       $f0, 0x130($sp)
     /* 2C9BC4 003C9A44 40181000 */  sll        $v1, $s0, 1
@@ -195,7 +195,7 @@ glabel func_003C97D0
     /* 2C9BF8 003C9A78 00000000 */   nop
     /* 2C9BFC 003C9A7C 21102602 */  addu       $v0, $s1, $a2
     /* 2C9C00 003C9A80 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 2C9C04 003C9A84 C032090C */  jal        func_0024CB00
+    /* 2C9C04 003C9A84 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 2C9C08 003C9A88 54094624 */   addiu     $a2, $v0, 0x954
     /* 2C9C0C 003C9A8C 40181000 */  sll        $v1, $s0, 1
     /* 2C9C10 003C9A90 21187000 */  addu       $v1, $v1, $s0

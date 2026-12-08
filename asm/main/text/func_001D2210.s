@@ -998,7 +998,7 @@ glabel func_001D2210
     /* D31D0 001D3050 43010010 */  b          .L001D3560
     /* D31D4 001D3054 00000000 */   nop
   jlabel .L001D3058
-    /* D31D8 001D3058 BC71070C */  jal        func_001DC6F0
+    /* D31D8 001D3058 BC71070C */  jal        SteerAIPlaneTowardsTargetCoors__8CCarCtrlFP11CAutomobile
     /* D31DC 001D305C 00000000 */   nop
     /* D31E0 001D3060 3F010010 */  b          .L001D3560
     /* D31E4 001D3064 00000000 */   nop
@@ -1181,7 +1181,7 @@ glabel func_001D2210
     /* D3478 001D32F8 99000010 */  b          .L001D3560
     /* D347C 001D32FC 00000000 */   nop
   jlabel .L001D3300
-    /* D3480 001D3300 DC74070C */  jal        func_001DD370
+    /* D3480 001D3300 DC74070C */  jal        SteerAIPlaneToFollowEntity__8CCarCtrlFP11CAutomobile
     /* D3484 001D3304 00000000 */   nop
     /* D3488 001D3308 95000010 */  b          .L001D3560
     /* D348C 001D330C 00000000 */   nop
@@ -1191,7 +1191,7 @@ glabel func_001D2210
     /* D3498 001D3318 91000010 */  b          .L001D3560
     /* D349C 001D331C 00000000 */   nop
   jlabel .L001D3320
-    /* D34A0 001D3320 2475070C */  jal        func_001DD490
+    /* D34A0 001D3320 2475070C */  jal        SteerAIHeliToCrashAndBurn__8CCarCtrlFP11CAutomobile
     /* D34A4 001D3324 00000000 */   nop
     /* D34A8 001D3328 8D000010 */  b          .L001D3560
     /* D34AC 001D332C 00000000 */   nop
@@ -1216,7 +1216,7 @@ glabel func_001D2210
     /* D34E8 001D3368 7D000010 */  b          .L001D3560
     /* D34EC 001D336C 00000000 */   nop
   jlabel .L001D3370
-    /* D34F0 001D3370 A07E070C */  jal        func_001DFA80
+    /* D34F0 001D3370 A07E070C */  jal        SteerAIHeliFlyingAwayFromPlayer__8CCarCtrlFP11CAutomobile
     /* D34F4 001D3374 00000000 */   nop
     /* D34F8 001D3378 79000010 */  b          .L001D3560
     /* D34FC 001D337C 00000000 */   nop
@@ -1347,12 +1347,12 @@ glabel func_001D2210
     /* D36C0 001D3540 00000000 */   nop
     /* D36C4 001D3544 00000000 */  nop
   jlabel .L001D3548
-    /* D36C8 001D3548 3873070C */  jal        func_001DCCE0
+    /* D36C8 001D3548 3873070C */  jal        GetAIPlaneToDoDogFight__8CCarCtrlFP11CAutomobile
     /* D36CC 001D354C 00000000 */   nop
     /* D36D0 001D3550 03000010 */  b          .L001D3560
     /* D36D4 001D3554 00000000 */   nop
   jlabel .L001D3558
-    /* D36D8 001D3558 2073070C */  jal        func_001DCC80
+    /* D36D8 001D3558 2073070C */  jal        GetAIPlaneToDoDogFightAgainstPlayer__8CCarCtrlFP11CAutomobile
     /* D36DC 001D355C 00000000 */   nop
   jlabel .L001D3560
     /* D36E0 001D3560 8000BFDF */  ld         $ra, 0x80($sp)

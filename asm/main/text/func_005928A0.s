@@ -31,7 +31,7 @@ glabel func_005928A0
     /* 492A68 005928E8 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 492A6C 005928EC 09F84000 */  jalr       $v0
     /* 492A70 005928F0 03000524 */   addiu     $a1, $zero, 0x3
-    /* 492A74 005928F4 BC198393 */  lbu        $v1, %gp_rel(D_0066CBAC)($gp)
+    /* 492A74 005928F4 BC198393 */  lbu        $v1, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 492A78 005928F8 0F006014 */  bnez       $v1, .L00592938
     /* 492A7C 005928FC 00000000 */   nop
     /* 492A80 00592900 EC198393 */  lbu        $v1, %gp_rel(D_0066CBDC)($gp)
@@ -52,7 +52,7 @@ glabel func_005928A0
     /* 492AB8 00592938 C8198293 */  lbu        $v0, %gp_rel(D_0066CBB8)($gp)
     /* 492ABC 0059293C 08004010 */  beqz       $v0, .L00592960
     /* 492AC0 00592940 00000000 */   nop
-    /* 492AC4 00592944 CC198293 */  lbu        $v0, %gp_rel(D_0066CBBC)($gp)
+    /* 492AC4 00592944 CC198293 */  lbu        $v0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 492AC8 00592948 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 492ACC 0059294C 3F00B027 */  addiu      $s0, $sp, 0x3F
     /* 492AD0 00592950 23106200 */  subu       $v0, $v1, $v0
@@ -60,7 +60,7 @@ glabel func_005928A0
     /* 492AD8 00592958 000002A2 */   sb        $v0, 0x0($s0)
     /* 492ADC 0059295C 00000000 */  nop
   .L00592960:
-    /* 492AE0 00592960 CC198293 */  lbu        $v0, %gp_rel(D_0066CBBC)($gp)
+    /* 492AE0 00592960 CC198293 */  lbu        $v0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 492AE4 00592964 3F00B027 */  addiu      $s0, $sp, 0x3F
     /* 492AE8 00592968 000002A2 */  sb         $v0, 0x0($s0)
     /* 492AEC 0059296C 00000000 */  nop
@@ -84,14 +84,14 @@ glabel func_005928A0
     /* 492B2C 005929AC 3D00A0A3 */  sb         $zero, 0x3D($sp)
     /* 492B30 005929B0 07006010 */  beqz       $v1, .L005929D0
     /* 492B34 005929B4 3C00A0A3 */   sb        $zero, 0x3C($sp)
-    /* 492B38 005929B8 CC198293 */  lbu        $v0, %gp_rel(D_0066CBBC)($gp)
+    /* 492B38 005929B8 CC198293 */  lbu        $v0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 492B3C 005929BC FF000324 */  addiu      $v1, $zero, 0xFF
     /* 492B40 005929C0 23106200 */  subu       $v0, $v1, $v0
     /* 492B44 005929C4 04000010 */  b          .L005929D8
     /* 492B48 005929C8 000002A2 */   sb        $v0, 0x0($s0)
     /* 492B4C 005929CC 00000000 */  nop
   .L005929D0:
-    /* 492B50 005929D0 CC198293 */  lbu        $v0, %gp_rel(D_0066CBBC)($gp)
+    /* 492B50 005929D0 CC198293 */  lbu        $v0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 492B54 005929D4 000002A2 */  sb         $v0, 0x0($s0)
   .L005929D8:
     /* 492B58 005929D8 2000A427 */  addiu      $a0, $sp, 0x20
@@ -101,7 +101,7 @@ glabel func_005928A0
     /* 492B68 005929E8 00000000 */   nop
     /* 492B6C 005929EC 00000000 */  nop
   .L005929F0:
-    /* 492B70 005929F0 CC198393 */  lbu        $v1, %gp_rel(D_0066CBBC)($gp)
+    /* 492B70 005929F0 CC198393 */  lbu        $v1, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 492B74 005929F4 FF000424 */  addiu      $a0, $zero, 0xFF
     /* 492B78 005929F8 8900023C */  lui        $v0, %hi(D_0088D180)
     /* 492B7C 005929FC 80D14224 */  addiu      $v0, $v0, %lo(D_0088D180)

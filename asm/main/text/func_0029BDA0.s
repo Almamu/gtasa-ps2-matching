@@ -44,7 +44,7 @@ glabel func_0029BDA0
     /* 19BF90 0029BE10 3200222A */  slti       $v0, $s1, 0x32
     /* 19BF94 0029BE14 F0FF4014 */  bnez       $v0, .L0029BDD8
     /* 19BF98 0029BE18 00000000 */   nop
-    /* 19BF9C 0029BE1C 808D0A0C */  jal        func_002A3600
+    /* 19BF9C 0029BE1C 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 19BFA0 0029BE20 00000000 */   nop
     /* 19BFA4 0029BE24 D4004010 */  beqz       $v0, .L0029C178
     /* 19BFA8 0029BE28 6210033C */   lui       $v1, (0x10624DD3 >> 16)

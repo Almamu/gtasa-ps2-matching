@@ -455,15 +455,15 @@ glabel func_00235E60
     /* 136650 002364D0 2D200000 */   daddu     $a0, $zero, $zero
     /* 136654 002364D4 284F0B0C */  jal        func_002D3CA0
     /* 136658 002364D8 00000000 */   nop
-    /* 13665C 002364DC 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 13665C 002364DC 7000043C */  lui        $a0, %hi(gString)
     /* 136660 002364E0 2D304000 */  daddu      $a2, $v0, $zero
-    /* 136664 002364E4 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 136664 002364E4 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 136668 002364E8 0444150C */  jal        sprintf
     /* 13666C 002364EC 00A78527 */   addiu     $a1, $gp, %gp_rel(D_006658F0)
-    /* 136670 002364F0 7000043C */  lui        $a0, %hi(D_006FF700)
+    /* 136670 002364F0 7000043C */  lui        $a0, %hi(gString)
     /* 136674 002364F4 5000A527 */  addiu      $a1, $sp, 0x50
     /* 136678 002364F8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
-    /* 13667C 002364FC 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
+    /* 13667C 002364FC 00F78424 */   addiu     $a0, $a0, %lo(gString)
     /* 136680 00236500 104D0B0C */  jal        func_002D3440
     /* 136684 00236504 00000000 */   nop
     /* 136688 00236508 6A00043C */  lui        $a0, %hi(D_0069FE20)

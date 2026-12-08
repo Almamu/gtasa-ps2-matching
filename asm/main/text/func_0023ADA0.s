@@ -22,7 +22,7 @@ glabel func_0023ADA0
     /* 13AF44 0023ADC4 F2006010 */  beqz       $v1, .L0023B190
     /* 13AF48 0023ADC8 00000000 */   nop
   .L0023ADCC:
-    /* 13AF4C 0023ADCC F80F8393 */  lbu        $v1, %gp_rel(D_0066C1E8)($gp)
+    /* 13AF4C 0023ADCC F80F8393 */  lbu        $v1, %gp_rel(bCreditsGoing__8CCredits)($gp)
     /* 13AF50 0023ADD0 EF006014 */  bnez       $v1, .L0023B190
     /* 13AF54 0023ADD4 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 13AF58 0023ADD8 2804160C */  jal        func_005810A0
@@ -206,7 +206,7 @@ glabel func_0023ADA0
     /* 13B1E0 0023B060 080100AE */   sw        $zero, 0x108($s0)
     /* 13B1E4 0023B064 74EE090C */  jal        func_0027B9D0
     /* 13B1E8 0023B068 00000000 */   nop
-    /* 13B1EC 0023B06C 50ED090C */  jal        func_0027B540
+    /* 13B1EC 0023B06C 50ED090C */  jal        Update__6CTimerFv
     /* 13B1F0 0023B070 00000000 */   nop
     /* 13B1F4 0023B074 2D200000 */  daddu      $a0, $zero, $zero
     /* 13B1F8 0023B078 D823090C */  jal        GetPad__4CPadFi

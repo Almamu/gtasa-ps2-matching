@@ -21,9 +21,9 @@ glabel __ct__9CPhysicalFv
     /* 14B8D0 0024B750 0000B07F */  sq         $s0, 0x0($sp)
     /* 14B8D4 0024B754 ECB5080C */  jal        __ct__7CEntityFv
     /* 14B8D8 0024B758 2D808000 */   daddu     $s0, $a0, $zero
-    /* 14B8DC 0024B75C 6600023C */  lui        $v0, %hi(D_0065C250)
+    /* 14B8DC 0024B75C 6600023C */  lui        $v0, %hi(__vt__9CPhysical)
     /* 14B8E0 0024B760 2D200002 */  daddu      $a0, $s0, $zero
-    /* 14B8E4 0024B764 50C24224 */  addiu      $v0, $v0, %lo(D_0065C250)
+    /* 14B8E4 0024B764 50C24224 */  addiu      $v0, $v0, %lo(__vt__9CPhysical)
     /* 14B8E8 0024B768 000002AE */  sw         $v0, 0x0($s0)
     /* 14B8EC 0024B76C 0880090C */  jal        func_00260020
     /* 14B8F0 0024B770 B00000AE */   sw        $zero, 0xB0($s0)

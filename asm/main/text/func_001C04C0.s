@@ -17,7 +17,7 @@ glabel func_001C04C0
     /* C0650 001C04D0 03006010 */  beqz       $v1, .L001C04E0
     /* C0654 001C04D4 02000324 */   addiu     $v1, $zero, 0x2
     /* C0658 001C04D8 53000010 */  b          .L001C0628
-    /* C065C 001C04DC 940383A3 */   sb        $v1, %gp_rel(D_0066B584)($gp)
+    /* C065C 001C04DC 940383A3 */   sb        $v1, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
   .L001C04E0:
     /* C0660 001C04E0 A07D140C */  jal        DontCreateCivilians__9CGangWarsFv
     /* C0664 001C04E4 00000000 */   nop
@@ -26,11 +26,11 @@ glabel func_001C04C0
     /* C0670 001C04F0 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* C0674 001C04F4 4C006014 */  bnez       $v1, .L001C0628
     /* C0678 001C04F8 00000000 */   nop
-    /* C067C 001C04FC 808D0A0C */  jal        func_002A3600
+    /* C067C 001C04FC 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* C0680 001C0500 00000000 */   nop
     /* C0684 001C0504 18004010 */  beqz       $v0, .L001C0568
     /* C0688 001C0508 00000000 */   nop
-    /* C068C 001C050C 900381C7 */  lwc1       $f1, %gp_rel(D_0066B580)($gp)
+    /* C068C 001C050C 900381C7 */  lwc1       $f1, %gp_rel(TimeNextMadDriverChaseCreated__8CCarCtrl)($gp)
     /* C0690 001C0510 F043023C */  lui        $v0, (0x43F00000 >> 16)
     /* C0694 001C0514 00008244 */  mtc1       $v0, $f0
     /* C0698 001C0518 00000000 */  nop
@@ -51,25 +51,25 @@ glabel func_001C04C0
     /* C06D4 001C0554 00000000 */  nop
     /* C06D8 001C0558 02000146 */  mul.s      $f0, $f0, $f1
     /* C06DC 001C055C 00080046 */  add.s      $f0, $f1, $f0
-    /* C06E0 001C0560 900380E7 */  swc1       $f0, %gp_rel(D_0066B580)($gp)
+    /* C06E0 001C0560 900380E7 */  swc1       $f0, %gp_rel(TimeNextMadDriverChaseCreated__8CCarCtrl)($gp)
     /* C06E4 001C0564 00000000 */  nop
   .L001C0568:
     /* C06E8 001C0568 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* C06EC 001C056C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* C06F0 001C0570 00088244 */  mtc1       $v0, $f1
-    /* C06F4 001C0574 900382C7 */  lwc1       $f2, %gp_rel(D_0066B580)($gp)
-    /* C06F8 001C0578 6803828F */  lw         $v0, %gp_rel(D_0066B558)($gp)
+    /* C06F4 001C0574 900382C7 */  lwc1       $f2, %gp_rel(TimeNextMadDriverChaseCreated__8CCarCtrl)($gp)
+    /* C06F8 001C0578 6803828F */  lw         $v0, %gp_rel(NumRandomCars__8CCarCtrl)($gp)
     /* C06FC 001C057C 03000146 */  div.s      $f0, $f0, $f1
     /* C0700 001C0580 1E004128 */  slti       $at, $v0, 0x1E
     /* C0704 001C0584 01100046 */  sub.s      $f0, $f2, $f0
     /* C0708 001C0588 19002010 */  beqz       $at, .L001C05F0
-    /* C070C 001C058C 900380E7 */   swc1      $f0, %gp_rel(D_0066B580)($gp)
-    /* C0710 001C0590 94038293 */  lbu        $v0, %gp_rel(D_0066B584)($gp)
+    /* C070C 001C058C 900380E7 */   swc1      $f0, %gp_rel(TimeNextMadDriverChaseCreated__8CCarCtrl)($gp)
+    /* C0710 001C0590 94038293 */  lbu        $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
     /* C0714 001C0594 12004010 */  beqz       $v0, .L001C05E0
     /* C0718 001C0598 00000000 */   nop
     /* C071C 001C059C FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* C0720 001C05A0 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
-    /* C0724 001C05A4 94038293 */  lbu        $v0, %gp_rel(D_0066B584)($gp)
+    /* C0720 001C05A0 940382A3 */  sb         $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
+    /* C0724 001C05A4 94038293 */  lbu        $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
     /* C0728 001C05A8 11004014 */  bnez       $v0, .L001C05F0
     /* C072C 001C05AC 2D800000 */   daddu     $s0, $zero, $zero
   .L001C05B0:

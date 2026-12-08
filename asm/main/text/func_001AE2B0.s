@@ -40,7 +40,7 @@ glabel func_001AE2B0
     /* AE498 001AE318 69020010 */  b          .L001AECC0
     /* AE49C 001AE31C 00000000 */   nop
   .L001AE320:
-    /* AE4A0 001AE320 808D0A0C */  jal        func_002A3600
+    /* AE4A0 001AE320 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* AE4A4 001AE324 00000000 */   nop
     /* AE4A8 001AE328 65024014 */  bnez       $v0, .L001AECC0
     /* AE4AC 001AE32C 7000033C */   lui       $v1, %hi(D_006FF070)

@@ -424,7 +424,7 @@ void CPhysical::ApplyTurnSpeed()
         GetMatrix().yz += vec.y;
         GetMatrix().zz += vec.z;
 
-        if (!m_nPhysicalFlags.bDoorPhysics && !m_nPhysicalFlags.bHangingPhysics)
+        if (!m_nPhysicalFlags.bHangingPhysics && !m_nPhysicalFlags.bDoorPhysics)  // the PS2 tests them the other way round (24ccd0)
         {
             vec = CrossProduct(vecTurnSpeed, Multiply3x3(GetMatrix(), -m_vecCOM));
             GetMatrix().tx += vec.x;
@@ -1074,6 +1074,8 @@ Bool8 CPhysical::CanPhysicalBeDamaged(eWeaponType WeaponUsed, Bool8 *pBeingShotA
         if (m_nPhysicalFlags.bNotDamagedByCollisions)
             return false;
         break;
+    // the PS2's jump table runs to WEAPONTYPE_FLARE (59 entries, 64cfa0), its entry the default's
+    case WEAPONTYPE_FLARE:
     default:
         break;
     }

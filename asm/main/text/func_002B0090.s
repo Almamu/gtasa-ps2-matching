@@ -153,7 +153,7 @@ glabel func_002B0090
     /* 1B041C 002B029C D0A9090C */  jal        func_0026A740
     /* 1B0420 002B02A0 00000000 */   nop
   .L002B02A4:
-    /* 1B0424 002B02A4 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 1B0424 002B02A4 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1B0428 002B02A8 19006014 */  bnez       $v1, .L002B0310
     /* 1B042C 002B02AC 7C00013C */   lui       $at, %hi(m_BigMessage__4CHud)
     /* 1B0430 002B02B0 90292290 */  lbu        $v0, %lo(m_BigMessage__4CHud)($at)

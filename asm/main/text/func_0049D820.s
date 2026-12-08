@@ -1364,10 +1364,10 @@ glabel func_0049D820
     /* 39ED4C 0049EBCC 00000000 */   nop
     /* 39ED50 0049EBD0 01000224 */  addiu      $v0, $zero, 0x1
     /* 39ED54 0049EBD4 04000010 */  b          .L0049EBE8
-    /* 39ED58 0049EBD8 9C0782A3 */   sb        $v0, %gp_rel(D_0066B98C)($gp)
+    /* 39ED58 0049EBD8 9C0782A3 */   sb        $v0, %gp_rel(gbLARiots)($gp)
     /* 39ED5C 0049EBDC 00000000 */  nop
   .L0049EBE0:
-    /* 39ED60 0049EBE0 9C0780A3 */  sb         $zero, %gp_rel(D_0066B98C)($gp)
+    /* 39ED60 0049EBE0 9C0780A3 */  sb         $zero, %gp_rel(gbLARiots)($gp)
     /* 39ED64 0049EBE4 00000000 */  nop
   .L0049EBE8:
     /* 39ED68 0049EBE8 B5050010 */  b          .L004A02C0
@@ -1453,10 +1453,10 @@ glabel func_0049D820
     /* 39EE8C 0049ED0C 00000000 */   nop
     /* 39EE90 0049ED10 01000224 */  addiu      $v0, $zero, 0x1
     /* 39EE94 0049ED14 04000010 */  b          .L0049ED28
-    /* 39EE98 0049ED18 4CA082A3 */   sb        $v0, %gp_rel(D_0066523C)($gp)
+    /* 39EE98 0049ED18 4CA082A3 */   sb        $v0, %gp_rel(bAllowEmergencyServicesToBeCreated__8CCarCtrl)($gp)
     /* 39EE9C 0049ED1C 00000000 */  nop
   .L0049ED20:
-    /* 39EEA0 0049ED20 4CA080A3 */  sb         $zero, %gp_rel(D_0066523C)($gp)
+    /* 39EEA0 0049ED20 4CA080A3 */  sb         $zero, %gp_rel(bAllowEmergencyServicesToBeCreated__8CCarCtrl)($gp)
     /* 39EEA4 0049ED24 00000000 */  nop
   .L0049ED28:
     /* 39EEA8 0049ED28 65050010 */  b          .L004A02C0
@@ -2854,7 +2854,7 @@ glabel func_0049D820
     /* 3A0288 004A0108 2D380000 */  daddu      $a3, $zero, $zero
     /* 3A028C 004A010C 3802B6E7 */  swc1       $f22, 0x238($sp)
     /* 3A0290 004A0110 3C02B5E7 */  swc1       $f21, 0x23C($sp)
-    /* 3A0294 004A0114 B484070C */  jal        func_001E12D0
+    /* 3A0294 004A0114 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* 3A0298 004A0118 4002B4E7 */   swc1      $f20, 0x240($sp)
     /* 3A029C 004A011C 0C004010 */  beqz       $v0, .L004A0150
     /* 3A02A0 004A0120 00000000 */   nop

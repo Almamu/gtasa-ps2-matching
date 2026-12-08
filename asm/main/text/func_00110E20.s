@@ -24,9 +24,9 @@ glabel func_00110E20
     /* 10FCC 00110E4C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 10FD0 00110E50 9D000012 */  beqz       $s0, .L001110C8
     /* 10FD4 00110E54 2D888000 */   daddu     $s1, $a0, $zero
-    /* 10FD8 00110E58 1100053C */  lui        $a1, %hi(func_001106B0)
+    /* 10FD8 00110E58 1100053C */  lui        $a1, %hi(GetFirstAtomicCallback__FP8RpAtomicPv)
     /* 10FDC 00110E5C 1C02A627 */  addiu      $a2, $sp, 0x21C
-    /* 10FE0 00110E60 B006A524 */  addiu      $a1, $a1, %lo(func_001106B0)
+    /* 10FE0 00110E60 B006A524 */  addiu      $a1, $a1, %lo(GetFirstAtomicCallback__FP8RpAtomicPv)
     /* 10FE4 00110E64 72E40D0C */  jal        RpClumpForAllAtomics
     /* 10FE8 00110E68 1C02A0AF */   sw        $zero, 0x21C($sp)
     /* 10FEC 00110E6C 1C02A28F */  lw         $v0, 0x21C($sp)

@@ -10,11 +10,11 @@
 nonmatching FindSequenceElement__8CCarCtrlFi, 0x58
 
 glabel FindSequenceElement__8CCarCtrlFi
-    /* BECA0 001BEB20 B8038293 */  lbu        $v0, %gp_rel(D_0066B5A8)($gp)
+    /* BECA0 001BEB20 B8038293 */  lbu        $v0, %gp_rel(bSequenceOtherWay)($gp)
     /* BECA4 001BEB24 0A004010 */  beqz       $v0, .L001BEB50
     /* BECA8 001BEB28 00000000 */   nop
-    /* BECAC 001BEB2C B403838F */  lw         $v1, %gp_rel(D_0066B5A4)($gp)
-    /* BECB0 001BEB30 B003828F */  lw         $v0, %gp_rel(D_0066B5A0)($gp)
+    /* BECAC 001BEB2C B403838F */  lw         $v1, %gp_rel(SequenceRandomOffset)($gp)
+    /* BECB0 001BEB30 B003828F */  lw         $v0, %gp_rel(SequenceElements)($gp)
     /* BECB4 001BEB34 21186400 */  addu       $v1, $v1, $a0
     /* BECB8 001BEB38 1A006200 */  div        $zero, $v1, $v0
     /* BECBC 001BEB3C 00000000 */  nop
@@ -23,8 +23,8 @@ glabel FindSequenceElement__8CCarCtrlFi
     /* BECC8 001BEB48 09000010 */  b          .L001BEB70
     /* BECCC 001BEB4C 00000000 */   nop
   .L001BEB50:
-    /* BECD0 001BEB50 B403828F */  lw         $v0, %gp_rel(D_0066B5A4)($gp)
-    /* BECD4 001BEB54 B003838F */  lw         $v1, %gp_rel(D_0066B5A0)($gp)
+    /* BECD0 001BEB50 B403828F */  lw         $v0, %gp_rel(SequenceRandomOffset)($gp)
+    /* BECD4 001BEB54 B003838F */  lw         $v1, %gp_rel(SequenceElements)($gp)
     /* BECD8 001BEB58 23104400 */  subu       $v0, $v0, $a0
     /* BECDC 001BEB5C 21106200 */  addu       $v0, $v1, $v0
     /* BECE0 001BEB60 1A004300 */  div        $zero, $v0, $v1

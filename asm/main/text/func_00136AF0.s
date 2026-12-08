@@ -832,7 +832,7 @@ glabel func_00136AF0
     /* 3786C 001376EC 23000792 */  lbu        $a3, 0x23($s0)
     /* 37870 001376F0 00008244 */  mtc1       $v0, $f0
     /* 37874 001376F4 FF00E832 */  andi       $t0, $s7, 0xFF
-    /* 37878 001376F8 701485C7 */  lwc1       $f5, %gp_rel(D_0066C660)($gp)
+    /* 37878 001376F8 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 3787C 001376FC 10000626 */  addiu      $a2, $s0, 0x10
     /* 37880 00137700 0F00A330 */  andi       $v1, $a1, 0xF
     /* 37884 00137704 F000A230 */  andi       $v0, $a1, 0xF0
@@ -1117,7 +1117,7 @@ glabel func_00136AF0
     /* 37C84 00137B04 23000792 */  lbu        $a3, 0x23($s0)
     /* 37C88 00137B08 00008244 */  mtc1       $v0, $f0
     /* 37C8C 00137B0C FF00E832 */  andi       $t0, $s7, 0xFF
-    /* 37C90 00137B10 701485C7 */  lwc1       $f5, %gp_rel(D_0066C660)($gp)
+    /* 37C90 00137B10 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 37C94 00137B14 10000626 */  addiu      $a2, $s0, 0x10
     /* 37C98 00137B18 0F00A330 */  andi       $v1, $a1, 0xF
     /* 37C9C 00137B1C F000A230 */  andi       $v0, $a1, 0xF0
@@ -1334,7 +1334,7 @@ glabel func_00136AF0
     /* 37FA8 00137E28 23000792 */  lbu        $a3, 0x23($s0)
     /* 37FAC 00137E2C 00008244 */  mtc1       $v0, $f0
     /* 37FB0 00137E30 FF00E832 */  andi       $t0, $s7, 0xFF
-    /* 37FB4 00137E34 701485C7 */  lwc1       $f5, %gp_rel(D_0066C660)($gp)
+    /* 37FB4 00137E34 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 37FB8 00137E38 10000626 */  addiu      $a2, $s0, 0x10
     /* 37FBC 00137E3C 0F00A330 */  andi       $v1, $a1, 0xF
     /* 37FC0 00137E40 F000A230 */  andi       $v0, $a1, 0xF0

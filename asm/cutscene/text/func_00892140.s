@@ -29,7 +29,7 @@ glabel func_00892140
     /* 4800 00892180 09008010 */  beqz       $a0, .L008921A8
     /* 4804 00892184 00000000 */   nop
     /* 4808 00892188 0400908C */  lw         $s0, 0x4($a0)
-    /* 480C 0089218C E21A0D0C */  jal        func_00346B88
+    /* 480C 0089218C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 4810 00892190 2D280000 */   daddu     $a1, $zero, $zero
     /* 4814 00892194 C4FE0C0C */  jal        RwFrameDestroy
     /* 4818 00892198 2D200002 */   daddu     $a0, $s0, $zero

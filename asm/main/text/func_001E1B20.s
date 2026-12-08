@@ -13,7 +13,7 @@ glabel func_001E1B20
     /* E1CA0 001E1B20 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* E1CA4 001E1B24 1000BFFF */  sd         $ra, 0x10($sp)
     /* E1CA8 001E1B28 0000B07F */  sq         $s0, 0x0($sp)
-    /* E1CAC 001E1B2C 4CA08393 */  lbu        $v1, %gp_rel(D_0066523C)($gp)
+    /* E1CAC 001E1B2C 4CA08393 */  lbu        $v1, %gp_rel(bAllowEmergencyServicesToBeCreated__8CCarCtrl)($gp)
     /* E1CB0 001E1B30 85006010 */  beqz       $v1, .L001E1D48
     /* E1CB4 001E1B34 00000000 */   nop
     /* E1CB8 001E1B38 B488140C */  jal        GangWarFightingGoingOn__9CGangWarsFv
@@ -40,12 +40,12 @@ glabel func_001E1B20
     /* E1D04 001E1B84 440A838F */  lw         $v1, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* E1D08 001E1B88 6F006010 */  beqz       $v1, .L001E1D48
     /* E1D0C 001E1B8C 00000000 */   nop
-    /* E1D10 001E1B90 6803888F */  lw         $t0, %gp_rel(D_0066B558)($gp)
+    /* E1D10 001E1B90 6803888F */  lw         $t0, %gp_rel(NumRandomCars__8CCarCtrl)($gp)
     /* E1D14 001E1B94 6C03878F */  lw         $a3, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
-    /* E1D18 001E1B98 7003868F */  lw         $a2, %gp_rel(D_0066B560)($gp)
-    /* E1D1C 001E1B9C 7403858F */  lw         $a1, %gp_rel(D_0066B564)($gp)
-    /* E1D20 001E1BA0 7C03898F */  lw         $t1, %gp_rel(D_0066B56C)($gp)
-    /* E1D24 001E1BA4 8003848F */  lw         $a0, %gp_rel(D_0066B570)($gp)
+    /* E1D18 001E1B98 7003868F */  lw         $a2, %gp_rel(NumMissionCars__8CCarCtrl)($gp)
+    /* E1D1C 001E1B9C 7403858F */  lw         $a1, %gp_rel(NumParkedCars__8CCarCtrl)($gp)
+    /* E1D20 001E1BA0 7C03898F */  lw         $t1, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
+    /* E1D24 001E1BA4 8003848F */  lw         $a0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* E1D28 001E1BA8 48A0838F */  lw         $v1, %gp_rel(D_00665238)($gp)
     /* E1D2C 001E1BAC 21380701 */  addu       $a3, $t0, $a3
     /* E1D30 001E1BB0 2130C700 */  addu       $a2, $a2, $a3
@@ -81,7 +81,7 @@ glabel func_001E1B20
     /* E1DA8 001E1C28 00000000 */   nop
     /* E1DAC 001E1C2C 1A004010 */  beqz       $v0, .L001E1C98
     /* E1DB0 001E1C30 00000000 */   nop
-    /* E1DB4 001E1C34 8403838F */  lw         $v1, %gp_rel(D_0066B574)($gp)
+    /* E1DB4 001E1C34 8403838F */  lw         $v1, %gp_rel(LastTimeAmbulanceCreated__8CCarCtrl)($gp)
     /* E1DB8 001E1C38 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1DBC 001E1C3C 30756324 */  addiu      $v1, $v1, 0x7530
     /* E1DC0 001E1C40 2B086400 */  sltu       $at, $v1, $a0
@@ -99,18 +99,18 @@ glabel func_001E1B20
     /* E1DE8 001E1C68 68230B0C */  jal        func_002C8DA0
     /* E1DEC 001E1C6C 00000000 */   nop
     /* E1DF0 001E1C70 2D280002 */  daddu      $a1, $s0, $zero
-    /* E1DF4 001E1C74 5887070C */  jal        func_001E1D60
+    /* E1DF4 001E1C74 5887070C */  jal        GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* E1DF8 001E1C78 2D204000 */   daddu     $a0, $v0, $zero
     /* E1DFC 001E1C7C 06004010 */  beqz       $v0, .L001E1C98
     /* E1E00 001E1C80 00000000 */   nop
     /* E1E04 001E1C84 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1E08 001E1C88 03000010 */  b          .L001E1C98
-    /* E1E0C 001E1C8C 840383AF */   sw        $v1, %gp_rel(D_0066B574)($gp)
+    /* E1E0C 001E1C8C 840383AF */   sw        $v1, %gp_rel(LastTimeAmbulanceCreated__8CCarCtrl)($gp)
   .L001E1C90:
     /* E1E10 001E1C90 B8230B0C */  jal        func_002C8EE0
     /* E1E14 001E1C94 2D200000 */   daddu     $a0, $zero, $zero
   .L001E1C98:
-    /* E1E18 001E1C98 8003838F */  lw         $v1, %gp_rel(D_0066B570)($gp)
+    /* E1E18 001E1C98 8003838F */  lw         $v1, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* E1E1C 001E1C9C 2A006014 */  bnez       $v1, .L001E1D48
     /* E1E20 001E1CA0 7C00043C */   lui       $a0, %hi(gFireManager)
     /* E1E24 001E1CA4 546F0A0C */  jal        GetNumOfNonScriptFires__12CFireManagerFv
@@ -134,7 +134,7 @@ glabel func_001E1B20
     /* E1E6C 001E1CEC 00000000 */   nop
     /* E1E70 001E1CF0 15004010 */  beqz       $v0, .L001E1D48
     /* E1E74 001E1CF4 00000000 */   nop
-    /* E1E78 001E1CF8 8803838F */  lw         $v1, %gp_rel(D_0066B578)($gp)
+    /* E1E78 001E1CF8 8803838F */  lw         $v1, %gp_rel(LastTimeFireTruckCreated__8CCarCtrl)($gp)
     /* E1E7C 001E1CFC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1E80 001E1D00 FF7F6324 */  addiu      $v1, $v1, 0x7FFF
     /* E1E84 001E1D04 B9086324 */  addiu      $v1, $v1, 0x8B9
@@ -144,13 +144,13 @@ glabel func_001E1B20
     /* E1E94 001E1D14 B0230B0C */  jal        func_002C8EC0
     /* E1E98 001E1D18 00000000 */   nop
     /* E1E9C 001E1D1C 04000526 */  addiu      $a1, $s0, 0x4
-    /* E1EA0 001E1D20 5887070C */  jal        func_001E1D60
+    /* E1EA0 001E1D20 5887070C */  jal        GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* E1EA4 001E1D24 2D204000 */   daddu     $a0, $v0, $zero
     /* E1EA8 001E1D28 07004010 */  beqz       $v0, .L001E1D48
     /* E1EAC 001E1D2C 00000000 */   nop
     /* E1EB0 001E1D30 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1EB4 001E1D34 04000010 */  b          .L001E1D48
-    /* E1EB8 001E1D38 880383AF */   sw        $v1, %gp_rel(D_0066B578)($gp)
+    /* E1EB8 001E1D38 880383AF */   sw        $v1, %gp_rel(LastTimeFireTruckCreated__8CCarCtrl)($gp)
     /* E1EBC 001E1D3C 00000000 */  nop
   .L001E1D40:
     /* E1EC0 001E1D40 14270B0C */  jal        func_002C9C50

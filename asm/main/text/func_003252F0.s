@@ -1434,7 +1434,7 @@ glabel ProcessControl__5CBikeFv
     /* 226978 003267F8 2D288002 */  daddu      $a1, $s4, $zero
     /* 22697C 003267FC 80100200 */  sll        $v0, $v0, 2
     /* 226980 00326800 21105D00 */  addu       $v0, $v0, $sp
-    /* 226984 00326804 C032090C */  jal        func_0024CB00
+    /* 226984 00326804 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 226988 00326808 40014624 */   addiu     $a2, $v0, 0x140
     /* 22698C 0032680C 7805A0C7 */  lwc1       $f0, 0x578($sp)
     /* 226990 00326810 FFFF0432 */  andi       $a0, $s0, 0xFFFF
@@ -1453,7 +1453,7 @@ glabel ProcessControl__5CBikeFv
     /* 2269C4 00326844 1600A010 */  beqz       $a1, .L003268A0
     /* 2269C8 00326848 21108402 */   addu      $v0, $s4, $a0
     /* 2269CC 0032684C 6805A427 */  addiu      $a0, $sp, 0x568
-    /* 2269D0 00326850 C032090C */  jal        func_0024CB00
+    /* 2269D0 00326850 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 2269D4 00326854 20084624 */   addiu     $a2, $v0, 0x820
     /* 2269D8 00326858 FFFF0332 */  andi       $v1, $s0, 0xFFFF
     /* 2269DC 0032685C 40100300 */  sll        $v0, $v1, 1
@@ -1766,7 +1766,7 @@ glabel ProcessControl__5CBikeFv
     /* 226E50 00326CD0 2D288002 */  daddu      $a1, $s4, $zero
     /* 226E54 00326CD4 80100200 */  sll        $v0, $v0, 2
     /* 226E58 00326CD8 21105D00 */  addu       $v0, $v0, $sp
-    /* 226E5C 00326CDC C032090C */  jal        func_0024CB00
+    /* 226E5C 00326CDC C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 226E60 00326CE0 40014624 */   addiu     $a2, $v0, 0x140
     /* 226E64 00326CE4 1805A0C7 */  lwc1       $f0, 0x518($sp)
     /* 226E68 00326CE8 FFFF0432 */  andi       $a0, $s0, 0xFFFF
@@ -1785,7 +1785,7 @@ glabel ProcessControl__5CBikeFv
     /* 226E9C 00326D1C 1600A010 */  beqz       $a1, .L00326D78
     /* 226EA0 00326D20 21108402 */   addu      $v0, $s4, $a0
     /* 226EA4 00326D24 0805A427 */  addiu      $a0, $sp, 0x508
-    /* 226EA8 00326D28 C032090C */  jal        func_0024CB00
+    /* 226EA8 00326D28 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 226EAC 00326D2C 20084624 */   addiu     $a2, $v0, 0x820
     /* 226EB0 00326D30 FFFF0332 */  andi       $v1, $s0, 0xFFFF
     /* 226EB4 00326D34 40100300 */  sll        $v0, $v1, 1
@@ -2606,7 +2606,7 @@ glabel ProcessControl__5CBikeFv
     /* 227A98 00327918 7804A427 */  addiu      $a0, $sp, 0x478
     /* 227A9C 0032791C 2D288002 */  daddu      $a1, $s4, $zero
     /* 227AA0 00327920 2001A627 */  addiu      $a2, $sp, 0x120
-    /* 227AA4 00327924 C032090C */  jal        func_0024CB00
+    /* 227AA4 00327924 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 227AA8 00327928 604922AC */   sw        $v0, %lo(D_00824960)($at)
     /* 227AAC 0032792C 7804A2C7 */  lwc1       $f2, 0x478($sp)
     /* 227AB0 00327930 FF002332 */  andi       $v1, $s1, 0xFF
@@ -2624,7 +2624,7 @@ glabel ProcessControl__5CBikeFv
     /* 227AE0 00327960 21104300 */  addu       $v0, $v0, $v1
     /* 227AE4 00327964 80100200 */  sll        $v0, $v0, 2
     /* 227AE8 00327968 21108202 */  addu       $v0, $s4, $v0
-    /* 227AEC 0032796C C032090C */  jal        func_0024CB00
+    /* 227AEC 0032796C C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 227AF0 00327970 20084624 */   addiu     $a2, $v0, 0x820
     /* 227AF4 00327974 7807A5C7 */  lwc1       $f5, 0x778($sp)
     /* 227AF8 00327978 6804A4C7 */  lwc1       $f4, 0x468($sp)
@@ -2975,7 +2975,7 @@ glabel ProcessControl__5CBikeFv
     /* 228018 00327E98 F803A427 */  addiu      $a0, $sp, 0x3F8
     /* 22801C 00327E9C 2D288002 */  daddu      $a1, $s4, $zero
     /* 228020 00327EA0 2C01A627 */  addiu      $a2, $sp, 0x12C
-    /* 228024 00327EA4 C032090C */  jal        func_0024CB00
+    /* 228024 00327EA4 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 228028 00327EA8 644922AC */   sw        $v0, %lo(D_00824964)($at)
     /* 22802C 00327EAC F803A2C7 */  lwc1       $f2, 0x3F8($sp)
     /* 228030 00327EB0 FF000332 */  andi       $v1, $s0, 0xFF
@@ -2993,7 +2993,7 @@ glabel ProcessControl__5CBikeFv
     /* 228060 00327EE0 21104300 */  addu       $v0, $v0, $v1
     /* 228064 00327EE4 80100200 */  sll        $v0, $v0, 2
     /* 228068 00327EE8 21108202 */  addu       $v0, $s4, $v0
-    /* 22806C 00327EEC C032090C */  jal        func_0024CB00
+    /* 22806C 00327EEC C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 228070 00327EF0 20084624 */   addiu     $a2, $v0, 0x820
     /* 228074 00327EF4 7807A5C7 */  lwc1       $f5, 0x778($sp)
     /* 228078 00327EF8 E803A4C7 */  lwc1       $f4, 0x3E8($sp)
@@ -3310,7 +3310,7 @@ glabel ProcessControl__5CBikeFv
     /* 228510 00328390 9803A427 */  addiu      $a0, $sp, 0x398
     /* 228514 00328394 2D288002 */  daddu      $a1, $s4, $zero
     /* 228518 00328398 2001A627 */  addiu      $a2, $sp, 0x120
-    /* 22851C 0032839C C032090C */  jal        func_0024CB00
+    /* 22851C 0032839C C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 228520 003283A0 604922AC */   sw        $v0, %lo(D_00824960)($at)
     /* 228524 003283A4 9803A2C7 */  lwc1       $f2, 0x398($sp)
     /* 228528 003283A8 FF002332 */  andi       $v1, $s1, 0xFF
@@ -3328,7 +3328,7 @@ glabel ProcessControl__5CBikeFv
     /* 228558 003283D8 21104300 */  addu       $v0, $v0, $v1
     /* 22855C 003283DC 80100200 */  sll        $v0, $v0, 2
     /* 228560 003283E0 21108202 */  addu       $v0, $s4, $v0
-    /* 228564 003283E4 C032090C */  jal        func_0024CB00
+    /* 228564 003283E4 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 228568 003283E8 20084624 */   addiu     $a2, $v0, 0x820
     /* 22856C 003283EC 7807A5C7 */  lwc1       $f5, 0x778($sp)
     /* 228570 003283F0 8803A4C7 */  lwc1       $f4, 0x388($sp)

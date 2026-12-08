@@ -161,7 +161,7 @@ glabel func_001B1870
     /* B1C18 001B1A98 01080046 */  sub.s      $f0, $f1, $f0
     /* B1C1C 001B1A9C 5801A4E7 */  swc1       $f4, 0x158($sp)
     /* B1C20 001B1AA0 5401A2E7 */  swc1       $f2, 0x154($sp)
-    /* B1C24 001B1AA4 C032090C */  jal        func_0024CB00
+    /* B1C24 001B1AA4 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* B1C28 001B1AA8 5001A0E7 */   swc1      $f0, 0x150($sp)
     /* B1C2C 001B1AAC 080065C6 */  lwc1       $f5, 0x8($s3)
     /* B1C30 001B1AB0 4001A327 */  addiu      $v1, $sp, 0x140

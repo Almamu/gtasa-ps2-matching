@@ -18,7 +18,7 @@ glabel func_004DB1F0
     /* 3DB384 004DB204 3BC5033C */  lui        $v1, (0xC53B8000 >> 16)
     /* 3DB388 004DB208 1400A2AF */  sw         $v0, 0x14($sp)
     /* 3DB38C 004DB20C 00806334 */  ori        $v1, $v1, (0xC53B8000 & 0xFFFF)
-    /* 3DB390 004DB210 B014828F */  lw         $v0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DB390 004DB210 B014828F */  lw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DB394 004DB214 B81480A3 */  sb         $zero, %gp_rel(D_0066C6A8)($gp)
     /* 3DB398 004DB218 1000A3AF */  sw         $v1, 0x10($sp)
     /* 3DB39C 004DB21C 0C004014 */  bnez       $v0, .L004DB250
@@ -33,7 +33,7 @@ glabel func_004DB1F0
     /* 3DB3C0 004DB240 7868C624 */   addiu     $a2, $a2, %lo(D_00626878)
     /* 3DB3C4 004DB244 00000000 */  nop
   .L004DB248:
-    /* 3DB3C8 004DB248 B01482AF */  sw         $v0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DB3C8 004DB248 B01482AF */  sw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DB3CC 004DB24C 00000000 */  nop
   .L004DB250:
     /* 3DB3D0 004DB250 A46C130C */  jal        func_004DB290
@@ -47,7 +47,7 @@ glabel func_004DB1F0
     /* 3DB3F0 004DB270 03000624 */   addiu     $a2, $zero, 0x3
     /* 3DB3F4 004DB274 2D204000 */  daddu      $a0, $v0, $zero
   .L004DB278:
-    /* 3DB3F8 004DB278 B41484AF */  sw         $a0, %gp_rel(D_0066C6A4)($gp)
+    /* 3DB3F8 004DB278 B41484AF */  sw         $a0, %gp_rel(ms_pQuadTree__9CIplStore)($gp)
     /* 3DB3FC 004DB27C BC1480AF */  sw         $zero, %gp_rel(D_0066C6AC)($gp)
     /* 3DB400 004DB280 C01480AF */  sw         $zero, %gp_rel(D_0066C6B0)($gp)
     /* 3DB404 004DB284 0000BFDF */  ld         $ra, 0x0($sp)

@@ -251,7 +251,7 @@ glabel func_001FE500
     /* FEA04 001FE884 2D884000 */  daddu      $s1, $v0, $zero
     /* FEA08 001FE888 19002012 */  beqz       $s1, .L001FE8F0
     /* FEA0C 001FE88C 2D202002 */   daddu     $a0, $s1, $zero
-    /* FEA10 001FE890 3082070C */  jal        func_001E08C0
+    /* FEA10 001FE890 3082070C */  jal        RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
     /* FEA14 001FE894 00000000 */   nop
     /* FEA18 001FE898 AC042392 */  lbu        $v1, 0x4AC($s1)
     /* FEA1C 001FE89C 02000224 */  addiu      $v0, $zero, 0x2

@@ -53,7 +53,7 @@ glabel func_002704D0
     /* 1706E0 00270560 300100AE */   sw        $zero, 0x130($s0)
     /* 1706E4 00270564 2D200002 */  daddu      $a0, $s0, $zero
     /* 1706E8 00270568 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1706EC 0027056C A07D090C */  jal        func_0025F680
+    /* 1706EC 0027056C A07D090C */  jal        GetLightingFromCol__9CPhysicalCFb
     /* 1706F0 00270570 06050046 */   mov.s     $f20, $f0
     /* 1706F4 00270574 733F023C */  lui        $v0, (0x3F733333 >> 16)
     /* 1706F8 00270578 33334234 */  ori        $v0, $v0, (0x3F733333 & 0xFFFF)

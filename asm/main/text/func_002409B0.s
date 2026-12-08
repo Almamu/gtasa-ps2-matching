@@ -73,14 +73,14 @@ glabel func_002409B0
     /* 140C20 00240AA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 140C24 00240AA4 B4FA080C */  jal        func_0023EAD0
     /* 140C28 00240AA8 01000724 */   addiu     $a3, $zero, 0x1
-    /* 140C2C 00240AAC C4A10A0C */  jal        func_002A8710
+    /* 140C2C 00240AAC C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 140C30 00240AB0 00000000 */   nop
     /* 140C34 00240AB4 CC18090C */  jal        func_00246330
     /* 140C38 00240AB8 00000000 */   nop
   .L00240ABC:
-    /* 140C3C 00240ABC 2CED090C */  jal        func_0027B4B0
+    /* 140C3C 00240ABC 2CED090C */  jal        Initialise__6CTimerFv
     /* 140C40 00240AC0 00000000 */   nop
-    /* 140C44 00240AC4 70EE090C */  jal        func_0027B9C0
+    /* 140C44 00240AC4 70EE090C */  jal        StartUserPause__6CTimerFv
     /* 140C48 00240AC8 00000000 */   nop
     /* 140C4C 00240ACC 2A43023C */  lui        $v0, (0x432A0000 >> 16)
     /* 140C50 00240AD0 01000624 */  addiu      $a2, $zero, 0x1
@@ -115,7 +115,7 @@ glabel func_002409B0
     /* 140CC4 00240B44 7E000010 */  b          .L00240D40
     /* 140CC8 00240B48 FF003532 */   andi      $s5, $s1, 0xFF
   .L00240B4C:
-    /* 140CCC 00240B4C 50ED090C */  jal        func_0027B540
+    /* 140CCC 00240B4C 50ED090C */  jal        Update__6CTimerFv
     /* 140CD0 00240B50 00000000 */   nop
     /* 140CD4 00240B54 8C1E090C */  jal        func_00247A30
     /* 140CD8 00240B58 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_002409B0
     /* 140CEC 00240B6C 00000000 */   nop
     /* 140CF0 00240B70 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 140CF4 00240B74 00000000 */   nop
-    /* 140CF8 00240B78 4CEE090C */  jal        func_0027B930
+    /* 140CF8 00240B78 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 140CFC 00240B7C 2DB04000 */   daddu     $s6, $v0, $zero
     /* 140D00 00240B80 1B00C202 */  divu       $zero, $s6, $v0
     /* 140D04 00240B84 28AD828F */  lw         $v0, %gp_rel(D_00665F18)($gp)
@@ -172,7 +172,7 @@ glabel func_002409B0
   .L00240C10:
     /* 140D90 00240C10 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 140D94 00240C14 00000000 */   nop
-    /* 140D98 00240C18 4CEE090C */  jal        func_0027B930
+    /* 140D98 00240C18 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 140D9C 00240C1C 2D884000 */   daddu     $s1, $v0, $zero
     /* 140DA0 00240C20 1B002202 */  divu       $zero, $s1, $v0
     /* 140DA4 00240C24 00000000 */  nop
@@ -246,7 +246,7 @@ glabel func_002409B0
   .L00240D28:
     /* 140EA8 00240D28 2D900000 */  daddu      $s2, $zero, $zero
   .L00240D2C:
-    /* 140EAC 00240D2C C4A10A0C */  jal        func_002A8710
+    /* 140EAC 00240D2C C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 140EB0 00240D30 00000000 */   nop
     /* 140EB4 00240D34 CC18090C */  jal        func_00246330
     /* 140EB8 00240D38 00000000 */   nop
@@ -260,7 +260,7 @@ glabel func_002409B0
   .L00240D54:
     /* 140ED4 00240D54 74EE090C */  jal        func_0027B9D0
     /* 140ED8 00240D58 00000000 */   nop
-    /* 140EDC 00240D5C 5CEE090C */  jal        func_0027B970
+    /* 140EDC 00240D5C 5CEE090C */  jal        Stop__6CTimerFv
     /* 140EE0 00240D60 00000000 */   nop
     /* 140EE4 00240D64 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 140EE8 00240D68 2D200002 */   daddu     $a0, $s0, $zero

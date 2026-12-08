@@ -17,10 +17,10 @@ glabel func_00176DC0
     /* 76F50 00176DD0 FF00A530 */   andi      $a1, $a1, 0xFF
     /* 76F54 00176DD4 2D204000 */  daddu      $a0, $v0, $zero
     /* 76F58 00176DD8 04008010 */  beqz       $a0, .L00176DEC
-    /* 76F5C 00176DDC 2900053C */   lui       $a1, %hi(func_0028E0A0)
+    /* 76F5C 00176DDC 2900053C */   lui       $a1, %hi(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
     /* 76F60 00176DE0 00100624 */  addiu      $a2, $zero, 0x1000
     /* 76F64 00176DE4 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 76F68 00176DE8 A0E0A524 */   addiu     $a1, $a1, %lo(func_0028E0A0)
+    /* 76F68 00176DE8 A0E0A524 */   addiu     $a1, $a1, %lo(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
   .L00176DEC:
     /* 76F6C 00176DEC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 76F70 00176DF0 0800E003 */  jr         $ra

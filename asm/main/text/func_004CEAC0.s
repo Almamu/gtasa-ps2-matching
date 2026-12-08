@@ -134,7 +134,7 @@ glabel func_004CEAC0
     /* 3CEDF8 004CEC78 0000437C */  sq         $v1, 0x0($v0)
     /* 3CEDFC 004CEC7C 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 3CEE00 004CEC80 10004224 */  addiu      $v0, $v0, 0x10
-    /* 3CEE04 004CEC84 701482C7 */  lwc1       $f2, %gp_rel(D_0066C660)($gp)
+    /* 3CEE04 004CEC84 701482C7 */  lwc1       $f2, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 3CEE08 004CEC88 01080046 */  sub.s      $f0, $f1, $f0
     /* 3CEE0C 004CEC8C 4000A2E7 */  swc1       $f2, 0x40($sp)
     /* 3CEE10 004CEC90 4400A0E7 */  swc1       $f0, 0x44($sp)

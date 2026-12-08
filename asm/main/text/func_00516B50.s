@@ -12,10 +12,10 @@ nonmatching func_00516B50, 0x3C
 glabel func_00516B50
     /* 416CD0 00516B50 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 416CD4 00516B54 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 416CD8 00516B58 2C168393 */  lbu        $v1, %gp_rel(D_0066C81C)($gp)
+    /* 416CD8 00516B58 2C168393 */  lbu        $v1, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
     /* 416CDC 00516B5C 04006010 */  beqz       $v1, .L00516B70
     /* 416CE0 00516B60 00000000 */   nop
-    /* 416CE4 00516B64 20168393 */  lbu        $v1, %gp_rel(D_0066C810)($gp)
+    /* 416CE4 00516B64 20168393 */  lbu        $v1, %gp_rel(m_bInCutscene__12CPostEffects)($gp)
     /* 416CE8 00516B68 03006010 */  beqz       $v1, .L00516B78
     /* 416CEC 00516B6C 00000000 */   nop
   .L00516B70:

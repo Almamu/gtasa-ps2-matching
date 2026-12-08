@@ -17,7 +17,7 @@ glabel func_00592EF0
     /* 493080 00592F00 36080046 */  c.le.s     $f1, $f0
     /* 493084 00592F04 14000145 */  bc1t       .L00592F58
     /* 493088 00592F08 2D200000 */   daddu     $a0, $zero, $zero
-    /* 49308C 00592F0C C04C160C */  jal        func_00593300
+    /* 49308C 00592F0C C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 493090 00592F10 00000000 */   nop
     /* 493094 00592F14 E41985C7 */  lwc1       $f5, %gp_rel(D_0066CBD4)($gp)
     /* 493098 00592F18 C842033C */  lui        $v1, (0x42C80000 >> 16)
@@ -43,7 +43,7 @@ glabel func_00592EF0
     /* 4930E4 00592F64 C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 4930E8 00592F68 1D006010 */  beqz       $v1, .L00592FE0
     /* 4930EC 00592F6C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 4930F0 00592F70 C04C160C */  jal        func_00593300
+    /* 4930F0 00592F70 C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 4930F4 00592F74 00000000 */   nop
     /* 4930F8 00592F78 E01982C7 */  lwc1       $f2, %gp_rel(D_0066CBD0)($gp)
     /* 4930FC 00592F7C C040033C */  lui        $v1, (0x40C00000 >> 16)
@@ -57,10 +57,10 @@ glabel func_00592EF0
     /* 49311C 00592F9C 06000324 */  addiu      $v1, $zero, 0x6
     /* 493120 00592FA0 2B008310 */  beq        $a0, $v1, .L00593050
     /* 493124 00592FA4 00000000 */   nop
-    /* 493128 00592FA8 BC198393 */  lbu        $v1, %gp_rel(D_0066CBAC)($gp)
+    /* 493128 00592FA8 BC198393 */  lbu        $v1, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 49312C 00592FAC 28006014 */  bnez       $v1, .L00593050
     /* 493130 00592FB0 00000000 */   nop
-    /* 493134 00592FB4 B44C160C */  jal        func_005932D0
+    /* 493134 00592FB4 B44C160C */  jal        StartFading__14CLoadingScreenFv
     /* 493138 00592FB8 00000000 */   nop
     /* 49313C 00592FBC C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 493140 00592FC0 03006010 */  beqz       $v1, .L00592FD0
@@ -87,10 +87,10 @@ glabel func_00592EF0
     /* 49318C 0059300C 06000324 */   addiu     $v1, $zero, 0x6
     /* 493190 00593010 0F008310 */  beq        $a0, $v1, .L00593050
     /* 493194 00593014 00000000 */   nop
-    /* 493198 00593018 BC198393 */  lbu        $v1, %gp_rel(D_0066CBAC)($gp)
+    /* 493198 00593018 BC198393 */  lbu        $v1, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 49319C 0059301C 0C006014 */  bnez       $v1, .L00593050
     /* 4931A0 00593020 00000000 */   nop
-    /* 4931A4 00593024 B44C160C */  jal        func_005932D0
+    /* 4931A4 00593024 B44C160C */  jal        StartFading__14CLoadingScreenFv
     /* 4931A8 00593028 00000000 */   nop
     /* 4931AC 0059302C C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 4931B0 00593030 03006010 */  beqz       $v1, .L00593040
@@ -106,7 +106,7 @@ glabel func_00592EF0
     /* 4931D0 00593050 E8198393 */  lbu        $v1, %gp_rel(D_0066CBD8)($gp)
     /* 4931D4 00593054 10006010 */  beqz       $v1, .L00593098
     /* 4931D8 00593058 00000000 */   nop
-    /* 4931DC 0059305C BC198393 */  lbu        $v1, %gp_rel(D_0066CBAC)($gp)
+    /* 4931DC 0059305C BC198393 */  lbu        $v1, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 4931E0 00593060 0D006014 */  bnez       $v1, .L00593098
     /* 4931E4 00593064 00000000 */   nop
     /* 4931E8 00593068 DC1981C7 */  lwc1       $f1, %gp_rel(D_0066CBCC)($gp)
@@ -118,16 +118,16 @@ glabel func_00592EF0
     /* 493200 00593080 00000000 */   nop
     /* 493204 00593084 01000224 */  addiu      $v0, $zero, 0x1
     /* 493208 00593088 EC1982A3 */  sb         $v0, %gp_rel(D_0066CBDC)($gp)
-    /* 49320C 0059308C B44C160C */  jal        func_005932D0
+    /* 49320C 0059308C B44C160C */  jal        StartFading__14CLoadingScreenFv
     /* 493210 00593090 C81982A3 */   sb        $v0, %gp_rel(D_0066CBB8)($gp)
     /* 493214 00593094 00000000 */  nop
   .L00593098:
-    /* 493218 00593098 BC198393 */  lbu        $v1, %gp_rel(D_0066CBAC)($gp)
+    /* 493218 00593098 BC198393 */  lbu        $v1, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 49321C 0059309C 4C006010 */  beqz       $v1, .L005931D0
     /* 493220 005930A0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 493224 005930A4 C04C160C */  jal        func_00593300
+    /* 493224 005930A4 C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 493228 005930A8 00000000 */   nop
-    /* 49322C 005930AC D01981C7 */  lwc1       $f1, %gp_rel(D_0066CBC0)($gp)
+    /* 49322C 005930AC D01981C7 */  lwc1       $f1, %gp_rel(m_StartFadeTime__14CLoadingScreen)($gp)
     /* 493230 005930B0 0040033C */  lui        $v1, (0x40000000 >> 16)
     /* 493234 005930B4 A0DB848F */  lw         $a0, %gp_rel(D_00668D90)($gp)
     /* 493238 005930B8 00108344 */  mtc1       $v1, $f2
@@ -151,10 +151,10 @@ glabel func_00592EF0
     /* 493278 005930F8 36080246 */  c.le.s     $f1, $f2
     /* 49327C 005930FC 1C000145 */  bc1t       .L00593170
     /* 493280 00593100 FF000324 */   addiu     $v1, $zero, 0xFF
-    /* 493284 00593104 CC1983A3 */  sb         $v1, %gp_rel(D_0066CBBC)($gp)
+    /* 493284 00593104 CC1983A3 */  sb         $v1, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 493288 00593108 C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 49328C 0059310C 14006010 */  beqz       $v1, .L00593160
-    /* 493290 00593110 BC1980A3 */   sb        $zero, %gp_rel(D_0066CBAC)($gp)
+    /* 493290 00593110 BC1980A3 */   sb        $zero, %gp_rel(m_bFading__14CLoadingScreen)($gp)
     /* 493294 00593114 C8198393 */  lbu        $v1, %gp_rel(D_0066CBB8)($gp)
     /* 493298 00593118 11006010 */  beqz       $v1, .L00593160
     /* 49329C 0059311C 01000324 */   addiu     $v1, $zero, 0x1
@@ -163,7 +163,7 @@ glabel func_00592EF0
     /* 4932A8 00593128 06000324 */  addiu      $v1, $zero, 0x6
     /* 4932AC 0059312C 2A008310 */  beq        $a0, $v1, .L005931D8
     /* 4932B0 00593130 C01980A3 */   sb        $zero, %gp_rel(D_0066CBB0)($gp)
-    /* 4932B4 00593134 B44C160C */  jal        func_005932D0
+    /* 4932B4 00593134 B44C160C */  jal        StartFading__14CLoadingScreenFv
     /* 4932B8 00593138 00000000 */   nop
     /* 4932BC 0059313C C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 4932C0 00593140 03006010 */  beqz       $v1, .L00593150
@@ -194,7 +194,7 @@ glabel func_00592EF0
     /* 493318 00593198 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 49331C 0059319C 00080444 */  mfc1       $a0, $f1
     /* 493320 005931A0 08000010 */  b          .L005931C4
-    /* 493324 005931A4 CC1984A3 */   sb        $a0, %gp_rel(D_0066CBBC)($gp)
+    /* 493324 005931A4 CC1984A3 */   sb        $a0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
   .L005931A8:
     /* 493328 005931A8 41080046 */  sub.s      $f1, $f1, $f0
     /* 49332C 005931AC 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -202,14 +202,14 @@ glabel func_00592EF0
     /* 493334 005931B4 00080444 */  mfc1       $a0, $f1
     /* 493338 005931B8 00000000 */  nop
     /* 49333C 005931BC 25208300 */  or         $a0, $a0, $v1
-    /* 493340 005931C0 CC1984A3 */  sb         $a0, %gp_rel(D_0066CBBC)($gp)
+    /* 493340 005931C0 CC1984A3 */  sb         $a0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
   .L005931C4:
     /* 493344 005931C4 04000010 */  b          .L005931D8
     /* 493348 005931C8 00000000 */   nop
     /* 49334C 005931CC 00000000 */  nop
   .L005931D0:
     /* 493350 005931D0 FF000324 */  addiu      $v1, $zero, 0xFF
-    /* 493354 005931D4 CC1983A3 */  sb         $v1, %gp_rel(D_0066CBBC)($gp)
+    /* 493354 005931D4 CC1983A3 */  sb         $v1, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
   .L005931D8:
     /* 493358 005931D8 C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)
     /* 49335C 005931DC 38006014 */  bnez       $v1, .L005932C0
@@ -217,7 +217,7 @@ glabel func_00592EF0
     /* 493364 005931E4 C4198293 */  lbu        $v0, %gp_rel(D_0066CBB4)($gp)
     /* 493368 005931E8 15004010 */  beqz       $v0, .L00593240
     /* 49336C 005931EC 00000000 */   nop
-    /* 493370 005931F0 CC198293 */  lbu        $v0, %gp_rel(D_0066CBBC)($gp)
+    /* 493370 005931F0 CC198293 */  lbu        $v0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 493374 005931F4 04004004 */  bltz       $v0, .L00593208
     /* 493378 005931F8 42180200 */   srl       $v1, $v0, 1
     /* 49337C 005931FC 00008244 */  mtc1       $v0, $f0
@@ -243,7 +243,7 @@ glabel func_00592EF0
     /* 4933C0 00593240 C8198293 */  lbu        $v0, %gp_rel(D_0066CBB8)($gp)
     /* 4933C4 00593244 18004010 */  beqz       $v0, .L005932A8
     /* 4933C8 00593248 00000000 */   nop
-    /* 4933CC 0059324C CC198293 */  lbu        $v0, %gp_rel(D_0066CBBC)($gp)
+    /* 4933CC 0059324C CC198293 */  lbu        $v0, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 4933D0 00593250 7F43033C */  lui        $v1, (0x437F0000 >> 16)
     /* 4933D4 00593254 00088344 */  mtc1       $v1, $f1
     /* 4933D8 00593258 04004004 */  bltz       $v0, .L0059326C

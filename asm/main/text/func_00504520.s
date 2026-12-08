@@ -858,7 +858,7 @@ glabel func_00504520
     /* 4052CC 0050514C 1002A0C7 */  lwc1       $f0, 0x210($sp)
     /* 4052D0 00505150 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
     /* 4052D4 00505154 BC02A1E7 */  swc1       $f1, 0x2BC($sp)
-    /* 4052D8 00505158 2489070C */  jal        func_001E2490
+    /* 4052D8 00505158 2489070C */  jal        ScriptGenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* 4052DC 0050515C C002A0E7 */   swc1      $f0, 0x2C0($sp)
     /* 4052E0 00505160 03004010 */  beqz       $v0, .L00505170
     /* 4052E4 00505164 00000000 */   nop
@@ -2189,7 +2189,7 @@ glabel func_00504520
     /* 4065A0 00506420 07006012 */  beqz       $s3, .L00506440
     /* 4065A4 00506424 2D880000 */   daddu     $s1, $zero, $zero
     /* 4065A8 00506428 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4065AC 0050642C A03F090C */  jal        func_0024FE80
+    /* 4065AC 0050642C A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* 4065B0 00506430 2D284002 */   daddu     $a1, $s2, $zero
     /* 4065B4 00506434 02004010 */  beqz       $v0, .L00506440
     /* 4065B8 00506438 00000000 */   nop

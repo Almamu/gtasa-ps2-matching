@@ -139,7 +139,7 @@ glabel func_0047BFA0
     /* 37C304 0047C184 0FD82290 */  lbu        $v0, %lo(D_0088D80F)($at)
     /* 37C308 0047C188 09004014 */  bnez       $v0, .L0047C1B0
     /* 37C30C 0047C18C 00000000 */   nop
-    /* 37C310 0047C190 808D0A0C */  jal        func_002A3600
+    /* 37C310 0047C190 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 37C314 0047C194 00000000 */   nop
     /* 37C318 0047C198 27004010 */  beqz       $v0, .L0047C238
     /* 37C31C 0047C19C 2D204002 */   daddu     $a0, $s2, $zero

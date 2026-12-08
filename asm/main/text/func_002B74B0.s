@@ -92,8 +92,8 @@ glabel func_002B74B0
     /* 1B7758 002B75D8 4A000145 */  bc1t       .L002B7704
     /* 1B775C 002B75DC 00000000 */   nop
     /* 1B7760 002B75E0 0000C48E */  lw         $a0, 0x0($s6)
-    /* 1B7764 002B75E4 2900053C */  lui        $a1, %hi(func_0028E0A0)
-    /* 1B7768 002B75E8 A0E0A524 */  addiu      $a1, $a1, %lo(func_0028E0A0)
+    /* 1B7764 002B75E4 2900053C */  lui        $a1, %hi(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
+    /* 1B7768 002B75E8 A0E0A524 */  addiu      $a1, $a1, %lo(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
     /* 1B776C 002B75EC 42FC0C0C */  jal        RwFrameForAllObjects
     /* 1B7770 002B75F0 00040624 */   addiu     $a2, $zero, 0x400
     /* 1B7774 002B75F4 43006012 */  beqz       $s3, .L002B7704

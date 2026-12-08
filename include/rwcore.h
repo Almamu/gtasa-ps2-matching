@@ -48,6 +48,7 @@ enum RwRasterLockMode
     rwRASTERLOCKREAD = 0x02,
     rwRASTERLOCKNOFETCH = 0x04,
     rwRASTERLOCKRAW = 0x08,
+    rwRASTERLOCKREADWRITE = 0x03,
     rwRASTERLOCKMODEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 };
 
@@ -90,6 +91,7 @@ typedef struct RwImage
     RwRGBA *palette;
 } RwImage;
 #define RwImageGetWidth(i) ((i)->width)
+#define RwImageSetStride(i, s) ((i)->stride = (s), (i))
 #define RwImageGetHeight(i) ((i)->height)
 #define RwImageGetDepth(i) ((i)->depth)
 #define RwImageGetStride(i) ((i)->stride)
@@ -204,6 +206,12 @@ struct RwFrame
     RwFrame *root;
 };
 typedef RwFrame *(*RwFrameCallBack)(RwFrame *frame, void *data);
+/* a stream's frame list (RenderWare's own, used by the clump stream code) */
+typedef struct rwFrameList
+{
+    RwFrame **frames;
+    RwInt32 numFrames;
+} rwFrameList;
 typedef struct RwObjectHasFrame RwObjectHasFrame;
 typedef RwObjectHasFrame *(*RwObjectHasFrameSyncFunction)(RwObjectHasFrame *object);
 struct RwObjectHasFrame
@@ -326,6 +334,32 @@ typedef enum RwRenderState
     rwRENDERSTATEALPHATESTFUNCTIONREF,
     rwRENDERSTATEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 } RwRenderState;
+typedef enum RwStencilOperation
+{
+    rwSTENCILOPERATIONNASTENCILOPERATION = 0,
+    rwSTENCILOPERATIONKEEP,
+    rwSTENCILOPERATIONZERO,
+    rwSTENCILOPERATIONREPLACE,
+    rwSTENCILOPERATIONINCRSAT,
+    rwSTENCILOPERATIONDECRSAT,
+    rwSTENCILOPERATIONINVERT,
+    rwSTENCILOPERATIONINCR,
+    rwSTENCILOPERATIONDECR,
+    rwSTENCILOPERATIONFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RwStencilOperation;
+typedef enum RwStencilFunction
+{
+    rwSTENCILFUNCTIONNASTENCILFUNCTION = 0,
+    rwSTENCILFUNCTIONNEVER,
+    rwSTENCILFUNCTIONLESS,
+    rwSTENCILFUNCTIONEQUAL,
+    rwSTENCILFUNCTIONLESSEQUAL,
+    rwSTENCILFUNCTIONGREATER,
+    rwSTENCILFUNCTIONNOTEQUAL,
+    rwSTENCILFUNCTIONGREATEREQUAL,
+    rwSTENCILFUNCTIONALWAYS,
+    rwSTENCILFUNCTIONFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RwStencilFunction;
 typedef enum RwBlendFunction
 {
     rwBLENDNABLEND = 0,
@@ -463,6 +497,15 @@ enum RwIm3DTransformFlags
 
 typedef struct RxPipeline RxPipeline;
 typedef struct RwResEntry RwResEntry;
+enum RwVideoModeFlag
+{
+    rwVIDEOMODEEXCLUSIVE = 0x0001,
+    rwVIDEOMODEINTERLACE = 0x0002,
+    rwVIDEOMODEFFINTERLACE = 0x0004,
+    rwVIDEOMODEFSAA0 = 0x0008,
+    rwVIDEOMODEFSAA1 = 0x0010,
+    rwVIDEOMODEFLAGFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
 typedef struct RwVideoMode
 {
     RwInt32 width;
@@ -473,9 +516,18 @@ typedef struct RwVideoMode
     RwInt32 format;
 } RwVideoMode;
 
+typedef struct RwEngineOpenParams
+{
+    void *displayID;
+} RwEngineOpenParams;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern RwChar *RwImageSetPath(const RwChar *path);
+extern void RxPipelineDestroy(RxPipeline *pipeline);
+extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
+extern rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList);
 /* rasters, images, textures */
 extern RwRaster *RwRasterCreate(RwInt32 width, RwInt32 height, RwInt32 depth, RwInt32 flags);
 extern RwBool RwRasterDestroy(RwRaster *raster);
@@ -585,7 +637,7 @@ extern RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags
 extern RwInt32 RwEngineRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor initCB,
                                       RwPluginObjectDestructor termCB);
 extern RwInt32 RwEngineGetPluginOffset(RwUInt32 pluginID);
-extern RwBool RwEngineOpen(void *initParams);
+extern RwBool RwEngineOpen(RwEngineOpenParams *initParams);
 extern RwBool RwEngineStart(void);
 extern RwBool RwEngineStop(void);
 extern RwBool RwEngineClose(void);

@@ -22,7 +22,7 @@ glabel func_0037C710
     /* 27C8B4 0037C734 0000BFFF */   sd        $ra, 0x0($sp)
     /* 27C8B8 0037C738 20007126 */  addiu      $s1, $s3, 0x20
     /* 27C8BC 0037C73C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 27C8C0 0037C740 8EFC0D0C */  jal        func_0037F238
+    /* 27C8C0 0037C740 8EFC0D0C */  jal        _rpMaterialListFindMaterialIndex
     /* 27C8C4 0037C744 2D202002 */   daddu     $a0, $s1, $zero
     /* 27C8C8 0037C748 0A004304 */  bgezl      $v0, .L0037C774
     /* 27C8CC 0037C74C 060042A6 */   sh        $v0, 0x6($s2)

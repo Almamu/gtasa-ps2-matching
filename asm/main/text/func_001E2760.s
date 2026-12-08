@@ -322,7 +322,7 @@ glabel func_001E2760
     /* E2D50 001E2BD0 7400A297 */  lhu        $v0, 0x74($sp)
     /* E2D54 001E2BD4 9C0302A6 */  sh         $v0, 0x39C($s0)
     /* E2D58 001E2BD8 7600A297 */  lhu        $v0, 0x76($sp)
-    /* E2D5C 001E2BDC 0C85070C */  jal        func_001E1430
+    /* E2D5C 001E2BDC 0C85070C */  jal        FindLinksToGoWithTheseNodes__8CCarCtrlFP8CVehicle
     /* E2D60 001E2BE0 9E0302A6 */   sh        $v0, 0x39E($s0)
     /* E2D64 001E2BE4 22000286 */  lh         $v0, 0x22($s0)
     /* E2D68 001E2BE8 1400058E */  lw         $a1, 0x14($s0)

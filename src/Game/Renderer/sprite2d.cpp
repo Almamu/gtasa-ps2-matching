@@ -648,7 +648,7 @@ void CSprite2d::OffsetTexCoordForBilinearFiltering(float xsize, float ysize)
 {
     for (int32 i = 0; i < 4; i++)
     {
-        maVertices[i].u += 1.0f / (xsize * 2.0f);
-        maVertices[i].v += 1.0f / (ysize * 2.0f);
+        maVertices[i].els.u += 1.0f / (xsize * 2.0f);
+        maVertices[i].els.v += 1.0f / (ysize * 2.0f);
     }
 }

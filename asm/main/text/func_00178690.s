@@ -182,11 +182,11 @@ glabel func_00178690
     /* 78A88 00178908 1401A1E7 */  swc1       $f1, 0x114($sp)
     /* 78A8C 0017890C 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 78A90 00178910 01000146 */  sub.s      $f0, $f0, $f1
-    /* 78A94 00178914 C032090C */  jal        func_0024CB00
+    /* 78A94 00178914 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 78A98 00178918 1801A0E7 */   swc1      $f0, 0x118($sp)
     /* 78A9C 0017891C CC04458E */  lw         $a1, 0x4CC($s2)
     /* 78AA0 00178920 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 78AA4 00178924 C032090C */  jal        func_0024CB00
+    /* 78AA4 00178924 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 78AA8 00178928 1001A627 */   addiu     $a2, $sp, 0x110
     /* 78AAC 0017892C D800A5C7 */  lwc1       $f5, 0xD8($sp)
     /* 78AB0 00178930 E800A4C7 */  lwc1       $f4, 0xE8($sp)

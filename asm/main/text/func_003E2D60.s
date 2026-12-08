@@ -326,7 +326,7 @@ glabel func_003E2D60
   .L003E31F0:
     /* 2E3370 003E31F0 1C00458E */  lw         $a1, 0x1C($s2)
     /* 2E3374 003E31F4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E3378 003E31F8 2C7E090C */  jal        func_0025F8B0
+    /* 2E3378 003E31F8 2C7E090C */  jal        CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc
     /* 2E337C 003E31FC 2D300000 */   daddu     $a2, $zero, $zero
     /* 2E3380 003E3200 1C00438E */  lw         $v1, 0x1C($s2)
     /* 2E3384 003E3204 2B800200 */  sltu       $s0, $zero, $v0

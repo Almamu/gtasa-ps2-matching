@@ -687,7 +687,7 @@ glabel func_00520FF0
     /* 421B84 00521A04 36080046 */  c.le.s     $f1, $f0
     /* 421B88 00521A08 47000145 */  bc1t       .L00521B28
     /* 421B8C 00521A0C 00000000 */   nop
-    /* 421B90 00521A10 8CBF060C */  jal        func_001AFE30
+    /* 421B90 00521A10 8CBF060C */  jal        PickGangCar__11CPopulationFi
     /* 421B94 00521A14 C416848F */   lw        $a0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 421B98 00521A18 2D904000 */  daddu      $s2, $v0, $zero
     /* 421B9C 00521A1C 42004006 */  bltz       $s2, .L00521B28

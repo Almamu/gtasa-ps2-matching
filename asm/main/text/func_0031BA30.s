@@ -469,7 +469,7 @@ glabel func_0031BA30
     /* 21C25C 0031C0DC D401A0E7 */   swc1      $f0, 0x1D4($sp)
   .L0031C0E0:
     /* 21C260 0031C0E0 7003A527 */  addiu      $a1, $sp, 0x370
-    /* 21C264 0031C0E4 203B0A0C */  jal        func_0028EC80
+    /* 21C264 0031C0E4 203B0A0C */  jal        GetOriginalCompPosition__17CVehicleModelInfoFR7CVectori
     /* 21C268 0031C0E8 14000624 */   addiu     $a2, $zero, 0x14
     /* 21C26C 0031C0EC 11004010 */  beqz       $v0, .L0031C134
     /* 21C270 0031C0F0 C001A427 */   addiu     $a0, $sp, 0x1C0
@@ -538,7 +538,7 @@ glabel func_0031BA30
     /* 21C360 0031C1E0 D401A0E7 */   swc1      $f0, 0x1D4($sp)
   .L0031C1E4:
     /* 21C364 0031C1E4 7003A527 */  addiu      $a1, $sp, 0x370
-    /* 21C368 0031C1E8 203B0A0C */  jal        func_0028EC80
+    /* 21C368 0031C1E8 203B0A0C */  jal        GetOriginalCompPosition__17CVehicleModelInfoFR7CVectori
     /* 21C36C 0031C1EC 13000624 */   addiu     $a2, $zero, 0x13
     /* 21C370 0031C1F0 11004010 */  beqz       $v0, .L0031C238
     /* 21C374 0031C1F4 C001A427 */   addiu     $a0, $sp, 0x1C0

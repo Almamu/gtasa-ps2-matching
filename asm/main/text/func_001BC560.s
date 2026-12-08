@@ -155,7 +155,7 @@ glabel func_001BC560
     /* BC8D8 001BC758 2D202002 */  daddu      $a0, $s1, $zero
     /* BC8DC 001BC75C 2D280002 */  daddu      $a1, $s0, $zero
     /* BC8E0 001BC760 2D300000 */  daddu      $a2, $zero, $zero
-    /* BC8E4 001BC764 B484070C */  jal        func_001E12D0
+    /* BC8E4 001BC764 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* BC8E8 001BC768 2D380000 */   daddu     $a3, $zero, $zero
     /* BC8EC 001BC76C 04004010 */  beqz       $v0, .L001BC780
     /* BC8F0 001BC770 00000000 */   nop

@@ -67,7 +67,7 @@ glabel RwTexDictionaryGtaStreamRead1__FP8RwStream
     /* 29BC28 0039BAA8 00000000 */   nop
     /* 29BC2C 0039BAAC 00000000 */  nop
   .L0039BAB0:
-    /* 29BC30 0039BAB0 4CEE090C */  jal        func_0027B930
+    /* 29BC30 0039BAB0 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 29BC34 0039BAB4 00000000 */   nop
     /* 29BC38 0039BAB8 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 29BC3C 0039BABC 00000000 */   nop

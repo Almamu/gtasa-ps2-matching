@@ -96,7 +96,7 @@ glabel func_00563AE0
     /* 463D88 00563C08 57010010 */  b          .L00564168
     /* 463D8C 00563C0C FFFF0224 */   addiu     $v0, $zero, -0x1
   .L00563C10:
-    /* 463D90 00563C10 B40A8393 */  lbu        $v1, %gp_rel(D_0066BCA4)($gp)
+    /* 463D90 00563C10 B40A8393 */  lbu        $v1, %gp_rel(GameState__10CGameLogic)($gp)
     /* 463D94 00563C14 02000224 */  addiu      $v0, $zero, 0x2
     /* 463D98 00563C18 03006214 */  bne        $v1, $v0, .L00563C28
     /* 463D9C 00563C1C FFFF0224 */   addiu     $v0, $zero, -0x1

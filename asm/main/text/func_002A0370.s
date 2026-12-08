@@ -25,7 +25,7 @@ glabel func_002A0370
     /* 1A0520 002A03A0 80180300 */  sll        $v1, $v1, 2
     /* 1A0524 002A03A4 D02E060C */  jal        ClearMessages__9CMessagesFUc
     /* 1A0528 002A03A8 21804300 */   addu      $s0, $v0, $v1
-    /* 1A052C 002A03AC 4082070C */  jal        func_001E0900
+    /* 1A052C 002A03AC 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A0530 002A03B0 00000000 */   nop
     /* 1A0534 002A03B4 3000A427 */  addiu      $a0, $sp, 0x30
     /* 1A0538 002A03B8 3C8F090C */  jal        GetPos__11CPlayerInfoFv
@@ -98,14 +98,14 @@ glabel func_002A0370
     /* 1A0634 002A04B4 00000000 */   nop
     /* 1A0638 002A04B8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A063C 002A04BC 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 1A0640 002A04C0 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
+    /* 1A0640 002A04C0 940382A3 */  sb         $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
     /* 1A0644 002A04C4 D823090C */  jal        GetPad__4CPadFi
     /* 1A0648 002A04C8 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A064C 002A04CC 6E0040A4 */  sh         $zero, 0x6E($v0)
     /* 1A0650 002A04D0 FC65060C */  jal        ClearWeapons__4CPedFv
     /* 1A0654 002A04D4 0000048E */   lw        $a0, 0x0($s0)
-    /* 1A0658 002A04D8 B40A80A3 */  sb         $zero, %gp_rel(D_0066BCA4)($gp)
-    /* 1A065C 002A04DC B80A80AF */  sw         $zero, %gp_rel(D_0066BCA8)($gp)
+    /* 1A0658 002A04D8 B40A80A3 */  sb         $zero, %gp_rel(GameState__10CGameLogic)($gp)
+    /* 1A065C 002A04DC B80A80AF */  sw         $zero, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
     /* 1A0660 002A04E0 2000BFDF */  ld         $ra, 0x20($sp)
     /* 1A0664 002A04E4 1000B17B */  lq         $s1, 0x10($sp)
     /* 1A0668 002A04E8 0000B07B */  lq         $s0, 0x0($sp)

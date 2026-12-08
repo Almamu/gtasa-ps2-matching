@@ -10,15 +10,15 @@ dlabel D_0065BB50
     /* 55BCD0 0065BB50 00000000 */ .word 0x00000000
     /* 55BCD4 0065BB54 00000000 */ .word 0x00000000
     /* 55BCD8 0065BB58 30F11800 */ .word func_0018F130
-    /* 55BCDC 0065BB5C F0BB2400 */ .word func_0024BBF0
+    /* 55BCDC 0065BB5C F0BB2400 */ .word Add__9CPhysicalFv
     /* 55BCE0 0065BB60 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55BCE4 0065BB64 A0BE2400 */ .word func_0024BEA0
+    /* 55BCE4 0065BB64 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55BCE8 0065BB68 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55BCEC 0065BB6C 100E1900 */ .word SetModelIndex__4CPedFUi
     /* 55BCF0 0065BB70 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55BCF4 0065BB74 F0E72200 */ .word func_0022E7F0
     /* 55BCF8 0065BB78 90101900 */ .word func_00191090
-    /* 55BCFC 0065BB7C 70BB2400 */ .word func_0024BB70
+    /* 55BCFC 0065BB7C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55BD00 0065BB80 90F11800 */ .word func_0018F190
     /* 55BD04 0065BB84 40E52400 */ .word func_0024E540
     /* 55BD08 0065BB88 E0F52400 */ .word func_0024F5E0

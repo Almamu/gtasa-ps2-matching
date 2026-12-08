@@ -557,7 +557,7 @@ glabel func_001D3760
     /* D411C 001D3F9C 2D208002 */  daddu      $a0, $s4, $zero
     /* D4120 001D3FA0 AC00ADC7 */  lwc1       $f13, 0xAC($sp)
     /* D4124 001D3FA4 A000AEC7 */  lwc1       $f14, 0xA0($sp)
-    /* D4128 001D3FA8 983A070C */  jal        func_001CEA60
+    /* D4128 001D3FA8 983A070C */  jal        PickNextNodeToChaseCar__8CCarCtrlFP8CVehiclefffP8CVehicle
     /* D412C 001D3FAC 2D284000 */   daddu     $a1, $v0, $zero
     /* D4130 001D3FB0 29000010 */  b          .L001D4058
     /* D4134 001D3FB4 FF004330 */   andi      $v1, $v0, 0xFF
@@ -596,17 +596,17 @@ glabel func_001D3760
     /* D419C 001D401C 04008DC4 */  lwc1       $f13, 0x4($a0)
     /* D41A0 001D4020 08004EC4 */  lwc1       $f14, 0x8($v0)
     /* D41A4 001D4024 2404858E */  lw         $a1, 0x424($s4)
-    /* D41A8 001D4028 983A070C */  jal        func_001CEA60
+    /* D41A8 001D4028 983A070C */  jal        PickNextNodeToChaseCar__8CCarCtrlFP8CVehiclefffP8CVehicle
     /* D41AC 001D402C 2D208002 */   daddu     $a0, $s4, $zero
     /* D41B0 001D4030 09000010 */  b          .L001D4058
     /* D41B4 001D4034 FF004330 */   andi      $v1, $v0, 0xFF
   .L001D4038:
-    /* D41B8 001D4038 A03E070C */  jal        func_001CFA80
+    /* D41B8 001D4038 A03E070C */  jal        PickNextNodeToFollowPath__8CCarCtrlFP8CVehicle
     /* D41BC 001D403C 2D208002 */   daddu     $a0, $s4, $zero
     /* D41C0 001D4040 05000010 */  b          .L001D4058
     /* D41C4 001D4044 FF004330 */   andi      $v1, $v0, 0xFF
   .L001D4048:
-    /* D41C8 001D4048 C431070C */  jal        func_001CC710
+    /* D41C8 001D4048 C431070C */  jal        PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* D41CC 001D404C 2D208002 */   daddu     $a0, $s4, $zero
     /* D41D0 001D4050 2D180000 */  daddu      $v1, $zero, $zero
     /* D41D4 001D4054 00000000 */  nop

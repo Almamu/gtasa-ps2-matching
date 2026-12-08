@@ -27,7 +27,7 @@ glabel func_002B2180
     /* 1B2338 002B21B8 2D282002 */  daddu      $a1, $s1, $zero
     /* 1B233C 002B21BC 2D302002 */  daddu      $a2, $s1, $zero
     /* 1B2340 002B21C0 2D382002 */  daddu      $a3, $s1, $zero
-    /* 1B2344 002B21C4 98C50A0C */  jal        func_002B1660
+    /* 1B2344 002B21C4 98C50A0C */  jal        SetVertices__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
     /* 1B2348 002B21C8 2D402002 */   daddu     $t0, $s1, $zero
     /* 1B234C 002B21CC 03002392 */  lbu        $v1, 0x3($s1)
     /* 1B2350 002B21D0 FF000224 */  addiu      $v0, $zero, 0xFF
@@ -48,9 +48,9 @@ glabel func_002B2180
   .L002B2208:
     /* 1B2388 002B2208 8200013C */  lui        $at, %hi(D_008250E0)
     /* 1B238C 002B220C E050228C */  lw         $v0, %lo(D_008250E0)($at)
-    /* 1B2390 002B2210 7C00053C */  lui        $a1, %hi(D_007C33F0)
+    /* 1B2390 002B2210 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)
     /* 1B2394 002B2214 05000424 */  addiu      $a0, $zero, 0x5
-    /* 1B2398 002B2218 F033A524 */  addiu      $a1, $a1, %lo(D_007C33F0)
+    /* 1B2398 002B2218 F033A524 */  addiu      $a1, $a1, %lo(maVertices__9CSprite2d)
     /* 1B239C 002B221C 09F84000 */  jalr       $v0
     /* 1B23A0 002B2220 04000624 */   addiu     $a2, $zero, 0x4
     /* 1B23A4 002B2224 0000028E */  lw         $v0, 0x0($s0)

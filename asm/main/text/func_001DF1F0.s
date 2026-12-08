@@ -14,7 +14,7 @@ glabel func_001DF1F0
     /* DF374 001DF1F4 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* DF378 001DF1F8 00688244 */  mtc1       $v0, $f13
     /* DF37C 001DF1FC 00000000 */  nop
-    /* DF380 001DF200 40750708 */  j          func_001DD500
+    /* DF380 001DF200 40750708 */  j          FlyAIHeliInCertainDirection__8CCarCtrlFP5CHeliffb
     /* DF384 001DF204 2D280000 */   daddu     $a1, $zero, $zero
 endlabel func_001DF1F0
     /* DF388 001DF208 00000000 */  nop

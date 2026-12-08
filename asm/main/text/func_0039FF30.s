@@ -46,7 +46,7 @@ glabel func_0039FF30
     /* 2A0128 0039FFA8 80F7C624 */  addiu      $a2, $a2, %lo(SetIfCollisionIsRequired__FRC9CVector2DPv)
     /* 2A012C 0039FFAC 5800A0E7 */  swc1       $f0, 0x58($sp)
     /* 2A0130 0039FFB0 040060C6 */  lwc1       $f0, 0x4($s3)
-    /* 2A0134 0039FFB4 C469130C */  jal        func_004DA710
+    /* 2A0134 0039FFB4 C469130C */  jal        ForAllMatching__13CQuadTreeNodeFRC9CVector2DPFRC9CVector2DPv_v
     /* 2A0138 0039FFB8 5C00A0E7 */   swc1      $f0, 0x5C($sp)
     /* 2A013C 0039FFBC 0C000010 */  b          .L0039FFF0
     /* 2A0140 0039FFC0 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_0039FF30
     /* 2A0158 0039FFD8 10F8C624 */  addiu      $a2, $a2, %lo(SetIfCollisionIsRequiredReducedBB__FRC9CVector2DPv)
     /* 2A015C 0039FFDC 5000A0E7 */  swc1       $f0, 0x50($sp)
     /* 2A0160 0039FFE0 040060C6 */  lwc1       $f0, 0x4($s3)
-    /* 2A0164 0039FFE4 C469130C */  jal        func_004DA710
+    /* 2A0164 0039FFE4 C469130C */  jal        ForAllMatching__13CQuadTreeNodeFRC9CVector2DPFRC9CVector2DPv_v
     /* 2A0168 0039FFE8 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 2A016C 0039FFEC 00000000 */  nop
   .L0039FFF0:

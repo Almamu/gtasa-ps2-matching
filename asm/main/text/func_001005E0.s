@@ -24,7 +24,7 @@ glabel Malloc__10CMemoryMgrFUiUi
     /* 78C 0010060C 08002010 */  beqz       $at, .L00100630
     /* 790 00100610 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* 794 00100614 2D286002 */  daddu      $a1, $s3, $zero
-    /* 798 00100618 B433040C */  jal        func_0010CED0
+    /* 798 00100618 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 79C 0010061C D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 7A0 00100620 03004010 */  beqz       $v0, .L00100630
     /* 7A4 00100624 00000000 */   nop
@@ -33,7 +33,7 @@ glabel Malloc__10CMemoryMgrFUiUi
   .L00100630:
     /* 7B0 00100630 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 7B4 00100634 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 7B8 00100638 B433040C */  jal        func_0010CED0
+    /* 7B8 00100638 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 7BC 0010063C 2D286002 */   daddu     $a1, $s3, $zero
   .L00100640:
     /* 7C0 00100640 2D804000 */  daddu      $s0, $v0, $zero
@@ -72,7 +72,7 @@ glabel Malloc__10CMemoryMgrFUiUi
     /* 838 001006B8 0D00212A */   slti      $at, $s1, 0xD
     /* 83C 001006BC 0E002014 */  bnez       $at, .L001006F8
     /* 840 001006C0 00000000 */   nop
-    /* 844 001006C4 5004040C */  jal        func_00101140
+    /* 844 001006C4 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* 848 001006C8 00000000 */   nop
     /* 84C 001006CC 2B085300 */  sltu       $at, $v0, $s3
     /* 850 001006D0 09002010 */  beqz       $at, .L001006F8
@@ -92,7 +92,7 @@ glabel Malloc__10CMemoryMgrFUiUi
     /* 884 00100704 08002010 */  beqz       $at, .L00100728
     /* 888 00100708 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* 88C 0010070C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 890 00100710 B433040C */  jal        func_0010CED0
+    /* 890 00100710 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 894 00100714 D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 898 00100718 03004010 */  beqz       $v0, .L00100728
     /* 89C 0010071C 00000000 */   nop
@@ -101,13 +101,13 @@ glabel Malloc__10CMemoryMgrFUiUi
   .L00100728:
     /* 8A8 00100728 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 8AC 0010072C 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 8B0 00100730 B433040C */  jal        func_0010CED0
+    /* 8B0 00100730 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 8B4 00100734 2D286002 */   daddu     $a1, $s3, $zero
   .L00100738:
     /* 8B8 00100738 C5FF4010 */  beqz       $v0, .L00100650
     /* 8BC 0010073C 2D804000 */   daddu     $s0, $v0, $zero
   .L00100740:
-    /* 8C0 00100740 6405040C */  jal        func_00101590
+    /* 8C0 00100740 6405040C */  jal        RegisterMalloc__10CMemoryMgrFPv
     /* 8C4 00100744 2D200002 */   daddu     $a0, $s0, $zero
     /* 8C8 00100748 2D284002 */  daddu      $a1, $s2, $zero
     /* 8CC 0010074C F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi

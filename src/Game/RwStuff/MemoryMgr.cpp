@@ -37,20 +37,8 @@ int32 *CMemoryMgr::m_pBlockArray;
 // the end of MemoryHeap.cpp's row); the section is 8-aligned for gMainHeap (c87b40)
 int32 memoryMgrUnreferencedWord;
 
-// CreateSemaphoreA, for fuckoff below: nothing else in this file uses the Windows API. winbase.h's MoveMemory macro
-// (RtlMoveMemory) would rename CMemoryMgr::MoveMemory below, so it goes.
-#include <windows.h>
-#undef MoveMemory
-
+// the PC's fuckoff (CreateSemaphoreA, with windows.h) is gone: PC-only, nothing calls it
 // PC-only functions with no name or use in any source (was FAKEMATCH #2926; closed as unimprovable, maintainer 2026-11-19)
-// fuckoff, nullsub_470 and nullsub_471 are written as free functions with their placeholder names:
-// nothing in the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses
-// put them here, ahead of the file's other functions (72f380-72f3a0), which is where cl emits them from.
-HANDLE fuckoff()
-{
-    return CreateSemaphoreA(NULL, 1, 1, NULL);
-}
-
 void nullsub_470()
 {
 }

@@ -72,7 +72,7 @@ glabel func_00143870
     /* 43AD0 00143950 00000000 */   nop
     /* 43AD4 00143954 0A004010 */  beqz       $v0, .L00143980
     /* 43AD8 00143958 00000000 */   nop
-    /* 43ADC 0014395C B40A8293 */  lbu        $v0, %gp_rel(D_0066BCA4)($gp)
+    /* 43ADC 0014395C B40A8293 */  lbu        $v0, %gp_rel(GameState__10CGameLogic)($gp)
     /* 43AE0 00143960 03004010 */  beqz       $v0, .L00143970
     /* 43AE4 00143964 2D100000 */   daddu     $v0, $zero, $zero
     /* 43AE8 00143968 BD030010 */  b          .L00144860

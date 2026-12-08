@@ -48,9 +48,9 @@ glabel ProcessControlCollisionCheck__11CAutomobileFb
     /* 4F06C 0014EEEC 380822AE */  sw         $v0, 0x838($s1)
     /* 4F070 0014EEF0 1D000012 */  beqz       $s0, .L0014EF68
     /* 4F074 0014EEF4 3C0822AE */   sw        $v0, 0x83C($s1)
-    /* 4F078 0014EEF8 0C33090C */  jal        func_0024CC30
+    /* 4F078 0014EEF8 0C33090C */  jal        ApplyMoveSpeed__9CPhysicalFv
     /* 4F07C 0014EEFC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4F080 0014EF00 3433090C */  jal        func_0024CCD0
+    /* 4F080 0014EF00 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 4F084 0014EF04 2D202002 */   daddu     $a0, $s1, $zero
     /* 4F088 0014EF08 09000010 */  b          .L0014EF30
     /* 4F08C 0014EF0C 2D800000 */   daddu     $s0, $zero, $zero
@@ -58,9 +58,9 @@ glabel ProcessControlCollisionCheck__11CAutomobileFb
     /* 4F090 0014EF10 1400248E */  lw         $a0, 0x14($s1)
     /* 4F094 0014EF14 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 4F098 0014EF18 3000A527 */   addiu     $a1, $sp, 0x30
-    /* 4F09C 0014EF1C 0C33090C */  jal        func_0024CC30
+    /* 4F09C 0014EF1C 0C33090C */  jal        ApplyMoveSpeed__9CPhysicalFv
     /* 4F0A0 0014EF20 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4F0A4 0014EF24 3433090C */  jal        func_0024CCD0
+    /* 4F0A4 0014EF24 3433090C */  jal        ApplyTurnSpeed__9CPhysicalFv
     /* 4F0A8 0014EF28 2D202002 */   daddu     $a0, $s1, $zero
     /* 4F0AC 0014EF2C 00000000 */  nop
   .L0014EF30:

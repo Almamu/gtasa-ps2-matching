@@ -27,7 +27,7 @@ glabel __dla__FPv
     /* 1D98 00101C18 900084AF */  sw         $a0, %gp_rel(_fbss)($gp)
     /* 1D9C 00101C1C 0C00A210 */  beq        $a1, $v0, .L00101C50
     /* 1DA0 00101C20 9C0083AF */   sw        $v1, %gp_rel(D_0066B28C)($gp)
-    /* 1DA4 00101C24 9800828F */  lw         $v0, %gp_rel(D_0066B288)($gp)
+    /* 1DA4 00101C24 9800828F */  lw         $v0, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 1DA8 00101C28 80200500 */  sll        $a0, $a1, 2
     /* 1DAC 00101C2C 21184400 */  addu       $v1, $v0, $a0
     /* 1DB0 00101C30 0000628C */  lw         $v0, 0x0($v1)

@@ -1,5 +1,6 @@
 #include "Profile.h"
 #include "Debug.h"
+#include "../Maths/Maths.h"
 
 float CProfile::ms_afStartTime[PROFILE_LAST_PROFILE];
 float CProfile::ms_afEndTime[PROFILE_LAST_PROFILE];

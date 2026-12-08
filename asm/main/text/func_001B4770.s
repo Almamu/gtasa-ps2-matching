@@ -41,7 +41,7 @@ glabel func_001B4770
   .L001B47E0:
     /* B4960 001B47E0 2D204002 */  daddu      $a0, $s2, $zero
     /* B4964 001B47E4 2D286002 */  daddu      $a1, $s3, $zero
-    /* B4968 001B47E8 2C7E090C */  jal        func_0025F8B0
+    /* B4968 001B47E8 2C7E090C */  jal        CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc
     /* B496C 001B47EC 2D300000 */   daddu     $a2, $zero, $zero
     /* B4970 001B47F0 FF004330 */  andi       $v1, $v0, 0xFF
     /* B4974 001B47F4 CE016010 */  beqz       $v1, .L001B4F30

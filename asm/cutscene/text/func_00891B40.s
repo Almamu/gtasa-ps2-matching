@@ -50,7 +50,7 @@ glabel func_00891B40
     /* 424C 00891BCC 78FE0C0C */  jal        RwFrameCreate
     /* 4250 00891BD0 00000000 */   nop
     /* 4254 00891BD4 3400048E */  lw         $a0, 0x34($s0)
-    /* 4258 00891BD8 E21A0D0C */  jal        func_00346B88
+    /* 4258 00891BD8 E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 425C 00891BDC 2D284000 */   daddu     $a1, $v0, $zero
     /* 4260 00891BE0 3443033C */  lui        $v1, (0x43340000 >> 16)
     /* 4264 00891BE4 B442023C */  lui        $v0, (0x42B40000 >> 16)

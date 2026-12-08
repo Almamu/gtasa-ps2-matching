@@ -15,7 +15,7 @@ glabel FindPlayerCentreOfWorld__Fi
     /* 164338 002641B8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 16433C 002641BC 00000000 */  nop
   .L002641C0:
-    /* 164340 002641C0 98038293 */  lbu        $v0, %gp_rel(D_0066B588)($gp)
+    /* 164340 002641C0 98038293 */  lbu        $v0, %gp_rel(bCarsGeneratedAroundCamera__8CCarCtrl)($gp)
     /* 164344 002641C4 0A004010 */  beqz       $v0, .L002641F0
     /* 164348 002641C8 7000013C */   lui       $at, %hi(D_006FE644)
     /* 16434C 002641CC 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

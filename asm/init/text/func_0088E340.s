@@ -62,7 +62,7 @@ glabel func_0088E340
   .L0088E3F0:
     /* A70 0088E3F0 B005040C */  jal        func_001016C0
     /* A74 0088E3F4 00000000 */   nop
-    /* A78 0088E3F8 2CED090C */  jal        func_0027B4B0
+    /* A78 0088E3F8 2CED090C */  jal        Initialise__6CTimerFv
     /* A7C 0088E3FC 00000000 */   nop
     /* A80 0088E400 01000224 */  addiu      $v0, $zero, 0x1
     /* A84 0088E404 00000000 */  nop

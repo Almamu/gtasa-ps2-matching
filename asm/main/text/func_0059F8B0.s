@@ -99,9 +99,9 @@ glabel func_0059F8B0
     /* 49FB84 0059FA04 00000000 */   nop
     /* 49FB88 0059FA08 01000324 */  addiu      $v1, $zero, 0x1
     /* 49FB8C 0059FA0C 02000010 */  b          .L0059FA18
-    /* 49FB90 0059FA10 301683A3 */   sb        $v1, %gp_rel(D_0066C820)($gp)
+    /* 49FB90 0059FA10 301683A3 */   sb        $v1, %gp_rel(m_bHeatHazeFX__12CPostEffects)($gp)
   .L0059FA14:
-    /* 49FB94 0059FA14 301680A3 */  sb         $zero, %gp_rel(D_0066C820)($gp)
+    /* 49FB94 0059FA14 301680A3 */  sb         $zero, %gp_rel(m_bHeatHazeFX__12CPostEffects)($gp)
   .L0059FA18:
     /* 49FB98 0059FA18 0000BFDF */  ld         $ra, 0x0($sp)
     /* 49FB9C 0059FA1C 0800E003 */  jr         $ra

@@ -46,7 +46,7 @@ glabel func_00163AA0
     /* 63CA4 00163B24 9000A627 */   addiu     $a2, $sp, 0x90
     /* 63CA8 00163B28 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 63CAC 00163B2C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 63CB0 00163B30 C032090C */  jal        func_0024CB00
+    /* 63CB0 00163B30 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 63CB4 00163B34 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 63CB8 00163B38 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 63CBC 00163B3C F000A527 */  addiu      $a1, $sp, 0xF0

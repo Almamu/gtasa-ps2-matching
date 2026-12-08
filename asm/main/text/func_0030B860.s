@@ -38,7 +38,7 @@ glabel func_0030B860
     /* 20BA44 0030B8C4 40000592 */  lbu        $a1, 0x40($s0)
     /* 20BA48 0030B8C8 2410A200 */  and        $v0, $a1, $v0
     /* 20BA4C 0030B8CC 25104300 */  or         $v0, $v0, $v1
-    /* 20BA50 0030B8D0 3082070C */  jal        func_001E08C0
+    /* 20BA50 0030B8D0 3082070C */  jal        RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
     /* 20BA54 0030B8D4 400002A2 */   sb        $v0, 0x40($s0)
     /* 20BA58 0030B8D8 40C1070C */  jal        func_001F0500
     /* 20BA5C 0030B8DC 2D200002 */   daddu     $a0, $s0, $zero

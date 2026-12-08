@@ -45,7 +45,7 @@ glabel func_00100250
     /* 450 001002D0 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 454 001002D4 2300023C */  lui        $v0, (0x23F000 >> 16)
     /* 458 001002D8 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 45C 001002DC B433040C */  jal        func_0010CED0
+    /* 45C 001002DC B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* 460 001002E0 00F04534 */   ori       $a1, $v0, (0x23F000 & 0xFFFF)
     /* 464 001002E4 2D284000 */  daddu      $a1, $v0, $zero
     /* 468 001002E8 6700043C */  lui        $a0, %hi(D_0066CDD0)

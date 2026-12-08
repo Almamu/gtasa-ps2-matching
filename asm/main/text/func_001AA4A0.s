@@ -137,8 +137,8 @@ glabel func_001AA4A0
     /* AA7EC 001AA66C 60008046 */  cvt.s.w    $f1, $f0
     /* AA7F0 001AA670 40080146 */  add.s      $f1, $f1, $f1
   .L001AA674:
-    /* AA7F4 001AA674 44A080C7 */  lwc1       $f0, %gp_rel(D_00665234)($gp)
-    /* AA7F8 001AA678 6803888F */  lw         $t0, %gp_rel(D_0066B558)($gp)
+    /* AA7F4 001AA674 44A080C7 */  lwc1       $f0, %gp_rel(CarDensityMultiplier__8CCarCtrl)($gp)
+    /* AA7F8 001AA678 6803888F */  lw         $t0, %gp_rel(NumRandomCars__8CCarCtrl)($gp)
     /* AA7FC 001AA67C 42080046 */  mul.s      $f1, $f1, $f0
     /* AA800 001AA680 00008844 */  mtc1       $t0, $f0
     /* AA804 001AA684 00000000 */  nop
@@ -147,10 +147,10 @@ glabel func_001AA4A0
     /* AA810 001AA690 0F000045 */  bc1f       .L001AA6D0
     /* AA814 001AA694 00000000 */   nop
     /* AA818 001AA698 6C03878F */  lw         $a3, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
-    /* AA81C 001AA69C 7003868F */  lw         $a2, %gp_rel(D_0066B560)($gp)
-    /* AA820 001AA6A0 7403858F */  lw         $a1, %gp_rel(D_0066B564)($gp)
-    /* AA824 001AA6A4 7C03848F */  lw         $a0, %gp_rel(D_0066B56C)($gp)
-    /* AA828 001AA6A8 8003838F */  lw         $v1, %gp_rel(D_0066B570)($gp)
+    /* AA81C 001AA69C 7003868F */  lw         $a2, %gp_rel(NumMissionCars__8CCarCtrl)($gp)
+    /* AA820 001AA6A0 7403858F */  lw         $a1, %gp_rel(NumParkedCars__8CCarCtrl)($gp)
+    /* AA824 001AA6A4 7C03848F */  lw         $a0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
+    /* AA828 001AA6A8 8003838F */  lw         $v1, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* AA82C 001AA6AC 48A0828F */  lw         $v0, %gp_rel(D_00665238)($gp)
     /* AA830 001AA6B0 21380701 */  addu       $a3, $t0, $a3
     /* AA834 001AA6B4 2130C700 */  addu       $a2, $a2, $a3
@@ -172,7 +172,7 @@ glabel func_001AA4A0
     /* AA870 001AA6F0 00000000 */  nop
     /* AA874 001AA6F4 C20D0046 */  mul.s      $f23, $f1, $f0
   .L001AA6F8:
-    /* AA878 001AA6F8 808D0A0C */  jal        func_002A3600
+    /* AA878 001AA6F8 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* AA87C 001AA6FC 00000000 */   nop
     /* AA880 001AA700 0D004010 */  beqz       $v0, .L001AA738
     /* AA884 001AA704 00000000 */   nop
@@ -1541,7 +1541,7 @@ glabel func_001AA4A0
     /* ABC70 001ABAF0 6B000010 */  b          .L001ABCA0
     /* ABC74 001ABAF4 00000000 */   nop
   .L001ABAF8:
-    /* ABC78 001ABAF8 808D0A0C */  jal        func_002A3600
+    /* ABC78 001ABAF8 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* ABC7C 001ABAFC 00000000 */   nop
     /* ABC80 001ABB00 61004010 */  beqz       $v0, .L001ABC88
     /* ABC84 001ABB04 00000000 */   nop

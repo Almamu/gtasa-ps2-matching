@@ -22,7 +22,7 @@ glabel func_0010D460
     /* D604 0010D484 2D88A000 */  daddu      $s1, $a1, $zero
     /* D608 0010D488 05002016 */  bnez       $s1, .L0010D4A0
     /* D60C 0010D48C 0000B07F */   sq        $s0, 0x0($sp)
-    /* D610 0010D490 B433040C */  jal        func_0010CED0
+    /* D610 0010D490 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* D614 0010D494 2D28A002 */   daddu     $a1, $s5, $zero
     /* D618 0010D498 AB010010 */  b          .L0010DB48
     /* D61C 0010D49C 00000000 */   nop
@@ -377,7 +377,7 @@ glabel func_0010D460
     /* DB24 0010D9A4 2D102002 */   daddu     $v0, $s1, $zero
   .L0010D9A8:
     /* DB28 0010D9A8 2D28A002 */  daddu      $a1, $s5, $zero
-    /* DB2C 0010D9AC B433040C */  jal        func_0010CED0
+    /* DB2C 0010D9AC B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* DB30 0010D9B0 2D204002 */   daddu     $a0, $s2, $zero
     /* DB34 0010D9B4 2D984000 */  daddu      $s3, $v0, $zero
     /* DB38 0010D9B8 61006012 */  beqz       $s3, .L0010DB40

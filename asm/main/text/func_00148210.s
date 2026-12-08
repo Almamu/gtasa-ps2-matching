@@ -219,10 +219,10 @@ glabel SetDoorDamage__11CAutomobileF6eDoorsb
     /* 4869C 0014851C 00000000 */  nop
   .L00148520:
     /* 486A0 00148520 0000048E */  lw         $a0, 0x0($s0)
-    /* 486A4 00148524 2900053C */  lui        $a1, %hi(func_0028E0A0)
+    /* 486A4 00148524 2900053C */  lui        $a1, %hi(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
     /* 486A8 00148528 00040624 */  addiu      $a2, $zero, 0x400
     /* 486AC 0014852C 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 486B0 00148530 A0E0A524 */   addiu     $a1, $a1, %lo(func_0028E0A0)
+    /* 486B0 00148530 A0E0A524 */   addiu     $a1, $a1, %lo(SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv)
     /* 486B4 00148534 04008016 */  bnez       $s4, .L00148548
     /* 486B8 00148538 4C3E033C */   lui       $v1, (0x3E4CCCCD >> 16)
     /* 486BC 0014853C CDCC6334 */  ori        $v1, $v1, (0x3E4CCCCD & 0xFFFF)

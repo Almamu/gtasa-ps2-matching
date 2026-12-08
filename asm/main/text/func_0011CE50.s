@@ -20,7 +20,7 @@ glabel func_0011CE50
     /* 1CFEC 0011CE6C 00000000 */  nop
   .L0011CE70:
     /* 1CFF0 0011CE70 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 1CFF4 0011CE74 701484C7 */  lwc1       $f4, %gp_rel(D_0066C660)($gp)
+    /* 1CFF4 0011CE74 701484C7 */  lwc1       $f4, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 1CFF8 0011CE78 FF00A530 */  andi       $a1, $a1, 0xFF
     /* 1CFFC 0011CE7C 00188344 */  mtc1       $v1, $f3
     /* 1D000 0011CE80 003F0D3C */  lui        $t5, (0x3F000000 >> 16)

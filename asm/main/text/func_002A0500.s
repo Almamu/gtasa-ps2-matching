@@ -81,14 +81,14 @@ glabel func_002A0500
     /* 1A077C 002A05FC 36A00046 */  c.le.s     $f20, $f0
     /* 1A0780 002A0600 09000145 */  bc1t       .L002A0628
     /* 1A0784 002A0604 00000000 */   nop
-    /* 1A0788 002A0608 B40A8493 */  lbu        $a0, %gp_rel(D_0066BCA4)($gp)
+    /* 1A0788 002A0608 B40A8493 */  lbu        $a0, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A078C 002A060C 03000324 */  addiu      $v1, $zero, 0x3
     /* 1A0790 002A0610 4D008310 */  beq        $a0, $v1, .L002A0748
     /* 1A0794 002A0614 00000000 */   nop
-    /* 1A0798 002A0618 B40A83A3 */  sb         $v1, %gp_rel(D_0066BCA4)($gp)
+    /* 1A0798 002A0618 B40A83A3 */  sb         $v1, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A079C 002A061C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A07A0 002A0620 49000010 */  b          .L002A0748
-    /* 1A07A4 002A0624 B80A83AF */   sw        $v1, %gp_rel(D_0066BCA8)($gp)
+    /* 1A07A4 002A0624 B80A83AF */   sw        $v1, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
   .L002A0628:
     /* 1A07A8 002A0628 AA42033C */  lui        $v1, (0x42AA0000 >> 16)
     /* 1A07AC 002A062C 00088344 */  mtc1       $v1, $f1
@@ -115,7 +115,7 @@ glabel func_002A0500
     /* 1A07FC 002A067C 36A00146 */  c.le.s     $f20, $f1
     /* 1A0800 002A0680 31000145 */  bc1t       .L002A0748
     /* 1A0804 002A0684 00000000 */   nop
-    /* 1A0808 002A0688 E80A838F */  lw         $v1, %gp_rel(D_0066BCD8)($gp)
+    /* 1A0808 002A0688 E80A838F */  lw         $v1, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
     /* 1A080C 002A068C 0500612C */  sltiu      $at, $v1, 0x5
     /* 1A0810 002A0690 2D002010 */  beqz       $at, .L002A0748
     /* 1A0814 002A0694 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_002A0500
     /* 1A0820 002A06A0 15000045 */  bc1f       .L002A06F8
     /* 1A0824 002A06A4 00000000 */   nop
     /* 1A0828 002A06A8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A082C 002A06AC E40A838F */  lw         $v1, %gp_rel(D_0066BCD4)($gp)
+    /* 1A082C 002A06AC E40A838F */  lw         $v1, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
     /* 1A0830 002A06B0 2B086400 */  sltu       $at, $v1, $a0
     /* 1A0834 002A06B4 10002010 */  beqz       $at, .L002A06F8
     /* 1A0838 002A06B8 6A00043C */   lui       $a0, %hi(TheText)
@@ -137,15 +137,15 @@ glabel func_002A0500
     /* 1A0854 002A06D4 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1A0858 002A06D8 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A085C 002A06DC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A0860 002A06E0 E80A838F */  lw         $v1, %gp_rel(D_0066BCD8)($gp)
+    /* 1A0860 002A06E0 E80A838F */  lw         $v1, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
     /* 1A0864 002A06E4 983A8424 */  addiu      $a0, $a0, 0x3A98
     /* 1A0868 002A06E8 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1A086C 002A06EC E40A84AF */  sw         $a0, %gp_rel(D_0066BCD4)($gp)
+    /* 1A086C 002A06EC E40A84AF */  sw         $a0, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
     /* 1A0870 002A06F0 15000010 */  b          .L002A0748
-    /* 1A0874 002A06F4 E80A83AF */   sw        $v1, %gp_rel(D_0066BCD8)($gp)
+    /* 1A0874 002A06F4 E80A83AF */   sw        $v1, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
   .L002A06F8:
     /* 1A0878 002A06F8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A087C 002A06FC E40A838F */  lw         $v1, %gp_rel(D_0066BCD4)($gp)
+    /* 1A087C 002A06FC E40A838F */  lw         $v1, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
     /* 1A0880 002A0700 2B086400 */  sltu       $at, $v1, $a0
     /* 1A0884 002A0704 10002010 */  beqz       $at, .L002A0748
     /* 1A0888 002A0708 6A00043C */   lui       $a0, %hi(TheText)
@@ -158,23 +158,23 @@ glabel func_002A0500
     /* 1A08A4 002A0724 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1A08A8 002A0728 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A08AC 002A072C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A08B0 002A0730 E80A838F */  lw         $v1, %gp_rel(D_0066BCD8)($gp)
+    /* 1A08B0 002A0730 E80A838F */  lw         $v1, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
     /* 1A08B4 002A0734 FF7F8424 */  addiu      $a0, $a0, 0x7FFF
     /* 1A08B8 002A0738 616A8424 */  addiu      $a0, $a0, 0x6A61
     /* 1A08BC 002A073C 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1A08C0 002A0740 E40A84AF */  sw         $a0, %gp_rel(D_0066BCD4)($gp)
-    /* 1A08C4 002A0744 E80A83AF */  sw         $v1, %gp_rel(D_0066BCD8)($gp)
+    /* 1A08C0 002A0740 E40A84AF */  sw         $a0, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
+    /* 1A08C4 002A0744 E80A83AF */  sw         $v1, %gp_rel(nPrintFocusHelpCounter__10CGameLogic)($gp)
   .L002A0748:
     /* 1A08C8 002A0748 B8BB848F */  lw         $a0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1A08CC 002A074C 02000324 */  addiu      $v1, $zero, 0x2
     /* 1A08D0 002A0750 07008310 */  beq        $a0, $v1, .L002A0770
     /* 1A08D4 002A0754 00000000 */   nop
-    /* 1A08D8 002A0758 E40A838F */  lw         $v1, %gp_rel(D_0066BCD4)($gp)
+    /* 1A08D8 002A0758 E40A838F */  lw         $v1, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
     /* 1A08DC 002A075C 04006010 */  beqz       $v1, .L002A0770
     /* 1A08E0 002A0760 00000000 */   nop
     /* 1A08E4 002A0764 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A08E8 002A0768 30756324 */  addiu      $v1, $v1, 0x7530
-    /* 1A08EC 002A076C E40A83AF */  sw         $v1, %gp_rel(D_0066BCD4)($gp)
+    /* 1A08EC 002A076C E40A83AF */  sw         $v1, %gp_rel(nPrintFocusHelpTimer__10CGameLogic)($gp)
   .L002A0770:
     /* 1A08F0 002A0770 EC0A94E7 */  swc1       $f20, %gp_rel(D_0066BCDC)($gp)
     /* 1A08F4 002A0774 00000000 */  nop
@@ -219,8 +219,8 @@ glabel func_002A0500
     /* 1A0984 002A0804 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A0988 002A0808 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A098C 002A080C 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1A0990 002A0810 B40A83A3 */  sb         $v1, %gp_rel(D_0066BCA4)($gp)
-    /* 1A0994 002A0814 B80A84AF */  sw         $a0, %gp_rel(D_0066BCA8)($gp)
+    /* 1A0990 002A0810 B40A83A3 */  sb         $v1, %gp_rel(GameState__10CGameLogic)($gp)
+    /* 1A0994 002A0814 B80A84AF */  sw         $a0, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
   .L002A0818:
     /* 1A0998 002A0818 0000248E */  lw         $a0, 0x0($s1)
     /* 1A099C 002A081C 3F000324 */  addiu      $v1, $zero, 0x3F
@@ -242,10 +242,10 @@ glabel func_002A0500
     /* 1A09DC 002A085C 2D48E000 */   daddu     $t1, $a3, $zero
     /* 1A09E0 002A0860 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A09E4 002A0864 02000324 */  addiu      $v1, $zero, 0x2
-    /* 1A09E8 002A0868 B40A83A3 */  sb         $v1, %gp_rel(D_0066BCA4)($gp)
+    /* 1A09E8 002A0868 B40A83A3 */  sb         $v1, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A09EC 002A086C 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A09F0 002A0870 0D000316 */  bne        $s0, $v1, .L002A08A8
-    /* 1A09F4 002A0874 B80A84AF */   sw        $a0, %gp_rel(D_0066BCA8)($gp)
+    /* 1A09F4 002A0874 B80A84AF */   sw        $a0, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
     /* 1A09F8 002A0878 7C00013C */  lui        $at, %hi(D_007C2A90)
     /* 1A09FC 002A087C 902A2390 */  lbu        $v1, %lo(D_007C2A90)($at)
     /* 1A0A00 002A0880 09006014 */  bnez       $v1, .L002A08A8
@@ -265,7 +265,7 @@ glabel func_002A0500
     /* 1A0A30 002A08B0 0200032A */  slti       $v1, $s0, 0x2
     /* 1A0A34 002A08B4 B2FF6014 */  bnez       $v1, .L002A0780
     /* 1A0A38 002A08B8 00000000 */   nop
-    /* 1A0A3C 002A08BC B40A8493 */  lbu        $a0, %gp_rel(D_0066BCA4)($gp)
+    /* 1A0A3C 002A08BC B40A8493 */  lbu        $a0, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A0A40 002A08C0 7100113C */  lui        $s1, %hi(Players__6CWorld)
     /* 1A0A44 002A08C4 04000324 */  addiu      $v1, $zero, 0x4
     /* 1A0A48 002A08C8 37028310 */  beq        $a0, $v1, .L002A11A8
@@ -285,7 +285,7 @@ glabel func_002A0500
   .L002A0900:
     /* 1A0A80 002A0900 C8FD040C */  jal        ClearCrossHairs__14CWeaponEffectsFv
     /* 1A0A84 002A0904 00000000 */   nop
-    /* 1A0A88 002A0908 B80A838F */  lw         $v1, %gp_rel(D_0066BCA8)($gp)
+    /* 1A0A88 002A0908 B80A838F */  lw         $v1, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
     /* 1A0A8C 002A090C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A0A90 002A0910 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1A0A94 002A0914 23808300 */  subu       $s0, $a0, $v1
@@ -345,7 +345,7 @@ glabel func_002A0500
     /* 1A0B5C 002A09DC 0000248E */   lw        $a0, 0x0($s1)
   .L002A09E0:
     /* 1A0B60 002A09E0 080120A2 */  sb         $zero, 0x108($s1)
-    /* 1A0B64 002A09E4 B40A80A3 */  sb         $zero, %gp_rel(D_0066BCA4)($gp)
+    /* 1A0B64 002A09E4 B40A80A3 */  sb         $zero, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A0B68 002A09E8 0000258E */  lw         $a1, 0x0($s1)
     /* 1A0B6C 002A09EC A504A290 */  lbu        $v0, 0x4A5($a1)
     /* 1A0B70 002A09F0 01004230 */  andi       $v0, $v0, 0x1
@@ -392,7 +392,7 @@ glabel func_002A0500
     /* 1A0C08 002A0A88 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A0C0C 002A0A8C 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1A0C10 002A0A90 2D380000 */   daddu     $a3, $zero, $zero
-    /* 1A0C14 002A0A94 4082070C */  jal        func_001E0900
+    /* 1A0C14 002A0A94 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A0C18 002A0A98 00000000 */   nop
     /* 1A0C1C 002A0A9C A8A90B0C */  jal        func_002EA6A0
     /* 1A0C20 002A0AA0 00000000 */   nop
@@ -459,7 +459,7 @@ glabel func_002A0500
     /* 1A0D08 002A0B88 00000000 */  nop
     /* 1A0D0C 002A0B8C 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A0D10 002A0B90 EC00A0E7 */   swc1      $f0, 0xEC($sp)
-    /* 1A0D14 002A0B94 388E0A0C */  jal        func_002A38E0
+    /* 1A0D14 002A0B94 388E0A0C */  jal        RestorePedsWeapons__10CGameLogicFP4CPed
     /* 1A0D18 002A0B98 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A0D1C 002A0B9C 00000000 */  nop
   .L002A0BA0:
@@ -527,7 +527,7 @@ glabel func_002A0500
     /* 1A0E04 002A0C84 00000000 */   nop
     /* 1A0E08 002A0C88 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A0E0C 002A0C8C 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 1A0E10 002A0C90 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
+    /* 1A0E10 002A0C90 940382A3 */  sb         $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
     /* 1A0E14 002A0C94 D823090C */  jal        GetPad__4CPadFi
     /* 1A0E18 002A0C98 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A0E1C 002A0C9C 6E0040A4 */  sh         $zero, 0x6E($v0)
@@ -555,7 +555,7 @@ glabel func_002A0500
   .L002A0CF0:
     /* 1A0E70 002A0CF0 C8FD040C */  jal        ClearCrossHairs__14CWeaponEffectsFv
     /* 1A0E74 002A0CF4 00000000 */   nop
-    /* 1A0E78 002A0CF8 B80A828F */  lw         $v0, %gp_rel(D_0066BCA8)($gp)
+    /* 1A0E78 002A0CF8 B80A828F */  lw         $v0, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
     /* 1A0E7C 002A0CFC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A0E80 002A0D00 3009848F */  lw         $a0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1A0E84 002A0D04 23806200 */  subu       $s0, $v1, $v0
@@ -626,7 +626,7 @@ glabel func_002A0500
     /* 1A0F7C 002A0DFC 00000000 */   nop
     /* 1A0F80 002A0E00 080120A2 */  sb         $zero, 0x108($s1)
     /* 1A0F84 002A0E04 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
-    /* 1A0F88 002A0E08 B40A80A3 */   sb        $zero, %gp_rel(D_0066BCA4)($gp)
+    /* 1A0F88 002A0E08 B40A80A3 */   sb        $zero, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A0F8C 002A0E0C 2E004014 */  bnez       $v0, .L002A0EC8
     /* 1A0F90 002A0E10 00000000 */   nop
     /* 1A0F94 002A0E14 0400228E */  lw         $v0, 0x4($s1)
@@ -731,7 +731,7 @@ glabel func_002A0500
     /* 1A10E8 002A0F68 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A10EC 002A0F6C 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1A10F0 002A0F70 2D380000 */   daddu     $a3, $zero, $zero
-    /* 1A10F4 002A0F74 4082070C */  jal        func_001E0900
+    /* 1A10F4 002A0F74 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A10F8 002A0F78 00000000 */   nop
     /* 1A10FC 002A0F7C A8A90B0C */  jal        func_002EA6A0
     /* 1A1100 002A0F80 00000000 */   nop
@@ -798,7 +798,7 @@ glabel func_002A0500
     /* 1A11E8 002A1068 00000000 */  nop
     /* 1A11EC 002A106C 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A11F0 002A1070 EC00A0E7 */   swc1      $f0, 0xEC($sp)
-    /* 1A11F4 002A1074 388E0A0C */  jal        func_002A38E0
+    /* 1A11F4 002A1074 388E0A0C */  jal        RestorePedsWeapons__10CGameLogicFP4CPed
     /* 1A11F8 002A1078 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A11FC 002A107C 00000000 */  nop
   .L002A1080:
@@ -856,7 +856,7 @@ glabel func_002A0500
     /* 1A12BC 002A113C 00000000 */   nop
     /* 1A12C0 002A1140 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A12C4 002A1144 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 1A12C8 002A1148 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
+    /* 1A12C8 002A1148 940382A3 */  sb         $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
     /* 1A12CC 002A114C D823090C */  jal        GetPad__4CPadFi
     /* 1A12D0 002A1150 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A12D4 002A1154 6E0040A4 */  sh         $zero, 0x6E($v0)
@@ -882,7 +882,7 @@ glabel func_002A0500
     /* 1A1320 002A11A0 980A83A3 */   sb        $v1, %gp_rel(bFadeInAfterNextArrest__8CRestart)($gp)
     /* 1A1324 002A11A4 00000000 */  nop
   .L002A11A8:
-    /* 1A1328 002A11A8 B80A838F */  lw         $v1, %gp_rel(D_0066BCA8)($gp)
+    /* 1A1328 002A11A8 B80A838F */  lw         $v1, %gp_rel(TimeOfLastEvent__10CGameLogic)($gp)
     /* 1A132C 002A11AC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A1330 002A11B0 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1A1334 002A11B4 23808300 */  subu       $s0, $a0, $v1
@@ -912,7 +912,7 @@ glabel func_002A0500
     /* 1A1390 002A1210 AB006014 */  bnez       $v1, .L002A14C0
     /* 1A1394 002A1214 00000000 */   nop
     /* 1A1398 002A1218 080120A2 */  sb         $zero, 0x108($s1)
-    /* 1A139C 002A121C B40A80A3 */  sb         $zero, %gp_rel(D_0066BCA4)($gp)
+    /* 1A139C 002A121C B40A80A3 */  sb         $zero, %gp_rel(GameState__10CGameLogic)($gp)
     /* 1A13A0 002A1220 0000258E */  lw         $a1, 0x0($s1)
     /* 1A13A4 002A1224 A504A290 */  lbu        $v0, 0x4A5($a1)
     /* 1A13A8 002A1228 01004230 */  andi       $v0, $v0, 0x1
@@ -954,7 +954,7 @@ glabel func_002A0500
   .L002A12B0:
     /* 1A1430 002A12B0 D02E060C */  jal        ClearMessages__9CMessagesFUc
     /* 1A1434 002A12B4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1A1438 002A12B8 4082070C */  jal        func_001E0900
+    /* 1A1438 002A12B8 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A143C 002A12BC 00000000 */   nop
     /* 1A1440 002A12C0 A8A90B0C */  jal        func_002EA6A0
     /* 1A1444 002A12C4 00000000 */   nop
@@ -1020,7 +1020,7 @@ glabel func_002A0500
     /* 1A1528 002A13A8 00000000 */  nop
     /* 1A152C 002A13AC 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A1530 002A13B0 EC00A0E7 */   swc1      $f0, 0xEC($sp)
-    /* 1A1534 002A13B4 388E0A0C */  jal        func_002A38E0
+    /* 1A1534 002A13B4 388E0A0C */  jal        RestorePedsWeapons__10CGameLogicFP4CPed
     /* 1A1538 002A13B8 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A153C 002A13BC 00000000 */  nop
   .L002A13C0:
@@ -1076,7 +1076,7 @@ glabel func_002A0500
     /* 1A15F4 002A1474 00000000 */   nop
     /* 1A15F8 002A1478 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A15FC 002A147C 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 1A1600 002A1480 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
+    /* 1A1600 002A1480 940382A3 */  sb         $v0, %gp_rel(CountDownToCarsAtStart__8CCarCtrl)($gp)
     /* 1A1604 002A1484 D823090C */  jal        GetPad__4CPadFi
     /* 1A1608 002A1488 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A160C 002A148C 7000043C */  lui        $a0, %hi(TheCamera)
@@ -1260,7 +1260,7 @@ glabel func_002A0500
     /* 1A1880 002A1700 E440040C */  jal        Normalise__7CVectorFv
     /* 1A1884 002A1704 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 1A1888 002A1708 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1A188C 002A170C 00860A0C */  jal        func_002A1800
+    /* 1A188C 002A170C 00860A0C */  jal        StopPlayerMovingFromDirection__10CGameLogicFi7CVector
     /* 1A1890 002A1710 A000A527 */   addiu     $a1, $sp, 0xA0
     /* 1A1894 002A1714 A800A2C7 */  lwc1       $f2, 0xA8($sp)
     /* 1A1898 002A1718 01000424 */  addiu      $a0, $zero, 0x1
@@ -1278,7 +1278,7 @@ glabel func_002A0500
     /* 1A18C8 002A1748 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 1A18CC 002A174C A000A2E7 */  swc1       $f2, 0xA0($sp)
     /* 1A18D0 002A1750 A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* 1A18D4 002A1754 00860A0C */  jal        func_002A1800
+    /* 1A18D4 002A1754 00860A0C */  jal        StopPlayerMovingFromDirection__10CGameLogicFi7CVector
     /* 1A18D8 002A1758 A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* 1A18DC 002A175C 00000000 */  nop
   .L002A1760:

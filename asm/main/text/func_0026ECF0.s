@@ -121,14 +121,14 @@ glabel func_0026ECF0
     /* 16F014 0026EE94 8200013C */   lui       $at, %hi(D_008250CC)
     /* 16F018 0026EE98 04000424 */  addiu      $a0, $zero, 0x4
     /* 16F01C 0026EE9C CC502CC4 */  lwc1       $f12, %lo(D_008250CC)($at)
-    /* 16F020 0026EEA0 30C80A0C */  jal        func_002B20C0
+    /* 16F020 0026EEA0 30C80A0C */  jal        SetMaskVertices__9CSprite2dFiPff
     /* 16F024 0026EEA4 6000A527 */   addiu     $a1, $sp, 0x60
     /* 16F028 0026EEA8 8200113C */  lui        $s1, %hi(D_008250E0)
-    /* 16F02C 0026EEAC 7C00053C */  lui        $a1, %hi(D_007C33F0)
+    /* 16F02C 0026EEAC 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)
     /* 16F030 0026EEB0 E0503126 */  addiu      $s1, $s1, %lo(D_008250E0)
     /* 16F034 0026EEB4 05000424 */  addiu      $a0, $zero, 0x5
     /* 16F038 0026EEB8 0000228E */  lw         $v0, 0x0($s1)
-    /* 16F03C 0026EEBC F033A524 */  addiu      $a1, $a1, %lo(D_007C33F0)
+    /* 16F03C 0026EEBC F033A524 */  addiu      $a1, $a1, %lo(maVertices__9CSprite2d)
     /* 16F040 0026EEC0 09F84000 */  jalr       $v0
     /* 16F044 0026EEC4 04000624 */   addiu     $a2, $zero, 0x4
     /* 16F048 0026EEC8 2D800000 */  daddu      $s0, $zero, $zero
@@ -245,14 +245,14 @@ glabel func_0026ECF0
     /* 16F1EC 0026F06C 0700622A */  slti       $v0, $s3, 0x7
     /* 16F1F0 0026F070 C0FF4014 */  bnez       $v0, .L0026EF74
     /* 16F1F4 0026F074 00000000 */   nop
-    /* 16F1F8 0026F078 000C8CC7 */  lwc1       $f12, %gp_rel(D_0066BDF0)($gp)
+    /* 16F1F8 0026F078 000C8CC7 */  lwc1       $f12, %gp_rel(NearScreenZ__9CSprite2d)($gp)
     /* 16F1FC 0026F07C 08000424 */  addiu      $a0, $zero, 0x8
-    /* 16F200 0026F080 30C80A0C */  jal        func_002B20C0
+    /* 16F200 0026F080 30C80A0C */  jal        SetMaskVertices__9CSprite2dFiPff
     /* 16F204 0026F084 6000A527 */   addiu     $a1, $sp, 0x60
     /* 16F208 0026F088 0000228E */  lw         $v0, 0x0($s1)
-    /* 16F20C 0026F08C 7C00053C */  lui        $a1, %hi(D_007C33F0)
+    /* 16F20C 0026F08C 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)
     /* 16F210 0026F090 05000424 */  addiu      $a0, $zero, 0x5
-    /* 16F214 0026F094 F033A524 */  addiu      $a1, $a1, %lo(D_007C33F0)
+    /* 16F214 0026F094 F033A524 */  addiu      $a1, $a1, %lo(maVertices__9CSprite2d)
     /* 16F218 0026F098 09F84000 */  jalr       $v0
     /* 16F21C 0026F09C 08000624 */   addiu     $a2, $zero, 0x8
     /* 16F220 0026F0A0 01001026 */  addiu      $s0, $s0, 0x1

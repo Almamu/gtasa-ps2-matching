@@ -255,7 +255,7 @@ glabel func_0031E3A0
     /* 21E898 0031E718 CC0F838F */  lw         $v1, %gp_rel(GenPlane_Status__6CPlane)($gp)
     /* 21E89C 0031E71C 08006014 */  bnez       $v1, .L0031E740
     /* 21E8A0 0031E720 00000000 */   nop
-    /* 21E8A4 0031E724 808D0A0C */  jal        func_002A3600
+    /* 21E8A4 0031E724 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 21E8A8 0031E728 00000000 */   nop
     /* 21E8AC 0031E72C 04004010 */  beqz       $v0, .L0031E740
     /* 21E8B0 0031E730 01000424 */   addiu     $a0, $zero, 0x1

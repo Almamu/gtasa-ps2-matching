@@ -41,7 +41,7 @@ glabel func_00300D40
     /* 200F24 00300DA4 FAFF4014 */  bnez       $v0, .L00300D90
     /* 200F28 00300DA8 02001026 */   addiu     $s0, $s0, 0x2
     /* 200F2C 00300DAC 3000043C */  lui        $a0, %hi(TxdStoreFindCB__9CTxdStoreFPCc)
-    /* 200F30 00300DB0 8C180D0C */  jal        func_00346230
+    /* 200F30 00300DB0 8C180D0C */  jal        RwTextureSetFindCallBack__FPFPCc_P9RwTexture
     /* 200F34 00300DB4 80178424 */   addiu     $a0, $a0, %lo(TxdStoreFindCB__9CTxdStoreFPCc)
     /* 200F38 00300DB8 3000043C */  lui        $a0, %hi(func_00301770)
     /* 200F3C 00300DBC 7E180D0C */  jal        func_003461F8

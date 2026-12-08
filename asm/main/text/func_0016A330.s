@@ -70,7 +70,7 @@ glabel func_0016A330
   .L0016A404:
     /* 6A584 0016A404 2D206002 */  daddu      $a0, $s3, $zero
     /* 6A588 0016A408 2D300002 */  daddu      $a2, $s0, $zero
-    /* 6A58C 0016A40C 2C7E090C */  jal        func_0025F8B0
+    /* 6A58C 0016A40C 2C7E090C */  jal        CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc
     /* 6A590 0016A410 000000A2 */   sb        $zero, 0x0($s0)
     /* 6A594 0016A414 FF004230 */  andi       $v0, $v0, 0xFF
     /* 6A598 0016A418 03004014 */  bnez       $v0, .L0016A428

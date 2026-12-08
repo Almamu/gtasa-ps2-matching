@@ -1415,7 +1415,7 @@ glabel func_001FC470
     /* FDA10 001FD890 2D380000 */  daddu      $a3, $zero, $zero
     /* FDA14 001FD894 9000B6E7 */  swc1       $f22, 0x90($sp)
     /* FDA18 001FD898 9400B5E7 */  swc1       $f21, 0x94($sp)
-    /* FDA1C 001FD89C B484070C */  jal        func_001E12D0
+    /* FDA1C 001FD89C B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* FDA20 001FD8A0 9800B4E7 */   swc1      $f20, 0x98($sp)
     /* FDA24 001FD8A4 0A004010 */  beqz       $v0, .L001FD8D0
     /* FDA28 001FD8A8 00000000 */   nop
@@ -1986,7 +1986,7 @@ glabel func_001FC470
     /* FE23C 001FE0BC BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
     /* FE240 001FE0C0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FE244 001FE0C4 B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
-    /* FE248 001FE0C8 2C2E060C */  jal        func_0018B8B0
+    /* FE248 001FE0C8 2C2E060C */  jal        AddMessageJumpQ__9CMessagesFPcUiUsb
     /* FE24C 001FE0CC 2B380200 */   sltu      $a3, $zero, $v0
   .L001FE0D0:
     /* FE250 001FE0D0 01000224 */  addiu      $v0, $zero, 0x1

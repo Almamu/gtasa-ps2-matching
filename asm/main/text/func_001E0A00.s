@@ -565,7 +565,7 @@ glabel JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* E13FC 001E127C 8C01A297 */  lhu        $v0, 0x18C($sp)
     /* E1400 001E1280 9C0302A6 */  sh         $v0, 0x39C($s0)
     /* E1404 001E1284 8E01A297 */  lhu        $v0, 0x18E($sp)
-    /* E1408 001E1288 0C85070C */  jal        func_001E1430
+    /* E1408 001E1288 0C85070C */  jal        FindLinksToGoWithTheseNodes__8CCarCtrlFP8CVehicle
     /* E140C 001E128C 9E0302A6 */   sh        $v0, 0x39E($s0)
     /* E1410 001E1290 BF0300A2 */  sb         $zero, 0x3BF($s0)
     /* E1414 001E1294 04000010 */  b          .L001E12A8

@@ -30,7 +30,7 @@ glabel func_004FF320
   .L004FF360:
     /* 3FF4E0 004FF360 04004050 */  beql       $v0, $zero, .L004FF374
     /* 3FF4E4 004FF364 1000B07B */   lq        $s0, 0x10($sp)
-    /* 3FF4E8 004FF368 AE030F0C */  jal        func_003C0EB8
+    /* 3FF4E8 004FF368 AE030F0C */  jal        RtAnimAnimationDestroy
     /* 3FF4EC 004FF36C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3FF4F0 004FF370 1000B07B */  lq         $s0, 0x10($sp)
   .L004FF374:

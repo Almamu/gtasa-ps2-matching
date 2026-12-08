@@ -178,7 +178,7 @@ glabel func_001DEDF0
     /* DF1C0 001DF040 2D204002 */  daddu      $a0, $s2, $zero
     /* DF1C4 001DF044 06A30046 */  mov.s      $f12, $f20
     /* DF1C8 001DF048 2D280000 */  daddu      $a1, $zero, $zero
-    /* DF1CC 001DF04C 4075070C */  jal        func_001DD500
+    /* DF1CC 001DF04C 4075070C */  jal        FlyAIHeliInCertainDirection__8CCarCtrlFP5CHeliffb
     /* DF1D0 001DF050 46AB0046 */   mov.s     $f13, $f21
     /* DF1D4 001DF054 D88F090C */  jal        FindPlayerEntity__Fi
     /* DF1D8 001DF058 FFFF0424 */   addiu     $a0, $zero, -0x1

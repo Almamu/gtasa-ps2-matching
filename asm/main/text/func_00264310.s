@@ -10,7 +10,7 @@
 nonmatching func_00264310, 0x1C0
 
 glabel func_00264310
-    /* 164490 00264310 98038293 */  lbu        $v0, %gp_rel(D_0066B588)($gp)
+    /* 164490 00264310 98038293 */  lbu        $v0, %gp_rel(bCarsGeneratedAroundCamera__8CCarCtrl)($gp)
     /* 164494 00264314 0C004010 */  beqz       $v0, .L00264348
     /* 164498 00264318 F0FFBD27 */   addiu     $sp, $sp, -0x10
     /* 16449C 0026431C 7000013C */  lui        $at, %hi(D_006FE644)

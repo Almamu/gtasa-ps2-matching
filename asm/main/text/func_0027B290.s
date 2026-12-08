@@ -16,7 +16,7 @@ glabel func_0027B290
     /* 17B41C 0027B29C 00000000 */   nop
     /* 17B420 0027B2A0 4D004010 */  beqz       $v0, .L0027B3D8
     /* 17B424 0027B2A4 00000000 */   nop
-    /* 17B428 0027B2A8 24168393 */  lbu        $v1, %gp_rel(D_0066C814)($gp)
+    /* 17B428 0027B2A8 24168393 */  lbu        $v1, %gp_rel(m_bNightVision__12CPostEffects)($gp)
     /* 17B42C 0027B2AC 22006010 */  beqz       $v1, .L0027B338
     /* 17B430 0027B2B0 7000013C */   lui       $at, %hi(D_007068FC)
     /* 17B434 0027B2B4 CC3E033C */  lui        $v1, (0x3ECCCCCD >> 16)
@@ -53,7 +53,7 @@ glabel func_0027B290
     /* 17B4B0 0027B330 E26820A4 */  sh         $zero, %lo(D_007068E2)($at)
     /* 17B4B4 0027B334 00000000 */  nop
   .L0027B338:
-    /* 17B4B8 0027B338 2C168393 */  lbu        $v1, %gp_rel(D_0066C81C)($gp)
+    /* 17B4B8 0027B338 2C168393 */  lbu        $v1, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
     /* 17B4BC 0027B33C 26006010 */  beqz       $v1, .L0027B3D8
     /* 17B4C0 0027B340 7000013C */   lui       $at, %hi(D_007068FC)
     /* 17B4C4 0027B344 803F043C */  lui        $a0, (0x3F800000 >> 16)

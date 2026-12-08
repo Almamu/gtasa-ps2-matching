@@ -282,8 +282,8 @@ glabel func_0088F530
     /* 1FA0 0088F920 3C0022AE */  sw         $v0, 0x3C($s1)
     /* 1FA4 0088F924 00000000 */  nop
   .L0088F928:
-    /* 1FA8 0088F928 6900043C */  lui        $a0, %hi(D_0068ACF0)
-    /* 1FAC 0088F92C F0AC8424 */  addiu      $a0, $a0, %lo(D_0068ACF0)
+    /* 1FA8 0088F928 6900043C */  lui        $a0, %hi(mod_HandlingManager)
+    /* 1FAC 0088F92C F0AC8424 */  addiu      $a0, $a0, %lo(mod_HandlingManager)
     /* 1FB0 0088F930 2098050C */  jal        GetHandlingId__16cHandlingDataMgrFPCc
     /* 1FB4 0088F934 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 1FB8 0088F938 4A0022A6 */  sh         $v0, 0x4A($s1)

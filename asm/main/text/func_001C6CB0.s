@@ -266,7 +266,7 @@ glabel func_001C6CB0
     /* C71B8 001C7038 46AB0046 */  mov.s      $f13, $f21
     /* C71BC 001C703C 86B30046 */  mov.s      $f14, $f22
     /* C71C0 001C7040 C6A30046 */  mov.s      $f15, $f20
-    /* C71C4 001C7044 A020070C */  jal        func_001C8280
+    /* C71C4 001C7044 A020070C */  jal        SlowCarDownForCarsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C71C8 001C7048 020C0046 */   mul.s     $f16, $f1, $f0
     /* C71CC 001C704C 00000000 */  nop
   .L001C7050:

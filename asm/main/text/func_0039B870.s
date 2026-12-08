@@ -56,7 +56,7 @@ glabel func_0039B870
     /* 29BA90 0039B910 00000000 */   nop
     /* 29BA94 0039B914 00000000 */  nop
   .L0039B918:
-    /* 29BA98 0039B918 4CEE090C */  jal        func_0027B930
+    /* 29BA98 0039B918 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 29BA9C 0039B91C 00000000 */   nop
     /* 29BAA0 0039B920 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 29BAA4 0039B924 00000000 */   nop

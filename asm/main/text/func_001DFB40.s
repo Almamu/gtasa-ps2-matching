@@ -96,7 +96,7 @@ glabel func_001DFB40
     /* DFDDC 001DFC5C 2D200002 */  daddu      $a0, $s0, $zero
     /* DFDE0 001DFC60 01000524 */  addiu      $a1, $zero, 0x1
     /* DFDE4 001DFC64 06030046 */  mov.s      $f12, $f0
-    /* DFDE8 001DFC68 4075070C */  jal        func_001DD500
+    /* DFDE8 001DFC68 4075070C */  jal        FlyAIHeliInCertainDirection__8CCarCtrlFP5CHeliffb
     /* DFDEC 001DFC6C 46A30046 */   mov.s     $f13, $f20
     /* DFDF0 001DFC70 2041033C */  lui        $v1, (0x41200000 >> 16)
     /* DFDF4 001DFC74 00008344 */  mtc1       $v1, $f0

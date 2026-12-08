@@ -248,7 +248,7 @@ glabel ProcessDummyHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479F0C 00579D8C D4D98DC7 */  lwc1       $f13, %gp_rel(D_00668BC4)($gp)
     /* 479F10 00579D90 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 479F14 00579D94 00008244 */  mtc1       $v0, $f0
-    /* 479F18 00579D98 4865150C */  jal        func_00559520
+    /* 479F18 00579D98 4865150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFff
     /* 479F1C 00579D9C 02030D46 */   mul.s     $f12, $f0, $f13
     /* 479F20 00579DA0 D0D981C7 */  lwc1       $f1, %gp_rel(D_00668BC0)($gp)
     /* 479F24 00579DA4 00080046 */  add.s      $f0, $f1, $f0

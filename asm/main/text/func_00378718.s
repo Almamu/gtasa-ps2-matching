@@ -334,7 +334,7 @@ glabel RpClumpStreamRead
     /* 278D40 00378BC0 01003126 */  addiu      $s1, $s1, 0x1
     /* 278D44 00378BC4 80100200 */  sll        $v0, $v0, 2
     /* 278D48 00378BC8 21104300 */  addu       $v0, $v0, $v1
-    /* 278D4C 00378BCC E21A0D0C */  jal        func_00346B88
+    /* 278D4C 00378BCC E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 278D50 00378BD0 0000458C */   lw        $a1, 0x0($v0)
     /* 278D54 00378BD4 58C9838F */  lw         $v1, %gp_rel(D_00667B48)($gp)
     /* 278D58 00378BD8 1000628E */  lw         $v0, 0x10($s3)
@@ -431,7 +431,7 @@ glabel RpClumpStreamRead
     /* 278EA0 00378D20 01003126 */  addiu      $s1, $s1, 0x1
     /* 278EA4 00378D24 80100200 */  sll        $v0, $v0, 2
     /* 278EA8 00378D28 21104300 */  addu       $v0, $v0, $v1
-    /* 278EAC 00378D2C E21A0D0C */  jal        func_00346B88
+    /* 278EAC 00378D2C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 278EB0 00378D30 0000458C */   lw        $a1, 0x0($v0)
     /* 278EB4 00378D34 54C9838F */  lw         $v1, %gp_rel(D_00667B44)($gp)
     /* 278EB8 00378D38 1800628E */  lw         $v0, 0x18($s3)

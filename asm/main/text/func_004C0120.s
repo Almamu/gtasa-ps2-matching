@@ -92,5 +92,5 @@ glabel func_004C0120
     /* 3C03C4 004C0244 00008344 */  mtc1       $v1, $f0
   .L004C0248:
     /* 3C03C8 004C0248 0800E003 */  jr         $ra
-    /* 3C03CC 004C024C 701480E7 */   swc1      $f0, %gp_rel(D_0066C660)($gp)
+    /* 3C03CC 004C024C 701480E7 */   swc1      $f0, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
 endlabel func_004C0120

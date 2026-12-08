@@ -631,15 +631,15 @@ glabel func_002ABBF0
     /* 1AC6F4 002AC574 E4A20A0C */  jal        func_002A8B90
     /* 1AC6F8 002AC578 6000A427 */   addiu     $a0, $sp, 0x60
     /* 1AC6FC 002AC57C C8068693 */  lbu        $a2, %gp_rel(CurrentDay__6CClock)($gp)
-    /* 1AC700 002AC580 7000043C */  lui        $a0, %hi(D_006FF700)
-    /* 1AC704 002AC584 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
+    /* 1AC700 002AC580 7000043C */  lui        $a0, %hi(gString)
+    /* 1AC704 002AC584 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1AC708 002AC588 0444150C */  jal        sprintf
     /* 1AC70C 002AC58C B8BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666EA8)
     /* 1AC710 002AC590 6A00043C */  lui        $a0, %hi(TheText)
-    /* 1AC714 002AC594 7000053C */  lui        $a1, %hi(D_006FF700)
+    /* 1AC714 002AC594 7000053C */  lui        $a1, %hi(gString)
     /* 1AC718 002AC598 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1AC71C 002AC59C 643B060C */  jal        Get__5CTextFPCc
-    /* 1AC720 002AC5A0 00F7A524 */   addiu     $a1, $a1, %lo(D_006FF700)
+    /* 1AC720 002AC5A0 00F7A524 */   addiu     $a1, $a1, %lo(gString)
     /* 1AC724 002AC5A4 00009144 */  mtc1       $s1, $f0
     /* 1AC728 002AC5A8 4843033C */  lui        $v1, (0x43480000 >> 16)
     /* 1AC72C 002AC5AC 00608344 */  mtc1       $v1, $f12

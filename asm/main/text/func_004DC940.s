@@ -64,14 +64,14 @@ glabel LoadIpls__9CIplStoreF7CVectorb
     /* 3DCB8C 004DCA0C 6400A0E7 */  swc1       $f0, 0x64($sp)
   .L004DCA10:
     /* 3DCB90 004DCA10 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 3DCB94 004DCA14 0872130C */  jal        func_004DC820
+    /* 3DCB94 004DCA14 0872130C */  jal        SetIplsRequired__9CIplStoreFRC7CVectori
     /* 3DCB98 004DCA18 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3DCB9C 004DCA1C B8148393 */  lbu        $v1, %gp_rel(D_0066C6A8)($gp)
     /* 3DCBA0 004DCA20 05006010 */  beqz       $v1, .L004DCA38
     /* 3DCBA4 004DCA24 00000000 */   nop
     /* 3DCBA8 004DCA28 7807858F */  lw         $a1, %gp_rel(currArea__5CGame)($gp)
     /* 3DCBAC 004DCA2C 8600043C */  lui        $a0, %hi(D_008584F8)
-    /* 3DCBB0 004DCA30 0872130C */  jal        func_004DC820
+    /* 3DCBB0 004DCA30 0872130C */  jal        SetIplsRequired__9CIplStoreFRC7CVectori
     /* 3DCBB4 004DCA34 F8848424 */   addiu     $a0, $a0, %lo(D_008584F8)
   .L004DCA38:
     /* 3DCBB8 004DCA38 6F00113C */  lui        $s1, %hi(D_006F4BC0)
@@ -149,14 +149,14 @@ glabel LoadIpls__9CIplStoreF7CVectorb
     /* 3DCCC8 004DCB48 04004224 */  addiu      $v0, $v0, 0x4
     /* 3DCCCC 004DCB4C 00000000 */  nop
   .L004DCB50:
-    /* 3DCCD0 004DCB50 4E00063C */  lui        $a2, %hi(func_004DC760)
+    /* 3DCCD0 004DCB50 4E00063C */  lui        $a2, %hi(SetIfIplIsRequiredReducedBB__FRC9CVector2DPv)
     /* 3DCCD4 004DCB54 000040C4 */  lwc1       $f0, 0x0($v0)
-    /* 3DCCD8 004DCB58 B414848F */  lw         $a0, %gp_rel(D_0066C6A4)($gp)
+    /* 3DCCD8 004DCB58 B414848F */  lw         $a0, %gp_rel(ms_pQuadTree__9CIplStore)($gp)
     /* 3DCCDC 004DCB5C 4800A527 */  addiu      $a1, $sp, 0x48
-    /* 3DCCE0 004DCB60 60C7C624 */  addiu      $a2, $a2, %lo(func_004DC760)
+    /* 3DCCE0 004DCB60 60C7C624 */  addiu      $a2, $a2, %lo(SetIfIplIsRequiredReducedBB__FRC9CVector2DPv)
     /* 3DCCE4 004DCB64 4800A0E7 */  swc1       $f0, 0x48($sp)
     /* 3DCCE8 004DCB68 040040C4 */  lwc1       $f0, 0x4($v0)
-    /* 3DCCEC 004DCB6C C469130C */  jal        func_004DA710
+    /* 3DCCEC 004DCB6C C469130C */  jal        ForAllMatching__13CQuadTreeNodeFRC9CVector2DPFRC9CVector2DPv_v
     /* 3DCCF0 004DCB70 4C00A0E7 */   swc1      $f0, 0x4C($sp)
     /* 3DCCF4 004DCB74 00000000 */  nop
   .L004DCB78:
@@ -170,7 +170,7 @@ glabel LoadIpls__9CIplStoreF7CVectorb
     /* 3DCD10 004DCB90 01001124 */   addiu     $s1, $zero, 0x1
     /* 3DCD14 004DCB94 00000000 */  nop
   .L004DCB98:
-    /* 3DCD18 004DCB98 B014848F */  lw         $a0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DCD18 004DCB98 B014848F */  lw         $a0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DCD1C 004DCB9C 0400838C */  lw         $v1, 0x4($a0)
     /* 3DCD20 004DCBA0 21187100 */  addu       $v1, $v1, $s1
     /* 3DCD24 004DCBA4 00006390 */  lbu        $v1, 0x0($v1)
@@ -192,7 +192,7 @@ glabel LoadIpls__9CIplStoreF7CVectorb
   .L004DCBE0:
     /* 3DCD60 004DCBE0 2B006010 */  beqz       $v1, .L004DCC90
     /* 3DCD64 004DCBE4 00000000 */   nop
-    /* 3DCD68 004DCBE8 B014848F */  lw         $a0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DCD68 004DCBE8 B014848F */  lw         $a0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DCD6C 004DCBEC 0400838C */  lw         $v1, 0x4($a0)
     /* 3DCD70 004DCBF0 21187100 */  addu       $v1, $v1, $s1
     /* 3DCD74 004DCBF4 00006390 */  lbu        $v1, 0x0($v1)

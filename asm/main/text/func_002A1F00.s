@@ -153,7 +153,7 @@ glabel func_002A1F00
     /* 1A2298 002A2118 0C00438C */  lw         $v1, 0xC($v0)
     /* 1A229C 002A211C 240523AE */  sw         $v1, 0x524($s1)
     /* 1A22A0 002A2120 1000428C */  lw         $v0, 0x10($v0)
-    /* 1A22A4 002A2124 4082070C */  jal        func_001E0900
+    /* 1A22A4 002A2124 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A22A8 002A2128 280522AE */   sw        $v0, 0x528($s1)
     /* 1A22AC 002A212C 5000A3C7 */  lwc1       $f3, 0x50($sp)
     /* 1A22B0 002A2130 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -240,7 +240,7 @@ glabel func_002A1F00
     /* 1A23EC 002A226C 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A23F0 002A2270 A0EB090C */  jal        StopExtraColour__10CTimeCycleFb
     /* 1A23F4 002A2274 741680A3 */   sb        $zero, %gp_rel(D_0066C864)($gp)
-    /* 1A23F8 002A2278 804C140C */  jal        func_00513200
+    /* 1A23F8 002A2278 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
     /* 1A23FC 002A227C 00000000 */   nop
     /* 1A2400 002A2280 B804228E */  lw         $v0, 0x4B8($s1)
     /* 1A2404 002A2284 0400448C */  lw         $a0, 0x4($v0)

@@ -1015,12 +1015,12 @@ glabel func_0031AA20
     /* 21BA58 0031B8D8 2A106200 */  slt        $v0, $v1, $v0
     /* 21BA5C 0031B8DC 21004014 */  bnez       $v0, .L0031B964
     /* 21BA60 0031B8E0 7B00013C */   lui       $at, %hi(D_007A8F24)
-    /* 21BA64 0031B8E4 6900043C */  lui        $a0, %hi(D_0068ACF0)
+    /* 21BA64 0031B8E4 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* 21BA68 0031B8E8 248F228C */  lw         $v0, %lo(D_007A8F24)($at)
     /* 21BA6C 0031B8EC 9003118E */  lw         $s1, 0x390($s0)
     /* 21BA70 0031B8F0 4A004590 */  lbu        $a1, 0x4A($v0)
     /* 21BA74 0031B8F4 3899050C */  jal        GetFlyingPointer__16cHandlingDataMgrFUc
-    /* 21BA78 0031B8F8 F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
+    /* 21BA78 0031B8F8 F0AC8424 */   addiu     $a0, $a0, %lo(mod_HandlingManager)
     /* 21BA7C 0031B8FC 900302AE */  sw         $v0, 0x390($s0)
     /* 21BA80 0031B900 00008044 */  mtc1       $zero, $f0
     /* 21BA84 0031B904 FC0901C6 */  lwc1       $f1, 0x9FC($s0)

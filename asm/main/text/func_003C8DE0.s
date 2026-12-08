@@ -13,7 +13,7 @@ glabel func_003C8DE0
     /* 2C8F60 003C8DE0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2C8F64 003C8DE4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2C8F68 003C8DE8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2C8F6C 003C8DEC 90680E0C */  jal        func_0039A240
+    /* 2C8F6C 003C8DEC 90680E0C */  jal        RpMatFXMaterialGetEffects__FPC10RpMaterial
     /* 2C8F70 003C8DF0 2D808000 */   daddu     $s0, $a0, $zero
     /* 2C8F74 003C8DF4 02000324 */  addiu      $v1, $zero, 0x2
     /* 2C8F78 003C8DF8 1F004314 */  bne        $v0, $v1, .L003C8E78

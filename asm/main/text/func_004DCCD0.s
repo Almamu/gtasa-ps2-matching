@@ -36,14 +36,14 @@ glabel func_004DCCD0
     /* 3DCEA4 004DCD24 58008314 */  bne        $a0, $v1, .L004DCE88
     /* 3DCEA8 004DCD28 00000000 */   nop
     /* 3DCEAC 004DCD2C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3DCEB0 004DCD30 0872130C */  jal        func_004DC820
+    /* 3DCEB0 004DCD30 0872130C */  jal        SetIplsRequired__9CIplStoreFRC7CVectori
     /* 3DCEB4 004DCD34 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3DCEB8 004DCD38 7C00103C */  lui        $s0, %hi(D_007C3D7C)
     /* 3DCEBC 004DCD3C 01001324 */  addiu      $s3, $zero, 0x1
     /* 3DCEC0 004DCD40 34001124 */  addiu      $s1, $zero, 0x34
     /* 3DCEC4 004DCD44 7C3D1026 */  addiu      $s0, $s0, %lo(D_007C3D7C)
   .L004DCD48:
-    /* 3DCEC8 004DCD48 B014848F */  lw         $a0, %gp_rel(D_0066C6A0)($gp)
+    /* 3DCEC8 004DCD48 B014848F */  lw         $a0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DCECC 004DCD4C 0400838C */  lw         $v1, 0x4($a0)
     /* 3DCED0 004DCD50 21187300 */  addu       $v1, $v1, $s3
     /* 3DCED4 004DCD54 00006390 */  lbu        $v1, 0x0($v1)

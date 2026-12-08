@@ -166,7 +166,7 @@ void CSimpleVariablesSaveStructure::Construct()
     m_frenchGame = CLocalisation::frenchGame;
     m_nastyGame = CLocalisation::nastyGame;
 
-    GetLocalTime(&m_SaveTime);
+    // (the PC's GetLocalTime(&m_SaveTime) is gone: the PS2 has no Win32 clock)
 
     m_waypoint_blip = FrontEndMenuManager.m_field2c;
     m_bHasDisplayedPlayerQuitEnterCarHelpText = CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;

@@ -651,10 +651,10 @@ glabel func_00890DA0
     /* 3D78 008916F8 BC1A848F */  lw         $a0, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3D7C 008916FC 14008018 */  blez       $a0, .L00891750
     /* 3D80 00891700 FFFF1124 */   addiu     $s1, $zero, -0x1
-    /* 3D84 00891704 E874130C */  jal        func_004DD3A0
+    /* 3D84 00891704 E874130C */  jal        GetNewIplEntityIndexArray__9CIplStoreFi
     /* 3D88 00891708 00000000 */   nop
     /* 3D8C 0089170C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3D90 00891710 FC74130C */  jal        func_004DD3F0
+    /* 3D90 00891710 FC74130C */  jal        GetIplEntityIndexArray__9CIplStoreFi
     /* 3D94 00891714 2D202002 */   daddu     $a0, $s1, $zero
     /* 3D98 00891718 BC1A848F */  lw         $a0, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3D9C 0089171C 2A080400 */  slt        $at, $zero, $a0
@@ -681,7 +681,7 @@ glabel func_00890DA0
     /* 3DE8 00891768 2D282002 */   daddu     $a1, $s1, $zero
     /* 3DEC 0089176C 104A220C */  jal        func_00892840
     /* 3DF0 00891770 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3DF4 00891774 4071130C */  jal        func_004DC500
+    /* 3DF4 00891774 4071130C */  jal        RemoveRelatedIpls__9CIplStoreFi
     /* 3DF8 00891778 2D202002 */   daddu     $a0, $s1, $zero
     /* 3DFC 0089177C 8000BFDF */  ld         $ra, 0x80($sp)
     /* 3E00 00891780 7000B37B */  lq         $s3, 0x70($sp)

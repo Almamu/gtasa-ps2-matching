@@ -17,7 +17,7 @@ glabel func_002644D0
     /* 164660 002644E0 2D808000 */   daddu     $s0, $a0, $zero
     /* 164664 002644E4 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
   .L002644E8:
-    /* 164668 002644E8 98038293 */  lbu        $v0, %gp_rel(D_0066B588)($gp)
+    /* 164668 002644E8 98038293 */  lbu        $v0, %gp_rel(bCarsGeneratedAroundCamera__8CCarCtrl)($gp)
     /* 16466C 002644EC 0A004010 */  beqz       $v0, .L00264518
     /* 164670 002644F0 7000013C */   lui       $at, %hi(D_006FE644)
     /* 164674 002644F4 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

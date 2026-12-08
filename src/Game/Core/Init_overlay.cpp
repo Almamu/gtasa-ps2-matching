@@ -232,18 +232,7 @@ void ValidateVersion()
         ;
 }
 
-// PC only: InitialiseRenderWare chains this in front of the callback RenderWare had
-static rwD3D9DeviceRestoreCallBack savedD3DDeviceRestoreCallback;
-
-static void D3DDeviceRestoreCallback()
-{
-    if (savedD3DDeviceRestoreCallback)
-        savedD3DDeviceRestoreCallback();
-
-    if (g_realTimeShadowMan.m_initialised)
-        g_realTimeShadowMan.m_needReinit = true;
-    CMirrors::d3dRestored = true;
-}
+// (the PC's D3DDeviceRestoreCallback, chained to RenderWare's Direct3D device restore, is gone: Direct3D only)
 
 bool CGame::InitialiseRenderWare()
 {
@@ -293,9 +282,6 @@ bool CGame::InitialiseRenderWare()
 
     m_pWorkingMatrix1 = RwMatrixCreate();
     m_pWorkingMatrix2 = RwMatrixCreate();
-
-    savedD3DDeviceRestoreCallback = _rwD3D9DeviceGetRestoreCallback();
-    _rwD3D9DeviceSetRestoreCallback(D3DDeviceRestoreCallback);
 
     return true;
 }

@@ -54,7 +54,7 @@ glabel func_0037F420
     /* 27F638 0037F4B8 0400828E */  lw         $v0, 0x4($s4)
     /* 27F63C 0037F4BC 0800858E */  lw         $a1, 0x8($s4)
     /* 27F640 0037F4C0 2004A48F */  lw         $a0, 0x420($sp)
-    /* 27F644 0037F4C4 8EFC0D0C */  jal        func_0037F238
+    /* 27F644 0037F4C4 8EFC0D0C */  jal        _rpMaterialListFindMaterialIndex
     /* 27F648 0037F4C8 1000A2AF */   sw        $v0, 0x10($sp)
     /* 27F64C 0037F4CC 02004104 */  bgez       $v0, .L0037F4D8
     /* 27F650 0037F4D0 1400A2AF */   sw        $v0, 0x14($sp)

@@ -297,7 +297,7 @@ glabel func_001C95B0
     /* C9B44 001C99C4 46AB0046 */  mov.s      $f13, $f21
     /* C9B48 001C99C8 C800A827 */  addiu      $t0, $sp, 0xC8
     /* C9B4C 001C99CC 86B30046 */  mov.s      $f14, $f22
-    /* C9B50 001C99D0 7C27070C */  jal        func_001C9DF0
+    /* C9B50 001C99D0 7C27070C */  jal        WeaveThroughCarsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
     /* C9B54 001C99D4 C6A30046 */   mov.s     $f15, $f20
     /* C9B58 001C99D8 C1034382 */  lb         $v1, 0x3C1($s2)
     /* C9B5C 001C99DC 06000224 */  addiu      $v0, $zero, 0x6
@@ -310,7 +310,7 @@ glabel func_001C95B0
     /* C9B78 001C99F8 C800A827 */  addiu      $t0, $sp, 0xC8
     /* C9B7C 001C99FC 46AB0046 */  mov.s      $f13, $f21
     /* C9B80 001C9A00 86B30046 */  mov.s      $f14, $f22
-    /* C9B84 001C9A04 D42B070C */  jal        func_001CAF50
+    /* C9B84 001C9A04 D42B070C */  jal        WeaveThroughPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
     /* C9B88 001C9A08 C6A30046 */   mov.s     $f15, $f20
     /* C9B8C 001C9A0C 00000000 */  nop
   .L001C9A10:
@@ -321,7 +321,7 @@ glabel func_001C95B0
     /* C9BA0 001C9A20 C800A727 */  addiu      $a3, $sp, 0xC8
     /* C9BA4 001C9A24 46AB0046 */  mov.s      $f13, $f21
     /* C9BA8 001C9A28 86B30046 */  mov.s      $f14, $f22
-    /* C9BAC 001C9A2C 502D070C */  jal        func_001CB540
+    /* C9BAC 001C9A2C 502D070C */  jal        WeaveThroughObjectsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPfPf
     /* C9BB0 001C9A30 C6A30046 */   mov.s     $f15, $f20
     /* C9BB4 001C9A34 2D206002 */  daddu      $a0, $s3, $zero
     /* C9BB8 001C9A38 2D284002 */  daddu      $a1, $s2, $zero
@@ -331,7 +331,7 @@ glabel func_001C95B0
     /* C9BC8 001C9A48 C800A827 */  addiu      $t0, $sp, 0xC8
     /* C9BCC 001C9A4C 46AB0046 */  mov.s      $f13, $f21
     /* C9BD0 001C9A50 86B30046 */  mov.s      $f14, $f22
-    /* C9BD4 001C9A54 7C27070C */  jal        func_001C9DF0
+    /* C9BD4 001C9A54 7C27070C */  jal        WeaveThroughCarsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
     /* C9BD8 001C9A58 C6A30046 */   mov.s     $f15, $f20
     /* C9BDC 001C9A5C 0100B526 */  addiu      $s5, $s5, 0x1
   .L001C9A60:

@@ -339,12 +339,12 @@ glabel func_0026DEF0
     /* 16E53C 0026E3BC 16002014 */  bnez       $at, .L0026E418
     /* 16E540 0026E3C0 00000000 */   nop
     /* 16E544 0026E3C4 8200013C */  lui        $at, %hi(D_008250E0)
-    /* 16E548 0026E3C8 7C00053C */  lui        $a1, %hi(D_007C33F0)
+    /* 16E548 0026E3C8 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)
     /* 16E54C 0026E3CC E050228C */  lw         $v0, %lo(D_008250E0)($at)
     /* 16E550 0026E3D0 2D304002 */  daddu      $a2, $s2, $zero
     /* 16E554 0026E3D4 05000424 */  addiu      $a0, $zero, 0x5
     /* 16E558 0026E3D8 09F84000 */  jalr       $v0
-    /* 16E55C 0026E3DC F033A524 */   addiu     $a1, $a1, %lo(D_007C33F0)
+    /* 16E55C 0026E3DC F033A524 */   addiu     $a1, $a1, %lo(maVertices__9CSprite2d)
     /* 16E560 0026E3E0 0E000010 */  b          .L0026E41C
     /* 16E564 0026E3E4 5000BFDF */   ld        $ra, 0x50($sp)
     /* 16E568 0026E3E8 680880C7 */  lwc1       $f0, %gp_rel(m_radarRange__6CRadar)($gp)

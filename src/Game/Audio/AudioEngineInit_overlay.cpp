@@ -271,11 +271,7 @@ void CAEAudioUtility::StaticInitialise()
         m_sfLogLookup[1][1] = CMaths::Log10(fRatio);
     }
 
-    // PC times the audio with the performance counter
-    if (!QueryPerformanceFrequency(&Frequency))
-        GetLastError();
-    StartTimeInMilliseconds = 0;
-    StartTimeInMilliseconds = GetCurrentTimeInMilliseconds();
+    // (the PC's performance counter timing for its streaming threads is gone: the PS2 has none)
 }
 
 void CAEPedAudioEntity::StaticInitialise()

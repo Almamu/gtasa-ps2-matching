@@ -221,7 +221,7 @@ glabel func_001C5D80
     /* C620C 001C608C 5800A0E7 */   swc1      $f0, 0x58($sp)
     /* C6210 001C6090 1F004014 */  bnez       $v0, .L001C6110
     /* C6214 001C6094 2D200002 */   daddu     $a0, $s0, $zero
-    /* C6218 001C6098 1C82070C */  jal        func_001E0870
+    /* C6218 001C6098 1C82070C */  jal        IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
     /* C621C 001C609C 00000000 */   nop
     /* C6220 001C60A0 03004010 */  beqz       $v0, .L001C60B0
     /* C6224 001C60A4 0A000324 */   addiu     $v1, $zero, 0xA
@@ -322,7 +322,7 @@ glabel func_001C5D80
     /* C637C 001C61FC 01000524 */   addiu     $a1, $zero, 0x1
   .L001C6200:
     /* C6380 001C6200 6000043C */  lui        $a0, %hi(D_005F91F0)
-    /* C6384 001C6204 5C19070C */  jal        func_001C6570
+    /* C6384 001C6204 5C19070C */  jal        DebugLog__6CDebugFPCce
     /* C6388 001C6208 F0918424 */   addiu     $a0, $a0, %lo(D_005F91F0)
     /* C638C 001C620C D0000010 */  b          .L001C6550
     /* C6390 001C6210 00000000 */   nop
@@ -403,7 +403,7 @@ glabel func_001C5D80
     /* C64AC 001C632C 36080046 */  c.le.s     $f1, $f0
     /* C64B0 001C6330 33000145 */  bc1t       .L001C6400
     /* C64B4 001C6334 2D200002 */   daddu     $a0, $s0, $zero
-    /* C64B8 001C6338 1C82070C */  jal        func_001E0870
+    /* C64B8 001C6338 1C82070C */  jal        IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
     /* C64BC 001C633C 00000000 */   nop
     /* C64C0 001C6340 2F004014 */  bnez       $v0, .L001C6400
     /* C64C4 001C6344 00000000 */   nop

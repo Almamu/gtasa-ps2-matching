@@ -19,7 +19,7 @@ glabel func_00592840
     /* 4929D8 00592858 B4198393 */  lbu        $v1, %gp_rel(D_0066CBA4)($gp)
     /* 4929DC 0059285C 0A006010 */  beqz       $v1, .L00592888
     /* 4929E0 00592860 01000424 */   addiu     $a0, $zero, 0x1
-    /* 4929E4 00592864 C04C160C */  jal        func_00593300
+    /* 4929E4 00592864 C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 4929E8 00592868 B41980A3 */   sb        $zero, %gp_rel(D_0066CBA4)($gp)
     /* 4929EC 0059286C D41982C7 */  lwc1       $f2, %gp_rel(D_0066CBC4)($gp)
     /* 4929F0 00592870 B4DB848F */  lw         $a0, %gp_rel(D_00668DA4)($gp)

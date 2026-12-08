@@ -19,7 +19,7 @@ glabel func_00322F30
     /* 2230C8 00322F48 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 2230CC 00322F4C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2230D0 00322F50 01000424 */  addiu      $a0, $zero, 0x1
-    /* 2230D4 00322F54 F80F84A3 */  sb         $a0, %gp_rel(D_0066C1E8)($gp)
+    /* 2230D4 00322F54 F80F84A3 */  sb         $a0, %gp_rel(bCreditsGoing__8CCredits)($gp)
     /* 2230D8 00322F58 FC0F83AF */  sw         $v1, %gp_rel(D_0066C1EC)($gp)
     /* 2230DC 00322F5C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 2230E0 00322F60 0800E003 */  jr         $ra

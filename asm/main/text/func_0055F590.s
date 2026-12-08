@@ -60,7 +60,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F7C0 0055F640 43010010 */  b          .L0055FB50
     /* 45F7C4 0055F644 FFFF0224 */   addiu     $v0, $zero, -0x1
   .L0055F648:
-    /* 45F7C8 0055F648 B40A8393 */  lbu        $v1, %gp_rel(D_0066BCA4)($gp)
+    /* 45F7C8 0055F648 B40A8393 */  lbu        $v1, %gp_rel(GameState__10CGameLogic)($gp)
     /* 45F7CC 0055F64C 02000224 */  addiu      $v0, $zero, 0x2
     /* 45F7D0 0055F650 03006214 */  bne        $v1, $v0, .L0055F660
     /* 45F7D4 0055F654 FFFF0224 */   addiu     $v0, $zero, -0x1

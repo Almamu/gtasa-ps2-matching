@@ -11,9 +11,9 @@ nonmatching func_00245F90, 0x58
 
 glabel func_00245F90
     /* 146110 00245F90 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 146114 00245F94 2400023C */  lui        $v0, %hi(func_00245F70)
+    /* 146114 00245F94 2400023C */  lui        $v0, %hi(IdleThread__FPv)
     /* 146118 00245F98 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 14611C 00245F9C 705F4224 */  addiu      $v0, $v0, %lo(func_00245F70)
+    /* 14611C 00245F9C 705F4224 */  addiu      $v0, $v0, %lo(IdleThread__FPv)
     /* 146120 00245FA0 1400A2AF */  sw         $v0, 0x14($sp)
     /* 146124 00245FA4 1000A427 */  addiu      $a0, $sp, 0x10
     /* 146128 00245FA8 7000023C */  lui        $v0, %hi(D_007001F0)

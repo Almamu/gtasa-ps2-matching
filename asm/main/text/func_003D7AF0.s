@@ -30,8 +30,8 @@ glabel func_003D7AF0
     /* 2D7CB4 003D7B34 21104300 */  addu       $v0, $v0, $v1
     /* 2D7CB8 003D7B38 D4B70134 */  ori        $at, $zero, 0xB7D4
     /* 2D7CBC 003D7B3C 0000468C */  lw         $a2, 0x0($v0)
-    /* 2D7CC0 003D7B40 6900033C */  lui        $v1, %hi(D_0068ACF0)
-    /* 2D7CC4 003D7B44 F0AC6324 */  addiu      $v1, $v1, %lo(D_0068ACF0)
+    /* 2D7CC0 003D7B40 6900033C */  lui        $v1, %hi(mod_HandlingManager)
+    /* 2D7CC4 003D7B44 F0AC6324 */  addiu      $v1, $v1, %lo(mod_HandlingManager)
     /* 2D7CC8 003D7B48 F40905AE */  sw         $a1, 0x9F4($s0)
     /* 2D7CCC 003D7B4C 02000224 */  addiu      $v0, $zero, 0x2
     /* 2D7CD0 003D7B50 4A00C590 */  lbu        $a1, 0x4A($a2)

@@ -14,10 +14,10 @@ glabel func_00565F00
     /* 466084 00565F04 2000BFFF */  sd         $ra, 0x20($sp)
     /* 466088 00565F08 1000B17F */  sq         $s1, 0x10($sp)
     /* 46608C 00565F0C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 466090 00565F10 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 466090 00565F10 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 466094 00565F14 0C006014 */  bnez       $v1, .L00565F48
     /* 466098 00565F18 2D888000 */   daddu     $s1, $a0, $zero
-    /* 46609C 00565F1C 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 46609C 00565F1C 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 4660A0 00565F20 09006014 */  bnez       $v1, .L00565F48
     /* 4660A4 00565F24 7000013C */   lui       $at, %hi(D_006FE66D)
     /* 4660A8 00565F28 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
@@ -156,7 +156,7 @@ glabel func_00565F00
     /* 46628C 0056610C 00688244 */  mtc1       $v0, $f13
     /* 466290 00566110 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 466294 00566114 2D200002 */   daddu     $a0, $s0, $zero
-    /* 466298 00566118 C4A10A0C */  jal        func_002A8710
+    /* 466298 00566118 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 46629C 0056611C 00000000 */   nop
   .L00566120:
     /* 4662A0 00566120 2000BFDF */  ld         $ra, 0x20($sp)

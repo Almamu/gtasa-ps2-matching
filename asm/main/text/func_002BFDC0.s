@@ -17,25 +17,25 @@ glabel func_002BFDC0
     /* 1BFF50 002BFDD0 1000B07F */  sq         $s0, 0x10($sp)
     /* 1BFF54 002BFDD4 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1BFF58 002BFDD8 180D828F */  lw         $v0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
-    /* 1BFF5C 002BFDDC 9405040C */  jal        func_00101650
+    /* 1BFF5C 002BFDDC 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1BFF60 002BFDE0 F4D222AC */   sw        $v0, %lo(D_0088D2F4)($at)
     /* 1BFF64 002BFDE4 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1BFF68 002BFDE8 9405040C */  jal        func_00101650
+    /* 1BFF68 002BFDE8 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1BFF6C 002BFDEC 08000424 */   addiu     $a0, $zero, 0x8
     /* 1BFF70 002BFDF0 21800202 */  addu       $s0, $s0, $v0
-    /* 1BFF74 002BFDF4 9405040C */  jal        func_00101650
+    /* 1BFF74 002BFDF4 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1BFF78 002BFDF8 0B000424 */   addiu     $a0, $zero, 0xB
     /* 1BFF7C 002BFDFC 21805000 */  addu       $s0, $v0, $s0
-    /* 1BFF80 002BFE00 9405040C */  jal        func_00101650
+    /* 1BFF80 002BFE00 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1BFF84 002BFE04 0C000424 */   addiu     $a0, $zero, 0xC
     /* 1BFF88 002BFE08 21805000 */  addu       $s0, $v0, $s0
-    /* 1BFF8C 002BFE0C 9405040C */  jal        func_00101650
+    /* 1BFF8C 002BFE0C 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1BFF90 002BFE10 0D000424 */   addiu     $a0, $zero, 0xD
-    /* 1BFF94 002BFE14 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 1BFF94 002BFE14 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1BFF98 002BFE18 21205000 */  addu       $a0, $v0, $s0
     /* 1BFF9C 002BFE1C 04006014 */  bnez       $v1, .L002BFE30
     /* 1BFFA0 002BFE20 1C0D84AF */   sw        $a0, %gp_rel(D_0066BF0C)($gp)
-    /* 1BFFA4 002BFE24 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 1BFFA4 002BFE24 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1BFFA8 002BFE28 03006010 */  beqz       $v1, .L002BFE38
     /* 1BFFAC 002BFE2C 00000000 */   nop
   .L002BFE30:
@@ -155,7 +155,7 @@ glabel func_002BFDC0
     /* 1C013C 002BFFBC 00000000 */   nop
     /* 1C0140 002BFFC0 08360B0C */  jal        func_002CD820
     /* 1C0144 002BFFC4 00000000 */   nop
-    /* 1C0148 002BFFC8 5004040C */  jal        func_00101140
+    /* 1C0148 002BFFC8 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* 1C014C 002BFFCC 00000000 */   nop
     /* 1C0150 002BFFD0 0300013C */  lui        $at, (0x30D41 >> 16)
     /* 1C0154 002BFFD4 410D2134 */  ori        $at, $at, (0x30D41 & 0xFFFF)
@@ -197,7 +197,7 @@ glabel func_002BFDC0
   .L002C005C:
     /* 1C01DC 002C005C 387F0E0C */  jal        func_0039FCE0
     /* 1C01E0 002C0060 00000000 */   nop
-    /* 1C01E4 002C0064 0C70130C */  jal        func_004DC030
+    /* 1C01E4 002C0064 0C70130C */  jal        AddIplsNeededAtPosn__9CIplStoreFRC7CVector
     /* 1C01E8 002C0068 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1C01EC 002C006C 7100013C */  lui        $at, %hi(D_0070977C)
     /* 1C01F0 002C0070 7C97238C */  lw         $v1, %lo(D_0070977C)($at)

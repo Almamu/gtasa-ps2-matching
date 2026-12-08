@@ -20,7 +20,7 @@ glabel func_004DBCB0
     /* 3DBE4C 004DBCCC 2000B27F */  sq         $s2, 0x20($sp)
     /* 3DBE50 004DBCD0 1000B17F */  sq         $s1, 0x10($sp)
     /* 3DBE54 004DBCD4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3DBE58 004DBCD8 B014838F */  lw         $v1, %gp_rel(D_0066C6A0)($gp)
+    /* 3DBE58 004DBCD8 B014838F */  lw         $v1, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DBE5C 004DBCDC 0400628C */  lw         $v0, 0x4($v1)
     /* 3DBE60 004DBCE0 21104400 */  addu       $v0, $v0, $a0
     /* 3DBE64 004DBCE4 00004290 */  lbu        $v0, 0x0($v0)

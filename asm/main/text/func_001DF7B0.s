@@ -205,7 +205,7 @@ glabel func_001DF7B0
     /* DFBBC 001DFA3C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DFBC0 001DFA40 F80300E6 */  swc1       $f0, 0x3F8($s0)
     /* DFBC4 001DFA44 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* DFBC8 001DFA48 4075070C */  jal        func_001DD500
+    /* DFBC8 001DFA48 4075070C */  jal        FlyAIHeliInCertainDirection__8CCarCtrlFP5CHeliffb
     /* DFBCC 001DFA4C FC0300E6 */   swc1      $f0, 0x3FC($s0)
     /* DFBD0 001DFA50 C80401C6 */  lwc1       $f1, 0x4C8($s0)
     /* DFBD4 001DFA54 6643033C */  lui        $v1, (0x43660000 >> 16)

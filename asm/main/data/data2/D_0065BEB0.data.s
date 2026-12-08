@@ -10,15 +10,15 @@ dlabel D_0065BEB0
     /* 55C030 0065BEB0 00000000 */ .word 0x00000000
     /* 55C034 0065BEB4 00000000 */ .word 0x00000000
     /* 55C038 0065BEB8 C0051A00 */ .word func_001A05C0
-    /* 55C03C 0065BEBC F0BB2400 */ .word func_0024BBF0
+    /* 55C03C 0065BEBC F0BB2400 */ .word Add__9CPhysicalFv
     /* 55C040 0065BEC0 00192300 */ .word Add__7CEntityFRC5CRect
-    /* 55C044 0065BEC4 A0BE2400 */ .word func_0024BEA0
+    /* 55C044 0065BEC4 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55C048 0065BEC8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55C04C 0065BECC 100E1900 */ .word SetModelIndex__4CPedFUi
     /* 55C050 0065BED0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55C054 0065BED4 F0E72200 */ .word func_0022E7F0
     /* 55C058 0065BED8 90101900 */ .word func_00191090
-    /* 55C05C 0065BEDC 70BB2400 */ .word func_0024BB70
+    /* 55C05C 0065BEDC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55C060 0065BEE0 D00C1A00 */ .word func_001A0CD0
     /* 55C064 0065BEE4 40E52400 */ .word func_0024E540
     /* 55C068 0065BEE8 E0F52400 */ .word func_0024F5E0

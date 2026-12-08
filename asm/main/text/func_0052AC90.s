@@ -15,7 +15,7 @@ glabel func_0052AC90
     /* 42AE18 0052AC98 1000B17F */  sq         $s1, 0x10($sp)
     /* 42AE1C 0052AC9C 0000B07F */  sq         $s0, 0x0($sp)
     /* 42AE20 0052ACA0 2D888000 */  daddu      $s1, $a0, $zero
-    /* 42AE24 0052ACA4 B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 42AE24 0052ACA4 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 42AE28 0052ACA8 2D80A000 */  daddu      $s0, $a1, $zero
     /* 42AE2C 0052ACAC 2820140C */  jal        func_005080A0
     /* 42AE30 0052ACB0 21208200 */   addu      $a0, $a0, $v0

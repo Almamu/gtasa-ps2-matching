@@ -70,7 +70,7 @@ glabel LookForChatPartners__26CTaskComplexWanderStandardFP4CPed
     /* 358C48 00458AC8 00000000 */   nop
     /* 358C4C 00458ACC 05004014 */  bnez       $v0, .L00458AE4
     /* 358C50 00458AD0 00000000 */   nop
-    /* 358C54 00458AD4 808D0A0C */  jal        func_002A3600
+    /* 358C54 00458AD4 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 358C58 00458AD8 00000000 */   nop
     /* 358C5C 00458ADC 03004010 */  beqz       $v0, .L00458AEC
     /* 358C60 00458AE0 00000000 */   nop

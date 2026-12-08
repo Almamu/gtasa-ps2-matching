@@ -12,7 +12,7 @@ nonmatching func_002005C0, 0x44
 glabel func_002005C0
     /* 100740 002005C0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 100744 002005C4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 100748 002005C8 808D0A0C */  jal        func_002A3600
+    /* 100748 002005C8 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 10074C 002005CC 00000000 */   nop
     /* 100750 002005D0 07004010 */  beqz       $v0, .L002005F0
     /* 100754 002005D4 00000000 */   nop

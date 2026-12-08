@@ -11,9 +11,9 @@ nonmatching func_005080A0, 0x7C
 
 glabel func_005080A0
     /* 408220 005080A0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 408224 005080A4 8600023C */  lui        $v0, %hi(D_008646D0)
+    /* 408224 005080A4 8600023C */  lui        $v0, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408228 005080A8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 40822C 005080AC D0464224 */  addiu      $v0, $v0, %lo(D_008646D0)
+    /* 40822C 005080AC D0464224 */  addiu      $v0, $v0, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408230 005080B0 1000B17F */  sq         $s1, 0x10($sp)
     /* 408234 005080B4 0000B07F */  sq         $s0, 0x0($sp)
     /* 408238 005080B8 0000908C */  lw         $s0, 0x0($a0)
@@ -29,9 +29,9 @@ glabel func_005080A0
     /* 408260 005080E0 2D100000 */   daddu     $v0, $zero, $zero
     /* 408264 005080E4 00000000 */  nop
   .L005080E8:
-    /* 408268 005080E8 8600053C */  lui        $a1, %hi(D_008646D0)
+    /* 408268 005080E8 8600053C */  lui        $a1, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 40826C 005080EC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 408270 005080F0 D046A524 */  addiu      $a1, $a1, %lo(D_008646D0)
+    /* 408270 005080F0 D046A524 */  addiu      $a1, $a1, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 408274 005080F4 2C39150C */  jal        memcpy
     /* 408278 005080F8 0C000624 */   addiu     $a2, $zero, 0xC
     /* 40827C 005080FC 00000000 */  nop

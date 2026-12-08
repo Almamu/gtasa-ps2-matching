@@ -456,7 +456,7 @@ glabel func_00247A70
     /* 148260 002480E0 00000000 */   nop
     /* 148264 002480E4 06004014 */  bnez       $v0, .L00248100
     /* 148268 002480E8 00000000 */   nop
-    /* 14826C 002480EC 64870A0C */  jal        func_002A1D90
+    /* 14826C 002480EC 64870A0C */  jal        IsScriptCoopGameGoingOn__10CGameLogicFv
     /* 148270 002480F0 00000000 */   nop
     /* 148274 002480F4 06004010 */  beqz       $v0, .L00248110
     /* 148278 002480F8 00000000 */   nop
@@ -1343,7 +1343,7 @@ glabel func_00247A70
     /* 148EAC 00248D2C 00000000 */   nop
     /* 148EB0 00248D30 05004014 */  bnez       $v0, .L00248D48
     /* 148EB4 00248D34 00000000 */   nop
-    /* 148EB8 00248D38 64870A0C */  jal        func_002A1D90
+    /* 148EB8 00248D38 64870A0C */  jal        IsScriptCoopGameGoingOn__10CGameLogicFv
     /* 148EBC 00248D3C 00000000 */   nop
     /* 148EC0 00248D40 05004010 */  beqz       $v0, .L00248D58
     /* 148EC4 00248D44 00000000 */   nop

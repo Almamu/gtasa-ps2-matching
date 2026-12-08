@@ -32,7 +32,7 @@ glabel func_0028FEA0
     /* 190068 0028FEE8 29000010 */  b          .L0028FF90
     /* 19006C 0028FEEC 2D100000 */   daddu     $v0, $zero, $zero
   .L0028FEF0:
-    /* 190070 0028FEF0 B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 190070 0028FEF0 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 190074 0028FEF4 21188200 */  addu       $v1, $a0, $v0
     /* 190078 0028FEF8 2110A200 */  addu       $v0, $a1, $v0
     /* 19007C 0028FEFC 0000658C */  lw         $a1, 0x0($v1)

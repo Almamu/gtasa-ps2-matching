@@ -27,7 +27,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* A08 00100888 09002010 */  beqz       $at, .L001008B0
     /* A0C 0010088C 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* A10 00100890 2D286002 */  daddu      $a1, $s3, $zero
-    /* A14 00100894 B433040C */  jal        func_0010CED0
+    /* A14 00100894 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* A18 00100898 D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* A1C 0010089C 04004010 */  beqz       $v0, .L001008B0
     /* A20 001008A0 00000000 */   nop
@@ -37,7 +37,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
   .L001008B0:
     /* A30 001008B0 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* A34 001008B4 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* A38 001008B8 B433040C */  jal        func_0010CED0
+    /* A38 001008B8 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* A3C 001008BC 2D286002 */   daddu     $a1, $s3, $zero
   .L001008C0:
     /* A40 001008C0 2D804000 */  daddu      $s0, $v0, $zero
@@ -76,7 +76,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* AB8 00100938 0D00212A */   slti      $at, $s1, 0xD
     /* ABC 0010093C 0E002014 */  bnez       $at, .L00100978
     /* AC0 00100940 00000000 */   nop
-    /* AC4 00100944 5004040C */  jal        func_00101140
+    /* AC4 00100944 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* AC8 00100948 00000000 */   nop
     /* ACC 0010094C 2B085300 */  sltu       $at, $v0, $s3
     /* AD0 00100950 09002010 */  beqz       $at, .L00100978
@@ -96,7 +96,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* B04 00100984 08002010 */  beqz       $at, .L001009A8
     /* B08 00100988 6700043C */   lui       $a0, %hi(D_0066CDD0)
     /* B0C 0010098C 2D286002 */  daddu      $a1, $s3, $zero
-    /* B10 00100990 B433040C */  jal        func_0010CED0
+    /* B10 00100990 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* B14 00100994 D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* B18 00100998 03004010 */  beqz       $v0, .L001009A8
     /* B1C 0010099C 00000000 */   nop
@@ -105,13 +105,13 @@ glabel Realloc__10CMemoryMgrFPvUiUi
   .L001009A8:
     /* B28 001009A8 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* B2C 001009AC 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* B30 001009B0 B433040C */  jal        func_0010CED0
+    /* B30 001009B0 B433040C */  jal        Malloc__11CMemoryHeapFUi
     /* B34 001009B4 2D286002 */   daddu     $a1, $s3, $zero
   .L001009B8:
     /* B38 001009B8 C5FF4010 */  beqz       $v0, .L001008D0
     /* B3C 001009BC 2D804000 */   daddu     $s0, $v0, $zero
   .L001009C0:
-    /* B40 001009C0 6405040C */  jal        func_00101590
+    /* B40 001009C0 6405040C */  jal        RegisterMalloc__10CMemoryMgrFPv
     /* B44 001009C4 2D200002 */   daddu     $a0, $s0, $zero
     /* B48 001009C8 2D284002 */  daddu      $a1, $s2, $zero
     /* B4C 001009CC F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
@@ -162,7 +162,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* BF0 00100A70 0D00212A */   slti      $at, $s1, 0xD
     /* BF4 00100A74 0E002014 */  bnez       $at, .L00100AB0
     /* BF8 00100A78 00000000 */   nop
-    /* BFC 00100A7C 5004040C */  jal        func_00101140
+    /* BFC 00100A7C 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* C00 00100A80 00000000 */   nop
     /* C04 00100A84 2B085300 */  sltu       $at, $v0, $s3
     /* C08 00100A88 09002010 */  beqz       $at, .L00100AB0
@@ -183,7 +183,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* C40 00100AC0 D3FF0012 */  beqz       $s0, .L00100A10
     /* C44 00100AC4 00000000 */   nop
   .L00100AC8:
-    /* C48 00100AC8 6405040C */  jal        func_00101590
+    /* C48 00100AC8 6405040C */  jal        RegisterMalloc__10CMemoryMgrFPv
     /* C4C 00100ACC 2D200002 */   daddu     $a0, $s0, $zero
     /* C50 00100AD0 2D284002 */  daddu      $a1, $s2, $zero
     /* C54 00100AD4 F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi

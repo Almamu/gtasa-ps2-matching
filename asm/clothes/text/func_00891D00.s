@@ -104,7 +104,7 @@ glabel func_00891D00
     /* 44E4 00891E64 0000C0AE */  sw         $zero, 0x0($s6)
     /* 44E8 00891E68 72E40D0C */  jal        RpClumpForAllAtomics
     /* 44EC 00891E6C 9800A2AF */   sw        $v0, 0x98($sp)
-    /* 44F0 00891E70 E8D10D0C */  jal        func_003747A0
+    /* 44F0 00891E70 E8D10D0C */  jal        RpSkinAtomicGetHAnimHierarchy
     /* 44F4 00891E74 0000C48E */   lw        $a0, 0x0($s6)
     /* 44F8 00891E78 0400438C */  lw         $v1, 0x4($v0)
     /* 44FC 00891E7C 2A080300 */  slt        $at, $zero, $v1

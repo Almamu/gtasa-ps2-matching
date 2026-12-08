@@ -256,7 +256,7 @@ glabel func_001DF210
   .L001DF568:
     /* DF6E8 001DF568 2D200002 */  daddu      $a0, $s0, $zero
     /* DF6EC 001DF56C 06030046 */  mov.s      $f12, $f0
-    /* DF6F0 001DF570 4075070C */  jal        func_001DD500
+    /* DF6F0 001DF570 4075070C */  jal        FlyAIHeliInCertainDirection__8CCarCtrlFP5CHeliffb
     /* DF6F4 001DF574 01000524 */   addiu     $a1, $zero, 0x1
   .L001DF578:
     /* DF6F8 001DF578 E3030392 */  lbu        $v1, 0x3E3($s0)

@@ -13,7 +13,7 @@ glabel func_002466D0
     /* 146850 002466D0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 146854 002466D4 04008010 */  beqz       $a0, .L002466E8
     /* 146858 002466D8 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 14685C 002466DC A04B160C */  jal        func_00592E80
+    /* 14685C 002466DC A04B160C */  jal        SetLoadingBarMsg__14CLoadingScreenFPCcPCc
     /* 146860 002466E0 00000000 */   nop
     /* 146864 002466E4 00000000 */  nop
   .L002466E8:

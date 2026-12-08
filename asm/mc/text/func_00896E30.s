@@ -11,7 +11,7 @@ nonmatching func_00896E30, 0xBC
 
 glabel func_00896E30
     /* 94B0 00896E30 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 94B4 00896E34 D40A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCC4)
+    /* 94B4 00896E34 D40A8427 */  addiu      $a0, $gp, %gp_rel(NumAfterDeathStartPoints__10CGameLogic)
     /* 94B8 00896E38 3000BFFF */  sd         $ra, 0x30($sp)
     /* 94BC 00896E3C 04000524 */  addiu      $a1, $zero, 0x4
     /* 94C0 00896E40 2000B27F */  sq         $s2, 0x20($sp)
@@ -24,10 +24,10 @@ glabel func_00896E30
     /* 94DC 00896E5C ACBB8427 */  addiu      $a0, $gp, %gp_rel(D_00666D9C)
     /* 94E0 00896E60 AC3A220C */  jal        func_0088EAB0
     /* 94E4 00896E64 01000524 */   addiu     $a1, $zero, 0x1
-    /* 94E8 00896E68 B40A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCA4)
+    /* 94E8 00896E68 B40A8427 */  addiu      $a0, $gp, %gp_rel(GameState__10CGameLogic)
     /* 94EC 00896E6C AC3A220C */  jal        func_0088EAB0
     /* 94F0 00896E70 01000524 */   addiu     $a1, $zero, 0x1
-    /* 94F4 00896E74 B80A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCA8)
+    /* 94F4 00896E74 B80A8427 */  addiu      $a0, $gp, %gp_rel(TimeOfLastEvent__10CGameLogic)
     /* 94F8 00896E78 AC3A220C */  jal        func_0088EAB0
     /* 94FC 00896E7C 04000524 */   addiu     $a1, $zero, 0x4
     /* 9500 00896E80 D40A828F */  lw         $v0, 0xAD4($gp) /* Failed to symbolize address 0x0066BCC4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

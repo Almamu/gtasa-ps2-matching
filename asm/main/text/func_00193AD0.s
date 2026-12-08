@@ -215,7 +215,7 @@ glabel func_00193AD0
   .L00193DD0:
     /* 93F50 00193DD0 A805058E */  lw         $a1, 0x5A8($s0)
     /* 93F54 00193DD4 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 93F58 00193DD8 C032090C */  jal        func_0024CB00
+    /* 93F58 00193DD8 C032090C */  jal        GetSpeed__9CPhysicalF7CVector
     /* 93F5C 00193DDC AC050626 */   addiu     $a2, $s0, 0x5AC
     /* 93F60 00193DE0 3000A2C7 */  lwc1       $f2, 0x30($sp)
     /* 93F64 00193DE4 3400A1C7 */  lwc1       $f1, 0x34($sp)

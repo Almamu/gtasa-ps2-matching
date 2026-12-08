@@ -10,10 +10,10 @@
 nonmatching func_00565D50, 0x48
 
 glabel func_00565D50
-    /* 465ED0 00565D50 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
+    /* 465ED0 00565D50 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 465ED4 00565D54 04006014 */  bnez       $v1, .L00565D68
     /* 465ED8 00565D58 00000000 */   nop
-    /* 465EDC 00565D5C 50098393 */  lbu        $v1, %gp_rel(D_0066BB40)($gp)
+    /* 465EDC 00565D5C 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 465EE0 00565D60 07006010 */  beqz       $v1, .L00565D80
     /* 465EE4 00565D64 00000000 */   nop
   .L00565D68:

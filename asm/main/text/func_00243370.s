@@ -22,7 +22,7 @@ glabel func_00243370
     /* 143514 00243394 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 143518 00243398 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 14351C 0024339C 00000000 */   nop
-    /* 143520 002433A0 4CEE090C */  jal        func_0027B930
+    /* 143520 002433A0 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 143524 002433A4 2D804000 */   daddu     $s0, $v0, $zero
     /* 143528 002433A8 1B000202 */  divu       $zero, $s0, $v0
     /* 14352C 002433AC 00000000 */  nop
@@ -32,7 +32,7 @@ glabel func_00243370
     /* 14353C 002433BC 00000000 */   nop
     /* 143540 002433C0 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 143544 002433C4 00000000 */   nop
-    /* 143548 002433C8 4CEE090C */  jal        func_0027B930
+    /* 143548 002433C8 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 14354C 002433CC 2D804000 */   daddu     $s0, $v0, $zero
     /* 143550 002433D0 1B000202 */  divu       $zero, $s0, $v0
     /* 143554 002433D4 00000000 */  nop
@@ -43,7 +43,7 @@ glabel func_00243370
     /* 143568 002433E8 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 14356C 002433EC 06004014 */  bnez       $v0, .L00243408
     /* 143570 002433F0 00000000 */   nop
-    /* 143574 002433F4 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 143574 002433F4 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 143578 002433F8 03004014 */  bnez       $v0, .L00243408
     /* 14357C 002433FC 7000043C */   lui       $a0, %hi(D_006FFA40)
     /* 143580 00243400 F4E7080C */  jal        func_00239FD0
@@ -64,10 +64,10 @@ glabel func_00243370
   .L00243434:
     /* 1435B4 00243434 C806160C */  jal        func_00581B20
     /* 1435B8 00243438 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1435BC 0024343C 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 1435BC 0024343C 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1435C0 00243440 E9004014 */  bnez       $v0, .L002437E8
     /* 1435C4 00243444 201280AF */   sw        $zero, %gp_rel(D_0066C410)($gp)
-    /* 1435C8 00243448 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 1435C8 00243448 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1435CC 0024344C E6004014 */  bnez       $v0, .L002437E8
     /* 1435D0 00243450 00000000 */   nop
     /* 1435D4 00243454 20C20A0C */  jal        func_002B0880
@@ -122,7 +122,7 @@ glabel func_00243370
     /* 143698 00243518 00000000 */   nop
     /* 14369C 0024351C 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 1436A0 00243520 00000000 */   nop
-    /* 1436A4 00243524 4CEE090C */  jal        func_0027B930
+    /* 1436A4 00243524 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 1436A8 00243528 2D804000 */   daddu     $s0, $v0, $zero
     /* 1436AC 0024352C 1B000202 */  divu       $zero, $s0, $v0
     /* 1436B0 00243530 00000000 */  nop
@@ -132,7 +132,7 @@ glabel func_00243370
     /* 1436C0 00243540 01000424 */   addiu     $a0, $zero, 0x1
     /* 1436C4 00243544 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 1436C8 00243548 00000000 */   nop
-    /* 1436CC 0024354C 4CEE090C */  jal        func_0027B930
+    /* 1436CC 0024354C 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 1436D0 00243550 2D804000 */   daddu     $s0, $v0, $zero
     /* 1436D4 00243554 1B000202 */  divu       $zero, $s0, $v0
     /* 1436D8 00243558 00000000 */  nop
@@ -174,7 +174,7 @@ glabel func_00243370
     /* 14375C 002435DC 00000000 */   nop
     /* 143760 002435E0 20650B0C */  jal        func_002D9480
     /* 143764 002435E4 00000000 */   nop
-    /* 143768 002435E8 4482070C */  jal        func_001E0910
+    /* 143768 002435E8 4482070C */  jal        PruneVehiclesOfInterest__8CCarCtrlFv
     /* 14376C 002435EC 00000000 */   nop
     /* 143770 002435F0 5C8B0B0C */  jal        func_002E2D70
     /* 143774 002435F4 00000000 */   nop

@@ -30,7 +30,7 @@ glabel func_0018A680
     /* 8A844 0018A6C4 889D8393 */  lbu        $v1, %gp_rel(D_00664F78)($gp)
     /* 8A848 0018A6C8 05006010 */  beqz       $v1, .L0018A6E0
     /* 8A84C 0018A6CC 00000000 */   nop
-    /* 8A850 0018A6D0 8C9D8393 */  lbu        $v1, %gp_rel(D_00664F7C)($gp)
+    /* 8A850 0018A6D0 8C9D8393 */  lbu        $v1, %gp_rel(m_bWaterFogScript__11CWaterLevel)($gp)
     /* 8A854 0018A6D4 04006014 */  bnez       $v1, .L0018A6E8
     /* 8A858 0018A6D8 00000000 */   nop
     /* 8A85C 0018A6DC 00000000 */  nop

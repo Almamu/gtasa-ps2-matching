@@ -14,10 +14,10 @@ glabel func_00559D50
     /* 459ED4 00559D54 2000BFFF */  sd         $ra, 0x20($sp)
     /* 459ED8 00559D58 1000B07F */  sq         $s0, 0x10($sp)
     /* 459EDC 00559D5C 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 459EE0 00559D60 4C098293 */  lbu        $v0, %gp_rel(D_0066BB3C)($gp)
+    /* 459EE0 00559D60 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 459EE4 00559D64 08004014 */  bnez       $v0, .L00559D88
     /* 459EE8 00559D68 2D808000 */   daddu     $s0, $a0, $zero
-    /* 459EEC 00559D6C 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
+    /* 459EEC 00559D6C 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 459EF0 00559D70 05004014 */  bnez       $v0, .L00559D88
     /* 459EF4 00559D74 00000000 */   nop
     /* 459EF8 00559D78 01000292 */  lbu        $v0, 0x1($s0)

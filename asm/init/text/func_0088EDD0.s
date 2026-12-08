@@ -26,7 +26,7 @@ glabel func_0088EDD0
     /* 1484 0088EE04 78FE0C0C */  jal        RwFrameCreate
     /* 1488 0088EE08 00000000 */   nop
     /* 148C 0088EE0C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1490 0088EE10 E21A0D0C */  jal        func_00346B88
+    /* 1490 0088EE10 E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 1494 0088EE14 2D200002 */   daddu     $a0, $s0, $zero
     /* 1498 0088EE18 2D206002 */  daddu      $a0, $s3, $zero
     /* 149C 0088EE1C 2D284002 */  daddu      $a1, $s2, $zero
@@ -65,7 +65,7 @@ glabel func_0088EDD0
     /* 1518 0088EE98 05000010 */  b          .L0088EEB0
     /* 151C 0088EE9C 2D100002 */   daddu     $v0, $s0, $zero
   .L0088EEA0:
-    /* 1520 0088EEA0 5448040C */  jal        func_00112150
+    /* 1520 0088EEA0 5448040C */  jal        CameraDestroy__FP8RwCamera
     /* 1524 0088EEA4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1528 0088EEA8 2D100000 */  daddu      $v0, $zero, $zero
     /* 152C 0088EEAC 00000000 */  nop

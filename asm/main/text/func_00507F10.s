@@ -10,7 +10,7 @@
 nonmatching func_00507F10, 0x188
 
 glabel func_00507F10
-    /* 408090 00507F10 B4D3828F */  lw         $v0, %gp_rel(D_006685A4)($gp)
+    /* 408090 00507F10 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 408094 00507F14 21108200 */  addu       $v0, $a0, $v0
     /* 408098 00507F18 0000458C */  lw         $a1, 0x0($v0)
     /* 40809C 00507F1C 1200A010 */  beqz       $a1, .L00507F68
@@ -64,7 +64,7 @@ glabel func_00507F10
     /* 408140 00507FC0 0100C634 */  ori        $a2, $a2, 0x1
     /* 408144 00507FC4 00000000 */  nop
   .L00507FC8:
-    /* 408148 00507FC8 BCD3828F */  lw         $v0, %gp_rel(D_006685AC)($gp)
+    /* 408148 00507FC8 BCD3828F */  lw         $v0, %gp_rel(ms_specularMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 40814C 00507FCC 21108200 */  addu       $v0, $a0, $v0
     /* 408150 00507FD0 0000428C */  lw         $v0, 0x0($v0)
     /* 408154 00507FD4 03004010 */  beqz       $v0, .L00507FE4

@@ -158,7 +158,7 @@ glabel func_00894720
     /* 6FBC 0089493C 03000624 */   addiu     $a2, $zero, 0x3
     /* 6FC0 00894940 11004014 */  bnez       $v0, .L00894988
     /* 6FC4 00894944 2D200002 */   daddu     $a0, $s0, $zero
-    /* 6FC8 00894948 CC6C130C */  jal        func_004DB330
+    /* 6FC8 00894948 CC6C130C */  jal        FindIplSlot__9CIplStoreFPCc
     /* 6FCC 0089494C 00000000 */   nop
     /* 6FD0 00894950 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 6FD4 00894954 D400A38F */  lw         $v1, 0xD4($sp)

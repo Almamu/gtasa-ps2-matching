@@ -51,7 +51,7 @@ glabel func_001B0970
     /* B0B80 001B0A00 2E000592 */  lbu        $a1, 0x2E($s0)
     /* B0B84 001B0A04 3000A018 */  blez       $a1, .L001B0AC8
     /* B0B88 001B0A08 00000000 */   nop
-    /* B0B8C 001B0A0C B014848F */  lw         $a0, %gp_rel(D_0066C6A0)($gp)
+    /* B0B8C 001B0A0C B014848F */  lw         $a0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* B0B90 001B0A10 0400838C */  lw         $v1, 0x4($a0)
     /* B0B94 001B0A14 21186500 */  addu       $v1, $v1, $a1
     /* B0B98 001B0A18 00006390 */  lbu        $v1, 0x0($v1)

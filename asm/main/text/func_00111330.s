@@ -17,7 +17,7 @@ glabel func_00111330
     /* 114BC 0011133C CC00838F */  lw         $v1, %gp_rel(pAmbient)($gp)
     /* 114C0 00111340 4B006010 */  beqz       $v1, .L00111470
     /* 114C4 00111344 00000000 */   nop
-    /* 114C8 00111348 FCEC090C */  jal        func_0027B3F0
+    /* 114C8 00111348 FCEC090C */  jal        GetAmbientRed_BeforeBrightness__10CTimeCycleFv
     /* 114CC 0011134C 58BB94C7 */   lwc1      $f20, %gp_rel(LightsMult__8CCoronas)($gp)
     /* 114D0 00111350 02001446 */  mul.s      $f0, $f0, $f20
     /* 114D4 00111354 00000944 */  mfc1       $t1, $f0
@@ -26,7 +26,7 @@ glabel func_00111330
     /* 114E0 00111360 00008944 */  mtc1       $t1, $f0
     /* 114E4 00111364 6800013C */  lui        $at, %hi(D_00679590)
     /* 114E8 00111368 58BB94C7 */  lwc1       $f20, %gp_rel(LightsMult__8CCoronas)($gp)
-    /* 114EC 0011136C 04ED090C */  jal        func_0027B410
+    /* 114EC 0011136C 04ED090C */  jal        GetAmbientGreen_BeforeBrightness__10CTimeCycleFv
     /* 114F0 00111370 909520E4 */   swc1      $f0, %lo(D_00679590)($at)
     /* 114F4 00111374 02001446 */  mul.s      $f0, $f0, $f20
     /* 114F8 00111378 00000944 */  mfc1       $t1, $f0
@@ -35,7 +35,7 @@ glabel func_00111330
     /* 11504 00111384 00008944 */  mtc1       $t1, $f0
     /* 11508 00111388 6800013C */  lui        $at, %hi(D_00679594)
     /* 1150C 0011138C 58BB94C7 */  lwc1       $f20, %gp_rel(LightsMult__8CCoronas)($gp)
-    /* 11510 00111390 0CED090C */  jal        func_0027B430
+    /* 11510 00111390 0CED090C */  jal        GetAmbientBlue_BeforeBrightness__10CTimeCycleFv
     /* 11514 00111394 949520E4 */   swc1      $f0, %lo(D_00679594)($at)
     /* 11518 00111398 02001446 */  mul.s      $f0, $f0, $f20
     /* 1151C 0011139C 00000944 */  mfc1       $t1, $f0

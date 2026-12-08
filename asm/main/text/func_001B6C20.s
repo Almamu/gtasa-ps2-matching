@@ -632,7 +632,7 @@ glabel func_001B6C20
     /* B7684 001B7504 2D200002 */  daddu      $a0, $s0, $zero
     /* B7688 001B7508 4004A527 */  addiu      $a1, $sp, 0x440
     /* B768C 001B750C 01000624 */  addiu      $a2, $zero, 0x1
-    /* B7690 001B7510 B484070C */  jal        func_001E12D0
+    /* B7690 001B7510 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* B7694 001B7514 2D380000 */   daddu     $a3, $zero, $zero
     /* B7698 001B7518 C5004014 */  bnez       $v0, .L001B7830
     /* B769C 001B751C 02000424 */   addiu     $a0, $zero, 0x2
@@ -655,7 +655,7 @@ glabel func_001B6C20
     /* B76DC 001B755C B48F090C */  jal        FindPlayerVehicle__Fib
     /* B76E0 001B7560 2D280000 */   daddu     $a1, $zero, $zero
     /* B76E4 001B7564 2D200002 */  daddu      $a0, $s0, $zero
-    /* B76E8 001B7568 A03F090C */  jal        func_0024FE80
+    /* B76E8 001B7568 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* B76EC 001B756C 2D284000 */   daddu     $a1, $v0, $zero
     /* B76F0 001B7570 25004010 */  beqz       $v0, .L001B7608
     /* B76F4 001B7574 00000000 */   nop
@@ -1345,7 +1345,7 @@ glabel func_001B6C20
     /* B80B4 001B7F34 2D200002 */  daddu      $a0, $s0, $zero
     /* B80B8 001B7F38 B003A527 */  addiu      $a1, $sp, 0x3B0
     /* B80BC 001B7F3C 01000624 */  addiu      $a2, $zero, 0x1
-    /* B80C0 001B7F40 B484070C */  jal        func_001E12D0
+    /* B80C0 001B7F40 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* B80C4 001B7F44 2D380000 */   daddu     $a3, $zero, $zero
     /* B80C8 001B7F48 95004014 */  bnez       $v0, .L001B81A0
     /* B80CC 001B7F4C 04000424 */   addiu     $a0, $zero, 0x4
@@ -1842,7 +1842,7 @@ glabel func_001B6C20
     /* B87AC 001B862C F4030526 */  addiu      $a1, $s0, 0x3F4
     /* B87B0 001B8630 01000624 */  addiu      $a2, $zero, 0x1
     /* B87B4 001B8634 2D380000 */  daddu      $a3, $zero, $zero
-    /* B87B8 001B8638 B484070C */  jal        func_001E12D0
+    /* B87B8 001B8638 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* B87BC 001B863C C30300A2 */   sb        $zero, 0x3C3($s0)
     /* B87C0 001B8640 03004010 */  beqz       $v0, .L001B8650
     /* B87C4 001B8644 09000324 */   addiu     $v1, $zero, 0x9
@@ -1963,7 +1963,7 @@ glabel func_001B6C20
     /* B895C 001B87DC F4030526 */  addiu      $a1, $s0, 0x3F4
     /* B8960 001B87E0 01000624 */  addiu      $a2, $zero, 0x1
     /* B8964 001B87E4 2D380000 */  daddu      $a3, $zero, $zero
-    /* B8968 001B87E8 B484070C */  jal        func_001E12D0
+    /* B8968 001B87E8 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* B896C 001B87EC C30300A2 */   sb        $zero, 0x3C3($s0)
     /* B8970 001B87F0 03004010 */  beqz       $v0, .L001B8800
     /* B8974 001B87F4 0D000324 */   addiu     $v1, $zero, 0xD
@@ -2315,7 +2315,7 @@ glabel func_001B6C20
     /* B8E1C 001B8C9C 00000000 */   nop
   .L001B8CA0:
     /* B8E20 001B8CA0 2404058E */  lw         $a1, 0x424($s0)
-    /* B8E24 001B8CA4 A03F090C */  jal        func_0024FE80
+    /* B8E24 001B8CA4 A03F090C */  jal        GetHasCollidedWith__9CPhysicalFP7CEntity
     /* B8E28 001B8CA8 2D200002 */   daddu     $a0, $s0, $zero
     /* B8E2C 001B8CAC C0094010 */  beqz       $v0, .L001BB3B0
     /* B8E30 001B8CB0 44000326 */   addiu     $v1, $s0, 0x44
@@ -4065,7 +4065,7 @@ glabel func_001B6C20
     /* BA614 001BA494 2D200002 */  daddu      $a0, $s0, $zero
     /* BA618 001BA498 C002A527 */  addiu      $a1, $sp, 0x2C0
     /* BA61C 001BA49C 01000624 */  addiu      $a2, $zero, 0x1
-    /* BA620 001BA4A0 B484070C */  jal        func_001E12D0
+    /* BA620 001BA4A0 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* BA624 001BA4A4 2D380000 */   daddu     $a3, $zero, $zero
     /* BA628 001BA4A8 07014014 */  bnez       $v0, .L001BA8C8
     /* BA62C 001BA4AC 2B000424 */   addiu     $a0, $zero, 0x2B
@@ -4904,7 +4904,7 @@ glabel func_001B6C20
     /* BB1A4 001BB024 2D200002 */  daddu      $a0, $s0, $zero
     /* BB1A8 001BB028 3002A527 */  addiu      $a1, $sp, 0x230
     /* BB1AC 001BB02C 01000624 */  addiu      $a2, $zero, 0x1
-    /* BB1B0 001BB030 B484070C */  jal        func_001E12D0
+    /* BB1B0 001BB030 B484070C */  jal        JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
     /* BB1B4 001BB034 2D380000 */   daddu     $a3, $zero, $zero
     /* BB1B8 001BB038 DD004014 */  bnez       $v0, .L001BB3B0
     /* BB1BC 001BB03C 00000000 */   nop
@@ -6100,7 +6100,7 @@ glabel func_001B6C20
     /* BC2EC 001BC16C 01000324 */  addiu      $v1, $zero, 0x1
     /* BC2F0 001BC170 03008314 */  bne        $a0, $v1, .L001BC180
     /* BC2F4 001BC174 00000000 */   nop
-    /* BC2F8 001BC178 2C91070C */  jal        func_001E44B0
+    /* BC2F8 001BC178 2C91070C */  jal        FindSpeedMultiplierWithSpeedFromNodes__8CCarCtrlFSc
     /* BC2FC 001BC17C D9030482 */   lb        $a0, 0x3D9($s0)
   .L001BC180:
     /* BC300 001BC180 233C033C */  lui        $v1, (0x3C23D70A >> 16)

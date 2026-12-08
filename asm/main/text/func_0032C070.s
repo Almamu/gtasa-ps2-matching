@@ -401,7 +401,7 @@ glabel func_0032C070
     /* 22C790 0032C610 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 22C794 0032C614 34006010 */  beqz       $v1, .L0032C6E8
     /* 22C798 0032C618 00000000 */   nop
-    /* 22C79C 0032C61C C40A848F */  lw         $a0, %gp_rel(D_0066BCB4)($gp)
+    /* 22C79C 0032C61C C40A848F */  lw         $a0, %gp_rel(SkipState__10CGameLogic)($gp)
     /* 22C7A0 0032C620 02000324 */  addiu      $v1, $zero, 0x2
     /* 22C7A4 0032C624 30008310 */  beq        $a0, $v1, .L0032C6E8
     /* 22C7A8 0032C628 00000000 */   nop

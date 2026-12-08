@@ -20,7 +20,7 @@ glabel func_0050E9A0
     /* 40EB3C 0050E9BC FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 40EB40 0050E9C0 2D300000 */   daddu     $a2, $zero, $zero
     /* 40EB44 0050E9C4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 40EB48 0050E9C8 6844040C */  jal        func_001111A0
+    /* 40EB48 0050E9C8 6844040C */  jal        SetFilterModeOnAtomicsTextures__FP8RpAtomic19RwTextureFilterMode
     /* 40EB4C 0050E9CC 02000524 */   addiu     $a1, $zero, 0x2
     /* 40EB50 0050E9D0 9440140C */  jal        func_00510250
     /* 40EB54 0050E9D4 2D200002 */   daddu     $a0, $s0, $zero
