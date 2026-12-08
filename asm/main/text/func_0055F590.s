@@ -140,8 +140,8 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F8DC 0055F75C 2C004010 */  beqz       $v0, .L0055F810
     /* 45F8E0 0055F760 00000000 */   nop
     /* 45F8E4 0055F764 B4008386 */  lh         $v1, 0xB4($s4)
-    /* 45F8E8 0055F768 8800023C */  lui        $v0, %hi(D_00880B90)
-    /* 45F8EC 0055F76C 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 45F8E8 0055F768 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
+    /* 45F8EC 0055F76C 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45F8F0 0055F770 40190300 */  sll        $v1, $v1, 5
     /* 45F8F4 0055F774 21104300 */  addu       $v0, $v0, $v1
     /* 45F8F8 0055F778 18004584 */  lh         $a1, 0x18($v0)
@@ -150,8 +150,8 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F904 0055F784 0C004014 */  bnez       $v0, .L0055F7B8
     /* 45F908 0055F788 00000000 */   nop
     /* 45F90C 0055F78C B4008386 */  lh         $v1, 0xB4($s4)
-    /* 45F910 0055F790 8800023C */  lui        $v0, %hi(D_00880B90)
-    /* 45F914 0055F794 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 45F910 0055F790 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
+    /* 45F914 0055F794 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45F918 0055F798 40190300 */  sll        $v1, $v1, 5
     /* 45F91C 0055F79C 21104300 */  addu       $v0, $v0, $v1
     /* 45F920 0055F7A0 18004584 */  lh         $a1, 0x18($v0)
@@ -162,9 +162,9 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F934 0055F7B4 00000000 */  nop
   .L0055F7B8:
     /* 45F938 0055F7B8 B4008486 */  lh         $a0, 0xB4($s4)
-    /* 45F93C 0055F7BC 8800033C */  lui        $v1, %hi(D_00880B90)
+    /* 45F93C 0055F7BC 8800033C */  lui        $v1, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45F940 0055F7C0 61010224 */  addiu      $v0, $zero, 0x161
-    /* 45F944 0055F7C4 900B6324 */  addiu      $v1, $v1, %lo(D_00880B90)
+    /* 45F944 0055F7C4 900B6324 */  addiu      $v1, $v1, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45F948 0055F7C8 40210400 */  sll        $a0, $a0, 5
     /* 45F94C 0055F7CC 21186400 */  addu       $v1, $v1, $a0
     /* 45F950 0055F7D0 18006384 */  lh         $v1, 0x18($v1)

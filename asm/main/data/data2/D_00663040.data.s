@@ -10,5 +10,5 @@ dlabel D_00663040
     /* 5631C0 00663040 00000000 */ .word 0x00000000
     /* 5631C4 00663044 00000000 */ .word 0x00000000
     /* 5631C8 00663048 D05B5900 */ .word func_00595BD0
-    /* 5631CC 0066304C 905B5900 */ .word func_00595B90
+    /* 5631CC 0066304C 905B5900 */ .word VirtualChannelSoundAllocated__20CAEWeaponAudioEntityFsP8CAESound
 enddlabel D_00663040

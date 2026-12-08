@@ -39,7 +39,7 @@ void CAEWaterCannonAudioEntity::Terminate()
 {
     Int16 i;
     for (i = 0; i < AE_WATER_CANNON_MAX; i++)
-        UpdateGenericWaterCannonSound(false, i, -1, -1, 1.0f, AE_VOLUME_SILENT, m_vSplashPosition, 1.0f);
+        UpdateGenericWaterCannonSound(false, i, -1, -1, 1.0f, AE_VOLUME_SILENT, CVector(0.0f, 0.0f, 0.0f), 1.0f);  // PS2: 0x59FF70
 }
 
 // 502ee0, the first of this file's functions (it was AEWMADecoder.cpp's nullsub_284): libGTASA's DWARF defines it here,
@@ -57,6 +57,26 @@ void CAEWaterCannonAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTim
         {
             if (m_WaterCannonSounds[i].SoundPtr == pSound)
                 m_WaterCannonSounds[i].SoundPtr = NULL;
+        }
+    }
+}
+
+// PS2 only (0x5A0010)
+void CAEWaterCannonAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    Int16 i;
+    for (i = 0; i < AE_WATER_CANNON_MAX; i++)
+    {
+        if (m_WaterCannonSounds[i].nPS2VirtualChannel == VirtualChannel)
+        {
+            if (pSound)
+            {
+                m_WaterCannonSounds[i].SoundPtr = pSound;
+                m_WaterCannonSounds[i].nPS2VirtualChannel = -1;
+            }
+            else
+                m_WaterCannonSounds[i].nPS2VirtualChannel = -1;
+            break;
         }
     }
 }
@@ -111,14 +131,17 @@ void CAEWaterCannonAudioEntity::UpdateGenericWaterCannonSound(Bool8 bPlaying, In
 {
     if (bPlaying)
     {
+        // the PS2's waits for the sound's virtual channel (0x5A02D0)
         if (m_WaterCannonSounds[SoundType].SoundPtr == NULL)
         {
+            if (m_WaterCannonSounds[SoundType].nPS2VirtualChannel != -1)
+                return;
             ScratchSound.Initialise(SlotID, SoundID, this, vPosition, fVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
             ScratchSound.SetRollOffFactor(fRollOff);
             ScratchSound.SetEmittedVolume(fVolume);
             ScratchSound.SetRelativeFrequency(fFrequency);
             ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-            m_WaterCannonSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+            m_WaterCannonSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&ScratchSound);
         }
         else
         {
@@ -130,6 +153,14 @@ void CAEWaterCannonAudioEntity::UpdateGenericWaterCannonSound(Bool8 bPlaying, In
     else
     {
         if (m_WaterCannonSounds[SoundType].SoundPtr)
+        {
             m_WaterCannonSounds[SoundType].SoundPtr->StopSound();
+            m_WaterCannonSounds[SoundType].nPS2VirtualChannel = -1;
+        }
+        else if (m_WaterCannonSounds[SoundType].nPS2VirtualChannel != -1)
+        {
+            AESoundManager.CancelVirtualChannelSound(m_WaterCannonSounds[SoundType].nPS2VirtualChannel);
+            m_WaterCannonSounds[SoundType].nPS2VirtualChannel = -1;
+        }
     }
 }

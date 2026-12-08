@@ -12,6 +12,7 @@ class CWaterCannon;
 
 typedef struct
 {
+    Int16 nPS2VirtualChannel;  // PS2 only, name unknown: the sound's virtual channel (VirtualChannelSoundAllocated, 0x5A0010)
     CAESound *SoundPtr;
 } tWaterCannonSound;
 
@@ -40,6 +41,7 @@ public:
     void Terminate();
     void AddAudioEvent(tAudioEvent AudioEvent, CVector &vPosition);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     void Service();
     void SetSplashInfo(CVector vPosition, float fStrength);
     void ClearSplashInfo();

@@ -70,6 +70,7 @@ private:
                                  int *pCollisionIndex);
     short ChooseCollisionSoundID(UInt8 Surface);
     void AddCollisionSoundIDToHistory(UInt8 Surface, short SoundID);
-    void AddCollisionSoundToList(CEntity *pEntityA, CEntity *pEntityB, UInt8 SurfaceA, UInt8 SurfaceB, CAESound *pSound,
+    // the PS2's takes the sound's virtual channel (0x584B60)
+    void AddCollisionSoundToList(CEntity *pEntityA, CEntity *pEntityB, UInt8 SurfaceA, UInt8 SurfaceB, Int16 VirtualChannel,
                                  int SoundStatus);
 };

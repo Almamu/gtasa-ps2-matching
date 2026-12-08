@@ -167,7 +167,7 @@ glabel ProcessVehicle__21CAEVehicleAudioEntityFP9CPhysical
     /* 470324 005701A4 FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 470328 005701A8 03006210 */  beq        $v1, $v0, .L005701B8
     /* 47032C 005701AC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 470330 005701B0 70D9150C */  jal        func_005765C0
+    /* 470330 005701B0 70D9150C */  jal        ProcessVehicleSkidding__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470334 005701B4 5000A527 */   addiu     $a1, $sp, 0x50
   .L005701B8:
     /* 470338 005701B8 2D206002 */  daddu      $a0, $s3, $zero
@@ -224,7 +224,7 @@ glabel ProcessVehicle__21CAEVehicleAudioEntityFP9CPhysical
     /* 4703F0 00570270 50D7150C */  jal        func_00575D40
     /* 4703F4 00570274 2D206002 */   daddu     $a0, $s3, $zero
     /* 4703F8 00570278 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4703FC 0057027C 70D9150C */  jal        func_005765C0
+    /* 4703FC 0057027C 70D9150C */  jal        ProcessVehicleSkidding__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470400 00570280 5000A527 */   addiu     $a1, $sp, 0x50
     /* 470404 00570284 2D206002 */  daddu      $a0, $s3, $zero
     /* 470408 00570288 98F1150C */  jal        func_0057C660
@@ -315,7 +315,7 @@ glabel ProcessVehicle__21CAEVehicleAudioEntityFP9CPhysical
     /* 470540 005703C0 FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 470544 005703C4 04006210 */  beq        $v1, $v0, .L005703D8
     /* 470548 005703C8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 47054C 005703CC 70D9150C */  jal        func_005765C0
+    /* 47054C 005703CC 70D9150C */  jal        ProcessVehicleSkidding__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470550 005703D0 5000A527 */   addiu     $a1, $sp, 0x50
     /* 470554 005703D4 00000000 */  nop
   .L005703D8:

@@ -530,12 +530,11 @@ UInt8 CAEAudioHardware::GetSoundLoadingStatus(UInt16 BankID, UInt16 SoundID, Int
     return m_pBankLoader->GetSoundLoadingStatus(BankID, SoundID, BankSlotID);
 }
 
-void CAEAudioHardware::PlayTrack(unsigned int TrackID, int NextTrackID, unsigned int StartOffsetMs, char TrackFlags,
-                                 bool bUserTrack, bool bUserNextTrack)
+void CAEAudioHardware::PlayTrack(unsigned int TrackID, int NextTrackID, unsigned int StartOffsetMs, char TrackFlags)
 {
     m_cTrackFlags = TrackFlags;
 
-    m_streamThread.PlayTrack(TrackID, NextTrackID, StartOffsetMs, TrackFlags, bUserTrack, bUserNextTrack);
+    m_streamThread.PlayTrack(TrackID, NextTrackID, StartOffsetMs, TrackFlags, false, false);
 }
 
 void CAEAudioHardware::StartTrackPlayback()
@@ -548,7 +547,7 @@ void CAEAudioHardware::StopTrack()
     m_streamThread.StopTrack();
 }
 
-long int CAEAudioHardware::GetTrackPlayTime()
+int CAEAudioHardware::GetTrackPlayTime()
 {
     return m_streamThread.GetTrackPlayTime();
 }

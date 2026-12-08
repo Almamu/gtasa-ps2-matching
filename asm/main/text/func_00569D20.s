@@ -47,7 +47,7 @@ glabel func_00569D20
     /* 469F18 00569D98 0D004014 */  bnez       $v0, .L00569DD0
     /* 469F1C 00569D9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 469F20 00569DA0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 469F24 00569DA4 2C95150C */  jal        func_005654B0
+    /* 469F24 00569DA4 2C95150C */  jal        StopRadio__20CAERadioTrackManagerFP21tVehicleAudioSettingsUc
     /* 469F28 00569DA8 2D300000 */   daddu     $a2, $zero, $zero
     /* 469F2C 00569DAC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 469F30 00569DB0 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -71,7 +71,7 @@ glabel func_00569D20
     /* 469F6C 00569DEC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 469F70 00569DF0 FFFF2632 */  andi       $a2, $s1, 0xFFFF
     /* 469F74 00569DF4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 469F78 00569DF8 2861150C */  jal        func_005584A0
+    /* 469F78 00569DF8 2861150C */  jal        SetChannelFrequencyScalingFactor__16CAEAudioHardwareFsUsf
     /* 469F7C 00569DFC 06A30046 */   mov.s     $f12, $f20
     /* 469F80 00569E00 01003126 */  addiu      $s1, $s1, 0x1
     /* 469F84 00569E04 0400232A */  slti       $v1, $s1, 0x4

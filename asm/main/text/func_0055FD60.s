@@ -28,9 +28,9 @@ glabel func_0055FD60
     /* 45FF1C 0055FD9C B81780A3 */  sb         $zero, %gp_rel(s_bAPlayerSpeaking__23CAEPedSpeechAudioEntity)($gp)
   .L0055FDA0:
     /* 45FF20 0055FDA0 B4000386 */  lh         $v1, 0xB4($s0)
-    /* 45FF24 0055FDA4 8800043C */  lui        $a0, %hi(D_00880B90)
+    /* 45FF24 0055FDA4 8800043C */  lui        $a0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45FF28 0055FDA8 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 45FF2C 0055FDAC 900B8424 */  addiu      $a0, $a0, %lo(D_00880B90)
+    /* 45FF2C 0055FDAC 900B8424 */  addiu      $a0, $a0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45FF30 0055FDB0 40190300 */  sll        $v1, $v1, 5
     /* 45FF34 0055FDB4 21188300 */  addu       $v1, $a0, $v1
     /* 45FF38 0055FDB8 000060A4 */  sh         $zero, 0x0($v1)
@@ -57,7 +57,7 @@ glabel func_0055FD60
     /* 45FF8C 0055FE0C 06000216 */  bne        $s0, $v0, .L0055FE28
     /* 45FF90 0055FE10 00000000 */   nop
     /* 45FF94 0055FE14 B4000386 */  lh         $v1, 0xB4($s0)
-    /* 45FF98 0055FE18 9C178287 */  lh         $v0, %gp_rel(D_0066C98C)($gp)
+    /* 45FF98 0055FE18 9C178287 */  lh         $v0, %gp_rel(s_pConversationPedSlot1__23CAEPedSpeechAudioEntity)($gp)
     /* 45FF9C 0055FE1C 0A006210 */  beq        $v1, $v0, .L0055FE48
     /* 45FFA0 0055FE20 00000000 */   nop
     /* 45FFA4 0055FE24 00000000 */  nop
@@ -67,13 +67,13 @@ glabel func_0055FD60
     /* 45FFB0 0055FE30 1B000216 */  bne        $s0, $v0, .L0055FEA0
     /* 45FFB4 0055FE34 00000000 */   nop
     /* 45FFB8 0055FE38 B4000386 */  lh         $v1, 0xB4($s0)
-    /* 45FFBC 0055FE3C A0178287 */  lh         $v0, %gp_rel(D_0066C990)($gp)
+    /* 45FFBC 0055FE3C A0178287 */  lh         $v0, %gp_rel(s_pConversationPedSlot2__23CAEPedSpeechAudioEntity)($gp)
     /* 45FFC0 0055FE40 17006214 */  bne        $v1, $v0, .L0055FEA0
     /* 45FFC4 0055FE44 00000000 */   nop
   .L0055FE48:
-    /* 45FFC8 0055FE48 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 45FFC8 0055FE48 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45FFCC 0055FE4C 40190300 */  sll        $v1, $v1, 5
-    /* 45FFD0 0055FE50 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 45FFD0 0055FE50 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 45FFD4 0055FE54 04000424 */  addiu      $a0, $zero, 0x4
     /* 45FFD8 0055FE58 21104300 */  addu       $v0, $v0, $v1
     /* 45FFDC 0055FE5C 10000010 */  b          .L0055FEA0
@@ -88,7 +88,7 @@ glabel func_0055FD60
     /* 45FFFC 0055FE7C 08000216 */  bne        $s0, $v0, .L0055FEA0
     /* 460000 0055FE80 00000000 */   nop
     /* 460004 0055FE84 B4000386 */  lh         $v1, 0xB4($s0)
-    /* 460008 0055FE88 9C178287 */  lh         $v0, %gp_rel(D_0066C98C)($gp)
+    /* 460008 0055FE88 9C178287 */  lh         $v0, %gp_rel(s_pConversationPedSlot1__23CAEPedSpeechAudioEntity)($gp)
     /* 46000C 0055FE8C 04004314 */  bne        $v0, $v1, .L0055FEA0
     /* 460010 0055FE90 40110300 */   sll       $v0, $v1, 5
     /* 460014 0055FE94 04000324 */  addiu      $v1, $zero, 0x4
@@ -117,9 +117,9 @@ glabel func_0055FD60
     /* 46006C 0055FEEC 00000000 */   nop
   .L0055FEF0:
     /* 460070 0055FEF0 B4000386 */  lh         $v1, 0xB4($s0)
-    /* 460074 0055FEF4 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 460074 0055FEF4 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460078 0055FEF8 05000424 */  addiu      $a0, $zero, 0x5
-    /* 46007C 0055FEFC 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 46007C 0055FEFC 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460080 0055FF00 40190300 */  sll        $v1, $v1, 5
     /* 460084 0055FF04 21104300 */  addu       $v0, $v0, $v1
     /* 460088 0055FF08 000044A4 */  sh         $a0, 0x0($v0)

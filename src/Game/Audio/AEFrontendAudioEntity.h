@@ -35,5 +35,6 @@ public:
     Bool8 IsLoadingTuneActive();
     void AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffsetdB, float fFrequencyScaling);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     Bool8 IsRadioTuneSoundActive();
 };

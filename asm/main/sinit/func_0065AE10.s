@@ -10,10 +10,10 @@
 nonmatching func_0065AE10, 0x24
 
 glabel func_0065AE10
-    /* 55AF90 0065AE10 8800043C */  lui        $a0, %hi(D_00880B90)
+    /* 55AF90 0065AE10 8800043C */  lui        $a0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 55AF94 0065AE14 5600053C */  lui        $a1, %hi(func_00564730)
     /* 55AF98 0065AE18 5600063C */  lui        $a2, %hi(func_005646E0)
-    /* 55AF9C 0065AE1C 900B8424 */  addiu      $a0, $a0, %lo(D_00880B90)
+    /* 55AF9C 0065AE1C 900B8424 */  addiu      $a0, $a0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 55AFA0 0065AE20 3047A524 */  addiu      $a1, $a1, %lo(func_00564730)
     /* 55AFA4 0065AE24 E046C624 */  addiu      $a2, $a2, %lo(func_005646E0)
     /* 55AFA8 0065AE28 20000724 */  addiu      $a3, $zero, 0x20

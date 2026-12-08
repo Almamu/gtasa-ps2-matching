@@ -117,9 +117,9 @@ glabel func_005643C0
     /* 4646C0 00564540 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4646C4 00564544 08000526 */   addiu     $a1, $s0, 0x8
     /* 4646C8 00564548 AA0002A6 */  sh         $v0, 0xAA($s0)
-    /* 4646CC 0056454C 8800033C */  lui        $v1, %hi(D_00880B90)
+    /* 4646CC 0056454C 8800033C */  lui        $v1, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4646D0 00564550 B4000486 */  lh         $a0, 0xB4($s0)
-    /* 4646D4 00564554 900B6324 */  addiu      $v1, $v1, %lo(D_00880B90)
+    /* 4646D4 00564554 900B6324 */  addiu      $v1, $v1, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4646D8 00564558 AA000586 */  lh         $a1, 0xAA($s0)
     /* 4646DC 0056455C 40210400 */  sll        $a0, $a0, 5
     /* 4646E0 00564560 21186400 */  addu       $v1, $v1, $a0

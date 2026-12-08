@@ -10,10 +10,10 @@
 nonmatching func_00659E70, 0x24
 
 glabel func_00659E70
-    /* 559FF0 00659E70 8200043C */  lui        $a0, %hi(D_0081B420)
+    /* 559FF0 00659E70 8200043C */  lui        $a0, %hi(aCannons__13CWaterCannons)
     /* 559FF4 00659E74 3000053C */  lui        $a1, %hi(__ct__12CWaterCannonFv)
     /* 559FF8 00659E78 3000063C */  lui        $a2, %hi(__dt__12CWaterCannonFv)
-    /* 559FFC 00659E7C 20B48424 */  addiu      $a0, $a0, %lo(D_0081B420)
+    /* 559FFC 00659E7C 20B48424 */  addiu      $a0, $a0, %lo(aCannons__13CWaterCannons)
     /* 55A000 00659E80 4040A524 */  addiu      $a1, $a1, %lo(__ct__12CWaterCannonFv)
     /* 55A004 00659E84 B03FC624 */  addiu      $a2, $a2, %lo(__dt__12CWaterCannonFv)
     /* 55A008 00659E88 DC030724 */  addiu      $a3, $zero, 0x3DC

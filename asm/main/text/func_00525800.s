@@ -1701,14 +1701,14 @@ glabel func_00525800
     /* 4271D8 00527058 7000013C */  lui        $at, %hi(ScriptParams)
     /* 4271DC 0052705C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4271E0 00527060 B0E02584 */  lh         $a1, %lo(ScriptParams)($at)
-    /* 4271E4 00527064 0405160C */  jal        func_00581410
+    /* 4271E4 00527064 0405160C */  jal        PreloadBeatTrack__12CAudioEngineFs
     /* 4271E8 00527068 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 4271EC 0052706C 2E010010 */  b          .L00527528
     /* 4271F0 00527070 2D100000 */   daddu     $v0, $zero, $zero
     /* 4271F4 00527074 00000000 */  nop
   jlabel .L00527078
     /* 4271F8 00527078 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 4271FC 0052707C 6405160C */  jal        func_00581590
+    /* 4271FC 0052707C 6405160C */  jal        GetBeatTrackStatus__12CAudioEngineFv
     /* 427200 00527080 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 427204 00527084 3C160200 */  dsll32     $v0, $v0, 24
     /* 427208 00527088 7000013C */  lui        $at, %hi(ScriptParams)

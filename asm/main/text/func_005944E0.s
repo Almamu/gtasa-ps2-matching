@@ -428,7 +428,7 @@ glabel func_005944E0
     /* 494C24 00594AA4 03004582 */  lb         $a1, 0x3($s2)
     /* 494C28 00594AA8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 494C2C 00594AAC 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 494C30 00594AB0 D403160C */  jal        func_00580F50
+    /* 494C30 00594AB0 D403160C */  jal        StartRadio__12CAudioEngineFScSc
     /* 494C34 00594AB4 02000624 */   addiu     $a2, $zero, 0x2
     /* 494C38 00594AB8 0D000010 */  b          .L00594AF0
     /* 494C3C 00594ABC 00000000 */   nop
@@ -443,7 +443,7 @@ glabel func_005944E0
     /* 494C5C 00594ADC 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 494C60 00594AE0 2D280000 */  daddu      $a1, $zero, $zero
     /* 494C64 00594AE4 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 494C68 00594AE8 FC03160C */  jal        func_00580FF0
+    /* 494C68 00594AE8 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 494C6C 00594AEC 2D300000 */   daddu     $a2, $zero, $zero
   .L00594AF0:
     /* 494C70 00594AF0 DB010010 */  b          .L00595260
@@ -459,7 +459,7 @@ glabel func_005944E0
     /* 494C94 00594B14 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 494C98 00594B18 2D280000 */  daddu      $a1, $zero, $zero
     /* 494C9C 00594B1C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 494CA0 00594B20 FC03160C */  jal        func_00580FF0
+    /* 494CA0 00594B20 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 494CA4 00594B24 2D300000 */   daddu     $a2, $zero, $zero
   .L00594B28:
     /* 494CA8 00594B28 CD010010 */  b          .L00595260
@@ -475,7 +475,7 @@ glabel func_005944E0
     /* 494CCC 00594B4C 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 494CD0 00594B50 2D280000 */  daddu      $a1, $zero, $zero
     /* 494CD4 00594B54 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 494CD8 00594B58 FC03160C */  jal        func_00580FF0
+    /* 494CD8 00594B58 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 494CDC 00594B5C 2D300000 */   daddu     $a2, $zero, $zero
     /* 494CE0 00594B60 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 494CE4 00594B64 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -960,14 +960,14 @@ glabel func_005944E0
     /* 495388 00595208 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 49538C 0059520C 2D284000 */  daddu      $a1, $v0, $zero
     /* 495390 00595210 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 495394 00595214 D403160C */  jal        func_00580F50
+    /* 495394 00595214 D403160C */  jal        StartRadio__12CAudioEngineFScSc
     /* 495398 00595218 2D300000 */   daddu     $a2, $zero, $zero
     /* 49539C 0059521C 0E000010 */  b          .L00595258
     /* 4953A0 00595220 00000000 */   nop
     /* 4953A4 00595224 00000000 */  nop
   .L00595228:
     /* 4953A8 00595228 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 4953AC 0059522C 4004160C */  jal        func_00581100
+    /* 4953AC 0059522C 4004160C */  jal        IsVehicleRadioActive__12CAudioEngineFv
     /* 4953B0 00595230 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 4953B4 00595234 08004010 */  beqz       $v0, .L00595258
     /* 4953B8 00595238 00000000 */   nop

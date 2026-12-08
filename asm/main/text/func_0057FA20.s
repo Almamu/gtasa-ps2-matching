@@ -185,7 +185,7 @@ glabel func_0057FA20
     /* 47FE08 0057FC88 04000424 */  addiu      $a0, $zero, 0x4
     /* 47FE0C 0057FC8C D465150C */  jal        GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
     /* 47FE10 0057FC90 6096A524 */   addiu     $a1, $a1, %lo(D_00649660)
-    /* 47FE14 0057FC94 2066150C */  jal        func_00559880
+    /* 47FE14 0057FC94 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47FE18 0057FC98 06030046 */   mov.s     $f12, $f0
     /* 47FE1C 0057FC9C A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47FE20 0057FCA0 DC002686 */  lh         $a2, 0xDC($s1)

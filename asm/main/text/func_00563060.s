@@ -138,9 +138,9 @@ glabel func_00563060
     /* 4633B4 00563234 00000000 */  nop
   .L00563238:
     /* 4633B8 00563238 B4000386 */  lh         $v1, 0xB4($s0)
-    /* 4633BC 0056323C 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 4633BC 0056323C 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4633C0 00563240 AA000686 */  lh         $a2, 0xAA($s0)
-    /* 4633C4 00563244 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 4633C4 00563244 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4633C8 00563248 2000A427 */  addiu      $a0, $sp, 0x20
     /* 4633CC 0056324C FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 4633D0 00563250 40190300 */  sll        $v1, $v1, 5

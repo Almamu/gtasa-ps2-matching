@@ -60,7 +60,7 @@ glabel func_0088DA90
     /* 1BC 0088DB3C 04006210 */  beq        $v1, $v0, .L0088DB50
     /* 1C0 0088DB40 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 1C4 0088DB44 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1C8 0088DB48 4404160C */  jal        func_00581110
+    /* 1C8 0088DB48 4404160C */  jal        PreloadCutsceneTrack__12CAudioEngineFsUc
     /* 1CC 0088DB4C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0088DB50:
     /* 1D0 0088DB50 7B00113C */  lui        $s1, %hi(D_007A8D30)

@@ -602,7 +602,7 @@ glabel func_004CC2D0
     /* 3CCD38 004CCBB8 480000C6 */  lwc1       $f0, 0x48($s0)
     /* 3CCD3C 004CCBBC 340020E6 */  swc1       $f0, 0x34($s1)
     /* 3CCD40 004CCBC0 4C0000C6 */  lwc1       $f0, 0x4C($s0)
-    /* 3CCD44 004CCBC4 8C7B150C */  jal        func_0055EE30
+    /* 3CCD44 004CCBC4 8C7B150C */  jal        TurnOnJetPack__17CAEPedAudioEntityFv
     /* 3CCD48 004CCBC8 380020E6 */   swc1      $f0, 0x38($s1)
     /* 3CCD4C 004CCBCC 0E002282 */  lb         $v0, 0xE($s1)
     /* 3CCD50 004CCBD0 14002DC6 */  lwc1       $f13, 0x14($s1)

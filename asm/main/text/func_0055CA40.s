@@ -150,7 +150,7 @@ glabel func_0055CA40
     /* 45CDB8 0055CC38 01000010 */  b          .L0055CC40
     /* 45CDBC 0055CC3C 06060046 */   mov.s     $f24, $f0
   .L0055CC40:
-    /* 45CDC0 0055CC40 2066150C */  jal        func_00559880
+    /* 45CDC0 0055CC40 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 45CDC4 0055CC44 06C30046 */   mov.s     $f12, $f24
     /* 45CDC8 0055CC48 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 45CDCC 0055CC4C 00188244 */  mtc1       $v0, $f3
@@ -310,7 +310,7 @@ glabel func_0055CA40
     /* 45CFF0 0055CE70 01000010 */  b          .L0055CE78
     /* 45CFF4 0055CE74 06060046 */   mov.s     $f24, $f0
   .L0055CE78:
-    /* 45CFF8 0055CE78 2066150C */  jal        func_00559880
+    /* 45CFF8 0055CE78 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 45CFFC 0055CE7C 06C30046 */   mov.s     $f12, $f24
     /* 45D000 0055CE80 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 45D004 0055CE84 00188244 */  mtc1       $v0, $f3

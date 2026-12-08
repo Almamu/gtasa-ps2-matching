@@ -248,7 +248,7 @@ glabel func_0057DA30
   .L0057DD74:
     /* 47DEF4 0057DD74 0A006214 */  bne        $v1, $v0, .L0057DDA0
     /* 47DEF8 0057DD78 06CB0046 */   mov.s     $f12, $f25
-    /* 47DEFC 0057DD7C 2066150C */  jal        func_00559880
+    /* 47DEFC 0057DD7C 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47DF00 0057DD80 00000000 */   nop
     /* 47DF04 0057DD84 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47DF08 0057DD88 00088244 */  mtc1       $v0, $f1

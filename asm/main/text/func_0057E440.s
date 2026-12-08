@@ -200,7 +200,7 @@ glabel func_0057E440
     /* 47E868 0057E6E8 0D000010 */  b          .L0057E720
     /* 47E86C 0057E6EC 00000000 */   nop
   .L0057E6F0:
-    /* 47E870 0057E6F0 2066150C */  jal        func_00559880
+    /* 47E870 0057E6F0 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47E874 0057E6F4 00000000 */   nop
     /* 47E878 0057E6F8 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47E87C 0057E6FC 2D204002 */  daddu      $a0, $s2, $zero

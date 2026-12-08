@@ -54,7 +54,7 @@ glabel Terminate__21CAEVehicleAudioEntityFv
     /* 46FA08 0056F888 00608344 */  mtc1       $v1, $f12
     /* 46FA0C 0056F88C 2D204002 */  daddu      $a0, $s2, $zero
     /* 46FA10 0056F890 00688244 */  mtc1       $v0, $f13
-    /* 46FA14 0056F894 ACD5150C */  jal        func_005756B0
+    /* 46FA14 0056F894 ACD5150C */  jal        PlaySkidSound__21CAEVehicleAudioEntityFsff
     /* 46FA18 0056F898 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 46FA1C 0056F89C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 46FA20 0056F8A0 CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
@@ -237,7 +237,7 @@ glabel Terminate__21CAEVehicleAudioEntityFv
     /* 46FCA8 0056FB28 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 46FCAC 0056FB2C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 46FCB0 0056FB30 80004526 */  addiu      $a1, $s2, 0x80
-    /* 46FCB4 0056FB34 FC03160C */  jal        func_00580FF0
+    /* 46FCB4 0056FB34 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 46FCB8 0056FB38 2D300000 */   daddu     $a2, $zero, $zero
     /* 46FCBC 0056FB3C 08000010 */  b          .L0056FB60
     /* 46FCC0 0056FB40 00000000 */   nop
@@ -246,7 +246,7 @@ glabel Terminate__21CAEVehicleAudioEntityFv
     /* 46FCC8 0056FB48 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 46FCCC 0056FB4C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 46FCD0 0056FB50 80004526 */  addiu      $a1, $s2, 0x80
-    /* 46FCD4 0056FB54 FC03160C */  jal        func_00580FF0
+    /* 46FCD4 0056FB54 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 46FCD8 0056FB58 2D300000 */   daddu     $a2, $zero, $zero
     /* 46FCDC 0056FB5C 00000000 */  nop
   jlabel .L0056FB60

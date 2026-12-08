@@ -117,7 +117,7 @@ glabel func_00240DB0
     /* 1410C8 00240F48 8C1E090C */  jal        func_00247A30
     /* 1410CC 00240F4C 00000000 */   nop
     /* 1410D0 00240F50 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 1410D4 00240F54 0C02160C */  jal        func_00580830
+    /* 1410D4 00240F54 0C02160C */  jal        Service__12CAudioEngineFv
     /* 1410D8 00240F58 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1410DC 00240F5C 2D204002 */  daddu      $a0, $s2, $zero
     /* 1410E0 00240F60 4C04090C */  jal        func_00241130

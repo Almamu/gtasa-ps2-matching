@@ -176,7 +176,7 @@ void CAEScriptAudioEntity::PlayLoadedMissionAudio(UInt8 Slot)
         newSound.SetIndividualEnvironment(SOUND_UNDUCKABLE, bDialogue);
         newSound.SetIndividualEnvironment(SOUND_UNCOMPRESSABLE, bDialogue);
         newSound.SetIndividualEnvironment(SOUND_SMOOTH_DUCKING, bDialogue);
-        m_MissionSlotSettings[Slot].pSound = AESoundManager.RequestNewSound(&newSound);
+        m_MissionSlotSettings[Slot].nPS2VirtualChannel = AESoundManager.RequestNewSound(&newSound);  // the PS2's (0x58EE48)
     }
 }
 

@@ -619,7 +619,7 @@ glabel func_00313480
     /* 213F0C 00313D8C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 213F10 00313D90 0A004224 */  addiu      $v0, $v0, 0xA
     /* 213F14 00313D94 3C2C0200 */  dsll32     $a1, $v0, 16
-    /* 213F18 00313D98 0405160C */  jal        func_00581410
+    /* 213F18 00313D98 0405160C */  jal        PreloadBeatTrack__12CAudioEngineFs
     /* 213F1C 00313D9C 3F2C0500 */   dsra32    $a1, $a1, 16
     /* 213F20 00313DA0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 213F24 00313DA4 01000524 */  addiu      $a1, $zero, 0x1

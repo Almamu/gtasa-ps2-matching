@@ -23,7 +23,7 @@ glabel func_00580AF0
     /* 480C98 00580B18 8800043C */   lui       $a0, %hi(AERadioTrackManager)
     /* 480C9C 00580B1C 2D280000 */  daddu      $a1, $zero, $zero
     /* 480CA0 00580B20 401A8424 */  addiu      $a0, $a0, %lo(AERadioTrackManager)
-    /* 480CA4 00580B24 2C95150C */  jal        func_005654B0
+    /* 480CA4 00580B24 2C95150C */  jal        StopRadio__20CAERadioTrackManagerFP21tVehicleAudioSettingsUc
     /* 480CA8 00580B28 01000624 */   addiu     $a2, $zero, 0x1
     /* 480CAC 00580B2C 2004160C */  jal        func_00581080
     /* 480CB0 00580B30 2D200002 */   daddu     $a0, $s0, $zero
@@ -32,14 +32,14 @@ glabel func_00580AF0
     /* 480CBC 00580B3C 00000000 */  nop
   .L00580B40:
     /* 480CC0 00580B40 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 480CC4 00580B44 F05E150C */  jal        func_00557BC0
+    /* 480CC4 00580B44 F05E150C */  jal        GetTrackPlayTime__16CAEAudioHardwareFv
     /* 480CC8 00580B48 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 480CCC 00580B4C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 480CD0 00580B50 2D284000 */  daddu      $a1, $v0, $zero
-    /* 480CD4 00580B54 4092150C */  jal        func_00564900
+    /* 480CD4 00580B54 4092150C */  jal        Service__20CAERadioTrackManagerFi
     /* 480CD8 00580B58 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 480CDC 00580B5C 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 480CE0 00580B60 B85D150C */  jal        func_005576E0
+    /* 480CE0 00580B60 B85D150C */  jal        Service__16CAEAudioHardwareFv
     /* 480CE4 00580B64 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 480CE8 00580B68 46F2140C */  jal        DelayThread
     /* 480CEC 00580B6C E8030424 */   addiu     $a0, $zero, 0x3E8
@@ -50,11 +50,11 @@ glabel func_00580AF0
     /* 480D00 00580B80 2B000010 */  b          .L00580C30
     /* 480D04 00580B84 00000000 */   nop
   .L00580B88:
-    /* 480D08 00580B88 9005160C */  jal        func_00581640
+    /* 480D08 00580B88 9005160C */  jal        IsAmbienceTrackActive__12CAudioEngineFv
     /* 480D0C 00580B8C 2D200002 */   daddu     $a0, $s0, $zero
     /* 480D10 00580B90 09004010 */  beqz       $v0, .L00580BB8
     /* 480D14 00580B94 2D200002 */   daddu     $a0, $s0, $zero
-    /* 480D18 00580B98 9405160C */  jal        func_00581650
+    /* 480D18 00580B98 9405160C */  jal        StopAmbienceTrack__12CAudioEngineFUc
     /* 480D1C 00580B9C 01000524 */   addiu     $a1, $zero, 0x1
     /* 480D20 00580BA0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 480D24 00580BA4 2451160C */  jal        StopSpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFv
@@ -77,14 +77,14 @@ glabel func_00580AF0
     /* 480D64 00580BE4 00000000 */   nop
   .L00580BE8:
     /* 480D68 00580BE8 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 480D6C 00580BEC F05E150C */  jal        func_00557BC0
+    /* 480D6C 00580BEC F05E150C */  jal        GetTrackPlayTime__16CAEAudioHardwareFv
     /* 480D70 00580BF0 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 480D74 00580BF4 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 480D78 00580BF8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 480D7C 00580BFC 3466150C */  jal        func_005598D0
+    /* 480D7C 00580BFC 3466150C */  jal        Service__23CAECutsceneTrackManagerFi
     /* 480D80 00580C00 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 480D84 00580C04 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 480D88 00580C08 B85D150C */  jal        func_005576E0
+    /* 480D88 00580C08 B85D150C */  jal        Service__16CAEAudioHardwareFv
     /* 480D8C 00580C0C 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 480D90 00580C10 46F2140C */  jal        DelayThread
     /* 480D94 00580C14 E8030424 */   addiu     $a0, $zero, 0x3E8

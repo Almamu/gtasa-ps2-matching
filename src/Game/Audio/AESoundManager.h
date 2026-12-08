@@ -169,13 +169,20 @@ public:
     void SetSoundReference(tSoundReference sr) { m_SoundReference = sr; }
 };
 
-#define MAX_VIRTUAL_SOUNDS 300
+// 200 on the PS2 (PC: 300): the loops of AreSoundsPlayingInBankSlot (0x56C4A0) and Reset (0x56A5B0)
+#define MAX_VIRTUAL_SOUNDS 200
+// PS2 only, real name unknown: RequestNewSound's queue (0x56C380 compares its count with 75)
+#define MAX_REQUESTED_SOUNDS 75
 
 class CAESoundManager
 {
     UInt16 m_AllocatedPhysicalChannels;
     Int16 m_AudioHardwareHandle;
-    CAESound m_VirtuallyPlayingSoundList[MAX_VIRTUAL_SOUNDS];
+    // PS2 only, real names unknown: RequestNewSound copies the sound into this queue (at 4, its count at 0x2200) and
+    // returns its index, the "virtual channel" entities keep until their VirtualChannelSoundAllocated gets the sound
+    CAESound m_RequestedSounds[MAX_REQUESTED_SOUNDS];
+    Int16 m_nNumRequestedSounds;
+    CAESound m_VirtuallyPlayingSoundList[MAX_VIRTUAL_SOUNDS];  // 0x2204
     CAEPhysicallyPlayingSound *m_PhysicallyPlayingSoundList;
     Int16 *m_ChannelPosition;
     tSoundReference *m_PrioritisedSoundList;
@@ -193,8 +200,9 @@ public:
     void Service();
     void Reset();
     void PauseManually(Bool8 On);
-    CAESound *RequestNewSound(CAESound *pRequestedSound);
+    Int16 RequestNewSound(CAESound *pRequestedSound);  // the PS2's returns the queue's index (-1: full)
     void CancelVirtualChannelSound(Int16 VirtualChannel);  // PS2 only, real name unknown
+    void CancelRequestedSound(Int16 VirtualChannel);  // PS2 only, an inline (name unknown)
     Int16 AreSoundsPlayingInBankSlot(Int16 BankSlotID);
     Int16 AreSoundsOfThisEventPlayingForThisEntity(Int16 nAudioEvent, CAEAudioEntity *pAudioEntity);
     Int16 AreSoundsOfThisEventPlayingForThisEntityAndPhysical(Int16 nAudioEvent, CAEAudioEntity *pAudioEntity,

@@ -98,7 +98,7 @@ glabel ProcessDummySeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
   .L0057B12C:
     /* 47B2AC 0057B12C 06030046 */  mov.s      $f12, $f0
   .L0057B130:
-    /* 47B2B0 0057B130 2066150C */  jal        func_00559880
+    /* 47B2B0 0057B130 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47B2B4 0057B134 00000000 */   nop
     /* 47B2B8 0057B138 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47B2BC 0057B13C 2D200002 */  daddu      $a0, $s0, $zero

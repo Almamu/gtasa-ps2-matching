@@ -13,7 +13,7 @@ glabel func_00581000
     /* 481180 00581000 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 481184 00581004 1000BFFF */  sd         $ra, 0x10($sp)
     /* 481188 00581008 0000B07F */  sq         $s0, 0x0($sp)
-    /* 48118C 0058100C 6405160C */  jal        func_00581590
+    /* 48118C 0058100C 6405160C */  jal        GetBeatTrackStatus__12CAudioEngineFv
     /* 481190 00581010 2D80A000 */   daddu     $s0, $a1, $zero
     /* 481194 00581014 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 481198 00581018 3F1E0300 */  dsra32     $v1, $v1, 24

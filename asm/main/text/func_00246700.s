@@ -81,7 +81,7 @@ glabel func_00246700
     /* 14697C 002467FC 9C05040C */  jal        func_00101670
     /* 146980 00246800 1F000424 */   addiu     $a0, $zero, 0x1F
     /* 146984 00246804 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 146988 00246808 0C02160C */  jal        func_00580830
+    /* 146988 00246808 0C02160C */  jal        Service__12CAudioEngineFv
     /* 14698C 0024680C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 146990 00246810 B005040C */  jal        func_001016C0
     /* 146994 00246814 00000000 */   nop

@@ -33,13 +33,13 @@ glabel func_00595390
     /* 495554 005953D4 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 495558 005953D8 2D300000 */  daddu      $a2, $zero, $zero
     /* 49555C 005953DC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 495560 005953E0 2861150C */  jal        func_005584A0
+    /* 495560 005953E0 2861150C */  jal        SetChannelFrequencyScalingFactor__16CAEAudioHardwareFsUsf
     /* 495564 005953E4 06A30046 */   mov.s     $f12, $f20
     /* 495568 005953E8 04000586 */  lh         $a1, 0x4($s0)
     /* 49556C 005953EC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 495570 005953F0 06A30046 */  mov.s      $f12, $f20
     /* 495574 005953F4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 495578 005953F8 2861150C */  jal        func_005584A0
+    /* 495578 005953F8 2861150C */  jal        SetChannelFrequencyScalingFactor__16CAEAudioHardwareFsUsf
     /* 49557C 005953FC 01000624 */   addiu     $a2, $zero, 0x1
     /* 495580 00595400 2000BFDF */  ld         $ra, 0x20($sp)
     /* 495584 00595404 0000B4C7 */  lwc1       $f20, 0x0($sp)

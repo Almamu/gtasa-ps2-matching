@@ -15,10 +15,10 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460A98 00560918 A8178393 */  lbu        $v1, %gp_rel(D_0066C998)($gp)
     /* 460A9C 0056091C 56006010 */  beqz       $v1, .L00560A78
     /* 460AA0 00560920 00000000 */   nop
-    /* 460AA4 00560924 9C178487 */  lh         $a0, %gp_rel(D_0066C98C)($gp)
+    /* 460AA4 00560924 9C178487 */  lh         $a0, %gp_rel(s_pConversationPedSlot1__23CAEPedSpeechAudioEntity)($gp)
     /* 460AA8 00560928 05008004 */  bltz       $a0, .L00560940
     /* 460AAC 0056092C 00000000 */   nop
-    /* 460AB0 00560930 A0178387 */  lh         $v1, %gp_rel(D_0066C990)($gp)
+    /* 460AB0 00560930 A0178387 */  lh         $v1, %gp_rel(s_pConversationPedSlot2__23CAEPedSpeechAudioEntity)($gp)
     /* 460AB4 00560934 04006104 */  bgez       $v1, .L00560948
     /* 460AB8 00560938 00000000 */   nop
     /* 460ABC 0056093C 00000000 */  nop
@@ -26,9 +26,9 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460AC0 00560940 4D000010 */  b          .L00560A78
     /* 460AC4 00560944 A81780A3 */   sb        $zero, %gp_rel(D_0066C998)($gp)
   .L00560948:
-    /* 460AC8 00560948 8800033C */  lui        $v1, %hi(D_00880B90)
+    /* 460AC8 00560948 8800033C */  lui        $v1, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460ACC 0056094C 40210400 */  sll        $a0, $a0, 5
-    /* 460AD0 00560950 900B6324 */  addiu      $v1, $v1, %lo(D_00880B90)
+    /* 460AD0 00560950 900B6324 */  addiu      $v1, $v1, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460AD4 00560954 21286400 */  addu       $a1, $v1, $a0
     /* 460AD8 00560958 0000A384 */  lh         $v1, 0x0($a1)
     /* 460ADC 0056095C 0600612C */  sltiu      $at, $v1, 0x6
@@ -46,10 +46,10 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460B08 00560988 F085150C */  jal        StopCurrentSpeech__23CAEPedSpeechAudioEntityFv
     /* 460B0C 0056098C 0400A48C */   lw        $a0, 0x4($a1)
   jlabel .L00560990
-    /* 460B10 00560990 9C178587 */  lh         $a1, %gp_rel(D_0066C98C)($gp)
-    /* 460B14 00560994 8800043C */  lui        $a0, %hi(D_00880B90)
+    /* 460B10 00560990 9C178587 */  lh         $a1, %gp_rel(s_pConversationPedSlot1__23CAEPedSpeechAudioEntity)($gp)
+    /* 460B14 00560994 8800043C */  lui        $a0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460B18 00560998 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 460B1C 0056099C 900B8424 */  addiu      $a0, $a0, %lo(D_00880B90)
+    /* 460B1C 0056099C 900B8424 */  addiu      $a0, $a0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460B20 005609A0 40290500 */  sll        $a1, $a1, 5
     /* 460B24 005609A4 21288500 */  addu       $a1, $a0, $a1
     /* 460B28 005609A8 0000A0A4 */  sh         $zero, 0x0($a1)
@@ -64,7 +64,7 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460B4C 005609CC 1D00A0A0 */  sb         $zero, 0x1D($a1)
     /* 460B50 005609D0 1E00A0A0 */  sb         $zero, 0x1E($a1)
     /* 460B54 005609D4 1C00A0A0 */  sb         $zero, 0x1C($a1)
-    /* 460B58 005609D8 A0178387 */  lh         $v1, %gp_rel(D_0066C990)($gp)
+    /* 460B58 005609D8 A0178387 */  lh         $v1, %gp_rel(s_pConversationPedSlot2__23CAEPedSpeechAudioEntity)($gp)
     /* 460B5C 005609DC 40190300 */  sll        $v1, $v1, 5
     /* 460B60 005609E0 21288300 */  addu       $a1, $a0, $v1
     /* 460B64 005609E4 0000A384 */  lh         $v1, 0x0($a1)
@@ -82,10 +82,10 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460B90 00560A10 F085150C */  jal        StopCurrentSpeech__23CAEPedSpeechAudioEntityFv
     /* 460B94 00560A14 0400A48C */   lw        $a0, 0x4($a1)
   jlabel .L00560A18
-    /* 460B98 00560A18 A0178587 */  lh         $a1, %gp_rel(D_0066C990)($gp)
-    /* 460B9C 00560A1C 8800043C */  lui        $a0, %hi(D_00880B90)
+    /* 460B98 00560A18 A0178587 */  lh         $a1, %gp_rel(s_pConversationPedSlot2__23CAEPedSpeechAudioEntity)($gp)
+    /* 460B9C 00560A1C 8800043C */  lui        $a0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460BA0 00560A20 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 460BA4 00560A24 900B8424 */  addiu      $a0, $a0, %lo(D_00880B90)
+    /* 460BA4 00560A24 900B8424 */  addiu      $a0, $a0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460BA8 00560A28 40290500 */  sll        $a1, $a1, 5
     /* 460BAC 00560A2C 21208500 */  addu       $a0, $a0, $a1
     /* 460BB0 00560A30 000080A4 */  sh         $zero, 0x0($a0)
@@ -103,8 +103,8 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460BE0 00560A60 A81780A3 */  sb         $zero, %gp_rel(D_0066C998)($gp)
     /* 460BE4 00560A64 941780AF */  sw         $zero, %gp_rel(s_pConversationPed1__23CAEPedSpeechAudioEntity)($gp)
     /* 460BE8 00560A68 981780AF */  sw         $zero, %gp_rel(s_pConversationPed2__23CAEPedSpeechAudioEntity)($gp)
-    /* 460BEC 00560A6C 9C1783A7 */  sh         $v1, %gp_rel(D_0066C98C)($gp)
-    /* 460BF0 00560A70 A01783A7 */  sh         $v1, %gp_rel(D_0066C990)($gp)
+    /* 460BEC 00560A6C 9C1783A7 */  sh         $v1, %gp_rel(s_pConversationPedSlot1__23CAEPedSpeechAudioEntity)($gp)
+    /* 460BF0 00560A70 A01783A7 */  sh         $v1, %gp_rel(s_pConversationPedSlot2__23CAEPedSpeechAudioEntity)($gp)
     /* 460BF4 00560A74 00000000 */  nop
   .L00560A78:
     /* 460BF8 00560A78 0000BFDF */  ld         $ra, 0x0($sp)

@@ -31,7 +31,7 @@ static float AE_JETPACK_MASTER_VOLUME = 0.0f;
 // real name unknown: nothing in the original refers to b61388-b6138b, between AE_JETPACK_MASTER_VOLUME and the header
 // constants: a static set to 0, as those come after the plain globals, in definition order (was unk_b61388)
 static int32 pedAudioUnreferencedWord = 0;
-static float AE_JETPACK_GAS_MIN_VOLUME = AE_VOLUME_SILENT;
+static float AE_JETPACK_GAS_MIN_VOLUME = -100.0f;  // the PS2's (0x668884): PC's AE_VOLUME_SILENT
 static float AE_JETPACK_GAS_MAX_VOLUME = -17.0f;
 // real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b613a4)
 static float AE_JETPACK_GAS_VOLUME_RANGE = AE_JETPACK_GAS_MAX_VOLUME - AE_JETPACK_GAS_MIN_VOLUME;
@@ -40,7 +40,7 @@ static float AE_JETPACK_GAS_MIN_FREQ = 0.56f;
 static float AE_JETPACK_GAS_MAX_FREQ = 0.56f;
 // real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b613a8)
 static float AE_JETPACK_GAS_FREQ_RANGE = AE_JETPACK_GAS_MAX_FREQ - AE_JETPACK_GAS_MIN_FREQ;
-static float AE_JETPACK_THRUST_MIN_VOLUME = AE_VOLUME_SILENT;
+static float AE_JETPACK_THRUST_MIN_VOLUME = -100.0f;  // the PS2's (0x668894)
 static float AE_JETPACK_THRUST_MAX_VOLUME = -15.0f;
 // real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b613ac)
 static float AE_JETPACK_THRUST_VOLUME_RANGE = AE_JETPACK_THRUST_MAX_VOLUME - AE_JETPACK_THRUST_MIN_VOLUME;
@@ -123,10 +123,13 @@ void CAEPedAudioEntity::Initialise(CEntity *pPed)
     m_nLastSwimWakeTriggerTimeMs = 0;
     m_bJetPackOn = false;
     m_pJetPackThrustSound = NULL;
+    m_nPS2JetPackThrustChannel = -1;
     m_fCurrentJetPackThrustVolume = AE_VOLUME_SILENT;
     m_pJetPackGasSound = NULL;
+    m_nPS2JetPackGasChannel = -1;
     m_fCurrentJetPackGasVolume = AE_VOLUME_SILENT;
     m_pWindRushSound = NULL;
+    m_nPS2WindRushChannel = -1;
     m_fCurrentWindRushVolume = AE_VOLUME_SILENT;
     m_fCurrentShirtFlapVolume = AE_VOLUME_SILENT;
     m_bInitialised = true;
@@ -226,7 +229,7 @@ void CAEPedAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_SWIM_WAKE];
             if (CTimer::GetTimeInMilliseconds() > m_nLastSwimWakeTriggerTimeMs + 100)
             {
-                fEventVolume -= 20.0f;
+                fEventVolume += -20.0f;  // the PS2 adds -20 (0x55C784)
                 fOldEmittedVolume = pSound->GetEmittedVolume();
                 if (fOldEmittedVolume > fEventVolume)
                 {
@@ -260,6 +263,45 @@ void CAEPedAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
                 pSound->SetRelativeFrequency(1.0f);
             break;
         }
+    }
+}
+
+// PS2 only (0x55C890): the sound waiting for the virtual channel takes it
+void CAEPedAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (pSound)
+    {
+        if (VirtualChannel == m_nPS2JetPackThrustChannel)
+        {
+            m_pJetPackThrustSound = pSound;
+            m_nPS2JetPackThrustChannel = -1;
+        }
+        else if (VirtualChannel == m_nPS2JetPackGasChannel)
+        {
+            m_pJetPackGasSound = pSound;
+            m_nPS2JetPackGasChannel = -1;
+        }
+        else if (VirtualChannel == m_nPS2JetPackRoarChannel)
+        {
+            m_pJetPackRoarSound = pSound;
+            m_nPS2JetPackRoarChannel = -1;
+        }
+        else if (VirtualChannel == m_nPS2WindRushChannel)
+        {
+            m_pWindRushSound = pSound;
+            m_nPS2WindRushChannel = -1;
+        }
+    }
+    else
+    {
+        if (VirtualChannel == m_nPS2JetPackThrustChannel)
+            m_nPS2JetPackThrustChannel = -1;
+        else if (VirtualChannel == m_nPS2JetPackGasChannel)
+            m_nPS2JetPackGasChannel = -1;
+        else if (VirtualChannel == m_nPS2JetPackRoarChannel)
+            m_nPS2JetPackRoarChannel = -1;
+        else if (VirtualChannel == m_nPS2WindRushChannel)
+            m_nPS2WindRushChannel = -1;
     }
 }
 
@@ -1172,13 +1214,14 @@ void CAEPedAudioEntity::TurnOnJetPack()
     if (m_bJetPackOn)
         return;
 
-    if (m_pJetPackGasSound)
+    // the PS2's also waits for the sounds' virtual channels (0x55EE30)
+    if (m_pJetPackGasSound || m_nPS2JetPackGasChannel != -1)
         return;
 
-    if (m_pJetPackThrustSound)
+    if (m_pJetPackThrustSound || m_nPS2JetPackThrustChannel != -1)
         return;
 
-    if (m_pJetPackRoarSound)
+    if (m_pJetPackRoarSound || m_nPS2JetPackRoarChannel != -1)
         return;
 
     m_bJetPackOn = true;
@@ -1192,19 +1235,19 @@ void CAEPedAudioEntity::TurnOnJetPack()
                             AE_VOLUME_SILENT, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
     ScratchSound.SetRelativeFrequency(1.0f);
     ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-    m_pJetPackThrustSound = AESoundManager.RequestNewSound(&ScratchSound);
+    m_nPS2JetPackThrustChannel = AESoundManager.RequestNewSound(&ScratchSound);
 
     ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_GAS_LOOP, this, m_pParentPed->GetPosition(),
                             AE_VOLUME_SILENT, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
     ScratchSound.SetRelativeFrequency(1.0f);
     ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-    m_pJetPackGasSound = AESoundManager.RequestNewSound(&ScratchSound);
+    m_nPS2JetPackGasChannel = AESoundManager.RequestNewSound(&ScratchSound);
 
     ScratchSound.Initialise(SND_BANK_SLOT_FRONTEND_GAME, SND_GENRL_FRONTEND_GAME_CITY_NOISE_L, this,
                             m_pParentPed->GetPosition(), AE_VOLUME_SILENT, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
     ScratchSound.SetRelativeFrequency(1.0f);
     ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-    m_pJetPackRoarSound = AESoundManager.RequestNewSound(&ScratchSound);
+    m_nPS2JetPackRoarChannel = AESoundManager.RequestNewSound(&ScratchSound);
 }
 
 void CAEPedAudioEntity::TurnOffJetPack()
@@ -1215,18 +1258,34 @@ void CAEPedAudioEntity::TurnOffJetPack()
 
 void CAEPedAudioEntity::StopJetPackSound()
 {
+    // the PS2's frees each sound's virtual channel first (0x55F370)
+    if (m_nPS2JetPackThrustChannel != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2JetPackThrustChannel);
+        m_nPS2JetPackThrustChannel = -1;
+    }
     if (m_pJetPackThrustSound)
     {
         m_pJetPackThrustSound->StopSoundAndForget();
         m_pJetPackThrustSound = NULL;
     }
 
+    if (m_nPS2JetPackGasChannel != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2JetPackGasChannel);
+        m_nPS2JetPackGasChannel = -1;
+    }
     if (m_pJetPackGasSound)
     {
         m_pJetPackGasSound->StopSoundAndForget();
         m_pJetPackGasSound = NULL;
     }
 
+    if (m_nPS2JetPackRoarChannel != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2JetPackRoarChannel);
+        m_nPS2JetPackRoarChannel = -1;
+    }
     if (m_pJetPackRoarSound)
     {
         m_pJetPackRoarSound->StopSoundAndForget();

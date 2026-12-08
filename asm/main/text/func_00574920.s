@@ -28,7 +28,7 @@ glabel TurnOffRadioForVehicle__21CAEVehicleAudioEntityFv
     /* 474AD8 00574958 80008524 */  addiu      $a1, $a0, 0x80
     /* 474ADC 0057495C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 474AE0 00574960 2D300000 */  daddu      $a2, $zero, $zero
-    /* 474AE4 00574964 FC03160C */  jal        func_00580FF0
+    /* 474AE4 00574964 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 474AE8 00574968 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 474AEC 0057496C 08000010 */  b          .L00574990
     /* 474AF0 00574970 00000000 */   nop
@@ -37,7 +37,7 @@ glabel TurnOffRadioForVehicle__21CAEVehicleAudioEntityFv
     /* 474AF8 00574978 80008524 */  addiu      $a1, $a0, 0x80
     /* 474AFC 0057497C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 474B00 00574980 2D300000 */  daddu      $a2, $zero, $zero
-    /* 474B04 00574984 FC03160C */  jal        func_00580FF0
+    /* 474B04 00574984 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 474B08 00574988 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 474B0C 0057498C 00000000 */  nop
   jlabel .L00574990

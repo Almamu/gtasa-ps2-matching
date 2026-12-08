@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined
+#pragma auto_inline on
 #include "AERadioTrackManager.h"
 #include "AEAudioEnvironment.h"
 #include "AEAudioHardware.h"
@@ -234,15 +236,9 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
     switch (m_nRadioStatus)
     {
     case RADIO_STARTING:
-        if (m_ActiveSettings.PlayTime < 0)
-            m_ActiveSettings.PlayTime = 0;
-        if (m_bUseBassEnhance)
-            AEAudioHardware.SetBassSetting(m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor);
-        else
-            AEAudioHardware.SetBassSetting(BASS_EQ_NORMAL, m_ActiveSettings.BassFactor);
+        // the PS2's plays the track at once: no bass setting (0x564A38)
         AEAudioHardware.PlayTrack(m_ActiveSettings.TrackIDs[0], m_ActiveSettings.TrackIDs[1], m_ActiveSettings.PlayTime,
-                                  m_ActiveSettings.TrackFlags, m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_USER,
-                                  m_ActiveSettings.TrackTypes[1] == RADIO_TRACK_TYPE_USER);
+                                  m_ActiveSettings.TrackFlags);
         m_nRadioStatus = RADIO_WAITING_TO_PLAY;
         break;
     case RADIO_WAITING_TO_PLAY:
@@ -488,7 +484,7 @@ void CAERadioTrackManager::ResetStatistics()
     m_nStatsStartedCrash1 = 0;
 }
 
-void CAERadioTrackManager::StartRadio(Int8 Station, Int8 BassSetting, float BassFactor, Bool8 bSkipTrack)
+void CAERadioTrackManager::StartRadio(Int8 Station, Int8 BassSetting, Bool8 bSkipTrack)
 {
     if (Station >= NUM_RADIO_STATIONS)
         Station = RS_OFF;
@@ -515,7 +511,6 @@ void CAERadioTrackManager::StartRadio(Int8 Station, Int8 BassSetting, float Bass
 
     m_RequestedSettings.StationID = Station;
     m_RequestedSettings.BassSetting = BassSetting;
-    m_RequestedSettings.BassFactor = BassFactor;
 
     if (Station == RS_OFF)
     {
@@ -526,7 +521,9 @@ void CAERadioTrackManager::StartRadio(Int8 Station, Int8 BassSetting, float Bass
             m_RequestedSettings.MusicTrackIndices[i] = -1;
         }
     }
-    else if (m_StationTrackingList[Station].GameTimeWhenStoppedMs < 0 || !TrackRadioStation(Station, bSkipTrack))
+    // the PS2's reads the requested station back (0x565240)
+    else if (m_StationTrackingList[m_RequestedSettings.StationID].GameTimeWhenStoppedMs < 0 ||
+             !TrackRadioStation(m_RequestedSettings.StationID, bSkipTrack))
     {
         ChooseTracksForStation(m_RequestedSettings.StationID);
         m_RequestedSettings.PlayTime = CAEAudioUtility::GetRandomNumberInRange(0, 300000);
@@ -551,7 +548,7 @@ void CAERadioTrackManager::StartRadio(tVehicleAudioSettings *pSettings)
         return;
 
     if (pSettings->RadioType == AE_RADIO_ES)
-        StartRadio(RS_POLICE_BAND, pSettings->BassSetting, 1.0f /* the PS2's settings have no BassFactor */, false);
+        StartRadio(RS_POLICE_BAND, pSettings->BassSetting, false);
     else if (pSettings->RadioType == AE_RADIO)
     {
         // Auto-retune: back in a vehicle within a minute of leaving the last one (and within 5 game hours), the radio
@@ -576,12 +573,12 @@ void CAERadioTrackManager::StartRadio(tVehicleAudioSettings *pSettings)
                 if (GameClockHoursPassed <= 5)
                 {
                     AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_START, 0.0f, 1.0f);
-                    StartRadio(m_nLastVehicleStationID, pSettings->BassSetting, 1.0f /* the PS2's settings have no BassFactor */, false);
+                    StartRadio(m_nLastVehicleStationID, pSettings->BassSetting, false);
                     return;
                 }
             }
         }
-        StartRadio(pSettings->RadioStation, pSettings->BassSetting, 1.0f /* the PS2's settings have no BassFactor */, false);
+        StartRadio(pSettings->RadioStation, pSettings->BassSetting, false);
     }
 }
 
@@ -626,7 +623,7 @@ void CAERadioTrackManager::StopRadio(tVehicleAudioSettings *pSettings, Bool8 bFo
         else
         {
             m_StationTrackingList[m_ActiveSettings.StationID].TrackingPeriodsMs[0] =
-                m_ActiveSettings.TrackLengthMs - 100 - m_ActiveSettings.PlayTime;
+                m_ActiveSettings.TrackLengthMs - m_ActiveSettings.PlayTime - 100;  // the PS2's order (0x5657A0)
 
             switch (m_ActiveSettings.PlayingTrackType)
             {
@@ -669,8 +666,7 @@ void CAERadioTrackManager::StopRadio(tVehicleAudioSettings *pSettings, Bool8 bFo
                     }
                 }
                 break;
-            case RADIO_TRACK_TYPE_MUSIC:
-            case RADIO_TRACK_TYPE_USER:
+            case RADIO_TRACK_TYPE_MUSIC:  // no user tracks on the PS2 (its jump table has 6 cases)
                 m_StationTrackingList[m_ActiveSettings.StationID].TrackingPeriodsMs[1] = 5000;
                 m_StationTrackingList[m_ActiveSettings.StationID].OldPlayTimeMs = m_ActiveSettings.PlayTime;
                 if (m_ActiveSettings.TrackIDs[0] == m_ActiveSettings.PlayingTrackID)
@@ -758,25 +754,17 @@ void CAERadioTrackManager::SetRadioAutoRetuneOnOff(Bool8 On)
     m_bUseRadioAutoRetune = On;
 }
 
+// the PS2's only keeps the setting (0x565DB0)
 void CAERadioTrackManager::SetBassEnhanceOnOff(Bool8 On)
 {
     m_bUseBassEnhance = On;
-
-    if (m_nRadioStatus == RADIO_PLAYING)
-        SetBassSetting(m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor);
 }
 
-void CAERadioTrackManager::SetBassSetting(Int8 Setting, float BassFactor)
+// the PS2's only keeps the setting (0x565DC0): its settings have no bass factor
+void CAERadioTrackManager::SetBassSetting(Int8 Setting)
 {
     m_RequestedSettings.BassSetting = Setting;
     m_ActiveSettings.BassSetting = Setting;
-    m_RequestedSettings.BassFactor = BassFactor;
-    m_ActiveSettings.BassFactor = BassFactor;
-
-    if (m_bUseBassEnhance)
-        AEAudioHardware.SetBassSetting(Setting, BassFactor);
-    else
-        AEAudioHardware.SetBassSetting(BASS_EQ_NORMAL, BassFactor);
 }
 
 void CAERadioTrackManager::InitialiseRadioStationID(Int8 Station)
@@ -1349,7 +1337,7 @@ void CAERadioTrackManager::CheckForStationRetune()
             StopRadio(NULL, false);
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_CLICK_OFF, 0.0f, 1.0f);
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
-            StartRadio(NewStationID, m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor, false);
+            StartRadio(NewStationID, m_ActiveSettings.BassSetting, false);
             m_nRetunesPending = 0;
             m_nPreviousRetunesPending = 0;
         }
@@ -1373,7 +1361,7 @@ void CAERadioTrackManager::CheckForStationRetune()
             if (CurrentTimeMs > m_nLastRetuneTimeMs + 1500 &&
                 CurrentTimeMs > m_nLastPlayStartTimeMs + PlayStartDelayTimeMs)
             {
-                StartRadio(NewStationID, m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor, false);
+                StartRadio(NewStationID, m_ActiveSettings.BassSetting, false);
                 m_nRetunesPending = 0;
                 m_nPreviousRetunesPending = 0;
             }
@@ -1390,7 +1378,7 @@ void CAERadioTrackManager::CheckForStationRetuneDuringPause()
     {
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_CLICK_OFF, 0.0f, 1.0f);
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
-        StartRadio(RS_OFF, m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor, false);
+        StartRadio(RS_OFF, m_ActiveSettings.BassSetting, false);
         m_nRetuneStationID = -1;
     }
     else if (m_nRetuneStationID >= 0)
@@ -1405,7 +1393,7 @@ void CAERadioTrackManager::CheckForStationRetuneDuringPause()
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_START, 0.0f, 1.0f);
         if (CTimer::GetCurrentTimeInPauseMode() > m_nRetuneTimeMs + 700)
         {
-            StartRadio(m_nRetuneStationID, m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor, false);
+            StartRadio(m_nRetuneStationID, m_ActiveSettings.BassSetting, false);
             m_nRetuneStationID = -1;
         }
     }
@@ -1737,9 +1725,7 @@ void CAERadioTrackManager::CheckForTrackConcatenation()
                 userTracksStuff.SetLastTrackID(m_ActiveSettings.TrackIDs[0]);
                 QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
                 AEAudioHardware.PlayTrack(m_ActiveSettings.TrackIDs[0], m_ActiveSettings.TrackIDs[1], 0,
-                                          m_ActiveSettings.TrackFlags,
-                                          m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_USER,
-                                          m_ActiveSettings.TrackTypes[1] == RADIO_TRACK_TYPE_USER);
+                                          m_ActiveSettings.TrackFlags);
             }
             m_lastRadioMode = userTracksStuff.GetPlayMode();
         }
@@ -1805,8 +1791,7 @@ void CAERadioTrackManager::CheckForTrackConcatenation()
         }
 
         AEAudioHardware.PlayTrack(m_ActiveSettings.TrackIDs[0], m_ActiveSettings.TrackIDs[1], 0,
-                                  m_ActiveSettings.TrackFlags, m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_USER,
-                                  m_ActiveSettings.TrackTypes[1] == RADIO_TRACK_TYPE_USER);
+                                  m_ActiveSettings.TrackFlags);
     }
 }
 

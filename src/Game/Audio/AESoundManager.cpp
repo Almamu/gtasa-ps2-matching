@@ -394,7 +394,7 @@ void CAESound::SetIndividualEnvironment(UInt16 environment, Bool16 tf)
     if (tf)
         m_Environment = m_Environment | environment;
     else
-        m_Environment = m_Environment & (~environment);
+        m_Environment = m_Environment & (environment ^ 0xFFFF);  // the PS2 complements with an xori (0x56A590)
 }
 
 void CAESound::SoundHasFinished()
@@ -531,6 +531,7 @@ void CAESoundManager::Terminate()
     m_PrioritisedSoundList = NULL;
 }
 
+// the PS2's also empties RequestNewSound's queue, telling each waiting entity it gets no sound (0x56A5B0)
 void CAESoundManager::Reset()
 {
     Int16 i;
@@ -540,6 +541,17 @@ void CAESoundManager::Reset()
         if (m_VirtuallyPlayingSoundList[i].GetCurrentlyInUse())
         {
             m_VirtuallyPlayingSoundList[i].StopSound();
+        }
+    }
+
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            m_RequestedSounds[i].UnregisterWithPhysicalEntity();
+            if (m_RequestedSounds[i].GetRequestUpdates() && m_RequestedSounds[i].m_pAudioEntity)
+                m_RequestedSounds[i].m_pAudioEntity->VirtualChannelSoundAllocated(i, NULL);
+            m_RequestedSounds[i].SetCurrentlyInUse(FALSE);
         }
     }
 }
@@ -901,44 +913,36 @@ void CAESoundManager::Service()
     }
 }
 
-// Equivalent: the original's [ecx + eax + 0x5c] in the loop's test, where cl gives [eax + ecx + 0x5c], is in the bytes
-// the crack rewrote (4efb1a-4efb20)
-CAESound *CAESoundManager::RequestNewSound(CAESound *pRequestedSound)
+// The PS2's queues the sound (0x56C380): Service hands it to its entity's VirtualChannelSoundAllocated later, and the
+// caller keeps the index (its "virtual channel")
+Int16 CAESoundManager::RequestNewSound(CAESound *pRequestedSound)
 {
-    Int16 i;
-
-    for (i = 0; i < MAX_VIRTUAL_SOUNDS; i++)
+    if (m_nNumRequestedSounds >= MAX_REQUESTED_SOUNDS)
     {
-        if (!m_VirtuallyPlayingSoundList[i].GetCurrentlyInUse())
-        {
-            m_VirtuallyPlayingSoundList[i] = *pRequestedSound;
-            pRequestedSound->UnregisterWithPhysicalEntity();
-            m_VirtuallyPlayingSoundList[i].NewVPSLentry();
-
-            AEAudioHardware.RequestVirtualChannelSoundInfo(i, m_VirtuallyPlayingSoundList[i].GetSoundID(),
-                                                           m_VirtuallyPlayingSoundList[i].GetBankSlotID());
-
-            break;
-        }
+        pRequestedSound->UnregisterWithPhysicalEntity();
+        return -1;
     }
 
-    if (i < MAX_VIRTUAL_SOUNDS)
-        return &m_VirtuallyPlayingSoundList[i];
-
-    return NULL;
+    m_RequestedSounds[m_nNumRequestedSounds] = *pRequestedSound;
+    pRequestedSound->UnregisterWithPhysicalEntity();
+    return m_nNumRequestedSounds++;
 }
 
 // PS2 only, real name unknown (0x56C430): frees a virtual channel's sound, which CAETwinLoopSoundEntity's
 // StopSoundAndForget calls with its halves
 void CAESoundManager::CancelVirtualChannelSound(Int16 VirtualChannel)
 {
-    m_VirtuallyPlayingSoundList[VirtualChannel].SetCurrentlyInUse(false);
-    if (m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity)
-    {
-        m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity->CleanUpOldReference(
-            &m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity);
-        m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity = NULL;
-    }
+    m_RequestedSounds[VirtualChannel].SetCurrentlyInUse(false);
+    m_RequestedSounds[VirtualChannel].UnregisterWithPhysicalEntity();
+}
+
+// PS2 only, name unknown: the Cancel functions' arm for a queued sound, which tells its entity it gets no sound
+inline void CAESoundManager::CancelRequestedSound(Int16 VirtualChannel)
+{
+    m_RequestedSounds[VirtualChannel].UnregisterWithPhysicalEntity();
+    if (m_RequestedSounds[VirtualChannel].GetRequestUpdates() && m_RequestedSounds[VirtualChannel].m_pAudioEntity)
+        m_RequestedSounds[VirtualChannel].m_pAudioEntity->VirtualChannelSoundAllocated(VirtualChannel, NULL);
+    CancelVirtualChannelSound(VirtualChannel);
 }
 
 Int16 CAESoundManager::AreSoundsPlayingInBankSlot(Int16 BankSlotID)
@@ -961,6 +965,16 @@ Int16 CAESoundManager::AreSoundsPlayingInBankSlot(Int16 BankSlotID)
 
     if (VirtuallyPlaying)
         return AE_SOUND_VIRTUALLY_PLAYING;
+
+    // the PS2's also looks in RequestNewSound's queue
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetBankSlotID() == BankSlotID)
+                return AE_SOUND_VIRTUALLY_PLAYING;
+        }
+    }
 
     return AE_SOUND_NOT_PLAYING;
 }
@@ -986,6 +1000,17 @@ Int16 CAESoundManager::AreSoundsOfThisEventPlayingForThisEntity(Int16 nAudioEven
 
     if (VirtuallyPlaying)
         return AE_SOUND_VIRTUALLY_PLAYING;
+
+    // the PS2's also looks in RequestNewSound's queue
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetAudioEvent() == nAudioEvent &&
+                m_RequestedSounds[i].GetpAudioEntity() == pAudioEntity)
+                return AE_SOUND_VIRTUALLY_PLAYING;
+        }
+    }
 
     return AE_SOUND_NOT_PLAYING;
 }
@@ -1015,6 +1040,18 @@ Int16 CAESoundManager::AreSoundsOfThisEventPlayingForThisEntityAndPhysical(Int16
     if (VirtuallyPlaying)
         return AE_SOUND_VIRTUALLY_PLAYING;
 
+    // the PS2's also looks in RequestNewSound's queue
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetAudioEvent() == nAudioEvent &&
+                m_RequestedSounds[i].GetpAudioEntity() == pAudioEntity &&
+                m_RequestedSounds[i].GetpPhysicalEntity() == (CEntity *)pPhysical)
+                return AE_SOUND_VIRTUALLY_PLAYING;
+        }
+    }
+
     return AE_SOUND_NOT_PLAYING;
 }
 
@@ -1031,6 +1068,16 @@ void CAESoundManager::CancelSoundsOfThisEventPlayingForThisEntity(Int16 nAudioEv
             {
                 m_VirtuallyPlayingSoundList[i].StopSoundAndForget();
             }
+        }
+    }
+
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetAudioEvent() == nAudioEvent &&
+                m_RequestedSounds[i].GetpAudioEntity() == pAudioEntity)
+                CancelRequestedSound(i);
         }
     }
 }
@@ -1053,6 +1100,17 @@ void CAESoundManager::CancelSoundsOfThisEventPlayingForThisEntityAndPhysical(Int
             }
         }
     }
+
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetAudioEvent() == nAudioEvent &&
+                m_RequestedSounds[i].GetpAudioEntity() == pAudioEntity &&
+                m_RequestedSounds[i].GetpPhysicalEntity() == (CEntity *)pPhysical)
+                CancelRequestedSound(i);
+        }
+    }
 }
 
 void CAESoundManager::CancelSoundsInBankSlot(Int16 BankSlotID, Bool8 Forget)
@@ -1073,6 +1131,15 @@ void CAESoundManager::CancelSoundsInBankSlot(Int16 BankSlotID, Bool8 Forget)
             }
         }
     }
+
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetBankSlotID() == BankSlotID)
+                CancelRequestedSound(i);
+        }
+    }
 }
 
 void CAESoundManager::CancelSoundsOwnedByAudioEntity(CAEAudioEntity *pAudioEntity, Bool8 Forget)
@@ -1090,6 +1157,15 @@ void CAESoundManager::CancelSoundsOwnedByAudioEntity(CAEAudioEntity *pAudioEntit
                 else
                     m_VirtuallyPlayingSoundList[i].StopSound();
             }
+        }
+    }
+
+    for (i = 0; i < m_nNumRequestedSounds; i++)
+    {
+        if (m_RequestedSounds[i].GetCurrentlyInUse())
+        {
+            if (m_RequestedSounds[i].GetpAudioEntity() == pAudioEntity)
+                CancelRequestedSound(i);
         }
     }
 }

@@ -61,7 +61,7 @@ glabel func_0057D8C0
     /* 47DAEC 0057D96C 06000224 */  addiu      $v0, $zero, 0x6
     /* 47DAF0 0057D970 09006214 */  bne        $v1, $v0, .L0057D998
     /* 47DAF4 0057D974 00000000 */   nop
-    /* 47DAF8 0057D978 2066150C */  jal        func_00559880
+    /* 47DAF8 0057D978 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47DAFC 0057D97C 00000000 */   nop
     /* 47DB00 0057D980 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47DB04 0057D984 00108244 */  mtc1       $v0, $f2
@@ -70,7 +70,7 @@ glabel func_0057D8C0
     /* 47DB10 0057D990 09000010 */  b          .L0057D9B8
     /* 47DB14 0057D994 400B0046 */   add.s     $f13, $f1, $f0
   .L0057D998:
-    /* 47DB18 0057D998 2066150C */  jal        func_00559880
+    /* 47DB18 0057D998 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47DB1C 0057D99C 00000000 */   nop
     /* 47DB20 0057D9A0 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47DB24 0057D9A4 00108244 */  mtc1       $v0, $f2

@@ -19,9 +19,9 @@ glabel func_005641A0
     /* 464338 005641B8 1B004614 */  bne        $v0, $a2, .L00564228
     /* 46433C 005641BC 2C00A0AF */   sw        $zero, 0x2C($sp)
     /* 464340 005641C0 A40080A0 */  sb         $zero, 0xA4($a0)
-    /* 464344 005641C4 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 464344 005641C4 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 464348 005641C8 B4008384 */  lh         $v1, 0xB4($a0)
-    /* 46434C 005641CC 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 46434C 005641CC 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 464350 005641D0 40190300 */  sll        $v1, $v1, 5
     /* 464354 005641D4 21104300 */  addu       $v0, $v0, $v1
     /* 464358 005641D8 000040A4 */  sh         $zero, 0x0($v0)
@@ -46,9 +46,9 @@ glabel func_005641A0
     /* 4643A4 00564224 00000000 */  nop
   .L00564228:
     /* 4643A8 00564228 B4008384 */  lh         $v1, 0xB4($a0)
-    /* 4643AC 0056422C 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 4643AC 0056422C 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4643B0 00564230 05000624 */  addiu      $a2, $zero, 0x5
-    /* 4643B4 00564234 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 4643B4 00564234 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4643B8 00564238 40190300 */  sll        $v1, $v1, 5
     /* 4643BC 0056423C 21104300 */  addu       $v0, $v0, $v1
     /* 4643C0 00564240 000046A4 */  sh         $a2, 0x0($v0)

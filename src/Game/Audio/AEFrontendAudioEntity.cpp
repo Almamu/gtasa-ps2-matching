@@ -435,8 +435,9 @@ void CAEFrontendAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolume
                 newSound.SetRelativeFrequency(fFrequencyScaling);
                 newSound.SetEnvironment(SOUND_FRONT_END | SOUND_UNCANCELLABLE | SOUND_REQUEST_UPDATES |
                                         SOUND_PLAY_PHYSICALLY | SOUND_UNPAUSABLE | SOUND_UNDUCKABLE);
-                m_pWakeupAmplifierSound = AESoundManager.RequestNewSound(&newSound);
-                m_bWakeupAmplifierEventTriggered = m_pWakeupAmplifierSound != NULL;
+                // the PS2's keeps the virtual channel and sets the flag whatever it gets (0x55B1A8)
+                m_nPS2WakeupAmplifierChannel = AESoundManager.RequestNewSound(&newSound);
+                m_bWakeupAmplifierEventTriggered = TRUE;
             }
         }
         break;
@@ -746,6 +747,24 @@ void CAEFrontendAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
         {
             m_pWakeupAmplifierSound = NULL;
             m_bWakeupAmplifierEventTriggered = false;
+        }
+    }
+}
+
+// PS2 only (0x55C0E0): the wake up sound gets its sound, or can be triggered again
+void CAEFrontendAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (VirtualChannel == m_nPS2WakeupAmplifierChannel)
+    {
+        if (pSound)
+        {
+            m_pWakeupAmplifierSound = pSound;
+            m_nPS2WakeupAmplifierChannel = -1;
+        }
+        else
+        {
+            m_nPS2WakeupAmplifierChannel = -1;
+            m_bWakeupAmplifierEventTriggered = FALSE;
         }
     }
 }

@@ -372,7 +372,7 @@ glabel AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 46DB2C 0056D9AC 34080046 */  c.lt.s     $f1, $f0
     /* 46DB30 0056D9B0 33040045 */  bc1f       .L0056EA80
     /* 46DB34 0056D9B4 00000000 */   nop
-    /* 46DB38 0056D9B8 2066150C */  jal        func_00559880
+    /* 46DB38 0056D9B8 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 46DB3C 0056D9BC 00000000 */   nop
     /* 46DB40 0056D9C0 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 46DB44 0056D9C4 0400038E */  lw         $v1, 0x4($s0)

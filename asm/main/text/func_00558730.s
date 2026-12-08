@@ -224,7 +224,7 @@ glabel func_00558730
     /* 458BB8 00558A38 3C2C1000 */   dsll32    $a1, $s0, 16
     /* 458BBC 00558A3C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 458BC0 00558A40 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 458BC4 00558A44 7CB3150C */  jal        func_0056CDF0
+    /* 458BC4 00558A44 7CB3150C */  jal        GetVirtualChannelForPhysicalChannel__15CAESoundManagerFs
     /* 458BC8 00558A48 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 458BCC 00558A4C 0100013C */  lui        $at, (0x10000 >> 16)
     /* 458BD0 00558A50 3C1C0200 */  dsll32     $v1, $v0, 16

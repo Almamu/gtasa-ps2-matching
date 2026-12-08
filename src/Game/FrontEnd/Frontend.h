@@ -445,60 +445,103 @@ public:
     int8 m_PrefsLanguage;  // 0x8c: CFont::SetScaleLang reads it at 6ffacc
     int8 m_previousLanguage;  // 0x8d
     LANGUAGE m_SystemLanguage;  // 0x90
-    bool8 LoadedLanguage;  // 0x8c
-    Int32 ListSelection;  // 0x90
+    // 0x94-0xf7 on the PS2: not mapped yet (PC's members from LoadedLanguage to bFrontEnd_ReloadObrTxtGxt, which the PS2's
+    // constructor doesn't set, are kept past the PS2's members, for the PC code that names them)
+    uint8 _pad94[0xf8 - 0x94];
+public:
+    bool8 m_fieldps2_f8;  // 0xf8: PS2 only, unknown: the constructor clears it and 0x247A70 sets it
+    // 0xfc, 0x100: PS2 only, unknown: the constructor clears them; 0x3C7000 calls a menu function (0x241280) with them
+    // unless both are -9999
+    int32 m_fieldps2_fc;
+    int32 m_fieldps2_100;
+    bool8 m_fieldps2_104;  // 0x104: PS2 only, unknown: the constructor clears it
+    uint8 _pad105[0x110 - 0x105];
+    // 0x110: the PS2's constructor clears it between WantsToLoad and the map's scale, as PC's does m_fieldf4
+    bool8 m_fieldf4;  // Initialise only goes back to the first screen when it's clear
+private:
+    // 23 on the PS2: the constructor's __construct_array at 0x114, and TexturesLoaded at 0x170 (CurrentScreen is 0x171:
+    // ProcessStreaming, 0x23E24C)
+    CSprite2d FrontEndSprites[SPRITEI_MOUSE_POINTER];  // no mouse pointers on the PS2
+    bool8 TexturesLoaded;  // 0x170
+    Int8 CurrentScreen;  // 0x171
+    Int8 PreviousScreen;  // 0x172 (this and the members after it: by their place, unverified)
+public:
+    int8 m_field15f;  // the save slot chosen (Android's gMobileMenu.SelectedSlot)
+private:
+    uint8 CurrentSelectedMissionPack;
+
+public:
+    bool8 m_field1ade;  // LoadSettings sets it
+private:
+    eMouseButtons MouseButtonJustClicked;
+    eJOY_BUTTONS JoyButtonJustClicked;
+public:
+    bool8 m_field1ae8;  // set when the action being defined is a button combination
+private:
+    bool8 MenuIsAbleToQuit;
+    int8 DisplayWarningScreenForUnboundControls;
+    bool DisplayWarningScreenForUserTrackScanning;
+    Int32 DefaultsFadeCounter;
+    bool8 key_pressed[NUM_MENU_KEYS];
+    Int32 oldMousePosX;
+    Int32 oldMousePosY;
+    Int32 MouseInBounds;
+    Int32 CurrentMouseOption;
+    bool m_bJustEnteredOption;
+    bool8 m_EditingControlOptions;
+    bool8 m_DeleteAllBoundControls;
+    bool8 m_DeleteAllNextDefine;
+    Int32 OptionToChange;
+    Int32 OptionProcessing;
+    bool8 CanBeDefined;
+    bool8 JustExitedRedefine;
+    int CurrentHelperMessage;
+    uint32 TimeToStopPadShaking;
+
+public:
+    // PC's members the PS2's layout hasn't placed (most are PC only): kept here for the PC code that names them
+    bool8 LoadedLanguage;
+    Int32 ListSelection;
     // libGTASA's DWARF member after ListSelection and before gallery_image_buffer, as here (was _pad94)
-    Int32 RenderScreenOnce;  // 0x94
-    char *gallery_image_buffer;  // 0x98: jpeg.cpp's BufferFillInputBuffer reads it at ba67e0
+    Int32 RenderScreenOnce;
+    char *gallery_image_buffer;  // jpeg.cpp's BufferFillInputBuffer reads it at ba67e0
     // libGTASA's DWARF members (Frontend.h:371-375) between gallery_image_buffer and m_PrefsLastUserTrackID, as here, the
     // same four bytes apart (Android's Frontend.h:177-180; was _pad9c)
-    RwRaster *gpJpgTex;  // 0x9c
-    bool8 m_bStartUpFrontEndRequestedForPads;  // 0xa0
-    int32 ScreenXOffset;  // 0xa4
-    int32 ScreenYOffset;  // 0xa8
-    uint32 m_PrefsLastUserTrackID;  // 0xac
-    int8 m_PrefsPlayMode;  // 0xb0
-    bool m_PrefsJoyLeftXInvert;  // 0xb1
-    bool m_PrefsJoyLeftYInvert;  // 0xb2
-    bool m_PrefsJoyRightXInvert;  // 0xb3
-    bool m_PrefsJoyRightYInvert;  // 0xb4
-    bool m_PrefsJoyLeftAxisInvert;  // 0xb5
-    bool m_PrefsJoyRightAxisInvert;  // 0xb6
-    uint8 RedefiningControls;  // 0xb7
-    bool8 DisplayTheMouse;  // 0xb8
-    Int32 MousePosX;  // 0xbc
-    Int32 MousePosY;  // 0xc0
-    bool m_PrefsMipMap;  // 0xc4
-    bool m_PrefsAutoMediaScan;  // 0xc5
-    RwInt32 m_PrefsAntiAliasing;  // 0xc8
-    RwInt32 m_PrefsAntiAliasingDisp;  // 0xcc
-    Int8 m_ControlMethod;  // 0xd0: 0 mouse and keyboard, 1 joypad
-    RwInt32 m_PrefsResolution;  // 0xd4
-    RwInt32 m_PrefsResolutionDisp;  // 0xd8
-    int32 m_PrefsSubSystem;  // 0xdc
-    Int32 WinMousePosX;  // 0xe0
-    Int32 WinMousePosY;  // 0xe4
-    bool m_PrefsSavePhotosToGallery;  // 0xe8
-    bool8 m_MainMenu;  // 0xe9
+    RwRaster *gpJpgTex;
+    bool8 m_bStartUpFrontEndRequestedForPads;
+    int32 ScreenXOffset;
+    int32 ScreenYOffset;
+    uint32 m_PrefsLastUserTrackID;
+    int8 m_PrefsPlayMode;
+    bool m_PrefsJoyLeftXInvert;
+    bool m_PrefsJoyLeftYInvert;
+    bool m_PrefsJoyRightXInvert;
+    bool m_PrefsJoyRightYInvert;
+    bool m_PrefsJoyLeftAxisInvert;
+    bool m_PrefsJoyRightAxisInvert;
+    uint8 RedefiningControls;
+    bool8 DisplayTheMouse;
+    Int32 MousePosX;
+    Int32 MousePosY;
+    bool m_PrefsMipMap;
+    bool m_PrefsAutoMediaScan;
+    RwInt32 m_PrefsAntiAliasing;
+    RwInt32 m_PrefsAntiAliasingDisp;
+    Int8 m_ControlMethod;  // 0 mouse and keyboard, 1 joypad
+    RwInt32 m_PrefsResolution;
+    RwInt32 m_PrefsResolutionDisp;
+    int32 m_PrefsSubSystem;
+    Int32 WinMousePosX;
+    Int32 WinMousePosY;
+    bool m_PrefsSavePhotosToGallery;
+    bool8 m_MainMenu;
 private:
-    uint8 CurrentPadInUse;  // 0xea
-    bool8 bFrontEnd_ReloadObrTxtGxt;  // 0xeb
+    uint8 CurrentPadInUse;
+    bool8 bFrontEnd_ReloadObrTxtGxt;
 public:
-    void *m_fieldec;  // 0xec: CheckRedefineControlInput tests it with pControlEdit
+    void *m_fieldec;  // CheckRedefineControlInput tests it with pControlEdit
 private:
-    RwInt32 *pControlEdit;  // 0xf0
-public:
-    bool8 m_fieldf4;  // 0xf4: Initialise only goes back to the first screen when it's clear
-private:
-    CSprite2d FrontEndSprites[SPRITEI_MAX_NUM];  // 0xf8
-    bool8 TexturesLoaded;  // 0x15c
-    Int8 CurrentScreen;  // 0x15d
-    Int8 PreviousScreen;  // 0x15e
-public:
-    int8 m_field15f;  // 0x15f: the save slot chosen (Android's gMobileMenu.SelectedSlot)
-private:
-    uint8 CurrentSelectedMissionPack;  // 0x160
-
+    RwInt32 *pControlEdit;
 public:
     struct MissionPackStruct
     {
@@ -507,34 +550,7 @@ public:
     };
 
 private:
-    MissionPackStruct MissionPack[NUM_MISSION_PACKS];  // 0x161
-public:
-    bool8 m_field1ade;  // 0x1ade: LoadSettings sets it
-private:
-    eMouseButtons MouseButtonJustClicked;  // 0x1ae0
-    eJOY_BUTTONS JoyButtonJustClicked;  // 0x1ae4
-public:
-    bool8 m_field1ae8;  // 0x1ae8: set when the action being defined is a button combination
-private:
-    bool8 MenuIsAbleToQuit;  // 0x1ae9
-    int8 DisplayWarningScreenForUnboundControls;  // 0x1aea
-    bool DisplayWarningScreenForUserTrackScanning;  // 0x1aeb
-    Int32 DefaultsFadeCounter;  // 0x1aec
-    bool8 key_pressed[NUM_MENU_KEYS];  // 0x1af0
-    Int32 oldMousePosX;  // 0x1af8
-    Int32 oldMousePosY;  // 0x1afc
-    Int32 MouseInBounds;  // 0x1b00
-    Int32 CurrentMouseOption;  // 0x1b04
-    bool m_bJustEnteredOption;  // 0x1b08
-    bool8 m_EditingControlOptions;  // 0x1b09
-    bool8 m_DeleteAllBoundControls;  // 0x1b0a
-    bool8 m_DeleteAllNextDefine;  // 0x1b0b
-    Int32 OptionToChange;  // 0x1b0c
-    Int32 OptionProcessing;  // 0x1b10
-    bool8 CanBeDefined;  // 0x1b14
-    bool8 JustExitedRedefine;  // 0x1b15
-    int CurrentHelperMessage;  // 0x1b18
-    uint32 TimeToStopPadShaking;  // 0x1b1c
+    MissionPackStruct MissionPack[NUM_MISSION_PACKS];
 
 public:
     CMenuManager();

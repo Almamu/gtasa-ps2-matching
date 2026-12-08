@@ -10,7 +10,7 @@ dlabel D_00662FF0
     /* 563170 00662FF0 00000000 */ .word 0x00000000
     /* 563174 00662FF4 00000000 */ .word 0x00000000
     /* 563178 00662FF8 60FD5500 */ .word func_0055FD60
-    /* 56317C 00662FFC D0FF5500 */ .word func_0055FFD0
+    /* 56317C 00662FFC D0FF5500 */ .word VirtualChannelSoundAllocated__23CAEPedSpeechAudioEntityFsP8CAESound
     /* 563180 00663000 80FB5500 */ .word AddScriptSayEvent__23CAEPedSpeechAudioEntityFiiUcUcUc
     /* 563184 00663004 80165600 */ .word func_00561680
     /* 563188 00663008 60305600 */ .word func_00563060

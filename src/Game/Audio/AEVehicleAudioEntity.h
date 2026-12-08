@@ -73,6 +73,7 @@ struct tVehicleAudioSettings
 typedef struct
 {
     Int16 EngineSoundType;
+    Int16 nPS2VirtualChannel;  // PS2 only, name unknown: the sound's virtual channel (Initialise, 0x56F318)
     CAESound *SoundPtr;
 } tEngineSound;
 
@@ -225,6 +226,7 @@ public:
     void AddAudioEvent(tAudioEvent AudioEvent, float fParam1);
     void AddAudioEvent(tAudioEvent AudioEvent, CEntity *pEntity);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);  // vtable 0
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     static void StaticInitialise();
     static void StaticService();
     static tVehicleAudioSettings *StaticGetPlayerVehicleAudioSettingsForRadio();

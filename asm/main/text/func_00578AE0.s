@@ -351,7 +351,7 @@ glabel ProcessAIProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479138 00578FB8 00000000 */   nop
     /* 47913C 00578FBC 00000000 */  nop
   .L00578FC0:
-    /* 479140 00578FC0 2066150C */  jal        func_00559880
+    /* 479140 00578FC0 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 479144 00578FC4 06BB0046 */   mov.s     $f12, $f23
     /* 479148 00578FC8 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47914C 00578FCC 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -485,12 +485,12 @@ glabel ProcessAIProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479320 005791A0 030B0046 */  div.s      $f12, $f1, $f0
     /* 479324 005791A4 00000000 */  nop
     /* 479328 005791A8 00000000 */  nop
-    /* 47932C 005791AC 2066150C */  jal        func_00559880
+    /* 47932C 005791AC 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 479330 005791B0 00000000 */   nop
     /* 479334 005791B4 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 479338 005791B8 00088244 */  mtc1       $v0, $f1
     /* 47933C 005791BC 06BB0046 */  mov.s      $f12, $f23
-    /* 479340 005791C0 2066150C */  jal        func_00559880
+    /* 479340 005791C0 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 479344 005791C4 820D0046 */   mul.s     $f22, $f1, $f0
     /* 479348 005791C8 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47934C 005791CC 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -503,7 +503,7 @@ glabel ProcessAIProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479368 005791E8 800D0046 */   add.s     $f22, $f1, $f0
     /* 47936C 005791EC 00000000 */  nop
   .L005791F0:
-    /* 479370 005791F0 2066150C */  jal        func_00559880
+    /* 479370 005791F0 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 479374 005791F4 06BB0046 */   mov.s     $f12, $f23
     /* 479378 005791F8 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47937C 005791FC 0041023C */  lui        $v0, (0x41000000 >> 16)

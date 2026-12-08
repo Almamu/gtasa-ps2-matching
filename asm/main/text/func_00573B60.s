@@ -70,7 +70,7 @@ glabel func_00573B60
     /* 473DB0 00573C30 05000424 */  addiu      $a0, $zero, 0x5
     /* 473DB4 00573C34 D465150C */  jal        GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
     /* 473DB8 00573C38 7094A524 */   addiu     $a1, $a1, %lo(D_00649470)
-    /* 473DBC 00573C3C 2066150C */  jal        func_00559880
+    /* 473DBC 00573C3C 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 473DC0 00573C40 06030046 */   mov.s     $f12, $f0
     /* 473DC4 00573C44 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 473DC8 00573C48 00088244 */  mtc1       $v0, $f1
@@ -80,7 +80,7 @@ glabel func_00573B60
   .L00573C58:
     /* 473DD8 00573C58 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 473DDC 00573C5C 00008244 */  mtc1       $v0, $f0
-    /* 473DE0 00573C60 2066150C */  jal        func_00559880
+    /* 473DE0 00573C60 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 473DE4 00573C64 01030D46 */   sub.s     $f12, $f0, $f13
     /* 473DE8 00573C68 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 473DEC 00573C6C 00088244 */  mtc1       $v0, $f1

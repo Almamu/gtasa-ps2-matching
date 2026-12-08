@@ -388,9 +388,9 @@ glabel AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
     /* 4641AC 0056402C 9C8D150C */  jal        func_00563670
     /* 4641B0 00564030 2D284002 */   daddu     $a1, $s2, $zero
     /* 4641B4 00564034 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
-    /* 4641B8 00564038 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 4641B8 00564038 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4641BC 0056403C 01000324 */  addiu      $v1, $zero, 0x1
-    /* 4641C0 00564040 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 4641C0 00564040 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4641C4 00564044 21209300 */  addu       $a0, $a0, $s3
     /* 4641C8 00564048 00008480 */  lb         $a0, 0x0($a0)
     /* 4641CC 0056404C 00008444 */  mtc1       $a0, $f0
@@ -421,8 +421,8 @@ glabel AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
     /* 46422C 005640AC 0460150C */  jal        LoadSound__16CAEAudioHardwareFUsUss
     /* 464230 005640B0 3F3C0700 */   dsra32    $a3, $a3, 16
     /* 464234 005640B4 B4008486 */  lh         $a0, 0xB4($s4)
-    /* 464238 005640B8 8800023C */  lui        $v0, %hi(D_00880B90)
-    /* 46423C 005640BC 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 464238 005640B8 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
+    /* 46423C 005640BC 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 464240 005640C0 01000324 */  addiu      $v1, $zero, 0x1
     /* 464244 005640C4 40210400 */  sll        $a0, $a0, 5
     /* 464248 005640C8 21204400 */  addu       $a0, $v0, $a0

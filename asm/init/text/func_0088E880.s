@@ -216,7 +216,7 @@ glabel func_0088E880
     /* 1224 0088EBA4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1228 0088EBA8 C8AB0E0C */  jal        Init__6CRopesFv
     /* 122C 0088EBAC 00000000 */   nop
-    /* 1230 0088EBB0 7C0C0C0C */  jal        func_003031F0
+    /* 1230 0088EBB0 7C0C0C0C */  jal        Init__13CWaterCannonsFv
     /* 1234 0088EBB4 00000000 */   nop
     /* 1238 0088EBB8 148A0C0C */  jal        func_00322850
     /* 123C 0088EBBC 00000000 */   nop

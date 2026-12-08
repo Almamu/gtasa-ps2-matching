@@ -71,6 +71,7 @@ Bool8 CAEAudioUtility::GetBankAndSoundFromScriptSlotAudioEvent(tAudioEvent *pScr
     {
         *pBankID = gScriptBanksLookup[*pScriptSlotAudioEvent - 1800];
         *pSoundID = -1;
+        return true;  // the PS2 returns here (0x559674)
     }
     else if (*pScriptSlotAudioEvent == 0xffff)
     {

@@ -90,7 +90,7 @@ glabel func_0057E8E0
     /* 47EB78 0057E9F8 2CD8150C */  jal        func_005760B0
     /* 47EB7C 0057E9FC 00000000 */   nop
     /* 47EB80 0057EA00 2D202002 */  daddu      $a0, $s1, $zero
-    /* 47EB84 0057EA04 70D9150C */  jal        func_005765C0
+    /* 47EB84 0057EA04 70D9150C */  jal        ProcessVehicleSkidding__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB88 0057EA08 2D280002 */   daddu     $a1, $s0, $zero
     /* 47EB8C 0057EA0C 2D202002 */  daddu      $a0, $s1, $zero
     /* 47EB90 0057EA10 78D7150C */  jal        func_00575DE0

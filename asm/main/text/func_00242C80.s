@@ -128,7 +128,7 @@ glabel func_00242C80
     /* 142FC4 00242E44 00000000 */   nop
     /* 142FC8 00242E48 C8AB0E0C */  jal        Init__6CRopesFv
     /* 142FCC 00242E4C 00000000 */   nop
-    /* 142FD0 00242E50 7C0C0C0C */  jal        func_003031F0
+    /* 142FD0 00242E50 7C0C0C0C */  jal        Init__13CWaterCannonsFv
     /* 142FD4 00242E54 00000000 */   nop
     /* 142FD8 00242E58 6CF7110C */  jal        ReStart__29CDecisionMakerTypesFileLoaderFv
     /* 142FDC 00242E5C 00000000 */   nop

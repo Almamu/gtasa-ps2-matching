@@ -91,6 +91,7 @@ tScannerSlot *CAEPoliceScannerAudioEntity::s_pCurrentSlots;
 uint32 CAEPoliceScannerAudioEntity::s_nPlaybackStartTime;
 uint32 CAEPoliceScannerAudioEntity::s_nAbortPlaybackTime;
 Int16 CAEPoliceScannerAudioEntity::s_nSectionPlaying;
+Int16 CAEPoliceScannerAudioEntity::s_nPS2SoundChannel;
 CAESound *CAEPoliceScannerAudioEntity::s_pSound;
 Bool8 CAEPoliceScannerAudioEntity::s_bStoppingScanner;
 float CAEPoliceScannerAudioEntity::s_fVolumeOffset;
@@ -127,6 +128,18 @@ void CAEPoliceScannerAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayT
         s_pSound = NULL;
         PlayLoadedDialogue();
     }
+}
+
+// PS2 only (0x5A0B40)
+void CAEPoliceScannerAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (pSound)
+    {
+        s_pSound = pSound;
+        s_nPS2SoundChannel = -1;
+    }
+    else
+        s_nPS2SoundChannel = -1;
 }
 
 // The four FinishedPlayingScannerDialogue tail calls are cross-jumped into the last case's, which the original keeps at
@@ -284,8 +297,9 @@ void CAEPoliceScannerAudioEntity::PlayLoadedDialogue()
         newSound.SetAudioEvent(AUDIO_EVENT_CRIME_COMMITTED);
         newSound.SetClientVariable(i);
 
-        s_pSound = AESoundManager.RequestNewSound(&newSound);
-        if (s_pSound)
+        // the PS2's keeps the virtual channel (0x5A1128)
+        s_nPS2SoundChannel = AESoundManager.RequestNewSound(&newSound);
+        if (s_nPS2SoundChannel != -1)
         {
             s_SlotState[i] = AE_PS_SLOT_PLAYING;
             s_nScannerPlaybackState = AE_PS_PLAYING;

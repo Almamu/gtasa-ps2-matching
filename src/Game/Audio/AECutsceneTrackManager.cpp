@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined
+#pragma auto_inline on
 #include "AECutsceneTrackManager.h"
 #include "AEAudioHardware.h"
 #include "AEStreamingChannel.h"
@@ -14,6 +16,9 @@
 enum eCutsceneStreams
 {
     CUTSCENE_STREAM,
+    // PS2 only, real name unknown: the PS2 plays the track on two channels, set up on the left and the right
+    // (StartTrackPlayback, 0x559C50; CheckForPause, 0x559D50, scales both)
+    CUTSCENE_STREAM_PS2_RIGHT,
 };
 
 // The numbers left bare in this file (#4452), Android's literals too: the 14 beat tracks a cutscene picks by number,
@@ -117,6 +122,8 @@ void CAECutsceneTrackManager::CheckForPause()
         fFrequencyScalingFactor = 1.0f;
 
     AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM, fFrequencyScalingFactor);
+    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT,
+                                                     fFrequencyScalingFactor);
 }
 
 void CAECutsceneTrackManager::Service(int TrackPlayTime)
@@ -134,7 +141,7 @@ void CAECutsceneTrackManager::Service(int TrackPlayTime)
     {
     case CUTSCENE_STARTING:
         AEAudioHardware.PlayTrack(m_RequestedSettings.TrackID, -1, m_RequestedSettings.PlayTime,
-                                  m_RequestedSettings.TrackFlags, false, false);
+                                  m_RequestedSettings.TrackFlags);
         m_nCutsceneStatus = CUTSCENE_WAITING_TO_PLAY;
         break;
     case CUTSCENE_WAITING_TO_PLAY:

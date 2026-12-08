@@ -84,10 +84,10 @@ glabel func_00560320
     /* 460598 00560418 2B000010 */  b          .L005604C8
     /* 46059C 0056041C 2D100000 */   daddu     $v0, $zero, $zero
   .L00560420:
-    /* 4605A0 00560420 8800033C */  lui        $v1, %hi(D_00880B90)
+    /* 4605A0 00560420 8800033C */  lui        $v1, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 4605A4 00560424 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 4605A8 00560428 2D200000 */  daddu      $a0, $zero, $zero
-    /* 4605AC 0056042C 900B6324 */  addiu      $v1, $v1, %lo(D_00880B90)
+    /* 4605AC 0056042C 900B6324 */  addiu      $v1, $v1, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
   .L00560430:
     /* 4605B0 00560430 00006284 */  lh         $v0, 0x0($v1)
     /* 4605B4 00560434 04004014 */  bnez       $v0, .L00560448
@@ -112,16 +112,16 @@ glabel func_00560320
     /* 4605F8 00560478 2D180000 */   daddu     $v1, $zero, $zero
     /* 4605FC 0056047C 00000000 */  nop
   .L00560480:
-    /* 460600 00560480 8800023C */  lui        $v0, %hi(D_00880B90)
+    /* 460600 00560480 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 460604 00560484 40210300 */  sll        $a0, $v1, 5
-    /* 460608 00560488 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
+    /* 460608 00560488 900B4224 */  addiu      $v0, $v0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 46060C 0056048C 21204400 */  addu       $a0, $v0, $a0
     /* 460610 00560490 01000324 */  addiu      $v1, $zero, 0x1
     /* 460614 00560494 1E0083A0 */  sb         $v1, 0x1E($a0)
     /* 460618 00560498 04000224 */  addiu      $v0, $zero, 0x4
     /* 46061C 0056049C 000082A4 */  sh         $v0, 0x0($a0)
     /* 460620 005604A0 01000364 */  daddiu     $v1, $zero, 0x1
-    /* 460624 005604A4 9C1785A7 */  sh         $a1, %gp_rel(D_0066C98C)($gp)
+    /* 460624 005604A4 9C1785A7 */  sh         $a1, %gp_rel(s_pConversationPedSlot1__23CAEPedSpeechAudioEntity)($gp)
   .L005604A8:
     /* 460628 005604A8 03006014 */  bnez       $v1, .L005604B8
     /* 46062C 005604AC 2D100000 */   daddu     $v0, $zero, $zero

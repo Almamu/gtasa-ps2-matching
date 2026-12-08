@@ -32,7 +32,7 @@ glabel func_00246F70
     /* 14713C 00246FBC 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 147140 00246FC0 9C13120C */  jal        func_00484E70
     /* 147144 00246FC4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 147148 00246FC8 3C0D0C0C */  jal        func_003034F0
+    /* 147148 00246FC8 3C0D0C0C */  jal        Render__13CWaterCannonsFv
     /* 14714C 00246FCC 00000000 */   nop
     /* 147150 00246FD0 580F828F */  lw         $v0, %gp_rel(NumberOfSearchLights__5CHeli)($gp)
     /* 147154 00246FD4 04004014 */  bnez       $v0, .L00246FE8

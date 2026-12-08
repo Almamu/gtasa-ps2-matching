@@ -1328,6 +1328,67 @@ void CAEVehicleAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
     }
 }
 
+// PS2 only (0x56EE50): the sound waiting for the virtual channel takes it
+void CAEVehicleAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    Int16 i;
+
+    if (m_SurfaceSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_SurfaceSoundPtr = pSound;
+        m_SurfaceSoundPS2 = -1;
+    }
+    else if (m_RoadNoiseSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_RoadNoiseSoundPtr = pSound;
+        m_RoadNoiseSoundPS2 = -1;
+    }
+    else if (m_FlatTyreSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_FlatTyreSoundPtr = pSound;
+        m_FlatTyreSoundPS2 = -1;
+    }
+    else if (m_ReverseSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_ReverseSoundPtr = pSound;
+        m_ReverseSoundPS2 = -1;
+    }
+    else if (m_HornSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_HornSoundPtr = pSound;
+        m_HornSoundPS2 = -1;
+    }
+    else if (m_SirenSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_SirenSoundPtr = pSound;
+        m_SirenSoundPS2 = -1;
+    }
+    else if (m_FastSirenSoundPS2 == VirtualChannel)
+    {
+        if (pSound)
+            m_FastSirenSoundPtr = pSound;
+        m_FastSirenSoundPS2 = -1;
+    }
+    else
+    {
+        for (i = 0; i < AE_SOUND_ENGINE_MAX; i++)
+        {
+            if (m_EngineSounds[i].nPS2VirtualChannel == VirtualChannel && pSound)
+            {
+                m_EngineSounds[i].SoundPtr = pSound;
+                m_EngineSounds[i].nPS2VirtualChannel = -1;
+                return;
+            }
+        }
+    }
+}
+
 Int16 CAEVehicleAudioEntity::RequestBankSlot(Int16 BankId)
 {
     Int16 i;
@@ -1489,6 +1550,7 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
     for (i = 0; i < AE_SOUND_ENGINE_MAX; i++)
     {
         m_EngineSounds[i].EngineSoundType = i;
+        m_EngineSounds[i].nPS2VirtualChannel = -1;
         m_EngineSounds[i].SoundPtr = NULL;
     }
 
@@ -2910,7 +2972,7 @@ Int16 CAEVehicleAudioEntity::RequestNewPlayerCarEngineSound(Int16 SoundType, flo
         break;
     }
 
-    m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
 
     return 0;
 }
@@ -3075,7 +3137,7 @@ float CAEVehicleAudioEntity::GetVolumeForDummyIdle(float fRatio, float fFadeRati
         fVolume += AE_TOWING_VOLUME_INCREASE;
     }
 
-    return fFadeVolume + m_VehicleAudioSetting.EngineVolumeOffset + fVolume;
+    return m_VehicleAudioSetting.EngineVolumeOffset + (fVolume + fFadeVolume);  // the PS2's order (0x5739F8)
 }
 
 float CAEVehicleAudioEntity::GetFrequencyForDummyIdle(float fRatio, float fFadeRatio)
@@ -3150,7 +3212,7 @@ float CAEVehicleAudioEntity::GetVolumeForDummyRev(float fRatio, float fFadeRatio
         fVolume += AE_TOWING_VOLUME_INCREASE;
     }
 
-    return fFadeVolume + m_VehicleAudioSetting.EngineVolumeOffset + fVolume;
+    return m_VehicleAudioSetting.EngineVolumeOffset + (fVolume + fFadeVolume);  // the PS2's order (0x5739F8)
 }
 
 float CAEVehicleAudioEntity::GetFrequencyForDummyRev(float fRatio, float fFadeRatio)
@@ -3222,7 +3284,7 @@ void CAEVehicleAudioEntity::StartVehicleEngineSound(Int16 SoundType, float Frequ
     LocalSound.SetRelativeFrequency(Frequency);
     LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
     LocalSound.SetRollOffFactor(fRollOff);
-    m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
 }
 
 // ProcessDummyStateTransition and ProcessDummyGolfCart inline it, as the original does. The proportion is clamped in
@@ -3796,7 +3858,7 @@ float CAEVehicleAudioEntity::GetVolForPlayerEngineSound(cVehicleParams &vp, Int1
     switch (SoundType)
     {
     case AE_SOUND_CAR_REV:
-        Vol = AE_PLAYER_REV_BASE_VOL + vp.fRealRevsRatio * AE_PLAYER_REV_VOL_RANGE;
+        Vol = AE_PLAYER_REV_BASE_VOL + AE_PLAYER_REV_VOL_RANGE * vp.fRealRevsRatio;  // the PS2's order (0x5754A8)
         break;
     case AE_SOUND_CAR_ID:
         if (vp.pVehicle->GetModelIndex() == MODEL_CADDY)
@@ -3805,7 +3867,7 @@ float CAEVehicleAudioEntity::GetVolForPlayerEngineSound(cVehicleParams &vp, Int1
         }
         else
         {
-            Vol = AE_PLAYER_ID_BASE_VOL + vp.fSpeedRatio * AE_PLAYER_ID_VOL_RANGE;
+            Vol = AE_PLAYER_ID_BASE_VOL + AE_PLAYER_ID_VOL_RANGE * vp.fSpeedRatio;
         }
         break;
     case AE_SOUND_PLAYER_CRZ:
@@ -3815,7 +3877,7 @@ float CAEVehicleAudioEntity::GetVolForPlayerEngineSound(cVehicleParams &vp, Int1
         }
         else
         {
-            Vol = AE_PLAYER_CRZ_BASE_VOL + m_CrzCount * AE_CRZ_MODE_VOL_INCREMENT;
+            Vol = AE_PLAYER_CRZ_BASE_VOL + AE_CRZ_MODE_VOL_INCREMENT * m_CrzCount;
         }
         break;
     case AE_SOUND_PLAYER_AC:
@@ -3943,7 +4005,7 @@ void CAEVehicleAudioEntity::PlayRoadNoiseSound(Int16 RoadNoiseSoundID, float Fre
     LocalSound.SetRelativeFrequency(Frequency);
     LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
     LocalSound.SetRollOffFactor(AE_ROAD_NOISE_ROLL_OFF);
-    m_RoadNoiseSoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_RoadNoiseSoundPS2 = AESoundManager.RequestNewSound(&LocalSound);
 }
 
 void CAEVehicleAudioEntity::PlayFlatTyreSound(Int16 FlatTyreSoundID, float Frequency, float VehicleRelativeVolume)
@@ -3980,7 +4042,7 @@ void CAEVehicleAudioEntity::PlayFlatTyreSound(Int16 FlatTyreSoundID, float Frequ
     LocalSound.SetRelativeFrequency(Frequency);
     LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
     LocalSound.SetRollOffFactor(AE_FLAT_TYRE_ROLL_OFF);
-    m_FlatTyreSoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_FlatTyreSoundPS2 = AESoundManager.RequestNewSound(&LocalSound);
 }
 
 void CAEVehicleAudioEntity::PlayReverseSound(Int16 ReverseSoundID, float Frequency, float VehicleRelativeVolume)
@@ -4016,7 +4078,7 @@ void CAEVehicleAudioEntity::PlayReverseSound(Int16 ReverseSoundID, float Frequen
     LocalSound.SetEmittedVolume(Volume);
     LocalSound.SetRelativeFrequency(Frequency);
     LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-    m_ReverseSoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_ReverseSoundPS2 = AESoundManager.RequestNewSound(&LocalSound);
 }
 
 void CAEVehicleAudioEntity::UpdateGasPedalAudio(CVehicle *pVehicle, Int32 nVehicleType)
@@ -4382,11 +4444,11 @@ void CAEVehicleAudioEntity::ProcessVehicleSkidding(cVehicleParams &VehicleParams
 
     fMaxRatio = fMaxRatio / TotalWheels;
 
-    if (fMaxRatio > 0.00001f)
+    // the PS2's threshold is its silent volume as a ratio (10^(-103/20)), and it adds the adjustments up first (0x5769D0)
+    if (fMaxRatio > 0.000007079f)
     {
         Volume = 20.0f * CAEAudioUtility::AudioLog10(fMaxRatio);
-        VolumeAdjustment += AE_CAR_SKID_MAX_VOL;
-        Volume = VolumeAdjustment + Volume;
+        Volume += AE_CAR_SKID_MAX_VOL + VolumeAdjustment;
         if (Volume < AE_VOLUME_SILENT)
         {
             SurfaceSoundID = -1;
@@ -5987,7 +6049,7 @@ void CAEVehicleAudioEntity::PlayAircraftSound(Int16 SoundType, Int16 SlotID, Int
         LocalSound.SetRelativeFrequency(Frequency);
         LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
 
-        m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+        m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
     }
     else
     {
@@ -6222,7 +6284,7 @@ void CAEVehicleAudioEntity::PlayBicycleSound(Int16 SoundType, Int16 SlotID, Int1
             LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES | SOUND_START_PERCENTAGE);
             LocalSound.SetPlayTime(ClangSoundStartPercent);
 
-            m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+            m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
         }
     }
     else
@@ -6249,7 +6311,7 @@ void CAEVehicleAudioEntity::PlayBicycleSound(Int16 SoundType, Int16 SlotID, Int1
             LocalSound.SetRelativeFrequency(Frequency);
             LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
 
-            m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+            m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
         }
         else
         {
@@ -6414,7 +6476,7 @@ void CAEVehicleAudioEntity::PlayHornOrSiren(Bool8 bHornOn, Bool8 bSirenOn, Bool8
             ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
             ScratchSound.SetRollOffFactor(2.5f);
             ScratchSound.SetDoppler(AE_HORN_DOPPLER);
-            m_HornSoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+            m_HornSoundPS2 = AESoundManager.RequestNewSound(&ScratchSound);
         }
         else
         {
@@ -6457,7 +6519,7 @@ void CAEVehicleAudioEntity::PlayHornOrSiren(Bool8 bHornOn, Bool8 bSirenOn, Bool8
             ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
             ScratchSound.SetRollOffFactor(2.5f);
             ScratchSound.SetDoppler(AE_HORN_DOPPLER);
-            m_HornSoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+            m_HornSoundPS2 = AESoundManager.RequestNewSound(&ScratchSound);
         }
     }
     else if (m_bHornOn && m_HornSoundPtr)
@@ -6493,7 +6555,7 @@ void CAEVehicleAudioEntity::PlayHornOrSiren(Bool8 bHornOn, Bool8 bSirenOn, Bool8
         ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
         ScratchSound.SetRollOffFactor(3.0f);
         ScratchSound.SetDoppler(AE_SIREN_DOPPLER);
-        m_SirenSoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+        m_SirenSoundPS2 = AESoundManager.RequestNewSound(&ScratchSound);
     }
     else if (!bSlowSirenOn && bSlowSirenOnLastFrame)
     {
@@ -6517,7 +6579,7 @@ void CAEVehicleAudioEntity::PlayHornOrSiren(Bool8 bHornOn, Bool8 bSirenOn, Bool8
             ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
             ScratchSound.SetRollOffFactor(3.0f);
             ScratchSound.SetDoppler(AE_SIREN_DOPPLER);
-            m_FastSirenSoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+            m_FastSirenSoundPS2 = AESoundManager.RequestNewSound(&ScratchSound);
         }
     }
     else if (!bFastSirenOn && m_bFastSirenOn)
@@ -6657,7 +6719,7 @@ void CAEVehicleAudioEntity::UpdateBoatSound(Int16 SoundType, Int16 SlotID, Int16
         ScratchSound.SetEmittedVolume(Volume);
         ScratchSound.SetRelativeFrequency(Frequency);
         ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-        m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+        m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&ScratchSound);
     }
     else
     {
@@ -6859,7 +6921,7 @@ void CAEVehicleAudioEntity::UpdateTrainSound(Int16 SoundType, Int16 SlotID, Int1
         ScratchSound.SetEmittedVolume(Volume);
         ScratchSound.SetRelativeFrequency(Frequency);
         ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-        m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+        m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&ScratchSound);
     }
     else
     {
@@ -7500,7 +7562,7 @@ void CAEVehicleAudioEntity::UpdateGenericVehicleSound(Int16 SoundType, Int16 Slo
             ScratchSound.SetEmittedVolume(fVolume);
             ScratchSound.SetRelativeFrequency(fFrequency);
             ScratchSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-            m_EngineSounds[SoundType].SoundPtr = AESoundManager.RequestNewSound(&ScratchSound);
+            m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&ScratchSound);
         }
     }
     else

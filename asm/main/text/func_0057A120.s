@@ -229,7 +229,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A5C4 0057A444 00008244 */  mtc1       $v0, $f0
     /* 47A5C8 0057A448 00000000 */  nop
     /* 47A5CC 0057A44C 01001646 */  sub.s      $f0, $f0, $f22
-    /* 47A5D0 0057A450 2066150C */  jal        func_00559880
+    /* 47A5D0 0057A450 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A5D4 0057A454 02031946 */   mul.s     $f12, $f0, $f25
     /* 47A5D8 0057A458 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47A5DC 0057A45C 0041033C */  lui        $v1, (0x41000000 >> 16)
@@ -243,7 +243,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A5FC 0057A47C 00000000 */  nop
     /* 47A600 0057A480 02081646 */  mul.s      $f0, $f1, $f22
     /* 47A604 0057A484 00080046 */  add.s      $f0, $f1, $f0
-    /* 47A608 0057A488 2066150C */  jal        func_00559880
+    /* 47A608 0057A488 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A60C 0057A48C 02031946 */   mul.s     $f12, $f0, $f25
     /* 47A610 0057A490 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47A614 0057A494 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -252,7 +252,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A620 0057A4A0 00000000 */  nop
     /* 47A624 0057A4A4 02100046 */  mul.s      $f0, $f2, $f0
     /* 47A628 0057A4A8 800D0046 */  add.s      $f22, $f1, $f0
-    /* 47A62C 0057A4AC 2066150C */  jal        func_00559880
+    /* 47A62C 0057A4AC 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A630 0057A4B0 06CB0046 */   mov.s     $f12, $f25
     /* 47A634 0057A4B4 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47A638 0057A4B8 803F053C */  lui        $a1, (0x3F800000 >> 16)
@@ -400,12 +400,12 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A840 0057A6C0 030B0046 */  div.s      $f12, $f1, $f0
     /* 47A844 0057A6C4 00000000 */  nop
     /* 47A848 0057A6C8 00000000 */  nop
-    /* 47A84C 0057A6CC 2066150C */  jal        func_00559880
+    /* 47A84C 0057A6CC 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A850 0057A6D0 00000000 */   nop
     /* 47A854 0057A6D4 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47A858 0057A6D8 00088244 */  mtc1       $v0, $f1
     /* 47A85C 0057A6DC 06CB0046 */  mov.s      $f12, $f25
-    /* 47A860 0057A6E0 2066150C */  jal        func_00559880
+    /* 47A860 0057A6E0 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A864 0057A6E4 020D0046 */   mul.s     $f20, $f1, $f0
     /* 47A868 0057A6E8 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47A86C 0057A6EC 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -418,7 +418,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A888 0057A708 000D0046 */   add.s     $f20, $f1, $f0
     /* 47A88C 0057A70C 00000000 */  nop
   .L0057A710:
-    /* 47A890 0057A710 2066150C */  jal        func_00559880
+    /* 47A890 0057A710 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A894 0057A714 06CB0046 */   mov.s     $f12, $f25
     /* 47A898 0057A718 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47A89C 0057A71C 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -459,7 +459,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A918 0057A798 0C004228 */  slti       $v0, $v0, 0xC
     /* 47A91C 0057A79C F0FF4014 */  bnez       $v0, .L0057A760
     /* 47A920 0057A7A0 06CB0046 */   mov.s     $f12, $f25
-    /* 47A924 0057A7A4 2066150C */  jal        func_00559880
+    /* 47A924 0057A7A4 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A928 0057A7A8 00000000 */   nop
     /* 47A92C 0057A7AC A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47A930 0057A7B0 2D202002 */  daddu      $a0, $s1, $zero
@@ -483,7 +483,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A974 0057A7F4 0C000224 */  addiu      $v0, $zero, 0xC
     /* 47A978 0057A7F8 1D006214 */  bne        $v1, $v0, .L0057A870
     /* 47A97C 0057A7FC 06CB0046 */   mov.s     $f12, $f25
-    /* 47A980 0057A800 2066150C */  jal        func_00559880
+    /* 47A980 0057A800 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47A984 0057A804 00000000 */   nop
     /* 47A988 0057A808 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47A98C 0057A80C 2D202002 */  daddu      $a0, $s1, $zero

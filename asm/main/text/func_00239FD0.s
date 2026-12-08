@@ -28,7 +28,7 @@ glabel func_00239FD0
     /* 13A18C 0023A00C 00000000 */   nop
   .L0023A010:
     /* 13A190 0023A010 67000592 */  lbu        $a1, 0x67($s0)
-    /* 13A194 0023A014 80F8080C */  jal        func_0023E200
+    /* 13A194 0023A014 80F8080C */  jal        ProcessStreaming__12CMenuManagerFUc
     /* 13A198 0023A018 2D200002 */   daddu     $a0, $s0, $zero
     /* 13A19C 0023A01C 50FB080C */  jal        func_0023ED40
     /* 13A1A0 0023A020 2D200002 */   daddu     $a0, $s0, $zero

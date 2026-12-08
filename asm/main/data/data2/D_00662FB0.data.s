@@ -9,6 +9,6 @@ nonmatching D_00662FB0
 dlabel D_00662FB0
     /* 563130 00662FB0 00000000 */ .word 0x00000000
     /* 563134 00662FB4 00000000 */ .word 0x00000000
-    /* 563138 00662FB8 70C55500 */ .word func_0055C570
-    /* 56313C 00662FBC 90C85500 */ .word func_0055C890
+    /* 563138 00662FB8 70C55500 */ .word UpdateParameters__17CAEPedAudioEntityFP8CAESounds
+    /* 56313C 00662FBC 90C85500 */ .word VirtualChannelSoundAllocated__17CAEPedAudioEntityFsP8CAESound
 enddlabel D_00662FB0

@@ -348,7 +348,7 @@ glabel func_00583D50
     /* 4843B4 00584234 2D304002 */  daddu      $a2, $s2, $zero
     /* 4843B8 00584238 2D382002 */  daddu      $a3, $s1, $zero
     /* 4843BC 0058423C 2D400002 */  daddu      $t0, $s0, $zero
-    /* 4843C0 00584240 D812160C */  jal        func_00584B60
+    /* 4843C0 00584240 D812160C */  jal        AddCollisionSoundToList__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcsi
     /* 4843C4 00584244 02000A24 */   addiu     $t2, $zero, 0x2
     /* 4843C8 00584248 8000A427 */  addiu      $a0, $sp, 0x80
     /* 4843CC 0058424C A4A7150C */  jal        __dt__8CAESoundFv

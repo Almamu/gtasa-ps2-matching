@@ -32,7 +32,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474C38 00574AB8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 474C3C 00574ABC 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 474C40 00574AC0 80000526 */  addiu      $a1, $s0, 0x80
-    /* 474C44 00574AC4 FC03160C */  jal        func_00580FF0
+    /* 474C44 00574AC4 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 474C48 00574AC8 2D300000 */   daddu     $a2, $zero, $zero
     /* 474C4C 00574ACC 08000010 */  b          .L00574AF0
     /* 474C50 00574AD0 00000000 */   nop
@@ -41,7 +41,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474C58 00574AD8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 474C5C 00574ADC 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 474C60 00574AE0 80000526 */  addiu      $a1, $s0, 0x80
-    /* 474C64 00574AE4 FC03160C */  jal        func_00580FF0
+    /* 474C64 00574AE4 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 474C68 00574AE8 2D300000 */   daddu     $a2, $zero, $zero
     /* 474C6C 00574AEC 00000000 */  nop
   jlabel .L00574AF0
@@ -94,7 +94,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474D10 00574B90 2D200002 */  daddu      $a0, $s0, $zero
     /* 474D14 00574B94 CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
     /* 474D18 00574B98 00688244 */  mtc1       $v0, $f13
-    /* 474D1C 00574B9C ACD5150C */  jal        func_005756B0
+    /* 474D1C 00574B9C ACD5150C */  jal        PlaySkidSound__21CAEVehicleAudioEntityFsff
     /* 474D20 00574BA0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 474D24 00574BA4 5801048E */  lw         $a0, 0x158($s0)
     /* 474D28 00574BA8 0B008010 */  beqz       $a0, .L00574BD8

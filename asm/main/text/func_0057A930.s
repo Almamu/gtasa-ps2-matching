@@ -238,7 +238,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47ADF4 0057AC74 00008244 */  mtc1       $v0, $f0
     /* 47ADF8 0057AC78 00000000 */  nop
     /* 47ADFC 0057AC7C 01001546 */  sub.s      $f0, $f0, $f21
-    /* 47AE00 0057AC80 2066150C */  jal        func_00559880
+    /* 47AE00 0057AC80 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47AE04 0057AC84 02031446 */   mul.s     $f12, $f0, $f20
     /* 47AE08 0057AC88 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47AE0C 0057AC8C 0041033C */  lui        $v1, (0x41000000 >> 16)
@@ -252,7 +252,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47AE2C 0057ACAC 00000000 */  nop
     /* 47AE30 0057ACB0 02081546 */  mul.s      $f0, $f1, $f21
     /* 47AE34 0057ACB4 00080046 */  add.s      $f0, $f1, $f0
-    /* 47AE38 0057ACB8 2066150C */  jal        func_00559880
+    /* 47AE38 0057ACB8 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47AE3C 0057ACBC 02031446 */   mul.s     $f12, $f0, $f20
     /* 47AE40 0057ACC0 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47AE44 0057ACC4 00108244 */  mtc1       $v0, $f2
@@ -260,7 +260,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47AE4C 0057ACCC 02100046 */  mul.s      $f0, $f2, $f0
     /* 47AE50 0057ACD0 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 47AE54 0057ACD4 00088244 */  mtc1       $v0, $f1
-    /* 47AE58 0057ACD8 2066150C */  jal        func_00559880
+    /* 47AE58 0057ACD8 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47AE5C 0057ACDC 400D0046 */   add.s     $f21, $f1, $f0
     /* 47AE60 0057ACE0 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47AE64 0057ACE4 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -396,12 +396,12 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47B040 0057AEC0 030B0046 */  div.s      $f12, $f1, $f0
     /* 47B044 0057AEC4 00000000 */  nop
     /* 47B048 0057AEC8 00000000 */  nop
-    /* 47B04C 0057AECC 2066150C */  jal        func_00559880
+    /* 47B04C 0057AECC 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47B050 0057AED0 00000000 */   nop
     /* 47B054 0057AED4 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 47B058 0057AED8 00088244 */  mtc1       $v0, $f1
     /* 47B05C 0057AEDC 06D30046 */  mov.s      $f12, $f26
-    /* 47B060 0057AEE0 2066150C */  jal        func_00559880
+    /* 47B060 0057AEE0 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47B064 0057AEE4 020E0046 */   mul.s     $f24, $f1, $f0
     /* 47B068 0057AEE8 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47B06C 0057AEEC 0041023C */  lui        $v0, (0x41000000 >> 16)
@@ -414,7 +414,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47B088 0057AF08 000E0046 */   add.s     $f24, $f1, $f0
     /* 47B08C 0057AF0C 00000000 */  nop
   .L0057AF10:
-    /* 47B090 0057AF10 2066150C */  jal        func_00559880
+    /* 47B090 0057AF10 2066150C */  jal        AudioLog10__15CAEAudioUtilityFf
     /* 47B094 0057AF14 06D30046 */   mov.s     $f12, $f26
     /* 47B098 0057AF18 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 47B09C 0057AF1C 0041023C */  lui        $v0, (0x41000000 >> 16)

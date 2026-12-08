@@ -17,24 +17,24 @@ glabel StopScanner__27CAEPoliceScannerAudioEntityFUc
     /* 4A16C0 005A1540 01000324 */   addiu     $v1, $zero, 0x1
     /* 4A16C4 005A1544 14008010 */  beqz       $a0, .L005A1598
     /* 4A16C8 005A1548 4C1A83A3 */   sb        $v1, %gp_rel(s_bStoppingScanner__27CAEPoliceScannerAudioEntity)($gp)
-    /* 4A16CC 005A154C 481A848F */  lw         $a0, %gp_rel(D_0066CC38)($gp)
+    /* 4A16CC 005A154C 481A848F */  lw         $a0, %gp_rel(s_pSound__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A16D0 005A1550 07008010 */  beqz       $a0, .L005A1570
     /* 4A16D4 005A1554 00000000 */   nop
     /* 4A16D8 005A1558 98A8150C */  jal        StopSoundAndForget__8CAESoundFv
     /* 4A16DC 005A155C 00000000 */   nop
     /* 4A16E0 005A1560 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 4A16E4 005A1564 481A80AF */  sw         $zero, %gp_rel(D_0066CC38)($gp)
+    /* 4A16E4 005A1564 481A80AF */  sw         $zero, %gp_rel(s_pSound__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A16E8 005A1568 09000010 */  b          .L005A1590
-    /* 4A16EC 005A156C 441A82A7 */   sh        $v0, %gp_rel(D_0066CC34)($gp)
+    /* 4A16EC 005A156C 441A82A7 */   sh        $v0, %gp_rel(s_nPS2SoundChannel__27CAEPoliceScannerAudioEntity)($gp)
   .L005A1570:
-    /* 4A16F0 005A1570 441A8587 */  lh         $a1, %gp_rel(D_0066CC34)($gp)
+    /* 4A16F0 005A1570 441A8587 */  lh         $a1, %gp_rel(s_nPS2SoundChannel__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A16F4 005A1574 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 4A16F8 005A1578 0500A210 */  beq        $a1, $v0, .L005A1590
     /* 4A16FC 005A157C 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 4A1700 005A1580 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 4A1704 005A1584 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 4A1708 005A1588 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 4A170C 005A158C 441A82A7 */  sh         $v0, %gp_rel(D_0066CC34)($gp)
+    /* 4A170C 005A158C 441A82A7 */  sh         $v0, %gp_rel(s_nPS2SoundChannel__27CAEPoliceScannerAudioEntity)($gp)
   .L005A1590:
     /* 4A1710 005A1590 A484160C */  jal        FinishedPlayingScannerDialogue__27CAEPoliceScannerAudioEntityFv
     /* 4A1714 005A1594 00000000 */   nop

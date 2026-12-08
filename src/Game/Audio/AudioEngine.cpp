@@ -28,6 +28,8 @@
 #include "AEAudioHardware.h"
 #include "AECutsceneTrackManager.h"
 #include "AEPoliceScannerAudioEntity.h"
+// libkernl's (eekernel.h), which the PS2's StopCutsceneTrack waits with
+extern "C" int DelayThread(int usec);  // the PS2 waits 1 ms a round in each of this file's waits
 #include "AERadioTrackManager.h"
 #include "AESoundManager.h"
 #include "AETwinLoopSoundManager.h"
@@ -56,9 +58,10 @@ void CAudioEngine::Service()
     TrackPlayTime = AEAudioHardware.GetTrackPlayTime();
     AEAudioHardware.GetChannelPlayTimes(m_nAudioStreamClientHandle, NULL);
 
+    // the PS2's stops the track itself (0x5808C0)
     if (m_bPlayingMissionCompleteTrack && TrackPlayTime == STREAM_STATUS_STARVED)
     {
-        m_bStoppingMissionCompleteTrack = true;
+        StopCutsceneTrack(false);
     }
     else if (m_bStoppingMissionCompleteTrack && TrackPlayTime == STREAM_STATUS_STOPPED)
     {
@@ -131,6 +134,7 @@ void CAudioEngine::Reset()
         {
             AERadioTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
     else if (IsAmbienceTrackActive())
@@ -146,6 +150,7 @@ void CAudioEngine::Reset()
         {
             AECutsceneTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
 
@@ -332,7 +337,7 @@ void CAudioEngine::ReportDoorMovement(CPhysical *pDoor)
 void CAudioEngine::StartRadio(Int8 Station, Int8 BassSetting)
 {
     if (GetBeatTrackStatus() == CUTSCENE_TRACK_STOPPED)
-        AERadioTrackManager.StartRadio(Station, BassSetting, 0.0f, false);
+        AERadioTrackManager.StartRadio(Station, BassSetting, false);  // PS2: 0x580F50
 }
 
 void CAudioEngine::StartRadio(tVehicleAudioSettings *pSettings)
@@ -364,7 +369,7 @@ void CAudioEngine::SetBassEnhanceOnOff(Bool8 On)
 
 void CAudioEngine::SetRadioBassSetting(Int8 Setting)
 {
-    AERadioTrackManager.SetBassSetting(Setting, 1.0f);
+    AERadioTrackManager.SetBassSetting(Setting);
 }
 
 void CAudioEngine::InitialiseRadioStationID(Int8 Station)
@@ -426,13 +431,14 @@ void CAudioEngine::PreloadCutsceneTrack(Int16 TrackID, Bool8 bWaitForPreload)
     if (IsRadioOn())
     {
         m_nActiveRadioStationBeforeCutscene = AERadioTrackManager.GetCurrentRadioStationID();
-        AERadioTrackManager.StopRadio(CAEVehicleAudioEntity::StaticGetPlayerVehicleAudioSettingsForRadio(), true);
+        AERadioTrackManager.StopRadio(NULL, true);  // the PS2 passes no settings (0x581144)
         ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
 
         while (IsRadioOn())
         {
             AERadioTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
     else if (IsAmbienceTrackActive())
@@ -448,6 +454,7 @@ void CAudioEngine::PreloadCutsceneTrack(Int16 TrackID, Bool8 bWaitForPreload)
         {
             AECutsceneTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
 
@@ -469,12 +476,13 @@ void CAudioEngine::StopCutsceneTrack(Bool8 bWaitForFinish)
         {
             AECutsceneTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);  // the PS2's (0x581318)
         }
 
         if (m_nActiveRadioStationBeforeCutscene >= 0)
         {
             if (AERadioTrackManager.IsVehicleRadioActive())
-                AERadioTrackManager.StartRadio(m_nActiveRadioStationBeforeCutscene, 0, 0.0f, false);
+                AERadioTrackManager.StartRadio(m_nActiveRadioStationBeforeCutscene, 0, false);
             m_nActiveRadioStationBeforeCutscene = -1;
         }
         else if (IsVehicleRadioActive())
@@ -508,13 +516,14 @@ void CAudioEngine::PreloadBeatTrack(Int16 BeatTrack)
     if (IsRadioOn())
     {
         m_nActiveRadioStationBeforeCutscene = AERadioTrackManager.GetCurrentRadioStationID();
-        AERadioTrackManager.StopRadio(CAEVehicleAudioEntity::StaticGetPlayerVehicleAudioSettingsForRadio(), true);
+        AERadioTrackManager.StopRadio(NULL, true);  // the PS2 passes no settings (0x581144)
         ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
 
         while (IsRadioOn())
         {
             AERadioTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
     else if (IsAmbienceTrackActive())
@@ -530,6 +539,7 @@ void CAudioEngine::PreloadBeatTrack(Int16 BeatTrack)
         {
             AECutsceneTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
 
@@ -586,6 +596,7 @@ void CAudioEngine::StopAmbienceTrack(Bool8 bWaitForFinish)
         {
             AEAmbienceTrackManager.Service(AEAudioHardware.GetTrackPlayTime());
             AEAudioHardware.Service();
+            DelayThread(1000);
         }
     }
 }

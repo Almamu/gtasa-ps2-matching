@@ -11,11 +11,11 @@ nonmatching func_008A1510, 0x204
 
 glabel func_008A1510
     /* 13B90 008A1510 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 13B94 008A1514 8800043C */  lui        $a0, %hi(D_00880B90)
+    /* 13B94 008A1514 8800043C */  lui        $a0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 13B98 008A1518 3000BFFF */  sd         $ra, 0x30($sp)
     /* 13B9C 008A151C 2D280000 */  daddu      $a1, $zero, $zero
     /* 13BA0 008A1520 2000B27F */  sq         $s2, 0x20($sp)
-    /* 13BA4 008A1524 900B8424 */  addiu      $a0, $a0, %lo(D_00880B90)
+    /* 13BA4 008A1524 900B8424 */  addiu      $a0, $a0, %lo(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)
     /* 13BA8 008A1528 1000B17F */  sq         $s1, 0x10($sp)
     /* 13BAC 008A152C 0000B07F */  sq         $s0, 0x0($sp)
     /* 13BB0 008A1530 FFFF0324 */  addiu      $v1, $zero, -0x1

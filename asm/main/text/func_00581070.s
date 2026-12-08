@@ -11,7 +11,7 @@ nonmatching func_00581070, 0xC
 
 glabel func_00581070
     /* 4811F0 00581070 8800043C */  lui        $a0, %hi(AERadioTrackManager)
-    /* 4811F4 00581074 74971508 */  j          func_00565DD0
+    /* 4811F4 00581074 74971508 */  j          InitialiseRadioStationID__20CAERadioTrackManagerFSc
     /* 4811F8 00581078 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
 endlabel func_00581070
     /* 4811FC 0058107C 00000000 */  nop

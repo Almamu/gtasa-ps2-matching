@@ -59,8 +59,7 @@ typedef struct
     Int32 TrackLengthMs;
     char TrackFlags;
     Int8 StationID;
-    Int8 BassSetting;
-    float BassFactor;
+    Int8 BassSetting;  // the PS2's settings have no BassFactor after it: 56 bytes (StartRadio, 0x5650C0, sets TrackTypes at 0x27)
     Int8 TrackTypes[RADIO_NUM_LINED_UP_TRACKS];
     Int8 PlayingTrackType;
     Int8 PreviousTrackType;
@@ -164,13 +163,13 @@ public:
     void ResetStatistics();
     static bool Save();
     static bool Load();
-    void StartRadio(Int8 Station, Int8 BassSetting, float BassFactor, Bool8 bSkipTrack);
+    void StartRadio(Int8 Station, Int8 BassSetting, Bool8 bSkipTrack);  // the PS2's has no BassFactor (0x5650C0)
     void StartRadio(tVehicleAudioSettings *pSettings);
     void StopRadio(tVehicleAudioSettings *pSettings, Bool8 bForceStop);
     void RetuneRadio(Int8 Station);
     void SetRadioAutoRetuneOnOff(Bool8 On);
     void SetBassEnhanceOnOff(Bool8 On);
-    void SetBassSetting(Int8 Setting, float BassFactor);
+    void SetBassSetting(Int8 Setting);  // the PS2's has no BassFactor (0x565DC0)
     void InitialiseRadioStationID(Int8 Station);
     Bool8 IsRadioOn();
     Bool8 HasRadioRetuneJustStarted();

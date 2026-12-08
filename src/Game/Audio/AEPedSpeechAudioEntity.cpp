@@ -310,6 +310,28 @@ void CAEPedSpeechAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
     }
 }
 
+// PS2 only (0x55FFD0): the speech gets its sound, or gives its slot up when there's none (PC's PlayLoadedSound does
+// this with RequestNewSound's result)
+void CAEPedSpeechAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (pSound)
+    {
+        m_pSound = pSound;
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetSound(pSound);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_PLAYING);
+        m_nPS2SoundChannel = -1;
+    }
+    else
+    {
+        m_nPS2SoundChannel = -1;
+        s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
+        m_bPlayingSpeech = false;
+        if (m_PedType == PED_TYPE_PLAYER)
+            s_bAPlayerSpeaking = false;
+        m_PedSpeechSlotID = -1;
+    }
+}
+
 void CAEPedSpeechAudioEntity::Service()
 {
     Int16 i;
@@ -2015,27 +2037,15 @@ void CAEPedSpeechAudioEntity::PlayLoadedSound()
     if (m_bForceAudible)
         newSound.SetEmittedVolume(AE_FORCE_AUDIBLE_SPEECH_VOLUME);
 
-    m_pSound = AESoundManager.RequestNewSound(&newSound);
-
-    if (m_pSound)
-    {
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetSound(m_pSound);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_PLAYING);
-    }
-    else
-    {
-        s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
-        m_bPlayingSpeech = false;
-        if (m_PedType == PED_TYPE_PLAYER)
-            s_bAPlayerSpeaking = false;
-        m_PedSpeechSlotID = -1;
-        return;
-    }
+    // the PS2's keeps the virtual channel, in the slot too: VirtualChannelSoundAllocated takes the sound (0x563060)
+    m_nPS2SoundChannel = AESoundManager.RequestNewSound(&newSound);
 
     if (m_LastUsedGlobalSpeechContext != CONTEXT_GLOBAL_BREATHING &&
         m_LastUsedGlobalSpeechContext != CONTEXT_GLOBAL_STOMACH_RUMBLE)
         ((CTaskComplexFacial *)((CPed *)m_pGameEntity)->GetPedIntelligence()->GetTaskSecondaryFacialComplex())
             ->SetRequest(CTaskSimpleFacial::FACIAL_TALKING, 2800, -1, 0);
+
+    s_PedSpeechSlots[m_PedSpeechSlotID].SetPS2SoundChannel(m_nPS2SoundChannel);
 }
 
 Int16 CAEPedSpeechAudioEntity::CanWePlayGlobalSpeechContext(Int16 GlobalSpeechContext)
@@ -2264,19 +2274,7 @@ void CAEPedlessSpeechAudioEntity::PlayLoadedSound()
         m_pEntityAttachedTo = NULL;
     }
 
-    m_pSound = AESoundManager.RequestNewSound(&ScratchSound);
-
-    if (m_pSound)
-    {
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetSound(m_pSound);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_PLAYING);
-    }
-    else
-    {
-        s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
-        m_bPlayingSpeech = false;
-        if (m_PedType == PED_TYPE_PLAYER)
-            s_bAPlayerSpeaking = false;
-        m_PedSpeechSlotID = -1;
-    }
+    // the PS2's keeps the virtual channel, in the slot too (0x5643C0)
+    m_nPS2SoundChannel = AESoundManager.RequestNewSound(&ScratchSound);
+    s_PedSpeechSlots[m_PedSpeechSlotID].SetPS2SoundChannel(m_nPS2SoundChannel);
 }

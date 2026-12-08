@@ -10,5 +10,5 @@ dlabel __vt__21CAEVehicleAudioEntity
     /* 5631B0 00663030 00000000 */ .word 0x00000000
     /* 5631B4 00663034 00000000 */ .word 0x00000000
     /* 5631B8 00663038 F0EB5600 */ .word func_0056EBF0
-    /* 5631BC 0066303C 50EE5600 */ .word func_0056EE50
+    /* 5631BC 0066303C 50EE5600 */ .word VirtualChannelSoundAllocated__21CAEVehicleAudioEntityFsP8CAESound
 enddlabel __vt__21CAEVehicleAudioEntity

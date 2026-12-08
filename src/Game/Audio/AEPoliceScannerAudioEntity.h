@@ -32,6 +32,7 @@ class CAEPoliceScannerAudioEntity : public CAEAudioEntity
     static uint32 s_nAbortPlaybackTime;
     static Bool8 s_bStoppingScanner;
     static Int16 s_nSectionPlaying;
+    static Int16 s_nPS2SoundChannel;  // PS2 only, name unknown: s_pSound's virtual channel (0x66CC34)
     static CAESound *s_pSound;
     static float s_fVolumeOffset;
 public:
@@ -45,6 +46,7 @@ public:
     static void StopScanner(Bool8 bInstantStop);
     void AddAudioEvent(tAudioEvent AudioEvent, int CrimeType, const CVector &vPosition);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);  // vtable 0
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
 private:
     static void PopulateScannerDialogueLists(tScannerSlot *pScannerSlotFirst, tScannerSlot *pScannerSlotSecond);
     static Bool8 CanWePlayNewScannerDialogue();

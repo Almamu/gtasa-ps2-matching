@@ -10,5 +10,5 @@ dlabel D_0065BD60
     /* 55BEE0 0065BD60 00000000 */ .word 0x00000000
     /* 55BEE4 0065BD64 00000000 */ .word 0x00000000
     /* 55BEE8 0065BD68 D05B5900 */ .word func_00595BD0
-    /* 55BEEC 0065BD6C 905B5900 */ .word func_00595B90
+    /* 55BEEC 0065BD6C 905B5900 */ .word VirtualChannelSoundAllocated__20CAEWeaponAudioEntityFsP8CAESound
 enddlabel D_0065BD60

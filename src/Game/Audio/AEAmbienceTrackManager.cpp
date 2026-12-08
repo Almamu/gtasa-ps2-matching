@@ -60,8 +60,7 @@ void CAEAmbienceTrackManager::Service(int TrackPlayTime)
         {
             PlayTime = CAEAudioUtility::GetRandomNumberInRange(0, 600000);
         }
-        AEAudioHardware.PlayTrack(m_RequestedSettings.TrackID, -1, PlayTime, m_RequestedSettings.TrackFlags, false,
-                                  false);
+        AEAudioHardware.PlayTrack(m_RequestedSettings.TrackID, -1, PlayTime, m_RequestedSettings.TrackFlags);
         m_nAmbienceStatus = AMBIENCE_WAITING_TO_PLAY;
         break;
     case AMBIENCE_WAITING_TO_PLAY:

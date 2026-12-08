@@ -214,6 +214,21 @@ void CAEWeaponAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
     }
 }
 
+// PS2 only (0x595B90)
+void CAEWeaponAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (VirtualChannel == m_nPS2FlameThrowerIdleGasLoopChannel)
+    {
+        if (pSound)
+        {
+            m_pFlameThrowerIdleGasLoopSound = pSound;
+            m_nPS2FlameThrowerIdleGasLoopChannel = -1;
+        }
+        else
+            m_nPS2FlameThrowerIdleGasLoopChannel = -1;
+    }
+}
+
 void CAEWeaponAudioEntity::Initialise()
 {
     m_nMiniGunState = AE_WEAPON_MINIGUN_STATE_STOPPED;
@@ -437,7 +452,7 @@ void CAEWeaponAudioEntity::PlayFlameThrowerIdleGasLoop(CPhysical *pParentPhysica
                                 0.66f, 1.0f,
                                 1.0f, 0, 0x84, 0.0f, 0);
         ScratchSound.RegisterWithPhysicalEntity(pParentPhysical);
-        m_pFlameThrowerIdleGasLoopSound = AESoundManager.RequestNewSound(&ScratchSound);
+        m_nPS2FlameThrowerIdleGasLoopChannel = AESoundManager.RequestNewSound(&ScratchSound);
     }
 }
 

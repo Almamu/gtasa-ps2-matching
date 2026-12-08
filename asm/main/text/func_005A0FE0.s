@@ -95,8 +95,8 @@ glabel func_005A0FE0
     /* 4A1294 005A1114 3000A527 */  addiu      $a1, $sp, 0x30
     /* 4A1298 005A1118 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4A129C 005A111C 4000A0E7 */   swc1      $f0, 0x40($sp)
-    /* 4A12A0 005A1120 441A82A7 */  sh         $v0, %gp_rel(D_0066CC34)($gp)
-    /* 4A12A4 005A1124 441A8387 */  lh         $v1, %gp_rel(D_0066CC34)($gp)
+    /* 4A12A0 005A1120 441A82A7 */  sh         $v0, %gp_rel(s_nPS2SoundChannel__27CAEPoliceScannerAudioEntity)($gp)
+    /* 4A12A4 005A1124 441A8387 */  lh         $v1, %gp_rel(s_nPS2SoundChannel__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A12A8 005A1128 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 4A12AC 005A112C 42006210 */  beq        $v1, $v0, .L005A1238
     /* 4A12B0 005A1130 8900033C */   lui       $v1, %hi(s_SlotState__27CAEPoliceScannerAudioEntity)

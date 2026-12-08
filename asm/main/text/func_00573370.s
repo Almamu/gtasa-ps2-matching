@@ -46,7 +46,7 @@ glabel func_00573370
   .L005733F0:
     /* 473570 005733F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 473574 005733F4 48022DC6 */  lwc1       $f13, 0x248($s1)
-    /* 473578 005733F8 2CCE150C */  jal        func_005738B0
+    /* 473578 005733F8 2CCE150C */  jal        GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
     /* 47357C 005733FC 06A30046 */   mov.s     $f12, $f20
     /* 473580 00573400 48022DC6 */  lwc1       $f13, 0x248($s1)
     /* 473584 00573404 2D202002 */  daddu      $a0, $s1, $zero
@@ -107,7 +107,7 @@ glabel func_00573370
     /* 473650 005734D0 00000000 */   nop
     /* 473654 005734D4 00688044 */  mtc1       $zero, $f13
     /* 473658 005734D8 A50025A2 */  sb         $a1, 0xA5($s1)
-    /* 47365C 005734DC 2CCE150C */  jal        func_005738B0
+    /* 47365C 005734DC 2CCE150C */  jal        GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473660 005734E0 4C0220AE */   sw        $zero, 0x24C($s1)
     /* 473664 005734E4 4C022DC6 */  lwc1       $f13, 0x24C($s1)
     /* 473668 005734E8 2D202002 */  daddu      $a0, $s1, $zero
@@ -170,7 +170,7 @@ glabel func_00573370
     /* 473744 005735C4 480220AE */  sw         $zero, 0x248($s1)
     /* 473748 005735C8 2D202002 */  daddu      $a0, $s1, $zero
     /* 47374C 005735CC 48022DC6 */  lwc1       $f13, 0x248($s1)
-    /* 473750 005735D0 2CCE150C */  jal        func_005738B0
+    /* 473750 005735D0 2CCE150C */  jal        GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473754 005735D4 06A30046 */   mov.s     $f12, $f20
     /* 473758 005735D8 48022DC6 */  lwc1       $f13, 0x248($s1)
     /* 47375C 005735DC 2D202002 */  daddu      $a0, $s1, $zero
@@ -260,7 +260,7 @@ glabel func_00573370
   .L00573718:
     /* 473898 00573718 2D202002 */  daddu      $a0, $s1, $zero
     /* 47389C 0057371C 4C022DC6 */  lwc1       $f13, 0x24C($s1)
-    /* 4738A0 00573720 2CCE150C */  jal        func_005738B0
+    /* 4738A0 00573720 2CCE150C */  jal        GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
     /* 4738A4 00573724 06A30046 */   mov.s     $f12, $f20
     /* 4738A8 00573728 4C022DC6 */  lwc1       $f13, 0x24C($s1)
     /* 4738AC 0057372C 2D202002 */  daddu      $a0, $s1, $zero
@@ -306,7 +306,7 @@ glabel func_00573370
     /* 473940 005737C0 4C0222AE */  sw         $v0, 0x24C($s1)
     /* 473944 005737C4 00688244 */  mtc1       $v0, $f13
     /* 473948 005737C8 480222AE */  sw         $v0, 0x248($s1)
-    /* 47394C 005737CC 2CCE150C */  jal        func_005738B0
+    /* 47394C 005737CC 2CCE150C */  jal        GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473950 005737D0 06A30046 */   mov.s     $f12, $f20
     /* 473954 005737D4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 473958 005737D8 2D202002 */  daddu      $a0, $s1, $zero

@@ -178,7 +178,7 @@ glabel func_0023ED40
     /* 13F120 0023EFA0 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13F124 0023EFA4 01000524 */   addiu     $a1, $zero, 0x1
     /* 13F128 0023EFA8 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13F12C 0023EFAC 0C02160C */  jal        func_00580830
+    /* 13F12C 0023EFAC 0C02160C */  jal        Service__12CAudioEngineFv
     /* 13F130 0023EFB0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13F134 0023EFB4 01000324 */  addiu      $v1, $zero, 0x1
     /* 13F138 0023EFB8 03000224 */  addiu      $v0, $zero, 0x3
@@ -190,7 +190,7 @@ glabel func_0023ED40
     /* 13F150 0023EFD0 5B008582 */  lb         $a1, 0x5B($s4)
     /* 13F154 0023EFD4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13F158 0023EFD8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 13F15C 0023EFDC D403160C */  jal        func_00580F50
+    /* 13F15C 0023EFDC D403160C */  jal        StartRadio__12CAudioEngineFScSc
     /* 13F160 0023EFE0 2D300000 */   daddu     $a2, $zero, $zero
   .L0023EFE4:
     /* 13F164 0023EFE4 71018382 */  lb         $v1, 0x171($s4)
@@ -932,7 +932,7 @@ glabel func_0023ED40
   .L0023F9E8:
     /* 13FB68 0023F9E8 2D280000 */  daddu      $a1, $zero, $zero
     /* 13FB6C 0023F9EC 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 13FB70 0023F9F0 FC03160C */  jal        func_00580FF0
+    /* 13FB70 0023F9F0 FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 13FB74 0023F9F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 13FB78 0023F9F8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 13FB7C 0023F9FC 8900043C */  lui        $a0, %hi(AudioEngine)

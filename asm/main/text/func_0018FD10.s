@@ -678,7 +678,7 @@ glabel __ct__4CPedFUi
     /* 908F0 00190770 0092150C */  jal        Initialise__23CAEPedWeaponAudioEntityFP7CEntity
     /* 908F4 00190774 B20402A2 */   sb        $v0, 0x4B2($s0)
     /* 908F8 00190778 34010426 */  addiu      $a0, $s0, 0x134
-    /* 908FC 0019077C 6472150C */  jal        func_0055C990
+    /* 908FC 0019077C 6472150C */  jal        Initialise__17CAEPedAudioEntityFP7CEntity
     /* 90900 00190780 2D280002 */   daddu     $a1, $s0, $zero
     /* 90904 00190784 9880060C */  jal        GetPedTypeAcquaintances__8CPedTypeFi
     /* 90908 00190788 D805048E */   lw        $a0, 0x5D8($s0)

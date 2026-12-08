@@ -164,7 +164,7 @@ void CAEFireAudioEntity::PlayFireSounds(tAudioEvent AudioEvent, CVector &vPositi
 
     LocalSound.Initialise(SND_BANK_SLOT_EXPLOSIONS, SND_GENRL_EXPLOSIONS_FIRE_LOOP, this, vPosition, fEventVolume,
                           2.0f, gfFireFrequencyVariations[FireFrequencyIndex], 1.0f, 0, SOUND_REQUEST_UPDATES, 0.0f, 0);
-    m_pFireSound = AESoundManager.RequestNewSound(&LocalSound);
+    m_nPS2FireSoundChannel = AESoundManager.RequestNewSound(&LocalSound);  // the PS2 keeps the virtual channel
 
     if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_VEHICLE_GEN, SND_BANK_SLOT_VEHICLE_GEN))
     {
@@ -192,11 +192,11 @@ void CAEFireAudioEntity::PlayWaterSounds(tAudioEvent AudioEvent, CVector &vPosit
     LocalSound.SetAudioEvent(AE_FIRE_EVENT_WATER);
     // 0x3d75c290, one ulp above 0.06f
     LocalSound.SetFrequencyVariance(0.060000002f);
-    m_pFireSound = AESoundManager.RequestNewSound(&LocalSound);
+    m_nPS2FireSoundChannel = AESoundManager.RequestNewSound(&LocalSound);
 
     LocalSound.Initialise(SND_BANK_SLOT_FRONTEND_GAME, SND_GENRL_FRONTEND_GAME_CITY_NOISE_L, this,
                           vPosition, fEventVolume + 20.0f, 2.0f, 1.78f, 0.6f, 0, SOUND_REQUEST_UPDATES, 0.0f, 0);
     LocalSound.SetFrequencyVariance(0.060000002f);
     LocalSound.SetAudioEvent(AE_FIRE_EVENT_WATER_NOISE);
-    m_pFireSound2 = AESoundManager.RequestNewSound(&LocalSound);
+    m_nPS2FireSound2Channel = AESoundManager.RequestNewSound(&LocalSound);
 }

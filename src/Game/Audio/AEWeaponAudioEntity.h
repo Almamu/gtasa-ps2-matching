@@ -46,6 +46,7 @@ public:
     // Shutdown, which came out last; the original has the ??_G at 506dc0, right after Restart
     ~CAEWeaponAudioEntity() {}
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);  // vtable 0
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     void Initialise();
     void Terminate();
     void Reset();

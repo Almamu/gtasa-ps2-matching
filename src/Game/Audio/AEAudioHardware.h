@@ -118,7 +118,7 @@ public:
     float GetSoundHeadroom(UInt16 SoundID, Int16 BankSlotID);
     void GetVirtualChannelSoundLengths(Int16 *pSoundLengths);
     void GetVirtualChannelSoundLoopStartTimes(Int16 *pSoundLoopStartTimes);
-    long int GetTrackPlayTime();
+    int GetTrackPlayTime();  // the PS2's long is 64 bits: callers pass it on as an int unconverted (0x559AB4)
     long int GetTrackLengthMs();
     int GetActiveTrackID();
     int GetPlayingTrackID();
@@ -135,8 +135,8 @@ public:
     void SetChannelPosition(Int16 ClientHandle, UInt16 Channel, CVector *pPosition, Bool8 bForceFront);
     void SetChannelFrequencyScalingFactor(Int16 ClientHandle, UInt16 Channel, float fScalingFactor);
     void RequestVirtualChannelSoundInfo(UInt16 VirtualChannel, UInt16 SoundID, UInt16 BankSlotID);
-    void PlayTrack(unsigned int TrackID, int NextTrackID, unsigned int StartOffsetMs, char TrackFlags, bool bUserTrack,
-                   bool bUserNextTrack);
+    // the PS2's has no user tracks: four arguments (the radio's, ambience's and cutscene's calls of 0x5585F0)
+    void PlayTrack(unsigned int TrackID, int NextTrackID, unsigned int StartOffsetMs, char TrackFlags);
     void StopTrack();
     void StartTrackPlayback();
     void SetBassSetting(Int8 bassSetting, float fScalingFactor);

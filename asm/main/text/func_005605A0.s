@@ -235,7 +235,7 @@ glabel func_005605A0
     /* 460A38 005608B8 2D100000 */   daddu     $v0, $zero, $zero
     /* 460A3C 005608BC 00000000 */  nop
   .L005608C0:
-    /* 460A40 005608C0 9080150C */  jal        func_00560240
+    /* 460A40 005608C0 9080150C */  jal        ReservePedConversationSpeechSlots__23CAEPedSpeechAudioEntityFv
     /* 460A44 005608C4 00000000 */   nop
     /* 460A48 005608C8 03004014 */  bnez       $v0, .L005608D8
     /* 460A4C 005608CC 00000000 */   nop

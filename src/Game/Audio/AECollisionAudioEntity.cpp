@@ -557,18 +557,20 @@ void CAECollisionAudioEntity::AddCollisionSoundIDToHistory(UInt8 Surface, short 
     m_CollisionSoundIDHistory[Surface] = SoundID;
 }
 
+// the PS2's keeps the sound's virtual channel, and an entry waiting for its sound isn't free (0x584B60)
 void CAECollisionAudioEntity::AddCollisionSoundToList(CEntity *pEntityA, CEntity *pEntityB, UInt8 SurfaceA,
-                                                      UInt8 SurfaceB, CAESound *pSound, int SoundStatus)
+                                                      UInt8 SurfaceB, Int16 VirtualChannel, int SoundStatus)
 {
     for (int CollisionIndex = 0; CollisionIndex < COLLISION_SOUND_LIST_SIZE; CollisionIndex++)
     {
-        if (m_CollisionSoundList[CollisionIndex].pSound == NULL)
+        if (m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel == -1 &&
+            m_CollisionSoundList[CollisionIndex].pSound == NULL)
         {
             m_CollisionSoundList[CollisionIndex].pEntityA = pEntityA;
             m_CollisionSoundList[CollisionIndex].pEntityB = pEntityB;
             m_CollisionSoundList[CollisionIndex].SurfaceA = SurfaceA;
             m_CollisionSoundList[CollisionIndex].SurfaceB = SurfaceB;
-            m_CollisionSoundList[CollisionIndex].pSound = pSound;
+            m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel = VirtualChannel;
             m_CollisionSoundList[CollisionIndex].SoundStatus = SoundStatus;
 
             if (SoundStatus == COLLISION_SOUND_LOOPING)
@@ -722,7 +724,7 @@ void CAECollisionAudioEntity::PlayOneShotCollisionSound(CEntity *pEntityA, CEnti
     float fVolume, fSurfaceImpulseMagnitude;
     CEntity *pEntity, *pOtherEntity;
     CAESound newSound;
-    CAESound *pSound;
+    Int16 VirtualChannel;
 
     for (int i = 0; i < 2; i++)
     {
@@ -794,10 +796,9 @@ void CAECollisionAudioEntity::PlayOneShotCollisionSound(CEntity *pEntityA, CEnti
 
         newSound.Initialise(BankSlotID, SoundID, this, vPosition, fVolume, 2.0f, 1.0f, 1.0f, 0, 0x424, 0.02f,
                             PlayPercentage);
-        pSound = AESoundManager.RequestNewSound(&newSound);
+        VirtualChannel = AESoundManager.RequestNewSound(&newSound);
         AddCollisionSoundIDToHistory(Surface, SoundID);
-        if (pSound)
-            AddCollisionSoundToList(pEntity, pOtherEntity, SurfaceA, SurfaceB, pSound, COLLISION_SOUND_ONE_SHOT);
+        AddCollisionSoundToList(pEntity, pOtherEntity, SurfaceA, SurfaceB, VirtualChannel, COLLISION_SOUND_ONE_SHOT);
     }
 }
 
@@ -808,7 +809,6 @@ void CAECollisionAudioEntity::PlayLoopingCollisionSound(CEntity *pEntityA, CEnti
     short SoundID;
     float fRelSpeed = 0.0f, fScalingFactor = 0.0f, fVolume = AE_VOLUME_SILENT, fRelativeFrequency = 0.0f;
     CAESound newSound;
-    CAESound *pSound;
 
     // the cars' relative speed: the larger of their move and turn speeds' differences; against anything but a ped,
     // the first entity's own speed
@@ -851,10 +851,9 @@ void CAECollisionAudioEntity::PlayLoopingCollisionSound(CEntity *pEntityA, CEnti
 
     newSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, vPosition, fVolume, 2.0f, fRelativeFrequency, 1.0f, 0,
                         4, 0.0f, 0);
-    pSound = AESoundManager.RequestNewSound(&newSound);
-
-    if (pSound)
-        AddCollisionSoundToList(pEntityA, pEntityB, SurfaceA, SurfaceB, pSound, COLLISION_SOUND_LOOPING);
+    // the PS2's lists the sound's virtual channel, whatever it is (0x583D50)
+    AddCollisionSoundToList(pEntityA, pEntityB, SurfaceA, SurfaceB, AESoundManager.RequestNewSound(&newSound),
+                            COLLISION_SOUND_LOOPING);
 }
 
 void CAECollisionAudioEntity::PlayBulletHitCollisionSound(UInt8 HitSurface, CVector &vPosition, float fAngleOfIncidence)

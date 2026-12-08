@@ -54,6 +54,9 @@ class CAEPedSpeechSlot
 {
     Int16 m_InUse;
     CAEPedSpeechAudioEntity *m_pAudioEntity;
+    // PS2 only, name unknown: the sound's virtual channel (0x20 bytes a slot: the PS2's VirtualChannelSoundAllocated,
+    // 0x55FFD0, clears it at 8; PlayLoadedSound, 0x563238, sets it)
+    Int16 m_nPS2SoundChannel;
     CAESound *m_pSound;
     Int16 m_SoundID;
     Int16 m_BankID;
@@ -70,6 +73,7 @@ public:
     {
         m_InUse = SPEECH_SLOT_FREE;
         m_pAudioEntity = NULL;
+        m_nPS2SoundChannel = -1;
         m_pSound = NULL;
         m_SoundID = -1;
         m_BankID = -1;
@@ -84,6 +88,7 @@ public:
     void SetInUse(Int16 iu) { m_InUse = iu; }
     CAEPedSpeechAudioEntity *GetAudioEntity() { return m_pAudioEntity; }
     void SetAudioEntity(CAEPedSpeechAudioEntity *ae) { m_pAudioEntity = ae; }
+    void SetPS2SoundChannel(Int16 c) { m_nPS2SoundChannel = c; }  // PS2 only
     CAESound *GetSound() { return m_pSound; }
     void SetSound(CAESound *s) { m_pSound = s; }
     Int16 GetSoundID() { return m_SoundID; }
@@ -141,6 +146,7 @@ public:
     Bool8 m_bSpeechDisabledForScriptSpeech;
     Bool8 m_bFrontEnd;
     Bool8 m_bForceAudible;
+    Int16 m_nPS2SoundChannel;  // PS2 only, name unknown: the speech's virtual channel (0xaa: PlayLoadedSound, 0x563060)
     CAESound *m_pSound;
     Int16 m_SoundID;
     Int16 m_BankID;
@@ -156,6 +162,7 @@ public:
     virtual void AddScriptSayEvent(tAudioEvent AudioEvent, tAudioEvent ScriptID, Bool8 OverideSilence,
                                    Bool8 bForceAudible, Bool8 bFrontEnd);  // vtable 1
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);  // vtable 0
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     static void StaticInitialise();
     static void Service();
     static void Reset();

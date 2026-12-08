@@ -139,7 +139,7 @@ glabel func_00567240
     /* 46759C 0056741C 1A004314 */  bne        $v0, $v1, .L00567488
     /* 4675A0 00567420 2D202002 */   daddu     $a0, $s1, $zero
     /* 4675A4 00567424 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4675A8 00567428 2C95150C */  jal        func_005654B0
+    /* 4675A8 00567428 2C95150C */  jal        StopRadio__20CAERadioTrackManagerFP21tVehicleAudioSettingsUc
     /* 4675AC 0056742C 2D300000 */   daddu     $a2, $zero, $zero
     /* 4675B0 00567430 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 4675B4 00567434 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -158,7 +158,7 @@ glabel func_00567240
     /* 4675E8 00567468 E2002682 */  lb         $a2, 0xE2($s1)
     /* 4675EC 0056746C 2D280002 */  daddu      $a1, $s0, $zero
     /* 4675F0 00567470 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4675F4 00567474 3094150C */  jal        func_005650C0
+    /* 4675F4 00567474 3094150C */  jal        StartRadio__20CAERadioTrackManagerFScScUc
     /* 4675F8 00567478 2D380000 */   daddu     $a3, $zero, $zero
     /* 4675FC 0056747C 680020AE */  sw         $zero, 0x68($s1)
     /* 467600 00567480 33000010 */  b          .L00567550
@@ -179,7 +179,7 @@ glabel func_00567240
   .L005674B8:
     /* 467638 005674B8 2D202002 */  daddu      $a0, $s1, $zero
     /* 46763C 005674BC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 467640 005674C0 2C95150C */  jal        func_005654B0
+    /* 467640 005674C0 2C95150C */  jal        StopRadio__20CAERadioTrackManagerFP21tVehicleAudioSettingsUc
     /* 467644 005674C4 2D300000 */   daddu     $a2, $zero, $zero
   .L005674C8:
     /* 467648 005674C8 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -213,7 +213,7 @@ glabel func_00567240
     /* 4676B4 00567534 E2002682 */  lb         $a2, 0xE2($s1)
     /* 4676B8 00567538 2D280002 */  daddu      $a1, $s0, $zero
     /* 4676BC 0056753C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4676C0 00567540 3094150C */  jal        func_005650C0
+    /* 4676C0 00567540 3094150C */  jal        StartRadio__20CAERadioTrackManagerFScScUc
     /* 4676C4 00567544 2D380000 */   daddu     $a3, $zero, $zero
     /* 4676C8 00567548 680020AE */  sw         $zero, 0x68($s1)
     /* 4676CC 0056754C 6C0020AE */  sw         $zero, 0x6C($s1)

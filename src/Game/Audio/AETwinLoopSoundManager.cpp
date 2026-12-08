@@ -27,8 +27,8 @@ void CAETwinLoopSoundEntity::Initialise(Int16 BankSlotID, Int16 FirstSoundID, In
     m_nSecondLength = -1;
     m_pFirstSoundPtr = NULL;
     m_pSecondSoundPtr = NULL;
-    m_nPS2Unknown1 = -1;  // the PS2's clears its two halves too (0x56CF14)
-    m_nPS2Unknown2 = -1;
+    m_nPS2FirstSoundChannel = -1;  // the PS2's clears its two halves too (0x56CF14)
+    m_nPS2SecondSoundChannel = -1;
 
     m_StartPercentFirst = StartPercentFirst;
     m_StartPercentSecond = StartPercentSecond;
@@ -53,10 +53,10 @@ void CAETwinLoopSoundEntity::StopSoundAndForget()
         m_pFirstSoundPtr->StopSoundAndForget();
         m_pFirstSoundPtr = NULL;
     }
-    else if (m_nPS2Unknown1 != -1)
+    else if (m_nPS2FirstSoundChannel != -1)
     {
-        AESoundManager.CancelVirtualChannelSound(m_nPS2Unknown1);
-        m_nPS2Unknown1 = -1;
+        AESoundManager.CancelVirtualChannelSound(m_nPS2FirstSoundChannel);
+        m_nPS2FirstSoundChannel = -1;
     }
 
     if (m_pSecondSoundPtr)
@@ -64,10 +64,10 @@ void CAETwinLoopSoundEntity::StopSoundAndForget()
         m_pSecondSoundPtr->StopSoundAndForget();
         m_pSecondSoundPtr = NULL;
     }
-    else if (m_nPS2Unknown2 != -1)
+    else if (m_nPS2SecondSoundChannel != -1)
     {
-        AESoundManager.CancelVirtualChannelSound(m_nPS2Unknown2);
-        m_nPS2Unknown2 = -1;
+        AESoundManager.CancelVirtualChannelSound(m_nPS2SecondSoundChannel);
+        m_nPS2SecondSoundChannel = -1;
     }
 
     m_bCurrentlyInUse = false;
@@ -184,15 +184,15 @@ void CAETwinLoopSoundEntity::SwapSounds()
 
 void CAETwinLoopSoundEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
 {
-    if (m_nPS2Unknown1 == VirtualChannel)
+    if (m_nPS2FirstSoundChannel == VirtualChannel)
     {
         m_pFirstSoundPtr = pSound;
-        m_nPS2Unknown1 = -1;
+        m_nPS2FirstSoundChannel = -1;
     }
-    else if (m_nPS2Unknown2 == VirtualChannel)
+    else if (m_nPS2SecondSoundChannel == VirtualChannel)
     {
         m_pSecondSoundPtr = pSound;
-        m_nPS2Unknown2 = -1;
+        m_nPS2SecondSoundChannel = -1;
     }
 }
 
@@ -230,7 +230,7 @@ void CAETwinLoopSoundEntity::PlayTwinLoopSound(CVector Position, float Volume, f
     LocalSound.Initialise(m_BankSlotID, m_FirstSoundID, this, Position, Volume, RollOffFactor, RelativeFrequency,
                           Doppler, 0, Environment | SOUND_REQUEST_UPDATES | SOUND_START_PERCENTAGE, 0.0f, 0);
     LocalSound.SetPlayTime(SoundStartPos);
-    m_pFirstSoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_nPS2FirstSoundChannel = AESoundManager.RequestNewSound(&LocalSound);  // the PS2 keeps the virtual channels
 
     if (m_StartPercentSecond != -1)
         SoundStartPos = m_StartPercentSecond;
@@ -240,7 +240,7 @@ void CAETwinLoopSoundEntity::PlayTwinLoopSound(CVector Position, float Volume, f
     LocalSound.Initialise(m_BankSlotID, m_SecondSoundID, this, Position, AE_VOLUME_SILENT, RollOffFactor, RelativeFrequency,
                           Doppler, 0, Environment | SOUND_REQUEST_UPDATES | SOUND_START_PERCENTAGE, 0.0f, 0);
     LocalSound.SetPlayTime(SoundStartPos);
-    m_pSecondSoundPtr = AESoundManager.RequestNewSound(&LocalSound);
+    m_nPS2SecondSoundChannel = AESoundManager.RequestNewSound(&LocalSound);
 
     m_SwapTime =
         CTimer::GetCurrentTimeInPauseMode() + CAEAudioUtility::GetRandomNumberInRange(m_MinSwapTime, m_MaxSwapTime);

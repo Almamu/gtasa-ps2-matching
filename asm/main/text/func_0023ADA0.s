@@ -132,7 +132,7 @@ glabel func_0023ADA0
     /* 13B0D4 0023AF54 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13B0D8 0023AF58 2D280000 */   daddu     $a1, $zero, $zero
     /* 13B0DC 0023AF5C 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13B0E0 0023AF60 0C02160C */  jal        func_00580830
+    /* 13B0E0 0023AF60 0C02160C */  jal        Service__12CAudioEngineFv
     /* 13B0E4 0023AF64 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0023AF68:
     /* 13B0E8 0023AF68 68000392 */  lbu        $v1, 0x68($s0)
@@ -154,7 +154,7 @@ glabel func_0023ADA0
     /* 13B120 0023AFA0 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 13B124 0023AFA4 2D280000 */  daddu      $a1, $zero, $zero
     /* 13B128 0023AFA8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 13B12C 0023AFAC FC03160C */  jal        func_00580FF0
+    /* 13B12C 0023AFAC FC03160C */  jal        StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
     /* 13B130 0023AFB0 2D300000 */   daddu     $a2, $zero, $zero
     /* 13B134 0023AFB4 34000282 */  lb         $v0, 0x34($s0)
     /* 13B138 0023AFB8 05004004 */  bltz       $v0, .L0023AFD0
@@ -181,7 +181,7 @@ glabel func_0023ADA0
     /* 13B180 0023B000 11004014 */  bnez       $v0, .L0023B048
     /* 13B184 0023B004 1643023C */   lui       $v0, (0x43160000 >> 16)
     /* 13B188 0023B008 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13B18C 0023B00C 0C02160C */  jal        func_00580830
+    /* 13B18C 0023B00C 0C02160C */  jal        Service__12CAudioEngineFv
     /* 13B190 0023B010 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B194 0023B014 C490090C */  jal        func_00264310
     /* 13B198 0023B018 2D200000 */   daddu     $a0, $zero, $zero
@@ -313,7 +313,7 @@ glabel func_0023ADA0
     /* 13B37C 0023B1FC 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13B380 0023B200 2D280000 */   daddu     $a1, $zero, $zero
     /* 13B384 0023B204 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13B388 0023B208 0C02160C */  jal        func_00580830
+    /* 13B388 0023B208 0C02160C */  jal        Service__12CAudioEngineFv
     /* 13B38C 0023B20C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B390 0023B210 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 13B394 0023B214 30A88427 */  addiu      $a0, $gp, %gp_rel(D_00665A20)
