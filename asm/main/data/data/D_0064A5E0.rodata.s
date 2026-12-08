@@ -10,7 +10,7 @@ dlabel D_0064A5E0
     /* 54A760 0064A5E0 F0D55900 */ .word WeaponCheat1__6CCheatFv
     /* 54A764 0064A5E4 10D95900 */ .word WeaponCheat2__6CCheatFv
     /* 54A768 0064A5E8 F0DB5900 */ .word WeaponCheat3__6CCheatFv
-    /* 54A76C 0064A5EC B0DF5900 */ .word func_0059DFB0
+    /* 54A76C 0064A5EC B0DF5900 */ .word MoneyArmourHealthCheat__6CCheatFv
     /* 54A770 0064A5F0 50E05900 */ .word func_0059E050
     /* 54A774 0064A5F4 20E15900 */ .word WantedLevelDownCheat__6CCheatFv
     /* 54A778 0064A5F8 50E15900 */ .word func_0059E150

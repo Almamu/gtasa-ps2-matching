@@ -325,7 +325,7 @@ glabel func_00467AC0
     /* 3680BC 00467F3C A000A427 */  addiu      $a0, $sp, 0xA0
     /* 3680C0 00467F40 2D280002 */  daddu      $a1, $s0, $zero
     /* 3680C4 00467F44 8800A627 */  addiu      $a2, $sp, 0x88
-    /* 3680C8 00467F48 A0860F0C */  jal        func_003E1A80
+    /* 3680C8 00467F48 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 3680CC 00467F4C 01000724 */   addiu     $a3, $zero, 0x1
     /* 3680D0 00467F50 04000010 */  b          .L00467F64
     /* 3680D4 00467F54 B404028E */   lw        $v0, 0x4B4($s0)
@@ -339,7 +339,7 @@ glabel func_00467AC0
     /* 3680EC 00467F6C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3680F0 00467F70 68004424 */   addiu     $a0, $v0, 0x68
     /* 3680F4 00467F74 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 3680F8 00467F78 C4890F0C */  jal        func_003E2710
+    /* 3680F8 00467F78 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3680FC 00467F7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 368100 00467F80 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 368104 00467F84 8C860F0C */  jal        func_003E1A30

@@ -13,13 +13,13 @@ glabel func_002AA8E0
     /* 1AAA60 002AA8E0 D0FEBD27 */  addiu      $sp, $sp, -0x130
     /* 1AAA64 002AA8E4 7000043C */  lui        $a0, %hi(D_006FE7B0)
     /* 1AAA68 002AA8E8 6000BFFF */  sd         $ra, 0x60($sp)
-    /* 1AAA6C 002AA8EC 7100073C */  lui        $a3, %hi(D_007096D0)
+    /* 1AAA6C 002AA8EC 7100073C */  lui        $a3, %hi(Players__6CWorld)
     /* 1AAA70 002AA8F0 5000B37F */  sq         $s3, 0x50($sp)
     /* 1AAA74 002AA8F4 7000013C */  lui        $at, %hi(D_006FE689)
     /* 1AAA78 002AA8F8 4000B27F */  sq         $s2, 0x40($sp)
     /* 1AAA7C 002AA8FC B0E78424 */  addiu      $a0, $a0, %lo(D_006FE7B0)
     /* 1AAA80 002AA900 3000B17F */  sq         $s1, 0x30($sp)
-    /* 1AAA84 002AA904 D096E724 */  addiu      $a3, $a3, %lo(D_007096D0)
+    /* 1AAA84 002AA904 D096E724 */  addiu      $a3, $a3, %lo(Players__6CWorld)
     /* 1AAA88 002AA908 2000B07F */  sq         $s0, 0x20($sp)
     /* 1AAA8C 002AA90C 10000324 */  addiu      $v1, $zero, 0x10
     /* 1AAA90 002AA910 1800BAE7 */  swc1       $f26, 0x18($sp)

@@ -167,9 +167,9 @@ glabel func_002E91D0
     /* 1E958C 002E940C 00000000 */  nop
   .L002E9410:
     /* 1E9590 002E9410 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 1E9594 002E9414 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 1E9594 002E9414 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 1E9598 002E9418 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1E959C 002E941C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1E959C 002E941C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1E95A0 002E9420 C0180400 */  sll        $v1, $a0, 3
     /* 1E95A4 002E9424 23186400 */  subu       $v1, $v1, $a0
     /* 1E95A8 002E9428 00190300 */  sll        $v1, $v1, 4

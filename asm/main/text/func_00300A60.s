@@ -131,17 +131,17 @@ glabel func_00300A60
     /* 200DA0 00300C20 21104300 */  addu       $v0, $v0, $v1
     /* 200DA4 00300C24 0000448C */  lw         $a0, 0x0($v0)
     /* 200DA8 00300C28 05008010 */  beqz       $a0, .L00300C40
-    /* 200DAC 00300C2C 7100023C */   lui       $v0, %hi(D_007096D0)
-    /* 200DB0 00300C30 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 200DAC 00300C2C 7100023C */   lui       $v0, %hi(Players__6CWorld)
+    /* 200DB0 00300C30 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 200DB4 00300C34 21104300 */  addu       $v0, $v0, $v1
     /* 200DB8 00300C38 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 200DBC 00300C3C AC004524 */   addiu     $a1, $v0, 0xAC
   .L00300C40:
     /* 200DC0 00300C40 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 200DC4 00300C44 7100033C */  lui        $v1, %hi(D_0070977C)
-    /* 200DC8 00300C48 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 200DC8 00300C48 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 200DCC 00300C4C 7C976324 */  addiu      $v1, $v1, %lo(D_0070977C)
-    /* 200DD0 00300C50 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 200DD0 00300C50 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 200DD4 00300C54 C0200500 */  sll        $a0, $a1, 3
     /* 200DD8 00300C58 23208500 */  subu       $a0, $a0, $a1
     /* 200DDC 00300C5C 00210400 */  sll        $a0, $a0, 4
@@ -159,7 +159,7 @@ glabel func_00300A60
     /* 200E0C 00300C8C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200E10 00300C90 12000624 */  addiu      $a2, $zero, 0x12
     /* 200E14 00300C94 02000724 */  addiu      $a3, $zero, 0x2
-    /* 200E18 00300C98 F488080C */  jal        func_002223D0
+    /* 200E18 00300C98 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 200E1C 00300C9C 01000824 */   addiu     $t0, $zero, 0x1
     /* 200E20 00300CA0 09000010 */  b          .L00300CC8
     /* 200E24 00300CA4 00000000 */   nop
@@ -169,7 +169,7 @@ glabel func_00300A60
     /* 200E30 00300CB0 2D282002 */  daddu      $a1, $s1, $zero
     /* 200E34 00300CB4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200E38 00300CB8 12000624 */  addiu      $a2, $zero, 0x12
-    /* 200E3C 00300CBC F488080C */  jal        func_002223D0
+    /* 200E3C 00300CBC F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 200E40 00300CC0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 200E44 00300CC4 00000000 */  nop
   .L00300CC8:

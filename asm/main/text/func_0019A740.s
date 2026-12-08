@@ -43,7 +43,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9A934 0019A7B4 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 9A938 0019A7B8 B404048E */   lw        $a0, 0x4B4($s0)
     /* 9A93C 0019A7BC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 9A940 0019A7C0 0033130C */  jal        func_004CCC00
+    /* 9A940 0019A7C0 0033130C */  jal        ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed
     /* 9A944 0019A7C4 2D280002 */   daddu     $a1, $s0, $zero
     /* 9A948 0019A7C8 6005038E */  lw         $v1, 0x560($s0)
     /* 9A94C 0019A7CC F7FF0224 */  addiu      $v0, $zero, -0x9
@@ -927,7 +927,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9B690 0019B510 2D202002 */   daddu     $a0, $s1, $zero
     /* 9B694 0019B514 3400328E */  lw         $s2, 0x34($s1)
     /* 9B698 0019B518 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 9B69C 0019B51C 988F090C */  jal        func_00263E60
+    /* 9B69C 0019B51C 988F090C */  jal        FindPlayerSpeed__Fi
     /* 9B6A0 0019B520 01001124 */   addiu     $s1, $zero, 0x1
     /* 9B6A4 0019B524 000043C4 */  lwc1       $f3, 0x0($v0)
     /* 9B6A8 0019B528 1001A327 */  addiu      $v1, $sp, 0x110

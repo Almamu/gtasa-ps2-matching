@@ -669,7 +669,7 @@ glabel func_003DD2A0
     /* 2DDDD4 003DDC54 030B0046 */  div.s      $f12, $f1, $f0
     /* 2DDDD8 003DDC58 00000000 */  nop
     /* 2DDDDC 003DDC5C 00000000 */  nop
-    /* 2DDDE0 003DDC60 04ED140C */  jal        func_0053B410
+    /* 2DDDE0 003DDC60 04ED140C */  jal        asinf
     /* 2DDDE4 003DDC64 00000000 */   nop
     /* 2DDDE8 003DDC68 80BF033C */  lui        $v1, (0xBF800000 >> 16)
     /* 2DDDEC 003DDC6C EC05828E */  lw         $v0, 0x5EC($s4)

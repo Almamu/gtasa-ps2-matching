@@ -54,8 +54,8 @@ glabel FindPlayerCentreOfWorld__Fi
     /* 1643BC 0026423C 00000000 */  nop
   .L00264240:
     /* 1643C0 00264240 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 1643C4 00264244 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 1643C8 00264248 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1643C4 00264244 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 1643C8 00264248 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1643CC 0026424C C0180400 */  sll        $v1, $a0, 3
     /* 1643D0 00264250 23186400 */  subu       $v1, $v1, $a0
     /* 1643D4 00264254 00190300 */  sll        $v1, $v1, 4
@@ -100,8 +100,8 @@ glabel FindPlayerCentreOfWorld__Fi
     /* 164458 002642D8 0B000010 */  b          .L00264308
     /* 16445C 002642DC 00000000 */   nop
   .L002642E0:
-    /* 164460 002642E0 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 164464 002642E4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 164460 002642E0 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 164464 002642E4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 164468 002642E8 21104500 */  addu       $v0, $v0, $a1
     /* 16446C 002642EC 0000438C */  lw         $v1, 0x0($v0)
     /* 164470 002642F0 1400628C */  lw         $v0, 0x14($v1)

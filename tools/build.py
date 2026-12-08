@@ -393,6 +393,10 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
             i += 1
     if aliases:
         run([PREFIX + "objcopy", *[f for a in aliases for f in ("--add-symbol", a)], str(obj)])
+    # literals the linker merged with another file's (tools/auto-match.py's shared constants): that file places
+    # them under the asm's name for the address, which this file's references go to
+    if shared := unit.get("shared"):
+        mwobj.externalize(obj, {s: by_addr.get(a, f"D_{a:08X}") for s, a in shared.items()})
     if nonmatching:
         mwobj.raise_data_alignment(obj)
         return sections

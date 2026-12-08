@@ -58,7 +58,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* F68 00100DE8 0B00412A */  slti       $at, $s2, 0xB
     /* F6C 00100DEC 06002014 */  bnez       $at, .L00100E08
     /* F70 00100DF0 01000424 */   addiu     $a0, $zero, 0x1
-    /* F74 00100DF4 4C11090C */  jal        func_00244530
+    /* F74 00100DF4 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* F78 00100DF8 2D280000 */   daddu     $a1, $zero, $zero
     /* F7C 00100DFC 08000010 */  b          .L00100E20
     /* F80 00100E00 00000000 */   nop
@@ -67,7 +67,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* F88 00100E08 0700412A */  slti       $at, $s2, 0x7
     /* F8C 00100E0C 04002014 */  bnez       $at, .L00100E20
     /* F90 00100E10 2D200000 */   daddu     $a0, $zero, $zero
-    /* F94 00100E14 4C11090C */  jal        func_00244530
+    /* F94 00100E14 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* F98 00100E18 01000524 */   addiu     $a1, $zero, 0x1
     /* F9C 00100E1C 00000000 */  nop
   .L00100E20:
@@ -81,7 +81,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* FBC 00100E3C 2B085000 */  sltu       $at, $v0, $s0
     /* FC0 00100E40 09002010 */  beqz       $at, .L00100E68
     /* FC4 00100E44 01000424 */   addiu     $a0, $zero, 0x1
-    /* FC8 00100E48 4C11090C */  jal        func_00244530
+    /* FC8 00100E48 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* FCC 00100E4C 2D288000 */   daddu     $a1, $a0, $zero
     /* FD0 00100E50 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* FD4 00100E54 04004010 */  beqz       $v0, .L00100E68

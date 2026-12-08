@@ -117,7 +117,7 @@ glabel func_002A2D20
     /* 1A302C 002A2EAC 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A3030 002A2EB0 00000000 */   nop
     /* 1A3034 002A2EB4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1A3038 002A2EB8 8096060C */  jal        func_001A5A00
+    /* 1A3038 002A2EB8 8096060C */  jal        SetWantedLevel__10CPlayerPedFi
     /* 1A303C 002A2EBC 04000524 */   addiu     $a1, $zero, 0x4
     /* 1A3040 002A2EC0 05000012 */  beqz       $s0, .L002A2ED8
     /* 1A3044 002A2EC4 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -186,7 +186,7 @@ glabel func_002A2D20
     /* 1A3134 002A2FB4 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A3138 002A2FB8 00000000 */   nop
     /* 1A313C 002A2FBC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1A3140 002A2FC0 8096060C */  jal        func_001A5A00
+    /* 1A3140 002A2FC0 8096060C */  jal        SetWantedLevel__10CPlayerPedFi
     /* 1A3144 002A2FC4 04000524 */   addiu     $a1, $zero, 0x4
     /* 1A3148 002A2FC8 05000012 */  beqz       $s0, .L002A2FE0
     /* 1A314C 002A2FCC FFFF0424 */   addiu     $a0, $zero, -0x1

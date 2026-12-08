@@ -333,7 +333,7 @@ glabel func_001707C0
     /* 70DF4 00170C74 0001A427 */  addiu      $a0, $sp, 0x100
     /* 70DF8 00170C78 2D282002 */  daddu      $a1, $s1, $zero
     /* 70DFC 00170C7C E800A627 */  addiu      $a2, $sp, 0xE8
-    /* 70E00 00170C80 A0860F0C */  jal        func_003E1A80
+    /* 70E00 00170C80 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 70E04 00170C84 01000724 */   addiu     $a3, $zero, 0x1
     /* 70E08 00170C88 04000010 */  b          .L00170C9C
     /* 70E0C 00170C8C B404228E */   lw        $v0, 0x4B4($s1)
@@ -387,7 +387,7 @@ glabel func_001707C0
   .L00170D3C:
     /* 70EBC 00170D3C B000A427 */  addiu      $a0, $sp, 0xB0
   .L00170D40:
-    /* 70EC0 00170D40 C4890F0C */  jal        func_003E2710
+    /* 70EC0 00170D40 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 70EC4 00170D44 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 70EC8 00170D48 0001A427 */  addiu      $a0, $sp, 0x100
     /* 70ECC 00170D4C 8C860F0C */  jal        func_003E1A30

@@ -288,10 +288,10 @@ glabel func_0019B990
     /* 9BF18 0019BD98 D8D30C0C */  jal        RwMatrixTranslate
     /* 9BF1C 0019BD9C 01000624 */   addiu     $a2, $zero, 0x1
     /* 9BF20 0019BDA0 B442023C */  lui        $v0, (0x42B40000 >> 16)
-    /* 9BF24 0019BDA4 6000053C */  lui        $a1, %hi(D_005FEAA8)
+    /* 9BF24 0019BDA4 6000053C */  lui        $a1, %hi(YaxisIK__6CPedIK)
     /* 9BF28 0019BDA8 00608244 */  mtc1       $v0, $f12
     /* 9BF2C 0019BDAC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9BF30 0019BDB0 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
+    /* 9BF30 0019BDB0 A8EAA524 */  addiu      $a1, $a1, %lo(YaxisIK__6CPedIK)
     /* 9BF34 0019BDB4 2ED50C0C */  jal        RwMatrixRotate
     /* 9BF38 0019BDB8 01000624 */   addiu     $a2, $zero, 0x1
     /* 9BF3C 0019BDBC 00000000 */  nop

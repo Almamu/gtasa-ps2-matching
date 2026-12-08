@@ -88,7 +88,7 @@ glabel func_0013B500
     /* 3B7A4 0013B624 2D480000 */  daddu      $t1, $zero, $zero
     /* 3B7A8 0013B628 F000A0AF */  sw         $zero, 0xF0($sp)
     /* 3B7AC 0013B62C F400A0AF */  sw         $zero, 0xF4($sp)
-    /* 3B7B0 0013B630 B08E0A0C */  jal        func_002A3AC0
+    /* 3B7B0 0013B630 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 3B7B4 0013B634 F800A0AF */   sw        $zero, 0xF8($sp)
     /* 3B7B8 0013B638 01000A24 */  addiu      $t2, $zero, 0x1
     /* 3B7BC 0013B63C A80991AF */  sw         $s1, %gp_rel(pIgnoreEntity__6CWorld)($gp)

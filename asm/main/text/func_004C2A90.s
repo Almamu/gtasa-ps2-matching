@@ -164,7 +164,7 @@ glabel StartAnim__16CTaskSimpleGetUpFP4CPed
     /* 3C2E54 004C2CD4 F000A427 */   addiu     $a0, $sp, 0xF0
     /* 3C2E58 004C2CD8 2D286002 */  daddu      $a1, $s3, $zero
     /* 3C2E5C 004C2CDC D800A627 */  addiu      $a2, $sp, 0xD8
-    /* 3C2E60 004C2CE0 A0860F0C */  jal        func_003E1A80
+    /* 3C2E60 004C2CE0 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 3C2E64 004C2CE4 01000724 */   addiu     $a3, $zero, 0x1
     /* 3C2E68 004C2CE8 04000010 */  b          .L004C2CFC
     /* 3C2E6C 004C2CEC B404628E */   lw        $v0, 0x4B4($s3)
@@ -178,7 +178,7 @@ glabel StartAnim__16CTaskSimpleGetUpFP4CPed
     /* 3C2E84 004C2D04 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C2E88 004C2D08 68004424 */   addiu     $a0, $v0, 0x68
     /* 3C2E8C 004C2D0C A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 3C2E90 004C2D10 C4890F0C */  jal        func_003E2710
+    /* 3C2E90 004C2D10 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3C2E94 004C2D14 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C2E98 004C2D18 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 3C2E9C 004C2D1C 8C860F0C */  jal        func_003E1A30

@@ -131,7 +131,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 122B8C 00222A0C 2D208002 */  daddu      $a0, $s4, $zero
     /* 122B90 00222A10 2D280002 */  daddu      $a1, $s0, $zero
     /* 122B94 00222A14 0E000624 */  addiu      $a2, $zero, 0xE
-    /* 122B98 00222A18 F488080C */  jal        func_002223D0
+    /* 122B98 00222A18 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 122B9C 00222A1C 2D40E000 */   daddu     $t0, $a3, $zero
     /* 122BA0 00222A20 E7090010 */  b          .L002251C0
     /* 122BA4 00222A24 01000224 */   addiu     $v0, $zero, 0x1
@@ -148,7 +148,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 122BC8 00222A48 0805A0C7 */  lwc1       $f0, 0x508($sp)
     /* 122BCC 00222A4C D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 122BD0 00222A50 D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 122BD4 00222A54 988F090C */  jal        func_00263E60
+    /* 122BD4 00222A54 988F090C */  jal        FindPlayerSpeed__Fi
     /* 122BD8 00222A58 D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 122BDC 00222A5C 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 122BE0 00222A60 C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -308,7 +308,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 122E34 00222CB4 36080046 */  c.le.s     $f1, $f0
     /* 122E38 00222CB8 13000145 */  bc1t       .L00222D08
     /* 122E3C 00222CBC FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 122E40 00222CC0 988F090C */  jal        func_00263E60
+    /* 122E40 00222CC0 988F090C */  jal        FindPlayerSpeed__Fi
     /* 122E44 00222CC4 00000000 */   nop
     /* 122E48 00222CC8 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 122E4C 00222CCC B005A5C7 */  lwc1       $f5, 0x5B0($sp)
@@ -350,13 +350,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 122ED4 00222D54 A404A0AF */  sw         $zero, 0x4A4($sp)
     /* 122ED8 00222D58 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 122EDC 00222D5C A804A0AF */   sw        $zero, 0x4A8($sp)
-    /* 122EE0 00222D60 D88F090C */  jal        func_00263F60
+    /* 122EE0 00222D60 D88F090C */  jal        FindPlayerEntity__Fi
     /* 122EE4 00222D64 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 122EE8 00222D68 02000724 */  addiu      $a3, $zero, 0x2
     /* 122EEC 00222D6C 2D208002 */  daddu      $a0, $s4, $zero
     /* 122EF0 00222D70 2D284000 */  daddu      $a1, $v0, $zero
     /* 122EF4 00222D74 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 122EF8 00222D78 F488080C */  jal        func_002223D0
+    /* 122EF8 00222D78 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 122EFC 00222D7C 2D40E000 */   daddu     $t0, $a3, $zero
     /* 122F00 00222D80 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 122F04 00222D84 00000000 */   nop
@@ -398,7 +398,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 122F84 00222E04 9804A0C7 */  lwc1       $f0, 0x498($sp)
     /* 122F88 00222E08 D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 122F8C 00222E0C D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 122F90 00222E10 988F090C */  jal        func_00263E60
+    /* 122F90 00222E10 988F090C */  jal        FindPlayerSpeed__Fi
     /* 122F94 00222E14 D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 122F98 00222E18 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 122F9C 00222E1C C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -542,7 +542,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1231B4 00223034 36080046 */  c.le.s     $f1, $f0
     /* 1231B8 00223038 14000145 */  bc1t       .L0022308C
     /* 1231BC 0022303C B005A227 */   addiu     $v0, $sp, 0x5B0
-    /* 1231C0 00223040 988F090C */  jal        func_00263E60
+    /* 1231C0 00223040 988F090C */  jal        FindPlayerSpeed__Fi
     /* 1231C4 00223044 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1231C8 00223048 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 1231CC 0022304C B005A5C7 */  lwc1       $f5, 0x5B0($sp)
@@ -585,13 +585,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123254 002230D4 3404A0AF */  sw         $zero, 0x434($sp)
     /* 123258 002230D8 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 12325C 002230DC 3804A0AF */   sw        $zero, 0x438($sp)
-    /* 123260 002230E0 D88F090C */  jal        func_00263F60
+    /* 123260 002230E0 D88F090C */  jal        FindPlayerEntity__Fi
     /* 123264 002230E4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 123268 002230E8 02000724 */  addiu      $a3, $zero, 0x2
     /* 12326C 002230EC 2D208002 */  daddu      $a0, $s4, $zero
     /* 123270 002230F0 2D284000 */  daddu      $a1, $v0, $zero
     /* 123274 002230F4 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 123278 002230F8 F488080C */  jal        func_002223D0
+    /* 123278 002230F8 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 12327C 002230FC 2D40E000 */   daddu     $t0, $a3, $zero
     /* 123280 00223100 28898CC7 */  lwc1       $f12, %gp_rel(D_00663B18)($gp)
     /* 123284 00223104 0AF70C0C */  jal        RwCameraSetNearClipPlane
@@ -615,7 +615,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1232C4 00223144 2804A0C7 */  lwc1       $f0, 0x428($sp)
     /* 1232C8 00223148 D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 1232CC 0022314C D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 1232D0 00223150 988F090C */  jal        func_00263E60
+    /* 1232D0 00223150 988F090C */  jal        FindPlayerSpeed__Fi
     /* 1232D4 00223154 D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 1232D8 00223158 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1232DC 0022315C C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -698,13 +698,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 12340C 0022328C E403A0AF */  sw         $zero, 0x3E4($sp)
     /* 123410 00223290 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 123414 00223294 E803A0AF */   sw        $zero, 0x3E8($sp)
-    /* 123418 00223298 D88F090C */  jal        func_00263F60
+    /* 123418 00223298 D88F090C */  jal        FindPlayerEntity__Fi
     /* 12341C 0022329C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 123420 002232A0 02000724 */  addiu      $a3, $zero, 0x2
     /* 123424 002232A4 2D208002 */  daddu      $a0, $s4, $zero
     /* 123428 002232A8 2D284000 */  daddu      $a1, $v0, $zero
     /* 12342C 002232AC 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 123430 002232B0 F488080C */  jal        func_002223D0
+    /* 123430 002232B0 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 123434 002232B4 2D40E000 */   daddu     $t0, $a3, $zero
     /* 123438 002232B8 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12343C 002232BC 00000000 */   nop
@@ -728,7 +728,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 12347C 002232FC D803A0C7 */  lwc1       $f0, 0x3D8($sp)
     /* 123480 00223300 D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 123484 00223304 D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 123488 00223308 988F090C */  jal        func_00263E60
+    /* 123488 00223308 988F090C */  jal        FindPlayerSpeed__Fi
     /* 12348C 0022330C D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 123490 00223310 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 123494 00223314 C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -844,13 +844,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 12363C 002234BC 9403A0AF */  sw         $zero, 0x394($sp)
     /* 123640 002234C0 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 123644 002234C4 9803A0AF */   sw        $zero, 0x398($sp)
-    /* 123648 002234C8 D88F090C */  jal        func_00263F60
+    /* 123648 002234C8 D88F090C */  jal        FindPlayerEntity__Fi
     /* 12364C 002234CC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 123650 002234D0 02000724 */  addiu      $a3, $zero, 0x2
     /* 123654 002234D4 2D208002 */  daddu      $a0, $s4, $zero
     /* 123658 002234D8 2D284000 */  daddu      $a1, $v0, $zero
     /* 12365C 002234DC 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 123660 002234E0 F488080C */  jal        func_002223D0
+    /* 123660 002234E0 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 123664 002234E4 2D40E000 */   daddu     $t0, $a3, $zero
     /* 123668 002234E8 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12366C 002234EC 00000000 */   nop
@@ -862,13 +862,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123680 00223500 2F070010 */  b          .L002251C0
     /* 123684 00223504 01000224 */   addiu     $v0, $zero, 0x1
   jlabel .L00223508
-    /* 123688 00223508 D88F090C */  jal        func_00263F60
+    /* 123688 00223508 D88F090C */  jal        FindPlayerEntity__Fi
     /* 12368C 0022350C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 123690 00223510 02000724 */  addiu      $a3, $zero, 0x2
     /* 123694 00223514 2D208002 */  daddu      $a0, $s4, $zero
     /* 123698 00223518 2D284000 */  daddu      $a1, $v0, $zero
     /* 12369C 0022351C 10000624 */  addiu      $a2, $zero, 0x10
-    /* 1236A0 00223520 F488080C */  jal        func_002223D0
+    /* 1236A0 00223520 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 1236A4 00223524 2D40E000 */   daddu     $t0, $a3, $zero
     /* 1236A8 00223528 25070010 */  b          .L002251C0
     /* 1236AC 0022352C 01000224 */   addiu     $v0, $zero, 0x1
@@ -1054,7 +1054,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123944 002237C4 2D284002 */  daddu      $a1, $s2, $zero
     /* 123948 002237C8 2D208002 */  daddu      $a0, $s4, $zero
     /* 12394C 002237CC 12000624 */  addiu      $a2, $zero, 0x12
-    /* 123950 002237D0 F488080C */  jal        func_002223D0
+    /* 123950 002237D0 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 123954 002237D4 2D40E000 */   daddu     $t0, $a3, $zero
     /* 123958 002237D8 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12395C 002237DC 00000000 */   nop
@@ -1306,7 +1306,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123CE8 00223B68 2D284002 */  daddu      $a1, $s2, $zero
     /* 123CEC 00223B6C 2D208002 */  daddu      $a0, $s4, $zero
     /* 123CF0 00223B70 0E000624 */  addiu      $a2, $zero, 0xE
-    /* 123CF4 00223B74 F488080C */  jal        func_002223D0
+    /* 123CF4 00223B74 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 123CF8 00223B78 2D40E000 */   daddu     $t0, $a3, $zero
     /* 123CFC 00223B7C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 123D00 00223B80 00000000 */   nop
@@ -1338,7 +1338,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123D58 00223BD8 E802A0C7 */  lwc1       $f0, 0x2E8($sp)
     /* 123D5C 00223BDC D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 123D60 00223BE0 D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 123D64 00223BE4 988F090C */  jal        func_00263E60
+    /* 123D64 00223BE4 988F090C */  jal        FindPlayerSpeed__Fi
     /* 123D68 00223BE8 D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 123D6C 00223BEC 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 123D70 00223BF0 C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -1463,7 +1463,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123F44 00223DC4 36080046 */  c.le.s     $f1, $f0
     /* 123F48 00223DC8 14000145 */  bc1t       .L00223E1C
     /* 123F4C 00223DCC 5005A227 */   addiu     $v0, $sp, 0x550
-    /* 123F50 00223DD0 988F090C */  jal        func_00263E60
+    /* 123F50 00223DD0 988F090C */  jal        FindPlayerSpeed__Fi
     /* 123F54 00223DD4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 123F58 00223DD8 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 123F5C 00223DDC B005A5C7 */  lwc1       $f5, 0x5B0($sp)
@@ -1508,13 +1508,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123FEC 00223E6C 7402A0AF */  sw         $zero, 0x274($sp)
     /* 123FF0 00223E70 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 123FF4 00223E74 7802A0AF */   sw        $zero, 0x278($sp)
-    /* 123FF8 00223E78 D88F090C */  jal        func_00263F60
+    /* 123FF8 00223E78 D88F090C */  jal        FindPlayerEntity__Fi
     /* 123FFC 00223E7C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 124000 00223E80 02000724 */  addiu      $a3, $zero, 0x2
     /* 124004 00223E84 2D208002 */  daddu      $a0, $s4, $zero
     /* 124008 00223E88 2D284000 */  daddu      $a1, $v0, $zero
     /* 12400C 00223E8C 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 124010 00223E90 F488080C */  jal        func_002223D0
+    /* 124010 00223E90 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124014 00223E94 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124018 00223E98 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12401C 00223E9C 00000000 */   nop
@@ -1539,7 +1539,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124060 00223EE0 6802A0C7 */  lwc1       $f0, 0x268($sp)
     /* 124064 00223EE4 D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 124068 00223EE8 D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 12406C 00223EEC 988F090C */  jal        func_00263E60
+    /* 12406C 00223EEC 988F090C */  jal        FindPlayerSpeed__Fi
     /* 124070 00223EF0 D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 124074 00223EF4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 124078 00223EF8 C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -1732,13 +1732,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124348 002241C8 0402A0AF */  sw         $zero, 0x204($sp)
     /* 12434C 002241CC 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124350 002241D0 0802A0AF */   sw        $zero, 0x208($sp)
-    /* 124354 002241D4 D88F090C */  jal        func_00263F60
+    /* 124354 002241D4 D88F090C */  jal        FindPlayerEntity__Fi
     /* 124358 002241D8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 12435C 002241DC 02000724 */  addiu      $a3, $zero, 0x2
     /* 124360 002241E0 2D208002 */  daddu      $a0, $s4, $zero
     /* 124364 002241E4 2D284000 */  daddu      $a1, $v0, $zero
     /* 124368 002241E8 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 12436C 002241EC F488080C */  jal        func_002223D0
+    /* 12436C 002241EC F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124370 002241F0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124374 002241F4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124378 002241F8 00000000 */   nop
@@ -1763,7 +1763,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1243BC 0022423C F801A0C7 */  lwc1       $f0, 0x1F8($sp)
     /* 1243C0 00224240 D005A2E7 */  swc1       $f2, 0x5D0($sp)
     /* 1243C4 00224244 D405A1E7 */  swc1       $f1, 0x5D4($sp)
-    /* 1243C8 00224248 988F090C */  jal        func_00263E60
+    /* 1243C8 00224248 988F090C */  jal        FindPlayerSpeed__Fi
     /* 1243CC 0022424C D805A0E7 */   swc1      $f0, 0x5D8($sp)
     /* 1243D0 00224250 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1243D4 00224254 C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -1958,7 +1958,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1246B4 00224534 36080046 */  c.le.s     $f1, $f0
     /* 1246B8 00224538 14000145 */  bc1t       .L0022458C
     /* 1246BC 0022453C A005A227 */   addiu     $v0, $sp, 0x5A0
-    /* 1246C0 00224540 988F090C */  jal        func_00263E60
+    /* 1246C0 00224540 988F090C */  jal        FindPlayerSpeed__Fi
     /* 1246C4 00224544 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1246C8 00224548 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 1246CC 0022454C B005A5C7 */  lwc1       $f5, 0x5B0($sp)
@@ -2003,13 +2003,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 12475C 002245DC 6401A0AF */  sw         $zero, 0x164($sp)
     /* 124760 002245E0 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124764 002245E4 6801A0AF */   sw        $zero, 0x168($sp)
-    /* 124768 002245E8 D88F090C */  jal        func_00263F60
+    /* 124768 002245E8 D88F090C */  jal        FindPlayerEntity__Fi
     /* 12476C 002245EC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 124770 002245F0 02000724 */  addiu      $a3, $zero, 0x2
     /* 124774 002245F4 2D208002 */  daddu      $a0, $s4, $zero
     /* 124778 002245F8 2D284000 */  daddu      $a1, $v0, $zero
     /* 12477C 002245FC 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 124780 00224600 F488080C */  jal        func_002223D0
+    /* 124780 00224600 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124784 00224604 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124788 00224608 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12478C 0022460C 00000000 */   nop
@@ -2057,7 +2057,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124828 002246A8 01080046 */  sub.s      $f0, $f1, $f0
     /* 12482C 002246AC D805A0E7 */  swc1       $f0, 0x5D8($sp)
   .L002246B0:
-    /* 124830 002246B0 988F090C */  jal        func_00263E60
+    /* 124830 002246B0 988F090C */  jal        FindPlayerSpeed__Fi
     /* 124834 002246B4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 124838 002246B8 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 12483C 002246BC C005A0E7 */  swc1       $f0, 0x5C0($sp)
@@ -2245,13 +2245,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124AF8 00224978 0401A0AF */  sw         $zero, 0x104($sp)
     /* 124AFC 0022497C 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124B00 00224980 0801A0AF */   sw        $zero, 0x108($sp)
-    /* 124B04 00224984 D88F090C */  jal        func_00263F60
+    /* 124B04 00224984 D88F090C */  jal        FindPlayerEntity__Fi
     /* 124B08 00224988 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 124B0C 0022498C 02000724 */  addiu      $a3, $zero, 0x2
     /* 124B10 00224990 2D208002 */  daddu      $a0, $s4, $zero
     /* 124B14 00224994 2D284000 */  daddu      $a1, $v0, $zero
     /* 124B18 00224998 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 124B1C 0022499C F488080C */  jal        func_002223D0
+    /* 124B1C 0022499C F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124B20 002249A0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124B24 002249A4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124B28 002249A8 00000000 */   nop
@@ -2298,7 +2298,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124BC0 00224A40 01080046 */  sub.s      $f0, $f1, $f0
     /* 124BC4 00224A44 D805A0E7 */  swc1       $f0, 0x5D8($sp)
   .L00224A48:
-    /* 124BC8 00224A48 988F090C */  jal        func_00263E60
+    /* 124BC8 00224A48 988F090C */  jal        FindPlayerSpeed__Fi
     /* 124BCC 00224A4C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 124BD0 00224A50 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 124BD4 00224A54 C005A0E7 */  swc1       $f0, 0x5C0($sp)
@@ -2492,13 +2492,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124EA8 00224D28 9400A0AF */  sw         $zero, 0x94($sp)
     /* 124EAC 00224D2C 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124EB0 00224D30 9800A0AF */   sw        $zero, 0x98($sp)
-    /* 124EB4 00224D34 D88F090C */  jal        func_00263F60
+    /* 124EB4 00224D34 D88F090C */  jal        FindPlayerEntity__Fi
     /* 124EB8 00224D38 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 124EBC 00224D3C 02000724 */  addiu      $a3, $zero, 0x2
     /* 124EC0 00224D40 2D208002 */  daddu      $a0, $s4, $zero
     /* 124EC4 00224D44 2D284000 */  daddu      $a1, $v0, $zero
     /* 124EC8 00224D48 0F000624 */  addiu      $a2, $zero, 0xF
-    /* 124ECC 00224D4C F488080C */  jal        func_002223D0
+    /* 124ECC 00224D4C F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124ED0 00224D50 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124ED4 00224D54 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124ED8 00224D58 00000000 */   nop
@@ -2522,13 +2522,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124F18 00224D98 74014424 */   addiu     $a0, $v0, 0x174
     /* 124F1C 00224D9C 11004010 */  beqz       $v0, .L00224DE4
     /* 124F20 00224DA0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 124F24 00224DA4 D88F090C */  jal        func_00263F60
+    /* 124F24 00224DA4 D88F090C */  jal        FindPlayerEntity__Fi
     /* 124F28 00224DA8 00000000 */   nop
     /* 124F2C 00224DAC 02000724 */  addiu      $a3, $zero, 0x2
     /* 124F30 00224DB0 2D208002 */  daddu      $a0, $s4, $zero
     /* 124F34 00224DB4 2D284000 */  daddu      $a1, $v0, $zero
     /* 124F38 00224DB8 38000624 */  addiu      $a2, $zero, 0x38
-    /* 124F3C 00224DBC F488080C */  jal        func_002223D0
+    /* 124F3C 00224DBC F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124F40 00224DC0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124F44 00224DC4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124F48 00224DC8 00000000 */   nop
@@ -2555,13 +2555,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124F90 00224E10 74014424 */   addiu     $a0, $v0, 0x174
     /* 124F94 00224E14 11004010 */  beqz       $v0, .L00224E5C
     /* 124F98 00224E18 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 124F9C 00224E1C D88F090C */  jal        func_00263F60
+    /* 124F9C 00224E1C D88F090C */  jal        FindPlayerEntity__Fi
     /* 124FA0 00224E20 00000000 */   nop
     /* 124FA4 00224E24 02000724 */  addiu      $a3, $zero, 0x2
     /* 124FA8 00224E28 2D208002 */  daddu      $a0, $s4, $zero
     /* 124FAC 00224E2C 2D284000 */  daddu      $a1, $v0, $zero
     /* 124FB0 00224E30 39000624 */  addiu      $a2, $zero, 0x39
-    /* 124FB4 00224E34 F488080C */  jal        func_002223D0
+    /* 124FB4 00224E34 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 124FB8 00224E38 2D40E000 */   daddu     $t0, $a3, $zero
     /* 124FBC 00224E3C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124FC0 00224E40 00000000 */   nop
@@ -2588,13 +2588,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 125008 00224E88 74014424 */   addiu     $a0, $v0, 0x174
     /* 12500C 00224E8C 11004010 */  beqz       $v0, .L00224ED4
     /* 125010 00224E90 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 125014 00224E94 D88F090C */  jal        func_00263F60
+    /* 125014 00224E94 D88F090C */  jal        FindPlayerEntity__Fi
     /* 125018 00224E98 00000000 */   nop
     /* 12501C 00224E9C 02000724 */  addiu      $a3, $zero, 0x2
     /* 125020 00224EA0 2D208002 */  daddu      $a0, $s4, $zero
     /* 125024 00224EA4 2D284000 */  daddu      $a1, $v0, $zero
     /* 125028 00224EA8 3A000624 */  addiu      $a2, $zero, 0x3A
-    /* 12502C 00224EAC F488080C */  jal        func_002223D0
+    /* 12502C 00224EAC F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 125030 00224EB0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 125034 00224EB4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125038 00224EB8 00000000 */   nop
@@ -2621,13 +2621,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 125080 00224F00 74014424 */   addiu     $a0, $v0, 0x174
     /* 125084 00224F04 11004010 */  beqz       $v0, .L00224F4C
     /* 125088 00224F08 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 12508C 00224F0C D88F090C */  jal        func_00263F60
+    /* 12508C 00224F0C D88F090C */  jal        FindPlayerEntity__Fi
     /* 125090 00224F10 00000000 */   nop
     /* 125094 00224F14 02000724 */  addiu      $a3, $zero, 0x2
     /* 125098 00224F18 2D208002 */  daddu      $a0, $s4, $zero
     /* 12509C 00224F1C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1250A0 00224F20 3B000624 */  addiu      $a2, $zero, 0x3B
-    /* 1250A4 00224F24 F488080C */  jal        func_002223D0
+    /* 1250A4 00224F24 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 1250A8 00224F28 2D40E000 */   daddu     $t0, $a3, $zero
     /* 1250AC 00224F2C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 1250B0 00224F30 00000000 */   nop
@@ -2654,13 +2654,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1250F8 00224F78 74014424 */   addiu     $a0, $v0, 0x174
     /* 1250FC 00224F7C 11004010 */  beqz       $v0, .L00224FC4
     /* 125100 00224F80 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 125104 00224F84 D88F090C */  jal        func_00263F60
+    /* 125104 00224F84 D88F090C */  jal        FindPlayerEntity__Fi
     /* 125108 00224F88 00000000 */   nop
     /* 12510C 00224F8C 02000724 */  addiu      $a3, $zero, 0x2
     /* 125110 00224F90 2D208002 */  daddu      $a0, $s4, $zero
     /* 125114 00224F94 2D284000 */  daddu      $a1, $v0, $zero
     /* 125118 00224F98 3C000624 */  addiu      $a2, $zero, 0x3C
-    /* 12511C 00224F9C F488080C */  jal        func_002223D0
+    /* 12511C 00224F9C F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 125120 00224FA0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 125124 00224FA4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125128 00224FA8 00000000 */   nop
@@ -2687,13 +2687,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 125170 00224FF0 74014424 */   addiu     $a0, $v0, 0x174
     /* 125174 00224FF4 0B004010 */  beqz       $v0, .L00225024
     /* 125178 00224FF8 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 12517C 00224FFC D88F090C */  jal        func_00263F60
+    /* 12517C 00224FFC D88F090C */  jal        FindPlayerEntity__Fi
     /* 125180 00225000 00000000 */   nop
     /* 125184 00225004 02000724 */  addiu      $a3, $zero, 0x2
     /* 125188 00225008 2D208002 */  daddu      $a0, $s4, $zero
     /* 12518C 0022500C 2D284000 */  daddu      $a1, $v0, $zero
     /* 125190 00225010 3D000624 */  addiu      $a2, $zero, 0x3D
-    /* 125194 00225014 F488080C */  jal        func_002223D0
+    /* 125194 00225014 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 125198 00225018 2D40E000 */   daddu     $t0, $a3, $zero
     /* 12519C 0022501C 68000010 */  b          .L002251C0
     /* 1251A0 00225020 01000224 */   addiu     $v0, $zero, 0x1
@@ -2713,13 +2713,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1251D0 00225050 74014424 */   addiu     $a0, $v0, 0x174
     /* 1251D4 00225054 11004010 */  beqz       $v0, .L0022509C
     /* 1251D8 00225058 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1251DC 0022505C D88F090C */  jal        func_00263F60
+    /* 1251DC 0022505C D88F090C */  jal        FindPlayerEntity__Fi
     /* 1251E0 00225060 00000000 */   nop
     /* 1251E4 00225064 02000724 */  addiu      $a3, $zero, 0x2
     /* 1251E8 00225068 2D208002 */  daddu      $a0, $s4, $zero
     /* 1251EC 0022506C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1251F0 00225070 3E000624 */  addiu      $a2, $zero, 0x3E
-    /* 1251F4 00225074 F488080C */  jal        func_002223D0
+    /* 1251F4 00225074 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 1251F8 00225078 2D40E000 */   daddu     $t0, $a3, $zero
     /* 1251FC 0022507C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125200 00225080 00000000 */   nop
@@ -2746,13 +2746,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 125248 002250C8 74014424 */   addiu     $a0, $v0, 0x174
     /* 12524C 002250CC 11004010 */  beqz       $v0, .L00225114
     /* 125250 002250D0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 125254 002250D4 D88F090C */  jal        func_00263F60
+    /* 125254 002250D4 D88F090C */  jal        FindPlayerEntity__Fi
     /* 125258 002250D8 00000000 */   nop
     /* 12525C 002250DC 02000724 */  addiu      $a3, $zero, 0x2
     /* 125260 002250E0 2D208002 */  daddu      $a0, $s4, $zero
     /* 125264 002250E4 2D284000 */  daddu      $a1, $v0, $zero
     /* 125268 002250E8 3F000624 */  addiu      $a2, $zero, 0x3F
-    /* 12526C 002250EC F488080C */  jal        func_002223D0
+    /* 12526C 002250EC F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 125270 002250F0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 125274 002250F4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125278 002250F8 00000000 */   nop
@@ -2779,13 +2779,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1252C0 00225140 74014424 */   addiu     $a0, $v0, 0x174
     /* 1252C4 00225144 11004010 */  beqz       $v0, .L0022518C
     /* 1252C8 00225148 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1252CC 0022514C D88F090C */  jal        func_00263F60
+    /* 1252CC 0022514C D88F090C */  jal        FindPlayerEntity__Fi
     /* 1252D0 00225150 00000000 */   nop
     /* 1252D4 00225154 02000724 */  addiu      $a3, $zero, 0x2
     /* 1252D8 00225158 2D208002 */  daddu      $a0, $s4, $zero
     /* 1252DC 0022515C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1252E0 00225160 40000624 */  addiu      $a2, $zero, 0x40
-    /* 1252E4 00225164 F488080C */  jal        func_002223D0
+    /* 1252E4 00225164 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 1252E8 00225168 2D40E000 */   daddu     $t0, $a3, $zero
     /* 1252EC 0022516C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 1252F0 00225170 00000000 */   nop
@@ -2800,13 +2800,13 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 12530C 0022518C 0C000010 */  b          .L002251C0
     /* 125310 00225190 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00225194
-    /* 125314 00225194 D88F090C */  jal        func_00263F60
+    /* 125314 00225194 D88F090C */  jal        FindPlayerEntity__Fi
     /* 125318 00225198 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 12531C 0022519C 02000724 */  addiu      $a3, $zero, 0x2
     /* 125320 002251A0 2D208002 */  daddu      $a0, $s4, $zero
     /* 125324 002251A4 2D284000 */  daddu      $a1, $v0, $zero
     /* 125328 002251A8 12000624 */  addiu      $a2, $zero, 0x12
-    /* 12532C 002251AC F488080C */  jal        func_002223D0
+    /* 12532C 002251AC F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 125330 002251B0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 125334 002251B4 02000010 */  b          .L002251C0
     /* 125338 002251B8 01000224 */   addiu     $v0, $zero, 0x1

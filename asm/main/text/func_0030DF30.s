@@ -1872,7 +1872,7 @@ glabel func_0030DF30
     /* 20FBC4 0030FA44 2D100000 */   daddu     $v0, $zero, $zero
   .L0030FA48:
     /* 20FBC8 0030FA48 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 20FBCC 0030FA4C 4C80080C */  jal        func_00220130
+    /* 20FBCC 0030FA4C 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 20FBD0 0030FA50 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 20FBD4 0030FA54 06020010 */  b          .L00310270
     /* 20FBD8 0030FA58 2D100000 */   daddu     $v0, $zero, $zero

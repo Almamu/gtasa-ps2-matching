@@ -35,7 +35,7 @@ glabel func_002A1F00
     /* 1A20D8 002A1F58 F4620B0C */  jal        func_002D8BD0
     /* 1A20DC 002A1F5C 00000000 */   nop
   .L002A1F60:
-    /* 1A20E0 002A1F60 5098060C */  jal        func_001A6140
+    /* 1A20E0 002A1F60 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 1A20E4 002A1F64 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A20E8 002A1F68 2D804000 */  daddu      $s0, $v0, $zero
     /* 1A20EC 002A1F6C 7B014290 */  lbu        $v0, 0x17B($v0)
@@ -218,7 +218,7 @@ glabel func_002A1F00
     /* 1A2394 002A2214 1081080C */  jal        SetCameraDirectlyBehindForFollowPed_CamOnAString__7CCameraFv
     /* 1A2398 002A2218 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1A239C 002A221C 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1A23A0 002A2220 4C80080C */  jal        func_00220130
+    /* 1A23A0 002A2220 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 1A23A4 002A2224 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1A23A8 002A2228 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A23AC 002A222C 00000000 */   nop

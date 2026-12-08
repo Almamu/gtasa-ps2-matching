@@ -88,9 +88,9 @@ glabel func_003B8B10
     /* 2B8D90 003B8C10 F4DD070C */  jal        func_001F77D0
     /* 2B8D94 003B8C14 01000524 */   addiu     $a1, $zero, 0x1
     /* 2B8D98 003B8C18 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2B8D9C 003B8C1C 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 2B8D9C 003B8C1C 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 2B8DA0 003B8C20 B0E0278C */  lw         $a3, %lo(D_006FE0B0)($at)
-    /* 2B8DA4 003B8C24 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 2B8DA4 003B8C24 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 2B8DA8 003B8C28 2D204002 */  daddu      $a0, $s2, $zero
     /* 2B8DAC 003B8C2C 5005A527 */  addiu      $a1, $sp, 0x550
     /* 2B8DB0 003B8C30 08000624 */  addiu      $a2, $zero, 0x8
@@ -330,7 +330,7 @@ glabel func_003B8B10
     /* 2B9128 003B8FA8 7C04A0AF */  sw         $zero, 0x47C($sp)
     /* 2B912C 003B8FAC CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
     /* 2B9130 003B8FB0 00708244 */  mtc1       $v0, $f14
-    /* 2B9134 003B8FB4 B08E0A0C */  jal        func_002A3AC0
+    /* 2B9134 003B8FB4 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 2B9138 003B8FB8 8004A0AF */   sw        $zero, 0x480($sp)
     /* 2B913C 003B8FBC 8400043C */  lui        $a0, %hi(D_00840760)
     /* 2B9140 003B8FC0 2D280000 */  daddu      $a1, $zero, $zero
@@ -400,9 +400,9 @@ glabel func_003B8B10
     /* 2B9220 003B90A0 F4DD070C */  jal        func_001F77D0
     /* 2B9224 003B90A4 01000524 */   addiu     $a1, $zero, 0x1
     /* 2B9228 003B90A8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2B922C 003B90AC 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 2B922C 003B90AC 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 2B9230 003B90B0 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 2B9234 003B90B4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 2B9234 003B90B4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 2B9238 003B90B8 C0180400 */  sll        $v1, $a0, 3
     /* 2B923C 003B90BC 23186400 */  subu       $v1, $v1, $a0
     /* 2B9240 003B90C0 00190300 */  sll        $v1, $v1, 4

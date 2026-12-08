@@ -11,8 +11,8 @@ nonmatching ShouldLoadSunbatheAnims__20CTaskComplexSunbatheFv, 0x80
 
 glabel ShouldLoadSunbatheAnims__20CTaskComplexSunbatheFv
     /* 31E0E0 0041DF60 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 31E0E4 0041DF64 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 31E0E8 0041DF68 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 31E0E4 0041DF64 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 31E0E8 0041DF68 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 31E0EC 0041DF6C C0180400 */  sll        $v1, $a0, 3
     /* 31E0F0 0041DF70 23186400 */  subu       $v1, $v1, $a0
     /* 31E0F4 0041DF74 00190300 */  sll        $v1, $v1, 4

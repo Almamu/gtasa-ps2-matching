@@ -54,14 +54,14 @@ glabel func_00420D30
     /* 320F44 00420DC4 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 320F48 00420DC8 B404048E */   lw        $a0, 0x4B4($s0)
     /* 320F4C 00420DCC 05004010 */  beqz       $v0, .L00420DE4
-    /* 320F50 00420DD0 7100013C */   lui       $at, %hi(D_007096D0)
+    /* 320F50 00420DD0 7100013C */   lui       $at, %hi(Players__6CWorld)
   .L00420DD4:
     /* 320F54 00420DD4 187A0A0C */  jal        Extinguish__5CFireFv
     /* 320F58 00420DD8 7007048E */   lw        $a0, 0x770($s0)
     /* 320F5C 00420DDC 57000010 */  b          .L00420F3C
     /* 320F60 00420DE0 01000224 */   addiu     $v0, $zero, 0x1
   .L00420DE4:
-    /* 320F64 00420DE4 D096228C */  lw         $v0, %lo(D_007096D0)($at)
+    /* 320F64 00420DE4 D096228C */  lw         $v0, %lo(Players__6CWorld)($at)
     /* 320F68 00420DE8 05005014 */  bne        $v0, $s0, .L00420E00
     /* 320F6C 00420DEC 00000000 */   nop
     /* 320F70 00420DF0 7100013C */  lui        $at, %hi(D_0070984A)
@@ -133,7 +133,7 @@ glabel func_00420D30
     /* 32106C 00420EEC 01000224 */  addiu      $v0, $zero, 0x1
     /* 321070 00420EF0 4000A427 */  addiu      $a0, $sp, 0x40
     /* 321074 00420EF4 140022A2 */  sb         $v0, 0x14($s1)
-    /* 321078 00420EF8 C4890F0C */  jal        func_003E2710
+    /* 321078 00420EF8 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 32107C 00420EFC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 321080 00420F00 0E000010 */  b          .L00420F3C
     /* 321084 00420F04 2D100000 */   daddu     $v0, $zero, $zero

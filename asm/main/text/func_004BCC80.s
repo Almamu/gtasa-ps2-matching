@@ -352,7 +352,7 @@ glabel func_004BCC80
     /* 3BD2D4 004BD154 3CE620E4 */  swc1       $f0, %lo(D_006FE63C)($at)
   .L004BD158:
     /* 3BD2D8 004BD158 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 3BD2DC 004BD15C 4C80080C */  jal        func_00220130
+    /* 3BD2DC 004BD15C 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 3BD2E0 004BD160 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 3BD2E4 004BD164 01000424 */  addiu      $a0, $zero, 0x1
     /* 3BD2E8 004BD168 C806160C */  jal        func_00581B20
@@ -613,7 +613,7 @@ glabel func_004BCC80
     /* 3BD6A8 004BD528 54C9110C */  jal        StopAll__18CTaskComplexFacialFv
     /* 3BD6AC 004BD52C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3BD6B0 004BD530 01000424 */  addiu      $a0, $zero, 0x1
-    /* 3BD6B4 004BD534 4C11090C */  jal        func_00244530
+    /* 3BD6B4 004BD534 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 3BD6B8 004BD538 2D288000 */   daddu     $a1, $a0, $zero
     /* 3BD6BC 004BD53C 01000224 */  addiu      $v0, $zero, 0x1
   .L004BD540:

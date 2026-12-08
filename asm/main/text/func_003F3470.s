@@ -200,7 +200,7 @@ glabel func_003F3470
   .L003F3738:
     /* 2F38B8 003F3738 2D206002 */  daddu      $a0, $s3, $zero
     /* 2F38BC 003F373C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2F38C0 003F3740 7498060C */  jal        func_001A61D0
+    /* 2F38C0 003F3740 7498060C */  jal        AnnoyPlayerPed__10CPlayerPedFb
     /* 2F38C4 003F3744 2C00B0AE */   sw        $s0, 0x2C($s5)
     /* 2F38C8 003F3748 4B010010 */  b          .L003F3C78
     /* 2F38CC 003F374C 2400B7AE */   sw        $s7, 0x24($s5)
@@ -273,7 +273,7 @@ glabel func_003F3470
     /* 2F39C0 003F3840 2D206002 */  daddu      $a0, $s3, $zero
   .L003F3844:
     /* 2F39C4 003F3844 2DB84000 */  daddu      $s7, $v0, $zero
-    /* 2F39C8 003F3848 7498060C */  jal        func_001A61D0
+    /* 2F39C8 003F3848 7498060C */  jal        AnnoyPlayerPed__10CPlayerPedFb
     /* 2F39CC 003F384C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F39D0 003F3850 08010010 */  b          .L003F3C74
     /* 2F39D4 003F3854 00000000 */   nop
@@ -333,7 +333,7 @@ glabel func_003F3470
   .L003F3924:
     /* 2F3AA4 003F3924 2D206002 */  daddu      $a0, $s3, $zero
   .L003F3928:
-    /* 2F3AA8 003F3928 7498060C */  jal        func_001A61D0
+    /* 2F3AA8 003F3928 7498060C */  jal        AnnoyPlayerPed__10CPlayerPedFb
     /* 2F3AAC 003F392C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F3AB0 003F3930 D0000010 */  b          .L003F3C74
     /* 2F3AB4 003F3934 00000000 */   nop
@@ -420,7 +420,7 @@ glabel func_003F3470
     /* 2F3BE8 003F3A68 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3BEC 003F3A6C 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3BF0 003F3A70 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2F3BF4 003F3A74 7498060C */  jal        func_001A61D0
+    /* 2F3BF4 003F3A74 7498060C */  jal        AnnoyPlayerPed__10CPlayerPedFb
     /* 2F3BF8 003F3A78 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F3BFC 003F3A7C 7D000010 */  b          .L003F3C74
     /* 2F3C00 003F3A80 00000000 */   nop
@@ -498,7 +498,7 @@ glabel func_003F3470
     /* 2F3D04 003F3B84 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 2F3D08 003F3B88 01000B24 */   addiu     $t3, $zero, 0x1
     /* 2F3D0C 003F3B8C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2F3D10 003F3B90 7498060C */  jal        func_001A61D0
+    /* 2F3D10 003F3B90 7498060C */  jal        AnnoyPlayerPed__10CPlayerPedFb
     /* 2F3D14 003F3B94 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F3D18 003F3B98 36000010 */  b          .L003F3C74
     /* 2F3D1C 003F3B9C 00000000 */   nop

@@ -17,11 +17,11 @@ glabel func_00242F30
     /* 1430C0 00242F40 0000B07F */   sq        $s0, 0x0($sp)
     /* 1430C4 00242F44 8C830B0C */  jal        func_002E0E30
     /* 1430C8 00242F48 00000000 */   nop
-    /* 1430CC 00242F4C 7100103C */  lui        $s0, %hi(D_007096D0)
+    /* 1430CC 00242F4C 7100103C */  lui        $s0, %hi(Players__6CWorld)
     /* 1430D0 00242F50 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1430D4 00242F54 D0961026 */  addiu      $s0, $s0, %lo(D_007096D0)
+    /* 1430D4 00242F54 D0961026 */  addiu      $s0, $s0, %lo(Players__6CWorld)
   .L00242F58:
-    /* 1430D8 00242F58 EC80090C */  jal        func_002603B0
+    /* 1430D8 00242F58 EC80090C */  jal        Clear__11CPlayerInfoFv
     /* 1430DC 00242F5C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1430E0 00242F60 01002226 */  addiu      $v0, $s1, 0x1
     /* 1430E4 00242F64 3C8C0200 */  dsll32     $s1, $v0, 16
@@ -63,7 +63,7 @@ glabel func_00242F30
     /* 14316C 00242FEC 8300043C */  lui        $a0, %hi(D_008344E0)
     /* 143170 00242FF0 A8DF0E0C */  jal        func_003B7EA0
     /* 143174 00242FF4 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
-    /* 143178 00242FF8 0CAC0E0C */  jal        func_003AB030
+    /* 143178 00242FF8 0CAC0E0C */  jal        Shutdown__6CRopesFv
     /* 14317C 00242FFC 00000000 */   nop
     /* 143180 00243000 9CF7090C */  jal        ClearForRestart__6CWorldFv
     /* 143184 00243004 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_00242F30
     /* 143238 002430B8 4037140C */  jal        func_0050DD00
     /* 14323C 002430BC 00000000 */   nop
     /* 143240 002430C0 01000424 */  addiu      $a0, $zero, 0x1
-    /* 143244 002430C4 4C11090C */  jal        func_00244530
+    /* 143244 002430C4 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 143248 002430C8 2D280000 */   daddu     $a1, $zero, $zero
     /* 14324C 002430CC 200280A3 */  sb         $zero, %gp_rel(D_0066B410)($gp)
     /* 143250 002430D0 2000BFDF */  ld         $ra, 0x20($sp)

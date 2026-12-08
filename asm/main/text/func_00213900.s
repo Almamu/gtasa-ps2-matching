@@ -11,7 +11,7 @@ nonmatching func_00213900, 0x224
 
 glabel func_00213900
     /* 113A80 00213900 80FFBD27 */  addiu      $sp, $sp, -0x80
-    /* 113A84 00213904 7100013C */  lui        $at, %hi(D_007096D0)
+    /* 113A84 00213904 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* 113A88 00213908 5000BFFF */  sd         $ra, 0x50($sp)
     /* 113A8C 0021390C 4000B37F */  sq         $s3, 0x40($sp)
     /* 113A90 00213910 3000B27F */  sq         $s2, 0x30($sp)
@@ -22,7 +22,7 @@ glabel func_00213900
     /* 113AA4 00213924 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 113AA8 00213928 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 113AAC 0021392C 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 113AB0 00213930 D096308C */  lw         $s0, %lo(D_007096D0)($at)
+    /* 113AB0 00213930 D096308C */  lw         $s0, %lo(Players__6CWorld)($at)
     /* 113AB4 00213934 CC05028E */  lw         $v0, 0x5CC($s0)
     /* 113AB8 00213938 05004010 */  beqz       $v0, .L00213950
     /* 113ABC 0021393C 2D88A000 */   daddu     $s1, $a1, $zero

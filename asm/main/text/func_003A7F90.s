@@ -555,9 +555,9 @@ glabel func_003A7F90
     /* 2A8908 003A8788 F4DD070C */  jal        func_001F77D0
     /* 2A890C 003A878C 02000524 */   addiu     $a1, $zero, 0x2
     /* 2A8910 003A8790 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2A8914 003A8794 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 2A8914 003A8794 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 2A8918 003A8798 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 2A891C 003A879C D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 2A891C 003A879C D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 2A8920 003A87A0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A8924 003A87A4 C0200500 */  sll        $a0, $a1, 3
     /* 2A8928 003A87A8 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -975,9 +975,9 @@ glabel func_003A7F90
     /* 2A8EF8 003A8D78 F4DD070C */  jal        func_001F77D0
     /* 2A8EFC 003A8D7C 02000524 */   addiu     $a1, $zero, 0x2
     /* 2A8F00 003A8D80 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2A8F04 003A8D84 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 2A8F04 003A8D84 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 2A8F08 003A8D88 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 2A8F0C 003A8D8C D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 2A8F0C 003A8D8C D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 2A8F10 003A8D90 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A8F14 003A8D94 C0200500 */  sll        $a0, $a1, 3
     /* 2A8F18 003A8D98 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -1000,9 +1000,9 @@ glabel func_003A7F90
     /* 2A8F50 003A8DD0 F4DD070C */  jal        func_001F77D0
     /* 2A8F54 003A8DD4 02000524 */   addiu     $a1, $zero, 0x2
     /* 2A8F58 003A8DD8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2A8F5C 003A8DDC 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 2A8F5C 003A8DDC 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 2A8F60 003A8DE0 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 2A8F64 003A8DE4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 2A8F64 003A8DE4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 2A8F68 003A8DE8 C0200500 */  sll        $a0, $a1, 3
     /* 2A8F6C 003A8DEC 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A8F70 003A8DF0 23208500 */  subu       $a0, $a0, $a1
@@ -1037,9 +1037,9 @@ glabel func_003A7F90
     /* 2A8FD8 003A8E58 F4DD070C */  jal        func_001F77D0
     /* 2A8FDC 003A8E5C 02000524 */   addiu     $a1, $zero, 0x2
     /* 2A8FE0 003A8E60 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2A8FE4 003A8E64 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 2A8FE4 003A8E64 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 2A8FE8 003A8E68 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 2A8FEC 003A8E6C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 2A8FEC 003A8E6C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 2A8FF0 003A8E70 C0200500 */  sll        $a0, $a1, 3
     /* 2A8FF4 003A8E74 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A8FF8 003A8E78 23208500 */  subu       $a0, $a0, $a1
@@ -1176,9 +1176,9 @@ glabel func_003A7F90
     /* 2A91E8 003A9068 F4DD070C */  jal        func_001F77D0
     /* 2A91EC 003A906C 02000524 */   addiu     $a1, $zero, 0x2
     /* 2A91F0 003A9070 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2A91F4 003A9074 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 2A91F4 003A9074 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 2A91F8 003A9078 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 2A91FC 003A907C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 2A91FC 003A907C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 2A9200 003A9080 C0180400 */  sll        $v1, $a0, 3
     /* 2A9204 003A9084 23186400 */  subu       $v1, $v1, $a0
     /* 2A9208 003A9088 00190300 */  sll        $v1, $v1, 4

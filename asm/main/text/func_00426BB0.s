@@ -435,9 +435,9 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327324 004271A4 0C005114 */  bne        $v0, $s1, .L004271D8
     /* 327328 004271A8 00000000 */   nop
     /* 32732C 004271AC 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 327330 004271B0 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 327330 004271B0 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 327334 004271B4 0C00458E */  lw         $a1, 0xC($s2)
-    /* 327338 004271B8 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 327338 004271B8 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 32733C 004271BC C0180400 */  sll        $v1, $a0, 3
     /* 327340 004271C0 23186400 */  subu       $v1, $v1, $a0
     /* 327344 004271C4 00190300 */  sll        $v1, $v1, 4

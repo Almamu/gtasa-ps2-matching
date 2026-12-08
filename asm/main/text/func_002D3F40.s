@@ -614,9 +614,9 @@ glabel func_002D3F40
     /* 1D4928 002D47A8 01003126 */   addiu     $s1, $s1, 0x1
   .L002D47AC:
     /* 1D492C 002D47AC 0F003216 */  bne        $s1, $s2, .L002D47EC
-    /* 1D4930 002D47B0 7100013C */   lui       $at, %hi(D_007096D0)
+    /* 1D4930 002D47B0 7100013C */   lui       $at, %hi(Players__6CWorld)
     /* 1D4934 002D47B4 7000043C */  lui        $a0, %hi(D_006FF700)
-    /* 1D4938 002D47B8 D096228C */  lw         $v0, %lo(D_007096D0)($at)
+    /* 1D4938 002D47B8 D096228C */  lw         $v0, %lo(Players__6CWorld)($at)
     /* 1D493C 002D47BC 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
     /* 1D4940 002D47C0 0001A527 */  addiu      $a1, $sp, 0x100
     /* 1D4944 002D47C4 2D300000 */  daddu      $a2, $zero, $zero

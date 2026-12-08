@@ -74,11 +74,11 @@ glabel func_00242C80
     /* 142EF0 00242D70 00000000 */   nop
     /* 142EF4 00242D74 08A1060C */  jal        Initialise__11CPopulationFv
     /* 142EF8 00242D78 00000000 */   nop
-    /* 142EFC 00242D7C 7100103C */  lui        $s0, %hi(D_007096D0)
+    /* 142EFC 00242D7C 7100103C */  lui        $s0, %hi(Players__6CWorld)
     /* 142F00 00242D80 2D880000 */  daddu      $s1, $zero, $zero
-    /* 142F04 00242D84 D0961026 */  addiu      $s0, $s0, %lo(D_007096D0)
+    /* 142F04 00242D84 D0961026 */  addiu      $s0, $s0, %lo(Players__6CWorld)
   .L00242D88:
-    /* 142F08 00242D88 EC80090C */  jal        func_002603B0
+    /* 142F08 00242D88 EC80090C */  jal        Clear__11CPlayerInfoFv
     /* 142F0C 00242D8C 2D200002 */   daddu     $a0, $s0, $zero
     /* 142F10 00242D90 01002226 */  addiu      $v0, $s1, 0x1
     /* 142F14 00242D94 3C8C0200 */  dsll32     $s1, $v0, 16

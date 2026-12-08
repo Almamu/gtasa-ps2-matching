@@ -15,7 +15,7 @@ glabel func_001DC760
     /* DC8E8 001DC768 1000B17F */  sq         $s1, 0x10($sp)
     /* DC8EC 001DC76C 2D888000 */  daddu      $s1, $a0, $zero
     /* DC8F0 001DC770 0000B07F */  sq         $s0, 0x0($sp)
-    /* DC8F4 001DC774 988F090C */  jal        func_00263E60
+    /* DC8F4 001DC774 988F090C */  jal        FindPlayerSpeed__Fi
     /* DC8F8 001DC778 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DC8FC 001DC77C 080042C4 */  lwc1       $f2, 0x8($v0)
     /* DC900 001DC780 4842033C */  lui        $v1, (0x42480000 >> 16)

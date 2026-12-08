@@ -9,7 +9,7 @@ nonmatching __vt__12CEventDamage
 dlabel __vt__12CEventDamage
     /* 55E670 0065E4F0 00000000 */ .word 0x00000000
     /* 55E674 0065E4F4 00000000 */ .word 0x00000000
-    /* 55E678 0065E4F8 10273E00 */ .word func_003E2710
+    /* 55E678 0065E4F8 10273E00 */ .word __dt__12CEventDamageFv
     /* 55E67C 0065E4FC F0D13E00 */ .word func_003ED1F0
     /* 55E680 0065E500 00D23E00 */ .word func_003ED200
     /* 55E684 0065E504 10D23E00 */ .word func_003ED210

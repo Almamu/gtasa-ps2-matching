@@ -11,9 +11,9 @@ nonmatching func_002AB3F0, 0x7FC
 
 glabel func_002AB3F0
     /* 1AB570 002AB3F0 F0FDBD27 */  addiu      $sp, $sp, -0x210
-    /* 1AB574 002AB3F4 7100043C */  lui        $a0, %hi(D_007096D0)
+    /* 1AB574 002AB3F4 7100043C */  lui        $a0, %hi(Players__6CWorld)
     /* 1AB578 002AB3F8 5000BFFF */  sd         $ra, 0x50($sp)
-    /* 1AB57C 002AB3FC D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
+    /* 1AB57C 002AB3FC D0968424 */  addiu      $a0, $a0, %lo(Players__6CWorld)
     /* 1AB580 002AB400 4000B37F */  sq         $s3, 0x40($sp)
     /* 1AB584 002AB404 01000224 */  addiu      $v0, $zero, 0x1
     /* 1AB588 002AB408 3000B27F */  sq         $s2, 0x30($sp)

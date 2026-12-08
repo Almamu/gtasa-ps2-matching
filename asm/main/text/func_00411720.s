@@ -197,7 +197,7 @@ glabel func_00411720
     /* 311B34 004119B4 00000000 */   nop
     /* 311B38 004119B8 04004010 */  beqz       $v0, .L004119CC
     /* 311B3C 004119BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 311B40 004119C0 5098060C */  jal        func_001A6140
+    /* 311B40 004119C0 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 311B44 004119C4 00000000 */   nop
     /* 311B48 004119C8 7F0140A0 */  sb         $zero, 0x17F($v0)
   .L004119CC:

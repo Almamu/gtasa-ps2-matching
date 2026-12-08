@@ -140,15 +140,15 @@ glabel func_002D9480
     /* 1D97D0 002D9650 700E80AF */  sw         $zero, %gp_rel(D_0066C060)($gp)
     /* 1D97D4 002D9654 00000000 */  nop
   .L002D9658:
-    /* 1D97D8 002D9658 7100013C */  lui        $at, %hi(D_007096D0)
-    /* 1D97DC 002D965C D096248C */  lw         $a0, %lo(D_007096D0)($at)
-    /* 1D97E0 002D9660 B4820B0C */  jal        func_002E0AD0
+    /* 1D97D8 002D9658 7100013C */  lui        $at, %hi(Players__6CWorld)
+    /* 1D97DC 002D965C D096248C */  lw         $a0, %lo(Players__6CWorld)($at)
+    /* 1D97E0 002D9660 B4820B0C */  jal        PedCanPickUpPickUp__4CPedFv
     /* 1D97E4 002D9664 2D980000 */   daddu     $s3, $zero, $zero
     /* 1D97E8 002D9668 7100013C */  lui        $at, %hi(D_0070988C)
     /* 1D97EC 002D966C 8C98248C */  lw         $a0, %lo(D_0070988C)($at)
     /* 1D97F0 002D9670 05008010 */  beqz       $a0, .L002D9688
     /* 1D97F4 002D9674 FF005430 */   andi      $s4, $v0, 0xFF
-    /* 1D97F8 002D9678 B4820B0C */  jal        func_002E0AD0
+    /* 1D97F8 002D9678 B4820B0C */  jal        PedCanPickUpPickUp__4CPedFv
     /* 1D97FC 002D967C 00000000 */   nop
     /* 1D9800 002D9680 FF005330 */  andi       $s3, $v0, 0xFF
     /* 1D9804 002D9684 00000000 */  nop

@@ -1325,7 +1325,7 @@ glabel PreRender__11CAutomobileFv
     /* 52260 001520E0 C30B0046 */  div.s      $f15, $f1, $f0
     /* 52264 001520E4 00000000 */  nop
     /* 52268 001520E8 01000824 */  addiu      $t0, $zero, 0x1
-    /* 5226C 001520EC B08E0A0C */  jal        func_002A3AC0
+    /* 5226C 001520EC B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 52270 001520F0 2D480000 */   daddu     $t1, $zero, $zero
     /* 52274 001520F4 6805A0C7 */  lwc1       $f0, 0x568($sp)
     /* 52278 001520F8 2041023C */  lui        $v0, (0x41200000 >> 16)
@@ -1932,7 +1932,7 @@ glabel PreRender__11CAutomobileFv
     /* 52B24 001529A4 2D480000 */  daddu      $t1, $zero, $zero
     /* 52B28 001529A8 A002A0AF */  sw         $zero, 0x2A0($sp)
     /* 52B2C 001529AC A402A0AF */  sw         $zero, 0x2A4($sp)
-    /* 52B30 001529B0 B08E0A0C */  jal        func_002A3AC0
+    /* 52B30 001529B0 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 52B34 001529B4 A802A0AF */   sw        $zero, 0x2A8($sp)
     /* 52B38 001529B8 BD000010 */  b          .L00152CB0
     /* 52B3C 001529BC 00000000 */   nop
@@ -2041,7 +2041,7 @@ glabel PreRender__11CAutomobileFv
     /* 52CC4 00152B44 2D480000 */  daddu      $t1, $zero, $zero
     /* 52CC8 00152B48 9002A0AF */  sw         $zero, 0x290($sp)
     /* 52CCC 00152B4C 9402A0AF */  sw         $zero, 0x294($sp)
-    /* 52CD0 00152B50 B08E0A0C */  jal        func_002A3AC0
+    /* 52CD0 00152B50 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 52CD4 00152B54 9802A0AF */   sw        $zero, 0x298($sp)
     /* 52CD8 00152B58 55000010 */  b          .L00152CB0
     /* 52CDC 00152B5C 00000000 */   nop
@@ -3033,7 +3033,7 @@ glabel PreRender__11CAutomobileFv
     /* 53B4C 001539CC 030B0046 */  div.s      $f12, $f1, $f0
     /* 53B50 001539D0 00000000 */  nop
     /* 53B54 001539D4 00000000 */  nop
-    /* 53B58 001539D8 04ED140C */  jal        func_0053B410
+    /* 53B58 001539D8 04ED140C */  jal        asinf
     /* 53B5C 001539DC 00000000 */   nop
     /* 53B60 001539E0 DC06858E */  lw         $a1, 0x6DC($s4)
     /* 53B64 001539E4 00A50046 */  add.s      $f20, $f20, $f0
@@ -3058,7 +3058,7 @@ glabel PreRender__11CAutomobileFv
     /* 53BB0 00153A30 030B0046 */  div.s      $f12, $f1, $f0
     /* 53BB4 00153A34 00000000 */  nop
     /* 53BB8 00153A38 00000000 */  nop
-    /* 53BBC 00153A3C 04ED140C */  jal        func_0053B410
+    /* 53BBC 00153A3C 04ED140C */  jal        asinf
     /* 53BC0 00153A40 00000000 */   nop
     /* 53BC4 00153A44 DC06858E */  lw         $a1, 0x6DC($s4)
     /* 53BC8 00153A48 06050046 */  mov.s      $f20, $f0
@@ -3348,7 +3348,7 @@ glabel PreRender__11CAutomobileFv
     /* 53FF8 00153E78 8F048292 */  lbu        $v0, 0x48F($s4)
     /* 53FFC 00153E7C 10004014 */  bnez       $v0, .L00153EC0
     /* 54000 00153E80 00000000 */   nop
-    /* 54004 00153E84 04ED140C */  jal        func_0053B410
+    /* 54004 00153E84 04ED140C */  jal        asinf
     /* 54008 00153E88 08006CC4 */   lwc1      $f12, 0x8($v1)
     /* 5400C 00153E8C 06050046 */  mov.s      $f20, $f0
     /* 54010 00153E90 609C80C7 */  lwc1       $f0, %gp_rel(D_00664E50)($gp)

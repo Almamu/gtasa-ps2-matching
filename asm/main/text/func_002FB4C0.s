@@ -86,7 +86,7 @@ glabel func_002FB4C0
   .L002FB5D8:
     /* 1FB758 002FB5D8 01001264 */  daddiu     $s2, $zero, 0x1
     /* 1FB75C 002FB5DC FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 1FB760 002FB5E0 D88F090C */  jal        func_00263F60
+    /* 1FB760 002FB5E0 D88F090C */  jal        FindPlayerEntity__Fi
     /* 1FB764 002FB5E4 2D804002 */   daddu     $s0, $s2, $zero
     /* 1FB768 002FB5E8 21000010 */  b          .L002FB670
     /* 1FB76C 002FB5EC 2DA04000 */   daddu     $s4, $v0, $zero
@@ -725,7 +725,7 @@ glabel func_002FB4C0
     /* 1FC08C 002FBF0C 9001A7E7 */  swc1       $f7, 0x190($sp)
     /* 1FC090 002FBF10 7001A4E7 */  swc1       $f4, 0x170($sp)
     /* 1FC094 002FBF14 7401A2E7 */  swc1       $f2, 0x174($sp)
-    /* 1FC098 002FBF18 18F5040C */  jal        func_0013D460
+    /* 1FC098 002FBF18 18F5040C */  jal        FireOneInstantHitRound__FP7CVectorP7CVectori
     /* 1FC09C 002FBF1C 7801A0E7 */   swc1      $f0, 0x178($sp)
     /* 1FC0A0 002FBF20 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1FC0A4 002FBF24 91000524 */  addiu      $a1, $zero, 0x91

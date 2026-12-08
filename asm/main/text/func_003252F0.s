@@ -931,7 +931,7 @@ glabel ProcessControl__5CBikeFv
     /* 226218 00326098 06030046 */  mov.s      $f12, $f0
     /* 22621C 0032609C 00000000 */  nop
   .L003260A0:
-    /* 226220 003260A0 04ED140C */  jal        func_0053B410
+    /* 226220 003260A0 04ED140C */  jal        asinf
     /* 226224 003260A4 00000000 */   nop
     /* 226228 003260A8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 22622C 003260AC 00088244 */  mtc1       $v0, $f1
@@ -2344,7 +2344,7 @@ glabel ProcessControl__5CBikeFv
     /* 2276C8 00327548 06030046 */  mov.s      $f12, $f0
     /* 2276CC 0032754C 00000000 */  nop
   .L00327550:
-    /* 2276D0 00327550 04ED140C */  jal        func_0053B410
+    /* 2276D0 00327550 04ED140C */  jal        asinf
     /* 2276D4 00327554 00000000 */   nop
     /* 2276D8 00327558 8C03848E */  lw         $a0, 0x38C($s4)
     /* 2276DC 0032755C 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -3652,7 +3652,7 @@ glabel ProcessControl__5CBikeFv
     /* 228A18 00328898 16ED140C */  jal        powf
     /* 228A1C 0032889C 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 228A20 003288A0 06A30046 */  mov.s      $f12, $f20
-    /* 228A24 003288A4 04ED140C */  jal        func_0053B410
+    /* 228A24 003288A4 04ED140C */  jal        asinf
     /* 228A28 003288A8 06050046 */   mov.s     $f20, $f0
     /* 228A2C 003288AC 880682C6 */  lwc1       $f2, 0x688($s4)
     /* 228A30 003288B0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -3677,7 +3677,7 @@ glabel ProcessControl__5CBikeFv
     /* 228A78 003288F8 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 228A7C 003288FC 1400828E */  lw         $v0, 0x14($s4)
     /* 228A80 00328900 08004CC4 */  lwc1       $f12, 0x8($v0)
-    /* 228A84 00328904 04ED140C */  jal        func_0053B410
+    /* 228A84 00328904 04ED140C */  jal        asinf
     /* 228A88 00328908 06050046 */   mov.s     $f20, $f0
     /* 228A8C 0032890C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 228A90 00328910 00088244 */  mtc1       $v0, $f1

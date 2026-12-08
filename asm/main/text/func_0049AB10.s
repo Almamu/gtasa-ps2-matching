@@ -1963,7 +1963,7 @@ glabel func_0049AB10
     /* 39C87C 0049C6FC 2D280000 */  daddu      $a1, $zero, $zero
     /* 39C880 0049C700 5803A727 */  addiu      $a3, $sp, 0x358
     /* 39C884 0049C704 4803A827 */  addiu      $t0, $sp, 0x348
-    /* 39C888 0049C708 6889080C */  jal        func_002225A0
+    /* 39C888 0049C708 6889080C */  jal        TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
     /* 39C88C 0049C70C 01000A24 */   addiu     $t2, $zero, 0x1
     /* 39C890 0049C710 35040010 */  b          .L0049D7E8
     /* 39C894 0049C714 2D100000 */   daddu     $v0, $zero, $zero
@@ -2001,7 +2001,7 @@ glabel func_0049AB10
     /* 39C910 0049C790 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 39C914 0049C794 3803A727 */  addiu      $a3, $sp, 0x338
     /* 39C918 0049C798 2803A827 */  addiu      $t0, $sp, 0x328
-    /* 39C91C 0049C79C 6889080C */  jal        func_002225A0
+    /* 39C91C 0049C79C 6889080C */  jal        TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
     /* 39C920 0049C7A0 01000A24 */   addiu     $t2, $zero, 0x1
     /* 39C924 0049C7A4 10040010 */  b          .L0049D7E8
     /* 39C928 0049C7A8 2D100000 */   daddu     $v0, $zero, $zero
@@ -2040,7 +2040,7 @@ glabel func_0049AB10
     /* 39C9A8 0049C828 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 39C9AC 0049C82C 1803A727 */  addiu      $a3, $sp, 0x318
     /* 39C9B0 0049C830 0803A827 */  addiu      $t0, $sp, 0x308
-    /* 39C9B4 0049C834 6889080C */  jal        func_002225A0
+    /* 39C9B4 0049C834 6889080C */  jal        TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
     /* 39C9B8 0049C838 01000A24 */   addiu     $t2, $zero, 0x1
     /* 39C9BC 0049C83C EA030010 */  b          .L0049D7E8
     /* 39C9C0 0049C840 2D100000 */   daddu     $v0, $zero, $zero
@@ -2082,7 +2082,7 @@ glabel func_0049AB10
     /* 39CA4C 0049C8CC 2D280000 */  daddu      $a1, $zero, $zero
     /* 39CA50 0049C8D0 F802A727 */  addiu      $a3, $sp, 0x2F8
     /* 39CA54 0049C8D4 E802A827 */  addiu      $t0, $sp, 0x2E8
-    /* 39CA58 0049C8D8 6889080C */  jal        func_002225A0
+    /* 39CA58 0049C8D8 6889080C */  jal        TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
     /* 39CA5C 0049C8DC 01000A24 */   addiu     $t2, $zero, 0x1
     /* 39CA60 0049C8E0 C1030010 */  b          .L0049D7E8
     /* 39CA64 0049C8E4 2D100000 */   daddu     $v0, $zero, $zero
@@ -2120,7 +2120,7 @@ glabel func_0049AB10
     /* 39CAE0 0049C960 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 39CAE4 0049C964 D802A727 */  addiu      $a3, $sp, 0x2D8
     /* 39CAE8 0049C968 C802A827 */  addiu      $t0, $sp, 0x2C8
-    /* 39CAEC 0049C96C 6889080C */  jal        func_002225A0
+    /* 39CAEC 0049C96C 6889080C */  jal        TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
     /* 39CAF0 0049C970 01000A24 */   addiu     $t2, $zero, 0x1
     /* 39CAF4 0049C974 9C030010 */  b          .L0049D7E8
     /* 39CAF8 0049C978 2D100000 */   daddu     $v0, $zero, $zero
@@ -2159,7 +2159,7 @@ glabel func_0049AB10
     /* 39CB78 0049C9F8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 39CB7C 0049C9FC B802A727 */  addiu      $a3, $sp, 0x2B8
     /* 39CB80 0049CA00 A802A827 */  addiu      $t0, $sp, 0x2A8
-    /* 39CB84 0049CA04 6889080C */  jal        func_002225A0
+    /* 39CB84 0049CA04 6889080C */  jal        TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
     /* 39CB88 0049CA08 01000A24 */   addiu     $t2, $zero, 0x1
     /* 39CB8C 0049CA0C 76030010 */  b          .L0049D7E8
     /* 39CB90 0049CA10 2D100000 */   daddu     $v0, $zero, $zero
@@ -2770,9 +2770,9 @@ glabel func_0049AB10
     /* 39D478 0049D2F8 F4DD070C */  jal        func_001F77D0
     /* 39D47C 0049D2FC 01000524 */   addiu     $a1, $zero, 0x1
     /* 39D480 0049D300 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39D484 0049D304 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 39D484 0049D304 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 39D488 0049D308 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 39D48C 0049D30C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 39D48C 0049D30C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 39D490 0049D310 C0180400 */  sll        $v1, $a0, 3
     /* 39D494 0049D314 23186400 */  subu       $v1, $v1, $a0
     /* 39D498 0049D318 00190300 */  sll        $v1, $v1, 4

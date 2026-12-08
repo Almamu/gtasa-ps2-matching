@@ -102,7 +102,7 @@ glabel func_001DAD70
     /* DB040 001DAEC0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* DB044 001DAEC4 00B08244 */  mtc1       $v0, $f22
   .L001DAEC8:
-    /* DB048 001DAEC8 988F090C */  jal        func_00263E60
+    /* DB048 001DAEC8 988F090C */  jal        FindPlayerSpeed__Fi
     /* DB04C 001DAECC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DB050 001DAED0 000041C4 */  lwc1       $f1, 0x0($v0)
     /* DB054 001DAED4 A000A427 */  addiu      $a0, $sp, 0xA0
@@ -114,7 +114,7 @@ glabel func_001DAD70
     /* DB06C 001DAEEC C2050146 */   mul.s     $f23, $f0, $f1
     /* DB070 001DAEF0 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* DB074 001DAEF4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* DB078 001DAEF8 988F090C */  jal        func_00263E60
+    /* DB078 001DAEF8 988F090C */  jal        FindPlayerSpeed__Fi
     /* DB07C 001DAEFC C0051746 */   add.s     $f23, $f0, $f23
     /* DB080 001DAF00 040041C4 */  lwc1       $f1, 0x4($v0)
     /* DB084 001DAF04 9000A427 */  addiu      $a0, $sp, 0x90

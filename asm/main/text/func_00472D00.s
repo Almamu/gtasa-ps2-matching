@@ -85,7 +85,7 @@ glabel func_00472D00
     /* 372F9C 00472E1C 140040E6 */  swc1       $f0, 0x14($s2)
     /* 372FA0 00472E20 200042AE */  sw         $v0, 0x20($s2)
     /* 372FA4 00472E24 2400028E */  lw         $v0, 0x24($s0)
-    /* 372FA8 00472E28 A8CF110C */  jal        func_00473EA0
+    /* 372FA8 00472E28 A8CF110C */  jal        ChoosePutDownHeight__21CTaskSimpleHoldEntityFP4CPed
     /* 372FAC 00472E2C 240042AE */   sw        $v0, 0x24($s2)
     /* 372FB0 00472E30 44CE110C */  jal        ReleaseEntity__21CTaskSimpleHoldEntityFv
     /* 372FB4 00472E34 2D200002 */   daddu     $a0, $s0, $zero

@@ -1264,9 +1264,9 @@ glabel func_001FAF00
     /* FC250 001FC0D0 B881060C */  jal        func_001A06E0
     /* FC254 001FC0D4 2D200002 */   daddu     $a0, $s0, $zero
     /* FC258 001FC0D8 C0181000 */  sll        $v1, $s0, 3
-    /* FC25C 001FC0DC 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* FC25C 001FC0DC 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* FC260 001FC0E0 23187000 */  subu       $v1, $v1, $s0
-    /* FC264 001FC0E4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* FC264 001FC0E4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* FC268 001FC0E8 00190300 */  sll        $v1, $v1, 4
     /* FC26C 001FC0EC 23187000 */  subu       $v1, $v1, $s0
     /* FC270 001FC0F0 80180300 */  sll        $v1, $v1, 2

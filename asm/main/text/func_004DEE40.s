@@ -11,9 +11,9 @@ nonmatching ShouldLoadGangAnims__22CTaskComplexGangLeaderFv, 0x9C
 
 glabel ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3DEFC0 004DEE40 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 3DEFC4 004DEE44 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 3DEFC4 004DEE44 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 3DEFC8 004DEE48 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3DEFCC 004DEE4C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 3DEFCC 004DEE4C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 3DEFD0 004DEE50 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 3DEFD4 004DEE54 C0180400 */  sll        $v1, $a0, 3
     /* 3DEFD8 004DEE58 23186400 */  subu       $v1, $v1, $a0

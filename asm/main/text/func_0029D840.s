@@ -155,7 +155,7 @@ glabel func_0029D840
     /* 19DBCC 0029DA4C 1000048E */  lw         $a0, 0x10($s0)
     /* 19DBD0 0029DA50 25000624 */  addiu      $a2, $zero, 0x25
     /* 19DBD4 0029DA54 1400058E */  lw         $a1, 0x14($s0)
-    /* 19DBD8 0029DA58 24A9050C */  jal        func_0016A490
+    /* 19DBD8 0029DA58 24A9050C */  jal        InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 19DBDC 0029DA5C 02030146 */   mul.s     $f12, $f0, $f1
   .L0029DA60:
     /* 19DBE0 0029DA60 1000038E */  lw         $v1, 0x10($s0)
@@ -994,7 +994,7 @@ glabel func_0029D840
     /* 19E834 0029E6B4 00000246 */  add.s      $f0, $f0, $f2
     /* 19E838 0029E6B8 6400A0AF */  sw         $zero, 0x64($sp)
     /* 19E83C 0029E6BC 6800A0AF */  sw         $zero, 0x68($sp)
-    /* 19E840 0029E6C0 B08E0A0C */  jal        func_002A3AC0
+    /* 19E840 0029E6C0 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 19E844 0029E6C4 6801A0E7 */   swc1      $f0, 0x168($sp)
     /* 19E848 0029E6C8 17000010 */  b          .L0029E728
     /* 19E84C 0029E6CC 00000000 */   nop

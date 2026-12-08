@@ -108,7 +108,8 @@ More of what a match needs is placed by address the same way: static functions (
 original's at the `jal`'s target), jump tables (compared with their entries relocated: the function's address plus
 each case's offset) and the literal pool's floats (`R_MIPS_LITERAL`, `$gp`-relative like small data). A file's
 constants are its own symbols, so an address the Metrowerks linker shares between files (merged literals) is
-placed by the first. Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
+placed by the first; the others list it under `shared:` and `tools/build.py` points their relocations at that
+file's name for it (`mwobj.externalize`). Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
 PS2's class shows there), and a match has to fill its asm file. Functions under 4 instructions are only matched
 where their name is known already (code calls them): short code is in too many places to find.
 

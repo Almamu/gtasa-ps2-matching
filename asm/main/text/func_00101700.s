@@ -52,7 +52,7 @@ glabel __nw__FUi
     /* 1910 00101790 0B00212A */  slti       $at, $s1, 0xB
     /* 1914 00101794 06002014 */  bnez       $at, .L001017B0
     /* 1918 00101798 01000424 */   addiu     $a0, $zero, 0x1
-    /* 191C 0010179C 4C11090C */  jal        func_00244530
+    /* 191C 0010179C 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1920 001017A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1924 001017A4 08000010 */  b          .L001017C8
     /* 1928 001017A8 00000000 */   nop
@@ -61,7 +61,7 @@ glabel __nw__FUi
     /* 1930 001017B0 0700212A */  slti       $at, $s1, 0x7
     /* 1934 001017B4 04002014 */  bnez       $at, .L001017C8
     /* 1938 001017B8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 193C 001017BC 4C11090C */  jal        func_00244530
+    /* 193C 001017BC 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1940 001017C0 01000524 */   addiu     $a1, $zero, 0x1
     /* 1944 001017C4 00000000 */  nop
   .L001017C8:
@@ -76,7 +76,7 @@ glabel __nw__FUi
     /* 1968 001017E8 2B085200 */  sltu       $at, $v0, $s2
     /* 196C 001017EC 08002010 */  beqz       $at, .L00101810
     /* 1970 001017F0 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1974 001017F4 4C11090C */  jal        func_00244530
+    /* 1974 001017F4 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1978 001017F8 2D288000 */   daddu     $a1, $a0, $zero
     /* 197C 001017FC 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 1980 00101800 03004010 */  beqz       $v0, .L00101810

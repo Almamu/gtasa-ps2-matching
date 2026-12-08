@@ -16,9 +16,9 @@ glabel func_002DF530
     /* 1DF6BC 002DF53C 0B00A018 */  blez       $a1, .L002DF56C
     /* 1DF6C0 002DF540 0000B07F */   sq        $s0, 0x0($sp)
     /* 1DF6C4 002DF544 C0180500 */  sll        $v1, $a1, 3
-    /* 1DF6C8 002DF548 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 1DF6C8 002DF548 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 1DF6CC 002DF54C 23186500 */  subu       $v1, $v1, $a1
-    /* 1DF6D0 002DF550 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1DF6D0 002DF550 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1DF6D4 002DF554 00190300 */  sll        $v1, $v1, 4
     /* 1DF6D8 002DF558 23186500 */  subu       $v1, $v1, $a1
     /* 1DF6DC 002DF55C 80180300 */  sll        $v1, $v1, 2
@@ -27,8 +27,8 @@ glabel func_002DF530
     /* 1DF6E8 002DF568 0000508C */   lw        $s0, 0x0($v0)
   .L002DF56C:
     /* 1DF6EC 002DF56C 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 1DF6F0 002DF570 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 1DF6F4 002DF574 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1DF6F0 002DF570 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 1DF6F4 002DF574 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1DF6F8 002DF578 C0180600 */  sll        $v1, $a2, 3
     /* 1DF6FC 002DF57C 23186600 */  subu       $v1, $v1, $a2
     /* 1DF700 002DF580 00190300 */  sll        $v1, $v1, 4
@@ -238,7 +238,7 @@ glabel func_002DF530
     /* 1DF9E0 002DF860 4C90090C */  jal        FindPlayerPed__Fi
     /* 1DF9E4 002DF864 2D200000 */   daddu     $a0, $zero, $zero
     /* 1DF9E8 002DF868 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1DF9EC 002DF86C 8096060C */  jal        func_001A5A00
+    /* 1DF9EC 002DF86C 8096060C */  jal        SetWantedLevel__10CPlayerPedFi
     /* 1DF9F0 002DF870 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DF9F4 002DF874 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DF9F8 002DF878 00608244 */  mtc1       $v0, $f12

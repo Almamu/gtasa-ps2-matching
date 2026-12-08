@@ -26,11 +26,11 @@ glabel func_001D9330
     /* D94E4 001D9364 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* D94E8 001D9368 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* D94EC 001D936C 0000A0AC */  sw         $zero, 0x0($a1)
-    /* D94F0 001D9370 988F090C */  jal        func_00263E60
+    /* D94F0 001D9370 988F090C */  jal        FindPlayerSpeed__Fi
     /* D94F4 001D9374 000000A1 */   sb        $zero, 0x0($t0)
     /* D94F8 001D9378 000055C4 */  lwc1       $f21, 0x0($v0)
     /* D94FC 001D937C 040054C4 */  lwc1       $f20, 0x4($v0)
-    /* D9500 001D9380 D88F090C */  jal        func_00263F60
+    /* D9500 001D9380 D88F090C */  jal        FindPlayerEntity__Fi
     /* D9504 001D9384 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* D9508 001D9388 2DA04000 */  daddu      $s4, $v0, $zero
     /* D950C 001D938C 1400428C */  lw         $v0, 0x14($v0)

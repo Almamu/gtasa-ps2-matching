@@ -74,7 +74,7 @@ glabel func_001929E0
     /* 92C40 00192AC0 01006330 */  andi       $v1, $v1, 0x1
     /* 92C44 00192AC4 98006014 */  bnez       $v1, .L00192D28
     /* 92C48 00192AC8 00000000 */   nop
-    /* 92C4C 00192ACC 504B060C */  jal        func_00192D40
+    /* 92C4C 00192ACC 504B060C */  jal        SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
     /* 92C50 00192AD0 2D204002 */   daddu     $a0, $s2, $zero
     /* 92C54 00192AD4 94000010 */  b          .L00192D28
     /* 92C58 00192AD8 00000000 */   nop
@@ -239,7 +239,7 @@ glabel func_001929E0
     /* 92E94 00192D14 04006014 */  bnez       $v1, .L00192D28
     /* 92E98 00192D18 00000000 */   nop
     /* 92E9C 00192D1C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 92EA0 00192D20 504B060C */  jal        func_00192D40
+    /* 92EA0 00192D20 504B060C */  jal        SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
     /* 92EA4 00192D24 2D280002 */   daddu     $a1, $s0, $zero
   .L00192D28:
     /* 92EA8 00192D28 3000BFDF */  ld         $ra, 0x30($sp)

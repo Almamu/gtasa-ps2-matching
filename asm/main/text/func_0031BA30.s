@@ -180,7 +180,7 @@ glabel func_0031BA30
     /* 21BE24 0031BCA4 01000010 */  b          .L0031BCAC
     /* 21BE28 0031BCA8 06030046 */   mov.s     $f12, $f0
   .L0031BCAC:
-    /* 21BE2C 0031BCAC 04ED140C */  jal        func_0053B410
+    /* 21BE2C 0031BCAC 04ED140C */  jal        asinf
     /* 21BE30 0031BCB0 00000000 */   nop
     /* 21BE34 0031BCB4 80101100 */  sll        $v0, $s1, 2
     /* 21BE38 0031BCB8 07000046 */  neg.s      $f0, $f0

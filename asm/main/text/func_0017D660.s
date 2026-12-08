@@ -721,7 +721,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E198 0017E018 2D400000 */  daddu      $t0, $zero, $zero
     /* 7E19C 0017E01C 2D480000 */  daddu      $t1, $zero, $zero
     /* 7E1A0 0017E020 866B0046 */  mov.s      $f14, $f13
-    /* 7E1A4 0017E024 B08E0A0C */  jal        func_002A3AC0
+    /* 7E1A4 0017E024 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 7E1A8 0017E028 C66B0046 */   mov.s     $f15, $f13
     /* 7E1AC 0017E02C 13000010 */  b          .L0017E07C
     /* 7E1B0 0017E030 180042C6 */   lwc1      $f2, 0x18($s2)
@@ -743,7 +743,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E1E4 0017E064 2D400000 */  daddu      $t0, $zero, $zero
     /* 7E1E8 0017E068 2D480000 */  daddu      $t1, $zero, $zero
     /* 7E1EC 0017E06C 866B0046 */  mov.s      $f14, $f13
-    /* 7E1F0 0017E070 B08E0A0C */  jal        func_002A3AC0
+    /* 7E1F0 0017E070 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 7E1F4 0017E074 C66B0046 */   mov.s     $f15, $f13
   .L0017E078:
     /* 7E1F8 0017E078 180042C6 */  lwc1       $f2, 0x18($s2)
@@ -816,7 +816,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E2F4 0017E174 00608244 */  mtc1       $v0, $f12
     /* 7E2F8 0017E178 F400A1E7 */  swc1       $f1, 0xF4($sp)
     /* 7E2FC 0017E17C F000A0E7 */  swc1       $f0, 0xF0($sp)
-    /* 7E300 0017E180 B08E0A0C */  jal        func_002A3AC0
+    /* 7E300 0017E180 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 7E304 0017E184 F800A2E7 */   swc1      $f2, 0xF8($sp)
     /* 7E308 0017E188 54000010 */  b          .L0017E2DC
     /* 7E30C 0017E18C 00000000 */   nop

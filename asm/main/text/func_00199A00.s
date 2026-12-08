@@ -34,7 +34,7 @@ glabel func_00199A00
     /* 99BD0 00199A50 00000000 */   nop
     /* 99BD4 00199A54 2F004010 */  beqz       $v0, .L00199B14
     /* 99BD8 00199A58 37000324 */   addiu     $v1, $zero, 0x37
-    /* 99BDC 00199A5C 5098060C */  jal        func_001A6140
+    /* 99BDC 00199A5C 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 99BE0 00199A60 2D204002 */   daddu     $a0, $s2, $zero
     /* 99BE4 00199A64 7F014290 */  lbu        $v0, 0x17F($v0)
     /* 99BE8 00199A68 29004010 */  beqz       $v0, .L00199B10

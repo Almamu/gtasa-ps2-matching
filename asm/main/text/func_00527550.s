@@ -575,8 +575,8 @@ glabel func_00527550
     /* 427ECC 00527D4C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
     /* 427ED0 00527D50 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 427ED4 00527D54 2D804000 */  daddu      $s0, $v0, $zero
-    /* 427ED8 00527D58 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 427EDC 00527D5C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 427ED8 00527D58 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 427EDC 00527D5C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 427EE0 00527D60 C0180400 */  sll        $v1, $a0, 3
     /* 427EE4 00527D64 23186400 */  subu       $v1, $v1, $a0
     /* 427EE8 00527D68 00190300 */  sll        $v1, $v1, 4

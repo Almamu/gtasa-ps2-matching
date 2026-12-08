@@ -34,11 +34,11 @@ glabel func_008947A0
     /* 6E70 008947F0 74010426 */  addiu      $a0, $s0, 0x174
     /* 6E74 008947F4 3E0000A2 */  sb         $zero, 0x3E($s0)
     /* 6E78 008947F8 400100AE */  sw         $zero, 0x140($s0)
-    /* 6E7C 008947FC F80C080C */  jal        func_002033E0
+    /* 6E7C 008947FC F80C080C */  jal        Init__4CCamFv
     /* 6E80 00894800 1C0000A2 */   sb        $zero, 0x1C($s0)
-    /* 6E84 00894804 F80C080C */  jal        func_002033E0
+    /* 6E84 00894804 F80C080C */  jal        Init__4CCamFv
     /* 6E88 00894808 AC030426 */   addiu     $a0, $s0, 0x3AC
-    /* 6E8C 0089480C F80C080C */  jal        func_002033E0
+    /* 6E8C 0089480C F80C080C */  jal        Init__4CCamFv
     /* 6E90 00894810 E4050426 */   addiu     $a0, $s0, 0x5E4
     /* 6E94 00894814 04000324 */  addiu      $v1, $zero, 0x4
     /* 6E98 00894818 EC3F023C */  lui        $v0, (0x3FECCCCD >> 16)
@@ -150,8 +150,8 @@ glabel func_008947A0
     /* 7040 008949C0 0D004014 */  bnez       $v0, .L008949F8
     /* 7044 008949C4 00000000 */   nop
     /* 7048 008949C8 84098493 */  lbu        $a0, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 704C 008949CC 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 7050 008949D0 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 704C 008949CC 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 7050 008949D0 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 7054 008949D4 C0180400 */  sll        $v1, $a0, 3
     /* 7058 008949D8 23186400 */  subu       $v1, $v1, $a0
     /* 705C 008949DC 00190300 */  sll        $v1, $v1, 4

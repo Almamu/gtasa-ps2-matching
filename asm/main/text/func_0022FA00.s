@@ -465,7 +465,7 @@ glabel func_0022FA00
     /* 1301E0 00230060 5401A0AF */  sw         $zero, 0x154($sp)
     /* 1301E4 00230064 5801A0AF */  sw         $zero, 0x158($sp)
     /* 1301E8 00230068 C2031446 */  mul.s      $f15, $f0, $f20
-    /* 1301EC 0023006C B08E0A0C */  jal        func_002A3AC0
+    /* 1301EC 0023006C B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 1301F0 00230070 46A30046 */   mov.s     $f13, $f20
     /* 1301F4 00230074 7F43033C */  lui        $v1, (0x437F0000 >> 16)
     /* 1301F8 00230078 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -685,7 +685,7 @@ glabel func_0022FA00
     /* 130514 00230394 C6A30046 */  mov.s      $f15, $f20
     /* 130518 00230398 4001A0AF */  sw         $zero, 0x140($sp)
     /* 13051C 0023039C 4401A0AF */  sw         $zero, 0x144($sp)
-    /* 130520 002303A0 B08E0A0C */  jal        func_002A3AC0
+    /* 130520 002303A0 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 130524 002303A4 4801A0AF */   sw        $zero, 0x148($sp)
     /* 130528 002303A8 7F43033C */  lui        $v1, (0x437F0000 >> 16)
     /* 13052C 002303AC 004F023C */  lui        $v0, (0x4F000000 >> 16)

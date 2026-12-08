@@ -117,7 +117,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36950 001367D0 09004014 */  bnez       $v0, .L001367F8
     /* 36954 001367D4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 36958 001367D8 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 3695C 001367DC C4890F0C */  jal        func_003E2710
+    /* 3695C 001367DC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36960 001367E0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36964 001367E4 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 36968 001367E8 8C860F0C */  jal        func_003E1A30
@@ -137,7 +137,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
   .L0013681C:
     /* 3699C 0013681C 2D288002 */  daddu      $a1, $s4, $zero
     /* 369A0 00136820 A800A627 */  addiu      $a2, $sp, 0xA8
-    /* 369A4 00136824 A0860F0C */  jal        func_003E1A80
+    /* 369A4 00136824 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 369A8 00136828 01000724 */   addiu     $a3, $zero, 0x1
     /* 369AC 0013682C 2D204002 */  daddu      $a0, $s2, $zero
     /* 369B0 00136830 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -297,7 +297,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36BEC 00136A6C FE030324 */  addiu      $v1, $zero, 0x3FE
     /* 36BF0 00136A70 08004314 */  bne        $v0, $v1, .L00136A94
     /* 36BF4 00136A74 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 36BF8 00136A78 C4890F0C */  jal        func_003E2710
+    /* 36BF8 00136A78 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36BFC 00136A7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C00 00136A80 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 36C04 00136A84 8C860F0C */  jal        func_003E1A30
@@ -313,7 +313,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
   .L00136AA8:
     /* 36C28 00136AA8 7000A427 */  addiu      $a0, $sp, 0x70
   .L00136AAC:
-    /* 36C2C 00136AAC C4890F0C */  jal        func_003E2710
+    /* 36C2C 00136AAC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36C30 00136AB0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C34 00136AB4 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 36C38 00136AB8 8C860F0C */  jal        func_003E1A30

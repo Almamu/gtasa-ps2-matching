@@ -21,8 +21,8 @@ glabel func_00465E10
     /* 365FB0 00465E30 2D80A000 */  daddu      $s0, $a1, $zero
     /* 365FB4 00465E34 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 365FB8 00465E38 2D200002 */   daddu     $a0, $s0, $zero
-    /* 365FBC 00465E3C 7100013C */  lui        $at, %hi(D_007096D0)
-    /* 365FC0 00465E40 D096238C */  lw         $v1, %lo(D_007096D0)($at)
+    /* 365FBC 00465E3C 7100013C */  lui        $at, %hi(Players__6CWorld)
+    /* 365FC0 00465E40 D096238C */  lw         $v1, %lo(Players__6CWorld)($at)
     /* 365FC4 00465E44 05006010 */  beqz       $v1, .L00465E5C
     /* 365FC8 00465E48 2D904000 */   daddu     $s2, $v0, $zero
     /* 365FCC 00465E4C 7100013C */  lui        $at, %hi(D_0070988C)

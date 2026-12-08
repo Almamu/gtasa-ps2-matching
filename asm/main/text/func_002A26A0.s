@@ -388,7 +388,7 @@ glabel func_002A26A0
     /* 1A2DB8 002A2C38 00000000 */  nop
     /* 1A2DBC 002A2C3C 25208200 */  or         $a0, $a0, $v0
   .L002A2C40:
-    /* 1A2DC0 002A2C40 C0880A0C */  jal        func_002A2300
+    /* 1A2DC0 002A2C40 C0880A0C */  jal        PassTime__10CGameLogicFUi
     /* 1A2DC4 002A2C44 00000000 */   nop
     /* 1A2DC8 002A2C48 D00A8293 */  lbu        $v0, %gp_rel(D_0066BCC0)($gp)
     /* 1A2DCC 002A2C4C 08004010 */  beqz       $v0, .L002A2C70

@@ -11,11 +11,11 @@ nonmatching func_00659130, 0x148
 
 glabel func_00659130
     /* 5592B0 00659130 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 5592B4 00659134 7100043C */  lui        $a0, %hi(D_007096D0)
+    /* 5592B4 00659134 7100043C */  lui        $a0, %hi(Players__6CWorld)
     /* 5592B8 00659138 2600053C */  lui        $a1, %hi(__ct__11CPlayerInfoFv)
     /* 5592BC 0065913C 2900063C */  lui        $a2, %hi(__dt__11CPlayerInfoFv)
     /* 5592C0 00659140 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 5592C4 00659144 D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
+    /* 5592C4 00659144 D0968424 */  addiu      $a0, $a0, %lo(Players__6CWorld)
     /* 5592C8 00659148 7003A524 */  addiu      $a1, $a1, %lo(__ct__11CPlayerInfoFv)
     /* 5592CC 0065914C 60AAC624 */  addiu      $a2, $a2, %lo(__dt__11CPlayerInfoFv)
     /* 5592D0 00659150 BC010724 */  addiu      $a3, $zero, 0x1BC

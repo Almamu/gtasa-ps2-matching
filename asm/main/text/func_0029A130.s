@@ -999,7 +999,7 @@ glabel func_0029A130
     /* 19B0B8 0029AF38 2D480000 */  daddu      $t1, $zero, $zero
     /* 19B0BC 0029AF3C 06004230 */  andi       $v0, $v0, 0x6
     /* 19B0C0 0029AF40 43100200 */  sra        $v0, $v0, 1
-    /* 19B0C4 0029AF44 B08E0A0C */  jal        func_002A3AC0
+    /* 19B0C4 0029AF44 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 19B0C8 0029AF48 FF004730 */   andi      $a3, $v0, 0xFF
     /* 19B0CC 0029AF4C 10000010 */  b          .L0029AF90
     /* 19B0D0 0029AF50 01001064 */   daddiu    $s0, $zero, 0x1
@@ -1016,7 +1016,7 @@ glabel func_0029A130
     /* 19B0F8 0029AF78 01000824 */  addiu      $t0, $zero, 0x1
     /* 19B0FC 0029AF7C 866B0046 */  mov.s      $f14, $f13
     /* 19B100 0029AF80 2D480000 */  daddu      $t1, $zero, $zero
-    /* 19B104 0029AF84 B08E0A0C */  jal        func_002A3AC0
+    /* 19B104 0029AF84 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 19B108 0029AF88 C66B0046 */   mov.s     $f15, $f13
     /* 19B10C 0029AF8C 00000000 */  nop
   .L0029AF90:
@@ -1095,7 +1095,7 @@ glabel func_0029A130
     /* 19B218 0029B098 C30B0046 */  div.s      $f15, $f1, $f0
     /* 19B21C 0029B09C 00000000 */  nop
     /* 19B220 0029B0A0 01000824 */  addiu      $t0, $zero, 0x1
-    /* 19B224 0029B0A4 B08E0A0C */  jal        func_002A3AC0
+    /* 19B224 0029B0A4 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 19B228 0029B0A8 2D480000 */   daddu     $t1, $zero, $zero
     /* 19B22C 0029B0AC 4E000010 */  b          .L0029B1E8
     /* 19B230 0029B0B0 00000000 */   nop
@@ -1181,7 +1181,7 @@ glabel func_0029A130
     /* 19B354 0029B1D4 C30B0046 */  div.s      $f15, $f1, $f0
     /* 19B358 0029B1D8 00000000 */  nop
     /* 19B35C 0029B1DC 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 19B360 0029B1E0 B08E0A0C */  jal        func_002A3AC0
+    /* 19B360 0029B1E0 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 19B364 0029B1E4 2D480000 */   daddu     $t1, $zero, $zero
   .L0029B1E8:
     /* 19B368 0029B1E8 200021C6 */  lwc1       $f1, 0x20($s1)

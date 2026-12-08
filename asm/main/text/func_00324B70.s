@@ -251,7 +251,7 @@ glabel func_00324B70
     /* 225084 00324F04 6804258E */  lw         $a1, 0x468($s1)
     /* 225088 00324F08 9001A427 */  addiu      $a0, $sp, 0x190
     /* 22508C 00324F0C 7801A627 */  addiu      $a2, $sp, 0x178
-    /* 225090 00324F10 A0860F0C */  jal        func_003E1A80
+    /* 225090 00324F10 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 225094 00324F14 01000724 */   addiu     $a3, $zero, 0x1
     /* 225098 00324F18 05000010 */  b          .L00324F30
     /* 22509C 00324F1C 00000000 */   nop
@@ -268,7 +268,7 @@ glabel func_00324B70
     /* 2250C0 00324F40 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2250C4 00324F44 68004424 */   addiu     $a0, $v0, 0x68
     /* 2250C8 00324F48 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 2250CC 00324F4C C4890F0C */  jal        func_003E2710
+    /* 2250CC 00324F4C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 2250D0 00324F50 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2250D4 00324F54 9001A427 */  addiu      $a0, $sp, 0x190
     /* 2250D8 00324F58 8C860F0C */  jal        func_003E1A30
@@ -412,7 +412,7 @@ glabel func_00324B70
     /* 2252E4 00325164 21105100 */  addu       $v0, $v0, $s1
     /* 2252E8 00325168 C800A627 */  addiu      $a2, $sp, 0xC8
     /* 2252EC 0032516C 6C04458C */  lw         $a1, 0x46C($v0)
-    /* 2252F0 00325170 A0860F0C */  jal        func_003E1A80
+    /* 2252F0 00325170 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 2252F4 00325174 01000724 */   addiu     $a3, $zero, 0x1
     /* 2252F8 00325178 05000010 */  b          .L00325190
     /* 2252FC 0032517C 00000000 */   nop
@@ -431,7 +431,7 @@ glabel func_00324B70
     /* 225328 003251A8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22532C 003251AC 68004424 */   addiu     $a0, $v0, 0x68
     /* 225330 003251B0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 225334 003251B4 C4890F0C */  jal        func_003E2710
+    /* 225334 003251B4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 225338 003251B8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22533C 003251BC E000A427 */  addiu      $a0, $sp, 0xE0
     /* 225340 003251C0 8C860F0C */  jal        func_003E1A30

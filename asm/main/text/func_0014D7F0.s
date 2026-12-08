@@ -84,7 +84,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4DA80 0014D900 00000000 */   nop
     /* 4DA84 0014D904 00000000 */  nop
   .L0014D908:
-    /* 4DA88 0014D908 988F090C */  jal        func_00263E60
+    /* 4DA88 0014D908 988F090C */  jal        FindPlayerSpeed__Fi
     /* 4DA8C 0014D90C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 4DA90 0014D910 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 4DA94 0014D914 040043C4 */  lwc1       $f3, 0x4($v0)
@@ -103,7 +103,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4DAC8 0014D948 0000028E */  lw         $v0, 0x0($s0)
     /* 4DACC 0014D94C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 4DAD0 0014D950 01004234 */  ori        $v0, $v0, 0x1
-    /* 4DAD4 0014D954 988F090C */  jal        func_00263E60
+    /* 4DAD4 0014D954 988F090C */  jal        FindPlayerSpeed__Fi
     /* 4DAD8 0014D958 000002AE */   sw        $v0, 0x0($s0)
     /* 4DADC 0014D95C 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 4DAE0 0014D960 040043C4 */  lwc1       $f3, 0x4($v0)
@@ -546,7 +546,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E14C 0014DFCC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E150 0014DFD0 0D004012 */  beqz       $s2, .L0014E008
     /* 4E154 0014DFD4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E158 0014DFD8 D4280A0C */  jal        func_0028A350
+    /* 4E158 0014DFD8 D4280A0C */  jal        FindPlayerSlotWithRemoteVehiclePointer__6CWorldFPv
     /* 4E15C 0014DFDC 00000000 */   nop
     /* 4E160 0014DFE0 15004004 */  bltz       $v0, .L0014E038
     /* 4E164 0014DFE4 00000000 */   nop

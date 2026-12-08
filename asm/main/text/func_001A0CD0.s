@@ -799,7 +799,7 @@ glabel func_001A0CD0
     /* A19B8 001A1838 6C05238E */  lw         $v1, 0x56C($s1)
     /* A19BC 001A183C 10006210 */  beq        $v1, $v0, .L001A1880
     /* A19C0 001A1840 2D202002 */   daddu     $a0, $s1, $zero
-    /* A19C4 001A1844 C0280A0C */  jal        func_0028A300
+    /* A19C4 001A1844 C0280A0C */  jal        FindPlayerSlotWithPedPointer__6CWorldFPv
     /* A19C8 001A1848 00000000 */   nop
     /* A19CC 001A184C C0200200 */  sll        $a0, $v0, 3
     /* A19D0 001A1850 7100033C */  lui        $v1, %hi(D_0070977C)

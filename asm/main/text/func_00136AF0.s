@@ -345,7 +345,7 @@ glabel func_00136AF0
     /* 37150 00136FD0 34080046 */  c.lt.s     $f1, $f0
     /* 37154 00136FD4 11000045 */  bc1f       .L0013701C
     /* 37158 00136FD8 070B0046 */   neg.s     $f12, $f1
-    /* 3715C 00136FDC 04ED140C */  jal        func_0053B410
+    /* 3715C 00136FDC 04ED140C */  jal        asinf
     /* 37160 00136FE0 00000000 */   nop
     /* 37164 00136FE4 3443023C */  lui        $v0, (0x43340000 >> 16)
     /* 37168 00136FE8 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -359,7 +359,7 @@ glabel func_00136AF0
     /* 37188 00137008 03030146 */  div.s      $f12, $f0, $f1
     /* 3718C 0013700C 00000000 */  nop
     /* 37190 00137010 00000000 */  nop
-    /* 37194 00137014 AC03160C */  jal        func_00580EB0
+    /* 37194 00137014 AC03160C */  jal        ReportBulletHit__12CAudioEngineFP7CEntityUcR7CVectorf
     /* 37198 00137018 00000000 */   nop
   .L0013701C:
     /* 3719C 0013701C 1400428E */  lw         $v0, 0x14($s2)
@@ -642,7 +642,7 @@ glabel func_00136AF0
     /* 375AC 0013742C 0000868E */  lw         $a2, 0x0($s4)
     /* 375B0 00137430 2D204002 */  daddu      $a0, $s2, $zero
     /* 375B4 00137434 2D286002 */  daddu      $a1, $s3, $zero
-    /* 375B8 00137438 24A9050C */  jal        func_0016A490
+    /* 375B8 00137438 24A9050C */  jal        InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 375BC 0013743C 2D380002 */   daddu     $a3, $s0, $zero
     /* 375C0 00137440 7000033C */  lui        $v1, %hi(D_006FF070)
     /* 375C4 00137444 1001A427 */  addiu      $a0, $sp, 0x110
@@ -1556,7 +1556,7 @@ glabel func_00136AF0
     /* 382E4 00138164 34080046 */  c.lt.s     $f1, $f0
     /* 382E8 00138168 4C000045 */  bc1f       .L0013829C
     /* 382EC 0013816C 070B0046 */   neg.s     $f12, $f1
-    /* 382F0 00138170 04ED140C */  jal        func_0053B410
+    /* 382F0 00138170 04ED140C */  jal        asinf
     /* 382F4 00138174 00000000 */   nop
     /* 382F8 00138178 3443023C */  lui        $v0, (0x43340000 >> 16)
     /* 382FC 0013817C 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -1570,7 +1570,7 @@ glabel func_00136AF0
     /* 3831C 0013819C 03030146 */  div.s      $f12, $f0, $f1
     /* 38320 001381A0 00000000 */  nop
     /* 38324 001381A4 00000000 */  nop
-    /* 38328 001381A8 AC03160C */  jal        func_00580EB0
+    /* 38328 001381A8 AC03160C */  jal        ReportBulletHit__12CAudioEngineFP7CEntityUcR7CVectorf
     /* 3832C 001381AC 00000000 */   nop
     /* 38330 001381B0 3A000010 */  b          .L0013829C
     /* 38334 001381B4 00000000 */   nop

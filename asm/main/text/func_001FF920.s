@@ -11,11 +11,11 @@ nonmatching func_001FF920, 0x6C
 
 glabel func_001FF920
     /* FFAA0 001FF920 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* FFAA4 001FF924 7100043C */  lui        $a0, %hi(D_007096D0)
+    /* FFAA4 001FF924 7100043C */  lui        $a0, %hi(Players__6CWorld)
     /* FFAA8 001FF928 0000BFFF */  sd         $ra, 0x0($sp)
     /* FFAAC 001FF92C C0048393 */  lbu        $v1, %gp_rel(D_0066B6B0)($gp)
     /* FFAB0 001FF930 13006010 */  beqz       $v1, .L001FF980
-    /* FFAB4 001FF934 D0968424 */   addiu     $a0, $a0, %lo(D_007096D0)
+    /* FFAB4 001FF934 D0968424 */   addiu     $a0, $a0, %lo(Players__6CWorld)
     /* FFAB8 001FF938 C00480A3 */  sb         $zero, %gp_rel(D_0066B6B0)($gp)
     /* FFABC 001FF93C 02000324 */  addiu      $v1, $zero, 0x2
     /* FFAC0 001FF940 08018490 */  lbu        $a0, 0x108($a0)

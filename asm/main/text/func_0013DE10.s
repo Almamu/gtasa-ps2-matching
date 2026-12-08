@@ -140,7 +140,7 @@ glabel FireFixedMachineGuns__8CVehicleFv
     /* 3E184 0013E004 D000A727 */   addiu     $a3, $sp, 0xD0
     /* 3E188 0013E008 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 3E18C 0013E00C D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 3E190 0013E010 18F5040C */  jal        func_0013D460
+    /* 3E190 0013E010 18F5040C */  jal        FireOneInstantHitRound__FP7CVectorP7CVectori
     /* 3E194 0013E014 0F000624 */   addiu     $a2, $zero, 0xF
     /* 3E198 0013E018 00C0023C */  lui        $v0, (0xC0000000 >> 16)
     /* 3E19C 0013E01C 2040033C */  lui        $v1, (0x40200000 >> 16)
@@ -232,7 +232,7 @@ glabel FireFixedMachineGuns__8CVehicleFv
     /* 3E2F4 0013E174 D000A727 */   addiu     $a3, $sp, 0xD0
     /* 3E2F8 0013E178 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 3E2FC 0013E17C D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 3E300 0013E180 18F5040C */  jal        func_0013D460
+    /* 3E300 0013E180 18F5040C */  jal        FireOneInstantHitRound__FP7CVectorP7CVectori
     /* 3E304 0013E184 0F000624 */   addiu     $a2, $zero, 0xF
     /* 3E308 0013E188 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 3E30C 0013E18C 95000524 */  addiu      $a1, $zero, 0x95

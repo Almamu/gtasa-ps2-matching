@@ -419,7 +419,7 @@ glabel func_00317150
     /* 2178CC 0031774C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 2178D0 00317750 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 2178D4 00317754 B8E02784 */  lh         $a3, %lo(D_006FE0B8)($at)
-    /* 2178D8 00317758 F488080C */  jal        func_002223D0
+    /* 2178D8 00317758 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 2178DC 0031775C 01000824 */   addiu     $t0, $zero, 0x1
   .L00317760:
     /* 2178E0 00317760 9B040010 */  b          .L003189D0
@@ -445,7 +445,7 @@ glabel func_00317150
     /* 21792C 003177AC 2D280000 */  daddu      $a1, $zero, $zero
     /* 217930 003177B0 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 217934 003177B4 B8E02784 */  lh         $a3, %lo(D_006FE0B8)($at)
-    /* 217938 003177B8 F488080C */  jal        func_002223D0
+    /* 217938 003177B8 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 21793C 003177BC 01000824 */   addiu     $t0, $zero, 0x1
     /* 217940 003177C0 0B000010 */  b          .L003177F0
     /* 217944 003177C4 00000000 */   nop
@@ -457,7 +457,7 @@ glabel func_00317150
     /* 217958 003177D8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 21795C 003177DC 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 217960 003177E0 B8E02784 */  lh         $a3, %lo(D_006FE0B8)($at)
-    /* 217964 003177E4 F488080C */  jal        func_002223D0
+    /* 217964 003177E4 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 217968 003177E8 01000824 */   addiu     $t0, $zero, 0x1
     /* 21796C 003177EC 00000000 */  nop
   .L003177F0:

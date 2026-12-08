@@ -924,7 +924,7 @@ glabel func_004E72F0
     /* 3E81C0 004E8040 44002014 */  bnez       $at, .L004E8154
     /* 3E81C4 004E8044 00000000 */   nop
     /* 3E81C8 004E8048 240092AE */  sw         $s2, 0x24($s4)
-    /* 3E81CC 004E804C 5098060C */  jal        func_001A6140
+    /* 3E81CC 004E804C 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 3E81D0 004E8050 0C00848E */   lw        $a0, 0xC($s4)
     /* 3E81D4 004E8054 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E81D8 004E8058 8900013C */  lui        $at, %hi(D_0088D85A)

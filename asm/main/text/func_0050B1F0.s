@@ -189,7 +189,7 @@ glabel func_0050B1F0
     /* 40B60C 0050B48C 34000424 */   addiu     $a0, $zero, 0x34
     /* 40B610 0050B490 03004010 */  beqz       $v0, .L0050B4A0
     /* 40B614 0050B494 2D204000 */   daddu     $a0, $v0, $zero
-    /* 40B618 0050B498 A0C7120C */  jal        func_004B1E80
+    /* 40B618 0050B498 A0C7120C */  jal        __ct__21CTaskInteriorBeInShopFP15InteriorGroup_c
     /* 40B61C 0050B49C 2D284002 */   daddu     $a1, $s2, $zero
   .L0050B4A0:
     /* 40B620 0050B4A0 0000038E */  lw         $v1, 0x0($s0)

@@ -537,9 +537,9 @@ glabel func_004D1080
     /* 3D1960 004D17E0 F4DD070C */  jal        func_001F77D0
     /* 3D1964 004D17E4 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D1968 004D17E8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3D196C 004D17EC 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 3D196C 004D17EC 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 3D1970 004D17F0 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 3D1974 004D17F4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 3D1974 004D17F4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 3D1978 004D17F8 C0180400 */  sll        $v1, $a0, 3
     /* 3D197C 004D17FC 23186400 */  subu       $v1, $v1, $a0
     /* 3D1980 004D1800 00190300 */  sll        $v1, $v1, 4

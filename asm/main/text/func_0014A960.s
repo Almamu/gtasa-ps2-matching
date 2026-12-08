@@ -1811,7 +1811,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C4FC 0014C37C 02100046 */  mul.s      $f0, $f2, $f0
     /* 4C500 0014C380 03000146 */  div.s      $f0, $f0, $f1
     /* 4C504 0014C384 00288244 */  mtc1       $v0, $f5
-    /* 4C508 0014C388 04ED140C */  jal        func_0053B410
+    /* 4C508 0014C388 04ED140C */  jal        asinf
     /* 4C50C 0014C38C 292B0046 */   min.s     $f12, $f5, $f0
     /* 4C510 0014C390 8C03848E */  lw         $a0, 0x38C($s4)
     /* 4C514 0014C394 4940023C */  lui        $v0, (0x40490FDB >> 16)

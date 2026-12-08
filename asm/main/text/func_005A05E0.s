@@ -67,7 +67,7 @@ glabel func_005A05E0
     /* 4A0830 005A06B0 2D206002 */  daddu      $a0, $s3, $zero
     /* 4A0834 005A06B4 8400A6A7 */  sh         $a2, 0x84($sp)
     /* 4A0838 005A06B8 00004284 */  lh         $v0, 0x0($v0)
-    /* 4A083C 005A06BC 04510A0C */  jal        func_00294410
+    /* 4A083C 005A06BC 04510A0C */  jal        FindSmallestZoneForPosition__9CTheZonesFPC7CVectorUc
     /* 4A0840 005A06C0 8600A2A7 */   sh        $v0, 0x86($sp)
     /* 4A0844 005A06C4 E2004010 */  beqz       $v0, .L005A0A50
     /* 4A0848 005A06C8 00000000 */   nop

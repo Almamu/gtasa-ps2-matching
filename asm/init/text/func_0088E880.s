@@ -39,11 +39,11 @@ glabel func_0088E880
     /* F68 0088E8E8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* F6C 0088E8EC B005040C */  jal        func_001016C0
     /* F70 0088E8F0 00000000 */   nop
-    /* F74 0088E8F4 7100103C */  lui        $s0, %hi(D_007096D0)
+    /* F74 0088E8F4 7100103C */  lui        $s0, %hi(Players__6CWorld)
     /* F78 0088E8F8 2D880000 */  daddu      $s1, $zero, $zero
-    /* F7C 0088E8FC D0961026 */  addiu      $s0, $s0, %lo(D_007096D0)
+    /* F7C 0088E8FC D0961026 */  addiu      $s0, $s0, %lo(Players__6CWorld)
   .L0088E900:
-    /* F80 0088E900 EC80090C */  jal        func_002603B0
+    /* F80 0088E900 EC80090C */  jal        Clear__11CPlayerInfoFv
     /* F84 0088E904 2D200002 */   daddu     $a0, $s0, $zero
     /* F88 0088E908 01003126 */  addiu      $s1, $s1, 0x1
     /* F8C 0088E90C BC011026 */  addiu      $s0, $s0, 0x1BC

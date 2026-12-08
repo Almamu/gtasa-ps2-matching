@@ -22,9 +22,9 @@ glabel func_0050DD40
     /* 40DEE4 0050DD64 4C90090C */  jal        FindPlayerPed__Fi
     /* 40DEE8 0050DD68 00000000 */   nop
     /* 40DEEC 0050DD6C 84098793 */  lbu        $a3, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 40DEF0 0050DD70 7100043C */  lui        $a0, %hi(D_007096D0)
+    /* 40DEF0 0050DD70 7100043C */  lui        $a0, %hi(Players__6CWorld)
     /* 40DEF4 0050DD74 F415858F */  lw         $a1, %gp_rel(D_0066C7E4)($gp)
-    /* 40DEF8 0050DD78 D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
+    /* 40DEF8 0050DD78 D0968424 */  addiu      $a0, $a0, %lo(Players__6CWorld)
     /* 40DEFC 0050DD7C CC05528C */  lw         $s2, 0x5CC($v0)
     /* 40DF00 0050DD80 02000324 */  addiu      $v1, $zero, 0x2
     /* 40DF04 0050DD84 2D984000 */  daddu      $s3, $v0, $zero
@@ -152,7 +152,7 @@ glabel func_0050DD40
     /* 40E0D4 0050DF54 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 40E0D8 0050DF58 0F000624 */  addiu      $a2, $zero, 0xF
     /* 40E0DC 0050DF5C 02000724 */  addiu      $a3, $zero, 0x2
-    /* 40E0E0 0050DF60 F488080C */  jal        func_002223D0
+    /* 40E0E0 0050DF60 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 40E0E4 0050DF64 01000824 */   addiu     $t0, $zero, 0x1
   .L0050DF68:
     /* 40E0E8 0050DF68 01001026 */  addiu      $s0, $s0, 0x1
@@ -321,7 +321,7 @@ glabel func_0050DD40
     /* 40E32C 0050E1AC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 40E330 0050E1B0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 40E334 0050E1B4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 40E338 0050E1B8 4C80080C */  jal        func_00220130
+    /* 40E338 0050E1B8 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 40E33C 0050E1BC 380982AF */   sw        $v0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 40E340 0050E1C0 EC158393 */  lbu        $v1, %gp_rel(D_0066C7DC)($gp)
     /* 40E344 0050E1C4 49006010 */  beqz       $v1, .L0050E2EC

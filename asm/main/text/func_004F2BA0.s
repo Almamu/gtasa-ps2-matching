@@ -29,9 +29,9 @@ glabel func_004F2BA0
     /* 3F2D60 004F2BE0 E4C5130C */  jal        GetItemIndex__9CShoppingFUi
     /* 3F2D64 004F2BE4 0000448C */   lw        $a0, 0x0($v0)
     /* 3F2D68 004F2BE8 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 3F2D6C 004F2BEC 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 3F2D6C 004F2BEC 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 3F2D70 004F2BF0 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 3F2D74 004F2BF4 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 3F2D74 004F2BF4 D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 3F2D78 004F2BF8 DC148293 */  lbu        $v0, %gp_rel(D_0066C6CC)($gp)
     /* 3F2D7C 004F2BFC C0200500 */  sll        $a0, $a1, 3
     /* 3F2D80 004F2C00 23208500 */  subu       $a0, $a0, $a1

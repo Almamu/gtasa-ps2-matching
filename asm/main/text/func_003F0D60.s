@@ -266,7 +266,7 @@ glabel func_003F0D60
     /* 2F1290 003F1110 6804028E */  lw         $v0, 0x468($s0)
     /* 2F1294 003F1114 43004010 */  beqz       $v0, .L003F1224
     /* 2F1298 003F1118 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2F129C 003F111C 7498060C */  jal        func_001A61D0
+    /* 2F129C 003F111C 7498060C */  jal        AnnoyPlayerPed__10CPlayerPedFb
     /* 2F12A0 003F1120 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F12A4 003F1124 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 2F12A8 003F1128 8600043C */  lui        $a0, %hi(g_ikChainMan)

@@ -1072,11 +1072,11 @@ glabel ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlin
     /* 22F634 0032F4B4 00188244 */  mtc1       $v0, $f3
     /* 22F638 0032F4B8 004F033C */  lui        $v1, (0x4F000000 >> 16)
     /* 22F63C 0032F4BC 00108344 */  mtc1       $v1, $f2
-    /* 22F640 0032F4C0 6000053C */  lui        $a1, %hi(D_005FEAA8)
+    /* 22F640 0032F4C0 6000053C */  lui        $a1, %hi(YaxisIK__6CPedIK)
     /* 22F644 0032F4C4 E0188046 */  cvt.s.w    $f3, $f3
     /* 22F648 0032F4C8 2D200002 */  daddu      $a0, $s0, $zero
     /* 22F64C 0032F4CC C040033C */  lui        $v1, (0x40C00000 >> 16)
-    /* 22F650 0032F4D0 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
+    /* 22F650 0032F4D0 A8EAA524 */  addiu      $a1, $a1, %lo(YaxisIK__6CPedIK)
     /* 22F654 0032F4D4 02000624 */  addiu      $a2, $zero, 0x2
     /* 22F658 0032F4D8 83180246 */  div.s      $f2, $f3, $f2
     /* 22F65C 0032F4DC 00088344 */  mtc1       $v1, $f1

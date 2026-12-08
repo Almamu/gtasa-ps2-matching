@@ -25,9 +25,9 @@ glabel func_002C4290
     /* 1C4440 002C42C0 000020AE */  sw         $zero, 0x0($s1)
     /* 1C4444 002C42C4 01000224 */  addiu      $v0, $zero, 0x1
     /* 1C4448 002C42C8 000000AE */  sw         $zero, 0x0($s0)
-    /* 1C444C 002C42CC 7100013C */  lui        $at, %hi(D_007096D0)
+    /* 1C444C 002C42CC 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* 1C4450 002C42D0 6C0D82A3 */  sb         $v0, %gp_rel(D_0066BF5C)($gp)
-    /* 1C4454 002C42D4 D096228C */  lw         $v0, %lo(D_007096D0)($at)
+    /* 1C4454 002C42D4 D096228C */  lw         $v0, %lo(Players__6CWorld)($at)
     /* 1C4458 002C42D8 09004010 */  beqz       $v0, .L002C4300
     /* 1C445C 002C42DC 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1C4460 002C42E0 608F090C */  jal        FindPlayerCoors__Fi
@@ -152,8 +152,8 @@ glabel func_002C4290
     /* 1C4610 002C4490 2D206002 */  daddu      $a0, $s3, $zero
     /* 1C4614 002C4494 4C24120C */  jal        func_00489130
     /* 1C4618 002C4498 6C0D80A3 */   sb        $zero, %gp_rel(D_0066BF5C)($gp)
-    /* 1C461C 002C449C 7100013C */  lui        $at, %hi(D_007096D0)
-    /* 1C4620 002C44A0 D096238C */  lw         $v1, %lo(D_007096D0)($at)
+    /* 1C461C 002C449C 7100013C */  lui        $at, %hi(Players__6CWorld)
+    /* 1C4620 002C44A0 D096238C */  lw         $v1, %lo(Players__6CWorld)($at)
     /* 1C4624 002C44A4 04006010 */  beqz       $v1, .L002C44B8
     /* 1C4628 002C44A8 00000000 */   nop
     /* 1C462C 002C44AC 3CA4060C */  jal        func_001A90F0

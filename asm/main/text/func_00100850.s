@@ -58,7 +58,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* A78 001008F8 0B00212A */  slti       $at, $s1, 0xB
     /* A7C 001008FC 06002014 */  bnez       $at, .L00100918
     /* A80 00100900 01000424 */   addiu     $a0, $zero, 0x1
-    /* A84 00100904 4C11090C */  jal        func_00244530
+    /* A84 00100904 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* A88 00100908 2D280000 */   daddu     $a1, $zero, $zero
     /* A8C 0010090C 08000010 */  b          .L00100930
     /* A90 00100910 00000000 */   nop
@@ -67,7 +67,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* A98 00100918 0700212A */  slti       $at, $s1, 0x7
     /* A9C 0010091C 04002014 */  bnez       $at, .L00100930
     /* AA0 00100920 2D200000 */   daddu     $a0, $zero, $zero
-    /* AA4 00100924 4C11090C */  jal        func_00244530
+    /* AA4 00100924 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* AA8 00100928 01000524 */   addiu     $a1, $zero, 0x1
     /* AAC 0010092C 00000000 */  nop
   .L00100930:
@@ -81,7 +81,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* ACC 0010094C 2B085300 */  sltu       $at, $v0, $s3
     /* AD0 00100950 09002010 */  beqz       $at, .L00100978
     /* AD4 00100954 01000424 */   addiu     $a0, $zero, 0x1
-    /* AD8 00100958 4C11090C */  jal        func_00244530
+    /* AD8 00100958 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* ADC 0010095C 2D288000 */   daddu     $a1, $a0, $zero
     /* AE0 00100960 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* AE4 00100964 04004010 */  beqz       $v0, .L00100978
@@ -144,7 +144,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* BB0 00100A30 0B00212A */  slti       $at, $s1, 0xB
     /* BB4 00100A34 06002014 */  bnez       $at, .L00100A50
     /* BB8 00100A38 01000424 */   addiu     $a0, $zero, 0x1
-    /* BBC 00100A3C 4C11090C */  jal        func_00244530
+    /* BBC 00100A3C 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* BC0 00100A40 2D280000 */   daddu     $a1, $zero, $zero
     /* BC4 00100A44 08000010 */  b          .L00100A68
     /* BC8 00100A48 00000000 */   nop
@@ -153,7 +153,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* BD0 00100A50 0700212A */  slti       $at, $s1, 0x7
     /* BD4 00100A54 04002014 */  bnez       $at, .L00100A68
     /* BD8 00100A58 2D200000 */   daddu     $a0, $zero, $zero
-    /* BDC 00100A5C 4C11090C */  jal        func_00244530
+    /* BDC 00100A5C 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* BE0 00100A60 01000524 */   addiu     $a1, $zero, 0x1
     /* BE4 00100A64 00000000 */  nop
   .L00100A68:
@@ -167,7 +167,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* C04 00100A84 2B085300 */  sltu       $at, $v0, $s3
     /* C08 00100A88 09002010 */  beqz       $at, .L00100AB0
     /* C0C 00100A8C 01000424 */   addiu     $a0, $zero, 0x1
-    /* C10 00100A90 4C11090C */  jal        func_00244530
+    /* C10 00100A90 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* C14 00100A94 2D288000 */   daddu     $a1, $a0, $zero
     /* C18 00100A98 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* C1C 00100A9C 04004010 */  beqz       $v0, .L00100AB0

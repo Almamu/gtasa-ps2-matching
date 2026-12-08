@@ -31,9 +31,9 @@ glabel func_002A9A30
     /* 1A9BF4 002A9A74 00000000 */   nop
     /* 1A9BF8 002A9A78 C0180400 */  sll        $v1, $a0, 3
   .L002A9A7C:
-    /* 1A9BFC 002A9A7C 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 1A9BFC 002A9A7C 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 1A9C00 002A9A80 23186400 */  subu       $v1, $v1, $a0
-    /* 1A9C04 002A9A84 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1A9C04 002A9A84 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1A9C08 002A9A88 00190300 */  sll        $v1, $v1, 4
     /* 1A9C0C 002A9A8C 23186400 */  subu       $v1, $v1, $a0
     /* 1A9C10 002A9A90 80180300 */  sll        $v1, $v1, 2

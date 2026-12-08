@@ -45,7 +45,7 @@ glabel func_001C0640
     /* C0840 001C06C0 040040C4 */  lwc1       $f0, 0x4($v0)
     /* C0844 001C06C4 7C04A0E7 */  swc1       $f0, 0x47C($sp)
     /* C0848 001C06C8 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* C084C 001C06CC 988F090C */  jal        func_00263E60
+    /* C084C 001C06CC 988F090C */  jal        FindPlayerSpeed__Fi
     /* C0850 001C06D0 8004A0E7 */   swc1      $f0, 0x480($sp)
     /* C0854 001C06D4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* C0858 001C06D8 6803878F */  lw         $a3, %gp_rel(D_0066B558)($gp)

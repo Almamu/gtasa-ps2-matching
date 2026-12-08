@@ -87,7 +87,7 @@ glabel func_00410350
     /* 3105DC 0041045C 00000000 */   nop
     /* 3105E0 00410460 04004010 */  beqz       $v0, .L00410474
     /* 3105E4 00410464 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3105E8 00410468 5098060C */  jal        func_001A6140
+    /* 3105E8 00410468 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 3105EC 0041046C 01001024 */   addiu     $s0, $zero, 0x1
     /* 3105F0 00410470 7F0150A0 */  sb         $s0, 0x17F($v0)
   .L00410474:

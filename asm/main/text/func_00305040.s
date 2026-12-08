@@ -1199,7 +1199,7 @@ glabel func_00305040
     /* 206328 003061A8 7001A427 */  addiu      $a0, $sp, 0x170
     /* 20632C 003061AC 2D288002 */  daddu      $a1, $s4, $zero
     /* 206330 003061B0 5801A627 */  addiu      $a2, $sp, 0x158
-    /* 206334 003061B4 A0860F0C */  jal        func_003E1A80
+    /* 206334 003061B4 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 206338 003061B8 01000724 */   addiu     $a3, $zero, 0x1
     /* 20633C 003061BC 4801A0AF */  sw         $zero, 0x148($sp)
     /* 206340 003061C0 5001B4E7 */  swc1       $f20, 0x150($sp)
@@ -1277,7 +1277,7 @@ glabel func_00305040
     /* 206448 003062C8 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 20644C 003062CC 01001064 */   daddiu    $s0, $zero, 0x1
     /* 206450 003062D0 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 206454 003062D4 C4890F0C */  jal        func_003E2710
+    /* 206454 003062D4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 206458 003062D8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 20645C 003062DC 7001A427 */  addiu      $a0, $sp, 0x170
     /* 206460 003062E0 8C860F0C */  jal        func_003E1A30
@@ -1373,7 +1373,7 @@ glabel func_00305040
     /* 2065B8 00306438 0001A427 */  addiu      $a0, $sp, 0x100
     /* 2065BC 0030643C 2D288002 */  daddu      $a1, $s4, $zero
     /* 2065C0 00306440 E800A627 */  addiu      $a2, $sp, 0xE8
-    /* 2065C4 00306444 A0860F0C */  jal        func_003E1A80
+    /* 2065C4 00306444 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 2065C8 00306448 01001064 */   daddiu    $s0, $zero, 0x1
     /* 2065CC 0030644C D800A0AF */  sw         $zero, 0xD8($sp)
     /* 2065D0 00306450 E000B4E7 */  swc1       $f20, 0xE0($sp)
@@ -1568,7 +1568,7 @@ glabel func_00305040
     /* 2068A4 00306724 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2068A8 00306728 2D480000 */   daddu     $t1, $zero, $zero
     /* 2068AC 0030672C B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 2068B0 00306730 C4890F0C */  jal        func_003E2710
+    /* 2068B0 00306730 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 2068B4 00306734 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2068B8 00306738 0001A427 */  addiu      $a0, $sp, 0x100
     /* 2068BC 0030673C 8C860F0C */  jal        func_003E1A30

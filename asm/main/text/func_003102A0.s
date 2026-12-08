@@ -180,7 +180,7 @@ glabel func_003102A0
     /* 2106B8 00310538 4001A427 */   addiu     $a0, $sp, 0x140
     /* 2106BC 0031053C 2D284002 */  daddu      $a1, $s2, $zero
     /* 2106C0 00310540 2801A627 */  addiu      $a2, $sp, 0x128
-    /* 2106C4 00310544 A0860F0C */  jal        func_003E1A80
+    /* 2106C4 00310544 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 2106C8 00310548 01000724 */   addiu     $a3, $zero, 0x1
     /* 2106CC 0031054C 06000010 */  b          .L00310568
     /* 2106D0 00310550 00000000 */   nop
@@ -197,7 +197,7 @@ glabel func_003102A0
     /* 2106F4 00310574 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2106F8 00310578 68004424 */   addiu     $a0, $v0, 0x68
     /* 2106FC 0031057C F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 210700 00310580 C4890F0C */  jal        func_003E2710
+    /* 210700 00310580 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 210704 00310584 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 210708 00310588 4001A427 */  addiu      $a0, $sp, 0x140
     /* 21070C 0031058C 8C860F0C */  jal        func_003E1A30
@@ -565,9 +565,9 @@ glabel func_003102A0
     /* 210C48 00310AC8 F4DD070C */  jal        func_001F77D0
     /* 210C4C 00310ACC 02000524 */   addiu     $a1, $zero, 0x2
     /* 210C50 00310AD0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 210C54 00310AD4 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 210C54 00310AD4 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 210C58 00310AD8 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 210C5C 00310ADC D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 210C5C 00310ADC D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 210C60 00310AE0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 210C64 00310AE4 C0200500 */  sll        $a0, $a1, 3
     /* 210C68 00310AE8 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -594,9 +594,9 @@ glabel func_003102A0
     /* 210CB0 00310B30 F4DD070C */  jal        func_001F77D0
     /* 210CB4 00310B34 02000524 */   addiu     $a1, $zero, 0x2
     /* 210CB8 00310B38 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 210CBC 00310B3C 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 210CBC 00310B3C 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 210CC0 00310B40 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 210CC4 00310B44 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 210CC4 00310B44 D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 210CC8 00310B48 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 210CCC 00310B4C C0200500 */  sll        $a0, $a1, 3
     /* 210CD0 00310B50 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -2561,10 +2561,10 @@ glabel func_003102A0
     /* 212898 00312718 CCFE070C */  jal        func_001FFB30
     /* 21289C 0031271C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
     /* 2128A0 00312720 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 2128A4 00312724 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 2128A4 00312724 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 2128A8 00312728 2D904000 */  daddu      $s2, $v0, $zero
     /* 2128AC 0031272C 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 2128B0 00312730 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 2128B0 00312730 D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 2128B4 00312734 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 2128B8 00312738 C0200500 */  sll        $a0, $a1, 3
     /* 2128BC 0031273C 23208500 */  subu       $a0, $a0, $a1
@@ -2625,7 +2625,7 @@ glabel func_003102A0
     /* 212988 00312808 880540E4 */   swc1      $f0, 0x588($v0)
     /* 21298C 0031280C 34004010 */  beqz       $v0, .L003128E0
     /* 212990 00312810 2D204002 */   daddu     $a0, $s2, $zero
-    /* 212994 00312814 C0280A0C */  jal        func_0028A300
+    /* 212994 00312814 C0280A0C */  jal        FindPlayerSlotWithPedPointer__6CWorldFPv
     /* 212998 00312818 00000000 */   nop
     /* 21299C 0031281C C0180200 */  sll        $v1, $v0, 3
     /* 2129A0 00312820 23206200 */  subu       $a0, $v1, $v0

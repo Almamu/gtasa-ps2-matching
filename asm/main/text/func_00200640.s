@@ -436,7 +436,7 @@ glabel func_00200640
     /* 100DE4 00200C64 20008046 */  cvt.s.w    $f0, $f0
     /* 100DE8 00200C68 42130146 */  mul.s      $f13, $f2, $f1
     /* 100DEC 00200C6C 00608244 */  mtc1       $v0, $f12
-    /* 100DF0 00200C70 B08E0A0C */  jal        func_002A3AC0
+    /* 100DF0 00200C70 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 100DF4 00200C74 C2130046 */   mul.s     $f15, $f2, $f0
   .L00200C78:
     /* 100DF8 00200C78 C40C83C7 */  lwc1       $f3, %gp_rel(D_0066BEB4)($gp)

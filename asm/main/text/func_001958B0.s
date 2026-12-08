@@ -947,7 +947,7 @@ glabel func_001958B0
     /* 96808 00196688 4001A427 */  addiu      $a0, $sp, 0x140
     /* 9680C 0019668C 2D288002 */  daddu      $a1, $s4, $zero
     /* 96810 00196690 9801A627 */  addiu      $a2, $sp, 0x198
-    /* 96814 00196694 A0860F0C */  jal        func_003E1A80
+    /* 96814 00196694 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 96818 00196698 01000724 */   addiu     $a3, $zero, 0x1
     /* 9681C 0019669C B404828E */  lw         $v0, 0x4B4($s4)
     /* 96820 001966A0 6001A527 */  addiu      $a1, $sp, 0x160
@@ -962,7 +962,7 @@ glabel func_001958B0
     /* 96844 001966C4 00000000 */  nop
   .L001966C8:
     /* 96848 001966C8 6001A427 */  addiu      $a0, $sp, 0x160
-    /* 9684C 001966CC C4890F0C */  jal        func_003E2710
+    /* 9684C 001966CC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 96850 001966D0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 96854 001966D4 3C000010 */  b          .L001967C8
     /* 96858 001966D8 00000000 */   nop
@@ -1012,7 +1012,7 @@ glabel func_001958B0
     /* 96904 00196784 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 96908 00196788 2D288002 */  daddu      $a1, $s4, $zero
     /* 9690C 0019678C 2801A627 */  addiu      $a2, $sp, 0x128
-    /* 96910 00196790 A0860F0C */  jal        func_003E1A80
+    /* 96910 00196790 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 96914 00196794 01000724 */   addiu     $a3, $zero, 0x1
     /* 96918 00196798 B404828E */  lw         $v0, 0x4B4($s4)
     /* 9691C 0019679C F000A527 */  addiu      $a1, $sp, 0xF0
@@ -1024,7 +1024,7 @@ glabel func_001958B0
     /* 96934 001967B4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001967B8:
     /* 96938 001967B8 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 9693C 001967BC C4890F0C */  jal        func_003E2710
+    /* 9693C 001967BC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 96940 001967C0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 96944 001967C4 00000000 */  nop
   .L001967C8:

@@ -19,7 +19,7 @@ glabel func_004B1F80
     /* 3B2118 004B1F98 04004010 */  beqz       $v0, .L004B1FAC
     /* 3B211C 004B1F9C 00000000 */   nop
     /* 3B2120 004B1FA0 2800058E */  lw         $a1, 0x28($s0)
-    /* 3B2124 004B1FA4 A0C7120C */  jal        func_004B1E80
+    /* 3B2124 004B1FA4 A0C7120C */  jal        __ct__21CTaskInteriorBeInShopFP15InteriorGroup_c
     /* 3B2128 004B1FA8 2D204000 */   daddu     $a0, $v0, $zero
   .L004B1FAC:
     /* 3B212C 004B1FAC 1000BFDF */  ld         $ra, 0x10($sp)

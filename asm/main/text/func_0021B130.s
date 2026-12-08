@@ -251,7 +251,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11B618 0021B498 36080046 */  c.le.s     $f1, $f0
     /* 11B61C 0021B49C 14000145 */  bc1t       .L0021B4F0
     /* 11B620 0021B4A0 1002A227 */   addiu     $v0, $sp, 0x210
-    /* 11B624 0021B4A4 988F090C */  jal        func_00263E60
+    /* 11B624 0021B4A4 988F090C */  jal        FindPlayerSpeed__Fi
     /* 11B628 0021B4A8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 11B62C 0021B4AC 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 11B630 0021B4B0 1002A5C7 */  lwc1       $f5, 0x210($sp)
@@ -403,7 +403,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11B854 0021B6D4 36080046 */  c.le.s     $f1, $f0
     /* 11B858 0021B6D8 14000145 */  bc1t       .L0021B72C
     /* 11B85C 0021B6DC 1002A227 */   addiu     $v0, $sp, 0x210
-    /* 11B860 0021B6E0 988F090C */  jal        func_00263E60
+    /* 11B860 0021B6E0 988F090C */  jal        FindPlayerSpeed__Fi
     /* 11B864 0021B6E4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 11B868 0021B6E8 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 11B86C 0021B6EC 1002A5C7 */  lwc1       $f5, 0x210($sp)
@@ -506,7 +506,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11B9D8 0021B858 36080046 */  c.le.s     $f1, $f0
     /* 11B9DC 0021B85C 13000145 */  bc1t       .L0021B8AC
     /* 11B9E0 0021B860 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 11B9E4 0021B864 988F090C */  jal        func_00263E60
+    /* 11B9E4 0021B864 988F090C */  jal        FindPlayerSpeed__Fi
     /* 11B9E8 0021B868 00000000 */   nop
     /* 11B9EC 0021B86C 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 11B9F0 0021B870 1002A5C7 */  lwc1       $f5, 0x210($sp)
@@ -620,7 +620,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11BB84 0021BA04 36080046 */  c.le.s     $f1, $f0
     /* 11BB88 0021BA08 9E020145 */  bc1t       .L0021C484
     /* 11BB8C 0021BA0C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 11BB90 0021BA10 988F090C */  jal        func_00263E60
+    /* 11BB90 0021BA10 988F090C */  jal        FindPlayerSpeed__Fi
     /* 11BB94 0021BA14 00000000 */   nop
     /* 11BB98 0021BA18 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 11BB9C 0021BA1C 1002A5C7 */  lwc1       $f5, 0x210($sp)
@@ -792,7 +792,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11BE08 0021BC88 36080046 */  c.le.s     $f1, $f0
     /* 11BE0C 0021BC8C 14000145 */  bc1t       .L0021BCE0
     /* 11BE10 0021BC90 1002A227 */   addiu     $v0, $sp, 0x210
-    /* 11BE14 0021BC94 988F090C */  jal        func_00263E60
+    /* 11BE14 0021BC94 988F090C */  jal        FindPlayerSpeed__Fi
     /* 11BE18 0021BC98 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 11BE1C 0021BC9C 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 11BE20 0021BCA0 1002A5C7 */  lwc1       $f5, 0x210($sp)
@@ -984,7 +984,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11C0E4 0021BF64 36080046 */  c.le.s     $f1, $f0
     /* 11C0E8 0021BF68 14000145 */  bc1t       .L0021BFBC
     /* 11C0EC 0021BF6C 1002A227 */   addiu     $v0, $sp, 0x210
-    /* 11C0F0 0021BF70 988F090C */  jal        func_00263E60
+    /* 11C0F0 0021BF70 988F090C */  jal        FindPlayerSpeed__Fi
     /* 11C0F4 0021BF74 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 11C0F8 0021BF78 000046C4 */  lwc1       $f6, 0x0($v0)
     /* 11C0FC 0021BF7C 1002A5C7 */  lwc1       $f5, 0x210($sp)

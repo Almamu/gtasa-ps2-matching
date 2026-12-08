@@ -560,7 +560,7 @@ glabel func_00463CA0
     /* 364610 00464490 4001A427 */  addiu      $a0, $sp, 0x140
     /* 364614 00464494 2D280002 */  daddu      $a1, $s0, $zero
     /* 364618 00464498 2801A627 */  addiu      $a2, $sp, 0x128
-    /* 36461C 0046449C A0860F0C */  jal        func_003E1A80
+    /* 36461C 0046449C A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 364620 004644A0 2D380000 */   daddu     $a3, $zero, $zero
     /* 364624 004644A4 B404028E */  lw         $v0, 0x4B4($s0)
     /* 364628 004644A8 F000A527 */  addiu      $a1, $sp, 0xF0
@@ -579,7 +579,7 @@ glabel func_00463CA0
     /* 364658 004644D8 C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* 36465C 004644DC 00000000 */   nop
     /* 364660 004644E0 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 364664 004644E4 C4890F0C */  jal        func_003E2710
+    /* 364664 004644E4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 364668 004644E8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36466C 004644EC 4001A427 */  addiu      $a0, $sp, 0x140
     /* 364670 004644F0 8C860F0C */  jal        func_003E1A30

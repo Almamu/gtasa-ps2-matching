@@ -214,10 +214,10 @@ glabel func_004CCD50
     /* 3CD1C8 004CD048 98EAA524 */  addiu      $a1, $a1, %lo(XaxisIK__6CPedIK)
     /* 3CD1CC 004CD04C 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD1D0 004CD050 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3CD1D4 004CD054 6000053C */  lui        $a1, %hi(D_005FEAA8)
+    /* 3CD1D4 004CD054 6000053C */  lui        $a1, %hi(YaxisIK__6CPedIK)
     /* 3CD1D8 004CD058 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CD1DC 004CD05C 06B30046 */  mov.s      $f12, $f22
-    /* 3CD1E0 004CD060 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
+    /* 3CD1E0 004CD060 A8EAA524 */  addiu      $a1, $a1, %lo(YaxisIK__6CPedIK)
     /* 3CD1E4 004CD064 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD1E8 004CD068 01000624 */   addiu     $a2, $zero, 0x1
     /* 3CD1EC 004CD06C 6000A0C7 */  lwc1       $f0, 0x60($sp)
@@ -322,10 +322,10 @@ glabel func_004CCD50
     /* 3CD35C 004CD1DC 98EAA524 */  addiu      $a1, $a1, %lo(XaxisIK__6CPedIK)
     /* 3CD360 004CD1E0 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD364 004CD1E4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3CD368 004CD1E8 6000053C */  lui        $a1, %hi(D_005FEAA8)
+    /* 3CD368 004CD1E8 6000053C */  lui        $a1, %hi(YaxisIK__6CPedIK)
     /* 3CD36C 004CD1EC 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CD370 004CD1F0 06B30046 */  mov.s      $f12, $f22
-    /* 3CD374 004CD1F4 A8EAA524 */  addiu      $a1, $a1, %lo(D_005FEAA8)
+    /* 3CD374 004CD1F4 A8EAA524 */  addiu      $a1, $a1, %lo(YaxisIK__6CPedIK)
     /* 3CD378 004CD1F8 2ED50C0C */  jal        RwMatrixRotate
     /* 3CD37C 004CD1FC 01000624 */   addiu     $a2, $zero, 0x1
     /* 3CD380 004CD200 6000A0C7 */  lwc1       $f0, 0x60($sp)

@@ -177,9 +177,9 @@ glabel func_00300620
   .L00300880:
     /* 200A00 00300880 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 200A04 00300884 7100033C */  lui        $v1, %hi(D_0070977C)
-    /* 200A08 00300888 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 200A08 00300888 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 200A0C 0030088C 7C976324 */  addiu      $v1, $v1, %lo(D_0070977C)
-    /* 200A10 00300890 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 200A10 00300890 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 200A14 00300894 C0200500 */  sll        $a0, $a1, 3
     /* 200A18 00300898 23208500 */  subu       $a0, $a0, $a1
     /* 200A1C 0030089C 00210400 */  sll        $a0, $a0, 4
@@ -196,7 +196,7 @@ glabel func_00300620
     /* 200A48 003008C8 2D280002 */  daddu      $a1, $s0, $zero
     /* 200A4C 003008CC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200A50 003008D0 12000624 */  addiu      $a2, $zero, 0x12
-    /* 200A54 003008D4 F488080C */  jal        func_002223D0
+    /* 200A54 003008D4 F488080C */  jal        TakeControl__7CCameraFP7CEntityssi
     /* 200A58 003008D8 2D40E000 */   daddu     $t0, $a3, $zero
     /* 200A5C 003008DC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 200A60 003008E0 01000524 */  addiu      $a1, $zero, 0x1

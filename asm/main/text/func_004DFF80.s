@@ -305,7 +305,7 @@ glabel func_004DFF80
     /* 3E0554 004E03D4 00000000 */   nop
     /* 3E0558 004E03D8 200055C6 */  lwc1       $f21, 0x20($s2)
     /* 3E055C 004E03DC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3E0560 004E03E0 504B060C */  jal        func_00192D40
+    /* 3E0560 004E03E0 504B060C */  jal        SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
     /* 3E0564 004E03E4 2D284002 */   daddu     $a1, $s2, $zero
     /* 3E0568 004E03E8 200042C6 */  lwc1       $f2, 0x20($s2)
     /* 3E056C 004E03EC 188880C7 */  lwc1       $f0, %gp_rel(D_00663A08)($gp)

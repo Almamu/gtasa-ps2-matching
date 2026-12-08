@@ -114,7 +114,7 @@ glabel func_002D1370
     /* 1D1660 002D14E0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D1664 002D14E4 DC0D82AF */   sw        $v0, %gp_rel(TimeOfFrenzyStart__7CDarkel)($gp)
     /* 1D1668 002D14E8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1D166C 002D14EC 8096060C */  jal        func_001A5A00
+    /* 1D166C 002D14EC 8096060C */  jal        SetWantedLevel__10CPlayerPedFi
     /* 1D1670 002D14F0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1D1674 002D14F4 64490B0C */  jal        DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D1678 002D14F8 00000000 */   nop

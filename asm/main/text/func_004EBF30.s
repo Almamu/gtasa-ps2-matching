@@ -335,7 +335,7 @@ glabel func_004EBF30
     /* 3EC57C 004EC3FC 00000000 */   nop
     /* 3EC580 004EC400 200074C6 */  lwc1       $f20, 0x20($s3)
     /* 3EC584 004EC404 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3EC588 004EC408 504B060C */  jal        func_00192D40
+    /* 3EC588 004EC408 504B060C */  jal        SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
     /* 3EC58C 004EC40C 2D286002 */   daddu     $a1, $s3, $zero
     /* 3EC590 004EC410 200062C6 */  lwc1       $f2, 0x20($s3)
     /* 3EC594 004EC414 543C023C */  lui        $v0, (0x3C54FDF4 >> 16)
@@ -366,7 +366,7 @@ glabel func_004EBF30
     /* 3EC5F0 004EC470 200074E6 */   swc1      $f20, 0x20($s3)
     /* 3EC5F4 004EC474 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3EC5F8 004EC478 200054C6 */  lwc1       $f20, 0x20($s2)
-    /* 3EC5FC 004EC47C 504B060C */  jal        func_00192D40
+    /* 3EC5FC 004EC47C 504B060C */  jal        SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
     /* 3EC600 004EC480 2D284002 */   daddu     $a1, $s2, $zero
     /* 3EC604 004EC484 200042C6 */  lwc1       $f2, 0x20($s2)
     /* 3EC608 004EC488 543C023C */  lui        $v0, (0x3C54FDF4 >> 16)

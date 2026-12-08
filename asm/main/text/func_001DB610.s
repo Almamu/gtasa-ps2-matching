@@ -538,7 +538,7 @@ glabel func_001DB610
     /* DBEF8 001DBD78 6401A2E7 */  swc1       $f2, 0x164($sp)
     /* DBEFC 001DBD7C 6001A0E7 */  swc1       $f0, 0x160($sp)
     /* DBF00 001DBD80 1400628E */  lw         $v0, 0x14($s3)
-    /* DBF04 001DBD84 04ED140C */  jal        func_0053B410
+    /* DBF04 001DBD84 04ED140C */  jal        asinf
     /* DBF08 001DBD88 18004CC4 */   lwc1      $f12, 0x18($v0)
     /* DBF0C 001DBD8C 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* DBF10 001DBD90 C842033C */  lui        $v1, (0x42C80000 >> 16)

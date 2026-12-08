@@ -157,7 +157,7 @@ glabel func_00438B00
     /* 338EA0 00438D20 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00438D24:
     /* 338EA4 00438D24 1000448E */  lw         $a0, 0x10($s2)
-    /* 338EA8 00438D28 CCAC050C */  jal        func_0016B330
+    /* 338EA8 00438D28 CCAC050C */  jal        SetDriver__8CVehicleFP4CPed
     /* 338EAC 00438D2C 2D282002 */   daddu     $a1, $s1, $zero
     /* 338EB0 00438D30 A5042592 */  lbu        $a1, 0x4A5($s1)
     /* 338EB4 00438D34 FEFF0224 */  addiu      $v0, $zero, -0x2

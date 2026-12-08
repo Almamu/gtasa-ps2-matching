@@ -276,7 +276,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 2852C 001283AC A000A0AF */   sw        $zero, 0xA0($sp)
     /* 28530 001283B0 0B004010 */  beqz       $v0, .L001283E0
     /* 28534 001283B4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 28538 001283B8 988F090C */  jal        func_00263E60
+    /* 28538 001283B8 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2853C 001283BC 00000000 */   nop
     /* 28540 001283C0 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 28544 001283C4 3001A327 */  addiu      $v1, $sp, 0x130

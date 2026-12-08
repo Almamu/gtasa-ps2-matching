@@ -236,7 +236,7 @@ glabel Update__10CExplosionFv
     /* 2FE20 0012FCA0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 2FE24 0012FCA4 00708344 */  mtc1       $v1, $f14
     /* 2FE28 0012FCA8 00788244 */  mtc1       $v0, $f15
-    /* 2FE2C 0012FCAC B08E0A0C */  jal        func_002A3AC0
+    /* 2FE2C 0012FCAC B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 2FE30 0012FCB0 2D480000 */   daddu     $t1, $zero, $zero
     /* 2FE34 0012FCB4 8A000010 */  b          .L0012FEE0
     /* 2FE38 0012FCB8 00000000 */   nop
@@ -263,7 +263,7 @@ glabel Update__10CExplosionFv
     /* 2FE88 0012FD08 00688244 */  mtc1       $v0, $f13
     /* 2FE8C 0012FD0C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 2FE90 0012FD10 00788244 */  mtc1       $v0, $f15
-    /* 2FE94 0012FD14 B08E0A0C */  jal        func_002A3AC0
+    /* 2FE94 0012FD14 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 2FE98 0012FD18 866B0046 */   mov.s     $f14, $f13
     /* 2FE9C 0012FD1C 00000000 */  nop
   .L0012FD20:

@@ -1403,9 +1403,9 @@ glabel func_00313480
     /* 214A28 003148A8 F4DD070C */  jal        func_001F77D0
     /* 214A2C 003148AC 02000524 */   addiu     $a1, $zero, 0x2
     /* 214A30 003148B0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 214A34 003148B4 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 214A34 003148B4 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 214A38 003148B8 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 214A3C 003148BC D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 214A3C 003148BC D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 214A40 003148C0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 214A44 003148C4 C0200500 */  sll        $a0, $a1, 3
     /* 214A48 003148C8 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)

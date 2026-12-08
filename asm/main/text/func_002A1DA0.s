@@ -29,12 +29,12 @@ glabel func_002A1DA0
   .L002A1DE0:
     /* 1A1F60 002A1DE0 7100013C */  lui        $at, %hi(D_0070988C)
     /* 1A1F64 002A1DE4 8C9820AC */  sw         $zero, %lo(D_0070988C)($at)
-    /* 1A1F68 002A1DE8 7100013C */  lui        $at, %hi(D_007096D0)
+    /* 1A1F68 002A1DE8 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* 1A1F6C 002A1DEC E403130C */  jal        func_004C0F90
-    /* 1A1F70 002A1DF0 D096248C */   lw        $a0, %lo(D_007096D0)($at)
-    /* 1A1F74 002A1DF4 7100013C */  lui        $at, %hi(D_007096D0)
+    /* 1A1F70 002A1DF0 D096248C */   lw        $a0, %lo(Players__6CWorld)($at)
+    /* 1A1F74 002A1DF4 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* 1A1F78 002A1DF8 03000330 */  andi       $v1, $zero, 0x3
-    /* 1A1F7C 002A1DFC D096268C */  lw         $a2, %lo(D_007096D0)($at)
+    /* 1A1F7C 002A1DFC D096268C */  lw         $a2, %lo(Players__6CWorld)($at)
     /* 1A1F80 002A1E00 C0200300 */  sll        $a0, $v1, 3
     /* 1A1F84 002A1E04 E7FF0324 */  addiu      $v1, $zero, -0x19
     /* 1A1F88 002A1E08 AF04C590 */  lbu        $a1, 0x4AF($a2)

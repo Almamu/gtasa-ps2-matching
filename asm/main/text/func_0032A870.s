@@ -651,7 +651,7 @@ glabel func_0032A870
     /* 22B35C 0032B1DC 2D380000 */  daddu      $a3, $zero, $zero
     /* 22B360 0032B1E0 01000824 */  addiu      $t0, $zero, 0x1
     /* 22B364 0032B1E4 00708044 */  mtc1       $zero, $f14
-    /* 22B368 0032B1E8 B08E0A0C */  jal        func_002A3AC0
+    /* 22B368 0032B1E8 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 22B36C 0032B1EC 2D480000 */   daddu     $t1, $zero, $zero
   .L0032B1F0:
     /* 22B370 0032B1F0 2D208002 */  daddu      $a0, $s4, $zero
@@ -977,7 +977,7 @@ glabel func_0032A870
     /* 22B83C 0032B6BC 030B0046 */  div.s      $f12, $f1, $f0
     /* 22B840 0032B6C0 00000000 */  nop
     /* 22B844 0032B6C4 00000000 */  nop
-    /* 22B848 0032B6C8 04ED140C */  jal        func_0053B410
+    /* 22B848 0032B6C8 04ED140C */  jal        asinf
     /* 22B84C 0032B6CC 00000000 */   nop
     /* 22B850 0032B6D0 80BF033C */  lui        $v1, (0xBF800000 >> 16)
     /* 22B854 0032B6D4 EC05828E */  lw         $v0, 0x5EC($s4)

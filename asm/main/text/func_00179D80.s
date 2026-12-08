@@ -18,7 +18,7 @@ glabel func_00179D80
     /* 79F14 00179D94 1000B17F */  sq         $s1, 0x10($sp)
     /* 79F18 00179D98 2D90C000 */  daddu      $s2, $a2, $zero
     /* 79F1C 00179D9C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 79F20 00179DA0 E8280A0C */  jal        func_0028A3A0
+    /* 79F20 00179DA0 E8280A0C */  jal        FindPlayerSlotWithVehiclePointer__6CWorldFP7CEntity
     /* 79F24 00179DA4 2D80A000 */   daddu     $s0, $a1, $zero
     /* 79F28 00179DA8 D823090C */  jal        GetPad__4CPadFi
     /* 79F2C 00179DAC 2D204000 */   daddu     $a0, $v0, $zero

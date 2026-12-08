@@ -942,7 +942,7 @@ glabel func_00209C90
   .L0020AA2C:
     /* 10ABAC 0020AA2C 06030046 */  mov.s      $f12, $f0
   .L0020AA30:
-    /* 10ABB0 0020AA30 04ED140C */  jal        func_0053B410
+    /* 10ABB0 0020AA30 04ED140C */  jal        asinf
     /* 10ABB4 0020AA34 00000000 */   nop
     /* 10ABB8 0020AA38 34D01D46 */  c.lt.s     $f26, $f29
     /* 10ABBC 0020AA3C 06000045 */  bc1f       .L0020AA58
@@ -1063,7 +1063,7 @@ glabel func_00209C90
     /* 10AD68 0020ABE8 01000146 */  sub.s      $f0, $f0, $f1
     /* 10AD6C 0020ABEC 9AEC140C */  jal        sinf
     /* 10AD70 0020ABF0 01130046 */   sub.s     $f12, $f2, $f0
-    /* 10AD74 0020ABF4 04ED140C */  jal        func_0053B410
+    /* 10AD74 0020ABF4 04ED140C */  jal        asinf
     /* 10AD78 0020ABF8 05030046 */   abs.s     $f12, $f0
     /* 10AD7C 0020ABFC 06030046 */  mov.s      $f12, $f0
     /* 10AD80 0020AC00 36601746 */  c.le.s     $f12, $f23

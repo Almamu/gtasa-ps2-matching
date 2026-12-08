@@ -165,7 +165,7 @@ glabel func_0088EEF0
     /* 179C 0088F11C 0A004010 */  beqz       $v0, .L0088F148
     /* 17A0 0088F120 E01A80AF */   sw        $zero, 0x1AE0($gp) /* Failed to symbolize address 0x0066CCD0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17A4 0088F124 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 17A8 0088F128 4C80080C */  jal        func_00220130
+    /* 17A8 0088F128 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 17AC 0088F12C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 17B0 0088F130 7000043C */  lui        $a0, %hi(TheCamera)
     /* 17B4 0088F134 4082080C */  jal        func_00220900
@@ -181,11 +181,11 @@ glabel func_0088EEF0
     /* 17D8 0088F158 4C90090C */  jal        FindPlayerPed__Fi
     /* 17DC 0088F15C 880F80A3 */   sb        $zero, 0xF88($gp) /* Failed to symbolize address 0x0066C178 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17E0 0088F160 84098993 */  lbu        $t1, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 17E4 0088F164 7100073C */  lui        $a3, %hi(D_007096D0)
+    /* 17E4 0088F164 7100073C */  lui        $a3, %hi(Players__6CWorld)
     /* 17E8 0088F168 1C004690 */  lbu        $a2, 0x1C($v0)
     /* 17EC 0088F16C 7FFF0324 */  addiu      $v1, $zero, -0x81
     /* 17F0 0088F170 80000564 */  daddiu     $a1, $zero, 0x80
-    /* 17F4 0088F174 D096E724 */  addiu      $a3, $a3, %lo(D_007096D0)
+    /* 17F4 0088F174 D096E724 */  addiu      $a3, $a3, %lo(Players__6CWorld)
     /* 17F8 0088F178 2D200000 */  daddu      $a0, $zero, $zero
     /* 17FC 0088F17C C0400900 */  sll        $t0, $t1, 3
     /* 1800 0088F180 2418C300 */  and        $v1, $a2, $v1

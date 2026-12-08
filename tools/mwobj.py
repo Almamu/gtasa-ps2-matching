@@ -229,3 +229,38 @@ def section_sizes(path: Path) -> dict[str, int]:
     """every section's size, by name (after split_sections, one per symbol)"""
     obj = Object(path)
     return {obj.section_name(i): sh[5] for i, sh in enumerate(obj.sections) if i}
+
+
+def externalize(path: Path, symbols: dict[str, str]) -> None:
+    """Point every relocation against these (local) symbols at an undefined global of the given name instead: a
+    literal the Metrowerks linker merged with another file's, which that file places under that name. The new
+    symbols go at the end of a copy of the symbol table (globals follow locals), moved to the end of the file with
+    a grown string table."""
+    obj = Object(path)
+    symtab_i = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
+    symtab = obj.sections[symtab_i]
+    strtab = obj.sections[symtab[6]]
+    names = bytearray(obj.data[strtab[4]:strtab[4] + strtab[5]])
+    entries = bytearray(obj.data[symtab[4]:symtab[4] + symtab[5]])
+    index = {name: n for n, name, *_ in obj.symbols() if name in symbols}
+    if not index:
+        return
+    redirect = {}
+    for sym, n in index.items():
+        redirect[n] = len(entries) // SYM.size
+        entries += SYM.pack(len(names), 0, 0, STB_GLOBAL << 4, 0, 0)
+        names += symbols[sym].encode() + b"\0"
+    for sh in obj.sections:
+        if sh[1] != SHT_REL or sh[6] != symtab_i:
+            continue
+        for k in range(sh[5] // 8):
+            off = sh[4] + 8 * k
+            r_off, r_info = struct.unpack_from("<II", obj.data, off)
+            if (r_info >> 8) in redirect:
+                struct.pack_into("<I", obj.data, off + 4, (redirect[r_info >> 8] << 8) | (r_info & 0xFF))
+    for table, blob in ((symtab, entries), (strtab, names)):
+        while len(obj.data) % 4:
+            obj.data.append(0)
+        table[4], table[5] = len(obj.data), len(blob)
+        obj.data += blob
+    obj.save()

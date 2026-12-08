@@ -47,7 +47,7 @@ glabel func_00447530
     /* 347738 004475B8 9000A427 */   addiu     $a0, $sp, 0x90
     /* 34773C 004475BC 2D280002 */  daddu      $a1, $s0, $zero
     /* 347740 004475C0 7800A627 */  addiu      $a2, $sp, 0x78
-    /* 347744 004475C4 A0860F0C */  jal        func_003E1A80
+    /* 347744 004475C4 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 347748 004475C8 01000724 */   addiu     $a3, $zero, 0x1
     /* 34774C 004475CC 00000000 */  nop
   .L004475D0:
@@ -150,7 +150,7 @@ glabel func_00447530
     /* 3478B8 00447738 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3478BC 0044773C B000A527 */   addiu     $a1, $sp, 0xB0
     /* 3478C0 00447740 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3478C4 00447744 C4890F0C */  jal        func_003E2710
+    /* 3478C4 00447744 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3478C8 00447748 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3478CC 0044774C 9000A427 */  addiu      $a0, $sp, 0x90
     /* 3478D0 00447750 8C860F0C */  jal        func_003E1A30

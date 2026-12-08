@@ -1598,7 +1598,7 @@ glabel func_001346E0
     /* 35FC0 00135E40 2002AFE7 */  swc1       $f15, 0x220($sp)
     /* 35FC4 00135E44 2D480000 */  daddu      $t1, $zero, $zero
     /* 35FC8 00135E48 2402AFE7 */  swc1       $f15, 0x224($sp)
-    /* 35FCC 00135E4C B08E0A0C */  jal        func_002A3AC0
+    /* 35FCC 00135E4C B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 35FD0 00135E50 2802AFE7 */   swc1      $f15, 0x228($sp)
     /* 35FD4 00135E54 36006392 */  lbu        $v1, 0x36($s3)
     /* 35FD8 00135E58 03000224 */  addiu      $v0, $zero, 0x3
@@ -1734,7 +1734,7 @@ glabel func_001346E0
     /* 361B8 00136038 00608044 */  mtc1       $zero, $f12
     /* 361BC 0013603C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 361C0 00136040 27000624 */  addiu      $a2, $zero, 0x27
-    /* 361C4 00136044 AC03160C */  jal        func_00580EB0
+    /* 361C4 00136044 AC03160C */  jal        ReportBulletHit__12CAudioEngineFP7CEntityUcR7CVectorf
     /* 361C8 00136048 E003A727 */   addiu     $a3, $sp, 0x3E0
   .L0013604C:
     /* 361CC 0013604C AC0981C7 */  lwc1       $f1, %gp_rel(fWeaponSpreadRate__6CWorld)($gp)

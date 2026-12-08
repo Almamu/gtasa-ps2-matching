@@ -170,9 +170,9 @@ glabel func_0088DA90
     /* 360 0088DCE0 B804458C */  lw         $a1, 0x4B8($v0)
     /* 364 0088DCE4 C0180400 */  sll        $v1, $a0, 3
     /* 368 0088DCE8 23186400 */  subu       $v1, $v1, $a0
-    /* 36C 0088DCEC 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 36C 0088DCEC 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 370 0088DCF0 00190300 */  sll        $v1, $v1, 4
-    /* 374 0088DCF4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 374 0088DCF4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 378 0088DCF8 23186400 */  subu       $v1, $v1, $a0
     /* 37C 0088DCFC 80180300 */  sll        $v1, $v1, 2
     /* 380 0088DD00 0300A010 */  beqz       $a1, .L0088DD10

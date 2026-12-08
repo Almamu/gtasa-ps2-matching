@@ -227,7 +227,7 @@ glabel func_002F3890
     /* 1F3D50 002F3BD0 5000A6E7 */  swc1       $f6, 0x50($sp)
     /* 1F3D54 002F3BD4 7800A4E7 */  swc1       $f4, 0x78($sp)
     /* 1F3D58 002F3BD8 7400A2E7 */  swc1       $f2, 0x74($sp)
-    /* 1F3D5C 002F3BDC 04CF0B0C */  jal        func_002F3C10
+    /* 1F3D5C 002F3BDC 04CF0B0C */  jal        AddTrace__13CBulletTracesFP7CVectorP7CVectorfUiUc
     /* 1F3D60 002F3BE0 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 1F3D64 002F3BE4 00000000 */  nop
   .L002F3BE8:

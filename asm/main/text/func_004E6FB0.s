@@ -117,7 +117,7 @@ glabel func_004E6FB0
     /* 3E72BC 004E713C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3E72C0 004E7140 4C90090C */  jal        FindPlayerPed__Fi
     /* 3E72C4 004E7144 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 3E72C8 004E7148 5098060C */  jal        func_001A6140
+    /* 3E72C8 004E7148 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 3E72CC 004E714C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E72D0 004E7150 E400428C */  lw         $v0, 0xE4($v0)
     /* 3E72D4 004E7154 14004128 */  slti       $at, $v0, 0x14

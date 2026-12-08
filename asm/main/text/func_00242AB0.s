@@ -20,9 +20,9 @@ glabel func_00242AB0
     /* 142C4C 00242ACC 00000000 */   nop
     /* 142C50 00242AD0 54960A0C */  jal        func_002A5950
     /* 142C54 00242AD4 00000000 */   nop
-    /* 142C58 00242AD8 7100103C */  lui        $s0, %hi(D_007096D0)
+    /* 142C58 00242AD8 7100103C */  lui        $s0, %hi(Players__6CWorld)
     /* 142C5C 00242ADC 2D880000 */  daddu      $s1, $zero, $zero
-    /* 142C60 00242AE0 D0961026 */  addiu      $s0, $s0, %lo(D_007096D0)
+    /* 142C60 00242AE0 D0961026 */  addiu      $s0, $s0, %lo(Players__6CWorld)
     /* 142C64 00242AE4 00000000 */  nop
   .L00242AE8:
     /* 142C68 00242AE8 3494090C */  jal        func_002650D0

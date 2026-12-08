@@ -42,9 +42,9 @@ glabel func_001AA4A0
     /* AA694 001AA514 467D0046 */  mov.s      $f21, $f15
     /* AA698 001AA518 5402A2A7 */  sh         $v0, 0x254($sp)
     /* AA69C 001AA51C C0180400 */  sll        $v1, $a0, 3
-    /* AA6A0 001AA520 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* AA6A0 001AA520 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* AA6A4 001AA524 23186400 */  subu       $v1, $v1, $a0
-    /* AA6A8 001AA528 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* AA6A8 001AA528 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* AA6AC 001AA52C 00190300 */  sll        $v1, $v1, 4
     /* AA6B0 001AA530 23186400 */  subu       $v1, $v1, $a0
     /* AA6B4 001AA534 80180300 */  sll        $v1, $v1, 2

@@ -324,7 +324,7 @@ glabel Update__9CSetPieceFv
     /* 2AF9EC 003AF86C 00000000 */  nop
     /* 2AF9F0 003AF870 020D0246 */  mul.s      $f20, $f1, $f2
     /* 2AF9F4 003AF874 20008046 */  cvt.s.w    $f0, $f0
-    /* 2AF9F8 003AF878 988F090C */  jal        func_00263E60
+    /* 2AF9F8 003AF878 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2AF9FC 003AF87C 420D0046 */   mul.s     $f21, $f1, $f0
     /* 2AFA00 003AF880 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AFA04 003AF884 B001A427 */  addiu      $a0, $sp, 0x1B0
@@ -334,7 +334,7 @@ glabel Update__9CSetPieceFv
     /* 2AFA14 003AF894 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2AFA18 003AF898 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2AFA1C 003AF89C 41081446 */  sub.s      $f1, $f1, $f20
-    /* 2AFA20 003AF8A0 988F090C */  jal        func_00263E60
+    /* 2AFA20 003AF8A0 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2AFA24 003AF8A4 02050146 */   mul.s     $f20, $f0, $f1
     /* 2AFA28 003AF8A8 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AFA2C 003AF8AC C001A427 */  addiu      $a0, $sp, 0x1C0
@@ -451,7 +451,7 @@ glabel Update__9CSetPieceFv
     /* 2AFBDC 003AFA5C 00000000 */  nop
     /* 2AFBE0 003AFA60 020D0246 */  mul.s      $f20, $f1, $f2
     /* 2AFBE4 003AFA64 20008046 */  cvt.s.w    $f0, $f0
-    /* 2AFBE8 003AFA68 988F090C */  jal        func_00263E60
+    /* 2AFBE8 003AFA68 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2AFBEC 003AFA6C 420D0046 */   mul.s     $f21, $f1, $f0
     /* 2AFBF0 003AFA70 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AFBF4 003AFA74 8001A427 */  addiu      $a0, $sp, 0x180
@@ -461,7 +461,7 @@ glabel Update__9CSetPieceFv
     /* 2AFC04 003AFA84 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2AFC08 003AFA88 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2AFC0C 003AFA8C 41081446 */  sub.s      $f1, $f1, $f20
-    /* 2AFC10 003AFA90 988F090C */  jal        func_00263E60
+    /* 2AFC10 003AFA90 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2AFC14 003AFA94 02050146 */   mul.s     $f20, $f0, $f1
     /* 2AFC18 003AFA98 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AFC1C 003AFA9C 9001A427 */  addiu      $a0, $sp, 0x190
@@ -969,7 +969,7 @@ glabel Update__9CSetPieceFv
     /* 2B03B4 003B0234 00000000 */  nop
     /* 2B03B8 003B0238 020D0246 */  mul.s      $f20, $f1, $f2
     /* 2B03BC 003B023C 20008046 */  cvt.s.w    $f0, $f0
-    /* 2B03C0 003B0240 988F090C */  jal        func_00263E60
+    /* 2B03C0 003B0240 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B03C4 003B0244 420D0046 */   mul.s     $f21, $f1, $f0
     /* 2B03C8 003B0248 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B03CC 003B024C 0801A427 */  addiu      $a0, $sp, 0x108
@@ -979,7 +979,7 @@ glabel Update__9CSetPieceFv
     /* 2B03DC 003B025C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2B03E0 003B0260 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2B03E4 003B0264 41081446 */  sub.s      $f1, $f1, $f20
-    /* 2B03E8 003B0268 988F090C */  jal        func_00263E60
+    /* 2B03E8 003B0268 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B03EC 003B026C 02050146 */   mul.s     $f20, $f0, $f1
     /* 2B03F0 003B0270 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B03F4 003B0274 1801A427 */  addiu      $a0, $sp, 0x118
@@ -1076,7 +1076,7 @@ glabel Update__9CSetPieceFv
     /* 2B055C 003B03DC A0108046 */  cvt.s.w    $f2, $f2
     /* 2B0560 003B03E0 20008046 */  cvt.s.w    $f0, $f0
     /* 2B0564 003B03E4 020D0246 */  mul.s      $f20, $f1, $f2
-    /* 2B0568 003B03E8 988F090C */  jal        func_00263E60
+    /* 2B0568 003B03E8 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B056C 003B03EC 420D0046 */   mul.s     $f21, $f1, $f0
     /* 2B0570 003B03F0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B0574 003B03F4 D800A427 */  addiu      $a0, $sp, 0xD8
@@ -1086,7 +1086,7 @@ glabel Update__9CSetPieceFv
     /* 2B0584 003B0404 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2B0588 003B0408 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2B058C 003B040C 41081446 */  sub.s      $f1, $f1, $f20
-    /* 2B0590 003B0410 988F090C */  jal        func_00263E60
+    /* 2B0590 003B0410 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B0594 003B0414 02050146 */   mul.s     $f20, $f0, $f1
     /* 2B0598 003B0418 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B059C 003B041C E800A427 */  addiu      $a0, $sp, 0xE8
@@ -1203,7 +1203,7 @@ glabel Update__9CSetPieceFv
     /* 2B074C 003B05CC 00000000 */  nop
     /* 2B0750 003B05D0 020D0246 */  mul.s      $f20, $f1, $f2
     /* 2B0754 003B05D4 20008046 */  cvt.s.w    $f0, $f0
-    /* 2B0758 003B05D8 988F090C */  jal        func_00263E60
+    /* 2B0758 003B05D8 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B075C 003B05DC 420D0046 */   mul.s     $f21, $f1, $f0
     /* 2B0760 003B05E0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B0764 003B05E4 A800A427 */  addiu      $a0, $sp, 0xA8
@@ -1213,7 +1213,7 @@ glabel Update__9CSetPieceFv
     /* 2B0774 003B05F4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2B0778 003B05F8 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2B077C 003B05FC 41081446 */  sub.s      $f1, $f1, $f20
-    /* 2B0780 003B0600 988F090C */  jal        func_00263E60
+    /* 2B0780 003B0600 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B0784 003B0604 02050146 */   mul.s     $f20, $f0, $f1
     /* 2B0788 003B0608 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B078C 003B060C B800A427 */  addiu      $a0, $sp, 0xB8
@@ -1310,7 +1310,7 @@ glabel Update__9CSetPieceFv
     /* 2B08F4 003B0774 A0108046 */  cvt.s.w    $f2, $f2
     /* 2B08F8 003B0778 20008046 */  cvt.s.w    $f0, $f0
     /* 2B08FC 003B077C 020D0246 */  mul.s      $f20, $f1, $f2
-    /* 2B0900 003B0780 988F090C */  jal        func_00263E60
+    /* 2B0900 003B0780 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B0904 003B0784 420D0046 */   mul.s     $f21, $f1, $f0
     /* 2B0908 003B0788 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B090C 003B078C 7800A427 */  addiu      $a0, $sp, 0x78
@@ -1320,7 +1320,7 @@ glabel Update__9CSetPieceFv
     /* 2B091C 003B079C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2B0920 003B07A0 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2B0924 003B07A4 41081446 */  sub.s      $f1, $f1, $f20
-    /* 2B0928 003B07A8 988F090C */  jal        func_00263E60
+    /* 2B0928 003B07A8 988F090C */  jal        FindPlayerSpeed__Fi
     /* 2B092C 003B07AC 02050146 */   mul.s     $f20, $f0, $f1
     /* 2B0930 003B07B0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B0934 003B07B4 8800A427 */  addiu      $a0, $sp, 0x88

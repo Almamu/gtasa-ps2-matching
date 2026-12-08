@@ -136,7 +136,7 @@ glabel func_00400F90
     /* 3012EC 0040116C 04006526 */   addiu     $a1, $s3, 0x4
     /* 3012F0 00401170 30004524 */  addiu      $a1, $v0, 0x30
   .L00401174:
-    /* 3012F4 00401174 4813160C */  jal        func_00584D20
+    /* 3012F4 00401174 4813160C */  jal        ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector
     /* 3012F8 00401178 2D204002 */   daddu     $a0, $s2, $zero
     /* 3012FC 0040117C 58076382 */  lb         $v1, 0x758($s3)
     /* 301300 00401180 3C441100 */  dsll32     $t0, $s1, 16

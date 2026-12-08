@@ -180,7 +180,7 @@ glabel func_001DEDF0
     /* DF1C8 001DF048 2D280000 */  daddu      $a1, $zero, $zero
     /* DF1CC 001DF04C 4075070C */  jal        func_001DD500
     /* DF1D0 001DF050 46AB0046 */   mov.s     $f13, $f21
-    /* DF1D4 001DF054 D88F090C */  jal        func_00263F60
+    /* DF1D4 001DF054 D88F090C */  jal        FindPlayerEntity__Fi
     /* DF1D8 001DF058 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DF1DC 001DF05C 34044592 */  lbu        $a1, 0x434($s2)
     /* DF1E0 001DF060 01000330 */  andi       $v1, $zero, 0x1
@@ -271,7 +271,7 @@ glabel func_001DEDF0
     /* DF320 001DF1A0 340442A2 */  sb         $v0, 0x434($s2)
     /* DF324 001DF1A4 00000000 */  nop
   .L001DF1A8:
-    /* DF328 001DF1A8 D88F090C */  jal        func_00263F60
+    /* DF328 001DF1A8 D88F090C */  jal        FindPlayerEntity__Fi
     /* DF32C 001DF1AC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DF330 001DF1B0 2D204002 */  daddu      $a0, $s2, $zero
     /* DF334 001DF1B4 0081070C */  jal        func_001E0400

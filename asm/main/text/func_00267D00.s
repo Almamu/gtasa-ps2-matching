@@ -20,8 +20,8 @@ glabel func_00267D00
     /* 167E9C 00267D1C 69004010 */  beqz       $v0, .L00267EC4
     /* 167EA0 00267D20 00000000 */   nop
     /* 167EA4 00267D24 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 167EA8 00267D28 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 167EAC 00267D2C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 167EA8 00267D28 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 167EAC 00267D2C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 167EB0 00267D30 C0180400 */  sll        $v1, $a0, 3
     /* 167EB4 00267D34 23186400 */  subu       $v1, $v1, $a0
     /* 167EB8 00267D38 00190300 */  sll        $v1, $v1, 4
@@ -95,7 +95,7 @@ glabel func_00267D00
   .L00267E38:
     /* 167FB8 00267E38 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L00267E3C:
-    /* 167FBC 00267E3C 988F090C */  jal        func_00263E60
+    /* 167FBC 00267E3C 988F090C */  jal        FindPlayerSpeed__Fi
     /* 167FC0 00267E40 00000000 */   nop
     /* 167FC4 00267E44 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 167FC8 00267E48 040043C4 */  lwc1       $f3, 0x4($v0)

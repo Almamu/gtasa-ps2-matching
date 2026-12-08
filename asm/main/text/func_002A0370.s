@@ -11,9 +11,9 @@ nonmatching func_002A0370, 0x184
 
 glabel func_002A0370
     /* 1A04F0 002A0370 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 1A04F4 002A0374 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 1A04F4 002A0374 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 1A04F8 002A0378 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 1A04FC 002A037C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1A04FC 002A037C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1A0500 002A0380 1000B17F */  sq         $s1, 0x10($sp)
     /* 1A0504 002A0384 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A0508 002A0388 0000B07F */  sq         $s0, 0x0($sp)
@@ -35,7 +35,7 @@ glabel func_002A0370
     /* 1A0548 002A03C8 00608244 */  mtc1       $v0, $f12
     /* 1A054C 002A03CC A4230A0C */  jal        ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 1A0550 002A03D0 01000524 */   addiu     $a1, $zero, 0x1
-    /* 1A0554 002A03D4 C0880A0C */  jal        func_002A2300
+    /* 1A0554 002A03D4 C0880A0C */  jal        PassTime__10CGameLogicFUi
     /* 1A0558 002A03D8 D0020424 */   addiu     $a0, $zero, 0x2D0
     /* 1A055C 002A03DC 0000048E */  lw         $a0, 0x0($s0)
     /* 1A0560 002A03E0 1400828C */  lw         $v0, 0x14($a0)

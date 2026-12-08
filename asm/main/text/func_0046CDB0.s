@@ -11,9 +11,9 @@ nonmatching SetPursuit__25CTaskComplexPolicePursuitFP4CPed, 0x210
 
 glabel SetPursuit__25CTaskComplexPolicePursuitFP4CPed
     /* 36CF30 0046CDB0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 36CF34 0046CDB4 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 36CF34 0046CDB4 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 36CF38 0046CDB8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 36CF3C 0046CDBC D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 36CF3C 0046CDBC D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 36CF40 0046CDC0 2000B27F */  sq         $s2, 0x20($sp)
     /* 36CF44 0046CDC4 4000A327 */  addiu      $v1, $sp, 0x40
     /* 36CF48 0046CDC8 1000B17F */  sq         $s1, 0x10($sp)

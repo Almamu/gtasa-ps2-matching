@@ -53,8 +53,8 @@ glabel IncrementStat__6CStatsFUsf
     /* 1D2D20 002D2BA0 000040E4 */   swc1      $f0, 0x0($v0)
   .L002D2BA4:
     /* 1D2D24 002D2BA4 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 1D2D28 002D2BA8 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 1D2D2C 002D2BAC D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1D2D28 002D2BA8 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 1D2D2C 002D2BAC D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1D2D30 002D2BB0 4F010324 */  addiu      $v1, $zero, 0x14F
     /* 1D2D34 002D2BB4 C0280600 */  sll        $a1, $a2, 3
     /* 1D2D38 002D2BB8 2328A600 */  subu       $a1, $a1, $a2

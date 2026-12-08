@@ -789,7 +789,7 @@ glabel func_00150140
     /* 50E00 00150C80 06030046 */  mov.s      $f12, $f0
     /* 50E04 00150C84 00000000 */  nop
   .L00150C88:
-    /* 50E08 00150C88 04ED140C */  jal        func_0053B410
+    /* 50E08 00150C88 04ED140C */  jal        asinf
     /* 50E0C 00150C8C 00000000 */   nop
     /* 50E10 00150C90 07030046 */  neg.s      $f12, $f0
     /* 50E14 00150C94 203D040C */  jal        RotateY__7CMatrixFf
@@ -835,7 +835,7 @@ glabel func_00150140
     /* 50EA0 00150D20 06030046 */  mov.s      $f12, $f0
     /* 50EA4 00150D24 00000000 */  nop
   .L00150D28:
-    /* 50EA8 00150D28 04ED140C */  jal        func_0053B410
+    /* 50EA8 00150D28 04ED140C */  jal        asinf
     /* 50EAC 00150D2C 00000000 */   nop
     /* 50EB0 00150D30 06030046 */  mov.s      $f12, $f0
     /* 50EB4 00150D34 203D040C */  jal        RotateY__7CMatrixFf

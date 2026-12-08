@@ -26,7 +26,7 @@ glabel func_00233780
     /* 133934 002337B4 401D0B0C */  jal        func_002C7500
     /* 133938 002337B8 00000000 */   nop
     /* 13393C 002337BC 2D200000 */  daddu      $a0, $zero, $zero
-    /* 133940 002337C0 4C11090C */  jal        func_00244530
+    /* 133940 002337C0 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 133944 002337C4 01000524 */   addiu     $a1, $zero, 0x1
     /* 133948 002337C8 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 13394C 002337CC 00000000 */   nop

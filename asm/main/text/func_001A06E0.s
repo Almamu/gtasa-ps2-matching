@@ -24,9 +24,9 @@ glabel func_001A06E0
     /* A088C 001A070C 2D282002 */   daddu     $a1, $s1, $zero
     /* A0890 001A0710 C0181100 */  sll        $v1, $s1, 3
   .L001A0714:
-    /* A0894 001A0714 7100043C */  lui        $a0, %hi(D_007096D0)
+    /* A0894 001A0714 7100043C */  lui        $a0, %hi(Players__6CWorld)
     /* A0898 001A0718 23287100 */  subu       $a1, $v1, $s1
-    /* A089C 001A071C D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
+    /* A089C 001A071C D0968424 */  addiu      $a0, $a0, %lo(Players__6CWorld)
     /* A08A0 001A0720 00290500 */  sll        $a1, $a1, 4
     /* A08A4 001A0724 01000324 */  addiu      $v1, $zero, 0x1
     /* A08A8 001A0728 2328B100 */  subu       $a1, $a1, $s1
@@ -80,8 +80,8 @@ glabel func_001A06E0
   .L001A07D8:
     /* A0958 001A07D8 100020AE */  sw         $zero, 0x10($s1)
   .L001A07DC:
-    /* A095C 001A07DC 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* A0960 001A07E0 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* A095C 001A07DC 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* A0960 001A07E0 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* A0964 001A07E4 21885000 */  addu       $s1, $v0, $s0
     /* A0968 001A07E8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* A096C 001A07EC 0000248E */   lw        $a0, 0x0($s1)

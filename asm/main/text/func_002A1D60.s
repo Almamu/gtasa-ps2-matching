@@ -10,8 +10,8 @@
 nonmatching IsCoopGameGoingOn__10CGameLogicFv, 0x24
 
 glabel IsCoopGameGoingOn__10CGameLogicFv
-    /* 1A1EE0 002A1D60 7100013C */  lui        $at, %hi(D_007096D0)
-    /* 1A1EE4 002A1D64 D096228C */  lw         $v0, %lo(D_007096D0)($at)
+    /* 1A1EE0 002A1D60 7100013C */  lui        $at, %hi(Players__6CWorld)
+    /* 1A1EE4 002A1D64 D096228C */  lw         $v0, %lo(Players__6CWorld)($at)
     /* 1A1EE8 002A1D68 2B100200 */  sltu       $v0, $zero, $v0
     /* 1A1EEC 002A1D6C 03004010 */  beqz       $v0, .L002A1D7C
     /* 1A1EF0 002A1D70 7100013C */   lui       $at, %hi(D_0070988C)

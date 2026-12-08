@@ -29,7 +29,7 @@ glabel func_0013D810
     /* 3D9D0 0013D850 6804938C */  lw         $s3, 0x468($a0)
     /* 3D9D4 0013D854 25016012 */  beqz       $s3, .L0013DCEC
     /* 3D9D8 0013D858 C000A0A3 */   sb        $zero, 0xC0($sp)
-    /* 3D9DC 0013D85C 5098060C */  jal        func_001A6140
+    /* 3D9DC 0013D85C 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
     /* 3D9E0 0013D860 2D206002 */   daddu     $a0, $s3, $zero
     /* 3D9E4 0013D864 21014010 */  beqz       $v0, .L0013DCEC
     /* 3D9E8 0013D868 00000000 */   nop

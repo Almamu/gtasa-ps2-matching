@@ -60,9 +60,9 @@ glabel func_0059BF00
     /* 49C130 0059BFB0 F4DD070C */  jal        func_001F77D0
     /* 49C134 0059BFB4 01000524 */   addiu     $a1, $zero, 0x1
     /* 49C138 0059BFB8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49C13C 0059BFBC 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 49C13C 0059BFBC 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 49C140 0059BFC0 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 49C144 0059BFC4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 49C144 0059BFC4 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 49C148 0059BFC8 C0180400 */  sll        $v1, $a0, 3
     /* 49C14C 0059BFCC 23186400 */  subu       $v1, $v1, $a0
     /* 49C150 0059BFD0 00190300 */  sll        $v1, $v1, 4
@@ -343,9 +343,9 @@ glabel func_0059BF00
     /* 49C538 0059C3B8 F4DD070C */  jal        func_001F77D0
     /* 49C53C 0059C3BC 02000524 */   addiu     $a1, $zero, 0x2
     /* 49C540 0059C3C0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49C544 0059C3C4 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 49C544 0059C3C4 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 49C548 0059C3C8 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 49C54C 0059C3CC D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 49C54C 0059C3CC D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 49C550 0059C3D0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 49C554 0059C3D4 C0180400 */  sll        $v1, $a0, 3
     /* 49C558 0059C3D8 B4E0268C */  lw         $a2, %lo(D_006FE0B4)($at)
@@ -378,9 +378,9 @@ glabel func_0059BF00
     /* 49C5B8 0059C438 F4DD070C */  jal        func_001F77D0
     /* 49C5BC 0059C43C 01000524 */   addiu     $a1, $zero, 0x1
     /* 49C5C0 0059C440 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49C5C4 0059C444 7100033C */  lui        $v1, %hi(D_007096D0)
+    /* 49C5C4 0059C444 7100033C */  lui        $v1, %hi(Players__6CWorld)
     /* 49C5C8 0059C448 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
-    /* 49C5CC 0059C44C D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 49C5CC 0059C44C D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 49C5D0 0059C450 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 49C5D4 0059C454 2D100000 */  daddu      $v0, $zero, $zero
     /* 49C5D8 0059C458 C0200500 */  sll        $a0, $a1, 3

@@ -347,7 +347,7 @@ glabel func_00893440
     /* 5F78 008938F8 544E220C */  jal        func_00893950
     /* 5F7C 008938FC 2D284002 */   daddu     $a1, $s2, $zero
   .L00893900:
-    /* 5F80 00893900 CC1B0F0C */  jal        func_003C6F30
+    /* 5F80 00893900 CC1B0F0C */  jal        DoGameSpecificStuffBeforeSave__19CGenericGameStorageFv
     /* 5F84 00893904 00000000 */   nop
     /* 5F88 00893908 8036220C */  jal        func_0088DA00
     /* 5F8C 0089390C 00000000 */   nop

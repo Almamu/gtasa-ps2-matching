@@ -751,7 +751,7 @@ glabel func_001497B0
     /* 4A42C 0014A2AC 6804058E */  lw         $a1, 0x468($s0)
     /* 4A430 0014A2B0 8001A427 */  addiu      $a0, $sp, 0x180
     /* 4A434 0014A2B4 6801A627 */  addiu      $a2, $sp, 0x168
-    /* 4A438 0014A2B8 A0860F0C */  jal        func_003E1A80
+    /* 4A438 0014A2B8 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 4A43C 0014A2BC 01000724 */   addiu     $a3, $zero, 0x1
     /* 4A440 0014A2C0 05000010 */  b          .L0014A2D8
     /* 4A444 0014A2C4 00000000 */   nop
@@ -768,7 +768,7 @@ glabel func_001497B0
     /* 4A468 0014A2E8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4A46C 0014A2EC 68004424 */   addiu     $a0, $v0, 0x68
     /* 4A470 0014A2F0 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 4A474 0014A2F4 C4890F0C */  jal        func_003E2710
+    /* 4A474 0014A2F4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 4A478 0014A2F8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A47C 0014A2FC 8001A427 */  addiu      $a0, $sp, 0x180
     /* 4A480 0014A300 8C860F0C */  jal        func_003E1A30
@@ -925,7 +925,7 @@ glabel func_001497B0
     /* 4A6C4 0014A544 21105000 */  addu       $v0, $v0, $s0
     /* 4A6C8 0014A548 B800A627 */  addiu      $a2, $sp, 0xB8
     /* 4A6CC 0014A54C 6C04458C */  lw         $a1, 0x46C($v0)
-    /* 4A6D0 0014A550 A0860F0C */  jal        func_003E1A80
+    /* 4A6D0 0014A550 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 4A6D4 0014A554 01000724 */   addiu     $a3, $zero, 0x1
     /* 4A6D8 0014A558 05000010 */  b          .L0014A570
     /* 4A6DC 0014A55C 00000000 */   nop
@@ -944,7 +944,7 @@ glabel func_001497B0
     /* 4A708 0014A588 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4A70C 0014A58C 68004424 */   addiu     $a0, $v0, 0x68
     /* 4A710 0014A590 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 4A714 0014A594 C4890F0C */  jal        func_003E2710
+    /* 4A714 0014A594 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 4A718 0014A598 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A71C 0014A59C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 4A720 0014A5A0 8C860F0C */  jal        func_003E1A30

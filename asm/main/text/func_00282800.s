@@ -471,7 +471,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183030 00282EB0 C802A0AF */  sw         $zero, 0x2C8($sp)
     /* 183034 00282EB4 CC02A0AF */  sw         $zero, 0x2CC($sp)
     /* 183038 00282EB8 D002A0AF */  sw         $zero, 0x2D0($sp)
-    /* 18303C 00282EBC 24A9050C */  jal        func_0016A490
+    /* 18303C 00282EBC 24A9050C */  jal        InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 183040 00282EC0 02031746 */   mul.s     $f12, $f0, $f23
     /* 183044 00282EC4 1200C012 */  beqz       $s6, .L00282F10
     /* 183048 00282EC8 00000000 */   nop
@@ -801,7 +801,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 18352C 002833AC 7001A427 */   addiu     $a0, $sp, 0x170
     /* 183530 002833B0 2D280002 */  daddu      $a1, $s0, $zero
     /* 183534 002833B4 5801A627 */  addiu      $a2, $sp, 0x158
-    /* 183538 002833B8 A0860F0C */  jal        func_003E1A80
+    /* 183538 002833B8 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 18353C 002833BC 01000724 */   addiu     $a3, $zero, 0x1
     /* 183540 002833C0 05000010 */  b          .L002833D8
     /* 183544 002833C4 00000000 */   nop
@@ -817,7 +817,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183564 002833E4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 183568 002833E8 68004424 */   addiu     $a0, $v0, 0x68
     /* 18356C 002833EC 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 183570 002833F0 C4890F0C */  jal        func_003E2710
+    /* 183570 002833F0 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 183574 002833F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183578 002833F8 7001A427 */  addiu      $a0, $sp, 0x170
     /* 18357C 002833FC 8C860F0C */  jal        func_003E1A30
@@ -936,7 +936,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183728 002835A8 0001A427 */   addiu     $a0, $sp, 0x100
     /* 18372C 002835AC 2D280002 */  daddu      $a1, $s0, $zero
     /* 183730 002835B0 E800A627 */  addiu      $a2, $sp, 0xE8
-    /* 183734 002835B4 A0860F0C */  jal        func_003E1A80
+    /* 183734 002835B4 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 183738 002835B8 01000724 */   addiu     $a3, $zero, 0x1
     /* 18373C 002835BC 06000010 */  b          .L002835D8
     /* 183740 002835C0 00000000 */   nop
@@ -953,7 +953,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183764 002835E4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 183768 002835E8 68004424 */   addiu     $a0, $v0, 0x68
     /* 18376C 002835EC B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 183770 002835F0 C4890F0C */  jal        func_003E2710
+    /* 183770 002835F0 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 183774 002835F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183778 002835F8 0001A427 */  addiu      $a0, $sp, 0x100
     /* 18377C 002835FC 8C860F0C */  jal        func_003E1A30

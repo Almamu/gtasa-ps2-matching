@@ -11,9 +11,9 @@ nonmatching func_00294B60, 0x160
 
 glabel func_00294B60
     /* 194CE0 00294B60 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 194CE4 00294B64 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 194CE4 00294B64 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 194CE8 00294B68 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 194CEC 00294B6C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 194CEC 00294B6C D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 194CF0 00294B70 0000B07F */  sq         $s0, 0x0($sp)
     /* 194CF4 00294B74 2D808000 */  daddu      $s0, $a0, $zero
     /* 194CF8 00294B78 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
@@ -63,7 +63,7 @@ glabel func_00294B60
     /* 194D94 00294C14 2800A0E7 */   swc1      $f0, 0x28($sp)
   .L00294C18:
     /* 194D98 00294C18 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 194D9C 00294C1C 04510A0C */  jal        func_00294410
+    /* 194D9C 00294C1C 04510A0C */  jal        FindSmallestZoneForPosition__9CTheZonesFPC7CVectorUc
     /* 194DA0 00294C20 2D280000 */   daddu     $a1, $zero, $zero
     /* 194DA4 00294C24 04004014 */  bnez       $v0, .L00294C38
     /* 194DA8 00294C28 00000000 */   nop

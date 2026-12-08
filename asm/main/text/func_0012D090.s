@@ -330,7 +330,7 @@ glabel Update__11CBulletInfoFv
     /* 2D6BC 0012D53C 0400458E */  lw         $a1, 0x4($s2)
     /* 2D6C0 0012D540 0000468E */  lw         $a2, 0x0($s2)
     /* 2D6C4 0012D544 00008244 */  mtc1       $v0, $f0
-    /* 2D6C8 0012D548 24A9050C */  jal        func_0016A490
+    /* 2D6C8 0012D548 24A9050C */  jal        InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 2D6CC 0012D54C 20038046 */   cvt.s.w   $f12, $f0
     /* 2D6D0 0012D550 0000438E */  lw         $v1, 0x0($s2)
     /* 2D6D4 0012D554 25000224 */  addiu      $v0, $zero, 0x25
@@ -1035,7 +1035,7 @@ glabel Update__11CBulletInfoFv
     /* 2E100 0012DF80 34080046 */  c.lt.s     $f1, $f0
     /* 2E104 0012DF84 14000045 */  bc1f       .L0012DFD8
     /* 2E108 0012DF88 070B0046 */   neg.s     $f12, $f1
-    /* 2E10C 0012DF8C 04ED140C */  jal        func_0053B410
+    /* 2E10C 0012DF8C 04ED140C */  jal        asinf
     /* 2E110 0012DF90 00000000 */   nop
     /* 2E114 0012DF94 3443033C */  lui        $v1, (0x43340000 >> 16)
     /* 2E118 0012DF98 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -1052,7 +1052,7 @@ glabel Update__11CBulletInfoFv
     /* 2E144 0012DFC4 03030146 */  div.s      $f12, $f0, $f1
     /* 2E148 0012DFC8 00000000 */  nop
     /* 2E14C 0012DFCC 00000000 */  nop
-    /* 2E150 0012DFD0 AC03160C */  jal        func_00580EB0
+    /* 2E150 0012DFD0 AC03160C */  jal        ReportBulletHit__12CAudioEngineFP7CEntityUcR7CVectorf
     /* 2E154 0012DFD4 00000000 */   nop
   .L0012DFD8:
     /* 2E158 0012DFD8 5C01A48F */  lw         $a0, 0x15C($sp)

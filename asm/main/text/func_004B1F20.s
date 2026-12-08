@@ -17,9 +17,9 @@ glabel func_004B1F20
     /* 3B20B0 004B1F30 2D888000 */  daddu      $s1, $a0, $zero
     /* 3B20B4 004B1F34 0C002012 */  beqz       $s1, .L004B1F68
     /* 3B20B8 004B1F38 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3B20BC 004B1F3C 6600023C */  lui        $v0, %hi(D_00662240)
+    /* 3B20BC 004B1F3C 6600023C */  lui        $v0, %hi(__vt__21CTaskInteriorBeInShop)
     /* 3B20C0 004B1F40 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B20C4 004B1F44 40224224 */  addiu      $v0, $v0, %lo(D_00662240)
+    /* 3B20C4 004B1F44 40224224 */  addiu      $v0, $v0, %lo(__vt__21CTaskInteriorBeInShop)
     /* 3B20C8 004B1F48 2058110C */  jal        __dt__18CTaskComplexWanderFv
     /* 3B20CC 004B1F4C 000022AE */   sw        $v0, 0x0($s1)
     /* 3B20D0 004B1F50 3C141000 */  dsll32     $v0, $s0, 16

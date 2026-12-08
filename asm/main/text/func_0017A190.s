@@ -370,7 +370,7 @@ glabel func_0017A190
     /* 7A804 0017A684 2D480000 */  daddu      $t1, $zero, $zero
     /* 7A808 0017A688 6800A0AF */  sw         $zero, 0x68($sp)
     /* 7A80C 0017A68C 6C00A0AF */  sw         $zero, 0x6C($sp)
-    /* 7A810 0017A690 B08E0A0C */  jal        func_002A3AC0
+    /* 7A810 0017A690 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 7A814 0017A694 7000A0AF */   sw        $zero, 0x70($sp)
   .L0017A698:
     /* 7A818 0017A698 5000BFDF */  ld         $ra, 0x50($sp)

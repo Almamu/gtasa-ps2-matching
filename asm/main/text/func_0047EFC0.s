@@ -512,12 +512,12 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F8B0 0047F730 E003A427 */   addiu     $a0, $sp, 0x3E0
     /* 37F8B4 0047F734 2D288002 */  daddu      $a1, $s4, $zero
     /* 37F8B8 0047F738 C803A627 */  addiu      $a2, $sp, 0x3C8
-    /* 37F8BC 0047F73C A0860F0C */  jal        func_003E1A80
+    /* 37F8BC 0047F73C A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 37F8C0 0047F740 01000724 */   addiu     $a3, $zero, 0x1
     /* 37F8C4 0047F744 00000000 */  nop
   .L0047F748:
     /* 37F8C8 0047F748 9003A427 */  addiu      $a0, $sp, 0x390
-    /* 37F8CC 0047F74C C4890F0C */  jal        func_003E2710
+    /* 37F8CC 0047F74C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 37F8D0 0047F750 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37F8D4 0047F754 E003A427 */  addiu      $a0, $sp, 0x3E0
     /* 37F8D8 0047F758 8C860F0C */  jal        func_003E1A30
@@ -588,12 +588,12 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F9D0 0047F850 3003A427 */   addiu     $a0, $sp, 0x330
     /* 37F9D4 0047F854 2D288002 */  daddu      $a1, $s4, $zero
     /* 37F9D8 0047F858 1803A627 */  addiu      $a2, $sp, 0x318
-    /* 37F9DC 0047F85C A0860F0C */  jal        func_003E1A80
+    /* 37F9DC 0047F85C A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 37F9E0 0047F860 01000724 */   addiu     $a3, $zero, 0x1
     /* 37F9E4 0047F864 00000000 */  nop
   .L0047F868:
     /* 37F9E8 0047F868 E002A427 */  addiu      $a0, $sp, 0x2E0
-    /* 37F9EC 0047F86C C4890F0C */  jal        func_003E2710
+    /* 37F9EC 0047F86C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 37F9F0 0047F870 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37F9F4 0047F874 3003A427 */  addiu      $a0, $sp, 0x330
     /* 37F9F8 0047F878 8C860F0C */  jal        func_003E1A30

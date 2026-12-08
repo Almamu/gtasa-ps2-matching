@@ -68,8 +68,8 @@ glabel func_00214E80
     /* 1150DC 00214F5C 58098526 */   addiu     $a1, $s4, 0x958
   .L00214F60:
     /* 1150E0 00214F60 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 1150E4 00214F64 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 1150E8 00214F68 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1150E4 00214F64 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 1150E8 00214F68 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1150EC 00214F6C C0180400 */  sll        $v1, $a0, 3
     /* 1150F0 00214F70 23186400 */  subu       $v1, $v1, $a0
     /* 1150F4 00214F74 00190300 */  sll        $v1, $v1, 4
@@ -3118,8 +3118,8 @@ glabel func_00214E80
     /* 117BF8 00217A78 00000000 */   nop
   .L00217A7C:
     /* 117BFC 00217A7C 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 117C00 00217A80 7100033C */  lui        $v1, %hi(D_007096D0)
-    /* 117C04 00217A84 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 117C00 00217A80 7100033C */  lui        $v1, %hi(Players__6CWorld)
+    /* 117C04 00217A84 D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 117C08 00217A88 18000224 */  addiu      $v0, $zero, 0x18
     /* 117C0C 00217A8C C0200500 */  sll        $a0, $a1, 3
     /* 117C10 00217A90 23208500 */  subu       $a0, $a0, $a1
@@ -3443,8 +3443,8 @@ glabel func_00214E80
   .L00217F34:
     /* 1180B4 00217F34 2D004010 */  beqz       $v0, .L00217FEC
     /* 1180B8 00217F38 00000000 */   nop
-    /* 1180BC 00217F3C 7100013C */  lui        $at, %hi(D_007096D0)
-    /* 1180C0 00217F40 D096258C */  lw         $a1, %lo(D_007096D0)($at)
+    /* 1180BC 00217F3C 7100013C */  lui        $at, %hi(Players__6CWorld)
+    /* 1180C0 00217F40 D096258C */  lw         $a1, %lo(Players__6CWorld)($at)
     /* 1180C4 00217F44 2900A010 */  beqz       $a1, .L00217FEC
     /* 1180C8 00217F48 00000000 */   nop
     /* 1180CC 00217F4C 7100013C */  lui        $at, %hi(D_0070988C)
@@ -3492,8 +3492,8 @@ glabel func_00214E80
     /* 118168 00217FE8 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
   .L00217FEC:
     /* 11816C 00217FEC 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 118170 00217FF0 7100043C */  lui        $a0, %hi(D_007096D0)
-    /* 118174 00217FF4 D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
+    /* 118170 00217FF0 7100043C */  lui        $a0, %hi(Players__6CWorld)
+    /* 118174 00217FF4 D0968424 */  addiu      $a0, $a0, %lo(Players__6CWorld)
     /* 118178 00217FF8 3F000324 */  addiu      $v1, $zero, 0x3F
     /* 11817C 00217FFC 2D100000 */  daddu      $v0, $zero, $zero
     /* 118180 00218000 C0280600 */  sll        $a1, $a2, 3
@@ -3565,8 +3565,8 @@ glabel func_00214E80
     /* 118270 002180F0 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
   .L002180F4:
     /* 118274 002180F4 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 118278 002180F8 7100033C */  lui        $v1, %hi(D_007096D0)
-    /* 11827C 002180FC D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
+    /* 118278 002180F8 7100033C */  lui        $v1, %hi(Players__6CWorld)
+    /* 11827C 002180FC D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 118280 00218100 37000224 */  addiu      $v0, $zero, 0x37
     /* 118284 00218104 C0200500 */  sll        $a0, $a1, 3
     /* 118288 00218108 23208500 */  subu       $a0, $a0, $a1
@@ -5914,7 +5914,7 @@ glabel func_00214E80
     /* 11A4F0 0021A370 02000324 */  addiu      $v1, $zero, 0x2
     /* 11A4F4 0021A374 06008314 */  bne        $a0, $v1, .L0021A390
     /* 11A4F8 0021A378 00000000 */   nop
-    /* 11A4FC 0021A37C 4C80080C */  jal        func_00220130
+    /* 11A4FC 0021A37C 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 11A500 0021A380 2D208002 */   daddu     $a0, $s4, $zero
     /* 11A504 0021A384 2D208002 */  daddu      $a0, $s4, $zero
     /* 11A508 0021A388 1081080C */  jal        SetCameraDirectlyBehindForFollowPed_CamOnAString__7CCameraFv

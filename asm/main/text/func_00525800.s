@@ -1409,9 +1409,9 @@ glabel func_00525800
     /* 426D90 00526C10 F4DD070C */  jal        func_001F77D0
     /* 426D94 00526C14 01000524 */   addiu     $a1, $zero, 0x1
     /* 426D98 00526C18 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 426D9C 00526C1C 7100023C */  lui        $v0, %hi(D_007096D0)
+    /* 426D9C 00526C1C 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 426DA0 00526C20 B0E0268C */  lw         $a2, %lo(D_006FE0B0)($at)
-    /* 426DA4 00526C24 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 426DA4 00526C24 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 426DA8 00526C28 2D204002 */  daddu      $a0, $s2, $zero
     /* 426DAC 00526C2C 01000524 */  addiu      $a1, $zero, 0x1
     /* 426DB0 00526C30 C0180600 */  sll        $v1, $a2, 3

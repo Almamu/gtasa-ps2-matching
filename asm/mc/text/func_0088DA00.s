@@ -119,8 +119,8 @@ glabel func_0088DA00
     /* 1EC 0088DB6C 00000000 */   nop
   jlabel .L0088DB70
     /* 1F0 0088DB70 84098493 */  lbu        $a0, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1F4 0088DB74 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 1F8 0088DB78 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 1F4 0088DB74 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 1F8 0088DB78 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 1FC 0088DB7C C0180400 */  sll        $v1, $a0, 3
     /* 200 0088DB80 23186400 */  subu       $v1, $v1, $a0
     /* 204 0088DB84 00190300 */  sll        $v1, $v1, 4

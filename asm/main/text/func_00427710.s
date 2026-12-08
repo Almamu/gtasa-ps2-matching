@@ -1269,8 +1269,8 @@ glabel func_00427710
     /* 328AB0 00428930 0C005014 */  bne        $v0, $s0, .L00428964
     /* 328AB4 00428934 00000000 */   nop
     /* 328AB8 00428938 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* 328ABC 0042893C 7100023C */  lui        $v0, %hi(D_007096D0)
-    /* 328AC0 00428940 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
+    /* 328ABC 0042893C 7100023C */  lui        $v0, %hi(Players__6CWorld)
+    /* 328AC0 00428940 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 328AC4 00428944 2D280000 */  daddu      $a1, $zero, $zero
     /* 328AC8 00428948 C0180400 */  sll        $v1, $a0, 3
     /* 328ACC 0042894C 23186400 */  subu       $v1, $v1, $a0

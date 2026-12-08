@@ -267,9 +267,11 @@ main:
   - LoadShop__9CShoppingFPCc
   - RemoveLoadedPrices__9CShoppingFv
   - RemovePriceModifier__9CShoppingFUi
+  - RestoreClothesState__9CShoppingFv
   - RestoreVehicleMods__9CShoppingFv
   - SetPlayerHasBought__9CShoppingFUi
   - ShutdownForRestart__9CShoppingFv
+  - StoreClothesState__9CShoppingFv
   - StoreVehicleMods__9CShoppingFv
   - UpdateStats__9CShoppingFib
   constants:
@@ -305,8 +307,10 @@ main:
     '@5473': 0x00668528
     '@5474': 0x00668530
     '@5475': 0x00668538
+    gClothesHaveBeenStored: 0x0066C6CC
     gComponentDamageState: 0x0085BB90
     gPriceMultipliers: 0x00626B80
+    gStoredClothesState: 0x0085BAF0
     gStoredVehicleMods: 0x0085BB70
 - src: src/Game/Control/tag.cpp
   matched:
@@ -909,6 +913,7 @@ main:
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
   - AbortBecauseOfOtherDuck__15CTaskSimpleDuckFP4CPed
+  - ChoosePutDownHeight__21CTaskSimpleHoldEntityFP4CPed
   - CreateFirstSubTask__18CTaskComplexFacialFP4CPed
   - FinishAnimShakeFistCB__20CTaskSimpleShakeFistFP21CAnimBlendAssociationPv
   - ForceStopMove__15CTaskSimpleDuckFv
@@ -937,6 +942,7 @@ main:
   - __ct__23CTaskSimplePickUpEntityFP7CEntityPC7CVectorUcUcP10CAnimBlockP19CAnimBlendHierarchyif
   - __ct__24CTaskSimplePutDownEntityFP7CEntityPC7CVectorUcUc11AnimationId12AssocGroupIdf
   - __ct__24CTaskSimplePutDownEntityFP7CEntityPC7CVectorUcUcP10CAnimBlockP19CAnimBlendHierarchyif
+  - __ct__24CTaskSimplePutDownEntityFv
   - __ct__26CTaskComplexGoPickUpEntityFP7CEntity12AssocGroupId
   - __ct__35CTaskSimpleAffectSecondaryBehaviourFbiP5CTask
   - __dt__20CTaskSimpleShakeFistFv
@@ -944,6 +950,13 @@ main:
   - __dt__35CTaskSimpleAffectSecondaryBehaviourFv
   constants:
     '@11684': 0x00651420
+    '@13060': 0x006637AC
+    '@13062': 0x00663758
+    '@13063': 0x006638FC
+    '@13064': 0x00663900
+  shared:
+    '@13061': 0x00663798
+    '@13065': 0x00663360
 - src: src/Game/Vehicles/Bmx.cpp
   matched:
   - FindWheelWidth__4CBmxFb
@@ -1397,11 +1410,18 @@ main:
   - IsPickUpPickedUp__8CPickupsFi
   - ModelForWeapon__8CPickupsF11eWeaponType
   - PassTime__8CPickupsFUi
+  - PedCanPickUpPickUp__4CPedFv
+  - PickedUpHorseShoe__8CPickupsFv
+  - PickedUpOyster__8CPickupsFv
   - ReInit__8CPickupsFv
   - RemovePickUp__8CPickupsFi
   - Remove__7CPickupFv
   - UpdateMoneyPerDay__8CPickupsFiUs
   constants:
+    '@15142': 0x00667428
+    '@15143': 0x00667430
+    '@15155': 0x00667438
+    '@15156': 0x00667440
     '@15206': 0x00667448
     '@15207': 0x00667450
     '@15216': 0x00667458
@@ -1561,6 +1581,9 @@ main:
   - FindObjectsIntersectingCube__6CWorldFRC7CVectorRC7CVectorPssPP7CEntitybbbbb
   - FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
   - FindObjectsOfTypeInRange__6CWorldFUiRC7CVectorfbPssPP7CEntitybbbbb
+  - FindPlayerSlotWithPedPointer__6CWorldFPv
+  - FindPlayerSlotWithRemoteVehiclePointer__6CWorldFPv
+  - FindPlayerSlotWithVehiclePointer__6CWorldFP7CEntity
   - GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
   - GetIsLineOfSightSectorClear__6CWorldFR7CSectorR13CRepeatSectorRC8CColLinebbbbbbb
   - GetIsLineOfSightSectorListClear__6CWorldFR8CPtrListRC8CColLinebb
@@ -1588,6 +1611,7 @@ main:
   - __dt__7CSectorFv
 - src: src/Game/Core/localisation.cpp
   matched:
+  - Blood__13CLocalisationFv
   - GermanGame__13CLocalisationFv
   - SetFrenchGame__13CLocalisationFv
   - ShootLimbs__13CLocalisationFv
@@ -1683,7 +1707,9 @@ main:
   - AffectsPed__25CEventPotentialGetRunOverCFP4CPed
   - AffectsPed__30CEventPotentialWalkIntoVehicleCFP4CPed
   - BaseEventTakesPriorityOverBaseEvent__16CEventGroupEventCFRC16CEventGroupEvent
+  - CalcSoundLevelIncrement__6CEventFff
   - CloneScriptTask__19CEventScriptCommandCFv
+  - ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
   - DoInformVehicleOccupants__12CEventDamageCFP4CPed
   - From__12CEventDamageFRC12CEventDamage
   - From__18CEventKnockOffBikeFRC18CEventKnockOffBike
@@ -1758,6 +1784,8 @@ main:
     '@16110': 0x00624D80
     '@16111': 0x00624DA0
     '@17088': 0x00663818
+  shared:
+    '@15314': 0x00663988
 - src: src/Game/EventHandler/EventHandler.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2034,7 +2062,13 @@ main:
   - ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
   - ComputeMoveDirToAvoidEntity__20CPedGeometryAnalyserFRC4CPedR7CEntityR7CVector
   - ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC7CVector
+  - ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector
   - GetIsLineOfSightClear__20CPedGeometryAnalyserFRC7CVectorRC7CVectorR7CEntity
+  constants:
+    '@7590': 0x00663620
+    '@7591': 0x0066361C
+  shared:
+    '@7592': 0x00663498
 - src: src/Game/Peds/PedGroup.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2160,6 +2194,7 @@ main:
   - AddMember__15CLoadedCarGroupFi
   - ArePedStatsCompatible__11CPopulationFii
   - ChooseCivilianCoupleOccupations__11CPopulationFRiRi
+  - ChoosePolicePedOccupation__11CPopulationFv
   - FindCarMultiplierMotorway__11CPopulationFv
   - FindPedMultiplierMotorway__11CPopulationFv
   - FindSpecificDriverModelForCar_ToUse__11CPopulationFi
@@ -2552,6 +2587,7 @@ main:
   - MakeAbortable__36CTaskComplexGoToCarDoorAndStandStillFP4CPediPC6CEvent
   - PrepareVehicleForPedExit__31CTaskComplexCarSlowBeDraggedOutFP4CPed
   - ProcessPed__19CTaskSimpleCarAlignFP4CPed
+  - ProcessPed__21CTaskSimpleCarJumpOutFP4CPed
   - ProcessPed__21CTaskSimplePickUpBikeFP4CPed
   - ProcessPed__25CTaskSimpleCarForcePedOutFP4CPed
   - ProcessPed__28CTaskSimpleCarWaitToSlowDownFP4CPed
@@ -2564,6 +2600,7 @@ main:
   - SetPedPosition__20CTaskSimpleCarGetOutFP4CPed
   - SetPedPosition__21CTaskSimpleBikeJackedFP4CPed
   - SetPedPosition__21CTaskSimpleCarFallOutFP4CPed
+  - SetPedPosition__21CTaskSimpleCarShuffleFP4CPed
   - SetPedPosition__28CTaskSimpleCarWaitToSlowDownFP4CPed
   - SetPedPosition__33CTaskSimpleCarOpenDoorFromOutsideFP4CPed
   - SetPedPosition__37CTaskSimpleCarWaitForDoorNotToBeInUseFP4CPed
@@ -2599,6 +2636,15 @@ main:
   constants:
     '@15704': 0x006636BC
     '@16132': 0x006636C0
+    '@18260': 0x00663700
+    '@18261': 0x00663298
+    '@18262': 0x00663704
+    '@18265': 0x006636F8
+  shared:
+    '@16915': 0x00663508
+    '@18263': 0x0066353C
+    '@18264': 0x006634A4
+    '@18266': 0x006632C0
 - src: src/Game/Task/TaskCarUtils.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -2825,6 +2871,7 @@ main:
   - StartRandomLoopAnim__22CTaskInteriorSitAtDeskFP4CPedf
   - StartRandomOneOffAnim__22CTaskInteriorSitAtDeskFP4CPed
   - __ct__20CTaskInteriorUseInfoFP14InteriorInfo_tP10Interior_ciUc
+  - __ct__21CTaskInteriorBeInShopFP15InteriorGroup_c
   - __ct__21CTaskInteriorGoToInfoFP14InteriorInfo_tP10Interior_cUc
   - __ct__21CTaskInteriorLieInBedFiP14InteriorInfo_tUcUc
   - __ct__22CTaskInteriorBeInHouseFP15InteriorGroup_c
@@ -2835,9 +2882,12 @@ main:
   - __dt__23CTaskInteriorShopKeeperFv
   constants:
     '@10498': 0x00625F20
+  shared:
+    '@10387': 0x00663CB0
 - src: src/Game/Task/TaskJumpFall.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
+  - ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed
   - CreateFirstSubTask__22CTaskComplexStuckInAirFP4CPed
   - CreateNextSubTask__24CTaskComplexFallAndGetUpFP4CPed
   - CreateNextSubTask__30CTaskComplexGetUpAndStandStillFP4CPed
@@ -2848,6 +2898,7 @@ main:
   - FinishAnimGetUpCB__16CTaskSimpleGetUpFP21CAnimBlendAssociationPv
   - FinishAnimLandCB__15CTaskSimpleLandFP21CAnimBlendAssociationPv
   - FinishAnimLaunchCB__15CTaskSimpleJumpFP21CAnimBlendAssociationPv
+  - HasPedHitHead__15CTaskSimpleJumpFP4CPed
   - IsFalling__24CTaskComplexFallAndGetUpCFv
   - MakeAbortable__15CTaskSimpleFallFP4CPediPC6CEvent
   - MakeAbortable__15CTaskSimpleJumpFP4CPediPC6CEvent
@@ -2878,8 +2929,12 @@ main:
   - __dt__16CTaskSimpleInAirFv
   - __dt__18CTaskSimpleJetPackFv
   constants:
+    '@13785': 0x00663320
     '@14974': 0x00626308
     '@16608': 0x006635E0
+  shared:
+    '@16061': 0x006634A4
+    '@17877': 0x006632C0
 - src: src/Game/Task/TaskPartner.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2961,6 +3016,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - CountPlanesAndHelis__6CPlaneFv
+  - FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
   - InitPlaneGenerationAndRemoval__6CPlaneFv
   - IsAlreadyFlying__6CPlaneFv
   - OpenDoor__6CPlaneFP4CPedi6eDoorsfb
@@ -2969,6 +3025,8 @@ main:
   - __dt__6CPlaneFv
   constants:
     TEST_SLIDE_DOOR_CODE$13846: 0x0066C1C8
+  shared:
+    '@11341': 0x00663BA8
 - src: src/Game/Vehicles/WaterCreatures.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2990,6 +3048,7 @@ main:
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
   - DoFixedMachineGuns__8CVehicleFv
+  - FireOneInstantHitRound__FP7CVectorP7CVectori
   - InitialiseWeapons__7CWeaponFv
   - Initialise__7CWeaponF11eWeaponTypeiP4CPed
   - IsTypeMelee__7CWeaponCFv
@@ -2999,6 +3058,11 @@ main:
   - StopWeaponEffect__7CWeaponFv
   - UpdateWeapons__7CWeaponFv
   - __ct__7CWeaponF11eWeaponTypei
+  constants:
+    '@13541': 0x006634BC
+    '@13683': 0x00663768
+  shared:
+    '@12039': 0x006632C0
 - src: src/Game/Animation/CutsceneMgr.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -3048,6 +3112,7 @@ main:
   - DuskCheat__6CCheatFv
   - GangLandCheat__6CCheatFv
   - MidnightCheat__6CCheatFv
+  - MoneyArmourHealthCheat__6CCheatFv
   - ParachuteCheat__6CCheatFv
   - PredatorCheat__6CCheatFv
   - RiotCheat__6CCheatFv
@@ -3261,6 +3326,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - Display__10CPlaceNameFv
+  - GetForMap__10CPlaceNameFff
   - ProcessAfterFrontEndShutDown__10CPlaceNameFv
 - src: src/Game/FrontEnd/Radar.cpp
   flags: -O4 -pragma 'cpp_extensions on'
@@ -3316,6 +3382,7 @@ main:
   - SetCharCreatedBy__4CPedFUc
   - SetLookTimer__4CPedFUi
   - SetModelIndex__4CPedFUi
+  - SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
   - SetMoveState__4CPedF10eMoveState
   - SetPedDefaultDecisionMaker__4CPedFv
   - SetPedStats__4CPedF9ePedStats
@@ -3324,15 +3391,21 @@ main:
   - WorkOutHeadingForMovingFirstPerson__4CPedFf
   - __ct__7CWeaponFv
   constants:
+    '@14788': 0x006638D0
     '@15287': 0x006632C0
     '@15288': 0x00663440
+    '@17184': 0x00663928
+    '@17186': 0x006637A4
     '@17907': 0x006635C0
     '@17908': 0x00663498
     '@21179': 0x00663438
+  shared:
+    '@17185': 0x00663848
 - src: src/Game/Peds/PedAttractor.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - BroadcastArrival__20CPedAttractorManagerFP4CPedP13CPedAttractor
+  - BroadcastDeparture__20CPedAttractorManagerFP4CPedP13CPedAttractor
   - ComputeAttractHeading__13CPedAttractorCFiRf
   - ComputeAttractHeading__20CPedShelterAttractorCFiRf
   - ComputeAttractPos__20CPedShelterAttractorCFiR7CVector
@@ -3355,6 +3428,7 @@ main:
     '@14350': 0x006500C0
     '@14373': 0x006500F0
     '@14464': 0x00650120
+    '@14594': 0x006501B0
     '@15328': 0x00650210
 - src: src/Game/Renderer/Coronas.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -3406,6 +3480,7 @@ main:
 - src: src/Game/SaveLoad/GenericGameStorage.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - DoGameSpecificStuffBeforeSave__19CGenericGameStorageFv
   - InitRadioStationPositionList__19CGenericGameStorageFv
   - PopulateDateFields__5CDateFRCcRCcRCcRCcRCcs
   - __ct__5CDateFv
@@ -3592,10 +3667,12 @@ main:
   - ProcessVectorMoveLinear__7CCameraFv
   - ProcessVectorTrackLinear__7CCameraFv
   - ProcessWideScreenOn__7CCameraFv
+  - Process_Cam_TwoPlayer_TestLOSs__4CCamF7CVector
   - Process__8CIdleCamFv
   - RenderMotionBlur__7CCameraFv
   - Reset__11CHandShakerFv
   - RestoreCameraAfterMirror__7CCameraFv
+  - RestoreWithJumpCut__7CCameraFv
   - Run__8CIdleCamFv
   - SetCamCollisionVarDataSet__7CCameraFi
   - SetCamCutSceneOffSet__7CCameraFRC7CVector
@@ -3616,8 +3693,10 @@ main:
   - SetTargetPlayer__8CIdleCamFv
   - SetWideScreenOn__7CCameraFv
   - StartCooperativeCamMode__7CCameraFv
+  - TakeControlAttachToEntity__7CCameraFP7CEntityP7CEntityR7CVectorR7CVectorfsi
   - TakeControlNoEntity__7CCameraFRC7CVectorsi
   - TakeControlWithSpline__7CCameraFs
+  - TakeControl__7CCameraFP7CEntityssi
   - UpdateAimingCoors__7CCameraFRC7CVector
   - Using1stPersonWeaponMode__7CCameraFv
   - Using3rdPersonMouseCam__4CCamFv
@@ -3625,6 +3704,8 @@ main:
   - VectorMoveLinear__7CCameraFP7CVectorP7CVectorfb
   - VectorTrackLinear__7CCameraFP7CVectorP7CVectorfb
   - __ct__11CHandShakerFv
+  - __ct__15CCamPathSplinesFv
+  - __ct__4CCamFv
   - __ct__7CCameraFv
   - __ct__Q27CCamera16CVehicleCamTweakFv
   - __dt__7CCameraFv
@@ -3910,6 +3991,7 @@ main:
   - SetCompAlphaCB__FP10RpMaterialPv
   - SetComponentRotation__8CVehicleFP7RwFrameifb
   - SetComponentVisibility__8CVehicleFP7RwFrameUi
+  - SetDriver__8CVehicleFP4CPed
   - SetGettingInFlags__8CVehicleFUc
   - SetGettingOutFlags__8CVehicleFUc
   - SetUpDriver__8CVehicleFibb
@@ -3966,6 +4048,7 @@ main:
   - ForceGroupToAlwaysFollow__10CPlayerPedFb
   - ForceGroupToNeverFollow__10CPlayerPedFb
   - GetPadFromPlayer__10CPlayerPedFv
+  - GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
   - GetWeaponRadiusOnScreen__10CPlayerPedFv
   - IsHidden__10CPlayerPedCFv
   - LOSBlockedBetweenPeds__FP7CEntityP7CEntity
@@ -3974,6 +4057,7 @@ main:
   - MakePlayerGroupDisappear__10CPlayerPedFv
   - MakePlayerGroupReappear__10CPlayerPedFv
   - PickWeaponAllowedFor2Player__10CPlayerPedFv
+  - RemovePlayerPed__10CPlayerPedFi
   - ResetPlayerBreath__10CPlayerPedFv
   - ResetSprintEnergy__10CPlayerPedFv
   - TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
@@ -3984,6 +4068,8 @@ main:
     SCOPE_BUTTON_COUNTER_MULT$16820: 0x00665198
     SCOPE_RANGE_BASE$16819: 0x00665194
     SCOPE_SHOTGUN_MULT$16817: 0x00665190
+  shared:
+    '@14243': 0x00663988
 - src: src/Game/Audio/AEVehicleAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4022,7 +4108,14 @@ main:
   matched:
   - AddHealth__11CPlayerInfoFi
   - ArrestPlayer__11CPlayerInfoFv
+  - Clear__11CPlayerInfoFv
   - EvaluateCarPosition__11CPlayerInfoFP7CEntityP4CPedfPfPP8CVehicle
+  - FindPlayerCoors__Fi
+  - FindPlayerEntity__Fi
+  - FindPlayerPed__Fi
+  - FindPlayerSpeed__Fi
+  - FindPlayerVehicle__Fib
+  - FindPlayerWanted__Fi
   - GetPos__11CPlayerInfoFv
   - GivePlayerParachute__11CPlayerInfoFv
   - IsPlayerInRemoteMode__11CPlayerInfoFv

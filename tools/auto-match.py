@@ -368,17 +368,19 @@ def main() -> None:
             continue  # doesn't compile: its unit (if any) is left as it is
         # a file that compiles always gets its unit refreshed, even when nothing matches any more
         flags, found, defined = best
-        accepted, constants = [], {}
+        accepted, constants, shared = [], {}, {}
         for name, addr, refs, consts in found:
             # the file's constants have one address each: a function that wants one elsewhere (the original had
             # two copies of a string the compiler pools into one, say) or another constant at the same address
-            const_addrs = {a: c for c, a in constants.items()}
-            if any(constants.get(c, a) != a or const_addrs.get(a, c) != c for c, a in consts.items()):
+            mine = {**constants, **shared}
+            const_addrs = {a: c for c, a in mine.items()}
+            if any(mine.get(c, a) != a or const_addrs.get(a, c) != c for c, a in consts.items()):
                 skip("a constant another function of the file has elsewhere", src, name)
                 continue
-            if any(const_owner.get(a, src) != src for a in consts.values()):
-                skip("a constant another file places (a merged literal)", src, name)
-                continue
+            # the linker merged this file's literal with another file's (one 1.0f for all): that file places it, and
+            # this one refers to it by the name it has there (tools/build.py's shared constants)
+            borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src}
+            consts = {c: a for c, a in consts.items() if c not in borrowed}
             if claimed.get(name, src) != src:
                 skip("an inline copy another file places", src, name)
                 continue
@@ -421,7 +423,8 @@ def main() -> None:
             claimed[name] = src
             const_owner.update({a: src for a in consts.values()})
             constants.update(consts)
-        unit_matches[src] = (flags, accepted, defined, constants)
+            shared.update(borrowed)
+        unit_matches[src] = (flags, accepted, defined, constants, shared)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
@@ -484,7 +487,7 @@ def write_units(unit_matches: dict) -> None:
     import yaml
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
     units = cfg.setdefault("main", [])
-    for src, (flags, funcs, defined, constants) in unit_matches.items():
+    for src, (flags, funcs, defined, constants, shared) in unit_matches.items():
         unit = next((u for u in units if u["src"] == src), None)
         if unit is None:
             if not funcs:
@@ -503,6 +506,11 @@ def write_units(unit_matches: dict) -> None:
             unit["constants"] = {sym: constants[sym] for sym in sorted(constants)}
         else:
             unit.pop("constants", None)
+        # those another file places (merged literals): this file's references go to that file's
+        if shared:
+            unit["shared"] = {sym: shared[sym] for sym in sorted(shared)}
+        else:
+            unit.pop("shared", None)
     units[:] = [u for u in units if u.get("matched")]
     header = build.UNITS.read_text().split("\nmain:")[0]
     body = yaml.safe_dump({"main": units}, sort_keys=False, width=120)

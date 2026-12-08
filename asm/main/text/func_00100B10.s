@@ -56,7 +56,7 @@ glabel func_00100B10
     /* D30 00100BB0 0B00412A */  slti       $at, $s2, 0xB
     /* D34 00100BB4 06002014 */  bnez       $at, .L00100BD0
     /* D38 00100BB8 01000424 */   addiu     $a0, $zero, 0x1
-    /* D3C 00100BBC 4C11090C */  jal        func_00244530
+    /* D3C 00100BBC 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* D40 00100BC0 2D280000 */   daddu     $a1, $zero, $zero
     /* D44 00100BC4 08000010 */  b          .L00100BE8
     /* D48 00100BC8 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_00100B10
     /* D50 00100BD0 0700412A */  slti       $at, $s2, 0x7
     /* D54 00100BD4 04002014 */  bnez       $at, .L00100BE8
     /* D58 00100BD8 2D200000 */   daddu     $a0, $zero, $zero
-    /* D5C 00100BDC 4C11090C */  jal        func_00244530
+    /* D5C 00100BDC 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* D60 00100BE0 01000524 */   addiu     $a1, $zero, 0x1
     /* D64 00100BE4 00000000 */  nop
   .L00100BE8:
@@ -79,7 +79,7 @@ glabel func_00100B10
     /* D84 00100C04 2B085000 */  sltu       $at, $v0, $s0
     /* D88 00100C08 09002010 */  beqz       $at, .L00100C30
     /* D8C 00100C0C 01000424 */   addiu     $a0, $zero, 0x1
-    /* D90 00100C10 4C11090C */  jal        func_00244530
+    /* D90 00100C10 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* D94 00100C14 2D288000 */   daddu     $a1, $a0, $zero
     /* D98 00100C18 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* D9C 00100C1C 04004010 */  beqz       $v0, .L00100C30

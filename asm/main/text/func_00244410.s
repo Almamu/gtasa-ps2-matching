@@ -22,7 +22,7 @@ glabel DrasticTidyUpMemory__5CGameFb
     /* 1445B4 00244434 2D800000 */   daddu     $s0, $zero, $zero
     /* 1445B8 00244438 01000424 */  addiu      $a0, $zero, 0x1
     /* 1445BC 0024443C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1445C0 00244440 4C11090C */  jal        func_00244530
+    /* 1445C0 00244440 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1445C4 00244444 840784A3 */   sb        $a0, %gp_rel(D_0066B974)($gp)
     /* 1445C8 00244448 5004040C */  jal        func_00101140
     /* 1445CC 0024444C 00000000 */   nop
@@ -35,7 +35,7 @@ glabel DrasticTidyUpMemory__5CGameFb
     /* 1445E8 00244468 00000000 */   nop
     /* 1445EC 0024446C 01000424 */  addiu      $a0, $zero, 0x1
     /* 1445F0 00244470 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1445F4 00244474 4C11090C */  jal        func_00244530
+    /* 1445F4 00244474 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1445F8 00244478 01001164 */   daddiu    $s1, $zero, 0x1
     /* 1445FC 0024447C 00000000 */  nop
   .L00244480:
@@ -50,7 +50,7 @@ glabel DrasticTidyUpMemory__5CGameFb
     /* 144620 002444A0 00000000 */   nop
     /* 144624 002444A4 2D284002 */  daddu      $a1, $s2, $zero
     /* 144628 002444A8 01000424 */  addiu      $a0, $zero, 0x1
-    /* 14462C 002444AC 4C11090C */  jal        func_00244530
+    /* 14462C 002444AC 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 144630 002444B0 01001064 */   daddiu    $s0, $zero, 0x1
     /* 144634 002444B4 00000000 */  nop
   .L002444B8:

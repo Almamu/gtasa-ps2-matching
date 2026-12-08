@@ -40,7 +40,7 @@ glabel func_004C6440
     /* 3C6624 004C64A4 1C00028E */  lw         $v0, 0x1C($s0)
     /* 3C6628 004C64A8 03004014 */  bnez       $v0, .L004C64B8
     /* 3C662C 004C64AC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C6630 004C64B0 9419130C */  jal        func_004C6650
+    /* 3C6630 004C64B0 9419130C */  jal        HasPedHitHead__15CTaskSimpleJumpFP4CPed
     /* 3C6634 004C64B4 2D284002 */   daddu     $a1, $s2, $zero
   .L004C64B8:
     /* 3C6638 004C64B8 21000292 */  lbu        $v0, 0x21($s0)
