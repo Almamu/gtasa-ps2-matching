@@ -161,13 +161,11 @@ CPhysical::CPhysical()
 
     m_lightingFromCollision = 1.0f;
     m_lightingFromPointLights = 0.0f;
-    m_pRealTimeShadow = NULL;
 }
 
+// the PS2's (24baf0) returns no real-time shadow: it has no m_pRealTimeShadow
 CPhysical::~CPhysical()
 {
-    if (m_pRealTimeShadow)
-        g_realTimeShadowMan.ReturnRealTimeShadow(m_pRealTimeShadow);
 }
 
 void CPhysical::Remove()

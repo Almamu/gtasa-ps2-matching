@@ -193,6 +193,10 @@ private:
     CAESound *m_HornSoundPtr;  // 0x178
     CAESound *m_SirenSoundPtr;  // 0x17c
     CAESound *m_FastSirenSoundPtr;  // 0x180
+    // The PS2's m_SkidSound is 8 bytes further on: its constructor (56d440) has it at 0x18c, and CVehicle's AutoPilot is
+    // at 0x398 (PC: 0x390, CPhysical being 4 bytes shorter and the twin loop 4 longer). What these are is unknown, and
+    // so is their place: the constructor clears m_bInitialised at 0xa0 (PC: 0xa4), so the members before it differ too
+    Int32 m_nPS2Unknown[2];
     CAETwinLoopSoundEntity m_SkidSound;  // 0x184
     float m_CurrentRotorFrequency;  // 0x22c
     float m_CurrentDummyEngineVolume;  // 0x230

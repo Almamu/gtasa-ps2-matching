@@ -10,12 +10,14 @@ class CQuaternion;
 class CMatrix
 {
 public:
-    float xx, yx, zx, pad1;  // right
-    float xy, yy, zy, pad2;  // forward
+    // The PS2's CMatrix is 0x40 bytes, its RwMatrix and owner flag in the first two rows' pads: CMatrix::~CMatrix
+    // tests m_owner at 0x1c and destroys m_pRwMat at 0xc, CEscalator::SwitchOff has bActive at 0x71 (PC: 0x79)
+    float xx, yx, zx;  // right
+    RwMatrix *m_pRwMat;  // 0xc
+    float xy, yy, zy;  // forward
+    uint32 m_owner;  // 0x1c
     float xz, yz, zz, pad3;  // up
     float tx, ty, tz, pad4;  // translation
-    RwMatrix *m_pRwMat;  // 0x40
-    uint32 m_owner;  // 0x44
 
     CMatrix()
     {
@@ -125,7 +127,7 @@ public:
     CMatrix &operator=(const CMatrix &m);
     CMatrix &operator+=(const CMatrix &m);
     CMatrix &operator*=(const CMatrix &m);
-};
+} __attribute__((aligned(16)));  // 16-aligned as RwMatrix: CEscalators::Init steps 0x150 through CEscalator (0x148 of members)
 
 CMatrix Invert(const CMatrix &m);
 CMatrix &Invert(const CMatrix &m, CMatrix &output);

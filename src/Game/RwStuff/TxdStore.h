@@ -17,7 +17,7 @@ typedef struct
 
 // the texture dictionary slots (RESOURCE_ID_COL - RESOURCE_ID_TXD); Android's name, which its text marks as its own
 // and not confirmed
-#define TXDSTORE_SIZE 5000
+#define TXDSTORE_SIZE 3610  // the PS2's (PC: 5000): RESOURCE_ID_COL - RESOURCE_ID_TXD there
 // the "*" slots Initialise adds for GetSpecialTxdSlot. Real name unknown: Android has the literal
 #define NUM_TXD_SPECIAL_SLOTS 4  // real name unknown
 

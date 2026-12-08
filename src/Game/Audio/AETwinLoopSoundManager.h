@@ -24,12 +24,19 @@ class CAETwinLoopSoundEntity : private CAEAudioEntity
     Int16 m_StartPercentSecond;
     CAESound *m_pFirstSoundPtr;
     CAESound *m_pSecondSoundPtr;
+    // the PS2's two more halves (names unknown), which its constructor sets to -1 after the sounds: CAEVehicleAudioEntity's
+    // constructor (56d440) stores them at 0x234 and 0x236 of m_SkidSound's 0x18c, CPed's at 0x290 and 0x292 of
+    // m_ShirtFlapTwinLoopSound's 0x1e8
+    Int16 m_nPS2Unknown1;
+    Int16 m_nPS2Unknown2;
 public:
     CAETwinLoopSoundEntity()
     {
         m_bCurrentlyInUse = false;
         m_pFirstSoundPtr = NULL;
         m_pSecondSoundPtr = NULL;
+        m_nPS2Unknown1 = -1;
+        m_nPS2Unknown2 = -1;
     }
     CAETwinLoopSoundEntity(Int16, Int16, Int16, CAEAudioEntity *, UInt16, UInt16, Int16, Int16);
     ~CAETwinLoopSoundEntity();

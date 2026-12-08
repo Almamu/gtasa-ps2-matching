@@ -175,7 +175,7 @@ void CCutsceneObject::PreRender()
 
     g_realTimeShadowMan.DoShadowThisFrame(this);
 
-    if (m_pRealTimeShadow == NULL)
+    if (g_realTimeShadowMan.FindRealTimeShadow(this) == NULL)
     {
         CShadows::StoreShadowForPedObject(this, CTimeCycle::m_fShadowDisplacementX[CTimeCycle::m_CurrentStoredValue],
                                           CTimeCycle::m_fShadowDisplacementY[CTimeCycle::m_CurrentStoredValue],

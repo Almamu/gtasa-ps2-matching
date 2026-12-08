@@ -5,6 +5,10 @@
 
 #define GTA_PS2 1
 
+/* the PS2 build's plain char is unsigned (-char unsigned): BreakableStreamRead, ProcObjectMan_c::LoadDataFile and
+   CMenuSystem::ActivateItems test char strings' first characters with lbu */
+#pragma unsigned_char on
+
 #define __int64 long long
 #define __forceinline inline
 #define __inline inline

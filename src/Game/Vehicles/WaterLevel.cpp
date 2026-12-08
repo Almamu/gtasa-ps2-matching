@@ -2188,7 +2188,7 @@ void CWaterLevel::RenderFlatWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int
     {
         if (MaxX - MinX > WATER_MAX_POLY_SIZE)
         {
-            Int32 SplitX = (MinX + MaxX) / 2;
+            Int32 SplitX = (MaxX + MinX) / 2;  // the PS2 adds them in this order, and the Ys below
             RenderFlatWaterRectangle(MinX, SplitX, Y1, Y2, P1, CRenPar::Interpolate(P1, P2, 0.5f), P3,
                                      CRenPar::Interpolate(P3, P4, 0.5f));
             RenderFlatWaterRectangle(SplitX, MaxX, Y1, Y2, CRenPar::Interpolate(P1, P2, 0.5f), P2,
@@ -2198,7 +2198,7 @@ void CWaterLevel::RenderFlatWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int
 
         if (Y2 - Y1 > WATER_MAX_POLY_SIZE)
         {
-            Int32 SplitY = (Y1 + Y2) / 2;
+            Int32 SplitY = (Y2 + Y1) / 2;
             RenderFlatWaterRectangle(MinX, MaxX, Y1, SplitY, P1, P2, CRenPar::Interpolate(P1, P3, 0.5f),
                                      CRenPar::Interpolate(P2, P4, 0.5f));
             // The original passes P2 as the third corner (not P3): its tail-call loop carries the old P2 there.
@@ -2344,7 +2344,7 @@ void CWaterLevel::RenderWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, 
         return;
     }
 
-    if (MaxY > CameraRangeMaxY && MinY < CameraRangeMaxY)
+    if (MinY < CameraRangeMaxY && MaxY > CameraRangeMaxY)
     {
         SplitWaterTriangleAlongYLine(CameraRangeMaxY, X1, Y1, P1, X2, Y2, P2, X3, Y3, P3);
         return;
@@ -2389,7 +2389,8 @@ void CWaterLevel::RenderWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int32 Y
         return;
     }
 
-    if (MaxX > CameraRangeMaxX && MinX < CameraRangeMaxX)
+    // the PS2 tests the low side first in this and the last split
+    if (MinX < CameraRangeMaxX && MaxX > CameraRangeMaxX)
     {
         SplitWaterRectangleAlongXLine(CameraRangeMaxX, MinX, MaxX, Y1, Y2, P1, P2, P3, P4);
         return;
@@ -2407,7 +2408,7 @@ void CWaterLevel::RenderWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int32 Y
         return;
     }
 
-    if (MaxY > CameraRangeMaxY && MinY < CameraRangeMaxY)
+    if (MinY < CameraRangeMaxY && MaxY > CameraRangeMaxY)
     {
         SplitWaterRectangleAlongYLine(CameraRangeMaxY, MinX, MaxX, Y1, Y2, P1, P2, P3, P4);
         return;

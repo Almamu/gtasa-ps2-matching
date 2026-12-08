@@ -25,7 +25,11 @@ class CRepeatSector;
 // ApplySpringDampeningOld work with
 #define PHYSICAL_SPRING_MAX_TIMESTEP 3.0f  // real name unknown
 
-// 0x138 bytes: the offsets are CPhysical::CPhysical's, which writes every member up to m_pRealTimeShadow at 0x134
+// 0x134 bytes on the PS2: the offsets are CPhysical::CPhysical's, which writes every member up to
+// m_lightingFromPointLights at 0x130. PC's m_pRealTimeShadow (0x134) isn't there: the PS2's constructor stops at 0x130
+// and its destructor returns no shadow, and CObject's members are 4 bytes lower (CWorld::
+// FindMissionEntitiesIntersectingCubeSectorList reads ObjectCreatedBy at 0x138). CRealTimeShadowManager finds a
+// physical's shadow itself (FindRealTimeShadow)
 // Each run of member functions is in libGTASA's DWARF declaration order, the order of the original's copies of the
 // inline bodies (cl 13 writes them out in definition order; the virtuals keep the vtable's order)
 class CPhysical : public CEntity
@@ -104,7 +108,6 @@ public:
     float m_lightingFromCollision;  // 0x12c
     float m_lightingFromPointLights;  // 0x130
     float GetLightingFromCol(bool bLightForRender) const;
-    CRealTimeShadow *m_pRealTimeShadow;  // 0x134
 
     CPhysical();
     virtual ~CPhysical();  // vtable 0

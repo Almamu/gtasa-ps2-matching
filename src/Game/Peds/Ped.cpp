@@ -205,6 +205,7 @@ CPed::CPed(uint32 pedType)
     m_pAccident = NULL;
     m_pNOCollisionVehicle = NULL;
     m_nPedState = PED_IDLE;
+    m_nPS2Unknown1 = 0;
     m_eMoveState = PEDMOVE_STILL;
     m_eMoveStateAnim = PEDMOVE_NONE;
     m_pFire = NULL;
@@ -3636,7 +3637,7 @@ void CPed::PreRenderAfterTest()
                     if (shadowAllowed)
                     {
                         g_realTimeShadowMan.DoShadowThisFrame(this);
-                        if (m_pRealTimeShadow == NULL)
+                        if (g_realTimeShadowMan.FindRealTimeShadow(this) == NULL)
                             realTimeShadowFailed = true;
                     }
                 }

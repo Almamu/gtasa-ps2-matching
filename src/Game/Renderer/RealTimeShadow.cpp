@@ -1003,8 +1003,8 @@ void CRealTimeShadowManager::DoShadowThisFrame(CPhysical *pPhysical)
 
     if (g_fx.GetFxQuality() == FX_QUALITY_VERY_HIGH || (g_fx.GetFxQuality() == FX_QUALITY_HIGH && isPlayer))
     {
-        if (pPhysical->m_pRealTimeShadow)
-            pPhysical->m_pRealTimeShadow->m_usedThisFrame = true;
+        if (CRealTimeShadow *pRealTimeShadow = FindRealTimeShadow(pPhysical))
+            pRealTimeShadow->m_usedThisFrame = true;
         else
             GetRealTimeShadow(pPhysical);
     }
@@ -1044,7 +1044,6 @@ CRealTimeShadow *CRealTimeShadowManager::GetRealTimeShadow(CPhysical *pPhysical)
         if (pRealTimeShadow)
         {
             pRealTimeShadow->SetShadowedObject(pPhysical);
-            pPhysical->m_pRealTimeShadow = pRealTimeShadow;
             pRealTimeShadow->m_usedThisFrame = true;
             pRealTimeShadow->m_fadeVal = 0;
         }
@@ -1059,7 +1058,6 @@ void CRealTimeShadowManager::ReturnRealTimeShadow(CRealTimeShadow *pRealTimeShad
 
     if (m_initialised)
     {
-        pRealTimeShadow->m_pPhysical->m_pRealTimeShadow = NULL;
         pRealTimeShadow->m_pPhysical = NULL;
     }
 }

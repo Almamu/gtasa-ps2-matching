@@ -104,14 +104,17 @@ public:
     void SetReservedForPlayerConversation(Bool8 c) { m_ReservedForPlayerConversation = c; }
 };
 
-// 0x100 bytes: CPed has it at 0x294 and m_PedWeaponAudioEntity at 0x394 (CPed's constructor)
+// 0x100 bytes on PC, 0x10c on the PS2: CPed has it at 0x294 and m_PedWeaponAudioEntity at 0x394 (CPed's constructor;
+// the PS2's: 0x2a4 and 0x3b0)
 class CAEPedSpeechAudioEntity : public CAEAudioEntity
 {
 public:
     static Int16 s_Conversation[PED_CONVERSATION_MAX_LENGTH][2];
     static Int16 s_ConversationLength;
     static Bool8 s_bForceAudible;
-    CAESound *SoundPtrs[5];  // #4452: five sounds, as Android has it (nothing on PC reads them)
+    // #4452: as Android has it (nothing on PC reads them). Eight on the PS2 (Android and PC: five): its
+    // CanPedSayGlobalContext reads b_Initialised at 0x9c (PC: 0x90), and the entity is 0x10c in CPed (0x2a4 to 0x3b0)
+    CAESound *SoundPtrs[8];
     static Int16 s_PhraseMemory[PED_SPEECH_PHRASE_MEMORY_SIZE][2];
     static CAEPedSpeechSlot s_PedSpeechSlots[PED_SPEECH_NUM_SLOTS];
     static Int16 s_NextSpeechSlot;

@@ -1275,7 +1275,8 @@ void CGangWars::MakeEnemyGainInfluenceInZone(Int32 Gang, Int32 Points)
 
 bool CGangWars::DoesPlayerControlThisZone(CZoneInfo *pZoneInfo)
 {
-    Int32 TotalEnemyStrength = pZoneInfo->aGangStrengths[GANGWAR_VAGOS] + pZoneInfo->aGangStrengths[GANGWAR_BALLAS];
+    // in this order on the PS2 (it loads the Ballas' strength first)
+    Int32 TotalEnemyStrength = pZoneInfo->aGangStrengths[GANGWAR_BALLAS] + pZoneInfo->aGangStrengths[GANGWAR_VAGOS];
     Int32 PlayerStrength = pZoneInfo->aGangStrengths[GANGWAR_FAMILIES];
 
     if (PlayerStrength && PlayerStrength >= TotalEnemyStrength)

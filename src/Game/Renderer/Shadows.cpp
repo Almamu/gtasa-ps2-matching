@@ -682,7 +682,7 @@ void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX,
 void CShadows::StoreRealTimeShadow(CPhysical *pPhysical, float ShadowDisplacementX, float ShadowDisplacementY,
                                    float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
 {
-    CRealTimeShadow *pRealTimeShadow = pPhysical->m_pRealTimeShadow;
+    CRealTimeShadow *pRealTimeShadow = g_realTimeShadowMan.FindRealTimeShadow(pPhysical);
     if (!pRealTimeShadow)
         return;
 

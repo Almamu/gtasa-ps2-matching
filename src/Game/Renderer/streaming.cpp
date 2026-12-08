@@ -472,7 +472,7 @@ void CStreaming::PurgeRequestList()
 
 bool CStreaming::IsVeryBusy()
 {
-    return (CRenderer::IsLoadingPriority() || ms_numModelsRequested > 5) ? TRUE : FALSE;
+    return CRenderer::IsLoadingPriority() || ms_numModelsRequested > 5;  // no ? TRUE : FALSE on the PS2
 }
 
 void CStreaming::UpdateForAnimViewer()

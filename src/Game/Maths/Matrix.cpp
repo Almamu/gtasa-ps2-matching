@@ -272,16 +272,17 @@ void CMatrix::SetRotate(float ax, float ay, float az)
     float saz_x_sax = saz * sax;
     float caz_x_sax = caz * sax;
 
-    xx = cay * caz - saz_x_sax * say;
-    yx = cay * saz + caz_x_sax * say;
+    // the products' operands in the PS2's order (mula.s caz, cay and so on)
+    xx = caz * cay - saz_x_sax * say;
+    yx = saz * cay + caz_x_sax * say;
     zx = -cax * say;
     // not -cax * saz: its fneg would be shared with zx's (fneg + fmul on arm64, where the original has two fnmul);
     // which spelling is unconfirmed (-(cax * saz) gives the same code)
     xy = -saz * cax;
-    yy = cax * caz;
+    yy = caz * cax;
     zy = sax;
-    xz = say * caz + saz_x_sax * cay;
-    yz = say * saz - caz_x_sax * cay;
+    xz = caz * say + saz_x_sax * cay;
+    yz = saz * say - caz_x_sax * cay;
     zz = cax * cay;
     tx = 0.0f;
     ty = 0.0f;

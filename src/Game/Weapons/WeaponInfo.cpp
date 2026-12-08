@@ -61,13 +61,14 @@ int32 CWeaponInfo::GetSkillStatIndex(eWeaponType WeaponType)
 
     if (WeaponType > WEAPONTYPE_M4)
     {
+        // the cases in this order give the PS2's compares (TEC9's first)
         switch (WeaponType)
         {
-        case WEAPONTYPE_TEC9:
-            nWeaponIndex = WEAPONTYPE_MICRO_UZI - WEAPONTYPE_PISTOL;
-            break;
         case WEAPONTYPE_COUNTRYRIFLE:
             nWeaponIndex = WEAPONTYPE_SNIPERRIFLE - WEAPONTYPE_PISTOL;
+            break;
+        case WEAPONTYPE_TEC9:
+            nWeaponIndex = WEAPONTYPE_MICRO_UZI - WEAPONTYPE_PISTOL;
             break;
         }
     }

@@ -128,7 +128,7 @@ public:
 };
 
 // CTheCarGenerators::CarGeneratorArray's size. Real name unknown: Android has the literal
-#define NUM_CAR_GENERATORS 500  // real name unknown
+#define NUM_CAR_GENERATORS 400  // real name unknown. The PS2's (PC: 500): CreateCarGenerator stops at 400
 // CTheCarGenerators::Process runs one in this many generators a frame. Real name unknown: Android has the literal
 #define CARGEN_PROCESS_STEPS 4  // real name unknown
 

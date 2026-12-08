@@ -933,8 +933,8 @@ void CReplay::EmptyPedsAndVehiclePools_NoDestructors()
         if (pPed)
         {
             CWorld::Remove(pPed);
-            if (pPed->m_pRealTimeShadow)
-                g_realTimeShadowMan.ReturnRealTimeShadow(pPed->m_pRealTimeShadow);
+            if (CRealTimeShadow *pRealTimeShadow = g_realTimeShadowMan.FindRealTimeShadow(pPed))
+                g_realTimeShadowMan.ReturnRealTimeShadow(pRealTimeShadow);
         }
     }
 }

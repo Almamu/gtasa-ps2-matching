@@ -106,6 +106,17 @@ public:
     void DoShadowThisFrame(CPhysical *pPhysical);
     CRealTimeShadow *GetRealTimeShadow(CPhysical *pPhysical);
     void ReturnRealTimeShadow(CRealTimeShadow *pRealTimeShadow);
+    // the shadow casting a physical's, or NULL: PC keeps it in CPhysical::m_pRealTimeShadow, which the PS2's CPhysical
+    // hasn't got (Physical.h)
+    CRealTimeShadow *FindRealTimeShadow(CPhysical *pPhysical)
+    {
+        for (int i = 0; i < MAX_NUM_REALTIME_SHADOWS; i++)
+        {
+            if (m_pRealTimeShadows[i] && m_pRealTimeShadows[i]->m_pPhysical == pPhysical)
+                return m_pRealTimeShadows[i];
+        }
+        return NULL;
+    }
 };
 
 // defined in RealTimeShadow.cpp

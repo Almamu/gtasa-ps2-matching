@@ -2173,12 +2173,12 @@ Int32 CPathFind::FindYRegionForCoors(float Y)
 
 float CPathFind::FindXCoorsForRegion(Int32 Region)
 {
-    return Region * PATH_MAP_AREA_SIZE - PATH_MAP_HALF_WIDTH;
+    return -PATH_MAP_HALF_WIDTH + Region * PATH_MAP_AREA_SIZE;  // the PS2 adds the negative (add.s), as FindStartPointOfRegion
 }
 
 float CPathFind::FindYCoorsForRegion(Int32 Region)
 {
-    return Region * PATH_MAP_AREA_SIZE - PATH_MAP_HALF_WIDTH;
+    return -PATH_MAP_HALF_WIDTH + Region * PATH_MAP_AREA_SIZE;
 }
 
 void CPathFind::FindStartPointOfRegion(Int32 RegionX, Int32 RegionY, float &ResultX, float &ResultY)

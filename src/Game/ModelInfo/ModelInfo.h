@@ -29,7 +29,8 @@ class CWeaponModelInfo;
 #define MODELID_BODYPART_1 380
 #define MODELID_BODYPART_2 381
 
-#define NUM_MODEL_INFOS 20000
+// the PS2's (CModelInfo::GetModelInfo searches up to 15080; PC: 20000)
+#define NUM_MODEL_INFOS 15080
 
 // the model info stores' sizes (ModelInfo.cpp). Real names unknown: Android has the literals
 #define NUM_ATOMIC_MODEL_INFOS 14000  // real name unknown

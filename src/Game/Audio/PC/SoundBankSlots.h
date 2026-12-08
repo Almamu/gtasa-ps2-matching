@@ -3,6 +3,9 @@
 // from the DWARF (Audio/PC/SoundBankSlots.h:4)
 enum SoundBankSlots
 {
+    // the PS2 has one more slot first (name unknown): CAEFrontendAudioEntity::Initialise loads the game and menu
+    // frontend banks into slots 1 and 2 and the bullet passes into 43, CAEDoorAudioEntity::PlayDoorSound uses 32
+    SND_BANK_SLOT_PS2_UNKNOWN,
     SND_BANK_SLOT_FRONTEND_GAME,
     SND_BANK_SLOT_FRONTEND_MENU,
     SND_BANK_SLOT_COLLISIONS,

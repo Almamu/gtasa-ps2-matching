@@ -62,7 +62,8 @@ public:
     UInt8 m_FrameDelay;
     UInt16 m_Environment;
     Bool16 m_bCurrentlyInUse;
-    Bool16 m_bAudioHardwareAware;
+    // PC's m_bAudioHardwareAware (between these) isn't on the PS2: its operator= (569ef0) copies m_nPlayTime from 0x5a
+    // and m_bPhysicallyPlaying from 0x5c, and nothing at 0x72
     Int16 m_nPlayTime;
     Bool16 m_bPhysicallyPlaying;
     float m_ListenerVolume;
@@ -140,8 +141,6 @@ public:
     void GetRelativePosition(CVector *pRelativePosition);
     Bool16 GetCurrentlyInUse() { return m_bCurrentlyInUse; }
     void SetCurrentlyInUse(Bool16 ciu) { m_bCurrentlyInUse = ciu; }
-    Bool16 GetAudioHardwareAware() { return m_bAudioHardwareAware; }
-    void SetAudioHardwareAware(Bool16 aha) { m_bAudioHardwareAware = aha; }
     Int16 GetPlayTime() { return m_nPlayTime; }
     void SetPlayTime(Int16 pp) { m_nPlayTime = pp; }
     Bool16 GetPhysicallyPlaying() { return m_bPhysicallyPlaying; }

@@ -336,10 +336,14 @@ private:
     friend class CEventHandler;  // ComputeReviveResponse stores m_nPedState
     ePedState m_nPedState;  // 0x530 (SetPedState)
 public:
+    // The PS2 has two more words before m_nHealth (names unknown; its constructor stores m_nPedState at 0x568, 0 at
+    // 0x56c, m_eMoveState at 0x570 and m_eMoveStateAnim at 0x574, and m_nHealth at 0x580); the second's place is a guess
+    Int32 m_nPS2Unknown1;
     eMoveState m_eMoveState;  // 0x534
     eMoveState m_eMoveStateAnim;  // 0x538
     // libGTASA's DWARF member between m_eMoveStateAnim and m_nHealth, as here (Android's Ped.h too; was _pad53c)
     eMoveState m_eStoredMoveState;  // 0x53c
+    Int32 m_nPS2Unknown2;
     float m_nHealth;  // 0x540
     float m_nMaxHealth;  // 0x544
     float m_nArmour;  // 0x548

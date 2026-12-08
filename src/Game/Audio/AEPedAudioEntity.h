@@ -10,8 +10,11 @@ class CEntity;
 class CPed;
 class CPhysical;
 
-// 0x15c bytes, laid out as Android has it (m_bInitialised at 0x7c, m_ShirtFlapTwinLoopSound at 0xa8, m_pWindRushSound at
-// 0x150): CPed has it at 0x138 and m_PedSpeechAudioEntity at 0x294
+// 0x15c bytes on PC, laid out as Android has it (m_bInitialised at 0x7c, m_ShirtFlapTwinLoopSound at 0xa8,
+// m_pWindRushSound at 0x150): CPed has it at 0x138 and m_PedSpeechAudioEntity at 0x294. The PS2's is 0x170 (CPed:
+// 0x134 to 0x2a4), with members PC hasn't got (names unknown): its CPed constructor stores -1 after each jet pack
+// sound's NULL (0xa0, 0xa8, 0xb0, so the twin loop is at 0xb4), the twin loop is 4 bytes longer, and the last word's
+// place is a guess
 class CAEPedAudioEntity : public CAEAudioEntity
 {
     Bool8 m_bInitialised;
@@ -24,22 +27,30 @@ class CAEPedAudioEntity : public CAEAudioEntity
     CPed *m_pParentPed;
     Bool8 m_bJetPackOn;
     CAESound *m_pJetPackThrustSound;
+    Int32 m_nPS2Unknown1;
     CAESound *m_pJetPackGasSound;
+    Int32 m_nPS2Unknown2;
     CAESound *m_pJetPackRoarSound;
+    Int32 m_nPS2Unknown3;
     CAETwinLoopSoundEntity m_ShirtFlapTwinLoopSound;
     CAESound *m_pWindRushSound;
     float m_fCurrentWindRushVolume;
     float m_fCurrentShirtFlapVolume;
+    Int32 m_nPS2Unknown6;
 public:
     // One line in the original (line 48), assignments in this order: the stores' columns 37, 60 and 91 are the `=`s of
-    // m_pParentPed, m_bInitialised and m_pJetPackThrustSound (arm64 keeps the order in CPed's constructor)
+    // m_pParentPed, m_bInitialised and m_pJetPackThrustSound (arm64 keeps the order in CPed's constructor). The PS2's
+    // -1s are where its CPed constructor stores them
     CAEPedAudioEntity()
     {
         m_pParentPed = NULL;
         m_bInitialised = false;
         m_pJetPackThrustSound = NULL;
+        m_nPS2Unknown1 = -1;
         m_pJetPackGasSound = NULL;
+        m_nPS2Unknown2 = -1;
         m_pJetPackRoarSound = NULL;
+        m_nPS2Unknown3 = -1;
     }
     ~CAEPedAudioEntity() {}
     void AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffsetdB, float fRelativeFrequency,

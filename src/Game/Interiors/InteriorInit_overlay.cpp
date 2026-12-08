@@ -12,7 +12,7 @@
 
 // The numbers left bare in this file (#4452) are Android's literals too: furniture.dat's line buffers (32, 64, 128)
 // and the 0.02f a model's bounding box may be over a whole unit and still count as that many tiles. Named since: the
-// interiors' and groups' pools (MAX_INTERIORS, MAX_INTERIOR_GROUPS) and the pickups' interval (InteriorManager.h)
+// groups' pool (MAX_INTERIOR_GROUPS) and the pickups' interval (InteriorManager.h)
 
 bool8 InteriorManager_c::Init()
 {
@@ -20,10 +20,7 @@ bool8 InteriorManager_c::Init()
     m_active = true;
     m_activePeds = true;
 
-    for (int32 i = 0; i < MAX_INTERIORS; i++)
-    {
-        g_interiorMan.ReturnInteriorToPool(&m_interiors[i]);
-    }
+    m_pInteriors = NULL;  // the PS2's (InteriorManager.h)
 
     for (int32 i = 0; i < MAX_INTERIOR_GROUPS; i++)
     {

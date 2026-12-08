@@ -162,8 +162,9 @@ void CAESound::Initialise(Int16 BankSlotID, Int16 SoundID, CAEAudioEntity *pAudi
     m_RelativeFrequency = RelativeFrequency;
     m_FrequencyVariance = FrequencyVariance;
 
-    m_PositionLastFrame = CVector(0.0f, 0.0f, 0.0f);
+    // the PS2 clears m_FramePositionLastUpdated first
     m_FramePositionLastUpdated = 0;
+    m_PositionLastFrame = CVector(0.0f, 0.0f, 0.0f);
     SetPosition(Position);
 
     m_Doppler = Doppler;
@@ -190,7 +191,6 @@ void CAESound::NewVPSLentry()
     SetCurrentlyInUse(TRUE);
     SetPhysicallyPlaying(FALSE);
     SetRequestedStopped(FALSE);
-    SetAudioHardwareAware(FALSE);
 
     m_fHeadroom = AEAudioHardware.GetSoundHeadroom(m_SoundID, m_BankSlotID);
 
@@ -616,7 +616,6 @@ void CAESoundManager::Service()
     for (i = 0; i < MAX_VIRTUAL_SOUNDS; i++)
     {
         if (m_VirtuallyPlayingSoundList[i].GetCurrentlyInUse() &&
-            m_VirtuallyPlayingSoundList[i].GetAudioHardwareAware() &&
             m_VirtuallyPlayingSoundList[i].GetStartPercentage())
         {
             m_VirtuallyPlayingSoundList[i].SetIndividualEnvironment(SOUND_START_PERCENTAGE, FALSE);
@@ -645,7 +644,6 @@ void CAESoundManager::Service()
     for (i = 0; i < MAX_VIRTUAL_SOUNDS; i++)
     {
         if (m_VirtuallyPlayingSoundList[i].GetCurrentlyInUse() &&
-            m_VirtuallyPlayingSoundList[i].GetAudioHardwareAware() &&
             m_VirtuallyPlayingSoundList[i].GetFrameDelay() == 0)
         {
             if ((CTimer::m_UserPause || CTimer::m_CodePause || m_bManualPause) &&
@@ -886,7 +884,6 @@ void CAESoundManager::Service()
     {
         if (m_VirtuallyPlayingSoundList[i].GetCurrentlyInUse())
         {
-            m_VirtuallyPlayingSoundList[i].SetAudioHardwareAware(TRUE);
             nFrameDelay = m_VirtuallyPlayingSoundList[i].GetFrameDelay();
 
             if (nFrameDelay > 0)

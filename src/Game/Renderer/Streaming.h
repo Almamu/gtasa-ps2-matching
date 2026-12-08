@@ -25,15 +25,18 @@ enum
     STRFLAG_CPU_TEXTURE = 0x80,
 };
 
-#define RESOURCE_ID_TXD 20000
-#define RESOURCE_ID_COL 25000
-#define RESOURCE_ID_IPL 25255
-#define RESOURCE_ID_DAT 25511
-#define RESOURCE_ID_IFP 25575
-#define RESOURCE_ID_RRR 25755
-#define RESOURCE_ID_SCM 26230
-#define RESOURCE_ID_LISTS 26312
-#define NUM_RESOURCE_IDS 26316
+// The PS2 has 15080 model slots and 3610 texture dictionaries (PC: 20000 and 5000): CTxdStore::RemoveRef
+// removes model 15080 + slot, CColStore::LoadAllCollision requests 18690 + slot, InteriorGroup_c::ReferenceAnims
+// 19265 + block; the slots after them are as many as the PC's
+#define RESOURCE_ID_TXD 15080
+#define RESOURCE_ID_COL 18690
+#define RESOURCE_ID_IPL 18945
+#define RESOURCE_ID_DAT 19201
+#define RESOURCE_ID_IFP 19265
+#define RESOURCE_ID_RRR 19445
+#define RESOURCE_ID_SCM 19920
+#define RESOURCE_ID_LISTS 20002
+#define NUM_RESOURCE_IDS 20006
 #define NUM_STREAMED_SCRIPTS (RESOURCE_ID_LISTS - RESOURCE_ID_SCM)  // Android's
 
 // the streaming channels (CdStream's first two) and the models one channel's read can hold. Real names unknown:

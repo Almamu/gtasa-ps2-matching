@@ -6,7 +6,7 @@ typedef short tSoundReference;
 
 // a volume (in dB) that is silence: CAEAudioUtility::AudioLog10's floor, and what the engine sets a sound or channel to
 // for none. Real name unknown: Android has the literal
-#define AE_VOLUME_SILENT -100.0f  // real name unknown
+#define AE_VOLUME_SILENT -103.0f  // real name unknown. The PS2's (PC: -100): CAESound::Initialise's m_ListenerVolume
 
 // frequency ratios for whole semitones up and down (2 to the power of n / 12), as sounds' pitch shifts. Real names
 // unknown: Android has the literals

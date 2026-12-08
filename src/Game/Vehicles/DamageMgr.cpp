@@ -103,7 +103,7 @@ uint32 CDamageManager::GetPanelStatus(int32 PanelID) const
 {
     uint8 Shift = PanelID * DT_PANEL_STATUS_BITS;
 
-    return (m_Panels >> Shift) & DT_PANEL_STATUS_MASK;
+    return (uint8)(m_Panels >> Shift) & DT_PANEL_STATUS_MASK;  // the PS2 masks a byte (andi 0xff, then 0xf)
 }
 
 void CDamageManager::SetWheelStatus(int32 WheelID, uint32 Status)

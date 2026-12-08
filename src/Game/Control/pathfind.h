@@ -44,6 +44,8 @@
 // Nodes' and links' coordinates and nodes' widths are stored in eighths of a unit: a Width over 8 is the width in
 // units, over 16 half of it
 #define PF_COORS_SCALE 8.0f  // real name unknown
+// The PS2 multiplies the stored coordinates by an eighth where PC divides by 8 (CPathFind::TakeWidthIntoAccountForWandering
+// and SwitchRoadsOffInAreaForOneRegion: mul.s by 0.125f), so the getters below have the reciprocal
 #define PF_HALF_WIDTH_SCALE 16.0f  // real name unknown
 
 // A node's Density's highest value (4 bits): interior nodes get it, and the ped creation draws its threshold below it
@@ -263,11 +265,11 @@ public:
     // position in the original's order with them, and the CVector & form's copy (667310) only gives its order with them
     CVector GetCoors()
     {
-        return CVector((CoorsX / PF_COORS_SCALE), (CoorsY / PF_COORS_SCALE), (CoorsZ / PF_COORS_SCALE));
+        return CVector((CoorsX * (1.0f / PF_COORS_SCALE)), (CoorsY * (1.0f / PF_COORS_SCALE)), (CoorsZ * (1.0f / PF_COORS_SCALE)));
     }
     void GetCoors(CVector &v) const
     {
-        v = CVector((CoorsX / PF_COORS_SCALE), (CoorsY / PF_COORS_SCALE), (CoorsZ / PF_COORS_SCALE));
+        v = CVector((CoorsX * (1.0f / PF_COORS_SCALE)), (CoorsY * (1.0f / PF_COORS_SCALE)), (CoorsZ * (1.0f / PF_COORS_SCALE)));
     }
 };
 
@@ -289,8 +291,8 @@ public:
     float OneWayLaneOffset();
     void SetCoorsX(float);
     void SetCoorsY(float);
-    float GetCoorsX() { return (CoorsX / PF_COORS_SCALE); }
-    float GetCoorsY() { return (CoorsY / PF_COORS_SCALE); }
+    float GetCoorsX() { return (CoorsX * (1.0f / PF_COORS_SCALE)); }
+    float GetCoorsY() { return (CoorsY * (1.0f / PF_COORS_SCALE)); }
     // inline in Android; PC calls an out-of-line copy (420a60). It needs its body: with a bare declaration
     // GenerateOneRandomCar reloads AutoPilot's nodes and links after each call, which the original doesn't
     CVector GetCoors() { return CVector(GetCoorsX(), GetCoorsY(), 0.0f); }
