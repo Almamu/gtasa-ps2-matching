@@ -1,8 +1,4 @@
 #include "FileLoader.h"
-#if defined(GTA_FIXES)
-#include <string>
-#include <vector>
-#endif
 #include "Debug.h"
 #include "Entity.h"
 #include "Game.h"
@@ -1552,18 +1548,8 @@ int32 CFileLoader::LoadVehicleObject(const char *pLine)
     // RV (#3296): libGTASA's location lists start wheelId at a constant 0 (+0x12) and wheelScale/wheelScaleRear at 1.0f
     // (+0x2a/+0x2e), which Android's `int32 wheelId = 0; float wheelScale = 1.0f, wheelScaleRear = 1.0f;` reproduces under
     // r15c. Their addresses go to sscanf, so cl 13 keeps those stores (1064 bytes off from +0x15), and PC has none (cro)
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): a vehicles.ide line without the wheel values (Skimmer's, the boats') gets
-    // these, as SilentPatch has them. PC leaves the three uninitialised, so sscanf stops before them and the plane
-    // branch hands Skimmer what the stack holds: the line before's -1, 0.7, 0.7 (topfun's) as long as nothing between
-    // the two calls uses that stack, and something else where fgets does (Windows 11 24H2), when Skimmer doesn't spawn
-    // or shoots up into the sky
-    int32 wheelId = -1;
-    float wheelScale = 0.7f, wheelScaleRear = 0.7f;
-#else
     int32 wheelId;
     float wheelScale, wheelScaleRear;
-#endif
     int32 wheelClass = -1;
     char rating[16];
     int32 freq;
@@ -1740,22 +1726,6 @@ int32 CFileLoader::LoadPedObject(const char *pLine)
     pModel->SetRace(CPopulation::FindPedRaceFromName(name));
 
     audioPedTypeNum = CAEPedSpeechAudioEntity::GetAudioPedType(audioPedType);
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): peds.ide gives SBFYSTR and SWFYSTR the voices of SBFYST and SWFYST,
-    // though they have their own (VOICE_GEN_SBFYSTR, VOICE_GEN_SWFYSTR, with sound banks of their own). Only that exact
-    // line is corrected, so a peds.ide that sets them another way keeps its choice
-    if (!stricmp(name, "sbfystr") && !strcmp(firstVoice, "VOICE_GEN_SBFYST") && !strcmp(lastVoice, "VOICE_GEN_SBFYST"))
-    {
-        strcpy(firstVoice, "VOICE_GEN_SBFYSTR");
-        strcpy(lastVoice, "VOICE_GEN_SBFYSTR");
-    }
-    else if (!stricmp(name, "swfystr") && !strcmp(firstVoice, "VOICE_GEN_SWFYST") &&
-             !strcmp(lastVoice, "VOICE_GEN_SWFYST"))
-    {
-        strcpy(firstVoice, "VOICE_GEN_SWFYSTR");
-        strcpy(lastVoice, "VOICE_GEN_SWFYSTR");
-    }
-#endif
     pModel->SetAudioPedType(audioPedTypeNum);
     pModel->SetFirstVoice(CAEPedSpeechAudioEntity::GetVoice(firstVoice, audioPedTypeNum));
     pModel->SetLastVoice(CAEPedSpeechAudioEntity::GetVoice(lastVoice, audioPedTypeNum));
@@ -2040,28 +2010,6 @@ void CFileLoader::Load2dEffect(const char *pLine)
 }
 
 // libGTASA's place (:2204): see LoadObjectTypes
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): the text IPLs' pickups (the fire extinguishers among them), car generators and
-// stunt jumps are read once, at the first start (LoadLevel's IPL lines), but a New Game's restart clears them all
-// (CWorld::ClearForRestart's CPickups::ReInit, CStuntJumpManager::ShutdownForRestart, and ReInitGameObjectVariables'
-// CTheCarGenerators::Init), so a New Game started from a game in progress had none of them. A load gets them back from
-// the save. LoadScene keeps their lines, and a New Game reads them again
-static std::vector<std::string> gTextIplPickupLines;
-static std::vector<std::string> gTextIplCarGeneratorLines;
-static std::vector<std::string> gTextIplStuntJumpLines;
-
-void CFileLoader::ReloadSceneEntriesForNewGame()
-{
-    size_t i;
-
-    for (i = 0; i < gTextIplPickupLines.size(); i++)
-        LoadPickup(gTextIplPickupLines[i].c_str());
-    for (i = 0; i < gTextIplCarGeneratorLines.size(); i++)
-        LoadCarGenerator(gTextIplCarGeneratorLines[i].c_str(), 0);
-    for (i = 0; i < gTextIplStuntJumpLines.size(); i++)
-        LoadStuntJump(gTextIplStuntJumpLines[i].c_str());
-}
-#endif
 
 void CFileLoader::LoadScene(const char *pFilename)
 {
@@ -2189,21 +2137,12 @@ void CFileLoader::LoadScene(const char *pFilename)
                     break;
                 case LOADING_PICKUPS:
                     LoadPickup(pLine);
-#if defined(GTA_FIXES)
-                    gTextIplPickupLines.push_back(pLine);
-#endif
                     break;
                 case LOADING_CARGENERATORS:
                     LoadCarGenerator(pLine, 0);
-#if defined(GTA_FIXES)
-                    gTextIplCarGeneratorLines.push_back(pLine);
-#endif
                     break;
                 case LOADING_STUNTJUMPS:
                     LoadStuntJump(pLine);
-#if defined(GTA_FIXES)
-                    gTextIplStuntJumpLines.push_back(pLine);
-#endif
                     break;
                 case LOADING_TIMECYCLEMODS:
                     LoadTimeCyclesModifier(pLine);
@@ -2327,14 +2266,7 @@ void CStreaming::LoadCdDirectory()
     // original bug: the name is read before the bound is tested, so with all eight images in use it reads past
     // ms_files
     i = 0;
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page), the one noted above. That read past ms_files is
-    // undefined behaviour, which newer compilers (clang 22 and 23, gcc) may take as proof that the loop ends before the
-    // bound, and so read on past the table with eight images in use. The bound first
-    while (i < NUM_STREAMING_FILES && ms_files[i].m_name[0] != '\0')
-#else
     while (ms_files[i].m_name[0] != '\0' && i < NUM_STREAMING_FILES)
-#endif
     {
         if (ms_files[i].m_bRegister)
             LoadCdDirectory(ms_files[i].m_name, i);

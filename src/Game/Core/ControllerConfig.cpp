@@ -2667,8 +2667,3 @@ void CControllerConfigManager::ResetSettingOrder(e_ControllerAction Action)
     }
 }
 
-#if defined(GTA_PORT)
-// gta_sa.set holds a CControllerConfig for each action and way of control (SaveSettings, LoadSettings); the ports read
-// and write PC's file (#4468)
-static_assert(sizeof(CControllerConfig) == 8, "CControllerConfig is 8 bytes in PC's gta_sa.set");
-#endif

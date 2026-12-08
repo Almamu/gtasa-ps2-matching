@@ -56,17 +56,8 @@ Bool8 CAEFrontendAudioEntity::IsRadioTuneSoundActive()
 // case, `if (Playing) break;` inside the if, the three tests in one `&&`, `break;` in the outer if, no `break;` in the
 // last case, a `default: break;`, a `return;` after the switch, a `return;` in the last case or in TIMER_COUNT's inner
 // test, and fEventVolume declared where it's set or the two scaling factors declared in the RESPRAY case.
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC keeps a pick-up's, a bullet
-// pass's and a part-mission's sounds 5 frames apart, so they could come 5 times a second at 25 fps and 60 at 300.
-// Here they're 200 ms of the game clock apart (5 of PC's 25 fps frames), so at 25 fps nothing changes. The difference
-// is unsigned, so a save loaded with an earlier clock doesn't hold them back
-#define FRONTEND_EVENT_NOW CTimer::GetTimeInMilliseconds()
-#define FRONTEND_EVENT_DUE(last) (CTimer::GetTimeInMilliseconds() - (last) >= 200)
-#else
 #define FRONTEND_EVENT_NOW CTimer::m_FrameCounter
 #define FRONTEND_EVENT_DUE(last) (CTimer::m_FrameCounter >= (last) + 5)
-#endif
 
 void CAEFrontendAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffsetdB, float fFrequencyScaling)
 {

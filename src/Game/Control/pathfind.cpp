@@ -16,36 +16,6 @@
 #include "../Vehicles/Heli.h"
 #include <stdio.h>
 #include <string.h>
-#if defined(GTA_PORT)
-#include "../Core/Arch64Serialize.h"
-
-// CPathNode as nodes*.dat stores it (#4421; Android's Arch64Serialize.h has it, the arm64 DWARF's): PC's 28 bytes, the
-// list pointers as plain 32-bit values
-struct CPathNodeSerialize
-{
-    fakePtr pNext, pPrevious;
-    Int16 CoorsX, CoorsY, CoorsZ;
-    Int16 DistanceToTarget;
-    Int16 IndexAdjacentNodes;
-    CNodeAddress Address;
-    UInt8 Width;
-    UInt8 Group;
-    UInt8 NumberAdjNodes : 4;
-    UInt8 OnDeadEnd : 1;
-    UInt8 SwitchedOff : 1;
-    UInt8 RoadBlock : 1;
-    UInt8 WaterNode : 1;
-    UInt8 SwitchedOffOriginal : 1;
-    UInt8 AlreadyFound : 1;
-    UInt8 DontWanderHere : 1;
-    UInt8 InteriorNode : 1;
-    UInt8 Speed : 2;
-    UInt8 Dummy : 2;
-    UInt8 Density : 4;
-    UInt8 SpecialFunction : 4;
-};
-static_assert(sizeof(CPathNodeSerialize) == 28, "nodes*.dat's nodes are 28 bytes");
-#endif
 
 // Maths.h's RADTODEG: libGTASA's rows 4284:20, 4388:10 and 5947:19 put every operation of the heading conversions in
 // FindNodePairClosestToCoors, FindNodeOrientationForCarPlacement and FindNodeCoorsForScript in one column (was written
@@ -181,22 +151,7 @@ void CPathFind::LoadPathFindData(RwStream *pStream, Int32 Region)
     if (NumNodes[Region])
     {
         pNodes[Region] = (CPathNode *)CMemoryMgr::Malloc(NumNodes[Region] * sizeof(CPathNode), 0);
-#if !defined(GTA_PORT)
         RwStreamRead(pStream, pNodes[Region], NumNodes[Region] * sizeof(CPathNode));
-#else
-        // the ports' (#4421): the file's nodes are PC's 28 bytes, their list pointers 32-bit; read as such and widened
-        // node by node, as Android's arm64 build does
-        CPathNodeSerialize *pFileNodes =
-            (CPathNodeSerialize *)CMemoryMgr::Malloc(NumNodes[Region] * sizeof(CPathNodeSerialize), 0);
-        RwStreamRead(pStream, pFileNodes, NumNodes[Region] * sizeof(CPathNodeSerialize));
-        for (Int32 i = 0; i < NumNodes[Region]; i++)
-        {
-            memcpy(&pNodes[Region][i].CoorsX, &pFileNodes[i].CoorsX, sizeof(CPathNodeSerialize) - 2 * sizeof(fakePtr));
-            pNodes[Region][i].SetNext((CPathNode *)(u_native)pFileNodes[i].pNext);
-            pNodes[Region][i].SetPrevious((CPathNode *)(u_native)pFileNodes[i].pPrevious);
-        }
-        CMemoryMgr::Free(pFileNodes);
-#endif
     }
     else
     {
@@ -893,13 +848,7 @@ UInt8 CPathFind::GeneratePedCreationCoors(float CentreX, float CentreY, float Mi
     {
         if (pNodes[Region] && NumNodesPedNodes[Region])
         {
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): PC's rand() >> 6 is 0 to 511, so a region's ped nodes past its
-            // 512th were never picked and no peds were made there. The PS2's rand() went to 0x7fffffff
-            Node1 = NumNodesCarNodes[Region] + (CGeneral::GetRandomNumber31() >> 6) % NumNodesPedNodes[Region];
-#else
             Node1 = NumNodesCarNodes[Region] + (CGeneral::GetRandomNumber() >> 6) % NumNodesPedNodes[Region];
-#endif
             pNode1 = &pNodes[Region][Node1];
 
             DistNode1 = (pNode1->GetCoors().x - CentreX) * (pNode1->GetCoors().x - CentreX) +
@@ -1006,13 +955,7 @@ bool CPathFind::GeneratePedCreationCoors_Interior(float CentreX, float CentreY, 
     {
         if (pNodes[Region] && NumNodesPedNodes[Region])
         {
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): PC's rand() >> 6 is 0 to 511, so a region's ped nodes past its
-            // 512th were never picked and no peds were made there. The PS2's rand() went to 0x7fffffff
-            Node1 = NumNodesCarNodes[Region] + (CGeneral::GetRandomNumber31() >> 6) % NumNodesPedNodes[Region];
-#else
             Node1 = NumNodesCarNodes[Region] + (CGeneral::GetRandomNumber() >> 6) % NumNodesPedNodes[Region];
-#endif
             pNode1 = &pNodes[Region][Node1];
 
             DistNode1 = (pNode1->GetCoors().x - CentreX) * (pNode1->GetCoors().x - CentreX) +
@@ -2664,27 +2607,14 @@ void CPathFind::AddInteriorLink(Int32 Node1, Int32 Node2)
     Int32 FreeLink;
 
     FreeLink = 0;
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page). The entry is read before the bound is tested, so
-    // with all of a node's links in use the loop reads one past its row. That read is undefined behaviour, which newer
-    // compilers may take as proof that the loop ends before the bound. The bound first; a full row still writes at its
-    // end, as PC does
-    while (FreeLink < MAX_NUM_INTERIOR_NODE_LINKS && ConnectsToGiven[Node1][FreeLink] >= 0)
-#else
     while (ConnectsToGiven[Node1][FreeLink] >= 0 && FreeLink < MAX_NUM_INTERIOR_NODE_LINKS)
-#endif
     {
         FreeLink++;
     }
     ConnectsToGiven[Node1][FreeLink] = Node2;
 
     FreeLink = 0;
-#if defined(GTA_FIXES)
-    // The same fix for Node2 (#4427, GTA_FIXES)
-    while (FreeLink < MAX_NUM_INTERIOR_NODE_LINKS && ConnectsToGiven[Node2][FreeLink] >= 0)
-#else
     while (ConnectsToGiven[Node2][FreeLink] >= 0 && FreeLink < MAX_NUM_INTERIOR_NODE_LINKS)
-#endif
     {
         FreeLink++;
     }

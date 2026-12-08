@@ -2160,9 +2160,6 @@ void CTaskSimpleSwim::ProcessSwimAnims(CPed *pPed)
         CStats::UpdateStatsWhenSwimming(m_nSwimState == SWIM_UNDERWATER, m_nSwimState == SWIM_CRAWL);
 }
 
-#if defined(GTA_FIXES)
-#define SWIM_STROKE_TIME_STEP 2.0f  // PC's 25 fps frame in time steps (#4956)
-#endif
 
 void CTaskSimpleSwim::ProcessSwimmingResistance(CPed *pPed)
 {
@@ -2171,16 +2168,6 @@ void CTaskSimpleSwim::ProcessSwimmingResistance(CPed *pPed)
     CAnimBlendAssociation *pAnim;
 
     // PC doesn't divide the extracted velocity by the time step
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The extracted velocity is how
-    // far the swimming animation moved the ped this frame, and PC takes it as a speed (units a time step) without
-    // dividing by the time step as CPed::CalculateNewVelocity does on land, so the faster the frame rate, the shorter
-    // each frame's move and the slower CJ swims: half as fast at 60 fps as at 30, a fifth at 150. Underwater
-    // SWIM_UWATER_FLOAT_UP, a speed, then outweighs the stroke, and CJ can't dive. Here the move is turned into the
-    // speed PC gives it at its 25 fps: times a 25 fps frame's time step (SWIM_STROKE_TIME_STEP) over this frame's,
-    // so at 25 fps nothing changes (below 0.01 of a time step it is taken as 0.01, as on land)
-    const float fExtractedMult = SWIM_STROKE_TIME_STEP / CMaths::Max(0.01f, CTimer::GetTimeStep());
-#endif
     switch (m_nSwimState)
     {
     case SWIM_IDLE:
@@ -2202,13 +2189,8 @@ void CTaskSimpleSwim::ProcessSwimmingResistance(CPed *pPed)
             fIdleBlend -= pCrawl->GetBlendAmount();
         }
         fHeightBelowWater += CMaths::Max(0.0f, fIdleBlend) * SWIM_IDLE_HEIGHT_BELOW_WATER;
-#if defined(GTA_FIXES)
-        vecNewSpeed += pPed->GetMatrix().GetRight() * (pPed->m_extractedVelocity.x * fExtractedMult);
-        vecNewSpeed += pPed->GetMatrix().GetForward() * (pPed->m_extractedVelocity.y * fExtractedMult);
-#else
         vecNewSpeed += pPed->GetMatrix().GetRight() * pPed->m_extractedVelocity.x;
         vecNewSpeed += pPed->GetMatrix().GetForward() * pPed->m_extractedVelocity.y;
-#endif
         break;
     }
     case SWIM_JUMP:
@@ -2222,28 +2204,16 @@ void CTaskSimpleSwim::ProcessSwimmingResistance(CPed *pPed)
                                      CTimer::GetTimeStep());
         return;
     case SWIM_DIVE:
-#if defined(GTA_FIXES)
-        vecNewSpeed += pPed->GetMatrix().GetRight() * (pPed->m_extractedVelocity.x * fExtractedMult);
-        vecNewSpeed += pPed->GetMatrix().GetForward() * (pPed->m_extractedVelocity.y * fExtractedMult);
-#else
         vecNewSpeed += pPed->GetMatrix().GetRight() * pPed->m_extractedVelocity.x;
         vecNewSpeed += pPed->GetMatrix().GetForward() * pPed->m_extractedVelocity.y;
-#endif
         pAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, ANIM_SWIM_DIVE);
         if (pAnim)
             vecNewSpeed.z = pAnim->GetCurrentTime() / pAnim->GetTotalTime() * -SWIM_DIVE_SINK_SPEED;
         break;
     case SWIM_UNDERWATER:
-#if defined(GTA_FIXES)
-        vecNewSpeed += pPed->GetMatrix().GetRight() * (pPed->m_extractedVelocity.x * fExtractedMult);
-        vecNewSpeed += CMaths::Cos(m_fDiveAngle) * pPed->GetMatrix().GetForward() *
-                       (pPed->m_extractedVelocity.y * fExtractedMult);
-        vecNewSpeed.z += pPed->m_extractedVelocity.y * fExtractedMult * CMaths::Sin(m_fDiveAngle);
-#else
         vecNewSpeed += pPed->GetMatrix().GetRight() * pPed->m_extractedVelocity.x;
         vecNewSpeed += CMaths::Cos(m_fDiveAngle) * pPed->GetMatrix().GetForward() * pPed->m_extractedVelocity.y;
         vecNewSpeed.z += pPed->m_extractedVelocity.y * CMaths::Sin(m_fDiveAngle);
-#endif
         vecNewSpeed.z += SWIM_UWATER_FLOAT_UP;
         break;
     }
@@ -2354,11 +2324,6 @@ void CTaskSimpleSwim::DestroyFxSystem()
     }
 }
 
-#if defined(GTA_FIXES)
-// a swimmer's wake, a 25 fps frame (#4956): PC's one a frame (Android holds it back to one every 100 ms instead,
-// m_nLastParticleTime, fewer than PC's 25 a second)
-#define SWIM_WAKES_PER_FRAME 1
-#endif
 
 // PC has no m_nLastParticleTime: the wake and the bubbles aren't held back to one every 100ms
 void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
@@ -2399,22 +2364,11 @@ void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
             angle = CGeneral::LimitAngle(angle) + 180.0f;
             FxPrtMult_c fxMults(1.0f, 1.0f, 1.0f, SWIM_WAKE_ALPHA, SWIM_WAKE_SIZE, 0.0f, SWIM_WAKE_LIFE);
             CVector vel(0.0f, 0.0f, 0.0f);
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956): the swimming wake, one a frame in PC (25 a second at
-            // 25 fps, 120 at 120), comes as often as at 25 fps; so do the crawl's stroke splashes below, made on every
-            // frame a hand or foot is near the surface, and the bubbles' chance a frame
-            int32 strokeFrames = FxParticlesThisFrame(SWIM_WAKES_PER_FRAME, pPed);
-            for (int32 wakes = strokeFrames; wakes > 0; wakes--)
-#endif
             g_fx.m_fxSysWake->AddParticle(&ripplePos, &vel, 0.0f, &fxMults, angle, FX_LIGHT_MULT_FULL,
                                           FX_LIGHT_MULT_LIMIT, false);
             pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_SWIM_WAKE, 0.0f, 1.0f, NULL, 0, 0, 0);
 
-#if defined(GTA_FIXES)
-            if (m_nSwimState == SWIM_CRAWL && strokeFrames > 0)
-#else
             if (m_nSwimState == SWIM_CRAWL)
-#endif
             {
                 RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)pPed->GetRwObject());
                 int32 boneId = RpHAnimIDGetIndex(pHierarchy, BONETAG_R_HAND);
@@ -2488,9 +2442,6 @@ void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
                     pPed->GetPlayerData()->m_fBreath / CStats::GetFatAndMuscleModifier(STAT_MODIFIER_BREATH_UNDERWATER);
                 chance = (100.0f - fBreathRatio * 100.0f) / SWIM_PLAYER_BUBBLE_CHANCE_DIV;
             }
-#if defined(GTA_FIXES)
-            for (int32 tries = FxParticlesThisFrame(SWIM_WAKES_PER_FRAME, pPed); tries > 0; tries--)
-#endif
             if (CGeneral::GetRandomNumberInRange(0, 100) < chance)
             {
                 RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)pPed->m_pRwObject);

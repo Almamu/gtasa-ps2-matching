@@ -246,9 +246,6 @@ void cBuoyancy::PreCalcSetup(CPhysical *pPhysical, float fBouyConst)
     fWaterLevel += fWaveOffset;
 }
 
-#if defined(GTA_FIXES)
-#define BUOYANCY_SURFACING_TIME_STEP 2.0f  // PC's 25 fps frame in time steps (#4956)
-#endif
 
 bool cBuoyancy::CalcBuoyancyForce(CPhysical *pPhysical, CVector *pCentreOfBuoyancy, CVector *pBuoyancyForce)
 {
@@ -261,19 +258,7 @@ bool cBuoyancy::CalcBuoyancyForce(CPhysical *pPhysical, CVector *pCentreOfBuoyan
         pBuoyancyForce->z = VolumeUnderWater * BuoyancyConstant * CTimer::GetTimeStep();
 
         float fDrag = pPhysical->m_vecMoveSpeed.z * pPhysical->m_fMass;
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC drops the buoyancy
-        // when the thing's rising momentum is over 4 times this frame's buoyancy impulse, which is so much a time
-        // step, so the faster the frame rate, the slower anything may float up (a ped under water: at most 3.5 m/s
-        // at 25 fps, 0.6 at 140, 0.3 at 300, under 0.1 uncapped). CJ rises after a dive at 0.83 m/s at 25 fps, 0.24
-        // at 300 fps and 0.04 uncapped (he stays under for 18 s and more, where 25 fps takes 4.5), and floating cars
-        // and objects hardly bob. Here the impulse it's compared with is a 25 fps frame's (the buoyancy a time step
-        // times BUOYANCY_SURFACING_TIME_STEP), so the limit is a speed, 25 fps's at every rate; at 25 fps nothing
-        // changes
-        if (fDrag > VolumeUnderWater * BuoyancyConstant * BUOYANCY_SURFACING_TIME_STEP * 4.0f)
-#else
         if (fDrag > pBuoyancyForce->z * 4.0f)
-#endif
         {
             pBuoyancyForce->z = CMaths::Max(0.0f, pBuoyancyForce->z - fDrag);
         }
@@ -529,10 +514,6 @@ bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVecto
     return false;
 }
 
-#if defined(GTA_FIXES)
-// a wading ped's wake, a 25 fps frame (#4956): PC's one a frame
-#define WADE_WAKES_PER_FRAME 1
-#endif
 
 void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector pos2, CVector normal, bool8 isPed)
 {
@@ -561,12 +542,6 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
         }
 
         int32 numParticles = MAX(1, (int32)(vecLength * 2.0f));
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956): PC adds these splashes (two a metre of the waterline, at
-        // least one) every frame something moves through the water, so many a 25 fps frame here, shared out by the
-        // game clock; and the wading wake below, one a frame in PC, as many a second as at 25 fps
-        numParticles = FxParticlesThisFrame(numParticles, pPhysical);
-#endif
 
         CVector vel;
         const float constA = 120.0f;
@@ -618,9 +593,6 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
                     pos.z += 0.5f;
                 }
 
-#if defined(GTA_FIXES)
-                for (int32 wakes = FxParticlesThisFrame(WADE_WAKES_PER_FRAME, pPhysical); wakes > 0; wakes--)
-#endif
                 g_fx.m_fxSysWake->AddParticle(&pos, &velWake, 0.0f, &fxMultsWake, angle, FX_LIGHT_MULT_FULL,
                                               FX_LIGHT_MULT_LIMIT, false);
 

@@ -75,9 +75,6 @@ void __cdecl _mm_setcsr(unsigned int csr);
 #include "../common/x86matvc.h"
 #include "../common/ssematml.h"
 #include "nodeD3D9SubmitNoLight.h"
-#if defined(GTA_PORT)
-#include "../common/portcpu.h"
-#endif
 
 /* Defined further down */
 RwBool _rwD3D9CameraBeginUpdate(void *out, void *cameraIn, RwInt32 in);
@@ -569,7 +566,6 @@ D3D9System(RwInt32 request, void *out, void *inOut, RwInt32 in)
         return TRUE;
 
     case rwDEVICESYSTEMFINALIZESTART:
-#if !defined(GTA_PORT)
         _rwProcessorInitialize();
 
         if (_rwD3D9CPUSupportsSSE)
@@ -608,14 +604,6 @@ D3D9System(RwInt32 request, void *out, void *inOut, RwInt32 in)
             _rwVectorSetMultFn(_rwIntelx86AsmV3dTransformPoint, _rwIntelx86AsmV3dTransformPoints,
                                _rwIntelx86AsmV3dTransformVector, _rwIntelx86AsmV3dTransformVectors);
         }
-#else
-        /* the ports' (#4472): no x87 control word to set (their floats are SSE's), no assembler for baprocfp.asm,
-           x86matml.asm and x86matvc.asm, and no inline asm for ssematml.c: flush to zero by the MXCSR intrinsics, and
-           bamatrix.c's and bavector.c's own C multiplies (NULL picks them) */
-        _rwPortSetMXCSR(_rwPortGetMXCSR() | 0x8000); /* MXCSR's flush-to-zero bit */
-        _rwMatrixSetMultFn(NULL);
-        _rwVectorSetMultFn(NULL, NULL, NULL, NULL);
-#endif
 
         return TRUE;
 
@@ -936,7 +924,6 @@ D3D9DeviceSystemStop(void *out __RWUNUSED__, void *inOut __RWUNUSED__, RwInt32 i
         NumDisplayModes = 0;
     }
 
-#if !defined(GTA_PORT)
     _rwProcessorRelease();
 
     if (_rwD3D9CPUSupportsSSE)
@@ -956,10 +943,6 @@ D3D9DeviceSystemStop(void *out __RWUNUSED__, void *inOut __RWUNUSED__, RwInt32 i
             ldmxcsr mxcsr
         }
     }
-#else
-    /* the ports' (#4472): flush to zero off, by the MXCSR intrinsics (no x87 control word to put back) */
-    _rwPortSetMXCSR(_rwPortGetMXCSR() & ~0x8000u); /* MXCSR's flush-to-zero bit */
-#endif
 
     for (n = 0; n < MAX_TRANSFORMS; n++)
     {
@@ -2051,11 +2034,7 @@ _rwD3D9CameraBeginUpdate(void *out __RWUNUSED__, void *cameraIn, RwInt32 in __RW
     D3DVIEWPORT9 viewport;
     RECT rect;
 
-#if !defined(GTA_PORT)
     _rwProcessorForceSinglePrecision();
-#else
-    /* the ports' (#4472): their floats are SSE's, single precision without an x87 control word */
-#endif
 
     dgGGlobals.curCamera = camera;
 

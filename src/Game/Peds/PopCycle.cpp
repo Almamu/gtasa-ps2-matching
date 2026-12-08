@@ -68,10 +68,6 @@ static float aDealerIncreaseOdds[POPCYCLE_MAX_DEALER_STRENGTH] = {0.05f, 0.2f, 0
 // used once with no meaning beyond it. Android's PopCycle.cpp has 30 of their 30 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
-#if defined(GTA_FIXES)
-// the LA riots' daylight dimming a time step (#4956): 0.01 a frame at PC's 25 fps, a frame being 2.0 of time step
-#define LA_RIOTS_LIGHT_PER_TIME_STEP 0.005f
-#endif
 
 void CPopCycle::Update()
 {
@@ -313,23 +309,6 @@ void CPopCycle::UpdatePercentages()
 
     float dayNightLightingMult = 1.0f - cbrGetDayNightBalanceParam();
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC moves the riots' daylight
-    // dimming by 0.01 a frame, so it came in and went in 1.6 s at 25 fps and in 0.13 s at 300 fps. Here it moves so
-    // much a time step, PC's 0.01 a frame at its 25 fps, so at 25 fps nothing changes
-    if (CGameLogic::LaRiotsActiveHere() && dayNightLightingMult > 0.5f)
-    {
-        gfLaRiotsLightMult -= LA_RIOTS_LIGHT_PER_TIME_STEP * CTimer::GetTimeStep();
-        if (gfLaRiotsLightMult < 0.6f)
-            gfLaRiotsLightMult = 0.6f;
-    }
-    else
-    {
-        gfLaRiotsLightMult += LA_RIOTS_LIGHT_PER_TIME_STEP * CTimer::GetTimeStep();
-        if (gfLaRiotsLightMult > 1.0f)
-            gfLaRiotsLightMult = 1.0f;
-    }
-#else
     if (CGameLogic::LaRiotsActiveHere() && dayNightLightingMult > 0.5f)
     {
         gfLaRiotsLightMult -= 0.01f;
@@ -342,7 +321,6 @@ void CPopCycle::UpdatePercentages()
         if (gfLaRiotsLightMult > 1.0f)
             gfLaRiotsLightMult = 1.0f;
     }
-#endif
 
     m_NumDealers_Peds = LocalPercDealers * CurrentMaxNumPeds;
     m_NumGangs_Peds = LocalPercGangs * CurrentMaxNumPeds;

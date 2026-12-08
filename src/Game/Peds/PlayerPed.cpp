@@ -295,10 +295,6 @@ Bool8 CPlayerPed::CanPlayerStartMission()
     return false;
 }
 
-#if defined(GTA_FIXES)
-// a fading drunkenness loses 1 for every 40 ms of the game clock (#4956): PC's frame at its 25 fps
-#define DRUNK_FADE_FRAME_MS 40
-#endif
 
 void CPlayerPed::ProcessControl()
 {
@@ -308,25 +304,6 @@ void CPlayerPed::ProcessControl()
     if (GetPlayerData()->m_nCarDangerCounter == 0)
         GetPlayerData()->m_pDangerCar = NULL;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC takes 1 off a fading
-    // drunkenness each frame, so a mission's drunk camera and blur wore off in 4 s at 25 fps (from 100) and in a
-    // third of a second at 300 fps. Here it's 1 for every 40 ms of the game clock (PC's 25 fps frame) the frame
-    // starts, so at 25 fps nothing changes
-    Int32 DrunkFadeSteps = CTimer::GetTimeInMilliseconds() / DRUNK_FADE_FRAME_MS -
-                           CTimer::GetPreviousTimeInMilliseconds() / DRUNK_FADE_FRAME_MS;
-    if (GetPlayerData()->m_bFadeDrunkenness && DrunkFadeSteps > 0)
-    {
-        if (GetPlayerData()->m_nDrunkenness - DrunkFadeSteps <= 0)
-        {
-            GetPlayerData()->m_nDrunkenness = 0;
-            CMBlur::ClearDrunkBlur();
-            GetPlayerData()->m_bFadeDrunkenness = false;
-        }
-        else
-            GetPlayerData()->m_nDrunkenness -= DrunkFadeSteps;
-    }
-#else
     if (GetPlayerData()->m_bFadeDrunkenness)
     {
         if (GetPlayerData()->m_nDrunkenness - 1 <= 0)
@@ -338,7 +315,6 @@ void CPlayerPed::ProcessControl()
         else
             GetPlayerData()->m_nDrunkenness -= 1;
     }
-#endif
 
     if (GetPlayerData()->m_nDrunkenness)
         CMBlur::SetDrunkBlur(GetPlayerData()->m_nDrunkenness / 255.0f);
@@ -2075,14 +2051,7 @@ void CPlayerPed::DrawTriangleForMouseRecruitPed() const
 
     CVector pos;
     CVector pos0, pos1, pos2;
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the triangle points down over the peds CJ can recruit. PC turned it over
-    // for PEDTYPE_GANG1 (the Ballas), but the recruitable peds are PEDTYPE_GANG2, CJ's Grove Street Families, as
-    // everywhere else in this file
-    if (m_pMouseLockOnRecruitPed->GetPedType() == PEDTYPE_GANG2)
-#else
     if (m_pMouseLockOnRecruitPed->GetPedType() == PEDTYPE_GANG1)
-#endif
     {
         pos = m_pMouseLockOnRecruitPed->GetPosition() + CVector(0.0f, 0.0f, 1.0f);
         pos0 = pos;
@@ -2429,25 +2398,10 @@ void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
     {
         if (pPad->GetGroupControlForward())
         {
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC disbands the
-            // group only on the frame the held time is exactly 1200 ms, so the frames' whole milliseconds have to
-            // add up to 1200 on the dot: at 25 fps (30 frames of 40 ms) they always do, but at 144 fps (frames of
-            // 6 and 7 ms), at 59.94 and at an uneven frame rate they mostly step over it, and holding the button
-            // then does nothing (the release only sends the group on below 1200 ms). Here the group is disbanded on
-            // the frame the held time reaches 1200 ms or passes it, once: at 25 fps nothing changes
-            UInt16 PressedBefore = GetPlayerData()->m_DPadUpPressedInMilliseconds;
-            GetPlayerData()->m_DPadUpPressedInMilliseconds += CTimer::GetTimeElapsedInMillisecondsNonClipped();
-            if (PressedBefore < PLAYER_GROUP_DISBAND_HOLD_TIME &&
-                GetPlayerData()->m_DPadUpPressedInMilliseconds >= PLAYER_GROUP_DISBAND_HOLD_TIME &&
-                !GetPlayerData()->m_GroupStuffDisabled)
-                DisbandPlayerGroup();
-#else
             GetPlayerData()->m_DPadUpPressedInMilliseconds += CTimer::GetTimeElapsedInMillisecondsNonClipped();
             if (GetPlayerData()->m_DPadUpPressedInMilliseconds == PLAYER_GROUP_DISBAND_HOLD_TIME &&
                 !GetPlayerData()->m_GroupStuffDisabled)
                 DisbandPlayerGroup();
-#endif
         }
         else
         {
@@ -2559,13 +2513,7 @@ void CPlayerPed::MakeThisPedJoinOurGroup(CPed *pCandidate)
 {
     if (pCandidate->m_nPedFlags.bDruggedUp)
     {
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the drugged-up gang member refuses, not CJ. PC had CJ say it, and CJ
-        // has no DRUGGED_IGNORE lines (only the gangs' table has them), so nothing was said
-        pCandidate->Say(CONTEXT_GLOBAL_DRUGGED_IGNORE, 0, 1.0f, false, false, false);
-#else
         Say(CONTEXT_GLOBAL_DRUGGED_IGNORE, 0, 1.0f, false, false, false);
-#endif
         return;
     }
 
@@ -2825,9 +2773,6 @@ bool CPlayerPed::HandleSprintEnergy(bool bSprint, float fRate)
     return false;
 }
 
-#if defined(GTA_FIXES)
-#define SPRINT_TAP_TIME_STEP 2.0f  // PC's 25 fps frame in time steps (#4956)
-#endif
 
 float CPlayerPed::ControlButtonSprint(eSprintType nSprintType)
 {
@@ -2843,23 +2788,9 @@ float CPlayerPed::ControlButtonSprint(eSprintType nSprintType)
 
     if (pPad->SprintJustDown() && bCanSprint)
     {
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The frame the sprint
-        // button goes down adds the tap and skips that frame's hold subtraction (fHoldSub a time step, below), so a
-        // tap is worth a frame's subtraction more than the button held: 1.4 at 25 fps, 1.2 at 30, 0.1 at 300. Tapped
-        // 5 times a second, the counter sits at 6.9 at 25 fps and 1.4 at 140 fps and above, and CJ's crawl swims
-        // 5.2 m/s against 4.6 (sprinting on foot and pedalling go through here too). Here the tap also gets the
-        // difference between a 25 fps frame's subtraction (SPRINT_TAP_TIME_STEP of time step) and this frame's, so
-        // every rate's tap is worth what 25 fps's is
-        GetPlayerData()->m_fSprintControlCounter = CMaths::Min(
-            PLAYER_SPRINT_SET[nSprintType].fMaxLimit,
-            GetPlayerData()->m_fSprintControlCounter + PLAYER_SPRINT_SET[nSprintType].fTapAdd +
-                PLAYER_SPRINT_SET[nSprintType].fHoldSub * (SPRINT_TAP_TIME_STEP - CTimer::GetTimeStep()));
-#else
         GetPlayerData()->m_fSprintControlCounter =
             CMaths::Min(PLAYER_SPRINT_SET[nSprintType].fMaxLimit,
                         GetPlayerData()->m_fSprintControlCounter + PLAYER_SPRINT_SET[nSprintType].fTapAdd);
-#endif
     }
     else if (pPad->GetSprint() && bCanSprint)
     {
@@ -2913,11 +2844,6 @@ void CPlayerPed::ResetPlayerBreath()
     GetPlayerData()->m_bRequireHandleBreath = false;
 }
 
-#if defined(GTA_FIXES)
-// the step drowning damage is dealt in (#4956): PC's 25 fps frame, 40 ms, and its time step there
-#define PLAYER_DROWN_FRAME_MS 40
-#define PLAYER_DROWN_FRAME_TIME_STEP 2.0f
-#endif
 
 void CPlayerPed::HandlePlayerBreath(bool bUnderwater, float fRate)
 {
@@ -2928,22 +2854,7 @@ void CPlayerPed::HandlePlayerBreath(bool bUnderwater, float fRate)
             GetPlayerData()->m_fBreath = CMaths::Max(0.0f, GetPlayerData()->m_fBreath - ts);
         else
         {
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC deals the time
-            // step times 3 a frame, cut to whole health, so the faster the frame rate the more is cut off, and from
-            // 150 fps (a step under 1/3) none is left: out of breath, CJ drowned in 20 s at 25 and 30 fps, 25 s at
-            // 60, 21 s at 140 and never at 300 fps or uncapped. Here PC's 25 fps damage, 6 a frame (times fRate,
-            // cut as PC cuts it), is dealt once for every 40 ms of the game clock the frame passed, PC's frame at
-            // its 25 fps: 20 s at every rate
-            Int32 nSteps = (Int32)(CTimer::GetTimeInMilliseconds() / PLAYER_DROWN_FRAME_MS -
-                                   CTimer::GetPreviousTimeInMilliseconds() / PLAYER_DROWN_FRAME_MS);
-            if (nSteps > 0)
-                CWeapon::GenerateDamageEvent(this, this, WEAPONTYPE_DROWNING,
-                                             nSteps * (Int32)(PLAYER_DROWN_FRAME_TIME_STEP * fRate * 3.0f),
-                                             PED_SPHERE_CHEST, 0);
-#else
             CWeapon::GenerateDamageEvent(this, this, WEAPONTYPE_DROWNING, (int32)(ts * 3.0f), PED_SPHERE_CHEST, 0);
-#endif
         }
     }
     else if (GetPlayerData()->m_fBreath < CStats::GetFatAndMuscleModifier(STAT_MODIFIER_BREATH_UNDERWATER))

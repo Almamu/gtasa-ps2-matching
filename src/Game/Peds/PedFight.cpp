@@ -254,15 +254,6 @@ void CPed::KillPedWithCar(CVehicle *pVehicle, float fImpulse, bool bAddAnims)
                                           80.0f);
             uint16 nLength = 40000 / nFreq;
             CPad::GetPad(0)->StartShake(nLength, nFreq, 0);
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the player's passengers comment on running a ped over. They only
-            // did in CAutomobile::VehicleDamage, when hitting a ped damaged the car (a ped gently pushed against a
-            // wall did, running one over mostly didn't). The ped-type voices have no CAR_HIT_PED lines, only
-            // TAXI_HIT_PED, so that's their fallback
-            CPed *pPassenger = pVehicle->PickRandomPassenger();
-            if (pPassenger && pPassenger->Say(CONTEXT_GLOBAL_CAR_HIT_PED, 0, 1.0f, false, false, false) < 0)
-                pPassenger->Say(CONTEXT_GLOBAL_TAXI_HIT_PED, 0, 1.0f, false, false, false);
-#endif
         }
 
         SetIsStanding(false);

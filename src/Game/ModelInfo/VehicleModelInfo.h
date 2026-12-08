@@ -328,13 +328,7 @@ public:
     virtual void ConvertAnimFileIndex();
     virtual int32 GetAnimFileIndex()
     {
-#if defined(GTA_PORT)
-        // an index in a pointer's slot (ConvertAnimFileIndex): a 64-bit port takes it through a pointer-wide integer.
-        // The matching builds keep the one cast, as an added one in a header moves the count-fragile functions
-        return (int32)(s_native)m_animFileIndex;
-#else
         return (int32)m_animFileIndex;
-#endif
     }
     int32 GetVehicleClass() const { return m_vehicleType; }
     void GetWheelPosn(int32 num, CVector &posn, bool bSkipTransforms);
@@ -413,22 +407,11 @@ public:
     char *GetCustomCarPlateText();
     // ahead of SetCustomCarPlateDesign, where libGTASA's DWARF declares it after GetCustomCarPlateDesign (:299):
     // script10.cpp's copies run CustomCarPlatingAvailable 46a540, SetCustomCarPlateDesign 46a550
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): every vehicle makes its own plate (CVehicle::CustomCarPlate_TextureCreate),
-    // so a custom plate's text or design is taken whether or not the model is loaded (PC needs the plate material
-    // SetCarCustomPlate finds once it is, and ignores a script's custom plate before it)
-    bool8 CustomCarPlatingAvailable() { return TRUE; }
-#else
     bool8 CustomCarPlatingAvailable() { return pCustomPlateMaterial != NULL; }
-#endif
     void SetCustomCarPlateDesign(uint8 carplateDesign) { nCarplateDesign = carplateDesign; }
     uint8 GetCustomCarPlateDesign() { return nCarplateDesign; }
     static RpMaterial *HasAlphaMaterialCB(RpMaterial *pMaterial, void *pData);
     static void SetEditableMaterials(RpClump *pClump);
-#if defined(GTA_FIXES)
-    // a detached part's (CObject::Render): its atomic's materials, as SetEditableMaterials does a clump's
-    static void SetEditableMaterials(RpAtomic *pAtomic);
-#endif
     static RpAtomic *SetEditableMaterialsCB(RpAtomic *pAtomic, void *pData);
     void SetAtomicRenderCallbacks();
     void SetVehicleComponentFlags(RwFrame *pFrame, uint32 flags);

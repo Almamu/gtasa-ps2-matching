@@ -7,12 +7,6 @@
 // 0x20038 bytes
 class CAEWMADecoder : public CAEStreamingDecoder
 {
-#if defined(PLATFORM_LINUX)
-    // the Linux port's: FFmpeg reading the track's data stream, as wmvcore's sync reader reads it on PC
-    // (port/linux/audio/usertracks_ffmpeg.cpp, which defines it)
-    bool m_bInitialised;
-    struct tPortAudioFile *m_pFile;
-#else
     bool m_bInitialised;  // 0x08
     QWORD m_cnsSampleTime;  // 0x10: the last sample's
     QWORD m_cnsSampleDuration;  // 0x18
@@ -24,7 +18,6 @@ class CAEWMADecoder : public CAEStreamingDecoder
     IWMSyncReader *m_pReader;  // 0x20030
 
     HRESULT GetAudioStreamNumber(IWMProfile *pProfile);
-#endif
 
 public:
     CAEWMADecoder(CAEDataStream *dataStream);

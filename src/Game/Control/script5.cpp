@@ -428,11 +428,7 @@ void CTheScripts::RemoveThisPed(CPed *pPed)
                 if (pPed->m_pMyVehicle->pDriver == pPed)
                 {
                     pPed->m_pMyVehicle->RemoveDriver(false);
-#if !defined(GTA_FIXES)
-                    // Fix from SilentPatch (MIT, by Silent), off under GTA_FIXES: RemoveDriver sets the status, and
-                    // this set a wreck abandoned again (CVehicle::RemoveDriver)
                     pPed->m_pMyVehicle->SetStatus(STATUS_ABANDONED);
-#endif
                     if (pPed->m_pMyVehicle->m_eDoorLockState == CARLOCK_LOCKED_INITIALLY)
                         pPed->m_pMyVehicle->m_eDoorLockState = CARLOCK_UNLOCKED;
                     if (pPed->GetPedType() == PEDTYPE_COP && pPed->m_pMyVehicle->IsLawEnforcementVehicle())

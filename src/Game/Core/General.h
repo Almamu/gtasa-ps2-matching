@@ -22,17 +22,6 @@ public:
     static void SetRandomSeed(uint32 seed) { srand(seed); }
     static int32 GetRandomNumber16() { return rand() & 0xffff; }
     static int32 GetRandomNumber() { return rand(); }
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): a random number from 0 to 0x7fffffff, the range of the PS2's rand() that
-    // some of the game's tests were written for. PC's rand() stops at RAND_MAX, 0x7fff (the ports' too), so those
-    // tests never or always pass. Three draws: 15, 15 and 1 bits
-    static int32 GetRandomNumber31()
-    {
-        int32 low = rand() & 0x7fff;
-        int32 middle = rand() & 0x7fff;
-        return low | (middle << 15) | ((rand() & 1) << 30);
-    }
-#endif
     // PC's test (Android's is `& 1`), as an if and else: a stored result then goes through al as the original's
     // (setl al; mov), which Process_DW_PlaneSpotterCam and Process_DW_HeliChaseCam need, where a ternary sets the byte in
     // memory or in cl (#2103). As a bare comparison CFireManager::Update calls an out-of-line copy (#1261)

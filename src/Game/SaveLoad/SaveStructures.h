@@ -5,9 +5,6 @@
 #include "../Maths/Vector.h"
 #include "../Maths/matrix.h"
 #include "../Weapons/Weapon.h"
-#if defined(GTA_PORT)
-#include "../Core/Arch64Serialize.h"
-#endif
 
 class CPlayerInfo;
 
@@ -68,12 +65,7 @@ public:
 class CVehicleSaveStructure
 {
 public:
-#if !defined(GTA_PORT)
     CMatrix m_Matrix;  // 0x00
-#else
-    // the ports save PC's 32-bit CMatrix (Arch64Serialize.h, #4421)
-    CMatrixSerialize m_Matrix;
-#endif
     UInt8 m_VehicleCreatedBy;  // 0x48: PC's Construct and Extract don't touch it
     uint8 m_Colour1;  // 0x49
     uint8 m_Colour2;  // 0x4a

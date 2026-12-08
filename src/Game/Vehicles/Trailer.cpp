@@ -467,16 +467,6 @@ bool CTrailer::GetTowHitchPos(CVector &vecResult, bool bGenericPosOk, CVehicle *
 
 bool CTrailer::GetTowBarPos(CVector &vecResult, bool bGenericPosOk, CVehicle *pVeh)
 {
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): an artict3 tows another trailer from its hook, the misc_b frame its model
-    // has at the back (CAR_MISC_B), so artict3s chain. PC's trailer gives a tow bar only when asked for the generic
-    // position, which a trailer's search for its tractor (ScanForTowLink) doesn't ask, so no trailer took another
-    if (GetModelIndex() == MODEL_ARTICT3 && m_aCarNodes[CAR_MISC_B])
-    {
-        vecResult = RwFrameGetLTM(m_aCarNodes[CAR_MISC_B])->pos;
-        return true;
-    }
-#endif
 
     if (bGenericPosOk || GetModelIndex() == MODEL_BAGBOXA || GetModelIndex() == MODEL_BAGBOXB)
     {

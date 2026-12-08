@@ -8,9 +8,6 @@
 #include "AEStreamingChannel.h"
 #include "AEStaticChannel.h"
 #include "../FrontEnd/Frontend.h"
-#if defined(GTA_FIXES)
-#include "../Core/Timer.h"
-#endif
 #include "../Maths/Maths.h"
 #include "../skeleton/skeleton.h"
 #include "../win/win.h"
@@ -313,16 +310,7 @@ void CAEAudioHardware::SetChannelFrequencyScalingFactor(Int16 ClientHandle, UInt
         m_fRequestedChannelFrequencyScalingFactors[ClientHandle + Channel] = fScalingFactor;
 }
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). RescaleChannelVolumes, once a
-// frame from Service, ducks every other sound under the loudest one above 0 dB (an explosion, a gunshot's crack,
-// mission dialogue) and lets them back up by 1.2 dB a frame once it's gone (0.5 dB for a sound with
-// AE_CHANNEL_SMOOTH_DUCKING), so 6 dB came back in 0.2 s at 25 fps, 0.04 s at 140 and 0.02 s at 300. Here the steps are
-// a time step's, half PC's a frame, so at 25 fps (2.0 of time step) nothing changes
-#define AE_DUCKING_RELEASE(step) ((step)*0.5f * CTimer::GetTimeStep())
-#else
 #define AE_DUCKING_RELEASE(step) (step)
-#endif
 
 void CAEAudioHardware::RescaleChannelVolumes()
 {
@@ -791,13 +779,7 @@ Bool8 CAEAudioHardware::Initialise()
 
     CoInitialize(NULL);
 
-#if defined(GTASA_PORT_NO_EAX)
-    // a build without Creative's EAX.DLL (the IDE projects' Normal|x64: it has no 64-bit build, #4835): DirectSound
-    // itself, as on a card without EAX. InitialiseEAX's property sets then fail and leave m_nDA8 2, as they do there
-    HRESULT hr = DirectSoundCreate8(NULL, &field_DA0, NULL);
-#else
     HRESULT hr = EAXDirectSoundCreate8(NULL, &field_DA0, NULL);
-#endif
     if (FAILED(hr))
         return false;
 

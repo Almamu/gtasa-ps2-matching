@@ -2042,25 +2042,6 @@ void CStreaming::MakeSpaceFor(int32 bytes)
     }
 }
 
-#if defined(GTA_FIXES)
-#include "fluff.h"
-
-// An escalator's owner deletes the escalator's step objects with its RwObject (CEntity::DeleteRwObject ->
-// RemoveEscalatorsForEntity -> CEscalator::SwitchOff). AddEntity's eviction runs inside CreateRwObject, mostly in the
-// middle of CRenderer's world scan, so evicting an owner deletes steps the scan is still using: the step being created
-// (its CreateRwObject then reads its NULL m_pRwObject: the crash at 1716,-1618, Commerce), or steps already on this
-// frame's render lists (CRenderer::PreRender then calls into freed objects) (#4860)
-static bool EntityOwnsActiveEscalator(CEntity *pEntity)
-{
-    for (Int32 C = 0; C < NUM_ESCALATORS; C++)
-    {
-        if (CEscalators::aArray[C].bUsed && CEscalators::aArray[C].bActive &&
-            CEscalators::aArray[C].pOwnerEntity == pEntity)
-            return true;
-    }
-    return false;
-}
-#endif
 
 CLink<CEntity *> *CStreaming::AddEntity(CEntity *pEntity)
 {
@@ -2073,13 +2054,7 @@ CLink<CEntity *> *CStreaming::AddEntity(CEntity *pEntity)
         CLink<CEntity *> *pLastLink = ms_rwObjectInstances.GetLast()->GetPrevious();
         while (pLastLink != ms_rwObjectInstances.GetFirst())
         {
-#if defined(GTA_FIXES)
-            // never an escalator's owner with its steps out: deleting its RwObject deletes them, perhaps pEntity
-            if (!pLastLink->item->m_nFlags.bImBeingRendered && !pLastLink->item->m_nFlags.bStreamingDontDelete &&
-                !EntityOwnsActiveEscalator(pLastLink->item))
-#else
             if (!pLastLink->item->m_nFlags.bImBeingRendered && !pLastLink->item->m_nFlags.bStreamingDontDelete)
-#endif
             {
                 pLastLink->item->DeleteRwObject();
                 break;

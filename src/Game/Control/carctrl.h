@@ -298,10 +298,6 @@
 #define DOGFIGHT_FLY_STRAIGHT_TIME 1500  // real name unknown
 #define DOGFIGHT_SHARP_TURN_TIME 700  // real name unknown
 #define DOGFIGHT_FLY_UP_TIME 3000  // real name unknown
-#if defined(GTA_FIXES)
-// the step an AI plane's dogfight chances are drawn in (#4956): PC's 25 fps frame, 40 ms
-#define DOGFIGHT_ROLL_FRAME_MS 40
-#endif
 #define HS_MISSILE_INTERVAL 2000  // real name unknown
 #define HS_MISSILE_MAX_DIST 160.0f  // real name unknown
 #define HS_MISSILE_MIN_DIST 30.0f  // real name unknown

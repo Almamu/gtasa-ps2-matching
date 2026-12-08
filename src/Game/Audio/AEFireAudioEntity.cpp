@@ -8,9 +8,6 @@
 #include "../Effects/fxSystem.h"
 #include "../Maths/Maths.h"
 #include "../Maths/Vector.h"
-#if defined(GTA_FIXES)
-#include "../Core/Timer.h"
-#endif
 
 float gfFireFrequencyVariations[AE_FIRE_NUM_FREQUENCY_VARIATIONS] = {1.16f, 1.08f, 1.0f, 0.92f, 0.84f};
 
@@ -54,15 +51,7 @@ void CAEFireAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, CVector &vPositio
     }
 }
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). UpdateParameters runs once a frame
-// for each fire sound: a fire's ignition whoosh comes up 2 dB a frame and then fades 0.75 dB a frame to -30 dB, and the
-// hiss of a fire put out fades 1 dB a frame. So the whoosh lasted 1.2 s at 25 fps, 0.21 s at 140 and 0.1 s at 300.
-// Here each step is a time step's, half PC's a frame, so at 25 fps (2.0 of time step) nothing changes
-#define AE_FIRE_SOUND_STEP(step) ((step)*0.5f * CTimer::GetTimeStep())
-#else
 #define AE_FIRE_SOUND_STEP(step) (step)
-#endif
 
 void CAEFireAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
 {

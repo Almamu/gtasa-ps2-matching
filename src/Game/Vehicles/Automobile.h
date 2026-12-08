@@ -43,11 +43,6 @@ static const float BILLS_EXTENSION_LIMIT = 1.0f;
 // what the taxi and cabbie add to their address for the roof light's corona id (Vehicle.h has the other vehicle ids).
 // Real name unknown: Android has the literal
 #define AUTOMOBILE_TAXI_LIGHT_CORONA_ID_OFFSET 17  // real name unknown
-#if defined(GTA_FIXES)
-// how often a burning plane or helicopter that isn't the player's may throw out an explosion
-// (ProcessCarOnFireAndExplode, #4956): PC's frame at its 25 fps
-#define BURNING_AIRCRAFT_EXPLOSION_FRAME_MS 40
-#endif
 // ProcessControl's nCarFlags, which ProcessAI and DoSoftGroundResistance add to (their nProcContFlags): extra grip and
 // drive force (the car cheats, AI cars chasing a wanted player, the rc bandit), more of both (a chaser far behind),
 // bogged down in soft ground (no bump shakes), and the taxi boost (nitro, a boost jump on the horn). Real names
@@ -409,9 +404,6 @@ public:
     void DoNitroEffect(float keyframeTime);
     void TowTruckControl();
     CPhysical *SpawnFlyingComponent(int32 index, uint32 type);
-#if defined(GTA_FIXES)
-    void HideDestroyedWheels(bool bSpawnFlyingComponents);
-#endif
     CPhysical *RemoveBonnetInPedCollision();
     void PopDoor(int32 index, eDoors iDoor, bool bSpawnStuff);
     void PopPanel(int32 index, ePanels iPanel, bool bSpawnStuff);

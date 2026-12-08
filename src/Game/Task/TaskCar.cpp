@@ -847,15 +847,7 @@ CTask *CTaskComplexEnterCar::CreateNextSubTask(CPed *pPed)
                     {
                         CEventDraggedOutCar event(m_pTargetVehicle, pPed, true);
                         m_pTargetVehicle->pDriver->GetPedIntelligence()->AddEvent(event, true);
-#if defined(GTA_FIXES)
-                        // Fix from SilentPatch (MIT, by Silent): the leave-and-die task is for a dead driver, as the
-                        // door-closing case below has it. PC's test is the wrong way round, so a ped entering from the
-                        // front passenger side with the door left open (the player holding throttle or brake) made a
-                        // live driver get out and die, and a dead one get out and walk off
-                        if (!m_pTargetVehicle->pDriver->IsAlive())
-#else
                         if (m_pTargetVehicle->pDriver->IsAlive())
-#endif
                             m_pTargetVehicle->pDriver->GetPedIntelligence()->AddTaskPrimaryMaybeInGroup(
                                 new CTaskComplexLeaveCarAndDie(m_pTargetVehicle,
                                                                CCarEnterExit::ComputeTargetDoorToExit(
@@ -3256,16 +3248,7 @@ bool CTaskSimpleCarDrive::ProcessPed(CPed *pPed)
     }
 
     // a passenger of the player's remarks on the driving, every 16384 frames (staggered by ped)
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC counts the 16384 in
-    // frames, so a passenger remarked every 11 minutes at 25 fps and every 55 s at 300 fps. Here they're 40 ms of the
-    // game clock (PC's 25 fps frame), tested on a frame that starts one, so at 25 fps the rate is PC's
-    if (CTimer::GetTimeInMilliseconds() / SPEECH_FRAME_MS !=
-            CTimer::GetPreviousTimeInMilliseconds() / SPEECH_FRAME_MS &&
-        (CTimer::GetTimeInMilliseconds() / SPEECH_FRAME_MS + pPed->RandomSeed) % CAR_DRIVE_PASSENGER_REMARK_FRAMES == 0)
-#else
     if ((CTimer::m_FrameCounter + pPed->RandomSeed) % CAR_DRIVE_PASSENGER_REMARK_FRAMES == 0)
-#endif
     {
         if (m_pTargetVehicle->pDriver && m_pTargetVehicle->pDriver != pPed && m_pTargetVehicle->pDriver->IsPlayer())
         {

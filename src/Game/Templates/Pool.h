@@ -216,16 +216,7 @@ inline T *CPool<T, S>::GetSlot(int32 index)
 template <typename T, typename S>
 inline T *CPool<T, S>::GetAt(int32 index)
 {
-#if defined(GTA_FIXES)
-    // A memory-safety fix of PC's own code (#4427, found by the sanitizer run): the scripts pass -1, their handle of
-    // no entity (a car or ped that was never made or is gone; CUpsideDownCarCheck::UpdateTimers, the 400-499
-    // commands), and PC reads the byte before the flags' block. If that byte happens to be 0xff (the allocator's, or
-    // whatever lies before the block), it returns the slot before the storage as an entity, which the caller reads and
-    // writes. Android tests for it, as here
-    if (index >= 0 && m_aFlags[index >> POOL_INDEX_SHIFT] == (index & POOL_INDEX_FLAGS_MASK))
-#else
     if (m_aFlags[index >> POOL_INDEX_SHIFT] == (index & POOL_INDEX_FLAGS_MASK))
-#endif
         return (T *)&m_aStorage[index >> POOL_INDEX_SHIFT];
     return NULL;
 }

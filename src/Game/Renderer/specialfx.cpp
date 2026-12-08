@@ -284,16 +284,6 @@ void C3dMarkers::DirectionArrowSet(CVector pos, float fSize, Int32 r, Int32 g, I
 
 // Both Scale loops index matrix's rows from esp ([esp + eax*4 + 0x40], counting eax up to 12): CMatrix::Scale steps its
 // row index by 4, which also gives the original's frame (matrix below aMat)
-#if defined(GTA_FIXES)
-// GTA_FIXES only (DirectionArrowsDraw's fix from SilentPatch): an atomic's geometry modulated by its material colour
-static RpAtomic *DirectionArrowModulateCB(RpAtomic *pAtomic, void *pData)
-{
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-
-    RpGeometrySetFlags(pGeometry, RpGeometryGetFlags(pGeometry) | rpGEOMETRYMODULATEMATERIALCOLOR);
-    return pAtomic;
-}
-#endif
 
 void C3dMarkers::DirectionArrowsDraw()
 {
@@ -379,13 +369,6 @@ void C3dMarkers::DirectionArrowsDraw()
 
             RpClumpForAllAtomics(pClump, User3dMarkerAtomicCB, NULL);
 
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the arrow's geometry modulates by its material colour. PC sets
-            // the material colours but leaves the flag to C3dMarker::AddMarker, which sets it on the cone clump's
-            // geometry (shared with its clones) only once a cone or arrow marker (an entry/exit's) has been made, so
-            // until then the race checkpoints' arrows didn't take their colours
-            RpClumpForAllAtomics(pClump, DirectionArrowModulateCB, NULL);
-#endif
             RpClumpRender(pClump);
 
             RwV3d scale;
@@ -630,21 +613,7 @@ void CSpecialFX::Render2DFXs()
         UInt32 Flash;
 
         // the snapshot freezes time for 20 frames, flashing for the first 10
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC counts the freeze and
-        // the flash in frames, so the faster the frame rate, the shorter the camera's photo froze the game: 0.84 s at
-        // 25 fps, 0.35 at 60, 0.15 at 140, 0.07 at 300 and 0.01 uncapped, with the flash gone in a few milliseconds.
-        // The game's clocks stand still while it's frozen (the time scale is 0), so here SnapShotFrames counts PC's
-        // 25 fps frames, SNAPSHOT_FRAME_MS (40) each, on the real clock (RsTimer) from the freeze's first frame,
-        // rounded to the nearest so that a 25 fps frame's jitter doesn't skip one. At 25 fps nothing changes
-        static UInt32 SnapShotStartTime;
-        if (SnapShotFrames == 0)
-            SnapShotStartTime = RsTimer();
-        SnapShotFrames = (RsTimer() - SnapShotStartTime + SNAPSHOT_FRAME_MS / 2) / SNAPSHOT_FRAME_MS + 1;
-        if (SnapShotFrames > 20)
-#else
         if (++SnapShotFrames > 20)
-#endif
         {
             bSnapShotActive = false;
             CTimer::SetTimeScale(1.0f);
@@ -2660,17 +2629,6 @@ void CMirrors::BeforeMainRender()
 
         if (!RsCameraBeginUpdate(Scene.camera))
         {
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the camera gets its own rasters and position back when its update
-            // can't begin (the game minimised next to a mirror, or a mirror raster that couldn't be made). PC returns
-            // with the mirror's rasters still on Scene.camera and the camera set up for the mirror, so the frame is
-            // drawn into the mirror's buffer and, once the device is restored, CMirrors::Init destroys the rasters the
-            // camera still holds (the crash)
-            RwCameraSetRaster(Scene.camera, OldRaster);
-            RwCameraSetZRaster(Scene.camera, OldZRaster);
-
-            TheCamera.RestoreCameraAfterMirror();
-#endif
             return;
         }
         {

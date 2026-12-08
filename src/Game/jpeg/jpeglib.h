@@ -4,13 +4,6 @@
 // jpeg_CreateDecompress. Names are those Android's jpeg.cpp uses.
 #pragma once
 
-#if defined(GTASA_PORT_IJG_JPEGLIB)
-// The Linux port builds libjpeg 6b from thirdparty/ and compiles jpeg.cpp against its real header (port/linux's
-// CMakeLists.txt): the layout below is i386's, so on a 64-bit target the sizes passed to jpeg_CreateCompress and
-// jpeg_CreateDecompress, and the error manager jpeg_std_error fills, would be too small
-#include <stdio.h>
-#include <jpeglib.h>
-#else
 
 #include <stddef.h>
 
@@ -123,4 +116,3 @@ boolean jpeg_resync_to_restart(j_decompress_ptr cinfo, int desired);
 #define jpeg_create_compress(cinfo) jpeg_CreateCompress((cinfo), JPEG_LIB_VERSION, sizeof(jpeg_compress_struct))
 #define jpeg_create_decompress(cinfo) jpeg_CreateDecompress((cinfo), JPEG_LIB_VERSION, sizeof(jpeg_decompress_struct))
 
-#endif

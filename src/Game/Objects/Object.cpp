@@ -409,30 +409,12 @@ void CObject::ProcessControl()
     if (!GetIsStuck() && !GetIsStatic() && !m_nPhysicalFlags.bDoorPhysics && !m_nPhysicalFlags.bHangingPhysics &&
         !m_nPhysicalFlags.bPoolBallPhysics)
     {
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). An object goes static once
-        // its speeds, averaged over about two frames, have been under 0.003 times the time step for more than 10
-        // frames: 440 ms under 0.3 m/s at 25 fps, 79 ms under 0.054 m/s at 140. A traffic cone dropped tilted onto the
-        // runway came to rest leaning 21 degrees 2.2 s later at 25 fps and was still rocking 7 s later at 140 and
-        // 300 fps. Here the test is 25 fps's whatever the frame, as CAutomobile::ProcessControl's (its comment); at
-        // 25 fps nothing changes
-        float fAverageKept = CMaths::Pow(STATIC_TEST_AVERAGE_KEPT, CTimer::GetTimeStep() / STATIC_TEST_FRAME_TIME_STEP);
-        m_vecAverageMoveSpeed = m_vecAverageMoveSpeed * fAverageKept + m_vecMoveSpeed * (1.0f - fAverageKept);
-        m_vecAverageTurnSpeed = m_vecAverageTurnSpeed * fAverageKept + m_vecTurnSpeed * (1.0f - fAverageKept);
-        if (m_vecAverageMoveSpeed.MagnitudeSqr() < CMaths::Sqr(0.003f * STATIC_TEST_FRAME_TIME_STEP) &&
-            m_vecAverageTurnSpeed.MagnitudeSqr() < CMaths::Sqr(0.003f * STATIC_TEST_FRAME_TIME_STEP))
-        {
-            if (CTimer::GetTimeInMilliseconds() / STATIC_TEST_FRAME_MS !=
-                CTimer::GetPreviousTimeInMilliseconds() / STATIC_TEST_FRAME_MS)
-                m_nNoOfStaticFrames++;
-#else
         m_vecAverageMoveSpeed = (m_vecAverageMoveSpeed + m_vecMoveSpeed) / 2.0f;
         m_vecAverageTurnSpeed = (m_vecAverageTurnSpeed + m_vecTurnSpeed) / 2.0f;
         if (m_vecAverageMoveSpeed.MagnitudeSqr() < CMaths::Sqr(0.003f * CTimer::GetTimeStep()) &&
             m_vecAverageTurnSpeed.MagnitudeSqr() < CMaths::Sqr(0.003f * CTimer::GetTimeStep()))
         {
             m_nNoOfStaticFrames++;
-#endif
             if (m_nNoOfStaticFrames > PHYSICAL_MAX_STATIC_FRAMES && !GetNeverGoStatic())
             {
                 m_nNoOfStaticFrames = PHYSICAL_MAX_STATIC_FRAMES;
@@ -609,11 +591,6 @@ void CObject::DoBurnEffect()
     float volume = (bbMax.x - bbMin.x) * (bbMax.y - bbMin.y) * (bbMax.z - bbMin.z);
 
     int32 numParticles = m_burnMult * volume / 20.0f;
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956): a burning object's smoke, so many particles a frame in PC
-    // (PreRender), so many a 25 fps frame here, shared out by the game clock (fx.h)
-    numParticles = FxParticlesThisFrame(numParticles, this);
-#endif
 
     for (int32 i = 0; i < numParticles; i++)
     {
@@ -664,16 +641,7 @@ void CObject::PreRender()
         if (m_nObjectFlags.bFadeOut)
         {
             int32 alpha = CVisibilityPlugins::GetClumpAlpha((RpClump *)GetRwObject());
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC takes
-            // OBJECT_FADE_OUT_STEP off a fading object's alpha each frame, so it's gone in 0.64 s at 25 fps and in
-            // 0.05 s at 300 fps. Here once for every 40 ms of the game clock the frame starts (PC's 25 fps frame), so
-            // at 25 fps nothing changes
-            alpha -= OBJECT_FADE_OUT_STEP * (int32)(CTimer::GetTimeInMilliseconds() / CLUMP_FADE_FRAME_MS -
-                                                    CTimer::GetPreviousTimeInMilliseconds() / CLUMP_FADE_FRAME_MS);
-#else
             alpha -= OBJECT_FADE_OUT_STEP;
-#endif
             if (alpha < 0)
                 alpha = 0;
 
@@ -710,16 +678,6 @@ void CObject::Render()
     if (m_nObjectFlags.bDoPreRenderButDontRender)
         return;
 
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): a detached vehicle part keeps the vehicle's colours and is drawn from both
-    // sides. The original sets the car's remap texture and colours on the model info here, but nothing applies them to
-    // the part's materials (only CVehicle::SetupRender's SetEditableMaterials does, for a whole vehicle), so the part
-    // was drawn in its model's placeholder colours (which the car pipeline turns black), and with back faces culled,
-    // where a vehicle is drawn with culling off. Now its materials get the colours for the draw and are put back after,
-    // with culling off around it. Its lighting is SpawnFlyingComponent's bLightObject (Automobile.cpp).
-    bool bCarPart = false;
-    void *savedCullMode = NULL;
-#endif
 
     if (m_nParentModelIndex != -1 && ObjectCreatedBy == TEMP_OBJECT && m_nObjectFlags.bParentIsACar)
     {
@@ -727,30 +685,10 @@ void CObject::Render()
         pModelInfo->SetRemapTexture(m_pRemapTexture);
         pModelInfo->SetVehicleColour(m_colour1, m_colour2, m_colour3, m_colour4);
 
-#if defined(GTA_FIXES)
-        if (m_pRwObject)
-        {
-            bCarPart = true;
-            if (RwObjectGetType(m_pRwObject) == rpATOMIC)
-                CVehicleModelInfo::SetEditableMaterials((RpAtomic *)m_pRwObject);
-            else
-                CVehicleModelInfo::SetEditableMaterials((RpClump *)m_pRwObject);
-
-            RwRenderStateGet(rwRENDERSTATECULLMODE, &savedCullMode);
-            RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-        }
-#endif
     }
 
     CEntity::Render();
 
-#if defined(GTA_FIXES)
-    if (bCarPart)
-    {
-        CVehicleModelInfo::ResetEditableMaterials(NULL);
-        RwRenderStateSet(rwRENDERSTATECULLMODE, savedCullMode);
-    }
-#endif
 }
 
 void CObject::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingShift, bool &bSkipTestEntirely,
@@ -1447,32 +1385,6 @@ void CObject::Teleport(CVector NewCoors, Bool8 bClearOrientation)
 
 void CObject::TryToFreeUpTempObjects(int32 num)
 {
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the vending machine crash after long use. PC frees only temporary objects
-    // that aren't on screen, so when the object pool is full and the temporary objects are in view (such as the objects
-    // a script leaves behind, which its clean-up makes temporary objects for five and a half hours) it frees none,
-    // CObject::Create's second try fails too and returns NULL, and its callers, the scripts' object creation among
-    // them, use it without a test. When the first pass (PC's) frees fewer than asked, a second one frees temporary
-    // objects in view too
-    CObjectPool &pObjPool = CPools::GetObjectPool();
-
-    for (int32 pass = 0; pass < 2 && num > 0; pass++)
-    {
-        int32 i = pObjPool.GetSize();
-
-        while (i && num > 0)
-        {
-            i--;
-            CObject *pObj = pObjPool.GetSlot(i);
-            if (pObj && pObj->ObjectCreatedBy == TEMP_OBJECT && (pass > 0 || !pObj->IsVisible()))
-            {
-                CWorld::Remove(pObj);
-                delete pObj;
-                num--;
-            }
-        }
-    }
-#else
     CObject *pObj;
     CObjectPool &pObjPool = CPools::GetObjectPool();
     int32 i = pObjPool.GetSize();
@@ -1494,7 +1406,6 @@ void CObject::TryToFreeUpTempObjects(int32 num)
             }
         }
     }
-#endif
 }
 
 void CObject::DeleteAllTempObjects()

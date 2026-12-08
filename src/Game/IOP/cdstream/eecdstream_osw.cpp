@@ -53,15 +53,6 @@ BOOL streamingInitialized;  // the reader thread runs the reads
 DWORD streamCreateFlags;  // CreateFileA's flags for the images, besides FILE_FLAG_RANDOM_ACCESS and read-only
 static int lastPosnRead = 0;
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): CdStreamSync and the stream thread under one lock. PC's CdStreamSync tests the
-// channel's size and then sets sync and waits on its semaphore, while the thread clears the size and then posts only if
-// sync is set: a read that ends between the test and the set is never posted, and the wait never ends (the black screen
-// entering or leaving an interior that setting the game to one CPU core used to hide; the Linux port's cdstream
-// waits on a condition under a mutex instead). Held, the test and the set and the thread's clear and test can't
-// interleave.
-static CRITICAL_SECTION cdStreamSyncLock;
-#endif
 
 int32 GetGTA3ImgSize()
 {
@@ -75,9 +66,6 @@ void CdStreamShutdown()
         LocalFree(gChannelRequestQ.pMem);
         CloseHandle(cdSemaphore);
         CloseHandle(cdThread);
-#if defined(GTA_FIXES)
-        DeleteCriticalSection(&cdStreamSyncLock);
-#endif
 
         {
             int32 i;
@@ -139,20 +127,6 @@ int CdStreamSync(int cid)
 
     if (streamingInitialized)
     {
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the size's test and sync's set under the thread's lock (above)
-        EnterCriticalSection(&cdStreamSyncLock);
-        if (pReadInfo->size)
-        {
-            pReadInfo->sync = true;
-            LeaveCriticalSection(&cdStreamSyncLock);
-            WaitForSingleObject(pReadInfo->semaphore, INFINITE);
-            EnterCriticalSection(&cdStreamSyncLock);
-        }
-
-        pReadInfo->loading = false;
-        LeaveCriticalSection(&cdStreamSyncLock);
-#else
         if (pReadInfo->size)
         {
             pReadInfo->sync = true;
@@ -160,7 +134,6 @@ int CdStreamSync(int cid)
         }
 
         pReadInfo->loading = false;
-#endif
         return pReadInfo->error;
     }
 
@@ -264,17 +237,10 @@ DWORD WINAPI CdStreamThread(LPVOID data)
 
         RemoveFirstInQueue(&gChannelRequestQ);
 
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the size's clear and sync's test under CdStreamSync's lock (above)
-        EnterCriticalSection(&cdStreamSyncLock);
-#endif
         pReadInfo->size = 0;
         if (pReadInfo->sync)
             ReleaseSemaphore(pReadInfo->semaphore, 1, NULL);
         pReadInfo->loading = false;
-#if defined(GTA_FIXES)
-        LeaveCriticalSection(&cdStreamSyncLock);
-#endif
     }
 }
 
@@ -375,9 +341,6 @@ bool CdStreamClose(int32 image)
 void CdStreamInitThread()
 {
     SetLastError(0);
-#if defined(GTA_FIXES)
-    InitializeCriticalSection(&cdStreamSyncLock);  // CdStreamSync's and the thread's (above)
-#endif
 
     {
         int i;

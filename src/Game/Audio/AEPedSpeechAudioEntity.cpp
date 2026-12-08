@@ -41,10 +41,6 @@
 // ModelToVoice's tables, from the original's data
 #include "AEPedSpeechAudioEntityData.inl"
 
-#if defined(GTA_FIXES)
-// AddSayEvent's fallback for CJ's weather replies (SilentPatch's): GetSoundAndBankIDs takes the CD mood while it's set
-static bool s_bForceCJMoodCD = false;
-#endif
 
 // The numbers left bare in this file (#4452) are Android's literals too, with no name known: random ranges (the
 // conversation types 1-10, of which 1-4 have three exchanges, 5-8 two and 9-10 one; the first next-play times, 3 to
@@ -218,19 +214,6 @@ Int16 CAEPedSpeechAudioEntity::AddSayEvent(tAudioEvent AudioEvent, Int16 GlobalS
     }
 
     SoundVariation = GetSoundAndBankIDs(GlobalSpeechContext, &PedTypeSpecificSpeechContext);
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): CJ's weather replies are recorded only in his CD and CF moods, and the
-    // moods' fallbacks (GetNextMoodToUse) lead to CR, never to CD, so in any other mood he said nothing. Those two
-    // replies fall back to the CD mood
-    if (SoundVariation < 0 && m_PedType == PED_TYPE_PLAYER &&
-        (GlobalSpeechContext == CONTEXT_GLOBAL_WEATHER_DISL_REPLY ||
-         GlobalSpeechContext == CONTEXT_GLOBAL_WEATHER_LIKE_REPLY))
-    {
-        s_bForceCJMoodCD = true;
-        SoundVariation = GetSoundAndBankIDs(GlobalSpeechContext, &PedTypeSpecificSpeechContext);
-        s_bForceCJMoodCD = false;
-    }
-#endif
     if (SoundVariation < 0)
         return -1;
 
@@ -610,107 +593,6 @@ Int16 CAEPedSpeechAudioEntity::GetAudioPedType(char *pString)
     return -1;
 }
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): the speech tables' misfiled and unlinked lines, fixed once at start-up
-// (idempotent: StaticInitialise may run again).
-// - Lines under the wrong context of a ped type's table: moved where the game looks, for any voice that has lines in
-//   the first context and none in the second, as SilentPatch does. Pedestrians: VBFYST2's lines are under four
-//   misspelt contexts no code asks for (CONTEXT_GEN_CHA, RUN_FROM_FIGH, SAVE, SHOCKE, next to CHAT, RUN_FROM_FIGHT,
-//   SAVED, SHOCKED), VWMOTR1's being-mugged lines under MUGGING (a mugger's) instead of MUGGED. Shopkeepers: the
-//   barbers', tattooists' and AmmuNation's spooked lines under SHOOT_GENERIC instead of SHOP_CLOSED, one voice's under
-//   CAR_ON_FIRE instead of CAR_FIRE. CJ: his lines for jacking a woman's car under JACKING_CAR_FEMALE instead of
-//   JACKING_CAR_FEM. Gangs: FAM3's under ATTACK_PLAYER_LIKE instead of ATTACK_BY_PLAYER_LIKE. Cops: LAPDM1's arrest
-//   lines under ARREST_CRIMINAL instead of ARREST_CRIM.
-// - Global contexts with no line for a ped type though its table has them (gSpeechContextLookup's -1): the girlfriends'
-//   and shopkeepers' conversation lines, CJ's cheers for a district taken in a gang war (CGangWars::CheerVictory), and
-//   the gangs' taunts at the Triads, the Rifa and the Da Nang Boys
-template <typename T, int32 NumVoices>
-static void MoveSpeechContext(T (*pLookup)[NumVoices][2], int32 Voice, int32 From, int32 To, T NoSound)
-{
-    if (pLookup[From][Voice][0] != NoSound && pLookup[From][Voice][1] != NoSound &&
-        pLookup[To][Voice][0] == NoSound && pLookup[To][Voice][1] == NoSound)
-    {
-        pLookup[To][Voice][0] = pLookup[From][Voice][0];
-        pLookup[To][Voice][1] = pLookup[From][Voice][1];
-        pLookup[From][Voice][0] = NoSound;
-        pLookup[From][Voice][1] = NoSound;
-    }
-}
-
-static void SetSpecificSpeechContext(Int16 GlobalSpeechContext, Int16 PedType, Int16 SpecificSpeechContext)
-{
-    for (int32 i = 0; gSpeechContextLookup[i][0] != -1; i++)
-    {
-        if (gSpeechContextLookup[i][0] == GlobalSpeechContext)
-        {
-            if (gSpeechContextLookup[i][PedType + 1] == -1)
-                gSpeechContextLookup[i][PedType + 1] = SpecificSpeechContext;
-            return;
-        }
-    }
-}
-
-void CAEPedSpeechAudioEntity::FixSpeechLookups()
-{
-    for (int32 i = 0; i < VOICE_GEN_END; i++)
-    {
-        MoveSpeechContext(gGenSpeechLookup, i, CONTEXT_GEN_CHA, CONTEXT_GEN_CHAT, (unsigned char)255);
-        MoveSpeechContext(gGenSpeechLookup, i, CONTEXT_GEN_RUN_FROM_FIGH, CONTEXT_GEN_RUN_FROM_FIGHT, (unsigned char)255);
-        MoveSpeechContext(gGenSpeechLookup, i, CONTEXT_GEN_SAVE, CONTEXT_GEN_SAVED, (unsigned char)255);
-        MoveSpeechContext(gGenSpeechLookup, i, CONTEXT_GEN_SHOCKE, CONTEXT_GEN_SHOCKED, (unsigned char)255);
-    }
-    MoveSpeechContext(gGenSpeechLookup, VOICE_GEN_VWMOTR1, CONTEXT_GEN_MUGGING, CONTEXT_GEN_MUGGED, (unsigned char)255);
-    for (int32 i = 0; i < VOICE_GFD_END; i++)
-    {
-        MoveSpeechContext(gGfdSpeechLookup, i, CONTEXT_GFD_SHOOT_GENERIC, CONTEXT_GFD_SHOP_CLOSED, (short)-1);
-        MoveSpeechContext(gGfdSpeechLookup, i, CONTEXT_GFD_CAR_ON_FIRE, CONTEXT_GFD_CAR_FIRE, (short)-1);
-    }
-    for (int32 i = 0; i < VOICE_PLY_END; i++)
-        MoveSpeechContext(gPlySpeechLookup, i, CONTEXT_PLY_JACKING_CAR_FEMALE, CONTEXT_PLY_JACKING_CAR_FEM, (short)-1);
-    for (int32 i = 0; i < VOICE_GNG_END; i++)
-        MoveSpeechContext(gGngSpeechLookup, i, CONTEXT_GNG_ATTACK_PLAYER_LIKE, CONTEXT_GNG_ATTACK_BY_PLAYER_LIKE, (short)-1);
-    for (int32 i = 0; i < VOICE_EMG_END; i++)
-        MoveSpeechContext(gEmgSpeechLookup, i, CONTEXT_EMG_ARREST_CRIMINAL, CONTEXT_EMG_ARREST_CRIM, (short)-1);
-
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_CONV_IGNORED, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_CONV_IGNORED);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_GUN_COOL, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_GUN_COOL);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_LIKE_DISMISS_REPLY, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_LIKE_DISMISS_REPLY);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_AGREE_BAD, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_AGREE_BAD);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_AGREE_GOOD, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_AGREE_GOOD);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_ANS_NO, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_ANS_NO);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_DISMISS, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_DISMISS);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_GREET_FEM, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_GREET_FEM);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_GREET_MALE, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_GREET_MALE);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_PART_FEM, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_PART_FEM);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_PART_MALE, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_PART_MALE);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_QUESTION, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_QUESTION);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_STATE_BAD, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_STATE_BAD);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_PCONV_STATE_GOOD, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_PCONV_STATE_GOOD);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_SAVED, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_SAVED);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_SHOCKED, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_SHOCKED);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TRAPPED, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_TRAPPED);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_GUN_RUN, PED_TYPE_GIRLFRIEND, CONTEXT_GFD_GUN_RUN);
-
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_LAS_COLINAS, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_LAS_COLINAS);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_LOS_FLORES, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_LOS_FLORES);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_EAST_BEACH, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_EAST_BEACH);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_EAST_LS, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_EAST_LS);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_JEFFERSON, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_JEFFERSON);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_GLEN_PARK, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_GLEN_PARK);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_IDLEWOOD, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_IDLEWOOD);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_GANTON, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_GANTON);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_LITTLE_MEXICO, PED_TYPE_PLAYER,
-                             CONTEXT_PLY_TAKE_TURF_LITTLE_MEXICO);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_WILLOWFIELD, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_WILLOWFIELD);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_PLAYA_DEL_SEVILLE, PED_TYPE_PLAYER,
-                             CONTEXT_PLY_TAKE_TURF_PLAYA_DEL_SEVILLE);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_TAKE_TURF_TEMPLE, PED_TYPE_PLAYER, CONTEXT_PLY_TAKE_TURF_TEMPLE);
-
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_ABUSE_TRIAD, PED_TYPE_GANG, CONTEXT_GNG_ABUSE_GANG_TRIADS);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_ABUSE_RIFA, PED_TYPE_GANG, CONTEXT_GNG_ABUSE_GANG_SFR);
-    SetSpecificSpeechContext(CONTEXT_GLOBAL_ABUSE_DA_NANG, PED_TYPE_GANG, CONTEXT_GNG_ABUSE_GANG_DNB);
-}
-#endif
 
 Int16 CAEPedSpeechAudioEntity::GetVoice(char *pString, Int16 AudioPedType)
 {
@@ -722,16 +604,6 @@ Int16 CAEPedSpeechAudioEntity::GetVoice(char *pString, Int16 AudioPedType)
             if (!strcmp(pString, gGenSpeechVoiceLookup[i]))
                 return i;
         }
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): peds.ide and this table spell two voices differently, so the models
-        // had none and never spoke: BMYPIMP's VOICE_GEN_BMYPI is VOICE_GEN_BYMPI here (the model's name has BMY), and
-        // WMYSGRD's VOICE_GEN_WMYSGRAD is VOICE_GEN_WMYSGRD here (as its sound bank, SPC_GA_WMYSGRD). Either spelling
-        // finds the voice
-        if (!strcmp(pString, "VOICE_GEN_BMYPI"))
-            return VOICE_GEN_BYMPI;
-        if (!strcmp(pString, "VOICE_GEN_WMYSGRAD"))
-            return VOICE_GEN_WMYSGRD;
-#endif
         return -1;
     case PED_TYPE_EMG:
         for (int i = 0; i < VOICE_EMG_END; i++)
@@ -2001,11 +1873,7 @@ Int16 CAEPedSpeechAudioEntity::GetSoundAndBankIDs(Int16 GlobalSpeechContext, Int
         case PED_TYPE_PLAYER:
             if (PedTypeSpecificSpeechContext > CONTEXT_PLY_END)
                 return -1;
-#if defined(GTA_FIXES)
-            MoodToUse = s_bForceCJMoodCD ? (Int16)MOOD_CD : GetCurrentCJMood();  // AddSayEvent's weather fallback
-#else
             MoodToUse = GetCurrentCJMood();
-#endif
             while (true)
             {
                 VoiceToUse = GetVoiceForMood(MoodToUse);

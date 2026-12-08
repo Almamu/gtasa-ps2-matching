@@ -39,20 +39,6 @@ static const float DOOR_SPEED_MAX_CAPPED_CHASSIS = 0.02f;
 static const float DOOR_SPEED_MAX_CAPPED_FIRETRUCK = 0.05f;
 static const float DOOR_SPRING_RATE_FIRETRUCK = 0.01f;
 static const float DOOR_SLAM_SHUT_SPEED = 0.1f;
-#if defined(GTA_FIXES)
-// CDoor::Process's per-time-step forms (#4850, #4956), m_fAngVel staying in radians per 25 fps frame: PC's values a
-// frame at its 25 fps, a frame being 2.0 of time step. An amount is half its value a frame, a damping its square root.
-// The share of m_fAngVel the angle moves by a time step (all of it in a 25 fps frame)
-static const float DOOR_ANG_VEL_PER_TIME_STEP = 0.5f;
-// the push under which a still door isn't moved: DOOR_SPEED_MIN_LIMIT (0.001) a frame at PC's 25 fps
-static const float DOOR_SPEED_MIN_LIMIT_PER_TIME_STEP = 0.0005f;
-// the dampings: DOOR_DAMP_RATE, _BOAT, _FIRETRUCK and _BONNET (0.97, 0.98, 0.92, 0.97) a frame at PC's 25 fps, per
-// time step
-static const float DOOR_DAMP_RATE_PER_TIME_STEP = 0.9848858f;
-static const float DOOR_DAMP_RATE_BOAT_PER_TIME_STEP = 0.9899495f;
-static const float DOOR_DAMP_RATE_FIRETRUCK_PER_TIME_STEP = 0.9591663f;
-static const float DOOR_DAMP_RATE_BONNET_PER_TIME_STEP = 0.9848858f;
-#endif
 
 bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOldTurnSpeed, CVector &vecOffset)
 {
@@ -108,19 +94,6 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
         break;
     }
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4850, GTA_FIXES: docs/decompiling.md): PC keeps m_fAngVel in radians
-    // per frame, damps it by a fixed factor each frame, adds it to the angle once a frame and latches the door when it
-    // shuts faster than DOOR_SLAM_SHUT_SPEED radians a frame, while the push it gets (the change in the car's velocity
-    // over the frame) goes with the time step. So the faster the frame rate, the harder the damping and the faster in
-    // radians a second a door has to shut to latch: at 100 fps a door that a turn swings shut and latches at 25 fps
-    // bounces off its frame and stays open. Here m_fAngVel is in radians per 25 fps frame (PC's default rate, a frame
-    // of 2.0 of time step) at every rate, and what PC does to it once a frame is done per time step: the dampings are
-    // their per-time-step factors raised to the time step, the angle moves by half of m_fAngVel a time step, a push is
-    // compared with half the minimum a time step, and the limits stay as they were: at 25 fps nothing changes. Its
-    // units stay per frame, not per time step, so the caps, the slam speed and the pops that set it (CAutomobile's
-    // 0.2 and -2.0) keep PC's values
-#endif
 
     if (m_nDirn & DOOR_FLAG_SPRING)
     {
@@ -135,12 +108,7 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
     }
     else
     {
-#if defined(GTA_FIXES)
-        if (CMaths::Abs(fAngVel) > DOOR_SPEED_MIN_LIMIT_PER_TIME_STEP * CTimer::GetTimeStep() ||
-            CMaths::Abs(m_fAngVel) > DOOR_SPEED_MIN_LIMIT)
-#else
         if (CMaths::Abs(fAngVel) > DOOR_SPEED_MIN_LIMIT || CMaths::Abs(m_fAngVel) > DOOR_SPEED_MIN_LIMIT)
-#endif
             m_fAngVel += fAngVel;
     }
 
@@ -153,19 +121,6 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
         m_fAngVel *= CMaths::Pow(fRate, CTimer::GetTimeStep());
         m_fAngVel -= m_fAngle * DOOR_SPRING_RATE_CHASSIS * CTimer::GetTimeStep();
     }
-#if defined(GTA_FIXES)
-    else if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
-        m_fAngVel *= CMaths::Pow(DOOR_DAMP_RATE_BOAT_PER_TIME_STEP, CTimer::GetTimeStep());
-    else if (pVehicle->GetModelIndex() == MODEL_FIRELA)
-    {
-        m_fAngVel *= CMaths::Pow(DOOR_DAMP_RATE_FIRETRUCK_PER_TIME_STEP, CTimer::GetTimeStep());
-        m_fAngVel -= m_fAngle * DOOR_SPRING_RATE_FIRETRUCK * CTimer::GetTimeStep();
-    }
-    else if (m_nDirn & DOOR_FLAG_BONNET)
-        m_fAngVel *= CMaths::Pow(DOOR_DAMP_RATE_BONNET_PER_TIME_STEP, CTimer::GetTimeStep());
-    else
-        m_fAngVel *= CMaths::Pow(DOOR_DAMP_RATE_PER_TIME_STEP, CTimer::GetTimeStep());
-#else
     else if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
         m_fAngVel *= DOOR_DAMP_RATE_BOAT;
     else if (pVehicle->GetModelIndex() == MODEL_FIRELA)
@@ -177,7 +132,6 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
         m_fAngVel *= DOOR_DAMP_RATE_BONNET;
     else
         m_fAngVel *= DOOR_DAMP_RATE;
-#endif
 
     float fCapSpeed = DOOR_SPEED_MAX_CAPPED;
     if (m_nDirn & DOOR_FLAG_SPRING)
@@ -193,11 +147,7 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2396).
     // fAngle isn't in the DWARF. Android has m_fAngle += m_fAngVel and compares m_fAngle below;
     // the original keeps the new angle on the x87 stack for the comparisons, as cl does only for a named float local
-#if defined(GTA_FIXES)
-    float fAngle = m_fAngle + m_fAngVel * DOOR_ANG_VEL_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
     float fAngle = m_fAngle + m_fAngVel;
-#endif
     m_fAngle = fAngle;
 
     if (!(m_nDirn & DOOR_FLAG_KEEP_STATE))

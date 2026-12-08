@@ -151,16 +151,6 @@ static const float FALL_HURT_SPEED_V = -0.25f;
 static const float FALL_HURT_MULT_H = 100.0f;
 static const float FALL_HURT_MULT_V = 400.0f;
 static const float FALL_HURT_SPEED_DIE = -0.6f;
-#if defined(GTA_FIXES)
-// how long the landing's collapse anim counts as the fall anim (ProcessEntityCollision, #4956): its first frames, before
-// the ped first touches down (7-21 ms in on flat ground at 140 and 300 fps), but less than one of PC's 25 fps frames
-// even when the frame limiter runs one a little short (39.5 ms). At 25 fps the fall anim is still on in the frame the
-// collapse anim starts and gone in the next, so only that first frame ever counted there
-#define FALL_COLLAPSE_LANDING_TIME 0.035f
-// PC's 25 fps frame as a time step: while a ped falls with the fall anim on, his leg line reaches as far below as a
-// frame of this step would carry it (ProcessEntityCollision, #4956)
-#define FALL_LEG_LINE_TIME_STEP 2.0f
-#endif
 const float BIKE_RIDING_SKILL_LIMIT = 1000.0f;
 
 #include "../Core/Main.h"
@@ -1744,26 +1734,6 @@ void CPed::ProcessControl()
 
     int32 alpha = CVisibilityPlugins::GetClumpAlpha((RpClump *)GetRwObject());
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC steps the alpha of a
-    // ped fading out by 8 and in by 16 each frame, so the fades take 1.28 s and 0.64 s at 25 fps, 0.11 s and 0.05 s at
-    // 300 fps, and new peds pop in. Here the step is taken once for every 40 ms of the game clock the frame
-    // starts (PC's 25 fps frame), so at 25 fps, where every frame starts one, nothing changes
-    int32 FadeSteps = CTimer::GetTimeInMilliseconds() / CLUMP_FADE_FRAME_MS -
-                      CTimer::GetPreviousTimeInMilliseconds() / CLUMP_FADE_FRAME_MS;
-    if (m_nPedFlags.bFadeOut)
-    {
-        alpha -= PED_FADE_OUT_STEP * FadeSteps;
-        if (alpha < 0)
-            alpha = 0;
-    }
-    else if (alpha < 255)
-    {
-        alpha += PED_FADE_IN_STEP * FadeSteps;
-        if (alpha > 255)
-            alpha = 255;
-    }
-#else
     if (m_nPedFlags.bFadeOut)
     {
         alpha -= PED_FADE_OUT_STEP;
@@ -1776,7 +1746,6 @@ void CPed::ProcessControl()
         if (alpha > 255)
             alpha = 255;
     }
-#endif
 
     CVisibilityPlugins::SetClumpAlpha((RpClump *)GetRwObject(), alpha);
 
@@ -1909,26 +1878,10 @@ void CPed::ProcessControl()
 
     if ((m_nPedFlags.bPedIsBleeding || BleedingFrames) && CLocalisation::Blood() && !m_nPedFlags.bInVehicle)
     {
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC counts a wound's
-        // bleeding (DAMAGE_BLEEDING_FRAMES, 200) down a frame and drops a blood pool every fourth frame, so a wound
-        // bled 8 s at 25 fps, 1.4 s at 140 and 0.67 s at 300, and its 50 pools came 6, 35 and 75 a second, filling the
-        // 48 permanent shadows' slots past 60 fps (each new one then took the oldest pool's or footprint's). Here the
-        // countdown steps once every 40 ms of the game clock and a pool comes once every 160 ms, PC's frame at its
-        // 25 fps and four of them, so a wound bleeds 8 s with 6 pools a second at every rate; at 25 fps nothing changes
-        if (BleedingFrames && CTimer::GetTimeInMilliseconds() / PED_BLEED_FRAME_MS !=
-                                  CTimer::GetPreviousTimeInMilliseconds() / PED_BLEED_FRAME_MS)
-            BleedingFrames--;
-
-        if (CTimer::GetTimeInMilliseconds() / PED_BLEED_POOL_MS !=
-                CTimer::GetPreviousTimeInMilliseconds() / PED_BLEED_POOL_MS &&
-            (GetPosition() - TheCamera.GetPosition()).MagnitudeSqr() < PED_BLEED_DRAW_DIST_SQR)
-#else
         if (BleedingFrames)
             BleedingFrames--;
 
         if (EVERY_N_FRAMES(4) && (GetPosition() - TheCamera.GetPosition()).MagnitudeSqr() < PED_BLEED_DRAW_DIST_SQR)
-#endif
         {
             CVector vecTemp;
             float fSize = 0.15f + (CGeneral::GetRandomNumber() & 127) * 0.0015f;
@@ -1954,16 +1907,7 @@ void CPed::ProcessControl()
     else
         CPopulation::UpdatePedCount(this, 0);
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page): a drugged ped's chat comes
-    // once in 16384 40 ms steps of the game clock (PC's 25 fps frame), not 16384 frames: every 11 minutes at every
-    // frame rate, where PC's came every 55 s at 300 fps
-    if (CTimer::GetTimeInMilliseconds() / SPEECH_FRAME_MS !=
-            CTimer::GetPreviousTimeInMilliseconds() / SPEECH_FRAME_MS &&
-        ((CTimer::GetTimeInMilliseconds() / SPEECH_FRAME_MS + RandomSeed) % PED_DRUGGED_CHAT_PERIOD) == 0)
-#else
     if (((CTimer::m_FrameCounter + RandomSeed) % PED_DRUGGED_CHAT_PERIOD) == 0)
-#endif
     {
         if (m_nPedFlags.bDruggedUp)
             Say(CONTEXT_GLOBAL_DRUGGED_CHAT, 0, 1.0f, false, false, false);
@@ -2033,23 +1977,6 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
 
         if (GetWasStanding())
             pColData->m_pLineArray[0].m_vecEnd.z += fGroundColLineOffset;
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). A ped who lands with the
-        // fall anim on takes 15 below (5 health for CJ). On steep ground his body's spheres can meet the slope before
-        // the leg line, 1 m below his middle, meets the ground: the collision then takes some of his speed every
-        // frame, so the higher the frame rate, the slower he slides down to it, and the fall anim (and the collapse
-        // anim's first FALL_COLLAPSE_LANDING_TIME) is long gone when he gets there. At 25 fps a frame's fall takes the
-        // leg line to the ground straight away; from 60 fps half the 4 to 8 m drops onto a 50 degree slope cost CJ
-        // nothing. Here, while he falls with the fall anim on and slower than a landing that hurts by its speed, the
-        // leg line reaches as far below as a frame of FALL_LEG_LINE_TIME_STEP would carry him. The frame's own time
-        // step is the non-clipped one, as CPhysical::ProcessCollision's steps change GetTimeStep(); at 25 fps (a time
-        // step of 2.0) nothing changes
-        else if (m_vecMoveSpeed.z < 0.0f && CTimer::GetTimeStepNonClipped() < FALL_LEG_LINE_TIME_STEP &&
-                 m_vecMoveSpeed.z >= (GetPedState() == PED_IDLE ? FALL_HURT_SPEED_V * 1.5f : FALL_HURT_SPEED_V) &&
-                 RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_STD_FALL))
-            pColData->m_pLineArray[0].m_vecEnd.z +=
-                m_vecMoveSpeed.z * (FALL_LEG_LINE_TIME_STEP - CTimer::GetTimeStepNonClipped());
-#endif
 
         fTopOfCol = pColData->m_pSphereArray[2].m_vecCentre.z + pColData->m_pSphereArray[2].m_fRadius;
         if (m_nPedFlags.bCheckColAboveHead)
@@ -2208,22 +2135,6 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
             }
 
             CAnimBlendAssociation *pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_STD_FALL);
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). Landing after a long
-            // fall, with the fall anim on, costs 15 below. CTaskSimpleInAir ends 0.3 m above the ground, and the
-            // landing's collapse anim blends the fall anim out at 100 a second, gone in half a time step: at 25 fps the
-            // ped touches down in that same frame with the fall anim still on, but at 300 fps he touches down four
-            // frames later and it's gone, so a 4 to 8.5 m drop cost CJ 5 health at 25 and 30 fps and nothing at 300.
-            // Here the collapse anim that replaces it counts too, in its first FALL_COLLAPSE_LANDING_TIME only: on steep
-            // ground the ped can slide off and touch down again while it plays (0.6-1.3 s in), which PC never counts as
-            // the fall anim is gone by then. At 25 fps nothing changes
-            if (pAnim == NULL)
-            {
-                pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_STD_FALL_COLLAPSE);
-                if (pAnim && pAnim->GetCurrentTime() > FALL_COLLAPSE_LANDING_TIME)
-                    pAnim = NULL;
-            }
-#endif
 
             CVector vecLandSpeed = m_vecMoveSpeed;
             if (pEntity->GetIsPhysical())
@@ -2595,18 +2506,7 @@ void CPed::PlayFootSteps()
 
     bool bThisPedIsSkater = (m_pPedStats == CPedStats::GetPedStatInfo(PEDSTAT_SKATER));
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). A ped that stood in a blood
-    // pool has BLOODY_FOOTPRINTS_COUNT (200) on m_nTimeOfDeath; each footprint takes PED_BLOODY_FOOTPRINT_STEP off it and
-    // PC took one more off every frame, so the frames ate the count: running out of a pool, CJ left 8 prints over 14 m at
-    // 25 and 30 fps, 6 over 10 m at 60, 4 over 6 m at 140, 3 over 4 m at 300 and 1 uncapped. Here the extra one comes
-    // off once every 40 ms of the game clock, PC's frame at its 25 fps, so the trail is 25 fps's at every rate
-    if (m_nPedFlags.bDoBloodyFootprints && m_nTimeOfDeath > 0 && m_nTimeOfDeath < 300 &&
-        CTimer::GetTimeInMilliseconds() / PED_BLOODY_FOOTPRINT_FRAME_MS !=
-            CTimer::GetPreviousTimeInMilliseconds() / PED_BLOODY_FOOTPRINT_FRAME_MS)
-#else
     if (m_nPedFlags.bDoBloodyFootprints && m_nTimeOfDeath > 0 && m_nTimeOfDeath < 300)
-#endif
     {
         if (--m_nTimeOfDeath == 0)
             m_nPedFlags.bDoBloodyFootprints = false;
@@ -3608,10 +3508,6 @@ void CPed::PreRender()
         PreRenderAfterTest();
 }
 
-#if defined(GTA_FIXES)
-// a ped's splashes standing in water and a wet player's drips, a 25 fps frame (#4956): PC's once a frame
-#define PED_WATER_SPLASHES_PER_FRAME 1
-#endif
 
 // PC: the shadows go by the effects quality (no MobileSettings, area or vision test), the spin uses RADTODEG, the neck
 // bleeds four frames in eight, and the rain splashes have no sniper distance (Android's bVisibleForCamera and three
@@ -3779,21 +3675,10 @@ void CPed::PreRenderAfterTest()
         !CCullZones::PlayerNoRain())
         bWindyDay = true;
 
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent, contributed by Wesser): the wind moves the player's clothes on a Quadbike
-    // too, as on a bike or in an open-top car. The Quadbike is a car (CQuadBike is a CAutomobile) with no roof to
-    // open, which IsOpenTopCar doesn't count
-    if (m_nPedState == PED_DRIVING && m_pMyVehicle &&
-        (m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
-         (m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
-          (m_pMyVehicle->IsOpenTopCar() || m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE))))
-        bOnBike = true;
-#else
     if (m_nPedState == PED_DRIVING && m_pMyVehicle &&
         (m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
          (m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR && m_pMyVehicle->IsOpenTopCar())))
         bOnBike = true;
-#endif
 
     // a vest or bare torso doesn't flap in the wind
     if (GetPlayerData() && (GetPlayerData()->m_pClothes->GetModel(CLOTHES_SHIRT) == CKeyGen::GetUppercaseKey("vest") ||
@@ -4002,11 +3887,6 @@ void CPed::PreRenderAfterTest()
                 CVector pos;
                 CVector vel;
 
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956): a ped standing in water splashes at the head and
-                // upper arms once a frame in PC, as often as at 25 fps here
-                for (int32 splashes = FxParticlesThisFrame(PED_WATER_SPLASHES_PER_FRAME, this); splashes > 0; splashes--)
-#endif
                 for (int32 i = 0; i < numSpheres; i++)
                 {
                     CColSphere *sphere = &pColData->m_pSphereArray[i];
@@ -4038,13 +3918,7 @@ void CPed::PreRenderAfterTest()
         }
     }
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956): a wet player's drips, one a frame in PC, 25 a second here
-    if (GetPlayerData() && GetPlayerData()->m_wetness > 0 && GetPlayerData()->m_waterCoverPerc < 30 &&
-        FxParticlesThisFrame(PED_WATER_SPLASHES_PER_FRAME, this) > 0)
-#else
     if (GetPlayerData() && GetPlayerData()->m_wetness > 0 && GetPlayerData()->m_waterCoverPerc < 30)
-#endif
     {
         FxPrtMult_c fxMultsDrip(1.0f, 1.0f, 1.0f, 0.2f, 0.15f, 0.0f, 0.1f);
 
@@ -4132,11 +4006,6 @@ void CPed::Render()
         if (m_nGunFlashBlendAmount > 0 || m_nGunFlashBlendAmount2 > 0)
             ResetGunFlashAlpha();
 
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the weapon is drawn here, with the ped and its lighting, so it shows
-        // through a vehicle's windows; RenderWeaponPedsForPC draws only its muzzle flash later (VisibilityPlugins.cpp)
-        CVisibilityPlugins::RenderWeaponForPed(this, true, false);
-#endif
     }
 
     if (m_pGogglesClump)
@@ -4993,29 +4862,9 @@ void CPed::DropEntityThatThisPedIsHolding(bool8 deleteObj)
             if (!(pEntityBeingHeld->GetIsTypeObject() &&
                   ((CObject *)pEntityBeingHeld)->ObjectCreatedBy == MISSION_OBJECT))
             {
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): a dropped object in the moving list is flagged for CWorld::Process
-                // to remove, not deleted here. This runs from inside CWorld::Process's walk of that list (a homie the
-                // player recruits drops his cigarette or bottle from CPlayerPed::ProcessControl), which has already
-                // read the next node: when that's the object's, deleting it frees the node, and the walk goes on through
-                // freed memory (the crash mashing the replay button near gang members holding things). The walk
-                // removes a flagged entity in its place (RemoveEntityInsteadOfProcessingIt). An object that isn't in
-                // the list can't be the next node, so it's deleted at once as before
-                if (pEntityBeingHeld->GetIsPhysical() && ((CPhysical *)pEntityBeingHeld)->m_pMovingListNode)
-                {
-                    pEntityBeingHeld->m_nFlags.bRemoveFromWorld = true;
-                }
-                else
-                {
-                    pEntityBeingHeld->DeleteRwObject();
-                    CWorld::Remove(pEntityBeingHeld);
-                    delete pEntityBeingHeld;
-                }
-#else
                 pEntityBeingHeld->DeleteRwObject();
                 CWorld::Remove(pEntityBeingHeld);
                 delete pEntityBeingHeld;
-#endif
             }
         }
     }

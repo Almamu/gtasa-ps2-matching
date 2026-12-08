@@ -114,17 +114,7 @@ static float AE_MAX_PED_SPEED = 0.7f;
 // used once with no meaning beyond it. Android's AEPedAudioEntity.cpp has 27 of their 27 values as literals too, and no
 // name is known for them, so they stay numbers (#4452).
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The jetpack's sounds
-// (UpdateJetPack), the swim wake (UpdateParameters) and the shirt flap of a fall, a skydive or a fast bike (Service)
-// follow their targets by fixed steps once a frame: the jetpack's roar 0.3 dB and its pitch 0.031, its thrust 15 / 5 dB
-// and its gas 6 / 7.1 dB, the wake 0.6 dB, the shirt flap 5 / 2 dB. So the jetpack's roar took 1.2 s to spool up at
-// 25 fps, 0.21 s at 140 and 0.1 s at 300. Here each step is a time step's, half PC's a frame, so at 25 fps (2.0 of time
-// step) nothing changes
-#define AE_PED_SOUND_STEP(step) ((step)*0.5f * CTimer::GetTimeStep())
-#else
 #define AE_PED_SOUND_STEP(step) (step)
-#endif
 
 void CAEPedAudioEntity::Initialise(CEntity *pPed)
 {

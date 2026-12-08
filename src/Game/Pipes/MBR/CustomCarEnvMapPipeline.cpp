@@ -5,10 +5,6 @@
 #include "../../../RenderWare/plugin/matfx/effectPipes.h"
 #include <math.h>
 #include <string.h>
-#if defined(GTA_PORT) && defined(_WIN64)
-#include <stddef.h>
-#include <stdint.h>
-#endif
 // Direct3D 9 (the DirectX 9.0b SDK's)
 #include "../../../../deps/dx90bsdk/sdk/Include/d3d9.h"
 // the original's file works out Camera.h's constants at startup (8507e0, #383)
@@ -528,15 +524,7 @@ static bool CalculateEnvMapTransScale(RpAtomic *pAtomic, CustomEnvMapPipeMateria
 }
 
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): CustomPipeRenderCB's specular light is device light 8, past every light
-// RenderWare numbers for the world (the sun and the six extra directionals, 0-6). PC used 1, the index RenderWare had
-// given one of the atomic's own lights: that light was replaced for the specular mesh and switched off for the
-// atomic's meshes after it, so lights on vehicles came and went with their materials
-#define SPECULAR_LIGHT_INDEX 8
-#else
 #define SPECULAR_LIGHT_INDEX 1
-#endif
 
 // inl2 (2026-11-12, inline cost): D3D9RenderNotLit (early 77, weighted 57) and RestoreSurfaceProperties (early 20, weighted 20)
 // probably aren't in this file in the original: cl emits a caller after every callee it can see, wherever the callee is
@@ -629,17 +617,6 @@ void CCustomCarEnvMapPipeline::CustomPipeRenderCB(RwResEntry *repEntry, void *ob
     const RwUInt32 geometryFlags = RpGeometryGetFlags(RpAtomicGetGeometry(atomic));
     const bool bNoExtraPasses = (CVisibilityPlugins::GetAtomicId(atomic) &
                                  (VEHICLE_ATOMIC_PIPE_NO_EXTRA_PASSES_LOD | VEHICLE_ATOMIC_PIPE_NO_EXTRA_PASSES)) != 0;
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): blown-up vehicles are coloured right and don't shine. A wreck's atomics
-    // have VEHICLE_ATOMIC_PIPE_NO_EXTRA_PASSES (BlowUpCar) and RenderOneNonRoad draws it scorched, with the directional
-    // light off (WorldReplaceNormalLightsWithScorched). bNoExtraPasses keeps the environment maps off it, but at
-    // Visual FX quality High and up the specular pass below ignores it, and its light (ambient 0.75, diffuse 0.25:
-    // CClouds::RenderHorizon) lit the wreck's specular materials far above the scorched darkness and made them shine.
-    // A scorched wreck gets no specular pass either. (SilentPatch also skips the two environment map passes there,
-    // which bNoExtraPasses already does in this source.)
-    const bool bScorched = (CVisibilityPlugins::GetAtomicId(atomic) & VEHICLE_ATOMIC_PIPE_NO_EXTRA_PASSES) &&
-                           !(RpLightGetFlags(pDirect) & rpLIGHTLIGHTATOMICS);
-#endif
 
     _rwD3D9EnableClippingIfNeeded(atomic, type);
 
@@ -689,10 +666,6 @@ void CCustomCarEnvMapPipeline::CustomPipeRenderCB(RwResEntry *repEntry, void *ob
             bSpecMap = (passMask >> 2) & 1;
         else
             bSpecMap = (passMask & CARFX_SPECMAP_PASS_BIT) && !bNoExtraPasses;
-#if defined(GTA_FIXES)
-        if (bScorched)
-            bSpecMap = false;
-#endif
 
         if (bSpecMap && lighting)
         {
@@ -940,21 +913,6 @@ void CClouds::RenderHorizon()
     specularLight.Direction.z = dir.z;
 
     specularLight.Type = D3DLIGHT_DIRECTIONAL;
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent; this part by aap): the specular pass's light adds only specular, no diffuse
-    // or ambient. CustomPipeRenderCB turns it on for every mesh with a specular map, on top of the world's lights, and
-    // its 0.25 diffuse and 0.75 ambient lit those parts of a vehicle (its paint, mostly) again: the sun's directional
-    // light a second time (once timecyc.dat's directional multiplier is read as 1.0, #5094), and an ambient term far
-    // above the timecycle's at night. 0.0 for both, alpha kept at 1.0.
-    specularLight.Diffuse.r = 0.0f;
-    specularLight.Diffuse.g = 0.0f;
-    specularLight.Diffuse.b = 0.0f;
-    specularLight.Diffuse.a = 1.0f;
-    specularLight.Ambient.r = 0.0f;
-    specularLight.Ambient.g = 0.0f;
-    specularLight.Ambient.b = 0.0f;
-    specularLight.Ambient.a = 1.0f;
-#else
     specularLight.Diffuse.r = 0.25f;
     specularLight.Diffuse.g = 0.25f;
     specularLight.Diffuse.b = 0.25f;
@@ -963,7 +921,6 @@ void CClouds::RenderHorizon()
     specularLight.Ambient.g = 0.75f;
     specularLight.Ambient.b = 0.75f;
     specularLight.Ambient.a = 1.0f;
-#endif
     specularLight.Specular.r = 0.65f;
     specularLight.Specular.g = 0.65f;
     specularLight.Specular.b = 0.65f;
@@ -1354,29 +1311,6 @@ void CopyCustomEnvMapPipeMaterialDataMemToDisk(CustomEnvMapPipeMaterialData *pMe
     pDiskData->pEnvTexture = pMemData->pEnvTexture;
 }
 
-#if defined(GTA_PORT) && defined(_WIN64)
-// The material plugin's DFF data is PC's 24 bytes: five floats and a 32-bit texture pointer, a value of the writing
-// process that a read never uses as one. With 64-bit pointers CustomEnvMapPipeMaterialDiskData is 32 bytes, its pointer
-// at offset 24, after the 24 the stream holds. So 64-bit Windows (#4835) writes PC's size, with the pointer's low dword
-// where PC's was, and a read leaves the pointer NULL, as the Linux port's x86-64 build does (#4668,
-// port/linux/renderer/pipes/CustomCarEnvMapPipeline.cpp)
-#define ENVMAP_DISK_DATA_SIZE 24
-#ifdef __clang__
-// VC7's offsetof (modern.py --x64's C++ headers) is a reinterpret_cast, which clang doesn't take as a constant: its
-// builtin, which every modern CRT's offsetof is (#4835)
-#define ENVMAP_OFFSETOF(type, member) __builtin_offsetof(type, member)
-#else
-#define ENVMAP_OFFSETOF(type, member) offsetof(type, member)
-#endif
-static_assert(ENVMAP_OFFSETOF(CustomEnvMapPipeMaterialDiskData, pEnvTexture) == ENVMAP_DISK_DATA_SIZE,
-              "the 64-bit layout puts the pointer after PC's 24 bytes");
-
-static void PutPcEnvTexture(CustomEnvMapPipeMaterialDiskData *pDiskData)
-{
-    uint32 texture = (uint32)(uintptr_t)pDiskData->pEnvTexture;
-    memcpy((uint8 *)pDiskData + ENVMAP_DISK_DATA_SIZE - sizeof(texture), &texture, sizeof(texture));
-}
-#endif
 
 // Android's text, without its tempDiskData.pEnvTexture = NULL before the read
 RwStream *CCustomCarEnvMapPipeline::pluginEnvMatStreamReadCB(RwStream *stream, RwInt32 binaryLength, void *object,
@@ -1384,11 +1318,6 @@ RwStream *CCustomCarEnvMapPipeline::pluginEnvMatStreamReadCB(RwStream *stream, R
 {
     CustomEnvMapPipeMaterialDiskData tempDiskData;
 
-#if defined(GTA_PORT) && defined(_WIN64)
-    // the ports' (#4835): the 24 bytes end before the pointer (above), so it is Android's NULL, not the rest of the
-    // stack
-    tempDiskData.pEnvTexture = NULL;
-#endif
     RwStreamRead(stream, &tempDiskData, binaryLength);
 
     CustomEnvMapPipeMaterialData **ppData = (CustomEnvMapPipeMaterialData **)((uint8 *)object + offsetInObject);
@@ -1433,9 +1362,6 @@ RwStream *CCustomCarEnvMapPipeline::pluginEnvMatStreamWriteCB(RwStream *stream, 
     {
         CustomEnvMapPipeMaterialData tempData;
         CopyCustomEnvMapPipeMaterialDataMemToDisk(pData, &diskData);
-#if defined(GTA_PORT) && defined(_WIN64)
-        PutPcEnvTexture(&diskData);
-#endif
         RwStreamWrite(stream, &diskData, binaryLength);
         return stream;
     }
@@ -1446,9 +1372,6 @@ RwStream *CCustomCarEnvMapPipeline::pluginEnvMatStreamWriteCB(RwStream *stream, 
     // two-copy spelling gives libGTASA's code, but the copies merge, so the arm's block has no code left, and tempData
     // goes with it. libGTASA declares tempData (1225) in a lexical block, which only a single copy keeps
     CopyCustomEnvMapPipeMaterialDataMemToDisk(pData, &diskData);
-#if defined(GTA_PORT) && defined(_WIN64)
-    PutPcEnvTexture(&diskData);
-#endif
     RwStreamWrite(stream, &diskData, binaryLength);
     return stream;
 }
@@ -1459,11 +1382,7 @@ RwInt32 CCustomCarEnvMapPipeline::pluginEnvMatStreamGetSizeCB(const void *object
     if (!object)
         return 0;
 
-#if defined(GTA_PORT) && defined(_WIN64)
-    return ENVMAP_DISK_DATA_SIZE;  // PC's 24 bytes (above)
-#else
     return sizeof(CustomEnvMapPipeMaterialDiskData);
-#endif
 }
 
 void CCustomCarEnvMapPipeline::SetCustomEnvMapPipeAtomicDataDefaults(CustomEnvMapPipeAtomicData *pData)

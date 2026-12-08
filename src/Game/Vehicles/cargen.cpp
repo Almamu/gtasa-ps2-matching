@@ -313,13 +313,6 @@ void CCarGenerator::DoInternalProcessing()
     ZOffset = pNewVehicle->GetDistanceFromCentreOfMassToBaseOfModel();
 
     pNewVehicle->SetPosition(GetX(), GetY(), NewZ + ZOffset);
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): a generator in an interior (the interiors are built above the map, from
-    // WORLD_INTERIOR_MIN_Z up) makes its vehicle in area 0, the outside world's, so it's never drawn where it stands
-    // (the two cars in Madd Dogg's mansion). As SilentPatch has it, such a vehicle is put in every area
-    if (pNewVehicle->GetPosition().z >= WORLD_INTERIOR_MIN_Z)
-        pNewVehicle->SetAreaCode(AREA_CODE_ALL);
-#endif
     pNewVehicle->SetOrientation(0.0f, 0.0f, GetRot());
     pNewVehicle->SetStatus(STATUS_ABANDONED);
     pNewVehicle->m_eDoorLockState = CARLOCK_UNLOCKED;
@@ -404,17 +397,8 @@ void CCarGenerator::DoInternalProcessing()
 
     LatestCarID = CPools::GetVehiclePool().GetIndex(pNewVehicle);
 
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent; the fix contributed to it by spaceeinstein): GenerateCount is unsigned, so
-    // PC's `GenerateCount < -1` compares 0..65535 with -1 and never holds, and a generator told to make a fixed number
-    // of cars (SWITCH_CAR_GENERATOR with a count of 1 to 100) never counts down and makes them forever. The intent is
-    // to count down every generator but the endless one
-    if (GenerateCount != CARGEN_GENERATE_FOREVER)
-        GenerateCount--;
-#else
     if (GenerateCount < -1)
         GenerateCount--;
-#endif
 
     NextGen = CalcNextGen();
 }

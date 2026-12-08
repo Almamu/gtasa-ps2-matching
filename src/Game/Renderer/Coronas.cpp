@@ -30,17 +30,7 @@
 
 // LittleTest
 #include "../Core/Pad.h"
-#if defined(GTA_FIXES)
-#include "../skeleton/skeleton.h"
-#endif
 
-#if defined(GTA_FIXES)
-// what the lights' fast and slow blinks count in place of frames (#4956): 40 ms of the game clock, PC's frame at its
-// 25 fps
-#define CORONA_BLINK_FRAME_MS 40
-// a time step's milliseconds of the game clock, for the coronas' fade (#4956): 20, a 50th of a second
-#define CORONA_FADE_MS_PER_TIME_STEP (1000.0 / TIMER_STEPS_PER_SECOND)
-#endif
 
 // in the reverse of the original's .bss order (c3e000-c3e03b), as the precompiled header lays out the last defined
 // first; Android's text has them the other way round
@@ -184,49 +174,6 @@ void CRegisteredCorona::Update()
         return;
     }
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). FadedIntensity is a byte, and
-    // PC adds or takes FadeSpeed times the time step and truncates, losing each frame's fraction: a corona faded in
-    // over 0.36 s at 25 fps, 0.43 s at 300 fps and never above about 750 fps (a step under 1, so no corona showed at
-    // all uncapped), and faded out faster the higher the rate. Here the step is the frame's change in FadeSpeed times
-    // the game clock's time steps, each total truncated, so the fractions carry over: at 25 fps (40 ms, 2.0 of time
-    // step) it's PC's step, and every rate fades in and out in 0.34-0.37 s
-    // None when the game clock went back (a replay's start sets it to the recording's first frame): a negative step
-    // took FadedIntensity past 255 or below 0, and the byte's conversion of that is undefined (UBSan, #4427)
-    float FadeStep = CMaths::Max(0.0f, (float)(floor(CTimer::GetTimeInMilliseconds() * (double)FadeSpeed /
-                                                     CORONA_FADE_MS_PER_TIME_STEP) -
-                                               floor(CTimer::GetPreviousTimeInMilliseconds() * (double)FadeSpeed /
-                                                     CORONA_FADE_MS_PER_TIME_STEP)));
-    if (LOSCheck && ((CCoronas::SunBlockedByClouds && Identifier == SPECIALCORONA_SUNCORONA) ||
-                     !CWorld::GetIsLineOfSightClear(Coordinates, CVector(TheCamera.GetPosition()), true, false, false,
-                                                    false, false, false, false)))
-    {
-        FadedIntensity = CMaths::Max(0.0f, FadedIntensity - FadeStep);
-    }
-    else if (OffScreen || (OnlyFromBelow && TheCamera.GetPosition().z > Coordinates.z))
-    {
-        FadedIntensity = CMaths::Max(0.0f, FadedIntensity - FadeStep);
-    }
-    else
-    {
-        if (Intensity > FadedIntensity)
-        {
-            FadedIntensity = MIN((float)Intensity, FadedIntensity + FadeStep);
-            if (CCoronas::bChangeBrightnessImmediately)
-                FadedIntensity = Intensity;
-        }
-        else if (Intensity < FadedIntensity)
-        {
-            FadedIntensity = MAX((float)Intensity, FadedIntensity - FadeStep);
-            if (CCoronas::bChangeBrightnessImmediately)
-                FadedIntensity = Intensity;
-        }
-
-        if (Identifier == SPECIALCORONA_SUNCORONA)
-            CCoronas::LightsMult = MAX(CORONA_LIGHTSMULT_MIN,
-                                       CCoronas::LightsMult - CTimer::GetTimeStep() * CORONA_LIGHTSMULT_DIM_RATE);
-    }
-#else
     if (LOSCheck && ((CCoronas::SunBlockedByClouds && Identifier == SPECIALCORONA_SUNCORONA) ||
                      !CWorld::GetIsLineOfSightClear(Coordinates, CVector(TheCamera.GetPosition()), true, false, false,
                                                     false, false, false, false)))
@@ -256,7 +203,6 @@ void CRegisteredCorona::Update()
             CCoronas::LightsMult = MAX(CORONA_LIGHTSMULT_MIN,
                                        CCoronas::LightsMult - CTimer::GetTimeStep() * CORONA_LIGHTSMULT_DIM_RATE);
     }
-#endif
 
     if (FadedIntensity == 0 && !JustCreated)
     {
@@ -460,21 +406,10 @@ void CCoronas::Render()
                                                                 pHitEntity, false, true, true, false, false, false,
                                                                 false, true))
                                 {
-#if defined(GTA_FIXES)
-                                    // Fix from SilentPatch (MIT, by Silent): the lens flares scale to the resolution.
-                                    // Their sizes are pixels on the 640 x 448 screen, so at a higher resolution PC's
-                                    // flares were small; scaled by the HUD's scale here and in the headlights' below
-                                    CSprite::RenderBufferedOneXLUSprite2D(
-                                        pFlareDef->Position * (ShinyDudeScreen.x - HalfScreenWidth) + HalfScreenWidth,
-                                        pFlareDef->Position * (ShinyDudeScreen.y - HalfScreenHeight) + HalfScreenHeight,
-                                        SCALE_HUD_X(pFlareDef->Size * 4.0f), SCALE_HUD_Y(pFlareDef->Size * 4.0f),
-                                        TempCol, 255, 255);
-#else
                                     CSprite::RenderBufferedOneXLUSprite2D(
                                         pFlareDef->Position * (ShinyDudeScreen.x - HalfScreenWidth) + HalfScreenWidth,
                                         pFlareDef->Position * (ShinyDudeScreen.y - HalfScreenHeight) + HalfScreenHeight,
                                         pFlareDef->Size * 4.0f, pFlareDef->Size * 4.0f, TempCol, 255, 255);
-#endif
                                 }
 
                                 pFlareDef++;
@@ -495,15 +430,6 @@ void CCoronas::Render()
                                     TempCol.blue = 0;
                                     TempCol.alpha = 255;
 
-#if defined(GTA_FIXES)
-                                    CSprite::RenderBufferedOneXLUSprite2D(
-                                        (pFlareDef->Position + 0.05f) * (ShinyDudeScreen.x - HalfScreenWidth) +
-                                            HalfScreenWidth,
-                                        (pFlareDef->Position + 0.05f) * (ShinyDudeScreen.y - HalfScreenHeight) +
-                                            HalfScreenHeight,
-                                        SCALE_HUD_X(pFlareDef->Size), SCALE_HUD_Y(pFlareDef->Size), TempCol,
-                                        (pFlareDef->IntensityMult * Intensity16) >> 8, 255);
-#else
                                     CSprite::RenderBufferedOneXLUSprite2D(
                                         (pFlareDef->Position + 0.05f) * (ShinyDudeScreen.x - HalfScreenWidth) +
                                             HalfScreenWidth,
@@ -511,7 +437,6 @@ void CCoronas::Render()
                                             HalfScreenHeight,
                                         pFlareDef->Size, pFlareDef->Size, TempCol,
                                         (pFlareDef->IntensityMult * Intensity16) >> 8, 255);
-#endif
 
                                     TempCol.red = 0;
                                     TempCol.green = 0;
@@ -519,15 +444,6 @@ void CCoronas::Render()
                                                    (aCoronas[Index].Blue * pFlareDef->BlueMult) / 256.0f;
                                     TempCol.alpha = 255;
 
-#if defined(GTA_FIXES)
-                                    CSprite::RenderBufferedOneXLUSprite2D(
-                                        (pFlareDef->Position - 0.05f) * (ShinyDudeScreen.x - HalfScreenWidth) +
-                                            HalfScreenWidth,
-                                        (pFlareDef->Position - 0.05f) * (ShinyDudeScreen.y - HalfScreenHeight) +
-                                            HalfScreenHeight,
-                                        SCALE_HUD_X(pFlareDef->Size), SCALE_HUD_Y(pFlareDef->Size), TempCol,
-                                        (pFlareDef->IntensityMult * Intensity16) >> 8, 255);
-#else
                                     CSprite::RenderBufferedOneXLUSprite2D(
                                         (pFlareDef->Position - 0.05f) * (ShinyDudeScreen.x - HalfScreenWidth) +
                                             HalfScreenWidth,
@@ -535,7 +451,6 @@ void CCoronas::Render()
                                             HalfScreenHeight,
                                         pFlareDef->Size, pFlareDef->Size, TempCol,
                                         (pFlareDef->IntensityMult * Intensity16) >> 8, 255);
-#endif
 
                                     pFlareDef++;
                                 }
@@ -655,15 +570,7 @@ void CCoronas::RenderReflections()
 
                                     CSprite::RenderBufferedOneXLUSprite(
                                         ShinyDudeScreenR.x, ShinyDudeScreenR.y,
-#if defined(GTA_FIXES)
-                                        // Fix from SilentPatch (MIT, by Silent): the reflection is drawn at the depth
-                                        // of a point 1 unit away. PC passed D3D9's near screen z, 0, as the sprite's
-                                        // distance, and RenderBufferedOneXLUSprite divides by it: its screen z came
-                                        // out infinite and the wet roads' reflections of lights weren't drawn
-                                        1.0f,
-#else
                                         RwIm2DGetNearScreenZ(),
-#endif
                                         aCoronas[Index].Size * ScaleRX * 0.75f, aCoronas[Index].Size * 2.0f * ScaleRY,
                                         (aCoronas[Index].Red * ReflBrightness) >> 8,
                                         (aCoronas[Index].Green * ReflBrightness) >> 8,
@@ -1251,18 +1158,7 @@ void CEntity::ProcessLightsForEntity()
 
                 if (pEffect->attr.l.m_flags & LIGHT_FLAG_BLINK_FAST)
                 {
-#if defined(GTA_FIXES)
-                    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC's
-                    // blinking lights count frames: a fast one is lit 1 frame in 4 and a slow one 2 in 64, so they
-                    // blinked faster and shorter the higher the frame rate. The fast one (the Alhambra club's lights)
-                    // blinked 6.25 times a second at 25 fps, 75 at 300 fps (a steady dim glow); the slow one (the
-                    // aircraft's and boats' beacons) 0.4 at 25 fps, 4.7 at 300 and 45 uncapped, lit for a frame.
-                    // Here they count 40 ms steps of the game clock (PC's 25 fps frame), so every rate blinks as
-                    // 25 fps does
-                    if ((CTimer::GetTimeInMilliseconds() / CORONA_BLINK_FRAME_MS + LocalRandomSeed) & 3)
-#else
                     if ((CTimer::m_FrameCounter + LocalRandomSeed) & 3)
-#endif
                         ColourMult = 0.0f;
                 }
 
@@ -1270,12 +1166,7 @@ void CEntity::ProcessLightsForEntity()
                 {
                     // the DWARF's block-local F (Coronas.cpp:2678, no location). PC's switch on it: Android's
                     // `if (F) { if (F == 1) ... else ... }` is a byte longer here
-#if defined(GTA_FIXES)
-                    // the slow blink on 40 ms steps of the game clock, as the fast one above (#4956)
-                    Int32 F = (CTimer::GetTimeInMilliseconds() / CORONA_BLINK_FRAME_MS + LocalRandomSeed) & 63;
-#else
                     Int32 F = (CTimer::m_FrameCounter + LocalRandomSeed) & 63;
-#endif
                     switch (F)
                     {
                     case 0:

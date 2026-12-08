@@ -1,7 +1,4 @@
 #include <string.h>
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 
 #include "skin.h"
 #include "bsplit.h"
@@ -149,12 +146,7 @@ static RwBool SkinCreateSkinData(RpSkin *skin, RwUInt32 numBones, RwUInt32 numUs
     skin->boneData.numBones = numBones;
     skin->boneData.numUsedBones = numUsedBones;
     skin->boneData.usedBoneList = (RwUInt8 *)skin->unaligned;
-#if !defined(GTA_PORT)
     skin->boneData.invBoneToSkinMat = (RwMatrix *)(((RwUInt32)(skin->boneData.usedBoneList + numUsedBones) + 15) & ~15);
-#else
-    /* the ports' (#4421): the address in a pointer-sized integer */
-    skin->boneData.invBoneToSkinMat = (RwMatrix *)(((uintptr_t)(skin->boneData.usedBoneList + numUsedBones) + 15) & ~15);
-#endif
     skin->vertexMaps.matrixIndices = (RwUInt32 *)(skin->boneData.invBoneToSkinMat + numBones);
     skin->vertexMaps.matrixWeights = (RwMatrixWeights *)(skin->vertexMaps.matrixIndices + numVertices);
 
@@ -250,12 +242,7 @@ static void *SkinOpen(void *instance, RwInt32 offset, RwInt32 size)
         size = sizeof(RwMatrix) * rpSKINMAXBONES + 15;
         _rpSkinGlobals.matrixCache.unaligned = (SkinUnaligned)RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
         memset(_rpSkinGlobals.matrixCache.unaligned, 0, size);
-#if !defined(GTA_PORT)
         _rpSkinGlobals.matrixCache.aligned = (RwMatrix *)(((RwUInt32)_rpSkinGlobals.matrixCache.unaligned + 15) & ~15);
-#else
-        /* the ports' (#4421): the address in a pointer-sized integer */
-        _rpSkinGlobals.matrixCache.aligned = (RwMatrix *)(((uintptr_t)_rpSkinGlobals.matrixCache.unaligned + 15) & ~15);
-#endif
     }
 
     _rpSkinGlobals.module.numInstances++;

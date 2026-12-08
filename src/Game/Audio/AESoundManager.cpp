@@ -8,14 +8,9 @@
 #include "../Core/Timer.h"
 
 static float AE_SLOW_MO_FREQ_SCALING_FACTOR = 0.5f;
-#if defined(GTA_FIXES)
-// the Doppler shift's shortest interval (CAESound::SetPosition, #4923): PC's 25 fps frame, 40 ms
-static const UInt32 AE_DOPPLER_MIN_INTERVAL_MS = 40;
-#endif
 
 // The numbers left bare in this file (#4452): the start percentage's 100.0f (a play time given as a percentage of the
-// sound's length), as Android writes it, and in SetPosition's GTA_FIXES Doppler clock the milliseconds a second and the
-// unset frame (0xFFFFFFFF). Named since: the flags PlaySound gets, as AEAudioHardware.h's AE_CHANNEL_* (each getter's 0
+// sound's length), as Android writes it. Named since: the flags PlaySound gets, as AEAudioHardware.h's AE_CHANNEL_* (each getter's 0
 // or 1 times its bit)
 
 CAESoundManager AESoundManager;
@@ -265,74 +260,6 @@ void CAESound::SetPosition(CVector position)
 {
     CVector PositionRelativeToCamera;  // unused: libGTASA's DWARF declares it here, with no location
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4923, GTA_FIXES: docs/decompiling.md). The Doppler shift
-    // (GetRelativePlaybackFrequencyWithDoppler) is the change in distance from the camera between the last two frames
-    // over the change in CTimer's whole milliseconds between them. At PC's frame limiter that's 33-40 ms. With the
-    // limiter off, frames 0-2 ms apart on that clock carry the sound's and the camera's movement over the frame's own
-    // (fractional) time step, so the speed comes out up to twice too high, or not at all when two frames share a
-    // millisecond, and a voice's pitch jumps by up to 1.9 semitones (the 35 m/s clamp) from one frame to the next.
-    // Here the times are the frames' time steps added up (ms_fTimeStepNonClipped, as the positions move by them),
-    // and the reference is kept at least AE_DOPPLER_MIN_INTERVAL_MS old: a frame that long or longer makes the last
-    // frame the reference, as PC does; a shorter one moves the reference along towards the last frame, to that long
-    // ago. At 25 fps nothing changes.
-    static UInt32 DopplerClockFrame = 0xFFFFFFFF;
-    static double DopplerClockMs = 0.0;
-    if (DopplerClockFrame != CTimer::m_FrameCounter)
-    {
-        DopplerClockFrame = CTimer::m_FrameCounter;
-        DopplerClockMs += CTimer::GetTimeStepNonClipped() * (1000.0 / TIMER_STEPS_PER_SECOND);
-    }
-    UInt32 TimeNow = (UInt32)(DopplerClockMs + 0.5);
-
-    if (m_FramePositionLastUpdated == 0)
-    {
-        m_PositionLastFrame = position;
-        m_Position = position;
-
-        m_fDistanceFromCamera = (position - TheCamera.GetPosition()).Magnitude();
-
-        m_fDistanceFromCameraLastFrame = m_fDistanceFromCamera;
-
-        m_FramePositionLastUpdated = CTimer::m_FrameCounter;
-        m_TimeLastPositionUpdated = m_TimePositionUpdated = TimeNow;
-    }
-    else if (CTimer::m_FrameCounter != m_FramePositionLastUpdated)
-    {
-        if (TimeNow - m_TimePositionUpdated >= AE_DOPPLER_MIN_INTERVAL_MS ||
-            m_TimePositionUpdated <= m_TimeLastPositionUpdated)
-        {
-            m_PositionLastFrame = m_Position;
-            m_fDistanceFromCameraLastFrame = m_fDistanceFromCamera;
-            m_TimeLastPositionUpdated = m_TimePositionUpdated;
-        }
-        else if (TimeNow - m_TimeLastPositionUpdated > AE_DOPPLER_MIN_INTERVAL_MS)
-        {
-            // the last frame is within the interval, so the new reference time lies between the old one and it
-            UInt32 ReferenceTime = TimeNow - AE_DOPPLER_MIN_INTERVAL_MS;
-            float Share = (float)(ReferenceTime - m_TimeLastPositionUpdated) /
-                          (float)(m_TimePositionUpdated - m_TimeLastPositionUpdated);
-            m_PositionLastFrame += (m_Position - m_PositionLastFrame) * Share;
-            m_fDistanceFromCameraLastFrame += (m_fDistanceFromCamera - m_fDistanceFromCameraLastFrame) * Share;
-            m_TimeLastPositionUpdated = ReferenceTime;
-        }
-
-        m_Position = position;
-
-        m_fDistanceFromCamera = (position - TheCamera.GetPosition()).Magnitude();
-
-        m_FramePositionLastUpdated = CTimer::m_FrameCounter;
-        m_TimePositionUpdated = TimeNow;
-    }
-    else
-    {
-        m_Position = position;
-
-        m_fDistanceFromCamera = (position - TheCamera.GetPosition()).Magnitude();
-
-        m_TimePositionUpdated = TimeNow;
-    }
-#else
     if (m_FramePositionLastUpdated == 0)
     {
         m_PositionLastFrame = position;
@@ -366,7 +293,6 @@ void CAESound::SetPosition(CVector position)
 
         m_TimePositionUpdated = CTimer::GetTimeInMilliseconds();
     }
-#endif
 }
 
 Bool16 CAESound::GetUncancellable()

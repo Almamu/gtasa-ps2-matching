@@ -110,11 +110,6 @@ private:
 #define BREAK_REST_AXIS_UP 1
 #define BREAK_REST_AXIS_AT 2
 
-#if defined(GTA_FIXES)
-// a break object's age and its groups' timers count once every BREAK_OBJECT_FRAME_MS of the game clock (#4956): PC's
-// frame at its 25 fps
-#define BREAK_OBJECT_FRAME_MS 40
-#endif
 
 extern BreakManager_c g_breakMan;
 

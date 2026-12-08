@@ -501,54 +501,6 @@ void CWeather::Update()
     if (IsRainy(NewWeatherType) && IsRainy(OldWeatherType) && !CCullZones::CamNoRain() &&
         !(CCullZones::PlayerNoRain()) && UnderWaterness <= 0.0f && CGame::currArea == AREA_MAIN_MAP)
     {
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC draws a burst's start
-        // (200 in 65536) and end (24 in 256) once a frame and counts its length in frames, so in a storm lightning
-        // came 9 times a minute at 25 fps and 107 at 300, each burst a few frames, with 31 thunders a minute. Here
-        // they're drawn on a frame that starts a new 40 ms of the game clock (PC's 25 fps frame) and the length is
-        // counted in those, so at 25 fps, where every frame starts one, nothing changes
-        if (CTimer::GetTimeInMilliseconds() / LIGHTNING_FRAME_MS !=
-            CTimer::GetPreviousTimeInMilliseconds() / LIGHTNING_FRAME_MS)
-        {
-            if (LightningBurst)
-            {
-                if ((CGeneral::GetRandomNumber() & 255) < 24)
-                {
-                    LightningBurst = false;
-                    LightningDuration = MIN(LIGHTNING_MAX_FRAMES,
-                                            CTimer::GetTimeInMilliseconds() / LIGHTNING_FRAME_MS - LightningStart);
-                    WhenToPlayLightningSound =
-                        CTimer::GetTimeInMilliseconds() +
-                        (LIGHTNING_MAX_FRAMES - LightningDuration) * LIGHTNING_SOUND_DELAY_PER_FRAME;
-                    LightningFlash = false;
-                }
-                else
-                {
-                    if (CTimer::GetTimeInMilliseconds() - LightningFlashLastChange > LIGHTNING_FLASH_CHANGE_TIME)
-                    {
-                        bool OldLightingFlash = LightningFlash;
-                        LightningFlash = CGeneral::GetRandomNumber() & 1;
-                        if (OldLightingFlash != LightningFlash)
-                            LightningFlashLastChange = CTimer::GetTimeInMilliseconds();
-                    }
-                }
-            }
-            else
-            {
-                if ((CGeneral::GetRandomNumber() & 0xffff) < 200)
-                {
-                    LightningBurst = true;
-                    LightningStart = CTimer::GetTimeInMilliseconds() / LIGHTNING_FRAME_MS;
-                    LightningFlash = true;
-                    LightningFlashLastChange = CTimer::GetTimeInMilliseconds();
-                }
-                else
-                {
-                    LightningFlash = false;
-                }
-            }
-        }
-#else
         if (LightningBurst)
         {
             if ((CGeneral::GetRandomNumber() & 255) < 24)
@@ -585,7 +537,6 @@ void CWeather::Update()
                 LightningFlash = false;
             }
         }
-#endif
     }
     else
     {
@@ -1004,10 +955,6 @@ void CWeather::AddSandStormParticles()
     }
 }
 
-#if defined(GTA_FIXES)
-// AddRain's particle block a time step (#4799): once a frame at PC's 25 fps, a frame being 2.0 of time step
-#define RAIN_FRAMES_PER_TIME_STEP 0.5f
-#endif
 
 void CWeather::AddRain()
 {
@@ -1049,20 +996,6 @@ void CWeather::AddRain()
 
     static float rainAlpha;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4799, GTA_FIXES: docs/decompiling.md): PC runs the block below once a
-    // frame, adding one prt_sand2 haze sprite (5 s life) and Rain * 5 drops of 15 + Rain * 2 prt_splash particles
-    // (3.5 s life) each time, and the particles age by the time step, so the number alive, and the haze, go with the
-    // frame rate (90 fps is far hazier than 30). Here it runs RAIN_FRAMES_PER_TIME_STEP times a time step: once a
-    // frame at PC's default frame limiter's 25 fps (a frame of 2.0 of time step), so the default look is PC's, the
-    // fraction carried to the next frame: 0, 1 or more times a frame. The streaks (RenderRainStreaks, a fixed number
-    // drawn each frame) are left as they are
-    static float rainFramesDue;
-    rainFramesDue += RAIN_FRAMES_PER_TIME_STEP * CTimer::GetTimeStep();
-    int32 rainFrames = (int32)rainFramesDue;
-    rainFramesDue -= rainFrames;
-    for (; rainFrames > 0; rainFrames--)
-#endif
     if (Rain > 0.1f || rainAlpha != 0.0f)
     {
         // RV: libGTASA declares unused CRGBA dummyCol (DWARF line 1208); declared, it calls PC's out-of-line
@@ -1157,28 +1090,10 @@ void CWeather::RenderRainStreaks()
 
     RainStrength = (64.0f - CTimeCycle::m_FogReduction) / 64.0f * RainStrength;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC steps the streaks once a
-    // frame: the strength 1 toward its target, and each streak down by a random 0.01-0.1 m (to a whole metre, the
-    // coordinates being integers) and its alpha by 2-5. So the faster the frame rate, the faster the streaks fell and
-    // the sooner they were gone: a streak lived 132 ms at 25 fps, 56 at 60, 24 at 140, 11 at 300 and 2 uncapped,
-    // falling 25 m/s at 25 fps and 300 at 300. Here the steps are taken RAIN_FRAMES_PER_TIME_STEP times a time step
-    // (as AddRain's particles are): once a frame at PC's 25 fps, the fraction carried to the next frame, so 0, 1 or
-    // more times a frame. The streaks are still drawn every frame. At 25 fps nothing changes
-    static float rainStreakFramesDue;
-    rainStreakFramesDue += RAIN_FRAMES_PER_TIME_STEP * CTimer::GetTimeStep();
-    Int32 rainStreakFrames = (Int32)rainStreakFramesDue;
-    rainStreakFramesDue -= rainStreakFrames;
-    if (CurrentRainParticleStrength < RainStrength)
-        CurrentRainParticleStrength = MIN(CurrentRainParticleStrength + rainStreakFrames, RainStrength);
-    if (CurrentRainParticleStrength > RainStrength)
-        CurrentRainParticleStrength = MAX(CurrentRainParticleStrength - rainStreakFrames, RainStrength);
-#else
     if (CurrentRainParticleStrength < RainStrength)
         CurrentRainParticleStrength++;
     if (CurrentRainParticleStrength > RainStrength)
         CurrentRainParticleStrength--;
-#endif
     CurrentRainParticleStrength = MAX(0, CurrentRainParticleStrength);
     if (CurrentRainParticleStrength == 0)
         return;
@@ -1267,19 +1182,6 @@ void CWeather::RenderRainStreaks()
         TempBufferVerticesStored += 2;
         TempBufferIndicesStored += 2;
 
-#if defined(GTA_FIXES)
-        // the streak's fall and fade, RAIN_FRAMES_PER_TIME_STEP times a time step (above)
-        for (Int32 step = 0; step < rainStreakFrames; step++)
-        {
-            zCoor[i] -= CGeneral::GetRandomNumberInRange(0.01f, 0.1f);
-
-            int32 alphaSub = CGeneral::GetRandomNumberInRange(2, 5);
-            if (rainAlpha[i] <= alphaSub)
-                rainAlpha[i] = 0;
-            else
-                rainAlpha[i] -= alphaSub;
-        }
-#else
         zCoor[i] -= CGeneral::GetRandomNumberInRange(0.01f, 0.1f);
 
         int32 alphaSub = CGeneral::GetRandomNumberInRange(2, 5);
@@ -1287,7 +1189,6 @@ void CWeather::RenderRainStreaks()
             rainAlpha[i] = 0;
         else
             rainAlpha[i] -= alphaSub;
-#endif
     }
 
     if (TempBufferIndicesStored)

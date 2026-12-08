@@ -12,13 +12,6 @@
 #include "../RwStuff/handy.h"
 #include "../Vehicles/Vehicle.h"
 #include "../Weapons/Weapon.h"
-#if defined(GTA_FIXES)
-#include <rphanim.h>
-#include "../Animation/AnimManagerData.h"
-#include "../Peds/PedIK.h"
-#include "../Task/TaskJumpFall.h"
-#include "../Weapons/WeaponInfo.h"
-#endif
 #include <stdlib.h>
 
 CRealTimeShadowManager g_realTimeShadowMan;
@@ -194,78 +187,7 @@ static RpAtomic *ShCamStdClumpRenderCB(RpAtomic *pAtomic, void *pData)
     return pAtomic;
 }
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): draws one atomic of a ped's weapon into the shadow as the ped's own atomics
-// are drawn, without textures or lighting. The geometry's flags are changed only once it's instanced, since a geometry
-// first instanced with them off would stay so. An atomic that isn't drawn (the gun flash between shots) is skipped
-static RpAtomic *ShCamWeaponRenderCB(RpAtomic *pAtomic, void *pData)
-{
-    if (!(RpAtomicGetFlags(pAtomic) & rpATOMICRENDER))
-        return pAtomic;
-
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-    if (pGeometry->repEntry)
-    {
-        const RwUInt32 oldFlags = RpGeometryGetFlags(pGeometry);
-        RpGeometrySetFlags(pGeometry, oldFlags & ~(rpGEOMETRYTEXTURED | rpGEOMETRYPRELIT | rpGEOMETRYNORMALS |
-                                                   rpGEOMETRYLIGHT | rpGEOMETRYMODULATEMATERIALCOLOR |
-                                                   rpGEOMETRYTEXTURED2));
-        AtomicDefaultRenderCallBack(pAtomic);
-        RpGeometrySetFlags(pGeometry, oldFlags);
-    }
-    else
-        AtomicDefaultRenderCallBack(pAtomic);
-
-    return pAtomic;
-}
-
-// Fix from SilentPatch (MIT, by Silent): a ped's shadow has the weapon in its hand (both, with twin pistols) and the
-// jetpack on its back. PC's shadow camera draws only the ped's own clump. The weapon is placed on its bone as
-// CVisibilityPlugins::RenderWeaponPedsForPC places it, and drawn when CPed::Render would draw it
-static void RenderPedWeaponAndJetPackForShadow(CPed *pPed)
-{
-    bool bRenderWeapon = !pPed->GetPlayerData() || pPed->GetPlayerData()->m_bRenderWeapon;
-    if (pPed->m_pWeaponClump && bRenderWeapon &&
-        (!pPed->m_nPhysicalFlags.bIsInWater || !pPed->GetPedIntelligence()->GetTaskSwim()) &&
-        !pPed->GetPedIntelligence()->GetTaskHold(false))
-    {
-        const bool bParachute = pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE;
-        RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)pPed->m_pRwObject);
-        RwFrame *pWeaponFrame = RpClumpGetFrame(pPed->m_pWeaponClump);
-        RwMatrix *pWeaponMatrix = RwFrameGetMatrix(pWeaponFrame);
-
-        *pWeaponMatrix = RpHAnimHierarchyGetMatrixArray(
-            pHierarchy)[RpHAnimIDGetIndex(pHierarchy, bParachute ? BONETAG_SPINE1 : BONETAG_R_HAND)];
-        if (bParachute)
-        {
-            static RwV3d parachuteOffset = {0.1f, -0.15f, 0.0f};
-            RwMatrixTranslate(pWeaponMatrix, &parachuteOffset, rwCOMBINEPRECONCAT);
-            RwMatrixRotate(pWeaponMatrix, &CPedIK::YaxisIK, 90.0f, rwCOMBINEPRECONCAT);
-        }
-        RwFrameUpdateObjects(pWeaponFrame);
-        RpClumpForAllAtomics(pPed->m_pWeaponClump, ShCamWeaponRenderCB, NULL);
-
-        if (CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), pPed->GetWeaponSkill())
-                ->IsWeaponFlagSet(WEAPONINFO_TWIN_PISTOL))
-        {
-            *pWeaponMatrix = RpHAnimHierarchyGetMatrixArray(pHierarchy)[RpHAnimIDGetIndex(pHierarchy, BONETAG_L_HAND)];
-            static RwV3d axis = {1.0f, 0.0f, 0.0f};
-            RwMatrixRotate(pWeaponMatrix, &axis, 180.0f, rwCOMBINEPRECONCAT);
-            static RwV3d trans = {0.04f, -0.05f, 0.0f};
-            RwMatrixTranslate(pWeaponMatrix, &trans, rwCOMBINEPRECONCAT);
-            RwFrameUpdateObjects(pWeaponFrame);
-            RpClumpForAllAtomics(pPed->m_pWeaponClump, ShCamWeaponRenderCB, NULL);
-        }
-    }
-
-    if (pPed->GetPedIntelligence()->GetTaskJetPack())
-        pPed->GetPedIntelligence()->GetTaskJetPack()->RenderJetPack(pPed);
-}
-
-RwCamera *CShadowCamera::Update(RpClump *pClump, CPed *pPed)
-#else
 RwCamera *CShadowCamera::Update(RpClump *pClump)
-#endif
 {
     // RV: libGTASA declares bgColor as a CRGBA (DWARF line 259, in mobile's Update(RpClump *, bool, CPed *); Android's
     // CRGBA bgColor(255, 255, 255, 0)); declared so, it calls PC's out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and
@@ -291,10 +213,6 @@ RwCamera *CShadowCamera::Update(RpClump *pClump)
         RpGeometrySetFlags(pGeometry, flags);
 
         RpClumpForAllAtomics(pClump, ShCamStdClumpRenderCB, NULL);
-#if defined(GTA_FIXES)
-        if (pPed)
-            RenderPedWeaponAndJetPackForShadow(pPed);
-#endif
 
         RpGeometrySetFlags(pGeometry, oldFlags);
 
@@ -872,13 +790,7 @@ RwTexture *CRealTimeShadow::Update()
     switch (m_rpObjectType)
     {
     case rpCLUMP:
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): a ped's weapon and jetpack are drawn into its shadow too
-        m_ShadowCamera.Update((RpClump *)m_pPhysical->GetRwObject(),
-                              m_pPhysical->GetIsTypePed() ? (CPed *)m_pPhysical : NULL);
-#else
         m_ShadowCamera.Update((RpClump *)m_pPhysical->GetRwObject());
-#endif
         break;
     case rpATOMIC:
         m_ShadowCamera.Update((RpAtomic *)m_pPhysical->GetRwObject());

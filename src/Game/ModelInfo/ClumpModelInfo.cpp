@@ -186,47 +186,6 @@ RwObject *CClumpModelInfo::CreateInstance()
         RpHAnimAnimation *pAnim = RpAnimBlendCreateAnimationForHierarchy(pHierarchy);
 
         RtAnimInterpolatorSetCurrentAnim(pHierarchy->currentAnim, pAnim);
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the "streaming memory bug", ped animation artefacts once the game uses
-        // a lot of memory. SetCurrentAnim interpolates every frame (the identity, from RpAnimBlendKeyFrameInterpolate)
-        // and then links each to its two key frames, writing RenderWare's header of two pointers at the frame's start.
-        // The animation blending's frames (RpHAnimBlendInterpFrame) have no such header, so the key frames' addresses
-        // land on the rotation's q.imag.x and y. Low heap addresses are tiny floats (1e-30 or so) and the identity
-        // survives; the higher the heap reaches (a larger streaming memory, a long session), the larger those floats,
-        // until a new ped's or object's first hierarchy matrices are skewed. SilentPatch calls a SetCurrentAnim without
-        // the links; here each frame is interpolated again after it, which leaves the same frames
-        {
-            RtAnimInterpolator *pInterp = pHierarchy->currentAnim;
-            for (int32 i = 0; i < pInterp->numNodes; i++)
-            {
-                pInterp->keyFrameInterpolateCB(
-                    rtANIMGETINTERPFRAME(pInterp, i), (RwUInt8 *)pAnim->pFrames + i * pInterp->currentAnimKeyFrameSize,
-                    (RwUInt8 *)pAnim->pFrames + (i + pInterp->numNodes) * pInterp->currentAnimKeyFrameSize, 0.0f,
-                    pAnim->customData);
-            }
-        }
-#endif
-#if defined(GTA_PORT)
-        // (With GTA_FIXES the frames are the identity already, interpolated again above)
-        // The ports' (#4843): SetCurrentAnim links each interpolated frame to its two key frames, RenderWare's header
-        // of two pointers at the frame's start, but the animation blending's frames (RpHAnimBlendInterpFrame) have no
-        // header, so the pointers land on q's x and y (and z and w with 8-byte pointers). On PC they're low heap
-        // addresses, 1e-30 or so as floats: the rotation stays the identity the dummy animation gives. On the i386
-        // ports they're 0x5d000000 and up, 1e18 to 1e24 as floats, and the ped's first hierarchy matrices
-        // (CPed::SetModelIndex's UpdateRpHAnim) come out NaN; until the ped is first drawn, CPedIK::PointGunInDirection reads its spine's (a
-        // cop aiming without the arm IK) and its torso, head and hands go NaN (the NaN lines of sight from
-        // CTaskComplexKillPedOnFootArmed::LineOfSightClearForAttack and CWeapon::FireInstantHit). The rotations are
-        // set back to the identity PC has
-        for (int32 i = 0; i < pHierarchy->numNodes; i++)
-        {
-            RpHAnimBlendInterpFrame *pFrame =
-                (RpHAnimBlendInterpFrame *)rtANIMGETINTERPFRAME(pHierarchy->currentAnim, i);
-            pFrame->q.imag.x = 0.0f;
-            pFrame->q.imag.y = 0.0f;
-            pFrame->q.imag.z = 0.0f;
-            pFrame->q.real = 1.0f;
-        }
-#endif
 
         pHierarchy->flags = rpHANIMHIERARCHYUPDATEMODELLINGMATRICES | rpHANIMHIERARCHYUPDATELTMS;
     }
@@ -290,48 +249,11 @@ RwFrame *CClumpModelInfo::FindFrameFromNameCB(RwFrame *pFrame, void *pData)
     return pFrame;
 }
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): frames that the game's own models name differently from the vehicle frame
-// tables (VehicleModelInfo.cpp), so PC never found them: the table's name, then the model's. DFT-30's middle left wheel
-// (wheel_lm: no wheel was put there), Dumper's suspension (transmision_f/_r: it didn't move), Uranus's tail lights
-// (tailights, tailights2: their coronas were left at the car's origin, inside it), Sweeper's brushes (misca, miscb),
-// Predator's and Tropic's radars (boat_moving: not turning) and Dodo's right elevator (elevator)
-static const char *const aFrameNameTypos[][2] = {
-    {"wheel_lm_dummy", "wheel_lm"},
-    {"transmission_f", "transmision_f"},
-    {"transmission_r", "transmision_r"},
-    {"taillights", "tailights"},
-    {"taillights2", "tailights2"},
-    {"misc_a", "misca"},
-    {"misc_b", "miscb"},
-    {"boat_moving_hi", "boat_moving"},
-    {"elevator_r", "elevator"},
-};
-
-static bool FrameNameMatches(const char *pName, const char *pNodeName)
-{
-    if (CGeneral::faststricmp(pName, pNodeName) == 0)
-        return true;
-
-    for (int32 i = 0; i < (int32)(sizeof(aFrameNameTypos) / sizeof(aFrameNameTypos[0])); i++)
-    {
-        if (CGeneral::faststricmp(aFrameNameTypos[i][0], pName) == 0 &&
-            CGeneral::faststricmp(aFrameNameTypos[i][1], pNodeName) == 0)
-            return true;
-    }
-    return false;
-}
-#endif
 
 RwFrame *CClumpModelInfo::FindFrameFromNameWithoutIdCB(RwFrame *pFrame, void *pData)
 {
-#if defined(GTA_FIXES)
-    if (CVisibilityPlugins::GetFrameHierarchyId(pFrame) == 0 &&
-        FrameNameMatches(((RwObjectNameAssoc *)pData)->pName, GetFrameNodeName(pFrame)))
-#else
     if (CVisibilityPlugins::GetFrameHierarchyId(pFrame) == 0 &&
         CGeneral::faststricmp(((RwObjectNameAssoc *)pData)->pName, GetFrameNodeName(pFrame)) == 0)
-#endif
     {
         ((RwObjectNameAssoc *)pData)->pObject = (RwObject *)pFrame;
         return NULL;

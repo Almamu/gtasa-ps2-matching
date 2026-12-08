@@ -541,14 +541,6 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
             fHeading += 360.0f;
         TargetRotation = *(float *)&ScriptParams[1];
         RotationStep = *(float *)&ScriptParams[2];
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page), SLIDE_OBJECT's twin
-        // below. PC turns the object by the step once a call, and its callers in main.scm call it once a frame from a
-        // WAIT 0 loop until it says it's there, so objects turned faster the higher the frame rate: WUZI5's and
-        // HEIST9's (2 degrees a call) at 50 degrees a second at 25 fps, 280 at 140 and 600 at 300. The step is now per
-        // time step, 25 fps's a frame, so they turn at 25 fps's speed at every rate; at 25 fps nothing changes
-        RotationStep *= CTimer::GetTimeStep() * SCRIPT_ROTATE_PER_TIME_STEP;
-#endif
         LatestCmpFlagResult = FALSE;
         if (fHeading == TargetRotation)
         {
@@ -638,16 +630,6 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
             XIncrement = *(float *)&ScriptParams[4];
             YIncrement = *(float *)&ScriptParams[5];
             ZIncrement = *(float *)&ScriptParams[6];
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC moves the object
-            // by the increments once a call, and all 75 calls in main.scm and script.img run once a frame from a WAIT 0
-            // loop, so doors, gates and lifts slid faster the higher the frame rate: Robbing Uncle Sam's warehouse door
-            // (0.1 m a frame) rose at 2.5 m/s at 25 fps, 14 at 140 and 30 at 300. The increments are now per time
-            // step, 25 fps's a frame, so they slide at 25 fps's speed at every rate; at 25 fps nothing changes
-            XIncrement *= CTimer::GetTimeStep() * SCRIPT_SLIDE_PER_TIME_STEP;
-            YIncrement *= CTimer::GetTimeStep() * SCRIPT_SLIDE_PER_TIME_STEP;
-            ZIncrement *= CTimer::GetTimeStep() * SCRIPT_SLIDE_PER_TIME_STEP;
-#endif
             if (XDiff >= 0.0f)
             {
                 if (XDiff > XIncrement)
@@ -1185,15 +1167,7 @@ int32 CTheScripts::AddScriptSphere(UInt32 SphereId, CVector CentreCoords, float 
     UInt32 Index = 0;
 
     // original bug: no check that a free slot was found (Index 16 writes past the array)
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page). The entry is read before the bound is tested, so
-    // with every sphere in use the loop reads ScriptSphereArray[NUM_SCRIPT_SPHERES], past the table. That read is
-    // undefined behaviour, which newer compilers (clang 22 and 23, gcc) may take as proof that a free slot is always
-    // found and so drop the bound. The bound first; a full table still writes at its end, as PC does
-    while (Index < NUM_SCRIPT_SPHERES && ScriptSphereArray[Index].bUsed)
-#else
     while (ScriptSphereArray[Index].bUsed && Index < NUM_SCRIPT_SPHERES)
-#endif
         Index++;
     ScriptSphereArray[Index].bUsed = TRUE;
     ScriptSphereArray[Index].UniqueId = SphereId + Index;

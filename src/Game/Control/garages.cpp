@@ -45,9 +45,6 @@
 #include "../Vehicles/Planes.h"
 #include "../Vehicles/QuadBike.h"
 #include "../Vehicles/Trailer.h"
-#if defined(GTA_FIXES)
-#include "../Vehicles/train.h"
-#endif
 #include "../Vehicles/Vehicle.h"
 #include "../Weapons/WeaponInfo.h"
 #include "../Audio/AERadioTrackManager.h"
@@ -510,13 +507,7 @@ void CGarage::Update(Int32 MyIndex)
                         {
                             SetState(GSTATE_CLOSING);
                             CPad::GetPad(0)->DisableControlsGarages();
-#if defined(GTA_FIXES)
-                            // Fix from SilentPatch (MIT, by Silent): PC cleaned the car here, as the doors start to
-                            // close, so it came out clean in front of the player. GSTATE_CLOSED's respray cleans it
-                            // again anyway, behind the closed doors, so this one is dropped
-#else
                             FindPlayerVehicle()->SetBodyDirtLevel(0.0f);
-#endif
                         }
                         else
                         {
@@ -2184,18 +2175,6 @@ CVehicle *CStoredCar::RestoreCar()
         case VEHICLE_TYPE_BOAT:
             pNewVehicle = new CBoat(ModelIndex, RANDOM_VEHICLE);
             break;
-#if defined(GTA_FIXES)
-        case VEHICLE_TYPE_TRAIN:
-            // Fix from SilentPatch (MIT, by Silent): a train stored in a garage (StoreAndRemoveCarsForThisHideOut
-            // stores whatever vehicle is inside) came back as a CAutomobile, the default below, built from a train's
-            // model, and the game crashed. It's made a CTrain, derailed as CTrain::ProcessControl derails one, so it
-            // stays where it was put off the tracks and collides as a derailed train does
-            pNewVehicle = new CTrain(ModelIndex, RANDOM_VEHICLE);
-            ((CTrain *)pNewVehicle)->m_nTrainFlags.bDerailed = true;
-            pNewVehicle->m_nPhysicalFlags.bInfiniteMass = false;
-            pNewVehicle->m_nPhysicalFlags.bDontProcessCollisionOurSelves = false;
-            break;
-#endif
         default:
             pNewVehicle = new CAutomobile(ModelIndex, RANDOM_VEHICLE, true);
             break;
@@ -2225,21 +2204,8 @@ CVehicle *CStoredCar::RestoreCar()
         pNewVehicle->m_nVehicleFlags.bHasBeenOwnedByPlayer = true;
         pNewVehicle->m_eDoorLockState = CARLOCK_UNLOCKED;
 
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): a stored car's bomb didn't work once the car came back. StoreCar keeps
-        // a car's or a bike's bomb, but this gave it back to cars only, and to nobody: the bomb shop makes the player
-        // its owner (pBombOwner), and CWorld::UseDetonator sets off only the remote bombs its user owns, so the bomb
-        // came back with no owner and the detonator did nothing. Bikes get theirs back too, owned by the player
-        if (pNewVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR || pNewVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
-        {
-            pNewVehicle->BombOnBoard = BombOnBoard;
-            if (BombOnBoard != CARBOMB_NONE)
-                pNewVehicle->pBombOwner = FindPlayerPed();
-        }
-#else
         if (pNewVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)
             pNewVehicle->BombOnBoard = BombOnBoard;
-#endif
 
         if (Bits & STOREDCAR_BULLETPROOF)
             pNewVehicle->m_nPhysicalFlags.bNotDamagedByBullets = true;
@@ -2384,15 +2350,7 @@ void CGarage::NeatlyLineUpStoredCars(CStoredCar *aStoredCars)
     Offset *= GARAGE_IMPOUND_CAR_SPACING;
     StartCoors -= Offset;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page). The entry is read before the bound is tested, so
-    // with the impound full the loop reads aStoredCars[MAX_STORED_CARS_IN_IMPOUND], past the garage's cars. That read
-    // is undefined behaviour, which newer compilers may take as proof that the loop ends before the bound. The bound
-    // first
-    while (Cars < MAX_STORED_CARS_IN_IMPOUND && aStoredCars[Cars].ModelIndex)
-#else
     while (aStoredCars[Cars].ModelIndex && Cars < MAX_STORED_CARS_IN_IMPOUND)
-#endif
     {
         aStoredCars[Cars].CoorX = StartCoors.x + Offset.x * Cars;
         aStoredCars[Cars].CoorY = StartCoors.y + Offset.y * Cars;

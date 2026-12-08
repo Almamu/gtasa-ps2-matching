@@ -1552,21 +1552,10 @@ void CRunningScript::GetCorrectPedModelIndexForEmergencyServiceType(Int32 PedTyp
     case MODEL_LAPD1:
     case MODEL_SFPD1:
     case MODEL_LVPD1:
-#if !defined(GTA_FIXES)
     case MODEL_LAPDM1:
-#endif
         if (PedType == PEDTYPE_COP)
             *pPedModelIndex = COPTYPE_NORMAL;
         break;
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent; contributed there by Wesser): a script asking for the bike cop (lapdm1) as
-    // a PEDTYPE_COP got COPTYPE_NORMAL, the area's foot cop, since lapdm1 shared the city cops' case. It's the bike
-    // cop's own type, which CCopPed gives the lapdm1 model
-    case MODEL_LAPDM1:
-        if (PedType == PEDTYPE_COP)
-            *pPedModelIndex = COPTYPE_MOTORCYCLE;
-        break;
-#endif
     case MODEL_SWAT:
         if (PedType == PEDTYPE_COP)
             *pPedModelIndex = COPTYPE_SWAT;
@@ -2927,22 +2916,11 @@ Int8 CRunningScript::ProcessCommands100To199(Int32 CurrCommand)
         CGeneral::GetRandomNumber();
         CGeneral::GetRandomNumber();
         CGeneral::GetRandomNumber();
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): 16 bits, as the PS2's script gets. PC's rand() has 15, so this float
-        // went only from 0 to 0.5 and GENERATE_RANDOM_INT below only to 32767
-        *(float *)pGlobalVar = (CGeneral::GetRandomNumber31() & 0xffff) / 65536.0f;
-#else
         *(float *)pGlobalVar = CGeneral::GetRandomNumber() / 65536.0f;
-#endif
         return 0;
     case COMMAND_GENERATE_RANDOM_INT:
         pGlobalVar = GetPointerToScriptVariable(SCOPE_GLOBAL);
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): 16 bits, as above
-        *pGlobalVar = CGeneral::GetRandomNumber31() & 0xffff;
-#else
         *pGlobalVar = CGeneral::GetRandomNumber();
-#endif
         return 0;
     case COMMAND_CREATE_CHAR:
         CollectParameters(5);
@@ -3970,19 +3948,7 @@ void CTheScripts::Process()
 
     CommandsExecuted = 0;
     ScriptsUpdated = 0;
-#if defined(GTA_FIXES)
-    {
-        // A fix of PC's own frame-rate dependence (#4937, GTA_FIXES: docs/decompiling.md, as CTimer's clocks): the
-        // scripts' TIMERA and TIMERB count the frame's time step in whole milliseconds, so they lost each frame's
-        // fraction and ran slow at high frame rates. The fraction is carried to the next frame
-        static double TimeStepFraction;
-        double Milliseconds = (CTimer::GetTimeStepNonClipped() / TIMER_STEPS_PER_SECOND) * 1000.0 + TimeStepFraction;
-        TimeStep = (UInt32)Milliseconds;
-        TimeStepFraction = Milliseconds - TimeStep;
-    }
-#else
     TimeStep = CTimer::GetTimeElapsedInMillisecondsNonClipped();
-#endif
 
     UpsideDownCars.UpdateTimers();
 

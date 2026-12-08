@@ -9,9 +9,6 @@
 #include "AESoundManager.h"
 #include "../Maths/Maths.h"
 #include "../Maths/Vector.h"
-#if defined(GTA_FIXES)
-#include "../Core/Timer.h"
-#endif
 
 float gfExplosionFrequencyVariations[AE_EXPLOSION_NUM_FREQUENCY_VARIATIONS] = {1.12f, 1.0f, 0.88f};
 
@@ -98,15 +95,7 @@ void CAEExplosionAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
     {
         if ((fOldEmittedVolume = pSound->GetEmittedVolume()) > 0.0f)
         {
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). An explosion's layers
-            // start above 0 dB and come down to it by 1 dB a frame, so a grenade's boom stayed above 0 dB for 0.84 s
-            // at 25 fps and 0.15 s at 140. Here the step is a time step's, half PC's a frame, so at 25 fps (2.0 of
-            // time step) nothing changes
-            pSound->SetEmittedVolume(MAX(fOldEmittedVolume - 0.5f * CTimer::GetTimeStep(), 0.0f));
-#else
             pSound->SetEmittedVolume(MAX(fOldEmittedVolume - 1.0f, 0.0f));
-#endif
         }
     }
 }

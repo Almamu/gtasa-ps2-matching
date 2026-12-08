@@ -128,28 +128,13 @@ void CRenderer::ConstructRenderList()
     ms_lowLodDistScale = 1.0f;
     ms_bInTheSky = false;
 
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): with a remote-controlled vehicle (Supply Lines' plane, the RC cars) the
-    // camera follows it, not CJ, but the main map test for the camera height's LOD distance scale and the in-the-sky
-    // test were CJ's: CJ's area and height, and FindPlayerVehicle without the remote vehicle. With CJ outside the main
-    // map the scale stayed 1, so LODs were drawn from too near; the remote vehicle is taken in his place
-    CEntity *pPlayer = FindPlayerPed();
-    if (CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle)
-        pPlayer = CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle;
-#else
     CPed *pPlayer = FindPlayerPed();
-#endif
     if (pPlayer && pPlayer->GetAreaCode() == AREA_MAIN_MAP)
     {
         float groundHeight = TheCamera.CalculateGroundHeight(0);
         float buildingHeight = TheCamera.CalculateGroundHeight(2);
-#if defined(GTA_FIXES)
-        if (pPlayer->GetPosition().z - groundHeight > 50.0f && pPlayer->GetPosition().z - buildingHeight > 10.0f &&
-            FindPlayerVehicle(-1, true))
-#else
         if (pPlayer->GetPosition().z - groundHeight > 50.0f && pPlayer->GetPosition().z - buildingHeight > 10.0f &&
             FindPlayerVehicle())
-#endif
             ms_bInTheSky = true;
 
         float height = TheCamera.GetPosition().z;

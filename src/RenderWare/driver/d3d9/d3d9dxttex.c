@@ -1,8 +1,5 @@
 /* Direct3D 9 first, so that rwcore.h gives the driver's state-caching macros */
 #include "../../../../deps/dx90bsdk/sdk/Include/d3d9.h"
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 #include "d3d9raster.h"
 
 #include <string.h>
@@ -412,21 +409,11 @@ _rwD3D9DecompressDXT1(RwInt32 width, RwInt32 height, RwUInt32 *destPixels, const
 
     for (j = 0; j < yblocks; j++)
     {
-#if !defined(GTA_PORT)
         pBlock = (const DXTColBlock *)((RwUInt32)srcPixels + j * xblocks * DXT1BLOCKBYTES);
-#else
-        /* the ports' (#4421): the address in a pointer-sized integer */
-        pBlock = (const DXTColBlock *)((uintptr_t)srcPixels + j * xblocks * DXT1BLOCKBYTES);
-#endif
 
         for (i = 0; i < xblocks; i++, pBlock++)
         {
-#if !defined(GTA_PORT)
             pImPos = (RwUInt32 *)((RwUInt32)destPixels + i * (DXTBLOCKWIDTH * 4) + (j * DXTBLOCKHEIGHT) * width * 4);
-#else
-            /* the ports' (#4421): the address in a pointer-sized integer */
-            pImPos = (RwUInt32 *)((uintptr_t)destPixels + i * (DXTBLOCKWIDTH * 4) + (j * DXTBLOCKHEIGHT) * width * 4);
-#endif
 
             if (GetColorBlockColorsDXT1(pBlock, &col_0, &col_1, &col_2, &col_3, &wrd))
             {
@@ -469,12 +456,7 @@ _rwD3D9DecompressDXT3(RwInt32 width, RwInt32 height, RwUInt32 *destPixels, const
     for (j = 0; j < yblocks; j++)
     {
         /* 16 bytes a block: the explicit alpha, then the colours */
-#if !defined(GTA_PORT)
         pBlock = (const DXTColBlock *)((RwUInt32)srcPixels + j * xblocks * DXTALPHABLOCKBYTES);
-#else
-        /* the ports' (#4421): the address in a pointer-sized integer */
-        pBlock = (const DXTColBlock *)((uintptr_t)srcPixels + j * xblocks * DXTALPHABLOCKBYTES);
-#endif
 
         for (i = 0; i < xblocks; i++, pBlock++)
         {
@@ -483,12 +465,7 @@ _rwD3D9DecompressDXT3(RwInt32 width, RwInt32 height, RwUInt32 *destPixels, const
 
             GetColorBlockColors(pBlock, &col_0, &col_1, &col_2, &col_3, &wrd);
 
-#if !defined(GTA_PORT)
             pImPos = (RwUInt32 *)((RwUInt32)destPixels + i * (DXTBLOCKWIDTH * 4) + (j * DXTBLOCKHEIGHT) * width * 4);
-#else
-            /* the ports' (#4421): the address in a pointer-sized integer */
-            pImPos = (RwUInt32 *)((uintptr_t)destPixels + i * (DXTBLOCKWIDTH * 4) + (j * DXTBLOCKHEIGHT) * width * 4);
-#endif
 
             DecodeColorBlock(pImPos, pBlock, width, (RwUInt32 *)&col_0, (RwUInt32 *)&col_1, (RwUInt32 *)&col_2,
                              (RwUInt32 *)&col_3);
@@ -526,12 +503,7 @@ _rwD3D9DecompressDXT5(RwInt32 width, RwInt32 height, RwUInt32 *destPixels, const
     for (j = 0; j < yblocks; j++)
     {
         /* 16 bytes a block: the interpolated alpha, then the colours */
-#if !defined(GTA_PORT)
         pBlock = (const DXTColBlock *)((RwUInt32)srcPixels + j * xblocks * DXTALPHABLOCKBYTES);
-#else
-        /* the ports' (#4421): the address in a pointer-sized integer */
-        pBlock = (const DXTColBlock *)((uintptr_t)srcPixels + j * xblocks * DXTALPHABLOCKBYTES);
-#endif
 
         for (i = 0; i < xblocks; i++, pBlock++)
         {
@@ -540,12 +512,7 @@ _rwD3D9DecompressDXT5(RwInt32 width, RwInt32 height, RwUInt32 *destPixels, const
 
             GetColorBlockColors(pBlock, &col_0, &col_1, &col_2, &col_3, &wrd);
 
-#if !defined(GTA_PORT)
             pImPos = (RwUInt32 *)((RwUInt32)destPixels + i * (DXTBLOCKWIDTH * 4) + (j * DXTBLOCKHEIGHT) * width * 4);
-#else
-            /* the ports' (#4421): the address in a pointer-sized integer */
-            pImPos = (RwUInt32 *)((uintptr_t)destPixels + i * (DXTBLOCKWIDTH * 4) + (j * DXTBLOCKHEIGHT) * width * 4);
-#endif
 
             DecodeColorBlock(pImPos, pBlock, width, (RwUInt32 *)&col_0, (RwUInt32 *)&col_1, (RwUInt32 *)&col_2,
                              (RwUInt32 *)&col_3);

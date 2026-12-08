@@ -48,7 +48,6 @@ bool8 CKeyArray::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead
     Int32 SizeRead;
     Char CharacterFromFile;
 
-#if !defined(GTA_PORT)
     Count = Bytes / sizeof(CKeyEntry);
 
     pBuffer = new CKeyEntry[Count];
@@ -64,25 +63,6 @@ bool8 CKeyArray::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead
         ((char *)pBuffer)[C] = CharacterFromFile;
         (*pNumCharsRead)++;
     }
-#else
-    // the ports' (#4421): the file's entries are PC's 8 bytes, a 32-bit offset and the key, where CKeyEntry is wider;
-    // read as such and widened entry by entry, as Android's arm64 build does
-    UInt32 Entry[2];
-
-    Count = Bytes / sizeof(Entry);
-
-    pBuffer = new CKeyEntry[Count];
-
-    for (C = 0; C < Count; C++)
-    {
-        if (CFileMgr::Read(FileId, (char *)Entry, sizeof(Entry)) != sizeof(Entry))
-            return false;
-
-        pBuffer[C].pData = (char *)(u_native)Entry[0];
-        pBuffer[C].TextHashKey = Entry[1];
-        *pNumCharsRead += sizeof(Entry);
-    }
-#endif
 
     return true;
 }

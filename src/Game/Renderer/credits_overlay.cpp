@@ -738,40 +738,13 @@ void CCredits::RenderCredits()
     if (TheCamera.m_WideScreenOn)
         TheCamera.DrawBordersForWideScreen();
     // done once the last line has scrolled off the top
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the credits scroll on the 640 x 448 screen, as PrintCreditText places them
-    if (DEFAULT_HUD_HEIGHT + PixelsDown - PixelsScrolled < -CREDIT_DONE_MARGIN)
-        bCreditsGoing = false;
-#else
     if (RsGlobal.screenHeight + PixelsDown - PixelsScrolled < -CREDIT_DONE_MARGIN)
         bCreditsGoing = false;
-#endif
 }
 
 void CCredits::PrintCreditText(float ScaleX, float ScaleY, char *pString, UInt32 &PixelsDown, float PixelsScrolled,
                                bool bHeader)
 {
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the credits scale to the resolution. PC places and sizes them in pixels,
-    // their text scale, line heights and scrolling speed made for 640 x 448, so at a higher resolution the text was
-    // small, the lines close together and the roll took longer. Here the lines are laid out on the 640 x 448 screen and
-    // scaled to this one when printed, the shadow's one-pixel offset with them. A line also shows until it's off the
-    // screen: PC's 20-pixel margins cut the lines off before the bottom edge and under the top one
-    float OnScreenY = DEFAULT_HUD_HEIGHT + PixelsDown + CREDIT_START_BELOW_SCREEN - PixelsScrolled;
-
-    if (OnScreenY > 1.0f && OnScreenY < DEFAULT_HUD_HEIGHT + CREDIT_SCREEN_MARGIN)
-    {
-        CFont::SetScale(SCALE_HUD_X(ScaleX), SCALE_HUD_Y(ScaleY));
-        CFont::SetColor(CRGBA(0, 0, 0, 255));
-        CFont::PrintString(RsGlobal.screenWidth / 2, HUD_Y(OnScreenY), pString);
-        if (bHeader)
-            CFont::SetColor(CRGBA(255, 255, 255, 255));
-        else
-            CFont::SetColor(CRGBA(210, 210, 210, 210));
-        CFont::PrintString(RsGlobal.screenWidth / 2 - HUD_MULT_X, HUD_Y(OnScreenY - 1.0f), pString);
-    }
-    PixelsDown += ScaleY * CREDIT_LINE_HEIGHT;
-#else
     float OnScreenY = (float)RsGlobal.screenHeight + PixelsDown + CREDIT_START_BELOW_SCREEN - PixelsScrolled;
 
     if (OnScreenY > CREDIT_SCREEN_MARGIN && OnScreenY < (float)RsGlobal.screenHeight - CREDIT_SCREEN_MARGIN)
@@ -787,7 +760,6 @@ void CCredits::PrintCreditText(float ScaleX, float ScaleY, char *pString, UInt32
         CFont::PrintString(RsGlobal.screenWidth / 2 - 1, OnScreenY - 1.0f, pString);
     }
     PixelsDown += ScaleY * CREDIT_LINE_HEIGHT;
-#endif
 }
 
 void CCredits::PrintCreditSpace(float ScaleY, UInt32 &PixelsDown)

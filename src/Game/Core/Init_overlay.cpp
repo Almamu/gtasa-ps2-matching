@@ -1614,16 +1614,6 @@ void CTimeCycle::Initialise(bool bPalFile)
                  pLine = CFileLoader::LoadLine(fid))
                 ;
 
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): PC's timecyc.dat has no directional light multiplier (the last
-            // value) on any line, so fDirLightMult kept whatever the stack held; it defaults to 1.0 now. And its
-            // RAINY_COUNTRYSIDE 8PM line has one value where the ambient colour's three should be, so every value after
-            // it was read one slot off (the red-tinted rainy countryside evening): a line that short is read again
-            // without that value, and the ambient colour is the line before's
-            static int32 nLastAmbR, nLastAmbG, nLastAmbB;
-            fDirLightMult = 1.0f;
-            const int32 nValuesRead =
-#endif
             sscanf(pLine,
                    "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %f %f %f %d %d %d %f %f %f %d %d %d "
                    "%d %d %d %f %f %f %f  %f %f %f %f  %f %f %f %f %f %d %d %f",
@@ -1635,32 +1625,6 @@ void CTimeCycle::Initialise(bool bPalFile)
                    &fWaterRed, &fWaterGreen, &fWaterBlue, &fWaterAlpha, &fPostFx1Alpha, &fPostFx1Red, &fPostFx1Green,
                    &fPostFx1Blue, &fPostFx2Alpha, &fPostFx2Red, &fPostFx2Green, &fPostFx2Blue, &fCloudAlpha,
                    &nHighLightMinIntensity, &nWaterFogAlpha, &fDirLightMult);
-#if defined(GTA_FIXES)
-            // 52 values; the multiplier alone missing is the usual line, three or more missing the broken one
-            if (nValuesRead <= 52 - 3)
-            {
-                sscanf(pLine,
-                       "%*d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %f %f %f %d %d %d %f %f %f %d %d %d "
-                       "%d %d %d %f %f %f %f  %f %f %f %f  %f %f %f %f %f %d %d %f",
-                       &nAmbR_Obj, &nAmbG_Obj, &nAmbB_Obj, &nDirR, &nDirG, &nDirB, &nSkyTopR, &nSkyTopG, &nSkyTopB,
-                       &nSkyBotR, &nSkyBotG, &nSkyBotB, &nSunCoreR, &nSunCoreG, &nSunCoreB, &nSunCoronaR,
-                       &nSunCoronaG, &nSunCoronaB, &fSunSize, &fSpriteSize, &fSpriteBrightness, &nShadowStrength,
-                       &nLightShadowStrength, &nPoleShadowStrength, &fFarClip, &fFogStart,
-                       &fLightsOnGroundBrightness, &nCloudR, &nCloudG, &nCloudB, &nFluffBotR, &nFluffBotG,
-                       &nFluffBotB, &fWaterRed, &fWaterGreen, &fWaterBlue, &fWaterAlpha, &fPostFx1Alpha,
-                       &fPostFx1Red, &fPostFx1Green, &fPostFx1Blue, &fPostFx2Alpha, &fPostFx2Red, &fPostFx2Green,
-                       &fPostFx2Blue, &fCloudAlpha, &nHighLightMinIntensity, &nWaterFogAlpha, &fDirLightMult);
-                nAmbR = nLastAmbR;
-                nAmbG = nLastAmbG;
-                nAmbB = nLastAmbB;
-            }
-            else
-            {
-                nLastAmbR = nAmbR;
-                nLastAmbG = nAmbG;
-                nLastAmbB = nAmbB;
-            }
-#endif
 
             m_nAmbientRed[Weathers][i] = nAmbR;
             m_nAmbientGreen[Weathers][i] = nAmbG;
@@ -1710,14 +1674,8 @@ void CTimeCycle::Initialise(bool bPalFile)
             m_fCloudAlpha[Weathers][i] = fCloudAlpha;
             m_nHighLightMinIntensity[Weathers][i] = nHighLightMinIntensity;
             m_nWaterFogAlpha[Weathers][i] = nWaterFogAlpha;
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the multiplier is stored as a percentage in a byte. PC stored the
-            // float in the byte first, dropping its fraction, then multiplied, so only 0, 1 and 2 survived (0.5 was 0)
-            m_nDirectionalMult[Weathers][i] = fDirLightMult * 100.0f;
-#else
             m_nDirectionalMult[Weathers][i] = fDirLightMult;
             m_nDirectionalMult[Weathers][i] *= 100.0f;
-#endif
         }
     }
 

@@ -3219,13 +3219,7 @@ IKChain_c *CTaskSimpleIKChain::GetIKChain()
 bool CTaskSimpleIKChain::ProcessPed(CPed *pPed)
 {
     int32 currTime = CTimer::GetTimeInMilliseconds();
-#if defined(GTA_FIXES)
-    // GetTimeElapsedInMilliseconds' whole milliseconds, the fraction carried (#4943), where PC truncates the time step
-    // here itself: the blend's step towards its target time on the game clock lagged at high frame rates
-    int32 timeStep = CTimer::GetTimeElapsedInMilliseconds();
-#else
     int32 timeStep = (int32)(CTimer::GetTimeStepInSeconds() * 1000.0f);
-#endif
 
     if (m_pIKChain == NULL)
     {

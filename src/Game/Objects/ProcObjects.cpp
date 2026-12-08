@@ -299,13 +299,7 @@ int32 ProcSurfaceInfo_c::AddObjects(CPlantLocTri *pLocTri)
         float seedF = (pLocTri->m_V1.x + pLocTri->m_V1.y + pLocTri->m_V1.z) +
                       (pLocTri->m_V2.x + pLocTri->m_V2.y + pLocTri->m_V2.z) +
                       (pLocTri->m_V3.x + pLocTri->m_V3.y + pLocTri->m_V3.z) + m_modelIndex;
-#if defined(GTA_PORT)
-        // the ports (#4660): a negative sum (most of the map's coordinates are) wraps as cl's __ftol2 makes it, where
-        // arm64 would make it 0
-        uint32 seed = (uint32)(Int64)seedF;
-#else
         uint32 seed = seedF;
-#endif
         int32 storedSeed = CGeneral::GetRandomNumber();
         CGeneral::SetRandomSeed(seed);
 

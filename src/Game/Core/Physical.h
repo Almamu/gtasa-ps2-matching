@@ -19,14 +19,6 @@ class CRepeatSector;
 #define PHYSICAL_GRAVITY 0.008f  // real name unknown
 // the frames an object or a bike has to stay still before it goes static (m_nNoOfStaticFrames' cap)
 #define PHYSICAL_MAX_STATIC_FRAMES 10  // real name unknown
-#if defined(GTA_FIXES)
-// the still test's frame (#4956, the ProcessControls that count m_nNoOfStaticFrames): PC's 25 fps frame, 40 ms of the
-// game clock and 2.0 of time step. Its speed limits are their values at that time step, its distance limit a share of
-// it, and the speeds' running average keeps half a 25 fps frame (half's root, to the time step)
-#define STATIC_TEST_FRAME_MS 40
-#define STATIC_TEST_FRAME_TIME_STEP 2.0f
-#define STATIC_TEST_AVERAGE_KEPT 0.5f
-#endif
 // the entities an entity that uses collision records remembers hitting (m_aCollisionRecordPtrs)
 #define PHYSICAL_MAX_COLLISION_RECORDS 6  // real name unknown
 // the longest time step ApplySpringCollision, ApplySpringCollisionAlt, ApplySpringDampening and

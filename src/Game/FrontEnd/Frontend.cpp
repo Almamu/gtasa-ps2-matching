@@ -577,17 +577,7 @@ void CMenuManager::DrawBackground()
 
         static int anim_x = 320;
         static int dir = -1;
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The bar moved a pixel a
-        // frame while FLASH_EVERY_N_FRAME's bit is on, so it crossed in 8 s at 25 fps and 0.7 s at 300. Here it moves
-        // once a frame that starts a new FLASH_FRAME_MS, one of PC's 25 fps frames, so at 25 fps nothing changes
-        static UInt32 LastScanStep;
-        bool8 bScanStep = GETTIMEINMILLISECONDS() / FLASH_FRAME_MS != LastScanStep / FLASH_FRAME_MS;
-        LastScanStep = GETTIMEINMILLISECONDS();
-        if (FLASH_EVERY_N_FRAME(4) && bScanStep)
-#else
         if (FLASH_EVERY_N_FRAME(4))
-#endif
         {
             anim_x -= dir;
             if (anim_x >= 370)
@@ -686,16 +676,8 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
     CFont::SetBackground(false, false);
     CFont::SetProportional(true);
     CFont::SetOrientation(FO_LEFT);
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the menus' text wraps scale to the resolution. PC keeps a 10-pixel
-    // margin at each side (40 at the right under a subtitle) at every resolution, where the menus are laid out
-    // on the 640-wide screen and scaled (StretchX), so at a higher resolution the lines ran nearer the edges
-    CFont::SetWrapx(RsGlobal.screenWidth - StretchX(10.0f));
-    CFont::SetRightJustifyWrap(StretchX(10.0f));
-#else
     CFont::SetWrapx(RsGlobal.screenWidth - 10);
     CFont::SetRightJustifyWrap(10.0f);
-#endif
     CFont::SetCentreSize(RsGlobal.screenWidth);
 
     switch (CurrentScreen)
@@ -728,12 +710,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
 
     if (aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_SUBTITLE)
     {
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the subtitle's wrap scales to the resolution, as above
-        CFont::SetWrapx(RsGlobal.screenWidth - StretchX(40.0f));
-#else
         CFont::SetWrapx(RsGlobal.screenWidth - 40);
-#endif
         CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
         CFont::SetScaleLang(StretchX(0.7f * 0.7f), StretchY(1.2f));
         CFont::SetOrientation(FO_LEFT);
@@ -782,14 +759,8 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
             break;
         }
         CFont::PrintString(StretchX(MENU_SUBTITLE_X), StretchY(MENU_SUBTITLE_Y), pMainString);
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the wraps scale to the resolution, as above
-        CFont::SetWrapx(RsGlobal.screenWidth - StretchX(10.0f));
-        CFont::SetRightJustifyWrap(StretchX(10.0f));
-#else
         CFont::SetWrapx(RsGlobal.screenWidth - 10);
         CFont::SetRightJustifyWrap(10.0f);
-#endif
     }
 
     if (CurrentScreen == SCR_CONTROLLER_REDEFINE)
@@ -1040,29 +1011,11 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
                 }
                 break;
             case MENUOPT_ONOFF_FRAME:
-#if defined(GTA_FIXES)
-            {
-                // the frame limit (#4932, Frontend_PC.cpp): its number, or uncapped as PC's limiter off, FEM_OFF (no
-                // new text, so every language has it)
-                int32 GetFrameLimit();
-                if (GetFrameLimit())
-                {
-                    char limitText[16];
-                    sprintf(limitText, "%d", (int)GetFrameLimit());
-                    AsciiToGxtChar(limitText, PrintString);
-                    pExtraString = PrintString;
-                }
-                else
-                    pExtraString = TheText.Get("FEM_OFF");
-                break;
-            }
-#else
                 if (m_PrefsFrameLimiter)
                     pExtraString = TheText.Get("FEM_ON");
                 else
                     pExtraString = TheText.Get("FEM_OFF");
                 break;
-#endif
             case MENUOPT_ONOFF_MIPMAP:
                 if (m_PrefsMipMap)
                     pExtraString = TheText.Get("FEM_ON");
@@ -1158,16 +1111,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
                 RwChar *pStr = (RwChar *)CMemoryMgr::Calloc(100, 1, 0);
                 if (m_PrefsAntiAliasingDisp > 1)
                 {
-#if defined(GTA_PORT)
-                    // the port's levels after PC's (Frontend_PC.cpp): "8x", "16x" and "FXAA" as they are
-                    const char *GetAntiAliasingText(int32 level);
-                    if (GetAntiAliasingText(m_PrefsAntiAliasingDisp))
-                        strcpy(pStr, GetAntiAliasingText(m_PrefsAntiAliasingDisp));
-                    else
-                        RWSRCGLOBAL(stringFuncs).vecSprintf(pStr, "%d", m_PrefsAntiAliasingDisp - 1);
-#else
                     RWSRCGLOBAL(stringFuncs).vecSprintf(pStr, "%d", m_PrefsAntiAliasingDisp - 1);
-#endif
                     AsciiToGxtChar(pStr, PrintString);
                     pExtraString = PrintString;
                 }
@@ -1451,15 +1395,7 @@ void CMenuManager::PrintStats()
     CFont::SetFontStyle(FO_FONT_STYLE_SPACEAGE);
     CFont::SetScale(StretchX(0.3f), StretchY(0.75f));
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The scroll steps in a frame
-    // more than STATS_SCROLL_TIME (40) ms after the last step: every other frame at 25 fps, every third at 60 and every
-    // sixth at 140, so the stats scrolled 12.5 steps a second at 25 fps and 23 at 140. Here a step is taken once a frame
-    // that starts a new STATS_SCROLL_FRAME_MS, two of PC's 25 fps frames, so at 25 fps nothing changes
-    if (CTimer::m_snTimeInMillisecondsPauseMode / STATS_SCROLL_FRAME_MS != LastScrollTime / STATS_SCROLL_FRAME_MS)
-#else
     if (CTimer::m_snTimeInMillisecondsPauseMode - LastScrollTime > STATS_SCROLL_TIME)
-#endif
     {
         if (m_field4 > 0.0f)
         {
@@ -1881,13 +1817,7 @@ void CMenuManager::PrintMap()
                  !CPad::GetPad(CurrentPadInUse)->GetLeftMouseButtonOn()))
             {
                 CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): the area name may run to the screen's right edge.
-                // PC wraps it at x 640 in pixels, the 640-wide screen's edge but not this one's
-                CFont::SetWrapx(RsGlobal.screenWidth);
-#else
                 CFont::SetWrapx(DEFAULT_HUD_WIDTH);
-#endif
                 CFont::SetDropColor(CRGBA(0, 0, 0, 255));
                 CFont::SetScale(StretchX(0.8f), StretchY(0.8f));
                 CFont::SetColor(CRGBA(225, 225, 225, 255));
@@ -1905,15 +1835,8 @@ void CMenuManager::PrintMap()
                 DrawWindow(CRect(StretchX(95.0f), StretchY(100.0f), StretchX(555.0f), y_bottom), "FE_MLG", 0,
                            CRGBA(0, 0, 0, 190), SWIRLS_BOTH, true);
 
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): the legend's wraps scale to the resolution, as the
-                // legend's window (StretchX) does; PC's were pixels
-                CFont::SetWrapx(RsGlobal.screenWidth - StretchX(40.0f));
-                CFont::SetRightJustifyWrap(StretchX(84.0f));
-#else
                 CFont::SetWrapx(RsGlobal.screenWidth - 40);
                 CFont::SetRightJustifyWrap(84.0f);
-#endif
                 CFont::SetDropShadowPosition(1);
                 CFont::SetDropColor(CRGBA(0, 0, 0, 255));
                 CFont::SetOrientation(FO_LEFT);
@@ -1949,15 +1872,8 @@ void CMenuManager::PrintMap()
     if (status && m_field30 >= 0)
         CMenuSystem::Process(m_field30);
     DisplayingMap = false;
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the wraps put back for the menus scale to the resolution, as
-    // DrawStandardMenus' do
-    CFont::SetWrapx(RsGlobal.screenWidth - StretchX(10.0f));
-    CFont::SetRightJustifyWrap(StretchX(10.0f));
-#else
     CFont::SetWrapx(RsGlobal.screenWidth - 10);
     CFont::SetRightJustifyWrap(10.0f);
-#endif
     if (InOptionsMenu)
     {
         if (m_field30 >= 0)
@@ -2217,13 +2133,11 @@ void CMenuManager::SwitchMenuOnAndOff()
                 CPad::GetPad(CurrentPadInUse)->Clear(false, true);
                 CPad::GetPad(CurrentPadInUse)->ClearKeyBoardHistory();
                 CPad::GetPad(CurrentPadInUse)->ClearMouseHistory();
-#if !defined(GTA_FIXES)
                 if (isCurrentModeFullscreen())
                 {
                     DIReleaseMouse();
                     DInput_InitMouseDevice(true);
                 }
-#endif
                 m_field4 = STATS_SCROLL_SPEED_NORMAL;
                 SaveSettings();
                 pControlEdit = NULL;
@@ -2266,13 +2180,11 @@ void CMenuManager::SwitchMenuOnAndOff()
                 CPad::GetPad(CurrentPadInUse)->Clear(false, true);
                 CPad::GetPad(CurrentPadInUse)->ClearKeyBoardHistory();
                 CPad::GetPad(CurrentPadInUse)->ClearMouseHistory();
-#if !defined(GTA_FIXES)
                 if (isCurrentModeFullscreen())
                 {
                     DIReleaseMouse();
                     DInput_InitMouseDevice(false);
                 }
-#endif
                 Initialise();
                 LoadAllTextures();
                 gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, true);
@@ -2293,13 +2205,11 @@ void CMenuManager::SwitchMenuOnAndOff()
         m_field5f = false;
         m_field5c = true;
         m_fieldf4 = true;
-#if !defined(GTA_FIXES)
         if (isCurrentModeFullscreen())
         {
             DIReleaseMouse();
             DInput_InitMouseDevice(false);
         }
-#endif
         Initialise();
         LoadAllTextures();
         // Both arms reset the option: cl hoists a store the two arms share to between the test and its jump, as the
@@ -2753,20 +2663,11 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                 }
 
                 // zooming out
-#if defined(GTA_FIXES)
-                // a mouse wheel's notch lasts one frame: it zooms whether a step is due or not (MAP_PRESS_DUE, #4956)
-                if ((((CPad::GetPad(CurrentPadInUse)->NewState.LeftShoulder2 &&
-                       !CPad::GetPad(CurrentPadInUse)->NewState.RightShoulder2) ||
-                      CPad::GetPad(CurrentPadInUse)->NewKeyState.kPGUP) &&
-                     MAP_PRESS_DUE(LastMapPress)) ||
-                    CPad::GetPad(CurrentPadInUse)->GetMsWheelForward())
-#else
                 if (((CPad::GetPad(CurrentPadInUse)->NewState.LeftShoulder2 &&
                       !CPad::GetPad(CurrentPadInUse)->NewState.RightShoulder2) ||
                      CPad::GetPad(CurrentPadInUse)->GetMsWheelForward() ||
                      CPad::GetPad(CurrentPadInUse)->NewKeyState.kPGUP) &&
                     MAP_PRESS_DUE(LastMapPress))
-#endif
                 {
                     if (NEW_MAP_SCALE < MAP_MAX_SCALE)
                     {
@@ -2820,20 +2721,11 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                 }
 
                 // zooming in
-#if defined(GTA_FIXES)
-                // as zooming out's (#4956)
-                if ((((CPad::GetPad(CurrentPadInUse)->NewState.RightShoulder2 &&
-                       !CPad::GetPad(CurrentPadInUse)->NewState.LeftShoulder2) ||
-                      CPad::GetPad(CurrentPadInUse)->NewKeyState.kPGDN) &&
-                     MAP_PRESS_DUE(LastMapPress)) ||
-                    CPad::GetPad(CurrentPadInUse)->GetMsWheelBackward())
-#else
                 if (((CPad::GetPad(CurrentPadInUse)->NewState.RightShoulder2 &&
                       !CPad::GetPad(CurrentPadInUse)->NewState.LeftShoulder2) ||
                      CPad::GetPad(CurrentPadInUse)->GetMsWheelBackward() ||
                      CPad::GetPad(CurrentPadInUse)->NewKeyState.kPGDN) &&
                     MAP_PRESS_DUE(LastMapPress))
-#endif
                 {
                     if (NEW_MAP_SCALE > MAP_MIN_SCALE)
                     {

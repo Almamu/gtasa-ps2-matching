@@ -202,10 +202,6 @@ public:
     static void LoadCarGenerator(CFileCarGenerator *pFileCarGen, int32 level);
     static void LoadStuntJump(const char *pLine);
     static void LoadTimeCyclesModifier(const char *pLine);
-#if defined(GTA_FIXES)
-    // a New Game's: the text IPLs' pickups, car generators and stunt jumps again (LoadScene keeps their lines)
-    static void ReloadSceneEntriesForNewGame();
-#endif
 };
 
 // FileLoader.cpp's: a frame name's object name, and whether it's a damage model

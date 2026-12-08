@@ -11,9 +11,6 @@
 #include "../../../RenderWare/plugin/matfx/effectPipes.h"
 #include <math.h>
 #include <string.h>
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 // The DirectX 9.0b SDK's headers (#3339's way to deps). The original's file has every GUID d3dx9.h defines, as
 // <initguid.h> makes them (selectany), after its MAX_HORIZ_MOUSE_ACCEL (86bb3c): 86bb40-86be90, ID3DXAnimationController
 // first and IID_ID3DXMatrixStack last, cl's reverse definition order. d3d9.h's own IIDs aren't there, so d3d9.h comes
@@ -826,13 +823,7 @@ void nvc(RpAtomic *pAtomic, RwBool bForce)
 
     if (fDifference > 0.01f || bForce)
     {
-#if !defined(GTA_PORT)
         if ((((uint32)pAtomic / sizeof(RpAtomic)) & 0xF) == CCustomBuildingDNPipeline::m_bCameraChange ||
-#else
-        // the ports' (#4835): the address through a pointer-sized integer, its low 32 bits as PC's, as the Linux
-        // port's form has it (port/linux/renderer/pipes)
-        if ((((uint32)(uintptr_t)pAtomic / sizeof(RpAtomic)) & 0xF) == CCustomBuildingDNPipeline::m_bCameraChange ||
-#endif
             CCustomBuildingDNPipeline::m_AtmDNWorkingIndex || bForce || fDifference > 0.3f)
             UpdateAtomicPrelitColours(pAtomic, CCustomBuildingDNPipeline::m_fDNBalanceParam);
     }

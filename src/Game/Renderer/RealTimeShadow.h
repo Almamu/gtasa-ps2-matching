@@ -23,11 +23,7 @@ public:
     RwCamera *SetFrustum(RwReal objectRadius);
     RwCamera *SetLight(RpLight *light);
     RwCamera *SetCenter(RwV3d *center);
-#if defined(GTA_FIXES)
-    RwCamera *Update(RpClump *pClump, CPed *pPed = NULL);
-#else
     RwCamera *Update(RpClump *pClump);
-#endif
     RwCamera *Update(RpAtomic *pAtomic);
     RwRaster *ShadowRasterRender(RwV2d *_vx);
     RwRaster *GetRwRenderRaster();

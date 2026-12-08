@@ -1,6 +1,3 @@
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 #include <rwcore.h>
 #include <rpworld.h>
 #include "RenderWare/tool/anim/rtanim.h"
@@ -169,13 +166,7 @@ RwBool RpHAnimKeyFrameStreamWrite(const RtAnimAnimation *pAnimation, RwStream *s
         if (!RwStreamWriteReal(stream, (RwReal *)&pFrames[i].time, sizeof(RwReal) * rpHANIMKEYFRAMESTREAMREALS))
             return FALSE;
 
-#if !defined(GTA_PORT)
         temp = (RwUInt32)pFrames[i].prevFrame - (RwUInt32)pFrames;
-#else
-        /* the ports' (#4835): the addresses in pointer-sized integers; the difference, the previous frame's byte
-           offset, which RpHAnimKeyFrameStreamRead divides by the frame's size, fits in RwInt32 */
-        temp = (RwInt32)((uintptr_t)pFrames[i].prevFrame - (uintptr_t)pFrames);
-#endif
 
         if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
             return FALSE;

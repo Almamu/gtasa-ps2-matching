@@ -60,17 +60,7 @@ enum eChainsawState
 // used once with no meaning beyond it. Android's AEWeaponAudioEntity.cpp has 71 of their 71 values as literals too, and
 // no name is known for them, so they stay numbers (#4452).
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). UpdateParameters runs once a frame
-// for each weapon sound and moves it by fixed steps: a gunshot's tail indoors fades 1 dB a frame and a shot's layers
-// above 0 dB 2.5 dB a frame, the flamethrower's roar comes up 2 dB, the minigun's spin-down tail fades 1.5 dB, the
-// chainsaw's pitch drops 0.15 into a cut and comes back 0.03, and the extinguisher's rises 0.01, all a frame. So an
-// indoor shot's tail fell 20 dB in 0.8 s at 25 fps and 0.14 s at 140. Here each step is a time step's, half PC's a
-// frame, so at 25 fps (2.0 of time step) nothing changes
-#define AE_WEAPON_SOUND_STEP(step) ((step)*0.5f * CTimer::GetTimeStep())
-#else
 #define AE_WEAPON_SOUND_STEP(step) (step)
-#endif
 
 void CAEWeaponAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
 {

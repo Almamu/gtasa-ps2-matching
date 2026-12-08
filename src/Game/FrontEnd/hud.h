@@ -217,15 +217,6 @@ typedef enum
 #define HUD_ODDJOB_SLIDE_OUT_STEP 30.0f  // real name unknown
 #define HUD_ODDJOB_STAY_TIME 1500  // real name unknown
 #define HUD_ODDJOB_REST_TIME 5000.0f  // real name unknown
-#if defined(GTA_FIXES)
-// the slide per time step (#4956): a sixth of the way in and a fifth of it out a frame keep 5/6 and 4/5 of the offset a
-// frame at PC's 25 fps, per time step their square roots (a 25 fps frame being 2.0 of time step); the steps are half
-// of a frame's
-#define HUD_ODDJOB_SLIDE_IN_KEEP_PER_TIME_STEP 0.9128709f
-#define HUD_ODDJOB_SLIDE_OUT_KEEP_PER_TIME_STEP 0.8944272f
-#define HUD_ODDJOB_SLIDE_IN_STEP_PER_TIME_STEP 20.0f
-#define HUD_ODDJOB_SLIDE_OUT_STEP_PER_TIME_STEP 15.0f
-#endif
 
 // DrawCrossHairs' sizes: the standard crosshair's (all four quarters), the camera's and the sniper rifle's scopes, and
 // the rocket launcher's quarters, set this far out from the middle

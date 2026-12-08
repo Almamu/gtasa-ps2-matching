@@ -38,11 +38,6 @@ class CEntity;
 // the small and the tiny ones'
 #define EXPLOSION_SMALL_RADIUS 3.0f  // real name unknown
 #define EXPLOSION_SMALL_FORCE 90.0f  // real name unknown
-#if defined(GTA_FIXES)
-// what CExplosion::Update's chances (a fire beside a vehicle's wreck, a helicopter's explosion throwing out another)
-// count instead of frames (#4956): PC's frame at its 25 fps
-#define EXPLOSION_FRAME_MS 40
-#endif
 
 enum eExplosionType
 {

@@ -154,9 +154,6 @@ public:
                                    Bool8 bForceAudible, Bool8 bFrontEnd);  // vtable 1
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);  // vtable 0
     static void StaticInitialise();
-#if defined(GTA_FIXES)
-    static void FixSpeechLookups();  // GTA_FIXES only (SilentPatch's speech table fixes)
-#endif
     static void Service();
     static void Reset();
     static Bool8 RequestPedConversation(CPed *pPed1, CPed *pPed2);

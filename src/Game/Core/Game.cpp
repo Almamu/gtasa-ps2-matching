@@ -234,31 +234,6 @@ bool CGame::Initialise(const char *pDatFile)
 
 void CGame::ReInitGameObjectVariables()
 {
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): a New Game (or a load) started from a game in progress keeps these from
-    // that game, as nothing below sets them again: they're only set at the start (static initialisers, CCarCtrl::Init,
-    // CGarages::Init) or by the scripts. So the girlfriends' "keep weapons after wasted/busted", free resprays and
-    // bombs, the ambulance and fire truck timers (in milliseconds of the old game's clock,
-    // which starts at 0 again, so none came for as long as the old game had run), the mad driver timer, the "To stop
-    // Carl..." help text shown once, and the stats' running counters (skills levelled up sooner) carried over. A load
-    // sets the saved ones again after this
-    CGameLogic::bPenaltyForDeathApplies = true;
-    CGameLogic::bPenaltyForArrestApplies = true;
-    CGarages::RespraysAreFree = false;
-    CGarages::BombsAreFree = false;
-    CCarCtrl::LastTimeAmbulanceCreated = 0;
-    CCarCtrl::LastTimeFireTruckCreated = 0;
-    CCarCtrl::TimeNextMadDriverChaseCreated =
-        CGeneral::GetRandomNumberInRange(MAD_DRIVER_CHASE_MIN_TIME, MAD_DRIVER_CHASE_MAX_TIME);
-    CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText = false;
-    CStats::m_CycleSkillCounter = 0;
-    CStats::m_SwimUnderWaterCounter = 0;
-    CStats::m_WeaponCounter = 0;
-    CStats::m_LastWeaponTypeFired = 0;
-    CStats::m_DeathCounter = 0;
-    CStats::m_MaxHealthCounter = 0;
-    CStats::m_AddToHealthCounter = 0;
-#endif
 
     TheCamera.Init();
 
@@ -349,11 +324,6 @@ void CGame::ReInitGameObjectVariables()
 
     if (!FrontEndMenuManager.WantsToLoad)
     {
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): a New Game gets the text IPLs' pickups, car generators and stunt
-        // jumps back (a load has them in the save, and its stunt jumps would be added twice)
-        CFileLoader::ReloadSceneEntriesForNewGame();
-#endif
         CCranes::InitCranes();
 
         CTheScripts::StartTestScript();

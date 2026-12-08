@@ -69,16 +69,8 @@ int32 Interior_c::Init(RwV3d *pos)
         }
         else
         {
-#if defined(GTA_PORT)
-            // the ports (#4660): cl converts a float to an unsigned through __ftol2's 64-bit integer, so a negative seed
-            // (a position's product) wraps; clang leaves it undefined, and arm64 makes every negative one 0
-            CGeneral::SetRandomSeed((uint32)(Int64)(entityMat.GetTranslate().x * entityMat.GetTranslate().y *
-                                                        entityMat.GetTranslate().z +
-                                                    m_box->m_seed));
-#else
             CGeneral::SetRandomSeed(
                 entityMat.GetTranslate().x * entityMat.GetTranslate().y * entityMat.GetTranslate().z + m_box->m_seed);
-#endif
         }
     }
 

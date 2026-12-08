@@ -34,49 +34,6 @@ static RwInt32 _rwMatrixFreeListPreallocBlocks = 1;
 /* _rwMatrixSetMultFn to RwMatrixOptimize (7f12c0-7f189f) are this file's in Android, though config/functions.csv lists them
  * under baframe.cpp (#361). */
 
-#if defined(GTA_PORT)
-/* The ports' (#4927): dstMat = matA * matB worked out a row at a time, each row of matA read whole before that row of
- * dstMat is written, as PC's own multiply, the x87 _rwIntelx86AsmMatrixMultiply that d3d9device.c hands
- * _rwMatrixSetMultFn (x86matml.asm), does. So dstMat may be matA, as the game asks for: Interior_c::CalcMatrix
- * multiplies m_mat by its entity's matrix into m_mat itself. The C form below, which the ports used (their drivers
- * set no multiply, or NULL), writes right.x before it reads matA->right.x again for right.y: every procedural
- * interior's matrix was garbage there, and the 24/7s, burglary houses and offices were furnished and peopled
- * somewhere else, so they looked empty. matB still mustn't be dstMat, as for the asm. */
-static void MatrixMultiply(RwMatrix *dstMat, const RwMatrix *matA, const RwMatrix *matB)
-{
-    const RwV3d *rowsA[4];
-    RwV3d *rowsDst[4]; /* right, up, at and pos */
-    RwInt32 i;
-
-    rowsA[0] = &matA->right;
-    rowsA[1] = &matA->up;
-    rowsA[2] = &matA->at;
-    rowsA[3] = &matA->pos;
-    rowsDst[0] = &dstMat->right;
-    rowsDst[1] = &dstMat->up;
-    rowsDst[2] = &dstMat->at;
-    rowsDst[3] = &dstMat->pos;
-
-    for (i = 0; i < 4; i++)
-    {
-        const RwReal x = rowsA[i]->x;
-        const RwReal y = rowsA[i]->y;
-        const RwReal z = rowsA[i]->z;
-        RwV3d row;
-
-        row.x = x * matB->right.x + y * matB->up.x + z * matB->at.x;
-        row.y = x * matB->right.y + y * matB->up.y + z * matB->at.y;
-        row.z = x * matB->right.z + y * matB->up.z + z * matB->at.z;
-        if (i == 3)
-        {
-            row.x += matB->pos.x;
-            row.y += matB->pos.y;
-            row.z += matB->pos.z;
-        }
-        *rowsDst[i] = row;
-    }
-}
-#else
 /* libGTASA's rows (205-251) give every element the same text, over three lines (four for the position): each
  * product bracketed, the sum left to right in Android's order, the position's matB->pos last, and one more bracket
  * round the whole sum. The first line's columns (`= ( (matA`) leave one character more between the `=` and the first
@@ -128,7 +85,6 @@ static void MatrixMultiply(RwMatrix *dstMat, const RwMatrix *matA, const RwMatri
                       (matA->pos.z * matB->at.z) +
                       matB->pos.z );
 }
-#endif
 
 RwBool _rwMatrixSetMultFn(rwMatrixMultFn multMat)
 {

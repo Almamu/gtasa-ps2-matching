@@ -36,10 +36,6 @@ class CPed;
 #define GOTO_NEVER_SPRINT_DIST 100000000.0f  // real name unknown: a running ped's sprint distance, never reached
 #define GOTO_SPRINT_DIST 10.0f  // real name unknown
 #define GOTO_STOP_MIN_EXTRACTED_SPEED 0.01f  // real name unknown
-#if defined(GTA_FIXES)
-// GOTO_STOP_MIN_EXTRACTED_SPEED a time step (#4956): PC's 0.01 a frame at its 25 fps
-#define GOTO_STOP_MIN_EXTRACTED_SPEED_PER_TIME_STEP 0.005f
-#endif
 #define GOTO_STOP_MIN_DIST 0.01f  // real name unknown
 #define GOTO_STOP_EXACTLY_STAND_TIME 2000  // real name unknown
 
@@ -48,10 +44,6 @@ class CPed;
 #define GOTO_SHOOTING_BURST_LENGTH 3  // real name unknown
 #define GOTO_AIMING_GUN_CONTROL_TIME 600000  // real name unknown
 #define GOTO_SHOOTING_FIRE_CHANCE_MASK 0x3f  // real name unknown
-#if defined(GTA_FIXES)
-// the step the fire chance is drawn in (#4956): PC's 25 fps frame, 40 ms
-#define GOTO_SHOOTING_FIRE_CHANCE_STEP_MS 40
-#endif
 
 // the point and node routes' corners: a turn sharper than 45 degrees slows the ped, by more and over a longer stretch
 // when sprinting; and the slowest a route lets it go, above a walk

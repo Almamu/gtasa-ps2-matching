@@ -325,9 +325,6 @@ void CAEPedSpeechAudioEntity::StaticInitialise()
     s_nCJGangBanging = -1;
     s_nCJFat = -1;
     s_nCJWellDressed = -1;
-#if defined(GTA_FIXES)
-    FixSpeechLookups();
-#endif
 }
 
 void CAEVehicleAudioEntity::StaticInitialise()

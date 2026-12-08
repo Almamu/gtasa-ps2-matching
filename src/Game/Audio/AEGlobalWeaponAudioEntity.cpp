@@ -140,19 +140,7 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
     float fDistanceToFogHornSqr;
     float fDistanceToWaterfallSqr;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). Idle, the distant gunfire in LA
-    // and the fog horn in SF's fog start again only on a frame that's a multiple of 1024 (EVERY_N_FRAMES), 41 s apart at
-    // 25 fps but 7.3 s at 140 and 3.4 s at 300: LA's gunfire came 6 times in 246 s at 25 fps, 31 at 140, 45 at 300 and
-    // 61 uncapped. Here they start on a frame that begins a new AE_AMBIENT_SOUND_INTERVAL_MS of the game clock, 1024 of
-    // PC's 25 fps frames, so at 25 fps they come as often as on PC
-#define AE_AMBIENT_SOUND_INTERVAL_MS 40960  // 1024 frames of 40 ms
-#define AE_AMBIENT_SOUND_DUE()                                                                                         \
-    (CTimer::GetTimeInMilliseconds() / AE_AMBIENT_SOUND_INTERVAL_MS !=                                                 \
-     CTimer::GetPreviousTimeInMilliseconds() / AE_AMBIENT_SOUND_INTERVAL_MS)
-#else
 #define AE_AMBIENT_SOUND_DUE() EVERY_N_FRAMES(1024)
-#endif
     // State: 0 idle (starts ambient gunfire in LA, the fog horn in SF's fog, the waterfall in Vegas), 1 gunfire,
     // 2 the first fog horn, 3 the wait before the second, 4 the second, 5 the waterfall playing
     switch (State)

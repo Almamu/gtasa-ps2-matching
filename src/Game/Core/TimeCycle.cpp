@@ -482,10 +482,6 @@ float CTimeCycle::GetAmbientBlue_BeforeBrightness()
     return m_CurrentColours.m_fAmbientBlue_BeforeBrightness * gfLaRiotsLightMult;
 }
 
-#if defined(GTA_FIXES)
-// CalcColoursForPoint steps m_FogReduction once a 25 fps frame (#4956): this many times a time step
-#define FOG_REDUCTION_FRAMES_PER_TIME_STEP 0.5f
-#endif
 
 // cl only emits the inline copy of CClock::GetGameClockSeconds (55f460) for this function (2026-11-11-1551).
 // The underwater colours' sky and ambient members are multiplied by DarknessMult, a constant 1.0f that Android's text
@@ -812,28 +808,6 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
                                   &m_fShadowSideY[m_CurrentStoredValue], &m_fShadowDisplacementX[m_CurrentStoredValue],
                                   &m_fShadowDisplacementY[m_CurrentStoredValue]);
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC steps m_FogReduction 1 a
-    // frame over its 0-64, so the faster the frame rate, the faster the far clip opened out (to 650 m) and the rain
-    // streaks faded on entering a no-rain zone (a tunnel) or looking down, and back on leaving: 2.6 s at 25 fps, 1.1
-    // at 60, 0.47 at 140, 0.22 at 300 and 0.03 uncapped. Here the step is taken FOG_REDUCTION_FRAMES_PER_TIME_STEP
-    // (0.5) times a time step, once a frame at PC's 25 fps, the fraction carried to the next frame. At 25 fps nothing
-    // changes
-    static float fogReductionFramesDue;
-    fogReductionFramesDue += FOG_REDUCTION_FRAMES_PER_TIME_STEP * CTimer::GetTimeStep();
-    Int32 fogReductionFrames = (Int32)fogReductionFramesDue;
-    fogReductionFramesDue -= fogReductionFrames;
-    if (TheCamera.m_cameraMatrix.GetForward().z < -0.9f ||
-        (!CWeather::bScriptsForceRain &&
-         (CCullZones::PlayerNoRain() || CCullZones::CamNoRain() || CCutsceneMgr::IsCutsceneRunning())))
-    {
-        m_FogReduction = MIN(m_FogReduction + fogReductionFrames, 64);
-    }
-    else
-    {
-        m_FogReduction = MAX(m_FogReduction - fogReductionFrames, 0);
-    }
-#else
     if (TheCamera.m_cameraMatrix.GetForward().z < -0.9f ||
         (!CWeather::bScriptsForceRain &&
          (CCullZones::PlayerNoRain() || CCullZones::CamNoRain() || CCutsceneMgr::IsCutsceneRunning())))
@@ -844,7 +818,6 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
     {
         m_FogReduction = MAX(m_FogReduction - 1, 0);
     }
-#endif
 
     const float CamZ = TheCamera.GetPosition().z;
     if (!(CamZ < 200.0f))

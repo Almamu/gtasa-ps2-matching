@@ -64,27 +64,10 @@ void CTheZones::ResetZonesRevealed()
 
 bool8 CTheZones::GetCurrentZoneLockedOrUnlocked(float x, float y)
 {
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the visited squares are a 10x10 grid of 600-unit squares from -3000 to
-    // 3000, and PC takes a position's square as (UInt8)((x + 3000) / 600) with no bounds test, so from x or y 3000 on
-    // (index 10) or below -3600 (a negative index cast to a byte: 255 and down) it reads outside the grid, and
-    // SetCurrentZoneAsUnlocked, which writes the square this says isn't visited yet, marks "visited" outside it: in
-    // ZonesRevealed and the zone and zone info arrays after the grid (the extra gang territories, the Taxi Driver
-    // count). Off the grid, a position counts as visited, as SilentPatch has it, so nothing is written there
-    const float column = (x + 3000.0f) / ZONES_VISITED_CELL_SIZE;
-    const float row = (y + 3000.0f) / ZONES_VISITED_CELL_SIZE;
-
-    if (!(column >= 0.0f && column < ZONES_VISITED_GRID_SIZE && row >= 0.0f && row < ZONES_VISITED_GRID_SIZE))
-        return true;  // also a position that's not a number
-    if (ZonesVisited[(int32)column][ZONES_VISITED_GRID_SIZE - 1 - (int32)row])
-        return true;
-    return false;
-#else
     if (ZonesVisited[(UInt8)((x + 3000.0f) / ZONES_VISITED_CELL_SIZE)]
                     [ZONES_VISITED_GRID_SIZE - 1 - (UInt8)((y + 3000.0f) / ZONES_VISITED_CELL_SIZE)])
         return true;
     return false;
-#endif
 }
 
 void CTheZones::AssignZoneInfoForThisZone(UInt16 NewZoneIndex)

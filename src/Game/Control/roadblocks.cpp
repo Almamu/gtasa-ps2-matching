@@ -259,14 +259,7 @@ bool CRoadBlocks::GenerateRoadBlockPedsForCar(CVehicle *pVehicle, int nOrientati
             }
         }
 
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): gang roadblocks in a zone with no gang ("End of the Line") spawned
-        // clones of CJ. modelId starts at 0, CJ's model, and stays 0 when no gang has a strength in the zone, so the
-        // roadblock's peds were made with it. With no gang's model there are no peds
-        if (modelId <= 0)
-#else
         if (modelId == -1)
-#endif
         {
             return false;
         }

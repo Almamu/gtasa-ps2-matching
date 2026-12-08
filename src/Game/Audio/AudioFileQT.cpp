@@ -130,67 +130,6 @@ struct tQTSoundInfo
     long _pad40;
 };
 
-#if defined(GTASA_PORT_NO_QUICKTIME)
-// A build without QuickTime for Windows to link (the IDE projects' Normal|x64: QuickTime has no 64-bit build, #4835),
-// as on a PC without QuickTime: loadQuickTime is false, so InitializeUtrax leaves the QuickTime decoder unavailable,
-// .mp3 goes to Windows Media and CreateDecoder makes no CAudioFileQT (.aac, .m4a and .mov aren't played). The class is
-// here for the CreateDecoder that names it, with what PC's members return when Initialise has failed
-CAudioFileQT::CAudioFileQT(char *pPath, int TrackID) : CAEStreamingDecoder(NULL)
-{
-    m_pPath = pPath;
-    m_bInitialised = false;
-    m_nTrackID = TrackID;
-}
-
-int CAudioFileQT::GetStreamID()
-{
-    return m_nTrackID;
-}
-
-CAudioFileQT::~CAudioFileQT()
-{
-    if (m_pPath)
-        delete m_pPath;
-}
-
-bool loadQuickTime()
-{
-    return false;
-}
-
-void unloadQuickTime()
-{
-}
-
-bool CAudioFileQT::Initialise()
-{
-    return false;
-}
-
-long CAudioFileQT::FillBuffer(void *, unsigned long)
-{
-    return -1;
-}
-
-long CAudioFileQT::GetSampleRate()
-{
-    return -1;
-}
-
-void CAudioFileQT::SetCursor(unsigned long)
-{
-}
-
-long CAudioFileQT::GetStreamLengthMs()
-{
-    return -1;
-}
-
-long CAudioFileQT::GetStreamPlayTimeMs()
-{
-    return -1;
-}
-#else
 bool g_quickTimeLoaded;
 
 CAudioFileQT::CAudioFileQT(char *pPath, int TrackID) : CAEStreamingDecoder(NULL)
@@ -506,4 +445,3 @@ Boolean FillBufferDataProc(SoundComponentData **outData, void *inRefCon)
     *outData = &pFillData->compData.desc;
     return pFillData->isThereMoreSource;
 }
-#endif

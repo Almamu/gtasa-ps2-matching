@@ -49,10 +49,6 @@ public:
 // BIRDS_CREATION_START_HOUR and before BIRDS_CREATION_END_HOUR, and seagulls within BIRDS_SEAGULL_WATER_DIST of water.
 // Real names unknown: Android has the literals
 #define BIRDS_CREATION_FRAME_MASK 511  // real name unknown
-#if defined(GTA_FIXES)
-// the fixes' interval between flocks (#4956): BIRDS_CREATION_FRAME_MASK + 1 of PC's 25 fps frames, 40 ms each
-#define BIRDS_CREATION_INTERVAL_MS 20480
-#endif
 #define BIRDS_CREATION_START_HOUR 5  // real name unknown
 #define BIRDS_CREATION_END_HOUR 22  // real name unknown
 #define BIRDS_SEAGULL_WATER_DIST 30.0f  // real name unknown

@@ -370,20 +370,9 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         XComponent = *(float *)&ScriptParams[1];
         YComponent = *(float *)&ScriptParams[2];
         ZComponent = *(float *)&ScriptParams[3];
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC scales the rotation
-        // speed it sets by the frame's time step, so the faster the frame rate, the less the object spins (where
-        // GET_OBJECT_ROTATION_VELOCITY gives the speed back unscaled): 2.0 times the asked speed at 25 fps, 0.36 at
-        // 140, 0.17 at 300. Its users set it once: the pool game's cue ball spin from the cue tip, and DRUGS4. Here it
-        // is 25 fps's at every rate
-        XComponent *= SCRIPT_ONE_OFF_TIME_STEP;
-        YComponent *= SCRIPT_ONE_OFF_TIME_STEP;
-        ZComponent *= SCRIPT_ONE_OFF_TIME_STEP;
-#else
         XComponent *= CTimer::GetTimeStep();
         YComponent *= CTimer::GetTimeStep();
         ZComponent *= CTimer::GetTimeStep();
-#endif
         VelocityVector = CVector(XComponent, YComponent, ZComponent);
         VelocityVector = Multiply3x3(pObj->GetMatrix(), VelocityVector);
         if (pObj->m_nFlags.bIsStatic)
@@ -468,15 +457,7 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         TempCoors.x = *(float *)&ScriptParams[1];
         TempCoors.y = *(float *)&ScriptParams[2];
         TempCoors.z = *(float *)&ScriptParams[3];
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC scales the speed it
-        // adds by the frame's time step, as if it were an acceleration, but its one user, the pool game, adds it once:
-        // the cue ball's "english" (draw, follow and side spin) when it first touches a ball, 2.0 times the asked speed
-        // at 25 fps, 0.37 at 140, 0.18 at 300. Here it is 25 fps's at every rate
-        TempCoors *= SCRIPT_ONE_OFF_TIME_STEP;
-#else
         TempCoors *= CTimer::GetTimeStep();
-#endif
         TempCoors /= TIMER_STEPS_PER_SECOND;
         if (!pObj->m_nFlags.bIsStatic)
         {

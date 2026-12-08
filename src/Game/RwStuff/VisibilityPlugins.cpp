@@ -202,96 +202,6 @@ void CVisibilityPlugins::Shutdown()
     ms_weaponPedsForPC.Shutdown();
 }
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): weapons are visible through a vehicle window, and holding a weapon no longer
-// lights other objects wrongly. The original draws every ped's weapon here, after the whole scene: a vehicle's windows,
-// drawn with the vehicle (RenderOneNonRoad's RenderAlphaAtomics), had written their depth by then, so a weapon behind
-// one was hidden. It also called each ped's SetupLighting without its RemoveLighting, so the last ped's lights stayed
-// on for whatever was drawn next. Now CPed::Render draws the weapon with the ped, under the ped's own lighting, and
-// this pass draws only the muzzle flashes, each ped's lighting set up and removed around its flash.
-static void RenderOneWeapon(CPed *pPed, RwFrame *pWeaponFrame, bool bWeapon, bool bMuzzleFlash, bool bLHand)
-{
-    RwFrameUpdateObjects(pWeaponFrame);
-
-    if (bWeapon)
-    {
-        // the flash atomic is only drawn by the flash pass
-        pPed->ResetGunFlashAlpha();
-        RpClumpRender(pPed->m_pWeaponClump);
-    }
-
-    if (bMuzzleFlash && pPed->m_pWeaponFlashFrame)
-    {
-        pPed->SetGunFlashAlpha(bLHand);
-
-        RpAtomic *pFlashAtomic = (RpAtomic *)GetFirstObject(pPed->m_pWeaponFlashFrame);
-        if (pFlashAtomic && (RpAtomicGetFlags(pFlashAtomic) & rpATOMICRENDER))
-            RpAtomicRender(pFlashAtomic);
-    }
-}
-
-void CVisibilityPlugins::RenderWeaponForPed(CPed *pPed, bool bWeapon, bool bMuzzleFlash)
-{
-    if (!pPed->m_pWeaponClump)
-        return;
-
-    int32 boneTag = pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE ? BONETAG_SPINE1 : BONETAG_R_HAND;
-    RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)pPed->m_pRwObject);
-    RwFrame *pWeaponFrame = RpClumpGetFrame(pPed->m_pWeaponClump);
-    RwMatrix *pWeaponMatrix = RwFrameGetMatrix(pWeaponFrame);
-
-    *pWeaponMatrix = RpHAnimHierarchyGetMatrixArray(pHierarchy)[RpHAnimIDGetIndex(pHierarchy, boneTag)];
-
-    if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE)
-    {
-        RwV3d parachuteOffset = {0.1f, -0.15f, 0.0f};
-        RwMatrixTranslate(pWeaponMatrix, &parachuteOffset, rwCOMBINEPRECONCAT);
-        RwMatrixRotate(pWeaponMatrix, &CPedIK::YaxisIK, 90.0f, rwCOMBINEPRECONCAT);
-    }
-
-    RenderOneWeapon(pPed, pWeaponFrame, bWeapon, bMuzzleFlash, false);
-
-    if (CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), pPed->GetWeaponSkill())
-            ->IsWeaponFlagSet(WEAPONINFO_TWIN_PISTOL))
-    {
-        *pWeaponMatrix = RpHAnimHierarchyGetMatrixArray(pHierarchy)[RpHAnimIDGetIndex(pHierarchy, BONETAG_L_HAND)];
-
-        RwV3d axis = {1.0f, 0.0f, 0.0f};
-        RwMatrixRotate(pWeaponMatrix, &axis, 180.0f, rwCOMBINEPRECONCAT);
-
-        RwV3d trans = {0.04f, -0.05f, 0.0f};
-        RwMatrixTranslate(pWeaponMatrix, &trans, rwCOMBINEPRECONCAT);
-
-        RenderOneWeapon(pPed, pWeaponFrame, bWeapon, bMuzzleFlash, true);
-    }
-
-    if (bMuzzleFlash)
-        pPed->ResetGunFlashAlpha();
-}
-
-void CVisibilityPlugins::RenderWeaponPedsForPC()
-{
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)20);
-
-    for (CLink<CPed *> *pLink = ms_weaponPedsForPC.GetLast()->GetPrevious(); pLink != ms_weaponPedsForPC.GetFirst();
-         pLink = pLink->GetPrevious())
-    {
-        CPed *pPed = pLink->item;
-        if (!pPed || !pPed->m_pWeaponClump)
-            continue;
-
-        bool bResetLighting = pPed->SetupLighting();
-        RenderWeaponForPed(pPed, false, true);
-        pPed->RemoveLighting(bResetLighting);
-    }
-}
-#else
 void CVisibilityPlugins::RenderWeaponPedsForPC()
 {
     CLink<CPed *> *pLink = ms_weaponPedsForPC.GetLast()->GetPrevious();
@@ -380,7 +290,6 @@ void CVisibilityPlugins::RenderWeaponPedsForPC()
         pLink = pLink->GetPrevious();
     }
 }
-#endif
 
 void CVisibilityPlugins::SetModelInfoIndex(RpAtomic *pAtomic, int32 index)
 {

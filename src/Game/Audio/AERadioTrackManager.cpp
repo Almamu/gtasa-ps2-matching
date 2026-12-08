@@ -874,12 +874,6 @@ void CAERadioTrackManager::DisplayRadioStationName()
                 CFont::SetRightJustifyWrap(0.0f);
                 CFont::SetEdge(1);
                 CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): the station's name is centred on the whole screen's width.
-                // PC sets no centre size here, so the name took whatever the last text drawn left, and a script's
-                // text drawing (a narrow centred box) could make it wrap onto two or more lines
-                CFont::SetCentreSize(RsGlobal.screenWidth);
-#endif
                 if (m_nRetunesPending || m_nPreviousRetunesPending)
                     CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_GREY));
                 else
@@ -975,18 +969,8 @@ void CAERadioTrackManager::UpdateRadioVolumes()
             }
             else if (m_fDialogueRadioDuckingVolume < 0.0f)
             {
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). After a line of
-                // mission dialogue the radio comes back up by m_fDialogueRadioDuckingReleaseStep (2% of the duck) a
-                // frame, in 50 frames: 2.0 s at 25 fps, 0.36 s at 140 and 0.17 s at 300. Here the step is a time
-                // step's, half PC's a frame, so at 25 fps (2.0 of time step) nothing changes
-                m_fDialogueRadioDuckingVolume = MIN(
-                    m_fDialogueRadioDuckingVolume + m_fDialogueRadioDuckingReleaseStep * 0.5f * CTimer::GetTimeStep(),
-                    0.0f);
-#else
                 m_fDialogueRadioDuckingVolume =
                     MIN(m_fDialogueRadioDuckingVolume + m_fDialogueRadioDuckingReleaseStep, 0.0f);
-#endif
                 fRadioVolume = m_fDialogueRadioDuckingVolume - 4.0f;
             }
         }
@@ -1789,17 +1773,6 @@ void CAERadioTrackManager::CheckForTrackConcatenation()
         m_ActiveSettings.TrackTypes[4] = RADIO_TRACK_TYPE_NONE;
         m_ActiveSettings.MusicTrackIndices[4] = -1;
 
-#if defined(GTA_FIXES)
-        // A fix of PC's own bug (#4697): PC's (4ea930) queues the tracks below at TrackIndex as the play mode block
-        // above left it. When both run in one frame (the play mode changed to or from sequential, and the stream has
-        // just moved on to the next track: as when the MP3 player starts, after a change of play mode in Audio
-        // Setup, less than a stream buffer, about 4.5 s, before the end of its first track), the queue starts at
-        // TrackIDs[2] and TrackIDs[1] stays -1. The stream thread then prepares the playing track again from its
-        // start (CAEStreamThread::Service only keeps it for a request with a next track), and the radio, in
-        // RADIO_PLAYING, never plays a prepared stream: the player goes silent unless its frame happened to read the
-        // stopped status inside PrepareStream. The queue starts at the next track's slot again
-        TrackIndex = 1;
-#endif
         if (m_ActiveSettings.TrackIDs[1] == -1)
         {
             if (m_ActiveSettings.StationID == RS_MP3)

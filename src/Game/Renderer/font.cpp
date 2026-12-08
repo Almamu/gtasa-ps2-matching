@@ -875,34 +875,6 @@ void CFont::GetTextRect(CRect *pRect, float x, float y, char *pCharacters)
 {
     UInt8 NumberLines = GetNumberLines(x, y, pCharacters);
 
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent; found there by Wesser): a text box's padding scales to the resolution.
-    // PC's is 4 pixels at every resolution (FONT_TEXT_RECT_MARGIN), where the text and its box are laid out on the
-    // 640 x 448 screen and scaled, so at a higher resolution a text's background box hugged its text
-    const float MarginX = SCALE_HUD_X(FONT_TEXT_RECT_MARGIN);
-    const float MarginY = SCALE_HUD_Y(FONT_TEXT_RECT_MARGIN);
-
-    if (Details.Centre)
-    {
-        pRect->left = x - (Details.Centrex * 0.5f + MarginX);
-        pRect->right = x + (Details.Centrex * 0.5f + MarginX);
-    }
-    else if (Details.RightJustify)
-    {
-        pRect->left = Details.RightJustifyWrap - MarginX;
-        pRect->right = x + MarginX;
-    }
-    else
-    {
-        pRect->left = x - MarginX;
-        pRect->right = Details.WrapEnd + MarginX;
-    }
-
-    pRect->top = y - MarginY;
-    pRect->bottom =
-        y + (HALF_GLYPH_HEIGHT(Details.ScaleY, FONT_GLYPH_SIZE) + Details.ScaleY * FONT_LINE_SPACING) * NumberLines +
-        MarginY;
-#else
     if (Details.Centre)
     {
         pRect->left = x - (Details.Centrex * 0.5f + FONT_TEXT_RECT_MARGIN);
@@ -924,7 +896,6 @@ void CFont::GetTextRect(CRect *pRect, float x, float y, char *pCharacters)
     pRect->bottom =
         y + (HALF_GLYPH_HEIGHT(Details.ScaleY, FONT_GLYPH_SIZE) + Details.ScaleY * FONT_LINE_SPACING) * NumberLines +
         FONT_TEXT_RECT_MARGIN;
-#endif
 }
 
 float CFont::GetStringWidth(char *pInCharacters, bool8 bIncludeSpaces, bool8 bUsingWithScriptValues)

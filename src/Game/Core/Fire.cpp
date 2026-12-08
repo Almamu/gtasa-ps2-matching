@@ -577,35 +577,6 @@ void CCreepingFire::Update()
 {
     Int32 X, Y;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC visits one cell a frame (the
-    // frame counter's bits), so a burnt cell, which three visits make ready to burn again, waited 3,072 frames: 123 s
-    // at 25 fps, 10 s at 300. Here a cell is visited every 40 ms of the game clock, PC's frame at its 25 fps, as many
-    // as the frame's 40 ms (at most the grid)
-    UInt32 Cell = CTimer::GetPreviousTimeInMilliseconds() / FIRE_FRAME_MS;
-    UInt32 LastCell = CTimer::GetTimeInMilliseconds() / FIRE_FRAME_MS;
-
-    if (LastCell - Cell > CRFIRE_GRIDSIZE * CRFIRE_GRIDSIZE)
-        Cell = LastCell - CRFIRE_GRIDSIZE * CRFIRE_GRIDSIZE;
-
-    while (Cell != LastCell)
-    {
-        Cell++;
-        X = Cell & (CRFIRE_GRIDSIZE - 1);
-        Y = (Cell >> CRFIRE_GRIDSIZE_SHIFT) & (CRFIRE_GRIDSIZE - 1);
-
-        switch (m_aFireStatus[X][Y])
-        {
-        case CRFRSTAT_BURNT1:
-            m_aFireStatus[X][Y] = CRFRSTAT_READY;
-            break;
-        case CRFRSTAT_BURNT2:
-        case CRFRSTAT_BURNT3:
-            m_aFireStatus[X][Y]--;
-            break;
-        }
-    }
-#else
     X = CTimer::m_FrameCounter & (CRFIRE_GRIDSIZE - 1);
     Y = (CTimer::m_FrameCounter >> CRFIRE_GRIDSIZE_SHIFT) & (CRFIRE_GRIDSIZE - 1);
 
@@ -619,7 +590,6 @@ void CCreepingFire::Update()
         m_aFireStatus[X][Y]--;
         break;
     }
-#endif
 }
 
 void CFireManager::DestroyAllFxSystems()
@@ -835,15 +805,6 @@ void CFire::ProcessFire()
         }
     }
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The chances below (a car
-    // within 2 m catching, 1 in 32; the fire spreading, 1 in 128; taking in a weak fire nearby, 1 in 16) are drawn every
-    // frame, so the faster the frame rate, the faster fire spreads and sets cars alight: a car 1.5 m from a fire caught
-    // in 1.0 s at 25 fps, 0.2 s at 140 and 0.015 s uncapped. Here they're drawn once every 40 ms of the game clock, PC's
-    // frame at its 25 fps
-    bool bFireFrame = CTimer::GetTimeInMilliseconds() / FIRE_FRAME_MS !=
-                      CTimer::GetPreviousTimeInMilliseconds() / FIRE_FRAME_MS;
-#endif
 
     if (m_pEntityOnFire == NULL || m_pEntityOnFire->GetType() != ENTITY_TYPE_VEHICLE)
     {
@@ -861,11 +822,7 @@ void CFire::ProcessFire()
         }
     }
 
-#if defined(GTA_FIXES)
-    if (bFireFrame && (CGeneral::GetRandomNumber() & 31) == 0)
-#else
     if ((CGeneral::GetRandomNumber() & 31) == 0)
-#endif
     {
         CVehiclePool &VehPool = CPools::GetVehiclePool();
         CVehicle *pVehicle;
@@ -880,14 +837,6 @@ void CFire::ProcessFire()
                 {
                     if (pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX)
                     {
-#if defined(GTA_FIXES)
-                        // A fix of PC's own bug (GTA_FIXES: docs/decompiling.md). A BMX takes no fire of its own:
-                        // its rider is meant to burn instead, but PC sets the player on fire whoever rides the
-                        // BMX, even when nobody does, and wherever the player is, so a parked or NPC's BMX within
-                        // 2 m of any fire sets CJ alight across the map. Only the player riding it burns now;
-                        // the tyre bursts as before.
-                        if (pVehicle->pDriver && pVehicle->pDriver == FindPlayerPed())
-#endif
                         {
                             FindPlayerPed()->DoStuffToGoOnFire();
                             gFireManager.StartFire(FindPlayerPed(), m_pEntityStartedFire, FIRE_DEFAULT_SIZE, true,
@@ -919,11 +868,7 @@ void CFire::ProcessFire()
         }
     }
 
-#if defined(GTA_FIXES)
-    if (bFireFrame && m_nNumGenerationsAllowed > 0 && (CGeneral::GetRandomNumber() & 127) == 0)
-#else
     if (m_nNumGenerationsAllowed > 0 && (CGeneral::GetRandomNumber() & 127) == 0)
-#endif
     {
         int32 numFiresActive = 0;
         for (int32 i = 0; i < MAX_NUM_FIRES; i++)
@@ -946,11 +891,7 @@ void CFire::ProcessFire()
         }
     }
 
-#if defined(GTA_FIXES)
-    if (bFireFrame && m_Strength <= 2.0f && m_nNumGenerationsAllowed && (CGeneral::GetRandomNumber() & 15) == 0)
-#else
     if (m_Strength <= 2.0f && m_nNumGenerationsAllowed && (CGeneral::GetRandomNumber() & 15) == 0)
-#endif
     {
         Int32 RandomFire = CGeneral::GetRandomNumberInRange(0, MAX_NUM_FIRES);
 

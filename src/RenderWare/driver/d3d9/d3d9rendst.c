@@ -3,9 +3,6 @@
 #include "d3d9raster.h"
 
 #include <string.h>
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 
 /* The numbers left in this file: the colour bytes' 1/255 to a unit float and the border colour's opaque black
    (0xff000000) (#4452) */
@@ -1586,13 +1583,7 @@ rwD3D9RenderStateFogDensity(const RwReal *fogDensityPtr)
 RwBool
 _rwD3D9RWSetRenderState(RwRenderState state, void *param)
 {
-#if !defined(GTA_PORT)
     const RwUInt32 value = (RwUInt32)param;
-#else
-    /* the ports' (#4835): a render state's value passed as a pointer, back through a pointer-sized integer (the
-       raster's, a real pointer, is param itself) */
-    const RwUInt32 value = (RwUInt32)(uintptr_t)param;
-#endif
     RwBool result = FALSE;
 
     switch (state)

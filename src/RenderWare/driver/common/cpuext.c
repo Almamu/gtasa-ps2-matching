@@ -4,9 +4,6 @@
 
 #include <rwcore.h>
 
-#if defined(GTA_PORT)
-#include "portcpu.h"
-#endif
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/common/cpuext.c#1 $";
@@ -66,7 +63,6 @@ void _rwCPUGetCPUName(RwChar *cpuName)
     cpuName[0] = '\0';
     result = 0;
 
-#if !defined(GTA_PORT)
     __asm
     {
         push ebx
@@ -86,14 +82,6 @@ void _rwCPUGetCPUName(RwChar *cpuName)
         popf
         pop ebx
     }
-#else
-    /* the ports' (#4472): cpuid as an intrinsic (every x86-64 processor has it) */
-    {
-        unsigned int regs[CPUIDNUMREGS];
-
-        result = _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-    }
-#endif
 
     if (result)
     {
@@ -101,7 +89,6 @@ void _rwCPUGetCPUName(RwChar *cpuName)
         result = 0;
 
         /* the brand string, with its leading spaces taken off, or else the vendor's name, which only that sets result for */
-#if !defined(GTA_PORT)
         __asm
         {
             mov eax, 0x80000000
@@ -160,40 +147,6 @@ void _rwCPUGetCPUName(RwChar *cpuName)
             mov result, 1
         done:
         }
-#else
-        {
-            unsigned int regs[CPUIDNUMREGS];
-            RwInt32 spaces;
-
-            if (_rwPortCPUID(CPUIDLEAFBRAND + 2, regs))
-            {
-                _rwPortCPUID(CPUIDLEAFBRAND, regs);
-                memcpy(cpuName, regs, sizeof(regs));
-                _rwPortCPUID(CPUIDLEAFBRAND + 1, regs);
-                memcpy(cpuName + sizeof(regs), regs, sizeof(regs));
-                _rwPortCPUID(CPUIDLEAFBRAND + 2, regs);
-                memcpy(cpuName + 2 * sizeof(regs), regs, sizeof(regs));
-                cpuName[CPUIDBRANDLENGTH] = '\0';
-
-                for (spaces = 0; cpuName[spaces] == ' '; spaces++)
-                    ;
-
-                if (spaces)
-                {
-                    memmove(cpuName, cpuName + spaces, CPUIDBRANDLENGTH + 1 - spaces);
-                }
-            }
-            else
-            {
-                _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-                memcpy(cpuName, &regs[CPUIDREGEBX], sizeof(regs[0]));
-                memcpy(cpuName + sizeof(regs[0]), &regs[CPUIDREGEDX], sizeof(regs[0]));
-                memcpy(cpuName + 2 * sizeof(regs[0]), &regs[CPUIDREGECX], sizeof(regs[0]));
-                cpuName[CPUIDVENDORLENGTH] = '\0';
-                result = 1;
-            }
-        }
-#endif
 
 
         if (result)
@@ -210,7 +163,6 @@ void _rwCPUGetCPUName(RwChar *cpuName)
             model = 0;
             haveCPUID = 0;
 
-#if !defined(GTA_PORT)
             __asm
             {
                 push ebx
@@ -230,18 +182,10 @@ void _rwCPUGetCPUName(RwChar *cpuName)
                 popf
                 pop ebx
             }
-#else
-            {
-                unsigned int regs[CPUIDNUMREGS];
-
-                haveCPUID = _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-            }
-#endif
 
             if (haveCPUID)
             {
                 /* the extended signature if there is one, or else the standard one */
-#if !defined(GTA_PORT)
                 __asm
                 {
                     mov eax, 0x80000000
@@ -275,19 +219,6 @@ void _rwCPUGetCPUName(RwChar *cpuName)
                     mov [esi], eax
                     mov [edi], ebx
                 }
-#else
-                {
-                    unsigned int regs[CPUIDNUMREGS];
-
-                    if (!_rwPortCPUID(CPUIDLEAFEXTFEATURES, regs) || !regs[CPUIDREGEAX])
-                    {
-                        _rwPortCPUID(CPUIDLEAFFEATURES, regs);
-                    }
-
-                    *pFamily = (RwInt32)((regs[CPUIDREGEAX] >> 8) & 0x0f);
-                    *pModel = (RwInt32)((regs[CPUIDREGEAX] >> 4) & 0x0f);
-                }
-#endif
             }
 
             if (!memcmp(cpuName, "GenuineIntel", CPUIDVENDORLENGTH))
@@ -398,7 +329,6 @@ RwBool _rwCPUHaveMMX(void)
 
     /* whether EFLAGS' ID bit can be toggled, which is whether there's cpuid. pushf and popf are the 16-bit forms, as in
        the original, so this only ever sees the low word of EFLAGS */
-#if !defined(GTA_PORT)
     __asm
     {
         push ebx
@@ -418,19 +348,11 @@ RwBool _rwCPUHaveMMX(void)
         popf
         pop ebx
     }
-#else
-    {
-        unsigned int regs[CPUIDNUMREGS];
-
-        features = _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-    }
-#endif
 
     if (features)
     {
         features = 0;
 
-#if !defined(GTA_PORT)
         __asm
         {
             mov eax, 1
@@ -440,14 +362,6 @@ RwBool _rwCPUHaveMMX(void)
             cpuid
             mov features, edx
         }
-#else
-        {
-            unsigned int regs[CPUIDNUMREGS];
-
-            _rwPortCPUID(CPUIDLEAFFEATURES, regs);
-            features = regs[CPUIDREGEDX];
-        }
-#endif
 
         result = (features & CPUIDFEATUREMMX) != 0;
     }
@@ -460,7 +374,6 @@ RwBool _rwCPUHaveSSE(void)
     RwUInt32 features = 0;
     RwBool result = FALSE;
 
-#if !defined(GTA_PORT)
     __asm
     {
         push ebx
@@ -480,19 +393,11 @@ RwBool _rwCPUHaveSSE(void)
         popf
         pop ebx
     }
-#else
-    {
-        unsigned int regs[CPUIDNUMREGS];
-
-        features = _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-    }
-#endif
 
     if (features)
     {
         features = 0;
 
-#if !defined(GTA_PORT)
         __asm
         {
             mov eax, 1
@@ -502,14 +407,6 @@ RwBool _rwCPUHaveSSE(void)
             cpuid
             mov features, edx
         }
-#else
-        {
-            unsigned int regs[CPUIDNUMREGS];
-
-            _rwPortCPUID(CPUIDLEAFFEATURES, regs);
-            features = regs[CPUIDREGEDX];
-        }
-#endif
 
         result = (features & CPUIDFEATURESSEORSSE2) != 0;
     }
@@ -522,7 +419,6 @@ RwBool _rwCPUHaveSSE2(void)
     RwUInt32 features = 0;
     RwBool result = FALSE;
 
-#if !defined(GTA_PORT)
     __asm
     {
         push ebx
@@ -542,19 +438,11 @@ RwBool _rwCPUHaveSSE2(void)
         popf
         pop ebx
     }
-#else
-    {
-        unsigned int regs[CPUIDNUMREGS];
-
-        features = _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-    }
-#endif
 
     if (features)
     {
         features = 0;
 
-#if !defined(GTA_PORT)
         __asm
         {
             mov eax, 1
@@ -564,14 +452,6 @@ RwBool _rwCPUHaveSSE2(void)
             cpuid
             mov features, edx
         }
-#else
-        {
-            unsigned int regs[CPUIDNUMREGS];
-
-            _rwPortCPUID(CPUIDLEAFFEATURES, regs);
-            features = regs[CPUIDREGEDX];
-        }
-#endif
 
         result = (features & CPUIDFEATURESSE2) != 0;
     }
@@ -588,7 +468,6 @@ RwBool _rwCPUHave3DNow(void)
     RwInt32 features = 0;
     RwBool result = FALSE;
 
-#if !defined(GTA_PORT)
     __asm
     {
         push ebx
@@ -608,20 +487,12 @@ RwBool _rwCPUHave3DNow(void)
         popf
         pop ebx
     }
-#else
-    {
-        unsigned int regs[CPUIDNUMREGS];
-
-        features = _rwPortCPUID(CPUIDLEAFVENDOR, regs);
-    }
-#endif
 
     if (features)
     {
         features = 0;
 
         /* whether there are extended functions */
-#if !defined(GTA_PORT)
         __asm
         {
             mov eax, 0x80000000
@@ -634,19 +505,11 @@ RwBool _rwCPUHave3DNow(void)
             mov features, 1
         noExtended:
         }
-#else
-        {
-            unsigned int regs[CPUIDNUMREGS];
-
-            features = _rwPortCPUID(CPUIDLEAFEXTFEATURES, regs);
-        }
-#endif
 
         if (features)
         {
             features = 0;
 
-#if !defined(GTA_PORT)
             __asm
             {
                 mov eax, 0x80000001
@@ -656,14 +519,6 @@ RwBool _rwCPUHave3DNow(void)
                 cpuid
                 mov features, edx
             }
-#else
-            {
-                unsigned int regs[CPUIDNUMREGS];
-
-                _rwPortCPUID(CPUIDLEAFEXTFEATURES, regs);
-                features = (RwInt32)regs[CPUIDREGEDX];
-            }
-#endif
 
             result = (features & CPUIDEXTFEATURE3DNOW) != 0;
         }

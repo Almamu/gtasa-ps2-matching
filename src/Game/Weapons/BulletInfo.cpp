@@ -60,16 +60,7 @@ bool CBulletInfo::AddBullet(CEntity *pEntBulletOwner, eWeaponType BulletType, CV
 {
     int32 i = 0;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page). The slot is read before the bound is tested, so
-    // with every bullet in use the loop reads gaBulletInfo[MAX_BULLETS], past the table. That read is undefined
-    // behaviour, and clang 22 and 23 (-O2, -O3) take it as proof that a free slot is always found: they drop the bound
-    // and the full table's return, and the new bullet is written over whatever follows the table (#5338's cause was the
-    // same in CMenuSystem::SwitchOffMenu). The bound first
-    while (i < MAX_BULLETS && gaBulletInfo[i].m_bBulletActive)
-#else
     while (gaBulletInfo[i].m_bBulletActive && i < MAX_BULLETS)
-#endif
     {
         i++;
     }

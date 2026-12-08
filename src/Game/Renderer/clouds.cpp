@@ -23,14 +23,6 @@
 #include "../RwStuff/setup.h"
 #include "../Vehicles/Vehicle.h"
 
-#if defined(GTA_FIXES)
-// The DirectX 9.0b SDK's d3d9.h (#3339's way to deps) for the moon's alpha-only colour writes (D3DRS_COLORWRITEENABLE)
-#ifdef PLATFORM_LINUX // the Linux port's stand-in (port/linux/include)
-#include <d3d9.h>
-#else
-#include "../../../deps/dx90bsdk/sdk/Include/d3d9.h"
-#endif
-#endif
 
 // The file's .data is in the DWARF's line order, as the original's is (8d5370-8d579c): the rainbow's colours (86-88),
 // the volumetric clouds' values, the low clouds (113-115), the stars (160-162), RandomArray (1056) and
@@ -187,24 +179,8 @@ void CClouds::Render()
                                             1.0f / CDraw::GetFarClipZ(), 255, 0, 0);
 
                 RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpMoonMask));
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): the moon's phases. The disc above wrote full alpha over the
-                // moon; the mask (particle.txd's lunar: black, alpha 0 in a disc and 255 around it) is to take the
-                // alpha away where the Earth's shadow is, so the moon below (blended by the destination's alpha) shows
-                // only its lit part. PC added the mask's alpha to the frame's instead (source alpha, one), which takes
-                // nothing away, so the moon was always full. It now replaces the frame's alpha (source alpha, zero)
-                // with the colour channels left alone, and with no alpha test, which would skip the mask's alpha-0
-                // pixels. It needs a back buffer with alpha (32-bit colour)
-                RwAlphaTestFunction alphaTestFunction;
-                RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTION, &alphaTestFunction);
-                RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONALWAYS);
-                RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-                RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDZERO);
-                RwD3D9SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_ALPHA);
-#else
                 RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
                 RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-#endif
 
                 float ShadowTravelX = ScaleX * (4.0f + CCoronas::MoonSize * 2.0f) * 2.7f * 2.0f;
                 LunarCycle = (LunarCycle - 0.5f) * ShadowTravelX;
@@ -214,11 +190,6 @@ void CClouds::Render()
                                             CDraw::GetFarClipZ(), ScaleX * (4.0f + CCoronas::MoonSize * 2.0f) * 1.7f,
                                             ScaleY * (4.0f + CCoronas::MoonSize * 2.0f) * 1.7f, 0, 0, 0, 0,
                                             1.0f / CDraw::GetFarClipZ(), 255, 0, 0);
-#if defined(GTA_FIXES)
-                RwD3D9SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN |
-                                                                 D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA);
-                RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)alphaTestFunction);
-#endif
 
                 RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDDESTALPHA);
                 RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
@@ -377,12 +348,6 @@ void CClouds::Render()
             RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[1], 255, 255, 255, 0);
             RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[1], Coors2.x, Coors2.y, Coors2.z);
 
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the star's line is drawn with no texture. PC leaves whatever raster
-            // the sprites before it set (the rainbow's or the coronas'), and with no UVs on the line's vertices the
-            // texture's corner came out black, so the shooting star was a black streak
-            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-#endif
             if (RwIm3DTransform(TempVertexBuffer.m_3d, 2, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPEPOLYLINE, LTrailIndices, 2);
@@ -1119,20 +1084,8 @@ void CClouds::VolumetricCloudsRender()
         {
             float fCloudDistance = (ms_vc.pos[c] - posCamera).Magnitude();
 
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC moves each cloud
-            // by the wind times m_fVolumetricCloudWindMoveFactor once a frame, so the faster the frame rate, the
-            // faster the low clouds drifted: 2.5 m/s at a wind of 1 at 25 fps, 5.9 at 60, 13.8 at 140, 29.5 at 300
-            // and some 200 uncapped. Here that's the move a 25 fps frame, a frame of 2.0 of time step, so
-            // CLOUD_DRIFT_PER_TIME_STEP (0.5) of it a time step. At 25 fps nothing changes
-            ms_vc.pos[c].x +=
-                CWeather::WindDir.x * m_fVolumetricCloudWindMoveFactor * CLOUD_DRIFT_PER_TIME_STEP * CTimer::GetTimeStep();
-            ms_vc.pos[c].y +=
-                CWeather::WindDir.y * m_fVolumetricCloudWindMoveFactor * CLOUD_DRIFT_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
             ms_vc.pos[c].x += CWeather::WindDir.x * m_fVolumetricCloudWindMoveFactor;
             ms_vc.pos[c].y += CWeather::WindDir.y * m_fVolumetricCloudWindMoveFactor;
-#endif
 
             if (!ms_vc.bJustCreated[c] && fCloudDistance > m_fVolumetricCloudMaxDistance)
             {
@@ -1338,16 +1291,8 @@ void CClouds::MovingFog_Update()
 
         if (ms_mf.bUsed[i])
         {
-#if defined(GTA_FIXES)
-            // the same fix for San Fierro's moving fog (#4956): PC moved each patch by its share of the wind once a
-            // frame, 2.1 m/s for each unit of its share at 25 fps, 25 at 300 and over 200 uncapped. Per time step
-            // here, as the clouds' (VolumetricCloudsRender)
-            ms_mf.pos[i].x += wind.x * ms_mf.fSpeedFactor[i] * CLOUD_DRIFT_PER_TIME_STEP * CTimer::GetTimeStep();
-            ms_mf.pos[i].y += wind.y * ms_mf.fSpeedFactor[i] * CLOUD_DRIFT_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
             ms_mf.pos[i].x += wind.x * ms_mf.fSpeedFactor[i];
             ms_mf.pos[i].y += wind.y * ms_mf.fSpeedFactor[i];
-#endif
 
             if (fDistance > fDistanceMax)
             {

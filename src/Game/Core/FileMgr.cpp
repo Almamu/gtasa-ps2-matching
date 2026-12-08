@@ -7,19 +7,8 @@
 // InitUserDirectories, the PC's own, which isn't on Android
 #include "../win/osw.h"
 
-#if defined(GTA_PORT)
-// The ports' handles (#4849): the FILE pointer shifted right a bit. The original's callers test a handle for failure
-// with `<= 0` (LoadDecisionMaker, text.cpp, fxLoad, the bank loader...) or for success with `> 0`, which holds for any
-// pointer below 2 GB, where PC's heap is. On 32-bit Linux a FILE can be above it (one from a thread's malloc arena),
-// so the bare pointer is a negative s_native and a file that opened is taken as missing: every decision maker came
-// out empty, so the player's group never answered the leader getting into a car. A FILE is at least 4-byte aligned,
-// so the shift loses nothing, and any pointer becomes a positive number (NULL stays 0)
-#define FILE_HANDLE(fp) ((s_native)((u_native)(fp) >> 1))
-#define HANDLE_FILE(id) ((FILE *)((u_native)(id) << 1))
-#else
 #define FILE_HANDLE(fp) ((s_native)(fp))
 #define HANDLE_FILE(id) ((FILE *)(id))
-#endif
 
 // Android defines ms_dualLayer and ms_layerStart after the two names: the .bss has them after the names, which with the
 // precompiled header means defined ahead of them (b71b60, b71b64)

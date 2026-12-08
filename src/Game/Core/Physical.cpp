@@ -102,16 +102,7 @@ CPhysical::CPhysical()
     m_pMovingListNode = NULL;
     m_nNoOfStaticFrames = 0;
     m_nNoOfCollisionRecords = 0;
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page). PC leaves m_LastMaterialToHaveBeenStandingOn
-    // as the pool's slot held it (the surface the slot's last car or ped stood on) until the entity's own collision
-    // sets it. A car the traffic makes in STATUS_SIMPLE (on its path, no collision) never sets it, yet
-    // ProcessVehicleRoadNoise picks its road noise by it, so it drove by with the grass or gravel sound of an older
-    // car. It starts at 0 (SURFACE_TYPE_DEFAULT), as Android's constructor sets it
-    m_LastMaterialToHaveBeenStandingOn = 0;
-#else
     // PC leaves m_LastMaterialToHaveBeenStandingOn alone
-#endif
 
     for (loop = 0; loop < PHYSICAL_MAX_COLLISION_RECORDS; loop++)
     {
@@ -304,15 +295,7 @@ void CPhysical::SetDamagedPieceRecord(float fImpulseMagnitude, CEntity *pEntity,
 {
     if (fImpulseMagnitude > m_fDamageImpulseMagnitude)
     {
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): colliding cars both got damaged the same way. The collision's point
-        // has piece A for the entity processing it and piece B for the other one, which gets its record with
-        // fReverseNormal -1, but both records took piece A, so the car that was hit was damaged where the other was
-        // (CAutomobile::VehicleDamage picks the bumper, door, wing or panel by it). The other entity takes piece B now
-        m_nDamagedPieceType = fReverseNormal < 0.0f ? colPoint.GetPieceTypeB() : colPoint.GetPieceTypeA();
-#else
         m_nDamagedPieceType = colPoint.GetPieceTypeA();
-#endif
         m_fDamageImpulseMagnitude = fImpulseMagnitude;
         TIDYREF(m_pDamageEntity, (CEntity **)&m_pDamageEntity);
         m_pDamageEntity = pEntity;
@@ -1154,11 +1137,6 @@ void CPhysical::Add()
     }
 }
 
-#if defined(GTA_FIXES)
-// the turn speed's damping a time step (#4956): 0.99 a frame at PC's 25 fps, per time step (its square root, a 25 fps
-// frame being 2.0 of time step)
-#define TURN_SPEED_DAMP_PER_TIME_STEP 0.9949874f
-#endif
 
 void CPhysical::ApplyAirResistance()
 {
@@ -1177,17 +1155,7 @@ void CPhysical::ApplyAirResistance()
             dragDv *= CVehicle::m_fAirResistanceMult;
 
         m_vecMoveSpeed *= CMaths::Pow(1.0f - dragDv, CTimer::GetTimeStep());
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC damps the turn speed of
-        // every vehicle (and of anything with little air resistance) by 0.99 a frame, not a time step, so the faster
-        // the frame rate, the faster a spin dies: a car thrown up spinning turns 219 degrees in its first 2 s at
-        // 30 fps, 97 at 140, 48 at 300 and 11 uncapped (cars float round slowly in the air, flips and the driving
-        // school's 360 can't be done). Here the damping is per time step: PC's 0.99 a frame at its 25 fps, a frame of
-        // 2.0 of time step, is its square root a time step, raised to the time step, so at 25 fps nothing changes
-        m_vecTurnSpeed *= CMaths::Pow(TURN_SPEED_DAMP_PER_TIME_STEP, CTimer::GetTimeStep());
-#else
         m_vecTurnSpeed *= 0.99f;
-#endif
     }
 }
 
@@ -1356,11 +1324,6 @@ bool CPhysical::ApplyCollisionAlt(CEntity *pEntity, CColPoint &colPoint, float &
     }
 }
 
-#if defined(GTA_FIXES)
-// the share of a ped's speed along a surface that its friction takes a time step (#4956): all of it a frame at PC's
-// 25 fps, a frame of 2.0 of time step
-#define PED_FRICTION_SHARE_PER_TIME_STEP 0.5f
-#endif
 
 bool CPhysical::ApplyFriction(float fAdhesiveLimit, CColPoint &colPoint)
 {
@@ -1381,18 +1344,6 @@ bool CPhysical::ApplyFriction(float fAdhesiveLimit, CColPoint &colPoint)
             float fImpulseMagnitude = -fSpeedAlongSurface;
 
             fAdhesiveLimit *= CTimer::GetTimeStep() / m_fMass;
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). A ped whose body
-            // rests on something without his feet on it (sliding down a face too steep to stand on, held on a slope
-            // in a fall, dead) loses here all of his speed along it, but for its z, once a frame; ApplyCollisionAlt
-            // then takes his speed into it, so what's left is a share of each frame's fall. He slides at a speed of
-            // so much a frame, not a second: down a 72 degree face of Mount Chiliad CJ slid at 7.3 m/s at 25 fps,
-            // 3.4 at 60, 1.9 at 140, 1.0 at 300 and 0.2 uncapped, and on a 68 degree face he stuck from 140 fps.
-            // Here the share is per time step, all of it in a 25 fps frame. The frame's own time step is the
-            // non-clipped one: CPhysical::ProcessCollision's steps change GetTimeStep(), and the friction is taken
-            // once a frame (SetHasContacted). At 25 fps (and below) nothing changes
-            fImpulseMagnitude *= MIN(1.0f, CTimer::GetTimeStepNonClipped() * PED_FRICTION_SHARE_PER_TIME_STEP);
-#endif
             if (fImpulseMagnitude < -fAdhesiveLimit)
                 fImpulseMagnitude = -fAdhesiveLimit;
 
@@ -2370,31 +2321,6 @@ void CPhysical::ProcessControl()
 // `z * -1.0f < 0.7f`. The infinite-mass test sets bPhysicalMovingInfiniteMass before clearing
 // bThisStandingOnPhysical, as the original stores them.
 // ProcessCollisionSectorList only matches with this compiled above it.
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). A ped standing and walking into
-// a car or an object (ApplyCollision's and ApplySoftCollision's branch for a ped against anything but a ped) gets its
-// walking speed back from its animation every frame (CPed::UpdatePosition), so it hits the thing again every frame,
-// and each hit gives the thing the speed of an inelastic collision. At PC's 30 fps a parked car's tyres
-// (CVehicle::ProcessWheel) take that speed off again by the next frame, their grip being a speed change of so much a
-// time step, and the car creeps along at about 0.27 m/s while CJ runs into it. At high frame rates the hits come more
-// often while the grip a frame gets smaller, so what's left of each hit adds up and the car is shoved along at nearly
-// CJ's running speed: 1-2 m/s at 140 fps, 3.5 at 300, 4.8 uncapped (1400 fps). Here, above PC's 25 fps (a time step
-// under PED_PUSH_REFERENCE_TIME_STEP), a standing ped's hit gives the thing no more speed along
-// the normal than it would get from rest, which is what each low-rate hit gives it, so it moves as at PC's frame
-// rates; a hit on something already moving
-// away that fast gives nothing. Impacts (a ped falling or thrown, not standing) and the ped's own response are PC's
-#define PED_PUSH_REFERENCE_TIME_STEP 2.0f  // PC's 25 fps frame in time steps
-static float PedPushSpeed(CPhysical *pPed, CPhysical *pPhysical, float Va, float Vb, float Ma, float Mb, float E,
-                          float Vb2)
-{
-    if (!pPed->GetIsTypePed() || !((CPed *)pPed)->GetIsStanding() ||
-        CTimer::GetTimeStep() >= PED_PUSH_REFERENCE_TIME_STEP)
-        return Vb2;
-    float VcogFromRest = Ma * Va / (Ma + Mb);
-    float Vb2FromRest = pPhysical->GetHasHitWall() ? VcogFromRest : VcogFromRest - E * (0.0f - VcogFromRest);
-    return MAX(Vb2, MIN(Vb, Vb2FromRest));
-}
-#endif
 
 bool CPhysical::ApplyCollision(CPhysical *pPhysical, CColPoint &colPoint, float &fImpulseMagnitudeA,
                                float &fImpulseMagnitudeB)
@@ -2747,10 +2673,6 @@ bool CPhysical::ApplyCollision(CPhysical *pPhysical, CColPoint &colPoint, float 
                 Vb2 = Vcog;
             else
                 Vb2 = Vcog - E * (Vb - Vcog);
-#if defined(GTA_FIXES)
-            if (!bPhysicalMovingInfiniteMass)
-                Vb2 = PedPushSpeed(this, pPhysical, Va, Vb, Ma, Mb, E, Vb2);
-#endif
 
             fImpulseMagnitudeA = (Va2 - Va) * Ma;
             fImpulseMagnitudeB = -(Vb2 - Vb) * Mb;
@@ -3262,10 +3184,6 @@ bool CPhysical::ApplySoftCollision(CPhysical *pPhysical, CColPoint &colPoint, fl
                 Vb2 = Vcog;
             else
                 Vb2 = Vcog - E * (Vb - Vcog);
-#if defined(GTA_FIXES)
-            if (!bPhysicalMovingInfiniteMass)
-                Vb2 = PedPushSpeed(this, pPhysical, Va, Vb, Ma, Mb, E, Vb2);
-#endif
 
             fImpulseMagnitudeA = (Va2 - Va) * Ma;
             fImpulseMagnitudeB = -(Vb2 - Vb) * Mb;

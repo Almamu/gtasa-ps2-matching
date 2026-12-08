@@ -303,16 +303,6 @@ _rpD3D9GetVertexShader(const _rpD3D9VertexShaderDescriptor *desc, _rpD3D9VertexS
 
 /* D3DX's shader assembler */
 #include "../../../../deps/dx90bsdk/sdk/Include/d3dx9shader.h"
-#if defined(GTA_PORT) && defined(_WIN64)
-/* The 64-bit Windows builds' (#4835's IDE Normal x64 and the clang exe; x64c): DirectX 9.0b's D3DX is a static
-   library with no x64 build, so they link D3DX9_43.dll (Microsoft.DXSDK.D3DX), whose flag bits moved up one after
-   9.0b: its D3DXSHADER_SKIPVALIDATION is (1 << 1), and 9.0b's (1 << 2) is D3DXSHADER_SKIPOPTIMIZATION there, which
-   D3DXAssembleShader refuses with D3DERR_INVALIDCALL. Every vertex shader the driver wrote failed to assemble, and the
-   skinned atomics drawn with them (the peds, CJ and their real-time shadows) weren't drawn at all. The header stays
-   9.0b's, for the declarations; only the flag takes the DLL's value */
-#undef D3DXSHADER_SKIPVALIDATION
-#define D3DXSHADER_SKIPVALIDATION (1 << 1)
-#endif
 
 /* Writes a vertex shader for the descriptor in assembly, works out where its constants go (dispatch) and assembles
    it. rpworld.lib's d3d9vertexshader.obj (an older build, two fog range tests and the colouring apart) guides the

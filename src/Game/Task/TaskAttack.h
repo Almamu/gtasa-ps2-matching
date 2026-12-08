@@ -82,10 +82,6 @@ class CVehicle;
 #define FIGHT_CONTROL_ATTACK_TIME_RATE_MULT 0.7f  // real name unknown
 #define FIGHT_CONTROL_SHUFFLE_ROLL_MASK 15  // real name unknown
 #define FIGHT_CONTROL_SIDESTEP_ROLL_MASK 63  // real name unknown
-#if defined(GTA_FIXES)
-// the step the block, shuffle and side step chances are drawn in (#4956): PC's 25 fps frame, 40 ms
-#define FIGHT_CONTROL_ROLL_FRAME_MS 40
-#endif
 #define FIGHT_CONTROL_RANGE_TOLERANCE 0.1f  // real name unknown
 #define FIGHT_CONTROL_MIN_RANGE 0.8f  // real name unknown
 #define FIGHT_CONTROL_NUM_BOX_PLANES 4  // real name unknown: ComputeEntityBoundingBoxPlanes' four sides

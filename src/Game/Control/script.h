@@ -26,20 +26,6 @@ struct RwStream;
 
 // the script machine's sizes, as the original's .bss lays out its arrays. Real names unknown: Android has the literals
 #define NUM_SCRIPTS 96  // real name unknown: CTheScripts::ScriptsArray, the scripts that can run at once
-#if defined(GTA_FIXES)
-// ADD_TO_CAR_ROTATION_VELOCITY's spin added per time step: PC adds it once a frame, and its one caller in main.scm,
-// LA1FIN2's Ballas van, calls it every frame for 800 ms, tuned at PC's 25 fps (a frame of 2.0 time steps) (#4956)
-#define SCRIPT_CAR_SPIN_PER_TIME_STEP 0.5f
-// SLIDE_OBJECT's step per time step: PC moves the object its x, y and z increments once a call, and every caller in
-// main.scm and script.img calls it once a frame from a WAIT 0 loop, tuned at PC's 25 fps (2.0 time steps) (#4956)
-#define SCRIPT_SLIDE_PER_TIME_STEP 0.5f
-// a script searchlight's MoveSpeed per time step: PC moves its aim point MoveSpeed metres once a frame
-// (CTheScripts::ProcessAllSearchLights), tuned at PC's 25 fps (2.0 time steps) (#4956)
-#define SCRIPT_SEARCHLIGHT_PER_TIME_STEP 0.5f
-// ROTATE_OBJECT's step per time step: PC turns the object its step in degrees once a call, and its callers in
-// main.scm call it once a frame from a WAIT 0 loop, tuned at PC's 25 fps (2.0 time steps) (#4956)
-#define SCRIPT_ROTATE_PER_TIME_STEP 0.5f
-#endif
 #define SIZE_MAIN_SCRIPT 200000  // real name unknown: main.scm's part of ScriptSpace, read whole at Init
 #define SIZE_MISSION_SCRIPT 69000  // real name unknown: the mission's part, after the main script's
 #define SIZE_SCRIPT_SPACE (SIZE_MAIN_SCRIPT + SIZE_MISSION_SCRIPT)  // real name unknown
@@ -47,12 +33,6 @@ struct RwStream;
 #define NUM_LOCAL_VARIABLES 34  // real name unknown: CRunningScript::Locals (Android's has 42)
 #define SCRIPT_TIMERA 32  // real name unknown: the local (and mission local) that counts up in milliseconds
 #define SCRIPT_TIMERB 33  // real name unknown: the second one
-#if defined(GTA_FIXES)
-// PC's 25 fps frame in time steps: what the commands that set a one-off speed scale it by, where PC takes the frame's
-// time step (SET_OBJECT_ROTATION_VELOCITY and ADD_VELOCITY_RELATIVE_TO_OBJECT_VELOCITY, script8.cpp, #5138;
-// SET_CAR_ROTATION_VELOCITY, script11.cpp, #5140). Their callers in main.scm set the speed once (#4956)
-#define SCRIPT_ONE_OFF_TIME_STEP 2.0f
-#endif
 #define MAX_STACK_DEPTH 8  // real name unknown: CRunningScript::PCStack, the GOSUBs' return addresses
 #define SCRIPT_TEXT_LABEL_LENGTH 8  // real name unknown: an ARGLIST_TEXT_LABEL's characters, and a script's name
 #define SCRIPT_TEXT_LABEL16_LENGTH 16  // real name unknown: an ARGLIST_TEXT_LABEL16's characters

@@ -32,17 +32,7 @@ CAEAmbienceTrackManager AEAmbienceTrackManager;
 // used once with no meaning beyond it. Android's AEAmbienceTrackManager.cpp has 34 of their 34 values as literals too,
 // and no name is known for them, so they stay numbers (#4452).
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). UpdateAmbienceTrackAndVolume runs
-// once a frame and moves the ambience's volume by fixed steps: a zone's track (a club, the casino, Ammu-Nation, the
-// riots, a sand storm) fades out 0.4 dB a frame before the next one starts and fades in 1 dB a frame, and the water's
-// sound follows the camera by 1 dB and its pitch by 0.25 a frame. So a club's music faded out in 3.4 s at 25 fps, 0.6 s
-// at 140 and 0.3 s at 300. Here each step is a time step's, half PC's a frame, so at 25 fps (2.0 of time step) nothing
-// changes
-#define AE_AMBIENCE_STEP(step) ((step)*0.5f * CTimer::GetTimeStep())
-#else
 #define AE_AMBIENCE_STEP(step) (step)
-#endif
 
 void CAEAmbienceTrackManager::Service(int TrackPlayTime)
 {

@@ -1,7 +1,4 @@
 #include <string.h>
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 
 #include <rwcore.h>
 #include <rpworld.h>
@@ -294,12 +291,7 @@ static RwStream *HAnimRead(RwStream *stream, RwInt32 binaryLength, void *object,
             else
             {
                 ptr = RwMalloc(sizeof(RwMatrix) * numNodes + 15, rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
-#if !defined(GTA_PORT)
                 pHierarchy->pMatrixArray = (RwMatrix *)(((RwUInt32)ptr + 15) & ~15);
-#else
-                /* the ports' (#4421): the address in a pointer-sized integer */
-                pHierarchy->pMatrixArray = (RwMatrix *)(((uintptr_t)ptr + 15) & ~15);
-#endif
                 pHierarchy->pMatrixArrayUnaligned = ptr;
             }
 
@@ -373,12 +365,7 @@ RpHAnimHierarchy *RpHAnimHierarchyCreate(RwInt32 numNodes, RwUInt32 *nodeFlags, 
     if (!(flags & rpHANIMHIERARCHYNOMATRICES))
     {
         ptr = RwMalloc(sizeof(RwMatrix) * numNodes + 15, rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
-#if !defined(GTA_PORT)
         pHierarchy->pMatrixArray = (RwMatrix *)(((RwUInt32)ptr + 15) & ~15);
-#else
-        /* the ports' (#4421): the address in a pointer-sized integer */
-        pHierarchy->pMatrixArray = (RwMatrix *)(((uintptr_t)ptr + 15) & ~15);
-#endif
         pHierarchy->pMatrixArrayUnaligned = ptr;
     }
     else

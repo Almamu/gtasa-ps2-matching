@@ -188,10 +188,6 @@ Int32 CPostEffects::m_DarknessFilterAlpha = 170;
 static Int32 hpX[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpY[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpS[NUM_HEAT_HAZE_PARTICLES];
-#if defined(GTA_FIXES)
-// each heat haze particle's rise left over from the frames before, under a pixel (HeatHazeFX, #4956)
-static float hpYFraction[NUM_HEAT_HAZE_PARTICLES];
-#endif
 
 static float fDayNightBalanceParamOld;
 
@@ -842,18 +838,9 @@ void CPostEffects::Render()
 
         fXoffsetFactor = gfWaterGreen / fWaterGreenMax;
 
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the ripple has as many waves on the screen at every resolution.
-        // UnderWaterRipple's sine runs over the screen's rows in pixels, so at a higher resolution the same frequency
-        // made more, finer waves; the frequency is scaled down by the screen's height against 480
-        UnderWaterRipple(col, m_xoffset * fXoffsetFactor * HUD_MULT_X,
-                         m_yoffset * HUD_MULT_Y, m_waterStrength, m_waterSpeed,
-                         m_waterFreq / (SCREEN_HEIGHT / DEFAULT_SCREEN_HEIGHT));
-#else
         UnderWaterRipple(col, m_xoffset * fXoffsetFactor * HUD_MULT_X,
                          m_yoffset * HUD_MULT_Y, m_waterStrength, m_waterSpeed,
                          m_waterFreq);
-#endif
     }
     else
         gfWaterGreen = 0.0f;
@@ -1274,19 +1261,7 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
             TempBufferVerticesStored += 4;
             TempBufferIndicesStored += 6;
 
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC moves each
-            // particle up its hpS pixels a 25 fps frame times the frame's share of one, cut to whole pixels, so the
-            // faster the frame rate, the more of the rise was cut off: the shimmer rose 6% slower at 30 fps, 10% at 60,
-            // 16% at 140 and 27% at 300, and from some 425 fps on (every speed's share under a pixel) it stood still.
-            // Here the fraction is carried to the next frame. At 25 fps (whole pixels) nothing changes
-            float rise = hpS[i] * (CTimer::GetTimeStep() * 0.5f) + hpYFraction[i];
-            Int32 wholeRise = (Int32)rise;
-            hpYFraction[i] = rise - wholeRise;
-            hpY[i] -= wholeRise;
-#else
             hpY[i] -= (Int32)(hpS[i] * (CTimer::GetTimeStep() * 0.5f));
-#endif
             if (hpY[i] < 0)
             {
                 hpX[i] = CGeneral::GetRandomNumberInRange(0, RwRasterGetWidth(pRasterFrontBuffer) - scanSizeX);

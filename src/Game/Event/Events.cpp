@@ -1218,19 +1218,6 @@ void CPedDamageResponseCalculator::ComputeWillKillPed(CPed *pVictim, CPedDamageR
             {
                 if (m_eWeaponUsed == WEAPONTYPE_DROWNING)
                     pVictim->Say(CONTEXT_GLOBAL_PAIN_CJ_DROWNING, 0, 1.0f, false, false, false);
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): a ped sprayed with a spray can or an extinguisher, or
-                // choking on tear gas, says its PAIN_SPRAYED line. The speech table has the context for peds, cops,
-                // gangs and girlfriends, but nothing ever said it, so they gave the usual low or high pain line. Not
-                // when the can was used to pistol-whip: that's a hit, not a spray
-                else if ((m_eWeaponUsed == WEAPONTYPE_TEARGAS || m_eWeaponUsed == WEAPONTYPE_SPRAYCAN ||
-                          m_eWeaponUsed == WEAPONTYPE_EXTINGUISHER) &&
-                         !(m_pInflictor && m_pInflictor->GetIsTypePed() &&
-                           ((CPed *)m_pInflictor)->GetPedIntelligence()->GetTaskUseGun() &&
-                           ((CPed *)m_pInflictor)->GetPedIntelligence()->GetTaskUseGun()->GetCurrentCommand() ==
-                               GCOMMAND_PISTOLWHIP))
-                    pVictim->Say(CONTEXT_GLOBAL_PAIN_SPRAYED, 0, 1.0f, false, false, false);
-#endif
                 else
                 {
                     if (m_fRawDamage < PAIN_LOW_MAX_DAMAGE && pVictim->m_nHealth > PAIN_LOW_MIN_HEALTH)
@@ -3959,16 +3946,9 @@ CEventCarUpsideDown::CEventCarUpsideDown(CVehicle *pVehicle)
 
 CEventCarUpsideDown::~CEventCarUpsideDown()
 {
-#if defined(GTA_FIXES)
-    // A memory-safety fix of PC's own code (#4427, found by the sanitizer run): PC registers the reference again
-    // here instead of cleaning it up, so the dead event's member (on the stack in CTaskSimpleCarDrive::ProcessPed, or
-    // a freed clone) stays registered, and deleting the car later writes NULL into whatever then uses that memory
-    TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
-#else
     // The original registers the reference again here instead of cleaning it up (a bug in the game).
     if (m_pVehicle)
         REGREF(m_pVehicle, (CEntity **)&m_pVehicle);
-#endif
 }
 
 bool CEventCarUpsideDown::AffectsPed(CPed *pPed) const

@@ -1161,16 +1161,7 @@ void CHud::DrawMissionTimers()
 
             if (TimerFlashTimer != 0)
             {
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). A new timer flashes
-                // for HUD_COUNTER_FLASH_FRAMES frames, so for 2 s at 25 fps, 0.35 s at 140 and 0.16 s at 300, where
-                // FLASH_EVERY_N_FRAME's 160 ms blink hardly shows. Here the count goes on once a frame that starts a
-                // new FLASH_FRAME_MS of the game clock, one of PC's 25 fps frames, so at 25 fps nothing changes
-                if (CTimer::GetTimeInMilliseconds() / FLASH_FRAME_MS != CTimer::GetPreviousTimeInMilliseconds() / FLASH_FRAME_MS &&
-                    ++TimerFlashTimer > HUD_COUNTER_FLASH_FRAMES)
-#else
                 if (++TimerFlashTimer > HUD_COUNTER_FLASH_FRAMES)
-#endif
                     TimerFlashTimer = 0;
             }
 
@@ -1208,13 +1199,7 @@ void CHud::DrawMissionTimers()
 
                 if (CounterFlashTimer[i] != 0)
                 {
-#if defined(GTA_FIXES)
-                    // as the timer's flash above (#4956)
-                    if (CTimer::GetTimeInMilliseconds() / FLASH_FRAME_MS != CTimer::GetPreviousTimeInMilliseconds() / FLASH_FRAME_MS &&
-                        ++CounterFlashTimer[i] > HUD_COUNTER_FLASH_FRAMES)
-#else
                     if (++CounterFlashTimer[i] > HUD_COUNTER_FLASH_FRAMES)
-#endif
                         CounterFlashTimer[i] = 0;
                 }
 
@@ -1376,15 +1361,8 @@ void CHud::DrawHelpText()
 
         if (statid == 0)
         {
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): a help box isn't hidden while a Mission Passed text shows. PC skipped
-            // drawing it while row BIG_MESSAGE_COMPLETE (Mission Passed/Failed) had a text, though the two don't overlap
-            // (the help box sits top left), so a help box printed with a Mission Passed ran out its time unseen
-            if (!m_BigMessage[BIG_MESSAGE_5][0] && !CGarages::MessageIDString[0])
-#else
             if (!m_BigMessage[BIG_MESSAGE_COMPLETE][0] && !m_BigMessage[BIG_MESSAGE_5][0] &&
                 !CGarages::MessageIDString[0])
-#endif
             {
                 CFont::SetOrientation(FO_LEFT);
                 CFont::SetJustify(false);
@@ -1650,13 +1628,7 @@ void CHud::DrawSuccessFailedMessage()
             CFont::SetDropColor(CRGBA(0, 0, 0, BigMessageAlpha[BIG_MESSAGE_COMPLETE]));
             CFont::SetColor(HudColour.GetRGB(HUD_COLOUR_YELLOW, BigMessageAlpha[BIG_MESSAGE_COMPLETE]));
 
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the Mission Passed text stays on screen as long at every
-            // resolution, as the mission title does (DrawMissionTitle)
-            if (DEFAULT_HUD_WIDTH - HUD_BIG_MESSAGE_END_MARGIN > BigMessageX[BIG_MESSAGE_COMPLETE])
-#else
             if (RsGlobal.screenWidth - HUD_BIG_MESSAGE_END_MARGIN > BigMessageX[BIG_MESSAGE_COMPLETE])
-#endif
             {
                 BigMessageX[BIG_MESSAGE_COMPLETE] += CTimer::GetTimeElapsedInMilliseconds() * HUD_BIG_MESSAGE_SPEED;
                 BigMessageAlpha[BIG_MESSAGE_COMPLETE] += CTimer::GetTimeElapsedInMilliseconds() * HUD_COMPLETE_FADE_RATE;
@@ -1890,19 +1862,9 @@ void CHud::DrawOddJobMessage(Bool8 bBeforeFade)
             case 1:
                 if (OddJob2XOffset > 2.0f)
                 {
-#if defined(GTA_FIXES)
-                    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The message
-                    // slid in by a sixth of the way (at most 40) and out by 30 a frame, with no time step, so it slid in
-                    // in 1.2 s at 25 fps, 0.21 s at 140 and 0.1 s at 300. Here the same per time step
-                    float MoveAmount =
-                        OddJob2XOffset * (1.0f - CMaths::Pow(HUD_ODDJOB_SLIDE_IN_KEEP_PER_TIME_STEP, CTimer::GetTimeStep()));
-                    if (MoveAmount > HUD_ODDJOB_SLIDE_IN_STEP_PER_TIME_STEP * CTimer::GetTimeStep())
-                        MoveAmount = HUD_ODDJOB_SLIDE_IN_STEP_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
                     float MoveAmount = OddJob2XOffset / 6.0f;
                     if (MoveAmount > HUD_ODDJOB_SLIDE_IN_STEP)
                         MoveAmount = HUD_ODDJOB_SLIDE_IN_STEP;
-#endif
                     OddJob2XOffset -= MoveAmount;
                 }
                 else
@@ -1919,17 +1881,9 @@ void CHud::DrawOddJobMessage(Bool8 bBeforeFade)
                 break;
             case 3:
             {
-#if defined(GTA_FIXES)
-                // as the slide in (#4956)
-                float MoveAmount =
-                    OddJob2XOffset * (1.0f - CMaths::Pow(HUD_ODDJOB_SLIDE_OUT_KEEP_PER_TIME_STEP, CTimer::GetTimeStep()));
-                if (MoveAmount < HUD_ODDJOB_SLIDE_OUT_STEP_PER_TIME_STEP * CTimer::GetTimeStep())
-                    MoveAmount = HUD_ODDJOB_SLIDE_OUT_STEP_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
                 float MoveAmount = OddJob2XOffset / 5.0f;
                 if (MoveAmount < HUD_ODDJOB_SLIDE_OUT_STEP)
                     MoveAmount = HUD_ODDJOB_SLIDE_OUT_STEP;
-#endif
                 OddJob2XOffset -= MoveAmount;
 
                 if (OddJob2XOffset < -HUD_ODDJOB_SLIDE_OFFSET)
@@ -1986,15 +1940,7 @@ void CHud::DrawMissionTitle()
 
             CFont::SetScale(HUD_MULT_X, SCALE_HUD_Y(HUD_TITLE_SCALE_Y));
 
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): the mission title stays on screen as long at every resolution.
-            // BigMessageX is what's left of a cut slide-in: the text is no longer drawn at it, but the message waits
-            // for it to cross the screen before its show time starts, and PC's screen was RsGlobal's, so the wider
-            // the screen the longer the wait (at 1920 wide, 4.3 s more than at 640). Here it crosses the 640-wide one
-            if (DEFAULT_HUD_WIDTH - HUD_BIG_MESSAGE_END_MARGIN > BigMessageX[BIG_MESSAGE_TITLE])
-#else
             if (RsGlobal.screenWidth - HUD_BIG_MESSAGE_END_MARGIN > BigMessageX[BIG_MESSAGE_TITLE])
-#endif
             {
                 BigMessageX[BIG_MESSAGE_TITLE] += HUD_BIG_MESSAGE_SPEED * CTimer::GetTimeElapsedInMilliseconds();
                 BigMessageAlpha[BIG_MESSAGE_TITLE] = 255.0f;
@@ -2370,15 +2316,7 @@ void CHud::DrawCrossHairs()
     if (bOrig1stPersonMode || bExtraCrossHairMode || CTheScripts::bDrawCrossHair != SCRIPT_CROSSHAIR_OFF)
     {
         RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the crosshairs leave the depth writes as Render2dStuff set them (off).
-        // PC turned them off here and back on at the end, so the HUD drawn after a crosshair had them on, and with
-        // writes on and the test off RenderWare's D3D9 driver turns the depth buffer on (D3DRS_ZENABLE, compare
-        // ALWAYS): the weapon icon, a sprite at the depth of a point 1 unit away, is then clipped once the near clip
-        // is past 1 (the jet pack's 2, an aircraft's up to 5), so it vanished while aiming there
-#else
         RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-#endif
 
         if (bExtraCrossHairMode && (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_AIMWEAPON ||
                                     TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_AIMWEAPON_FROMCAR ||
@@ -2470,18 +2408,8 @@ void CHud::DrawCrossHairs()
                     fOffsetx = fOffsety = 0.0f;
                 }
 
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent; by Wesser): the script's camera crosshair (a gang member's
-                // photo, SET_PHOTO_CAMERA_EFFECT) takes its scope from the camera's info. PC takes the player's weapon's,
-                // so with the sniper rifle out the camera's frame was drawn with the sniper scope's texture
-                CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(
-                    CTheScripts::bDrawCrossHair == SCRIPT_CROSSHAIR_CAMERA ? WEAPONTYPE_CAMERA
-                                                                           : pPlayerPed->GetWeapon()->GetWeaponType(),
-                    WEAPONSKILL_STD);
-#else
                 CWeaponInfo *pWeaponInfo =
                     CWeaponInfo::GetWeaponInfo(pPlayerPed->GetWeapon()->GetWeaponType(), WEAPONSKILL_STD);
-#endif
 
                 if (pWeaponInfo->m_modelId > 0)
                 {
@@ -2529,17 +2457,13 @@ void CHud::DrawCrossHairs()
                                             fSizex * 0.5f, fSizey * 0.5f, 255, 255, 255, 255, 0.01f, 255, true,
                                             true);
 
-#if !defined(GTA_FIXES) // GTA_FIXES: the depth writes stay off (the fix at the top of this block)
                 RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-#endif
             }
         }
 
         RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-#if !defined(GTA_FIXES) // GTA_FIXES: the depth writes stay off (the fix at the top of this block)
         RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-#endif
     }
 }
 

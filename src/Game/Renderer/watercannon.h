@@ -17,11 +17,6 @@
 #define WATERCANNON_EXTINGUISH_RADIUS 2.0f  // real name unknown
 #define WATERCANNON_EXTINGUISH_STRENGTH 0.5f  // real name unknown
 #define WATERCANNON_PUSH_FRAME_MASK 3  // real name unknown
-#if defined(GTA_FIXES)
-// a new drop slot of the jet every PC frame at its 25 fps, 40 ms of the game clock (#4956,
-// CWaterCannon::Update_OncePerFrame)
-#define WATERCANNON_DROP_INTERVAL_MS 40
-#endif
 // Render joins two drops only when they're closer than this (squared). Real name unknown
 #define WATERCANNON_MAX_SEGMENT_LENGTH_SQR 25.0f  // real name unknown
 // PushPeds hits a ped this near a drop (squared). Real name unknown

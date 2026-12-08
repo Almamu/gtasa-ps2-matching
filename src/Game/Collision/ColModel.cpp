@@ -271,12 +271,7 @@ void CCollisionData::CalculateTrianglePlanes()
 {
     // room for the link pointer after the planes (SetLinkPtr)
     m_pTrianglePlaneArray = (CColTrianglePlane *)CMemoryMgr::Malloc(
-#if !defined(GTA_PORT)
         m_nNoOfTriangles * sizeof(CColTrianglePlane) + sizeof(CColTrianglePlane), 0);
-#else
-        // the ports' (#4421): room for an 8-byte link pointer at an 8-byte boundary too
-        m_nNoOfTriangles * sizeof(CColTrianglePlane) + sizeof(CColTrianglePlane) + sizeof(void *), 0);
-#endif
 
     for (int32 i = 0; i < m_nNoOfTriangles; i++)
         m_pTrianglePlaneArray[i].Set(m_pTriCompressedVectorArray, m_pTriangleArray[i]);
@@ -307,24 +302,14 @@ void CCollisionData::RemoveTrianglePlanes()
 void CCollisionData::SetLinkPtr(CLink<CCollisionData *> *pLink)
 {
     u_native ptr = (u_native)&m_pTrianglePlaneArray[m_nNoOfTriangles];
-#if !defined(GTA_PORT)
     ptr = (ptr + 3) & ~3;  // #4452: rounded up to 4 bytes
-#else
-    // the ports' (#4421): aligned to a pointer's size, as Android's arm64 build has it
-    ptr = (ptr + sizeof(void *) - 1) & ~(u_native)(sizeof(void *) - 1);
-#endif
     *(CLink<CCollisionData *> **)ptr = pLink;
 }
 
 CLink<CCollisionData *> *CCollisionData::GetLinkPtr()
 {
     u_native ptr = (u_native)&m_pTrianglePlaneArray[m_nNoOfTriangles];
-#if !defined(GTA_PORT)
     ptr = (ptr + 3) & ~3;
-#else
-    // the ports' (#4421): aligned to a pointer's size, as Android's arm64 build has it
-    ptr = (ptr + sizeof(void *) - 1) & ~(u_native)(sizeof(void *) - 1);
-#endif
     return *(CLink<CCollisionData *> **)ptr;
 }
 
@@ -402,18 +387,6 @@ void CColModel::AllocateData(int32 numSpheres, int32 numBoxes, int32 numLines, i
     size += sizeof(CColTriangle) * numTriangles;
 
     m_pColData = (CCollisionData *)CMemoryMgr::Malloc(size, 0);
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): the data is CMemoryMgr::Malloc's, not CCollisionData's constructor's, and PC
-    // sets every field below but the flags and the shadow triangles, which keep whatever the heap had. The temporary
-    // models made here (CTempColModels' peds' and the detached car parts': doors, bumpers, panels, bonnets) could then
-    // have colmodel sections or shadow triangles they haven't, and the collision and stencil shadow code read sections
-    // or triangles from garbage pointers (the crash on car explosions). Cleared as the constructor clears them
-    m_pColData->m_flags = 0;
-    m_pColData->m_nNoOfShadTriangles = 0;
-    m_pColData->m_nNoOfShadTriangleVerts = 0;
-    m_pColData->m_pTriCompressedShadVectorArray = NULL;
-    m_pColData->m_pShadTriangleArray = NULL;
-#endif
     m_pColData->m_nNoOfSpheres = numSpheres;
     m_pColData->m_nNoOfLines = numLines;
     m_pColData->m_nNoOfBoxes = numBoxes;

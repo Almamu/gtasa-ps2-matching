@@ -229,11 +229,6 @@ enum
 #define STATS_SCROLL_SPEED_FAST 20.0f  // real name unknown
 #define STATS_SCROLL_STEP 100.0f  // real name unknown
 #define STATS_SCROLL_TIME 40  // real name unknown
-#if defined(GTA_FIXES)
-// the stats' scroll takes a step once a frame that starts a new STATS_SCROLL_FRAME_MS of the pause-mode clock (#4956):
-// every other frame at PC's 25 fps, where a step waits for more than STATS_SCROLL_TIME
-#define STATS_SCROLL_FRAME_MS 80
-#endif
 #define STATS_SCROLL_START (-120.0f)  // real name unknown
 // the stats' lines, centred on STATS_X STATS_LINE_SPACING apart, wrap round between STATS_TOP and the screen's bottom
 // with STATS_GAP_LINES lines' gap; they are drawn above STATS_BOTTOM, fading in from STATS_FADE_IN_START to
@@ -300,19 +295,7 @@ enum
 #define MAP_SCROLL_SPEED_KEYS 2  // real name unknown
 #define MAP_SCROLL_SPEED_MOUSE 50  // real name unknown
 #define MAP_PRESS_TIME 20  // real name unknown
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The map's zoom and scroll take a
-// step in a frame more than MAP_PRESS_TIME ms after the last one, so at 25 fps every frame, at 60 every other frame and
-// at 300 one frame in 6 or 7: a held key zoomed and scrolled 25 steps a second at 25 fps and 47 at 140, and a mouse
-// wheel's notch, which lasts one frame, was lost in the frames between (half of them at 60 fps, three in four at 300,
-// all of them uncapped). Here a step is taken once a frame that starts a new MAP_PRESS_FRAME_MS of the pause-mode
-// clock, one of PC's 25 fps frames, so at 25 fps nothing changes, and a wheel's notch zooms in its frame whether a step
-// is due or not
-#define MAP_PRESS_FRAME_MS 40
-#define MAP_PRESS_DUE(last) (GETTIMEINMILLISECONDS() / MAP_PRESS_FRAME_MS != (last) / MAP_PRESS_FRAME_MS)
-#else
 #define MAP_PRESS_DUE(last) (GETTIMEINMILLISECONDS() - (last) > MAP_PRESS_TIME)
-#endif
 #define MAP_DPAD_SCALE 0.6f  // real name unknown
 #define MAP_MOUSE_DRAG_STEP 14.0f  // real name unknown
 
@@ -327,11 +310,6 @@ enum
 
 // the anti-aliasing setting's highest level (m_PrefsAntiAliasingDisp, 1 for none), if the card has that many
 #define ANTIALIASING_MAX_LEVEL 4  // real name unknown
-#if defined(GTA_PORT)
-// the port's FXAA in the Antialiasing setting (Frontend_PC.cpp, docs/linux-port.md#antialiasing): above every sample
-// count, never in gta_sa.set; render_null.cpp takes it as no multisampling with FXAA
-#define ANTIALIASING_FXAA_LEVEL 256
-#endif
 
 // the mission packs (MPACK//MPACK<n>//MPACK.DAT, n below this), MissionPack's size
 #define NUM_MISSION_PACKS 25  // real name unknown
@@ -374,11 +352,6 @@ enum
 #define HELPER_FADE_START 300  // real name unknown
 #define HELPER_FADE_STEP 2  // real name unknown
 #define HELPER_FADE_TIME 10  // real name unknown
-#if defined(GTA_FIXES)
-// the helper text's fade takes a step once a frame that starts a new HELPER_FADE_FRAME_MS of the pause-mode clock
-// (#4956): every frame at PC's 25 fps, whose frames are longer than HELPER_FADE_TIME
-#define HELPER_FADE_FRAME_MS 40
-#endif
 
 // the frontend TXDs' sizes, for which LoadAllTextures and SwapTexturesRound make room in the streaming memory
 #define FRONTEND1_TXD_SIZE 0x21000  // real name unknown

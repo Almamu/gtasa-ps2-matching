@@ -157,21 +157,9 @@ void CBirds::Update()
     Int32 Type, Bird;
 
     // a new flock at most once every 512 frames, outside interiors and between 6:00 and 22:00
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC tries a new flock once
-    // every 512 frames, so the faster the frame rate, the more often: every 20.5 s at 25 fps, 8.5 at 60, 3.7 at 140
-    // and 1.7 at 300, and the sky filled up (over 600 s at 12:00: 22 flocks and 1.5 birds in the sky on average at
-    // 25 fps, 95 and 3.5 at 140, 169 and 5.0 at 300). Here it's tried on a frame that starts a new
-    // BIRDS_CREATION_INTERVAL_MS (512 of PC's 25 fps frames, 20480 ms) of the game clock, as often as at 25 fps
-    if (CGame::currArea == AREA_MAIN_MAP && NumberOfBirds < MAX_NUM_BIRDS &&
-        CClock::ms_nGameClockHours < BIRDS_CREATION_END_HOUR && CClock::ms_nGameClockHours > BIRDS_CREATION_START_HOUR &&
-        CTimer::GetTimeInMilliseconds() / BIRDS_CREATION_INTERVAL_MS !=
-            CTimer::GetPreviousTimeInMilliseconds() / BIRDS_CREATION_INTERVAL_MS)
-#else
     if (CGame::currArea == AREA_MAIN_MAP && NumberOfBirds < MAX_NUM_BIRDS &&
         CClock::ms_nGameClockHours < BIRDS_CREATION_END_HOUR && CClock::ms_nGameClockHours > BIRDS_CREATION_START_HOUR &&
         (CTimer::m_FrameCounter & BIRDS_CREATION_FRAME_MASK) == 6)
-#endif
     {
         Int32 NumBirdsToBeCreated, Random, Random2;
         float Range, HeightOffset, Angle;

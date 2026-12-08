@@ -228,15 +228,6 @@ void CAudioEngine::Restart()
 
 void CAudioEngine::Shutdown()
 {
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4910): WinMain shuts the audio down at every exit, but it's initialised only at
-    // GS_INIT_ONCE (CGame::InitialiseCoreDataAfterRW), after the logo and intro movies. A window closed during the
-    // movies gets here with nothing initialised, and the frontend events below read m_pAudioEventVolumes, still NULL
-    // (PC's 507d2e calls AddAudioEvent, which faults at 4dd5a3). With no event volumes Initialise never got that far,
-    // and there's nothing to shut down
-    if (!CAEAudioEntity::m_pAudioEventVolumes)
-        return;
-#endif
     if (IsRadioOn())
         AERadioTrackManager.StopRadio(NULL, true);
     else if (IsAmbienceTrackActive())

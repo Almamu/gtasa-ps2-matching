@@ -253,10 +253,6 @@ int32 FxEmitterBP_c::Update(float deltaTime)
     return numParticles;
 }
 
-#if defined(GTA_FIXES)
-// a particle's smoke trail, a 25 fps frame (#4956): PC's one smoke particle each frame it's drawn
-#define FX_TRAIL_SMOKE_PER_FRAME 1
-#endif
 
 // pos and the vecPos local are what gives this frame. The new raster is stored ahead of RenderBegin's call, as the
 // original has it (Android stores it after).
@@ -339,13 +335,7 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
         m_fxInfoMan.ProcessRenderInfo(prtPtr->m_fxSysPtr->m_currTime, prtPtr->m_currLife / prtPtr->m_life, 0.0f,
                                       prtPtr->m_fxSysPtr->m_bpPtr->m_length, false, &renderInfo);
 
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956): a particle with a smoke trail (an explosion's debris)
-        // leaves one smoke particle each frame it's drawn in PC, as often as at 25 fps here (fx.h)
-        if (renderInfo.smokeType > -1 && FxParticlesThisFrame(FX_TRAIL_SMOKE_PER_FRAME, prtPtr) > 0)
-#else
         if (renderInfo.smokeType > -1)
-#endif
         {
             float bright = CGeneral::GetRandomNumberInRange(-renderInfo.smokeBright, renderInfo.smokeBright) / 255.0f;
 

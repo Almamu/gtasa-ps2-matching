@@ -7,11 +7,7 @@
 #include "baimage.h"
 #include "baraster.h"
 #include "batextur.h"
-#ifdef PLATFORM_LINUX /* the Linux port's device (port/linux/stubs), for _rwDeviceGetHandle */
-RwDevice *_rwDeviceGetHandle(void);
-#else
 #include "../driver/d3d9/d3d9device.h"
-#endif
 #include "plcore/baerr.h"
 #include "plcore/bafsys.h"
 #include "plcore/bamatrix.h"

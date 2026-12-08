@@ -46,15 +46,7 @@
 #include <string.h>
 #include "../Core/ModelIds.h"
 
-#if defined(GTA_FIXES)
-// Fix from SilentPatch (MIT, by Silent): the weapon cheats give the knife, the chainsaw, the katana and the parachute 1
-// round, as they give the knuckles and the bat. PC gives them 0, and a weapon slot with no ammo counts as empty to
-// CPickup::Update (unless its group shares ammo), so walking into another melee weapon's pickup swapped the cheat's
-// weapon for it without asking
-#define CHEAT_MELEE_AMMO 1
-#else
 #define CHEAT_MELEE_AMMO 0
-#endif
 
 // Android's definitions (its cheat.cpp:52-55), in its order, for the original's .bss (969110-969194). Under the
 // precompiled header the plain ones come out last touched first: m_CheatString (969110), then m_aCheatsActive (969130),

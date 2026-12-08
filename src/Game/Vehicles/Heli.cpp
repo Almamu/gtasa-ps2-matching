@@ -515,13 +515,6 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
     }
 }
 
-#if defined(GTA_FIXES)
-// a heli's rotor spin-up a time step (#4956): HELI_ROTOR_SPIN_UP (0.001) a frame at PC's 25 fps, a frame being 2.0 of
-// time step
-#define HELI_ROTOR_SPIN_UP_PER_TIME_STEP 0.0005f
-// an RC heli's (the RC Raider's and the RC Goblin's): HELI_RC_ROTOR_SPIN_UP (0.003) a 25 fps frame
-#define HELI_RC_ROTOR_SPIN_UP_PER_TIME_STEP 0.0015f
-#endif
 
 // The throttle test is against the double 0.0 (`fcomp qword`), as the original's is
 void CHeli::ProcessFlyingCarStuff()
@@ -533,26 +526,9 @@ void CHeli::ProcessFlyingCarStuff()
         if (m_aWheelAngularVelocity[1] < HELI_ROTOR_MAX_SPEED && !m_nPhysicalFlags.bIsInWater)
         {
             if (GetModelIndex() == MODEL_RCRAIDER || GetModelIndex() == MODEL_RCGOBLIN)
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES), the full-size helis' fix below for the RC
-                // helis: PC spins their rotor up by HELI_RC_ROTOR_SPIN_UP a frame, so one could fly 50 frames after it
-                // was handed over: 2 s at 25 fps, 0.36 s at 140 and at once uncapped. Here it's per time step, PC's
-                // 0.003 a 25 fps frame of 2.0 of time step, so at 25 fps nothing changes
-                m_aWheelAngularVelocity[1] += HELI_RC_ROTOR_SPIN_UP_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
                 m_aWheelAngularVelocity[1] += HELI_RC_ROTOR_SPIN_UP;
-#endif
             else
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC spins the
-                // rotor up by HELI_ROTOR_SPIN_UP a frame (and down, below, by HELI_ROTOR_SPIN_DOWN a time step), and a
-                // heli flies only once its rotor passes HELI_ROTOR_FLYING_SPEED, so the wait before it lifts off was
-                // 150 frames: 6 s at 25 fps, 5 at 30, 1.1 at 140, 0.5 at 300 and none uncapped. Here the spin-up is per
-                // time step, PC's 0.001 a 25 fps frame of 2.0 of time step, so at 25 fps nothing changes
-                m_aWheelAngularVelocity[1] += HELI_ROTOR_SPIN_UP_PER_TIME_STEP * CTimer::GetTimeStep();
-#else
                 m_aWheelAngularVelocity[1] += HELI_ROTOR_SPIN_UP;
-#endif
         }
 
         if (m_aWheelAngularVelocity[1] > HELI_ROTOR_FLYING_SPEED)
@@ -1335,16 +1311,6 @@ bool CHeli::SendDownSwat()
     if (m_nPhysicalFlags.bIsInWater || !CStreaming::HasModelLoaded(MODEL_SWAT))
         return false;
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). CHeli::ProcessControl calls
-    // this every frame, and the 1 in 128 chance below was drawn each time, so a police heli hovering near CJ sent its
-    // four SWAT men down the ropes far faster at high frame rates: a man every 5.1 s on average at 25 fps, 0.9 s at 140
-    // and 0.4 s at 300 (all four down in 1-4 s at 140 fps, 0.4 s uncapped). Here the chance is drawn once every 40 ms of
-    // the game clock, PC's frame at its 25 fps
-    if (CTimer::GetTimeInMilliseconds() / HELI_SWAT_FRAME_MS ==
-        CTimer::GetPreviousTimeInMilliseconds() / HELI_SWAT_FRAME_MS)
-        return false;
-#endif
 
     if (CGeneral::GetRandomNumber() & 127)
         return false;
@@ -1469,11 +1435,6 @@ void CHeli::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
         SetDoorDamage(REAR_LEFT_DOOR, false);
         SetDoorDamage(REAR_RIGHT_DOOR, false);
 
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): the wheel that comes off is the one the damage manager dropped, not
-        // always the front left one (CAutomobile::HideDestroyedWheels)
-        HideDestroyedWheels(true);
-#else
         SpawnFlyingComponent(CAR_WHEEL_LF, CG_WHEEL);
 
         RpAtomic *pCurrentAtomic = NULL;
@@ -1482,7 +1443,6 @@ void CHeli::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
         RwFrameForAllObjects(m_aCarNodes[CAR_WHEEL_LF], GetCurrentAtomicObjectCB, ppAtomicData);
         if (pCurrentAtomic)
             RpAtomicSetFlags(pCurrentAtomic, 0);
-#endif
     }
 
     m_nHealth = 0.0f;

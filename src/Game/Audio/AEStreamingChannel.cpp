@@ -3,9 +3,6 @@
 #include "AEAudioUtility.h"
 #include "AESmoothFadeThread.h"
 #include <string.h>
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 
 // The numbers left bare in this file (#4452): the wave format's (48000 Hz, 16-bit stereo, 4 bytes a frame, 192000
 // bytes a second), the silence buffer's 0x8000 bytes, the 0x10001 that keeps both channels' samples off zero, the
@@ -392,12 +389,7 @@ unsigned long CAEStreamingChannel::FillBuffer(void *pBuf, unsigned long dwSize)
             while (read < dwSize)
             {
                 m_pCurrentStream->SetCursor(1);
-#if !defined(GTA_PORT)
                 read += m_pCurrentStream->FillBuffer((void *)((unsigned long)pBuf + read), dwSize - read);
-#else
-                // the ports' (#4835): the address in a pointer-sized integer (Windows' 64-bit unsigned long is 32 bits)
-                read += m_pCurrentStream->FillBuffer((void *)((uintptr_t)pBuf + read), dwSize - read);
-#endif
             }
         }
         else if (m_pNextStream)
@@ -408,21 +400,11 @@ unsigned long CAEStreamingChannel::FillBuffer(void *pBuf, unsigned long dwSize)
                     delete m_pCurrentStream;
                 m_pCurrentStream = m_pNextStream;
                 m_pNextStream = NULL;
-#if !defined(GTA_PORT)
                 read += m_pCurrentStream->FillBuffer((void *)((unsigned long)pBuf + read), dwSize - read);
-#else
-                // the ports' (#4835): the address in a pointer-sized integer (Windows' 64-bit unsigned long is 32 bits)
-                read += m_pCurrentStream->FillBuffer((void *)((uintptr_t)pBuf + read), dwSize - read);
-#endif
             }
             else
             {
-#if !defined(GTA_PORT)
                 memset((void *)((unsigned long)pBuf + read), 0, dwSize - read);
-#else
-                // the ports' (#4835): the address in a pointer-sized integer (Windows' 64-bit unsigned long is 32 bits)
-                memset((void *)((uintptr_t)pBuf + read), 0, dwSize - read);
-#endif
                 read = dwSize;
                 m_bSilenced = true;
             }
@@ -599,18 +581,7 @@ void CAEStreamingChannel::Service()
             CAEStreamingDecoder *tempStream = m_pNextStream;
             m_pNextStream = NULL;
             m_trackStatus = STREAM_STATUS_PAUSED;
-#if defined(GTA_FIXES)
-            // A fix of PC's own bug (#4696): PC's (4f2550) calls Stop(false) here, which asks the smooth fade thread
-            // to fade the buffer out over 35 ms and stop it at the end. The Play below doesn't cancel that fade (it
-            // only does for STREAM_STATUS_STOPPING, and the status is PAUSED), so the fade stops the buffer after it
-            // has started the next track: a track at another sample rate from the one before goes silent, and the
-            // stream stays on it. The buffer only holds the silence FillBuffer wrote (m_bSilenced), so it is stopped
-            // at once, with any fade on it cancelled, as Play and SetReady stop a stopping buffer
-            AESmoothFadeThread.CancelFade(m_pDirectSoundBuffer);
-            m_pDirectSoundBuffer->Stop();
-#else
             Stop(false);
-#endif
             PrepareStream(tempStream, 0, false);
             Play(0, 0, 1.0f);
             return;

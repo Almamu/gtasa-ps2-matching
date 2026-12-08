@@ -2694,11 +2694,6 @@ void CEventHandler::ComputeDeadPedResponse(CEvent *pEvent, CTask *pTaskActive, C
 // the min-avoid branch out after the shake-fist block. The test is `> 0` round the rest (`test ah, 41h; jne`), as
 // `<= 0` gives `jnp`. VC10 is 4 bytes off Steam's 4ca0b0 (certain), in bCanPedSeeCar's dot product, where Steam loads
 // the forward vector's x before the difference's as it does for y and z.
-#if defined(GTA_FIXES)
-// the step the chances of reacting to a car a ped can't see and to the player's horn are drawn in (#4956): PC's 25 fps
-// frame, 40 ms
-#define VEHICLE_COLLISION_RESPONSE_ROLL_MS 40
-#endif
 void CEventHandler::ComputeVehiclePotentialCollisionResponse(CEvent *pEvent, CTask *pTaskActive,
                                                              CTask *pTaskActiveSimplest)
 {
@@ -2830,20 +2825,7 @@ void CEventHandler::ComputeVehiclePotentialCollisionResponse(CEvent *pEvent, CTa
             }
             else
             {
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The car adds this
-                // event every frame, and a ped that can't see it gets out of the way with a 1 in 10 chance (1 in 20
-                // for a slower car), drawn again every frame: in the last second before a car at 80 km/h hit them, 9%
-                // of peds standing with their back to it never moved at 25 fps and none at 60 or above, and 84% were
-                // hit at 25 fps, 55% at 140. Here the chance is drawn once every 40 ms of the game clock, PC's frame
-                // at its 25 fps: on the other frames the ped doesn't react
-                if ((randNum > fNoAvoidChance ||
-                     CTimer::GetTimeInMilliseconds() / VEHICLE_COLLISION_RESPONSE_ROLL_MS ==
-                         CTimer::GetPreviousTimeInMilliseconds() / VEHICLE_COLLISION_RESPONSE_ROLL_MS) &&
-                    pVehicle->m_cHorn <= 0)
-#else
                 if (randNum > fNoAvoidChance && pVehicle->m_cHorn <= 0)
-#endif
                 {
                     m_pTaskEventResponse = NULL;
                 }
@@ -2861,19 +2843,8 @@ void CEventHandler::ComputeVehiclePotentialCollisionResponse(CEvent *pEvent, CTa
     else if (pVehicle->GetStatus() == STATUS_PLAYER && m_pPed->GetCharCreatedBy() == RANDOM_CHAR)
     {
         CEvent *pExistingEvent = m_pPed->GetPedIntelligence()->GetCurrentEvent();
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). While the player sounds
-        // the horn within 7 m, a ped draws a 1 in 10 chance of turning to shake a fist or fleeing every frame: a 0.1 s
-        // tap got a reaction from 21% of peds at 25 fps, 75% at 140 and all of them uncapped. Here the chance is drawn
-        // once every 40 ms of the game clock, PC's frame at its 25 fps
-        if (pVehicle->m_cHorn > 0 &&
-            CTimer::GetTimeInMilliseconds() / VEHICLE_COLLISION_RESPONSE_ROLL_MS !=
-                CTimer::GetPreviousTimeInMilliseconds() / VEHICLE_COLLISION_RESPONSE_ROLL_MS &&
-            (pExistingEvent == NULL || pExistingEvent->GetEventType() != CEventTypes::EVENT_POTENTIAL_GET_RUN_OVER))
-#else
         if (pVehicle->m_cHorn > 0 &&
             (pExistingEvent == NULL || pExistingEvent->GetEventType() != CEventTypes::EVENT_POTENTIAL_GET_RUN_OVER))
-#endif
         {
             int r = CGeneral::GetRandomNumberInRange(0, 1000);
             if (r < 25 && m_pPed->GetPedType() != PEDTYPE_COP)
@@ -3143,17 +3114,9 @@ void CEventHandler::ComputePedToFleeResponse(CEvent *pEvent, CTask *pTaskActive,
     if (pPedToFlee)
     {
         m_pPed->Say(CONTEXT_GLOBAL_CRIMINAL_PLEAD, 0, 1.0f, false, false, false);
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent; contributed to it by iFarbod): the criminal flees without screaming, so
-        // his plea above is heard. PC's flee screamed (bScream true), and the scream took the ped's speech instead
-        m_pTaskEventResponse = new CTaskComplexSmartFleeEntity(
-            pPedToFlee, false, 100.0f, -1, CTaskComplexSmartFleeEntity::ms_iEntityPosCheckPeriod,
-            CTaskComplexSmartFleeEntity::ms_fEntityPosChangeThreshold);
-#else
         m_pTaskEventResponse = new CTaskComplexSmartFleeEntity(
             pPedToFlee, true, 100.0f, -1, CTaskComplexSmartFleeEntity::ms_iEntityPosCheckPeriod,
             CTaskComplexSmartFleeEntity::ms_fEntityPosChangeThreshold);
-#endif
     }
 }
 

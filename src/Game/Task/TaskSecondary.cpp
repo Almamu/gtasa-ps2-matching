@@ -34,9 +34,6 @@
 // (TaskSecondary.cpp:708-717), the same values in the same order. DUCK_MIN_MOVE_SPEED is defined at its own line
 // (1979), by SetMoveAnim, as the original's .rdata has it after CTaskSimpleDuck::ms_nLengthOfDuck (870a8c, 870a90).
 static const float DEFAULT_PICKUP_SLIDE_SPEED = 0.1f;
-#if defined(GTA_FIXES)
-#define PICKUP_SLIDE_TIME_STEP 2.0f  // PC's 25 fps frame in time steps (#4956)
-#endif
 static const float DEFAULT_PUTDOWN_TIME = 0.6f;
 static const float DEFAULT_PUTDOWN_TIME_05 = 11.0f / 30.0f;
 static const float DEFAULT_PUTDOWN_TIME_105 = 13.0f / 30.0f;
@@ -574,27 +571,10 @@ bool CTaskSimpleHoldEntity::ProcessPed(CPed *pPed)
             {
                 CVector vecTargetPos = m_pHoldEntity->GetMatrix() * *pTaskPickUp->GetTargetOffset();
                 vecTargetPos -= pPed->GetPosition();
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The extracted
-                // velocity is the distance the animation moves the ped this frame (CPed divides it by the time step
-                // into a speed), and PC adds the slide to it as a speed, the gap over the time step: so each frame CJ
-                // slides the gap times 0.1 over the time step, 5% at 25 fps, 60% at 300 fps, past the target from
-                // 500 fps, and above 1000 fps each frame's overshoot is bigger than the last, so that he's thrown off
-                // across the room ("Home Invasion": launched picking up a crate). Here the slide is 25 fps's 5% of the
-                // gap a frame (the gap over PICKUP_SLIDE_TIME_STEP) as this time step's share of a frame; at 25 fps
-                // nothing changes
-                const float fSlideShare = DEFAULT_PICKUP_SLIDE_SPEED / PICKUP_SLIDE_TIME_STEP *
-                                          (CTimer::GetTimeStep() / PICKUP_SLIDE_TIME_STEP);
-                float fDotProd = DotProduct(vecTargetPos, pPed->GetMatrix().GetRight());
-                pPed->m_extractedVelocity.x += fDotProd * fSlideShare;
-                fDotProd = DotProduct(vecTargetPos, pPed->GetMatrix().GetForward());
-                pPed->m_extractedVelocity.y += fDotProd * fSlideShare;
-#else
                 float fDotProd = DotProduct(vecTargetPos, pPed->GetMatrix().GetRight());
                 pPed->m_extractedVelocity.x += fDotProd / CTimer::GetTimeStep() * DEFAULT_PICKUP_SLIDE_SPEED;
                 fDotProd = DotProduct(vecTargetPos, pPed->GetMatrix().GetForward());
                 pPed->m_extractedVelocity.y += fDotProd / CTimer::GetTimeStep() * DEFAULT_PICKUP_SLIDE_SPEED;
-#endif
 
                 vecTargetPos = m_pHoldEntity->GetPosition() - pPed->GetPosition();
                 pPed->SetDesiredHeading(CMaths::ATan2(-vecTargetPos.x, vecTargetPos.y));

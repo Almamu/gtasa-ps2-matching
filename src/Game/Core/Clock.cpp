@@ -114,19 +114,8 @@ bool CClock::GetIsTimeInRange(uint8 nStartHour, uint8 nEndHour)
 
 void CClock::Update()
 {
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The time-lapse cheat
-    // (FASTWEATHER_CHEAT) moves the clock on a minute a frame, so a game day went by in 58 s at 25 fps, 10 s at 140
-    // and 5 s at 300. Here it moves on a minute for every 40 ms of the game clock the frame starts (PC's 25 fps
-    // frame), so at 25 fps nothing changes
-    if ((int32)(CTimer::GetTimeInMilliseconds() - ms_nLastClockTick) > (int32)ms_nMillisecondsPerGameMinute ||
-        (CCheat::IsCheatActive(CCheat::FASTWEATHER_CHEAT) &&
-         CTimer::GetTimeInMilliseconds() / CLOCK_TIME_LAPSE_FRAME_MS !=
-             CTimer::GetPreviousTimeInMilliseconds() / CLOCK_TIME_LAPSE_FRAME_MS))
-#else
     if ((int32)(CTimer::GetTimeInMilliseconds() - ms_nLastClockTick) > (int32)ms_nMillisecondsPerGameMinute ||
         CCheat::IsCheatActive(CCheat::FASTWEATHER_CHEAT))
-#endif
     {
         if (!CCheat::IsCheatActive(CCheat::MIDNIGHT_CHEAT) && !CCheat::IsCheatActive(CCheat::DUSK_CHEAT))
         {

@@ -3,9 +3,6 @@
 
 #include <stdarg.h>
 #include <string.h>
-#if defined(GTA_PORT)
-#include <stddef.h>
-#endif
 
 #include "../../plcore/baerr.h"
 
@@ -119,12 +116,7 @@ static RwBool ReallocAndFixupSuperBlock(RxPipeline *pipeline, RwUInt32 newSize)
     if (newBlock != NULL)
     {
         const RwUInt32 numNodes = pipeline->numNodes;
-#if !defined(GTA_PORT)
         RwInt32 diff;
-#else
-        /* the ports' (#4471): the old and new blocks may be more than 2 GB apart */
-        ptrdiff_t diff;
-#endif
 
         diff = (RwUInt8 *)newBlock - (RwUInt8 *)oldBlock;
 

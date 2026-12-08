@@ -16,9 +16,6 @@
 #include "../skeleton/skeleton.h"
 
 #include <string.h>
-#if defined(GTA_FIXES)
-#include <stdio.h>
-#endif
 
 // The numbers left bare in this file (#4452): the item and column subscripts go with their own parameters (Item4,
 // active5...), and the colours are CRGBA components (the menus' 225 grey, the windows' black at 190 alpha, full alpha),
@@ -46,35 +43,7 @@ uint8 CMenuSystem::CreateNewMenu(uint8 type, char *Header, float x, float y, flo
                                  bool8 input, bool8 border, uint8 orientation)
 {
     uint8 this_menu_id;
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#5338, GTA_FIXES: the wiki's Fixes page). PC gives a new menu the number of menus in use
-    // as its id, and nothing stops that number reaching MAX_NUM_MENUS. A menu its script never switches off stays in
-    // use until a load or a new game: the gyms' level menu does when CJ dies with it up (gymbike.scm, gymbench.scm,
-    // gymdumb.scm and gymtread.scm leave their menu loop on IS_CHAR_DEAD without DELETE_MENU). With two of those, or
-    // one under a shop's menu with the pause map's legend menu on top, the next menu took id 2 and wrote MenuNumber[2]
-    // and MenuInUse[2] past the arrays (on PC MenuInUse, CurrentMenuInUse and num_menus_in_use themselves). The first
-    // free slot instead, and with both in use no menu: MENU_NONE, decided before the new, which every function that
-    // takes an id leaves alone
-    for (this_menu_id = 0; this_menu_id < MAX_NUM_MENUS; this_menu_id++)
-    {
-        if (!MenuInUse[this_menu_id])
-            break;
-    }
-    if (this_menu_id == MAX_NUM_MENUS)
-    {
-        static int said;  // the first ten, as the pause map's legend menu asks again each frame
-        if (said < 10)
-        {
-            said++;
-            fprintf(stderr, "CMenuSystem::CreateNewMenu: menu %s not made: both menus are in use (a script left one "
-                            "up?); its id is MENU_NONE\n",
-                    Header ? Header : "(no header)");
-        }
-        return (uint8)MENU_NONE;
-    }
-#else
     this_menu_id = NumMenusInUse();
-#endif
     uint8 count;
 
     MenuNumber[this_menu_id] = new CSelectableMenu;
@@ -141,28 +110,14 @@ uint8 CMenuSystem::CreateNewMenu(uint8 type, char *Header, float x, float y, flo
 
 void CMenuSystem::SwitchOffMenu(uint8 id)
 {
-#if defined(GTA_FIXES)
-    if (id < MAX_NUM_MENUS && MenuInUse[id])  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-#else
     if (MenuInUse[id])
-#endif
     {
         delete MenuNumber[id];
         num_menus_in_use--;
         MenuInUse[id] = false;
 
         CurrentMenuInUse = 0;
-#if defined(GTA_FIXES)
-        // A fix of PC's own bug (#5338, GTA_FIXES: the wiki's Fixes page): with no menu left in use, PC's loop read
-        // MenuInUse[2], past the array, before it tested the bound. That read is undefined, so clang 22 and 23 (-O2,
-        // -O3) take CurrentMenuInUse as always below MAX_NUM_MENUS there: they drop the bound test and the reset to 0
-        // below, and scan the memory after the array for its first byte that isn't 0. CurrentMenuInUse came out as 15,
-        // the low byte of the deleted MenuNumber[0], and the next menu's first CHud::Draw took MenuNumber[15], past the
-        // array, as a menu (the x86-64 port's crash at the barber's). The bound first
-        while (CurrentMenuInUse < MAX_NUM_MENUS && !MenuInUse[CurrentMenuInUse])
-#else
         while (!MenuInUse[CurrentMenuInUse] && CurrentMenuInUse < MAX_NUM_MENUS)
-#endif
             CurrentMenuInUse++;
 
         if (CurrentMenuInUse == MAX_NUM_MENUS)
@@ -205,11 +160,7 @@ void CMenuSystem::Process(int8 menu_num)
 
 int8 CMenuSystem::CheckForAccept(uint8 id)
 {
-#if defined(GTA_FIXES)
-    if (id < MAX_NUM_MENUS && MenuInUse[id])  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-#else
     if (MenuInUse[id])
-#endif
         return MenuNumber[id]->CurrentOptionInUse;
 
     return MENU_NONE;
@@ -217,11 +168,7 @@ int8 CMenuSystem::CheckForAccept(uint8 id)
 
 int8 CMenuSystem::CheckForSelected(uint8 id)
 {
-#if defined(GTA_FIXES)
-    if (id < MAX_NUM_MENUS && MenuInUse[id])  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-#else
     if (MenuInUse[id])
-#endif
         return MenuNumber[id]->CurrentSelectedItem;
 
     return MENU_NONE;
@@ -251,11 +198,7 @@ void CMenuSystem::InputStandardMenu(uint8 id)
 
     if (CurrentMenuInUse >= MAX_NUM_MENUS)
         CurrentMenuInUse = 0;
-#if defined(GTA_FIXES)
-    while (CurrentMenuInUse < MAX_NUM_MENUS && !MenuInUse[CurrentMenuInUse])  // #5338: as SwitchOffMenu's
-#else
     while (!MenuInUse[CurrentMenuInUse] && CurrentMenuInUse < MAX_NUM_MENUS)
-#endif
         CurrentMenuInUse++;
 
     if (CPad::GetPad(0)->ButtonTriangleJustDown())
@@ -670,10 +613,6 @@ void CMenuSystem::ActivateItems(uint8 id, bool8 active1, bool8 active2, bool8 ac
 
 void CMenuSystem::ActivateOneItem(uint8 id, uint8 item, bool8 active)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     MenuNumber[id]->ItemActive[item] = active;
 
     while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
@@ -697,10 +636,6 @@ void CMenuSystem::ActivateOneItem(uint8 id, uint8 item, bool8 active)
 
 void CMenuSystem::HighlightOneItem(uint8 id, uint8 item, bool8 highlight)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     MenuNumber[id]->ItemHighlight[item] = highlight;
     MenuNumber[id]->ItemActive[item] = true;
 }
@@ -751,10 +686,6 @@ void CMenuSystem::InsertOneMenuItem(uint8 id, uint8 column, uint8 item, char *It
 void CMenuSystem::InsertOneMenuItemWithNumber(UInt8 MenuIndex, UInt8 ColumnIndex, UInt8 RowIndex, char *String,
                                               Int32 FirstNumber, Int32 SecondNumber)
 {
-#if defined(GTA_FIXES)
-    if (MenuIndex >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     if (String)
         strcpy(MenuNumber[MenuIndex]->Item[ColumnIndex][RowIndex], String);
     else
@@ -781,10 +712,6 @@ void CMenuSystem::InsertMenu(uint8 id, uint8 column, char *Header, char *Item1, 
                              char *Item5, char *Item6, char *Item7, char *Item8, char *Item9, char *Item10,
                              char *Item11, char *Item12)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     UInt8 row_loop;
 
     if (Header)
@@ -866,19 +793,11 @@ void CMenuSystem::InsertMenu(uint8 id, uint8 column, char *Header, char *Item1, 
 
 void CMenuSystem::SetColumnWidth(uint8 id, uint8 column, uint16 size)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     MenuNumber[id]->ColumnSize[column] = size;
 }
 
 void CMenuSystem::SetColumnOrientation(uint8 id, uint8 column, uint8 orientation)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     MenuNumber[id]->ItemOrientation[column] = orientation;
 }
 
@@ -889,10 +808,6 @@ void CMenuSystem::SetHeaderOrientation(uint8 id, uint8 column, uint8 orientation
 
 void CMenuSystem::SetActiveMenuItem(uint8 id, int8 item)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8)
-        return;
-#endif
     MenuNumber[id]->CurrentSelectedItem = item;
 }
 
@@ -950,9 +865,5 @@ void CMenuSystem::FillGridWithCarColours(uint8 id)
 
 uint8 CMenuSystem::GetCarColourFromGrid(uint8 id, uint8 col_id)
 {
-#if defined(GTA_FIXES)
-    if (id >= MAX_NUM_MENUS)  // #5338: MENU_NONE from CreateNewMenu (157 as a uint8), whose items are never accepted
-        return 0;
-#endif
     return MenuNumber[id]->CarColsNum[col_id];
 }

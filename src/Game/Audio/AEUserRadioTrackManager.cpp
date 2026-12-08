@@ -15,7 +15,6 @@
 // INITGUID. Uuid.lib's shguids.obj has the same GUIDs, which LINK would pull and put among the libraries' data
 #include "../FrontEnd/Frontend.h"
 // the Linux port has no shell links or Windows Media: its decoders are port/linux/audio/usertracks_ffmpeg.cpp's
-#ifndef PLATFORM_LINUX
 #include <initguid.h>
 #include <shlguid.h>
 #include <shlobj.h>
@@ -23,7 +22,6 @@
 // definitions) and drmexternals.h's g_wszWMDRM_* strings at 85f440, after its MAX_HORIZ_MOUSE_ACCEL, and the strings'
 // pointers start its .data (8cbab8)
 #include "../../../deps/wmfsdk9/sdk/include/wmsdk.h"
-#endif
 #include <stdio.h>
 #include <string.h>
 #include <vector>
@@ -121,13 +119,7 @@ bool CUserTracksStuff::readSaUtraxDat()
     CFileMgr::SetDirMyDocuments();
     s_native file = CFileMgr::OpenFile("sa-utrax.dat", "rb");
     CFileMgr::SetDir("");
-#if defined(GTA_PORT)
-    // the ports': a FILE pointer above 2 GB (on 32-bit Linux, one from a thread's malloc arena: the stream thread's) is
-    // negative as an s_native; PC's heap is below it
-    if (!file)
-#else
     if (file <= 0)
-#endif
         return false;
 
     Int32 size = CFileMgr::GetTotalSize(file);
@@ -153,11 +145,7 @@ char *CUserTracksStuff::GetTrackPath(Int32 TrackID)
     CFileMgr::SetDirMyDocuments();
     s_native file = CFileMgr::OpenFile("sa-ufiles.dat", "rb");
     CFileMgr::SetDir("");
-#if defined(GTA_PORT)
-    if (!file)  // as in readSaUtraxDat
-#else
     if (file < 0)
-#endif
         return NULL;
 
     char *pPath = new char[m_pTrackInfo[TrackID].m_nPathLength + 1];
@@ -172,11 +160,6 @@ char *CUserTracksStuff::GetTrackPath(Int32 TrackID)
 // where a shortcut goes, a new[] copy, or NULL
 char *CUserTracksStuff::RetrievePathFromShortcutFile(const char *pShortcut)
 {
-#if defined(PLATFORM_LINUX)
-    // the Linux port has no shell links: a symbolic link in "User Tracks" stands for a shortcut, and the scan follows
-    // it as a file or folder (the port's FindFirstFileA and GetFileAttributesA see through it)
-    return NULL;
-#else
     IShellLinkA *pShellLink;
     IPersistFile *pPersistFile;
     WIN32_FIND_DATAA FindData;
@@ -203,7 +186,6 @@ char *CUserTracksStuff::RetrievePathFromShortcutFile(const char *pShortcut)
     pPersistFile->Release();
     pShellLink->Release();
     return SUCCEEDED(Result) ? pPath : NULL;
-#endif
 }
 
 Int32 CUserTracksStuff::getAudioFileTypeByName(const char *pName)
@@ -281,23 +263,6 @@ CAEStreamingDecoder *CUserTracksStuff::CreateDecoder(Int32 TrackID)
 {
     if (!m_bTracksLoaded)
         return NULL;
-#if defined(GTA_FIXES)
-    // PC's media scan at startup (AEAudioHardwarePC.cpp's, with the auto scan on) runs before InitializeUtrax, which is
-    // what gives .mp3 to Windows Media when QuickTime isn't there, so that scan types an .mp3 QuickTime's and, without
-    // QuickTime, it's never played (only a scan from the menu, after InitializeUtrax, types it Windows Media's): such a
-    // track's type is taken again from its extension, as the table now has it
-    if (TrackID >= 0 && TrackID < m_nNumTracks && m_pTrackInfo[TrackID].m_nType == USER_TRACK_QUICKTIME &&
-        !m_bDecoderAvailable[USER_TRACK_QUICKTIME])
-    {
-        char *pTypePath = GetTrackPath(TrackID);
-
-        if (pTypePath)
-        {
-            m_pTrackInfo[TrackID].m_nType = getAudioFileTypeByName(pTypePath);
-            delete[] pTypePath;
-        }
-    }
-#endif
     if (TrackID < 0 || TrackID >= m_nNumTracks || !m_bDecoderAvailable[m_pTrackInfo[TrackID].m_nType])
         return NULL;
 

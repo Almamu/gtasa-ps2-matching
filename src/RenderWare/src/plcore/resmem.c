@@ -1,7 +1,4 @@
 #include "resmem.h"
-#if defined(GTA_PORT)
-#include <stdint.h>
-#endif
 
 #include <string.h>
 
@@ -82,14 +79,8 @@ RwBool _rwResHeapInit(void *resHeap, RwUInt32 size)
     rwResHeapHeader *heapInfo = (rwResHeapHeader *)resHeap;
     rwResHeapBlockHeader *firstBlock;
     RwInt32 blockSize;
-#if !defined(GTA_PORT)
     RwUInt32 start = ((RwUInt32)resHeap + sizeof(rwResHeapHeader) + rwRESHEAPALIGNMASK) & ~rwRESHEAPALIGNMASK;
     RwUInt32 end = ((RwUInt32)resHeap + size) & ~rwRESHEAPALIGNMASK;
-#else
-    /* the ports' (#4421): the address in a pointer-sized integer */
-    uintptr_t start = ((uintptr_t)resHeap + sizeof(rwResHeapHeader) + rwRESHEAPALIGNMASK) & ~rwRESHEAPALIGNMASK;
-    uintptr_t end = ((uintptr_t)resHeap + size) & ~rwRESHEAPALIGNMASK;
-#endif
 
     blockSize = (RwInt32)(end - start - sizeof(rwResHeapBlockHeader));
 

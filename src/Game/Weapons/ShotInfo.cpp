@@ -54,14 +54,7 @@ bool CShotInfo::AddShot(CEntity *pEntShotOwner, eWeaponType eShotType, CVector v
     int32 nRandTableIndex;
     CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(eShotType, WEAPONSKILL_STD);
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page), as CBulletInfo::AddBullet's: clang 22 and 23
-    // (-O2, -O3) take the read past a full table as proof that a slot is always free, drop the bound and the return
-    // below, and write the new shot over whatever follows gaShotInfo. The bound first
-    while (i < MAX_SHOTS && gaShotInfo[i].m_bShotActive)
-#else
     while (gaShotInfo[i].m_bShotActive && i < MAX_SHOTS)
-#endif
     {
         i++;
     }

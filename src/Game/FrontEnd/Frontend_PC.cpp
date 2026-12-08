@@ -43,9 +43,6 @@ const int32 SETTINGS_FILE_VERSION = 6;
 #include <time.h>
 #include <windows.h>
 
-#if defined(GTA_PORT)
-static bool8 GetFxaaSetting();  // the port's FXAA setting, for the Antialiasing setting (below)
-#endif
 
 #include "../Core/Main.h"
 
@@ -53,8 +50,7 @@ static bool8 GetFxaaSetting();  // the port's FXAA setting, for the Antialiasing
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale (the redefine screen's box, titles and back button, its mouse
 // areas), font scales, CRGBA components and full alpha, each used once or twice; Android's Frontend_PC.cpp writes
 // them as literals too, so no name is known for them. Frontend.h names the ones the screens share (REDEFINE_*,
-// HELPER_*, MENU_*). The GTA_FIXES and GTA_PORT blocks' numbers (frame limits, antialiasing levels, registry types)
-// are explained where they are.
+// HELPER_*, MENU_*).
 
 
 
@@ -223,15 +219,7 @@ void CMenuManager::SaveSettings()
         CFileMgr::Write(fid, (char *)&m_field3c, sizeof(m_field3c));
         CFileMgr::Write(fid, (char *)&m_PrefsMipMap, sizeof(m_PrefsMipMap));
         CFileMgr::Write(fid, (char *)&m_PrefsAutoMediaScan, sizeof(m_PrefsAutoMediaScan));
-#if defined(GTA_PORT)
-        {
-            // FXAA's level is the port's: gta_sa.set has the level beneath it, as PC's exe reads it
-            RwInt32 antiAliasing = m_PrefsAntiAliasing == ANTIALIASING_FXAA_LEVEL ? 1 : m_PrefsAntiAliasing;
-            CFileMgr::Write(fid, (char *)&antiAliasing, sizeof(antiAliasing));
-        }
-#else
         CFileMgr::Write(fid, (char *)&m_PrefsAntiAliasing, sizeof(m_PrefsAntiAliasing));
-#endif
 
         int32 FxQuality = g_fx.GetFxQuality();
 
@@ -346,11 +334,6 @@ void CMenuManager::LoadSettings()
                     g_fx.SetFxQuality((FxQuality_e)FxQuality);
                     gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, true);
                     m_PrefsAntiAliasing = m_PrefsAntiAliasingDisp;
-#if defined(GTA_PORT)
-                    // no antialiasing with the port's FXAA setting on is the menu's FXAA
-                    if (m_PrefsAntiAliasing <= 1 && GetFxaaSetting())
-                        m_PrefsAntiAliasing = m_PrefsAntiAliasingDisp = ANTIALIASING_FXAA_LEVEL;
-#endif
                     m_field1ade = true;
                     AudioEngine.SetMusicMasterVolume(FrontEndMenuManager.m_PrefsMusicVolume);
                     AudioEngine.SetEffectsMasterVolume(FrontEndMenuManager.m_PrefsSfxVolume);
@@ -403,130 +386,7 @@ void CMenuManager::ResetHelperText()
     DefaultsFadeCounter = HELPER_FADE_START;
 }
 
-#if defined(GTA_FIXES)
-// The frame limit (#4932, GTA_FIXES; the user's choice, 2026-12-03): Display Setup's "Frame Limiter" cycles through
-// these, 0 uncapped. gta_sa.set keeps PC's on/off byte, m_PrefsFrameLimiter: on is 30 (PC's RsGlobal.maxFPS, what
-// PC's limiter gives), off any other; the other limits are kept beside the settings PC keeps in the registry
-// ("FrameLimit": the Windows builds' registry, the ports' settings.ini). A .set PC saved with the limiter on gives
-// 30, with it off the registry's limit (uncapped if none)
-static const int32 FrameLimits[] = {25, 30, 60, 90, 120, 140, 300, 0};
-static int32 ChosenFrameLimit = -1;  // the registry's, read once
 
-LONG ReadRegistryValue(const char *name, void *data, DWORD *type, DWORD size);  // osw.cpp's (osw_linux.cpp's)
-LONG WriteRegistryString(const char *name, const char *value);
-
-int32 GetFrameLimit()
-{
-    if (ChosenFrameLimit < 0)
-    {
-        char value[16];
-        DWORD type;
-        memset(value, 0, sizeof(value));
-        ChosenFrameLimit = 0;
-        if (ReadRegistryValue("FrameLimit", value, &type, sizeof(value) - 1) == 0)
-            ChosenFrameLimit = atoi(value);
-    }
-    if (FrontEndMenuManager.m_PrefsFrameLimiter)
-        return 30;
-    for (int32 i = 0; i < (int32)(sizeof(FrameLimits) / sizeof(FrameLimits[0])); i++)
-    {
-        if (FrameLimits[i] == ChosenFrameLimit && ChosenFrameLimit != 30)
-            return ChosenFrameLimit;
-    }
-    return 0;
-}
-
-// the next limit (step 1) or the one before (-1), wrapping
-static void ChangeFrameLimit(int32 step)
-{
-    const int32 count = (int32)(sizeof(FrameLimits) / sizeof(FrameLimits[0]));
-    int32 limit = GetFrameLimit();
-    int32 index = 0;
-    for (int32 i = 0; i < count; i++)
-    {
-        if (FrameLimits[i] == limit)
-            index = i;
-    }
-    index = (index + step + count) % count;
-    ChosenFrameLimit = FrameLimits[index];
-    FrontEndMenuManager.m_PrefsFrameLimiter = ChosenFrameLimit == 30;
-    char value[16];
-    sprintf(value, "%d", (int)ChosenFrameLimit);
-    WriteRegistryString("FrameLimit", value);
-}
-#endif
-
-#if defined(GTA_PORT)
-// The Antialiasing setting's levels (docs/linux-port.md#antialiasing, GTA_PORT): PC's, 1 (none) to
-// ANTIALIASING_MAX_LEVEL samples as far as the device has them, shown as PC shows them (OFF, "1" to "3"); then the
-// port's 8 and 16 samples where its renderer has them, shown as "8x" and "16x"; then FXAA, shown as "FXAA": the port's
-// FXAA with the device's lowest level (1). Their texts are the same in every language, so they're written as they are,
-// with no GXT key. gta_sa.set keeps the level as PC's exe reads it (8 or 16, which it takes as its card's highest;
-// FXAA as 1): FXAA itself is the port's FXAA setting ("FXAA": settings.ini, the Windows exe's registry), which the
-// menu sets when a level is applied and reads back when gta_sa.set is loaded
-static const int32 PortAntiAliasingLevels[] = {8, 16};
-
-LONG ReadRegistryValue(const char *name, void *data, DWORD *type, DWORD size);  // osw.cpp's (osw_linux.cpp's)
-LONG WriteRegistryString(const char *name, const char *value);
-
-// the port's FXAA setting, read from the registry or written to it (render_null.cpp reads it with each level)
-static bool8 GetFxaaSetting()
-{
-    char value[16];
-    DWORD type = 0;
-    memset(value, 0, sizeof(value));
-    if (ReadRegistryValue("FXAA", value, &type, sizeof(value) - 1) != 0)
-        return false;
-    return type == 4 ? *(DWORD *)value != 0 : atoi(value) != 0;  // REG_DWORD, else REG_SZ
-}
-
-static void SetFxaaSetting(bool8 on) { WriteRegistryString("FXAA", on ? "1" : "0"); }
-
-// the levels the menu cycles through, into levels: how many
-static int32 GetAntiAliasingLevels(int32 *levels)
-{
-    const int32 maxLevels = (int32)RwD3D9EngineGetMaxMultiSamplingLevels();
-    int32 count = 0;
-    for (int32 level = 1; level <= ANTIALIASING_MAX_LEVEL && level <= maxLevels; level++)
-        levels[count++] = level;
-    if (count == 0)
-        levels[count++] = 1;
-    for (int32 i = 0; i < (int32)(sizeof(PortAntiAliasingLevels) / sizeof(PortAntiAliasingLevels[0])); i++)
-    {
-        if (PortAntiAliasingLevels[i] <= maxLevels)
-            levels[count++] = PortAntiAliasingLevels[i];
-    }
-    levels[count++] = ANTIALIASING_FXAA_LEVEL;
-    return count;
-}
-
-// the next level (step 1) or the one before (-1), wrapping; a level that isn't one of them (a .set's) steps from 1
-static void ChangeAntiAliasingLevel(int32 step)
-{
-    int32 levels[ANTIALIASING_MAX_LEVEL + sizeof(PortAntiAliasingLevels) / sizeof(PortAntiAliasingLevels[0]) + 1];
-    const int32 count = GetAntiAliasingLevels(levels);
-    int32 index = 0;
-    for (int32 i = 0; i < count; i++)
-    {
-        if (levels[i] == FrontEndMenuManager.m_PrefsAntiAliasingDisp)
-            index = i;
-    }
-    index = (index + step + count) % count;
-    FrontEndMenuManager.m_PrefsAntiAliasingDisp = levels[index];
-}
-
-// the text the menu shows for one of the port's levels (Frontend.cpp's DrawStandardMenus), NULL for PC's own
-const char *GetAntiAliasingText(int32 level)
-{
-    if (level == ANTIALIASING_FXAA_LEVEL)
-        return "FXAA";
-    if (level == 8)
-        return "8x";
-    if (level == 16)
-        return "16x";
-    return NULL;
-}
-#endif
 
 bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
 {
@@ -577,11 +437,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         }
         break;
     case MENUOPT_ONOFF_FRAME:
-#if defined(GTA_FIXES)
-        ChangeFrameLimit(LeftRight < 0 ? -1 : 1);  // the frame limit (#4932): Enter steps on as the right arrow does
-#else
         m_PrefsFrameLimiter = !m_PrefsFrameLimiter;
-#endif
         SaveSettings();
         break;
     case MENUOPT_ONOFF_MIPMAP:
@@ -663,9 +519,6 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
     case MENUOPT_ANTIALIASING:
         if (!EnterMenuOption)
         {
-#if defined(GTA_PORT)
-            ChangeAntiAliasingLevel(LeftRight > 0 ? 1 : -1);  // with the port's levels after PC's
-#else
             if (LeftRight > 0)
             {
                 m_PrefsAntiAliasingDisp++;
@@ -685,14 +538,10 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
                         m_PrefsAntiAliasingDisp = RwD3D9EngineGetMaxMultiSamplingLevels();
                 }
             }
-#endif
         }
         else if (m_PrefsAntiAliasingDisp != m_PrefsAntiAliasing)
         {
             m_PrefsAntiAliasing = m_PrefsAntiAliasingDisp;
-#if defined(GTA_PORT)
-            SetFxaaSetting(m_PrefsAntiAliasing == ANTIALIASING_FXAA_LEVEL);  // before the level: it's read with it
-#endif
             RwD3D9ChangeMultiSamplingLevels(m_PrefsAntiAliasing);
             CSettings__SetCurrentVideoMode(m_PrefsResolution);
             SaveSettings();
@@ -726,9 +575,6 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         switch (aScreens[CurrentScreen].m_aEntries[2].m_nTargetMenu)
         {
         case SCR_DISPLAY_ADVANCED:
-#if defined(GTA_PORT)
-            SetFxaaSetting(false);  // the default, off, as the level's
-#endif
             RwD3D9ChangeMultiSamplingLevels(m_PrefsAntiAliasing);
             CSettings__SetCurrentVideoMode(m_PrefsResolution);
             break;
@@ -896,14 +742,6 @@ void CMenuManager::ProcessMissionPackNewGame()
         }
     }
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4758, GTA_FIXES: docs/decompiling.md): the scan leaves the working directory in the
-    // user's documents (57d520 calls SetDirMyDocuments and never SetDir), so until something sets it back the game's
-    // relative opens fail there. With the menu over a game that has a stream track, the frame loop's
-    // IsBeatInfoPresent reads the track's header from AUDIO\STREAMS\ in that folder: the open fails, and PC reads from
-    // INVALID_HANDLE_VALUE, which Windows fails and the port's shim used to crash on
-    CFileMgr::SetDir("");
-#endif
 
     if (packFound)
         SwitchToNewScreen(SCR_MISSIONPACKLIST);
@@ -1106,17 +944,9 @@ void CMenuManager::CheckCodesForControls(int WhereInputHasCameFrom)
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_ERROR, 0.0f, 1.0f);
             EscapeKeyPressed = true;
         }
-#if defined(GTA_FIXES)
-        // Fix from SilentPatch (MIT, by Silent): Num5 can be bound, as the 1.01 patch allows. The 1.0 exe refused it
-        // here, though the key is read and named like the other numpad keys (CControllerConfigManager, gtaTranslateKey)
-        else if (*pControlEdit == 0 || *pControlEdit == rsF1 || *pControlEdit == rsF2 || *pControlEdit == rsF3 ||
-                 *pControlEdit == rsF9 || *pControlEdit == rsLEFT_WINDOW_KEY || *pControlEdit == rsRIGHT_WINDOW_KEY ||
-                 *pControlEdit == rsRALT)
-#else
         else if (*pControlEdit == 0 || *pControlEdit == rsF1 || *pControlEdit == rsF2 || *pControlEdit == rsF3 ||
                  *pControlEdit == rsF9 || *pControlEdit == rsLEFT_WINDOW_KEY || *pControlEdit == rsNUMPAD_FIVE ||
                  *pControlEdit == rsRIGHT_WINDOW_KEY || *pControlEdit == rsRALT)
-#endif
         {
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_ERROR, 0.0f, 1.0f);
             RestrictedKeyPressed = true;
@@ -1295,24 +1125,12 @@ void CMenuManager::SaveStatsToFile()
             case 2:
                 fprintf(fid, "%s", GxtCharToAscii(TheText.Get("FES_WEA"), 0));
                 break;
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): stats.html's GANGS and CRIMES headings (by sndth)
-            // aren't swapped. CStats::ConstructStatLine's category 3 is the crime stats and 4 the gang stats (the
-            // stats menu's FES_CRI and FES_GAN, in that order), and PC headed 3 GANGS and 4 CRIMES
-            case 3:
-                fprintf(fid, "%s", GxtCharToAscii(TheText.Get("FES_CRI"), 0));
-                break;
-            case 4:
-                fprintf(fid, "%s", GxtCharToAscii(TheText.Get("FES_GAN"), 0));
-                break;
-#else
             case 3:
                 fprintf(fid, "%s", GxtCharToAscii(TheText.Get("FES_GAN"), 0));
                 break;
             case 4:
                 fprintf(fid, "%s", GxtCharToAscii(TheText.Get("FES_CRI"), 0));
                 break;
-#endif
             case 5:
                 fprintf(fid, "%s", GxtCharToAscii(TheText.Get("FES_ACH"), 0));
                 break;
@@ -1425,15 +1243,7 @@ void CMenuManager::DisplayHelperText(char *passedHelper)
         // every HELPER_FADE_TIME ms, and reset to 0 when it runs out
         if (CurrentHelperMessage != HELPER_NONE && CurrentHelperMessage != HELPER_APPLY)
         {
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The fade steps in a
-            // frame more than HELPER_FADE_TIME (10) ms after the last step, which at 25 fps is every frame and at 300 one
-            // frame in 4, so a helper text faded out in 6 s at 25 fps and 2 s at 140 and 300. Here a step is taken once a
-            // frame that starts a new HELPER_FADE_FRAME_MS, one of PC's 25 fps frames, so at 25 fps nothing changes
-            if (GETTIMEINMILLISECONDS() / HELPER_FADE_FRAME_MS != LastFlash / HELPER_FADE_FRAME_MS)
-#else
             if (GETTIMEINMILLISECONDS() - LastFlash > HELPER_FADE_TIME)
-#endif
             {
                 LastFlash = GETTIMEINMILLISECONDS();
                 DefaultsFadeCounter -= HELPER_FADE_STEP;

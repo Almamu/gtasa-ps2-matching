@@ -102,11 +102,9 @@
 // first object, Building.cpp, has them at 858438 (LINK keeps the first object's copy). dxguid.lib has the same GUIDs,
 // which LINK would pull and put among the libraries' data. windows.h comes in ahead of <initguid.h>, or its own
 // headers' GUIDs would be made too
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/dplobby.h"
-#endif
 
 // Android's definitions (its 79-107), in its order, which the original's .bss (969070-9690e8) follows. Under the
 // precompiled header the plain ones come out last defined first (bSequenceOtherWay at 969070 to apCarsToKeep at
@@ -1943,16 +1941,6 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
         return;
     }
 
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427, GTA_FIXES: the wiki's Fixes page). Player is set only in the block below, which a
-    // locked vehicle, one that can't be deleted or one a crane is after skips, but the wreck's removal at the end
-    // (and the stuck car's test) read it whatever happened (Android's too). So for those, whether a wreck was removed
-    // 60 s after it was wrecked went by whatever the stack held: police and news helis are PERMANENT_VEHICLEs and
-    // locked, nothing else removes one once it's wrecked, and a wreck that never passed the test stayed in the world
-    // for good (one police Maverick that fell through it kept falling, past z -78,000). On PC the slot mostly still
-    // held the last vehicle's player position from the same loop of RemoveDistantCars, so it's set here first
-    Player = FindPlayerCentreOfWorld(CWorld::PlayerInFocus);
-#endif
     if (!pVehicle->m_nVehicleFlags.bIsLocked && pVehicle->CanBeDeleted() &&
         !CCranes::IsThisCarBeingTargettedByAnyCrane(pVehicle))
     {
@@ -1996,15 +1984,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
             pVehicle->AutoPilot.Mission != CAutoPilot::MISSION_PLANE_ATTACK_PLAYER_POLICE)
         {
             TempVec = pVehicle->GetPosition();
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): an impound garage brings its stored cars back when the player
-            // comes within IMPOUND_OPEN_DISTANCE (60), but only the hideouts kept a car from being removed here, so a
-            // car brought back off screen and past CAR_REMOVAL_DIST_SMALL (45) was removed at once, and with it the
-            // last of the impounded car. No car inside any garage is removed (the same at the two tests below)
-            if (!CGarages::IsPointWithinAnyGarage(TempVec))
-#else
             if (!CGarages::IsPointWithinHideOutGarage(TempVec))
-#endif
             {
                 if (IsThisVehicleInteresting(pVehicle))
                 {
@@ -2064,11 +2044,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
             !CTrafficLights::ShouldCarStopForLight(pVehicle, true) && !CTrafficLights::ShouldCarStopForBridge(pVehicle))
         {
             TempVec = pVehicle->GetPosition();
-#if defined(GTA_FIXES)
-            if (!CGarages::IsPointWithinAnyGarage(TempVec))
-#else
             if (!CGarages::IsPointWithinHideOutGarage(TempVec))
-#endif
             {
                 CWorld::Remove(pVehicle);
                 delete pVehicle;
@@ -2083,11 +2059,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
         (pVehicle->GetPosition() - Player).MagnitudeSqr() > WRECK_REMOVAL_MIN_DIST * WRECK_REMOVAL_MIN_DIST)
     {
         TempVec = pVehicle->GetPosition();
-#if defined(GTA_FIXES)
-        if (!CGarages::IsPointWithinAnyGarage(TempVec))
-#else
         if (!CGarages::IsPointWithinHideOutGarage(TempVec))
-#endif
         {
             CWorld::Remove(pVehicle);
             delete pVehicle;
@@ -4761,10 +4733,6 @@ float CCarCtrl::FindGhostRoadHeight(CVehicle *pVehicle)
     return ReqHeight;
 }
 
-#if defined(GTA_FIXES)
-// DragCarToPoint's drawn steering (#4956): the heading's change over PC's 25 fps frame, 40 ms of the game clock
-#define RAILS_STEER_FRAME_MS 40.0f
-#endif
 
 // The product terms of RearPoint's x and y are in parentheses: without them the original's CColLine setup puts the
 // integer copies of FrontPoint and RearPoint in another order against the x87 loads (30 to 137 bytes). Unlike Android:
@@ -4939,20 +4907,7 @@ void CCarCtrl::DragCarToPoint(CVehicle *pVehicle, CVector *pCoors)
     pVehicle->SetPosition(ResultCoors);
 
     CVector CrossP = CrossProduct(pVehicle->GetMatrix().GetForward(), OldForward);
-#if defined(GTA_FIXES)
-    // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The drawn steering of a car
-    // on rails is its heading's change over the frame (times -10), so the shorter the frame the less its front wheels
-    // turn in a corner: at most 0.5 at PC's 25 fps, 0.05 at 300 fps. Here it's the heading's change over one of PC's
-    // 25 fps frames: the car moves along its curve by the game clock's whole milliseconds (UpdateCarOnRails' Interp),
-    // so the frame's change is scaled by RAILS_STEER_FRAME_MS / those milliseconds, and a frame in which the clock
-    // didn't move it keeps the last steering (25 fps unchanged)
-    UInt32 FrameMs = CTimer::GetTimeInMilliseconds() - CTimer::GetPreviousTimeInMilliseconds();
-    if (FrameMs == 0)
-        return;
-    float SteerAngle = CrossP.z * -10.0f * (RAILS_STEER_FRAME_MS / FrameMs);
-#else
     float SteerAngle = CrossP.z * -10.0f;
-#endif
     SteerAngle = MIN(SteerAngle, 0.5f);
     SteerAngle = MAX(SteerAngle, -0.5f);
     pVehicle->SetSteerAngle(SteerAngle);
@@ -7924,16 +7879,6 @@ void CCarCtrl::TriggerDogFightMoves(CVehicle *pPlane, CVehicle *pTargetPlane)
 
             if (ABS(pPlane->GetPosition().z - pTargetPlane->GetPosition().z) < DOGFIGHT_MAX_HEIGHT_DIFF)
             {
-#if defined(GTA_FIXES)
-                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). An AI plane
-                // attacking the player's plane (a police Hydra) draws its 4 in 256 chance of an evasive move every
-                // frame it's close and level, so the higher the frame rate the more it jinks: with the player's plane
-                // held behind it, a police Hydra spent 43% of the time in a move at 25 fps, 82% at 140, 92% at 300 and
-                // 99% uncapped. Here the chance is drawn once every 40 ms of the game clock, PC's frame at its 25 fps
-                if (CTimer::GetTimeInMilliseconds() / DOGFIGHT_ROLL_FRAME_MS ==
-                    CTimer::GetPreviousTimeInMilliseconds() / DOGFIGHT_ROLL_FRAME_MS)
-                    return;
-#endif
                 switch (CGeneral::GetRandomNumber() & 255)
                 {
                 case 12:
@@ -8099,16 +8044,7 @@ void CCarCtrl::GetAIPlaneToDoDogFight(CAutomobile *pVeh)
             CGeneral::GetATanOfXY(AimForCoors.x - pPlane->GetPosition().x, AimForCoors.y - pPlane->GetPosition().y);
         pPlane->m_LowestFlightHeight = AimForCoors.z;
 
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page): the 1 in 1024 chance of
-        // breaking off was drawn every frame, so a dogfighting plane broke off every 41 s on average at 25 fps, 7.3 s
-        // at 140 and 3.4 s at 300. Here it's drawn once every 40 ms of the game clock, PC's frame at its 25 fps
-        if (CTimer::GetTimeInMilliseconds() / DOGFIGHT_ROLL_FRAME_MS !=
-                CTimer::GetPreviousTimeInMilliseconds() / DOGFIGHT_ROLL_FRAME_MS &&
-            (CGeneral::GetRandomNumber() & 1023) == 500)
-#else
         if ((CGeneral::GetRandomNumber() & 1023) == 500)
-#endif
         {
             pPlane->AutoPilot.Diversion = 1;
             pVeh->AutoPilot.TargetCoors.x =

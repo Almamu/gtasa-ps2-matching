@@ -26,15 +26,7 @@ CCutsceneObject::CCutsceneObject()
       m_vecAddPos(0.0f, 0.0f, 0.0f)
 {
     ObjectCreatedBy = CUTSCENE_OBJECT;
-#if defined(GTA_PORT)
-    // 64-bit: m_boneIndex is half of the union, so clearing it left the other half of m_pFrame as the pool slot's last
-    // object had it, and IsAttachedToMatrix() true: SetupCutsceneToStart then didn't place the object, nor PreRender
-    // and ProcessControl move it, and cutscene actors and props were missing at random (#5198). PC's 32-bit store
-    // clears the whole pointer
-    m_pFrame = NULL;
-#else
     m_boneIndex = 0;
-#endif
     m_pObj = NULL;
     SetStatus(STATUS_SIMPLE);
     SetUsesCollision(false);

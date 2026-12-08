@@ -122,13 +122,6 @@ public:
 #define PLAYER_HUNGRY_STAT_LOSS 25.0f  // real name unknown
 // the upside-down checks in a row (two each when fully upside down) that set the player's car on fire
 #define PLAYER_MAX_UPSIDE_DOWN_CHECKS 6  // real name unknown
-#if defined(GTA_FIXES)
-// how often the upside-down check is made (CPlayerInfo::Process, #4956): every 32 of PC's frames at its 25 fps
-#define PLAYER_UPSIDE_DOWN_CHECK_MS 1280
-// how often the HUD's money counter takes a step towards the money (CPlayerInfo::Process, #4956): once a frame at PC's
-// 25 fps
-#define DISPLAY_SCORE_STEP_MS 40
-#endif
 
 // 0x190 bytes: CWorld::Players[2] runs up to CWorld::ms_aSectors. PC has no bGetOject: m_skinName follows CrossHair.
 class CPlayerInfo

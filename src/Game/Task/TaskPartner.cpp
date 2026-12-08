@@ -263,16 +263,7 @@ CTask *CTaskComplexPartner::ControlSubTask(CPed *pPed)
 
     if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL)
     {
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). PC counts the walk to the
-        // meeting point in frames and gives the partner task up after 150 of them: 6 s at 25 fps, but 2.5 s at 60 and
-        // 1.07 s at 140, so two peds 8 m apart never got to greet each other from 60 fps. Here the count goes up once
-        // for every 40 ms of the game clock, PC's frame at its 25 fps
-        m_timeout += (int16)(CTimer::GetTimeInMilliseconds() / PARTNER_GOTO_TIMEOUT_STEP_MS -
-                             CTimer::GetPreviousTimeInMilliseconds() / PARTNER_GOTO_TIMEOUT_STEP_MS);
-#else
         m_timeout++;
-#endif
         if (m_timeout > PARTNER_GOTO_TIMEOUT)
         {
             if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))

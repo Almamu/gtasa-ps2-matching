@@ -73,12 +73,10 @@
 // after its strings, as cl writes a file's data ahead of its functions' COMDATs. <windows.h> comes in ahead of
 // <initguid.h>, or its own headers' GUIDs (IID_IPrintDialogServices, GUID_DEVINTERFACE_*), which the exe doesn't have,
 // would be made too
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/d3d9.h"
 #include "../../../deps/dx90bsdk/sdk/Include/ddraw.h"
-#endif
 
 // Maths.h's DEGTORAD and RADTODEG, which Android's file defines itself: libGTASA puts both of RADTODEG's operations at
 // one column
@@ -478,14 +476,7 @@ void CGameLogic::Update()
 
             CMessages::ClearMessages(false);
             CHud::SetHelpMessage(NULL, true, false, false);
-#if !defined(GTA_FIXES)
             CCarCtrl::ClearInterestingVehicleList();
-#else
-            // Fix from SilentPatch (MIT, by Silent): busted, the player's car goes to the impound. The list of vehicles
-            // of interest (the ones the player used) was emptied here, just before ClearExcitingStuffFromArea, which
-            // impounds only the vehicles on it, so the player's car was removed and nothing impounded. The list is
-            // left to RestorePlayerStuffDuringResurrection, which empties it after
-#endif
             CGarages::CloseHideOutGaragesBeforeSave();
             CWorld::ClearExcitingStuffFromArea(pPlayerInfo->GetPos(), RESTART_CLEAR_AREA_RANGE, true);
 

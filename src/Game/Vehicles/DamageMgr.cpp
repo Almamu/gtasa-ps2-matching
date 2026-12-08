@@ -6,7 +6,7 @@
 #include "../Renderer/HierarchyIds.h"
 
 // The numbers left bare in this file (#4452), Android's literals too: the 1 in 8 random chances, the 0.6f damage scale,
-// the wheel the PC code picks from 0 to 2 (its GTA_FIXES block says why) and the bumpers' three damage steps
+// the wheel the PC code picks from 0 to 2 and the bumpers' three damage steps
 
 const float DAMAGE_THESHOLD = 150.0f;
 // Android's (DamageMgr.cpp:8, DWARF :19) has it static, which cl drops as nothing reads it; the original has it in the
@@ -341,15 +341,8 @@ void CDamageManager::FuckCarCompletely(bool bKeepWheels)
 {
     int32 i;
 
-#if defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent): any of the four wheels can come off. PC's range is 0 to 2 (the int
-    // GetRandomNumberInRange leaves out its max), so the rear right one (REAR_RIGHT_WHEEL, 3) never did
-    if (!bKeepWheels)
-        m_Wheel[CGeneral::GetRandomNumberInRange(0, MAX_WHEELS)] = DT_WHEEL_MISSING;
-#else
     if (!bKeepWheels)
         m_Wheel[CGeneral::GetRandomNumberInRange(0, 3)] = DT_WHEEL_MISSING;
-#endif
 
     for (i = 0; i < MAX_DOORS; i++)
         m_Door[i] = DT_DOOR_MISSING;
@@ -361,12 +354,7 @@ void CDamageManager::FuckCarCompletely(bool bKeepWheels)
     }
 
     m_Lights = 0;
-#if !defined(GTA_FIXES)
-    // Fix from SilentPatch (MIT, by Silent), off under GTA_FIXES: this set every panel intact again, the bumpers just
-    // damaged above included, so BlowUpCar's SetBumperDamage found them intact and a blown-up car's bumpers never
-    // swung loose or fell off
     m_Panels = 0;
-#endif
     m_Engine = DT_ENGINE_MAX;
 }
 

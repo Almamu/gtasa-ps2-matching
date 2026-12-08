@@ -303,22 +303,6 @@ void FxManager_c::DestroyAllFxSystems()
     }
 }
 
-#if defined(GTA_FIXES)
-// A memory-safety fix of PC's own code (#4427, found by the sanitizer run): a system attached to a bone
-// (AttachToBone: a gang member's exhale, a script's ATTACH_FX_SYSTEM_TO_CHAR_BONE) keeps a pointer into the
-// clump's bone matrices, and PC goes on reading them after the clump is destroyed. Before those matrices are
-// freed, each system attached to one of them takes its own copy, as the owners of attached systems do
-// (CopyParentMatrix)
-void FxManager_c::DetachFromMatrices(RwMatrix *matrices, int32 numMatrices)
-{
-    for (FxSystem_c *fxSysPtr = (FxSystem_c *)m_fxSystemList.GetHead(); fxSysPtr;
-         fxSysPtr = (FxSystem_c *)m_fxSystemList.GetNext(fxSysPtr))
-    {
-        if (fxSysPtr->m_parentMat >= matrices && fxSysPtr->m_parentMat < matrices + numMatrices)
-            fxSysPtr->CopyParentMatrix();
-    }
-}
-#endif
 
 FxSystemBP_c *FxManager_c::FindFxSystemBP(char *name)
 {

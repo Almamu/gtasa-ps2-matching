@@ -40,7 +40,6 @@
 // definition order. After the game's headers, as the precompiled header writes the file's data last defined first
 // (gamelogic.cpp's d3d9.h and ddraw.h, #3688). <windows.h> comes in ahead of <initguid.h>, or its own headers' GUIDs,
 // which the exe doesn't have, would be made too. Nothing here reads them; the audio files do
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/dsound.h"
@@ -48,7 +47,6 @@
 // 9.0b, Platform or WMF SDK header defines it as data (CGuid.h only declares it extern, ks.h has it only as a
 // DEFINE_GUIDSTRUCT; Uuid.lib's copy would be with the libraries' data). Written out, spelling unknown (aud98, #2746)
 DEFINE_GUID(GUID_NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-#endif
 
 #include "../Renderer/font.h"
 
@@ -553,13 +551,7 @@ void CPedToPlayerConversations::Update()
                             (pPed->GetPedType() >= PEDTYPE_GANG3 && pPed->GetPedType() <= PEDTYPE_GANG10))
                             m_Topic = CGeneral::GetRandomNumberInRange(P2P_TOPIC_WHERE_YOU_FROM, NUM_P2P_TOPICS);
                         else
-#if defined(GTA_FIXES)
-                            // Fix from SilentPatch (MIT, by Silent): the range's top is exclusive, so PC's
-                            // (CAR, WEATHER) never picked the weather, and its lines were never heard
-                            m_Topic = CGeneral::GetRandomNumberInRange(P2P_TOPIC_CAR, P2P_TOPIC_WEATHER + 1);
-#else
                             m_Topic = CGeneral::GetRandomNumberInRange(P2P_TOPIC_CAR, P2P_TOPIC_WEATHER);
-#endif
 
                         if (pPed->m_PedSpeechAudioEntity.WillPedChatAboutTopic(m_Topic))
                         {
@@ -887,15 +879,7 @@ void CPedToPlayerConversations::Update()
                         CEventScriptCommand event(TASK_PRIORITY_PRIMARY, pSeq, false);
                         m_pPed->GetPedIntelligence()->AddEvent(event, false);
                     }
-#if defined(GTA_FIXES)
-                    // Fix from SilentPatch (MIT, by Silent): the gang member answers CJ's "where you from" reply
-                    // (CONTEXT_GLOBAL_WHERE_YOU_FROM_POS_REPLY, below, recorded for 23 gang voices and never used): the
-                    // conversation waits for his final word instead of ending here
-                    m_State = P2PSTATE_WAITINGFORFINALWORD;
-                    m_StartTime = CTimer::GetTimeInMilliseconds();
-#else
                     EndConversation();
-#endif
                     return;
                 case P2P_TOPIC_GANGBANG:
                     pPlayerPed->Say(CONTEXT_GLOBAL_GANGBANG_YES, 0, 1.0f, true, false, false);
@@ -913,13 +897,6 @@ void CPedToPlayerConversations::Update()
             }
             else
             {
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): agreeing that the weather is bad has its own reply. PC
-                // answered with the dismissal lines meant for the other topics' negative openings
-                if (m_Topic == P2P_TOPIC_WEATHER)
-                    pPlayerPed->Say(CONTEXT_GLOBAL_WEATHER_DISL_REPLY, 0, 1.0f, true, false, false);
-                else
-#endif
                 if (CPedType::IsFemaleType(m_pPed->GetPedType()))
                     pPlayerPed->Say(CONTEXT_GLOBAL_LIKE_DISMISS_FEMALE, 0, 1.0f, true, false, false);
                 else
@@ -989,12 +966,6 @@ void CPedToPlayerConversations::Update()
         {
             if (!m_pPed->GetPedTalking())
             {
-#if defined(GTA_FIXES)
-                // Fix from SilentPatch (MIT, by Silent): the reply to "where you from" (above)
-                if (m_Topic == P2P_TOPIC_WHERE_YOU_FROM)
-                    m_pPed->Say(CONTEXT_GLOBAL_WHERE_YOU_FROM_POS_REPLY, 0, 1.0f, true, false, false);
-                else
-#endif
                 m_pPed->Say(CONTEXT_GLOBAL_LIKE_DISMISS_REPLY, 0, 1.0f, true, false, false);
                 m_State = P2PSTATE_WAITINGTOFINISH;
                 m_StartTime = CTimer::GetTimeInMilliseconds();

@@ -345,9 +345,8 @@ bool CGenericGameStorage::GenericLoad(bool &bWrongVersion)
 }
 
 // The numbers left bare in this file (#4452) are Android's literals too: ReportError's and GetCurrentVersionNumber's
-// text buffers (40, 100), the test that a block read is a whole number of 4 bytes (Android's align4bytes),
-// MakeValidSaveName's room for ".b" and its NUL (MAX_PATH - 3), and the GTA_PORT static_asserts' sizes, PC's as its
-// saves have them
+// text buffers (40, 100), the test that a block read is a whole number of 4 bytes (Android's align4bytes) and
+// MakeValidSaveName's room for ".b" and its NUL (MAX_PATH - 3)
 void CGenericGameStorage::ReportError(eBlocks block, eSaveLoadError error)
 {
     char blockName[40];
@@ -751,9 +750,3 @@ bool CGenericGameStorage::CheckDataNotCorrupt(int SlotNumber, char *FileName)
     return false;
 }
 
-#if defined(GTA_PORT)
-// the ports read and write PC's saves (#4421, #4468): the simple variables open each one, with a SYSTEMTIME at 0x11e
-// (16 bytes of WORDs; a platform layer that defines its own must keep that)
-static_assert(sizeof(SYSTEMTIME) == 0x10, "SYSTEMTIME is 0x10 bytes in PC's saves");
-static_assert(sizeof(CSimpleVariablesSaveStructure) == 0x138, "CSimpleVariablesSaveStructure is 0x138 bytes in PC's saves");
-#endif

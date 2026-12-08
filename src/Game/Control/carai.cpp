@@ -73,19 +73,6 @@ void CCarAI::BackToCruisingIfNoWantedLevel(CVehicle *pVehicle)
                                               FindPlayerWanted()->PoliceBackOff() || CCullZones::NoPolice())))
         {
             CCarCtrl::JoinCarWithRoadSystem(pVehicle);
-#if defined(GTA_FIXES)
-            // Fix from SilentPatch (MIT, by Silent): a biker cop's drive-by ends with the chase. UpdateCarAI gives a
-            // police bike's driver a sequence of entering the bike and a gang drive-by at the player, and nothing
-            // cancelled it when the bike went back to cruising, so biker cops kept shooting at the player with no
-            // wanted level. The sequence is made abortable here, as SilentPatch does
-            if (CPed *pDriver = pVehicle->pDriver)
-            {
-                CTask *pTaskPrimary = pDriver->GetPedIntelligence()->GetTaskPrimary();
-                if (pTaskPrimary && pTaskPrimary->GetTaskType() == CTaskTypes::TASK_COMPLEX_SEQUENCE &&
-                    ((CTaskComplexSequence *)pTaskPrimary)->Contains(CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY))
-                    pTaskPrimary->MakeAbortable(pDriver, CTask::ABORT_PRIORITY_URGENT, NULL);
-            }
-#endif
             pVehicle->AutoPilot.Mission = CAutoPilot::MISSION_CRUISE;
             pVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_STOPFORCARS;
             pVehicle->m_nVehicleFlags.bSirenOrAlarm = false;
@@ -1570,15 +1557,7 @@ void CCarAI::UpdateCarAI(CVehicle *pVehicle)
 
     if (pVehicle->m_nVehicleFlags.bSirenOrAlarm)
     {
-#if defined(GTA_FIXES)
-        // the fast siren's chance is 1 in 256 of PC's 25 fps frames, 40 ms of the game clock (#4956,
-        // CAutomobile::ReduceHornCounter)
-        if (CTimer::GetTimeInMilliseconds() / HORN_COUNT_INTERVAL_MS !=
-            CTimer::GetPreviousTimeInMilliseconds() / HORN_COUNT_INTERVAL_MS &&
-            ((CGeneral::GetRandomNumber() ^ pVehicle->RandomSeed) & CARAI_SIREN_HORN_MASK) == CARAI_SIREN_HORN_VALUE)
-#else
         if (((CGeneral::GetRandomNumber() ^ pVehicle->RandomSeed) & CARAI_SIREN_HORN_MASK) == CARAI_SIREN_HORN_VALUE)
-#endif
             pVehicle->m_cHorn = CARAI_SIREN_HORN_TIME;
     }
 

@@ -469,9 +469,6 @@ static float AE_WHEELSPIN_FREQ_RANGE = AE_WHEELSPIN_MAX_FREQ - AE_WHEELSPIN_MIN_
 static float AE_MAX_ACC_SLIDE_FREQ = 0.25f;
 static Int16 AE_TIME_BEFORE_END_TO_STOP_ACC = 120;
 static Int16 AE_MIN_FRAMES_BETWEEN_AC_LOOPS = 10;
-#if defined(GTA_FIXES)
-#define AC_LOOP_FRAME_MS 40  // PC's frame at its 25 fps, in ms: the frames above, in time (JustFinishedAccelerationLoop)
-#endif
 // unused: nothing reads it, and Android has nothing there
 // real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbcc4)
 static Int32 AE_AC_LOOP_UNUSED = 1000;
@@ -506,20 +503,8 @@ static float AE_VEHICLE_REVERSE_MAX_VOL = -6.0f;
 static float AE_CRZ_TO_ACC_SPEED_CHANGE = 0.0015f;
 static float AE_ACC_TO_CRZ_SPEED_CHANGE = 0.001f;
 static float AE_STEEP_HILL = 0.2f;
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The player's cruise loop
-// (AE_STATE_PLAYER_CRZ) builds up with m_CrzCount, +1 a frame to AE_CRZ_MODE_FRAMES_TO_MAX_OUT (150), so its pitch and
-// volume rose for 6 s at 25 fps, 1.1 s at 140 and 0.5 s at 300. And the tests that move between the acceleration and
-// cruise loops compare the speed's change in one frame with AE_ACC_TO_CRZ_SPEED_CHANGE, AE_CRZ_TO_ACC_SPEED_CHANGE and
-// AE_ACC_FOR_CRZ_COUNT, which is smaller the shorter the frame, so at high rates a car climbing a hill went to the
-// cruise loop while still gaining speed and seldom came back. Here the count's steps and the speed changes are a time
-// step's, half PC's a frame, so at 25 fps (2.0 of time step) nothing changes
-#define AE_CRZ_COUNT_STEP(step) ((step)*0.5f * CTimer::GetTimeStep())
-#define AE_SPEED_CHANGE_IN_FRAME(change) ((change)*0.5f * CTimer::GetTimeStep())
-#else
 #define AE_CRZ_COUNT_STEP(step) (step)
 #define AE_SPEED_CHANGE_IN_FRAME(change) (change)
-#endif
 static float AE_Z_OVER_SPEED_FREQ_RANGE = 0.15f;
 static float AE_MAX_Z_OVER_SPEED = 0.2f;
 static float AE_MIN_Z_OVER_SPEED = -0.2f;
@@ -2903,12 +2888,7 @@ Int16 CAEVehicleAudioEntity::RequestNewPlayerCarEngineSound(Int16 SoundType, flo
 
             if (ACStartPercent > 10.0f)
             {
-#if defined(GTA_FIXES)
-                // in ms under GTA_FIXES (JustFinishedAccelerationLoop, #4956): past the wait at once, as PC's
-                m_FramesAgoACLooped = AE_MIN_FRAMES_BETWEEN_AC_LOOPS * AC_LOOP_FRAME_MS + 1;
-#else
                 m_FramesAgoACLooped = AE_MIN_FRAMES_BETWEEN_AC_LOOPS + 1;
-#endif
             }
         }
         break;
@@ -3867,33 +3847,14 @@ float CAEVehicleAudioEntity::GetVolForPlayerEngineSound(cVehicleParams &vp, Int1
     return Vol;
 }
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The acceleration loop's end (a
-// gear change: the audio's gear goes up and CAutomobile::ProcessControl gives the car its gear-change jolt) is taken
-// while the loop plays its last AE_TIME_BEFORE_END_TO_STOP_ACC (120) ms, at most once every
-// AE_MIN_FRAMES_BETWEEN_AC_LOOPS (10) frames. Ten frames are 400 ms at 25 fps, longer than that window, so a loop's
-// end is one gear change; at 140 fps they are 71 ms, and the same end is taken twice, at 300 fps up to four times and
-// uncapped (~3,000 fps) eight times, each a jolt: an Infernus at full throttle pitched at up to 0.84 rad/s uncapped at
-// its change into 4th, against 0.10 at 30 fps. Here m_FramesAgoACLooped counts the game clock's milliseconds since the
-// loop's end, and the wait is AE_MIN_FRAMES_BETWEEN_AC_LOOPS frames of PC's 25 fps, AC_LOOP_FRAME_MS (40) each, so at
-// 25 fps nothing changes
-#endif
 
 Bool8 CAEVehicleAudioEntity::JustFinishedAccelerationLoop()
 {
-#if defined(GTA_FIXES)
-    if (m_FramesAgoACLooped < AE_MIN_FRAMES_BETWEEN_AC_LOOPS * AC_LOOP_FRAME_MS)
-    {
-        m_FramesAgoACLooped += (Int16)CTimer::GetTimeElapsedInMilliseconds();
-        return false;
-    }
-#else
     if (m_FramesAgoACLooped < AE_MIN_FRAMES_BETWEEN_AC_LOOPS)
     {
         m_FramesAgoACLooped++;
         return false;
     }
-#endif
 
     if (m_ACPlayPositionThisFrame < 0 || m_ACPlayPositionLastFrame < 0)
     {
@@ -4541,22 +4502,9 @@ void CAEVehicleAudioEntity::ProcessRainOnVehicle(cVehicleParams &VehicleParams)
     }
 }
 
-#if defined(GTA_FIXES)
-// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The aircraft engines' sound
-// (ProcessPlayerJet/Prop/Heli and their dummy, AI, sea plane and RC versions) moves its pitch towards the one worked out
-// for this frame by at most 0.0053333323 a frame (a heli's rotor still spinning up by 0.03), and a jet's thrust roar fades
-// by 1 dB a frame once the throttle is let go (ProcessGenericJet). Once a frame, so a heli's 10% rise on the throttle
-// took 0.68 s at 25 fps, 0.12 s at 140 and 0.06 s at 300, and the Hydra's thrust fell 20 dB in 0.8 s at 25 fps and
-// 0.08 s at 300. Here they are steps a time step, PC's a frame at 25 fps (2.0 of time step), so at 25 fps nothing
-// changes
-#define AE_AIRCRAFT_FREQ_STEP (0.0026666662f * CTimer::GetTimeStep())
-#define AE_HELI_SPIN_UP_FREQ_STEP (0.015 * CTimer::GetTimeStep())
-#define AE_JET_THRUST_VOLUME_DEC (0.5 * CTimer::GetTimeStep())
-#else
 #define AE_AIRCRAFT_FREQ_STEP 0.0053333323f
 #define AE_HELI_SPIN_UP_FREQ_STEP 0.03
 #define AE_JET_THRUST_VOLUME_DEC 1.0
-#endif
 
 void CAEVehicleAudioEntity::ProcessAircraft(cVehicleParams &vp)
 {
@@ -6461,14 +6409,7 @@ void CAEVehicleAudioEntity::PlayHornOrSiren(Bool8 bHornOn, Bool8 bSirenOn, Bool8
         }
         else
         {
-#if defined(GTA_FIXES)
-            // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The bell rings out by
-            // AE_BIKE_BELL_VOLUME_DEC (1.5 dB) a frame, so it was 20 dB down in 0.56 s at 25 fps, 0.10 s at 140 and
-            // 0.05 s at 300. Here the step is a time step's, half that, so at 25 fps nothing changes
-            m_HornVolume = MAX(m_HornVolume - AE_BIKE_BELL_VOLUME_DEC * 0.5f * CTimer::GetTimeStep(), AE_VOLUME_SILENT);
-#else
             m_HornVolume = MAX(m_HornVolume - AE_BIKE_BELL_VOLUME_DEC, AE_VOLUME_SILENT);
-#endif
             if (m_HornSoundPtr)
             {
                 if (m_HornVolume > AE_VOLUME_SILENT)
@@ -7394,27 +7335,13 @@ void CAEVehicleAudioEntity::ProcessDummyHovercraft(cVehicleParams &vp)
     float fFrequency;
     float fVolume;
     float fAngle;
-#if defined(GTA_FIXES)
-    // A fix of PC's own bug (#4427): Gas, Brake and FreqAdd start at 0, as Android's. PC sets Gas and Brake only for
-    // the player's hovercraft, and FreqAdd only when one of them is above 0, so everywhere else they're read unset:
-    // from fAngle's slot, so a hovercraft that isn't the player's took Gas and Brake from the low 16 bits of fAngle's
-    // float, and its engine's pitch jumped by -0.05 or by fAngle (up to 1.0) as they went positive or not, and the
-    // player's hovercraft with neither pedal down had fAngle (its steering) added to its pitch
-    float FreqAdd = 0.0f;
-#else
     float FreqAdd;
-#endif
     Int16 i;
     float fSpinNorm;
 
     CPlane *pPlane;
-#if defined(GTA_FIXES)
-    Int16 Gas = 0;
-    Int16 Brake = 0;
-#else
     Int16 Gas;
     Int16 Brake;
-#endif
     CPad *pPad = CPad::GetPad(0);
 
     if (m_DummySlot == -1)
@@ -7683,21 +7610,10 @@ void CAEVehicleAudioEntity::ProcessNitro(cVehicleParams &vp)
         if (m_CurrentNitroRatio < 0.0f)
             m_CurrentNitroRatio = fRatio;
 
-#if defined(GTA_FIXES)
-        // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The nitro's hiss and roar
-        // follow the throttle by at most AE_NITRO_RATIO_MAX_INC (0.075) up and AE_NITRO_RATIO_MAX_DEC (0.085) down a
-        // frame, so from none to full in 0.48 s at 25 fps, 0.09 s at 140 and 0.04 s at 300. Here the steps are a time
-        // step's, half those, so at 25 fps nothing changes
-        if (fRatio >= m_CurrentNitroRatio)
-            fRatio = MIN(fRatio, AE_NITRO_RATIO_MAX_INC * 0.5f * CTimer::GetTimeStep() + m_CurrentNitroRatio);
-        else
-            fRatio = MAX(fRatio, m_CurrentNitroRatio - AE_NITRO_RATIO_MAX_DEC * 0.5f * CTimer::GetTimeStep());
-#else
         if (fRatio >= m_CurrentNitroRatio)
             fRatio = MIN(fRatio, AE_NITRO_RATIO_MAX_INC + m_CurrentNitroRatio);
         else
             fRatio = MAX(fRatio, m_CurrentNitroRatio - AE_NITRO_RATIO_MAX_DEC);
-#endif
 
         m_CurrentNitroRatio = fRatio;
 

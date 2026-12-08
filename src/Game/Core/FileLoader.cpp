@@ -470,11 +470,7 @@ static uint32 GetNumOfShadTriangleVerts(const CCollisionData &cCol)
 
 // a pointer in a col file's model structure (CColModelFile): PC's 32-bit offset from the record's start. The ports
 // (#4421) read it as the 32-bit value it is, as Android's arm64 build does
-#if !defined(GTA_PORT)
 #define COLFILE_PTR(T) T *
-#else
-#define COLFILE_PTR(T) UInt32
-#endif
 
 void CFileLoader::LoadCollisionModelVer4(uint8 *pData, uint32 size, CColModel &colModel, const char *pColModelName)
 {
@@ -504,9 +500,6 @@ void CFileLoader::LoadCollisionModelVer4(uint8 *pData, uint32 size, CColModel &c
         CColModelFile() {}
     };
 
-#if defined(GTA_PORT)
-    static_assert(sizeof(CColModelFile) == 92, "PC's col files have 92-byte models");
-#endif
     CColModelFile colModelFile;
     u_native ptrOffset;
 
@@ -619,9 +612,6 @@ void CFileLoader::LoadCollisionModelVer3(uint8 *pData, uint32 size, CColModel &c
         CColModelFile() {}
     };
 
-#if defined(GTA_PORT)
-    static_assert(sizeof(CColModelFile) == 88, "PC's col files have 88-byte models");
-#endif
     CColModelFile colModelFile;
     u_native ptrOffset;
 
@@ -728,9 +718,6 @@ void CFileLoader::LoadCollisionModelVer2(uint8 *pData, uint32 size, CColModel &c
         CColModelFile() {}
     };
 
-#if defined(GTA_PORT)
-    static_assert(sizeof(CColModelFile) == 76, "PC's col files have 76-byte models");
-#endif
     CColModelFile colModelFile;
     u_native ptrOffset;
 
