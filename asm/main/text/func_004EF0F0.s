@@ -81,7 +81,7 @@ glabel func_004EF0F0
     /* 3EF368 004EF1E8 040041C4 */  lwc1       $f1, 0x4($v0)
     /* 3EF36C 004EF1EC 1C0060C6 */  lwc1       $f0, 0x1C($s3)
     /* 3EF370 004EF1F0 011B0246 */  sub.s      $f12, $f3, $f2
-    /* 3EF374 004EF1F4 1415090C */  jal        func_00245450
+    /* 3EF374 004EF1F4 1415090C */  jal        GetNodeHeadingFromVector__8CGeneralFff
     /* 3EF378 004EF1F8 410B0046 */   sub.s     $f13, $f1, $f0
     /* 3EF37C 004EF1FC FF004330 */  andi       $v1, $v0, 0xFF
     /* 3EF380 004EF200 40006292 */  lbu        $v0, 0x40($s3)

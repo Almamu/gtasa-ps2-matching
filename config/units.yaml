@@ -2020,7 +2020,6 @@ main:
   - ClearAllEvents__20CEventHandlerHistoryFv
   - ClearNonTempEvent__20CEventHandlerHistoryFv
   - ClearTempEvent__20CEventHandlerHistoryFv
-  - Clone__16CTaskSimpleCowerCFv
   - Clone__34CTaskComplexCarDriveMissionKillPedCFv
   - Clone__36CTaskComplexCarDriveMissionFleeSceneCFv
   - Clone__46CTaskComplexUseClosestFreeScriptedAttractorRunCFv
@@ -2067,8 +2066,8 @@ main:
     '@21124': 0x006251A0
     '@23225': 0x006251E0
     '@23226': 0x00625200
-    '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
   shared:
+    '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
     '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
 - src: src/Game/FrontEnd/MenuSystem.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -3896,6 +3895,7 @@ main:
   matched:
   - CloneEditable__30CEventLeaderEnteredCarAsDriverCFv
   - Clone__14CTaskSimpleSayCFv
+  - Clone__16CTaskSimpleCowerCFv
   - Clone__16CTaskSimplePauseCFv
   - Clone__17CTaskSimpleUseAtmCFv
   - Clone__18CTaskSimpleHandsUpCFv
@@ -3905,6 +3905,7 @@ main:
   - ProcessPed__14CTaskSimpleSayFP4CPed
   - ProcessPed__16CTaskSimplePauseFP4CPed
   constants:
+    '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
     '@STRING@__ct__17CTaskSimpleUseAtmFv': 0x00650A90
     '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
     '@STRING@__ct__20CTaskSimpleLookAboutFi': 0x00650A78
@@ -4705,6 +4706,7 @@ main:
   - ChangeLawEnforcerState__8CVehicleFUc
   - ClearGettingInFlags__8CVehicleFUc
   - ClearGettingOutFlags__8CVehicleFUc
+  - ClearWindowOpenFlag__8CVehicleFUc
   - CopyObjectsCB__FP8RwObjectPv
   - CreateReplacementAtomic__8CVehicleFP14CBaseModelInfoP7RwFrameibb
   - CreateUpgradeAtomic__8CVehicleFP14CBaseModelInfoPC15UpgradePosnDescP7RwFrameb
@@ -4767,6 +4769,7 @@ main:
   - SetUpDriver__8CVehicleFibb
   - SetVehicleAtomicVisibilityCB__FP7RwFramePv
   - SetVehicleCreatedBy__8CVehicleFi
+  - SetWindowOpenFlag__8CVehicleFUc
   - SetupPassenger__8CVehicleFiibb
   - SetupUpgradesAfterLoad__8CVehicleFv
   - UpdateClumpAlpha__8CVehicleFv
@@ -4898,6 +4901,7 @@ main:
   matched:
   - AddHealth__11CPlayerInfoFi
   - ArrestPlayer__11CPlayerInfoFv
+  - CancelPlayerEnteringCars__11CPlayerInfoFP8CVehicle
   - Clear__11CPlayerInfoFv
   - EvaluateCarPosition__11CPlayerInfoFP7CEntityP4CPedfPfPP8CVehicle
   - FindPlayerCoors__Fi
@@ -5022,11 +5026,15 @@ main:
   - CreateFirstSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
   - CreateNextSubTask__27CTaskComplexExtinguishFiresFP4CPed
   - CreateNextSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
+  - CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
   - __ct__27CTaskComplexExtinguishFiresFv
   - __ct__29CTaskComplexReactToGunAimedAtFP4CPed
   - __dt__27CTaskComplexExtinguishFiresFv
   constants:
     '@8117': 0x006256C0
+  shared:
+    '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
+    '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
 - src: src/Game/Vehicles/Automobile.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:

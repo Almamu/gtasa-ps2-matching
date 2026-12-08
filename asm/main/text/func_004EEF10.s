@@ -49,7 +49,7 @@ glabel func_004EEF10
   .L004EEF94:
     /* 3EF114 004EEF94 040041C4 */  lwc1       $f1, 0x4($v0)
     /* 3EF118 004EEF98 1C0020C6 */  lwc1       $f0, 0x1C($s1)
-    /* 3EF11C 004EEF9C 1415090C */  jal        func_00245450
+    /* 3EF11C 004EEF9C 1415090C */  jal        GetNodeHeadingFromVector__8CGeneralFff
     /* 3EF120 004EEFA0 410B0046 */   sub.s     $f13, $f1, $f0
     /* 3EF124 004EEFA4 2D300002 */  daddu      $a2, $s0, $zero
     /* 3EF128 004EEFA8 400022A2 */  sb         $v0, 0x40($s1)

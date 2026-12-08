@@ -134,7 +134,7 @@ glabel func_004E8C80
     /* 3E8FC0 004E8E40 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 3E8FC4 004E8E44 040060C4 */  lwc1       $f0, 0x4($v1)
     /* 3E8FC8 004E8E48 070B0046 */  neg.s      $f12, $f1
-    /* 3E8FCC 004E8E4C 1415090C */  jal        func_00245450
+    /* 3E8FCC 004E8E4C 1415090C */  jal        GetNodeHeadingFromVector__8CGeneralFff
     /* 3E8FD0 004E8E50 47030046 */   neg.s     $f13, $f0
     /* 3E8FD4 004E8E54 FFFF5330 */  andi       $s3, $v0, 0xFFFF
     /* 3E8FD8 004E8E58 A4F20F0C */  jal        __nw__5CTaskFUi
