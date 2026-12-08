@@ -47,7 +47,7 @@ glabel func_004F6CB0
     /* 3F6EAC 004F6D2C 3F140200 */  dsra32     $v0, $v0, 16
     /* 3F6EB0 004F6D30 05004018 */  blez       $v0, .L004F6D48
     /* 3F6EB4 004F6D34 00000000 */   nop
-    /* 3F6EB8 004F6D38 5408848F */  lw         $a0, %gp_rel(D_0066BA44)($gp)
+    /* 3F6EB8 004F6D38 5408848F */  lw         $a0, %gp_rel(ms_pTaskAllocatorPool__6CPools)($gp)
     /* 3F6EBC 004F6D3C 70E2130C */  jal        Delete__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FP14CTaskAllocator
     /* 3F6EC0 004F6D40 2D282002 */   daddu     $a1, $s1, $zero
     /* 3F6EC4 004F6D44 00000000 */  nop

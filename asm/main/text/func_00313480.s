@@ -1512,10 +1512,10 @@ glabel func_00313480
     /* 214BAC 00314A2C 6002A527 */  addiu      $a1, $sp, 0x260
     /* 214BB0 00314A30 643B060C */  jal        Get__5CTextFPCc
     /* 214BB4 00314A34 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 214BB8 00314A38 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 214BB8 00314A38 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 214BBC 00314A3C FFFF4532 */  andi       $a1, $s2, 0xFFFF
     /* 214BC0 00314A40 2B381100 */  sltu       $a3, $zero, $s1
-    /* 214BC4 00314A44 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 214BC4 00314A44 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 214BC8 00314A48 444C0A0C */  jal        AddClock__14COnscreenTimerFUiPcb
     /* 214BCC 00314A4C 6002A627 */   addiu     $a2, $sp, 0x260
     /* 214BD0 00314A50 3F030010 */  b          .L00315750
@@ -1536,10 +1536,10 @@ glabel func_00313480
     /* 214C08 00314A88 643B060C */  jal        Get__5CTextFPCc
     /* 214C0C 00314A8C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 214C10 00314A90 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 214C14 00314A94 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 214C14 00314A94 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 214C18 00314A98 B0E02694 */  lhu        $a2, %lo(ScriptParams)($at)
     /* 214C1C 00314A9C FFFF2532 */  andi       $a1, $s1, 0xFFFF
-    /* 214C20 00314AA0 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 214C20 00314AA0 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 214C24 00314AA4 6002A727 */  addiu      $a3, $sp, 0x260
     /* 214C28 00314AA8 644C0A0C */  jal        func_00293190
     /* 214C2C 00314AAC 2D400000 */   daddu     $t0, $zero, $zero

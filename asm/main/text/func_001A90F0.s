@@ -78,7 +78,7 @@ glabel func_001A90F0
     /* A9360 001A91E0 2D182002 */  daddu      $v1, $s1, $zero
     /* A9364 001A91E4 ECFF6014 */  bnez       $v1, .L001A9198
     /* A9368 001A91E8 FFFF3126 */   addiu     $s1, $s1, -0x1
-    /* A936C 001A91EC 3808908F */  lw         $s0, %gp_rel(D_0066BA28)($gp)
+    /* A936C 001A91EC 3808908F */  lw         $s0, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* A9370 001A91F0 55000010 */  b          .L001A9348
     /* A9374 001A91F4 0800118E */   lw        $s1, 0x8($s0)
   .L001A91F8:

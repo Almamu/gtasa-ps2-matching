@@ -73,7 +73,7 @@ glabel func_0027D8D0
     /* 17DB2C 0027D9AC 00000000 */   nop
   .L0027D9B0:
     /* 17DB30 0027D9B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 17DB34 0027D9B4 ACF5090C */  jal        func_0027D6B0
+    /* 17DB34 0027D9B4 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17DB38 0027D9B8 4000A527 */   addiu     $a1, $sp, 0x40
     /* 17DB3C 0027D9BC 64004010 */  beqz       $v0, .L0027DB50
     /* 17DB40 0027D9C0 2D204000 */   daddu     $a0, $v0, $zero
@@ -93,7 +93,7 @@ glabel func_0027D8D0
     /* 17DB74 0027D9F4 00000000 */   nop
   .L0027D9F8:
     /* 17DB78 0027D9F8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 17DB7C 0027D9FC ACF5090C */  jal        func_0027D6B0
+    /* 17DB7C 0027D9FC ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17DB80 0027DA00 4000A527 */   addiu     $a1, $sp, 0x40
     /* 17DB84 0027DA04 4E004010 */  beqz       $v0, .L0027DB40
     /* 17DB88 0027DA08 2D204000 */   daddu     $a0, $v0, $zero
@@ -113,7 +113,7 @@ glabel func_0027D8D0
     /* 17DBBC 0027DA3C 00000000 */   nop
   .L0027DA40:
     /* 17DBC0 0027DA40 2D202002 */  daddu      $a0, $s1, $zero
-    /* 17DBC4 0027DA44 ACF5090C */  jal        func_0027D6B0
+    /* 17DBC4 0027DA44 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17DBC8 0027DA48 4000A527 */   addiu     $a1, $sp, 0x40
     /* 17DBCC 0027DA4C 38004010 */  beqz       $v0, .L0027DB30
     /* 17DBD0 0027DA50 2D204000 */   daddu     $a0, $v0, $zero
@@ -133,7 +133,7 @@ glabel func_0027D8D0
     /* 17DC04 0027DA84 00000000 */   nop
   .L0027DA88:
     /* 17DC08 0027DA88 2D202002 */  daddu      $a0, $s1, $zero
-    /* 17DC0C 0027DA8C ACF5090C */  jal        func_0027D6B0
+    /* 17DC0C 0027DA8C ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17DC10 0027DA90 4000A527 */   addiu     $a1, $sp, 0x40
     /* 17DC14 0027DA94 22004010 */  beqz       $v0, .L0027DB20
     /* 17DC18 0027DA98 2D204000 */   daddu     $a0, $v0, $zero
@@ -153,7 +153,7 @@ glabel func_0027D8D0
     /* 17DC4C 0027DACC 00000000 */   nop
   .L0027DAD0:
     /* 17DC50 0027DAD0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 17DC54 0027DAD4 ACF5090C */  jal        func_0027D6B0
+    /* 17DC54 0027DAD4 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17DC58 0027DAD8 4000A527 */   addiu     $a1, $sp, 0x40
     /* 17DC5C 0027DADC 0C004010 */  beqz       $v0, .L0027DB10
     /* 17DC60 0027DAE0 2D204000 */   daddu     $a0, $v0, $zero
@@ -205,7 +205,7 @@ glabel func_0027D8D0
     /* 17DCEC 0027DB6C 2D100000 */   daddu     $v0, $zero, $zero
   .L0027DB70:
     /* 17DCF0 0027DB70 2D202002 */  daddu      $a0, $s1, $zero
-    /* 17DCF4 0027DB74 ACF5090C */  jal        func_0027D6B0
+    /* 17DCF4 0027DB74 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17DCF8 0027DB78 F4014526 */   addiu     $a1, $s2, 0x1F4
     /* 17DCFC 0027DB7C 2D204000 */  daddu      $a0, $v0, $zero
     /* 17DD00 0027DB80 F4014526 */  addiu      $a1, $s2, 0x1F4

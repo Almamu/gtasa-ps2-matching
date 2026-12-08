@@ -268,7 +268,7 @@ glabel func_003F3470
     /* 2F39AC 003F382C 2D206002 */   daddu     $a0, $s3, $zero
     /* 2F39B0 003F3830 2D280002 */  daddu      $a1, $s0, $zero
     /* 2F39B4 003F3834 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2F39B8 003F3838 6C0E130C */  jal        func_004C39B0
+    /* 2F39B8 003F3838 6C0E130C */  jal        __ct__24CTaskComplexFallAndGetUpFii
     /* 2F39BC 003F383C 2D300000 */   daddu     $a2, $zero, $zero
     /* 2F39C0 003F3840 2D206002 */  daddu      $a0, $s3, $zero
   .L003F3844:

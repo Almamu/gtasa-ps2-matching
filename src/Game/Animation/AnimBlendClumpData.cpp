@@ -3,6 +3,7 @@
 
 CAnimBlendClumpData::CAnimBlendClumpData() throw()
 {
+    m_numFrames = 0;  // stored twice on the PS2 (10aee0, 10aee8)
     m_numFrames = 0;
     m_pExtractedVelocity = NULL;
     m_pFrameDataArray = NULL;

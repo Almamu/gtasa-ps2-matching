@@ -24,7 +24,7 @@ glabel DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D690C 002D678C 77004390 */  lbu        $v1, 0x77($v0)
     /* 1D6910 002D6790 11006014 */  bnez       $v1, .L002D67D8
     /* 1D6914 002D6794 00000000 */   nop
-    /* 1D6918 002D6798 88BD8393 */  lbu        $v1, %gp_rel(D_00666F78)($gp)
+    /* 1D6918 002D6798 88BD8393 */  lbu        $v1, %gp_rel(bShowUpdateStats__6CStats)($gp)
     /* 1D691C 002D679C 0E006010 */  beqz       $v1, .L002D67D8
     /* 1D6920 002D67A0 7000013C */   lui       $at, %hi(D_006FE66D)
     /* 1D6924 002D67A4 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
@@ -34,7 +34,7 @@ glabel DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D6934 002D67B4 00000000 */   nop
     /* 1D6938 002D67B8 07004014 */  bnez       $v0, .L002D67D8
     /* 1D693C 002D67BC 00000000 */   nop
-    /* 1D6940 002D67C0 0C0E8393 */  lbu        $v1, %gp_rel(D_0066BFFC)($gp)
+    /* 1D6940 002D67C0 0C0E8393 */  lbu        $v1, %gp_rel(m_byteB794D4__6CStats)($gp)
     /* 1D6944 002D67C4 04006014 */  bnez       $v1, .L002D67D8
     /* 1D6948 002D67C8 00000000 */   nop
     /* 1D694C 002D67CC 54178393 */  lbu        $v1, %gp_rel(num_menus_in_use__11CMenuSystem)($gp)
@@ -42,7 +42,7 @@ glabel DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D6954 002D67D4 FFFF0432 */   andi      $a0, $s0, 0xFFFF
   .L002D67D8:
     /* 1D6958 002D67D8 B2000010 */  b          .L002D6AA4
-    /* 1D695C 002D67DC 0C0E80A3 */   sb        $zero, %gp_rel(D_0066BFFC)($gp)
+    /* 1D695C 002D67DC 0C0E80A3 */   sb        $zero, %gp_rel(m_byteB794D4__6CStats)($gp)
   .L002D67E0:
     /* 1D6960 002D67E0 94590B0C */  jal        IsStatCapped__6CStatsFUs
     /* 1D6964 002D67E4 00000000 */   nop
@@ -194,13 +194,13 @@ glabel DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D6B90 002D6A10 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D6B94 002D6A14 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D6B98 002D6A18 00000000 */   nop
-    /* 1D6B9C 002D6A1C 9C5B0B0C */  jal        func_002D6E70
+    /* 1D6B9C 002D6A1C 9C5B0B0C */  jal        FindMaxNumberOfGroupMembers__6CStatsFv
     /* 1D6BA0 002D6A20 B804528C */   lw        $s2, 0x4B8($v0)
     /* 1D6BA4 002D6A24 43004392 */  lbu        $v1, 0x43($s2)
     /* 1D6BA8 002D6A28 2A084300 */  slt        $at, $v0, $v1
     /* 1D6BAC 002D6A2C 05002010 */  beqz       $at, .L002D6A44
     /* 1D6BB0 002D6A30 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 1D6BB4 002D6A34 9C5B0B0C */  jal        func_002D6E70
+    /* 1D6BB4 002D6A34 9C5B0B0C */  jal        FindMaxNumberOfGroupMembers__6CStatsFv
     /* 1D6BB8 002D6A38 00000000 */   nop
     /* 1D6BBC 002D6A3C 05000010 */  b          .L002D6A54
     /* 1D6BC0 002D6A40 00000000 */   nop

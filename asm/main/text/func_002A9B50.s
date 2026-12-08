@@ -144,9 +144,9 @@ glabel func_002A9B50
     /* 1A9EB8 002A9D38 00000000 */  nop
     /* 1A9EBC 002A9D3C 00000000 */  nop
     /* 1A9EC0 002A9D40 030D0046 */  div.s      $f20, $f1, $f0
-    /* 1A9EC4 002A9D44 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1A9EC4 002A9D44 8900053C */  lui        $a1, %hi(HudColour)
     /* 1A9EC8 002A9D48 7C00A427 */  addiu      $a0, $sp, 0x7C
-    /* 1A9ECC 002A9D4C 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1A9ECC 002A9D4C 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1A9ED0 002A9D50 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1A9ED4 002A9D54 2D300000 */   daddu     $a2, $zero, $zero
     /* 1A9ED8 002A9D58 7800A427 */  addiu      $a0, $sp, 0x78

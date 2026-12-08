@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "PostEffects.h"
 #include "../RwStuff/handy.h"
 #include "../RwStuff/lights.h"
@@ -572,9 +573,10 @@ void CPostEffects::ScriptDarknessFilterSwitch(bool n, Int32 alpha)
         m_DarknessFilterAlpha = m_DarknessFilterAlphaDefault;
     else
     {
+        // two tests on the PS2 (5132b0)
         if (alpha < 0)
             alpha = 0;
-        else if (alpha > 255)
+        if (alpha > 255)
             alpha = 255;
         m_DarknessFilterAlpha = alpha;
     }

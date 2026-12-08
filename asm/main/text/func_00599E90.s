@@ -753,9 +753,9 @@ glabel func_00599E90
     /* 49AAE0 0059A960 0800A228 */  slti       $v0, $a1, 0x8
     /* 49AAE4 0059A964 F4FF4014 */  bnez       $v0, .L0059A938
     /* 49AAE8 0059A968 00000000 */   nop
-    /* 49AAEC 0059A96C 7C00043C */  lui        $a0, %hi(D_007BFA70)
+    /* 49AAEC 0059A96C 7C00043C */  lui        $a0, %hi(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 49AAF0 0059A970 2D280002 */  daddu      $a1, $s0, $zero
-    /* 49AAF4 0059A974 70FA8424 */  addiu      $a0, $a0, %lo(D_007BFA70)
+    /* 49AAF4 0059A974 70FA8424 */  addiu      $a0, $a0, %lo(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 49AAF8 0059A978 1002A627 */  addiu      $a2, $sp, 0x210
     /* 49AAFC 0059A97C 88530A0C */  jal        Add__20CSpecialPlateHandlerFiPc
     /* 49AB00 0059A980 1802A0A3 */   sb        $zero, 0x218($sp)
@@ -1498,7 +1498,7 @@ glabel func_00599E90
     /* 49B568 0059B3E8 DCFE070C */  jal        func_001FFB70
     /* 49B56C 0059B3EC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 49B570 0059B3F0 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 49B574 0059B3F4 C0EA0A0C */  jal        func_002BAB00
+    /* 49B574 0059B3F4 C0EA0A0C */  jal        IsNextStationAllowed__6CTrainFP6CTrain
     /* 49B578 0059B3F8 2D208002 */   daddu     $a0, $s4, $zero
     /* 49B57C 0059B3FC FF005230 */  andi       $s2, $v0, 0xFF
     /* 49B580 0059B400 2D206002 */  daddu      $a0, $s3, $zero

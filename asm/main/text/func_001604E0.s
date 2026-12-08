@@ -399,7 +399,7 @@ glabel func_001604E0
     /* 60C14 00160A94 00000000 */   nop
     /* 60C18 00160A98 0D006014 */  bnez       $v1, .L00160AD0
     /* 60C1C 00160A9C 00000000 */   nop
-    /* 60C20 00160AA0 B84F0B0C */  jal        func_002D3EE0
+    /* 60C20 00160AA0 B84F0B0C */  jal        GetPercentageProgress__6CStatsFv
     /* 60C24 00160AA4 00000000 */   nop
     /* 60C28 00160AA8 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 60C2C 00160AAC 00088244 */  mtc1       $v0, $f1

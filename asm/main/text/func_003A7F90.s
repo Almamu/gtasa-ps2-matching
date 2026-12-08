@@ -767,7 +767,7 @@ glabel func_003A7F90
     /* 2A8C20 003A8AA0 0001A627 */  addiu      $a2, $sp, 0x100
     /* 2A8C24 003A8AA4 00608244 */  mtc1       $v0, $f12
     /* 2A8C28 003A8AA8 C800A727 */  addiu      $a3, $sp, 0xC8
-    /* 2A8C2C 003A8AAC 14D9040C */  jal        func_00136450
+    /* 2A8C2C 003A8AAC 14D9040C */  jal        AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df
     /* 2A8C30 003A8AB0 C800A0AF */   sw        $zero, 0xC8($sp)
     /* 2A8C34 003A8AB4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 2A8C38 003A8AB8 95000524 */  addiu      $a1, $zero, 0x95

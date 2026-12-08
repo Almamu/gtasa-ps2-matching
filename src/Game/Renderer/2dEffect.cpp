@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "2DEffect.h"
 
 #include <string.h>
@@ -100,6 +101,17 @@ struct RoadsignAttrFileStructure
     char textTabPtr[ROADSIGN_TEXT_SIZE];
 };
 
+// the constructors come ahead of the Flushes they call, as the PS2's (4a2f80, 4a3030) do: they call them
+CScriptedEffectPair::CScriptedEffectPair()
+{
+    Flush();
+}
+
+CScriptedEffectPairs::CScriptedEffectPairs()
+{
+    Flush();
+}
+
 CScriptedEffectPair::~CScriptedEffectPair()
 {
 }
@@ -129,6 +141,8 @@ void CScripted2dEffects::ReturnScripted2DEffect(int32 id)
     GetPedAttractorManager()->RemoveEffect(&ms_effects[id]);
 }
 
+// called, not inlined, by Init, AddScripted2DEffect and the constructor (4a3220)
+#pragma auto_inline off
 void CScriptedEffectPairs::Flush()
 {
     int i;
@@ -137,6 +151,7 @@ void CScriptedEffectPairs::Flush()
 
     m_iNoOfPairs = 0;
 }
+#pragma auto_inline on
 
 void CScriptedEffectPairs::AddPair(const CScriptedEffectPair &a)
 {
@@ -148,6 +163,8 @@ void CScriptedEffectPairs::AddPair(const CScriptedEffectPair &a)
 }
 
 // ms_effects' index of pEffect, or -1 if it isn't a scripted effect
+// called, not inlined, by GetEffectPairs (4a32b0)
+#pragma auto_inline off
 int CScripted2dEffects::GetIndex(const C2dEffect *pEffect)
 {
     int index = -1;
@@ -164,6 +181,7 @@ int CScripted2dEffects::GetIndex(const C2dEffect *pEffect)
 
     return index;
 }
+#pragma auto_inline on
 
 static void *RpGeometry2dEffectConstructor(void *pGeometry, RwInt32 offset, RwInt32 size)
 {
@@ -552,16 +570,6 @@ void CScripted2dEffects::Init()
         ms_useAgainFlags[i] = false;
         ms_radii[i] = -1.0f;
     }
-}
-
-CScriptedEffectPair::CScriptedEffectPair()
-{
-    Flush();
-}
-
-CScriptedEffectPairs::CScriptedEffectPairs()
-{
-    Flush();
 }
 
 int32 CScripted2dEffects::AddScripted2DEffect(const float fRadius)

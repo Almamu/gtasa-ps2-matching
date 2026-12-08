@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include <new>
 #include "VisibilityPlugins.h"
 #include "handy.h"
@@ -614,6 +615,7 @@ RpAtomic *CVisibilityPlugins::RenderVehicleHiDetailAlphaCB(RpAtomic *pAtomic)
         {
             if (!InsertAtomicIntoSortedList(pAtomic, gVehicleDistanceFromCamera - 0.0001f))
                 AtomicDefaultRenderCallBack(pAtomic);
+            return pAtomic;  // the PS2 returns here (2912f8, 291aa8)
         }
         else
         {
@@ -720,6 +722,7 @@ RpAtomic *CVisibilityPlugins::RenderTrainHiDetailAlphaCB(RpAtomic *pAtomic)
         {
             if (!InsertAtomicIntoSortedList(pAtomic, gVehicleDistanceFromCamera))
                 AtomicDefaultRenderCallBack(pAtomic);
+            return pAtomic;  // the PS2 returns here (291790)
         }
         else
         {
@@ -788,6 +791,7 @@ RpAtomic *CVisibilityPlugins::RenderVehicleHiDetailAlphaCB_BigVehicle(RpAtomic *
         {
             if (!InsertAtomicIntoSortedList(pAtomic, gVehicleDistanceFromCamera - 0.0001f))
                 AtomicDefaultRenderCallBack(pAtomic);
+            return pAtomic;  // the PS2 returns here (2912f8, 291aa8)
         }
         else
         {
@@ -914,7 +918,10 @@ void CVisibilityPlugins::SetAtomicRenderCallback(RpAtomic *pAtomic, RpAtomicCall
     if (renderCB == NULL)
         renderCB = AtomicDefaultRenderCallBack;
 
-    RpAtomicSetRenderCallBack(pAtomic, renderCB);
+    // RpAtomicSetRenderCallBack's body on the PS2 (291e50): it stores the callback and tests what it stored
+    pAtomic->renderCallBack = renderCB;
+    if (pAtomic->renderCallBack == NULL)
+        pAtomic->renderCallBack = AtomicDefaultRenderCallBack;
 }
 
 void CVisibilityPlugins::SetRenderWareCamera(RwCamera *pCamera)

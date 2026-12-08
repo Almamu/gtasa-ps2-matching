@@ -24,7 +24,7 @@ glabel CheckPoolsEmpty__6CPoolsFv
     /* 1663FC 0026627C F49B090C */  jal        func_00266FD0
     /* 166400 00266280 4008848F */   lw        $a0, %gp_rel(ms_pTaskPool__6CPools)($gp)
     /* 166404 00266284 5C9C090C */  jal        func_00267170
-    /* 166408 00266288 4408848F */   lw        $a0, %gp_rel(D_0066BA34)($gp)
+    /* 166408 00266288 4408848F */   lw        $a0, %gp_rel(ms_pEventPool__6CPools)($gp)
     /* 16640C 0026628C 0C99090C */  jal        func_00266430
     /* 166410 00266290 00000000 */   nop
     /* 166414 00266294 2D884000 */  daddu      $s1, $v0, $zero

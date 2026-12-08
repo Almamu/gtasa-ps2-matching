@@ -613,7 +613,7 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 496BC 0014953C FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 496C0 00149540 67006214 */  bne        $v1, $v0, .L001496E0
     /* 496C4 00149544 2D208002 */   daddu     $a0, $s4, $zero
-    /* 496C8 00149548 2CC5080C */  jal        func_002314B0
+    /* 496C8 00149548 2CC5080C */  jal        IsVisible__7CEntityFv
     /* 496CC 0014954C 00000000 */   nop
     /* 496D0 00149550 63004010 */  beqz       $v0, .L001496E0
     /* 496D4 00149554 00000000 */   nop

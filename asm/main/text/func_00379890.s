@@ -48,7 +48,7 @@ glabel RpAtomicClone
   .L00379918:
     /* 279A98 00379918 03008010 */  beqz       $a0, .L00379928
     /* 279A9C 0037991C 00000000 */   nop
-    /* 279AA0 00379920 7CF20D0C */  jal        func_0037C9F0
+    /* 279AA0 00379920 7CF20D0C */  jal        RpGeometryDestroy
     /* 279AA4 00379924 00000000 */   nop
   .L00379928:
     /* 279AA8 00379928 0A004012 */  beqz       $s2, .L00379954

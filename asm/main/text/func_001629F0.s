@@ -74,7 +74,7 @@ glabel func_001629F0
   jlabel .L00162AD8
     /* 62C58 00162AD8 6F00A593 */  lbu        $a1, 0x6F($sp)
     /* 62C5C 00162ADC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 62C60 00162AE0 D489050C */  jal        func_00162750
+    /* 62C60 00162AE0 D489050C */  jal        ProgressDoorDamage__14CDamageManagerFUcP11CAutomobile
     /* 62C64 00162AE4 2D304002 */   daddu     $a2, $s2, $zero
     /* 62C68 00162AE8 5D004010 */  beqz       $v0, .L00162C60
     /* 62C6C 00162AEC 00000000 */   nop

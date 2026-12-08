@@ -18,7 +18,7 @@ glabel func_00295C30
     /* 195DC4 00295C44 18008484 */  lh         $a0, 0x18($a0)
     /* 195DC8 00295C48 13008314 */  bne        $a0, $v1, .L00295C98
     /* 195DCC 00295C4C 00000000 */   nop
-    /* 195DD0 00295C50 640A8393 */  lbu        $v1, %gp_rel(D_0066BC54)($gp)
+    /* 195DD0 00295C50 640A8393 */  lbu        $v1, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)($gp)
     /* 195DD4 00295C54 0600601C */  bgtz       $v1, .L00295C70
     /* 195DD8 00295C58 00000000 */   nop
     /* 195DDC 00295C5C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

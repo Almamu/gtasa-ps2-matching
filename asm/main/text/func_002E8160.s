@@ -41,9 +41,9 @@ glabel func_002E8160
     /* 1E8350 002E81D0 2D200000 */   daddu     $a0, $zero, $zero
     /* 1E8354 002E81D4 B8A20A0C */  jal        func_002A8AE0
     /* 1E8358 002E81D8 02000424 */   addiu     $a0, $zero, 0x2
-    /* 1E835C 002E81DC 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1E835C 002E81DC 8900053C */  lui        $a1, %hi(HudColour)
     /* 1E8360 002E81E0 1C00A427 */  addiu      $a0, $sp, 0x1C
-    /* 1E8364 002E81E4 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1E8364 002E81E4 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1E8368 002E81E8 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1E836C 002E81EC 03000624 */   addiu     $a2, $zero, 0x3
     /* 1E8370 002E81F0 7CA20A0C */  jal        func_002A89F0

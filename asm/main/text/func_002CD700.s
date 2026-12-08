@@ -60,7 +60,7 @@ glabel func_002CD700
     /* 1CD930 002CD7B0 03004128 */  slti       $at, $v0, 0x3
     /* 1CD934 002CD7B4 04002010 */  beqz       $at, .L002CD7C8
     /* 1CD938 002CD7B8 00000000 */   nop
-    /* 1CD93C 002CD7BC 30350B0C */  jal        func_002CD4C0
+    /* 1CD93C 002CD7BC 30350B0C */  jal        StreamOneNewCar__10CStreamingFv
     /* 1CD940 002CD7C0 00000000 */   nop
     /* 1CD944 002CD7C4 00000000 */  nop
   .L002CD7C8:

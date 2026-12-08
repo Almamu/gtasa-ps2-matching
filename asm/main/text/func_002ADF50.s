@@ -465,9 +465,9 @@ glabel func_002ADF50
     /* 1AE758 002AE5D8 2D380000 */   daddu     $a3, $zero, $zero
     /* 1AE75C 002AE5DC 3CA30A0C */  jal        SetBackgroundColor__5CFontF5CRGBA
     /* 1AE760 002AE5E0 3C00A427 */   addiu     $a0, $sp, 0x3C
-    /* 1AE764 002AE5E4 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AE764 002AE5E4 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AE768 002AE5E8 3800A427 */  addiu      $a0, $sp, 0x38
-    /* 1AE76C 002AE5EC 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AE76C 002AE5EC 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AE770 002AE5F0 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1AE774 002AE5F4 04000624 */   addiu     $a2, $zero, 0x4
     /* 1AE778 002AE5F8 7CA20A0C */  jal        func_002A89F0
@@ -575,9 +575,9 @@ glabel func_002ADF50
     /* 1AE8EC 002AE76C 2D380000 */   daddu     $a3, $zero, $zero
     /* 1AE8F0 002AE770 3CA30A0C */  jal        SetBackgroundColor__5CFontF5CRGBA
     /* 1AE8F4 002AE774 3400A427 */   addiu     $a0, $sp, 0x34
-    /* 1AE8F8 002AE778 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AE8F8 002AE778 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AE8FC 002AE77C 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 1AE900 002AE780 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AE900 002AE780 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AE904 002AE784 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1AE908 002AE788 04000624 */   addiu     $a2, $zero, 0x4
     /* 1AE90C 002AE78C 7CA20A0C */  jal        func_002A89F0
@@ -671,9 +671,9 @@ glabel func_002ADF50
     /* 1AEA60 002AE8E0 00000000 */  nop
     /* 1AEA64 002AE8E4 2538E200 */  or         $a3, $a3, $v0
   .L002AE8E8:
-    /* 1AEA68 002AE8E8 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AEA68 002AE8E8 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AEA6C 002AE8EC 2C00A427 */  addiu      $a0, $sp, 0x2C
-    /* 1AEA70 002AE8F0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AEA70 002AE8F0 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AEA74 002AE8F4 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1AEA78 002AE8F8 04000624 */   addiu     $a2, $zero, 0x4
     /* 1AEA7C 002AE8FC 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -694,9 +694,9 @@ glabel func_002ADF50
     /* 1AEAB4 002AE934 00000000 */  nop
     /* 1AEAB8 002AE938 2538E200 */  or         $a3, $a3, $v0
   .L002AE93C:
-    /* 1AEABC 002AE93C 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AEABC 002AE93C 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AEAC0 002AE940 2800A427 */  addiu      $a0, $sp, 0x28
-    /* 1AEAC4 002AE944 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AEAC4 002AE944 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AEAC8 002AE948 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1AEACC 002AE94C 01000624 */   addiu     $a2, $zero, 0x1
     /* 1AEAD0 002AE950 3C0B8297 */  lhu        $v0, %gp_rel(D_0066BD2C)($gp)
@@ -783,9 +783,9 @@ glabel func_002ADF50
     /* 1AEBFC 002AEA7C 00000000 */  nop
     /* 1AEC00 002AEA80 2538E200 */  or         $a3, $a3, $v0
   .L002AEA84:
-    /* 1AEC04 002AEA84 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AEC04 002AEA84 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AEC08 002AEA88 2400A427 */  addiu      $a0, $sp, 0x24
-    /* 1AEC0C 002AEA8C 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AEC0C 002AEA8C 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AEC10 002AEA90 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1AEC14 002AEA94 04000624 */   addiu     $a2, $zero, 0x4
     /* 1AEC18 002AEA98 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -806,9 +806,9 @@ glabel func_002ADF50
     /* 1AEC50 002AEAD0 00000000 */  nop
     /* 1AEC54 002AEAD4 2538E200 */  or         $a3, $a3, $v0
   .L002AEAD8:
-    /* 1AEC58 002AEAD8 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AEC58 002AEAD8 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AEC5C 002AEADC 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 1AEC60 002AEAE0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AEC60 002AEAE0 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AEC64 002AEAE4 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1AEC68 002AEAE8 2D300000 */   daddu     $a2, $zero, $zero
     /* 1AEC6C 002AEAEC 3C0B8297 */  lhu        $v0, %gp_rel(D_0066BD2C)($gp)

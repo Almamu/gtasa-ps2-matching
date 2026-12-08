@@ -29,11 +29,11 @@ glabel func_0026FB30
     /* 16FCF0 0026FB70 02000524 */   addiu     $a1, $zero, 0x2
     /* 16FCF4 0026FB74 9046040C */  jal        DeActivateDirectional__Fv
     /* 16FCF8 0026FB78 00000000 */   nop
-    /* 16FCFC 0026FB7C 9846040C */  jal        func_00111A60
+    /* 16FCFC 0026FB7C 9846040C */  jal        SetAmbientColours__Fv
     /* 16FD00 0026FB80 00000000 */   nop
     /* 16FD04 0026FB84 A4AB0E0C */  jal        func_003AAE90
     /* 16FD08 0026FB88 00000000 */   nop
-    /* 16FD0C 0026FB8C F8490A0C */  jal        func_002927E0
+    /* 16FD0C 0026FB8C F8490A0C */  jal        RenderFadingEntities__18CVisibilityPluginsFv
     /* 16FD10 0026FB90 00000000 */   nop
     /* 16FD14 0026FB94 1000BFDF */  ld         $ra, 0x10($sp)
     /* 16FD18 0026FB98 0000B07B */  lq         $s0, 0x0($sp)

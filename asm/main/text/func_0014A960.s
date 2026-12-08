@@ -1797,7 +1797,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C4C4 0014C344 D300A2A3 */  sb         $v0, 0xD3($sp)
     /* 4C4C8 0014C348 82180246 */  mul.s      $f2, $f3, $f2
     /* 4C4CC 0014C34C 18200246 */  adda.s     $f4, $f2
-    /* 4C4D0 0014C350 54DA090C */  jal        func_00276950
+    /* 4C4D0 0014C350 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 4C4D4 0014C354 1C0D0046 */   madd.s    $f20, $f1, $f0
     /* 4C4D8 0014C358 309C83C7 */  lwc1       $f3, %gp_rel(D_00664E20)($gp)
     /* 4C4DC 0014C35C 8040023C */  lui        $v0, (0x40800000 >> 16)

@@ -850,7 +850,7 @@ glabel func_002FB4C0
     /* 1FC260 002FC0E0 2D202002 */   daddu     $a0, $s1, $zero
     /* 1FC264 002FC0E4 E0E0050C */  jal        func_00178380
     /* 1FC268 002FC0E8 00000000 */   nop
-    /* 1FC26C 002FC0EC 5CE4050C */  jal        func_00179170
+    /* 1FC26C 002FC0EC 5CE4050C */  jal        ProcessWeapons__8CVehicleFv
     /* 1FC270 002FC0F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 1FC274 002FC0F4 8400013C */  lui        $at, %hi(D_0084072C)
     /* 1FC278 002FC0F8 2C072390 */  lbu        $v1, %lo(D_0084072C)($at)

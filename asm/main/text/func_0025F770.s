@@ -38,11 +38,11 @@ glabel GetLightingTotal__9CPhysicalCFv
     /* 15F950 0025F7D0 01001064 */  daddiu     $s0, $zero, 0x1
     /* 15F954 0025F7D4 00000000 */  nop
   .L0025F7D8:
-    /* 15F958 0025F7D8 FCEC090C */  jal        GetAmbientRed_BeforeBrightness__10CTimeCycleFv
+    /* 15F958 0025F7D8 FCEC090C */  jal        GetAmbientRed__10CTimeCycleFv
     /* 15F95C 0025F7DC 2C0134C6 */   lwc1      $f20, 0x12C($s1)
-    /* 15F960 0025F7E0 04ED090C */  jal        GetAmbientGreen_BeforeBrightness__10CTimeCycleFv
+    /* 15F960 0025F7E0 04ED090C */  jal        GetAmbientGreen__10CTimeCycleFv
     /* 15F964 0025F7E4 46050046 */   mov.s     $f21, $f0
-    /* 15F968 0025F7E8 0CED090C */  jal        GetAmbientBlue_BeforeBrightness__10CTimeCycleFv
+    /* 15F968 0025F7E8 0CED090C */  jal        GetAmbientBlue__10CTimeCycleFv
     /* 15F96C 0025F7EC 40AD0046 */   add.s     $f21, $f21, $f0
     /* 15F970 0025F7F0 40001546 */  add.s      $f1, $f0, $f21
     /* 15F974 0025F7F4 AA3E023C */  lui        $v0, (0x3EAAAA9F >> 16)

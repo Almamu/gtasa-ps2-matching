@@ -61,7 +61,7 @@ glabel func_0038B790
     /* 28B9CC 0038B84C 92DE0D0C */  jal        func_00377A48
     /* 28B9D0 0038B850 2D200002 */   daddu     $a0, $s0, $zero
     /* 28B9D4 0038B854 2D284000 */  daddu      $a1, $v0, $zero
-    /* 28B9D8 0038B858 90F70C0C */  jal        func_0033DE40
+    /* 28B9D8 0038B858 90F70C0C */  jal        RwCameraFrustumTestSphere
     /* 28B9DC 0038B85C 2D204002 */   daddu     $a0, $s2, $zero
     /* 28B9E0 0038B860 06004010 */  beqz       $v0, .L0038B87C
     /* 28B9E4 0038B864 2D200002 */   daddu     $a0, $s0, $zero
@@ -108,7 +108,7 @@ glabel func_0038B790
     /* 28BA74 0038B8F4 92DE0D0C */  jal        func_00377A48
     /* 28BA78 0038B8F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 28BA7C 0038B8FC 2D284000 */  daddu      $a1, $v0, $zero
-    /* 28BA80 0038B900 90F70C0C */  jal        func_0033DE40
+    /* 28BA80 0038B900 90F70C0C */  jal        RwCameraFrustumTestSphere
     /* 28BA84 0038B904 2D204002 */   daddu     $a0, $s2, $zero
     /* 28BA88 0038B908 06004010 */  beqz       $v0, .L0038B924
     /* 28BA8C 0038B90C 2D200002 */   daddu     $a0, $s0, $zero
@@ -150,7 +150,7 @@ glabel func_0038B790
     /* 28BB0C 0038B98C 92DE0D0C */  jal        func_00377A48
     /* 28BB10 0038B990 2D200002 */   daddu     $a0, $s0, $zero
     /* 28BB14 0038B994 2D284000 */  daddu      $a1, $v0, $zero
-    /* 28BB18 0038B998 90F70C0C */  jal        func_0033DE40
+    /* 28BB18 0038B998 90F70C0C */  jal        RwCameraFrustumTestSphere
     /* 28BB1C 0038B99C 2D204002 */   daddu     $a0, $s2, $zero
     /* 28BB20 0038B9A0 0E004010 */  beqz       $v0, .L0038B9DC
     /* 28BB24 0038B9A4 2D200002 */   daddu     $a0, $s0, $zero

@@ -23,11 +23,11 @@ glabel func_002F28C0
     /* 1F2A68 002F28E8 3000B37F */  sq         $s3, 0x30($sp)
     /* 1F2A6C 002F28EC 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F2A70 002F28F0 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1F2A74 002F28F4 8200123C */  lui        $s2, %hi(D_0081AF60)
+    /* 1F2A74 002F28F4 8200123C */  lui        $s2, %hi(ms_directionArrows__10C3dMarkers)
     /* 1F2A78 002F28F8 0000B07F */  sq         $s0, 0x0($sp)
     /* 1F2A7C 002F28FC 8200113C */  lui        $s1, %hi(D_008250D0)
     /* 1F2A80 002F2900 D000A0A3 */  sb         $zero, 0xD0($sp)
-    /* 1F2A84 002F2904 60AF5226 */  addiu      $s2, $s2, %lo(D_0081AF60)
+    /* 1F2A84 002F2904 60AF5226 */  addiu      $s2, $s2, %lo(ms_directionArrows__10C3dMarkers)
     /* 1F2A88 002F2908 D0503126 */  addiu      $s1, $s1, %lo(D_008250D0)
     /* 1F2A8C 002F290C 00000000 */  nop
   .L002F2910:
@@ -90,7 +90,7 @@ glabel func_002F28C0
     /* 1F2B6C 002F29EC 2D206002 */   daddu     $a0, $s3, $zero
     /* 1F2B70 002F29F0 2D206002 */  daddu      $a0, $s3, $zero
     /* 1F2B74 002F29F4 0002A527 */  addiu      $a1, $sp, 0x200
-    /* 1F2B78 002F29F8 60FC0C0C */  jal        func_0033F180
+    /* 1F2B78 002F29F8 60FC0C0C */  jal        RwFrameTranslate
     /* 1F2B7C 002F29FC 2D300000 */   daddu     $a2, $zero, $zero
     /* 1F2B80 002F2A00 140040C6 */  lwc1       $f0, 0x14($s2)
     /* 1F2B84 002F2A04 F401A227 */  addiu      $v0, $sp, 0x1F4
@@ -268,7 +268,7 @@ glabel func_002F28C0
     /* 1F2E2C 002F2CAC 2D0F80A3 */  sb         $zero, %gp_rel(D_0066C11D)($gp)
     /* 1F2E30 002F2CB0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F2E34 002F2CB4 2E0F80A3 */   sb        $zero, %gp_rel(D_0066C11E)($gp)
-    /* 1F2E38 002F2CB8 1EE50D0C */  jal        func_00379478
+    /* 1F2E38 002F2CB8 1EE50D0C */  jal        RpClumpRender
     /* 1F2E3C 002F2CBC 2D208002 */   daddu     $a0, $s4, $zero
     /* 1F2E40 002F2CC0 2001A0C7 */  lwc1       $f0, 0x120($sp)
     /* 1F2E44 002F2CC4 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
@@ -322,7 +322,7 @@ glabel func_002F28C0
     /* 1F2F04 002F2D84 2C00428E */  lw         $v0, 0x2C($s2)
     /* 1F2F08 002F2D88 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F2F0C 002F2D8C 2F0F82A3 */   sb        $v0, %gp_rel(D_0066C11F)($gp)
-    /* 1F2F10 002F2D90 1EE50D0C */  jal        func_00379478
+    /* 1F2F10 002F2D90 1EE50D0C */  jal        RpClumpRender
     /* 1F2F14 002F2D94 2D208002 */   daddu     $a0, $s4, $zero
     /* 1F2F18 002F2D98 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 1F2F1C 002F2D9C FFFF0524 */  addiu      $a1, $zero, -0x1

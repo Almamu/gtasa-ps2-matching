@@ -125,7 +125,7 @@ glabel UpdateVariables__6CTimerFf
     /* 17B9C4 0027B844 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 17B9C8 0027B848 05006014 */  bnez       $v1, .L0027B860
     /* 17B9CC 0027B84C 00000000 */   nop
-    /* 17B9D0 0027B850 240F8393 */  lbu        $v1, %gp_rel(D_0066C114)($gp)
+    /* 17B9D0 0027B850 240F8393 */  lbu        $v1, %gp_rel(bSnapShotActive__10CSpecialFX)($gp)
     /* 17B9D4 0027B854 02006014 */  bnez       $v1, .L0027B860
     /* 17B9D8 0027B858 00000000 */   nop
     /* 17B9DC 0027B85C 440980E7 */  swc1       $f0, %gp_rel(ms_fTimeStepNonClipped__6CTimer)($gp)

@@ -19,7 +19,7 @@ glabel func_00508650
     /* 4087E8 00508668 0D004014 */  bnez       $v0, .L005086A0
     /* 4087EC 0050866C 00000000 */   nop
     /* 4087F0 00508670 F822140C */  jal        func_00508BE0
-    /* 4087F4 00508674 5815848F */   lw        $a0, %gp_rel(D_0066C748)($gp)
+    /* 4087F4 00508674 5815848F */   lw        $a0, %gp_rel(m_gEnvMapPipeAtmDataPool__24CCustomCarEnvMapPipeline)($gp)
     /* 4087F8 00508678 000002AE */  sw         $v0, 0x0($s0)
     /* 4087FC 0050867C 0000028E */  lw         $v0, 0x0($s0)
     /* 408800 00508680 03004014 */  bnez       $v0, .L00508690

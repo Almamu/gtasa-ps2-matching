@@ -28,7 +28,7 @@ glabel func_00379A00
   .L00379A3C:
     /* 279BBC 00379A3C 04008010 */  beqz       $a0, .L00379A50
     /* 279BC0 00379A40 01004232 */   andi      $v0, $s2, 0x1
-    /* 279BC4 00379A44 7CF20D0C */  jal        func_0037C9F0
+    /* 279BC4 00379A44 7CF20D0C */  jal        RpGeometryDestroy
     /* 279BC8 00379A48 00000000 */   nop
     /* 279BCC 00379A4C 01004232 */  andi       $v0, $s2, 0x1
   .L00379A50:

@@ -43,9 +43,9 @@ glabel func_002A9A30
     /* 1A9C20 002A9AA0 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 1A9C24 002A9AA4 08000424 */   addiu     $a0, $zero, 0x8
     /* 1A9C28 002A9AA8 440041C6 */  lwc1       $f1, 0x44($s2)
-    /* 1A9C2C 002A9AAC 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1A9C2C 002A9AAC 8900053C */  lui        $a1, %hi(HudColour)
     /* 1A9C30 002A9AB0 5C00A427 */  addiu      $a0, $sp, 0x5C
-    /* 1A9C34 002A9AB4 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1A9C34 002A9AB4 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1A9C38 002A9AB8 03000624 */  addiu      $a2, $zero, 0x3
     /* 1A9C3C 002A9ABC 030D0046 */  div.s      $f20, $f1, $f0
     /* 1A9C40 002A9AC0 00000000 */  nop

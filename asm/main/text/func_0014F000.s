@@ -25,7 +25,7 @@ glabel func_0014F000
     /* 4F1B0 0014F030 2B026014 */  bnez       $v1, .L0014F8E0
     /* 4F1B4 0014F034 2D888000 */   daddu     $s1, $a0, $zero
     /* 4F1B8 0014F038 01000324 */  addiu      $v1, $zero, 0x1
-    /* 4F1BC 0014F03C 3C0D83A3 */  sb         $v1, %gp_rel(D_0066BF2C)($gp)
+    /* 4F1BC 0014F03C 3C0D83A3 */  sb         $v1, %gp_rel(m_bStreamHarvesterModelsThisFrame__10CStreaming)($gp)
     /* 4F1C0 0014F040 480021C6 */  lwc1       $f1, 0x48($s1)
     /* 4F1C4 0014F044 1400308E */  lw         $s0, 0x14($s1)
     /* 4F1C8 0014F048 440020C6 */  lwc1       $f0, 0x44($s1)
@@ -420,21 +420,21 @@ glabel func_0014F000
     /* 4F77C 0014F5FC 00000000 */  nop
   jlabel .L0014F600
     /* 4F780 0014F600 0B000010 */  b          .L0014F630
-    /* 4F784 0014F604 6CC59297 */   lhu       $s2, %gp_rel(D_0066775C)($gp)
+    /* 4F784 0014F604 6CC59297 */   lhu       $s2, %gp_rel(MI_HARVESTERBODYPART1)($gp)
   jlabel .L0014F608
     /* 4F788 0014F608 09000010 */  b          .L0014F630
-    /* 4F78C 0014F60C 70C59297 */   lhu       $s2, %gp_rel(D_00667760)($gp)
+    /* 4F78C 0014F60C 70C59297 */   lhu       $s2, %gp_rel(MI_HARVESTERBODYPART2)($gp)
   jlabel .L0014F610
     /* 4F790 0014F610 07000010 */  b          .L0014F630
-    /* 4F794 0014F614 74C59297 */   lhu       $s2, %gp_rel(D_00667764)($gp)
+    /* 4F794 0014F614 74C59297 */   lhu       $s2, %gp_rel(MI_HARVESTERBODYPART3)($gp)
   jlabel .L0014F618
     /* 4F798 0014F618 05000010 */  b          .L0014F630
-    /* 4F79C 0014F61C 70C59297 */   lhu       $s2, %gp_rel(D_00667760)($gp)
+    /* 4F79C 0014F61C 70C59297 */   lhu       $s2, %gp_rel(MI_HARVESTERBODYPART2)($gp)
   jlabel .L0014F620
     /* 4F7A0 0014F620 03000010 */  b          .L0014F630
-    /* 4F7A4 0014F624 78C59297 */   lhu       $s2, %gp_rel(D_00667768)($gp)
+    /* 4F7A4 0014F624 78C59297 */   lhu       $s2, %gp_rel(MI_HARVESTERBODYPART4)($gp)
   jlabel .L0014F628
-    /* 4F7A8 0014F628 6CC59297 */  lhu        $s2, %gp_rel(D_0066775C)($gp)
+    /* 4F7A8 0014F628 6CC59297 */  lhu        $s2, %gp_rel(MI_HARVESTERBODYPART1)($gp)
     /* 4F7AC 0014F62C 00000000 */  nop
   jlabel .L0014F630
     /* 4F7B0 0014F630 4837120C */  jal        ShootLimbs__13CLocalisationFv

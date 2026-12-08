@@ -11,15 +11,15 @@ nonmatching func_00292300, 0x3C
 
 glabel func_00292300
     /* 192480 00292300 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 192484 00292304 2900023C */  lui        $v0, %hi(func_002923A0)
+    /* 192484 00292304 2900023C */  lui        $v0, %hi(RenderEntity__18CVisibilityPluginsFPvf)
     /* 192488 00292308 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 19248C 0029230C A0234224 */  addiu      $v0, $v0, %lo(func_002923A0)
+    /* 19248C 0029230C A0234224 */  addiu      $v0, $v0, %lo(RenderEntity__18CVisibilityPluginsFPvf)
     /* 192490 00292310 1000A4AF */  sw         $a0, 0x10($sp)
     /* 192494 00292314 1800ACE7 */  swc1       $f12, 0x18($sp)
-    /* 192498 00292318 7B00043C */  lui        $a0, %hi(D_007B7840)
+    /* 192498 00292318 7B00043C */  lui        $a0, %hi(m_alphaUnderwaterEntityList__18CVisibilityPlugins)
     /* 19249C 0029231C 1400A2AF */  sw         $v0, 0x14($sp)
-    /* 1924A0 00292320 40788424 */  addiu      $a0, $a0, %lo(D_007B7840)
-    /* 1924A4 00292324 004B0A0C */  jal        func_00292C00
+    /* 1924A0 00292320 40788424 */  addiu      $a0, $a0, %lo(m_alphaUnderwaterEntityList__18CVisibilityPlugins)
+    /* 1924A4 00292324 004B0A0C */  jal        InsertSorted__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_FRCQ218CVisibilityPlugins15AlphaObjectInfo
     /* 1924A8 00292328 1000A527 */   addiu     $a1, $sp, 0x10
     /* 1924AC 0029232C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1924B0 00292330 2B100200 */  sltu       $v0, $zero, $v0

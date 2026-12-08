@@ -37,7 +37,7 @@ dlabel __vt__9CQuadBike
     /* 55D6DC 0065D55C 704E1400 */ .word func_00144E70
     /* 55D6E0 0065D560 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D6E4 0065D564 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55D6E8 0065D568 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+    /* 55D6E8 0065D568 20E31700 */ .word func_0017E320
     /* 55D6EC 0065D56C 50541400 */ .word func_00145450
     /* 55D6F0 0065D570 70541400 */ .word func_00145470
     /* 55D6F4 0065D574 F0541400 */ .word func_001454F0

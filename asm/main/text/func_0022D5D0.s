@@ -11,7 +11,7 @@ nonmatching func_0022D5D0, 0x8
 
 glabel func_0022D5D0
     /* 12D750 0022D5D0 BCB50808 */  j          func_0022D6F0
-    /* 12D754 0022D5D4 3808848F */   lw        $a0, %gp_rel(D_0066BA28)($gp)
+    /* 12D754 0022D5D4 3808848F */   lw        $a0, %gp_rel(ms_pDummyPool__6CPools)($gp)
 endlabel func_0022D5D0
     /* 12D758 0022D5D8 00000000 */  nop
     /* 12D75C 0022D5DC 00000000 */  nop

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // FAKEMATCH (#4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of its
 // own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
 // them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
@@ -52,6 +53,8 @@ void CMatrix::Detach()
     m_pRwMat = NULL;
 }
 
+// called, not inlined, by Update (10ece0)
+#pragma auto_inline off
 void CMatrix::UpdateMatrix(RwMatrix *pMatrix)
 {
     xx = pMatrix->right.x;
@@ -67,7 +70,10 @@ void CMatrix::UpdateMatrix(RwMatrix *pMatrix)
     ty = pMatrix->pos.y;
     tz = pMatrix->pos.z;
 }
+#pragma auto_inline on
 
+// called, not inlined, by UpdateRW (10ed80)
+#pragma auto_inline off
 void CMatrix::UpdateRwMatrix(RwMatrix *pRwMatrix) const
 {
     pRwMatrix->right.x = xx;
@@ -84,6 +90,7 @@ void CMatrix::UpdateRwMatrix(RwMatrix *pRwMatrix) const
     pRwMatrix->pos.z = tz;
     RwMatrixUpdate(pRwMatrix);
 }
+#pragma auto_inline on
 
 void CMatrix::CopyOnlyMatrix(const CMatrix &m)
 {

@@ -137,12 +137,10 @@ void CShadows::AddPermanentShadow(UInt8 Type, RwTexture *pTexture, CVector *pCoo
                                   float SideX, float SideY, Int16 Brightness, UInt8 Red, UInt8 Green, UInt8 Blue,
                                   float ShadowDepth, UInt32 Duration, float TextureScale)
 {
-    int32 C;
-    for (C = 0; C < MAX_PERMANENT_SHADOWS; C++)
-    {
-        if (aPermanentShadows[C].Type == SHAD_TYPE_NONE)
-            break;
-    }
+    // the PS2 tests the count first (113580)
+    int32 C = 0;
+    while (C < MAX_PERMANENT_SHADOWS && aPermanentShadows[C].Type != SHAD_TYPE_NONE)
+        C++;
 
     if (C >= MAX_PERMANENT_SHADOWS)
     {

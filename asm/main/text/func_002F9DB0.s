@@ -45,7 +45,7 @@ glabel func_002F9DB0
     /* 1F9FA8 002F9E28 7000043C */  lui        $a0, %hi(D_006FE634)
     /* 1F9FAC 002F9E2C 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L002F9E30:
-    /* 1F9FB0 002F9E30 DC1B0C0C */  jal        func_00306F70
+    /* 1F9FB0 002F9E30 DC1B0C0C */  jal        FindMirrorAttributesForCoors__10CCullZonesF7CVector
     /* 1F9FB4 002F9E34 00000000 */   nop
     /* 1F9FB8 002F9E38 03004010 */  beqz       $v0, .L002F9E48
     /* 1F9FBC 002F9E3C 2D804000 */   daddu     $s0, $v0, $zero

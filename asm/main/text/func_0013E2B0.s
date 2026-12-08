@@ -243,7 +243,7 @@ glabel func_0013E2B0
   .L0013E630:
     /* 3E7B0 0013E630 11000012 */  beqz       $s0, .L0013E678
     /* 3E7B4 0013E634 E0052426 */   addiu     $a0, $s1, 0x5E0
-    /* 3E7B8 0013E638 208A050C */  jal        func_00162880
+    /* 3E7B8 0013E638 208A050C */  jal        ProgressPanelDamage__14CDamageManagerFUc
     /* 3E7BC 0013E63C 04000524 */   addiu     $a1, $zero, 0x4
     /* 3E7C0 0013E640 0D004010 */  beqz       $v0, .L0013E678
     /* 3E7C4 0013E644 E0052426 */   addiu     $a0, $s1, 0x5E0
@@ -253,7 +253,7 @@ glabel func_0013E2B0
     /* 3E7D4 0013E654 05004314 */  bne        $v0, $v1, .L0013E66C
     /* 3E7D8 0013E658 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E7DC 0013E65C E0052426 */  addiu      $a0, $s1, 0x5E0
-    /* 3E7E0 0013E660 208A050C */  jal        func_00162880
+    /* 3E7E0 0013E660 208A050C */  jal        ProgressPanelDamage__14CDamageManagerFUc
     /* 3E7E4 0013E664 04000524 */   addiu     $a1, $zero, 0x4
     /* 3E7E8 0013E668 2D202002 */  daddu      $a0, $s1, $zero
   .L0013E66C:

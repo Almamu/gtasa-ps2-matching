@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include <new>
 #include "weather.h"
 #include "../Audio/AEWeatherAudioEntity.h"

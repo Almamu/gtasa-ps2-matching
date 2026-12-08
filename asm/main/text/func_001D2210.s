@@ -355,7 +355,7 @@ glabel func_001D2210
     /* D28A8 001D2728 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* D28AC 001D272C B48F090C */  jal        FindPlayerVehicle__Fib
     /* D28B0 001D2730 2D280000 */   daddu     $a1, $zero, $zero
-    /* D28B4 001D2734 E4CF050C */  jal        func_00173F90
+    /* D28B4 001D2734 E4CF050C */  jal        PickRandomPassenger__8CVehicleFv
     /* D28B8 001D2738 2D204000 */   daddu     $a0, $v0, $zero
     /* D28BC 001D273C 0A004010 */  beqz       $v0, .L001D2768
     /* D28C0 001D2740 2D204000 */   daddu     $a0, $v0, $zero

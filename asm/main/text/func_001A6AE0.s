@@ -92,7 +92,7 @@ glabel func_001A6AE0
     /* A6D88 001A6C08 2D400000 */  daddu      $t0, $zero, $zero
     /* A6D8C 001A6C0C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* A6D90 001A6C10 2D480000 */   daddu     $t1, $zero, $zero
-    /* A6D94 001A6C14 9C5B0B0C */  jal        func_002D6E70
+    /* A6D94 001A6C14 9C5B0B0C */  jal        FindMaxNumberOfGroupMembers__6CStatsFv
     /* A6D98 001A6C18 00000000 */   nop
     /* A6D9C 001A6C1C B804438E */  lw         $v1, 0x4B8($s2)
     /* A6DA0 001A6C20 43006390 */  lbu        $v1, 0x43($v1)

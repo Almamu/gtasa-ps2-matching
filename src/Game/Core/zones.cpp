@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "zones.h"
 #include "Game.h"
 #include "Timer.h"
@@ -62,6 +63,8 @@ void CTheZones::ResetZonesRevealed()
     }
 }
 
+// called, not inlined, by SetCurrentZoneAsUnlocked (293870)
+#pragma auto_inline off
 bool8 CTheZones::GetCurrentZoneLockedOrUnlocked(float x, float y)
 {
     if (ZonesVisited[(UInt8)((x + 3000.0f) / ZONES_VISITED_CELL_SIZE)]
@@ -69,6 +72,7 @@ bool8 CTheZones::GetCurrentZoneLockedOrUnlocked(float x, float y)
         return true;
     return false;
 }
+#pragma auto_inline on
 
 void CTheZones::AssignZoneInfoForThisZone(UInt16 NewZoneIndex)
 {
@@ -119,6 +123,8 @@ Bool8 CTheZones::PointLiesWithinZone(const CVector *pPoint, CZone *pZone)
     return false;
 }
 
+// called, not inlined, by SetCurrentZoneAsUnlocked (2942e0)
+#pragma auto_inline off
 eLevelName CTheZones::GetLevelFromPosition(const CVector *pPoint)
 {
     CZone *pCurrentSmallestZone = &MapZoneArray[0];
@@ -137,6 +143,7 @@ eLevelName CTheZones::GetLevelFromPosition(const CVector *pPoint)
 
     return (eLevelName)pCurrentSmallestZone->Level;
 }
+#pragma auto_inline on
 
 CZone *CTheZones::FindSmallestZoneForPosition(const CVector *pPoint, Bool8 bCheckForNavigationZonesOnly)
 {
@@ -326,6 +333,8 @@ void CTheZones::Init()
     MapZoneArray[0].Level = LEVEL_GENERIC;
 }
 
+// called, not inlined, by Update (293700)
+#pragma auto_inline off
 void CTheZones::SetCurrentZoneAsUnlocked()
 {
     CVector playerPosn = FindPlayerCoors();
@@ -342,6 +351,7 @@ void CTheZones::SetCurrentZoneAsUnlocked()
         }
     }
 }
+#pragma auto_inline on
 
 void CTheZones::CreateZone(Char *pNewInfoLabel, eZoneType NewZoneType, float NewX1, float NewY1, float NewZ1,
                            float NewX2, float NewY2, float NewZ2, eLevelName level, Char *pTextLabel)

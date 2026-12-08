@@ -29,9 +29,9 @@ glabel AddReplacementUpgrade__8CVehicleFii
     /* 780D0 00177F50 5C00A627 */  addiu      $a2, $sp, 0x5C
     /* 780D4 00177F54 42FC0C0C */  jal        RwFrameForAllObjects
     /* 780D8 00177F58 5C00A0AF */   sw        $zero, 0x5C($sp)
-    /* 780DC 00177F5C 1700053C */  lui        $a1, %hi(func_00177710)
+    /* 780DC 00177F5C 1700053C */  lui        $a1, %hi(RemoveObjectsCB__FP7RwFramePv)
     /* 780E0 00177F60 2D202002 */  daddu      $a0, $s1, $zero
-    /* 780E4 00177F64 1077A524 */  addiu      $a1, $a1, %lo(func_00177710)
+    /* 780E4 00177F64 1077A524 */  addiu      $a1, $a1, %lo(RemoveObjectsCB__FP7RwFramePv)
     /* 780E8 00177F68 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 780EC 00177F6C 5C00A627 */   addiu     $a2, $sp, 0x5C
     /* 780F0 00177F70 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)

@@ -67,7 +67,7 @@ glabel func_00246700
     /* 146948 002467C8 FD000010 */  b          .L00246BC0
     /* 14694C 002467CC 77FA20A0 */   sb        $zero, %lo(D_006FFA77)($at)
   .L002467D0:
-    /* 146950 002467D0 60C20A0C */  jal        func_002B0980
+    /* 146950 002467D0 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 146954 002467D4 00000000 */   nop
     /* 146958 002467D8 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 14695C 002467DC 00000000 */   nop

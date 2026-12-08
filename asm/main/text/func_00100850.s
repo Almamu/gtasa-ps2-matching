@@ -49,7 +49,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* A54 001008D4 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* A58 001008D8 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* A5C 001008DC 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* A60 001008E0 1C0D908F */  lw         $s0, %gp_rel(D_0066BF0C)($gp)
+    /* A60 001008E0 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* A64 001008E4 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* A68 001008E8 01003126 */  addiu      $s1, $s1, 0x1
     /* A6C 001008EC 21106200 */  addu       $v0, $v1, $v0
@@ -71,7 +71,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* AA8 00100928 01000524 */   addiu     $a1, $zero, 0x1
     /* AAC 0010092C 00000000 */  nop
   .L00100930:
-    /* AB0 00100930 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* AB0 00100930 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* AB4 00100934 10000216 */  bne        $s0, $v0, .L00100978
     /* AB8 00100938 0D00212A */   slti      $at, $s1, 0xD
     /* ABC 0010093C 0E002014 */  bnez       $at, .L00100978
@@ -134,7 +134,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* B8C 00100A0C 2D880000 */   daddu     $s1, $zero, $zero
   .L00100A10:
     /* B90 00100A10 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
-    /* B94 00100A14 1C0D908F */  lw         $s0, %gp_rel(D_0066BF0C)($gp)
+    /* B94 00100A14 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* B98 00100A18 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* B9C 00100A1C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* BA0 00100A20 01003126 */  addiu      $s1, $s1, 0x1
@@ -157,7 +157,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* BE0 00100A60 01000524 */   addiu     $a1, $zero, 0x1
     /* BE4 00100A64 00000000 */  nop
   .L00100A68:
-    /* BE8 00100A68 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* BE8 00100A68 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* BEC 00100A6C 10000216 */  bne        $s0, $v0, .L00100AB0
     /* BF0 00100A70 0D00212A */   slti      $at, $s1, 0xD
     /* BF4 00100A74 0E002014 */  bnez       $at, .L00100AB0

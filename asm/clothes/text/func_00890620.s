@@ -57,7 +57,7 @@ glabel func_00890620
     /* 2D48 008906C8 E83A2426 */  addiu      $a0, $s1, 0x3AE8
     /* 2D4C 008906CC 6800A68F */  lw         $a2, 0x68($sp)
     /* 2D50 008906D0 4814878F */  lw         $a3, 0x1448($gp) /* Failed to symbolize address 0x0066C638 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 2D54 008906D4 F0200B0C */  jal        func_002C83C0
+    /* 2D54 008906D4 F0200B0C */  jal        RequestFile__10CStreamingFiiiii
     /* 2D58 008906D8 48000824 */   addiu     $t0, $zero, 0x48
     /* 2D5C 008906DC 00000000 */  nop
   .L008906E0:
@@ -137,7 +137,7 @@ glabel func_00890620
     /* 2E60 008907E0 E83A2426 */  addiu      $a0, $s1, 0x3AE8
     /* 2E64 008907E4 6000A68F */  lw         $a2, 0x60($sp)
     /* 2E68 008907E8 4814878F */  lw         $a3, 0x1448($gp) /* Failed to symbolize address 0x0066C638 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 2E6C 008907EC F0200B0C */  jal        func_002C83C0
+    /* 2E6C 008907EC F0200B0C */  jal        RequestFile__10CStreamingFiiiii
     /* 2E70 008907F0 48000824 */   addiu     $t0, $zero, 0x48
     /* 2E74 008907F4 00000000 */  nop
   .L008907F8:

@@ -45,7 +45,7 @@ glabel func_0026D4F0
     /* 16D6E8 0026D568 A8B48393 */  lbu        $v1, %gp_rel(D_00666698)($gp)
     /* 16D6EC 0026D56C 20006010 */  beqz       $v1, .L0026D5F0
     /* 16D6F0 0026D570 2D200000 */   daddu     $a0, $zero, $zero
-    /* 16D6F4 0026D574 A091090C */  jal        func_00264680
+    /* 16D6F4 0026D574 A091090C */  jal        FindPlayerHeading__Fi
     /* 16D6F8 0026D578 00000000 */   nop
     /* 16D6FC 0026D57C B88982C7 */  lwc1       $f2, %gp_rel(D_00663BA8)($gp)
     /* 16D700 0026D580 F08581C7 */  lwc1       $f1, %gp_rel(D_006637E0)($gp)

@@ -75,7 +75,7 @@ glabel func_00293340
     /* 1935AC 0029342C 107923A4 */  sh         $v1, %lo(D_007B7910)($at)
     /* 1935B0 00293430 07050046 */  neg.s      $f20, $f0
     /* 1935B4 00293434 7B00013C */  lui        $at, %hi(D_007B7912)
-    /* 1935B8 00293438 7C00053C */  lui        $a1, %hi(D_007BC230)
+    /* 1935B8 00293438 7C00053C */  lui        $a1, %hi(MapZoneArray__9CTheZones)
     /* 1935BC 0029343C 127923A4 */  sh         $v1, %lo(D_007B7912)($at)
     /* 1935C0 00293440 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1935C4 00293444 7B00013C */  lui        $at, %hi(D_007B791E)
@@ -85,7 +85,7 @@ glabel func_00293340
     /* 1935D4 00293454 7B00013C */  lui        $at, %hi(D_007B7916)
     /* 1935D8 00293458 440A80AF */  sw         $zero, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1935DC 0029345C 167922A4 */  sh         $v0, %lo(D_007B7916)($at)
-    /* 1935E0 00293460 30C2A524 */  addiu      $a1, $a1, %lo(D_007BC230)
+    /* 1935E0 00293460 30C2A524 */  addiu      $a1, $a1, %lo(MapZoneArray__9CTheZones)
     /* 1935E4 00293464 7B00013C */  lui        $at, %hi(D_007B7918)
     /* 1935E8 00293468 187922A4 */  sh         $v0, %lo(D_007B7918)($at)
     /* 1935EC 0029346C 00000244 */  mfc1       $v0, $f0
@@ -114,9 +114,9 @@ glabel func_00293340
     /* 193644 002934C4 F2FF4014 */  bnez       $v0, .L00293490
     /* 193648 002934C8 2000A524 */   addiu     $a1, $a1, 0x20
     /* 19364C 002934CC 01000224 */  addiu      $v0, $zero, 0x1
-    /* 193650 002934D0 7C00043C */  lui        $a0, %hi(D_007BC230)
-    /* 193654 002934D4 30C28424 */  addiu      $a0, $a0, %lo(D_007BC230)
-    /* 193658 002934D8 400A82A7 */  sh         $v0, %gp_rel(D_0066BC30)($gp)
+    /* 193650 002934D0 7C00043C */  lui        $a0, %hi(MapZoneArray__9CTheZones)
+    /* 193654 002934D4 30C28424 */  addiu      $a0, $a0, %lo(MapZoneArray__9CTheZones)
+    /* 193658 002934D8 400A82A7 */  sh         $v0, %gp_rel(TotalNumberOfMapZones__9CTheZones)($gp)
     /* 19365C 002934DC E845150C */  jal        strcpy
     /* 193660 002934E0 48BB8527 */   addiu     $a1, $gp, %gp_rel(D_00666D38)
     /* 193664 002934E4 7C00043C */  lui        $a0, %hi(D_007BC238)

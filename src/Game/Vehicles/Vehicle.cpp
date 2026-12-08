@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "../Objects/Object.h"
 // ahead of Vehicle.h, which brings in handlingMgr.h, as the original's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first
 // (c1cc5c)
@@ -612,7 +613,7 @@ void CVehicle::SetRemapTexDictionary(int32 index)
         {
             m_pRemapTexture = NULL;
             CTxdStore::RemoveRef(m_remapTxdIndex);
-            m_remapTxdIndex = index;
+            m_remapTxdIndex = -1;  // a constant on the PS2 (167cbc)
         }
         m_newRemapTxdIndex = index;
     }
@@ -2308,17 +2309,18 @@ Bool8 CVehicle::IsLawEnforcementVehicle() const
 {
     switch (GetModelIndex())
     {
-    case MODEL_ENFORCER:
-    case MODEL_PREDATOR:
-    case MODEL_RHINO:
-    case MODEL_BARRACKS:
-    case MODEL_FBIRANCH:
-    case MODEL_COPBIKE:
-    case MODEL_FBITRUCK:
+    // the PS2's case order (its compares, from the last case up: 16c600)
     case MODEL_COPCARLA:
     case MODEL_COPCARSF:
     case MODEL_COPCARVG:
     case MODEL_COPCARRU:
+    case MODEL_FBIRANCH:
+    case MODEL_ENFORCER:
+    case MODEL_PREDATOR:
+    case MODEL_RHINO:
+    case MODEL_BARRACKS:
+    case MODEL_COPBIKE:
+    case MODEL_FBITRUCK:
     case MODEL_SWATVAN:
         return true;
     default:
@@ -5408,10 +5410,11 @@ int32 CVehicle::GetSpareHasslePosId()
 
 void CVehicle::SetHasslePosId(int32 posId, bool used)
 {
+    // whole-int operations on the PS2, with no byte mask on the bit (178320)
     if (used)
-        m_hassleStatus |= 1 << posId;
+        m_hassleStatus = m_hassleStatus | (1 << posId);
     else
-        m_hassleStatus ^= 1 << posId;
+        m_hassleStatus = m_hassleStatus ^ (1 << posId);
 }
 
 void CVehicle::InitWinch(Int32 ArgWinchType)
@@ -5772,11 +5775,11 @@ int CVehicle::GetPlaneNumGuns()
 {
     switch (GetModelIndex())
     {
+    // the PS2's case order (its compares, from the last case up, and the returns' delay slots: 179520)
     case MODEL_HUNTER:
-    case MODEL_SEASPAR:
-    case MODEL_RCBARON:
     case MODEL_MAVERICK:
     case MODEL_POLMAV:
+    case MODEL_SEASPAR:
     case MODEL_CARGOBOB:
         return 1;
     case MODEL_RUSTLER:
@@ -5784,6 +5787,8 @@ int CVehicle::GetPlaneNumGuns()
     case MODEL_HYDRA:
     case MODEL_TORNADO:
         return 2;
+    case MODEL_RCBARON:
+        return 1;
     default:
         return 0;
     }
@@ -6341,7 +6346,7 @@ CEntity *CVehicle::ScanAndMarkTargetForHeatSeekingMissile(CEntity *pPreferredExi
     }
     else
         iLastLosTime = 0;
-    bool bLOS = true;
+    bool bLOS;  // set on each path: the PS2 sets it true in the else (17b1a8)
     if (pTarget && CTimer::GetTimeInMilliseconds() - iLastLosTime > 1000)
     {
         bool bThisUsesCollision = m_nFlags.bUsesCollision;
@@ -6362,6 +6367,8 @@ CEntity *CVehicle::ScanAndMarkTargetForHeatSeekingMissile(CEntity *pPreferredExi
     {
         if (plane)
             bLOS = plane->m_bLastHSMissileLOS;
+        else
+            bLOS = true;
     }
 
     if (!bLOS)

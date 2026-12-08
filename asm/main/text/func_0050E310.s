@@ -19,7 +19,7 @@ glabel func_0050E310
     /* 40E4A8 0050E328 2D90A000 */  daddu      $s2, $a1, $zero
     /* 40E4AC 0050E32C 0000B07F */  sq         $s0, 0x0($sp)
     /* 40E4B0 0050E330 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 40E4B4 0050E334 E015848F */  lw         $a0, %gp_rel(D_0066C7D0)($gp)
+    /* 40E4B4 0050E334 E015848F */  lw         $a0, %gp_rel(mp_poolStuntJumps__17CStuntJumpManager)($gp)
     /* 40E4B8 0050E338 03008014 */  bnez       $a0, .L0050E348
     /* 40E4BC 0050E33C 2D80E000 */   daddu     $s0, $a3, $zero
     /* 40E4C0 0050E340 2E000010 */  b          .L0050E3FC
@@ -66,11 +66,11 @@ glabel func_0050E310
     /* 40E55C 0050E3DC 400040A0 */  sb         $zero, 0x40($v0)
     /* 40E560 0050E3E0 410040A0 */  sb         $zero, 0x41($v0)
     /* 40E564 0050E3E4 3C0050AC */  sw         $s0, 0x3C($v0)
-    /* 40E568 0050E3E8 F815828F */  lw         $v0, %gp_rel(D_0066C7E8)($gp)
-    /* 40E56C 0050E3EC E015848F */  lw         $a0, %gp_rel(D_0066C7D0)($gp)
+    /* 40E568 0050E3E8 F815828F */  lw         $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
+    /* 40E56C 0050E3EC E015848F */  lw         $a0, %gp_rel(mp_poolStuntJumps__17CStuntJumpManager)($gp)
     /* 40E570 0050E3F0 01004224 */  addiu      $v0, $v0, 0x1
     /* 40E574 0050E3F4 0839140C */  jal        func_0050E420
-    /* 40E578 0050E3F8 F81582AF */   sw        $v0, %gp_rel(D_0066C7E8)($gp)
+    /* 40E578 0050E3F8 F81582AF */   sw        $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
   .L0050E3FC:
     /* 40E57C 0050E3FC 4000BFDF */  ld         $ra, 0x40($sp)
     /* 40E580 0050E400 3000B37B */  lq         $s3, 0x30($sp)

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Directory.h"
 #include "FileMgr.h"
 #include "KeyGen.h"

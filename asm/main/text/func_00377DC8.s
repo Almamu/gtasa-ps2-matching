@@ -34,7 +34,7 @@ glabel func_00377DC8
     /* 277F9C 00377E1C 2D20A003 */  daddu      $a0, $sp, $zero
     /* 277FA0 00377E20 0C006324 */  addiu      $v1, $v1, 0xC
     /* 277FA4 00377E24 21186200 */  addu       $v1, $v1, $v0
-    /* 277FA8 00377E28 F2ED0C0C */  jal        func_0033B7C8
+    /* 277FA8 00377E28 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 277FAC 00377E2C 3000A3AF */   sw        $v1, 0x30($sp)
     /* 277FB0 00377E30 2000B127 */  addiu      $s1, $sp, 0x20
     /* 277FB4 00377E34 1400A0AF */  sw         $zero, 0x14($sp)
@@ -191,7 +191,7 @@ glabel func_00377DC8
     /* 2781C8 00378048 01001026 */  addiu      $s0, $s0, 0x1
     /* 2781CC 0037804C 21102202 */  addu       $v0, $s1, $v0
     /* 2781D0 00378050 0000448C */  lw         $a0, 0x0($v0)
-    /* 2781D4 00378054 7CF20D0C */  jal        func_0037C9F0
+    /* 2781D4 00378054 7CF20D0C */  jal        RpGeometryDestroy
     /* 2781D8 00378058 04003126 */   addiu     $s1, $s1, 0x4
     /* 2781DC 0037805C 1400A38F */  lw         $v1, 0x14($sp)
     /* 2781E0 00378060 2A180302 */  slt        $v1, $s0, $v1

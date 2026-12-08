@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // Camera.h first, for MIN_HORIZONTAL_ACCEL's place among the header constants (c3804c)
 #include "../Core/Camera.h"
 #include <new>

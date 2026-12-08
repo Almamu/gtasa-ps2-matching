@@ -102,7 +102,7 @@ glabel func_00158A10
     /* 58CF4 00158B74 1002A627 */  addiu      $a2, $sp, 0x210
     /* 58CF8 00158B78 CDCC4234 */  ori        $v0, $v0, (0x3CCCCCCD & 0xFFFF)
     /* 58CFC 00158B7C 00608244 */  mtc1       $v0, $f12
-    /* 58D00 00158B80 14D9040C */  jal        func_00136450
+    /* 58D00 00158B80 14D9040C */  jal        AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df
     /* 58D04 00158B84 6801A0AF */   sw        $zero, 0x168($sp)
     /* 58D08 00158B88 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 58D0C 00158B8C 91000524 */  addiu      $a1, $zero, 0x91

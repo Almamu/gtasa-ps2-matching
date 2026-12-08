@@ -37,7 +37,7 @@ dlabel D_0065BA40
     /* 55BC2C 0065BAAC F0EE1700 */ .word func_0017EEF0
     /* 55BC30 0065BAB0 00EF1700 */ .word func_0017EF00
     /* 55BC34 0065BAB4 40221600 */ .word func_00162240
-    /* 55BC38 0065BAB8 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+    /* 55BC38 0065BAB8 20E31700 */ .word func_0017E320
     /* 55BC3C 0065BABC 10E31700 */ .word GetDooorAngleOpenRatio__8CVehicleCF6eDoors
     /* 55BC40 0065BAC0 70221600 */ .word func_00162270
     /* 55BC44 0065BAC4 90221600 */ .word func_00162290

@@ -766,7 +766,7 @@ glabel func_003F1390
     /* 2F1FF0 003F1E70 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F1FF4 003F1E74 04008010 */  beqz       $a0, .L003F1E88
     /* 2F1FF8 003F1E78 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2F1FFC 003F1E7C 6C0E130C */  jal        func_004C39B0
+    /* 2F1FFC 003F1E7C 6C0E130C */  jal        __ct__24CTaskComplexFallAndGetUpFii
     /* 2F2000 003F1E80 2D300000 */   daddu     $a2, $zero, $zero
     /* 2F2004 003F1E84 2D204000 */  daddu      $a0, $v0, $zero
   .L003F1E88:
@@ -979,7 +979,7 @@ glabel func_003F1390
     /* 2F2304 003F2184 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F2308 003F2188 04008010 */  beqz       $a0, .L003F219C
     /* 2F230C 003F218C 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2F2310 003F2190 6C0E130C */  jal        func_004C39B0
+    /* 2F2310 003F2190 6C0E130C */  jal        __ct__24CTaskComplexFallAndGetUpFii
     /* 2F2314 003F2194 2D300000 */   daddu     $a2, $zero, $zero
     /* 2F2318 003F2198 2D204000 */  daddu      $a0, $v0, $zero
   .L003F219C:

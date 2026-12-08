@@ -15,7 +15,7 @@ glabel func_00270390
     /* 170518 00270398 0000BFFF */   sd        $ra, 0x0($sp)
     /* 17051C 0027039C A4AB0E0C */  jal        func_003AAE90
     /* 170520 002703A0 00000000 */   nop
-    /* 170524 002703A4 9846040C */  jal        func_00111A60
+    /* 170524 002703A4 9846040C */  jal        SetAmbientColours__Fv
     /* 170528 002703A8 00000000 */   nop
     /* 17052C 002703AC 9046040C */  jal        DeActivateDirectional__Fv
     /* 170530 002703B0 00000000 */   nop

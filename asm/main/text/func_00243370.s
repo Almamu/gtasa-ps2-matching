@@ -72,7 +72,7 @@ glabel func_00243370
     /* 1435D0 00243450 00000000 */   nop
     /* 1435D4 00243454 20C20A0C */  jal        func_002B0880
     /* 1435D8 00243458 00000000 */   nop
-    /* 1435DC 0024345C 60C20A0C */  jal        func_002B0980
+    /* 1435DC 0024345C 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 1435E0 00243460 00000000 */   nop
     /* 1435E4 00243464 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 1435E8 00243468 00000000 */   nop
@@ -108,7 +108,7 @@ glabel func_00243370
     /* 143660 002434E0 00000000 */   nop
     /* 143664 002434E4 7C7D0C0C */  jal        Update__6CGlassFv
     /* 143668 002434E8 00000000 */   nop
-    /* 14366C 002434EC 54F7090C */  jal        func_0027DD50
+    /* 14366C 002434EC 54F7090C */  jal        UpdateEachFrame__7CWantedFv
     /* 143670 002434F0 00000000 */   nop
     /* 143674 002434F4 D87D0A0C */  jal        Update__13CCreepingFireFv
     /* 143678 002434F8 00000000 */   nop

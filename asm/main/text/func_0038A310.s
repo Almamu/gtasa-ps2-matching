@@ -39,7 +39,7 @@ glabel func_0038A310
     /* 28A4F4 0038A374 92DE0D0C */  jal        func_00377A48
     /* 28A4F8 0038A378 2D200002 */   daddu     $a0, $s0, $zero
     /* 28A4FC 0038A37C B050448E */  lw         $a0, %lo(ourGlobals)($s2)
-    /* 28A500 0038A380 90F70C0C */  jal        func_0033DE40
+    /* 28A500 0038A380 90F70C0C */  jal        RwCameraFrustumTestSphere
     /* 28A504 0038A384 2D284000 */   daddu     $a1, $v0, $zero
     /* 28A508 0038A388 05004050 */  beql       $v0, $zero, .L0038A3A0
     /* 28A50C 0038A38C 08006296 */   lhu       $v0, 0x8($s3)

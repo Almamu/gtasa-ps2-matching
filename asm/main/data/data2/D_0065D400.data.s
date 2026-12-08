@@ -17,10 +17,10 @@ dlabel D_0065D400
     /* 55D59C 0065D41C F01E2700 */ .word func_00271EF0
     /* 55D5A0 0065D420 30743D00 */ .word Init__22CDamageAtomicModelInfoFv
     /* 55D5A4 0065D424 E0032900 */ .word Shutdown__14CBaseModelInfoFv
-    /* 55D5A8 0065D428 70773D00 */ .word func_003D7770
+    /* 55D5A8 0065D428 70773D00 */ .word DeleteRwObject__22CDamageAtomicModelInfoFv
     /* 55D5AC 0065D42C 30C72800 */ .word func_0028C730
-    /* 55D5B0 0065D430 B0763D00 */ .word func_003D76B0
-    /* 55D5B4 0065D434 E0743D00 */ .word func_003D74E0
+    /* 55D5B0 0065D430 B0763D00 */ .word CreateInstance__22CDamageAtomicModelInfoFv
+    /* 55D5B4 0065D434 E0743D00 */ .word CreateInstance__22CDamageAtomicModelInfoFP11RwMatrixTag
     /* 55D5B8 0065D438 40C72800 */ .word func_0028C740
     /* 55D5BC 0065D43C 50C72800 */ .word func_0028C750
     /* 55D5C0 0065D440 60C72800 */ .word func_0028C760

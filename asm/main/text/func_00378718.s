@@ -147,7 +147,7 @@ glabel RpClumpStreamRead
     /* 278A98 00378918 040062AE */   sw        $v0, 0x4($s3)
     /* 278A9C 0037891C 0E004014 */  bnez       $v0, .L00378958
     /* 278AA0 00378920 3000A527 */   addiu     $a1, $sp, 0x30
-    /* 278AA4 00378924 F2ED0C0C */  jal        func_0033B7C8
+    /* 278AA4 00378924 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278AA8 00378928 2D20A002 */   daddu     $a0, $s5, $zero
     /* 278AAC 0037892C 24DF0D0C */  jal        RpClumpDestroy
     /* 278AB0 00378930 2D206002 */   daddu     $a0, $s3, $zero
@@ -166,7 +166,7 @@ glabel RpClumpStreamRead
     /* 278AE0 00378960 2DB0A000 */   daddu     $s6, $a1, $zero
     /* 278AE4 00378964 0E004014 */  bnez       $v0, .L003789A0
     /* 278AE8 00378968 1000A28F */   lw        $v0, 0x10($sp)
-    /* 278AEC 0037896C F2ED0C0C */  jal        func_0033B7C8
+    /* 278AEC 0037896C F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278AF0 00378970 2D20A002 */   daddu     $a0, $s5, $zero
     /* 278AF4 00378974 24DF0D0C */  jal        RpClumpDestroy
     /* 278AF8 00378978 2D206002 */   daddu     $a0, $s3, $zero
@@ -212,7 +212,7 @@ glabel RpClumpStreamRead
     /* 278B88 00378A08 01001026 */  addiu      $s0, $s0, 0x1
     /* 278B8C 00378A0C 21102202 */  addu       $v0, $s1, $v0
     /* 278B90 00378A10 0000448C */  lw         $a0, 0x0($v0)
-    /* 278B94 00378A14 7CF20D0C */  jal        func_0037C9F0
+    /* 278B94 00378A14 7CF20D0C */  jal        RpGeometryDestroy
     /* 278B98 00378A18 04003126 */   addiu     $s1, $s1, 0x4
     /* 278B9C 00378A1C 3400A38F */  lw         $v1, 0x34($sp)
     /* 278BA0 00378A20 2A180302 */  slt        $v1, $s0, $v1
@@ -227,7 +227,7 @@ glabel RpClumpStreamRead
     /* 278BC0 00378A40 00000000 */   nop
     /* 278BC4 00378A44 3000A0AF */  sw         $zero, 0x30($sp)
   .L00378A48:
-    /* 278BC8 00378A48 F2ED0C0C */  jal        func_0033B7C8
+    /* 278BC8 00378A48 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278BCC 00378A4C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 278BD0 00378A50 24DF0D0C */  jal        RpClumpDestroy
     /* 278BD4 00378A54 2D206002 */   daddu     $a0, $s3, $zero
@@ -301,7 +301,7 @@ glabel RpClumpStreamRead
     /* 278CC8 00378B48 01001026 */  addiu      $s0, $s0, 0x1
     /* 278CCC 00378B4C 21102202 */  addu       $v0, $s1, $v0
     /* 278CD0 00378B50 0000448C */  lw         $a0, 0x0($v0)
-    /* 278CD4 00378B54 7CF20D0C */  jal        func_0037C9F0
+    /* 278CD4 00378B54 7CF20D0C */  jal        RpGeometryDestroy
     /* 278CD8 00378B58 04003126 */   addiu     $s1, $s1, 0x4
     /* 278CDC 00378B5C 3400A38F */  lw         $v1, 0x34($sp)
     /* 278CE0 00378B60 2A180302 */  slt        $v1, $s0, $v1
@@ -316,7 +316,7 @@ glabel RpClumpStreamRead
     /* 278D00 00378B80 00000000 */   nop
     /* 278D04 00378B84 3000A0AF */  sw         $zero, 0x30($sp)
   .L00378B88:
-    /* 278D08 00378B88 F2ED0C0C */  jal        func_0033B7C8
+    /* 278D08 00378B88 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278D0C 00378B8C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 278D10 00378B90 24DF0D0C */  jal        RpClumpDestroy
     /* 278D14 00378B94 2D206002 */   daddu     $a0, $s3, $zero
@@ -398,7 +398,7 @@ glabel RpClumpStreamRead
     /* 278E28 00378CA8 01001026 */  addiu      $s0, $s0, 0x1
     /* 278E2C 00378CAC 21102202 */  addu       $v0, $s1, $v0
     /* 278E30 00378CB0 0000448C */  lw         $a0, 0x0($v0)
-    /* 278E34 00378CB4 7CF20D0C */  jal        func_0037C9F0
+    /* 278E34 00378CB4 7CF20D0C */  jal        RpGeometryDestroy
     /* 278E38 00378CB8 04003126 */   addiu     $s1, $s1, 0x4
     /* 278E3C 00378CBC 3400A38F */  lw         $v1, 0x34($sp)
     /* 278E40 00378CC0 2A180302 */  slt        $v1, $s0, $v1
@@ -413,7 +413,7 @@ glabel RpClumpStreamRead
     /* 278E60 00378CE0 00000000 */   nop
     /* 278E64 00378CE4 3000A0AF */  sw         $zero, 0x30($sp)
   .L00378CE8:
-    /* 278E68 00378CE8 F2ED0C0C */  jal        func_0033B7C8
+    /* 278E68 00378CE8 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278E6C 00378CEC 2D20A002 */   daddu     $a0, $s5, $zero
     /* 278E70 00378CF0 24DF0D0C */  jal        RpClumpDestroy
     /* 278E74 00378CF4 2D206002 */   daddu     $a0, $s3, $zero
@@ -457,7 +457,7 @@ glabel RpClumpStreamRead
     /* 278F00 00378D80 01001026 */  addiu      $s0, $s0, 0x1
     /* 278F04 00378D84 21102202 */  addu       $v0, $s1, $v0
     /* 278F08 00378D88 0000448C */  lw         $a0, 0x0($v0)
-    /* 278F0C 00378D8C 7CF20D0C */  jal        func_0037C9F0
+    /* 278F0C 00378D8C 7CF20D0C */  jal        RpGeometryDestroy
     /* 278F10 00378D90 04003126 */   addiu     $s1, $s1, 0x4
     /* 278F14 00378D94 3400A38F */  lw         $v1, 0x34($sp)
     /* 278F18 00378D98 2A180302 */  slt        $v1, $s0, $v1
@@ -473,7 +473,7 @@ glabel RpClumpStreamRead
     /* 278F3C 00378DBC 00000000 */   nop
     /* 278F40 00378DC0 3000A0AF */  sw         $zero, 0x30($sp)
   .L00378DC4:
-    /* 278F44 00378DC4 F2ED0C0C */  jal        func_0033B7C8
+    /* 278F44 00378DC4 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278F48 00378DC8 2D20A002 */   daddu     $a0, $s5, $zero
     /* 278F4C 00378DCC 6000043C */  lui        $a0, %hi(D_00601208)
     /* 278F50 00378DD0 2D284002 */  daddu      $a1, $s2, $zero

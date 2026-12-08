@@ -37,7 +37,7 @@ dlabel __vt__8CTrailer
     /* 55D80C 0065D68C 704E1400 */ .word func_00144E70
     /* 55D810 0065D690 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D814 0065D694 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55D818 0065D698 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+    /* 55D818 0065D698 20E31700 */ .word func_0017E320
     /* 55D81C 0065D69C 50541400 */ .word func_00145450
     /* 55D820 0065D6A0 70541400 */ .word func_00145470
     /* 55D824 0065D6A4 F0541400 */ .word func_001454F0

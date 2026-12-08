@@ -39,7 +39,7 @@ glabel func_0088E530
     /* C14 0088E594 20E023AC */  sw         $v1, -0x1FE0($at)
     /* C18 0088E598 0098090C */  jal        func_00266000
     /* C1C 0088E59C 0000A2AC */   sw        $v0, 0x0($a1)
-    /* C20 0088E5A0 C47F090C */  jal        func_0025FF10
+    /* C20 0088E5A0 C47F090C */  jal        InitMatrixArray__10CPlaceableFv
     /* C24 0088E5A4 00000000 */   nop
     /* C28 0088E5A8 0F000424 */  addiu      $a0, $zero, 0xF
     /* C2C 0088E5AC 740780AF */  sw         $zero, 0x774($gp) /* Failed to symbolize address 0x0066B964 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -145,7 +145,7 @@ glabel func_0088E530
     /* DAC 0088E72C 00000000 */   nop
     /* DB0 0088E730 C4C30E0C */  jal        Init__10COcclusionFv
     /* DB4 0088E734 00000000 */   nop
-    /* DB8 0088E738 A47B040C */  jal        func_0011EE90
+    /* DB8 0088E738 A47B040C */  jal        Init__10CCollisionFv
     /* DBC 0088E73C 00000000 */   nop
     /* DC0 0088E740 48E5120C */  jal        Init__6CBirdsFv
     /* DC4 0088E744 00000000 */   nop
@@ -157,7 +157,7 @@ glabel func_0088E530
     /* DDC 0088E75C 00000000 */   nop
     /* DE0 0088E760 D04C0A0C */  jal        func_00293340
     /* DE4 0088E764 00000000 */   nop
-    /* DE8 0088E768 48530A0C */  jal        func_00294D20
+    /* DE8 0088E768 48530A0C */  jal        Init__12CUserDisplayFv
     /* DEC 0088E76C 00000000 */   nop
     /* DF0 0088E770 A42B060C */  jal        Init__9CMessagesFv
     /* DF4 0088E774 00000000 */   nop
@@ -195,7 +195,7 @@ glabel func_0088E530
     /* E74 0088E7F4 00000000 */   nop
     /* E78 0088E7F8 B8640B0C */  jal        Init__8CPickupsFv
     /* E7C 0088E7FC 00000000 */   nop
-    /* E80 0088E800 7C5A0A0C */  jal        func_002969F0
+    /* E80 0088E800 7C5A0A0C */  jal        Init__17CTheCarGeneratorsFv
     /* E84 0088E804 00000000 */   nop
     /* E88 0088E808 008B0B0C */  jal        Init__8CGaragesFv
     /* E8C 0088E80C 00000000 */   nop

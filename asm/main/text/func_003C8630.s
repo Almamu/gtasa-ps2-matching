@@ -217,7 +217,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C8AA8 003C8928 100040E6 */  swc1       $f0, 0x10($s2)
     /* 2C8AAC 003C892C 140040C6 */  lwc1       $f0, 0x14($s2)
     /* 2C8AB0 003C8930 07000046 */  neg.s      $f0, $f0
-    /* 2C8AB4 003C8934 0880090C */  jal        func_00260020
+    /* 2C8AB4 003C8934 0880090C */  jal        AllocateStaticMatrix__10CPlaceableFv
     /* 2C8AB8 003C8938 140040E6 */   swc1      $f0, 0x14($s2)
     /* 2C8ABC 003C893C 180040C6 */  lwc1       $f0, 0x18($s2)
     /* 2C8AC0 003C8940 140041C6 */  lwc1       $f1, 0x14($s2)
@@ -369,7 +369,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C8CD8 003C8B58 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 2C8CDC 003C8B5C 04000426 */   addiu     $a0, $s0, 0x4
   .L003C8B60:
-    /* 2C8CE0 003C8B60 0880090C */  jal        func_00260020
+    /* 2C8CE0 003C8B60 0880090C */  jal        AllocateStaticMatrix__10CPlaceableFv
     /* 2C8CE4 003C8B64 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C8CE8 003C8B68 1400028E */  lw         $v0, 0x14($s0)
     /* 2C8CEC 003C8B6C 06004014 */  bnez       $v0, .L003C8B88

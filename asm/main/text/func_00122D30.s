@@ -161,7 +161,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 230E4 00122F64 2A100202 */  slt        $v0, $s0, $v0
     /* 230E8 00122F68 F3FF4014 */  bnez       $v0, .L00122F38
     /* 230EC 00122F6C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 230F0 00122F70 CC7B040C */  jal        func_0011EF30
+    /* 230F0 00122F70 CC7B040C */  jal        CalculateTrianglePlanes__10CCollisionFP14CCollisionData
     /* 230F4 00122F74 00000000 */   nop
     /* 230F8 00122F78 1001A0A3 */  sb         $zero, 0x110($sp)
     /* 230FC 00122F7C 04002386 */  lh         $v1, 0x4($s1)

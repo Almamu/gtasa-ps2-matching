@@ -11,22 +11,22 @@ nonmatching func_00290AB0, 0x50
 
 glabel func_00290AB0
     /* 190C30 00290AB0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 190C34 00290AB4 7B00043C */  lui        $a0, %hi(D_007B7720)
+    /* 190C34 00290AB4 7B00043C */  lui        $a0, %hi(m_alphaList__18CVisibilityPlugins)
     /* 190C38 00290AB8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 190C3C 00290ABC CC4A0A0C */  jal        func_00292B30
-    /* 190C40 00290AC0 20778424 */   addiu     $a0, $a0, %lo(D_007B7720)
-    /* 190C44 00290AC4 7B00043C */  lui        $a0, %hi(D_007B7780)
-    /* 190C48 00290AC8 CC4A0A0C */  jal        func_00292B30
-    /* 190C4C 00290ACC 80778424 */   addiu     $a0, $a0, %lo(D_007B7780)
-    /* 190C50 00290AD0 7B00043C */  lui        $a0, %hi(D_007B77E0)
-    /* 190C54 00290AD4 CC4A0A0C */  jal        func_00292B30
-    /* 190C58 00290AD8 E0778424 */   addiu     $a0, $a0, %lo(D_007B77E0)
-    /* 190C5C 00290ADC 7B00043C */  lui        $a0, %hi(D_007B7840)
-    /* 190C60 00290AE0 CC4A0A0C */  jal        func_00292B30
-    /* 190C64 00290AE4 40788424 */   addiu     $a0, $a0, %lo(D_007B7840)
-    /* 190C68 00290AE8 7B00043C */  lui        $a0, %hi(D_007B78A0)
-    /* 190C6C 00290AEC CC4A0A0C */  jal        func_00292B30
-    /* 190C70 00290AF0 A0788424 */   addiu     $a0, $a0, %lo(D_007B78A0)
+    /* 190C3C 00290ABC CC4A0A0C */  jal        Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
+    /* 190C40 00290AC0 20778424 */   addiu     $a0, $a0, %lo(m_alphaList__18CVisibilityPlugins)
+    /* 190C44 00290AC4 7B00043C */  lui        $a0, %hi(m_alphaBoatAtomicList__18CVisibilityPlugins)
+    /* 190C48 00290AC8 CC4A0A0C */  jal        Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
+    /* 190C4C 00290ACC 80778424 */   addiu     $a0, $a0, %lo(m_alphaBoatAtomicList__18CVisibilityPlugins)
+    /* 190C50 00290AD0 7B00043C */  lui        $a0, %hi(m_alphaEntityList__18CVisibilityPlugins)
+    /* 190C54 00290AD4 CC4A0A0C */  jal        Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
+    /* 190C58 00290AD8 E0778424 */   addiu     $a0, $a0, %lo(m_alphaEntityList__18CVisibilityPlugins)
+    /* 190C5C 00290ADC 7B00043C */  lui        $a0, %hi(m_alphaUnderwaterEntityList__18CVisibilityPlugins)
+    /* 190C60 00290AE0 CC4A0A0C */  jal        Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
+    /* 190C64 00290AE4 40788424 */   addiu     $a0, $a0, %lo(m_alphaUnderwaterEntityList__18CVisibilityPlugins)
+    /* 190C68 00290AE8 7B00043C */  lui        $a0, %hi(m_alphaReallyDrawLastList__18CVisibilityPlugins)
+    /* 190C6C 00290AEC CC4A0A0C */  jal        Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
+    /* 190C70 00290AF0 A0788424 */   addiu     $a0, $a0, %lo(m_alphaReallyDrawLastList__18CVisibilityPlugins)
     /* 190C74 00290AF4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 190C78 00290AF8 0800E003 */  jr         $ra
     /* 190C7C 00290AFC 1000BD27 */   addiu     $sp, $sp, 0x10

@@ -30,7 +30,7 @@ glabel RenderFontBuffer__5CFontFv
     /* 1A6234 002A60B4 000B8227 */  addiu      $v0, $gp, %gp_rel(D_0066BCF0)
     /* 1A6238 002A60B8 7C242384 */  lh         $v1, %lo(D_007C247C)($at)
     /* 1A623C 002A60BC 80180300 */  sll        $v1, $v1, 2
-    /* 1A6240 002A60C0 48C80A0C */  jal        func_002B2120
+    /* 1A6240 002A60C0 48C80A0C */  jal        SetRenderState__9CSprite2dFv
     /* 1A6244 002A60C4 21204300 */   addu      $a0, $v0, $v1
     /* 1A6248 002A60C8 8200013C */  lui        $at, %hi(D_008250D0)
     /* 1A624C 002A60CC 0C000424 */  addiu      $a0, $zero, 0xC
@@ -468,7 +468,7 @@ glabel RenderFontBuffer__5CFontFv
     /* 1A689C 002A671C 7C242384 */  lh         $v1, %lo(D_007C247C)($at)
     /* 1A68A0 002A6720 FC0A80A3 */  sb         $zero, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A68A4 002A6724 80180300 */  sll        $v1, $v1, 2
-    /* 1A68A8 002A6728 48C80A0C */  jal        func_002B2120
+    /* 1A68A8 002A6728 48C80A0C */  jal        SetRenderState__9CSprite2dFv
     /* 1A68AC 002A672C 21204300 */   addu      $a0, $v0, $v1
   .L002A6730:
     /* 1A68B0 002A6730 080B838F */  lw         $v1, %gp_rel(D_0066BCF8)($gp)

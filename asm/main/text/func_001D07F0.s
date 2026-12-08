@@ -46,7 +46,7 @@ glabel func_001D07F0
     /* D09EC 001D086C 04000426 */   addiu     $a0, $s0, 0x4
     /* D09F0 001D0870 30004424 */  addiu      $a0, $v0, 0x30
   .L001D0874:
-    /* D09F4 001D0874 3C800E0C */  jal        func_003A00F0
+    /* D09F4 001D0874 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* D09F8 001D0878 2D280000 */   daddu     $a1, $zero, $zero
     /* D09FC 001D087C 34004014 */  bnez       $v0, .L001D0950
     /* D0A00 001D0880 00000000 */   nop
@@ -81,7 +81,7 @@ glabel func_001D07F0
     /* D0A6C 001D08EC 04000426 */   addiu     $a0, $s0, 0x4
     /* D0A70 001D08F0 30004424 */  addiu      $a0, $v0, 0x30
   .L001D08F4:
-    /* D0A74 001D08F4 3C800E0C */  jal        func_003A00F0
+    /* D0A74 001D08F4 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* D0A78 001D08F8 2D280000 */   daddu     $a1, $zero, $zero
     /* D0A7C 001D08FC 14004010 */  beqz       $v0, .L001D0950
     /* D0A80 001D0900 00000000 */   nop

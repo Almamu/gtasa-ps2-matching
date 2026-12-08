@@ -24,7 +24,7 @@ glabel func_0022EC70
     /* 12EE1C 0022EC9C 21104300 */  addu       $v0, $v0, $v1
     /* 12EE20 0022ECA0 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 12EE24 0022ECA4 0000448C */   lw        $a0, 0x0($v0)
-    /* 12EE28 0022ECA8 48160B0C */  jal        func_002C5920
+    /* 12EE28 0022ECA8 48160B0C */  jal        RemoveEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
     /* 12EE2C 0022ECAC 2800048E */   lw        $a0, 0x28($s0)
     /* 12EE30 0022ECB0 280000AE */  sw         $zero, 0x28($s0)
     /* 12EE34 0022ECB4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)

@@ -10,20 +10,20 @@
 nonmatching func_002C7090, 0x2A0
 
 glabel func_002C7090
-    /* 1C7210 002C7090 100D838F */  lw         $v1, %gp_rel(D_0066BF00)($gp)
+    /* 1C7210 002C7090 100D838F */  lw         $v1, %gp_rel(ms_pStartRequestedList__10CStreaming)($gp)
     /* 1C7214 002C7094 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C7218 002C7098 00006584 */  lh         $a1, 0x0($v1)
     /* 1C721C 002C709C 0300A214 */  bne        $a1, $v0, .L002C70AC
     /* 1C7220 002C70A0 2D500000 */   daddu     $t2, $zero, $zero
     /* 1C7224 002C70A4 07000010 */  b          .L002C70C4
-    /* 1C7228 002C70A8 140D868F */   lw        $a2, %gp_rel(D_0066BF04)($gp)
+    /* 1C7228 002C70A8 140D868F */   lw        $a2, %gp_rel(ms_pEndRequestedList__10CStreaming)($gp)
   .L002C70AC:
     /* 1C722C 002C70AC F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C7230 002C70B0 40180500 */  sll        $v1, $a1, 1
     /* 1C7234 002C70B4 21186500 */  addu       $v1, $v1, $a1
     /* 1C7238 002C70B8 80180300 */  sll        $v1, $v1, 2
     /* 1C723C 002C70BC 21504300 */  addu       $t2, $v0, $v1
-    /* 1C7240 002C70C0 140D868F */  lw         $a2, %gp_rel(D_0066BF04)($gp)
+    /* 1C7240 002C70C0 140D868F */  lw         $a2, %gp_rel(ms_pEndRequestedList__10CStreaming)($gp)
   .L002C70C4:
     /* 1C7244 002C70C4 42004611 */  beq        $t2, $a2, .L002C71D0
     /* 1C7248 002C70C8 00000000 */   nop

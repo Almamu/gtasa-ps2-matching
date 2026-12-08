@@ -25,7 +25,7 @@ glabel func_003AA0A0
     /* 2AA250 003AA0D0 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2AA254 003AA0D4 2D204002 */   daddu     $a0, $s2, $zero
     /* 2AA258 003AA0D8 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 2AA25C 003AA0DC 3CD20D0C */  jal        func_003748F0
+    /* 2AA25C 003AA0DC 3CD20D0C */  jal        RpSkinGetNumBones
     /* 2AA260 003AA0E0 2D208002 */   daddu     $a0, $s4, $zero
     /* 2AA264 003AA0E4 2D984000 */  daddu      $s3, $v0, $zero
     /* 2AA268 003AA0E8 5400428E */  lw         $v0, 0x54($s2)

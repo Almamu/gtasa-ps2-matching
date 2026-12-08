@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Wanted.h"
 // placed by the original's layout, not Android's list: ahead of the unit's functions, CPlaceable::GetPosition's body
 // holds IsClosestCop and ComputePursuitCopToDisplace a pass, as the original emits them (5627d0, 562b00)
@@ -320,10 +321,15 @@ Int32 CWanted::NumOfHelisRequired()
     }
 }
 
+// called, not inlined, by Reset (27c700)
+#pragma auto_inline off
 void CWanted::ResetPolicePursuit()
 {
 }
+#pragma auto_inline on
 
+// called, not inlined, by Initialise and SetWantedLevel (27c9a0)
+#pragma auto_inline off
 void CWanted::ClearQdCrimes()
 {
     Int32 C;
@@ -332,6 +338,7 @@ void CWanted::ClearQdCrimes()
         CrimesBeingQd[C].CrimeType = CRIME_NONE;
     }
 }
+#pragma auto_inline on
 
 bool CWanted::AddCrimeToQ(eCrimeType ArgCrimeType, s_native ArgCrimeID, const CVector &Coors, bool bArgAlreadyReported,
                           bool bArgPoliceDontReallyCare)
@@ -444,6 +451,8 @@ void CWanted::UpdateCrimesQ()
     }
 }
 
+// called, not inlined, by the const CanCopJoinPursuit (27d1a0)
+#pragma auto_inline off
 bool CWanted::CanCopJoinPursuit(CCopPed *pCopPed, const uint8 nMaxCopsInPursuit, CCopPed **ppCopsInPursuit,
                                 uint8 &nCopsInPursuit)
 {
@@ -463,6 +472,7 @@ bool CWanted::CanCopJoinPursuit(CCopPed *pCopPed, const uint8 nMaxCopsInPursuit,
         return CanCopJoinPursuit(pCopPed, nMaxCopsInPursuit, ppCopsInPursuit, nCopsInPursuit);
     }
 }
+#pragma auto_inline on
 
 bool CWanted::IsClosestCop(CPed *pPed, const int iClosest) const
 {
@@ -710,6 +720,8 @@ void CWanted::UpdateEachFrame()
     }
 }
 
+// called, not inlined, by Reset (27b9e0)
+#pragma auto_inline off
 void CWanted::Initialise()
 {
     m_nWantedLevel = 0;
@@ -742,6 +754,7 @@ void CWanted::Initialise()
 
     ClearQdCrimes();
 }
+#pragma auto_inline on
 
 void CWanted::Reset()
 {
@@ -827,6 +840,7 @@ void CWanted::ClearWantedLevelAndGoOnParole()
     m_TimeOfParole = CTimer::GetTimeInMilliseconds();
     m_nWantedLevel = 0;
     m_WantedLevel = WANTED_CLEAN;
+    ResetPolicePursuit();  // the PS2's calls it (27c4e0)
 }
 
 bool CWanted::SetPursuitCop(CCopPed *pCopPed)

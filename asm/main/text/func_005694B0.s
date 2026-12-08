@@ -156,11 +156,11 @@ glabel func_005694B0
     /* 46983C 005696BC 00000000 */   nop
     /* 469840 005696C0 BC069093 */  lbu        $s0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 469844 005696C4 10000424 */  addiu      $a0, $zero, 0x10
-    /* 469848 005696C8 ACFD0A0C */  jal        func_002BF6B0
+    /* 469848 005696C8 ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 46984C 005696CC 03000524 */   addiu     $a1, $zero, 0x3
     /* 469850 005696D0 05004014 */  bnez       $v0, .L005696E8
     /* 469854 005696D4 08000424 */   addiu     $a0, $zero, 0x8
-    /* 469858 005696D8 ACFD0A0C */  jal        func_002BF6B0
+    /* 469858 005696D8 ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 46985C 005696DC 03000524 */   addiu     $a1, $zero, 0x3
     /* 469860 005696E0 0D004010 */  beqz       $v0, .L00569718
     /* 469864 005696E4 00000000 */   nop
@@ -179,27 +179,27 @@ glabel func_005694B0
     /* 469894 00569714 2D884000 */   daddu     $s1, $v0, $zero
   .L00569718:
     /* 469898 00569718 2D200000 */  daddu      $a0, $zero, $zero
-    /* 46989C 0056971C ACFD0A0C */  jal        func_002BF6B0
+    /* 46989C 0056971C ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 4698A0 00569720 03000524 */   addiu     $a1, $zero, 0x3
     /* 4698A4 00569724 16004014 */  bnez       $v0, .L00569780
     /* 4698A8 00569728 02000424 */   addiu     $a0, $zero, 0x2
-    /* 4698AC 0056972C ACFD0A0C */  jal        func_002BF6B0
+    /* 4698AC 0056972C ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 4698B0 00569730 03000524 */   addiu     $a1, $zero, 0x3
     /* 4698B4 00569734 12004014 */  bnez       $v0, .L00569780
     /* 4698B8 00569738 0D000424 */   addiu     $a0, $zero, 0xD
-    /* 4698BC 0056973C ACFD0A0C */  jal        func_002BF6B0
+    /* 4698BC 0056973C ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 4698C0 00569740 03000524 */   addiu     $a1, $zero, 0x3
     /* 4698C4 00569744 0E004014 */  bnez       $v0, .L00569780
     /* 4698C8 00569748 06000424 */   addiu     $a0, $zero, 0x6
-    /* 4698CC 0056974C ACFD0A0C */  jal        func_002BF6B0
+    /* 4698CC 0056974C ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 4698D0 00569750 03000524 */   addiu     $a1, $zero, 0x3
     /* 4698D4 00569754 0A004014 */  bnez       $v0, .L00569780
     /* 4698D8 00569758 0B000424 */   addiu     $a0, $zero, 0xB
-    /* 4698DC 0056975C ACFD0A0C */  jal        func_002BF6B0
+    /* 4698DC 0056975C ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 4698E0 00569760 03000524 */   addiu     $a1, $zero, 0x3
     /* 4698E4 00569764 06004014 */  bnez       $v0, .L00569780
     /* 4698E8 00569768 11000424 */   addiu     $a0, $zero, 0x11
-    /* 4698EC 0056976C ACFD0A0C */  jal        func_002BF6B0
+    /* 4698EC 0056976C ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 4698F0 00569770 03000524 */   addiu     $a1, $zero, 0x3
     /* 4698F4 00569774 14004010 */  beqz       $v0, .L005697C8
     /* 4698F8 00569778 00000000 */   nop
@@ -225,7 +225,7 @@ glabel func_005694B0
     /* 469944 005697C4 00000000 */  nop
   .L005697C8:
     /* 469948 005697C8 09000424 */  addiu      $a0, $zero, 0x9
-    /* 46994C 005697CC ACFD0A0C */  jal        func_002BF6B0
+    /* 46994C 005697CC ACFD0A0C */  jal        ForecastWeather__8CWeatherFii
     /* 469950 005697D0 03000524 */   addiu     $a1, $zero, 0x3
     /* 469954 005697D4 0C004010 */  beqz       $v0, .L00569808
     /* 469958 005697D8 00000000 */   nop

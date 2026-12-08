@@ -352,7 +352,7 @@ glabel func_00893440
     /* 5F88 00893908 8036220C */  jal        func_0088DA00
     /* 5F8C 0089390C 00000000 */   nop
   .L00893910:
-    /* 5F90 00893910 40100B0C */  jal        func_002C4100
+    /* 5F90 00893910 40100B0C */  jal        FlushRequestList__10CStreamingFv
     /* 5F94 00893914 00000000 */   nop
     /* 5F98 00893918 60140B0C */  jal        func_002C5180
     /* 5F9C 0089391C 00000000 */   nop

@@ -608,7 +608,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
   .L00134368:
     /* 344E8 00134368 0D002012 */  beqz       $s1, .L001343A0
     /* 344EC 0013436C 00000000 */   nop
-    /* 344F0 00134370 B84F0B0C */  jal        func_002D3EE0
+    /* 344F0 00134370 B84F0B0C */  jal        GetPercentageProgress__6CStatsFv
     /* 344F4 00134374 00000000 */   nop
     /* 344F8 00134378 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 344FC 0013437C 00088244 */  mtc1       $v0, $f1

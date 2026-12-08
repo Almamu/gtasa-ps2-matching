@@ -2659,7 +2659,7 @@ glabel func_00260580
     /* 162CE8 00262B68 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 162CEC 00262B6C 02030146 */   mul.s     $f12, $f0, $f1
   .L00262B70:
-    /* 162CF0 00262B70 F48F090C */  jal        func_00263FD0
+    /* 162CF0 00262B70 F48F090C */  jal        FindPlayerTrain__Fi
     /* 162CF4 00262B74 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 162CF8 00262B78 73004014 */  bnez       $v0, .L00262D48
     /* 162CFC 00262B7C FFFF0424 */   addiu     $a0, $zero, -0x1

@@ -11,24 +11,24 @@ nonmatching func_00592A40, 0x1D8
 
 glabel func_00592A40
     /* 492BC0 00592A40 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 492BC4 00592A44 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 492BC4 00592A44 8900053C */  lui        $a1, %hi(HudColour)
     /* 492BC8 00592A48 1000BFFF */  sd         $ra, 0x10($sp)
     /* 492BCC 00592A4C 3800A427 */  addiu      $a0, $sp, 0x38
-    /* 492BD0 00592A50 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 492BD0 00592A50 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 492BD4 00592A54 04000624 */  addiu      $a2, $zero, 0x4
     /* 492BD8 00592A58 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 492BDC 00592A5C 0000B07F */   sq        $s0, 0x0($sp)
     /* 492BE0 00592A60 3800A293 */  lbu        $v0, 0x38($sp)
-    /* 492BE4 00592A64 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 492BE4 00592A64 8900053C */  lui        $a1, %hi(HudColour)
     /* 492BE8 00592A68 3400A427 */  addiu      $a0, $sp, 0x34
-    /* 492BEC 00592A6C 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 492BEC 00592A6C 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 492BF0 00592A70 04000624 */  addiu      $a2, $zero, 0x4
     /* 492BF4 00592A74 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 492BF8 00592A78 3C00A2A3 */   sb        $v0, 0x3C($sp)
     /* 492BFC 00592A7C 3500A293 */  lbu        $v0, 0x35($sp)
-    /* 492C00 00592A80 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 492C00 00592A80 8900053C */  lui        $a1, %hi(HudColour)
     /* 492C04 00592A84 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 492C08 00592A88 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 492C08 00592A88 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 492C0C 00592A8C 04000624 */  addiu      $a2, $zero, 0x4
     /* 492C10 00592A90 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 492C14 00592A94 3D00A2A3 */   sb        $v0, 0x3D($sp)

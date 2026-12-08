@@ -295,7 +295,7 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F4548 004F43C8 36C80046 */  c.le.s     $f25, $f0
     /* 3F454C 004F43CC 10000145 */  bc1t       .L004F4410
     /* 3F4550 004F43D0 00000000 */   nop
-    /* 3F4554 004F43D4 38B082C7 */  lwc1       $f2, %gp_rel(D_00666228)($gp)
+    /* 3F4554 004F43D4 38B082C7 */  lwc1       $f2, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 3F4558 004F43D8 233C023C */  lui        $v0, (0x3C23D70A >> 16)
     /* 3F455C 004F43DC 0AD74334 */  ori        $v1, $v0, (0x3C23D70A & 0xFFFF)
     /* 3F4560 004F43E0 00088344 */  mtc1       $v1, $f1
@@ -306,13 +306,13 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F4574 004F43F4 41100146 */  sub.s      $f1, $f2, $f1
     /* 3F4578 004F43F8 34080046 */  c.lt.s     $f1, $f0
     /* 3F457C 004F43FC 10000045 */  bc1f       .L004F4440
-    /* 3F4580 004F4400 38B081E7 */   swc1      $f1, %gp_rel(D_00666228)($gp)
+    /* 3F4580 004F4400 38B081E7 */   swc1      $f1, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 3F4584 004F4404 0E000010 */  b          .L004F4440
-    /* 3F4588 004F4408 38B080E7 */   swc1      $f0, %gp_rel(D_00666228)($gp)
+    /* 3F4588 004F4408 38B080E7 */   swc1      $f0, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 3F458C 004F440C 00000000 */  nop
   .L004F4410:
     /* 3F4590 004F4410 233C033C */  lui        $v1, (0x3C23D70A >> 16)
-    /* 3F4594 004F4414 38B082C7 */  lwc1       $f2, %gp_rel(D_00666228)($gp)
+    /* 3F4594 004F4414 38B082C7 */  lwc1       $f2, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 3F4598 004F4418 0AD76334 */  ori        $v1, $v1, (0x3C23D70A & 0xFFFF)
     /* 3F459C 004F441C 00088344 */  mtc1       $v1, $f1
     /* 3F45A0 004F4420 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -321,8 +321,8 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F45AC 004F442C 40100146 */  add.s      $f1, $f2, $f1
     /* 3F45B0 004F4430 36080046 */  c.le.s     $f1, $f0
     /* 3F45B4 004F4434 02000145 */  bc1t       .L004F4440
-    /* 3F45B8 004F4438 38B081E7 */   swc1      $f1, %gp_rel(D_00666228)($gp)
-    /* 3F45BC 004F443C 38B080E7 */  swc1       $f0, %gp_rel(D_00666228)($gp)
+    /* 3F45B8 004F4438 38B081E7 */   swc1      $f1, %gp_rel(gfLaRiotsLightMult)($gp)
+    /* 3F45BC 004F443C 38B080E7 */  swc1       $f0, %gp_rel(gfLaRiotsLightMult)($gp)
   .L004F4440:
     /* 3F45C0 004F4440 00009044 */  mtc1       $s0, $f0
     /* 3F45C4 004F4444 00000000 */  nop

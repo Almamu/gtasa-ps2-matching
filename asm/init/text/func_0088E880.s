@@ -208,7 +208,7 @@ glabel func_0088E880
     /* 1204 0088EB84 00000000 */   nop
     /* 1208 0088EB88 60B00B0C */  jal        Init__7CCloudsFv
     /* 120C 0088EB8C 00000000 */   nop
-    /* 1210 0088EB90 98CB0B0C */  jal        func_002F2E60
+    /* 1210 0088EB90 98CB0B0C */  jal        Init__10CSpecialFXFv
     /* 1214 0088EB94 00000000 */   nop
     /* 1218 0088EB98 2D200000 */  daddu      $a0, $zero, $zero
     /* 121C 0088EB9C 2D280000 */  daddu      $a1, $zero, $zero

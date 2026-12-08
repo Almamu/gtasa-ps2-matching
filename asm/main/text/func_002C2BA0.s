@@ -102,7 +102,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2E7C 002C2CFC 8000043C */   lui       $a0, %hi(ms_vehiclesLoaded__10CStreaming)
     /* 1C2E80 002C2D00 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
     /* 1C2E84 002C2D04 80E78424 */   addiu     $a0, $a0, %lo(ms_vehiclesLoaded__10CStreaming)
-    /* 1C2E88 002C2D08 1CBD838F */  lw         $v1, %gp_rel(D_00666F0C)($gp)
+    /* 1C2E88 002C2D08 1CBD838F */  lw         $v1, %gp_rel(desiredNumVehiclesLoaded__10CStreaming)($gp)
     /* 1C2E8C 002C2D0C 2A104300 */  slt        $v0, $v0, $v1
     /* 1C2E90 002C2D10 21004014 */  bnez       $v0, .L002C2D98
     /* 1C2E94 002C2D14 00000000 */   nop

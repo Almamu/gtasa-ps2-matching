@@ -47,7 +47,7 @@ glabel func_00100B10
     /* D0C 00100B8C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* D10 00100B90 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* D14 00100B94 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* D18 00100B98 1C0D918F */  lw         $s1, %gp_rel(D_0066BF0C)($gp)
+    /* D18 00100B98 1C0D918F */  lw         $s1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* D1C 00100B9C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* D20 00100BA0 01005226 */  addiu      $s2, $s2, 0x1
     /* D24 00100BA4 21106200 */  addu       $v0, $v1, $v0
@@ -69,7 +69,7 @@ glabel func_00100B10
     /* D60 00100BE0 01000524 */   addiu     $a1, $zero, 0x1
     /* D64 00100BE4 00000000 */  nop
   .L00100BE8:
-    /* D68 00100BE8 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* D68 00100BE8 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* D6C 00100BEC 10002216 */  bne        $s1, $v0, .L00100C30
     /* D70 00100BF0 0D00412A */   slti      $at, $s2, 0xD
     /* D74 00100BF4 0E002014 */  bnez       $at, .L00100C30

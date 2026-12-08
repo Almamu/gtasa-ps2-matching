@@ -15,7 +15,7 @@ glabel func_002C5760
     /* 1C58E8 002C5768 0000B07F */  sq         $s0, 0x0($sp)
     /* 1C58EC 002C576C 2D808000 */  daddu      $s0, $a0, $zero
     /* 1C58F0 002C5770 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
-    /* 1C58F4 002C5774 1C0D848F */  lw         $a0, %gp_rel(D_0066BF0C)($gp)
+    /* 1C58F4 002C5774 1C0D848F */  lw         $a0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C58F8 002C5778 23187000 */  subu       $v1, $v1, $s0
     /* 1C58FC 002C577C 2B188300 */  sltu       $v1, $a0, $v1
     /* 1C5900 002C5780 11006014 */  bnez       $v1, .L002C57C8
@@ -33,7 +33,7 @@ glabel func_002C5760
     /* 1C592C 002C57AC 00000000 */   nop
   .L002C57B0:
     /* 1C5930 002C57B0 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
-    /* 1C5934 002C57B4 1C0D848F */  lw         $a0, %gp_rel(D_0066BF0C)($gp)
+    /* 1C5934 002C57B4 1C0D848F */  lw         $a0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C5938 002C57B8 23187000 */  subu       $v1, $v1, $s0
     /* 1C593C 002C57BC 2B088300 */  sltu       $at, $a0, $v1
     /* 1C5940 002C57C0 F1FF2010 */  beqz       $at, .L002C5788

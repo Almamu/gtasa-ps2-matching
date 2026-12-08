@@ -10,8 +10,8 @@
 nonmatching func_00292180, 0xC
 
 glabel func_00292180
-    /* 192300 00292180 7B00043C */  lui        $a0, %hi(D_007B7720)
-    /* 192304 00292184 DC4A0A08 */  j          func_00292B70
-    /* 192308 00292188 20778424 */   addiu     $a0, $a0, %lo(D_007B7720)
+    /* 192300 00292180 7B00043C */  lui        $a0, %hi(m_alphaList__18CVisibilityPlugins)
+    /* 192304 00292184 DC4A0A08 */  j          Clear__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
+    /* 192308 00292188 20778424 */   addiu     $a0, $a0, %lo(m_alphaList__18CVisibilityPlugins)
 endlabel func_00292180
     /* 19230C 0029218C 00000000 */  nop

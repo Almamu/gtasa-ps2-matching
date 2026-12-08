@@ -40,8 +40,8 @@ glabel Flush__18CPtrListDoubleLinkFv
     /* 167A30 002678B0 080062AC */  sw         $v0, 0x8($v1)
     /* 167A34 002678B4 00000000 */  nop
   .L002678B8:
-    /* 167A38 002678B8 8C9E090C */  jal        func_00267A30
-    /* 167A3C 002678BC 2008848F */   lw        $a0, %gp_rel(D_0066BA10)($gp)
+    /* 167A38 002678B8 8C9E090C */  jal        Delete__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FP18CPtrNodeDoubleLink
+    /* 167A3C 002678BC 2008848F */   lw        $a0, %gp_rel(ms_pPtrNodeDoubleLinkPool__6CPools)($gp)
     /* 167A40 002678C0 EBFF0016 */  bnez       $s0, .L00267870
     /* 167A44 002678C4 00000000 */   nop
   .L002678C8:

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Placeable.h"
 #include <stdio.h>
 #include "Game.h"
@@ -142,9 +143,10 @@ void TransformPoint(RwV3d &result, const CSimpleTransform &t, const RwV3d &v)
 {
     float c = CMaths::Cos(t.GetHeading());
     float s = CMaths::Sin(t.GetHeading());
-    // the PS2 adds the rotated point to the translation (0x25FABC)
-    result.x = t.GetTranslate().x + (c * v.x - s * v.y);
-    result.y = t.GetTranslate().y + (s * v.x + c * v.y);
+    // the PS2 adds the rotated point to the translation, read through a reference (0x25FABC)
+    const CVector &tr = t.GetTranslate();
+    result.x = tr.x + (c * v.x - s * v.y);
+    result.y = tr.y + (s * v.x + c * v.y);
     result.z = v.z + t.GetTranslate().z;
 }
 

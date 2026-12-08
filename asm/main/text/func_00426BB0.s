@@ -409,7 +409,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 3272CC 0042714C 2D204000 */  daddu      $a0, $v0, $zero
     /* 3272D0 00427150 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 3272D4 00427154 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3272D8 00427158 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
+    /* 3272D8 00427158 500E130C */  jal        __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
     /* 3272DC 0042715C D0070724 */   addiu     $a3, $zero, 0x7D0
     /* 3272E0 00427160 2D804000 */  daddu      $s0, $v0, $zero
   .L00427164:
@@ -424,7 +424,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327300 00427180 2D204000 */  daddu      $a0, $v0, $zero
     /* 327304 00427184 19000524 */  addiu      $a1, $zero, 0x19
     /* 327308 00427188 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32730C 0042718C 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
+    /* 32730C 0042718C 500E130C */  jal        __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
     /* 327310 00427190 D0070724 */   addiu     $a3, $zero, 0x7D0
     /* 327314 00427194 2D804000 */  daddu      $s0, $v0, $zero
   .L00427198:

@@ -37,10 +37,10 @@ glabel Render__7CEntityFv
     /* 131540 002313C0 00000000 */   nop
     /* 131544 002313C4 00000000 */  nop
   .L002313C8:
-    /* 131548 002313C8 1EE50D0C */  jal        func_00379478
+    /* 131548 002313C8 1EE50D0C */  jal        RpClumpRender
     /* 13154C 002313CC 00000000 */   nop
   .L002313D0:
-    /* 131550 002313D0 34160B0C */  jal        func_002C58D0
+    /* 131550 002313D0 34160B0C */  jal        RenderEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
     /* 131554 002313D4 2800648E */   lw        $a0, 0x28($s3)
     /* 131558 002313D8 1F006392 */  lbu        $v1, 0x1F($s3)
     /* 13155C 002313DC 01006330 */  andi       $v1, $v1, 0x1

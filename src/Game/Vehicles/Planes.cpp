@@ -286,7 +286,12 @@ void CPlane::ProcessControl()
             m_fxSysFire = NULL;
         }
     }
+
+    // the PS2 reads bWasPostponed last, for nothing (31a09c): an emptied test
+    if (m_nFlags.bWasPostponed)
+        return;
 }
+
 
 
 float HARRIER_NOZZLE_ROTATERATE = 25.0f;

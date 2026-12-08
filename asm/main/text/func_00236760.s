@@ -201,9 +201,9 @@ glabel func_00236760
     /* 136BBC 00236A3C 01000324 */   addiu     $v1, $zero, 0x1
     /* 136BC0 00236A40 B8A20A0C */  jal        func_002A8AE0
     /* 136BC4 00236A44 01000424 */   addiu     $a0, $zero, 0x1
-    /* 136BC8 00236A48 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 136BC8 00236A48 8900053C */  lui        $a1, %hi(HudColour)
     /* 136BCC 00236A4C E402A427 */  addiu      $a0, $sp, 0x2E4
-    /* 136BD0 00236A50 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 136BD0 00236A50 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 136BD4 00236A54 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 136BD8 00236A58 04000624 */   addiu     $a2, $zero, 0x4
     /* 136BDC 00236A5C 7CA20A0C */  jal        func_002A89F0
@@ -284,9 +284,9 @@ glabel func_00236760
     /* 136CFC 00236B7C 06A30046 */  mov.s      $f12, $f20
     /* 136D00 00236B80 3CA20A0C */  jal        func_002A88F0
     /* 136D04 00236B84 46030046 */   mov.s     $f13, $f0
-    /* 136D08 00236B88 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 136D08 00236B88 8900053C */  lui        $a1, %hi(HudColour)
     /* 136D0C 00236B8C E002A427 */  addiu      $a0, $sp, 0x2E0
-    /* 136D10 00236B90 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 136D10 00236B90 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 136D14 00236B94 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 136D18 00236B98 06000624 */   addiu     $a2, $zero, 0x6
     /* 136D1C 00236B9C 7CA20A0C */  jal        func_002A89F0

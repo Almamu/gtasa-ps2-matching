@@ -171,7 +171,7 @@ glabel CreateEffects__7CEntityFv
     /* 12E0B4 0022DF34 000040E4 */  swc1       $f0, 0x0($v0)
     /* 12E0B8 0022DF38 080000C6 */  lwc1       $f0, 0x8($s0)
     /* 12E0BC 0022DF3C 6802A227 */  addiu      $v0, $sp, 0x268
-    /* 12E0C0 0022DF40 60FC0C0C */  jal        func_0033F180
+    /* 12E0C0 0022DF40 60FC0C0C */  jal        RwFrameTranslate
     /* 12E0C4 0022DF44 000040E4 */   swc1      $f0, 0x0($v0)
     /* 12E0C8 0022DF48 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 12E0CC 0022DF4C 2D208002 */   daddu     $a0, $s4, $zero

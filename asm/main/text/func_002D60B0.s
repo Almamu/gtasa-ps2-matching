@@ -254,7 +254,7 @@ glabel func_002D60B0
     /* 1D65AC 002D642C 60950A0C */  jal        func_002A5580
     /* 1D65B0 002D6430 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
     /* 1D65B4 002D6434 6A00043C */  lui        $a0, %hi(D_0069FE20)
-    /* 1D65B8 002D6438 94A10A0C */  jal        func_002A8650
+    /* 1D65B8 002D6438 94A10A0C */  jal        FilterOutTokensFromString__5CFontFPc
     /* 1D65BC 002D643C 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
     /* 1D65C0 002D6440 7000043C */  lui        $a0, %hi(D_006FF860)
     /* 1D65C4 002D6444 6A00053C */  lui        $a1, %hi(D_0069FF80)

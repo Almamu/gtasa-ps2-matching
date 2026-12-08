@@ -162,7 +162,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1CD8 002C1B58 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C1CDC 002C1B5C 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C1CE0 002C1B60 21185200 */  addu       $v1, $v0, $s2
-    /* 1C1CE4 002C1B64 1C0D83AF */  sw         $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C1CE4 002C1B64 1C0D83AF */  sw         $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
   .L002C1B68:
     /* 1C1CE8 002C1B68 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C1CEC 002C1B6C 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
@@ -185,9 +185,9 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1D30 002C1BB0 00002392 */  lbu        $v1, 0x0($s1)
     /* 1C1D34 002C1BB4 BF006330 */  andi       $v1, $v1, 0xBF
     /* 1C1D38 002C1BB8 000023A2 */  sb         $v1, 0x0($s1)
-    /* 1C1D3C 002C1BBC 380D838F */  lw         $v1, %gp_rel(D_0066BF28)($gp)
+    /* 1C1D3C 002C1BBC 380D838F */  lw         $v1, %gp_rel(ms_numPriorityRequests__10CStreaming)($gp)
     /* 1C1D40 002C1BC0 FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 1C1D44 002C1BC4 380D83AF */  sw         $v1, %gp_rel(D_0066BF28)($gp)
+    /* 1C1D44 002C1BC4 380D83AF */  sw         $v1, %gp_rel(ms_numPriorityRequests__10CStreaming)($gp)
   .L002C1BC8:
     /* 1C1D48 002C1BC8 7C00033C */  lui        $v1, %hi(D_007C3D72)
     /* 1C1D4C 002C1BCC 723D6324 */  addiu      $v1, $v1, %lo(D_007C3D72)
@@ -247,7 +247,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1E10 002C1C90 E83A612A */   slti      $at, $s3, 0x3AE8
     /* 1C1E14 002C1C94 06002010 */  beqz       $at, .L002C1CB0
     /* 1C1E18 002C1C98 00000000 */   nop
-    /* 1C1E1C 002C1C9C A88B0C0C */  jal        func_00322EA0
+    /* 1C1E1C 002C1C9C A88B0C0C */  jal        RpClumpGtaCancelStream__Fv
     /* 1C1E20 002C1CA0 00000000 */   nop
     /* 1C1E24 002C1CA4 36000010 */  b          .L002C1D80
     /* 1C1E28 002C1CA8 00000000 */   nop
@@ -326,7 +326,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1F30 002C1DB0 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C1F34 002C1DB4 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C1F38 002C1DB8 21185100 */  addu       $v1, $v0, $s1
-    /* 1C1F3C 002C1DBC 1C0D83AF */  sw         $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C1F3C 002C1DBC 1C0D83AF */  sw         $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
   .L002C1DC0:
     /* 1C1F40 002C1DC0 7C00033C */  lui        $v1, %hi(D_007C3D76)
     /* 1C1F44 002C1DC4 763D6324 */  addiu      $v1, $v1, %lo(D_007C3D76)

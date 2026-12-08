@@ -35,7 +35,7 @@ glabel func_003C7000
     /* 2C71D4 003C7054 00000000 */   nop
     /* 2C71D8 003C7058 20C20A0C */  jal        func_002B0880
     /* 2C71DC 003C705C 00000000 */   nop
-    /* 2C71E0 003C7060 60C20A0C */  jal        func_002B0980
+    /* 2C71E0 003C7060 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 2C71E4 003C7064 00000000 */   nop
     /* 2C71E8 003C7068 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 2C71EC 003C706C 00000000 */   nop

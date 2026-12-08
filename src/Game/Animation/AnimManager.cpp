@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "AnimManager.h"
 #include "AnimBlendAssocGroup.h"
 #include "AnimBlendAssociation.h"

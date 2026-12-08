@@ -19,7 +19,7 @@ glabel Render__11CShinyTextsFv
     /* 1F6158 002F5FD8 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F615C 002F5FDC 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F6160 002F5FE0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1F6164 002F5FE4 040F838F */  lw         $v1, %gp_rel(D_0066C0F4)($gp)
+    /* 1F6164 002F5FE4 040F838F */  lw         $v1, %gp_rel(NumShinyTexts__11CShinyTexts)($gp)
     /* 1F6168 002F5FE8 21016010 */  beqz       $v1, .L002F6470
     /* 1F616C 002F5FEC 2DB00000 */   daddu     $s6, $zero, $zero
     /* 1F6170 002F5FF0 8200103C */  lui        $s0, %hi(D_008250D0)
@@ -40,7 +40,7 @@ glabel Render__11CShinyTextsFv
     /* 1F61AC 002F602C 0B000424 */  addiu      $a0, $zero, 0xB
     /* 1F61B0 002F6030 09F84000 */  jalr       $v0
     /* 1F61B4 002F6034 02000524 */   addiu     $a1, $zero, 0x2
-    /* 1F61B8 002F6038 040F828F */  lw         $v0, %gp_rel(D_0066C0F4)($gp)
+    /* 1F61B8 002F6038 040F828F */  lw         $v0, %gp_rel(NumShinyTexts__11CShinyTexts)($gp)
     /* 1F61BC 002F603C 2D900000 */  daddu      $s2, $zero, $zero
     /* 1F61C0 002F6040 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
     /* 1F61C4 002F6044 2A080200 */  slt        $at, $zero, $v0
@@ -290,7 +290,7 @@ glabel Render__11CShinyTextsFv
     /* 1F6580 002F6400 540183AF */  sw         $v1, %gp_rel(D_0066B344)($gp)
     /* 1F6584 002F6404 580182AF */  sw         $v0, %gp_rel(D_0066B348)($gp)
   .L002F6408:
-    /* 1F6588 002F6408 040F828F */  lw         $v0, %gp_rel(D_0066C0F4)($gp)
+    /* 1F6588 002F6408 040F828F */  lw         $v0, %gp_rel(NumShinyTexts__11CShinyTexts)($gp)
     /* 1F658C 002F640C 01005226 */  addiu      $s2, $s2, 0x1
     /* 1F6590 002F6410 2A104202 */  slt        $v0, $s2, $v0
     /* 1F6594 002F6414 10FF4014 */  bnez       $v0, .L002F6058
@@ -299,7 +299,7 @@ glabel Render__11CShinyTextsFv
   .L002F6420:
     /* 1F65A0 002F6420 28D90B0C */  jal        func_002F64A0
     /* 1F65A4 002F6424 00000000 */   nop
-    /* 1F65A8 002F6428 040F80AF */  sw         $zero, %gp_rel(D_0066C0F4)($gp)
+    /* 1F65A8 002F6428 040F80AF */  sw         $zero, %gp_rel(NumShinyTexts__11CShinyTexts)($gp)
     /* 1F65AC 002F642C 0C000424 */  addiu      $a0, $zero, 0xC
     /* 1F65B0 002F6430 0000028E */  lw         $v0, 0x0($s0)
     /* 1F65B4 002F6434 09F84000 */  jalr       $v0

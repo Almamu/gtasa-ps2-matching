@@ -14,7 +14,7 @@ glabel func_002967E0
     /* 196964 002967E4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 196968 002967E8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 19696C 002967EC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 196970 002967F0 F48F090C */  jal        func_00263FD0
+    /* 196970 002967F0 F48F090C */  jal        FindPlayerTrain__Fi
     /* 196974 002967F4 0000B07F */   sq        $s0, 0x0($sp)
     /* 196978 002967F8 05004014 */  bnez       $v0, .L00296810
     /* 19697C 002967FC 00000000 */   nop
@@ -26,16 +26,16 @@ glabel func_002967E0
     /* 196990 00296810 21000010 */  b          .L00296898
     /* 196994 00296814 00000000 */   nop
   .L00296818:
-    /* 196998 00296818 600A8493 */  lbu        $a0, %gp_rel(D_0066BC50)($gp)
+    /* 196998 00296818 600A8493 */  lbu        $a0, %gp_rel(ProcessCounter__17CTheCarGenerators)($gp)
     /* 19699C 0029681C 04000324 */  addiu      $v1, $zero, 0x4
     /* 1969A0 00296820 01008424 */  addiu      $a0, $a0, 0x1
-    /* 1969A4 00296824 600A84A3 */  sb         $a0, %gp_rel(D_0066BC50)($gp)
-    /* 1969A8 00296828 600A8493 */  lbu        $a0, %gp_rel(D_0066BC50)($gp)
+    /* 1969A4 00296824 600A84A3 */  sb         $a0, %gp_rel(ProcessCounter__17CTheCarGenerators)($gp)
+    /* 1969A8 00296828 600A8493 */  lbu        $a0, %gp_rel(ProcessCounter__17CTheCarGenerators)($gp)
     /* 1969AC 0029682C 02008314 */  bne        $a0, $v1, .L00296838
     /* 1969B0 00296830 00000000 */   nop
-    /* 1969B4 00296834 600A80A3 */  sb         $zero, %gp_rel(D_0066BC50)($gp)
+    /* 1969B4 00296834 600A80A3 */  sb         $zero, %gp_rel(ProcessCounter__17CTheCarGenerators)($gp)
   .L00296838:
-    /* 1969B8 00296838 600A9193 */  lbu        $s1, %gp_rel(D_0066BC50)($gp)
+    /* 1969B8 00296838 600A9193 */  lbu        $s1, %gp_rel(ProcessCounter__17CTheCarGenerators)($gp)
     /* 1969BC 0029683C 9001212A */  slti       $at, $s1, 0x190
     /* 1969C0 00296840 0F002010 */  beqz       $at, .L00296880
     /* 1969C4 00296844 7C00033C */   lui       $v1, %hi(CarGeneratorArray__17CTheCarGenerators)
@@ -56,11 +56,11 @@ glabel func_002967E0
     /* 1969F8 00296878 F7FF6014 */  bnez       $v1, .L00296858
     /* 1969FC 0029687C 80001026 */   addiu     $s0, $s0, 0x80
   .L00296880:
-    /* 196A00 00296880 640A8393 */  lbu        $v1, %gp_rel(D_0066BC54)($gp)
+    /* 196A00 00296880 640A8393 */  lbu        $v1, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)($gp)
     /* 196A04 00296884 04006018 */  blez       $v1, .L00296898
     /* 196A08 00296888 00000000 */   nop
     /* 196A0C 0029688C FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 196A10 00296890 640A83A3 */  sb         $v1, %gp_rel(D_0066BC54)($gp)
+    /* 196A10 00296890 640A83A3 */  sb         $v1, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)($gp)
     /* 196A14 00296894 00000000 */  nop
   .L00296898:
     /* 196A18 00296898 2000BFDF */  ld         $ra, 0x20($sp)

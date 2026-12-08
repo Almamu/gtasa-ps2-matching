@@ -77,9 +77,9 @@ glabel func_00659CA0
     /* 559F20 00659DA0 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 559F24 00659DA4 1859150C */  jal        __construct_array
     /* 559F28 00659DA8 05000824 */   addiu     $t0, $zero, 0x5
-    /* 559F2C 00659DAC 8200043C */  lui        $a0, %hi(D_0081AF60)
+    /* 559F2C 00659DAC 8200043C */  lui        $a0, %hi(ms_directionArrows__10C3dMarkers)
     /* 559F30 00659DB0 3000053C */  lui        $a1, %hi(func_002FB0E0)
-    /* 559F34 00659DB4 60AF8424 */  addiu      $a0, $a0, %lo(D_0081AF60)
+    /* 559F34 00659DB4 60AF8424 */  addiu      $a0, $a0, %lo(ms_directionArrows__10C3dMarkers)
     /* 559F38 00659DB8 E0B0A524 */  addiu      $a1, $a1, %lo(func_002FB0E0)
     /* 559F3C 00659DBC 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F40 00659DC0 30000724 */  addiu      $a3, $zero, 0x30

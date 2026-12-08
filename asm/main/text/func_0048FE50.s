@@ -21,7 +21,7 @@ glabel func_0048FE50
     /* 38FFF0 0048FE70 3F140200 */  dsra32     $v0, $v0, 16
     /* 38FFF4 0048FE74 04004018 */  blez       $v0, .L0048FE88
     /* 38FFF8 0048FE78 000003AE */   sw        $v1, 0x0($s0)
-    /* 38FFFC 0048FE7C 90D9130C */  jal        func_004F6640
+    /* 38FFFC 0048FE7C 90D9130C */  jal        __dl__14CTaskAllocatorFPv
     /* 390000 0048FE80 00000000 */   nop
     /* 390004 0048FE84 00000000 */  nop
   .L0048FE88:

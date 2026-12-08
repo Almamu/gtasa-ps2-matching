@@ -25,7 +25,7 @@ glabel __ct__9CPhysicalFv
     /* 14B8E0 0024B760 2D200002 */  daddu      $a0, $s0, $zero
     /* 14B8E4 0024B764 50C24224 */  addiu      $v0, $v0, %lo(__vt__9CPhysical)
     /* 14B8E8 0024B768 000002AE */  sw         $v0, 0x0($s0)
-    /* 14B8EC 0024B76C 0880090C */  jal        func_00260020
+    /* 14B8EC 0024B76C 0880090C */  jal        AllocateStaticMatrix__10CPlaceableFv
     /* 14B8F0 0024B770 B00000AE */   sw        $zero, 0xB0($s0)
     /* 14B8F4 0024B774 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 14B8F8 0024B778 1400048E */   lw        $a0, 0x14($s0)

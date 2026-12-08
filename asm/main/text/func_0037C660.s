@@ -32,7 +32,7 @@ glabel func_0037C660
     /* 27C828 0037C6A8 2D200002 */   daddu     $a0, $s0, $zero
     /* 27C82C 0037C6AC 04004014 */  bnez       $v0, .L0037C6C0
     /* 27C830 0037C6B0 2D100002 */   daddu     $v0, $s0, $zero
-    /* 27C834 0037C6B4 7CF20D0C */  jal        func_0037C9F0
+    /* 27C834 0037C6B4 7CF20D0C */  jal        RpGeometryDestroy
     /* 27C838 0037C6B8 2D200002 */   daddu     $a0, $s0, $zero
     /* 27C83C 0037C6BC 2D100000 */  daddu      $v0, $zero, $zero
   .L0037C6C0:

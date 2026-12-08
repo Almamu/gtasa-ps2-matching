@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include <new>
 #include "VehicleModelInfo.h"
 #include "ModelInfo.h"
@@ -1846,10 +1847,10 @@ void CVehicleModelInfo::SetCarCustomPlate()
 
 char *CVehicleModelInfo::GetCustomCarPlateText()
 {
-    if (tabCustomPlateText[0] == 0)
-        return NULL;
-
-    return tabCustomPlateText;
+    // the PS2 tests for text, with NULL in the delay slot (28fc44)
+    if (tabCustomPlateText[0])
+        return tabCustomPlateText;
+    return NULL;
 }
 
 void CVehicleModelInfo::SetCustomCarPlateText(char *pText)

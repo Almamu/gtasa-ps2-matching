@@ -293,7 +293,7 @@ glabel func_0038CE08
   .L0038D210:
     /* 28D390 0038D210 EF018012 */  beqz       $s4, .L0038D9D0
     /* 28D394 0038D214 2D100000 */   daddu     $v0, $zero, $zero
-    /* 28D398 0038D218 7CF20D0C */  jal        func_0037C9F0
+    /* 28D398 0038D218 7CF20D0C */  jal        RpGeometryDestroy
     /* 28D39C 0038D21C 2D208002 */   daddu     $a0, $s4, $zero
     /* 28D3A0 0038D220 EB010010 */  b          .L0038D9D0
     /* 28D3A4 0038D224 2D100000 */   daddu     $v0, $zero, $zero
@@ -386,7 +386,7 @@ glabel func_0038CE08
     /* 28D4DC 0038D35C 0F006210 */  beq        $v1, $v0, .L0038D39C
     /* 28D4E0 0038D360 8200053C */   lui       $a1, %hi(ourGlobals)
     /* 28D4E4 0038D364 2D208002 */  daddu      $a0, $s4, $zero
-    /* 28D4E8 0038D368 7CF20D0C */  jal        func_0037C9F0
+    /* 28D4E8 0038D368 7CF20D0C */  jal        RpGeometryDestroy
     /* 28D4EC 0038D36C B050B024 */   addiu     $s0, $a1, %lo(ourGlobals)
     /* 28D4F0 0038D370 3801038E */  lw         $v1, 0x138($s0)
     /* 28D4F4 0038D374 09F86000 */  jalr       $v1
@@ -828,7 +828,7 @@ glabel func_0038CE08
     /* 28DB3C 0038D9BC 04004014 */  bnez       $v0, .L0038D9D0
     /* 28DB40 0038D9C0 2D108002 */   daddu     $v0, $s4, $zero
   .L0038D9C4:
-    /* 28DB44 0038D9C4 7CF20D0C */  jal        func_0037C9F0
+    /* 28DB44 0038D9C4 7CF20D0C */  jal        RpGeometryDestroy
     /* 28DB48 0038D9C8 2D208002 */   daddu     $a0, $s4, $zero
     /* 28DB4C 0038D9CC 2D100000 */  daddu      $v0, $zero, $zero
   .L0038D9D0:

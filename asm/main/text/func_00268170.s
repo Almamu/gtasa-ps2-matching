@@ -101,9 +101,9 @@ glabel func_00268170
     /* 16844C 002682CC E000A427 */  addiu      $a0, $sp, 0xE0
     /* 168450 002682D0 48AB090C */  jal        func_0026AD20
     /* 168454 002682D4 2D280002 */   daddu     $a1, $s0, $zero
-    /* 168458 002682D8 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 168458 002682D8 8900053C */  lui        $a1, %hi(HudColour)
     /* 16845C 002682DC 0801A427 */  addiu      $a0, $sp, 0x108
-    /* 168460 002682E0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 168460 002682E0 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 168464 002682E4 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 168468 002682E8 06000624 */   addiu     $a2, $zero, 0x6
     /* 16846C 002682EC E000A2C7 */  lwc1       $f2, 0xE0($sp)
@@ -119,9 +119,9 @@ glabel func_00268170
     /* 168494 00268314 8000A1E7 */  swc1       $f1, 0x80($sp)
     /* 168498 00268318 60C80A0C */  jal        func_002B2180
     /* 16849C 0026831C 8800A0E7 */   swc1      $f0, 0x88($sp)
-    /* 1684A0 00268320 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1684A0 00268320 8900053C */  lui        $a1, %hi(HudColour)
     /* 1684A4 00268324 0401A427 */  addiu      $a0, $sp, 0x104
-    /* 1684A8 00268328 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1684A8 00268328 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1684AC 0026832C A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1684B0 00268330 06000624 */   addiu     $a2, $zero, 0x6
     /* 1684B4 00268334 7000A0AF */  sw         $zero, 0x70($sp)
@@ -335,7 +335,7 @@ glabel func_00268170
     /* 1687AC 0026862C E000A427 */  addiu      $a0, $sp, 0xE0
     /* 1687B0 00268630 BCAB090C */  jal        func_0026AEF0
     /* 1687B4 00268634 E800A527 */   addiu     $a1, $sp, 0xE8
-    /* 1687B8 00268638 A091090C */  jal        func_00264680
+    /* 1687B8 00268638 A091090C */  jal        FindPlayerHeading__Fi
     /* 1687BC 0026863C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1687C0 00268640 C0101000 */  sll        $v0, $s0, 3
     /* 1687C4 00268644 23185000 */  subu       $v1, $v0, $s0

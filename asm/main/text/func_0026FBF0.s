@@ -35,9 +35,9 @@ glabel func_0026FBF0
     /* 16FDC8 0026FC48 B3000010 */  b          .L0026FF18
     /* 16FDCC 0026FC4C 2D900000 */   daddu     $s2, $zero, $zero
   .L0026FC50:
-    /* 16FDD0 0026FC50 7000033C */  lui        $v1, %hi(D_00703CC0)
+    /* 16FDD0 0026FC50 7000033C */  lui        $v1, %hi(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16FDD4 0026FC54 80201200 */  sll        $a0, $s2, 2
-    /* 16FDD8 0026FC58 C03C6324 */  addiu      $v1, $v1, %lo(D_00703CC0)
+    /* 16FDD8 0026FC58 C03C6324 */  addiu      $v1, $v1, %lo(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16FDDC 0026FC5C 21186400 */  addu       $v1, $v1, $a0
     /* 16FDE0 0026FC60 01000224 */  addiu      $v0, $zero, 0x1
     /* 16FDE4 0026FC64 0000718C */  lw         $s1, 0x0($v1)
@@ -210,7 +210,7 @@ glabel func_0026FBF0
     /* 170058 0026FED8 1E180346 */  madda.s    $f3, $f3
     /* 17005C 0026FEDC 1C200446 */  madd.s     $f0, $f4, $f4
     /* 170060 0026FEE0 04030046 */  c1         0x304
-    /* 170064 0026FEE4 98480A0C */  jal        func_00292260
+    /* 170064 0026FEE4 98480A0C */  jal        InsertEntityIntoSortedList__18CVisibilityPluginsFP7CEntityf
     /* 170068 0026FEE8 2D202002 */   daddu     $a0, $s1, $zero
     /* 17006C 0026FEEC 08004014 */  bnez       $v0, .L0026FF10
     /* 170070 0026FEF0 2D202002 */   daddu     $a0, $s1, $zero
@@ -226,7 +226,7 @@ glabel func_0026FBF0
     /* 170090 0026FF10 01005226 */  addiu      $s2, $s2, 0x1
     /* 170094 0026FF14 00000000 */  nop
   .L0026FF18:
-    /* 170098 0026FF18 B008828F */  lw         $v0, %gp_rel(D_0066BAA0)($gp)
+    /* 170098 0026FF18 B008828F */  lw         $v0, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
     /* 17009C 0026FF1C 2A104202 */  slt        $v0, $s2, $v0
     /* 1700A0 0026FF20 4BFF4014 */  bnez       $v0, .L0026FC50
     /* 1700A4 0026FF24 00000000 */   nop

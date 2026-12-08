@@ -23,7 +23,7 @@ glabel func_00270780
     /* 170928 002707A8 F8900A0C */  jal        RemoveLightsAffectingObject__12CPointLightsFv
     /* 17092C 002707AC 00000000 */   nop
   .L002707B0:
-    /* 170930 002707B0 9846040C */  jal        func_00111A60
+    /* 170930 002707B0 9846040C */  jal        SetAmbientColours__Fv
     /* 170934 002707B4 00000000 */   nop
     /* 170938 002707B8 9046040C */  jal        DeActivateDirectional__Fv
     /* 17093C 002707BC 00000000 */   nop

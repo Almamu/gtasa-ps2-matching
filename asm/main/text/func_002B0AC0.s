@@ -18,7 +18,7 @@ glabel func_002B0AC0
     /* 1B0C54 002B0AD4 2D808000 */  daddu      $s0, $a0, $zero
     /* 1B0C58 002B0AD8 C0C60A0C */  jal        SetVertices__9CSprite2dFffffffffRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
     /* 1B0C5C 002B0ADC 2D20A000 */   daddu     $a0, $a1, $zero
-    /* 1B0C60 002B0AE0 48C80A0C */  jal        func_002B2120
+    /* 1B0C60 002B0AE0 48C80A0C */  jal        SetRenderState__9CSprite2dFv
     /* 1B0C64 002B0AE4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B0C68 002B0AE8 8200013C */  lui        $at, %hi(D_008250E0)
     /* 1B0C6C 002B0AEC 7C00053C */  lui        $a1, %hi(maVertices__9CSprite2d)

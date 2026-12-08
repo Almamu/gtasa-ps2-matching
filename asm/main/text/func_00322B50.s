@@ -82,7 +82,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222DC8 00322C48 0000448C */  lw         $a0, 0x0($v0)
     /* 222DCC 00322C4C 04008010 */  beqz       $a0, .L00322C60
     /* 222DD0 00322C50 00000000 */   nop
-    /* 222DD4 00322C54 7CF20D0C */  jal        func_0037C9F0
+    /* 222DD4 00322C54 7CF20D0C */  jal        RpGeometryDestroy
     /* 222DD8 00322C58 00000000 */   nop
     /* 222DDC 00322C5C 00000000 */  nop
   .L00322C60:
@@ -97,7 +97,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222DFC 00322C7C F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322C80:
     /* 222E00 00322C80 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
-    /* 222E04 00322C84 F2ED0C0C */  jal        func_0033B7C8
+    /* 222E04 00322C84 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 222E08 00322C88 F40F80AF */   sw        $zero, %gp_rel(D_0066C1E4)($gp)
     /* 222E0C 00322C8C 24DF0D0C */  jal        RpClumpDestroy
     /* 222E10 00322C90 2D200002 */   daddu     $a0, $s0, $zero
@@ -134,7 +134,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222E80 00322D00 0000448C */  lw         $a0, 0x0($v0)
     /* 222E84 00322D04 04008010 */  beqz       $a0, .L00322D18
     /* 222E88 00322D08 00000000 */   nop
-    /* 222E8C 00322D0C 7CF20D0C */  jal        func_0037C9F0
+    /* 222E8C 00322D0C 7CF20D0C */  jal        RpGeometryDestroy
     /* 222E90 00322D10 00000000 */   nop
     /* 222E94 00322D14 00000000 */  nop
   .L00322D18:
@@ -149,7 +149,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222EB4 00322D34 F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322D38:
     /* 222EB8 00322D38 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
-    /* 222EBC 00322D3C F2ED0C0C */  jal        func_0033B7C8
+    /* 222EBC 00322D3C F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 222EC0 00322D40 F40F80AF */   sw        $zero, %gp_rel(D_0066C1E4)($gp)
     /* 222EC4 00322D44 24DF0D0C */  jal        RpClumpDestroy
     /* 222EC8 00322D48 2D200002 */   daddu     $a0, $s0, $zero
@@ -177,7 +177,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222F18 00322D98 0000448C */  lw         $a0, 0x0($v0)
     /* 222F1C 00322D9C 04008010 */  beqz       $a0, .L00322DB0
     /* 222F20 00322DA0 00000000 */   nop
-    /* 222F24 00322DA4 7CF20D0C */  jal        func_0037C9F0
+    /* 222F24 00322DA4 7CF20D0C */  jal        RpGeometryDestroy
     /* 222F28 00322DA8 00000000 */   nop
     /* 222F2C 00322DAC 00000000 */  nop
   .L00322DB0:
@@ -192,7 +192,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222F4C 00322DCC F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322DD0:
     /* 222F50 00322DD0 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
-    /* 222F54 00322DD4 F2ED0C0C */  jal        func_0033B7C8
+    /* 222F54 00322DD4 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 222F58 00322DD8 F40F80AF */   sw        $zero, %gp_rel(D_0066C1E4)($gp)
     /* 222F5C 00322DDC 24DF0D0C */  jal        RpClumpDestroy
     /* 222F60 00322DE0 2D200002 */   daddu     $a0, $s0, $zero
@@ -223,7 +223,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222FB8 00322E38 0000448C */  lw         $a0, 0x0($v0)
     /* 222FBC 00322E3C 04008010 */  beqz       $a0, .L00322E50
     /* 222FC0 00322E40 00000000 */   nop
-    /* 222FC4 00322E44 7CF20D0C */  jal        func_0037C9F0
+    /* 222FC4 00322E44 7CF20D0C */  jal        RpGeometryDestroy
     /* 222FC8 00322E48 00000000 */   nop
     /* 222FCC 00322E4C 00000000 */  nop
   .L00322E50:
@@ -238,7 +238,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222FEC 00322E6C F00F848F */   lw        $a0, %gp_rel(D_0066C1E0)($gp)
   .L00322E70:
     /* 222FF0 00322E70 E80F8427 */  addiu      $a0, $gp, %gp_rel(D_0066C1D8)
-    /* 222FF4 00322E74 F2ED0C0C */  jal        func_0033B7C8
+    /* 222FF4 00322E74 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 222FF8 00322E78 F40F80AF */   sw        $zero, %gp_rel(D_0066C1E4)($gp)
     /* 222FFC 00322E7C 2D100002 */  daddu      $v0, $s0, $zero
   .L00322E80:

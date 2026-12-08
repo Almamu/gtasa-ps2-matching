@@ -17,7 +17,7 @@ glabel func_002BFCF0
     /* 1BFE80 002BFD00 1000B17F */  sq         $s1, 0x10($sp)
     /* 1BFE84 002BFD04 A003140C */  jal        ReInitialise__16CStreamedScriptsFv
     /* 1BFE88 002BFD08 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1BFE8C 002BFD0C 40100B0C */  jal        func_002C4100
+    /* 1BFE8C 002BFD0C 40100B0C */  jal        FlushRequestList__10CStreamingFv
     /* 1BFE90 002BFD10 00000000 */   nop
     /* 1BFE94 002BFD14 84110B0C */  jal        func_002C4610
     /* 1BFE98 002BFD18 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_002BFCF0
     /* 1BFF04 002BFD84 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1BFF08 002BFD88 F40C80A3 */  sb         $zero, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 1BFF0C 002BFD8C 240D83AF */  sw         $v1, %gp_rel(ms_currentZoneType__10CStreaming)($gp)
-    /* 1BFF10 002BFD90 640D80A3 */  sb         $zero, %gp_rel(D_0066BF54)($gp)
+    /* 1BFF10 002BFD90 640D80A3 */  sb         $zero, %gp_rel(m_bBoatsNeeded__10CStreaming)($gp)
     /* 1BFF14 002BFD94 780D80A3 */  sb         $zero, %gp_rel(D_0066BF68)($gp)
     /* 1BFF18 002BFD98 7C0D80A3 */  sb         $zero, %gp_rel(D_0066BF6C)($gp)
     /* 1BFF1C 002BFD9C 800D80AF */  sw         $zero, %gp_rel(D_0066BF70)($gp)

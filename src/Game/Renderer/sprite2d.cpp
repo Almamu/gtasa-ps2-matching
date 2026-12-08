@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "sprite2d.h"
 
 #include <rwcore.h>
@@ -396,7 +397,8 @@ void CSprite2d::SetVertices(int32 number, float *pVert, float *pTc, const CRGBA 
     {
         RwIm2DVertexSetScreenX(&maVertices[i], pVert[i * 2]);
         RwIm2DVertexSetScreenY(&maVertices[i], pVert[i * 2 + 1]);
-        RwIm2DVertexSetScreenZ(&maVertices[i], fNearScreenZ + 0.0001f);
+        // the PS2 nudges z by a whole unit, towards the camera (2b1f98)
+        RwIm2DVertexSetScreenZ(&maVertices[i], fNearScreenZ - 1.0f);
         RwIm2DVertexSetRecipCameraZ(&maVertices[i], RecipNearClip);
         RwIm2DVertexSetU(&maVertices[i], pTc[i * 2], RecipNearClip);
         RwIm2DVertexSetV(&maVertices[i], pTc[i * 2 + 1], RecipNearClip);

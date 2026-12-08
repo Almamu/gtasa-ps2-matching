@@ -136,7 +136,7 @@ glabel StreamCopModels__10CStreamingFi
     /* 1C8B2C 002C89AC 00000000 */   nop
     /* 1C8B30 002C89B0 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C8B34 002C89B4 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1C8B38 002C89B8 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C8B38 002C89B8 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C8B3C 002C89BC ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1C8B40 002C89C0 23204500 */  subu       $a0, $v0, $a1
     /* 1C8B44 002C89C4 18000401 */  mult       $zero, $t0, $a0
@@ -201,7 +201,7 @@ glabel StreamCopModels__10CStreamingFi
     /* 1C8C28 002C8AA8 00000000 */   nop
     /* 1C8C2C 002C8AAC F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C8C30 002C8AB0 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1C8C34 002C8AB4 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C8C34 002C8AB4 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C8C38 002C8AB8 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1C8C3C 002C8ABC 23204500 */  subu       $a0, $v0, $a1
     /* 1C8C40 002C8AC0 18000401 */  mult       $zero, $t0, $a0
@@ -260,7 +260,7 @@ glabel StreamCopModels__10CStreamingFi
     /* 1C8D0C 002C8B8C 00000000 */   nop
     /* 1C8D10 002C8B90 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C8D14 002C8B94 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1C8D18 002C8B98 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C8D18 002C8B98 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C8D1C 002C8B9C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1C8D20 002C8BA0 23204500 */  subu       $a0, $v0, $a1
     /* 1C8D24 002C8BA4 18000401 */  mult       $zero, $t0, $a0
@@ -325,7 +325,7 @@ glabel StreamCopModels__10CStreamingFi
     /* 1C8E08 002C8C88 00000000 */   nop
     /* 1C8E0C 002C8C8C F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C8E10 002C8C90 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1C8E14 002C8C94 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C8E14 002C8C94 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C8E18 002C8C98 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1C8E1C 002C8C9C 23204500 */  subu       $a0, $v0, $a1
     /* 1C8E20 002C8CA0 18000401 */  mult       $zero, $t0, $a0

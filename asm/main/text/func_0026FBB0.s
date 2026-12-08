@@ -14,11 +14,11 @@ glabel func_0026FBB0
     /* 16FD34 0026FBB4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 16FD38 0026FBB8 9046040C */  jal        DeActivateDirectional__Fv
     /* 16FD3C 0026FBBC 00000000 */   nop
-    /* 16FD40 0026FBC0 9846040C */  jal        func_00111A60
+    /* 16FD40 0026FBC0 9846040C */  jal        SetAmbientColours__Fv
     /* 16FD44 0026FBC4 00000000 */   nop
     /* 16FD48 0026FBC8 A4AB0E0C */  jal        func_003AAE90
     /* 16FD4C 0026FBCC 00000000 */   nop
-    /* 16FD50 0026FBD0 2C4A0A0C */  jal        func_002928B0
+    /* 16FD50 0026FBD0 2C4A0A0C */  jal        RenderFadingUnderwaterEntities__18CVisibilityPluginsFv
     /* 16FD54 0026FBD4 00000000 */   nop
     /* 16FD58 0026FBD8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 16FD5C 0026FBDC 0800E003 */  jr         $ra

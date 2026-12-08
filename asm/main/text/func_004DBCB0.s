@@ -39,7 +39,7 @@ glabel func_004DBCB0
     /* 3DBE94 004DBD14 21884300 */  addu       $s1, $v0, $v1
   .L004DBD18:
     /* 3DBE98 004DBD18 3008908F */  lw         $s0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
-    /* 3DBE9C 004DBD1C 3808978F */  lw         $s7, %gp_rel(D_0066BA28)($gp)
+    /* 3DBE9C 004DBD1C 3808978F */  lw         $s7, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* 3DBEA0 004DBD20 3408968F */  lw         $s6, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 3DBEA4 004DBD24 2D0020A2 */  sb         $zero, 0x2D($s1)
     /* 3DBEA8 004DBD28 22003486 */  lh         $s4, 0x22($s1)

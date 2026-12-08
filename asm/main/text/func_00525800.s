@@ -134,11 +134,11 @@ glabel func_00525800
     /* 425B28 005259A8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 425B2C 005259AC 01000524 */   addiu     $a1, $zero, 0x1
     /* 425B30 005259B0 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 425B34 005259B4 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 425B34 005259B4 8900053C */  lui        $a1, %hi(HudColour)
     /* 425B38 005259B8 B0E02690 */  lbu        $a2, %lo(ScriptParams)($at)
     /* 425B3C 005259BC 3001A427 */  addiu      $a0, $sp, 0x130
     /* 425B40 005259C0 A006160C */  jal        GetRGBA__11CHudColoursFUc
-    /* 425B44 005259C4 80B9A524 */   addiu     $a1, $a1, %lo(D_0088B980)
+    /* 425B44 005259C4 80B9A524 */   addiu     $a1, $a1, %lo(HudColour)
     /* 425B48 005259C8 3001A793 */  lbu        $a3, 0x130($sp)
     /* 425B4C 005259CC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 425B50 005259D0 3101A693 */  lbu        $a2, 0x131($sp)
@@ -756,7 +756,7 @@ glabel func_00525800
     /* 42641C 0052629C B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 426420 005262A0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 426424 005262A4 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 426428 005262A8 A44C140C */  jal        func_00513290
+    /* 426428 005262A8 A44C140C */  jal        ScriptDarknessFilterSwitch__12CPostEffectsFbi
     /* 42642C 005262AC 2B200200 */   sltu      $a0, $zero, $v0
     /* 426430 005262B0 9D040010 */  b          .L00527528
     /* 426434 005262B4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1734,7 +1734,7 @@ glabel func_00525800
     /* 427250 005270D0 2D100000 */   daddu     $v0, $zero, $zero
     /* 427254 005270D4 00000000 */  nop
   jlabel .L005270D8
-    /* 427258 005270D8 9C5B0B0C */  jal        func_002D6E70
+    /* 427258 005270D8 9C5B0B0C */  jal        FindMaxNumberOfGroupMembers__6CStatsFv
     /* 42725C 005270DC 00000000 */   nop
     /* 427260 005270E0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 427264 005270E4 2D204002 */  daddu      $a0, $s2, $zero

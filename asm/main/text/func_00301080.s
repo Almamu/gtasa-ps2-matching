@@ -30,7 +30,7 @@ glabel func_00301080
     /* 201240 003010C0 00000000 */   nop
     /* 201244 003010C4 08000012 */  beqz       $s0, .L003010E8
     /* 201248 003010C8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 20124C 003010CC 44040C0C */  jal        func_00301110
+    /* 20124C 003010CC 44040C0C */  jal        LoadTxd__9CTxdStoreFiP8RwStream
     /* 201250 003010D0 2D280002 */   daddu     $a1, $s0, $zero
     /* 201254 003010D4 FF005130 */  andi       $s1, $v0, 0xFF
     /* 201258 003010D8 2D200002 */  daddu      $a0, $s0, $zero

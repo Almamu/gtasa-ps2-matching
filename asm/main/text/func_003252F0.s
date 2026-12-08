@@ -2296,7 +2296,7 @@ glabel ProcessControl__5CBikeFv
     /* 227614 00327494 7806828E */  lw         $v0, 0x678($s4)
     /* 227618 00327498 200040C4 */  lwc1       $f0, 0x20($v0)
     /* 22761C 0032749C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 227620 003274A0 54DA090C */  jal        func_00276950
+    /* 227620 003274A0 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 227624 003274A4 02B50046 */   mul.s     $f20, $f22, $f0
     /* 227628 003274A8 FF000332 */  andi       $v1, $s0, 0xFF
     /* 22762C 003274AC 7000043C */  lui        $a0, %hi(g_surfaceInfos)
@@ -2526,7 +2526,7 @@ glabel ProcessControl__5CBikeFv
     /* 227974 003277F4 21105400 */  addu       $v0, $v0, $s4
     /* 227978 003277F8 C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
     /* 22797C 003277FC C00645A0 */  sb         $a1, 0x6C0($v0)
-    /* 227980 00327800 54DA090C */  jal        func_00276950
+    /* 227980 00327800 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 227984 00327804 A0064524 */   addiu     $a1, $v0, 0x6A0
     /* 227988 00327808 C2B50046 */  mul.s      $f23, $f22, $f0
     /* 22798C 0032780C 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -2895,7 +2895,7 @@ glabel ProcessControl__5CBikeFv
     /* 227EF4 00327D74 00109DE7 */  swc1       $f29, %gp_rel(D_0066C1F0)($gp)
     /* 227EF8 00327D78 21105400 */  addu       $v0, $v0, $s4
     /* 227EFC 00327D7C C00645A0 */  sb         $a1, 0x6C0($v0)
-    /* 227F00 00327D80 54DA090C */  jal        func_00276950
+    /* 227F00 00327D80 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 227F04 00327D84 A0064524 */   addiu     $a1, $v0, 0x6A0
     /* 227F08 00327D88 C2A50046 */  mul.s      $f23, $f20, $f0
     /* 227F0C 00327D8C 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -3230,7 +3230,7 @@ glabel ProcessControl__5CBikeFv
     /* 2283EC 0032826C C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
     /* 2283F0 00328270 21105400 */  addu       $v0, $v0, $s4
     /* 2283F4 00328274 C00645A0 */  sb         $a1, 0x6C0($v0)
-    /* 2283F8 00328278 54DA090C */  jal        func_00276950
+    /* 2283F8 00328278 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 2283FC 0032827C A0064524 */   addiu     $a1, $v0, 0x6A0
     /* 228400 00328280 C2B50046 */  mul.s      $f23, $f22, $f0
     /* 228404 00328284 803F023C */  lui        $v0, (0x3F800000 >> 16)

@@ -107,7 +107,7 @@ glabel func_003229B0
     /* 222C8C 00322B0C 2D282002 */  daddu      $a1, $s1, $zero
     /* 222C90 00322B10 80E60D0C */  jal        func_00379A00
     /* 222C94 00322B14 2D300000 */   daddu     $a2, $zero, $zero
-    /* 222C98 00322B18 7CF20D0C */  jal        func_0037C9F0
+    /* 222C98 00322B18 7CF20D0C */  jal        RpGeometryDestroy
     /* 222C9C 00322B1C 2D202002 */   daddu     $a0, $s1, $zero
   .L00322B20:
     /* 222CA0 00322B20 2D100002 */  daddu      $v0, $s0, $zero

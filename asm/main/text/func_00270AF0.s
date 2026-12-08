@@ -76,7 +76,7 @@ glabel func_00270AF0
     /* 170D5C 00270BDC 9400A0E7 */  swc1       $f0, 0x94($sp)
     /* 170D60 00270BE0 0400428C */  lw         $v0, 0x4($v0)
     /* 170D64 00270BE4 10005024 */  addiu      $s0, $v0, 0x10
-    /* 170D68 00270BE8 64480A0C */  jal        func_00292190
+    /* 170D68 00270BE8 64480A0C */  jal        InitAlphaEntityList__18CVisibilityPluginsFv
     /* 170D6C 00270BEC C80880AF */   sw        $zero, %gp_rel(D_0066BAB8)($gp)
     /* 170D70 00270BF0 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 170D74 00270BF4 FFFF0134 */  ori        $at, $zero, 0xFFFF

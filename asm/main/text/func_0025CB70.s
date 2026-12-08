@@ -380,7 +380,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D264 0025D0E4 70134224 */  addiu      $v0, $v0, %lo(D_00701370)
     /* 15D268 0025D0E8 00190300 */  sll        $v1, $v1, 4
     /* 15D26C 0025D0EC C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
-    /* 15D270 0025D0F0 54DA090C */  jal        func_00276950
+    /* 15D270 0025D0F0 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 15D274 0025D0F4 21284300 */   addu      $a1, $v0, $v1
     /* 15D278 0025D0F8 00089244 */  mtc1       $s2, $f1
     /* 15D27C 0025D0FC 40101100 */  sll        $v0, $s1, 1
@@ -534,7 +534,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D4BC 0025D33C 70134224 */  addiu      $v0, $v0, %lo(D_00701370)
     /* 15D4C0 0025D340 00190300 */  sll        $v1, $v1, 4
     /* 15D4C4 0025D344 C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
-    /* 15D4C8 0025D348 54DA090C */  jal        func_00276950
+    /* 15D4C8 0025D348 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 15D4CC 0025D34C 21284300 */   addu      $a1, $v0, $v1
     /* 15D4D0 0025D350 00089244 */  mtc1       $s2, $f1
     /* 15D4D4 0025D354 40101100 */  sll        $v0, $s1, 1
@@ -644,7 +644,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D664 0025D4E4 70134224 */  addiu      $v0, $v0, %lo(D_00701370)
     /* 15D668 0025D4E8 00190300 */  sll        $v1, $v1, 4
     /* 15D66C 0025D4EC C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
-    /* 15D670 0025D4F0 54DA090C */  jal        func_00276950
+    /* 15D670 0025D4F0 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 15D674 0025D4F4 21284300 */   addu      $a1, $v0, $v1
     /* 15D678 0025D4F8 00089244 */  mtc1       $s2, $f1
     /* 15D67C 0025D4FC 40101100 */  sll        $v0, $s1, 1

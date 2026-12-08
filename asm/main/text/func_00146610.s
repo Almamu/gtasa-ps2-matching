@@ -309,7 +309,7 @@ glabel func_00146610
     /* 46BF8 00146A78 FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 46BFC 00146A7C 0C006014 */  bnez       $v1, .L00146AB0
     /* 46C00 00146A80 00000000 */   nop
-    /* 46C04 00146A84 B84F0B0C */  jal        func_002D3EE0
+    /* 46C04 00146A84 B84F0B0C */  jal        GetPercentageProgress__6CStatsFv
     /* 46C08 00146A88 00000000 */   nop
     /* 46C0C 00146A8C C842033C */  lui        $v1, (0x42C80000 >> 16)
     /* 46C10 00146A90 00088344 */  mtc1       $v1, $f1
@@ -1190,7 +1190,7 @@ glabel func_00146610
     /* 478C0 00147740 00000000 */   nop
     /* 478C4 00147744 1E000012 */  beqz       $s0, .L001477C0
     /* 478C8 00147748 2D208002 */   daddu     $a0, $s4, $zero
-    /* 478CC 0014774C E4CF050C */  jal        func_00173F90
+    /* 478CC 0014774C E4CF050C */  jal        PickRandomPassenger__8CVehicleFv
     /* 478D0 00147750 00000000 */   nop
     /* 478D4 00147754 1A004010 */  beqz       $v0, .L001477C0
     /* 478D8 00147758 00000000 */   nop
@@ -1402,7 +1402,7 @@ glabel func_00146610
     /* 47BD8 00147A58 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 47BDC 00147A5C 00000000 */   nop
   .L00147A60:
-    /* 47BE0 00147A60 E4CF050C */  jal        func_00173F90
+    /* 47BE0 00147A60 E4CF050C */  jal        PickRandomPassenger__8CVehicleFv
     /* 47BE4 00147A64 2D208002 */   daddu     $a0, $s4, $zero
     /* 47BE8 00147A68 2D204000 */  daddu      $a0, $v0, $zero
     /* 47BEC 00147A6C 22008010 */  beqz       $a0, .L00147AF8

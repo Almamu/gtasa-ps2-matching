@@ -169,7 +169,7 @@ glabel func_002449A0
     /* 144D48 00244BC8 2D880000 */  daddu      $s1, $zero, $zero
     /* 144D4C 00244BCC 00000000 */  nop
   .L00244BD0:
-    /* 144D50 00244BD0 3808848F */  lw         $a0, %gp_rel(D_0066BA28)($gp)
+    /* 144D50 00244BD0 3808848F */  lw         $a0, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* 144D54 00244BD4 2D300000 */  daddu      $a2, $zero, $zero
   .L00244BD8:
     /* 144D58 00244BD8 9807858F */  lw         $a1, %gp_rel(D_0066B988)($gp)

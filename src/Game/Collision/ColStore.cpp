@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include <new>
 #include "ColStore.h"
 #include "ColAccel.h"

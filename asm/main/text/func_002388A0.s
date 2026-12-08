@@ -623,7 +623,7 @@ glabel func_002388A0
     /* 139348 002391C8 7C004CC6 */  lwc1       $f12, 0x7C($s2)
     /* 13934C 002391CC 80004DC6 */  lwc1       $f13, 0x80($s2)
     /* 139350 002391D0 94520A0C */  jal        GetForMap__10CPlaceNameFff
-    /* 139354 002391D4 500A8427 */   addiu     $a0, $gp, %gp_rel(D_0066BC40)
+    /* 139354 002391D4 500A8427 */   addiu     $a0, $gp, %gp_rel(PlaceName__12CUserDisplay)
     /* 139358 002391D8 2D984000 */  daddu      $s3, $v0, $zero
     /* 13935C 002391DC 2002A427 */  addiu      $a0, $sp, 0x220
     /* 139360 002391E0 2D280000 */  daddu      $a1, $zero, $zero

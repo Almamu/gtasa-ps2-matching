@@ -340,7 +340,7 @@ glabel func_00296170
     /* 1967C0 00296640 00000000 */   nop
     /* 1967C4 00296644 00000000 */  nop
   .L00296648:
-    /* 1967C8 00296648 640A8293 */  lbu        $v0, %gp_rel(D_0066BC54)($gp)
+    /* 1967C8 00296648 640A8293 */  lbu        $v0, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)($gp)
     /* 1967CC 0029664C 50004014 */  bnez       $v0, .L00296790
     /* 1967D0 00296650 00000000 */   nop
     /* 1967D4 00296654 0D002292 */  lbu        $v0, 0xD($s1)

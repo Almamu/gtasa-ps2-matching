@@ -51,7 +51,7 @@ glabel func_001F51D0
   .L001F5260:
     /* F53E0 001F5260 04000426 */  addiu      $a0, $s0, 0x4
   .L001F5264:
-    /* F53E4 001F5264 3C800E0C */  jal        func_003A00F0
+    /* F53E4 001F5264 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* F53E8 001F5268 FF006530 */   andi      $a1, $v1, 0xFF
     /* F53EC 001F526C A0004010 */  beqz       $v0, .L001F54F0
     /* F53F0 001F5270 00000000 */   nop
@@ -135,7 +135,7 @@ glabel func_001F51D0
   .L001F5388:
     /* F5508 001F5388 04000426 */  addiu      $a0, $s0, 0x4
   .L001F538C:
-    /* F550C 001F538C 3C800E0C */  jal        func_003A00F0
+    /* F550C 001F538C 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* F5510 001F5390 FF006530 */   andi      $a1, $v1, 0xFF
     /* F5514 001F5394 56004010 */  beqz       $v0, .L001F54F0
     /* F5518 001F5398 00000000 */   nop
@@ -195,7 +195,7 @@ glabel func_001F51D0
   .L001F5460:
     /* F55E0 001F5460 04000426 */  addiu      $a0, $s0, 0x4
   .L001F5464:
-    /* F55E4 001F5464 3C800E0C */  jal        func_003A00F0
+    /* F55E4 001F5464 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* F55E8 001F5468 FF006530 */   andi      $a1, $v1, 0xFF
     /* F55EC 001F546C 20004010 */  beqz       $v0, .L001F54F0
     /* F55F0 001F5470 00000000 */   nop

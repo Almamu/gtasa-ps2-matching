@@ -322,7 +322,7 @@ glabel func_003B7F40
     /* 2B8548 003B83C8 D800A427 */   addiu     $a0, $sp, 0xD8
     /* 2B854C 003B83CC EC00A527 */  addiu      $a1, $sp, 0xEC
     /* 2B8550 003B83D0 E800A627 */  addiu      $a2, $sp, 0xE8
-    /* 2B8554 003B83D4 D028060C */  jal        func_0018A340
+    /* 2B8554 003B83D4 D028060C */  jal        GetWaterDepth__11CWaterLevelFRC7CVectorPfPfPf
     /* 2B8558 003B83D8 2D380000 */   daddu     $a3, $zero, $zero
     /* 2B855C 003B83DC 6E004010 */  beqz       $v0, .L003B8598
     /* 2B8560 003B83E0 00000000 */   nop

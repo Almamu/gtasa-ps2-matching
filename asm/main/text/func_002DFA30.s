@@ -68,7 +68,7 @@ glabel func_002DFA30
     /* 1DFC84 002DFB04 000024AE */   sw        $a0, 0x0($s1)
   .L002DFB08:
     /* 1DFC88 002DFB08 18004496 */  lhu        $a0, 0x18($s2)
-    /* 1DFC8C 002DFB0C DCC3060C */  jal        func_001B0F70
+    /* 1DFC8C 002DFB0C DCC3060C */  jal        Create__7CObjectFib
     /* 1DFC90 002DFB10 2D280000 */   daddu     $a1, $zero, $zero
     /* 1DFC94 002DFB14 000022AE */  sw         $v0, 0x0($s1)
   .L002DFB18:

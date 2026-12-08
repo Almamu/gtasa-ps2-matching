@@ -781,7 +781,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F85C4 002F8444 34080046 */  c.lt.s     $f1, $f0
     /* 1F85C8 002F8448 21000045 */  bc1f       .L002F84D0
     /* 1F85CC 002F844C 30000426 */   addiu     $a0, $s0, 0x30
-    /* 1F85D0 002F8450 3C800E0C */  jal        func_003A00F0
+    /* 1F85D0 002F8450 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* 1F85D4 002F8454 2D280000 */   daddu     $a1, $zero, $zero
     /* 1F85D8 002F8458 1D004010 */  beqz       $v0, .L002F84D0
     /* 1F85DC 002F845C 00000000 */   nop
@@ -887,7 +887,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F8754 002F85D4 34080046 */  c.lt.s     $f1, $f0
     /* 1F8758 002F85D8 21000045 */  bc1f       .L002F8660
     /* 1F875C 002F85DC 30000426 */   addiu     $a0, $s0, 0x30
-    /* 1F8760 002F85E0 3C800E0C */  jal        func_003A00F0
+    /* 1F8760 002F85E0 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* 1F8764 002F85E4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1F8768 002F85E8 1D004010 */  beqz       $v0, .L002F8660
     /* 1F876C 002F85EC 00000000 */   nop
@@ -1064,7 +1064,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F89F4 002F8874 34080046 */  c.lt.s     $f1, $f0
     /* 1F89F8 002F8878 21000045 */  bc1f       .L002F8900
     /* 1F89FC 002F887C 30000426 */   addiu     $a0, $s0, 0x30
-    /* 1F8A00 002F8880 3C800E0C */  jal        func_003A00F0
+    /* 1F8A00 002F8880 3C800E0C */  jal        HasCollisionLoaded__9CColStoreFRC7CVectori
     /* 1F8A04 002F8884 2D280000 */   daddu     $a1, $zero, $zero
     /* 1F8A08 002F8888 1D004010 */  beqz       $v0, .L002F8900
     /* 1F8A0C 002F888C 00000000 */   nop

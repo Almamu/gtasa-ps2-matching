@@ -13,10 +13,10 @@ glabel func_00294D50
     /* 194ED0 00294D50 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 194ED4 00294D54 0000BFFF */  sd         $ra, 0x0($sp)
     /* 194ED8 00294D58 D8520A0C */  jal        func_00294B60
-    /* 194EDC 00294D5C 500A8427 */   addiu     $a0, $gp, %gp_rel(D_0066BC40)
-    /* 194EE0 00294D60 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 194EDC 00294D5C 500A8427 */   addiu     $a0, $gp, %gp_rel(PlaceName__12CUserDisplay)
+    /* 194EE0 00294D60 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 194EE4 00294D64 384C0A0C */  jal        func_002930E0
-    /* 194EE8 00294D68 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
+    /* 194EE8 00294D68 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 194EEC 00294D6C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 194EF0 00294D70 7100023C */  lui        $v0, %hi(Players__6CWorld)
     /* 194EF4 00294D74 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
@@ -33,12 +33,12 @@ glabel func_00294D50
     /* 194F20 00294DA0 00000000 */   nop
     /* 194F24 00294DA4 CC05628C */  lw         $v0, 0x5CC($v1)
     /* 194F28 00294DA8 03000010 */  b          .L00294DB8
-    /* 194F2C 00294DAC 580A82AF */   sw        $v0, %gp_rel(D_0066BC48)($gp)
+    /* 194F2C 00294DAC 580A82AF */   sw        $v0, %gp_rel(CurrentVehicle__12CUserDisplay)($gp)
   .L00294DB0:
-    /* 194F30 00294DB0 580A80AF */  sw         $zero, %gp_rel(D_0066BC48)($gp)
+    /* 194F30 00294DB0 580A80AF */  sw         $zero, %gp_rel(CurrentVehicle__12CUserDisplay)($gp)
     /* 194F34 00294DB4 00000000 */  nop
   .L00294DB8:
-    /* 194F38 00294DB8 580A828F */  lw         $v0, %gp_rel(D_0066BC48)($gp)
+    /* 194F38 00294DB8 580A828F */  lw         $v0, %gp_rel(CurrentVehicle__12CUserDisplay)($gp)
     /* 194F3C 00294DBC 12004010 */  beqz       $v0, .L00294E08
     /* 194F40 00294DC0 00000000 */   nop
     /* 194F44 00294DC4 10004010 */  beqz       $v0, .L00294E08

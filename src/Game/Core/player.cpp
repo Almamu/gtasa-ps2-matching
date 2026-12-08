@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "player.h"
 #include <string.h>
 #include "Clock.h"

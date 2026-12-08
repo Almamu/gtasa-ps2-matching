@@ -56,7 +56,7 @@ glabel IncludeEntity__9CIplStoreFiP7CEntity
     /* 3DC15C 004DBFDC 0E008314 */  bne        $a0, $v1, .L004DC018
     /* 3DC160 004DBFE0 00000000 */   nop
     /* 3DC164 004DBFE4 98B5080C */  jal        func_0022D660
-    /* 3DC168 004DBFE8 3808848F */   lw        $a0, %gp_rel(D_0066BA28)($gp)
+    /* 3DC168 004DBFE8 3808848F */   lw        $a0, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* 3DC16C 004DBFEC 26000386 */  lh         $v1, 0x26($s0)
     /* 3DC170 004DBFF0 2A084300 */  slt        $at, $v0, $v1
     /* 3DC174 004DBFF4 02002010 */  beqz       $at, .L004DC000

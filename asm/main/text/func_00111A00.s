@@ -11,11 +11,11 @@ nonmatching func_00111A00, 0x34
 
 glabel func_00111A00
     /* 11B80 00111A00 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 11B84 00111A04 6800053C */  lui        $a1, %hi(D_00679590)
+    /* 11B84 00111A04 6800053C */  lui        $a1, %hi(AmbientLightColourForFrame)
     /* 11B88 00111A08 0000BFFF */  sd         $ra, 0x0($sp)
     /* 11B8C 00111A0C CC00848F */  lw         $a0, %gp_rel(pAmbient)($gp)
     /* 11B90 00111A10 BEF40D0C */  jal        RpLightSetColor
-    /* 11B94 00111A14 9095A524 */   addiu     $a1, $a1, %lo(D_00679590)
+    /* 11B94 00111A14 9095A524 */   addiu     $a1, $a1, %lo(AmbientLightColourForFrame)
     /* 11B98 00111A18 D000848F */  lw         $a0, %gp_rel(pDirect)($gp)
     /* 11B9C 00111A1C 6800053C */  lui        $a1, %hi(D_006795B0)
     /* 11BA0 00111A20 BEF40D0C */  jal        RpLightSetColor

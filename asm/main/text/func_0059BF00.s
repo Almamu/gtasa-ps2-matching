@@ -630,7 +630,7 @@ glabel func_0059BF00
     /* 49C960 0059C7E0 BCE0248C */  lw         $a0, %lo(D_006FE0BC)($at)
     /* 49C964 0059C7E4 00006EC4 */  lwc1       $f14, 0x0($v1)
     /* 49C968 0059C7E8 C000ACC7 */  lwc1       $f12, 0xC0($sp)
-    /* 49C96C 0059C7EC D4C80B0C */  jal        func_002F2350
+    /* 49C96C 0059C7EC D4C80B0C */  jal        User3dMarkerSet__10C3dMarkersFfffi
     /* 49C970 0059C7F0 00004DC4 */   lwc1      $f13, 0x0($v0)
     /* 49C974 0059C7F4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 49C978 0059C7F8 2D208002 */  daddu      $a0, $s4, $zero

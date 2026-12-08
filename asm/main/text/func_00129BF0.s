@@ -447,7 +447,7 @@ glabel func_00129BF0
     /* 2A3E4 0012A264 00A08344 */  mtc1       $v1, $f20
     /* 2A3E8 0012A268 03008010 */  beqz       $a0, .L0012A278
     /* 2A3EC 0012A26C F000A2A3 */   sb        $v0, 0xF0($sp)
-    /* 2A3F0 0012A270 CC7B040C */  jal        func_0011EF30
+    /* 2A3F0 0012A270 CC7B040C */  jal        CalculateTrianglePlanes__10CCollisionFP14CCollisionData
     /* 2A3F4 0012A274 00000000 */   nop
   .L0012A278:
     /* 2A3F8 0012A278 1400578E */  lw         $s7, 0x14($s2)

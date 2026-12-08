@@ -71,7 +71,7 @@ glabel func_00243810
     /* 143A60 002438E0 1C00028E */  lw         $v0, 0x1C($s0)
     /* 143A64 002438E4 04004010 */  beqz       $v0, .L002438F8
     /* 143A68 002438E8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 143A6C 002438EC 8CAF040C */  jal        func_0012BE30
+    /* 143A6C 002438EC 8CAF040C */  jal        GetLinkPtr__14CCollisionDataFv
     /* 143A70 002438F0 00000000 */   nop
     /* 143A74 002438F4 000050AC */  sw         $s0, 0x0($v0)
   .L002438F8:

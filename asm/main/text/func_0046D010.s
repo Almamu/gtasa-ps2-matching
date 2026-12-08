@@ -138,7 +138,7 @@ glabel func_0046D010
   .L0046D1F8:
     /* 36D378 0046D1F8 2D200002 */  daddu      $a0, $s0, $zero
   .L0046D1FC:
-    /* 36D37C 0046D1FC 2CF7090C */  jal        func_0027DCB0
+    /* 36D37C 0046D1FC 2CF7090C */  jal        RemoveExcessPursuitCops__7CWantedFv
     /* 36D380 0046D200 00000000 */   nop
     /* 36D384 0046D204 2D200002 */  daddu      $a0, $s0, $zero
     /* 36D388 0046D208 1CF7090C */  jal        IsInPursuit__7CWantedFP7CCopPed

@@ -118,7 +118,7 @@ inline CPool<T, S>::~CPool()
 }
 
 template <typename T, typename S>
-inline int32 CPool<T, S>::GetNoOfUsedSpaces()
+int32 CPool<T, S>::GetNoOfUsedSpaces()
 {
     int32 nNoOfUsedSpaces = 0;
     for (int32 i = 0; i < m_nSize; i++)
@@ -130,7 +130,7 @@ inline int32 CPool<T, S>::GetNoOfUsedSpaces()
 }
 
 template <typename T, typename S>
-inline void CPool<T, S>::Init(int32 nSize, ReturnType *pPool, uint8 *pFlags)
+void CPool<T, S>::Init(int32 nSize, ReturnType *pPool, uint8 *pFlags)
 {
     m_aStorage = (StorageType *)pPool;
     m_aFlags = pFlags;
@@ -145,7 +145,7 @@ inline void CPool<T, S>::Init(int32 nSize, ReturnType *pPool, uint8 *pFlags)
 }
 
 template <typename T, typename S>
-inline void CPool<T, S>::Flush()
+void CPool<T, S>::Flush()
 {
     if (m_nSize > 0)
     {
@@ -162,7 +162,7 @@ inline void CPool<T, S>::Flush()
 }
 
 template <typename T, typename S>
-inline void CPool<T, S>::Empty()
+void CPool<T, S>::Empty()
 {
     for (Int32 C = 0; C < m_nSize; C++)
     {
@@ -171,8 +171,11 @@ inline void CPool<T, S>::Empty()
     }
 }
 
+// GetNoOfUsedSpaces, Init, Flush, Empty, New, Delete and IsValidPtr aren't inline on the PS2: CVehicle's operator new (167b80) jumps to its unit's copy of
+// New (17f010), and its operator delete and IsVehiclePointerValid_NotInWorld to Delete and IsValidPtr; files compiled
+// with auto-inlining (Object.cpp's Create) still inline them
 template <typename T, typename S>
-inline T *CPool<T, S>::New()
+T *CPool<T, S>::New()
 {
     bool wrap = false;
     do
@@ -191,7 +194,7 @@ inline T *CPool<T, S>::New()
 }
 
 template <typename T, typename S>
-inline T *CPool<T, S>::New(int32 index)
+T *CPool<T, S>::New(int32 index)
 {
     StorageType *pT = &m_aStorage[index >> POOL_INDEX_SHIFT];
     SetNotFreeAt(index);
@@ -199,7 +202,7 @@ inline T *CPool<T, S>::New(int32 index)
 }
 
 template <typename T, typename S>
-inline void CPool<T, S>::Delete(T *pT)
+void CPool<T, S>::Delete(T *pT)
 {
     int32 index = (int32)((StorageType *)pT - m_aStorage);
     SetIsFree(index, true);
@@ -266,7 +269,7 @@ inline int32 CPool<T, S>::GetJustIndex_NoFreeAssert(T *pT)
 // an if, where Android returns !GetIsFree(index): CPool<CBuilding>'s copy (404050) is shr al, 7; not al; and al, 1,
 // which only this gives (the ! folds into (~flags) >> 7), and IsBuildingPointerValid's test is then a js on the flags
 template <typename T, typename S>
-inline bool CPool<T, S>::IsValidPtr(T *pPtr)
+bool CPool<T, S>::IsValidPtr(T *pPtr)
 {
     int32 index = (int32)((StorageType *)pPtr - m_aStorage);
     if (index < 0 || index >= m_nSize)

@@ -21,7 +21,7 @@ glabel Render__13CBrightLightsFv
     /* 1F54B0 002F5330 2000B17F */  sq         $s1, 0x20($sp)
     /* 1F54B4 002F5334 1000B07F */  sq         $s0, 0x10($sp)
     /* 1F54B8 002F5338 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1F54BC 002F533C 000F838F */  lw         $v1, %gp_rel(D_0066C0F0)($gp)
+    /* 1F54BC 002F533C 000F838F */  lw         $v1, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F54C0 002F5340 4F026010 */  beqz       $v1, .L002F5C80
     /* 1F54C4 002F5344 00000000 */   nop
     /* 1F54C8 002F5348 8200173C */  lui        $s7, %hi(D_008250D0)
@@ -50,7 +50,7 @@ glabel Render__13CBrightLightsFv
     /* 1F5524 002F53A4 14000424 */  addiu      $a0, $zero, 0x14
     /* 1F5528 002F53A8 09F84000 */  jalr       $v0
     /* 1F552C 002F53AC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 1F5530 002F53B0 000F828F */  lw         $v0, %gp_rel(D_0066C0F0)($gp)
+    /* 1F5530 002F53B0 000F828F */  lw         $v0, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F5534 002F53B4 2DB00000 */  daddu      $s6, $zero, $zero
     /* 1F5538 002F53B8 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
     /* 1F553C 002F53BC 2A080200 */  slt        $at, $zero, $v0
@@ -631,7 +631,7 @@ glabel Render__13CBrightLightsFv
     /* 1F5DC0 002F5C40 540183AF */  sw         $v1, %gp_rel(D_0066B344)($gp)
     /* 1F5DC4 002F5C44 580182AF */  sw         $v0, %gp_rel(D_0066B348)($gp)
   .L002F5C48:
-    /* 1F5DC8 002F5C48 000F828F */  lw         $v0, %gp_rel(D_0066C0F0)($gp)
+    /* 1F5DC8 002F5C48 000F828F */  lw         $v0, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F5DCC 002F5C4C 0100D626 */  addiu      $s6, $s6, 0x1
     /* 1F5DD0 002F5C50 2A10C202 */  slt        $v0, $s6, $v0
     /* 1F5DD4 002F5C54 DEFD4014 */  bnez       $v0, .L002F53D0
@@ -644,7 +644,7 @@ glabel Render__13CBrightLightsFv
     /* 1F5DEC 002F5C6C 0C000424 */  addiu      $a0, $zero, 0xC
     /* 1F5DF0 002F5C70 09F84000 */  jalr       $v0
     /* 1F5DF4 002F5C74 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1F5DF8 002F5C78 000F80AF */  sw         $zero, %gp_rel(D_0066C0F0)($gp)
+    /* 1F5DF8 002F5C78 000F80AF */  sw         $zero, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F5DFC 002F5C7C 00000000 */  nop
   .L002F5C80:
     /* 1F5E00 002F5C80 9000BFDF */  ld         $ra, 0x90($sp)

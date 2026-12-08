@@ -24,7 +24,7 @@ glabel func_0050DCB0
     /* 40DE5C 0050DCDC 2D204000 */  daddu      $a0, $v0, $zero
     /* 40DE60 0050DCE0 01000324 */  addiu      $v1, $zero, 0x1
   .L0050DCE4:
-    /* 40DE64 0050DCE4 E01584AF */  sw         $a0, %gp_rel(D_0066C7D0)($gp)
+    /* 40DE64 0050DCE4 E01584AF */  sw         $a0, %gp_rel(mp_poolStuntJumps__17CStuntJumpManager)($gp)
     /* 40DE68 0050DCE8 E81583A3 */  sb         $v1, %gp_rel(D_0066C7D8)($gp)
     /* 40DE6C 0050DCEC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 40DE70 0050DCF0 0800E003 */  jr         $ra

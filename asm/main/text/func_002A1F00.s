@@ -32,7 +32,7 @@ glabel RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A20CC 002A1F4C 36080046 */  c.le.s     $f1, $f0
     /* 1A20D0 002A1F50 03000045 */  bc1f       .L002A1F60
     /* 1A20D4 002A1F54 00000000 */   nop
-    /* 1A20D8 002A1F58 F4620B0C */  jal        func_002D8BD0
+    /* 1A20D8 002A1F58 F4620B0C */  jal        UpdateStatsOnRespawn__6CStatsFv
     /* 1A20DC 002A1F5C 00000000 */   nop
   .L002A1F60:
     /* 1A20E0 002A1F60 5098060C */  jal        GetPlayerInfoForThisPlayerPed__10CPlayerPedFv

@@ -34,7 +34,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D370 0027D1F0 97000010 */  b          .L0027D450
     /* 17D374 0027D1F4 00000000 */   nop
   .L0027D1F8:
-    /* 17D378 0027D1F8 ACF5090C */  jal        func_0027D6B0
+    /* 17D378 0027D1F8 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D37C 0027D1FC 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D380 0027D200 91004010 */  beqz       $v0, .L0027D448
     /* 17D384 0027D204 2D204000 */   daddu     $a0, $v0, $zero
@@ -55,7 +55,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D3BC 0027D23C 00000000 */   nop
   .L0027D240:
     /* 17D3C0 0027D240 2D208002 */  daddu      $a0, $s4, $zero
-    /* 17D3C4 0027D244 ACF5090C */  jal        func_0027D6B0
+    /* 17D3C4 0027D244 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D3C8 0027D248 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D3CC 0027D24C 7A004010 */  beqz       $v0, .L0027D438
     /* 17D3D0 0027D250 2D204000 */   daddu     $a0, $v0, $zero
@@ -75,7 +75,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D404 0027D284 00000000 */   nop
   .L0027D288:
     /* 17D408 0027D288 2D208002 */  daddu      $a0, $s4, $zero
-    /* 17D40C 0027D28C ACF5090C */  jal        func_0027D6B0
+    /* 17D40C 0027D28C ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D410 0027D290 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D414 0027D294 64004010 */  beqz       $v0, .L0027D428
     /* 17D418 0027D298 2D204000 */   daddu     $a0, $v0, $zero
@@ -95,7 +95,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D44C 0027D2CC 00000000 */   nop
   .L0027D2D0:
     /* 17D450 0027D2D0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 17D454 0027D2D4 ACF5090C */  jal        func_0027D6B0
+    /* 17D454 0027D2D4 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D458 0027D2D8 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D45C 0027D2DC 4E004010 */  beqz       $v0, .L0027D418
     /* 17D460 0027D2E0 2D204000 */   daddu     $a0, $v0, $zero
@@ -115,7 +115,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D494 0027D314 00000000 */   nop
   .L0027D318:
     /* 17D498 0027D318 2D208002 */  daddu      $a0, $s4, $zero
-    /* 17D49C 0027D31C ACF5090C */  jal        func_0027D6B0
+    /* 17D49C 0027D31C ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D4A0 0027D320 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D4A4 0027D324 38004010 */  beqz       $v0, .L0027D408
     /* 17D4A8 0027D328 2D204000 */   daddu     $a0, $v0, $zero
@@ -135,7 +135,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D4DC 0027D35C 00000000 */   nop
   .L0027D360:
     /* 17D4E0 0027D360 2D208002 */  daddu      $a0, $s4, $zero
-    /* 17D4E4 0027D364 ACF5090C */  jal        func_0027D6B0
+    /* 17D4E4 0027D364 ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D4E8 0027D368 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D4EC 0027D36C 22004010 */  beqz       $v0, .L0027D3F8
     /* 17D4F0 0027D370 2D204000 */   daddu     $a0, $v0, $zero
@@ -155,7 +155,7 @@ glabel CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
     /* 17D524 0027D3A4 00000000 */   nop
   .L0027D3A8:
     /* 17D528 0027D3A8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 17D52C 0027D3AC ACF5090C */  jal        func_0027D6B0
+    /* 17D52C 0027D3AC ACF5090C */  jal        ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
     /* 17D530 0027D3B0 2D284002 */   daddu     $a1, $s2, $zero
     /* 17D534 0027D3B4 0C004010 */  beqz       $v0, .L0027D3E8
     /* 17D538 0027D3B8 2D204000 */   daddu     $a0, $v0, $zero

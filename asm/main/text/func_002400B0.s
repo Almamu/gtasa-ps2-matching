@@ -46,9 +46,9 @@ glabel func_002400B0
     /* 1402B4 00240134 9C898DC7 */  lwc1       $f13, %gp_rel(D_00663B8C)($gp)
     /* 1402B8 00240138 44A20A0C */  jal        SetScaleLang__5CFontFff
     /* 1402BC 0024013C 80888CC7 */   lwc1      $f12, %gp_rel(D_00663A70)($gp)
-    /* 1402C0 00240140 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1402C0 00240140 8900053C */  lui        $a1, %hi(HudColour)
     /* 1402C4 00240144 5803A427 */  addiu      $a0, $sp, 0x358
-    /* 1402C8 00240148 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1402C8 00240148 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1402CC 0024014C A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1402D0 00240150 08000624 */   addiu     $a2, $zero, 0x8
     /* 1402D4 00240154 7CA20A0C */  jal        func_002A89F0

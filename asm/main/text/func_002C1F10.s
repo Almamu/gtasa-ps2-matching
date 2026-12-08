@@ -166,7 +166,7 @@ glabel func_002C1F10
     /* 1C22D8 002C2158 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22DC 002C215C 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C22E0 002C2160 21185600 */  addu       $v1, $v0, $s6
-    /* 1C22E4 002C2164 1C0D83AF */  sw         $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C22E4 002C2164 1C0D83AF */  sw         $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C22E8 002C2168 04000224 */  addiu      $v0, $zero, 0x4
     /* 1C22EC 002C216C 06004392 */  lbu        $v1, 0x6($s2)
     /* 1C22F0 002C2170 07006330 */  andi       $v1, $v1, 0x7
@@ -319,7 +319,7 @@ glabel func_002C1F10
     /* 1C2514 002C2394 00000000 */  nop
   .L002C2398:
     /* 1C2518 002C2398 18C58426 */  addiu      $a0, $s4, -0x3AE8
-    /* 1C251C 002C239C 44040C0C */  jal        func_00301110
+    /* 1C251C 002C239C 44040C0C */  jal        LoadTxd__9CTxdStoreFiP8RwStream
     /* 1C2520 002C23A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 1C2524 002C23A4 FF005030 */  andi       $s0, $v0, 0xFF
   .L002C23A8:
@@ -342,7 +342,7 @@ glabel func_002C1F10
     /* 1C2568 002C23E8 21185600 */  addu       $v1, $v0, $s6
     /* 1C256C 002C23EC FF000232 */  andi       $v0, $s0, 0xFF
     /* 1C2570 002C23F0 AF004014 */  bnez       $v0, .L002C26B0
-    /* 1C2574 002C23F4 1C0D83AF */   sw        $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C2574 002C23F4 1C0D83AF */   sw        $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C2578 002C23F8 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C257C 002C23FC 2D208002 */   daddu     $a0, $s4, $zero
     /* 1C2580 002C2400 0000A392 */  lbu        $v1, 0x0($s5)
@@ -573,7 +573,7 @@ glabel func_002C1F10
     /* 1C28D8 002C2758 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C28DC 002C275C 4E004014 */  bnez       $v0, .L002C2898
     /* 1C28E0 002C2760 00000000 */   nop
-    /* 1C28E4 002C2764 080D878F */  lw         $a3, %gp_rel(D_0066BEF8)($gp)
+    /* 1C28E4 002C2764 080D878F */  lw         $a3, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C28E8 002C2768 AA2A023C */  lui        $v0, (0x2AAAAAAB >> 16)
     /* 1C28EC 002C276C F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C28F0 002C2770 ABAA4634 */  ori        $a2, $v0, (0x2AAAAAAB & 0xFFFF)
@@ -627,7 +627,7 @@ glabel func_002C1F10
     /* 1C29A0 002C2820 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C29A4 002C2824 1C004014 */  bnez       $v0, .L002C2898
     /* 1C29A8 002C2828 00000000 */   nop
-    /* 1C29AC 002C282C 080D878F */  lw         $a3, %gp_rel(D_0066BEF8)($gp)
+    /* 1C29AC 002C282C 080D878F */  lw         $a3, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C29B0 002C2830 AA2A023C */  lui        $v0, (0x2AAAAAAB >> 16)
     /* 1C29B4 002C2834 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C29B8 002C2838 ABAA4634 */  ori        $a2, $v0, (0x2AAAAAAB & 0xFFFF)

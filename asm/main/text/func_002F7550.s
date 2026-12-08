@@ -23,7 +23,7 @@ glabel Render__10C3dMarkersFv
     /* 1F76F8 002F7578 8200043C */  lui        $a0, %hi(D_0081B060)
     /* 1F76FC 002F757C A046040C */  jal        func_00111A80
     /* 1F7700 002F7580 60B08424 */   addiu     $a0, $a0, %lo(D_0081B060)
-    /* 1F7704 002F7584 3CC90B0C */  jal        func_002F24F0
+    /* 1F7704 002F7584 3CC90B0C */  jal        User3dMarkersDraw__10C3dMarkersFv
     /* 1F7708 002F7588 00000000 */   nop
     /* 1F770C 002F758C 92000010 */  b          .L002F77D8
     /* 1F7710 002F7590 2D880000 */   daddu     $s1, $zero, $zero

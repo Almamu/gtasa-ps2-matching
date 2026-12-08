@@ -34,7 +34,7 @@ glabel func_002BFDC0
     /* 1BFF94 002BFE14 4C098393 */  lbu        $v1, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1BFF98 002BFE18 21205000 */  addu       $a0, $v0, $s0
     /* 1BFF9C 002BFE1C 04006014 */  bnez       $v1, .L002BFE30
-    /* 1BFFA0 002BFE20 1C0D84AF */   sw        $a0, %gp_rel(D_0066BF0C)($gp)
+    /* 1BFFA0 002BFE20 1C0D84AF */   sw        $a0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1BFFA4 002BFE24 50098393 */  lbu        $v1, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1BFFA8 002BFE28 03006010 */  beqz       $v1, .L002BFE38
     /* 1BFFAC 002BFE2C 00000000 */   nop
@@ -103,7 +103,7 @@ glabel func_002BFDC0
     /* 1C0080 002BFF00 7000013C */   lui       $at, %hi(D_006FE644)
     /* 1C0084 002BFF04 44E6238C */  lw         $v1, %lo(D_006FE644)($at)
     /* 1C0088 002BFF08 03006010 */  beqz       $v1, .L002BFF18
-    /* 1C008C 002BFF0C 640D80A3 */   sb        $zero, %gp_rel(D_0066BF54)($gp)
+    /* 1C008C 002BFF0C 640D80A3 */   sb        $zero, %gp_rel(m_bBoatsNeeded__10CStreaming)($gp)
     /* 1C0090 002BFF10 03000010 */  b          .L002BFF20
     /* 1C0094 002BFF14 30006224 */   addiu     $v0, $v1, 0x30
   .L002BFF18:
@@ -129,7 +129,7 @@ glabel func_002BFDC0
     /* 1C00D8 002BFF58 00608244 */  mtc1       $v0, $f12
     /* 1C00DC 002BFF5C 9CB8070C */  jal        func_001EE270
     /* 1C00E0 002BFF60 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
-    /* 1C00E4 002BFF64 640D82A3 */  sb         $v0, %gp_rel(D_0066BF54)($gp)
+    /* 1C00E4 002BFF64 640D82A3 */  sb         $v0, %gp_rel(m_bBoatsNeeded__10CStreaming)($gp)
   .L002BFF68:
     /* 1C00E8 002BFF68 F40C8293 */  lbu        $v0, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 1C00EC 002BFF6C 22004014 */  bnez       $v0, .L002BFFF8
@@ -153,7 +153,7 @@ glabel func_002BFDC0
     /* 1C0134 002BFFB4 00000000 */   nop
     /* 1C0138 002BFFB8 0F004014 */  bnez       $v0, .L002BFFF8
     /* 1C013C 002BFFBC 00000000 */   nop
-    /* 1C0140 002BFFC0 08360B0C */  jal        func_002CD820
+    /* 1C0140 002BFFC0 08360B0C */  jal        StreamVehiclesAndPeds__10CStreamingFv
     /* 1C0144 002BFFC4 00000000 */   nop
     /* 1C0148 002BFFC8 5004040C */  jal        GetLargestFreeBlock__10CMemoryMgrFv
     /* 1C014C 002BFFCC 00000000 */   nop
@@ -195,7 +195,7 @@ glabel func_002BFDC0
     /* 1C01D4 002C0054 04006424 */   addiu     $a0, $v1, 0x4
     /* 1C01D8 002C0058 30004424 */  addiu      $a0, $v0, 0x30
   .L002C005C:
-    /* 1C01DC 002C005C 387F0E0C */  jal        func_0039FCE0
+    /* 1C01DC 002C005C 387F0E0C */  jal        EnsureCollisionIsInMemory__9CColStoreFRC7CVector
     /* 1C01E0 002C0060 00000000 */   nop
     /* 1C01E4 002C0064 0C70130C */  jal        AddIplsNeededAtPosn__9CIplStoreFRC7CVector
     /* 1C01E8 002C0068 5000A427 */   addiu     $a0, $sp, 0x50
@@ -224,7 +224,7 @@ glabel func_002BFDC0
     /* 1C0238 002C00B8 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1C023C 002C00BC 347E0E0C */  jal        LoadCollision__9CColStoreF7CVectorb
     /* 1C0240 002C00C0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1C0244 002C00C4 387F0E0C */  jal        func_0039FCE0
+    /* 1C0244 002C00C4 387F0E0C */  jal        EnsureCollisionIsInMemory__9CColStoreFRC7CVector
     /* 1C0248 002C00C8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1C024C 002C00CC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1C0250 002C00D0 5072130C */  jal        LoadIpls__9CIplStoreF7CVectorb
@@ -235,7 +235,7 @@ glabel func_002BFDC0
     /* 1C0260 002C00E0 200D8393 */  lbu        $v1, %gp_rel(D_0066BF10)($gp)
     /* 1C0264 002C00E4 04006010 */  beqz       $v1, .L002C00F8
     /* 1C0268 002C00E8 00000000 */   nop
-    /* 1C026C 002C00EC 44000B0C */  jal        func_002C0110
+    /* 1C026C 002C00EC 44000B0C */  jal        PurgeRequestList__10CStreamingFv
     /* 1C0270 002C00F0 00000000 */   nop
     /* 1C0274 002C00F4 00000000 */  nop
   .L002C00F8:

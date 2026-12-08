@@ -281,7 +281,7 @@ glabel func_00136AF0
   .L00136EE0:
     /* 37060 00136EE0 0300E012 */  beqz       $s7, .L00136EF0
     /* 37064 00136EE4 00000000 */   nop
-    /* 37068 00136EE8 94620B0C */  jal        func_002D8A50
+    /* 37068 00136EE8 94620B0C */  jal        UpdateStatsWhenWeaponHit__6CStatsFi
     /* 3706C 00136EEC 0000848E */   lw        $a0, 0x0($s4)
   .L00136EF0:
     /* 37070 00136EF0 36004392 */  lbu        $v1, 0x36($s2)

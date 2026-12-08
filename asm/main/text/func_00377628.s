@@ -142,7 +142,7 @@ glabel func_00377628
     /* 277990 00377810 2D280002 */  daddu      $a1, $s0, $zero
     /* 277994 00377814 80E60D0C */  jal        func_00379A00
     /* 277998 00377818 2D300000 */   daddu     $a2, $zero, $zero
-    /* 27799C 0037781C 7CF20D0C */  jal        func_0037C9F0
+    /* 27799C 0037781C 7CF20D0C */  jal        RpGeometryDestroy
     /* 2779A0 00377820 2D200002 */   daddu     $a0, $s0, $zero
     /* 2779A4 00377824 6000023C */  lui        $v0, %hi(D_006011F0)
   .L00377828:

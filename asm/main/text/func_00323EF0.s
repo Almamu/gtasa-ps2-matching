@@ -343,7 +343,7 @@ glabel func_00323EF0
     /* 224558 003243D8 00000000 */   nop
     /* 22455C 003243DC 06004010 */  beqz       $v0, .L003243F8
     /* 224560 003243E0 00000000 */   nop
-    /* 224564 003243E4 541C0C0C */  jal        func_00307150
+    /* 224564 003243E4 541C0C0C */  jal        FindZoneWithStairsAttributeForPlayer__10CCullZonesFv
     /* 224568 003243E8 00000000 */   nop
     /* 22456C 003243EC 02004010 */  beqz       $v0, .L003243F8
     /* 224570 003243F0 00000000 */   nop

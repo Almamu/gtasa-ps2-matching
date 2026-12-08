@@ -18,12 +18,12 @@ glabel IsDummyPointerValid_NotInWorld__FP6CDummy
     /* 12D794 0022D614 2D100000 */   daddu     $v0, $zero, $zero
   .L0022D618:
     /* 12D798 0022D618 98B5080C */  jal        func_0022D660
-    /* 12D79C 0022D61C 3808848F */   lw        $a0, %gp_rel(D_0066BA28)($gp)
+    /* 12D79C 0022D61C 3808848F */   lw        $a0, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* 12D7A0 0022D620 2A184000 */  slt        $v1, $v0, $zero
     /* 12D7A4 0022D624 01006338 */  xori       $v1, $v1, 0x1
     /* 12D7A8 0022D628 05006010 */  beqz       $v1, .L0022D640
     /* 12D7AC 0022D62C 00000000 */   nop
-    /* 12D7B0 0022D630 3808838F */  lw         $v1, %gp_rel(D_0066BA28)($gp)
+    /* 12D7B0 0022D630 3808838F */  lw         $v1, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* 12D7B4 0022D634 0800638C */  lw         $v1, 0x8($v1)
     /* 12D7B8 0022D638 2A186200 */  slt        $v1, $v1, $v0
     /* 12D7BC 0022D63C 01006338 */  xori       $v1, $v1, 0x1

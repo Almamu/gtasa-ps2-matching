@@ -41,7 +41,7 @@ glabel InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 6A680 0016A500 FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 6A684 0016A504 0D006014 */  bnez       $v1, .L0016A53C
     /* 6A688 0016A508 2041033C */   lui       $v1, (0x41200000 >> 16)
-    /* 6A68C 0016A50C B84F0B0C */  jal        func_002D3EE0
+    /* 6A68C 0016A50C B84F0B0C */  jal        GetPercentageProgress__6CStatsFv
     /* 6A690 0016A510 00000000 */   nop
     /* 6A694 0016A514 C842033C */  lui        $v1, (0x42C80000 >> 16)
     /* 6A698 0016A518 00088344 */  mtc1       $v1, $f1

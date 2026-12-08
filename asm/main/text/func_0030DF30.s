@@ -1229,7 +1229,7 @@ glabel func_0030DF30
     /* 20F274 0030F0F4 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 20F278 0030F0F8 C0E0298C */  lw         $t1, %lo(D_006FE0C0)($at)
     /* 20F27C 0030F0FC 1401B5E7 */  swc1       $f21, 0x114($sp)
-    /* 20F280 0030F100 907B0A0C */  jal        func_0029EE40
+    /* 20F280 0030F100 907B0A0C */  jal        StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
     /* 20F284 0030F104 1801B4E7 */   swc1      $f20, 0x118($sp)
     /* 20F288 0030F108 7000013C */  lui        $at, %hi(ScriptParams)
     /* 20F28C 0030F10C 2D200002 */  daddu      $a0, $s0, $zero

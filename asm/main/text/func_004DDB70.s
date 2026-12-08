@@ -185,7 +185,7 @@ glabel func_004DDB70
     /* 3DDF6C 004DDDEC 3400398F */  lw         $t9, 0x34($t9)
     /* 3DDF70 004DDDF0 09F82003 */  jalr       $t9
     /* 3DDF74 004DDDF4 2D286002 */   daddu     $a1, $s3, $zero
-    /* 3DDF78 004DDDF8 2CC5080C */  jal        func_002314B0
+    /* 3DDF78 004DDDF8 2CC5080C */  jal        IsVisible__7CEntityFv
     /* 3DDF7C 004DDDFC 2D206002 */   daddu     $a0, $s3, $zero
     /* 3DDF80 004DDE00 A6014010 */  beqz       $v0, .L004DE49C
     /* 3DDF84 004DDE04 00000000 */   nop

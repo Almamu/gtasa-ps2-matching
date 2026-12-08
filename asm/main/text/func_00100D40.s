@@ -49,7 +49,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* F44 00100DC4 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* F48 00100DC8 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* F4C 00100DCC 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* F50 00100DD0 1C0D918F */  lw         $s1, %gp_rel(D_0066BF0C)($gp)
+    /* F50 00100DD0 1C0D918F */  lw         $s1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* F54 00100DD4 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* F58 00100DD8 01005226 */  addiu      $s2, $s2, 0x1
     /* F5C 00100DDC 21106200 */  addu       $v0, $v1, $v0
@@ -71,7 +71,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* F98 00100E18 01000524 */   addiu     $a1, $zero, 0x1
     /* F9C 00100E1C 00000000 */  nop
   .L00100E20:
-    /* FA0 00100E20 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* FA0 00100E20 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* FA4 00100E24 10002216 */  bne        $s1, $v0, .L00100E68
     /* FA8 00100E28 0D00412A */   slti      $at, $s2, 0xD
     /* FAC 00100E2C 0E002014 */  bnez       $at, .L00100E68

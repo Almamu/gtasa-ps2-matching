@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "ClumpLoad.h"
 #include "MemoryMgr.h"
 #include <string.h>

@@ -105,9 +105,9 @@ glabel func_001F57C0
     /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(gCurDistForCam)($gp)
     /* F5AB0 001F5930 BC0A80A3 */  sb         $zero, %gp_rel(bScriptCoopGameGoingOn__10CGameLogic)($gp)
     /* F5AB4 001F5934 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
-    /* F5AB8 001F5938 180F80A3 */  sb         $zero, %gp_rel(D_0066C108)($gp)
+    /* F5AB8 001F5938 180F80A3 */  sb         $zero, %gp_rel(bVideoCam__10CSpecialFX)($gp)
     /* F5ABC 001F593C 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
-    /* F5AC0 001F5940 1C0F80A3 */   sb        $zero, %gp_rel(D_0066C10C)($gp)
+    /* F5AC0 001F5940 1C0F80A3 */   sb        $zero, %gp_rel(bLiftCam__10CSpecialFX)($gp)
     /* F5AC4 001F5944 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* F5AC8 001F5948 03004014 */  bnez       $v0, .L001F5958
     /* F5ACC 001F594C 2C1480A3 */   sb        $zero, %gp_rel(ms_bDisabled__17CEntryExitManager)($gp)
@@ -326,7 +326,7 @@ glabel func_001F57C0
     /* F5E0C 001F5C8C 504E8424 */   addiu     $a0, $a0, %lo(D_006F4E50)
     /* F5E10 001F5C90 01000224 */  addiu      $v0, $zero, 0x1
     /* F5E14 001F5C94 80BF033C */  lui        $v1, (0xBF800000 >> 16)
-    /* F5E18 001F5C98 88BD82A3 */  sb         $v0, %gp_rel(D_00666F78)($gp)
+    /* F5E18 001F5C98 88BD82A3 */  sb         $v0, %gp_rel(bShowUpdateStats__6CStats)($gp)
     /* F5E1C 001F5C9C 2D906002 */  daddu      $s2, $s3, $zero
     /* F5E20 001F5CA0 C8000224 */  addiu      $v0, $zero, 0xC8
     /* F5E24 001F5CA4 200280A3 */  sb         $zero, %gp_rel(D_0066B410)($gp)

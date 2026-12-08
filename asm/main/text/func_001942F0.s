@@ -167,7 +167,7 @@ glabel func_001942F0
     /* 946C0 00194540 030D0046 */  div.s      $f20, $f1, $f0
     /* 946C4 00194544 00000000 */  nop
     /* 946C8 00194548 00000000 */  nop
-    /* 946CC 0019454C FCEC090C */  jal        GetAmbientRed_BeforeBrightness__10CTimeCycleFv
+    /* 946CC 0019454C FCEC090C */  jal        GetAmbientRed__10CTimeCycleFv
     /* 946D0 00194550 00000000 */   nop
     /* 946D4 00194554 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 946D8 00194558 FF42023C */  lui        $v0, (0x42FF0000 >> 16)
@@ -191,7 +191,7 @@ glabel func_001942F0
     /* 94720 001945A0 030D0046 */  div.s      $f20, $f1, $f0
     /* 94724 001945A4 00000000 */  nop
     /* 94728 001945A8 00000000 */  nop
-    /* 9472C 001945AC 04ED090C */  jal        GetAmbientGreen_BeforeBrightness__10CTimeCycleFv
+    /* 9472C 001945AC 04ED090C */  jal        GetAmbientGreen__10CTimeCycleFv
     /* 94730 001945B0 00000000 */   nop
     /* 94734 001945B4 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 94738 001945B8 FF42023C */  lui        $v0, (0x42FF0000 >> 16)
@@ -215,7 +215,7 @@ glabel func_001942F0
     /* 94780 00194600 030D0046 */  div.s      $f20, $f1, $f0
     /* 94784 00194604 00000000 */  nop
     /* 94788 00194608 00000000 */  nop
-    /* 9478C 0019460C 0CED090C */  jal        GetAmbientBlue_BeforeBrightness__10CTimeCycleFv
+    /* 9478C 0019460C 0CED090C */  jal        GetAmbientBlue__10CTimeCycleFv
     /* 94790 00194610 00000000 */   nop
     /* 94794 00194614 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 94798 00194618 FF42023C */  lui        $v0, (0x42FF0000 >> 16)

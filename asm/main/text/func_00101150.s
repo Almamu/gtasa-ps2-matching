@@ -51,7 +51,7 @@ glabel func_00101150
     /* 135C 001011DC A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 1360 001011E0 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* 1364 001011E4 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* 1368 001011E8 1C0D928F */  lw         $s2, %gp_rel(D_0066BF0C)($gp)
+    /* 1368 001011E8 1C0D928F */  lw         $s2, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 136C 001011EC 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 1370 001011F0 01007326 */  addiu      $s3, $s3, 0x1
     /* 1374 001011F4 21106200 */  addu       $v0, $v1, $v0
@@ -73,7 +73,7 @@ glabel func_00101150
     /* 13B0 00101230 01000524 */   addiu     $a1, $zero, 0x1
     /* 13B4 00101234 00000000 */  nop
   .L00101238:
-    /* 13B8 00101238 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* 13B8 00101238 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 13BC 0010123C 10004216 */  bne        $s2, $v0, .L00101280
     /* 13C0 00101240 0D00612A */   slti      $at, $s3, 0xD
     /* 13C4 00101244 0E002014 */  bnez       $at, .L00101280
@@ -148,7 +148,7 @@ glabel func_00101150
     /* 14BC 0010133C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 14C0 00101340 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* 14C4 00101344 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* 14C8 00101348 1C0D928F */  lw         $s2, %gp_rel(D_0066BF0C)($gp)
+    /* 14C8 00101348 1C0D928F */  lw         $s2, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 14CC 0010134C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 14D0 00101350 01007326 */  addiu      $s3, $s3, 0x1
     /* 14D4 00101354 21106200 */  addu       $v0, $v1, $v0
@@ -170,7 +170,7 @@ glabel func_00101150
     /* 1510 00101390 01000524 */   addiu     $a1, $zero, 0x1
     /* 1514 00101394 00000000 */  nop
   .L00101398:
-    /* 1518 00101398 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* 1518 00101398 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 151C 0010139C 10004216 */  bne        $s2, $v0, .L001013E0
     /* 1520 001013A0 0D00612A */   slti      $at, $s3, 0xD
     /* 1524 001013A4 0E002014 */  bnez       $at, .L001013E0

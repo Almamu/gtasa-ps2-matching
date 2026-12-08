@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // Entity.h first, where Android has it after Clock.h: the original's fluff.obj has CEscalator()'s copy (717110) where it
 // comes only with Entity.h's IL read first on the one precompiled header (#4885)
 #include "../Core/Entity.h"

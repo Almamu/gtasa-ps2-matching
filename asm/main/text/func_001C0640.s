@@ -4457,7 +4457,7 @@ glabel func_001C0640
     /* C4A30 001C48B0 01000524 */   addiu     $a1, $zero, 0x1
     /* C4A34 001C48B4 00000000 */  nop
   .L001C48B8:
-    /* C4A38 001C48B8 6C390B0C */  jal        func_002CE5B0
+    /* C4A38 001C48B8 6C390B0C */  jal        PossiblyStreamCarOutAfterCreation__10CStreamingFi
     /* C4A3C 001C48BC 22006486 */   lh        $a0, 0x22($s3)
     /* C4A40 001C48C0 22006486 */  lh         $a0, 0x22($s3)
     /* C4A44 001C48C4 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)

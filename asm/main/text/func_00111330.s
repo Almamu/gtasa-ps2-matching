@@ -17,17 +17,17 @@ glabel func_00111330
     /* 114BC 0011133C CC00838F */  lw         $v1, %gp_rel(pAmbient)($gp)
     /* 114C0 00111340 4B006010 */  beqz       $v1, .L00111470
     /* 114C4 00111344 00000000 */   nop
-    /* 114C8 00111348 FCEC090C */  jal        GetAmbientRed_BeforeBrightness__10CTimeCycleFv
+    /* 114C8 00111348 FCEC090C */  jal        GetAmbientRed__10CTimeCycleFv
     /* 114CC 0011134C 58BB94C7 */   lwc1      $f20, %gp_rel(LightsMult__8CCoronas)($gp)
     /* 114D0 00111350 02001446 */  mul.s      $f0, $f0, $f20
     /* 114D4 00111354 00000944 */  mfc1       $t1, $f0
     /* 114D8 00111358 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 114DC 0011135C 24482801 */  and        $t1, $t1, $t0
     /* 114E0 00111360 00008944 */  mtc1       $t1, $f0
-    /* 114E4 00111364 6800013C */  lui        $at, %hi(D_00679590)
+    /* 114E4 00111364 6800013C */  lui        $at, %hi(AmbientLightColourForFrame)
     /* 114E8 00111368 58BB94C7 */  lwc1       $f20, %gp_rel(LightsMult__8CCoronas)($gp)
-    /* 114EC 0011136C 04ED090C */  jal        GetAmbientGreen_BeforeBrightness__10CTimeCycleFv
-    /* 114F0 00111370 909520E4 */   swc1      $f0, %lo(D_00679590)($at)
+    /* 114EC 0011136C 04ED090C */  jal        GetAmbientGreen__10CTimeCycleFv
+    /* 114F0 00111370 909520E4 */   swc1      $f0, %lo(AmbientLightColourForFrame)($at)
     /* 114F4 00111374 02001446 */  mul.s      $f0, $f0, $f20
     /* 114F8 00111378 00000944 */  mfc1       $t1, $f0
     /* 114FC 0011137C FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
@@ -35,7 +35,7 @@ glabel func_00111330
     /* 11504 00111384 00008944 */  mtc1       $t1, $f0
     /* 11508 00111388 6800013C */  lui        $at, %hi(D_00679594)
     /* 1150C 0011138C 58BB94C7 */  lwc1       $f20, %gp_rel(LightsMult__8CCoronas)($gp)
-    /* 11510 00111390 0CED090C */  jal        GetAmbientBlue_BeforeBrightness__10CTimeCycleFv
+    /* 11510 00111390 0CED090C */  jal        GetAmbientBlue__10CTimeCycleFv
     /* 11514 00111394 949520E4 */   swc1      $f0, %lo(D_00679594)($at)
     /* 11518 00111398 02001446 */  mul.s      $f0, $f0, $f20
     /* 1151C 0011139C 00000944 */  mfc1       $t1, $f0
@@ -78,8 +78,8 @@ glabel func_00111330
     /* 115B0 00111430 989522AC */  sw         $v0, %lo(D_00679598)($at)
     /* 115B4 00111434 6800013C */  lui        $at, %hi(D_00679594)
     /* 115B8 00111438 949522AC */  sw         $v0, %lo(D_00679594)($at)
-    /* 115BC 0011143C 6800013C */  lui        $at, %hi(D_00679590)
-    /* 115C0 00111440 909522AC */  sw         $v0, %lo(D_00679590)($at)
+    /* 115BC 0011143C 6800013C */  lui        $at, %hi(AmbientLightColourForFrame)
+    /* 115C0 00111440 909522AC */  sw         $v0, %lo(AmbientLightColourForFrame)($at)
     /* 115C4 00111444 6800013C */  lui        $at, %hi(D_006795A8)
     /* 115C8 00111448 A89522AC */  sw         $v0, %lo(D_006795A8)($at)
     /* 115CC 0011144C 6800013C */  lui        $at, %hi(D_006795A4)
@@ -89,9 +89,9 @@ glabel func_00111330
     /* 115DC 0011145C 00000000 */  nop
   .L00111460:
     /* 115E0 00111460 CC00848F */  lw         $a0, %gp_rel(pAmbient)($gp)
-    /* 115E4 00111464 6800053C */  lui        $a1, %hi(D_00679590)
+    /* 115E4 00111464 6800053C */  lui        $a1, %hi(AmbientLightColourForFrame)
     /* 115E8 00111468 BEF40D0C */  jal        RpLightSetColor
-    /* 115EC 0011146C 9095A524 */   addiu     $a1, $a1, %lo(D_00679590)
+    /* 115EC 0011146C 9095A524 */   addiu     $a1, $a1, %lo(AmbientLightColourForFrame)
   .L00111470:
     /* 115F0 00111470 D000838F */  lw         $v1, %gp_rel(pDirect)($gp)
     /* 115F4 00111474 78006010 */  beqz       $v1, .L00111658

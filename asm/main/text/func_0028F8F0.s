@@ -69,7 +69,7 @@ glabel func_0028F8F0
     /* 18FB48 0028F9C8 05008314 */  bne        $a0, $v1, .L0028F9E0
     /* 18FB4C 0028F9CC 3C2C1100 */   dsll32    $a1, $s1, 16
     /* 18FB50 0028F9D0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18FB54 0028F9D4 903E0A0C */  jal        func_0028FA40
+    /* 18FB54 0028F9D4 903E0A0C */  jal        AddRemap__17CVehicleModelInfoFs
     /* 18FB58 0028F9D8 3F2C0500 */   dsra32    $a1, $a1, 16
     /* 18FB5C 0028F9DC 00000000 */  nop
   .L0028F9E0:

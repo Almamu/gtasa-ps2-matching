@@ -19,7 +19,7 @@ dlabel __vt__6CPlane
     /* 55C914 0065C794 F0E72200 */ .word func_0022E7F0
     /* 55C918 0065C798 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55C91C 0065C79C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55C920 0065C7A0 C09D3100 */ .word func_00319DC0
+    /* 55C920 0065C7A0 C09D3100 */ .word ProcessControl__6CPlaneFv
     /* 55C924 0065C7A4 40E52400 */ .word func_0024E540
     /* 55C928 0065C7A8 E0F52400 */ .word func_0024F5E0
     /* 55C92C 0065C7AC 10FC2400 */ .word func_0024FC10
@@ -37,7 +37,7 @@ dlabel __vt__6CPlane
     /* 55C95C 0065C7DC 704E1400 */ .word func_00144E70
     /* 55C960 0065C7E0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55C964 0065C7E4 80DB3100 */ .word OpenDoor__6CPlaneFP4CPedi6eDoorsfb
-    /* 55C968 0065C7E8 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+    /* 55C968 0065C7E8 20E31700 */ .word func_0017E320
     /* 55C96C 0065C7EC 50541400 */ .word func_00145450
     /* 55C970 0065C7F0 70541400 */ .word func_00145470
     /* 55C974 0065C7F4 F0541400 */ .word func_001454F0

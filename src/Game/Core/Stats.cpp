@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // Not Android's include order (Android Stats.cpp:18-48): in that order the header constants' initialisers this file
 // emits (84e620-) come out in another order (pay10: 31 bytes differ), so the original read them in this one
 #include "Stats.h"

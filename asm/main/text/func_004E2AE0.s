@@ -244,7 +244,7 @@ glabel func_004E2AE0
     /* 3E2FC0 004E2E40 06050046 */  mov.s      $f20, $f0
     /* 3E2FC4 004E2E44 2D200002 */  daddu      $a0, $s0, $zero
   .L004E2E48:
-    /* 3E2FC8 004E2E48 2CC5080C */  jal        func_002314B0
+    /* 3E2FC8 004E2E48 2CC5080C */  jal        IsVisible__7CEntityFv
     /* 3E2FCC 004E2E4C 00000000 */   nop
     /* 3E2FD0 004E2E50 47004010 */  beqz       $v0, .L004E2F70
     /* 3E2FD4 004E2E54 00000000 */   nop

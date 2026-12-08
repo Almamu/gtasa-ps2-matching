@@ -63,7 +63,7 @@ glabel DeleteRwObject__7CEntityFv
     /* 12EFE4 0022EE64 21104300 */  addu       $v0, $v0, $v1
     /* 12EFE8 0022EE68 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 12EFEC 0022EE6C 0000448C */   lw        $a0, 0x0($v0)
-    /* 12EFF0 0022EE70 48160B0C */  jal        func_002C5920
+    /* 12EFF0 0022EE70 48160B0C */  jal        RemoveEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
     /* 12EFF4 0022EE74 2800048E */   lw        $a0, 0x28($s0)
     /* 12EFF8 0022EE78 280000AE */  sw         $zero, 0x28($s0)
     /* 12EFFC 0022EE7C 01000224 */  addiu      $v0, $zero, 0x1

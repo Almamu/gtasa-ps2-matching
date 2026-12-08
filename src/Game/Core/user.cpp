@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "user.h"
 #include <stddef.h>
 

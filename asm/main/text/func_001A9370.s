@@ -21,7 +21,7 @@ glabel func_001A9370
     /* A9510 001A9390 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* A9514 001A9394 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* A9518 001A9398 2808948F */  lw         $s4, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* A951C 001A939C 3808938F */  lw         $s3, %gp_rel(D_0066BA28)($gp)
+    /* A951C 001A939C 3808938F */  lw         $s3, %gp_rel(ms_pDummyPool__6CPools)($gp)
     /* A9520 001A93A0 3408958F */  lw         $s5, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* A9524 001A93A4 1F004230 */  andi       $v0, $v0, 0x1F
     /* A9528 001A93A8 3C8C0200 */  dsll32     $s1, $v0, 16

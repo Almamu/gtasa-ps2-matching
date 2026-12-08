@@ -18,7 +18,7 @@ glabel func_002F30D0
     /* 1F3264 002F30E4 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F3268 002F30E8 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F326C 002F30EC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1F3270 002F30F0 180F8393 */  lbu        $v1, %gp_rel(D_0066C108)($gp)
+    /* 1F3270 002F30F0 180F8393 */  lbu        $v1, %gp_rel(bVideoCam__10CSpecialFX)($gp)
     /* 1F3274 002F30F4 A4006010 */  beqz       $v1, .L002F3388
     /* 1F3278 002F30F8 00000000 */   nop
     /* 1F327C 002F30FC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
@@ -188,7 +188,7 @@ glabel func_002F30D0
     /* 1F3500 002F3380 06640046 */   mov.s     $f16, $f12
     /* 1F3504 002F3384 00000000 */  nop
   .L002F3388:
-    /* 1F3508 002F3388 1C0F8393 */  lbu        $v1, %gp_rel(D_0066C10C)($gp)
+    /* 1F3508 002F3388 1C0F8393 */  lbu        $v1, %gp_rel(bLiftCam__10CSpecialFX)($gp)
     /* 1F350C 002F338C C0006010 */  beqz       $v1, .L002F3690
     /* 1F3510 002F3390 00000000 */   nop
     /* 1F3514 002F3394 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
@@ -387,17 +387,17 @@ glabel func_002F30D0
     /* 1F3808 002F3688 00000000 */   nop
     /* 1F380C 002F368C 00000000 */  nop
   .L002F3690:
-    /* 1F3810 002F3690 240F8393 */  lbu        $v1, %gp_rel(D_0066C114)($gp)
+    /* 1F3810 002F3690 240F8393 */  lbu        $v1, %gp_rel(bSnapShotActive__10CSpecialFX)($gp)
     /* 1F3814 002F3694 5E006010 */  beqz       $v1, .L002F3810
     /* 1F3818 002F3698 00000000 */   nop
-    /* 1F381C 002F369C 200F838F */  lw         $v1, %gp_rel(D_0066C110)($gp)
+    /* 1F381C 002F369C 200F838F */  lw         $v1, %gp_rel(SnapShotFrames__10CSpecialFX)($gp)
     /* 1F3820 002F36A0 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1F3824 002F36A4 200F83AF */  sw         $v1, %gp_rel(D_0066C110)($gp)
-    /* 1F3828 002F36A8 200F848F */  lw         $a0, %gp_rel(D_0066C110)($gp)
+    /* 1F3824 002F36A4 200F83AF */  sw         $v1, %gp_rel(SnapShotFrames__10CSpecialFX)($gp)
+    /* 1F3828 002F36A8 200F848F */  lw         $a0, %gp_rel(SnapShotFrames__10CSpecialFX)($gp)
     /* 1F382C 002F36AC 1500812C */  sltiu      $at, $a0, 0x15
     /* 1F3830 002F36B0 05002014 */  bnez       $at, .L002F36C8
     /* 1F3834 002F36B4 803F033C */   lui       $v1, (0x3F800000 >> 16)
-    /* 1F3838 002F36B8 240F80A3 */  sb         $zero, %gp_rel(D_0066C114)($gp)
+    /* 1F3838 002F36B8 240F80A3 */  sb         $zero, %gp_rel(bSnapShotActive__10CSpecialFX)($gp)
     /* 1F383C 002F36BC 54000010 */  b          .L002F3810
     /* 1F3840 002F36C0 380983AF */   sw        $v1, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 1F3844 002F36C4 00000000 */  nop

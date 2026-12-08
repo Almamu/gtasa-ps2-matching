@@ -27,7 +27,7 @@ glabel func_00271220
     /* 1713D8 00271258 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1713DC 0027125C 08006010 */  beqz       $v1, .L00271280
     /* 1713E0 00271260 2D808000 */   daddu     $s0, $a0, $zero
-    /* 1713E4 00271264 98480A0C */  jal        func_00292260
+    /* 1713E4 00271264 98480A0C */  jal        InsertEntityIntoSortedList__18CVisibilityPluginsFP7CEntityf
     /* 1713E8 00271268 00000000 */   nop
     /* 1713EC 0027126C 14004010 */  beqz       $v0, .L002712C0
     /* 1713F0 00271270 00000000 */   nop
@@ -39,7 +39,7 @@ glabel func_00271220
     /* 171404 00271284 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 171408 00271288 0D006010 */  beqz       $v1, .L002712C0
     /* 17140C 0027128C 00000000 */   nop
-    /* 171410 00271290 98480A0C */  jal        func_00292260
+    /* 171410 00271290 98480A0C */  jal        InsertEntityIntoSortedList__18CVisibilityPluginsFP7CEntityf
     /* 171414 00271294 00000000 */   nop
     /* 171418 00271298 09004010 */  beqz       $v0, .L002712C0
     /* 17141C 0027129C 00000000 */   nop
@@ -73,17 +73,17 @@ glabel func_00271220
     /* 171488 00271308 0D000010 */  b          .L00271340
     /* 17148C 0027130C B40883AF */   sw        $v1, %gp_rel(D_0066BAA4)($gp)
   .L00271310:
-    /* 171490 00271310 B008858F */  lw         $a1, %gp_rel(D_0066BAA0)($gp)
-    /* 171494 00271314 7000043C */  lui        $a0, %hi(D_00703CC0)
+    /* 171490 00271310 B008858F */  lw         $a1, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
+    /* 171494 00271314 7000043C */  lui        $a0, %hi(ms_aVisibleEntityPtrs__9CRenderer)
     /* 171498 00271318 0030033C */  lui        $v1, (0x30000000 >> 16)
-    /* 17149C 0027131C C03C8424 */  addiu      $a0, $a0, %lo(D_00703CC0)
+    /* 17149C 0027131C C03C8424 */  addiu      $a0, $a0, %lo(ms_aVisibleEntityPtrs__9CRenderer)
     /* 1714A0 00271320 80280500 */  sll        $a1, $a1, 2
     /* 1714A4 00271324 21208500 */  addu       $a0, $a0, $a1
     /* 1714A8 00271328 25188300 */  or         $v1, $a0, $v1
     /* 1714AC 0027132C 000070AC */  sw         $s0, (0x30000000 & 0xFFFF)($v1)
-    /* 1714B0 00271330 B008838F */  lw         $v1, %gp_rel(D_0066BAA0)($gp)
+    /* 1714B0 00271330 B008838F */  lw         $v1, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
     /* 1714B4 00271334 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1714B8 00271338 B00883AF */  sw         $v1, %gp_rel(D_0066BAA0)($gp)
+    /* 1714B8 00271338 B00883AF */  sw         $v1, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
     /* 1714BC 0027133C 00000000 */  nop
   .L00271340:
     /* 1714C0 00271340 1000BFDF */  ld         $ra, 0x10($sp)

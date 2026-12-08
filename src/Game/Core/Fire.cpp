@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Fire.h"
 #include "Camera.h"
 #include "Crime.h"
@@ -670,7 +671,7 @@ Int32 CFireManager::StartScriptFire(const CVector &Coors, CEntity *pEntity, floa
     TIDYREF(pNewFire->m_pEntityOnFire, (CEntity **)&pNewFire->m_pEntityOnFire);
     pNewFire->m_pEntityOnFire = pEntity;
     if (pEntity)
-        REGREF(pEntity, &pNewFire->m_pEntityOnFire);
+        REGREF(pNewFire->m_pEntityOnFire, &pNewFire->m_pEntityOnFire);  // read back (29f028)
 
     TIDYREF(pNewFire->m_pEntityStartedFire, (CEntity **)&pNewFire->m_pEntityStartedFire);
     pNewFire->m_pEntityStartedFire = NULL;

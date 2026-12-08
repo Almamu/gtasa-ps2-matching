@@ -17,7 +17,7 @@ dlabel __vt__17CVehicleModelInfo
     /* 55C5AC 0065C42C F01E2700 */ .word func_00271EF0
     /* 55C5B0 0065C430 C0BD2800 */ .word Init__17CVehicleModelInfoFv
     /* 55C5B4 0065C434 00AB2800 */ .word func_0028AB00
-    /* 55C5B8 0065C438 70D72800 */ .word func_0028D770
+    /* 55C5B8 0065C438 70D72800 */ .word DeleteRwObject__17CVehicleModelInfoFv
     /* 55C5BC 0065C43C 70B52800 */ .word func_0028B570
     /* 55C5C0 0065C440 70D52800 */ .word CreateInstance__17CVehicleModelInfoFv
     /* 55C5C4 0065C444 B0AE2800 */ .word CreateInstance__15CClumpModelInfoFP11RwMatrixTag

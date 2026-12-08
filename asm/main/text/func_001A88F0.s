@@ -177,7 +177,7 @@ glabel func_001A88F0
     /* A8CDC 001A8B5C 00000000 */   nop
     /* A8CE0 001A8B60 05004010 */  beqz       $v0, .L001A8B78
     /* A8CE4 001A8B64 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8CE8 001A8B68 2CC5080C */  jal        func_002314B0
+    /* A8CE8 001A8B68 2CC5080C */  jal        IsVisible__7CEntityFv
     /* A8CEC 001A8B6C 00000000 */   nop
     /* A8CF0 001A8B70 59004014 */  bnez       $v0, .L001A8CD8
     /* A8CF4 001A8B74 00000000 */   nop

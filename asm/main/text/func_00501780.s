@@ -427,7 +427,7 @@ glabel func_00501780
     /* 401F28 00501DA8 21104300 */  addu       $v0, $v0, $v1
     /* 401F2C 00501DAC 0000448C */  lw         $a0, 0x0($v0)
   .L00501DB0:
-    /* 401F30 00501DB0 38050B0C */  jal        func_002C14E0
+    /* 401F30 00501DB0 38050B0C */  jal        IsObjectInCdImage__10CStreamingFi
     /* 401F34 00501DB4 2D900000 */   daddu     $s2, $zero, $zero
     /* 401F38 00501DB8 03004010 */  beqz       $v0, .L00501DC8
     /* 401F3C 00501DBC 00000000 */   nop

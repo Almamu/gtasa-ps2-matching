@@ -302,7 +302,7 @@ glabel func_00510590
     /* 410B70 005109F0 E400A0E7 */  swc1       $f0, 0xE4($sp)
     /* 410B74 005109F4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 410B78 005109F8 E800A0E7 */  swc1       $f0, 0xE8($sp)
-    /* 410B7C 005109FC 0880090C */  jal        func_00260020
+    /* 410B7C 005109FC 0880090C */  jal        AllocateStaticMatrix__10CPlaceableFv
     /* 410B80 00510A00 0800448E */   lw        $a0, 0x8($s2)
     /* 410B84 00510A04 0800448E */  lw         $a0, 0x8($s2)
     /* 410B88 00510A08 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix

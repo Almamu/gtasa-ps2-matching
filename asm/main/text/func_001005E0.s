@@ -45,7 +45,7 @@ glabel Malloc__10CMemoryMgrFUiUi
     /* 7D4 00100654 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 7D8 00100658 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* 7DC 0010065C 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* 7E0 00100660 1C0D908F */  lw         $s0, %gp_rel(D_0066BF0C)($gp)
+    /* 7E0 00100660 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 7E4 00100664 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 7E8 00100668 01003126 */  addiu      $s1, $s1, 0x1
     /* 7EC 0010066C 21106200 */  addu       $v0, $v1, $v0
@@ -67,7 +67,7 @@ glabel Malloc__10CMemoryMgrFUiUi
     /* 828 001006A8 01000524 */   addiu     $a1, $zero, 0x1
     /* 82C 001006AC 00000000 */  nop
   .L001006B0:
-    /* 830 001006B0 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* 830 001006B0 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 834 001006B4 10000216 */  bne        $s0, $v0, .L001006F8
     /* 838 001006B8 0D00212A */   slti      $at, $s1, 0xD
     /* 83C 001006BC 0E002014 */  bnez       $at, .L001006F8

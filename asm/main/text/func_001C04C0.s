@@ -83,7 +83,7 @@ glabel func_001C04C0
     /* C074C 001C05CC 00000000 */   nop
     /* C0750 001C05D0 14000224 */  addiu      $v0, $zero, 0x14
     /* C0754 001C05D4 06000010 */  b          .L001C05F0
-    /* C0758 001C05D8 640A82A3 */   sb        $v0, %gp_rel(D_0066BC54)($gp)
+    /* C0758 001C05D8 640A82A3 */   sb        $v0, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)($gp)
     /* C075C 001C05DC 00000000 */  nop
   .L001C05E0:
     /* C0760 001C05E0 9001070C */  jal        func_001C0640

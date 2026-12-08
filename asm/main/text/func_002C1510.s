@@ -34,9 +34,9 @@ glabel RequestModel__10CStreamingFii
     /* 1C16E4 002C1564 FF006330 */  andi       $v1, $v1, 0xFF
     /* 1C16E8 002C1568 0D006014 */  bnez       $v1, .L002C15A0
     /* 1C16EC 002C156C 00000000 */   nop
-    /* 1C16F0 002C1570 380D838F */  lw         $v1, %gp_rel(D_0066BF28)($gp)
+    /* 1C16F0 002C1570 380D838F */  lw         $v1, %gp_rel(ms_numPriorityRequests__10CStreaming)($gp)
     /* 1C16F4 002C1574 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1C16F8 002C1578 380D83AF */  sw         $v1, %gp_rel(D_0066BF28)($gp)
+    /* 1C16F8 002C1578 380D83AF */  sw         $v1, %gp_rel(ms_numPriorityRequests__10CStreaming)($gp)
     /* 1C16FC 002C157C 00004392 */  lbu        $v1, 0x0($s2)
     /* 1C1700 002C1580 40006334 */  ori        $v1, $v1, 0x40
     /* 1C1704 002C1584 06000010 */  b          .L002C15A0
@@ -122,7 +122,7 @@ glabel RequestModel__10CStreamingFii
     /* 1C1834 002C16B4 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C1838 002C16B8 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C183C 002C16BC 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
-    /* 1C1840 002C16C0 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C1840 002C16C0 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C1844 002C16C4 21507100 */  addu       $t2, $v1, $s1
     /* 1C1848 002C16C8 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1C184C 002C16CC ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -222,7 +222,7 @@ glabel RequestModel__10CStreamingFii
   .L002C1828:
     /* 1C19A8 002C1828 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C19AC 002C182C 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
-    /* 1C19B0 002C1830 100D8B8F */  lw         $t3, %gp_rel(D_0066BF00)($gp)
+    /* 1C19B0 002C1830 100D8B8F */  lw         $t3, %gp_rel(ms_pStartRequestedList__10CStreaming)($gp)
     /* 1C19B4 002C1834 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C19B8 002C1838 21607100 */  addu       $t4, $v1, $s1
     /* 1C19BC 002C183C AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
@@ -258,9 +258,9 @@ glabel RequestModel__10CStreamingFii
     /* 1C1A34 002C18B4 01008424 */  addiu      $a0, $a0, 0x1
     /* 1C1A38 002C18B8 05006010 */  beqz       $v1, .L002C18D0
     /* 1C1A3C 002C18BC 180D84AF */   sw        $a0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
-    /* 1C1A40 002C18C0 380D838F */  lw         $v1, %gp_rel(D_0066BF28)($gp)
+    /* 1C1A40 002C18C0 380D838F */  lw         $v1, %gp_rel(ms_numPriorityRequests__10CStreaming)($gp)
     /* 1C1A44 002C18C4 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1C1A48 002C18C8 380D83AF */  sw         $v1, %gp_rel(D_0066BF28)($gp)
+    /* 1C1A48 002C18C8 380D83AF */  sw         $v1, %gp_rel(ms_numPriorityRequests__10CStreaming)($gp)
     /* 1C1A4C 002C18CC 00000000 */  nop
   .L002C18D0:
     /* 1C1A50 002C18D0 00000392 */  lbu        $v1, 0x0($s0)

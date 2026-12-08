@@ -13,7 +13,7 @@ glabel func_002D2930
     /* 1D2AB0 002D2930 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1D2AB4 002D2934 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D2AB8 002D2938 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1D2ABC 002D293C 0C0E80A3 */  sb         $zero, %gp_rel(D_0066BFFC)($gp)
+    /* 1D2ABC 002D293C 0C0E80A3 */  sb         $zero, %gp_rel(m_byteB794D4__6CStats)($gp)
     /* 1D2AC0 002D2940 240980AF */  sw         $zero, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D2AC4 002D2944 8000033C */  lui        $v1, %hi(StatTypesFloat__6CStats)
     /* 1D2AC8 002D2948 60226324 */  addiu      $v1, $v1, %lo(StatTypesFloat__6CStats)

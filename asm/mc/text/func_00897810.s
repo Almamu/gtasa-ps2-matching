@@ -13,15 +13,15 @@ glabel func_00897810
     /* 9E90 00897810 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 9E94 00897814 2000BFFF */  sd         $ra, 0x20($sp)
     /* 9E98 00897818 1000B17F */  sq         $s1, 0x10($sp)
-    /* 9E9C 0089781C 7C5A0A0C */  jal        func_002969F0
+    /* 9E9C 0089781C 7C5A0A0C */  jal        Init__17CTheCarGeneratorsFv
     /* 9EA0 00897820 0000B07F */   sq        $s0, 0x0($sp)
     /* 9EA4 00897824 5C0A8427 */  addiu      $a0, $gp, %gp_rel(NumOfCarGenerators__17CTheCarGenerators)
     /* 9EA8 00897828 AC3A220C */  jal        func_0088EAB0
     /* 9EAC 0089782C 04000524 */   addiu     $a1, $zero, 0x4
-    /* 9EB0 00897830 600A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC50)
+    /* 9EB0 00897830 600A8427 */  addiu      $a0, $gp, %gp_rel(ProcessCounter__17CTheCarGenerators)
     /* 9EB4 00897834 AC3A220C */  jal        func_0088EAB0
     /* 9EB8 00897838 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9EBC 0089783C 640A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC54)
+    /* 9EBC 0089783C 640A8427 */  addiu      $a0, $gp, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)
     /* 9EC0 00897840 AC3A220C */  jal        func_0088EAB0
     /* 9EC4 00897844 01000524 */   addiu     $a1, $zero, 0x1
     /* 9EC8 00897848 5C0A828F */  lw         $v0, 0xA5C($gp) /* Failed to symbolize address 0x0066BC4C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -55,9 +55,9 @@ glabel func_00897810
     /* 9F2C 008978AC 60FB8424 */  addiu      $a0, $a0, %lo(D_007BFB60)
     /* 9F30 008978B0 AC3A220C */  jal        func_0088EAB0
     /* 9F34 008978B4 04000524 */   addiu     $a1, $zero, 0x4
-    /* 9F38 008978B8 7C00113C */  lui        $s1, %hi(D_007BFA70)
+    /* 9F38 008978B8 7C00113C */  lui        $s1, %hi(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 9F3C 008978BC 2D800000 */  daddu      $s0, $zero, $zero
-    /* 9F40 008978C0 70FA3126 */  addiu      $s1, $s1, %lo(D_007BFA70)
+    /* 9F40 008978C0 70FA3126 */  addiu      $s1, $s1, %lo(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 9F44 008978C4 00000000 */  nop
   .L008978C8:
     /* 9F48 008978C8 2D202002 */  daddu      $a0, $s1, $zero

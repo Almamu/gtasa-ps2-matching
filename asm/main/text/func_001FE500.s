@@ -553,7 +553,7 @@ glabel func_001FE500
     /* FEE38 001FECB8 FF000224 */  addiu      $v0, $zero, 0xFF
     /* FEE3C 001FECBC 0000718C */  lw         $s1, 0x0($v1)
     /* FEE40 001FECC0 2D280000 */  daddu      $a1, $zero, $zero
-    /* FEE44 001FECC4 DCC3060C */  jal        func_001B0F70
+    /* FEE44 001FECC4 DCC3060C */  jal        Create__7CObjectFib
     /* FEE48 001FECC8 0C0022A2 */   sb        $v0, 0xC($s1)
     /* FEE4C 001FECCC 2D904000 */  daddu      $s2, $v0, $zero
     /* FEE50 001FECD0 C7000292 */  lbu        $v0, 0xC7($s0)

@@ -148,9 +148,9 @@ glabel func_0026F580
     /* 16F8EC 0026F76C B0B480E7 */   swc1      $f0, %gp_rel(D_006666A0)($gp)
     /* 16F8F0 0026F770 90C50E0C */  jal        func_003B1640
     /* 16F8F4 0026F774 00000000 */   nop
-    /* 16F8F8 0026F778 7000043C */  lui        $a0, %hi(D_00703CC0)
+    /* 16F8F8 0026F778 7000043C */  lui        $a0, %hi(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16F8FC 0026F77C 7000053C */  lui        $a1, %hi(D_00704C60)
-    /* 16F900 0026F780 C03C8424 */  addiu      $a0, $a0, %lo(D_00703CC0)
+    /* 16F900 0026F780 C03C8424 */  addiu      $a0, $a0, %lo(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16F904 0026F784 66F0140C */  jal        func_0053C198
     /* 16F908 0026F788 604CA524 */   addiu     $a1, $a1, %lo(D_00704C60)
     /* 16F90C 0026F78C 7000043C */  lui        $a0, %hi(D_00705D40)
@@ -159,7 +159,7 @@ glabel func_0026F580
     /* 16F918 0026F798 66F0140C */  jal        func_0053C198
     /* 16F91C 0026F79C 985FA524 */   addiu     $a1, $a1, %lo(D_00705F98)
     /* 16F920 0026F7A0 7000013C */  lui        $at, %hi(D_006FE644)
-    /* 16F924 0026F7A4 B00880AF */  sw         $zero, %gp_rel(D_0066BAA0)($gp)
+    /* 16F924 0026F7A4 B00880AF */  sw         $zero, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
     /* 16F928 0026F7A8 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
     /* 16F92C 0026F7AC B40880AF */  sw         $zero, %gp_rel(D_0066BAA4)($gp)
     /* 16F930 0026F7B0 03004010 */  beqz       $v0, .L0026F7C0
@@ -200,7 +200,7 @@ glabel func_0026F580
     /* 16F9AC 0026F82C 84EF228C */  lw         $v0, %lo(D_006FEF84)($at)
     /* 16F9B0 0026F830 A80880E7 */  swc1       $f0, %gp_rel(D_0066BA98)($gp)
     /* 16F9B4 0026F834 840040C4 */  lwc1       $f0, 0x84($v0)
-    /* 16F9B8 0026F838 70CF090C */  jal        func_00273DC0
+    /* 16F9B8 0026F838 70CF090C */  jal        ResetLodRenderLists__9CRendererFv
     /* 16F9BC 0026F83C AC0880E7 */   swc1      $f0, %gp_rel(ms_fFarClipPlane__9CRenderer)($gp)
     /* 16F9C0 0026F840 BCC2090C */  jal        func_00270AF0
     /* 16F9C4 0026F844 00000000 */   nop

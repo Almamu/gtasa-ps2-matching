@@ -192,7 +192,7 @@ glabel func_0017A6C0
     /* 7AAD0 0017A950 0001A627 */  addiu      $a2, $sp, 0x100
     /* 7AAD4 0017A954 F000A727 */  addiu      $a3, $sp, 0xF0
     /* 7AAD8 0017A958 03004230 */  andi       $v0, $v0, 0x3
-    /* 7AADC 0017A95C 64E8050C */  jal        func_0017A190
+    /* 7AADC 0017A95C 64E8050C */  jal        DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori
     /* 7AAE0 0017A960 40400200 */   sll       $t0, $v0, 1
     /* 7AAE4 0017A964 B1048292 */  lbu        $v0, 0x4B1($s4)
     /* 7AAE8 0017A968 D000A427 */  addiu      $a0, $sp, 0xD0
@@ -245,7 +245,7 @@ glabel func_0017A6C0
     /* 7ABA4 0017AA24 F000A727 */  addiu      $a3, $sp, 0xF0
     /* 7ABA8 0017AA28 03004230 */  andi       $v0, $v0, 0x3
     /* 7ABAC 0017AA2C 40100200 */  sll        $v0, $v0, 1
-    /* 7ABB0 0017AA30 64E8050C */  jal        func_0017A190
+    /* 7ABB0 0017AA30 64E8050C */  jal        DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori
     /* 7ABB4 0017AA34 01004824 */   addiu     $t0, $v0, 0x1
     /* 7ABB8 0017AA38 09000010 */  b          .L0017AA60
     /* 7ABBC 0017AA3C 36008392 */   lbu       $v1, 0x36($s4)
@@ -255,7 +255,7 @@ glabel func_0017A6C0
     /* 7ABC8 0017AA48 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 7ABCC 0017AA4C 0001A627 */  addiu      $a2, $sp, 0x100
     /* 7ABD0 0017AA50 F000A727 */  addiu      $a3, $sp, 0xF0
-    /* 7ABD4 0017AA54 64E8050C */  jal        func_0017A190
+    /* 7ABD4 0017AA54 64E8050C */  jal        DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori
     /* 7ABD8 0017AA58 03004830 */   andi      $t0, $v0, 0x3
     /* 7ABDC 0017AA5C 36008392 */  lbu        $v1, 0x36($s4)
   .L0017AA60:

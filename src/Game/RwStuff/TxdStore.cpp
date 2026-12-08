@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "TxdStore.h"
 
 #include <stdio.h>

@@ -11,7 +11,7 @@ nonmatching func_004D6500, 0x8
 
 glabel func_004D6500
     /* 3D6680 004D6500 B0591308 */  j          func_004D66C0
-    /* 3D6684 004D6504 4C08848F */   lw        $a0, %gp_rel(D_0066BA3C)($gp)
+    /* 3D6684 004D6504 4C08848F */   lw        $a0, %gp_rel(ms_pPatrolRoutePool__6CPools)($gp)
 endlabel func_004D6500
     /* 3D6688 004D6508 00000000 */  nop
     /* 3D668C 004D650C 00000000 */  nop

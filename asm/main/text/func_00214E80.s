@@ -340,7 +340,7 @@ glabel func_00214E80
     /* 1154B0 00215330 00000000 */   nop
     /* 1154B4 00215334 06004010 */  beqz       $v0, .L00215350
     /* 1154B8 00215338 00000000 */   nop
-    /* 1154BC 0021533C 541C0C0C */  jal        func_00307150
+    /* 1154BC 0021533C 541C0C0C */  jal        FindZoneWithStairsAttributeForPlayer__10CCullZonesFv
     /* 1154C0 00215340 00000000 */   nop
     /* 1154C4 00215344 02004010 */  beqz       $v0, .L00215350
     /* 1154C8 00215348 2D804000 */   daddu     $s0, $v0, $zero
@@ -1985,7 +1985,7 @@ glabel func_00214E80
     /* 116BD4 00216A54 2D800000 */   daddu     $s0, $zero, $zero
     /* 116BD8 00216A58 06004010 */  beqz       $v0, .L00216A74
     /* 116BDC 00216A5C 00000000 */   nop
-    /* 116BE0 00216A60 541C0C0C */  jal        func_00307150
+    /* 116BE0 00216A60 541C0C0C */  jal        FindZoneWithStairsAttributeForPlayer__10CCullZonesFv
     /* 116BE4 00216A64 00000000 */   nop
     /* 116BE8 00216A68 02004010 */  beqz       $v0, .L00216A74
     /* 116BEC 00216A6C 2D804000 */   daddu     $s0, $v0, $zero

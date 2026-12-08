@@ -603,7 +603,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 243A8 00124228 BBFF4014 */  bnez       $v0, .L00124118
     /* 243AC 0012422C 00000000 */   nop
   .L00124230:
-    /* 243B0 00124230 CC7B040C */  jal        func_0011EF30
+    /* 243B0 00124230 CC7B040C */  jal        CalculateTrianglePlanes__10CCollisionFP14CCollisionData
     /* 243B4 00124234 2D20C002 */   daddu     $a0, $s6, $zero
     /* 243B8 00124238 1400C28E */  lw         $v0, 0x14($s6)
     /* 243BC 0012423C 5001A2AF */  sw         $v0, 0x150($sp)
@@ -2863,7 +2863,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 26574 001263F4 2C00448C */  lw         $a0, 0x2C($v0)
     /* 26578 001263F8 03008010 */  beqz       $a0, .L00126408
     /* 2657C 001263FC 00000000 */   nop
-    /* 26580 00126400 CC7B040C */  jal        func_0011EF30
+    /* 26580 00126400 CC7B040C */  jal        CalculateTrianglePlanes__10CCollisionFP14CCollisionData
     /* 26584 00126404 00000000 */   nop
   .L00126408:
     /* 26588 00126408 2D30C003 */  daddu      $a2, $fp, $zero

@@ -61,7 +61,7 @@ glabel func_002430F0
     /* 143324 002431A4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143328 002431A8 200B090C */  jal        func_00242C80
     /* 14332C 002431AC 00000000 */   nop
-    /* 143330 002431B0 A0EC090C */  jal        func_0027B280
+    /* 143330 002431B0 A0EC090C */  jal        InitForRestart__10CTimeCycleFv
     /* 143334 002431B4 00000000 */   nop
     /* 143338 002431B8 28FD040C */  jal        Init__14CWeaponEffectsFv
     /* 14333C 002431BC 00000000 */   nop

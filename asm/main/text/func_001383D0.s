@@ -178,7 +178,7 @@ glabel func_001383D0
     /* 387C0 00138640 D8828CC7 */  lwc1       $f12, %gp_rel(D_006634C8)($gp)
     /* 387C4 00138644 9400488E */  lw         $t0, 0x94($s2)
     /* 387C8 00138648 2D308002 */  daddu      $a2, $s4, $zero
-    /* 387CC 0013864C E0FA040C */  jal        func_0013EB80
+    /* 387CC 0013864C E0FA040C */  jal        PickTargetForHeatSeekingMissile__7CWeaponF7CVector7CVectorfP7CEntitybP7CEntity
     /* 387D0 00138650 2D380000 */   daddu     $a3, $zero, $zero
     /* 387D4 00138654 9000448E */  lw         $a0, 0x90($s2)
     /* 387D8 00138658 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

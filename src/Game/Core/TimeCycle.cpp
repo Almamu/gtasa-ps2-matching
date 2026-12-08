@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "TimeCycle.h"
 // PC-only stub with no name or use in any source (was FAKEMATCH #2914; closed as unimprovable, maintainer 2026-11-19)
 // ReturnFloat is written as a free function with an invented name: nothing in the

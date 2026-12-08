@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "WaterCreatures.h"
 #include "WaterLevel.h"
 #include "../Collision/ColPoint.h"

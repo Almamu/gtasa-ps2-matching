@@ -21,7 +21,7 @@ glabel func_004CE150
     /* 3CE2F0 004CE170 0C00058E */  lw         $a1, 0xC($s0)
     /* 3CE2F4 004CE174 1000068E */  lw         $a2, 0x10($s0)
     /* 3CE2F8 004CE178 1400078E */  lw         $a3, 0x14($s0)
-    /* 3CE2FC 004CE17C 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
+    /* 3CE2FC 004CE17C 500E130C */  jal        __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
     /* 3CE300 004CE180 2D204000 */   daddu     $a0, $v0, $zero
     /* 3CE304 004CE184 00000000 */  nop
   .L004CE188:

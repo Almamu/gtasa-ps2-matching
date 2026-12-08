@@ -618,12 +618,34 @@ extern RwBool RwRenderStateSet(RwRenderState state, void *value);
 extern RwBool RwRenderStateGet(RwRenderState state, void *value);
 extern RwReal RwIm2DGetNearScreenZ(void);
 extern RwReal RwIm2DGetFarScreenZ(void);
+/* RW 3.6's non-debug macro forms: the game reads the open device's z values from the globals (CSprite::InitSpriteBuffer,
+   0x3c4ea0: 8250c8 and 8250cc); no out-of-line copy is in the game */
+#define RwIm2DGetNearScreenZ() (RWSRCGLOBAL(dOpenDevice).zBufferNear)
+#define RwIm2DGetFarScreenZ() (RWSRCGLOBAL(dOpenDevice).zBufferFar)
 extern RwBool RwIm2DRenderLine(RwIm2DVertex *vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2);
 extern RwBool RwIm2DRenderTriangle(RwIm2DVertex *vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2,
                                    RwInt32 vert3);
 extern RwBool RwIm2DRenderPrimitive(RwPrimitiveType primType, RwIm2DVertex *vertices, RwInt32 numVertices);
 extern RwBool RwIm2DRenderIndexedPrimitive(RwPrimitiveType primType, RwIm2DVertex *vertices, RwInt32 numVertices,
                                            RwImVertexIndex *indices, RwInt32 numIndices);
+/* RW 3.6's non-debug macro forms: the game calls the open device's functions through the globals (CCheckpoints::Render,
+   0x2f9860, calls fpRenderStateSet at 8250d0 with jalr); none of these has an out-of-line copy in the game */
+#define RwRenderStateSet(_state, _value)                                                                           \
+    (((RwBool (*)(RwRenderState, void *))RWSRCGLOBAL(dOpenDevice).fpRenderStateSet)((_state), (_value)))
+#define RwRenderStateGet(_state, _value)                                                                           \
+    (((RwBool (*)(RwRenderState, void *))RWSRCGLOBAL(dOpenDevice).fpRenderStateGet)((_state), (_value)))
+#define RwIm2DRenderLine(_vertices, _numVertices, _vert1, _vert2)                                                  \
+    (((RwBool (*)(RwIm2DVertex *, RwInt32, RwInt32, RwInt32))RWSRCGLOBAL(dOpenDevice).fpIm2DRenderLine)(          \
+        (_vertices), (_numVertices), (_vert1), (_vert2)))
+#define RwIm2DRenderTriangle(_vertices, _numVertices, _vert1, _vert2, _vert3)                                      \
+    (((RwBool (*)(RwIm2DVertex *, RwInt32, RwInt32, RwInt32, RwInt32))RWSRCGLOBAL(dOpenDevice)                    \
+          .fpIm2DRenderTriangle)((_vertices), (_numVertices), (_vert1), (_vert2), (_vert3)))
+#define RwIm2DRenderPrimitive(_primType, _vertices, _numVertices)                                                  \
+    (((RwBool (*)(RwPrimitiveType, RwIm2DVertex *, RwInt32))RWSRCGLOBAL(dOpenDevice).fpIm2DRenderPrimitive)(      \
+        (_primType), (_vertices), (_numVertices)))
+#define RwIm2DRenderIndexedPrimitive(_primType, _vertices, _numVertices, _indices, _numIndices)                    \
+    (((RwBool (*)(RwPrimitiveType, RwIm2DVertex *, RwInt32, RwImVertexIndex *, RwInt32))RWSRCGLOBAL(dOpenDevice)  \
+          .fpIm2DRenderIndexedPrimitive)((_primType), (_vertices), (_numVertices), (_indices), (_numIndices)))
 extern void *RwIm3DTransform(RwIm3DVertex *pVerts, RwUInt32 numVerts, RwMatrix *ltm, RwUInt32 flags);
 extern RwBool RwIm3DEnd(void);
 extern RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2);

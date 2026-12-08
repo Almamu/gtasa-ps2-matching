@@ -213,7 +213,7 @@ glabel func_0088DA90
     /* 404 0088DD84 7000053C */  lui        $a1, %hi(gString)
     /* 408 0088DD88 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 40C 0088DD8C D805A627 */  addiu      $a2, $sp, 0x5D8
-    /* 410 0088DD90 44130C0C */  jal        func_00304D10
+    /* 410 0088DD90 44130C0C */  jal        FindItem__10CDirectoryFPCcRUiRUi
     /* 414 0088DD94 DC05A727 */   addiu     $a3, $sp, 0x5DC
     /* 418 0088DD98 05004014 */  bnez       $v0, .L0088DDB0
     /* 41C 0088DD9C 00000000 */   nop

@@ -128,9 +128,9 @@ glabel func_002F0C30
     /* 1F0F58 002F0DD8 F80E80AF */  sw         $zero, %gp_rel(D_0066C0E8)($gp)
     /* 1F0F5C 002F0DDC 00000000 */  nop
   .L002F0DE0:
-    /* 1F0F60 002F0DE0 A44A140C */  jal        func_00512A90
+    /* 1F0F60 002F0DE0 A44A140C */  jal        ImmediateModeRenderStatesStore__12CPostEffectsFv
     /* 1F0F64 002F0DE4 00000000 */   nop
-    /* 1F0F68 002F0DE8 E04A140C */  jal        func_00512B80
+    /* 1F0F68 002F0DE8 E04A140C */  jal        ImmediateModeRenderStatesSet__12CPostEffectsFv
     /* 1F0F6C 002F0DEC 00000000 */   nop
     /* 1F0F70 002F0DF0 8200013C */  lui        $at, %hi(D_008250D0)
     /* 1F0F74 002F0DF4 06000424 */  addiu      $a0, $zero, 0x6
@@ -773,7 +773,7 @@ glabel func_002F0C30
     /* 1F18DC 002F175C 00000000 */   nop
     /* 1F18E0 002F1760 A4130F0C */  jal        func_003C4E90
     /* 1F18E4 002F1764 00000000 */   nop
-    /* 1F18E8 002F1768 144B140C */  jal        func_00512C50
+    /* 1F18E8 002F1768 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv
     /* 1F18EC 002F176C 00000000 */   nop
   .L002F1770:
     /* 1F18F0 002F1770 8000BFDF */  ld         $ra, 0x80($sp)

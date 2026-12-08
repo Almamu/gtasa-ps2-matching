@@ -49,7 +49,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF57C 002CF3FC 00000000 */   nop
     /* 1CF580 002CF400 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF584 002CF404 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1CF588 002CF408 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1CF588 002CF408 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CF58C 002CF40C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CF590 002CF410 23204500 */  subu       $a0, $v0, $a1
     /* 1CF594 002CF414 18000401 */  mult       $zero, $t0, $a0
@@ -114,7 +114,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF678 002CF4F8 00000000 */   nop
     /* 1CF67C 002CF4FC F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF680 002CF500 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1CF684 002CF504 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1CF684 002CF504 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CF688 002CF508 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CF68C 002CF50C 23204500 */  subu       $a0, $v0, $a1
     /* 1CF690 002CF510 18000401 */  mult       $zero, $t0, $a0
@@ -195,7 +195,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF7AC 002CF62C 00000000 */   nop
     /* 1CF7B0 002CF630 F00C868F */  lw         $a2, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF7B4 002CF634 AA2A043C */  lui        $a0, (0x2AAAAAAB >> 16)
-    /* 1CF7B8 002CF638 080D8A8F */  lw         $t2, %gp_rel(D_0066BEF8)($gp)
+    /* 1CF7B8 002CF638 080D8A8F */  lw         $t2, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CF7BC 002CF63C ABAA8934 */  ori        $t1, $a0, (0x2AAAAAAB & 0xFFFF)
     /* 1CF7C0 002CF640 23286600 */  subu       $a1, $v1, $a2
     /* 1CF7C4 002CF644 18002501 */  mult       $zero, $t1, $a1
@@ -260,7 +260,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF8A8 002CF728 00000000 */   nop
     /* 1CF8AC 002CF72C F00C868F */  lw         $a2, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF8B0 002CF730 AA2A043C */  lui        $a0, (0x2AAAAAAB >> 16)
-    /* 1CF8B4 002CF734 080D8A8F */  lw         $t2, %gp_rel(D_0066BEF8)($gp)
+    /* 1CF8B4 002CF734 080D8A8F */  lw         $t2, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CF8B8 002CF738 ABAA8934 */  ori        $t1, $a0, (0x2AAAAAAB & 0xFFFF)
     /* 1CF8BC 002CF73C 23286600 */  subu       $a1, $v1, $a2
     /* 1CF8C0 002CF740 18002501 */  mult       $zero, $t1, $a1

@@ -24,7 +24,7 @@ glabel func_002C5D10
     /* 1C5EBC 002C5D3C 1000B07F */  sq         $s0, 0x10($sp)
     /* 1C5EC0 002C5D40 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1C5EC4 002C5D44 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1C5EC8 002C5D48 1C0D838F */  lw         $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C5EC8 002C5D48 1C0D838F */  lw         $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C5ECC 002C5D4C 2A187500 */  slt        $v1, $v1, $s5
     /* 1C5ED0 002C5D50 D5036014 */  bnez       $v1, .L002C6CA8
     /* 1C5ED4 002C5D54 7000013C */   lui       $at, %hi(D_006FE644)
@@ -218,7 +218,7 @@ glabel func_002C5D10
     /* 1C614C 002C5FCC 21188300 */  addu       $v1, $a0, $v1
     /* 1C6150 002C5FD0 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6154 002C5FD4 C0180300 */  sll        $v1, $v1, 3
-    /* 1C6158 002C5FD8 381B0B0C */  jal        func_002C6CE0
+    /* 1C6158 002C5FD8 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C615C 002C5FDC 21204300 */   addu      $a0, $v0, $v1
     /* 1C6160 002C5FE0 31034014 */  bnez       $v0, .L002C6CA8
     /* 1C6164 002C5FE4 2D186002 */   daddu     $v1, $s3, $zero
@@ -267,7 +267,7 @@ glabel func_002C5D10
     /* 1C61F0 002C6070 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C61F4 002C6074 C0180300 */  sll        $v1, $v1, 3
     /* 1C61F8 002C6078 21104300 */  addu       $v0, $v0, $v1
-    /* 1C61FC 002C607C 381B0B0C */  jal        func_002C6CE0
+    /* 1C61FC 002C607C 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C6200 002C6080 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C6204 002C6084 08034014 */  bnez       $v0, .L002C6CA8
     /* 1C6208 002C6088 00000000 */   nop
@@ -282,7 +282,7 @@ glabel func_002C5D10
     /* 1C622C 002C60AC 21186400 */  addu       $v1, $v1, $a0
     /* 1C6230 002C60B0 80180300 */  sll        $v1, $v1, 2
     /* 1C6234 002C60B4 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6238 002C60B8 381B0B0C */  jal        func_002C6CE0
+    /* 1C6238 002C60B8 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C623C 002C60BC 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C6240 002C60C0 F9024014 */  bnez       $v0, .L002C6CA8
     /* 1C6244 002C60C4 00000000 */   nop
@@ -412,7 +412,7 @@ glabel func_002C5D10
     /* 1C63D4 002C6254 21188300 */  addu       $v1, $a0, $v1
     /* 1C63D8 002C6258 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C63DC 002C625C C0180300 */  sll        $v1, $v1, 3
-    /* 1C63E0 002C6260 841B0B0C */  jal        func_002C6E10
+    /* 1C63E0 002C6260 841B0B0C */  jal        DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
     /* 1C63E4 002C6264 21204300 */   addu      $a0, $v0, $v1
     /* 1C63E8 002C6268 8F024014 */  bnez       $v0, .L002C6CA8
     /* 1C63EC 002C626C 2D186002 */   daddu     $v1, $s3, $zero
@@ -461,7 +461,7 @@ glabel func_002C5D10
     /* 1C6478 002C62F8 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C647C 002C62FC C0180300 */  sll        $v1, $v1, 3
     /* 1C6480 002C6300 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6484 002C6304 841B0B0C */  jal        func_002C6E10
+    /* 1C6484 002C6304 841B0B0C */  jal        DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
     /* 1C6488 002C6308 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C648C 002C630C 66024014 */  bnez       $v0, .L002C6CA8
     /* 1C6490 002C6310 00000000 */   nop
@@ -476,7 +476,7 @@ glabel func_002C5D10
     /* 1C64B4 002C6334 21186400 */  addu       $v1, $v1, $a0
     /* 1C64B8 002C6338 80180300 */  sll        $v1, $v1, 2
     /* 1C64BC 002C633C 21104300 */  addu       $v0, $v0, $v1
-    /* 1C64C0 002C6340 841B0B0C */  jal        func_002C6E10
+    /* 1C64C0 002C6340 841B0B0C */  jal        DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
     /* 1C64C4 002C6344 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C64C8 002C6348 57024014 */  bnez       $v0, .L002C6CA8
     /* 1C64CC 002C634C 00000000 */   nop
@@ -556,7 +556,7 @@ glabel func_002C5D10
     /* 1C65BC 002C643C 21188300 */  addu       $v1, $a0, $v1
     /* 1C65C0 002C6440 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C65C4 002C6444 C0180300 */  sll        $v1, $v1, 3
-    /* 1C65C8 002C6448 381B0B0C */  jal        func_002C6CE0
+    /* 1C65C8 002C6448 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C65CC 002C644C 21204300 */   addu      $a0, $v0, $v1
     /* 1C65D0 002C6450 15024014 */  bnez       $v0, .L002C6CA8
     /* 1C65D4 002C6454 2D186002 */   daddu     $v1, $s3, $zero
@@ -605,7 +605,7 @@ glabel func_002C5D10
     /* 1C6660 002C64E0 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6664 002C64E4 C0180300 */  sll        $v1, $v1, 3
     /* 1C6668 002C64E8 21104300 */  addu       $v0, $v0, $v1
-    /* 1C666C 002C64EC 381B0B0C */  jal        func_002C6CE0
+    /* 1C666C 002C64EC 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C6670 002C64F0 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C6674 002C64F4 EC014014 */  bnez       $v0, .L002C6CA8
     /* 1C6678 002C64F8 00000000 */   nop
@@ -620,7 +620,7 @@ glabel func_002C5D10
     /* 1C669C 002C651C 21186400 */  addu       $v1, $v1, $a0
     /* 1C66A0 002C6520 80180300 */  sll        $v1, $v1, 2
     /* 1C66A4 002C6524 21104300 */  addu       $v0, $v0, $v1
-    /* 1C66A8 002C6528 381B0B0C */  jal        func_002C6CE0
+    /* 1C66A8 002C6528 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C66AC 002C652C 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C66B0 002C6530 DD014014 */  bnez       $v0, .L002C6CA8
     /* 1C66B4 002C6534 00000000 */   nop
@@ -773,7 +773,7 @@ glabel func_002C5D10
     /* 1C688C 002C670C 21188300 */  addu       $v1, $a0, $v1
     /* 1C6890 002C6710 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6894 002C6714 C0180300 */  sll        $v1, $v1, 3
-    /* 1C6898 002C6718 381B0B0C */  jal        func_002C6CE0
+    /* 1C6898 002C6718 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C689C 002C671C 21204300 */   addu      $a0, $v0, $v1
     /* 1C68A0 002C6720 61014014 */  bnez       $v0, .L002C6CA8
     /* 1C68A4 002C6724 2D188002 */   daddu     $v1, $s4, $zero
@@ -822,7 +822,7 @@ glabel func_002C5D10
     /* 1C6930 002C67B0 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6934 002C67B4 C0180300 */  sll        $v1, $v1, 3
     /* 1C6938 002C67B8 21104300 */  addu       $v0, $v0, $v1
-    /* 1C693C 002C67BC 381B0B0C */  jal        func_002C6CE0
+    /* 1C693C 002C67BC 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C6940 002C67C0 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C6944 002C67C4 38014014 */  bnez       $v0, .L002C6CA8
     /* 1C6948 002C67C8 00000000 */   nop
@@ -837,7 +837,7 @@ glabel func_002C5D10
     /* 1C696C 002C67EC 21186400 */  addu       $v1, $v1, $a0
     /* 1C6970 002C67F0 80180300 */  sll        $v1, $v1, 2
     /* 1C6974 002C67F4 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6978 002C67F8 381B0B0C */  jal        func_002C6CE0
+    /* 1C6978 002C67F8 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C697C 002C67FC 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C6980 002C6800 29014014 */  bnez       $v0, .L002C6CA8
     /* 1C6984 002C6804 00000000 */   nop
@@ -967,7 +967,7 @@ glabel func_002C5D10
     /* 1C6B14 002C6994 21188300 */  addu       $v1, $a0, $v1
     /* 1C6B18 002C6998 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6B1C 002C699C C0180300 */  sll        $v1, $v1, 3
-    /* 1C6B20 002C69A0 841B0B0C */  jal        func_002C6E10
+    /* 1C6B20 002C69A0 841B0B0C */  jal        DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
     /* 1C6B24 002C69A4 21204300 */   addu      $a0, $v0, $v1
     /* 1C6B28 002C69A8 BF004014 */  bnez       $v0, .L002C6CA8
     /* 1C6B2C 002C69AC 2D188002 */   daddu     $v1, $s4, $zero
@@ -1016,7 +1016,7 @@ glabel func_002C5D10
     /* 1C6BB8 002C6A38 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6BBC 002C6A3C C0180300 */  sll        $v1, $v1, 3
     /* 1C6BC0 002C6A40 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6BC4 002C6A44 841B0B0C */  jal        func_002C6E10
+    /* 1C6BC4 002C6A44 841B0B0C */  jal        DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
     /* 1C6BC8 002C6A48 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C6BCC 002C6A4C 96004014 */  bnez       $v0, .L002C6CA8
     /* 1C6BD0 002C6A50 00000000 */   nop
@@ -1031,7 +1031,7 @@ glabel func_002C5D10
     /* 1C6BF4 002C6A74 21186400 */  addu       $v1, $v1, $a0
     /* 1C6BF8 002C6A78 80180300 */  sll        $v1, $v1, 2
     /* 1C6BFC 002C6A7C 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6C00 002C6A80 841B0B0C */  jal        func_002C6E10
+    /* 1C6C00 002C6A80 841B0B0C */  jal        DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
     /* 1C6C04 002C6A84 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C6C08 002C6A88 87004014 */  bnez       $v0, .L002C6CA8
     /* 1C6C0C 002C6A8C 00000000 */   nop
@@ -1045,7 +1045,7 @@ glabel func_002C5D10
   .L002C6AA8:
     /* 1C6C28 002C6AA8 95FF9116 */  bne        $s4, $s1, .L002C6900
     /* 1C6C2C 002C6AAC 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 1C6C30 002C6AB0 D41B0B0C */  jal        func_002C6F50
+    /* 1C6C30 002C6AB0 D41B0B0C */  jal        RemoveLeastUsedTxds__10CStreamingFi
     /* 1C6C34 002C6AB4 00000000 */   nop
     /* 1C6C38 002C6AB8 7B004014 */  bnez       $v0, .L002C6CA8
     /* 1C6C3C 002C6ABC 2DA00002 */   daddu     $s4, $s0, $zero
@@ -1101,7 +1101,7 @@ glabel func_002C5D10
     /* 1C6CDC 002C6B5C 21188300 */  addu       $v1, $a0, $v1
     /* 1C6CE0 002C6B60 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6CE4 002C6B64 C0180300 */  sll        $v1, $v1, 3
-    /* 1C6CE8 002C6B68 381B0B0C */  jal        func_002C6CE0
+    /* 1C6CE8 002C6B68 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C6CEC 002C6B6C 21204300 */   addu      $a0, $v0, $v1
     /* 1C6CF0 002C6B70 4D004014 */  bnez       $v0, .L002C6CA8
     /* 1C6CF4 002C6B74 2D188002 */   daddu     $v1, $s4, $zero
@@ -1150,7 +1150,7 @@ glabel func_002C5D10
     /* 1C6D80 002C6C00 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C6D84 002C6C04 C0180300 */  sll        $v1, $v1, 3
     /* 1C6D88 002C6C08 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6D8C 002C6C0C 381B0B0C */  jal        func_002C6CE0
+    /* 1C6D8C 002C6C0C 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C6D90 002C6C10 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C6D94 002C6C14 24004014 */  bnez       $v0, .L002C6CA8
     /* 1C6D98 002C6C18 00000000 */   nop
@@ -1165,7 +1165,7 @@ glabel func_002C5D10
     /* 1C6DBC 002C6C3C 21186400 */  addu       $v1, $v1, $a0
     /* 1C6DC0 002C6C40 80180300 */  sll        $v1, $v1, 2
     /* 1C6DC4 002C6C44 21104300 */  addu       $v0, $v0, $v1
-    /* 1C6DC8 002C6C48 381B0B0C */  jal        func_002C6CE0
+    /* 1C6DC8 002C6C48 381B0B0C */  jal        DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
     /* 1C6DCC 002C6C4C 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C6DD0 002C6C50 15004014 */  bnez       $v0, .L002C6CA8
     /* 1C6DD4 002C6C54 00000000 */   nop
@@ -1189,7 +1189,7 @@ glabel func_002C5D10
     /* 1C6E10 002C6C90 00000000 */   nop
     /* 1C6E14 002C6C94 00000000 */  nop
   .L002C6C98:
-    /* 1C6E18 002C6C98 1C0D838F */  lw         $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C6E18 002C6C98 1C0D838F */  lw         $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C6E1C 002C6C9C 2A087500 */  slt        $at, $v1, $s5
     /* 1C6E20 002C6CA0 F7FF2010 */  beqz       $at, .L002C6C80
     /* 1C6E24 002C6CA4 00000000 */   nop

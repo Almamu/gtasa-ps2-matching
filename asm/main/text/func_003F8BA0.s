@@ -497,7 +497,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F9438 003F92B8 2D282002 */   daddu     $a1, $s1, $zero
     /* 2F943C 003F92BC 2D38A002 */  daddu      $a3, $s5, $zero
     /* 2F9440 003F92C0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2F9444 003F92C4 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
+    /* 2F9444 003F92C4 500E130C */  jal        __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
     /* 2F9448 003F92C8 2D300000 */   daddu     $a2, $zero, $zero
   .L003F92CC:
     /* 2F944C 003F92CC 240082AE */  sw         $v0, 0x24($s4)

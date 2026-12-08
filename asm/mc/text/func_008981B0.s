@@ -11,7 +11,7 @@ nonmatching func_008981B0, 0x90
 
 glabel func_008981B0
     /* A830 008981B0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* A834 008981B4 F8158427 */  addiu      $a0, $gp, %gp_rel(D_0066C7E8)
+    /* A834 008981B4 F8158427 */  addiu      $a0, $gp, %gp_rel(m_iNumJumps__17CStuntJumpManager)
     /* A838 008981B8 2000BFFF */  sd         $ra, 0x20($sp)
     /* A83C 008981BC 04000524 */  addiu      $a1, $zero, 0x4
     /* A840 008981C0 1000B17F */  sq         $s1, 0x10($sp)

@@ -39,7 +39,7 @@ glabel SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
     /* 1A2014 002A1E94 84EF248C */  lw         $a0, %lo(D_006FEF84)($at)
     /* 1A2018 002A1E98 3EF70C0C */  jal        func_0033DCF8
     /* 1A201C 002A1E9C 06030046 */   mov.s     $f12, $f0
-    /* 1A2020 002A1EA0 40100B0C */  jal        func_002C4100
+    /* 1A2020 002A1EA0 40100B0C */  jal        FlushRequestList__10CStreamingFv
     /* 1A2024 002A1EA4 00000000 */   nop
     /* 1A2028 002A1EA8 0C120B0C */  jal        func_002C4830
     /* 1A202C 002A1EAC 2D202002 */   daddu     $a0, $s1, $zero

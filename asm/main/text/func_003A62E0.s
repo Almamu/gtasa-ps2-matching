@@ -1112,7 +1112,7 @@ glabel func_003A62E0
     /* 2A746C 003A72EC B402A0C7 */  lwc1       $f0, 0x2B4($sp)
     /* 2A7470 003A72F0 B4E035C4 */  lwc1       $f21, %lo(D_006FE0B4)($at)
     /* 2A7474 003A72F4 4801A0E7 */  swc1       $f0, 0x148($sp)
-    /* 2A7478 003A72F8 CC7F0E0C */  jal        func_0039FF30
+    /* 2A7478 003A72F8 CC7F0E0C */  jal        RequestCollision__9CColStoreFRC7CVectori
     /* 2A747C 003A72FC 4C01B5E7 */   swc1      $f21, 0x14C($sp)
     /* 2A7480 003A7300 19030010 */  b          .L003A7F68
     /* 2A7484 003A7304 2D100000 */   daddu     $v0, $zero, $zero
@@ -1329,10 +1329,10 @@ glabel func_003A62E0
     /* 2A7788 003A7608 643B060C */  jal        Get__5CTextFPCc
     /* 2A778C 003A760C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 2A7790 003A7610 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 2A7794 003A7614 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 2A7794 003A7614 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 2A7798 003A7618 B0E02694 */  lhu        $a2, %lo(ScriptParams)($at)
     /* 2A779C 003A761C FFFF2532 */  andi       $a1, $s1, 0xFFFF
-    /* 2A77A0 003A7620 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 2A77A0 003A7620 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 2A77A4 003A7624 7002A727 */  addiu      $a3, $sp, 0x270
     /* 2A77A8 003A7628 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A77AC 003A762C B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)

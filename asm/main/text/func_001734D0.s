@@ -41,7 +41,7 @@ glabel func_001734D0
     /* 736C0 00173540 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 736C4 00173544 47024014 */  bnez       $v0, .L00173E64
     /* 736C8 00173548 2D202002 */   daddu     $a0, $s1, $zero
-    /* 736CC 0017354C 2CC5080C */  jal        func_002314B0
+    /* 736CC 0017354C 2CC5080C */  jal        IsVisible__7CEntityFv
     /* 736D0 00173550 00000000 */   nop
     /* 736D4 00173554 43024010 */  beqz       $v0, .L00173E64
     /* 736D8 00173558 00000000 */   nop

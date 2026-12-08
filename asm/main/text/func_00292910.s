@@ -49,14 +49,14 @@ glabel func_00292910
     /* 192B20 002929A0 01000524 */   addiu     $a1, $zero, 0x1
     /* 192B24 002929A4 A4AB0E0C */  jal        func_003AAE90
     /* 192B28 002929A8 00000000 */   nop
-    /* 192B2C 002929AC 9846040C */  jal        func_00111A60
+    /* 192B2C 002929AC 9846040C */  jal        SetAmbientColours__Fv
     /* 192B30 002929B0 00000000 */   nop
     /* 192B34 002929B4 9046040C */  jal        DeActivateDirectional__Fv
     /* 192B38 002929B8 00000000 */   nop
     /* 192B3C 002929BC 7B00013C */  lui        $at, %hi(D_007B78C0)
-    /* 192B40 002929C0 7B00033C */  lui        $v1, %hi(D_007B78A0)
+    /* 192B40 002929C0 7B00033C */  lui        $v1, %hi(m_alphaReallyDrawLastList__18CVisibilityPlugins)
     /* 192B44 002929C4 C078308C */  lw         $s0, %lo(D_007B78C0)($at)
-    /* 192B48 002929C8 A0786324 */  addiu      $v1, $v1, %lo(D_007B78A0)
+    /* 192B48 002929C8 A0786324 */  addiu      $v1, $v1, %lo(m_alphaReallyDrawLastList__18CVisibilityPlugins)
     /* 192B4C 002929CC 0C000312 */  beq        $s0, $v1, .L00292A00
     /* 192B50 002929D0 00000000 */   nop
     /* 192B54 002929D4 00000000 */  nop
@@ -66,8 +66,8 @@ glabel func_00292910
     /* 192B60 002929E0 09F84000 */  jalr       $v0
     /* 192B64 002929E4 0000048E */   lw        $a0, 0x0($s0)
     /* 192B68 002929E8 0C00108E */  lw         $s0, 0xC($s0)
-    /* 192B6C 002929EC 7B00033C */  lui        $v1, %hi(D_007B78A0)
-    /* 192B70 002929F0 A0786324 */  addiu      $v1, $v1, %lo(D_007B78A0)
+    /* 192B6C 002929EC 7B00033C */  lui        $v1, %hi(m_alphaReallyDrawLastList__18CVisibilityPlugins)
+    /* 192B70 002929F0 A0786324 */  addiu      $v1, $v1, %lo(m_alphaReallyDrawLastList__18CVisibilityPlugins)
     /* 192B74 002929F4 F8FF0316 */  bne        $s0, $v1, .L002929D8
     /* 192B78 002929F8 00000000 */   nop
     /* 192B7C 002929FC 00000000 */  nop

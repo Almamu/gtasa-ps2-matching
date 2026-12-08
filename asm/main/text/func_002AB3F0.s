@@ -64,9 +64,9 @@ glabel func_002AB3F0
     /* 1AB63C 002AB4BC 3001A427 */  addiu      $a0, $sp, 0x130
     /* 1AB640 002AB4C0 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1AB644 002AB4C4 6000A527 */   addiu     $a1, $sp, 0x60
-    /* 1AB648 002AB4C8 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1AB648 002AB4C8 8900053C */  lui        $a1, %hi(HudColour)
     /* 1AB64C 002AB4CC 0802A427 */  addiu      $a0, $sp, 0x208
-    /* 1AB650 002AB4D0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1AB650 002AB4D0 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1AB654 002AB4D4 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1AB658 002AB4D8 04000624 */   addiu     $a2, $zero, 0x4
     /* 1AB65C 002AB4DC 7CA20A0C */  jal        func_002A89F0
@@ -345,9 +345,9 @@ glabel func_002AB3F0
     /* 1ABA60 002AB8E0 00000000 */  nop
     /* 1ABA64 002AB8E4 2538E200 */  or         $a3, $a3, $v0
   .L002AB8E8:
-    /* 1ABA68 002AB8E8 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1ABA68 002AB8E8 8900053C */  lui        $a1, %hi(HudColour)
     /* 1ABA6C 002AB8EC 0402A427 */  addiu      $a0, $sp, 0x204
-    /* 1ABA70 002AB8F0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1ABA70 002AB8F0 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1ABA74 002AB8F4 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1ABA78 002AB8F8 01000624 */   addiu     $a2, $zero, 0x1
     /* 1ABA7C 002AB8FC 7CA20A0C */  jal        func_002A89F0
@@ -389,9 +389,9 @@ glabel func_002AB3F0
     /* 1ABB00 002AB980 00000000 */  nop
     /* 1ABB04 002AB984 2538E200 */  or         $a3, $a3, $v0
   .L002AB988:
-    /* 1ABB08 002AB988 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1ABB08 002AB988 8900053C */  lui        $a1, %hi(HudColour)
     /* 1ABB0C 002AB98C 0002A427 */  addiu      $a0, $sp, 0x200
-    /* 1ABB10 002AB990 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1ABB10 002AB990 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1ABB14 002AB994 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1ABB18 002AB998 2D300000 */   daddu     $a2, $zero, $zero
     /* 1ABB1C 002AB99C 7CA20A0C */  jal        func_002A89F0

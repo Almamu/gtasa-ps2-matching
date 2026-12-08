@@ -203,7 +203,7 @@ glabel func_004FB8C0
     /* 3FBCEC 004FBB6C 04001026 */   addiu     $s0, $s0, 0x4
     /* 3FBCF0 004FBB70 0300A012 */  beqz       $s5, .L004FBB80
     /* 3FBCF4 004FBB74 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3FBCF8 004FBB78 7CF20D0C */  jal        func_0037C9F0
+    /* 3FBCF8 004FBB78 7CF20D0C */  jal        RpGeometryDestroy
     /* 3FBCFC 004FBB7C 00000000 */   nop
   .L004FBB80:
     /* 3FBD00 004FBB80 FB010010 */  b          .L004FC370
@@ -697,7 +697,7 @@ glabel func_004FB8C0
     /* 3FC424 004FC2A4 04003126 */   addiu     $s1, $s1, 0x4
     /* 3FC428 004FC2A8 0300A012 */  beqz       $s5, .L004FC2B8
     /* 3FC42C 004FC2AC 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3FC430 004FC2B0 7CF20D0C */  jal        func_0037C9F0
+    /* 3FC430 004FC2B0 7CF20D0C */  jal        RpGeometryDestroy
     /* 3FC434 004FC2B4 00000000 */   nop
   .L004FC2B8:
     /* 3FC438 004FC2B8 03000012 */  beqz       $s0, .L004FC2C8
@@ -730,7 +730,7 @@ glabel func_004FB8C0
     /* 3FC494 004FC314 04003126 */   addiu     $s1, $s1, 0x4
     /* 3FC498 004FC318 0300A012 */  beqz       $s5, .L004FC328
     /* 3FC49C 004FC31C 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3FC4A0 004FC320 7CF20D0C */  jal        func_0037C9F0
+    /* 3FC4A0 004FC320 7CF20D0C */  jal        RpGeometryDestroy
     /* 3FC4A4 004FC324 00000000 */   nop
   .L004FC328:
     /* 3FC4A8 004FC328 03000012 */  beqz       $s0, .L004FC338
@@ -741,7 +741,7 @@ glabel func_004FB8C0
     /* 3FC4B8 004FC338 0D000010 */  b          .L004FC370
     /* 3FC4BC 004FC33C 2D100000 */   daddu     $v0, $zero, $zero
   .L004FC340:
-    /* 3FC4C0 004FC340 7CF20D0C */  jal        func_0037C9F0
+    /* 3FC4C0 004FC340 7CF20D0C */  jal        RpGeometryDestroy
     /* 3FC4C4 004FC344 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3FC4C8 004FC348 04000224 */  addiu      $v0, $zero, 0x4
     /* 3FC4CC 004FC34C 78FE0C0C */  jal        RwFrameCreate

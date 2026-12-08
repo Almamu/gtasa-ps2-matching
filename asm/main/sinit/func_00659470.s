@@ -10,8 +10,8 @@
 nonmatching func_00659470, 0x10
 
 glabel func_00659470
-    /* 5595F0 00659470 500A80AF */  sw         $zero, %gp_rel(D_0066BC40)($gp)
+    /* 5595F0 00659470 500A80AF */  sw         $zero, %gp_rel(PlaceName__12CUserDisplay)($gp)
     /* 5595F4 00659474 540A80A7 */  sh         $zero, %gp_rel(D_0066BC44)($gp)
     /* 5595F8 00659478 0800E003 */  jr         $ra
-    /* 5595FC 0065947C 580A80AF */   sw        $zero, %gp_rel(D_0066BC48)($gp)
+    /* 5595FC 0065947C 580A80AF */   sw        $zero, %gp_rel(CurrentVehicle__12CUserDisplay)($gp)
 endlabel func_00659470

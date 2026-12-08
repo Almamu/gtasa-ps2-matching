@@ -325,16 +325,16 @@ glabel func_00294ED0
     /* 1954D4 00295354 2B100200 */  sltu       $v0, $zero, $v0
     /* 1954D8 00295358 15004010 */  beqz       $v0, .L002953B0
     /* 1954DC 0029535C D000A0A3 */   sb        $zero, 0xD0($sp)
-    /* 1954E0 00295360 7C00033C */  lui        $v1, %hi(D_007BFA70)
+    /* 1954E0 00295360 7C00033C */  lui        $v1, %hi(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 1954E4 00295364 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1954E8 00295368 70FA6324 */  addiu      $v1, $v1, %lo(D_007BFA70)
+    /* 1954E8 00295368 70FA6324 */  addiu      $v1, $v1, %lo(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 1954EC 0029536C 00000000 */  nop
   .L00295370:
     /* 1954F0 00295370 0000628C */  lw         $v0, 0x0($v1)
     /* 1954F4 00295374 0A00A214 */  bne        $a1, $v0, .L002953A0
-    /* 1954F8 00295378 7C00023C */   lui       $v0, %hi(D_007BFA70)
+    /* 1954F8 00295378 7C00023C */   lui       $v0, %hi(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 1954FC 0029537C 00190400 */  sll        $v1, $a0, 4
-    /* 195500 00295380 70FA4224 */  addiu      $v0, $v0, %lo(D_007BFA70)
+    /* 195500 00295380 70FA4224 */  addiu      $v0, $v0, %lo(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 195504 00295384 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 195508 00295388 21104300 */  addu       $v0, $v0, $v1
     /* 19550C 0029538C E845150C */  jal        strcpy

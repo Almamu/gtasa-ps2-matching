@@ -94,7 +94,7 @@ glabel func_004CD280
     /* 3CD538 004CD3B8 2D284000 */   daddu     $a1, $v0, $zero
     /* 3CD53C 004CD3BC 6400048E */  lw         $a0, 0x64($s0)
     /* 3CD540 004CD3C0 8500053C */  lui        $a1, %hi(D_00857C70)
-    /* 3CD544 004CD3C4 F4560F0C */  jal        func_003D5BD0
+    /* 3CD544 004CD3C4 F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 3CD548 004CD3C8 707CA524 */   addiu     $a1, $a1, %lo(D_00857C70)
   .L004CD3CC:
     /* 3CD54C 004CD3CC 6800038E */  lw         $v1, 0x68($s0)
@@ -111,7 +111,7 @@ glabel func_004CD280
     /* 3CD578 004CD3F8 2D284000 */   daddu     $a1, $v0, $zero
     /* 3CD57C 004CD3FC 6800048E */  lw         $a0, 0x68($s0)
     /* 3CD580 004CD400 8500053C */  lui        $a1, %hi(D_00857C70)
-    /* 3CD584 004CD404 F4560F0C */  jal        func_003D5BD0
+    /* 3CD584 004CD404 F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 3CD588 004CD408 707CA524 */   addiu     $a1, $a1, %lo(D_00857C70)
   .L004CD40C:
     /* 3CD58C 004CD40C 0E000382 */  lb         $v1, 0xE($s0)

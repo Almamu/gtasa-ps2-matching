@@ -57,6 +57,10 @@ LINKER_NAMES = {"_fbss"}
 VALID_NAME = re.compile(r"[A-Za-z_$.][A-Za-z0-9_$.]*$")
 
 
+def is_overlay(src: str) -> bool:
+    return src.endswith("_overlay.cpp")
+
+
 def sext16(v: int) -> int:
     return v - 0x10000 if v & 0x8000 else v
 
@@ -298,7 +302,9 @@ def main() -> None:
     args = ap.parse_args()
     if args.fresh and args.sources:
         ap.error("--fresh derives the names from every file")
-    sources = args.sources or sorted(str(p) for p in (ROOT / "src/Game").rglob("*.cpp"))
+    # the overlays' sources (*_overlay.cpp: code the .PM files load) are no part of main: an inline copy one of
+    # them placed would link its object, whose other functions main calls in the overlay
+    sources = args.sources or sorted(str(p) for p in (ROOT / "src/Game").rglob("*.cpp") if not is_overlay(str(p)))
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
     game = Game()
     if args.fresh:
@@ -325,7 +331,7 @@ def main() -> None:
     # constants are its own symbols, so an address is placed by one file
     const_owner: dict[int, str] = {}
     for unit in build.units("main"):
-        if unit["src"] not in sources and (ROOT / unit["src"]).exists():  # a deleted file's claims go with it
+        if unit["src"] not in sources and (ROOT / unit["src"]).exists() and not is_overlay(unit["src"]):
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
             const_owner.update({a: unit["src"] for a in (unit.get("constants") or {}).values()})
     for src in sources:
@@ -553,7 +559,7 @@ def write_units(unit_matches: dict, game: "Game") -> None:
             unit["shared"] = {sym: shared[sym] for sym in sorted(shared)}
         else:
             unit.pop("shared", None)
-    units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists()]
+    units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists() and not is_overlay(u["src"])]
     header = build.UNITS.read_text().split("\nmain:")[0]
     body = yaml.safe_dump({"main": units}, sort_keys=False, width=120)
     # constants' addresses in hex (YAML reads 0x... as a number too)

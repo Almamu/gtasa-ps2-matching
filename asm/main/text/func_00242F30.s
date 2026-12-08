@@ -58,10 +58,10 @@ glabel func_00242F30
     /* 143158 00242FD8 1CA8120C */  jal        func_004AA070
     /* 14315C 00242FDC 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 143160 00242FE0 8600043C */  lui        $a0, %hi(g_procObjMan)
-    /* 143164 00242FE4 B045140C */  jal        func_005116C0
+    /* 143164 00242FE4 B045140C */  jal        Exit__15ProcObjectMan_cFv
     /* 143168 00242FE8 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 14316C 00242FEC 8300043C */  lui        $a0, %hi(g_waterCreatureMan)
-    /* 143170 00242FF0 A8DF0E0C */  jal        func_003B7EA0
+    /* 143170 00242FF0 A8DF0E0C */  jal        Exit__22WaterCreatureManager_cFv
     /* 143174 00242FF4 E0448424 */   addiu     $a0, $a0, %lo(g_waterCreatureMan)
     /* 143178 00242FF8 0CAC0E0C */  jal        Shutdown__6CRopesFv
     /* 14317C 00242FFC 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_00242F30
     /* 1431EC 0024306C A013120C */  jal        Reset__4Fx_cFv
     /* 1431F0 00243070 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 1431F4 00243074 8500043C */  lui        $a0, %hi(g_breakMan)
-    /* 1431F8 00243078 608B120C */  jal        func_004A2D80
+    /* 1431F8 00243078 608B120C */  jal        ResetAll__14BreakManager_cFv
     /* 1431FC 0024307C 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
     /* 143200 00243080 8600043C */  lui        $a0, %hi(g_boneNodeMan)
     /* 143204 00243084 7CE6130C */  jal        Reset__17BoneNodeManager_cFv
@@ -111,7 +111,7 @@ glabel func_00242F30
     /* 14322C 002430AC 00000000 */   nop
     /* 143230 002430B0 7805130C */  jal        ShutdownForRestart__11CTagManagerFv
     /* 143234 002430B4 00000000 */   nop
-    /* 143238 002430B8 4037140C */  jal        func_0050DD00
+    /* 143238 002430B8 4037140C */  jal        ShutdownForRestart__17CStuntJumpManagerFv
     /* 14323C 002430BC 00000000 */   nop
     /* 143240 002430C0 01000424 */  addiu      $a0, $zero, 0x1
     /* 143244 002430C4 4C11090C */  jal        TidyUpMemory__5CGameFbb

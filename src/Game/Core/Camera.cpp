@@ -4962,27 +4962,27 @@ bool CCamera::GetLookingForwardFirstPerson()
 
 bool CCamera::GetArrPosForVehicleType(int eTypeOfVehicle, int &ArrPosResult)
 {
+    // each case returns on the PS2 (21b0a0)
     switch (eTypeOfVehicle)
     {
     case APR_CAR:
         ArrPosResult = 0;
-        break;
+        return true;
     case APR_BIKE:
         ArrPosResult = 1;
-        break;
+        return true;
     case APR_HELI:
         ArrPosResult = 2;
-        break;
+        return true;
     case APR_PLANE:
         ArrPosResult = 3;
-        break;
+        return true;
     case APR_BOAT:
         ArrPosResult = 4;
-        break;
+        return true;
     default:
         return false;
     }
-    return true;
 }
 
 float CCamera::GetPositionAlongSpline()

@@ -180,7 +180,7 @@ glabel func_005127D0
     /* 412BEC 00512A6C 20008046 */  cvt.s.w    $f0, $f0
     /* 412BF0 00512A70 8700013C */  lui        $at, %hi(D_0086A034)
     /* 412BF4 00512A74 02100046 */  mul.s      $f0, $f2, $f0
-    /* 412BF8 00512A78 6C4C140C */  jal        func_005131B0
+    /* 412BF8 00512A78 6C4C140C */  jal        DrawQuadSetDefaultUVs__12CPostEffectsFv
     /* 412BFC 00512A7C 34A020E4 */   swc1      $f0, %lo(D_0086A034)($at)
     /* 412C00 00512A80 0000BFDF */  ld         $ra, 0x0($sp)
     /* 412C04 00512A84 0800E003 */  jr         $ra

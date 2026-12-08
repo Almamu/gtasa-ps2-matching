@@ -41,7 +41,7 @@ glabel func_00242C80
     /* 142E6C 00242CEC 00000000 */   nop
     /* 142E70 00242CF0 382F140C */  jal        Init__6CCoverFv
     /* 142E74 00242CF4 00000000 */   nop
-    /* 142E78 00242CF8 48530A0C */  jal        func_00294D20
+    /* 142E78 00242CF8 48530A0C */  jal        Init__12CUserDisplayFv
     /* 142E7C 00242CFC 00000000 */   nop
     /* 142E80 00242D00 A42B060C */  jal        Init__9CMessagesFv
     /* 142E84 00242D04 00000000 */   nop
@@ -108,7 +108,7 @@ glabel func_00242C80
     /* 142F74 00242DF4 00000000 */   nop
     /* 142F78 00242DF8 30B3080C */  jal        Initialise__6CClockFUi
     /* 142F7C 00242DFC E8030424 */   addiu     $a0, $zero, 0x3E8
-    /* 142F80 00242E00 7C5A0A0C */  jal        func_002969F0
+    /* 142F80 00242E00 7C5A0A0C */  jal        Init__17CTheCarGeneratorsFv
     /* 142F84 00242E04 00000000 */   nop
     /* 142F88 00242E08 E0F50B0C */  jal        InitHelis__5CHeliFv
     /* 142F8C 00242E0C 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_00242C80
     /* 142FB4 00242E34 00000000 */   nop
     /* 142FB8 00242E38 5C230B0C */  jal        func_002C8D70
     /* 142FBC 00242E3C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 142FC0 00242E40 98CB0B0C */  jal        func_002F2E60
+    /* 142FC0 00242E40 98CB0B0C */  jal        Init__10CSpecialFXFv
     /* 142FC4 00242E44 00000000 */   nop
     /* 142FC8 00242E48 C8AB0E0C */  jal        Init__6CRopesFv
     /* 142FCC 00242E4C 00000000 */   nop
@@ -135,7 +135,7 @@ glabel func_00242C80
     /* 142FE0 00242E60 00C0070C */  jal        Init__17CVehicleRecordingFv
     /* 142FE4 00242E64 00000000 */   nop
     /* 142FE8 00242E68 7C00043C */  lui        $a0, %hi(gFireManager)
-    /* 142FEC 00242E6C BC6E0A0C */  jal        func_0029BAF0
+    /* 142FEC 00242E6C BC6E0A0C */  jal        Init__12CFireManagerFv
     /* 142FF0 00242E70 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 142FF4 00242E74 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 142FF8 00242E78 347D220C */  jal        func_89F4D0

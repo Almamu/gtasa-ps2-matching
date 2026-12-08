@@ -59,7 +59,7 @@ glabel func_001E1B20
     /* E1D50 001E1BD0 00000000 */   nop
     /* E1D54 001E1BD4 1C100C0C */  jal        GetAccidentManager__Fv
     /* E1D58 001E1BD8 00000000 */   nop
-    /* E1D5C 001E1BDC A8100C0C */  jal        func_003042A0
+    /* E1D5C 001E1BDC A8100C0C */  jal        ComputeNoOfFreeAccidents__16CAccidentManagerCFv
     /* E1D60 001E1BE0 2D204000 */   daddu     $a0, $v0, $zero
     /* E1D64 001E1BE4 02004228 */  slti       $v0, $v0, 0x2
     /* E1D68 001E1BE8 29004014 */  bnez       $v0, .L001E1C90

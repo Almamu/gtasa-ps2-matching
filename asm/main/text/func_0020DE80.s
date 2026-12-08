@@ -250,7 +250,7 @@ glabel func_0020DE80
     /* 10E388 0020E208 9C012426 */  addiu      $a0, $s1, 0x19C
     /* 10E38C 0020E20C 90012526 */  addiu      $a1, $s1, 0x190
     /* 10E390 0020E210 2D308002 */  daddu      $a2, $s4, $zero
-    /* 10E394 0020E214 E0FA040C */  jal        func_0013EB80
+    /* 10E394 0020E214 E0FA040C */  jal        PickTargetForHeatSeekingMissile__7CWeaponF7CVector7CVectorfP7CEntitybP7CEntity
     /* 10E398 0020E218 2D380000 */   daddu     $a3, $zero, $zero
     /* 10E39C 0020E21C 2D984000 */  daddu      $s3, $v0, $zero
     /* 10E3A0 0020E220 46006012 */  beqz       $s3, .L0020E33C

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "SurfaceTable.h"
 #include "FileLoader.h"
 #include "FileMgr.h"

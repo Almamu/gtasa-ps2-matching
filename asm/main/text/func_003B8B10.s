@@ -342,7 +342,7 @@ glabel func_003B8B10
     /* 2B9158 003B8FD8 4F090010 */  b          .L003BB518
     /* 2B915C 003B8FDC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003B8FE0
-    /* 2B9160 003B8FE0 B84F0B0C */  jal        func_002D3EE0
+    /* 2B9160 003B8FE0 B84F0B0C */  jal        GetPercentageProgress__6CStatsFv
     /* 2B9164 003B8FE4 00000000 */   nop
     /* 2B9168 003B8FE8 CC05A0E7 */  swc1       $f0, 0x5CC($sp)
     /* 2B916C 003B8FEC 7000013C */  lui        $at, %hi(ScriptParams)
@@ -467,17 +467,17 @@ glabel func_003B8B10
     /* 2B9310 003B9190 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2B9314 003B9194 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 2B9318 003B9198 07004010 */  beqz       $v0, .L003B91B8
-    /* 2B931C 003B919C 7C00043C */   lui       $a0, %hi(D_007BC710)
+    /* 2B931C 003B919C 7C00043C */   lui       $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 2B9320 003B91A0 FFFF0532 */  andi       $a1, $s0, 0xFFFF
-    /* 2B9324 003B91A4 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 2B9324 003B91A4 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 2B9328 003B91A8 AC4C0A0C */  jal        SetCounterFlashWhenFirstDisplayed__14COnscreenTimerFUiUc
     /* 2B932C 003B91AC 01000624 */   addiu     $a2, $zero, 0x1
     /* 2B9330 003B91B0 07000010 */  b          .L003B91D0
     /* 2B9334 003B91B4 00000000 */   nop
   .L003B91B8:
-    /* 2B9338 003B91B8 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 2B9338 003B91B8 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 2B933C 003B91BC FFFF0532 */  andi       $a1, $s0, 0xFFFF
-    /* 2B9340 003B91C0 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 2B9340 003B91C0 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 2B9344 003B91C4 AC4C0A0C */  jal        SetCounterFlashWhenFirstDisplayed__14COnscreenTimerFUiUc
     /* 2B9348 003B91C8 2D300000 */   daddu     $a2, $zero, $zero
     /* 2B934C 003B91CC 00000000 */  nop
@@ -1640,7 +1640,7 @@ glabel func_003B8B10
     /* 2BA430 003BA2B0 05004010 */  beqz       $v0, .L003BA2C8
     /* 2BA434 003BA2B4 2D286002 */   daddu     $a1, $s3, $zero
     /* 2BA438 003BA2B8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BA43C 003BA2BC 6C0E130C */  jal        func_004C39B0
+    /* 2BA43C 003BA2BC 6C0E130C */  jal        __ct__24CTaskComplexFallAndGetUpFii
     /* 2BA440 003BA2C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 2BA444 003BA2C4 00000000 */  nop
   .L003BA2C8:

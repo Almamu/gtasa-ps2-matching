@@ -99,9 +99,9 @@ glabel func_002ADA50
   .L002ADBA0:
     /* 1ADD20 002ADBA0 2D380000 */  daddu      $a3, $zero, $zero
   .L002ADBA4:
-    /* 1ADD24 002ADBA4 7C00053C */  lui        $a1, %hi(D_007BC710)
+    /* 1ADD24 002ADBA4 7C00053C */  lui        $a1, %hi(OnscnTimer__12CUserDisplay)
     /* 1ADD28 002ADBA8 D80B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BDC8)
-    /* 1ADD2C 002ADBAC 10C7A524 */  addiu      $a1, $a1, %lo(D_007BC710)
+    /* 1ADD2C 002ADBAC 10C7A524 */  addiu      $a1, $a1, %lo(OnscnTimer__12CUserDisplay)
     /* 1ADD30 002ADBB0 FFFFE630 */  andi       $a2, $a3, 0xFFFF
   .L002ADBB4:
     /* 1ADD34 002ADBB4 00190600 */  sll        $v1, $a2, 4
@@ -124,10 +124,10 @@ glabel func_002ADA50
     /* 1ADD74 002ADBF4 60C82490 */  lbu        $a0, %lo(D_007BC860)($at)
     /* 1ADD78 002ADBF8 CC008314 */  bne        $a0, $v1, .L002ADF2C
     /* 1ADD7C 002ADBFC 7C00013C */   lui       $at, %hi(D_007BC748)
-    /* 1ADD80 002ADC00 7C00103C */  lui        $s0, %hi(D_007BC710)
+    /* 1ADD80 002ADC00 7C00103C */  lui        $s0, %hi(OnscnTimer__12CUserDisplay)
     /* 1ADD84 002ADC04 48C72290 */  lbu        $v0, %lo(D_007BC748)($at)
     /* 1ADD88 002ADC08 33004314 */  bne        $v0, $v1, .L002ADCD8
-    /* 1ADD8C 002ADC0C 10C71026 */   addiu     $s0, $s0, %lo(D_007BC710)
+    /* 1ADD8C 002ADC0C 10C71026 */   addiu     $s0, $s0, %lo(OnscnTimer__12CUserDisplay)
     /* 1ADD90 002ADC10 E80B8293 */  lbu        $v0, %gp_rel(D_0066BDD8)($gp)
     /* 1ADD94 002ADC14 02004014 */  bnez       $v0, .L002ADC20
     /* 1ADD98 002ADC18 00000000 */   nop
@@ -145,9 +145,9 @@ glabel func_002ADA50
     /* 1ADDC4 002ADC44 00000000 */   nop
     /* 1ADDC8 002ADC48 EC0B80A7 */  sh         $zero, %gp_rel(D_0066BDDC)($gp)
   .L002ADC4C:
-    /* 1ADDCC 002ADC4C 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1ADDCC 002ADC4C 8900053C */  lui        $a1, %hi(HudColour)
     /* 1ADDD0 002ADC50 2801A427 */  addiu      $a0, $sp, 0x128
-    /* 1ADDD4 002ADC54 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1ADDD4 002ADC54 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1ADDD8 002ADC58 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1ADDDC 002ADC5C 04000624 */   addiu     $a2, $zero, 0x4
     /* 1ADDE0 002ADC60 7CA20A0C */  jal        func_002A89F0
@@ -203,9 +203,9 @@ glabel func_002ADA50
   .L002ADD1C:
     /* 1ADE9C 002ADD1C FFFF0632 */  andi       $a2, $s0, 0xFFFF
   .L002ADD20:
-    /* 1ADEA0 002ADD20 7C00033C */  lui        $v1, %hi(D_007BC710)
+    /* 1ADEA0 002ADD20 7C00033C */  lui        $v1, %hi(OnscnTimer__12CUserDisplay)
     /* 1ADEA4 002ADD24 00210600 */  sll        $a0, $a2, 4
-    /* 1ADEA8 002ADD28 10C76324 */  addiu      $v1, $v1, %lo(D_007BC710)
+    /* 1ADEA8 002ADD28 10C76324 */  addiu      $v1, $v1, %lo(OnscnTimer__12CUserDisplay)
     /* 1ADEAC 002ADD2C 21208600 */  addu       $a0, $a0, $a2
     /* 1ADEB0 002ADD30 01000524 */  addiu      $a1, $zero, 0x1
     /* 1ADEB4 002ADD34 80200400 */  sll        $a0, $a0, 2
@@ -252,10 +252,10 @@ glabel func_002ADA50
     /* 1ADF4C 002ADDCC 00000000 */   nop
   .L002ADDD0:
     /* 1ADF50 002ADDD0 40002692 */  lbu        $a2, 0x40($s1)
-    /* 1ADF54 002ADDD4 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1ADF54 002ADDD4 8900053C */  lui        $a1, %hi(HudColour)
     /* 1ADF58 002ADDD8 2401A427 */  addiu      $a0, $sp, 0x124
     /* 1ADF5C 002ADDDC A006160C */  jal        GetRGBA__11CHudColoursFUc
-    /* 1ADF60 002ADDE0 80B9A524 */   addiu     $a1, $a1, %lo(D_0088B980)
+    /* 1ADF60 002ADDE0 80B9A524 */   addiu     $a1, $a1, %lo(HudColour)
     /* 1ADF64 002ADDE4 7CA20A0C */  jal        func_002A89F0
     /* 1ADF68 002ADDE8 2401A427 */   addiu     $a0, $sp, 0x124
     /* 1ADF6C 002ADDEC 04000006 */  bltz       $s0, .L002ADE00
@@ -291,10 +291,10 @@ glabel func_002ADA50
     /* 1ADFD8 002ADE58 1629150C */  jal        atoi
     /* 1ADFDC 002ADE5C 14002426 */   addiu     $a0, $s1, 0x14
     /* 1ADFE0 002ADE60 40002692 */  lbu        $a2, 0x40($s1)
-    /* 1ADFE4 002ADE64 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 1ADFE4 002ADE64 8900053C */  lui        $a1, %hi(HudColour)
     /* 1ADFE8 002ADE68 3C940200 */  dsll32     $s2, $v0, 16
     /* 1ADFEC 002ADE6C 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 1ADFF0 002ADE70 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 1ADFF0 002ADE70 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1ADFF4 002ADE74 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1ADFF8 002ADE78 3F941200 */   dsra32    $s2, $s2, 16
     /* 1ADFFC 002ADE7C 1C01A427 */  addiu      $a0, $sp, 0x11C

@@ -453,7 +453,7 @@ glabel func_00235E60
     /* 136648 002364C8 46030046 */   mov.s     $f13, $f0
     /* 13664C 002364CC 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 136650 002364D0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 136654 002364D4 284F0B0C */  jal        func_002D3CA0
+    /* 136654 002364D4 284F0B0C */  jal        FindCriminalRatingNumber__6CStatsFv
     /* 136658 002364D8 00000000 */   nop
     /* 13665C 002364DC 7000043C */  lui        $a0, %hi(gString)
     /* 136660 002364E0 2D304000 */  daddu      $a2, $v0, $zero
@@ -464,7 +464,7 @@ glabel func_00235E60
     /* 136674 002364F4 5000A527 */  addiu      $a1, $sp, 0x50
     /* 136678 002364F8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 13667C 002364FC 00F78424 */   addiu     $a0, $a0, %lo(gString)
-    /* 136680 00236500 104D0B0C */  jal        func_002D3440
+    /* 136680 00236500 104D0B0C */  jal        FindCriminalRatingString__6CStatsFv
     /* 136684 00236504 00000000 */   nop
     /* 136688 00236508 6A00043C */  lui        $a0, %hi(D_0069FE20)
     /* 13668C 0023650C 2D284000 */  daddu      $a1, $v0, $zero

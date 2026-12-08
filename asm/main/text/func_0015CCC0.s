@@ -433,7 +433,7 @@ glabel ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 5D47C 0015D2FC 21105400 */  addu       $v0, $v0, $s4
     /* 5D480 0015D300 C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
     /* 5D484 0015D304 900743A0 */  sb         $v1, 0x790($v0)
-    /* 5D488 0015D308 54DA090C */  jal        func_00276950
+    /* 5D488 0015D308 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 5D48C 0015D30C 70074524 */   addiu     $a1, $v0, 0x770
     /* 5D490 0015D310 36008292 */  lbu        $v0, 0x36($s4)
     /* 5D494 0015D314 3C160200 */  dsll32     $v0, $v0, 24
@@ -759,7 +759,7 @@ glabel ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 5D964 0015D7E4 21105400 */  addu       $v0, $v0, $s4
     /* 5D968 0015D7E8 C05F8424 */  addiu      $a0, $a0, %lo(g_surfaceInfos)
     /* 5D96C 0015D7EC 900743A0 */  sb         $v1, 0x790($v0)
-    /* 5D970 0015D7F0 54DA090C */  jal        func_00276950
+    /* 5D970 0015D7F0 54DA090C */  jal        GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
     /* 5D974 0015D7F4 70074524 */   addiu     $a1, $v0, 0x770
     /* 5D978 0015D7F8 36008292 */  lbu        $v0, 0x36($s4)
     /* 5D97C 0015D7FC 3C160200 */  dsll32     $v0, $v0, 24

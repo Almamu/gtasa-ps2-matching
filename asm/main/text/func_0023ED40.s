@@ -558,13 +558,13 @@ glabel func_0023ED40
     /* 13F620 0023F4A0 2D200000 */   daddu     $a0, $zero, $zero
     /* 13F624 0023F4A4 D823090C */  jal        GetPad__4CPadFi
     /* 13F628 0023F4A8 00000000 */   nop
-    /* 13F62C 0023F4AC F42A090C */  jal        func_0024ABD0
+    /* 13F62C 0023F4AC F42A090C */  jal        GetAnaloguePadLeftJustUp__4CPadFv
     /* 13F630 0023F4B0 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F634 0023F4B4 07004014 */  bnez       $v0, .L0023F4D4
     /* 13F638 0023F4B8 2D200000 */   daddu     $a0, $zero, $zero
     /* 13F63C 0023F4BC D823090C */  jal        GetPad__4CPadFi
     /* 13F640 0023F4C0 00000000 */   nop
-    /* 13F644 0023F4C4 042B090C */  jal        func_0024AC10
+    /* 13F644 0023F4C4 042B090C */  jal        GetAnaloguePadRightJustUp__4CPadFv
     /* 13F648 0023F4C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F64C 0023F4CC 25004010 */  beqz       $v0, .L0023F564
     /* 13F650 0023F4D0 2D200000 */   daddu     $a0, $zero, $zero

@@ -183,9 +183,9 @@ glabel func_00247050
     /* 147458 002472D8 00000000 */   nop
     /* 14745C 002472DC 34CC0B0C */  jal        func_002F30D0
     /* 147460 002472E0 00000000 */   nop
-    /* 147464 002472E4 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 147464 002472E4 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 147468 002472E8 D04B0A0C */  jal        func_00292F40
-    /* 14746C 002472EC 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
+    /* 14746C 002472EC 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 147470 002472F0 182D060C */  jal        Display__9CMessagesFUc
     /* 147474 002472F4 01000424 */   addiu     $a0, $zero, 0x1
     /* 147478 002472F8 44450B0C */  jal        func_002D1510

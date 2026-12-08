@@ -261,7 +261,7 @@ glabel func_00513C00
     /* 4140F8 00513F78 A0008046 */  cvt.s.w    $f2, $f0
     /* 4140FC 00513F7C 80100246 */  add.s      $f2, $f2, $f2
   .L00513F80:
-    /* 414100 00513F80 38B081C7 */  lwc1       $f1, %gp_rel(D_00666228)($gp)
+    /* 414100 00513F80 38B081C7 */  lwc1       $f1, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 414104 00513F84 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 414108 00513F88 00008244 */  mtc1       $v0, $f0
     /* 41410C 00513F8C 00000000 */  nop
@@ -296,7 +296,7 @@ glabel func_00513C00
     /* 414174 00513FF4 A0008046 */  cvt.s.w    $f2, $f0
     /* 414178 00513FF8 80100246 */  add.s      $f2, $f2, $f2
   .L00513FFC:
-    /* 41417C 00513FFC 38B081C7 */  lwc1       $f1, %gp_rel(D_00666228)($gp)
+    /* 41417C 00513FFC 38B081C7 */  lwc1       $f1, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 414180 00514000 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 414184 00514004 00008244 */  mtc1       $v0, $f0
     /* 414188 00514008 00000000 */  nop
@@ -331,7 +331,7 @@ glabel func_00513C00
     /* 4141F0 00514070 A0008046 */  cvt.s.w    $f2, $f0
     /* 4141F4 00514074 80100246 */  add.s      $f2, $f2, $f2
   .L00514078:
-    /* 4141F8 00514078 38B081C7 */  lwc1       $f1, %gp_rel(D_00666228)($gp)
+    /* 4141F8 00514078 38B081C7 */  lwc1       $f1, %gp_rel(gfLaRiotsLightMult)($gp)
     /* 4141FC 0051407C 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 414200 00514080 00008244 */  mtc1       $v0, $f0
     /* 414204 00514084 00000000 */  nop
@@ -1906,7 +1906,7 @@ glabel func_00513C00
     /* 4157FC 0051567C 08004014 */  bnez       $v0, .L005156A0
     /* 415800 00515680 00000000 */   nop
     /* 415804 00515684 A861140C */  jal        func_005186A0
-    /* 415808 00515688 4416848F */   lw        $a0, %gp_rel(D_0066C834)($gp)
+    /* 415808 00515688 4416848F */   lw        $a0, %gp_rel(m_DarknessFilterAlpha__12CPostEffects)($gp)
     /* 41580C 0051568C 4CD4848F */  lw         $a0, %gp_rel(D_0066863C)($gp)
     /* 415810 00515690 2D280000 */  daddu      $a1, $zero, $zero
     /* 415814 00515694 02000624 */  addiu      $a2, $zero, 0x2
@@ -2507,8 +2507,8 @@ glabel func_00513C00
     /* 41607C 00515EFC 77FA2290 */  lbu        $v0, %lo(D_006FFA77)($at)
     /* 416080 00515F00 03004014 */  bnez       $v0, .L00515F10
     /* 416084 00515F04 01000224 */   addiu     $v0, $zero, 0x1
-    /* 416088 00515F08 200F80AF */  sw         $zero, %gp_rel(D_0066C110)($gp)
-    /* 41608C 00515F0C 240F82A3 */  sb         $v0, %gp_rel(D_0066C114)($gp)
+    /* 416088 00515F08 200F80AF */  sw         $zero, %gp_rel(SnapShotFrames__10CSpecialFX)($gp)
+    /* 41608C 00515F0C 240F82A3 */  sb         $v0, %gp_rel(bSnapShotActive__10CSpecialFX)($gp)
   .L00515F10:
     /* 416090 00515F10 941680A3 */  sb         $zero, %gp_rel(D_0066C884)($gp)
     /* 416094 00515F14 A80180A3 */  sb         $zero, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)

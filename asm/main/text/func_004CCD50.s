@@ -338,7 +338,7 @@ glabel func_004CCD50
   .L004CD21C:
     /* 3CD39C 004CD21C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 3CD3A0 004CD220 00000000 */   nop
-    /* 3CD3A4 004CD224 1EE50D0C */  jal        func_00379478
+    /* 3CD3A4 004CD224 1EE50D0C */  jal        RpClumpRender
     /* 3CD3A8 004CD228 4000648E */   lw        $a0, 0x40($s3)
     /* 3CD3AC 004CD22C 2D206002 */  daddu      $a0, $s3, $zero
     /* 3CD3B0 004CD230 A034130C */  jal        func_004CD280

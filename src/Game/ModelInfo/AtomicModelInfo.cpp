@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "AtomicModelInfo.h"
 #include "ModelInfo.h"
 #include "TimeModelInfo.h"

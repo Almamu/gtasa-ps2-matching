@@ -232,7 +232,7 @@ glabel func_001221D0
     /* 22688 00122508 2C00848E */  lw         $a0, 0x2C($s4)
     /* 2268C 0012250C 04008010 */  beqz       $a0, .L00122520
     /* 22690 00122510 00000000 */   nop
-    /* 22694 00122514 CC7B040C */  jal        func_0011EF30
+    /* 22694 00122514 CC7B040C */  jal        CalculateTrianglePlanes__10CCollisionFP14CCollisionData
     /* 22698 00122518 00000000 */   nop
     /* 2269C 0012251C 00000000 */  nop
   .L00122520:

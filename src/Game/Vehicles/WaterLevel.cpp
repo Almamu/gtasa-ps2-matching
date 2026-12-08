@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // Partial: the rendering functions and WaterLevelInitialise are still in asm
 #include "WaterLevel.h"
 #include "../Collision/ColPoint.h"

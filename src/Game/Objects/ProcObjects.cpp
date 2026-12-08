@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include <stdio.h>
 #include "ProcObjects.h"
 #include "Object.h"

@@ -567,7 +567,7 @@ glabel func_004DFF80
   .L004E07A4:
     /* 3E0924 004E07A4 2D206002 */  daddu      $a0, $s3, $zero
   .L004E07A8:
-    /* 3E0928 004E07A8 2CC5080C */  jal        func_002314B0
+    /* 3E0928 004E07A8 2CC5080C */  jal        IsVisible__7CEntityFv
     /* 3E092C 004E07AC 00000000 */   nop
     /* 3E0930 004E07B0 5A024010 */  beqz       $v0, .L004E111C
     /* 3E0934 004E07B4 00000000 */   nop

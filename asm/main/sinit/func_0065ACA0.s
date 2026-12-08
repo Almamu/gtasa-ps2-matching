@@ -11,10 +11,10 @@ nonmatching func_0065ACA0, 0x14
 
 glabel func_0065ACA0
     /* 55AE20 0065ACA0 04D480C7 */  lwc1       $f0, %gp_rel(D_006685F4)($gp)
-    /* 55AE24 0065ACA4 48D4838F */  lw         $v1, %gp_rel(D_00668638)($gp)
+    /* 55AE24 0065ACA4 48D4838F */  lw         $v1, %gp_rel(m_DarknessFilterAlphaDefault__12CPostEffects)($gp)
     /* 55AE28 0065ACA8 281680E7 */  swc1       $f0, %gp_rel(D_0066C818)($gp)
     /* 55AE2C 0065ACAC 0800E003 */  jr         $ra
-    /* 55AE30 0065ACB0 441683AF */   sw        $v1, %gp_rel(D_0066C834)($gp)
+    /* 55AE30 0065ACB0 441683AF */   sw        $v1, %gp_rel(m_DarknessFilterAlpha__12CPostEffects)($gp)
 endlabel func_0065ACA0
     /* 55AE34 0065ACB4 00000000 */  nop
     /* 55AE38 0065ACB8 00000000 */  nop

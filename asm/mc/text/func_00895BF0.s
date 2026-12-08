@@ -24,7 +24,7 @@ glabel func_00895BF0
     /* 829C 00895C1C 3C0A8427 */  addiu      $a0, $gp, %gp_rel(TotalNumberOfZoneInfos__9CTheZones)
     /* 82A0 00895C20 AC3A220C */  jal        func_0088EAB0
     /* 82A4 00895C24 02000524 */   addiu     $a1, $zero, 0x2
-    /* 82A8 00895C28 400A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC30)
+    /* 82A8 00895C28 400A8427 */  addiu      $a0, $gp, %gp_rel(TotalNumberOfMapZones__9CTheZones)
     /* 82AC 00895C2C AC3A220C */  jal        func_0088EAB0
     /* 82B0 00895C30 02000524 */   addiu     $a1, $zero, 0x2
     /* 82B4 00895C34 340A8297 */  lhu        $v0, 0xA34($gp) /* Failed to symbolize address 0x0066BC24 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -68,8 +68,8 @@ glabel func_00895BF0
     /* 833C 00895CBC 2A080200 */  slt        $at, $zero, $v0
     /* 8340 00895CC0 0D002010 */  beqz       $at, .L00895CF8
     /* 8344 00895CC4 2D800000 */   daddu     $s0, $zero, $zero
-    /* 8348 00895CC8 7C00113C */  lui        $s1, %hi(D_007BC230)
-    /* 834C 00895CCC 30C23126 */  addiu      $s1, $s1, %lo(D_007BC230)
+    /* 8348 00895CC8 7C00113C */  lui        $s1, %hi(MapZoneArray__9CTheZones)
+    /* 834C 00895CCC 30C23126 */  addiu      $s1, $s1, %lo(MapZoneArray__9CTheZones)
   .L00895CD0:
     /* 8350 00895CD0 2D202002 */  daddu      $a0, $s1, $zero
     /* 8354 00895CD4 AC3A220C */  jal        func_0088EAB0

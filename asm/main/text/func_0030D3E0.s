@@ -195,7 +195,7 @@ glabel func_0030D3E0
     /* 20D808 0030D688 FF000224 */  addiu      $v0, $zero, 0xFF
     /* 20D80C 0030D68C 0000708C */  lw         $s0, 0x0($v1)
     /* 20D810 0030D690 2D280000 */  daddu      $a1, $zero, $zero
-    /* 20D814 0030D694 DCC3060C */  jal        func_001B0F70
+    /* 20D814 0030D694 DCC3060C */  jal        Create__7CObjectFib
     /* 20D818 0030D698 0C0002A2 */   sb        $v0, 0xC($s0)
     /* 20D81C 0030D69C 2D884000 */  daddu      $s1, $v0, $zero
     /* 20D820 0030D6A0 C7004292 */  lbu        $v0, 0xC7($s2)

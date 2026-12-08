@@ -276,7 +276,7 @@ glabel func_003102A0
     /* 210818 00310698 040060C4 */  lwc1       $f0, 0x4($v1)
     /* 21081C 0031069C FC03A0E7 */  swc1       $f0, 0x3FC($sp)
     /* 210820 003106A0 080060C4 */  lwc1       $f0, 0x8($v1)
-    /* 210824 003106A4 907B0A0C */  jal        func_0029EE40
+    /* 210824 003106A4 907B0A0C */  jal        StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
     /* 210828 003106A8 0004A0E7 */   swc1      $f0, 0x400($sp)
     /* 21082C 003106AC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 210830 003106B0 2D202002 */  daddu      $a0, $s1, $zero
@@ -321,7 +321,7 @@ glabel func_003102A0
     /* 2108C0 00310740 040060C4 */  lwc1       $f0, 0x4($v1)
     /* 2108C4 00310744 FC03A0E7 */  swc1       $f0, 0x3FC($sp)
     /* 2108C8 00310748 080060C4 */  lwc1       $f0, 0x8($v1)
-    /* 2108CC 0031074C 907B0A0C */  jal        func_0029EE40
+    /* 2108CC 0031074C 907B0A0C */  jal        StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
     /* 2108D0 00310750 0004A0E7 */   swc1      $f0, 0x400($sp)
     /* 2108D4 00310754 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2108D8 00310758 2D202002 */  daddu      $a0, $s1, $zero

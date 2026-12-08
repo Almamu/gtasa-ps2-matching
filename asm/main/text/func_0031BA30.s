@@ -992,7 +992,7 @@ glabel func_0031BA30
     /* 21C9E0 0031C860 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 21C9E4 0031C864 8001A527 */   addiu     $a1, $sp, 0x180
     /* 21C9E8 0031C868 500A848E */  lw         $a0, 0xA50($s4)
-    /* 21C9EC 0031C86C F4560F0C */  jal        func_003D5BD0
+    /* 21C9EC 0031C86C F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 21C9F0 0031C870 3003A527 */   addiu     $a1, $sp, 0x330
     /* 21C9F4 0031C874 500A848E */  lw         $a0, 0xA50($s4)
     /* 21C9F8 0031C878 01000524 */  addiu      $a1, $zero, 0x1
@@ -1019,7 +1019,7 @@ glabel func_0031BA30
     /* 21CA48 0031C8C8 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 21CA4C 0031C8CC 4001A527 */   addiu     $a1, $sp, 0x140
     /* 21CA50 0031C8D0 540A848E */  lw         $a0, 0xA54($s4)
-    /* 21CA54 0031C8D4 F4560F0C */  jal        func_003D5BD0
+    /* 21CA54 0031C8D4 F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 21CA58 0031C8D8 2003A527 */   addiu     $a1, $sp, 0x320
     /* 21CA5C 0031C8DC 540A848E */  lw         $a0, 0xA54($s4)
     /* 21CA60 0031C8E0 01000524 */  addiu      $a1, $zero, 0x1
@@ -1046,7 +1046,7 @@ glabel func_0031BA30
     /* 21CAB0 0031C930 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 21CAB4 0031C934 0001A527 */   addiu     $a1, $sp, 0x100
     /* 21CAB8 0031C938 580A848E */  lw         $a0, 0xA58($s4)
-    /* 21CABC 0031C93C F4560F0C */  jal        func_003D5BD0
+    /* 21CABC 0031C93C F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 21CAC0 0031C940 1003A527 */   addiu     $a1, $sp, 0x310
     /* 21CAC4 0031C944 580A848E */  lw         $a0, 0xA58($s4)
     /* 21CAC8 0031C948 01000524 */  addiu      $a1, $zero, 0x1
@@ -1073,7 +1073,7 @@ glabel func_0031BA30
     /* 21CB18 0031C998 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 21CB1C 0031C99C C000A527 */   addiu     $a1, $sp, 0xC0
     /* 21CB20 0031C9A0 5C0A848E */  lw         $a0, 0xA5C($s4)
-    /* 21CB24 0031C9A4 F4560F0C */  jal        func_003D5BD0
+    /* 21CB24 0031C9A4 F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 21CB28 0031C9A8 0003A527 */   addiu     $a1, $sp, 0x300
     /* 21CB2C 0031C9AC 5C0A848E */  lw         $a0, 0xA5C($s4)
     /* 21CB30 0031C9B0 06A30046 */  mov.s      $f12, $f20

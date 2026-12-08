@@ -15,7 +15,7 @@ glabel func_0058C0D0
     /* 48C258 0058C0D8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 48C25C 0058C0DC 1000B17F */  sq         $s1, 0x10($sp)
     /* 48C260 0058C0E0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 48C264 0058C0E4 3C08828F */  lw         $v0, %gp_rel(D_0066BA2C)($gp)
+    /* 48C264 0058C0E4 3C08828F */  lw         $v0, %gp_rel(ms_pColModelPool__6CPools)($gp)
     /* 48C268 0058C0E8 0800428C */  lw         $v0, 0x8($v0)
     /* 48C26C 0058C0EC 8006040C */  jal        __nwa__FUi
     /* 48C270 0058C0F0 6C1982AF */   sw        $v0, %gp_rel(D_0066CB5C)($gp)

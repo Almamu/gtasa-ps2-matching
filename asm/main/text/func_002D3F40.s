@@ -813,7 +813,7 @@ glabel func_002D3F40
   .L002D4A78:
     /* 1D4BF8 002D4A78 11003216 */  bne        $s1, $s2, .L002D4AC0
     /* 1D4BFC 002D4A7C 8000013C */   lui       $at, %hi(D_00802410)
-    /* 1D4C00 002D4A80 F815828F */  lw         $v0, %gp_rel(D_0066C7E8)($gp)
+    /* 1D4C00 002D4A80 F815828F */  lw         $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
     /* 1D4C04 002D4A84 102420C4 */  lwc1       $f0, %lo(D_00802410)($at)
     /* 1D4C08 002D4A88 7000043C */  lui        $a0, %hi(gString)
     /* 1D4C0C 002D4A8C 00F78424 */  addiu      $a0, $a0, %lo(gString)
@@ -835,7 +835,7 @@ glabel func_002D3F40
   .L002D4AC8:
     /* 1D4C48 002D4AC8 11003216 */  bne        $s1, $s2, .L002D4B10
     /* 1D4C4C 002D4ACC 8000013C */   lui       $at, %hi(D_00802414)
-    /* 1D4C50 002D4AD0 F815828F */  lw         $v0, %gp_rel(D_0066C7E8)($gp)
+    /* 1D4C50 002D4AD0 F815828F */  lw         $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
     /* 1D4C54 002D4AD4 142420C4 */  lwc1       $f0, %lo(D_00802414)($at)
     /* 1D4C58 002D4AD8 7000043C */  lui        $a0, %hi(gString)
     /* 1D4C5C 002D4ADC 00F78424 */  addiu      $a0, $a0, %lo(gString)

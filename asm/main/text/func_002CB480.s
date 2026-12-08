@@ -192,7 +192,7 @@ glabel func_002CB480
     /* 1CB8B0 002CB730 00000000 */   nop
     /* 1CB8B4 002CB734 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CB8B8 002CB738 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1CB8BC 002CB73C 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1CB8BC 002CB73C 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CB8C0 002CB740 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CB8C4 002CB744 23204500 */  subu       $a0, $v0, $a1
     /* 1CB8C8 002CB748 18000401 */  mult       $zero, $t0, $a0
@@ -268,7 +268,7 @@ glabel func_002CB480
     /* 1CB9D8 002CB858 00000000 */   nop
     /* 1CB9DC 002CB85C F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CB9E0 002CB860 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1CB9E4 002CB864 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1CB9E4 002CB864 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CB9E8 002CB868 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CB9EC 002CB86C 23204500 */  subu       $a0, $v0, $a1
     /* 1CB9F0 002CB870 18000401 */  mult       $zero, $t0, $a0
@@ -469,7 +469,7 @@ glabel func_002CB480
     /* 1CBCC4 002CBB44 00000000 */   nop
     /* 1CBCC8 002CBB48 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CBCCC 002CBB4C AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1CBCD0 002CBB50 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1CBCD0 002CBB50 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CBCD4 002CBB54 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CBCD8 002CBB58 23204500 */  subu       $a0, $v0, $a1
     /* 1CBCDC 002CBB5C 18000401 */  mult       $zero, $t0, $a0
@@ -533,7 +533,7 @@ glabel func_002CB480
     /* 1CBDBC 002CBC3C 00000000 */   nop
     /* 1CBDC0 002CBC40 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CBDC4 002CBC44 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
-    /* 1CBDC8 002CBC48 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
+    /* 1CBDC8 002CBC48 080D898F */  lw         $t1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1CBDCC 002CBC4C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CBDD0 002CBC50 23204500 */  subu       $a0, $v0, $a1
     /* 1CBDD4 002CBC54 18000401 */  mult       $zero, $t0, $a0

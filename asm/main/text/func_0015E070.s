@@ -331,7 +331,7 @@ glabel DoHeliDustEffect__11CAutomobileFff
     /* 5E664 0015E4E4 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 5E668 0015E4E8 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 5E66C 0015E4EC D000B5E7 */  swc1       $f21, 0xD0($sp)
-    /* 5E670 0015E4F0 F4560F0C */  jal        func_003D5BD0
+    /* 5E670 0015E4F0 F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 5E674 0015E4F4 BC05448E */   lw        $a0, 0x5BC($s2)
     /* 5E678 0015E4F8 0F000012 */  beqz       $s0, .L0015E538
     /* 5E67C 0015E4FC 00000000 */   nop

@@ -1778,7 +1778,7 @@ glabel func_00527550
     /* 428FF0 00528E70 DCFE070C */  jal        func_001FFB70
     /* 428FF4 00528E74 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 428FF8 00528E78 2D804000 */  daddu      $s0, $v0, $zero
-    /* 428FFC 00528E7C E4CF050C */  jal        func_00173F90
+    /* 428FFC 00528E7C E4CF050C */  jal        PickRandomPassenger__8CVehicleFv
     /* 429000 00528E80 2D200002 */   daddu     $a0, $s0, $zero
     /* 429004 00528E84 2D984000 */  daddu      $s3, $v0, $zero
     /* 429008 00528E88 0B006012 */  beqz       $s3, .L00528EB8

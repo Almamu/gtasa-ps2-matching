@@ -33,7 +33,7 @@ glabel func_0088E990
     /* 1060 0088E9E0 7000053C */  lui        $a1, %hi(gString)
     /* 1064 0088E9E4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1068 0088E9E8 2800A627 */  addiu      $a2, $sp, 0x28
-    /* 106C 0088E9EC 44130C0C */  jal        func_00304D10
+    /* 106C 0088E9EC 44130C0C */  jal        FindItem__10CDirectoryFPCcRUiRUi
     /* 1070 0088E9F0 2C00A727 */   addiu     $a3, $sp, 0x2C
     /* 1074 0088E9F4 1E004010 */  beqz       $v0, .L0088EA70
     /* 1078 0088E9F8 00000000 */   nop
@@ -87,7 +87,7 @@ glabel func_0088E990
     /* 1130 0088EAB0 7000053C */  lui        $a1, %hi(gString)
     /* 1134 0088EAB4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1138 0088EAB8 2800A627 */  addiu      $a2, $sp, 0x28
-    /* 113C 0088EABC 44130C0C */  jal        func_00304D10
+    /* 113C 0088EABC 44130C0C */  jal        FindItem__10CDirectoryFPCcRUiRUi
     /* 1140 0088EAC0 2C00A727 */   addiu     $a3, $sp, 0x2C
     /* 1144 0088EAC4 12004010 */  beqz       $v0, .L0088EB10
     /* 1148 0088EAC8 00000000 */   nop

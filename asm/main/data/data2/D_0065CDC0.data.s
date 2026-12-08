@@ -37,7 +37,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFAC 0065CE2C 704E1400 */ .word func_00144E70
     /* 55CFB0 0065CE30 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55CFB4 0065CE34 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55CFB8 0065CE38 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+    /* 55CFB8 0065CE38 20E31700 */ .word func_0017E320
     /* 55CFBC 0065CE3C 50541400 */ .word func_00145450
     /* 55CFC0 0065CE40 70541400 */ .word func_00145470
     /* 55CFC4 0065CE44 F0541400 */ .word func_001454F0

@@ -41,7 +41,7 @@ glabel func_002F5D20
     /* 1F5F10 002F5D90 040081E4 */  swc1       $f1, 0x4($a0)
     /* 1F5F14 002F5D94 82006010 */  beqz       $v1, .L002F5FA0
     /* 1F5F18 002F5D98 080080E4 */   swc1      $f0, 0x8($a0)
-    /* 1F5F1C 002F5D9C 000F838F */  lw         $v1, %gp_rel(D_0066C0F0)($gp)
+    /* 1F5F1C 002F5D9C 000F838F */  lw         $v1, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F5F20 002F5DA0 20006128 */  slti       $at, $v1, 0x20
     /* 1F5F24 002F5DA4 7E002010 */  beqz       $at, .L002F5FA0
     /* 1F5F28 002F5DA8 7000013C */   lui       $at, %hi(D_006FE644)
@@ -73,7 +73,7 @@ glabel func_002F5D20
     /* 1F5F88 002F5E08 1A100246 */  mula.s     $f2, $f2
     /* 1F5F8C 002F5E0C 1E180346 */  madda.s    $f3, $f3
     /* 1F5F90 002F5E10 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 1F5F94 002F5E14 000F878F */  lw         $a3, %gp_rel(D_0066C0F0)($gp)
+    /* 1F5F94 002F5E14 000F878F */  lw         $a3, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F5F98 002F5E18 04000046 */  c1         0x4
     /* 1F5F9C 002F5E1C 8100053C */  lui        $a1, %hi(D_00817730)
     /* 1F5FA0 002F5E20 8100043C */  lui        $a0, %hi(D_00817730)
@@ -85,7 +85,7 @@ glabel func_002F5D20
     /* 1F5FB8 002F5E38 C0300600 */  sll        $a2, $a2, 3
     /* 1F5FBC 002F5E3C 2128A600 */  addu       $a1, $a1, $a2
     /* 1F5FC0 002F5E40 0000A0E4 */  swc1       $f0, 0x0($a1)
-    /* 1F5FC4 002F5E44 000F858F */  lw         $a1, %gp_rel(D_0066C0F0)($gp)
+    /* 1F5FC4 002F5E44 000F858F */  lw         $a1, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F5FC8 002F5E48 00008344 */  mtc1       $v1, $f0
     /* 1F5FCC 002F5E4C C0180500 */  sll        $v1, $a1, 3
     /* 1F5FD0 002F5E50 23186500 */  subu       $v1, $v1, $a1
@@ -112,7 +112,7 @@ glabel func_002F5D20
     /* 1F6024 002F5EA4 040080E5 */  swc1       $f0, 0x4($t4)
     /* 1F6028 002F5EA8 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 1F602C 002F5EAC 080080E5 */  swc1       $f0, 0x8($t4)
-    /* 1F6030 002F5EB0 000F8D8F */  lw         $t5, %gp_rel(D_0066C0F0)($gp)
+    /* 1F6030 002F5EB0 000F8D8F */  lw         $t5, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F6034 002F5EB4 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 1F6038 002F5EB8 C0600D00 */  sll        $t4, $t5, 3
     /* 1F603C 002F5EBC 23608D01 */  subu       $t4, $t4, $t5
@@ -123,7 +123,7 @@ glabel func_002F5D20
     /* 1F6050 002F5ED0 100080E5 */  swc1       $f0, 0x10($t4)
     /* 1F6054 002F5ED4 3800A0C7 */  lwc1       $f0, 0x38($sp)
     /* 1F6058 002F5ED8 140080E5 */  swc1       $f0, 0x14($t4)
-    /* 1F605C 002F5EDC 000F8D8F */  lw         $t5, %gp_rel(D_0066C0F0)($gp)
+    /* 1F605C 002F5EDC 000F8D8F */  lw         $t5, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F6060 002F5EE0 2000A0C7 */  lwc1       $f0, 0x20($sp)
     /* 1F6064 002F5EE4 C0600D00 */  sll        $t4, $t5, 3
     /* 1F6068 002F5EE8 23608D01 */  subu       $t4, $t4, $t5
@@ -134,7 +134,7 @@ glabel func_002F5D20
     /* 1F607C 002F5EFC 1C0080E5 */  swc1       $f0, 0x1C($t4)
     /* 1F6080 002F5F00 2800A0C7 */  lwc1       $f0, 0x28($sp)
     /* 1F6084 002F5F04 200080E5 */  swc1       $f0, 0x20($t4)
-    /* 1F6088 002F5F08 000F8D8F */  lw         $t5, %gp_rel(D_0066C0F0)($gp)
+    /* 1F6088 002F5F08 000F8D8F */  lw         $t5, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F608C 002F5F0C 1000A0C7 */  lwc1       $f0, 0x10($sp)
     /* 1F6090 002F5F10 C0600D00 */  sll        $t4, $t5, 3
     /* 1F6094 002F5F14 23608D01 */  subu       $t4, $t4, $t5
@@ -145,33 +145,33 @@ glabel func_002F5D20
     /* 1F60A8 002F5F28 280060E4 */  swc1       $f0, 0x28($v1)
     /* 1F60AC 002F5F2C 1800A0C7 */  lwc1       $f0, 0x18($sp)
     /* 1F60B0 002F5F30 2C0060E4 */  swc1       $f0, 0x2C($v1)
-    /* 1F60B4 002F5F34 000F8C8F */  lw         $t4, %gp_rel(D_0066C0F0)($gp)
+    /* 1F60B4 002F5F34 000F8C8F */  lw         $t4, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F60B8 002F5F38 C0180C00 */  sll        $v1, $t4, 3
     /* 1F60BC 002F5F3C 23186C00 */  subu       $v1, $v1, $t4
     /* 1F60C0 002F5F40 C0180300 */  sll        $v1, $v1, 3
     /* 1F60C4 002F5F44 2118E300 */  addu       $v1, $a3, $v1
     /* 1F60C8 002F5F48 000068A0 */  sb         $t0, 0x0($v1)
-    /* 1F60CC 002F5F4C 000F878F */  lw         $a3, %gp_rel(D_0066C0F0)($gp)
+    /* 1F60CC 002F5F4C 000F878F */  lw         $a3, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F60D0 002F5F50 C0180700 */  sll        $v1, $a3, 3
     /* 1F60D4 002F5F54 23186700 */  subu       $v1, $v1, $a3
     /* 1F60D8 002F5F58 C0180300 */  sll        $v1, $v1, 3
     /* 1F60DC 002F5F5C 2118C300 */  addu       $v1, $a2, $v1
     /* 1F60E0 002F5F60 000069A0 */  sb         $t1, 0x0($v1)
-    /* 1F60E4 002F5F64 000F868F */  lw         $a2, %gp_rel(D_0066C0F0)($gp)
+    /* 1F60E4 002F5F64 000F868F */  lw         $a2, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F60E8 002F5F68 C0180600 */  sll        $v1, $a2, 3
     /* 1F60EC 002F5F6C 23186600 */  subu       $v1, $v1, $a2
     /* 1F60F0 002F5F70 C0180300 */  sll        $v1, $v1, 3
     /* 1F60F4 002F5F74 2118A300 */  addu       $v1, $a1, $v1
     /* 1F60F8 002F5F78 00006AA0 */  sb         $t2, 0x0($v1)
-    /* 1F60FC 002F5F7C 000F858F */  lw         $a1, %gp_rel(D_0066C0F0)($gp)
+    /* 1F60FC 002F5F7C 000F858F */  lw         $a1, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F6100 002F5F80 C0180500 */  sll        $v1, $a1, 3
     /* 1F6104 002F5F84 23186500 */  subu       $v1, $v1, $a1
     /* 1F6108 002F5F88 C0180300 */  sll        $v1, $v1, 3
     /* 1F610C 002F5F8C 21188300 */  addu       $v1, $a0, $v1
     /* 1F6110 002F5F90 00006BA0 */  sb         $t3, 0x0($v1)
-    /* 1F6114 002F5F94 000F838F */  lw         $v1, %gp_rel(D_0066C0F0)($gp)
+    /* 1F6114 002F5F94 000F838F */  lw         $v1, %gp_rel(NumBrightLights__13CBrightLights)($gp)
     /* 1F6118 002F5F98 01006324 */  addiu      $v1, $v1, 0x1
-    /* 1F611C 002F5F9C 000F83AF */  sw         $v1, %gp_rel(D_0066C0F0)($gp)
+    /* 1F611C 002F5F9C 000F83AF */  sw         $v1, %gp_rel(NumBrightLights__13CBrightLights)($gp)
   .L002F5FA0:
     /* 1F6120 002F5FA0 0800E003 */  jr         $ra
     /* 1F6124 002F5FA4 5000BD27 */   addiu     $sp, $sp, 0x50

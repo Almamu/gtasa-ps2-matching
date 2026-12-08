@@ -396,7 +396,7 @@ glabel func_00271350
     /* 171A64 002718E4 1E180346 */  madda.s    $f3, $f3
     /* 171A68 002718E8 1C200446 */  madd.s     $f0, $f4, $f4
     /* 171A6C 002718EC 04030046 */  c1         0x304
-    /* 171A70 002718F0 98480A0C */  jal        func_00292260
+    /* 171A70 002718F0 98480A0C */  jal        InsertEntityIntoSortedList__18CVisibilityPluginsFP7CEntityf
     /* 171A74 002718F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 171A78 002718F8 1D002592 */  lbu        $a1, 0x1D($s1)
     /* 171A7C 002718FC 01000230 */  andi       $v0, $zero, 0x1

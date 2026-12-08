@@ -1655,7 +1655,7 @@ glabel func_001346E0
     /* 3609C 00135F1C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 360A0 00135F20 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 360A4 00135F24 1802A1E7 */  swc1       $f1, 0x218($sp)
-    /* 360A8 00135F28 14D9040C */  jal        func_00136450
+    /* 360A8 00135F28 14D9040C */  jal        AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df
     /* 360AC 00135F2C 1C02A0E7 */   swc1      $f0, 0x21C($sp)
   .L00135F30:
     /* 360B0 00135F30 10004012 */  beqz       $s2, .L00135F74

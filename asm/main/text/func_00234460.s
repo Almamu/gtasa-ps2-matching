@@ -156,9 +156,9 @@ glabel func_00234460
     /* 1347F8 00234678 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1347FC 0023467C E4A20A0C */  jal        func_002A8B90
     /* 134800 00234680 EC00A427 */   addiu     $a0, $sp, 0xEC
-    /* 134804 00234684 8900053C */  lui        $a1, %hi(D_0088B980)
+    /* 134804 00234684 8900053C */  lui        $a1, %hi(HudColour)
     /* 134808 00234688 E800A427 */  addiu      $a0, $sp, 0xE8
-    /* 13480C 0023468C 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
+    /* 13480C 0023468C 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 134810 00234690 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 134814 00234694 03000624 */   addiu     $a2, $zero, 0x3
     /* 134818 00234698 7CA20A0C */  jal        func_002A89F0

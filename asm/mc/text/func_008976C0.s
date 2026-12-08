@@ -39,10 +39,10 @@ glabel func_008976C0
     /* 9DA0 00897720 04000524 */  addiu      $a1, $zero, 0x4
     /* 9DA4 00897724 2039220C */  jal        func_0088E480
     /* 9DA8 00897728 1800A427 */   addiu     $a0, $sp, 0x18
-    /* 9DAC 0089772C 600A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC50)
+    /* 9DAC 0089772C 600A8427 */  addiu      $a0, $gp, %gp_rel(ProcessCounter__17CTheCarGenerators)
     /* 9DB0 00897730 2039220C */  jal        func_0088E480
     /* 9DB4 00897734 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9DB8 00897738 640A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC54)
+    /* 9DB8 00897738 640A8427 */  addiu      $a0, $gp, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)
     /* 9DBC 0089773C 2039220C */  jal        func_0088E480
     /* 9DC0 00897740 01000524 */   addiu     $a1, $zero, 0x1
     /* 9DC4 00897744 1E00A0A7 */  sh         $zero, 0x1E($sp)
@@ -82,9 +82,9 @@ glabel func_008976C0
     /* 9E44 008977C4 00000000 */  nop
   .L008977C8:
     /* 9E48 008977C8 1E00A397 */  lhu        $v1, 0x1E($sp)
-    /* 9E4C 008977CC 7C00023C */  lui        $v0, %hi(D_007BFA70)
+    /* 9E4C 008977CC 7C00023C */  lui        $v0, %hi(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 9E50 008977D0 10000524 */  addiu      $a1, $zero, 0x10
-    /* 9E54 008977D4 70FA4224 */  addiu      $v0, $v0, %lo(D_007BFA70)
+    /* 9E54 008977D4 70FA4224 */  addiu      $v0, $v0, %lo(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 9E58 008977D8 00190300 */  sll        $v1, $v1, 4
     /* 9E5C 008977DC 2039220C */  jal        func_0088E480
     /* 9E60 008977E0 21204300 */   addu      $a0, $v0, $v1

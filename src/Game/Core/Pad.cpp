@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Pad.h"
 #include "Timer.h"
 #include "controllerconfig.h"
@@ -120,10 +121,13 @@ void CPad::ClearKeyBoardHistory()
     TempKeyState.Clear();
 }
 
+// called, not inlined, by Clear (2477a0): the PS2 defines it after (247800)
+#pragma auto_inline off
 void CPad::SetInputOccured()
 {
     LastTimeTouched = CTimer::GetTimeInMilliseconds();
 }
+#pragma auto_inline on
 
 UInt32 CPad::InputHowLongAgo()
 {

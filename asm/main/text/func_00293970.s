@@ -195,22 +195,22 @@ glabel func_00293970
     /* 193DA0 00293C20 340A83A7 */   sh        $v1, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 193DA4 00293C24 00000000 */  nop
   .L00293C28:
-    /* 193DA8 00293C28 400A8397 */  lhu        $v1, %gp_rel(D_0066BC30)($gp)
-    /* 193DAC 00293C2C 7C00023C */  lui        $v0, %hi(D_007BC230)
+    /* 193DA8 00293C28 400A8397 */  lhu        $v1, %gp_rel(TotalNumberOfMapZones__9CTheZones)($gp)
+    /* 193DAC 00293C2C 7C00023C */  lui        $v0, %hi(MapZoneArray__9CTheZones)
     /* 193DB0 00293C30 7800A527 */  addiu      $a1, $sp, 0x78
-    /* 193DB4 00293C34 30C24224 */  addiu      $v0, $v0, %lo(D_007BC230)
+    /* 193DB4 00293C34 30C24224 */  addiu      $v0, $v0, %lo(MapZoneArray__9CTheZones)
     /* 193DB8 00293C38 40190300 */  sll        $v1, $v1, 5
     /* 193DBC 00293C3C E845150C */  jal        strcpy
     /* 193DC0 00293C40 21204300 */   addu      $a0, $v0, $v1
-    /* 193DC4 00293C44 400A8397 */  lhu        $v1, %gp_rel(D_0066BC30)($gp)
-    /* 193DC8 00293C48 7C00023C */  lui        $v0, %hi(D_007BC230)
-    /* 193DCC 00293C4C 30C24224 */  addiu      $v0, $v0, %lo(D_007BC230)
+    /* 193DC4 00293C44 400A8397 */  lhu        $v1, %gp_rel(TotalNumberOfMapZones__9CTheZones)($gp)
+    /* 193DC8 00293C48 7C00023C */  lui        $v0, %hi(MapZoneArray__9CTheZones)
+    /* 193DCC 00293C4C 30C24224 */  addiu      $v0, $v0, %lo(MapZoneArray__9CTheZones)
     /* 193DD0 00293C50 7000A527 */  addiu      $a1, $sp, 0x70
     /* 193DD4 00293C54 40190300 */  sll        $v1, $v1, 5
     /* 193DD8 00293C58 21104300 */  addu       $v0, $v0, $v1
     /* 193DDC 00293C5C E845150C */  jal        strcpy
     /* 193DE0 00293C60 08004424 */   addiu     $a0, $v0, 0x8
-    /* 193DE4 00293C64 400A8B97 */  lhu        $t3, %gp_rel(D_0066BC30)($gp)
+    /* 193DE4 00293C64 400A8B97 */  lhu        $t3, %gp_rel(TotalNumberOfMapZones__9CTheZones)($gp)
     /* 193DE8 00293C68 7C000A3C */  lui        $t2, %hi(D_007BC24E)
     /* 193DEC 00293C6C 7C00093C */  lui        $t1, %hi(D_007BC240)
     /* 193DF0 00293C70 7C00083C */  lui        $t0, %hi(D_007BC242)
@@ -257,9 +257,9 @@ glabel func_00293970
     /* 193E94 00293D14 00000000 */  nop
     /* 193E98 00293D18 000085A4 */  sh         $a1, 0x0($a0)
     /* 193E9C 00293D1C 000071A0 */  sb         $s1, 0x0($v1)
-    /* 193EA0 00293D20 400A8397 */  lhu        $v1, %gp_rel(D_0066BC30)($gp)
+    /* 193EA0 00293D20 400A8397 */  lhu        $v1, %gp_rel(TotalNumberOfMapZones__9CTheZones)($gp)
     /* 193EA4 00293D24 01006324 */  addiu      $v1, $v1, 0x1
-    /* 193EA8 00293D28 400A83A7 */  sh         $v1, %gp_rel(D_0066BC30)($gp)
+    /* 193EA8 00293D28 400A83A7 */  sh         $v1, %gp_rel(TotalNumberOfMapZones__9CTheZones)($gp)
     /* 193EAC 00293D2C 00000000 */  nop
   .L00293D30:
     /* 193EB0 00293D30 6000BFDF */  ld         $ra, 0x60($sp)

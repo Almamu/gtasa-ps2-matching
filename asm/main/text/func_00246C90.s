@@ -66,7 +66,7 @@ glabel func_00246C90
     /* 146EDC 00246D5C 00000000 */   nop
     /* 146EE0 00246D60 B84C140C */  jal        func_005132E0
     /* 146EE4 00246D64 00000000 */   nop
-    /* 146EE8 00246D68 90BE090C */  jal        func_0026FA40
+    /* 146EE8 00246D68 90BE090C */  jal        RenderRoads__9CRendererFv
     /* 146EEC 00246D6C 00000000 */   nop
     /* 146EF0 00246D70 BC5F0A0C */  jal        func_00297EF0
     /* 146EF4 00246D74 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_00246C90
     /* 146F04 00246D84 00000000 */   nop
     /* 146F08 00246D88 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 146F0C 00246D8C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 146F10 00246D90 048B120C */  jal        func_004A2C10
+    /* 146F10 00246D90 048B120C */  jal        Render__14BreakManager_cFUc
     /* 146F14 00246D94 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
     /* 146F18 00246D98 ECBE090C */  jal        func_0026FBB0
     /* 146F1C 00246D9C 00000000 */   nop
@@ -152,7 +152,7 @@ glabel func_00246C90
   .L00246EA8:
     /* 147028 00246EA8 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 14702C 00246EAC 60CC8424 */  addiu      $a0, $a0, %lo(g_breakMan)
-    /* 147030 00246EB0 048B120C */  jal        func_004A2C10
+    /* 147030 00246EB0 048B120C */  jal        Render__14BreakManager_cFUc
     /* 147034 00246EB4 01000524 */   addiu     $a1, $zero, 0x1
     /* 147038 00246EB8 1C25120C */  jal        func_00489470
     /* 14703C 00246EBC 00000000 */   nop

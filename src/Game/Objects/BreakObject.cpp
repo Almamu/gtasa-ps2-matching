@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "BreakObject.h"
 #include "Object.h"
 #include "ObjectData.h"
@@ -747,6 +748,8 @@ void BreakManager_c::Render(bool8 renderAlphas)
     }
 }
 
+// called, not inlined, by Add (4a2d40)
+#pragma auto_inline off
 BreakObject_c *BreakManager_c::GetFirstFreeSlot()
 {
     for (int32 i = 0; i < MAX_BREAK_OBJECTS; i++)
@@ -757,6 +760,7 @@ BreakObject_c *BreakManager_c::GetFirstFreeSlot()
 
     return NULL;
 }
+#pragma auto_inline on
 
 void BreakManager_c::ResetAll()
 {
@@ -769,6 +773,8 @@ void BreakManager_c::ResetAll()
     }
 }
 
+// called, not inlined, by BreakManager_c::Add (4a1cc0)
+#pragma auto_inline off
 bool8 BreakObject_c::Init(CObject *pObj, RwV3d *vel, float error, int32 breakStyle)
 {
     if (pObj->m_pRwObject == NULL)
@@ -844,6 +850,7 @@ bool8 BreakObject_c::Init(CObject *pObj, RwV3d *vel, float error, int32 breakSty
 
     return false;
 }
+#pragma auto_inline on
 
 bool8 BreakManager_c::Add(CObject *pObject, RwV3d *vel, float error, int32 breakStyle)
 {

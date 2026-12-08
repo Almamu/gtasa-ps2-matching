@@ -300,7 +300,7 @@ glabel func_00890040
     /* 2AE4 00890464 6001AA27 */   addiu     $t2, $sp, 0x160
     /* 2AE8 00890468 9C01A28F */  lw         $v0, 0x19C($sp)
     /* 2AEC 0089046C 1400518C */  lw         $s1, 0x14($v0)
-    /* 2AF0 00890470 3CD20D0C */  jal        func_003748F0
+    /* 2AF0 00890470 3CD20D0C */  jal        RpSkinGetNumBones
     /* 2AF4 00890474 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AF8 00890478 2D200002 */  daddu      $a0, $s0, $zero
     /* 2AFC 0089047C 42D20D0C */  jal        func_00374908
@@ -357,7 +357,7 @@ glabel func_00890040
     /* 2BC8 00890548 2D804000 */  daddu      $s0, $v0, $zero
     /* 2BCC 0089054C 4AE50D0C */  jal        RpClumpAddAtomic
     /* 2BD0 00890550 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2BD4 00890554 7CF20D0C */  jal        func_0037C9F0
+    /* 2BD4 00890554 7CF20D0C */  jal        RpGeometryDestroy
     /* 2BD8 00890558 9C01A48F */   lw        $a0, 0x19C($sp)
     /* 2BDC 0089055C 9C01A38F */  lw         $v1, 0x19C($sp)
     /* 2BE0 00890560 2D200002 */  daddu      $a0, $s0, $zero
@@ -380,7 +380,7 @@ glabel func_00890040
     /* 2C20 008905A0 0000248E */  lw         $a0, 0x0($s1)
     /* 2C24 008905A4 04008010 */  beqz       $a0, .L008905B8
     /* 2C28 008905A8 00000000 */   nop
-    /* 2C2C 008905AC 7CF20D0C */  jal        func_0037C9F0
+    /* 2C2C 008905AC 7CF20D0C */  jal        RpGeometryDestroy
     /* 2C30 008905B0 00000000 */   nop
     /* 2C34 008905B4 00000000 */  nop
   .L008905B8:

@@ -34,7 +34,7 @@ glabel func_003C45F0
     /* 2C47C4 003C4644 01000524 */  addiu      $a1, $zero, 0x1
     /* 2C47C8 003C4648 10140F0C */  jal        func_003C5040
     /* 2C47CC 003C464C 70628424 */   addiu     $a0, $a0, %lo(D_00836270)
-    /* 2C47D0 003C4650 901280C7 */  lwc1       $f0, %gp_rel(D_0066C480)($gp)
+    /* 2C47D0 003C4650 901280C7 */  lwc1       $f0, %gp_rel(m_f2DNearScreenZ__7CSprite)($gp)
     /* 2C47D4 003C4654 8300043C */  lui        $a0, %hi(D_00836270)
     /* 2C47D8 003C4658 00100724 */  addiu      $a3, $zero, 0x1000
     /* 2C47DC 003C465C FFFF4A32 */  andi       $t2, $s2, 0xFFFF

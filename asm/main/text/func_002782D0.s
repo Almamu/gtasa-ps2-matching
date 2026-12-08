@@ -2668,12 +2668,12 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AB8C 0027AA0C 00000000 */  nop
     /* 17AB90 0027AA10 00000000 */  nop
     /* 17AB94 0027AA14 43090046 */  div.s      $f5, $f1, $f0
-    /* 17AB98 0027AA18 7000013C */  lui        $at, %hi(D_007068C0)
+    /* 17AB98 0027AA18 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
     /* 17AB9C 0027AA1C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 17ABA0 0027AA20 CDCC4334 */  ori        $v1, $v0, (0x3F4CCCCD & 0xFFFF)
     /* 17ABA4 0027AA24 4C3E023C */  lui        $v0, (0x3E4CCCCD >> 16)
     /* 17ABA8 0027AA28 CDCC4234 */  ori        $v0, $v0, (0x3E4CCCCD & 0xFFFF)
-    /* 17ABAC 0027AA2C C06822C4 */  lwc1       $f2, %lo(D_007068C0)($at)
+    /* 17ABAC 0027AA2C C06822C4 */  lwc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17ABB0 0027AA30 00208344 */  mtc1       $v1, $f4
     /* 17ABB4 0027AA34 00188244 */  mtc1       $v0, $f3
     /* 17ABB8 0027AA38 02210546 */  mul.s      $f4, $f4, $f5
@@ -2684,8 +2684,8 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17ABCC 0027AA4C 7000013C */  lui        $at, %hi(D_007068C8)
     /* 17ABD0 0027AA50 C86820C4 */  lwc1       $f0, %lo(D_007068C8)($at)
     /* 17ABD4 0027AA54 42080746 */  mul.s      $f1, $f1, $f7
-    /* 17ABD8 0027AA58 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17ABDC 0027AA5C C06822E4 */  swc1       $f2, %lo(D_007068C0)($at)
+    /* 17ABD8 0027AA58 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17ABDC 0027AA5C C06822E4 */  swc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17ABE0 0027AA60 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17ABE4 0027AA64 C46821E4 */  swc1       $f1, %lo(D_007068C4)($at)
     /* 17ABE8 0027AA68 02000746 */  mul.s      $f0, $f0, $f7
@@ -2706,19 +2706,19 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AC20 0027AAA0 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17AC24 0027AAA4 C46825C4 */  lwc1       $f5, %lo(D_007068C4)($at)
     /* 17AC28 0027AAA8 20218046 */  cvt.s.w    $f4, $f4
-    /* 17AC2C 0027AAAC 7000013C */  lui        $at, %hi(D_007068C0)
+    /* 17AC2C 0027AAAC 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
     /* 17AC30 0027AAB0 C1200346 */  sub.s      $f3, $f4, $f3
     /* 17AC34 0027AAB4 82100346 */  mul.s      $f2, $f2, $f3
     /* 17AC38 0027AAB8 43100146 */  div.s      $f1, $f2, $f1
     /* 17AC3C 0027AABC 00008244 */  mtc1       $v0, $f0
-    /* 17AC40 0027AAC0 C06826C4 */  lwc1       $f6, %lo(D_007068C0)($at)
+    /* 17AC40 0027AAC0 C06826C4 */  lwc1       $f6, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17AC44 0027AAC4 C0010146 */  add.s      $f7, $f0, $f1
     /* 17AC48 0027AAC8 68300546 */  max.s      $f1, $f6, $f5
     /* 17AC4C 0027AACC 7000013C */  lui        $at, %hi(D_007068C8)
     /* 17AC50 0027AAD0 C86820C4 */  lwc1       $f0, %lo(D_007068C8)($at)
     /* 17AC54 0027AAD4 28090046 */  max.s      $f4, $f1, $f0
-    /* 17AC58 0027AAD8 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17AC5C 0027AADC C06822C4 */  lwc1       $f2, %lo(D_007068C0)($at)
+    /* 17AC58 0027AAD8 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17AC5C 0027AADC C06822C4 */  lwc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17AC60 0027AAE0 C2200746 */  mul.s      $f3, $f4, $f7
     /* 17AC64 0027AAE4 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17AC68 0027AAE8 C46821C4 */  lwc1       $f1, %lo(D_007068C4)($at)
@@ -2727,8 +2727,8 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AC74 0027AAF4 7000013C */  lui        $at, %hi(D_007068C8)
     /* 17AC78 0027AAF8 C86820C4 */  lwc1       $f0, %lo(D_007068C8)($at)
     /* 17AC7C 0027AAFC 40080346 */  add.s      $f1, $f1, $f3
-    /* 17AC80 0027AB00 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17AC84 0027AB04 C06822E4 */  swc1       $f2, %lo(D_007068C0)($at)
+    /* 17AC80 0027AB00 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17AC84 0027AB04 C06822E4 */  swc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17AC88 0027AB08 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17AC8C 0027AB0C C46821E4 */  swc1       $f1, %lo(D_007068C4)($at)
     /* 17AC90 0027AB10 00000346 */  add.s      $f0, $f0, $f3
@@ -2752,15 +2752,15 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17ACD4 0027AB54 C46823C4 */  lwc1       $f3, %lo(D_007068C4)($at)
     /* 17ACD8 0027AB58 42100146 */  mul.s      $f1, $f2, $f1
     /* 17ACDC 0027AB5C 00008244 */  mtc1       $v0, $f0
-    /* 17ACE0 0027AB60 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17ACE4 0027AB64 C06824C4 */  lwc1       $f4, %lo(D_007068C0)($at)
+    /* 17ACE0 0027AB60 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17ACE4 0027AB64 C06824C4 */  lwc1       $f4, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17ACE8 0027AB68 83080046 */  div.s      $f2, $f1, $f0
     /* 17ACEC 0027AB6C 68200346 */  max.s      $f1, $f4, $f3
     /* 17ACF0 0027AB70 7000013C */  lui        $at, %hi(D_007068C8)
     /* 17ACF4 0027AB74 C86820C4 */  lwc1       $f0, %lo(D_007068C8)($at)
     /* 17ACF8 0027AB78 68080046 */  max.s      $f1, $f1, $f0
-    /* 17ACFC 0027AB7C 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17AD00 0027AB80 C06826C4 */  lwc1       $f6, %lo(D_007068C0)($at)
+    /* 17ACFC 0027AB7C 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17AD00 0027AB80 C06826C4 */  lwc1       $f6, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17AD04 0027AB84 00008044 */  mtc1       $zero, $f0
     /* 17AD08 0027AB88 00000000 */  nop
     /* 17AD0C 0027AB8C 32000146 */  c.eq.s     $f0, $f1
@@ -2776,8 +2776,8 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AD34 0027ABB4 00088244 */  mtc1       $v0, $f1
     /* 17AD38 0027ABB8 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17AD3C 0027ABBC C46822AC */  sw         $v0, %lo(D_007068C4)($at)
-    /* 17AD40 0027ABC0 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17AD44 0027ABC4 C06822AC */  sw         $v0, %lo(D_007068C0)($at)
+    /* 17AD40 0027ABC0 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17AD44 0027ABC4 C06822AC */  sw         $v0, %lo(m_CurrentColours__10CTimeCycle)($at)
   .L0027ABC8:
     /* 17AD48 0027ABC8 36100146 */  c.le.s     $f2, $f1
     /* 17AD4C 0027ABCC 14000145 */  bc1t       .L0027AC20
@@ -2785,16 +2785,16 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AD54 0027ABD4 00000000 */  nop
     /* 17AD58 0027ABD8 00000000 */  nop
     /* 17AD5C 0027ABDC C3100146 */  div.s      $f3, $f2, $f1
-    /* 17AD60 0027ABE0 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17AD64 0027ABE4 C06822C4 */  lwc1       $f2, %lo(D_007068C0)($at)
+    /* 17AD60 0027ABE0 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17AD64 0027ABE4 C06822C4 */  lwc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17AD68 0027ABE8 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17AD6C 0027ABEC C46821C4 */  lwc1       $f1, %lo(D_007068C4)($at)
     /* 17AD70 0027ABF0 82100346 */  mul.s      $f2, $f2, $f3
     /* 17AD74 0027ABF4 7000013C */  lui        $at, %hi(D_007068C8)
     /* 17AD78 0027ABF8 C86820C4 */  lwc1       $f0, %lo(D_007068C8)($at)
     /* 17AD7C 0027ABFC 42080346 */  mul.s      $f1, $f1, $f3
-    /* 17AD80 0027AC00 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17AD84 0027AC04 C06822E4 */  swc1       $f2, %lo(D_007068C0)($at)
+    /* 17AD80 0027AC00 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17AD84 0027AC04 C06822E4 */  swc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17AD88 0027AC08 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17AD8C 0027AC0C C46821E4 */  swc1       $f1, %lo(D_007068C4)($at)
     /* 17AD90 0027AC10 02000346 */  mul.s      $f0, $f0, $f3
@@ -2802,8 +2802,8 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AD98 0027AC18 C86820E4 */  swc1       $f0, %lo(D_007068C8)($at)
     /* 17AD9C 0027AC1C 00000000 */  nop
   .L0027AC20:
-    /* 17ADA0 0027AC20 7000013C */  lui        $at, %hi(D_007068C0)
-    /* 17ADA4 0027AC24 C06822C4 */  lwc1       $f2, %lo(D_007068C0)($at)
+    /* 17ADA0 0027AC20 7000013C */  lui        $at, %hi(m_CurrentColours__10CTimeCycle)
+    /* 17ADA4 0027AC24 C06822C4 */  lwc1       $f2, %lo(m_CurrentColours__10CTimeCycle)($at)
     /* 17ADA8 0027AC28 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17ADAC 0027AC2C C46821C4 */  lwc1       $f1, %lo(D_007068C4)($at)
     /* 17ADB0 0027AC30 81100646 */  sub.s      $f2, $f2, $f6
@@ -2893,7 +2893,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AEE8 0027AD68 02000146 */  mul.s      $f0, $f0, $f1
     /* 17AEEC 0027AD6C 9C0080E6 */  swc1       $f0, 0x9C($s4)
   .L0027AD70:
-    /* 17AEF0 0027AD70 A4EC090C */  jal        func_0027B290
+    /* 17AEF0 0027AD70 A4EC090C */  jal        SetConstantParametersForPostFX__10CTimeCycleFv
     /* 17AEF4 0027AD74 00000000 */   nop
     /* 17AEF8 0027AD78 7000BFDF */  ld         $ra, 0x70($sp)
     /* 17AEFC 0027AD7C 1400B9C7 */  lwc1       $f25, 0x14($sp)

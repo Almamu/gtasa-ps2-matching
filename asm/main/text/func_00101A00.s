@@ -43,7 +43,7 @@ glabel __nwa__FUi
     /* 1BEC 00101A6C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 1BF0 00101A70 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* 1BF4 00101A74 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* 1BF8 00101A78 1C0D908F */  lw         $s0, %gp_rel(D_0066BF0C)($gp)
+    /* 1BF8 00101A78 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1BFC 00101A7C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 1C00 00101A80 01003126 */  addiu      $s1, $s1, 0x1
     /* 1C04 00101A84 21106200 */  addu       $v0, $v1, $v0
@@ -65,7 +65,7 @@ glabel __nwa__FUi
     /* 1C40 00101AC0 01000524 */   addiu     $a1, $zero, 0x1
     /* 1C44 00101AC4 00000000 */  nop
   .L00101AC8:
-    /* 1C48 00101AC8 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* 1C48 00101AC8 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C4C 00101ACC 10000216 */  bne        $s0, $v0, .L00101B10
     /* 1C50 00101AD0 0D00212A */   slti      $at, $s1, 0xD
     /* 1C54 00101AD4 0E002014 */  bnez       $at, .L00101B10

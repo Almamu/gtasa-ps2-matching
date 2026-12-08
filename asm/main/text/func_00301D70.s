@@ -92,7 +92,7 @@ glabel Update_OncePerFrame__12CWaterCannonFs
     /* 202018 00301E98 0C000526 */  addiu      $a1, $s0, 0xC
     /* 20201C 00301E9C 00608344 */  mtc1       $v1, $f12
     /* 202020 00301EA0 00688244 */  mtc1       $v0, $f13
-    /* 202024 00301EA4 907A0A0C */  jal        func_0029EA40
+    /* 202024 00301EA4 907A0A0C */  jal        ExtinguishPointWithWater__12CFireManagerF7CVectorff
     /* 202028 00301EA8 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 20202C 00301EAC 00000000 */  nop
   .L00301EB0:

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // Android's streaming.cpp, checked against this binary.
 #include "Streaming.h"
 #include <rwcore.h>
@@ -2450,7 +2451,8 @@ bool CStreaming::DeleteRwObjectsBehindCameraInSectorList(CPtrList &list, int32 m
         if (pEntity->GetScanCode() != CWorld::GetCurrentScanCode())
         {
             pEntity->SetScanCode(CWorld::GetCurrentScanCode());
-            if (!pEntity->m_nFlags.bImBeingRendered && !pEntity->m_nFlags.bStreamingDontDelete && pEntity->m_pRwObject)
+            // the PS2 tests bStreamingDontDelete first (2c6d20)
+            if (!pEntity->m_nFlags.bStreamingDontDelete && !pEntity->m_nFlags.bImBeingRendered && pEntity->m_pRwObject)
             {
                 int32 index = pEntity->GetModelIndex();
                 if (ms_aInfoForModel[index].InList() && FindPlayerPed()->m_pEntityStandingOn != pEntity)
@@ -2482,7 +2484,8 @@ bool CStreaming::DeleteRwObjectsNotInFrustumInSectorList(CPtrList &list, int32 m
         if (pEntity->GetScanCode() != CWorld::GetCurrentScanCode())
         {
             pEntity->SetScanCode(CWorld::GetCurrentScanCode());
-            if (!pEntity->m_nFlags.bImBeingRendered && !pEntity->m_nFlags.bStreamingDontDelete &&
+            // the PS2 tests bStreamingDontDelete first (2c6e50)
+            if (!pEntity->m_nFlags.bStreamingDontDelete && !pEntity->m_nFlags.bImBeingRendered &&
                 pEntity->m_pRwObject && (!pEntity->IsVisible() || pEntity->m_nFlags.bOffscreen))
             {
                 int32 index = pEntity->GetModelIndex();

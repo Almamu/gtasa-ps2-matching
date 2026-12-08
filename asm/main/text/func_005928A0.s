@@ -12,7 +12,7 @@ nonmatching func_005928A0, 0x198
 glabel func_005928A0
     /* 492A20 005928A0 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 492A24 005928A4 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 492A28 005928A8 60C20A0C */  jal        func_002B0980
+    /* 492A28 005928A8 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 492A2C 005928AC 0000B07F */   sq        $s0, 0x0($sp)
     /* 492A30 005928B0 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 492A34 005928B4 FF000524 */  addiu      $a1, $zero, 0xFF

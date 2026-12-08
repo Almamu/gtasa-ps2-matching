@@ -135,9 +135,9 @@ glabel func_0018A680
     /* 8A9C4 0018A844 02000446 */  mul.s      $f0, $f0, $f4
     /* 8A9C8 0018A848 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 8A9CC 0018A84C 00001244 */  mfc1       $s2, $f0
-    /* 8A9D0 0018A850 A44A140C */  jal        func_00512A90
+    /* 8A9D0 0018A850 A44A140C */  jal        ImmediateModeRenderStatesStore__12CPostEffectsFv
     /* 8A9D4 0018A854 00000000 */   nop
-    /* 8A9D8 0018A858 E04A140C */  jal        func_00512B80
+    /* 8A9D8 0018A858 E04A140C */  jal        ImmediateModeRenderStatesSet__12CPostEffectsFv
     /* 8A9DC 0018A85C 00000000 */   nop
     /* 8A9E0 0018A860 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 8A9E4 0018A864 9C9D8493 */  lbu        $a0, %gp_rel(D_00664F8C)($gp)
@@ -151,7 +151,7 @@ glabel func_0018A680
     /* 8AA04 0018A884 2D400000 */  daddu      $t0, $zero, $zero
     /* 8AA08 0018A888 504B140C */  jal        func_00512D40
     /* 8AA0C 0018A88C 46630046 */   mov.s     $f13, $f12
-    /* 8AA10 0018A890 144B140C */  jal        func_00512C50
+    /* 8AA10 0018A890 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv
     /* 8AA14 0018A894 00000000 */   nop
     /* 8AA18 0018A898 EC0280C7 */  lwc1       $f0, %gp_rel(D_0066B4DC)($gp)
     /* 8AA1C 0018A89C 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -162,9 +162,9 @@ glabel func_0018A680
     /* 8AA30 0018A8B0 00000000 */   nop
     /* 8AA34 0018A8B4 00000000 */  nop
   .L0018A8B8:
-    /* 8AA38 0018A8B8 A44A140C */  jal        func_00512A90
+    /* 8AA38 0018A8B8 A44A140C */  jal        ImmediateModeRenderStatesStore__12CPostEffectsFv
     /* 8AA3C 0018A8BC 00000000 */   nop
-    /* 8AA40 0018A8C0 E04A140C */  jal        func_00512B80
+    /* 8AA40 0018A8C0 E04A140C */  jal        ImmediateModeRenderStatesSet__12CPostEffectsFv
     /* 8AA44 0018A8C4 00000000 */   nop
     /* 8AA48 0018A8C8 8200123C */  lui        $s2, %hi(D_008250D0)
     /* 8AA4C 0018A8CC 06000424 */  addiu      $a0, $zero, 0x6
@@ -290,7 +290,7 @@ glabel func_0018A680
   .L0018AAA0:
     /* 8AC20 0018AAA0 A4130F0C */  jal        func_003C4E90
     /* 8AC24 0018AAA4 00000000 */   nop
-    /* 8AC28 0018AAA8 144B140C */  jal        func_00512C50
+    /* 8AC28 0018AAA8 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv
     /* 8AC2C 0018AAAC 00000000 */   nop
   .L0018AAB0:
     /* 8AC30 0018AAB0 B000BFDF */  ld         $ra, 0xB0($sp)

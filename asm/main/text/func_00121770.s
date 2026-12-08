@@ -282,7 +282,7 @@ glabel TestLineOfSight__10CCollisionFRC8CColLineRC7CMatrixR9CColModelbb
     /* 21CE4 00121B64 2A100202 */  slt        $v0, $s0, $v0
     /* 21CE8 00121B68 CFFF4014 */  bnez       $v0, .L00121AA8
     /* 21CEC 00121B6C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 21CF0 00121B70 CC7B040C */  jal        func_0011EF30
+    /* 21CF0 00121B70 CC7B040C */  jal        CalculateTrianglePlanes__10CCollisionFP14CCollisionData
     /* 21CF4 00121B74 00000000 */   nop
     /* 21CF8 00121B78 04002386 */  lh         $v1, 0x4($s1)
     /* 21CFC 00121B7C 44006010 */  beqz       $v1, .L00121C90

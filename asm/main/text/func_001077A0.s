@@ -40,31 +40,31 @@ glabel UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 7984 00107804 00000000 */   nop
     /* 7988 00107808 3028040C */  jal        func_0010A0C0
     /* 798C 0010780C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 7990 00107810 6800043C */  lui        $a0, %hi(D_00679530)
+    /* 7990 00107810 6800043C */  lui        $a0, %hi(ms_animCache__12CAnimManager)
     /* 7994 00107814 2D280002 */  daddu      $a1, $s0, $zero
     /* 7998 00107818 2828040C */  jal        func_0010A0A0
-    /* 799C 0010781C 30958424 */   addiu     $a0, $a0, %lo(D_00679530)
+    /* 799C 0010781C 30958424 */   addiu     $a0, $a0, %lo(ms_animCache__12CAnimManager)
     /* 79A0 00107820 31000010 */  b          .L001078E8
     /* 79A4 00107824 00000000 */   nop
   .L00107828:
     /* 79A8 00107828 9C05040C */  jal        func_00101670
     /* 79AC 0010782C 04000424 */   addiu     $a0, $zero, 0x4
-    /* 79B0 00107830 6800043C */  lui        $a0, %hi(D_00679530)
+    /* 79B0 00107830 6800043C */  lui        $a0, %hi(ms_animCache__12CAnimManager)
     /* 79B4 00107834 2C00A527 */  addiu      $a1, $sp, 0x2C
     /* 79B8 00107838 3828040C */  jal        func_0010A0E0
-    /* 79BC 0010783C 30958424 */   addiu     $a0, $a0, %lo(D_00679530)
+    /* 79BC 0010783C 30958424 */   addiu     $a0, $a0, %lo(ms_animCache__12CAnimManager)
     /* 79C0 00107840 0F004014 */  bnez       $v0, .L00107880
     /* 79C4 00107844 6800013C */   lui       $at, %hi(D_00679540)
     /* 79C8 00107848 4095308C */  lw         $s0, %lo(D_00679540)($at)
     /* 79CC 0010784C B032040C */  jal        func_0010CAC0
     /* 79D0 00107850 0000048E */   lw        $a0, 0x0($s0)
-    /* 79D4 00107854 6800043C */  lui        $a0, %hi(D_00679530)
+    /* 79D4 00107854 6800043C */  lui        $a0, %hi(ms_animCache__12CAnimManager)
     /* 79D8 00107858 2D280002 */  daddu      $a1, $s0, $zero
-    /* 79DC 0010785C 5028040C */  jal        func_0010A140
-    /* 79E0 00107860 30958424 */   addiu     $a0, $a0, %lo(D_00679530)
+    /* 79DC 0010785C 5028040C */  jal        Remove__33CLinkList_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_
+    /* 79E0 00107860 30958424 */   addiu     $a0, $a0, %lo(ms_animCache__12CAnimManager)
     /* 79E4 00107864 0000028E */  lw         $v0, 0x0($s0)
-    /* 79E8 00107868 6800043C */  lui        $a0, %hi(D_00679530)
-    /* 79EC 0010786C 30958424 */  addiu      $a0, $a0, %lo(D_00679530)
+    /* 79E8 00107868 6800043C */  lui        $a0, %hi(ms_animCache__12CAnimManager)
+    /* 79EC 0010786C 30958424 */  addiu      $a0, $a0, %lo(ms_animCache__12CAnimManager)
     /* 79F0 00107870 2C00A527 */  addiu      $a1, $sp, 0x2C
     /* 79F4 00107874 3828040C */  jal        func_0010A0E0
     /* 79F8 00107878 140040AC */   sw        $zero, 0x14($v0)
@@ -88,10 +88,10 @@ glabel UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 7A3C 001078BC 00000000 */   nop
     /* 7A40 001078C0 B032040C */  jal        func_0010CAC0
     /* 7A44 001078C4 00000000 */   nop
-    /* 7A48 001078C8 6800043C */  lui        $a0, %hi(D_00679530)
+    /* 7A48 001078C8 6800043C */  lui        $a0, %hi(ms_animCache__12CAnimManager)
     /* 7A4C 001078CC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 7A50 001078D0 5028040C */  jal        func_0010A140
-    /* 7A54 001078D4 30958424 */   addiu     $a0, $a0, %lo(D_00679530)
+    /* 7A50 001078D0 5028040C */  jal        Remove__33CLinkList_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_
+    /* 7A54 001078D4 30958424 */   addiu     $a0, $a0, %lo(ms_animCache__12CAnimManager)
     /* 7A58 001078D8 0000028E */  lw         $v0, 0x0($s0)
     /* 7A5C 001078DC 140040AC */  sw         $zero, 0x14($v0)
   .L001078E0:

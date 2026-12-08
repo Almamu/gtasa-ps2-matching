@@ -287,18 +287,18 @@ glabel func_00317150
     /* 2176F4 00317574 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 2176F8 00317578 09004010 */  beqz       $v0, .L003175A0
     /* 2176FC 0031757C 00000000 */   nop
-    /* 217700 00317580 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 217700 00317580 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 217704 00317584 FFFF0532 */  andi       $a1, $s0, 0xFFFF
-    /* 217708 00317588 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 217708 00317588 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 21770C 0031758C 2D300000 */  daddu      $a2, $zero, $zero
     /* 217710 00317590 444C0A0C */  jal        AddClock__14COnscreenTimerFUiPcb
     /* 217714 00317594 01000724 */   addiu     $a3, $zero, 0x1
     /* 217718 00317598 07000010 */  b          .L003175B8
     /* 21771C 0031759C 00000000 */   nop
   .L003175A0:
-    /* 217720 003175A0 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 217720 003175A0 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 217724 003175A4 FFFF0532 */  andi       $a1, $s0, 0xFFFF
-    /* 217728 003175A8 10C78424 */  addiu      $a0, $a0, %lo(D_007BC710)
+    /* 217728 003175A8 10C78424 */  addiu      $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 21772C 003175AC 2D300000 */  daddu      $a2, $zero, $zero
     /* 217730 003175B0 444C0A0C */  jal        AddClock__14COnscreenTimerFUiPcb
     /* 217734 003175B4 2D380000 */   daddu     $a3, $zero, $zero
@@ -308,19 +308,19 @@ glabel func_00317150
   .L003175C0:
     /* 217740 003175C0 94E0070C */  jal        func_001F8250
     /* 217744 003175C4 00000000 */   nop
-    /* 217748 003175C8 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 217748 003175C8 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 21774C 003175CC FFFF4530 */  andi       $a1, $v0, 0xFFFF
     /* 217750 003175D0 8C4C0A0C */  jal        ClearClock__14COnscreenTimerFUi
-    /* 217754 003175D4 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
+    /* 217754 003175D4 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 217758 003175D8 FD040010 */  b          .L003189D0
     /* 21775C 003175DC 2D100000 */   daddu     $v0, $zero, $zero
   .L003175E0:
     /* 217760 003175E0 94E0070C */  jal        func_001F8250
     /* 217764 003175E4 00000000 */   nop
-    /* 217768 003175E8 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 217768 003175E8 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 21776C 003175EC FFFF4530 */  andi       $a1, $v0, 0xFFFF
     /* 217770 003175F0 984C0A0C */  jal        ClearCounter__14COnscreenTimerFUi
-    /* 217774 003175F4 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
+    /* 217774 003175F4 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 217778 003175F8 F5040010 */  b          .L003189D0
     /* 21777C 003175FC 2D100000 */   daddu     $v0, $zero, $zero
   .L00317600:

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Accident.h"
 #include "../Peds/Ped.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84ea60-84eb00, #383)
@@ -11,6 +12,8 @@ bool CAccident::IsFree() const
     return m_pInjuredPed && !m_bBeingDealtWith && !m_bHealed && !m_pInjuredPed->m_nPhysicalFlags.bIsInWater;
 }
 
+// called, not inlined, by GetAccidentManager (3040c0)
+#pragma auto_inline off
 CAccidentManager::CAccidentManager()
 {
     for (int i = 0; i < MAX_NUM_ACCIDENTS; i++)
@@ -20,6 +23,7 @@ CAccidentManager::CAccidentManager()
         m_accidents[i].m_bHealed = false;
     }
 }
+#pragma auto_inline on
 
 CAccidentManager::~CAccidentManager()
 {

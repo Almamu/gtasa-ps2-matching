@@ -13,11 +13,11 @@ glabel func_00489250
     /* 3893D0 00489250 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3893D4 00489254 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3893D8 00489258 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 3893DC 0048925C FCEC090C */  jal        GetAmbientRed_BeforeBrightness__10CTimeCycleFv
+    /* 3893DC 0048925C FCEC090C */  jal        GetAmbientRed__10CTimeCycleFv
     /* 3893E0 00489260 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 3893E4 00489264 04ED090C */  jal        GetAmbientGreen_BeforeBrightness__10CTimeCycleFv
+    /* 3893E4 00489264 04ED090C */  jal        GetAmbientGreen__10CTimeCycleFv
     /* 3893E8 00489268 46050046 */   mov.s     $f21, $f0
-    /* 3893EC 0048926C 0CED090C */  jal        GetAmbientBlue_BeforeBrightness__10CTimeCycleFv
+    /* 3893EC 0048926C 0CED090C */  jal        GetAmbientBlue__10CTimeCycleFv
     /* 3893F0 00489270 06050046 */   mov.s     $f20, $f0
     /* 3893F4 00489274 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 3893F8 00489278 7F43043C */  lui        $a0, (0x437F0000 >> 16)

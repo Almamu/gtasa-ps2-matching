@@ -16,14 +16,14 @@ glabel func_0050DD40
     /* 40DECC 0050DD4C 3000B27F */  sq         $s2, 0x30($sp)
     /* 40DED0 0050DD50 2000B17F */  sq         $s1, 0x20($sp)
     /* 40DED4 0050DD54 1000B07F */  sq         $s0, 0x10($sp)
-    /* 40DED8 0050DD58 E015838F */  lw         $v1, %gp_rel(D_0066C7D0)($gp)
+    /* 40DED8 0050DD58 E015838F */  lw         $v1, %gp_rel(mp_poolStuntJumps__17CStuntJumpManager)($gp)
     /* 40DEDC 0050DD5C 65016010 */  beqz       $v1, .L0050E2F4
     /* 40DEE0 0050DD60 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 40DEE4 0050DD64 4C90090C */  jal        FindPlayerPed__Fi
     /* 40DEE8 0050DD68 00000000 */   nop
     /* 40DEEC 0050DD6C 84098793 */  lbu        $a3, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 40DEF0 0050DD70 7100043C */  lui        $a0, %hi(Players__6CWorld)
-    /* 40DEF4 0050DD74 F415858F */  lw         $a1, %gp_rel(D_0066C7E4)($gp)
+    /* 40DEF4 0050DD74 F415858F */  lw         $a1, %gp_rel(m_jumpState__17CStuntJumpManager)($gp)
     /* 40DEF8 0050DD78 D0968424 */  addiu      $a0, $a0, %lo(Players__6CWorld)
     /* 40DEFC 0050DD7C CC05528C */  lw         $s2, 0x5CC($v0)
     /* 40DF00 0050DD80 02000324 */  addiu      $v1, $zero, 0x2
@@ -95,7 +95,7 @@ glabel func_0050DD40
     /* 40E004 0050DE84 3A000010 */  b          .L0050DF70
     /* 40E008 0050DE88 0001032A */   slti      $v1, $s0, 0x100
   .L0050DE8C:
-    /* 40E00C 0050DE8C E015848F */  lw         $a0, %gp_rel(D_0066C7D0)($gp)
+    /* 40E00C 0050DE8C E015848F */  lw         $a0, %gp_rel(mp_poolStuntJumps__17CStuntJumpManager)($gp)
     /* 40E010 0050DE90 0400838C */  lw         $v1, 0x4($a0)
     /* 40E014 0050DE94 21187000 */  addu       $v1, $v1, $s0
     /* 40E018 0050DE98 00006390 */  lbu        $v1, 0x0($v1)
@@ -122,12 +122,12 @@ glabel func_0050DD40
     /* 40E060 0050DEE0 2D202002 */   daddu     $a0, $s1, $zero
     /* 40E064 0050DEE4 20004010 */  beqz       $v0, .L0050DF68
     /* 40E068 0050DEE8 00000000 */   nop
-    /* 40E06C 0050DEEC E41591AF */  sw         $s1, %gp_rel(D_0066C7D4)($gp)
+    /* 40E06C 0050DEEC E41591AF */  sw         $s1, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
     /* 40E070 0050DEF0 01000424 */  addiu      $a0, $zero, 0x1
-    /* 40E074 0050DEF4 E415838F */  lw         $v1, %gp_rel(D_0066C7D4)($gp)
-    /* 40E078 0050DEF8 F41584AF */  sw         $a0, %gp_rel(D_0066C7E4)($gp)
-    /* 40E07C 0050DEFC F01580AF */  sw         $zero, %gp_rel(D_0066C7E0)($gp)
-    /* 40E080 0050DF00 EC1580A3 */  sb         $zero, %gp_rel(D_0066C7DC)($gp)
+    /* 40E074 0050DEF4 E415838F */  lw         $v1, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
+    /* 40E078 0050DEF8 F41584AF */  sw         $a0, %gp_rel(m_jumpState__17CStuntJumpManager)($gp)
+    /* 40E07C 0050DEFC F01580AF */  sw         $zero, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
+    /* 40E080 0050DF00 EC1580A3 */  sb         $zero, %gp_rel(m_bHitReward__17CStuntJumpManager)($gp)
     /* 40E084 0050DF04 41006290 */  lbu        $v0, 0x41($v1)
     /* 40E088 0050DF08 05004014 */  bnez       $v0, .L0050DF20
     /* 40E08C 0050DF0C 803F023C */   lui       $v0, (0x3F800000 >> 16)
@@ -137,7 +137,7 @@ glabel func_0050DD40
     /* 40E09C 0050DF1C 90000424 */   addiu     $a0, $zero, 0x90
   .L0050DF20:
     /* 40E0A0 0050DF20 588680C7 */  lwc1       $f0, %gp_rel(D_00663848)($gp)
-    /* 40E0A4 0050DF24 E415828F */  lw         $v0, %gp_rel(D_0066C7D4)($gp)
+    /* 40E0A4 0050DF24 E415828F */  lw         $v0, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
     /* 40E0A8 0050DF28 7000043C */  lui        $a0, %hi(TheCamera)
     /* 40E0AC 0050DF2C 6000A627 */  addiu      $a2, $sp, 0x60
     /* 40E0B0 0050DF30 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
@@ -163,16 +163,16 @@ glabel func_0050DD40
     /* 40E0F8 0050DF78 DE000010 */  b          .L0050E2F4
     /* 40E0FC 0050DF7C 00000000 */   nop
   .L0050DF80:
-    /* 40E100 0050DF80 E415838F */  lw         $v1, %gp_rel(D_0066C7D4)($gp)
+    /* 40E100 0050DF80 E415838F */  lw         $v1, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
     /* 40E104 0050DF84 03006014 */  bnez       $v1, .L0050DF94
     /* 40E108 0050DF88 00000000 */   nop
     /* 40E10C 0050DF8C D9000010 */  b          .L0050E2F4
-    /* 40E110 0050DF90 F41580AF */   sw        $zero, %gp_rel(D_0066C7E4)($gp)
+    /* 40E110 0050DF90 F41580AF */   sw        $zero, %gp_rel(m_jumpState__17CStuntJumpManager)($gp)
   .L0050DF94:
     /* 40E114 0050DF94 B9004392 */  lbu        $v1, 0xB9($s2)
     /* 40E118 0050DF98 05006010 */  beqz       $v1, .L0050DFB0
     /* 40E11C 0050DF9C 2D800000 */   daddu     $s0, $zero, $zero
-    /* 40E120 0050DFA0 F015838F */  lw         $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E120 0050DFA0 F015838F */  lw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
     /* 40E124 0050DFA4 64006128 */  slti       $at, $v1, 0x64
     /* 40E128 0050DFA8 27002010 */  beqz       $at, .L0050E048
     /* 40E12C 0050DFAC 00000000 */   nop
@@ -214,27 +214,27 @@ glabel func_0050DD40
     /* 40E1A4 0050E024 04004526 */   addiu     $a1, $s2, 0x4
     /* 40E1A8 0050E028 30004524 */  addiu      $a1, $v0, 0x30
   .L0050E02C:
-    /* 40E1AC 0050E02C E415828F */  lw         $v0, %gp_rel(D_0066C7D4)($gp)
+    /* 40E1AC 0050E02C E415828F */  lw         $v0, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
     /* 40E1B0 0050E030 0C37140C */  jal        func_0050DC30
     /* 40E1B4 0050E034 18004424 */   addiu     $a0, $v0, 0x18
     /* 40E1B8 0050E038 04004010 */  beqz       $v0, .L0050E04C
     /* 40E1BC 0050E03C 01000324 */   addiu     $v1, $zero, 0x1
     /* 40E1C0 0050E040 02000010 */  b          .L0050E04C
-    /* 40E1C4 0050E044 EC1583A3 */   sb        $v1, %gp_rel(D_0066C7DC)($gp)
+    /* 40E1C4 0050E044 EC1583A3 */   sb        $v1, %gp_rel(m_bHitReward__17CStuntJumpManager)($gp)
   .L0050E048:
     /* 40E1C8 0050E048 FF009030 */  andi       $s0, $a0, 0xFF
   .L0050E04C:
     /* 40E1CC 0050E04C 03000012 */  beqz       $s0, .L0050E05C
     /* 40E1D0 0050E050 02000324 */   addiu     $v1, $zero, 0x2
-    /* 40E1D4 0050E054 F01580AF */  sw         $zero, %gp_rel(D_0066C7E0)($gp)
-    /* 40E1D8 0050E058 F41583AF */  sw         $v1, %gp_rel(D_0066C7E4)($gp)
+    /* 40E1D4 0050E054 F01580AF */  sw         $zero, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
+    /* 40E1D8 0050E058 F41583AF */  sw         $v1, %gp_rel(m_jumpState__17CStuntJumpManager)($gp)
   .L0050E05C:
     /* 40E1DC 0050E05C 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 40E1E0 0050E060 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 40E1E4 0050E064 00188344 */  mtc1       $v1, $f3
     /* 40E1E8 0050E068 7A44043C */  lui        $a0, (0x447A0000 >> 16)
     /* 40E1EC 0050E06C 00088444 */  mtc1       $a0, $f1
-    /* 40E1F0 0050E070 F015858F */  lw         $a1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E1F0 0050E070 F015858F */  lw         $a1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
     /* 40E1F4 0050E074 004F033C */  lui        $v1, (0x4F000000 >> 16)
     /* 40E1F8 0050E078 00008344 */  mtc1       $v1, $f0
     /* 40E1FC 0050E07C 83100346 */  div.s      $f2, $f2, $f3
@@ -246,7 +246,7 @@ glabel func_0050DD40
     /* 40E214 0050E094 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 40E218 0050E098 00080444 */  mfc1       $a0, $f1
     /* 40E21C 0050E09C 08000010 */  b          .L0050E0C0
-    /* 40E220 0050E0A0 F015838F */   lw        $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E220 0050E0A0 F015838F */   lw        $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
   .L0050E0A4:
     /* 40E224 0050E0A4 41080046 */  sub.s      $f1, $f1, $f0
     /* 40E228 0050E0A8 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -254,11 +254,11 @@ glabel func_0050DD40
     /* 40E230 0050E0B0 00080444 */  mfc1       $a0, $f1
     /* 40E234 0050E0B4 00000000 */  nop
     /* 40E238 0050E0B8 25208300 */  or         $a0, $a0, $v1
-    /* 40E23C 0050E0BC F015838F */  lw         $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E23C 0050E0BC F015838F */  lw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
   .L0050E0C0:
     /* 40E240 0050E0C0 21186400 */  addu       $v1, $v1, $a0
-    /* 40E244 0050E0C4 F01583AF */  sw         $v1, %gp_rel(D_0066C7E0)($gp)
-    /* 40E248 0050E0C8 F015838F */  lw         $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E244 0050E0C4 F01583AF */  sw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
+    /* 40E248 0050E0C8 F015838F */  lw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
     /* 40E24C 0050E0CC E9036128 */  slti       $at, $v1, 0x3E9
     /* 40E250 0050E0D0 88002014 */  bnez       $at, .L0050E2F4
     /* 40E254 0050E0D4 E903A128 */   slti      $at, $a1, 0x3E9
@@ -270,7 +270,7 @@ glabel func_0050DD40
     /* 40E26C 0050E0EC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 40E270 0050E0F0 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 40E274 0050E0F4 2D280000 */   daddu     $a1, $zero, $zero
-    /* 40E278 0050E0F8 E4CF050C */  jal        func_00173F90
+    /* 40E278 0050E0F8 E4CF050C */  jal        PickRandomPassenger__8CVehicleFv
     /* 40E27C 0050E0FC 2D204000 */   daddu     $a0, $v0, $zero
     /* 40E280 0050E100 2D204000 */  daddu      $a0, $v0, $zero
     /* 40E284 0050E104 7B008010 */  beqz       $a0, .L0050E2F4
@@ -302,7 +302,7 @@ glabel func_0050DD40
     /* 40E2E8 0050E168 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 40E2EC 0050E16C 00080444 */  mfc1       $a0, $f1
     /* 40E2F0 0050E170 08000010 */  b          .L0050E194
-    /* 40E2F4 0050E174 F015838F */   lw        $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E2F4 0050E174 F015838F */   lw        $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
   .L0050E178:
     /* 40E2F8 0050E178 41080046 */  sub.s      $f1, $f1, $f0
     /* 40E2FC 0050E17C 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -310,11 +310,11 @@ glabel func_0050DD40
     /* 40E304 0050E184 00080444 */  mfc1       $a0, $f1
     /* 40E308 0050E188 00000000 */  nop
     /* 40E30C 0050E18C 25208300 */  or         $a0, $a0, $v1
-    /* 40E310 0050E190 F015838F */  lw         $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E310 0050E190 F015838F */  lw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
   .L0050E194:
     /* 40E314 0050E194 21186400 */  addu       $v1, $v1, $a0
-    /* 40E318 0050E198 F01583AF */  sw         $v1, %gp_rel(D_0066C7E0)($gp)
-    /* 40E31C 0050E19C F015838F */  lw         $v1, %gp_rel(D_0066C7E0)($gp)
+    /* 40E318 0050E198 F01583AF */  sw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
+    /* 40E31C 0050E19C F015838F */  lw         $v1, %gp_rel(m_iTimer__17CStuntJumpManager)($gp)
     /* 40E320 0050E1A0 2C016328 */  slti       $v1, $v1, 0x12C
     /* 40E324 0050E1A4 53006014 */  bnez       $v1, .L0050E2F4
     /* 40E328 0050E1A8 00000000 */   nop
@@ -323,10 +323,10 @@ glabel func_0050DD40
     /* 40E334 0050E1B4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 40E338 0050E1B8 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 40E33C 0050E1BC 380982AF */   sw        $v0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
-    /* 40E340 0050E1C0 EC158393 */  lbu        $v1, %gp_rel(D_0066C7DC)($gp)
+    /* 40E340 0050E1C0 EC158393 */  lbu        $v1, %gp_rel(m_bHitReward__17CStuntJumpManager)($gp)
     /* 40E344 0050E1C4 49006010 */  beqz       $v1, .L0050E2EC
     /* 40E348 0050E1C8 00000000 */   nop
-    /* 40E34C 0050E1CC E415848F */  lw         $a0, %gp_rel(D_0066C7D4)($gp)
+    /* 40E34C 0050E1CC E415848F */  lw         $a0, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
     /* 40E350 0050E1D0 40008390 */  lbu        $v1, 0x40($a0)
     /* 40E354 0050E1D4 45006014 */  bnez       $v1, .L0050E2EC
     /* 40E358 0050E1D8 00000000 */   nop
@@ -335,18 +335,18 @@ glabel func_0050DD40
     /* 40E364 0050E1E4 00608244 */  mtc1       $v0, $f12
     /* 40E368 0050E1E8 400083A0 */  sb         $v1, 0x40($a0)
     /* 40E36C 0050E1EC 91000424 */  addiu      $a0, $zero, 0x91
-    /* 40E370 0050E1F0 FC15828F */  lw         $v0, %gp_rel(D_0066C7EC)($gp)
+    /* 40E370 0050E1F0 FC15828F */  lw         $v0, %gp_rel(m_iNumCompleted__17CStuntJumpManager)($gp)
     /* 40E374 0050E1F4 01004224 */  addiu      $v0, $v0, 0x1
     /* 40E378 0050E1F8 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
-    /* 40E37C 0050E1FC FC1582AF */   sw        $v0, %gp_rel(D_0066C7EC)($gp)
-    /* 40E380 0050E200 FC15838F */  lw         $v1, %gp_rel(D_0066C7EC)($gp)
-    /* 40E384 0050E204 F815828F */  lw         $v0, %gp_rel(D_0066C7E8)($gp)
+    /* 40E37C 0050E1FC FC1582AF */   sw        $v0, %gp_rel(m_iNumCompleted__17CStuntJumpManager)($gp)
+    /* 40E380 0050E200 FC15838F */  lw         $v1, %gp_rel(m_iNumCompleted__17CStuntJumpManager)($gp)
+    /* 40E384 0050E204 F815828F */  lw         $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
     /* 40E388 0050E208 03006214 */  bne        $v1, $v0, .L0050E218
     /* 40E38C 0050E20C 10271024 */   addiu     $s0, $zero, 0x2710
     /* 40E390 0050E210 04000010 */  b          .L0050E224
     /* 40E394 0050E214 E400228E */   lw        $v0, 0xE4($s1)
   .L0050E218:
-    /* 40E398 0050E218 E415828F */  lw         $v0, %gp_rel(D_0066C7D4)($gp)
+    /* 40E398 0050E218 E415828F */  lw         $v0, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
     /* 40E39C 0050E21C 3C00508C */  lw         $s0, 0x3C($v0)
     /* 40E3A0 0050E220 E400228E */  lw         $v0, 0xE4($s1)
   .L0050E224:
@@ -373,8 +373,8 @@ glabel func_0050DD40
     /* 40E3F0 0050E270 D82F060C */  jal        AddBigMessageQ__9CMessagesFPcUiUs
     /* 40E3F4 0050E274 04000624 */   addiu     $a2, $zero, 0x4
   .L0050E278:
-    /* 40E3F8 0050E278 FC15838F */  lw         $v1, %gp_rel(D_0066C7EC)($gp)
-    /* 40E3FC 0050E27C F815828F */  lw         $v0, %gp_rel(D_0066C7E8)($gp)
+    /* 40E3F8 0050E278 FC15838F */  lw         $v1, %gp_rel(m_iNumCompleted__17CStuntJumpManager)($gp)
+    /* 40E3FC 0050E27C F815828F */  lw         $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
     /* 40E400 0050E280 0B006214 */  bne        $v1, $v0, .L0050E2B0
     /* 40E404 0050E284 00000000 */   nop
     /* 40E408 0050E288 6A00043C */  lui        $a0, %hi(TheText)
@@ -404,8 +404,8 @@ glabel func_0050DD40
     /* 40E464 0050E2E4 D833060C */  jal        func_0018CF60
     /* 40E468 0050E2E8 2D580001 */   daddu     $t3, $t0, $zero
   .L0050E2EC:
-    /* 40E46C 0050E2EC F41580AF */  sw         $zero, %gp_rel(D_0066C7E4)($gp)
-    /* 40E470 0050E2F0 E41580AF */  sw         $zero, %gp_rel(D_0066C7D4)($gp)
+    /* 40E46C 0050E2EC F41580AF */  sw         $zero, %gp_rel(m_jumpState__17CStuntJumpManager)($gp)
+    /* 40E470 0050E2F0 E41580AF */  sw         $zero, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
   .L0050E2F4:
     /* 40E474 0050E2F4 5000BFDF */  ld         $ra, 0x50($sp)
   .L0050E2F8:

@@ -758,7 +758,7 @@ glabel func_003F4E40
     /* 2F5A68 003F58E8 00000000 */  nop
     /* 2F5A6C 003F58EC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 2F5A70 003F58F0 00000744 */  mfc1       $a3, $f0
-    /* 2F5A74 003F58F4 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
+    /* 2F5A74 003F58F4 500E130C */  jal        __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
     /* 2F5A78 003F58F8 00000000 */   nop
   .L003F58FC:
     /* 2F5A7C 003F58FC 5F000010 */  b          .L003F5A7C
@@ -993,7 +993,7 @@ glabel func_003F4E40
     /* 2F5DBC 003F5C3C E8030224 */  addiu      $v0, $zero, 0x3E8
     /* 2F5DC0 003F5C40 2800868E */  lw         $a2, 0x28($s4)
     /* 2F5DC4 003F5C44 B804638C */  lw         $v1, 0x4B8($v1)
-    /* 2F5DC8 003F5C48 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
+    /* 2F5DC8 003F5C48 500E130C */  jal        __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
     /* 2F5DCC 003F5C4C 0A384300 */   movz      $a3, $v0, $v1
     /* 2F5DD0 003F5C50 2D204000 */  daddu      $a0, $v0, $zero
   .L003F5C54:

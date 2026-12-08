@@ -35,7 +35,7 @@ glabel func_003FA510
     /* 2FA6E8 003FA568 04004010 */  beqz       $v0, .L003FA57C
     /* 2FA6EC 003FA56C 2D284002 */   daddu     $a1, $s2, $zero
     /* 2FA6F0 003FA570 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2FA6F4 003FA574 6C0E130C */  jal        func_004C39B0
+    /* 2FA6F4 003FA574 6C0E130C */  jal        __ct__24CTaskComplexFallAndGetUpFii
     /* 2FA6F8 003FA578 2D300000 */   daddu     $a2, $zero, $zero
   .L003FA57C:
     /* 2FA6FC 003FA57C 240022AE */  sw         $v0, 0x24($s1)

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "zonecull.h"
 #include "../Core/Camera.h"
 #include "../Core/Timer.h"
@@ -125,6 +126,8 @@ CAttributeZone *CCullZones::FindZoneWithStairsAttributeForPlayer()
     return NULL;
 }
 
+// called, not inlined, by AddCullZone (307550)
+#pragma auto_inline off
 void CCullZones::AddTunnelAttributeZone(const CVector &posn, float ArgVec1X, float ArgVec1Y, float ArgMinZ,
                                         float ArgVec2X, float ArgVec2Y, float ArgMaxZ, UInt16 ArgFlags)
 {
@@ -140,6 +143,7 @@ void CCullZones::AddTunnelAttributeZone(const CVector &posn, float ArgVec1X, flo
 
     NumTunnelAttributeZones++;
 }
+#pragma auto_inline on
 
 void CCullZones::AddMirrorAttributeZone(const CVector &posn, float ArgVec1X, float ArgVec1Y, float ArgMinZ,
                                         float ArgVec2X, float ArgVec2Y, float ArgMaxZ, UInt16 ArgFlags,

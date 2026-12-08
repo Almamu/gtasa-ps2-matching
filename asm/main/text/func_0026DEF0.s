@@ -290,7 +290,7 @@ glabel func_0026DEF0
     /* 16E488 0026E308 2D204002 */  daddu      $a0, $s2, $zero
     /* 16E48C 0026E30C C000A527 */  addiu      $a1, $sp, 0xC0
     /* 16E490 0026E310 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 16E494 0026E314 DCC70A0C */  jal        func_002B1F70
+    /* 16E494 0026E314 DCC70A0C */  jal        SetVertices__9CSprite2dFiPfPfRC5CRGBA
     /* 16E498 0026E318 8C01A727 */   addiu     $a3, $sp, 0x18C
     /* 16E49C 0026E31C 27000010 */  b          .L0026E3BC
     /* 16E4A0 0026E320 0300412A */   slti      $at, $s2, 0x3
@@ -312,7 +312,7 @@ glabel func_0026DEF0
     /* 16E4DC 0026E35C 2D204002 */  daddu      $a0, $s2, $zero
     /* 16E4E0 0026E360 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 16E4E4 0026E364 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 16E4E8 0026E368 DCC70A0C */  jal        func_002B1F70
+    /* 16E4E8 0026E368 DCC70A0C */  jal        SetVertices__9CSprite2dFiPfPfRC5CRGBA
     /* 16E4EC 0026E36C 8801A727 */   addiu     $a3, $sp, 0x188
     /* 16E4F0 0026E370 11000010 */  b          .L0026E3B8
     /* 16E4F4 0026E374 00000000 */   nop
@@ -331,7 +331,7 @@ glabel func_0026DEF0
     /* 16E524 0026E3A4 2D204002 */  daddu      $a0, $s2, $zero
     /* 16E528 0026E3A8 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 16E52C 0026E3AC 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 16E530 0026E3B0 DCC70A0C */  jal        func_002B1F70
+    /* 16E530 0026E3B0 DCC70A0C */  jal        SetVertices__9CSprite2dFiPfPfRC5CRGBA
     /* 16E534 0026E3B4 8401A727 */   addiu     $a3, $sp, 0x184
   .L0026E3B8:
     /* 16E538 0026E3B8 0300412A */  slti       $at, $s2, 0x3

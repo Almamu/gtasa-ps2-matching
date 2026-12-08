@@ -171,7 +171,7 @@ glabel func_00179D80
     /* 7A154 00179FD4 1E004010 */  beqz       $v0, .L0017A050
     /* 7A158 00179FD8 01000224 */   addiu     $v0, $zero, 0x1
     /* 7A15C 00179FDC 480A658E */  lw         $a1, 0xA48($s3)
-    /* 7A160 00179FE0 04EC050C */  jal        func_0017B010
+    /* 7A160 00179FE0 04EC050C */  jal        ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity
     /* 7A164 00179FE4 2D206002 */   daddu     $a0, $s3, $zero
     /* 7A168 00179FE8 440A638E */  lw         $v1, 0xA44($s3)
     /* 7A16C 00179FEC 14004010 */  beqz       $v0, .L0017A040
@@ -223,7 +223,7 @@ glabel func_00179D80
     /* 7A210 0017A090 440A70AE */  sw         $s0, 0xA44($s3)
   .L0017A094:
     /* 7A214 0017A094 480A658E */  lw         $a1, 0xA48($s3)
-    /* 7A218 0017A098 04EC050C */  jal        func_0017B010
+    /* 7A218 0017A098 04EC050C */  jal        ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity
     /* 7A21C 0017A09C 2D206002 */   daddu     $a0, $s3, $zero
     /* 7A220 0017A0A0 04004010 */  beqz       $v0, .L0017A0B4
     /* 7A224 0017A0A4 00000000 */   nop

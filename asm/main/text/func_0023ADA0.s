@@ -110,7 +110,7 @@ glabel func_0023ADA0
     /* 13B084 0023AF04 00000000 */   nop
     /* 13B088 0023AF08 36000392 */  lbu        $v1, 0x36($s0)
     /* 13B08C 0023AF0C 03006014 */  bnez       $v1, .L0023AF1C
-    /* 13B090 0023AF10 500A8427 */   addiu     $a0, $gp, %gp_rel(D_0066BC40)
+    /* 13B090 0023AF10 500A8427 */   addiu     $a0, $gp, %gp_rel(PlaceName__12CUserDisplay)
     /* 13B094 0023AF14 30530A0C */  jal        ProcessAfterFrontEndShutDown__10CPlaceNameFv
     /* 13B098 0023AF18 00000000 */   nop
   .L0023AF1C:

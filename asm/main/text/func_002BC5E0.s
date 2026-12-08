@@ -851,7 +851,7 @@ glabel func_002BC5E0
     /* 1BD330 002BD1B0 46000046 */  mov.s      $f1, $f0
     /* 1BD334 002BD1B4 00000000 */  nop
   .L002BD1B8:
-    /* 1BD338 002BD1B8 240F8293 */  lbu        $v0, %gp_rel(D_0066C114)($gp)
+    /* 1BD338 002BD1B8 240F8293 */  lbu        $v0, %gp_rel(bSnapShotActive__10CSpecialFX)($gp)
     /* 1BD33C 002BD1BC 12004014 */  bnez       $v0, .L002BD208
     /* 1BD340 002BD1C0 840C81E7 */   swc1      $f1, %gp_rel(D_0066BE74)($gp)
     /* 1BD344 002BD1C4 D240150C */  jal        rand
@@ -1643,7 +1643,7 @@ glabel func_002BC5E0
     /* 1BDE84 002BDD04 12004128 */   slti      $at, $v0, 0x12
     /* 1BDE88 002BDD08 03002010 */  beqz       $at, .L002BDD18
     /* 1BDE8C 002BDD0C 00000000 */   nop
-    /* 1BDE90 002BDD10 A8FD0A0C */  jal        func_002BF6A0
+    /* 1BDE90 002BDD10 A8FD0A0C */  jal        AddStreamAfterRain__8CWeatherFv
     /* 1BDE94 002BDD14 00000000 */   nop
   .L002BDD18:
     /* 1BDE98 002BDD18 ECFD0A0C */  jal        func_002BF7B0

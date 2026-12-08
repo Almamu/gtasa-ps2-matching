@@ -39,15 +39,15 @@ glabel func_00292090
     /* 192274 002920F4 00000000 */   nop
   .L002920F8:
     /* 192278 002920F8 28BB838F */  lw         $v1, %gp_rel(ms_clumpPluginOffset__18CVisibilityPlugins)($gp)
-    /* 19227C 002920FC 2900043C */  lui        $a0, %hi(func_00292010)
-    /* 192280 00292100 10208424 */  addiu      $a0, $a0, %lo(func_00292010)
+    /* 19227C 002920FC 2900043C */  lui        $a0, %hi(FrustumSphereCB__18CVisibilityPluginsFP7RpClump)
+    /* 192280 00292100 10208424 */  addiu      $a0, $a0, %lo(FrustumSphereCB__18CVisibilityPluginsFP7RpClump)
     /* 192284 00292104 21182302 */  addu       $v1, $s1, $v1
     /* 192288 00292108 07000010 */  b          .L00292128
     /* 19228C 0029210C 000064AC */   sw        $a0, 0x0($v1)
   .L00292110:
     /* 192290 00292110 28BB838F */  lw         $v1, %gp_rel(ms_clumpPluginOffset__18CVisibilityPlugins)($gp)
-    /* 192294 00292114 2900043C */  lui        $a0, %hi(func_00291F60)
-    /* 192298 00292118 601F8424 */  addiu      $a0, $a0, %lo(func_00291F60)
+    /* 192294 00292114 2900043C */  lui        $a0, %hi(VehicleVisibilityCB__18CVisibilityPluginsFP7RpClump)
+    /* 192298 00292118 601F8424 */  addiu      $a0, $a0, %lo(VehicleVisibilityCB__18CVisibilityPluginsFP7RpClump)
     /* 19229C 0029211C 21182302 */  addu       $v1, $s1, $v1
     /* 1922A0 00292120 000064AC */  sw         $a0, 0x0($v1)
     /* 1922A4 00292124 00000000 */  nop

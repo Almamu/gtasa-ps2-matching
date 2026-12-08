@@ -43,7 +43,7 @@ glabel __nw__FUi
     /* 18EC 0010176C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 18F0 00101770 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
     /* 18F4 00101774 0300023C */  lui        $v0, (0x3E800 >> 16)
-    /* 18F8 00101778 1C0D908F */  lw         $s0, %gp_rel(D_0066BF0C)($gp)
+    /* 18F8 00101778 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 18FC 0010177C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 1900 00101780 01003126 */  addiu      $s1, $s1, 0x1
     /* 1904 00101784 21106200 */  addu       $v0, $v1, $v0
@@ -65,7 +65,7 @@ glabel __nw__FUi
     /* 1940 001017C0 01000524 */   addiu     $a1, $zero, 0x1
     /* 1944 001017C4 00000000 */  nop
   .L001017C8:
-    /* 1948 001017C8 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
+    /* 1948 001017C8 1C0D828F */  lw         $v0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 194C 001017CC 10000216 */  bne        $s0, $v0, .L00101810
     /* 1950 001017D0 0D00212A */   slti      $at, $s1, 0xD
     /* 1954 001017D4 0E002014 */  bnez       $at, .L00101810

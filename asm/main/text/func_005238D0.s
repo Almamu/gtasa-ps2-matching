@@ -2105,9 +2105,9 @@ glabel func_005238D0
     /* 425850 005256D0 03004010 */  beqz       $v0, .L005256E0
     /* 425854 005256D4 01000224 */   addiu     $v0, $zero, 0x1
     /* 425858 005256D8 03000010 */  b          .L005256E8
-    /* 42585C 005256DC 88BD82A3 */   sb        $v0, %gp_rel(D_00666F78)($gp)
+    /* 42585C 005256DC 88BD82A3 */   sb        $v0, %gp_rel(bShowUpdateStats__6CStats)($gp)
   .L005256E0:
-    /* 425860 005256E0 88BD80A3 */  sb         $zero, %gp_rel(D_00666F78)($gp)
+    /* 425860 005256E0 88BD80A3 */  sb         $zero, %gp_rel(bShowUpdateStats__6CStats)($gp)
     /* 425864 005256E4 00000000 */  nop
   .L005256E8:
     /* 425868 005256E8 39000010 */  b          .L005257D0

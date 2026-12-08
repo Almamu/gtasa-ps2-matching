@@ -234,7 +234,7 @@ glabel func_0029D840
     /* 19DCFC 0029DB7C 4401A2E7 */  swc1       $f2, 0x144($sp)
     /* 19DD00 0029DB80 4001A0E7 */  swc1       $f0, 0x140($sp)
     /* 19DD04 0029DB84 2400048E */  lw         $a0, 0x24($s0)
-    /* 19DD08 0029DB88 F4560F0C */  jal        func_003D5BD0
+    /* 19DD08 0029DB88 F4560F0C */  jal        SetOffsetPos__10FxSystem_cFP5RwV3d
     /* 19DD0C 0029DB8C 4001A527 */   addiu     $a1, $sp, 0x140
   .L0029DB90:
     /* 19DD10 0029DB90 1000028E */  lw         $v0, 0x10($s0)

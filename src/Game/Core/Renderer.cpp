@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Renderer.h"
 #include "Camera.h"
 #include "Clock.h"

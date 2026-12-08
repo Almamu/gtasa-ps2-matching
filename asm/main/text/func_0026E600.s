@@ -185,7 +185,7 @@ glabel func_0026E600
     /* 16EA08 0026E888 2D382002 */  daddu      $a3, $s1, $zero
     /* 16EA0C 0026E88C 2D200002 */  daddu      $a0, $s0, $zero
     /* 16EA10 0026E890 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 16EA14 0026E894 DCC70A0C */  jal        func_002B1F70
+    /* 16EA14 0026E894 DCC70A0C */  jal        SetVertices__9CSprite2dFiPfPfRC5CRGBA
     /* 16EA18 0026E898 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 16EA1C 0026E89C 0300012A */  slti       $at, $s0, 0x3
     /* 16EA20 0026E8A0 16002014 */  bnez       $at, .L0026E8FC

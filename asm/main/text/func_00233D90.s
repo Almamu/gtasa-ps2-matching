@@ -20,13 +20,13 @@ glabel DrawFrontEnd__12CMenuManagerFv
     /* 133F2C 00233DAC 00608244 */  mtc1       $v0, $f12
     /* 133F30 00233DB0 E0A20A0C */  jal        func_002A8B80
     /* 133F34 00233DB4 00000000 */   nop
-    /* 133F38 00233DB8 60C20A0C */  jal        func_002B0980
+    /* 133F38 00233DB8 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 133F3C 00233DBC 00000000 */   nop
     /* 133F40 00233DC0 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 133F44 00233DC4 00000000 */   nop
     /* 133F48 00233DC8 7441040C */  jal        func_001105D0
     /* 133F4C 00233DCC 00000000 */   nop
-    /* 133F50 00233DD0 34F8080C */  jal        func_0023E0D0
+    /* 133F50 00233DD0 34F8080C */  jal        SetFrontEndRenderStates__12CMenuManagerFv
     /* 133F54 00233DD4 2D200002 */   daddu     $a0, $s0, $zero
     /* 133F58 00233DD8 6000028E */  lw         $v0, 0x60($s0)
     /* 133F5C 00233DDC 0D004014 */  bnez       $v0, .L00233E14

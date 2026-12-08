@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "specialfx.h"
 #include "PostEffects.h"
 #include "Sprite.h"
@@ -145,7 +146,7 @@ Int32 C3dMarkers::User3dMarkerSet(float x, float y, float z, Int32 colID)
 {
     Int32 n = User3dMarkerFindFirstFreeSlot();
     if (n == -1)
-        return -1;
+        return n;  // the PS2 returns n (2f23b0)
 
     ms_user3dMarkers[n].pos.x = x;
     ms_user3dMarkers[n].pos.y = y;
@@ -950,6 +951,7 @@ void CBulletTrace::Update()
     if (TimeOnTheGo >= LifeTime)
     {
         bIsUsed = false;
+        return;  // the PS2 branches to the return (2f4b9c)
     }
 }
 

@@ -301,7 +301,7 @@ glabel func_0019B990
     /* 9BF48 0019BDC8 2D280000 */   daddu     $a1, $zero, $zero
     /* 9BF4C 0019BDCC 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9BF50 0019BDD0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 9BF54 0019BDD4 1EE50D0C */  jal        func_00379478
+    /* 9BF54 0019BDD4 1EE50D0C */  jal        RpClumpRender
     /* 9BF58 0019BDD8 2C05048E */   lw        $a0, 0x52C($s0)
     /* 9BF5C 0019BDDC 58070382 */  lb         $v1, 0x758($s0)
     /* 9BF60 0019BDE0 C0100300 */  sll        $v0, $v1, 3
@@ -380,7 +380,7 @@ glabel func_0019B990
     /* 9C084 0019BF04 01000524 */   addiu     $a1, $zero, 0x1
     /* 9C088 0019BF08 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9C08C 0019BF0C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 9C090 0019BF10 1EE50D0C */  jal        func_00379478
+    /* 9C090 0019BF10 1EE50D0C */  jal        RpClumpRender
     /* 9C094 0019BF14 2C05048E */   lw        $a0, 0x52C($s0)
   .L0019BF18:
     /* 9C098 0019BF18 3C050286 */  lh         $v0, 0x53C($s0)
@@ -468,7 +468,7 @@ glabel func_0019B990
     /* 9C1D8 0019C058 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 9C1DC 0019C05C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9C1E0 0019C060 380020E6 */   swc1      $f0, 0x38($s1)
-    /* 9C1E4 0019C064 1EE50D0C */  jal        func_00379478
+    /* 9C1E4 0019C064 1EE50D0C */  jal        RpClumpRender
     /* 9C1E8 0019C068 3405048E */   lw        $a0, 0x534($s0)
     /* 9C1EC 0019C06C 00000000 */  nop
   .L0019C070:

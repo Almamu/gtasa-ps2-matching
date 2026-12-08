@@ -50,7 +50,7 @@ private:
 // order (Collision.cpp's, 4160f0-416230: the in-class ones, then CLink's, then CLinkList's), and in the classes
 // Init, Insert and Remove waited to the end of each unit, holding CCollision::Init and CStreaming::AddEntity with them
 template <typename T>
-inline void CLink<T>::Insert(CLink<T> *pLink)
+void CLink<T>::Insert(CLink<T> *pLink)
 {
     pLink->m_pNext = m_pNext;
     m_pNext->m_pPrev = pLink;
@@ -59,14 +59,16 @@ inline void CLink<T>::Insert(CLink<T> *pLink)
 }
 
 template <typename T>
-inline void CLink<T>::Remove()
+void CLink<T>::Remove()
 {
     m_pNext->m_pPrev = m_pPrev;
     m_pPrev->m_pNext = m_pNext;
 }
 
+// CLinkList's and CLink's functions aren't inline on the PS2: CVisibilityPlugins::InsertAtomicIntoSortedList (2921e0)
+// calls its unit's InsertSorted (292c00), and VisibilityPlugins.o and Collision.o have their own CLink Insert and Remove
 template <typename T>
-inline void CLinkList<T>::Init(int32 size)
+void CLinkList<T>::Init(int32 size)
 {
     m_pStore = new CLink<T>[size];
     m_firstLink.m_pNext = &m_lastLink;
@@ -78,7 +80,7 @@ inline void CLinkList<T>::Init(int32 size)
 }
 
 template <typename T>
-inline void CLinkList<T>::Shutdown()
+void CLinkList<T>::Shutdown()
 {
     delete[] m_pStore;
     m_pStore = NULL;
@@ -86,7 +88,7 @@ inline void CLinkList<T>::Shutdown()
 
 // its copies record the local pLink (LinkList.h:128) and no GetNext (CVisibilityPlugins::InitAlphaAtomicList)
 template <typename T>
-inline void CLinkList<T>::Clear()
+void CLinkList<T>::Clear()
 {
     CLink<T> *pLink = m_firstLink.m_pNext;
     while (pLink != &m_lastLink)
@@ -98,7 +100,7 @@ inline void CLinkList<T>::Clear()
 
 // its copies record the local pNewLink (LinkList.h:140) and no GetNext (CPed::Render)
 template <typename T>
-inline CLink<T> *CLinkList<T>::Insert(const T &item)
+CLink<T> *CLinkList<T>::Insert(const T &item)
 {
     CLink<T> *pNewLink = m_firstFreeLink.m_pNext;
     if (pNewLink != &m_lastFreeLink)
@@ -112,7 +114,7 @@ inline CLink<T> *CLinkList<T>::Insert(const T &item)
 }
 
 template <typename T>
-inline CLink<T> *CLinkList<T>::InsertSorted(const T &item)
+CLink<T> *CLinkList<T>::InsertSorted(const T &item)
 {
     CLink<T> *pLink;
     for (pLink = m_firstLink.m_pNext; pLink != &m_lastLink; pLink = pLink->m_pNext)
@@ -132,7 +134,7 @@ inline CLink<T> *CLinkList<T>::InsertSorted(const T &item)
 }
 
 template <typename T>
-inline void CLinkList<T>::Remove(CLink<T> *pLink)
+void CLinkList<T>::Remove(CLink<T> *pLink)
 {
     pLink->Remove();
     m_firstFreeLink.Insert(pLink);

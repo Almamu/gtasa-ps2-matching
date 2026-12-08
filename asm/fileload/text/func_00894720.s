@@ -197,7 +197,7 @@ glabel func_00894720
     /* 704C 008949CC 03000624 */   addiu     $a2, $zero, 0x3
     /* 7050 008949D0 09004014 */  bnez       $v0, .L008949F8
     /* 7054 008949D4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 7058 008949D8 4022040C */  jal        func_00108900
+    /* 7058 008949D8 4022040C */  jal        RegisterAnimBlock__12CAnimManagerFPCc
     /* 705C 008949DC 00000000 */   nop
     /* 7060 008949E0 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 7064 008949E4 01001164 */  daddiu     $s1, $zero, 0x1

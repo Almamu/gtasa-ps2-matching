@@ -17,9 +17,9 @@ glabel func_0026F870
     /* 16FA00 0026F880 0B000010 */  b          .L0026F8B0
     /* 16FA04 0026F884 2D800000 */   daddu     $s0, $zero, $zero
   .L0026F888:
-    /* 16FA08 0026F888 7000023C */  lui        $v0, %hi(D_00703CC0)
+    /* 16FA08 0026F888 7000023C */  lui        $v0, %hi(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16FA0C 0026F88C 80181000 */  sll        $v1, $s0, 2
-    /* 16FA10 0026F890 C03C4224 */  addiu      $v0, $v0, %lo(D_00703CC0)
+    /* 16FA10 0026F890 C03C4224 */  addiu      $v0, $v0, %lo(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16FA14 0026F894 21104300 */  addu       $v0, $v0, $v1
     /* 16FA18 0026F898 0000448C */  lw         $a0, 0x0($v0)
     /* 16FA1C 0026F89C 0000998C */  lw         $t9, 0x0($a0)
@@ -28,7 +28,7 @@ glabel func_0026F870
     /* 16FA28 0026F8A8 00000000 */   nop
     /* 16FA2C 0026F8AC 01001026 */  addiu      $s0, $s0, 0x1
   .L0026F8B0:
-    /* 16FA30 0026F8B0 B008828F */  lw         $v0, %gp_rel(D_0066BAA0)($gp)
+    /* 16FA30 0026F8B0 B008828F */  lw         $v0, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
     /* 16FA34 0026F8B4 2A100202 */  slt        $v0, $s0, $v0
     /* 16FA38 0026F8B8 F3FF4014 */  bnez       $v0, .L0026F888
     /* 16FA3C 0026F8BC 00000000 */   nop
@@ -74,8 +74,8 @@ glabel func_0026F870
     /* 16FACC 0026F94C 00000000 */  nop
   .L0026F950:
     /* 16FAD0 0026F950 0400038E */  lw         $v1, 0x4($s0)
-    /* 16FAD4 0026F954 2900023C */  lui        $v0, %hi(func_002923A0)
-    /* 16FAD8 0026F958 A0234224 */  addiu      $v0, $v0, %lo(func_002923A0)
+    /* 16FAD4 0026F954 2900023C */  lui        $v0, %hi(RenderEntity__18CVisibilityPluginsFPvf)
+    /* 16FAD8 0026F958 A0234224 */  addiu      $v0, $v0, %lo(RenderEntity__18CVisibilityPluginsFPvf)
     /* 16FADC 0026F95C 0E006214 */  bne        $v1, $v0, .L0026F998
     /* 16FAE0 0026F960 00000000 */   nop
     /* 16FAE4 0026F964 0000058E */  lw         $a1, 0x0($s0)
@@ -105,8 +105,8 @@ glabel func_0026F870
     /* 16FB3C 0026F9BC 00000000 */  nop
   .L0026F9C0:
     /* 16FB40 0026F9C0 0400038E */  lw         $v1, 0x4($s0)
-    /* 16FB44 0026F9C4 2900023C */  lui        $v0, %hi(func_002923A0)
-    /* 16FB48 0026F9C8 A0234224 */  addiu      $v0, $v0, %lo(func_002923A0)
+    /* 16FB44 0026F9C4 2900023C */  lui        $v0, %hi(RenderEntity__18CVisibilityPluginsFPvf)
+    /* 16FB48 0026F9C8 A0234224 */  addiu      $v0, $v0, %lo(RenderEntity__18CVisibilityPluginsFPvf)
     /* 16FB4C 0026F9CC 0E006214 */  bne        $v1, $v0, .L0026FA08
     /* 16FB50 0026F9D0 00000000 */   nop
     /* 16FB54 0026F9D4 0000058E */  lw         $a1, 0x0($s0)

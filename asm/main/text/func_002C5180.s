@@ -25,20 +25,20 @@ glabel func_002C5180
     /* 1C532C 002C51AC 00000000 */  nop
     /* 1C5330 002C51B0 F9FF6014 */  bnez       $v1, .L002C5198
     /* 1C5334 002C51B4 00000000 */   nop
-    /* 1C5338 002C51B8 0C0D848F */  lw         $a0, %gp_rel(D_0066BEFC)($gp)
+    /* 1C5338 002C51B8 0C0D848F */  lw         $a0, %gp_rel(ms_pEndLoadedList__10CStreaming)($gp)
     /* 1C533C 002C51BC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1C5340 002C51C0 02008584 */  lh         $a1, 0x2($a0)
     /* 1C5344 002C51C4 0300A314 */  bne        $a1, $v1, .L002C51D4
     /* 1C5348 002C51C8 2D880000 */   daddu     $s1, $zero, $zero
     /* 1C534C 002C51CC 07000010 */  b          .L002C51EC
-    /* 1C5350 002C51D0 080D838F */   lw        $v1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C5350 002C51D0 080D838F */   lw        $v1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
   .L002C51D4:
     /* 1C5354 002C51D4 F00C838F */  lw         $v1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C5358 002C51D8 40200500 */  sll        $a0, $a1, 1
     /* 1C535C 002C51DC 21208500 */  addu       $a0, $a0, $a1
     /* 1C5360 002C51E0 80200400 */  sll        $a0, $a0, 2
     /* 1C5364 002C51E4 21886400 */  addu       $s1, $v1, $a0
-    /* 1C5368 002C51E8 080D838F */  lw         $v1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C5368 002C51E8 080D838F */  lw         $v1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
   .L002C51EC:
     /* 1C536C 002C51EC 52002312 */  beq        $s1, $v1, .L002C5338
     /* 1C5370 002C51F0 00000000 */   nop
@@ -79,7 +79,7 @@ glabel func_002C5180
     /* 1C53F0 002C5270 2D200002 */   daddu     $a0, $s0, $zero
     /* 1C53F4 002C5274 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C53F8 002C5278 00000000 */   nop
-    /* 1C53FC 002C527C 0C0D848F */  lw         $a0, %gp_rel(D_0066BEFC)($gp)
+    /* 1C53FC 002C527C 0C0D848F */  lw         $a0, %gp_rel(ms_pEndLoadedList__10CStreaming)($gp)
     /* 1C5400 002C5280 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1C5404 002C5284 02008584 */  lh         $a1, 0x2($a0)
     /* 1C5408 002C5288 0300A314 */  bne        $a1, $v1, .L002C5298
@@ -112,7 +112,7 @@ glabel func_002C5180
     /* 1C5468 002C52E8 2D200002 */   daddu     $a0, $s0, $zero
     /* 1C546C 002C52EC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C5470 002C52F0 00000000 */   nop
-    /* 1C5474 002C52F4 0C0D848F */  lw         $a0, %gp_rel(D_0066BEFC)($gp)
+    /* 1C5474 002C52F4 0C0D848F */  lw         $a0, %gp_rel(ms_pEndLoadedList__10CStreaming)($gp)
     /* 1C5478 002C52F8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1C547C 002C52FC 02008584 */  lh         $a1, 0x2($a0)
     /* 1C5480 002C5300 0300A314 */  bne        $a1, $v1, .L002C5310
@@ -128,7 +128,7 @@ glabel func_002C5180
   .L002C5324:
     /* 1C54A4 002C5324 00000000 */  nop
   .L002C5328:
-    /* 1C54A8 002C5328 080D838F */  lw         $v1, %gp_rel(D_0066BEF8)($gp)
+    /* 1C54A8 002C5328 080D838F */  lw         $v1, %gp_rel(ms_pStartLoadedList__10CStreaming)($gp)
     /* 1C54AC 002C532C B2FF2316 */  bne        $s1, $v1, .L002C51F8
     /* 1C54B0 002C5330 00000000 */   nop
     /* 1C54B4 002C5334 00000000 */  nop

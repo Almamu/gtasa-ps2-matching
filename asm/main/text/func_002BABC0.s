@@ -34,7 +34,7 @@ glabel func_002BABC0
     /* 1BAD88 002BAC08 4800A627 */  addiu      $a2, $sp, 0x48
     /* 1BAD8C 002BAC0C 7C160200 */  dsll32     $v0, $v0, 25
     /* 1BAD90 002BAC10 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 1BAD94 002BAC14 78EB0A0C */  jal        func_002BADE0
+    /* 1BAD94 002BAC14 78EB0A0C */  jal        FindNextStationPositionInDirection__6CTrainFbfPfPi
     /* 1BAD98 002BAC18 2B200200 */   sltu      $a0, $zero, $v0
     /* 1BAD9C 002BAC1C 4800A48F */  lw         $a0, 0x48($sp)
     /* 1BADA0 002BAC20 7C00023C */  lui        $v0, %hi(aStationCoors__6CTrain)

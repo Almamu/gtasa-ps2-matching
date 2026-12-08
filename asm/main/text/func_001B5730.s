@@ -43,7 +43,7 @@ glabel TryToFreeUpTempObjects__7CObjectFi
     /* B591C 001B579C 03000324 */  addiu      $v1, $zero, 0x3
     /* B5920 001B57A0 11008314 */  bne        $a0, $v1, .L001B57E8
     /* B5924 001B57A4 2D208002 */   daddu     $a0, $s4, $zero
-    /* B5928 001B57A8 2CC5080C */  jal        func_002314B0
+    /* B5928 001B57A8 2CC5080C */  jal        IsVisible__7CEntityFv
     /* B592C 001B57AC 00000000 */   nop
     /* B5930 001B57B0 0D004014 */  bnez       $v0, .L001B57E8
     /* B5934 001B57B4 2D208002 */   daddu     $a0, $s4, $zero

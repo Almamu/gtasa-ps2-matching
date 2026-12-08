@@ -381,7 +381,7 @@ glabel Update__9CShotInfoFv
     /* 33860 001336E0 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 33864 001336E4 04006526 */  addiu      $a1, $s3, 0x4
     /* 33868 001336E8 00688244 */  mtc1       $v0, $f13
-    /* 3386C 001336EC 907A0A0C */  jal        func_0029EA40
+    /* 3386C 001336EC 907A0A0C */  jal        ExtinguishPointWithWater__12CFireManagerF7CVectorff
     /* 33870 001336F0 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 33874 001336F4 18004010 */  beqz       $v0, .L00133758
     /* 33878 001336F8 01000324 */   addiu     $v1, $zero, 0x1

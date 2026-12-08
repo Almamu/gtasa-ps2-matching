@@ -247,9 +247,9 @@ glabel func_004A1110
     /* 3A1608 004A1488 6467140C */  jal        IsVisionFXActive__12CPostEffectsFv
     /* 3A160C 004A148C 000056C4 */   lwc1      $f22, 0x0($v0)
     /* 3A1610 004A1490 0F004014 */  bnez       $v0, .L004A14D0
-    /* 3A1614 004A1494 6800013C */   lui       $at, %hi(D_00679590)
+    /* 3A1614 004A1494 6800013C */   lui       $at, %hi(AmbientLightColourForFrame)
     /* 3A1618 004A1498 7F43033C */  lui        $v1, (0x437F0000 >> 16)
-    /* 3A161C 004A149C 909522C4 */  lwc1       $f2, %lo(D_00679590)($at)
+    /* 3A161C 004A149C 909522C4 */  lwc1       $f2, %lo(AmbientLightColourForFrame)($at)
     /* 3A1620 004A14A0 00188344 */  mtc1       $v1, $f3
     /* 3A1624 004A14A4 6800013C */  lui        $at, %hi(D_00679594)
     /* 3A1628 004A14A8 949521C4 */  lwc1       $f1, %lo(D_00679594)($at)

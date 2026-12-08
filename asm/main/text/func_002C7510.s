@@ -29,7 +29,7 @@ glabel func_002C7510
     /* 1C76D0 002C7550 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C76D4 002C7554 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C76D8 002C7558 21185000 */  addu       $v1, $v0, $s0
-    /* 1C76DC 002C755C 1C0D83AF */  sw         $v1, %gp_rel(D_0066BF0C)($gp)
+    /* 1C76DC 002C755C 1C0D83AF */  sw         $v1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 1C76E0 002C7560 1000BFDF */  ld         $ra, 0x10($sp)
     /* 1C76E4 002C7564 0000B07B */  lq         $s0, 0x0($sp)
     /* 1C76E8 002C7568 0800E003 */  jr         $ra

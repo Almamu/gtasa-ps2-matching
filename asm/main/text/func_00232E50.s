@@ -40,8 +40,8 @@ glabel Flush__14CEntryInfoListFv
     /* 133030 00232EB0 0C0062AC */  sw         $v0, 0xC($v1)
     /* 133034 00232EB4 00000000 */  nop
   .L00232EB8:
-    /* 133038 00232EB8 B8CB080C */  jal        func_00232EE0
-    /* 13303C 00232EBC 2408848F */   lw        $a0, %gp_rel(D_0066BA14)($gp)
+    /* 133038 00232EB8 B8CB080C */  jal        Delete__40CPool_LT_14CEntryInfoNode_CM_14CEntryInfoNode_GT_FP14CEntryInfoNode
+    /* 13303C 00232EBC 2408848F */   lw        $a0, %gp_rel(ms_pEntryInfoNodePool__6CPools)($gp)
     /* 133040 00232EC0 EBFF0016 */  bnez       $s0, .L00232E70
     /* 133044 00232EC4 00000000 */   nop
   .L00232EC8:

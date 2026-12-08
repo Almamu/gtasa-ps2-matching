@@ -23,11 +23,11 @@ glabel func_00278270
     /* 178414 00278294 34E64224 */  addiu      $v0, $v0, %lo(D_006FE634)
   .L00278298:
     /* 178418 00278298 000042C4 */  lwc1       $f2, 0x0($v0)
-    /* 17841C 0027829C 7000053C */  lui        $a1, %hi(D_007068C0)
+    /* 17841C 0027829C 7000053C */  lui        $a1, %hi(m_CurrentColours__10CTimeCycle)
     /* 178420 002782A0 040041C4 */  lwc1       $f1, 0x4($v0)
     /* 178424 002782A4 1000A427 */  addiu      $a0, $sp, 0x10
     /* 178428 002782A8 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 17842C 002782AC C068A524 */  addiu      $a1, $a1, %lo(D_007068C0)
+    /* 17842C 002782AC C068A524 */  addiu      $a1, $a1, %lo(m_CurrentColours__10CTimeCycle)
     /* 178430 002782B0 000082E4 */  swc1       $f2, 0x0($a0)
     /* 178434 002782B4 040081E4 */  swc1       $f1, 0x4($a0)
     /* 178438 002782B8 B4E0090C */  jal        CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet

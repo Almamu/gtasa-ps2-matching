@@ -45,7 +45,7 @@ glabel Flush__18CPtrListSingleLinkFv
     /* 16799C 0026781C 040062AC */  sw         $v0, 0x4($v1)
   .L00267820:
     /* 1679A0 00267820 4C9E090C */  jal        func_00267930
-    /* 1679A4 00267824 1C08848F */   lw        $a0, %gp_rel(D_0066BA0C)($gp)
+    /* 1679A4 00267824 1C08848F */   lw        $a0, %gp_rel(ms_pPtrNodeSingleLinkPool__6CPools)($gp)
     /* 1679A8 00267828 E9FF0016 */  bnez       $s0, .L002677D0
     /* 1679AC 0026782C 00000000 */   nop
   .L00267830:

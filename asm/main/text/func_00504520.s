@@ -2125,11 +2125,11 @@ glabel func_00504520
     /* 4064C0 00506340 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 4064C4 00506344 01000524 */   addiu     $a1, $zero, 0x1
     /* 4064C8 00506348 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 4064CC 0050634C 7C00043C */  lui        $a0, %hi(D_007BC710)
+    /* 4064CC 0050634C 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
     /* 4064D0 00506350 B0E0268C */  lw         $a2, %lo(ScriptParams)($at)
     /* 4064D4 00506354 FFFF2532 */  andi       $a1, $s1, 0xFFFF
     /* 4064D8 00506358 BC4C0A0C */  jal        SetClockBeepCountdownSecs__14COnscreenTimerFUiUi
-    /* 4064DC 0050635C 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
+    /* 4064DC 0050635C 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 4064E0 00506360 3F000010 */  b          .L00506460
     /* 4064E4 00506364 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00506368
