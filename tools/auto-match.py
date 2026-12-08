@@ -50,6 +50,9 @@ RELOC = re.compile(r"^\s*([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)")
 RELOC_MASK = {"R_MIPS_26": 0xFC000000, "R_MIPS_HI16": 0xFFFF0000, "R_MIPS_LO16": 0xFFFF0000,
               "R_MIPS_GPREL16": 0xFFFF0000, "R_MIPS_LITERAL": 0xFFFF0000}
 AUTO_NAME = re.compile(r"(func|D|jtbl|vu)_[0-9A-F]+$")
+# section boundaries the startup code uses by these names, where the game's code has a variable of its own (crt0
+# clears .sbss from _fbss; CMemoryMgr::m_memUsed is .sbss's first variable): the variable's name is an alias there
+LINKER_NAMES = {"_fbss"}
 # what splat accepts as a symbol's name: Metrowerks mangles template arguments literally (CLinkList<...>)
 VALID_NAME = re.compile(r"[A-Za-z_$.][A-Za-z0-9_$.]*$")
 
@@ -412,7 +415,7 @@ def main() -> None:
             # 0x301870): a function whose address another name already has is an alias of it, which
             # config/symbol_aliases.auto.txt gives the linker (splat takes one name an address)
             def folded(n: str, a: int) -> bool:
-                return TEXT[0] <= a < TEXT[1] and names.get(n, game.known.get(n, aliases.get(n, a))) == a and \
+                return (TEXT[0] <= a < TEXT[1] or by_addr.get(a) in LINKER_NAMES) and names.get(n, game.known.get(n, aliases.get(n, a))) == a and \
                     by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])
             if folded(name, addr):
                 aliases[name] = addr

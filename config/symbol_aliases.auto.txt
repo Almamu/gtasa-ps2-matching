@@ -124,3 +124,4 @@ MotionBlurRender__6CMBlurFP8RwCameraUiUiUiUiiUi = 0x005A0460;
 OverlayRenderFx__6CMBlurFP8RwCameraP8RwRaster = 0x005A0460;
 OverlayRender__6CMBlurFP8RwCameraP8RwRaster6RwRGBAii = 0x005A0460;
 MotionBlurClose__6CMBlurFv = 0x005A04B0;
+m_memUsed__10CMemoryMgr = 0x0066B280;

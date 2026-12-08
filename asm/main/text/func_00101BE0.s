@@ -18,7 +18,7 @@ glabel __dla__FPv
     /* 1D74 00101BF4 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 1D78 00101BF8 F0FF068E */  lw         $a2, -0x10($s0)
     /* 1D7C 00101BFC FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 1D80 00101C00 9C00838F */  lw         $v1, %gp_rel(D_0066B28C)($gp)
+    /* 1D80 00101C00 9C00838F */  lw         $v1, %gp_rel(m_blocksUsed__10CMemoryMgr)($gp)
     /* 1D84 00101C04 9000848F */  lw         $a0, %gp_rel(_fbss)($gp)
     /* 1D88 00101C08 F6FF0586 */  lh         $a1, -0xA($s0)
     /* 1D8C 00101C0C 1000C624 */  addiu      $a2, $a2, 0x10
@@ -26,14 +26,14 @@ glabel __dla__FPv
     /* 1D94 00101C14 23208600 */  subu       $a0, $a0, $a2
     /* 1D98 00101C18 900084AF */  sw         $a0, %gp_rel(_fbss)($gp)
     /* 1D9C 00101C1C 0C00A210 */  beq        $a1, $v0, .L00101C50
-    /* 1DA0 00101C20 9C0083AF */   sw        $v1, %gp_rel(D_0066B28C)($gp)
+    /* 1DA0 00101C20 9C0083AF */   sw        $v1, %gp_rel(m_blocksUsed__10CMemoryMgr)($gp)
     /* 1DA4 00101C24 9800828F */  lw         $v0, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 1DA8 00101C28 80200500 */  sll        $a0, $a1, 2
     /* 1DAC 00101C2C 21184400 */  addu       $v1, $v0, $a0
     /* 1DB0 00101C30 0000628C */  lw         $v0, 0x0($v1)
     /* 1DB4 00101C34 23104600 */  subu       $v0, $v0, $a2
     /* 1DB8 00101C38 000062AC */  sw         $v0, 0x0($v1)
-    /* 1DBC 00101C3C A000828F */  lw         $v0, %gp_rel(D_0066B290)($gp)
+    /* 1DBC 00101C3C A000828F */  lw         $v0, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1DC0 00101C40 21184400 */  addu       $v1, $v0, $a0
     /* 1DC4 00101C44 0000628C */  lw         $v0, 0x0($v1)
     /* 1DC8 00101C48 FFFF4224 */  addiu      $v0, $v0, -0x1

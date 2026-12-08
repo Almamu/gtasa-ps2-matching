@@ -5606,6 +5606,7 @@ main:
   - GetLargestFreeBlock__10CMemoryMgrFv
   - GetMemoryUsed__10CMemoryMgrFi
   - MallocFromScratchPad__10CMemoryMgrFUi
+  - RegisterMalloc__10CMemoryMgrFPv
   - SetRestrictMemoryMove__10CMemoryMgrFb
   constants:
     gMainHeap: 0x0066CD80

@@ -218,7 +218,7 @@ glabel func_00101150
     /* 15BC 0010143C 9000040C */  jal        func_00100240
     /* 15C0 00101440 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
     /* 15C4 00101444 B005040C */  jal        func_001016C0
-    /* 15C8 00101448 A00092AF */   sw        $s2, %gp_rel(D_0066B290)($gp)
+    /* 15C8 00101448 A00092AF */   sw        $s2, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 15CC 0010144C 2A081000 */  slt        $at, $zero, $s0
     /* 15D0 00101450 47002010 */  beqz       $at, .L00101570
     /* 15D4 00101454 2D280000 */   daddu     $a1, $zero, $zero
@@ -232,49 +232,49 @@ glabel func_00101150
     /* 15F0 00101470 2A30A400 */  slt        $a2, $a1, $a0
     /* 15F4 00101474 2138E300 */  addu       $a3, $a3, $v1
     /* 15F8 00101478 0000E0AC */  sw         $zero, 0x0($a3)
-    /* 15FC 0010147C A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 15FC 0010147C A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1600 00101480 2138E300 */  addu       $a3, $a3, $v1
     /* 1604 00101484 0000E0AC */  sw         $zero, 0x0($a3)
     /* 1608 00101488 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 160C 0010148C 2138E300 */  addu       $a3, $a3, $v1
     /* 1610 00101490 0400E0AC */  sw         $zero, 0x4($a3)
-    /* 1614 00101494 A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 1614 00101494 A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1618 00101498 2138E300 */  addu       $a3, $a3, $v1
     /* 161C 0010149C 0400E0AC */  sw         $zero, 0x4($a3)
     /* 1620 001014A0 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 1624 001014A4 2138E300 */  addu       $a3, $a3, $v1
     /* 1628 001014A8 0800E0AC */  sw         $zero, 0x8($a3)
-    /* 162C 001014AC A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 162C 001014AC A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1630 001014B0 2138E300 */  addu       $a3, $a3, $v1
     /* 1634 001014B4 0800E0AC */  sw         $zero, 0x8($a3)
     /* 1638 001014B8 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 163C 001014BC 2138E300 */  addu       $a3, $a3, $v1
     /* 1640 001014C0 0C00E0AC */  sw         $zero, 0xC($a3)
-    /* 1644 001014C4 A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 1644 001014C4 A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1648 001014C8 2138E300 */  addu       $a3, $a3, $v1
     /* 164C 001014CC 0C00E0AC */  sw         $zero, 0xC($a3)
     /* 1650 001014D0 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 1654 001014D4 2138E300 */  addu       $a3, $a3, $v1
     /* 1658 001014D8 1000E0AC */  sw         $zero, 0x10($a3)
-    /* 165C 001014DC A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 165C 001014DC A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1660 001014E0 2138E300 */  addu       $a3, $a3, $v1
     /* 1664 001014E4 1000E0AC */  sw         $zero, 0x10($a3)
     /* 1668 001014E8 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 166C 001014EC 2138E300 */  addu       $a3, $a3, $v1
     /* 1670 001014F0 1400E0AC */  sw         $zero, 0x14($a3)
-    /* 1674 001014F4 A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 1674 001014F4 A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1678 001014F8 2138E300 */  addu       $a3, $a3, $v1
     /* 167C 001014FC 1400E0AC */  sw         $zero, 0x14($a3)
     /* 1680 00101500 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 1684 00101504 2138E300 */  addu       $a3, $a3, $v1
     /* 1688 00101508 1800E0AC */  sw         $zero, 0x18($a3)
-    /* 168C 0010150C A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 168C 0010150C A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 1690 00101510 2138E300 */  addu       $a3, $a3, $v1
     /* 1694 00101514 1800E0AC */  sw         $zero, 0x18($a3)
     /* 1698 00101518 9800878F */  lw         $a3, %gp_rel(m_pMemUsedArray__10CMemoryMgr)($gp)
     /* 169C 0010151C 2138E300 */  addu       $a3, $a3, $v1
     /* 16A0 00101520 1C00E0AC */  sw         $zero, 0x1C($a3)
-    /* 16A4 00101524 A000878F */  lw         $a3, %gp_rel(D_0066B290)($gp)
+    /* 16A4 00101524 A000878F */  lw         $a3, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 16A8 00101528 2138E300 */  addu       $a3, $a3, $v1
     /* 16AC 0010152C 1C00E0AC */  sw         $zero, 0x1C($a3)
     /* 16B0 00101530 CDFFC014 */  bnez       $a2, .L00101468
@@ -290,7 +290,7 @@ glabel func_00101150
     /* 16D0 00101550 2A18B000 */  slt        $v1, $a1, $s0
     /* 16D4 00101554 21208600 */  addu       $a0, $a0, $a2
     /* 16D8 00101558 000080AC */  sw         $zero, 0x0($a0)
-    /* 16DC 0010155C A000848F */  lw         $a0, %gp_rel(D_0066B290)($gp)
+    /* 16DC 0010155C A000848F */  lw         $a0, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 16E0 00101560 21208600 */  addu       $a0, $a0, $a2
     /* 16E4 00101564 000080AC */  sw         $zero, 0x0($a0)
     /* 16E8 00101568 F7FF6014 */  bnez       $v1, .L00101548
