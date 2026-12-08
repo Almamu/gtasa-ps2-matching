@@ -262,6 +262,18 @@ def asm_objects(t: dict) -> dict[int, tuple[str, str]]:
     return out
 
 
+def copy_name(sym: str, addr: int) -> str:
+    """the name of a constant's second copy, at `addr`"""
+    return f"{mwobj.section_suffix(sym)}$0x{addr:08X}"  # no @ in a global: ld reads it as a symbol version
+
+
+def unit_constants(unit: dict) -> dict[str, int]:
+    """the unit's constants by address, their copies (tools/auto-match.py's `copies`: function -> constants the game
+    has a second copy of for it) included"""
+    copies = {copy_name(s, a): a for syms in (unit.get("copies") or {}).values() for s, a in syms.items()}
+    return {**(unit.get("constants") or {}), **copies}
+
+
 def lowest_bit_alignment(addr: int) -> int:
     return min(16, addr & -addr) if addr else 16
 
@@ -271,7 +283,7 @@ def prune_matched(t: dict, target: str) -> int:
     addrs, objects = symbol_addresses(t), asm_objects(t)
     n = 0
     for unit in units(target):
-        places = [addrs[sym] for sym in unit.get("matched") or []] + list((unit.get("constants") or {}).values())
+        places = [addrs[sym] for sym in unit.get("matched") or []] + list(unit_constants(unit).values())
         for addr in places:
             asm, _ = objects[addr]
             for f in (ROOT / asm, ROOT / "build" / (asm + ".o")):
@@ -312,7 +324,7 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
     for unit, obj, sections in unit_objs:
         rel = obj.relative_to(ROOT)
         placed = sections if nonmatching else {s: sections[s] for s in unit.get("matched") or []}
-        constants = unit.get("constants") or {}
+        constants = unit_constants(unit)
         section_sizes = mwobj.section_sizes(obj)
         starts = sorted(objects)
         if missing := [s for s in constants if s not in sections]:
@@ -371,7 +383,25 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     sections = mwobj.split_sections(obj)
     mwobj.weaken_inline_copies(obj)
     addrs = symbol_addresses(t)
-    constants = unit.get("constants") or {}
+    # constants the game has a second copy of for one function (two copies of a float the compiler pools into
+    # one): a copy of the constant in a section of its own, which that function's relocations go to
+    copies = [(s, f, a) for f, syms in (unit.get("copies") or {}).items() for s, a in syms.items()
+              if s in sections and f in sections]
+    if copies:
+        data = mwobj.data_symbols(obj)
+        args = []
+        for n, (s, a) in enumerate(sorted({(s, a) for s, _, a in copies})):
+            blob = obj.with_name(f"{obj.name}.copy{n}.bin")
+            blob.write_bytes(data[s][2])
+            section = f"{sections[s]}.copy{n}"
+            args += ["--add-section", f"{section}={blob}",
+                     "--set-section-flags", f"{section}=alloc,load,readonly,data,contents",
+                     "--add-symbol", f"{copy_name(s, a)}={section}:0,global,object"]
+            sections[copy_name(s, a)] = section
+        run([PREFIX + "objcopy", *args, str(obj)])
+        for s, f, a in copies:
+            mwobj.retarget(obj, s, copy_name(s, a), sections[f])
+    constants = unit_constants(unit)
     # the asm file a constant replaces named it D_XXXXXXXX (or as config/symbol_addrs*.txt says), which code still
     # in asm refers to: the unit's object gets that name for it too
     by_addr = {a: n for n, a in addrs.items()}
@@ -395,6 +425,10 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
         run([PREFIX + "objcopy", *[f for a in aliases for f in ("--add-symbol", a)], str(obj)])
     # literals the linker merged with another file's (tools/auto-match.py's shared constants): that file places
     # them under the asm's name for the address, which this file's references go to
+    # (first those one function uses where the file has the constant elsewhere: the rest go to the file's)
+    for f, syms in (unit.get("borrows") or {}).items():
+        if f in sections:
+            mwobj.externalize(obj, {s: by_addr.get(a, f"D_{a:08X}") for s, a in syms.items()}, sections[f])
     if shared := unit.get("shared"):
         mwobj.externalize(obj, {s: by_addr.get(a, f"D_{a:08X}") for s, a in shared.items()})
     if nonmatching:

@@ -108,7 +108,7 @@ glabel func_00228D40
     /* 129030 00228EB0 F0A382AF */   sw        $v0, %gp_rel(D_006655E0)($gp)
     /* 129034 00228EB4 18A3080C */  jal        Reset__16CHeliCamSettingsFv
     /* 129038 00228EB8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 12903C 00228EBC C4A2080C */  jal        func_00228B10
+    /* 12903C 00228EBC C4A2080C */  jal        RandomiseABit__16CHeliCamSettingsFv
     /* 129040 00228EC0 2D200002 */   daddu     $a0, $s0, $zero
     /* 129044 00228EC4 7000043C */  lui        $a0, %hi(gHandShaker)
     /* 129048 00228EC8 3CA0080C */  jal        Reset__11CHandShakerFv

@@ -18,7 +18,7 @@ dlabel __vt__34CTaskComplexInvestigateDisturbance
     /* 561160 00660FE0 20D34500 */ .word MakeAbortable__34CTaskComplexInvestigateDisturbanceFP4CPediPC6CEvent
     /* 561164 00660FE4 20CC3F00 */ .word func_003FCC20
     /* 561168 00660FE8 50D34500 */ .word func_0045D350
-    /* 56116C 00660FEC 70D54500 */ .word func_0045D570
+    /* 56116C 00660FEC 70D54500 */ .word CreateFirstSubTask__34CTaskComplexInvestigateDisturbanceFP4CPed
     /* 561170 00660FF0 60D84500 */ .word func_0045D860
     /* 561174 00660FF4 00000000 */ .word 0x00000000
     /* 561178 00660FF8 00000000 */ .word 0x00000000

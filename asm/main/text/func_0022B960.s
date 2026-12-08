@@ -262,7 +262,7 @@ glabel func_0022B960
     /* 12BEA4 0022BD24 88A480C7 */  lwc1       $f0, %gp_rel(D_00665678)($gp)
     /* 12BEA8 0022BD28 60138046 */  cvt.s.w    $f13, $f2
     /* 12BEAC 0022BD2C A00B8046 */  cvt.s.w    $f14, $f1
-    /* 12BEB0 0022BD30 44AE080C */  jal        func_0022B910
+    /* 12BEB0 0022BD30 44AE080C */  jal        WaveFunc__Fffff
     /* 12BEB4 0022BD34 E0038046 */   cvt.s.w   $f15, $f0
     /* 12BEB8 0022BD38 000044C6 */  lwc1       $f4, 0x0($s2)
     /* 12BEBC 0022BD3C 01000824 */  addiu      $t0, $zero, 0x1

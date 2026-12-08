@@ -333,7 +333,7 @@ def main() -> None:
     for unit in build.units("main"):
         if unit["src"] not in sources and (ROOT / unit["src"]).exists() and not is_overlay(unit["src"]):
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
-            const_owner.update({a: unit["src"] for a in (unit.get("constants") or {}).values()})
+            const_owner.update({a: unit["src"] for a in build.unit_constants(unit).values()})
     for src in sources:
         best = None
         flag_sets = list(FLAG_SETS)
@@ -391,15 +391,26 @@ def main() -> None:
             continue  # doesn't compile: its unit (if any) is left as it is
         # a file that compiles always gets its unit refreshed, even when nothing matches any more
         flags, found, defined = best
-        accepted, constants, shared = [], {}, {}
+        accepted, constants, shared, copies, borrows = [], {}, {}, {}, {}
         for name, addr, refs, consts in found:
-            # the file's constants have one address each: a function that wants one elsewhere (the original had
-            # two copies of a string the compiler pools into one, say) or another constant at the same address
+            # the file's constants have one address each, but the game can have a second copy of an anonymous one
+            # (a float the compiler pools into one) for a function: tools/build.py gives that function a copy of
+            # its own (`copies`). Not a constant another file places, nor two constants at one address
             mine = {**constants, **shared}
             const_addrs = {a: c for c, a in mine.items()}
-            if any(mine.get(c, a) != a or const_addrs.get(a, c) != c for c, a in consts.items()):
-                skip("a constant another function of the file has elsewhere", src, name)
+            const_addrs.update({a: c for m in copies.values() for c, a in m.items()})
+            second = {c: a for c, a in consts.items() if mine.get(c, a) != a}
+            # (or the function's copy is a literal another file places: it refers to that file's)
+            lent = {c: a for c, a in second.items() if const_owner.get(a, src) != src}
+            second = {c: a for c, a in second.items() if c not in lent}
+            if any(const_addrs.get(a, c) != c for c, a in consts.items() if c not in lent) or \
+                    any(not c.startswith("@") for c, a in second.items()) or \
+                    any(not c.startswith("@") or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
+                skip("a constant another function of the file has elsewhere", src, name,
+                     ", ".join(f"{c} 0x{a:08X} (0x{mine.get(c, 0):08X}; {const_addrs.get(a, c)}, {const_owner.get(a, src)})"
+                               for c, a in consts.items() if c in mine or a in const_addrs))
                 continue
+            consts = {c: a for c, a in consts.items() if c not in second and c not in lent}
             # the linker merged this file's literal with another file's (one 1.0f for all): that file places it, and
             # this one refers to it by the name it has there (tools/build.py's shared constants)
             borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src}
@@ -452,10 +463,14 @@ def main() -> None:
                 by_addr[a] = n
             accepted.append(name)
             claimed[name] = src
-            const_owner.update({a: src for a in consts.values()})
+            const_owner.update({a: src for a in [*consts.values(), *second.values()]})
             constants.update(consts)
             shared.update(borrowed)
-        unit_matches[src] = (flags, accepted, defined, constants, shared)
+            if second:
+                copies[name] = second
+            if lent:
+                borrows[name] = lent
+        unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
@@ -533,7 +548,7 @@ def write_units(unit_matches: dict, game: "Game") -> None:
     import yaml
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
     units = cfg.setdefault("main", [])
-    for src, (flags, funcs, defined, constants, shared) in unit_matches.items():
+    for src, (flags, funcs, defined, constants, shared, copies, borrows) in unit_matches.items():
         unit = next((u for u in units if u["src"] == src), None)
         if unit is None:
             if not funcs:
@@ -559,11 +574,21 @@ def write_units(unit_matches: dict, game: "Game") -> None:
             unit["shared"] = {sym: shared[sym] for sym in sorted(shared)}
         else:
             unit.pop("shared", None)
+        # second copies of a constant, by the function using them
+        if copies:
+            unit["copies"] = {f: dict(sorted(copies[f].items())) for f in sorted(copies)}
+        else:
+            unit.pop("copies", None)
+        # and those another file places (merged literals), by the function using them
+        if borrows:
+            unit["borrows"] = {f: dict(sorted(borrows[f].items())) for f in sorted(borrows)}
+        else:
+            unit.pop("borrows", None)
     units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists() and not is_overlay(u["src"])]
     header = build.UNITS.read_text().split("\nmain:")[0]
     body = yaml.safe_dump({"main": units}, sort_keys=False, width=120)
     # constants' addresses in hex (YAML reads 0x... as a number too)
-    body = re.sub(r"^(    \S+: )(\d+)$", lambda m: f"{m.group(1)}0x{int(m.group(2)):08X}", body, flags=re.M)
+    body = re.sub(r"^( {4,}\S+: )(\d+)$", lambda m: f"{m.group(1)}0x{int(m.group(2)):08X}", body, flags=re.M)
     build.UNITS.write_text(header.rstrip() + "\n\n" + body)
 
 

@@ -848,7 +848,7 @@ glabel func_002FB4C0
     /* 1FC258 002FC0D8 0400422A */  slti       $v0, $s2, 0x4
     /* 1FC25C 002FC0DC C8FF4014 */  bnez       $v0, .L002FC000
     /* 1FC260 002FC0E0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1FC264 002FC0E4 E0E0050C */  jal        func_00178380
+    /* 1FC264 002FC0E4 E0E0050C */  jal        UpdateWinch__8CVehicleFv
     /* 1FC268 002FC0E8 00000000 */   nop
     /* 1FC26C 002FC0EC 5CE4050C */  jal        ProcessWeapons__8CVehicleFv
     /* 1FC270 002FC0F0 2D202002 */   daddu     $a0, $s1, $zero

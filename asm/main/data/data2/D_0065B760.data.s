@@ -37,7 +37,7 @@ dlabel __vt__11CAutomobile
     /* 55B94C 0065B7CC 704E1400 */ .word func_00144E70
     /* 55B950 0065B7D0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55B954 0065B7D4 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55B958 0065B7D8 20E31700 */ .word func_0017E320
+    /* 55B958 0065B7D8 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55B95C 0065B7DC 50541400 */ .word func_00145450
     /* 55B960 0065B7E0 70541400 */ .word func_00145470
     /* 55B964 0065B7E4 F0541400 */ .word func_001454F0

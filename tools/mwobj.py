@@ -231,9 +231,10 @@ def section_sizes(path: Path) -> dict[str, int]:
     return {obj.section_name(i): sh[5] for i, sh in enumerate(obj.sections) if i}
 
 
-def externalize(path: Path, symbols: dict[str, str]) -> None:
+def externalize(path: Path, symbols: dict[str, str], section: str | None = None) -> None:
     """Point every relocation against these (local) symbols at an undefined global of the given name instead: a
-    literal the Metrowerks linker merged with another file's, which that file places under that name. The new
+    literal the Metrowerks linker merged with another file's, which that file places under that name (only those in
+    `section`, a function's, when given: the function's copy of a constant the file has elsewhere). The new
     symbols go at the end of a copy of the symbol table (globals follow locals), moved to the end of the file with
     a grown string table."""
     obj = Object(path)
@@ -251,7 +252,7 @@ def externalize(path: Path, symbols: dict[str, str]) -> None:
         entries += SYM.pack(len(names), 0, 0, STB_GLOBAL << 4, 0, 0)
         names += symbols[sym].encode() + b"\0"
     for sh in obj.sections:
-        if sh[1] != SHT_REL or sh[6] != symtab_i:
+        if sh[1] != SHT_REL or sh[6] != symtab_i or (section is not None and obj.section_name(sh[7]) != section):
             continue
         for k in range(sh[5] // 8):
             off = sh[4] + 8 * k
@@ -263,4 +264,21 @@ def externalize(path: Path, symbols: dict[str, str]) -> None:
             obj.data.append(0)
         table[4], table[5] = len(obj.data), len(blob)
         obj.data += blob
+    obj.save()
+
+
+def retarget(path: Path, old: str, new: str, section: str) -> None:
+    """Point the relocations against `old` in `section` (a function's) at the symbol `new` instead: the game's
+    second copy of a constant, used by that function (tools/build.py's constant copies)."""
+    obj = Object(path)
+    index = {name: n for n, name, *_ in obj.symbols()}
+    target = next(i for i in range(obj.shnum) if obj.section_name(i) == section)
+    for sh in obj.sections:
+        if sh[1] != SHT_REL or sh[7] != target:
+            continue
+        for k in range(sh[5] // 8):
+            off = sh[4] + 8 * k
+            r_off, r_info = struct.unpack_from("<II", obj.data, off)
+            if (r_info >> 8) == index[old]:
+                struct.pack_into("<I", obj.data, off + 4, (index[new] << 8) | (r_info & 0xFF))
     obj.save()

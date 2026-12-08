@@ -111,7 +111,9 @@ original's at the `jal`'s target), jump tables (compared with their entries relo
 each case's offset) and the literal pool's floats (`R_MIPS_LITERAL`, `$gp`-relative like small data). A file's
 constants are its own symbols, so an address the Metrowerks linker shares between files (merged literals) is
 placed by the first; the others list it under `shared:` and `tools/build.py` points their relocations at that
-file's name for it (`mwobj.externalize`). Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
+file's name for it (`mwobj.externalize`). The game also has second copies of a file's float for some of its functions
+(`copies:`, a copy of the constant placed there, which `mwobj.retarget` points that function at), or a function
+using another file's copy where the file has its own (`borrows:`). Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
 PS2's class shows there), and a match has to fill its asm file. Functions under 4 instructions are only matched
 where their name is known already (code calls them): short code is in too many places to find.
 
