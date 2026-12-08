@@ -18,7 +18,7 @@ dlabel D_00660F50
     /* 5610F0 00660F70 C0F71900 */ .word func_0019F7C0
     /* 5610F4 00660F74 20CC3F00 */ .word func_003FCC20
     /* 5610F8 00660F78 50C64400 */ .word func_0044C650
-    /* 5610FC 00660F7C 70C74400 */ .word func_0044C770
+    /* 5610FC 00660F7C 70C74400 */ .word CreateFirstSubTask__25CTaskComplexTreatAccidentFP4CPed
     /* 561100 00660F80 70CA4400 */ .word ControlSubTask__25CTaskComplexTreatAccidentFP4CPed
     /* 561104 00660F84 00000000 */ .word 0x00000000
     /* 561108 00660F88 00000000 */ .word 0x00000000

@@ -161,7 +161,7 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FC74 0039FAF4 00000000 */   nop
     /* 29FC78 0039FAF8 0400658E */  lw         $a1, 0x4($s3)
     /* 29FC7C 0039FAFC DCFE070C */  jal        func_001FFB70
-    /* 29FC80 0039FB00 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 29FC80 0039FB00 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 29FC84 0039FB04 18004010 */  beqz       $v0, .L0039FB68
     /* 29FC88 0039FB08 00000000 */   nop
     /* 29FC8C 0039FB0C 36004490 */  lbu        $a0, 0x36($v0)

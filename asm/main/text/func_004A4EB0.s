@@ -63,7 +63,7 @@ glabel func_004A4EB0
     /* 3A50F0 004A4F70 00000000 */   nop
     /* 3A50F4 004A4F74 00000000 */  nop
   .L004A4F78:
-    /* 3A50F8 004A4F78 1629150C */  jal        func_0054A458
+    /* 3A50F8 004A4F78 1629150C */  jal        atoi
     /* 3A50FC 004A4F7C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3A5100 004A4F80 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3A5104 004A4F84 00014128 */  slti       $at, $v0, 0x100
@@ -75,7 +75,7 @@ glabel func_004A4EB0
     /* 3A5118 004A4F98 FF005330 */   andi      $s3, $v0, 0xFF
     /* 3A511C 004A4F9C 00000000 */  nop
   .L004A4FA0:
-    /* 3A5120 004A4FA0 1629150C */  jal        func_0054A458
+    /* 3A5120 004A4FA0 1629150C */  jal        atoi
     /* 3A5124 004A4FA4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3A5128 004A4FA8 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3A512C 004A4FAC 00014128 */  slti       $at, $v0, 0x100
@@ -87,7 +87,7 @@ glabel func_004A4EB0
     /* 3A5140 004A4FC0 FF005230 */   andi      $s2, $v0, 0xFF
     /* 3A5144 004A4FC4 00000000 */  nop
   .L004A4FC8:
-    /* 3A5148 004A4FC8 1629150C */  jal        func_0054A458
+    /* 3A5148 004A4FC8 1629150C */  jal        atoi
     /* 3A514C 004A4FCC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3A5150 004A4FD0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3A5154 004A4FD4 00014128 */  slti       $at, $v0, 0x100

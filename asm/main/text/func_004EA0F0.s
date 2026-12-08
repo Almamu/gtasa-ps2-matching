@@ -16,7 +16,7 @@ glabel func_004EA0F0
     /* 3EA27C 004EA0FC 6E008290 */  lbu        $v0, 0x6E($a0)
     /* 3EA280 004EA100 19004014 */  bnez       $v0, .L004EA168
     /* 3EA284 004EA104 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3EA288 004EA108 907B130C */  jal        func_004DEE40
+    /* 3EA288 004EA108 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3EA28C 004EA10C 00000000 */   nop
     /* 3EA290 004EA110 1F004010 */  beqz       $v0, .L004EA190
     /* 3EA294 004EA114 5E000426 */   addiu     $a0, $s0, 0x5E
@@ -42,7 +42,7 @@ glabel func_004EA0F0
     /* 3EA2E0 004EA160 6E0003A2 */   sb        $v1, 0x6E($s0)
     /* 3EA2E4 004EA164 00000000 */  nop
   .L004EA168:
-    /* 3EA2E8 004EA168 907B130C */  jal        func_004DEE40
+    /* 3EA2E8 004EA168 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3EA2EC 004EA16C 00000000 */   nop
     /* 3EA2F0 004EA170 07004014 */  bnez       $v0, .L004EA190
     /* 3EA2F4 004EA174 5E000426 */   addiu     $a0, $s0, 0x5E

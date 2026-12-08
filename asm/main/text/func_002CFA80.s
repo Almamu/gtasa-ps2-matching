@@ -35,9 +35,9 @@ glabel RemoveLoadedVehicle__10CStreamingFv
     /* 1CFC54 002CFAD4 0100632C */  sltiu      $v1, $v1, 0x1
     /* 1CFC58 002CFAD8 0B006010 */  beqz       $v1, .L002CFB08
     /* 1CFC5C 002CFADC 40200200 */   sll       $a0, $v0, 1
-    /* 1CFC60 002CFAE0 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CFC60 002CFAE0 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CFC64 002CFAE4 21208200 */  addu       $a0, $a0, $v0
-    /* 1CFC68 002CFAE8 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CFC68 002CFAE8 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CFC6C 002CFAEC 80200400 */  sll        $a0, $a0, 2
     /* 1CFC70 002CFAF0 21186400 */  addu       $v1, $v1, $a0
     /* 1CFC74 002CFAF4 06006390 */  lbu        $v1, 0x6($v1)
@@ -48,9 +48,9 @@ glabel RemoveLoadedVehicle__10CStreamingFv
   .L002CFB08:
     /* 1CFC88 002CFB08 0A006010 */  beqz       $v1, .L002CFB34
     /* 1CFC8C 002CFB0C 40200200 */   sll       $a0, $v0, 1
-    /* 1CFC90 002CFB10 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CFC90 002CFB10 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CFC94 002CFB14 21208200 */  addu       $a0, $a0, $v0
-    /* 1CFC98 002CFB18 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CFC98 002CFB18 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CFC9C 002CFB1C 80200400 */  sll        $a0, $a0, 2
     /* 1CFCA0 002CFB20 21186400 */  addu       $v1, $v1, $a0
     /* 1CFCA4 002CFB24 06006390 */  lbu        $v1, 0x6($v1)
@@ -107,9 +107,9 @@ glabel RemoveLoadedVehicle__10CStreamingFv
     /* 1CFD5C 002CFBDC 0100632C */  sltiu      $v1, $v1, 0x1
     /* 1CFD60 002CFBE0 0B006010 */  beqz       $v1, .L002CFC10
     /* 1CFD64 002CFBE4 40200200 */   sll       $a0, $v0, 1
-    /* 1CFD68 002CFBE8 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CFD68 002CFBE8 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CFD6C 002CFBEC 21208200 */  addu       $a0, $a0, $v0
-    /* 1CFD70 002CFBF0 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CFD70 002CFBF0 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CFD74 002CFBF4 80200400 */  sll        $a0, $a0, 2
     /* 1CFD78 002CFBF8 21186400 */  addu       $v1, $v1, $a0
     /* 1CFD7C 002CFBFC 06006390 */  lbu        $v1, 0x6($v1)
@@ -120,9 +120,9 @@ glabel RemoveLoadedVehicle__10CStreamingFv
   .L002CFC10:
     /* 1CFD90 002CFC10 0A006010 */  beqz       $v1, .L002CFC3C
     /* 1CFD94 002CFC14 40200200 */   sll       $a0, $v0, 1
-    /* 1CFD98 002CFC18 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CFD98 002CFC18 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CFD9C 002CFC1C 21208200 */  addu       $a0, $a0, $v0
-    /* 1CFDA0 002CFC20 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CFDA0 002CFC20 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CFDA4 002CFC24 80200400 */  sll        $a0, $a0, 2
     /* 1CFDA8 002CFC28 21186400 */  addu       $v1, $v1, $a0
     /* 1CFDAC 002CFC2C 06006390 */  lbu        $v1, 0x6($v1)
@@ -181,9 +181,9 @@ glabel RemoveLoadedVehicle__10CStreamingFv
     /* 1CFE70 002CFCF0 0100632C */  sltiu      $v1, $v1, 0x1
     /* 1CFE74 002CFCF4 0B006010 */  beqz       $v1, .L002CFD24
     /* 1CFE78 002CFCF8 40200200 */   sll       $a0, $v0, 1
-    /* 1CFE7C 002CFCFC 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CFE7C 002CFCFC 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CFE80 002CFD00 21208200 */  addu       $a0, $a0, $v0
-    /* 1CFE84 002CFD04 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CFE84 002CFD04 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CFE88 002CFD08 80200400 */  sll        $a0, $a0, 2
     /* 1CFE8C 002CFD0C 21186400 */  addu       $v1, $v1, $a0
     /* 1CFE90 002CFD10 06006390 */  lbu        $v1, 0x6($v1)
@@ -194,9 +194,9 @@ glabel RemoveLoadedVehicle__10CStreamingFv
   .L002CFD24:
     /* 1CFEA4 002CFD24 0A006010 */  beqz       $v1, .L002CFD50
     /* 1CFEA8 002CFD28 40200200 */   sll       $a0, $v0, 1
-    /* 1CFEAC 002CFD2C 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CFEAC 002CFD2C 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CFEB0 002CFD30 21208200 */  addu       $a0, $a0, $v0
-    /* 1CFEB4 002CFD34 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CFEB4 002CFD34 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CFEB8 002CFD38 80200400 */  sll        $a0, $a0, 2
     /* 1CFEBC 002CFD3C 21186400 */  addu       $v1, $v1, $a0
     /* 1CFEC0 002CFD40 06006390 */  lbu        $v1, 0x6($v1)

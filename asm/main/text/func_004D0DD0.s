@@ -15,7 +15,7 @@ glabel func_004D0DD0
     /* 3D0F58 004D0DD8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3D0F5C 004D0DDC D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
     /* 3D0F60 004D0DE0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3D0F64 004D0DE4 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 3D0F64 004D0DE4 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 3D0F68 004D0DE8 C0280400 */  sll        $a1, $a0, 3
     /* 3D0F6C 004D0DEC 2328A400 */  subu       $a1, $a1, $a0
     /* 3D0F70 004D0DF0 00290500 */  sll        $a1, $a1, 4
@@ -25,7 +25,7 @@ glabel func_004D0DD0
     /* 3D0F80 004D0E00 0000638C */  lw         $v1, 0x0($v1)
     /* 3D0F84 004D0E04 9A006010 */  beqz       $v1, .L004D1070
     /* 3D0F88 004D0E08 00000000 */   nop
-    /* 3D0F8C 004D0E0C 6C90090C */  jal        func_002641B0
+    /* 3D0F8C 004D0E0C 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* 3D0F90 004D0E10 00000000 */   nop
     /* 3D0F94 004D0E14 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 3D0F98 004D0E18 4000A327 */  addiu      $v1, $sp, 0x40
@@ -75,7 +75,7 @@ glabel func_004D0DD0
     /* 3D1040 004D0EC0 D407C590 */  lbu        $a1, 0x7D4($a2)
     /* 3D1044 004D0EC4 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* 3D1048 004D0EC8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3D104C 004D0ECC C840130C */  jal        func_004D0320
+    /* 3D104C 004D0ECC C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D1050 004D0ED0 90508424 */   addiu     $a0, $a0, %lo(D_006F5090)
     /* 3D1054 004D0ED4 5C000010 */  b          .L004D1048
     /* 3D1058 004D0ED8 00000000 */   nop
@@ -165,7 +165,7 @@ glabel func_004D0DD0
     /* 3D1190 004D1010 6401C590 */  lbu        $a1, 0x164($a2)
     /* 3D1194 004D1014 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* 3D1198 004D1018 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
-    /* 3D119C 004D101C C840130C */  jal        func_004D0320
+    /* 3D119C 004D101C C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D11A0 004D1020 2D400000 */   daddu     $t0, $zero, $zero
     /* 3D11A4 004D1024 08000010 */  b          .L004D1048
     /* 3D11A8 004D1028 00000000 */   nop
@@ -174,7 +174,7 @@ glabel func_004D0DD0
     /* 3D11B0 004D1030 6401C590 */  lbu        $a1, 0x164($a2)
     /* 3D11B4 004D1034 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* 3D11B8 004D1038 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3D11BC 004D103C C840130C */  jal        func_004D0320
+    /* 3D11BC 004D103C C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D11C0 004D1040 90508424 */   addiu     $a0, $a0, %lo(D_006F5090)
     /* 3D11C4 004D1044 00000000 */  nop
   .L004D1048:

@@ -16,7 +16,7 @@ glabel func_0028D260
     /* 18D3EC 0028D26C 2D888000 */  daddu      $s1, $a0, $zero
     /* 18D3F0 0028D270 0000B07F */  sq         $s0, 0x0($sp)
     /* 18D3F4 0028D274 C809848F */  lw         $a0, %gp_rel(D_0066BBB8)($gp)
-    /* 18D3F8 0028D278 C6190D0C */  jal        func_00346718
+    /* 18D3F8 0028D278 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 18D3FC 0028D27C 2D282002 */   daddu     $a1, $s1, $zero
     /* 18D400 0028D280 2D804000 */  daddu      $s0, $v0, $zero
     /* 18D404 0028D284 18000016 */  bnez       $s0, .L0028D2E8
@@ -24,7 +24,7 @@ glabel func_0028D260
     /* 18D40C 0028D28C 021A0D0C */  jal        RwTexDictionaryGetCurrent
     /* 18D410 0028D290 00000000 */   nop
     /* 18D414 0028D294 2D204000 */  daddu      $a0, $v0, $zero
-    /* 18D418 0028D298 C6190D0C */  jal        func_00346718
+    /* 18D418 0028D298 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 18D41C 0028D29C 2D282002 */   daddu     $a1, $s1, $zero
     /* 18D420 0028D2A0 2D804000 */  daddu      $s0, $v0, $zero
     /* 18D424 0028D2A4 10000016 */  bnez       $s0, .L0028D2E8
@@ -40,7 +40,7 @@ glabel func_0028D260
     /* 18D44C 0028D2CC 021A0D0C */  jal        RwTexDictionaryGetCurrent
     /* 18D450 0028D2D0 3000A2A3 */   sb        $v0, 0x30($sp)
     /* 18D454 0028D2D4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 18D458 0028D2D8 C6190D0C */  jal        func_00346718
+    /* 18D458 0028D2D8 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 18D45C 0028D2DC 3000A527 */   addiu     $a1, $sp, 0x30
     /* 18D460 0028D2E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 18D464 0028D2E4 00000000 */  nop

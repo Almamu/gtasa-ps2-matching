@@ -7,9 +7,9 @@
 nonmatching D_0064A5E0
 
 dlabel D_0064A5E0
-    /* 54A760 0064A5E0 F0D55900 */ .word func_0059D5F0
-    /* 54A764 0064A5E4 10D95900 */ .word func_0059D910
-    /* 54A768 0064A5E8 F0DB5900 */ .word func_0059DBF0
+    /* 54A760 0064A5E0 F0D55900 */ .word WeaponCheat1__6CCheatFv
+    /* 54A764 0064A5E4 10D95900 */ .word WeaponCheat2__6CCheatFv
+    /* 54A768 0064A5E8 F0DB5900 */ .word WeaponCheat3__6CCheatFv
     /* 54A76C 0064A5EC B0DF5900 */ .word func_0059DFB0
     /* 54A770 0064A5F0 50E05900 */ .word func_0059E050
     /* 54A774 0064A5F4 20E15900 */ .word WantedLevelDownCheat__6CCheatFv
@@ -70,7 +70,7 @@ dlabel D_0064A5E0
     /* 54A850 0064A6D0 00000000 */ .word 0x00000000
     /* 54A854 0064A6D4 00000000 */ .word 0x00000000
     /* 54A858 0064A6D8 00000000 */ .word 0x00000000
-    /* 54A85C 0064A6DC 60F75900 */ .word func_0059F760
+    /* 54A85C 0064A6DC 60F75900 */ .word ParachuteCheat__6CCheatFv
     /* 54A860 0064A6E0 C0F75900 */ .word func_0059F7C0
     /* 54A864 0064A6E4 00000000 */ .word 0x00000000
     /* 54A868 0064A6E8 60F85900 */ .word WantedCheat__6CCheatFv

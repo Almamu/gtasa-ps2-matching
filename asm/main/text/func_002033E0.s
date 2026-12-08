@@ -110,7 +110,7 @@ glabel func_002033E0
     /* 1036E0 00203560 7000013C */  lui        $at, %hi(D_006FF32C)
     /* 1036E4 00203564 02000324 */  addiu      $v1, $zero, 0x2
     /* 1036E8 00203568 080580AF */  sw         $zero, %gp_rel(D_0066B6F8)($gp)
-    /* 1036EC 0020356C C0A083A3 */  sb         $v1, %gp_rel(D_006652B0)($gp)
+    /* 1036EC 0020356C C0A083A3 */  sb         $v1, %gp_rel(gbCineyCamMessageDisplayed)($gp)
     /* 1036F0 00203570 03000324 */  addiu      $v1, $zero, 0x3
     /* 1036F4 00203574 0C0580AF */  sw         $zero, %gp_rel(D_0066B6FC)($gp)
     /* 1036F8 00203578 C4A083AF */  sw         $v1, %gp_rel(D_006652B4)($gp)

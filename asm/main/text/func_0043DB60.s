@@ -543,7 +543,7 @@ glabel func_0043DB60
     /* 33E47C 0043E2FC 1800248E */   lw        $a0, 0x18($s1)
     /* 33E480 0043E300 1800258E */  lw         $a1, 0x18($s1)
     /* 33E484 0043E304 C8FB050C */  jal        func_0017EF20
-    /* 33E488 0043E308 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 33E488 0043E308 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 33E48C 0043E30C 6F00043C */  lui        $a0, %hi(D_006F4BC0)
     /* 33E490 0043E310 2D284000 */  daddu      $a1, $v0, $zero
     /* 33E494 0043E314 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)

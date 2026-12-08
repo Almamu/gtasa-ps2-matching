@@ -1285,7 +1285,7 @@ glabel func_001A0CD0
     /* A20B0 001A1F30 2D280000 */  daddu      $a1, $zero, $zero
     /* A20B4 001A1F34 3800848C */  lw         $a0, 0x38($a0)
     /* A20B8 001A1F38 18188300 */  mult       $v1, $a0, $v1
-    /* A20BC 001A1F3C 2855120C */  jal        func_004954A0
+    /* A20BC 001A1F3C 2855120C */  jal        FindDistanceToNearestMember__9CPedGroupFPP4CPed
     /* A20C0 001A1F40 21204300 */   addu      $a0, $v0, $v1
     /* A20C4 001A1F44 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* A20C8 001A1F48 00088244 */  mtc1       $v0, $f1
@@ -1300,7 +1300,7 @@ glabel func_001A0CD0
     /* A20EC 001A1F6C 2D280000 */  daddu      $a1, $zero, $zero
     /* A20F0 001A1F70 3800848C */  lw         $a0, 0x38($a0)
     /* A20F4 001A1F74 18188300 */  mult       $v1, $a0, $v1
-    /* A20F8 001A1F78 2855120C */  jal        func_004954A0
+    /* A20F8 001A1F78 2855120C */  jal        FindDistanceToNearestMember__9CPedGroupFPP4CPed
     /* A20FC 001A1F7C 21204300 */   addu      $a0, $v0, $v1
     /* A2100 001A1F80 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* A2104 001A1F84 00088244 */  mtc1       $v0, $f1

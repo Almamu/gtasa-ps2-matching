@@ -306,14 +306,15 @@ Int32 CWanted::NumOfHelisRequired()
     if (PoliceBackOff())
         return 0;
 
+    // the cases in this order on the PS2: it tests 6, 5, 4, then 3 (0x27C6AC)
     switch (m_WantedLevel)
     {
+    case WANTED_LEVEL3:
+        return 1;
     case WANTED_LEVEL4:
     case WANTED_LEVEL5:
     case WANTED_LEVEL6:
         return 2;
-    case WANTED_LEVEL3:
-        return 1;
     default:
         return 0;
     }
@@ -744,8 +745,9 @@ void CWanted::Initialise()
 
 void CWanted::Reset()
 {
-    Initialise();
+    // the PS2 calls the (empty) ResetPolicePursuit first (0x27BB30)
     ResetPolicePursuit();
+    Initialise();
 }
 
 void CWanted::RegisterCrime(eCrimeType CrimeType, const CVector &Pos, s_native IDKey, bool bPoliceDontReallyCare)

@@ -241,7 +241,7 @@ glabel func_00890040
     /* 2A04 00890384 A301BE27 */  addiu      $fp, $sp, 0x1A3
   .L00890388:
     /* 2A08 00890388 0000258E */  lw         $a1, 0x0($s1)
-    /* 2A0C 0089038C C6190D0C */  jal        func_00346718
+    /* 2A0C 0089038C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 2A10 00890390 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2A14 00890394 2D984000 */  daddu      $s3, $v0, $zero
     /* 2A18 00890398 15006012 */  beqz       $s3, .L008903F0
@@ -350,7 +350,7 @@ glabel func_00890040
     /* 2BAC 0089052C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2BB0 00890530 E4FD0C0C */  jal        RwFrameAddChild
     /* 2BB4 00890534 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2BB8 00890538 8EE50D0C */  jal        func_00379638
+    /* 2BB8 00890538 8EE50D0C */  jal        RpClumpCreate
     /* 2BBC 0089053C 00000000 */   nop
     /* 2BC0 00890540 040050AC */  sw         $s0, 0x4($v0)
     /* 2BC4 00890544 2D282002 */  daddu      $a1, $s1, $zero

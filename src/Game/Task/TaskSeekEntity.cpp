@@ -189,11 +189,11 @@ CTask *CTaskComplexFollowLeaderInFormation::CreateNextSubTask(CPed *pPed)
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
         break;
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:  // before ENTER_CAR_AS_PASSENGER on the PS2 (its compares' order)
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
+        break;
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER:
         pNextSubTask = CreateFirstSubTask(pPed);
-        break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
         break;
     case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);

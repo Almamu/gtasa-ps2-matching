@@ -119,7 +119,7 @@ glabel func_0089C710
     /* EF20 0089C8A0 83000010 */  b          .L0089CAB0
     /* EF24 0089C8A4 00000000 */   nop
   jlabel .L0089C8A8
-    /* EF28 0089C8A8 1629150C */  jal        func_0054A458
+    /* EF28 0089C8A8 1629150C */  jal        atoi
     /* EF2C 0089C8AC 2D206002 */   daddu     $a0, $s3, $zero
     /* EF30 0089C8B0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* EF34 0089C8B4 03004128 */  slti       $at, $v0, 0x3
@@ -137,17 +137,17 @@ glabel func_0089C710
     /* EF60 0089C8E0 04005024 */   addiu     $s0, $v0, 0x4
     /* EF64 0089C8E4 00000000 */  nop
   jlabel .L0089C8E8
-    /* EF68 0089C8E8 1629150C */  jal        func_0054A458
+    /* EF68 0089C8E8 1629150C */  jal        atoi
     /* EF6C 0089C8EC 2D206002 */   daddu     $a0, $s3, $zero
     /* EF70 0089C8F0 5B000010 */  b          .L0089CA60
     /* EF74 0089C8F4 000022A6 */   sh        $v0, 0x0($s1)
   jlabel .L0089C8F8
-    /* EF78 0089C8F8 1629150C */  jal        func_0054A458
+    /* EF78 0089C8F8 1629150C */  jal        atoi
     /* EF7C 0089C8FC 2D206002 */   daddu     $a0, $s3, $zero
     /* EF80 0089C900 57000010 */  b          .L0089CA60
     /* EF84 0089C904 000002A6 */   sh        $v0, 0x0($s0)
   jlabel .L0089C908
-    /* EF88 0089C908 1629150C */  jal        func_0054A458
+    /* EF88 0089C908 1629150C */  jal        atoi
     /* EF8C 0089C90C 2D206002 */   daddu     $a0, $s3, $zero
     /* EF90 0089C910 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* EF94 0089C914 803E023C */  lui        $v0, (0x3E800000 >> 16)
@@ -170,32 +170,32 @@ glabel func_0089C710
     /* EFD0 0089C950 43000010 */  b          .L0089CA60
     /* EFD4 0089C954 080000E6 */   swc1      $f0, 0x8($s0)
   jlabel .L0089C958
-    /* EFD8 0089C958 1629150C */  jal        func_0054A458
+    /* EFD8 0089C958 1629150C */  jal        atoi
     /* EFDC 0089C95C 2D206002 */   daddu     $a0, $s3, $zero
     /* EFE0 0089C960 3F000010 */  b          .L0089CA60
     /* EFE4 0089C964 0C0002A2 */   sb        $v0, 0xC($s0)
   jlabel .L0089C968
-    /* EFE8 0089C968 1629150C */  jal        func_0054A458
+    /* EFE8 0089C968 1629150C */  jal        atoi
     /* EFEC 0089C96C 2D206002 */   daddu     $a0, $s3, $zero
     /* EFF0 0089C970 3B000010 */  b          .L0089CA60
     /* EFF4 0089C974 0D0002A2 */   sb        $v0, 0xD($s0)
   jlabel .L0089C978
-    /* EFF8 0089C978 1629150C */  jal        func_0054A458
+    /* EFF8 0089C978 1629150C */  jal        atoi
     /* EFFC 0089C97C 2D206002 */   daddu     $a0, $s3, $zero
     /* F000 0089C980 37000010 */  b          .L0089CA60
     /* F004 0089C984 0E0002A2 */   sb        $v0, 0xE($s0)
   jlabel .L0089C988
-    /* F008 0089C988 1629150C */  jal        func_0054A458
+    /* F008 0089C988 1629150C */  jal        atoi
     /* F00C 0089C98C 2D206002 */   daddu     $a0, $s3, $zero
     /* F010 0089C990 33000010 */  b          .L0089CA60
     /* F014 0089C994 100002A2 */   sb        $v0, 0x10($s0)
   jlabel .L0089C998
-    /* F018 0089C998 1629150C */  jal        func_0054A458
+    /* F018 0089C998 1629150C */  jal        atoi
     /* F01C 0089C99C 2D206002 */   daddu     $a0, $s3, $zero
     /* F020 0089C9A0 2F000010 */  b          .L0089CA60
     /* F024 0089C9A4 110002A2 */   sb        $v0, 0x11($s0)
   jlabel .L0089C9A8
-    /* F028 0089C9A8 1629150C */  jal        func_0054A458
+    /* F028 0089C9A8 1629150C */  jal        atoi
     /* F02C 0089C9AC 2D206002 */   daddu     $a0, $s3, $zero
     /* F030 0089C9B0 2B000010 */  b          .L0089CA60
     /* F034 0089C9B4 0F0002A2 */   sb        $v0, 0xF($s0)

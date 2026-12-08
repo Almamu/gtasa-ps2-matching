@@ -37,7 +37,7 @@ glabel func_004818C0
     /* 381AA0 00481920 05000010 */  b          .L00481938
     /* 381AA4 00481924 2D804000 */   daddu     $s0, $v0, $zero
   .L00481928:
-    /* 381AA8 00481928 7409040C */  jal        func_001025D0
+    /* 381AA8 00481928 7409040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociation
     /* 381AAC 0048192C 2D200002 */   daddu     $a0, $s0, $zero
     /* 381AB0 00481930 2D804000 */  daddu      $s0, $v0, $zero
     /* 381AB4 00481934 00000000 */  nop

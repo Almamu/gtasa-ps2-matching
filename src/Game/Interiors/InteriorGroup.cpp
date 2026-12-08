@@ -1004,7 +1004,7 @@ void InteriorGroup_c::ReferenceAnims()
         CAnimBlock *pAnimBlock = &CAnimManager::ms_aAnimBlocks[blockIndex];
         if (pAnimBlock->m_loaded != true)
         {
-            CStreaming::RequestAnimations(blockIndex, STRFLAG_LOADSCENE);  // the PS2 requests with 0x20 (PC: 8)
+            CStreaming::RequestAnimations(blockIndex, STRFLAG_FORCE_LOAD);
         }
         else
         {

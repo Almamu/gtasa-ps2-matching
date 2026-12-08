@@ -140,9 +140,9 @@ glabel func_001A84E0
     /* A8844 001A86C4 00000000 */   nop
     /* A8848 001A86C8 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* A884C 001A86CC FFFF1024 */  addiu      $s0, $zero, -0x1
-    /* A8850 001A86D0 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* A8850 001A86D0 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* A8854 001A86D4 07000224 */  addiu      $v0, $zero, 0x7
-    /* A8858 001A86D8 6C90090C */  jal        func_002641B0
+    /* A8858 001A86D8 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* A885C 001A86DC 0B804300 */   movn      $s0, $v0, $v1
     /* A8860 001A86E0 48B8060C */  jal        func_001AE120
     /* A8864 001A86E4 2D884000 */   daddu     $s1, $v0, $zero

@@ -937,14 +937,15 @@ CTask *CTaskComplexWalkAlongsidePed::CreateNextSubTask(CPed *pPed)
     CTask *pNewSubTask = NULL;
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        pNewSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
-        break;
+    // the PS2's case order (its compares run from the last case up)
     case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
         pNewSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
         break;
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
         pNewSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
+        break;
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        pNewSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
         break;
     }
 

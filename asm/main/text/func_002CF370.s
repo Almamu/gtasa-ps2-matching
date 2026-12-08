@@ -17,8 +17,8 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF500 002CF380 2D900000 */  daddu      $s2, $zero, $zero
     /* 1CF504 002CF384 0000B07F */  sq         $s0, 0x0($sp)
     /* 1CF508 002CF388 2D888000 */  daddu      $s1, $a0, $zero
-    /* 1CF50C 002CF38C 8000103C */  lui        $s0, %hi(D_007FE7B0)
-    /* 1CF510 002CF390 B0E71026 */  addiu      $s0, $s0, %lo(D_007FE7B0)
+    /* 1CF50C 002CF38C 8000103C */  lui        $s0, %hi(ms_pedsLoaded__10CStreaming)
+    /* 1CF510 002CF390 B0E71026 */  addiu      $s0, $s0, %lo(ms_pedsLoaded__10CStreaming)
     /* 1CF514 002CF394 00000000 */  nop
   .L002CF398:
     /* 1CF518 002CF398 0000248E */  lw         $a0, 0x0($s1)
@@ -27,9 +27,9 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF524 002CF3A4 0000048E */  lw         $a0, 0x0($s0)
     /* 1CF528 002CF3A8 7D008004 */  bltz       $a0, .L002CF5A0
     /* 1CF52C 002CF3AC 40180400 */   sll       $v1, $a0, 1
-    /* 1CF530 002CF3B0 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CF530 002CF3B0 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CF534 002CF3B4 21186400 */  addu       $v1, $v1, $a0
-    /* 1CF538 002CF3B8 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CF538 002CF3B8 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CF53C 002CF3BC 80180300 */  sll        $v1, $v1, 2
     /* 1CF540 002CF3C0 21104300 */  addu       $v0, $v0, $v1
     /* 1CF544 002CF3C4 06004390 */  lbu        $v1, 0x6($v0)
@@ -47,7 +47,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF574 002CF3F4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CF578 002CF3F8 23008314 */  bne        $a0, $v1, .L002CF488
     /* 1CF57C 002CF3FC 00000000 */   nop
-    /* 1CF580 002CF400 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF580 002CF400 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF584 002CF404 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CF588 002CF408 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CF58C 002CF40C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -68,7 +68,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF5C8 002CF448 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CF5CC 002CF44C 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CF5D0 002CF450 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CF5D4 002CF454 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF5D4 002CF454 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF5D8 002CF458 40180400 */  sll        $v1, $a0, 1
     /* 1CF5DC 002CF45C 21186400 */  addu       $v1, $v1, $a0
     /* 1CF5E0 002CF460 80180300 */  sll        $v1, $v1, 2
@@ -85,9 +85,9 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
   .L002CF488:
     /* 1CF608 002CF488 0000048E */  lw         $a0, 0x0($s0)
     /* 1CF60C 002CF48C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CF610 002CF490 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CF610 002CF490 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CF614 002CF494 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CF618 002CF498 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CF618 002CF498 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CF61C 002CF49C 80200400 */  sll        $a0, $a0, 2
     /* 1CF620 002CF4A0 21186400 */  addu       $v1, $v1, $a0
     /* 1CF624 002CF4A4 0000638C */  lw         $v1, 0x0($v1)
@@ -112,7 +112,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF670 002CF4F0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CF674 002CF4F4 24008314 */  bne        $a0, $v1, .L002CF588
     /* 1CF678 002CF4F8 00000000 */   nop
-    /* 1CF67C 002CF4FC F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF67C 002CF4FC F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF680 002CF500 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CF684 002CF504 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CF688 002CF508 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -133,7 +133,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF6C4 002CF544 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CF6C8 002CF548 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CF6CC 002CF54C 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CF6D0 002CF550 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF6D0 002CF550 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF6D4 002CF554 40180400 */  sll        $v1, $a0, 1
     /* 1CF6D8 002CF558 21186400 */  addu       $v1, $v1, $a0
     /* 1CF6DC 002CF55C 80180300 */  sll        $v1, $v1, 2
@@ -173,9 +173,9 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF754 002CF5D4 0000048E */  lw         $a0, 0x0($s0)
     /* 1CF758 002CF5D8 7D008004 */  bltz       $a0, .L002CF7D0
     /* 1CF75C 002CF5DC 40280400 */   sll       $a1, $a0, 1
-    /* 1CF760 002CF5E0 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CF760 002CF5E0 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CF764 002CF5E4 2128A400 */  addu       $a1, $a1, $a0
-    /* 1CF768 002CF5E8 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CF768 002CF5E8 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CF76C 002CF5EC 80280500 */  sll        $a1, $a1, 2
     /* 1CF770 002CF5F0 21186500 */  addu       $v1, $v1, $a1
     /* 1CF774 002CF5F4 06006590 */  lbu        $a1, 0x6($v1)
@@ -193,7 +193,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF7A4 002CF624 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1CF7A8 002CF628 2300A414 */  bne        $a1, $a0, .L002CF6B8
     /* 1CF7AC 002CF62C 00000000 */   nop
-    /* 1CF7B0 002CF630 F00C868F */  lw         $a2, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF7B0 002CF630 F00C868F */  lw         $a2, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF7B4 002CF634 AA2A043C */  lui        $a0, (0x2AAAAAAB >> 16)
     /* 1CF7B8 002CF638 080D8A8F */  lw         $t2, %gp_rel(D_0066BEF8)($gp)
     /* 1CF7BC 002CF63C ABAA8934 */  ori        $t1, $a0, (0x2AAAAAAB & 0xFFFF)
@@ -214,7 +214,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF7F8 002CF678 020064A4 */  sh         $a0, 0x2($v1)
     /* 1CF7FC 002CF67C 000046A5 */  sh         $a2, 0x0($t2)
     /* 1CF800 002CF680 00006584 */  lh         $a1, 0x0($v1)
-    /* 1CF804 002CF684 F00C838F */  lw         $v1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF804 002CF684 F00C838F */  lw         $v1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF808 002CF688 40200500 */  sll        $a0, $a1, 1
     /* 1CF80C 002CF68C 21208500 */  addu       $a0, $a0, $a1
     /* 1CF810 002CF690 80200400 */  sll        $a0, $a0, 2
@@ -231,9 +231,9 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
   .L002CF6B8:
     /* 1CF838 002CF6B8 0000058E */  lw         $a1, 0x0($s0)
     /* 1CF83C 002CF6BC 7B00043C */  lui        $a0, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CF840 002CF6C0 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1CF840 002CF6C0 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CF844 002CF6C4 80888424 */  addiu      $a0, $a0, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CF848 002CF6C8 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1CF848 002CF6C8 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CF84C 002CF6CC 80280500 */  sll        $a1, $a1, 2
     /* 1CF850 002CF6D0 21208500 */  addu       $a0, $a0, $a1
     /* 1CF854 002CF6D4 0000848C */  lw         $a0, 0x0($a0)
@@ -258,7 +258,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF8A0 002CF720 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1CF8A4 002CF724 2400A414 */  bne        $a1, $a0, .L002CF7B8
     /* 1CF8A8 002CF728 00000000 */   nop
-    /* 1CF8AC 002CF72C F00C868F */  lw         $a2, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF8AC 002CF72C F00C868F */  lw         $a2, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF8B0 002CF730 AA2A043C */  lui        $a0, (0x2AAAAAAB >> 16)
     /* 1CF8B4 002CF734 080D8A8F */  lw         $t2, %gp_rel(D_0066BEF8)($gp)
     /* 1CF8B8 002CF738 ABAA8934 */  ori        $t1, $a0, (0x2AAAAAAB & 0xFFFF)
@@ -279,7 +279,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF8F4 002CF774 020064A4 */  sh         $a0, 0x2($v1)
     /* 1CF8F8 002CF778 000046A5 */  sh         $a2, 0x0($t2)
     /* 1CF8FC 002CF77C 00006584 */  lh         $a1, 0x0($v1)
-    /* 1CF900 002CF780 F00C838F */  lw         $v1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF900 002CF780 F00C838F */  lw         $v1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF904 002CF784 40200500 */  sll        $a0, $a1, 1
     /* 1CF908 002CF788 21208500 */  addu       $a0, $a0, $a1
     /* 1CF90C 002CF78C 80200400 */  sll        $a0, $a0, 2

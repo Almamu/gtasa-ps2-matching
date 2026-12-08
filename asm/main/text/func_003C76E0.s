@@ -34,7 +34,7 @@ glabel func_003C76E0
     /* 2C78B4 003C7734 00024230 */  andi       $v0, $v0, 0x200
     /* 2C78B8 003C7738 35004010 */  beqz       $v0, .L003C7810
     /* 2C78BC 003C773C 0100732C */   sltiu     $s3, $v1, 0x1
-    /* 2C78C0 003C7740 8EE50D0C */  jal        func_00379638
+    /* 2C78C0 003C7740 8EE50D0C */  jal        RpClumpCreate
     /* 2C78C4 003C7744 00000000 */   nop
     /* 2C78C8 003C7748 78FE0C0C */  jal        RwFrameCreate
     /* 2C78CC 003C774C 2D984000 */   daddu     $s3, $v0, $zero

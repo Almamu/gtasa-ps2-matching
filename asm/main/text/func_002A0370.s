@@ -17,7 +17,7 @@ glabel func_002A0370
     /* 1A0500 002A0380 1000B17F */  sq         $s1, 0x10($sp)
     /* 1A0504 002A0384 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A0508 002A0388 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1A050C 002A038C 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 1A050C 002A038C 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A0510 002A0390 C0180500 */  sll        $v1, $a1, 3
     /* 1A0514 002A0394 23186500 */  subu       $v1, $v1, $a1
     /* 1A0518 002A0398 00190300 */  sll        $v1, $v1, 4
@@ -96,7 +96,7 @@ glabel func_002A0370
     /* 1A062C 002A04AC 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A0630 002A04B0 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A0634 002A04B4 00000000 */   nop
-    /* 1A0638 002A04B8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1A0638 002A04B8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A063C 002A04BC 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A0640 002A04C0 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* 1A0644 002A04C4 D823090C */  jal        GetPad__4CPadFi

@@ -101,7 +101,7 @@ glabel func_0088DA00
     /* 1D0 0088DB50 2D204002 */   daddu     $a0, $s2, $zero
     /* 1D4 0088DB54 1E014010 */  beqz       $v0, .L0088DFD0
     /* 1D8 0088DB58 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1DC 0088DB5C 04FF0A0C */  jal        func_002BFC10
+    /* 1DC 0088DB5C 04FF0A0C */  jal        AddImageToList__10CStreamingFPCcb
     /* 1E0 0088DB60 01000524 */   addiu     $a1, $zero, 0x1
     /* 1E4 0088DB64 1A010010 */  b          .L0088DFD0
     /* 1E8 0088DB68 00000000 */   nop

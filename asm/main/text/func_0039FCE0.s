@@ -139,7 +139,7 @@ glabel func_0039FCE0
     /* 2A0028 0039FEA8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2A002C 0039FEAC 60000524 */   addiu     $a1, $zero, 0x60
     /* 2A0030 0039FEB0 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 2A0034 0039FEB4 C86B080C */  jal        func_0021AF20
+    /* 2A0034 0039FEB4 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 2A0038 0039FEB8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 2A003C 0039FEBC 06004014 */  bnez       $v0, .L0039FED8
     /* 2A0040 0039FEC0 7000043C */   lui       $a0, %hi(D_006FFA40)

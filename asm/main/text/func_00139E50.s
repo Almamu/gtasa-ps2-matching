@@ -434,7 +434,7 @@ glabel func_00139E50
     /* 3A608 0013A488 2D204000 */  daddu      $a0, $v0, $zero
     /* 3A60C 0013A48C 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 3A610 0013A490 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3A614 0013A494 0C1E090C */  jal        func_00247830
+    /* 3A614 0013A494 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 3A618 0013A498 2D380000 */   daddu     $a3, $zero, $zero
   .L0013A49C:
     /* 3A61C 0013A49C 01000224 */  addiu      $v0, $zero, 0x1

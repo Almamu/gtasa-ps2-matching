@@ -199,9 +199,9 @@ glabel func_002C5970
   .L002C5C18:
     /* 1C5D98 002C5C18 40101000 */  sll        $v0, $s0, 1
     /* 1C5D9C 002C5C1C 21105000 */  addu       $v0, $v0, $s0
-    /* 1C5DA0 002C5C20 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1C5DA0 002C5C20 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C5DA4 002C5C24 80200200 */  sll        $a0, $v0, 2
-    /* 1C5DA8 002C5C28 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1C5DA8 002C5C28 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C5DAC 002C5C2C 21186400 */  addu       $v1, $v1, $a0
     /* 1C5DB0 002C5C30 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C5DB4 002C5C34 00006384 */  lh         $v1, 0x0($v1)

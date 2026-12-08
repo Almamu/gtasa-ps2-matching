@@ -180,7 +180,7 @@ glabel func_0014F000
     /* 4F3F4 0014F274 00608044 */  mtc1       $zero, $f12
     /* 4F3F8 0014F278 DC0922A2 */  sb         $v0, 0x9DC($s1)
     /* 4F3FC 0014F27C 34012426 */  addiu      $a0, $s1, 0x134
-    /* 4F400 0014F280 28B5150C */  jal        func_0056D4A0
+    /* 4F400 0014F280 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 4F404 0014F284 73000524 */   addiu     $a1, $zero, 0x73
   .L0014F288:
     /* 4F408 0014F288 2D184002 */  daddu      $v1, $s2, $zero
@@ -574,7 +574,7 @@ glabel func_0014F000
   .L0014F830:
     /* 4F9B0 0014F830 DC092292 */  lbu        $v0, 0x9DC($s1)
     /* 4F9B4 0014F834 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 4F9B8 0014F838 4037120C */  jal        func_0048DD00
+    /* 4F9B8 0014F838 4037120C */  jal        Blood__13CLocalisationFv
     /* 4F9BC 0014F83C DC0922A2 */   sb        $v0, 0x9DC($s1)
     /* 4F9C0 0014F840 27004010 */  beqz       $v0, .L0014F8E0
     /* 4F9C4 0014F844 00000000 */   nop

@@ -130,7 +130,7 @@ glabel func_00142860
     /* 42B98 00142A18 2D200002 */   daddu     $a0, $s0, $zero
     /* 42B9C 00142A1C 2D280000 */  daddu      $a1, $zero, $zero
     /* 42BA0 00142A20 B000A627 */  addiu      $a2, $sp, 0xB0
-    /* 42BA4 00142A24 C03A0A0C */  jal        func_0028EB00
+    /* 42BA4 00142A24 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 42BA8 00142A28 2D380000 */   daddu     $a3, $zero, $zero
     /* 42BAC 00142A2C 8C03258E */  lw         $a1, 0x38C($s1)
     /* 42BB0 00142A30 B800A0C7 */  lwc1       $f0, 0xB8($sp)
@@ -297,7 +297,7 @@ glabel func_00142860
     /* 42E18 00142C98 14000224 */  addiu      $v0, $zero, 0x14
     /* 42E1C 00142C9C 34012426 */  addiu      $a0, $s1, 0x134
     /* 42E20 00142CA0 C80822A6 */  sh         $v0, 0x8C8($s1)
-    /* 42E24 00142CA4 28B5150C */  jal        func_0056D4A0
+    /* 42E24 00142CA4 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 42E28 00142CA8 6E000524 */   addiu     $a1, $zero, 0x6E
     /* 42E2C 00142CAC 1C000010 */  b          .L00142D20
     /* 42E30 00142CB0 01001264 */   daddiu    $s2, $zero, 0x1
@@ -327,7 +327,7 @@ glabel func_00142860
     /* 42E88 00142D08 00000000 */   nop
     /* 42E8C 00142D0C 00608044 */  mtc1       $zero, $f12
     /* 42E90 00142D10 34012426 */  addiu      $a0, $s1, 0x134
-    /* 42E94 00142D14 28B5150C */  jal        func_0056D4A0
+    /* 42E94 00142D14 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 42E98 00142D18 6F000524 */   addiu     $a1, $zero, 0x6F
     /* 42E9C 00142D1C 00000000 */  nop
   .L00142D20:
@@ -335,7 +335,7 @@ glabel func_00142860
     /* 42EA4 00142D24 2D208002 */   daddu     $a0, $s4, $zero
     /* 42EA8 00142D28 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 42EAC 00142D2C 00000000 */   nop
-    /* 42EB0 00142D30 B025090C */  jal        func_002496C0
+    /* 42EB0 00142D30 B025090C */  jal        HornJustDown__4CPadFv
     /* 42EB4 00142D34 2D204000 */   daddu     $a0, $v0, $zero
     /* 42EB8 00142D38 AF004010 */  beqz       $v0, .L00142FF8
     /* 42EBC 00142D3C 00000000 */   nop
@@ -371,7 +371,7 @@ glabel func_00142860
     /* 42F28 00142DA8 42100146 */  mul.s      $f1, $f2, $f1
     /* 42F2C 00142DAC 2D200002 */  daddu      $a0, $s0, $zero
     /* 42F30 00142DB0 01000146 */  sub.s      $f0, $f0, $f1
-    /* 42F34 00142DB4 C03A0A0C */  jal        func_0028EB00
+    /* 42F34 00142DB4 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 42F38 00142DB8 A00040E4 */   swc1      $f0, 0xA0($v0)
     /* 42F3C 00142DBC B800A1C7 */  lwc1       $f1, 0xB8($sp)
     /* 42F40 00142DC0 FFFF8232 */  andi       $v0, $s4, 0xFFFF
@@ -434,7 +434,7 @@ glabel func_00142860
     /* 4301C 00142E9C 00000000 */   nop
     /* 43020 00142EA0 00608044 */  mtc1       $zero, $f12
     /* 43024 00142EA4 34012426 */  addiu      $a0, $s1, 0x134
-    /* 43028 00142EA8 28B5150C */  jal        func_0056D4A0
+    /* 43028 00142EA8 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 4302C 00142EAC 6D000524 */   addiu     $a1, $zero, 0x6D
     /* 43030 00142EB0 25020010 */  b          .L00143748
     /* 43034 00142EB4 00000000 */   nop
@@ -457,7 +457,7 @@ glabel func_00142860
     /* 43070 00142EF0 42100146 */  mul.s      $f1, $f2, $f1
     /* 43074 00142EF4 2D200002 */  daddu      $a0, $s0, $zero
     /* 43078 00142EF8 01000146 */  sub.s      $f0, $f0, $f1
-    /* 4307C 00142EFC C03A0A0C */  jal        func_0028EB00
+    /* 4307C 00142EFC C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 43080 00142F00 A00040E4 */   swc1      $f0, 0xA0($v0)
     /* 43084 00142F04 B800A1C7 */  lwc1       $f1, 0xB8($sp)
     /* 43088 00142F08 FFFF8232 */  andi       $v0, $s4, 0xFFFF
@@ -518,7 +518,7 @@ glabel func_00142860
     /* 4315C 00142FDC 00000000 */   nop
     /* 43160 00142FE0 00608044 */  mtc1       $zero, $f12
     /* 43164 00142FE4 34012426 */  addiu      $a0, $s1, 0x134
-    /* 43168 00142FE8 28B5150C */  jal        func_0056D4A0
+    /* 43168 00142FE8 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 4316C 00142FEC 6B000524 */   addiu     $a1, $zero, 0x6B
     /* 43170 00142FF0 D5010010 */  b          .L00143748
     /* 43174 00142FF4 00000000 */   nop
@@ -678,7 +678,7 @@ glabel func_00142860
     /* 433C4 00143244 A00000E5 */  swc1       $f0, 0xA0($t0)
     /* 433C8 00143248 02200346 */  mul.s      $f0, $f4, $f3
     /* 433CC 0014324C 80CD0146 */  add.s      $f22, $f25, $f1
-    /* 433D0 00143250 C03A0A0C */  jal        func_0028EB00
+    /* 433D0 00143250 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 433D4 00143254 00BD0046 */   add.s     $f20, $f23, $f0
     /* 433D8 00143258 B800A2C7 */  lwc1       $f2, 0xB8($sp)
     /* 433DC 0014325C FFFF8332 */  andi       $v1, $s4, 0xFFFF
@@ -844,7 +844,7 @@ glabel func_00142860
     /* 43634 001434B4 A00060E4 */  swc1       $f0, 0xA0($v1)
     /* 43638 001434B8 02200346 */  mul.s      $f0, $f4, $f3
     /* 4363C 001434BC 80E50146 */  add.s      $f22, $f28, $f1
-    /* 43640 001434C0 C03A0A0C */  jal        func_0028EB00
+    /* 43640 001434C0 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 43644 001434C4 00D50046 */   add.s     $f20, $f26, $f0
     /* 43648 001434C8 B800A2C7 */  lwc1       $f2, 0xB8($sp)
     /* 4364C 001434CC FFFF8332 */  andi       $v1, $s4, 0xFFFF
@@ -988,7 +988,7 @@ glabel func_00142860
     /* 43854 001436D4 00000000 */   nop
     /* 43858 001436D8 00608044 */  mtc1       $zero, $f12
     /* 4385C 001436DC 34012426 */  addiu      $a0, $s1, 0x134
-    /* 43860 001436E0 28B5150C */  jal        func_0056D4A0
+    /* 43860 001436E0 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 43864 001436E4 6B000524 */   addiu     $a1, $zero, 0x6B
     /* 43868 001436E8 17000010 */  b          .L00143748
     /* 4386C 001436EC 00000000 */   nop
@@ -1001,7 +1001,7 @@ glabel func_00142860
     /* 43884 00143704 00000000 */   nop
     /* 43888 00143708 00608044 */  mtc1       $zero, $f12
     /* 4388C 0014370C 34012426 */  addiu      $a0, $s1, 0x134
-    /* 43890 00143710 28B5150C */  jal        func_0056D4A0
+    /* 43890 00143710 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 43894 00143714 6D000524 */   addiu     $a1, $zero, 0x6D
     /* 43898 00143718 0B000010 */  b          .L00143748
     /* 4389C 0014371C 00000000 */   nop
@@ -1014,7 +1014,7 @@ glabel func_00142860
     /* 438B4 00143734 00000000 */   nop
     /* 438B8 00143738 00608044 */  mtc1       $zero, $f12
     /* 438BC 0014373C 34012426 */  addiu      $a0, $s1, 0x134
-    /* 438C0 00143740 28B5150C */  jal        func_0056D4A0
+    /* 438C0 00143740 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 438C4 00143744 6B000524 */   addiu     $a1, $zero, 0x6B
   .L00143748:
     /* 438C8 00143748 17004012 */  beqz       $s2, .L001437A8

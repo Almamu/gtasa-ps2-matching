@@ -1297,9 +1297,9 @@ CTask *CTaskComplexFollowPointRoute::ControlSubTask(CPed *pPed)
         return CreateFirstSubTask(pPed);
     if (m_bUseBlending && m_pSubTask->GetTaskType() == CTaskTypes::TASK_NONE)
     {
-        m_bWillSlowDown = false;
+        m_bSpeedingUp = false;  // the PS2 clears them in this order
         m_bSlowingDown = false;
-        m_bSpeedingUp = false;
+        m_bWillSlowDown = false;
         return m_pSubTask;
     }
     if (m_bUseBlending)
@@ -1342,6 +1342,7 @@ CTask *CTaskComplexFollowPointRoute::ControlSubTask(CPed *pPed)
                 ((CTaskSimpleGoToPointFine *)m_pSubTask)->SetMoveRatio(r);
             }
         }
+        return m_pSubTask;  // the PS2 returns at the end of this block too (a branch of its own)
     }
     return m_pSubTask;
 }
@@ -1710,6 +1711,7 @@ CTask *CTaskComplexFollowNodeRoute::ControlSubTask(CPed *pPed)
                 ((CTaskSimpleGoToPointFine *)m_pSubTask)->SetMoveRatio(r);
             }
         }
+        return m_pSubTask;  // the PS2 returns at the end of this block too (a branch of its own)
     }
     return m_pSubTask;
 }

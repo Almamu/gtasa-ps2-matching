@@ -1829,7 +1829,7 @@ glabel func_001346E0
     /* 36314 00136194 2083A524 */  addiu      $a1, $a1, %lo(D_00688320)
     /* 36318 00136198 E000AA27 */  addiu      $t2, $sp, 0xE0
     /* 3631C 0013619C 2D480001 */  daddu      $t1, $t0, $zero
-    /* 36320 001361A0 788E040C */  jal        func_001239E0
+    /* 36320 001361A0 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 36324 001361A4 2D580000 */   daddu     $t3, $zero, $zero
     /* 36328 001361A8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3632C 001361AC 2D800000 */  daddu      $s0, $zero, $zero

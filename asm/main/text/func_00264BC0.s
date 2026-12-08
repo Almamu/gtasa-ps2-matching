@@ -29,7 +29,7 @@ glabel func_00264BC0
     /* 164D80 00264C00 1E00A490 */  lbu        $a0, 0x1E($a1)
     /* 164D84 00264C04 24108200 */  and        $v0, $a0, $v0
     /* 164D88 00264C08 25104300 */  or         $v0, $v0, $v1
-    /* 164D8C 00264C0C 70280A0C */  jal        func_0028A1C0
+    /* 164D8C 00264C0C 70280A0C */  jal        StopAllLawEnforcersInTheirTracks__6CWorldFv
     /* 164D90 00264C10 1E00A2A0 */   sb        $v0, 0x1E($a1)
     /* 164D94 00264C14 6E000296 */  lhu        $v0, 0x6E($s0)
     /* 164D98 00264C18 20004234 */  ori        $v0, $v0, 0x20
@@ -145,7 +145,7 @@ glabel func_00264BC0
   .L00264DB8:
     /* 164F38 00264DB8 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 164F3C 00264DBC B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
-    /* 164F40 00264DC0 547A0A0C */  jal        func_0029E950
+    /* 164F40 00264DC0 547A0A0C */  jal        ExtinguishPoint__12CFireManagerF7CVectorf
     /* 164F44 00264DC4 06A30046 */   mov.s     $f12, $f20
     /* 164F48 00264DC8 0000248E */  lw         $a0, 0x0($s1)
     /* 164F4C 00264DCC A5048290 */  lbu        $v0, 0x4A5($a0)
@@ -195,7 +195,7 @@ glabel func_00264BC0
     /* 164FE4 00264E64 00000000 */   nop
     /* 164FE8 00264E68 BCCA040C */  jal        RemoveAllProjectiles__15CProjectileInfoFv
     /* 164FEC 00264E6C 00000000 */   nop
-    /* 164FF0 00264E70 E4250A0C */  jal        func_00289790
+    /* 164FF0 00264E70 E4250A0C */  jal        SetAllCarsCanBeDamaged__6CWorldFb
     /* 164FF4 00264E74 2D200000 */   daddu     $a0, $zero, $zero
     /* 164FF8 00264E78 0000248E */  lw         $a0, 0x0($s1)
     /* 164FFC 00264E7C A5048290 */  lbu        $v0, 0x4A5($a0)
@@ -239,7 +239,7 @@ glabel func_00264BC0
     /* 165080 00264F00 080080E4 */  swc1       $f0, 0x8($a0)
     /* 165084 00264F04 00000000 */  nop
   .L00264F08:
-    /* 165088 00264F08 04260A0C */  jal        func_00289810
+    /* 165088 00264F08 04260A0C */  jal        ExtinguishAllCarFiresInArea__6CWorldF7CVectorf
     /* 16508C 00264F0C 06A30046 */   mov.s     $f12, $f20
     /* 165090 00264F10 C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* 165094 00264F14 0000248E */   lw        $a0, 0x0($s1)
@@ -304,7 +304,7 @@ glabel func_00264BC0
     /* 16517C 00264FFC 34006290 */  lbu        $v0, 0x34($v1)
     /* 165180 00265000 24104800 */  and        $v0, $v0, $t0
     /* 165184 00265004 25104500 */  or         $v0, $v0, $a1
-    /* 165188 00265008 E4250A0C */  jal        func_00289790
+    /* 165188 00265008 E4250A0C */  jal        SetAllCarsCanBeDamaged__6CWorldFb
     /* 16518C 0026500C 340062A0 */   sb        $v0, 0x34($v1)
   .L00265010:
     /* 165190 00265010 4000BFDF */  ld         $ra, 0x40($sp)

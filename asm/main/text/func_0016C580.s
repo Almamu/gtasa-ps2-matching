@@ -12,6 +12,6 @@ nonmatching IsVehiclePointerValid_NotInWorld__FP8CVehicle, 0xC
 glabel IsVehiclePointerValid_NotInWorld__FP8CVehicle
     /* 6C700 0016C580 2D288000 */  daddu      $a1, $a0, $zero
     /* 6C704 0016C584 D8FB0508 */  j          func_0017EF60
-    /* 6C708 0016C588 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 6C708 0016C588 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
 endlabel IsVehiclePointerValid_NotInWorld__FP8CVehicle
     /* 6C70C 0016C58C 00000000 */  nop

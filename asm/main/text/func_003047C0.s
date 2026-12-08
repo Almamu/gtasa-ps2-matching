@@ -18,9 +18,9 @@ glabel func_003047C0
     /* 204954 003047D4 2000B27F */  sq         $s2, 0x20($sp)
     /* 204958 003047D8 1000B17F */  sq         $s1, 0x10($sp)
     /* 20495C 003047DC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 204960 003047E0 3C210B0C */  jal        func_002C84F0
+    /* 204960 003047E0 3C210B0C */  jal        LoadInitialPeds__10CStreamingFv
     /* 204964 003047E4 A80F80A3 */   sb        $zero, %gp_rel(D_0066C198)($gp)
-    /* 204968 003047E8 48210B0C */  jal        func_002C8520
+    /* 204968 003047E8 48210B0C */  jal        LoadInitialWeapons__10CStreamingFv
     /* 20496C 003047EC 00000000 */   nop
     /* 204970 003047F0 4C90090C */  jal        FindPlayerPed__Fi
     /* 204974 003047F4 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -39,8 +39,8 @@ glabel func_003047C0
     /* 2049A4 00304824 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 2049A8 00304828 01000524 */   addiu     $a1, $zero, 0x1
     /* 2049AC 0030482C 0C00528C */  lw         $s2, 0xC($v0)
-    /* 2049B0 00304830 7C00033C */  lui        $v1, %hi(D_007C3D70)
-    /* 2049B4 00304834 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 2049B0 00304830 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
+    /* 2049B4 00304834 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 2049B8 00304838 08000524 */  addiu      $a1, $zero, 0x8
     /* 2049BC 0030483C 40301200 */  sll        $a2, $s2, 1
     /* 2049C0 00304840 F8FF0224 */  addiu      $v0, $zero, -0x8

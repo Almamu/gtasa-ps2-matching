@@ -1208,8 +1208,8 @@ Int32 CStats::ConvertToMins(Int32 TimeInSecs)
 
     while (TimeInSecs > 59)
     {
+        theCurrentTime++;  // ahead of the subtraction on the PS2 (0x2D6478)
         TimeInSecs -= 60;
-        theCurrentTime++;
     }
 
     return theCurrentTime;

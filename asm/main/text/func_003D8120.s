@@ -21,7 +21,7 @@ glabel func_003D8120
     /* 2D82C0 003D8140 FE160200 */  dsrl32     $v0, $v0, 27
     /* 2D82C4 003D8144 06004010 */  beqz       $v0, .L003D8160
     /* 2D82C8 003D8148 2D888000 */   daddu     $s1, $a0, $zero
-    /* 2D82CC 003D814C FC35050C */  jal        func_0014D7F0
+    /* 2D82CC 003D814C FC35050C */  jal        ProcessAI__11CAutomobileFRUi
     /* 2D82D0 003D8150 00000000 */   nop
     /* 2D82D4 003D8154 FC010010 */  b          .L003D8948
     /* 2D82D8 003D8158 00000000 */   nop

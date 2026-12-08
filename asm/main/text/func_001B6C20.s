@@ -104,7 +104,7 @@ glabel func_001B6C20
     /* B6EF8 001B6D78 00000000 */   nop
     /* B6EFC 001B6D7C 00000000 */  nop
   .L001B6D80:
-    /* B6F00 001B6D80 C8F6060C */  jal        func_001BDB20
+    /* B6F00 001B6D80 C8F6060C */  jal        FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
     /* B6F04 001B6D84 2D200002 */   daddu     $a0, $s0, $zero
     /* B6F08 001B6D88 D80302A2 */  sb         $v0, 0x3D8($s0)
     /* B6F0C 001B6D8C 00000000 */  nop
@@ -5060,7 +5060,7 @@ glabel func_001B6C20
     /* BB3C8 001BB248 2D000145 */  bc1t       .L001BB300
     /* BB3CC 001BB24C 00000000 */   nop
   .L001BB250:
-    /* BB3D0 001BB250 C8F6060C */  jal        func_001BDB20
+    /* BB3D0 001BB250 C8F6060C */  jal        FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
     /* BB3D4 001BB254 2D200002 */   daddu     $a0, $s0, $zero
     /* BB3D8 001BB258 D80302A2 */  sb         $v0, 0x3D8($s0)
     /* BB3DC 001BB25C 36000392 */  lbu        $v1, 0x36($s0)
@@ -5410,7 +5410,7 @@ glabel func_001B6C20
     /* BB8BC 001BB73C 3175612C */  sltiu      $at, $v1, 0x7531
     /* BB8C0 001BB740 17002014 */  bnez       $at, .L001BB7A0
     /* BB8C4 001BB744 00000000 */   nop
-    /* BB8C8 001BB748 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
+    /* BB8C8 001BB748 3009838F */  lw         $v1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* BB8CC 001BB74C 23186400 */  subu       $v1, $v1, $a0
     /* BB8D0 001BB750 3175612C */  sltiu      $at, $v1, 0x7531
     /* BB8D4 001BB754 12002010 */  beqz       $at, .L001BB7A0

@@ -29,7 +29,7 @@ glabel func_002A95B0
     /* 1A9770 002A95F0 2D38C000 */  daddu      $a3, $a2, $zero
     /* 1A9774 002A95F4 2D40C000 */  daddu      $t0, $a2, $zero
     /* 1A9778 002A95F8 2D48C000 */  daddu      $t1, $a2, $zero
-    /* 1A977C 002A95FC 1C31060C */  jal        func_0018C470
+    /* 1A977C 002A95FC 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 1A9780 002A9600 2D50C000 */   daddu     $t2, $a2, $zero
     /* 1A9784 002A9604 D82B060C */  jal        GetGxtStringLength__9CMessagesFPc
     /* 1A9788 002A9608 3000A427 */   addiu     $a0, $sp, 0x30
@@ -39,7 +39,7 @@ glabel func_002A95B0
     /* 1A9798 002A9618 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1A979C 002A961C 00010624 */   addiu     $a2, $zero, 0x100
     /* 1A97A0 002A9620 7C00043C */  lui        $a0, %hi(D_007C3090)
-    /* 1A97A4 002A9624 E432060C */  jal        func_0018CB90
+    /* 1A97A4 002A9624 E432060C */  jal        InsertPlayerControlKeysInString__9CMessagesFPc
     /* 1A97A8 002A9628 90308424 */   addiu     $a0, $a0, %lo(D_007C3090)
     /* 1A97AC 002A962C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A97B0 002A9630 7C00053C */  lui        $a1, %hi(D_007C3190)

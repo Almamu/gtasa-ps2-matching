@@ -156,7 +156,7 @@ glabel func_0013E770
   .L0013E994:
     /* 3EB14 0013E994 9FFF4014 */  bnez       $v0, .L0013E814
     /* 3EB18 0013E998 FFFF1026 */   addiu     $s0, $s0, -0x1
-    /* 3EB1C 0013E99C 2C08928F */  lw         $s2, %gp_rel(D_0066BA1C)($gp)
+    /* 3EB1C 0013E99C 2C08928F */  lw         $s2, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3EB20 0013E9A0 64000010 */  b          .L0013EB34
     /* 3EB24 0013E9A4 0800508E */   lw        $s0, 0x8($s2)
   .L0013E9A8:

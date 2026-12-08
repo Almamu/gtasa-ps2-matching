@@ -31,7 +31,7 @@ glabel func_004DDB70
     /* 3DDD38 004DDBB8 34008290 */  lbu        $v0, 0x34($a0)
     /* 3DDD3C 004DDBBC 1A004014 */  bnez       $v0, .L004DDC28
     /* 3DDD40 004DDBC0 2D98A000 */   daddu     $s3, $a1, $zero
-    /* 3DDD44 004DDBC4 907B130C */  jal        func_004DEE40
+    /* 3DDD44 004DDBC4 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3DDD48 004DDBC8 00000000 */   nop
     /* 3DDD4C 004DDBCC 1F004010 */  beqz       $v0, .L004DDC4C
     /* 3DDD50 004DDBD0 00000000 */   nop
@@ -58,7 +58,7 @@ glabel func_004DDB70
     /* 3DDDA0 004DDC20 0A000010 */  b          .L004DDC4C
     /* 3DDDA4 004DDC24 340082A2 */   sb        $v0, 0x34($s4)
   .L004DDC28:
-    /* 3DDDA8 004DDC28 907B130C */  jal        func_004DEE40
+    /* 3DDDA8 004DDC28 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3DDDAC 004DDC2C 00000000 */   nop
     /* 3DDDB0 004DDC30 06004014 */  bnez       $v0, .L004DDC4C
     /* 3DDDB4 004DDC34 00000000 */   nop
@@ -364,7 +364,7 @@ glabel func_004DDB70
     /* 3DE21C 004DE09C 300082A2 */  sb         $v0, 0x30($s4)
   .L004DE0A0:
     /* 3DE220 004DE0A0 22004386 */  lh         $v1, 0x22($s2)
-    /* 3DE224 004DE0A4 B0C58297 */  lhu        $v0, %gp_rel(D_006677A0)($gp)
+    /* 3DE224 004DE0A4 B0C58297 */  lhu        $v0, %gp_rel(miCjBearBottle)($gp)
     /* 3DE228 004DE0A8 0B006214 */  bne        $v1, $v0, .L004DE0D8
     /* 3DE22C 004DE0AC 00000000 */   nop
     /* 3DE230 004DE0B0 A8858CC7 */  lwc1       $f12, %gp_rel(D_00663798)($gp)
@@ -378,7 +378,7 @@ glabel func_004DDB70
     /* 3DE250 004DE0D0 0D000010 */  b          .L004DE108
     /* 3DE254 004DE0D4 B404628E */   lw        $v0, 0x4B4($s3)
   .L004DE0D8:
-    /* 3DE258 004DE0D8 B4C58297 */  lhu        $v0, %gp_rel(D_006677A4)($gp)
+    /* 3DE258 004DE0D8 B4C58297 */  lhu        $v0, %gp_rel(miCjCiggy)($gp)
     /* 3DE25C 004DE0DC 09006214 */  bne        $v1, $v0, .L004DE104
     /* 3DE260 004DE0E0 00000000 */   nop
     /* 3DE264 004DE0E4 A8858CC7 */  lwc1       $f12, %gp_rel(D_00663798)($gp)
@@ -443,7 +443,7 @@ glabel func_004DDB70
     /* 3DE348 004DE1C8 B4004014 */  bnez       $v0, .L004DE49C
     /* 3DE34C 004DE1CC 00000000 */   nop
     /* 3DE350 004DE1D0 22004386 */  lh         $v1, 0x22($s2)
-    /* 3DE354 004DE1D4 B0C58297 */  lhu        $v0, %gp_rel(D_006677A0)($gp)
+    /* 3DE354 004DE1D4 B0C58297 */  lhu        $v0, %gp_rel(miCjBearBottle)($gp)
     /* 3DE358 004DE1D8 0C006214 */  bne        $v1, $v0, .L004DE20C
     /* 3DE35C 004DE1DC 00000000 */   nop
     /* 3DE360 004DE1E0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -458,7 +458,7 @@ glabel func_004DDB70
     /* 3DE384 004DE204 0E000010 */  b          .L004DE240
     /* 3DE388 004DE208 B000B227 */   addiu     $s2, $sp, 0xB0
   .L004DE20C:
-    /* 3DE38C 004DE20C B4C58297 */  lhu        $v0, %gp_rel(D_006677A4)($gp)
+    /* 3DE38C 004DE20C B4C58297 */  lhu        $v0, %gp_rel(miCjCiggy)($gp)
     /* 3DE390 004DE210 0A006214 */  bne        $v1, $v0, .L004DE23C
     /* 3DE394 004DE214 00000000 */   nop
     /* 3DE398 004DE218 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -547,7 +547,7 @@ glabel func_004DDB70
     /* 3DE4CC 004DE34C 53000012 */  beqz       $s0, .L004DE49C
     /* 3DE4D0 004DE350 00000000 */   nop
     /* 3DE4D4 004DE354 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3DE4D8 004DE358 347B130C */  jal        func_004DECD0
+    /* 3DE4D8 004DE358 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3DE4DC 004DE35C 2D284002 */   daddu     $a1, $s2, $zero
     /* 3DE4E0 004DE360 2D200002 */  daddu      $a0, $s0, $zero
     /* 3DE4E4 004DE364 2D284000 */  daddu      $a1, $v0, $zero
@@ -595,7 +595,7 @@ glabel func_004DDB70
     /* 3DE588 004DE408 0C000012 */  beqz       $s0, .L004DE43C
     /* 3DE58C 004DE40C 00000000 */   nop
     /* 3DE590 004DE410 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3DE594 004DE414 347B130C */  jal        func_004DECD0
+    /* 3DE594 004DE414 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3DE598 004DE418 2D280000 */   daddu     $a1, $zero, $zero
     /* 3DE59C 004DE41C 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 3DE5A0 004DE420 2D200002 */  daddu      $a0, $s0, $zero

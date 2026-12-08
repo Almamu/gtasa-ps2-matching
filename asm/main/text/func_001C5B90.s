@@ -22,7 +22,7 @@ glabel func_001C5B90
     /* C5D34 001C5BB4 07008430 */  andi       $a0, $a0, 0x7
     /* C5D38 001C5BB8 67008314 */  bne        $a0, $v1, .L001C5D58
     /* C5D3C 001C5BBC 00000000 */   nop
-    /* C5D40 001C5BC0 2C08938F */  lw         $s3, %gp_rel(D_0066BA1C)($gp)
+    /* C5D40 001C5BC0 2C08938F */  lw         $s3, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* C5D44 001C5BC4 4C91070C */  jal        func_001E4530
     /* C5D48 001C5BC8 2D206002 */   daddu     $a0, $s3, $zero
     /* C5D4C 001C5BCC 08004128 */  slti       $at, $v0, 0x8

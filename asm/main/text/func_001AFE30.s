@@ -19,7 +19,7 @@ glabel func_001AFE30
     /* AFFC8 001AFE48 23186400 */  subu       $v1, $v1, $a0
     /* AFFCC 001AFE4C E0274224 */  addiu      $v0, $v0, %lo(m_LoadedGangCars__11CPopulation)
     /* AFFD0 001AFE50 40180300 */  sll        $v1, $v1, 1
-    /* AFFD4 001AFE54 74C00608 */  j          func_001B01D0
+    /* AFFD4 001AFE54 74C00608 */  j          PickRandomCar__15CLoadedCarGroupFbb
     /* AFFD8 001AFE58 21204300 */   addu      $a0, $v0, $v1
 endlabel func_001AFE30
     /* AFFDC 001AFE5C 00000000 */  nop

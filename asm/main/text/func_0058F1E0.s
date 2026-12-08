@@ -1440,7 +1440,7 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 490868 005906E8 00000000 */   nop
     /* 49086C 005906EC 00000000 */  nop
   .L005906F0:
-    /* 490870 005906F0 4037120C */  jal        func_0048DD00
+    /* 490870 005906F0 4037120C */  jal        Blood__13CLocalisationFv
     /* 490874 005906F4 00000000 */   nop
     /* 490878 005906F8 DB054010 */  beqz       $v0, .L00591E68
     /* 49087C 005906FC 00000000 */   nop

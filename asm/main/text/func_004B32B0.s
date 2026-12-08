@@ -467,7 +467,7 @@ glabel func_004B32B0
     /* 3B3AD8 004B3958 0C01A727 */  addiu      $a3, $sp, 0x10C
     /* 3B3ADC 004B395C 00608244 */  mtc1       $v0, $f12
     /* 3B3AE0 004B3960 0801A827 */  addiu      $t0, $sp, 0x108
-    /* 3B3AE4 004B3964 2425140C */  jal        func_00509490
+    /* 3B3AE4 004B3964 2425140C */  jal        FindClosestInteriorInfo__15InteriorGroup_cFi7CVectorfPP14InteriorInfo_tPP10Interior_cPf
     /* 3B3AE8 004B3968 0401A927 */   addiu     $t1, $sp, 0x104
     /* 3B3AEC 004B396C 0C01A28F */  lw         $v0, 0x10C($sp)
     /* 3B3AF0 004B3970 2F004010 */  beqz       $v0, .L004B3A30

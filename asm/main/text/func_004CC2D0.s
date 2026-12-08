@@ -57,7 +57,7 @@ glabel func_004CC2D0
     /* 3CC500 004CC380 02200046 */  mul.s      $f0, $f4, $f0
     /* 3CC504 004CC384 E801A2E7 */  swc1       $f2, 0x1E8($sp)
     /* 3CC508 004CC388 E401A1E7 */  swc1       $f1, 0x1E4($sp)
-    /* 3CC50C 004CC38C 9C31090C */  jal        func_0024C670
+    /* 3CC50C 004CC38C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3CC510 004CC390 E001A0E7 */   swc1      $f0, 0x1E0($sp)
     /* 3CC514 004CC394 44000226 */  addiu      $v0, $s0, 0x44
     /* 3CC518 004CC398 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -155,7 +155,7 @@ glabel func_004CC2D0
     /* 3CC680 004CC500 02280046 */  mul.s      $f0, $f5, $f0
     /* 3CC684 004CC504 A801A2E7 */  swc1       $f2, 0x1A8($sp)
     /* 3CC688 004CC508 A401A1E7 */  swc1       $f1, 0x1A4($sp)
-    /* 3CC68C 004CC50C 9C31090C */  jal        func_0024C670
+    /* 3CC68C 004CC50C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3CC690 004CC510 A001A0E7 */   swc1      $f0, 0x1A0($sp)
     /* 3CC694 004CC514 F6000010 */  b          .L004CC8F0
     /* 3CC698 004CC518 4C0005C6 */   lwc1      $f5, 0x4C($s0)
@@ -206,7 +206,7 @@ glabel func_004CC2D0
     /* 3CC744 004CC5C4 02200046 */  mul.s      $f0, $f4, $f0
     /* 3CC748 004CC5C8 8801A2E7 */  swc1       $f2, 0x188($sp)
     /* 3CC74C 004CC5CC 8401A1E7 */  swc1       $f1, 0x184($sp)
-    /* 3CC750 004CC5D0 9C31090C */  jal        func_0024C670
+    /* 3CC750 004CC5D0 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3CC754 004CC5D4 8001A0E7 */   swc1      $f0, 0x180($sp)
     /* 3CC758 004CC5D8 0E002282 */  lb         $v0, 0xE($s1)
     /* 3CC75C 004CC5DC 88004018 */  blez       $v0, .L004CC800
@@ -348,7 +348,7 @@ glabel func_004CC2D0
     /* 3CC96C 004CC7EC 02200046 */  mul.s      $f0, $f4, $f0
     /* 3CC970 004CC7F0 2801A2E7 */  swc1       $f2, 0x128($sp)
     /* 3CC974 004CC7F4 2401A1E7 */  swc1       $f1, 0x124($sp)
-    /* 3CC978 004CC7F8 9C31090C */  jal        func_0024C670
+    /* 3CC978 004CC7F8 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3CC97C 004CC7FC 2001A0E7 */   swc1      $f0, 0x120($sp)
   .L004CC800:
     /* 3CC980 004CC800 100024C6 */  lwc1       $f4, 0x10($s1)
@@ -408,7 +408,7 @@ glabel func_004CC2D0
     /* 3CCA58 004CC8D8 02280046 */  mul.s      $f0, $f5, $f0
     /* 3CCA5C 004CC8DC D800A2E7 */  swc1       $f2, 0xD8($sp)
     /* 3CCA60 004CC8E0 D400A1E7 */  swc1       $f1, 0xD4($sp)
-    /* 3CCA64 004CC8E4 9C31090C */  jal        func_0024C670
+    /* 3CCA64 004CC8E4 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3CCA68 004CC8E8 D000A0E7 */   swc1      $f0, 0xD0($sp)
   .L004CC8EC:
     /* 3CCA6C 004CC8EC 4C0005C6 */  lwc1       $f5, 0x4C($s0)

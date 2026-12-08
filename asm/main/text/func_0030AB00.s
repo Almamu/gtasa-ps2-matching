@@ -130,7 +130,7 @@ glabel ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 20AE30 0030ACB0 D02A0825 */  addiu      $t0, $t0, %lo(D_00822AD0)
     /* 20AE34 0030ACB4 2D480000 */  daddu      $t1, $zero, $zero
     /* 20AE38 0030ACB8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 20AE3C 0030ACBC 788E040C */  jal        func_001239E0
+    /* 20AE3C 0030ACBC 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 20AE40 0030ACC0 2D580000 */   daddu     $t3, $zero, $zero
     /* 20AE44 0030ACC4 00008044 */  mtc1       $zero, $f0
     /* 20AE48 0030ACC8 00000000 */  nop

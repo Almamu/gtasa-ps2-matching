@@ -219,7 +219,7 @@ glabel func_001707C0
     /* 70C48 00170AC8 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 70C4C 00170ACC 2D480000 */  daddu      $t1, $zero, $zero
     /* 70C50 00170AD0 2D500000 */  daddu      $t2, $zero, $zero
-    /* 70C54 00170AD4 788E040C */  jal        func_001239E0
+    /* 70C54 00170AD4 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 70C58 00170AD8 2D580000 */   daddu     $t3, $zero, $zero
     /* 70C5C 00170ADC 2DA84000 */  daddu      $s5, $v0, $zero
   .L00170AE0:
@@ -305,7 +305,7 @@ glabel func_001707C0
     /* 70D88 00170C08 42100146 */  mul.s      $f1, $f2, $f1
     /* 70D8C 00170C0C 02100046 */  mul.s      $f0, $f2, $f0
     /* 70D90 00170C10 BC01A1E7 */  swc1       $f1, 0x1BC($sp)
-    /* 70D94 00170C14 9C31090C */  jal        func_0024C670
+    /* 70D94 00170C14 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 70D98 00170C18 B801A0E7 */   swc1      $f0, 0x1B8($sp)
   .L00170C1C:
     /* 70D9C 00170C1C 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -346,7 +346,7 @@ glabel func_001707C0
     /* 70E20 00170CA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 70E24 00170CA4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 70E28 00170CA8 68004424 */   addiu     $a0, $v0, 0x68
-    /* 70E2C 00170CAC 4037120C */  jal        func_0048DD00
+    /* 70E2C 00170CAC 4037120C */  jal        Blood__13CLocalisationFv
     /* 70E30 00170CB0 00000000 */   nop
     /* 70E34 00170CB4 22004010 */  beqz       $v0, .L00170D40
     /* 70E38 00170CB8 B000A427 */   addiu     $a0, $sp, 0xB0

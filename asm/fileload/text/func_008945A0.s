@@ -18,10 +18,10 @@ glabel func_008945A0
     /* 6C34 008945B4 00000000 */  nop
   .L008945B8:
     /* 6C38 008945B8 8900043C */  lui        $a0, %hi(D_00897880)
-    /* 6C3C 008945BC 8000053C */  lui        $a1, %hi(D_007FE740)
+    /* 6C3C 008945BC 8000053C */  lui        $a1, %hi(ms_imageOffsets__10CStreaming)
     /* 6C40 008945C0 8000063C */  lui        $a2, %hi(D_007FE760)
     /* 6C44 008945C4 80788424 */  addiu      $a0, $a0, %lo(D_00897880)
-    /* 6C48 008945C8 40E7A524 */  addiu      $a1, $a1, %lo(D_007FE740)
+    /* 6C48 008945C8 40E7A524 */  addiu      $a1, $a1, %lo(ms_imageOffsets__10CStreaming)
     /* 6C4C 008945CC 00CD080C */  jal        func_00233400
     /* 6C50 008945D0 60E7C624 */   addiu     $a2, $a2, %lo(D_007FE760)
     /* 6C54 008945D4 2B100200 */  sltu       $v0, $zero, $v0
@@ -60,7 +60,7 @@ glabel func_008945A0
     /* 6CD0 00894650 F80C8527 */  addiu      $a1, $gp, %gp_rel(D_0066BEE8)
     /* 6CD4 00894654 C0788424 */  addiu      $a0, $a0, %lo(D_008978C0)
     /* 6CD8 00894658 00CD080C */  jal        func_00233400
-    /* 6CDC 0089465C 000D8627 */   addiu     $a2, $gp, %gp_rel(D_0066BEF0)
+    /* 6CDC 0089465C 000D8627 */   addiu     $a2, $gp, %gp_rel(ms_imageSize__10CStreaming)
     /* 6CE0 00894660 03004014 */  bnez       $v0, .L00894670
     /* 6CE4 00894664 00000000 */   nop
     /* 6CE8 00894668 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -70,15 +70,15 @@ glabel func_008945A0
     /* 6CF4 00894674 E0788424 */  addiu      $a0, $a0, %lo(D_008978E0)
     /* 6CF8 00894678 FC0C8527 */  addiu      $a1, $gp, %gp_rel(D_0066BEEC)
     /* 6CFC 0089467C 00CD080C */  jal        func_00233400
-    /* 6D00 00894680 000D8627 */   addiu     $a2, $gp, %gp_rel(D_0066BEF0)
+    /* 6D00 00894680 000D8627 */   addiu     $a2, $gp, %gp_rel(ms_imageSize__10CStreaming)
     /* 6D04 00894684 02004014 */  bnez       $v0, .L00894690
     /* 6D08 00894688 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 6D0C 0089468C FC0C83AF */  sw         $v1, 0xCFC($gp) /* Failed to symbolize address 0x0066BEEC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L00894690:
     /* 6D10 00894690 8000013C */  lui        $at, (0x800000 >> 16)
     /* 6D14 00894694 60E7238C */  lw         $v1, -0x18A0($at)
-    /* 6D18 00894698 8000123C */  lui        $s2, %hi(D_007FE950)
-    /* 6D1C 0089469C 50E95226 */  addiu      $s2, $s2, %lo(D_007FE950)
+    /* 6D18 00894698 8000123C */  lui        $s2, %hi(ms_files__10CStreaming)
+    /* 6D1C 0089469C 50E95226 */  addiu      $s2, $s2, %lo(ms_files__10CStreaming)
     /* 6D20 008946A0 2D800000 */  daddu      $s0, $zero, $zero
     /* 6D24 008946A4 2D884002 */  daddu      $s1, $s2, $zero
     /* 6D28 008946A8 0B000010 */  b          .L008946D8

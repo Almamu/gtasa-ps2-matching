@@ -15,7 +15,7 @@ glabel func_004C0F90
     /* 3C1118 004C0F98 1000B17F */  sq         $s1, 0x10($sp)
     /* 3C111C 004C0F9C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3C1120 004C0FA0 2D888000 */  daddu      $s1, $a0, $zero
-    /* 3C1124 004C0FA4 9009040C */  jal        func_00102640
+    /* 3C1124 004C0FA4 9009040C */  jal        RpAnimBlendClumpExtractAssociations__FP7RpClump
     /* 3C1128 004C0FA8 1800848C */   lw        $a0, 0x18($a0)
     /* 3C112C 004C0FAC 2D804000 */  daddu      $s0, $v0, $zero
     /* 3C1130 004C0FB0 05000524 */  addiu      $a1, $zero, 0x5

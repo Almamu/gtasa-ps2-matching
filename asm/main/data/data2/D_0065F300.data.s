@@ -16,7 +16,7 @@ dlabel D_0065F300
     /* 55F498 0065F318 E0494200 */ .word func_004249E0
     /* 55F49C 0065F31C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F4A0 0065F320 80154200 */ .word MakeAbortable__18CTaskSimpleIKChainFP4CPediPC6CEvent
-    /* 55F4A4 0065F324 70164200 */ .word func_00421670
+    /* 55F4A4 0065F324 70164200 */ .word ProcessPed__18CTaskSimpleIKChainFP4CPed
     /* 55F4A8 0065F328 B0FA1F00 */ .word func_001FFAB0
     /* 55F4AC 0065F32C F01E4200 */ .word CreateIKChain__21CTaskSimpleIKPointArmFP4CPed
 enddlabel D_0065F300

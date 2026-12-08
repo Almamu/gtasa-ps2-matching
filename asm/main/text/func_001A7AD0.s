@@ -174,7 +174,7 @@ glabel func_001A7AD0
     /* A7E94 001A7D14 36200046 */  c.le.s     $f4, $f0
     /* A7E98 001A7D18 42000145 */  bc1t       .L001A7E24
     /* A7E9C 001A7D1C 00000000 */   nop
-    /* A7EA0 001A7D20 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* A7EA0 001A7D20 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* A7EA4 001A7D24 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* A7EA8 001A7D28 7100023C */  lui        $v0, %hi(D_00709848)
     /* A7EAC 001A7D2C 48984224 */  addiu      $v0, $v0, %lo(D_00709848)

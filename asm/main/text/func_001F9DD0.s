@@ -79,12 +79,12 @@ glabel func_001F9DD0
   .L001F9EC8:
     /* FA048 001F9EC8 0000058E */  lw         $a1, 0x0($s0)
     /* FA04C 001F9ECC DCFE070C */  jal        func_001FFB70
-    /* FA050 001F9ED0 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* FA050 001F9ED0 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* FA054 001F9ED4 32004010 */  beqz       $v0, .L001F9FA0
     /* FA058 001F9ED8 00000000 */   nop
     /* FA05C 001F9EDC 0000058E */  lw         $a1, 0x0($s0)
     /* FA060 001F9EE0 DCFE070C */  jal        func_001FFB70
-    /* FA064 001F9EE4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* FA064 001F9EE4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* FA068 001F9EE8 CC05448C */  lw         $a0, 0x5CC($v0)
     /* FA06C 001F9EEC 04008014 */  bnez       $a0, .L001F9F00
     /* FA070 001F9EF0 2D280000 */   daddu     $a1, $zero, $zero

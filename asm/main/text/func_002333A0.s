@@ -16,9 +16,9 @@ glabel func_002333A0
     /* 13352C 002333AC 2D200000 */   daddu     $a0, $zero, $zero
     /* 133530 002333B0 5C77140C */  jal        sceCdMmode
     /* 133534 002333B4 02000424 */   addiu     $a0, $zero, 0x2
-    /* 133538 002333B8 EC068427 */  addiu      $a0, $gp, %gp_rel(D_0066B8DC)
+    /* 133538 002333B8 EC068427 */  addiu      $a0, $gp, %gp_rel(ms_dualLayer__8CFileMgr)
     /* 13353C 002333BC FA76140C */  jal        sceCdReadDvdDualInfo
-    /* 133540 002333C0 F0068527 */   addiu     $a1, $gp, %gp_rel(D_0066B8E0)
+    /* 133540 002333C0 F0068527 */   addiu     $a1, $gp, %gp_rel(ms_layerStart__8CFileMgr)
     /* 133544 002333C4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 133548 002333C8 0800E003 */  jr         $ra
     /* 13354C 002333CC 1000BD27 */   addiu     $sp, $sp, 0x10

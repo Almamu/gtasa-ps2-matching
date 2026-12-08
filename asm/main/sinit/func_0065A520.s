@@ -11,7 +11,7 @@ nonmatching func_0065A520, 0xC
 
 glabel func_0065A520
     /* 55A6A0 0065A520 8400043C */  lui        $a0, %hi(g_InterestingEvents)
-    /* 55A6A4 0065A524 080E1208 */  j          func_00483820
+    /* 55A6A4 0065A524 080E1208 */  j          __ct__18CInterestingEventsFv
     /* 55A6A8 0065A528 00068424 */   addiu     $a0, $a0, %lo(g_InterestingEvents)
 endlabel func_0065A520
     /* 55A6AC 0065A52C 00000000 */  nop

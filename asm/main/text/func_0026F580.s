@@ -201,7 +201,7 @@ glabel func_0026F580
     /* 16F9B0 0026F830 A80880E7 */  swc1       $f0, %gp_rel(D_0066BA98)($gp)
     /* 16F9B4 0026F834 840040C4 */  lwc1       $f0, 0x84($v0)
     /* 16F9B8 0026F838 70CF090C */  jal        func_00273DC0
-    /* 16F9BC 0026F83C AC0880E7 */   swc1      $f0, %gp_rel(D_0066BA9C)($gp)
+    /* 16F9BC 0026F83C AC0880E7 */   swc1      $f0, %gp_rel(ms_fFarClipPlane__9CRenderer)($gp)
     /* 16F9C0 0026F840 BCC2090C */  jal        func_00270AF0
     /* 16F9C4 0026F844 00000000 */   nop
     /* 16F9C8 0026F848 80CF090C */  jal        func_00273E00

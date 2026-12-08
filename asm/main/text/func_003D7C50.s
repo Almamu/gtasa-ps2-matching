@@ -313,7 +313,7 @@ glabel func_003D7C50
     /* 2D8260 003D80E0 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* 2D8264 003D80E4 00000000 */  nop
   .L003D80E8:
-    /* 2D8268 003D80E8 582A050C */  jal        func_0014A960
+    /* 2D8268 003D80E8 582A050C */  jal        ProcessControl__11CAutomobileFv
     /* 2D826C 003D80EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D8270 003D80F0 1C000392 */  lbu        $v1, 0x1C($s0)
     /* 2D8274 003D80F4 7C1E0300 */  dsll32     $v1, $v1, 25

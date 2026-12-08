@@ -246,7 +246,7 @@ glabel func_00430990
     /* 330E70 00430CF0 2D204002 */   daddu     $a0, $s2, $zero
     /* 330E74 00430CF4 06004014 */  bnez       $v0, .L00430D10
     /* 330E78 00430CF8 2D282002 */   daddu     $a1, $s1, $zero
-    /* 330E7C 00430CFC F4C0100C */  jal        func_004303D0
+    /* 330E7C 00430CFC F4C0100C */  jal        StartBopping__19CTaskSimpleCarDriveFP4CPed
     /* 330E80 00430D00 2D204002 */   daddu     $a0, $s2, $zero
     /* 330E84 00430D04 2000438E */  lw         $v1, 0x20($s2)
     /* 330E88 00430D08 03000010 */  b          .L00430D18

@@ -178,7 +178,7 @@ glabel func_0015B6F0
     /* 5BAE8 0015B968 9A996334 */  ori        $v1, $v1, (0x3E99999A & 0xFFFF)
     /* 5BAEC 0015B96C C2201446 */  mul.s      $f3, $f4, $f20
     /* 5BAF0 0015B970 00108344 */  mtc1       $v1, $f2
-    /* 5BAF4 0015B974 4C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 5BAF4 0015B974 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 5BAF8 0015B978 83180246 */  div.s      $f2, $f3, $f2
     /* 5BAFC 0015B97C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 5BB00 0015B980 00088344 */  mtc1       $v1, $f1

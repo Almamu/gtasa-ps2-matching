@@ -111,7 +111,7 @@ glabel func_00273940
     /* 173C28 00273AA8 00088244 */  mtc1       $v0, $f1
     /* 173C2C 00273AAC 00008044 */  mtc1       $zero, $f0
     /* 173C30 00273AB0 00000000 */  nop
-    /* 173C34 00273AB4 AC0881E7 */  swc1       $f1, %gp_rel(D_0066BA9C)($gp)
+    /* 173C34 00273AB4 AC0881E7 */  swc1       $f1, %gp_rel(ms_fFarClipPlane__9CRenderer)($gp)
     /* 173C38 00273AB8 2800E1C4 */  lwc1       $f1, 0x28($a3)
     /* 173C3C 00273ABC 36080046 */  c.le.s     $f1, $f0
     /* 173C40 00273AC0 0D000145 */  bc1t       .L00273AF8

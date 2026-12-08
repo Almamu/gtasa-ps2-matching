@@ -21,16 +21,16 @@ glabel func_0065A9D0
     /* 55AB70 0065A9F0 1859150C */  jal        __construct_array
     /* 55AB74 0065A9F4 20000824 */   addiu     $t0, $zero, 0x20
     /* 55AB78 0065A9F8 8500043C */  lui        $a0, %hi(ms_ClimbColModel__16CTaskSimpleClimb)
-    /* 55AB7C 0065A9FC 98AF040C */  jal        func_0012BE60
+    /* 55AB7C 0065A9FC 98AF040C */  jal        __ct__9CColModelFv
     /* 55AB80 0065AA00 707B8424 */   addiu     $a0, $a0, %lo(ms_ClimbColModel__16CTaskSimpleClimb)
     /* 55AB84 0065AA04 8500043C */  lui        $a0, %hi(D_00857BA0)
-    /* 55AB88 0065AA08 98AF040C */  jal        func_0012BE60
+    /* 55AB88 0065AA08 98AF040C */  jal        __ct__9CColModelFv
     /* 55AB8C 0065AA0C A07B8424 */   addiu     $a0, $a0, %lo(D_00857BA0)
     /* 55AB90 0065AA10 8500043C */  lui        $a0, %hi(D_00857BD0)
-    /* 55AB94 0065AA14 98AF040C */  jal        func_0012BE60
+    /* 55AB94 0065AA14 98AF040C */  jal        __ct__9CColModelFv
     /* 55AB98 0065AA18 D07B8424 */   addiu     $a0, $a0, %lo(D_00857BD0)
     /* 55AB9C 0065AA1C 8500043C */  lui        $a0, %hi(D_00857C00)
-    /* 55ABA0 0065AA20 98AF040C */  jal        func_0012BE60
+    /* 55ABA0 0065AA20 98AF040C */  jal        __ct__9CColModelFv
     /* 55ABA4 0065AA24 007C8424 */   addiu     $a0, $a0, %lo(D_00857C00)
     /* 55ABA8 0065AA28 0000BFDF */  ld         $ra, 0x0($sp)
     /* 55ABAC 0065AA2C 0800E003 */  jr         $ra

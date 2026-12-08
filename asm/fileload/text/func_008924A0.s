@@ -68,7 +68,7 @@ glabel func_008924A0
     /* 4BF4 00892574 30000424 */   addiu     $a0, $zero, 0x30
     /* 4BF8 00892578 03004010 */  beqz       $v0, .L00892588
     /* 4BFC 0089257C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 4C00 00892580 98AF040C */  jal        func_0012BE60
+    /* 4C00 00892580 98AF040C */  jal        __ct__9CColModelFv
     /* 4C04 00892584 00000000 */   nop
   .L00892588:
     /* 4C08 00892588 2D208002 */  daddu      $a0, $s4, $zero

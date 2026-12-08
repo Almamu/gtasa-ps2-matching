@@ -14,7 +14,7 @@ glabel func_003D8AF0
     /* 2D8C74 003D8AF4 2000BFFF */  sd         $ra, 0x20($sp)
     /* 2D8C78 003D8AF8 1000B17F */  sq         $s1, 0x10($sp)
     /* 2D8C7C 003D8AFC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2D8C80 003D8B00 7043050C */  jal        func_00150DC0
+    /* 2D8C80 003D8B00 7043050C */  jal        PreRender__11CAutomobileFv
     /* 2D8C84 003D8B04 2D808000 */   daddu     $s0, $a0, $zero
     /* 2D8C88 003D8B08 22000386 */  lh         $v1, 0x22($s0)
     /* 2D8C8C 003D8B0C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
@@ -27,19 +27,19 @@ glabel func_003D8AF0
     /* 2D8CA8 003D8B28 0000518C */  lw         $s1, 0x0($v0)
     /* 2D8CAC 003D8B2C 2D202002 */  daddu      $a0, $s1, $zero
     /* 2D8CB0 003D8B30 3C00A0AF */  sw         $zero, 0x3C($sp)
-    /* 2D8CB4 003D8B34 C03A0A0C */  jal        func_0028EB00
+    /* 2D8CB4 003D8B34 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 2D8CB8 003D8B38 4C00A0AF */   sw        $zero, 0x4C($sp)
     /* 2D8CBC 003D8B3C C806058E */  lw         $a1, 0x6C8($s0)
     /* 2D8CC0 003D8B40 98080CC6 */  lwc1       $f12, 0x898($s0)
     /* 2D8CC4 003D8B44 A0080DC6 */  lwc1       $f13, 0x8A0($s0)
     /* 2D8CC8 003D8B48 2D200002 */  daddu      $a0, $s0, $zero
     /* 2D8CCC 003D8B4C 7000A627 */  addiu      $a2, $sp, 0x70
-    /* 2D8CD0 003D8B50 BCC5050C */  jal        func_001716F0
+    /* 2D8CD0 003D8B50 BCC5050C */  jal        SetTransmissionRotation__8CVehicleFP7RwFrameff7CVectorb
     /* 2D8CD4 003D8B54 2D380000 */   daddu     $a3, $zero, $zero
     /* 2D8CD8 003D8B58 2D202002 */  daddu      $a0, $s1, $zero
     /* 2D8CDC 003D8B5C 2D280000 */  daddu      $a1, $zero, $zero
     /* 2D8CE0 003D8B60 7000A627 */  addiu      $a2, $sp, 0x70
-    /* 2D8CE4 003D8B64 C03A0A0C */  jal        func_0028EB00
+    /* 2D8CE4 003D8B64 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 2D8CE8 003D8B68 2D380000 */   daddu     $a3, $zero, $zero
     /* 2D8CEC 003D8B6C C406028E */  lw         $v0, 0x6C4($s0)
     /* 2D8CF0 003D8B70 23004010 */  beqz       $v0, .L003D8C00

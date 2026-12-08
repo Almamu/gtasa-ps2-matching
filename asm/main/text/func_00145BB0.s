@@ -61,7 +61,7 @@ glabel func_00145BB0
     /* 45DE8 00145C68 DD096292 */  lbu        $v0, 0x9DD($s3)
     /* 45DEC 00145C6C 0A004014 */  bnez       $v0, .L00145C98
     /* 45DF0 00145C70 2D206002 */   daddu     $a0, $s3, $zero
-    /* 45DF4 00145C74 8879050C */  jal        func_0015E620
+    /* 45DF4 00145C74 8879050C */  jal        IsInAir__11CAutomobileFv
     /* 45DF8 00145C78 00000000 */   nop
     /* 45DFC 00145C7C 04004010 */  beqz       $v0, .L00145C90
     /* 45E00 00145C80 00000000 */   nop

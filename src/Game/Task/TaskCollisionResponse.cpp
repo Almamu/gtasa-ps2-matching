@@ -458,8 +458,13 @@ CTask *CTaskComplexHitPedWithCar::CreateNextSubTask(CPed *pPed)
     // only that line count backs the five finishing cases being written out one statement each.
     // PC's code has one CreateSubTask(TASK_FINISHED) call (657b1a) that they all reach; stacked, it's 58 bytes off
     CTask *pNextSubTask = NULL;
+    // The PS2's case order (its compares run from the last case up, and its arms are in this order)
     switch (m_pSubTask->GetTaskType())
     {
+    case CTaskTypes::TASK_SIMPLE_KILL_PED_WITH_CAR:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
+        break;
+
     case CTaskTypes::TASK_SIMPLE_HURT_PED_WITH_CAR:
     {
         // the case's block local, as libGTASA's DWARF has it (TaskCollisionResponse.cpp 576, its own block)
@@ -469,15 +474,7 @@ CTask *CTaskComplexHitPedWithCar::CreateNextSubTask(CPed *pPed)
         break;
     }
 
-    case CTaskTypes::TASK_NONE:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
-        break;
-
     case CTaskTypes::TASK_COMPLEX_FALL_AND_GET_UP:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
-        break;
-
-    case CTaskTypes::TASK_SIMPLE_HIT_BEHIND:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
 
@@ -485,7 +482,11 @@ CTask *CTaskComplexHitPedWithCar::CreateNextSubTask(CPed *pPed)
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
 
-    case CTaskTypes::TASK_SIMPLE_KILL_PED_WITH_CAR:
+    case CTaskTypes::TASK_SIMPLE_HIT_BEHIND:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
+        break;
+
+    case CTaskTypes::TASK_NONE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
     }

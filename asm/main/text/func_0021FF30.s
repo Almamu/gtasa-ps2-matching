@@ -38,7 +38,7 @@ glabel func_0021FF30
     /* 120114 0021FF94 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 120118 0021FF98 00000000 */   nop
   .L0021FF9C:
-    /* 12011C 0021FF9C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 12011C 0021FF9C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 120120 0021FFA0 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 120124 0021FFA4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 120128 0021FFA8 C0180400 */  sll        $v1, $a0, 3
@@ -53,7 +53,7 @@ glabel func_0021FF30
     /* 12014C 0021FFCC 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 120150 0021FFD0 58090526 */   addiu     $a1, $s0, 0x958
     /* 120154 0021FFD4 10000010 */  b          .L00220018
-    /* 120158 0021FFD8 84098693 */   lbu       $a2, %gp_rel(D_0066BB74)($gp)
+    /* 120158 0021FFD8 84098693 */   lbu       $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
   .L0021FFDC:
     /* 12015C 0021FFDC 12000224 */  addiu      $v0, $zero, 0x12
     /* 120160 0021FFE0 440C02A6 */  sh         $v0, 0xC44($s0)
@@ -70,7 +70,7 @@ glabel func_0021FF30
     /* 120188 00220008 5809048E */  lw         $a0, 0x958($s0)
     /* 12018C 0022000C 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 120190 00220010 58090526 */   addiu     $a1, $s0, 0x958
-    /* 120194 00220014 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 120194 00220014 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
   .L00220018:
     /* 120198 00220018 7100043C */  lui        $a0, %hi(D_007096D0)
     /* 12019C 0022001C D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
@@ -112,7 +112,7 @@ glabel func_0021FF30
     /* 120220 002200A0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 120224 002200A4 00000000 */   nop
   .L002200A8:
-    /* 120228 002200A8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 120228 002200A8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 12022C 002200AC 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 120230 002200B0 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 120234 002200B4 C0180400 */  sll        $v1, $a0, 3

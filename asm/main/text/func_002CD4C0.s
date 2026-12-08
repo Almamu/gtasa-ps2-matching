@@ -21,7 +21,7 @@ glabel func_002CD4C0
     /* 1CD660 002CD4E0 29D82390 */  lbu        $v1, %lo(D_0088D829)($at)
     /* 1CD664 002CD4E4 06006010 */  beqz       $v1, .L002CD500
     /* 1CD668 002CD4E8 04000424 */   addiu     $a0, $zero, 0x4
-    /* 1CD66C 002CD4EC B815070C */  jal        func_001C56E0
+    /* 1CD66C 002CD4EC B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD670 002CD4F0 00000000 */   nop
     /* 1CD674 002CD4F4 76000010 */  b          .L002CD6D0
     /* 1CD678 002CD4F8 2D884000 */   daddu     $s1, $v0, $zero
@@ -31,7 +31,7 @@ glabel func_002CD4C0
     /* 1CD684 002CD504 4BD82390 */  lbu        $v1, %lo(D_0088D84B)($at)
     /* 1CD688 002CD508 05006010 */  beqz       $v1, .L002CD520
     /* 1CD68C 002CD50C 03000424 */   addiu     $a0, $zero, 0x3
-    /* 1CD690 002CD510 B815070C */  jal        func_001C56E0
+    /* 1CD690 002CD510 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD694 002CD514 00000000 */   nop
     /* 1CD698 002CD518 6D000010 */  b          .L002CD6D0
     /* 1CD69C 002CD51C 2D884000 */   daddu     $s1, $v0, $zero
@@ -40,7 +40,7 @@ glabel func_002CD4C0
     /* 1CD6A4 002CD524 2ED82390 */  lbu        $v1, %lo(D_0088D82E)($at)
     /* 1CD6A8 002CD528 05006010 */  beqz       $v1, .L002CD540
     /* 1CD6AC 002CD52C 1E000424 */   addiu     $a0, $zero, 0x1E
-    /* 1CD6B0 002CD530 B815070C */  jal        func_001C56E0
+    /* 1CD6B0 002CD530 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD6B4 002CD534 00000000 */   nop
     /* 1CD6B8 002CD538 65000010 */  b          .L002CD6D0
     /* 1CD6BC 002CD53C 2D884000 */   daddu     $s1, $v0, $zero
@@ -49,7 +49,7 @@ glabel func_002CD4C0
     /* 1CD6C4 002CD544 2FD82390 */  lbu        $v1, %lo(D_0088D82F)($at)
     /* 1CD6C8 002CD548 05006010 */  beqz       $v1, .L002CD560
     /* 1CD6CC 002CD54C 1F000424 */   addiu     $a0, $zero, 0x1F
-    /* 1CD6D0 002CD550 B815070C */  jal        func_001C56E0
+    /* 1CD6D0 002CD550 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD6D4 002CD554 00000000 */   nop
     /* 1CD6D8 002CD558 5D000010 */  b          .L002CD6D0
     /* 1CD6DC 002CD55C 2D884000 */   daddu     $s1, $v0, $zero
@@ -58,7 +58,7 @@ glabel func_002CD4C0
     /* 1CD6E4 002CD564 2CD82390 */  lbu        $v1, %lo(D_0088D82C)($at)
     /* 1CD6E8 002CD568 05006010 */  beqz       $v1, .L002CD580
     /* 1CD6EC 002CD56C 20000424 */   addiu     $a0, $zero, 0x20
-    /* 1CD6F0 002CD570 B815070C */  jal        func_001C56E0
+    /* 1CD6F0 002CD570 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD6F4 002CD574 00000000 */   nop
     /* 1CD6F8 002CD578 55000010 */  b          .L002CD6D0
     /* 1CD6FC 002CD57C 2D884000 */   daddu     $s1, $v0, $zero
@@ -67,7 +67,7 @@ glabel func_002CD4C0
     /* 1CD704 002CD584 46D82390 */  lbu        $v1, %lo(D_0088D846)($at)
     /* 1CD708 002CD588 05006010 */  beqz       $v1, .L002CD5A0
     /* 1CD70C 002CD58C 21000424 */   addiu     $a0, $zero, 0x21
-    /* 1CD710 002CD590 B815070C */  jal        func_001C56E0
+    /* 1CD710 002CD590 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD714 002CD594 00000000 */   nop
     /* 1CD718 002CD598 4D000010 */  b          .L002CD6D0
     /* 1CD71C 002CD59C 2D884000 */   daddu     $s1, $v0, $zero
@@ -93,7 +93,7 @@ glabel func_002CD4C0
     /* 1CD768 002CD5E8 00000000 */   nop
     /* 1CD76C 002CD5EC 00000000 */  nop
   .L002CD5F0:
-    /* 1CD770 002CD5F0 B815070C */  jal        func_001C56E0
+    /* 1CD770 002CD5F0 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD774 002CD5F4 1D000424 */   addiu     $a0, $zero, 0x1D
     /* 1CD778 002CD5F8 2D884000 */  daddu      $s1, $v0, $zero
     /* 1CD77C 002CD5FC 00000000 */  nop
@@ -149,9 +149,9 @@ glabel func_002CD4C0
   .L002CD6B0:
     /* 1CD830 002CD6B0 07002106 */  bgez       $s1, .L002CD6D0
     /* 1CD834 002CD6B4 00000000 */   nop
-    /* 1CD838 002CD6B8 1CD3130C */  jal        func_004F4C70
+    /* 1CD838 002CD6B8 1CD3130C */  jal        PickARandomGroupOfOtherPeds__9CPopCycleFv
     /* 1CD83C 002CD6BC 00000000 */   nop
-    /* 1CD840 002CD6C0 B815070C */  jal        func_001C56E0
+    /* 1CD840 002CD6C0 B815070C */  jal        ChooseCarModelToLoad__8CCarCtrlFi
     /* 1CD844 002CD6C4 2D204000 */   daddu     $a0, $v0, $zero
     /* 1CD848 002CD6C8 2D884000 */  daddu      $s1, $v0, $zero
     /* 1CD84C 002CD6CC 00000000 */  nop
@@ -160,7 +160,7 @@ glabel func_002CD4C0
     /* 1CD854 002CD6D4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1CD858 002CD6D8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CD85C 002CD6DC 20000524 */   addiu     $a1, $zero, 0x20
-    /* 1CD860 002CD6E0 3CBB060C */  jal        func_001AECF0
+    /* 1CD860 002CD6E0 3CBB060C */  jal        LoadSpecificDriverModelsForCar__11CPopulationFi
     /* 1CD864 002CD6E4 2D202002 */   daddu     $a0, $s1, $zero
   .L002CD6E8:
     /* 1CD868 002CD6E8 2000BFDF */  ld         $ra, 0x20($sp)

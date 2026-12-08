@@ -56,16 +56,18 @@ struct tVehicleAudioSettings
     short PlayerBank;  // 0x02
     short DummyBank;  // 0x04
     Int8 BassSetting;  // 0x06
-    float BassFactor;  // 0x08
-    float EnginePitch;  // 0x0c
-    Int8 HornType;  // 0x10
-    float HornPitch;  // 0x14
-    Int8 DoorType;  // 0x18
-    Int8 EngineUpgrade;  // 0x19
-    Int8 RadioStation;  // 0x1a
-    Int8 RadioType;  // 0x1b
-    Int8 VehicleAudioTypeForName;  // 0x1c
-    float EngineVolumeOffset;  // 0x20
+    // the PS2 has no BassFactor (PC's float at 0x08): its rows are 0x20 bytes (GetVehicleAudioSettings, 0x574E10, copies
+    // 8 words; the table's first row is {0, 99, 98, 0, 1.0f, 7, 1.0f, ...}) and Initialise (0x56F290) stores HornType
+    // at 0x8c in the entity (settings at 0x80)
+    float EnginePitch;  // 0x08
+    Int8 HornType;  // 0x0c
+    float HornPitch;  // 0x10
+    Int8 DoorType;  // 0x14
+    Int8 EngineUpgrade;  // 0x15
+    Int8 RadioStation;  // 0x16
+    Int8 RadioType;  // 0x17
+    Int8 VehicleAudioTypeForName;  // 0x18
+    float EngineVolumeOffset;  // 0x1c
 };
 
 typedef struct
@@ -181,23 +183,29 @@ private:
     Int16 m_ACPlayPercentWhenStopped;  // 0x14e
     UInt32 m_TimeACStopped;  // 0x150
     Int16 m_ACPlayPositionWhenStopped;  // 0x154
-    Int16 m_SurfaceSoundID;  // 0x156
+    // The PS2 has a halfword more by each of these sounds (real names unknown), which Initialise (0x56F290) sets to -1:
+    // at 0x154, 0x15e, 0x166, 0x16e, 0x176, 0x17c and 0x184, the pointers at 0x158, 0x160, 0x168, 0x170, 0x178, 0x180
+    // and 0x188, so m_SkidSound is at 0x18c (the constructor, 0x56D440, and CVehicle's AutoPilot at 0x398)
+    Int16 m_SurfaceSoundID;  // 0x152
+    Int16 m_SurfaceSoundPS2;  // 0x154
     CAESound *m_SurfaceSoundPtr;  // 0x158
     Int16 m_RoadNoiseSoundID;  // 0x15c
+    Int16 m_RoadNoiseSoundPS2;  // 0x15e
     CAESound *m_RoadNoiseSoundPtr;  // 0x160
     Int16 m_FlatTyreSoundID;  // 0x164
+    Int16 m_FlatTyreSoundPS2;  // 0x166
     CAESound *m_FlatTyreSoundPtr;  // 0x168
     Int16 m_ReverseSoundID;  // 0x16c
+    Int16 m_ReverseSoundPS2;  // 0x16e
     CAESound *m_ReverseSoundPtr;  // 0x170
     Int16 m_HornSoundID;  // 0x174
+    Int16 m_HornSoundPS2;  // 0x176
     CAESound *m_HornSoundPtr;  // 0x178
-    CAESound *m_SirenSoundPtr;  // 0x17c
-    CAESound *m_FastSirenSoundPtr;  // 0x180
-    // The PS2's m_SkidSound is 8 bytes further on: its constructor (56d440) has it at 0x18c, and CVehicle's AutoPilot is
-    // at 0x398 (PC: 0x390, CPhysical being 4 bytes shorter and the twin loop 4 longer). What these are is unknown, and
-    // so is their place: the constructor clears m_bInitialised at 0xa0 (PC: 0xa4), so the members before it differ too
-    Int32 m_nPS2Unknown[2];
-    CAETwinLoopSoundEntity m_SkidSound;  // 0x184
+    Int16 m_SirenSoundPS2;  // 0x17c
+    CAESound *m_SirenSoundPtr;  // 0x180
+    Int16 m_FastSirenSoundPS2;  // 0x184
+    CAESound *m_FastSirenSoundPtr;  // 0x188
+    CAETwinLoopSoundEntity m_SkidSound;  // 0x18c
     float m_CurrentRotorFrequency;  // 0x22c
     float m_CurrentDummyEngineVolume;  // 0x230
     float m_CurrentDummyEngineFrequency;  // 0x234

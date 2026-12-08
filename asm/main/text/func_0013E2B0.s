@@ -30,7 +30,7 @@ glabel func_0013E2B0
     /* 3E474 0013E2F4 07008430 */  andi       $a0, $a0, 0x7
     /* 3E478 0013E2F8 E4008314 */  bne        $a0, $v1, .L0013E68C
     /* 3E47C 0013E2FC 2D900001 */   daddu     $s2, $t0, $zero
-    /* 3E480 0013E300 14B1040C */  jal        func_0012C450
+    /* 3E480 0013E300 14B1040C */  jal        __as__9CColPointFRC9CColPoint
     /* 3E484 0013E304 0001A427 */   addiu     $a0, $sp, 0x100
     /* 3E488 0013E308 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3E48C 0013E30C A000A427 */  addiu      $a0, $sp, 0xA0
@@ -264,7 +264,7 @@ glabel func_0013E2B0
     /* 3E7F8 0013E678 0400C016 */  bnez       $s6, .L0013E68C
     /* 3E7FC 0013E67C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3E800 0013E680 0001A527 */  addiu      $a1, $sp, 0x100
-    /* 3E804 0013E684 14B1040C */  jal        func_0012C450
+    /* 3E804 0013E684 14B1040C */  jal        __as__9CColPointFRC9CColPoint
     /* 3E808 0013E688 000091AE */   sw        $s1, 0x0($s4)
   .L0013E68C:
     /* 3E80C 0013E68C 9000BFDF */  ld         $ra, 0x90($sp)

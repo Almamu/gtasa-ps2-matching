@@ -63,8 +63,8 @@ glabel func_001C5D80
     /* C5FC0 001C5E40 C3010010 */  b          .L001C6550
     /* C5FC4 001C5E44 00000000 */   nop
   .L001C5E48:
-    /* C5FC8 001C5E48 6C90090C */  jal        func_002641B0
-    /* C5FCC 001C5E4C 84098493 */   lbu       $a0, %gp_rel(D_0066BB74)($gp)
+    /* C5FC8 001C5E48 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
+    /* C5FCC 001C5E4C 84098493 */   lbu       $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* C5FD0 001C5E50 000040C4 */  lwc1       $f0, 0x0($v0)
     /* C5FD4 001C5E54 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* C5FD8 001C5E58 040040C4 */  lwc1       $f0, 0x4($v0)

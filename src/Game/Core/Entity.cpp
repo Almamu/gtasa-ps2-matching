@@ -94,8 +94,8 @@ CEntity::CEntity()
     m_nFlags.bStreamingDontDelete = false;
     m_nFlags.bRemoveFromWorld = false;
     m_nFlags.bHasHitWall = false;
+    m_nFlags.bDrawLast = false;  // ahead of bImBeingRendered on the PS2 (0x22D938)
     m_nFlags.bImBeingRendered = false;
-    m_nFlags.bDrawLast = false;
     m_nFlags.bDistanceFade = false;
     m_nFlags.bDontCastShadowsOn = false;
     m_nFlags.bOffscreen = false;
@@ -1005,13 +1005,15 @@ bool CEntity::GetIsBoundingBoxOnScreen()
     {
         CMatrix matInv;
         Invert(*m_pMat, matInv);
-        TransformVectors(entitySpaceNormals, NUM_REJECTION_PLANES, matInv, TheCamera.m_vecFrustumWorldNormals);
+        for (int32 i = 0; i < NUM_REJECTION_PLANES; i++)  // one at a time: the PS2's CFrustumNormals are 16 bytes
+            TransformVectors(&entitySpaceNormals[i], 1, matInv, &TheCamera.m_vecFrustumWorldNormals[i]);
     }
     else
     {
         CSimpleTransform tInv;
         tInv.Invert(m_transform);
-        TransformVectors(entitySpaceNormals, NUM_REJECTION_PLANES, tInv, TheCamera.m_vecFrustumWorldNormals);
+        for (int32 i = 0; i < NUM_REJECTION_PLANES; i++)
+            TransformVectors(&entitySpaceNormals[i], 1, tInv, &TheCamera.m_vecFrustumWorldNormals[i]);
     }
 
     for (int32 i = 0; i < NUM_REJECTION_PLANES; i++)

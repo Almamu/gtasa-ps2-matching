@@ -90,7 +90,7 @@ glabel StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19D69C 0029D51C 2D100000 */   daddu     $v0, $zero, $zero
   .L0029D520:
     /* 19D6A0 0029D520 2D200002 */  daddu      $a0, $s0, $zero
-    /* 19D6A4 0029D524 186F0A0C */  jal        func_0029BC60
+    /* 19D6A4 0029D524 186F0A0C */  jal        GetNextFreeFire__12CFireManagerFUc
     /* 19D6A8 0029D528 2D280000 */   daddu     $a1, $zero, $zero
     /* 19D6AC 0029D52C 2D804000 */  daddu      $s0, $v0, $zero
     /* 19D6B0 0029D530 B9000012 */  beqz       $s0, .L0029D818

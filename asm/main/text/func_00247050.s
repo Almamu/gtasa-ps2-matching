@@ -41,7 +41,7 @@ glabel func_00247050
     /* 147240 002470C0 0E000424 */  addiu      $a0, $zero, 0xE
     /* 147244 002470C4 09F84000 */  jalr       $v0
     /* 147248 002470C8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 14724C 002470CC D4CD130C */  jal        func_004F3750
+    /* 14724C 002470CC D4CD130C */  jal        Display__9CPopCycleFv
     /* 147250 002470D0 00000000 */   nop
     /* 147254 002470D4 00790B0C */  jal        func_002DE400
     /* 147258 002470D8 00000000 */   nop
@@ -186,7 +186,7 @@ glabel func_00247050
     /* 147464 002472E4 7C00043C */  lui        $a0, %hi(D_007BC710)
     /* 147468 002472E8 D04B0A0C */  jal        func_00292F40
     /* 14746C 002472EC 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
-    /* 147470 002472F0 182D060C */  jal        func_0018B460
+    /* 147470 002472F0 182D060C */  jal        Display__9CMessagesFUc
     /* 147474 002472F4 01000424 */   addiu     $a0, $zero, 0x1
     /* 147478 002472F8 44450B0C */  jal        func_002D1510
     /* 14747C 002472FC 00000000 */   nop

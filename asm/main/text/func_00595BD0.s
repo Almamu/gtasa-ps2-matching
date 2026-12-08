@@ -132,7 +132,7 @@ glabel func_00595BD0
     /* 495F00 00595D80 2B08A300 */  sltu       $at, $a1, $v1
     /* 495F04 00595D84 04002010 */  beqz       $at, .L00595D98
     /* 495F08 00595D88 00000000 */   nop
-    /* 495F0C 00595D8C 5C5F160C */  jal        func_00597D70
+    /* 495F0C 00595D8C 5C5F160C */  jal        PlayMiniGunStopSound__20CAEWeaponAudioEntityFP9CPhysical
     /* 495F10 00595D90 0800058E */   lw        $a1, 0x8($s0)
     /* 495F14 00595D94 00000000 */  nop
   .L00595D98:
@@ -152,7 +152,7 @@ glabel func_00595BD0
     /* 495F48 00595DC8 2B08A300 */  sltu       $at, $a1, $v1
     /* 495F4C 00595DCC 04002010 */  beqz       $at, .L00595DE0
     /* 495F50 00595DD0 00000000 */   nop
-    /* 495F54 00595DD4 5C5F160C */  jal        func_00597D70
+    /* 495F54 00595DD4 5C5F160C */  jal        PlayMiniGunStopSound__20CAEWeaponAudioEntityFP9CPhysical
     /* 495F58 00595DD8 0800058E */   lw        $a1, 0x8($s0)
     /* 495F5C 00595DDC 00000000 */  nop
   .L00595DE0:

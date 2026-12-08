@@ -213,7 +213,7 @@ glabel func_00411020
     /* 311478 004112F8 00080046 */  add.s      $f0, $f1, $f0
     /* 31147C 004112FC 9800A4E7 */  swc1       $f4, 0x98($sp)
     /* 311480 00411300 9400A2E7 */  swc1       $f2, 0x94($sp)
-    /* 311484 00411304 C44A100C */  jal        func_00412B10
+    /* 311484 00411304 C44A100C */  jal        LineOfSightClearForAttack__22CTaskSimpleGangDriveByFP4CPedR7CVector
     /* 311488 00411308 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 31148C 0041130C 03004014 */  bnez       $v0, .L0041131C
     /* 311490 00411310 00000000 */   nop

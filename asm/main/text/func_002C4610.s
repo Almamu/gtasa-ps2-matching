@@ -91,7 +91,7 @@ glabel func_002C4610
     /* 1C48A0 002C4720 2118E300 */  addu       $v1, $a3, $v1
     /* 1C48A4 002C4724 2D30A000 */  daddu      $a2, $a1, $zero
     /* 1C48A8 002C4728 C0180300 */  sll        $v1, $v1, 3
-    /* 1C48AC 002C472C DC120B0C */  jal        func_002C4B70
+    /* 1C48AC 002C472C DC120B0C */  jal        DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
     /* 1C48B0 002C4730 21204300 */   addu      $a0, $v0, $v1
     /* 1C48B4 002C4734 0F002332 */  andi       $v1, $s1, 0xF
     /* 1C48B8 002C4738 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
@@ -104,7 +104,7 @@ glabel func_002C4610
     /* 1C48D4 002C4754 21186400 */  addu       $v1, $v1, $a0
     /* 1C48D8 002C4758 80180300 */  sll        $v1, $v1, 2
     /* 1C48DC 002C475C 21104300 */  addu       $v0, $v0, $v1
-    /* 1C48E0 002C4760 DC120B0C */  jal        func_002C4B70
+    /* 1C48E0 002C4760 DC120B0C */  jal        DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
     /* 1C48E4 002C4764 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C48E8 002C4768 0200401A */  blez       $s2, .L002C4774
     /* 1C48EC 002C476C 2D380000 */   daddu     $a3, $zero, $zero
@@ -140,7 +140,7 @@ glabel func_002C4610
     /* 1C494C 002C47CC 2D30A000 */  daddu      $a2, $a1, $zero
     /* 1C4950 002C47D0 C0180300 */  sll        $v1, $v1, 3
     /* 1C4954 002C47D4 21104300 */  addu       $v0, $v0, $v1
-    /* 1C4958 002C47D8 DC120B0C */  jal        func_002C4B70
+    /* 1C4958 002C47D8 DC120B0C */  jal        DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
     /* 1C495C 002C47DC 04004424 */   addiu     $a0, $v0, 0x4
     /* 1C4960 002C47E0 01003126 */  addiu      $s1, $s1, 0x1
     /* 1C4964 002C47E4 00000000 */  nop

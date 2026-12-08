@@ -65,14 +65,14 @@ glabel func_004B18E0
     /* 3B1B24 004B19A4 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1B28 004B19A8 03000524 */  addiu      $a1, $zero, 0x3
     /* 3B1B2C 004B19AC 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1B30 004B19B0 D424140C */  jal        func_00509350
+    /* 3B1B30 004B19B0 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1B34 004B19B4 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1B38 004B19B8 15004014 */  bnez       $v0, .L004B1A10
     /* 3B1B3C 004B19BC FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 3B1B40 004B19C0 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1B44 004B19C4 04000524 */  addiu      $a1, $zero, 0x4
     /* 3B1B48 004B19C8 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1B4C 004B19CC D424140C */  jal        func_00509350
+    /* 3B1B4C 004B19CC D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1B50 004B19D0 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1B54 004B19D4 0D000010 */  b          .L004B1A0C
     /* 3B1B58 004B19D8 00000000 */   nop
@@ -80,14 +80,14 @@ glabel func_004B18E0
     /* 3B1B5C 004B19DC 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1B60 004B19E0 04000524 */  addiu      $a1, $zero, 0x4
     /* 3B1B64 004B19E4 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1B68 004B19E8 D424140C */  jal        func_00509350
+    /* 3B1B68 004B19E8 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1B6C 004B19EC 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1B70 004B19F0 06004014 */  bnez       $v0, .L004B1A0C
     /* 3B1B74 004B19F4 00000000 */   nop
     /* 3B1B78 004B19F8 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1B7C 004B19FC 03000524 */  addiu      $a1, $zero, 0x3
     /* 3B1B80 004B1A00 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1B84 004B1A04 D424140C */  jal        func_00509350
+    /* 3B1B84 004B1A04 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1B88 004B1A08 1000A726 */   addiu     $a3, $s5, 0x10
   .L004B1A0C:
     /* 3B1B8C 004B1A0C FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -103,7 +103,7 @@ glabel func_004B18E0
     /* 3B1BAC 004B1A2C 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1BB0 004B1A30 01000524 */  addiu      $a1, $zero, 0x1
     /* 3B1BB4 004B1A34 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1BB8 004B1A38 D424140C */  jal        func_00509350
+    /* 3B1BB8 004B1A38 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1BBC 004B1A3C 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1BC0 004B1A40 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3B1BC4 004B1A44 000083AE */  sw         $v1, 0x0($s4)
@@ -118,7 +118,7 @@ glabel func_004B18E0
     /* 3B1BE4 004B1A64 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1BE8 004B1A68 05000524 */  addiu      $a1, $zero, 0x5
     /* 3B1BEC 004B1A6C 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1BF0 004B1A70 D424140C */  jal        func_00509350
+    /* 3B1BF0 004B1A70 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1BF4 004B1A74 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1BF8 004B1A78 D240150C */  jal        rand
     /* 3B1BFC 004B1A7C 00000000 */   nop
@@ -146,7 +146,7 @@ glabel func_004B18E0
     /* 3B1C50 004B1AD0 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1C54 004B1AD4 01000524 */  addiu      $a1, $zero, 0x1
     /* 3B1C58 004B1AD8 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1C5C 004B1ADC D424140C */  jal        func_00509350
+    /* 3B1C5C 004B1ADC D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1C60 004B1AE0 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1C64 004B1AE4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3B1C68 004B1AE8 000083AE */  sw         $v1, 0x0($s4)
@@ -157,7 +157,7 @@ glabel func_004B18E0
     /* 3B1C78 004B1AF8 0C00A48E */  lw         $a0, 0xC($s5)
     /* 3B1C7C 004B1AFC 02000524 */  addiu      $a1, $zero, 0x2
     /* 3B1C80 004B1B00 1400A626 */  addiu      $a2, $s5, 0x14
-    /* 3B1C84 004B1B04 D424140C */  jal        func_00509350
+    /* 3B1C84 004B1B04 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1C88 004B1B08 1000A726 */   addiu     $a3, $s5, 0x10
     /* 3B1C8C 004B1B0C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3B1C90 004B1B10 000083AE */  sw         $v1, 0x0($s4)

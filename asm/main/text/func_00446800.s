@@ -174,7 +174,7 @@ glabel func_00446800
     /* 346BE4 00446A64 0800828E */  lw         $v0, 0x8($s4)
     /* 346BE8 00446A68 00608044 */  mtc1       $zero, $f12
     /* 346BEC 00446A6C 77000524 */  addiu      $a1, $zero, 0x77
-    /* 346BF0 00446A70 28B5150C */  jal        func_0056D4A0
+    /* 346BF0 00446A70 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 346BF4 00446A74 34014424 */   addiu     $a0, $v0, 0x134
   .L00446A78:
     /* 346BF8 00446A78 01000224 */  addiu      $v0, $zero, 0x1
@@ -441,7 +441,7 @@ glabel func_00446800
     /* 346FD0 00446E50 0800828E */  lw         $v0, 0x8($s4)
     /* 346FD4 00446E54 00608044 */  mtc1       $zero, $f12
     /* 346FD8 00446E58 77000524 */  addiu      $a1, $zero, 0x77
-    /* 346FDC 00446E5C 28B5150C */  jal        func_0056D4A0
+    /* 346FDC 00446E5C 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 346FE0 00446E60 34014424 */   addiu     $a0, $v0, 0x134
     /* 346FE4 00446E64 00000000 */  nop
   .L00446E68:
@@ -620,7 +620,7 @@ glabel func_00446800
     /* 34726C 004470EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 347270 004470F0 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 347274 004470F4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 347278 004470F8 0C1E090C */  jal        func_00247830
+    /* 347278 004470F8 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 34727C 004470FC 2D380000 */   daddu     $a3, $zero, $zero
   .L00447100:
     /* 347280 00447100 A4046592 */  lbu        $a1, 0x4A4($s3)
@@ -686,7 +686,7 @@ glabel func_00446800
     /* 347360 004471E0 4401A1E7 */  swc1       $f1, 0x144($sp)
     /* 347364 004471E4 4801A0E7 */  swc1       $f0, 0x148($sp)
     /* 347368 004471E8 0800848E */  lw         $a0, 0x8($s4)
-    /* 34736C 004471EC 9C31090C */  jal        func_0024C670
+    /* 34736C 004471EC 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 347370 004471F0 4001A527 */   addiu     $a1, $sp, 0x140
     /* 347374 004471F4 9000A427 */  addiu      $a0, $sp, 0x90
     /* 347378 004471F8 FFFF0524 */  addiu      $a1, $zero, -0x1

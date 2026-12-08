@@ -20,7 +20,7 @@ glabel func_001A8070
     /* A820C 001A808C 6600023C */  lui        $v0, %hi(__vt__32CEventPlayerCommandToGroupGather)
     /* A8210 001A8090 2D280000 */  daddu      $a1, $zero, $zero
     /* A8214 001A8094 70BD4224 */  addiu      $v0, $v0, %lo(__vt__32CEventPlayerCommandToGroupGather)
-    /* A8218 001A8098 10AE0F0C */  jal        func_003EB840
+    /* A8218 001A8098 10AE0F0C */  jal        __dt__26CEventPlayerCommandToGroupFv
     /* A821C 001A809C 000022AE */   sw        $v0, 0x0($s1)
     /* A8220 001A80A0 3C141000 */  dsll32     $v0, $s0, 16
     /* A8224 001A80A4 3F140200 */  dsra32     $v0, $v0, 16

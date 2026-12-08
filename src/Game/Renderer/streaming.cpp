@@ -228,8 +228,7 @@ void CStreamingInfo::Init()
     m_prevIndex = -1;
     m_nextModelOnCd = -1;
     m_image = 0;
-    m_cdSize = 0;
-    m_cdPosn = 0;
+    m_cdPosnAndSize = 0;
 }
 
 void CStreamingInfo::AddToList(CStreamingInfo *pListHead)
@@ -275,27 +274,27 @@ bool CStreamingInfo::InList()
 
 uint32 CStreamingInfo::GetCdPosn()
 {
-    return m_cdPosn + CStreaming::ms_files[m_image].m_lsn;
+    return (m_cdPosnAndSize & ((1 << STRINFO_CDPOSN_BITS) - 1)) + CStreaming::ms_files[m_image].m_lsn;
 }
 
 uint32 CStreamingInfo::GetCdSize()
 {
-    return m_cdSize;
+    return m_cdPosnAndSize >> STRINFO_CDPOSN_BITS;
 }
 
 bool CStreamingInfo::GetCdPosnAndSize(uint32 &posn, uint32 &size)
 {
-    if (m_cdSize == 0)
+    // the PS2 tests the whole word
+    if (m_cdPosnAndSize == 0)
         return false;
-    posn = m_cdPosn + CStreaming::ms_files[m_image].m_lsn;
-    size = m_cdSize;
+    posn = (m_cdPosnAndSize & ((1 << STRINFO_CDPOSN_BITS) - 1)) + CStreaming::ms_files[m_image].m_lsn;
+    size = m_cdPosnAndSize >> STRINFO_CDPOSN_BITS;
     return true;
 }
 
 void CStreamingInfo::SetCdPosnAndSize(uint32 posn, uint32 size)
 {
-    m_cdPosn = posn;
-    m_cdSize = size;
+    m_cdPosnAndSize = posn | (size << STRINFO_CDPOSN_BITS);
 }
 
 bool CStreaming::IsInitialised()
@@ -552,7 +551,8 @@ int32 CStreaming::GetDiscInDrive()
 
 void CStreaming::AddModelsToRequestList(const CVector &posn, uint32 reqFlag)
 {
-    float MinX, MinY, MaxX, MaxY;
+    // declared in this order on the PS2: the registers it gives them ($f24 to $f21) follow it
+    float MinX, MaxX, MinY, MaxY;
     Int32 nLeft, nBottom, nRight, nTop, nMiddleX, nMiddleY, nDistX, nDistY;
     Int32 LoopX, LoopY;
     float radius;
@@ -690,15 +690,15 @@ void CStreaming::ProcessEntitiesInSectorList(CPtrList &list, uint32 reqFlag)
 
 void CStreaming::AddLodsToRequestList(const CVector &posn, uint32 reqFlag)
 {
-    float MinX, MinY, MaxX, MaxY;
+    float MinX, MaxX, MinY, MaxY;  // this order on the PS2, as in AddModelsToRequestList
     Int32 nLeft, nBottom, nRight, nTop, nMiddleX, nMiddleY, nDistX, nDistY;
     Int32 LoopX, LoopY;
     float radius = CRenderer::ms_fFarClipPlane;
 
     MinX = posn.x - radius;
-    MaxX = radius + posn.x;
+    MaxX = posn.x + radius;
     MinY = posn.y - radius;
-    MaxY = radius + posn.y;
+    MaxY = posn.y + radius;
 
     int32 visAreaSector;
 
@@ -721,7 +721,7 @@ void CStreaming::AddLodsToRequestList(const CVector &posn, uint32 reqFlag)
 
 void CStreaming::InstanceLoadedModels(const CVector &posn)
 {
-    float MinX, MinY, MaxX, MaxY;
+    float MinX, MaxX, MinY, MaxY;  // this order on the PS2, as in AddModelsToRequestList
     Int32 nLeft, nBottom, nRight, nTop, nMiddleX, nMiddleY;
     Int32 LoopX, LoopY;
     float radius;
@@ -1413,7 +1413,7 @@ int32 CStreaming::GetCdImageOffset(int32 cdPosn)
                 if (cdPosn <= ms_imageOffsets[i])
                     dist = ms_imageOffsets[i] - cdPosn;
                 else
-                    dist = cdPosn - ms_imageOffsets[i] - ms_imageSize;
+                    dist = cdPosn - (ms_imageOffsets[i] + ms_imageSize);  // grouped on the PS2 (0x2C3450)
 
                 if (!(cdPosn < CFileMgr::GetDVDLayer1Start() && ms_imageOffsets[i] > CFileMgr::GetDVDLayer1Start()) &&
                     !(cdPosn > CFileMgr::GetDVDLayer1Start() && ms_imageOffsets[i] < CFileMgr::GetDVDLayer1Start()))
@@ -1437,7 +1437,7 @@ int32 CStreaming::GetCdImageOffset(int32 cdPosn)
                 if (cdPosn <= ms_imageOffsets[i])
                     dist = ms_imageOffsets[i] - cdPosn;
                 else
-                    dist = cdPosn - ms_imageOffsets[i] - ms_imageSize;
+                    dist = cdPosn - (ms_imageOffsets[i] + ms_imageSize);  // grouped on the PS2 (0x2C3450)
 
                 if (dist < nearestDist)
                 {
@@ -1880,7 +1880,7 @@ void CStreaming::DeleteRwObjectsInSectorList(CPtrList &list, Int32 x, Int32 y)
 
         if (x < 0 || pEntity->LivesInThisNonOverlapSector(x, y))
         {
-            if (pEntity->m_nFlags.bImBeingRendered || pEntity->m_nFlags.bStreamingDontDelete)
+            if (pEntity->m_nFlags.bStreamingDontDelete || pEntity->m_nFlags.bImBeingRendered)  // this order on the PS2
                 continue;
 
             pEntity->DeleteRwObject();

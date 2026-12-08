@@ -15,7 +15,7 @@ glabel func_001C5990
     /* C5B18 001C5998 2000B27F */  sq         $s2, 0x20($sp)
     /* C5B1C 001C599C 1000B17F */  sq         $s1, 0x10($sp)
     /* C5B20 001C59A0 0000B07F */  sq         $s0, 0x0($sp)
-    /* C5B24 001C59A4 2C08928F */  lw         $s2, %gp_rel(D_0066BA1C)($gp)
+    /* C5B24 001C59A4 2C08928F */  lw         $s2, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* C5B28 001C59A8 6D000010 */  b          .L001C5B60
     /* C5B2C 001C59AC 0800508E */   lw        $s0, 0x8($s2)
   .L001C59B0:
@@ -46,8 +46,8 @@ glabel func_001C5990
     /* C5B88 001C5A08 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* C5B8C 001C5A0C 54006010 */  beqz       $v1, .L001C5B60
     /* C5B90 001C5A10 00000000 */   nop
-    /* C5B94 001C5A14 6C90090C */  jal        func_002641B0
-    /* C5B98 001C5A18 84098493 */   lbu       $a0, %gp_rel(D_0066BB74)($gp)
+    /* C5B94 001C5A14 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
+    /* C5B98 001C5A18 84098493 */   lbu       $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* C5B9C 001C5A1C 000042C4 */  lwc1       $f2, 0x0($v0)
     /* C5BA0 001C5A20 4000A327 */  addiu      $v1, $sp, 0x40
     /* C5BA4 001C5A24 040041C4 */  lwc1       $f1, 0x4($v0)

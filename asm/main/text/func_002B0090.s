@@ -169,7 +169,7 @@ glabel func_002B0090
     /* 1B0454 002B02D4 14BB0A0C */  jal        func_002AEC50
     /* 1B0458 002B02D8 00000000 */   nop
   .L002B02DC:
-    /* 1B045C 002B02DC C8048293 */  lbu        $v0, %gp_rel(D_0066B6B8)($gp)
+    /* 1B045C 002B02DC C8048293 */  lbu        $v0, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
     /* 1B0460 002B02E0 03004010 */  beqz       $v0, .L002B02F0
     /* 1B0464 002B02E4 00000000 */   nop
     /* 1B0468 002B02E8 9CBB0A0C */  jal        func_002AEE70

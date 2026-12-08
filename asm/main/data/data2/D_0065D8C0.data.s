@@ -9,7 +9,7 @@ nonmatching __vt__26CEventPlayerCommandToGroup
 dlabel __vt__26CEventPlayerCommandToGroup
     /* 55DA40 0065D8C0 00000000 */ .word 0x00000000
     /* 55DA44 0065D8C4 00000000 */ .word 0x00000000
-    /* 55DA48 0065D8C8 40B83E00 */ .word func_003EB840
+    /* 55DA48 0065D8C8 40B83E00 */ .word __dt__26CEventPlayerCommandToGroupFv
     /* 55DA4C 0065D8CC 00000000 */ .word 0x00000000
     /* 55DA50 0065D8D0 00000000 */ .word 0x00000000
     /* 55DA54 0065D8D4 50811A00 */ .word func_001A8150

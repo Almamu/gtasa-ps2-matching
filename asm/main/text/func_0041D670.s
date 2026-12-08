@@ -75,7 +75,7 @@ glabel func_0041D670
     /* 31D8D8 0041D758 414B4424 */   addiu     $a0, $v0, 0x4B41
     /* 31D8DC 0041D75C 2D202002 */  daddu      $a0, $s1, $zero
   .L0041D760:
-    /* 31D8E0 0041D760 D877100C */  jal        func_0041DF60
+    /* 31D8E0 0041D760 D877100C */  jal        ShouldLoadSunbatheAnims__20CTaskComplexSunbatheFv
     /* 31D8E4 0041D764 0D0020A2 */   sb        $zero, 0xD($s1)
     /* 31D8E8 0041D768 FF004330 */  andi       $v1, $v0, 0xFF
     /* 31D8EC 0041D76C 0C002292 */  lbu        $v0, 0xC($s1)
@@ -92,14 +92,14 @@ glabel func_0041D670
     /* 31D918 0041D798 00000000 */   nop
   .L0041D79C:
     /* 31D91C 0041D79C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 31D920 0041D7A0 8876100C */  jal        func_0041DA20
+    /* 31D920 0041D7A0 8876100C */  jal        CreateSubTask__20CTaskComplexSunbatheFiP4CPed
     /* 31D924 0041D7A4 CA000524 */   addiu     $a1, $zero, 0xCA
     /* 31D928 0041D7A8 38000010 */  b          .L0041D88C
     /* 31D92C 0041D7AC 2000BFDF */   ld        $ra, 0x20($sp)
   .L0041D7B0:
     /* 31D930 0041D7B0 2D202002 */  daddu      $a0, $s1, $zero
     /* 31D934 0041D7B4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 31D938 0041D7B8 8876100C */  jal        func_0041DA20
+    /* 31D938 0041D7B8 8876100C */  jal        CreateSubTask__20CTaskComplexSunbatheFiP4CPed
     /* 31D93C 0041D7BC AC010524 */   addiu     $a1, $zero, 0x1AC
     /* 31D940 0041D7C0 31000010 */  b          .L0041D888
     /* 31D944 0041D7C4 00000000 */   nop
@@ -121,7 +121,7 @@ glabel func_0041D670
     /* 31D97C 0041D7FC 2D100000 */   daddu     $v0, $zero, $zero
     /* 31D980 0041D800 2D202002 */  daddu      $a0, $s1, $zero
     /* 31D984 0041D804 2D300002 */  daddu      $a2, $s0, $zero
-    /* 31D988 0041D808 8876100C */  jal        func_0041DA20
+    /* 31D988 0041D808 8876100C */  jal        CreateSubTask__20CTaskComplexSunbatheFiP4CPed
     /* 31D98C 0041D80C CA000524 */   addiu     $a1, $zero, 0xCA
   .L0041D810:
     /* 31D990 0041D810 1D000010 */  b          .L0041D888
@@ -153,7 +153,7 @@ glabel func_0041D670
     /* 31D9F4 0041D874 204E6324 */  addiu      $v1, $v1, 0x4E20
     /* 31D9F8 0041D878 180023AE */  sw         $v1, 0x18($s1)
     /* 31D9FC 0041D87C 1C0022A2 */  sb         $v0, 0x1C($s1)
-    /* 31DA00 0041D880 8876100C */  jal        func_0041DA20
+    /* 31DA00 0041D880 8876100C */  jal        CreateSubTask__20CTaskComplexSunbatheFiP4CPed
     /* 31DA04 0041D884 0D0022A2 */   sb        $v0, 0xD($s1)
   .L0041D888:
     /* 31DA08 0041D888 2000BFDF */  ld         $ra, 0x20($sp)

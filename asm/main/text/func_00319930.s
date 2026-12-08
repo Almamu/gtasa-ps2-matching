@@ -17,11 +17,11 @@ glabel func_00319930
     /* 219AC0 00319940 1000B17F */  sq         $s1, 0x10($sp)
     /* 219AC4 00319944 2D908000 */  daddu      $s2, $a0, $zero
     /* 219AC8 00319948 0000B07F */  sq         $s0, 0x0($sp)
-    /* 219ACC 0031994C FC04050C */  jal        func_001413F0
+    /* 219ACC 0031994C FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 219AD0 00319950 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 219AD4 00319954 6600023C */  lui        $v0, %hi(D_0065C770)
+    /* 219AD4 00319954 6600023C */  lui        $v0, %hi(__vt__6CPlane)
     /* 219AD8 00319958 80181000 */  sll        $v1, $s0, 2
-    /* 219ADC 0031995C 70C74224 */  addiu      $v0, $v0, %lo(D_0065C770)
+    /* 219ADC 0031995C 70C74224 */  addiu      $v0, $v0, %lo(__vt__6CPlane)
     /* 219AE0 00319960 04000724 */  addiu      $a3, $zero, 0x4
     /* 219AE4 00319964 000042AE */  sw         $v0, 0x0($s2)
     /* 219AE8 00319968 803F063C */  lui        $a2, (0x3F800000 >> 16)
@@ -184,12 +184,12 @@ glabel func_00319930
     /* 219D38 00319BB8 2D202002 */  daddu      $a0, $s1, $zero
     /* 219D3C 00319BBC 2D280002 */  daddu      $a1, $s0, $zero
     /* 219D40 00319BC0 5000A627 */  addiu      $a2, $sp, 0x50
-    /* 219D44 00319BC4 C03A0A0C */  jal        func_0028EB00
+    /* 219D44 00319BC4 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 219D48 00319BC8 2D380000 */   daddu     $a3, $zero, $zero
     /* 219D4C 00319BCC 2D202002 */  daddu      $a0, $s1, $zero
     /* 219D50 00319BD0 2D280002 */  daddu      $a1, $s0, $zero
     /* 219D54 00319BD4 4000A627 */  addiu      $a2, $sp, 0x40
-    /* 219D58 00319BD8 C03A0A0C */  jal        func_0028EB00
+    /* 219D58 00319BD8 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 219D5C 00319BDC 01000724 */   addiu     $a3, $zero, 0x1
     /* 219D60 00319BE0 80101000 */  sll        $v0, $s0, 2
     /* 219D64 00319BE4 21184202 */  addu       $v1, $s2, $v0

@@ -99,7 +99,7 @@ glabel func_00580830
   .L00580978:
     /* 480AF8 00580978 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 480AFC 0058097C 00608244 */  mtc1       $v0, $f12
-    /* 480B00 00580980 8C03160C */  jal        func_00580E30
+    /* 480B00 00580980 8C03160C */  jal        SetMusicFaderScalingFactor__12CAudioEngineFf
     /* 480B04 00580984 2D200002 */   daddu     $a0, $s0, $zero
     /* 480B08 00580988 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 480B0C 0058098C 00608244 */  mtc1       $v0, $f12

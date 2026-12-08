@@ -336,7 +336,8 @@ int32 CMonsterTruck::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoi
         for (i = 0; i < MAX_WHEELS; i++)
             aTempWheelRatios[i] = m_aWheelSuspensionHeights[i];
 
-        if (m_nPhysicalFlags.bSkipLineCol || m_nPhysicalFlags.bHalfSpeedCollision || pEntity->GetIsTypePed())
+        // the PS2 tests bHalfSpeedCollision first, as CAutomobile's does
+        if (m_nPhysicalFlags.bHalfSpeedCollision || m_nPhysicalFlags.bSkipLineCol || pEntity->GetIsTypePed())
         {
             pColData->m_nNoOfDisks = 0;
         }

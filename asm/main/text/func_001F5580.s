@@ -41,7 +41,7 @@ glabel func_001F5580
     /* F576C 001F55EC 00000000 */   nop
   jlabel .L001F55F0
     /* F5770 001F55F0 DCFE070C */  jal        func_001FFB70
-    /* F5774 001F55F4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* F5774 001F55F4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F5778 001F55F8 2D204000 */  daddu      $a0, $v0, $zero
     /* F577C 001F55FC 5A008010 */  beqz       $a0, .L001F5768
     /* F5780 001F5600 00000000 */   nop

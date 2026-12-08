@@ -98,7 +98,7 @@ glabel func_001BE890
     /* BEB40 001BE9C0 05004010 */  beqz       $v0, .L001BE9D8
     /* BEB44 001BE9C4 2D282002 */   daddu     $a1, $s1, $zero
     /* BEB48 001BE9C8 2D300002 */  daddu      $a2, $s0, $zero
-    /* BEB4C 001BE9CC 04240F0C */  jal        func_003C9010
+    /* BEB4C 001BE9CC 04240F0C */  jal        __ct__13CMonsterTruckFiUc
     /* BEB50 001BE9D0 2D204000 */   daddu     $a0, $v0, $zero
     /* BEB54 001BE9D4 00000000 */  nop
   .L001BE9D8:
@@ -146,7 +146,7 @@ glabel func_001BE890
     /* BEBE0 001BEA60 05004010 */  beqz       $v0, .L001BEA78
     /* BEBE4 001BEA64 2D282002 */   daddu     $a1, $s1, $zero
     /* BEBE8 001BEA68 2D300002 */  daddu      $a2, $s0, $zero
-    /* BEBEC 001BEA6C 9C630F0C */  jal        func_003D8E70
+    /* BEBEC 001BEA6C 9C630F0C */  jal        __ct__8CTrailerFiUc
     /* BEBF0 001BEA70 2D204000 */   daddu     $a0, $v0, $zero
     /* BEBF4 001BEA74 00000000 */  nop
   .L001BEA78:
@@ -159,7 +159,7 @@ glabel func_001BE890
     /* BEC0C 001BEA8C 2D282002 */   daddu     $a1, $s1, $zero
     /* BEC10 001BEA90 2D300002 */  daddu      $a2, $s0, $zero
     /* BEC14 001BEA94 2D204000 */  daddu      $a0, $v0, $zero
-    /* BEC18 001BEA98 FC04050C */  jal        func_001413F0
+    /* BEC18 001BEA98 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* BEC1C 001BEA9C 01000724 */   addiu     $a3, $zero, 0x1
   .L001BEAA0:
     /* BEC20 001BEAA0 2000BFDF */  ld         $ra, 0x20($sp)

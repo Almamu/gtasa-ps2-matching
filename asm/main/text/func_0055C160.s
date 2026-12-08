@@ -107,7 +107,7 @@ glabel func_0055C160
   .L0055C2D0:
     /* 45C450 0055C2D0 2D202002 */  daddu      $a0, $s1, $zero
     /* 45C454 0055C2D4 46AB0046 */  mov.s      $f13, $f21
-    /* 45C458 0055C2D8 F873150C */  jal        func_0055CFE0
+    /* 45C458 0055C2D8 F873150C */  jal        HandleFootstepEvent__17CAEPedAudioEntityFiffUc
     /* 45C45C 0055C2DC 2D30E000 */   daddu     $a2, $a3, $zero
     /* 45C460 0055C2E0 93000010 */  b          .L0055C530
     /* 45C464 0055C2E4 00000000 */   nop

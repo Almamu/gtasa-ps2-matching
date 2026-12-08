@@ -17,7 +17,7 @@ glabel func_00300A60
     /* 200BF0 00300A70 1000B17F */  sq         $s1, 0x10($sp)
     /* 200BF4 00300A74 0000B07F */  sq         $s0, 0x0($sp)
     /* 200BF8 00300A78 2D888000 */  daddu      $s1, $a0, $zero
-    /* 200BFC 00300A7C 84098393 */  lbu        $v1, %gp_rel(D_0066BB74)($gp)
+    /* 200BFC 00300A7C 84098393 */  lbu        $v1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 200C00 00300A80 C0100300 */  sll        $v0, $v1, 3
     /* 200C04 00300A84 23104300 */  subu       $v0, $v0, $v1
     /* 200C08 00300A88 00110200 */  sll        $v0, $v0, 4
@@ -33,7 +33,7 @@ glabel func_00300A60
     /* 200C30 00300AB0 24108200 */  and        $v0, $a0, $v0
     /* 200C34 00300AB4 25104300 */  or         $v0, $v0, $v1
     /* 200C38 00300AB8 3600C2A0 */  sb         $v0, 0x36($a2)
-    /* 200C3C 00300ABC 84098393 */  lbu        $v1, %gp_rel(D_0066BB74)($gp)
+    /* 200C3C 00300ABC 84098393 */  lbu        $v1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 200C40 00300AC0 C0100300 */  sll        $v0, $v1, 3
     /* 200C44 00300AC4 23104300 */  subu       $v0, $v0, $v1
     /* 200C48 00300AC8 00110200 */  sll        $v0, $v0, 4
@@ -120,7 +120,7 @@ glabel func_00300A60
     /* 200D78 00300BF8 360043A0 */  sb         $v1, 0x36($v0)
     /* 200D7C 00300BFC 00000000 */  nop
   .L00300C00:
-    /* 200D80 00300C00 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 200D80 00300C00 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 200D84 00300C04 7100023C */  lui        $v0, %hi(D_0070977C)
     /* 200D88 00300C08 7C974224 */  addiu      $v0, $v0, %lo(D_0070977C)
     /* 200D8C 00300C0C C0180400 */  sll        $v1, $a0, 3
@@ -137,7 +137,7 @@ glabel func_00300A60
     /* 200DB8 00300C38 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 200DBC 00300C3C AC004524 */   addiu     $a1, $v0, 0xAC
   .L00300C40:
-    /* 200DC0 00300C40 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 200DC0 00300C40 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 200DC4 00300C44 7100033C */  lui        $v1, %hi(D_0070977C)
     /* 200DC8 00300C48 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 200DCC 00300C4C 7C976324 */  addiu      $v1, $v1, %lo(D_0070977C)

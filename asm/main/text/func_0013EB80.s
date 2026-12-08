@@ -42,7 +42,7 @@ glabel func_0013EB80
     /* 3ED74 0013EBF4 040061E4 */  swc1       $f1, 0x4($v1)
     /* 3ED78 0013EBF8 080060E4 */  swc1       $f0, 0x8($v1)
     /* 3ED7C 0013EBFC 9000A4C7 */  lwc1       $f4, 0x90($sp)
-    /* 3ED80 0013EC00 2C08958F */  lw         $s5, %gp_rel(D_0066BA1C)($gp)
+    /* 3ED80 0013EC00 2C08958F */  lw         $s5, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3ED84 0013EC04 9400A2C7 */  lwc1       $f2, 0x94($sp)
     /* 3ED88 0013EC08 9800A0C7 */  lwc1       $f0, 0x98($sp)
     /* 3ED8C 0013EC0C A000A6C7 */  lwc1       $f6, 0xA0($sp)

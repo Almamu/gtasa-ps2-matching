@@ -645,7 +645,7 @@ CEntity *Interior_c::PlaceFurnitureOnWall(int32 interior, int32 subGroup, int32 
                 }
                 else
                 {
-                    xPos = m_box->m_width - offset - pFurn->m_depth;
+                    xPos = m_box->m_width - pFurn->m_depth - offset;  // the PS2 subtracts the offset last
                     yPos = pos;
                 }
             }
@@ -662,7 +662,7 @@ CEntity *Interior_c::PlaceFurnitureOnWall(int32 interior, int32 subGroup, int32 
                 else
                 {
                     xPos = pos;
-                    yPos = m_box->m_depth - offset - pFurn->m_depth;
+                    yPos = m_box->m_depth - pFurn->m_depth - offset;
                 }
             }
 
@@ -729,7 +729,7 @@ CEntity *Interior_c::PlaceFurnitureInCorner(int32 interior, int32 subGroup, int3
             }
             else if (wallId == 3)
             {
-                xPos = m_box->m_width - offset - pFurn->m_depth;
+                xPos = m_box->m_width - pFurn->m_depth - offset;
                 yPos = m_box->m_depth - pFurn->m_width;
             }
             else if (wallId == 2)
@@ -740,7 +740,7 @@ CEntity *Interior_c::PlaceFurnitureInCorner(int32 interior, int32 subGroup, int3
             else if (wallId == 0)
             {
                 xPos = 0;
-                yPos = m_box->m_depth - offset - pFurn->m_depth;
+                yPos = m_box->m_depth - pFurn->m_depth - offset;
             }
 
             pEntity = PlaceFurniture(pFurn, xPos, yPos, z, heightInfo, wallId, &wRet, &dRet, false);

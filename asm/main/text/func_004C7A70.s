@@ -111,7 +111,7 @@ glabel func_004C7A70
     /* 3C7D58 004C7BD8 7422130C */  jal        func_004C89D0
     /* 3C7D5C 004C7BDC 2D280002 */   daddu     $a1, $s0, $zero
     /* 3C7D60 004C7BE0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3C7D64 004C7BE4 701E130C */  jal        func_004C79C0
+    /* 3C7D64 004C7BE4 701E130C */  jal        StartSpeech__16CTaskSimpleClimbCFP4CPed
     /* 3C7D68 004C7BE8 2D280002 */   daddu     $a1, $s0, $zero
   .L004C7BEC:
     /* 3C7D6C 004C7BEC 140035C6 */  lwc1       $f21, 0x14($s1)
@@ -607,7 +607,7 @@ glabel func_004C7A70
     /* 3C84A4 004C8324 02180046 */  mul.s      $f0, $f3, $f0
     /* 3C84A8 004C8328 0801A2E7 */  swc1       $f2, 0x108($sp)
     /* 3C84AC 004C832C 0401A1E7 */  swc1       $f1, 0x104($sp)
-    /* 3C84B0 004C8330 9C31090C */  jal        func_0024C670
+    /* 3C84B0 004C8330 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3C84B4 004C8334 0001A0E7 */   swc1      $f0, 0x100($sp)
   .L004C8338:
     /* 3C84B8 004C8338 BF004012 */  beqz       $s2, .L004C8638

@@ -12,7 +12,7 @@ nonmatching FindPlayerCoors__Fi, 0xD8
 glabel FindPlayerCoors__Fi
     /* 163F00 00263D80 0300A104 */  bgez       $a1, .L00263D90
     /* 163F04 00263D84 00000000 */   nop
-    /* 163F08 00263D88 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 163F08 00263D88 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 163F0C 00263D8C 00000000 */  nop
   .L00263D90:
     /* 163F10 00263D90 C0180500 */  sll        $v1, $a1, 3

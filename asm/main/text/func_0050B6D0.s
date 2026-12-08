@@ -187,7 +187,7 @@ glabel func_0050B6D0
     /* 40BAC8 0050B948 02080046 */  mul.s      $f0, $f1, $f0
     /* 40BACC 0050B94C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 40BAD0 0050B950 00000444 */  mfc1       $a0, $f0
-    /* 40BAD4 0050B954 503C0B0C */  jal        func_002CF140
+    /* 40BAD4 0050B954 503C0B0C */  jal        FindMIPedSlotForInterior__10CStreamingFi
     /* 40BAD8 0050B958 00000000 */   nop
     /* 40BADC 0050B95C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 40BAE0 0050B960 80200200 */  sll        $a0, $v0, 2
@@ -221,7 +221,7 @@ glabel func_0050B6D0
     /* 40BB50 0050B9D0 18000424 */   addiu     $a0, $zero, 0x18
     /* 40BB54 0050B9D4 04004010 */  beqz       $v0, .L0050B9E8
     /* 40BB58 0050B9D8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 40BB5C 0050B9DC D0C6120C */  jal        func_004B1B40
+    /* 40BB5C 0050B9DC D0C6120C */  jal        __ct__22CTaskInteriorBeInHouseFP15InteriorGroup_c
     /* 40BB60 0050B9E0 2D286002 */   daddu     $a1, $s3, $zero
     /* 40BB64 0050B9E4 00000000 */  nop
   .L0050B9E8:

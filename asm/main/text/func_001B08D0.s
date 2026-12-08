@@ -27,7 +27,7 @@ glabel func_001B08D0
     /* B0A84 001B0904 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
     /* B0A88 001B0908 2D280002 */  daddu      $a1, $s0, $zero
     /* B0A8C 001B090C 01000624 */  addiu      $a2, $zero, 0x1
-    /* B0A90 001B0910 6440130C */  jal        func_004D0190
+    /* B0A90 001B0910 6440130C */  jal        CheckIfNewEntityNeedsScript__17CScriptsForBrainsFP7CEntityScP13CPedGenerator
     /* B0A94 001B0914 2D380000 */   daddu     $a3, $zero, $zero
     /* B0A98 001B0918 1C002792 */  lbu        $a3, 0x1C($s1)
     /* B0A9C 001B091C 01000630 */  andi       $a2, $zero, 0x1

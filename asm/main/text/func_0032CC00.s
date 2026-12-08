@@ -58,7 +58,7 @@ glabel func_0032CC00
     /* 22CE20 0032CCA0 34014426 */  addiu      $a0, $s2, 0x134
     /* 22CE24 0032CCA4 9806A2A0 */  sb         $v0, 0x698($a1)
     /* 22CE28 0032CCA8 00608044 */  mtc1       $zero, $f12
-    /* 22CE2C 0032CCAC 28B5150C */  jal        func_0056D4A0
+    /* 22CE2C 0032CCAC 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 22CE30 0032CCB0 5A000524 */   addiu     $a1, $zero, 0x5A
     /* 22CE34 0032CCB4 36004492 */  lbu        $a0, 0x36($s2)
     /* 22CE38 0032CCB8 02000324 */  addiu      $v1, $zero, 0x2
@@ -96,7 +96,7 @@ glabel func_0032CC00
     /* 22CEB4 0032CD34 02180046 */  mul.s      $f0, $f3, $f0
     /* 22CEB8 0032CD38 1801A2E7 */  swc1       $f2, 0x118($sp)
     /* 22CEBC 0032CD3C 1401A1E7 */  swc1       $f1, 0x114($sp)
-    /* 22CEC0 0032CD40 9C31090C */  jal        func_0024C670
+    /* 22CEC0 0032CD40 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 22CEC4 0032CD44 1001A0E7 */   swc1      $f0, 0x110($sp)
     /* 22CEC8 0032CD48 1400538E */  lw         $s3, 0x14($s2)
     /* 22CECC 0032CD4C E8C694C7 */  lwc1       $f20, %gp_rel(D_006678D8)($gp)

@@ -1105,7 +1105,7 @@ glabel func_003DB210
     /* 2DC3B8 003DC238 02180046 */  mul.s      $f0, $f3, $f0
     /* 2DC3BC 003DC23C 7800A2E7 */  swc1       $f2, 0x78($sp)
     /* 2DC3C0 003DC240 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 2DC3C4 003DC244 9C31090C */  jal        func_0024C670
+    /* 2DC3C4 003DC244 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 2DC3C8 003DC248 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 2DC3CC 003DC24C 00000000 */  nop
   .L003DC250:

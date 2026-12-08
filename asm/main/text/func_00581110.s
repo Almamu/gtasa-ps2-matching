@@ -19,7 +19,7 @@ glabel func_00581110
     /* 4812A8 00581128 8800043C */  lui        $a0, %hi(D_00881A40)
     /* 4812AC 0058112C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 4812B0 00581130 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 4812B4 00581134 7897150C */  jal        func_00565DE0
+    /* 4812B4 00581134 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
     /* 4812B8 00581138 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
     /* 4812BC 0058113C 28004010 */  beqz       $v0, .L005811E0
     /* 4812C0 00581140 8800043C */   lui       $a0, %hi(D_00881A40)
@@ -38,7 +38,7 @@ glabel func_00581110
     /* 4812F4 00581174 9467150C */  jal        func_00559E50
     /* 4812F8 00581178 23000524 */   addiu     $a1, $zero, 0x23
     /* 4812FC 0058117C 8800043C */  lui        $a0, %hi(D_00881A40)
-    /* 481300 00581180 7897150C */  jal        func_00565DE0
+    /* 481300 00581180 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
     /* 481304 00581184 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
     /* 481308 00581188 39004010 */  beqz       $v0, .L00581270
     /* 48130C 0058118C 00000000 */   nop
@@ -56,7 +56,7 @@ glabel func_00581110
     /* 481338 005811B8 46F2140C */  jal        DelayThread
     /* 48133C 005811BC E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 481340 005811C0 8800043C */  lui        $a0, %hi(D_00881A40)
-    /* 481344 005811C4 7897150C */  jal        func_00565DE0
+    /* 481344 005811C4 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
     /* 481348 005811C8 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
     /* 48134C 005811CC F0FF4014 */  bnez       $v0, .L00581190
     /* 481350 005811D0 00000000 */   nop

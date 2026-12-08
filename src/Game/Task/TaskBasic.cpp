@@ -1160,7 +1160,7 @@ CTaskComplexSitDownThenIdleThenStandUp::~CTaskComplexSitDownThenIdleThenStandUp(
 bool CTaskComplexSitDownThenIdleThenStandUp::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);  // the PS2 passes iPriority on
     m_iDuration = 0;
     m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_LEISURE, pEvent);
     return false;
@@ -3234,9 +3234,9 @@ bool CTaskSimpleIKChain::ProcessPed(CPed *pPed)
         // :10) are a constant first, as `if(-1==m_time)` gives them; `m_time == -1` gives one. `m_endTime = -1;` in the
         // first arm gives the same bytes under both compilers (T)
         if (-1 == m_time)
-            m_endTime = m_time;
+            m_endTime = -1;  // the PS2 stores the constant, and adds m_time to currTime
         else
-            m_endTime = m_time + currTime;
+            m_endTime = currTime + m_time;
         m_targetBlend = 1.0f;
         m_targetTime = currTime + m_blendTime;
         m_pIKChain->SetBlend(m_blend);

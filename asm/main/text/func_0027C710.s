@@ -95,7 +95,7 @@ glabel func_0027C710
     /* 17C9C0 0027C840 2D106002 */  daddu      $v0, $s3, $zero
     /* 17C9C4 0027C844 C6FF4014 */  bnez       $v0, .L0027C760
     /* 17C9C8 0027C848 FFFF7326 */   addiu     $s3, $s3, -0x1
-    /* 17C9CC 0027C84C 2C08928F */  lw         $s2, %gp_rel(D_0066BA1C)($gp)
+    /* 17C9CC 0027C84C 2C08928F */  lw         $s2, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 17C9D0 0027C850 47000010 */  b          .L0027C970
     /* 17C9D4 0027C854 0800538E */   lw        $s3, 0x8($s2)
   .L0027C858:

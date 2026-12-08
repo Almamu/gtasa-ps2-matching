@@ -736,7 +736,7 @@ glabel func_001A4260
     /* A4E04 001A4C84 00000000 */   nop
     /* A4E08 001A4C88 39004010 */  beqz       $v0, .L001A4D70
     /* A4E0C 001A4C8C 00000000 */   nop
-    /* A4E10 001A4C90 2C08948F */  lw         $s4, %gp_rel(D_0066BA1C)($gp)
+    /* A4E10 001A4C90 2C08948F */  lw         $s4, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* A4E14 001A4C94 33000010 */  b          .L001A4D64
     /* A4E18 001A4C98 0800928E */   lw        $s2, 0x8($s4)
   .L001A4C9C:

@@ -22,7 +22,7 @@ glabel func_002E7B20
     /* 1E7CC4 002E7B44 2000B27F */  sq         $s2, 0x20($sp)
     /* 1E7CC8 002E7B48 1000B17F */  sq         $s1, 0x10($sp)
     /* 1E7CCC 002E7B4C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1E7CD0 002E7B50 2C08838F */  lw         $v1, %gp_rel(D_0066BA1C)($gp)
+    /* 1E7CD0 002E7B50 2C08838F */  lw         $v1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1E7CD4 002E7B54 BC00A5AF */  sw         $a1, 0xBC($sp)
     /* 1E7CD8 002E7B58 A000A3AF */  sw         $v1, 0xA0($sp)
     /* 1E7CDC 002E7B5C A000A38F */  lw         $v1, 0xA0($sp)

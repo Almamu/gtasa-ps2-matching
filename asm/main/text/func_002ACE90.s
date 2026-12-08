@@ -103,7 +103,7 @@ glabel func_002ACE90
     /* 1AD14C 002ACFCC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD150 002ACFD0 20004014 */  bnez       $v0, .L002AD054
     /* 1AD154 002ACFD4 7000043C */   lui       $a0, %hi(TheCamera)
-    /* 1AD158 002ACFD8 C86B080C */  jal        func_0021AF20
+    /* 1AD158 002ACFD8 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 1AD15C 002ACFDC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD160 002ACFE0 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD164 002ACFE4 1B004310 */  beq        $v0, $v1, .L002AD054
@@ -150,7 +150,7 @@ glabel func_002ACE90
     /* 1AD1FC 002AD07C 200B83AF */  sw         $v1, %gp_rel(D_0066BD10)($gp)
     /* 1AD200 002AD080 240B82AF */  sw         $v0, %gp_rel(m_ZoneState__4CHud)($gp)
   .L002AD084:
-    /* 1AD204 002AD084 C86B080C */  jal        func_0021AF20
+    /* 1AD204 002AD084 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 1AD208 002AD088 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD20C 002AD08C 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD210 002AD090 07004314 */  bne        $v0, $v1, .L002AD0B0
@@ -179,7 +179,7 @@ glabel func_002ACE90
     /* 1AD264 002AD0E4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD268 002AD0E8 20004014 */  bnez       $v0, .L002AD16C
     /* 1AD26C 002AD0EC 7000043C */   lui       $a0, %hi(TheCamera)
-    /* 1AD270 002AD0F0 C86B080C */  jal        func_0021AF20
+    /* 1AD270 002AD0F0 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 1AD274 002AD0F4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD278 002AD0F8 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD27C 002AD0FC 1B004310 */  beq        $v0, $v1, .L002AD16C
@@ -223,7 +223,7 @@ glabel func_002ACE90
     /* 1AD308 002AD188 200B80AF */  sw         $zero, %gp_rel(D_0066BD10)($gp)
     /* 1AD30C 002AD18C 240B80AF */  sw         $zero, %gp_rel(m_ZoneState__4CHud)($gp)
   .L002AD190:
-    /* 1AD310 002AD190 C86B080C */  jal        func_0021AF20
+    /* 1AD310 002AD190 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 1AD314 002AD194 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD318 002AD198 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD31C 002AD19C 05004314 */  bne        $v0, $v1, .L002AD1B4
@@ -309,8 +309,8 @@ glabel func_002ACE90
     /* 1AD444 002AD2C4 200B84AF */  sw         $a0, %gp_rel(D_0066BD10)($gp)
     /* 1AD448 002AD2C8 240B83AF */  sw         $v1, %gp_rel(m_ZoneState__4CHud)($gp)
   .L002AD2CC:
-    /* 1AD44C 002AD2CC 7C00013C */  lui        $at, %hi(D_007C2890)
-    /* 1AD450 002AD2D0 90282390 */  lbu        $v1, %lo(D_007C2890)($at)
+    /* 1AD44C 002AD2CC 7C00013C */  lui        $at, %hi(m_Message__4CHud)
+    /* 1AD450 002AD2D0 90282390 */  lbu        $v1, %lo(m_Message__4CHud)($at)
     /* 1AD454 002AD2D4 99006014 */  bnez       $v1, .L002AD53C
     /* 1AD458 002AD2D8 03000324 */   addiu     $v1, $zero, 0x3
     /* 1AD45C 002AD2DC 7C00013C */  lui        $at, %hi(D_007C3394)

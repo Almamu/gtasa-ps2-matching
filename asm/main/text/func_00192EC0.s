@@ -23,7 +23,7 @@ glabel func_00192EC0
     /* 93064 00192EE4 01006234 */   ori       $v0, $v1, 0x1
     /* 93068 00192EE8 2A0082A4 */  sh         $v0, 0x2A($a0)
   .L00192EEC:
-    /* 9306C 00192EEC 7409040C */  jal        func_001025D0
+    /* 9306C 00192EEC 7409040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociation
     /* 93070 00192EF0 00000000 */   nop
     /* 93074 00192EF4 2D204000 */  daddu      $a0, $v0, $zero
   .L00192EF8:

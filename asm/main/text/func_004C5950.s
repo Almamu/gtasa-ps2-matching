@@ -47,7 +47,7 @@ glabel func_004C5950
     /* 3C5B50 004C59D0 3000A527 */  addiu      $a1, $sp, 0x30
     /* 3C5B54 004C59D4 2410C200 */  and        $v0, $a2, $v0
     /* 3C5B58 004C59D8 25104300 */  or         $v0, $v0, $v1
-    /* 3C5B5C 004C59DC 9C31090C */  jal        func_0024C670
+    /* 3C5B5C 004C59DC 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3C5B60 004C59E0 A40402A2 */   sb        $v0, 0x4A4($s0)
     /* 3C5B64 004C59E4 20002392 */  lbu        $v1, 0x20($s1)
     /* 3C5B68 004C59E8 03000224 */  addiu      $v0, $zero, 0x3

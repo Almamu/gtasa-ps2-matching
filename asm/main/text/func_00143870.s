@@ -471,7 +471,7 @@ glabel func_00143870
     /* 4409C 00143F1C 60008046 */  cvt.s.w    $f1, $f0
     /* 440A0 00143F20 40080146 */  add.s      $f1, $f1, $f1
   .L00143F24:
-    /* 440A4 00143F24 C8CB80C7 */  lwc1       $f0, %gp_rel(D_00667DB8)($gp)
+    /* 440A4 00143F24 C8CB80C7 */  lwc1       $f0, %gp_rel(DUMPER_COL_ANGLEMULT__13CMonsterTruck)($gp)
     /* 440A8 00143F28 9000A427 */  addiu      $a0, $sp, 0x90
     /* 440AC 00143F2C 203C040C */  jal        SetRotateX__7CMatrixFf
     /* 440B0 00143F30 02030146 */   mul.s     $f12, $f0, $f1
@@ -512,7 +512,7 @@ glabel func_00143870
     /* 44134 00143FB4 60008046 */  cvt.s.w    $f1, $f0
     /* 44138 00143FB8 40080146 */  add.s      $f1, $f1, $f1
   .L00143FBC:
-    /* 4413C 00143FBC 4CC680C7 */  lwc1       $f0, %gp_rel(D_0066783C)($gp)
+    /* 4413C 00143FBC 4CC680C7 */  lwc1       $f0, %gp_rel(ANDROM_COL_ANGLE_MULT__6CPlane)($gp)
     /* 44140 00143FC0 9000A427 */  addiu      $a0, $sp, 0x90
     /* 44144 00143FC4 203C040C */  jal        SetRotateX__7CMatrixFf
     /* 44148 00143FC8 02030146 */   mul.s     $f12, $f0, $f1

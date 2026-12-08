@@ -34,10 +34,10 @@ glabel func_001C0640
     /* C0814 001C0694 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* C0818 001C0698 1400B5E7 */  swc1       $f21, 0x14($sp)
     /* C081C 001C069C 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* C0820 001C06A0 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* C0820 001C06A0 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* C0824 001C06A4 1406A2A7 */  sh         $v0, 0x614($sp)
     /* C0828 001C06A8 1006A2A7 */  sh         $v0, 0x610($sp)
-    /* C082C 001C06AC 6C90090C */  jal        func_002641B0
+    /* C082C 001C06AC 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* C0830 001C06B0 0806A2A7 */   sh        $v0, 0x608($sp)
     /* C0834 001C06B4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* C0838 001C06B8 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -770,7 +770,7 @@ glabel func_001C0640
     /* C12F4 001C1174 3F1C0300 */  dsra32     $v1, $v1, 16
     /* C12F8 001C1178 ED0D6010 */  beqz       $v1, .L001C4930
     /* C12FC 001C117C 00000000 */   nop
-    /* C1300 001C1180 F014828F */  lw         $v0, %gp_rel(D_0066C6E0)($gp)
+    /* C1300 001C1180 F014828F */  lw         $v0, %gp_rel(m_pCurrZone__9CPopCycle)($gp)
     /* C1304 001C1184 14004010 */  beqz       $v0, .L001C11D8
     /* C1308 001C1188 0805A427 */   addiu     $a0, $sp, 0x508
     /* C130C 001C118C 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
@@ -789,7 +789,7 @@ glabel func_001C0640
     /* C1340 001C11C0 00000000 */   nop
     /* C1344 001C11C4 00000000 */  nop
   .L001C11C8:
-    /* C1348 001C11C8 E814838F */  lw         $v1, %gp_rel(D_0066C6D8)($gp)
+    /* C1348 001C11C8 E814838F */  lw         $v1, %gp_rel(m_nCurrentZoneType__9CPopCycle)($gp)
     /* C134C 001C11CC D80D8314 */  bne        $a0, $v1, .L001C4930
     /* C1350 001C11D0 01001664 */   daddiu    $s6, $zero, 0x1
     /* C1354 001C11D4 00000000 */  nop
@@ -860,7 +860,7 @@ glabel func_001C0640
     /* C1448 001C12C8 13000010 */  b          .L001C1318
     /* C144C 001C12CC C20362A2 */   sb        $v0, 0x3C2($s3)
   .L001C12D0:
-    /* C1450 001C12D0 C8F6060C */  jal        func_001BDB20
+    /* C1450 001C12D0 C8F6060C */  jal        FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
     /* C1454 001C12D4 2D206002 */   daddu     $a0, $s3, $zero
     /* C1458 001C12D8 D80362A2 */  sb         $v0, 0x3D8($s3)
     /* C145C 001C12DC E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv

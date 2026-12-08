@@ -341,7 +341,7 @@ glabel func_004CBB00
     /* 3CC170 004CBFF0 9400A3E7 */  swc1       $f3, 0x94($sp)
     /* 3CC174 004CBFF4 9000A1E7 */  swc1       $f1, 0x90($sp)
     /* 3CC178 004CBFF8 02000246 */  mul.s      $f0, $f0, $f2
-    /* 3CC17C 004CBFFC 9C31090C */  jal        func_0024C670
+    /* 3CC17C 004CBFFC 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3CC180 004CC000 9800A0E7 */   swc1      $f0, 0x98($sp)
   .L004CC004:
     /* 3CC184 004CC004 2D200002 */  daddu      $a0, $s0, $zero

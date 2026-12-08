@@ -23,7 +23,7 @@ glabel func_001F57C0
     /* F5968 001F57E8 2D200000 */   daddu     $a0, $zero, $zero
     /* F596C 001F57EC C0E30A0C */  jal        func_002B8F00
     /* F5970 001F57F0 00000000 */   nop
-    /* F5974 001F57F4 C07B0C0C */  jal        func_0031EF00
+    /* F5974 001F57F4 C07B0C0C */  jal        SwitchAmbientPlanes__6CPlaneFb
     /* F5978 001F57F8 01000424 */   addiu     $a0, $zero, 0x1
     /* F597C 001F57FC B8168293 */  lbu        $v0, %gp_rel(bTrainingMission__9CGangWars)($gp)
     /* F5980 001F5800 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -94,11 +94,11 @@ glabel func_001F57C0
     /* F5A80 001F5900 7000013C */  lui        $at, %hi(D_006FE67C)
     /* F5A84 001F5904 7CE622A4 */  sh         $v0, %lo(D_006FE67C)($at)
     /* F5A88 001F5908 7000013C */  lui        $at, %hi(D_006FF32C)
-    /* F5A8C 001F590C D09A080C */  jal        func_00226B40
+    /* F5A8C 001F590C D09A080C */  jal        InitialiseScriptableComponents__7CCameraFv
     /* F5A90 001F5910 2CF320A0 */   sb        $zero, %lo(D_006FF32C)($at)
     /* F5A94 001F5914 7000043C */  lui        $a0, %hi(TheCamera)
     /* F5A98 001F5918 2D280000 */  daddu      $a1, $zero, $zero
-    /* F5A9C 001F591C 9899080C */  jal        func_00226660
+    /* F5A9C 001F591C 9899080C */  jal        ResetDuckingSystem__7CCameraFP4CPed
     /* F5AA0 001F5920 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* F5AA4 001F5924 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(D_0066B700)($gp)
@@ -178,7 +178,7 @@ glabel func_001F57C0
     /* F5BC4 001F5A44 3C0480A7 */  sh         $zero, %gp_rel(D_0066B62C)($gp)
     /* F5BC8 001F5A48 400480A7 */  sh         $zero, %gp_rel(D_0066B630)($gp)
     /* F5BCC 001F5A4C C40485A3 */  sb         $a1, %gp_rel(D_0066B6B4)($gp)
-    /* F5BD0 001F5A50 C80485A3 */  sb         $a1, %gp_rel(D_0066B6B8)($gp)
+    /* F5BD0 001F5A50 C80485A3 */  sb         $a1, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
     /* F5BD4 001F5A54 B804848C */  lw         $a0, 0x4B8($a0)
     /* F5BD8 001F5A58 3800848C */  lw         $a0, 0x38($a0)
     /* F5BDC 001F5A5C 18188300 */  mult       $v1, $a0, $v1
@@ -312,7 +312,7 @@ glabel func_001F57C0
   .L001F5C58:
     /* F5DD8 001F5C58 7C00043C */  lui        $a0, %hi(gFireManager)
     /* F5DDC 001F5C5C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
-    /* F5DE0 001F5C60 3C7D0A0C */  jal        func_0029F4F0
+    /* F5DE0 001F5C60 3C7D0A0C */  jal        ClearAllScriptFireFlags__12CFireManagerFv
     /* F5DE4 001F5C64 880480A3 */   sb        $zero, %gp_rel(D_0066B678)($gp)
     /* F5DE8 001F5C68 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* F5DEC 001F5C6C 01000224 */  addiu      $v0, $zero, 0x1
@@ -322,7 +322,7 @@ glabel func_001F57C0
     /* F5DFC 001F5C7C 24D8070C */  jal        Init__19CUpsideDownCarCheckFv
     /* F5E00 001F5C80 500482A3 */   sb        $v0, %gp_rel(D_0066B640)($gp)
     /* F5E04 001F5C84 6F00043C */  lui        $a0, %hi(D_006F4E50)
-    /* F5E08 001F5C88 B8D8070C */  jal        func_001F62E0
+    /* F5E08 001F5C88 B8D8070C */  jal        Init__14CStuckCarCheckFv
     /* F5E0C 001F5C8C 504E8424 */   addiu     $a0, $a0, %lo(D_006F4E50)
     /* F5E10 001F5C90 01000224 */  addiu      $v0, $zero, 0x1
     /* F5E14 001F5C94 80BF033C */  lui        $v1, (0xBF800000 >> 16)
@@ -334,7 +334,7 @@ glabel func_001F57C0
     /* F5E2C 001F5CAC 7C048293 */  lbu        $v0, %gp_rel(D_0066B66C)($gp)
     /* F5E30 001F5CB0 31004014 */  bnez       $v0, .L001F5D78
     /* F5E34 001F5CB4 F8CC83AF */   sw        $v1, %gp_rel(D_00667EE8)($gp)
-    /* F5E38 001F5CB8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* F5E38 001F5CB8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* F5E3C 001F5CBC 7100023C */  lui        $v0, %hi(D_0070977C)
     /* F5E40 001F5CC0 7C974224 */  addiu      $v0, $v0, %lo(D_0070977C)
     /* F5E44 001F5CC4 C0180400 */  sll        $v1, $a0, 3
@@ -404,7 +404,7 @@ glabel func_001F57C0
   jlabel .L001F5DB0
     /* F5F30 001F5DB0 0400458E */  lw         $a1, 0x4($s2)
     /* F5F34 001F5DB4 DCFE070C */  jal        func_001FFB70
-    /* F5F38 001F5DB8 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* F5F38 001F5DB8 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F5F3C 001F5DBC 7E004010 */  beqz       $v0, .L001F5FB8
     /* F5F40 001F5DC0 2D204000 */   daddu     $a0, $v0, $zero
     /* F5F44 001F5DC4 182E0C0C */  jal        func_0030B860

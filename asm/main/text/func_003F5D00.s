@@ -34,7 +34,7 @@ glabel func_003F5D00
     /* 2F5ED4 003F5D54 00000000 */   nop
     /* 2F5ED8 003F5D58 1E005312 */  beq        $s2, $s3, .L003F5DD4
     /* 2F5EDC 003F5D5C 00000000 */   nop
-    /* 2F5EE0 003F5D60 84098893 */  lbu        $t0, %gp_rel(D_0066BB74)($gp)
+    /* 2F5EE0 003F5D60 84098893 */  lbu        $t0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 2F5EE4 003F5D64 A040023C */  lui        $v0, (0x40A00000 >> 16)
     /* 2F5EE8 003F5D68 00008244 */  mtc1       $v0, $f0
     /* 2F5EEC 003F5D6C 7100073C */  lui        $a3, %hi(D_0070983C)

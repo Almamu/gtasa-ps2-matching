@@ -33,7 +33,7 @@ glabel func_0059FE30
     /* 4A0000 0059FE80 06008010 */  beqz       $a0, .L0059FE9C
     /* 4A0004 0059FE84 2D808000 */   daddu     $s0, $a0, $zero
     /* 4A0008 0059FE88 48020524 */  addiu      $a1, $zero, 0x248
-    /* 4A000C 0059FE8C 9C630F0C */  jal        func_003D8E70
+    /* 4A000C 0059FE8C 9C630F0C */  jal        __ct__8CTrailerFiUc
     /* 4A0010 0059FE90 01000624 */   addiu     $a2, $zero, 0x1
     /* 4A0014 0059FE94 2D204000 */  daddu      $a0, $v0, $zero
     /* 4A0018 0059FE98 2D808000 */  daddu      $s0, $a0, $zero

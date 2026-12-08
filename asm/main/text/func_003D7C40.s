@@ -10,7 +10,7 @@
 nonmatching func_003D7C40, 0x8
 
 glabel func_003D7C40
-    /* 2D7DC0 003D7C40 3C400508 */  j          func_001500F0
+    /* 2D7DC0 003D7C40 3C400508 */  j          ResetSuspension__11CAutomobileFv
     /* 2D7DC4 003D7C44 00000000 */   nop
 endlabel func_003D7C40
     /* 2D7DC8 003D7C48 00000000 */  nop

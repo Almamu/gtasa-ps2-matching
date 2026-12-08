@@ -880,7 +880,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DCC4 0052DB44 2D40E000 */  daddu      $t0, $a3, $zero
     /* 42DCC8 0052DB48 2D48E000 */  daddu      $t1, $a3, $zero
     /* 42DCCC 0052DB4C 2D50E000 */  daddu      $t2, $a3, $zero
-    /* 42DCD0 0052DB50 1C31060C */  jal        func_0018C470
+    /* 42DCD0 0052DB50 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 42DCD4 0052DB54 F000AB27 */   addiu     $t3, $sp, 0xF0
     /* 42DCD8 0052DB58 0000828E */  lw         $v0, 0x0($s4)
     /* 42DCDC 0052DB5C FF00B132 */  andi       $s1, $s5, 0xFF

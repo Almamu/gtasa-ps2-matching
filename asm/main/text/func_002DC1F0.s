@@ -85,7 +85,7 @@ glabel func_002DC1F0
     /* 1DC478 002DC2F8 0700C010 */  beqz       $a2, .L002DC318
     /* 1DC47C 002DC2FC 00000000 */   nop
     /* 1DC480 002DC300 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1DC484 002DC304 2465060C */  jal        func_00199490
+    /* 1DC484 002DC304 2465060C */  jal        GrantAmmo__4CPedF11eWeaponTypeUi
     /* 1DC488 002DC308 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DC48C 002DC30C 10000010 */  b          .L002DC350
     /* 1DC490 002DC310 00000000 */   nop
@@ -102,7 +102,7 @@ glabel func_002DC1F0
     /* 1DC4B8 002DC338 2D202002 */  daddu      $a0, $s1, $zero
     /* 1DC4BC 002DC33C 21104300 */  addu       $v0, $v0, $v1
     /* 1DC4C0 002DC340 00004694 */  lhu        $a2, 0x0($v0)
-    /* 1DC4C4 002DC344 2465060C */  jal        func_00199490
+    /* 1DC4C4 002DC344 2465060C */  jal        GrantAmmo__4CPedF11eWeaponTypeUi
     /* 1DC4C8 002DC348 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DC4CC 002DC34C 00000000 */  nop
   .L002DC350:

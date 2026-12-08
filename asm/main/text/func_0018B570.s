@@ -107,7 +107,7 @@ glabel AddMessage__9CMessagesFPcUiUsb
     /* 8B858 0018B6D8 FFFF6230 */  andi       $v0, $v1, 0xFFFF
     /* 8B85C 0018B6DC 21105D00 */  addu       $v0, $v0, $sp
     /* 8B860 0018B6E0 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 8B864 0018B6E4 E432060C */  jal        func_0018CB90
+    /* 8B864 0018B6E4 E432060C */  jal        InsertPlayerControlKeysInString__9CMessagesFPc
     /* 8B868 0018B6E8 500040A0 */   sb        $zero, 0x50($v0)
     /* 8B86C 0018B6EC 5000A393 */  lbu        $v1, 0x50($sp)
     /* 8B870 0018B6F0 09006010 */  beqz       $v1, .L0018B718

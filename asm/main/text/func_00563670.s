@@ -26,13 +26,13 @@ glabel func_00563670
     /* 463820 005636A0 45000010 */  b          .L005637B8
     /* 463824 005636A4 00000000 */   nop
   .L005636A8:
-    /* 463828 005636A8 6400013C */  lui        $at, %hi(D_006452A0)
-    /* 46382C 005636AC A0522384 */  lh         $v1, %lo(D_006452A0)($at)
+    /* 463828 005636A8 6400013C */  lui        $at, %hi(gSpeechContextLookup)
+    /* 46382C 005636AC A0522384 */  lh         $v1, %lo(gSpeechContextLookup)($at)
     /* 463830 005636B0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 463834 005636B4 0C006410 */  beq        $v1, $a0, .L005636E8
     /* 463838 005636B8 2D300000 */   daddu     $a2, $zero, $zero
-    /* 46383C 005636BC 6400053C */  lui        $a1, %hi(D_006452A0)
-    /* 463840 005636C0 A052A524 */  addiu      $a1, $a1, %lo(D_006452A0)
+    /* 46383C 005636BC 6400053C */  lui        $a1, %hi(gSpeechContextLookup)
+    /* 463840 005636C0 A052A524 */  addiu      $a1, $a1, %lo(gSpeechContextLookup)
     /* 463844 005636C4 00000000 */  nop
   .L005636C8:
     /* 463848 005636C8 0000A384 */  lh         $v1, 0x0($a1)
@@ -47,8 +47,8 @@ glabel func_00563670
     /* 463868 005636E8 3C1C0600 */  dsll32     $v1, $a2, 16
     /* 46386C 005636EC 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 463870 005636F0 00810300 */  sll        $s0, $v1, 4
-    /* 463874 005636F4 6400033C */  lui        $v1, %hi(D_006452A0)
-    /* 463878 005636F8 A0526324 */  addiu      $v1, $v1, %lo(D_006452A0)
+    /* 463874 005636F4 6400033C */  lui        $v1, %hi(gSpeechContextLookup)
+    /* 463878 005636F8 A0526324 */  addiu      $v1, $v1, %lo(gSpeechContextLookup)
     /* 46387C 005636FC 21207000 */  addu       $a0, $v1, $s0
     /* 463880 00563700 00008484 */  lh         $a0, 0x0($a0)
     /* 463884 00563704 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -91,9 +91,9 @@ glabel func_00563670
   .L00563790:
     /* 463910 00563790 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 463914 00563794 3C340400 */  dsll32     $a2, $a0, 16
-    /* 463918 00563798 8800033C */  lui        $v1, %hi(D_008803A0)
+    /* 463918 00563798 8800033C */  lui        $v1, %hi(gGlobalSpeechContextNextPlayTime)
     /* 46391C 0056379C 80201100 */  sll        $a0, $s1, 2
-    /* 463920 005637A0 A0036324 */  addiu      $v1, $v1, %lo(D_008803A0)
+    /* 463920 005637A0 A0036324 */  addiu      $v1, $v1, %lo(gGlobalSpeechContextNextPlayTime)
     /* 463924 005637A4 3F340600 */  dsra32     $a2, $a2, 16
     /* 463928 005637A8 21186400 */  addu       $v1, $v1, $a0
     /* 46392C 005637AC 2120C500 */  addu       $a0, $a2, $a1

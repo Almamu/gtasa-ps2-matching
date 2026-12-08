@@ -17,7 +17,7 @@ glabel func_002E9D80
     /* 1E9F10 002E9D90 2000B27F */  sq         $s2, 0x20($sp)
     /* 1E9F14 002E9D94 1000B17F */  sq         $s1, 0x10($sp)
     /* 1E9F18 002E9D98 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1E9F1C 002E9D9C 2C08938F */  lw         $s3, %gp_rel(D_0066BA1C)($gp)
+    /* 1E9F1C 002E9D9C 2C08938F */  lw         $s3, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1E9F20 002E9DA0 0800638E */  lw         $v1, 0x8($s3)
     /* 1E9F24 002E9DA4 FFFF7224 */  addiu      $s2, $v1, -0x1
     /* 1E9F28 002E9DA8 3D004012 */  beqz       $s2, .L002E9EA0

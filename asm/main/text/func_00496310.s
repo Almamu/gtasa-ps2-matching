@@ -424,7 +424,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 396A78 004968F8 01000010 */  b          .L00496900
     /* 396A7C 004968FC 06050046 */   mov.s     $f20, $f0
   .L00496900:
-    /* 396A80 00496900 E8B6060C */  jal        func_001ADBA0
+    /* 396A80 00496900 E8B6060C */  jal        ChooseGangOccupation__11CPopulationFi
     /* 396A84 00496904 F9FFC426 */   addiu     $a0, $s6, -0x7
     /* 396A88 00496908 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 396A8C 0049690C 80200200 */  sll        $a0, $v0, 2
@@ -463,7 +463,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 396B08 00496988 D00053AC */   sw        $s3, 0xD0($v0)
     /* 396B0C 0049698C 00000000 */  nop
   .L00496990:
-    /* 396B10 00496990 E8B6060C */  jal        func_001ADBA0
+    /* 396B10 00496990 E8B6060C */  jal        ChooseGangOccupation__11CPopulationFi
     /* 396B14 00496994 F9FFC426 */   addiu     $a0, $s6, -0x7
     /* 396B18 00496998 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 396B1C 0049699C 80200200 */  sll        $a0, $v0, 2
@@ -1006,13 +1006,13 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3972B0 00497130 03002010 */  beqz       $at, .L00497140
     /* 3972B4 00497134 00000000 */   nop
     /* 3972B8 00497138 09000010 */  b          .L00497160
-    /* 3972BC 0049713C B4C58597 */   lhu       $a1, %gp_rel(D_006677A4)($gp)
+    /* 3972BC 0049713C B4C58597 */   lhu       $a1, %gp_rel(miCjCiggy)($gp)
   .L00497140:
     /* 3972C0 00497140 42004128 */  slti       $at, $v0, 0x42
     /* 3972C4 00497144 04002010 */  beqz       $at, .L00497158
     /* 3972C8 00497148 00000000 */   nop
     /* 3972CC 0049714C 04000010 */  b          .L00497160
-    /* 3972D0 00497150 B0C58597 */   lhu       $a1, %gp_rel(D_006677A0)($gp)
+    /* 3972D0 00497150 B0C58597 */   lhu       $a1, %gp_rel(miCjBearBottle)($gp)
     /* 3972D4 00497154 00000000 */  nop
   .L00497158:
     /* 3972D8 00497158 FFFF0524 */  addiu      $a1, $zero, -0x1

@@ -205,7 +205,7 @@ glabel func_0014FA60
     /* 4FEBC 0014FD3C FF004630 */   andi      $a2, $v0, 0xFF
     /* 4FEC0 0014FD40 00608044 */  mtc1       $zero, $f12
     /* 4FEC4 0014FD44 54006526 */  addiu      $a1, $s3, 0x54
-    /* 4FEC8 0014FD48 28B5150C */  jal        func_0056D4A0
+    /* 4FEC8 0014FD48 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 4FECC 0014FD4C 34018426 */   addiu     $a0, $s4, 0x134
   .L0014FD50:
     /* 4FED0 0014FD50 21101402 */  addu       $v0, $s0, $s4

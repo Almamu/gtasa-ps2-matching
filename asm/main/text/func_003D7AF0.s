@@ -16,11 +16,11 @@ glabel func_003D7AF0
     /* 2D7C7C 003D7AFC 1000B17F */  sq         $s1, 0x10($sp)
     /* 2D7C80 003D7B00 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D7C84 003D7B04 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 2D7C88 003D7B08 FC04050C */  jal        func_001413F0
+    /* 2D7C88 003D7B08 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 2D7C8C 003D7B0C 2D808000 */   daddu     $s0, $a0, $zero
-    /* 2D7C90 003D7B10 6600023C */  lui        $v0, %hi(D_0065D4F0)
+    /* 2D7C90 003D7B10 6600023C */  lui        $v0, %hi(__vt__9CQuadBike)
     /* 2D7C94 003D7B14 F4090426 */  addiu      $a0, $s0, 0x9F4
-    /* 2D7C98 003D7B18 F0D44224 */  addiu      $v0, $v0, %lo(D_0065D4F0)
+    /* 2D7C98 003D7B18 F0D44224 */  addiu      $v0, $v0, %lo(__vt__9CQuadBike)
     /* 2D7C9C 003D7B1C AC9B050C */  jal        __ct__13CRideAnimDataFv
     /* 2D7CA0 003D7B20 000002AE */   sw        $v0, 0x0($s0)
     /* 2D7CA4 003D7B24 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)

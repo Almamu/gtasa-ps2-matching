@@ -375,7 +375,7 @@ glabel func_001497B0
     /* 49E8C 00149D0C 7802A3E7 */  swc1       $f3, 0x278($sp)
     /* 49E90 00149D10 7402A1E7 */  swc1       $f1, 0x274($sp)
     /* 49E94 00149D14 02100046 */  mul.s      $f0, $f2, $f0
-    /* 49E98 00149D18 9C31090C */  jal        func_0024C670
+    /* 49E98 00149D18 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 49E9C 00149D1C 7002A0E7 */   swc1      $f0, 0x270($sp)
     /* 49EA0 00149D20 663F033C */  lui        $v1, (0x3F666666 >> 16)
     /* 49EA4 00149D24 66666334 */  ori        $v1, $v1, (0x3F666666 & 0xFFFF)
@@ -415,7 +415,7 @@ glabel func_001497B0
     /* 49F20 00149DA0 D002A527 */  addiu      $a1, $sp, 0x2D0
     /* 49F24 00149DA4 2410C200 */  and        $v0, $a2, $v0
     /* 49F28 00149DA8 25104300 */  or         $v0, $v0, $v1
-    /* 49F2C 00149DAC 9C31090C */  jal        func_0024C670
+    /* 49F2C 00149DAC 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 49F30 00149DB0 430002A2 */   sb        $v0, 0x43($s0)
     /* 49F34 00149DB4 2D200002 */  daddu      $a0, $s0, $zero
     /* 49F38 00149DB8 D002A527 */  addiu      $a1, $sp, 0x2D0

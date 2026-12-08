@@ -196,7 +196,7 @@ glabel PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
   .L00467484:
     /* 367604 00467484 2D206002 */  daddu      $a0, $s3, $zero
   .L00467488:
-    /* 367608 00467488 7088060C */  jal        func_001A21C0
+    /* 367608 00467488 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* 36760C 0046748C 00000000 */   nop
     /* 367610 00467490 1800648E */  lw         $a0, 0x18($s3)
     /* 367614 00467494 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi

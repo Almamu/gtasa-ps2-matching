@@ -74,12 +74,12 @@ glabel func_0050AE60
     /* 40B0CC 0050AF4C EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 40B0D0 0050AF50 0D006010 */  beqz       $v1, .L0050AF88
     /* 40B0D4 0050AF54 2DB00000 */   daddu     $s6, $zero, $zero
-    /* 40B0D8 0050AF58 D8CD130C */  jal        func_004F3760
+    /* 40B0D8 0050AF58 D8CD130C */  jal        PickGangToCreateMembersOf__9CPopCycleFv
     /* 40B0DC 0050AF5C 00000000 */   nop
     /* 40B0E0 0050AF60 2DA84000 */  daddu      $s5, $v0, $zero
     /* 40B0E4 0050AF64 0800A012 */  beqz       $s5, .L0050AF88
     /* 40B0E8 0050AF68 F9FFA426 */   addiu     $a0, $s5, -0x7
-    /* 40B0EC 0050AF6C E8B6060C */  jal        func_001ADBA0
+    /* 40B0EC 0050AF6C E8B6060C */  jal        ChooseGangOccupation__11CPopulationFi
     /* 40B0F0 0050AF70 00000000 */   nop
     /* 40B0F4 0050AF74 00004128 */  slti       $at, $v0, 0x0
     /* 40B0F8 0050AF78 03002014 */  bnez       $at, .L0050AF88
@@ -135,7 +135,7 @@ glabel func_0050AE60
   .L0050B030:
     /* 40B1B0 0050B030 0500C012 */  beqz       $s6, .L0050B048
     /* 40B1B4 0050B034 F9FFA426 */   addiu     $a0, $s5, -0x7
-    /* 40B1B8 0050B038 E8B6060C */  jal        func_001ADBA0
+    /* 40B1B8 0050B038 E8B6060C */  jal        ChooseGangOccupation__11CPopulationFi
     /* 40B1BC 0050B03C 00000000 */   nop
     /* 40B1C0 0050B040 15000010 */  b          .L0050B098
     /* 40B1C4 0050B044 00000000 */   nop
@@ -150,17 +150,17 @@ glabel func_0050AE60
     /* 40B1E4 0050B064 2A084100 */  slt        $at, $v0, $at
     /* 40B1E8 0050B068 05002010 */  beqz       $at, .L0050B080
     /* 40B1EC 0050B06C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 40B1F0 0050B070 503C0B0C */  jal        func_002CF140
+    /* 40B1F0 0050B070 503C0B0C */  jal        FindMIPedSlotForInterior__10CStreamingFi
     /* 40B1F4 0050B074 00000000 */   nop
     /* 40B1F8 0050B078 07000010 */  b          .L0050B098
     /* 40B1FC 0050B07C 00000000 */   nop
   .L0050B080:
-    /* 40B200 0050B080 503C0B0C */  jal        func_002CF140
+    /* 40B200 0050B080 503C0B0C */  jal        FindMIPedSlotForInterior__10CStreamingFi
     /* 40B204 0050B084 01000424 */   addiu     $a0, $zero, 0x1
     /* 40B208 0050B088 03000010 */  b          .L0050B098
     /* 40B20C 0050B08C 00000000 */   nop
   .L0050B090:
-    /* 40B210 0050B090 503C0B0C */  jal        func_002CF140
+    /* 40B210 0050B090 503C0B0C */  jal        FindMIPedSlotForInterior__10CStreamingFi
     /* 40B214 0050B094 2D204002 */   daddu     $a0, $s2, $zero
   .L0050B098:
     /* 40B218 0050B098 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)

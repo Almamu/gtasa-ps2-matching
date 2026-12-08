@@ -104,7 +104,7 @@ glabel StartAnim__16CTaskSimpleGetUpFP4CPed
     /* 3C2D70 004C2BF0 70750825 */  addiu      $t0, $t0, %lo(D_00857570)
     /* 3C2D74 004C2BF4 2D480000 */  daddu      $t1, $zero, $zero
     /* 3C2D78 004C2BF8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3C2D7C 004C2BFC 788E040C */  jal        func_001239E0
+    /* 3C2D7C 004C2BFC 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 3C2D80 004C2C00 2D580000 */   daddu     $t3, $zero, $zero
     /* 3C2D84 004C2C04 02004018 */  blez       $v0, .L004C2C10
     /* 3C2D88 004C2C08 00000000 */   nop

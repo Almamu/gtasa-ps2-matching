@@ -17,13 +17,13 @@ glabel func_00522600
     /* 422790 00522610 2000B27F */  sq         $s2, 0x20($sp)
     /* 422794 00522614 1000B17F */  sq         $s1, 0x10($sp)
     /* 422798 00522618 0000B07F */  sq         $s0, 0x0($sp)
-    /* 42279C 0052261C B0FA060C */  jal        func_001BEAC0
+    /* 42279C 0052261C B0FA060C */  jal        InitSequence__8CCarCtrlFi
     /* 4227A0 00522620 340A8497 */   lhu       $a0, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)($gp)
     /* 4227A4 00522624 C8000010 */  b          .L00522948
     /* 4227A8 00522628 2DA00000 */   daddu     $s4, $zero, $zero
     /* 4227AC 0052262C 00000000 */  nop
   .L00522630:
-    /* 4227B0 00522630 C8FA060C */  jal        func_001BEB20
+    /* 4227B0 00522630 C8FA060C */  jal        FindSequenceElement__8CCarCtrlFi
     /* 4227B4 00522634 2D208002 */   daddu     $a0, $s4, $zero
     /* 4227B8 00522638 2D984000 */  daddu      $s3, $v0, $zero
     /* 4227BC 0052263C 40190200 */  sll        $v1, $v0, 5

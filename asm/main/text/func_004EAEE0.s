@@ -94,11 +94,11 @@ glabel func_004EAEE0
     /* 3EB198 004EB018 00000000 */   nop
     /* 3EB19C 004EB01C 5B006682 */  lb         $a2, 0x5B($s3)
     /* 3EB1A0 004EB020 03000524 */  addiu      $a1, $zero, 0x3
-    /* 3EB1A4 004EB024 8800043C */  lui        $a0, %hi(D_00880C50)
+    /* 3EB1A4 004EB024 8800043C */  lui        $a0, %hi(s_Conversation__23CAEPedSpeechAudioEntity)
     /* 3EB1A8 004EB028 8800033C */  lui        $v1, %hi(D_00880C52)
-    /* 3EB1AC 004EB02C 500C8424 */  addiu      $a0, $a0, %lo(D_00880C50)
+    /* 3EB1AC 004EB02C 500C8424 */  addiu      $a0, $a0, %lo(s_Conversation__23CAEPedSpeechAudioEntity)
     /* 3EB1B0 004EB030 520C6324 */  addiu      $v1, $v1, %lo(D_00880C52)
-    /* 3EB1B4 004EB034 B0178287 */  lh         $v0, %gp_rel(D_0066C9A0)($gp)
+    /* 3EB1B4 004EB034 B0178287 */  lh         $v0, %gp_rel(s_ConversationLength__23CAEPedSpeechAudioEntity)($gp)
     /* 3EB1B8 004EB038 2330A600 */  subu       $a2, $a1, $a2
     /* 3EB1BC 004EB03C 80280600 */  sll        $a1, $a2, 2
     /* 3EB1C0 004EB040 21208500 */  addu       $a0, $a0, $a1

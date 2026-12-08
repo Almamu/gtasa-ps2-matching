@@ -246,7 +246,7 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA1A0 004CA020 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 3CA1A4 004CA024 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CA1A8 004CA028 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3CA1AC 004CA02C 788E040C */  jal        func_001239E0
+    /* 3CA1AC 004CA02C 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 3CA1B0 004CA030 2D580000 */   daddu     $t3, $zero, $zero
     /* 3CA1B4 004CA034 AC014018 */  blez       $v0, .L004CA6E8
     /* 3CA1B8 004CA038 00000000 */   nop
@@ -539,7 +539,7 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA5F4 004CA474 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 3CA5F8 004CA478 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CA5FC 004CA47C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3CA600 004CA480 788E040C */  jal        func_001239E0
+    /* 3CA600 004CA480 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 3CA604 004CA484 2D580000 */   daddu     $t3, $zero, $zero
     /* 3CA608 004CA488 97004018 */  blez       $v0, .L004CA6E8
     /* 3CA60C 004CA48C 00000000 */   nop

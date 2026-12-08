@@ -399,7 +399,7 @@ glabel Update__9CShotInfoFv
     /* 338A4 00133724 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 338A8 00133728 0C006EC6 */  lwc1       $f14, 0xC($s3)
     /* 338AC 0013372C 00788244 */  mtc1       $v0, $f15
-    /* 338B0 00133730 241E0A0C */  jal        func_00287890
+    /* 338B0 00133730 241E0A0C */  jal        SetCarsOnFire__6CWorldFffffP7CEntity
     /* 338B4 00133734 04006CC6 */   lwc1      $f12, 0x4($s3)
   .L00133738:
     /* 338B8 00133738 04006CC6 */  lwc1       $f12, 0x4($s3)

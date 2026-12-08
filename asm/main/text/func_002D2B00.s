@@ -52,7 +52,7 @@ glabel IncrementStat__6CStatsFUsf
     /* 1D2D1C 002D2B9C B7000010 */  b          .L002D2E7C
     /* 1D2D20 002D2BA0 000040E4 */   swc1      $f0, 0x0($v0)
   .L002D2BA4:
-    /* 1D2D24 002D2BA4 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 1D2D24 002D2BA4 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D2D28 002D2BA8 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 1D2D2C 002D2BAC D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 1D2D30 002D2BB0 4F010324 */  addiu      $v1, $zero, 0x14F
@@ -112,7 +112,7 @@ glabel IncrementStat__6CStatsFUsf
     /* 1D2DFC 002D2C7C 00000000 */   nop
   .L002D2C80:
     /* 1D2E00 002D2C80 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* 1D2E04 002D2C84 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 1D2E04 002D2C84 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D2E08 002D2C88 00008344 */  mtc1       $v1, $f0
     /* 1D2E0C 002D2C8C 7100043C */  lui        $a0, %hi(D_00709840)
     /* 1D2E10 002D2C90 40988424 */  addiu      $a0, $a0, %lo(D_00709840)
@@ -134,7 +134,7 @@ glabel IncrementStat__6CStatsFUsf
     /* 1D2E50 002D2CD0 00008344 */  mtc1       $v1, $f0
     /* 1D2E54 002D2CD4 00000000 */  nop
     /* 1D2E58 002D2CD8 29080046 */  min.s      $f0, $f1, $f0
-    /* 1D2E5C 002D2CDC 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1D2E5C 002D2CDC 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D2E60 002D2CE0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D2E64 002D2CE4 7100033C */  lui        $v1, %hi(D_00709840)
     /* 1D2E68 002D2CE8 40986324 */  addiu      $v1, $v1, %lo(D_00709840)
@@ -170,7 +170,7 @@ glabel IncrementStat__6CStatsFUsf
     /* 1D2ED8 002D2D58 34A00046 */  c.lt.s     $f20, $f0
     /* 1D2EDC 002D2D5C 0C000145 */  bc1t       .L002D2D90
     /* 1D2EE0 002D2D60 00000000 */   nop
-    /* 1D2EE4 002D2D64 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 1D2EE4 002D2D64 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D2EE8 002D2D68 7100033C */  lui        $v1, %hi(D_00709840)
     /* 1D2EEC 002D2D6C 40986324 */  addiu      $v1, $v1, %lo(D_00709840)
     /* 1D2EF0 002D2D70 06050046 */  mov.s      $f20, $f0

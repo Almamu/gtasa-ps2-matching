@@ -38,7 +38,7 @@ glabel LookForChatPartners__26CTaskComplexWanderStandardFP4CPed
     /* 358BD0 00458A50 D7000010 */  b          .L00458DB0
     /* 358BD4 00458A54 9000BFDF */   ld        $ra, 0x90($sp)
   .L00458A58:
-    /* 358BD8 00458A58 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 358BD8 00458A58 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 358BDC 00458A5C 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 358BE0 00458A60 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 358BE4 00458A64 C0180400 */  sll        $v1, $a0, 3

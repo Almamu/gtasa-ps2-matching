@@ -20,7 +20,7 @@ glabel func_001A79B0
     /* A7B4C 001A79CC 06650046 */  mov.s      $f20, $f12
     /* A7B50 001A79D0 2700A010 */  beqz       $a1, .L001A7A70
     /* A7B54 001A79D4 82A00046 */   mul.s     $f2, $f20, $f0
-    /* A7B58 001A79D8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* A7B58 001A79D8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* A7B5C 001A79DC 7100023C */  lui        $v0, %hi(D_00709848)
     /* A7B60 001A79E0 48984224 */  addiu      $v0, $v0, %lo(D_00709848)
     /* A7B64 001A79E4 C0180400 */  sll        $v1, $a0, 3

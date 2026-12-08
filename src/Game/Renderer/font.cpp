@@ -1216,18 +1216,19 @@ void CFont::SetScale(float fWidth, float fHeight)
 // that go to one block, which cases sharing a body don't give (they compile to a range check)
 void CFont::SetScaleLang(float fWidth, float fHeight)
 {
+    // the cases in this order on the PS2: it tests French first (0x2A8914)
     switch ((Int32)FrontEndMenuManager.m_PrefsLanguage)
     {
-    case LANGUAGE_FRENCH:
-        fWidth *= FONT_EUROPEAN_SCALE_X;
-        break;
-    case LANGUAGE_GERMAN:
+    case LANGUAGE_SPANISH:
         fWidth *= FONT_EUROPEAN_SCALE_X;
         break;
     case LANGUAGE_ITALIAN:
         fWidth *= FONT_EUROPEAN_SCALE_X;
         break;
-    case LANGUAGE_SPANISH:
+    case LANGUAGE_GERMAN:
+        fWidth *= FONT_EUROPEAN_SCALE_X;
+        break;
+    case LANGUAGE_FRENCH:
         fWidth *= FONT_EUROPEAN_SCALE_X;
         break;
     }

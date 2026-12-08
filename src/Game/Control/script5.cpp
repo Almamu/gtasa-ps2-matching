@@ -327,8 +327,9 @@ void CTheScripts::HighlightImportantAngledArea(u_native AreaID, float X1, float 
             MaxY = Centre3Y;
     }
 
-    Centre4X = (X1 + X4) * 0.5f;
-    Centre4Y = (Y1 + Y4) * 0.5f;
+    // X4 first on the PS2 (add.s's operands, 0x30AF80)
+    Centre4X = (X4 + X1) * 0.5f;
+    Centre4Y = (Y4 + Y1) * 0.5f;
 
     if (Centre4X < MinX)
     {

@@ -239,7 +239,7 @@ bool CPedGeometryAnalyser::CanPedTargetPed(CPed &targetter, CPed &targettee, con
 {
     CVector vEye = targettee.GetPosition() + CVector(0.0f, 0.0f, 0.75f);
     if (targettee.GetPedIntelligence()->GetTaskSecondaryDuck())
-        vEye.z += -1.0f;
+        vEye.z -= 1.0f;  // the PS2 subtracts
     return CanPedTargetPoint(targetter, vEye, bUseDirectionTest);
 }
 

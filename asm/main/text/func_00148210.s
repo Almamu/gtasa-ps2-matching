@@ -164,7 +164,7 @@ glabel SetDoorDamage__11CAutomobileF6eDoorsb
     /* 485D4 00148454 A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* 485D8 00148458 00608044 */  mtc1       $zero, $f12
     /* 485DC 0014845C 54008526 */  addiu      $a1, $s4, 0x54
-    /* 485E0 00148460 28B5150C */  jal        func_0056D4A0
+    /* 485E0 00148460 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 485E4 00148464 3401A426 */   addiu     $a0, $s5, 0x134
     /* 485E8 00148468 7000A427 */  addiu      $a0, $sp, 0x70
     /* 485EC 0014846C E83A040C */  jal        __dt__7CMatrixFv

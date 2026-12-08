@@ -17,9 +17,9 @@ glabel func_003D2440
     /* 2D25D0 003D2450 2D888000 */  daddu      $s1, $a0, $zero
     /* 2D25D4 003D2454 12002012 */  beqz       $s1, .L003D24A0
     /* 2D25D8 003D2458 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2D25DC 003D245C 6600023C */  lui        $v0, %hi(D_0065D060)
+    /* 2D25DC 003D245C 6600023C */  lui        $v0, %hi(__vt__18FxInfoSpriteRect_c)
     /* 2D25E0 003D2460 08002426 */  addiu      $a0, $s1, 0x8
-    /* 2D25E4 003D2464 60D04224 */  addiu      $v0, $v0, %lo(D_0065D060)
+    /* 2D25E4 003D2464 60D04224 */  addiu      $v0, $v0, %lo(__vt__18FxInfoSpriteRect_c)
     /* 2D25E8 003D2468 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 2D25EC 003D246C F84E0F0C */  jal        func_003D3BE0
     /* 2D25F0 003D2470 000022AE */   sw        $v0, 0x0($s1)

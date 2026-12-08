@@ -208,7 +208,7 @@ glabel func_0020FA90
     /* 10FEE4 0020FD64 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 10FEE8 0020FD68 2D204000 */  daddu      $a0, $v0, $zero
     /* 10FEEC 0020FD6C 88130524 */  addiu      $a1, $zero, 0x1388
-    /* 10FEF0 0020FD70 342F060C */  jal        func_0018BCD0
+    /* 10FEF0 0020FD70 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 10FEF4 0020FD74 02000624 */   addiu     $a2, $zero, 0x2
     /* 10FEF8 0020FD78 2DB80000 */  daddu      $s7, $zero, $zero
   .L0020FD7C:

@@ -128,7 +128,7 @@ glabel func_002A26A0
     /* 1A29D8 002A2858 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A29DC 002A285C 00608244 */  mtc1       $v0, $f12
     /* 1A29E0 002A2860 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A29E4 002A2864 486A080C */  jal        func_0021A920
+    /* 1A29E4 002A2864 486A080C */  jal        Fade__7CCameraFfs
     /* 1A29E8 002A2868 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A29EC 002A286C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A29F0 002A2870 6A00043C */  lui        $a0, %hi(TheText)
@@ -139,7 +139,7 @@ glabel func_002A26A0
     /* 1A2A04 002A2884 C80A82AF */   sw        $v0, %gp_rel(D_0066BCB8)($gp)
     /* 1A2A08 002A2888 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A2A0C 002A288C 94110524 */  addiu      $a1, $zero, 0x1194
-    /* 1A2A10 002A2890 342F060C */  jal        func_0018BCD0
+    /* 1A2A10 002A2890 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 1A2A14 002A2894 01000624 */   addiu     $a2, $zero, 0x1
     /* 1A2A18 002A2898 0F010010 */  b          .L002A2CD8
     /* 1A2A1C 002A289C 00000000 */   nop
@@ -359,7 +359,7 @@ glabel func_002A26A0
     /* 1A2D48 002A2BC8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A2D4C 002A2BCC 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A2D50 002A2BD0 DC054224 */  addiu      $v0, $v0, 0x5DC
-    /* 1A2D54 002A2BD4 B8A50A0C */  jal        func_002A96E0
+    /* 1A2D54 002A2BD4 B8A50A0C */  jal        SetMessage__4CHudFPc
     /* 1A2D58 002A2BD8 C80A82AF */   sw        $v0, %gp_rel(D_0066BCB8)($gp)
     /* 1A2D5C 002A2BDC 34EE090C */  jal        Resume__6CTimerFv
     /* 1A2D60 002A2BE0 00000000 */   nop
@@ -411,7 +411,7 @@ glabel func_002A26A0
     /* 1A2E0C 002A2C8C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A2E10 002A2C90 00608244 */  mtc1       $v0, $f12
     /* 1A2E14 002A2C94 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A2E18 002A2C98 486A080C */  jal        func_0021A920
+    /* 1A2E18 002A2C98 486A080C */  jal        Fade__7CCameraFfs
     /* 1A2E1C 002A2C9C 01000524 */   addiu     $a1, $zero, 0x1
     /* 1A2E20 002A2CA0 03000324 */  addiu      $v1, $zero, 0x3
     /* 1A2E24 002A2CA4 0C000010 */  b          .L002A2CD8

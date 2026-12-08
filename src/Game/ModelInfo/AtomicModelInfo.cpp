@@ -211,11 +211,14 @@ CTimeInfo *CTimeInfo::FindOtherTimeModel(const char *pName)
         }
     }
 
-    if (i == NUM_MODEL_INFOS)
-        return NULL;
+    // the PS2 tests for a find (0x3D73EC)
+    if (i != NUM_MODEL_INFOS)
+    {
+        m_otherModel = i;
+        return pTimeInfo;
+    }
 
-    m_otherModel = i;
-    return pTimeInfo;
+    return NULL;
 }
 
 void CDamageAtomicModelInfo::Init()

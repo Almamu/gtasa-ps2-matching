@@ -357,7 +357,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C8CA8 003C8B28 2400428E */  lw         $v0, 0x24($s2)
     /* 2C8CAC 003C8B2C 300002AE */  sw         $v0, 0x30($s0)
     /* 2C8CB0 003C8B30 1C00438E */  lw         $v1, 0x1C($s2)
-    /* 2C8CB4 003C8B34 3CC58297 */  lhu        $v0, %gp_rel(D_0066772C)($gp)
+    /* 2C8CB4 003C8B34 3CC58297 */  lhu        $v0, %gp_rel(MI_TRAINCROSSING)($gp)
     /* 2C8CB8 003C8B38 19006214 */  bne        $v1, $v0, .L003C8BA0
     /* 2C8CBC 003C8B3C 00000000 */   nop
     /* 2C8CC0 003C8B40 1400028E */  lw         $v0, 0x14($s0)

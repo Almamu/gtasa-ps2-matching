@@ -159,7 +159,7 @@ glabel func_001F38F0
   .L001F3B38:
     /* F3CB8 001F3B38 0B008012 */  beqz       $s4, .L001F3B68
     /* F3CBC 001F3B3C 00000000 */   nop
-    /* F3CC0 001F3B40 98BF060C */  jal        func_001AFE60
+    /* F3CC0 001F3B40 98BF060C */  jal        PickRiotRoadBlockCar__11CPopulationFv
     /* F3CC4 001F3B44 00000000 */   nop
     /* F3CC8 001F3B48 2D884000 */  daddu      $s1, $v0, $zero
     /* F3CCC 001F3B4C FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -197,7 +197,7 @@ glabel func_001F38F0
     /* F3D40 001F3BC0 05000010 */  b          .L001F3BD8
     /* F3D44 001F3BC4 00000000 */   nop
   .L001F3BC8:
-    /* F3D48 001F3BC8 88210B0C */  jal        func_002C8620
+    /* F3D48 001F3BC8 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* F3D4C 001F3BCC 2D200000 */   daddu     $a0, $zero, $zero
     /* F3D50 001F3BD0 2D884000 */  daddu      $s1, $v0, $zero
     /* F3D54 001F3BD4 00000000 */  nop
@@ -213,7 +213,7 @@ glabel func_001F38F0
     /* F3D78 001F3BF8 07006330 */  andi       $v1, $v1, 0x7
     /* F3D7C 001F3BFC 04006210 */  beq        $v1, $v0, .L001F3C10
     /* F3D80 001F3C00 2D200000 */   daddu     $a0, $zero, $zero
-    /* F3D84 001F3C04 88210B0C */  jal        func_002C8620
+    /* F3D84 001F3C04 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* F3D88 001F3C08 00000000 */   nop
     /* F3D8C 001F3C0C 2D884000 */  daddu      $s1, $v0, $zero
   .L001F3C10:
@@ -672,7 +672,7 @@ glabel func_001F38F0
     /* F442C 001F42AC 01000624 */   addiu     $a2, $zero, 0x1
     /* F4430 001F42B0 2D204000 */  daddu      $a0, $v0, $zero
     /* F4434 001F42B4 2D282002 */  daddu      $a1, $s1, $zero
-    /* F4438 001F42B8 FC04050C */  jal        func_001413F0
+    /* F4438 001F42B8 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* F443C 001F42BC 2D38C000 */   daddu     $a3, $a2, $zero
   .L001F42C0:
     /* F4440 001F42C0 36004690 */  lbu        $a2, 0x36($v0)

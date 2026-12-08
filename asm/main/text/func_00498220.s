@@ -512,7 +512,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 398AE0 00498960 5401A1E7 */  swc1       $f1, 0x154($sp)
     /* 398AE4 00498964 5801A0E7 */  swc1       $f0, 0x158($sp)
   .L00498968:
-    /* 398AE8 00498968 E8B6060C */  jal        func_001ADBA0
+    /* 398AE8 00498968 E8B6060C */  jal        ChooseGangOccupation__11CPopulationFi
     /* 398AEC 0049896C F9FFA426 */   addiu     $a0, $s5, -0x7
     /* 398AF0 00498970 2D804000 */  daddu      $s0, $v0, $zero
     /* 398AF4 00498974 80180200 */  sll        $v1, $v0, 2
@@ -1016,14 +1016,14 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3991E4 00499064 04002010 */  beqz       $at, .L00499078
     /* 3991E8 00499068 00000000 */   nop
     /* 3991EC 0049906C 0A000010 */  b          .L00499098
-    /* 3991F0 00499070 B4C58597 */   lhu       $a1, %gp_rel(D_006677A4)($gp)
+    /* 3991F0 00499070 B4C58597 */   lhu       $a1, %gp_rel(miCjCiggy)($gp)
     /* 3991F4 00499074 00000000 */  nop
   .L00499078:
     /* 3991F8 00499078 42004128 */  slti       $at, $v0, 0x42
     /* 3991FC 0049907C 04002010 */  beqz       $at, .L00499090
     /* 399200 00499080 00000000 */   nop
     /* 399204 00499084 04000010 */  b          .L00499098
-    /* 399208 00499088 B0C58597 */   lhu       $a1, %gp_rel(D_006677A0)($gp)
+    /* 399208 00499088 B0C58597 */   lhu       $a1, %gp_rel(miCjBearBottle)($gp)
     /* 39920C 0049908C 00000000 */  nop
   .L00499090:
     /* 399210 00499090 FFFF0524 */  addiu      $a1, $zero, -0x1

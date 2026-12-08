@@ -51,8 +51,8 @@ glabel func_003E0D90
     /* 2E0F98 003E0E18 00000000 */   nop
   .L003E0E1C:
     /* 2E0F9C 003E0E1C B404A38C */  lw         $v1, 0x4B4($a1)
-    /* 2E0FA0 003E0E20 6500013C */  lui        $at, %hi(D_00651488)
-    /* 2E0FA4 003E0E24 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 2E0FA0 003E0E20 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 2E0FA4 003E0E24 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 2E0FA8 003E0E28 7402638C */  lw         $v1, 0x274($v1)
     /* 2E0FAC 003E0E2C 2A084300 */  slt        $at, $v0, $v1
     /* 2E0FB0 003E0E30 03002010 */  beqz       $at, .L003E0E40

@@ -113,7 +113,7 @@ glabel func_001E1B20
     /* E1E18 001E1C98 8003838F */  lw         $v1, %gp_rel(D_0066B570)($gp)
     /* E1E1C 001E1C9C 2A006014 */  bnez       $v1, .L001E1D48
     /* E1E20 001E1CA0 7C00043C */   lui       $a0, %hi(gFireManager)
-    /* E1E24 001E1CA4 546F0A0C */  jal        func_0029BD50
+    /* E1E24 001E1CA4 546F0A0C */  jal        GetNumOfNonScriptFires__12CFireManagerFv
     /* E1E28 001E1CA8 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* E1E2C 001E1CAC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* E1E30 001E1CB0 03004228 */  slti       $v0, $v0, 0x3

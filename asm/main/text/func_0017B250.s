@@ -243,7 +243,7 @@ glabel func_0017B250
     /* 7B714 0017B594 2D204000 */  daddu      $a0, $v0, $zero
     /* 7B718 0017B598 F0000524 */  addiu      $a1, $zero, 0xF0
     /* 7B71C 0017B59C A0000624 */  addiu      $a2, $zero, 0xA0
-    /* 7B720 0017B5A0 0C1E090C */  jal        func_00247830
+    /* 7B720 0017B5A0 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 7B724 0017B5A4 2D380000 */   daddu     $a3, $zero, $zero
     /* 7B728 0017B5A8 0A000010 */  b          .L0017B5D4
     /* 7B72C 0017B5AC 00000000 */   nop
@@ -255,7 +255,7 @@ glabel func_0017B250
     /* 7B740 0017B5C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 7B744 0017B5C4 F0000524 */  addiu      $a1, $zero, 0xF0
     /* 7B748 0017B5C8 A0000624 */  addiu      $a2, $zero, 0xA0
-    /* 7B74C 0017B5CC 0C1E090C */  jal        func_00247830
+    /* 7B74C 0017B5CC 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 7B750 0017B5D0 2D380000 */   daddu     $a3, $zero, $zero
   .L0017B5D4:
     /* 7B754 0017B5D4 01000324 */  addiu      $v1, $zero, 0x1

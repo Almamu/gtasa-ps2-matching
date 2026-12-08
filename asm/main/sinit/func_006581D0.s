@@ -11,7 +11,7 @@ nonmatching func_006581D0, 0xC
 
 glabel func_006581D0
     /* 558350 006581D0 6900043C */  lui        $a0, %hi(D_00688320)
-    /* 558354 006581D4 98AF0408 */  j          func_0012BE60
+    /* 558354 006581D4 98AF0408 */  j          __ct__9CColModelFv
     /* 558358 006581D8 20838424 */   addiu     $a0, $a0, %lo(D_00688320)
 endlabel func_006581D0
     /* 55835C 006581DC 00000000 */  nop

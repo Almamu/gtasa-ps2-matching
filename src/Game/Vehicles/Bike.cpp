@@ -2539,7 +2539,8 @@ int32 CBike::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
 
         float aOldWheelRatios[4] = {m_aWheelRatios[0], m_aWheelRatios[1], m_aWheelRatios[2], m_aWheelRatios[3]};
 
-        if (m_nPhysicalFlags.bSkipLineCol || m_nPhysicalFlags.bHalfSpeedCollision || pEntity->GetIsTypePed())
+        // the PS2 tests bHalfSpeedCollision first, as CAutomobile's does
+        if (m_nPhysicalFlags.bHalfSpeedCollision || m_nPhysicalFlags.bSkipLineCol || pEntity->GetIsTypePed())
             pColData->m_nNoOfLines = 0;
 
         nNoOfCollisions =

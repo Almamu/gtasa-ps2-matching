@@ -18,9 +18,9 @@ glabel func_004825D0
     /* 382764 004825E4 1000B17F */  sq         $s1, 0x10($sp)
     /* 382768 004825E8 0000B07F */  sq         $s0, 0x0($sp)
     /* 38276C 004825EC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 382770 004825F0 8900043C */  lui        $a0, %hi(D_0088D2B0)
+    /* 382770 004825F0 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 382774 004825F4 3855160C */  jal        StartTimer__12CLoadMonitorF9ELoadType
-    /* 382778 004825F8 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
+    /* 382778 004825F8 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 38277C 004825FC 04000426 */  addiu      $a0, $s0, 0x4
     /* 382780 00482600 01001364 */  daddiu     $s3, $zero, 0x1
     /* 382784 00482604 F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
@@ -89,10 +89,10 @@ glabel func_004825D0
   .L004826F0:
     /* 382870 004826F0 0000078E */  lw         $a3, 0x0($s0)
     /* 382874 004826F4 01000330 */  andi       $v1, $zero, 0x1
-    /* 382878 004826F8 8900043C */  lui        $a0, %hi(D_0088D2B0)
+    /* 382878 004826F8 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 38287C 004826FC FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 382880 00482700 80180300 */  sll        $v1, $v1, 2
-    /* 382884 00482704 B0D28424 */  addiu      $a0, $a0, %lo(D_0088D2B0)
+    /* 382884 00482704 B0D28424 */  addiu      $a0, $a0, %lo(g_LoadMonitor)
     /* 382888 00482708 2D280000 */  daddu      $a1, $zero, $zero
     /* 38288C 0048270C AD04E690 */  lbu        $a2, 0x4AD($a3)
     /* 382890 00482710 2410C200 */  and        $v0, $a2, $v0

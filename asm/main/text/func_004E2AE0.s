@@ -50,7 +50,7 @@ glabel func_004E2AE0
     /* 3E2CEC 004E2B6C 30002292 */  lbu        $v0, 0x30($s1)
     /* 3E2CF0 004E2B70 1A004014 */  bnez       $v0, .L004E2BDC
     /* 3E2CF4 004E2B74 00000000 */   nop
-    /* 3E2CF8 004E2B78 907B130C */  jal        func_004DEE40
+    /* 3E2CF8 004E2B78 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E2CFC 004E2B7C 00000000 */   nop
     /* 3E2D00 004E2B80 1F004010 */  beqz       $v0, .L004E2C00
     /* 3E2D04 004E2B84 00000000 */   nop
@@ -77,7 +77,7 @@ glabel func_004E2AE0
     /* 3E2D54 004E2BD4 0A000010 */  b          .L004E2C00
     /* 3E2D58 004E2BD8 300022A2 */   sb        $v0, 0x30($s1)
   .L004E2BDC:
-    /* 3E2D5C 004E2BDC 907B130C */  jal        func_004DEE40
+    /* 3E2D5C 004E2BDC 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E2D60 004E2BE0 00000000 */   nop
     /* 3E2D64 004E2BE4 06004014 */  bnez       $v0, .L004E2C00
     /* 3E2D68 004E2BE8 00000000 */   nop
@@ -689,7 +689,7 @@ glabel func_004E2AE0
     /* 3E3648 004E34C8 0C004012 */  beqz       $s2, .L004E34FC
     /* 3E364C 004E34CC 00000000 */   nop
     /* 3E3650 004E34D0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3E3654 004E34D4 347B130C */  jal        func_004DECD0
+    /* 3E3654 004E34D4 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3E3658 004E34D8 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E365C 004E34DC 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 3E3660 004E34E0 2D204002 */  daddu      $a0, $s2, $zero
@@ -923,7 +923,7 @@ glabel func_004E2AE0
     /* 3E39B8 004E3838 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 3E39BC 004E383C 2D480000 */  daddu      $t1, $zero, $zero
     /* 3E39C0 004E3840 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3E39C4 004E3844 788E040C */  jal        func_001239E0
+    /* 3E39C4 004E3844 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 3E39C8 004E3848 2D580000 */   daddu     $t3, $zero, $zero
     /* 3E39CC 004E384C 0D004018 */  blez       $v0, .L004E3884
     /* 3E39D0 004E3850 00000000 */   nop
@@ -945,7 +945,7 @@ glabel func_004E2AE0
     /* 3E3A0C 004E388C 6C000524 */  addiu      $a1, $zero, 0x6C
     /* 3E3A10 004E3890 C80454E4 */  swc1       $f20, 0x4C8($v0)
     /* 3E3A14 004E3894 1000228E */  lw         $v0, 0x10($s1)
-    /* 3E3A18 004E3898 28B5150C */  jal        func_0056D4A0
+    /* 3E3A18 004E3898 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 3E3A1C 004E389C 34014424 */   addiu     $a0, $v0, 0x134
     /* 3E3A20 004E38A0 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3E3A24 004E38A4 E83A040C */  jal        __dt__7CMatrixFv

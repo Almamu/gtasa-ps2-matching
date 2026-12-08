@@ -13,6 +13,6 @@ dlabel D_0065CB40
     /* 55CCCC 0065CB4C 204F3A00 */ .word func_003A4F20
     /* 55CCD0 0065CB50 D0193A00 */ .word IsAtHeadOfQueue__20CPedShelterAttractorCFP4CPed
     /* 55CCD4 0065CB54 E0193A00 */ .word ComputeAttractPos__20CPedShelterAttractorCFiR7CVector
-    /* 55CCD8 0065CB58 801C3A00 */ .word func_003A1C80
+    /* 55CCD8 0065CB58 801C3A00 */ .word ComputeAttractHeading__20CPedShelterAttractorCFiRf
     /* 55CCDC 0065CB5C E01C3A00 */ .word func_003A1CE0
 enddlabel D_0065CB40

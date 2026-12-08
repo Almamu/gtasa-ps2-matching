@@ -89,7 +89,7 @@ glabel func_00242F30
     /* 1431D4 00243054 00CC0B0C */  jal        Shutdown__10CSpecialFXFv
     /* 1431D8 00243058 00000000 */   nop
     /* 1431DC 0024305C 7C00043C */  lui        $a0, %hi(gFireManager)
-    /* 1431E0 00243060 006F0A0C */  jal        func_0029BC00
+    /* 1431E0 00243060 006F0A0C */  jal        Shutdown__12CFireManagerFv
     /* 1431E4 00243064 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 1431E8 00243068 8400043C */  lui        $a0, %hi(D_00840760)
     /* 1431EC 0024306C A013120C */  jal        Reset__4Fx_cFv

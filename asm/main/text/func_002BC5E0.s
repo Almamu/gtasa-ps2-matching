@@ -245,7 +245,7 @@ glabel func_002BC5E0
     /* 1BCAB8 002BC938 FF004630 */  andi       $a2, $v0, 0xFF
     /* 1BCABC 002BC93C 64006224 */  addiu      $v0, $v1, 0x64
     /* 1BCAC0 002BC940 3C2C0200 */  dsll32     $a1, $v0, 16
-    /* 1BCAC4 002BC944 0C1E090C */  jal        func_00247830
+    /* 1BCAC4 002BC944 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 1BCAC8 002BC948 3F2C0500 */   dsra32    $a1, $a1, 16
     /* 1BCACC 002BC94C A80C80AF */  sw         $zero, %gp_rel(WhenToPlayLightningSound__8CWeather)($gp)
   .L002BC950:
@@ -272,7 +272,7 @@ glabel func_002BC5E0
     /* 1BCB18 002BC998 03008010 */  beqz       $a0, .L002BC9A8
     /* 1BCB1C 002BC99C 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 1BCB20 002BC9A0 19000010 */  b          .L002BCA08
-    /* 1BCB24 002BC9A4 4C0C82AF */   sw        $v0, %gp_rel(D_0066BE3C)($gp)
+    /* 1BCB24 002BC9A4 4C0C82AF */   sw        $v0, %gp_rel(WetRoads__8CWeather)($gp)
   .L002BC9A8:
     /* 1BCB28 002BC9A8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1BCB2C 002BC9AC 480C80C7 */  lwc1       $f0, %gp_rel(InterpolationValue__8CWeather)($gp)
@@ -280,7 +280,7 @@ glabel func_002BC5E0
     /* 1BCB34 002BC9B4 00000000 */  nop
     /* 1BCB38 002BC9B8 01080046 */  sub.s      $f0, $f1, $f0
     /* 1BCB3C 002BC9BC 12000010 */  b          .L002BCA08
-    /* 1BCB40 002BC9C0 4C0C80E7 */   swc1      $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 1BCB40 002BC9C0 4C0C80E7 */   swc1      $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 1BCB44 002BC9C4 00000000 */  nop
   .L002BC9C8:
     /* 1BCB48 002BC9C8 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
@@ -296,10 +296,10 @@ glabel func_002BC5E0
     /* 1BCB6C 002BC9EC 00000000 */   nop
     /* 1BCB70 002BC9F0 480C80C7 */  lwc1       $f0, %gp_rel(InterpolationValue__8CWeather)($gp)
     /* 1BCB74 002BC9F4 04000010 */  b          .L002BCA08
-    /* 1BCB78 002BC9F8 4C0C80E7 */   swc1      $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 1BCB78 002BC9F8 4C0C80E7 */   swc1      $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 1BCB7C 002BC9FC 00000000 */  nop
   .L002BCA00:
-    /* 1BCB80 002BCA00 4C0C80AF */  sw         $zero, %gp_rel(D_0066BE3C)($gp)
+    /* 1BCB80 002BCA00 4C0C80AF */  sw         $zero, %gp_rel(WetRoads__8CWeather)($gp)
     /* 1BCB84 002BCA04 00000000 */  nop
   .L002BCA08:
     /* 1BCB88 002BCA08 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
@@ -1514,7 +1514,7 @@ glabel func_002BC5E0
   .L002BDB38:
     /* 1BDCB8 002BDB38 940C81E7 */  swc1       $f1, %gp_rel(D_0066BE84)($gp)
     /* 1BDCBC 002BDB3C C40C81C7 */  lwc1       $f1, %gp_rel(D_0066BEB4)($gp)
-    /* 1BDCC0 002BDB40 4C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 1BDCC0 002BDB40 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 1BDCC4 002BDB44 36080046 */  c.le.s     $f1, $f0
     /* 1BDCC8 002BDB48 03000145 */  bc1t       .L002BDB58
     /* 1BDCCC 002BDB4C 00000000 */   nop

@@ -107,7 +107,7 @@ glabel GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 81140 00180FC0 40180300 */  sll        $v1, $v1, 1
     /* 81144 00180FC4 30754224 */  addiu      $v0, $v0, %lo(m_aQuads__11CWaterLevel)
     /* 81148 00180FC8 2D382002 */  daddu      $a3, $s1, $zero
-    /* 8114C 00180FCC 4804060C */  jal        func_00181120
+    /* 8114C 00180FCC 4804060C */  jal        TestQuadToGetWaterLevel__11CWaterLevelFP10CWaterQuadfffPfPfPf
     /* 81150 00180FD0 21204300 */   addu      $a0, $v0, $v1
     /* 81154 00180FD4 48000010 */  b          .L001810F8
     /* 81158 00180FD8 00000000 */   nop
@@ -150,7 +150,7 @@ glabel GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 811DC 0018105C 46AB0046 */  mov.s      $f13, $f21
     /* 811E0 00181060 2D304002 */  daddu      $a2, $s2, $zero
     /* 811E4 00181064 86A30046 */  mov.s      $f14, $f20
-    /* 811E8 00181068 4804060C */  jal        func_00181120
+    /* 811E8 00181068 4804060C */  jal        TestQuadToGetWaterLevel__11CWaterLevelFP10CWaterQuadfffPfPfPf
     /* 811EC 0018106C 2D382002 */   daddu     $a3, $s1, $zero
     /* 811F0 00181070 13004010 */  beqz       $v0, .L001810C0
     /* 811F4 00181074 00000000 */   nop

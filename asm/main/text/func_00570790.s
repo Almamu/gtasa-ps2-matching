@@ -15,7 +15,7 @@ glabel func_00570790
     /* 470918 00570798 1000B17F */  sq         $s1, 0x10($sp)
     /* 47091C 0057079C 0000B07F */  sq         $s0, 0x0($sp)
     /* 470920 005707A0 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 470924 005707A4 C018858F */  lw         $a1, %gp_rel(D_0066CAB0)($gp)
+    /* 470924 005707A4 C018858F */  lw         $a1, %gp_rel(s_pPlayerDriver__21CAEVehicleAudioEntity)($gp)
     /* 470928 005707A8 0500A014 */  bnez       $a1, .L005707C0
     /* 47092C 005707AC 00000000 */   nop
     /* 470930 005707B0 200020A6 */  sh         $zero, 0x20($s1)
@@ -42,7 +42,7 @@ glabel func_00570790
     /* 47097C 005707FC 00000000 */  nop
   .L00570800:
     /* 470980 00570800 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
-    /* 470984 00570804 C018848F */   lw        $a0, %gp_rel(D_0066CAB0)($gp)
+    /* 470984 00570804 C018848F */   lw        $a0, %gp_rel(s_pPlayerDriver__21CAEVehicleAudioEntity)($gp)
     /* 470988 00570808 2D804000 */  daddu      $s0, $v0, $zero
     /* 47098C 0057080C 3828090C */  jal        func_0024A0E0
     /* 470990 00570810 2D200002 */   daddu     $a0, $s0, $zero

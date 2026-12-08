@@ -1071,7 +1071,7 @@ glabel func_0020C630
     /* 10D6B8 0020D538 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10D6BC 0020D53C 02B00046 */  mul.s      $f0, $f22, $f0
     /* 10D6C0 0020D540 02000246 */  mul.s      $f0, $f0, $f2
-    /* 10D6C4 0020D544 1C1F050C */  jal        func_00147C70
+    /* 10D6C4 0020D544 1C1F050C */  jal        SetHeliOrientation__11CAutomobileFf
     /* 10D6C8 0020D548 010B0046 */   sub.s     $f12, $f1, $f0
     /* 10D6CC 0020D54C 1E000010 */  b          .L0020D5C8
     /* 10D6D0 0020D550 00000000 */   nop
@@ -1101,7 +1101,7 @@ glabel func_0020C630
     /* 10D728 0020D5A8 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10D72C 0020D5AC 02B00046 */  mul.s      $f0, $f22, $f0
     /* 10D730 0020D5B0 02000246 */  mul.s      $f0, $f0, $f2
-    /* 10D734 0020D5B4 1C1F050C */  jal        func_00147C70
+    /* 10D734 0020D5B4 1C1F050C */  jal        SetHeliOrientation__11CAutomobileFf
     /* 10D738 0020D5B8 010B0046 */   sub.s     $f12, $f1, $f0
     /* 10D73C 0020D5BC 02000010 */  b          .L0020D5C8
     /* 10D740 0020D5C0 00000000 */   nop

@@ -46,7 +46,7 @@ void CAccidentManager::ReportAccident(CPed *pInjuredPed)
         accident.m_pInjuredPed = pInjuredPed;
         accident.m_bBeingDealtWith = false;
         accident.m_bHealed = false;
-        REGREF(pInjuredPed, (CEntity **)&accident.m_pInjuredPed);
+        REGREF(accident.m_pInjuredPed, (CEntity **)&accident.m_pInjuredPed);  // the member, on the PS2 (0x304278)
     }
 }
 

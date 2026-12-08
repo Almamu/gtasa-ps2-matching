@@ -24,7 +24,7 @@ glabel GetFurniture__18FurnitureManager_cFiisUc
     /* 3ABF28 004ABDA8 0800828C */  lw         $v0, 0x8($a0)
     /* 3ABF2C 004ABDAC 06004614 */  bne        $v0, $a2, .L004ABDC8
     /* 3ABF30 004ABDB0 2D28E000 */   daddu     $a1, $a3, $zero
-    /* 3ABF34 004ABDB4 48AE120C */  jal        func_004AB920
+    /* 3ABF34 004ABDB4 48AE120C */  jal        GetFurniture__19FurnitureSubGroup_cFsUc
     /* 3ABF38 004ABDB8 2D300001 */   daddu     $a2, $t0, $zero
     /* 3ABF3C 004ABDBC 08000010 */  b          .L004ABDE0
     /* 3ABF40 004ABDC0 00000000 */   nop

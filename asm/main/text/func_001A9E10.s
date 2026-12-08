@@ -431,7 +431,7 @@ glabel func_001A9E10
     /* AA58C 001AA40C 702A0825 */  addiu      $t0, $t0, %lo(D_006A2A70)
     /* AA590 001AA410 2D480000 */  daddu      $t1, $zero, $zero
     /* AA594 001AA414 2D500000 */  daddu      $t2, $zero, $zero
-    /* AA598 001AA418 788E040C */  jal        func_001239E0
+    /* AA598 001AA418 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* AA59C 001AA41C 2D580000 */   daddu     $t3, $zero, $zero
     /* AA5A0 001AA420 03004018 */  blez       $v0, .L001AA430
     /* AA5A4 001AA424 00000000 */   nop

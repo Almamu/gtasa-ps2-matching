@@ -95,7 +95,7 @@ glabel func_00229A90
     /* 129D44 00229BC4 00A4828F */  lw         $v0, %gp_rel(D_006655F0)($gp)
     /* 129D48 00229BC8 2118A300 */  addu       $v1, $a1, $v1
     /* 129D4C 00229BCC F0A383AF */  sw         $v1, %gp_rel(D_006655E0)($gp)
-    /* 129D50 00229BD0 3CA0080C */  jal        func_002280F0
+    /* 129D50 00229BD0 3CA0080C */  jal        Reset__11CHandShakerFv
     /* 129D54 00229BD4 5C0682AF */   sw        $v0, %gp_rel(D_0066B84C)($gp)
     /* 129D58 00229BD8 04A486C7 */  lwc1       $f6, %gp_rel(D_006655F4)($gp)
     /* 129D5C 00229BDC 01000524 */  addiu      $a1, $zero, 0x1

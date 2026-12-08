@@ -26,7 +26,7 @@ glabel func_001DE660
     /* DE814 001DE694 080040E4 */  swc1       $f0, 0x8($v0)
     /* DE818 001DE698 20008494 */  lhu        $a0, 0x20($a0)
     /* DE81C 001DE69C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* DE820 001DE6A0 3009828F */  lw         $v0, %gp_rel(D_0066BB20)($gp)
+    /* DE820 001DE6A0 3009828F */  lw         $v0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* DE824 001DE6A4 21188300 */  addu       $v1, $a0, $v1
     /* DE828 001DE6A8 1B006600 */  divu       $zero, $v1, $a2
     /* DE82C 001DE6AC 21108200 */  addu       $v0, $a0, $v0

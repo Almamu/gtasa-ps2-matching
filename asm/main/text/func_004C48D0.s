@@ -258,7 +258,7 @@ glabel func_004C48D0
     /* 3C4DE8 004C4C68 02080046 */  mul.s      $f0, $f1, $f0
     /* 3C4DEC 004C4C6C 8400A0AF */  sw         $zero, 0x84($sp)
     /* 3C4DF0 004C4C70 02000246 */  mul.s      $f0, $f0, $f2
-    /* 3C4DF4 004C4C74 9C31090C */  jal        func_0024C670
+    /* 3C4DF4 004C4C74 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3C4DF8 004C4C78 8800A0E7 */   swc1      $f0, 0x88($sp)
     /* 3C4DFC 004C4C7C F6000010 */  b          .L004C5058
     /* 3C4E00 004C4C80 24002292 */   lbu       $v0, 0x24($s1)
@@ -491,7 +491,7 @@ glabel func_004C48D0
     /* 3C5158 004C4FD8 02080446 */  mul.s      $f0, $f1, $f4
     /* 3C515C 004C4FDC 42080746 */  mul.s      $f1, $f1, $f7
     /* 3C5160 004C4FE0 9400A0E7 */  swc1       $f0, 0x94($sp)
-    /* 3C5164 004C4FE4 9C31090C */  jal        func_0024C670
+    /* 3C5164 004C4FE4 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3C5168 004C4FE8 9000A1E7 */   swc1      $f1, 0x90($sp)
     /* 3C516C 004C4FEC 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3C5170 004C4FF0 4842023C */  lui        $v0, (0x42480000 >> 16)

@@ -54,7 +54,7 @@ glabel func_002D6F40
     /* 1D7160 002D6FE0 E8080046 */  max.s      $f3, $f1, $f0
     /* 1D7164 002D6FE4 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 1D7168 002D6FE8 00108244 */  mtc1       $v0, $f2
-    /* 1D716C 002D6FEC 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 1D716C 002D6FEC 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D7170 002D6FF0 188181C7 */  lwc1       $f1, %gp_rel(D_00663308)($gp)
     /* 1D7174 002D6FF4 7100043C */  lui        $a0, %hi(D_007097B4)
     /* 1D7178 002D6FF8 82100346 */  mul.s      $f2, $f2, $f3

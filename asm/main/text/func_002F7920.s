@@ -42,7 +42,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7B14 002F7994 46760046 */  mov.s      $f25, $f14
     /* 1F7B18 002F7998 067E0046 */  mov.s      $f24, $f15
     /* 1F7B1C 002F799C C6850046 */  mov.s      $f23, $f16
-    /* 1F7B20 002F79A0 6C90090C */  jal        func_002641B0
+    /* 1F7B20 002F79A0 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* 1F7B24 002F79A4 2000B4E7 */   swc1      $f20, 0x20($sp)
     /* 1F7B28 002F79A8 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 1F7B2C 002F79AC 9801A327 */  addiu      $v1, $sp, 0x198

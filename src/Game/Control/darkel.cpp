@@ -741,8 +741,9 @@ void CDarkel::RegisterCarBlownUpByPlayer(CVehicle *pDestroyedAuto, Int32 Player)
     case APR_BOAT:
         CStats::IncrementStat(BOATS_DESTROYED, 1.0f);
         break;
-    case APR_CAR:
+    // the bike first on the PS2 (its compares, 0x2D1E30)
     case APR_BIKE:
+    case APR_CAR:
         CStats::IncrementStat(CARS_DESTROYED, 1.0f);
         break;
     case APR_HELI:

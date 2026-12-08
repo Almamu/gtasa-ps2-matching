@@ -203,6 +203,7 @@ public:
     void *GetCallBackDataPtr();
 };
 
-// the association a list link belongs to (the link follows the vtable pointer); not in the DWARF (a macro: the
-// subtraction is on its users' lines)
-#define ANIMBLENDASSOC_FROM_LINK(pLink) ((CAnimBlendAssociation *)((uint8 *)(pLink) - sizeof(void *)))
+// the association a list link belongs to; not in the DWARF (a macro: the subtraction is on its users' lines). On PC the
+// link follows the vtable pointer; Metrowerks puts that after the data members, so the PS2's link is at 0
+// (RpAnimBlendClumpGetAssociation at 0x102460 uses the link as the association)
+#define ANIMBLENDASSOC_FROM_LINK(pLink) ((CAnimBlendAssociation *)(pLink))

@@ -43,7 +43,7 @@ glabel AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* ADDA0 001ADC20 A400A0E7 */  swc1       $f0, 0xA4($sp)
     /* ADDA4 001ADC24 080040C4 */  lwc1       $f0, 0x8($v0)
     /* ADDA8 001ADC28 A800A0E7 */  swc1       $f0, 0xA8($sp)
-    /* ADDAC 001ADC2C 84BB060C */  jal        func_001AEE10
+    /* ADDAC 001ADC2C 84BB060C */  jal        FindSpecificDriverModelForCar_ToUse__11CPopulationFi
     /* ADDB0 001ADC30 22006486 */   lh        $a0, 0x22($s3)
     /* ADDB4 001ADC34 14004012 */  beqz       $s2, .L001ADC88
     /* ADDB8 001ADC38 00000000 */   nop
@@ -173,7 +173,7 @@ glabel AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* ADF7C 001ADDFC F2FF2226 */   addiu     $v0, $s1, -0xE
     /* ADF80 001ADE00 F9FF3526 */  addiu      $s5, $s1, -0x7
     /* ADF84 001ADE04 3C240200 */  dsll32     $a0, $v0, 16
-    /* ADF88 001ADE08 08010C0C */  jal        func_00300420
+    /* ADF88 001ADE08 08010C0C */  jal        ChooseGangPedModel__6CGangsFs
     /* ADF8C 001ADE0C 3F240400 */   dsra32    $a0, $a0, 16
     /* ADF90 001ADE10 0D000010 */  b          .L001ADE48
     /* ADF94 001ADE14 00000000 */   nop

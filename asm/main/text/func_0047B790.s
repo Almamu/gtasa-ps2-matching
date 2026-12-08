@@ -390,7 +390,7 @@ glabel func_0047B790
   .L0047BCF4:
     /* 37BE74 0047BCF4 01004638 */  xori       $a2, $v0, 0x1
     /* 37BE78 0047BCF8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 37BE7C 0047BCFC 6C25160C */  jal        func_005895B0
+    /* 37BE7C 0047BCFC 6C25160C */  jal        CanPedTargetPed__20CPedGeometryAnalyserFR4CPedR4CPedb
     /* 37BE80 0047BD00 2D286002 */   daddu     $a1, $s3, $zero
     /* 37BE84 0047BD04 0A004010 */  beqz       $v0, .L0047BD30
     /* 37BE88 0047BD08 00000000 */   nop

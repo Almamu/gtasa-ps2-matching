@@ -35,7 +35,7 @@ glabel SetDefaults__11CHandShakerFv
     /* 128258 002280D8 840083AC */  sw         $v1, 0x84($a0)
     /* 12825C 002280DC 880082AC */  sw         $v0, 0x88($a0)
     /* 128260 002280E0 348180C7 */  lwc1       $f0, %gp_rel(D_00663324)($gp)
-    /* 128264 002280E4 3CA00808 */  j          func_002280F0
+    /* 128264 002280E4 3CA00808 */  j          Reset__11CHandShakerFv
     /* 128268 002280E8 8C0080E4 */   swc1      $f0, 0x8C($a0)
 endlabel SetDefaults__11CHandShakerFv
     /* 12826C 002280EC 00000000 */  nop

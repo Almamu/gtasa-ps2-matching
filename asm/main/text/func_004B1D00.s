@@ -34,7 +34,7 @@ glabel func_004B1D00
   .L004B1D48:
     /* 3B1EC8 004B1D48 2D284002 */  daddu      $a1, $s2, $zero
     /* 3B1ECC 004B1D4C 14002626 */  addiu      $a2, $s1, 0x14
-    /* 3B1ED0 004B1D50 D424140C */  jal        func_00509350
+    /* 3B1ED0 004B1D50 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B1ED4 004B1D54 10002726 */   addiu     $a3, $s1, 0x10
     /* 3B1ED8 004B1D58 06000324 */  addiu      $v1, $zero, 0x6
     /* 3B1EDC 004B1D5C 2A004316 */  bne        $s2, $v1, .L004B1E08

@@ -11,11 +11,11 @@ nonmatching func_002C2900, 0x298
 
 glabel func_002C2900
     /* 1C2A80 002C2900 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 1C2A84 002C2904 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1C2A84 002C2904 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C2A88 002C2908 5000BFFF */  sd         $ra, 0x50($sp)
     /* 1C2A8C 002C290C 40100500 */  sll        $v0, $a1, 1
     /* 1C2A90 002C2910 4000B47F */  sq         $s4, 0x40($sp)
-    /* 1C2A94 002C2914 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1C2A94 002C2914 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C2A98 002C2918 3000B37F */  sq         $s3, 0x30($sp)
     /* 1C2A9C 002C291C 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C2AA0 002C2920 1000B17F */  sq         $s1, 0x10($sp)

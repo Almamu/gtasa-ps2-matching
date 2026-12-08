@@ -12,7 +12,7 @@ nonmatching FindPlayerVehicle__Fib, 0x88
 glabel FindPlayerVehicle__Fib
     /* 164050 00263ED0 03008104 */  bgez       $a0, .L00263EE0
     /* 164054 00263ED4 00000000 */   nop
-    /* 164058 00263ED8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 164058 00263ED8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 16405C 00263EDC 00000000 */  nop
   .L00263EE0:
     /* 164060 00263EE0 C0100400 */  sll        $v0, $a0, 3

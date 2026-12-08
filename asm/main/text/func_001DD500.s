@@ -66,7 +66,7 @@ glabel func_001DD500
     /* DD748 001DD5C8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DD74C 001DD5CC 20004296 */  lhu        $v0, 0x20($s2)
     /* DD750 001DD5D0 F4010324 */  addiu      $v1, $zero, 0x1F4
-    /* DD754 001DD5D4 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
+    /* DD754 001DD5D4 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* DD758 001DD5D8 21204400 */  addu       $a0, $v0, $a0
     /* DD75C 001DD5DC 1B008300 */  divu       $zero, $a0, $v1
     /* DD760 001DD5E0 21104500 */  addu       $v0, $v0, $a1

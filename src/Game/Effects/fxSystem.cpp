@@ -383,14 +383,14 @@ bool8 FxSystem_c::Update(RwCamera *camPtr, float deltaTime)
     }
     else
     {
-        RwMatrix *pCompositeMat = g_fxMan.FxRwMatrixCreate();
+        RwMatrix compositeMat;
+        RwMatrix *pCompositeMat = &compositeMat;
         GetCompositeMatrix(pCompositeMat);
 
         float prevDistToCam = m_distToCam;
         RwV3d *camPos = &RwFrameGetMatrix(RwCameraGetFrame(camPtr))->pos;
         RwV3d *fxPos = &pCompositeMat->pos;
 
-        g_fxMan.FxRwMatrixDestroy(pCompositeMat);
 
         RwV3d fx2Cam;
         RwV3dSub(&fx2Cam, camPos, fxPos);
@@ -585,14 +585,14 @@ void FxSystem_c::GetBoundingBox(FxBox_c *bBox)
 
     if (numPrt == 0)
     {
-        RwMatrix *pCompMat = g_fxMan.FxRwMatrixCreate();
+        RwMatrix compMat;
+        RwMatrix *pCompMat = &compMat;
         GetCompositeMatrix(pCompMat);
 
         bBox->minX = bBox->maxX = pCompMat->pos.x;
         bBox->minY = bBox->maxY = pCompMat->pos.y;
         bBox->minZ = bBox->maxZ = pCompMat->pos.z;
 
-        g_fxMan.FxRwMatrixDestroy(pCompMat);
     }
 }
 
@@ -601,13 +601,13 @@ bool8 FxSystem_c::GetBoundingSphereWld(FxSphere_c *bSphere)
     if (!m_boundingSphere)
         return false;
 
-    RwMatrix *pCompositeMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix compositeMat;
+    RwMatrix *pCompositeMat = &compositeMat;
     GetCompositeMatrix(pCompositeMat);
 
     RwV3dTransformPoints(&bSphere->m_center, &m_boundingSphere->m_center, 1, pCompositeMat);
     bSphere->m_radius = m_boundingSphere->m_radius;
 
-    g_fxMan.FxRwMatrixDestroy(pCompositeMat);
 
     return true;
 }

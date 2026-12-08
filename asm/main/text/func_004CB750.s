@@ -56,7 +56,7 @@ glabel func_004CB750
     /* 3CB968 004CB7E8 2D280002 */  daddu      $a1, $s0, $zero
     /* 3CB96C 004CB7EC 2410C200 */  and        $v0, $a2, $v0
     /* 3CB970 004CB7F0 25104300 */  or         $v0, $v0, $v1
-    /* 3CB974 004CB7F4 802E130C */  jal        func_004CBA00
+    /* 3CB974 004CB7F4 802E130C */  jal        ProcessAnims__18CTaskSimpleJetPackFP4CPed
     /* 3CB978 004CB7F8 B10402A2 */   sb        $v0, 0x4B1($s0)
     /* 3CB97C 004CB7FC 79004010 */  beqz       $v0, .L004CB9E4
     /* 3CB980 004CB800 00000000 */   nop

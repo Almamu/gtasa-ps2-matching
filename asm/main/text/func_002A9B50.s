@@ -31,7 +31,7 @@ glabel func_002A9B50
     /* 1A9D14 002A9B94 04000324 */  addiu      $v1, $zero, 0x4
     /* 1A9D18 002A9B98 1800A314 */  bne        $a1, $v1, .L002A9BFC
     /* 1A9D1C 002A9B9C 00000000 */   nop
-    /* 1A9D20 002A9BA0 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 1A9D20 002A9BA0 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A9D24 002A9BA4 7100033C */  lui        $v1, %hi(D_007096D0)
     /* 1A9D28 002A9BA8 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
     /* 1A9D2C 002A9BAC C0280600 */  sll        $a1, $a2, 3

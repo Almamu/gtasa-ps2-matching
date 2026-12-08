@@ -309,7 +309,7 @@ glabel Terminate__21CAEVehicleAudioEntityFv
     /* 46FDA8 0056FC28 07006010 */  beqz       $v1, .L0056FC48
     /* 46FDAC 0056FC2C 00000000 */   nop
     /* 46FDB0 0056FC30 A10040A2 */  sb         $zero, 0xA1($s2)
-    /* 46FDB4 0056FC34 C01880AF */  sw         $zero, %gp_rel(D_0066CAB0)($gp)
+    /* 46FDB4 0056FC34 C01880AF */  sw         $zero, %gp_rel(s_pPlayerDriver__21CAEVehicleAudioEntity)($gp)
     /* 46FDB8 0056FC38 C41880AF */  sw         $zero, %gp_rel(D_0066CAB4)($gp)
     /* 46FDBC 0056FC3C 08000010 */  b          .L0056FC60
     /* 46FDC0 0056FC40 B41880AF */   sw        $zero, %gp_rel(s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity)($gp)

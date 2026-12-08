@@ -39,8 +39,8 @@ glabel func_002C6CE0
     /* 1C6EC4 002C6D44 26004010 */  beqz       $v0, .L002C6DE0
     /* 1C6EC8 002C6D48 00000000 */   nop
     /* 1C6ECC 002C6D4C 22003086 */  lh         $s0, 0x22($s1)
-    /* 1C6ED0 002C6D50 7C00023C */  lui        $v0, %hi(D_007C3D70)
-    /* 1C6ED4 002C6D54 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1C6ED0 002C6D50 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
+    /* 1C6ED4 002C6D54 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C6ED8 002C6D58 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1C6EDC 002C6D5C 40181000 */  sll        $v1, $s0, 1
     /* 1C6EE0 002C6D60 21187000 */  addu       $v1, $v1, $s0

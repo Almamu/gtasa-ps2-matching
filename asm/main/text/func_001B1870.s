@@ -459,7 +459,7 @@ glabel func_001B1870
     /* B20A0 001B1F20 09F82003 */  jalr       $t9
     /* B20A4 001B1F24 2D280000 */   daddu     $a1, $zero, $zero
     /* B20A8 001B1F28 2D204002 */  daddu      $a0, $s2, $zero
-    /* B20AC 001B1F2C 9C31090C */  jal        func_0024C670
+    /* B20AC 001B1F2C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* B20B0 001B1F30 2001A527 */   addiu     $a1, $sp, 0x120
     /* B20B4 001B1F34 2D204002 */  daddu      $a0, $s2, $zero
     /* B20B8 001B1F38 2001A527 */  addiu      $a1, $sp, 0x120

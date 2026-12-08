@@ -102,7 +102,7 @@ glabel func_003CE9C0
     /* 2CECA0 003CEB20 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CECA4 003CEB24 04004010 */  beqz       $v0, .L003CEB38
     /* 2CECA8 003CEB28 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CECAC 003CEB2C 3C3D0F0C */  jal        func_003CF4F0
+    /* 2CECAC 003CEB2C 3C3D0F0C */  jal        __ct__14FxInfoEmRate_cFv
     /* 2CECB0 003CEB30 00000000 */   nop
     /* 2CECB4 003CEB34 00000000 */  nop
   .L003CEB38:
@@ -116,7 +116,7 @@ glabel func_003CE9C0
     /* 2CECD0 003CEB50 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CECD4 003CEB54 04004010 */  beqz       $v0, .L003CEB68
     /* 2CECD8 003CEB58 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CECDC 003CEB5C A03D0F0C */  jal        func_003CF680
+    /* 2CECDC 003CEB5C A03D0F0C */  jal        __ct__14FxInfoEmSize_cFv
     /* 2CECE0 003CEB60 00000000 */   nop
     /* 2CECE4 003CEB64 00000000 */  nop
   .L003CEB68:
@@ -130,7 +130,7 @@ glabel func_003CE9C0
     /* 2CED00 003CEB80 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED04 003CEB84 04004010 */  beqz       $v0, .L003CEB98
     /* 2CED08 003CEB88 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CED0C 003CEB8C E03D0F0C */  jal        func_003CF780
+    /* 2CED0C 003CEB8C E03D0F0C */  jal        __ct__15FxInfoEmSpeed_cFv
     /* 2CED10 003CEB90 00000000 */   nop
     /* 2CED14 003CEB94 00000000 */  nop
   .L003CEB98:
@@ -144,7 +144,7 @@ glabel func_003CE9C0
     /* 2CED30 003CEBB0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED34 003CEBB4 04004010 */  beqz       $v0, .L003CEBC8
     /* 2CED38 003CEBB8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CED3C 003CEBBC 143E0F0C */  jal        func_003CF850
+    /* 2CED3C 003CEBBC 143E0F0C */  jal        __ct__13FxInfoEmDir_cFv
     /* 2CED40 003CEBC0 00000000 */   nop
     /* 2CED44 003CEBC4 00000000 */  nop
   .L003CEBC8:
@@ -158,7 +158,7 @@ glabel func_003CE9C0
     /* 2CED60 003CEBE0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED64 003CEBE4 04004010 */  beqz       $v0, .L003CEBF8
     /* 2CED68 003CEBE8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CED6C 003CEBEC 4C3E0F0C */  jal        func_003CF930
+    /* 2CED6C 003CEBEC 4C3E0F0C */  jal        __ct__15FxInfoEmAngle_cFv
     /* 2CED70 003CEBF0 00000000 */   nop
     /* 2CED74 003CEBF4 00000000 */  nop
   .L003CEBF8:
@@ -172,7 +172,7 @@ glabel func_003CE9C0
     /* 2CED90 003CEC10 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED94 003CEC14 04004010 */  beqz       $v0, .L003CEC28
     /* 2CED98 003CEC18 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CED9C 003CEC1C 803E0F0C */  jal        func_003CFA00
+    /* 2CED9C 003CEC1C 803E0F0C */  jal        __ct__14FxInfoEmLife_cFv
     /* 2CEDA0 003CEC20 00000000 */   nop
     /* 2CEDA4 003CEC24 00000000 */  nop
   .L003CEC28:
@@ -186,7 +186,7 @@ glabel func_003CE9C0
     /* 2CEDC0 003CEC40 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEDC4 003CEC44 04004010 */  beqz       $v0, .L003CEC58
     /* 2CEDC8 003CEC48 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEDCC 003CEC4C B43E0F0C */  jal        func_003CFAD0
+    /* 2CEDCC 003CEC4C B43E0F0C */  jal        __ct__13FxInfoEmPos_cFv
     /* 2CEDD0 003CEC50 00000000 */   nop
     /* 2CEDD4 003CEC54 00000000 */  nop
   .L003CEC58:
@@ -200,7 +200,7 @@ glabel func_003CE9C0
     /* 2CEDF0 003CEC70 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEDF4 003CEC74 04004010 */  beqz       $v0, .L003CEC88
     /* 2CEDF8 003CEC78 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEDFC 003CEC7C EC3E0F0C */  jal        func_003CFBB0
+    /* 2CEDFC 003CEC7C EC3E0F0C */  jal        __ct__17FxInfoEmWeather_cFv
     /* 2CEE00 003CEC80 00000000 */   nop
     /* 2CEE04 003CEC84 00000000 */  nop
   .L003CEC88:
@@ -214,7 +214,7 @@ glabel func_003CE9C0
     /* 2CEE20 003CECA0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEE24 003CECA4 04004010 */  beqz       $v0, .L003CECB8
     /* 2CEE28 003CECA8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEE2C 003CECAC 243F0F0C */  jal        func_003CFC90
+    /* 2CEE2C 003CECAC 243F0F0C */  jal        __ct__18FxInfoEmRotation_cFv
     /* 2CEE30 003CECB0 00000000 */   nop
     /* 2CEE34 003CECB4 00000000 */  nop
   .L003CECB8:
@@ -228,7 +228,7 @@ glabel func_003CE9C0
     /* 2CEE50 003CECD0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEE54 003CECD4 04004010 */  beqz       $v0, .L003CECE8
     /* 2CEE58 003CECD8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEE5C 003CECDC 583F0F0C */  jal        func_003CFD60
+    /* 2CEE5C 003CECDC 583F0F0C */  jal        __ct__13FxInfoNoise_cFv
     /* 2CEE60 003CECE0 00000000 */   nop
     /* 2CEE64 003CECE4 00000000 */  nop
   .L003CECE8:
@@ -242,7 +242,7 @@ glabel func_003CE9C0
     /* 2CEE80 003CED00 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEE84 003CED04 04004010 */  beqz       $v0, .L003CED18
     /* 2CEE88 003CED08 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEE8C 003CED0C 04400F0C */  jal        func_003D0010
+    /* 2CEE8C 003CED0C 04400F0C */  jal        __ct__13FxInfoForce_cFv
     /* 2CEE90 003CED10 00000000 */   nop
     /* 2CEE94 003CED14 00000000 */  nop
   .L003CED18:
@@ -256,7 +256,7 @@ glabel func_003CE9C0
     /* 2CEEB0 003CED30 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEEB4 003CED34 04004010 */  beqz       $v0, .L003CED48
     /* 2CEEB8 003CED38 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEEBC 003CED3C 50400F0C */  jal        func_003D0140
+    /* 2CEEBC 003CED3C 50400F0C */  jal        __ct__16FxInfoFriction_cFv
     /* 2CEEC0 003CED40 00000000 */   nop
     /* 2CEEC4 003CED44 00000000 */  nop
   .L003CED48:
@@ -270,7 +270,7 @@ glabel func_003CE9C0
     /* 2CEEE0 003CED60 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEEE4 003CED64 04004010 */  beqz       $v0, .L003CED78
     /* 2CEEE8 003CED68 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEEEC 003CED6C 98400F0C */  jal        func_003D0260
+    /* 2CEEEC 003CED6C 98400F0C */  jal        __ct__17FxInfoAttractPt_cFv
     /* 2CEEF0 003CED70 00000000 */   nop
     /* 2CEEF4 003CED74 00000000 */  nop
   .L003CED78:
@@ -284,7 +284,7 @@ glabel func_003CE9C0
     /* 2CEF10 003CED90 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEF14 003CED94 04004010 */  beqz       $v0, .L003CEDA8
     /* 2CEF18 003CED98 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEF1C 003CED9C 10410F0C */  jal        func_003D0440
+    /* 2CEF1C 003CED9C 10410F0C */  jal        __ct__19FxInfoAttractLine_cFv
     /* 2CEF20 003CEDA0 00000000 */   nop
     /* 2CEF24 003CEDA4 00000000 */  nop
   .L003CEDA8:
@@ -298,7 +298,7 @@ glabel func_003CE9C0
     /* 2CEF40 003CEDC0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEF44 003CEDC4 04004010 */  beqz       $v0, .L003CEDD8
     /* 2CEF48 003CEDC8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEF4C 003CEDCC B4410F0C */  jal        func_003D06D0
+    /* 2CEF4C 003CEDCC B4410F0C */  jal        __ct__21FxInfoGroundCollide_cFv
     /* 2CEF50 003CEDD0 00000000 */   nop
     /* 2CEF54 003CEDD4 00000000 */  nop
   .L003CEDD8:
@@ -312,7 +312,7 @@ glabel func_003CE9C0
     /* 2CEF70 003CEDF0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEF74 003CEDF4 04004010 */  beqz       $v0, .L003CEE08
     /* 2CEF78 003CEDF8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEF7C 003CEDFC C0420F0C */  jal        func_003D0B00
+    /* 2CEF7C 003CEDFC C0420F0C */  jal        __ct__12FxInfoWind_cFv
     /* 2CEF80 003CEE00 00000000 */   nop
     /* 2CEF84 003CEE04 00000000 */  nop
   .L003CEE08:
@@ -326,7 +326,7 @@ glabel func_003CE9C0
     /* 2CEFA0 003CEE20 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEFA4 003CEE24 04004010 */  beqz       $v0, .L003CEE38
     /* 2CEFA8 003CEE28 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEFAC 003CEE2C 18430F0C */  jal        func_003D0C60
+    /* 2CEFAC 003CEE2C 18430F0C */  jal        __ct__14FxInfoJitter_cFv
     /* 2CEFB0 003CEE30 00000000 */   nop
     /* 2CEFB4 003CEE34 00000000 */  nop
   .L003CEE38:
@@ -340,7 +340,7 @@ glabel func_003CE9C0
     /* 2CEFD0 003CEE50 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEFD4 003CEE54 04004010 */  beqz       $v0, .L003CEE68
     /* 2CEFD8 003CEE58 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CEFDC 003CEE5C A0430F0C */  jal        func_003D0E80
+    /* 2CEFDC 003CEE5C A0430F0C */  jal        __ct__16FxInfoRotSpeed_cFv
     /* 2CEFE0 003CEE60 00000000 */   nop
     /* 2CEFE4 003CEE64 00000000 */  nop
   .L003CEE68:
@@ -382,7 +382,7 @@ glabel func_003CE9C0
     /* 2CF060 003CEEE0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF064 003CEEE4 04004010 */  beqz       $v0, .L003CEEF8
     /* 2CF068 003CEEE8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF06C 003CEEEC 20440F0C */  jal        func_003D1080
+    /* 2CF06C 003CEEEC 20440F0C */  jal        __ct__14FxInfoColour_cFv
     /* 2CF070 003CEEF0 00000000 */   nop
     /* 2CF074 003CEEF4 00000000 */  nop
   .L003CEEF8:
@@ -396,7 +396,7 @@ glabel func_003CE9C0
     /* 2CF090 003CEF10 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF094 003CEF14 04004010 */  beqz       $v0, .L003CEF28
     /* 2CF098 003CEF18 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF09C 003CEF1C 6C440F0C */  jal        func_003D11B0
+    /* 2CF09C 003CEF1C 6C440F0C */  jal        __ct__12FxInfoSize_cFv
     /* 2CF0A0 003CEF20 00000000 */   nop
     /* 2CF0A4 003CEF24 00000000 */  nop
   .L003CEF28:
@@ -410,7 +410,7 @@ glabel func_003CE9C0
     /* 2CF0C0 003CEF40 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF0C4 003CEF44 04004010 */  beqz       $v0, .L003CEF58
     /* 2CF0C8 003CEF48 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF0CC 003CEF4C BC440F0C */  jal        func_003D12F0
+    /* 2CF0CC 003CEF4C BC440F0C */  jal        __ct__18FxInfoSpriteRect_cFv
     /* 2CF0D0 003CEF50 00000000 */   nop
     /* 2CF0D4 003CEF54 00000000 */  nop
   .L003CEF58:
@@ -438,7 +438,7 @@ glabel func_003CE9C0
     /* 2CF120 003CEFA0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF124 003CEFA4 04004010 */  beqz       $v0, .L003CEFB8
     /* 2CF128 003CEFA8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF12C 003CEFAC 1C450F0C */  jal        func_003D1470
+    /* 2CF12C 003CEFAC 1C450F0C */  jal        __ct__13FxInfoTrail_cFv
     /* 2CF130 003CEFB0 00000000 */   nop
     /* 2CF134 003CEFB4 00000000 */  nop
   .L003CEFB8:
@@ -452,7 +452,7 @@ glabel func_003CE9C0
     /* 2CF150 003CEFD0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF154 003CEFD4 04004010 */  beqz       $v0, .L003CEFE8
     /* 2CF158 003CEFD8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF15C 003CEFDC 64450F0C */  jal        func_003D1590
+    /* 2CF15C 003CEFDC 64450F0C */  jal        __ct__12FxInfoFlat_cFv
     /* 2CF160 003CEFE0 00000000 */   nop
     /* 2CF164 003CEFE4 00000000 */  nop
   .L003CEFE8:
@@ -466,7 +466,7 @@ glabel func_003CE9C0
     /* 2CF180 003CF000 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF184 003CF004 04004010 */  beqz       $v0, .L003CF018
     /* 2CF188 003CF008 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF18C 003CF00C B0450F0C */  jal        func_003D16C0
+    /* 2CF18C 003CF00C B0450F0C */  jal        __ct__11FxInfoDir_cFv
     /* 2CF190 003CF010 00000000 */   nop
     /* 2CF194 003CF014 00000000 */  nop
   .L003CF018:
@@ -480,7 +480,7 @@ glabel func_003CE9C0
     /* 2CF1B0 003CF030 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF1B4 003CF034 04004010 */  beqz       $v0, .L003CF048
     /* 2CF1B8 003CF038 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF1BC 003CF03C FC450F0C */  jal        func_003D17F0
+    /* 2CF1BC 003CF03C FC450F0C */  jal        __ct__19FxInfoAnimTexture_cFv
     /* 2CF1C0 003CF040 00000000 */   nop
     /* 2CF1C4 003CF044 00000000 */  nop
   .L003CF048:
@@ -494,7 +494,7 @@ glabel func_003CE9C0
     /* 2CF1E0 003CF060 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF1E4 003CF064 04004010 */  beqz       $v0, .L003CF078
     /* 2CF1E8 003CF068 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF1EC 003CF06C 3C460F0C */  jal        func_003D18F0
+    /* 2CF1EC 003CF06C 3C460F0C */  jal        __ct__19FxInfoColourRange_cFv
     /* 2CF1F0 003CF070 00000000 */   nop
     /* 2CF1F4 003CF074 00000000 */  nop
   .L003CF078:
@@ -522,7 +522,7 @@ glabel func_003CE9C0
     /* 2CF240 003CF0C0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF244 003CF0C4 04004010 */  beqz       $v0, .L003CF0D8
     /* 2CF248 003CF0C8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF24C 003CF0CC 10470F0C */  jal        func_003D1C40
+    /* 2CF24C 003CF0CC 10470F0C */  jal        __ct__20FxInfoColourBright_cFv
     /* 2CF250 003CF0D0 00000000 */   nop
     /* 2CF254 003CF0D4 00000000 */  nop
   .L003CF0D8:
@@ -536,7 +536,7 @@ glabel func_003CE9C0
     /* 2CF270 003CF0F0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF274 003CF0F4 04004010 */  beqz       $v0, .L003CF108
     /* 2CF278 003CF0F8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF27C 003CF0FC A4470F0C */  jal        func_003D1E90
+    /* 2CF27C 003CF0FC A4470F0C */  jal        __ct__13FxInfoSmoke_cFv
     /* 2CF280 003CF100 00000000 */   nop
     /* 2CF284 003CF104 00000000 */  nop
   .L003CF108:

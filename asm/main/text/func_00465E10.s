@@ -124,7 +124,7 @@ glabel func_00465E10
     /* 366138 00465FB8 06000010 */  b          .L00465FD4
     /* 36613C 00465FBC 01001364 */   daddiu    $s3, $zero, 0x1
   .L00465FC0:
-    /* 366140 00465FC0 7409040C */  jal        func_001025D0
+    /* 366140 00465FC0 7409040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociation
     /* 366144 00465FC4 00000000 */   nop
     /* 366148 00465FC8 2D204000 */  daddu      $a0, $v0, $zero
   .L00465FCC:
@@ -219,7 +219,7 @@ glabel func_00465E10
     /* 36629C 0046611C 00C1023C */   lui       $v0, (0xC1000000 >> 16)
     /* 3662A0 00466120 180082AC */  sw         $v0, 0x18($a0)
   .L00466124:
-    /* 3662A4 00466124 7409040C */  jal        func_001025D0
+    /* 3662A4 00466124 7409040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociation
     /* 3662A8 00466128 00000000 */   nop
     /* 3662AC 0046612C 2D204000 */  daddu      $a0, $v0, $zero
   .L00466130:

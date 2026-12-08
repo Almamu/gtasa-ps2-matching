@@ -91,7 +91,7 @@ glabel func_00264920
     /* 164BC8 00264A48 2D204000 */  daddu      $a0, $v0, $zero
     /* 164BCC 00264A4C 90010524 */  addiu      $a1, $zero, 0x190
     /* 164BD0 00264A50 6E000624 */  addiu      $a2, $zero, 0x6E
-    /* 164BD4 00264A54 0C1E090C */  jal        func_00247830
+    /* 164BD4 00264A54 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 164BD8 00264A58 2D380000 */   daddu     $a3, $zero, $zero
     /* 164BDC 00264A5C 0C088293 */  lbu        $v0, %gp_rel(D_0066B9FC)($gp)
     /* 164BE0 00264A60 0D004014 */  bnez       $v0, .L00264A98

@@ -51,7 +51,7 @@ glabel func_002EA6A0
     /* 1EA8B0 002EA730 D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
     /* 1EA8B4 002EA734 74A40B0C */  jal        func_002E91D0
     /* 1EA8B8 002EA738 21284300 */   addu      $a1, $v0, $v1
-    /* 1EA8BC 002EA73C 2C08948F */  lw         $s4, %gp_rel(D_0066BA1C)($gp)
+    /* 1EA8BC 002EA73C 2C08948F */  lw         $s4, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1EA8C0 002EA740 0800938E */  lw         $s3, 0x8($s4)
     /* 1EA8C4 002EA744 2D186002 */  daddu      $v1, $s3, $zero
     /* 1EA8C8 002EA748 37006010 */  beqz       $v1, .L002EA828

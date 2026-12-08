@@ -1096,7 +1096,7 @@ glabel func_003E40F0
     /* 2E51DC 003E505C 42100146 */  mul.s      $f1, $f2, $f1
     /* 2E51E0 003E5060 02100046 */  mul.s      $f0, $f2, $f0
     /* 2E51E4 003E5064 AC00A1E7 */  swc1       $f1, 0xAC($sp)
-    /* 2E51E8 003E5068 9C31090C */  jal        func_0024C670
+    /* 2E51E8 003E5068 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 2E51EC 003E506C A800A0E7 */   swc1      $f0, 0xA8($sp)
   .L003E5070:
     /* 2E51F0 003E5070 9000BFDF */  ld         $ra, 0x90($sp)

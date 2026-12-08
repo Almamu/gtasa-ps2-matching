@@ -70,7 +70,7 @@ glabel func_0025DEC0
     /* 15E120 0025DFA0 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 15E124 0025DFA4 2D480000 */  daddu      $t1, $zero, $zero
     /* 15E128 0025DFA8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 15E12C 0025DFAC 788E040C */  jal        func_001239E0
+    /* 15E12C 0025DFAC 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 15E130 0025DFB0 2D580000 */   daddu     $t3, $zero, $zero
     /* 15E134 0025DFB4 04004010 */  beqz       $v0, .L0025DFC8
     /* 15E138 0025DFB8 00000000 */   nop

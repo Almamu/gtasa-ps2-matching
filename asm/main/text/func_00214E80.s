@@ -67,7 +67,7 @@ glabel func_00214E80
     /* 1150D8 00214F58 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1150DC 00214F5C 58098526 */   addiu     $a1, $s4, 0x958
   .L00214F60:
-    /* 1150E0 00214F60 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1150E0 00214F60 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1150E4 00214F64 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 1150E8 00214F68 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 1150EC 00214F6C C0180400 */  sll        $v1, $a0, 3
@@ -3117,7 +3117,7 @@ glabel func_00214E80
     /* 117BF4 00217A74 27004010 */  beqz       $v0, .L00217B14
     /* 117BF8 00217A78 00000000 */   nop
   .L00217A7C:
-    /* 117BFC 00217A7C 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 117BFC 00217A7C 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 117C00 00217A80 7100033C */  lui        $v1, %hi(D_007096D0)
     /* 117C04 00217A84 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
     /* 117C08 00217A88 18000224 */  addiu      $v0, $zero, 0x18
@@ -3491,7 +3491,7 @@ glabel func_00214E80
     /* 118164 00217FE4 4C008286 */  lh         $v0, 0x4C($s4)
     /* 118168 00217FE8 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
   .L00217FEC:
-    /* 11816C 00217FEC 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 11816C 00217FEC 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 118170 00217FF0 7100043C */  lui        $a0, %hi(D_007096D0)
     /* 118174 00217FF4 D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)
     /* 118178 00217FF8 3F000324 */  addiu      $v1, $zero, 0x3F
@@ -3564,7 +3564,7 @@ glabel func_00214E80
     /* 11826C 002180EC E805828F */  lw         $v0, %gp_rel(D_0066B7D8)($gp)
     /* 118270 002180F0 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
   .L002180F4:
-    /* 118274 002180F4 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 118274 002180F4 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 118278 002180F8 7100033C */  lui        $v1, %hi(D_007096D0)
     /* 11827C 002180FC D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
     /* 118280 00218100 37000224 */  addiu      $v0, $zero, 0x37
@@ -4096,7 +4096,7 @@ glabel func_00214E80
     /* 118A54 002188D4 04000224 */  addiu      $v0, $zero, 0x4
     /* 118A58 002188D8 05002216 */  bne        $s1, $v0, .L002188F0
     /* 118A5C 002188DC 00000000 */   nop
-    /* 118A60 002188E0 A47E080C */  jal        func_0021FA90
+    /* 118A60 002188E0 A47E080C */  jal        ProcessObbeCinemaCameraPlane__7CCameraFv
     /* 118A64 002188E4 2D208002 */   daddu     $a0, $s4, $zero
     /* 118A68 002188E8 28000010 */  b          .L0021898C
     /* 118A6C 002188EC 2B008392 */   lbu       $v1, 0x2B($s4)
@@ -4106,7 +4106,7 @@ glabel func_00214E80
     /* 118A78 002188F8 03000324 */  addiu      $v1, $zero, 0x3
     /* 118A7C 002188FC 05004314 */  bne        $v0, $v1, .L00218914
     /* 118A80 00218900 00000000 */   nop
-    /* 118A84 00218904 247E080C */  jal        func_0021F890
+    /* 118A84 00218904 247E080C */  jal        ProcessObbeCinemaCameraHeli__7CCameraFv
     /* 118A88 00218908 2D208002 */   daddu     $a0, $s4, $zero
     /* 118A8C 0021890C 1E000010 */  b          .L00218988
     /* 118A90 00218910 00000000 */   nop
@@ -4114,7 +4114,7 @@ glabel func_00214E80
     /* 118A94 00218914 05000224 */  addiu      $v0, $zero, 0x5
     /* 118A98 00218918 06002216 */  bne        $s1, $v0, .L00218934
     /* 118A9C 0021891C 06000224 */   addiu     $v0, $zero, 0x6
-    /* 118AA0 00218920 247F080C */  jal        func_0021FC90
+    /* 118AA0 00218920 247F080C */  jal        ProcessObbeCinemaCameraBoat__7CCameraFv
     /* 118AA4 00218924 2D208002 */   daddu     $a0, $s4, $zero
     /* 118AA8 00218928 17000010 */  b          .L00218988
     /* 118AAC 0021892C 00000000 */   nop
@@ -4122,13 +4122,13 @@ glabel func_00214E80
   .L00218934:
     /* 118AB4 00218934 06002216 */  bne        $s1, $v0, .L00218950
     /* 118AB8 00218938 2D208002 */   daddu     $a0, $s4, $zero
-    /* 118ABC 0021893C 8C7D080C */  jal        func_0021F630
+    /* 118ABC 0021893C 8C7D080C */  jal        ProcessObbeCinemaCameraTrain__7CCameraFv
     /* 118AC0 00218940 2D208002 */   daddu     $a0, $s4, $zero
     /* 118AC4 00218944 10000010 */  b          .L00218988
     /* 118AC8 00218948 00000000 */   nop
     /* 118ACC 0021894C 2D208002 */  daddu      $a0, $s4, $zero
   .L00218950:
-    /* 118AD0 00218950 1C7D080C */  jal        func_0021F470
+    /* 118AD0 00218950 1C7D080C */  jal        ProcessObbeCinemaCameraCar__7CCameraFv
     /* 118AD4 00218954 00000000 */   nop
     /* 118AD8 00218958 0B000010 */  b          .L00218988
     /* 118ADC 0021895C 00000000 */   nop

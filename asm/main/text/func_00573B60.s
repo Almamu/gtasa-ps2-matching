@@ -68,7 +68,7 @@ glabel func_00573B60
     /* 473DA8 00573C28 6500053C */  lui        $a1, %hi(D_00649470)
     /* 473DAC 00573C2C 066B0046 */  mov.s      $f12, $f13
     /* 473DB0 00573C30 05000424 */  addiu      $a0, $zero, 0x5
-    /* 473DB4 00573C34 D465150C */  jal        func_00559750
+    /* 473DB4 00573C34 D465150C */  jal        GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
     /* 473DB8 00573C38 7094A524 */   addiu     $a1, $a1, %lo(D_00649470)
     /* 473DBC 00573C3C 2066150C */  jal        func_00559880
     /* 473DC0 00573C40 06030046 */   mov.s     $f12, $f0

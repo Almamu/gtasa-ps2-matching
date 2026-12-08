@@ -256,7 +256,7 @@ glabel func_002E3EB0
     /* 1E43C0 002E4240 2D204000 */   daddu     $a0, $v0, $zero
     /* 1E43C4 002E4244 2E004010 */  beqz       $v0, .L002E4300
     /* 1E43C8 002E4248 00000000 */   nop
-    /* 1E43CC 002E424C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E43CC 002E424C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E43D0 002E4250 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1E43D4 002E4254 B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 1E43D8 002E4258 C0180400 */  sll        $v1, $a0, 3
@@ -693,7 +693,7 @@ glabel func_002E3EB0
     /* 1E4A34 002E48B4 FE170200 */  dsrl32     $v0, $v0, 31
     /* 1E4A38 002E48B8 DB004014 */  bnez       $v0, .L002E4C28
     /* 1E4A3C 002E48BC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1E4A40 002E48C0 F89E050C */  jal        func_00167BE0
+    /* 1E4A40 002E48C0 F89E050C */  jal        GetRemapIndex__8CVehicleFv
     /* 1E4A44 002E48C4 00000000 */   nop
     /* 1E4A48 002E48C8 D7004104 */  bgez       $v0, .L002E4C28
     /* 1E4A4C 002E48CC 00000000 */   nop
@@ -951,7 +951,7 @@ glabel func_002E3EB0
     /* 1E4E00 002E4C80 A00E8293 */  lbu        $v0, %gp_rel(D_0066C090)($gp)
     /* 1E4E04 002E4C84 30004014 */  bnez       $v0, .L002E4D48
     /* 1E4E08 002E4C88 00000000 */   nop
-    /* 1E4E0C 002E4C8C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E4E0C 002E4C8C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E4E10 002E4C90 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1E4E14 002E4C94 B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 1E4E18 002E4C98 C0180400 */  sll        $v1, $a0, 3
@@ -969,7 +969,7 @@ glabel func_002E3EB0
     /* 1E4E48 002E4CC8 01000010 */  b          .L002E4CD0
     /* 1E4E4C 002E4CCC 2D280000 */   daddu     $a1, $zero, $zero
   .L002E4CD0:
-    /* 1E4E50 002E4CD0 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E4E50 002E4CD0 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E4E54 002E4CD4 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1E4E58 002E4CD8 B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 1E4E5C 002E4CDC C0180400 */  sll        $v1, $a0, 3
@@ -1145,7 +1145,7 @@ glabel func_002E3EB0
     /* 1E50D8 002E4F58 9C0E8293 */  lbu        $v0, %gp_rel(BombsAreFree__8CGarages)($gp)
     /* 1E50DC 002E4F5C 0E004014 */  bnez       $v0, .L002E4F98
     /* 1E50E0 002E4F60 00000000 */   nop
-    /* 1E50E4 002E4F64 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E50E4 002E4F64 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E50E8 002E4F68 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1E50EC 002E4F6C B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 1E50F0 002E4F70 C0180400 */  sll        $v1, $a0, 3
@@ -1307,7 +1307,7 @@ glabel func_002E3EB0
     /* 1E5330 002E51B0 9C0E8293 */  lbu        $v0, %gp_rel(BombsAreFree__8CGarages)($gp)
     /* 1E5334 002E51B4 1C004014 */  bnez       $v0, .L002E5228
     /* 1E5338 002E51B8 00000000 */   nop
-    /* 1E533C 002E51BC 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E533C 002E51BC 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E5340 002E51C0 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1E5344 002E51C4 B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 1E5348 002E51C8 C0180400 */  sll        $v1, $a0, 3
@@ -1325,7 +1325,7 @@ glabel func_002E3EB0
     /* 1E5378 002E51F8 01000010 */  b          .L002E5200
     /* 1E537C 002E51FC 2D280000 */   daddu     $a1, $zero, $zero
   .L002E5200:
-    /* 1E5380 002E5200 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E5380 002E5200 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E5384 002E5204 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1E5388 002E5208 B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 1E538C 002E520C C0180400 */  sll        $v1, $a0, 3
@@ -1923,7 +1923,7 @@ glabel func_002E3EB0
     /* 1E5C2C 002E5AAC 00000000 */   nop
     /* 1E5C30 002E5AB0 AF044010 */  beqz       $v0, .L002E6D70
     /* 1E5C34 002E5AB4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E5C38 002E5AB8 689F0B0C */  jal        func_002E7DA0
+    /* 1E5C38 002E5AB8 689F0B0C */  jal        IsAnyCarBlockingDoor__7CGarageFv
     /* 1E5C3C 002E5ABC 00000000 */   nop
     /* 1E5C40 002E5AC0 AB044014 */  bnez       $v0, .L002E6D70
     /* 1E5C44 002E5AC4 2D200000 */   daddu     $a0, $zero, $zero
@@ -2165,7 +2165,7 @@ glabel func_002E3EB0
     /* 1E5FA8 002E5E28 05006214 */  bne        $v1, $v0, .L002E5E40
     /* 1E5FAC 002E5E2C 00000000 */   nop
   .L002E5E30:
-    /* 1E5FB0 002E5E30 689F0B0C */  jal        func_002E7DA0
+    /* 1E5FB0 002E5E30 689F0B0C */  jal        IsAnyCarBlockingDoor__7CGarageFv
     /* 1E5FB4 002E5E34 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E5FB8 002E5E38 17004010 */  beqz       $v0, .L002E5E98
     /* 1E5FBC 002E5E3C 00000000 */   nop
@@ -2178,7 +2178,7 @@ glabel func_002E3EB0
     /* 1E5FD4 002E5E54 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E5FD8 002E5E58 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E5FDC 002E5E5C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1E5FE0 002E5E60 D09F0B0C */  jal        func_002E7F40
+    /* 1E5FE0 002E5E60 D09F0B0C */  jal        CountCarsWithCenterPointWithinGarage__7CGarageFP7CEntity
     /* 1E5FE4 002E5E64 2D284000 */   daddu     $a1, $v0, $zero
     /* 1E5FE8 002E5E68 2D804000 */  daddu      $s0, $v0, $zero
     /* 1E5FEC 002E5E6C 40AA0B0C */  jal        FindMaxNumStoredCarsForGarage__7CGarageFv
@@ -2207,7 +2207,7 @@ glabel func_002E3EB0
     /* 1E6040 002E5EC0 00000000 */   nop
     /* 1E6044 002E5EC4 02000224 */  addiu      $v0, $zero, 0x2
     /* 1E6048 002E5EC8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1E604C 002E5ECC 0CA00B0C */  jal        func_002E8030
+    /* 1E604C 002E5ECC 0CA00B0C */  jal        RemoveCarsBlockingDoorNotInside__7CGarageFv
     /* 1E6050 002E5ED0 4D0082A2 */   sb        $v0, 0x4D($s4)
     /* 1E6054 002E5ED4 A6030010 */  b          .L002E6D70
     /* 1E6058 002E5ED8 00000000 */   nop
@@ -2770,7 +2770,7 @@ glabel func_002E3EB0
     /* 1E6834 002E66B4 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E6838 002E66B8 AD014010 */  beqz       $v0, .L002E6D70
     /* 1E683C 002E66BC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E6840 002E66C0 689F0B0C */  jal        func_002E7DA0
+    /* 1E6840 002E66C0 689F0B0C */  jal        IsAnyCarBlockingDoor__7CGarageFv
     /* 1E6844 002E66C4 00000000 */   nop
     /* 1E6848 002E66C8 A9014014 */  bnez       $v0, .L002E6D70
     /* 1E684C 002E66CC 00000000 */   nop
@@ -3040,7 +3040,7 @@ glabel func_002E3EB0
     /* 1E6C44 002E6AC4 00000000 */   nop
   .L002E6AC8:
     /* 1E6C48 002E6AC8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1E6C4C 002E6ACC 549E0B0C */  jal        func_002E7950
+    /* 1E6C4C 002E6ACC 549E0B0C */  jal        IsAnyOtherCarTouchingGarage__7CGarageFP8CVehicle
     /* 1E6C50 002E6AD0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E6C54 002E6AD4 A6004014 */  bnez       $v0, .L002E6D70
     /* 1E6C58 002E6AD8 02000324 */   addiu     $v1, $zero, 0x2
@@ -3191,7 +3191,7 @@ glabel func_002E3EB0
     /* 1E6E74 002E6CF4 36A00046 */  c.le.s     $f20, $f0
     /* 1E6E78 002E6CF8 1D000145 */  bc1t       .L002E6D70
     /* 1E6E7C 002E6CFC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E6E80 002E6D00 549E0B0C */  jal        func_002E7950
+    /* 1E6E80 002E6D00 549E0B0C */  jal        IsAnyOtherCarTouchingGarage__7CGarageFP8CVehicle
     /* 1E6E84 002E6D04 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E6E88 002E6D08 19004014 */  bnez       $v0, .L002E6D70
     /* 1E6E8C 002E6D0C 02000324 */   addiu     $v1, $zero, 0x2

@@ -33,7 +33,7 @@ glabel func_0018F210
     /* 8F3E0 0018F260 00000000 */   nop
     /* 8F3E4 0018F264 00000000 */  nop
   jlabel .L0018F268
-    /* 8F3E8 0018F268 58210B0C */  jal        func_002C8560
+    /* 8F3E8 0018F268 58210B0C */  jal        GetDefaultCopModel__10CStreamingFv
     /* 8F3EC 0018F26C 00000000 */   nop
     /* 8F3F0 0018F270 0000398E */  lw         $t9, 0x0($s1)
     /* 8F3F4 0018F274 2D284000 */  daddu      $a1, $v0, $zero

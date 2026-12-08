@@ -123,7 +123,7 @@ glabel func_001AF070
     /* AF390 001AF210 01000624 */   addiu     $a2, $zero, 0x1
     /* AF394 001AF214 A000A427 */  addiu      $a0, $sp, 0xA0
     /* AF398 001AF218 9C00A527 */  addiu      $a1, $sp, 0x9C
-    /* AF39C 001AF21C 6CCE130C */  jal        func_004F39B0
+    /* AF39C 001AF21C 6CCE130C */  jal        FindNewPedType__9CPopCycleFP8ePedTypePibb
     /* AF3A0 001AF220 2D38C000 */   daddu     $a3, $a2, $zero
     /* AF3A4 001AF224 44004010 */  beqz       $v0, .L001AF338
     /* AF3A8 001AF228 00000000 */   nop

@@ -39,20 +39,20 @@ void SkinGetBonePositionsToTable(RpClump *pClump, RwV3d *pBoneTable);
 // RwIm2DRenderTriangle_BUGFIX isn't declared here: Android's handy.h declares the other three and not it (handy.cpp
 // defines it, as libGTASA's DWARF has it), and nothing outside handy.cpp calls it
 
-// PC's tests pAtomic, where Android's doesn't: its out-of-line copy at 4c54e0, which C2dEffect::Shutdown calls, does
-inline void DESTROYATOMIC(RpAtomic *pAtomic)
-{
-    if (pAtomic)
-    {
-        RwFrame *pFrame = RpAtomicGetFrame(pAtomic);
-        if (pFrame)
-        {
-            RpAtomicSetFrame(pAtomic, NULL);
-            RwFrameDestroy(pFrame);
-        }
-        RpAtomicDestroy(pAtomic);
+// PC's tests pAtomic, where Android's doesn't. The PS2's is a macro: C2dEffect::Shutdown (inlined in the 2d effect
+// plugin's destructor, 0x4A3310) reads attr.rs.m_rsAtomic again for each use. It destroys the frame before
+// detaching it (CEntity::DestroyEffects too)
+#define DESTROYATOMIC(pAtomic)                                                                                         \
+    if (pAtomic)                                                                                                       \
+    {                                                                                                                  \
+        RwFrame *pFrame = RpAtomicGetFrame(pAtomic);                                                                   \
+        if (pFrame)                                                                                                    \
+        {                                                                                                              \
+            RwFrameDestroy(pFrame);                                                                                    \
+            RpAtomicSetFrame(pAtomic, NULL);                                                                           \
+        }                                                                                                              \
+        RpAtomicDestroy(pAtomic);                                                                                      \
     }
-}
 
 inline RpAtomic *GETATOMICFROMCLUMP(RpClump *pClump)
 {

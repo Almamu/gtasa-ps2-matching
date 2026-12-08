@@ -54,7 +54,7 @@ glabel func_004305C0
     /* 3307E4 00430664 00000000 */   nop
     /* 3307E8 00430668 06004014 */  bnez       $v0, .L00430684
     /* 3307EC 0043066C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3307F0 00430670 F4C0100C */  jal        func_004303D0
+    /* 3307F0 00430670 F4C0100C */  jal        StartBopping__19CTaskSimpleCarDriveFP4CPed
     /* 3307F4 00430674 2D282002 */   daddu     $a1, $s1, $zero
     /* 3307F8 00430678 2000428E */  lw         $v0, 0x20($s2)
     /* 3307FC 0043067C 03000010 */  b          .L0043068C

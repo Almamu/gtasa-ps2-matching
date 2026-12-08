@@ -24,8 +24,8 @@ glabel func_004E5510
     /* 3E56BC 004E553C 2D100000 */   daddu     $v0, $zero, $zero
   .L004E5540:
     /* 3E56C0 004E5540 B404068E */  lw         $a2, 0x4B4($s0)
-    /* 3E56C4 004E5544 6500013C */  lui        $at, %hi(D_00651488)
-    /* 3E56C8 004E5548 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 3E56C4 004E5544 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 3E56C8 004E5548 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 3E56CC 004E554C 7402C68C */  lw         $a2, 0x274($a2)
     /* 3E56D0 004E5550 2A084600 */  slt        $at, $v0, $a2
     /* 3E56D4 004E5554 05002010 */  beqz       $at, .L004E556C
@@ -143,7 +143,7 @@ glabel func_004E5510
     /* 3E5870 004E56F0 14002292 */  lbu        $v0, 0x14($s1)
     /* 3E5874 004E56F4 19004014 */  bnez       $v0, .L004E575C
     /* 3E5878 004E56F8 00000000 */   nop
-    /* 3E587C 004E56FC 907B130C */  jal        func_004DEE40
+    /* 3E587C 004E56FC 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E5880 004E5700 00000000 */   nop
     /* 3E5884 004E5704 1E004010 */  beqz       $v0, .L004E5780
     /* 3E5888 004E5708 A0D18427 */   addiu     $a0, $gp, %gp_rel(D_00668390)
@@ -169,7 +169,7 @@ glabel func_004E5510
     /* 3E58D4 004E5754 0A000010 */  b          .L004E5780
     /* 3E58D8 004E5758 140022A2 */   sb        $v0, 0x14($s1)
   .L004E575C:
-    /* 3E58DC 004E575C 907B130C */  jal        func_004DEE40
+    /* 3E58DC 004E575C 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E58E0 004E5760 00000000 */   nop
     /* 3E58E4 004E5764 06004014 */  bnez       $v0, .L004E5780
     /* 3E58E8 004E5768 A8D18427 */   addiu     $a0, $gp, %gp_rel(D_00668398)

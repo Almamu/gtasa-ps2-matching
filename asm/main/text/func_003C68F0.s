@@ -17,7 +17,7 @@ glabel func_003C68F0
     /* 2C6A80 003C6900 2000B27F */  sq         $s2, 0x20($sp)
     /* 2C6A84 003C6904 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C6A88 003C6908 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2C6A8C 003C690C EC06828F */  lw         $v0, %gp_rel(D_0066B8DC)($gp)
+    /* 2C6A8C 003C690C EC06828F */  lw         $v0, %gp_rel(ms_dualLayer__8CFileMgr)($gp)
     /* 2C6A90 003C6910 09004010 */  beqz       $v0, .L003C6938
     /* 2C6A94 003C6914 2D98A000 */   daddu     $s3, $a1, $zero
     /* 2C6A98 003C6918 7000043C */  lui        $a0, %hi(D_006FF700)

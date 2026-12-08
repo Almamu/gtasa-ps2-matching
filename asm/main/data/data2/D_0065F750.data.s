@@ -17,9 +17,9 @@ dlabel __vt__20CTaskComplexSunbathe
     /* 55F8EC 0065F76C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F8F0 0065F770 B0D24100 */ .word MakeAbortable__20CTaskComplexSunbatheFP4CPediPC6CEvent
     /* 55F8F4 0065F774 20CC3F00 */ .word func_003FCC20
-    /* 55F8F8 0065F778 70D34100 */ .word func_0041D370
+    /* 55F8F8 0065F778 70D34100 */ .word CreateNextSubTask__20CTaskComplexSunbatheFP4CPed
     /* 55F8FC 0065F77C 70D64100 */ .word func_0041D670
-    /* 55F900 0065F780 A0D84100 */ .word func_0041D8A0
+    /* 55F900 0065F780 A0D84100 */ .word ControlSubTask__20CTaskComplexSunbatheFP4CPed
     /* 55F904 0065F784 00000000 */ .word 0x00000000
     /* 55F908 0065F788 00000000 */ .word 0x00000000
     /* 55F90C 0065F78C 00000000 */ .word 0x00000000

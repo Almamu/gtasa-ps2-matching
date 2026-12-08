@@ -39,7 +39,7 @@ glabel func_00454590
     /* 354770 004545F0 06004010 */  beqz       $v0, .L0045460C
     /* 354774 004545F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 354778 004545F8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 35477C 004545FC DC50110C */  jal        func_00454370
+    /* 35477C 004545FC DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354780 00454600 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 354784 00454604 25000010 */  b          .L0045469C
     /* 354788 00454608 2000BFDF */   ld        $ra, 0x20($sp)
@@ -78,7 +78,7 @@ glabel func_00454590
     /* 354808 00454688 2D202002 */  daddu      $a0, $s1, $zero
   .L0045468C:
     /* 35480C 0045468C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 354810 00454690 DC50110C */  jal        func_00454370
+    /* 354810 00454690 DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354814 00454694 2D284000 */   daddu     $a1, $v0, $zero
     /* 354818 00454698 2000BFDF */  ld         $ra, 0x20($sp)
   .L0045469C:

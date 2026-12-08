@@ -31,7 +31,7 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CA28 0028C8A8 2DB84000 */  daddu      $s7, $v0, $zero
     /* 18CA2C 0028C8AC 0400E012 */  beqz       $s7, .L0028C8C0
     /* 18CA30 0028C8B0 2D20E002 */   daddu     $a0, $s7, $zero
-    /* 18CA34 0028C8B4 98AF040C */  jal        func_0012BE60
+    /* 18CA34 0028C8B4 98AF040C */  jal        __ct__9CColModelFv
     /* 18CA38 0028C8B8 00000000 */   nop
     /* 18CA3C 0028C8BC 2DB84000 */  daddu      $s7, $v0, $zero
   .L0028C8C0:

@@ -263,16 +263,17 @@ void CalculateColPointInsideBox(const CBox &box, const CVector &vec, CColPoint &
 }
 
 // Parentheses round each side's sum, as written here, give the original's load order in the y test (radius first);
-// without them cl loads y first whichever way round the sum is written
+// without them cl loads y first whichever way round the sum is written. The PS2 adds centre + radius in every axis
+// (0x11F440)
 bool CCollision::TestSphereBox(const CSphere &sphere, const CBox &box)
 {
     if ((sphere.m_vecCentre.x + sphere.m_fRadius) < box.m_vecMin.x ||
         (sphere.m_vecCentre.x - sphere.m_fRadius) > box.m_vecMax.x)
         return false;
-    if ((sphere.m_fRadius + sphere.m_vecCentre.y) < box.m_vecMin.y ||
+    if ((sphere.m_vecCentre.y + sphere.m_fRadius) < box.m_vecMin.y ||
         (sphere.m_vecCentre.y - sphere.m_fRadius) > box.m_vecMax.y)
         return false;
-    if ((sphere.m_fRadius + sphere.m_vecCentre.z) < box.m_vecMin.z ||
+    if ((sphere.m_vecCentre.z + sphere.m_fRadius) < box.m_vecMin.z ||
         (sphere.m_vecCentre.z - sphere.m_fRadius) > box.m_vecMax.z)
         return false;
     return true;

@@ -32,7 +32,7 @@ glabel func_00288A10
     /* 188BDC 00288A5C 040041E4 */  swc1       $f1, 0x4($v0)
     /* 188BE0 00288A60 080040E4 */  swc1       $f0, 0x8($v0)
     /* 188BE4 00288A64 EC00A0AF */  sw         $zero, 0xEC($sp)
-    /* 188BE8 00288A68 98AF040C */  jal        func_0012BE60
+    /* 188BE8 00288A68 98AF040C */  jal        __ct__9CColModelFv
     /* 188BEC 00288A6C FC00A0AF */   sw        $zero, 0xFC($sp)
     /* 188BF0 00288A70 00AD040C */  jal        func_0012B400
     /* 188BF4 00288A74 9000A427 */   addiu     $a0, $sp, 0x90
@@ -162,7 +162,7 @@ glabel func_00288A10
     /* 188DD8 00288C58 807C0825 */  addiu      $t0, $t0, %lo(D_00727C80)
     /* 188DDC 00288C5C 2D480000 */  daddu      $t1, $zero, $zero
     /* 188DE0 00288C60 2D500000 */  daddu      $t2, $zero, $zero
-    /* 188DE4 00288C64 788E040C */  jal        func_001239E0
+    /* 188DE4 00288C64 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 188DE8 00288C68 2D580000 */   daddu     $t3, $zero, $zero
     /* 188DEC 00288C6C 2D904000 */  daddu      $s2, $v0, $zero
     /* 188DF0 00288C70 13004016 */  bnez       $s2, .L00288CC0

@@ -277,7 +277,7 @@ glabel func_00305040
     /* 20559C 0030541C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2055A0 00305420 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 2055A4 00305424 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2055A8 00305428 0C1E090C */  jal        func_00247830
+    /* 2055A8 00305428 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 2055AC 0030542C 2D380000 */   daddu     $a3, $zero, $zero
   .L00305430:
     /* 2055B0 00305430 A4048692 */  lbu        $a2, 0x4A4($s4)
@@ -358,7 +358,7 @@ glabel func_00305040
     /* 2056D4 00305554 00000000 */   nop
     /* 2056D8 00305558 00608044 */  mtc1       $zero, $f12
     /* 2056DC 0030555C 34016426 */  addiu      $a0, $s3, 0x134
-    /* 2056E0 00305560 28B5150C */  jal        func_0056D4A0
+    /* 2056E0 00305560 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 2056E4 00305564 77000524 */   addiu     $a1, $zero, 0x77
     /* 2056E8 00305568 7B020010 */  b          .L00305F58
     /* 2056EC 0030556C 00000000 */   nop
@@ -385,7 +385,7 @@ glabel func_00305040
     /* 20573C 003055BC 00000000 */   nop
     /* 205740 003055C0 00608044 */  mtc1       $zero, $f12
     /* 205744 003055C4 34016426 */  addiu      $a0, $s3, 0x134
-    /* 205748 003055C8 28B5150C */  jal        func_0056D4A0
+    /* 205748 003055C8 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 20574C 003055CC 77000524 */   addiu     $a1, $zero, 0x77
     /* 205750 003055D0 61020010 */  b          .L00305F58
     /* 205754 003055D4 00000000 */   nop
@@ -480,7 +480,7 @@ glabel func_00305040
     /* 20589C 0030571C 00000000 */   nop
     /* 2058A0 00305720 00608044 */  mtc1       $zero, $f12
     /* 2058A4 00305724 34016426 */  addiu      $a0, $s3, 0x134
-    /* 2058A8 00305728 28B5150C */  jal        func_0056D4A0
+    /* 2058A8 00305728 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 2058AC 0030572C 77000524 */   addiu     $a1, $zero, 0x77
     /* 2058B0 00305730 09020010 */  b          .L00305F58
     /* 2058B4 00305734 00000000 */   nop
@@ -988,7 +988,7 @@ glabel func_00305040
     /* 206020 00305EA0 00000000 */   nop
     /* 206024 00305EA4 00608044 */  mtc1       $zero, $f12
     /* 206028 00305EA8 34016426 */  addiu      $a0, $s3, 0x134
-    /* 20602C 00305EAC 28B5150C */  jal        func_0056D4A0
+    /* 20602C 00305EAC 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 206030 00305EB0 7A000524 */   addiu     $a1, $zero, 0x7A
     /* 206034 00305EB4 28000010 */  b          .L00305F58
     /* 206038 00305EB8 00000000 */   nop
@@ -1032,7 +1032,7 @@ glabel func_00305040
     /* 2060C4 00305F44 00000000 */   nop
     /* 2060C8 00305F48 00608044 */  mtc1       $zero, $f12
     /* 2060CC 00305F4C 34016426 */  addiu      $a0, $s3, 0x134
-    /* 2060D0 00305F50 28B5150C */  jal        func_0056D4A0
+    /* 2060D0 00305F50 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 2060D4 00305F54 77000524 */   addiu     $a1, $zero, 0x77
   .L00305F58:
     /* 2060D8 00305F58 6804668E */  lw         $a2, 0x468($s3)
@@ -1554,7 +1554,7 @@ glabel func_00305040
     /* 206870 003066F0 00000000 */   nop
     /* 206874 003066F4 00608044 */  mtc1       $zero, $f12
     /* 206878 003066F8 34016426 */  addiu      $a0, $s3, 0x134
-    /* 20687C 003066FC 28B5150C */  jal        func_0056D4A0
+    /* 20687C 003066FC 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 206880 00306700 79000524 */   addiu     $a1, $zero, 0x79
     /* 206884 00306704 00000000 */  nop
   .L00306708:

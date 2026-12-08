@@ -681,6 +681,10 @@ Bool8 CUpsideDownCarCheck::HasCarBeenUpsideDownForAWhile(Int32 CheckCarID)
     return false;
 }
 
+// The PS2 compiled CStuckCarCheck's functions for size, where the rest of the file is for speed: their code (0x1F6280 to
+// 0x1F7100, inside this file's) is -O4's, the int -5000 converted at run time and the loops not strength-reduced
+#pragma optimize_for_size on
+
 // Equivalent, and compiled as Init and RemoveCarFromCheck inline it. The protection rewrote the original: its `mov dword
 // ptr [esp], ...` and `mov edx, dword ptr [esp]` have no displacement byte where cl writes `[esp + 0]`, the bytes saved
 // are junk after the `ret`, and the cracked exe starts it with a jmp into .HOODLUM. Everything else is the same.
@@ -792,6 +796,8 @@ Bool8 CStuckCarCheck::IsCarInStuckCarArray(Int32 CheckCarID)
     }
     return false;
 }
+
+#pragma optimize_for_size reset
 
 Int32 *CRunningScript::GetPointerToLocalVariable(UInt32 VarIndex)
 {

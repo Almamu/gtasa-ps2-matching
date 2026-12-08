@@ -443,31 +443,31 @@ glabel func_008935F0
     /* 6328 00893CA8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 632C 00893CAC B0748424 */   addiu     $a0, $a0, %lo(D_008974B0)
     /* 6330 00893CB0 8900043C */  lui        $a0, %hi(D_008974C0)
-    /* 6334 00893CB4 34C58527 */  addiu      $a1, $gp, %gp_rel(D_00667724)
+    /* 6334 00893CB4 34C58527 */  addiu      $a1, $gp, %gp_rel(MI_SAMSITE)
     /* 6338 00893CB8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 633C 00893CBC C0748424 */   addiu     $a0, $a0, %lo(D_008974C0)
     /* 6340 00893CC0 8900043C */  lui        $a0, %hi(D_008974D0)
-    /* 6344 00893CC4 38C58527 */  addiu      $a1, $gp, %gp_rel(D_00667728)
+    /* 6344 00893CC4 38C58527 */  addiu      $a1, $gp, %gp_rel(MI_SAMSITE2)
     /* 6348 00893CC8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 634C 00893CCC D0748424 */   addiu     $a0, $a0, %lo(D_008974D0)
     /* 6350 00893CD0 8900043C */  lui        $a0, %hi(D_008974E0)
-    /* 6354 00893CD4 3CC58527 */  addiu      $a1, $gp, %gp_rel(D_0066772C)
+    /* 6354 00893CD4 3CC58527 */  addiu      $a1, $gp, %gp_rel(MI_TRAINCROSSING)
     /* 6358 00893CD8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 635C 00893CDC E0748424 */   addiu     $a0, $a0, %lo(D_008974E0)
     /* 6360 00893CE0 8900043C */  lui        $a0, %hi(D_008974F0)
-    /* 6364 00893CE4 40C58527 */  addiu      $a1, $gp, %gp_rel(D_00667730)
+    /* 6364 00893CE4 40C58527 */  addiu      $a1, $gp, %gp_rel(miTraincross1)
     /* 6368 00893CE8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 636C 00893CEC F0748424 */   addiu     $a0, $a0, %lo(D_008974F0)
     /* 6370 00893CF0 8900043C */  lui        $a0, %hi(D_00897500)
-    /* 6374 00893CF4 44C58527 */  addiu      $a1, $gp, %gp_rel(D_00667734)
+    /* 6374 00893CF4 44C58527 */  addiu      $a1, $gp, %gp_rel(miMagnoCrane03)
     /* 6378 00893CF8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 637C 00893CFC 00758424 */   addiu     $a0, $a0, %lo(D_00897500)
     /* 6380 00893D00 8900043C */  lui        $a0, %hi(D_00897510)
-    /* 6384 00893D04 48C58527 */  addiu      $a1, $gp, %gp_rel(D_00667738)
+    /* 6384 00893D04 48C58527 */  addiu      $a1, $gp, %gp_rel(miTwrCraneM02)
     /* 6388 00893D08 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 638C 00893D0C 10758424 */   addiu     $a0, $a0, %lo(D_00897510)
     /* 6390 00893D10 8900043C */  lui        $a0, %hi(D_00897520)
-    /* 6394 00893D14 4CC58527 */  addiu      $a1, $gp, %gp_rel(D_0066773C)
+    /* 6394 00893D14 4CC58527 */  addiu      $a1, $gp, %gp_rel(miQuarryCranearm)
     /* 6398 00893D18 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 639C 00893D1C 20758424 */   addiu     $a0, $a0, %lo(D_00897520)
     /* 63A0 00893D20 8900043C */  lui        $a0, %hi(D_00897530)
@@ -573,11 +573,11 @@ glabel func_008935F0
     /* 6530 00893EB0 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6534 00893EB4 28778424 */   addiu     $a0, $a0, %lo(D_00897728)
     /* 6538 00893EB8 8900043C */  lui        $a0, %hi(D_00897738)
-    /* 653C 00893EBC B0C58527 */  addiu      $a1, $gp, %gp_rel(D_006677A0)
+    /* 653C 00893EBC B0C58527 */  addiu      $a1, $gp, %gp_rel(miCjBearBottle)
     /* 6540 00893EC0 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6544 00893EC4 38778424 */   addiu     $a0, $a0, %lo(D_00897738)
     /* 6548 00893EC8 8900043C */  lui        $a0, %hi(D_00897748)
-    /* 654C 00893ECC B4C58527 */  addiu      $a1, $gp, %gp_rel(D_006677A4)
+    /* 654C 00893ECC B4C58527 */  addiu      $a1, $gp, %gp_rel(miCjCiggy)
     /* 6550 00893ED0 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6554 00893ED4 48778424 */   addiu     $a0, $a0, %lo(D_00897748)
     /* 6558 00893ED8 8900043C */  lui        $a0, %hi(D_00897760)

@@ -103,7 +103,7 @@ glabel func_002B3360
     /* 1B3648 002B34C8 04006526 */  addiu      $a1, $s3, 0x4
     /* 1B364C 002B34CC 46AB0046 */  mov.s      $f13, $f21
     /* 1B3650 002B34D0 80EAC624 */  addiu      $a2, $a2, %lo(D_005FEA80)
-    /* 1B3654 002B34D4 08CC0A0C */  jal        func_002B3020
+    /* 1B3654 002B34D4 08CC0A0C */  jal        MoveLimb__6CPedIKFR15LimbOrientationffR16LimbMovementInfof
     /* 1B3658 002B34D8 86A30046 */   mov.s     $f14, $f20
     /* 1B365C 002B34DC 0A000010 */  b          .L002B3508
     /* 1B3660 002B34E0 00000000 */   nop

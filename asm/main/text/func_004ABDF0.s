@@ -24,7 +24,7 @@ glabel GetRandomId__18FurnitureManager_cFiiUc
     /* 3ABF98 004ABE18 0800828C */  lw         $v0, 0x8($a0)
     /* 3ABF9C 004ABE1C 06004614 */  bne        $v0, $a2, .L004ABE38
     /* 3ABFA0 004ABE20 2D28E000 */   daddu     $a1, $a3, $zero
-    /* 3ABFA4 004ABE24 BCAE120C */  jal        func_004ABAF0
+    /* 3ABFA4 004ABE24 BCAE120C */  jal        GetRandomId__19FurnitureSubGroup_cFUc
     /* 3ABFA8 004ABE28 00000000 */   nop
     /* 3ABFAC 004ABE2C 08000010 */  b          .L004ABE50
     /* 3ABFB0 004ABE30 00000000 */   nop

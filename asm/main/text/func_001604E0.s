@@ -18,7 +18,7 @@ glabel func_001604E0
     /* 60674 001604F4 2D888000 */  daddu      $s1, $a0, $zero
     /* 60678 001604F8 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 6067C 001604FC 34012426 */  addiu      $a0, $s1, 0x134
-    /* 60680 00160500 58BF150C */  jal        func_0056FD60
+    /* 60680 00160500 58BF150C */  jal        Service__21CAEVehicleAudioEntityFv
     /* 60684 00160504 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 60688 00160508 E886050C */  jal        PruneWakeTrail__5CBoatFv
     /* 6068C 0016050C 2D202002 */   daddu     $a0, $s1, $zero

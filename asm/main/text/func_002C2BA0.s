@@ -78,9 +78,9 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2E1C 002C2C9C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C2E20 002C2CA0 5D004212 */  beq        $s2, $v0, .L002C2E18
     /* 1C2E24 002C2CA4 40181200 */   sll       $v1, $s2, 1
-    /* 1C2E28 002C2CA8 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1C2E28 002C2CA8 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C2E2C 002C2CAC 21187200 */  addu       $v1, $v1, $s2
-    /* 1C2E30 002C2CB0 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1C2E30 002C2CB0 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C2E34 002C2CB4 80180300 */  sll        $v1, $v1, 2
     /* 1C2E38 002C2CB8 E83A412A */  slti       $at, $s2, 0x3AE8
     /* 1C2E3C 002C2CBC 21884300 */  addu       $s1, $v0, $v1

@@ -229,15 +229,15 @@ glabel func_0023ADA0
     /* 13B23C 0023B0BC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B240 0023B0C0 2D280000 */  daddu      $a1, $zero, $zero
     /* 13B244 0023B0C4 00608044 */  mtc1       $zero, $f12
-    /* 13B248 0023B0C8 486A080C */  jal        func_0021A920
+    /* 13B248 0023B0C8 486A080C */  jal        Fade__7CCameraFfs
     /* 13B24C 0023B0CC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 13B250 0023B0D0 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 13B254 0023B0D4 5C7C080C */  jal        func_0021F170
+    /* 13B254 0023B0D4 5C7C080C */  jal        ProcessFade__7CCameraFv
     /* 13B258 0023B0D8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 13B25C 0023B0DC 5C8A8CC7 */  lwc1       $f12, %gp_rel(D_00663C4C)($gp)
     /* 13B260 0023B0E0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B264 0023B0E4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 13B268 0023B0E8 486A080C */  jal        func_0021A920
+    /* 13B268 0023B0E8 486A080C */  jal        Fade__7CCameraFfs
     /* 13B26C 0023B0EC 01000524 */   addiu     $a1, $zero, 0x1
   .L0023B0F0:
     /* 13B270 0023B0F0 E41A0F0C */  jal        func_003C6B90

@@ -39,7 +39,7 @@ glabel func_001A6610
     /* A67F8 001A6678 01006330 */  andi       $v1, $v1, 0x1
     /* A67FC 001A667C 35006014 */  bnez       $v1, .L001A6754
     /* A6800 001A6680 2D202002 */   daddu     $a0, $s1, $zero
-    /* A6804 001A6684 849A060C */  jal        func_001A6A10
+    /* A6804 001A6684 849A060C */  jal        DisbandPlayerGroup__10CPlayerPedFv
     /* A6808 001A6688 00000000 */   nop
     /* A680C 001A668C 32000010 */  b          .L001A6758
     /* A6810 001A6690 B804238E */   lw        $v1, 0x4B8($s1)
@@ -123,7 +123,7 @@ glabel func_001A6610
     /* A6920 001A67A0 87008490 */  lbu        $a0, 0x87($a0)
     /* A6924 001A67A4 24008314 */  bne        $a0, $v1, .L001A6838
     /* A6928 001A67A8 2D202002 */   daddu     $a0, $s1, $zero
-    /* A692C 001A67AC 849A060C */  jal        func_001A6A10
+    /* A692C 001A67AC 849A060C */  jal        DisbandPlayerGroup__10CPlayerPedFv
     /* A6930 001A67B0 00000000 */   nop
     /* A6934 001A67B4 21000010 */  b          .L001A683C
     /* A6938 001A67B8 4809848F */   lw        $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)

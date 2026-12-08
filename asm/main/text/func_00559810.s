@@ -13,7 +13,7 @@ glabel FindVehicleOfPlayer__15CAEAudioUtilityFv
     /* 459990 00559810 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 459994 00559814 1000BFFF */  sd         $ra, 0x10($sp)
     /* 459998 00559818 0000B07F */  sq         $s0, 0x0($sp)
-    /* 45999C 0055981C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 45999C 0055981C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 4599A0 00559820 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 4599A4 00559824 01000524 */   addiu     $a1, $zero, 0x1
     /* 4599A8 00559828 2D804000 */  daddu      $s0, $v0, $zero

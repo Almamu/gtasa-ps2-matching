@@ -525,7 +525,7 @@ glabel func_00271350
     /* 171C30 00271AB0 1C00028E */  lw         $v0, 0x1C($s0)
     /* 171C34 00271AB4 00208344 */  mtc1       $v1, $f4
     /* 171C38 00271AB8 3000328E */  lw         $s2, 0x30($s1)
-    /* 171C3C 00271ABC AC0880C7 */  lwc1       $f0, %gp_rel(D_0066BA9C)($gp)
+    /* 171C3C 00271ABC AC0880C7 */  lwc1       $f0, %gp_rel(ms_fFarClipPlane__9CRenderer)($gp)
     /* 171C40 00271AC0 1400038E */  lw         $v1, 0x14($s0)
     /* 171C44 00271AC4 000094C6 */  lwc1       $f20, 0x0($s4)
     /* 171C48 00271AC8 82100146 */  mul.s      $f2, $f2, $f1

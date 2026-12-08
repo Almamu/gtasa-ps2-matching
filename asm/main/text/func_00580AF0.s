@@ -121,7 +121,7 @@ glabel func_00580AF0
     /* 480E0C 00580C8C AC020426 */   addiu     $a0, $s0, 0x2AC
     /* 480E10 00580C90 4862160C */  jal        StaticReset__21CAEWeatherAudioEntityFv
     /* 480E14 00580C94 00000000 */   nop
-    /* 480E18 00580C98 7480150C */  jal        func_005601D0
+    /* 480E18 00580C98 7480150C */  jal        Reset__23CAEPedSpeechAudioEntityFv
     /* 480E1C 00580C9C 00000000 */   nop
     /* 480E20 00580CA0 6C81160C */  jal        Reset__27CAEPoliceScannerAudioEntityFv
     /* 480E24 00580CA4 00000000 */   nop

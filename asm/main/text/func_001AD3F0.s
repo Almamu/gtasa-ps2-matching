@@ -87,7 +87,7 @@ glabel func_001AD3F0
   jlabel .L001AD4F8
     /* AD678 001AD4F8 B3000012 */  beqz       $s0, .L001AD7C8
     /* AD67C 001AD4FC 01000424 */   addiu     $a0, $zero, 0x1
-    /* AD680 001AD500 88210B0C */  jal        func_002C8620
+    /* AD680 001AD500 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* AD684 001AD504 00000000 */   nop
     /* AD688 001AD508 2DF04000 */  daddu      $fp, $v0, $zero
     /* AD68C 001AD50C AE00C01B */  blez       $fp, .L001AD7C8
@@ -133,7 +133,7 @@ glabel func_001AD3F0
     /* AD728 001AD5A8 01000624 */   addiu     $a2, $zero, 0x1
     /* AD72C 001AD5AC 2D208002 */  daddu      $a0, $s4, $zero
     /* AD730 001AD5B0 2D28C003 */  daddu      $a1, $fp, $zero
-    /* AD734 001AD5B4 FC04050C */  jal        func_001413F0
+    /* AD734 001AD5B4 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* AD738 001AD5B8 2D38C000 */   daddu     $a3, $a2, $zero
     /* AD73C 001AD5BC 2DA04000 */  daddu      $s4, $v0, $zero
   .L001AD5C0:

@@ -52,7 +52,7 @@ glabel func_0055FD60
     /* 45FF78 0055FDF8 A8178293 */  lbu        $v0, %gp_rel(D_0066C998)($gp)
     /* 45FF7C 0055FDFC 1A004010 */  beqz       $v0, .L0055FE68
     /* 45FF80 0055FE00 00000000 */   nop
-    /* 45FF84 0055FE04 9417828F */  lw         $v0, %gp_rel(D_0066C984)($gp)
+    /* 45FF84 0055FE04 9417828F */  lw         $v0, %gp_rel(s_pConversationPed1__23CAEPedSpeechAudioEntity)($gp)
     /* 45FF88 0055FE08 A4024224 */  addiu      $v0, $v0, 0x2A4
     /* 45FF8C 0055FE0C 06000216 */  bne        $s0, $v0, .L0055FE28
     /* 45FF90 0055FE10 00000000 */   nop
@@ -62,7 +62,7 @@ glabel func_0055FD60
     /* 45FFA0 0055FE20 00000000 */   nop
     /* 45FFA4 0055FE24 00000000 */  nop
   .L0055FE28:
-    /* 45FFA8 0055FE28 9817828F */  lw         $v0, %gp_rel(D_0066C988)($gp)
+    /* 45FFA8 0055FE28 9817828F */  lw         $v0, %gp_rel(s_pConversationPed2__23CAEPedSpeechAudioEntity)($gp)
     /* 45FFAC 0055FE2C A4024224 */  addiu      $v0, $v0, 0x2A4
     /* 45FFB0 0055FE30 1B000216 */  bne        $s0, $v0, .L0055FEA0
     /* 45FFB4 0055FE34 00000000 */   nop

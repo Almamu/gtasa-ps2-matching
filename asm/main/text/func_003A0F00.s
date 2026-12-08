@@ -40,12 +40,12 @@ glabel func_003A0F00
     /* 2A10EC 003A0F6C 040002E6 */  swc1       $f2, 0x4($s0)
     /* 2A10F0 003A0F70 0B00A010 */  beqz       $a1, .L003A0FA0
     /* 2A10F4 003A0F74 080004E6 */   swc1      $f4, 0x8($s0)
-    /* 2A10F8 003A0F78 20840E0C */  jal        func_003A1080
+    /* 2A10F8 003A0F78 20840E0C */  jal        ComputeDeltaPos__13CPedAttractorCFv
     /* 2A10FC 003A0F7C 00000000 */   nop
     /* 2A1100 003A0F80 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 2A1104 003A0F84 2D202002 */  daddu      $a0, $s1, $zero
     /* 2A1108 003A0F88 00080046 */  add.s      $f0, $f1, $f0
-    /* 2A110C 003A0F8C 20840E0C */  jal        func_003A1080
+    /* 2A110C 003A0F8C 20840E0C */  jal        ComputeDeltaPos__13CPedAttractorCFv
     /* 2A1110 003A0F90 000000E6 */   swc1      $f0, 0x0($s0)
     /* 2A1114 003A0F94 040001C6 */  lwc1       $f1, 0x4($s0)
     /* 2A1118 003A0F98 00080046 */  add.s      $f0, $f1, $f0

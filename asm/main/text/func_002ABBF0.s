@@ -52,7 +52,7 @@ glabel func_002ABBF0
     /* 1ABE08 002ABC88 00000000 */   nop
     /* 1ABE0C 002ABC8C 30A30A0C */  jal        func_002A8CC0
     /* 1ABE10 002ABC90 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1ABE14 002ABC94 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1ABE14 002ABC94 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ABE18 002ABC98 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 1ABE1C 002ABC9C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 1ABE20 002ABCA0 C0180400 */  sll        $v1, $a0, 3
@@ -188,7 +188,7 @@ glabel func_002ABBF0
     /* 1AC018 002ABE98 00608244 */  mtc1       $v0, $f12
     /* 1AC01C 002ABE9C FCC20A0C */  jal        func_002B0BF0
     /* 1AC020 002ABEA0 820B0046 */   mul.s     $f14, $f1, $f0
-    /* 1AC024 002ABEA4 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1AC024 002ABEA4 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AC028 002ABEA8 00089144 */  mtc1       $s1, $f1
     /* 1AC02C 002ABEAC 7041023C */  lui        $v0, (0x41700000 >> 16)
     /* 1AC030 002ABEB0 00008244 */  mtc1       $v0, $f0

@@ -28,8 +28,8 @@ glabel func_004B5010
     /* 3B51CC 004B504C 0C00738E */  lw         $s3, 0xC($s3)
     /* 3B51D0 004B5050 94780F0C */  jal        __ct__6CEventFv
     /* 3B51D4 004B5054 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3B51D8 004B5058 6600023C */  lui        $v0, %hi(D_006621F0)
-    /* 3B51DC 004B505C F0214224 */  addiu      $v0, $v0, %lo(D_006621F0)
+    /* 3B51D8 004B5058 6600023C */  lui        $v0, %hi(__vt__21CEventInteriorUseInfo)
+    /* 3B51DC 004B505C F0214224 */  addiu      $v0, $v0, %lo(__vt__21CEventInteriorUseInfo)
     /* 3B51E0 004B5060 000082AE */  sw         $v0, 0x0($s4)
     /* 3B51E4 004B5064 0C0093AE */  sw         $s3, 0xC($s4)
     /* 3B51E8 004B5068 100092AE */  sw         $s2, 0x10($s4)

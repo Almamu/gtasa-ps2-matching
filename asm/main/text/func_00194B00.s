@@ -215,7 +215,7 @@ glabel func_00194B00
     /* 94F84 00194E04 1400678C */  lw         $a3, 0x14($v1)
     /* 94F88 00194E08 0000428C */  lw         $v0, 0x0($v0)
     /* 94F8C 00194E0C 1400458C */  lw         $a1, 0x14($v0)
-    /* 94F90 00194E10 788E040C */  jal        func_001239E0
+    /* 94F90 00194E10 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 94F94 00194E14 2D580000 */   daddu     $t3, $zero, $zero
     /* 94F98 00194E18 11004014 */  bnez       $v0, .L00194E60
     /* 94F9C 00194E1C 00000000 */   nop
@@ -565,7 +565,7 @@ glabel func_00194B00
     /* 954A0 00195320 59010010 */  b          .L00195888
     /* 954A4 00195324 1C0023A2 */   sb        $v1, 0x1C($s1)
   .L00195328:
-    /* 954A8 00195328 C808120C */  jal        func_00482320
+    /* 954A8 00195328 C808120C */  jal        ProcessFirst__16CPedIntelligenceFv
     /* 954AC 0019532C B404248E */   lw        $a0, 0x4B4($s1)
     /* 954B0 00195330 A4042292 */  lbu        $v0, 0x4A4($s1)
     /* 954B4 00195334 01004230 */  andi       $v0, $v0, 0x1
@@ -667,7 +667,7 @@ glabel func_00194B00
     /* 9561C 0019549C 00000000 */   nop
     /* 95620 001954A0 2D202002 */  daddu      $a0, $s1, $zero
   .L001954A4:
-    /* 95624 001954A4 7463060C */  jal        func_00198DD0
+    /* 95624 001954A4 7463060C */  jal        RequestDelayedWeapon__4CPedFv
     /* 95628 001954A8 00000000 */   nop
     /* 9562C 001954AC E05E060C */  jal        func_00197B80
     /* 95630 001954B0 2D202002 */   daddu     $a0, $s1, $zero
@@ -733,7 +733,7 @@ glabel func_00194B00
     /* 9571C 0019559C 73004010 */  beqz       $v0, .L0019576C
     /* 95720 001955A0 00000000 */   nop
   .L001955A4:
-    /* 95724 001955A4 4037120C */  jal        func_0048DD00
+    /* 95724 001955A4 4037120C */  jal        Blood__13CLocalisationFv
     /* 95728 001955A8 00000000 */   nop
     /* 9572C 001955AC 6F004010 */  beqz       $v0, .L0019576C
     /* 95730 001955B0 00000000 */   nop

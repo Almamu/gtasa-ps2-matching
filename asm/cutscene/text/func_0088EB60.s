@@ -26,9 +26,9 @@ glabel func_0088EB60
     /* 1214 0088EB94 2D480000 */   daddu     $t1, $zero, $zero
     /* 1218 0088EB98 8900083C */  lui        $t0, %hi(D_00894A00)
     /* 121C 0088EB9C 004A0825 */  addiu      $t0, $t0, %lo(D_00894A00)
-    /* 1220 0088EBA0 7C00053C */  lui        $a1, %hi(D_007C3D70)
+    /* 1220 0088EBA0 7C00053C */  lui        $a1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1224 0088EBA4 01000424 */  addiu      $a0, $zero, 0x1
-    /* 1228 0088EBA8 703DA524 */  addiu      $a1, $a1, %lo(D_007C3D70)
+    /* 1228 0088EBA8 703DA524 */  addiu      $a1, $a1, %lo(ms_aInfoForModel__10CStreaming)
     /* 122C 0088EBAC 00000000 */  nop
   .L0088EBB0:
     /* 1230 0088EBB0 0000068D */  lw         $a2, 0x0($t0)
@@ -146,7 +146,7 @@ glabel func_0088EB60
   .L0088ED50:
     /* 13D0 0088ED50 11004010 */  beqz       $v0, .L0088ED98
     /* 13D4 0088ED54 30004426 */   addiu     $a0, $s2, 0x30
-    /* 13D8 0088ED58 1629150C */  jal        func_0054A458
+    /* 13D8 0088ED58 1629150C */  jal        atoi
     /* 13DC 0088ED5C 00000000 */   nop
     /* 13E0 0088ED60 2D206002 */  daddu      $a0, $s3, $zero
     /* 13E4 0088ED64 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump

@@ -48,7 +48,7 @@ glabel func_001278E0
     /* 27AE8 00127968 A809848F */  lw         $a0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 27AEC 0012796C 94009010 */  beq        $a0, $s0, .L00127BC0
     /* 27AF0 00127970 2D280002 */   daddu     $a1, $s0, $zero
-    /* 27AF4 00127974 109E040C */  jal        func_00127840
+    /* 27AF4 00127974 109E040C */  jal        IsThisVehicleSittingOnMe__10CCollisionFP8CVehicleP8CVehicle
     /* 27AF8 00127978 00000000 */   nop
     /* 27AFC 0012797C FF004230 */  andi       $v0, $v0, 0xFF
     /* 27B00 00127980 8B004014 */  bnez       $v0, .L00127BB0

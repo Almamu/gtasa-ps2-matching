@@ -31,7 +31,7 @@ glabel func_0042BE70
     /* 32C038 0042BEB8 16000010 */  b          .L0042BF14
     /* 32C03C 0042BEBC 2D100002 */   daddu     $v0, $s0, $zero
   .L0042BEC0:
-    /* 32C040 0042BEC0 E4AF100C */  jal        func_0042BF90
+    /* 32C040 0042BEC0 E4AF100C */  jal        CreateSubTask__29CTaskComplexEnterBoatAsDriverCFi
     /* 32C044 0042BEC4 16050524 */   addiu     $a1, $zero, 0x516
     /* 32C048 0042BEC8 11000010 */  b          .L0042BF10
     /* 32C04C 0042BECC 2D804000 */   daddu     $s0, $v0, $zero
@@ -41,17 +41,17 @@ glabel func_0042BE70
     /* 32C058 0042BED8 06004014 */  bnez       $v0, .L0042BEF4
     /* 32C05C 0042BEDC 2D202002 */   daddu     $a0, $s1, $zero
     /* 32C060 0042BEE0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 32C064 0042BEE4 E4AF100C */  jal        func_0042BF90
+    /* 32C064 0042BEE4 E4AF100C */  jal        CreateSubTask__29CTaskComplexEnterBoatAsDriverCFi
     /* 32C068 0042BEE8 16050524 */   addiu     $a1, $zero, 0x516
     /* 32C06C 0042BEEC 08000010 */  b          .L0042BF10
     /* 32C070 0042BEF0 2D804000 */   daddu     $s0, $v0, $zero
   .L0042BEF4:
-    /* 32C074 0042BEF4 E4AF100C */  jal        func_0042BF90
+    /* 32C074 0042BEF4 E4AF100C */  jal        CreateSubTask__29CTaskComplexEnterBoatAsDriverCFi
     /* 32C078 0042BEF8 00000000 */   nop
     /* 32C07C 0042BEFC 04000010 */  b          .L0042BF10
     /* 32C080 0042BF00 2D804000 */   daddu     $s0, $v0, $zero
   .L0042BF04:
-    /* 32C084 0042BF04 E4AF100C */  jal        func_0042BF90
+    /* 32C084 0042BF04 E4AF100C */  jal        CreateSubTask__29CTaskComplexEnterBoatAsDriverCFi
     /* 32C088 0042BF08 2C030524 */   addiu     $a1, $zero, 0x32C
     /* 32C08C 0042BF0C 2D804000 */  daddu      $s0, $v0, $zero
   .L0042BF10:

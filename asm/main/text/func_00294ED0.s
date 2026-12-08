@@ -78,7 +78,7 @@ glabel func_00294ED0
     /* 195140 00294FC0 6A00043C */  lui        $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
     /* 195144 00294FC4 01000524 */  addiu      $a1, $zero, 0x1
     /* 195148 00294FC8 E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
-    /* 19514C 00294FCC 74C0060C */  jal        func_001B01D0
+    /* 19514C 00294FCC 74C0060C */  jal        PickRandomCar__15CLoadedCarGroupFbb
     /* 195150 00294FD0 2D30A000 */   daddu     $a2, $a1, $zero
     /* 195154 00294FD4 2D984000 */  daddu      $s3, $v0, $zero
     /* 195158 00294FD8 0B036006 */  bltz       $s3, .L00295C08
@@ -385,7 +385,7 @@ glabel func_00294ED0
     /* 1955B0 00295430 05004010 */  beqz       $v0, .L00295448
     /* 1955B4 00295434 2D204000 */   daddu     $a0, $v0, $zero
     /* 1955B8 00295438 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1955BC 0029543C 04240F0C */  jal        func_003C9010
+    /* 1955BC 0029543C 04240F0C */  jal        __ct__13CMonsterTruckFiUc
     /* 1955C0 00295440 03000624 */   addiu     $a2, $zero, 0x3
     /* 1955C4 00295444 00000000 */  nop
   .L00295448:
@@ -469,7 +469,7 @@ glabel func_00294ED0
     /* 1956D0 00295550 05004010 */  beqz       $v0, .L00295568
     /* 1956D4 00295554 2D204000 */   daddu     $a0, $v0, $zero
     /* 1956D8 00295558 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1956DC 0029555C 9C630F0C */  jal        func_003D8E70
+    /* 1956DC 0029555C 9C630F0C */  jal        __ct__8CTrailerFiUc
     /* 1956E0 00295560 03000624 */   addiu     $a2, $zero, 0x3
     /* 1956E4 00295564 00000000 */  nop
   .L00295568:
@@ -494,7 +494,7 @@ glabel func_00294ED0
     /* 195724 002955A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 195728 002955A8 2D286002 */  daddu      $a1, $s3, $zero
     /* 19572C 002955AC 03000624 */  addiu      $a2, $zero, 0x3
-    /* 195730 002955B0 FC04050C */  jal        func_001413F0
+    /* 195730 002955B0 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 195734 002955B4 01000724 */   addiu     $a3, $zero, 0x1
   .L002955B8:
     /* 195738 002955B8 2D804000 */  daddu      $s0, $v0, $zero
@@ -835,7 +835,7 @@ glabel func_00294ED0
     /* 195C2C 00295AAC 2D284002 */  daddu      $a1, $s2, $zero
     /* 195C30 00295AB0 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
     /* 195C34 00295AB4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 195C38 00295AB8 6440130C */  jal        func_004D0190
+    /* 195C38 00295AB8 6440130C */  jal        CheckIfNewEntityNeedsScript__17CScriptsForBrainsFP7CEntityScP13CPedGenerator
     /* 195C3C 00295ABC 2D380000 */   daddu     $a3, $zero, $zero
   .L00295AC0:
     /* 195C40 00295AC0 D240150C */  jal        rand
@@ -909,7 +909,7 @@ glabel func_00294ED0
     /* 195D40 00295BC0 1800048E */  lw         $a0, 0x18($s0)
     /* 195D44 00295BC4 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* 195D48 00295BC8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 195D4C 00295BCC 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 195D4C 00295BCC 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 195D50 00295BD0 C8FB050C */  jal        func_0017EF20
     /* 195D54 00295BD4 2D280002 */   daddu     $a1, $s0, $zero
     /* 195D58 00295BD8 180022A6 */  sh         $v0, 0x18($s1)

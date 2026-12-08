@@ -97,7 +97,7 @@ glabel func_001C04C0
     /* C077C 001C05FC 00000000 */   nop
     /* C0780 001C0600 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C0784 001C0604 00F00524 */  addiu      $a1, $zero, -0x1000
-    /* C0788 001C0608 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
+    /* C0788 001C0608 3009838F */  lw         $v1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* C078C 001C060C 24208500 */  and        $a0, $a0, $a1
     /* C0790 001C0610 24186500 */  and        $v1, $v1, $a1
     /* C0794 001C0614 04008310 */  beq        $a0, $v1, .L001C0628

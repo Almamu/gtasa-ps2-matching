@@ -91,7 +91,7 @@ glabel func_0057EFC0
   .L0057F0E0:
     /* 47F260 0057F0E0 1000048E */  lw         $a0, 0x10($s0)
     /* 47F264 0057F0E4 613E033C */  lui        $v1, (0x3E6147AE >> 16)
-    /* 47F268 0057F0E8 C018828F */  lw         $v0, %gp_rel(D_0066CAB0)($gp)
+    /* 47F268 0057F0E8 C018828F */  lw         $v0, %gp_rel(s_pPlayerDriver__21CAEVehicleAudioEntity)($gp)
     /* 47F26C 0057F0EC AE476334 */  ori        $v1, $v1, (0x3E6147AE & 0xFFFF)
     /* 47F270 0057F0F0 00088344 */  mtc1       $v1, $f1
     /* 47F274 0057F0F4 A80880C4 */  lwc1       $f0, 0x8A8($a0)

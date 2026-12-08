@@ -287,7 +287,7 @@ glabel func_0041E7E0
     /* 31ED58 0041EBD8 00000000 */   nop
     /* 31ED5C 0041EBDC 0C00468E */  lw         $a2, 0xC($s2)
     /* 31ED60 0041EBE0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 31ED64 0041EBE4 888A0E0C */  jal        func_003A2A20
+    /* 31ED64 0041EBE4 888A0E0C */  jal        BroadcastDeparture__20CPedAttractorManagerFP4CPedP13CPedAttractor
     /* 31ED68 0041EBE8 2D282002 */   daddu     $a1, $s1, $zero
   .L0041EBEC:
     /* 31ED6C 0041EBEC AE042592 */  lbu        $a1, 0x4AE($s1)

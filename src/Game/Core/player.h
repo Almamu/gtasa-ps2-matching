@@ -3,6 +3,7 @@
 
 #include "dma.h"
 #include "../Animation/AnimManagerData.h"
+#include "../Collision/ColModel.h"
 #include "../Maths/Vector.h"
 #include "../Maths/Vector2D.h"
 
@@ -73,19 +74,21 @@ public:
     bool m_bPlayerSprintDisabled;  // 0x84
     bool m_bDontAllowWeaponChange;  // 0x85
     bool m_bForceInteriorLighting;  // 0x86
-    UInt16 m_DPadDownPressedInMilliseconds;  // 0x88
-    UInt16 m_DPadUpPressedInMilliseconds;  // 0x8a
-    int8 m_wetness;  // 0x8c
-    bool8 m_playersGangActive;  // 0x8d
-    uint8 m_waterCoverPerc;  // 0x8e
-    float m_waterHeight;  // 0x90
-    uint32 m_FireHSMissilePressedTime;  // 0x94
-    CEntity *m_LastHSMissileTarget;  // 0x98
-    Int32 m_nModelIndexOfLastBuildingShot;  // 0x9c
-    uint32 m_LastHSMissileLOSTime : 31;  // 0xa0
+    // the PS2's are bytes (PC: UInt16), stored with sb by SetInitialState (0x265D60): the rest is 4 bytes
+    // nearer the start than PC's, to 0xa8 (CPlayerInfo::pRemoteVehicle at 0xac)
+    UInt8 m_DPadDownPressedInMilliseconds;  // 0x87
+    UInt8 m_DPadUpPressedInMilliseconds;  // 0x88
+    int8 m_wetness;  // 0x89
+    bool8 m_playersGangActive;  // 0x8a
+    uint8 m_waterCoverPerc;  // 0x8b
+    float m_waterHeight;  // 0x8c
+    uint32 m_FireHSMissilePressedTime;  // 0x90
+    CEntity *m_LastHSMissileTarget;  // 0x94
+    Int32 m_nModelIndexOfLastBuildingShot;  // 0x98
+    uint32 m_LastHSMissileLOSTime : 31;  // 0x9c
     uint32 m_bLastHSMissileLOS : 1;
-    CPed *m_pCurrentProstitutePed;  // 0xa4
-    CPed *m_pLastProstituteShagged;  // 0xa8
+    CPed *m_pCurrentProstitutePed;  // 0xa0
+    CPed *m_pLastProstituteShagged;  // 0xa4
     CPlayerPedData();
     ~CPlayerPedData();
     void AllocateData();
@@ -123,7 +126,9 @@ public:
 // the upside-down checks in a row (two each when fully upside down) that set the player's car on fire
 #define PLAYER_MAX_UPSIDE_DOWN_CHECKS 6  // real name unknown
 
-// 0x190 bytes: CWorld::Players[2] runs up to CWorld::ms_aSectors. PC has no bGetOject: m_skinName follows CrossHair.
+// The PS2's is 0x1bc bytes (World.cpp's static initialiser constructs CWorld::Players[2] at that size), with a
+// CColModel at 0xb0 (the constructor at 0x260370 constructs it), as III's m_ColModel: what follows is 0x2c bytes further
+// on than PC's (0x190 bytes). PC has no bGetOject: m_skinName follows CrossHair.
 class CPlayerInfo
 {
 public:
@@ -139,64 +144,65 @@ public:
     };
     CPlayerPed *pPed;  // 0x00
     CPlayerPedData PlayerPedData;  // 0x04
-    CVehicle *pRemoteVehicle;  // 0xb0
-    CVehicle *pSpecCar;  // 0xb4
-    Int32 Score;  // 0xb8
-    Int32 DisplayScore;  // 0xbc
-    Int32 CollectablesPickedUp;  // 0xc0
-    Int32 TotalNumCollectables;  // 0xc4
-    UInt32 nLastBumpPlayerCarTimer;  // 0xc8
-    UInt32 TaxiTimer;  // 0xcc
-    UInt32 vehicle_time_counter;  // 0xd0
-    Bool8 bTaxiTimerScore;  // 0xd4
-    Bool8 m_bTryingToExitCar;  // 0xd5
-    CVehicle *pLastTargetVehicle;  // 0xd8
-    UInt8 PlayerState;  // 0xdc
-    bool bAfterRemoteVehicleExplosion;  // 0xdd
-    bool bCreateRemoteVehicleExplosion;  // 0xde
-    bool bFadeAfterRemoteVehicleExplosion;  // 0xdf
-    UInt32 TimeOfRemoteVehicleExplosion;  // 0xe0
-    UInt32 LastTimeEnergyLost;  // 0xe4
-    UInt32 LastTimeArmourLost;  // 0xe8
-    UInt32 LastTimeBigGunFired;  // 0xec
-    UInt32 TimesUpsideDownInARow;  // 0xf0
-    UInt32 TimesStuckInARow;  // 0xf4
-    UInt32 nCarTwoWheelCounter;  // 0xf8
-    float fCarTwoWheelDist;  // 0xfc
-    UInt32 nCarLess3WheelCounter;  // 0x100
-    UInt32 nBikeRearWheelCounter;  // 0x104
-    float fBikeRearWheelDist;  // 0x108
-    UInt32 nBikeFrontWheelCounter;  // 0x10c
-    float fBikeFrontWheelDist;  // 0x110
-    UInt32 nTempBufferCounter;  // 0x114
-    UInt32 nBestCarTwoWheelsTimeMs;  // 0x118
-    float fBestCarTwoWheelsDistM;  // 0x11c
-    UInt32 nBestBikeWheelieTimeMs;  // 0x120
-    float fBestBikeWheelieDistM;  // 0x124
-    UInt32 nBestBikeStoppieTimeMs;  // 0x128
-    float fBestBikeStoppieDistM;  // 0x12c
-    UInt16 CarDensityForCurrentZone;  // 0x130
-    float RoadDensityAroundPlayer;  // 0x134
-    UInt32 TimeOfLastCarExplosionCaused;  // 0x138
-    Int32 ExplosionMultiplier;  // 0x13c
-    Int32 HavocCaused;  // 0x140
-    Int16 TimeLastEaten;  // 0x144
-    float CurrentChaseValue;  // 0x148
-    bool DoesNotGetTired;  // 0x14c
-    bool FastReload;  // 0x14d
-    bool FireProof;  // 0x14e
-    UInt8 MaxHealth;  // 0x14f
-    UInt8 MaxArmour;  // 0x150
-    bool bGetOutOfJailFree;  // 0x151
-    bool bFreeHealthCare;  // 0x152
-    bool bCanDoDriveBy;  // 0x153
-    UInt8 m_nBustedAudioStatus;  // 0x154
-    UInt16 m_nLastBustMessageNumber;  // 0x156
-    CPlayerCrossHair CrossHair;  // 0x158
-    char m_skinName[PLAYER_SKIN_NAME_LEN];  // 0x164
-    RwTexture *m_pSkinTexture;  // 0x184
-    bool m_bParachuteReferenced;  // 0x188
-    uint32 m_nRequireParachuteTimer;  // 0x18c
+    CVehicle *pRemoteVehicle;  // 0xac
+    CColModel m_ColModel;  // 0xb0: the PS2's (III's name)
+    CVehicle *pSpecCar;  // 0xe0
+    Int32 Score;  // 0xe4
+    Int32 DisplayScore;  // 0xe8
+    Int32 CollectablesPickedUp;  // 0xec
+    Int32 TotalNumCollectables;  // 0xf0
+    UInt32 nLastBumpPlayerCarTimer;  // 0xf4
+    UInt32 TaxiTimer;  // 0xf8
+    UInt32 vehicle_time_counter;  // 0xfc
+    Bool8 bTaxiTimerScore;  // 0x100
+    Bool8 m_bTryingToExitCar;  // 0x101
+    CVehicle *pLastTargetVehicle;  // 0x104
+    UInt8 PlayerState;  // 0x108
+    bool bAfterRemoteVehicleExplosion;  // 0x109
+    bool bCreateRemoteVehicleExplosion;  // 0x10a
+    bool bFadeAfterRemoteVehicleExplosion;  // 0x10b
+    UInt32 TimeOfRemoteVehicleExplosion;  // 0x10c
+    UInt32 LastTimeEnergyLost;  // 0x110
+    UInt32 LastTimeArmourLost;  // 0x114
+    UInt32 LastTimeBigGunFired;  // 0x118
+    UInt32 TimesUpsideDownInARow;  // 0x11c
+    UInt32 TimesStuckInARow;  // 0x120
+    UInt32 nCarTwoWheelCounter;  // 0x124
+    float fCarTwoWheelDist;  // 0x128
+    UInt32 nCarLess3WheelCounter;  // 0x12c
+    UInt32 nBikeRearWheelCounter;  // 0x130
+    float fBikeRearWheelDist;  // 0x134
+    UInt32 nBikeFrontWheelCounter;  // 0x138
+    float fBikeFrontWheelDist;  // 0x13c
+    UInt32 nTempBufferCounter;  // 0x140
+    UInt32 nBestCarTwoWheelsTimeMs;  // 0x144
+    float fBestCarTwoWheelsDistM;  // 0x148
+    UInt32 nBestBikeWheelieTimeMs;  // 0x14c
+    float fBestBikeWheelieDistM;  // 0x150
+    UInt32 nBestBikeStoppieTimeMs;  // 0x154
+    float fBestBikeStoppieDistM;  // 0x158
+    UInt16 CarDensityForCurrentZone;  // 0x15c
+    float RoadDensityAroundPlayer;  // 0x160
+    UInt32 TimeOfLastCarExplosionCaused;  // 0x164
+    Int32 ExplosionMultiplier;  // 0x168
+    Int32 HavocCaused;  // 0x16c
+    Int16 TimeLastEaten;  // 0x170
+    float CurrentChaseValue;  // 0x174
+    bool DoesNotGetTired;  // 0x178
+    bool FastReload;  // 0x179
+    bool FireProof;  // 0x17a
+    UInt8 MaxHealth;  // 0x17b
+    UInt8 MaxArmour;  // 0x17c
+    bool bGetOutOfJailFree;  // 0x17d
+    bool bFreeHealthCare;  // 0x17e
+    bool bCanDoDriveBy;  // 0x17f
+    UInt8 m_nBustedAudioStatus;  // 0x180
+    UInt16 m_nLastBustMessageNumber;  // 0x182
+    CPlayerCrossHair CrossHair;  // 0x184
+    char m_skinName[PLAYER_SKIN_NAME_LEN];  // 0x190
+    RwTexture *m_pSkinTexture;  // 0x1b0
+    bool m_bParachuteReferenced;  // 0x1b4
+    uint32 m_nRequireParachuteTimer;  // 0x1b8
     CPlayerInfo();
     void Clear();
     void Process(Int32 PlayerNumber);

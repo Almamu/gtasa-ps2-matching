@@ -1408,13 +1408,14 @@ void CGangWars::UpdateTerritoryUnderControlPercentage()
     CStats::SetStatValue(NUMBER_TERRITORIES_HELD, PlayerControlledZones);
     CStats::SetStatValue(HIGHEST_NUMBER_TERRITORIES_HELD, MAX((float)PlayerControlledZones, CStats::GetStatValue(HIGHEST_NUMBER_TERRITORIES_HELD)));
 
-    if (Enemy1ControlledZones + Enemy2ControlledZones + PlayerControlledZones == 0)
+    // the player's zones first on the PS2 (the sum's addu operands, 0x522AE0)
+    if (PlayerControlledZones + Enemy1ControlledZones + Enemy2ControlledZones == 0)
     {
         TerritoryUnderControlPercentage = 0.0f;
         return;
     }
 
-    TerritoryUnderControlPercentage = (float)PlayerControlledZones / (Enemy1ControlledZones + Enemy2ControlledZones + PlayerControlledZones);
+    TerritoryUnderControlPercentage = (float)PlayerControlledZones / (PlayerControlledZones + Enemy1ControlledZones + Enemy2ControlledZones);
 
     GangRatings[0] = GANGWAR_FAMILIES;
     GangRatingStrength[0] = PlayerControlledZones;

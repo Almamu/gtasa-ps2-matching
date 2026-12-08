@@ -333,7 +333,7 @@ glabel func_003B7F40
     /* 2B8574 003B83F4 36080046 */  c.le.s     $f1, $f0
     /* 2B8578 003B83F8 67000145 */  bc1t       .L003B8598
     /* 2B857C 003B83FC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2B8580 003B8400 98E10E0C */  jal        func_003B8660
+    /* 2B8580 003B8400 98E10E0C */  jal        GetRandomWaterCreatureId__22WaterCreatureManager_cFv
     /* 2B8584 003B8404 00000000 */   nop
     /* 2B8588 003B8408 2D984000 */  daddu      $s3, $v0, $zero
     /* 2B858C 003B840C 2D208002 */  daddu      $a0, $s4, $zero

@@ -595,7 +595,7 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 4967C 001494FC 380040E4 */  swc1       $f0, 0x38($v0)
   .L00149500:
     /* 49680 00149500 2D204002 */  daddu      $a0, $s2, $zero
-    /* 49684 00149504 9C31090C */  jal        func_0024C670
+    /* 49684 00149504 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 49688 00149508 5001A527 */   addiu     $a1, $sp, 0x150
     /* 4968C 0014950C 01000224 */  addiu      $v0, $zero, 0x1
     /* 49690 00149510 07006216 */  bne        $s3, $v0, .L00149530
@@ -721,7 +721,7 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 4984C 001496CC 5801A1C7 */  lwc1       $f1, 0x158($sp)
     /* 49850 001496D0 F000A3E7 */  swc1       $f3, 0xF0($sp)
     /* 49854 001496D4 02100146 */  mul.s      $f0, $f2, $f1
-    /* 49858 001496D8 9C31090C */  jal        func_0024C670
+    /* 49858 001496D8 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 4985C 001496DC F800A0E7 */   swc1      $f0, 0xF8($sp)
   .L001496E0:
     /* 49860 001496E0 22004386 */  lh         $v1, 0x22($s2)
@@ -743,7 +743,7 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 498A0 00149720 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 498A4 00149724 2D480000 */  daddu      $t1, $zero, $zero
     /* 498A8 00149728 2D500000 */  daddu      $t2, $zero, $zero
-    /* 498AC 0014972C 788E040C */  jal        func_001239E0
+    /* 498AC 0014972C 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 498B0 00149730 2D580000 */   daddu     $t3, $zero, $zero
     /* 498B4 00149734 02004018 */  blez       $v0, .L00149740
     /* 498B8 00149738 00000000 */   nop

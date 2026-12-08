@@ -191,7 +191,7 @@ glabel func_003DA2A0
   .L003DA530:
     /* 2DA6B0 003DA530 34012426 */  addiu      $a0, $s1, 0x134
     /* 2DA6B4 003DA534 00608044 */  mtc1       $zero, $f12
-    /* 2DA6B8 003DA538 28B5150C */  jal        func_0056D4A0
+    /* 2DA6B8 003DA538 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 2DA6BC 003DA53C 71000524 */   addiu     $a1, $zero, 0x71
     /* 2DA6C0 003DA540 03000010 */  b          .L003DA550
     /* 2DA6C4 003DA544 01000224 */   addiu     $v0, $zero, 0x1

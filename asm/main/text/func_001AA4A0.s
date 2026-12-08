@@ -31,7 +31,7 @@ glabel func_001AA4A0
     /* AA668 001AA4E8 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* AA66C 001AA4EC 1400B5E7 */  swc1       $f21, 0x14($sp)
     /* AA670 001AA4F0 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* AA674 001AA4F4 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* AA674 001AA4F4 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* AA678 001AA4F8 06660046 */  mov.s      $f24, $f12
     /* AA67C 001AA4FC 6002A2AF */  sw         $v0, 0x260($sp)
     /* AA680 001AA500 C66D0046 */  mov.s      $f23, $f13
@@ -62,8 +62,8 @@ glabel func_001AA4A0
     /* AA6E0 001AA560 EB050010 */  b          .L001ABD10
     /* AA6E4 001AA564 00000000 */   nop
   .L001AA568:
-    /* AA6E8 001AA568 6C90090C */  jal        func_002641B0
-    /* AA6EC 001AA56C 84098493 */   lbu       $a0, %gp_rel(D_0066BB74)($gp)
+    /* AA6E8 001AA568 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
+    /* AA6EC 001AA56C 84098493 */   lbu       $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* AA6F0 001AA570 000040C4 */  lwc1       $f0, 0x0($v0)
     /* AA6F4 001AA574 2802A0E7 */  swc1       $f0, 0x228($sp)
     /* AA6F8 001AA578 040040C4 */  lwc1       $f0, 0x4($v0)
@@ -193,10 +193,10 @@ glabel func_001AA4A0
     /* AA8BC 001AA73C 18460B0C */  jal        FrenzyOnGoing__7CDarkelFv
     /* AA8C0 001AA740 20058046 */   cvt.s.w   $f20, $f0
     /* AA8C4 001AA744 00000000 */  nop
-    /* AA8C8 001AA748 0C1582C7 */  lwc1       $f2, %gp_rel(D_0066C6FC)($gp)
-    /* AA8CC 001AA74C 101581C7 */  lwc1       $f1, %gp_rel(D_0066C700)($gp)
-    /* AA8D0 001AA750 141583C7 */  lwc1       $f3, %gp_rel(D_0066C704)($gp)
-    /* AA8D4 001AA754 181580C7 */  lwc1       $f0, %gp_rel(D_0066C708)($gp)
+    /* AA8C8 001AA748 0C1582C7 */  lwc1       $f2, %gp_rel(m_NumDealers_Peds__9CPopCycle)($gp)
+    /* AA8CC 001AA74C 101581C7 */  lwc1       $f1, %gp_rel(m_NumGangs_Peds__9CPopCycle)($gp)
+    /* AA8D0 001AA750 141583C7 */  lwc1       $f3, %gp_rel(m_NumCops_Peds__9CPopCycle)($gp)
+    /* AA8D4 001AA754 181580C7 */  lwc1       $f0, %gp_rel(m_NumOther_Peds__9CPopCycle)($gp)
     /* AA8D8 001AA758 40100146 */  add.s      $f1, $f2, $f1
     /* AA8DC 001AA75C 40180146 */  add.s      $f1, $f3, $f1
     /* AA8E0 001AA760 00000146 */  add.s      $f0, $f0, $f1
@@ -254,7 +254,7 @@ glabel func_001AA4A0
   .L001AA818:
     /* AA998 001AA818 05006012 */  beqz       $s3, .L001AA830
     /* AA99C 001AA81C 06000224 */   addiu     $v0, $zero, 0x6
-    /* AA9A0 001AA820 74B1060C */  jal        func_001AC5D0
+    /* AA9A0 001AA820 74B1060C */  jal        ChoosePolicePedOccupation__11CPopulationFv
     /* AA9A4 001AA824 6802A2AF */   sw        $v0, 0x268($sp)
     /* AA9A8 001AA828 4F000010 */  b          .L001AA968
     /* AA9AC 001AA82C 6402A2AF */   sw        $v0, 0x264($sp)
@@ -280,7 +280,7 @@ glabel func_001AA4A0
     /* AA9F4 001AA874 2D380000 */  daddu      $a3, $zero, $zero
   .L001AA878:
     /* AA9F8 001AA878 6802A427 */  addiu      $a0, $sp, 0x268
-    /* AA9FC 001AA87C 6CCE130C */  jal        func_004F39B0
+    /* AA9FC 001AA87C 6CCE130C */  jal        FindNewPedType__9CPopCycleFP8ePedTypePibb
     /* AAA00 001AA880 6402A527 */   addiu     $a1, $sp, 0x264
     /* AAA04 001AA884 36004010 */  beqz       $v0, .L001AA960
     /* AAA08 001AA888 00000000 */   nop
@@ -1650,7 +1650,7 @@ glabel func_001AA4A0
     /* ABE0C 001ABC8C 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
     /* ABE10 001ABC90 2D282002 */  daddu      $a1, $s1, $zero
     /* ABE14 001ABC94 2D300000 */  daddu      $a2, $zero, $zero
-    /* ABE18 001ABC98 6440130C */  jal        func_004D0190
+    /* ABE18 001ABC98 6440130C */  jal        CheckIfNewEntityNeedsScript__17CScriptsForBrainsFP7CEntityScP13CPedGenerator
     /* ABE1C 001ABC9C 2D380000 */   daddu     $a3, $zero, $zero
   .L001ABCA0:
     /* ABE20 001ABCA0 03004016 */  bnez       $s2, .L001ABCB0

@@ -1,3 +1,6 @@
+// The PS2 compiled this file for size (-O4, not -O4,p): its code is -O4's
+#pragma optimize_for_size on
+
 #include "hud.h"
 #include "../Animation/CutsceneMgr.h"
 #include "../Audio/PC/GameAudioEvents.h"

@@ -23,7 +23,7 @@ glabel func_001E0400
   .L001E0428:
     /* E05A8 001E0428 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E05AC 001E042C 6210033C */  lui        $v1, (0x10624DD3 >> 16)
-    /* E05B0 001E0430 3009878F */  lw         $a3, %gp_rel(D_0066BB20)($gp)
+    /* E05B0 001E0430 3009878F */  lw         $a3, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* E05B4 001E0434 D34D6434 */  ori        $a0, $v1, (0x10624DD3 & 0xFFFF)
     /* E05B8 001E0438 19008600 */  multu      $a0, $a2
     /* E05BC 001E043C 00000000 */  nop

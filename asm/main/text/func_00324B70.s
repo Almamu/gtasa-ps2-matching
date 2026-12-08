@@ -32,7 +32,7 @@ glabel func_00324B70
     /* 224D3C 00324BBC C001A527 */  addiu      $a1, $sp, 0x1C0
     /* 224D40 00324BC0 2410C200 */  and        $v0, $a2, $v0
     /* 224D44 00324BC4 25104300 */  or         $v0, $v0, $v1
-    /* 224D48 00324BC8 9C31090C */  jal        func_0024C670
+    /* 224D48 00324BC8 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 224D4C 00324BCC 430022A2 */   sb        $v0, 0x43($s1)
     /* 224D50 00324BD0 2D202002 */  daddu      $a0, $s1, $zero
     /* 224D54 00324BD4 C001A527 */  addiu      $a1, $sp, 0x1C0

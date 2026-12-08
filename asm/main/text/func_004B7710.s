@@ -56,7 +56,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B793C 004B77BC 2D48E000 */  daddu      $t1, $a3, $zero
     /* 3B7940 004B77C0 2D50E000 */  daddu      $t2, $a3, $zero
     /* 3B7944 004B77C4 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3B7948 004B77C8 DC9B120C */  jal        func_004A6F70
+    /* 3B7948 004B77C8 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B794C 004B77CC 2800A0FF */   sd        $zero, 0x28($sp)
     /* 3B7950 004B77D0 2C01A2AF */  sw         $v0, 0x12C($sp)
     /* 3B7954 004B77D4 6801A28F */  lw         $v0, 0x168($sp)
@@ -76,7 +76,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B798C 004B780C 2D40C000 */  daddu      $t0, $a2, $zero
     /* 3B7990 004B7810 9907A782 */  lb         $a3, 0x799($s5)
     /* 3B7994 004B7814 6C01A98F */  lw         $t1, 0x16C($sp)
-    /* 3B7998 004B7818 DC9B120C */  jal        func_004A6F70
+    /* 3B7998 004B7818 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B799C 004B781C 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B79A0 004B7820 45004010 */  beqz       $v0, .L004B7938
     /* 3B79A4 004B7824 00000000 */   nop
@@ -168,7 +168,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7AE8 004B7968 2D580000 */  daddu      $t3, $zero, $zero
     /* 3B7AEC 004B796C 9907A782 */  lb         $a3, 0x799($s5)
     /* 3B7AF0 004B7970 6C01A98F */  lw         $t1, 0x16C($sp)
-    /* 3B7AF4 004B7974 DC9B120C */  jal        func_004A6F70
+    /* 3B7AF4 004B7974 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7AF8 004B7978 02004A24 */   addiu     $t2, $v0, 0x2
     /* 3B7AFC 004B797C 48004010 */  beqz       $v0, .L004B7AA0
     /* 3B7B00 004B7980 00000000 */   nop
@@ -262,7 +262,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7C4C 004B7ACC 9907A782 */  lb         $a3, 0x799($s5)
     /* 3B7C50 004B7AD0 01000824 */  addiu      $t0, $zero, 0x1
     /* 3B7C54 004B7AD4 2D502001 */  daddu      $t2, $t1, $zero
-    /* 3B7C58 004B7AD8 DC9B120C */  jal        func_004A6F70
+    /* 3B7C58 004B7AD8 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7C5C 004B7ADC 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B7C60 004B7AE0 0000A0FF */  sd         $zero, 0x0($sp)
     /* 3B7C64 004B7AE4 FFFF0924 */  addiu      $t1, $zero, -0x1
@@ -278,7 +278,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7C8C 004B7B0C 01000824 */  addiu      $t0, $zero, 0x1
     /* 3B7C90 004B7B10 9907A782 */  lb         $a3, 0x799($s5)
     /* 3B7C94 004B7B14 2D502001 */  daddu      $t2, $t1, $zero
-    /* 3B7C98 004B7B18 DC9B120C */  jal        func_004A6F70
+    /* 3B7C98 004B7B18 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7C9C 004B7B1C 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B7CA0 004B7B20 D240150C */  jal        rand
     /* 3B7CA4 004B7B24 00000000 */   nop
@@ -316,7 +316,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7D24 004B7BA4 2D48E000 */  daddu      $t1, $a3, $zero
     /* 3B7D28 004B7BA8 2D50E000 */  daddu      $t2, $a3, $zero
     /* 3B7D2C 004B7BAC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3B7D30 004B7BB0 DC9B120C */  jal        func_004A6F70
+    /* 3B7D30 004B7BB0 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7D34 004B7BB4 2800A0FF */   sd        $zero, 0x28($sp)
     /* 3B7D38 004B7BB8 6B004010 */  beqz       $v0, .L004B7D68
     /* 3B7D3C 004B7BBC 00000000 */   nop
@@ -351,7 +351,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7DAC 004B7C2C 2D48E000 */  daddu      $t1, $a3, $zero
     /* 3B7DB0 004B7C30 2D50E000 */  daddu      $t2, $a3, $zero
     /* 3B7DB4 004B7C34 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3B7DB8 004B7C38 DC9B120C */  jal        func_004A6F70
+    /* 3B7DB8 004B7C38 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7DBC 004B7C3C 2800A0FF */   sd        $zero, 0x28($sp)
     /* 3B7DC0 004B7C40 49004010 */  beqz       $v0, .L004B7D68
     /* 3B7DC4 004B7C44 00000000 */   nop
@@ -386,7 +386,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7E34 004B7CB4 2D48E000 */  daddu      $t1, $a3, $zero
     /* 3B7E38 004B7CB8 2D50E000 */  daddu      $t2, $a3, $zero
     /* 3B7E3C 004B7CBC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3B7E40 004B7CC0 DC9B120C */  jal        func_004A6F70
+    /* 3B7E40 004B7CC0 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7E44 004B7CC4 2800A0FF */   sd        $zero, 0x28($sp)
     /* 3B7E48 004B7CC8 09004010 */  beqz       $v0, .L004B7CF0
     /* 3B7E4C 004B7CCC 00000000 */   nop
@@ -416,7 +416,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B7EA8 004B7D28 2D48E000 */  daddu      $t1, $a3, $zero
     /* 3B7EAC 004B7D2C 2D50E000 */  daddu      $t2, $a3, $zero
     /* 3B7EB0 004B7D30 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3B7EB4 004B7D34 DC9B120C */  jal        func_004A6F70
+    /* 3B7EB4 004B7D34 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B7EB8 004B7D38 2800A0FF */   sd        $zero, 0x28($sp)
     /* 3B7EBC 004B7D3C 0A004010 */  beqz       $v0, .L004B7D68
     /* 3B7EC0 004B7D40 00000000 */   nop
@@ -517,7 +517,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B802C 004B7EAC 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3B8030 004B7EB0 2D30A000 */  daddu      $a2, $a1, $zero
     /* 3B8034 004B7EB4 5401A727 */  addiu      $a3, $sp, 0x154
-    /* 3B8038 004B7EB8 34A1120C */  jal        func_004A84D0
+    /* 3B8038 004B7EB8 34A1120C */  jal        FindEmptyTiles__10Interior_cFiiPiPi
     /* 3B803C 004B7EBC 5001A827 */   addiu     $t0, $sp, 0x150
     /* 3B8040 004B7EC0 21004010 */  beqz       $v0, .L004B7F48
     /* 3B8044 004B7EC4 00000000 */   nop
@@ -576,7 +576,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B8114 004B7F94 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3B8118 004B7F98 2D30A000 */  daddu      $a2, $a1, $zero
     /* 3B811C 004B7F9C 4C01A727 */  addiu      $a3, $sp, 0x14C
-    /* 3B8120 004B7FA0 34A1120C */  jal        func_004A84D0
+    /* 3B8120 004B7FA0 34A1120C */  jal        FindEmptyTiles__10Interior_cFiiPiPi
     /* 3B8124 004B7FA4 4801A827 */   addiu     $t0, $sp, 0x148
     /* 3B8128 004B7FA8 21004010 */  beqz       $v0, .L004B8030
     /* 3B812C 004B7FAC 00000000 */   nop
@@ -635,7 +635,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B81FC 004B807C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3B8200 004B8080 2D30A000 */  daddu      $a2, $a1, $zero
     /* 3B8204 004B8084 4401A727 */  addiu      $a3, $sp, 0x144
-    /* 3B8208 004B8088 34A1120C */  jal        func_004A84D0
+    /* 3B8208 004B8088 34A1120C */  jal        FindEmptyTiles__10Interior_cFiiPiPi
     /* 3B820C 004B808C 4001A827 */   addiu     $t0, $sp, 0x140
     /* 3B8210 004B8090 21004010 */  beqz       $v0, .L004B8118
     /* 3B8214 004B8094 00000000 */   nop
@@ -694,7 +694,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B82E4 004B8164 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3B82E8 004B8168 2D30A000 */  daddu      $a2, $a1, $zero
     /* 3B82EC 004B816C 3C01A727 */  addiu      $a3, $sp, 0x13C
-    /* 3B82F0 004B8170 34A1120C */  jal        func_004A84D0
+    /* 3B82F0 004B8170 34A1120C */  jal        FindEmptyTiles__10Interior_cFiiPiPi
     /* 3B82F4 004B8174 3801A827 */   addiu     $t0, $sp, 0x138
     /* 3B82F8 004B8178 21004010 */  beqz       $v0, .L004B8200
     /* 3B82FC 004B817C 00000000 */   nop
@@ -753,7 +753,7 @@ glabel FurnishBedroom__10Interior_cFv
     /* 3B83CC 004B824C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3B83D0 004B8250 2D30A000 */  daddu      $a2, $a1, $zero
     /* 3B83D4 004B8254 3401A727 */  addiu      $a3, $sp, 0x134
-    /* 3B83D8 004B8258 34A1120C */  jal        func_004A84D0
+    /* 3B83D8 004B8258 34A1120C */  jal        FindEmptyTiles__10Interior_cFiiPiPi
     /* 3B83DC 004B825C 3001A827 */   addiu     $t0, $sp, 0x130
     /* 3B83E0 004B8260 21004010 */  beqz       $v0, .L004B82E8
     /* 3B83E4 004B8264 00000000 */   nop

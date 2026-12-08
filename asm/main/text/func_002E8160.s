@@ -72,7 +72,7 @@ glabel func_002E8160
     /* 1E83CC 002E824C 2D40E000 */  daddu      $t0, $a3, $zero
     /* 1E83D0 002E8250 2D48E000 */  daddu      $t1, $a3, $zero
     /* 1E83D4 002E8254 2D50E000 */  daddu      $t2, $a3, $zero
-    /* 1E83D8 002E8258 1C31060C */  jal        func_0018C470
+    /* 1E83D8 002E8258 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 1E83DC 002E825C 20FE6B25 */   addiu     $t3, $t3, %lo(D_0069FE20)
     /* 1E83E0 002E8260 1043023C */  lui        $v0, (0x4310AAAB >> 16)
     /* 1E83E4 002E8264 A043033C */  lui        $v1, (0x43A00000 >> 16)
@@ -99,7 +99,7 @@ glabel func_002E8160
     /* 1E8434 002E82B4 2D38C000 */  daddu      $a3, $a2, $zero
     /* 1E8438 002E82B8 2D40C000 */  daddu      $t0, $a2, $zero
     /* 1E843C 002E82BC 2D48C000 */  daddu      $t1, $a2, $zero
-    /* 1E8440 002E82C0 1C31060C */  jal        func_0018C470
+    /* 1E8440 002E82C0 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 1E8444 002E82C4 2D50C000 */   daddu     $t2, $a2, $zero
     /* 1E8448 002E82C8 1043023C */  lui        $v0, (0x4310AAAB >> 16)
     /* 1E844C 002E82CC A043033C */  lui        $v1, (0x43A00000 >> 16)

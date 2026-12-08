@@ -139,8 +139,8 @@ MoveLimbResult CPedIK::MoveLimb(LimbOrientation &limb, float yaw, float pitch, L
 {
     MoveLimbResult rt = HAVENT_REACHED_TARGET;
 
-    limb.yaw = yaw * fBlendAmount;
-    limb.pitch = pitch * fBlendAmount;
+    limb.yaw = fBlendAmount * yaw;  // the PS2 multiplies in this order
+    limb.pitch = fBlendAmount * pitch;
 
     if (limb.yaw > limbInfo.maxYaw)
     {

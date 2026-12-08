@@ -70,7 +70,7 @@ glabel func_00658CD0
     /* 558F34 00658DB4 70CB22AC */  sw         $v0, %lo(D_0064CB70)($at)
     /* 558F38 00658DB8 6500013C */  lui        $at, %hi(D_0064CB78)
     /* 558F3C 00658DBC 00000244 */  mfc1       $v0, $f0
-    /* 558F40 00658DC0 3050080C */  jal        func_002140C0
+    /* 558F40 00658DC0 3050080C */  jal        __ct__7CCameraFv
     /* 558F44 00658DC4 78CB22AC */   sw        $v0, %lo(D_0064CB78)($at)
     /* 558F48 00658DC8 7000043C */  lui        $a0, %hi(gIdleCam)
     /* 558F4C 00658DCC 8C1A080C */  jal        func_00206A30

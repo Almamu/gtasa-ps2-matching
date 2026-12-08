@@ -109,7 +109,7 @@ glabel func_0026A740
   jlabel .L0026A8AC
     /* 16AA2C 0026A8AC 0400458E */  lw         $a1, 0x4($s2)
     /* 16AA30 0026A8B0 DCFE070C */  jal        func_001FFB70
-    /* 16AA34 0026A8B4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 16AA34 0026A8B4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 16AA38 0026A8B8 00006492 */  lbu        $a0, 0x0($s3)
     /* 16AA3C 0026A8BC 03000324 */  addiu      $v1, $zero, 0x3
     /* 16AA40 0026A8C0 03008430 */  andi       $a0, $a0, 0x3

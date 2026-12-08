@@ -391,7 +391,7 @@ glabel func_0032CFF0
     /* 22D708 0032D588 9A996334 */  ori        $v1, $v1, (0x3E99999A & 0xFFFF)
     /* 22D70C 0032D58C C2201446 */  mul.s      $f3, $f4, $f20
     /* 22D710 0032D590 00108344 */  mtc1       $v1, $f2
-    /* 22D714 0032D594 4C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 22D714 0032D594 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 22D718 0032D598 83180246 */  div.s      $f2, $f3, $f2
     /* 22D71C 0032D59C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 22D720 0032D5A0 00088344 */  mtc1       $v1, $f1

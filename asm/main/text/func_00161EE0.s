@@ -69,7 +69,7 @@ glabel func_00161EE0
     /* 62128 00161FA8 83310146 */  div.s      $f6, $f6, $f1
     /* 6212C 00161FAC 00000000 */  nop
   .L00161FB0:
-    /* 62130 00161FB0 2C088B8F */  lw         $t3, %gp_rel(D_0066BA1C)($gp)
+    /* 62130 00161FB0 2C088B8F */  lw         $t3, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 62134 00161FB4 C845063C */  lui        $a2, (0x45C80000 >> 16)
     /* 62138 00161FB8 70C1073C */  lui        $a3, (0xC1700000 >> 16)
     /* 6213C 00161FBC 00088644 */  mtc1       $a2, $f1

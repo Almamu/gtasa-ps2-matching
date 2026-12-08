@@ -22,7 +22,7 @@ glabel func_003B09C0
     /* 2B0B64 003B09E4 7800A6FF */  sd         $a2, 0x78($sp)
     /* 2B0B68 003B09E8 7400B4C7 */  lwc1       $f20, 0x74($sp)
     /* 2B0B6C 003B09EC 7C00B5C7 */  lwc1       $f21, 0x7C($sp)
-    /* 2B0B70 003B09F0 88210B0C */  jal        func_002C8620
+    /* 2B0B70 003B09F0 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* 2B0B74 003B09F4 01000424 */   addiu     $a0, $zero, 0x1
     /* 2B0B78 003B09F8 2D804000 */  daddu      $s0, $v0, $zero
     /* 2B0B7C 003B09FC 04000106 */  bgez       $s0, .L003B0A10
@@ -38,7 +38,7 @@ glabel func_003B09C0
     /* 2B0BA0 003B0A20 01000624 */   addiu     $a2, $zero, 0x1
     /* 2B0BA4 003B0A24 2D206002 */  daddu      $a0, $s3, $zero
     /* 2B0BA8 003B0A28 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2B0BAC 003B0A2C FC04050C */  jal        func_001413F0
+    /* 2B0BAC 003B0A2C FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 2B0BB0 003B0A30 2D38C000 */   daddu     $a3, $a2, $zero
     /* 2B0BB4 003B0A34 2D984000 */  daddu      $s3, $v0, $zero
   .L003B0A38:

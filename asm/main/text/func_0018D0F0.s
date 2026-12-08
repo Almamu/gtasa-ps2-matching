@@ -110,7 +110,7 @@ glabel func_0018D0F0
     /* 8D3E4 0018D264 21105D00 */  addu       $v0, $v0, $sp
     /* 8D3E8 0018D268 6000A427 */  addiu      $a0, $sp, 0x60
     /* 8D3EC 0018D26C 600040A0 */  sb         $zero, 0x60($v0)
-    /* 8D3F0 0018D270 D831060C */  jal        func_0018C760
+    /* 8D3F0 0018D270 D831060C */  jal        InsertStringInString__9CMessagesFPcPc
     /* 8D3F4 0018D274 2D282002 */   daddu     $a1, $s1, $zero
     /* 8D3F8 0018D278 6000A393 */  lbu        $v1, 0x60($sp)
     /* 8D3FC 0018D27C 0A006010 */  beqz       $v1, .L0018D2A8

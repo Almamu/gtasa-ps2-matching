@@ -32,7 +32,7 @@ glabel ClearSkip__10CGameLogicFb
     /* 1A2688 002A2508 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A268C 002A250C 00608244 */  mtc1       $v0, $f12
     /* 1A2690 002A2510 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A2694 002A2514 486A080C */  jal        func_0021A920
+    /* 1A2694 002A2514 486A080C */  jal        Fade__7CCameraFfs
     /* 1A2698 002A2518 01000524 */   addiu     $a1, $zero, 0x1
     /* 1A269C 002A251C 00000000 */  nop
   .L002A2520:

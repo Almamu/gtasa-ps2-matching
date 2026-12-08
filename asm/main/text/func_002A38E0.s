@@ -34,9 +34,9 @@ glabel func_002A38E0
     /* 1A3AB0 002A3930 0D002312 */  beq        $s1, $v1, .L002A3968
     /* 1A3AB4 002A3934 1000468C */   lw        $a2, 0x10($v0)
     /* 1A3AB8 002A3938 40181100 */  sll        $v1, $s1, 1
-    /* 1A3ABC 002A393C 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1A3ABC 002A393C 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1A3AC0 002A3940 21287100 */  addu       $a1, $v1, $s1
-    /* 1A3AC4 002A3944 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1A3AC4 002A3944 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1A3AC8 002A3948 80280500 */  sll        $a1, $a1, 2
     /* 1A3ACC 002A394C 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A3AD0 002A3950 21208500 */  addu       $a0, $a0, $a1
@@ -49,9 +49,9 @@ glabel func_002A38E0
     /* 1A3AE8 002A3968 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1A3AEC 002A396C 0C00C310 */  beq        $a2, $v1, .L002A39A0
     /* 1A3AF0 002A3970 40181100 */   sll       $v1, $s1, 1
-    /* 1A3AF4 002A3974 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1A3AF4 002A3974 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1A3AF8 002A3978 21287100 */  addu       $a1, $v1, $s1
-    /* 1A3AFC 002A397C 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1A3AFC 002A397C 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1A3B00 002A3980 80280500 */  sll        $a1, $a1, 2
     /* 1A3B04 002A3984 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A3B08 002A3988 21208500 */  addu       $a0, $a0, $a1

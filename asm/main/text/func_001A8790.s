@@ -73,8 +73,8 @@ glabel func_001A8790
     /* A89F8 001A8878 6400022A */  slti       $v0, $s0, 0x64
     /* A89FC 001A887C CAFF4014 */  bnez       $v0, .L001A87A8
     /* A8A00 001A8880 00000000 */   nop
-    /* A8A04 001A8884 6C90090C */  jal        func_002641B0
-    /* A8A08 001A8888 84098493 */   lbu       $a0, %gp_rel(D_0066BB74)($gp)
+    /* A8A04 001A8884 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
+    /* A8A08 001A8888 84098493 */   lbu       $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* A8A0C 001A888C 48B8060C */  jal        func_001AE120
     /* A8A10 001A8890 2D804000 */   daddu     $s0, $v0, $zero
     /* A8A14 001A8894 4A42023C */  lui        $v0, (0x424A0000 >> 16)

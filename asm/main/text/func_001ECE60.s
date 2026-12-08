@@ -25,7 +25,7 @@ glabel func_001ECE60
     /* ED010 001ECE90 00000000 */   nop
     /* ED014 001ECE94 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* ED018 001ECE98 00FE0524 */  addiu      $a1, $zero, -0x200
-    /* ED01C 001ECE9C 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
+    /* ED01C 001ECE9C 3009838F */  lw         $v1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* ED020 001ECEA0 24208500 */  and        $a0, $a0, $a1
     /* ED024 001ECEA4 24186500 */  and        $v1, $v1, $a1
     /* ED028 001ECEA8 59038310 */  beq        $a0, $v1, .L001EDC10
@@ -562,7 +562,7 @@ glabel func_001ECE60
     /* ED728 001ED5A8 F00380A3 */  sb         $zero, %gp_rel(D_0066B5E0)($gp)
     /* ED72C 001ED5AC 00000000 */  nop
   .L001ED5B0:
-    /* ED730 001ED5B0 2C08918F */  lw         $s1, %gp_rel(D_0066BA1C)($gp)
+    /* ED730 001ED5B0 2C08918F */  lw         $s1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* ED734 001ED5B4 08002F8E */  lw         $t7, 0x8($s1)
     /* ED738 001ED5B8 2D18E001 */  daddu      $v1, $t7, $zero
     /* ED73C 001ED5BC E0006010 */  beqz       $v1, .L001ED940

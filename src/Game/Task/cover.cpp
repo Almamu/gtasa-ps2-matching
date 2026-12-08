@@ -643,7 +643,7 @@ void CCoverPoint::ReserveCoverPointForPed(CPed *pPed)
         if (m_pPedsUsingThisCover[C] == NULL)
         {
             m_pPedsUsingThisCover[C] = pPed;
-            REGREF(pPed, (CEntity **)&m_pPedsUsingThisCover[C]);
+            REGREF(m_pPedsUsingThisCover[C], (CEntity **)&m_pPedsUsingThisCover[C]);  // the PS2 reloads the member
             return;
         }
     }

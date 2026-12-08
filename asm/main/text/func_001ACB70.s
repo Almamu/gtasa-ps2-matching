@@ -51,8 +51,8 @@ glabel ChooseCivilianOccupation__11CPopulationFbbiiibbbPc
     /* ACD80 001ACC00 99002010 */  beqz       $at, .L001ACE68
     /* ACD84 001ACC04 2D900000 */   daddu     $s2, $zero, $zero
   .L001ACC08:
-    /* ACD88 001ACC08 8000023C */  lui        $v0, %hi(D_007FE7B0)
-    /* ACD8C 001ACC0C B0E74224 */  addiu      $v0, $v0, %lo(D_007FE7B0)
+    /* ACD88 001ACC08 8000023C */  lui        $v0, %hi(ms_pedsLoaded__10CStreaming)
+    /* ACD8C 001ACC0C B0E74224 */  addiu      $v0, $v0, %lo(ms_pedsLoaded__10CStreaming)
     /* ACD90 001ACC10 C000A0AF */  sw         $zero, 0xC0($sp)
     /* ACD94 001ACC14 A000A2AF */  sw         $v0, 0xA0($sp)
   .L001ACC18:
@@ -60,9 +60,9 @@ glabel ChooseCivilianOccupation__11CPopulationFbbiiibbbPc
     /* ACD9C 001ACC1C 0000518C */  lw         $s1, 0x0($v0)
     /* ACDA0 001ACC20 81002006 */  bltz       $s1, .L001ACE28
     /* ACDA4 001ACC24 40101100 */   sll       $v0, $s1, 1
-    /* ACDA8 001ACC28 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* ACDA8 001ACC28 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* ACDAC 001ACC2C 21205100 */  addu       $a0, $v0, $s1
-    /* ACDB0 001ACC30 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* ACDB0 001ACC30 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* ACDB4 001ACC34 80200400 */  sll        $a0, $a0, 2
     /* ACDB8 001ACC38 01000224 */  addiu      $v0, $zero, 0x1
     /* ACDBC 001ACC3C 21186400 */  addu       $v1, $v1, $a0
@@ -144,7 +144,7 @@ glabel ChooseCivilianOccupation__11CPopulationFbbiiibbbPc
   .L001ACD50:
     /* ACED0 001ACD50 35004010 */  beqz       $v0, .L001ACE28
     /* ACED4 001ACD54 2D202002 */   daddu     $a0, $s1, $zero
-    /* ACED8 001ACD58 04B2060C */  jal        func_001AC810
+    /* ACED8 001ACD58 04B2060C */  jal        PedMICanBeCreatedAtThisAttractor__11CPopulationFiPc
     /* ACEDC 001ACD5C 2D28C003 */   daddu     $a1, $fp, $zero
     /* ACEE0 001ACD60 31004010 */  beqz       $v0, .L001ACE28
     /* ACEE4 001ACD64 00000000 */   nop

@@ -12,17 +12,17 @@ struct CStreamingFile;
 class CStreamingInfo;
 class CVector;
 
-// CStreamingInfo's flags
+// CStreamingInfo's flags. The PS2's share their byte with the status (its low 3 bits, CStreamingInfo below), so each
+// is PC's shifted up 2: CStreaming::LoadInitialPeds requests with 8 (PC: STRFLAG_DONTDELETE, 2), SetModelIsDeletable
+// clears 8 and tests 0x10, BuildCutscenePlayer requests with 0x70 (PC: 0x1c), RequestObjectsInDirection with 0x80 (PC:
+// STRFLAG_LOADSCENE, 0x20). PC's ONHARDDRIVE, READFROMHD and CPU_TEXTURE aren't the PS2's
 enum
 {
-    STRFLAG_ONHARDDRIVE = 0x1,
-    STRFLAG_DONTDELETE = 0x2,
-    STRFLAG_MISSION_REQUIRED = 0x4,
-    STRFLAG_FORCE_LOAD = 0x8,
-    STRFLAG_PRIORITY_LOAD = 0x10,
-    STRFLAG_LOADSCENE = 0x20,
-    STRFLAG_READFROMHD = 0x40,
-    STRFLAG_CPU_TEXTURE = 0x80,
+    STRFLAG_DONTDELETE = 0x8,
+    STRFLAG_MISSION_REQUIRED = 0x10,
+    STRFLAG_FORCE_LOAD = 0x20,
+    STRFLAG_PRIORITY_LOAD = 0x40,
+    STRFLAG_LOADSCENE = 0x80,
 };
 
 // The PS2 has 15080 model slots and 3610 texture dictionaries (PC: 20000 and 5000): CTxdStore::RemoveRef
@@ -67,7 +67,11 @@ enum
     STRINFO_LOADING_LARGEFILE,
 };
 
-// 0x14 bytes: LoadEverythingBecauseCutsceneDeletedAllOfIt indexes ms_aInfoForModel with that stride, and reads m_flags at 6
+// The PS2's is 0xc bytes (PC: 0x14, LoadEverythingBecauseCutsceneDeletedAllOfIt's stride): AddToList (0x2BFA50) divides
+// by 12. Its status is the low 3 bits of m_flags (Init, 0x2BFA20, clears them alone), and the position on the CD and
+// the size share a word, 20 and 12 bits (GetCdPosnAndSize at 0x2BFAD0, SetCdPosnAndSize at 0x2BFB30)
+#define STRINFO_STATUS_MASK 7  // real name unknown
+#define STRINFO_CDPOSN_BITS 20  // real name unknown
 class CStreamingInfo
 {
     int16 m_nextIndex;
@@ -75,15 +79,13 @@ class CStreamingInfo
     int16 m_nextModelOnCd;
     uint8 m_flags;
     uint8 m_image;
-    uint32 m_cdPosn;
-    uint32 m_cdSize;
-    uint8 m_status;
+    uint32 m_cdPosnAndSize;
     static CStreamingInfo *ms_pArrayBase;
     friend class CStreaming;
 public:
     void Init();
-    int32 GetStatus() { return m_status; }
-    void SetStatus(int32 status) { m_status = status; }
+    int32 GetStatus() { return m_flags & STRINFO_STATUS_MASK; }
+    void SetStatus(int32 status) { m_flags = (m_flags & ~STRINFO_STATUS_MASK) | status; }
     void ClearFlags() { m_flags = 0; }
     uint8 GetFlags() { return m_flags; }
     void ClearFlag(int32 flag) { m_flags &= ~flag; }
@@ -108,7 +110,9 @@ public:
 
 struct CStreamingFile
 {
-    char m_name[40];  // #4452: a streaming file's name, as Android has it
+    // #4452: a streaming file's name. The PS2's entry is 0x24 bytes: m_bRegister at 0x1F, m_lsn at 0x20
+    // (InitImageList, AddImageToList at 0x2BFC10); Android's name is 40 bytes
+    char m_name[31];
     bool m_bRegister;
     int32 m_lsn;
 };

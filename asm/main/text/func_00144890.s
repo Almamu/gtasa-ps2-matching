@@ -75,7 +75,7 @@ glabel func_00144890
     /* 44AFC 0014497C 10006010 */  beqz       $v1, .L001449C0
     /* 44B00 00144980 00000000 */   nop
     /* 44B04 00144984 400060C4 */  lwc1       $f0, 0x40($v1)
-    /* 44B08 00144988 C8CB83C7 */  lwc1       $f3, %gp_rel(D_00667DB8)($gp)
+    /* 44B08 00144988 C8CB83C7 */  lwc1       $f3, %gp_rel(DUMPER_COL_ANGLEMULT__13CMonsterTruck)($gp)
     /* 44B0C 0014498C C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* 44B10 00144990 440060C4 */  lwc1       $f0, 0x44($v1)
     /* 44B14 00144994 C000A1C7 */  lwc1       $f1, 0xC0($sp)
@@ -137,7 +137,7 @@ glabel func_00144890
     /* 44BE8 00144A68 0F006010 */  beqz       $v1, .L00144AA8
     /* 44BEC 00144A6C 00000000 */   nop
     /* 44BF0 00144A70 400060C4 */  lwc1       $f0, 0x40($v1)
-    /* 44BF4 00144A74 4CC683C7 */  lwc1       $f3, %gp_rel(D_0066783C)($gp)
+    /* 44BF4 00144A74 4CC683C7 */  lwc1       $f3, %gp_rel(ANDROM_COL_ANGLE_MULT__6CPlane)($gp)
     /* 44BF8 00144A78 A000A0E7 */  swc1       $f0, 0xA0($sp)
     /* 44BFC 00144A7C 440060C4 */  lwc1       $f0, 0x44($v1)
     /* 44C00 00144A80 A000A1C7 */  lwc1       $f1, 0xA0($sp)

@@ -37,7 +37,7 @@ glabel func_00897A60
     /* A140 00897AC0 000E8427 */  addiu      $a0, $gp, %gp_rel(D_0066BFF0)
     /* A144 00897AC4 2039220C */  jal        func_0088E480
     /* A148 00897AC8 08000524 */   addiu     $a1, $zero, 0x8
-    /* A14C 00897ACC DC4C0B0C */  jal        func_002D3370
+    /* A14C 00897ACC DC4C0B0C */  jal        PopulateFavoriteRadioStationList__6CStatsFv
     /* A150 00897AD0 00000000 */   nop
     /* A154 00897AD4 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
     /* A158 00897AD8 34000524 */  addiu      $a1, $zero, 0x34

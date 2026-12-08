@@ -98,7 +98,7 @@ glabel func_00174260
     /* 74520 001743A0 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 74524 001743A4 24004010 */  beqz       $v0, .L00174438
     /* 74528 001743A8 00000000 */   nop
-    /* 7452C 001743AC 4C0C94C7 */  lwc1       $f20, %gp_rel(D_0066BE3C)($gp)
+    /* 7452C 001743AC 4C0C94C7 */  lwc1       $f20, %gp_rel(WetRoads__8CWeather)($gp)
     /* 74530 001743B0 00008044 */  mtc1       $zero, $f0
     /* 74534 001743B4 00000000 */  nop
     /* 74538 001743B8 36A00046 */  c.le.s     $f20, $f0
@@ -141,7 +141,7 @@ glabel func_00174260
     /* 745C4 00174444 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 745C8 00174448 24004010 */  beqz       $v0, .L001744DC
     /* 745CC 0017444C 00000000 */   nop
-    /* 745D0 00174450 4C0C94C7 */  lwc1       $f20, %gp_rel(D_0066BE3C)($gp)
+    /* 745D0 00174450 4C0C94C7 */  lwc1       $f20, %gp_rel(WetRoads__8CWeather)($gp)
     /* 745D4 00174454 00008044 */  mtc1       $zero, $f0
     /* 745D8 00174458 00000000 */  nop
     /* 745DC 0017445C 36A00046 */  c.le.s     $f20, $f0
@@ -184,7 +184,7 @@ glabel func_00174260
     /* 74668 001744E8 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 7466C 001744EC 17004010 */  beqz       $v0, .L0017454C
     /* 74670 001744F0 00000000 */   nop
-    /* 74674 001744F4 4C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE3C)($gp)
+    /* 74674 001744F4 4C0C81C7 */  lwc1       $f1, %gp_rel(WetRoads__8CWeather)($gp)
     /* 74678 001744F8 E08680C7 */  lwc1       $f0, %gp_rel(D_006638D0)($gp)
     /* 7467C 001744FC 36080046 */  c.le.s     $f1, $f0
     /* 74680 00174500 10000145 */  bc1t       .L00174544

@@ -77,7 +77,7 @@ glabel Add__22CInformGroupEventQueueFP4CPedP9CPedGroupP6CEvent
     /* 2DEE60 003DECE0 00000000 */   nop
     /* 2DEE64 003DECE4 2D206002 */  daddu      $a0, $s3, $zero
   .L003DECE8:
-    /* 2DEE68 003DECE8 487D0F0C */  jal        func_003DF520
+    /* 2DEE68 003DECE8 487D0F0C */  jal        ComputeResponseTaskType__22CEventEditableResponseFP9CPedGroup
     /* 2DEE6C 003DECEC 2D288002 */   daddu     $a1, $s4, $zero
     /* 2DEE70 003DECF0 4C90090C */  jal        FindPlayerPed__Fi
     /* 2DEE74 003DECF4 FFFF0424 */   addiu     $a0, $zero, -0x1

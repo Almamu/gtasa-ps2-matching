@@ -43,7 +43,7 @@ glabel checkModelVersion
     /* 447F80 00547E00 AE03150C */  jal        sceClose
     /* 447F84 00547E04 2D204002 */   daddu     $a0, $s2, $zero
     /* 447F88 00547E08 F7FF2426 */  addiu      $a0, $s1, -0x9
-    /* 447F8C 00547E0C 1629150C */  jal        func_0054A458
+    /* 447F8C 00547E0C 1629150C */  jal        atoi
     /* 447F90 00547E10 2120A403 */   addu      $a0, $sp, $a0
     /* 447F94 00547E14 3101033C */  lui        $v1, (0x1315670 >> 16)
     /* 447F98 00547E18 70566334 */  ori        $v1, $v1, (0x1315670 & 0xFFFF)

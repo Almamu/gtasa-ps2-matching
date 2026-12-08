@@ -100,7 +100,7 @@ glabel func_003E2D60
     /* 2E301C 003E2E9C 00000000 */   nop
     /* 2E3020 003E2EA0 17002216 */  bne        $s1, $v0, .L003E2F00
     /* 2E3024 003E2EA4 00000000 */   nop
-    /* 2E3028 003E2EA8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 2E3028 003E2EA8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 2E302C 003E2EAC 7100023C */  lui        $v0, %hi(D_0070984A)
     /* 2E3030 003E2EB0 4A984224 */  addiu      $v0, $v0, %lo(D_0070984A)
     /* 2E3034 003E2EB4 C0180400 */  sll        $v1, $a0, 3

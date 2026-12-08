@@ -85,11 +85,11 @@ glabel func_008A1510
     /* 13CA8 008A1628 100043A4 */  sh         $v1, 0x10($v0)
     /* 13CAC 008A162C 140083A4 */  sh         $v1, 0x14($a0)
     /* 13CB0 008A1630 140043A4 */  sh         $v1, 0x14($v0)
-    /* 13CB4 008A1634 7480150C */  jal        func_005601D0
+    /* 13CB4 008A1634 7480150C */  jal        Reset__23CAEPedSpeechAudioEntityFv
     /* 13CB8 008A1638 901780A7 */   sh        $zero, 0x1790($gp) /* Failed to symbolize address 0x0066C980 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 13CBC 008A163C 8800113C */  lui        $s1, %hi(D_008803A0)
+    /* 13CBC 008A163C 8800113C */  lui        $s1, %hi(gGlobalSpeechContextNextPlayTime)
     /* 13CC0 008A1640 2D800000 */  daddu      $s0, $zero, $zero
-    /* 13CC4 008A1644 A0033126 */  addiu      $s1, $s1, %lo(D_008803A0)
+    /* 13CC4 008A1644 A0033126 */  addiu      $s1, $s1, %lo(gGlobalSpeechContextNextPlayTime)
   .L008A1648:
     /* 13CC8 008A1648 2409928F */  lw         $s2, 0x924($gp) /* Failed to symbolize address 0x0066BB14 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 13CCC 008A164C B80B0424 */  addiu      $a0, $zero, 0xBB8

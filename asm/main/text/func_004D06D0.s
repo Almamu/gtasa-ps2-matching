@@ -54,7 +54,7 @@ glabel func_004D06D0
     /* 3D08E8 004D0768 2D308002 */  daddu      $a2, $s4, $zero
     /* 3D08EC 004D076C 2D20C002 */  daddu      $a0, $s6, $zero
     /* 3D08F0 004D0770 2D386002 */  daddu      $a3, $s3, $zero
-    /* 3D08F4 004D0774 C840130C */  jal        func_004D0320
+    /* 3D08F4 004D0774 C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D08F8 004D0778 01000824 */   addiu     $t0, $zero, 0x1
     /* 3D08FC 004D077C 00000000 */  nop
   .L004D0780:

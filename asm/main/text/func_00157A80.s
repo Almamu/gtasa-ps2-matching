@@ -198,7 +198,7 @@ glabel func_00157A80
     /* 57E94 00157D14 21186500 */  addu       $v1, $v1, $a1
     /* 57E98 00157D18 705C4224 */  addiu      $v0, $v0, %lo(ms_aRepeatSectors__6CWorld)
     /* 57E9C 00157D1C 80180300 */  sll        $v1, $v1, 2
-    /* 57EA0 00157D20 6C5F050C */  jal        func_00157DB0
+    /* 57EA0 00157D20 6C5F050C */  jal        MakeTyresMuddySectorList__4CPedFR8CPtrList
     /* 57EA4 00157D24 21284300 */   addu      $a1, $v0, $v1
     /* 57EA8 00157D28 0100D626 */  addiu      $s6, $s6, 0x1
     /* 57EAC 00157D2C 00000000 */  nop

@@ -34,7 +34,7 @@ glabel func_0018CDE0
     /* 8CFB4 0018CE34 2D384002 */  daddu      $a3, $s2, $zero
     /* 8CFB8 0018CE38 2D402002 */  daddu      $t0, $s1, $zero
     /* 8CFBC 0018CE3C 2D480002 */  daddu      $t1, $s0, $zero
-    /* 8CFC0 0018CE40 1C31060C */  jal        func_0018C470
+    /* 8CFC0 0018CE40 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 8CFC4 0018CE44 9000AB27 */   addiu     $t3, $sp, 0x90
     /* 8CFC8 0018CE48 9000A393 */  lbu        $v1, 0x90($sp)
     /* 8CFCC 0018CE4C 0A006010 */  beqz       $v1, .L0018CE78

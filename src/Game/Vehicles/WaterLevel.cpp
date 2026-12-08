@@ -915,9 +915,10 @@ bool CWaterLevel::TestQuadToGetWaterLevel(CWaterQuad *pQuad, float x, float y, f
                                     m_aVertices[pQuad->Index1].m_P.GetSmallWaves()) * AlongX +
                                    (m_aVertices[pQuad->Index3].m_P.GetSmallWaves() -
                                     m_aVertices[pQuad->Index1].m_P.GetSmallWaves()) * AlongY;
-                    if (*pWaterZ - WATER_LIMITED_DEPTH > z && pQuad->bLimitedDepth)
+                    // z first in both on the PS2 (c.lt.s/c.le.s's operands, 0x181120)
+                    if (z < *pWaterZ - WATER_LIMITED_DEPTH && pQuad->bLimitedDepth)
                         return false;
-                    if (*pWaterZ + WATER_MAX_HEIGHT_ABOVE < z)
+                    if (z > *pWaterZ + WATER_MAX_HEIGHT_ABOVE)
                         return false;
                 }
             }
@@ -940,9 +941,10 @@ bool CWaterLevel::TestQuadToGetWaterLevel(CWaterQuad *pQuad, float x, float y, f
                                     m_aVertices[pQuad->Index4].m_P.GetSmallWaves()) * (1.0f - AlongX) +
                                    (m_aVertices[pQuad->Index2].m_P.GetSmallWaves() -
                                     m_aVertices[pQuad->Index4].m_P.GetSmallWaves()) * (1.0f - AlongY);
-                    if (*pWaterZ - WATER_LIMITED_DEPTH > z && pQuad->bLimitedDepth)
+                    // z first in both on the PS2 (c.lt.s/c.le.s's operands, 0x181120)
+                    if (z < *pWaterZ - WATER_LIMITED_DEPTH && pQuad->bLimitedDepth)
                         return false;
-                    if (*pWaterZ + WATER_MAX_HEIGHT_ABOVE < z)
+                    if (z > *pWaterZ + WATER_MAX_HEIGHT_ABOVE)
                         return false;
                 }
             }

@@ -76,7 +76,7 @@ glabel func_0029EE40
     /* 19F0B4 0029EF34 D7000524 */   addiu     $a1, $zero, 0xD7
   .L0029EF38:
     /* 19F0B8 0029EF38 2D206002 */  daddu      $a0, $s3, $zero
-    /* 19F0BC 0029EF3C 186F0A0C */  jal        func_0029BC60
+    /* 19F0BC 0029EF3C 186F0A0C */  jal        GetNextFreeFire__12CFireManagerFUc
     /* 19F0C0 0029EF40 01000524 */   addiu     $a1, $zero, 0x1
     /* 19F0C4 0029EF44 2DA04000 */  daddu      $s4, $v0, $zero
     /* 19F0C8 0029EF48 03008016 */  bnez       $s4, .L0029EF58

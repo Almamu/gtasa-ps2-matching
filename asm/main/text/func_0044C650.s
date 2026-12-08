@@ -45,7 +45,7 @@ glabel func_0044C650
     /* 34C84C 0044C6CC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34C850 0044C6D0 2D202002 */  daddu      $a0, $s1, $zero
     /* 34C854 0044C6D4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34C858 0044C6D8 1832110C */  jal        func_0044C860
+    /* 34C858 0044C6D8 1832110C */  jal        CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
     /* 34C85C 0044C6DC 900762AC */   sw        $v0, 0x790($v1)
     /* 34C860 0044C6E0 2D904000 */  daddu      $s2, $v0, $zero
     /* 34C864 0044C6E4 2D202002 */  daddu      $a0, $s1, $zero
@@ -58,21 +58,21 @@ glabel func_0044C650
   .L0044C700:
     /* 34C880 0044C700 2D202002 */  daddu      $a0, $s1, $zero
     /* 34C884 0044C704 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34C888 0044C708 1832110C */  jal        func_0044C860
+    /* 34C888 0044C708 1832110C */  jal        CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
     /* 34C88C 0044C70C 16050524 */   addiu     $a1, $zero, 0x516
     /* 34C890 0044C710 0D000010 */  b          .L0044C748
     /* 34C894 0044C714 2D904000 */   daddu     $s2, $v0, $zero
   .L0044C718:
     /* 34C898 0044C718 2D202002 */  daddu      $a0, $s1, $zero
     /* 34C89C 0044C71C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34C8A0 0044C720 1832110C */  jal        func_0044C860
+    /* 34C8A0 0044C720 1832110C */  jal        CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
     /* 34C8A4 0044C724 16050524 */   addiu     $a1, $zero, 0x516
     /* 34C8A8 0044C728 07000010 */  b          .L0044C748
     /* 34C8AC 0044C72C 2D904000 */   daddu     $s2, $v0, $zero
   .L0044C730:
     /* 34C8B0 0044C730 2D202002 */  daddu      $a0, $s1, $zero
     /* 34C8B4 0044C734 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34C8B8 0044C738 1832110C */  jal        func_0044C860
+    /* 34C8B8 0044C738 1832110C */  jal        CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
     /* 34C8BC 0044C73C 16050524 */   addiu     $a1, $zero, 0x516
     /* 34C8C0 0044C740 2D904000 */  daddu      $s2, $v0, $zero
     /* 34C8C4 0044C744 00000000 */  nop

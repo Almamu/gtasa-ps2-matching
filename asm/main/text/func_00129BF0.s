@@ -35,7 +35,7 @@ glabel func_00129BF0
   .L00129C48:
     /* 29DC8 00129C48 7000043C */  lui        $a0, %hi(TheCamera)
     /* 29DCC 00129C4C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 29DD0 00129C50 7099080C */  jal        func_002265C0
+    /* 29DD0 00129C50 7099080C */  jal        IsExtraEntityToIgnore__7CCameraFP7CEntity
     /* 29DD4 00129C54 2D288002 */   daddu     $a1, $s4, $zero
     /* 29DD8 00129C58 03004010 */  beqz       $v0, .L00129C68
     /* 29DDC 00129C5C 00000000 */   nop

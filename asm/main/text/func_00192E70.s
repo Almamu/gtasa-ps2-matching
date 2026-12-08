@@ -23,7 +23,7 @@ glabel StopNonPartialAnims__4CPedFv
     /* 93014 00192E94 FEFF6230 */   andi      $v0, $v1, 0xFFFE
     /* 93018 00192E98 2A0082A4 */  sh         $v0, 0x2A($a0)
   .L00192E9C:
-    /* 9301C 00192E9C 7409040C */  jal        func_001025D0
+    /* 9301C 00192E9C 7409040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociation
     /* 93020 00192EA0 00000000 */   nop
     /* 93024 00192EA4 2D204000 */  daddu      $a0, $v0, $zero
   .L00192EA8:

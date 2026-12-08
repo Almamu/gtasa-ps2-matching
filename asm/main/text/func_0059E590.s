@@ -80,7 +80,7 @@ glabel func_0059E590
     /* 49E80C 0059E68C 2D804000 */   daddu     $s0, $v0, $zero
     /* 49E810 0059E690 2D282002 */  daddu      $a1, $s1, $zero
     /* 49E814 0059E694 2D204000 */  daddu      $a0, $v0, $zero
-    /* 49E818 0059E698 04240F0C */  jal        func_003C9010
+    /* 49E818 0059E698 04240F0C */  jal        __ct__13CMonsterTruckFiUc
     /* 49E81C 0059E69C 01000624 */   addiu     $a2, $zero, 0x1
     /* 49E820 0059E6A0 2D804000 */  daddu      $s0, $v0, $zero
   .L0059E6A4:
@@ -166,7 +166,7 @@ glabel func_0059E590
     /* 49E934 0059E7B4 2D804000 */   daddu     $s0, $v0, $zero
     /* 49E938 0059E7B8 2D282002 */  daddu      $a1, $s1, $zero
     /* 49E93C 0059E7BC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 49E940 0059E7C0 9C630F0C */  jal        func_003D8E70
+    /* 49E940 0059E7C0 9C630F0C */  jal        __ct__8CTrailerFiUc
     /* 49E944 0059E7C4 01000624 */   addiu     $a2, $zero, 0x1
     /* 49E948 0059E7C8 2D804000 */  daddu      $s0, $v0, $zero
   .L0059E7CC:
@@ -193,7 +193,7 @@ glabel func_0059E590
     /* 49E990 0059E810 01000624 */  addiu      $a2, $zero, 0x1
     /* 49E994 0059E814 2D282002 */  daddu      $a1, $s1, $zero
     /* 49E998 0059E818 2D204000 */  daddu      $a0, $v0, $zero
-    /* 49E99C 0059E81C FC04050C */  jal        func_001413F0
+    /* 49E99C 0059E81C FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 49E9A0 0059E820 2D38C000 */   daddu     $a3, $a2, $zero
     /* 49E9A4 0059E824 2D804000 */  daddu      $s0, $v0, $zero
   .L0059E828:

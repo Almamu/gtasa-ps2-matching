@@ -3752,14 +3752,14 @@ CInterestingEvents::CInterestingEvents()
     m_EventDurations[EGunshotFired] = 5000;
     m_EventDurations[EHelicopterOverhead] = 8000;
     m_EventDurations[ECarJacking] = 6000;
+    m_EventDurations[ERoadRage] = 6000;  // the PS2 sets these in the priorities' order (the stores' order)
     m_EventDurations[EFistFight] = 5000;
-    m_EventDurations[ERoadRage] = 6000;
     m_EventDurations[ECarCrash] = 6000;
     m_EventDurations[EPedKnockedOffBike] = 6000;
     m_EventDurations[EPedRunOver] = 6000;
     m_EventDurations[EMadDriver] = 6000;
-    m_EventDurations[EPanickedPed] = 5000;
     m_EventDurations[EEmergencyServicesArrived] = 8000;
+    m_EventDurations[EPanickedPed] = 5000;
     m_EventDurations[EPedRevived] = 6000;
     m_EventDurations[EPlaneFlyby] = 6000;
     m_EventDurations[ESexyPed] = 3000;

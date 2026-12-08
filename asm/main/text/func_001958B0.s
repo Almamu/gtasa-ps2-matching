@@ -329,7 +329,7 @@ glabel func_001958B0
     /* 95EE0 00195D60 2D384000 */  daddu      $a3, $v0, $zero
     /* 95EE4 00195D64 2D40A002 */  daddu      $t0, $s5, $zero
     /* 95EE8 00195D68 B001A927 */  addiu      $t1, $sp, 0x1B0
-    /* 95EEC 00195D6C 788E040C */  jal        func_001239E0
+    /* 95EEC 00195D6C 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 95EF0 00195D70 8802AA27 */   addiu     $t2, $sp, 0x288
     /* 95EF4 00195D74 2D804000 */  daddu      $s0, $v0, $zero
     /* 95EF8 00195D78 1400828E */  lw         $v0, 0x14($s4)
@@ -1071,7 +1071,7 @@ glabel func_001958B0
     /* 969E4 00196864 2D40A002 */  daddu      $t0, $s5, $zero
     /* 969E8 00196868 2D480000 */  daddu      $t1, $zero, $zero
     /* 969EC 0019686C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 969F0 00196870 788E040C */  jal        func_001239E0
+    /* 969F0 00196870 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 969F4 00196874 2D580000 */   daddu     $t3, $zero, $zero
     /* 969F8 00196878 3F000010 */  b          .L00196978
     /* 969FC 0019687C 2D804000 */   daddu     $s0, $v0, $zero
@@ -1280,7 +1280,7 @@ glabel func_001958B0
     /* 96CEC 00196B6C 2120A402 */  addu       $a0, $s5, $a0
     /* 96CF0 00196B70 21104300 */  addu       $v0, $v0, $v1
     /* 96CF4 00196B74 00110200 */  sll        $v0, $v0, 4
-    /* 96CF8 00196B78 14B1040C */  jal        func_0012C450
+    /* 96CF8 00196B78 14B1040C */  jal        __as__9CColPointFRC9CColPoint
     /* 96CFC 00196B7C 2128A202 */   addu      $a1, $s5, $v0
     /* 96D00 00196B80 01005226 */  addiu      $s2, $s2, 0x1
     /* 96D04 00196B84 00000000 */  nop
@@ -1585,7 +1585,7 @@ glabel func_001958B0
     /* 97164 00196FE4 00000000 */  nop
   .L00196FE8:
     /* 97168 00196FE8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 9716C 00196FEC 643F090C */  jal        func_0024FD90
+    /* 9716C 00196FEC 643F090C */  jal        AddCollisionRecord__9CPhysicalFP7CEntity
     /* 97170 00196FF0 2D286002 */   daddu     $a1, $s3, $zero
     /* 97174 00196FF4 36006392 */  lbu        $v1, 0x36($s3)
     /* 97178 00196FF8 01000224 */  addiu      $v0, $zero, 0x1
@@ -1593,7 +1593,7 @@ glabel func_001958B0
     /* 97180 00197000 05006210 */  beq        $v1, $v0, .L00197018
     /* 97184 00197004 00000000 */   nop
     /* 97188 00197008 2D206002 */  daddu      $a0, $s3, $zero
-    /* 9718C 0019700C 643F090C */  jal        func_0024FD90
+    /* 9718C 0019700C 643F090C */  jal        AddCollisionRecord__9CPhysicalFP7CEntity
     /* 97190 00197010 2D288002 */   daddu     $a1, $s4, $zero
     /* 97194 00197014 00000000 */  nop
   .L00197018:

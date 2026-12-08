@@ -12,17 +12,17 @@ nonmatching func_00658430, 0x244
 glabel func_00658430
     /* 5585B0 00658430 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 5585B4 00658434 6900043C */  lui        $a0, %hi(m_aSpecialColModel__8CVehicle)
-    /* 5585B8 00658438 1300053C */  lui        $a1, %hi(func_0012BE60)
+    /* 5585B8 00658438 1300053C */  lui        $a1, %hi(__ct__9CColModelFv)
     /* 5585BC 0065843C 1300063C */  lui        $a2, %hi(__dt__9CColModelFv)
     /* 5585C0 00658440 0000BFFF */  sd         $ra, 0x0($sp)
     /* 5585C4 00658444 20738424 */  addiu      $a0, $a0, %lo(m_aSpecialColModel__8CVehicle)
-    /* 5585C8 00658448 60BEA524 */  addiu      $a1, $a1, %lo(func_0012BE60)
+    /* 5585C8 00658448 60BEA524 */  addiu      $a1, $a1, %lo(__ct__9CColModelFv)
     /* 5585CC 0065844C C0BEC624 */  addiu      $a2, $a2, %lo(__dt__9CColModelFv)
     /* 5585D0 00658450 30000724 */  addiu      $a3, $zero, 0x30
     /* 5585D4 00658454 1859150C */  jal        __construct_array
     /* 5585D8 00658458 04000824 */   addiu     $t0, $zero, 0x4
     /* 5585DC 0065845C 6900043C */  lui        $a0, %hi(D_00697490)
-    /* 5585E0 00658460 98AF040C */  jal        func_0012BE60
+    /* 5585E0 00658460 98AF040C */  jal        __ct__9CColModelFv
     /* 5585E4 00658464 90748424 */   addiu     $a0, $a0, %lo(D_00697490)
     /* 5585E8 00658468 6900043C */  lui        $a0, %hi(D_006974C0)
     /* 5585EC 0065846C 00AD040C */  jal        func_0012B400

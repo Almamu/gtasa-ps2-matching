@@ -114,7 +114,7 @@ glabel SetPanelDamage__11CAutomobileF7ePanelsb
     /* 482E4 00148164 00000000 */   nop
     /* 482E8 00148168 00608044 */  mtc1       $zero, $f12
     /* 482EC 0014816C 3401A426 */  addiu      $a0, $s5, 0x134
-    /* 482F0 00148170 28B5150C */  jal        func_0056D4A0
+    /* 482F0 00148170 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 482F4 00148174 5B000524 */   addiu     $a1, $zero, 0x5B
   .L00148178:
     /* 482F8 00148178 0000058E */  lw         $a1, 0x0($s0)

@@ -126,7 +126,7 @@ glabel func_002AEC50
     /* 1AEF78 002AEDF8 2D40E000 */  daddu      $t0, $a3, $zero
     /* 1AEF7C 002AEDFC 2D48E000 */  daddu      $t1, $a3, $zero
     /* 1AEF80 002AEE00 2D50E000 */  daddu      $t2, $a3, $zero
-    /* 1AEF84 002AEE04 1C31060C */  jal        func_0018C470
+    /* 1AEF84 002AEE04 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 1AEF88 002AEE08 4000AB27 */   addiu     $t3, $sp, 0x40
     /* 1AEF8C 002AEE0C 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 1AEF90 002AEE10 4000A427 */  addiu      $a0, $sp, 0x40

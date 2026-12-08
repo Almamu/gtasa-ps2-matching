@@ -219,7 +219,7 @@ CTaskComplexFacial::~CTaskComplexFacial()
 bool CTaskComplexFacial::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);  // the PS2 passes iPriority on
     return false;
 }
 
@@ -572,9 +572,9 @@ bool CTaskSimpleHoldEntity::ProcessPed(CPed *pPed)
                 CVector vecTargetPos = m_pHoldEntity->GetMatrix() * *pTaskPickUp->GetTargetOffset();
                 vecTargetPos -= pPed->GetPosition();
                 float fDotProd = DotProduct(vecTargetPos, pPed->GetMatrix().GetRight());
-                pPed->m_extractedVelocity.x += fDotProd / CTimer::GetTimeStep() * DEFAULT_PICKUP_SLIDE_SPEED;
+                pPed->m_extractedVelocity.x += DEFAULT_PICKUP_SLIDE_SPEED * fDotProd / CTimer::GetTimeStep();  // the PS2 divides last
                 fDotProd = DotProduct(vecTargetPos, pPed->GetMatrix().GetForward());
-                pPed->m_extractedVelocity.y += fDotProd / CTimer::GetTimeStep() * DEFAULT_PICKUP_SLIDE_SPEED;
+                pPed->m_extractedVelocity.y += DEFAULT_PICKUP_SLIDE_SPEED * fDotProd / CTimer::GetTimeStep();
 
                 vecTargetPos = m_pHoldEntity->GetPosition() - pPed->GetPosition();
                 pPed->SetDesiredHeading(CMaths::ATan2(-vecTargetPos.x, vecTargetPos.y));

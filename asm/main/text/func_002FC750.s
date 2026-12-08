@@ -521,7 +521,7 @@ glabel func_002FC750
     /* 1FD030 002FCEB0 00000000 */   nop
     /* 1FD034 002FCEB4 00608044 */  mtc1       $zero, $f12
     /* 1FD038 002FCEB8 34012426 */  addiu      $a0, $s1, 0x134
-    /* 1FD03C 002FCEBC 28B5150C */  jal        func_0056D4A0
+    /* 1FD03C 002FCEBC 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 1FD040 002FCEC0 5E000524 */   addiu     $a1, $zero, 0x5E
     /* 1FD044 002FCEC4 880820C6 */  lwc1       $f0, 0x888($s1)
     /* 1FD048 002FCEC8 B40920E6 */  swc1       $f0, 0x9B4($s1)

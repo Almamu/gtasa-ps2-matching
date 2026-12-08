@@ -16,7 +16,7 @@ glabel func_0059DFB0
     /* 49E13C 0059DFBC 0300023C */  lui        $v0, (0x3D090 >> 16)
     /* 49E140 0059DFC0 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 49E144 0059DFC4 B4976324 */  addiu      $v1, $v1, %lo(D_007097B4)
-    /* 49E148 0059DFC8 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 49E148 0059DFC8 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 49E14C 0059DFCC 90D04234 */  ori        $v0, $v0, (0x3D090 & 0xFFFF)
     /* 49E150 0059DFD0 7100013C */  lui        $at, %hi(D_0070984C)
     /* 49E154 0059DFD4 C0200500 */  sll        $a0, $a1, 3

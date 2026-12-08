@@ -758,7 +758,7 @@ glabel func_004E72F0
     /* 3E7F68 004E7DE8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E7F6C 004E7DEC E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 3E7F70 004E7DF0 78000624 */  addiu      $a2, $zero, 0x78
-    /* 3E7F74 004E7DF4 0C1E090C */  jal        func_00247830
+    /* 3E7F74 004E7DF4 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 3E7F78 004E7DF8 2D380000 */   daddu     $a3, $zero, $zero
   .L004E7DFC:
     /* 3E7F7C 004E7DFC 0C00828E */  lw         $v0, 0xC($s4)
@@ -859,7 +859,7 @@ glabel func_004E72F0
     /* 3E80CC 004E7F4C 00608044 */  mtc1       $zero, $f12
     /* 3E80D0 004E7F50 6C000524 */  addiu      $a1, $zero, 0x6C
     /* 3E80D4 004E7F54 CC05428C */  lw         $v0, 0x5CC($v0)
-    /* 3E80D8 004E7F58 28B5150C */  jal        func_0056D4A0
+    /* 3E80D8 004E7F58 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 3E80DC 004E7F5C 34014424 */   addiu     $a0, $v0, 0x134
     /* 3E80E0 004E7F60 2D008292 */  lbu        $v0, 0x2D($s4)
     /* 3E80E4 004E7F64 BC170200 */  dsll32     $v0, $v0, 30
@@ -991,7 +991,7 @@ glabel func_004E72F0
     /* 3E82C0 004E8140 FE170200 */  dsrl32     $v0, $v0, 31
     /* 3E82C4 004E8144 03004014 */  bnez       $v0, .L004E8154
     /* 3E82C8 004E8148 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3E82CC 004E814C 3894090C */  jal        func_002650E0
+    /* 3E82CC 004E814C 3894090C */  jal        AddHealth__11CPlayerInfoFi
     /* 3E82D0 004E8150 02000524 */   addiu     $a1, $zero, 0x2
   .L004E8154:
     /* 3E82D4 004E8154 C8000224 */  addiu      $v0, $zero, 0xC8

@@ -849,7 +849,7 @@ void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDo
 
     RwV3d offset;
     RwMatrix *pMatrix;
-    RwMatrix *pAimMat = NULL;
+    RwMatrix aimMat;
 
     if (pEntity)
     {
@@ -859,10 +859,9 @@ void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDo
     }
     else
     {
-        pAimMat = g_fxMan.FxRwMatrixCreate();
-        CreateMatFromVec(pAimMat, &pos, &dir);
+        CreateMatFromVec(&aimMat, &pos, &dir);
         offset.x = offset.y = offset.z = 0.0f;
-        pMatrix = pAimMat;
+        pMatrix = &aimMat;
     }
 
     FxSystem_c *fxSysPtr;
@@ -894,11 +893,6 @@ void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDo
             fxSysPtr->PlayAndKill();
         }
     }
-
-    if (pAimMat)
-    {
-        g_fxMan.FxRwMatrixDestroy(pAimMat);
-    }
 }
 
 void Fx_c::TriggerTankFire(CVector &pos, CVector &dir)
@@ -909,7 +903,8 @@ void Fx_c::TriggerTankFire(CVector &pos, CVector &dir)
         return;
     }
 
-    RwMatrix *pAimMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix aimMat;
+    RwMatrix *pAimMat = &aimMat;
     CreateMatFromVec(pAimMat, &pos, &dir);
 
     RwV3d offset = {0.0f, 0.0f, 0.0f};
@@ -921,7 +916,6 @@ void Fx_c::TriggerTankFire(CVector &pos, CVector &dir)
         fxSysPtr->PlayAndKill();
     }
 
-    g_fxMan.FxRwMatrixDestroy(pAimMat);
 }
 
 void Fx_c::TriggerWaterSplash(CVector &pos)

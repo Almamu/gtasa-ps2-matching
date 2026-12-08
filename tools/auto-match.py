@@ -396,8 +396,14 @@ def main() -> None:
                 aliases[name] = addr
                 skip("identical code another function places (an alias of it)", src, name, by_addr[addr])
                 continue
-            clash = [f"{n}=0x{a:08X} vs " + (f"0x{names.get(n, game.known.get(n)):08X}"
-                                              if names.get(n, game.known.get(n, a)) != a else f"{by_addr[a]}")
+            # an alias comes from code that matched with its relocated fields masked (the destructors of two
+            # classes differ only in their vtables'): a call from matched code says where the name really is
+            for n, a in refs.items():
+                if aliases.get(n, a) != a and names.get(n, a) == a and game.known.get(n, a) == a:
+                    del aliases[n]
+            clash = [f"{n}=0x{a:08X} vs " + (f"0x{names.get(n, game.known.get(n, aliases.get(n))):08X}"
+                                              if names.get(n, game.known.get(n, aliases.get(n, a))) != a
+                                              else f"{by_addr.get(a)}")
                      for n, a in proposed.items()
                      if not folded(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
                                               aliases.get(n, a) != a or

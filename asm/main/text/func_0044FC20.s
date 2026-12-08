@@ -176,7 +176,7 @@ glabel func_0044FC20
     /* 35000C 0044FE8C 2D206002 */   daddu     $a0, $s3, $zero
     /* 350010 0044FE90 9C98060C */  jal        func_001A6270
     /* 350014 0044FE94 2D280000 */   daddu     $a1, $zero, $zero
-    /* 350018 0044FE98 7088060C */  jal        func_001A21C0
+    /* 350018 0044FE98 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* 35001C 0044FE9C 2D206002 */   daddu     $a0, $s3, $zero
     /* 350020 0044FEA0 5A000010 */  b          .L0045000C
     /* 350024 0044FEA4 00000000 */   nop
@@ -269,7 +269,7 @@ glabel func_0044FC20
     /* 350164 0044FFE4 2D280000 */   daddu     $a1, $zero, $zero
     /* 350168 0044FFE8 2D206002 */  daddu      $a0, $s3, $zero
   .L0044FFEC:
-    /* 35016C 0044FFEC 7088060C */  jal        func_001A21C0
+    /* 35016C 0044FFEC 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* 350170 0044FFF0 00000000 */   nop
     /* 350174 0044FFF4 05000010 */  b          .L0045000C
     /* 350178 0044FFF8 00000000 */   nop

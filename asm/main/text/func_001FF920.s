@@ -26,7 +26,7 @@ glabel func_001FF920
     /* FFAD4 001FF954 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* FFAD8 001FF958 7000043C */  lui        $a0, %hi(TheCamera)
     /* FFADC 001FF95C 00608244 */  mtc1       $v0, $f12
-    /* FFAE0 001FF960 486A080C */  jal        func_0021A920
+    /* FFAE0 001FF960 486A080C */  jal        Fade__7CCameraFfs
     /* FFAE4 001FF964 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* FFAE8 001FF968 D823090C */  jal        GetPad__4CPadFi
     /* FFAEC 001FF96C 2D200000 */   daddu     $a0, $zero, $zero

@@ -87,7 +87,7 @@ glabel func_00319DC0
     /* 21A04C 00319ECC E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 21A050 00319ED0 2D200002 */  daddu      $a0, $s0, $zero
   .L00319ED4:
-    /* 21A054 00319ED4 582A050C */  jal        func_0014A960
+    /* 21A054 00319ED4 582A050C */  jal        ProcessControl__11CAutomobileFv
     /* 21A058 00319ED8 00000000 */   nop
     /* 21A05C 00319EDC 080A028E */  lw         $v0, 0xA08($s0)
     /* 21A060 00319EE0 04004010 */  beqz       $v0, .L00319EF4

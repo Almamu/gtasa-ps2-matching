@@ -16,8 +16,8 @@ glabel func_00893FA0
     /* 662C 00893FAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 6630 00893FB0 0000B07F */  sq         $s0, 0x0($sp)
     /* 6634 00893FB4 2D880000 */  daddu      $s1, $zero, $zero
-    /* 6638 00893FB8 7C00103C */  lui        $s0, %hi(D_007C3D70)
-    /* 663C 00893FBC 703D1026 */  addiu      $s0, $s0, %lo(D_007C3D70)
+    /* 6638 00893FB8 7C00103C */  lui        $s0, %hi(ms_aInfoForModel__10CStreaming)
+    /* 663C 00893FBC 703D1026 */  addiu      $s0, $s0, %lo(ms_aInfoForModel__10CStreaming)
   .L00893FC0:
     /* 6640 00893FC0 88FE0A0C */  jal        func_002BFA20
     /* 6644 00893FC4 2D200002 */   daddu     $a0, $s0, $zero
@@ -27,9 +27,9 @@ glabel func_00893FA0
     /* 6654 00893FD4 FAFF4014 */  bnez       $v0, .L00893FC0
     /* 6658 00893FD8 00000000 */   nop
     /* 665C 00893FDC 8000023C */  lui        $v0, %hi(D_007FE708)
-    /* 6660 00893FE0 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 6660 00893FE0 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 6664 00893FE4 08E74224 */  addiu      $v0, $v0, %lo(D_007FE708)
-    /* 6668 00893FE8 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 6668 00893FE8 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 666C 00893FEC 080D82AF */  sw         $v0, 0xD08($gp) /* Failed to symbolize address 0x0066BEF8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6670 00893FF0 8000063C */  lui        $a2, %hi(ms_channel__10CStreaming)
     /* 6674 00893FF4 8000023C */  lui        $v0, %hi(D_007FE714)
@@ -213,10 +213,10 @@ glabel func_00893FA0
     /* 6938 008942B8 EDFF6014 */  bnez       $v1, .L00894270
     /* 693C 008942BC 2000C624 */   addiu     $a2, $a2, 0x20
     /* 6940 008942C0 7B00123C */  lui        $s2, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 6944 008942C4 7C00113C */  lui        $s1, %hi(D_007C3D70)
+    /* 6944 008942C4 7C00113C */  lui        $s1, %hi(ms_aInfoForModel__10CStreaming)
     /* 6948 008942C8 2D800000 */  daddu      $s0, $zero, $zero
     /* 694C 008942CC 80885226 */  addiu      $s2, $s2, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 6950 008942D0 703D3126 */  addiu      $s1, $s1, %lo(D_007C3D70)
+    /* 6950 008942D0 703D3126 */  addiu      $s1, $s1, %lo(ms_aInfoForModel__10CStreaming)
     /* 6954 008942D4 00000000 */  nop
   .L008942D8:
     /* 6958 008942D8 0000448E */  lw         $a0, 0x0($s2)
@@ -340,7 +340,7 @@ glabel func_00893FA0
     /* 6B0C 0089448C 10000424 */   addiu     $a0, $zero, 0x10
     /* 6B10 00894490 03004010 */  beqz       $v0, .L008944A0
     /* 6B14 00894494 2D204000 */   daddu     $a0, $v0, $zero
-    /* 6B18 00894498 AC120C0C */  jal        func_00304AB0
+    /* 6B18 00894498 AC120C0C */  jal        __ct__10CDirectoryFi
     /* 6B1C 0089449C 86010524 */   addiu     $a1, $zero, 0x186
   .L008944A0:
     /* 6B20 008944A0 680D82AF */  sw         $v0, 0xD68($gp) /* Failed to symbolize address 0x0066BF58 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -397,9 +397,9 @@ glabel func_00893FA0
     /* 6BE4 00894564 500D83AF */   sw        $v1, 0xD50($gp) /* Failed to symbolize address 0x0066BF40 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L00894568:
     /* 6BE8 00894568 640F888F */  lw         $t0, 0xF64($gp) /* Failed to symbolize address 0x0066C154 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 6BEC 0089456C 7C00063C */  lui        $a2, %hi(D_007C3D70)
+    /* 6BEC 0089456C 7C00063C */  lui        $a2, %hi(ms_aInfoForModel__10CStreaming)
     /* 6BF0 00894570 2D380000 */  daddu      $a3, $zero, $zero
-    /* 6BF4 00894574 703DC624 */  addiu      $a2, $a2, %lo(D_007C3D70)
+    /* 6BF4 00894574 703DC624 */  addiu      $a2, $a2, %lo(ms_aInfoForModel__10CStreaming)
     /* 6BF8 00894578 9FFF0010 */  b          .L008943F8
     /* 6BFC 0089457C 04000525 */   addiu     $a1, $t0, 0x4
   .L00894580:

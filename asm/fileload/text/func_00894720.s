@@ -246,14 +246,14 @@ glabel func_00894720
     /* 7100 00894A80 35002012 */  beqz       $s1, .L00894B58
     /* 7104 00894A84 00000000 */   nop
     /* 7108 00894A88 D400A48F */  lw         $a0, 0xD4($sp)
-    /* 710C 00894A8C 7C00023C */  lui        $v0, %hi(D_007C3D70)
-    /* 7110 00894A90 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 710C 00894A8C 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
+    /* 7110 00894A90 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 7114 00894A94 DC00A527 */  addiu      $a1, $sp, 0xDC
     /* 7118 00894A98 D800A627 */  addiu      $a2, $sp, 0xD8
     /* 711C 00894A9C 40180400 */  sll        $v1, $a0, 1
     /* 7120 00894AA0 21186400 */  addu       $v1, $v1, $a0
     /* 7124 00894AA4 80180300 */  sll        $v1, $v1, 2
-    /* 7128 00894AA8 B4FE0A0C */  jal        func_002BFAD0
+    /* 7128 00894AA8 B4FE0A0C */  jal        GetCdPosnAndSize__14CStreamingInfoFRUiRUi
     /* 712C 00894AAC 21204300 */   addu      $a0, $v0, $v1
     /* 7130 00894AB0 03004010 */  beqz       $v0, .L00894AC0
     /* 7134 00894AB4 00000000 */   nop
@@ -261,8 +261,8 @@ glabel func_00894720
     /* 713C 00894ABC FFFF1224 */   addiu     $s2, $zero, -0x1
   .L00894AC0:
     /* 7140 00894AC0 D400A48F */  lw         $a0, 0xD4($sp)
-    /* 7144 00894AC4 7C00023C */  lui        $v0, %hi(D_007C3D70)
-    /* 7148 00894AC8 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 7144 00894AC4 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
+    /* 7148 00894AC8 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 714C 00894ACC 40180400 */  sll        $v1, $a0, 1
     /* 7150 00894AD0 21186400 */  addu       $v1, $v1, $a0
     /* 7154 00894AD4 80180300 */  sll        $v1, $v1, 2
@@ -276,14 +276,14 @@ glabel func_00894720
     /* 7174 00894AF4 00000000 */  nop
   .L00894AF8:
     /* 7178 00894AF8 D400A48F */  lw         $a0, 0xD4($sp)
-    /* 717C 00894AFC 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 717C 00894AFC 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 7180 00894B00 0000A696 */  lhu        $a2, 0x0($s5)
     /* 7184 00894B04 A000A58F */  lw         $a1, 0xA0($sp)
-    /* 7188 00894B08 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 7188 00894B08 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 718C 00894B0C 40180400 */  sll        $v1, $a0, 1
     /* 7190 00894B10 21186400 */  addu       $v1, $v1, $a0
     /* 7194 00894B14 80180300 */  sll        $v1, $v1, 2
-    /* 7198 00894B18 CCFE0A0C */  jal        func_002BFB30
+    /* 7198 00894B18 CCFE0A0C */  jal        SetCdPosnAndSize__14CStreamingInfoFUiUi
     /* 719C 00894B1C 21204300 */   addu      $a0, $v0, $v1
     /* 71A0 00894B20 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 71A4 00894B24 0A004212 */  beq        $s2, $v0, .L00894B50
@@ -291,9 +291,9 @@ glabel func_00894720
     /* 71AC 00894B2C D400A48F */  lw         $a0, 0xD4($sp)
     /* 71B0 00894B30 40101200 */  sll        $v0, $s2, 1
     /* 71B4 00894B34 21185200 */  addu       $v1, $v0, $s2
-    /* 71B8 00894B38 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 71B8 00894B38 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 71BC 00894B3C 80180300 */  sll        $v1, $v1, 2
-    /* 71C0 00894B40 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 71C0 00894B40 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 71C4 00894B44 21104300 */  addu       $v0, $v0, $v1
     /* 71C8 00894B48 040044A4 */  sh         $a0, 0x4($v0)
     /* 71CC 00894B4C 00000000 */  nop

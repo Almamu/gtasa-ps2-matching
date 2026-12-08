@@ -29,9 +29,9 @@ glabel func_004DF650
     /* 3DF810 004DF690 B20423A2 */   sb        $v1, 0x4B2($s1)
   .L004DF694:
     /* 3DF814 004DF694 B404248E */  lw         $a0, 0x4B4($s1)
-    /* 3DF818 004DF698 6500013C */  lui        $at, %hi(D_00651488)
+    /* 3DF818 004DF698 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
     /* 3DF81C 004DF69C 3D004292 */  lbu        $v0, 0x3D($s2)
-    /* 3DF820 004DF6A0 8814238C */  lw         $v1, %lo(D_00651488)($at)
+    /* 3DF820 004DF6A0 8814238C */  lw         $v1, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 3DF824 004DF6A4 7402848C */  lw         $a0, 0x274($a0)
     /* 3DF828 004DF6A8 BC170200 */  dsll32     $v0, $v0, 30
     /* 3DF82C 004DF6AC FE170200 */  dsrl32     $v0, $v0, 31

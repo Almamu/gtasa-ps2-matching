@@ -19,7 +19,7 @@ dlabel __vt__4CBmx
     /* 55D8F4 0065D774 F0E72200 */ .word func_0022E7F0
     /* 55D8F8 0065D778 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D8FC 0065D77C 70BB2400 */ .word func_0024BB70
-    /* 55D900 0065D780 50B03D00 */ .word func_003DB050
+    /* 55D900 0065D780 50B03D00 */ .word ProcessControl__4CBmxFv
     /* 55D904 0065D784 40E52400 */ .word func_0024E540
     /* 55D908 0065D788 E0F52400 */ .word func_0024F5E0
     /* 55D90C 0065D78C 10FC2400 */ .word func_0024FC10
@@ -31,7 +31,7 @@ dlabel __vt__4CBmx
     /* 55D924 0065D7A4 D0072700 */ .word func_002707D0
     /* 55D928 0065D7A8 10092700 */ .word func_00270910
     /* 55D92C 0065D7AC C0EA1500 */ .word func_0015EAC0
-    /* 55D930 0065D7B0 D0BA3200 */ .word func_0032BAD0
+    /* 55D930 0065D7B0 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
     /* 55D934 0065D7B4 40A53200 */ .word func_0032A540
     /* 55D938 0065D7B8 70C03200 */ .word func_0032C070
     /* 55D93C 0065D7BC 403E3200 */ .word func_00323E40
@@ -49,7 +49,7 @@ dlabel __vt__4CBmx
     /* 55D96C 0065D7EC 60FE3200 */ .word func_0032FE60
     /* 55D970 0065D7F0 80FE3200 */ .word func_0032FE80
     /* 55D974 0065D7F4 E0221600 */ .word func_001622E0
-    /* 55D978 0065D7F8 B0C83200 */ .word func_0032C8B0
+    /* 55D978 0065D7F8 B0C83200 */ .word RemoveRefsToVehicle__5CBikeFP7CEntity
     /* 55D97C 0065D7FC 20E23D00 */ .word func_003DE220
     /* 55D980 0065D800 00231600 */ .word func_00162300
     /* 55D984 0065D804 30E23D00 */ .word func_003DE230

@@ -11,7 +11,7 @@ nonmatching func_002D3CA0, 0x234
 
 glabel func_002D3CA0
     /* 1D3E20 002D3CA0 8000013C */  lui        $at, %hi(D_00802494)
-    /* 1D3E24 002D3CA4 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 1D3E24 002D3CA4 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D3E28 002D3CA8 942420C4 */  lwc1       $f0, %lo(D_00802494)($at)
     /* 1D3E2C 002D3CAC 7100043C */  lui        $a0, %hi(D_007097B4)
     /* 1D3E30 002D3CB0 4040023C */  lui        $v0, (0x40400000 >> 16)

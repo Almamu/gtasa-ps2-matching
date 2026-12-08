@@ -48,8 +48,8 @@ glabel func_002A9040
     /* 1A9248 002A90C8 600B80AF */  sw         $zero, %gp_rel(D_0066BD50)($gp)
     /* 1A924C 002A90CC 640B80AF */  sw         $zero, %gp_rel(D_0066BD54)($gp)
     /* 1A9250 002A90D0 680B80AF */  sw         $zero, %gp_rel(D_0066BD58)($gp)
-    /* 1A9254 002A90D4 7C00053C */  lui        $a1, %hi(D_007C2890)
-    /* 1A9258 002A90D8 9028A524 */  addiu      $a1, $a1, %lo(D_007C2890)
+    /* 1A9254 002A90D4 7C00053C */  lui        $a1, %hi(m_Message__4CHud)
+    /* 1A9258 002A90D8 9028A524 */  addiu      $a1, $a1, %lo(m_Message__4CHud)
   .L002A90DC:
     /* 1A925C 002A90DC 2118A600 */  addu       $v1, $a1, $a2
     /* 1A9260 002A90E0 000060A0 */  sb         $zero, 0x0($v1)

@@ -35,6 +35,9 @@ enum
     COLPOINT_PIECETYPE_WINDSCREEN,
 };
 
+// 0x2c bytes on PC; 16-aligned on the PS2, so 0x30: CAutomobile's m_aWheelColPoints start at 0x770 (ChassisDoor ends at
+// 0x764) with their surfaces B at 0x793, 0x7c3 and 0x7f3, and its m_aWheelRatios follow at 0x830 (CAutomobile's
+// constructor, 0x1413F0). See CStoredCollPoly
 // Each run of member functions is in libGTASA's DWARF declaration order, the order of the original's copies of the
 // inline bodies (cl 13 writes them out in definition order; the virtuals keep the vtable's order)
 class CColPoint
@@ -84,4 +87,4 @@ public:
     void SetDepth(float fDepth) { m_fDepth = fDepth; }
     float GetDepth() { return m_fDepth; }
     CColPoint &operator=(const CColPoint &p);
-};
+} __attribute__((aligned(16)));

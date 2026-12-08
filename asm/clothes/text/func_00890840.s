@@ -159,15 +159,15 @@ glabel func_00890840
     /* 30DC 00890A5C 0000508C */  lw         $s0, 0x0($v0)
   .L00890A60:
     /* 30E0 00890A60 C0F5858F */  lw         $a1, -0xA40($gp) /* Failed to symbolize address 0x0066A7B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 30E4 00890A64 C6190D0C */  jal        func_00346718
+    /* 30E4 00890A64 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 30E8 00890A68 2D200002 */   daddu     $a0, $s0, $zero
     /* 30EC 00890A6C C4F5858F */  lw         $a1, -0xA3C($gp) /* Failed to symbolize address 0x0066A7B4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 30F0 00890A70 2D884000 */  daddu      $s1, $v0, $zero
-    /* 30F4 00890A74 C6190D0C */  jal        func_00346718
+    /* 30F4 00890A74 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 30F8 00890A78 2D200002 */   daddu     $a0, $s0, $zero
     /* 30FC 00890A7C C8F5858F */  lw         $a1, -0xA38($gp) /* Failed to symbolize address 0x0066A7B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3100 00890A80 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3104 00890A84 C6190D0C */  jal        func_00346718
+    /* 3104 00890A84 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 3108 00890A88 2D804000 */   daddu     $s0, $v0, $zero
     /* 310C 00890A8C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3110 00890A90 1049220C */  jal        func_00892440
@@ -272,15 +272,15 @@ glabel func_00890840
     /* 3284 00890C04 0000518C */  lw         $s1, 0x0($v0)
   .L00890C08:
     /* 3288 00890C08 D8F5858F */  lw         $a1, -0xA28($gp) /* Failed to symbolize address 0x0066A7C8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 328C 00890C0C C6190D0C */  jal        func_00346718
+    /* 328C 00890C0C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 3290 00890C10 2D202002 */   daddu     $a0, $s1, $zero
     /* 3294 00890C14 DCF5858F */  lw         $a1, -0xA24($gp) /* Failed to symbolize address 0x0066A7CC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3298 00890C18 2D804000 */  daddu      $s0, $v0, $zero
-    /* 329C 00890C1C C6190D0C */  jal        func_00346718
+    /* 329C 00890C1C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 32A0 00890C20 2D202002 */   daddu     $a0, $s1, $zero
     /* 32A4 00890C24 E0F5858F */  lw         $a1, -0xA20($gp) /* Failed to symbolize address 0x0066A7D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 32A8 00890C28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 32AC 00890C2C C6190D0C */  jal        func_00346718
+    /* 32AC 00890C2C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 32B0 00890C30 2D904000 */   daddu     $s2, $v0, $zero
     /* 32B4 00890C34 2D200002 */  daddu      $a0, $s0, $zero
     /* 32B8 00890C38 1049220C */  jal        func_00892440
@@ -423,11 +423,11 @@ glabel func_00890840
     /* 34B4 00890E34 0000518C */  lw         $s1, 0x0($v0)
   .L00890E38:
     /* 34B8 00890E38 F0F5858F */  lw         $a1, -0xA10($gp) /* Failed to symbolize address 0x0066A7E0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 34BC 00890E3C C6190D0C */  jal        func_00346718
+    /* 34BC 00890E3C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 34C0 00890E40 2D202002 */   daddu     $a0, $s1, $zero
     /* 34C4 00890E44 F4F5858F */  lw         $a1, -0xA0C($gp) /* Failed to symbolize address 0x0066A7E4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 34C8 00890E48 2D804000 */  daddu      $s0, $v0, $zero
-    /* 34CC 00890E4C C6190D0C */  jal        func_00346718
+    /* 34CC 00890E4C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 34D0 00890E50 2D202002 */   daddu     $a0, $s1, $zero
     /* 34D4 00890E54 16000012 */  beqz       $s0, .L00890EB0
     /* 34D8 00890E58 2DA84000 */   daddu     $s5, $v0, $zero

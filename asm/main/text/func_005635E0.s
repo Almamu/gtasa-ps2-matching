@@ -43,9 +43,9 @@ glabel func_005635E0
     /* 4637C8 00563648 C000428C */   lw        $v0, 0xC0($v0)
     /* 4637CC 0056364C 00000000 */  nop
   .L00563650:
-    /* 4637D0 00563650 8800023C */  lui        $v0, %hi(D_008803A0)
+    /* 4637D0 00563650 8800023C */  lui        $v0, %hi(gGlobalSpeechContextNextPlayTime)
     /* 4637D4 00563654 80180300 */  sll        $v1, $v1, 2
-    /* 4637D8 00563658 A0034224 */  addiu      $v0, $v0, %lo(D_008803A0)
+    /* 4637D8 00563658 A0034224 */  addiu      $v0, $v0, %lo(gGlobalSpeechContextNextPlayTime)
     /* 4637DC 0056365C 21104300 */  addu       $v0, $v0, $v1
     /* 4637E0 00563660 0000428C */  lw         $v0, 0x0($v0)
     /* 4637E4 00563664 00000000 */  nop

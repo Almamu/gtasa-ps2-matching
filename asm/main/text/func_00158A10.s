@@ -388,7 +388,7 @@ glabel func_00158A10
     /* 5912C 00158FAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 59130 00158FB0 4D014010 */  beqz       $v0, .L001594E8
     /* 59134 00158FB4 00000000 */   nop
-    /* 59138 00158FB8 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 59138 00158FB8 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 5913C 00158FBC 7100033C */  lui        $v1, %hi(D_007097E8)
     /* 59140 00158FC0 E8976324 */  addiu      $v1, $v1, %lo(D_007097E8)
     /* 59144 00158FC4 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

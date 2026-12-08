@@ -25,7 +25,7 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 189040 00288EC0 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 189044 00288EC4 2D808000 */  daddu      $s0, $a0, $zero
     /* 189048 00288EC8 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 18904C 00288ECC 2C08828F */  lw         $v0, %gp_rel(D_0066BA1C)($gp)
+    /* 18904C 00288ECC 2C08828F */  lw         $v0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 189050 00288ED0 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 189054 00288ED4 CF00A5A3 */  sb         $a1, 0xCF($sp)
     /* 189058 00288ED8 B000A2AF */  sw         $v0, 0xB0($sp)
@@ -298,10 +298,10 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 189414 00289294 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 189418 00289298 2D280002 */  daddu      $a1, $s0, $zero
     /* 18941C 0028929C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
-    /* 189420 002892A0 547A0A0C */  jal        func_0029E950
+    /* 189420 002892A0 547A0A0C */  jal        ExtinguishPoint__12CFireManagerF7CVectorf
     /* 189424 002892A4 06A30046 */   mov.s     $f12, $f20
     /* 189428 002892A8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18942C 002892AC 04260A0C */  jal        func_00289810
+    /* 18942C 002892AC 04260A0C */  jal        ExtinguishAllCarFiresInArea__6CWorldF7CVectorf
     /* 189430 002892B0 06A30046 */   mov.s     $f12, $f20
     /* 189434 002892B4 2D200002 */  daddu      $a0, $s0, $zero
     /* 189438 002892B8 44C0040C */  jal        RemoveAllExplosionsInArea__10CExplosionF7CVectorf

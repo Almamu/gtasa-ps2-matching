@@ -13,8 +13,8 @@ CDirectory::CDirectory()
 
 CDirectory::CDirectory(int32 size)
 {
+    m_number = 0;  // ahead of m_size on the PS2 (0x304ABC)
     m_size = size;
-    m_number = 0;
     m_pDirInfo = new DirectoryInfo[size];
     m_bOwnBuffer = true;
 }

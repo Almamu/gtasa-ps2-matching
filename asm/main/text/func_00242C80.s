@@ -87,7 +87,7 @@ glabel func_00242C80
     /* 142F20 00242DA0 F9FF4014 */  bnez       $v0, .L00242D88
     /* 142F24 00242DA4 BC011026 */   addiu     $s0, $s0, 0x1BC
     /* 142F28 00242DA8 4C7D0C0C */  jal        Init__6CGlassFv
-    /* 142F2C 00242DAC 840980A3 */   sb        $zero, %gp_rel(D_0066BB74)($gp)
+    /* 142F2C 00242DAC 840980A3 */   sb        $zero, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 142F30 00242DB0 13000424 */  addiu      $a0, $zero, 0x13
     /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(D_0066B990)($gp)
     /* 142F38 00242DB8 9C05040C */  jal        func_00101670

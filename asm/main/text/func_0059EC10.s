@@ -14,9 +14,9 @@ glabel func_0059EC10
     /* 49ED94 0059EC14 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 49ED98 0059EC18 21184400 */  addu       $v1, $v0, $a0
     /* 49ED9C 0059EC1C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 49EDA0 0059EC20 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 49EDA0 0059EC20 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 49EDA4 0059EC24 80180300 */  sll        $v1, $v1, 2
-    /* 49EDA8 0059EC28 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 49EDA8 0059EC28 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 49EDAC 0059EC2C 147B160C */  jal        func_0059EC50
     /* 49EDB0 0059EC30 21204300 */   addu      $a0, $v0, $v1
     /* 49EDB4 0059EC34 0000BFDF */  ld         $ra, 0x0($sp)

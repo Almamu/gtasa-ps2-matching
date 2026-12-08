@@ -12,7 +12,7 @@ nonmatching FindPlayerWanted__Fi, 0x38
 glabel FindPlayerWanted__Fi
     /* 1642F0 00264170 03008104 */  bgez       $a0, .L00264180
     /* 1642F4 00264174 00000000 */   nop
-    /* 1642F8 00264178 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1642F8 00264178 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1642FC 0026417C 00000000 */  nop
   .L00264180:
     /* 164300 00264180 C0100400 */  sll        $v0, $a0, 3

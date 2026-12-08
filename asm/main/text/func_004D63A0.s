@@ -26,7 +26,7 @@ glabel func_004D63A0
     /* 3D6554 004D63D4 2D804000 */  daddu      $s0, $v0, $zero
     /* 3D6558 004D63D8 05000012 */  beqz       $s0, .L004D63F0
     /* 3D655C 004D63DC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3D6560 004D63E0 98AF040C */  jal        func_0012BE60
+    /* 3D6560 004D63E0 98AF040C */  jal        __ct__9CColModelFv
     /* 3D6564 004D63E4 00000000 */   nop
     /* 3D6568 004D63E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3D656C 004D63EC 00000000 */  nop

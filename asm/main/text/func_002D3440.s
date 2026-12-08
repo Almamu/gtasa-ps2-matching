@@ -577,7 +577,7 @@ glabel func_002D3440
     /* 1D3DA0 002D3C20 19000010 */  b          .L002D3C88
     /* 1D3DA4 002D3C24 00000000 */   nop
   .L002D3C28:
-    /* 1D3DA8 002D3C28 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1D3DA8 002D3C28 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D3DAC 002D3C2C 7100023C */  lui        $v0, %hi(D_007097B8)
     /* 1D3DB0 002D3C30 9800013C */  lui        $at, (0x989681 >> 16)
     /* 1D3DB4 002D3C34 B8974224 */  addiu      $v0, $v0, %lo(D_007097B8)

@@ -21,7 +21,7 @@ dlabel D_00661210
     /* 5613BC 0066123C B0614500 */ .word CreateFirstSubTask__18CTaskComplexWanderFP4CPed
     /* 5613C0 00661240 A0684500 */ .word func_004568A0
     /* 5613C4 00661244 70DD4500 */ .word func_0045DD70
-    /* 5613C8 00661248 009E4500 */ .word func_00459E00
+    /* 5613C8 00661248 009E4500 */ .word ScanForStuff__26CTaskComplexWanderCriminalFP4CPed
     /* 5613CC 0066124C 206F4500 */ .word func_00456F20
     /* 5613D0 00661250 20714500 */ .word func_00457120
     /* 5613D4 00661254 00000000 */ .word 0x00000000

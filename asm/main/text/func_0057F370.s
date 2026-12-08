@@ -146,13 +146,13 @@ glabel func_0057F370
     /* 47F6D0 0057F550 6500053C */  lui        $a1, %hi(D_00649620)
     /* 47F6D4 0057F554 06A30046 */  mov.s      $f12, $f20
     /* 47F6D8 0057F558 04000424 */  addiu      $a0, $zero, 0x4
-    /* 47F6DC 0057F55C D465150C */  jal        func_00559750
+    /* 47F6DC 0057F55C D465150C */  jal        GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
     /* 47F6E0 0057F560 2096A524 */   addiu     $a1, $a1, %lo(D_00649620)
     /* 47F6E4 0057F564 06A30046 */  mov.s      $f12, $f20
     /* 47F6E8 0057F568 6500053C */  lui        $a1, %hi(D_00649640)
     /* 47F6EC 0057F56C 06050046 */  mov.s      $f20, $f0
     /* 47F6F0 0057F570 04000424 */  addiu      $a0, $zero, 0x4
-    /* 47F6F4 0057F574 D465150C */  jal        func_00559750
+    /* 47F6F4 0057F574 D465150C */  jal        GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
     /* 47F6F8 0057F578 4096A524 */   addiu     $a1, $a1, %lo(D_00649640)
     /* 47F6FC 0057F57C DC002686 */  lh         $a2, 0xDC($s1)
     /* 47F700 0057F580 803F023C */  lui        $v0, (0x3F800000 >> 16)

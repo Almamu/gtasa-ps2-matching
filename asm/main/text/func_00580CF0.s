@@ -37,7 +37,7 @@ glabel func_00580CF0
     /* 480ED0 00580D50 AC020426 */   addiu     $a0, $s0, 0x2AC
     /* 480ED4 00580D54 4862160C */  jal        StaticReset__21CAEWeatherAudioEntityFv
     /* 480ED8 00580D58 00000000 */   nop
-    /* 480EDC 00580D5C 7480150C */  jal        func_005601D0
+    /* 480EDC 00580D5C 7480150C */  jal        Reset__23CAEPedSpeechAudioEntityFv
     /* 480EE0 00580D60 00000000 */   nop
     /* 480EE4 00580D64 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 480EE8 00580D68 6CA9150C */  jal        func_0056A5B0

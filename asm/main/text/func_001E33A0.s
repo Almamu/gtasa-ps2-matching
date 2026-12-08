@@ -10,7 +10,7 @@
 nonmatching func_001E33A0, 0xB8
 
 glabel func_001E33A0
-    /* E3520 001E33A0 2C08898F */  lw         $t1, %gp_rel(D_0066BA1C)($gp)
+    /* E3520 001E33A0 2C08898F */  lw         $t1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* E3524 001E33A4 0800288D */  lw         $t0, 0x8($t1)
     /* E3528 001E33A8 2D100001 */  daddu      $v0, $t0, $zero
     /* E352C 001E33AC 26004010 */  beqz       $v0, .L001E3448

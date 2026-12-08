@@ -56,7 +56,7 @@ glabel func_002DE400
     /* 1DE624 002DE4A4 2D400000 */  daddu      $t0, $zero, $zero
     /* 1DE628 002DE4A8 2D480000 */  daddu      $t1, $zero, $zero
     /* 1DE62C 002DE4AC 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1DE630 002DE4B0 1C31060C */  jal        func_0018C470
+    /* 1DE630 002DE4B0 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 1DE634 002DE4B4 20FE6B25 */   addiu     $t3, $t3, %lo(D_0069FE20)
     /* 1DE638 002DE4B8 6A00113C */  lui        $s1, %hi(D_0069FE20)
     /* 1DE63C 002DE4BC 0A000010 */  b          .L002DE4E8

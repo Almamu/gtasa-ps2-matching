@@ -35,7 +35,7 @@ glabel func_00565F00
     /* 4660D0 00565F50 01002392 */  lbu        $v1, 0x1($s1)
     /* 4660D4 00565F54 0A006010 */  beqz       $v1, .L00565F80
     /* 4660D8 00565F58 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4660DC 00565F5C 8CA7150C */  jal        func_00569E30
+    /* 4660DC 00565F5C 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
     /* 4660E0 00565F60 00000000 */   nop
     /* 4660E4 00565F64 06004010 */  beqz       $v0, .L00565F80
     /* 4660E8 00565F68 00000000 */   nop

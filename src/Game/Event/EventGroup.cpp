@@ -130,7 +130,7 @@ void CEventGroup::Remove(CEvent *pEvent)
         {
             m_events[i] = NULL;
             delete pEvent;
-            return;
+            break;  // the PS2 leaves the loop
         }
     }
 }

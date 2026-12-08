@@ -287,9 +287,9 @@ public:
     static char *m_pZoneName;  // labelled ZoneToPrint
     static char *m_pLastZoneName;
     static char *m_ZoneToPrint;
-    // 400 is MAX_MESSAGE_LENGTH and 7 NUM_BIG_MESSAGE_ROWS, both messages.h's, which this header doesn't include
+    // 256 is MAX_MESSAGE_LENGTH and 7 NUM_BIG_MESSAGE_ROWS, both messages.h's, which this header doesn't include
     // (#4452)
-    static char m_Message[400];
+    static char m_Message[256];
     static char m_BigMessage[7][HUD_BIG_MESSAGE_LENGTH];
     static Int32 m_ZoneNameTimer;
     static Int32 m_ZoneFadeTimer;
@@ -330,9 +330,9 @@ public:
 
     // PC's help messages, which Android draws with a widget: the names are the labels'
     // MAX_MESSAGE_LENGTH (messages.h) each (#4452)
-    static char m_HelpMessage[400];
-    static char m_LastHelpMessage[400];
-    static char m_HelpMessageToPrint[400];
+    static char m_HelpMessage[256];
+    static char m_LastHelpMessage[256];
+    static char m_HelpMessageToPrint[256];
     static Int32 m_HelpMessageState;
     static Int32 m_HelpMessageTimer;
     static Int32 m_HelpMessageQuick;

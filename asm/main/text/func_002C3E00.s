@@ -123,7 +123,7 @@ glabel LoadAllRequestedModels__10CStreamingFb
     /* 1C4110 002C3F90 02006484 */  lh         $a0, 0x2($v1)
     /* 1C4114 002C3F94 06008210 */  beq        $a0, $v0, .L002C3FB0
     /* 1C4118 002C3F98 2D180000 */   daddu     $v1, $zero, $zero
-    /* 1C411C 002C3F9C F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1C411C 002C3F9C F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C4120 002C3FA0 40180400 */  sll        $v1, $a0, 1
     /* 1C4124 002C3FA4 21186400 */  addu       $v1, $v1, $a0
     /* 1C4128 002C3FA8 80180300 */  sll        $v1, $v1, 2

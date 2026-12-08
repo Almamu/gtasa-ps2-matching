@@ -109,7 +109,7 @@ glabel func_00161670
     /* 61960 001617E0 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 61964 001617E4 01000924 */   addiu     $t1, $zero, 0x1
     /* 61968 001617E8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 6196C 001617EC 8C470B0C */  jal        func_002D1E30
+    /* 6196C 001617EC 8C470B0C */  jal        RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
     /* 61970 001617F0 2D280000 */   daddu     $a1, $zero, $zero
     /* 61974 001617F4 F405038E */  lw         $v1, 0x5F4($s0)
     /* 61978 001617F8 E1006010 */  beqz       $v1, .L00161B80

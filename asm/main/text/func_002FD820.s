@@ -21,7 +21,7 @@ glabel func_002FD820
     /* 1FD9C0 002FD840 580F80AF */  sw         $zero, %gp_rel(NumberOfSearchLights__5CHeli)($gp)
     /* 1FD9C4 002FD844 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1FD9C8 002FD848 2D800000 */   daddu     $s0, $zero, $zero
-    /* 1FD9CC 002FD84C 98F1090C */  jal        func_0027C660
+    /* 1FD9CC 002FD84C 98F1090C */  jal        NumOfHelisRequired__7CWantedFv
     /* 1FD9D0 002FD850 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FD9D4 002FD854 2D904000 */  daddu      $s2, $v0, $zero
     /* 1FD9D8 002FD858 2D300000 */  daddu      $a2, $zero, $zero

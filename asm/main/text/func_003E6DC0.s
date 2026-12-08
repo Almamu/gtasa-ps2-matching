@@ -86,7 +86,7 @@ glabel func_003E6DC0
     /* 2E7050 003E6ED0 08006214 */  bne        $v1, $v0, .L003E6EF4
     /* 2E7054 003E6ED4 2D100000 */   daddu     $v0, $zero, $zero
     /* 2E7058 003E6ED8 38008524 */  addiu      $a1, $a0, 0x38
-    /* 2E705C 003E6EDC 04B2060C */  jal        func_001AC810
+    /* 2E705C 003E6EDC 04B2060C */  jal        PedMICanBeCreatedAtThisAttractor__11CPopulationFiPc
     /* 2E7060 003E6EE0 22002486 */   lh        $a0, 0x22($s1)
     /* 2E7064 003E6EE4 05004014 */  bnez       $v0, .L003E6EFC
     /* 2E7068 003E6EE8 00000000 */   nop

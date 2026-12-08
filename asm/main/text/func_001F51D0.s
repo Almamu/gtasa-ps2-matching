@@ -34,7 +34,7 @@ glabel func_001F51D0
   jlabel .L001F5220
     /* F53A0 001F5220 0400258E */  lw         $a1, 0x4($s1)
     /* F53A4 001F5224 DCFE070C */  jal        func_001FFB70
-    /* F53A8 001F5228 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* F53A8 001F5228 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F53AC 001F522C 2D804000 */  daddu      $s0, $v0, $zero
     /* F53B0 001F5230 AF000012 */  beqz       $s0, .L001F54F0
     /* F53B4 001F5234 00000000 */   nop

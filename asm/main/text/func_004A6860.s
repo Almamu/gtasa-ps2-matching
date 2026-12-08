@@ -64,7 +64,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6AA0 004A6920 2D280002 */  daddu      $a1, $s0, $zero
     /* 3A6AA4 004A6924 2D30C002 */  daddu      $a2, $s6, $zero
     /* 3A6AA8 004A6928 2D38A002 */  daddu      $a3, $s5, $zero
-    /* 3A6AAC 004A692C 409F120C */  jal        func_004A7D00
+    /* 3A6AAC 004A692C 409F120C */  jal        CheckTilesEmpty__10Interior_cFiiiiUc
     /* 3A6AB0 004A6930 2D408002 */   daddu     $t0, $s4, $zero
     /* 3A6AB4 004A6934 78014010 */  beqz       $v0, .L004A6F18
     /* 3A6AB8 004A6938 00000000 */   nop

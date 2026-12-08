@@ -336,7 +336,7 @@ glabel func_0029D840
     /* 19DE80 0029DD00 1F004230 */  andi       $v0, $v0, 0x1F
     /* 19DE84 0029DD04 70004014 */  bnez       $v0, .L0029DEC8
     /* 19DE88 0029DD08 00000000 */   nop
-    /* 19DE8C 0029DD0C 2C08938F */  lw         $s3, %gp_rel(D_0066BA1C)($gp)
+    /* 19DE8C 0029DD0C 2C08938F */  lw         $s3, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 19DE90 0029DD10 69000010 */  b          .L0029DEB8
     /* 19DE94 0029DD14 0800718E */   lw        $s1, 0x8($s3)
   .L0029DD18:

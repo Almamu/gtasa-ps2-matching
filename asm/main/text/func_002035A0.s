@@ -170,7 +170,7 @@ glabel func_002035A0
     /* 103968 002037E8 000062FC */  sd         $v0, 0x0($v1)
     /* 10396C 002037EC 080060E4 */  swc1       $f0, 0x8($v1)
     /* 103970 002037F0 1C02828E */  lw         $v0, 0x21C($s4)
-    /* 103974 002037F4 1499080C */  jal        func_00226450
+    /* 103974 002037F4 1499080C */  jal        CameraGenericModeSpecialCases__7CCameraFP4CPed
     /* 103978 002037F8 A80982AF */   sw        $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10397C 002037FC 1C02858E */  lw         $a1, 0x21C($s4)
     /* 103980 00203800 7000043C */  lui        $a0, %hi(TheCamera)
@@ -592,7 +592,7 @@ glabel func_002035A0
     /* 103FB4 00203E34 2D400000 */   daddu     $t0, $zero, $zero
     /* 103FB8 00203E38 1C02858E */  lw         $a1, 0x21C($s4)
     /* 103FBC 00203E3C 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 103FC0 00203E40 1499080C */  jal        func_00226450
+    /* 103FC0 00203E40 1499080C */  jal        CameraGenericModeSpecialCases__7CCameraFP4CPed
     /* 103FC4 00203E44 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 103FC8 00203E48 1C02858E */  lw         $a1, 0x21C($s4)
     /* 103FCC 00203E4C 7000043C */  lui        $a0, %hi(TheCamera)

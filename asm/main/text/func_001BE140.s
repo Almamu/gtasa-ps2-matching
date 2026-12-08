@@ -18,7 +18,7 @@ glabel func_001BE140
     /* BE2D4 001BE154 2000B27F */  sq         $s2, 0x20($sp)
     /* BE2D8 001BE158 1000B17F */  sq         $s1, 0x10($sp)
     /* BE2DC 001BE15C 0000B07F */  sq         $s0, 0x0($sp)
-    /* BE2E0 001BE160 2C08998F */  lw         $t9, %gp_rel(D_0066BA1C)($gp)
+    /* BE2E0 001BE160 2C08998F */  lw         $t9, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* BE2E4 001BE164 480082C4 */  lwc1       $f2, 0x48($a0)
     /* BE2E8 001BE168 440081C4 */  lwc1       $f1, 0x44($a0)
     /* BE2EC 001BE16C 08002F8F */  lw         $t7, 0x8($t9)

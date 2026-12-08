@@ -19,7 +19,7 @@ glabel func_004B23F0
     /* 3B2588 004B2408 1000048E */  lw         $a0, 0x10($s0)
     /* 3B258C 004B240C 0A000524 */  addiu      $a1, $zero, 0xA
     /* 3B2590 004B2410 18000626 */  addiu      $a2, $s0, 0x18
-    /* 3B2594 004B2414 D424140C */  jal        func_00509350
+    /* 3B2594 004B2414 D424140C */  jal        FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
     /* 3B2598 004B2418 1C000726 */   addiu     $a3, $s0, 0x1C
   .L004B241C:
     /* 3B259C 004B241C 1800028E */  lw         $v0, 0x18($s0)

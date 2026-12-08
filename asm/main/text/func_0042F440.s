@@ -616,7 +616,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FEA0 0042FD20 32004010 */  beqz       $v0, .L0042FDEC
     /* 32FEA4 0042FD24 00000000 */   nop
     /* 32FEA8 0042FD28 22004384 */  lh         $v1, 0x22($v0)
-    /* 32FEAC 0042FD2C B4C58297 */  lhu        $v0, %gp_rel(D_006677A4)($gp)
+    /* 32FEAC 0042FD2C B4C58297 */  lhu        $v0, %gp_rel(miCjCiggy)($gp)
     /* 32FEB0 0042FD30 2E006214 */  bne        $v1, $v0, .L0042FDEC
     /* 32FEB4 0042FD34 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 32FEB8 0042FD38 2D280002 */  daddu      $a1, $s0, $zero
@@ -684,7 +684,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FFA4 0042FE24 04000010 */  b          .L0042FE38
     /* 32FFA8 0042FE28 BC040392 */   lbu       $v1, 0x4BC($s0)
   .L0042FE2C:
-    /* 32FFAC 0042FE2C 2CBC100C */  jal        func_0042F0B0
+    /* 32FFAC 0042FE2C 2CBC100C */  jal        TriggerIK__19CTaskSimpleCarDriveFP4CPed
     /* 32FFB0 0042FE30 2D280002 */   daddu     $a1, $s0, $zero
   .L0042FE34:
     /* 32FFB4 0042FE34 BC040392 */  lbu        $v1, 0x4BC($s0)

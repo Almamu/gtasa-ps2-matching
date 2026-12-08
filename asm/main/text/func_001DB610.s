@@ -27,7 +27,7 @@ glabel func_001DB610
     /* DB7C8 001DB648 2400B5E7 */  swc1       $f21, 0x24($sp)
     /* DB7CC 001DB64C 2000B4E7 */  swc1       $f20, 0x20($sp)
     /* DB7D0 001DB650 20008294 */  lhu        $v0, 0x20($a0)
-    /* DB7D4 001DB654 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
+    /* DB7D4 001DB654 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* DB7D8 001DB658 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DB7DC 001DB65C 21204400 */  addu       $a0, $v0, $a0
     /* DB7E0 001DB660 1B008300 */  divu       $zero, $a0, $v1

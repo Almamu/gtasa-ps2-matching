@@ -113,7 +113,7 @@ glabel func_0088E8F0
     /* 10E8 0088EA68 04000010 */  b          .L0088EA7C
     /* 10EC 0088EA6C 7800A0C7 */   lwc1      $f0, 0x78($sp)
   .L0088EA70:
-    /* 10F0 0088EA70 AC2E0A0C */  jal        func_0028BAB0
+    /* 10F0 0088EA70 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 10F4 0088EA74 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 10F8 0088EA78 7800A0C7 */  lwc1       $f0, 0x78($sp)
   .L0088EA7C:

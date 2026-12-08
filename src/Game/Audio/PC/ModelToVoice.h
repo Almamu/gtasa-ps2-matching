@@ -16,5 +16,5 @@ extern short gModelVoiceLookup[1][5];
 // gSpeechContextLookup's rows: the global context, then its context for each speech ped type (column m_PedType + 1),
 // then how long (ms) before it can be said again. Real name unknown: Android has the literal
 #define SPEECH_LOOKUP_REPEAT_TIME 6  // real name unknown
-extern short gSpeechContextLookup[360][8];
-extern UInt32 gGlobalSpeechContextNextPlayTime[360];
+extern short gSpeechContextLookup[355][8];  // the PS2's rows (PC: 360)
+extern UInt32 gGlobalSpeechContextNextPlayTime[355];  // CONTEXT_GLOBAL_END

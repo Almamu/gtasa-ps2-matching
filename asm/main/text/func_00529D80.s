@@ -159,7 +159,7 @@ glabel func_00529D80
     /* 42A128 00529FA8 A400A0AF */  sw         $zero, 0xA4($sp)
     /* 42A12C 00529FAC A000A57B */  lq         $a1, 0xA0($sp)
     /* 42A130 00529FB0 0000E57D */  sq         $a1, 0x0($t7)
-    /* 42A134 00529FB4 4C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 42A134 00529FB4 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 42A138 00529FB8 1000EF25 */  addiu      $t7, $t7, 0x10
     /* 42A13C 00529FBC 701482C7 */  lwc1       $f2, %gp_rel(D_0066C660)($gp)
     /* 42A140 00529FC0 01080046 */  sub.s      $f0, $f1, $f0

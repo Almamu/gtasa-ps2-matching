@@ -98,7 +98,7 @@ glabel func_0049D820
     /* 39DAE0 0049D960 ECFE070C */  jal        func_001FFBB0
     /* 39DAE4 0049D964 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39DAE8 0049D968 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 39DAEC 0049D96C 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39DAEC 0049D96C 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39DAF0 0049D970 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39DAF4 0049D974 DCFE070C */  jal        func_001FFB70
     /* 39DAF8 0049D978 2D884000 */   daddu     $s1, $v0, $zero
@@ -357,7 +357,7 @@ glabel func_0049D820
     /* 39DEB0 0049DD30 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39DEB4 0049DD34 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39DEB8 0049DD38 DCFE070C */  jal        func_001FFB70
-    /* 39DEBC 0049DD3C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39DEBC 0049DD3C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39DEC0 0049DD40 2D980000 */  daddu      $s3, $zero, $zero
     /* 39DEC4 0049DD44 2D204002 */  daddu      $a0, $s2, $zero
     /* 39DEC8 0049DD48 381E0C0C */  jal        func_003078E0
@@ -901,7 +901,7 @@ glabel func_0049D820
     /* 39E680 0049E500 0500A004 */  bltz       $a1, .L0049E518
     /* 39E684 0049E504 2D800000 */   daddu     $s0, $zero, $zero
     /* 39E688 0049E508 DCFE070C */  jal        func_001FFB70
-    /* 39E68C 0049E50C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39E68C 0049E50C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39E690 0049E510 2D804000 */  daddu      $s0, $v0, $zero
     /* 39E694 0049E514 00000000 */  nop
   .L0049E518:
@@ -1014,7 +1014,7 @@ glabel func_0049D820
     /* 39E830 0049E6B0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39E834 0049E6B4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39E838 0049E6B8 DCFE070C */  jal        func_001FFB70
-    /* 39E83C 0049E6BC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39E83C 0049E6BC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39E840 0049E6C0 2D804000 */  daddu      $s0, $v0, $zero
     /* 39E844 0049E6C4 7C77050C */  jal        func_0015DDF0
     /* 39E848 0049E6C8 2D200002 */   daddu     $a0, $s0, $zero
@@ -1033,7 +1033,7 @@ glabel func_0049D820
     /* 39E878 0049E6F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E87C 0049E6FC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39E880 0049E700 DCFE070C */  jal        func_001FFB70
-    /* 39E884 0049E704 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39E884 0049E704 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39E888 0049E708 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 39E88C 0049E70C 2D804000 */  daddu      $s0, $v0, $zero
     /* 39E890 0049E710 B8E034C4 */  lwc1       $f20, %lo(D_006FE0B8)($at)
@@ -1078,7 +1078,7 @@ glabel func_0049D820
     /* 39E920 0049E7A0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E924 0049E7A4 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39E928 0049E7A8 DCFE070C */  jal        func_001FFB70
-    /* 39E92C 0049E7AC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39E92C 0049E7AC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39E930 0049E7B0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39E934 0049E7B4 2D804000 */  daddu      $s0, $v0, $zero
     /* 39E938 0049E7B8 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
@@ -1137,7 +1137,7 @@ glabel func_0049D820
     /* 39E9F4 0049E874 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39E9F8 0049E878 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39E9FC 0049E87C DCFE070C */  jal        func_001FFB70
-    /* 39EA00 0049E880 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39EA00 0049E880 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39EA04 0049E884 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39EA08 0049E888 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EA0C 0049E88C B4E02CC4 */  lwc1       $f12, %lo(D_006FE0B4)($at)
@@ -1308,7 +1308,7 @@ glabel func_0049D820
     /* 39EC80 0049EB00 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39EC84 0049EB04 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39EC88 0049EB08 DCFE070C */  jal        func_001FFB70
-    /* 39EC8C 0049EB0C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39EC8C 0049EB0C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39EC90 0049EB10 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EC94 0049EB14 94C2070C */  jal        func_001F0A50
     /* 39EC98 0049EB18 2D200002 */   daddu     $a0, $s0, $zero
@@ -1329,7 +1329,7 @@ glabel func_0049D820
     /* 39ECCC 0049EB4C 0400A210 */  beq        $a1, $v0, .L0049EB60
     /* 39ECD0 0049EB50 2D800000 */   daddu     $s0, $zero, $zero
     /* 39ECD4 0049EB54 DCFE070C */  jal        func_001FFB70
-    /* 39ECD8 0049EB58 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39ECD8 0049EB58 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39ECDC 0049EB5C 2D804000 */  daddu      $s0, $v0, $zero
   .L0049EB60:
     /* 39ECE0 0049EB60 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -1514,7 +1514,7 @@ glabel func_0049D820
     /* 39EF6C 0049EDEC 7000013C */  lui        $at, %hi(D_006FE0CC)
     /* 39EF70 0049EDF0 CCE032C4 */  lwc1       $f18, %lo(D_006FE0CC)($at)
     /* 39EF74 0049EDF4 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EF78 0049EDF8 286A120C */  jal        func_0049A8A0
+    /* 39EF78 0049EDF8 286A120C */  jal        AddScriptCheckpoint__11CTheScriptsFfffffffi
     /* 39EF7C 0049EDFC B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 39EF80 0049EE00 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39EF84 0049EE04 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
@@ -1632,7 +1632,7 @@ glabel func_0049D820
     /* 39F120 0049EFA0 2B280200 */   sltu      $a1, $zero, $v0
     /* 39F124 0049EFA4 5003A58F */  lw         $a1, 0x350($sp)
     /* 39F128 0049EFA8 C8FB050C */  jal        func_0017EF20
-    /* 39F12C 0049EFAC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F12C 0049EFAC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F130 0049EFB0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F134 0049EFB4 2D204002 */  daddu      $a0, $s2, $zero
     /* 39F138 0049EFB8 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
@@ -1642,7 +1642,7 @@ glabel func_0049D820
     /* 39F148 0049EFC8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F14C 0049EFCC 00000000 */  nop
   jlabel .L0049EFD0
-    /* 39F150 0049EFD0 24E30A0C */  jal        func_002B8C90
+    /* 39F150 0049EFD0 24E30A0C */  jal        RemoveMissionTrains__6CTrainFv
     /* 39F154 0049EFD4 00000000 */   nop
     /* 39F158 0049EFD8 B9040010 */  b          .L004A02C0
     /* 39F15C 0049EFDC 2D100000 */   daddu     $v0, $zero, $zero
@@ -1652,7 +1652,7 @@ glabel func_0049D820
     /* 39F168 0049EFE8 B5040010 */  b          .L004A02C0
     /* 39F16C 0049EFEC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EFF0
-    /* 39F170 0049EFF0 74E30A0C */  jal        func_002B8DD0
+    /* 39F170 0049EFF0 74E30A0C */  jal        RemoveAllTrains__6CTrainFv
     /* 39F174 0049EFF4 00000000 */   nop
     /* 39F178 0049EFF8 B1040010 */  b          .L004A02C0
     /* 39F17C 0049EFFC 2D100000 */   daddu     $v0, $zero, $zero
@@ -1662,7 +1662,7 @@ glabel func_0049D820
     /* 39F188 0049F008 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F18C 0049F00C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F190 0049F010 DCFE070C */  jal        func_001FFB70
-    /* 39F194 0049F014 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F194 0049F014 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F198 0049F018 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F19C 0049F01C 5003A2AF */  sw         $v0, 0x350($sp)
     /* 39F1A0 0049F020 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
@@ -1679,7 +1679,7 @@ glabel func_0049D820
     /* 39F1C8 0049F048 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F1CC 0049F04C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F1D0 0049F050 DCFE070C */  jal        func_001FFB70
-    /* 39F1D4 0049F054 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F1D4 0049F054 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F1D8 0049F058 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F1DC 0049F05C 5003A2AF */  sw         $v0, 0x350($sp)
     /* 39F1E0 0049F060 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
@@ -1696,11 +1696,11 @@ glabel func_0049D820
     /* 39F208 0049F088 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F20C 0049F08C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F210 0049F090 DCFE070C */  jal        func_001FFB70
-    /* 39F214 0049F094 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F214 0049F094 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F218 0049F098 5003A2AF */  sw         $v0, 0x350($sp)
     /* 39F21C 0049F09C 28E40A0C */  jal        FindCaboose__6CTrainFP6CTrain
     /* 39F220 0049F0A0 5003A48F */   lw        $a0, 0x350($sp)
-    /* 39F224 0049F0A4 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F224 0049F0A4 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F228 0049F0A8 C8FB050C */  jal        func_0017EF20
     /* 39F22C 0049F0AC 2D284000 */   daddu     $a1, $v0, $zero
     /* 39F230 0049F0B0 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -1739,7 +1739,7 @@ glabel func_0049D820
     /* 39F2A8 0049F128 0500A004 */  bltz       $a1, .L0049F140
     /* 39F2AC 0049F12C 2D800000 */   daddu     $s0, $zero, $zero
     /* 39F2B0 0049F130 DCFE070C */  jal        func_001FFB70
-    /* 39F2B4 0049F134 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F2B4 0049F134 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F2B8 0049F138 2D804000 */  daddu      $s0, $v0, $zero
     /* 39F2BC 0049F13C 00000000 */  nop
   .L0049F140:
@@ -1748,7 +1748,7 @@ glabel func_0049D820
     /* 39F2C8 0049F148 0500A004 */  bltz       $a1, .L0049F160
     /* 39F2CC 0049F14C 2D980000 */   daddu     $s3, $zero, $zero
     /* 39F2D0 0049F150 DCFE070C */  jal        func_001FFB70
-    /* 39F2D4 0049F154 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F2D4 0049F154 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F2D8 0049F158 2D984000 */  daddu      $s3, $v0, $zero
     /* 39F2DC 0049F15C 00000000 */  nop
   .L0049F160:
@@ -1897,7 +1897,7 @@ glabel func_0049D820
     /* 39F4F0 0049F370 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F4F4 0049F374 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F4F8 0049F378 DCFE070C */  jal        func_001FFB70
-    /* 39F4FC 0049F37C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F4FC 0049F37C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F500 0049F380 22004384 */  lh         $v1, 0x22($v0)
     /* 39F504 0049F384 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F508 0049F388 B4E0248C */  lw         $a0, %lo(D_006FE0B4)($at)
@@ -2077,7 +2077,7 @@ glabel func_0049D820
     /* 39F768 0049F5E8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F76C 0049F5EC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F770 0049F5F0 DCFE070C */  jal        func_001FFB70
-    /* 39F774 0049F5F4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F774 0049F5F4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F778 0049F5F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F77C 0049F5FC B4E0318C */  lw         $s1, %lo(D_006FE0B4)($at)
     /* 39F780 0049F600 09002106 */  bgez       $s1, .L0049F628
@@ -2107,7 +2107,7 @@ glabel func_0049D820
     /* 39F7D8 0049F658 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F7DC 0049F65C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F7E0 0049F660 DCFE070C */  jal        func_001FFB70
-    /* 39F7E4 0049F664 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F7E4 0049F664 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F7E8 0049F668 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F7EC 0049F66C B4E0318C */  lw         $s1, %lo(D_006FE0B4)($at)
     /* 39F7F0 0049F670 09002106 */  bgez       $s1, .L0049F698
@@ -2166,7 +2166,7 @@ glabel func_0049D820
     /* 39F8B4 0049F734 0000518C */  lw         $s1, 0x0($v0)
   .L0049F738:
     /* 39F8B8 0049F738 2D202002 */  daddu      $a0, $s1, $zero
-    /* 39F8BC 0049F73C 9C070B0C */  jal        func_002C1E70
+    /* 39F8BC 0049F73C 9C070B0C */  jal        HasVehicleUpgradeLoaded__10CStreamingFi
     /* 39F8C0 0049F740 2D980000 */   daddu     $s3, $zero, $zero
     /* 39F8C4 0049F744 02004010 */  beqz       $v0, .L0049F750
     /* 39F8C8 0049F748 00000000 */   nop
@@ -2217,7 +2217,7 @@ glabel func_0049D820
     /* 39F968 0049F7E8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F96C 0049F7EC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F970 0049F7F0 DCFE070C */  jal        func_001FFB70
-    /* 39F974 0049F7F4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F974 0049F7F4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F978 0049F7F8 22004384 */  lh         $v1, 0x22($v0)
     /* 39F97C 0049F7FC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 39F980 0049F800 80180300 */  sll        $v1, $v1, 2
@@ -2238,7 +2238,7 @@ glabel func_0049D820
     /* 39F9B8 0049F838 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39F9BC 0049F83C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39F9C0 0049F840 DCFE070C */  jal        func_001FFB70
-    /* 39F9C4 0049F844 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39F9C4 0049F844 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F9C8 0049F848 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F9CC 0049F84C 2D804000 */  daddu      $s0, $v0, $zero
     /* 39F9D0 0049F850 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
@@ -2563,12 +2563,12 @@ glabel func_0049D820
     /* 39FE60 0049FCE0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39FE64 0049FCE4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39FE68 0049FCE8 DCFE070C */  jal        func_001FFB70
-    /* 39FE6C 0049FCEC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39FE6C 0049FCEC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39FE70 0049FCF0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39FE74 0049FCF4 6F00043C */  lui        $a0, %hi(D_006F4E50)
     /* 39FE78 0049FCF8 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39FE7C 0049FCFC 504E8424 */  addiu      $a0, $a0, %lo(D_006F4E50)
-    /* 39FE80 0049FD00 30DC070C */  jal        func_001F70C0
+    /* 39FE80 0049FD00 30DC070C */  jal        IsCarInStuckCarArray__14CStuckCarCheckFi
     /* 39FE84 0049FD04 2D980000 */   daddu     $s3, $zero, $zero
     /* 39FE88 0049FD08 03004010 */  beqz       $v0, .L0049FD18
     /* 39FE8C 0049FD0C 00000000 */   nop
@@ -2587,7 +2587,7 @@ glabel func_0049D820
     /* 39FEB8 0049FD38 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39FEBC 0049FD3C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 39FEC0 0049FD40 DCFE070C */  jal        func_001FFB70
-    /* 39FEC4 0049FD44 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 39FEC4 0049FD44 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39FEC8 0049FD48 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39FECC 0049FD4C 2D804000 */  daddu      $s0, $v0, $zero
     /* 39FED0 0049FD50 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
@@ -2827,7 +2827,7 @@ glabel func_0049D820
     /* 3A0220 004A00A0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 3A0224 004A00A4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 3A0228 004A00A8 DCFE070C */  jal        func_001FFB70
-    /* 3A022C 004A00AC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 3A022C 004A00AC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3A0230 004A00B0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3A0234 004A00B4 2D804000 */  daddu      $s0, $v0, $zero
     /* 3A0238 004A00B8 B4E036C4 */  lwc1       $f22, %lo(D_006FE0B4)($at)
@@ -2931,7 +2931,7 @@ glabel func_0049D820
     /* 3A03A0 004A0220 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 3A03A4 004A0224 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 3A03A8 004A0228 DCFE070C */  jal        func_001FFB70
-    /* 3A03AC 004A022C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 3A03AC 004A022C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3A03B0 004A0230 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3A03B4 004A0234 2D804000 */  daddu      $s0, $v0, $zero
     /* 3A03B8 004A0238 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
@@ -2948,7 +2948,7 @@ glabel func_0049D820
     /* 3A03E0 004A0260 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 3A03E4 004A0264 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 3A03E8 004A0268 DCFE070C */  jal        func_001FFB70
-    /* 3A03EC 004A026C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 3A03EC 004A026C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3A03F0 004A0270 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3A03F4 004A0274 2D804000 */  daddu      $s0, $v0, $zero
     /* 3A03F8 004A0278 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)

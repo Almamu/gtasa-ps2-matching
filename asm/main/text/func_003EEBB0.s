@@ -223,7 +223,7 @@ glabel func_003EEBB0
     /* 2EF010 003EEE90 2D202002 */   daddu     $a0, $s1, $zero
     /* 2EF014 003EEE94 22000216 */  bne        $s0, $v0, .L003EEF20
     /* 2EF018 003EEE98 2D282002 */   daddu     $a1, $s1, $zero
-    /* 2EF01C 003EEE9C DCB60F0C */  jal        func_003EDB70
+    /* 2EF01C 003EEE9C DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
     /* 2EF020 003EEEA0 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF024 003EEEA4 68006426 */  addiu      $a0, $s3, 0x68
     /* 2EF028 003EEEA8 ACB70F0C */  jal        func_003EDEB0
@@ -368,7 +368,7 @@ glabel func_003EEBB0
     /* 2EF21C 003EF09C 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
     /* 2EF220 003EF0A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF224 003EF0A4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2EF228 003EF0A8 DCB60F0C */  jal        func_003EDB70
+    /* 2EF228 003EF0A8 DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
     /* 2EF22C 003EF0AC 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF230 003EF0B0 3B000010 */  b          .L003EF1A0
     /* 2EF234 003EF0B4 00000000 */   nop
@@ -394,7 +394,7 @@ glabel func_003EEBB0
     /* 2EF27C 003EF0FC 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
     /* 2EF280 003EF100 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF284 003EF104 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2EF288 003EF108 DCB60F0C */  jal        func_003EDB70
+    /* 2EF288 003EF108 DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
     /* 2EF28C 003EF10C 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF290 003EF110 23000010 */  b          .L003EF1A0
     /* 2EF294 003EF114 00000000 */   nop
@@ -418,7 +418,7 @@ glabel func_003EEBB0
     /* 2EF2D4 003EF154 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
     /* 2EF2D8 003EF158 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF2DC 003EF15C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2EF2E0 003EF160 DCB60F0C */  jal        func_003EDB70
+    /* 2EF2E0 003EF160 DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
     /* 2EF2E4 003EF164 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF2E8 003EF168 0D000010 */  b          .L003EF1A0
     /* 2EF2EC 003EF16C 00000000 */   nop

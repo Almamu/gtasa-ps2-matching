@@ -336,8 +336,8 @@ void CAEPedAudioEntity::HandleFootstepEvent(tAudioEvent AudioEvent, float fVolum
             {
                 switch (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER))
                 {
-                case AE_SOUND_VIRTUALLY_PLAYING:;
                 case AE_SOUND_PHYSICALLY_PLAYING:
+                case AE_SOUND_VIRTUALLY_PLAYING:
                     AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER, false);
                     break;
                 }
@@ -363,8 +363,8 @@ void CAEPedAudioEntity::HandleFootstepEvent(tAudioEvent AudioEvent, float fVolum
             {
                 switch (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER))
                 {
-                case AE_SOUND_VIRTUALLY_PLAYING:;
                 case AE_SOUND_PHYSICALLY_PLAYING:
+                case AE_SOUND_VIRTUALLY_PLAYING:
                     AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER, false);
                     break;
                 }
@@ -390,8 +390,8 @@ void CAEPedAudioEntity::HandleFootstepEvent(tAudioEvent AudioEvent, float fVolum
             {
                 switch (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER))
                 {
-                case AE_SOUND_VIRTUALLY_PLAYING:;
                 case AE_SOUND_PHYSICALLY_PLAYING:
+                case AE_SOUND_VIRTUALLY_PLAYING:
                     AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER, false);
                     break;
                 }
@@ -417,8 +417,8 @@ void CAEPedAudioEntity::HandleFootstepEvent(tAudioEvent AudioEvent, float fVolum
             {
                 switch (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER))
                 {
-                case AE_SOUND_VIRTUALLY_PLAYING:;
                 case AE_SOUND_PHYSICALLY_PLAYING:
+                case AE_SOUND_VIRTUALLY_PLAYING:
                     AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER, false);
                     break;
                 }
@@ -444,8 +444,8 @@ void CAEPedAudioEntity::HandleFootstepEvent(tAudioEvent AudioEvent, float fVolum
             {
                 switch (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER))
                 {
-                case AE_SOUND_VIRTUALLY_PLAYING:;
                 case AE_SOUND_PHYSICALLY_PLAYING:
+                case AE_SOUND_VIRTUALLY_PLAYING:
                     AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER, false);
                     break;
                 }
@@ -471,8 +471,8 @@ void CAEPedAudioEntity::HandleFootstepEvent(tAudioEvent AudioEvent, float fVolum
             {
                 switch (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER))
                 {
-                case AE_SOUND_VIRTUALLY_PLAYING:;
                 case AE_SOUND_PHYSICALLY_PLAYING:
+                case AE_SOUND_VIRTUALLY_PLAYING:
                     AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_FOOTSTEPS_PLAYER, false);
                     break;
                 }
@@ -800,10 +800,7 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
     case WEAPONTYPE_VIBE2:
         AttackingSoundID = SND_GENRL_WEAPONS_DILDO;
         break;
-    case WEAPONTYPE_FLOWERS:
-        AttackingSoundID = SND_GENRL_WEAPONS_FLOWER_STRIKE;
-        fFrequencyVariance = 0.07f;
-        break;
+    // no flower strike on the PS2: its switch loads eleven sounds (0x55DF50), the flowers take the default's
     default:
         AttackingSoundID = -1;
         break;

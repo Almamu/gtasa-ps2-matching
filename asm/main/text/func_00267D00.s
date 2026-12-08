@@ -19,7 +19,7 @@ glabel func_00267D00
     /* 167E98 00267D18 2D280000 */   daddu     $a1, $zero, $zero
     /* 167E9C 00267D1C 69004010 */  beqz       $v0, .L00267EC4
     /* 167EA0 00267D20 00000000 */   nop
-    /* 167EA4 00267D24 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 167EA4 00267D24 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 167EA8 00267D28 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 167EAC 00267D2C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 167EB0 00267D30 C0180400 */  sll        $v1, $a0, 3
@@ -27,7 +27,7 @@ glabel func_00267D00
     /* 167EB8 00267D38 00190300 */  sll        $v1, $v1, 4
     /* 167EBC 00267D3C 23186400 */  subu       $v1, $v1, $a0
     /* 167EC0 00267D40 80180300 */  sll        $v1, $v1, 2
-    /* 167EC4 00267D44 388C090C */  jal        func_002630E0
+    /* 167EC4 00267D44 388C090C */  jal        IsPlayerInRemoteMode__11CPlayerInfoFv
     /* 167EC8 00267D48 21204300 */   addu      $a0, $v0, $v1
     /* 167ECC 00267D4C 5D004014 */  bnez       $v0, .L00267EC4
     /* 167ED0 00267D50 FFFF0424 */   addiu     $a0, $zero, -0x1

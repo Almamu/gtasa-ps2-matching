@@ -111,7 +111,7 @@ glabel func_001A0940
     /* A0C40 001A0AC0 25104300 */  or         $v0, $v0, $v1
     /* A0C44 001A0AC4 3400A2A0 */  sb         $v0, 0x34($a1)
   .L001A0AC8:
-    /* A0C48 001A0AC8 7088060C */  jal        func_001A21C0
+    /* A0C48 001A0AC8 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* A0C4C 001A0ACC 2D200002 */   daddu     $a0, $s0, $zero
     /* A0C50 001A0AD0 DC05028E */  lw         $v0, 0x5DC($s0)
     /* A0C54 001A0AD4 32000324 */  addiu      $v1, $zero, 0x32
@@ -150,7 +150,7 @@ glabel func_001A0940
     /* A0CD0 001A0B50 B804048E */  lw         $a0, 0x4B8($s0)
     /* A0CD4 001A0B54 03008010 */  beqz       $a0, .L001A0B64
     /* A0CD8 001A0B58 00000000 */   nop
-    /* A0CDC 001A0B5C 5897090C */  jal        func_00265D60
+    /* A0CDC 001A0B5C 5897090C */  jal        SetInitialState__14CPlayerPedDataFv
     /* A0CE0 001A0B60 00000000 */   nop
   .L001A0B64:
     /* A0CE4 001A0B64 1000BFDF */  ld         $ra, 0x10($sp)

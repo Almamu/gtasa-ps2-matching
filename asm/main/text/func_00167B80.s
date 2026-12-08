@@ -11,7 +11,7 @@ nonmatching func_00167B80, 0x8
 
 glabel func_00167B80
     /* 67D00 00167B80 04FC0508 */  j          func_0017F010
-    /* 67D04 00167B84 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 67D04 00167B84 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
 endlabel func_00167B80
     /* 67D08 00167B88 00000000 */  nop
     /* 67D0C 00167B8C 00000000 */  nop

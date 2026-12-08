@@ -54,7 +54,7 @@ glabel func_00430EC0
     /* 3310E0 00430F60 2D204002 */   daddu     $a0, $s2, $zero
     /* 3310E4 00430F64 03004010 */  beqz       $v0, .L00430F74
     /* 3310E8 00430F68 00000000 */   nop
-    /* 3310EC 00430F6C 54C1100C */  jal        func_00430550
+    /* 3310EC 00430F6C 54C1100C */  jal        UpdateBopping__19CTaskSimpleCarDriveFv
     /* 3310F0 00430F70 2D204002 */   daddu     $a0, $s2, $zero
   .L00430F74:
     /* 3310F4 00430F74 7000013C */  lui        $at, %hi(D_006FE644)

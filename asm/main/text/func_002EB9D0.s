@@ -90,7 +90,7 @@ glabel RegisterReference__7CEntityFPP7CEntity
   .L002EBAE8:
     /* 1EBC68 002EBAE8 21006014 */  bnez       $v1, .L002EBB70
     /* 1EBC6C 002EBAEC 00000000 */   nop
-    /* 1EBC70 002EBAF0 2C08948F */  lw         $s4, %gp_rel(D_0066BA1C)($gp)
+    /* 1EBC70 002EBAF0 2C08948F */  lw         $s4, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1EBC74 002EBAF4 0800938E */  lw         $s3, 0x8($s4)
     /* 1EBC78 002EBAF8 2D206002 */  daddu      $a0, $s3, $zero
     /* 1EBC7C 002EBAFC 1C008010 */  beqz       $a0, .L002EBB70

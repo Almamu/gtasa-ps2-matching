@@ -119,7 +119,7 @@ glabel func_0059BF00
     /* 49C20C 0059C08C 2D100000 */  daddu      $v0, $zero, $zero
     /* 49C210 0059C090 B0E0238C */  lw         $v1, %lo(D_006FE0B0)($at)
     /* 49C214 0059C094 3A020010 */  b          .L0059C980
-    /* 49C218 0059C098 C80483A3 */   sb        $v1, %gp_rel(D_0066B6B8)($gp)
+    /* 49C218 0059C098 C80483A3 */   sb        $v1, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
     /* 49C21C 0059C09C 00000000 */  nop
   jlabel .L0059C0A0
     /* 49C220 0059C0A0 F4DD070C */  jal        func_001F77D0
@@ -207,7 +207,7 @@ glabel func_0059BF00
     /* 49C348 0059C1C8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 49C34C 0059C1CC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 49C350 0059C1D0 DCFE070C */  jal        func_001FFB70
-    /* 49C354 0059C1D4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 49C354 0059C1D4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 49C358 0059C1D8 0000598C */  lw         $t9, 0x0($v0)
     /* 49C35C 0059C1DC 2D804000 */  daddu      $s0, $v0, $zero
     /* 49C360 0059C1E0 D000398F */  lw         $t9, 0xD0($t9)
@@ -269,7 +269,7 @@ glabel func_0059BF00
     /* 49C430 0059C2B0 03008314 */  bne        $a0, $v1, .L0059C2C0
     /* 49C434 0059C2B4 00000000 */   nop
     /* 49C438 0059C2B8 C8FB050C */  jal        func_0017EF20
-    /* 49C43C 0059C2BC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 49C43C 0059C2BC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
   .L0059C2C0:
     /* 49C440 0059C2C0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 49C444 0059C2C4 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
@@ -286,7 +286,7 @@ glabel func_0059BF00
     /* 49C468 0059C2E8 F4DD070C */  jal        func_001F77D0
     /* 49C46C 0059C2EC 05000524 */   addiu     $a1, $zero, 0x5
     /* 49C470 0059C2F0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49C474 0059C2F4 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 49C474 0059C2F4 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 49C478 0059C2F8 B0E022C4 */  lwc1       $f2, %lo(D_006FE0B0)($at)
     /* 49C47C 0059C2FC 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 49C480 0059C300 B4E021C4 */  lwc1       $f1, %lo(D_006FE0B4)($at)

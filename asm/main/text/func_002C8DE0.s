@@ -13,11 +13,11 @@ glabel GetDefaultCabDriverModel__10CStreamingFv
     /* 1C8F60 002C8DE0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1C8F64 002C8DE4 6000023C */  lui        $v0, %hi(D_005FF240)
     /* 1C8F68 002C8DE8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1C8F6C 002C8DEC 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1C8F6C 002C8DEC 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C8F70 002C8DF0 0000B07F */  sq         $s0, 0x0($sp)
     /* 1C8F74 002C8DF4 40F24224 */  addiu      $v0, $v0, %lo(D_005FF240)
     /* 1C8F78 002C8DF8 980D848F */  lw         $a0, %gp_rel(D_0066BF88)($gp)
-    /* 1C8F7C 002C8DFC 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1C8F7C 002C8DFC 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C8F80 002C8E00 80200400 */  sll        $a0, $a0, 2
     /* 1C8F84 002C8E04 21104400 */  addu       $v0, $v0, $a0
     /* 1C8F88 002C8E08 0000428C */  lw         $v0, 0x0($v0)

@@ -777,8 +777,9 @@ void CAEWeaponAudioEntity::PlayFlameThrowerSounds(CPhysical *pParentPhysical, In
 
     if (FlameID != -1)
     {
+        // the PS2 adds -20 to the volume, the constant first (0x5976A0)
         ScratchSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, FlameID, this, pParentPhysical->GetPosition(),
-                                fEventVolume - 20.0f, 2.0f,
+                                -20.0f + fEventVolume, 2.0f,
                                 fFrequencyScalingFactor * 0.7937f, 1.0f, 0, 0x84, 0.0f, 0);
         ScratchSound.RegisterWithPhysicalEntity(pParentPhysical);
         ScratchSound.SetAudioEvent(AE_WEAPON_SOUND_CAT_FLAME);

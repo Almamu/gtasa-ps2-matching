@@ -127,7 +127,7 @@ glabel func_0023B3A0
     /* 13B6C4 0023B544 2D204000 */  daddu      $a0, $v0, $zero
     /* 13B6C8 0023B548 2C010524 */  addiu      $a1, $zero, 0x12C
     /* 13B6CC 0023B54C 96000624 */  addiu      $a2, $zero, 0x96
-    /* 13B6D0 0023B550 0C1E090C */  jal        func_00247830
+    /* 13B6D0 0023B550 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 13B6D4 0023B554 2D380000 */   daddu     $a3, $zero, $zero
     /* 13B6D8 0023B558 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 13B6DC 0023B55C 13000010 */  b          .L0023B5AC

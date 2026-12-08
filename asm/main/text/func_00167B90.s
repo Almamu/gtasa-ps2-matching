@@ -12,6 +12,6 @@ nonmatching __dl__8CVehicleFPv, 0xC
 glabel __dl__8CVehicleFPv
     /* 67D10 00167B90 2D288000 */  daddu      $a1, $a0, $zero
     /* 67D14 00167B94 F0FB0508 */  j          func_0017EFC0
-    /* 67D18 00167B98 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 67D18 00167B98 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
 endlabel __dl__8CVehicleFPv
     /* 67D1C 00167B9C 00000000 */  nop

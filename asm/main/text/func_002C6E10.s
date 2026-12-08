@@ -49,9 +49,9 @@ glabel func_002C6E10
     /* 1C701C 002C6E9C 00000000 */   nop
   .L002C6EA0:
     /* 1C7020 002C6EA0 22003086 */  lh         $s0, 0x22($s1)
-    /* 1C7024 002C6EA4 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1C7024 002C6EA4 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C7028 002C6EA8 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 1C702C 002C6EAC 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1C702C 002C6EAC 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C7030 002C6EB0 40201000 */  sll        $a0, $s0, 1
     /* 1C7034 002C6EB4 21209000 */  addu       $a0, $a0, $s0
     /* 1C7038 002C6EB8 80200400 */  sll        $a0, $a0, 2

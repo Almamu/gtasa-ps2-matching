@@ -71,7 +71,7 @@ glabel Shop_FurnishEdges__10Interior_cFv
     /* 3A99B4 004A9834 2D288002 */  daddu      $a1, $s4, $zero
     /* 3A99B8 004A9838 2D306002 */  daddu      $a2, $s3, $zero
     /* 3A99BC 004A983C 2D380002 */  daddu      $a3, $s0, $zero
-    /* 3A99C0 004A9840 88A4120C */  jal        func_004A9220
+    /* 3A99C0 004A9840 88A4120C */  jal        Shop_PlaceEdgeUnits__10Interior_cFiiii
     /* 3A99C4 004A9844 2D400000 */   daddu     $t0, $zero, $zero
     /* 3A99C8 004A9848 21986202 */  addu       $s3, $s3, $v0
     /* 3A99CC 004A984C 2A107102 */  slt        $v0, $s3, $s1
@@ -127,7 +127,7 @@ glabel Shop_FurnishEdges__10Interior_cFv
     /* 3A9A7C 004A98FC 2D288002 */  daddu      $a1, $s4, $zero
     /* 3A9A80 004A9900 2D300000 */  daddu      $a2, $zero, $zero
     /* 3A9A84 004A9904 2D386002 */  daddu      $a3, $s3, $zero
-    /* 3A9A88 004A9908 88A4120C */  jal        func_004A9220
+    /* 3A9A88 004A9908 88A4120C */  jal        Shop_PlaceEdgeUnits__10Interior_cFiiii
     /* 3A9A8C 004A990C 01000824 */   addiu     $t0, $zero, 0x1
     /* 3A9A90 004A9910 21986202 */  addu       $s3, $s3, $v0
     /* 3A9A94 004A9914 FFFF0226 */  addiu      $v0, $s0, -0x1
@@ -185,7 +185,7 @@ glabel Shop_FurnishEdges__10Interior_cFv
     /* 3A9B4C 004A99CC 2D288002 */  daddu      $a1, $s4, $zero
     /* 3A9B50 004A99D0 2D302002 */  daddu      $a2, $s1, $zero
     /* 3A9B54 004A99D4 2D386002 */  daddu      $a3, $s3, $zero
-    /* 3A9B58 004A99D8 88A4120C */  jal        func_004A9220
+    /* 3A9B58 004A99D8 88A4120C */  jal        Shop_PlaceEdgeUnits__10Interior_cFiiii
     /* 3A9B5C 004A99DC 03000824 */   addiu     $t0, $zero, 0x3
     /* 3A9B60 004A99E0 21986202 */  addu       $s3, $s3, $v0
     /* 3A9B64 004A99E4 FFFF0226 */  addiu      $v0, $s0, -0x1
@@ -215,7 +215,7 @@ glabel Shop_FurnishEdges__10Interior_cFv
     /* 3A9BB8 004A9A38 FFFF0626 */  addiu      $a2, $s0, -0x1
     /* 3A9BBC 004A9A3C 2D204002 */  daddu      $a0, $s2, $zero
     /* 3A9BC0 004A9A40 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3A9BC4 004A9A44 E8A7120C */  jal        func_004A9FA0
+    /* 3A9BC4 004A9A44 E8A7120C */  jal        Shop_AddShelfInfo__10Interior_cFiii
     /* 3A9BC8 004A9A48 02000724 */   addiu     $a3, $zero, 0x2
     /* 3A9BCC 004A9A4C 00000000 */  nop
   .L004A9A50:
@@ -262,7 +262,7 @@ glabel Shop_FurnishEdges__10Interior_cFv
     /* 3A9C60 004A9AE0 2D204002 */  daddu      $a0, $s2, $zero
     /* 3A9C64 004A9AE4 01000524 */  addiu      $a1, $zero, 0x1
     /* 3A9C68 004A9AE8 2D306002 */  daddu      $a2, $s3, $zero
-    /* 3A9C6C 004A9AEC E8A7120C */  jal        func_004A9FA0
+    /* 3A9C6C 004A9AEC E8A7120C */  jal        Shop_AddShelfInfo__10Interior_cFiii
     /* 3A9C70 004A9AF0 03000724 */   addiu     $a3, $zero, 0x3
     /* 3A9C74 004A9AF4 00000000 */  nop
   .L004A9AF8:
@@ -282,7 +282,7 @@ glabel Shop_FurnishEdges__10Interior_cFv
     /* 3A9CA8 004A9B28 FFFF2526 */  addiu      $a1, $s1, -0x1
     /* 3A9CAC 004A9B2C 2D204002 */  daddu      $a0, $s2, $zero
     /* 3A9CB0 004A9B30 2D306002 */  daddu      $a2, $s3, $zero
-    /* 3A9CB4 004A9B34 E8A7120C */  jal        func_004A9FA0
+    /* 3A9CB4 004A9B34 E8A7120C */  jal        Shop_AddShelfInfo__10Interior_cFiii
     /* 3A9CB8 004A9B38 01000724 */   addiu     $a3, $zero, 0x1
     /* 3A9CBC 004A9B3C 00000000 */  nop
   .L004A9B40:

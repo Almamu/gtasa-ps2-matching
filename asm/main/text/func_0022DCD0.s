@@ -124,7 +124,7 @@ glabel CreateEffects__7CEntityFv
     /* 12DFF8 0022DE78 30008826 */   addiu     $t0, $s4, 0x30
     /* 12DFFC 0022DE7C 0400548C */  lw         $s4, 0x4($v0)
     /* 12E000 0022DE80 2DB04000 */  daddu      $s6, $v0, $zero
-    /* 12E004 0022DE84 00FD0C0C */  jal        func_0033F400
+    /* 12E004 0022DE84 00FD0C0C */  jal        RwFrameSetIdentity
     /* 12E008 0022DE88 2D208002 */   daddu     $a0, $s4, $zero
     /* 12E00C 0022DE8C 6000023C */  lui        $v0, %hi(D_005F9C80)
     /* 12E010 0022DE90 6000033C */  lui        $v1, %hi(D_005F9C90)

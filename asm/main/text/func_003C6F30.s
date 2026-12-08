@@ -39,7 +39,7 @@ glabel func_003C6F30
     /* 2C7110 003C6F90 88000424 */   addiu     $a0, $zero, 0x88
     /* 2C7114 003C6F94 C0880A0C */  jal        func_002A2300
     /* 2C7118 003C6F98 68010424 */   addiu     $a0, $zero, 0x168
-    /* 2C711C 003C6F9C 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 2C711C 003C6F9C 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 2C7120 003C6FA0 7100023C */  lui        $v0, %hi(D_00709840)
     /* 2C7124 003C6FA4 40984224 */  addiu      $v0, $v0, %lo(D_00709840)
     /* 2C7128 003C6FA8 FFFF0424 */  addiu      $a0, $zero, -0x1

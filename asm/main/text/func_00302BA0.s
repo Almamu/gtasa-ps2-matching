@@ -273,7 +273,7 @@ glabel func_00302BA0
     /* 2030B8 00302F38 5801A227 */  addiu      $v0, $sp, 0x158
     /* 2030BC 00302F3C 0000C0AF */  sw         $zero, 0x0($fp)
     /* 2030C0 00302F40 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 2030C4 00302F44 9C31090C */  jal        func_0024C670
+    /* 2030C4 00302F44 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 2030C8 00302F48 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2030CC 00302F4C 8C0124C6 */  lwc1       $f4, 0x18C($s1)
     /* 2030D0 00302F50 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)

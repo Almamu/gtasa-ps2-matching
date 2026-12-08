@@ -149,7 +149,7 @@ glabel func_00422680
     /* 3229E4 00422864 00000000 */   nop
     /* 3229E8 00422868 2D204000 */  daddu      $a0, $v0, $zero
     /* 3229EC 0042286C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3229F0 00422870 CC890E0C */  jal        func_003A2730
+    /* 3229F0 00422870 CC890E0C */  jal        HasEmptySlot__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 3229F4 00422874 2D300000 */   daddu     $a2, $zero, $zero
     /* 3229F8 00422878 03004010 */  beqz       $v0, .L00422888
     /* 3229FC 0042287C 6000A427 */   addiu     $a0, $sp, 0x60

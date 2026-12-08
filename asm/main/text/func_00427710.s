@@ -275,7 +275,7 @@ glabel func_00427710
     /* 327C70 00427AF0 01000524 */  addiu      $a1, $zero, 0x1
     /* 327C74 00427AF4 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 327C78 00427AF8 140040AC */   sw        $zero, 0x14($v0)
-    /* 327C7C 00427AFC 7088060C */  jal        func_001A21C0
+    /* 327C7C 00427AFC 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* 327C80 00427B00 2D200002 */   daddu     $a0, $s0, $zero
     /* 327C84 00427B04 09000010 */  b          .L00427B2C
     /* 327C88 00427B08 2D202002 */   daddu     $a0, $s1, $zero
@@ -1268,7 +1268,7 @@ glabel func_00427710
     /* 328AAC 0042892C 00000000 */   nop
     /* 328AB0 00428930 0C005014 */  bne        $v0, $s0, .L00428964
     /* 328AB4 00428934 00000000 */   nop
-    /* 328AB8 00428938 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 328AB8 00428938 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 328ABC 0042893C 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 328AC0 00428940 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 328AC4 00428944 2D280000 */  daddu      $a1, $zero, $zero

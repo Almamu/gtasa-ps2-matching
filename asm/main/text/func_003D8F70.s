@@ -57,7 +57,7 @@ glabel func_003D8F70
     /* 2D9194 003D9014 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 2D9198 003D9018 2D20A002 */  daddu      $a0, $s5, $zero
     /* 2D919C 003D901C C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 2D91A0 003D9020 C03A0A0C */  jal        func_0028EB00
+    /* 2D91A0 003D9020 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 2D91A4 003D9024 2D380000 */   daddu     $a3, $zero, $zero
     /* 2D91A8 003D9028 3C241000 */  dsll32     $a0, $s0, 16
     /* 2D91AC 003D902C 3F240400 */  dsra32     $a0, $a0, 16

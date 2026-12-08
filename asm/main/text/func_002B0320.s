@@ -75,7 +75,7 @@ glabel func_002B0320
     /* 1B0590 002B0410 14BB0A0C */  jal        func_002AEC50
     /* 1B0594 002B0414 00000000 */   nop
   .L002B0418:
-    /* 1B0598 002B0418 C8048293 */  lbu        $v0, %gp_rel(D_0066B6B8)($gp)
+    /* 1B0598 002B0418 C8048293 */  lbu        $v0, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
     /* 1B059C 002B041C 03004014 */  bnez       $v0, .L002B042C
     /* 1B05A0 002B0420 00000000 */   nop
     /* 1B05A4 002B0424 9CBB0A0C */  jal        func_002AEE70

@@ -11,7 +11,7 @@ nonmatching func_00581100, 0xC
 
 glabel func_00581100
     /* 481280 00581100 8800043C */  lui        $a0, %hi(D_00881A40)
-    /* 481284 00581104 8CA71508 */  j          func_00569E30
+    /* 481284 00581104 8CA71508 */  j          IsVehicleRadioActive__20CAERadioTrackManagerFv
     /* 481288 00581108 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
 endlabel func_00581100
     /* 48128C 0058110C 00000000 */  nop

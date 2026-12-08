@@ -51,7 +51,7 @@ glabel func_002A1E30
     /* 1A2044 002A1EC4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2048 002A1EC8 06A30046 */  mov.s      $f12, $f20
     /* 1A204C 002A1ECC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1A2050 002A1ED0 F8CB090C */  jal        func_00272FE0
+    /* 1A2050 002A1ED0 F8CB090C */  jal        RequestObjectsInDirection__9CRendererFRC7CVectorfi
     /* 1A2054 002A1ED4 80000524 */   addiu     $a1, $zero, 0x80
     /* 1A2058 002A1ED8 A4100B0C */  jal        func_002C4290
     /* 1A205C 002A1EDC 2D202002 */   daddu     $a0, $s1, $zero

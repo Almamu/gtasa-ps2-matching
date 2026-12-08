@@ -1354,7 +1354,7 @@ glabel func_003AC740
     /* 2ADCA0 003ADB20 CB00A012 */  beqz       $s5, .L003ADE50
     /* 2ADCA4 003ADB24 00000000 */   nop
   .L003ADB28:
-    /* 2ADCA8 003ADB28 2C08918F */  lw         $s1, %gp_rel(D_0066BA1C)($gp)
+    /* 2ADCA8 003ADB28 2C08918F */  lw         $s1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 2ADCAC 003ADB2C C4000010 */  b          .L003ADE40
     /* 2ADCB0 003ADB30 0800338E */   lw        $s3, 0x8($s1)
     /* 2ADCB4 003ADB34 00000000 */  nop

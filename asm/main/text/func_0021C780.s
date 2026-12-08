@@ -162,13 +162,13 @@ glabel func_0021C780
     /* 11CB18 0021C998 51002292 */  lbu        $v0, 0x51($s1)
     /* 11CB1C 0021C99C 03004010 */  beqz       $v0, .L0021C9AC
     /* 11CB20 0021C9A0 00000000 */   nop
-    /* 11CB24 0021C9A4 5C7C080C */  jal        func_0021F170
+    /* 11CB24 0021C9A4 5C7C080C */  jal        ProcessFade__7CCameraFv
     /* 11CB28 0021C9A8 2D202002 */   daddu     $a0, $s1, $zero
   .L0021C9AC:
     /* 11CB2C 0021C9AC 52002292 */  lbu        $v0, 0x52($s1)
     /* 11CB30 0021C9B0 03004010 */  beqz       $v0, .L0021C9C0
     /* 11CB34 0021C9B4 00000000 */   nop
-    /* 11CB38 0021C9B8 B87C080C */  jal        func_0021F2E0
+    /* 11CB38 0021C9B8 B87C080C */  jal        ProcessMusicFade__7CCameraFv
     /* 11CB3C 0021C9BC 2D202002 */   daddu     $a0, $s1, $zero
   .L0021C9C0:
     /* 11CB40 0021C9C0 3D002292 */  lbu        $v0, 0x3D($s1)
@@ -327,7 +327,7 @@ glabel func_0021C780
   .L0021CBF4:
     /* 11CD74 0021CBF4 2D202002 */  daddu      $a0, $s1, $zero
   .L0021CBF8:
-    /* 11CD78 0021CBF8 309B080C */  jal        func_00226CC0
+    /* 11CD78 0021CBF8 309B080C */  jal        ProcessShake__7CCameraFv
     /* 11CD7C 0021CBFC 00000000 */   nop
     /* 11CD80 0021CC00 58002292 */  lbu        $v0, 0x58($s1)
     /* 11CD84 0021CC04 03004010 */  beqz       $v0, .L0021CC14

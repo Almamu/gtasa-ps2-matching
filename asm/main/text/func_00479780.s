@@ -499,7 +499,7 @@ glabel func_00479780
     /* 379FBC 00479E3C DC00A527 */  addiu      $a1, $sp, 0xDC
     /* 379FC0 00479E40 D800A627 */  addiu      $a2, $sp, 0xD8
     /* 379FC4 00479E44 DC00A0AF */  sw         $zero, 0xDC($sp)
-    /* 379FC8 00479E48 10E9110C */  jal        func_0047A440
+    /* 379FC8 00479E48 10E9110C */  jal        GetNearestAttractorInRange__17CAttractorScannerCFRP9C2dEffectRP7CEntity
     /* 379FCC 00479E4C D800A0AF */   sw        $zero, 0xD8($sp)
     /* 379FD0 00479E50 DC00A58F */  lw         $a1, 0xDC($sp)
     /* 379FD4 00479E54 4000A010 */  beqz       $a1, .L00479F58

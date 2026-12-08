@@ -368,7 +368,7 @@ glabel func_001C7780
     /* C7E1C 001C7C9C 00000000 */   nop
     /* C7E20 001C7CA0 0D002216 */  bne        $s1, $v0, .L001C7CD8
     /* C7E24 001C7CA4 00000000 */   nop
-    /* C7E28 001C7CA8 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* C7E28 001C7CA8 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* C7E2C 001C7CAC 7100033C */  lui        $v1, %hi(D_007096D0)
     /* C7E30 001C7CB0 D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)
     /* C7E34 001C7CB4 C0200500 */  sll        $a0, $a1, 3

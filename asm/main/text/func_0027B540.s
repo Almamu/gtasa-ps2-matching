@@ -18,7 +18,7 @@ glabel func_0027B540
     /* 17B6D4 0027B554 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17B6D8 0027B558 2809838F */  lw         $v1, %gp_rel(D_0066BB18)($gp)
     /* 17B6DC 0027B55C 7809828F */  lw         $v0, %gp_rel(D_0066BB68)($gp)
-    /* 17B6E0 0027B560 300984AF */  sw         $a0, %gp_rel(D_0066BB20)($gp)
+    /* 17B6E0 0027B560 300984AF */  sw         $a0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 17B6E4 0027B564 09F84000 */  jalr       $v0
     /* 17B6E8 0027B568 340983AF */   sw        $v1, %gp_rel(D_0066BB24)($gp)
     /* 17B6EC 0027B56C 2D804000 */  daddu      $s0, $v0, $zero

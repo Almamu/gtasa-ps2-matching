@@ -36,17 +36,17 @@ glabel func_001AD050
     /* AD228 001AD0A8 2DA00000 */  daddu      $s4, $zero, $zero
     /* AD22C 001AD0AC 00000000 */  nop
   .L001AD0B0:
-    /* AD230 001AD0B0 8000103C */  lui        $s0, %hi(D_007FE7B0)
+    /* AD230 001AD0B0 8000103C */  lui        $s0, %hi(ms_pedsLoaded__10CStreaming)
     /* AD234 001AD0B4 2DB80000 */  daddu      $s7, $zero, $zero
-    /* AD238 001AD0B8 B0E71026 */  addiu      $s0, $s0, %lo(D_007FE7B0)
+    /* AD238 001AD0B8 B0E71026 */  addiu      $s0, $s0, %lo(ms_pedsLoaded__10CStreaming)
     /* AD23C 001AD0BC 00000000 */  nop
   .L001AD0C0:
     /* AD240 001AD0C0 0000138E */  lw         $s3, 0x0($s0)
     /* AD244 001AD0C4 6C006006 */  bltz       $s3, .L001AD278
     /* AD248 001AD0C8 40101300 */   sll       $v0, $s3, 1
-    /* AD24C 001AD0CC 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* AD24C 001AD0CC 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* AD250 001AD0D0 21205300 */  addu       $a0, $v0, $s3
-    /* AD254 001AD0D4 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* AD254 001AD0D4 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* AD258 001AD0D8 80200400 */  sll        $a0, $a0, 2
     /* AD25C 001AD0DC 01000224 */  addiu      $v0, $zero, 0x1
     /* AD260 001AD0E0 21186400 */  addu       $v1, $v1, $a0

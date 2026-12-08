@@ -23,7 +23,7 @@ glabel func_001C50A0
     /* C5248 001C50C8 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* C524C 001C50CC 2D282002 */  daddu      $a1, $s1, $zero
     /* C5250 001C50D0 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* C5254 001C50D4 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* C5254 001C50D4 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* C5258 001C50D8 86650046 */  mov.s      $f22, $f12
     /* C525C 001C50DC 466D0046 */  mov.s      $f21, $f13
     /* C5260 001C50E0 C8FB050C */  jal        func_0017EF20
@@ -53,7 +53,7 @@ glabel func_001C50A0
     /* C52B8 001C5138 2D280000 */   daddu     $a1, $zero, $zero
     /* C52BC 001C513C 6F00043C */  lui        $a0, %hi(D_006F4E50)
     /* C52C0 001C5140 2D284002 */  daddu      $a1, $s2, $zero
-    /* C52C4 001C5144 20DC070C */  jal        func_001F7080
+    /* C52C4 001C5144 20DC070C */  jal        ClearStuckFlagForCar__14CStuckCarCheckFi
     /* C52C8 001C5148 504E8424 */   addiu     $a0, $a0, %lo(D_006F4E50)
     /* C52CC 001C514C CC05238E */  lw         $v1, 0x5CC($s1)
     /* C52D0 001C5150 05000224 */  addiu      $v0, $zero, 0x5

@@ -18,7 +18,7 @@ glabel func_004E4DF0
     /* 3E4F84 004E4E04 0C00828C */  lw         $v0, 0xC($a0)
     /* 3E4F88 004E4E08 06004010 */  beqz       $v0, .L004E4E24
     /* 3E4F8C 004E4E0C 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3E4F90 004E4E10 907B130C */  jal        func_004DEE40
+    /* 3E4F90 004E4E10 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E4F94 004E4E14 00000000 */   nop
     /* 3E4F98 004E4E18 FF004230 */  andi       $v0, $v0, 0xFF
     /* 3E4F9C 004E4E1C 03004014 */  bnez       $v0, .L004E4E2C

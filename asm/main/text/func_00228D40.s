@@ -111,7 +111,7 @@ glabel func_00228D40
     /* 12903C 00228EBC C4A2080C */  jal        func_00228B10
     /* 129040 00228EC0 2D200002 */   daddu     $a0, $s0, $zero
     /* 129044 00228EC4 7000043C */  lui        $a0, %hi(gHandShaker)
-    /* 129048 00228EC8 3CA0080C */  jal        func_002280F0
+    /* 129048 00228EC8 3CA0080C */  jal        Reset__11CHandShakerFv
     /* 12904C 00228ECC C0E28424 */   addiu     $a0, $a0, %lo(gHandShaker)
     /* 129050 00228ED0 C9000010 */  b          .L002291F8
     /* 129054 00228ED4 2D900000 */   daddu     $s2, $zero, $zero

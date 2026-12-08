@@ -14,7 +14,7 @@ glabel func_002A1780
     /* 1A1904 002A1784 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 1A1908 002A1788 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1A190C 002A178C 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1A1910 002A1790 84098893 */  lbu        $t0, %gp_rel(D_0066BB74)($gp)
+    /* 1A1910 002A1790 84098893 */  lbu        $t0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A1914 002A1794 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 1A1918 002A1798 01000924 */  addiu      $t1, $zero, 0x1
     /* 1A191C 002A179C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
@@ -37,7 +37,7 @@ glabel func_002A1780
     /* 1A1960 002A17E0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A1964 002A17E4 00608244 */  mtc1       $v0, $f12
     /* 1A1968 002A17E8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A196C 002A17EC 486A080C */  jal        func_0021A920
+    /* 1A196C 002A17EC 486A080C */  jal        Fade__7CCameraFfs
     /* 1A1970 002A17F0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A1974 002A17F4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1A1978 002A17F8 0800E003 */  jr         $ra

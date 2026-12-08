@@ -30,7 +30,7 @@ glabel func_002AA8E0
     /* 1AAAA4 002AA924 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 1AAAA8 002AA928 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1AAAAC 002AA92C 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1AAAB0 002AA930 84098993 */  lbu        $t1, %gp_rel(D_0066BB74)($gp)
+    /* 1AAAB0 002AA930 84098993 */  lbu        $t1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AAAB4 002AA934 89E62690 */  lbu        $a2, %lo(D_006FE689)($at)
     /* 1AAAB8 002AA938 C0280900 */  sll        $a1, $t1, 3
     /* 1AAABC 002AA93C 2328A900 */  subu       $a1, $a1, $t1

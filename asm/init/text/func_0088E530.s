@@ -201,7 +201,7 @@ glabel func_0088E530
     /* E8C 0088E80C 00000000 */   nop
     /* E90 0088E810 C006160C */  jal        Init__11CAudioZonesFv
     /* E94 0088E814 00000000 */   nop
-    /* E98 0088E818 D4FE0A0C */  jal        func_002BFB50
+    /* E98 0088E818 D4FE0A0C */  jal        InitImageList__10CStreamingFv
     /* E9C 0088E81C 00000000 */   nop
     /* EA0 0088E820 CC53220C */  jal        func_00894F30
     /* EA4 0088E824 00000000 */   nop

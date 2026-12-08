@@ -46,7 +46,7 @@ glabel func_003F7670
     /* 2F7868 003F76E8 00000000 */   nop
     /* 2F786C 003F76EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F7870 003F76F0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 2F7874 003F76F4 CC890E0C */  jal        func_003A2730
+    /* 2F7874 003F76F4 CC890E0C */  jal        HasEmptySlot__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 2F7878 003F76F8 2D302002 */   daddu     $a2, $s1, $zero
     /* 2F787C 003F76FC 0B004010 */  beqz       $v0, .L003F772C
     /* 2F7880 003F7700 24000424 */   addiu     $a0, $zero, 0x24

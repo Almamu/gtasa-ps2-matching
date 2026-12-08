@@ -80,8 +80,8 @@ glabel func_004581F0
     /* 358470 004582F0 0800228E */   lw        $v0, 0x8($s1)
   .L004582F4:
     /* 358474 004582F4 B404038E */  lw         $v1, 0x4B4($s0)
-    /* 358478 004582F8 6500013C */  lui        $at, %hi(D_00651488)
-    /* 35847C 004582FC 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 358478 004582F8 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 35847C 004582FC 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 358480 00458300 7402638C */  lw         $v1, 0x274($v1)
     /* 358484 00458304 2A084300 */  slt        $at, $v0, $v1
     /* 358488 00458308 20002010 */  beqz       $at, .L0045838C

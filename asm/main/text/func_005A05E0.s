@@ -237,7 +237,7 @@ glabel func_005A05E0
     /* 4A0AAC 005A092C 00004290 */  lbu        $v0, 0x0($v0)
     /* 4A0AB0 005A0930 1D004010 */  beqz       $v0, .L005A09A8
     /* 4A0AB4 005A0934 00000000 */   nop
-    /* 4A0AB8 005A0938 F89E050C */  jal        func_00167BE0
+    /* 4A0AB8 005A0938 F89E050C */  jal        GetRemapIndex__8CVehicleFv
     /* 4A0ABC 005A093C 2D204002 */   daddu     $a0, $s2, $zero
     /* 4A0AC0 005A0940 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4A0AC4 005A0944 06004310 */  beq        $v0, $v1, .L005A0960

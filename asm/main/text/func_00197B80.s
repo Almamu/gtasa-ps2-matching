@@ -93,7 +93,7 @@ glabel func_00197B80
     /* 97E28 00197CA8 140080C4 */  lwc1       $f0, 0x14($a0)
     /* 97E2C 00197CAC 40AD0046 */  add.s      $f21, $f21, $f0
   .L00197CB0:
-    /* 97E30 00197CB0 7409040C */  jal        func_001025D0
+    /* 97E30 00197CB0 7409040C */  jal        RpAnimBlendGetNextAssociation__FP21CAnimBlendAssociation
     /* 97E34 00197CB4 00000000 */   nop
     /* 97E38 00197CB8 2D204000 */  daddu      $a0, $v0, $zero
   .L00197CBC:

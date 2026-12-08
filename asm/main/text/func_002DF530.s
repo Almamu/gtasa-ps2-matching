@@ -26,7 +26,7 @@ glabel func_002DF530
     /* 1DF6E4 002DF564 0B000010 */  b          .L002DF594
     /* 1DF6E8 002DF568 0000508C */   lw        $s0, 0x0($v0)
   .L002DF56C:
-    /* 1DF6EC 002DF56C 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 1DF6EC 002DF56C 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1DF6F0 002DF570 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 1DF6F4 002DF574 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 1DF6F8 002DF578 C0180600 */  sll        $v1, $a2, 3

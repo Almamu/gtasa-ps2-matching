@@ -46,7 +46,7 @@ glabel func_004E4550
     /* 3E4744 004E45C4 25004292 */  lbu        $v0, 0x25($s2)
     /* 3E4748 004E45C8 19004014 */  bnez       $v0, .L004E4630
     /* 3E474C 004E45CC 00000000 */   nop
-    /* 3E4750 004E45D0 907B130C */  jal        func_004DEE40
+    /* 3E4750 004E45D0 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E4754 004E45D4 00000000 */   nop
     /* 3E4758 004E45D8 1E004010 */  beqz       $v0, .L004E4654
     /* 3E475C 004E45DC 70D18427 */   addiu     $a0, $gp, %gp_rel(D_00668360)
@@ -72,7 +72,7 @@ glabel func_004E4550
     /* 3E47A8 004E4628 0A000010 */  b          .L004E4654
     /* 3E47AC 004E462C 250042A2 */   sb        $v0, 0x25($s2)
   .L004E4630:
-    /* 3E47B0 004E4630 907B130C */  jal        func_004DEE40
+    /* 3E47B0 004E4630 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E47B4 004E4634 00000000 */   nop
     /* 3E47B8 004E4638 06004014 */  bnez       $v0, .L004E4654
     /* 3E47BC 004E463C 78D18427 */   addiu     $a0, $gp, %gp_rel(D_00668368)
@@ -230,7 +230,7 @@ glabel func_004E4550
     /* 3E49FC 004E487C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E4A00 004E4880 0B000012 */  beqz       $s0, .L004E48B0
     /* 3E4A04 004E4884 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3E4A08 004E4888 347B130C */  jal        func_004DECD0
+    /* 3E4A08 004E4888 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3E4A0C 004E488C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E4A10 004E4890 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 3E4A14 004E4894 2D200002 */  daddu      $a0, $s0, $zero

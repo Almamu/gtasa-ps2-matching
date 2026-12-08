@@ -545,7 +545,7 @@ glabel func_005654B0
     /* 465E3C 00565CBC 2D202002 */  daddu      $a0, $s1, $zero
     /* 465E40 00565CC0 160002A2 */  sb         $v0, 0x16($s0)
     /* 465E44 00565CC4 E2002282 */  lb         $v0, 0xE2($s1)
-    /* 465E48 00565CC8 7897150C */  jal        func_00565DE0
+    /* 465E48 00565CC8 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
     /* 465E4C 00565CCC 060002A2 */   sb        $v0, 0x6($s0)
     /* 465E50 00565CD0 09004010 */  beqz       $v0, .L00565CF8
     /* 465E54 00565CD4 00000000 */   nop

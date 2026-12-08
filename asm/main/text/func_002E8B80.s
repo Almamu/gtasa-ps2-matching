@@ -53,7 +53,7 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8D94 002E8C14 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1E8D98 002E8C18 07008210 */  beq        $a0, $v0, .L002E8C38
     /* 1E8D9C 002E8C1C 00000000 */   nop
-    /* 1E8DA0 002E8C20 9C070B0C */  jal        func_002C1E70
+    /* 1E8DA0 002E8C20 9C070B0C */  jal        HasVehicleUpgradeLoaded__10CStreamingFi
     /* 1E8DA4 002E8C24 00000000 */   nop
     /* 1E8DA8 002E8C28 03004014 */  bnez       $v0, .L002E8C38
     /* 1E8DAC 002E8C2C 00000000 */   nop
@@ -91,7 +91,7 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8E24 002E8CA4 00000000 */   nop
     /* 1E8E28 002E8CA8 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8E2C 002E8CAC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8E30 002E8CB0 04240F0C */  jal        func_003C9010
+    /* 1E8E30 002E8CB0 04240F0C */  jal        __ct__13CMonsterTruckFiUc
     /* 1E8E34 002E8CB4 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8CB8:
     /* 1E8E38 002E8CB8 5F000010 */  b          .L002E8E38
@@ -175,7 +175,7 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8F44 002E8DC4 00000000 */   nop
     /* 1E8F48 002E8DC8 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8F4C 002E8DCC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8F50 002E8DD0 9C630F0C */  jal        func_003D8E70
+    /* 1E8F50 002E8DD0 9C630F0C */  jal        __ct__8CTrailerFiUc
     /* 1E8F54 002E8DD4 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8DD8:
     /* 1E8F58 002E8DD8 17000010 */  b          .L002E8E38
@@ -200,7 +200,7 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8F98 002E8E18 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8F9C 002E8E1C 01000624 */  addiu      $a2, $zero, 0x1
     /* 1E8FA0 002E8E20 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8FA4 002E8E24 FC04050C */  jal        func_001413F0
+    /* 1E8FA4 002E8E24 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 1E8FA8 002E8E28 2D38C000 */   daddu     $a3, $a2, $zero
     /* 1E8FAC 002E8E2C 00000000 */  nop
   .L002E8E30:

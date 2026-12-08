@@ -15,7 +15,7 @@ glabel func_002B8F00
     /* 1B9088 002B8F08 2000B27F */  sq         $s2, 0x20($sp)
     /* 1B908C 002B8F0C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1B9090 002B8F10 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1B9094 002B8F14 2C08928F */  lw         $s2, %gp_rel(D_0066BA1C)($gp)
+    /* 1B9094 002B8F14 2C08928F */  lw         $s2, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1B9098 002B8F18 21000010 */  b          .L002B8FA0
     /* 1B909C 002B8F1C 0800518E */   lw        $s1, 0x8($s2)
   .L002B8F20:

@@ -277,7 +277,7 @@ glabel func_001A4E30
     /* A535C 001A51DC 00000000 */   nop
     /* A5360 001A51E0 3B004010 */  beqz       $v0, .L001A52D0
     /* A5364 001A51E4 00000000 */   nop
-    /* A5368 001A51E8 2C08948F */  lw         $s4, %gp_rel(D_0066BA1C)($gp)
+    /* A5368 001A51E8 2C08948F */  lw         $s4, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* A536C 001A51EC 35000010 */  b          .L001A52C4
     /* A5370 001A51F0 0800938E */   lw        $s3, 0x8($s4)
   .L001A51F4:

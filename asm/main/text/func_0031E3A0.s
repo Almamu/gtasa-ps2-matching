@@ -24,7 +24,7 @@ glabel func_0031E3A0
     /* 21E54C 0031E3CC 48C68393 */  lbu        $v1, %gp_rel(GenPlane_Active__6CPlane)($gp)
     /* 21E550 0031E3D0 BC026010 */  beqz       $v1, .L0031EEC4
     /* 21E554 0031E3D4 00000000 */   nop
-    /* 21E558 0031E3D8 F4770C0C */  jal        func_0031DFD0
+    /* 21E558 0031E3D8 F4770C0C */  jal        CountPlanesAndHelis__6CPlaneFv
     /* 21E55C 0031E3DC 00000000 */   nop
     /* 21E560 0031E3E0 CC0F838F */  lw         $v1, %gp_rel(GenPlane_Status__6CPlane)($gp)
     /* 21E564 0031E3E4 01000524 */  addiu      $a1, $zero, 0x1
@@ -99,7 +99,7 @@ glabel func_0031E3A0
     /* 21E668 0031E4E8 2B086400 */  sltu       $at, $v1, $a0
     /* 21E66C 0031E4EC 33002010 */  beqz       $at, .L0031E5BC
     /* 21E670 0031E4F0 00000000 */   nop
-    /* 21E674 0031E4F4 2C08888F */  lw         $t0, %gp_rel(D_0066BA1C)($gp)
+    /* 21E674 0031E4F4 2C08888F */  lw         $t0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 21E678 0031E4F8 2D480000 */  daddu      $t1, $zero, $zero
     /* 21E67C 0031E4FC 0800078D */  lw         $a3, 0x8($t0)
     /* 21E680 0031E500 16000010 */  b          .L0031E55C

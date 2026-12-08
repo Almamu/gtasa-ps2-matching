@@ -7,8 +7,8 @@
 // The PS2 calls newlib's strcasecmp, as Android does: ps2_prefix.h maps the CRT's names the PC code uses (stricmp,
 // _stricmp) onto it
 
-// The numbers left bare in this file (#4452): align4bytes' rounding up to 4, rand()'s 15 bits (0x7fff, RAND_MAX, and
-// GetRandomNumber16's 0xffff) and the random floats' 32767.0f and 1/32768, as Android has them
+// The numbers left bare in this file (#4452): align4bytes' rounding up to 4, GetRandomNumber16's 0xffff and the
+// random ints' 65536.0f (Android: 1/32768)
 inline int32 align4bytes(int32 value)
 {
     return (value + 3) & ~3;
@@ -32,7 +32,8 @@ public:
     }
     static float GetRandomNumberInRange(float min, float max)
     {
-        float num = GetRandomNumber() / 32767.0f;
+        // the PS2 divides by RAND_MAX, newlib's 0x7fffffff (2147483648.0f: CFireManager::StartFire at 0x29D140)
+        float num = GetRandomNumber() / (float)RAND_MAX;
         return (num * (max - min)) + min;
     }
     // Android's form, with PC's multiply. CPostEffects::HeatHazeFXInit's hpS needs it (#40): this used to subtract
@@ -42,7 +43,8 @@ public:
     // column; `min + (int32)(...)` puts them 6 later, and dropping the cast makes the add a float one.
     static int32 GetRandomNumberInRange(int32 min, int32 max)
     {
-        float num = GetRandomNumber16() * (1.0f / 32768.0f);
+        // the PS2 divides by 65536.0f (CEntity::GetRandom2dEffect at 0x232CC0): its rand() has more than 16 bits
+        float num = GetRandomNumber16() / 65536.0f;
         return (int32)(num * (max - min)) + min;
     }
     static float GetAngleBetweenPoints(float fX1, float fY1, float fX2, float fY2);

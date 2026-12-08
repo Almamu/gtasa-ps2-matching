@@ -300,7 +300,7 @@ glabel ComputeClearTarget__20CPedGeometryAnalyserFRC4CPedRC7CVectorR7CVector
     /* 489E10 00589C90 34080046 */  c.lt.s     $f1, $f0
     /* 489E14 00589C94 18000145 */  bc1t       .L00589CF8
     /* 489E18 00589C98 2D204002 */   daddu     $a0, $s2, $zero
-    /* 489E1C 00589C9C 1828160C */  jal        func_0058A060
+    /* 489E1C 00589C9C 1828160C */  jal        ComputeBuildingHitPoints__20CPedGeometryAnalyserFRC7CVectorRC7CVector
     /* 489E20 00589CA0 2D286002 */   daddu     $a1, $s3, $zero
     /* 489E24 00589CA4 04004104 */  bgez       $v0, .L00589CB8
     /* 489E28 00589CA8 01004430 */   andi      $a0, $v0, 0x1

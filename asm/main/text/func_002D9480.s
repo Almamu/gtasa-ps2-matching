@@ -206,7 +206,7 @@ glabel func_002D9480
     /* 1D98CC 002D974C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1D98D0 002D9750 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1D98D4 002D9754 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1D98D8 002D9758 84098793 */  lbu        $a3, %gp_rel(D_0066BB74)($gp)
+    /* 1D98D8 002D9758 84098793 */  lbu        $a3, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D98DC 002D975C 2D28A002 */  daddu      $a1, $s5, $zero
     /* 1D98E0 002D9760 2D204002 */  daddu      $a0, $s2, $zero
     /* 1D98E4 002D9764 90670B0C */  jal        func_002D9E40

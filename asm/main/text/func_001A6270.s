@@ -86,7 +86,7 @@ glabel func_001A6270
   .L001A6374:
     /* A64F4 001A6374 140040AC */  sw         $zero, 0x14($v0)
   .L001A6378:
-    /* A64F8 001A6378 7088060C */  jal        func_001A21C0
+    /* A64F8 001A6378 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* A64FC 001A637C 00000000 */   nop
     /* A6500 001A6380 0000BFDF */  ld         $ra, 0x0($sp)
     /* A6504 001A6384 0800E003 */  jr         $ra

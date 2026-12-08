@@ -97,7 +97,7 @@ glabel func_00892640
     /* 4DFC 0089277C 2DA84000 */  daddu      $s5, $v0, $zero
     /* 4E00 00892780 0500A012 */  beqz       $s5, .L00892798
     /* 4E04 00892784 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 4E08 00892788 98AF040C */  jal        func_0012BE60
+    /* 4E08 00892788 98AF040C */  jal        __ct__9CColModelFv
     /* 4E0C 0089278C 00000000 */   nop
     /* 4E10 00892790 2DA84000 */  daddu      $s5, $v0, $zero
     /* 4E14 00892794 00000000 */  nop

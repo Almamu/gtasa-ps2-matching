@@ -5206,13 +5206,16 @@ void CCamera::CalculateFrustumPlanes(bool bMirrored)
 
     if (!bMirrored)
     {
-        TransformVectors(m_vecFrustumWorldNormals, NUM_FRUSTUM_PLANES, GetMatrix(), m_vecFrustumNormals);
+        // one at a time: the PS2's normals are 16 bytes apart (CFrustumNormal)
+        for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
+            TransformVectors(&m_vecFrustumWorldNormals[i], 1, GetMatrix(), &m_vecFrustumNormals[i]);
         for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
             m_fFrustumPlaneOffsets[i] = DotProduct(CVector(m_vecFrustumWorldNormals[i]), GetPosition());
     }
     else
     {
-        TransformVectors(m_vecFrustumWorldNormals_Mirror, NUM_FRUSTUM_PLANES, GetMatrix(), m_vecFrustumNormals);
+        for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
+            TransformVectors(&m_vecFrustumWorldNormals_Mirror[i], 1, GetMatrix(), &m_vecFrustumNormals[i]);
         for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
             m_fFrustumPlaneOffsets_Mirror[i] = DotProduct(CVector(m_vecFrustumWorldNormals_Mirror[i]), GetPosition());
     }
@@ -6262,7 +6265,8 @@ void CCamera::TakeControl(CEntity *NewTarget, Int16 CamMode, Int16 CamSwitchStyl
 
     TIDYREF(pTargetEntity, (CEntity **)&pTargetEntity);
     pTargetEntity = NewTarget;
-    REGREF(NewTarget, &pTargetEntity);
+    // the PS2 registers through the member it just stored (0x2224DC)
+    REGREF(pTargetEntity, &pTargetEntity);
     m_iModeToGoTo = CamMode;
     m_iTypeOfSwitch = CamSwitchStyle;
     m_bLookingAtPlayer = false;
@@ -6321,7 +6325,7 @@ void CCamera::TakeControlAttachToEntity(CEntity *NewTarget, CEntity *AttachEntit
         {
             TIDYREF(pTargetEntity, (CEntity **)&pTargetEntity);
             pTargetEntity = NewTarget;
-            REGREF(NewTarget, &pTargetEntity);
+            REGREF(pTargetEntity, &pTargetEntity);  // the member, on the PS2
             m_bLookingAtVector = false;
         }
         else
@@ -6349,7 +6353,7 @@ void CCamera::TakeControlAttachToEntity(CEntity *NewTarget, CEntity *AttachEntit
         m_fAttachedCamAngle = fTilt;
         TIDYREF(pAttachedEntity, (CEntity **)&pAttachedEntity);
         pAttachedEntity = AttachEntity;
-        REGREF(AttachEntity, &pAttachedEntity);
+        REGREF(pAttachedEntity, &pAttachedEntity);  // the member, on the PS2
         m_iModeToGoTo = CCam::MODE_ATTACHCAM;
         m_iTypeOfSwitch = CamSwitchStyle;
         m_bLookingAtPlayer = false;

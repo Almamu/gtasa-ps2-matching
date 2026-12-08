@@ -62,12 +62,12 @@ glabel func_00894BA0
   .L00894C58:
     /* 72D8 00894C58 C809848F */  lw         $a0, 0x9C8($gp) /* Failed to symbolize address 0x0066BBB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 72DC 00894C5C 8900053C */  lui        $a1, %hi(D_00897920)
-    /* 72E0 00894C60 C6190D0C */  jal        func_00346718
+    /* 72E0 00894C60 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 72E4 00894C64 2079A524 */   addiu     $a1, $a1, %lo(D_00897920)
     /* 72E8 00894C68 C809848F */  lw         $a0, 0x9C8($gp) /* Failed to symbolize address 0x0066BBB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 72EC 00894C6C 8900053C */  lui        $a1, %hi(D_00897940)
     /* 72F0 00894C70 CC0982AF */  sw         $v0, 0x9CC($gp) /* Failed to symbolize address 0x0066BBBC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 72F4 00894C74 C6190D0C */  jal        func_00346718
+    /* 72F4 00894C74 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 72F8 00894C78 4079A524 */   addiu     $a1, $a1, %lo(D_00897940)
     /* 72FC 00894C7C D00982AF */  sw         $v0, 0x9D0($gp) /* Failed to symbolize address 0x0066BBC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 7300 00894C80 2C00A527 */  addiu      $a1, $sp, 0x2C

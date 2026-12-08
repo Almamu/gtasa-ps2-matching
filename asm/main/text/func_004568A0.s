@@ -185,8 +185,8 @@ glabel func_004568A0
     /* 356CA4 00456B24 2D480000 */   daddu     $t1, $zero, $zero
   .L00456B28:
     /* 356CA8 00456B28 B404238E */  lw         $v1, 0x4B4($s1)
-    /* 356CAC 00456B2C 6500013C */  lui        $at, %hi(D_00651488)
-    /* 356CB0 00456B30 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 356CAC 00456B2C 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 356CB0 00456B30 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 356CB4 00456B34 7402638C */  lw         $v1, 0x274($v1)
     /* 356CB8 00456B38 2A084300 */  slt        $at, $v0, $v1
     /* 356CBC 00456B3C 0F002010 */  beqz       $at, .L00456B7C

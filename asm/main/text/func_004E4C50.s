@@ -95,7 +95,7 @@ glabel func_004E4C50
     /* 3E4F0C 004E4D8C 0C000012 */  beqz       $s0, .L004E4DC0
     /* 3E4F10 004E4D90 00000000 */   nop
     /* 3E4F14 004E4D94 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E4F18 004E4D98 347B130C */  jal        func_004DECD0
+    /* 3E4F18 004E4D98 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3E4F1C 004E4D9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E4F20 004E4DA0 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 3E4F24 004E4DA4 2D200002 */  daddu      $a0, $s0, $zero

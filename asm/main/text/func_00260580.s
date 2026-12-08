@@ -1686,7 +1686,7 @@ glabel func_00260580
     /* 161EC8 00261D48 04004424 */   addiu     $a0, $v0, 0x4
     /* 161ECC 00261D4C 01000224 */  addiu      $v0, $zero, 0x1
     /* 161ED0 00261D50 2D208002 */  daddu      $a0, $s4, $zero
-    /* 161ED4 00261D54 E894090C */  jal        func_002653A0
+    /* 161ED4 00261D54 E894090C */  jal        GivePlayerParachute__11CPlayerInfoFv
     /* 161ED8 00261D58 010182A2 */   sb        $v0, 0x101($s4)
     /* 161EDC 00261D5C 0C020010 */  b          .L00262590
     /* 161EE0 00261D60 00000000 */   nop
@@ -2266,7 +2266,7 @@ glabel func_00260580
     /* 162710 00262590 09018292 */  lbu        $v0, 0x109($s4)
     /* 162714 00262594 6C004010 */  beqz       $v0, .L00262748
     /* 162718 00262598 00000000 */   nop
-    /* 16271C 0026259C 3009848F */  lw         $a0, %gp_rel(D_0066BB20)($gp)
+    /* 16271C 0026259C 3009848F */  lw         $a0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 162720 002625A0 0C01828E */  lw         $v0, 0x10C($s4)
     /* 162724 002625A4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 162728 002625A8 23208200 */  subu       $a0, $a0, $v0
@@ -2291,7 +2291,7 @@ glabel func_00260580
     /* 162774 002625F4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 162778 002625F8 00608244 */  mtc1       $v0, $f12
     /* 16277C 002625FC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 162780 00262600 486A080C */  jal        func_0021A920
+    /* 162780 00262600 486A080C */  jal        Fade__7CCameraFfs
     /* 162784 00262604 2D280000 */   daddu     $a1, $zero, $zero
   .L00262608:
     /* 162788 00262608 D107012E */  sltiu      $at, $s0, 0x7D1
@@ -2315,7 +2315,7 @@ glabel func_00260580
     /* 1627D0 00262650 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1627D4 00262654 00608244 */  mtc1       $v0, $f12
     /* 1627D8 00262658 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1627DC 0026265C 486A080C */  jal        func_0021A920
+    /* 1627DC 0026265C 486A080C */  jal        Fade__7CCameraFfs
     /* 1627E0 00262660 01000524 */   addiu     $a1, $zero, 0x1
     /* 1627E4 00262664 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1627E8 00262668 E071080C */  jal        func_0021C780
@@ -2323,7 +2323,7 @@ glabel func_00260580
     /* 1627F0 00262670 5CEE090C */  jal        func_0027B970
     /* 1627F4 00262674 00000000 */   nop
     /* 1627F8 00262678 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1627FC 0026267C 40CC090C */  jal        func_00273100
+    /* 1627FC 0026267C 40CC090C */  jal        RequestObjectsInFrustum__9CRendererFP11RwMatrixTagi
     /* 162800 00262680 2D280000 */   daddu     $a1, $zero, $zero
     /* 162804 00262684 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 162808 00262688 2D200000 */   daddu     $a0, $zero, $zero
@@ -2332,7 +2332,7 @@ glabel func_00260580
     /* 162814 00262694 00000000 */  nop
   .L00262698:
     /* 162818 00262698 090180A2 */  sb         $zero, 0x109($s4)
-    /* 16281C 0026269C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 16281C 0026269C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 162820 002626A0 7100023C */  lui        $v0, %hi(D_0070977C)
     /* 162824 002626A4 7C974224 */  addiu      $v0, $v0, %lo(D_0070977C)
     /* 162828 002626A8 C0180400 */  sll        $v1, $a0, 3
@@ -2352,7 +2352,7 @@ glabel func_00260580
     /* 162860 002626E0 1D00A2A0 */  sb         $v0, 0x1D($a1)
     /* 162864 002626E4 00000000 */  nop
   .L002626E8:
-    /* 162868 002626E8 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 162868 002626E8 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 16286C 002626EC 7100023C */  lui        $v0, %hi(D_0070977C)
     /* 162870 002626F0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 162874 002626F4 7C974224 */  addiu      $v0, $v0, %lo(D_0070977C)
@@ -2816,7 +2816,7 @@ glabel func_00260580
   .L00262DA8:
     /* 162F28 00262DA8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 162F2C 00262DAC B7D1023C */  lui        $v0, (0xD1B71759 >> 16)
-    /* 162F30 00262DB0 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
+    /* 162F30 00262DB0 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 162F34 00262DB4 59174334 */  ori        $v1, $v0, (0xD1B71759 & 0xFFFF)
     /* 162F38 00262DB8 19006400 */  multu      $v1, $a0
     /* 162F3C 00262DBC 00000000 */  nop

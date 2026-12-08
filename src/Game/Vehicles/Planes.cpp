@@ -1,3 +1,6 @@
+// The PS2 compiled this file for size (-O4, not -O4,p): its code is -O4's
+#pragma optimize_for_size on
+
 // Camera.h first, for MIN_HORIZONTAL_ACCEL's place among the header constants (c1cae4)
 #include "../Core/Camera.h"
 #include <new>

@@ -62,8 +62,8 @@ glabel func_0044AA20
     /* 34AC54 0044AAD4 CB001024 */   addiu     $s0, $zero, 0xCB
   .L0044AAD8:
     /* 34AC58 0044AAD8 B404238E */  lw         $v1, 0x4B4($s1)
-    /* 34AC5C 0044AADC 6500013C */  lui        $at, %hi(D_00651488)
-    /* 34AC60 0044AAE0 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 34AC5C 0044AADC 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 34AC60 0044AAE0 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 34AC64 0044AAE4 7402638C */  lw         $v1, 0x274($v1)
     /* 34AC68 0044AAE8 2A084300 */  slt        $at, $v0, $v1
     /* 34AC6C 0044AAEC 04002010 */  beqz       $at, .L0044AB00

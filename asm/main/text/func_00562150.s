@@ -51,7 +51,7 @@ glabel func_00562150
   .L005621D8:
     /* 462358 005621D8 2D284002 */  daddu      $a1, $s2, $zero
     /* 46235C 005621DC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 462360 005621E0 A08A150C */  jal        func_00562A80
+    /* 462360 005621E0 A08A150C */  jal        IsGlobalContextPain__23CAEPedSpeechAudioEntityFs
     /* 462364 005621E4 000033A6 */   sh        $s3, 0x0($s1)
     /* 462368 005621E8 29004010 */  beqz       $v0, .L00562290
     /* 46236C 005621EC 00000000 */   nop

@@ -77,7 +77,7 @@ glabel func_002BFDC0
   .L002BFEB0:
     /* 1C0030 002BFEB0 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L002BFEB4:
-    /* 1C0034 002BFEB4 30010B0C */  jal        func_002C04C0
+    /* 1C0034 002BFEB4 30010B0C */  jal        AddModelsToRequestList__10CStreamingFRC7CVectorUi
     /* 1C0038 002BFEB8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C003C 002BFEBC 0C000010 */  b          .L002BFEF0
     /* 1C0040 002BFEC0 00000000 */   nop
@@ -93,7 +93,7 @@ glabel func_002BFDC0
   .L002BFEE4:
     /* 1C0064 002BFEE4 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L002BFEE8:
-    /* 1C0068 002BFEE8 A4030B0C */  jal        func_002C0E90
+    /* 1C0068 002BFEE8 A4030B0C */  jal        AddLodsToRequestList__10CStreamingFRC7CVectorUi
     /* 1C006C 002BFEEC 2D280000 */   daddu     $a1, $zero, $zero
   .L002BFEF0:
     /* 1C0070 002BFEF0 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)

@@ -1197,12 +1197,7 @@ void CAEScriptAudioEntity::ProcessMissionAudioEvent(UInt16 Event, CVector &vPosi
     case SOUND_PICKUP_STANDARD:
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_PICKUP_MONEY, 0.0f, 1.0f);
         break;
-    case SOUND_SPANK:
-        PlayResidentSoundEvent(
-            SND_BANK_SLOT_WEAPON_GEN, SND_BANK_GENRL_WEAPONS,
-            CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_WEAPONS_SMACK_1, SND_GENRL_WEAPONS_SMACK_3), Event,
-            vPosition, pPhysical, 0.0f, 1.0f, 0, 1.0f);
-        break;
+    // PC's SOUND_SPANK plays the weapon bank's smacks, which the PS2's bank doesn't have
     }
 }
 

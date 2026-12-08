@@ -462,6 +462,21 @@ public:
 const float MAX_HORIZ_MOUSE_ACCEL = 0.005f;
 const float MIN_HORIZONTAL_ACCEL = MAX_HORIZ_MOUSE_ACCEL / 16.0f;
 
+// The PS2's frustum normals are 16 bytes apart: code at 0x184050 reads TheCamera's at 0xb00 and 0xb10 (x, y: left and
+// right) and 0xb24 and 0xb34 (y, z: bottom and top), and m_fFloatingFade is 0x30 further on than with CVectors. Name ours
+class CFrustumNormal : public CVector
+{
+public:
+    float w;
+    CFrustumNormal &operator=(const CVector &v)
+    {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        return *this;
+    }
+};
+
 class CCamera : public CPlaceable
 {
     // m_vecFrustumWorldNormals is protected in libGTASA's DWARF, which has no friend records:
@@ -683,9 +698,9 @@ protected:
     CMatrix m_matInverse;  // 0xa4c
     CMatrix m_matMirrorInverse;  // 0xa94
     CMatrix m_matMirror;  // 0xadc: SetCameraUpForMirror
-    CVector m_vecFrustumNormals[NUM_FRUSTUM_PLANES];  // 0xb24
-    CVector m_vecFrustumWorldNormals[NUM_FRUSTUM_PLANES];  // 0xb54
-    CVector m_vecFrustumWorldNormals_Mirror[NUM_FRUSTUM_PLANES];  // 0xb84
+    CFrustumNormal m_vecFrustumNormals[NUM_FRUSTUM_PLANES];  // 0xb24 (PC)
+    CFrustumNormal m_vecFrustumWorldNormals[NUM_FRUSTUM_PLANES];
+    CFrustumNormal m_vecFrustumWorldNormals_Mirror[NUM_FRUSTUM_PLANES];
     float m_fFrustumPlaneOffsets[NUM_FRUSTUM_PLANES];  // 0xbb4
     float m_fFrustumPlaneOffsets_Mirror[NUM_FRUSTUM_PLANES];  // 0xbc4
     CVector m_vecOldSourceForInter;  // 0xbd4

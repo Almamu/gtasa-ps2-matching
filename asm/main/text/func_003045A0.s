@@ -13,7 +13,7 @@ glabel func_003045A0
     /* 204720 003045A0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 204724 003045A4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 204728 003045A8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 20472C 003045AC 8C120C0C */  jal        func_00304A30
+    /* 20472C 003045AC 8C120C0C */  jal        BuildCutscenePlayer__12CCutsceneMgrFv
     /* 204730 003045B0 2D808000 */   daddu     $s0, $a0, $zero
     /* 204734 003045B4 6000043C */  lui        $a0, %hi(D_006000D0)
     /* 204738 003045B8 8900053C */  lui        $a1, %hi(_overlay_load)

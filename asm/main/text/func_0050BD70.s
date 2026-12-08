@@ -145,7 +145,7 @@ glabel func_0050BD70
     /* 40C0DC 0050BF5C 1F00A430 */  andi       $a0, $a1, 0x1F
     /* 40C0E0 0050BF60 5D008314 */  bne        $a0, $v1, .L0050C0D8
     /* 40C0E4 0050BF64 00000000 */   nop
-    /* 40C0E8 0050BF68 2C08918F */  lw         $s1, %gp_rel(D_0066BA1C)($gp)
+    /* 40C0E8 0050BF68 2C08918F */  lw         $s1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 40C0EC 0050BF6C 54000010 */  b          .L0050C0C0
     /* 40C0F0 0050BF70 0800328E */   lw        $s2, 0x8($s1)
     /* 40C0F4 0050BF74 00000000 */  nop

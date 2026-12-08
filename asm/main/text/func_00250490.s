@@ -420,7 +420,7 @@ glabel func_00250490
     /* 150BFC 00250A7C 1800398F */  lw         $t9, 0x18($t9)
     /* 150C00 00250A80 09F82003 */  jalr       $t9
     /* 150C04 00250A84 2D280000 */   daddu     $a1, $zero, $zero
-    /* 150C08 00250A88 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 150C08 00250A88 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 150C0C 00250A8C 7100023C */  lui        $v0, %hi(D_0070983C)
     /* 150C10 00250A90 3C984224 */  addiu      $v0, $v0, %lo(D_0070983C)
     /* 150C14 00250A94 C0180400 */  sll        $v1, $a0, 3
@@ -621,7 +621,7 @@ glabel func_00250490
     /* 150F10 00250D90 1800398F */  lw         $t9, 0x18($t9)
     /* 150F14 00250D94 09F82003 */  jalr       $t9
     /* 150F18 00250D98 2D280000 */   daddu     $a1, $zero, $zero
-    /* 150F1C 00250D9C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 150F1C 00250D9C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 150F20 00250DA0 7100023C */  lui        $v0, %hi(D_0070983C)
     /* 150F24 00250DA4 3C984224 */  addiu      $v0, $v0, %lo(D_0070983C)
     /* 150F28 00250DA8 C0180400 */  sll        $v1, $a0, 3

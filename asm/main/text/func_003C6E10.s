@@ -62,7 +62,7 @@ glabel func_003C6E10
     /* 2C703C 003C6EBC 00608044 */  mtc1       $zero, $f12
     /* 2C7040 003C6EC0 B81282A3 */  sb         $v0, %gp_rel(D_0066C4A8)($gp)
     /* 2C7044 003C6EC4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 2C7048 003C6EC8 486A080C */  jal        func_0021A920
+    /* 2C7048 003C6EC8 486A080C */  jal        Fade__7CCameraFfs
     /* 2C704C 003C6ECC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C7050 003C6ED0 74E7070C */  jal        func_001F9DD0
     /* 2C7054 003C6ED4 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_003C6E10
     /* 2C7060 003C6EE0 7100013C */  lui        $at, %hi(D_007096D0)
     /* 2C7064 003C6EE4 E403130C */  jal        func_004C0F90
     /* 2C7068 003C6EE8 D096248C */   lw        $a0, %lo(D_007096D0)($at)
-    /* 2C706C 003C6EEC 84CD130C */  jal        func_004F3610
+    /* 2C706C 003C6EEC 84CD130C */  jal        Update__9CPopCycleFv
     /* 2C7070 003C6EF0 00000000 */   nop
     /* 2C7074 003C6EF4 3C320B0C */  jal        func_002CC8F0
     /* 2C7078 003C6EF8 00000000 */   nop

@@ -23,7 +23,7 @@ glabel func_00346B00
     /* 246CA8 00346B28 1000248E */  lw         $a0, 0x10($s1)
     /* 246CAC 00346B2C 05008050 */  beql       $a0, $zero, .L00346B44
     /* 246CB0 00346B30 0000308E */   lw        $s0, 0x0($s1)
-    /* 246CB4 00346B34 C6190D0C */  jal        func_00346718
+    /* 246CB4 00346B34 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 246CB8 00346B38 2D284002 */   daddu     $a1, $s2, $zero
     /* 246CBC 00346B3C 0D000010 */  b          .L00346B74
     /* 246CC0 00346B40 3000B07B */   lq        $s0, 0x30($sp)
@@ -32,7 +32,7 @@ glabel func_00346B00
     /* 246CC8 00346B48 2D100000 */   daddu     $v0, $zero, $zero
     /* 246CCC 00346B4C F0FF0426 */  addiu      $a0, $s0, -0x10
   .L00346B50:
-    /* 246CD0 00346B50 C6190D0C */  jal        func_00346718
+    /* 246CD0 00346B50 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 246CD4 00346B54 2D284002 */   daddu     $a1, $s2, $zero
     /* 246CD8 00346B58 06004054 */  bnel       $v0, $zero, .L00346B74
     /* 246CDC 00346B5C 3000B07B */   lq        $s0, 0x30($sp)

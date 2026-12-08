@@ -16,11 +16,11 @@ glabel func_002FB1D0
     /* 1FB35C 002FB1DC 1000B17F */  sq         $s1, 0x10($sp)
     /* 1FB360 002FB1E0 0000B07F */  sq         $s0, 0x0($sp)
     /* 1FB364 002FB1E4 2D888000 */  daddu      $s1, $a0, $zero
-    /* 1FB368 002FB1E8 FC04050C */  jal        func_001413F0
+    /* 1FB368 002FB1E8 FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* 1FB36C 002FB1EC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 1FB370 002FB1F0 6600033C */  lui        $v1, %hi(D_0065C640)
+    /* 1FB370 002FB1F0 6600033C */  lui        $v1, %hi(__vt__5CHeli)
     /* 1FB374 002FB1F4 01000830 */  andi       $t0, $zero, 0x1
-    /* 1FB378 002FB1F8 40C66324 */  addiu      $v1, $v1, %lo(D_0065C640)
+    /* 1FB378 002FB1F8 40C66324 */  addiu      $v1, $v1, %lo(__vt__5CHeli)
     /* 1FB37C 002FB1FC 03000224 */  addiu      $v0, $zero, 0x3
     /* 1FB380 002FB200 000023AE */  sw         $v1, 0x0($s1)
     /* 1FB384 002FB204 2041063C */  lui        $a2, (0x41200000 >> 16)

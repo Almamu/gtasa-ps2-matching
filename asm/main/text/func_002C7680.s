@@ -36,14 +36,14 @@ glabel SetModelTxdIsDeletable__10CStreamingFi
     /* 1C785C 002C76DC 01000324 */  addiu      $v1, $zero, 0x1
     /* 1C7860 002C76E0 2700A314 */  bne        $a1, $v1, .L002C7780
     /* 1C7864 002C76E4 00000000 */   nop
-    /* 1C7868 002C76E8 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1C7868 002C76E8 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C786C 002C76EC FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1C7870 002C76F0 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1C7870 002C76F0 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C7874 002C76F4 21508700 */  addu       $t2, $a0, $a3
     /* 1C7878 002C76F8 00004485 */  lh         $a0, 0x0($t2)
     /* 1C787C 002C76FC 26008314 */  bne        $a0, $v1, .L002C7798
     /* 1C7880 002C7700 00000000 */   nop
-    /* 1C7884 002C7704 F00C848F */  lw         $a0, %gp_rel(D_0066BEE0)($gp)
+    /* 1C7884 002C7704 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C7888 002C7708 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1C788C 002C770C ABAA6934 */  ori        $t1, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1C7890 002C7710 080D8B8F */  lw         $t3, %gp_rel(D_0066BEF8)($gp)
@@ -67,7 +67,7 @@ glabel SetModelTxdIsDeletable__10CStreamingFi
     /* 1C78D8 002C7758 000064A4 */  sh         $a0, 0x0($v1)
     /* 1C78DC 002C775C 000066A5 */  sh         $a2, 0x0($t3)
     /* 1C78E0 002C7760 00004485 */  lh         $a0, 0x0($t2)
-    /* 1C78E4 002C7764 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1C78E4 002C7764 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C78E8 002C7768 40180400 */  sll        $v1, $a0, 1
     /* 1C78EC 002C776C 21186400 */  addu       $v1, $v1, $a0
     /* 1C78F0 002C7770 80180300 */  sll        $v1, $v1, 2

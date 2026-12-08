@@ -780,6 +780,9 @@ void CShopping::Buy(uint32 key, int32 extraInfo)
             pPlayer->SetCurrentWeapon(pPlayer->GetWeaponSlot((eWeaponType)key));
         }
         break;
+    // the PS2's jump table has an entry for it (11 of them, 0x651ED0), to the end
+    case PropertyPrices:
+        break;
     }
 }
 

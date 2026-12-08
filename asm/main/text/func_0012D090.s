@@ -230,7 +230,7 @@ glabel Update__11CBulletInfoFv
     /* 2D548 0012D3C8 4801A0E7 */  swc1       $f0, 0x148($sp)
     /* 2D54C 0012D3CC 00000000 */  nop
   .L0012D3D0:
-    /* 2D550 0012D3D0 4037120C */  jal        func_0048DD00
+    /* 2D550 0012D3D0 4037120C */  jal        Blood__13CLocalisationFv
     /* 2D554 0012D3D4 00000000 */   nop
     /* 2D558 0012D3D8 C9024010 */  beqz       $v0, .L0012DF00
     /* 2D55C 0012D3DC 00000000 */   nop
@@ -957,7 +957,7 @@ glabel Update__11CBulletInfoFv
     /* 2DFD8 0012DE58 02180046 */  mul.s      $f0, $f3, $f0
     /* 2DFDC 0012DE5C F000A2E7 */  swc1       $f2, 0xF0($sp)
     /* 2DFE0 0012DE60 EC00A1E7 */  swc1       $f1, 0xEC($sp)
-    /* 2DFE4 0012DE64 9C31090C */  jal        func_0024C670
+    /* 2DFE4 0012DE64 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 2DFE8 0012DE68 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 2DFEC 0012DE6C 00000000 */  nop
   .L0012DE70:

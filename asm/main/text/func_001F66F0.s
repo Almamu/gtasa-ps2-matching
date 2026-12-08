@@ -33,7 +33,7 @@ glabel func_001F66F0
     /* F68BC 001F673C BD01A004 */  bltz       $a1, .L001F6E34
     /* F68C0 001F6740 00000000 */   nop
     /* F68C4 001F6744 DCFE070C */  jal        func_001FFB70
-    /* F68C8 001F6748 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* F68C8 001F6748 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F68CC 001F674C 2D884000 */  daddu      $s1, $v0, $zero
     /* F68D0 001F6750 B6012012 */  beqz       $s1, .L001F6E2C
     /* F68D4 001F6754 FFFF4532 */   andi      $a1, $s2, 0xFFFF
@@ -512,7 +512,7 @@ glabel func_001F66F0
     /* F6FA4 001F6E24 03000010 */  b          .L001F6E34
     /* F6FA8 001F6E28 100073AC */   sw        $s3, 0x10($v1)
   .L001F6E2C:
-    /* F6FAC 001F6E2C A0D8070C */  jal        func_001F6280
+    /* F6FAC 001F6E2C A0D8070C */  jal        ResetArrayElement__14CStuckCarCheckFUs
     /* F6FB0 001F6E30 2D208002 */   daddu     $a0, $s4, $zero
   .L001F6E34:
     /* F6FB4 001F6E34 01005226 */  addiu      $s2, $s2, 0x1

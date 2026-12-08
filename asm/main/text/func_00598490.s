@@ -169,7 +169,7 @@ glabel func_00598490
   .L005986C8:
     /* 498848 005986C8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 49884C 005986CC 0C1A838F */  lw         $v1, %gp_rel(D_0066CBFC)($gp)
-    /* 498850 005986D0 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
+    /* 498850 005986D0 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 498854 005986D4 1B008300 */  divu       $zero, $a0, $v1
     /* 498858 005986D8 00000000 */  nop
     /* 49885C 005986DC 00000000 */  nop

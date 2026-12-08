@@ -61,7 +61,7 @@ glabel func_004BCC80
     /* 3BCEB4 004BCD34 7000043C */  lui        $a0, %hi(TheCamera)
     /* 3BCEB8 004BCD38 00608244 */  mtc1       $v0, $f12
     /* 3BCEBC 004BCD3C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 3BCEC0 004BCD40 486A080C */  jal        func_0021A920
+    /* 3BCEC0 004BCD40 486A080C */  jal        Fade__7CCameraFfs
     /* 3BCEC4 004BCD44 2D280000 */   daddu     $a1, $zero, $zero
     /* 3BCEC8 004BCD48 02000224 */  addiu      $v0, $zero, 0x2
     /* 3BCECC 004BCD4C 2D204002 */  daddu      $a0, $s2, $zero
@@ -136,9 +136,9 @@ glabel func_004BCC80
     /* 3BCFC4 004BCE44 0A004010 */  beqz       $v0, .L004BCE70
     /* 3BCFC8 004BCE48 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 3BCFCC 004BCE4C 80000524 */  addiu      $a1, $zero, 0x80
-    /* 3BCFD0 004BCE50 30010B0C */  jal        func_002C04C0
+    /* 3BCFD0 004BCE50 30010B0C */  jal        AddModelsToRequestList__10CStreamingFRC7CVectorUi
     /* 3BCFD4 004BCE54 C00880A3 */   sb        $zero, %gp_rel(m_loadingPriority__9CRenderer)($gp)
-    /* 3BCFD8 004BCE58 7CF5120C */  jal        func_004BD5F0
+    /* 3BCFD8 004BCE58 7CF5120C */  jal        RequestObjectsInFrustum__10CEntryExitFv
     /* 3BCFDC 004BCE5C 0814848F */   lw        $a0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BCFE0 004BCE60 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 3BCFE4 004BCE64 A000A527 */  addiu      $a1, $sp, 0xA0
@@ -216,7 +216,7 @@ glabel func_004BCC80
     /* 3BD0EC 004BCF6C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 3BD0F0 004BCF70 00608244 */  mtc1       $v0, $f12
     /* 3BD0F4 004BCF74 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 3BD0F8 004BCF78 486A080C */  jal        func_0021A920
+    /* 3BD0F8 004BCF78 486A080C */  jal        Fade__7CCameraFfs
     /* 3BD0FC 004BCF7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3BD100 004BCF80 02000224 */  addiu      $v0, $zero, 0x2
     /* 3BD104 004BCF84 281482AF */  sw         $v0, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
@@ -315,7 +315,7 @@ glabel func_004BCC80
     /* 3BD248 004BD0C8 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 3BD24C 004BD0CC 2D204002 */  daddu      $a0, $s2, $zero
     /* 3BD250 004BD0D0 F7FF6330 */  andi       $v1, $v1, 0xFFF7
-    /* 3BD254 004BD0D4 5404130C */  jal        func_004C1150
+    /* 3BD254 004BD0D4 5404130C */  jal        RebuildPlayerIfNeeded__8CClothesFP10CPlayerPed
     /* 3BD258 004BD0D8 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 3BD25C 004BD0DC 30006296 */  lhu        $v0, 0x30($s3)
     /* 3BD260 004BD0E0 00024230 */  andi       $v0, $v0, 0x200
@@ -386,7 +386,7 @@ glabel func_004BCC80
     /* 3BD358 004BD1D8 06030046 */   mov.s     $f12, $f0
     /* 3BD35C 004BD1DC 00000000 */  nop
   .L004BD1E0:
-    /* 3BD360 004BD1E0 7CF5120C */  jal        func_004BD5F0
+    /* 3BD360 004BD1E0 7CF5120C */  jal        RequestObjectsInFrustum__10CEntryExitFv
     /* 3BD364 004BD1E4 0814848F */   lw        $a0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD368 004BD1E8 A4100B0C */  jal        func_002C4290
     /* 3BD36C 004BD1EC A000A427 */   addiu     $a0, $sp, 0xA0
@@ -409,7 +409,7 @@ glabel func_004BCC80
   .L004BD230:
     /* 3BD3B0 004BD230 34EE090C */  jal        Resume__6CTimerFv
     /* 3BD3B4 004BD234 00000000 */   nop
-    /* 3BD3B8 004BD238 38110B0C */  jal        func_002C44E0
+    /* 3BD3B8 004BD238 38110B0C */  jal        ClearFlagForAll__10CStreamingFUi
     /* 3BD3BC 004BD23C 80000424 */   addiu     $a0, $zero, 0x80
     /* 3BD3C0 004BD240 0814828F */  lw         $v0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD3C4 004BD244 33004290 */  lbu        $v0, 0x33($v0)
@@ -519,7 +519,7 @@ glabel func_004BCC80
     /* 3BD54C 004BD3CC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 3BD550 004BD3D0 01000524 */  addiu      $a1, $zero, 0x1
     /* 3BD554 004BD3D4 00608244 */  mtc1       $v0, $f12
-    /* 3BD558 004BD3D8 486A080C */  jal        func_0021A920
+    /* 3BD558 004BD3D8 486A080C */  jal        Fade__7CCameraFfs
     /* 3BD55C 004BD3DC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 3BD560 004BD3E0 1400428E */  lw         $v0, 0x14($s2)
     /* 3BD564 004BD3E4 02004010 */  beqz       $v0, .L004BD3F0

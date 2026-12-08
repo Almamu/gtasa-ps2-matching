@@ -25,12 +25,12 @@ glabel func_001E1D60
     /* E1F10 001E1D90 000062E4 */  swc1       $f2, 0x0($v1)
     /* E1F14 001E1D94 040061E4 */  swc1       $f1, 0x4($v1)
     /* E1F18 001E1D98 080060E4 */  swc1       $f0, 0x8($v1)
-    /* E1F1C 001E1D9C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* E1F1C 001E1D9C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* E1F20 001E1DA0 4001A2A7 */  sh         $v0, 0x140($sp)
     /* E1F24 001E1DA4 3C01A2A7 */  sh         $v0, 0x13C($sp)
     /* E1F28 001E1DA8 F000A0AF */  sw         $zero, 0xF0($sp)
     /* E1F2C 001E1DAC F400A0AF */  sw         $zero, 0xF4($sp)
-    /* E1F30 001E1DB0 6C90090C */  jal        func_002641B0
+    /* E1F30 001E1DB0 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* E1F34 001E1DB4 F800A0AF */   sw        $zero, 0xF8($sp)
     /* E1F38 001E1DB8 000040C4 */  lwc1       $f0, 0x0($v0)
     /* E1F3C 001E1DBC 2D900000 */  daddu      $s2, $zero, $zero
@@ -121,7 +121,7 @@ glabel func_001E1D60
     /* E2080 001E1F00 01000624 */   addiu     $a2, $zero, 0x1
     /* E2084 001E1F04 2D204000 */  daddu      $a0, $v0, $zero
     /* E2088 001E1F08 2D280002 */  daddu      $a1, $s0, $zero
-    /* E208C 001E1F0C FC04050C */  jal        func_001413F0
+    /* E208C 001E1F0C FC04050C */  jal        __ct__11CAutomobileFiUcUc
     /* E2090 001E1F10 2D38C000 */   daddu     $a3, $a2, $zero
     /* E2094 001E1F14 00000000 */  nop
   .L001E1F18:

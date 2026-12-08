@@ -105,7 +105,7 @@ glabel func_004DCCD0
     /* 3DCFA0 004DCE20 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DCFA4 004DCE24 60000524 */   addiu     $a1, $zero, 0x60
     /* 3DCFA8 004DCE28 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 3DCFAC 004DCE2C C86B080C */  jal        func_0021AF20
+    /* 3DCFAC 004DCE2C C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 3DCFB0 004DCE30 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 3DCFB4 004DCE34 06004014 */  bnez       $v0, .L004DCE50
     /* 3DCFB8 004DCE38 7000043C */   lui       $a0, %hi(D_006FFA40)

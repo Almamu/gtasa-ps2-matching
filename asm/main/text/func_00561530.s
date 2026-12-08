@@ -16,7 +16,7 @@ glabel func_00561530
     /* 4616BC 0056153C 09000324 */  addiu      $v1, $zero, 0x9
     /* 4616C0 00561540 2128AA00 */  addu       $a1, $a1, $t2
     /* 4616C4 00561544 0C002311 */  beq        $t1, $v1, .L00561578
-    /* 4616C8 00561548 C01785AF */   sw        $a1, %gp_rel(D_0066C9B0)($gp)
+    /* 4616C8 00561548 C01785AF */   sw        $a1, %gp_rel(s_nCJMoodOverrideTime__23CAEPedSpeechAudioEntity)($gp)
     /* 4616CC 0056154C 07000324 */  addiu      $v1, $zero, 0x7
     /* 4616D0 00561550 09002311 */  beq        $t1, $v1, .L00561578
     /* 4616D4 00561554 01000324 */   addiu     $v1, $zero, 0x1

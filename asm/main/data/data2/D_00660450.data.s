@@ -16,7 +16,7 @@ dlabel __vt__31CTaskSimpleWaitUntilPedIsOutCar
     /* 5605E8 00660468 A0E94300 */ .word func_0043E9A0
     /* 5605EC 0066046C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5605F0 00660470 B0E94300 */ .word func_0043E9B0
-    /* 5605F4 00660474 70E44300 */ .word func_0043E470
+    /* 5605F4 00660474 70E44300 */ .word ProcessPed__31CTaskSimpleWaitUntilPedIsOutCarFP4CPed
     /* 5605F8 00660478 B0FA1F00 */ .word func_001FFAB0
     /* 5605FC 0066047C 00000000 */ .word 0x00000000
 enddlabel __vt__31CTaskSimpleWaitUntilPedIsOutCar

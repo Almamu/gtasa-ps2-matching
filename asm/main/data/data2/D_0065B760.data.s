@@ -19,24 +19,24 @@ dlabel __vt__11CAutomobile
     /* 55B904 0065B784 F0E72200 */ .word func_0022E7F0
     /* 55B908 0065B788 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55B90C 0065B78C 70BB2400 */ .word func_0024BB70
-    /* 55B910 0065B790 60A91400 */ .word func_0014A960
+    /* 55B910 0065B790 60A91400 */ .word ProcessControl__11CAutomobileFv
     /* 55B914 0065B794 40E52400 */ .word func_0024E540
     /* 55B918 0065B798 E0F52400 */ .word func_0024F5E0
     /* 55B91C 0065B79C 10FC2400 */ .word func_0024FC10
     /* 55B920 0065B7A0 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55B924 0065B7A4 10811600 */ .word func_00168110
     /* 55B928 0065B7A8 00871600 */ .word func_00168700
-    /* 55B92C 0065B7AC C00D1500 */ .word func_00150DC0
+    /* 55B92C 0065B7AC C00D1500 */ .word PreRender__11CAutomobileFv
     /* 55B930 0065B7B0 10421500 */ .word func_00154210
     /* 55B934 0065B7B4 D0072700 */ .word func_002707D0
     /* 55B938 0065B7B8 10092700 */ .word func_00270910
     /* 55B93C 0065B7BC C0EA1500 */ .word func_0015EAC0
-    /* 55B940 0065B7C0 90471500 */ .word func_00154790
-    /* 55B944 0065B7C4 60EE1400 */ .word func_0014EE60
+    /* 55B940 0065B7C0 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
+    /* 55B944 0065B7C4 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
     /* 55B948 0065B7C8 70511500 */ .word func_00155170
     /* 55B94C 0065B7CC 704E1400 */ .word func_00144E70
     /* 55B950 0065B7D0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
-    /* 55B954 0065B7D4 004F1400 */ .word func_00144F00
+    /* 55B954 0065B7D4 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 55B958 0065B7D8 20E31700 */ .word func_0017E320
     /* 55B95C 0065B7DC 50541400 */ .word func_00145450
     /* 55B960 0065B7E0 70541400 */ .word func_00145470
@@ -49,7 +49,7 @@ dlabel __vt__11CAutomobile
     /* 55B97C 0065B7FC 40E91500 */ .word IsDoorClosed__11CAutomobileCFUi
     /* 55B980 0065B800 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
     /* 55B984 0065B804 C0551400 */ .word func_001455C0
-    /* 55B988 0065B808 20651500 */ .word func_00156520
+    /* 55B988 0065B808 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
     /* 55B98C 0065B80C A05A1500 */ .word func_00155AA0
     /* 55B990 0065B810 C0601500 */ .word func_001560C0
     /* 55B994 0065B814 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
@@ -75,8 +75,8 @@ dlabel __vt__11CAutomobile
     /* 55B9E4 0065B864 E0DE1500 */ .word func_0015DEE0
     /* 55B9E8 0065B868 20518900 */ .word 0x00895120
     /* 55B9EC 0065B86C 20528900 */ .word 0x00895220
-    /* 55B9F0 0065B870 F0D71400 */ .word func_0014D7F0
-    /* 55B9F4 0065B874 F0001500 */ .word func_001500F0
+    /* 55B9F0 0065B870 F0D71400 */ .word ProcessAI__11CAutomobileFRUi
+    /* 55B9F4 0065B874 F0001500 */ .word ResetSuspension__11CAutomobileFv
     /* 55B9F8 0065B878 407D1400 */ .word func_00147D40
     /* 55B9FC 0065B87C 90B41500 */ .word func_0015B490
     /* 55BA00 0065B880 B0C11500 */ .word func_0015C1B0

@@ -431,7 +431,7 @@ glabel func_004DFF80
     /* 3E0728 004E05A8 01004230 */  andi       $v0, $v0, 0x1
     /* 3E072C 004E05AC 1E004014 */  bnez       $v0, .L004E0628
     /* 3E0730 004E05B0 00000000 */   nop
-    /* 3E0734 004E05B4 907B130C */  jal        func_004DEE40
+    /* 3E0734 004E05B4 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E0738 004E05B8 00000000 */   nop
     /* 3E073C 004E05BC 28004010 */  beqz       $v0, .L004E0660
     /* 3E0740 004E05C0 00000000 */   nop
@@ -462,7 +462,7 @@ glabel func_004DFF80
     /* 3E07A0 004E0620 0F000010 */  b          .L004E0660
     /* 3E07A4 004E0624 3D0082A2 */   sb        $v0, 0x3D($s4)
   .L004E0628:
-    /* 3E07A8 004E0628 907B130C */  jal        func_004DEE40
+    /* 3E07A8 004E0628 907B130C */  jal        ShouldLoadGangAnims__22CTaskComplexGangLeaderFv
     /* 3E07AC 004E062C 00000000 */   nop
     /* 3E07B0 004E0630 0B004014 */  bnez       $v0, .L004E0660
     /* 3E07B4 004E0634 00000000 */   nop
@@ -802,7 +802,7 @@ glabel func_004DFF80
     /* 3E0CA4 004E0B24 7D014014 */  bnez       $v0, .L004E111C
     /* 3E0CA8 004E0B28 00000000 */   nop
     /* 3E0CAC 004E0B2C 22004386 */  lh         $v1, 0x22($s2)
-    /* 3E0CB0 004E0B30 B0C58297 */  lhu        $v0, %gp_rel(D_006677A0)($gp)
+    /* 3E0CB0 004E0B30 B0C58297 */  lhu        $v0, %gp_rel(miCjBearBottle)($gp)
     /* 3E0CB4 004E0B34 2A006214 */  bne        $v1, $v0, .L004E0BE0
     /* 3E0CB8 004E0B38 00000000 */   nop
     /* 3E0CBC 004E0B3C D240150C */  jal        rand
@@ -848,7 +848,7 @@ glabel func_004DFF80
     /* 3E0D58 004E0BD8 2B000010 */  b          .L004E0C88
     /* 3E0D5C 004E0BDC 00000000 */   nop
   .L004E0BE0:
-    /* 3E0D60 004E0BE0 B4C58297 */  lhu        $v0, %gp_rel(D_006677A4)($gp)
+    /* 3E0D60 004E0BE0 B4C58297 */  lhu        $v0, %gp_rel(miCjCiggy)($gp)
     /* 3E0D64 004E0BE4 28006214 */  bne        $v1, $v0, .L004E0C88
     /* 3E0D68 004E0BE8 00000000 */   nop
     /* 3E0D6C 004E0BEC D240150C */  jal        rand
@@ -965,7 +965,7 @@ glabel func_004DFF80
     /* 3E0F0C 004E0D8C E3000012 */  beqz       $s0, .L004E111C
     /* 3E0F10 004E0D90 00000000 */   nop
     /* 3E0F14 004E0D94 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3E0F18 004E0D98 347B130C */  jal        func_004DECD0
+    /* 3E0F18 004E0D98 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3E0F1C 004E0D9C 2D284002 */   daddu     $a1, $s2, $zero
     /* 3E0F20 004E0DA0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3E0F24 004E0DA4 2D284000 */  daddu      $a1, $v0, $zero
@@ -1013,7 +1013,7 @@ glabel func_004DFF80
     /* 3E0FC8 004E0E48 0C000012 */  beqz       $s0, .L004E0E7C
     /* 3E0FCC 004E0E4C 00000000 */   nop
     /* 3E0FD0 004E0E50 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3E0FD4 004E0E54 347B130C */  jal        func_004DECD0
+    /* 3E0FD4 004E0E54 347B130C */  jal        GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
     /* 3E0FD8 004E0E58 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E0FDC 004E0E5C 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 3E0FE0 004E0E60 2D200002 */  daddu      $a0, $s0, $zero

@@ -491,10 +491,10 @@ public:
     static float StatTypesFloat[MAX_FLOAT_STATS];
     static Int32 StatTypesInt[MAX_INT_STATS];
     static float StatReactionValue[MAX_REACTION_STATS];
-    // [32] is PEDTYPE_LAST_PEDTYPE and [14] NUM_RADIO_STATIONS, from headers this one doesn't include (Stats.cpp's
+    // [32] is PEDTYPE_LAST_PEDTYPE and [13] NUM_RADIO_STATIONS (the PS2's), from headers this one doesn't include (Stats.cpp's
     // definitions use the names)
     static UInt32 PedsKilledOfThisType[32];
-    static Int32 FavoriteRadioStationList[14];
+    static Int32 FavoriteRadioStationList[13];
     static Int32 TimesMissionAttempted[NUM_STAT_MISSIONS];
     // the next six have no users in PC's code: their sizes are the original's, with no meaning known
     static Int32 FavouriteVehicle[100];

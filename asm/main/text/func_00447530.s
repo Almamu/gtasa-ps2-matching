@@ -147,7 +147,7 @@ glabel func_00447530
     /* 3478AC 0044772C 02000146 */  mul.s      $f0, $f0, $f1
     /* 3478B0 00447730 000000E6 */  swc1       $f0, 0x0($s0)
     /* 3478B4 00447734 0800448E */  lw         $a0, 0x8($s2)
-    /* 3478B8 00447738 9C31090C */  jal        func_0024C670
+    /* 3478B8 00447738 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3478BC 0044773C B000A527 */   addiu     $a1, $sp, 0xB0
     /* 3478C0 00447740 4000A427 */  addiu      $a0, $sp, 0x40
     /* 3478C4 00447744 C4890F0C */  jal        func_003E2710

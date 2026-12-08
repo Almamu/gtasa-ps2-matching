@@ -121,7 +121,7 @@ glabel func_002A1F00
     /* 1A221C 002A209C 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A2220 002A20A0 0000448C */  lw         $a0, 0x0($v0)
   .L002A20A4:
-    /* 1A2224 002A20A4 CCEE090C */  jal        func_0027BB30
+    /* 1A2224 002A20A4 CCEE090C */  jal        Reset__7CWantedFv
     /* 1A2228 002A20A8 00000000 */   nop
     /* 1A222C 002A20AC B04B060C */  jal        func_00192EC0
     /* 1A2230 002A20B0 2D202002 */   daddu     $a0, $s1, $zero
@@ -255,7 +255,7 @@ glabel func_002A1F00
     /* 1A2428 002A22A8 03000010 */  b          .L002A22B8
     /* 1A242C 002A22AC 00000000 */   nop
   .L002A22B0:
-    /* 1A2430 002A22B0 5404130C */  jal        func_004C1150
+    /* 1A2430 002A22B0 5404130C */  jal        RebuildPlayerIfNeeded__8CClothesFP10CPlayerPed
     /* 1A2434 002A22B4 2D202002 */   daddu     $a0, $s1, $zero
   .L002A22B8:
     /* 1A2438 002A22B8 01000424 */  addiu      $a0, $zero, 0x1

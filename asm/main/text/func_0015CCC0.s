@@ -455,7 +455,7 @@ glabel func_0015CCC0
     /* 5D4CC 0015D34C 00110200 */  sll        $v0, $v0, 4
     /* 5D4D0 0015D350 21105400 */  addu       $v0, $v0, $s4
     /* 5D4D4 0015D354 93074590 */  lbu        $a1, 0x793($v0)
-    /* 5D4D8 0015D358 08D9090C */  jal        func_00276420
+    /* 5D4D8 0015D358 08D9090C */  jal        GetWetMultiplier__14SurfaceInfos_cFUi
     /* 5D4DC 0015D35C C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 5D4E0 0015D360 80101300 */  sll        $v0, $s3, 2
     /* 5D4E4 0015D364 8040043C */  lui        $a0, (0x40800000 >> 16)
@@ -781,7 +781,7 @@ glabel func_0015CCC0
     /* 5D9B4 0015D834 00110200 */  sll        $v0, $v0, 4
     /* 5D9B8 0015D838 21105400 */  addu       $v0, $v0, $s4
     /* 5D9BC 0015D83C 93074590 */  lbu        $a1, 0x793($v0)
-    /* 5D9C0 0015D840 08D9090C */  jal        func_00276420
+    /* 5D9C0 0015D840 08D9090C */  jal        GetWetMultiplier__14SurfaceInfos_cFUi
     /* 5D9C4 0015D844 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* 5D9C8 0015D848 80101200 */  sll        $v0, $s2, 2
     /* 5D9CC 0015D84C 8040043C */  lui        $a0, (0x40800000 >> 16)

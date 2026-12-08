@@ -1967,7 +1967,7 @@ bool CTaskSimpleCarJumpOut::ProcessPed(CPed *pPed)
     }
     else if (m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)
     {
-        int animId, animGroupId;
+        int animGroupId, animId;  // the PS2's stack order
         ComputeAnimID(animGroupId, animId);
         m_pTargetVehicle->ProcessOpenDoor(pPed, m_iTargetDoor, animGroupId, animId, m_pAnim->GetCurrentTime());
     }
@@ -3340,9 +3340,9 @@ bool CTaskSimpleWaitUntilPedIsOutCar::ProcessPed(CPed *pPed)
         fDesiredHeading = CGeneral::LimitRadianAngle(fDesiredHeading);
         pPed->SetDesiredHeading(fDesiredHeading);
     }
-    if (m_pTargetPed->m_nPedFlags.bInVehicle)
-        return false;
-    return true;
+    if (!m_pTargetPed->m_nPedFlags.bInVehicle)  // the PS2 branches on this
+        return true;
+    return false;
 }
 
 CTaskSimpleWaitUntilPedIsInCar::CTaskSimpleWaitUntilPedIsInCar(CPed *pTargetPed)

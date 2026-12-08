@@ -11,11 +11,11 @@ nonmatching func_0065A310, 0x5C
 
 glabel func_0065A310
     /* 55A490 0065A310 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 55A494 0065A314 8400043C */  lui        $a0, %hi(D_0083E710)
+    /* 55A494 0065A314 8400043C */  lui        $a0, %hi(ms_informFriendsEvents__24CInformFriendsEventQueue)
     /* 55A498 0065A318 3E00053C */  lui        $a1, %hi(__ct__19CInformFriendsEventFv)
     /* 55A49C 0065A31C 3E00063C */  lui        $a2, %hi(func_003DE610)
     /* 55A4A0 0065A320 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55A4A4 0065A324 10E78424 */  addiu      $a0, $a0, %lo(D_0083E710)
+    /* 55A4A4 0065A324 10E78424 */  addiu      $a0, $a0, %lo(ms_informFriendsEvents__24CInformFriendsEventQueue)
     /* 55A4A8 0065A328 F0E5A524 */  addiu      $a1, $a1, %lo(__ct__19CInformFriendsEventFv)
     /* 55A4AC 0065A32C 10E6C624 */  addiu      $a2, $a2, %lo(func_003DE610)
     /* 55A4B0 0065A330 0C000724 */  addiu      $a3, $zero, 0xC

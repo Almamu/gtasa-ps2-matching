@@ -16,10 +16,10 @@ glabel ProcessAfterPreRender__16CPedIntelligenceFv
     /* 3828CC 0048274C 2000B27F */  sq         $s2, 0x20($sp)
     /* 3828D0 00482750 2D908000 */  daddu      $s2, $a0, $zero
     /* 3828D4 00482754 1000B17F */  sq         $s1, 0x10($sp)
-    /* 3828D8 00482758 8900043C */  lui        $a0, %hi(D_0088D2B0)
+    /* 3828D8 00482758 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 3828DC 0048275C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3828E0 00482760 3855160C */  jal        StartTimer__12CLoadMonitorF9ELoadType
-    /* 3828E4 00482764 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
+    /* 3828E4 00482764 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 3828E8 00482768 04004426 */  addiu      $a0, $s2, 0x4
     /* 3828EC 0048276C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3828F0 00482770 04000524 */   addiu     $a1, $zero, 0x4
@@ -192,8 +192,8 @@ glabel ProcessAfterPreRender__16CPedIntelligenceFv
     /* 382B70 004829F0 58BD0C0C */  jal        func_0032F560
     /* 382B74 004829F4 00000000 */   nop
   .L004829F8:
-    /* 382B78 004829F8 8900043C */  lui        $a0, %hi(D_0088D2B0)
-    /* 382B7C 004829FC B0D28424 */  addiu      $a0, $a0, %lo(D_0088D2B0)
+    /* 382B78 004829F8 8900043C */  lui        $a0, %hi(g_LoadMonitor)
+    /* 382B7C 004829FC B0D28424 */  addiu      $a0, $a0, %lo(g_LoadMonitor)
     /* 382B80 00482A00 4855160C */  jal        EndTimer__12CLoadMonitorF9ELoadType
     /* 382B84 00482A04 2D280000 */   daddu     $a1, $zero, $zero
     /* 382B88 00482A08 3000BFDF */  ld         $ra, 0x30($sp)

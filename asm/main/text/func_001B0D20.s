@@ -101,7 +101,7 @@ glabel func_001B0D20
   .L001B0E70:
     /* B0FF0 001B0E70 40D7060C */  jal        RemoveFromControlCodeList__7CObjectFv
     /* B0FF4 001B0E74 2D202002 */   daddu     $a0, $s1, $zero
-    /* B0FF8 001B0E78 40C58397 */  lhu        $v1, %gp_rel(D_00667730)($gp)
+    /* B0FF8 001B0E78 40C58397 */  lhu        $v1, %gp_rel(miTraincross1)($gp)
     /* B0FFC 001B0E7C 22002286 */  lh         $v0, 0x22($s1)
     /* B1000 001B0E80 19006214 */  bne        $v1, $v0, .L001B0EE8
     /* B1004 001B0E84 00000000 */   nop

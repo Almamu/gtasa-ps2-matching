@@ -28,7 +28,7 @@ glabel func_008947A0
     /* 6E5C 008947DC 00000000 */  nop
   .L008947E0:
     /* 6E60 008947E0 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 6E64 008947E4 D09A080C */  jal        func_00226B40
+    /* 6E64 008947E4 D09A080C */  jal        InitialiseScriptableComponents__7CCameraFv
     /* 6E68 008947E8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 6E6C 008947EC 270000A2 */  sb         $zero, 0x27($s0)
     /* 6E70 008947F0 74010426 */  addiu      $a0, $s0, 0x174

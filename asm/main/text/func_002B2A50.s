@@ -56,7 +56,7 @@ glabel func_002B2A50
     /* 1B2C74 002B2AF4 0000428C */  lw         $v0, 0x0($v0)
     /* 1B2C78 002B2AF8 1400658C */  lw         $a1, 0x14($v1)
     /* 1B2C7C 002B2AFC 1400478C */  lw         $a3, 0x14($v0)
-    /* 1B2C80 002B2B00 788E040C */  jal        func_001239E0
+    /* 1B2C80 002B2B00 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 1B2C84 002B2B04 2D580000 */   daddu     $t3, $zero, $zero
     /* 1B2C88 002B2B08 0A800200 */  movz       $s0, $zero, $v0
     /* 1B2C8C 002B2B0C 20000010 */  b          .L002B2B90
@@ -86,7 +86,7 @@ glabel func_002B2A50
     /* 1B2CE8 002B2B68 0000428C */  lw         $v0, 0x0($v0)
     /* 1B2CEC 002B2B6C 1400658C */  lw         $a1, 0x14($v1)
     /* 1B2CF0 002B2B70 1400478C */  lw         $a3, 0x14($v0)
-    /* 1B2CF4 002B2B74 788E040C */  jal        func_001239E0
+    /* 1B2CF4 002B2B74 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 1B2CF8 002B2B78 2D580000 */   daddu     $t3, $zero, $zero
     /* 1B2CFC 002B2B7C 0A800200 */  movz       $s0, $zero, $v0
     /* 1B2D00 002B2B80 03000010 */  b          .L002B2B90

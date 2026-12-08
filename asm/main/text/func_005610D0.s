@@ -214,7 +214,7 @@ glabel func_005610D0
     /* 461520 005613A0 05000524 */  addiu      $a1, $zero, 0x5
     /* 461524 005613A4 00000000 */  nop
   .L005613A8:
-    /* 461528 005613A8 C017838F */  lw         $v1, %gp_rel(D_0066C9B0)($gp)
+    /* 461528 005613A8 C017838F */  lw         $v1, %gp_rel(s_nCJMoodOverrideTime__23CAEPedSpeechAudioEntity)($gp)
     /* 46152C 005613AC 2B082302 */  sltu       $at, $s1, $v1
     /* 461530 005613B0 19002010 */  beqz       $at, .L00561418
     /* 461534 005613B4 00000000 */   nop

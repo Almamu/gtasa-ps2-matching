@@ -31,7 +31,7 @@ glabel func_004F1970
     /* 3F1B34 004F19B4 2D206002 */   daddu     $a0, $s3, $zero
     /* 3F1B38 004F19B8 74004010 */  beqz       $v0, .L004F1B8C
     /* 3F1B3C 004F19BC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3F1B40 004F19C0 A0C5130C */  jal        func_004F1680
+    /* 3F1B40 004F19C0 A0C5130C */  jal        GetPriceSectionFromName__9CShoppingFPCc
     /* 3F1B44 004F19C4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F1B48 004F19C8 6A000010 */  b          .L004F1B74
     /* 3F1B4C 004F19CC 2D904000 */   daddu     $s2, $v0, $zero
@@ -133,10 +133,10 @@ glabel func_004F1970
     /* 3F1CAC 004F1B2C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F1CB0 004F1B30 80280500 */  sll        $a1, $a1, 2
     /* 3F1CB4 004F1B34 21186500 */  addu       $v1, $v1, $a1
-    /* 3F1CB8 004F1B38 1629150C */  jal        func_0054A458
+    /* 3F1CB8 004F1B38 1629150C */  jal        atoi
     /* 3F1CBC 004F1B3C 020062A0 */   sb        $v0, 0x2($v1)
     /* 3F1CC0 004F1B40 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F1CC4 004F1B44 1629150C */  jal        func_0054A458
+    /* 3F1CC4 004F1B44 1629150C */  jal        atoi
     /* 3F1CC8 004F1B48 2D804000 */   daddu     $s0, $v0, $zero
     /* 3F1CCC 004F1B4C D414848F */  lw         $a0, %gp_rel(D_0066C6C4)($gp)
     /* 3F1CD0 004F1B50 8600033C */  lui        $v1, %hi(ms_statModifiers__9CShopping)

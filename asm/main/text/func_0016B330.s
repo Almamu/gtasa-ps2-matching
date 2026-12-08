@@ -85,7 +85,7 @@ glabel func_0016B330
     /* 6B5C4 0016B444 42000010 */  b          .L0016B550
     /* 6B5C8 0016B448 300422A2 */   sb        $v0, 0x430($s1)
   .L0016B44C:
-    /* 6B5CC 0016B44C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 6B5CC 0016B44C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 6B5D0 0016B450 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 6B5D4 0016B454 B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)
     /* 6B5D8 0016B458 C0180400 */  sll        $v1, $a0, 3
@@ -100,7 +100,7 @@ glabel func_0016B330
     /* 6B5FC 0016B47C 000062AC */   sw        $v0, 0x0($v1)
   .L0016B480:
     /* 6B600 0016B480 14000524 */  addiu      $a1, $zero, 0x14
-    /* 6B604 0016B484 3894090C */  jal        func_002650E0
+    /* 6B604 0016B484 3894090C */  jal        AddHealth__11CPlayerInfoFi
     /* 6B608 0016B488 D0968424 */   addiu     $a0, $a0, %lo(D_007096D0)
     /* 6B60C 0016B48C 30000010 */  b          .L0016B550
     /* 6B610 0016B490 00000000 */   nop
@@ -145,7 +145,7 @@ glabel func_0016B330
     /* 6B694 0016B514 4D010424 */   addiu     $a0, $zero, 0x14D
     /* 6B698 0016B518 2D200002 */  daddu      $a0, $s0, $zero
     /* 6B69C 0016B51C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 6B6A0 0016B520 2C8C060C */  jal        func_001A30B0
+    /* 6B6A0 0016B520 2C8C060C */  jal        DoesPlayerWantNewWeapon__10CPlayerPedF11eWeaponTypeb
     /* 6B6A4 0016B524 01000624 */   addiu     $a2, $zero, 0x1
     /* 6B6A8 0016B528 09004010 */  beqz       $v0, .L0016B550
     /* 6B6AC 0016B52C 00000000 */   nop
@@ -179,7 +179,7 @@ glabel func_0016B330
     /* 6B70C 0016B58C 02180046 */  mul.s      $f0, $f3, $f0
     /* 6B710 0016B590 5800A2E7 */  swc1       $f2, 0x58($sp)
     /* 6B714 0016B594 5400A1E7 */  swc1       $f1, 0x54($sp)
-    /* 6B718 0016B598 9C31090C */  jal        func_0024C670
+    /* 6B718 0016B598 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6B71C 0016B59C 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 6B720 0016B5A0 17000010 */  b          .L0016B600
     /* 6B724 0016B5A4 2000BFDF */   ld        $ra, 0x20($sp)

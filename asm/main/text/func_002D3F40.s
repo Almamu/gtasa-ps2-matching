@@ -298,7 +298,7 @@ glabel func_002D3F40
   .L002D4328:
     /* 1D44A8 002D4328 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D44AC 002D432C 00000444 */  mfc1       $a0, $f0
-    /* 1D44B0 002D4330 1C590B0C */  jal        func_002D6470
+    /* 1D44B0 002D4330 1C590B0C */  jal        ConvertToMins__6CStatsFi
     /* 1D44B4 002D4334 00000000 */   nop
     /* 1D44B8 002D4338 5200012A */  slti       $at, $s0, 0x52
     /* 1D44BC 002D433C 08002010 */  beqz       $at, .L002D4360
@@ -1921,7 +1921,7 @@ glabel func_002D3F40
     /* 1D5B88 002D5A08 01003126 */   addiu     $s1, $s1, 0x1
   .L002D5A0C:
     /* 1D5B8C 002D5A0C 01001364 */  daddiu     $s3, $zero, 0x1
-    /* 1D5B90 002D5A10 3404160C */  jal        func_005810D0
+    /* 1D5B90 002D5A10 3404160C */  jal        GetRadioStationListenTimes__12CAudioEngineFv
     /* 1D5B94 002D5A14 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1D5B98 002D5A18 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5B9C 002D5A1C 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
@@ -1998,7 +1998,7 @@ glabel func_002D3F40
     /* 1D5CA0 002D5B20 02003126 */   addiu     $s1, $s1, 0x2
   .L002D5B24:
     /* 1D5CA4 002D5B24 01001364 */  daddiu     $s3, $zero, 0x1
-    /* 1D5CA8 002D5B28 3404160C */  jal        func_005810D0
+    /* 1D5CA8 002D5B28 3404160C */  jal        GetRadioStationListenTimes__12CAudioEngineFv
     /* 1D5CAC 002D5B2C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1D5CB0 002D5B30 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5CB4 002D5B34 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
@@ -2297,13 +2297,13 @@ glabel func_002D3F40
     /* 1D60D0 002D5F50 40000010 */  b          .L002D6054
     /* 1D60D4 002D5F54 00000000 */   nop
   .L002D5F58:
-    /* 1D60D8 002D5F58 8700023C */  lui        $v0, %hi(D_0086AC18)
+    /* 1D60D8 002D5F58 8700023C */  lui        $v0, %hi(GangRatings__9CGangWars)
     /* 1D60DC 002D5F5C 80201400 */  sll        $a0, $s4, 2
-    /* 1D60E0 002D5F60 18AC4224 */  addiu      $v0, $v0, %lo(D_0086AC18)
+    /* 1D60E0 002D5F60 18AC4224 */  addiu      $v0, $v0, %lo(GangRatings__9CGangWars)
     /* 1D60E4 002D5F64 21184400 */  addu       $v1, $v0, $a0
-    /* 1D60E8 002D5F68 8700023C */  lui        $v0, %hi(D_0086AC28)
+    /* 1D60E8 002D5F68 8700023C */  lui        $v0, %hi(GangRatingStrength__9CGangWars)
     /* 1D60EC 002D5F6C D4FA668C */  lw         $a2, -0x52C($v1)
-    /* 1D60F0 002D5F70 28AC4224 */  addiu      $v0, $v0, %lo(D_0086AC28)
+    /* 1D60F0 002D5F70 28AC4224 */  addiu      $v0, $v0, %lo(GangRatingStrength__9CGangWars)
     /* 1D60F4 002D5F74 21104400 */  addu       $v0, $v0, $a0
     /* 1D60F8 002D5F78 3600C004 */  bltz       $a2, .L002D6054
     /* 1D60FC 002D5F7C D4FA538C */   lw        $s3, -0x52C($v0)

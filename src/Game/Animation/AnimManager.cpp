@@ -964,7 +964,7 @@ void CAnimManager::RemoveAnimBlock(int32 index)
 
     for (i = 0; i < pAnimBlock->m_numAnims; i++)
     {
-        CAnimBlendHierarchy *pAnim = &ms_aAnimations[pAnimBlock->m_animIndex + i];
+        CAnimBlendHierarchy *pAnim = &ms_aAnimations[i + pAnimBlock->m_animIndex];  // this order on the PS2 (0x109FCC)
         pAnim->Shutdown();
     }
 

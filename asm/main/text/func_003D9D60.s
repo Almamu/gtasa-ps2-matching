@@ -14,7 +14,7 @@ glabel func_003D9D60
     /* 2D9EE4 003D9D64 2000BFFF */  sd         $ra, 0x20($sp)
     /* 2D9EE8 003D9D68 1000B17F */  sq         $s1, 0x10($sp)
     /* 2D9EEC 003D9D6C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2D9EF0 003D9D70 7043050C */  jal        func_00150DC0
+    /* 2D9EF0 003D9D70 7043050C */  jal        PreRender__11CAutomobileFv
     /* 2D9EF4 003D9D74 2D808000 */   daddu     $s0, $a0, $zero
     /* 2D9EF8 003D9D78 22000386 */  lh         $v1, 0x22($s0)
     /* 2D9EFC 003D9D7C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)

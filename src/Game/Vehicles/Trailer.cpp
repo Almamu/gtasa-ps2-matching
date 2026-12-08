@@ -654,7 +654,8 @@ int32 CTrailer::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
 
         CColPoint aWheelColPoints[NUM_TRAILER_LINES];
 
-        if (m_nPhysicalFlags.bSkipLineCol || m_nPhysicalFlags.bHalfSpeedCollision || pEntity->GetIsTypePed() ||
+        // the PS2 tests bHalfSpeedCollision first, as CAutomobile's does
+        if (m_nPhysicalFlags.bHalfSpeedCollision || m_nPhysicalFlags.bSkipLineCol || pEntity->GetIsTypePed() ||
             pEntity->GetIsTypeVehicle())
         {
             pColData->m_nNoOfLines = 0;

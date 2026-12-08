@@ -88,7 +88,7 @@ glabel func_003DD100
     /* 2DD398 003DD218 02180046 */  mul.s      $f0, $f3, $f0
     /* 2DD39C 003DD21C 4800A2E7 */  swc1       $f2, 0x48($sp)
     /* 2DD3A0 003DD220 4400A1E7 */  swc1       $f1, 0x44($sp)
-    /* 2DD3A4 003DD224 9C31090C */  jal        func_0024C670
+    /* 2DD3A4 003DD224 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 2DD3A8 003DD228 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 2DD3AC 003DD22C 233C023C */  lui        $v0, (0x3C23D70A >> 16)
     /* 2DD3B0 003DD230 1400038E */  lw         $v1, 0x14($s0)

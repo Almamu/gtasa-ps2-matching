@@ -13,7 +13,7 @@ glabel func_003D9560
     /* 2D96E0 003D9560 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2D96E4 003D9564 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2D96E8 003D9568 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2D96EC 003D956C 582A050C */  jal        func_0014A960
+    /* 2D96EC 003D956C 582A050C */  jal        ProcessControl__11CAutomobileFv
     /* 2D96F0 003D9570 2D808000 */   daddu     $s0, $a0, $zero
     /* 2D96F4 003D9574 1C000392 */  lbu        $v1, 0x1C($s0)
     /* 2D96F8 003D9578 7C1E0300 */  dsll32     $v1, $v1, 25

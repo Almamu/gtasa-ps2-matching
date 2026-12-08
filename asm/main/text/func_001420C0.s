@@ -56,7 +56,7 @@ glabel func_001420C0
     /* 422DC 0014215C 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 422E0 00142160 2D20A002 */  daddu      $a0, $s5, $zero
     /* 422E4 00142164 D000A627 */  addiu      $a2, $sp, 0xD0
-    /* 422E8 00142168 C03A0A0C */  jal        func_0028EB00
+    /* 422E8 00142168 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 422EC 0014216C 2D380000 */   daddu     $a3, $zero, $zero
     /* 422F0 00142170 D005238E */  lw         $v1, 0x5D0($s1)
     /* 422F4 00142174 02000224 */  addiu      $v0, $zero, 0x2

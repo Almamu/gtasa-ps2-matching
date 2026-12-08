@@ -17,7 +17,7 @@ glabel func_00294D50
     /* 194EE0 00294D60 7C00043C */  lui        $a0, %hi(D_007BC710)
     /* 194EE4 00294D64 384C0A0C */  jal        func_002930E0
     /* 194EE8 00294D68 10C78424 */   addiu     $a0, $a0, %lo(D_007BC710)
-    /* 194EEC 00294D6C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 194EEC 00294D6C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 194EF0 00294D70 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 194EF4 00294D74 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 194EF8 00294D78 C0180400 */  sll        $v1, $a0, 3

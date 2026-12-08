@@ -648,19 +648,19 @@ glabel func_0088DA90
     /* A64 0088E3E4 2D200000 */  daddu      $a0, $zero, $zero
     /* A68 0088E3E8 204C150C */  jal        strtok
     /* A6C 0088E3EC E4FF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1D4)
-    /* A70 0088E3F0 1629150C */  jal        func_0054A458
+    /* A70 0088E3F0 1629150C */  jal        atoi
     /* A74 0088E3F4 2D204000 */   daddu     $a0, $v0, $zero
     /* A78 0088E3F8 2D884000 */  daddu      $s1, $v0, $zero
     /* A7C 0088E3FC 2D200000 */  daddu      $a0, $zero, $zero
     /* A80 0088E400 204C150C */  jal        strtok
     /* A84 0088E404 E8FF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1D8)
-    /* A88 0088E408 1629150C */  jal        func_0054A458
+    /* A88 0088E408 1629150C */  jal        atoi
     /* A8C 0088E40C 2D204000 */   daddu     $a0, $v0, $zero
     /* A90 0088E410 2D804000 */  daddu      $s0, $v0, $zero
     /* A94 0088E414 2D200000 */  daddu      $a0, $zero, $zero
     /* A98 0088E418 204C150C */  jal        strtok
     /* A9C 0088E41C ECFF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1DC)
-    /* AA0 0088E420 1629150C */  jal        func_0054A458
+    /* AA0 0088E420 1629150C */  jal        atoi
     /* AA4 0088E424 2D204000 */   daddu     $a0, $v0, $zero
     /* AA8 0088E428 2DA84000 */  daddu      $s5, $v0, $zero
     /* AAC 0088E42C 2D200000 */  daddu      $a0, $zero, $zero
@@ -862,9 +862,9 @@ glabel func_0088DA90
     /* D98 0088E718 E81F0B0C */  jal        func_002C7FA0
     /* D9C 0088E71C 70000624 */   addiu     $a2, $zero, 0x70
     /* DA0 0088E720 01009426 */  addiu      $s4, $s4, 0x1
-    /* DA4 0088E724 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* DA4 0088E724 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* DA8 0088E728 40201400 */  sll        $a0, $s4, 1
-    /* DAC 0088E72C 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* DAC 0088E72C 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* DB0 0088E730 21209400 */  addu       $a0, $a0, $s4
     /* DB4 0088E734 01000324 */  addiu      $v1, $zero, 0x1
     /* DB8 0088E738 80200400 */  sll        $a0, $a0, 2

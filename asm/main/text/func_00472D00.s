@@ -183,7 +183,7 @@ glabel func_00472D00
     /* 3730EC 00472F6C 3800428E */  lw         $v0, 0x38($s2)
     /* 3730F0 00472F70 05004014 */  bnez       $v0, .L00472F88
     /* 3730F4 00472F74 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3730F8 00472F78 D8CD110C */  jal        func_00473760
+    /* 3730F8 00472F78 D8CD110C */  jal        StartAnim__21CTaskSimpleHoldEntityFP4CPed
     /* 3730FC 00472F7C 2D282002 */   daddu     $a1, $s1, $zero
     /* 373100 00472F80 0E000010 */  b          .L00472FBC
     /* 373104 00472F84 0800428E */   lw        $v0, 0x8($s2)

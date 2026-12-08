@@ -349,7 +349,7 @@ glabel func_002D9E40
     /* 1DA4A0 002DA320 2D880000 */   daddu     $s1, $zero, $zero
     /* 1DA4A4 002DA324 01001164 */  daddiu     $s1, $zero, 0x1
   .L002DA328:
-    /* 1DA4A8 002DA328 2C08908F */  lw         $s0, %gp_rel(D_0066BA1C)($gp)
+    /* 1DA4A8 002DA328 2C08908F */  lw         $s0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1DA4AC 002DA32C 36000010 */  b          .L002DA408
     /* 1DA4B0 002DA330 0800128E */   lw        $s2, 0x8($s0)
     /* 1DA4B4 002DA334 00000000 */  nop
@@ -487,7 +487,7 @@ glabel func_002D9E40
   .L002DA508:
     /* 1DA688 002DA508 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1DA68C 002DA50C 0400848E */   lw        $a0, 0x4($s4)
-    /* 1DA690 002DA510 2C08918F */  lw         $s1, %gp_rel(D_0066BA1C)($gp)
+    /* 1DA690 002DA510 2C08918F */  lw         $s1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1DA694 002DA514 0800328E */  lw         $s2, 0x8($s1)
     /* 1DA698 002DA518 35000010 */  b          .L002DA5F0
     /* 1DA69C 002DA51C 2D800000 */   daddu     $s0, $zero, $zero
@@ -1702,7 +1702,7 @@ glabel func_002D9E40
     /* 1DB760 002DB5E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DB764 002DB5E4 78000524 */  addiu      $a1, $zero, 0x78
     /* 1DB768 002DB5E8 64000624 */  addiu      $a2, $zero, 0x64
-    /* 1DB76C 002DB5EC 0C1E090C */  jal        func_00247830
+    /* 1DB76C 002DB5EC 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 1DB770 002DB5F0 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DB774 002DB5F4 00000000 */  nop
   .L002DB5F8:
@@ -1815,7 +1815,7 @@ glabel func_002D9E40
     /* 1DB904 002DB784 00000000 */   nop
     /* 1DB908 002DB788 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DB90C 002DB78C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1DB910 002DB790 2C8C060C */  jal        func_001A30B0
+    /* 1DB910 002DB790 2C8C060C */  jal        DoesPlayerWantNewWeapon__10CPlayerPedF11eWeaponTypeb
     /* 1DB914 002DB794 2D300000 */   daddu     $a2, $zero, $zero
     /* 1DB918 002DB798 FF014010 */  beqz       $v0, .L002DBF98
     /* 1DB91C 002DB79C 00000000 */   nop
@@ -1986,7 +1986,7 @@ glabel func_002D9E40
     /* 1DBB7C 002DB9FC 00000000 */   nop
     /* 1DBB80 002DBA00 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DBB84 002DBA04 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1DBB88 002DBA08 2C8C060C */  jal        func_001A30B0
+    /* 1DBB88 002DBA08 2C8C060C */  jal        DoesPlayerWantNewWeapon__10CPlayerPedF11eWeaponTypeb
     /* 1DBB8C 002DBA0C 2D300000 */   daddu     $a2, $zero, $zero
     /* 1DBB90 002DBA10 07004014 */  bnez       $v0, .L002DBA30
     /* 1DBB94 002DBA14 00000000 */   nop
@@ -2216,7 +2216,7 @@ glabel func_002D9E40
     /* 1DBEDC 002DBD5C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1DBEE0 002DBD60 2D480000 */  daddu      $t1, $zero, $zero
     /* 1DBEE4 002DBD64 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1DBEE8 002DBD68 1C31060C */  jal        func_0018C470
+    /* 1DBEE8 002DBD68 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 1DBEEC 002DBD6C 20FE6B25 */   addiu     $t3, $t3, %lo(D_0069FE20)
     /* 1DBEF0 002DBD70 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 1DBEF4 002DBD74 00000000 */   nop
@@ -2248,7 +2248,7 @@ glabel func_002D9E40
     /* 1DBF58 002DBDD8 6F000010 */  b          .L002DBF98
     /* 1DBF5C 002DBDDC 00000000 */   nop
   .L002DBDE0:
-    /* 1DBF60 002DBDE0 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 1DBF60 002DBDE0 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1DBF64 002DBDE4 7100023C */  lui        $v0, %hi(D_007097B4)
     /* 1DBF68 002DBDE8 0800838E */  lw         $v1, 0x8($s4)
     /* 1DBF6C 002DBDEC B4974224 */  addiu      $v0, $v0, %lo(D_007097B4)

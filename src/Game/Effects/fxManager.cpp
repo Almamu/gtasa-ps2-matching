@@ -29,11 +29,6 @@ bool8 FxManager_c::Init()
 {
     m_fxMemPool.Init();
 
-    m_currTempMatrix = 0;
-
-    for (int32 i = 0; i < FX_NUM_TEMP_MATRICES; i++)
-        m_pFxMatrices[i] = RwMatrixCreate();
-
     m_emitterParticles = new FxEmitterPrt_c[FX_NUM_EMITTER_PARTICLES];
 
     for (int32 i = 0; i < FX_NUM_EMITTER_PARTICLES; i++)
@@ -52,9 +47,6 @@ void FxManager_c::Exit()
     m_emitterParticleList.RemoveAll();
 
     CTxdStore::RemoveTxdSlot(m_txdIndex);
-
-    for (int32 i = 0; i < FX_NUM_TEMP_MATRICES; i++)
-        RwMatrixDestroy(m_pFxMatrices[i]);
 
     m_fxMemPool.Exit();
 }
@@ -183,7 +175,8 @@ bool8 FxManager_c::ShouldCreate(FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, R
 
     if (fxSysBPPtr->m_boundingSphere)
     {
-        RwMatrix *pCompositeMat = g_fxMan.FxRwMatrixCreate();
+        RwMatrix compositeMat;
+        RwMatrix *pCompositeMat = &compositeMat;
 
         if (parentMat == NULL)
             *pCompositeMat = *offsetMat;
@@ -194,7 +187,6 @@ bool8 FxManager_c::ShouldCreate(FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, R
         RwV3dTransformPoints(&sphere.m_center, &fxSysBPPtr->m_boundingSphere->m_center, 1, pCompositeMat);
         sphere.m_radius = fxSysBPPtr->m_boundingSphere->m_radius;
 
-        g_fxMan.FxRwMatrixDestroy(pCompositeMat);
 
         if (!GetFrustumInfo()->IsCollision(&sphere))
             return false;
@@ -233,7 +225,8 @@ FxSystem_c *FxManager_c::CreateFxSystem(FxSystemBP_c *fxSysBPPtr, RwV3d *offsetP
     if (fxSysBPPtr == NULL)
         return NULL;
 
-    RwMatrix *pFxSysMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix fxSysMat;
+    RwMatrix *pFxSysMat = &fxSysMat;
 
     RwMatrixSetIdentityMacro(pFxSysMat);
     pFxSysMat->pos.x = offsetPos->x;
@@ -243,7 +236,6 @@ FxSystem_c *FxManager_c::CreateFxSystem(FxSystemBP_c *fxSysBPPtr, RwV3d *offsetP
 
     if (!ShouldCreate(fxSysBPPtr, pFxSysMat, parentMat, forceCreation))
     {
-        g_fxMan.FxRwMatrixDestroy(pFxSysMat);
         return NULL;
     }
 
@@ -259,7 +251,6 @@ FxSystem_c *FxManager_c::CreateFxSystem(FxSystemBP_c *fxSysBPPtr, RwV3d *offsetP
     else if (g_fx.GetFxQuality() >= FX_QUALITY_HIGH)
         fxSysPtr->SetRateMult(1.0f);
 
-    g_fxMan.FxRwMatrixDestroy(pFxSysMat);
 
     return fxSysPtr;
 }
@@ -369,15 +360,3 @@ void FxManager_c::FreeUpParticle()
     }
 }
 
-RwMatrix *FxManager_c::FxRwMatrixCreate()
-{
-    RwMatrix *pReturnMat = m_pFxMatrices[m_currTempMatrix];
-    m_currTempMatrix++;
-    return pReturnMat;
-}
-
-// Android calls TestMatrix(pTempMatrix) first: PC's has no such call
-void FxManager_c::FxRwMatrixDestroy(RwMatrix *pTempMatrix)
-{
-    m_currTempMatrix--;
-}

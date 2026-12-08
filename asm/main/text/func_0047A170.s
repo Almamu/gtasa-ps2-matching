@@ -145,7 +145,7 @@ glabel AddEffect__17CAttractorScannerFP9C2dEffectP7CEntityRC4CPed
     /* 37A4DC 0047A35C 00000000 */   nop
     /* 37A4E0 0047A360 2D204000 */  daddu      $a0, $v0, $zero
     /* 37A4E4 0047A364 2D286002 */  daddu      $a1, $s3, $zero
-    /* 37A4E8 0047A368 CC890E0C */  jal        func_003A2730
+    /* 37A4E8 0047A368 CC890E0C */  jal        HasEmptySlot__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 37A4EC 0047A36C 2D304002 */   daddu     $a2, $s2, $zero
     /* 37A4F0 0047A370 29004010 */  beqz       $v0, .L0047A418
     /* 37A4F4 0047A374 00000000 */   nop

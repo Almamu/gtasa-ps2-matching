@@ -90,7 +90,7 @@ glabel func_001A7140
     /* A73E0 001A7260 2D280002 */  daddu      $a1, $s0, $zero
     /* A73E4 001A7264 3800848C */  lw         $a0, 0x38($a0)
     /* A73E8 001A7268 18188300 */  mult       $v1, $a0, $v1
-    /* A73EC 001A726C 2454120C */  jal        func_00495090
+    /* A73EC 001A726C 2454120C */  jal        PlayerGaveCommand_Attack__9CPedGroupFP4CPedP4CPed
     /* A73F0 001A7270 21204300 */   addu      $a0, $v0, $v1
   .L001A7274:
     /* A73F4 001A7274 1000BFDF */  ld         $ra, 0x10($sp)

@@ -125,7 +125,8 @@ void RotateVecIntoVec(RwV3d *vecRes, RwV3d *vec, RwV3d *vecAlign)
     RwV3dNormalize(&vecOrth1, &vecOrth1);
     RwV3dCrossProduct(&vecOrth2, vecAlign, &vecOrth1);
 
-    RwMatrix *pMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix mat;
+    RwMatrix *pMat = &mat;
 
     pMat->right.x = vecOrth1.x;
     pMat->right.y = vecOrth1.y;
@@ -147,7 +148,6 @@ void RotateVecIntoVec(RwV3d *vecRes, RwV3d *vec, RwV3d *vecAlign)
 
     RwV3dTransformVectors(vecRes, vec, 1, pMat);
 
-    g_fxMan.FxRwMatrixDestroy(pMat);
 }
 
 void RotateVecAboutVec(RwV3d *vecRes, RwV3d *vec, RwV3d *axis, float angle)
@@ -318,13 +318,13 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
 
         if (prtPtr->m_localToSystem)
         {
-            RwMatrix *pSysMat = g_fxMan.FxRwMatrixCreate();
+            RwMatrix sysMat;
+            RwMatrix *pSysMat = &sysMat;
 
             prtPtr->m_fxSysPtr->GetCompositeMatrix(pSysMat);
 
             RwV3dTransformPoints(&prtPos, &prtPtr->m_pos, 1, pSysMat);
 
-            g_fxMan.FxRwMatrixDestroy(pSysMat);
         }
         else
         {
@@ -361,7 +361,8 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
                                                  FX_LIGHT_MULT_LIMIT, false);
         }
 
-        RwMatrix *pPrtMat = g_fxMan.FxRwMatrixCreate();
+        RwMatrix prtMat;
+        RwMatrix *pPrtMat = &prtMat;
         RwMatrixSetIdentityMacro(pPrtMat);
 
         RwV3d prevToCurrVec;
@@ -479,7 +480,6 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
             prtUp = pPrtMat->up;
         }
 
-        g_fxMan.FxRwMatrixDestroy(pPrtMat);
 
         renderInfo.size.x = renderInfo.size.x + (prtPtr->m_randR / FX_PRT_MULT_SCALE - 0.5f) * renderInfo.sizeBias.x;
         renderInfo.size.y = renderInfo.size.y + (prtPtr->m_randG / FX_PRT_MULT_SCALE - 0.5f) * renderInfo.sizeBias.y;
@@ -691,13 +691,13 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
 
         if (prtPtr->m_localToSystem)
         {
-            RwMatrix *pSysMat = g_fxMan.FxRwMatrixCreate();
+            RwMatrix sysMat;
+            RwMatrix *pSysMat = &sysMat;
 
             prtPtr->m_fxSysPtr->GetCompositeMatrix(pSysMat);
 
             RwV3dTransformPoints(&prtPos, &prtPtr->m_pos, 1, pSysMat);
 
-            g_fxMan.FxRwMatrixDestroy(pSysMat);
         }
         else
         {
@@ -708,7 +708,8 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
         m_fxInfoMan.ProcessRenderInfo(prtPtr->m_fxSysPtr->m_currTime, prtPtr->m_currLife / prtPtr->m_life, 0.0f,
                                       prtPtr->m_fxSysPtr->m_bpPtr->m_length, false, &renderInfo);
 
-        RwMatrix *pPrtMat = g_fxMan.FxRwMatrixCreate();
+        RwMatrix prtMat;
+        RwMatrix *pPrtMat = &prtMat;
         RwMatrixSetIdentityMacro(pPrtMat);
 
         if (renderInfo.hasDir)
@@ -773,7 +774,6 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
             prtUp = pPrtMat->up;
         }
 
-        g_fxMan.FxRwMatrixDestroy(pPrtMat);
 
         renderInfo.size.x =
             renderInfo.size.x + (((prtPtr->m_randR / FX_PRT_MULT_SCALE) - 0.5f) * renderInfo.sizeBias.x);
@@ -1010,9 +1010,12 @@ void FxEmitter_c::AddParticle(RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult
     m_bpPtr->m_fxInfoMan.ProcessEmissionInfo(0.0f, 0.0f, m_fxSysPtr->m_bpPtr->m_length, m_fxSysPtr->m_useConstTime,
                                              &emissionInfo);
 
-    RwMatrix *pWldMat = g_fxMan.FxRwMatrixCreate();
-    RwMatrix *pCompositeMat = g_fxMan.FxRwMatrixCreate();
-    RwMatrix *pOffsetMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix wldMat;
+    RwMatrix *pWldMat = &wldMat;
+    RwMatrix compositeMat;
+    RwMatrix *pCompositeMat = &compositeMat;
+    RwMatrix offsetMat;
+    RwMatrix *pOffsetMat = &offsetMat;
 
     RwMatrixSetIdentityMacro(pOffsetMat);
     pOffsetMat->pos.x = pos->x;
@@ -1029,10 +1032,10 @@ void FxEmitter_c::AddParticle(RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult
         RwMatrixMultiply(pCompositeMat, pOffsetMat, m_fxSysPtr->m_parentMat);
     }
 
-    RwMatrix *pRwMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix rwMat;
+    RwMatrix *pRwMat = &rwMat;
     m_bpPtr->GetRWMatrix(pRwMat);
     RwMatrixMultiply(pWldMat, pRwMat, pCompositeMat);
-    g_fxMan.FxRwMatrixDestroy(pRwMat);
 
     FxEmitterPrt_c *prtPtr = CreateParticle(&emissionInfo, pWldMat, vel, timeSince, fxMults, brightness, createLocal);
     if (prtPtr && zRot >= 0.0f)
@@ -1040,9 +1043,6 @@ void FxEmitter_c::AddParticle(RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult
         prtPtr->m_zRot = zRot * 0.5f;
     }
 
-    g_fxMan.FxRwMatrixDestroy(pOffsetMat);
-    g_fxMan.FxRwMatrixDestroy(pCompositeMat);
-    g_fxMan.FxRwMatrixDestroy(pWldMat);
 }
 
 void FxEmitter_c::AddParticle(RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtMult_c *fxMults, float zRot,
@@ -1052,9 +1052,12 @@ void FxEmitter_c::AddParticle(RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtM
     m_bpPtr->m_fxInfoMan.ProcessEmissionInfo(0.0f, 0.0f, m_fxSysPtr->m_bpPtr->m_length, m_fxSysPtr->m_useConstTime,
                                              &emissionInfo);
 
-    RwMatrix *pWldMat = g_fxMan.FxRwMatrixCreate();
-    RwMatrix *pCompositeMat = g_fxMan.FxRwMatrixCreate();
-    RwMatrix *pOffsetMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix wldMat;
+    RwMatrix *pWldMat = &wldMat;
+    RwMatrix compositeMat;
+    RwMatrix *pCompositeMat = &compositeMat;
+    RwMatrix offsetMat;
+    RwMatrix *pOffsetMat = &offsetMat;
 
     RwMatrixSetIdentityMacro(pOffsetMat);
     *pOffsetMat = *mat;
@@ -1070,10 +1073,10 @@ void FxEmitter_c::AddParticle(RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtM
     }
 
 
-    RwMatrix *pRwMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix rwMat;
+    RwMatrix *pRwMat = &rwMat;
     m_bpPtr->GetRWMatrix(pRwMat);
     RwMatrixMultiply(pWldMat, pRwMat, pCompositeMat);
-    g_fxMan.FxRwMatrixDestroy(pRwMat);
 
     FxEmitterPrt_c *prtPtr = CreateParticle(&emissionInfo, pWldMat, vel, timeSince, fxMults, brightness, createLocal);
     if (prtPtr && zRot >= 0.0f)
@@ -1081,9 +1084,6 @@ void FxEmitter_c::AddParticle(RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtM
         prtPtr->m_zRot = zRot * 0.5f;
     }
 
-    g_fxMan.FxRwMatrixDestroy(pOffsetMat);
-    g_fxMan.FxRwMatrixDestroy(pCompositeMat);
-    g_fxMan.FxRwMatrixDestroy(pWldMat);
 }
 
 void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
@@ -1128,8 +1128,10 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
         return;
     }
 
-    RwMatrix *pWldMat = g_fxMan.FxRwMatrixCreate();
-    RwMatrix *pCompositeMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix wldMat;
+    RwMatrix *pWldMat = &wldMat;
+    RwMatrix compositeMat;
+    RwMatrix *pCompositeMat = &compositeMat;
 
     RwMatrixUpdate(&m_fxSysPtr->m_offsetMat);
 
@@ -1142,10 +1144,10 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
         RwMatrixMultiply(pCompositeMat, &m_fxSysPtr->m_offsetMat, m_fxSysPtr->m_parentMat);
     }
 
-    RwMatrix *pRwMat = g_fxMan.FxRwMatrixCreate();
+    RwMatrix rwMat;
+    RwMatrix *pRwMat = &rwMat;
     m_bpPtr->GetRWMatrix(pRwMat);
     RwMatrixMultiply(pWldMat, pRwMat, pCompositeMat);
-    g_fxMan.FxRwMatrixDestroy(pRwMat);
 
     for (int32 i = 0; i < (int32)m_particleCount; i++)
     {
@@ -1156,8 +1158,6 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
 
     m_particleCount -= (int32)m_particleCount;
 
-    g_fxMan.FxRwMatrixDestroy(pCompositeMat);
-    g_fxMan.FxRwMatrixDestroy(pWldMat);
 }
 
 FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatrix *wldMat, RwV3d *velOverride,

@@ -37,7 +37,7 @@ glabel func_00155AA0
     /* 55C80 00155B00 21002216 */  bne        $s1, $v0, .L00155B88
     /* 55C84 00155B04 00000000 */   nop
   .L00155B08:
-    /* 55C88 00155B08 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 55C88 00155B08 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 55C8C 00155B0C 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 55C90 00155B10 7100043C */  lui        $a0, %hi(D_0070983C)
     /* 55C94 00155B14 00008244 */  mtc1       $v0, $f0
@@ -262,7 +262,7 @@ glabel func_00155AA0
     /* 55FE0 00155E60 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 55FE4 00155E64 2D480000 */   daddu     $t1, $zero, $zero
     /* 55FE8 00155E68 2D204002 */  daddu      $a0, $s2, $zero
-    /* 55FEC 00155E6C 8C470B0C */  jal        func_002D1E30
+    /* 55FEC 00155E6C 8C470B0C */  jal        RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
     /* 55FF0 00155E70 2D280000 */   daddu     $a1, $zero, $zero
     /* 55FF4 00155E74 1400428E */  lw         $v0, 0x14($s2)
     /* 55FF8 00155E78 02004010 */  beqz       $v0, .L00155E84

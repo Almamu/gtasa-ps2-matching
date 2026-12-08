@@ -52,7 +52,7 @@ glabel SetHelpMessage__4CHudFPCcbbb
     /* 1A9478 002A92F8 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1A947C 002A92FC 00010624 */   addiu     $a2, $zero, 0x100
     /* 1A9480 002A9300 7C00043C */  lui        $a0, %hi(D_007C3090)
-    /* 1A9484 002A9304 E432060C */  jal        func_0018CB90
+    /* 1A9484 002A9304 E432060C */  jal        InsertPlayerControlKeysInString__9CMessagesFPc
     /* 1A9488 002A9308 90308424 */   addiu     $a0, $a0, %lo(D_007C3090)
     /* 1A948C 002A930C 300B838F */  lw         $v1, %gp_rel(m_HelpMessageState__4CHud)($gp)
     /* 1A9490 002A9310 0A006010 */  beqz       $v1, .L002A933C

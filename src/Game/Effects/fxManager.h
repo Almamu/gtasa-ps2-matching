@@ -9,8 +9,8 @@
 #include "fxSystem.h"
 
 // names ours, not the original's (unconfirmed)
-#define FX_NUM_TEMP_MATRICES 8  // FxRwMatrixCreate's matrices
-#define FX_NUM_EMITTER_PARTICLES 1000  // the particles all emitters share
+// 800 on the PS2: FxManager_c::Init's new[] is 800 * 60 + 16 bytes (0x3D4110)
+#define FX_NUM_EMITTER_PARTICLES 800  // the particles all emitters share
 // a random float in [-1, 1), as the effects write it (needs rand from stdlib.h). Its own parentheses are what
 // FxInfoNoise_c::GetValue and FxInfoJitter_c::GetValue need (#1766), and the other matched users take it too; the
 // product's own parentheses are what FxEmitter_c::CreateParticle (4a2580) and FxInfoGroundCollide_c::GetValue (4a7100),
@@ -37,9 +37,9 @@ class FxManager_c
     RwV3d *m_windDir;
     float *m_windStrength;
     FxFrustumInfo_c m_frustumInfo;
-    int32 m_currTempMatrix;
-    // a stack: FxRwMatrixCreate takes the next, FxRwMatrixDestroy gives back the last
-    RwMatrix *m_pFxMatrices[FX_NUM_TEMP_MATRICES];
+    // PC's temporary matrix stack (m_currTempMatrix, m_pFxMatrices[8], FxRwMatrixCreate/Destroy) isn't the PS2's:
+    // m_fxMemPool is at 136 (FxManager_c::Init, 0x3D4110) and the callers use a matrix on the stack
+    // (FxSystem_c::Update, 0x3D5F20)
 public:
     FxMemoryPool_c m_fxMemPool;
     bool8 m_foundHeatHazeInfo;
@@ -60,8 +60,6 @@ public:
     FxSystemBP_c *FindFxSystemBP(char *name);
     void SetWindData(RwV3d *dir, float *strength);
     FxFrustumInfo_c *GetFrustumInfo();
-    RwMatrix *FxRwMatrixCreate();
-    void FxRwMatrixDestroy(RwMatrix *pTempMatrix);
 private:
     bool8 ShouldCreate(FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *parentMat, bool8 forceCreation);
     FxSystemBP_c *LoadFxSystemBP(char *filename, s_native fileId);

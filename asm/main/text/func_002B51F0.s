@@ -28,7 +28,7 @@ glabel func_002B51F0
     /* 1B53AC 002B522C 2410A200 */  and        $v0, $a1, $v0
     /* 1B53B0 002B5230 25104300 */  or         $v0, $v0, $v1
     /* 1B53B4 002B5234 310482A0 */  sb         $v0, 0x431($a0)
-    /* 1B53B8 002B5238 58BF150C */  jal        func_0056FD60
+    /* 1B53B8 002B5238 58BF150C */  jal        Service__21CAEVehicleAudioEntityFv
     /* 1B53BC 002B523C 34014426 */   addiu     $a0, $s2, 0x134
     /* 1B53C0 002B5240 F4068393 */  lbu        $v1, %gp_rel(D_0066B8E4)($gp)
     /* 1B53C4 002B5244 5A086014 */  bnez       $v1, .L002B73B0
@@ -572,7 +572,7 @@ glabel func_002B51F0
     /* 1B5B6C 002B59EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 1B5B70 002B59F0 2C010524 */  addiu      $a1, $zero, 0x12C
     /* 1B5B74 002B59F4 46000624 */  addiu      $a2, $zero, 0x46
-    /* 1B5B78 002B59F8 0C1E090C */  jal        func_00247830
+    /* 1B5B78 002B59F8 0C1E090C */  jal        StartShake__4CPadFsUcUi
     /* 1B5B7C 002B59FC 2D380000 */   daddu     $a3, $zero, $zero
     /* 1B5B80 002B5A00 1400428E */  lw         $v0, 0x14($s2)
     /* 1B5B84 002B5A04 04004010 */  beqz       $v0, .L002B5A18
@@ -1071,7 +1071,7 @@ glabel func_002B51F0
     /* 1B62A0 002B6120 00000000 */  nop
     /* 1B62A4 002B6124 00000000 */  nop
     /* 1B62A8 002B6128 10100000 */  mfhi       $v0
-    /* 1B62AC 002B612C 28B5150C */  jal        func_0056D4A0
+    /* 1B62AC 002B612C 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 1B62B0 002B6130 E00542A6 */   sh        $v0, 0x5E0($s2)
     /* 1B62B4 002B6134 0F000010 */  b          .L002B6174
     /* 1B62B8 002B6138 E0054396 */   lhu       $v1, 0x5E0($s2)
@@ -1087,7 +1087,7 @@ glabel func_002B51F0
     /* 1B62DC 002B615C 00000000 */  nop
     /* 1B62E0 002B6160 00000000 */  nop
     /* 1B62E4 002B6164 10100000 */  mfhi       $v0
-    /* 1B62E8 002B6168 28B5150C */  jal        func_0056D4A0
+    /* 1B62E8 002B6168 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 1B62EC 002B616C E00542A6 */   sh        $v0, 0x5E0($s2)
     /* 1B62F0 002B6170 E0054396 */  lhu        $v1, 0x5E0($s2)
   .L002B6174:
@@ -2161,7 +2161,7 @@ glabel func_002B51F0
     /* 1B72C8 002B7148 540041E6 */  swc1       $f1, 0x54($s2)
     /* 1B72CC 002B714C 580041C6 */  lwc1       $f1, 0x58($s2)
     /* 1B72D0 002B7150 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1B72D4 002B7154 9C31090C */  jal        func_0024C670
+    /* 1B72D4 002B7154 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 1B72D8 002B7158 580040E6 */   swc1      $f0, 0x58($s2)
     /* 1B72DC 002B715C 2D204002 */  daddu      $a0, $s2, $zero
     /* 1B72E0 002B7160 6802A527 */  addiu      $a1, $sp, 0x268

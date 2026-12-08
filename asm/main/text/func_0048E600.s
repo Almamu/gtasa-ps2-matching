@@ -66,14 +66,14 @@ glabel SetLeader__19CPedGroupMembershipFP4CPed
     /* 38E84C 0048E6CC 04002010 */  beqz       $at, .L0048E6E0
     /* 38E850 0048E6D0 00000000 */   nop
     /* 38E854 0048E6D4 0A000010 */  b          .L0048E700
-    /* 38E858 0048E6D8 B4C58597 */   lhu       $a1, %gp_rel(D_006677A4)($gp)
+    /* 38E858 0048E6D8 B4C58597 */   lhu       $a1, %gp_rel(miCjCiggy)($gp)
     /* 38E85C 0048E6DC 00000000 */  nop
   .L0048E6E0:
     /* 38E860 0048E6E0 42006128 */  slti       $at, $v1, 0x42
     /* 38E864 0048E6E4 04002010 */  beqz       $at, .L0048E6F8
     /* 38E868 0048E6E8 00000000 */   nop
     /* 38E86C 0048E6EC 04000010 */  b          .L0048E700
-    /* 38E870 0048E6F0 B0C58597 */   lhu       $a1, %gp_rel(D_006677A0)($gp)
+    /* 38E870 0048E6F0 B0C58597 */   lhu       $a1, %gp_rel(miCjBearBottle)($gp)
     /* 38E874 0048E6F4 00000000 */  nop
   .L0048E6F8:
     /* 38E878 0048E6F8 FFFF0524 */  addiu      $a1, $zero, -0x1

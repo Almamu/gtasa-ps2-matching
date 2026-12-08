@@ -747,7 +747,7 @@ glabel func_004FB8C0
     /* 3FC4CC 004FC34C 78FE0C0C */  jal        RwFrameCreate
     /* 3FC4D0 004FC350 020002A2 */   sb        $v0, 0x2($s0)
     /* 3FC4D4 004FC354 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3FC4D8 004FC358 00FD0C0C */  jal        func_0033F400
+    /* 3FC4D8 004FC358 00FD0C0C */  jal        RwFrameSetIdentity
     /* 3FC4DC 004FC35C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3FC4E0 004FC360 2D282002 */  daddu      $a1, $s1, $zero
     /* 3FC4E4 004FC364 D0E40D0C */  jal        RpAtomicSetFrame

@@ -58,14 +58,15 @@ void CFire::Initialise()
     m_bActive = false;
     m_bCreatedByScript = false;
     m_bMakesNoise = true;
-    m_bBeingExtinguished = false;
+    // the PS2 sets m_bFirstGeneration here and m_bBeingExtinguished below (0x29B9FC)
+    m_bFirstGeneration = true;
     ScriptReferenceIndex = 1;
     m_vLocation = CVector(0.0f, 0.0f, 0.0f);
     m_nTimeToBurn = 0;
     m_pEntityOnFire = NULL;
     m_pEntityStartedFire = NULL;
     m_Strength = 1.0f;
-    m_bFirstGeneration = true;
+    m_bBeingExtinguished = false;
     m_fxSysPtr = NULL;
     m_nNumGenerationsAllowed = FIRE_DEFAULT_GENERATIONS;
     m_RemovalDist = FIRE_REMOVAL_DIST;
@@ -208,8 +209,9 @@ CFire *CFireManager::StartFire(CVector vecLocation, float fFireSize, bool8 bExti
                                                  : gFireManager.m_nMaxGenerationsAllowed;
         pNewFire->m_Strength = 1.0f;
 
+        // the PS2 registers through the member (it reloads m_pEntityStartedFire, 0x29D3BC)
         if (pStartedFireEntity)
-            REGREF(pStartedFireEntity, &pNewFire->m_pEntityStartedFire);
+            REGREF(pNewFire->m_pEntityStartedFire, &pNewFire->m_pEntityStartedFire);
 
         pNewFire->CreateFxSysForStrength(&pNewFire->m_vLocation, NULL);
     }

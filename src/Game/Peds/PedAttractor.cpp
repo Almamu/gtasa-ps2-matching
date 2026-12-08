@@ -825,11 +825,11 @@ bool CPedAttractorManager::BroadcastArrival(CPed *pPed, CPedAttractor *pInputAtt
         }
     }
 
-    if (!pAttractor)
-        return false;
-
-    // Android returns true after the call; here the attractor's result is returned
-    return pAttractor->BroadcastArrival(pPed);
+    // Android returns true after the call; here the attractor's result is returned. The PS2 tests for the call
+    // (bne to it)
+    if (pAttractor)
+        return pAttractor->BroadcastArrival(pPed);
+    return false;
 }
 
 bool CPedAttractorManager::DeRegisterPed(CPed *pPed, CPedAttractor *pAttractor)

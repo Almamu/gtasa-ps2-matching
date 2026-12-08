@@ -94,7 +94,7 @@ glabel func_002F24F0
     /* 1F27AC 002F262C 0000E2C6 */  lwc1       $f2, 0x0($s7)
     /* 1F27B0 002F2630 02080046 */  mul.s      $f0, $f1, $f0
     /* 1F27B4 002F2634 00100046 */  add.s      $f0, $f2, $f0
-    /* 1F27B8 002F2638 00FD0C0C */  jal        func_0033F400
+    /* 1F27B8 002F2638 00FD0C0C */  jal        RwFrameSetIdentity
     /* 1F27BC 002F263C 0000E0E6 */   swc1      $f0, 0x0($s7)
     /* 1F27C0 002F2640 2D20A002 */  daddu      $a0, $s5, $zero
     /* 1F27C4 002F2644 9000A527 */  addiu      $a1, $sp, 0x90

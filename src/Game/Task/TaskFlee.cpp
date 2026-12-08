@@ -783,8 +783,8 @@ CTask *CTaskComplexFleeAnyMeans::CreateNextSubTask(CPed *pPed)
     CTask *p = NULL;
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_COMPLEX_WANDER:
     case CTaskTypes::TASK_COMPLEX_FLEE_SHOOTING:
+    case CTaskTypes::TASK_COMPLEX_WANDER:
         p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     case CTaskTypes::TASK_COMPLEX_STEAL_CAR:

@@ -33,7 +33,7 @@ glabel func_0028A3F0
     /* 18A5C0 0028A440 0000C4E4 */  swc1       $f4, 0x0($a2)
     /* 18A5C4 0028A444 0400C3E4 */  swc1       $f3, 0x4($a2)
     /* 18A5C8 0028A448 0800C2E4 */  swc1       $f2, 0x8($a2)
-    /* 18A5CC 0028A44C 2C08858F */  lw         $a1, %gp_rel(D_0066BA1C)($gp)
+    /* 18A5CC 0028A44C 2C08858F */  lw         $a1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 18A5D0 0028A450 3800ADC7 */  lwc1       $f13, 0x38($sp)
     /* 18A5D4 0028A454 3400ACC7 */  lwc1       $f12, 0x34($sp)
     /* 18A5D8 0028A458 3000ABC7 */  lwc1       $f11, 0x30($sp)

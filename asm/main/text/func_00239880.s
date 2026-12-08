@@ -76,14 +76,14 @@ glabel func_00239880
     /* 139AF8 00239978 1000488E */  lw         $t0, 0x10($s2)
     /* 139AFC 0023997C 1400498E */  lw         $t1, 0x14($s2)
     /* 139B00 00239980 18004A8E */  lw         $t2, 0x18($s2)
-    /* 139B04 00239984 1C31060C */  jal        func_0018C470
+    /* 139B04 00239984 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
     /* 139B08 00239988 20FE6B25 */   addiu     $t3, $t3, %lo(D_0069FE20)
     /* 139B0C 0023998C 1C00458E */  lw         $a1, 0x1C($s2)
     /* 139B10 00239990 6A00043C */  lui        $a0, %hi(D_0069FE20)
-    /* 139B14 00239994 D831060C */  jal        func_0018C760
+    /* 139B14 00239994 D831060C */  jal        InsertStringInString__9CMessagesFPcPc
     /* 139B18 00239998 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
     /* 139B1C 0023999C 6A00043C */  lui        $a0, %hi(D_0069FE20)
-    /* 139B20 002399A0 E432060C */  jal        func_0018CB90
+    /* 139B20 002399A0 E432060C */  jal        InsertPlayerControlKeysInString__9CMessagesFPc
     /* 139B24 002399A4 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
     /* 139B28 002399A8 8C42023C */  lui        $v0, (0x428C0000 >> 16)
     /* 139B2C 002399AC 00608244 */  mtc1       $v0, $f12

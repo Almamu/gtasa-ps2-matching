@@ -432,7 +432,7 @@ glabel func_0023A050
     /* 13A7E8 0023A668 21105D00 */  addu       $v0, $v0, $sp
     /* 13A7EC 0023A66C 0900A012 */  beqz       $s5, .L0023A694
     /* 13A7F0 0023A670 B00040A0 */   sb        $zero, 0xB0($v0)
-    /* 13A7F4 0023A674 1629150C */  jal        func_0054A458
+    /* 13A7F4 0023A674 1629150C */  jal        atoi
     /* 13A7F8 0023A678 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 13A7FC 0023A67C FF000432 */  andi       $a0, $s0, 0xFF
     /* 13A800 0023A680 001A0400 */  sll        $v1, $a0, 8

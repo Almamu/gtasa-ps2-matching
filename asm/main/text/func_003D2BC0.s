@@ -17,9 +17,9 @@ glabel func_003D2BC0
     /* 2D2D50 003D2BD0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2D2D54 003D2BD4 12002012 */  beqz       $s1, .L003D2C20
     /* 2D2D58 003D2BD8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2D2D5C 003D2BDC 6600023C */  lui        $v0, %hi(D_0065D240)
+    /* 2D2D5C 003D2BDC 6600023C */  lui        $v0, %hi(__vt__17FxInfoEmWeather_c)
     /* 2D2D60 003D2BE0 08002426 */  addiu      $a0, $s1, 0x8
-    /* 2D2D64 003D2BE4 40D24224 */  addiu      $v0, $v0, %lo(D_0065D240)
+    /* 2D2D64 003D2BE4 40D24224 */  addiu      $v0, $v0, %lo(__vt__17FxInfoEmWeather_c)
     /* 2D2D68 003D2BE8 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 2D2D6C 003D2BEC 104C0F0C */  jal        func_003D3040
     /* 2D2D70 003D2BF0 000022AE */   sw        $v0, 0x0($s1)

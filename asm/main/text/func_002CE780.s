@@ -78,12 +78,12 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CE9FC 002CE87C 6A00063C */  lui        $a2, %hi(m_PedGroups__11CPopulation)
     /* 1CEA00 002CE880 40281000 */  sll        $a1, $s0, 1
     /* 1CEA04 002CE884 A4918424 */  addiu      $a0, $a0, %lo(D_005F91A4)
-    /* 1CEA08 002CE888 8000103C */  lui        $s0, %hi(D_007FE7B0)
+    /* 1CEA08 002CE888 8000103C */  lui        $s0, %hi(ms_pedsLoaded__10CStreaming)
     /* 1CEA0C 002CE88C B0916324 */  addiu      $v1, $v1, %lo(D_005F91B0)
     /* 1CEA10 002CE890 9017C624 */  addiu      $a2, $a2, %lo(m_PedGroups__11CPopulation)
     /* 1CEA14 002CE894 40100200 */  sll        $v0, $v0, 1
     /* 1CEA18 002CE898 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1CEA1C 002CE89C B0E71026 */  addiu      $s0, $s0, %lo(D_007FE7B0)
+    /* 1CEA1C 002CE89C B0E71026 */  addiu      $s0, $s0, %lo(ms_pedsLoaded__10CStreaming)
     /* 1CEA20 002CE8A0 80380700 */  sll        $a3, $a3, 2
     /* 1CEA24 002CE8A4 21208700 */  addu       $a0, $a0, $a3
     /* 1CEA28 002CE8A8 21186700 */  addu       $v1, $v1, $a3
@@ -111,9 +111,9 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEA7C 002CE8FC 80008004 */  bltz       $a0, .L002CEB00
     /* 1CEA80 002CE900 00000000 */   nop
     /* 1CEA84 002CE904 40180400 */  sll        $v1, $a0, 1
-    /* 1CEA88 002CE908 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CEA88 002CE908 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CEA8C 002CE90C 21186400 */  addu       $v1, $v1, $a0
-    /* 1CEA90 002CE910 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CEA90 002CE910 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CEA94 002CE914 80180300 */  sll        $v1, $v1, 2
     /* 1CEA98 002CE918 21104300 */  addu       $v0, $v0, $v1
     /* 1CEA9C 002CE91C 06004390 */  lbu        $v1, 0x6($v0)
@@ -132,7 +132,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEAD0 002CE950 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CEAD4 002CE954 24008314 */  bne        $a0, $v1, .L002CE9E8
     /* 1CEAD8 002CE958 00000000 */   nop
-    /* 1CEADC 002CE95C F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEADC 002CE95C F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEAE0 002CE960 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CEAE4 002CE964 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CEAE8 002CE968 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -153,7 +153,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEB24 002CE9A4 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CEB28 002CE9A8 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CEB2C 002CE9AC 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CEB30 002CE9B0 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEB30 002CE9B0 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEB34 002CE9B4 40180400 */  sll        $v1, $a0, 1
     /* 1CEB38 002CE9B8 21186400 */  addu       $v1, $v1, $a0
     /* 1CEB3C 002CE9BC 80180300 */  sll        $v1, $v1, 2
@@ -171,9 +171,9 @@ glabel StreamPedsForInterior__10CStreamingFi
   .L002CE9E8:
     /* 1CEB68 002CE9E8 0000048E */  lw         $a0, 0x0($s0)
     /* 1CEB6C 002CE9EC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CEB70 002CE9F0 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CEB70 002CE9F0 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CEB74 002CE9F4 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CEB78 002CE9F8 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CEB78 002CE9F8 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CEB7C 002CE9FC 80200400 */  sll        $a0, $a0, 2
     /* 1CEB80 002CEA00 21186400 */  addu       $v1, $v1, $a0
     /* 1CEB84 002CEA04 0000638C */  lw         $v1, 0x0($v1)
@@ -199,7 +199,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEBD4 002CEA54 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CEBD8 002CEA58 23008314 */  bne        $a0, $v1, .L002CEAE8
     /* 1CEBDC 002CEA5C 00000000 */   nop
-    /* 1CEBE0 002CEA60 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEBE0 002CEA60 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEBE4 002CEA64 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CEBE8 002CEA68 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CEBEC 002CEA6C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -220,7 +220,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEC28 002CEAA8 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CEC2C 002CEAAC 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CEC30 002CEAB0 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CEC34 002CEAB4 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEC34 002CEAB4 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEC38 002CEAB8 40180400 */  sll        $v1, $a0, 1
     /* 1CEC3C 002CEABC 21186400 */  addu       $v1, $v1, $a0
     /* 1CEC40 002CEAC0 80180300 */  sll        $v1, $v1, 2
@@ -250,10 +250,10 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEC94 002CEB14 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CEC98 002CEB18 20000524 */   addiu     $a1, $zero, 0x20
     /* 1CEC9C 002CEB1C 280D828F */  lw         $v0, %gp_rel(D_0066BF18)($gp)
-    /* 1CECA0 002CEB20 8000013C */  lui        $at, %hi(D_007FE7B0)
+    /* 1CECA0 002CEB20 8000013C */  lui        $at, %hi(ms_pedsLoaded__10CStreaming)
     /* 1CECA4 002CEB24 2D204002 */  daddu      $a0, $s2, $zero
     /* 1CECA8 002CEB28 20000524 */  addiu      $a1, $zero, 0x20
-    /* 1CECAC 002CEB2C B0E733AC */  sw         $s3, %lo(D_007FE7B0)($at)
+    /* 1CECAC 002CEB2C B0E733AC */  sw         $s3, %lo(ms_pedsLoaded__10CStreaming)($at)
     /* 1CECB0 002CEB30 01004224 */  addiu      $v0, $v0, 0x1
     /* 1CECB4 002CEB34 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CECB8 002CEB38 280D82AF */   sw        $v0, %gp_rel(D_0066BF18)($gp)
@@ -286,9 +286,9 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CED20 002CEBA0 23186500 */  subu       $v1, $v1, $a1
     /* 1CED24 002CEBA4 40180300 */  sll        $v1, $v1, 1
     /* 1CED28 002CEBA8 6A00023C */  lui        $v0, %hi(m_PedGroups__11CPopulation)
-    /* 1CED2C 002CEBAC 8000103C */  lui        $s0, %hi(D_007FE7B0)
+    /* 1CED2C 002CEBAC 8000103C */  lui        $s0, %hi(ms_pedsLoaded__10CStreaming)
     /* 1CED30 002CEBB0 90174224 */  addiu      $v0, $v0, %lo(m_PedGroups__11CPopulation)
-    /* 1CED34 002CEBB4 B0E71026 */  addiu      $s0, $s0, %lo(D_007FE7B0)
+    /* 1CED34 002CEBB4 B0E71026 */  addiu      $s0, $s0, %lo(ms_pedsLoaded__10CStreaming)
     /* 1CED38 002CEBB8 21184300 */  addu       $v1, $v0, $v1
     /* 1CED3C 002CEBBC 0000048E */  lw         $a0, 0x0($s0)
     /* 1CED40 002CEBC0 10100000 */  mfhi       $v0
@@ -297,9 +297,9 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CED4C 002CEBCC 80008004 */  bltz       $a0, .L002CEDD0
     /* 1CED50 002CEBD0 00005194 */   lhu       $s1, 0x0($v0)
     /* 1CED54 002CEBD4 40180400 */  sll        $v1, $a0, 1
-    /* 1CED58 002CEBD8 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CED58 002CEBD8 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CED5C 002CEBDC 21186400 */  addu       $v1, $v1, $a0
-    /* 1CED60 002CEBE0 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CED60 002CEBE0 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CED64 002CEBE4 80180300 */  sll        $v1, $v1, 2
     /* 1CED68 002CEBE8 21104300 */  addu       $v0, $v0, $v1
     /* 1CED6C 002CEBEC 06004390 */  lbu        $v1, 0x6($v0)
@@ -318,7 +318,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEDA0 002CEC20 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CEDA4 002CEC24 24008314 */  bne        $a0, $v1, .L002CECB8
     /* 1CEDA8 002CEC28 00000000 */   nop
-    /* 1CEDAC 002CEC2C F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEDAC 002CEC2C F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEDB0 002CEC30 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CEDB4 002CEC34 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CEDB8 002CEC38 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -339,7 +339,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEDF4 002CEC74 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CEDF8 002CEC78 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CEDFC 002CEC7C 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CEE00 002CEC80 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEE00 002CEC80 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEE04 002CEC84 40180400 */  sll        $v1, $a0, 1
     /* 1CEE08 002CEC88 21186400 */  addu       $v1, $v1, $a0
     /* 1CEE0C 002CEC8C 80180300 */  sll        $v1, $v1, 2
@@ -357,9 +357,9 @@ glabel StreamPedsForInterior__10CStreamingFi
   .L002CECB8:
     /* 1CEE38 002CECB8 0000048E */  lw         $a0, 0x0($s0)
     /* 1CEE3C 002CECBC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CEE40 002CECC0 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CEE40 002CECC0 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CEE44 002CECC4 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CEE48 002CECC8 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CEE48 002CECC8 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CEE4C 002CECCC 80200400 */  sll        $a0, $a0, 2
     /* 1CEE50 002CECD0 21186400 */  addu       $v1, $v1, $a0
     /* 1CEE54 002CECD4 0000638C */  lw         $v1, 0x0($v1)
@@ -385,7 +385,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEEA4 002CED24 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CEEA8 002CED28 23008314 */  bne        $a0, $v1, .L002CEDB8
     /* 1CEEAC 002CED2C 00000000 */   nop
-    /* 1CEEB0 002CED30 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEEB0 002CED30 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEEB4 002CED34 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CEEB8 002CED38 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CEEBC 002CED3C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -406,7 +406,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEEF8 002CED78 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CEEFC 002CED7C 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CEF00 002CED80 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CEF04 002CED84 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEF04 002CED84 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEF08 002CED88 40180400 */  sll        $v1, $a0, 1
     /* 1CEF0C 002CED8C 21186400 */  addu       $v1, $v1, $a0
     /* 1CEF10 002CED90 80180300 */  sll        $v1, $v1, 2
@@ -432,25 +432,25 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEF54 002CEDD4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CEF58 002CEDD8 20000524 */   addiu     $a1, $zero, 0x20
     /* 1CEF5C 002CEDDC 280D838F */  lw         $v1, %gp_rel(D_0066BF18)($gp)
-    /* 1CEF60 002CEDE0 8000013C */  lui        $at, %hi(D_007FE7B0)
-    /* 1CEF64 002CEDE4 B0E731AC */  sw         $s1, %lo(D_007FE7B0)($at)
+    /* 1CEF60 002CEDE0 8000013C */  lui        $at, %hi(ms_pedsLoaded__10CStreaming)
+    /* 1CEF64 002CEDE4 B0E731AC */  sw         $s1, %lo(ms_pedsLoaded__10CStreaming)($at)
     /* 1CEF68 002CEDE8 01006324 */  addiu      $v1, $v1, 0x1
     /* 1CEF6C 002CEDEC CA000010 */  b          .L002CF118
     /* 1CEF70 002CEDF0 280D83AF */   sw        $v1, %gp_rel(D_0066BF18)($gp)
     /* 1CEF74 002CEDF4 00000000 */  nop
   .L002CEDF8:
-    /* 1CEF78 002CEDF8 8000103C */  lui        $s0, %hi(D_007FE7B0)
+    /* 1CEF78 002CEDF8 8000103C */  lui        $s0, %hi(ms_pedsLoaded__10CStreaming)
     /* 1CEF7C 002CEDFC 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1CEF80 002CEE00 B0E71026 */  addiu      $s0, $s0, %lo(D_007FE7B0)
+    /* 1CEF80 002CEE00 B0E71026 */  addiu      $s0, $s0, %lo(ms_pedsLoaded__10CStreaming)
     /* 1CEF84 002CEE04 00000000 */  nop
   .L002CEE08:
     /* 1CEF88 002CEE08 0000048E */  lw         $a0, 0x0($s0)
     /* 1CEF8C 002CEE0C 80008004 */  bltz       $a0, .L002CF010
     /* 1CEF90 002CEE10 00000000 */   nop
     /* 1CEF94 002CEE14 40180400 */  sll        $v1, $a0, 1
-    /* 1CEF98 002CEE18 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CEF98 002CEE18 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CEF9C 002CEE1C 21186400 */  addu       $v1, $v1, $a0
-    /* 1CEFA0 002CEE20 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CEFA0 002CEE20 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CEFA4 002CEE24 80180300 */  sll        $v1, $v1, 2
     /* 1CEFA8 002CEE28 21104300 */  addu       $v0, $v0, $v1
     /* 1CEFAC 002CEE2C 06004390 */  lbu        $v1, 0x6($v0)
@@ -469,7 +469,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEFE0 002CEE60 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CEFE4 002CEE64 24008314 */  bne        $a0, $v1, .L002CEEF8
     /* 1CEFE8 002CEE68 00000000 */   nop
-    /* 1CEFEC 002CEE6C F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CEFEC 002CEE6C F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CEFF0 002CEE70 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CEFF4 002CEE74 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CEFF8 002CEE78 ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -490,7 +490,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CF034 002CEEB4 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CF038 002CEEB8 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CF03C 002CEEBC 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CF040 002CEEC0 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF040 002CEEC0 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF044 002CEEC4 40180400 */  sll        $v1, $a0, 1
     /* 1CF048 002CEEC8 21186400 */  addu       $v1, $v1, $a0
     /* 1CF04C 002CEECC 80180300 */  sll        $v1, $v1, 2
@@ -508,9 +508,9 @@ glabel StreamPedsForInterior__10CStreamingFi
   .L002CEEF8:
     /* 1CF078 002CEEF8 0000048E */  lw         $a0, 0x0($s0)
     /* 1CF07C 002CEEFC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CF080 002CEF00 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* 1CF080 002CEF00 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CF084 002CEF04 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 1CF088 002CEF08 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CF088 002CEF08 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CF08C 002CEF0C 80200400 */  sll        $a0, $a0, 2
     /* 1CF090 002CEF10 21186400 */  addu       $v1, $v1, $a0
     /* 1CF094 002CEF14 0000638C */  lw         $v1, 0x0($v1)
@@ -536,7 +536,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CF0E4 002CEF64 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CF0E8 002CEF68 23008314 */  bne        $a0, $v1, .L002CEFF8
     /* 1CF0EC 002CEF6C 00000000 */   nop
-    /* 1CF0F0 002CEF70 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF0F0 002CEF70 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF0F4 002CEF74 AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CF0F8 002CEF78 080D898F */  lw         $t1, %gp_rel(D_0066BEF8)($gp)
     /* 1CF0FC 002CEF7C ABAA6834 */  ori        $t0, $v1, (0x2AAAAAAB & 0xFFFF)
@@ -557,7 +557,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CF138 002CEFB8 020043A4 */  sh         $v1, 0x2($v0)
     /* 1CF13C 002CEFBC 000025A5 */  sh         $a1, 0x0($t1)
     /* 1CF140 002CEFC0 00004484 */  lh         $a0, 0x0($v0)
-    /* 1CF144 002CEFC4 F00C828F */  lw         $v0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CF144 002CEFC4 F00C828F */  lw         $v0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CF148 002CEFC8 40180400 */  sll        $v1, $a0, 1
     /* 1CF14C 002CEFCC 21186400 */  addu       $v1, $v1, $a0
     /* 1CF150 002CEFD0 80180300 */  sll        $v1, $v1, 2
@@ -592,13 +592,13 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CF1B8 002CF038 D240150C */  jal        rand
     /* 1CF1BC 002CF03C 00005284 */   lh        $s2, 0x0($v0)
     /* 1CF1C0 002CF040 FFFF4330 */  andi       $v1, $v0, 0xFFFF
-    /* 1CF1C4 002CF044 8000103C */  lui        $s0, %hi(D_007FE7B0)
+    /* 1CF1C4 002CF044 8000103C */  lui        $s0, %hi(ms_pedsLoaded__10CStreaming)
     /* 1CF1C8 002CF048 00088344 */  mtc1       $v1, $f1
     /* 1CF1CC 002CF04C 8047023C */  lui        $v0, (0x47800000 >> 16)
     /* 1CF1D0 002CF050 00008244 */  mtc1       $v0, $f0
     /* 1CF1D4 002CF054 2D880000 */  daddu      $s1, $zero, $zero
     /* 1CF1D8 002CF058 60088046 */  cvt.s.w    $f1, $f1
-    /* 1CF1DC 002CF05C B0E71026 */  addiu      $s0, $s0, %lo(D_007FE7B0)
+    /* 1CF1DC 002CF05C B0E71026 */  addiu      $s0, $s0, %lo(ms_pedsLoaded__10CStreaming)
     /* 1CF1E0 002CF060 43080046 */  div.s      $f1, $f1, $f0
     /* 1CF1E4 002CF064 00009244 */  mtc1       $s2, $f0
     /* 1CF1E8 002CF068 00000000 */  nop

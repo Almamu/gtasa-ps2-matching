@@ -20,7 +20,7 @@ glabel func_0043E7A0
     /* 33E93C 0043E7BC 0000B07F */  sq         $s0, 0x0($sp)
     /* 33E940 0043E7C0 2D88C000 */  daddu      $s1, $a2, $zero
     /* 33E944 0043E7C4 2D80E000 */  daddu      $s0, $a3, $zero
-    /* 33E948 0043E7C8 20BF150C */  jal        func_0056FC80
+    /* 33E948 0043E7C8 20BF150C */  jal        GetVehicleTypeForAudio__21CAEVehicleAudioEntityFv
     /* 33E94C 0043E7CC 34012426 */   addiu     $a0, $s1, 0x134
     /* 33E950 0043E7D0 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 33E954 0043E7D4 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -40,7 +40,7 @@ glabel func_0043E7A0
     /* 33E98C 0043E80C 30000010 */  b          .L0043E8D0
     /* 33E990 0043E810 3F140200 */   dsra32    $v0, $v0, 16
   .L0043E814:
-    /* 33E994 0043E814 20BF150C */  jal        func_0056FC80
+    /* 33E994 0043E814 20BF150C */  jal        GetVehicleTypeForAudio__21CAEVehicleAudioEntityFv
     /* 33E998 0043E818 00000000 */   nop
     /* 33E99C 0043E81C 3C140200 */  dsll32     $v0, $v0, 16
     /* 33E9A0 0043E820 3F140200 */  dsra32     $v0, $v0, 16

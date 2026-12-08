@@ -441,7 +441,7 @@ glabel func_002E0000
     /* 1E07CC 002E064C 88130624 */  addiu      $a2, $zero, 0x1388
     /* 1E07D0 002E0650 F8A00B0C */  jal        TriggerMessage__8CGaragesFPcsUss
     /* 1E07D4 002E0654 2D38A000 */   daddu     $a3, $a1, $zero
-    /* 1E07D8 002E0658 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 1E07D8 002E0658 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E07DC 002E065C 7100043C */  lui        $a0, %hi(D_007097B4)
     /* 1E07E0 002E0660 0100033C */  lui        $v1, (0x186A0 >> 16)
     /* 1E07E4 002E0664 B4978424 */  addiu      $a0, $a0, %lo(D_007097B4)

@@ -44,7 +44,7 @@ glabel func_00567240
     /* 467438 005672B8 3F1E0300 */  dsra32     $v1, $v1, 24
     /* 46743C 005672BC 3E006014 */  bnez       $v1, .L005673B8
     /* 467440 005672C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 467444 005672C4 8CA7150C */  jal        func_00569E30
+    /* 467444 005672C4 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
     /* 467448 005672C8 00000000 */   nop
     /* 46744C 005672CC 3A004010 */  beqz       $v0, .L005673B8
     /* 467450 005672D0 00000000 */   nop

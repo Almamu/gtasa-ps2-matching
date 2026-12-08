@@ -47,19 +47,19 @@ glabel func_0025D620
     /* 15D824 0025D6A4 2D384000 */  daddu      $a3, $v0, $zero
     /* 15D828 0025D6A8 2D480000 */  daddu      $t1, $zero, $zero
     /* 15D82C 0025D6AC 2D500000 */  daddu      $t2, $zero, $zero
-    /* 15D830 0025D6B0 788E040C */  jal        func_001239E0
+    /* 15D830 0025D6B0 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 15D834 0025D6B4 2D580000 */   daddu     $t3, $zero, $zero
     /* 15D838 0025D6B8 2D804000 */  daddu      $s0, $v0, $zero
     /* 15D83C 0025D6BC 2200001A */  blez       $s0, .L0025D748
     /* 15D840 0025D6C0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 15D844 0025D6C4 643F090C */  jal        func_0024FD90
+    /* 15D844 0025D6C4 643F090C */  jal        AddCollisionRecord__9CPhysicalFP7CEntity
     /* 15D848 0025D6C8 2D284002 */   daddu     $a1, $s2, $zero
     /* 15D84C 0025D6CC 36004392 */  lbu        $v1, 0x36($s2)
     /* 15D850 0025D6D0 01000224 */  addiu      $v0, $zero, 0x1
     /* 15D854 0025D6D4 07006330 */  andi       $v1, $v1, 0x7
     /* 15D858 0025D6D8 03006210 */  beq        $v1, $v0, .L0025D6E8
     /* 15D85C 0025D6DC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 15D860 0025D6E0 643F090C */  jal        func_0024FD90
+    /* 15D860 0025D6E0 643F090C */  jal        AddCollisionRecord__9CPhysicalFP7CEntity
     /* 15D864 0025D6E4 2D286002 */   daddu     $a1, $s3, $zero
   .L0025D6E8:
     /* 15D868 0025D6E8 36004392 */  lbu        $v1, 0x36($s2)

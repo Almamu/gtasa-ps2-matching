@@ -151,7 +151,7 @@ glabel func_0041AC60
     /* 31AFE0 0041AE60 1C100C0C */  jal        GetAccidentManager__Fv
     /* 31AFE4 0041AE64 00000000 */   nop
     /* 31AFE8 0041AE68 2D204000 */  daddu      $a0, $v0, $zero
-    /* 31AFEC 0041AE6C 7C100C0C */  jal        func_003041F0
+    /* 31AFEC 0041AE6C 7C100C0C */  jal        ReportAccident__16CAccidentManagerFP4CPed
     /* 31AFF0 0041AE70 2D284002 */   daddu     $a1, $s2, $zero
     /* 31AFF4 0041AE74 7000A427 */  addiu      $a0, $sp, 0x70
     /* 31AFF8 0041AE78 94940F0C */  jal        func_003E5250
@@ -319,7 +319,7 @@ glabel func_0041AC60
   .L0041B0CC:
     /* 31B24C 0041B0CC A05E050C */  jal        func_00157A80
     /* 31B250 0041B0D0 00000000 */   nop
-    /* 31B254 0041B0D4 4037120C */  jal        func_0048DD00
+    /* 31B254 0041B0D4 4037120C */  jal        Blood__13CLocalisationFv
     /* 31B258 0041B0D8 00000000 */   nop
     /* 31B25C 0041B0DC E8004010 */  beqz       $v0, .L0041B480
     /* 31B260 0041B0E0 00000000 */   nop
@@ -441,7 +441,7 @@ glabel func_0041AC60
     /* 31B3FC 0041B27C 000042E4 */  swc1       $f2, 0x0($v0)
     /* 31B400 0041B280 040041E4 */  swc1       $f1, 0x4($v0)
     /* 31B404 0041B284 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 31B408 0041B288 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
+    /* 31B408 0041B288 3009838F */  lw         $v1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 31B40C 0041B28C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 31B410 0041B290 23104300 */  subu       $v0, $v0, $v1
     /* 31B414 0041B294 2B085000 */  sltu       $at, $v0, $s0
@@ -499,7 +499,7 @@ glabel func_0041AC60
     /* 31B4C8 0041B348 FE170200 */  dsrl32     $v0, $v0, 31
     /* 31B4CC 0041B34C 4C004014 */  bnez       $v0, .L0041B480
     /* 31B4D0 0041B350 00000000 */   nop
-    /* 31B4D4 0041B354 4037120C */  jal        func_0048DD00
+    /* 31B4D4 0041B354 4037120C */  jal        Blood__13CLocalisationFv
     /* 31B4D8 0041B358 00000000 */   nop
     /* 31B4DC 0041B35C 48004010 */  beqz       $v0, .L0041B480
     /* 31B4E0 0041B360 8813012E */   sltiu     $at, $s0, 0x1388

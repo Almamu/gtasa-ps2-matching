@@ -169,14 +169,14 @@ glabel CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 3716CC 0047154C 00000000 */   nop
     /* 3716D0 00471550 0C00048E */  lw         $a0, 0xC($s0)
     /* 3716D4 00471554 3C8E0200 */  dsll32     $s1, $v0, 24
-    /* 3716D8 00471558 C8F6060C */  jal        func_001BDB20
+    /* 3716D8 00471558 C8F6060C */  jal        FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
     /* 3716DC 0047155C 3F8E1100 */   dsra32    $s1, $s1, 24
     /* 3716E0 00471560 00008244 */  mtc1       $v0, $f0
     /* 3716E4 00471564 1F000010 */  b          .L004715E4
     /* 3716E8 00471568 20058046 */   cvt.s.w   $f20, $f0
   .L0047156C:
     /* 3716EC 0047156C 0C00048E */  lw         $a0, 0xC($s0)
-    /* 3716F0 00471570 C8F6060C */  jal        func_001BDB20
+    /* 3716F0 00471570 C8F6060C */  jal        FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
     /* 3716F4 00471574 2B001124 */   addiu     $s1, $zero, 0x2B
     /* 3716F8 00471578 00008244 */  mtc1       $v0, $f0
     /* 3716FC 0047157C 19000010 */  b          .L004715E4

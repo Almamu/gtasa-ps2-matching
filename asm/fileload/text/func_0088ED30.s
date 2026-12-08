@@ -323,7 +323,7 @@ glabel func_0088ED30
     /* 181C 0088F19C 00000000 */  nop
   .L0088F1A0:
     /* 1820 0088F1A0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1824 0088F1A4 C05C0F0C */  jal        func_003D7300
+    /* 1824 0088F1A4 C05C0F0C */  jal        FindOtherTimeModel__9CTimeInfoFPCc
     /* 1828 0088F1A8 7000A527 */   addiu     $a1, $sp, 0x70
     /* 182C 0088F1AC 04004010 */  beqz       $v0, .L0088F1C0
     /* 1830 0088F1B0 00000000 */   nop

@@ -81,9 +81,9 @@ glabel func_0022D1B0
     /* 12D42C 0022D2AC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 12D430 0022D2B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 12D434 0022D2B4 88130524 */  addiu      $a1, $zero, 0x1388
-    /* 12D438 0022D2B8 342F060C */  jal        func_0018BCD0
+    /* 12D438 0022D2B8 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 12D43C 0022D2BC 2D300000 */   daddu     $a2, $zero, $zero
-    /* 12D440 0022D2C0 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 12D440 0022D2C0 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 12D444 0022D2C4 7100033C */  lui        $v1, %hi(D_007097B4)
     /* 12D448 0022D2C8 B4976324 */  addiu      $v1, $v1, %lo(D_007097B4)
     /* 12D44C 0022D2CC C0200500 */  sll        $a0, $a1, 3

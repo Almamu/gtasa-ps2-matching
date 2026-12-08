@@ -55,7 +55,7 @@ glabel RemoveReferencesToDeletedObject__6CWorldFP7CEntity
     /* 187348 002871C8 E9FF6014 */  bnez       $v1, .L00287170
     /* 18734C 002871CC FFFF5226 */   addiu     $s2, $s2, -0x1
   .L002871D0:
-    /* 187350 002871D0 2C08938F */  lw         $s3, %gp_rel(D_0066BA1C)($gp)
+    /* 187350 002871D0 2C08938F */  lw         $s3, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 187354 002871D4 0800718E */  lw         $s1, 0x8($s3)
     /* 187358 002871D8 2D182002 */  daddu      $v1, $s1, $zero
     /* 18735C 002871DC 20006010 */  beqz       $v1, .L00287260

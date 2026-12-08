@@ -78,7 +78,7 @@ glabel func_001567F0
     /* 56A58 001568D8 81000424 */   addiu     $a0, $zero, 0x81
     /* 56A5C 001568DC 00608044 */  mtc1       $zero, $f12
     /* 56A60 001568E0 34012426 */  addiu      $a0, $s1, 0x134
-    /* 56A64 001568E4 28B5150C */  jal        func_0056D4A0
+    /* 56A64 001568E4 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 56A68 001568E8 5A000524 */   addiu     $a1, $zero, 0x5A
     /* 56A6C 001568EC 36002492 */  lbu        $a0, 0x36($s1)
     /* 56A70 001568F0 02000324 */  addiu      $v1, $zero, 0x2
@@ -116,7 +116,7 @@ glabel func_001567F0
     /* 56AEC 0015696C 02180046 */  mul.s      $f0, $f3, $f0
     /* 56AF0 00156970 6800A2E7 */  swc1       $f2, 0x68($sp)
     /* 56AF4 00156974 6400A1E7 */  swc1       $f1, 0x64($sp)
-    /* 56AF8 00156978 9C31090C */  jal        func_0024C670
+    /* 56AF8 00156978 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 56AFC 0015697C 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 56B00 00156980 7C9C94C7 */  lwc1       $f20, %gp_rel(D_00664E6C)($gp)
     /* 56B04 00156984 1400308E */  lw         $s0, 0x14($s1)

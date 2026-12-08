@@ -75,7 +75,7 @@ glabel func_00522100
     /* 422364 005221E4 01000424 */  addiu      $a0, $zero, 0x1
     /* 422368 005221E8 8C87140C */  jal        ReleasePedsInAttackWave__9CGangWarsFbb
     /* 42236C 005221EC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 422370 005221F0 2C08928F */  lw         $s2, %gp_rel(D_0066BA1C)($gp)
+    /* 422370 005221F0 2C08928F */  lw         $s2, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 422374 005221F4 0800518E */  lw         $s1, 0x8($s2)
     /* 422378 005221F8 2D182002 */  daddu      $v1, $s1, $zero
     /* 42237C 005221FC 22006010 */  beqz       $v1, .L00522288

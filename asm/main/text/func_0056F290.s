@@ -105,7 +105,7 @@ glabel func_0056F290
     /* 46F57C 0056F3FC 480222AE */  sw         $v0, 0x248($s1)
     /* 46F580 0056F400 4C0220AE */  sw         $zero, 0x24C($s1)
     /* 46F584 0056F404 22000686 */  lh         $a2, 0x22($s0)
-    /* 46F588 0056F408 84D3150C */  jal        func_00574E10
+    /* 46F588 0056F408 84D3150C */  jal        GetVehicleAudioSettings__21CAEVehicleAudioEntityFs
     /* 46F58C 0056F40C 2D282002 */   daddu     $a1, $s1, $zero
     /* 46F590 0056F410 3000A283 */  lb         $v0, 0x30($sp)
     /* 46F594 0056F414 2D200002 */  daddu      $a0, $s0, $zero

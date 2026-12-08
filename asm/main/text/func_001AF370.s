@@ -80,7 +80,7 @@ glabel func_001AF370
     /* AF5EC 001AF46C 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* AF5F0 001AF470 69014314 */  bne        $v0, $v1, .L001AFA18
     /* AF5F4 001AF474 03000524 */   addiu     $a1, $zero, 0x3
-    /* AF5F8 001AF478 30CB080C */  jal        func_00232CC0
+    /* AF5F8 001AF478 30CB080C */  jal        GetRandom2dEffect__7CEntityFiUc
     /* AF5FC 001AF47C 01000624 */   addiu     $a2, $zero, 0x1
     /* AF600 001AF480 2D884000 */  daddu      $s1, $v0, $zero
     /* AF604 001AF484 64012012 */  beqz       $s1, .L001AFA18
@@ -417,10 +417,10 @@ glabel func_001AF370
     /* AFACC 001AF94C 47004128 */  slti       $at, $v0, 0x47
     /* AFAD0 001AF950 09002010 */  beqz       $at, .L001AF978
     /* AFAD4 001AF954 00000000 */   nop
-    /* AFAD8 001AF958 58210B0C */  jal        func_002C8560
+    /* AFAD8 001AF958 58210B0C */  jal        GetDefaultCopModel__10CStreamingFv
     /* AFADC 001AF95C 00000000 */   nop
     /* AFAE0 001AF960 2D204000 */  daddu      $a0, $v0, $zero
-    /* AFAE4 001AF964 04B2060C */  jal        func_001AC810
+    /* AFAE4 001AF964 04B2060C */  jal        PedMICanBeCreatedAtThisAttractor__11CPopulationFiPc
     /* AFAE8 001AF968 38002526 */   addiu     $a1, $s1, 0x38
     /* AFAEC 001AF96C 10004014 */  bnez       $v0, .L001AF9B0
     /* AFAF0 001AF970 00000000 */   nop
@@ -441,7 +441,7 @@ glabel func_001AF370
     /* AFB28 001AF9A8 00000000 */   nop
     /* AFB2C 001AF9AC 00000000 */  nop
   .L001AF9B0:
-    /* AFB30 001AF9B0 58210B0C */  jal        func_002C8560
+    /* AFB30 001AF9B0 58210B0C */  jal        GetDefaultCopModel__10CStreamingFv
     /* AFB34 001AF9B4 00000000 */   nop
     /* AFB38 001AF9B8 01001624 */  addiu      $s6, $zero, 0x1
     /* AFB3C 001AF9BC 00000000 */  nop

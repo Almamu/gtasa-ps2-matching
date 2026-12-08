@@ -15,8 +15,8 @@ glabel func_00895390
     /* 7A18 00895398 1000B17F */  sq         $s1, 0x10($sp)
     /* 7A1C 0089539C 0000B07F */  sq         $s0, 0x0($sp)
     /* 7A20 008953A0 2D880000 */  daddu      $s1, $zero, $zero
-    /* 7A24 008953A4 7C00103C */  lui        $s0, %hi(D_007C3D70)
-    /* 7A28 008953A8 703D1026 */  addiu      $s0, $s0, %lo(D_007C3D70)
+    /* 7A24 008953A4 7C00103C */  lui        $s0, %hi(ms_aInfoForModel__10CStreaming)
+    /* 7A28 008953A8 703D1026 */  addiu      $s0, $s0, %lo(ms_aInfoForModel__10CStreaming)
     /* 7A2C 008953AC 00000000 */  nop
   .L008953B0:
     /* 7A30 008953B0 3F00A427 */  addiu      $a0, $sp, 0x3F

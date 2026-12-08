@@ -246,9 +246,9 @@ glabel func_001C5270
     /* C575C 001C55DC 3C034294 */  lhu        $v0, 0x33C($v0)
     /* C5760 001C55E0 EBFF4310 */  beq        $v0, $v1, .L001C5590
     /* C5764 001C55E4 40180200 */   sll       $v1, $v0, 1
-    /* C5768 001C55E8 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* C5768 001C55E8 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* C576C 001C55EC 21286200 */  addu       $a1, $v1, $v0
-    /* C5770 001C55F0 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* C5770 001C55F0 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* C5774 001C55F4 80280500 */  sll        $a1, $a1, 2
     /* C5778 001C55F8 01000324 */  addiu      $v1, $zero, 0x1
     /* C577C 001C55FC 21208500 */  addu       $a0, $a0, $a1
@@ -297,7 +297,7 @@ glabel func_001C5270
   .L001C569C:
     /* C581C 001C569C 01000524 */  addiu      $a1, $zero, 0x1
     /* C5820 001C56A0 E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
-    /* C5824 001C56A4 74C0060C */  jal        func_001B01D0
+    /* C5824 001C56A4 74C0060C */  jal        PickRandomCar__15CLoadedCarGroupFbb
     /* C5828 001C56A8 2D300000 */   daddu     $a2, $zero, $zero
   .L001C56AC:
     /* C582C 001C56AC 04000010 */  b          .L001C56C0

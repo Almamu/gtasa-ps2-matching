@@ -358,7 +358,7 @@ glabel func_004BC660
     /* 3BCCF4 004BCB74 2001A527 */  addiu      $a1, $sp, 0x120
     /* 3BCCF8 004BCB78 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 3BCCFC 004BCB7C 02000624 */  addiu      $a2, $zero, 0x2
-    /* 3BCD00 004BCB80 4C89080C */  jal        func_00222530
+    /* 3BCD00 004BCB80 4C89080C */  jal        TakeControlNoEntity__7CCameraFRC7CVectorsi
     /* 3BCD04 004BCB84 01000724 */   addiu     $a3, $zero, 0x1
     /* 3BCD08 004BCB88 11000010 */  b          .L004BCBD0
     /* 3BCD0C 004BCB8C 00000000 */   nop

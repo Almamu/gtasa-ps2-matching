@@ -142,8 +142,9 @@ void TransformPoint(RwV3d &result, const CSimpleTransform &t, const RwV3d &v)
 {
     float c = CMaths::Cos(t.GetHeading());
     float s = CMaths::Sin(t.GetHeading());
-    result.x = c * v.x - s * v.y + t.GetTranslate().x;
-    result.y = s * v.x + c * v.y + t.GetTranslate().y;
+    // the PS2 adds the rotated point to the translation (0x25FABC)
+    result.x = t.GetTranslate().x + (c * v.x - s * v.y);
+    result.y = t.GetTranslate().y + (s * v.x + c * v.y);
     result.z = v.z + t.GetTranslate().z;
 }
 

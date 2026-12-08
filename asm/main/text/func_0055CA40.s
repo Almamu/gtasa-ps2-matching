@@ -205,7 +205,7 @@ glabel func_0055CA40
     /* 45CE80 0055CD00 1800448C */  lw         $a0, 0x18($v0)
     /* 45CE84 0055CD04 08D796C7 */  lwc1       $f22, %gp_rel(D_006688F8)($gp)
     /* 45CE88 0055CD08 6300053C */  lui        $a1, %hi(D_0062D120)
-    /* 45CE8C 0055CD0C 1809040C */  jal        func_00102460
+    /* 45CE8C 0055CD0C 1809040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpPCc
     /* 45CE90 0055CD10 20D1A524 */   addiu     $a1, $a1, %lo(D_0062D120)
     /* 45CE94 0055CD14 02004010 */  beqz       $v0, .L0055CD20
     /* 45CE98 0055CD18 00000000 */   nop
@@ -244,7 +244,7 @@ glabel func_0055CA40
     /* 45CF08 0055CD88 9400628E */  lw         $v0, 0x94($s3)
     /* 45CF0C 0055CD8C 6300053C */  lui        $a1, %hi(D_0062D138)
     /* 45CF10 0055CD90 1800448C */  lw         $a0, 0x18($v0)
-    /* 45CF14 0055CD94 1809040C */  jal        func_00102460
+    /* 45CF14 0055CD94 1809040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpPCc
     /* 45CF18 0055CD98 38D1A524 */   addiu     $a1, $a1, %lo(D_0062D138)
     /* 45CF1C 0055CD9C 02004010 */  beqz       $v0, .L0055CDA8
     /* 45CF20 0055CDA0 00000000 */   nop

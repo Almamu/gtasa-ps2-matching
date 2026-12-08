@@ -62,7 +62,7 @@ glabel func_00266000
     /* 166234 002660B4 9C9A090C */  jal        func_00266A70
     /* 166238 002660B8 E8A5C624 */   addiu     $a2, $a2, %lo(D_005FA5E8)
   .L002660BC:
-    /* 16623C 002660BC 2C0882AF */  sw         $v0, %gp_rel(D_0066BA1C)($gp)
+    /* 16623C 002660BC 2C0882AF */  sw         $v0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 166240 002660C0 C005040C */  jal        __nw__FUi
     /* 166244 002660C4 14000424 */   addiu     $a0, $zero, 0x14
     /* 166248 002660C8 05004010 */  beqz       $v0, .L002660E0

@@ -158,8 +158,8 @@ glabel func_00449CA0
     /* 34A048 00449EC8 1D004314 */  bne        $v0, $v1, .L00449F40
     /* 34A04C 00449ECC 00000000 */   nop
     /* 34A050 00449ED0 B404038E */  lw         $v1, 0x4B4($s0)
-    /* 34A054 00449ED4 6500013C */  lui        $at, %hi(D_00651488)
-    /* 34A058 00449ED8 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 34A054 00449ED4 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 34A058 00449ED8 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 34A05C 00449EDC 7402638C */  lw         $v1, 0x274($v1)
     /* 34A060 00449EE0 2A084300 */  slt        $at, $v0, $v1
     /* 34A064 00449EE4 16002010 */  beqz       $at, .L00449F40

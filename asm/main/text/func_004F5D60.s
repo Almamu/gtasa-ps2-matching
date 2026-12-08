@@ -40,7 +40,7 @@ glabel func_004F5D60
     /* 3F5F44 004F5DC4 00000000 */  nop
     /* 3F5F48 004F5DC8 F9FF6014 */  bnez       $v1, .L004F5DB0
     /* 3F5F4C 004F5DCC 00000000 */   nop
-    /* 3F5F50 004F5DD0 2C08908F */  lw         $s0, %gp_rel(D_0066BA1C)($gp)
+    /* 3F5F50 004F5DD0 2C08908F */  lw         $s0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3F5F54 004F5DD4 82000010 */  b          .L004F5FE0
     /* 3F5F58 004F5DD8 0800128E */   lw        $s2, 0x8($s0)
     /* 3F5F5C 004F5DDC 00000000 */  nop

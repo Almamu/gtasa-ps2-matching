@@ -25,7 +25,7 @@ glabel func_0040C380
     /* 30C530 0040C3B0 3000BFDF */   ld        $ra, 0x30($sp)
   .L0040C3B4:
     /* 30C534 0040C3B4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 30C538 0040C3B8 6C25160C */  jal        func_005895B0
+    /* 30C538 0040C3B8 6C25160C */  jal        CanPedTargetPed__20CPedGeometryAnalyserFR4CPedR4CPedb
     /* 30C53C 0040C3BC 01000624 */   addiu     $a2, $zero, 0x1
     /* 30C540 0040C3C0 4400238E */  lw         $v1, 0x44($s1)
     /* 30C544 0040C3C4 FF004430 */  andi       $a0, $v0, 0xFF

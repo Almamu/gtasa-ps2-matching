@@ -23,7 +23,7 @@ glabel func_0088F870
     /* 1F18 0088F898 983CA524 */   addiu     $a1, $a1, %lo(D_00893C98)
     /* 1F1C 0088F89C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1F20 0088F8A0 02000524 */  addiu      $a1, $zero, 0x2
-    /* 1F24 0088F8A4 088A080C */  jal        func_00222820
+    /* 1F24 0088F8A4 088A080C */  jal        TakeControlWithSpline__7CCameraFs
     /* 1F28 0088F8A8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1F2C 0088F8AC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1F30 0088F8B0 3C82080C */  jal        SetWideScreenOn__7CCameraFv

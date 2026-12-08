@@ -50,7 +50,7 @@ glabel func_0019D880
     /* 9DA90 0019D910 C2280346 */  mul.s      $f3, $f5, $f3
     /* 9DA94 0019D914 00180246 */  add.s      $f0, $f3, $f2
     /* 9DA98 0019D918 3000A1E7 */  swc1       $f1, 0x30($sp)
-    /* 9DA9C 0019D91C 9C31090C */  jal        func_0024C670
+    /* 9DA9C 0019D91C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 9DAA0 0019D920 3400A0E7 */   swc1      $f0, 0x34($sp)
     /* 9DAA4 0019D924 A4042592 */  lbu        $a1, 0x4A4($s1)
     /* 9DAA8 0019D928 FEFF0324 */  addiu      $v1, $zero, -0x2

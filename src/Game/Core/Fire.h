@@ -10,7 +10,7 @@ struct RwMatrixTag;
 struct RwV3d;
 
 // the fire manager's fires. Real name unknown: Android has the literal
-#define MAX_NUM_FIRES 60  // real name unknown
+#define MAX_NUM_FIRES 50  // real name unknown. The PS2's (ExtinguishPoint, RemoveAllScriptFires); PC: 60
 
 // StartFire's arguments as most of its callers pass them: the fire's size (StartFire doesn't read it), the burn time in
 // ms of an entity set alight, and the generations (how many times a fire may spread on). Real names unknown: Android

@@ -264,6 +264,8 @@ void CCheat::DoCheats()
     }
 }
 
+// The rest of the PS2's cheat.cpp is compiled for size (-O4), ResetCheats for speed: its loop is unrolled by 8 (0x59D340)
+#pragma optimize_for_size off
 void CCheat::ResetCheats()
 {
     for (int32 i = 0; i < NUM_CHEATS; i++)
@@ -277,6 +279,7 @@ void CCheat::ResetCheats()
     m_CheatString[0] = 0;
     m_bHasPlayerCheated = false;
 }
+#pragma optimize_for_size reset
 
 void CCheat::AddToCheatString(char NewChar)
 {

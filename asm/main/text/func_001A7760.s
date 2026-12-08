@@ -20,7 +20,7 @@ glabel func_001A7760
     /* A78FC 001A777C 6600023C */  lui        $v0, %hi(__vt__32CEventPlayerCommandToGroupAttack)
     /* A7900 001A7780 2D280000 */  daddu      $a1, $zero, $zero
     /* A7904 001A7784 C0BD4224 */  addiu      $v0, $v0, %lo(__vt__32CEventPlayerCommandToGroupAttack)
-    /* A7908 001A7788 10AE0F0C */  jal        func_003EB840
+    /* A7908 001A7788 10AE0F0C */  jal        __dt__26CEventPlayerCommandToGroupFv
     /* A790C 001A778C 000022AE */   sw        $v0, 0x0($s1)
     /* A7910 001A7790 3C141000 */  dsll32     $v0, $s0, 16
     /* A7914 001A7794 3F140200 */  dsra32     $v0, $v0, 16

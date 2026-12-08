@@ -23,7 +23,7 @@ glabel __dt__8CVehicleFv
     /* 67A58 001678D8 000042AE */  sw         $v0, 0x0($s2)
     /* 67A5C 001678DC E89E050C */  jal        DeleteRwObject__8CVehicleFv
     /* 67A60 001678E0 640440A6 */   sh        $zero, 0x464($s2)
-    /* 67A64 001678E4 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 67A64 001678E4 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 67A68 001678E8 C8FB050C */  jal        func_0017EF20
     /* 67A6C 001678EC 2D284002 */   daddu     $a1, $s2, $zero
     /* 67A70 001678F0 2D284000 */  daddu      $a1, $v0, $zero
@@ -159,14 +159,14 @@ glabel __dt__8CVehicleFv
     /* 67C48 00167AC8 34080046 */  c.lt.s     $f1, $f0
     /* 67C4C 00167ACC 03000045 */  bc1f       .L00167ADC
     /* 67C50 00167AD0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 67C54 00167AD4 8C470B0C */  jal        func_002D1E30
+    /* 67C54 00167AD4 8C470B0C */  jal        RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
     /* 67C58 00167AD8 2D280000 */   daddu     $a1, $zero, $zero
   .L00167ADC:
     /* 67C5C 00167ADC 34014426 */  addiu      $a0, $s2, 0x134
   .L00167AE0:
     /* 67C60 00167AE0 14008010 */  beqz       $a0, .L00167B34
-    /* 67C64 00167AE4 6600023C */   lui       $v0, %hi(D_00663030)
-    /* 67C68 00167AE8 30304224 */  addiu      $v0, $v0, %lo(D_00663030)
+    /* 67C64 00167AE4 6600023C */   lui       $v0, %hi(__vt__21CAEVehicleAudioEntity)
+    /* 67C68 00167AE8 30304224 */  addiu      $v0, $v0, %lo(__vt__21CAEVehicleAudioEntity)
     /* 67C6C 00167AEC 340142AE */  sw         $v0, 0x134($s2)
     /* 67C70 00167AF0 D4014292 */  lbu        $v0, 0x1D4($s2)
     /* 67C74 00167AF4 03004010 */  beqz       $v0, .L00167B04

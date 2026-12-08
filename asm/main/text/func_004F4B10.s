@@ -19,7 +19,7 @@ glabel func_004F4B10
     /* 3F4CA8 004F4B28 E014868F */  lw         $a2, %gp_rel(m_nCurrentTimeIndex__9CPopCycle)($gp)
     /* 3F4CAC 004F4B2C 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
     /* 3F4CB0 004F4B30 E414848F */  lw         $a0, %gp_rel(m_nCurrentTimeOfWeek__9CPopCycle)($gp)
-    /* 3F4CB4 004F4B34 E814828F */  lw         $v0, %gp_rel(D_0066C6D8)($gp)
+    /* 3F4CB4 004F4B34 E814828F */  lw         $v0, %gp_rel(m_nCurrentZoneType__9CPopCycle)($gp)
     /* 3F4CB8 004F4B38 80180600 */  sll        $v1, $a2, 2
     /* 3F4CBC 004F4B3C 21306600 */  addu       $a2, $v1, $a2
     /* 3F4CC0 004F4B40 80180400 */  sll        $v1, $a0, 2

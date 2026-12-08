@@ -11,13 +11,13 @@ nonmatching func_006594A0, 0x134
 
 glabel func_006594A0
     /* 559620 006594A0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 559624 006594A4 2A00053C */  lui        $a1, %hi(func_0029B9B0)
+    /* 559624 006594A4 2A00053C */  lui        $a1, %hi(__ct__5CFireFv)
     /* 559628 006594A8 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 55962C 006594AC 2A00063C */  lui        $a2, %hi(func_0029BAA0)
+    /* 55962C 006594AC 2A00063C */  lui        $a2, %hi(__dt__5CFireFv)
     /* 559630 006594B0 3000B37F */  sq         $s3, 0x30($sp)
-    /* 559634 006594B4 B0B9A524 */  addiu      $a1, $a1, %lo(func_0029B9B0)
+    /* 559634 006594B4 B0B9A524 */  addiu      $a1, $a1, %lo(__ct__5CFireFv)
     /* 559638 006594B8 2000B27F */  sq         $s2, 0x20($sp)
-    /* 55963C 006594BC A0BAC624 */  addiu      $a2, $a2, %lo(func_0029BAA0)
+    /* 55963C 006594BC A0BAC624 */  addiu      $a2, $a2, %lo(__dt__5CFireFv)
     /* 559640 006594C0 1000B17F */  sq         $s1, 0x10($sp)
     /* 559644 006594C4 28000724 */  addiu      $a3, $zero, 0x28
     /* 559648 006594C8 0000B07F */  sq         $s0, 0x0($sp)

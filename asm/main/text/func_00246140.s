@@ -45,13 +45,13 @@ glabel func_00246140
     /* 146334 002461B4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 146338 002461B8 00608244 */  mtc1       $v0, $f12
     /* 14633C 002461BC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 146340 002461C0 486A080C */  jal        func_0021A920
+    /* 146340 002461C0 486A080C */  jal        Fade__7CCameraFfs
     /* 146344 002461C4 B81280A3 */   sb        $zero, %gp_rel(D_0066C4A8)($gp)
     /* 146348 002461C8 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 14634C 002461CC 5C7C080C */  jal        func_0021F170
+    /* 14634C 002461CC 5C7C080C */  jal        ProcessFade__7CCameraFv
     /* 146350 002461D0 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 146354 002461D4 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 146358 002461D8 B87C080C */  jal        func_0021F2E0
+    /* 146358 002461D8 B87C080C */  jal        ProcessMusicFade__7CCameraFv
     /* 14635C 002461DC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 146360 002461E0 0F000010 */  b          .L00246220
     /* 146364 002461E4 00000000 */   nop
@@ -65,13 +65,13 @@ glabel func_00246140
     /* 146380 00246200 7000043C */  lui        $a0, %hi(TheCamera)
     /* 146384 00246204 2D280000 */  daddu      $a1, $zero, $zero
     /* 146388 00246208 00608044 */  mtc1       $zero, $f12
-    /* 14638C 0024620C 486A080C */  jal        func_0021A920
+    /* 14638C 0024620C 486A080C */  jal        Fade__7CCameraFfs
     /* 146390 00246210 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 146394 00246214 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 146398 00246218 5C7C080C */  jal        func_0021F170
+    /* 146398 00246218 5C7C080C */  jal        ProcessFade__7CCameraFv
     /* 14639C 0024621C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00246220:
-    /* 1463A0 00246220 0C018393 */  lbu        $v1, %gp_rel(D_0066B2FC)($gp)
+    /* 1463A0 00246220 0C018393 */  lbu        $v1, %gp_rel(FadeValue__5CDraw)($gp)
     /* 1463A4 00246224 3C006010 */  beqz       $v1, .L00246318
     /* 1463A8 00246228 00000000 */   nop
     /* 1463AC 0024622C 7449023C */  lui        $v0, (0x49742400 >> 16)

@@ -18,7 +18,7 @@ glabel func_002FB4C0
     /* 1FB654 002FB4D4 3000B17F */  sq         $s1, 0x30($sp)
     /* 1FB658 002FB4D8 2000B07F */  sq         $s0, 0x20($sp)
     /* 1FB65C 002FB4DC 2D888000 */  daddu      $s1, $a0, $zero
-    /* 1FB660 002FB4E0 582A050C */  jal        func_0014A960
+    /* 1FB660 002FB4E0 582A050C */  jal        ProcessControl__11CAutomobileFv
     /* 1FB664 002FB4E4 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* 1FB668 002FB4E8 30042292 */  lbu        $v0, 0x430($s1)
     /* 1FB66C 002FB4EC FC160200 */  dsll32     $v0, $v0, 27
@@ -44,7 +44,7 @@ glabel func_002FB4C0
   .L002FB538:
     /* 1FB6B8 002FB538 D823090C */  jal        GetPad__4CPadFi
     /* 1FB6BC 002FB53C 00000000 */   nop
-    /* 1FB6C0 002FB540 B025090C */  jal        func_002496C0
+    /* 1FB6C0 002FB540 B025090C */  jal        HornJustDown__4CPadFv
     /* 1FB6C4 002FB544 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FB6C8 002FB548 05004010 */  beqz       $v0, .L002FB560
     /* 1FB6CC 002FB54C 00000000 */   nop
@@ -594,7 +594,7 @@ glabel func_002FB4C0
     /* 1FBE84 002FBD04 2B084300 */  sltu       $at, $v0, $v1
     /* 1FBE88 002FBD08 15002010 */  beqz       $at, .L002FBD60
     /* 1FBE8C 002FBD0C 00000000 */   nop
-    /* 1FBE90 002FBD10 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
+    /* 1FBE90 002FBD10 3009838F */  lw         $v1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1FBE94 002FBD14 2B084300 */  sltu       $at, $v0, $v1
     /* 1FBE98 002FBD18 11002014 */  bnez       $at, .L002FBD60
     /* 1FBE9C 002FBD1C A001A427 */   addiu     $a0, $sp, 0x1A0

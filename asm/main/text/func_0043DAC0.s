@@ -27,7 +27,7 @@ glabel func_0043DAC0
     /* 33DC78 0043DAF8 00000000 */   nop
     /* 33DC7C 0043DAFC 1800258E */  lw         $a1, 0x18($s1)
     /* 33DC80 0043DB00 C8FB050C */  jal        func_0017EF20
-    /* 33DC84 0043DB04 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 33DC84 0043DB04 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 33DC88 0043DB08 6F00043C */  lui        $a0, %hi(D_006F4BC0)
     /* 33DC8C 0043DB0C 2D284000 */  daddu      $a1, $v0, $zero
     /* 33DC90 0043DB10 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)

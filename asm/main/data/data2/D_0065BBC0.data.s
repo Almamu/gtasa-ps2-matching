@@ -14,7 +14,7 @@ dlabel D_0065BBC0
     /* 55BD50 0065BBD0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55BD54 0065BBD4 A0BE2400 */ .word func_0024BEA0
     /* 55BD58 0065BBD8 D0EA1500 */ .word SetIsStatic__7CEntityFb
-    /* 55BD5C 0065BBDC 100E1900 */ .word func_00190E10
+    /* 55BD5C 0065BBDC 100E1900 */ .word SetModelIndex__4CPedFUi
     /* 55BD60 0065BBE0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55BD64 0065BBE4 F0E72200 */ .word func_0022E7F0
     /* 55BD68 0065BBE8 90101900 */ .word func_00191090

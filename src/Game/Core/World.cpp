@@ -382,6 +382,8 @@ bool CWorld::GetIsLineOfSightClear(const CVector &vecStart, const CVector &vecEn
                     return false;
             }
         }
+        // the PS2 returns at the end of this block and the next one (a `return true` of each at 0x27E590, 0x27E808)
+        return true;
     }
     else if (nStartY == nEndY)
     {
@@ -407,6 +409,7 @@ bool CWorld::GetIsLineOfSightClear(const CVector &vecStart, const CVector &vecEn
                     return false;
             }
         }
+        return true;
     }
     else
     {

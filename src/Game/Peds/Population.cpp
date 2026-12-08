@@ -1462,19 +1462,19 @@ bool CPopulation::PedMICanBeCreatedAtThisAttractor(Int32 MI, char *pBrain)
     {
         switch (MI)
         {
-        case MODEL_BFYRI:
+        case MODEL_BFYRI:  // the PS2's label order (its compares run from the last label up)
         case MODEL_BMYRI:
         case MODEL_BMYST:
+        case MODEL_OMOST:
+        case MODEL_OMYST:
+        case MODEL_OFYST:
+        case MODEL_WMYST:
+        case MODEL_WFYST:
         case MODEL_HFYRI:
         case MODEL_HMYRI:
-        case MODEL_OFYST:
-        case MODEL_OMOST:
         case MODEL_OMYRI:
-        case MODEL_OMYST:
         case MODEL_WFYRI:
-        case MODEL_WFYST:
         case MODEL_WMYRI:
-        case MODEL_WMYST:
             return true;
         }
         return false;
@@ -1484,30 +1484,30 @@ bool CPopulation::PedMICanBeCreatedAtThisAttractor(Int32 MI, char *pBrain)
     {
         switch (MI)
         {
-        case MODEL_WMYCON:
-        case MODEL_HMOGAR:
-        case MODEL_WMYMECH:
-        case MODEL_SBFYST:
-        case MODEL_WMYSGRD:
-        case MODEL_SWMYHP1:
-        case MODEL_SWMYHP2:
-        case MODEL_SWMOTR1:
-        case MODEL_SBMOTR2:
-        case MODEL_SWMOTR2:
-        case MODEL_SBMYTR3:
-        case MODEL_SWMOTR3:
-        case MODEL_SBMYST:
-        case MODEL_WMYCONB:
-        case MODEL_SOMYST:
         case MODEL_SBFOST:
-        case MODEL_SOFOST:
+        case MODEL_SBFYST:
+        case MODEL_SBMYST:
+        case MODEL_SOMYST:
         case MODEL_SOFYST:
+        case MODEL_SOFOST:
         case MODEL_SOMOST:
-        case MODEL_SWMOTR5:
-        case MODEL_SWFOST:
         case MODEL_SWFYST:
         case MODEL_SWMOST:
+        case MODEL_SWFOST:
+        case MODEL_SWMYHP1:
+        case MODEL_SWMYHP2:
+        case MODEL_SBMOTR2:
+        case MODEL_SWMOTR1:
+        case MODEL_SWMOTR2:
+        case MODEL_SWMOTR3:
+        case MODEL_SBMYTR3:
         case MODEL_SWMOTR4:
+        case MODEL_SWMOTR5:
+        case MODEL_HMOGAR:
+        case MODEL_WMYCON:
+        case MODEL_WMYCONB:
+        case MODEL_WMYMECH:
+        case MODEL_WMYSGRD:
             return false;
         }
         return true;
@@ -1516,11 +1516,11 @@ bool CPopulation::PedMICanBeCreatedAtThisAttractor(Int32 MI, char *pBrain)
     {
         switch (MI)
         {
+        case MODEL_SBFYSTR:
+        case MODEL_SWFYSTR:
         case MODEL_VWFYST1:
         case MODEL_VBFYST2:
         case MODEL_VHFYST3:
-        case MODEL_SBFYSTR:
-        case MODEL_SWFYSTR:
             return true;
         }
         return false;
@@ -2674,7 +2674,7 @@ Int32 CPopulation::PickRiotRoadBlockCar()
 
     for (Int32 C = 0; C < NUM_GANGS; C++)
     {
-        Int32 GangToTry = (StartGang + C) % NUM_GANGS;
+        Int32 GangToTry = (C + StartGang) % NUM_GANGS;  // the PS2 adds in this order
 
         Int32 MI = m_LoadedGangCars[GangToTry].PickRandomCar(false, false);
         if (MI >= 0)

@@ -334,7 +334,7 @@ glabel func_0050CE90
     /* 40D4BC 0050D33C 8600023C */  lui        $v0, %hi(m_aPoints__6CCover)
     /* 40D4C0 0050D340 80180300 */  sll        $v1, $v1, 2
     /* 40D4C4 0050D344 40484224 */  addiu      $v0, $v0, %lo(m_aPoints__6CCover)
-    /* 40D4C8 0050D348 D036140C */  jal        func_0050DB40
+    /* 40D4C8 0050D348 D036140C */  jal        ReserveCoverPointForPed__11CCoverPointFP4CPed
     /* 40D4CC 0050D34C 21204300 */   addu      $a0, $v0, $v1
     /* 40D4D0 0050D350 C0181100 */  sll        $v1, $s1, 3
     /* 40D4D4 0050D354 8600023C */  lui        $v0, %hi(m_aPoints__6CCover)

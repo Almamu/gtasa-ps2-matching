@@ -190,7 +190,7 @@ glabel func_001576F0
     /* 57AE0 00157960 2D202002 */  daddu      $a0, $s1, $zero
     /* 57AE4 00157964 2D280002 */  daddu      $a1, $s0, $zero
     /* 57AE8 00157968 F000A627 */  addiu      $a2, $sp, 0xF0
-    /* 57AEC 0015796C C03A0A0C */  jal        func_0028EB00
+    /* 57AEC 0015796C C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 57AF0 00157970 2D380000 */   daddu     $a3, $zero, $zero
     /* 57AF4 00157974 1400848E */  lw         $a0, 0x14($s4)
     /* 57AF8 00157978 6900053C */  lui        $a1, %hi(D_0068AB10)

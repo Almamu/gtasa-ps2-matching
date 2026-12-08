@@ -404,7 +404,7 @@ glabel func_00401EA0
     /* 3025E4 00402464 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
     /* 3025E8 00402468 2D480000 */  daddu      $t1, $zero, $zero
     /* 3025EC 0040246C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3025F0 00402470 788E040C */  jal        func_001239E0
+    /* 3025F0 00402470 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
     /* 3025F4 00402474 2D580000 */   daddu     $t3, $zero, $zero
     /* 3025F8 00402478 1D004018 */  blez       $v0, .L004024F0
     /* 3025FC 0040247C 00000000 */   nop

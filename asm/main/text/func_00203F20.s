@@ -182,7 +182,7 @@ glabel func_00203F20
     /* 104310 00204190 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 104314 00204194 A40154C6 */  lwc1       $f20, 0x1A4($s2)
     /* 104318 00204198 1C02428E */  lw         $v0, 0x21C($s2)
-    /* 10431C 0020419C 1499080C */  jal        func_00226450
+    /* 10431C 0020419C 1499080C */  jal        CameraGenericModeSpecialCases__7CCameraFP4CPed
     /* 104320 002041A0 A80982AF */   sw        $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 104324 002041A4 1C02458E */  lw         $a1, 0x21C($s2)
     /* 104328 002041A8 7000043C */  lui        $a0, %hi(TheCamera)

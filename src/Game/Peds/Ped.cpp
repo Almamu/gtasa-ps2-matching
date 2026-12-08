@@ -1081,7 +1081,7 @@ void CPed::SetMoveAnimSpeed(CAnimBlendAssociation *pAnim)
     }
     else
     {
-        pAnim->SetSpeed(1.2f + CLAMP(m_ik.GetSlopeAngle(), -0.3f, 0.3f) - (0.4f * RandomSeed) / 32767.0f);
+        pAnim->SetSpeed(1.2f + CLAMP(m_ik.GetSlopeAngle(), -0.3f, 0.3f) - (0.4f * RandomSeed) / 65535.0f);  // the PS2 divides by 65535
     }
 }
 

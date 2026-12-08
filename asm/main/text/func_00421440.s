@@ -23,7 +23,7 @@ glabel func_00421440
     /* 3215E8 00421468 1000258E */  lw         $a1, 0x10($s1)
     /* 3215EC 0042146C 0300A010 */  beqz       $a1, .L0042147C
     /* 3215F0 00421470 8600043C */   lui       $a0, %hi(g_ikChainMan)
-    /* 3215F4 00421474 6CEA130C */  jal        func_004FA9B0
+    /* 3215F4 00421474 6CEA130C */  jal        RemoveIKChain__16IKChainManager_cFP9IKChain_c
     /* 3215F8 00421478 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
   .L0042147C:
     /* 3215FC 0042147C 2800248E */  lw         $a0, 0x28($s1)

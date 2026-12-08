@@ -42,7 +42,7 @@ glabel func_002D1510
     /* 1D1700 002D1580 EC0D848F */  lw         $a0, %gp_rel(pStartMessage__7CDarkel)($gp)
     /* 1D1704 002D1584 0E008010 */  beqz       $a0, .L002D15C0
     /* 1D1708 002D1588 B80B0524 */   addiu     $a1, $zero, 0xBB8
-    /* 1D170C 002D158C 342F060C */  jal        func_0018BCD0
+    /* 1D170C 002D158C 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 1D1710 002D1590 2D300000 */   daddu     $a2, $zero, $zero
     /* 1D1714 002D1594 0A000010 */  b          .L002D15C0
     /* 1D1718 002D1598 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_002D1510
     /* 1D172C 002D15AC EC0D848F */  lw         $a0, %gp_rel(pStartMessage__7CDarkel)($gp)
     /* 1D1730 002D15B0 03008010 */  beqz       $a0, .L002D15C0
     /* 1D1734 002D15B4 B80B0524 */   addiu     $a1, $zero, 0xBB8
-    /* 1D1738 002D15B8 342F060C */  jal        func_0018BCD0
+    /* 1D1738 002D15B8 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 1D173C 002D15BC 2D300000 */   daddu     $a2, $zero, $zero
   .L002D15C0:
     /* 1D1740 002D15C0 30A30A0C */  jal        func_002A8CC0
@@ -96,7 +96,7 @@ glabel func_002D1510
     /* 1D17D0 002D1650 04000624 */   addiu     $a2, $zero, 0x4
     /* 1D17D4 002D1654 7CA20A0C */  jal        func_002A89F0
     /* 1D17D8 002D1658 3800A427 */   addiu     $a0, $sp, 0x38
-    /* 1D17DC 002D165C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1D17DC 002D165C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D17E0 002D1660 0A43023C */  lui        $v0, (0x430A2222 >> 16)
     /* 1D17E4 002D1664 22224234 */  ori        $v0, $v0, (0x430A2222 & 0xFFFF)
     /* 1D17E8 002D1668 00608244 */  mtc1       $v0, $f12
@@ -106,7 +106,7 @@ glabel func_002D1510
     /* 1D17F8 002D1678 0C000524 */  addiu      $a1, $zero, 0xC
     /* 1D17FC 002D167C 68A40A0C */  jal        func_002A91A0
     /* 1D1800 002D1680 06030046 */   mov.s     $f12, $f0
-    /* 1D1804 002D1684 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1D1804 002D1684 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D1808 002D1688 1C43023C */  lui        $v0, (0x431CCCCD >> 16)
     /* 1D180C 002D168C CDCC4234 */  ori        $v0, $v0, (0x431CCCCD & 0xFFFF)
     /* 1D1810 002D1690 0C000524 */  addiu      $a1, $zero, 0xC
@@ -216,7 +216,7 @@ glabel func_002D1510
     /* 1D199C 002D181C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1D19A0 002D1820 2D204000 */  daddu      $a0, $v0, $zero
     /* 1D19A4 002D1824 B80B0524 */  addiu      $a1, $zero, 0xBB8
-    /* 1D19A8 002D1828 342F060C */  jal        func_0018BCD0
+    /* 1D19A8 002D1828 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 1D19AC 002D182C 2D300000 */   daddu     $a2, $zero, $zero
   .L002D1830:
     /* 1D19B0 002D1830 2000BFDF */  ld         $ra, 0x20($sp)

@@ -21,7 +21,7 @@ glabel func_0050DD40
     /* 40DEE0 0050DD60 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 40DEE4 0050DD64 4C90090C */  jal        FindPlayerPed__Fi
     /* 40DEE8 0050DD68 00000000 */   nop
-    /* 40DEEC 0050DD6C 84098793 */  lbu        $a3, %gp_rel(D_0066BB74)($gp)
+    /* 40DEEC 0050DD6C 84098793 */  lbu        $a3, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 40DEF0 0050DD70 7100043C */  lui        $a0, %hi(D_007096D0)
     /* 40DEF4 0050DD74 F415858F */  lw         $a1, %gp_rel(D_0066C7E4)($gp)
     /* 40DEF8 0050DD78 D0968424 */  addiu      $a0, $a0, %lo(D_007096D0)

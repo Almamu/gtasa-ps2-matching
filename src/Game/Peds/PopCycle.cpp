@@ -90,10 +90,10 @@ void CPopCycle::Update()
         m_nCurrentTimeOfWeek = POPCYCLE_WEEKDAY;
         break;
     case 6:
-        if (CClock::GetGameClockHours() >= 20)
-            m_nCurrentTimeOfWeek = POPCYCLE_WEEKEND;
-        else
+        if (CClock::GetGameClockHours() < 20)  // the PS2 tests it this way round
             m_nCurrentTimeOfWeek = POPCYCLE_WEEKDAY;
+        else
+            m_nCurrentTimeOfWeek = POPCYCLE_WEEKEND;
         break;
     }
 

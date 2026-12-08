@@ -18,7 +18,7 @@ dlabel D_00661A60
     /* 561C00 00661A80 C0F71900 */ .word func_0019F7C0
     /* 561C04 00661A84 20CC3F00 */ .word func_003FCC20
     /* 561C08 00661A88 40684700 */ .word CreateNextSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
-    /* 561C0C 00661A8C 106A4700 */ .word func_00476A10
+    /* 561C0C 00661A8C 106A4700 */ .word CreateFirstSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
     /* 561C10 00661A90 C06A4700 */ .word func_00476AC0
     /* 561C14 00661A94 00000000 */ .word 0x00000000
 enddlabel D_00661A60

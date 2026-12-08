@@ -230,7 +230,7 @@ glabel func_00283850
     /* 183CD4 00283B54 00000000 */  nop
   .L00283B58:
     /* 183CD8 00283B58 0000048E */  lw         $a0, 0x0($s0)
-    /* 183CDC 00283B5C 40C9060C */  jal        func_001B2500
+    /* 183CDC 00283B5C 40C9060C */  jal        ProcessControlLogic__7CObjectFv
     /* 183CE0 00283B60 0400108E */   lw        $s0, 0x4($s0)
     /* 183CE4 00283B64 00000000 */  nop
     /* 183CE8 00283B68 00000000 */  nop
@@ -238,8 +238,8 @@ glabel func_00283850
     /* 183CF0 00283B70 00000000 */   nop
     /* 183CF4 00283B74 00000000 */  nop
   .L00283B78:
-    /* 183CF8 00283B78 8900043C */  lui        $a0, %hi(D_0088D2B0)
-    /* 183CFC 00283B7C B0D28424 */  addiu      $a0, $a0, %lo(D_0088D2B0)
+    /* 183CF8 00283B78 8900043C */  lui        $a0, %hi(g_LoadMonitor)
+    /* 183CFC 00283B7C B0D28424 */  addiu      $a0, $a0, %lo(g_LoadMonitor)
     /* 183D00 00283B80 3855160C */  jal        StartTimer__12CLoadMonitorF9ELoadType
     /* 183D04 00283B84 01000524 */   addiu     $a1, $zero, 0x1
     /* 183D08 00283B88 B409918F */  lw         $s1, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
@@ -498,8 +498,8 @@ glabel func_00283850
     /* 184098 00283F18 C5FF0016 */  bnez       $s0, .L00283E30
     /* 18409C 00283F1C 00000000 */   nop
   .L00283F20:
-    /* 1840A0 00283F20 8900043C */  lui        $a0, %hi(D_0088D2B0)
-    /* 1840A4 00283F24 B0D28424 */  addiu      $a0, $a0, %lo(D_0088D2B0)
+    /* 1840A0 00283F20 8900043C */  lui        $a0, %hi(g_LoadMonitor)
+    /* 1840A4 00283F24 B0D28424 */  addiu      $a0, $a0, %lo(g_LoadMonitor)
     /* 1840A8 00283F28 4855160C */  jal        EndTimer__12CLoadMonitorF9ELoadType
     /* 1840AC 00283F2C 01000524 */   addiu     $a1, $zero, 0x1
     /* 1840B0 00283F30 FCC2070C */  jal        func_001F0BF0

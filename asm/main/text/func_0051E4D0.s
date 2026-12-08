@@ -39,7 +39,7 @@ glabel func_0051E4D0
     /* 41E6B4 0051E534 38000324 */  addiu      $v1, $zero, 0x38
     /* 41E6B8 0051E538 03008314 */  bne        $a0, $v1, .L0051E548
     /* 41E6BC 0051E53C 00000000 */   nop
-    /* 41E6C0 0051E540 B88A140C */  jal        func_00522AE0
+    /* 41E6C0 0051E540 B88A140C */  jal        UpdateTerritoryUnderControlPercentage__9CGangWarsFv
     /* 41E6C4 0051E544 00000000 */   nop
   .L0051E548:
     /* 41E6C8 0051E548 B4168393 */  lbu        $v1, %gp_rel(bGangWarsActive__9CGangWars)($gp)
@@ -139,7 +139,7 @@ glabel func_0051E4D0
     /* 41E828 0051E6A8 2D280000 */   daddu     $a1, $zero, $zero
     /* 41E82C 0051E6AC 0C88140C */  jal        ReleaseCarsInAttackWave__9CGangWarsFv
     /* 41E830 0051E6B0 00000000 */   nop
-    /* 41E834 0051E6B4 788B140C */  jal        func_00522DE0
+    /* 41E834 0051E6B4 788B140C */  jal        CheerVictory__9CGangWarsFv
     /* 41E838 0051E6B8 00000000 */   nop
     /* 41E83C 0051E6BC 6A00043C */  lui        $a0, %hi(TheText)
     /* 41E840 0051E6C0 18D58527 */  addiu      $a1, $gp, %gp_rel(D_00668708)
@@ -261,7 +261,7 @@ glabel func_0051E4D0
     /* 41EA00 0051E880 2D280000 */   daddu     $a1, $zero, $zero
     /* 41EA04 0051E884 0C88140C */  jal        ReleaseCarsInAttackWave__9CGangWarsFv
     /* 41EA08 0051E888 00000000 */   nop
-    /* 41EA0C 0051E88C 788B140C */  jal        func_00522DE0
+    /* 41EA0C 0051E88C 788B140C */  jal        CheerVictory__9CGangWarsFv
     /* 41EA10 0051E890 00000000 */   nop
     /* 41EA14 0051E894 6A00043C */  lui        $a0, %hi(TheText)
     /* 41EA18 0051E898 38D58527 */  addiu      $a1, $gp, %gp_rel(D_00668728)
@@ -375,7 +375,7 @@ glabel func_0051E4D0
     /* 41EBB8 0051EA38 2D280000 */   daddu     $a1, $zero, $zero
     /* 41EBBC 0051EA3C 0C88140C */  jal        ReleaseCarsInAttackWave__9CGangWarsFv
     /* 41EBC0 0051EA40 00000000 */   nop
-    /* 41EBC4 0051EA44 788B140C */  jal        func_00522DE0
+    /* 41EBC4 0051EA44 788B140C */  jal        CheerVictory__9CGangWarsFv
     /* 41EBC8 0051EA48 00000000 */   nop
     /* 41EBCC 0051EA4C 6A00043C */  lui        $a0, %hi(TheText)
     /* 41EBD0 0051EA50 58D58527 */  addiu      $a1, $gp, %gp_rel(D_00668748)
@@ -512,7 +512,7 @@ glabel func_0051E4D0
   .L0051EC48:
     /* 41EDC8 0051EC48 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41EDCC 0051EC4C E816838F */  lw         $v1, %gp_rel(D_0066C8D8)($gp)
-    /* 41EDD0 0051EC50 3009848F */  lw         $a0, %gp_rel(D_0066BB20)($gp)
+    /* 41EDD0 0051EC50 3009848F */  lw         $a0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 41EDD4 0051EC54 2328A300 */  subu       $a1, $a1, $v1
     /* 41EDD8 0051EC58 3175A12C */  sltiu      $at, $a1, 0x7531
     /* 41EDDC 0051EC5C 22002014 */  bnez       $at, .L0051ECE8

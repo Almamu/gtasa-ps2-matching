@@ -57,7 +57,7 @@ glabel func_004546B0
     /* 3548D4 00454754 2D300000 */   daddu     $a2, $zero, $zero
     /* 3548D8 00454758 2D204002 */  daddu      $a0, $s2, $zero
     /* 3548DC 0045475C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3548E0 00454760 DC50110C */  jal        func_00454370
+    /* 3548E0 00454760 DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 3548E4 00454764 16050524 */   addiu     $a1, $zero, 0x516
     /* 3548E8 00454768 A5000010 */  b          .L00454A00
     /* 3548EC 0045476C 2D804000 */   daddu     $s0, $v0, $zero
@@ -75,7 +75,7 @@ glabel func_004546B0
     /* 354918 00454798 06004010 */  beqz       $v0, .L004547B4
     /* 35491C 0045479C 2D204002 */   daddu     $a0, $s2, $zero
     /* 354920 004547A0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 354924 004547A4 DC50110C */  jal        func_00454370
+    /* 354924 004547A4 DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354928 004547A8 16050524 */   addiu     $a1, $zero, 0x516
     /* 35492C 004547AC 94000010 */  b          .L00454A00
     /* 354930 004547B0 2D804000 */   daddu     $s0, $v0, $zero
@@ -146,7 +146,7 @@ glabel func_004546B0
     /* 354A24 004548A4 2D204002 */  daddu      $a0, $s2, $zero
   .L004548A8:
     /* 354A28 004548A8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 354A2C 004548AC DC50110C */  jal        func_00454370
+    /* 354A2C 004548AC DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354A30 004548B0 2D284000 */   daddu     $a1, $v0, $zero
     /* 354A34 004548B4 52000010 */  b          .L00454A00
     /* 354A38 004548B8 2D804000 */   daddu     $s0, $v0, $zero
@@ -173,13 +173,13 @@ glabel func_004546B0
     /* 354A88 00454908 2D204002 */  daddu      $a0, $s2, $zero
   .L0045490C:
     /* 354A8C 0045490C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 354A90 00454910 DC50110C */  jal        func_00454370
+    /* 354A90 00454910 DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354A94 00454914 2D284000 */   daddu     $a1, $v0, $zero
     /* 354A98 00454918 39000010 */  b          .L00454A00
     /* 354A9C 0045491C 2D804000 */   daddu     $s0, $v0, $zero
   .L00454920:
     /* 354AA0 00454920 2D302002 */  daddu      $a2, $s1, $zero
-    /* 354AA4 00454924 DC50110C */  jal        func_00454370
+    /* 354AA4 00454924 DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354AA8 00454928 16050524 */   addiu     $a1, $zero, 0x516
     /* 354AAC 0045492C 34000010 */  b          .L00454A00
     /* 354AB0 00454930 2D804000 */   daddu     $s0, $v0, $zero
@@ -234,7 +234,7 @@ glabel func_004546B0
     /* 354B6C 004549EC 2D204002 */  daddu      $a0, $s2, $zero
   .L004549F0:
     /* 354B70 004549F0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 354B74 004549F4 DC50110C */  jal        func_00454370
+    /* 354B74 004549F4 DC50110C */  jal        CreateSubTask__27CTaskComplexFollowNodeRouteCFiP4CPed
     /* 354B78 004549F8 2D284000 */   daddu     $a1, $v0, $zero
     /* 354B7C 004549FC 2D804000 */  daddu      $s0, $v0, $zero
   .L00454A00:

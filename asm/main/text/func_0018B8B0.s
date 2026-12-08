@@ -107,7 +107,7 @@ glabel func_0018B8B0
     /* 8BB98 0018BA18 FFFF6230 */  andi       $v0, $v1, 0xFFFF
     /* 8BB9C 0018BA1C 21105D00 */  addu       $v0, $v0, $sp
     /* 8BBA0 0018BA20 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 8BBA4 0018BA24 E432060C */  jal        func_0018CB90
+    /* 8BBA4 0018BA24 E432060C */  jal        InsertPlayerControlKeysInString__9CMessagesFPc
     /* 8BBA8 0018BA28 500040A0 */   sb        $zero, 0x50($v0)
     /* 8BBAC 0018BA2C 5000A393 */  lbu        $v1, 0x50($sp)
     /* 8BBB0 0018BA30 09006010 */  beqz       $v1, .L0018BA58

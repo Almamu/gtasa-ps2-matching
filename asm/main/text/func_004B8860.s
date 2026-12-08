@@ -230,7 +230,7 @@ glabel Kitchen_FurnishEdges__10Interior_cFv
     /* 3B8D10 004B8B90 2D480000 */  daddu      $t1, $zero, $zero
     /* 3B8D14 004B8B94 2800A0FF */  sd         $zero, 0x28($sp)
     /* 3B8D18 004B8B98 9907A782 */  lb         $a3, 0x799($s5)
-    /* 3B8D1C 004B8B9C DC9B120C */  jal        func_004A6F70
+    /* 3B8D1C 004B8B9C DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B8D20 004B8BA0 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B8D24 004B8BA4 1C004010 */  beqz       $v0, .L004B8C18
     /* 3B8D28 004B8BA8 00000000 */   nop
@@ -280,7 +280,7 @@ glabel Kitchen_FurnishEdges__10Interior_cFv
     /* 3B8DCC 004B8C4C 2800A0FF */  sd         $zero, 0x28($sp)
     /* 3B8DD0 004B8C50 2D502001 */  daddu      $t2, $t1, $zero
     /* 3B8DD4 004B8C54 9907A782 */  lb         $a3, 0x799($s5)
-    /* 3B8DD8 004B8C58 DC9B120C */  jal        func_004A6F70
+    /* 3B8DD8 004B8C58 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B8DDC 004B8C5C 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B8DE0 004B8C60 3403A327 */  addiu      $v1, $sp, 0x334
     /* 3B8DE4 004B8C64 04000524 */  addiu      $a1, $zero, 0x4
@@ -298,7 +298,7 @@ glabel Kitchen_FurnishEdges__10Interior_cFv
     /* 3B8E14 004B8C94 01000824 */  addiu      $t0, $zero, 0x1
     /* 3B8E18 004B8C98 9907A782 */  lb         $a3, 0x799($s5)
     /* 3B8E1C 004B8C9C 2D502001 */  daddu      $t2, $t1, $zero
-    /* 3B8E20 004B8CA0 DC9B120C */  jal        func_004A6F70
+    /* 3B8E20 004B8CA0 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B8E24 004B8CA4 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B8E28 004B8CA8 3403A327 */  addiu      $v1, $sp, 0x334
     /* 3B8E2C 004B8CAC FFFF0924 */  addiu      $t1, $zero, -0x1
@@ -316,7 +316,7 @@ glabel Kitchen_FurnishEdges__10Interior_cFv
     /* 3B8E5C 004B8CDC 01000824 */  addiu      $t0, $zero, 0x1
     /* 3B8E60 004B8CE0 9907A782 */  lb         $a3, 0x799($s5)
     /* 3B8E64 004B8CE4 2D502001 */  daddu      $t2, $t1, $zero
-    /* 3B8E68 004B8CE8 DC9B120C */  jal        func_004A6F70
+    /* 3B8E68 004B8CE8 DC9B120C */  jal        PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
     /* 3B8E6C 004B8CEC 2D580000 */   daddu     $t3, $zero, $zero
     /* 3B8E70 004B8CF0 1400A28E */  lw         $v0, 0x14($s5)
     /* 3B8E74 004B8CF4 8500043C */  lui        $a0, %hi(g_furnitureMan)

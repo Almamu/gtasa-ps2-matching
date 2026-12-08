@@ -85,7 +85,7 @@ glabel LoadIpls__9CIplStoreF7CVectorb
     /* 3DCBD4 004DCA54 01000324 */  addiu      $v1, $zero, 0x1
     /* 3DCBD8 004DCA58 17008314 */  bne        $a0, $v1, .L004DCAB8
     /* 3DCBDC 004DCA5C 00000000 */   nop
-    /* 3DCBE0 004DCA60 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 3DCBE0 004DCA60 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3DCBE4 004DCA64 DCFE070C */  jal        func_001FFB70
     /* 3DCBE8 004DCA68 0400A58C */   lw        $a1, 0x4($a1)
     /* 3DCBEC 004DCA6C 24004010 */  beqz       $v0, .L004DCB00

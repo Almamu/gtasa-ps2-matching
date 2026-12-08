@@ -126,7 +126,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F8AC 0055F72C 00000000 */  nop
   .L0055F730:
     /* 45F8B0 0055F730 2D208002 */  daddu      $a0, $s4, $zero
-    /* 45F8B4 0055F734 A08A150C */  jal        func_00562A80
+    /* 45F8B4 0055F734 A08A150C */  jal        IsGlobalContextPain__23CAEPedSpeechAudioEntityFs
     /* 45F8B8 0055F738 2D284002 */   daddu     $a1, $s2, $zero
     /* 45F8BC 0055F73C 06004014 */  bnez       $v0, .L0055F758
     /* 45F8C0 0055F740 2D208002 */   daddu     $a0, $s4, $zero
@@ -145,7 +145,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F8F0 0055F770 40190300 */  sll        $v1, $v1, 5
     /* 45F8F4 0055F774 21104300 */  addu       $v0, $v0, $v1
     /* 45F8F8 0055F778 18004584 */  lh         $a1, 0x18($v0)
-    /* 45F8FC 0055F77C A08A150C */  jal        func_00562A80
+    /* 45F8FC 0055F77C A08A150C */  jal        IsGlobalContextPain__23CAEPedSpeechAudioEntityFs
     /* 45F900 0055F780 2D208002 */   daddu     $a0, $s4, $zero
     /* 45F904 0055F784 0C004014 */  bnez       $v0, .L0055F7B8
     /* 45F908 0055F788 00000000 */   nop
@@ -190,7 +190,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F994 0055F814 0400848E */   lw        $a0, 0x4($s4)
     /* 45F998 0055F818 07004014 */  bnez       $v0, .L0055F838
     /* 45F99C 0055F81C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 45F9A0 0055F820 A08A150C */  jal        func_00562A80
+    /* 45F9A0 0055F820 A08A150C */  jal        IsGlobalContextPain__23CAEPedSpeechAudioEntityFs
     /* 45F9A4 0055F824 2D284002 */   daddu     $a1, $s2, $zero
     /* 45F9A8 0055F828 03004014 */  bnez       $v0, .L0055F838
     /* 45F9AC 0055F82C 00000000 */   nop

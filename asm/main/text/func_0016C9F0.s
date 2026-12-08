@@ -238,7 +238,7 @@ glabel func_0016C9F0
     /* 6CEE8 0016CD68 02000346 */  mul.s      $f0, $f0, $f3
     /* 6CEEC 0016CD6C 2007A2E7 */  swc1       $f2, 0x720($sp)
     /* 6CEF0 0016CD70 2407A1E7 */  swc1       $f1, 0x724($sp)
-    /* 6CEF4 0016CD74 9C31090C */  jal        func_0024C670
+    /* 6CEF4 0016CD74 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6CEF8 0016CD78 2807A0E7 */   swc1      $f0, 0x728($sp)
     /* 6CEFC 0016CD7C 1400638E */  lw         $v1, 0x14($s3)
     /* 6CF00 0016CD80 0040023C */  lui        $v0, (0x40000000 >> 16)
@@ -474,7 +474,7 @@ glabel func_0016C9F0
     /* 6D26C 0016D0EC 1406A3E7 */  swc1       $f3, 0x614($sp)
     /* 6D270 0016D0F0 1006A2E7 */  swc1       $f2, 0x610($sp)
     /* 6D274 0016D0F4 3407A1E7 */  swc1       $f1, 0x734($sp)
-    /* 6D278 0016D0F8 9C31090C */  jal        func_0024C670
+    /* 6D278 0016D0F8 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6D27C 0016D0FC 3007A0E7 */   swc1      $f0, 0x730($sp)
     /* 6D280 0016D100 2D206002 */  daddu      $a0, $s3, $zero
     /* 6D284 0016D104 2007A527 */  addiu      $a1, $sp, 0x720
@@ -691,7 +691,7 @@ glabel func_0016C9F0
     /* 6D5AC 0016D42C D805A3E7 */  swc1       $f3, 0x5D8($sp)
     /* 6D5B0 0016D430 F805A2E7 */  swc1       $f2, 0x5F8($sp)
     /* 6D5B4 0016D434 F405A1E7 */  swc1       $f1, 0x5F4($sp)
-    /* 6D5B8 0016D438 9C31090C */  jal        func_0024C670
+    /* 6D5B8 0016D438 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6D5BC 0016D43C F005A0E7 */   swc1      $f0, 0x5F0($sp)
   .L0016D440:
     /* 6D5C0 0016D440 DC8580C7 */  lwc1       $f0, %gp_rel(D_006637CC)($gp)
@@ -1001,7 +1001,7 @@ glabel func_0016C9F0
     /* 6DA28 0016D8A8 6005A0C7 */  lwc1       $f0, 0x560($sp)
     /* 6DA2C 0016D8AC 7805A2E7 */  swc1       $f2, 0x578($sp)
     /* 6DA30 0016D8B0 02200046 */  mul.s      $f0, $f4, $f0
-    /* 6DA34 0016D8B4 9C31090C */  jal        func_0024C670
+    /* 6DA34 0016D8B4 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6DA38 0016D8B8 7005A0E7 */   swc1      $f0, 0x570($sp)
     /* 6DA3C 0016D8BC 1400668E */  lw         $a2, 0x14($s3)
     /* 6DA40 0016D8C0 2005A227 */  addiu      $v0, $sp, 0x520
@@ -1066,7 +1066,7 @@ glabel func_0016C9F0
     /* 6DB2C 0016D9AC 3405A3E7 */  swc1       $f3, 0x534($sp)
     /* 6DB30 0016D9B0 3805A2E7 */  swc1       $f2, 0x538($sp)
     /* 6DB34 0016D9B4 02000146 */  mul.s      $f0, $f0, $f1
-    /* 6DB38 0016D9B8 9C31090C */  jal        func_0024C670
+    /* 6DB38 0016D9B8 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6DB3C 0016D9BC 3005A0E7 */   swc1      $f0, 0x530($sp)
     /* 6DB40 0016D9C0 1400628E */  lw         $v0, 0x14($s3)
     /* 6DB44 0016D9C4 1005A427 */  addiu      $a0, $sp, 0x510
@@ -1792,7 +1792,7 @@ glabel func_0016C9F0
     /* 6E5CC 0016E44C 8404A2E7 */  swc1       $f2, 0x484($sp)
     /* 6E5D0 0016E450 8004A3E7 */  swc1       $f3, 0x480($sp)
     /* 6E5D4 0016E454 E406A1E7 */  swc1       $f1, 0x6E4($sp)
-    /* 6E5D8 0016E458 9C31090C */  jal        func_0024C670
+    /* 6E5D8 0016E458 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6E5DC 0016E45C E006A0E7 */   swc1      $f0, 0x6E0($sp)
     /* 6E5E0 0016E460 74050010 */  b          .L0016FA34
     /* 6E5E4 0016E464 9006A0AF */   sw        $zero, 0x690($sp)
@@ -1910,7 +1910,7 @@ glabel func_0016C9F0
     /* 6E788 0016E608 02180046 */  mul.s      $f0, $f3, $f0
     /* 6E78C 0016E60C 7804A2E7 */  swc1       $f2, 0x478($sp)
     /* 6E790 0016E610 7404A1E7 */  swc1       $f1, 0x474($sp)
-    /* 6E794 0016E614 9C31090C */  jal        func_0024C670
+    /* 6E794 0016E614 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6E798 0016E618 7004A0E7 */   swc1      $f0, 0x470($sp)
     /* 6E79C 0016E61C 1400628E */  lw         $v0, 0x14($s3)
     /* 6E7A0 0016E620 4C9D83C7 */  lwc1       $f3, %gp_rel(D_00664F3C)($gp)
@@ -2050,7 +2050,7 @@ glabel func_0016C9F0
     /* 6E99C 0016E81C 02280046 */  mul.s      $f0, $f5, $f0
     /* 6E9A0 0016E820 3804A2E7 */  swc1       $f2, 0x438($sp)
     /* 6E9A4 0016E824 3404A1E7 */  swc1       $f1, 0x434($sp)
-    /* 6E9A8 0016E828 9C31090C */  jal        func_0024C670
+    /* 6E9A8 0016E828 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6E9AC 0016E82C 3004A0E7 */   swc1      $f0, 0x430($sp)
     /* 6E9B0 0016E830 90010010 */  b          .L0016EE74
     /* 6E9B4 0016E834 1400628E */   lw        $v0, 0x14($s3)
@@ -2290,7 +2290,7 @@ glabel func_0016C9F0
     /* 6ED40 0016EBC0 C803A3E7 */  swc1       $f3, 0x3C8($sp)
     /* 6ED44 0016EBC4 C403A2E7 */  swc1       $f2, 0x3C4($sp)
     /* 6ED48 0016EBC8 02000146 */  mul.s      $f0, $f0, $f1
-    /* 6ED4C 0016EBCC 9C31090C */  jal        func_0024C670
+    /* 6ED4C 0016EBCC 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6ED50 0016EBD0 C003A0E7 */   swc1      $f0, 0x3C0($sp)
     /* 6ED54 0016EBD4 9003638E */  lw         $v1, 0x390($s3)
     /* 6ED58 0016EBD8 1400628E */  lw         $v0, 0x14($s3)
@@ -2476,7 +2476,7 @@ glabel func_0016C9F0
     /* 6EFDC 0016EE5C 02200046 */  mul.s      $f0, $f4, $f0
     /* 6EFE0 0016EE60 7803A2E7 */  swc1       $f2, 0x378($sp)
     /* 6EFE4 0016EE64 7403A1E7 */  swc1       $f1, 0x374($sp)
-    /* 6EFE8 0016EE68 9C31090C */  jal        func_0024C670
+    /* 6EFE8 0016EE68 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6EFEC 0016EE6C 7003A0E7 */   swc1      $f0, 0x370($sp)
     /* 6EFF0 0016EE70 1400628E */  lw         $v0, 0x14($s3)
   .L0016EE74:
@@ -3146,7 +3146,7 @@ glabel func_0016C9F0
     /* 6F9D8 0016F858 02380046 */  mul.s      $f0, $f7, $f0
     /* 6F9DC 0016F85C 0402A2E7 */  swc1       $f2, 0x204($sp)
     /* 6F9E0 0016F860 0802A1E7 */  swc1       $f1, 0x208($sp)
-    /* 6F9E4 0016F864 9C31090C */  jal        func_0024C670
+    /* 6F9E4 0016F864 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6F9E8 0016F868 0002A0E7 */   swc1      $f0, 0x200($sp)
     /* 6F9EC 0016F86C D001A227 */  addiu      $v0, $sp, 0x1D0
     /* 6F9F0 0016F870 E001A627 */  addiu      $a2, $sp, 0x1E0

@@ -207,7 +207,7 @@ glabel func_002EAC60
   .L002EAF38:
     /* 1EB0B8 002EAF38 80111100 */  sll        $v0, $s1, 6
     /* 1EB0BC 002EAF3C 21206200 */  addu       $a0, $v1, $v0
-    /* 1EB0C0 002EAF40 30A20B0C */  jal        func_002E88C0
+    /* 1EB0C0 002EAF40 30A20B0C */  jal        StoreCar__10CStoredCarFP8CVehicle
     /* 1EB0C4 002EAF44 2D280002 */   daddu     $a1, $s0, $zero
   .L002EAF48:
     /* 1EB0C8 002EAF48 2000BFDF */  ld         $ra, 0x20($sp)

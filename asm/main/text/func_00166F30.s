@@ -26,7 +26,7 @@ glabel func_00166F30
     /* 670E4 00166F64 6600023C */  lui        $v0, %hi(D_0065BA40)
     /* 670E8 00166F68 34012426 */  addiu      $a0, $s1, 0x134
     /* 670EC 00166F6C 40BA4224 */  addiu      $v0, $v0, %lo(D_0065BA40)
-    /* 670F0 00166F70 10B5150C */  jal        func_0056D440
+    /* 670F0 00166F70 10B5150C */  jal        __ct__21CAEVehicleAudioEntityFv
     /* 670F4 00166F74 000022AE */   sw        $v0, 0x0($s1)
     /* 670F8 00166F78 FFFF0334 */  ori        $v1, $zero, 0xFFFF
     /* 670FC 00166F7C 00042426 */  addiu      $a0, $s1, 0x400

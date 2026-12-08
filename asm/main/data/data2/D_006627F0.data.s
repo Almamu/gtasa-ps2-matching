@@ -19,7 +19,7 @@ dlabel __vt__23CTaskComplexSignalAtPed
     /* 562994 00662814 20CC3F00 */ .word func_003FCC20
     /* 562998 00662818 504C4E00 */ .word func_004E4C50
     /* 56299C 0066281C F04D4E00 */ .word func_004E4DF0
-    /* 5629A0 00662820 C04E4E00 */ .word func_004E4EC0
+    /* 5629A0 00662820 C04E4E00 */ .word ControlSubTask__23CTaskComplexSignalAtPedFP4CPed
     /* 5629A4 00662824 00000000 */ .word 0x00000000
     /* 5629A8 00662828 00000000 */ .word 0x00000000
     /* 5629AC 0066282C 00000000 */ .word 0x00000000

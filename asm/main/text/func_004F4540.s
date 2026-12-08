@@ -105,10 +105,10 @@ glabel func_004F4540
     /* 3F4824 004F46A4 00000000 */  nop
   .L004F46A8:
     /* 3F4828 004F46A8 0000CC8C */  lw         $t4, 0x0($a2)
-    /* 3F482C 004F46AC 8000043C */  lui        $a0, %hi(D_007FE7B0)
+    /* 3F482C 004F46AC 8000043C */  lui        $a0, %hi(ms_pedsLoaded__10CStreaming)
     /* 3F4830 004F46B0 01001064 */  daddiu     $s0, $zero, 0x1
     /* 3F4834 004F46B4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 3F4838 004F46B8 B0E78424 */  addiu      $a0, $a0, %lo(D_007FE7B0)
+    /* 3F4838 004F46B8 B0E78424 */  addiu      $a0, $a0, %lo(ms_pedsLoaded__10CStreaming)
     /* 3F483C 004F46BC 01008C25 */  addiu      $t4, $t4, 0x1
     /* 3F4840 004F46C0 1A008D01 */  div        $zero, $t4, $t5
     /* 3F4844 004F46C4 00000000 */  nop

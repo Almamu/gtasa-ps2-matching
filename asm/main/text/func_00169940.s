@@ -489,7 +489,7 @@ glabel func_00169940
     /* 6A1A0 0016A020 6001A3E7 */  swc1       $f3, 0x160($sp)
     /* 6A1A4 0016A024 5801A2E7 */  swc1       $f2, 0x158($sp)
     /* 6A1A8 0016A028 5401A1E7 */  swc1       $f1, 0x154($sp)
-    /* 6A1AC 0016A02C 9C31090C */  jal        func_0024C670
+    /* 6A1AC 0016A02C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 6A1B0 0016A030 5001A0E7 */   swc1      $f0, 0x150($sp)
     /* 6A1B4 0016A034 1400848E */  lw         $a0, 0x14($s4)
     /* 6A1B8 0016A038 5001A0C7 */  lwc1       $f0, 0x150($sp)

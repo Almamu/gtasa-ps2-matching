@@ -21,7 +21,7 @@ glabel func_0028D950
     /* 18DAF0 0028D970 04005026 */   addiu     $s0, $s2, 0x4
     /* 18DAF4 0028D974 2D884000 */  daddu      $s1, $v0, $zero
     /* 18DAF8 0028D978 98BA8527 */  addiu      $a1, $gp, %gp_rel(D_00666C88)
-    /* 18DAFC 0028D97C 2448150C */  jal        func_00552090
+    /* 18DAFC 0028D97C 2448150C */  jal        strstr
     /* 18DB00 0028D980 2D202002 */   daddu     $a0, $s1, $zero
     /* 18DB04 0028D984 06004010 */  beqz       $v0, .L0028D9A0
     /* 18DB08 0028D988 2900053C */   lui       $a1, %hi(func_00290E50)
@@ -68,7 +68,7 @@ glabel func_0028D950
     /* 18DB9C 0028DA1C CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18DBA0 0028DA20 2D200002 */   daddu     $a0, $s0, $zero
     /* 18DBA4 0028DA24 2D204000 */  daddu      $a0, $v0, $zero
-    /* 18DBA8 0028DA28 2448150C */  jal        func_00552090
+    /* 18DBA8 0028DA28 2448150C */  jal        strstr
     /* 18DBAC 0028DA2C A0BA8527 */   addiu     $a1, $gp, %gp_rel(D_00666C90)
     /* 18DBB0 0028DA30 07004010 */  beqz       $v0, .L0028DA50
     /* 18DBB4 0028DA34 2D204002 */   daddu     $a0, $s2, $zero
@@ -82,7 +82,7 @@ glabel func_0028D950
     /* 18DBD0 0028DA50 CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18DBD4 0028DA54 2D200002 */   daddu     $a0, $s0, $zero
     /* 18DBD8 0028DA58 2D204000 */  daddu      $a0, $v0, $zero
-    /* 18DBDC 0028DA5C 2448150C */  jal        func_00552090
+    /* 18DBDC 0028DA5C 2448150C */  jal        strstr
     /* 18DBE0 0028DA60 A8BA8527 */   addiu     $a1, $gp, %gp_rel(D_00666C98)
     /* 18DBE4 0028DA64 04004010 */  beqz       $v0, .L0028DA78
     /* 18DBE8 0028DA68 2D204002 */   daddu     $a0, $s2, $zero

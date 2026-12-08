@@ -123,7 +123,7 @@ glabel func_001F8AD0
     /* F8DFC 001F8C7C 6F00013C */  lui        $at, %hi(D_006F4E44)
     /* F8E00 001F8C80 444E20AC */  sw         $zero, %lo(D_006F4E44)($at)
     /* F8E04 001F8C84 6F00013C */  lui        $at, %hi(D_006F4E4C)
-    /* F8E08 001F8C88 B8D8070C */  jal        func_001F62E0
+    /* F8E08 001F8C88 B8D8070C */  jal        Init__14CStuckCarCheckFv
     /* F8E0C 001F8C8C 4C4E20AC */   sw        $zero, %lo(D_006F4E4C)($at)
     /* F8E10 001F8C90 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* F8E14 001F8C94 D83F130C */  jal        Init__17CScriptsForBrainsFv
@@ -347,7 +347,7 @@ glabel func_001F8AD0
     /* F9150 001F8FD0 BC0483A3 */  sb         $v1, %gp_rel(D_0066B6AC)($gp)
     /* F9154 001F8FD4 C00480A3 */  sb         $zero, %gp_rel(D_0066B6B0)($gp)
     /* F9158 001F8FD8 C40483A3 */  sb         $v1, %gp_rel(D_0066B6B4)($gp)
-    /* F915C 001F8FDC C80483A3 */  sb         $v1, %gp_rel(D_0066B6B8)($gp)
+    /* F915C 001F8FDC C80483A3 */  sb         $v1, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
   .L001F8FE0:
     /* F9160 001F8FE0 0000A0A0 */  sb         $zero, 0x0($a1)
     /* F9164 001F8FE4 0200A3A4 */  sh         $v1, 0x2($a1)

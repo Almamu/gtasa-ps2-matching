@@ -405,7 +405,7 @@ glabel func_00204CE0
     /* 105404 00205284 89004010 */  beqz       $v0, .L002054AC
     /* 105408 00205288 7000043C */   lui       $a0, %hi(TheCamera)
     /* 10540C 0020528C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 105410 00205290 9899080C */  jal        func_00226660
+    /* 105410 00205290 9899080C */  jal        ResetDuckingSystem__7CCameraFP4CPed
     /* 105414 00205294 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 105418 00205298 0B0080A2 */  sb         $zero, 0xB($s4)
     /* 10541C 0020529C 01000224 */  addiu      $v0, $zero, 0x1
@@ -1758,11 +1758,11 @@ glabel func_00204CE0
     /* 106794 00206614 14006214 */  bne        $v1, $v0, .L00206668
     /* 106798 00206618 7000043C */   lui       $a0, %hi(TheCamera)
     /* 10679C 0020661C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1067A0 00206620 1499080C */  jal        func_00226450
+    /* 1067A0 00206620 1499080C */  jal        CameraGenericModeSpecialCases__7CCameraFP4CPed
     /* 1067A4 00206624 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1067A8 00206628 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1067AC 0020662C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1067B0 00206630 3499080C */  jal        func_002264D0
+    /* 1067B0 00206630 3499080C */  jal        CameraPedAimModeSpecialCases__7CCameraFP4CPed
     /* 1067B4 00206634 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1067B8 00206638 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1067BC 0020663C 9C018526 */  addiu      $a1, $s4, 0x19C

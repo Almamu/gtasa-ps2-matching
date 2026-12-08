@@ -56,7 +56,8 @@ enum
 
 // the longest message CMessages builds (InsertNumberInString's and InsertStringInString's results, Display's string);
 // the Add functions test the text in a string twice as long
-#define MAX_MESSAGE_LENGTH 400  // real name unknown
+// 256 on the PS2: CHud::SetMessage stops at 256 (0x2A96E0) and CMessages::Display's frame is 144 bytes smaller
+#define MAX_MESSAGE_LENGTH 256  // real name unknown
 
 // the most lines CutString cuts a string into
 #define MAX_CUT_STRINGS 8  // real name unknown

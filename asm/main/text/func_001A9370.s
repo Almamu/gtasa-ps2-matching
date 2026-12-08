@@ -19,13 +19,13 @@ glabel func_001A9370
     /* A9508 001A9388 1000B17F */  sq         $s1, 0x10($sp)
     /* A950C 001A938C 0000B07F */  sq         $s0, 0x0($sp)
     /* A9510 001A9390 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
-    /* A9514 001A9394 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* A9514 001A9394 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* A9518 001A9398 2808948F */  lw         $s4, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* A951C 001A939C 3808938F */  lw         $s3, %gp_rel(D_0066BA28)($gp)
     /* A9520 001A93A0 3408958F */  lw         $s5, %gp_rel(D_0066BA24)($gp)
     /* A9524 001A93A4 1F004230 */  andi       $v0, $v0, 0x1F
     /* A9528 001A93A8 3C8C0200 */  dsll32     $s1, $v0, 16
-    /* A952C 001A93AC 6C90090C */  jal        func_002641B0
+    /* A952C 001A93AC 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* A9530 001A93B0 3F8C1100 */   dsra32    $s1, $s1, 16
     /* A9534 001A93B4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* A9538 001A93B8 3C1C1100 */  dsll32     $v1, $s1, 16
@@ -161,13 +161,13 @@ glabel func_001A9370
     /* A9708 001A9588 1C200446 */  madd.s     $f0, $f4, $f4
     /* A970C 001A958C 22008584 */  lh         $a1, 0x22($a0)
     /* A9710 001A9590 44000046 */  c1         0x44
-    /* A9714 001A9594 34C58397 */  lhu        $v1, %gp_rel(D_00667724)($gp)
+    /* A9714 001A9594 34C58397 */  lhu        $v1, %gp_rel(MI_SAMSITE)($gp)
     /* A9718 001A9598 3C2C0500 */  dsll32     $a1, $a1, 16
     /* A971C 001A959C 3F2C0500 */  dsra32     $a1, $a1, 16
     /* A9720 001A95A0 FFFF6330 */  andi       $v1, $v1, 0xFFFF
     /* A9724 001A95A4 0400A310 */  beq        $a1, $v1, .L001A95B8
     /* A9728 001A95A8 00000000 */   nop
-    /* A972C 001A95AC 38C58397 */  lhu        $v1, %gp_rel(D_00667728)($gp)
+    /* A972C 001A95AC 38C58397 */  lhu        $v1, %gp_rel(MI_SAMSITE2)($gp)
     /* A9730 001A95B0 0700A314 */  bne        $a1, $v1, .L001A95D0
     /* A9734 001A95B4 00000000 */   nop
   .L001A95B8:

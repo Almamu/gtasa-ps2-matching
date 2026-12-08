@@ -133,7 +133,7 @@ glabel func_003DFC00
     /* 2DFF38 003DFDB8 0E0043A4 */  sh         $v1, 0xE($v0)
     /* 2DFF3C 003DFDBC 2D202002 */  daddu      $a0, $s1, $zero
     /* 2DFF40 003DFDC0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2DFF44 003DFDC4 F0790F0C */  jal        func_003DE7C0
+    /* 2DFF44 003DFDC4 F0790F0C */  jal        Add__24CInformFriendsEventQueueFP4CPedP6CEvent
     /* 2DFF48 003DFDC8 0C0040A0 */   sb        $zero, 0xC($v0)
     /* 2DFF4C 003DFDCC 03004010 */  beqz       $v0, .L003DFDDC
     /* 2DFF50 003DFDD0 00000000 */   nop

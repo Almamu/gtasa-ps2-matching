@@ -161,7 +161,7 @@ glabel func_002C4830
     /* 1C4BC0 002C4A40 709A4224 */  addiu      $v0, $v0, %lo(ms_aSectors__6CWorld)
     /* 1C4BC4 002C4A44 C0180300 */  sll        $v1, $v1, 3
     /* 1C4BC8 002C4A48 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 1C4BCC 002C4A4C DC120B0C */  jal        func_002C4B70
+    /* 1C4BCC 002C4A4C DC120B0C */  jal        DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
     /* 1C4BD0 002C4A50 21204300 */   addu      $a0, $v0, $v1
     /* 1C4BD4 002C4A54 0F000232 */  andi       $v0, $s0, 0xF
     /* 1C4BD8 002C4A58 FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -175,7 +175,7 @@ glabel func_002C4830
     /* 1C4BF8 002C4A78 2D30A000 */  daddu      $a2, $a1, $zero
     /* 1C4BFC 002C4A7C 80180300 */  sll        $v1, $v1, 2
     /* 1C4C00 002C4A80 21104300 */  addu       $v0, $v0, $v1
-    /* 1C4C04 002C4A84 DC120B0C */  jal        func_002C4B70
+    /* 1C4C04 002C4A84 DC120B0C */  jal        DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
     /* 1C4C08 002C4A88 08004424 */   addiu     $a0, $v0, 0x8
     /* 1C4C0C 002C4A8C 2D180002 */  daddu      $v1, $s0, $zero
     /* 1C4C10 002C4A90 0300201A */  blez       $s1, .L002C4AA0
@@ -224,7 +224,7 @@ glabel func_002C4830
     /* 1C4C9C 002C4B1C C0180300 */  sll        $v1, $v1, 3
     /* 1C4CA0 002C4B20 2D30A000 */  daddu      $a2, $a1, $zero
     /* 1C4CA4 002C4B24 21104300 */  addu       $v0, $v0, $v1
-    /* 1C4CA8 002C4B28 DC120B0C */  jal        func_002C4B70
+    /* 1C4CA8 002C4B28 DC120B0C */  jal        DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
     /* 1C4CAC 002C4B2C 04004424 */   addiu     $a0, $v0, 0x4
   .L002C4B30:
     /* 1C4CB0 002C4B30 01001026 */  addiu      $s0, $s0, 0x1

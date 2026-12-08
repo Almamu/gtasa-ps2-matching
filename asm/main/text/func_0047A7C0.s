@@ -102,7 +102,7 @@ glabel func_0047A7C0
     /* 37AA90 0047A910 2D204000 */  daddu      $a0, $v0, $zero
     /* 37AA94 0047A914 21107D00 */  addu       $v0, $v1, $sp
     /* 37AA98 0047A918 D000468C */  lw         $a2, 0xD0($v0)
-    /* 37AA9C 0047A91C CC890E0C */  jal        func_003A2730
+    /* 37AA9C 0047A91C CC890E0C */  jal        HasEmptySlot__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 37AAA0 0047A920 2D280002 */   daddu     $a1, $s0, $zero
     /* 37AAA4 0047A924 3E004010 */  beqz       $v0, .L0047AA20
     /* 37AAA8 0047A928 00000000 */   nop

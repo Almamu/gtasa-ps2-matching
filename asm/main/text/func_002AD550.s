@@ -240,8 +240,8 @@ glabel func_002AD550
   .L002AD88C:
     /* 1ADA0C 002AD88C 00A08344 */  mtc1       $v1, $f20
   .L002AD890:
-    /* 1ADA10 002AD890 7C00013C */  lui        $at, %hi(D_007C2890)
-    /* 1ADA14 002AD894 90282390 */  lbu        $v1, %lo(D_007C2890)($at)
+    /* 1ADA10 002AD890 7C00013C */  lui        $at, %hi(m_Message__4CHud)
+    /* 1ADA14 002AD894 90282390 */  lbu        $v1, %lo(m_Message__4CHud)($at)
     /* 1ADA18 002AD898 67006014 */  bnez       $v1, .L002ADA38
     /* 1ADA1C 002AD89C 00000000 */   nop
     /* 1ADA20 002AD8A0 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)

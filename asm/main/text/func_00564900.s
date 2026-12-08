@@ -61,7 +61,7 @@ glabel func_00564900
     /* 464B34 005649B4 84000526 */  addiu      $a1, $s0, 0x84
     /* 464B38 005649B8 2C39150C */  jal        memcpy
     /* 464B3C 005649BC 38000624 */   addiu     $a2, $zero, 0x38
-    /* 464B40 005649C0 8CA7150C */  jal        func_00569E30
+    /* 464B40 005649C0 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
     /* 464B44 005649C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 464B48 005649C8 03004010 */  beqz       $v0, .L005649D8
     /* 464B4C 005649CC 01000324 */   addiu     $v1, $zero, 0x1
@@ -76,7 +76,7 @@ glabel func_00564900
     /* 464B68 005649E8 2C39150C */  jal        memcpy
     /* 464B6C 005649EC 38000624 */   addiu     $a2, $zero, 0x38
     /* 464B70 005649F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 464B74 005649F4 8CA7150C */  jal        func_00569E30
+    /* 464B74 005649F4 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
     /* 464B78 005649F8 640000AE */   sw        $zero, 0x64($s0)
     /* 464B7C 005649FC 02004010 */  beqz       $v0, .L00564A08
     /* 464B80 00564A00 01000324 */   addiu     $v1, $zero, 0x1

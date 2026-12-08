@@ -110,7 +110,7 @@ glabel func_0089D430
     /* FC1C 0089D59C 78FE0C0C */  jal        RwFrameCreate
     /* FC20 0089D5A0 00000000 */   nop
     /* FC24 0089D5A4 801582AF */  sw         $v0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* FC28 0089D5A8 00FD0C0C */  jal        func_0033F400
+    /* FC28 0089D5A8 00FD0C0C */  jal        RwFrameSetIdentity
     /* FC2C 0089D5AC 8015848F */   lw        $a0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FC30 0089D5B0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* FC34 0089D5B4 8015848F */   lw        $a0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

@@ -408,25 +408,25 @@ glabel Init__7CObjectFv
     /* B186C 001B16EC 430002A2 */  sb         $v0, 0x43($s0)
     /* B1870 001B16F0 340100AE */  sw         $zero, 0x134($s0)
     /* B1874 001B16F4 22000486 */  lh         $a0, 0x22($s0)
-    /* B1878 001B16F8 34C58297 */  lhu        $v0, %gp_rel(D_00667724)($gp)
+    /* B1878 001B16F8 34C58297 */  lhu        $v0, %gp_rel(MI_SAMSITE)($gp)
     /* B187C 001B16FC 18004410 */  beq        $v0, $a0, .L001B1760
     /* B1880 001B1700 00000000 */   nop
-    /* B1884 001B1704 38C58297 */  lhu        $v0, %gp_rel(D_00667728)($gp)
+    /* B1884 001B1704 38C58297 */  lhu        $v0, %gp_rel(MI_SAMSITE2)($gp)
     /* B1888 001B1708 15004410 */  beq        $v0, $a0, .L001B1760
     /* B188C 001B170C 00000000 */   nop
-    /* B1890 001B1710 3CC58297 */  lhu        $v0, %gp_rel(D_0066772C)($gp)
+    /* B1890 001B1710 3CC58297 */  lhu        $v0, %gp_rel(MI_TRAINCROSSING)($gp)
     /* B1894 001B1714 12004410 */  beq        $v0, $a0, .L001B1760
     /* B1898 001B1718 00000000 */   nop
-    /* B189C 001B171C 40C58297 */  lhu        $v0, %gp_rel(D_00667730)($gp)
+    /* B189C 001B171C 40C58297 */  lhu        $v0, %gp_rel(miTraincross1)($gp)
     /* B18A0 001B1720 0F004410 */  beq        $v0, $a0, .L001B1760
     /* B18A4 001B1724 00000000 */   nop
-    /* B18A8 001B1728 44C58297 */  lhu        $v0, %gp_rel(D_00667734)($gp)
+    /* B18A8 001B1728 44C58297 */  lhu        $v0, %gp_rel(miMagnoCrane03)($gp)
     /* B18AC 001B172C 0C004410 */  beq        $v0, $a0, .L001B1760
     /* B18B0 001B1730 00000000 */   nop
-    /* B18B4 001B1734 48C58297 */  lhu        $v0, %gp_rel(D_00667738)($gp)
+    /* B18B4 001B1734 48C58297 */  lhu        $v0, %gp_rel(miTwrCraneM02)($gp)
     /* B18B8 001B1738 09004410 */  beq        $v0, $a0, .L001B1760
     /* B18BC 001B173C 00000000 */   nop
-    /* B18C0 001B1740 4CC58297 */  lhu        $v0, %gp_rel(D_0066773C)($gp)
+    /* B18C0 001B1740 4CC58297 */  lhu        $v0, %gp_rel(miQuarryCranearm)($gp)
     /* B18C4 001B1744 06004410 */  beq        $v0, $a0, .L001B1760
     /* B18C8 001B1748 00000000 */   nop
     /* B18CC 001B174C A8AD0B0C */  jal        IsModelIndexADoor__8CGaragesFi

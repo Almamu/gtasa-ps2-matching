@@ -225,7 +225,7 @@ glabel func_0015BC40
     /* 5C0EC 0015BF6C 02000146 */  mul.s      $f0, $f0, $f1
   .L0015BF70:
     /* 5C0F0 0015BF70 4C3E023C */  lui        $v0, (0x3E4C0000 >> 16)
-    /* 5C0F4 0015BF74 4C0C82C7 */  lwc1       $f2, %gp_rel(D_0066BE3C)($gp)
+    /* 5C0F4 0015BF74 4C0C82C7 */  lwc1       $f2, %gp_rel(WetRoads__8CWeather)($gp)
     /* 5C0F8 0015BF78 CDCC4234 */  ori        $v0, $v0, 0xCCCD
     /* 5C0FC 0015BF7C 00088244 */  mtc1       $v0, $f1
     /* 5C100 0015BF80 00000000 */  nop
@@ -254,7 +254,7 @@ glabel func_0015BC40
     /* 5C158 0015BFD8 02180046 */  mul.s      $f0, $f3, $f0
     /* 5C15C 0015BFDC 5800A2E7 */  swc1       $f2, 0x58($sp)
     /* 5C160 0015BFE0 5400A1E7 */  swc1       $f1, 0x54($sp)
-    /* 5C164 0015BFE4 9C31090C */  jal        func_0024C670
+    /* 5C164 0015BFE4 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 5C168 0015BFE8 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 5C16C 0015BFEC 0000038E */  lw         $v1, 0x0($s0)
     /* 5C170 0015BFF0 08006334 */  ori        $v1, $v1, 0x8
@@ -365,7 +365,7 @@ glabel func_0015BC40
     /* 5C300 0015C180 02180046 */  mul.s      $f0, $f3, $f0
     /* 5C304 0015C184 3800A2E7 */  swc1       $f2, 0x38($sp)
     /* 5C308 0015C188 3400A1E7 */  swc1       $f1, 0x34($sp)
-    /* 5C30C 0015C18C 9C31090C */  jal        func_0024C670
+    /* 5C30C 0015C18C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 5C310 0015C190 3000A0E7 */   swc1      $f0, 0x30($sp)
     /* 5C314 0015C194 00000000 */  nop
   .L0015C198:

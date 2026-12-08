@@ -143,7 +143,7 @@ glabel func_001F2FB0
     /* F3318 001F3198 00004290 */  lbu        $v0, 0x0($v0)
     /* F331C 001F319C 08004018 */  blez       $v0, .L001F31C0
     /* F3320 001F31A0 3C241000 */   dsll32    $a0, $s0, 16
-    /* F3324 001F31A4 08010C0C */  jal        func_00300420
+    /* F3324 001F31A4 08010C0C */  jal        ChooseGangPedModel__6CGangsFs
     /* F3328 001F31A8 3F240400 */   dsra32    $a0, $a0, 16
     /* F332C 001F31AC 2DA84000 */  daddu      $s5, $v0, $zero
     /* F3330 001F31B0 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -165,7 +165,7 @@ glabel func_001F2FB0
     /* F3368 001F31E8 2D100000 */   daddu     $v0, $zero, $zero
     /* F336C 001F31EC 00000000 */  nop
   .L001F31F0:
-    /* F3370 001F31F0 88210B0C */  jal        func_002C8620
+    /* F3370 001F31F0 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* F3374 001F31F4 2D200000 */   daddu     $a0, $zero, $zero
     /* F3378 001F31F8 80180200 */  sll        $v1, $v0, 2
     /* F337C 001F31FC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
@@ -189,9 +189,9 @@ glabel func_001F2FB0
     /* F33C4 001F3244 40980200 */  sll        $s3, $v0, 1
     /* F33C8 001F3248 40101500 */  sll        $v0, $s5, 1
     /* F33CC 001F324C 21185500 */  addu       $v1, $v0, $s5
-    /* F33D0 001F3250 7C00023C */  lui        $v0, %hi(D_007C3D70)
+    /* F33D0 001F3250 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
     /* F33D4 001F3254 80180300 */  sll        $v1, $v1, 2
-    /* F33D8 001F3258 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* F33D8 001F3258 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* F33DC 001F325C 21104300 */  addu       $v0, $v0, $v1
     /* F33E0 001F3260 06004224 */  addiu      $v0, $v0, 0x6
     /* F33E4 001F3264 00191100 */  sll        $v1, $s1, 4

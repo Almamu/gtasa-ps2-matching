@@ -37,7 +37,7 @@ glabel cacheLoadCol__9CColAccelFv
     /* 48C61C 0058C49C 30000424 */   addiu     $a0, $zero, 0x30
     /* 48C620 0058C4A0 03004010 */  beqz       $v0, .L0058C4B0
     /* 48C624 0058C4A4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 48C628 0058C4A8 98AF040C */  jal        func_0012BE60
+    /* 48C628 0058C4A8 98AF040C */  jal        __ct__9CColModelFv
     /* 48C62C 0058C4AC 00000000 */   nop
   .L0058C4B0:
     /* 48C630 0058C4B0 6419878F */  lw         $a3, %gp_rel(D_0066CB54)($gp)

@@ -102,7 +102,7 @@ glabel func_00246700
     /* 1469D0 00246850 A8FA2290 */  lbu        $v0, %lo(D_006FFAA8)($at)
     /* 1469D4 00246854 A4004014 */  bnez       $v0, .L00246AE8
     /* 1469D8 00246858 7000043C */   lui       $a0, %hi(TheCamera)
-    /* 1469DC 0024685C C86B080C */  jal        func_0021AF20
+    /* 1469DC 0024685C C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 1469E0 00246860 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1469E4 00246864 02000324 */  addiu      $v1, $zero, 0x2
     /* 1469E8 00246868 9F004310 */  beq        $v0, $v1, .L00246AE8
@@ -314,9 +314,9 @@ glabel func_00246700
     /* 146CF4 00246B74 00000000 */   nop
     /* 146CF8 00246B78 D81C090C */  jal        func_00247360
     /* 146CFC 00246B7C 00000000 */   nop
-    /* 146D00 00246B80 8900043C */  lui        $a0, %hi(D_0088D2B0)
+    /* 146D00 00246B80 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 146D04 00246B84 E056160C */  jal        func_00595B80
-    /* 146D08 00246B88 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
+    /* 146D08 00246B88 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 146D0C 00246B8C 44B5080C */  jal        func_0022D510
     /* 146D10 00246B90 00000000 */   nop
     /* 146D14 00246B94 2841040C */  jal        func_001104A0

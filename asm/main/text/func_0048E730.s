@@ -97,13 +97,13 @@ glabel func_0048E730
     /* 38E9F0 0048E870 03002010 */  beqz       $at, .L0048E880
     /* 38E9F4 0048E874 00000000 */   nop
     /* 38E9F8 0048E878 09000010 */  b          .L0048E8A0
-    /* 38E9FC 0048E87C B4C58597 */   lhu       $a1, %gp_rel(D_006677A4)($gp)
+    /* 38E9FC 0048E87C B4C58597 */   lhu       $a1, %gp_rel(miCjCiggy)($gp)
   .L0048E880:
     /* 38EA00 0048E880 42006128 */  slti       $at, $v1, 0x42
     /* 38EA04 0048E884 04002010 */  beqz       $at, .L0048E898
     /* 38EA08 0048E888 00000000 */   nop
     /* 38EA0C 0048E88C 04000010 */  b          .L0048E8A0
-    /* 38EA10 0048E890 B0C58597 */   lhu       $a1, %gp_rel(D_006677A0)($gp)
+    /* 38EA10 0048E890 B0C58597 */   lhu       $a1, %gp_rel(miCjBearBottle)($gp)
     /* 38EA14 0048E894 00000000 */  nop
   .L0048E898:
     /* 38EA18 0048E898 FFFF0524 */  addiu      $a1, $zero, -0x1

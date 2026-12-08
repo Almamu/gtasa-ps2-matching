@@ -236,10 +236,10 @@ glabel func_001A88F0
     /* A8DB4 001A8C34 00000000 */  nop
   .L001A8C38:
     /* A8DB8 001A8C38 22002486 */  lh         $a0, 0x22($s1)
-    /* A8DBC 001A8C3C 34C58397 */  lhu        $v1, %gp_rel(D_00667724)($gp)
+    /* A8DBC 001A8C3C 34C58397 */  lhu        $v1, %gp_rel(MI_SAMSITE)($gp)
     /* A8DC0 001A8C40 05008310 */  beq        $a0, $v1, .L001A8C58
     /* A8DC4 001A8C44 00000000 */   nop
-    /* A8DC8 001A8C48 38C58397 */  lhu        $v1, %gp_rel(D_00667728)($gp)
+    /* A8DC8 001A8C48 38C58397 */  lhu        $v1, %gp_rel(MI_SAMSITE2)($gp)
     /* A8DCC 001A8C4C 08008314 */  bne        $a0, $v1, .L001A8C70
     /* A8DD0 001A8C50 00000000 */   nop
     /* A8DD4 001A8C54 00000000 */  nop
@@ -258,10 +258,10 @@ glabel func_001A88F0
     /* A8DFC 001A8C7C 16000145 */  bc1t       .L001A8CD8
     /* A8E00 001A8C80 00000000 */   nop
     /* A8E04 001A8C84 22002486 */  lh         $a0, 0x22($s1)
-    /* A8E08 001A8C88 34C58397 */  lhu        $v1, %gp_rel(D_00667724)($gp)
+    /* A8E08 001A8C88 34C58397 */  lhu        $v1, %gp_rel(MI_SAMSITE)($gp)
     /* A8E0C 001A8C8C 04008310 */  beq        $a0, $v1, .L001A8CA0
     /* A8E10 001A8C90 00000000 */   nop
-    /* A8E14 001A8C94 38C58397 */  lhu        $v1, %gp_rel(D_00667728)($gp)
+    /* A8E14 001A8C94 38C58397 */  lhu        $v1, %gp_rel(MI_SAMSITE2)($gp)
     /* A8E18 001A8C98 07008314 */  bne        $a0, $v1, .L001A8CB8
     /* A8E1C 001A8C9C 00000000 */   nop
   .L001A8CA0:

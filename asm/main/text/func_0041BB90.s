@@ -25,7 +25,7 @@ glabel func_0041BB90
     /* 31BD40 0041BBC0 1000828C */  lw         $v0, 0x10($a0)
     /* 31BD44 0041BBC4 03004014 */  bnez       $v0, .L0041BBD4
     /* 31BD48 0041BBC8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31BD4C 0041BBCC 2C70100C */  jal        func_0041C0B0
+    /* 31BD4C 0041BBCC 2C70100C */  jal        StartAnim__18CTaskSimpleSitIdleFP4CPed
     /* 31BD50 0041BBD0 00000000 */   nop
   .L0041BBD4:
     /* 31BD54 0041BBD4 8600043C */  lui        $a0, %hi(g_ikChainMan)

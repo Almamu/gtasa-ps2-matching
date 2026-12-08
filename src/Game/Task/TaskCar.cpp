@@ -1918,9 +1918,10 @@ CTask *CTaskComplexEnterBoatAsDriver::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexEnterBoatAsDriver::CreateFirstSubTask(CPed *pPed)
 {
-    if (pPed->m_pEntityStandingOn == m_pTargetVehicle || pPed->m_pGroundPhysical == m_pTargetVehicle)
-        return CreateSubTask(CTaskTypes::TASK_COMPLEX_GO_TO_BOAT_STEERING_WHEEL);
-    return CreateSubTask(CTaskTypes::TASK_FINISHED);
+    // the PS2's order: the finish first
+    if (pPed->m_pEntityStandingOn != m_pTargetVehicle && pPed->m_pGroundPhysical != m_pTargetVehicle)
+        return CreateSubTask(CTaskTypes::TASK_FINISHED);
+    return CreateSubTask(CTaskTypes::TASK_COMPLEX_GO_TO_BOAT_STEERING_WHEEL);
 }
 
 CTask *CTaskComplexEnterBoatAsDriver::ControlSubTask(CPed *pPed)
@@ -2731,13 +2732,13 @@ CTask *CTaskComplexLeaveCarAndFlee::CreateNextSubTask(CPed *pPed)
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
         break;
+    case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:  // before SMART_FLEE_POINT on the PS2 (its compares' order)
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
+        break;
     case CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT:
         // PC asks for TASK_FINISHED first, where Android sets the default task and returns NULL
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         pPed->GetPedIntelligence()->AddTaskDefault(CTaskComplexWander::GetWanderTaskByPedType(*pPed), false);
-        break;
-    case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
         break;
     }
     return pNextSubTask;

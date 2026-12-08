@@ -215,7 +215,7 @@ glabel func_002A0500
   .L002A07F8:
     /* 1A0978 002A07F8 8C98060C */  jal        ClearAdrenaline__10CPlayerPedFv
     /* 1A097C 002A07FC 0000248E */   lw        $a0, 0x0($s1)
-    /* 1A0980 002A0800 1892090C */  jal        func_00264860
+    /* 1A0980 002A0800 1892090C */  jal        KillPlayer__11CPlayerInfoFv
     /* 1A0984 002A0804 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A0988 002A0808 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A098C 002A080C 01000324 */  addiu      $v1, $zero, 0x1
@@ -229,7 +229,7 @@ glabel func_002A0500
     /* 1A09A8 002A0828 00000000 */   nop
     /* 1A09AC 002A082C 8C98060C */  jal        ClearAdrenaline__10CPlayerPedFv
     /* 1A09B0 002A0830 00000000 */   nop
-    /* 1A09B4 002A0834 3492090C */  jal        func_002648D0
+    /* 1A09B4 002A0834 3492090C */  jal        ArrestPlayer__11CPlayerInfoFv
     /* 1A09B8 002A0838 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A09BC 002A083C 0000248E */  lw         $a0, 0x0($s1)
     /* 1A09C0 002A0840 01000724 */  addiu      $a3, $zero, 0x1
@@ -255,7 +255,7 @@ glabel func_002A0500
     /* 1A0A10 002A0890 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1A0A14 002A0894 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A0A18 002A0898 88130524 */  addiu      $a1, $zero, 0x1388
-    /* 1A0A1C 002A089C 342F060C */  jal        func_0018BCD0
+    /* 1A0A1C 002A089C 342F060C */  jal        AddBigMessage__9CMessagesFPcUiUs
     /* 1A0A20 002A08A0 02000624 */   addiu     $a2, $zero, 0x2
     /* 1A0A24 002A08A4 00000000 */  nop
   .L002A08A8:
@@ -287,7 +287,7 @@ glabel func_002A0500
     /* 1A0A84 002A0904 00000000 */   nop
     /* 1A0A88 002A0908 B80A838F */  lw         $v1, %gp_rel(D_0066BCA8)($gp)
     /* 1A0A8C 002A090C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A0A90 002A0910 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
+    /* 1A0A90 002A0910 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1A0A94 002A0914 23808300 */  subu       $s0, $a0, $v1
     /* 1A0A98 002A0918 B90B012E */  sltiu      $at, $s0, 0xBB9
     /* 1A0A9C 002A091C 10002014 */  bnez       $at, .L002A0960
@@ -304,7 +304,7 @@ glabel func_002A0500
     /* 1A0AC8 002A0948 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A0ACC 002A094C 00608244 */  mtc1       $v0, $f12
     /* 1A0AD0 002A0950 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A0AD4 002A0954 486A080C */  jal        func_0021A920
+    /* 1A0AD4 002A0954 486A080C */  jal        Fade__7CCameraFfs
     /* 1A0AD8 002A0958 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A0ADC 002A095C 00000000 */  nop
   .L002A0960:
@@ -467,7 +467,7 @@ glabel func_002A0500
     /* 1A0D24 002A0BA4 00000000 */   nop
     /* 1A0D28 002A0BA8 C0880A0C */  jal        func_002A2300
     /* 1A0D2C 002A0BAC D0020424 */   addiu     $a0, $zero, 0x2D0
-    /* 1A0D30 002A0BB0 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1A0D30 002A0BB0 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A0D34 002A0BB4 7100023C */  lui        $v0, %hi(D_00709840)
     /* 1A0D38 002A0BB8 40984224 */  addiu      $v0, $v0, %lo(D_00709840)
     /* 1A0D3C 002A0BBC C0180400 */  sll        $v1, $a0, 3
@@ -525,7 +525,7 @@ glabel func_002A0500
     /* 1A0DFC 002A0C7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A0E00 002A0C80 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A0E04 002A0C84 00000000 */   nop
-    /* 1A0E08 002A0C88 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1A0E08 002A0C88 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A0E0C 002A0C8C 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A0E10 002A0C90 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* 1A0E14 002A0C94 D823090C */  jal        GetPad__4CPadFi
@@ -543,7 +543,7 @@ glabel func_002A0500
     /* 1A0E44 002A0CC4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A0E48 002A0CC8 00608244 */  mtc1       $v0, $f12
     /* 1A0E4C 002A0CCC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A0E50 002A0CD0 486A080C */  jal        func_0021A920
+    /* 1A0E50 002A0CD0 486A080C */  jal        Fade__7CCameraFfs
     /* 1A0E54 002A0CD4 01000524 */   addiu     $a1, $zero, 0x1
     /* 1A0E58 002A0CD8 F9010010 */  b          .L002A14C0
     /* 1A0E5C 002A0CDC 00000000 */   nop
@@ -557,7 +557,7 @@ glabel func_002A0500
     /* 1A0E74 002A0CF4 00000000 */   nop
     /* 1A0E78 002A0CF8 B80A828F */  lw         $v0, %gp_rel(D_0066BCA8)($gp)
     /* 1A0E7C 002A0CFC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A0E80 002A0D00 3009848F */  lw         $a0, %gp_rel(D_0066BB20)($gp)
+    /* 1A0E80 002A0D00 3009848F */  lw         $a0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1A0E84 002A0D04 23806200 */  subu       $s0, $v1, $v0
     /* 1A0E88 002A0D08 B90B012E */  sltiu      $at, $s0, 0xBB9
     /* 1A0E8C 002A0D0C 10002014 */  bnez       $at, .L002A0D50
@@ -574,7 +574,7 @@ glabel func_002A0500
     /* 1A0EB8 002A0D38 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A0EBC 002A0D3C 00608244 */  mtc1       $v0, $f12
     /* 1A0EC0 002A0D40 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A0EC4 002A0D44 486A080C */  jal        func_0021A920
+    /* 1A0EC4 002A0D44 486A080C */  jal        Fade__7CCameraFfs
     /* 1A0EC8 002A0D48 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A0ECC 002A0D4C 00000000 */  nop
   .L002A0D50:
@@ -854,7 +854,7 @@ glabel func_002A0500
     /* 1A12B4 002A1134 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A12B8 002A1138 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A12BC 002A113C 00000000 */   nop
-    /* 1A12C0 002A1140 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1A12C0 002A1140 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A12C4 002A1144 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A12C8 002A1148 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* 1A12CC 002A114C D823090C */  jal        GetPad__4CPadFi
@@ -872,7 +872,7 @@ glabel func_002A0500
     /* 1A12FC 002A117C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A1300 002A1180 00608244 */  mtc1       $v0, $f12
     /* 1A1304 002A1184 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A1308 002A1188 486A080C */  jal        func_0021A920
+    /* 1A1308 002A1188 486A080C */  jal        Fade__7CCameraFfs
     /* 1A130C 002A118C 01000524 */   addiu     $a1, $zero, 0x1
     /* 1A1310 002A1190 CB000010 */  b          .L002A14C0
     /* 1A1314 002A1194 00000000 */   nop
@@ -884,7 +884,7 @@ glabel func_002A0500
   .L002A11A8:
     /* 1A1328 002A11A8 B80A838F */  lw         $v1, %gp_rel(D_0066BCA8)($gp)
     /* 1A132C 002A11AC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1A1330 002A11B0 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
+    /* 1A1330 002A11B0 3009858F */  lw         $a1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 1A1334 002A11B4 23808300 */  subu       $s0, $a0, $v1
     /* 1A1338 002A11B8 B90B012E */  sltiu      $at, $s0, 0xBB9
     /* 1A133C 002A11BC 10002014 */  bnez       $at, .L002A1200
@@ -901,7 +901,7 @@ glabel func_002A0500
     /* 1A1368 002A11E8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A136C 002A11EC 00608244 */  mtc1       $v0, $f12
     /* 1A1370 002A11F0 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A1374 002A11F4 486A080C */  jal        func_0021A920
+    /* 1A1374 002A11F4 486A080C */  jal        Fade__7CCameraFfs
     /* 1A1378 002A11F8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A137C 002A11FC 00000000 */  nop
   .L002A1200:
@@ -1074,7 +1074,7 @@ glabel func_002A0500
     /* 1A15EC 002A146C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A15F0 002A1470 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A15F4 002A1474 00000000 */   nop
-    /* 1A15F8 002A1478 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1A15F8 002A1478 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1A15FC 002A147C 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A1600 002A1480 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* 1A1604 002A1484 D823090C */  jal        GetPad__4CPadFi
@@ -1090,7 +1090,7 @@ glabel func_002A0500
     /* 1A162C 002A14AC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A1630 002A14B0 00608244 */  mtc1       $v0, $f12
     /* 1A1634 002A14B4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1A1638 002A14B8 486A080C */  jal        func_0021A920
+    /* 1A1638 002A14B8 486A080C */  jal        Fade__7CCameraFfs
     /* 1A163C 002A14BC 01000524 */   addiu     $a1, $zero, 0x1
   .L002A14C0:
     /* 1A1640 002A14C0 B0BB8393 */  lbu        $v1, %gp_rel(D_00666DA0)($gp)

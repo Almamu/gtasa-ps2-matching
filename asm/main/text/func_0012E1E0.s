@@ -56,7 +56,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2E404 0012E284 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2E408 0012E288 1B00C216 */  bne        $s6, $v0, .L0012E2F8
     /* 2E40C 0012E28C 00000000 */   nop
-    /* 2E410 0012E290 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
+    /* 2E410 0012E290 84098593 */  lbu        $a1, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 2E414 0012E294 E040023C */  lui        $v0, (0x40E00000 >> 16)
     /* 2E418 0012E298 00008244 */  mtc1       $v0, $f0
     /* 2E41C 0012E29C 7100043C */  lui        $a0, %hi(D_0070983C)
@@ -72,7 +72,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2E444 0012E2C4 0000828C */  lw         $v0, 0x0($a0)
     /* 2E448 0012E2C8 05004224 */  addiu      $v0, $v0, 0x5
     /* 2E44C 0012E2CC 000082AC */  sw         $v0, 0x0($a0)
-    /* 2E450 0012E2D0 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 2E450 0012E2D0 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 2E454 0012E2D4 C0100400 */  sll        $v0, $a0, 3
     /* 2E458 0012E2D8 23104400 */  subu       $v0, $v0, $a0
     /* 2E45C 0012E2DC 00110200 */  sll        $v0, $v0, 4

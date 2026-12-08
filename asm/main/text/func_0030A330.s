@@ -56,7 +56,7 @@ glabel func_0030A330
     /* 20A548 0030A3C8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 20A54C 0030A3CC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 20A550 0030A3D0 DCFE070C */  jal        func_001FFB70
-    /* 20A554 0030A3D4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 20A554 0030A3D4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 20A558 0030A3D8 2DA84000 */  daddu      $s5, $v0, $zero
     /* 20A55C 0030A3DC AC010224 */  addiu      $v0, $zero, 0x1AC
     /* 20A560 0030A3E0 0B002212 */  beq        $s1, $v0, .L0030A410

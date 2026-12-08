@@ -14,7 +14,7 @@ glabel func_00247360
     /* 1474E4 00247364 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1474E8 00247368 C8C00A0C */  jal        func_002B0320
     /* 1474EC 0024736C 00000000 */   nop
-    /* 1474F0 00247370 182D060C */  jal        func_0018B460
+    /* 1474F0 00247370 182D060C */  jal        Display__9CMessagesFUc
     /* 1474F4 00247374 2D200000 */   daddu     $a0, $zero, $zero
     /* 1474F8 00247378 C4A10A0C */  jal        func_002A8710
     /* 1474FC 0024737C 00000000 */   nop

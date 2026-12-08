@@ -69,9 +69,9 @@ glabel func_004DFB70
     /* 3DFDC8 004DFC48 00000000 */   nop
   .L004DFC4C:
     /* 3DFDCC 004DFC4C B404048E */  lw         $a0, 0x4B4($s0)
-    /* 3DFDD0 004DFC50 6500013C */  lui        $at, %hi(D_00651488)
+    /* 3DFDD0 004DFC50 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
     /* 3DFDD4 004DFC54 3D002292 */  lbu        $v0, 0x3D($s1)
-    /* 3DFDD8 004DFC58 8814238C */  lw         $v1, %lo(D_00651488)($at)
+    /* 3DFDD8 004DFC58 8814238C */  lw         $v1, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 3DFDDC 004DFC5C 7402848C */  lw         $a0, 0x274($a0)
     /* 3DFDE0 004DFC60 7C170200 */  dsll32     $v0, $v0, 29
     /* 3DFDE4 004DFC64 FE170200 */  dsrl32     $v0, $v0, 31

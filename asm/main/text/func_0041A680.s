@@ -64,7 +64,7 @@ glabel func_0041A680
     /* 31A8BC 0041A73C 2D400000 */  daddu      $t0, $zero, $zero
     /* 31A8C0 0041A740 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 31A8C4 0041A744 2D480000 */   daddu     $t1, $zero, $zero
-    /* 31A8C8 0041A748 4037120C */  jal        func_0048DD00
+    /* 31A8C8 0041A748 4037120C */  jal        Blood__13CLocalisationFv
     /* 31A8CC 0041A74C 00000000 */   nop
     /* 31A8D0 0041A750 15004010 */  beqz       $v0, .L0041A7A8
     /* 31A8D4 0041A754 00000000 */   nop

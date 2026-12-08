@@ -29,7 +29,7 @@ glabel func_002E91D0
     /* 1E9390 002E9210 FC00A5AF */  sw         $a1, 0xFC($sp)
     /* 1E9394 002E9214 9200A0A4 */  sh         $zero, 0x92($a1)
     /* 1E9398 002E9218 D200A0A4 */  sh         $zero, 0xD2($a1)
-    /* 1E939C 002E921C 2C08838F */  lw         $v1, %gp_rel(D_0066BA1C)($gp)
+    /* 1E939C 002E921C 2C08838F */  lw         $v1, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1E93A0 002E9220 E000A3AF */  sw         $v1, 0xE0($sp)
     /* 1E93A4 002E9224 E000A38F */  lw         $v1, 0xE0($sp)
     /* 1E93A8 002E9228 0800638C */  lw         $v1, 0x8($v1)
@@ -158,7 +158,7 @@ glabel func_002E91D0
     /* 1E9568 002E93E8 09004014 */  bnez       $v0, .L002E9410
     /* 1E956C 002E93EC 00000000 */   nop
     /* 1E9570 002E93F0 A000A48F */  lw         $a0, 0xA0($sp)
-    /* 1E9574 002E93F4 30A20B0C */  jal        func_002E88C0
+    /* 1E9574 002E93F4 30A20B0C */  jal        StoreCar__10CStoredCarFP8CVehicle
     /* 1E9578 002E93F8 2D286002 */   daddu     $a1, $s3, $zero
     /* 1E957C 002E93FC A000A28F */  lw         $v0, 0xA0($sp)
     /* 1E9580 002E9400 0100F726 */  addiu      $s7, $s7, 0x1
@@ -166,7 +166,7 @@ glabel func_002E91D0
     /* 1E9588 002E9408 A000A2AF */  sw         $v0, 0xA0($sp)
     /* 1E958C 002E940C 00000000 */  nop
   .L002E9410:
-    /* 1E9590 002E9410 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1E9590 002E9410 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1E9594 002E9414 7100023C */  lui        $v0, %hi(D_007096D0)
     /* 1E9598 002E9418 2D286002 */  daddu      $a1, $s3, $zero
     /* 1E959C 002E941C D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)

@@ -53,7 +53,7 @@ glabel func_00268AB0
     /* 168CCC 00268B4C 21104300 */  addu       $v0, $v0, $v1
     /* 168CD0 00268B50 0000458C */  lw         $a1, 0x0($v0)
     /* 168CD4 00268B54 DCFE070C */  jal        func_001FFB70
-    /* 168CD8 00268B58 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 168CD8 00268B58 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 168CDC 00268B5C 36000010 */  b          .L00268C38
     /* 168CE0 00268B60 2D984000 */   daddu     $s3, $v0, $zero
   jlabel .L00268B64

@@ -16,9 +16,9 @@ glabel func_003DE900
     /* 2DEA8C 003DE90C 2D800000 */  daddu      $s0, $zero, $zero
     /* 2DEA90 003DE910 40181000 */  sll        $v1, $s0, 1
   .L003DE914:
-    /* 2DEA94 003DE914 8400023C */  lui        $v0, %hi(D_0083E710)
+    /* 2DEA94 003DE914 8400023C */  lui        $v0, %hi(ms_informFriendsEvents__24CInformFriendsEventQueue)
     /* 2DEA98 003DE918 21187000 */  addu       $v1, $v1, $s0
-    /* 2DEA9C 003DE91C 10E74224 */  addiu      $v0, $v0, %lo(D_0083E710)
+    /* 2DEA9C 003DE91C 10E74224 */  addiu      $v0, $v0, %lo(ms_informFriendsEvents__24CInformFriendsEventQueue)
     /* 2DEAA0 003DE920 80180300 */  sll        $v1, $v1, 2
     /* 2DEAA4 003DE924 9C790F0C */  jal        Flush__19CInformFriendsEventFv
     /* 2DEAA8 003DE928 21204300 */   addu      $a0, $v0, $v1

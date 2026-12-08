@@ -33,7 +33,7 @@ class CWeaponModelInfo;
 #define NUM_MODEL_INFOS 15080
 
 // the model info stores' sizes (ModelInfo.cpp). Real names unknown: Android has the literals
-#define NUM_ATOMIC_MODEL_INFOS 14000  // real name unknown
+#define NUM_ATOMIC_MODEL_INFOS 13980  // real name unknown. PS2: ms_atomicModelStore (0x728280) is 0x6D390 bytes up to the next store
 #define NUM_DAMAGE_ATOMIC_MODEL_INFOS 70  // real name unknown
 #define NUM_LOD_ATOMIC_MODEL_INFOS 1  // real name unknown
 #define NUM_TIME_MODEL_INFOS 169  // real name unknown

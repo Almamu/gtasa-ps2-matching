@@ -39,7 +39,7 @@ glabel func_004C0940
     /* 3C0B20 004C09A0 6200043C */  lui        $a0, %hi(D_006261E0)
     /* 3C0B24 004C09A4 2D280000 */  daddu      $a1, $zero, $zero
     /* 3C0B28 004C09A8 E0618424 */  addiu      $a0, $a0, %lo(D_006261E0)
-    /* 3C0B2C 004C09AC 04FF0A0C */  jal        func_002BFC10
+    /* 3C0B2C 004C09AC 04FF0A0C */  jal        AddImageToList__10CStreamingFPCcb
     /* 3C0B30 004C09B0 441480AF */   sw        $zero, %gp_rel(ms_numRuleTags__8CClothes)($gp)
     /* 3C0B34 004C09B4 7402130C */  jal        LoadClothesFile__8CClothesFv
     /* 3C0B38 004C09B8 481482AF */   sw        $v0, %gp_rel(D_0066C638)($gp)

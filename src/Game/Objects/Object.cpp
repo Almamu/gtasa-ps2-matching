@@ -549,9 +549,10 @@ void CObject::ProcessControlLogic()
 
         if (RopeIndex >= 0)
         {
+            // the PS2 multiplies the node count by the segment length (msub's operands, 0x1B2500)
             RopeZOffset =
                 CRopes::aRopes[RopeIndex].m_fWinchHeight * CRopes::aRopes[RopeIndex].m_RopeLength -
-                CRopes::aRopes[RopeIndex].m_SegmentLength * (Int32)(CRopes::aRopes[RopeIndex].m_fWinchHeight * 32.0f) +
+                (Int32)(CRopes::aRopes[RopeIndex].m_fWinchHeight * 32.0f) * CRopes::aRopes[RopeIndex].m_SegmentLength +
                 RopeZOffset;
             FixedAtNode = CRopes::aRopes[RopeIndex].m_fWinchHeight * 32.0f;
         }

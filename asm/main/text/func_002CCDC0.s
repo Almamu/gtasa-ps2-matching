@@ -38,11 +38,11 @@ glabel func_002CCDC0
     /* 1CCFA4 002CCE24 00006684 */  lh         $a2, 0x0($v1)
     /* 1CCFA8 002CCE28 2D00C514 */  bne        $a2, $a1, .L002CCEE0
     /* 1CCFAC 002CCE2C 22010726 */   addiu     $a3, $s0, 0x122
-    /* 1CCFB0 002CCE30 7C00063C */  lui        $a2, %hi(D_007C3D70)
+    /* 1CCFB0 002CCE30 7C00063C */  lui        $a2, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CCFB4 002CCE34 40280700 */  sll        $a1, $a3, 1
-    /* 1CCFB8 002CCE38 F00C888F */  lw         $t0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CCFB8 002CCE38 F00C888F */  lw         $t0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CCFBC 002CCE3C 2138A700 */  addu       $a3, $a1, $a3
-    /* 1CCFC0 002CCE40 703DC624 */  addiu      $a2, $a2, %lo(D_007C3D70)
+    /* 1CCFC0 002CCE40 703DC624 */  addiu      $a2, $a2, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CCFC4 002CCE44 AA2A053C */  lui        $a1, (0x2AAAAAAB >> 16)
     /* 1CCFC8 002CCE48 80380700 */  sll        $a3, $a3, 2
     /* 1CCFCC 002CCE4C ABAAAA34 */  ori        $t2, $a1, (0x2AAAAAAB & 0xFFFF)
@@ -68,7 +68,7 @@ glabel func_002CCDC0
     /* 1CD01C 002CCE9C 000085A4 */  sh         $a1, 0x0($a0)
     /* 1CD020 002CCEA0 000068A5 */  sh         $t0, 0x0($t3)
     /* 1CD024 002CCEA4 00006484 */  lh         $a0, 0x0($v1)
-    /* 1CD028 002CCEA8 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD028 002CCEA8 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD02C 002CCEAC 40180400 */  sll        $v1, $a0, 1
     /* 1CD030 002CCEB0 21186400 */  addu       $v1, $v1, $a0
     /* 1CD034 002CCEB4 80180300 */  sll        $v1, $v1, 2
@@ -111,14 +111,14 @@ glabel func_002CCDC0
     /* 1CD0C0 002CCF40 01000324 */  addiu      $v1, $zero, 0x1
     /* 1CD0C4 002CCF44 2800A314 */  bne        $a1, $v1, .L002CCFE8
     /* 1CD0C8 002CCF48 00000000 */   nop
-    /* 1CD0CC 002CCF4C 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1CD0CC 002CCF4C 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CD0D0 002CCF50 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1CD0D4 002CCF54 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1CD0D4 002CCF54 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CD0D8 002CCF58 21508700 */  addu       $t2, $a0, $a3
     /* 1CD0DC 002CCF5C 00004485 */  lh         $a0, 0x0($t2)
     /* 1CD0E0 002CCF60 27008314 */  bne        $a0, $v1, .L002CD000
     /* 1CD0E4 002CCF64 00000000 */   nop
-    /* 1CD0E8 002CCF68 F00C848F */  lw         $a0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD0E8 002CCF68 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD0EC 002CCF6C AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CD0F0 002CCF70 ABAA6934 */  ori        $t1, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CD0F4 002CCF74 080D8B8F */  lw         $t3, %gp_rel(D_0066BEF8)($gp)
@@ -142,7 +142,7 @@ glabel func_002CCDC0
     /* 1CD13C 002CCFBC 000064A4 */  sh         $a0, 0x0($v1)
     /* 1CD140 002CCFC0 000066A5 */  sh         $a2, 0x0($t3)
     /* 1CD144 002CCFC4 00004485 */  lh         $a0, 0x0($t2)
-    /* 1CD148 002CCFC8 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD148 002CCFC8 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD14C 002CCFCC 40180400 */  sll        $v1, $a0, 1
     /* 1CD150 002CCFD0 21186400 */  addu       $v1, $v1, $a0
     /* 1CD154 002CCFD4 80180300 */  sll        $v1, $v1, 2
@@ -185,14 +185,14 @@ glabel func_002CCDC0
     /* 1CD1E0 002CD060 01000324 */  addiu      $v1, $zero, 0x1
     /* 1CD1E4 002CD064 2800A314 */  bne        $a1, $v1, .L002CD108
     /* 1CD1E8 002CD068 00000000 */   nop
-    /* 1CD1EC 002CD06C 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1CD1EC 002CD06C 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CD1F0 002CD070 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1CD1F4 002CD074 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1CD1F4 002CD074 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CD1F8 002CD078 21508700 */  addu       $t2, $a0, $a3
     /* 1CD1FC 002CD07C 00004485 */  lh         $a0, 0x0($t2)
     /* 1CD200 002CD080 27008314 */  bne        $a0, $v1, .L002CD120
     /* 1CD204 002CD084 00000000 */   nop
-    /* 1CD208 002CD088 F00C848F */  lw         $a0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD208 002CD088 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD20C 002CD08C AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CD210 002CD090 ABAA6934 */  ori        $t1, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CD214 002CD094 080D8B8F */  lw         $t3, %gp_rel(D_0066BEF8)($gp)
@@ -216,7 +216,7 @@ glabel func_002CCDC0
     /* 1CD25C 002CD0DC 000064A4 */  sh         $a0, 0x0($v1)
     /* 1CD260 002CD0E0 000066A5 */  sh         $a2, 0x0($t3)
     /* 1CD264 002CD0E4 00004485 */  lh         $a0, 0x0($t2)
-    /* 1CD268 002CD0E8 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD268 002CD0E8 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD26C 002CD0EC 40180400 */  sll        $v1, $a0, 1
     /* 1CD270 002CD0F0 21186400 */  addu       $v1, $v1, $a0
     /* 1CD274 002CD0F4 80180300 */  sll        $v1, $v1, 2
@@ -259,14 +259,14 @@ glabel func_002CCDC0
     /* 1CD300 002CD180 01000324 */  addiu      $v1, $zero, 0x1
     /* 1CD304 002CD184 2800A314 */  bne        $a1, $v1, .L002CD228
     /* 1CD308 002CD188 00000000 */   nop
-    /* 1CD30C 002CD18C 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1CD30C 002CD18C 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CD310 002CD190 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1CD314 002CD194 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1CD314 002CD194 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CD318 002CD198 21508700 */  addu       $t2, $a0, $a3
     /* 1CD31C 002CD19C 00004485 */  lh         $a0, 0x0($t2)
     /* 1CD320 002CD1A0 27008314 */  bne        $a0, $v1, .L002CD240
     /* 1CD324 002CD1A4 00000000 */   nop
-    /* 1CD328 002CD1A8 F00C848F */  lw         $a0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD328 002CD1A8 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD32C 002CD1AC AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CD330 002CD1B0 ABAA6934 */  ori        $t1, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CD334 002CD1B4 080D8B8F */  lw         $t3, %gp_rel(D_0066BEF8)($gp)
@@ -290,7 +290,7 @@ glabel func_002CCDC0
     /* 1CD37C 002CD1FC 000064A4 */  sh         $a0, 0x0($v1)
     /* 1CD380 002CD200 000066A5 */  sh         $a2, 0x0($t3)
     /* 1CD384 002CD204 00004485 */  lh         $a0, 0x0($t2)
-    /* 1CD388 002CD208 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD388 002CD208 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD38C 002CD20C 40180400 */  sll        $v1, $a0, 1
     /* 1CD390 002CD210 21186400 */  addu       $v1, $v1, $a0
     /* 1CD394 002CD214 80180300 */  sll        $v1, $v1, 2
@@ -333,14 +333,14 @@ glabel func_002CCDC0
     /* 1CD420 002CD2A0 01000324 */  addiu      $v1, $zero, 0x1
     /* 1CD424 002CD2A4 2800A314 */  bne        $a1, $v1, .L002CD348
     /* 1CD428 002CD2A8 00000000 */   nop
-    /* 1CD42C 002CD2AC 7C00043C */  lui        $a0, %hi(D_007C3D70)
+    /* 1CD42C 002CD2AC 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1CD430 002CD2B0 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 1CD434 002CD2B4 703D8424 */  addiu      $a0, $a0, %lo(D_007C3D70)
+    /* 1CD434 002CD2B4 703D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CD438 002CD2B8 21508700 */  addu       $t2, $a0, $a3
     /* 1CD43C 002CD2BC 00004485 */  lh         $a0, 0x0($t2)
     /* 1CD440 002CD2C0 27008314 */  bne        $a0, $v1, .L002CD360
     /* 1CD444 002CD2C4 00000000 */   nop
-    /* 1CD448 002CD2C8 F00C848F */  lw         $a0, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD448 002CD2C8 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD44C 002CD2CC AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 1CD450 002CD2D0 ABAA6934 */  ori        $t1, $v1, (0x2AAAAAAB & 0xFFFF)
     /* 1CD454 002CD2D4 080D8B8F */  lw         $t3, %gp_rel(D_0066BEF8)($gp)
@@ -364,7 +364,7 @@ glabel func_002CCDC0
     /* 1CD49C 002CD31C 000064A4 */  sh         $a0, 0x0($v1)
     /* 1CD4A0 002CD320 000066A5 */  sh         $a2, 0x0($t3)
     /* 1CD4A4 002CD324 00004485 */  lh         $a0, 0x0($t2)
-    /* 1CD4A8 002CD328 F00C858F */  lw         $a1, %gp_rel(D_0066BEE0)($gp)
+    /* 1CD4A8 002CD328 F00C858F */  lw         $a1, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1CD4AC 002CD32C 40180400 */  sll        $v1, $a0, 1
     /* 1CD4B0 002CD330 21186400 */  addu       $v1, $v1, $a0
     /* 1CD4B4 002CD334 80180300 */  sll        $v1, $v1, 2
@@ -390,8 +390,8 @@ glabel func_002CCDC0
     /* 1CD4FC 002CD37C 10000524 */  addiu      $a1, $zero, 0x10
     /* 1CD500 002CD380 21184300 */  addu       $v1, $v0, $v1
     /* 1CD504 002CD384 0000638C */  lw         $v1, 0x0($v1)
-    /* 1CD508 002CD388 7C00023C */  lui        $v0, %hi(D_007C3D70)
-    /* 1CD50C 002CD38C 703D4224 */  addiu      $v0, $v0, %lo(D_007C3D70)
+    /* 1CD508 002CD388 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)
+    /* 1CD50C 002CD38C 703D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming)
     /* 1CD510 002CD390 0A007084 */  lh         $s0, 0xA($v1)
     /* 1CD514 002CD394 E83A0426 */  addiu      $a0, $s0, 0x3AE8
     /* 1CD518 002CD398 40180400 */  sll        $v1, $a0, 1
@@ -415,7 +415,7 @@ glabel func_002CCDC0
     /* 1CD560 002CD3E0 0F004014 */  bnez       $v0, .L002CD420
     /* 1CD564 002CD3E4 00000000 */   nop
     /* 1CD568 002CD3E8 080D858F */  lw         $a1, %gp_rel(D_0066BEF8)($gp)
-    /* 1CD56C 002CD3EC 94FE0A0C */  jal        func_002BFA50
+    /* 1CD56C 002CD3EC 94FE0A0C */  jal        AddToList__14CStreamingInfoFP14CStreamingInfo
     /* 1CD570 002CD3F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 1CD574 002CD3F4 0A000010 */  b          .L002CD420
     /* 1CD578 002CD3F8 00000000 */   nop

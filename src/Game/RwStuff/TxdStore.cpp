@@ -331,7 +331,8 @@ RwTexture *CTxdStore::TxdStoreFindCB(const char *pTexname)
         if (pTexture)
             return pTexture;
 
-        pCurrent = GetTxdParent(pCurrent);
+        // the PS2 reads the parent here itself (0x3017D0), where PC calls GetTxdParent
+        pCurrent = *(RwTexDictionary **)((RwUInt8 *)pCurrent + ms_txdPluginOffset);
     }
 
     return NULL;

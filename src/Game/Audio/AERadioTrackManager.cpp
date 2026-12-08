@@ -564,7 +564,7 @@ void CAERadioTrackManager::StartRadio(tVehicleAudioSettings *pSettings)
         return;
 
     if (pSettings->RadioType == AE_RADIO_ES)
-        StartRadio(RS_POLICE_BAND, pSettings->BassSetting, pSettings->BassFactor, false);
+        StartRadio(RS_POLICE_BAND, pSettings->BassSetting, 1.0f /* the PS2's settings have no BassFactor */, false);
     else if (pSettings->RadioType == AE_RADIO)
     {
         // Auto-retune: back in a vehicle within a minute of leaving the last one (and within 5 game hours), the radio
@@ -589,12 +589,12 @@ void CAERadioTrackManager::StartRadio(tVehicleAudioSettings *pSettings)
                 if (GameClockHoursPassed <= 5)
                 {
                     AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_START, 0.0f, 1.0f);
-                    StartRadio(m_nLastVehicleStationID, pSettings->BassSetting, pSettings->BassFactor, false);
+                    StartRadio(m_nLastVehicleStationID, pSettings->BassSetting, 1.0f /* the PS2's settings have no BassFactor */, false);
                     return;
                 }
             }
         }
-        StartRadio(pSettings->RadioStation, pSettings->BassSetting, pSettings->BassFactor, false);
+        StartRadio(pSettings->RadioStation, pSettings->BassSetting, 1.0f /* the PS2's settings have no BassFactor */, false);
     }
 }
 

@@ -98,7 +98,7 @@ glabel func_002FCF00
     /* 1FD1CC 002FD04C 030D0046 */  div.s      $f20, $f1, $f0
     /* 1FD1D0 002FD050 00000000 */  nop
     /* 1FD1D4 002FD054 00000000 */  nop
-    /* 1FD1D8 002FD058 C03A0A0C */  jal        func_0028EB00
+    /* 1FD1D8 002FD058 C03A0A0C */  jal        GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
     /* 1FD1DC 002FD05C 00000000 */   nop
     /* 1FD1E0 002FD060 8C03828E */  lw         $v0, 0x38C($s4)
     /* 1FD1E4 002FD064 00008044 */  mtc1       $zero, $f0

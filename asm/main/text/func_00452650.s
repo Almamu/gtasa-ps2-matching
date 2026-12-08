@@ -91,7 +91,7 @@ glabel CreateSubTask__28CTaskComplexFollowPointRouteFiP4CPed
     /* 3528F4 00452774 2D804000 */  daddu      $s0, $v0, $zero
     /* 3528F8 00452778 11000012 */  beqz       $s0, .L004527C0
     /* 3528FC 0045277C 00000000 */   nop
-    /* 352900 00452780 0485130C */  jal        func_004E1410
+    /* 352900 00452780 0485130C */  jal        BaseRatio__24CTaskSimpleGoToPointFineF10eMoveState
     /* 352904 00452784 1400448E */   lw        $a0, 0x14($s2)
     /* 352908 00452788 2400458E */  lw         $a1, 0x24($s2)
     /* 35290C 0045278C 003F023C */  lui        $v0, (0x3F000000 >> 16)

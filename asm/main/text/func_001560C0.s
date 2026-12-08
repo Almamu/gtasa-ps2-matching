@@ -267,7 +267,7 @@ glabel func_001560C0
     /* 56600 00156480 2D280000 */   daddu     $a1, $zero, $zero
     /* 56604 00156484 1C004016 */  bnez       $s2, .L001564F8
     /* 56608 00156488 2D200002 */   daddu     $a0, $s0, $zero
-    /* 5660C 0015648C 8C470B0C */  jal        func_002D1E30
+    /* 5660C 0015648C 8C470B0C */  jal        RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
     /* 56610 00156490 2D280000 */   daddu     $a1, $zero, $zero
     /* 56614 00156494 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 56618 00156498 7C00043C */  lui        $a0, %hi(gFireManager)

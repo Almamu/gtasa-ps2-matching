@@ -10,7 +10,7 @@
 nonmatching func_004F3060, 0xB0
 
 glabel func_004F3060
-    /* 3F31E0 004F3060 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
+    /* 3F31E0 004F3060 84098693 */  lbu        $a2, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 3F31E4 004F3064 7100033C */  lui        $v1, %hi(D_007096D0)
     /* 3F31E8 004F3068 8600073C */  lui        $a3, %hi(D_0085BAF0)
     /* 3F31EC 004F306C D0966324 */  addiu      $v1, $v1, %lo(D_007096D0)

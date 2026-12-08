@@ -28,7 +28,7 @@ glabel func_002ADA50
     /* 1ADC08 002ADA88 880E8393 */  lbu        $v1, %gp_rel(D_0066C078)($gp)
     /* 1ADC0C 002ADA8C 27016014 */  bnez       $v1, .L002ADF2C
     /* 1ADC10 002ADA90 00000000 */   nop
-    /* 1ADC14 002ADA94 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1ADC14 002ADA94 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ADC18 002ADA98 288B8CC7 */  lwc1       $f12, %gp_rel(D_00663D18)($gp)
     /* 1ADC1C 002ADA9C 68A40A0C */  jal        func_002A91A0
     /* 1ADC20 002ADAA0 0C000524 */   addiu     $a1, $zero, 0xC
@@ -36,7 +36,7 @@ glabel func_002ADA50
     /* 1ADC28 002ADAA8 0C000524 */  addiu      $a1, $zero, 0xC
     /* 1ADC2C 002ADAAC 68A40A0C */  jal        func_002A91A0
     /* 1ADC30 002ADAB0 06030046 */   mov.s     $f12, $f0
-    /* 1ADC34 002ADAB4 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1ADC34 002ADAB4 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ADC38 002ADAB8 2C8B8CC7 */  lwc1       $f12, %gp_rel(D_00663D1C)($gp)
     /* 1ADC3C 002ADABC 46050046 */  mov.s      $f21, $f0
     /* 1ADC40 002ADAC0 68A40A0C */  jal        func_002A91A0
@@ -182,7 +182,7 @@ glabel func_002ADA50
     /* 1ADE50 002ADCD0 12000010 */  b          .L002ADD1C
     /* 1ADE54 002ADCD4 2D800000 */   daddu     $s0, $zero, $zero
   .L002ADCD8:
-    /* 1ADE58 002ADCD8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1ADE58 002ADCD8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ADE5C 002ADCDC 288B8CC7 */  lwc1       $f12, %gp_rel(D_00663D18)($gp)
     /* 1ADE60 002ADCE0 68A40A0C */  jal        func_002A91A0
     /* 1ADE64 002ADCE4 0C000524 */   addiu     $a1, $zero, 0xC
@@ -288,7 +288,7 @@ glabel func_002ADA50
     /* 1ADFD0 002ADE50 26000010 */  b          .L002ADEEC
     /* 1ADFD4 002ADE54 08002392 */   lbu       $v1, 0x8($s1)
   .L002ADE58:
-    /* 1ADFD8 002ADE58 1629150C */  jal        func_0054A458
+    /* 1ADFD8 002ADE58 1629150C */  jal        atoi
     /* 1ADFDC 002ADE5C 14002426 */   addiu     $a0, $s1, 0x14
     /* 1ADFE0 002ADE60 40002692 */  lbu        $a2, 0x40($s1)
     /* 1ADFE4 002ADE64 8900053C */  lui        $a1, %hi(D_0088B980)

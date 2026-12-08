@@ -226,7 +226,7 @@ glabel func_0088EEF0
     /* 1888 0088F208 0D004010 */  beqz       $v0, .L0088F240
     /* 188C 0088F20C A00980A3 */   sb        $zero, 0x9A0($gp) /* Failed to symbolize address 0x0066BB90 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1890 0088F210 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1894 0088F214 C86B080C */  jal        func_0021AF20
+    /* 1894 0088F214 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 1898 0088F218 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 189C 0088F21C 02000324 */  addiu      $v1, $zero, 0x2
     /* 18A0 0088F220 05004314 */  bne        $v0, $v1, .L0088F238
@@ -248,9 +248,9 @@ glabel func_0088EEF0
     /* 18D8 0088F258 001B8293 */  lbu        $v0, 0x1B00($gp) /* Failed to symbolize address 0x0066CCF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 18DC 0088F25C 4A004010 */  beqz       $v0, .L0088F388
     /* 18E0 0088F260 00000000 */   nop
-    /* 18E4 0088F264 3C210B0C */  jal        func_002C84F0
+    /* 18E4 0088F264 3C210B0C */  jal        LoadInitialPeds__10CStreamingFv
     /* 18E8 0088F268 00000000 */   nop
-    /* 18EC 0088F26C 48210B0C */  jal        func_002C8520
+    /* 18EC 0088F26C 48210B0C */  jal        LoadInitialWeapons__10CStreamingFv
     /* 18F0 0088F270 00000000 */   nop
     /* 18F4 0088F274 18350B0C */  jal        EmptyStreamingFunction0__Fv
     /* 18F8 0088F278 00000000 */   nop
@@ -272,8 +272,8 @@ glabel func_0088EEF0
     /* 1934 0088F2B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1938 0088F2B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 193C 0088F2BC 0C00528C */  lw         $s2, 0xC($v0)
-    /* 1940 0088F2C0 7C00033C */  lui        $v1, %hi(D_007C3D70)
-    /* 1944 0088F2C4 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1940 0088F2C0 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
+    /* 1944 0088F2C4 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1948 0088F2C8 08000524 */  addiu      $a1, $zero, 0x8
     /* 194C 0088F2CC 40301200 */  sll        $a2, $s2, 1
     /* 1950 0088F2D0 F8FF0224 */  addiu      $v0, $zero, -0x8

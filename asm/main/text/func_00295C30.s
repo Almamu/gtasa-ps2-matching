@@ -43,7 +43,7 @@ glabel func_00295C30
     /* 195E20 00295CA0 1F00A310 */  beq        $a1, $v1, .L00295D20
     /* 195E24 00295CA4 00000000 */   nop
     /* 195E28 00295CA8 DCFE070C */  jal        func_001FFB70
-    /* 195E2C 00295CAC 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
+    /* 195E2C 00295CAC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 195E30 00295CB0 19004010 */  beqz       $v0, .L00295D18
     /* 195E34 00295CB4 00000000 */   nop
     /* 195E38 00295CB8 36004390 */  lbu        $v1, 0x36($v0)

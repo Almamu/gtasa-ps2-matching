@@ -49,7 +49,7 @@ glabel func_0028B580
     /* 18B78C 0028B60C 7A00013C */  lui        $at, %hi(D_007A2590)
     /* 18B790 0028B610 902520AC */  sw         $zero, %lo(D_007A2590)($at)
     /* 18B794 0028B614 7A00013C */  lui        $at, %hi(ms_2dEffectStore)
-    /* 18B798 0028B618 AC2E0A0C */  jal        func_0028BAB0
+    /* 18B798 0028B618 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B79C 0028B61C 706F20AC */   sw        $zero, %lo(ms_2dEffectStore)($at)
     /* 18B7A0 0028B620 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B7A4 0028B624 6800053C */  lui        $a1, %hi(D_00686130)
@@ -62,7 +62,7 @@ glabel func_0028B580
     /* 18B7C0 0028B640 48B68527 */   addiu     $a1, $gp, %gp_rel(D_00666838)
     /* 18B7C4 0028B644 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B7C8 0028B648 77010424 */  addiu      $a0, $zero, 0x177
-    /* 18B7CC 0028B64C AC2E0A0C */  jal        func_0028BAB0
+    /* 18B7CC 0028B64C AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B7D0 0028B650 180002AE */   sw        $v0, 0x18($s0)
     /* 18B7D4 0028B654 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B7D8 0028B658 6800053C */  lui        $a1, %hi(D_00686160)
@@ -75,7 +75,7 @@ glabel func_0028B580
     /* 18B7F4 0028B674 50B68527 */   addiu     $a1, $gp, %gp_rel(D_00666840)
     /* 18B7F8 0028B678 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B7FC 0028B67C 78010424 */  addiu      $a0, $zero, 0x178
-    /* 18B800 0028B680 AC2E0A0C */  jal        func_0028BAB0
+    /* 18B800 0028B680 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B804 0028B684 180002AE */   sw        $v0, 0x18($s0)
     /* 18B808 0028B688 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B80C 0028B68C 6800053C */  lui        $a1, %hi(D_00686190)
@@ -88,7 +88,7 @@ glabel func_0028B580
     /* 18B828 0028B6A8 58B68527 */   addiu     $a1, $gp, %gp_rel(D_00666848)
     /* 18B82C 0028B6AC A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B830 0028B6B0 79010424 */  addiu      $a0, $zero, 0x179
-    /* 18B834 0028B6B4 AC2E0A0C */  jal        func_0028BAB0
+    /* 18B834 0028B6B4 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B838 0028B6B8 180002AE */   sw        $v0, 0x18($s0)
     /* 18B83C 0028B6BC 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B840 0028B6C0 6800053C */  lui        $a1, %hi(D_006861C0)
@@ -101,7 +101,7 @@ glabel func_0028B580
     /* 18B85C 0028B6DC 60B68527 */   addiu     $a1, $gp, %gp_rel(D_00666850)
     /* 18B860 0028B6E0 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B864 0028B6E4 7A010424 */  addiu      $a0, $zero, 0x17A
-    /* 18B868 0028B6E8 AC2E0A0C */  jal        func_0028BAB0
+    /* 18B868 0028B6E8 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B86C 0028B6EC 180002AE */   sw        $v0, 0x18($s0)
     /* 18B870 0028B6F0 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B874 0028B6F4 6800053C */  lui        $a1, %hi(D_006861F0)
@@ -114,7 +114,7 @@ glabel func_0028B580
     /* 18B890 0028B710 68B68527 */   addiu     $a1, $gp, %gp_rel(D_00666858)
     /* 18B894 0028B714 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B898 0028B718 7B010424 */  addiu      $a0, $zero, 0x17B
-    /* 18B89C 0028B71C AC2E0A0C */  jal        func_0028BAB0
+    /* 18B89C 0028B71C AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B8A0 0028B720 180002AE */   sw        $v0, 0x18($s0)
     /* 18B8A4 0028B724 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B8A8 0028B728 6800053C */  lui        $a1, %hi(D_00686220)
@@ -127,7 +127,7 @@ glabel func_0028B580
     /* 18B8C4 0028B744 70B68527 */   addiu     $a1, $gp, %gp_rel(D_00666860)
     /* 18B8C8 0028B748 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B8CC 0028B74C 7C010424 */  addiu      $a0, $zero, 0x17C
-    /* 18B8D0 0028B750 AC2E0A0C */  jal        func_0028BAB0
+    /* 18B8D0 0028B750 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B8D4 0028B754 180002AE */   sw        $v0, 0x18($s0)
     /* 18B8D8 0028B758 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B8DC 0028B75C 6800053C */  lui        $a1, %hi(D_00686250)
@@ -140,7 +140,7 @@ glabel func_0028B580
     /* 18B8F8 0028B778 78B68527 */   addiu     $a1, $gp, %gp_rel(D_00666868)
     /* 18B8FC 0028B77C A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B900 0028B780 7D010424 */  addiu      $a0, $zero, 0x17D
-    /* 18B904 0028B784 AC2E0A0C */  jal        func_0028BAB0
+    /* 18B904 0028B784 AC2E0A0C */  jal        AddAtomicModel__10CModelInfoFi
     /* 18B908 0028B788 180002AE */   sw        $v0, 0x18($s0)
     /* 18B90C 0028B78C 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B910 0028B790 6800053C */  lui        $a1, %hi(D_00686280)

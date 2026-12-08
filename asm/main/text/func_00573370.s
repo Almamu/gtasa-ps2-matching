@@ -51,7 +51,7 @@ glabel func_00573370
     /* 473580 00573400 48022DC6 */  lwc1       $f13, 0x248($s1)
     /* 473584 00573404 2D202002 */  daddu      $a0, $s1, $zero
     /* 473588 00573408 46050046 */  mov.s      $f21, $f0
-    /* 47358C 0057340C 90CE150C */  jal        func_00573A40
+    /* 47358C 0057340C 90CE150C */  jal        GetFrequencyForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473590 00573410 06A30046 */   mov.s     $f12, $f20
     /* 473594 00573414 06030046 */  mov.s      $f12, $f0
     /* 473598 00573418 2D202002 */  daddu      $a0, $s1, $zero
@@ -112,7 +112,7 @@ glabel func_00573370
     /* 473664 005734E4 4C022DC6 */  lwc1       $f13, 0x24C($s1)
     /* 473668 005734E8 2D202002 */  daddu      $a0, $s1, $zero
     /* 47366C 005734EC 46050046 */  mov.s      $f21, $f0
-    /* 473670 005734F0 90CE150C */  jal        func_00573A40
+    /* 473670 005734F0 90CE150C */  jal        GetFrequencyForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473674 005734F4 06A30046 */   mov.s     $f12, $f20
     /* 473678 005734F8 06030046 */  mov.s      $f12, $f0
     /* 47367C 005734FC 2D202002 */  daddu      $a0, $s1, $zero
@@ -175,7 +175,7 @@ glabel func_00573370
     /* 473758 005735D8 48022DC6 */  lwc1       $f13, 0x248($s1)
     /* 47375C 005735DC 2D202002 */  daddu      $a0, $s1, $zero
     /* 473760 005735E0 06A30046 */  mov.s      $f12, $f20
-    /* 473764 005735E4 90CE150C */  jal        func_00573A40
+    /* 473764 005735E4 90CE150C */  jal        GetFrequencyForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473768 005735E8 06050046 */   mov.s     $f20, $f0
     /* 47376C 005735EC 2D202002 */  daddu      $a0, $s1, $zero
     /* 473770 005735F0 02000524 */  addiu      $a1, $zero, 0x2
@@ -265,7 +265,7 @@ glabel func_00573370
     /* 4738A8 00573728 4C022DC6 */  lwc1       $f13, 0x24C($s1)
     /* 4738AC 0057372C 2D202002 */  daddu      $a0, $s1, $zero
     /* 4738B0 00573730 06A30046 */  mov.s      $f12, $f20
-    /* 4738B4 00573734 90CE150C */  jal        func_00573A40
+    /* 4738B4 00573734 90CE150C */  jal        GetFrequencyForDummyIdle__21CAEVehicleAudioEntityFff
     /* 4738B8 00573738 06050046 */   mov.s     $f20, $f0
     /* 4738BC 0057373C 2D202002 */  daddu      $a0, $s1, $zero
     /* 4738C0 00573740 02000524 */  addiu      $a1, $zero, 0x2
@@ -299,7 +299,7 @@ glabel func_00573370
     /* 473924 005737A4 00000000 */   nop
     /* 473928 005737A8 00608044 */  mtc1       $zero, $f12
     /* 47392C 005737AC A50026A2 */  sb         $a2, 0xA5($s1)
-    /* 473930 005737B0 28B5150C */  jal        func_0056D4A0
+    /* 473930 005737B0 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 473934 005737B4 67000524 */   addiu     $a1, $zero, 0x67
     /* 473938 005737B8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 47393C 005737BC 2D202002 */  daddu      $a0, $s1, $zero
@@ -312,7 +312,7 @@ glabel func_00573370
     /* 473958 005737D8 2D202002 */  daddu      $a0, $s1, $zero
     /* 47395C 005737DC 06A30046 */  mov.s      $f12, $f20
     /* 473960 005737E0 00688244 */  mtc1       $v0, $f13
-    /* 473964 005737E4 90CE150C */  jal        func_00573A40
+    /* 473964 005737E4 90CE150C */  jal        GetFrequencyForDummyIdle__21CAEVehicleAudioEntityFff
     /* 473968 005737E8 06050046 */   mov.s     $f20, $f0
     /* 47396C 005737EC 2D202002 */  daddu      $a0, $s1, $zero
     /* 473970 005737F0 02000524 */  addiu      $a1, $zero, 0x2
@@ -325,7 +325,7 @@ glabel func_00573370
     /* 473988 00573808 1B00A314 */  bne        $a1, $v1, .L00573878
     /* 47398C 0057380C 00000000 */   nop
     /* 473990 00573810 00608044 */  mtc1       $zero, $f12
-    /* 473994 00573814 28B5150C */  jal        func_0056D4A0
+    /* 473994 00573814 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 473998 00573818 67000524 */   addiu     $a1, $zero, 0x67
     /* 47399C 0057381C 02000324 */  addiu      $v1, $zero, 0x2
     /* 4739A0 00573820 803F023C */  lui        $v0, (0x3F800000 >> 16)

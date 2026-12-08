@@ -107,7 +107,7 @@ glabel CreateSubTask__30CTaskComplexUsePairedAttractorFiP4CPed
     /* 3205B0 00420430 00000000 */   nop
     /* 3205B4 00420434 0C00068E */  lw         $a2, 0xC($s0)
     /* 3205B8 00420438 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3205BC 0042043C 888A0E0C */  jal        func_003A2A20
+    /* 3205BC 0042043C 888A0E0C */  jal        BroadcastDeparture__20CPedAttractorManagerFP4CPedP13CPedAttractor
     /* 3205C0 00420440 2D282002 */   daddu     $a1, $s1, $zero
     /* 3205C4 00420444 2D100000 */  daddu      $v0, $zero, $zero
   .L00420448:

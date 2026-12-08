@@ -65,7 +65,7 @@ glabel func_0017BF20
     /* 7C160 0017BFE0 36000146 */  c.le.s     $f0, $f1
     /* 7C164 0017BFE4 05000045 */  bc1f       .L0017BFFC
     /* 7C168 0017BFE8 00000000 */   nop
-    /* 7C16C 0017BFEC 4C0C80C7 */  lwc1       $f0, %gp_rel(D_0066BE3C)($gp)
+    /* 7C16C 0017BFEC 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 7C170 0017BFF0 36000146 */  c.le.s     $f0, $f1
     /* 7C174 0017BFF4 02000145 */  bc1t       .L0017C000
     /* 7C178 0017BFF8 00000000 */   nop

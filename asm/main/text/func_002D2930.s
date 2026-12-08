@@ -77,7 +77,7 @@ glabel func_002D2930
     /* 1D2B9C 002D2A1C 00000000 */  nop
     /* 1D2BA0 002D2A20 FAFF4014 */  bnez       $v0, .L002D2A0C
     /* 1D2BA4 002D2A24 00000000 */   nop
-    /* 1D2BA8 002D2A28 DC4C0B0C */  jal        func_002D3370
+    /* 1D2BA8 002D2A28 DC4C0B0C */  jal        PopulateFavoriteRadioStationList__6CStatsFv
     /* 1D2BAC 002D2A2C 00000000 */   nop
     /* 1D2BB0 002D2A30 705B0B0C */  jal        LoadActionReactionStats__6CStatsFv
     /* 1D2BB4 002D2A34 00000000 */   nop

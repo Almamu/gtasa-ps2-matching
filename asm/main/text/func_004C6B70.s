@@ -90,7 +90,7 @@ glabel func_004C6B70
     /* 3C6E08 004C6C88 7000A527 */  addiu      $a1, $sp, 0x70
     /* 3C6E0C 004C6C8C 7800B5E7 */  swc1       $f21, 0x78($sp)
     /* 3C6E10 004C6C90 7000A0AF */  sw         $zero, 0x70($sp)
-    /* 3C6E14 004C6C94 9C31090C */  jal        func_0024C670
+    /* 3C6E14 004C6C94 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 3C6E18 004C6C98 7400A0AF */   sw        $zero, 0x74($sp)
     /* 3C6E1C 004C6C9C 22000392 */  lbu        $v1, 0x22($s0)
     /* 3C6E20 004C6CA0 04006010 */  beqz       $v1, .L004C6CB4
@@ -204,7 +204,7 @@ glabel func_004C6B70
     /* 3C6FB4 004C6E34 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 3C6FB8 004C6E38 97006010 */  beqz       $v1, .L004C7098
     /* 3C6FBC 004C6E3C 00000000 */   nop
-    /* 3C6FC0 004C6E40 4037120C */  jal        func_0048DD00
+    /* 3C6FC0 004C6E40 4037120C */  jal        Blood__13CLocalisationFv
     /* 3C6FC4 004C6E44 00000000 */   nop
     /* 3C6FC8 004C6E48 93004010 */  beqz       $v0, .L004C7098
     /* 3C6FCC 004C6E4C 00000000 */   nop

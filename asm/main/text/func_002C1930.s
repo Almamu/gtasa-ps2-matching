@@ -46,9 +46,9 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1B34 002C19B4 FF004330 */  andi       $v1, $v0, 0xFF
     /* 1C1B38 002C19B8 07000224 */  addiu      $v0, $zero, 0x7
     /* 1C1B3C 002C19BC 10006214 */  bne        $v1, $v0, .L002C1A00
-    /* 1C1B40 002C19C0 8000043C */   lui       $a0, %hi(D_007FE7B0)
+    /* 1C1B40 002C19C0 8000043C */   lui       $a0, %hi(ms_pedsLoaded__10CStreaming)
     /* 1C1B44 002C19C4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1C1B48 002C19C8 B0E78424 */  addiu      $a0, $a0, %lo(D_007FE7B0)
+    /* 1C1B48 002C19C8 B0E78424 */  addiu      $a0, $a0, %lo(ms_pedsLoaded__10CStreaming)
     /* 1C1B4C 002C19CC FFFF0324 */  addiu      $v1, $zero, -0x1
   .L002C19D0:
     /* 1C1B50 002C19D0 0000828C */  lw         $v0, 0x0($a0)
@@ -127,7 +127,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1C58 002C1AD8 F54B612A */   slti      $at, $s3, 0x4BF5
     /* 1C1C5C 002C1ADC 06002010 */  beqz       $at, .L002C1AF8
     /* 1C1C60 002C1AE0 BFB46426 */   addiu     $a0, $s3, -0x4B41
-    /* 1C1C64 002C1AE4 D027040C */  jal        func_00109F40
+    /* 1C1C64 002C1AE4 D027040C */  jal        RemoveAnimBlock__12CAnimManagerFi
     /* 1C1C68 002C1AE8 00000000 */   nop
     /* 1C1C6C 002C1AEC 0E000010 */  b          .L002C1B28
     /* 1C1C70 002C1AF0 00000000 */   nop
@@ -164,8 +164,8 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1CE0 002C1B60 21185200 */  addu       $v1, $v0, $s2
     /* 1C1CE4 002C1B64 1C0D83AF */  sw         $v1, %gp_rel(D_0066BF0C)($gp)
   .L002C1B68:
-    /* 1C1CE8 002C1B68 7C00033C */  lui        $v1, %hi(D_007C3D70)
-    /* 1C1CEC 002C1B6C 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1C1CE8 002C1B68 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
+    /* 1C1CEC 002C1B6C 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C1CF0 002C1B70 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 1C1CF4 002C1B74 21187000 */  addu       $v1, $v1, $s0
     /* 1C1CF8 002C1B78 00006384 */  lh         $v1, 0x0($v1)
@@ -191,11 +191,11 @@ glabel RemoveModel__10CStreamingFi
   .L002C1BC8:
     /* 1C1D48 002C1BC8 7C00033C */  lui        $v1, %hi(D_007C3D72)
     /* 1C1D4C 002C1BCC 723D6324 */  addiu      $v1, $v1, %lo(D_007C3D72)
-    /* 1C1D50 002C1BD0 F00C868F */  lw         $a2, %gp_rel(D_0066BEE0)($gp)
+    /* 1C1D50 002C1BD0 F00C868F */  lw         $a2, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C1D54 002C1BD4 21407000 */  addu       $t0, $v1, $s0
-    /* 1C1D58 002C1BD8 7C00033C */  lui        $v1, %hi(D_007C3D70)
+    /* 1C1D58 002C1BD8 7C00033C */  lui        $v1, %hi(ms_aInfoForModel__10CStreaming)
     /* 1C1D5C 002C1BDC 00000785 */  lh         $a3, 0x0($t0)
-    /* 1C1D60 002C1BE0 703D6324 */  addiu      $v1, $v1, %lo(D_007C3D70)
+    /* 1C1D60 002C1BE0 703D6324 */  addiu      $v1, $v1, %lo(ms_aInfoForModel__10CStreaming)
     /* 1C1D64 002C1BE4 21487000 */  addu       $t1, $v1, $s0
     /* 1C1D68 002C1BE8 00002585 */  lh         $a1, 0x0($t1)
     /* 1C1D6C 002C1BEC FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -205,7 +205,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1D7C 002C1BFC 21208600 */  addu       $a0, $a0, $a2
     /* 1C1D80 002C1C00 020087A4 */  sh         $a3, 0x2($a0)
     /* 1C1D84 002C1C04 00000685 */  lh         $a2, 0x0($t0)
-    /* 1C1D88 002C1C08 F00C848F */  lw         $a0, %gp_rel(D_0066BEE0)($gp)
+    /* 1C1D88 002C1C08 F00C848F */  lw         $a0, %gp_rel(ms_pArrayBase__14CStreamingInfo)($gp)
     /* 1C1D8C 002C1C0C 00002785 */  lh         $a3, 0x0($t1)
     /* 1C1D90 002C1C10 40280600 */  sll        $a1, $a2, 1
     /* 1C1D94 002C1C14 2128A600 */  addu       $a1, $a1, $a2
@@ -291,7 +291,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1EB0 002C1D30 F54B612A */   slti      $at, $s3, 0x4BF5
     /* 1C1EB4 002C1D34 06002010 */  beqz       $at, .L002C1D50
     /* 1C1EB8 002C1D38 BFB46426 */   addiu     $a0, $s3, -0x4B41
-    /* 1C1EBC 002C1D3C D027040C */  jal        func_00109F40
+    /* 1C1EBC 002C1D3C D027040C */  jal        RemoveAnimBlock__12CAnimManagerFi
     /* 1C1EC0 002C1D40 00000000 */   nop
     /* 1C1EC4 002C1D44 0E000010 */  b          .L002C1D80
     /* 1C1EC8 002C1D48 00000000 */   nop

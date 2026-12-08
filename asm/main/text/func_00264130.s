@@ -12,7 +12,7 @@ nonmatching FindPlayerPed__Fi, 0x38
 glabel FindPlayerPed__Fi
     /* 1642B0 00264130 03008104 */  bgez       $a0, .L00264140
     /* 1642B4 00264134 00000000 */   nop
-    /* 1642B8 00264138 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 1642B8 00264138 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1642BC 0026413C 00000000 */  nop
   .L00264140:
     /* 1642C0 00264140 C0100400 */  sll        $v0, $a0, 3

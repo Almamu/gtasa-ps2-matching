@@ -107,8 +107,8 @@ CScriptedEffectPair::~CScriptedEffectPair()
 void CScriptedEffectPair::Flush()
 {
     m_iEffect1 = -1;
+    m_iPartnerTask1 = -1;  // ahead of m_iWaitingTask1 on the PS2 (0x4A3008)
     m_iWaitingTask1 = -1;
-    m_iPartnerTask1 = -1;
     m_iPartnerUseMode1 = -1;
     m_iEffect2 = -1;
     // original bug: m_iPartnerTask2 is never reset, as this resets m_iPartnerTask1 again. The store above is then dead, and

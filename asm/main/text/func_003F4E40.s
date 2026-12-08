@@ -715,7 +715,7 @@ glabel func_003F4E40
     /* 2F59CC 003F584C 1100233A */  xori       $v1, $s1, 0x11
     /* 2F59D0 003F5850 2D284002 */  daddu      $a1, $s2, $zero
     /* 2F59D4 003F5854 0100662C */  sltiu      $a2, $v1, 0x1
-    /* 2F59D8 003F5858 0826100C */  jal        func_00409820
+    /* 2F59D8 003F5858 0826100C */  jal        __ct__18CTaskSimpleChokingFP4CPedUc
     /* 2F59DC 003F585C 2D204000 */   daddu     $a0, $v0, $zero
   .L003F5860:
     /* 2F59E0 003F5860 86000010 */  b          .L003F5A7C

@@ -17,9 +17,9 @@ glabel func_00243370
     /* 143500 00243380 0000B07F */   sq        $s0, 0x0($sp)
     /* 143504 00243384 6812090C */  jal        func_002449A0
     /* 143508 00243388 00000000 */   nop
-    /* 14350C 0024338C 8900043C */  lui        $a0, %hi(D_0088D2B0)
+    /* 14350C 0024338C 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 143510 00243390 3055160C */  jal        BeginFrame__12CLoadMonitorFv
-    /* 143514 00243394 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
+    /* 143514 00243394 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 143518 00243398 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 14351C 0024339C 00000000 */   nop
     /* 143520 002433A0 4CEE090C */  jal        func_0027B930
@@ -166,9 +166,9 @@ glabel func_00243370
     /* 14373C 002435BC 00000000 */   nop
     /* 143740 002435C0 140E0A0C */  jal        func_00283850
     /* 143744 002435C4 00000000 */   nop
-    /* 143748 002435C8 8900043C */  lui        $a0, %hi(D_0088D2B0)
+    /* 143748 002435C8 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 14374C 002435CC 5C55160C */  jal        func_00595570
-    /* 143750 002435D0 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
+    /* 143750 002435D0 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 143754 002435D4 58098293 */  lbu        $v0, %gp_rel(bSkipProcessThisFrame__6CTimer)($gp)
     /* 143758 002435D8 11004014 */  bnez       $v0, .L00243620
     /* 14375C 002435DC 00000000 */   nop
@@ -193,7 +193,7 @@ glabel func_00243370
     /* 1437A4 00243624 00000000 */   nop
     /* 1437A8 00243628 9CE0090C */  jal        func_00278270
     /* 1437AC 0024362C 00000000 */   nop
-    /* 1437B0 00243630 84CD130C */  jal        func_004F3610
+    /* 1437B0 00243630 84CD130C */  jal        Update__9CPopCycleFv
     /* 1437B4 00243634 00000000 */   nop
     /* 1437B8 00243638 8400013C */  lui        $at, %hi(D_0084072C)
     /* 1437BC 0024363C 2C072290 */  lbu        $v0, %lo(D_0084072C)($at)

@@ -127,15 +127,15 @@ class CAERadioTrackManager
     static Int8 m_nStatsStartedBadlands;
     static Int8 m_nStatsStartedCat2;
     static Int8 m_nStatsStartedCrash1;
-    // each [14] is NUM_RADIO_STATIONS (RadioStations.h, which this header doesn't include) (#4452)
-    static Int8 m_nMusicTrackIndexHistory[14][RADIO_MUSIC_TRACK_HISTORY_SIZE];
-    Int8 m_nTracksSinceLastAdvertOrDJList[14];
+    // each [13] is NUM_RADIO_STATIONS (the PS2's: no user tracks) (RadioStations.h, which this header doesn't include) (#4452)
+    static Int8 m_nMusicTrackIndexHistory[13][RADIO_MUSIC_TRACK_HISTORY_SIZE];
+    Int8 m_nTracksSinceLastAdvertOrDJList[13];
     Int8 m_nLastVehicleExitGameClockDays;
     Int8 m_nLastVehicleExitGameClockHours;
-    static Int32 m_nIdentIndexHistory[14][RADIO_IDENT_HISTORY_SIZE];
-    static Int32 m_nAdvertIndexHistory[14][RADIO_ADVERT_HISTORY_SIZE];
-    static Int32 m_nDJBanterIndexHistory[14][RADIO_DJ_BANTER_HISTORY_SIZE];
-    Int32 m_nStationListenTimes[14];
+    static Int32 m_nIdentIndexHistory[13][RADIO_IDENT_HISTORY_SIZE];
+    static Int32 m_nAdvertIndexHistory[13][RADIO_ADVERT_HISTORY_SIZE];
+    static Int32 m_nDJBanterIndexHistory[13][RADIO_DJ_BANTER_HISTORY_SIZE];
+    Int32 m_nStationListenTimes[13];
     UInt32 m_nLastRetuneTimeMs;
     UInt32 m_nStationNameDisplayEndTimeMs;
     UInt32 m_nLastVehicleExitTimeMs;

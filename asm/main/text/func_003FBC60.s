@@ -49,7 +49,7 @@ glabel func_003FBC60
     /* 2FBE68 003FBCE8 06002014 */  bnez       $at, .L003FBD04
     /* 2FBE6C 003FBCEC 00000000 */   nop
     /* 2FBE70 003FBCF0 0000058E */  lw         $a1, 0x0($s0)
-    /* 2FBE74 003FBCF4 28D5110C */  jal        func_004754A0
+    /* 2FBE74 003FBCF4 28D5110C */  jal        RestartTask__15CTaskSimpleDuckFP4CPed
     /* 2FBE78 003FBCF8 2D204002 */   daddu     $a0, $s2, $zero
     /* 2FBE7C 003FBCFC 36000010 */  b          .L003FBDD8
     /* 2FBE80 003FBD00 240000AE */   sw        $zero, 0x24($s0)
@@ -73,7 +73,7 @@ glabel func_003FBC60
     /* 2FBEC4 003FBD44 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 2FBEC8 003FBD48 01000524 */   addiu     $a1, $zero, 0x1
     /* 2FBECC 003FBD4C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FBED0 003FBD50 28D5110C */  jal        func_004754A0
+    /* 2FBED0 003FBD50 28D5110C */  jal        RestartTask__15CTaskSimpleDuckFP4CPed
     /* 2FBED4 003FBD54 2D204000 */   daddu     $a0, $v0, $zero
     /* 2FBED8 003FBD58 1F000010 */  b          .L003FBDD8
     /* 2FBEDC 003FBD5C 240000AE */   sw        $zero, 0x24($s0)

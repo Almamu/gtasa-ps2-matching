@@ -133,7 +133,7 @@ glabel func_00399DA0
     /* 29A0D4 00399F54 05000012 */  beqz       $s0, .L00399F6C
     /* 29A0D8 00399F58 040040AE */   sw        $zero, 0x4($s2)
     /* 29A0DC 00399F5C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 29A0E0 00399F60 C6190D0C */  jal        func_00346718
+    /* 29A0E0 00399F60 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 29A0E4 00399F64 2D28A003 */   daddu     $a1, $sp, $zero
     /* 29A0E8 00399F68 040042AE */  sw         $v0, 0x4($s2)
   .L00399F6C:

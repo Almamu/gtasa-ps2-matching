@@ -112,7 +112,7 @@ glabel func_0022A480
     /* 12A774 0022A5F4 30A4828F */  lw         $v0, %gp_rel(D_00665620)($gp)
     /* 12A778 0022A5F8 2118A300 */  addu       $v1, $a1, $v1
     /* 12A77C 0022A5FC F0A383AF */  sw         $v1, %gp_rel(D_006655E0)($gp)
-    /* 12A780 0022A600 3CA0080C */  jal        func_002280F0
+    /* 12A780 0022A600 3CA0080C */  jal        Reset__11CHandShakerFv
     /* 12A784 0022A604 680682AF */   sw        $v0, %gp_rel(D_0066B858)($gp)
     /* 12A788 0022A608 600AA327 */  addiu      $v1, $sp, 0xA60
     /* 12A78C 0022A60C 08006010 */  beqz       $v1, .L0022A630

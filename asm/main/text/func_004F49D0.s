@@ -14,7 +14,7 @@ glabel func_004F49D0
     /* 3F4B54 004F49D4 8600053C */  lui        $a1, %hi(D_0085BBB0)
     /* 3F4B58 004F49D8 E414848F */  lw         $a0, %gp_rel(m_nCurrentTimeOfWeek__9CPopCycle)($gp)
     /* 3F4B5C 004F49DC B0BBA524 */  addiu      $a1, $a1, %lo(D_0085BBB0)
-    /* 3F4B60 004F49E0 E814828F */  lw         $v0, %gp_rel(D_0066C6D8)($gp)
+    /* 3F4B60 004F49E0 E814828F */  lw         $v0, %gp_rel(m_nCurrentZoneType__9CPopCycle)($gp)
     /* 3F4B64 004F49E4 80180600 */  sll        $v1, $a2, 2
     /* 3F4B68 004F49E8 21306600 */  addu       $a2, $v1, $a2
     /* 3F4B6C 004F49EC 80180400 */  sll        $v1, $a0, 2

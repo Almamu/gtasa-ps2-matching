@@ -302,7 +302,7 @@ glabel func_00570840
   .L00570C60:
     /* 470DE0 00570C60 2D204002 */  daddu      $a0, $s2, $zero
     /* 470DE4 00570C64 00608044 */  mtc1       $zero, $f12
-    /* 470DE8 00570C68 28B5150C */  jal        func_0056D4A0
+    /* 470DE8 00570C68 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 470DEC 00570C6C 67000524 */   addiu     $a1, $zero, 0x67
     /* 470DF0 00570C70 2D000012 */  beqz       $s0, .L00570D28
     /* 470DF4 00570C74 00000000 */   nop

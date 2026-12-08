@@ -53,7 +53,7 @@ glabel func_0050B1F0
   .L0050B290:
     /* 40B410 0050B290 05002016 */  bnez       $s1, .L0050B2A8
     /* 40B414 0050B294 2D200000 */   daddu     $a0, $zero, $zero
-    /* 40B418 0050B298 503C0B0C */  jal        func_002CF140
+    /* 40B418 0050B298 503C0B0C */  jal        FindMIPedSlotForInterior__10CStreamingFi
     /* 40B41C 0050B29C 00000000 */   nop
     /* 40B420 0050B2A0 13000010 */  b          .L0050B2F0
     /* 40B424 0050B2A4 2D804000 */   daddu     $s0, $v0, $zero
@@ -73,7 +73,7 @@ glabel func_0050B1F0
     /* 40B458 0050B2D8 02080046 */  mul.s      $f0, $f1, $f0
     /* 40B45C 0050B2DC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 40B460 0050B2E0 00000244 */  mfc1       $v0, $f0
-    /* 40B464 0050B2E4 503C0B0C */  jal        func_002CF140
+    /* 40B464 0050B2E4 503C0B0C */  jal        FindMIPedSlotForInterior__10CStreamingFi
     /* 40B468 0050B2E8 01004424 */   addiu     $a0, $v0, 0x1
     /* 40B46C 0050B2EC 2D804000 */  daddu      $s0, $v0, $zero
   .L0050B2F0:

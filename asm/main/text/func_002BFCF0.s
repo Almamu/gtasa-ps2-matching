@@ -23,9 +23,9 @@ glabel func_002BFCF0
     /* 1BFE98 002BFD18 00000000 */   nop
     /* 1BFE9C 002BFD1C 30140B0C */  jal        func_002C50C0
     /* 1BFEA0 002BFD20 00000000 */   nop
-    /* 1BFEA4 002BFD24 7C00103C */  lui        $s0, %hi(D_007C3D70)
+    /* 1BFEA4 002BFD24 7C00103C */  lui        $s0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1BFEA8 002BFD28 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1BFEAC 002BFD2C 703D1026 */  addiu      $s0, $s0, %lo(D_007C3D70)
+    /* 1BFEAC 002BFD2C 703D1026 */  addiu      $s0, $s0, %lo(ms_aInfoForModel__10CStreaming)
   .L002BFD30:
     /* 1BFEB0 002BFD30 06000292 */  lbu        $v0, 0x6($s0)
     /* 1BFEB4 002BFD34 10004230 */  andi       $v0, $v0, 0x10
@@ -52,7 +52,7 @@ glabel func_002BFCF0
     /* 1BFF00 002BFD80 00000000 */   nop
     /* 1BFF04 002BFD84 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1BFF08 002BFD88 F40C80A3 */  sb         $zero, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
-    /* 1BFF0C 002BFD8C 240D83AF */  sw         $v1, %gp_rel(D_0066BF14)($gp)
+    /* 1BFF0C 002BFD8C 240D83AF */  sw         $v1, %gp_rel(ms_currentZoneType__10CStreaming)($gp)
     /* 1BFF10 002BFD90 640D80A3 */  sb         $zero, %gp_rel(D_0066BF54)($gp)
     /* 1BFF14 002BFD94 780D80A3 */  sb         $zero, %gp_rel(D_0066BF68)($gp)
     /* 1BFF18 002BFD98 7C0D80A3 */  sb         $zero, %gp_rel(D_0066BF6C)($gp)

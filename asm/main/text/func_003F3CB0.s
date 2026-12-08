@@ -216,7 +216,7 @@ glabel func_003F3CB0
   .L003F3FA8:
     /* 2F4128 003F3FA8 0000848E */  lw         $a0, 0x0($s4)
     /* 2F412C 003F3FAC 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 2F4130 003F3FB0 6C25160C */  jal        func_005895B0
+    /* 2F4130 003F3FB0 6C25160C */  jal        CanPedTargetPed__20CPedGeometryAnalyserFR4CPedR4CPedb
     /* 2F4134 003F3FB4 01000624 */   addiu     $a2, $zero, 0x1
     /* 2F4138 003F3FB8 FF004330 */  andi       $v1, $v0, 0xFF
     /* 2F413C 003F3FBC 04006010 */  beqz       $v1, .L003F3FD0

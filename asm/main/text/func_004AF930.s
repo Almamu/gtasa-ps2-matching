@@ -60,8 +60,8 @@ glabel func_004AF930
     /* 3AFB5C 004AF9DC 00000000 */  nop
   .L004AF9E0:
     /* 3AFB60 004AF9E0 B404638E */  lw         $v1, 0x4B4($s3)
-    /* 3AFB64 004AF9E4 6500013C */  lui        $at, %hi(D_00651488)
-    /* 3AFB68 004AF9E8 8814228C */  lw         $v0, %lo(D_00651488)($at)
+    /* 3AFB64 004AF9E4 6500013C */  lui        $at, %hi(ms_iStaticCounterStuckCount__16CPedIntelligence)
+    /* 3AFB68 004AF9E8 8814228C */  lw         $v0, %lo(ms_iStaticCounterStuckCount__16CPedIntelligence)($at)
     /* 3AFB6C 004AF9EC 7402638C */  lw         $v1, 0x274($v1)
     /* 3AFB70 004AF9F0 2A084300 */  slt        $at, $v0, $v1
     /* 3AFB74 004AF9F4 04002010 */  beqz       $at, .L004AFA08

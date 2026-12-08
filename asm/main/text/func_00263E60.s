@@ -12,7 +12,7 @@ nonmatching func_00263E60, 0x68
 glabel func_00263E60
     /* 163FE0 00263E60 03008104 */  bgez       $a0, .L00263E70
     /* 163FE4 00263E64 00000000 */   nop
-    /* 163FE8 00263E68 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
+    /* 163FE8 00263E68 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 163FEC 00263E6C 00000000 */  nop
   .L00263E70:
     /* 163FF0 00263E70 C0100400 */  sll        $v0, $a0, 3

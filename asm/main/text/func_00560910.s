@@ -101,8 +101,8 @@ glabel ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 460BD8 00560A58 1E0080A0 */  sb         $zero, 0x1E($a0)
     /* 460BDC 00560A5C 1C0080A0 */  sb         $zero, 0x1C($a0)
     /* 460BE0 00560A60 A81780A3 */  sb         $zero, %gp_rel(D_0066C998)($gp)
-    /* 460BE4 00560A64 941780AF */  sw         $zero, %gp_rel(D_0066C984)($gp)
-    /* 460BE8 00560A68 981780AF */  sw         $zero, %gp_rel(D_0066C988)($gp)
+    /* 460BE4 00560A64 941780AF */  sw         $zero, %gp_rel(s_pConversationPed1__23CAEPedSpeechAudioEntity)($gp)
+    /* 460BE8 00560A68 981780AF */  sw         $zero, %gp_rel(s_pConversationPed2__23CAEPedSpeechAudioEntity)($gp)
     /* 460BEC 00560A6C 9C1783A7 */  sh         $v1, %gp_rel(D_0066C98C)($gp)
     /* 460BF0 00560A70 A01783A7 */  sh         $v1, %gp_rel(D_0066C990)($gp)
     /* 460BF4 00560A74 00000000 */  nop

@@ -175,7 +175,7 @@ glabel func_0032D670
     /* 22DA60 0032D8E0 02180046 */  mul.s      $f0, $f3, $f0
     /* 22DA64 0032D8E4 5800A2E7 */  swc1       $f2, 0x58($sp)
     /* 22DA68 0032D8E8 5400A1E7 */  swc1       $f1, 0x54($sp)
-    /* 22DA6C 0032D8EC 9C31090C */  jal        func_0024C670
+    /* 22DA6C 0032D8EC 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 22DA70 0032D8F0 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 22DA74 0032D8F4 62000010 */  b          .L0032DA80
     /* 22DA78 0032D8F8 00000000 */   nop
@@ -278,7 +278,7 @@ glabel func_0032D670
     /* 22DBE8 0032DA68 02180046 */  mul.s      $f0, $f3, $f0
     /* 22DBEC 0032DA6C 3800A2E7 */  swc1       $f2, 0x38($sp)
     /* 22DBF0 0032DA70 3400A1E7 */  swc1       $f1, 0x34($sp)
-    /* 22DBF4 0032DA74 9C31090C */  jal        func_0024C670
+    /* 22DBF4 0032DA74 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 22DBF8 0032DA78 3000A0E7 */   swc1      $f0, 0x30($sp)
     /* 22DBFC 0032DA7C 00000000 */  nop
   .L0032DA80:

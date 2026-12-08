@@ -62,7 +62,7 @@ glabel func_002EBE70
     /* 1EC098 002EBF18 DDFF6014 */  bnez       $v1, .L002EBE90
     /* 1EC09C 002EBF1C FFFF0825 */   addiu     $t0, $t0, -0x1
   .L002EBF20:
-    /* 1EC0A0 002EBF20 2C088A8F */  lw         $t2, %gp_rel(D_0066BA1C)($gp)
+    /* 1EC0A0 002EBF20 2C088A8F */  lw         $t2, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1EC0A4 002EBF24 0800458D */  lw         $a1, 0x8($t2)
     /* 1EC0A8 002EBF28 2D18A000 */  daddu      $v1, $a1, $zero
     /* 1EC0AC 002EBF2C 2A006010 */  beqz       $v1, .L002EBFD8

@@ -137,7 +137,7 @@ glabel func_004B4570
   .L004B473C:
     /* 3B48BC 004B473C 2D282002 */  daddu      $a1, $s1, $zero
     /* 3B48C0 004B4740 00608244 */  mtc1       $v0, $f12
-    /* 3B48C4 004B4744 18D3120C */  jal        func_004B4C60
+    /* 3B48C4 004B4744 18D3120C */  jal        StartRandomLoopAnim__22CTaskInteriorSitAtDeskFP4CPedf
     /* 3B48C8 004B4748 2D204002 */   daddu     $a0, $s2, $zero
     /* 3B48CC 004B474C 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B48D0 004B4750 3B010010 */  b          .L004B4C40
@@ -172,7 +172,7 @@ glabel func_004B4570
   .L004B47BC:
     /* 3B493C 004B47BC 2D282002 */  daddu      $a1, $s1, $zero
     /* 3B4940 004B47C0 00608244 */  mtc1       $v0, $f12
-    /* 3B4944 004B47C4 18D3120C */  jal        func_004B4C60
+    /* 3B4944 004B47C4 18D3120C */  jal        StartRandomLoopAnim__22CTaskInteriorSitAtDeskFP4CPedf
     /* 3B4948 004B47C8 2D204002 */   daddu     $a0, $s2, $zero
     /* 3B494C 004B47CC 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B4950 004B47D0 1B010010 */  b          .L004B4C40
@@ -185,7 +185,7 @@ glabel func_004B4570
     /* 3B4968 004B47E8 8040023C */   lui       $v0, (0x40800000 >> 16)
     /* 3B496C 004B47EC 2D204002 */  daddu      $a0, $s2, $zero
     /* 3B4970 004B47F0 00608244 */  mtc1       $v0, $f12
-    /* 3B4974 004B47F4 18D3120C */  jal        func_004B4C60
+    /* 3B4974 004B47F4 18D3120C */  jal        StartRandomLoopAnim__22CTaskInteriorSitAtDeskFP4CPedf
     /* 3B4978 004B47F8 2D282002 */   daddu     $a1, $s1, $zero
     /* 3B497C 004B47FC 10010010 */  b          .L004B4C40
     /* 3B4980 004B4800 00000000 */   nop
@@ -354,7 +354,7 @@ glabel func_004B4570
   .L004B4A4C:
     /* 3B4BCC 004B4A4C 05004010 */  beqz       $v0, .L004B4A64
     /* 3B4BD0 004B4A50 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3B4BD4 004B4A54 8CD3120C */  jal        func_004B4E30
+    /* 3B4BD4 004B4A54 8CD3120C */  jal        StartRandomOneOffAnim__22CTaskInteriorSitAtDeskFP4CPed
     /* 3B4BD8 004B4A58 2D282002 */   daddu     $a1, $s1, $zero
     /* 3B4BDC 004B4A5C 07000010 */  b          .L004B4A7C
     /* 3B4BE0 004B4A60 1400438E */   lw        $v1, 0x14($s2)
@@ -362,7 +362,7 @@ glabel func_004B4570
     /* 3B4BE4 004B4A64 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 3B4BE8 004B4A68 2D204002 */  daddu      $a0, $s2, $zero
     /* 3B4BEC 004B4A6C 00608244 */  mtc1       $v0, $f12
-    /* 3B4BF0 004B4A70 18D3120C */  jal        func_004B4C60
+    /* 3B4BF0 004B4A70 18D3120C */  jal        StartRandomLoopAnim__22CTaskInteriorSitAtDeskFP4CPedf
     /* 3B4BF4 004B4A74 2D282002 */   daddu     $a1, $s1, $zero
   .L004B4A78:
     /* 3B4BF8 004B4A78 1400438E */  lw         $v1, 0x14($s2)

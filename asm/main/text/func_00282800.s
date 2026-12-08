@@ -905,7 +905,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 1836B4 00283534 1803A0E7 */  swc1       $f0, 0x318($sp)
   .L00283538:
     /* 1836B8 00283538 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1836BC 0028353C 9C31090C */  jal        func_0024C670
+    /* 1836BC 0028353C 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 1836C0 00283540 1003A527 */   addiu     $a1, $sp, 0x310
     /* 1836C4 00283544 00000000 */  nop
   .L00283548:
@@ -1040,7 +1040,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 1838AC 0028372C 02001446 */  mul.s      $f0, $f0, $f20
     /* 1838B0 00283730 1003A2E7 */  swc1       $f2, 0x310($sp)
     /* 1838B4 00283734 1403A1E7 */  swc1       $f1, 0x314($sp)
-    /* 1838B8 00283738 9C31090C */  jal        func_0024C670
+    /* 1838B8 00283738 9C31090C */  jal        ApplyMoveForce__9CPhysicalF7CVector
     /* 1838BC 0028373C 1803A0E7 */   swc1      $f0, 0x318($sp)
     /* 1838C0 00283740 22000586 */  lh         $a1, 0x22($s0)
     /* 1838C4 00283744 803F023C */  lui        $v0, (0x3F800000 >> 16)

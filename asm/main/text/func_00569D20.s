@@ -38,7 +38,7 @@ glabel func_00569D20
     /* 469EF8 00569D78 050002A2 */   sb        $v0, 0x5($s0)
     /* 469EFC 00569D7C 00000000 */  nop
   .L00569D80:
-    /* 469F00 00569D80 8CA7150C */  jal        func_00569E30
+    /* 469F00 00569D80 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
     /* 469F04 00569D84 00000000 */   nop
     /* 469F08 00569D88 11004014 */  bnez       $v0, .L00569DD0
     /* 469F0C 00569D8C 8900043C */   lui       $a0, %hi(AudioEngine)

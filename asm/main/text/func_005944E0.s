@@ -413,7 +413,7 @@ glabel func_005944E0
     /* 494BF0 00594A70 030042A2 */   sb        $v0, 0x3($s2)
     /* 494BF4 00594A74 00000000 */  nop
   .L00594A78:
-    /* 494BF8 00594A78 FC4C0B0C */  jal        func_002D33F0
+    /* 494BF8 00594A78 FC4C0B0C */  jal        FindMostFavoriteRadioStation__6CStatsFv
     /* 494BFC 00594A7C 00000000 */   nop
     /* 494C00 00594A80 030042A2 */  sb         $v0, 0x3($s2)
     /* 494C04 00594A84 00000000 */  nop

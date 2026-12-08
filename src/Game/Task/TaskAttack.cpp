@@ -6554,11 +6554,11 @@ CTask *CTaskComplexDestroyCarMelee::CreateNextSubTask(CPed *pPed)
 {
     CTask *p = NULL;
     if (m_bAbortAtLeisure)
-        return NULL;
+        return p;  // the PS2 returns p
     switch (m_pSubTask->GetTaskType())
     {
+    case CTaskTypes::TASK_SIMPLE_FIGHT_CTRL:  // the PS2's label order
     case CTaskTypes::TASK_SIMPLE_PAUSE:
-    case CTaskTypes::TASK_SIMPLE_FIGHT_CTRL:
         if (!pPed->m_nPedFlags.bStayInSamePlace)
         {
             CalculateSearchPositionAndRanges(pPed);

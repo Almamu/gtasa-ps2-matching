@@ -52,7 +52,7 @@ glabel func_001C57F0
     /* C5A0C 001C588C 03000010 */  b          .L001C589C
     /* C5A10 001C5890 AB010224 */   addiu     $v0, $zero, 0x1AB
   .L001C5894:
-    /* C5A14 001C5894 88210B0C */  jal        func_002C8620
+    /* C5A14 001C5894 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* C5A18 001C5898 00000000 */   nop
   .L001C589C:
     /* C5A1C 001C589C 36000010 */  b          .L001C5978
@@ -112,7 +112,7 @@ glabel func_001C57F0
     /* C5AE8 001C5968 03000010 */  b          .L001C5978
     /* C5AEC 001C596C B0010224 */   addiu     $v0, $zero, 0x1B0
   .L001C5970:
-    /* C5AF0 001C5970 88210B0C */  jal        func_002C8620
+    /* C5AF0 001C5970 88210B0C */  jal        GetDefaultCopCarModel__10CStreamingFUi
     /* C5AF4 001C5974 2D200002 */   daddu     $a0, $s0, $zero
   .L001C5978:
     /* C5AF8 001C5978 1000BFDF */  ld         $ra, 0x10($sp)

@@ -35,7 +35,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181AB8 00281938 B000A0A3 */  sb         $zero, 0xB0($sp)
     /* 181ABC 0028193C 1C02A0E7 */  swc1       $f0, 0x21C($sp)
     /* 181AC0 00281940 0000938C */  lw         $s3, 0x0($a0)
-    /* 181AC4 00281944 98AF040C */  jal        func_0012BE60
+    /* 181AC4 00281944 98AF040C */  jal        __ct__9CColModelFv
     /* 181AC8 00281948 7001A427 */   addiu     $a0, $sp, 0x170
     /* 181ACC 0028194C 00AD040C */  jal        func_0012B400
     /* 181AD0 00281950 5001A427 */   addiu     $a0, $sp, 0x150
@@ -368,7 +368,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181F94 00281E14 B00982AF */   sw        $v0, %gp_rel(ms_iProcessLineNumCrossings__6CWorld)($gp)
     /* 181F98 00281E18 1C02A1E7 */  swc1       $f1, 0x21C($sp)
     /* 181F9C 00281E1C 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 181FA0 00281E20 14B1040C */  jal        func_0012C450
+    /* 181FA0 00281E20 14B1040C */  jal        __as__9CColPointFRC9CColPoint
     /* 181FA4 00281E24 A001A527 */   addiu     $a1, $sp, 0x1A0
     /* 181FA8 00281E28 75000010 */  b          .L00282000
     /* 181FAC 00281E2C 0000D2AE */   sw        $s2, 0x0($s6)
@@ -492,7 +492,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 182168 00281FE8 1802A0C7 */  lwc1       $f0, 0x218($sp)
     /* 18216C 00281FEC 2D20A002 */  daddu      $a0, $s5, $zero
     /* 182170 00281FF0 A001A527 */  addiu      $a1, $sp, 0x1A0
-    /* 182174 00281FF4 14B1040C */  jal        func_0012C450
+    /* 182174 00281FF4 14B1040C */  jal        __as__9CColPointFRC9CColPoint
     /* 182178 00281FF8 1C02A0E7 */   swc1      $f0, 0x21C($sp)
     /* 18217C 00281FFC 0000D2AE */  sw         $s2, 0x0($s6)
   .L00282000:

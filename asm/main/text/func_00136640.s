@@ -47,7 +47,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36848 001366C8 36080046 */  c.le.s     $f1, $f0
     /* 3684C 001366CC 39000045 */  bc1f       .L001367B4
     /* 36850 001366D0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 36854 001366D4 4037120C */  jal        func_0048DD00
+    /* 36854 001366D4 4037120C */  jal        Blood__13CLocalisationFv
     /* 36858 001366D8 00000000 */   nop
     /* 3685C 001366DC 34004010 */  beqz       $v0, .L001367B0
     /* 36860 001366E0 00000000 */   nop

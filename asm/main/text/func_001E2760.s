@@ -17,7 +17,7 @@ glabel func_001E2760
     /* E28F0 001E2770 3000B07F */  sq         $s0, 0x30($sp)
     /* E28F4 001E2774 20008694 */  lhu        $a2, 0x20($a0)
     /* E28F8 001E2778 2D808000 */  daddu      $s0, $a0, $zero
-    /* E28FC 001E277C 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
+    /* E28FC 001E277C 3009838F */  lw         $v1, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* E2900 001E2780 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E2904 001E2784 2118C300 */  addu       $v1, $a2, $v1
     /* E2908 001E2788 2120C400 */  addu       $a0, $a2, $a0

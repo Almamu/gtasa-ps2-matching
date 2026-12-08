@@ -332,7 +332,7 @@ glabel Update__10CExplosionFv
     /* 2FF90 0012FE10 00004DC4 */  lwc1       $f13, 0x0($v0)
     /* 2FF94 0012FE14 3001A227 */  addiu      $v0, $sp, 0x130
     /* 2FF98 0012FE18 00004EC4 */  lwc1       $f14, 0x0($v0)
-    /* 2FF9C 0012FE1C 241E0A0C */  jal        func_00287890
+    /* 2FF9C 0012FE1C 241E0A0C */  jal        SetCarsOnFire__6CWorldFffffP7CEntity
     /* 2FFA0 0012FE20 1800648E */   lw        $a0, 0x18($s3)
     /* 2FFA4 0012FE24 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 2FFA8 0012FE28 CDCC4334 */  ori        $v1, $v0, (0x3DCCCCCD & 0xFFFF)

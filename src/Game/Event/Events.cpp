@@ -3634,9 +3634,9 @@ bool CEventOnFire::AffectsPed(CPed *pPed) const
         if (iTaskType == CTaskTypes::TASK_SIMPLE_PLAYER_ON_FIRE)
             return false;
     }
-    if (pPed->IsAlive())
-        return true;
-    return false;
+    if (!pPed->IsAlive())  // the PS2 branches on the alive case (PC: tests IsAlive for true)
+        return false;
+    return true;
 }
 
 CEventVehicleOnFire::CEventVehicleOnFire(CVehicle *pVehicleOnFire)

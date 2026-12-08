@@ -277,7 +277,7 @@ glabel func_0088FB80
     /* 25E4 0088FF64 0C1B83A3 */  sb         $v1, 0x1B0C($gp) /* Failed to symbolize address 0x0066CCFC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 25E8 0088FF68 00608244 */  mtc1       $v0, $f12
     /* 25EC 0088FF6C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 25F0 0088FF70 486A080C */  jal        func_0021A920
+    /* 25F0 0088FF70 486A080C */  jal        Fade__7CCameraFfs
     /* 25F4 0088FF74 2D280000 */   daddu     $a1, $zero, $zero
   .L0088FF78:
     /* 25F8 0088FF78 54120C0C */  jal        func_00304950

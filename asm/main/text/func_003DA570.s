@@ -18,7 +18,7 @@ glabel func_003DA570
     /* 2DA704 003DA584 2D808000 */   daddu     $s0, $a0, $zero
     /* 2DA708 003DA588 00608044 */  mtc1       $zero, $f12
     /* 2DA70C 003DA58C 34014424 */  addiu      $a0, $v0, 0x134
-    /* 2DA710 003DA590 28B5150C */  jal        func_0056D4A0
+    /* 2DA710 003DA590 28B5150C */  jal        AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 2DA714 003DA594 72000524 */   addiu     $a1, $zero, 0x72
   .L003DA598:
     /* 2DA718 003DA598 CC04028E */  lw         $v0, 0x4CC($s0)

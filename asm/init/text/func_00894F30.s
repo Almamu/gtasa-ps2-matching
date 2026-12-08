@@ -44,7 +44,7 @@ glabel func_00894F30
     /* 7628 00894FA8 D0F08527 */   addiu     $a1, $gp, %gp_rel(D_0066A2C0)
     /* 762C 00894FAC 06004014 */  bnez       $v0, .L00894FC8
     /* 7630 00894FB0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7634 00894FB4 1629150C */  jal        func_0054A458
+    /* 7634 00894FB4 1629150C */  jal        atoi
     /* 7638 00894FB8 00000000 */   nop
     /* 763C 00894FBC 80120200 */  sll        $v0, $v0, 10
     /* 7640 00894FC0 77000010 */  b          .L008951A0
@@ -56,7 +56,7 @@ glabel func_00894F30
     /* 7654 00894FD4 2824A524 */   addiu     $a1, $a1, %lo(D_008A2428)
     /* 7658 00894FD8 05004014 */  bnez       $v0, .L00894FF0
     /* 765C 00894FDC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7660 00894FE0 1629150C */  jal        func_0054A458
+    /* 7660 00894FE0 1629150C */  jal        atoi
     /* 7664 00894FE4 00000000 */   nop
     /* 7668 00894FE8 6D000010 */  b          .L008951A0
     /* 766C 00894FEC 1CBD82AF */   sw        $v0, -0x42E4($gp) /* Failed to symbolize address 0x00666F0C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -117,7 +117,7 @@ glabel func_00894F30
     /* 7734 008950B4 A824A524 */   addiu     $a1, $a1, %lo(D_008A24A8)
     /* 7738 008950B8 05004014 */  bnez       $v0, .L008950D0
     /* 773C 008950BC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7740 008950C0 1629150C */  jal        func_0054A458
+    /* 7740 008950C0 1629150C */  jal        atoi
     /* 7744 008950C4 00000000 */   nop
     /* 7748 008950C8 35000010 */  b          .L008951A0
     /* 774C 008950CC B8D482AF */   sw        $v0, -0x2B48($gp) /* Failed to symbolize address 0x006686A8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -128,7 +128,7 @@ glabel func_00894F30
     /* 775C 008950DC B824A524 */   addiu     $a1, $a1, %lo(D_008A24B8)
     /* 7760 008950E0 05004014 */  bnez       $v0, .L008950F8
     /* 7764 008950E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7768 008950E8 1629150C */  jal        func_0054A458
+    /* 7768 008950E8 1629150C */  jal        atoi
     /* 776C 008950EC 00000000 */   nop
     /* 7770 008950F0 2B000010 */  b          .L008951A0
     /* 7774 008950F4 BCD482AF */   sw        $v0, -0x2B44($gp) /* Failed to symbolize address 0x006686AC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -138,7 +138,7 @@ glabel func_00894F30
     /* 7780 00895100 D8F08527 */   addiu     $a1, $gp, %gp_rel(D_0066A2C8)
     /* 7784 00895104 06004014 */  bnez       $v0, .L00895120
     /* 7788 00895108 2D202002 */   daddu     $a0, $s1, $zero
-    /* 778C 0089510C 1629150C */  jal        func_0054A458
+    /* 778C 0089510C 1629150C */  jal        atoi
     /* 7790 00895110 00000000 */   nop
     /* 7794 00895114 22000010 */  b          .L008951A0
     /* 7798 00895118 C0D482AF */   sw        $v0, -0x2B40($gp) /* Failed to symbolize address 0x006686B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -150,7 +150,7 @@ glabel func_00894F30
     /* 77AC 0089512C C824A524 */   addiu     $a1, $a1, %lo(D_008A24C8)
     /* 77B0 00895130 05004014 */  bnez       $v0, .L00895148
     /* 77B4 00895134 2D202002 */   daddu     $a0, $s1, $zero
-    /* 77B8 00895138 1629150C */  jal        func_0054A458
+    /* 77B8 00895138 1629150C */  jal        atoi
     /* 77BC 0089513C 00000000 */   nop
     /* 77C0 00895140 17000010 */  b          .L008951A0
     /* 77C4 00895144 C4D482AF */   sw        $v0, -0x2B3C($gp) /* Failed to symbolize address 0x006686B4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -161,7 +161,7 @@ glabel func_00894F30
     /* 77D4 00895154 D824A524 */   addiu     $a1, $a1, %lo(D_008A24D8)
     /* 77D8 00895158 07004014 */  bnez       $v0, .L00895178
     /* 77DC 0089515C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 77E0 00895160 1629150C */  jal        func_0054A458
+    /* 77E0 00895160 1629150C */  jal        atoi
     /* 77E4 00895164 00000000 */   nop
     /* 77E8 00895168 2B100200 */  sltu       $v0, $zero, $v0
     /* 77EC 0089516C 0C000010 */  b          .L008951A0
@@ -174,7 +174,7 @@ glabel func_00894F30
     /* 7804 00895184 F024A524 */   addiu     $a1, $a1, %lo(D_008A24F0)
     /* 7808 00895188 05004014 */  bnez       $v0, .L008951A0
     /* 780C 0089518C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7810 00895190 1629150C */  jal        func_0054A458
+    /* 7810 00895190 1629150C */  jal        atoi
     /* 7814 00895194 00000000 */   nop
     /* 7818 00895198 7000013C */  lui        $at, (0x700000 >> 16)
     /* 781C 0089519C 80FA22AC */  sw         $v0, -0x580($at)
