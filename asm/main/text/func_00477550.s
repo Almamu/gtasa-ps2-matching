@@ -159,8 +159,8 @@ glabel CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 3778EC 0047776C A80A0825 */  addiu      $t0, $t0, %lo(D_00650AA8)
     /* 3778F0 00477770 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 3778F4 00477774 2D480000 */   daddu     $t1, $zero, $zero
-    /* 3778F8 00477778 6600023C */  lui        $v0, %hi(D_0065CCE0)
-    /* 3778FC 0047777C E0CC4224 */  addiu      $v0, $v0, %lo(D_0065CCE0)
+    /* 3778F8 00477778 6600023C */  lui        $v0, %hi(__vt__16CTaskSimpleCower)
+    /* 3778FC 0047777C E0CC4224 */  addiu      $v0, $v0, %lo(__vt__16CTaskSimpleCower)
     /* 377900 00477780 000002AE */  sw         $v0, 0x0($s0)
     /* 377904 00477784 00000000 */  nop
   .L00477788:

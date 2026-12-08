@@ -15266,6 +15266,7 @@ segments:
       - [0x550C10, rodata, data/D_00650A90]
       - [0x550C18, rodata, data/D_00650A98]
       - [0x550C28, rodata, data/D_00650AA8]
+      - [0x550C30, rodata, data/D_00650AB0]  # "@@@@(#)$Id:": CTaskSimpleCower's "Cower" (0x650AA8) fills the file before
       - [0x550C40, rodata, data/jtbl_00650AC0]
       - [0x550C60, rodata, data/jtbl_00650AE0]
       - [0x550C90, rodata, data/jtbl_00650B10]

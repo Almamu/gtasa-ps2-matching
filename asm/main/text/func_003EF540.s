@@ -289,7 +289,7 @@ glabel func_003EF540
     /* 2EFAA0 003EF920 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFAA4 003EF924 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFAA8 003EF928 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFAAC 003EF92C 4CE50F0C */  jal        func_003F9530
+    /* 2EFAAC 003EF92C 4CE50F0C */  jal        ComputeGunAimedAtResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFAB0 003EF930 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFAB4 003EF934 32010010 */  b          .L003EFE00
     /* 2EFAB8 003EF938 00000000 */   nop

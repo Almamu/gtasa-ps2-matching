@@ -49,3 +49,7 @@ daysInMonth__6CClock = 0x005F9C28; // size:0xC (the code indexes it with the mon
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
 m_aCheatsActive__6CCheat = 0x0088D800; // bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
 IncrementStat__6CStatsFUsf = 0x002D2B00; // type:func
+
+// "@@@@(#)$Id:", data of its own after CTaskSimpleCower's "Cower" (0x650AA8), which then fills its asm file
+// (tools/gen-split.py splits the analysis at every symbol)
+D_00650AB0 = 0x00650AB0;

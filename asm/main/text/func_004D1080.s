@@ -3166,7 +3166,7 @@ glabel func_004D1080
     /* 3D3ED8 004D3D58 46A30046 */  mov.s      $f13, $f20
     /* 3D3EDC 004D3D5C 6500013C */  lui        $at, %hi(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)
     /* 3D3EE0 004D3D60 A81E2EC4 */  lwc1       $f14, %lo(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)($at)
-    /* 3D3EE4 004D3D64 34C1130C */  jal        func_004F04D0
+    /* 3D3EE4 004D3D64 34C1130C */  jal        __ct__24CTaskComplexFleeAnyMeansFP7CEntitybfiiifif
     /* 3D3EE8 004D3D68 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D3EEC 004D3D6C 00000000 */  nop
   .L004D3D70:

@@ -2039,9 +2039,9 @@ glabel func_003B8B10
     /* 2BA9E4 003BA864 A80A0825 */  addiu      $t0, $t0, %lo(D_00650AA8)
     /* 2BA9E8 003BA868 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 2BA9EC 003BA86C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 2BA9F0 003BA870 6600033C */  lui        $v1, %hi(D_0065CCE0)
+    /* 2BA9F0 003BA870 6600033C */  lui        $v1, %hi(__vt__16CTaskSimpleCower)
     /* 2BA9F4 003BA874 2D100002 */  daddu      $v0, $s0, $zero
-    /* 2BA9F8 003BA878 E0CC6324 */  addiu      $v1, $v1, %lo(D_0065CCE0)
+    /* 2BA9F8 003BA878 E0CC6324 */  addiu      $v1, $v1, %lo(__vt__16CTaskSimpleCower)
     /* 2BA9FC 003BA87C 000003AE */  sw         $v1, 0x0($s0)
   .L003BA880:
     /* 2BAA00 003BA880 2D204002 */  daddu      $a0, $s2, $zero
@@ -2898,14 +2898,14 @@ glabel func_003B8B10
     /* 2BB638 003BB4B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2BB63C 003BB4BC 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 2BB640 003BB4C0 0B004010 */  beqz       $v0, .L003BB4F0
-    /* 2BB644 003BB4C4 6500013C */   lui       $at, %hi(D_00651E70)
+    /* 2BB644 003BB4C4 6500013C */   lui       $at, %hi(ms_iEntityPosCheckPeriod__22CTaskComplexFleeEntity)
     /* 2BB648 003BB4C8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2BB64C 003BB4CC 701E288C */  lw         $t0, %lo(D_00651E70)($at)
+    /* 2BB64C 003BB4CC 701E288C */  lw         $t0, %lo(ms_iEntityPosCheckPeriod__22CTaskComplexFleeEntity)($at)
     /* 2BB650 003BB4D0 06A30046 */  mov.s      $f12, $f20
     /* 2BB654 003BB4D4 2D386002 */  daddu      $a3, $s3, $zero
     /* 2BB658 003BB4D8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2BB65C 003BB4DC 6500013C */  lui        $at, %hi(D_00651E78)
-    /* 2BB660 003BB4E0 781E2DC4 */  lwc1       $f13, %lo(D_00651E78)($at)
+    /* 2BB65C 003BB4DC 6500013C */  lui        $at, %hi(ms_fEntityPosChangeThreshold__22CTaskComplexFleeEntity)
+    /* 2BB660 003BB4E0 781E2DC4 */  lwc1       $f13, %lo(ms_fEntityPosChangeThreshold__22CTaskComplexFleeEntity)($at)
     /* 2BB664 003BB4E4 60B9130C */  jal        __ct__22CTaskComplexFleeEntityFP7CEntitybfiif
     /* 2BB668 003BB4E8 01000624 */   addiu     $a2, $zero, 0x1
     /* 2BB66C 003BB4EC 00000000 */  nop

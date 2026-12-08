@@ -2020,6 +2020,7 @@ main:
   - ClearAllEvents__20CEventHandlerHistoryFv
   - ClearNonTempEvent__20CEventHandlerHistoryFv
   - ClearTempEvent__20CEventHandlerHistoryFv
+  - Clone__16CTaskSimpleCowerCFv
   - Clone__34CTaskComplexCarDriveMissionKillPedCFv
   - Clone__36CTaskComplexCarDriveMissionFleeSceneCFv
   - Clone__46CTaskComplexUseClosestFreeScriptedAttractorRunCFv
@@ -2032,6 +2033,7 @@ main:
   - ComputeDeathResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeDontJoinGroupResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeFireNearbyResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
+  - ComputeGunAimedAtResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeInWaterResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeInteriorUseInfoResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeObjectCollisionPassiveResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
@@ -2065,6 +2067,9 @@ main:
     '@21124': 0x006251A0
     '@23225': 0x006251E0
     '@23226': 0x00625200
+    '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
+  shared:
+    '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
 - src: src/Game/FrontEnd/MenuSystem.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
