@@ -46,13 +46,16 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
     return out
 
 
-# Sony's SDK libraries, linked as shipped (their .a files), aren't decompilation work: their code is left out of
-# the counts. Both blocks are gcc-built (the game is Metrowerks); config/symbol_addrs.sdk.txt names what
-# tools/match-sdk.py identified in them. The rest is unidentified library code (other SDK versions, libgcc).
+# The libraries linked as shipped (their .a and .o files) aren't decompilation work: their code is left out of the
+# counts, and their data too (config/library_data.txt, from tools/gen-library-data.py). Sony's are gcc-built (the
+# game is Metrowerks); config/symbol_addrs.sdk.txt names what tools/match-sdk.py identified in them, the rest is
+# other SDK versions and libgcc.
 LIBRARIES = {
     "main": [
+        (0x00100000, 0x00100250),  # crt0 (_start, _exit, _root), two syscall stubs
         (0x0051C458, 0x0051DF50),  # libcdvd
         (0x0052F490, 0x00556350),  # libgcc, libpad, libscf, libmc, libkernl, libgraph, libdma, libc/libm
+        (0x00556350, 0x005567C0),  # Metrowerks' runtime: array construction/destruction, static initializers
     ],
 }
 
@@ -61,11 +64,20 @@ def is_library(target: str, vram: int) -> bool:
     return any(lo <= vram < hi for lo, hi in LIBRARIES.get(target, []))
 
 
+def library_data() -> dict[str, set[int]]:
+    import yaml
+    path = Path(__file__).resolve().parent.parent / "config/library_data.txt"
+    if not path.exists():
+        return {}
+    return {k: set(v or []) for k, v in (yaml.safe_load(path.read_text()) or {}).items()}
+
+
 def report(target: str) -> dict:
     t = build.TARGETS[target]
     addrs = build.symbol_addresses(t)
     matched = {addrs[s] for u in build.units(target) for s in u.get("matched") or [] if s in addrs}
     matched |= {a for u in build.units(target) for a in (u.get("constants") or {}).values()}
+    lib_data = library_data().get(target, set())
     r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
     for vram, size, kind in symbol_sizes(t):
         if kind in CODE:
@@ -77,6 +89,8 @@ def report(target: str) -> dict:
                 r["code_matched"] += size
                 r["functions_matched"] += 1
         elif kind in DATA | BSS:
+            if vram in lib_data:
+                continue
             r["data"] += size
             if vram in matched:
                 r["data_matched"] += size

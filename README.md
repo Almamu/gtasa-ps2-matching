@@ -134,8 +134,10 @@ with everything after it moved. Use `#ifdef NONMATCHING` for code that only belo
 to `main` (it only needs the configs, not the game), with the project's API key in the `DECOMPILATIONL_API_KEY`
 repository secret.
 
-Sony's SDK libraries are linked as Sony shipped them, so their code (`LIBRARIES` in `tools/progress.py`: libcdvd
-and the block from libgcc to libc, all gcc-built) isn't counted.
+The libraries linked as shipped aren't counted: Sony's SDK (libcdvd and the block from libgcc to libc, all
+gcc-built), crt0 and Metrowerks' runtime. Their code is `LIBRARIES` in `tools/progress.py`, and their data is
+listed in `config/library_data.txt`: `python tools/gen-library-data.py` regenerates it, taking the asm files in the
+libraries' data blocks that library code references (or that lie unreferenced between two that are).
 
 ### Sony's SDK
 
