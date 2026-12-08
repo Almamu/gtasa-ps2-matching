@@ -34,7 +34,7 @@ glabel func_00288A10
     /* 188BE4 00288A64 EC00A0AF */  sw         $zero, 0xEC($sp)
     /* 188BE8 00288A68 98AF040C */  jal        __ct__9CColModelFv
     /* 188BEC 00288A6C FC00A0AF */   sw        $zero, 0xFC($sp)
-    /* 188BF0 00288A70 00AD040C */  jal        func_0012B400
+    /* 188BF0 00288A70 00AD040C */  jal        __ct__14CCollisionDataFv
     /* 188BF4 00288A74 9000A427 */   addiu     $a0, $sp, 0x90
     /* 188BF8 00288A78 5001A0AF */  sw         $zero, 0x150($sp)
     /* 188BFC 00288A7C C800A627 */  addiu      $a2, $sp, 0xC8

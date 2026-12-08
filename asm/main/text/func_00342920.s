@@ -23,14 +23,14 @@ glabel func_00342920
     /* 242AC8 00342948 00000000 */   nop
     /* 242ACC 0034294C 2D884000 */  daddu      $s1, $v0, $zero
     /* 242AD0 00342950 03002016 */  bnez       $s1, .L00342960
-    /* 242AD4 00342954 8200033C */   lui       $v1, %hi(D_008250B0)
+    /* 242AD4 00342954 8200033C */   lui       $v1, %hi(ourGlobals)
     /* 242AD8 00342958 3A000010 */  b          .L00342A44
     /* 242ADC 0034295C 2D100000 */   daddu     $v0, $zero, $zero
   .L00342960:
     /* 242AE0 00342960 2D20A003 */  daddu      $a0, $sp, $zero
     /* 242AE4 00342964 2DB06000 */  daddu      $s6, $v1, $zero
     /* 242AE8 00342968 2D282002 */  daddu      $a1, $s1, $zero
-    /* 242AEC 0034296C B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 242AEC 0034296C B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 242AF0 00342970 6C00628C */  lw         $v0, 0x6C($v1)
     /* 242AF4 00342974 09F84000 */  jalr       $v0
     /* 242AF8 00342978 2D300000 */   daddu     $a2, $zero, $zero
@@ -65,7 +65,7 @@ glabel func_00342920
     /* 242B60 003429E0 2D38A002 */   daddu     $a3, $s5, $zero
     /* 242B64 003429E4 2D804000 */  daddu      $s0, $v0, $zero
     /* 242B68 003429E8 05000016 */  bnez       $s0, .L00342A00
-    /* 242B6C 003429EC B050C326 */   addiu     $v1, $s6, %lo(D_008250B0)
+    /* 242B6C 003429EC B050C326 */   addiu     $v1, $s6, %lo(ourGlobals)
     /* 242B70 003429F0 4C070D0C */  jal        func_00341D30
     /* 242B74 003429F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 242B78 003429F8 12000010 */  b          .L00342A44

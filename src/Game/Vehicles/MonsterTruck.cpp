@@ -184,7 +184,7 @@ void CMonsterTruck::ExtendSuspension()
 {
     for (int i = 0; i < MAX_WHEELS; i++)
     {
-        m_aWheelSuspensionHeights[i] -= CTimer::GetTimeStep() * m_fWheelRadius * fWheelExtensionRate;
+        m_aWheelSuspensionHeights[i] -= fWheelExtensionRate * m_fWheelRadius * CTimer::GetTimeStep();  // the rate first on the PS2
 
         if (m_aWheelSuspensionHeights[i] < m_fLineLength[i])
             m_aWheelSuspensionHeights[i] = m_fLineLength[i];

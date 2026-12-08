@@ -109,7 +109,7 @@ glabel func_001F5580
     /* F586C 001F56EC 00000000 */  nop
   jlabel .L001F56F0
     /* F5870 001F56F0 CCFE070C */  jal        func_001FFB30
-    /* F5874 001F56F4 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* F5874 001F56F4 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* F5878 001F56F8 2D204000 */  daddu      $a0, $v0, $zero
     /* F587C 001F56FC 1A008010 */  beqz       $a0, .L001F5768
     /* F5880 001F5700 00000000 */   nop

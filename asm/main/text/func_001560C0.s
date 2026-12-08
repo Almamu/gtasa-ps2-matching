@@ -95,18 +95,18 @@ glabel func_001560C0
     /* 56378 001561F8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 5637C 001561FC E00402AE */  sw         $v0, 0x4E0($s0)
     /* 56380 00156200 1800048E */  lw         $a0, 0x18($s0)
-    /* 56384 00156204 EC420A0C */  jal        func_00290BB0
+    /* 56384 00156204 EC420A0C */  jal        SetClumpForAllAtomicsFlag__18CVisibilityPluginsFP7RpClumpi
     /* 56388 00156208 00400524 */   addiu     $a1, $zero, 0x4000
     /* 5638C 0015620C 06004012 */  beqz       $s2, .L00156228
     /* 56390 00156210 E0050426 */   addiu     $a0, $s0, 0x5E0
-    /* 56394 00156214 248B050C */  jal        func_00162C90
+    /* 56394 00156214 248B050C */  jal        FuckCarCompletely__14CDamageManagerFb
     /* 56398 00156218 01000524 */   addiu     $a1, $zero, 0x1
     /* 5639C 0015621C 06000010 */  b          .L00156238
     /* 563A0 00156220 00000000 */   nop
     /* 563A4 00156224 00000000 */  nop
   .L00156228:
     /* 563A8 00156228 E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 563AC 0015622C 248B050C */  jal        func_00162C90
+    /* 563AC 0015622C 248B050C */  jal        FuckCarCompletely__14CDamageManagerFb
     /* 563B0 00156230 2D280000 */   daddu     $a1, $zero, $zero
     /* 563B4 00156234 00000000 */  nop
   .L00156238:
@@ -157,9 +157,9 @@ glabel func_001560C0
     /* 56464 001562E4 0A004016 */  bnez       $s2, .L00156310
     /* 56468 001562E8 6C00A627 */   addiu     $a2, $sp, 0x6C
     /* 5646C 001562EC 9C06048E */  lw         $a0, 0x69C($s0)
-    /* 56470 001562F0 1400053C */  lui        $a1, %hi(func_001413D0)
+    /* 56470 001562F0 1400053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 56474 001562F4 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 56478 001562F8 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 56478 001562F8 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 5647C 001562FC 6C00A28F */  lw         $v0, 0x6C($sp)
     /* 56480 00156300 03004010 */  beqz       $v0, .L00156310
     /* 56484 00156304 00000000 */   nop
@@ -196,7 +196,7 @@ glabel func_001560C0
     /* 564F0 00156370 0400AEC4 */  lwc1       $f14, 0x4($a1)
     /* 564F4 00156374 08004FC4 */  lwc1       $f15, 0x8($v0)
     /* 564F8 00156378 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 564FC 0015637C 6469080C */  jal        func_0021A590
+    /* 564FC 0015637C 6469080C */  jal        CamShake__7CCameraFffff
     /* 56500 00156380 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 56504 00156384 00000000 */  nop
   .L00156388:

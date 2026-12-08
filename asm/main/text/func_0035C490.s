@@ -46,9 +46,9 @@ glabel func_0035C490
     /* 25C694 0035C514 00000000 */   nop
     /* 25C698 0035C518 380020AE */  sw         $zero, 0x38($s1)
   .L0035C51C:
-    /* 25C69C 0035C51C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 25C69C 0035C51C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 25C6A0 0035C520 3C003026 */  addiu      $s0, $s1, 0x3C
-    /* 25C6A4 0035C524 B0505224 */  addiu      $s2, $v0, %lo(D_008250B0)
+    /* 25C6A4 0035C524 B0505224 */  addiu      $s2, $v0, %lo(ourGlobals)
     /* 25C6A8 0035C528 82A11600 */  srl        $s4, $s6, 6
     /* 25C6AC 0035C52C 3C00248E */  lw         $a0, 0x3C($s1)
     /* 25C6B0 0035C530 05008010 */  beqz       $a0, .L0035C548

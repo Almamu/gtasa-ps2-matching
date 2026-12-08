@@ -28,7 +28,7 @@ glabel func_001397D0
     /* 3998C 0013980C 8001A0AF */   sw        $zero, 0x180($sp)
     /* 39990 00139810 03004010 */  beqz       $v0, .L00139820
     /* 39994 00139814 00000000 */   nop
-    /* 39998 00139818 EC550F0C */  jal        func_003D57B0
+    /* 39998 00139818 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 3999C 0013981C 2D204000 */   daddu     $a0, $v0, $zero
   .L00139820:
     /* 399A0 00139820 7000013C */  lui        $at, %hi(D_006FE689)
@@ -274,7 +274,7 @@ glabel func_001397D0
   .L00139BAC:
     /* 39D2C 00139BAC 38FF4014 */  bnez       $v0, .L00139890
     /* 39D30 00139BB0 FFFF5226 */   addiu     $s2, $s2, -0x1
-    /* 39D34 00139BB4 3408918F */  lw         $s1, %gp_rel(D_0066BA24)($gp)
+    /* 39D34 00139BB4 3408918F */  lw         $s1, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 39D38 00139BB8 9B000010 */  b          .L00139E28
     /* 39D3C 00139BBC 0800328E */   lw        $s2, 0x8($s1)
   .L00139BC0:

@@ -18,7 +18,7 @@ dlabel D_0065F160
     /* 55F300 0065F180 20324200 */ .word func_00423220
     /* 55F304 0065F184 20CC3F00 */ .word func_003FCC20
     /* 55F308 0065F188 40324200 */ .word CreateNextSubTask__22CTaskComplexUseGogglesFP4CPed
-    /* 55F30C 0065F18C C0324200 */ .word func_004232C0
+    /* 55F30C 0065F18C C0324200 */ .word CreateFirstSubTask__22CTaskComplexUseGogglesFP4CPed
     /* 55F310 0065F190 70334200 */ .word ControlSubTask__22CTaskComplexUseGogglesFP4CPed
     /* 55F314 0065F194 00000000 */ .word 0x00000000
     /* 55F318 0065F198 00000000 */ .word 0x00000000

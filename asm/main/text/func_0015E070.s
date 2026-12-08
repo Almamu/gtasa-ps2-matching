@@ -224,7 +224,7 @@ glabel func_0015E070
     /* 5E4E0 0015E360 6000A427 */   addiu     $a0, $sp, 0x60
     /* 5E4E4 0015E364 A8AE0F0C */  jal        __ct__12CEventDangerFP7CEntityf
     /* 5E4E8 0015E368 2D284002 */   daddu     $a1, $s2, $zero
-    /* 5E4EC 0015E36C 6CB80F0C */  jal        func_003EE1B0
+    /* 5E4EC 0015E36C 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 5E4F0 0015E370 00000000 */   nop
     /* 5E4F4 0015E374 2D204000 */  daddu      $a0, $v0, $zero
     /* 5E4F8 0015E378 6000A527 */  addiu      $a1, $sp, 0x60
@@ -337,15 +337,15 @@ glabel func_0015E070
     /* 5E67C 0015E4FC 00000000 */   nop
     /* 5E680 0015E500 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E684 0015E504 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5E688 0015E508 C0560F0C */  jal        func_003D5B00
+    /* 5E688 0015E508 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E68C 0015E50C 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E690 0015E510 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E694 0015E514 01000524 */  addiu      $a1, $zero, 0x1
-    /* 5E698 0015E518 C0560F0C */  jal        func_003D5B00
+    /* 5E698 0015E518 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E69C 0015E51C 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E6A0 0015E520 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E6A4 0015E524 02000524 */  addiu      $a1, $zero, 0x2
-    /* 5E6A8 0015E528 C0560F0C */  jal        func_003D5B00
+    /* 5E6A8 0015E528 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E6AC 0015E52C 01000624 */   addiu     $a2, $zero, 0x1
     /* 5E6B0 0015E530 2F000010 */  b          .L0015E5F0
     /* 5E6B4 0015E534 00000000 */   nop
@@ -354,30 +354,30 @@ glabel func_0015E070
     /* 5E6BC 0015E53C 00000000 */   nop
     /* 5E6C0 0015E540 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E6C4 0015E544 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5E6C8 0015E548 C0560F0C */  jal        func_003D5B00
+    /* 5E6C8 0015E548 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E6CC 0015E54C 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E6D0 0015E550 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E6D4 0015E554 01000524 */  addiu      $a1, $zero, 0x1
-    /* 5E6D8 0015E558 C0560F0C */  jal        func_003D5B00
+    /* 5E6D8 0015E558 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E6DC 0015E55C 2D30A000 */   daddu     $a2, $a1, $zero
     /* 5E6E0 0015E560 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E6E4 0015E564 02000524 */  addiu      $a1, $zero, 0x2
-    /* 5E6E8 0015E568 C0560F0C */  jal        func_003D5B00
+    /* 5E6E8 0015E568 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E6EC 0015E56C 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E6F0 0015E570 1F000010 */  b          .L0015E5F0
     /* 5E6F4 0015E574 00000000 */   nop
   .L0015E578:
     /* 5E6F8 0015E578 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E6FC 0015E57C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5E700 0015E580 C0560F0C */  jal        func_003D5B00
+    /* 5E700 0015E580 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E704 0015E584 01000624 */   addiu     $a2, $zero, 0x1
     /* 5E708 0015E588 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E70C 0015E58C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 5E710 0015E590 C0560F0C */  jal        func_003D5B00
+    /* 5E710 0015E590 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E714 0015E594 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E718 0015E598 BC05448E */  lw         $a0, 0x5BC($s2)
     /* 5E71C 0015E59C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 5E720 0015E5A0 C0560F0C */  jal        func_003D5B00
+    /* 5E720 0015E5A0 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 5E724 0015E5A4 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E728 0015E5A8 11000010 */  b          .L0015E5F0
     /* 5E72C 0015E5AC 00000000 */   nop

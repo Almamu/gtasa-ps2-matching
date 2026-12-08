@@ -135,7 +135,7 @@ glabel func_002AF110
     /* 1AF458 002AF2D8 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 1AF45C 002AF2DC 1800A427 */  addiu      $a0, $sp, 0x18
     /* 1AF460 002AF2E0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 1AF464 002AF2E4 B806160C */  jal        func_00581AE0
+    /* 1AF464 002AF2E4 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1AF468 002AF2E8 06000624 */   addiu     $a2, $zero, 0x6
     /* 1AF46C 002AF2EC 1800A227 */  addiu      $v0, $sp, 0x18
     /* 1AF470 002AF2F0 1400A427 */  addiu      $a0, $sp, 0x14

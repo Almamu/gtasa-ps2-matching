@@ -10,14 +10,14 @@ dlabel D_00661940
     /* 561AC0 00661940 00000000 */ .word 0x00000000
     /* 561AC4 00661944 00000000 */ .word 0x00000000
     /* 561AC8 00661948 B01F4700 */ .word func_00471FB0
-    /* 561ACC 0066194C 40634700 */ .word func_00476340
+    /* 561ACC 0066194C 40634700 */ .word Clone__18CTaskComplexFacialCFv
     /* 561AD0 00661950 70B02B00 */ .word func_002BB070
     /* 561AD4 00661954 80B02B00 */ .word func_002BB080
     /* 561AD8 00661958 70634700 */ .word func_00476370
     /* 561ADC 0066195C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561AE0 00661960 10204700 */ .word MakeAbortable__18CTaskComplexFacialFP4CPediPC6CEvent
     /* 561AE4 00661964 20CC3F00 */ .word func_003FCC20
-    /* 561AE8 00661968 50204700 */ .word func_00472050
+    /* 561AE8 00661968 50204700 */ .word CreateNextSubTask__18CTaskComplexFacialFP4CPed
     /* 561AEC 0066196C 10224700 */ .word CreateFirstSubTask__18CTaskComplexFacialFP4CPed
     /* 561AF0 00661970 90224700 */ .word func_00472290
     /* 561AF4 00661974 00000000 */ .word 0x00000000

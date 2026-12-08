@@ -13,9 +13,9 @@ glabel func_00335968
     /* 235AE8 00335968 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 235AEC 0033596C 2010838F */  lw         $v1, %gp_rel(D_0066C210)($gp)
     /* 235AF0 00335970 1000B17F */  sq         $s1, 0x10($sp)
-    /* 235AF4 00335974 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 235AF4 00335974 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 235AF8 00335978 2000B07F */  sq         $s0, 0x20($sp)
-    /* 235AFC 0033597C B0505124 */  addiu      $s1, $v0, %lo(D_008250B0)
+    /* 235AFC 0033597C B0505124 */  addiu      $s1, $v0, %lo(ourGlobals)
     /* 235B00 00335980 0000BFFF */  sd         $ra, 0x0($sp)
     /* 235B04 00335984 2D808000 */  daddu      $s0, $a0, $zero
     /* 235B08 00335988 21187100 */  addu       $v1, $v1, $s1

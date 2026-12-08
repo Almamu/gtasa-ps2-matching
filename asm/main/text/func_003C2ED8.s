@@ -174,8 +174,8 @@ glabel func_003C2ED8
     /* 2C32A0 003C3120 24104300 */  and        $v0, $v0, $v1
     /* 2C32A4 003C3124 0C0080A4 */  sh         $zero, 0xC($a0)
     /* 2C32A8 003C3128 4C00A2AE */  sw         $v0, 0x4C($s5)
-    /* 2C32AC 003C312C 8200113C */  lui        $s1, %hi(D_008250B0)
-    /* 2C32B0 003C3130 B050308E */  lw         $s0, %lo(D_008250B0)($s1)
+    /* 2C32AC 003C312C 8200113C */  lui        $s1, %hi(ourGlobals)
+    /* 2C32B0 003C3130 B050308E */  lw         $s0, %lo(ourGlobals)($s1)
     /* 2C32B4 003C3134 0400A48E */  lw         $a0, 0x4($s5)
     /* 2C32B8 003C3138 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2C32BC 003C313C 20001026 */   addiu     $s0, $s0, 0x20
@@ -190,7 +190,7 @@ glabel func_003C2ED8
     /* 2C32E0 003C3160 7000A2AF */   sw        $v0, 0x70($sp)
     /* 2C32E4 003C3164 2D204000 */  daddu      $a0, $v0, $zero
     /* 2C32E8 003C3168 1C11838F */  lw         $v1, %gp_rel(D_0066C30C)($gp)
-    /* 2C32EC 003C316C B050228E */  lw         $v0, %lo(D_008250B0)($s1)
+    /* 2C32EC 003C316C B050228E */  lw         $v0, %lo(ourGlobals)($s1)
     /* 2C32F0 003C3170 06000524 */  addiu      $a1, $zero, 0x6
     /* 2C32F4 003C3174 21104300 */  addu       $v0, $v0, $v1
     /* 2C32F8 003C3178 60004324 */  addiu      $v1, $v0, 0x60
@@ -294,7 +294,7 @@ glabel func_003C2ED8
     /* 2C3450 003C32D0 0800428E */  lw         $v0, 0x8($s2)
     /* 2C3454 003C32D4 20004230 */  andi       $v0, $v0, 0x20
     /* 2C3458 003C32D8 73004010 */  beqz       $v0, .L003C34A8
-    /* 2C345C 003C32DC B0502326 */   addiu     $v1, $s1, %lo(D_008250B0)
+    /* 2C345C 003C32DC B0502326 */   addiu     $v1, $s1, %lo(ourGlobals)
     /* 2C3460 003C32E0 0400848E */  lw         $a0, 0x4($s4)
     /* 2C3464 003C32E4 0A006294 */  lhu        $v0, 0xA($v1)
     /* 2C3468 003C32E8 01004224 */  addiu      $v0, $v0, 0x1
@@ -363,8 +363,8 @@ glabel func_003C2ED8
     /* 2C3554 003C33D4 00000000 */  nop
   .L003C33D8:
     /* 2C3558 003C33D8 2D006010 */  beqz       $v1, .L003C3490
-    /* 2C355C 003C33DC 8200023C */   lui       $v0, %hi(D_008250B0)
-    /* 2C3560 003C33E0 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 2C355C 003C33DC 8200023C */   lui       $v0, %hi(ourGlobals)
+    /* 2C3560 003C33E0 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 2C3564 003C33E4 0A004594 */  lhu        $a1, 0xA($v0)
     /* 2C3568 003C33E8 3C006294 */  lhu        $v0, 0x3C($v1)
     /* 2C356C 003C33EC 29004550 */  beql       $v0, $a1, .L003C3494

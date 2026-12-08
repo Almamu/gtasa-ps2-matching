@@ -19,11 +19,11 @@ dlabel __vt__26CTaskComplexWanderStandard
     /* 5614A4 00661324 20CC3F00 */ .word func_003FCC20
     /* 5614A8 00661328 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 5614AC 0066132C B0614500 */ .word CreateFirstSubTask__18CTaskComplexWanderFP4CPed
-    /* 5614B0 00661330 A0684500 */ .word func_004568A0
+    /* 5614B0 00661330 A0684500 */ .word ControlSubTask__18CTaskComplexWanderFP4CPed
     /* 5614B4 00661334 20924500 */ .word func_00459220
     /* 5614B8 00661338 10894500 */ .word ScanForStuff__26CTaskComplexWanderStandardFP4CPed
     /* 5614BC 0066133C 206F4500 */ .word func_00456F20
-    /* 5614C0 00661340 20714500 */ .word func_00457120
+    /* 5614C0 00661340 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc
     /* 5614C4 00661344 00000000 */ .word 0x00000000
     /* 5614C8 00661348 00000000 */ .word 0x00000000
     /* 5614CC 0066134C 00000000 */ .word 0x00000000

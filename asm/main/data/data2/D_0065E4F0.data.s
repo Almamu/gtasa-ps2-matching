@@ -25,6 +25,6 @@ dlabel __vt__12CEventDamage
     /* 55E6AC 0065E52C 102D3E00 */ .word DoInformVehicleOccupants__12CEventDamageCFP4CPed
     /* 55E6B0 0065E530 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E6B4 0065E534 30D23E00 */ .word func_003ED230
-    /* 55E6B8 0065E538 00283E00 */ .word func_003E2800
+    /* 55E6B8 0065E538 00283E00 */ .word CloneEditable__12CEventDamageCFv
     /* 55E6BC 0065E53C 00000000 */ .word 0x00000000
 enddlabel __vt__12CEventDamage

@@ -94,8 +94,10 @@ public:
         m_fOpenAngle = fOpen;
         m_fClosedAngle = fClosed;
         m_nAxis = nAxis;
-        // its out-of-line copy (6a0540) adds the flags, where Android ors them
-        m_nDirn = nDirn + nExtraFlags;
+        // its out-of-line copy (6a0540) adds the flags, where Android ors them; the PS2 stores the direction first
+        // and adds the flags to it after (CAutomobile's constructor, 0x1413F0)
+        m_nDirn = nDirn;
+        m_nDirn += nExtraFlags;
     }
     bool Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOldTurnSpeed, CVector &vecOffset);
     bool ProcessImpact(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOldTurnSpeed, CVector &vecOffset);

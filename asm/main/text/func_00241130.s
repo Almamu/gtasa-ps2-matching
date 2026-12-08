@@ -82,7 +82,7 @@ glabel func_00241130
     /* 1413A4 00241224 06004010 */  beqz       $v0, .L00241240
     /* 1413A8 00241228 A0AD8527 */   addiu     $a1, $gp, %gp_rel(D_00665F90)
     /* 1413AC 0024122C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1413B0 00241230 58FA080C */  jal        func_0023E960
+    /* 1413B0 00241230 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 1413B4 00241234 2D380000 */   daddu     $a3, $zero, $zero
     /* 1413B8 00241238 0A000010 */  b          .L00241264
     /* 1413BC 0024123C 68078293 */   lbu       $v0, %gp_rel(D_0066B958)($gp)
@@ -91,7 +91,7 @@ glabel func_00241130
     /* 1413C4 00241244 06004010 */  beqz       $v0, .L00241260
     /* 1413C8 00241248 A8AD8527 */   addiu     $a1, $gp, %gp_rel(D_00665F98)
     /* 1413CC 0024124C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1413D0 00241250 58FA080C */  jal        func_0023E960
+    /* 1413D0 00241250 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 1413D4 00241254 2D380000 */   daddu     $a3, $zero, $zero
     /* 1413D8 00241258 02000010 */  b          .L00241264
     /* 1413DC 0024125C 6C078293 */   lbu       $v0, %gp_rel(D_0066B95C)($gp)

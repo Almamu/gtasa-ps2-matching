@@ -64,7 +64,7 @@ glabel func_002FC1F0
     /* 1FC43C 002FC2BC 03080046 */  div.s      $f0, $f1, $f0
     /* 1FC440 002FC2C0 00000000 */  nop
     /* 1FC444 002FC2C4 00000000 */  nop
-    /* 1FC448 002FC2C8 3025090C */  jal        func_002494C0
+    /* 1FC448 002FC2C8 3025090C */  jal        GetLookRight__4CPadFv
     /* 1FC44C 002FC2CC FC0920E6 */   swc1      $f0, 0x9FC($s1)
     /* 1FC450 002FC2D0 04004004 */  bltz       $v0, .L002FC2E4
     /* 1FC454 002FC2D4 42180200 */   srl       $v1, $v0, 1
@@ -80,7 +80,7 @@ glabel func_002FC1F0
     /* 1FC478 002FC2F8 00000046 */  add.s      $f0, $f0, $f0
   .L002FC2FC:
     /* 1FC47C 002FC2FC F40920E6 */  swc1       $f0, 0x9F4($s1)
-    /* 1FC480 002FC300 0825090C */  jal        func_00249420
+    /* 1FC480 002FC300 0825090C */  jal        GetLookLeft__4CPadFv
     /* 1FC484 002FC304 2D200002 */   daddu     $a0, $s0, $zero
     /* 1FC488 002FC308 2F004010 */  beqz       $v0, .L002FC3C8
     /* 1FC48C 002FC30C 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_002FC1F0
     /* 1FC4C0 002FC340 03080046 */  div.s      $f0, $f1, $f0
     /* 1FC4C4 002FC344 00000000 */  nop
     /* 1FC4C8 002FC348 00000000 */  nop
-    /* 1FC4CC 002FC34C 0825090C */  jal        func_00249420
+    /* 1FC4CC 002FC34C 0825090C */  jal        GetLookLeft__4CPadFv
     /* 1FC4D0 002FC350 F80920E6 */   swc1      $f0, 0x9F8($s1)
     /* 1FC4D4 002FC354 04004004 */  bltz       $v0, .L002FC368
     /* 1FC4D8 002FC358 42180200 */   srl       $v1, $v0, 1
@@ -116,7 +116,7 @@ glabel func_002FC1F0
     /* 1FC4FC 002FC37C 00000046 */  add.s      $f0, $f0, $f0
   .L002FC380:
     /* 1FC500 002FC380 FC0920E6 */  swc1       $f0, 0x9FC($s1)
-    /* 1FC504 002FC384 3025090C */  jal        func_002494C0
+    /* 1FC504 002FC384 3025090C */  jal        GetLookRight__4CPadFv
     /* 1FC508 002FC388 2D200002 */   daddu     $a0, $s0, $zero
     /* 1FC50C 002FC38C 04004010 */  beqz       $v0, .L002FC3A0
     /* 1FC510 002FC390 00000000 */   nop
@@ -135,7 +135,7 @@ glabel func_002FC1F0
     /* 1FC540 002FC3C0 03080046 */  div.s      $f0, $f1, $f0
     /* 1FC544 002FC3C4 F40920E6 */  swc1       $f0, 0x9F4($s1)
   .L002FC3C8:
-    /* 1FC548 002FC3C8 8825090C */  jal        func_00249620
+    /* 1FC548 002FC3C8 8825090C */  jal        GetHorn__4CPadFv
     /* 1FC54C 002FC3CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1FC550 002FC3D0 95004010 */  beqz       $v0, .L002FC628
     /* 1FC554 002FC3D4 00000000 */   nop

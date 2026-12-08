@@ -30,30 +30,30 @@ glabel func_00658060
     /* 558224 006580A4 6800043C */  lui        $a0, %hi(D_00686100)
     /* 558228 006580A8 98AF040C */  jal        __ct__9CColModelFv
     /* 55822C 006580AC 00618424 */   addiu     $a0, $a0, %lo(D_00686100)
-    /* 558230 006580B0 6800043C */  lui        $a0, %hi(D_00686130)
+    /* 558230 006580B0 6800043C */  lui        $a0, %hi(ms_colModelDoor1__14CTempColModels)
     /* 558234 006580B4 98AF040C */  jal        __ct__9CColModelFv
-    /* 558238 006580B8 30618424 */   addiu     $a0, $a0, %lo(D_00686130)
-    /* 55823C 006580BC 6800043C */  lui        $a0, %hi(D_00686160)
+    /* 558238 006580B8 30618424 */   addiu     $a0, $a0, %lo(ms_colModelDoor1__14CTempColModels)
+    /* 55823C 006580BC 6800043C */  lui        $a0, %hi(ms_colModelBumper1__14CTempColModels)
     /* 558240 006580C0 98AF040C */  jal        __ct__9CColModelFv
-    /* 558244 006580C4 60618424 */   addiu     $a0, $a0, %lo(D_00686160)
-    /* 558248 006580C8 6800043C */  lui        $a0, %hi(D_00686190)
+    /* 558244 006580C4 60618424 */   addiu     $a0, $a0, %lo(ms_colModelBumper1__14CTempColModels)
+    /* 558248 006580C8 6800043C */  lui        $a0, %hi(ms_colModelPanel1__14CTempColModels)
     /* 55824C 006580CC 98AF040C */  jal        __ct__9CColModelFv
-    /* 558250 006580D0 90618424 */   addiu     $a0, $a0, %lo(D_00686190)
-    /* 558254 006580D4 6800043C */  lui        $a0, %hi(D_006861C0)
+    /* 558250 006580D0 90618424 */   addiu     $a0, $a0, %lo(ms_colModelPanel1__14CTempColModels)
+    /* 558254 006580D4 6800043C */  lui        $a0, %hi(ms_colModelBonnet1__14CTempColModels)
     /* 558258 006580D8 98AF040C */  jal        __ct__9CColModelFv
-    /* 55825C 006580DC C0618424 */   addiu     $a0, $a0, %lo(D_006861C0)
-    /* 558260 006580E0 6800043C */  lui        $a0, %hi(D_006861F0)
+    /* 55825C 006580DC C0618424 */   addiu     $a0, $a0, %lo(ms_colModelBonnet1__14CTempColModels)
+    /* 558260 006580E0 6800043C */  lui        $a0, %hi(ms_colModelBoot1__14CTempColModels)
     /* 558264 006580E4 98AF040C */  jal        __ct__9CColModelFv
-    /* 558268 006580E8 F0618424 */   addiu     $a0, $a0, %lo(D_006861F0)
-    /* 55826C 006580EC 6800043C */  lui        $a0, %hi(D_00686220)
+    /* 558268 006580E8 F0618424 */   addiu     $a0, $a0, %lo(ms_colModelBoot1__14CTempColModels)
+    /* 55826C 006580EC 6800043C */  lui        $a0, %hi(ms_colModelWheel1__14CTempColModels)
     /* 558270 006580F0 98AF040C */  jal        __ct__9CColModelFv
-    /* 558274 006580F4 20628424 */   addiu     $a0, $a0, %lo(D_00686220)
-    /* 558278 006580F8 6800043C */  lui        $a0, %hi(D_00686250)
+    /* 558274 006580F4 20628424 */   addiu     $a0, $a0, %lo(ms_colModelWheel1__14CTempColModels)
+    /* 558278 006580F8 6800043C */  lui        $a0, %hi(ms_colModelBodyPart1__14CTempColModels)
     /* 55827C 006580FC 98AF040C */  jal        __ct__9CColModelFv
-    /* 558280 00658100 50628424 */   addiu     $a0, $a0, %lo(D_00686250)
-    /* 558284 00658104 6800043C */  lui        $a0, %hi(D_00686280)
+    /* 558280 00658100 50628424 */   addiu     $a0, $a0, %lo(ms_colModelBodyPart1__14CTempColModels)
+    /* 558284 00658104 6800043C */  lui        $a0, %hi(ms_colModelBodyPart2__14CTempColModels)
     /* 558288 00658108 98AF040C */  jal        __ct__9CColModelFv
-    /* 55828C 0065810C 80628424 */   addiu     $a0, $a0, %lo(D_00686280)
+    /* 55828C 0065810C 80628424 */   addiu     $a0, $a0, %lo(ms_colModelBodyPart2__14CTempColModels)
     /* 558290 00658110 6800043C */  lui        $a0, %hi(D_006862B0)
     /* 558294 00658114 98AF040C */  jal        __ct__9CColModelFv
     /* 558298 00658118 B0628424 */   addiu     $a0, $a0, %lo(D_006862B0)

@@ -34,7 +34,7 @@ glabel func_00477A00
     /* 377BD4 00477A54 00000000 */   nop
   .L00477A58:
     /* 377BD8 00477A58 2D204002 */  daddu      $a0, $s2, $zero
-    /* 377BDC 00477A5C 80DF110C */  jal        func_00477E00
+    /* 377BDC 00477A5C 80DF110C */  jal        GetNearestFire__27CTaskComplexExtinguishFiresCFP4CPed
     /* 377BE0 00477A60 2D282002 */   daddu     $a1, $s1, $zero
     /* 377BE4 00477A64 2D804000 */  daddu      $s0, $v0, $zero
     /* 377BE8 00477A68 0C00428E */  lw         $v0, 0xC($s2)
@@ -91,7 +91,7 @@ glabel func_00477A00
     /* 377CA4 00477B24 00000000 */  nop
   .L00477B28:
     /* 377CA8 00477B28 2D204002 */  daddu      $a0, $s2, $zero
-    /* 377CAC 00477B2C 80DF110C */  jal        func_00477E00
+    /* 377CAC 00477B2C 80DF110C */  jal        GetNearestFire__27CTaskComplexExtinguishFiresCFP4CPed
     /* 377CB0 00477B30 2D282002 */   daddu     $a1, $s1, $zero
     /* 377CB4 00477B34 0C00448E */  lw         $a0, 0xC($s2)
     /* 377CB8 00477B38 05004414 */  bne        $v0, $a0, .L00477B50

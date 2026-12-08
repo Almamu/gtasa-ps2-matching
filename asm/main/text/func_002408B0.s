@@ -35,14 +35,14 @@ glabel func_002408B0
     /* 140A88 00240908 2D204002 */  daddu      $a0, $s2, $zero
     /* 140A8C 0024090C 08AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665EF8)
     /* 140A90 00240910 01000624 */  addiu      $a2, $zero, 0x1
-    /* 140A94 00240914 58FA080C */  jal        func_0023E960
+    /* 140A94 00240914 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 140A98 00240918 2D380000 */   daddu     $a3, $zero, $zero
     /* 140A9C 0024091C 05000010 */  b          .L00240934
     /* 140AA0 00240920 00000000 */   nop
   .L00240924:
     /* 140AA4 00240924 10AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F00)
     /* 140AA8 00240928 01000624 */  addiu      $a2, $zero, 0x1
-    /* 140AAC 0024092C 58FA080C */  jal        func_0023E960
+    /* 140AAC 0024092C 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 140AB0 00240930 2D380000 */   daddu     $a3, $zero, $zero
   .L00240934:
     /* 140AB4 00240934 C4A10A0C */  jal        RenderFontBuffer__Fv
@@ -56,14 +56,14 @@ glabel func_002408B0
     /* 140AD0 00240950 2D204002 */  daddu      $a0, $s2, $zero
     /* 140AD4 00240954 18AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F08)
     /* 140AD8 00240958 01000624 */  addiu      $a2, $zero, 0x1
-    /* 140ADC 0024095C 58FA080C */  jal        func_0023E960
+    /* 140ADC 0024095C 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 140AE0 00240960 2D380000 */   daddu     $a3, $zero, $zero
     /* 140AE4 00240964 06000010 */  b          .L00240980
     /* 140AE8 00240968 01001026 */   addiu     $s0, $s0, 0x1
   .L0024096C:
     /* 140AEC 0024096C 20AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F10)
     /* 140AF0 00240970 01000624 */  addiu      $a2, $zero, 0x1
-    /* 140AF4 00240974 58FA080C */  jal        func_0023E960
+    /* 140AF4 00240974 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 140AF8 00240978 2D380000 */   daddu     $a3, $zero, $zero
     /* 140AFC 0024097C 01001026 */  addiu      $s0, $s0, 0x1
   .L00240980:

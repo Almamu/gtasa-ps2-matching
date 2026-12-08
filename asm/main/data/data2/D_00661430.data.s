@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexFollowNodeRoute
     /* 5615B0 00661430 00000000 */ .word 0x00000000
     /* 5615B4 00661434 00000000 */ .word 0x00000000
     /* 5615B8 00661438 F03B4500 */ .word __dt__27CTaskComplexFollowNodeRouteFv
-    /* 5615BC 0066143C 90E04500 */ .word func_0045E090
+    /* 5615BC 0066143C 90E04500 */ .word Clone__27CTaskComplexFollowNodeRouteCFv
     /* 5615C0 00661440 70B02B00 */ .word func_002BB070
     /* 5615C4 00661444 80B02B00 */ .word func_002BB080
     /* 5615C8 00661448 10E14500 */ .word func_0045E110

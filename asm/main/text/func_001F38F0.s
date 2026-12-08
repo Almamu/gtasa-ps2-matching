@@ -600,7 +600,7 @@ glabel func_001F38F0
     /* F4320 001F41A0 3F002010 */  beqz       $at, .L001F42A0
     /* F4324 001F41A4 00000000 */   nop
   .L001F41A8:
-    /* F4328 001F41A8 D0C3060C */  jal        func_001B0F40
+    /* F4328 001F41A8 D0C3060C */  jal        __nw__7CObjectFUi
     /* F432C 001F41AC 78010424 */   addiu     $a0, $zero, 0x178
     /* F4330 001F41B0 05004010 */  beqz       $v0, .L001F41C8
     /* F4334 001F41B4 00000000 */   nop
@@ -666,7 +666,7 @@ glabel func_001F38F0
     /* F4418 001F4298 210062A0 */   sb        $v0, 0x21($v1)
     /* F441C 001F429C 00000000 */  nop
   .L001F42A0:
-    /* F4420 001F42A0 E09E050C */  jal        func_00167B80
+    /* F4420 001F42A0 E09E050C */  jal        __nw__8CVehicleFUi
     /* F4424 001F42A4 F0090424 */   addiu     $a0, $zero, 0x9F0
     /* F4428 001F42A8 05004010 */  beqz       $v0, .L001F42C0
     /* F442C 001F42AC 01000624 */   addiu     $a2, $zero, 0x1
@@ -1040,7 +1040,7 @@ glabel func_001F38F0
     /* F499C 001F481C 83B50146 */  div.s      $f22, $f22, $f1
     /* F49A0 001F4820 00000000 */  nop
     /* F49A4 001F4824 00000000 */  nop
-    /* F49A8 001F4828 78D6060C */  jal        func_001B59E0
+    /* F49A8 001F4828 78D6060C */  jal        DeleteAllTempObjectsInArea__7CObjectF7CVectorf
     /* F49AC 001F482C 00000000 */   nop
     /* F49B0 001F4830 E3000010 */  b          .L001F4BC0
     /* F49B4 001F4834 2D980000 */   daddu     $s3, $zero, $zero
@@ -1229,7 +1229,7 @@ glabel func_001F38F0
     /* F4C8C 001F4B0C F001A0E7 */   swc1      $f0, 0x1F0($sp)
     /* F4C90 001F4B10 29004010 */  beqz       $v0, .L001F4BB8
     /* F4C94 001F4B14 78010424 */   addiu     $a0, $zero, 0x178
-    /* F4C98 001F4B18 D0C3060C */  jal        func_001B0F40
+    /* F4C98 001F4B18 D0C3060C */  jal        __nw__7CObjectFUi
     /* F4C9C 001F4B1C 00000000 */   nop
     /* F4CA0 001F4B20 05004010 */  beqz       $v0, .L001F4B38
     /* F4CA4 001F4B24 2D204000 */   daddu     $a0, $v0, $zero

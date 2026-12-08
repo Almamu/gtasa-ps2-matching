@@ -18,7 +18,7 @@ dlabel __vt__26CTaskComplexOpenDriverDoor
     /* 560470 006602F0 40674200 */ .word func_00426740
     /* 560474 006602F4 20CC3F00 */ .word func_003FCC20
     /* 560478 006602F8 10774200 */ .word func_00427710
-    /* 56047C 006602FC C0684200 */ .word func_004268C0
+    /* 56047C 006602FC C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560480 00660300 208A4200 */ .word ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560484 00660304 808E4200 */ .word func_00428E80
     /* 560488 00660308 00000000 */ .word 0x00000000

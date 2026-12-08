@@ -11,7 +11,7 @@ nonmatching func_001B0F50, 0x8
 
 glabel func_001B0F50
     /* B10D0 001B0F50 24D80608 */  j          func_001B6090
-    /* B10D4 001B0F54 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* B10D4 001B0F54 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
 endlabel func_001B0F50
     /* B10D8 001B0F58 00000000 */  nop
     /* B10DC 001B0F5C 00000000 */  nop

@@ -90,7 +90,7 @@ glabel func_00485E10
     /* 3860B8 00485F38 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 3860BC 00485F3C 00688344 */  mtc1       $v1, $f13
     /* 3860C0 00485F40 00788244 */  mtc1       $v0, $f15
-    /* 3860C4 00485F44 7C560F0C */  jal        func_003D59F0
+    /* 3860C4 00485F44 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 3860C8 00485F48 020B0046 */   mul.s     $f12, $f1, $f0
     /* 3860CC 00485F4C 01001026 */  addiu      $s0, $s0, 0x1
   .L00485F50:

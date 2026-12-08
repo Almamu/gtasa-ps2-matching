@@ -297,7 +297,7 @@ glabel func_00246700
     /* 146CB8 00246B38 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146CBC 00246B3C 00000000 */  nop
   .L00246B40:
-    /* 146CC0 00246B40 CC1C090C */  jal        func_00247330
+    /* 146CC0 00246B40 CC1C090C */  jal        drawMenu__Fv
     /* 146CC4 00246B44 00000000 */   nop
     /* 146CC8 00246B48 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 146CCC 00246B4C 01000224 */  addiu      $v0, $zero, 0x1
@@ -361,14 +361,14 @@ glabel func_00246700
     /* 146DA4 00246C24 01000224 */  addiu      $v0, $zero, 0x1
     /* 146DA8 00246C28 0B006214 */  bne        $v1, $v0, .L00246C58
     /* 146DAC 00246C2C 7000013C */   lui       $at, %hi(D_006FFAA9)
-    /* 146DB0 00246C30 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 146DB0 00246C30 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 146DB4 00246C34 A9FA22A0 */  sb         $v0, %lo(D_006FFAA9)($at)
-    /* 146DB8 00246C38 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 146DB8 00246C38 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 146DBC 00246C3C 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 146DC0 00246C40 B8B08527 */  addiu      $a1, $gp, %gp_rel(D_006662A8)
     /* 146DC4 00246C44 ACFA22A0 */  sb         $v0, %lo(D_006FFAAC)($at)
     /* 146DC8 00246C48 2D300000 */  daddu      $a2, $zero, $zero
-    /* 146DCC 00246C4C 58FA080C */  jal        func_0023E960
+    /* 146DCC 00246C4C 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 146DD0 00246C50 2D380000 */   daddu     $a3, $zero, $zero
     /* 146DD4 00246C54 00000000 */  nop
   .L00246C58:

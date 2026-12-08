@@ -121,7 +121,7 @@ glabel func_00413210
     /* 313514 00413394 06004010 */  beqz       $v0, .L004133B0
     /* 313518 00413398 2D206002 */   daddu     $a0, $s3, $zero
     /* 31351C 0041339C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 313520 004133A0 444C100C */  jal        func_00413110
+    /* 313520 004133A0 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313524 004133A4 2D304002 */   daddu     $a2, $s2, $zero
     /* 313528 004133A8 02000010 */  b          .L004133B4
     /* 31352C 004133AC 00000000 */   nop

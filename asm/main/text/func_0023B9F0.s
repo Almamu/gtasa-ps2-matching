@@ -196,7 +196,7 @@ glabel func_0023B9F0
     /* 13BE08 0023BC88 A5FA22A0 */  sb         $v0, %lo(D_006FFAA5)($at)
     /* 13BE0C 0023BC8C C801A627 */  addiu      $a2, $sp, 0x1C8
     /* 13BE10 0023BC90 C401A727 */  addiu      $a3, $sp, 0x1C4
-    /* 13BE14 0023BC94 64F8080C */  jal        func_0023E190
+    /* 13BE14 0023BC94 64F8080C */  jal        CalculateMapLimits__12CMenuManagerFPfPfPfPf
     /* 13BE18 0023BC98 C001A827 */   addiu     $t0, $sp, 0x1C0
     /* 13BE1C 0023BC9C A043023C */  lui        $v0, (0x43A00000 >> 16)
     /* 13BE20 0023BCA0 00108244 */  mtc1       $v0, $f2
@@ -1096,7 +1096,7 @@ glabel func_0023B9F0
     /* 13CB3C 0023C9BC CC01A527 */  addiu      $a1, $sp, 0x1CC
     /* 13CB40 0023C9C0 C801A627 */  addiu      $a2, $sp, 0x1C8
     /* 13CB44 0023C9C4 C401A727 */  addiu      $a3, $sp, 0x1C4
-    /* 13CB48 0023C9C8 64F8080C */  jal        func_0023E190
+    /* 13CB48 0023C9C8 64F8080C */  jal        CalculateMapLimits__12CMenuManagerFPfPfPfPf
     /* 13CB4C 0023C9CC C001A827 */   addiu     $t0, $sp, 0x1C0
     /* 13CB50 0023C9D0 C401A1C7 */  lwc1       $f1, 0x1C4($sp)
     /* 13CB54 0023C9D4 7042023C */  lui        $v0, (0x42700000 >> 16)
@@ -1505,7 +1505,7 @@ glabel func_0023B9F0
     /* 13D100 0023CF80 2D200000 */   daddu     $a0, $zero, $zero
     /* 13D104 0023CF84 D823090C */  jal        GetPad__4CPadFi
     /* 13D108 0023CF88 00000000 */   nop
-    /* 13D10C 0023CF8C 8C24090C */  jal        func_00249230
+    /* 13D10C 0023CF8C 8C24090C */  jal        GetAnalogueLeftRight__4CPadFv
     /* 13D110 0023CF90 2D204000 */   daddu     $a0, $v0, $zero
     /* 13D114 0023CF94 3C140200 */  dsll32     $v0, $v0, 16
     /* 13D118 0023CF98 3F140200 */  dsra32     $v0, $v0, 16
@@ -1528,7 +1528,7 @@ glabel func_0023B9F0
     /* 13D150 0023CFD0 2D200000 */   daddu     $a0, $zero, $zero
     /* 13D154 0023CFD4 D823090C */  jal        GetPad__4CPadFi
     /* 13D158 0023CFD8 00000000 */   nop
-    /* 13D15C 0023CFDC 8C24090C */  jal        func_00249230
+    /* 13D15C 0023CFDC 8C24090C */  jal        GetAnalogueLeftRight__4CPadFv
     /* 13D160 0023CFE0 2D204000 */   daddu     $a0, $v0, $zero
     /* 13D164 0023CFE4 3C140200 */  dsll32     $v0, $v0, 16
     /* 13D168 0023CFE8 3F140200 */  dsra32     $v0, $v0, 16
@@ -1551,7 +1551,7 @@ glabel func_0023B9F0
     /* 13D1A0 0023D020 2D200000 */   daddu     $a0, $zero, $zero
     /* 13D1A4 0023D024 D823090C */  jal        GetPad__4CPadFi
     /* 13D1A8 0023D028 00000000 */   nop
-    /* 13D1AC 0023D02C D824090C */  jal        func_00249360
+    /* 13D1AC 0023D02C D824090C */  jal        GetAnalogueUpDown__4CPadFv
     /* 13D1B0 0023D030 2D204000 */   daddu     $a0, $v0, $zero
     /* 13D1B4 0023D034 3C140200 */  dsll32     $v0, $v0, 16
     /* 13D1B8 0023D038 3F140200 */  dsra32     $v0, $v0, 16
@@ -1574,7 +1574,7 @@ glabel func_0023B9F0
     /* 13D1F0 0023D070 2D200000 */   daddu     $a0, $zero, $zero
     /* 13D1F4 0023D074 D823090C */  jal        GetPad__4CPadFi
     /* 13D1F8 0023D078 00000000 */   nop
-    /* 13D1FC 0023D07C D824090C */  jal        func_00249360
+    /* 13D1FC 0023D07C D824090C */  jal        GetAnalogueUpDown__4CPadFv
     /* 13D200 0023D080 2D204000 */   daddu     $a0, $v0, $zero
     /* 13D204 0023D084 3C140200 */  dsll32     $v0, $v0, 16
     /* 13D208 0023D088 3F140200 */  dsra32     $v0, $v0, 16

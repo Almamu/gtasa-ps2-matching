@@ -16,7 +16,7 @@ glabel func_00242AB0
     /* 142C3C 00242ABC 1000B17F */  sq         $s1, 0x10($sp)
     /* 142C40 00242AC0 B449160C */  jal        func_005926D0
     /* 142C44 00242AC4 0000B07F */   sq        $s0, 0x0($sp)
-    /* 142C48 00242AC8 70A30A0C */  jal        func_002A8DC0
+    /* 142C48 00242AC8 70A30A0C */  jal        Shutdown__4CHudFv
     /* 142C4C 00242ACC 00000000 */   nop
     /* 142C50 00242AD0 54960A0C */  jal        func_002A5950
     /* 142C54 00242AD4 00000000 */   nop
@@ -32,7 +32,7 @@ glabel func_00242AB0
     /* 142C78 00242AF8 0200222A */  slti       $v0, $s1, 0x2
     /* 142C7C 00242AFC FAFF4014 */  bnez       $v0, .L00242AE8
     /* 142C80 00242B00 00000000 */   nop
-    /* 142C84 00242B04 306F0E0C */  jal        func_0039BCC0
+    /* 142C84 00242B04 306F0E0C */  jal        WriteVideoCardCapsFile__Fv
     /* 142C88 00242B08 00000000 */   nop
     /* 142C8C 00242B0C 2441040C */  jal        func_00110490
     /* 142C90 00242B10 00000000 */   nop

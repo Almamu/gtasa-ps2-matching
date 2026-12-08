@@ -20,9 +20,9 @@ glabel func_00580AF0
     /* 480C8C 00580B0C 2004160C */  jal        func_00581080
     /* 480C90 00580B10 2D200002 */   daddu     $a0, $s0, $zero
     /* 480C94 00580B14 1C004010 */  beqz       $v0, .L00580B88
-    /* 480C98 00580B18 8800043C */   lui       $a0, %hi(D_00881A40)
+    /* 480C98 00580B18 8800043C */   lui       $a0, %hi(AERadioTrackManager)
     /* 480C9C 00580B1C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 480CA0 00580B20 401A8424 */  addiu      $a0, $a0, %lo(D_00881A40)
+    /* 480CA0 00580B20 401A8424 */  addiu      $a0, $a0, %lo(AERadioTrackManager)
     /* 480CA4 00580B24 2C95150C */  jal        func_005654B0
     /* 480CA8 00580B28 01000624 */   addiu     $a2, $zero, 0x1
     /* 480CAC 00580B2C 2004160C */  jal        func_00581080
@@ -34,10 +34,10 @@ glabel func_00580AF0
     /* 480CC0 00580B40 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 480CC4 00580B44 F05E150C */  jal        func_00557BC0
     /* 480CC8 00580B48 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
-    /* 480CCC 00580B4C 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 480CCC 00580B4C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 480CD0 00580B50 2D284000 */  daddu      $a1, $v0, $zero
     /* 480CD4 00580B54 4092150C */  jal        func_00564900
-    /* 480CD8 00580B58 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 480CD8 00580B58 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 480CDC 00580B5C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 480CE0 00580B60 B85D150C */  jal        func_005576E0
     /* 480CE4 00580B64 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
@@ -97,9 +97,9 @@ glabel func_00580AF0
   .L00580C30:
     /* 480DB0 00580C30 540D160C */  jal        func_00583550
     /* 480DB4 00580C34 D8040426 */   addiu     $a0, $s0, 0x4D8
-    /* 480DB8 00580C38 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 480DB8 00580C38 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 480DBC 00580C3C 5493150C */  jal        func_00564D50
-    /* 480DC0 00580C40 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 480DC0 00580C40 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 480DC4 00580C44 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 480DC8 00580C48 0051160C */  jal        Reset__23CAEAmbienceTrackManagerFv
     /* 480DCC 00580C4C 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
@@ -115,7 +115,7 @@ glabel func_00580AF0
     /* 480DF4 00580C74 00688244 */  mtc1       $v0, $f13
     /* 480DF8 00580C78 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 480DFC 00580C7C 23000524 */   addiu     $a1, $zero, 0x23
-    /* 480E00 00580C80 7C67150C */  jal        func_00559DF0
+    /* 480E00 00580C80 7C67150C */  jal        Reset__22CAEFrontendAudioEntityFv
     /* 480E04 00580C84 B4000426 */   addiu     $a0, $s0, 0xB4
     /* 480E08 00580C88 D038160C */  jal        func_0058E340
     /* 480E0C 00580C8C AC020426 */   addiu     $a0, $s0, 0x2AC
@@ -133,7 +133,7 @@ glabel func_00580AF0
     /* 480E3C 00580CBC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 480E40 00580CC0 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 480E44 00580CC4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 480E48 00580CC8 B4A9150C */  jal        func_0056A6D0
+    /* 480E48 00580CC8 B4A9150C */  jal        PauseManually__15CAESoundManagerFUc
     /* 480E4C 00580CCC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 480E50 00580CD0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 480E54 00580CD4 020003A2 */  sb         $v1, 0x2($s0)

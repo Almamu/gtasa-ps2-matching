@@ -9,7 +9,7 @@ nonmatching __vt__36CTaskComplexSeekCoverUntilTargetDead
 dlabel __vt__36CTaskComplexSeekCoverUntilTargetDead
     /* 55EC80 0065EB00 00000000 */ .word 0x00000000
     /* 55EC84 0065EB04 00000000 */ .word 0x00000000
-    /* 55EC88 0065EB08 B0654100 */ .word func_004165B0
+    /* 55EC88 0065EB08 B0654100 */ .word __dt__36CTaskComplexSeekCoverUntilTargetDeadFv
     /* 55EC8C 0065EB0C 006E4100 */ .word func_00416E00
     /* 55EC90 0065EB10 70B02B00 */ .word func_002BB070
     /* 55EC94 0065EB14 80B02B00 */ .word func_002BB080

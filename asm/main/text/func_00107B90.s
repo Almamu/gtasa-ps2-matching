@@ -46,7 +46,7 @@ glabel AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
   .L00107C10:
     /* 7D90 00107C10 07006010 */  beqz       $v1, .L00107C30
     /* 7D94 00107C14 2D200002 */   daddu     $a0, $s0, $zero
-    /* 7D98 00107C18 B02A040C */  jal        func_0010AAC0
+    /* 7D98 00107C18 B02A040C */  jal        SyncAnimation__21CAnimBlendAssociationFP21CAnimBlendAssociation
     /* 7D9C 00107C1C 00000000 */   nop
     /* 7DA0 00107C20 2A000296 */  lhu        $v0, 0x2A($s0)
     /* 7DA4 00107C24 01004234 */  ori        $v0, $v0, 0x1
@@ -54,14 +54,14 @@ glabel AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
     /* 7DAC 00107C2C 2A0002A6 */   sh        $v0, 0x2A($s0)
   .L00107C30:
     /* 7DB0 00107C30 00608044 */  mtc1       $zero, $f12
-    /* 7DB4 00107C34 C42A040C */  jal        func_0010AB10
+    /* 7DB4 00107C34 C42A040C */  jal        Start__21CAnimBlendAssociationFf
     /* 7DB8 00107C38 2D200002 */   daddu     $a0, $s0, $zero
     /* 7DBC 00107C3C 06000010 */  b          .L00107C58
     /* 7DC0 00107C40 00000000 */   nop
     /* 7DC4 00107C44 00000000 */  nop
   .L00107C48:
     /* 7DC8 00107C48 00608044 */  mtc1       $zero, $f12
-    /* 7DCC 00107C4C C42A040C */  jal        func_0010AB10
+    /* 7DCC 00107C4C C42A040C */  jal        Start__21CAnimBlendAssociationFf
     /* 7DD0 00107C50 2D200002 */   daddu     $a0, $s0, $zero
     /* 7DD4 00107C54 00000000 */  nop
   .L00107C58:

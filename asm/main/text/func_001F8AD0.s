@@ -125,9 +125,9 @@ glabel func_001F8AD0
     /* F8E04 001F8C84 6F00013C */  lui        $at, %hi(D_006F4E4C)
     /* F8E08 001F8C88 B8D8070C */  jal        Init__14CStuckCarCheckFv
     /* F8E0C 001F8C8C 4C4E20AC */   sw        $zero, %lo(D_006F4E4C)($at)
-    /* F8E10 001F8C90 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* F8E10 001F8C90 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* F8E14 001F8C94 D83F130C */  jal        Init__17CScriptsForBrainsFv
-    /* F8E18 001F8C98 90508424 */   addiu     $a0, $a0, %lo(D_006F5090)
+    /* F8E18 001F8C98 90508424 */   addiu     $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* F8E1C 001F8C9C 6F00043C */  lui        $a0, %hi(D_006F5610)
     /* F8E20 001F8CA0 D002140C */  jal        Initialise__22CScriptResourceManagerFv
     /* F8E24 001F8CA4 10568424 */   addiu     $a0, $a0, %lo(D_006F5610)
@@ -183,9 +183,9 @@ glabel func_001F8AD0
     /* F8EE8 001F8D68 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* F8EEC 001F8D6C 2D880000 */  daddu      $s1, $zero, $zero
   .L001F8D70:
-    /* F8EF0 001F8D70 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* F8EF0 001F8D70 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* F8EF4 001F8D74 6C03090C */  jal        func_00240DB0
-    /* F8EF8 001F8D78 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* F8EF8 001F8D78 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* F8EFC 001F8D7C 22004010 */  beqz       $v0, .L001F8E08
     /* F8F00 001F8D80 2D200000 */   daddu     $a0, $zero, $zero
     /* F8F04 001F8D84 245E0F0C */  jal        func_003D7890

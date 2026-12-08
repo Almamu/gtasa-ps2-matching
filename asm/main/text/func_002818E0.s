@@ -37,7 +37,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181AC0 00281940 0000938C */  lw         $s3, 0x0($a0)
     /* 181AC4 00281944 98AF040C */  jal        __ct__9CColModelFv
     /* 181AC8 00281948 7001A427 */   addiu     $a0, $sp, 0x170
-    /* 181ACC 0028194C 00AD040C */  jal        func_0012B400
+    /* 181ACC 0028194C 00AD040C */  jal        __ct__14CCollisionDataFv
     /* 181AD0 00281950 5001A427 */   addiu     $a0, $sp, 0x150
     /* 181AD4 00281954 94098293 */  lbu        $v0, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 181AD8 00281958 15004010 */  beqz       $v0, .L002819B0

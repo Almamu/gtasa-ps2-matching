@@ -83,19 +83,19 @@ glabel func_0045A5C0
     /* 35A844 0045A6C4 00000000 */   nop
     /* 35A848 0045A6C8 0C004010 */  beqz       $v0, .L0045A6FC
     /* 35A84C 0045A6CC 2D284000 */   daddu     $a1, $v0, $zero
-    /* 35A850 0045A6D0 6500013C */  lui        $at, %hi(D_00651308)
+    /* 35A850 0045A6D0 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 35A854 0045A6D4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 35A858 0045A6D8 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 35A858 0045A6D8 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 35A85C 0045A6DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 35A860 0045A6E0 10004626 */  addiu      $a2, $s2, 0x10
     /* 35A864 0045A6E4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 35A868 0045A6E8 6500013C */  lui        $at, %hi(D_00651310)
-    /* 35A86C 0045A6EC 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 35A868 0045A6E8 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 35A86C 0045A6EC 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 35A870 0045A6F0 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 35A874 0045A6F4 2D400000 */   daddu     $t0, $zero, $zero
     /* 35A878 0045A6F8 2D284000 */  daddu      $a1, $v0, $zero
   .L0045A6FC:
-    /* 35A87C 0045A6FC F07C100C */  jal        func_0041F3C0
+    /* 35A87C 0045A6FC F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 35A880 0045A700 2D202002 */   daddu     $a0, $s1, $zero
     /* 35A884 0045A704 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35A888 0045A708 80000424 */   addiu     $a0, $zero, 0x80
@@ -109,7 +109,7 @@ glabel func_0045A5C0
     /* 35A8A8 0045A728 10004526 */   addiu     $a1, $s2, 0x10
     /* 35A8AC 0045A72C 2D284000 */  daddu      $a1, $v0, $zero
   .L0045A730:
-    /* 35A8B0 0045A730 F07C100C */  jal        func_0041F3C0
+    /* 35A8B0 0045A730 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 35A8B4 0045A734 2D202002 */   daddu     $a0, $s1, $zero
     /* 35A8B8 0045A738 2D102002 */  daddu      $v0, $s1, $zero
   .L0045A73C:

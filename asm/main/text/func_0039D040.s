@@ -50,9 +50,9 @@ glabel func_0039D040
     /* 29D24C 0039D0CC F8FFE014 */  bnez       $a3, .L0039D0B0
     /* 29D250 0039D0D0 1000A524 */   addiu     $a1, $a1, 0x10
   .L0039D0D4:
-    /* 29D254 0039D0D4 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 29D254 0039D0D4 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 29D258 0039D0D8 1C12848F */  lw         $a0, %gp_rel(D_0066C40C)($gp)
-    /* 29D25C 0039D0DC B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 29D25C 0039D0DC B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 29D260 0039D0E0 0300053C */  lui        $a1, (0x3011E >> 16)
     /* 29D264 0039D0E4 4401628C */  lw         $v0, 0x144($v1)
     /* 29D268 0039D0E8 09F84000 */  jalr       $v0

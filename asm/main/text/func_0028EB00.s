@@ -71,7 +71,7 @@ glabel GetWheelPosn__17CVehicleModelInfoFiR7CVectorb
   .L0028EBE8:
     /* 18ED68 0028EBE8 2D200002 */  daddu      $a0, $s0, $zero
     /* 18ED6C 0028EBEC 10002526 */  addiu      $a1, $s1, 0x10
-    /* 18ED70 0028EBF0 B6D40C0C */  jal        func_003352D8
+    /* 18ED70 0028EBF0 B6D40C0C */  jal        RwMatrixTransform
     /* 18ED74 0028EBF4 02000624 */   addiu     $a2, $zero, 0x2
     /* 18ED78 0028EBF8 0400318E */  lw         $s1, 0x4($s1)
     /* 18ED7C 0028EBFC FAFF2016 */  bnez       $s1, .L0028EBE8

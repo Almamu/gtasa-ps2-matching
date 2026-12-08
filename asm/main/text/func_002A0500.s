@@ -21,7 +21,7 @@ glabel func_002A0500
     /* 1A06A0 002A0520 00000000 */   nop
     /* 1A06A4 002A0524 488B0A0C */  jal        func_002A2D20
     /* 1A06A8 002A0528 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1A06AC 002A052C 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
+    /* 1A06AC 002A052C 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1A06B0 002A0530 8B046014 */  bnez       $v1, .L002A1760
     /* 1A06B4 002A0534 00000000 */   nop
     /* 1A06B8 002A0538 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
@@ -479,7 +479,7 @@ glabel func_002A0500
     /* 1A0D54 002A0BD4 000040A4 */  sh         $zero, 0x0($v0)
     /* 1A0D58 002A0BD8 0000248E */  lw         $a0, 0x0($s1)
     /* 1A0D5C 002A0BDC EC00ACC7 */  lwc1       $f12, 0xEC($sp)
-    /* 1A0D60 002A0BE0 C0870A0C */  jal        func_002A1F00
+    /* 1A0D60 002A0BE0 C0870A0C */  jal        RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A0D64 002A0BE4 D000A527 */   addiu     $a1, $sp, 0xD0
     /* 1A0D68 002A0BE8 0000238E */  lw         $v1, 0x0($s1)
     /* 1A0D6C 002A0BEC 1400628C */  lw         $v0, 0x14($v1)
@@ -506,7 +506,7 @@ glabel func_002A0500
     /* 1A0DB4 002A0C34 00000000 */  nop
   .L002A0C38:
     /* 1A0DB8 002A0C38 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1A0DBC 002A0C3C 8C870A0C */  jal        func_002A1E30
+    /* 1A0DBC 002A0C3C 8C870A0C */  jal        SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
     /* 1A0DC0 002A0C40 06030046 */   mov.s     $f12, $f0
     /* 1A0DC4 002A0C44 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A0DC8 002A0C48 7000013C */  lui        $at, %hi(D_006FE75C)
@@ -521,7 +521,7 @@ glabel func_002A0500
     /* 1A0DEC 002A0C6C D823090C */  jal        GetPad__4CPadFi
     /* 1A0DF0 002A0C70 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A0DF4 002A0C74 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1A0DF8 002A0C78 C423090C */  jal        func_00248F10
+    /* 1A0DF8 002A0C78 C423090C */  jal        StopShaking__4CPadFs
     /* 1A0DFC 002A0C7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A0E00 002A0C80 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A0E04 002A0C84 00000000 */   nop
@@ -808,7 +808,7 @@ glabel func_002A0500
     /* 1A120C 002A108C D0020424 */   addiu     $a0, $zero, 0x2D0
     /* 1A1210 002A1090 0000248E */  lw         $a0, 0x0($s1)
     /* 1A1214 002A1094 EC00ACC7 */  lwc1       $f12, 0xEC($sp)
-    /* 1A1218 002A1098 C0870A0C */  jal        func_002A1F00
+    /* 1A1218 002A1098 C0870A0C */  jal        RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A121C 002A109C C000A527 */   addiu     $a1, $sp, 0xC0
     /* 1A1220 002A10A0 0000238E */  lw         $v1, 0x0($s1)
     /* 1A1224 002A10A4 1400628C */  lw         $v0, 0x14($v1)
@@ -835,7 +835,7 @@ glabel func_002A0500
     /* 1A126C 002A10EC 00000000 */  nop
   .L002A10F0:
     /* 1A1270 002A10F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1A1274 002A10F4 8C870A0C */  jal        func_002A1E30
+    /* 1A1274 002A10F4 8C870A0C */  jal        SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
     /* 1A1278 002A10F8 06030046 */   mov.s     $f12, $f0
     /* 1A127C 002A10FC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A1280 002A1100 7000013C */  lui        $at, %hi(D_006FE75C)
@@ -850,7 +850,7 @@ glabel func_002A0500
     /* 1A12A4 002A1124 D823090C */  jal        GetPad__4CPadFi
     /* 1A12A8 002A1128 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A12AC 002A112C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1A12B0 002A1130 C423090C */  jal        func_00248F10
+    /* 1A12B0 002A1130 C423090C */  jal        StopShaking__4CPadFs
     /* 1A12B4 002A1134 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A12B8 002A1138 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A12BC 002A113C 00000000 */   nop
@@ -1028,7 +1028,7 @@ glabel func_002A0500
     /* 1A1544 002A13C4 00000000 */   nop
     /* 1A1548 002A13C8 0000248E */  lw         $a0, 0x0($s1)
     /* 1A154C 002A13CC EC00ACC7 */  lwc1       $f12, 0xEC($sp)
-    /* 1A1550 002A13D0 C0870A0C */  jal        func_002A1F00
+    /* 1A1550 002A13D0 C0870A0C */  jal        RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A1554 002A13D4 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 1A1558 002A13D8 0000238E */  lw         $v1, 0x0($s1)
     /* 1A155C 002A13DC 1400628C */  lw         $v0, 0x14($v1)
@@ -1055,7 +1055,7 @@ glabel func_002A0500
     /* 1A15A4 002A1424 00000000 */  nop
   .L002A1428:
     /* 1A15A8 002A1428 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1A15AC 002A142C 8C870A0C */  jal        func_002A1E30
+    /* 1A15AC 002A142C 8C870A0C */  jal        SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
     /* 1A15B0 002A1430 06030046 */   mov.s     $f12, $f0
     /* 1A15B4 002A1434 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A15B8 002A1438 7000013C */  lui        $at, %hi(D_006FE75C)
@@ -1070,7 +1070,7 @@ glabel func_002A0500
     /* 1A15DC 002A145C D823090C */  jal        GetPad__4CPadFi
     /* 1A15E0 002A1460 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A15E4 002A1464 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1A15E8 002A1468 C423090C */  jal        func_00248F10
+    /* 1A15E8 002A1468 C423090C */  jal        StopShaking__4CPadFs
     /* 1A15EC 002A146C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A15F0 002A1470 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A15F4 002A1474 00000000 */   nop

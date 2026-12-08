@@ -179,7 +179,7 @@ glabel func_00891F30
     /* 4818 00892198 181390AF */  sw         $s0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 481C 0089219C 00000000 */  nop
   .L008921A0:
-    /* 4820 008921A0 4CF5110C */  jal        func_0047D530
+    /* 4820 008921A0 4CF5110C */  jal        LoadEventIndices__19CDecisionMakerTypesFv
     /* 4824 008921A4 1813848F */   lw        $a0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4828 008921A8 2D800000 */  daddu      $s0, $zero, $zero
     /* 482C 008921AC 00000000 */  nop

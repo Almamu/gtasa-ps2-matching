@@ -1174,7 +1174,7 @@ glabel func_00204CE0
     /* 105F50 00205DD0 2D200000 */   daddu     $a0, $zero, $zero
     /* 105F54 00205DD4 D823090C */  jal        GetPad__4CPadFi
     /* 105F58 00205DD8 00000000 */   nop
-    /* 105F5C 00205DDC 8C29090C */  jal        func_0024A630
+    /* 105F5C 00205DDC 8C29090C */  jal        TargetJustDown__4CPadFv
     /* 105F60 00205DE0 2D204000 */   daddu     $a0, $v0, $zero
     /* 105F64 00205DE4 88004010 */  beqz       $v0, .L00206008
     /* 105F68 00205DE8 00000000 */   nop
@@ -1231,7 +1231,7 @@ glabel func_00204CE0
     /* 10601C 00205E9C D823090C */  jal        GetPad__4CPadFi
     /* 106020 00205EA0 00000000 */   nop
     /* 106024 00205EA4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 106028 00205EA8 1427090C */  jal        func_00249C50
+    /* 106028 00205EA8 1427090C */  jal        GetWeapon__4CPadFP10CPlayerPed
     /* 10602C 00205EAC 2D284002 */   daddu     $a1, $s2, $zero
     /* 106030 00205EB0 1B004014 */  bnez       $v0, .L00205F20
     /* 106034 00205EB4 00000000 */   nop
@@ -1322,7 +1322,7 @@ glabel func_00204CE0
     /* 106168 00205FE8 D823090C */  jal        GetPad__4CPadFi
     /* 10616C 00205FEC 640582A3 */   sb        $v0, %gp_rel(D_0066B754)($gp)
     /* 106170 00205FF0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 106174 00205FF4 1427090C */  jal        func_00249C50
+    /* 106174 00205FF4 1427090C */  jal        GetWeapon__4CPadFP10CPlayerPed
     /* 106178 00205FF8 2D284002 */   daddu     $a1, $s2, $zero
     /* 10617C 00205FFC 02004010 */  beqz       $v0, .L00206008
     /* 106180 00206000 00000000 */   nop

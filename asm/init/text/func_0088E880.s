@@ -96,7 +96,7 @@ glabel func_0088E880
     /* 1044 0088E9C4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1048 0088E9C8 9C05040C */  jal        func_00101670
     /* 104C 0088E9CC 03000424 */   addiu     $a0, $zero, 0x3
-    /* 1050 0088E9D0 D820040C */  jal        func_00108360
+    /* 1050 0088E9D0 D820040C */  jal        LoadAnimFiles__12CAnimManagerFv
     /* 1054 0088E9D4 00000000 */   nop
     /* 1058 0088E9D8 B005040C */  jal        func_001016C0
     /* 105C 0088E9DC 00000000 */   nop

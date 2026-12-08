@@ -115,7 +115,7 @@ glabel GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* E2068 001E1EE8 05004128 */  slti       $at, $v0, 0x5
     /* E206C 001E1EEC 5E012010 */  beqz       $at, .L001E2468
     /* E2070 001E1EF0 F0090424 */   addiu     $a0, $zero, 0x9F0
-    /* E2074 001E1EF4 E09E050C */  jal        func_00167B80
+    /* E2074 001E1EF4 E09E050C */  jal        __nw__8CVehicleFUi
     /* E2078 001E1EF8 00000000 */   nop
     /* E207C 001E1EFC 06004010 */  beqz       $v0, .L001E1F18
     /* E2080 001E1F00 01000624 */   addiu     $a2, $zero, 0x1
@@ -439,7 +439,7 @@ glabel GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* E2540 001E23C0 300422A2 */  sb         $v0, 0x430($s1)
     /* E2544 001E23C4 7C03828F */  lw         $v0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
     /* E2548 001E23C8 01004224 */  addiu      $v0, $v0, 0x1
-    /* E254C 001E23CC 2CF5060C */  jal        func_001BD4B0
+    /* E254C 001E23CC 2CF5060C */  jal        AddAmbulanceOccupants__6CCarAIFP8CVehicle
     /* E2550 001E23D0 7C0382AF */   sw        $v0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
     /* E2554 001E23D4 35042492 */  lbu        $a0, 0x435($s1)
     /* E2558 001E23D8 7FFF0224 */  addiu      $v0, $zero, -0x81
@@ -458,7 +458,7 @@ glabel GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* E2588 001E2408 300422A2 */  sb         $v0, 0x430($s1)
     /* E258C 001E240C 8003828F */  lw         $v0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* E2590 001E2410 01004224 */  addiu      $v0, $v0, 0x1
-    /* E2594 001E2414 7CF5060C */  jal        func_001BD5F0
+    /* E2594 001E2414 7CF5060C */  jal        AddFiretruckOccupants__6CCarAIFP8CVehicle
     /* E2598 001E2418 800382AF */   sw        $v0, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
     /* E259C 001E241C 35042492 */  lbu        $a0, 0x435($s1)
     /* E25A0 001E2420 7FFF0224 */  addiu      $v0, $zero, -0x81
@@ -469,7 +469,7 @@ glabel GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
     /* E25B4 001E2434 350422A2 */   sb        $v0, 0x435($s1)
   .L001E2438:
     /* E25B8 001E2438 2D202002 */  daddu      $a0, $s1, $zero
-    /* E25BC 001E243C E4F3060C */  jal        func_001BCF90
+    /* E25BC 001E243C E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* E25C0 001E2440 2D280000 */   daddu     $a1, $zero, $zero
     /* E25C4 001E2444 35042492 */  lbu        $a0, 0x435($s1)
     /* E25C8 001E2448 7FFF0224 */  addiu      $v0, $zero, -0x81

@@ -10,8 +10,8 @@
 nonmatching func_0024AB90, 0x40
 
 glabel func_0024AB90
-    /* 14AD10 0024AB90 7000013C */  lui        $at, %hi(D_00700C40)
-    /* 14AD14 0024AB94 400C2384 */  lh         $v1, %lo(D_00700C40)($at)
+    /* 14AD10 0024AB90 7000013C */  lui        $at, %hi(Pads)
+    /* 14AD14 0024AB94 400C2384 */  lh         $v1, %lo(Pads)($at)
     /* 14AD18 0024AB98 10006128 */  slti       $at, $v1, 0x10
     /* 14AD1C 0024AB9C 08002014 */  bnez       $at, .L0024ABC0
     /* 14AD20 0024ABA0 00000000 */   nop

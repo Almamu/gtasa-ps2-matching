@@ -19,23 +19,23 @@ glabel func_002FED80
     /* 1FEF18 002FED98 2D80A000 */  daddu      $s0, $a1, $zero
     /* 1FEF1C 002FED9C 0A000012 */  beqz       $s0, .L002FEDC8
     /* 1FEF20 002FEDA0 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 1FEF24 002FEDA4 E09E050C */  jal        func_00167B80
+    /* 1FEF24 002FEDA4 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1FEF28 002FEDA8 800A0424 */   addiu     $a0, $zero, 0xA80
     /* 1FEF2C 002FEDAC 04004010 */  beqz       $v0, .L002FEDC0
     /* 1FEF30 002FEDB0 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FEF34 002FEDB4 E8010524 */  addiu      $a1, $zero, 0x1E8
-    /* 1FEF38 002FEDB8 74EC0B0C */  jal        func_002FB1D0
+    /* 1FEF38 002FEDB8 74EC0B0C */  jal        __ct__5CHeliFiUc
     /* 1FEF3C 002FEDBC 04000624 */   addiu     $a2, $zero, 0x4
   .L002FEDC0:
     /* 1FEF40 002FEDC0 0B000010 */  b          .L002FEDF0
     /* 1FEF44 002FEDC4 2D884000 */   daddu     $s1, $v0, $zero
   .L002FEDC8:
-    /* 1FEF48 002FEDC8 E09E050C */  jal        func_00167B80
+    /* 1FEF48 002FEDC8 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1FEF4C 002FEDCC 800A0424 */   addiu     $a0, $zero, 0xA80
     /* 1FEF50 002FEDD0 05004010 */  beqz       $v0, .L002FEDE8
     /* 1FEF54 002FEDD4 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FEF58 002FEDD8 F1010524 */  addiu      $a1, $zero, 0x1F1
-    /* 1FEF5C 002FEDDC 74EC0B0C */  jal        func_002FB1D0
+    /* 1FEF5C 002FEDDC 74EC0B0C */  jal        __ct__5CHeliFiUc
     /* 1FEF60 002FEDE0 04000624 */   addiu     $a2, $zero, 0x4
     /* 1FEF64 002FEDE4 00000000 */  nop
   .L002FEDE8:

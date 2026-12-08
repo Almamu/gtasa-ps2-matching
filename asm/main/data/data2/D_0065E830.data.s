@@ -21,6 +21,6 @@ dlabel __vt__34CTaskComplexCarDriveMissionKillPed
     /* 55E9DC 0065E85C 20154300 */ .word func_00431520
     /* 55E9E0 0065E860 C0164300 */ .word func_004316C0
     /* 55E9E4 0065E864 E01C4300 */ .word SetUpCar__27CTaskComplexCarDriveMissionCFv
-    /* 55E9E8 0065E868 A0194300 */ .word func_004319A0
+    /* 55E9E8 0065E868 A0194300 */ .word CreateSubTaskCannotGetInCar__20CTaskComplexCarDriveCFP4CPed
     /* 55E9EC 0065E86C B0194300 */ .word func_004319B0
 enddlabel __vt__34CTaskComplexCarDriveMissionKillPed

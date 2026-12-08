@@ -1482,7 +1482,7 @@ glabel func_001346E0
     /* 35E0C 00135C8C 8004A627 */  addiu      $a2, $sp, 0x480
     /* 35E10 00135C90 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 35E14 00135C94 9004A727 */   addiu     $a3, $sp, 0x490
-    /* 35E18 00135C98 6CB80F0C */  jal        func_003EE1B0
+    /* 35E18 00135C98 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 35E1C 00135C9C 00000000 */   nop
     /* 35E20 00135CA0 2D204000 */  daddu      $a0, $v0, $zero
     /* 35E24 00135CA4 A001A527 */  addiu      $a1, $sp, 0x1A0
@@ -1496,7 +1496,7 @@ glabel func_001346E0
     /* 35E44 00135CC4 17004238 */  xori       $v0, $v0, 0x17
     /* 35E48 00135CC8 88AB0F0C */  jal        func_003EAE20
     /* 35E4C 00135CCC 0100482C */   sltiu     $t0, $v0, 0x1
-    /* 35E50 00135CD0 6CB80F0C */  jal        func_003EE1B0
+    /* 35E50 00135CD0 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 35E54 00135CD4 00000000 */   nop
     /* 35E58 00135CD8 2D204000 */  daddu      $a0, $v0, $zero
     /* 35E5C 00135CDC 6001A527 */  addiu      $a1, $sp, 0x160
@@ -1610,9 +1610,9 @@ glabel func_001346E0
     /* 35FF0 00135E70 00000000 */   nop
     /* 35FF4 00135E74 2D400000 */  daddu      $t0, $zero, $zero
   .L00135E78:
-    /* 35FF8 00135E78 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 35FF8 00135E78 8400043C */  lui        $a0, %hi(g_fx)
     /* 35FFC 00135E7C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 36000 00135E80 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 36000 00135E80 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 36004 00135E84 7004A627 */  addiu      $a2, $sp, 0x470
     /* 36008 00135E88 2422120C */  jal        func_00488890
     /* 3600C 00135E8C 6004A727 */   addiu     $a3, $sp, 0x460
@@ -1725,10 +1725,10 @@ glabel func_001346E0
     /* 36198 00136018 0C004010 */  beqz       $v0, .L0013604C
     /* 3619C 0013601C 00000000 */   nop
   .L00136020:
-    /* 361A0 00136020 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 361A0 00136020 8400043C */  lui        $a0, %hi(g_fx)
     /* 361A4 00136024 E003A527 */  addiu      $a1, $sp, 0x3E0
     /* 361A8 00136028 3C23120C */  jal        func_00488CF0
-    /* 361AC 0013602C 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
+    /* 361AC 0013602C 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 361B0 00136030 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 361B4 00136034 2D280000 */  daddu      $a1, $zero, $zero
     /* 361B8 00136038 00608044 */  mtc1       $zero, $f12

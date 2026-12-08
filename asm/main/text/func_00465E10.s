@@ -69,7 +69,7 @@ glabel func_00465E10
   .L00465EEC:
     /* 36606C 00465EEC 2D204002 */  daddu      $a0, $s2, $zero
   .L00465EF0:
-    /* 366070 00465EF0 001E090C */  jal        func_00247800
+    /* 366070 00465EF0 001E090C */  jal        SetInputOccured__4CPadFv
     /* 366074 00465EF4 00000000 */   nop
   .L00465EF8:
     /* 366078 00465EF8 6200023C */  lui        $v0, %hi(D_00625640)
@@ -85,7 +85,7 @@ glabel func_00465E10
     /* 3660A0 00465F20 B07E4224 */  addiu      $v0, $v0, %lo(ms_aAnimBlocks__12CAnimManager)
     /* 3660A4 00465F24 0800238E */  lw         $v1, 0x8($s1)
     /* 3660A8 00465F28 40190300 */  sll        $v1, $v1, 5
-    /* 3660AC 00465F2C 041E090C */  jal        func_00247810
+    /* 3660AC 00465F2C 041E090C */  jal        InputHowLongAgo__4CPadFv
     /* 3660B0 00465F30 21A04300 */   addu      $s4, $v0, $v1
     /* 3660B4 00465F34 2D904000 */  daddu      $s2, $v0, $zero
     /* 3660B8 00465F38 1127412A */  slti       $at, $s2, 0x2711

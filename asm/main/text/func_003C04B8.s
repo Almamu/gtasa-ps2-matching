@@ -11,7 +11,7 @@ nonmatching func_003C04B8, 0x1EC
 
 glabel func_003C04B8
     /* 2C0638 003C04B8 60FFBD27 */  addiu      $sp, $sp, -0xA0
-    /* 2C063C 003C04BC 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 2C063C 003C04BC 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 2C0640 003C04C0 7000B17F */  sq         $s1, 0x70($sp)
     /* 2C0644 003C04C4 5000B37F */  sq         $s3, 0x50($sp)
     /* 2C0648 003C04C8 2000B67F */  sq         $s6, 0x20($sp)
@@ -21,7 +21,7 @@ glabel func_003C04B8
     /* 2C0658 003C04D8 9000B4E7 */  swc1       $f20, 0x90($sp)
     /* 2C065C 003C04DC 2DB86000 */  daddu      $s7, $v1, $zero
     /* 2C0660 003C04E0 8000B07F */  sq         $s0, 0x80($sp)
-    /* 2C0664 003C04E4 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 2C0664 003C04E4 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 2C0668 003C04E8 6000B27F */  sq         $s2, 0x60($sp)
     /* 2C066C 003C04EC 0300053C */  lui        $a1, (0x3001B >> 16)
     /* 2C0670 003C04F0 4000B47F */  sq         $s4, 0x40($sp)
@@ -125,7 +125,7 @@ glabel func_003C04B8
     /* 2C07D8 003C0658 DFFF8014 */  bnez       $a0, .L003C05D8
     /* 2C07DC 003C065C 21A8A302 */   addu      $s5, $s5, $v1
   .L003C0660:
-    /* 2C07E0 003C0660 B050E326 */  addiu      $v1, $s7, %lo(D_008250B0)
+    /* 2C07E0 003C0660 B050E326 */  addiu      $v1, $s7, %lo(ourGlobals)
     /* 2C07E4 003C0664 3801628C */  lw         $v0, 0x138($v1)
     /* 2C07E8 003C0668 09F84000 */  jalr       $v0
     /* 2C07EC 003C066C 2D202002 */   daddu     $a0, $s1, $zero

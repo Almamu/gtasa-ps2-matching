@@ -262,7 +262,7 @@ glabel CreateFirstSubTask__25CTaskComplexKillPedOnFootFP4CPed
     /* 30B158 0040AFD8 1000438E */  lw         $v1, 0x10($s2)
     /* 30B15C 0040AFDC 2D284000 */  daddu      $a1, $v0, $zero
     /* 30B160 0040AFE0 CC05648C */  lw         $a0, 0x5CC($v1)
-    /* 30B164 0040AFE4 3001110C */  jal        func_004404C0
+    /* 30B164 0040AFE4 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 30B168 0040AFE8 2D300000 */   daddu     $a2, $zero, $zero
     /* 30B16C 0040AFEC 0C004492 */  lbu        $a0, 0xC($s2)
     /* 30B170 0040AFF0 01004230 */  andi       $v0, $v0, 0x1

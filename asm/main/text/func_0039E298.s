@@ -15,7 +15,7 @@ glabel func_0039E298
     /* 29E420 0039E2A0 2000B17F */  sq         $s1, 0x20($sp)
     /* 29E424 0039E2A4 2D808000 */  daddu      $s0, $a0, $zero
     /* 29E428 0039E2A8 1000B27F */  sq         $s2, 0x10($sp)
-    /* 29E42C 0039E2AC 8200113C */  lui        $s1, %hi(D_008250B0)
+    /* 29E42C 0039E2AC 8200113C */  lui        $s1, %hi(ourGlobals)
     /* 29E430 0039E2B0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 29E434 0039E2B4 0000038E */  lw         $v1, 0x0($s0)
     /* 29E438 0039E2B8 01006230 */  andi       $v0, $v1, 0x1
@@ -23,12 +23,12 @@ glabel func_0039E298
     /* 29E440 0039E2C0 1400128E */   lw        $s2, 0x14($s0)
     /* 29E444 0039E2C4 02006230 */  andi       $v0, $v1, 0x2
     /* 29E448 0039E2C8 06004014 */  bnez       $v0, .L0039E2E4
-    /* 29E44C 0039E2CC B0502326 */   addiu     $v1, $s1, %lo(D_008250B0)
-    /* 29E450 0039E2D0 B0502226 */  addiu      $v0, $s1, %lo(D_008250B0)
+    /* 29E44C 0039E2CC B0502326 */   addiu     $v1, $s1, %lo(ourGlobals)
+    /* 29E450 0039E2D0 B0502226 */  addiu      $v0, $s1, %lo(ourGlobals)
     /* 29E454 0039E2D4 3801438C */  lw         $v1, 0x138($v0)
     /* 29E458 0039E2D8 09F86000 */  jalr       $v1
     /* 29E45C 0039E2DC 0C00048E */   lw        $a0, 0xC($s0)
-    /* 29E460 0039E2E0 B0502326 */  addiu      $v1, $s1, %lo(D_008250B0)
+    /* 29E460 0039E2E0 B0502326 */  addiu      $v1, $s1, %lo(ourGlobals)
   .L0039E2E4:
     /* 29E464 0039E2E4 3801628C */  lw         $v0, 0x138($v1)
     /* 29E468 0039E2E8 09F84000 */  jalr       $v0
@@ -39,7 +39,7 @@ glabel func_0039E298
     /* 29E478 0039E2F8 080000AE */  sw         $zero, 0x8($s0)
     /* 29E47C 0039E2FC 6E040F0C */  jal        func_003C11B8
     /* 29E480 0039E300 100000AE */   sw        $zero, 0x10($s0)
-    /* 29E484 0039E304 B0502326 */  addiu      $v1, $s1, %lo(D_008250B0)
+    /* 29E484 0039E304 B0502326 */  addiu      $v1, $s1, %lo(ourGlobals)
     /* 29E488 0039E308 1C12848F */  lw         $a0, %gp_rel(D_0066C40C)($gp)
     /* 29E48C 0039E30C 4801628C */  lw         $v0, 0x148($v1)
     /* 29E490 0039E310 09F84000 */  jalr       $v0

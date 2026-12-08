@@ -229,11 +229,11 @@ glabel func_004DF650
     /* 3DFB08 004DF988 28000424 */   addiu     $a0, $zero, 0x28
     /* 3DFB0C 004DF98C 71004010 */  beqz       $v0, .L004DFB54
     /* 3DFB10 004DF990 00000000 */   nop
-    /* 3DFB14 004DF994 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 3DFB14 004DF994 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 3DFB18 004DF998 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3DFB1C 004DF99C F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 3DFB20 004DF9A0 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3DFB24 004DF9A4 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 3DFB1C 004DF99C F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 3DFB20 004DF9A0 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3DFB24 004DF9A4 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3DFB28 004DF9A8 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3DFB2C 004DF9AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3DFB30 004DF9B0 68000010 */  b          .L004DFB54

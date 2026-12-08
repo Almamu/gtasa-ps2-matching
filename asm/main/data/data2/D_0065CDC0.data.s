@@ -37,7 +37,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFAC 0065CE2C 704E1400 */ .word func_00144E70
     /* 55CFB0 0065CE30 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55CFB4 0065CE34 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55CFB8 0065CE38 20E31700 */ .word func_0017E320
+    /* 55CFB8 0065CE38 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55CFBC 0065CE3C 50541400 */ .word func_00145450
     /* 55CFC0 0065CE40 70541400 */ .word func_00145470
     /* 55CFC4 0065CE44 F0541400 */ .word func_001454F0
@@ -59,7 +59,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D004 0065CE84 20DD1300 */ .word func_0013DD20
     /* 55D008 0065CE88 F0903C00 */ .word func_003C90F0
     /* 55D00C 0065CE8C 90481400 */ .word func_00144890
-    /* 55D010 0065CE90 106A1500 */ .word func_00156A10
+    /* 55D010 0065CE90 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D014 0065CE94 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D018 0065CE98 F0B61500 */ .word func_0015B6F0
     /* 55D01C 0065CE9C F0B11500 */ .word func_0015B1F0
@@ -70,7 +70,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D030 0065CEB0 90BF1600 */ .word func_0016BF90
     /* 55D034 0065CEB4 E0A11500 */ .word func_0015A1E0
     /* 55D038 0065CEB8 90A21500 */ .word func_0015A290
-    /* 55D03C 0065CEBC E0A51500 */ .word func_0015A5E0
+    /* 55D03C 0065CEBC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55D040 0065CEC0 C0A81500 */ .word func_0015A8C0
     /* 55D044 0065CEC4 E0DE1500 */ .word func_0015DEE0
     /* 55D048 0065CEC8 20518900 */ .word 0x00895120

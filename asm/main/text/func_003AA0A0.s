@@ -146,12 +146,12 @@ glabel func_003AA0A0
   .L003AA290:
     /* 2AA410 003AA290 1800038E */  lw         $v1, 0x18($s0)
     /* 2AA414 003AA294 FEFF0224 */  addiu      $v0, $zero, -0x2
-    /* 2AA418 003AA298 8200013C */  lui        $at, %hi(D_008250B0)
+    /* 2AA418 003AA298 8200013C */  lui        $at, %hi(ourGlobals)
     /* 2AA41C 003AA29C 0C0060A4 */  sh         $zero, 0xC($v1)
     /* 2AA420 003AA2A0 4C00038E */  lw         $v1, 0x4C($s0)
     /* 2AA424 003AA2A4 24106200 */  and        $v0, $v1, $v0
     /* 2AA428 003AA2A8 4C0002AE */  sw         $v0, 0x4C($s0)
-    /* 2AA42C 003AA2AC B050228C */  lw         $v0, %lo(D_008250B0)($at)
+    /* 2AA42C 003AA2AC B050228C */  lw         $v0, %lo(ourGlobals)($at)
     /* 2AA430 003AA2B0 0400048E */  lw         $a0, 0x4($s0)
     /* 2AA434 003AA2B4 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2AA438 003AA2B8 20005224 */   addiu     $s2, $v0, 0x20

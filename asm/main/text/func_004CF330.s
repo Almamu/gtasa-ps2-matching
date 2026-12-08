@@ -182,12 +182,12 @@ glabel func_004CF330
   .L004CF598:
     /* 3CF718 004CF598 1800038E */  lw         $v1, 0x18($s0)
     /* 3CF71C 004CF59C FEFF0224 */  addiu      $v0, $zero, -0x2
-    /* 3CF720 004CF5A0 8200013C */  lui        $at, %hi(D_008250B0)
+    /* 3CF720 004CF5A0 8200013C */  lui        $at, %hi(ourGlobals)
     /* 3CF724 004CF5A4 0C0060A4 */  sh         $zero, 0xC($v1)
     /* 3CF728 004CF5A8 4C00038E */  lw         $v1, 0x4C($s0)
     /* 3CF72C 004CF5AC 24106200 */  and        $v0, $v1, $v0
     /* 3CF730 004CF5B0 4C0002AE */  sw         $v0, 0x4C($s0)
-    /* 3CF734 004CF5B4 B050228C */  lw         $v0, %lo(D_008250B0)($at)
+    /* 3CF734 004CF5B4 B050228C */  lw         $v0, %lo(ourGlobals)($at)
     /* 3CF738 004CF5B8 0400048E */  lw         $a0, 0x4($s0)
     /* 3CF73C 004CF5BC 4CFE0C0C */  jal        RwFrameGetLTM
     /* 3CF740 004CF5C0 20005324 */   addiu     $s3, $v0, 0x20
@@ -200,9 +200,9 @@ glabel func_004CF330
     /* 3CF75C 004CF5DC 5C00A2AF */  sw         $v0, 0x5C($sp)
     /* 3CF760 004CF5E0 92DE0D0C */  jal        func_00377A48
     /* 3CF764 004CF5E4 5C00B127 */   addiu     $s1, $sp, 0x5C
-    /* 3CF768 004CF5E8 8200013C */  lui        $at, %hi(D_008250B0)
+    /* 3CF768 004CF5E8 8200013C */  lui        $at, %hi(ourGlobals)
     /* 3CF76C 004CF5EC 06000624 */  addiu      $a2, $zero, 0x6
-    /* 3CF770 004CF5F0 B050258C */  lw         $a1, %lo(D_008250B0)($at)
+    /* 3CF770 004CF5F0 B050258C */  lw         $a1, %lo(ourGlobals)($at)
     /* 3CF774 004CF5F4 2D18C000 */  daddu      $v1, $a2, $zero
     /* 3CF778 004CF5F8 1C11848F */  lw         $a0, %gp_rel(D_0066C30C)($gp)
     /* 3CF77C 004CF5FC FFFFC624 */  addiu      $a2, $a2, -0x1

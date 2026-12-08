@@ -57,7 +57,7 @@ glabel func_0088F530
     /* 1C5C 0088F5DC C000AA27 */  addiu      $t2, $sp, 0xC0
     /* 1C60 0088F5E0 2A44150C */  jal        sscanf
     /* 1C64 0088F5E4 9000AB27 */   addiu     $t3, $sp, 0x90
-    /* 1C68 0088F5E8 4C2F0A0C */  jal        func_0028BD30
+    /* 1C68 0088F5E8 4C2F0A0C */  jal        AddVehicleModel__10CModelInfoFi
     /* 1C6C 0088F5EC 2C01A48F */   lw        $a0, 0x12C($sp)
     /* 1C70 0088F5F0 2D884000 */  daddu      $s1, $v0, $zero
     /* 1C74 0088F5F4 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc

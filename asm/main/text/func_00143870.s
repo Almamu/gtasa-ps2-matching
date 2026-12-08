@@ -128,7 +128,7 @@ glabel func_00143870
   .L00143A18:
     /* 43B98 00143A18 6F006012 */  beqz       $s3, .L00143BD8
     /* 43B9C 00143A1C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 43BA0 00143A20 2824090C */  jal        func_002490A0
+    /* 43BA0 00143A20 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43BA4 00143A24 00000000 */   nop
     /* 43BA8 00143A28 00088244 */  mtc1       $v0, $f1
     /* 43BAC 00143A2C 00000000 */  nop
@@ -140,7 +140,7 @@ glabel func_00143870
     /* 43BC4 00143A44 32000045 */  bc1f       .L00143B10
     /* 43BC8 00143A48 00000000 */   nop
     /* 43BCC 00143A4C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 43BD0 00143A50 2824090C */  jal        func_002490A0
+    /* 43BD0 00143A50 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43BD4 00143A54 2D206002 */   daddu     $a0, $s3, $zero
     /* 43BD8 00143A58 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 43BDC 00143A5C 0043043C */  lui        $a0, (0x43000000 >> 16)
@@ -195,7 +195,7 @@ glabel func_00143870
     /* 43C94 00143B14 30004018 */  blez       $v0, .L00143BD8
     /* 43C98 00143B18 00000000 */   nop
     /* 43C9C 00143B1C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 43CA0 00143B20 2824090C */  jal        func_002490A0
+    /* 43CA0 00143B20 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43CA4 00143B24 2D206002 */   daddu     $a0, $s3, $zero
     /* 43CA8 00143B28 3C140200 */  dsll32     $v0, $v0, 16
     /* 43CAC 00143B2C 2041043C */  lui        $a0, (0x41200000 >> 16)
@@ -276,7 +276,7 @@ glabel func_00143870
     /* 43DC4 00143C44 2DB00000 */   daddu     $s6, $zero, $zero
     /* 43DC8 00143C48 01036012 */  beqz       $s3, .L00144850
     /* 43DCC 00143C4C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 43DD0 00143C50 2824090C */  jal        func_002490A0
+    /* 43DD0 00143C50 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43DD4 00143C54 00000000 */   nop
     /* 43DD8 00143C58 00088244 */  mtc1       $v0, $f1
     /* 43DDC 00143C5C 00000000 */  nop
@@ -328,7 +328,7 @@ glabel func_00143870
     /* 43E84 00143D04 12020224 */  addiu      $v0, $zero, 0x212
     /* 43E88 00143D08 11006214 */  bne        $v1, $v0, .L00143D50
     /* 43E8C 00143D0C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 43E90 00143D10 2824090C */  jal        func_002490A0
+    /* 43E90 00143D10 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43E94 00143D14 00000000 */   nop
     /* 43E98 00143D18 00088244 */  mtc1       $v0, $f1
     /* 43E9C 00143D1C 00008044 */  mtc1       $zero, $f0
@@ -347,7 +347,7 @@ glabel func_00143870
     /* 43ECC 00143D4C 00A08244 */  mtc1       $v0, $f20
   .L00143D50:
     /* 43ED0 00143D50 400995C7 */  lwc1       $f21, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 43ED4 00143D54 2824090C */  jal        func_002490A0
+    /* 43ED4 00143D54 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43ED8 00143D58 2D206002 */   daddu     $a0, $s3, $zero
     /* 43EDC 00143D5C 00088244 */  mtc1       $v0, $f1
     /* 43EE0 00143D60 00000000 */  nop
@@ -372,7 +372,7 @@ glabel func_00143870
     /* 43F2C 00143DAC 2D100000 */   daddu     $v0, $zero, $zero
   .L00143DB0:
     /* 43F30 00143DB0 400995C7 */  lwc1       $f21, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 43F34 00143DB4 2824090C */  jal        func_002490A0
+    /* 43F34 00143DB4 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43F38 00143DB8 2D206002 */   daddu     $a0, $s3, $zero
     /* 43F3C 00143DBC 00088244 */  mtc1       $v0, $f1
     /* 43F40 00143DC0 00000000 */  nop

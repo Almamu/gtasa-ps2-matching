@@ -73,7 +73,7 @@ glabel func_001E3EA0
     /* E410C 001E3F8C 00000000 */  nop
   .L001E3F90:
     /* E4110 001E3F90 2200A486 */  lh         $a0, 0x22($s5)
-    /* E4114 001E3F94 24FA060C */  jal        func_001BE890
+    /* E4114 001E3F94 24FA060C */  jal        GetNewVehicleDependingOnCarModel__8CCarCtrlFiUc
     /* E4118 001E3F98 01000524 */   addiu     $a1, $zero, 0x1
     /* E411C 001E3F9C 2D984000 */  daddu      $s3, $v0, $zero
     /* E4120 001E3FA0 2B016012 */  beqz       $s3, .L001E4450

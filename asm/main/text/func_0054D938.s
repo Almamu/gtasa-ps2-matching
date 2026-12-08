@@ -12,11 +12,11 @@ nonmatching func_0054D938, 0x48
 glabel func_0054D938
     /* 44DAB8 0054D938 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 44DABC 0054D93C 0000B0FF */  sd         $s0, 0x0($sp)
-    /* 44DAC0 0054D940 6300103C */  lui        $s0, %hi(D_0062AF88)
+    /* 44DAC0 0054D940 6300103C */  lui        $s0, %hi(_impure_ptr)
     /* 44DAC4 0054D944 0800B1FF */  sd         $s1, 0x8($sp)
     /* 44DAC8 0054D948 2D888000 */  daddu      $s1, $a0, $zero
     /* 44DACC 0054D94C 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 44DAD0 0054D950 88AF1026 */  addiu      $s0, $s0, %lo(D_0062AF88)
+    /* 44DAD0 0054D950 88AF1026 */  addiu      $s0, $s0, %lo(_impure_ptr)
     /* 44DAD4 0054D954 CA39150C */  jal        func_0054E728
     /* 44DAD8 0054D958 0000048E */   lw        $a0, 0x0($s0)
     /* 44DADC 0054D95C 0000048E */  lw         $a0, 0x0($s0)

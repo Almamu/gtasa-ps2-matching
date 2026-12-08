@@ -32,7 +32,7 @@ dlabel __vt__5CBike
     /* 55CA78 0065C8F8 10092700 */ .word func_00270910
     /* 55CA7C 0065C8FC C0EA1500 */ .word func_0015EAC0
     /* 55CA80 0065C900 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
-    /* 55CA84 0065C904 40A53200 */ .word func_0032A540
+    /* 55CA84 0065C904 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb
     /* 55CA88 0065C908 70C03200 */ .word func_0032C070
     /* 55CA8C 0065C90C 403E3200 */ .word func_00323E40
     /* 55CA90 0065C910 D03E3200 */ .word IsComponentPresent__5CBikeCFi
@@ -50,9 +50,9 @@ dlabel __vt__5CBike
     /* 55CAC0 0065C940 80FE3200 */ .word func_0032FE80
     /* 55CAC4 0065C944 E0221600 */ .word func_001622E0
     /* 55CAC8 0065C948 B0C83200 */ .word RemoveRefsToVehicle__5CBikeFP7CEntity
-    /* 55CACC 0065C94C 10C73200 */ .word func_0032C710
+    /* 55CACC 0065C94C 10C73200 */ .word BlowUpCar__5CBikeFP7CEntityUc
     /* 55CAD0 0065C950 00231600 */ .word func_00162300
-    /* 55CAD4 0065C954 E0C83200 */ .word func_0032C8E0
+    /* 55CAD4 0065C954 E0C83200 */ .word SetUpWheelColModel__5CBikeFP9CColModel
     /* 55CAD8 0065C958 00CC3200 */ .word func_0032CC00
     /* 55CADC 0065C95C 70E23200 */ .word func_0032E270
     /* 55CAE0 0065C960 D0E43200 */ .word ProcessDrivingAnims__5CBikeFP4CPedUc

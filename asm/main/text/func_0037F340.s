@@ -34,8 +34,8 @@ glabel func_0037F340
     /* 27F514 0037F394 2D100000 */   daddu     $v0, $zero, $zero
   .L0037F398:
     /* 27F518 0037F398 D011838F */  lw         $v1, %gp_rel(D_0066C3C0)($gp)
-    /* 27F51C 0037F39C 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 27F520 0037F3A0 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 27F51C 0037F39C 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 27F520 0037F3A0 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 27F524 0037F3A4 D411848F */  lw         $a0, %gp_rel(D_0066C3C4)($gp)
     /* 27F528 0037F3A8 21186200 */  addu       $v1, $v1, $v0
     /* 27F52C 0037F3AC 01000524 */  addiu      $a1, $zero, 0x1

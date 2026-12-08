@@ -38,7 +38,7 @@ glabel func_00159DB0
     /* 59F90 00159E10 E5000010 */  b          .L0015A1A8
     /* 59F94 00159E14 00000000 */   nop
   .L00159E18:
-    /* 59F98 00159E18 2824090C */  jal        func_002490A0
+    /* 59F98 00159E18 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 59F9C 00159E1C 2D206002 */   daddu     $a0, $s3, $zero
     /* 59FA0 00159E20 00008244 */  mtc1       $v0, $f0
     /* 59FA4 00159E24 00000000 */  nop
@@ -53,9 +53,9 @@ glabel func_00159DB0
     /* 59FC8 00159E48 D004028E */  lw         $v0, 0x4D0($s0)
     /* 59FCC 00159E4C 02004010 */  beqz       $v0, .L00159E58
     /* 59FD0 00159E50 2D900000 */   daddu     $s2, $zero, $zero
-    /* 59FD4 00159E54 F09B9297 */  lhu        $s2, %gp_rel(D_00664DE0)($gp)
+    /* 59FD4 00159E54 F09B9297 */  lhu        $s2, %gp_rel(TOWTRUCK_HOIST_UP_LIMIT)($gp)
   .L00159E58:
-    /* 59FD8 00159E58 2824090C */  jal        func_002490A0
+    /* 59FD8 00159E58 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 59FDC 00159E5C 2D206002 */   daddu     $a0, $s3, $zero
     /* 59FE0 00159E60 00088244 */  mtc1       $v0, $f1
     /* 59FE4 00159E64 00008044 */  mtc1       $zero, $f0
@@ -66,7 +66,7 @@ glabel func_00159DB0
     /* 59FF8 00159E78 00000000 */   nop
     /* 59FFC 00159E7C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5A000 00159E80 2D206002 */  daddu      $a0, $s3, $zero
-    /* 5A004 00159E84 2824090C */  jal        func_002490A0
+    /* 5A004 00159E84 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 5A008 00159E88 FFFF5132 */   andi      $s1, $s2, 0xFFFF
     /* 5A00C 00159E8C 00088244 */  mtc1       $v0, $f1
     /* 5A010 00159E90 0040033C */  lui        $v1, (0x40000000 >> 16)
@@ -89,7 +89,7 @@ glabel func_00159DB0
     /* 5A054 00159ED4 00000000 */   nop
   .L00159ED8:
     /* 5A058 00159ED8 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 5A05C 00159EDC 2824090C */  jal        func_002490A0
+    /* 5A05C 00159EDC 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 5A060 00159EE0 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A064 00159EE4 00088244 */  mtc1       $v0, $f1
     /* 5A068 00159EE8 0040033C */  lui        $v1, (0x40000000 >> 16)
@@ -116,7 +116,7 @@ glabel func_00159DB0
     /* 5A0B4 00159F34 2C002010 */  beqz       $at, .L00159FE8
     /* 5A0B8 00159F38 00000000 */   nop
     /* 5A0BC 00159F3C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 5A0C0 00159F40 2824090C */  jal        func_002490A0
+    /* 5A0C0 00159F40 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 5A0C4 00159F44 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A0C8 00159F48 00088244 */  mtc1       $v0, $f1
     /* 5A0CC 00159F4C C040033C */  lui        $v1, (0x40C00000 >> 16)
@@ -140,7 +140,7 @@ glabel func_00159DB0
     /* 5A114 00159F94 00000000 */  nop
   .L00159F98:
     /* 5A118 00159F98 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 5A11C 00159F9C 2824090C */  jal        func_002490A0
+    /* 5A11C 00159F9C 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 5A120 00159FA0 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A124 00159FA4 00088244 */  mtc1       $v0, $f1
     /* 5A128 00159FA8 C040033C */  lui        $v1, (0x40C00000 >> 16)

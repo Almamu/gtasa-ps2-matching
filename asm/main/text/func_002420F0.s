@@ -54,7 +54,7 @@ glabel func_002420F0
     /* 14230C 0024218C DC00A427 */   addiu     $a0, $sp, 0xDC
     /* 142310 00242190 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 142314 00242194 00608244 */  mtc1       $v0, $f12
-    /* 142318 00242198 44A20A0C */  jal        func_002A8910
+    /* 142318 00242198 44A20A0C */  jal        SetScaleLang__5CFontFff
     /* 14231C 0024219C B08B8DC7 */   lwc1      $f13, %gp_rel(D_00663DA0)($gp)
     /* 142320 002421A0 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 142324 002421A4 01000424 */   addiu     $a0, $zero, 0x1

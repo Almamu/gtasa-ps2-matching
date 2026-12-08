@@ -37,11 +37,11 @@ glabel CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
     /* 34CA3C 0044C8BC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34CA40 0044C8C0 18000424 */   addiu     $a0, $zero, 0x18
     /* 34CA44 0044C8C4 08004010 */  beqz       $v0, .L0044C8E8
-    /* 34CA48 0044C8C8 6500013C */   lui       $at, %hi(D_006512F8)
+    /* 34CA48 0044C8C8 6500013C */   lui       $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 34CA4C 0044C8CC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 34CA50 0044C8D0 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
-    /* 34CA54 0044C8D4 6500013C */  lui        $at, %hi(D_00651300)
-    /* 34CA58 0044C8D8 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 34CA50 0044C8D0 F8122DC4 */  lwc1       $f13, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 34CA54 0044C8D4 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 34CA58 0044C8D8 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 34CA5C 0044C8DC C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 34CA60 0044C8E0 06A30046 */   mov.s     $f12, $f20
     /* 34CA64 0044C8E4 00000000 */  nop

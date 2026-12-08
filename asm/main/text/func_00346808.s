@@ -11,8 +11,8 @@ nonmatching RwTexDictionaryGetCurrent, 0x18
 
 glabel RwTexDictionaryGetCurrent
     /* 246988 00346808 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
-    /* 24698C 0034680C 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 246990 00346810 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 24698C 0034680C 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 246990 00346810 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 246994 00346814 21186200 */  addu       $v1, $v1, $v0
     /* 246998 00346818 0800E003 */  jr         $ra
     /* 24699C 0034681C 1000628C */   lw        $v0, 0x10($v1)

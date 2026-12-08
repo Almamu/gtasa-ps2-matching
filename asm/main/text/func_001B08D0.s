@@ -23,8 +23,8 @@ glabel func_001B08D0
     /* B0A78 001B08F8 2D100000 */   daddu     $v0, $zero, $zero
     /* B0A7C 001B08FC 00000000 */  nop
   .L001B0900:
-    /* B0A80 001B0900 6F00043C */  lui        $a0, %hi(D_006F5090)
-    /* B0A84 001B0904 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* B0A80 001B0900 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
+    /* B0A84 001B0904 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* B0A88 001B0908 2D280002 */  daddu      $a1, $s0, $zero
     /* B0A8C 001B090C 01000624 */  addiu      $a2, $zero, 0x1
     /* B0A90 001B0910 6440130C */  jal        CheckIfNewEntityNeedsScript__17CScriptsForBrainsFP7CEntityScP13CPedGenerator

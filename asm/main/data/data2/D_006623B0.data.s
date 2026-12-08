@@ -10,7 +10,7 @@ dlabel __vt__16CTaskSimpleClimb
     /* 562530 006623B0 00000000 */ .word 0x00000000
     /* 562534 006623B4 00000000 */ .word 0x00000000
     /* 562538 006623B8 70784C00 */ .word __dt__16CTaskSimpleClimbFv
-    /* 56253C 006623BC A0DE4C00 */ .word func_004CDEA0
+    /* 56253C 006623BC A0DE4C00 */ .word Clone__16CTaskSimpleClimbCFv
     /* 562540 006623C0 90FA1F00 */ .word func_001FFA90
     /* 562544 006623C4 A0FA1F00 */ .word func_001FFAA0
     /* 562548 006623C8 F0DE4C00 */ .word func_004CDEF0

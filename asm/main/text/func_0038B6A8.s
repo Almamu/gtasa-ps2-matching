@@ -25,8 +25,8 @@ glabel RpWorldRemoveLight
     /* 28B858 0038B6D8 2C00308E */  lw         $s0, 0x2C($s1)
     /* 28B85C 0038B6DC 19001212 */  beq        $s0, $s2, .L0038B744
     /* 28B860 0038B6E0 000040AC */   sw        $zero, 0x0($v0)
-    /* 28B864 0038B6E4 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 28B868 0038B6E8 B0505324 */  addiu      $s3, $v0, %lo(D_008250B0)
+    /* 28B864 0038B6E4 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 28B868 0038B6E8 B0505324 */  addiu      $s3, $v0, %lo(ourGlobals)
     /* 28B86C 0038B6EC F4FF0626 */  addiu      $a2, $s0, -0xC
   .L0038B6F0:
     /* 28B870 0038B6F0 E811828F */  lw         $v0, %gp_rel(D_0066C3D8)($gp)

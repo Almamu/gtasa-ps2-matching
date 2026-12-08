@@ -28,7 +28,7 @@ glabel func_004AB790
     /* 3AB94C 004AB7CC 6052A524 */  addiu      $a1, $a1, %lo(__ct__10Interior_cFv)
     /* 3AB950 004AB7D0 A052C624 */  addiu      $a2, $a2, %lo(__dt__10Interior_cFv)
     /* 3AB954 004AB7D4 A0070724 */  addiu      $a3, $zero, 0x7A0
-    /* 3AB958 004AB7D8 6459150C */  jal        func_00556590
+    /* 3AB958 004AB7D8 6459150C */  jal        __construct_new_array
     /* 3AB95C 004AB7DC 08000824 */   addiu     $t0, $zero, 0x8
     /* 3AB960 004AB7E0 B005040C */  jal        func_001016C0
     /* 3AB964 004AB7E4 000042AE */   sw        $v0, 0x0($s2)

@@ -72,9 +72,9 @@ glabel func_0036F2D8
     /* 26F528 0036F3A8 FFFF1026 */  addiu      $s0, $s0, -0x1
   .L0036F3AC:
     /* 26F52C 0036F3AC 5E00001A */  blez       $s0, .L0036F528
-    /* 26F530 0036F3B0 8200023C */   lui       $v0, %hi(D_008250B0)
+    /* 26F530 0036F3B0 8200023C */   lui       $v0, %hi(ourGlobals)
     /* 26F534 0036F3B4 23181000 */  negu       $v1, $s0
-    /* 26F538 0036F3B8 B0505624 */  addiu      $s6, $v0, %lo(D_008250B0)
+    /* 26F538 0036F3B8 B0505624 */  addiu      $s6, $v0, %lo(ourGlobals)
     /* 26F53C 0036F3BC 03006330 */  andi       $v1, $v1, 0x3
     /* 26F540 0036F3C0 27006010 */  beqz       $v1, .L0036F460
     /* 26F544 0036F3C4 2D902002 */   daddu     $s2, $s1, $zero

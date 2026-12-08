@@ -131,7 +131,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36984 00136804 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 36988 00136808 02000424 */  addiu      $a0, $zero, 0x2
     /* 3698C 0013680C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 36990 00136810 6CB4080C */  jal        func_0022D1B0
+    /* 36990 00136810 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 36994 00136814 2D306002 */   daddu     $a2, $s3, $zero
     /* 36998 00136818 C000A427 */  addiu      $a0, $sp, 0xC0
   .L0013681C:

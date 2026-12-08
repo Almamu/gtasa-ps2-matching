@@ -75,7 +75,7 @@ glabel func_0043F4B0
     /* 33F718 0043F598 06000012 */  beqz       $s0, .L0043F5B4
     /* 33F71C 0043F59C 2D208002 */   daddu     $a0, $s4, $zero
     /* 33F720 0043F5A0 08000524 */  addiu      $a1, $zero, 0x8
-    /* 33F724 0043F5A4 3001110C */  jal        func_004404C0
+    /* 33F724 0043F5A4 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 33F728 0043F5A8 2D300000 */   daddu     $a2, $zero, $zero
     /* 33F72C 0043F5AC 04004014 */  bnez       $v0, .L0043F5C0
     /* 33F730 0043F5B0 2D288002 */   daddu     $a1, $s4, $zero
@@ -134,7 +134,7 @@ glabel func_0043F4B0
     /* 33F7DC 0043F65C 06000012 */  beqz       $s0, .L0043F678
     /* 33F7E0 0043F660 2D208002 */   daddu     $a0, $s4, $zero
     /* 33F7E4 0043F664 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 33F7E8 0043F668 3001110C */  jal        func_004404C0
+    /* 33F7E8 0043F668 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 33F7EC 0043F66C 2D300000 */   daddu     $a2, $zero, $zero
     /* 33F7F0 0043F670 04004014 */  bnez       $v0, .L0043F684
     /* 33F7F4 0043F674 1001A427 */   addiu     $a0, $sp, 0x110
@@ -190,7 +190,7 @@ glabel func_0043F4B0
     /* 33F890 0043F710 06000012 */  beqz       $s0, .L0043F72C
     /* 33F894 0043F714 2D208002 */   daddu     $a0, $s4, $zero
     /* 33F898 0043F718 09000524 */  addiu      $a1, $zero, 0x9
-    /* 33F89C 0043F71C 3001110C */  jal        func_004404C0
+    /* 33F89C 0043F71C 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 33F8A0 0043F720 2D300000 */   daddu     $a2, $zero, $zero
     /* 33F8A4 0043F724 04004014 */  bnez       $v0, .L0043F738
     /* 33F8A8 0043F728 0001A427 */   addiu     $a0, $sp, 0x100
@@ -247,7 +247,7 @@ glabel func_0043F4B0
     /* 33F948 0043F7C8 06000012 */  beqz       $s0, .L0043F7E4
     /* 33F94C 0043F7CC 2D208002 */   daddu     $a0, $s4, $zero
     /* 33F950 0043F7D0 08000524 */  addiu      $a1, $zero, 0x8
-    /* 33F954 0043F7D4 3001110C */  jal        func_004404C0
+    /* 33F954 0043F7D4 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 33F958 0043F7D8 2D300000 */   daddu     $a2, $zero, $zero
     /* 33F95C 0043F7DC 04004014 */  bnez       $v0, .L0043F7F0
     /* 33F960 0043F7E0 F000A427 */   addiu     $a0, $sp, 0xF0
@@ -328,7 +328,7 @@ glabel func_0043F4B0
     /* 33FA60 0043F8E0 06000012 */  beqz       $s0, .L0043F8FC
     /* 33FA64 0043F8E4 2D208002 */   daddu     $a0, $s4, $zero
     /* 33FA68 0043F8E8 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 33FA6C 0043F8EC 3001110C */  jal        func_004404C0
+    /* 33FA6C 0043F8EC 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 33FA70 0043F8F0 2D300000 */   daddu     $a2, $zero, $zero
     /* 33FA74 0043F8F4 04004014 */  bnez       $v0, .L0043F908
     /* 33FA78 0043F8F8 E000A427 */   addiu     $a0, $sp, 0xE0
@@ -396,7 +396,7 @@ glabel func_0043F4B0
     /* 33FB40 0043F9C0 06000012 */  beqz       $s0, .L0043F9DC
     /* 33FB44 0043F9C4 2D208002 */   daddu     $a0, $s4, $zero
     /* 33FB48 0043F9C8 09000524 */  addiu      $a1, $zero, 0x9
-    /* 33FB4C 0043F9CC 3001110C */  jal        func_004404C0
+    /* 33FB4C 0043F9CC 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 33FB50 0043F9D0 2D300000 */   daddu     $a2, $zero, $zero
     /* 33FB54 0043F9D4 04004014 */  bnez       $v0, .L0043F9E8
     /* 33FB58 0043F9D8 2D288002 */   daddu     $a1, $s4, $zero

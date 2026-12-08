@@ -777,8 +777,8 @@ void CBmx::LaunchBunnyHopCB(CAnimBlendAssociation *pAnim, void *pData)
         if (CCheat::IsCheatActive(CCheat::CJPHONEHOME_CHEAT))
             fJumpForce *= 5.0f;
 
-        pBmx->ApplyMoveForce(BMX_BUNNYHOP_FORCE * pBmx->m_fMass * fJumpForce * pBmx->GetMatrix().GetUp());
-        pBmx->ApplyTurnForce(BMX_BUNNYHOP_TURNF * pBmx->m_fTurnMass * fJumpForce * pBmx->GetMatrix().GetUp(),
+        pBmx->ApplyMoveForce(BMX_BUNNYHOP_FORCE * fJumpForce * pBmx->m_fMass * pBmx->GetMatrix().GetUp());
+        pBmx->ApplyTurnForce(BMX_BUNNYHOP_TURNF * fJumpForce * pBmx->m_fTurnMass * pBmx->GetMatrix().GetUp(),
                              pBmx->GetMatrix().GetForward());
     }
 }

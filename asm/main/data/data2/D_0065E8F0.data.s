@@ -21,6 +21,6 @@ dlabel __vt__36CTaskComplexCarDriveMissionFleeScene
     /* 55EA9C 0065E91C 20154300 */ .word func_00431520
     /* 55EAA0 0065E920 C0164300 */ .word func_004316C0
     /* 55EAA4 0065E924 E01C4300 */ .word SetUpCar__27CTaskComplexCarDriveMissionCFv
-    /* 55EAA8 0065E928 A0194300 */ .word func_004319A0
+    /* 55EAA8 0065E928 A0194300 */ .word CreateSubTaskCannotGetInCar__20CTaskComplexCarDriveCFP4CPed
     /* 55EAAC 0065E92C B0194300 */ .word func_004319B0
 enddlabel __vt__36CTaskComplexCarDriveMissionFleeScene

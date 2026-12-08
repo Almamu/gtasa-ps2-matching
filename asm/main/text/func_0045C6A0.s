@@ -35,7 +35,7 @@ glabel func_0045C6A0
   .L0045C6F8:
     /* 35C878 0045C6F8 2CAD0F0C */  jal        func_003EB4B0
     /* 35C87C 0045C6FC 2D280002 */   daddu     $a1, $s0, $zero
-    /* 35C880 0045C700 6CB80F0C */  jal        func_003EE1B0
+    /* 35C880 0045C700 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 35C884 0045C704 00000000 */   nop
     /* 35C888 0045C708 2D204000 */  daddu      $a0, $v0, $zero
     /* 35C88C 0045C70C 3000A527 */  addiu      $a1, $sp, 0x30

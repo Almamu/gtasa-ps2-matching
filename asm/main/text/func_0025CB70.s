@@ -85,7 +85,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15CE04 0025CC84 00000000 */  nop
   .L0025CC88:
     /* 15CE08 0025CC88 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 15CE0C 0025CC8C 9C7E090C */  jal        func_0025FA70
+    /* 15CE0C 0025CC8C 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 15CE10 0025CC90 04008526 */   addiu     $a1, $s4, 0x4
     /* 15CE14 0025CC94 50020010 */  b          .L0025D5D8
     /* 15CE18 0025CC98 00000000 */   nop
@@ -185,7 +185,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15CF74 0025CDF4 00000000 */  nop
   .L0025CDF8:
     /* 15CF78 0025CDF8 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 15CF7C 0025CDFC 9C7E090C */  jal        func_0025FA70
+    /* 15CF7C 0025CDFC 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 15CF80 0025CE00 04000526 */   addiu     $a1, $s0, 0x4
     /* 15CF84 0025CE04 00000000 */  nop
   .L0025CE08:

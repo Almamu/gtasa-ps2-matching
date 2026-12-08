@@ -10,7 +10,7 @@ dlabel __vt__29CTaskComplexOpenPassengerDoor
     /* 560410 00660290 00000000 */ .word 0x00000000
     /* 560414 00660294 00000000 */ .word 0x00000000
     /* 560418 00660298 90A04200 */ .word func_0042A090
-    /* 56041C 0066029C 703D4300 */ .word func_00433D70
+    /* 56041C 0066029C 703D4300 */ .word Clone__29CTaskComplexOpenPassengerDoorCFv
     /* 560420 006602A0 70B02B00 */ .word func_002BB070
     /* 560424 006602A4 80B02B00 */ .word func_002BB080
     /* 560428 006602A8 C03D4300 */ .word func_00433DC0
@@ -18,7 +18,7 @@ dlabel __vt__29CTaskComplexOpenPassengerDoor
     /* 560430 006602B0 40674200 */ .word func_00426740
     /* 560434 006602B4 20CC3F00 */ .word func_003FCC20
     /* 560438 006602B8 10774200 */ .word func_00427710
-    /* 56043C 006602BC C0684200 */ .word func_004268C0
+    /* 56043C 006602BC C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560440 006602C0 208A4200 */ .word ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560444 006602C4 808E4200 */ .word func_00428E80
     /* 560448 006602C8 00000000 */ .word 0x00000000

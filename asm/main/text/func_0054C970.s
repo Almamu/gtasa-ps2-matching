@@ -25,8 +25,8 @@ glabel func_0054C970
     /* 44CB20 0054C9A0 5400118E */  lw         $s1, 0x54($s0)
     /* 44CB24 0054C9A4 06002016 */  bnez       $s1, .L0054C9C0
     /* 44CB28 0054C9A8 2DB0A000 */   daddu     $s6, $a1, $zero
-    /* 44CB2C 0054C9AC 6300023C */  lui        $v0, %hi(D_0062AF88)
-    /* 44CB30 0054C9B0 88AF438C */  lw         $v1, %lo(D_0062AF88)($v0)
+    /* 44CB2C 0054C9AC 6300023C */  lui        $v0, %hi(_impure_ptr)
+    /* 44CB30 0054C9B0 88AF438C */  lw         $v1, %lo(_impure_ptr)($v0)
     /* 44CB34 0054C9B4 540003AE */  sw         $v1, 0x54($s0)
     /* 44CB38 0054C9B8 2D886000 */  daddu      $s1, $v1, $zero
     /* 44CB3C 0054C9BC 00000000 */  nop

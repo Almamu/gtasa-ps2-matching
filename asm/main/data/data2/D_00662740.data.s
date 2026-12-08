@@ -10,16 +10,16 @@ dlabel __vt__22CTaskComplexPassObject
     /* 5628C0 00662740 00000000 */ .word 0x00000000
     /* 5628C4 00662744 00000000 */ .word 0x00000000
     /* 5628C8 00662748 605F4E00 */ .word func_004E5F60
-    /* 5628CC 0066274C 60864E00 */ .word func_004E8660
+    /* 5628CC 0066274C 60864E00 */ .word Clone__22CTaskComplexPassObjectCFv
     /* 5628D0 00662750 70B02B00 */ .word func_002BB070
     /* 5628D4 00662754 80B02B00 */ .word func_002BB080
     /* 5628D8 00662758 A0864E00 */ .word func_004E86A0
     /* 5628DC 0066275C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5628E0 00662760 E05F4E00 */ .word MakeAbortable__22CTaskComplexPassObjectFP4CPediPC6CEvent
     /* 5628E4 00662764 20CC3F00 */ .word func_003FCC20
-    /* 5628E8 00662768 50604E00 */ .word func_004E6050
+    /* 5628E8 00662768 50604E00 */ .word CreateNextSubTask__22CTaskComplexPassObjectFP4CPed
     /* 5628EC 0066276C 30614E00 */ .word func_004E6130
-    /* 5628F0 00662770 60634E00 */ .word func_004E6360
+    /* 5628F0 00662770 60634E00 */ .word ControlSubTask__22CTaskComplexPassObjectFP4CPed
     /* 5628F4 00662774 00000000 */ .word 0x00000000
     /* 5628F8 00662778 00000000 */ .word 0x00000000
     /* 5628FC 0066277C 00000000 */ .word 0x00000000

@@ -22,8 +22,8 @@ glabel func_0059FA30
     /* 49FBD4 0059FA54 47D82290 */  lbu        $v0, %lo(D_0088D847)($at)
     /* 49FBD8 0059FA58 06004010 */  beqz       $v0, .L0059FA74
     /* 49FBDC 0059FA5C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49FBE0 0059FA60 44C48497 */  lhu        $a0, %gp_rel(D_00667634)($gp)
-    /* 49FBE4 0059FA64 4C7D0B0C */  jal        func_002DF530
+    /* 49FBE0 0059FA60 44C48497 */  lhu        $a0, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
+    /* 49FBE4 0059FA64 4C7D0B0C */  jal        GivePlayerGoodiesWithPickUpMI__8CPickupsFUsi
     /* 49FBE8 0059FA68 2D280000 */   daddu     $a1, $zero, $zero
     /* 49FBEC 0059FA6C 0D000010 */  b          .L0059FAA4
     /* 49FBF0 0059FA70 0000BFDF */   ld        $ra, 0x0($sp)

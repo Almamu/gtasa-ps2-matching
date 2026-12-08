@@ -25,6 +25,6 @@ dlabel __vt__12CEventDanger
     /* 55DA2C 0065D8AC 20F41300 */ .word func_0013F420
     /* 55DA30 0065D8B0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DA34 0065D8B4 30F41300 */ .word func_0013F430
-    /* 55DA38 0065D8B8 10BE3E00 */ .word func_003EBE10
+    /* 55DA38 0065D8B8 10BE3E00 */ .word CloneEditable__12CEventDangerCFv
     /* 55DA3C 0065D8BC 00000000 */ .word 0x00000000
 enddlabel __vt__12CEventDanger

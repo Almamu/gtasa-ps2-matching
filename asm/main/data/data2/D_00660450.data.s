@@ -10,7 +10,7 @@ dlabel __vt__31CTaskSimpleWaitUntilPedIsOutCar
     /* 5605D0 00660450 00000000 */ .word 0x00000000
     /* 5605D4 00660454 00000000 */ .word 0x00000000
     /* 5605D8 00660458 F0E34300 */ .word func_0043E3F0
-    /* 5605DC 0066045C 60E94300 */ .word func_0043E960
+    /* 5605DC 0066045C 60E94300 */ .word Clone__31CTaskSimpleWaitUntilPedIsOutCarCFv
     /* 5605E0 00660460 90FA1F00 */ .word func_001FFA90
     /* 5605E4 00660464 A0FA1F00 */ .word func_001FFAA0
     /* 5605E8 00660468 A0E94300 */ .word func_0043E9A0

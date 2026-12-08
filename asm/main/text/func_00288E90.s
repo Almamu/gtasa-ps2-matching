@@ -85,7 +85,7 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 18911C 00288F9C 2D204000 */   daddu     $a0, $v0, $zero
     /* 189120 00288FA0 05004010 */  beqz       $v0, .L00288FB8
     /* 189124 00288FA4 08004424 */   addiu     $a0, $v0, 0x8
-    /* 189128 00288FA8 603A120C */  jal        func_0048E980
+    /* 189128 00288FA8 603A120C */  jal        IsFollower__19CPedGroupMembershipCFPC4CPed
     /* 18912C 00288FAC 2D284002 */   daddu     $a1, $s2, $zero
     /* 189130 00288FB0 03004014 */  bnez       $v0, .L00288FC0
     /* 189134 00288FB4 00000000 */   nop
@@ -139,7 +139,7 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 1891D8 00289058 00000000 */   nop
     /* 1891DC 0028905C 08006012 */  beqz       $s3, .L00289080
     /* 1891E0 00289060 08006426 */   addiu     $a0, $s3, 0x8
-    /* 1891E4 00289064 603A120C */  jal        func_0048E980
+    /* 1891E4 00289064 603A120C */  jal        IsFollower__19CPedGroupMembershipCFPC4CPed
     /* 1891E8 00289068 00000000 */   nop
     /* 1891EC 0028906C 04004010 */  beqz       $v0, .L00289080
     /* 1891F0 00289070 00000000 */   nop
@@ -274,7 +274,7 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
   .L00289244:
     /* 1893C4 00289244 04004014 */  bnez       $v0, .L00289258
     /* 1893C8 00289248 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 1893CC 0028924C 1031090C */  jal        func_0024C440
+    /* 1893CC 0028924C 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 1893D0 00289250 00000000 */   nop
     /* 1893D4 00289254 00000000 */  nop
   .L00289258:
@@ -293,7 +293,7 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 189404 00289284 800AF726 */   addiu     $s7, $s7, 0xA80
   .L00289288:
     /* 189408 00289288 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18940C 0028928C 78D6060C */  jal        func_001B59E0
+    /* 18940C 0028928C 78D6060C */  jal        DeleteAllTempObjectsInArea__7CObjectF7CVectorf
     /* 189410 00289290 06A30046 */   mov.s     $f12, $f20
     /* 189414 00289294 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 189418 00289298 2D280002 */  daddu      $a1, $s0, $zero

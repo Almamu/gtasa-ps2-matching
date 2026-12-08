@@ -446,7 +446,7 @@ glabel func_00197B80
     /* 98334 001981B4 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 98338 001981B8 280060E6 */  swc1       $f0, 0x28($s3)
   .L001981BC:
-    /* 9833C 001981BC 6CB80F0C */  jal        func_003EE1B0
+    /* 9833C 001981BC 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 98340 001981C0 00000000 */   nop
     /* 98344 001981C4 2D204000 */  daddu      $a0, $v0, $zero
     /* 98348 001981C8 6000A527 */  addiu      $a1, $sp, 0x60

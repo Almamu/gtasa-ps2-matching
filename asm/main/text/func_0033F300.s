@@ -14,7 +14,7 @@ glabel func_0033F300
     /* 23F484 0033F304 1000B07F */  sq         $s0, 0x10($sp)
     /* 23F488 0033F308 2D808000 */  daddu      $s0, $a0, $zero
     /* 23F48C 0033F30C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23F490 0033F310 B6D40C0C */  jal        func_003352D8
+    /* 23F490 0033F310 B6D40C0C */  jal        RwMatrixTransform
     /* 23F494 0033F314 10000426 */   addiu     $a0, $s0, 0x10
     /* 23F498 0033F318 A000068E */  lw         $a2, 0xA0($s0)
     /* 23F49C 0033F31C 0300C790 */  lbu        $a3, 0x3($a2)

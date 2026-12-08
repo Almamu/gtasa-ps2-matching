@@ -50,7 +50,7 @@ glabel func_003B4730
     /* 2B4944 003B47C4 00000000 */  nop
   .L003B47C8:
     /* 2B4948 003B47C8 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 2B494C 003B47CC 9C7E090C */  jal        func_0025FA70
+    /* 2B494C 003B47CC 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 2B4950 003B47D0 04004526 */   addiu     $a1, $s2, 0x4
     /* 2B4954 003B47D4 00000000 */  nop
   .L003B47D8:

@@ -23,7 +23,7 @@ glabel func_0025FF10
     /* 1600B8 0025FF38 60FAA524 */  addiu      $a1, $a1, %lo(func_0025FA60)
     /* 1600BC 0025FF3C 00FAC624 */  addiu      $a2, $a2, %lo(func_0025FA00)
     /* 1600C0 0025FF40 50000724 */  addiu      $a3, $zero, 0x50
-    /* 1600C4 0025FF44 6459150C */  jal        func_00556590
+    /* 1600C4 0025FF44 6459150C */  jal        __construct_new_array
     /* 1600C8 0025FF48 2D400002 */   daddu     $t0, $s0, $zero
     /* 1600CC 0025FF4C 7000013C */  lui        $at, %hi(D_00701B90)
     /* 1600D0 0025FF50 7000033C */  lui        $v1, %hi(D_00701A00)

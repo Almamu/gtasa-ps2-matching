@@ -222,7 +222,7 @@ glabel func_00108A90
     /* 8F14 00108D94 2D204000 */  daddu      $a0, $v0, $zero
     /* 8F18 00108D98 F0B8A524 */  addiu      $a1, $a1, %lo(__ct__18CAnimBlendSequenceFv)
     /* 8F1C 00108D9C 10B9C624 */  addiu      $a2, $a2, %lo(func_0010B910)
-    /* 8F20 00108DA0 6459150C */  jal        func_00556590
+    /* 8F20 00108DA0 6459150C */  jal        __construct_new_array
     /* 8F24 00108DA4 0C000724 */   addiu     $a3, $zero, 0xC
     /* 8F28 00108DA8 040022AE */  sw         $v0, 0x4($s1)
     /* 8F2C 00108DAC 01001764 */  daddiu     $s7, $zero, 0x1
@@ -701,7 +701,7 @@ glabel func_00108A90
     /* 9608 00109488 2D204000 */  daddu      $a0, $v0, $zero
     /* 960C 0010948C F0B8A524 */  addiu      $a1, $a1, %lo(__ct__18CAnimBlendSequenceFv)
     /* 9610 00109490 10B9C624 */  addiu      $a2, $a2, %lo(func_0010B910)
-    /* 9614 00109494 6459150C */  jal        func_00556590
+    /* 9614 00109494 6459150C */  jal        __construct_new_array
     /* 9618 00109498 0C000724 */   addiu     $a3, $zero, 0xC
     /* 961C 0010949C 4C01A38F */  lw         $v1, 0x14C($sp)
     /* 9620 001094A0 040062AC */  sw         $v0, 0x4($v1)

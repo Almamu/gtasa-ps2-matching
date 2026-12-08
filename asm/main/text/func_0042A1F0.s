@@ -109,7 +109,7 @@ glabel func_0042A1F0
     /* 32A4D8 0042A358 1C0022AE */  sw         $v0, 0x1C($s1)
   .L0042A35C:
     /* 32A4DC 0042A35C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 32A4E0 0042A360 309A100C */  jal        func_004268C0
+    /* 32A4E0 0042A360 309A100C */  jal        CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 32A4E4 0042A364 2D280002 */   daddu     $a1, $s0, $zero
     /* 32A4E8 0042A368 06000010 */  b          .L0042A384
     /* 32A4EC 0042A36C 2000BFDF */   ld        $ra, 0x20($sp)

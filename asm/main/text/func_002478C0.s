@@ -14,7 +14,7 @@ glabel func_002478C0
     /* 147A44 002478C4 64FA2390 */  lbu        $v1, %lo(D_006FFA64)($at)
     /* 147A48 002478C8 57006010 */  beqz       $v1, .L00247A28
     /* 147A4C 002478CC 00000000 */   nop
-    /* 147A50 002478D0 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 147A50 002478D0 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 147A54 002478D4 54006014 */  bnez       $v1, .L00247A28
     /* 147A58 002478D8 7000013C */   lui       $at, %hi(D_006FE644)
     /* 147A5C 002478DC 44E6238C */  lw         $v1, %lo(D_006FE644)($at)

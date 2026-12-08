@@ -204,7 +204,7 @@ glabel PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
     /* 36761C 0046749C 1800648E */  lw         $a0, 0x18($s3)
     /* 367620 004674A0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 367624 004674A4 0C000524 */   addiu     $a1, $zero, 0xC
-    /* 367628 004674A8 C829090C */  jal        func_0024A720
+    /* 367628 004674A8 C829090C */  jal        DuckJustDown__4CPadFv
     /* 36762C 004674AC 2D200002 */   daddu     $a0, $s0, $zero
     /* 367630 004674B0 0A004010 */  beqz       $v0, .L004674DC
     /* 367634 004674B4 2D206002 */   daddu     $a0, $s3, $zero
@@ -237,11 +237,11 @@ glabel PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
     /* 36769C 0046751C 00024230 */  andi       $v0, $v0, 0x200
     /* 3676A0 00467520 43004014 */  bnez       $v0, .L00467630
     /* 3676A4 00467524 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3676A8 00467528 EC29090C */  jal        func_0024A7B0
+    /* 3676A8 00467528 EC29090C */  jal        JumpJustDown__4CPadFv
     /* 3676AC 0046752C 00000000 */   nop
     /* 3676B0 00467530 3F004010 */  beqz       $v0, .L00467630
     /* 3676B4 00467534 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3676B8 00467538 6C29090C */  jal        func_0024A5B0
+    /* 3676B8 00467538 6C29090C */  jal        GetTarget__4CPadFv
     /* 3676BC 0046753C 00000000 */   nop
     /* 3676C0 00467540 3B004014 */  bnez       $v0, .L00467630
     /* 3676C4 00467544 00000000 */   nop

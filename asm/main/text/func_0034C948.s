@@ -57,9 +57,9 @@ glabel func_0034C948
     /* 24CB64 0034C9E4 5C000424 */  addiu      $a0, $zero, 0x5C
     /* 24CB68 0034C9E8 74D60C0C */  jal        func_003359D0
     /* 24CB6C 0034C9EC 00040524 */   addiu     $a1, $zero, 0x400
-    /* 24CB70 0034C9F0 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 24CB70 0034C9F0 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 24CB74 0034C9F4 0300053C */  lui        $a1, (0x30411 >> 16)
-    /* 24CB78 0034C9F8 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 24CB78 0034C9F8 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 24CB7C 0034C9FC 2D204000 */  daddu      $a0, $v0, $zero
     /* 24CB80 0034CA00 4401668C */  lw         $a2, 0x144($v1)
     /* 24CB84 0034CA04 1104A534 */  ori        $a1, $a1, (0x30411 & 0xFFFF)

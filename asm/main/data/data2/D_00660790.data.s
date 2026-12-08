@@ -10,13 +10,13 @@ dlabel __vt__30CTaskSimpleCarSetPedInAsDriver
     /* 560910 00660790 00000000 */ .word 0x00000000
     /* 560914 00660794 00000000 */ .word 0x00000000
     /* 560918 00660798 808A4300 */ .word func_00438A80
-    /* 56091C 0066079C 60EF4300 */ .word func_0043EF60
+    /* 56091C 0066079C 60EF4300 */ .word Clone__30CTaskSimpleCarSetPedInAsDriverCFv
     /* 560920 006607A0 90FA1F00 */ .word func_001FFA90
     /* 560924 006607A4 A0FA1F00 */ .word func_001FFAA0
     /* 560928 006607A8 C0EF4300 */ .word func_0043EFC0
     /* 56092C 006607AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560930 006607B0 D0EF4300 */ .word func_0043EFD0
-    /* 560934 006607B4 008B4300 */ .word func_00438B00
+    /* 560934 006607B4 008B4300 */ .word ProcessPed__30CTaskSimpleCarSetPedInAsDriverFP4CPed
     /* 560938 006607B8 B0FA1F00 */ .word func_001FFAB0
     /* 56093C 006607BC 00000000 */ .word 0x00000000
 enddlabel __vt__30CTaskSimpleCarSetPedInAsDriver

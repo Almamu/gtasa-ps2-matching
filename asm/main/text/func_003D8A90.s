@@ -10,7 +10,7 @@
 nonmatching func_003D8A90, 0x8
 
 glabel func_003D8A90
-    /* 2D8C10 003D8A90 6C700508 */  j          func_0015C1B0
+    /* 2D8C10 003D8A90 6C700508 */  j          ProcessSuspension__11CAutomobileFv
     /* 2D8C14 003D8A94 00000000 */   nop
 endlabel func_003D8A90
     /* 2D8C18 003D8A98 00000000 */  nop

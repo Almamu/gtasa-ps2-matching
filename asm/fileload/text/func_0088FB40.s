@@ -60,7 +60,7 @@ glabel func_0088FB40
     /* 227C 0088FBFC 6800053C */  lui        $a1, %hi(D_006860D0)
     /* 2280 0088FC00 2D204002 */  daddu      $a0, $s2, $zero
     /* 2284 0088FC04 D060A524 */  addiu      $a1, $a1, %lo(D_006860D0)
-    /* 2288 0088FC08 44410A0C */  jal        func_00290510
+    /* 2288 0088FC08 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 228C 0088FC0C 2D300000 */   daddu     $a2, $zero, $zero
     /* 2290 0088FC10 0480060C */  jal        FindPedType__8CPedTypeFPc
     /* 2294 0088FC14 4001A427 */   addiu     $a0, $sp, 0x140

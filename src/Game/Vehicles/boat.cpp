@@ -110,7 +110,7 @@ CBoat::CBoat(int nModelIndex, UInt8 CreatedBy)
     m_fBuoyancyConstant = pHandling->fBuoyancyConstant;
 
     if (pHandling->fDragCoeff > 0.01f)
-        m_fAirResistance = pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f;
+        m_fAirResistance = 0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS;
     else
         m_fAirResistance = pHandling->fDragCoeff;
 
@@ -790,33 +790,11 @@ void CBoat::ProcessControlInputs(uint8 CtrlNum)
         m_fGasPedal = -0.3f * m_fBrakePedal;
     }
 
-    if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering)
-    {
-        if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
-            (CMaths::Abs(fSteer) > 0.0f && CVehicle::m_nLastControlInput == 2 &&
-             CPad::GetPad(CtrlNum)->GetSteeringLeftRight() == 0))
-        {
-            if (!CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-                fSteer += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x * BOAT_MOUSE_STEER_MULT;
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) * BOAT_STEER_SMOOTH_RATE *
+              CTimer::GetTimeStep();
+    CVehicle::m_nLastControlInput = 0;
 
-            CVehicle::m_nLastControlInput = 2;
-
-            if (CMaths::Abs(fSteer) < BOAT_MOUSE_STEER_RETURN_LIMIT || CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-                fSteer *= CMaths::Pow(BOAT_MOUSE_STEER_RETURN_RATE, CTimer::GetTimeStep());
-        }
-        else if (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() != 0 || CVehicle::m_nLastControlInput != 2)
-        {
-            fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) *
-                      BOAT_STEER_SMOOTH_RATE * CTimer::GetTimeStep();
-            CVehicle::m_nLastControlInput = 0;
-        }
-    }
-    else
-    {
-        fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) * BOAT_STEER_SMOOTH_RATE *
-                  CTimer::GetTimeStep();
-        CVehicle::m_nLastControlInput = 0;
-    }
 
     fSteer = CMaths::Max(-1.0f, CMaths::Min(1.0f, fSteer));
 

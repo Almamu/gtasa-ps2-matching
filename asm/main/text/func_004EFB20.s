@@ -174,7 +174,7 @@ glabel func_004EFB20
     /* 3EFEF4 004EFD74 2D280002 */  daddu      $a1, $s0, $zero
     /* 3EFEF8 004EFD78 A8AC0F0C */  jal        func_003EB2A0
     /* 3EFEFC 004EFD7C 3000A427 */   addiu     $a0, $sp, 0x30
-    /* 3EFF00 004EFD80 6CB80F0C */  jal        func_003EE1B0
+    /* 3EFF00 004EFD80 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 3EFF04 004EFD84 00000000 */   nop
     /* 3EFF08 004EFD88 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EFF0C 004EFD8C 3000A527 */  addiu      $a1, $sp, 0x30

@@ -49,7 +49,7 @@ glabel func_00288D40
   .L00288DCC:
     /* 188F4C 00288DCC 2C006014 */  bnez       $v1, .L00288E80
     /* 188F50 00288DD0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 188F54 00288DD4 1031090C */  jal        func_0024C440
+    /* 188F54 00288DD4 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 188F58 00288DD8 00000000 */   nop
     /* 188F5C 00288DDC 28000010 */  b          .L00288E80
     /* 188F60 00288DE0 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_00288D40
   .L00288E4C:
     /* 188FCC 00288E4C 04006014 */  bnez       $v1, .L00288E60
     /* 188FD0 00288E50 2D200002 */   daddu     $a0, $s0, $zero
-    /* 188FD4 00288E54 1031090C */  jal        func_0024C440
+    /* 188FD4 00288E54 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 188FD8 00288E58 00000000 */   nop
     /* 188FDC 00288E5C 00000000 */  nop
   .L00288E60:

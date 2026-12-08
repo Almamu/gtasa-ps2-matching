@@ -130,7 +130,7 @@ glabel func_004C5AA0
   .L004C5C4C:
     /* 3C5DCC 004C5C4C B404248E */  lw         $a0, 0x4B4($s1)
     /* 3C5DD0 004C5C50 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3C5DD4 004C5C54 3007120C */  jal        func_00481CC0
+    /* 3C5DD4 004C5C54 3007120C */  jal        ClearTasks__16CPedIntelligenceFbb
     /* 3C5DD8 004C5C58 01000624 */   addiu     $a2, $zero, 0x1
     /* 3C5DDC 004C5C5C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C5DE0 004C5C60 10000424 */   addiu     $a0, $zero, 0x10

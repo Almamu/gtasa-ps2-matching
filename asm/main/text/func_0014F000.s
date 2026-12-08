@@ -190,7 +190,7 @@ glabel func_0014F000
     /* 4F418 0014F298 00000000 */   nop
     /* 4F41C 0014F29C 00000000 */  nop
   .L0014F2A0:
-    /* 4F420 0014F2A0 3408938F */  lw         $s3, %gp_rel(D_0066BA24)($gp)
+    /* 4F420 0014F2A0 3408938F */  lw         $s3, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 4F424 0014F2A4 84000010 */  b          .L0014F4B8
     /* 4F428 0014F2A8 0800728E */   lw        $s2, 0x8($s3)
     /* 4F42C 0014F2AC 00000000 */  nop
@@ -332,7 +332,7 @@ glabel func_0014F000
     /* 4F624 0014F4A4 2D300000 */  daddu      $a2, $zero, $zero
     /* 4F628 0014F4A8 00608244 */  mtc1       $v0, $f12
     /* 4F62C 0014F4AC 2D382002 */  daddu      $a3, $s1, $zero
-    /* 4F630 0014F4B0 DCD1060C */  jal        func_001B4770
+    /* 4F630 0014F4B0 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 4F634 0014F4B4 32000824 */   addiu     $t0, $zero, 0x32
   .L0014F4B8:
     /* 4F638 0014F4B8 2D184002 */  daddu      $v1, $s2, $zero
@@ -446,7 +446,7 @@ glabel func_0014F000
   .L0014F648:
     /* 4F7C8 0014F648 79004006 */  bltz       $s2, .L0014F830
     /* 4F7CC 0014F64C 78010424 */   addiu     $a0, $zero, 0x178
-    /* 4F7D0 0014F650 D0C3060C */  jal        func_001B0F40
+    /* 4F7D0 0014F650 D0C3060C */  jal        __nw__7CObjectFUi
     /* 4F7D4 0014F654 00000000 */   nop
     /* 4F7D8 0014F658 05004010 */  beqz       $v0, .L0014F670
     /* 4F7DC 0014F65C 2D284002 */   daddu     $a1, $s2, $zero
@@ -614,7 +614,7 @@ glabel func_0014F000
     /* 4FA4C 0014F8CC 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 4FA50 0014F8D0 00708344 */  mtc1       $v1, $f14
     /* 4FA54 0014F8D4 00788244 */  mtc1       $v0, $f15
-    /* 4FA58 0014F8D8 7C560F0C */  jal        func_003D59F0
+    /* 4FA58 0014F8D8 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 4FA5C 0014F8DC 2D400000 */   daddu     $t0, $zero, $zero
   .L0014F8E0:
     /* 4FA60 0014F8E0 6000BFDF */  ld         $ra, 0x60($sp)

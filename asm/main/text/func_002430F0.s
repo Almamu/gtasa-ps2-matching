@@ -26,20 +26,20 @@ glabel func_002430F0
     /* 1432A4 00243124 10004010 */  beqz       $v0, .L00243168
     /* 1432A8 00243128 281380AF */   sw        $zero, %gp_rel(D_0066C518)($gp)
     /* 1432AC 0024312C 08004010 */  beqz       $v0, .L00243150
-    /* 1432B0 00243130 7000043C */   lui       $a0, %hi(D_006FFA40)
+    /* 1432B0 00243130 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
     /* 1432B4 00243134 F0AF8527 */  addiu      $a1, $gp, %gp_rel(D_006661E0)
-    /* 1432B8 00243138 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 1432B8 00243138 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 1432BC 0024313C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1432C0 00243140 58FA080C */  jal        func_0023E960
+    /* 1432C0 00243140 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 1432C4 00243144 2D380000 */   daddu     $a3, $zero, $zero
     /* 1432C8 00243148 07000010 */  b          .L00243168
     /* 1432CC 0024314C 00000000 */   nop
   .L00243150:
-    /* 1432D0 00243150 7000043C */  lui        $a0, %hi(D_006FFA40)
-    /* 1432D4 00243154 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 1432D0 00243150 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
+    /* 1432D4 00243154 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 1432D8 00243158 F8AF8527 */  addiu      $a1, $gp, %gp_rel(D_006661E8)
     /* 1432DC 0024315C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1432E0 00243160 58FA080C */  jal        func_0023E960
+    /* 1432E0 00243160 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 1432E4 00243164 2D380000 */   daddu     $a3, $zero, $zero
   .L00243168:
     /* 1432E8 00243168 7000013C */  lui        $at, %hi(D_006FFAAC)
@@ -82,11 +82,11 @@ glabel func_002430F0
     /* 143378 002431F8 11004010 */  beqz       $v0, .L00243240
     /* 14337C 002431FC 2D800000 */   daddu     $s0, $zero, $zero
   .L00243200:
-    /* 143380 00243200 7000043C */  lui        $a0, %hi(D_006FFA40)
-    /* 143384 00243204 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 143380 00243200 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
+    /* 143384 00243204 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 143388 00243208 18B08527 */  addiu      $a1, $gp, %gp_rel(D_00666208)
     /* 14338C 0024320C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 143390 00243210 58FA080C */  jal        func_0023E960
+    /* 143390 00243210 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 143394 00243214 2D380000 */   daddu     $a3, $zero, $zero
     /* 143398 00243218 01001026 */  addiu      $s0, $s0, 0x1
     /* 14339C 0024321C 2300022A */  slti       $v0, $s0, 0x23
@@ -100,9 +100,9 @@ glabel func_002430F0
     /* 1433BC 0024323C 00000000 */   nop
   .L00243240:
     /* 1433C0 00243240 2F00A593 */  lbu        $a1, 0x2F($sp)
-    /* 1433C4 00243244 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 1433C4 00243244 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 1433C8 00243248 2C02090C */  jal        func_002408B0
-    /* 1433CC 0024324C 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 1433CC 0024324C 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 1433D0 00243250 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1433D4 00243254 2D280000 */  daddu      $a1, $zero, $zero
     /* 1433D8 00243258 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
@@ -138,7 +138,7 @@ glabel func_002430F0
     /* 14344C 002432CC 3C03160C */  jal        func_00580CF0
     /* 143450 002432D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 143454 002432D4 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 143458 002432D8 6C03160C */  jal        func_00580DB0
+    /* 143458 002432D8 6C03160C */  jal        Restart__12CAudioEngineFv
     /* 14345C 002432DC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 143460 002432E0 7000013C */  lui        $at, %hi(D_006FFA97)
     /* 143464 002432E4 8900043C */  lui        $a0, %hi(AudioEngine)

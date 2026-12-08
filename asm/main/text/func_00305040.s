@@ -1042,14 +1042,14 @@ glabel func_00305040
     /* 2060E8 00305F68 06000224 */  addiu      $v0, $zero, 0x6
     /* 2060EC 00305F6C 06006214 */  bne        $v1, $v0, .L00305F88
     /* 2060F0 00305F70 0B000424 */   addiu     $a0, $zero, 0xB
-    /* 2060F4 00305F74 6CB4080C */  jal        func_0022D1B0
+    /* 2060F4 00305F74 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 2060F8 00305F78 2D288002 */   daddu     $a1, $s4, $zero
     /* 2060FC 00305F7C 06000010 */  b          .L00305F98
     /* 206100 00305F80 00000000 */   nop
     /* 206104 00305F84 00000000 */  nop
   .L00305F88:
     /* 206108 00305F88 0A000424 */  addiu      $a0, $zero, 0xA
-    /* 20610C 00305F8C 6CB4080C */  jal        func_0022D1B0
+    /* 20610C 00305F8C 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 206110 00305F90 2D288002 */   daddu     $a1, $s4, $zero
     /* 206114 00305F94 00000000 */  nop
   .L00305F98:

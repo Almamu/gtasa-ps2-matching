@@ -10,9 +10,9 @@
 nonmatching func_00556128, 0x54
 
 glabel func_00556128
-    /* 4562A8 00556128 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 4562A8 00556128 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 4562AC 0055612C 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 4562B0 00556130 88AF488C */  lw         $t0, %lo(D_0062AF88)($v0)
+    /* 4562B0 00556130 88AF488C */  lw         $t0, %lo(_impure_ptr)($v0)
     /* 4562B4 00556134 08020224 */  addiu      $v0, $zero, 0x208
     /* 4562B8 00556138 FF7F033C */  lui        $v1, (0x7FFFFFFF >> 16)
     /* 4562BC 0055613C 2D388000 */  daddu      $a3, $a0, $zero

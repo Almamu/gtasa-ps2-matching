@@ -32,7 +32,7 @@ dlabel __vt__4CBmx
     /* 55D928 0065D7A8 10092700 */ .word func_00270910
     /* 55D92C 0065D7AC C0EA1500 */ .word func_0015EAC0
     /* 55D930 0065D7B0 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
-    /* 55D934 0065D7B4 40A53200 */ .word func_0032A540
+    /* 55D934 0065D7B4 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb
     /* 55D938 0065D7B8 70C03200 */ .word func_0032C070
     /* 55D93C 0065D7BC 403E3200 */ .word func_00323E40
     /* 55D940 0065D7C0 D03E3200 */ .word IsComponentPresent__5CBikeCFi

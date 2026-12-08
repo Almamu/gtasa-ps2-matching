@@ -102,7 +102,7 @@ glabel func_004E4C50
     /* 3E4F28 004E4DA8 00608344 */  mtc1       $v1, $f12
     /* 3E4F2C 004E4DAC 34000524 */  addiu      $a1, $zero, 0x34
     /* 3E4F30 004E4DB0 2D304000 */  daddu      $a2, $v0, $zero
-    /* 3E4F34 004E4DB4 4CF40F0C */  jal        func_003FD130
+    /* 3E4F34 004E4DB4 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3E4F38 004E4DB8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3E4F3C 004E4DBC 2D804000 */  daddu      $s0, $v0, $zero
   .L004E4DC0:

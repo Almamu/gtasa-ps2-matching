@@ -86,14 +86,14 @@ glabel func_00420970
     /* 320C08 00420A88 2D380000 */   daddu     $a3, $zero, $zero
     /* 320C0C 00420A8C 0A004010 */  beqz       $v0, .L00420AB8
     /* 320C10 00420A90 2D204002 */   daddu     $a0, $s2, $zero
-    /* 320C14 00420A94 E482100C */  jal        func_00420B90
+    /* 320C14 00420A94 E482100C */  jal        CreateSubTask__18CTaskComplexOnFireCFi
     /* 320C18 00420A98 D9000524 */   addiu     $a1, $zero, 0xD9
     /* 320C1C 00420A9C 2D804000 */  daddu      $s0, $v0, $zero
     /* 320C20 00420AA0 2D202002 */  daddu      $a0, $s1, $zero
     /* 320C24 00420AA4 7007228E */  lw         $v0, 0x770($s1)
     /* 320C28 00420AA8 12000624 */  addiu      $a2, $zero, 0x12
     /* 320C2C 00420AAC 1400458C */  lw         $a1, 0x14($v0)
-    /* 320C30 00420AB0 40D70F0C */  jal        func_003F5D00
+    /* 320C30 00420AB0 40D70F0C */  jal        RegisterKill__13CEventHandlerFPC4CPedPC7CEntity11eWeaponTypeb
     /* 320C34 00420AB4 2D380000 */   daddu     $a3, $zero, $zero
   .L00420AB8:
     /* 320C38 00420AB8 2D100002 */  daddu      $v0, $s0, $zero

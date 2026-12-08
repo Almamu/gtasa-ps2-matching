@@ -28,9 +28,9 @@ glabel func_002474D0
     /* 14768C 0024750C 2D280000 */  daddu      $a1, $zero, $zero
     /* 147690 00247510 DAC8140C */  jal        scePadPortOpen
     /* 147694 00247514 400BC624 */   addiu     $a2, $a2, %lo(D_00700B40)
-    /* 147698 00247518 7000123C */  lui        $s2, %hi(D_00700C40)
+    /* 147698 00247518 7000123C */  lui        $s2, %hi(Pads)
     /* 14769C 0024751C 2D980000 */  daddu      $s3, $zero, $zero
-    /* 1476A0 00247520 400C5226 */  addiu      $s2, $s2, %lo(D_00700C40)
+    /* 1476A0 00247520 400C5226 */  addiu      $s2, $s2, %lo(Pads)
     /* 1476A4 00247524 B8079127 */  addiu      $s1, $gp, %gp_rel(D_0066B9A8)
     /* 1476A8 00247528 BC079027 */  addiu      $s0, $gp, %gp_rel(D_0066B9AC)
     /* 1476AC 0024752C 00000000 */  nop

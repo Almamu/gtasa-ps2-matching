@@ -142,9 +142,10 @@ static sFilename WeaponFilenames[] = {
     {"fist", "fistm"},
     {"siteM16", "siteM16m"},
     {"siterocket", "siterocketm"},
-    {"radardisc", "radardiscA"},
+    {"radardisc", "radardisc"},  // the PS2's mask has the same name (INIT.PM's strings)
     {"radarRingPlane", "radarRingPlaneA"},
     {"SkipIcon", "SkipIconA"},
+    {"SkipHigh", "SkipHighA"},  // PS2 only
 };
 
 // PC names the distances CCamera::Init (still asm) sets Cams[0]'s ground zooms from, where Android has literals: it reads

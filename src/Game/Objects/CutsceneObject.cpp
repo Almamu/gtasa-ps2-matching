@@ -28,6 +28,7 @@ CCutsceneObject::CCutsceneObject()
     ObjectCreatedBy = CUTSCENE_OBJECT;
     m_boneIndex = 0;
     m_pObj = NULL;
+    m_pShadow = NULL;  // the PS2's (CutsceneObject.h)
     SetStatus(STATUS_SIMPLE);
     SetUsesCollision(false);
     m_nFlags.bStreamingDontDelete = true;

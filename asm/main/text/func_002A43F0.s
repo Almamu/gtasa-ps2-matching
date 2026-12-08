@@ -22,7 +22,7 @@ glabel func_002A43F0
     /* 1A4594 002A4414 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* 1A4598 002A4418 1400B5E7 */  swc1       $f21, 0x14($sp)
     /* 1A459C 002A441C 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* 1A45A0 002A4420 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 1A45A0 002A4420 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 1A45A4 002A4424 A2036014 */  bnez       $v1, .L002A52B0
     /* 1A45A8 002A4428 8200013C */   lui       $at, %hi(D_008250D0)
     /* 1A45AC 002A442C 08000424 */  addiu      $a0, $zero, 0x8

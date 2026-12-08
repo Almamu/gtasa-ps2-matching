@@ -155,9 +155,9 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42D270 0052D0F0 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 42D274 0052D0F4 CC038624 */  addiu      $a2, $a0, 0x3CC
     /* 42D278 0052D0F8 00008244 */  mtc1       $v0, $f0
-    /* 42D27C 0052D0FC 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 42D27C 0052D0FC 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 42D280 0052D100 E400A4E7 */  swc1       $f4, 0xE4($sp)
-    /* 42D284 0052D104 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 42D284 0052D104 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 42D288 0052D108 00000246 */  add.s      $f0, $f0, $f2
     /* 42D28C 0052D10C E000A527 */  addiu      $a1, $sp, 0xE0
     /* 42D290 0052D110 2D38E002 */  daddu      $a3, $s7, $zero

@@ -21,10 +21,10 @@ glabel func_0033E998
     /* 23EB38 0033E9B8 2D988000 */  daddu      $s3, $a0, $zero
     /* 23EB3C 0033E9BC 0D00A010 */  beqz       $a1, .L0033E9F4
     /* 23EB40 0033E9C0 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 23EB44 0033E9C4 8200103C */  lui        $s0, %hi(D_008250B0)
+    /* 23EB44 0033E9C4 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 23EB48 0033E9C8 3400033C */  lui        $v1, %hi(func_0033EE80)
     /* 23EB4C 0033E9CC 3400023C */  lui        $v0, %hi(func_0033EEA8)
-    /* 23EB50 0033E9D0 B0500526 */  addiu      $a1, $s0, %lo(D_008250B0)
+    /* 23EB50 0033E9D0 B0500526 */  addiu      $a1, $s0, %lo(ourGlobals)
     /* 23EB54 0033E9D4 80EE6324 */  addiu      $v1, $v1, %lo(func_0033EE80)
     /* 23EB58 0033E9D8 A8EE4224 */  addiu      $v0, $v0, %lo(func_0033EEA8)
     /* 23EB5C 0033E9DC 4801A2AC */  sw         $v0, 0x148($a1)
@@ -32,19 +32,19 @@ glabel func_0033E998
     /* 23EB64 0033E9E4 32DB0C0C */  jal        func_00336CC8
     /* 23EB68 0033E9E8 4401A3AC */   sw        $v1, 0x144($a1)
     /* 23EB6C 0033E9EC 0C000010 */  b          .L0033EA20
-    /* 23EB70 0033E9F0 B0501026 */   addiu     $s0, $s0, %lo(D_008250B0)
+    /* 23EB70 0033E9F0 B0501026 */   addiu     $s0, $s0, %lo(ourGlobals)
   .L0033E9F4:
-    /* 23EB74 0033E9F4 8200103C */  lui        $s0, %hi(D_008250B0)
+    /* 23EB74 0033E9F4 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 23EB78 0033E9F8 3300033C */  lui        $v1, %hi(func_003360A8)
     /* 23EB7C 0033E9FC 3300023C */  lui        $v0, %hi(func_00336618)
-    /* 23EB80 0033EA00 B0500526 */  addiu      $a1, $s0, %lo(D_008250B0)
+    /* 23EB80 0033EA00 B0500526 */  addiu      $a1, $s0, %lo(ourGlobals)
     /* 23EB84 0033EA04 A8606324 */  addiu      $v1, $v1, %lo(func_003360A8)
     /* 23EB88 0033EA08 18664224 */  addiu      $v0, $v0, %lo(func_00336618)
     /* 23EB8C 0033EA0C 4801A2AC */  sw         $v0, 0x148($a1)
     /* 23EB90 0033EA10 01000424 */  addiu      $a0, $zero, 0x1
     /* 23EB94 0033EA14 32DB0C0C */  jal        func_00336CC8
     /* 23EB98 0033EA18 4401A3AC */   sw        $v1, 0x144($a1)
-    /* 23EB9C 0033EA1C B0501026 */  addiu      $s0, $s0, %lo(D_008250B0)
+    /* 23EB9C 0033EA1C B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
   .L0033EA20:
     /* 23EBA0 0033EA20 5001028E */  lw         $v0, 0x150($s0)
     /* 23EBA4 0033EA24 29004014 */  bnez       $v0, .L0033EACC

@@ -27,13 +27,13 @@ glabel func_001C4C00
     /* C4DB8 001C4C38 080040E4 */   swc1      $f0, 0x8($v0)
     /* C4DBC 001C4C3C 74004010 */  beqz       $v0, .L001C4E10
     /* C4DC0 001C4C40 30080424 */   addiu     $a0, $zero, 0x830
-    /* C4DC4 001C4C44 E09E050C */  jal        func_00167B80
+    /* C4DC4 001C4C44 E09E050C */  jal        __nw__8CVehicleFUi
     /* C4DC8 001C4C48 00000000 */   nop
     /* C4DCC 001C4C4C 2D804000 */  daddu      $s0, $v0, $zero
     /* C4DD0 001C4C50 05000012 */  beqz       $s0, .L001C4C68
     /* C4DD4 001C4C54 2D200002 */   daddu     $a0, $s0, $zero
     /* C4DD8 001C4C58 2D284002 */  daddu      $a1, $s2, $zero
-    /* C4DDC 001C4C5C 3C7B050C */  jal        func_0015ECF0
+    /* C4DDC 001C4C5C 3C7B050C */  jal        __ct__5CBoatFiUc
     /* C4DE0 001C4C60 02000624 */   addiu     $a2, $zero, 0x2
     /* C4DE4 001C4C64 2D804000 */  daddu      $s0, $v0, $zero
   .L001C4C68:
@@ -152,7 +152,7 @@ glabel func_001C4C00
     /* C4F8C 001C4E0C 2D100002 */   daddu     $v0, $s0, $zero
   .L001C4E10:
     /* C4F90 001C4E10 2D204002 */  daddu      $a0, $s2, $zero
-    /* C4F94 001C4E14 24FA060C */  jal        func_001BE890
+    /* C4F94 001C4E14 24FA060C */  jal        GetNewVehicleDependingOnCarModel__8CCarCtrlFiUc
     /* C4F98 001C4E18 02000524 */   addiu     $a1, $zero, 0x2
     /* C4F9C 001C4E1C 4800B227 */  addiu      $s2, $sp, 0x48
     /* C4FA0 001C4E20 2D804000 */  daddu      $s0, $v0, $zero

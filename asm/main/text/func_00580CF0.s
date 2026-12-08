@@ -31,7 +31,7 @@ glabel func_00580CF0
     /* 480EB8 00580D38 00688244 */  mtc1       $v0, $f13
     /* 480EBC 00580D3C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 480EC0 00580D40 23000524 */   addiu     $a1, $zero, 0x23
-    /* 480EC4 00580D44 7C67150C */  jal        func_00559DF0
+    /* 480EC4 00580D44 7C67150C */  jal        Reset__22CAEFrontendAudioEntityFv
     /* 480EC8 00580D48 B4000426 */   addiu     $a0, $s0, 0xB4
     /* 480ECC 00580D4C D038160C */  jal        func_0058E340
     /* 480ED0 00580D50 AC020426 */   addiu     $a0, $s0, 0x2AC
@@ -47,7 +47,7 @@ glabel func_00580CF0
     /* 480EF8 00580D78 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 480EFC 00580D7C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 480F00 00580D80 01000524 */  addiu      $a1, $zero, 0x1
-    /* 480F04 00580D84 B4A9150C */  jal        func_0056A6D0
+    /* 480F04 00580D84 B4A9150C */  jal        PauseManually__15CAESoundManagerFUc
     /* 480F08 00580D88 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 480F0C 00580D8C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 480F10 00580D90 0000B07B */  lq         $s0, 0x0($sp)

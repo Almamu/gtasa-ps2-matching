@@ -11,9 +11,9 @@ nonmatching func_00372828, 0x5C
 
 glabel func_00372828
     /* 2729A8 00372828 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 2729AC 0037282C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 2729AC 0037282C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 2729B0 00372830 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 2729B4 00372834 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 2729B4 00372834 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 2729B8 00372838 03000424 */  addiu      $a0, $zero, 0x3
     /* 2729BC 0037283C 5001438C */  lw         $v1, 0x150($v0)
     /* 2729C0 00372840 0B006410 */  beq        $v1, $a0, .L00372870

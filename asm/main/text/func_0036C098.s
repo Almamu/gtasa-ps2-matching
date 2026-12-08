@@ -17,7 +17,7 @@ glabel func_0036C098
     /* 26C228 0036C0A8 2000B77F */  sq         $s7, 0x20($sp)
     /* 26C22C 0036C0AC 2D98A000 */  daddu      $s3, $a1, $zero
     /* 26C230 0036C0B0 9000B07F */  sq         $s0, 0x90($sp)
-    /* 26C234 0036C0B4 8200173C */  lui        $s7, %hi(D_008250B0)
+    /* 26C234 0036C0B4 8200173C */  lui        $s7, %hi(ourGlobals)
     /* 26C238 0036C0B8 8000B17F */  sq         $s1, 0x80($sp)
     /* 26C23C 0036C0BC 5000B47F */  sq         $s4, 0x50($sp)
     /* 26C240 0036C0C0 4000B57F */  sq         $s5, 0x40($sp)
@@ -31,7 +31,7 @@ glabel func_0036C098
     /* 26C260 0036C0E0 27101000 */  nor        $v0, $zero, $s0
     /* 26C264 0036C0E4 18880302 */  mult       $s1, $s0, $v1
     /* 26C268 0036C0E8 01004230 */  andi       $v0, $v0, 0x1
-    /* 26C26C 0036C0EC B050F626 */  addiu      $s6, $s7, %lo(D_008250B0)
+    /* 26C26C 0036C0EC B050F626 */  addiu      $s6, $s7, %lo(ourGlobals)
     /* 26C270 0036C0F0 32004010 */  beqz       $v0, .L0036C1BC
     /* 26C274 0036C0F4 01001524 */   addiu     $s5, $zero, 0x1
     /* 26C278 0036C0F8 0800448E */  lw         $a0, 0x8($s2)
@@ -203,7 +203,7 @@ glabel func_0036C098
     /* 26C4EC 0036C36C 040042AE */  sw         $v0, 0x4($s2)
   .L0036C370:
     /* 26C4F0 0036C370 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
-    /* 26C4F4 0036C374 B050E226 */  addiu      $v0, $s7, %lo(D_008250B0)
+    /* 26C4F4 0036C374 B050E226 */  addiu      $v0, $s7, %lo(ourGlobals)
     /* 26C4F8 0036C378 28000524 */  addiu      $a1, $zero, 0x28
     /* 26C4FC 0036C37C 0800468E */  lw         $a2, 0x8($s2)
     /* 26C500 0036C380 21186200 */  addu       $v1, $v1, $v0
@@ -274,7 +274,7 @@ glabel func_0036C098
     /* 26C5F0 0036C470 18200902 */   mult      $a0, $s0, $t1
   .L0036C474:
     /* 26C5F4 0036C474 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
-    /* 26C5F8 0036C478 B050E426 */  addiu      $a0, $s7, %lo(D_008250B0)
+    /* 26C5F8 0036C478 B050E426 */  addiu      $a0, $s7, %lo(ourGlobals)
     /* 26C5FC 0036C47C 0400658E */  lw         $a1, 0x4($s3)
     /* 26C600 0036C480 2D800000 */  daddu      $s0, $zero, $zero
     /* 26C604 0036C484 21186400 */  addu       $v1, $v1, $a0

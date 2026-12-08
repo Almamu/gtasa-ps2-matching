@@ -81,7 +81,7 @@ glabel func_00100B10
     /* D8C 00100C0C 01000424 */   addiu     $a0, $zero, 0x1
     /* D90 00100C10 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* D94 00100C14 2D288000 */   daddu     $a1, $a0, $zero
-    /* D98 00100C18 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* D98 00100C18 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* D9C 00100C1C 04004010 */  beqz       $v0, .L00100C30
     /* DA0 00100C20 00000000 */   nop
     /* DA4 00100C24 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv

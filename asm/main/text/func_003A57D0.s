@@ -39,13 +39,13 @@ glabel func_003A57D0
     /* 2A59B8 003A5838 00000000 */   nop
     /* 2A59BC 003A583C 00000000 */  nop
   .L003A5840:
-    /* 2A59C0 003A5840 6300013C */  lui        $at, %hi(D_0062AF88)
-    /* 2A59C4 003A5844 88AF228C */  lw         $v0, %lo(D_0062AF88)($at)
+    /* 2A59C0 003A5840 6300013C */  lui        $at, %hi(_impure_ptr)
+    /* 2A59C4 003A5844 88AF228C */  lw         $v0, %lo(_impure_ptr)($at)
     /* 2A59C8 003A5848 6000053C */  lui        $a1, %hi(D_00604830)
     /* 2A59CC 003A584C 0C00448C */  lw         $a0, 0xC($v0)
-    /* 2A59D0 003A5850 D030150C */  jal        func_0054C340
+    /* 2A59D0 003A5850 D030150C */  jal        fprintf
     /* 2A59D4 003A5854 3048A524 */   addiu     $a1, $a1, %lo(D_00604830)
-    /* 2A59D8 003A5858 0429150C */  jal        func_0054A410
+    /* 2A59D8 003A5858 0429150C */  jal        abort
     /* 2A59DC 003A585C 00000000 */   nop
   .L003A5860:
     /* 2A59E0 003A5860 0400A68E */  lw         $a2, 0x4($s5)
@@ -252,13 +252,13 @@ glabel func_003A57D0
     /* 2A5CB4 003A5B34 80200200 */   sll       $a0, $v0, 2
     /* 2A5CB8 003A5B38 2DB04000 */  daddu      $s6, $v0, $zero
     /* 2A5CBC 003A5B3C 0800C016 */  bnez       $s6, .L003A5B60
-    /* 2A5CC0 003A5B40 6300013C */   lui       $at, %hi(D_0062AF88)
+    /* 2A5CC0 003A5B40 6300013C */   lui       $at, %hi(_impure_ptr)
     /* 2A5CC4 003A5B44 6500053C */  lui        $a1, %hi(D_006504F0)
-    /* 2A5CC8 003A5B48 88AF228C */  lw         $v0, %lo(D_0062AF88)($at)
+    /* 2A5CC8 003A5B48 88AF228C */  lw         $v0, %lo(_impure_ptr)($at)
     /* 2A5CCC 003A5B4C 0C00448C */  lw         $a0, 0xC($v0)
-    /* 2A5CD0 003A5B50 D030150C */  jal        func_0054C340
+    /* 2A5CD0 003A5B50 D030150C */  jal        fprintf
     /* 2A5CD4 003A5B54 F004A524 */   addiu     $a1, $a1, %lo(D_006504F0)
-    /* 2A5CD8 003A5B58 0429150C */  jal        func_0054A410
+    /* 2A5CD8 003A5B58 0429150C */  jal        abort
     /* 2A5CDC 003A5B5C 00000000 */   nop
   .L003A5B60:
     /* 2A5CE0 003A5B60 0000F6AE */  sw         $s6, 0x0($s7)

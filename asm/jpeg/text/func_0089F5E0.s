@@ -20,7 +20,7 @@ glabel func_0089F5E0
     /* 11C7C 0089F5FC B8F68527 */  addiu      $a1, $gp, %gp_rel(D_0066A8A8)
     /* 11C80 0089F600 88AF228C */  lw         $v0, -0x5078($at)
     /* 11C84 0089F604 0C00448C */  lw         $a0, 0xC($v0)
-    /* 11C88 0089F608 D030150C */  jal        func_0054C340
+    /* 11C88 0089F608 D030150C */  jal        fprintf
     /* 11C8C 0089F60C 1000A627 */   addiu     $a2, $sp, 0x10
     /* 11C90 0089F610 0000BFDF */  ld         $ra, 0x0($sp)
     /* 11C94 0089F614 0800E003 */  jr         $ra

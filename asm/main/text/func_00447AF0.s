@@ -182,10 +182,10 @@ glabel func_00447AF0
     /* 347EE0 00447D60 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 347EE4 00447D64 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 347EE8 00447D68 0B004010 */  beqz       $v0, .L00447D98
-    /* 347EEC 00447D6C 6500013C */   lui       $at, %hi(D_00651328)
+    /* 347EEC 00447D6C 6500013C */   lui       $at, %hi(ms_fTargetRadius__28CTaskComplexFollowPointRoute)
     /* 347EF0 00447D70 0C002582 */  lb         $a1, 0xC($s1)
     /* 347EF4 00447D74 2000268E */  lw         $a2, 0x20($s1)
-    /* 347EF8 00447D78 28132CC4 */  lwc1       $f12, %lo(D_00651328)($at)
+    /* 347EF8 00447D78 28132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__28CTaskComplexFollowPointRoute)($at)
     /* 347EFC 00447D7C 00688044 */  mtc1       $zero, $f13
     /* 347F00 00447D80 2D204000 */  daddu      $a0, $v0, $zero
     /* 347F04 00447D84 2D380000 */  daddu      $a3, $zero, $zero

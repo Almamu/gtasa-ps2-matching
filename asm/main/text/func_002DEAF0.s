@@ -49,7 +49,7 @@ glabel func_002DEAF0
     /* 1DECF8 002DEB78 2D204002 */  daddu      $a0, $s2, $zero
     /* 1DECFC 002DEB7C 9000A527 */  addiu      $a1, $sp, 0x90
     /* 1DED00 002DEB80 9400A627 */  addiu      $a2, $sp, 0x94
-    /* 1DED04 002DEB84 D07B0B0C */  jal        func_002DEF40
+    /* 1DED04 002DEB84 D07B0B0C */  jal        CreateDeadPedPickupCoors__4CPedFPfPfPf
     /* 1DED08 002DEB88 9800A727 */   addiu     $a3, $sp, 0x98
     /* 1DED0C 002DEB8C 9800A1C7 */  lwc1       $f1, 0x98($sp)
     /* 1DED10 002DEB90 993E023C */  lui        $v0, (0x3E99999A >> 16)

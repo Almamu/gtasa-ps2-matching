@@ -193,13 +193,13 @@ glabel func_00240DB0
     /* 1411E4 00241064 E41A0F0C */  jal        func_003C6B90
     /* 1411E8 00241068 00000000 */   nop
     /* 1411EC 0024106C 18006016 */  bnez       $s3, .L002410D0
-    /* 1411F0 00241070 7000043C */   lui       $a0, %hi(D_006FFA40)
-    /* 1411F4 00241074 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 1411F0 00241070 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
+    /* 1411F4 00241074 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 1411F8 00241078 88AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F78)
-    /* 1411FC 0024107C 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 1411FC 0024107C 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 141200 00241080 01000624 */  addiu      $a2, $zero, 0x1
     /* 141204 00241084 2D380000 */  daddu      $a3, $zero, $zero
-    /* 141208 00241088 58FA080C */  jal        func_0023E960
+    /* 141208 00241088 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 14120C 0024108C 700780A3 */   sb        $zero, %gp_rel(D_0066B960)($gp)
     /* 141210 00241090 2D200000 */  daddu      $a0, $zero, $zero
     /* 141214 00241094 2D280000 */  daddu      $a1, $zero, $zero
@@ -211,17 +211,17 @@ glabel func_00240DB0
     /* 14122C 002410AC 2D500000 */   daddu     $t2, $zero, $zero
     /* 141230 002410B0 CC18090C */  jal        func_00246330
     /* 141234 002410B4 00000000 */   nop
-    /* 141238 002410B8 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 141238 002410B8 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 14123C 002410BC A4EC080C */  jal        func_0023B290
-    /* 141240 002410C0 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 141240 002410C0 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 141244 002410C4 370040A2 */  sb         $zero, 0x37($s2)
     /* 141248 002410C8 12000010 */  b          .L00241114
     /* 14124C 002410CC 2D100000 */   daddu     $v0, $zero, $zero
   .L002410D0:
     /* 141250 002410D0 90AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F80)
-    /* 141254 002410D4 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 141254 002410D4 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 141258 002410D8 01000624 */  addiu      $a2, $zero, 0x1
-    /* 14125C 002410DC 58FA080C */  jal        func_0023E960
+    /* 14125C 002410DC 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 141260 002410E0 2D380000 */   daddu     $a3, $zero, $zero
     /* 141264 002410E4 2D200000 */  daddu      $a0, $zero, $zero
     /* 141268 002410E8 2D280000 */  daddu      $a1, $zero, $zero

@@ -584,13 +584,13 @@ glabel func_00142860
     /* 4325C 001430DC 2D208002 */   daddu     $a0, $s4, $zero
     /* 43260 001430E0 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 43264 001430E4 00000000 */   nop
-    /* 43268 001430E8 4C24090C */  jal        func_00249130
+    /* 43268 001430E8 4C24090C */  jal        GetCarGunLeftRight__4CPadFv
     /* 4326C 001430EC 2D204000 */   daddu     $a0, $v0, $zero
     /* 43270 001430F0 00008244 */  mtc1       $v0, $f0
     /* 43274 001430F4 2D208002 */  daddu      $a0, $s4, $zero
     /* 43278 001430F8 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4327C 001430FC 20058046 */   cvt.s.w   $f20, $f0
-    /* 43280 00143100 2824090C */  jal        func_002490A0
+    /* 43280 00143100 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 43284 00143104 2D204000 */   daddu     $a0, $v0, $zero
     /* 43288 00143108 00008244 */  mtc1       $v0, $f0
     /* 4328C 0014310C 1AA01446 */  mula.s     $f20, $f20

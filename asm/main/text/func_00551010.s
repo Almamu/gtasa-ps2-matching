@@ -10,9 +10,9 @@
 nonmatching sprintf, 0x90
 
 glabel sprintf
-    /* 451190 00551010 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 451190 00551010 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 451194 00551014 40FFBD27 */  addiu      $sp, $sp, -0xC0
-    /* 451198 00551018 88AF4D8C */  lw         $t5, %lo(D_0062AF88)($v0)
+    /* 451198 00551018 88AF4D8C */  lw         $t5, %lo(_impure_ptr)($v0)
     /* 45119C 0055101C 08020224 */  addiu      $v0, $zero, 0x208
     /* 4511A0 00551020 FF7F033C */  lui        $v1, (0x7FFFFFFF >> 16)
     /* 4511A4 00551024 2D608000 */  daddu      $t4, $a0, $zero

@@ -37,7 +37,7 @@ dlabel __vt__8CTrailer
     /* 55D80C 0065D68C 704E1400 */ .word func_00144E70
     /* 55D810 0065D690 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D814 0065D694 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55D818 0065D698 20E31700 */ .word func_0017E320
+    /* 55D818 0065D698 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55D81C 0065D69C 50541400 */ .word func_00145450
     /* 55D820 0065D6A0 70541400 */ .word func_00145470
     /* 55D824 0065D6A4 F0541400 */ .word func_001454F0
@@ -59,7 +59,7 @@ dlabel __vt__8CTrailer
     /* 55D864 0065D6E4 20DD1300 */ .word func_0013DD20
     /* 55D868 0065D6E8 708F3D00 */ .word func_003D8F70
     /* 55D86C 0065D6EC 90481400 */ .word func_00144890
-    /* 55D870 0065D6F0 106A1500 */ .word func_00156A10
+    /* 55D870 0065D6F0 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D874 0065D6F4 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D878 0065D6F8 F0B61500 */ .word func_0015B6F0
     /* 55D87C 0065D6FC F0B11500 */ .word func_0015B1F0
@@ -70,7 +70,7 @@ dlabel __vt__8CTrailer
     /* 55D890 0065D710 90BF1600 */ .word func_0016BF90
     /* 55D894 0065D714 80A03D00 */ .word GetTowHitchPos__8CTrailerFR7CVectorbP8CVehicle
     /* 55D898 0065D718 D0A13D00 */ .word GetTowBarPos__8CTrailerFR7CVectorbP8CVehicle
-    /* 55D89C 0065D71C A0A23D00 */ .word func_003DA2A0
+    /* 55D89C 0065D71C A0A23D00 */ .word SetTowLink__8CTrailerFP8CVehicleb
     /* 55D8A0 0065D720 70A53D00 */ .word func_003DA570
     /* 55D8A4 0065D724 E0DE1500 */ .word func_0015DEE0
     /* 55D8A8 0065D728 20518900 */ .word 0x00895120
@@ -79,7 +79,7 @@ dlabel __vt__8CTrailer
     /* 55D8B4 0065D734 10A03D00 */ .word ResetSuspension__8CTrailerFv
     /* 55D8B8 0065D738 407D1400 */ .word func_00147D40
     /* 55D8BC 0065D73C 90B41500 */ .word func_0015B490
-    /* 55D8C0 0065D740 A0983D00 */ .word func_003D98A0
+    /* 55D8C0 0065D740 A0983D00 */ .word ProcessSuspension__8CTrailerFv
     /* 55D8C4 0065D744 00000000 */ .word 0x00000000
     /* 55D8C8 0065D748 00000000 */ .word 0x00000000
     /* 55D8CC 0065D74C 00000000 */ .word 0x00000000

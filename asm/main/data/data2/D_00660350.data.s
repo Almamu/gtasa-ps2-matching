@@ -18,7 +18,7 @@ dlabel __vt__28CTaskComplexEnterCarAsDriver
     /* 5604F0 00660370 40674200 */ .word func_00426740
     /* 5604F4 00660374 20CC3F00 */ .word func_003FCC20
     /* 5604F8 00660378 10774200 */ .word func_00427710
-    /* 5604FC 0066037C C0684200 */ .word func_004268C0
+    /* 5604FC 0066037C C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560500 00660380 208A4200 */ .word ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560504 00660384 808E4200 */ .word func_00428E80
     /* 560508 00660388 00000000 */ .word 0x00000000

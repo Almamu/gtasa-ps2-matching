@@ -49,7 +49,7 @@ glabel func_0045D350
     /* 35D558 0045D3D8 00608344 */  mtc1       $v1, $f12
     /* 35D55C 0045D3DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 35D560 0045D3E0 04000624 */  addiu      $a2, $zero, 0x4
-    /* 35D564 0045D3E4 4CF40F0C */  jal        func_003FD130
+    /* 35D564 0045D3E4 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 35D568 0045D3E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 35D56C 0045D3EC 5A000010 */  b          .L0045D558
     /* 35D570 0045D3F0 2000BFDF */   ld        $ra, 0x20($sp)
@@ -131,14 +131,14 @@ glabel func_0045D350
     /* 35D68C 0045D50C 00000000 */   nop
     /* 35D690 0045D510 10004010 */  beqz       $v0, .L0045D554
     /* 35D694 0045D514 00000000 */   nop
-    /* 35D698 0045D518 6500013C */  lui        $at, %hi(D_00651308)
+    /* 35D698 0045D518 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 35D69C 0045D51C 0C002626 */  addiu      $a2, $s1, 0xC
-    /* 35D6A0 0045D520 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 35D6A0 0045D520 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 35D6A4 0045D524 2D204000 */  daddu      $a0, $v0, $zero
     /* 35D6A8 0045D528 04000524 */  addiu      $a1, $zero, 0x4
     /* 35D6AC 0045D52C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 35D6B0 0045D530 6500013C */  lui        $at, %hi(D_00651310)
-    /* 35D6B4 0045D534 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 35D6B0 0045D530 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 35D6B4 0045D534 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 35D6B8 0045D538 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 35D6BC 0045D53C 2D400000 */   daddu     $t0, $zero, $zero
     /* 35D6C0 0045D540 04000010 */  b          .L0045D554

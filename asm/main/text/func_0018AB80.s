@@ -145,7 +145,7 @@ glabel func_0018AB80
     /* 8AEB8 0018AD38 20C59297 */  lhu        $s2, %gp_rel(D_00667710)($gp)
     /* 8AEBC 0018AD3C 01001164 */  daddiu     $s1, $zero, 0x1
   jlabel .L0018AD40
-    /* 8AEC0 0018AD40 D0C3060C */  jal        func_001B0F40
+    /* 8AEC0 0018AD40 D0C3060C */  jal        __nw__7CObjectFUi
     /* 8AEC4 0018AD44 78010424 */   addiu     $a0, $zero, 0x178
     /* 8AEC8 0018AD48 2D804000 */  daddu      $s0, $v0, $zero
     /* 8AECC 0018AD4C 06000012 */  beqz       $s0, .L0018AD68

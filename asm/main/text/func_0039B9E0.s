@@ -102,7 +102,7 @@ glabel RwTexDictionaryGtaStreamRead1__FP8RwStream
     /* 29BCA8 0039BB28 2D100000 */   daddu     $v0, $zero, $zero
     /* 29BCAC 0039BB2C 00000000 */  nop
   .L0039BB30:
-    /* 29BCB0 0039BB30 A4190D0C */  jal        func_00346690
+    /* 29BCB0 0039BB30 A4190D0C */  jal        RwTexDictionaryAddTexture
     /* 29BCB4 0039BB34 2D202002 */   daddu     $a0, $s1, $zero
     /* 29BCB8 0039BB38 5400A397 */  lhu        $v1, 0x54($sp)
     /* 29BCBC 0039BB3C 90CA828F */  lw         $v0, %gp_rel(D_00667C80)($gp)

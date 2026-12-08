@@ -15,8 +15,8 @@ glabel func_0028C1F0
     /* 18C378 0028C1F8 0000B07F */  sq         $s0, 0x0($sp)
     /* 18C37C 0028C1FC 2D808000 */  daddu      $s0, $a0, $zero
     /* 18C380 0028C200 11000012 */  beqz       $s0, .L0028C248
-    /* 18C384 0028C204 6600023C */   lui       $v0, %hi(D_0065C410)
-    /* 18C388 0028C208 10C44224 */  addiu      $v0, $v0, %lo(D_0065C410)
+    /* 18C384 0028C204 6600023C */   lui       $v0, %hi(__vt__17CVehicleModelInfo)
+    /* 18C388 0028C208 10C44224 */  addiu      $v0, $v0, %lo(__vt__17CVehicleModelInfo)
     /* 18C38C 0028C20C 08000012 */  beqz       $s0, .L0028C230
     /* 18C390 0028C210 000002AE */   sw        $v0, 0x0($s0)
     /* 18C394 0028C214 6600023C */  lui        $v0, %hi(__vt__15CClumpModelInfo)

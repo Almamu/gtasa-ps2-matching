@@ -101,7 +101,7 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4E8C 002B4D0C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1B4E90 002B4D10 3050A524 */  addiu      $a1, $a1, %lo(func_002B5030)
     /* 1B4E94 002B4D14 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1B4E98 002B4D18 6459150C */  jal        func_00556590
+    /* 1B4E98 002B4D18 6459150C */  jal        __construct_new_array
     /* 1B4E9C 002B4D1C 0A000724 */   addiu     $a3, $zero, 0xA
     /* 1B4EA0 002B4D20 000082AE */  sw         $v0, 0x0($s4)
     /* 1B4EA4 002B4D24 4C000010 */  b          .L002B4E58

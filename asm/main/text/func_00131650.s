@@ -378,7 +378,7 @@ glabel Update__15CProjectileInfoFv
     /* 31D48 00131BC8 02000346 */  mul.s      $f0, $f0, $f3
     /* 31D4C 00131BCC E001A2E7 */  swc1       $f2, 0x1E0($sp)
     /* 31D50 00131BD0 E401A1E7 */  swc1       $f1, 0x1E4($sp)
-    /* 31D54 00131BD4 7C560F0C */  jal        func_003D59F0
+    /* 31D54 00131BD4 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 31D58 00131BD8 E801A0E7 */   swc1      $f0, 0x1E8($sp)
     /* 31D5C 00131BDC 01001026 */  addiu      $s0, $s0, 0x1
   .L00131BE0:

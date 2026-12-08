@@ -1201,7 +1201,7 @@ glabel func_001D2210
     /* D34B8 001D3338 89000010 */  b          .L001D3560
     /* D34BC 001D333C 00000000 */   nop
   jlabel .L001D3340
-    /* D34C0 001D3340 7C7C070C */  jal        func_001DF1F0
+    /* D34C0 001D3340 7C7C070C */  jal        GetAIHeliToFlyInDirection__8CCarCtrlFP11CAutomobile
     /* D34C4 001D3344 00000000 */   nop
     /* D34C8 001D3348 85000010 */  b          .L001D3560
     /* D34CC 001D334C 00000000 */   nop

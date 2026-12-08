@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexWalkRoundCar
     /* 560D30 00660BB0 00000000 */ .word 0x00000000
     /* 560D34 00660BB4 00000000 */ .word 0x00000000
     /* 560D38 00660BB8 B0784400 */ .word __dt__24CTaskComplexWalkRoundCarFv
-    /* 560D3C 00660BBC E0BB4400 */ .word func_0044BBE0
+    /* 560D3C 00660BBC E0BB4400 */ .word Clone__24CTaskComplexWalkRoundCarCFv
     /* 560D40 00660BC0 70B02B00 */ .word func_002BB070
     /* 560D44 00660BC4 80B02B00 */ .word func_002BB080
     /* 560D48 00660BC8 40BC4400 */ .word func_0044BC40

@@ -60,7 +60,7 @@ glabel func_0024E540
     /* 14E778 0024E5F8 1C000592 */  lbu        $a1, 0x1C($s0)
     /* 14E77C 0024E5FC 2410A200 */  and        $v0, $a1, $v0
     /* 14E780 0024E600 25104300 */  or         $v0, $v0, $v1
-    /* 14E784 0024E604 EC2F090C */  jal        func_0024BFB0
+    /* 14E784 0024E604 EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 14E788 0024E608 1C0002A2 */   sb        $v0, 0x1C($s0)
     /* 14E78C 0024E60C EE020010 */  b          .L0024F1C8
     /* 14E790 0024E610 00000000 */   nop
@@ -108,7 +108,7 @@ glabel func_0024E540
     /* 14E830 0024E6B0 1C000592 */  lbu        $a1, 0x1C($s0)
     /* 14E834 0024E6B4 2410A200 */  and        $v0, $a1, $v0
     /* 14E838 0024E6B8 25104300 */  or         $v0, $v0, $v1
-    /* 14E83C 0024E6BC EC2F090C */  jal        func_0024BFB0
+    /* 14E83C 0024E6BC EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 14E840 0024E6C0 1C0002A2 */   sb        $v0, 0x1C($s0)
     /* 14E844 0024E6C4 C0020010 */  b          .L0024F1C8
     /* 14E848 0024E6C8 00000000 */   nop
@@ -379,7 +379,7 @@ glabel func_0024E540
     /* 14EC2C 0024EAAC 380020E6 */   swc1      $f0, 0x38($s1)
     /* 14EC30 0024EAB0 003E040C */  jal        Reorthogonalise__7CMatrixFv
     /* 14EC34 0024EAB4 1400048E */   lw        $a0, 0x14($s0)
-    /* 14EC38 0024EAB8 EC2F090C */  jal        func_0024BFB0
+    /* 14EC38 0024EAB8 EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 14EC3C 0024EABC 2D200002 */   daddu     $a0, $s0, $zero
     /* 14EC40 0024EAC0 33040592 */  lbu        $a1, 0x433($s0)
     /* 14EC44 0024EAC4 FEFF0324 */  addiu      $v1, $zero, -0x2
@@ -462,7 +462,7 @@ glabel func_0024E540
     /* 14ED6C 0024EBEC 42000292 */  lbu        $v0, 0x42($s0)
     /* 14ED70 0024EBF0 24104500 */  and        $v0, $v0, $a1
     /* 14ED74 0024EBF4 25104300 */  or         $v0, $v0, $v1
-    /* 14ED78 0024EBF8 803C090C */  jal        func_0024F200
+    /* 14ED78 0024EBF8 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 14ED7C 0024EBFC 420002A2 */   sb        $v0, 0x42($s0)
     /* 14ED80 0024EC00 23004010 */  beqz       $v0, .L0024EC90
     /* 14ED84 0024EC04 00000000 */   nop
@@ -544,7 +544,7 @@ glabel func_0024E540
     /* 14EEA0 0024ED20 2D200002 */  daddu      $a0, $s0, $zero
     /* 14EEA4 0024ED24 CC33090C */  jal        func_0024CF30
     /* 14EEA8 0024ED28 400980E7 */   swc1      $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 14EEAC 0024ED2C 803C090C */  jal        func_0024F200
+    /* 14EEAC 0024ED2C 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 14EEB0 0024ED30 2D200002 */   daddu     $a0, $s0, $zero
     /* 14EEB4 0024ED34 20004010 */  beqz       $v0, .L0024EDB8
     /* 14EEB8 0024ED38 00000000 */   nop
@@ -788,7 +788,7 @@ glabel func_0024E540
     /* 14F230 0024F0B0 330402A2 */  sb         $v0, 0x433($s0)
     /* 14F234 0024F0B4 00000000 */  nop
   .L0024F0B8:
-    /* 14F238 0024F0B8 803C090C */  jal        func_0024F200
+    /* 14F238 0024F0B8 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 14F23C 0024F0BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 14F240 0024F0C0 0B004010 */  beqz       $v0, .L0024F0F0
     /* 14F244 0024F0C4 00000000 */   nop
@@ -852,7 +852,7 @@ glabel func_0024E540
     /* 14F328 0024F1A8 2410A200 */  and        $v0, $a1, $v0
     /* 14F32C 0024F1AC 25104300 */  or         $v0, $v0, $v1
     /* 14F330 0024F1B0 410002A2 */  sb         $v0, 0x41($s0)
-    /* 14F334 0024F1B4 EC2F090C */  jal        func_0024BFB0
+    /* 14F334 0024F1B4 EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 14F338 0024F1B8 9C0016E6 */   swc1      $f22, 0x9C($s0)
     /* 14F33C 0024F1BC 9000A427 */  addiu      $a0, $sp, 0x90
     /* 14F340 0024F1C0 E83A040C */  jal        __dt__7CMatrixFv

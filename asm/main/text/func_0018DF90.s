@@ -291,9 +291,9 @@ glabel func_0018DF90
     /* 8E518 0018E398 00000000 */   nop
     /* 8E51C 0018E39C 00000000 */  nop
   .L0018E3A0:
-    /* 8E520 0018E3A0 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 8E520 0018E3A0 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 8E524 0018E3A4 6C03090C */  jal        func_00240DB0
-    /* 8E528 0018E3A8 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 8E528 0018E3A8 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 8E52C 0018E3AC 08004010 */  beqz       $v0, .L0018E3D0
     /* 8E530 0018E3B0 00000000 */   nop
     /* 8E534 0018E3B4 20EE090C */  jal        Suspend__6CTimerFv

@@ -28,9 +28,9 @@ glabel func_00445740
     /* 3458FC 0044577C 070B0046 */  neg.s      $f12, $f1
     /* 345900 00445780 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 345904 00445784 47030046 */   neg.s     $f13, $f0
-    /* 345908 00445788 6500013C */  lui        $at, %hi(D_00651300)
+    /* 345908 00445788 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
     /* 34590C 0044578C 0040023C */  lui        $v0, (0x40000000 >> 16)
-    /* 345910 00445790 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 345910 00445790 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 345914 00445794 2D200002 */  daddu      $a0, $s0, $zero
     /* 345918 00445798 00688244 */  mtc1       $v0, $f13
     /* 34591C 0044579C C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff

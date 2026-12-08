@@ -29,12 +29,12 @@ glabel func_004208E0
     /* 320AA0 00420920 09000010 */  b          .L00420948
     /* 320AA4 00420924 2D100002 */   daddu     $v0, $s0, $zero
   .L00420928:
-    /* 320AA8 00420928 E482100C */  jal        func_00420B90
+    /* 320AA8 00420928 E482100C */  jal        CreateSubTask__18CTaskComplexOnFireCFi
     /* 320AAC 0042092C 16050524 */   addiu     $a1, $zero, 0x516
     /* 320AB0 00420930 04000010 */  b          .L00420944
     /* 320AB4 00420934 2D804000 */   daddu     $s0, $v0, $zero
   .L00420938:
-    /* 320AB8 00420938 E482100C */  jal        func_00420B90
+    /* 320AB8 00420938 E482100C */  jal        CreateSubTask__18CTaskComplexOnFireCFi
     /* 320ABC 0042093C 16050524 */   addiu     $a1, $zero, 0x516
     /* 320AC0 00420940 2D804000 */  daddu      $s0, $v0, $zero
   .L00420944:

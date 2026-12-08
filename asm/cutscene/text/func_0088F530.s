@@ -34,7 +34,7 @@ glabel func_0088F530
     /* 1C04 0088F584 105D4224 */  addiu      $v0, $v0, %lo(D_00685D10)
     /* 1C08 0088F588 0000048E */  lw         $a0, 0x0($s0)
     /* 1C0C 0088F58C 00190300 */  sll        $v1, $v1, 4
-    /* 1C10 0088F590 44410A0C */  jal        func_00290510
+    /* 1C10 0088F590 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 1C14 0088F594 21284300 */   addu      $a1, $v0, $v1
     /* 1C18 0088F598 0000048E */  lw         $a0, 0x0($s0)
     /* 1C1C 0088F59C 40101200 */  sll        $v0, $s2, 1
@@ -95,7 +95,7 @@ glabel func_0088F530
     /* 1CF0 0088F670 000060E4 */  swc1       $f0, 0x0($v1)
     /* 1CF4 0088F674 000040E4 */  swc1       $f0, 0x0($v0)
   .L0088F678:
-    /* 1CF8 0088F678 D0C3060C */  jal        func_001B0F40
+    /* 1CF8 0088F678 D0C3060C */  jal        __nw__7CObjectFUi
     /* 1CFC 0088F67C 9C010424 */   addiu     $a0, $zero, 0x19C
     /* 1D00 0088F680 2D804000 */  daddu      $s0, $v0, $zero
     /* 1D04 0088F684 04000012 */  beqz       $s0, .L0088F698

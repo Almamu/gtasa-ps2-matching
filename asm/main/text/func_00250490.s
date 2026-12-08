@@ -737,7 +737,7 @@ glabel func_00250490
     /* 1510CC 00250F4C 2D206002 */  daddu      $a0, $s3, $zero
     /* 1510D0 00250F50 2D284002 */  daddu      $a1, $s2, $zero
     /* 1510D4 00250F54 2D388002 */  daddu      $a3, $s4, $zero
-    /* 1510D8 00250F58 DCD1060C */  jal        func_001B4770
+    /* 1510D8 00250F58 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 1510DC 00250F5C 37000824 */   addiu     $t0, $zero, 0x37
     /* 1510E0 00250F60 1C006292 */  lbu        $v0, 0x1C($s3)
     /* 1510E4 00250F64 01004230 */  andi       $v0, $v0, 0x1
@@ -918,9 +918,9 @@ glabel func_00250490
     /* 151378 002511F8 04006526 */  addiu      $a1, $s3, 0x4
     /* 15137C 002511FC 00000000 */  nop
   .L00251200:
-    /* 151380 00251200 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 151380 00251200 8400043C */  lui        $a0, %hi(g_fx)
     /* 151384 00251204 F021120C */  jal        func_004887C0
-    /* 151388 00251208 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
+    /* 151388 00251208 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 15138C 0025120C 3C016492 */  lbu        $a0, 0x13C($s3)
     /* 151390 00251210 BFFF0224 */  addiu      $v0, $zero, -0x41
     /* 151394 00251214 40000364 */  daddiu     $v1, $zero, 0x40

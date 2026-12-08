@@ -31,8 +31,8 @@ glabel func_0038DD38
     /* 28DF00 0038DD80 E4A90D0C */  jal        func_0036A790
     /* 28DF04 0038DD84 2D200000 */   daddu     $a0, $zero, $zero
     /* 28DF08 0038DD88 7811838F */  lw         $v1, %gp_rel(D_0066C368)($gp)
-    /* 28DF0C 0038DD8C 8200103C */  lui        $s0, %hi(D_008250B0)
-    /* 28DF10 0038DD90 B0501026 */  addiu      $s0, $s0, %lo(D_008250B0)
+    /* 28DF0C 0038DD8C 8200103C */  lui        $s0, %hi(ourGlobals)
+    /* 28DF10 0038DD90 B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 28DF14 0038DD94 21187000 */  addu       $v1, $v1, $s0
     /* 28DF18 0038DD98 1C00648C */  lw         $a0, 0x1C($v1)
     /* 28DF1C 0038DD9C 3C0060AC */  sw         $zero, 0x3C($v1)

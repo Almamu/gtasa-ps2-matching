@@ -50,7 +50,7 @@ glabel func_003AB6A0
     /* 2AB898 003AB718 31000010 */  b          .L003AB7E0
     /* 2AB89C 003AB71C 00000000 */   nop
   .L003AB720:
-    /* 2AB8A0 003AB720 D0C3060C */  jal        func_001B0F40
+    /* 2AB8A0 003AB720 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2AB8A4 003AB724 78010424 */   addiu     $a0, $zero, 0x178
     /* 2AB8A8 003AB728 05004010 */  beqz       $v0, .L003AB740
     /* 2AB8AC 003AB72C 2D282002 */   daddu     $a1, $s1, $zero

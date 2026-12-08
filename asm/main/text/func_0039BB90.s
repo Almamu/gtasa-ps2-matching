@@ -75,7 +75,7 @@ glabel func_0039BB90
     /* 29BDF8 0039BC78 2D100000 */   daddu     $v0, $zero, $zero
     /* 29BDFC 0039BC7C 00000000 */  nop
   .L0039BC80:
-    /* 29BE00 0039BC80 A4190D0C */  jal        func_00346690
+    /* 29BE00 0039BC80 A4190D0C */  jal        RwTexDictionaryAddTexture
     /* 29BE04 0039BC84 2D202002 */   daddu     $a0, $s1, $zero
     /* 29BE08 0039BC88 90CA838F */  lw         $v1, %gp_rel(D_00667C80)($gp)
     /* 29BE0C 0039BC8C FFFF6224 */  addiu      $v0, $v1, -0x1

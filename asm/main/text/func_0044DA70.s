@@ -128,9 +128,9 @@ glabel func_0044DA70
     /* 34DD98 0044DC18 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34DD9C 0044DC1C 28000424 */   addiu     $a0, $zero, 0x28
     /* 34DDA0 0044DC20 0B004010 */  beqz       $v0, .L0044DC50
-    /* 34DDA4 0044DC24 6500013C */   lui       $at, %hi(D_00651310)
+    /* 34DDA4 0044DC24 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 34DDA8 0044DC28 003E033C */  lui        $v1, (0x3E000000 >> 16)
-    /* 34DDAC 0044DC2C 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 34DDAC 0044DC2C 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34DDB0 0044DC30 1C000626 */  addiu      $a2, $s0, 0x1C
     /* 34DDB4 0044DC34 00608344 */  mtc1       $v1, $f12
     /* 34DDB8 0044DC38 2D204000 */  daddu      $a0, $v0, $zero

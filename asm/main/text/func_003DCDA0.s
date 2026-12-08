@@ -154,10 +154,10 @@ glabel func_003DCDA0
   .L003DCFB8:
     /* 2DD138 003DCFB8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2DD13C 003DCFBC 200022AE */  sw         $v0, 0x20($s1)
-    /* 2DD140 003DCFC0 3E00053C */  lui        $a1, %hi(func_003DD100)
+    /* 2DD140 003DCFC0 3E00053C */  lui        $a1, %hi(LaunchBunnyHopCB__4CBmxFP21CAnimBlendAssociationPv)
     /* 2DD144 003DCFC4 2A002296 */  lhu        $v0, 0x2A($s1)
     /* 2DD148 003DCFC8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2DD14C 003DCFCC 00D1A524 */  addiu      $a1, $a1, %lo(func_003DD100)
+    /* 2DD14C 003DCFCC 00D1A524 */  addiu      $a1, $a1, %lo(LaunchBunnyHopCB__4CBmxFP21CAnimBlendAssociationPv)
     /* 2DD150 003DCFD0 2D304002 */  daddu      $a2, $s2, $zero
     /* 2DD154 003DCFD4 01004234 */  ori        $v0, $v0, 0x1
     /* 2DD158 003DCFD8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv

@@ -13,8 +13,8 @@ glabel func_0038C928
     /* 28CAA8 0038C928 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 28CAAC 0038C92C B0C9868F */  lw         $a2, %gp_rel(D_00667BA0)($gp)
     /* 28CAB0 0038C930 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 28CAB4 0038C934 8200053C */  lui        $a1, %hi(D_008250B0)
-    /* 28CAB8 0038C938 B050A524 */  addiu      $a1, $a1, %lo(D_008250B0)
+    /* 28CAB4 0038C934 8200053C */  lui        $a1, %hi(ourGlobals)
+    /* 28CAB8 0038C938 B050A524 */  addiu      $a1, $a1, %lo(ourGlobals)
     /* 28CABC 0038C93C 21308600 */  addu       $a2, $a0, $a2
     /* 28CAC0 0038C940 0800A394 */  lhu        $v1, 0x8($a1)
     /* 28CAC4 0038C944 0C00C78C */  lw         $a3, 0xC($a2)

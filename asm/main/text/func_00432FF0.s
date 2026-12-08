@@ -35,7 +35,7 @@ glabel func_00432FF0
     /* 3331C0 00433040 08000010 */  b          .L00433064
     /* 3331C4 00433044 2000BFDF */   ld        $ra, 0x20($sp)
   .L00433048:
-    /* 3331C8 00433048 48CC100C */  jal        func_00433120
+    /* 3331C8 00433048 48CC100C */  jal        CreateTaskUtilityLineUpPedWithCar__24CTaskComplexShuffleSeatsFP4CPed
     /* 3331CC 0043304C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3331D0 00433050 2D202002 */  daddu      $a0, $s1, $zero
     /* 3331D4 00433054 2D300002 */  daddu      $a2, $s0, $zero

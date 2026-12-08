@@ -11,14 +11,14 @@ nonmatching func_004FD348, 0xA8
 
 glabel func_004FD348
     /* 3FD4C8 004FD348 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 3FD4CC 004FD34C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 3FD4CC 004FD34C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 3FD4D0 004FD350 4000B07F */  sq         $s0, 0x40($sp)
     /* 3FD4D4 004FD354 0300053C */  lui        $a1, (0x30000 >> 16)
     /* 3FD4D8 004FD358 3000B17F */  sq         $s1, 0x30($sp)
     /* 3FD4DC 004FD35C 2000B27F */  sq         $s2, 0x20($sp)
     /* 3FD4E0 004FD360 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FD4E4 004FD364 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 3FD4E8 004FD368 B0505224 */  addiu      $s2, $v0, %lo(D_008250B0)
+    /* 3FD4E8 004FD368 B0505224 */  addiu      $s2, $v0, %lo(ourGlobals)
     /* 3FD4EC 004FD36C 08000424 */  addiu      $a0, $zero, 0x8
     /* 3FD4F0 004FD370 0400238E */  lw         $v1, 0x4($s1)
     /* 3FD4F4 004FD374 3401428E */  lw         $v0, 0x134($s2)

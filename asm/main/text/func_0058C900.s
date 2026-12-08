@@ -116,7 +116,7 @@ glabel func_0058C900
     /* 48CC0C 0058CA8C 2D202002 */   daddu     $a0, $s1, $zero
     /* 48CC10 0058CA90 1400458E */  lw         $a1, 0x14($s2)
     /* 48CC14 0058CA94 2D202002 */  daddu      $a0, $s1, $zero
-    /* 48CC18 0058CA98 44410A0C */  jal        func_00290510
+    /* 48CC18 0058CA98 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 48CC1C 0058CA9C 2D300000 */   daddu     $a2, $zero, $zero
   .L0058CAA0:
     /* 48CC20 0058CAA0 7419858F */  lw         $a1, %gp_rel(D_0066CB64)($gp)

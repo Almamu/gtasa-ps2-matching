@@ -77,7 +77,7 @@ glabel func_00592530
     /* 4927B0 00592630 8900013C */  lui        $at, %hi(m_LoadingGxtMsg2__14CLoadingScreen)
     /* 4927B4 00592634 F0D120A0 */  sb         $zero, %lo(m_LoadingGxtMsg2__14CLoadingScreen)($at)
     /* 4927B8 00592638 8900013C */  lui        $at, %hi(D_0088D240)
-    /* 4927BC 0059263C 4803040C */  jal        func_00100D20
+    /* 4927BC 0059263C 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 4927C0 00592640 40D220A0 */   sb        $zero, %lo(D_0088D240)($at)
     /* 4927C4 00592644 B81980A3 */  sb         $zero, %gp_rel(D_0066CBA8)($gp)
     /* 4927C8 00592648 084B160C */  jal        func_00592C20

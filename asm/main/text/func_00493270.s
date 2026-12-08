@@ -38,7 +38,7 @@ glabel ComputeResponsePlayerCommand__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 393450 004932D0 2D884000 */  daddu      $s1, $v0, $zero
     /* 393454 004932D4 00000000 */  nop
   .L004932D8:
-    /* 393458 004932D8 8CD9130C */  jal        func_004F6630
+    /* 393458 004932D8 8CD9130C */  jal        __nw__14CTaskAllocatorFUi
     /* 39345C 004932DC 20000424 */   addiu     $a0, $zero, 0x20
     /* 393460 004932E0 07004010 */  beqz       $v0, .L00493300
     /* 393464 004932E4 00000000 */   nop

@@ -10,16 +10,16 @@ dlabel __vt__27CTaskComplexGotoDoorAndOpen
     /* 5611B0 00661030 00000000 */ .word 0x00000000
     /* 5611B4 00661034 00000000 */ .word 0x00000000
     /* 5611B8 00661038 40C54500 */ .word func_0045C540
-    /* 5611BC 0066103C 30C64500 */ .word func_0045C630
+    /* 5611BC 0066103C 30C64500 */ .word Clone__27CTaskComplexGotoDoorAndOpenCFv
     /* 5611C0 00661040 70B02B00 */ .word func_002BB070
     /* 5611C4 00661044 80B02B00 */ .word func_002BB080
     /* 5611C8 00661048 80D94500 */ .word func_0045D980
     /* 5611CC 0066104C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5611D0 00661050 F0C54500 */ .word func_0045C5F0
     /* 5611D4 00661054 20CC3F00 */ .word func_003FCC20
-    /* 5611D8 00661058 C0CA4500 */ .word func_0045CAC0
+    /* 5611D8 00661058 C0CA4500 */ .word CreateNextSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed
     /* 5611DC 0066105C A0C64500 */ .word func_0045C6A0
-    /* 5611E0 00661060 00CC4500 */ .word func_0045CC00
+    /* 5611E0 00661060 00CC4500 */ .word ControlSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed
     /* 5611E4 00661064 00000000 */ .word 0x00000000
     /* 5611E8 00661068 00000000 */ .word 0x00000000
     /* 5611EC 0066106C 00000000 */ .word 0x00000000

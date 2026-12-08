@@ -48,7 +48,7 @@ glabel func_0030A650
     /* 20A848 0030A6C8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 20A84C 0030A6CC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 20A850 0030A6D0 CCFE070C */  jal        func_001FFB30
-    /* 20A854 0030A6D4 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 20A854 0030A6D4 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 20A858 0030A6D8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 20A85C 0030A6DC B4E035C4 */  lwc1       $f21, %lo(D_006FE0B4)($at)
     /* 20A860 0030A6E0 7000013C */  lui        $at, %hi(D_006FE0B8)

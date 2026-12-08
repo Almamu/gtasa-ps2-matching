@@ -13,9 +13,9 @@ glabel func_0033DEC8
     /* 23E048 0033DEC8 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 23E04C 0033DECC 5810838F */  lw         $v1, %gp_rel(D_0066C248)($gp)
     /* 23E050 0033DED0 1000B17F */  sq         $s1, 0x10($sp)
-    /* 23E054 0033DED4 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 23E054 0033DED4 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 23E058 0033DED8 2000B07F */  sq         $s0, 0x20($sp)
-    /* 23E05C 0033DEDC B0505124 */  addiu      $s1, $v0, %lo(D_008250B0)
+    /* 23E05C 0033DEDC B0505124 */  addiu      $s1, $v0, %lo(ourGlobals)
     /* 23E060 0033DEE0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23E064 0033DEE4 2D808000 */  daddu      $s0, $a0, $zero
     /* 23E068 0033DEE8 21187100 */  addu       $v1, $v1, $s1

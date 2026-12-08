@@ -211,7 +211,7 @@ glabel func_00214E80
   .L00215164:
     /* 1152E4 00215164 D823090C */  jal        GetPad__4CPadFi
     /* 1152E8 00215168 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1152EC 0021516C 9828090C */  jal        func_0024A260
+    /* 1152EC 0021516C 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 1152F0 00215170 2D204000 */   daddu     $a0, $v0, $zero
     /* 1152F4 00215174 07004014 */  bnez       $v0, .L00215194
     /* 1152F8 00215178 00000000 */   nop
@@ -243,7 +243,7 @@ glabel func_00214E80
     /* 115358 002151D8 00000000 */   nop
     /* 11535C 002151DC D823090C */  jal        GetPad__4CPadFi
     /* 115360 002151E0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 115364 002151E4 9828090C */  jal        func_0024A260
+    /* 115364 002151E4 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 115368 002151E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 11536C 002151EC 05004010 */  beqz       $v0, .L00215204
     /* 115370 002151F0 00000000 */   nop
@@ -274,7 +274,7 @@ glabel func_00214E80
     /* 1153C4 00215244 00000000 */   nop
     /* 1153C8 00215248 D823090C */  jal        GetPad__4CPadFi
     /* 1153CC 0021524C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1153D0 00215250 9828090C */  jal        func_0024A260
+    /* 1153D0 00215250 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 1153D4 00215254 2D204000 */   daddu     $a0, $v0, $zero
     /* 1153D8 00215258 04004010 */  beqz       $v0, .L0021526C
     /* 1153DC 0021525C 00000000 */   nop
@@ -293,7 +293,7 @@ glabel func_00214E80
     /* 115408 00215288 00000000 */   nop
     /* 11540C 0021528C D823090C */  jal        GetPad__4CPadFi
     /* 115410 00215290 2D200000 */   daddu     $a0, $zero, $zero
-    /* 115414 00215294 9828090C */  jal        func_0024A260
+    /* 115414 00215294 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 115418 00215298 2D204000 */   daddu     $a0, $v0, $zero
     /* 11541C 0021529C 04004010 */  beqz       $v0, .L002152B0
     /* 115420 002152A0 00000000 */   nop
@@ -1564,7 +1564,7 @@ glabel func_00214E80
     /* 1165F8 00216478 00000000 */   nop
     /* 1165FC 0021647C D823090C */  jal        GetPad__4CPadFi
     /* 116600 00216480 2D200000 */   daddu     $a0, $zero, $zero
-    /* 116604 00216484 9828090C */  jal        func_0024A260
+    /* 116604 00216484 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 116608 00216488 2D204000 */   daddu     $a0, $v0, $zero
     /* 11660C 0021648C 07004014 */  bnez       $v0, .L002164AC
     /* 116610 00216490 00000000 */   nop
@@ -1599,7 +1599,7 @@ glabel func_00214E80
     /* 11667C 002164FC 00000000 */   nop
     /* 116680 00216500 D823090C */  jal        GetPad__4CPadFi
     /* 116684 00216504 2D200000 */   daddu     $a0, $zero, $zero
-    /* 116688 00216508 9828090C */  jal        func_0024A260
+    /* 116688 00216508 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 11668C 0021650C 2D204000 */   daddu     $a0, $v0, $zero
     /* 116690 00216510 05004010 */  beqz       $v0, .L00216528
     /* 116694 00216514 00000000 */   nop
@@ -1750,7 +1750,7 @@ glabel func_00214E80
   .L00216728:
     /* 1168A8 00216728 D823090C */  jal        GetPad__4CPadFi
     /* 1168AC 0021672C 00000000 */   nop
-    /* 1168B0 00216730 8C29090C */  jal        func_0024A630
+    /* 1168B0 00216730 8C29090C */  jal        TargetJustDown__4CPadFv
     /* 1168B4 00216734 2D204000 */   daddu     $a0, $v0, $zero
     /* 1168B8 00216738 06004010 */  beqz       $v0, .L00216754
     /* 1168BC 0021673C 00000000 */   nop
@@ -3045,7 +3045,7 @@ glabel func_00214E80
   .L00217964:
     /* 117AE4 00217964 D823090C */  jal        GetPad__4CPadFi
     /* 117AE8 00217968 00000000 */   nop
-    /* 117AEC 0021796C 6C29090C */  jal        func_0024A5B0
+    /* 117AEC 0021796C 6C29090C */  jal        GetTarget__4CPadFv
     /* 117AF0 00217970 2D204000 */   daddu     $a0, $v0, $zero
     /* 117AF4 00217974 18004014 */  bnez       $v0, .L002179D8
     /* 117AF8 00217978 00000000 */   nop
@@ -5322,7 +5322,7 @@ glabel func_00214E80
     /* 119C44 00219AC4 9D014014 */  bnez       $v0, .L0021A13C
     /* 119C48 00219AC8 00000000 */   nop
     /* 119C4C 00219ACC E0058587 */  lh         $a1, %gp_rel(D_0066B7D0)($gp)
-    /* 119C50 00219AD0 A482080C */  jal        func_00220A90
+    /* 119C50 00219AD0 A482080C */  jal        StartTransition__7CCameraFs
     /* 119C54 00219AD4 2D208002 */   daddu     $a0, $s4, $zero
     /* 119C58 00219AD8 99010010 */  b          .L0021A140
     /* 119C5C 00219ADC 320080A2 */   sb        $zero, 0x32($s4)
@@ -5436,7 +5436,7 @@ glabel func_00214E80
     /* 119DE4 00219C64 35012012 */  beqz       $s1, .L0021A13C
     /* 119DE8 00219C68 00000000 */   nop
     /* 119DEC 00219C6C E0058587 */  lh         $a1, %gp_rel(D_0066B7D0)($gp)
-    /* 119DF0 00219C70 7886080C */  jal        func_002219E0
+    /* 119DF0 00219C70 7886080C */  jal        StartTransitionWhenNotFinishedInter__7CCameraFs
     /* 119DF4 00219C74 2D208002 */   daddu     $a0, $s4, $zero
     /* 119DF8 00219C78 30010010 */  b          .L0021A13C
     /* 119DFC 00219C7C 00000000 */   nop
@@ -5462,13 +5462,13 @@ glabel func_00214E80
     /* 119E48 00219CC8 58008292 */  lbu        $v0, 0x58($s4)
     /* 119E4C 00219CCC 06004014 */  bnez       $v0, .L00219CE8
     /* 119E50 00219CD0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 119E54 00219CD4 A482080C */  jal        func_00220A90
+    /* 119E54 00219CD4 A482080C */  jal        StartTransition__7CCameraFs
     /* 119E58 00219CD8 2D208002 */   daddu     $a0, $s4, $zero
     /* 119E5C 00219CDC 17010010 */  b          .L0021A13C
     /* 119E60 00219CE0 00000000 */   nop
     /* 119E64 00219CE4 2D208002 */  daddu      $a0, $s4, $zero
   .L00219CE8:
-    /* 119E68 00219CE8 7886080C */  jal        func_002219E0
+    /* 119E68 00219CE8 7886080C */  jal        StartTransitionWhenNotFinishedInter__7CCameraFs
     /* 119E6C 00219CEC 00000000 */   nop
     /* 119E70 00219CF0 12010010 */  b          .L0021A13C
     /* 119E74 00219CF4 00000000 */   nop
@@ -5515,7 +5515,7 @@ glabel func_00214E80
   .L00219D88:
     /* 119F08 00219D88 D823090C */  jal        GetPad__4CPadFi
     /* 119F0C 00219D8C 00000000 */   nop
-    /* 119F10 00219D90 6C29090C */  jal        func_0024A5B0
+    /* 119F10 00219D90 6C29090C */  jal        GetTarget__4CPadFv
     /* 119F14 00219D94 2D204000 */   daddu     $a0, $v0, $zero
     /* 119F18 00219D98 07004010 */  beqz       $v0, .L00219DB8
     /* 119F1C 00219D9C 00000000 */   nop
@@ -5560,7 +5560,7 @@ glabel func_00214E80
     /* 119FB0 00219E30 440C8286 */  lh         $v0, 0xC44($s4)
     /* 119FB4 00219E34 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
     /* 119FB8 00219E38 E0058587 */  lh         $a1, %gp_rel(D_0066B7D0)($gp)
-    /* 119FBC 00219E3C A482080C */  jal        func_00220A90
+    /* 119FBC 00219E3C A482080C */  jal        StartTransition__7CCameraFs
     /* 119FC0 00219E40 2D208002 */   daddu     $a0, $s4, $zero
     /* 119FC4 00219E44 BD000010 */  b          .L0021A13C
     /* 119FC8 00219E48 00000000 */   nop
@@ -5578,7 +5578,7 @@ glabel func_00214E80
     /* 119FF4 00219E74 440C8286 */  lh         $v0, 0xC44($s4)
     /* 119FF8 00219E78 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
     /* 119FFC 00219E7C E0058587 */  lh         $a1, %gp_rel(D_0066B7D0)($gp)
-    /* 11A000 00219E80 7886080C */  jal        func_002219E0
+    /* 11A000 00219E80 7886080C */  jal        StartTransitionWhenNotFinishedInter__7CCameraFs
     /* 11A004 00219E84 2D208002 */   daddu     $a0, $s4, $zero
     /* 11A008 00219E88 AC000010 */  b          .L0021A13C
     /* 11A00C 00219E8C 00000000 */   nop

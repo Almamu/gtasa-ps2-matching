@@ -49,11 +49,11 @@ glabel func_004E4DF0
     /* 3E4FF8 004E4E78 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4FFC 004E4E7C 28000424 */   addiu     $a0, $zero, 0x28
     /* 3E5000 004E4E80 07004010 */  beqz       $v0, .L004E4EA0
-    /* 3E5004 004E4E84 6500013C */   lui       $at, %hi(D_006512F8)
+    /* 3E5004 004E4E84 6500013C */   lui       $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 3E5008 004E4E88 0C00058E */  lw         $a1, 0xC($s0)
-    /* 3E500C 004E4E8C F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 3E5010 004E4E90 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3E5014 004E4E94 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 3E500C 004E4E8C F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 3E5010 004E4E90 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3E5014 004E4E94 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3E5018 004E4E98 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3E501C 004E4E9C 2D204000 */   daddu     $a0, $v0, $zero
   .L004E4EA0:

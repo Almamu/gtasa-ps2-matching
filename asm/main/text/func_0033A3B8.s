@@ -180,9 +180,9 @@ glabel func_0033A3B8
   .L0033A628:
     /* 23A7A8 0033A628 46000012 */  beqz       $s0, .L0033A744
     /* 23A7AC 0033A62C 2D886002 */   daddu     $s1, $s3, $zero
-    /* 23A7B0 0033A630 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 23A7B0 0033A630 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 23A7B4 0033A634 80001724 */  addiu      $s7, $zero, 0x80
-    /* 23A7B8 0033A638 B0505E24 */  addiu      $fp, $v0, %lo(D_008250B0)
+    /* 23A7B8 0033A638 B0505E24 */  addiu      $fp, $v0, %lo(ourGlobals)
     /* 23A7BC 0033A63C 00000000 */  nop
   .L0033A640:
     /* 23A7C0 0033A640 8100422E */  sltiu      $v0, $s2, 0x81

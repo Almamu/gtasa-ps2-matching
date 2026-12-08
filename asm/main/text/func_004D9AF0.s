@@ -37,7 +37,7 @@ glabel func_004D9AF0
     /* 3D9CD0 004D9B50 2D200002 */  daddu      $a0, $s0, $zero
     /* 3D9CD4 004D9B54 2410A200 */  and        $v0, $a1, $v0
     /* 3D9CD8 004D9B58 25104300 */  or         $v0, $v0, $v1
-    /* 3D9CDC 004D9B5C EC2F090C */  jal        func_0024BFB0
+    /* 3D9CDC 004D9B5C EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 3D9CE0 004D9B60 1C0002A2 */   sb        $v0, 0x1C($s0)
     /* 3D9CE4 004D9B64 1000BFDF */  ld         $ra, 0x10($sp)
     /* 3D9CE8 004D9B68 0000B07B */  lq         $s0, 0x0($sp)

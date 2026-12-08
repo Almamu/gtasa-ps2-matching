@@ -1395,7 +1395,7 @@ glabel func_0046E7C0
     /* 36FD08 0046FB88 2D208002 */   daddu     $a0, $s4, $zero
     /* 36FD0C 0046FB8C 2D284002 */  daddu      $a1, $s2, $zero
     /* 36FD10 0046FB90 2D306002 */  daddu      $a2, $s3, $zero
-    /* 36FD14 0046FB94 F4BE110C */  jal        func_0046FBD0
+    /* 36FD14 0046FB94 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36FD18 0046FB98 2D380000 */   daddu     $a3, $zero, $zero
     /* 36FD1C 0046FB9C 2DA84000 */  daddu      $s5, $v0, $zero
   .L0046FBA0:

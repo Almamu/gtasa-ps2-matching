@@ -208,14 +208,14 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F890 0042F710 0800268E */  lw         $a2, 0x8($s1)
     /* 32F894 0042F714 F4A80F0C */  jal        __ct__23CEventCopCarBeingStolenFP4CPedP8CVehicle
     /* 32F898 0042F718 2D280002 */   daddu     $a1, $s0, $zero
-    /* 32F89C 0042F71C 6CB80F0C */  jal        func_003EE1B0
+    /* 32F89C 0042F71C 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 32F8A0 0042F720 00000000 */   nop
     /* 32F8A4 0042F724 2D204000 */  daddu      $a0, $v0, $zero
     /* 32F8A8 0042F728 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 32F8AC 0042F72C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 32F8B0 0042F730 2D300000 */   daddu     $a2, $zero, $zero
     /* 32F8B4 0042F734 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 32F8B8 0042F738 14A90F0C */  jal        func_003EA450
+    /* 32F8B8 0042F738 14A90F0C */  jal        __dt__23CEventCopCarBeingStolenFv
     /* 32F8BC 0042F73C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0042F740:
     /* 32F8C0 0042F740 0800248E */  lw         $a0, 0x8($s1)
@@ -753,7 +753,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 33009C 0042FF1C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3300A0 0042FF20 2D284000 */  daddu      $a1, $v0, $zero
   .L0042FF24:
-    /* 3300A4 0042FF24 F07C100C */  jal        func_0041F3C0
+    /* 3300A4 0042FF24 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3300A8 0042FF28 2D204002 */   daddu     $a0, $s2, $zero
     /* 3300AC 0042FF2C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3300B0 0042FF30 24000424 */   addiu     $a0, $zero, 0x24
@@ -767,7 +767,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 3300D0 0042FF50 2D300000 */   daddu     $a2, $zero, $zero
     /* 3300D4 0042FF54 2D284000 */  daddu      $a1, $v0, $zero
   .L0042FF58:
-    /* 3300D8 0042FF58 F07C100C */  jal        func_0041F3C0
+    /* 3300D8 0042FF58 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3300DC 0042FF5C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3300E0 0042FF60 2D304002 */  daddu      $a2, $s2, $zero
     /* 3300E4 0042FF64 6000A427 */  addiu      $a0, $sp, 0x60

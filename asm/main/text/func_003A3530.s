@@ -102,7 +102,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3800 003A3680 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3804 003A3684 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3808 003A3688 80180300 */  sll        $v1, $v1, 2
-    /* 2A380C 003A368C 5C940E0C */  jal        func_003A5170
+    /* 2A380C 003A368C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3810 003A3690 21284300 */   addu      $a1, $v0, $v1
     /* 2A3814 003A3694 68010010 */  b          .L003A3C38
     /* 2A3818 003A3698 00000000 */   nop
@@ -144,7 +144,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A38A0 003A3720 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A38A4 003A3724 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A38A8 003A3728 80180300 */  sll        $v1, $v1, 2
-    /* 2A38AC 003A372C 5C940E0C */  jal        func_003A5170
+    /* 2A38AC 003A372C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A38B0 003A3730 21284300 */   addu      $a1, $v0, $v1
     /* 2A38B4 003A3734 40010010 */  b          .L003A3C38
     /* 2A38B8 003A3738 00000000 */   nop
@@ -186,7 +186,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3940 003A37C0 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3944 003A37C4 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3948 003A37C8 80180300 */  sll        $v1, $v1, 2
-    /* 2A394C 003A37CC 5C940E0C */  jal        func_003A5170
+    /* 2A394C 003A37CC 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3950 003A37D0 21284300 */   addu      $a1, $v0, $v1
     /* 2A3954 003A37D4 18010010 */  b          .L003A3C38
     /* 2A3958 003A37D8 00000000 */   nop
@@ -228,7 +228,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A39E0 003A3860 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A39E4 003A3864 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A39E8 003A3868 80180300 */  sll        $v1, $v1, 2
-    /* 2A39EC 003A386C 5C940E0C */  jal        func_003A5170
+    /* 2A39EC 003A386C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A39F0 003A3870 21284300 */   addu      $a1, $v0, $v1
     /* 2A39F4 003A3874 F0000010 */  b          .L003A3C38
     /* 2A39F8 003A3878 00000000 */   nop
@@ -270,7 +270,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3A80 003A3900 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3A84 003A3904 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3A88 003A3908 80180300 */  sll        $v1, $v1, 2
-    /* 2A3A8C 003A390C 5C940E0C */  jal        func_003A5170
+    /* 2A3A8C 003A390C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3A90 003A3910 21284300 */   addu      $a1, $v0, $v1
     /* 2A3A94 003A3914 C8000010 */  b          .L003A3C38
     /* 2A3A98 003A3918 00000000 */   nop
@@ -312,7 +312,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3B20 003A39A0 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3B24 003A39A4 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3B28 003A39A8 80180300 */  sll        $v1, $v1, 2
-    /* 2A3B2C 003A39AC 5C940E0C */  jal        func_003A5170
+    /* 2A3B2C 003A39AC 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3B30 003A39B0 21284300 */   addu      $a1, $v0, $v1
     /* 2A3B34 003A39B4 A0000010 */  b          .L003A3C38
     /* 2A3B38 003A39B8 00000000 */   nop
@@ -354,7 +354,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3BC0 003A3A40 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3BC4 003A3A44 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3BC8 003A3A48 80180300 */  sll        $v1, $v1, 2
-    /* 2A3BCC 003A3A4C 5C940E0C */  jal        func_003A5170
+    /* 2A3BCC 003A3A4C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3BD0 003A3A50 21284300 */   addu      $a1, $v0, $v1
     /* 2A3BD4 003A3A54 78000010 */  b          .L003A3C38
     /* 2A3BD8 003A3A58 00000000 */   nop
@@ -396,7 +396,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3C60 003A3AE0 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3C64 003A3AE4 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3C68 003A3AE8 80180300 */  sll        $v1, $v1, 2
-    /* 2A3C6C 003A3AEC 5C940E0C */  jal        func_003A5170
+    /* 2A3C6C 003A3AEC 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3C70 003A3AF0 21284300 */   addu      $a1, $v0, $v1
     /* 2A3C74 003A3AF4 50000010 */  b          .L003A3C38
     /* 2A3C78 003A3AF8 00000000 */   nop
@@ -438,7 +438,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3D00 003A3B80 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3D04 003A3B84 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3D08 003A3B88 80180300 */  sll        $v1, $v1, 2
-    /* 2A3D0C 003A3B8C 5C940E0C */  jal        func_003A5170
+    /* 2A3D0C 003A3B8C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3D10 003A3B90 21284300 */   addu      $a1, $v0, $v1
     /* 2A3D14 003A3B94 28000010 */  b          .L003A3C38
     /* 2A3D18 003A3B98 00000000 */   nop
@@ -480,7 +480,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3DA0 003A3C20 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A3DA4 003A3C24 7C00A727 */  addiu      $a3, $sp, 0x7C
     /* 2A3DA8 003A3C28 80180300 */  sll        $v1, $v1, 2
-    /* 2A3DAC 003A3C2C 5C940E0C */  jal        func_003A5170
+    /* 2A3DAC 003A3C2C 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A3DB0 003A3C30 21284300 */   addu      $a1, $v0, $v1
     /* 2A3DB4 003A3C34 00000000 */  nop
   .L003A3C38:

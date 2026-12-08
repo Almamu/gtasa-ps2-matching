@@ -17,7 +17,7 @@ dlabel __vt__15CTaskComplexDie
     /* 55FC1C 0065FA9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FC20 0065FAA0 40A64100 */ .word func_0041A640
     /* 55FC24 0065FAA4 20CC3F00 */ .word func_003FCC20
-    /* 55FC28 0065FAA8 C0A74100 */ .word func_0041A7C0
+    /* 55FC28 0065FAA8 C0A74100 */ .word CreateNextSubTask__15CTaskComplexDieFP4CPed
     /* 55FC2C 0065FAAC C0A84100 */ .word func_0041A8C0
     /* 55FC30 0065FAB0 50AB4100 */ .word func_0041AB50
     /* 55FC34 0065FAB4 00000000 */ .word 0x00000000

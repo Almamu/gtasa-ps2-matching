@@ -83,7 +83,7 @@ glabel func_002B87A0
     /* 1B8A2C 002B88AC A9000010 */  b          .L002B8B54
     /* 1B8A30 002B88B0 C000A3A3 */   sb        $v1, 0xC0($sp)
   .L002B88B4:
-    /* 1B8A34 002B88B4 E09E050C */  jal        func_00167B80
+    /* 1B8A34 002B88B4 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1B8A38 002B88B8 F0060424 */   addiu     $a0, $zero, 0x6F0
     /* 1B8A3C 002B88BC 2D804000 */  daddu      $s0, $v0, $zero
     /* 1B8A40 002B88C0 07000012 */  beqz       $s0, .L002B88E0
@@ -91,7 +91,7 @@ glabel func_002B87A0
     /* 1B8A48 002B88C8 B000A28F */  lw         $v0, 0xB0($sp)
     /* 1B8A4C 002B88CC 2D200002 */  daddu      $a0, $s0, $zero
     /* 1B8A50 002B88D0 0000458C */  lw         $a1, 0x0($v0)
-    /* 1B8A54 002B88D4 88D10A0C */  jal        func_002B4620
+    /* 1B8A54 002B88D4 88D10A0C */  jal        __ct__6CTrainFiUc
     /* 1B8A58 002B88D8 04000624 */   addiu     $a2, $zero, 0x4
     /* 1B8A5C 002B88DC 2D804000 */  daddu      $s0, $v0, $zero
   .L002B88E0:

@@ -35,7 +35,7 @@ glabel func_001A99E0
     /* A9BB8 001A9A38 28AF0B0C */  jal        ResolveReferences__7CEntityFv
     /* A9BBC 001A9A3C 1C0022A2 */   sb        $v0, 0x1C($s1)
     /* A9BC0 001A9A40 2D282002 */  daddu      $a1, $s1, $zero
-    /* A9BC4 001A9A44 14C6060C */  jal        func_001B1850
+    /* A9BC4 001A9A44 14C6060C */  jal        SetRelatedDummy__7CObjectFP12CDummyObject
     /* A9BC8 001A9A48 2D200002 */   daddu     $a0, $s0, $zero
     /* A9BCC 001A9A4C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* A9BD0 001A9A50 2D200002 */   daddu     $a0, $s0, $zero

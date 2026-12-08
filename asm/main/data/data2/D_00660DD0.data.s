@@ -18,7 +18,7 @@ dlabel __vt__25CTaskComplexTreatAccident
     /* 560F70 00660DF0 C0F71900 */ .word func_0019F7C0
     /* 560F74 00660DF4 20CC3F00 */ .word func_003FCC20
     /* 560F78 00660DF8 50EC4400 */ .word func_0044EC50
-    /* 560F7C 00660DFC B0EC4400 */ .word func_0044ECB0
+    /* 560F7C 00660DFC B0EC4400 */ .word CreateFirstSubTask__26CTaskComplexUseWaterCannonFP4CPed
     /* 560F80 00660E00 00ED4400 */ .word ControlSubTask__26CTaskComplexUseWaterCannonFP4CPed
     /* 560F84 00660E04 00000000 */ .word 0x00000000
     /* 560F88 00660E08 00000000 */ .word 0x00000000

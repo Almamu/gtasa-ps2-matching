@@ -53,7 +53,7 @@ dlabel __vt__5CBoat
     /* 55BB5C 0065B9DC 70161600 */ .word func_00161670
     /* 55BB60 0065B9E0 00231600 */ .word func_00162300
     /* 55BB64 0065B9E4 10231600 */ .word func_00162310
-    /* 55BB68 0065B9E8 C0E01200 */ .word func_0012E0C0
+    /* 55BB68 0065B9E8 C0E01200 */ .word Shutdown__10CExplosionFv
     /* 55BB6C 0065B9EC 20231600 */ .word func_00162320
     /* 55BB70 0065B9F0 50661700 */ .word func_00176650
     /* 55BB74 0065B9F4 20DD1300 */ .word func_0013DD20

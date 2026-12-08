@@ -75,7 +75,7 @@ glabel func_003C6E10
     /* 2C7070 003C6EF0 00000000 */   nop
     /* 2C7074 003C6EF4 3C320B0C */  jal        func_002CC8F0
     /* 2C7078 003C6EF8 00000000 */   nop
-    /* 2C707C 003C6EFC 688B140C */  jal        func_00522DA0
+    /* 2C707C 003C6EFC 688B140C */  jal        ClearSpecificZonesToTriggerGangWar__9CGangWarsFv
     /* 2C7080 003C6F00 00000000 */   nop
     /* 2C7084 003C6F04 B4168493 */  lbu        $a0, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* 2C7088 003C6F08 D8510A0C */  jal        FillZonesWithGangColours__9CTheZonesFb

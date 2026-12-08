@@ -10,10 +10,10 @@
 nonmatching func_0054D4B0, 0x28
 
 glabel func_0054D4B0
-    /* 44D630 0054D4B0 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 44D630 0054D4B0 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 44D634 0054D4B4 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 44D638 0054D4B8 2D288000 */  daddu      $a1, $a0, $zero
-    /* 44D63C 0054D4BC 88AF448C */  lw         $a0, %lo(D_0062AF88)($v0)
+    /* 44D63C 0054D4BC 88AF448C */  lw         $a0, %lo(_impure_ptr)($v0)
     /* 44D640 0054D4C0 1000BFFF */  sd         $ra, 0x10($sp)
     /* 44D644 0054D4C4 3635150C */  jal        func_0054D4D8
     /* 44D648 0054D4C8 2D30A003 */   daddu     $a2, $sp, $zero

@@ -26,7 +26,7 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CA14 0028C894 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 18CA18 0028C898 2D200002 */   daddu     $a0, $s0, $zero
     /* 18CA1C 0028C89C 2DB04000 */  daddu      $s6, $v0, $zero
-    /* 18CA20 0028C8A0 D4AF040C */  jal        func_0012BF50
+    /* 18CA20 0028C8A0 D4AF040C */  jal        __nw__9CColModelFUi
     /* 18CA24 0028C8A4 30000424 */   addiu     $a0, $zero, 0x30
     /* 18CA28 0028C8A8 2DB84000 */  daddu      $s7, $v0, $zero
     /* 18CA2C 0028C8AC 0400E012 */  beqz       $s7, .L0028C8C0
@@ -46,7 +46,7 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CA60 0028C8E0 2D380000 */  daddu      $a3, $zero, $zero
     /* 18CA64 0028C8E4 2D400000 */  daddu      $t0, $zero, $zero
     /* 18CA68 0028C8E8 2D480000 */  daddu      $t1, $zero, $zero
-    /* 18CA6C 0028C8EC 28B0040C */  jal        func_0012C0A0
+    /* 18CA6C 0028C8EC 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 18CA70 0028C8F0 2D500000 */   daddu     $t2, $zero, $zero
     /* 18CA74 0028C8F4 0400028E */  lw         $v0, 0x4($s0)
     /* 18CA78 0028C8F8 2D208002 */  daddu      $a0, $s4, $zero
@@ -107,7 +107,7 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CB50 0028C9D0 2D20C002 */   daddu     $a0, $s6, $zero
     /* 18CB54 0028C9D4 21285000 */  addu       $a1, $v0, $s0
     /* 18CB58 0028C9D8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 18CB5C 0028C9DC B6D40C0C */  jal        func_003352D8
+    /* 18CB5C 0028C9DC B6D40C0C */  jal        RwMatrixTransform
     /* 18CB60 0028C9E0 01000624 */   addiu     $a2, $zero, 0x1
     /* 18CB64 0028C9E4 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 18CB68 0028C9E8 01000624 */  addiu      $a2, $zero, 0x1

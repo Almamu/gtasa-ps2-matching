@@ -50,8 +50,8 @@ glabel RwFrameDestroy
     /* 23FD18 0033FB98 040040AC */   sw        $zero, 0x4($v0)
     /* 23FD1C 0033FB9C 6010838F */  lw         $v1, %gp_rel(D_0066C250)($gp)
   .L0033FBA0:
-    /* 23FD20 0033FBA0 8200043C */  lui        $a0, %hi(D_008250B0)
-    /* 23FD24 0033FBA4 B0508424 */  addiu      $a0, $a0, %lo(D_008250B0)
+    /* 23FD20 0033FBA0 8200043C */  lui        $a0, %hi(ourGlobals)
+    /* 23FD24 0033FBA4 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
     /* 23FD28 0033FBA8 2D280002 */  daddu      $a1, $s0, $zero
     /* 23FD2C 0033FBAC 21186400 */  addu       $v1, $v1, $a0
     /* 23FD30 0033FBB0 4801828C */  lw         $v0, 0x148($a0)

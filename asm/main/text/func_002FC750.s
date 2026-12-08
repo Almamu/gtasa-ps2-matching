@@ -172,11 +172,11 @@ glabel func_002FC750
     /* 1FCB24 002FC9A4 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 1FCB28 002FC9A8 10004524 */   addiu     $a1, $v0, 0x10
     /* 1FCB2C 002FC9AC 2C01A0AF */  sw         $zero, 0x12C($sp)
-    /* 1FCB30 002FC9B0 1400053C */  lui        $a1, %hi(func_001413D0)
+    /* 1FCB30 002FC9B0 1400053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FCB34 002FC9B4 B806248E */  lw         $a0, 0x6B8($s1)
     /* 1FCB38 002FC9B8 2C01A627 */  addiu      $a2, $sp, 0x12C
     /* 1FCB3C 002FC9BC 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 1FCB40 002FC9C0 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 1FCB40 002FC9C0 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FCB44 002FC9C4 2C01A48F */  lw         $a0, 0x12C($sp)
     /* 1FCB48 002FC9C8 0B008010 */  beqz       $a0, .L002FC9F8
     /* 1FCB4C 002FC9CC 00000000 */   nop
@@ -248,7 +248,7 @@ glabel func_002FC750
     /* 1FCC34 002FCAB4 06A30046 */  mov.s      $f12, $f20
     /* 1FCC38 002FCAB8 2D202002 */  daddu      $a0, $s1, $zero
     /* 1FCC3C 002FCABC F000A527 */  addiu      $a1, $sp, 0xF0
-    /* 1FCC40 002FCAC0 80C0050C */  jal        func_00170200
+    /* 1FCC40 002FCAC0 80C0050C */  jal        DoBladeCollision__8CVehicleF7CVectorR7CMatrixsff
     /* 1FCC44 002FCAC4 FDFF0724 */   addiu     $a3, $zero, -0x3
   .L002FCAC8:
     /* 1FCC48 002FCAC8 36002292 */  lbu        $v0, 0x36($s1)

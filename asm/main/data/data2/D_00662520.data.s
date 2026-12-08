@@ -7,7 +7,7 @@
 nonmatching D_00662520
 
 dlabel D_00662520
-    /* 5626A0 00662520 10454C00 */ .word func_004C4510
+    /* 5626A0 00662520 10454C00 */ .word ControlSubTask__24CTaskComplexInAirAndLandFP4CPed
     /* 5626A4 00662524 00000000 */ .word 0x00000000
     /* 5626A8 00662528 00000000 */ .word 0x00000000
     /* 5626AC 0066252C 00000000 */ .word 0x00000000

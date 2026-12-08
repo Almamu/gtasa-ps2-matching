@@ -318,7 +318,7 @@ glabel func_0030D3E0
     /* 20D9C4 0030D844 8800B4E7 */   swc1      $f20, 0x88($sp)
     /* 20D9C8 0030D848 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 20D9CC 0030D84C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 20D9D0 0030D850 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 20D9D0 0030D850 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 20D9D4 0030D854 30CB040C */  jal        func_00132CC0
     /* 20D9D8 0030D858 2D282002 */   daddu     $a1, $s1, $zero
     /* 20D9DC 0030D85C 7000013C */  lui        $at, %hi(D_006FE0B0)

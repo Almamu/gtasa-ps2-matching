@@ -24,7 +24,7 @@ glabel func_0065A370
     /* 55A51C 0065A39C 98AF040C */  jal        __ct__9CColModelFv
     /* 55A520 0065A3A0 40EF8424 */   addiu     $a0, $a0, %lo(m_sStrikeColModel__16CTaskSimpleFight)
     /* 55A524 0065A3A4 8400043C */  lui        $a0, %hi(m_sStrikeColData__16CTaskSimpleFight)
-    /* 55A528 0065A3A8 00AD040C */  jal        func_0012B400
+    /* 55A528 0065A3A8 00AD040C */  jal        __ct__14CCollisionDataFv
     /* 55A52C 0065A3AC 70EF8424 */   addiu     $a0, $a0, %lo(m_sStrikeColData__16CTaskSimpleFight)
     /* 55A530 0065A3B0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 55A534 0065A3B4 0800E003 */  jr         $ra

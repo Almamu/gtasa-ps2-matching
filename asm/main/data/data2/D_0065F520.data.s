@@ -18,7 +18,7 @@ dlabel __vt__30CTaskComplexUsePairedAttractor
     /* 55F6C0 0065F540 C0F71900 */ .word func_0019F7C0
     /* 55F6C4 0065F544 20CC3F00 */ .word func_003FCC20
     /* 55F6C8 0065F548 70FE4100 */ .word CreateNextSubTask__30CTaskComplexUsePairedAttractorFP4CPed
-    /* 55F6CC 0065F54C 30004200 */ .word func_00420030
+    /* 55F6CC 0065F54C 30004200 */ .word CreateFirstSubTask__30CTaskComplexUsePairedAttractorFP4CPed
     /* 55F6D0 0065F550 40004200 */ .word ControlSubTask__30CTaskComplexUsePairedAttractorFP4CPed
     /* 55F6D4 0065F554 00000000 */ .word 0x00000000
     /* 55F6D8 0065F558 00000000 */ .word 0x00000000

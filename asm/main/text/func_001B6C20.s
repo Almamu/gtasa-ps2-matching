@@ -817,7 +817,7 @@ glabel func_001B6C20
     /* B793C 001B77BC 34A00046 */  c.lt.s     $f20, $f0
     /* B7940 001B77C0 1B000045 */  bc1f       .L001B7830
     /* B7944 001B77C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* B7948 001B77C8 CCF5060C */  jal        func_001BD730
+    /* B7948 001B77C8 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* B794C 001B77CC 00000000 */   nop
     /* B7950 001B77D0 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* B7954 001B77D4 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -1480,7 +1480,7 @@ glabel func_001B6C20
     /* B82AC 001B812C 34A00046 */  c.lt.s     $f20, $f0
     /* B82B0 001B8130 1B000045 */  bc1f       .L001B81A0
     /* B82B4 001B8134 2D200002 */   daddu     $a0, $s0, $zero
-    /* B82B8 001B8138 CCF5060C */  jal        func_001BD730
+    /* B82B8 001B8138 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* B82BC 001B813C 00000000 */   nop
     /* B82C0 001B8140 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* B82C4 001B8144 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -1923,7 +1923,7 @@ glabel func_001B6C20
     /* B88C8 001B8748 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* B88CC 001B874C 180B6010 */  beqz       $v1, .L001BB3B0
     /* B88D0 001B8750 2D200002 */   daddu     $a0, $s0, $zero
-    /* B88D4 001B8754 CCF5060C */  jal        func_001BD730
+    /* B88D4 001B8754 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* B88D8 001B8758 00000000 */   nop
     /* B88DC 001B875C 34040592 */  lbu        $a1, 0x434($s0)
     /* B88E0 001B8760 01000330 */  andi       $v1, $zero, 0x1
@@ -3105,7 +3105,7 @@ glabel func_001B6C20
     /* B98BC 001B973C 34A00046 */  c.lt.s     $f20, $f0
     /* B98C0 001B9740 07000045 */  bc1f       .L001B9760
     /* B98C4 001B9744 2D200002 */   daddu     $a0, $s0, $zero
-    /* B98C8 001B9748 CCF5060C */  jal        func_001BD730
+    /* B98C8 001B9748 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* B98CC 001B974C 00000000 */   nop
     /* B98D0 001B9750 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* B98D4 001B9754 0B000224 */  addiu      $v0, $zero, 0xB
@@ -3173,7 +3173,7 @@ glabel func_001B6C20
     /* B99B8 001B9838 DD064010 */  beqz       $v0, .L001BB3B0
     /* B99BC 001B983C 00000000 */   nop
   .L001B9840:
-    /* B99C0 001B9840 CCF5060C */  jal        func_001BD730
+    /* B99C0 001B9840 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* B99C4 001B9844 2D200002 */   daddu     $a0, $s0, $zero
     /* B99C8 001B9848 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* B99CC 001B984C 0B000324 */  addiu      $v1, $zero, 0xB
@@ -4185,7 +4185,7 @@ glabel func_001B6C20
     /* BA7D0 001BA650 34A00046 */  c.lt.s     $f20, $f0
     /* BA7D4 001BA654 1A000045 */  bc1f       .L001BA6C0
     /* BA7D8 001BA658 2D200002 */   daddu     $a0, $s0, $zero
-    /* BA7DC 001BA65C CCF5060C */  jal        func_001BD730
+    /* BA7DC 001BA65C CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* BA7E0 001BA660 00000000 */   nop
     /* BA7E4 001BA664 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* BA7E8 001BA668 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -4317,7 +4317,7 @@ glabel func_001B6C20
     /* BA9A4 001BA824 00000000 */  nop
   .L001BA828:
     /* BA9A8 001BA828 2D284000 */  daddu      $a1, $v0, $zero
-    /* BA9AC 001BA82C F07C100C */  jal        func_0041F3C0
+    /* BA9AC 001BA82C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* BA9B0 001BA830 2D204002 */   daddu     $a0, $s2, $zero
     /* BA9B4 001BA834 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BA9B8 001BA838 44000424 */   addiu     $a0, $zero, 0x44
@@ -4338,7 +4338,7 @@ glabel func_001B6C20
     /* BA9F4 001BA874 2D884000 */  daddu      $s1, $v0, $zero
   .L001BA878:
     /* BA9F8 001BA878 2D282002 */  daddu      $a1, $s1, $zero
-    /* BA9FC 001BA87C F07C100C */  jal        func_0041F3C0
+    /* BA9FC 001BA87C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* BAA00 001BA880 2D204002 */   daddu     $a0, $s2, $zero
     /* BAA04 001BA884 2D304002 */  daddu      $a2, $s2, $zero
     /* BAA08 001BA888 7000A427 */  addiu      $a0, $sp, 0x70
@@ -5126,7 +5126,7 @@ glabel func_001B6C20
     /* BB4B8 001BB338 25104300 */  or         $v0, $v0, $v1
     /* BB4BC 001BB33C 360002A2 */  sb         $v0, 0x36($s0)
   .L001BB340:
-    /* BB4C0 001BB340 CCF5060C */  jal        func_001BD730
+    /* BB4C0 001BB340 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* BB4C4 001BB344 2D200002 */   daddu     $a0, $s0, $zero
     /* BB4C8 001BB348 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* BB4CC 001BB34C FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -5181,7 +5181,7 @@ glabel func_001B6C20
     /* BB578 001BB3F8 00000000 */   nop
     /* BB57C 001BB3FC 06004010 */  beqz       $v0, .L001BB418
     /* BB580 001BB400 2D200002 */   daddu     $a0, $s0, $zero
-    /* BB584 001BB404 CCF5060C */  jal        func_001BD730
+    /* BB584 001BB404 CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* BB588 001BB408 00000000 */   nop
     /* BB58C 001BB40C D80300A2 */  sb         $zero, 0x3D8($s0)
     /* BB590 001BB410 C20300A2 */  sb         $zero, 0x3C2($s0)

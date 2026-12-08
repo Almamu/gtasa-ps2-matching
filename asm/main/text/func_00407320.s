@@ -196,7 +196,7 @@ glabel func_00407320
     /* 307740 004075C0 2D480002 */  daddu      $t1, $s0, $zero
     /* 307744 004075C4 2D500000 */  daddu      $t2, $zero, $zero
     /* 307748 004075C8 2D582002 */  daddu      $t3, $s1, $zero
-    /* 30774C 004075CC 0CEC130C */  jal        func_004FB030
+    /* 30774C 004075CC 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 307750 004075D0 06A30046 */   mov.s     $f12, $f20
     /* 307754 004075D4 3000628E */  lw         $v0, 0x30($s3)
     /* 307758 004075D8 1800428C */  lw         $v0, 0x18($v0)
@@ -220,7 +220,7 @@ glabel func_00407320
     /* 3077A0 00407620 A052A524 */  addiu      $a1, $a1, %lo(D_006252A0)
     /* 3077A4 00407624 01000624 */  addiu      $a2, $zero, 0x1
     /* 3077A8 00407628 2D384002 */  daddu      $a3, $s2, $zero
-    /* 3077AC 0040762C 0CEC130C */  jal        func_004FB030
+    /* 3077AC 0040762C 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 3077B0 00407630 2D500000 */   daddu     $t2, $zero, $zero
   .L00407634:
     /* 3077B4 00407634 01000224 */  addiu      $v0, $zero, 0x1
@@ -339,7 +339,7 @@ glabel func_00407320
     /* 307958 004077D8 FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 30795C 004077DC A000AA27 */  addiu      $t2, $sp, 0xA0
     /* 307960 004077E0 2D582002 */  daddu      $t3, $s1, $zero
-    /* 307964 004077E4 0CEC130C */  jal        func_004FB030
+    /* 307964 004077E4 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 307968 004077E8 06A30046 */   mov.s     $f12, $f20
     /* 30796C 004077EC 3000628E */  lw         $v0, 0x30($s3)
     /* 307970 004077F0 1800428C */  lw         $v0, 0x18($v0)
@@ -362,7 +362,7 @@ glabel func_00407320
     /* 3079B4 00407834 2D384002 */  daddu      $a3, $s2, $zero
     /* 3079B8 00407838 2D400000 */  daddu      $t0, $zero, $zero
     /* 3079BC 0040783C FFFF0924 */  addiu      $t1, $zero, -0x1
-    /* 3079C0 00407840 0CEC130C */  jal        func_004FB030
+    /* 3079C0 00407840 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 3079C4 00407844 A000AA27 */   addiu     $t2, $sp, 0xA0
   .L00407848:
     /* 3079C8 00407848 01000224 */  addiu      $v0, $zero, 0x1
@@ -429,7 +429,7 @@ glabel func_00407320
     /* 307AAC 0040792C FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 307AB0 00407930 20006A26 */  addiu      $t2, $s3, 0x20
     /* 307AB4 00407934 2D582002 */  daddu      $t3, $s1, $zero
-    /* 307AB8 00407938 0CEC130C */  jal        func_004FB030
+    /* 307AB8 00407938 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 307ABC 0040793C 06A30046 */   mov.s     $f12, $f20
     /* 307AC0 00407940 3000638E */  lw         $v1, 0x30($s3)
     /* 307AC4 00407944 1800638C */  lw         $v1, 0x18($v1)
@@ -453,7 +453,7 @@ glabel func_00407320
     /* 307B0C 0040798C 2D384002 */  daddu      $a3, $s2, $zero
     /* 307B10 00407990 2D400000 */  daddu      $t0, $zero, $zero
     /* 307B14 00407994 FFFF0924 */  addiu      $t1, $zero, -0x1
-    /* 307B18 00407998 0CEC130C */  jal        func_004FB030
+    /* 307B18 00407998 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 307B1C 0040799C 20006A26 */   addiu     $t2, $s3, 0x20
     /* 307B20 004079A0 4A000010 */  b          .L00407ACC
     /* 307B24 004079A4 00000000 */   nop
@@ -507,7 +507,7 @@ glabel func_00407320
     /* 307BD8 00407A58 16000924 */  addiu      $t1, $zero, 0x16
     /* 307BDC 00407A5C 9000AA27 */  addiu      $t2, $sp, 0x90
     /* 307BE0 00407A60 2D582002 */  daddu      $t3, $s1, $zero
-    /* 307BE4 00407A64 0CEC130C */  jal        func_004FB030
+    /* 307BE4 00407A64 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 307BE8 00407A68 06A30046 */   mov.s     $f12, $f20
     /* 307BEC 00407A6C 3000638E */  lw         $v1, 0x30($s3)
     /* 307BF0 00407A70 1800638C */  lw         $v1, 0x18($v1)
@@ -531,7 +531,7 @@ glabel func_00407320
     /* 307C38 00407AB8 2D384002 */  daddu      $a3, $s2, $zero
     /* 307C3C 00407ABC 2D404002 */  daddu      $t0, $s2, $zero
     /* 307C40 00407AC0 16000924 */  addiu      $t1, $zero, 0x16
-    /* 307C44 00407AC4 0CEC130C */  jal        func_004FB030
+    /* 307C44 00407AC4 0CEC130C */  jal        PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
     /* 307C48 00407AC8 9000AA27 */   addiu     $t2, $sp, 0x90
   .L00407ACC:
     /* 307C4C 00407ACC 01000324 */  addiu      $v1, $zero, 0x1

@@ -1082,11 +1082,11 @@ glabel func_0023D160
     /* 13E1D4 0023E054 73010482 */   lb        $a0, 0x173($s0)
     /* 13E1D8 0023E058 0E004010 */  beqz       $v0, .L0023E094
     /* 13E1DC 0023E05C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 13E1E0 0023E060 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 13E1E0 0023E060 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 13E1E4 0023E064 58AA8527 */  addiu      $a1, $gp, %gp_rel(D_00665C48)
-    /* 13E1E8 0023E068 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 13E1E8 0023E068 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 13E1EC 0023E06C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 13E1F0 0023E070 58FA080C */  jal        func_0023E960
+    /* 13E1F0 0023E070 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 13E1F4 0023E074 2D380000 */   daddu     $a3, $zero, $zero
     /* 13E1F8 0023E078 A4EC080C */  jal        func_0023B290
     /* 13E1FC 0023E07C 2D200002 */   daddu     $a0, $s0, $zero

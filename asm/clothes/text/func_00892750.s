@@ -30,7 +30,7 @@ glabel func_00892750
     /* 4E14 00892794 066D0046 */  mov.s      $f20, $f13
     /* 4E18 00892798 20EE090C */  jal        Suspend__6CTimerFv
     /* 4E1C 0089279C C000A2AF */   sw        $v0, 0xC0($sp)
-    /* 4E20 008927A0 4803040C */  jal        func_00100D20
+    /* 4E20 008927A0 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 4E24 008927A4 00000000 */   nop
     /* 4E28 008927A8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 4E2C 008927AC 2D280000 */  daddu      $a1, $zero, $zero
@@ -540,7 +540,7 @@ glabel func_00892750
     /* 5598 00892F18 C000A48F */   lw        $a0, 0xC0($sp)
     /* 559C 00892F1C 7051220C */  jal        func_008945C0
     /* 55A0 00892F20 00000000 */   nop
-    /* 55A4 00892F24 4C03040C */  jal        func_00100D30
+    /* 55A4 00892F24 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 55A8 00892F28 00000000 */   nop
     /* 55AC 00892F2C 34EE090C */  jal        Resume__6CTimerFv
     /* 55B0 00892F30 00000000 */   nop

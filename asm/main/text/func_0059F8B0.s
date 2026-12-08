@@ -95,7 +95,7 @@ glabel func_0059F8B0
     /* 49FB74 0059F9F4 00000000 */   nop
     /* 49FB78 0059F9F8 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 49FB7C 0059F9FC 00000000 */   nop
-    /* 49FB80 0059FA00 5878160C */  jal        func_0059E160
+    /* 49FB80 0059FA00 5878160C */  jal        ExtraSunnyWeatherCheat__6CCheatFv
     /* 49FB84 0059FA04 00000000 */   nop
     /* 49FB88 0059FA08 01000324 */  addiu      $v1, $zero, 0x1
     /* 49FB8C 0059FA0C 02000010 */  b          .L0059FA18

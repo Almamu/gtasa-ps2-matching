@@ -14,7 +14,7 @@ glabel func_0059FE30
     /* 49FFB4 0059FE34 02020424 */  addiu      $a0, $zero, 0x202
     /* 49FFB8 0059FE38 2000BFFF */  sd         $ra, 0x20($sp)
     /* 49FFBC 0059FE3C 1000B17F */  sq         $s1, 0x10($sp)
-    /* 49FFC0 0059FE40 6479160C */  jal        func_0059E590
+    /* 49FFC0 0059FE40 6479160C */  jal        VehicleCheat__6CCheatFi
     /* 49FFC4 0059FE44 0000B07F */   sq        $s0, 0x0($sp)
     /* 49FFC8 0059FE48 2D884000 */  daddu      $s1, $v0, $zero
     /* 49FFCC 0059FE4C 2A002012 */  beqz       $s1, .L0059FEF8
@@ -27,7 +27,7 @@ glabel func_0059FE30
     /* 49FFE8 0059FE68 48020424 */   addiu     $a0, $zero, 0x248
     /* 49FFEC 0059FE6C 22004010 */  beqz       $v0, .L0059FEF8
     /* 49FFF0 0059FE70 700A0424 */   addiu     $a0, $zero, 0xA70
-    /* 49FFF4 0059FE74 E09E050C */  jal        func_00167B80
+    /* 49FFF4 0059FE74 E09E050C */  jal        __nw__8CVehicleFUi
     /* 49FFF8 0059FE78 00000000 */   nop
     /* 49FFFC 0059FE7C 2D204000 */  daddu      $a0, $v0, $zero
     /* 4A0000 0059FE80 06008010 */  beqz       $a0, .L0059FE9C

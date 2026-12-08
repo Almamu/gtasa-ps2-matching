@@ -72,7 +72,7 @@ glabel func_00895630
     /* 7D8C 0089570C 1818C300 */  mult       $v1, $a2, $v1
     /* 7D90 00895710 21204300 */  addu       $a0, $v0, $v1
   .L00895714:
-    /* 7D94 00895714 F8A6060C */  jal        func_001A9BE0
+    /* 7D94 00895714 F8A6060C */  jal        ConvertToDummyObject__11CPopulationFP7CObject
     /* 7D98 00895718 00000000 */   nop
     /* 7D9C 0089571C 00000000 */  nop
   .L00895720:

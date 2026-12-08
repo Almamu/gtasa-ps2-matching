@@ -30,7 +30,7 @@ glabel CanBeDeleted__4CPedFv
     /* 98810 00198690 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 98814 00198694 18188300 */  mult       $v1, $a0, $v1
     /* 98818 00198698 21104300 */  addu       $v0, $v0, $v1
-    /* 9881C 0019869C 603A120C */  jal        func_0048E980
+    /* 9881C 0019869C 603A120C */  jal        IsFollower__19CPedGroupMembershipCFPC4CPed
     /* 98820 001986A0 08004424 */   addiu     $a0, $v0, 0x8
     /* 98824 001986A4 03004010 */  beqz       $v0, .L001986B4
     /* 98828 001986A8 00000000 */   nop

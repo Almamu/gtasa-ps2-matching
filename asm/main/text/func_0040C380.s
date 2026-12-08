@@ -231,7 +231,7 @@ glabel func_0040C380
     /* 30C830 0040C6B0 2D380000 */   daddu     $a3, $zero, $zero
     /* 30C834 0040C6B4 2D284000 */  daddu      $a1, $v0, $zero
   .L0040C6B8:
-    /* 30C838 0040C6B8 F07C100C */  jal        func_0041F3C0
+    /* 30C838 0040C6B8 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 30C83C 0040C6BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 30C840 0040C6C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30C844 0040C6C4 20000424 */   addiu     $a0, $zero, 0x20
@@ -242,11 +242,11 @@ glabel func_0040C380
     /* 30C858 0040C6D8 00608344 */  mtc1       $v1, $f12
     /* 30C85C 0040C6DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 30C860 0040C6E0 04000624 */  addiu      $a2, $zero, 0x4
-    /* 30C864 0040C6E4 4CF40F0C */  jal        func_003FD130
+    /* 30C864 0040C6E4 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 30C868 0040C6E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 30C86C 0040C6EC 2D284000 */  daddu      $a1, $v0, $zero
   .L0040C6F0:
-    /* 30C870 0040C6F0 F07C100C */  jal        func_0041F3C0
+    /* 30C870 0040C6F0 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 30C874 0040C6F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 30C878 0040C6F8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30C87C 0040C6FC 20000424 */   addiu     $a0, $zero, 0x20
@@ -267,7 +267,7 @@ glabel func_0040C380
     /* 30C8B8 0040C738 000002AE */  sw         $v0, 0x0($s0)
   .L0040C73C:
     /* 30C8BC 0040C73C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 30C8C0 0040C740 F07C100C */  jal        func_0041F3C0
+    /* 30C8C0 0040C740 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 30C8C4 0040C744 2D202002 */   daddu     $a0, $s1, $zero
     /* 30C8C8 0040C748 25000010 */  b          .L0040C7E0
     /* 30C8CC 0040C74C 2D102002 */   daddu     $v0, $s1, $zero

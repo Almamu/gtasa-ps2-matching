@@ -12,13 +12,13 @@ nonmatching exit, 0xAC
 glabel exit
     /* 44BC50 0054BAD0 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 44BC54 0054BAD4 2000B4FF */  sd         $s4, 0x20($sp)
-    /* 44BC58 0054BAD8 6300143C */  lui        $s4, %hi(D_0062AF88)
+    /* 44BC58 0054BAD8 6300143C */  lui        $s4, %hi(_impure_ptr)
     /* 44BC5C 0054BADC 1800B3FF */  sd         $s3, 0x18($sp)
     /* 44BC60 0054BAE0 0000B0FF */  sd         $s0, 0x0($sp)
     /* 44BC64 0054BAE4 0800B1FF */  sd         $s1, 0x8($sp)
     /* 44BC68 0054BAE8 1000B2FF */  sd         $s2, 0x10($sp)
     /* 44BC6C 0054BAEC 2800BFFF */  sd         $ra, 0x28($sp)
-    /* 44BC70 0054BAF0 88AF828E */  lw         $v0, %lo(D_0062AF88)($s4)
+    /* 44BC70 0054BAF0 88AF828E */  lw         $v0, %lo(_impure_ptr)($s4)
     /* 44BC74 0054BAF4 4801528C */  lw         $s2, 0x148($v0)
     /* 44BC78 0054BAF8 11004012 */  beqz       $s2, .L0054BB40
     /* 44BC7C 0054BAFC 2D988000 */   daddu     $s3, $a0, $zero
@@ -42,7 +42,7 @@ glabel exit
     /* 44BCB8 0054BB38 F3FF4056 */  bnel       $s2, $zero, .L0054BB08
     /* 44BCBC 0054BB3C 0400508E */   lw        $s0, 0x4($s2)
   .L0054BB40:
-    /* 44BCC0 0054BB40 88AF848E */  lw         $a0, %lo(D_0062AF88)($s4)
+    /* 44BCC0 0054BB40 88AF848E */  lw         $a0, %lo(_impure_ptr)($s4)
     /* 44BCC4 0054BB44 3C00828C */  lw         $v0, 0x3C($a0)
     /* 44BCC8 0054BB48 04004050 */  beql       $v0, $zero, .L0054BB5C
     /* 44BCCC 0054BB4C 2D206002 */   daddu     $a0, $s3, $zero

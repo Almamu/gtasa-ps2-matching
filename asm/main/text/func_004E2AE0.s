@@ -614,7 +614,7 @@ glabel func_004E2AE0
     /* 3E3534 004E33B4 00608344 */  mtc1       $v1, $f12
     /* 3E3538 004E33B8 34000524 */  addiu      $a1, $zero, 0x34
     /* 3E353C 004E33BC 28010624 */  addiu      $a2, $zero, 0x128
-    /* 3E3540 004E33C0 4CF40F0C */  jal        func_003FD130
+    /* 3E3540 004E33C0 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3E3544 004E33C4 2D380000 */   daddu     $a3, $zero, $zero
   .L004E33C8:
     /* 3E3548 004E33C8 B404038E */  lw         $v1, 0x4B4($s0)
@@ -640,7 +640,7 @@ glabel func_004E2AE0
     /* 3E3594 004E3414 00608344 */  mtc1       $v1, $f12
     /* 3E3598 004E3418 34000524 */  addiu      $a1, $zero, 0x34
     /* 3E359C 004E341C 29010624 */  addiu      $a2, $zero, 0x129
-    /* 3E35A0 004E3420 4CF40F0C */  jal        func_003FD130
+    /* 3E35A0 004E3420 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3E35A4 004E3424 2D380000 */   daddu     $a3, $zero, $zero
   .L004E3428:
     /* 3E35A8 004E3428 B404038E */  lw         $v1, 0x4B4($s0)
@@ -666,7 +666,7 @@ glabel func_004E2AE0
     /* 3E35F4 004E3474 00608344 */  mtc1       $v1, $f12
     /* 3E35F8 004E3478 34000524 */  addiu      $a1, $zero, 0x34
     /* 3E35FC 004E347C 2A010624 */  addiu      $a2, $zero, 0x12A
-    /* 3E3600 004E3480 4CF40F0C */  jal        func_003FD130
+    /* 3E3600 004E3480 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3E3604 004E3484 2D380000 */   daddu     $a3, $zero, $zero
   .L004E3488:
     /* 3E3608 004E3488 B404038E */  lw         $v1, 0x4B4($s0)
@@ -696,7 +696,7 @@ glabel func_004E2AE0
     /* 3E3664 004E34E4 00608344 */  mtc1       $v1, $f12
     /* 3E3668 004E34E8 34000524 */  addiu      $a1, $zero, 0x34
     /* 3E366C 004E34EC 2D304000 */  daddu      $a2, $v0, $zero
-    /* 3E3670 004E34F0 4CF40F0C */  jal        func_003FD130
+    /* 3E3670 004E34F0 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3E3674 004E34F4 2D380000 */   daddu     $a3, $zero, $zero
     /* 3E3678 004E34F8 2D904000 */  daddu      $s2, $v0, $zero
   .L004E34FC:

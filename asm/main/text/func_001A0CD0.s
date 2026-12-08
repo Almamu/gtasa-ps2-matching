@@ -184,7 +184,7 @@ glabel func_001A0CD0
   .L001A0F44:
     /* A10C4 001A0F44 2D200002 */  daddu      $a0, $s0, $zero
   .L001A0F48:
-    /* A10C8 001A0F48 1427090C */  jal        func_00249C50
+    /* A10C8 001A0F48 1427090C */  jal        GetWeapon__4CPadFP10CPlayerPed
     /* A10CC 001A0F4C 2D282002 */   daddu     $a1, $s1, $zero
     /* A10D0 001A0F50 13004010 */  beqz       $v0, .L001A0FA0
     /* A10D4 001A0F54 B0032426 */   addiu     $a0, $s1, 0x3B0
@@ -1076,7 +1076,7 @@ glabel func_001A0CD0
     /* A1DB4 001A1C34 2D200000 */   daddu     $a0, $zero, $zero
     /* A1DB8 001A1C38 D823090C */  jal        GetPad__4CPadFi
     /* A1DBC 001A1C3C 00000000 */   nop
-    /* A1DC0 001A1C40 6C29090C */  jal        func_0024A5B0
+    /* A1DC0 001A1C40 6C29090C */  jal        GetTarget__4CPadFv
     /* A1DC4 001A1C44 2D204000 */   daddu     $a0, $v0, $zero
     /* A1DC8 001A1C48 03004014 */  bnez       $v0, .L001A1C58
     /* A1DCC 001A1C4C 00000000 */   nop

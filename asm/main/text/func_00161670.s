@@ -43,7 +43,7 @@ glabel func_00161670
     /* 61868 001616E8 25104300 */  or         $v0, $v0, $v1
     /* 6186C 001616EC 430002A2 */  sb         $v0, 0x43($s0)
     /* 61870 001616F0 1800048E */  lw         $a0, 0x18($s0)
-    /* 61874 001616F4 EC420A0C */  jal        func_00290BB0
+    /* 61874 001616F4 EC420A0C */  jal        SetClumpForAllAtomicsFlag__18CVisibilityPluginsFP7RpClumpi
     /* 61878 001616F8 00400524 */   addiu     $a1, $zero, 0x4000
     /* 6187C 001616FC C80400AE */  sw         $zero, 0x4C8($s0)
     /* 61880 00161700 E60400A6 */  sh         $zero, 0x4E6($s0)
@@ -67,7 +67,7 @@ glabel func_00161670
     /* 618BC 0016173C 0400AEC4 */  lwc1       $f14, 0x4($a1)
     /* 618C0 00161740 08004FC4 */  lwc1       $f15, 0x8($v0)
     /* 618C4 00161744 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 618C8 00161748 6469080C */  jal        func_0021A590
+    /* 618C8 00161748 6469080C */  jal        CamShake__7CCameraFffff
     /* 618CC 0016174C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 618D0 00161750 A4AE050C */  jal        KillPedsInVehicle__8CVehicleFv
     /* 618D4 00161754 2D200002 */   daddu     $a0, $s0, $zero
@@ -117,14 +117,14 @@ glabel func_00161670
     /* 61980 00161800 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 61984 00161804 6C00B427 */  addiu      $s4, $sp, 0x6C
     /* 61988 00161808 F405048E */  lw         $a0, 0x5F4($s0)
-    /* 6198C 0016180C 1600053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
-    /* 61990 00161810 D0ECA524 */  addiu      $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
+    /* 6198C 0016180C 1600053C */  lui        $a1, %hi(GetBoatAtomicObjectCB__FP8RwObjectPv)
+    /* 61990 00161810 D0ECA524 */  addiu      $a1, $a1, %lo(GetBoatAtomicObjectCB__FP8RwObjectPv)
     /* 61994 00161814 42FC0C0C */  jal        RwFrameForAllObjects
     /* 61998 00161818 2D308002 */   daddu     $a2, $s4, $zero
     /* 6199C 0016181C 6C00A38F */  lw         $v1, 0x6C($sp)
     /* 619A0 00161820 D7006010 */  beqz       $v1, .L00161B80
     /* 619A4 00161824 78010424 */   addiu     $a0, $zero, 0x178
-    /* 619A8 00161828 D0C3060C */  jal        func_001B0F40
+    /* 619A8 00161828 D0C3060C */  jal        __nw__7CObjectFUi
     /* 619AC 0016182C 00000000 */   nop
     /* 619B0 00161830 2D884000 */  daddu      $s1, $v0, $zero
     /* 619B4 00161834 04002012 */  beqz       $s1, .L00161848
@@ -141,7 +141,7 @@ glabel func_00161670
     /* 619DC 0016185C 09F82003 */  jalr       $t9
     /* 619E0 00161860 7B010524 */   addiu     $a1, $zero, 0x17B
     /* 619E4 00161864 22000586 */  lh         $a1, 0x22($s0)
-    /* 619E8 00161868 84D5060C */  jal        func_001B5610
+    /* 619E8 00161868 84D5060C */  jal        RefModelInfo__7CObjectFi
     /* 619EC 0016186C 2D202002 */   daddu     $a0, $s1, $zero
     /* 619F0 00161870 4CFE0C0C */  jal        RwFrameGetLTM
     /* 619F4 00161874 F405048E */   lw        $a0, 0x5F4($s0)
@@ -335,11 +335,11 @@ glabel func_00161670
     /* 61CCC 00161B4C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 61CD0 00161B50 380040E4 */   swc1      $f0, 0x38($v0)
     /* 61CD4 00161B54 6C00A0AF */  sw         $zero, 0x6C($sp)
-    /* 61CD8 00161B58 1600053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
+    /* 61CD8 00161B58 1600053C */  lui        $a1, %hi(GetBoatAtomicObjectCB__FP8RwObjectPv)
     /* 61CDC 00161B5C F405048E */  lw         $a0, 0x5F4($s0)
     /* 61CE0 00161B60 2D308002 */  daddu      $a2, $s4, $zero
     /* 61CE4 00161B64 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 61CE8 00161B68 D0ECA524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
+    /* 61CE8 00161B68 D0ECA524 */   addiu     $a1, $a1, %lo(GetBoatAtomicObjectCB__FP8RwObjectPv)
     /* 61CEC 00161B6C 6C00A38F */  lw         $v1, 0x6C($sp)
     /* 61CF0 00161B70 03006010 */  beqz       $v1, .L00161B80
     /* 61CF4 00161B74 00000000 */   nop

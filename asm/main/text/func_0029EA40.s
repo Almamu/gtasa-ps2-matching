@@ -149,7 +149,7 @@ glabel func_0029EA40
     /* 19EDDC 0029EC5C 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 19EDE0 0029EC60 00708344 */  mtc1       $v1, $f14
     /* 19EDE4 0029EC64 00788244 */  mtc1       $v0, $f15
-    /* 19EDE8 0029EC68 7C560F0C */  jal        func_003D59F0
+    /* 19EDE8 0029EC68 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 19EDEC 0029EC6C 2D400000 */   daddu     $t0, $zero, $zero
     /* 19EDF0 0029EC70 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 19EDF4 0029EC74 8400013C */  lui        $at, %hi(D_00840784)
@@ -165,7 +165,7 @@ glabel func_0029EA40
     /* 19EE1C 0029EC9C 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 19EE20 0029ECA0 00708344 */  mtc1       $v1, $f14
     /* 19EE24 0029ECA4 00788244 */  mtc1       $v0, $f15
-    /* 19EE28 0029ECA8 7C560F0C */  jal        func_003D59F0
+    /* 19EE28 0029ECA8 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 19EE2C 0029ECAC 2D400000 */   daddu     $t0, $zero, $zero
     /* 19EE30 0029ECB0 00004492 */  lbu        $a0, 0x0($s2)
     /* 19EE34 0029ECB4 F7FF0224 */  addiu      $v0, $zero, -0x9

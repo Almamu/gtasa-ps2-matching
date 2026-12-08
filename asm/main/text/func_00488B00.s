@@ -77,7 +77,7 @@ glabel func_00488B00
     /* 388D70 00488BF0 2D200002 */   daddu     $a0, $s0, $zero
     /* 388D74 00488BF4 C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 388D78 00488BF8 00000000 */   nop
-    /* 388D7C 00488BFC EC550F0C */  jal        func_003D57B0
+    /* 388D7C 00488BFC EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 388D80 00488C00 2D200002 */   daddu     $a0, $s0, $zero
     /* 388D84 00488C04 00000000 */  nop
   .L00488C08:

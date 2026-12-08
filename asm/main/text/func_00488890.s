@@ -147,7 +147,7 @@ glabel func_00488890
     /* 388C08 00488A88 C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 388C0C 00488A8C 00000000 */   nop
   .L00488A90:
-    /* 388C10 00488A90 EC550F0C */  jal        func_003D57B0
+    /* 388C10 00488A90 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 388C14 00488A94 2D200002 */   daddu     $a0, $s0, $zero
   .L00488A98:
     /* 388C18 00488A98 8400043C */  lui        $a0, %hi(g_fxMan)
@@ -167,7 +167,7 @@ glabel func_00488890
     /* 388C50 00488AD0 00000000 */   nop
     /* 388C54 00488AD4 00000000 */  nop
   .L00488AD8:
-    /* 388C58 00488AD8 EC550F0C */  jal        func_003D57B0
+    /* 388C58 00488AD8 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 388C5C 00488ADC 2D200002 */   daddu     $a0, $s0, $zero
   .L00488AE0:
     /* 388C60 00488AE0 3000BFDF */  ld         $ra, 0x30($sp)

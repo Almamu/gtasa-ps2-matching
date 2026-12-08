@@ -229,7 +229,7 @@ glabel func_004868C0
     /* 386D74 00486BF4 02000146 */  mul.s      $f0, $f0, $f1
     /* 386D78 00486BF8 00788244 */  mtc1       $v0, $f15
     /* 386D7C 00486BFC 00608044 */  mtc1       $zero, $f12
-    /* 386D80 00486C00 7C560F0C */  jal        func_003D59F0
+    /* 386D80 00486C00 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 386D84 00486C04 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 386D88 00486C08 01001026 */  addiu      $s0, $s0, 0x1
     /* 386D8C 00486C0C 00000000 */  nop

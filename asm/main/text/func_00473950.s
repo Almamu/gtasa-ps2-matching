@@ -262,7 +262,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373E88 00473D08 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 373E8C 00473D0C 280020E6 */  swc1       $f0, 0x28($s1)
   .L00473D10:
-    /* 373E90 00473D10 6CB80F0C */  jal        func_003EE1B0
+    /* 373E90 00473D10 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 373E94 00473D14 00000000 */   nop
     /* 373E98 00473D18 2D204000 */  daddu      $a0, $v0, $zero
     /* 373E9C 00473D1C 7000A527 */  addiu      $a1, $sp, 0x70
@@ -293,7 +293,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373EF8 00473D78 1800398F */  lw         $t9, 0x18($t9)
     /* 373EFC 00473D7C 09F82003 */  jalr       $t9
     /* 373F00 00473D80 01000524 */   addiu     $a1, $zero, 0x1
-    /* 373F04 00473D84 1031090C */  jal        func_0024C440
+    /* 373F04 00473D84 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 373F08 00473D88 2D200002 */   daddu     $a0, $s0, $zero
     /* 373F0C 00473D8C 1400428E */  lw         $v0, 0x14($s2)
     /* 373F10 00473D90 03004010 */  beqz       $v0, .L00473DA0

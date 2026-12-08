@@ -37,6 +37,7 @@ CQuadBike::CQuadBike(int nModelIndex, UInt8 CreatedBy)
 
     m_vehicleType = VEHICLE_TYPE_QUADBIKE;
 
+    m_fSwingArmLength = 0.0f;  // the PS2 clears it too (0x3D7AF0)
     m_fForkYOffset = 0.0f;
     m_fForkZOffset = 0.0f;
     m_fSteerAngleTan = 0.0f;
@@ -153,39 +154,11 @@ void CQuadBike::ProcessControlInputs(uint8 CtrlNum)
 {
     CAutomobile::ProcessControlInputs(CtrlNum);
 
-    if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering)
-    {
-        if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
-            CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y != 0.0f ||
-            (CMaths::Abs(fSteer) > 0.0f && CVehicle::m_nLastControlInput == 2 &&
-             CPad::GetPad(CtrlNum)->GetSteeringLeftRight() == 0 && CPad::GetPad(CtrlNum)->GetSteeringUpDown() == 0))
-        {
-            CVehicle::m_nLastControlInput = 2;
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    RideAnimData.m_fLeanFwd +=
+        (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() * (1.0f / PAD_STICK_RANGE) - RideAnimData.m_fLeanFwd) * 0.2f *
+        CTimer::GetTimeStep();
 
-            if (!CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-            {
-                RideAnimData.m_fLeanFwd += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y * QUAD_MOUSE_STEER_MULT;
-            }
-
-            if (CMaths::Abs(RideAnimData.m_fLeanFwd) < QUAD_MOUSE_STEER_RETURN_LIMIT || CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-            {
-                RideAnimData.m_fLeanFwd *= CMaths::Pow(QUAD_MOUSE_STEER_RETURN_RATE, CTimer::GetTimeStep());
-            }
-        }
-        else if (CPad::GetPad(CtrlNum)->GetSteeringUpDown() != 0 || CVehicle::m_nLastControlInput != 2)
-        {
-            CVehicle::m_nLastControlInput = 0;
-            RideAnimData.m_fLeanFwd +=
-                (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() * (1.0f / PAD_STICK_RANGE) - RideAnimData.m_fLeanFwd) *
-                0.2f * CTimer::GetTimeStep();
-        }
-    }
-    else
-    {
-        RideAnimData.m_fLeanFwd +=
-            (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() * (1.0f / PAD_STICK_RANGE) - RideAnimData.m_fLeanFwd) * 0.2f *
-            CTimer::GetTimeStep();
-    }
 
     RideAnimData.m_fLeanFwd = MIN(MAX(RideAnimData.m_fLeanFwd, -1.0f), 1.0f);
 

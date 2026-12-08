@@ -188,27 +188,27 @@ glabel func_008935F0
     /* 5F2C 008938AC 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5F30 008938B0 70718424 */   addiu     $a0, $a0, %lo(D_00897170)
     /* 5F34 008938B4 8900043C */  lui        $a0, %hi(D_00897180)
-    /* 5F38 008938B8 44C48527 */  addiu      $a1, $gp, %gp_rel(D_00667634)
+    /* 5F38 008938B8 44C48527 */  addiu      $a1, $gp, %gp_rel(MI_PICKUP_ADRENALINE)
     /* 5F3C 008938BC 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5F40 008938C0 80718424 */   addiu     $a0, $a0, %lo(D_00897180)
     /* 5F44 008938C4 8900043C */  lui        $a0, %hi(D_00897190)
-    /* 5F48 008938C8 48C48527 */  addiu      $a1, $gp, %gp_rel(D_00667638)
+    /* 5F48 008938C8 48C48527 */  addiu      $a1, $gp, %gp_rel(MI_PICKUP_BODYARMOUR)
     /* 5F4C 008938CC 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5F50 008938D0 90718424 */   addiu     $a0, $a0, %lo(D_00897190)
     /* 5F54 008938D4 F8F78427 */  addiu      $a0, $gp, %gp_rel(D_0066A9E8)
     /* 5F58 008938D8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
-    /* 5F5C 008938DC 4CC48527 */   addiu     $a1, $gp, %gp_rel(D_0066763C)
+    /* 5F5C 008938DC 4CC48527 */   addiu     $a1, $gp, %gp_rel(MI_PICKUP_INFO)
     /* 5F60 008938E0 00F88427 */  addiu      $a0, $gp, %gp_rel(D_0066A9F0)
     /* 5F64 008938E4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
-    /* 5F68 008938E8 50C48527 */   addiu     $a1, $gp, %gp_rel(D_00667640)
+    /* 5F68 008938E8 50C48527 */   addiu     $a1, $gp, %gp_rel(MI_PICKUP_HEALTH)
     /* 5F6C 008938EC 08F88427 */  addiu      $a0, $gp, %gp_rel(D_0066A9F8)
     /* 5F70 008938F0 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
-    /* 5F74 008938F4 54C48527 */   addiu     $a1, $gp, %gp_rel(D_00667644)
+    /* 5F74 008938F4 54C48527 */   addiu     $a1, $gp, %gp_rel(MI_PICKUP_BONUS)
     /* 5F78 008938F8 10F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AA00)
     /* 5F7C 008938FC 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
-    /* 5F80 00893900 58C48527 */   addiu     $a1, $gp, %gp_rel(D_00667648)
+    /* 5F80 00893900 58C48527 */   addiu     $a1, $gp, %gp_rel(MI_PICKUP_BRIBE)
     /* 5F84 00893904 8900043C */  lui        $a0, %hi(D_008971A0)
-    /* 5F88 00893908 5CC48527 */  addiu      $a1, $gp, %gp_rel(D_0066764C)
+    /* 5F88 00893908 5CC48527 */  addiu      $a1, $gp, %gp_rel(MI_PICKUP_KILLFRENZY)
     /* 5F8C 0089390C 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5F90 00893910 A0718424 */   addiu     $a0, $a0, %lo(D_008971A0)
     /* 5F94 00893914 8900043C */  lui        $a0, %hi(D_008971B0)
@@ -270,11 +270,11 @@ glabel func_008935F0
     /* 6074 008939F4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6078 008939F8 70728424 */   addiu     $a0, $a0, %lo(D_00897270)
     /* 607C 008939FC 8900043C */  lui        $a0, %hi(D_00897280)
-    /* 6080 00893A00 D4C58527 */  addiu      $a1, $gp, %gp_rel(D_006677C4)
+    /* 6080 00893A00 D4C58527 */  addiu      $a1, $gp, %gp_rel(MI_OYSTER)
     /* 6084 00893A04 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6088 00893A08 80728424 */   addiu     $a0, $a0, %lo(D_00897280)
     /* 608C 00893A0C 8900043C */  lui        $a0, %hi(D_00897290)
-    /* 6090 00893A10 D8C58527 */  addiu      $a1, $gp, %gp_rel(D_006677C8)
+    /* 6090 00893A10 D8C58527 */  addiu      $a1, $gp, %gp_rel(MI_HORSESHOE)
     /* 6094 00893A14 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6098 00893A18 90728424 */   addiu     $a0, $a0, %lo(D_00897290)
     /* 609C 00893A1C 8900043C */  lui        $a0, %hi(D_008972A0)

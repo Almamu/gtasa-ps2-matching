@@ -17,9 +17,9 @@ glabel func_0045DC90
     /* 35DE20 0045DCA0 2D888000 */  daddu      $s1, $a0, $zero
     /* 35DE24 0045DCA4 0C002012 */  beqz       $s1, .L0045DCD8
     /* 35DE28 0045DCA8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 35DE2C 0045DCAC 6600023C */  lui        $v0, %hi(D_00661210)
+    /* 35DE2C 0045DCAC 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexWanderCriminal)
     /* 35DE30 0045DCB0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 35DE34 0045DCB4 10124224 */  addiu      $v0, $v0, %lo(D_00661210)
+    /* 35DE34 0045DCB4 10124224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexWanderCriminal)
     /* 35DE38 0045DCB8 2058110C */  jal        __dt__18CTaskComplexWanderFv
     /* 35DE3C 0045DCBC 000022AE */   sw        $v0, 0x0($s1)
     /* 35DE40 0045DCC0 3C141000 */  dsll32     $v0, $s0, 16

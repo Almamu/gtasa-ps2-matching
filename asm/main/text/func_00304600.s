@@ -16,7 +16,7 @@ glabel DeleteCutsceneData__12CCutsceneMgrFv
     /* 20478C 0030460C 00000000 */   nop
     /* 204790 00304610 E41A0F0C */  jal        func_003C6B90
     /* 204794 00304614 00000000 */   nop
-    /* 204798 00304618 A0120C0C */  jal        func_00304A80
+    /* 204798 00304618 A0120C0C */  jal        RemoveCutscenePlayer__12CCutsceneMgrFv
     /* 20479C 0030461C 00000000 */   nop
     /* 2047A0 00304620 A80F8393 */  lbu        $v1, %gp_rel(D_0066C198)($gp)
     /* 2047A4 00304624 04006010 */  beqz       $v1, .L00304638

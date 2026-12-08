@@ -11,13 +11,13 @@ nonmatching func_003669C8, 0x50
 
 glabel func_003669C8
     /* 266B48 003669C8 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 266B4C 003669CC 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 266B4C 003669CC 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 266B50 003669D0 3600043C */  lui        $a0, %hi(func_00366A20)
     /* 266B54 003669D4 3600053C */  lui        $a1, %hi(func_00366A78)
     /* 266B58 003669D8 3600063C */  lui        $a2, %hi(func_00366AD8)
     /* 266B5C 003669DC 3600023C */  lui        $v0, %hi(func_00366B48)
     /* 266B60 003669E0 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 266B64 003669E4 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 266B64 003669E4 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 266B68 003669E8 206A8424 */  addiu      $a0, $a0, %lo(func_00366A20)
     /* 266B6C 003669EC 786AA524 */  addiu      $a1, $a1, %lo(func_00366A78)
     /* 266B70 003669F0 D86AC624 */  addiu      $a2, $a2, %lo(func_00366AD8)

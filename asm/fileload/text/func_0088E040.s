@@ -28,7 +28,7 @@ glabel func_0088E040
     /* 6FC 0088E07C 2D380000 */   daddu     $a3, $zero, $zero
     /* 700 0088E080 05004010 */  beqz       $v0, .L0088E098
     /* 704 0088E084 2D200002 */   daddu     $a0, $s0, $zero
-    /* 708 0088E088 1C6E0E0C */  jal        func_0039B870
+    /* 708 0088E088 1C6E0E0C */  jal        RwTexDictionaryGtaStreamRead__FP8RwStream
     /* 70C 0088E08C 00000000 */   nop
     /* 710 0088E090 2D884000 */  daddu      $s1, $v0, $zero
     /* 714 0088E094 00000000 */  nop

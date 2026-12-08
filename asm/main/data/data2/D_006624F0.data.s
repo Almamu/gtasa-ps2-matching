@@ -18,5 +18,5 @@ dlabel __vt__24CTaskComplexInAirAndLand
     /* 562690 00662510 C0F71900 */ .word func_0019F7C0
     /* 562694 00662514 20CC3F00 */ .word func_003FCC20
     /* 562698 00662518 003F4C00 */ .word func_004C3F00
-    /* 56269C 0066251C B03E4C00 */ .word func_004C3EB0
+    /* 56269C 0066251C B03E4C00 */ .word CreateFirstSubTask__24CTaskComplexInAirAndLandFP4CPed
 enddlabel __vt__24CTaskComplexInAirAndLand

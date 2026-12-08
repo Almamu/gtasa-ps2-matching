@@ -19,7 +19,7 @@ glabel func_004BB1F0
     /* 3BB388 004BB208 01001264 */  daddiu     $s2, $zero, 0x1
     /* 3BB38C 004BB20C 1000B07F */  sq         $s0, 0x10($sp)
     /* 3BB390 004BB210 2D884002 */  daddu      $s1, $s2, $zero
-    /* 3BB394 004BB214 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 3BB394 004BB214 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 3BB398 004BB218 09004014 */  bnez       $v0, .L004BB240
     /* 3BB39C 004BB21C 2D804002 */   daddu     $s0, $s2, $zero
     /* 3BB3A0 004BB220 D823090C */  jal        GetPad__4CPadFi

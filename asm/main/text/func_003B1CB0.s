@@ -245,11 +245,11 @@ glabel func_003B1CB0
     /* 2B21A4 003B2024 02030146 */   mul.s     $f12, $f0, $f1
     /* 2B21A8 003B2028 9001A427 */  addiu      $a0, $sp, 0x190
     /* 2B21AC 003B202C 7002A527 */  addiu      $a1, $sp, 0x270
-    /* 2B21B0 003B2030 3C3F040C */  jal        func_0010FCF0
+    /* 2B21B0 003B2030 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 2B21B4 003B2034 B002A627 */   addiu     $a2, $sp, 0x2B0
     /* 2B21B8 003B2038 5001A427 */  addiu      $a0, $sp, 0x150
     /* 2B21BC 003B203C 9001A527 */  addiu      $a1, $sp, 0x190
-    /* 2B21C0 003B2040 3C3F040C */  jal        func_0010FCF0
+    /* 2B21C0 003B2040 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 2B21C4 003B2044 3002A627 */   addiu     $a2, $sp, 0x230
     /* 2B21C8 003B2048 F001A427 */  addiu      $a0, $sp, 0x1F0
     /* 2B21CC 003B204C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix

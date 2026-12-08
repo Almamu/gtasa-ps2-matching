@@ -97,7 +97,7 @@ glabel func_003E8EF0
     /* 2E91A0 003E9020 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 2E91A4 003E9024 2D280002 */  daddu      $a1, $s0, $zero
     /* 2E91A8 003E9028 2D304000 */  daddu      $a2, $v0, $zero
-    /* 2E91AC 003E902C 6CB4080C */  jal        func_0022D1B0
+    /* 2E91AC 003E902C 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 2E91B0 003E9030 16000424 */   addiu     $a0, $zero, 0x16
     /* 2E91B4 003E9034 01000224 */  addiu      $v0, $zero, 0x1
   .L003E9038:

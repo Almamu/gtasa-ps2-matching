@@ -159,7 +159,7 @@ glabel func_001AFA80
     /* AFE2C 001AFCAC B404028E */  lw         $v0, 0x4B4($s0)
     /* AFE30 001AFCB0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* AFE34 001AFCB4 68004424 */   addiu     $a0, $v0, 0x68
-    /* AFE38 001AFCB8 880A120C */  jal        func_00482A20
+    /* AFE38 001AFCB8 880A120C */  jal        ProcessEventHandler__16CPedIntelligenceFv
     /* AFE3C 001AFCBC B404048E */   lw        $a0, 0x4B4($s0)
     /* AFE40 001AFCC0 2009120C */  jal        func_00482480
     /* AFE44 001AFCC4 B404048E */   lw        $a0, 0x4B4($s0)

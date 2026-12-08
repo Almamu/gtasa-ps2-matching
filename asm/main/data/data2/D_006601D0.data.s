@@ -10,7 +10,7 @@ dlabel __vt__36CTaskComplexEnterCarAsPassengerTimed
     /* 560350 006601D0 00000000 */ .word 0x00000000
     /* 560354 006601D4 00000000 */ .word 0x00000000
     /* 560358 006601D8 90A84200 */ .word func_0042A890
-    /* 56035C 006601DC 603C4300 */ .word func_00433C60
+    /* 56035C 006601DC 603C4300 */ .word Clone__36CTaskComplexEnterCarAsPassengerTimedCFv
     /* 560360 006601E0 70B02B00 */ .word func_002BB070
     /* 560364 006601E4 80B02B00 */ .word func_002BB080
     /* 560368 006601E8 B03C4300 */ .word func_00433CB0

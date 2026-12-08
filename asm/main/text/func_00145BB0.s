@@ -453,7 +453,7 @@ glabel func_00145BB0
     /* 463AC 0014622C 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 463B0 00146230 00708344 */  mtc1       $v1, $f14
     /* 463B4 00146234 00788244 */  mtc1       $v0, $f15
-    /* 463B8 00146238 7C560F0C */  jal        func_003D59F0
+    /* 463B8 00146238 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 463BC 0014623C 2D400000 */   daddu     $t0, $zero, $zero
   .L00146240:
     /* 463C0 00146240 36006292 */  lbu        $v0, 0x36($s3)
@@ -644,7 +644,7 @@ glabel func_00145BB0
     /* 46674 001464F4 5000A427 */  addiu      $a0, $sp, 0x50
     /* 46678 001464F8 D4A60F0C */  jal        func_003E9B50
     /* 4667C 001464FC 2D286002 */   daddu     $a1, $s3, $zero
-    /* 46680 00146500 6CB80F0C */  jal        func_003EE1B0
+    /* 46680 00146500 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 46684 00146504 00000000 */   nop
     /* 46688 00146508 2D204000 */  daddu      $a0, $v0, $zero
     /* 4668C 0014650C 5000A527 */  addiu      $a1, $sp, 0x50

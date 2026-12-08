@@ -21,7 +21,7 @@ glabel func_0015F930
     /* 5FAD0 0015F950 1BD82390 */  lbu        $v1, %lo(D_0088D81B)($at)
     /* 5FAD4 0015F954 04006014 */  bnez       $v1, .L0015F968
     /* 5FAD8 0015F958 2D888000 */   daddu     $s1, $a0, $zero
-    /* 5FADC 0015F95C D49F050C */  jal        func_00167F50
+    /* 5FADC 0015F95C D49F050C */  jal        Render__8CVehicleFv
     /* 5FAE0 0015F960 00000000 */   nop
     /* 5FAE4 0015F964 00000000 */  nop
   .L0015F968:

@@ -516,7 +516,7 @@ glabel func_003DB210
     /* 2DBB18 003DB998 34000146 */  c.lt.s     $f0, $f1
     /* 2DBB1C 003DB99C 14000045 */  bc1f       .L003DB9F0
     /* 2DBB20 003DB9A0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2DBB24 003DB9A4 6028090C */  jal        func_0024A180
+    /* 2DBB24 003DB9A4 6028090C */  jal        GetAccelerateJustDown__4CPadFv
     /* 2DBB28 003DB9A8 00000000 */   nop
     /* 2DBB2C 003DB9AC 06004010 */  beqz       $v0, .L003DB9C8
     /* 2DBB30 003DB9B0 00000000 */   nop

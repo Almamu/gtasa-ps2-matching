@@ -13,9 +13,9 @@ dlabel __vt__16CEventGroupEvent
     /* 55E58C 0065E40C 30D03E00 */ .word func_003ED030
     /* 55E590 0065E410 40D03E00 */ .word func_003ED040
     /* 55E594 0065E414 50D03E00 */ .word func_003ED050
-    /* 55E598 0065E418 60D03E00 */ .word func_003ED060
+    /* 55E598 0065E418 60D03E00 */ .word Clone__16CEventGroupEventCFv
     /* 55E59C 0065E41C A0553E00 */ .word func_003E55A0
-    /* 55E5A0 0065E420 B0553E00 */ .word func_003E55B0
+    /* 55E5A0 0065E420 B0553E00 */ .word AffectsPedGroup__16CEventGroupEventCFP9CPedGroup
     /* 55E5A4 0065E424 B0F31300 */ .word func_0013F3B0
     /* 55E5A8 0065E428 C0F31300 */ .word nullsub_479__Fv
     /* 55E5AC 0065E42C B0821A00 */ .word func_001A82B0

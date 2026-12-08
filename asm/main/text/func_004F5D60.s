@@ -185,7 +185,7 @@ glabel func_004F5D60
     /* 3F6160 004F5FE0 2D184002 */  daddu      $v1, $s2, $zero
     /* 3F6164 004F5FE4 7EFF6014 */  bnez       $v1, .L004F5DE0
     /* 3F6168 004F5FE8 FFFF5226 */   addiu     $s2, $s2, -0x1
-    /* 3F616C 004F5FEC 3408918F */  lw         $s1, %gp_rel(D_0066BA24)($gp)
+    /* 3F616C 004F5FEC 3408918F */  lw         $s1, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 3F6170 004F5FF0 6D000010 */  b          .L004F61A8
     /* 3F6174 004F5FF4 0800328E */   lw        $s2, 0x8($s1)
   .L004F5FF8:

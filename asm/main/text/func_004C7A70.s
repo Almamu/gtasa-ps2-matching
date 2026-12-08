@@ -779,7 +779,7 @@ glabel func_004C7A70
     /* 3C8738 004C85B8 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 3C873C 004C85BC 280040E6 */  swc1       $f0, 0x28($s2)
   .L004C85C0:
-    /* 3C8740 004C85C0 6CB80F0C */  jal        func_003EE1B0
+    /* 3C8740 004C85C0 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 3C8744 004C85C4 00000000 */   nop
     /* 3C8748 004C85C8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C874C 004C85CC 5000A527 */  addiu      $a1, $sp, 0x50
@@ -884,7 +884,7 @@ glabel func_004C7A70
     /* 3C88B0 004C8730 00000000 */   nop
     /* 3C88B4 004C8734 05004012 */  beqz       $s2, .L004C874C
     /* 3C88B8 004C8738 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C88BC 004C873C DC29090C */  jal        func_0024A770
+    /* 3C88BC 004C873C DC29090C */  jal        GetJump__4CPadFv
     /* 3C88C0 004C8740 00000000 */   nop
     /* 3C88C4 004C8744 3A004010 */  beqz       $v0, .L004C8830
     /* 3C88C8 004C8748 00000000 */   nop
@@ -909,7 +909,7 @@ glabel func_004C7A70
     /* 3C890C 004C878C 00000000 */   nop
     /* 3C8910 004C8790 10004012 */  beqz       $s2, .L004C87D4
     /* 3C8914 004C8794 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3C8918 004C8798 DC29090C */  jal        func_0024A770
+    /* 3C8918 004C8798 DC29090C */  jal        GetJump__4CPadFv
     /* 3C891C 004C879C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C8920 004C87A0 0B004010 */  beqz       $v0, .L004C87D0
     /* 3C8924 004C87A4 00000000 */   nop
@@ -939,7 +939,7 @@ glabel func_004C7A70
     /* 3C8974 004C87F4 00000000 */   nop
     /* 3C8978 004C87F8 05004012 */  beqz       $s2, .L004C8810
     /* 3C897C 004C87FC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C8980 004C8800 EC29090C */  jal        func_0024A7B0
+    /* 3C8980 004C8800 EC29090C */  jal        JumpJustDown__4CPadFv
     /* 3C8984 004C8804 00000000 */   nop
     /* 3C8988 004C8808 04004014 */  bnez       $v0, .L004C881C
     /* 3C898C 004C880C 00000000 */   nop

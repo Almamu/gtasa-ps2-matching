@@ -61,8 +61,8 @@ glabel RpClumpStreamRead
     /* 278954 003787D4 00000000 */  nop
   .L003787D8:
     /* 278958 003787D8 A011858F */  lw         $a1, %gp_rel(D_0066C390)($gp)
-    /* 27895C 003787DC 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 278960 003787E0 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 27895C 003787DC 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 278960 003787E0 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 278964 003787E4 2128A300 */  addu       $a1, $a1, $v1
     /* 278968 003787E8 4401628C */  lw         $v0, 0x144($v1)
     /* 27896C 003787EC 0400A48C */  lw         $a0, 0x4($a1)
@@ -182,9 +182,9 @@ glabel RpClumpStreamRead
   .L003789A0:
     /* 278B20 003789A0 40004018 */  blez       $v0, .L00378AA4
     /* 278B24 003789A4 2D880000 */   daddu     $s1, $zero, $zero
-    /* 278B28 003789A8 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 278B28 003789A8 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 278B2C 003789AC 02001424 */  addiu      $s4, $zero, 0x2
-    /* 278B30 003789B0 B0505724 */  addiu      $s7, $v0, %lo(D_008250B0)
+    /* 278B30 003789B0 B0505724 */  addiu      $s7, $v0, %lo(ourGlobals)
     /* 278B34 003789B4 08007026 */  addiu      $s0, $s3, 0x8
   .L003789B8:
     /* 278B38 003789B8 2D204002 */  daddu      $a0, $s2, $zero
@@ -255,9 +255,9 @@ glabel RpClumpStreamRead
     /* 278C24 00378AA4 1400A28F */  lw         $v0, 0x14($sp)
     /* 278C28 00378AA8 57004018 */  blez       $v0, .L00378C08
     /* 278C2C 00378AAC 2D880000 */   daddu     $s1, $zero, $zero
-    /* 278C30 00378AB0 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 278C30 00378AB0 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 278C34 00378AB4 01001724 */  addiu      $s7, $zero, 0x1
-    /* 278C38 00378AB8 B0505E24 */  addiu      $fp, $v0, %lo(D_008250B0)
+    /* 278C38 00378AB8 B0505E24 */  addiu      $fp, $v0, %lo(ourGlobals)
     /* 278C3C 00378ABC 02001624 */  addiu      $s6, $zero, 0x2
     /* 278C40 00378AC0 10007426 */  addiu      $s4, $s3, 0x10
     /* 278C44 00378AC4 00000000 */  nop
@@ -353,9 +353,9 @@ glabel RpClumpStreamRead
     /* 278D88 00378C08 1800A28F */  lw         $v0, 0x18($sp)
     /* 278D8C 00378C0C 56004018 */  blez       $v0, .L00378D68
     /* 278D90 00378C10 2D880000 */   daddu     $s1, $zero, $zero
-    /* 278D94 00378C14 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 278D94 00378C14 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 278D98 00378C18 01001724 */  addiu      $s7, $zero, 0x1
-    /* 278D9C 00378C1C B0505E24 */  addiu      $fp, $v0, %lo(D_008250B0)
+    /* 278D9C 00378C1C B0505E24 */  addiu      $fp, $v0, %lo(ourGlobals)
     /* 278DA0 00378C20 02001624 */  addiu      $s6, $zero, 0x2
     /* 278DA4 00378C24 18007426 */  addiu      $s4, $s3, 0x18
   .L00378C28:
@@ -466,8 +466,8 @@ glabel RpClumpStreamRead
   .L00378DA4:
     /* 278F24 00378DA4 3000A48F */  lw         $a0, 0x30($sp)
     /* 278F28 00378DA8 06008010 */  beqz       $a0, .L00378DC4
-    /* 278F2C 00378DAC 8200023C */   lui       $v0, %hi(D_008250B0)
-    /* 278F30 00378DB0 B0504324 */  addiu      $v1, $v0, %lo(D_008250B0)
+    /* 278F2C 00378DAC 8200023C */   lui       $v0, %hi(ourGlobals)
+    /* 278F30 00378DB0 B0504324 */  addiu      $v1, $v0, %lo(ourGlobals)
     /* 278F34 00378DB4 3801628C */  lw         $v0, 0x138($v1)
     /* 278F38 00378DB8 09F84000 */  jalr       $v0
     /* 278F3C 00378DBC 00000000 */   nop

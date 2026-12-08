@@ -17,7 +17,7 @@ glabel func_002DC1F0
     /* 1DC380 002DC200 2D908000 */  daddu      $s2, $a0, $zero
     /* 1DC384 002DC204 0000B07F */  sq         $s0, 0x0($sp)
     /* 1DC388 002DC208 0400838C */  lw         $v1, 0x4($a0)
-    /* 1DC38C 002DC20C 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 1DC38C 002DC20C 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DC390 002DC210 22006384 */  lh         $v1, 0x22($v1)
     /* 1DC394 002DC214 04006214 */  bne        $v1, $v0, .L002DC228
     /* 1DC398 002DC218 2D88A000 */   daddu     $s1, $a1, $zero
@@ -25,14 +25,14 @@ glabel func_002DC1F0
     /* 1DC3A0 002DC220 30001024 */   addiu     $s0, $zero, 0x30
     /* 1DC3A4 002DC224 00000000 */  nop
   .L002DC228:
-    /* 1DC3A8 002DC228 50C48297 */  lhu        $v0, %gp_rel(D_00667640)($gp)
+    /* 1DC3A8 002DC228 50C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DC3AC 002DC22C 04006214 */  bne        $v1, $v0, .L002DC240
     /* 1DC3B0 002DC230 00000000 */   nop
     /* 1DC3B4 002DC234 24000010 */  b          .L002DC2C8
     /* 1DC3B8 002DC238 2F001024 */   addiu     $s0, $zero, 0x2F
     /* 1DC3BC 002DC23C 00000000 */  nop
   .L002DC240:
-    /* 1DC3C0 002DC240 44C48297 */  lhu        $v0, %gp_rel(D_00667634)($gp)
+    /* 1DC3C0 002DC240 44C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
     /* 1DC3C4 002DC244 04006214 */  bne        $v1, $v0, .L002DC258
     /* 1DC3C8 002DC248 00000000 */   nop
     /* 1DC3CC 002DC24C 1E000010 */  b          .L002DC2C8

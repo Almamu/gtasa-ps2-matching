@@ -146,7 +146,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326F34 00426DB4 68122EC4 */  lwc1       $f14, %lo(D_00651268)($at)
     /* 326F38 00426DB8 6500013C */  lui        $at, %hi(D_00651270)
     /* 326F3C 00426DBC 7012298C */  lw         $t1, %lo(D_00651270)($at)
-    /* 326F40 00426DC0 FCCF100C */  jal        func_00433FF0
+    /* 326F40 00426DC0 FCCF100C */  jal        __ct__36CTaskComplexGoToCarDoorAndStandStillFP8CVehicleibifffi
     /* 326F44 00426DC4 2B380200 */   sltu      $a3, $zero, $v0
     /* 326F48 00426DC8 2D804000 */  daddu      $s0, $v0, $zero
   .L00426DCC:
@@ -632,14 +632,14 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327608 00427488 8000A427 */  addiu      $a0, $sp, 0x80
     /* 32760C 0042748C F4A80F0C */  jal        __ct__23CEventCopCarBeingStolenFP4CPedP8CVehicle
     /* 327610 00427490 2D282002 */   daddu     $a1, $s1, $zero
-    /* 327614 00427494 6CB80F0C */  jal        func_003EE1B0
+    /* 327614 00427494 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 327618 00427498 00000000 */   nop
     /* 32761C 0042749C 2D204000 */  daddu      $a0, $v0, $zero
     /* 327620 004274A0 8000A527 */  addiu      $a1, $sp, 0x80
     /* 327624 004274A4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 327628 004274A8 2D300000 */   daddu     $a2, $zero, $zero
     /* 32762C 004274AC 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 327630 004274B0 14A90F0C */  jal        func_003EA450
+    /* 327630 004274B0 14A90F0C */  jal        __dt__23CEventCopCarBeingStolenFv
     /* 327634 004274B4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L004274B8:
     /* 327638 004274B8 2E002012 */  beqz       $s1, .L00427574

@@ -10,7 +10,7 @@ dlabel __vt__21CTaskSimpleStandStill
     /* 55FE40 0065FCC0 00000000 */ .word 0x00000000
     /* 55FE44 0065FCC4 00000000 */ .word 0x00000000
     /* 55FE48 0065FCC8 508C4100 */ .word __dt__21CTaskSimpleStandStillFv
-    /* 55FE4C 0065FCCC 905D4200 */ .word func_00425D90
+    /* 55FE4C 0065FCCC 905D4200 */ .word Clone__21CTaskSimpleStandStillCFv
     /* 55FE50 0065FCD0 90FA1F00 */ .word func_001FFA90
     /* 55FE54 0065FCD4 A0FA1F00 */ .word func_001FFAA0
     /* 55FE58 0065FCD8 E05D4200 */ .word func_00425DE0

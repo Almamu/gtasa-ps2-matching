@@ -10,8 +10,8 @@
 nonmatching func_00396B90, 0x14
 
 glabel func_00396B90
-    /* 296D10 00396B90 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 296D14 00396B94 B050628C */  lw         $v0, %lo(D_008250B0)($v1)
+    /* 296D10 00396B90 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 296D14 00396B94 B050628C */  lw         $v0, %lo(ourGlobals)($v1)
     /* 296D18 00396B98 20004224 */  addiu      $v0, $v0, 0x20
     /* 296D1C 00396B9C 0800E003 */  jr         $ra
     /* 296D20 00396BA0 000082AC */   sw        $v0, 0x0($a0)

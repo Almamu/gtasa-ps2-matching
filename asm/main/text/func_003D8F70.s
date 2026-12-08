@@ -33,7 +33,7 @@ glabel func_003D8F70
     /* 2D9140 003D8FC0 32000146 */  c.eq.s     $f0, $f1
     /* 2D9144 003D8FC4 06000045 */  bc1f       .L003D8FE0
     /* 2D9148 003D8FC8 2D984000 */   daddu     $s3, $v0, $zero
-    /* 2D914C 003D8FCC 3008050C */  jal        func_001420C0
+    /* 2D914C 003D8FCC 3008050C */  jal        SetupSuspensionLines__11CAutomobileFv
     /* 2D9150 003D8FD0 2D208002 */   daddu     $a0, $s4, $zero
     /* 2D9154 003D8FD4 58010010 */  b          .L003D9538
     /* 2D9158 003D8FD8 00000000 */   nop
@@ -217,7 +217,7 @@ glabel func_003D8F70
   .L003D9280:
     /* 2D9400 003D9280 7000A427 */  addiu      $a0, $sp, 0x70
     /* 2D9404 003D9284 10002526 */  addiu      $a1, $s1, 0x10
-    /* 2D9408 003D9288 B6D40C0C */  jal        func_003352D8
+    /* 2D9408 003D9288 B6D40C0C */  jal        RwMatrixTransform
     /* 2D940C 003D928C 02000624 */   addiu     $a2, $zero, 0x2
     /* 2D9410 003D9290 0400318E */  lw         $s1, 0x4($s1)
     /* 2D9414 003D9294 02003016 */  bne        $s1, $s0, .L003D92A0
@@ -353,7 +353,7 @@ glabel func_003D8F70
     /* 2D9610 003D9490 F40880E6 */  swc1       $f0, 0x8F4($s4)
     /* 2D9614 003D9494 F40880C6 */  lwc1       $f0, 0x8F4($s4)
     /* 2D9618 003D9498 F80880E6 */  swc1       $f0, 0x8F8($s4)
-    /* 2D961C 003D949C D0CC80C7 */  lwc1       $f0, %gp_rel(D_00667EC0)($gp)
+    /* 2D961C 003D949C D0CC80C7 */  lwc1       $f0, %gp_rel(m_fTrailerSuspensionForce__8CTrailer)($gp)
     /* 2D9620 003D94A0 1000458E */  lw         $a1, 0x10($s2)
     /* 2D9624 003D94A4 F40885C6 */  lwc1       $f5, 0x8F4($s4)
     /* 2D9628 003D94A8 1000448E */  lw         $a0, 0x10($s2)

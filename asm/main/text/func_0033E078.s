@@ -13,12 +13,12 @@ glabel func_0033E078
     /* 23E1F8 0033E078 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 23E1FC 0033E07C 2000B07F */  sq         $s0, 0x20($sp)
     /* 23E200 0033E080 1000B17F */  sq         $s1, 0x10($sp)
-    /* 23E204 0033E084 8200103C */  lui        $s0, %hi(D_008250B0)
+    /* 23E204 0033E084 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 23E208 0033E088 2D888000 */  daddu      $s1, $a0, $zero
     /* 23E20C 0033E08C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23E210 0033E090 B05011AE */  sw         $s1, %lo(D_008250B0)($s0)
+    /* 23E210 0033E090 B05011AE */  sw         $s1, %lo(ourGlobals)($s0)
     /* 23E214 0033E094 60100D0C */  jal        func_00344180
-    /* 23E218 0033E098 B0501026 */   addiu     $s0, $s0, %lo(D_008250B0)
+    /* 23E218 0033E098 B0501026 */   addiu     $s0, $s0, %lo(ourGlobals)
     /* 23E21C 0033E09C 4C00028E */  lw         $v0, 0x4C($s0)
     /* 23E220 0033E0A0 2D200000 */  daddu      $a0, $zero, $zero
     /* 23E224 0033E0A4 2D282002 */  daddu      $a1, $s1, $zero

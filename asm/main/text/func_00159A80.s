@@ -79,11 +79,11 @@ glabel func_00159A80
     /* 59CFC 00159B7C 00000000 */   nop
     /* 59D00 00159B80 75004010 */  beqz       $v0, .L00159D58
     /* 59D04 00159B84 2D202002 */   daddu     $a0, $s1, $zero
-    /* 59D08 00159B88 0825090C */  jal        func_00249420
+    /* 59D08 00159B88 0825090C */  jal        GetLookLeft__4CPadFv
     /* 59D0C 00159B8C 00000000 */   nop
     /* 59D10 00159B90 71004014 */  bnez       $v0, .L00159D58
     /* 59D14 00159B94 2D202002 */   daddu     $a0, $s1, $zero
-    /* 59D18 00159B98 3025090C */  jal        func_002494C0
+    /* 59D18 00159B98 3025090C */  jal        GetLookRight__4CPadFv
     /* 59D1C 00159B9C 00000000 */   nop
     /* 59D20 00159BA0 6D004014 */  bnez       $v0, .L00159D58
     /* 59D24 00159BA4 2D202002 */   daddu     $a0, $s1, $zero

@@ -133,7 +133,7 @@ glabel func_00565F00
     /* 466238 005660B8 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 46623C 005660BC 4800A427 */  addiu      $a0, $sp, 0x48
     /* 466240 005660C0 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 466244 005660C4 A006160C */  jal        func_00581A80
+    /* 466244 005660C4 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 466248 005660C8 08000624 */   addiu     $a2, $zero, 0x8
     /* 46624C 005660CC 7CA20A0C */  jal        func_002A89F0
     /* 466250 005660D0 4800A427 */   addiu     $a0, $sp, 0x48
@@ -144,7 +144,7 @@ glabel func_00565F00
     /* 466260 005660E0 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 466264 005660E4 4400A427 */  addiu      $a0, $sp, 0x44
     /* 466268 005660E8 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 46626C 005660EC A006160C */  jal        func_00581A80
+    /* 46626C 005660EC A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 466270 005660F0 06000624 */   addiu     $a2, $zero, 0x6
     /* 466274 005660F4 7CA20A0C */  jal        func_002A89F0
     /* 466278 005660F8 4400A427 */   addiu     $a0, $sp, 0x44

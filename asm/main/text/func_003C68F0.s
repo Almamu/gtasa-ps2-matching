@@ -51,11 +51,11 @@ glabel func_003C68F0
     /* 2C6B00 003C6980 0F004106 */  bgez       $s2, .L003C69C0
     /* 2C6B04 003C6984 00000000 */   nop
   .L003C6988:
-    /* 2C6B08 003C6988 7000043C */  lui        $a0, %hi(D_006FFA40)
-    /* 2C6B0C 003C698C 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 2C6B08 003C6988 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
+    /* 2C6B0C 003C698C 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 2C6B10 003C6990 80CB8527 */  addiu      $a1, $gp, %gp_rel(D_00667D70)
     /* 2C6B14 003C6994 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2C6B18 003C6998 58FA080C */  jal        func_0023E960
+    /* 2C6B18 003C6998 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 2C6B1C 003C699C 2D380000 */   daddu     $a3, $zero, $zero
     /* 2C6B20 003C69A0 7000043C */  lui        $a0, %hi(gString)
     /* 2C6B24 003C69A4 01000524 */  addiu      $a1, $zero, 0x1
@@ -92,11 +92,11 @@ glabel func_003C68F0
     /* 2C6B98 003C6A18 00000000 */   nop
     /* 2C6B9C 003C6A1C 00000000 */  nop
   .L003C6A20:
-    /* 2C6BA0 003C6A20 7000043C */  lui        $a0, %hi(D_006FFA40)
-    /* 2C6BA4 003C6A24 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 2C6BA0 003C6A20 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
+    /* 2C6BA4 003C6A24 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 2C6BA8 003C6A28 88CB8527 */  addiu      $a1, $gp, %gp_rel(D_00667D78)
     /* 2C6BAC 003C6A2C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2C6BB0 003C6A30 58FA080C */  jal        func_0023E960
+    /* 2C6BB0 003C6A30 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 2C6BB4 003C6A34 2D380000 */   daddu     $a3, $zero, $zero
     /* 2C6BB8 003C6A38 2D204002 */  daddu      $a0, $s2, $zero
     /* 2C6BBC 003C6A3C 2D286002 */  daddu      $a1, $s3, $zero

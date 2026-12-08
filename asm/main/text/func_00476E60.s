@@ -128,14 +128,14 @@ glabel CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed
     /* 377190 00477010 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 377194 00477014 240042E6 */   swc1      $f2, 0x24($s2)
     /* 377198 00477018 0B004010 */  beqz       $v0, .L00477048
-    /* 37719C 0047701C 6500013C */   lui       $at, %hi(D_00651308)
+    /* 37719C 0047701C 6500013C */   lui       $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 3771A0 00477020 1C004626 */  addiu      $a2, $s2, 0x1C
-    /* 3771A4 00477024 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 3771A4 00477024 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 3771A8 00477028 2D204000 */  daddu      $a0, $v0, $zero
     /* 3771AC 0047702C 06000524 */  addiu      $a1, $zero, 0x6
     /* 3771B0 00477030 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3771B4 00477034 6500013C */  lui        $at, %hi(D_00651310)
-    /* 3771B8 00477038 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 3771B4 00477034 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 3771B8 00477038 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 3771BC 0047703C EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 3771C0 00477040 2D400000 */   daddu     $t0, $zero, $zero
     /* 3771C4 00477044 00000000 */  nop
@@ -182,7 +182,7 @@ glabel CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed
     /* 377250 004770D0 00608344 */  mtc1       $v1, $f12
     /* 377254 004770D4 2D204000 */  daddu      $a0, $v0, $zero
     /* 377258 004770D8 04000624 */  addiu      $a2, $zero, 0x4
-    /* 37725C 004770DC 4CF40F0C */  jal        func_003FD130
+    /* 37725C 004770DC 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 377260 004770E0 2D380000 */   daddu     $a3, $zero, $zero
     /* 377264 004770E4 00000000 */  nop
   .L004770E8:

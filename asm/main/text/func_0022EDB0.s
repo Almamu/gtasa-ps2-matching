@@ -136,7 +136,7 @@ glabel DeleteRwObject__7CEntityFv
     /* 12F0F0 0022EF70 00000000 */   nop
     /* 12F0F4 0022EF74 00000000 */  nop
   .L0022EF78:
-    /* 12F0F8 0022EF78 60B9080C */  jal        func_0022E580
+    /* 12F0F8 0022EF78 60B9080C */  jal        DestroyEffects__7CEntityFv
     /* 12F0FC 0022EF7C 2D200002 */   daddu     $a0, $s0, $zero
     /* 12F100 0022EF80 58860B0C */  jal        RemoveEscalatorsForEntity__7CEntityFv
     /* 12F104 0022EF84 2D200002 */   daddu     $a0, $s0, $zero

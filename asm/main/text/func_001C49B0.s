@@ -129,7 +129,7 @@ glabel func_001C49B0
     /* C4CE0 001C4B60 2DA04000 */  daddu      $s4, $v0, $zero
     /* C4CE4 001C4B64 14008012 */  beqz       $s4, .L001C4BB8
     /* C4CE8 001C4B68 00000000 */   nop
-    /* C4CEC 001C4B6C A477060C */  jal        func_0019DE90
+    /* C4CEC 001C4B6C A477060C */  jal        UpdateStatEnteringVehicle__4CPedFv
     /* C4CF0 001C4B70 2D208002 */   daddu     $a0, $s4, $zero
     /* C4CF4 001C4B74 0E00432A */  slti       $v1, $s2, 0xE
     /* C4CF8 001C4B78 0F006014 */  bnez       $v1, .L001C4BB8

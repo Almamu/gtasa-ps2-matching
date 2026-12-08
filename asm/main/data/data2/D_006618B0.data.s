@@ -16,7 +16,7 @@ dlabel __vt__23CTaskSimplePickUpEntity
     /* 561A48 006618C8 F0614700 */ .word func_004761F0
     /* 561A4C 006618CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561A50 006618D0 602C4700 */ .word MakeAbortable__21CTaskSimpleHoldEntityFP4CPediPC6CEvent
-    /* 561A54 006618D4 002D4700 */ .word func_00472D00
+    /* 561A54 006618D4 002D4700 */ .word ProcessPed__21CTaskSimpleHoldEntityFP4CPed
     /* 561A58 006618D8 10334700 */ .word func_00473310
     /* 561A5C 006618DC 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimplePickUpEntity

@@ -457,7 +457,7 @@ glabel Update__10CExplosionFv
     /* 3016C 0012FFEC 2D204000 */  daddu      $a0, $v0, $zero
     /* 30170 0012FFF0 03008010 */  beqz       $a0, .L00130000
     /* 30174 0012FFF4 00000000 */   nop
-    /* 30178 0012FFF8 EC550F0C */  jal        func_003D57B0
+    /* 30178 0012FFF8 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 3017C 0012FFFC 00000000 */   nop
   .L00130000:
     /* 30180 00130000 01005226 */  addiu      $s2, $s2, 0x1

@@ -170,7 +170,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4AD28 0014ABA8 FE170200 */  dsrl32     $v0, $v0, 31
     /* 4AD2C 0014ABAC 04004010 */  beqz       $v0, .L0014ABC0
     /* 4AD30 0014ABB0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4AD34 0014ABB4 D461050C */  jal        func_00158750
+    /* 4AD34 0014ABB4 D461050C */  jal        ProcessAutoBusDoors__11CAutomobileFv
     /* 4AD38 0014ABB8 00000000 */   nop
     /* 4AD3C 0014ABBC 00000000 */  nop
   .L0014ABC0:
@@ -911,7 +911,7 @@ glabel ProcessControl__11CAutomobileFv
   .L0014B660:
     /* 4B7E0 0014B660 13002012 */  beqz       $s1, .L0014B6B0
     /* 4B7E4 0014B664 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4B7E8 0014B668 0439090C */  jal        func_0024E410
+    /* 4B7E8 0014B668 0439090C */  jal        SkipPhysics__9CPhysicalFv
     /* 4B7EC 0014B66C 00000000 */   nop
     /* 4B7F0 0014B670 33048792 */  lbu        $a3, 0x433($s4)
     /* 4B7F4 0014B674 FEFF0524 */  addiu      $a1, $zero, -0x2
@@ -1901,7 +1901,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C644 0014C4C4 46AB0046 */  mov.s      $f13, $f21
     /* 4C648 0014C4C8 01000924 */  addiu      $t1, $zero, 0x1
     /* 4C64C 0014C4CC 86BB0046 */  mov.s      $f14, $f23
-    /* 4C650 0014C4D0 3073050C */  jal        func_0015CCC0
+    /* 4C650 0014C4D0 3073050C */  jal        ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 4C654 0014C4D4 C6B30046 */   mov.s     $f15, $f22
   .L0014C4D8:
     /* 4C658 0014C4D8 9403838E */  lw         $v1, 0x394($s4)
@@ -1933,7 +1933,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C6B4 0014C534 46AB0046 */  mov.s      $f13, $f21
     /* 4C6B8 0014C538 2D480000 */  daddu      $t1, $zero, $zero
     /* 4C6BC 0014C53C 86BB0046 */  mov.s      $f14, $f23
-    /* 4C6C0 0014C540 3073050C */  jal        func_0015CCC0
+    /* 4C6C0 0014C540 3073050C */  jal        ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 4C6C4 0014C544 C6B30046 */   mov.s     $f15, $f22
     /* 4C6C8 0014C548 15000012 */  beqz       $s0, .L0014C5A0
     /* 4C6CC 0014C54C 00000000 */   nop
@@ -1957,7 +1957,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C70C 0014C58C C6B30046 */  mov.s      $f15, $f22
     /* 4C710 0014C590 1001A727 */  addiu      $a3, $sp, 0x110
     /* 4C714 0014C594 E000A827 */  addiu      $t0, $sp, 0xE0
-    /* 4C718 0014C598 3073050C */  jal        func_0015CCC0
+    /* 4C718 0014C598 3073050C */  jal        ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 4C71C 0014C59C 01000924 */   addiu     $t1, $zero, 0x1
   .L0014C5A0:
     /* 4C720 0014C5A0 36008292 */  lbu        $v0, 0x36($s4)
@@ -2615,7 +2615,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D090 0014CF10 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4D094 0014CF14 6804848E */   lw        $a0, 0x468($s4)
     /* 4D098 0014CF18 2D904000 */  daddu      $s2, $v0, $zero
-    /* 4D09C 0014CF1C 4C24090C */  jal        func_00249130
+    /* 4D09C 0014CF1C 4C24090C */  jal        GetCarGunLeftRight__4CPadFv
     /* 4D0A0 0014CF20 2D204002 */   daddu     $a0, $s2, $zero
     /* 4D0A4 0014CF24 00088244 */  mtc1       $v0, $f1
     /* 4D0A8 0014CF28 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -2626,7 +2626,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D0BC 0014CF3C 36080046 */  c.le.s     $f1, $f0
     /* 4D0C0 0014CF40 0D000145 */  bc1t       .L0014CF78
     /* 4D0C4 0014CF44 2D204002 */   daddu     $a0, $s2, $zero
-    /* 4D0C8 0014CF48 2824090C */  jal        func_002490A0
+    /* 4D0C8 0014CF48 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 4D0CC 0014CF4C 00000000 */   nop
     /* 4D0D0 0014CF50 00088244 */  mtc1       $v0, $f1
     /* 4D0D4 0014CF54 4842033C */  lui        $v1, (0x42480000 >> 16)
@@ -2766,12 +2766,12 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D2DC 0014D15C 00000000 */   nop
     /* 4D2E0 0014D160 CC04848E */  lw         $a0, 0x4CC($s4)
     /* 4D2E4 0014D164 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4D2E8 0014D168 F0E2050C */  jal        func_00178BC0
+    /* 4D2E8 0014D168 F0E2050C */  jal        UpdateTractorLink__8CVehicleFbb
     /* 4D2EC 0014D16C 2D300000 */   daddu     $a2, $zero, $zero
   .L0014D170:
     /* 4D2F0 0014D170 2D208002 */  daddu      $a0, $s4, $zero
     /* 4D2F4 0014D174 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4D2F8 0014D178 A4E1050C */  jal        func_00178690
+    /* 4D2F8 0014D178 A4E1050C */  jal        UpdateTrailerLink__8CVehicleFbb
     /* 4D2FC 0014D17C 2D300000 */   daddu     $a2, $zero, $zero
     /* 4D300 0014D180 CC04848E */  lw         $a0, 0x4CC($s4)
     /* 4D304 0014D184 2E008010 */  beqz       $a0, .L0014D240
@@ -2784,13 +2784,13 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D320 0014D1A0 00000000 */   nop
     /* 4D324 0014D1A4 04000012 */  beqz       $s0, .L0014D1B8
     /* 4D328 0014D1A8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 4D32C 0014D1AC F0E2050C */  jal        func_00178BC0
+    /* 4D32C 0014D1AC F0E2050C */  jal        UpdateTractorLink__8CVehicleFbb
     /* 4D330 0014D1B0 01000624 */   addiu     $a2, $zero, 0x1
     /* 4D334 0014D1B4 00000000 */  nop
   .L0014D1B8:
     /* 4D338 0014D1B8 2D208002 */  daddu      $a0, $s4, $zero
     /* 4D33C 0014D1BC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4D340 0014D1C0 A4E1050C */  jal        func_00178690
+    /* 4D340 0014D1C0 A4E1050C */  jal        UpdateTrailerLink__8CVehicleFbb
     /* 4D344 0014D1C4 01000624 */   addiu     $a2, $zero, 0x1
     /* 4D348 0014D1C8 1D000010 */  b          .L0014D240
     /* 4D34C 0014D1CC 00000000 */   nop
@@ -2820,7 +2820,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D3A0 0014D220 CC04838C */  lw         $v1, 0x4CC($a0)
     /* 4D3A4 0014D224 06007414 */  bne        $v1, $s4, .L0014D240
     /* 4D3A8 0014D228 00000000 */   nop
-    /* 4D3AC 0014D22C 1031090C */  jal        func_0024C440
+    /* 4D3AC 0014D22C 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 4D3B0 0014D230 2D208002 */   daddu     $a0, $s4, $zero
     /* 4D3B4 0014D234 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 4D3B8 0014D238 2D208002 */   daddu     $a0, $s4, $zero

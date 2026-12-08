@@ -153,7 +153,7 @@ glabel func_0058BCB0
     /* 48C058 0058BED8 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 48C05C 0058BEDC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 48C060 0058BEE0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 48C064 0058BEE4 285C150C */  jal        func_005570A0
+    /* 48C064 0058BEE4 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 48C068 0058BEE8 F000A427 */   addiu     $a0, $sp, 0xF0
     /* 48C06C 0058BEEC F000A227 */  addiu      $v0, $sp, 0xF0
     /* 48C070 0058BEF0 000042C4 */  lwc1       $f2, 0x0($v0)

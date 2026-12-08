@@ -822,7 +822,7 @@ glabel func_0031AA20
     /* 21B79C 0031B61C 70818FC7 */  lwc1       $f15, %gp_rel(D_00663360)($gp)
     /* 21B7A0 0031B620 00688244 */  mtc1       $v0, $f13
     /* 21B7A4 0031B624 00608044 */  mtc1       $zero, $f12
-    /* 21B7A8 0031B628 7C560F0C */  jal        func_003D59F0
+    /* 21B7A8 0031B628 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 21B7AC 0031B62C F800A0E7 */   swc1      $f0, 0xF8($sp)
   .L0031B630:
     /* 21B7B0 0031B630 01007326 */  addiu      $s3, $s3, 0x1

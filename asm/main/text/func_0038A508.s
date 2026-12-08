@@ -41,8 +41,8 @@ glabel func_0038A508
     /* 28A6F8 0038A578 1701A7B3 */  sdl        $a3, 0x117($sp)
     /* 28A6FC 0038A57C 1001A7B7 */  sdr        $a3, 0x110($sp)
     /* 28A700 0038A580 1801A4AF */  sw         $a0, 0x118($sp)
-    /* 28A704 0038A584 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 28A708 0038A588 B0507524 */  addiu      $s5, $v1, %lo(D_008250B0)
+    /* 28A704 0038A584 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 28A708 0038A588 B0507524 */  addiu      $s5, $v1, %lo(ourGlobals)
     /* 28A70C 0038A58C 2D88A003 */  daddu      $s1, $sp, $zero
     /* 28A710 0038A590 0C0043C4 */  lwc1       $f3, 0xC($v0)
     /* 28A714 0038A594 0001A0C7 */  lwc1       $f0, 0x100($sp)

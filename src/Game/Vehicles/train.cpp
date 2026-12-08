@@ -176,7 +176,7 @@ CTrain::CTrain(int nModelIndex, UInt8 CreatedBy)
     m_fBuoyancyConstant = pHandling->fBuoyancyConstant;
 
     if (pHandling->fDragCoeff > 0.01f)
-        m_fAirResistance = pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f;
+        m_fAirResistance = 0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS;
     else
         m_fAirResistance = pHandling->fDragCoeff;
 

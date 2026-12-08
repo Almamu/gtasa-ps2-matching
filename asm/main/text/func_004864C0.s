@@ -220,27 +220,27 @@ glabel func_004864C0
     /* 386950 004867D0 00008244 */  mtc1       $v0, $f0
     /* 386954 004867D4 00000000 */  nop
     /* 386958 004867D8 02000146 */  mul.s      $f0, $f0, $f1
-    /* 38695C 004867DC C0560F0C */  jal        func_003D5B00
+    /* 38695C 004867DC C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 386960 004867E0 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 386964 004867E4 8400013C */  lui        $at, %hi(D_0084076C)
     /* 386968 004867E8 01000524 */  addiu      $a1, $zero, 0x1
     /* 38696C 004867EC 6C07248C */  lw         $a0, %lo(D_0084076C)($at)
-    /* 386970 004867F0 C0560F0C */  jal        func_003D5B00
+    /* 386970 004867F0 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 386974 004867F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 386978 004867F8 8400013C */  lui        $at, %hi(D_0084076C)
     /* 38697C 004867FC 02000524 */  addiu      $a1, $zero, 0x2
     /* 386980 00486800 6C07248C */  lw         $a0, %lo(D_0084076C)($at)
-    /* 386984 00486804 C0560F0C */  jal        func_003D5B00
+    /* 386984 00486804 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 386988 00486808 2D300000 */   daddu     $a2, $zero, $zero
     /* 38698C 0048680C 8400013C */  lui        $at, %hi(D_0084076C)
     /* 386990 00486810 03000524 */  addiu      $a1, $zero, 0x3
     /* 386994 00486814 6C07248C */  lw         $a0, %lo(D_0084076C)($at)
-    /* 386998 00486818 C0560F0C */  jal        func_003D5B00
+    /* 386998 00486818 C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 38699C 0048681C 2D300000 */   daddu     $a2, $zero, $zero
     /* 3869A0 00486820 8400013C */  lui        $at, %hi(D_0084076C)
     /* 3869A4 00486824 2C13858F */  lw         $a1, %gp_rel(D_0066C51C)($gp)
     /* 3869A8 00486828 6C07248C */  lw         $a0, %lo(D_0084076C)($at)
-    /* 3869AC 0048682C C0560F0C */  jal        func_003D5B00
+    /* 3869AC 0048682C C0560F0C */  jal        EnablePrim__10FxSystem_cFiUc
     /* 3869B0 00486830 01000624 */   addiu     $a2, $zero, 0x1
     /* 3869B4 00486834 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 3869B8 00486838 8400013C */  lui        $at, %hi(D_0084076C)
@@ -256,7 +256,7 @@ glabel func_004864C0
     /* 3869E0 00486860 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 3869E4 00486864 00708344 */  mtc1       $v1, $f14
     /* 3869E8 00486868 00788244 */  mtc1       $v0, $f15
-    /* 3869EC 0048686C 7C560F0C */  jal        func_003D59F0
+    /* 3869EC 0048686C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 3869F0 00486870 2D400000 */   daddu     $t0, $zero, $zero
     /* 3869F4 00486874 2C13838F */  lw         $v1, %gp_rel(D_0066C51C)($gp)
     /* 3869F8 00486878 01001026 */  addiu      $s0, $s0, 0x1

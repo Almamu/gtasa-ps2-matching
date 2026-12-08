@@ -138,7 +138,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91548 001913C8 080003E6 */  swc1       $f3, 0x8($s0)
     /* 9154C 001913CC 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L001913D0:
-    /* 91550 001913D0 803C090C */  jal        func_0024F200
+    /* 91550 001913D0 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 91554 001913D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 91558 001913D8 6B004014 */  bnez       $v0, .L00191588
     /* 9155C 001913DC 01000624 */   addiu     $a2, $zero, 0x1
@@ -182,7 +182,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 915EC 0019146C 080001E6 */  swc1       $f1, 0x8($s0)
     /* 915F0 00191470 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191474:
-    /* 915F4 00191474 803C090C */  jal        func_0024F200
+    /* 915F4 00191474 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 915F8 00191478 2D200002 */   daddu     $a0, $s0, $zero
     /* 915FC 0019147C 0D004014 */  bnez       $v0, .L001914B4
     /* 91600 00191480 01000624 */   addiu     $a2, $zero, 0x1
@@ -240,7 +240,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 916C0 00191540 080001E6 */  swc1       $f1, 0x8($s0)
     /* 916C4 00191544 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191548:
-    /* 916C8 00191548 803C090C */  jal        func_0024F200
+    /* 916C8 00191548 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 916CC 0019154C 2D200002 */   daddu     $a0, $s0, $zero
     /* 916D0 00191550 0D004014 */  bnez       $v0, .L00191588
     /* 916D4 00191554 01000624 */   addiu     $a2, $zero, 0x1
@@ -345,7 +345,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91850 001916D0 080001E6 */  swc1       $f1, 0x8($s0)
     /* 91854 001916D4 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L001916D8:
-    /* 91858 001916D8 803C090C */  jal        func_0024F200
+    /* 91858 001916D8 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 9185C 001916DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 91860 001916E0 0D004014 */  bnez       $v0, .L00191718
     /* 91864 001916E4 01000624 */   addiu     $a2, $zero, 0x1
@@ -445,7 +445,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 919D0 00191850 080001E6 */  swc1       $f1, 0x8($s0)
     /* 919D4 00191854 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191858:
-    /* 919D8 00191858 803C090C */  jal        func_0024F200
+    /* 919D8 00191858 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 919DC 0019185C 2D200002 */   daddu     $a0, $s0, $zero
     /* 919E0 00191860 0E004014 */  bnez       $v0, .L0019189C
     /* 919E4 00191864 01000624 */   addiu     $a2, $zero, 0x1
@@ -517,7 +517,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91ADC 0019195C 080001E6 */  swc1       $f1, 0x8($s0)
     /* 91AE0 00191960 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191964:
-    /* 91AE4 00191964 803C090C */  jal        func_0024F200
+    /* 91AE4 00191964 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 91AE8 00191968 2D200002 */   daddu     $a0, $s0, $zero
     /* 91AEC 0019196C 0D004014 */  bnez       $v0, .L001919A4
     /* 91AF0 00191970 01000624 */   addiu     $a2, $zero, 0x1
@@ -582,7 +582,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91BD4 00191A54 080001E6 */  swc1       $f1, 0x8($s0)
     /* 91BD8 00191A58 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191A5C:
-    /* 91BDC 00191A5C 803C090C */  jal        func_0024F200
+    /* 91BDC 00191A5C 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 91BE0 00191A60 2D200002 */   daddu     $a0, $s0, $zero
     /* 91BE4 00191A64 0D004014 */  bnez       $v0, .L00191A9C
     /* 91BE8 00191A68 01000624 */   addiu     $a2, $zero, 0x1
@@ -666,7 +666,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91D18 00191B98 080001E6 */  swc1       $f1, 0x8($s0)
     /* 91D1C 00191B9C 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191BA0:
-    /* 91D20 00191BA0 803C090C */  jal        func_0024F200
+    /* 91D20 00191BA0 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 91D24 00191BA4 2D200002 */   daddu     $a0, $s0, $zero
     /* 91D28 00191BA8 0D004014 */  bnez       $v0, .L00191BE0
     /* 91D2C 00191BAC 01000624 */   addiu     $a2, $zero, 0x1
@@ -750,7 +750,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91E5C 00191CDC 080001E6 */  swc1       $f1, 0x8($s0)
     /* 91E60 00191CE0 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191CE4:
-    /* 91E64 00191CE4 803C090C */  jal        func_0024F200
+    /* 91E64 00191CE4 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 91E68 00191CE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 91E6C 00191CEC 0D004014 */  bnez       $v0, .L00191D24
     /* 91E70 00191CF0 01000624 */   addiu     $a2, $zero, 0x1
@@ -819,7 +819,7 @@ glabel PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 91F64 00191DE4 080002E6 */  swc1       $f2, 0x8($s0)
     /* 91F68 00191DE8 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L00191DEC:
-    /* 91F6C 00191DEC 803C090C */  jal        func_0024F200
+    /* 91F6C 00191DEC 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 91F70 00191DF0 2D200002 */   daddu     $a0, $s0, $zero
     /* 91F74 00191DF4 0D004014 */  bnez       $v0, .L00191E2C
     /* 91F78 00191DF8 01000624 */   addiu     $a2, $zero, 0x1

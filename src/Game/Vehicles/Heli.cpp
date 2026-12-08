@@ -432,42 +432,11 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
 
     m_fThrottleControl = (pPad->GetAccelerate() - pPad->GetBrake()) / 255.0f;
 
-    if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseFlying)
-    {
-        if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
-            CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y != 0.0f ||
-            ((CMaths::Abs(m_fRollControl) > 0.0f || CMaths::Abs(m_fPitchControl) > 0.0f) &&
-             CVehicle::m_nLastControlInput == 2 && CPad::GetPad(CtrlNum)->GetSteeringLeftRight() == 0 &&
-             CPad::GetPad(CtrlNum)->GetSteeringUpDown() == 0))
-        {
-            CVehicle::m_nLastControlInput = 2;
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    CVehicle::m_nLastControlInput = 0;
+    m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
+    m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
 
-            if (!CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-            {
-                m_fRollControl -= CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x * HELI_MOUSE_CONTROL_MULT;
-                m_fPitchControl += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y * HELI_MOUSE_CONTROL_MULT;
-            }
-
-            if (CMaths::Abs(m_fRollControl) < HELI_MOUSE_CONTROL_RETURN_LIMIT)
-                m_fRollControl *= CMaths::Pow(HELI_MOUSE_CONTROL_RETURN_RATE, CTimer::GetTimeStep());
-
-            if (CMaths::Abs(m_fPitchControl) < HELI_MOUSE_CONTROL_RETURN_LIMIT)
-                m_fPitchControl *= CMaths::Pow(HELI_MOUSE_CONTROL_RETURN_RATE, CTimer::GetTimeStep());
-        }
-        else if (pPad->GetSteeringLeftRight() != 0 || pPad->GetSteeringUpDown() != 0 ||
-                 CVehicle::m_nLastControlInput != 2)
-        {
-            CVehicle::m_nLastControlInput = 0;
-            m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
-            m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
-        }
-    }
-    else
-    {
-        CVehicle::m_nLastControlInput = 0;
-        m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
-        m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
-    }
 
     m_fPitchControl = CMaths::Max(-1.0f, CMaths::Min(1.0f, m_fPitchControl));
     m_fRollControl = CMaths::Max(-1.0f, CMaths::Min(1.0f, m_fRollControl));
@@ -1408,8 +1377,8 @@ void CHeli::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
 
     if (GetStatus() == STATUS_PLAYER)
     {
+        m_nFlags.bIsVisible = false;  // ahead of bUsesCollision on the PS2
         m_nFlags.bUsesCollision = false;
-        m_nFlags.bIsVisible = false;
         m_vecMoveSpeed.x = m_vecMoveSpeed.y = m_vecMoveSpeed.z = 0.0f;
         m_vecTurnSpeed.x = m_vecTurnSpeed.y = m_vecTurnSpeed.z = 0.0f;
     }

@@ -18,14 +18,14 @@ glabel func_0038DE00
   .L0038DE14:
     /* 28DF94 0038DE14 06004014 */  bnez       $v0, .L0038DE30
     /* 28DF98 0038DE18 7811838F */   lw        $v1, %gp_rel(D_0066C368)($gp)
-    /* 28DF9C 0038DE1C 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 28DFA0 0038DE20 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 28DF9C 0038DE1C 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 28DFA0 0038DE20 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 28DFA4 0038DE24 21186200 */  addu       $v1, $v1, $v0
     /* 28DFA8 0038DE28 0800E003 */  jr         $ra
     /* 28DFAC 0038DE2C 3800628C */   lw        $v0, 0x38($v1)
   .L0038DE30:
-    /* 28DFB0 0038DE30 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 28DFB4 0038DE34 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 28DFB0 0038DE30 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 28DFB4 0038DE34 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 28DFB8 0038DE38 21186200 */  addu       $v1, $v1, $v0
     /* 28DFBC 0038DE3C 0800E003 */  jr         $ra
     /* 28DFC0 0038DE40 3C00628C */   lw        $v0, 0x3C($v1)

@@ -518,7 +518,7 @@ glabel func_0043DB60
     /* 33E420 0043E2A0 01000224 */  addiu      $v0, $zero, 0x1
     /* 33E424 0043E2A4 2D280002 */  daddu      $a1, $s0, $zero
     /* 33E428 0043E2A8 9800A2A3 */  sb         $v0, 0x98($sp)
-    /* 33E42C 0043E2AC C0E2100C */  jal        func_00438B00
+    /* 33E42C 0043E2AC C0E2100C */  jal        ProcessPed__30CTaskSimpleCarSetPedInAsDriverFP4CPed
     /* 33E430 0043E2B0 8000A427 */   addiu     $a0, $sp, 0x80
     /* 33E434 0043E2B4 8000A427 */  addiu      $a0, $sp, 0x80
     /* 33E438 0043E2B8 A0E2100C */  jal        func_00438A80

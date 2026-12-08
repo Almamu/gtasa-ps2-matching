@@ -10,7 +10,7 @@ dlabel __vt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUse
     /* 560970 006607F0 00000000 */ .word 0x00000000
     /* 560974 006607F4 00000000 */ .word 0x00000000
     /* 560978 006607F8 50814300 */ .word __dt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFv
-    /* 56097C 006607FC 00824300 */ .word func_00438200
+    /* 56097C 006607FC 00824300 */ .word Clone__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseCFv
     /* 560980 00660800 90FA1F00 */ .word func_001FFA90
     /* 560984 00660804 A0FA1F00 */ .word func_001FFAA0
     /* 560988 00660808 60F04300 */ .word func_0043F060

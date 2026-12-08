@@ -11,8 +11,8 @@ nonmatching func_0037F948, 0x24
 
 glabel func_0037F948
     /* 27FAC8 0037F948 D011848F */  lw         $a0, %gp_rel(D_0066C3C0)($gp)
-    /* 27FACC 0037F94C 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 27FAD0 0037F950 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 27FACC 0037F94C 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 27FAD0 0037F950 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 27FAD4 0037F954 21208200 */  addu       $a0, $a0, $v0
     /* 27FAD8 0037F958 00008394 */  lhu        $v1, 0x0($a0)
     /* 27FADC 0037F95C 00008284 */  lh         $v0, 0x0($a0)

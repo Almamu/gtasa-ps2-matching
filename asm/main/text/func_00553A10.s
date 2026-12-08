@@ -20,8 +20,8 @@ glabel func_00553A10
     /* 453BAC 00553A2C 1800BFFF */  sd         $ra, 0x18($sp)
     /* 453BB0 00553A30 5400048E */  lw         $a0, 0x54($s0)
     /* 453BB4 00553A34 04008014 */  bnez       $a0, .L00553A48
-    /* 453BB8 00553A38 6300023C */   lui       $v0, %hi(D_0062AF88)
-    /* 453BBC 00553A3C 88AF428C */  lw         $v0, %lo(D_0062AF88)($v0)
+    /* 453BB8 00553A38 6300023C */   lui       $v0, %hi(_impure_ptr)
+    /* 453BBC 00553A3C 88AF428C */  lw         $v0, %lo(_impure_ptr)($v0)
     /* 453BC0 00553A40 540002AE */  sw         $v0, 0x54($s0)
     /* 453BC4 00553A44 2D204000 */  daddu      $a0, $v0, $zero
   .L00553A48:

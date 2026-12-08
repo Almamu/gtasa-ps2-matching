@@ -12,10 +12,10 @@ nonmatching func_00346B00, 0x88
 glabel func_00346B00
     /* 246C80 00346B00 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 246C84 00346B04 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
-    /* 246C88 00346B08 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 246C88 00346B08 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 246C8C 00346B0C 2000B17F */  sq         $s1, 0x20($sp)
     /* 246C90 00346B10 1000B27F */  sq         $s2, 0x10($sp)
-    /* 246C94 00346B14 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 246C94 00346B14 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 246C98 00346B18 3000B07F */  sq         $s0, 0x30($sp)
     /* 246C9C 00346B1C 2D908000 */  daddu      $s2, $a0, $zero
     /* 246CA0 00346B20 0000BFFF */  sd         $ra, 0x0($sp)

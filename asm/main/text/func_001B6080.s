@@ -12,6 +12,6 @@ nonmatching IsObjectPointerValid_NotInWorld__FP7CObject, 0xC
 glabel IsObjectPointerValid_NotInWorld__FP7CObject
     /* B6200 001B6080 2D288000 */  daddu      $a1, $a0, $zero
     /* B6204 001B6084 34D80608 */  j          func_001B60D0
-    /* B6208 001B6088 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* B6208 001B6088 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
 endlabel IsObjectPointerValid_NotInWorld__FP7CObject
     /* B620C 001B608C 00000000 */  nop

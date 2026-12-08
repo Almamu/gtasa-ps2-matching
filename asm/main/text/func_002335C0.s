@@ -37,7 +37,7 @@ glabel func_002335C0
     /* 1337A0 00233620 2800A627 */  addiu      $a2, $sp, 0x28
     /* 1337A4 00233624 2400A727 */  addiu      $a3, $sp, 0x24
     /* 1337A8 00233628 2000A827 */  addiu      $t0, $sp, 0x20
-    /* 1337AC 0023362C 64F8080C */  jal        func_0023E190
+    /* 1337AC 0023362C 64F8080C */  jal        CalculateMapLimits__12CMenuManagerFPfPfPfPf
     /* 1337B0 00233630 700000E6 */   swc1      $f0, 0x70($s0)
     /* 1337B4 00233634 2400A1C7 */  lwc1       $f1, 0x24($sp)
     /* 1337B8 00233638 00008044 */  mtc1       $zero, $f0

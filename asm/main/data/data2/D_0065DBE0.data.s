@@ -9,7 +9,7 @@ nonmatching __vt__23CEventCopCarBeingStolen
 dlabel __vt__23CEventCopCarBeingStolen
     /* 55DD60 0065DBE0 00000000 */ .word 0x00000000
     /* 55DD64 0065DBE4 00000000 */ .word 0x00000000
-    /* 55DD68 0065DBE8 50A43E00 */ .word func_003EA450
+    /* 55DD68 0065DBE8 50A43E00 */ .word __dt__23CEventCopCarBeingStolenFv
     /* 55DD6C 0065DBEC D0C23E00 */ .word func_003EC2D0
     /* 55DD70 0065DBF0 E0C23E00 */ .word func_003EC2E0
     /* 55DD74 0065DBF4 F0C23E00 */ .word func_003EC2F0

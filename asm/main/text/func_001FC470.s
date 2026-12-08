@@ -800,12 +800,12 @@ glabel func_001FC470
     /* FD150 001FCFD0 B0E0238C */  lw         $v1, %lo(D_006FE0B0)($at)
     /* FD154 001FCFD4 0A006214 */  bne        $v1, $v0, .L001FD000
     /* FD158 001FCFD8 10080424 */   addiu     $a0, $zero, 0x810
-    /* FD15C 001FCFDC 5043060C */  jal        func_00190D40
+    /* FD15C 001FCFDC 5043060C */  jal        __nw__4CPedFUi
     /* FD160 001FCFE0 00000000 */   nop
     /* FD164 001FCFE4 04004010 */  beqz       $v0, .L001FCFF8
     /* FD168 001FCFE8 7000013C */   lui       $at, %hi(D_006FE0B4)
     /* FD16C 001FCFEC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* FD170 001FCFF0 843C060C */  jal        func_0018F210
+    /* FD170 001FCFF0 843C060C */  jal        __ct__7CCopPedF8eCopType
     /* FD174 001FCFF4 2D204000 */   daddu     $a0, $v0, $zero
   .L001FCFF8:
     /* FD178 001FCFF8 1F000010 */  b          .L001FD078
@@ -818,7 +818,7 @@ glabel func_001FC470
     /* FD190 001FD010 00000000 */   nop
     /* FD194 001FD014 00000000 */  nop
   .L001FD018:
-    /* FD198 001FD018 5043060C */  jal        func_00190D40
+    /* FD198 001FD018 5043060C */  jal        __nw__4CPedFUi
     /* FD19C 001FD01C E0070424 */   addiu     $a0, $zero, 0x7E0
     /* FD1A0 001FD020 07004010 */  beqz       $v0, .L001FD040
     /* FD1A4 001FD024 7000013C */   lui       $at, %hi(D_006FE0B0)
@@ -832,7 +832,7 @@ glabel func_001FC470
     /* FD1C0 001FD040 0D000010 */  b          .L001FD078
     /* FD1C4 001FD044 2D904000 */   daddu     $s2, $v0, $zero
   .L001FD048:
-    /* FD1C8 001FD048 5043060C */  jal        func_00190D40
+    /* FD1C8 001FD048 5043060C */  jal        __nw__4CPedFUi
     /* FD1CC 001FD04C E0070424 */   addiu     $a0, $zero, 0x7E0
     /* FD1D0 001FD050 07004010 */  beqz       $v0, .L001FD070
     /* FD1D4 001FD054 7000013C */   lui       $at, %hi(D_006FE0B0)

@@ -106,7 +106,7 @@ glabel func_001FA460
     /* FA73C 001FA5BC 6C40120C */  jal        SetScriptCommandTask__21CPedGroupIntelligenceFP4CPedRC5CTask
     /* FA740 001FA5C0 2D306002 */   daddu     $a2, $s3, $zero
     /* FA744 001FA5C4 30000426 */  addiu      $a0, $s0, 0x30
-    /* FA748 001FA5C8 E840120C */  jal        func_004903A0
+    /* FA748 001FA5C8 E840120C */  jal        GetTaskScriptCommand__21CPedGroupIntelligenceCFP4CPed
     /* FA74C 001FA5CC 2D282002 */   daddu     $a1, $s1, $zero
     /* FA750 001FA5D0 1438120C */  jal        func_0048E050
     /* FA754 001FA5D4 2D804000 */   daddu     $s0, $v0, $zero
@@ -170,7 +170,7 @@ glabel func_001FA460
     /* FA830 001FA6B0 2D286002 */  daddu      $a1, $s3, $zero
     /* FA834 001FA6B4 F0EF4224 */  addiu      $v0, $v0, %lo(ms_taskSequence__14CTaskSequences)
     /* FA838 001FA6B8 80190300 */  sll        $v1, $v1, 6
-    /* FA83C 001FA6BC F07C100C */  jal        func_0041F3C0
+    /* FA83C 001FA6BC F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* FA840 001FA6C0 21204300 */   addu      $a0, $v0, $v1
     /* FA844 001FA6C4 00000000 */  nop
   .L001FA6C8:

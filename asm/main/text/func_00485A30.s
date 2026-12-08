@@ -219,7 +219,7 @@ glabel func_00485A30
     /* 385ED8 00485D58 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 385EDC 00485D5C 00708344 */  mtc1       $v1, $f14
     /* 385EE0 00485D60 00788244 */  mtc1       $v0, $f15
-    /* 385EE4 00485D64 7C560F0C */  jal        func_003D59F0
+    /* 385EE4 00485D64 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 385EE8 00485D68 02031446 */   mul.s     $f12, $f0, $f20
     /* 385EEC 00485D6C 16000010 */  b          .L00485DC8
     /* 385EF0 00485D70 00000000 */   nop
@@ -242,7 +242,7 @@ glabel func_00485A30
     /* 385F30 00485DB0 2D400000 */  daddu      $t0, $zero, $zero
     /* 385F34 00485DB4 00708344 */  mtc1       $v1, $f14
     /* 385F38 00485DB8 00788244 */  mtc1       $v0, $f15
-    /* 385F3C 00485DBC 7C560F0C */  jal        func_003D59F0
+    /* 385F3C 00485DBC 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 385F40 00485DC0 02031446 */   mul.s     $f12, $f0, $f20
     /* 385F44 00485DC4 00000000 */  nop
   .L00485DC8:

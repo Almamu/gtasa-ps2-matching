@@ -10,7 +10,7 @@ dlabel __vt__22CTaskComplexDestroyCar
     /* 55EE60 0065ECE0 00000000 */ .word 0x00000000
     /* 55EE64 0065ECE4 00000000 */ .word 0x00000000
     /* 55EE68 0065ECE8 302D4100 */ .word func_00412D30
-    /* 55EE6C 0065ECEC 60714100 */ .word func_00417160
+    /* 55EE6C 0065ECEC 60714100 */ .word Clone__22CTaskComplexDestroyCarCFv
     /* 55EE70 0065ECF0 70B02B00 */ .word func_002BB070
     /* 55EE74 0065ECF4 80B02B00 */ .word func_002BB080
     /* 55EE78 0065ECF8 B0714100 */ .word func_004171B0

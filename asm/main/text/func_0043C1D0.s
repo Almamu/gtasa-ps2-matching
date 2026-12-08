@@ -52,7 +52,7 @@ glabel CreateSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFiP4CPed
     /* 33C3E4 0043C264 00000000 */   nop
     /* 33C3E8 0043C268 46004010 */  beqz       $v0, .L0043C384
     /* 33C3EC 0043C26C 00000000 */   nop
-    /* 33C3F0 0043C270 800B130C */  jal        func_004C2E00
+    /* 33C3F0 0043C270 800B130C */  jal        __ct__30CTaskComplexGetUpAndStandStillFv
     /* 33C3F4 0043C274 2D204000 */   daddu     $a0, $v0, $zero
     /* 33C3F8 0043C278 42000010 */  b          .L0043C384
     /* 33C3FC 0043C27C 00000000 */   nop

@@ -83,7 +83,7 @@ glabel func_002C4E10
     /* 1C5088 002C4F08 D1FF6014 */  bnez       $v1, .L002C4E50
     /* 1C508C 002C4F0C FFFF9426 */   addiu     $s4, $s4, -0x1
   .L002C4F10:
-    /* 1C5090 002C4F10 3408938F */  lw         $s3, %gp_rel(D_0066BA24)($gp)
+    /* 1C5090 002C4F10 3408938F */  lw         $s3, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 1C5094 002C4F14 0800718E */  lw         $s1, 0x8($s3)
     /* 1C5098 002C4F18 2D182002 */  daddu      $v1, $s1, $zero
     /* 1C509C 002C4F1C 30006010 */  beqz       $v1, .L002C4FE0

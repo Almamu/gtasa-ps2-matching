@@ -127,7 +127,7 @@ glabel func_00136450
     /* 36784 00136604 8000A627 */  addiu      $a2, $sp, 0x80
     /* 36788 00136608 00608044 */  mtc1       $zero, $f12
     /* 3678C 0013660C 6000A727 */  addiu      $a3, $sp, 0x60
-    /* 36790 00136610 7C560F0C */  jal        func_003D59F0
+    /* 36790 00136610 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 36794 00136614 2D400000 */   daddu     $t0, $zero, $zero
   .L00136618:
     /* 36798 00136618 5000BFDF */  ld         $ra, 0x50($sp)

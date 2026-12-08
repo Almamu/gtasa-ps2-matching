@@ -30,12 +30,12 @@ glabel func_008A02C0
     /* 12980 008A0300 4883220C */  jal        func_008A0D20
     /* 12984 008A0304 04000524 */   addiu     $a1, $zero, 0x4
     /* 12988 008A0308 3C140200 */  dsll32     $v0, $v0, 16
-    /* 1298C 008A030C 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 1298C 008A030C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 12990 008A0310 3F140200 */  dsra32     $v0, $v0, 16
     /* 12994 008A0314 040002AE */  sw         $v0, 0x4($s0)
     /* 12998 008A0318 0400058E */  lw         $a1, 0x4($s0)
     /* 1299C 008A031C 7483220C */  jal        func_008A0DD0
-    /* 129A0 008A0320 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 129A0 008A0320 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 129A4 008A0324 FF004230 */  andi       $v0, $v0, 0xFF
     /* 129A8 008A0328 03004014 */  bnez       $v0, .L008A0338
     /* 129AC 008A032C 00000000 */   nop
@@ -118,7 +118,7 @@ glabel func_008A02C0
     /* 12AC4 008A0444 00688244 */  mtc1       $v0, $f13
     /* 12AC8 008A0448 B4000426 */  addiu      $a0, $s0, 0xB4
     /* 12ACC 008A044C 00608044 */  mtc1       $zero, $f12
-    /* 12AD0 008A0450 9467150C */  jal        func_00559E50
+    /* 12AD0 008A0450 9467150C */  jal        AddAudioEvent__22CAEFrontendAudioEntityFiff
     /* 12AD4 008A0454 32000524 */   addiu     $a1, $zero, 0x32
     /* 12AD8 008A0458 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 12ADC 008A045C B8A9150C */  jal        Service__15CAESoundManagerFv

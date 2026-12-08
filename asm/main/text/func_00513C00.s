@@ -2035,7 +2035,7 @@ glabel func_00513C00
     /* 4159D8 00515858 2D280000 */  daddu      $a1, $zero, $zero
     /* 4159DC 0051585C 00000000 */  nop
   .L00515860:
-    /* 4159E0 00515860 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 4159E0 00515860 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 4159E4 00515864 02004010 */  beqz       $v0, .L00515870
     /* 4159E8 00515868 00000000 */   nop
     /* 4159EC 0051586C 2D280000 */  daddu      $a1, $zero, $zero
@@ -2062,11 +2062,11 @@ glabel func_00513C00
   .L005158B8:
     /* 415A38 005158B8 01000224 */  addiu      $v0, $zero, 0x1
     /* 415A3C 005158BC 60D482A3 */  sb         $v0, %gp_rel(D_00668650)($gp)
-    /* 415A40 005158C0 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 415A40 005158C0 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 415A44 005158C4 541680AF */  sw         $zero, %gp_rel(D_0066C844)($gp)
     /* 415A48 005158C8 05004014 */  bnez       $v0, .L005158E0
     /* 415A4C 005158CC 201680A3 */   sb        $zero, %gp_rel(m_bInCutscene__12CPostEffects)($gp)
-    /* 415A50 005158D0 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 415A50 005158D0 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 415A54 005158D4 04004010 */  beqz       $v0, .L005158E8
     /* 415A58 005158D8 00000000 */   nop
     /* 415A5C 005158DC 00000000 */  nop
@@ -2484,10 +2484,10 @@ glabel func_00513C00
     /* 416024 00515EA4 00404434 */  ori        $a0, $v0, (0x14000 & 0xFFFF)
     /* 416028 00515EA8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 41602C 00515EAC 2C00A4AF */   sw        $a0, 0x2C($sp)
-    /* 416030 00515EB0 7000013C */  lui        $at, %hi(D_006FFA40)
-    /* 416034 00515EB4 7000053C */  lui        $a1, %hi(D_006FFA40)
-    /* 416038 00515EB8 40FA22AC */  sw         $v0, %lo(D_006FFA40)($at)
-    /* 41603C 00515EBC 40FAA524 */  addiu      $a1, $a1, %lo(D_006FFA40)
+    /* 416030 00515EB0 7000013C */  lui        $at, %hi(FrontEndMenuManager)
+    /* 416034 00515EB4 7000053C */  lui        $a1, %hi(FrontEndMenuManager)
+    /* 416038 00515EB8 40FA22AC */  sw         $v0, %lo(FrontEndMenuManager)($at)
+    /* 41603C 00515EBC 40FAA524 */  addiu      $a1, $a1, %lo(FrontEndMenuManager)
     /* 416040 00515EC0 7000013C */  lui        $at, %hi(D_006FEF84)
     /* 416044 00515EC4 84EF248C */  lw         $a0, %lo(D_006FEF84)($at)
     /* 416048 00515EC8 B887220C */  jal        func_8A1EE0

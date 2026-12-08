@@ -591,7 +591,7 @@ void CObject::DoBurnEffect()
 
     float volume = (bbMax.x - bbMin.x) * (bbMax.y - bbMin.y) * (bbMax.z - bbMin.z);
 
-    int32 numParticles = m_burnMult * volume / 20.0f;
+    int32 numParticles = volume * m_burnMult / 20.0f;  // volume first on the PS2 (0x1B2760)
 
     for (int32 i = 0; i < numParticles; i++)
     {
@@ -1317,8 +1317,8 @@ void CObject::ObjectFireDamage(float Amount, CEntity *pEntityResponsible)
                                                      -3.0f, 200, 0, 0, 0, 10.0f, 30000, 1.0f);
                     }
                     break;
+                case D_EFFECT_BREAKABLE_REMOVE:  // ahead of D_EFFECT_BREAKABLE: the PS2 compares 200 first (0x1B537C)
                 case D_EFFECT_BREAKABLE:
-                case D_EFFECT_BREAKABLE_REMOVE:
                 {
                     if (!m_nObjectFlags.bHasBeenShattered)
                         AudioEngine.ReportObjectDestruction(this);
@@ -1326,8 +1326,8 @@ void CObject::ObjectFireDamage(float Amount, CEntity *pEntityResponsible)
                     RwV3d vel = {m_pObjectInfo->m_breakVelX, m_pObjectInfo->m_breakVelY, m_pObjectInfo->m_breakVelZ};
                     g_breakMan.Add(this, &vel, m_pObjectInfo->m_breakVelRand, BREAKSTYLE_SMASH);
 
+                    m_nFlags.bIsVisible = false;  // ahead of bUsesCollision on the PS2
                     m_nFlags.bUsesCollision = false;
-                    m_nFlags.bIsVisible = false;
                     if (!GetIsStatic())
                         RemoveFromMovingList();
                     m_nFlags.bIsStatic = true;

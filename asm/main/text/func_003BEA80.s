@@ -35,7 +35,7 @@ glabel func_003BEA80
     /* 2BEC54 003BEAD4 06004014 */  bnez       $v0, .L003BEAF0
     /* 2BEC58 003BEAD8 2D202002 */   daddu     $a0, $s1, $zero
     /* 2BEC5C 003BEADC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BEC60 003BEAE0 74FD0E0C */  jal        func_003BF5D0
+    /* 2BEC60 003BEAE0 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BEC64 003BEAE4 DB000524 */   addiu     $a1, $zero, 0xDB
     /* 2BEC68 003BEAE8 57000010 */  b          .L003BEC48
     /* 2BEC6C 003BEAEC 00000000 */   nop
@@ -48,14 +48,14 @@ glabel func_003BEA80
     /* 2BEC84 003BEB04 06004010 */  beqz       $v0, .L003BEB20
     /* 2BEC88 003BEB08 2D202002 */   daddu     $a0, $s1, $zero
     /* 2BEC8C 003BEB0C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BEC90 003BEB10 74FD0E0C */  jal        func_003BF5D0
+    /* 2BEC90 003BEB10 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BEC94 003BEB14 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 2BEC98 003BEB18 4B000010 */  b          .L003BEC48
     /* 2BEC9C 003BEB1C 00000000 */   nop
   .L003BEB20:
     /* 2BECA0 003BEB20 4000A427 */  addiu      $a0, $sp, 0x40
     /* 2BECA4 003BEB24 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2BECA8 003BEB28 3CFE0E0C */  jal        func_003BF8F0
+    /* 2BECA8 003BEB28 3CFE0E0C */  jal        ComputeSeekPos__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFPC4CPed
     /* 2BECAC 003BEB2C 2D300002 */   daddu     $a2, $s0, $zero
     /* 2BECB0 003BEB30 1400028E */  lw         $v0, 0x14($s0)
     /* 2BECB4 003BEB34 04004010 */  beqz       $v0, .L003BEB48
@@ -101,7 +101,7 @@ glabel func_003BEA80
     /* 2BED4C 003BEBCC 480022A2 */   sb        $v0, 0x48($s1)
     /* 2BED50 003BEBD0 2D202002 */  daddu      $a0, $s1, $zero
     /* 2BED54 003BEBD4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BED58 003BEBD8 74FD0E0C */  jal        func_003BF5D0
+    /* 2BED58 003BEBD8 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BED5C 003BEBDC F4000524 */   addiu     $a1, $zero, 0xF4
     /* 2BED60 003BEBE0 19000010 */  b          .L003BEC48
     /* 2BED64 003BEBE4 00000000 */   nop
@@ -115,7 +115,7 @@ glabel func_003BEA80
     /* 2BED80 003BEC00 07000145 */  bc1t       .L003BEC20
     /* 2BED84 003BEC04 2D202002 */   daddu     $a0, $s1, $zero
     /* 2BED88 003BEC08 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BED8C 003BEC0C 74FD0E0C */  jal        func_003BF5D0
+    /* 2BED8C 003BEC0C 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BED90 003BEC10 8A030524 */   addiu     $a1, $zero, 0x38A
     /* 2BED94 003BEC14 0C000010 */  b          .L003BEC48
     /* 2BED98 003BEC18 00000000 */   nop
@@ -123,14 +123,14 @@ glabel func_003BEA80
   .L003BEC20:
     /* 2BEDA0 003BEC20 2D202002 */  daddu      $a0, $s1, $zero
     /* 2BEDA4 003BEC24 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BEDA8 003BEC28 74FD0E0C */  jal        func_003BF5D0
+    /* 2BEDA8 003BEC28 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BEDAC 003BEC2C 87030524 */   addiu     $a1, $zero, 0x387
     /* 2BEDB0 003BEC30 05000010 */  b          .L003BEC48
     /* 2BEDB4 003BEC34 00000000 */   nop
   .L003BEC38:
     /* 2BEDB8 003BEC38 2D202002 */  daddu      $a0, $s1, $zero
     /* 2BEDBC 003BEC3C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2BEDC0 003BEC40 74FD0E0C */  jal        func_003BF5D0
+    /* 2BEDC0 003BEC40 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BEDC4 003BEC44 8A030524 */   addiu     $a1, $zero, 0x38A
   .L003BEC48:
     /* 2BEDC8 003BEC48 2000BFDF */  ld         $ra, 0x20($sp)

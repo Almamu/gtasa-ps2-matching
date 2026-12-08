@@ -744,7 +744,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E428 0014E2A8 2D206002 */  daddu      $a0, $s3, $zero
     /* 4E42C 0014E2AC 900020C6 */  lwc1       $f0, 0x90($s1)
     /* 4E430 0014E2B0 02000146 */  mul.s      $f0, $f0, $f1
-    /* 4E434 0014E2B4 6826090C */  jal        func_002499A0
+    /* 4E434 0014E2B4 6826090C */  jal        GetHandBrake__4CPadFv
     /* 4E438 0014E2B8 42AD0046 */   mul.s     $f21, $f21, $f0
     /* 4E43C 0014E2BC 54004010 */  beqz       $v0, .L0014E410
     /* 4E440 0014E2C0 00000000 */   nop
@@ -1060,7 +1060,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E8F0 0014E770 8C0821E6 */  swc1       $f1, 0x88C($s1)
     /* 4E8F4 0014E774 900821C6 */  lwc1       $f1, 0x890($s1)
     /* 4E8F8 0014E778 00080046 */  add.s      $f0, $f1, $f0
-    /* 4E8FC 0014E77C 6C5C050C */  jal        func_001571B0
+    /* 4E8FC 0014E77C 6C5C050C */  jal        PlayHornIfNecessary__11CAutomobileFv
     /* 4E900 0014E780 900820E6 */   swc1      $f0, 0x890($s1)
     /* 4E904 0014E784 1C05228E */  lw         $v0, 0x51C($s1)
     /* 4E908 0014E788 03004010 */  beqz       $v0, .L0014E798
@@ -1089,7 +1089,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E95C 0014E7DC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E960 0014E7E0 D889070C */  jal        func_001E2760
     /* 4E964 0014E7E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E968 0014E7E8 6C5C050C */  jal        func_001571B0
+    /* 4E968 0014E7E8 6C5C050C */  jal        PlayHornIfNecessary__11CAutomobileFv
     /* 4E96C 0014E7EC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E970 0014E7F0 32042292 */  lbu        $v0, 0x432($s1)
     /* 4E974 0014E7F4 3C170200 */  dsll32     $v0, $v0, 28

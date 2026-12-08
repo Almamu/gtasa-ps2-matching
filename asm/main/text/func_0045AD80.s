@@ -53,8 +53,8 @@ glabel CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35AF9C 0045AE1C 0C000626 */  addiu      $a2, $s0, 0xC
     /* 35AFA0 0045AE20 2D380000 */  daddu      $a3, $zero, $zero
     /* 35AFA4 0045AE24 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 35AFA8 0045AE28 6500013C */  lui        $at, %hi(D_00651348)
-    /* 35AFAC 0045AE2C 48132EC4 */  lwc1       $f14, %lo(D_00651348)($at)
+    /* 35AFA8 0045AE28 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)
+    /* 35AFAC 0045AE2C 48132EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)($at)
     /* 35AFB0 0045AE30 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 35AFB4 0045AE34 01000924 */   addiu     $t1, $zero, 0x1
     /* 35AFB8 0045AE38 48000010 */  b          .L0045AF5C
@@ -109,11 +109,11 @@ glabel CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35B06C 0045AEEC 00000000 */   nop
     /* 35B070 0045AEF0 1A004010 */  beqz       $v0, .L0045AF5C
     /* 35B074 0045AEF4 00000000 */   nop
-    /* 35B078 0045AEF8 6500013C */  lui        $at, %hi(D_00651310)
+    /* 35B078 0045AEF8 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 35B07C 0045AEFC 1800058E */  lw         $a1, 0x18($s0)
     /* 35B080 0045AF00 1C000CC6 */  lwc1       $f12, 0x1C($s0)
     /* 35B084 0045AF04 2D204000 */  daddu      $a0, $v0, $zero
-    /* 35B088 0045AF08 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 35B088 0045AF08 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 35B08C 0045AF0C 0C000626 */  addiu      $a2, $s0, 0xC
     /* 35B090 0045AF10 2D380000 */  daddu      $a3, $zero, $zero
     /* 35B094 0045AF14 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb

@@ -161,7 +161,7 @@ static const float KART_WHEEL_SKID_MULT = 1.5f;
 // no reader on PC, but the original's .data has them.
 float CAR_BALANCE_MULT = 0.08f;
 uint16 TOWTRUCK_HOIST_DOWN_LIMIT = 20000;
-uint32 TOWTRUCK_HOIST_UP_LIMIT = 10000;
+uint16 TOWTRUCK_HOIST_UP_LIMIT = 10000;  // a halfword on the PS2 (SetTowLink's lhu, 0x15A5E0)
 float TOWTRUCK_ROT_ANGLE = 0.4f;
 float TOWTRUCK_WIRE_LENGTH = 1.0f;
 int16 DEFAULT_COLLISION_EXTENDLIMIT = 2500;
@@ -252,8 +252,8 @@ CAutomobile::CAutomobile(int nModelIndex, UInt8 CreatedBy, UInt8 DoSuspensionLin
     pModelInfo->ChooseVehicleColour(m_colour1, m_colour2, m_colour3, m_colour4, 1);
 
     m_nVehicleFlags.bIsVan = false;
+    m_nVehicleFlags.bIsBig = false;  // ahead of bIsBus on the PS2, as the tests below (0x1413F0)
     m_nVehicleFlags.bIsBus = false;
-    m_nVehicleFlags.bIsBig = false;
     m_nVehicleFlags.bLowVehicle = false;
 
     if (pHandling->mFlags & MF_IS_VAN)
@@ -343,7 +343,7 @@ CAutomobile::CAutomobile(int nModelIndex, UInt8 CreatedBy, UInt8 DoSuspensionLin
         else if (GetModelIndex() == MODEL_STRETCH)
             fMaxAngle = 0.01f;
 
-        ChassisDoor.Init(fMaxAngle * PI, fMaxAngle * -PI, DOOR_DIRN_NEG_Y, DOOR_AXIS_Z,
+        ChassisDoor.Init(PI * fMaxAngle, PI * -fMaxAngle, DOOR_DIRN_NEG_Y, DOOR_AXIS_Z,  // PI first on the PS2
                          DOOR_FLAG_SPRING | DOOR_FLAG_KEEP_STATE);
     }
     else if (GetModelIndex() == MODEL_FIRELA)
@@ -362,7 +362,7 @@ CAutomobile::CAutomobile(int nModelIndex, UInt8 CreatedBy, UInt8 DoSuspensionLin
     m_fBuoyancyConstant = pHandling->fBuoyancyConstant;
 
     if (pHandling->fDragCoeff > 0.01f)
-        m_fAirResistance = pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f;
+        m_fAirResistance = 0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS;
     else
         m_fAirResistance = pHandling->fDragCoeff;
 
@@ -447,8 +447,8 @@ CAutomobile::CAutomobile(int nModelIndex, UInt8 CreatedBy, UInt8 DoSuspensionLin
     }
     else if (m_nModelIndex == MODEL_RHINO)
     {
+        m_nPhysicalFlags.bIgnoresExplosions = true;  // ahead of bNotDamagedByBullets on the PS2
         m_nPhysicalFlags.bNotDamagedByBullets = true;
-        m_nPhysicalFlags.bIgnoresExplosions = true;
     }
 
     m_pFxSysNitro1 = NULL;
@@ -4120,8 +4120,8 @@ void CAutomobile::ProcessControlCollisionCheck(bool bDoMovement)
     SkipPhysics();
 
     m_fTrueDistanceTravelled = 0.0f;
+    m_nPhysicalFlags.bHalfSpeedCollision = false;  // ahead of bSkipLineCol on the PS2
     m_nPhysicalFlags.bSkipLineCol = false;
-    m_nPhysicalFlags.bHalfSpeedCollision = false;
 
     for (int i = 0; i < MAX_WHEELS; i++)
         m_aWheelRatios[i] = BILLS_EXTENSION_LIMIT;
@@ -5789,35 +5789,11 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum)
     }
 
     // PC's: Android steers with GetNewSteeringAmt (touch), and PC with the mouse, when it's on for cars
-    if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering)
-    {
-        if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
-            (CMaths::Abs(fSteer) > 0.0f && CVehicle::m_nLastControlInput == 2 &&
-             CPad::GetPad(CtrlNum)->GetSteeringLeftRight() == 0))
-        {
-            if (!CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-                fSteer += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x * CAR_MOUSE_STEER_MULT;
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) * CAR_STEER_SMOOTH_RATE *
+              CTimer::GetTimeStep();
+    CVehicle::m_nLastControlInput = 0;
 
-            CVehicle::m_nLastControlInput = 2;
-
-            // the steering comes back to the middle when the mouse is still, or looks around
-            if (CMaths::Abs(fSteer) < CAR_MOUSE_STEER_RETURN_LIMIT || CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-                fSteer *= CMaths::Pow(CAR_MOUSE_STEER_RETURN_RATE, CTimer::GetTimeStep());
-        }
-        else if (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() != 0 || CVehicle::m_nLastControlInput != 2)
-        {
-            fSteer +=
-                (CTimer::GetTimeStep() * (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer)) *
-                CAR_STEER_SMOOTH_RATE;
-            CVehicle::m_nLastControlInput = 0;
-        }
-    }
-    else
-    {
-        fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) * CAR_STEER_SMOOTH_RATE *
-                  CTimer::GetTimeStep();
-        CVehicle::m_nLastControlInput = 0;
-    }
 
     // An (RV) form (was FAKEMATCH #3464): libGTASA's DWARF has CMaths::Clamp inlined here (8424, Android's
     // `CMaths::Clamp(fSteer, -1.0f, 1.0f)`), whose rows test the minimum first; PC's bytes test the maximum first. PC
@@ -6031,7 +6007,7 @@ void CAutomobile::DebugCode()
 
         if (pHandling->fDragCoeff > 0.01f)
         {
-            m_fAirResistance = pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f;
+            m_fAirResistance = 0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS;
         }
         else
         {
@@ -6400,7 +6376,7 @@ void CAutomobile::Fix()
 {
     Damage.ResetDamageStatus();
 
-    if (pHandling->bNoDoors)
+    if (pHandling->mFlags & MF_NO_DOORS)  // a word test on the PS2 (Fix 0x156A10, FixDoor 0x156B90)
     {
         Damage.SetDoorStatus(FRONT_LEFT_DOOR, DT_DOOR_MISSING);
         Damage.SetDoorStatus(FRONT_RIGHT_DOOR, DT_DOOR_MISSING);
@@ -6441,7 +6417,7 @@ void CAutomobile::FixTyre(eWheels tyre)
 
 void CAutomobile::FixDoor(int32 index, eDoors iDoor)
 {
-    if (pHandling->bNoDoors)
+    if (pHandling->mFlags & MF_NO_DOORS)  // a word test on the PS2 (Fix 0x156A10, FixDoor 0x156B90)
     {
         return;
     }
@@ -6622,7 +6598,7 @@ void CAutomobile::PlayCarHorn()
 
 void CAutomobile::PlayHornIfNecessary()
 {
-    if ((AutoPilot.SlowingDownForCar || AutoPilot.SlowingDownForPed) && !HasCarStoppedBecauseOfLight())
+    if ((AutoPilot.SlowingDownForPed || AutoPilot.SlowingDownForCar) && !HasCarStoppedBecauseOfLight())  // ped first on the PS2
     {
         PlayCarHorn();
     }
@@ -6974,7 +6950,7 @@ void CAutomobile::ProcessAutoBusDoors()
             if (!IsDoorMissing(FRONT_LEFT_DOOR) && !(m_nGettingInFlags & 1))
             {
                 if (!IsDoorClosed(FRONT_LEFT_DOOR))
-                    fRatioOpen = 1.0f - (CTimer::GetTimeInMilliseconds() - m_nBusDoorTimer + 500) / 500.0f;
+                    fRatioOpen = 1.0f - (CTimer::GetTimeInMilliseconds() - (m_nBusDoorTimer - 500)) / 500.0f;
                 else
                 {
                     m_nBusDoorTimer = CTimer::GetTimeInMilliseconds();
@@ -6987,7 +6963,7 @@ void CAutomobile::ProcessAutoBusDoors()
             if (!IsDoorMissing(FRONT_RIGHT_DOOR) && !(m_nGettingInFlags & 4))
             {
                 if (!IsDoorClosed(FRONT_RIGHT_DOOR))
-                    fRatioOpen = 1.0f - (CTimer::GetTimeInMilliseconds() - m_nBusDoorTimer + 500) / 500.0f;
+                    fRatioOpen = 1.0f - (CTimer::GetTimeInMilliseconds() - (m_nBusDoorTimer - 500)) / 500.0f;
                 else
                 {
                     m_nBusDoorTimer = CTimer::GetTimeInMilliseconds();
@@ -7522,11 +7498,12 @@ bool CAutomobile::SetTowLink(CVehicle *pTractor, bool bWarpPosition)
             CCarCtrl::SwitchVehicleToRealPhysics(this);
 
         SetStatus(STATUS_TRAILER);
+        // each registered through the pointer just stored, on the PS2 (0x15A680)
         m_pTowingVehicle = pTractor;
-        REGREF(pTractor, (CEntity **)&m_pTowingVehicle);
+        REGREF(m_pTowingVehicle, (CEntity **)&m_pTowingVehicle);
 
         pTractor->m_pVehicleBeingTowed = this;
-        RegisterReference((CEntity **)&pTractor->m_pVehicleBeingTowed);
+        REGREF(pTractor->m_pVehicleBeingTowed, (CEntity **)&pTractor->m_pVehicleBeingTowed);
 
         RemoveFromMovingList();
         m_pTowingVehicle->RemoveFromMovingList();

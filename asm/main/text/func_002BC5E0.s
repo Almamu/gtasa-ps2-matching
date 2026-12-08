@@ -1605,7 +1605,7 @@ glabel func_002BC5E0
     /* 1BDDF8 002BDC78 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1BDDFC 002BDC7C 26004014 */  bnez       $v0, .L002BDD18
     /* 1BDE00 002BDC80 00000000 */   nop
-    /* 1BDE04 002BDC84 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 1BDE04 002BDC84 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 1BDE08 002BDC88 23004014 */  bnez       $v0, .L002BDD18
     /* 1BDE0C 002BDC8C 00000000 */   nop
     /* 1BDE10 002BDC90 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)

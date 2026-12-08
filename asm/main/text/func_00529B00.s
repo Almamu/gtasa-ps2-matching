@@ -21,8 +21,8 @@ glabel func_00529B00
     /* 429CA0 00529B20 0000B07F */  sq         $s0, 0x0($sp)
     /* 429CA4 00529B24 04008016 */  bnez       $s4, .L00529B38
     /* 429CA8 00529B28 2D800000 */   daddu     $s0, $zero, $zero
-    /* 429CAC 00529B2C 8200013C */  lui        $at, %hi(D_008250B0)
-    /* 429CB0 00529B30 B050228C */  lw         $v0, %lo(D_008250B0)($at)
+    /* 429CAC 00529B2C 8200013C */  lui        $at, %hi(ourGlobals)
+    /* 429CB0 00529B30 B050228C */  lw         $v0, %lo(ourGlobals)($at)
     /* 429CB4 00529B34 0400548C */  lw         $s4, 0x4($v0)
   .L00529B38:
     /* 429CB8 00529B38 0800928C */  lw         $s2, 0x8($a0)

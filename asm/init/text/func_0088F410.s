@@ -164,7 +164,7 @@ glabel func_0088F410
     /* 1CEC 0088F66C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1CF0 0088F670 2D480000 */  daddu      $t1, $zero, $zero
     /* 1CF4 0088F674 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1CF8 0088F678 28B0040C */  jal        func_0012C0A0
+    /* 1CF8 0088F678 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 1CFC 0088F67C F85D20A0 */   sb        $zero, (0x685DF8 & 0xFFFF)($at)
     /* 1D00 0088F680 6800013C */  lui        $at, (0x6860FC >> 16)
     /* 1D04 0088F684 4CBE023C */  lui        $v0, (0xBE4CCCCC >> 16)
@@ -272,7 +272,7 @@ glabel func_0088F410
     /* 1E9C 0088F81C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1EA0 0088F820 2D480000 */  daddu      $t1, $zero, $zero
     /* 1EA4 0088F824 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1EA8 0088F828 28B0040C */  jal        func_0012C0A0
+    /* 1EA8 0088F828 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 1EAC 0088F82C F86020A0 */   sb        $zero, (0x6860F8 & 0xFFFF)($at)
     /* 1EB0 0088F830 6800013C */  lui        $at, (0x68612C >> 16)
     /* 1EB4 0088F834 4CBE023C */  lui        $v0, (0xBE4CCCCC >> 16)
@@ -476,16 +476,16 @@ glabel func_0088F410
     /* 21CC 0088FB4C 4803A2AF */  sw         $v0, 0x348($sp)
     /* 21D0 0088FB50 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 21D4 0088FB54 4403A3AF */   sw        $v1, 0x344($sp)
-    /* 21D8 0088FB58 6800043C */  lui        $a0, %hi(D_00686130)
+    /* 21D8 0088FB58 6800043C */  lui        $a0, %hi(ms_colModelDoor1__14CTempColModels)
     /* 21DC 0088FB5C 6800013C */  lui        $at, (0x686128 >> 16)
-    /* 21E0 0088FB60 30618424 */  addiu      $a0, $a0, %lo(D_00686130)
+    /* 21E0 0088FB60 30618424 */  addiu      $a0, $a0, %lo(ms_colModelDoor1__14CTempColModels)
     /* 21E4 0088FB64 03000524 */  addiu      $a1, $zero, 0x3
     /* 21E8 0088FB68 2D300000 */  daddu      $a2, $zero, $zero
     /* 21EC 0088FB6C 2D380000 */  daddu      $a3, $zero, $zero
     /* 21F0 0088FB70 2D400000 */  daddu      $t0, $zero, $zero
     /* 21F4 0088FB74 2D480000 */  daddu      $t1, $zero, $zero
     /* 21F8 0088FB78 2D500000 */  daddu      $t2, $zero, $zero
-    /* 21FC 0088FB7C 28B0040C */  jal        func_0012C0A0
+    /* 21FC 0088FB7C 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 2200 0088FB80 286120A0 */   sb        $zero, (0x686128 & 0xFFFF)($at)
     /* 2204 0088FB84 6800013C */  lui        $at, (0x68615C >> 16)
     /* 2208 0088FB88 80BE023C */  lui        $v0, (0xBE800000 >> 16)
@@ -547,9 +547,9 @@ glabel func_0088F410
     /* 22E8 0088FC68 30B1040C */  jal        Set__7CSphereFfRC7CVector
     /* 22EC 0088FC6C F802A0AF */   sw        $zero, 0x2F8($sp)
     /* 22F0 0088FC70 993E023C */  lui        $v0, (0x3E99999A >> 16)
-    /* 22F4 0088FC74 6800043C */  lui        $a0, %hi(D_00686130)
+    /* 22F4 0088FC74 6800043C */  lui        $a0, %hi(ms_colModelDoor1__14CTempColModels)
     /* 22F8 0088FC78 9A994334 */  ori        $v1, $v0, (0x3E99999A & 0xFFFF)
-    /* 22FC 0088FC7C 30618424 */  addiu      $a0, $a0, %lo(D_00686130)
+    /* 22FC 0088FC7C 30618424 */  addiu      $a0, $a0, %lo(ms_colModelDoor1__14CTempColModels)
     /* 2300 0088FC80 99BF023C */  lui        $v0, (0xBF99999A >> 16)
     /* 2304 0088FC84 D002A3AF */  sw         $v1, 0x2D0($sp)
     /* 2308 0088FC88 9A994234 */  ori        $v0, $v0, (0xBF99999A & 0xFFFF)
@@ -567,16 +567,16 @@ glabel func_0088F410
     /* 2338 0088FCB8 9A994234 */  ori        $v0, $v0, (0xBF19999A & 0xFFFF)
     /* 233C 0088FCBC 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 2340 0088FCC0 E802A2AF */   sw        $v0, 0x2E8($sp)
-    /* 2344 0088FCC4 6800043C */  lui        $a0, %hi(D_00686160)
+    /* 2344 0088FCC4 6800043C */  lui        $a0, %hi(ms_colModelBumper1__14CTempColModels)
     /* 2348 0088FCC8 6800013C */  lui        $at, (0x686158 >> 16)
-    /* 234C 0088FCCC 60618424 */  addiu      $a0, $a0, %lo(D_00686160)
+    /* 234C 0088FCCC 60618424 */  addiu      $a0, $a0, %lo(ms_colModelBumper1__14CTempColModels)
     /* 2350 0088FCD0 04000524 */  addiu      $a1, $zero, 0x4
     /* 2354 0088FCD4 2D300000 */  daddu      $a2, $zero, $zero
     /* 2358 0088FCD8 2D380000 */  daddu      $a3, $zero, $zero
     /* 235C 0088FCDC 2D400000 */  daddu      $t0, $zero, $zero
     /* 2360 0088FCE0 2D480000 */  daddu      $t1, $zero, $zero
     /* 2364 0088FCE4 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2368 0088FCE8 28B0040C */  jal        func_0012C0A0
+    /* 2368 0088FCE8 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 236C 0088FCEC 586120A0 */   sb        $zero, (0x686158 & 0xFFFF)($at)
     /* 2370 0088FCF0 6800013C */  lui        $at, (0x68618C >> 16)
     /* 2374 0088FCF4 593F023C */  lui        $v0, (0x3F59999A >> 16)
@@ -664,11 +664,11 @@ glabel func_0088F410
     /* 24BC 0088FE3C 9A994334 */  ori        $v1, $v0, (0x3E99999A & 0xFFFF)
     /* 24C0 0088FE40 6002A4AF */  sw         $a0, 0x260($sp)
     /* 24C4 0088FE44 4C3E023C */  lui        $v0, (0x3E4CCCCD >> 16)
-    /* 24C8 0088FE48 6800043C */  lui        $a0, %hi(D_00686160)
+    /* 24C8 0088FE48 6800043C */  lui        $a0, %hi(ms_colModelBumper1__14CTempColModels)
     /* 24CC 0088FE4C CDCC4234 */  ori        $v0, $v0, (0x3E4CCCCD & 0xFFFF)
     /* 24D0 0088FE50 6402A3AF */  sw         $v1, 0x264($sp)
     /* 24D4 0088FE54 6802A2AF */  sw         $v0, 0x268($sp)
-    /* 24D8 0088FE58 60618424 */  addiu      $a0, $a0, %lo(D_00686160)
+    /* 24D8 0088FE58 60618424 */  addiu      $a0, $a0, %lo(ms_colModelBumper1__14CTempColModels)
     /* 24DC 0088FE5C 99BF023C */  lui        $v0, (0xBF99999A >> 16)
     /* 24E0 0088FE60 6002A627 */  addiu      $a2, $sp, 0x260
     /* 24E4 0088FE64 9A994334 */  ori        $v1, $v0, (0xBF99999A & 0xFFFF)
@@ -680,16 +680,16 @@ glabel func_0088F410
     /* 24FC 0088FE7C CDCC4234 */  ori        $v0, $v0, (0xBE4CCCCD & 0xFFFF)
     /* 2500 0088FE80 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 2504 0088FE84 7802A2AF */   sw        $v0, 0x278($sp)
-    /* 2508 0088FE88 6800043C */  lui        $a0, %hi(D_00686190)
+    /* 2508 0088FE88 6800043C */  lui        $a0, %hi(ms_colModelPanel1__14CTempColModels)
     /* 250C 0088FE8C 6800013C */  lui        $at, (0x686188 >> 16)
-    /* 2510 0088FE90 90618424 */  addiu      $a0, $a0, %lo(D_00686190)
+    /* 2510 0088FE90 90618424 */  addiu      $a0, $a0, %lo(ms_colModelPanel1__14CTempColModels)
     /* 2514 0088FE94 04000524 */  addiu      $a1, $zero, 0x4
     /* 2518 0088FE98 2D300000 */  daddu      $a2, $zero, $zero
     /* 251C 0088FE9C 2D380000 */  daddu      $a3, $zero, $zero
     /* 2520 0088FEA0 2D400000 */  daddu      $t0, $zero, $zero
     /* 2524 0088FEA4 2D480000 */  daddu      $t1, $zero, $zero
     /* 2528 0088FEA8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 252C 0088FEAC 28B0040C */  jal        func_0012C0A0
+    /* 252C 0088FEAC 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 2530 0088FEB0 886120A0 */   sb        $zero, (0x686188 & 0xFFFF)($at)
     /* 2534 0088FEB4 193E023C */  lui        $v0, (0x3E19999A >> 16)
     /* 2538 0088FEB8 6800013C */  lui        $at, (0x6861BC >> 16)
@@ -773,11 +773,11 @@ glabel func_0088F410
     /* 2670 0088FFF0 9A994334 */  ori        $v1, $v0, (0x3F19999A & 0xFFFF)
     /* 2674 0088FFF4 F001A4AF */  sw         $a0, 0x1F0($sp)
     /* 2678 0088FFF8 193E023C */  lui        $v0, (0x3E19999A >> 16)
-    /* 267C 0088FFFC 6800043C */  lui        $a0, %hi(D_00686190)
+    /* 267C 0088FFFC 6800043C */  lui        $a0, %hi(ms_colModelPanel1__14CTempColModels)
     /* 2680 00890000 9A994234 */  ori        $v0, $v0, (0x3E19999A & 0xFFFF)
     /* 2684 00890004 F401A3AF */  sw         $v1, 0x1F4($sp)
     /* 2688 00890008 F801A2AF */  sw         $v0, 0x1F8($sp)
-    /* 268C 0089000C 90618424 */  addiu      $a0, $a0, %lo(D_00686190)
+    /* 268C 0089000C 90618424 */  addiu      $a0, $a0, %lo(ms_colModelPanel1__14CTempColModels)
     /* 2690 00890010 99BE023C */  lui        $v0, (0xBE99999A >> 16)
     /* 2694 00890014 F001A627 */  addiu      $a2, $sp, 0x1F0
     /* 2698 00890018 9A994334 */  ori        $v1, $v0, (0xBE99999A & 0xFFFF)
@@ -789,16 +789,16 @@ glabel func_0088F410
     /* 26B0 00890030 9A994234 */  ori        $v0, $v0, (0xBE19999A & 0xFFFF)
     /* 26B4 00890034 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 26B8 00890038 0802A2AF */   sw        $v0, 0x208($sp)
-    /* 26BC 0089003C 6800043C */  lui        $a0, %hi(D_006861C0)
+    /* 26BC 0089003C 6800043C */  lui        $a0, %hi(ms_colModelBonnet1__14CTempColModels)
     /* 26C0 00890040 6800013C */  lui        $at, (0x6861B8 >> 16)
-    /* 26C4 00890044 C0618424 */  addiu      $a0, $a0, %lo(D_006861C0)
+    /* 26C4 00890044 C0618424 */  addiu      $a0, $a0, %lo(ms_colModelBonnet1__14CTempColModels)
     /* 26C8 00890048 04000524 */  addiu      $a1, $zero, 0x4
     /* 26CC 0089004C 2D300000 */  daddu      $a2, $zero, $zero
     /* 26D0 00890050 2D380000 */  daddu      $a3, $zero, $zero
     /* 26D4 00890054 2D400000 */  daddu      $t0, $zero, $zero
     /* 26D8 00890058 2D480000 */  daddu      $t1, $zero, $zero
     /* 26DC 0089005C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 26E0 00890060 28B0040C */  jal        func_0012C0A0
+    /* 26E0 00890060 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 26E4 00890064 B86120A0 */   sb        $zero, (0x6861B8 & 0xFFFF)($at)
     /* 26E8 00890068 6800013C */  lui        $at, (0x6861EC >> 16)
     /* 26EC 0089006C CCBE023C */  lui        $v0, (0xBECCCCCD >> 16)
@@ -887,11 +887,11 @@ glabel func_0088F410
     /* 2838 008901B8 9A994334 */  ori        $v1, $v0, (0x3F99999A & 0xFFFF)
     /* 283C 008901BC 8001A4AF */  sw         $a0, 0x180($sp)
     /* 2840 008901C0 993E023C */  lui        $v0, (0x3E99999A >> 16)
-    /* 2844 008901C4 6800043C */  lui        $a0, %hi(D_006861C0)
+    /* 2844 008901C4 6800043C */  lui        $a0, %hi(ms_colModelBonnet1__14CTempColModels)
     /* 2848 008901C8 9A994234 */  ori        $v0, $v0, (0x3E99999A & 0xFFFF)
     /* 284C 008901CC 8401A3AF */  sw         $v1, 0x184($sp)
     /* 2850 008901D0 8801A2AF */  sw         $v0, 0x188($sp)
-    /* 2854 008901D4 C0618424 */  addiu      $a0, $a0, %lo(D_006861C0)
+    /* 2854 008901D4 C0618424 */  addiu      $a0, $a0, %lo(ms_colModelBonnet1__14CTempColModels)
     /* 2858 008901D8 33BF023C */  lui        $v0, (0xBF333333 >> 16)
     /* 285C 008901DC 8001A627 */  addiu      $a2, $sp, 0x180
     /* 2860 008901E0 33334334 */  ori        $v1, $v0, (0xBF333333 & 0xFFFF)
@@ -903,16 +903,16 @@ glabel func_0088F410
     /* 2878 008901F8 9A994234 */  ori        $v0, $v0, (0xBE99999A & 0xFFFF)
     /* 287C 008901FC 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 2880 00890200 9801A2AF */   sw        $v0, 0x198($sp)
-    /* 2884 00890204 6800043C */  lui        $a0, %hi(D_006861F0)
+    /* 2884 00890204 6800043C */  lui        $a0, %hi(ms_colModelBoot1__14CTempColModels)
     /* 2888 00890208 6800013C */  lui        $at, (0x6861E8 >> 16)
-    /* 288C 0089020C F0618424 */  addiu      $a0, $a0, %lo(D_006861F0)
+    /* 288C 0089020C F0618424 */  addiu      $a0, $a0, %lo(ms_colModelBoot1__14CTempColModels)
     /* 2890 00890210 04000524 */  addiu      $a1, $zero, 0x4
     /* 2894 00890214 2D300000 */  daddu      $a2, $zero, $zero
     /* 2898 00890218 2D380000 */  daddu      $a3, $zero, $zero
     /* 289C 0089021C 2D400000 */  daddu      $t0, $zero, $zero
     /* 28A0 00890220 2D480000 */  daddu      $t1, $zero, $zero
     /* 28A4 00890224 2D500000 */  daddu      $t2, $zero, $zero
-    /* 28A8 00890228 28B0040C */  jal        func_0012C0A0
+    /* 28A8 00890228 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 28AC 0089022C E86120A0 */   sb        $zero, (0x6861E8 & 0xFFFF)($at)
     /* 28B0 00890230 6800013C */  lui        $at, (0x68621C >> 16)
     /* 28B4 00890234 CCBE023C */  lui        $v0, (0xBECCCCCD >> 16)
@@ -1002,11 +1002,11 @@ glabel func_0088F410
     /* 2A04 00890384 CDCC4334 */  ori        $v1, $v0, (0x3E4CCCCD & 0xFFFF)
     /* 2A08 00890388 1001A4AF */  sw         $a0, 0x110($sp)
     /* 2A0C 0089038C 993E023C */  lui        $v0, (0x3E99999A >> 16)
-    /* 2A10 00890390 6800043C */  lui        $a0, %hi(D_006861F0)
+    /* 2A10 00890390 6800043C */  lui        $a0, %hi(ms_colModelBoot1__14CTempColModels)
     /* 2A14 00890394 9A994234 */  ori        $v0, $v0, (0x3E99999A & 0xFFFF)
     /* 2A18 00890398 1401A3AF */  sw         $v1, 0x114($sp)
     /* 2A1C 0089039C 1801A2AF */  sw         $v0, 0x118($sp)
-    /* 2A20 008903A0 F0618424 */  addiu      $a0, $a0, %lo(D_006861F0)
+    /* 2A20 008903A0 F0618424 */  addiu      $a0, $a0, %lo(ms_colModelBoot1__14CTempColModels)
     /* 2A24 008903A4 33BF023C */  lui        $v0, (0xBF333333 >> 16)
     /* 2A28 008903A8 1001A627 */  addiu      $a2, $sp, 0x110
     /* 2A2C 008903AC 33334334 */  ori        $v1, $v0, (0xBF333333 & 0xFFFF)
@@ -1018,16 +1018,16 @@ glabel func_0088F410
     /* 2A44 008903C4 9A994234 */  ori        $v0, $v0, (0xBE99999A & 0xFFFF)
     /* 2A48 008903C8 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 2A4C 008903CC 2801A2AF */   sw        $v0, 0x128($sp)
-    /* 2A50 008903D0 6800043C */  lui        $a0, %hi(D_00686220)
+    /* 2A50 008903D0 6800043C */  lui        $a0, %hi(ms_colModelWheel1__14CTempColModels)
     /* 2A54 008903D4 6800013C */  lui        $at, (0x686218 >> 16)
-    /* 2A58 008903D8 20628424 */  addiu      $a0, $a0, %lo(D_00686220)
+    /* 2A58 008903D8 20628424 */  addiu      $a0, $a0, %lo(ms_colModelWheel1__14CTempColModels)
     /* 2A5C 008903DC 02000524 */  addiu      $a1, $zero, 0x2
     /* 2A60 008903E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 2A64 008903E4 2D380000 */  daddu      $a3, $zero, $zero
     /* 2A68 008903E8 2D400000 */  daddu      $t0, $zero, $zero
     /* 2A6C 008903EC 2D480000 */  daddu      $t1, $zero, $zero
     /* 2A70 008903F0 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2A74 008903F4 28B0040C */  jal        func_0012C0A0
+    /* 2A74 008903F4 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 2A78 008903F8 186220A0 */   sb        $zero, (0x686218 & 0xFFFF)($at)
     /* 2A7C 008903FC 6800013C */  lui        $at, (0x68624C >> 16)
     /* 2A80 00890400 99BE023C */  lui        $v0, (0xBE99999A >> 16)
@@ -1081,24 +1081,24 @@ glabel func_0088F410
     /* 2B40 008904C0 C800A4AF */  sw         $a0, 0xC8($sp)
     /* 2B44 008904C4 CCBE023C */  lui        $v0, (0xBECCCCCD >> 16)
     /* 2B48 008904C8 CDCC4234 */  ori        $v0, $v0, (0xBECCCCCD & 0xFFFF)
-    /* 2B4C 008904CC 6800043C */  lui        $a0, %hi(D_00686220)
+    /* 2B4C 008904CC 6800043C */  lui        $a0, %hi(ms_colModelWheel1__14CTempColModels)
     /* 2B50 008904D0 D000A3AF */  sw         $v1, 0xD0($sp)
-    /* 2B54 008904D4 20628424 */  addiu      $a0, $a0, %lo(D_00686220)
+    /* 2B54 008904D4 20628424 */  addiu      $a0, $a0, %lo(ms_colModelWheel1__14CTempColModels)
     /* 2B58 008904D8 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 2B5C 008904DC D000A527 */  addiu      $a1, $sp, 0xD0
     /* 2B60 008904E0 D800A2AF */  sw         $v0, 0xD8($sp)
     /* 2B64 008904E4 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 2B68 008904E8 C000A627 */   addiu     $a2, $sp, 0xC0
-    /* 2B6C 008904EC 6800043C */  lui        $a0, %hi(D_00686250)
+    /* 2B6C 008904EC 6800043C */  lui        $a0, %hi(ms_colModelBodyPart1__14CTempColModels)
     /* 2B70 008904F0 6800013C */  lui        $at, (0x686248 >> 16)
-    /* 2B74 008904F4 50628424 */  addiu      $a0, $a0, %lo(D_00686250)
+    /* 2B74 008904F4 50628424 */  addiu      $a0, $a0, %lo(ms_colModelBodyPart1__14CTempColModels)
     /* 2B78 008904F8 02000524 */  addiu      $a1, $zero, 0x2
     /* 2B7C 008904FC 2D300000 */  daddu      $a2, $zero, $zero
     /* 2B80 00890500 2D380000 */  daddu      $a3, $zero, $zero
     /* 2B84 00890504 2D400000 */  daddu      $t0, $zero, $zero
     /* 2B88 00890508 2D480000 */  daddu      $t1, $zero, $zero
     /* 2B8C 0089050C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2B90 00890510 28B0040C */  jal        func_0012C0A0
+    /* 2B90 00890510 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 2B94 00890514 486220A0 */   sb        $zero, (0x686248 & 0xFFFF)($at)
     /* 2B98 00890518 6800013C */  lui        $at, (0x68627C >> 16)
     /* 2B9C 0089051C 4C3E023C */  lui        $v0, (0x3E4CCCCD >> 16)
@@ -1148,26 +1148,26 @@ glabel func_0088F410
     /* 2C4C 008905CC 9A994334 */  ori        $v1, $v0, (0x3E99999A & 0xFFFF)
     /* 2C50 008905D0 7000A4AF */  sw         $a0, 0x70($sp)
     /* 2C54 008905D4 99BE023C */  lui        $v0, (0xBE99999A >> 16)
-    /* 2C58 008905D8 6800043C */  lui        $a0, %hi(D_00686250)
+    /* 2C58 008905D8 6800043C */  lui        $a0, %hi(ms_colModelBodyPart1__14CTempColModels)
     /* 2C5C 008905DC 9A994234 */  ori        $v0, $v0, (0xBE99999A & 0xFFFF)
     /* 2C60 008905E0 7400A3AF */  sw         $v1, 0x74($sp)
     /* 2C64 008905E4 7800A3AF */  sw         $v1, 0x78($sp)
-    /* 2C68 008905E8 50628424 */  addiu      $a0, $a0, %lo(D_00686250)
+    /* 2C68 008905E8 50628424 */  addiu      $a0, $a0, %lo(ms_colModelBodyPart1__14CTempColModels)
     /* 2C6C 008905EC 8000A2AF */  sw         $v0, 0x80($sp)
     /* 2C70 008905F0 7000A627 */  addiu      $a2, $sp, 0x70
     /* 2C74 008905F4 8400A2AF */  sw         $v0, 0x84($sp)
     /* 2C78 008905F8 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 2C7C 008905FC 8800A2AF */   sw        $v0, 0x88($sp)
-    /* 2C80 00890600 6800043C */  lui        $a0, %hi(D_00686280)
+    /* 2C80 00890600 6800043C */  lui        $a0, %hi(ms_colModelBodyPart2__14CTempColModels)
     /* 2C84 00890604 6800013C */  lui        $at, (0x686278 >> 16)
-    /* 2C88 00890608 80628424 */  addiu      $a0, $a0, %lo(D_00686280)
+    /* 2C88 00890608 80628424 */  addiu      $a0, $a0, %lo(ms_colModelBodyPart2__14CTempColModels)
     /* 2C8C 0089060C 02000524 */  addiu      $a1, $zero, 0x2
     /* 2C90 00890610 2D300000 */  daddu      $a2, $zero, $zero
     /* 2C94 00890614 2D380000 */  daddu      $a3, $zero, $zero
     /* 2C98 00890618 2D400000 */  daddu      $t0, $zero, $zero
     /* 2C9C 0089061C 2D480000 */  daddu      $t1, $zero, $zero
     /* 2CA0 00890620 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2CA4 00890624 28B0040C */  jal        func_0012C0A0
+    /* 2CA4 00890624 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 2CA8 00890628 786220A0 */   sb        $zero, (0x686278 & 0xFFFF)($at)
     /* 2CAC 0089062C 6800013C */  lui        $at, (0x6862AC >> 16)
     /* 2CB0 00890630 193E023C */  lui        $v0, (0x3E19999A >> 16)
@@ -1214,11 +1214,11 @@ glabel func_0088F410
     /* 2D54 008906D4 CDCC4334 */  ori        $v1, $v0, (0x3E4CCCCD & 0xFFFF)
     /* 2D58 008906D8 2000A4AF */  sw         $a0, 0x20($sp)
     /* 2D5C 008906DC 4CBE023C */  lui        $v0, (0xBE4CCCCD >> 16)
-    /* 2D60 008906E0 6800043C */  lui        $a0, %hi(D_00686280)
+    /* 2D60 008906E0 6800043C */  lui        $a0, %hi(ms_colModelBodyPart2__14CTempColModels)
     /* 2D64 008906E4 CDCC4234 */  ori        $v0, $v0, (0xBE4CCCCD & 0xFFFF)
     /* 2D68 008906E8 2400A3AF */  sw         $v1, 0x24($sp)
     /* 2D6C 008906EC 2800A3AF */  sw         $v1, 0x28($sp)
-    /* 2D70 008906F0 80628424 */  addiu      $a0, $a0, %lo(D_00686280)
+    /* 2D70 008906F0 80628424 */  addiu      $a0, $a0, %lo(ms_colModelBodyPart2__14CTempColModels)
     /* 2D74 008906F4 3000A2AF */  sw         $v0, 0x30($sp)
     /* 2D78 008906F8 2000A627 */  addiu      $a2, $sp, 0x20
     /* 2D7C 008906FC 3400A2AF */  sw         $v0, 0x34($sp)

@@ -9,6 +9,10 @@
    CMenuSystem::ActivateItems test char strings' first characters with lbu */
 #pragma unsigned_char on
 
+/* and without C++ exceptions: a new-expression keeps the constructor's return value (CFileLoader::LoadCollisionFile,
+   3c7b3c: move $s4, $v0 after CColModel's constructor), which Metrowerks does only with exceptions off */
+#pragma exceptions off
+
 #define __int64 long long
 #define __forceinline inline
 #define __inline inline

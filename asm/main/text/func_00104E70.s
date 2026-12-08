@@ -245,7 +245,7 @@ glabel func_00104E70
     /* 5370 001051F0 8C00A0E7 */  swc1       $f0, 0x8C($sp)
   .L001051F4:
     /* 5374 001051F4 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 5378 001051F8 681D040C */  jal        func_001075A0
+    /* 5378 001051F8 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
     /* 537C 001051FC 2D284002 */   daddu     $a1, $s2, $zero
   .L00105200:
     /* 5380 00105200 00008382 */  lb         $v1, 0x0($s4)

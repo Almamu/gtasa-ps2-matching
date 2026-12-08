@@ -1213,7 +1213,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 380308 00480188 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 38030C 0048018C 280000E6 */  swc1       $f0, 0x28($s0)
   .L00480190:
-    /* 380310 00480190 6CB80F0C */  jal        func_003EE1B0
+    /* 380310 00480190 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 380314 00480194 00000000 */   nop
     /* 380318 00480198 2D204000 */  daddu      $a0, $v0, $zero
     /* 38031C 0048019C 9000A527 */  addiu      $a1, $sp, 0x90

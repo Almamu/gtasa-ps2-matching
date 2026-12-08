@@ -30,8 +30,8 @@ glabel func_0038CA28
     /* 28CBEC 0038CA6C 64003226 */   addiu     $s2, $s1, 0x64
     /* 28CBF0 0038CA70 6400308E */  lw         $s0, 0x64($s1)
     /* 28CBF4 0038CA74 1D001212 */  beq        $s0, $s2, .L0038CAEC
-    /* 28CBF8 0038CA78 8200023C */   lui       $v0, %hi(D_008250B0)
-    /* 28CBFC 0038CA7C B0505324 */  addiu      $s3, $v0, %lo(D_008250B0)
+    /* 28CBF8 0038CA78 8200023C */   lui       $v0, %hi(ourGlobals)
+    /* 28CBFC 0038CA7C B0505324 */  addiu      $s3, $v0, %lo(ourGlobals)
     /* 28CC00 0038CA80 F4FF0926 */  addiu      $t1, $s0, -0xC
     /* 28CC04 0038CA84 00000000 */  nop
   .L0038CA88:

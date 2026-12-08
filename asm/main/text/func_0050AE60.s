@@ -182,8 +182,8 @@ glabel func_0050AE60
     /* 40B258 0050B0D8 1F006010 */  beqz       $v1, .L0050B158
     /* 40B25C 0050B0DC 00000000 */   nop
     /* 40B260 0050B0E0 36008282 */  lb         $v0, 0x36($s4)
-    /* 40B264 0050B0E4 6F00043C */  lui        $a0, %hi(D_006F5090)
-    /* 40B268 0050B0E8 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 40B264 0050B0E4 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
+    /* 40B268 0050B0E8 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 40B26C 0050B0EC C0D38527 */  addiu      $a1, $gp, %gp_rel(D_006685B0)
     /* 40B270 0050B0F0 01004224 */  addiu      $v0, $v0, 0x1
     /* 40B274 0050B0F4 360082A2 */  sb         $v0, 0x36($s4)

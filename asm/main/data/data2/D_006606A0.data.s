@@ -10,7 +10,7 @@ dlabel __vt__28CTaskSimpleCarSlowDragPedOut
     /* 560820 006606A0 00000000 */ .word 0x00000000
     /* 560824 006606A4 00000000 */ .word 0x00000000
     /* 560828 006606A8 A0AA4300 */ .word func_0043AAA0
-    /* 56082C 006606AC 50ED4300 */ .word func_0043ED50
+    /* 56082C 006606AC 50ED4300 */ .word Clone__28CTaskSimpleCarSlowDragPedOutCFv
     /* 560830 006606B0 90FA1F00 */ .word func_001FFA90
     /* 560834 006606B4 A0FA1F00 */ .word func_001FFAA0
     /* 560838 006606B8 A0ED4300 */ .word func_0043EDA0

@@ -224,7 +224,7 @@ glabel PlayGunSounds__20CAEWeaponAudioEntityFP9CPhysicalsssssifff
     /* 49723C 005970BC 46B60046 */   mov.s     $f25, $f22
   .L005970C0:
     /* 497240 005970C0 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 497244 005970C4 605D150C */  jal        func_00557580
+    /* 497244 005970C4 605D150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP10CPlaceable
     /* 497248 005970C8 2D286002 */   daddu     $a1, $s3, $zero
     /* 49724C 005970CC B000A227 */  addiu      $v0, $sp, 0xB0
     /* 497250 005970D0 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -507,7 +507,7 @@ glabel PlayGunSounds__20CAEWeaponAudioEntityFP9CPhysicalsssssifff
     /* 497654 005974D4 00000000 */  nop
   .L005974D8:
     /* 497658 005974D8 2D286002 */  daddu      $a1, $s3, $zero
-    /* 49765C 005974DC 605D150C */  jal        func_00557580
+    /* 49765C 005974DC 605D150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP10CPlaceable
     /* 497660 005974E0 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 497664 005974E4 B000A227 */  addiu      $v0, $sp, 0xB0
     /* 497668 005974E8 000042C4 */  lwc1       $f2, 0x0($v0)

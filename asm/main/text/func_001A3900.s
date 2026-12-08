@@ -186,7 +186,7 @@ glabel func_001A3900
     /* A3CE8 001A3B68 00000000 */   nop
     /* A3CEC 001A3B6C 0000318E */  lw         $s1, 0x0($s1)
     /* A3CF0 001A3B70 0C05048E */  lw         $a0, 0x50C($s0)
-    /* A3CF4 001A3B74 DC1E040C */  jal        func_00107B70
+    /* A3CF4 001A3B74 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* A3CF8 001A3B78 2D282002 */   daddu     $a1, $s1, $zero
     /* A3CFC 001A3B7C 0C00428C */  lw         $v0, 0xC($v0)
     /* A3D00 001A3B80 1000638E */  lw         $v1, 0x10($s3)

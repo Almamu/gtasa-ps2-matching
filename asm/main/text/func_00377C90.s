@@ -78,8 +78,8 @@ glabel RpClumpDestroy
     /* 277EFC 00377D7C 00000000 */   nop
     /* 277F00 00377D80 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
   .L00377D84:
-    /* 277F04 00377D84 8200043C */  lui        $a0, %hi(D_008250B0)
-    /* 277F08 00377D88 B0508424 */  addiu      $a0, $a0, %lo(D_008250B0)
+    /* 277F04 00377D84 8200043C */  lui        $a0, %hi(ourGlobals)
+    /* 277F08 00377D88 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
     /* 277F0C 00377D8C 2D284002 */  daddu      $a1, $s2, $zero
     /* 277F10 00377D90 21186400 */  addu       $v1, $v1, $a0
     /* 277F14 00377D94 4801828C */  lw         $v0, 0x148($a0)

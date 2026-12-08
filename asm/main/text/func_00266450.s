@@ -12,6 +12,6 @@ nonmatching func_00266450, 0xC
 glabel func_00266450
     /* 1665D0 00266450 2D288000 */  daddu      $a1, $a0, $zero
     /* 1665D4 00266454 30CB0408 */  j          func_00132CC0
-    /* 1665D8 00266458 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 1665D8 00266458 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
 endlabel func_00266450
     /* 1665DC 0026645C 00000000 */  nop

@@ -25,6 +25,6 @@ dlabel __vt__16CEventFireNearby
     /* 55DC0C 0065DA8C 20F41300 */ .word func_0013F420
     /* 55DC10 0065DA90 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DC14 0065DA94 30F41300 */ .word func_0013F430
-    /* 55DC18 0065DA98 20C13E00 */ .word func_003EC120
+    /* 55DC18 0065DA98 20C13E00 */ .word CloneEditable__16CEventFireNearbyCFv
     /* 55DC1C 0065DA9C 00000000 */ .word 0x00000000
 enddlabel __vt__16CEventFireNearby

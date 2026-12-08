@@ -13,9 +13,9 @@ glabel func_0037D170
     /* 27D2F0 0037D170 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 27D2F4 0037D174 B811838F */  lw         $v1, %gp_rel(D_0066C3A8)($gp)
     /* 27D2F8 0037D178 2000B17F */  sq         $s1, 0x20($sp)
-    /* 27D2FC 0037D17C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 27D2FC 0037D17C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 27D300 0037D180 3000B07F */  sq         $s0, 0x30($sp)
-    /* 27D304 0037D184 B0505124 */  addiu      $s1, $v0, %lo(D_008250B0)
+    /* 27D304 0037D184 B0505124 */  addiu      $s1, $v0, %lo(ourGlobals)
     /* 27D308 0037D188 1000B27F */  sq         $s2, 0x10($sp)
     /* 27D30C 0037D18C 21187100 */  addu       $v1, $v1, $s1
     /* 27D310 0037D190 0000BFFF */  sd         $ra, 0x0($sp)

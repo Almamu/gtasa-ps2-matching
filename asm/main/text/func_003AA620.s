@@ -83,7 +83,7 @@ glabel func_003AA620
     /* 2AA89C 003AA71C 0400A214 */  bne        $a1, $v0, .L003AA730
     /* 2AA8A0 003AA720 00000000 */   nop
     /* 2AA8A4 003AA724 12000010 */  b          .L003AA770
-    /* 2AA8A8 003AA728 E4098693 */   lbu       $a2, %gp_rel(D_0066BBD4)($gp)
+    /* 2AA8A8 003AA728 E4098693 */   lbu       $a2, %gp_rel(ms_currentCol__17CVehicleModelInfo)($gp)
     /* 2AA8AC 003AA72C 00000000 */  nop
   .L003AA730:
     /* 2AA8B0 003AA730 AF00023C */  lui        $v0, (0xAF00FF >> 16)

@@ -47,7 +47,7 @@ glabel func_0048F910
     /* 38FB14 0048F994 2D28A002 */   daddu     $a1, $s5, $zero
   .L0048F998:
     /* 38FB18 0048F998 2D284000 */  daddu      $a1, $v0, $zero
-    /* 38FB1C 0048F99C F07C100C */  jal        func_0041F3C0
+    /* 38FB1C 0048F99C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 38FB20 0048F9A0 2D200002 */   daddu     $a0, $s0, $zero
     /* 38FB24 0048F9A4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 38FB28 0048F9A8 60000424 */   addiu     $a0, $zero, 0x60
@@ -60,7 +60,7 @@ glabel func_0048F910
     /* 38FB44 0048F9C4 00000000 */  nop
   .L0048F9C8:
     /* 38FB48 0048F9C8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 38FB4C 0048F9CC F07C100C */  jal        func_0041F3C0
+    /* 38FB4C 0048F9CC F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 38FB50 0048F9D0 2D284000 */   daddu     $a1, $v0, $zero
     /* 38FB54 0048F9D4 7802238E */  lw         $v1, 0x278($s1)
     /* 38FB58 0048F9D8 07006010 */  beqz       $v1, .L0048F9F8
@@ -114,7 +114,7 @@ glabel func_0048F910
     /* 38FC04 0048FA84 2D380000 */   daddu     $a3, $zero, $zero
   .L0048FA88:
     /* 38FC08 0048FA88 2D284000 */  daddu      $a1, $v0, $zero
-    /* 38FC0C 0048FA8C F07C100C */  jal        func_0041F3C0
+    /* 38FC0C 0048FA8C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 38FC10 0048FA90 2D200002 */   daddu     $a0, $s0, $zero
     /* 38FC14 0048FA94 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 38FC18 0048FA98 60000424 */   addiu     $a0, $zero, 0x60
@@ -127,7 +127,7 @@ glabel func_0048F910
     /* 38FC34 0048FAB4 00000000 */  nop
   .L0048FAB8:
     /* 38FC38 0048FAB8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 38FC3C 0048FABC F07C100C */  jal        func_0041F3C0
+    /* 38FC3C 0048FABC F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 38FC40 0048FAC0 2D284000 */   daddu     $a1, $v0, $zero
     /* 38FC44 0048FAC4 EC01238E */  lw         $v1, 0x1EC($s1)
     /* 38FC48 0048FAC8 07006010 */  beqz       $v1, .L0048FAE8

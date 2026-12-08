@@ -138,7 +138,7 @@ glabel CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 356598 00456418 2D380000 */   daddu     $a3, $zero, $zero
     /* 35659C 0045641C 2D284000 */  daddu      $a1, $v0, $zero
   .L00456420:
-    /* 3565A0 00456420 F07C100C */  jal        func_0041F3C0
+    /* 3565A0 00456420 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3565A4 00456424 2D200002 */   daddu     $a0, $s0, $zero
     /* 3565A8 00456428 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3565AC 0045642C 20000424 */   addiu     $a0, $zero, 0x20
@@ -149,11 +149,11 @@ glabel CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 3565C0 00456440 00608344 */  mtc1       $v1, $f12
     /* 3565C4 00456444 2D204000 */  daddu      $a0, $v0, $zero
     /* 3565C8 00456448 04000624 */  addiu      $a2, $zero, 0x4
-    /* 3565CC 0045644C 4CF40F0C */  jal        func_003FD130
+    /* 3565CC 0045644C 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3565D0 00456450 2D380000 */   daddu     $a3, $zero, $zero
     /* 3565D4 00456454 2D284000 */  daddu      $a1, $v0, $zero
   .L00456458:
-    /* 3565D8 00456458 F07C100C */  jal        func_0041F3C0
+    /* 3565D8 00456458 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3565DC 0045645C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3565E0 00456460 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3565E4 00456464 20000424 */   addiu     $a0, $zero, 0x20
@@ -174,7 +174,7 @@ glabel CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 356620 004564A0 000062AE */  sw         $v0, 0x0($s3)
   .L004564A4:
     /* 356624 004564A4 2D286002 */  daddu      $a1, $s3, $zero
-    /* 356628 004564A8 F07C100C */  jal        func_0041F3C0
+    /* 356628 004564A8 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 35662C 004564AC 2D200002 */   daddu     $a0, $s0, $zero
     /* 356630 004564B0 2D282002 */  daddu      $a1, $s1, $zero
     /* 356634 004564B4 2D204002 */  daddu      $a0, $s2, $zero
@@ -194,7 +194,7 @@ glabel CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 35666C 004564EC 2D400000 */   daddu     $t0, $zero, $zero
     /* 356670 004564F0 2D284000 */  daddu      $a1, $v0, $zero
   .L004564F4:
-    /* 356674 004564F4 F07C100C */  jal        func_0041F3C0
+    /* 356674 004564F4 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 356678 004564F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 35667C 004564FC 59000010 */  b          .L00456664
     /* 356680 00456500 2D100002 */   daddu     $v0, $s0, $zero

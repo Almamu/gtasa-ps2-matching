@@ -10,8 +10,8 @@
 nonmatching func_0054BAC0, 0xC
 
 glabel func_0054BAC0
-    /* 44BC40 0054BAC0 6300033C */  lui        $v1, %hi(D_0062AF88)
+    /* 44BC40 0054BAC0 6300033C */  lui        $v1, %hi(_impure_ptr)
     /* 44BC44 0054BAC4 0800E003 */  jr         $ra
-    /* 44BC48 0054BAC8 88AF628C */   lw        $v0, %lo(D_0062AF88)($v1)
+    /* 44BC48 0054BAC8 88AF628C */   lw        $v0, %lo(_impure_ptr)($v1)
 endlabel func_0054BAC0
     /* 44BC4C 0054BACC 00000000 */  nop

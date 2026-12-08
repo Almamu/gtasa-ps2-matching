@@ -251,7 +251,7 @@ glabel func_002BE050
     /* 1BE560 002BE3E0 7C07248C */  lw         $a0, %lo(D_0084077C)($at)
     /* 1BE564 002BE3E4 5801A2E7 */  swc1       $f2, 0x158($sp)
     /* 1BE568 002BE3E8 5C01A1E7 */  swc1       $f1, 0x15C($sp)
-    /* 1BE56C 002BE3EC 7C560F0C */  jal        func_003D59F0
+    /* 1BE56C 002BE3EC 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 1BE570 002BE3F0 6001A0E7 */   swc1      $f0, 0x160($sp)
     /* 1BE574 002BE3F4 00000000 */  nop
   .L002BE3F8:
@@ -518,7 +518,7 @@ glabel func_002BE050
     /* 1BE950 002BE7D0 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 1BE954 002BE7D4 00708344 */  mtc1       $v1, $f14
     /* 1BE958 002BE7D8 00788244 */  mtc1       $v0, $f15
-    /* 1BE95C 002BE7DC 7C560F0C */  jal        func_003D59F0
+    /* 1BE95C 002BE7DC 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 1BE960 002BE7E0 2D400000 */   daddu     $t0, $zero, $zero
     /* 1BE964 002BE7E4 12000010 */  b          .L002BE830
     /* 1BE968 002BE7E8 00000000 */   nop
@@ -538,7 +538,7 @@ glabel func_002BE050
     /* 1BE99C 002BE81C 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 1BE9A0 002BE820 00708344 */  mtc1       $v1, $f14
     /* 1BE9A4 002BE824 00788244 */  mtc1       $v0, $f15
-    /* 1BE9A8 002BE828 7C560F0C */  jal        func_003D59F0
+    /* 1BE9A8 002BE828 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 1BE9AC 002BE82C 2D400000 */   daddu     $t0, $zero, $zero
   .L002BE830:
     /* 1BE9B0 002BE830 01003126 */  addiu      $s1, $s1, 0x1
@@ -709,7 +709,7 @@ glabel func_002BE050
     /* 1BEC24 002BEAA4 7C07248C */  lw         $a0, %lo(D_0084077C)($at)
     /* 1BEC28 002BEAA8 8801A2E7 */  swc1       $f2, 0x188($sp)
     /* 1BEC2C 002BEAAC 8C01A1E7 */  swc1       $f1, 0x18C($sp)
-    /* 1BEC30 002BEAB0 7C560F0C */  jal        func_003D59F0
+    /* 1BEC30 002BEAB0 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 1BEC34 002BEAB4 9001A0E7 */   swc1      $f0, 0x190($sp)
   .L002BEAB8:
     /* 1BEC38 002BEAB8 B000BFDF */  ld         $ra, 0xB0($sp)

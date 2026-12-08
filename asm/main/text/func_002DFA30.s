@@ -113,7 +113,7 @@ glabel func_002DFA30
     /* 1DFD2C 002DFBAC 00000000 */  nop
   .L002DFBB0:
     /* 1DFD30 002DFBB0 0000258E */  lw         $a1, 0x0($s1)
-    /* 1DFD34 002DFBB4 D4C58397 */  lhu        $v1, %gp_rel(D_006677C4)($gp)
+    /* 1DFD34 002DFBB4 D4C58397 */  lhu        $v1, %gp_rel(MI_OYSTER)($gp)
     /* 1DFD38 002DFBB8 2200A284 */  lh         $v0, 0x22($a1)
     /* 1DFD3C 002DFBBC 08006214 */  bne        $v1, $v0, .L002DFBE0
     /* 1DFD40 002DFBC0 00000000 */   nop
@@ -251,7 +251,7 @@ glabel func_002DFA30
     /* 1DFF38 002DFDB8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1DFF3C 002DFDBC 2D282002 */   daddu     $a1, $s1, $zero
     /* 1DFF40 002DFDC0 18004496 */  lhu        $a0, 0x18($s2)
-    /* 1DFF44 002DFDC4 54C48397 */  lhu        $v1, %gp_rel(D_00667644)($gp)
+    /* 1DFF44 002DFDC4 54C48397 */  lhu        $v1, %gp_rel(MI_PICKUP_BONUS)($gp)
     /* 1DFF48 002DFDC8 05008314 */  bne        $a0, $v1, .L002DFDE0
     /* 1DFF4C 002DFDCC 00000000 */   nop
     /* 1DFF50 002DFDD0 0800448E */  lw         $a0, 0x8($s2)

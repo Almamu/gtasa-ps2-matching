@@ -73,7 +73,7 @@ glabel func_00658CD0
     /* 558F40 00658DC0 3050080C */  jal        __ct__7CCameraFv
     /* 558F44 00658DC4 78CB22AC */   sw        $v0, %lo(D_0064CB78)($at)
     /* 558F48 00658DC8 7000043C */  lui        $a0, %hi(gIdleCam)
-    /* 558F4C 00658DCC 8C1A080C */  jal        func_00206A30
+    /* 558F4C 00658DCC 8C1A080C */  jal        Init__8CIdleCamFv
     /* 558F50 00658DD0 C0F38424 */   addiu     $a0, $a0, %lo(gIdleCam)
     /* 558F54 00658DD4 7000013C */  lui        $at, %hi(D_006FF460)
     /* 558F58 00658DD8 10270224 */  addiu      $v0, $zero, 0x2710
@@ -136,7 +136,7 @@ glabel func_00658CD0
     /* 55903C 00658EBC F4F421E4 */  swc1       $f1, %lo(D_006FF4F4)($at)
     /* 559040 00658EC0 588180C7 */  lwc1       $f0, %gp_rel(D_00663348)($gp)
     /* 559044 00658EC4 7000013C */  lui        $at, %hi(D_006FF4F8)
-    /* 559048 00658EC8 28A3080C */  jal        func_00228CA0
+    /* 559048 00658EC8 28A3080C */  jal        SetDefault__16CHeliCamSettingsFv
     /* 55904C 00658ECC F8F420E4 */   swc1      $f0, %lo(D_006FF4F8)($at)
     /* 559050 00658ED0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 559054 00658ED4 0800E003 */  jr         $ra

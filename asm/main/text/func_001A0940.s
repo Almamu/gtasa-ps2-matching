@@ -134,7 +134,7 @@ glabel func_001A0940
     /* A0C94 001A0B14 C40700AE */   sw        $zero, 0x7C4($s0)
     /* A0C98 001A0B18 04004010 */  beqz       $v0, .L001A0B2C
     /* A0C9C 001A0B1C 2D284000 */   daddu     $a1, $v0, $zero
-    /* A0CA0 001A0B20 C4C7110C */  jal        func_00471F10
+    /* A0CA0 001A0B20 C4C7110C */  jal        __ct__18CTaskComplexFacialFv
     /* A0CA4 001A0B24 2D204000 */   daddu     $a0, $v0, $zero
     /* A0CA8 001A0B28 2D284000 */  daddu      $a1, $v0, $zero
   .L001A0B2C:

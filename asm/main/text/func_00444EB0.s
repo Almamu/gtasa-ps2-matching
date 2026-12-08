@@ -27,7 +27,7 @@ glabel func_00444EB0
     /* 345068 00444EE8 01000224 */  addiu      $v0, $zero, 0x1
     /* 34506C 00444EEC 8000A427 */  addiu      $a0, $sp, 0x80
     /* 345070 00444EF0 9800A2A3 */  sb         $v0, 0x98($sp)
-    /* 345074 00444EF4 C0E2100C */  jal        func_00438B00
+    /* 345074 00444EF4 C0E2100C */  jal        ProcessPed__30CTaskSimpleCarSetPedInAsDriverFP4CPed
     /* 345078 00444EF8 2D288002 */   daddu     $a1, $s4, $zero
     /* 34507C 00444EFC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 345080 00444F00 24000424 */   addiu     $a0, $zero, 0x24

@@ -15,7 +15,7 @@ glabel func_0059D3E0
     /* 49D568 0059D3E8 2000B27F */  sq         $s2, 0x20($sp)
     /* 49D56C 0059D3EC 1000B17F */  sq         $s1, 0x10($sp)
     /* 49D570 0059D3F0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 49D574 0059D3F4 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 49D574 0059D3F4 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 49D578 0059D3F8 75006014 */  bnez       $v1, .L0059D5D0
     /* 49D57C 0059D3FC 8900033C */   lui       $v1, %hi(D_0088D86A)
     /* 49D580 0059D400 0A000624 */  addiu      $a2, $zero, 0xA

@@ -28,8 +28,8 @@ glabel func_004FD9C8
     /* 3FDB84 004FDA04 0000A2AF */  sw         $v0, 0x0($sp)
     /* 3FDB88 004FDA08 0400A38F */  lw         $v1, 0x4($sp)
     /* 3FDB8C 004FDA0C 12004310 */  beq        $v0, $v1, .L004FDA58
-    /* 3FDB90 004FDA10 8200023C */   lui       $v0, %hi(D_008250B0)
-    /* 3FDB94 004FDA14 B0505324 */  addiu      $s3, $v0, %lo(D_008250B0)
+    /* 3FDB90 004FDA10 8200023C */   lui       $v0, %hi(ourGlobals)
+    /* 3FDB94 004FDA14 B0505324 */  addiu      $s3, $v0, %lo(ourGlobals)
   .L004FDA18:
     /* 3FDB98 004FDA18 0000A28F */  lw         $v0, 0x0($sp)
     /* 3FDB9C 004FDA1C 0000508C */  lw         $s0, 0x0($v0)

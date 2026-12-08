@@ -58,11 +58,11 @@ glabel DisplayGridMenu__11CMenuSystemFUcUc
     /* 42E53C 0052E3BC 40080146 */  add.s      $f1, $f1, $f1
   .L0052E3C0:
     /* 42E540 0052E3C0 FC03A0C4 */  lwc1       $f0, 0x3FC($a1)
-    /* 42E544 0052E3C4 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 42E544 0052E3C4 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 42E548 0052E3C8 0C04A2C4 */  lwc1       $f2, 0x40C($a1)
     /* 42E54C 0052E3CC 2D382002 */  daddu      $a3, $s1, $zero
     /* 42E550 0052E3D0 1004A3C4 */  lwc1       $f3, 0x410($a1)
-    /* 42E554 0052E3D4 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 42E554 0052E3D4 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 42E558 0052E3D8 2D300000 */  daddu      $a2, $zero, $zero
     /* 42E55C 0052E3DC D800A827 */  addiu      $t0, $sp, 0xD8
     /* 42E560 0052E3E0 2D480000 */  daddu      $t1, $zero, $zero

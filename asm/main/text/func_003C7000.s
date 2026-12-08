@@ -62,11 +62,11 @@ glabel func_003C7000
   .L003C70C0:
     /* 2C7240 003C70C0 7000013C */  lui        $at, %hi(D_006FFB3C)
     /* 2C7244 003C70C4 3CFB258C */  lw         $a1, %lo(D_006FFB3C)($at)
-    /* 2C7248 003C70C8 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 2C7248 003C70C8 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 2C724C 003C70CC 7000013C */  lui        $at, %hi(D_006FFB40)
     /* 2C7250 003C70D0 40FB268C */  lw         $a2, %lo(D_006FFB40)($at)
     /* 2C7254 003C70D4 A004090C */  jal        func_00241280
-    /* 2C7258 003C70D8 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 2C7258 003C70D8 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 2C725C 003C70DC 00000000 */  nop
   .L003C70E0:
     /* 2C7260 003C70E0 0000BFDF */  ld         $ra, 0x0($sp)

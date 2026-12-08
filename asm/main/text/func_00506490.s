@@ -11,10 +11,10 @@ nonmatching func_00506490, 0xB4
 
 glabel func_00506490
     /* 406610 00506490 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 406614 00506494 8200013C */  lui        $at, %hi(D_008250B0)
+    /* 406614 00506494 8200013C */  lui        $at, %hi(ourGlobals)
     /* 406618 00506498 1000BFFF */  sd         $ra, 0x10($sp)
     /* 40661C 0050649C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 406620 005064A0 B050228C */  lw         $v0, %lo(D_008250B0)($at)
+    /* 406620 005064A0 B050228C */  lw         $v0, %lo(ourGlobals)($at)
     /* 406624 005064A4 4CFE0C0C */  jal        RwFrameGetLTM
     /* 406628 005064A8 0400448C */   lw        $a0, 0x4($v0)
     /* 40662C 005064AC 8600043C */  lui        $a0, %hi(D_008646E0)

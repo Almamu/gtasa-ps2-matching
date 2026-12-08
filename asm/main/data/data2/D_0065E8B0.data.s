@@ -18,7 +18,7 @@ dlabel __vt__46CTaskComplexUseClosestFreeScriptedAttractorRun
     /* 55EA50 0065E8D0 C0F71900 */ .word func_0019F7C0
     /* 55EA54 0065E8D4 20CC3F00 */ .word func_003FCC20
     /* 55EA58 0065E8D8 00254200 */ .word func_00422500
-    /* 55EA5C 0065E8DC 10254200 */ .word func_00422510
+    /* 55EA5C 0065E8DC 10254200 */ .word CreateFirstSubTask__43CTaskComplexUseClosestFreeScriptedAttractorFP4CPed
     /* 55EA60 0065E8E0 D0284200 */ .word func_004228D0
     /* 55EA64 0065E8E4 00000000 */ .word 0x00000000
     /* 55EA68 0065E8E8 00000000 */ .word 0x00000000

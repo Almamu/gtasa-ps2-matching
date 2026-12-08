@@ -17,8 +17,8 @@ dlabel D_0065FDA0
     /* 55FF3C 0065FDBC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FF40 0065FDC0 C0F71900 */ .word func_0019F7C0
     /* 55FF44 0065FDC4 20CC3F00 */ .word func_003FCC20
-    /* 55FF48 0065FDC8 C0264300 */ .word func_004326C0
-    /* 55FF4C 0065FDCC 50274300 */ .word func_00432750
+    /* 55FF48 0065FDC8 C0264300 */ .word CreateNextSubTask__27CTaskComplexDrivePointRouteFP4CPed
+    /* 55FF4C 0065FDCC 50274300 */ .word CreateFirstSubTask__27CTaskComplexDrivePointRouteFP4CPed
     /* 55FF50 0065FDD0 C0274300 */ .word func_004327C0
     /* 55FF54 0065FDD4 00000000 */ .word 0x00000000
     /* 55FF58 0065FDD8 00000000 */ .word 0x00000000

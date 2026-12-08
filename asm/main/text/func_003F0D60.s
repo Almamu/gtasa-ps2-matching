@@ -228,7 +228,7 @@ glabel func_003F0D60
     /* 2F1204 003F1084 06001324 */  addiu      $s3, $zero, 0x6
   .L003F1088:
     /* 2F1208 003F1088 0000428E */  lw         $v0, 0x0($s2)
-    /* 2F120C 003F108C D40D120C */  jal        func_00483750
+    /* 2F120C 003F108C D40D120C */  jal        IsPedGoingForCarDoor__16CPedIntelligenceFv
     /* 2F1210 003F1090 B404448C */   lw        $a0, 0x4B4($v0)
     /* 2F1214 003F1094 FF005530 */  andi       $s5, $v0, 0xFF
     /* 2F1218 003F1098 A4F20F0C */  jal        __nw__5CTaskFUi

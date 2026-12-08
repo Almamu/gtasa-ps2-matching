@@ -169,13 +169,13 @@ glabel func_00213B30
     /* 113EF8 00213D78 2D200000 */   daddu     $a0, $zero, $zero
     /* 113EFC 00213D7C D823090C */  jal        GetPad__4CPadFi
     /* 113F00 00213D80 00000000 */   nop
-    /* 113F04 00213D84 0825090C */  jal        func_00249420
+    /* 113F04 00213D84 0825090C */  jal        GetLookLeft__4CPadFv
     /* 113F08 00213D88 2D204000 */   daddu     $a0, $v0, $zero
     /* 113F0C 00213D8C 0D004014 */  bnez       $v0, .L00213DC4
     /* 113F10 00213D90 2D200000 */   daddu     $a0, $zero, $zero
     /* 113F14 00213D94 D823090C */  jal        GetPad__4CPadFi
     /* 113F18 00213D98 00000000 */   nop
-    /* 113F1C 00213D9C 3025090C */  jal        func_002494C0
+    /* 113F1C 00213D9C 3025090C */  jal        GetLookRight__4CPadFv
     /* 113F20 00213DA0 2D204000 */   daddu     $a0, $v0, $zero
     /* 113F24 00213DA4 07004014 */  bnez       $v0, .L00213DC4
     /* 113F28 00213DA8 00000000 */   nop

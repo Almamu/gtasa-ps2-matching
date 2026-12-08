@@ -18,7 +18,7 @@ glabel func_002A7810
     /* 1A79A4 002A7824 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1A79A8 002A7828 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A79AC 002A782C 46650046 */  mov.s      $f21, $f12
-    /* 1A79B0 002A7830 389C0A0C */  jal        func_002A70E0
+    /* 1A79B0 002A7830 389C0A0C */  jal        ProcessCurrentString__5CFontFUcffPc
     /* 1A79B4 002A7834 066D0046 */   mov.s     $f20, $f13
     /* 1A79B8 002A7838 7C00013C */  lui        $at, %hi(D_007C2429)
     /* 1A79BC 002A783C 3C240200 */  dsll32     $a0, $v0, 16

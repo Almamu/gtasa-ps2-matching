@@ -10,7 +10,7 @@
 nonmatching func_002B4BB0, 0x8
 
 glabel func_002B4BB0
-    /* 1B4D30 002B4BB0 D49F0508 */  j          func_00167F50
+    /* 1B4D30 002B4BB0 D49F0508 */  j          Render__8CVehicleFv
     /* 1B4D34 002B4BB4 00000000 */   nop
 endlabel func_002B4BB0
     /* 1B4D38 002B4BB8 00000000 */  nop

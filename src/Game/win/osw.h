@@ -25,8 +25,9 @@ extern CGamma gamma;
 
 // osw.cpp's globals that other units read (PsGlobal and AllValidWinJoys are in win.h, with their types)
 extern bool8 bGammaSaved;  // whether savedGamma holds the ramp in use before the game changed it
-// libGTASA's int PC_Scratch[16384]; PC's is 16384 bytes (osw.cpp)
-extern int32 PC_Scratch[4096];
+// libGTASA's int PC_Scratch[16384]; PC's is 16384 bytes (osw.cpp). The PS2's is the EE's 16 KB scratchpad RAM at
+// 0x70000000 (CFileLoader::LoadLine, 3c7250: lui 0x7000)
+#define PC_Scratch ((int32 *)0x70000000)
 extern "C" struct _D3DGAMMARAMP savedGamma;  // a D3DGAMMARAMP (d3d9types.h)
 extern uint32 gGameState;  // GameState.h's values
 

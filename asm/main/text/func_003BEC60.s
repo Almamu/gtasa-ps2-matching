@@ -291,7 +291,7 @@ glabel func_003BEC60
     /* 2BF1F4 003BF074 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 2BF1F8 003BF078 2D208002 */  daddu      $a0, $s4, $zero
     /* 2BF1FC 003BF07C 2D306002 */  daddu      $a2, $s3, $zero
-    /* 2BF200 003BF080 74FD0E0C */  jal        func_003BF5D0
+    /* 2BF200 003BF080 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BF204 003BF084 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 2BF208 003BF088 2D804000 */  daddu      $s0, $v0, $zero
     /* 2BF20C 003BF08C 7000A427 */  addiu      $a0, $sp, 0x70
@@ -330,7 +330,7 @@ glabel func_003BEC60
     /* 2BF288 003BF108 F3004010 */  beqz       $v0, .L003BF4D8
     /* 2BF28C 003BF10C 2D208002 */   daddu     $a0, $s4, $zero
     /* 2BF290 003BF110 16050524 */  addiu      $a1, $zero, 0x516
-    /* 2BF294 003BF114 74FD0E0C */  jal        func_003BF5D0
+    /* 2BF294 003BF114 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BF298 003BF118 2D306002 */   daddu     $a2, $s3, $zero
     /* 2BF29C 003BF11C EE000010 */  b          .L003BF4D8
     /* 2BF2A0 003BF120 2D904000 */   daddu     $s2, $v0, $zero
@@ -377,14 +377,14 @@ glabel func_003BEC60
     /* 2BF334 003BF1B4 06004010 */  beqz       $v0, .L003BF1D0
     /* 2BF338 003BF1B8 2D208002 */   daddu     $a0, $s4, $zero
     /* 2BF33C 003BF1BC DB000524 */  addiu      $a1, $zero, 0xDB
-    /* 2BF340 003BF1C0 74FD0E0C */  jal        func_003BF5D0
+    /* 2BF340 003BF1C0 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BF344 003BF1C4 2D306002 */   daddu     $a2, $s3, $zero
     /* 2BF348 003BF1C8 C3000010 */  b          .L003BF4D8
     /* 2BF34C 003BF1CC 2D904000 */   daddu     $s2, $v0, $zero
   .L003BF1D0:
     /* 2BF350 003BF1D0 2D208002 */  daddu      $a0, $s4, $zero
     /* 2BF354 003BF1D4 16050524 */  addiu      $a1, $zero, 0x516
-    /* 2BF358 003BF1D8 74FD0E0C */  jal        func_003BF5D0
+    /* 2BF358 003BF1D8 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BF35C 003BF1DC 2D306002 */   daddu     $a2, $s3, $zero
     /* 2BF360 003BF1E0 BD000010 */  b          .L003BF4D8
     /* 2BF364 003BF1E4 2D904000 */   daddu     $s2, $v0, $zero
@@ -422,7 +422,7 @@ glabel func_003BEC60
     /* 2BF3D4 003BF254 2D306002 */  daddu      $a2, $s3, $zero
     /* 2BF3D8 003BF258 280087AE */  sw         $a3, 0x28($s4)
     /* 2BF3DC 003BF25C 2C0083AE */  sw         $v1, 0x2C($s4)
-    /* 2BF3E0 003BF260 3CFE0E0C */  jal        func_003BF8F0
+    /* 2BF3E0 003BF260 3CFE0E0C */  jal        ComputeSeekPos__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFPC4CPed
     /* 2BF3E4 003BF264 300082A2 */   sb        $v0, 0x30($s4)
     /* 2BF3E8 003BF268 1400628E */  lw         $v0, 0x14($s3)
     /* 2BF3EC 003BF26C 04004010 */  beqz       $v0, .L003BF280
@@ -481,7 +481,7 @@ glabel func_003BEC60
     /* 2BF4B8 003BF338 65004010 */  beqz       $v0, .L003BF4D0
     /* 2BF4BC 003BF33C 2D208002 */   daddu     $a0, $s4, $zero
     /* 2BF4C0 003BF340 2D306002 */  daddu      $a2, $s3, $zero
-    /* 2BF4C4 003BF344 74FD0E0C */  jal        func_003BF5D0
+    /* 2BF4C4 003BF344 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BF4C8 003BF348 87030524 */   addiu     $a1, $zero, 0x387
     /* 2BF4CC 003BF34C 96000010 */  b          .L003BF5A8
     /* 2BF4D0 003BF350 00000000 */   nop
@@ -526,7 +526,7 @@ glabel func_003BEC60
     /* 2BF564 003BF3E4 3A004010 */  beqz       $v0, .L003BF4D0
     /* 2BF568 003BF3E8 2D208002 */   daddu     $a0, $s4, $zero
     /* 2BF56C 003BF3EC 2D306002 */  daddu      $a2, $s3, $zero
-    /* 2BF570 003BF3F0 74FD0E0C */  jal        func_003BF5D0
+    /* 2BF570 003BF3F0 74FD0E0C */  jal        CreateSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFiP4CPed
     /* 2BF574 003BF3F4 8A030524 */   addiu     $a1, $zero, 0x38A
     /* 2BF578 003BF3F8 6B000010 */  b          .L003BF5A8
     /* 2BF57C 003BF3FC 00000000 */   nop

@@ -53,34 +53,6 @@ CPad Pads[MAX_PADS];
 // configurations, 0 to 3 (no names known: Android has the literals); the sticks' 50 and 100 are dead zones taken off
 // the stick (by half again for the mouse camera), and the DirectInput mouse's buttons are rgbButtons' subscripts.
 
-void CControllerState::Clear()
-{
-    RightStickY = 0;
-    RightStickX = 0;
-    LeftStickY = 0;
-    LeftStickX = 0;
-    RightShoulder2 = 0;
-    RightShoulder1 = 0;
-    LeftShoulder2 = 0;
-    LeftShoulder1 = 0;
-    DPadRight = 0;
-    DPadLeft = 0;
-    DPadDown = 0;
-    DPadUp = 0;
-    Select = 0;
-    Start = 0;
-    ButtonCircle = 0;
-    ButtonCross = 0;
-    ButtonTriangle = 0;
-    ButtonSquare = 0;
-    ShockButtonR = 0;
-    ShockButtonL = 0;
-    m_bChatIndicated = 0;
-    m_bPedWalk = 0;
-    m_bVehicleMouseLook = 0;
-    m_bRadioTrackSkip = 0;
-}
-
 bool8 CControllerState::CheckForInput()
 {
     return RightStickX || RightStickY || LeftStickX || LeftStickY || DPadUp || DPadDown || DPadLeft || DPadRight ||
@@ -223,14 +195,6 @@ CControllerState CPad::ReconcileTwoControllersInput(const CControllerState &From
         ReconState.ShockButtonL = PAD_BUTTON_DOWN;
     if (From1rstController.ShockButtonR || From2ndController.ShockButtonR)
         ReconState.ShockButtonR = PAD_BUTTON_DOWN;
-    if (From1rstController.m_bChatIndicated || From2ndController.m_bChatIndicated)
-        ReconState.m_bChatIndicated = PAD_BUTTON_DOWN;
-    if (From1rstController.m_bPedWalk || From2ndController.m_bPedWalk)
-        ReconState.m_bPedWalk = PAD_BUTTON_DOWN;
-    if (From1rstController.m_bRadioTrackSkip || From2ndController.m_bRadioTrackSkip)
-        ReconState.m_bRadioTrackSkip = PAD_BUTTON_DOWN;
-    if (From1rstController.m_bVehicleMouseLook || From2ndController.m_bVehicleMouseLook)
-        ReconState.m_bVehicleMouseLook = PAD_BUTTON_DOWN;
 
     if (From1rstController.LeftStickX >= 0 && From2ndController.LeftStickX >= 0)
         ReconState.LeftStickX = MAX(From1rstController.LeftStickX, From2ndController.LeftStickX);
@@ -431,14 +395,13 @@ int16 CPad::GetSteeringUpDown()
     if (DisablePlayerControls)
         return 0;
 
+    // two returns on the PS2, modes 0 and 2 and modes 1 and 3 (it compares 3, 1, 2, 0)
     switch (Mode)
     {
     case 0:
-        return NewState.LeftStickY;
-    case 1:
-        return NewState.LeftStickY;
     case 2:
         return NewState.LeftStickY;
+    case 1:
     case 3:
         return NewState.LeftStickY;
     }
@@ -484,14 +447,13 @@ int16 CPad::GetPedWalkLeftRight()
     if (DisablePlayerControls)
         return 0;
 
+    // two returns on the PS2, modes 0 and 2 and modes 1 and 3 (it compares 3, 1, 2, 0)
     switch (Mode)
     {
     case 0:
-        return NewState.LeftStickX;
-    case 1:
-        return NewState.LeftStickX;
     case 2:
         return NewState.LeftStickX;
+    case 1:
     case 3:
         return NewState.LeftStickX;
     }
@@ -523,14 +485,13 @@ int16 CPad::GetPedWalkUpDown()
     if (DisablePlayerControls)
         return 0;
 
+    // two returns on the PS2, modes 0 and 2 and modes 1 and 3 (it compares 3, 1, 2, 0)
     switch (Mode)
     {
     case 0:
-        return NewState.LeftStickY;
-    case 1:
-        return NewState.LeftStickY;
     case 2:
         return NewState.LeftStickY;
+    case 1:
     case 3:
         return NewState.LeftStickY;
     }
@@ -619,16 +580,17 @@ Bool8 CPad::GetHorn()
     if (DisablePlayerControls)
         return false;
 
+    // the modes in order on the PS2 (it compares 3, 2, 1, 0: 249650)
     switch (Mode)
     {
     case 0:
-        return NewState.ShockButtonL != 0;
-    case 3:
         return NewState.ShockButtonL != 0;
     case 1:
         return NewState.LeftShoulder1 != 0;
     case 2:
         return NewState.RightShoulder1 != 0;
+    case 3:
+        return NewState.ShockButtonL != 0;
     }
     return false;
 }
@@ -764,7 +726,12 @@ Bool8 CPad::GetExitVehicle()
 
 bool CPad::ExitVehicleJustDown()
 {
-    if (DisablePlayerControls || bDisablePlayerEnterCar)
+    // the PS2's also waits for JustOutOfFrontEnd (249b80)
+    if (DisablePlayerControls)
+        return false;
+    if (JustOutOfFrontEnd)
+        return false;
+    if (bDisablePlayerEnterCar)
         return false;
 
     switch (Mode)
@@ -1088,16 +1055,15 @@ Bool8 CPad::GetSprint()
     if (DisablePlayerControls)
         return false;
 
+    // one return for modes 0, 1 and 3 on the PS2 (it compares 2, 3, 1, 0: 24a830)
     switch (Mode)
     {
     case 0:
-        return NewState.ButtonCross != 0;
     case 1:
+    case 3:
         return NewState.ButtonCross != 0;
     case 2:
         return NewState.ButtonCircle != 0;
-    case 3:
-        return NewState.ButtonCross != 0;
     }
     return false;
 }
@@ -1770,19 +1736,9 @@ bool ReturnTrue() // real name unknown: named from what it does; nothing calls i
 
 void CPad::Clear(bool bOkToClearTheDisableFlag, bool bReinit)
 {
+    // the PS2's clears its two controller states only (2476a0)
     NewState.Clear();
     OldState.Clear();
-    PCTempKeyState.Clear();
-    PCTempJoyState.Clear();
-    PCTempMouseState.Clear();
-
-    NewKeyState.Clear();
-    OldKeyState.Clear();
-    TempKeyState.Clear();
-
-    NewMouseControllerState.Clear();
-    OldMouseControllerState.Clear();
-    PCTempMouseControllerState.Clear();
 
     if (bReinit)
         Phase = PAD_PHASE_START;
@@ -1794,25 +1750,26 @@ void CPad::Clear(bool bOkToClearTheDisableFlag, bool bReinit)
         SteeringLeftRightBuffer[C] = 0;
     DrunkDrivingBufferUsed = 0;
 
+    // the PS2's test keeps only DisablePlayerControls, and clears the rest after it (24778c)
     if (bOkToClearTheDisableFlag)
-    {
         DisablePlayerControls = 0;
-        bDisablePlayerEnterCar = false;
-        bDisablePlayerDuck = false;
-        bDisablePlayerFireWeapon = false;
-        bDisablePlayerFireWeaponWithL1 = false;
-        bDisablePlayerCycleWeapon = false;
-        bDisablePlayerJump = false;
-        bDisablePlayerDisplayVitalStats = false;
-    }
 
     JustOutOfFrontEnd = 0;
     bApplyBrakes = false;
+    bDisablePlayerEnterCar = false;
+    bDisablePlayerDuck = false;
+    bDisablePlayerFireWeapon = false;
+    bDisablePlayerFireWeaponWithL1 = false;
+    bDisablePlayerCycleWeapon = false;
+    bDisablePlayerJump = false;
+    bDisablePlayerDisplayVitalStats = false;
 
     for (Int32 C = 0; C < PAD_HORN_HISTORY_SIZE; C++)
         field_111[C] = 0;
     field_116 = 0;
 
+    // the PS2's calls SetInputOccured here (2477a0) and clears LastTimeTouched after it
+    SetInputOccured();
     AverageWeapon = 0;
     AverageEntries = 0;
     LastTimeTouched = 0;
@@ -1830,11 +1787,7 @@ void CPad::ClearMouseHistory()
 void CPad::Update(Int16 PadNum)
 {
     OldState = NewState;
-    NewState = ReconcileTwoControllersInput(PCTempKeyState, PCTempJoyState);
-    NewState = ReconcileTwoControllersInput(PCTempMouseState, NewState);
-    PCTempJoyState.Clear();
-    PCTempKeyState.Clear();
-    PCTempMouseState.Clear();
+    // no PC keyboard, joystick and mouse states to reconcile on the PS2
 
     if (NewState.CheckForInput())
         LastTimeTouched = CTimer::GetTimeInMilliseconds();

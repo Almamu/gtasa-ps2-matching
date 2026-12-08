@@ -85,7 +85,7 @@ glabel func_0019A330
     /* 9A5D0 0019A450 C001A527 */   addiu     $a1, $sp, 0x1C0
     /* 9A5D4 0019A454 4001A427 */  addiu      $a0, $sp, 0x140
     /* 9A5D8 0019A458 8001A527 */  addiu      $a1, $sp, 0x180
-    /* 9A5DC 0019A45C 3C3F040C */  jal        func_0010FCF0
+    /* 9A5DC 0019A45C 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 9A5E0 0019A460 0002A627 */   addiu     $a2, $sp, 0x200
     /* 9A5E4 0019A464 0002A427 */  addiu      $a0, $sp, 0x200
     /* 9A5E8 0019A468 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
@@ -117,7 +117,7 @@ glabel func_0019A330
     /* 9A64C 0019A4CC 15000524 */   addiu     $a1, $zero, 0x15
     /* 9A650 0019A4D0 0001A427 */  addiu      $a0, $sp, 0x100
     /* 9A654 0019A4D4 C001A527 */  addiu      $a1, $sp, 0x1C0
-    /* 9A658 0019A4D8 3C3F040C */  jal        func_0010FCF0
+    /* 9A658 0019A4D8 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 9A65C 0019A4DC 0002A627 */   addiu     $a2, $sp, 0x200
     /* 9A660 0019A4E0 0002A427 */  addiu      $a0, $sp, 0x200
     /* 9A664 0019A4E4 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
@@ -201,7 +201,7 @@ glabel func_0019A330
     /* 9A79C 0019A61C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 9A7A0 0019A620 8000A427 */  addiu      $a0, $sp, 0x80
     /* 9A7A4 0019A624 8001A527 */  addiu      $a1, $sp, 0x180
-    /* 9A7A8 0019A628 3C3F040C */  jal        func_0010FCF0
+    /* 9A7A8 0019A628 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 9A7AC 0019A62C 0002A627 */   addiu     $a2, $sp, 0x200
     /* 9A7B0 0019A630 0002A427 */  addiu      $a0, $sp, 0x200
     /* 9A7B4 0019A634 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
@@ -233,7 +233,7 @@ glabel func_0019A330
     /* 9A818 0019A698 15000524 */   addiu     $a1, $zero, 0x15
     /* 9A81C 0019A69C 4000A427 */  addiu      $a0, $sp, 0x40
     /* 9A820 0019A6A0 C001A527 */  addiu      $a1, $sp, 0x1C0
-    /* 9A824 0019A6A4 3C3F040C */  jal        func_0010FCF0
+    /* 9A824 0019A6A4 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 9A828 0019A6A8 0002A627 */   addiu     $a2, $sp, 0x200
     /* 9A82C 0019A6AC 0002A427 */  addiu      $a0, $sp, 0x200
     /* 9A830 0019A6B0 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix

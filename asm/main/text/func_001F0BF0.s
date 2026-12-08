@@ -364,7 +364,7 @@ glabel func_001F0BF0
     /* F1278 001F10F8 6400398F */  lw         $t9, 0x64($t9)
     /* F127C 001F10FC 09F82003 */  jalr       $t9
     /* F1280 001F1100 2D280000 */   daddu     $a1, $zero, $zero
-    /* F1284 001F1104 EC2F090C */  jal        func_0024BFB0
+    /* F1284 001F1104 EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* F1288 001F1108 0000A48E */   lw        $a0, 0x0($s5)
     /* F128C 001F110C 0000A38E */  lw         $v1, 0x0($s5)
     /* F1290 001F1110 1800628C */  lw         $v0, 0x18($v1)

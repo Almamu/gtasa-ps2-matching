@@ -111,14 +111,14 @@ glabel StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19D6EC 0029D56C 00000000 */   nop
     /* 19D6F0 0029D570 0E000424 */  addiu      $a0, $zero, 0xE
     /* 19D6F4 0029D574 2D288002 */  daddu      $a1, $s4, $zero
-    /* 19D6F8 0029D578 6CB4080C */  jal        func_0022D1B0
+    /* 19D6F8 0029D578 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 19D6FC 0029D57C 2D306002 */   daddu     $a2, $s3, $zero
     /* 19D700 0029D580 17000010 */  b          .L0029D5E0
     /* 19D704 0029D584 00000000 */   nop
   .L0029D588:
     /* 19D708 0029D588 0D000424 */  addiu      $a0, $zero, 0xD
     /* 19D70C 0029D58C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 19D710 0029D590 6CB4080C */  jal        func_0022D1B0
+    /* 19D710 0029D590 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 19D714 0029D594 2D306002 */   daddu     $a2, $s3, $zero
     /* 19D718 0029D598 11000010 */  b          .L0029D5E0
     /* 19D71C 0029D59C 00000000 */   nop
@@ -130,7 +130,7 @@ glabel StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19D730 0029D5B0 980490AE */   sw        $s0, 0x498($s4)
     /* 19D734 0029D5B4 0F000424 */  addiu      $a0, $zero, 0xF
     /* 19D738 0029D5B8 2D288002 */  daddu      $a1, $s4, $zero
-    /* 19D73C 0029D5BC 6CB4080C */  jal        func_0022D1B0
+    /* 19D73C 0029D5BC 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 19D740 0029D5C0 2D306002 */   daddu     $a2, $s3, $zero
     /* 19D744 0029D5C4 06000010 */  b          .L0029D5E0
     /* 19D748 0029D5C8 00000000 */   nop

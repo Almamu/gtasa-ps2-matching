@@ -49,7 +49,7 @@ glabel func_004C7330
     /* 3C753C 004C73BC 2D300002 */  daddu      $a2, $s0, $zero
     /* 3C7540 004C73C0 2410E200 */  and        $v0, $a3, $v0
     /* 3C7544 004C73C4 25104300 */  or         $v0, $v0, $v1
-    /* 3C7548 004C73C8 501D130C */  jal        func_004C7540
+    /* 3C7548 004C73C8 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C754C 004C73CC A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 3C7550 004C73D0 49000010 */  b          .L004C74F8
     /* 3C7554 004C73D4 2D904000 */   daddu     $s2, $v0, $zero
@@ -69,7 +69,7 @@ glabel func_004C7330
     /* 3C7588 004C7408 2D300002 */  daddu      $a2, $s0, $zero
     /* 3C758C 004C740C 2410E200 */  and        $v0, $a3, $v0
     /* 3C7590 004C7410 25104300 */  or         $v0, $v0, $v1
-    /* 3C7594 004C7414 501D130C */  jal        func_004C7540
+    /* 3C7594 004C7414 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C7598 004C7418 A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 3C759C 004C741C 36000010 */  b          .L004C74F8
     /* 3C75A0 004C7420 2D904000 */   daddu     $s2, $v0, $zero
@@ -82,7 +82,7 @@ glabel func_004C7330
     /* 3C75B8 004C7438 2D300002 */  daddu      $a2, $s0, $zero
     /* 3C75BC 004C743C 2410E200 */  and        $v0, $a3, $v0
     /* 3C75C0 004C7440 25104300 */  or         $v0, $v0, $v1
-    /* 3C75C4 004C7444 501D130C */  jal        func_004C7540
+    /* 3C75C4 004C7444 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C75C8 004C7448 A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 3C75CC 004C744C 2A000010 */  b          .L004C74F8
     /* 3C75D0 004C7450 2D904000 */   daddu     $s2, $v0, $zero
@@ -96,7 +96,7 @@ glabel func_004C7330
     /* 3C75EC 004C746C 2D300002 */  daddu      $a2, $s0, $zero
     /* 3C75F0 004C7470 2410E200 */  and        $v0, $a3, $v0
     /* 3C75F4 004C7474 25104300 */  or         $v0, $v0, $v1
-    /* 3C75F8 004C7478 501D130C */  jal        func_004C7540
+    /* 3C75F8 004C7478 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C75FC 004C747C A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 3C7600 004C7480 1D000010 */  b          .L004C74F8
     /* 3C7604 004C7484 2D904000 */   daddu     $s2, $v0, $zero
@@ -108,13 +108,13 @@ glabel func_004C7330
     /* 3C7618 004C7498 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C761C 004C749C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3C7620 004C74A0 2D286000 */  daddu      $a1, $v1, $zero
-    /* 3C7624 004C74A4 501D130C */  jal        func_004C7540
+    /* 3C7624 004C74A4 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C7628 004C74A8 2D300002 */   daddu     $a2, $s0, $zero
     /* 3C762C 004C74AC 12000010 */  b          .L004C74F8
     /* 3C7630 004C74B0 2D904000 */   daddu     $s2, $v0, $zero
   .L004C74B4:
     /* 3C7634 004C74B4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3C7638 004C74B8 501D130C */  jal        func_004C7540
+    /* 3C7638 004C74B8 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C763C 004C74BC 16050524 */   addiu     $a1, $zero, 0x516
     /* 3C7640 004C74C0 0D000010 */  b          .L004C74F8
     /* 3C7644 004C74C4 2D904000 */   daddu     $s2, $v0, $zero
@@ -128,7 +128,7 @@ glabel func_004C7330
     /* 3C7660 004C74E0 2D300002 */  daddu      $a2, $s0, $zero
     /* 3C7664 004C74E4 2410E200 */  and        $v0, $a3, $v0
     /* 3C7668 004C74E8 25104300 */  or         $v0, $v0, $v1
-    /* 3C766C 004C74EC 501D130C */  jal        func_004C7540
+    /* 3C766C 004C74EC 501D130C */  jal        CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C7670 004C74F0 A50402A2 */   sb        $v0, 0x4A5($s0)
     /* 3C7674 004C74F4 2D904000 */  daddu      $s2, $v0, $zero
   .L004C74F8:

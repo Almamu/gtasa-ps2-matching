@@ -25,7 +25,7 @@ glabel func_00283850
     /* 1839FC 0028387C 07006330 */  andi       $v1, $v1, 0x7
     /* 183A00 00283880 07006214 */  bne        $v1, $v0, .L002838A0
     /* 183A04 00283884 0400318E */   lw        $s1, 0x4($s1)
-    /* 183A08 00283888 6CB80F0C */  jal        func_003EE1B0
+    /* 183A08 00283888 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 183A0C 0028388C 00000000 */   nop
     /* 183A10 00283890 2D204000 */  daddu      $a0, $v0, $zero
     /* 183A14 00283894 B8B80F0C */  jal        AddEventsToPed__17CEventGlobalGroupFP4CPed
@@ -43,7 +43,7 @@ glabel func_00283850
     /* 183A38 002838B8 00002292 */  lbu        $v0, 0x0($s1)
     /* 183A3C 002838BC 06004010 */  beqz       $v0, .L002838D8
     /* 183A40 002838C0 00000000 */   nop
-    /* 183A44 002838C4 6CB80F0C */  jal        func_003EE1B0
+    /* 183A44 002838C4 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 183A48 002838C8 00000000 */   nop
     /* 183A4C 002838CC 2D204000 */  daddu      $a0, $v0, $zero
     /* 183A50 002838D0 E8B80F0C */  jal        AddEventsToGroup__17CEventGlobalGroupFP9CPedGroup
@@ -58,7 +58,7 @@ glabel func_00283850
     /* 183A70 002838F0 00000000 */   nop
     /* 183A74 002838F4 847B0F0C */  jal        func_003DEE10
     /* 183A78 002838F8 00000000 */   nop
-    /* 183A7C 002838FC 6CB80F0C */  jal        func_003EE1B0
+    /* 183A7C 002838FC 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 183A80 00283900 00000000 */   nop
     /* 183A84 00283904 2D204000 */  daddu      $a0, $v0, $zero
     /* 183A88 00283908 D4B50F0C */  jal        Flush__11CEventGroupFb
@@ -73,7 +73,7 @@ glabel func_00283850
     /* 183AA8 00283928 A0098393 */  lbu        $v1, %gp_rel(bProcessCutsceneOnly__6CWorld)($gp)
     /* 183AAC 0028392C 2C006010 */  beqz       $v1, .L002839E0
     /* 183AB0 00283930 00000000 */   nop
-    /* 183AB4 00283934 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 183AB4 00283934 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 183AB8 00283938 29006010 */  beqz       $v1, .L002839E0
     /* 183ABC 0028393C 8900103C */   lui       $s0, %hi(D_893CB0)
     /* 183AC0 00283940 2D900000 */  daddu      $s2, $zero, $zero
@@ -173,7 +173,7 @@ glabel func_00283850
   .L00283A90:
     /* 183C10 00283A90 03004010 */  beqz       $v0, .L00283AA0
     /* 183C14 00283A94 2D200002 */   daddu     $a0, $s0, $zero
-    /* 183C18 00283A98 1031090C */  jal        func_0024C440
+    /* 183C18 00283A98 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 183C1C 00283A9C 00000000 */   nop
   .L00283AA0:
     /* 183C20 00283AA0 E3FF2016 */  bnez       $s1, .L00283A30
@@ -218,7 +218,7 @@ glabel func_00283850
   .L00283B30:
     /* 183CB0 00283B30 03004010 */  beqz       $v0, .L00283B40
     /* 183CB4 00283B34 2D200002 */   daddu     $a0, $s0, $zero
-    /* 183CB8 00283B38 1031090C */  jal        func_0024C440
+    /* 183CB8 00283B38 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 183CBC 00283B3C 00000000 */   nop
   .L00283B40:
     /* 183CC0 00283B40 DDFF2016 */  bnez       $s1, .L00283AB8

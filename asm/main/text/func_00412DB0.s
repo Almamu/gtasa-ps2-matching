@@ -95,25 +95,25 @@ glabel func_00412DB0
     /* 313068 00412EE8 2D204002 */   daddu     $a0, $s2, $zero
     /* 31306C 00412EEC 2D204002 */  daddu      $a0, $s2, $zero
     /* 313070 00412EF0 EC030524 */  addiu      $a1, $zero, 0x3EC
-    /* 313074 00412EF4 444C100C */  jal        func_00413110
+    /* 313074 00412EF4 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313078 00412EF8 2D300000 */   daddu     $a2, $zero, $zero
     /* 31307C 00412EFC 28000010 */  b          .L00412FA0
     /* 313080 00412F00 2D804000 */   daddu     $s0, $v0, $zero
   .L00412F04:
     /* 313084 00412F04 ED030524 */  addiu      $a1, $zero, 0x3ED
-    /* 313088 00412F08 444C100C */  jal        func_00413110
+    /* 313088 00412F08 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 31308C 00412F0C 2D300000 */   daddu     $a2, $zero, $zero
     /* 313090 00412F10 23000010 */  b          .L00412FA0
     /* 313094 00412F14 2D804000 */   daddu     $s0, $v0, $zero
   .L00412F18:
     /* 313098 00412F18 16050524 */  addiu      $a1, $zero, 0x516
-    /* 31309C 00412F1C 444C100C */  jal        func_00413110
+    /* 31309C 00412F1C 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 3130A0 00412F20 2D300000 */   daddu     $a2, $zero, $zero
     /* 3130A4 00412F24 1E000010 */  b          .L00412FA0
     /* 3130A8 00412F28 2D804000 */   daddu     $s0, $v0, $zero
   .L00412F2C:
     /* 3130AC 00412F2C 16050524 */  addiu      $a1, $zero, 0x516
-    /* 3130B0 00412F30 444C100C */  jal        func_00413110
+    /* 3130B0 00412F30 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 3130B4 00412F34 2D300000 */   daddu     $a2, $zero, $zero
     /* 3130B8 00412F38 19000010 */  b          .L00412FA0
     /* 3130BC 00412F3C 2D804000 */   daddu     $s0, $v0, $zero
@@ -129,20 +129,20 @@ glabel func_00412DB0
     /* 3130E0 00412F60 2D204002 */   daddu     $a0, $s2, $zero
     /* 3130E4 00412F64 2D204002 */  daddu      $a0, $s2, $zero
     /* 3130E8 00412F68 EC030524 */  addiu      $a1, $zero, 0x3EC
-    /* 3130EC 00412F6C 444C100C */  jal        func_00413110
+    /* 3130EC 00412F6C 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 3130F0 00412F70 2D300000 */   daddu     $a2, $zero, $zero
     /* 3130F4 00412F74 0A000010 */  b          .L00412FA0
     /* 3130F8 00412F78 2D804000 */   daddu     $s0, $v0, $zero
   .L00412F7C:
     /* 3130FC 00412F7C ED030524 */  addiu      $a1, $zero, 0x3ED
-    /* 313100 00412F80 444C100C */  jal        func_00413110
+    /* 313100 00412F80 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313104 00412F84 2D300000 */   daddu     $a2, $zero, $zero
     /* 313108 00412F88 05000010 */  b          .L00412FA0
     /* 31310C 00412F8C 2D804000 */   daddu     $s0, $v0, $zero
   .L00412F90:
     /* 313110 00412F90 16050524 */  addiu      $a1, $zero, 0x516
   .L00412F94:
-    /* 313114 00412F94 444C100C */  jal        func_00413110
+    /* 313114 00412F94 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313118 00412F98 2D300000 */   daddu     $a2, $zero, $zero
     /* 31311C 00412F9C 2D804000 */  daddu      $s0, $v0, $zero
   .L00412FA0:

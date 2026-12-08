@@ -35,10 +35,10 @@ glabel func_0044ACC0
     /* 34AE90 0044AD10 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34AE94 0044AD14 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 34AE98 0044AD18 0B004010 */  beqz       $v0, .L0044AD48
-    /* 34AE9C 0044AD1C 6500013C */   lui       $at, %hi(D_00651328)
+    /* 34AE9C 0044AD1C 6500013C */   lui       $at, %hi(ms_fTargetRadius__28CTaskComplexFollowPointRoute)
     /* 34AEA0 0044AD20 0C00058E */  lw         $a1, 0xC($s0)
     /* 34AEA4 0044AD24 2000068E */  lw         $a2, 0x20($s0)
-    /* 34AEA8 0044AD28 28132CC4 */  lwc1       $f12, %lo(D_00651328)($at)
+    /* 34AEA8 0044AD28 28132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__28CTaskComplexFollowPointRoute)($at)
     /* 34AEAC 0044AD2C 00688044 */  mtc1       $zero, $f13
     /* 34AEB0 0044AD30 2D204000 */  daddu      $a0, $v0, $zero
     /* 34AEB4 0044AD34 2D380000 */  daddu      $a3, $zero, $zero

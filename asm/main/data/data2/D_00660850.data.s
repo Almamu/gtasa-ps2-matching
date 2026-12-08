@@ -10,7 +10,7 @@ dlabel __vt__28CTaskSimpleCarWaitToSlowDown
     /* 5609D0 00660850 00000000 */ .word 0x00000000
     /* 5609D4 00660854 00000000 */ .word 0x00000000
     /* 5609D8 00660858 B07B4300 */ .word func_00437BB0
-    /* 5609DC 0066085C F0F04300 */ .word func_0043F0F0
+    /* 5609DC 0066085C F0F04300 */ .word Clone__28CTaskSimpleCarWaitToSlowDownCFv
     /* 5609E0 00660860 90FA1F00 */ .word func_001FFA90
     /* 5609E4 00660864 A0FA1F00 */ .word func_001FFAA0
     /* 5609E8 00660868 30F14300 */ .word func_0043F130

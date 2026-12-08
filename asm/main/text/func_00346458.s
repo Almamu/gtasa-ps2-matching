@@ -11,10 +11,10 @@ nonmatching RwTexDictionaryDestroy, 0x9C
 
 glabel RwTexDictionaryDestroy
     /* 2465D8 00346458 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 2465DC 0034645C 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 2465DC 0034645C 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 2465E0 00346460 1000B17F */  sq         $s1, 0x10($sp)
     /* 2465E4 00346464 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
-    /* 2465E8 00346468 B0507124 */  addiu      $s1, $v1, %lo(D_008250B0)
+    /* 2465E8 00346468 B0507124 */  addiu      $s1, $v1, %lo(ourGlobals)
     /* 2465EC 0034646C 2000B07F */  sq         $s0, 0x20($sp)
     /* 2465F0 00346470 0000BFFF */  sd         $ra, 0x0($sp)
     /* 2465F4 00346474 21105100 */  addu       $v0, $v0, $s1

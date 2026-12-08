@@ -94,11 +94,11 @@ glabel func_004B2620
     /* 3B28D4 004B2754 18000424 */   addiu     $a0, $zero, 0x18
     /* 3B28D8 004B2758 25004010 */  beqz       $v0, .L004B27F0
     /* 3B28DC 004B275C 00000000 */   nop
-    /* 3B28E0 004B2760 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 3B28E0 004B2760 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 3B28E4 004B2764 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3B28E8 004B2768 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
-    /* 3B28EC 004B276C 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3B28F0 004B2770 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 3B28E8 004B2768 F8122DC4 */  lwc1       $f13, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 3B28EC 004B276C 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3B28F0 004B2770 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3B28F4 004B2774 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 3B28F8 004B2778 06A30046 */   mov.s     $f12, $f20
     /* 3B28FC 004B277C 1D000010 */  b          .L004B27F4
@@ -120,8 +120,8 @@ glabel func_004B2620
     /* 3B2938 004B27B8 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 3B293C 004B27BC 01000924 */  addiu      $t1, $zero, 0x1
     /* 3B2940 004B27C0 040060C4 */  lwc1       $f0, 0x4($v1)
-    /* 3B2944 004B27C4 6500013C */  lui        $at, %hi(D_00651348)
-    /* 3B2948 004B27C8 48132EC4 */  lwc1       $f14, %lo(D_00651348)($at)
+    /* 3B2944 004B27C4 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)
+    /* 3B2948 004B27C8 48132EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)($at)
     /* 3B294C 004B27CC 4000A0E7 */  swc1       $f0, 0x40($sp)
     /* 3B2950 004B27D0 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 3B2954 004B27D4 4400A0E7 */  swc1       $f0, 0x44($sp)

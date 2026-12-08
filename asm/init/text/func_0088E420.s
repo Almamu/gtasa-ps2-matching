@@ -26,7 +26,7 @@ glabel func_0088E420
     /* AD4 0088E454 01000424 */   addiu     $a0, $zero, 0x1
     /* AD8 0088E458 2850220C */  jal        func_008940A0
     /* ADC 0088E45C 00000000 */   nop
-    /* AE0 0088E460 E8BF070C */  jal        func_001EFFA0
+    /* AE0 0088E460 E8BF070C */  jal        InitAtStartOfGame__17CVehicleRecordingFv
     /* AE4 0088E464 00000000 */   nop
     /* AE8 0088E468 8A00043C */  lui        $a0, %hi(D_008A1B40)
     /* AEC 0088E46C 8A00053C */  lui        $a1, %hi(D_008A1B60)
@@ -49,9 +49,9 @@ glabel func_0088E420
     /* B30 0088E4B0 2D300000 */   daddu     $a2, $zero, $zero
     /* B34 0088E4B4 9C05040C */  jal        func_00101670
     /* B38 0088E4B8 17000424 */   addiu     $a0, $zero, 0x17
-    /* B3C 0088E4BC 8400043C */  lui        $a0, %hi(D_00840760)
+    /* B3C 0088E4BC 8400043C */  lui        $a0, %hi(g_fx)
     /* B40 0088E4C0 7C13120C */  jal        Init__4Fx_cFv
-    /* B44 0088E4C4 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
+    /* B44 0088E4C4 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* B48 0088E4C8 B005040C */  jal        func_001016C0
     /* B4C 0088E4CC 00000000 */   nop
     /* B50 0088E4D0 8A00043C */  lui        $a0, %hi(D_008A1BB0)

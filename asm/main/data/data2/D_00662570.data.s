@@ -16,7 +16,7 @@ dlabel __vt__15CTaskSimpleFall
     /* 562708 00662588 00E24C00 */ .word func_004CE200
     /* 56270C 0066258C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562710 00662590 F0304C00 */ .word MakeAbortable__15CTaskSimpleFallFP4CPediPC6CEvent
-    /* 562714 00662594 E0324C00 */ .word func_004C32E0
+    /* 562714 00662594 E0324C00 */ .word ProcessPed__15CTaskSimpleFallFP4CPed
     /* 562718 00662598 B0FA1F00 */ .word func_001FFAB0
     /* 56271C 0066259C 00000000 */ .word 0x00000000
 enddlabel __vt__15CTaskSimpleFall

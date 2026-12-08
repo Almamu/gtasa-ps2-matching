@@ -176,7 +176,7 @@ glabel func_0031A0C0
   .L0031A31C:
     /* 21A49C 0031A31C D823090C */  jal        GetPad__4CPadFi
     /* 21A4A0 0031A320 00000000 */   nop
-    /* 21A4A4 0031A324 3025090C */  jal        func_002494C0
+    /* 21A4A4 0031A324 3025090C */  jal        GetLookRight__4CPadFv
     /* 21A4A8 0031A328 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A4AC 0031A32C 04004004 */  bltz       $v0, .L0031A340
     /* 21A4B0 0031A330 42180200 */   srl       $v1, $v0, 1
@@ -193,7 +193,7 @@ glabel func_0031A0C0
   .L0031A358:
     /* 21A4D8 0031A358 D823090C */  jal        GetPad__4CPadFi
     /* 21A4DC 0031A35C FF000432 */   andi      $a0, $s0, 0xFF
-    /* 21A4E0 0031A360 0825090C */  jal        func_00249420
+    /* 21A4E0 0031A360 0825090C */  jal        GetLookLeft__4CPadFv
     /* 21A4E4 0031A364 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A4E8 0031A368 03004010 */  beqz       $v0, .L0031A378
     /* 21A4EC 0031A36C 00000000 */   nop
@@ -267,7 +267,7 @@ glabel func_0031A0C0
     /* 21A5DC 0031A45C FF000432 */   andi      $a0, $s0, 0xFF
     /* 21A5E0 0031A460 D823090C */  jal        GetPad__4CPadFi
     /* 21A5E4 0031A464 FF000432 */   andi      $a0, $s0, 0xFF
-    /* 21A5E8 0031A468 6826090C */  jal        func_002499A0
+    /* 21A5E8 0031A468 6826090C */  jal        GetHandBrake__4CPadFv
     /* 21A5EC 0031A46C 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A5F0 0031A470 0A004010 */  beqz       $v0, .L0031A49C
     /* 21A5F4 0031A474 00000000 */   nop
@@ -397,7 +397,7 @@ glabel func_0031A0C0
     /* 21A7CC 0031A64C 34000146 */  c.lt.s     $f0, $f1
     /* 21A7D0 0031A650 16000145 */  bc1t       .L0031A6AC
     /* 21A7D4 0031A654 340A20E6 */   swc1      $f0, 0xA34($s1)
-    /* 21A7D8 0031A658 D0760C0C */  jal        func_0031DB40
+    /* 21A7D8 0031A658 D0760C0C */  jal        SetGearDown__6CPlaneFv
     /* 21A7DC 0031A65C 2D202002 */   daddu     $a0, $s1, $zero
     /* 21A7E0 0031A660 13000010 */  b          .L0031A6B0
     /* 21A7E4 0031A664 22002386 */   lh        $v1, 0x22($s1)
@@ -417,7 +417,7 @@ glabel func_0031A0C0
     /* 21A818 0031A698 34000146 */  c.lt.s     $f0, $f1
     /* 21A81C 0031A69C 03000145 */  bc1t       .L0031A6AC
     /* 21A820 0031A6A0 340A20E6 */   swc1      $f0, 0xA34($s1)
-    /* 21A824 0031A6A4 BC760C0C */  jal        func_0031DAF0
+    /* 21A824 0031A6A4 BC760C0C */  jal        SetGearUp__6CPlaneFv
     /* 21A828 0031A6A8 2D202002 */   daddu     $a0, $s1, $zero
   .L0031A6AC:
     /* 21A82C 0031A6AC 22002386 */  lh         $v1, 0x22($s1)
@@ -427,7 +427,7 @@ glabel func_0031A0C0
     /* 21A838 0031A6B8 FF000432 */   andi      $a0, $s0, 0xFF
     /* 21A83C 0031A6BC D823090C */  jal        GetPad__4CPadFi
     /* 21A840 0031A6C0 00000000 */   nop
-    /* 21A844 0031A6C4 2824090C */  jal        func_002490A0
+    /* 21A844 0031A6C4 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 21A848 0031A6C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A84C 0031A6CC 00008244 */  mtc1       $v0, $f0
     /* 21A850 0031A6D0 00000000 */  nop
@@ -444,7 +444,7 @@ glabel func_0031A0C0
     /* 21A87C 0031A6FC 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 21A880 0031A700 D823090C */  jal        GetPad__4CPadFi
     /* 21A884 0031A704 FF000432 */   andi      $a0, $s0, 0xFF
-    /* 21A888 0031A708 2824090C */  jal        func_002490A0
+    /* 21A888 0031A708 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 21A88C 0031A70C 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A890 0031A710 00088244 */  mtc1       $v0, $f1
     /* 21A894 0031A714 0043033C */  lui        $v1, (0x43000000 >> 16)
@@ -471,7 +471,7 @@ glabel func_0031A0C0
     /* 21A8E4 0031A764 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 21A8E8 0031A768 D823090C */  jal        GetPad__4CPadFi
     /* 21A8EC 0031A76C FF000432 */   andi      $a0, $s0, 0xFF
-    /* 21A8F0 0031A770 2824090C */  jal        func_002490A0
+    /* 21A8F0 0031A770 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 21A8F4 0031A774 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A8F8 0031A778 00088244 */  mtc1       $v0, $f1
     /* 21A8FC 0031A77C 0043033C */  lui        $v1, (0x43000000 >> 16)
@@ -492,7 +492,7 @@ glabel func_0031A0C0
   .L0031A7B8:
     /* 21A938 0031A7B8 C80822A6 */  sh         $v0, 0x8C8($s1)
     /* 21A93C 0031A7BC C8082396 */  lhu        $v1, 0x8C8($s1)
-    /* 21A940 0031A7C0 50C68287 */  lh         $v0, %gp_rel(D_00667840)($gp)
+    /* 21A940 0031A7C0 50C68287 */  lh         $v0, %gp_rel(HARRIER_NOZZLE_ROTATE_LIMIT__6CPlane)($gp)
     /* 21A944 0031A7C4 2A084300 */  slt        $at, $v0, $v1
     /* 21A948 0031A7C8 02002010 */  beqz       $at, .L0031A7D4
     /* 21A94C 0031A7CC 00000000 */   nop

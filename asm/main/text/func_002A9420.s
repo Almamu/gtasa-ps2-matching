@@ -26,7 +26,7 @@ glabel func_002A9420
     /* 1A95D4 002A9454 880E8393 */  lbu        $v1, %gp_rel(D_0066C078)($gp)
     /* 1A95D8 002A9458 4B006014 */  bnez       $v1, .L002A9588
     /* 1A95DC 002A945C 00000000 */   nop
-    /* 1A95E0 002A9460 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
+    /* 1A95E0 002A9460 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1A95E4 002A9464 48006014 */  bnez       $v1, .L002A9588
     /* 1A95E8 002A9468 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A95EC 002A946C 7C00043C */  lui        $a0, %hi(D_007C3090)

@@ -140,7 +140,7 @@ glabel func_00197320
     /* 97690 00197510 00688244 */  mtc1       $v0, $f13
     /* 97694 00197514 6000A627 */  addiu      $a2, $sp, 0x60
     /* 97698 00197518 4000A727 */  addiu      $a3, $sp, 0x40
-    /* 9769C 0019751C 7C560F0C */  jal        func_003D59F0
+    /* 9769C 0019751C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 976A0 00197520 2D400000 */   daddu     $t0, $zero, $zero
   .L00197524:
     /* 976A4 00197524 01001026 */  addiu      $s0, $s0, 0x1

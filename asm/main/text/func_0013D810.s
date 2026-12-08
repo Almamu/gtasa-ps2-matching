@@ -153,13 +153,13 @@ glabel func_0013D810
     /* 3DBA8 0013DA28 0C00A314 */  bne        $a1, $v1, .L0013DA5C
     /* 3DBAC 0013DA2C 00000000 */   nop
   .L0013DA30:
-    /* 3DBB0 0013DA30 0825090C */  jal        func_00249420
+    /* 3DBB0 0013DA30 0825090C */  jal        GetLookLeft__4CPadFv
     /* 3DBB4 0013DA34 BC00A48F */   lw        $a0, 0xBC($sp)
     /* 3DBB8 0013DA38 02004010 */  beqz       $v0, .L0013DA44
     /* 3DBBC 0013DA3C 00000000 */   nop
     /* 3DBC0 0013DA40 01001664 */  daddiu     $s6, $zero, 0x1
   .L0013DA44:
-    /* 3DBC4 0013DA44 3025090C */  jal        func_002494C0
+    /* 3DBC4 0013DA44 3025090C */  jal        GetLookRight__4CPadFv
     /* 3DBC8 0013DA48 BC00A48F */   lw        $a0, 0xBC($sp)
     /* 3DBCC 0013DA4C 11004010 */  beqz       $v0, .L0013DA94
     /* 3DBD0 0013DA50 00000000 */   nop

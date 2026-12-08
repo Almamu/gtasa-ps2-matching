@@ -19,15 +19,15 @@ glabel func_0036F188
     /* 26F320 0036F1A0 1000BFFF */  sd         $ra, 0x10($sp)
     /* 26F324 0036F1A4 2000048E */  lw         $a0, 0x20($s0)
     /* 26F328 0036F1A8 07008010 */  beqz       $a0, .L0036F1C8
-    /* 26F32C 0036F1AC 8200123C */   lui       $s2, %hi(D_008250B0)
-    /* 26F330 0036F1B0 B0504226 */  addiu      $v0, $s2, %lo(D_008250B0)
+    /* 26F32C 0036F1AC 8200123C */   lui       $s2, %hi(ourGlobals)
+    /* 26F330 0036F1B0 B0504226 */  addiu      $v0, $s2, %lo(ourGlobals)
     /* 26F334 0036F1B4 3801438C */  lw         $v1, 0x138($v0)
     /* 26F338 0036F1B8 09F86000 */  jalr       $v1
     /* 26F33C 0036F1BC 00000000 */   nop
     /* 26F340 0036F1C0 200000AE */  sw         $zero, 0x20($s0)
     /* 26F344 0036F1C4 240000AE */  sw         $zero, 0x24($s0)
   .L0036F1C8:
-    /* 26F348 0036F1C8 B0504326 */  addiu      $v1, $s2, %lo(D_008250B0)
+    /* 26F348 0036F1C8 B0504326 */  addiu      $v1, $s2, %lo(ourGlobals)
     /* 26F34C 0036F1CC 0300053C */  lui        $a1, (0x30409 >> 16)
     /* 26F350 0036F1D0 3401628C */  lw         $v0, 0x134($v1)
     /* 26F354 0036F1D4 2D202002 */  daddu      $a0, $s1, $zero

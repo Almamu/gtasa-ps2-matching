@@ -18,7 +18,7 @@ dlabel D_00662060
     /* 562200 00662080 C0F71900 */ .word func_0019F7C0
     /* 562204 00662084 20CC3F00 */ .word func_003FCC20
     /* 562208 00662088 90084B00 */ .word func_004B0890
-    /* 56220C 0066208C A0084B00 */ .word func_004B08A0
+    /* 56220C 0066208C A0084B00 */ .word CreateFirstSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
     /* 562210 00662090 30094B00 */ .word ControlSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
     /* 562214 00662094 00000000 */ .word 0x00000000
     /* 562218 00662098 00000000 */ .word 0x00000000

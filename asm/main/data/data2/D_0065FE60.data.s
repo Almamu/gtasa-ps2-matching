@@ -21,6 +21,6 @@ dlabel __vt__26CTaskComplexCarDriveWander
     /* 56000C 0065FE8C 20154300 */ .word func_00431520
     /* 560010 0065FE90 C0164300 */ .word func_004316C0
     /* 560014 0065FE94 901A4300 */ .word SetUpCar__26CTaskComplexCarDriveWanderCFv
-    /* 560018 0065FE98 E01B4300 */ .word func_00431BE0
+    /* 560018 0065FE98 E01B4300 */ .word CreateSubTaskCannotGetInCar__26CTaskComplexCarDriveWanderCFP4CPed
     /* 56001C 0065FE9C B0194300 */ .word func_004319B0
 enddlabel __vt__26CTaskComplexCarDriveWander

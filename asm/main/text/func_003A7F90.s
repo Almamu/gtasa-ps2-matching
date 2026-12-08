@@ -299,7 +299,7 @@ glabel func_003A7F90
     /* 2A8570 003A83F0 40000592 */  lbu        $a1, 0x40($s0)
     /* 2A8574 003A83F4 2410A200 */  and        $v0, $a1, $v0
     /* 2A8578 003A83F8 25104300 */  or         $v0, $v0, $v1
-    /* 2A857C 003A83FC 0439090C */  jal        func_0024E410
+    /* 2A857C 003A83FC 0439090C */  jal        SkipPhysics__9CPhysicalFv
     /* 2A8580 003A8400 400002A2 */   sb        $v0, 0x40($s0)
     /* 2A8584 003A8404 440000AE */  sw         $zero, 0x44($s0)
     /* 2A8588 003A8408 480000AE */  sw         $zero, 0x48($s0)
@@ -906,7 +906,7 @@ glabel func_003A7F90
     /* 2A8E08 003A8C88 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 2A8E0C 003A8C8C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 2A8E10 003A8C90 CCFE070C */  jal        func_001FFB30
-    /* 2A8E14 003A8C94 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 2A8E14 003A8C94 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 2A8E18 003A8C98 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A8E1C 003A8C9C B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 2A8E20 003A8CA0 0F006010 */  beqz       $v1, .L003A8CE0
@@ -1279,7 +1279,7 @@ glabel func_003A7F90
     /* 2A9368 003A91E8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 2A936C 003A91EC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 2A9370 003A91F0 CCFE070C */  jal        func_001FFB30
-    /* 2A9374 003A91F4 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 2A9374 003A91F4 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 2A9378 003A91F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A937C 003A91FC B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 2A9380 003A9200 2F0043A0 */  sb         $v1, 0x2F($v0)
@@ -1321,7 +1321,7 @@ glabel func_003A7F90
     /* 2A9400 003A9280 E9000010 */  b          .L003A9628
     /* 2A9404 003A9284 2D100000 */   daddu     $v0, $zero, $zero
   .L003A9288:
-    /* 2A9408 003A9288 980F8293 */  lbu        $v0, %gp_rel(D_0066C188)($gp)
+    /* 2A9408 003A9288 980F8293 */  lbu        $v0, %gp_rel(ms_wasCutsceneSkipped__12CCutsceneMgr)($gp)
     /* 2A940C 003A928C 02004010 */  beqz       $v0, .L003A9298
     /* 2A9410 003A9290 2D280000 */   daddu     $a1, $zero, $zero
     /* 2A9414 003A9294 01000564 */  daddiu     $a1, $zero, 0x1

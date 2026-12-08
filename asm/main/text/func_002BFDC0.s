@@ -134,7 +134,7 @@ glabel func_002BFDC0
     /* 1C00E8 002BFF68 F40C8293 */  lbu        $v0, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 1C00EC 002BFF6C 22004014 */  bnez       $v0, .L002BFFF8
     /* 1C00F0 002BFF70 00000000 */   nop
-    /* 1C00F4 002BFF74 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 1C00F4 002BFF74 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1C00F8 002BFF78 1F004014 */  bnez       $v0, .L002BFFF8
     /* 1C00FC 002BFF7C 00000000 */   nop
     /* 1C0100 002BFF80 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
@@ -215,7 +215,7 @@ glabel func_002BFDC0
     /* 1C021C 002C009C 04006424 */   addiu     $a0, $v1, 0x4
     /* 1C0220 002C00A0 30004424 */  addiu      $a0, $v0, 0x30
   .L002C00A4:
-    /* 1C0224 002C00A4 3473130C */  jal        func_004DCCD0
+    /* 1C0224 002C00A4 3473130C */  jal        EnsureIplsAreInMemory__9CIplStoreFRC7CVector
     /* 1C0228 002C00A8 00000000 */   nop
     /* 1C022C 002C00AC 0C000010 */  b          .L002C00E0
     /* 1C0230 002C00B0 00000000 */   nop
@@ -229,7 +229,7 @@ glabel func_002BFDC0
     /* 1C024C 002C00CC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1C0250 002C00D0 5072130C */  jal        LoadIpls__9CIplStoreF7CVectorb
     /* 1C0254 002C00D4 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1C0258 002C00D8 3473130C */  jal        func_004DCCD0
+    /* 1C0258 002C00D8 3473130C */  jal        EnsureIplsAreInMemory__9CIplStoreFRC7CVector
     /* 1C025C 002C00DC 5000A427 */   addiu     $a0, $sp, 0x50
   .L002C00E0:
     /* 1C0260 002C00E0 200D8393 */  lbu        $v1, %gp_rel(D_0066BF10)($gp)

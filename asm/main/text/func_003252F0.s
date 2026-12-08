@@ -847,7 +847,7 @@ glabel ProcessControl__5CBikeFv
   .L00325F60:
     /* 2260E0 00325F60 5F00A012 */  beqz       $s5, .L003260E0
     /* 2260E4 00325F64 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2260E8 00325F68 0439090C */  jal        func_0024E410
+    /* 2260E8 00325F68 0439090C */  jal        SkipPhysics__9CPhysicalFv
     /* 2260EC 00325F6C 00000000 */   nop
     /* 2260F0 00325F70 33048692 */  lbu        $a2, 0x433($s4)
     /* 2260F4 00325F74 FEFF0424 */  addiu      $a0, $zero, -0x2
@@ -1346,7 +1346,7 @@ glabel ProcessControl__5CBikeFv
     /* 226838 003266B8 21105D00 */  addu       $v0, $v0, $sp
     /* 22683C 003266BC 60076DC4 */  lwc1       $f13, 0x760($v1)
     /* 226840 003266C0 AC002CC5 */  lwc1       $f12, 0xAC($t1)
-    /* 226844 003266C4 6C5D090C */  jal        func_002575B0
+    /* 226844 003266C4 6C5D090C */  jal        ApplySpringCollisionAlt__9CPhysicalFfR7CVectorR7CVectorffR7CVectorRf
     /* 226848 003266C8 D0014824 */   addiu     $t0, $v0, 0x1D0
     /* 22684C 003266CC 10000010 */  b          .L00326710
     /* 226850 003266D0 00000000 */   nop
@@ -1745,7 +1745,7 @@ glabel ProcessControl__5CBikeFv
     /* 226E08 00326C88 21105D00 */  addu       $v0, $v0, $sp
     /* 226E0C 00326C8C A0014524 */  addiu      $a1, $v0, 0x1A0
     /* 226E10 00326C90 40014624 */  addiu      $a2, $v0, 0x140
-    /* 226E14 00326C94 C45D090C */  jal        func_00257710
+    /* 226E14 00326C94 C45D090C */  jal        ApplySpringDampening__9CPhysicalFffR7CVectorR7CVectorR7CVector
     /* 226E18 00326C98 70014724 */   addiu     $a3, $v0, 0x170
     /* 226E1C 00326C9C 00000000 */  nop
   .L00326CA0:
@@ -3815,7 +3815,7 @@ glabel ProcessControl__5CBikeFv
     /* 228C7C 00328AFC D000A427 */  addiu      $a0, $sp, 0xD0
     /* 228C80 00328B00 D4A60F0C */  jal        func_003E9B50
     /* 228C84 00328B04 2D288002 */   daddu     $a1, $s4, $zero
-    /* 228C88 00328B08 6CB80F0C */  jal        func_003EE1B0
+    /* 228C88 00328B08 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 228C8C 00328B0C 00000000 */   nop
     /* 228C90 00328B10 2D204000 */  daddu      $a0, $v0, $zero
     /* 228C94 00328B14 D000A527 */  addiu      $a1, $sp, 0xD0

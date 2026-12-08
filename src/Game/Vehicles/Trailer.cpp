@@ -350,7 +350,7 @@ void CTrailer::ProcessSuspension()
 
         // Android has (0.04f / 10.0f), which is handlingMgr.h's G_fGravity: PC reads this file's copy of it (c1cb28, its
         // initialiser's), so it names it
-        float fAdhesiveScalar = G_fGravity * pHandling->fTractionMultiplier * 0.25f;
+        float fAdhesiveScalar = G_fGravity * pHandling->fTractionMultiplier / 4.0f;  // a division on the PS2 (0x3D98A0)
 
         ProcessCarWheelPair(0, 1, 0.0f, aSpeeds, aOffsets, fAdhesiveScalar, 0.0f, 1000.0f, true);
 
@@ -499,7 +499,7 @@ bool CTrailer::SetTowLink(CVehicle *pTractor, bool bWarpPosition)
         REGREF(m_pTowingVehicle, (CEntity **)&m_pTowingVehicle);
 
         pTractor->m_pVehicleBeingTowed = this;
-        RegisterReference((CEntity **)&pTractor->m_pVehicleBeingTowed);
+        REGREF(pTractor->m_pVehicleBeingTowed, (CEntity **)&pTractor->m_pVehicleBeingTowed);  // through the pointer, on the PS2
 
         RemoveFromMovingList();
         pTractor->RemoveFromMovingList();

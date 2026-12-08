@@ -108,15 +108,15 @@ glabel func_0043D490
     /* 33D77C 0043D5FC 1C0000C6 */  lwc1       $f0, 0x1C($s0)
     /* 33D780 0043D600 32000046 */  c.eq.s     $f0, $f0
     /* 33D784 0043D604 06000045 */  bc1f       .L0043D620
-    /* 33D788 0043D608 6500013C */   lui       $at, %hi(D_00651310)
+    /* 33D788 0043D608 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 33D78C 0043D60C 200001C6 */  lwc1       $f1, 0x20($s0)
-    /* 33D790 0043D610 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 33D790 0043D610 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 33D794 0043D614 32080046 */  c.eq.s     $f1, $f0
     /* 33D798 0043D618 13000145 */  bc1t       .L0043D668
     /* 33D79C 0043D61C 00000000 */   nop
   .L0043D620:
     /* 33D7A0 0043D620 0C0020C6 */  lwc1       $f0, 0xC($s1)
-    /* 33D7A4 0043D624 6500013C */  lui        $at, %hi(D_00651308)
+    /* 33D7A4 0043D624 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 33D7A8 0043D628 FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 33D7AC 0043D62C 04000364 */  daddiu     $v1, $zero, 0x4
     /* 33D7B0 0043D630 100000E6 */  swc1       $f0, 0x10($s0)
@@ -124,10 +124,10 @@ glabel func_0043D490
     /* 33D7B8 0043D638 140000E6 */  swc1       $f0, 0x14($s0)
     /* 33D7BC 0043D63C 140020C6 */  lwc1       $f0, 0x14($s1)
     /* 33D7C0 0043D640 180000E6 */  swc1       $f0, 0x18($s0)
-    /* 33D7C4 0043D644 081320C4 */  lwc1       $f0, %lo(D_00651308)($at)
+    /* 33D7C4 0043D644 081320C4 */  lwc1       $f0, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 33D7C8 0043D648 1C0000E6 */  swc1       $f0, 0x1C($s0)
-    /* 33D7CC 0043D64C 6500013C */  lui        $at, %hi(D_00651310)
-    /* 33D7D0 0043D650 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 33D7CC 0043D64C 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 33D7D0 0043D650 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 33D7D4 0043D654 200000E6 */  swc1       $f0, 0x20($s0)
     /* 33D7D8 0043D658 24000492 */  lbu        $a0, 0x24($s0)
     /* 33D7DC 0043D65C 24108200 */  and        $v0, $a0, $v0

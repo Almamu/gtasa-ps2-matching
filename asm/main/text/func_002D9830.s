@@ -308,7 +308,7 @@ glabel GenerateNewOne__8CPickupsF7CVectorUiUcUiUibPc
     /* 1D9DE8 002D9C68 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1D9DEC 002D9C6C 00000000 */   nop
   .L002D9C70:
-    /* 1D9DF0 002D9C70 D07F0B0C */  jal        func_002DFF40
+    /* 1D9DF0 002D9C70 D07F0B0C */  jal        GetNewUniquePickupIndex__8CPickupsFi
     /* 1D9DF4 002D9C74 2D208002 */   daddu     $a0, $s4, $zero
   .L002D9C78:
     /* 1D9DF8 002D9C78 8000BFDF */  ld         $ra, 0x80($sp)

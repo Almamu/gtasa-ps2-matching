@@ -26,7 +26,7 @@ glabel SetHelpMessage__4CHudFPCcbbb
     /* 1A9414 002A9294 880E8393 */  lbu        $v1, %gp_rel(D_0066C078)($gp)
     /* 1A9418 002A9298 5A006014 */  bnez       $v1, .L002A9404
     /* 1A941C 002A929C 00000000 */   nop
-    /* 1A9420 002A92A0 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 1A9420 002A92A0 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 1A9424 002A92A4 57006014 */  bnez       $v1, .L002A9404
     /* 1A9428 002A92A8 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A942C 002A92AC 7C00043C */  lui        $a0, %hi(D_007C3090)

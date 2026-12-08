@@ -39,7 +39,7 @@ glabel func_00301110
     /* 2012F0 00301170 2D380000 */   daddu     $a3, $zero, $zero
     /* 2012F4 00301174 2E004010 */  beqz       $v0, .L00301230
     /* 2012F8 00301178 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2012FC 0030117C 1C6E0E0C */  jal        func_0039B870
+    /* 2012FC 0030117C 1C6E0E0C */  jal        RwTexDictionaryGtaStreamRead__FP8RwStream
     /* 201300 00301180 00000000 */   nop
     /* 201304 00301184 000022AE */  sw         $v0, 0x0($s1)
     /* 201308 00301188 0000228E */  lw         $v0, 0x0($s1)

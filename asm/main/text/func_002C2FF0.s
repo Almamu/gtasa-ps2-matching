@@ -190,7 +190,7 @@ glabel func_002C2FF0
     /* 1C3408 002C3288 F54B212A */   slti      $at, $s1, 0x4BF5
     /* 1C340C 002C328C 0C002010 */  beqz       $at, .L002C32C0
     /* 1C3410 002C3290 00000000 */   nop
-    /* 1C3414 002C3294 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 1C3414 002C3294 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1C3418 002C3298 07004014 */  bnez       $v0, .L002C32B8
     /* 1C341C 002C329C 7C00013C */   lui       $at, %hi(D_007C3DCA)
     /* 1C3420 002C32A0 01000224 */  addiu      $v0, $zero, 0x1

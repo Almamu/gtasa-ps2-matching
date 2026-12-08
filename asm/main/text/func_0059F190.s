@@ -82,7 +82,7 @@ glabel func_0059F190
     /* 49F424 0059F2A4 E403130C */  jal        func_004C0F90
     /* 49F428 0059F2A8 2D204000 */   daddu     $a0, $v0, $zero
   .L0059F2AC:
-    /* 49F42C 0059F2AC 5878160C */  jal        func_0059E160
+    /* 49F42C 0059F2AC 5878160C */  jal        ExtraSunnyWeatherCheat__6CCheatFv
     /* 49F430 0059F2B0 00000000 */   nop
     /* 49F434 0059F2B4 B47C160C */  jal        func_0059F2D0
     /* 49F438 0059F2B8 29000424 */   addiu     $a0, $zero, 0x29

@@ -278,7 +278,7 @@ glabel func_001A88F0
     /* A8E40 001A8CC0 36080046 */  c.le.s     $f1, $f0
     /* A8E44 001A8CC4 04000145 */  bc1t       .L001A8CD8
     /* A8E48 001A8CC8 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8E4C 001A8CCC F8A6060C */  jal        func_001A9BE0
+    /* A8E4C 001A8CCC F8A6060C */  jal        ConvertToDummyObject__11CPopulationFP7CObject
     /* A8E50 001A8CD0 00000000 */   nop
     /* A8E54 001A8CD4 00000000 */  nop
   .L001A8CD8:

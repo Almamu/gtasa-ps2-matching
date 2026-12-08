@@ -678,7 +678,7 @@ glabel func_001FE500
     /* FEFFC 001FEE7C 9800B4E7 */   swc1      $f20, 0x98($sp)
     /* FF000 001FEE80 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* FF004 001FEE84 2D204002 */   daddu     $a0, $s2, $zero
-    /* FF008 001FEE88 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* FF008 001FEE88 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* FF00C 001FEE8C 30CB040C */  jal        func_00132CC0
     /* FF010 001FEE90 2D284002 */   daddu     $a1, $s2, $zero
     /* FF014 001FEE94 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -728,7 +728,7 @@ glabel func_001FE500
     /* FF0B0 001FEF30 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* FF0B4 001FEF34 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* FF0B8 001FEF38 CCFE070C */  jal        func_001FFB30
-    /* FF0BC 001FEF3C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* FF0BC 001FEF3C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* FF0C0 001FEF40 2D884000 */  daddu      $s1, $v0, $zero
     /* FF0C4 001FEF44 0C002012 */  beqz       $s1, .L001FEF78
     /* FF0C8 001FEF48 2D202002 */   daddu     $a0, $s1, $zero
@@ -1049,7 +1049,7 @@ glabel func_001FE500
     /* FF540 001FF3C0 00000000 */   nop
     /* FF544 001FF3C4 D823090C */  jal        GetPad__4CPadFi
     /* FF548 001FF3C8 00000000 */   nop
-    /* FF54C 001FF3CC 8825090C */  jal        func_00249620
+    /* FF54C 001FF3CC 8825090C */  jal        GetHorn__4CPadFv
     /* FF550 001FF3D0 2D204000 */   daddu     $a0, $v0, $zero
     /* FF554 001FF3D4 04004010 */  beqz       $v0, .L001FF3E8
     /* FF558 001FF3D8 01000564 */   daddiu    $a1, $zero, 0x1
@@ -1086,12 +1086,12 @@ glabel func_001FE500
     /* FF5C4 001FF444 B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* FF5C8 001FF448 0B006214 */  bne        $v1, $v0, .L001FF478
     /* FF5CC 001FF44C 10080424 */   addiu     $a0, $zero, 0x810
-    /* FF5D0 001FF450 5043060C */  jal        func_00190D40
+    /* FF5D0 001FF450 5043060C */  jal        __nw__4CPedFUi
     /* FF5D4 001FF454 00000000 */   nop
     /* FF5D8 001FF458 05004010 */  beqz       $v0, .L001FF470
     /* FF5DC 001FF45C 7000013C */   lui       $at, %hi(D_006FE0B8)
     /* FF5E0 001FF460 B8E0258C */  lw         $a1, %lo(D_006FE0B8)($at)
-    /* FF5E4 001FF464 843C060C */  jal        func_0018F210
+    /* FF5E4 001FF464 843C060C */  jal        __ct__7CCopPedF8eCopType
     /* FF5E8 001FF468 2D204000 */   daddu     $a0, $v0, $zero
     /* FF5EC 001FF46C 00000000 */  nop
   .L001FF470:
@@ -1105,7 +1105,7 @@ glabel func_001FE500
     /* FF608 001FF488 00000000 */   nop
     /* FF60C 001FF48C 00000000 */  nop
   .L001FF490:
-    /* FF610 001FF490 5043060C */  jal        func_00190D40
+    /* FF610 001FF490 5043060C */  jal        __nw__4CPedFUi
     /* FF614 001FF494 E0070424 */   addiu     $a0, $zero, 0x7E0
     /* FF618 001FF498 07004010 */  beqz       $v0, .L001FF4B8
     /* FF61C 001FF49C 7000013C */   lui       $at, %hi(D_006FE0B4)
@@ -1119,7 +1119,7 @@ glabel func_001FE500
     /* FF638 001FF4B8 0D000010 */  b          .L001FF4F0
     /* FF63C 001FF4BC 2D904000 */   daddu     $s2, $v0, $zero
   .L001FF4C0:
-    /* FF640 001FF4C0 5043060C */  jal        func_00190D40
+    /* FF640 001FF4C0 5043060C */  jal        __nw__4CPedFUi
     /* FF644 001FF4C4 E0070424 */   addiu     $a0, $zero, 0x7E0
     /* FF648 001FF4C8 07004010 */  beqz       $v0, .L001FF4E8
     /* FF64C 001FF4CC 7000013C */   lui       $at, %hi(D_006FE0B4)
@@ -1150,7 +1150,7 @@ glabel func_001FE500
     /* FF6A8 001FF528 01000224 */  addiu      $v0, $zero, 0x1
     /* FF6AC 001FF52C 6000A427 */  addiu      $a0, $sp, 0x60
     /* FF6B0 001FF530 7800A2A3 */  sb         $v0, 0x78($sp)
-    /* FF6B4 001FF534 C0E2100C */  jal        func_00438B00
+    /* FF6B4 001FF534 C0E2100C */  jal        ProcessPed__30CTaskSimpleCarSetPedInAsDriverFP4CPed
     /* FF6B8 001FF538 2D284002 */   daddu     $a1, $s2, $zero
     /* FF6BC 001FF53C 6000A427 */  addiu      $a0, $sp, 0x60
     /* FF6C0 001FF540 A0E2100C */  jal        func_00438A80

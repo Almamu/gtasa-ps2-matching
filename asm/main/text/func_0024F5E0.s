@@ -82,7 +82,7 @@ glabel func_0024F5E0
     /* 14F868 0024F6E8 1C008592 */  lbu        $a1, 0x1C($s4)
     /* 14F86C 0024F6EC 2410A200 */  and        $v0, $a1, $v0
     /* 14F870 0024F6F0 25104300 */  or         $v0, $v0, $v1
-    /* 14F874 0024F6F4 EC2F090C */  jal        func_0024BFB0
+    /* 14F874 0024F6F4 EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 14F878 0024F6F8 1C0082A2 */   sb        $v0, 0x1C($s4)
     /* 14F87C 0024F6FC 38010010 */  b          .L0024FBE0
     /* 14F880 0024F700 00000000 */   nop
@@ -414,7 +414,7 @@ glabel func_0024F5E0
     /* 14FD40 0024FBC0 1C200446 */  madd.s     $f0, $f4, $f4
     /* 14FD44 0024FBC4 2D208002 */  daddu      $a0, $s4, $zero
     /* 14FD48 0024FBC8 04000046 */  c1         0x4
-    /* 14FD4C 0024FBCC EC2F090C */  jal        func_0024BFB0
+    /* 14FD4C 0024FBCC EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 14FD50 0024FBD0 D40080E6 */   swc1      $f0, 0xD4($s4)
     /* 14FD54 0024FBD4 8000A427 */  addiu      $a0, $sp, 0x80
     /* 14FD58 0024FBD8 E83A040C */  jal        __dt__7CMatrixFv

@@ -19,9 +19,9 @@ glabel func_005A1F40
     /* 4A20D8 005A1F58 D6A80D0C */  jal        func_0036A358
     /* 4A20DC 005A1F5C 0000B07F */   sq        $s0, 0x0($sp)
     /* 4A20E0 005A1F60 F8C98327 */  addiu      $v1, $gp, %gp_rel(D_00667BE8)
-    /* 4A20E4 005A1F64 8200063C */  lui        $a2, %hi(D_008250B0)
+    /* 4A20E4 005A1F64 8200063C */  lui        $a2, %hi(ourGlobals)
     /* 4A20E8 005A1F68 100043AE */  sw         $v1, 0x10($s2)
-    /* 4A20EC 005A1F6C B050C624 */  addiu      $a2, $a2, %lo(D_008250B0)
+    /* 4A20EC 005A1F6C B050C624 */  addiu      $a2, $a2, %lo(ourGlobals)
     /* 4A20F0 005A1F70 6000033C */  lui        $v1, %hi(D_00601370)
     /* 4A20F4 005A1F74 0C005024 */  addiu      $s0, $v0, 0xC
     /* 4A20F8 005A1F78 70136324 */  addiu      $v1, $v1, %lo(D_00601370)
@@ -58,7 +58,7 @@ glabel func_005A1F40
     /* 4A2170 005A1FF0 0700023C */  lui        $v0, (0x7FFF8 >> 16)
     /* 4A2174 005A1FF4 A0B56324 */  addiu      $v1, $v1, %lo(D_0064B5A0)
     /* 4A2178 005A1FF8 F8FF4234 */  ori        $v0, $v0, (0x7FFF8 & 0xFFFF)
-    /* 4A217C 005A1FFC 8200013C */  lui        $at, %hi(D_008250B0)
+    /* 4A217C 005A1FFC 8200013C */  lui        $at, %hi(ourGlobals)
     /* 4A2180 005A2000 040080AC */  sw         $zero, 0x4($a0)
     /* 4A2184 005A2004 0C00448E */  lw         $a0, 0xC($s2)
     /* 4A2188 005A2008 180083AC */  sw         $v1, 0x18($a0)
@@ -67,7 +67,7 @@ glabel func_005A1F40
     /* 4A2194 005A2014 2C00038E */  lw         $v1, 0x2C($s0)
     /* 4A2198 005A2018 140083AC */  sw         $v1, 0x14($a0)
     /* 4A219C 005A201C 140042AE */  sw         $v0, 0x14($s2)
-    /* 4A21A0 005A2020 B050228C */  lw         $v0, %lo(D_008250B0)($at)
+    /* 4A21A0 005A2020 B050228C */  lw         $v0, %lo(ourGlobals)($at)
     /* 4A21A4 005A2024 0400058E */  lw         $a1, 0x4($s0)
     /* 4A21A8 005A2028 0500A010 */  beqz       $a1, .L005A2040
     /* 4A21AC 005A202C 20004624 */   addiu     $a2, $v0, 0x20

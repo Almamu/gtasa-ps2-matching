@@ -30,7 +30,7 @@ glabel func_0044D810
     /* 34D9CC 0044D84C 2D284002 */  daddu      $a1, $s2, $zero
     /* 34D9D0 0044D850 2D306002 */  daddu      $a2, $s3, $zero
     /* 34D9D4 0044D854 2D204000 */  daddu      $a0, $v0, $zero
-    /* 34D9D8 0044D858 D8100C0C */  jal        func_00304360
+    /* 34D9D8 0044D858 D8100C0C */  jal        GetNearestFreeAccidentExceptThisOne__16CAccidentManagerFRC7CVectorP9CAccidentb
     /* 34D9DC 0044D85C 01000724 */   addiu     $a3, $zero, 0x1
     /* 34D9E0 0044D860 180022AE */  sw         $v0, 0x18($s1)
     /* 34D9E4 0044D864 1800238E */  lw         $v1, 0x18($s1)
@@ -109,15 +109,15 @@ glabel func_0044D810
     /* 34DB00 0044D980 1C0000C6 */  lwc1       $f0, 0x1C($s0)
     /* 34DB04 0044D984 32000046 */  c.eq.s     $f0, $f0
     /* 34DB08 0044D988 07000045 */  bc1f       .L0044D9A8
-    /* 34DB0C 0044D98C 6500013C */   lui       $at, %hi(D_00651310)
+    /* 34DB0C 0044D98C 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 34DB10 0044D990 200001C6 */  lwc1       $f1, 0x20($s0)
-    /* 34DB14 0044D994 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 34DB14 0044D994 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34DB18 0044D998 32080046 */  c.eq.s     $f1, $f0
     /* 34DB1C 0044D99C 14000145 */  bc1t       .L0044D9F0
     /* 34DB20 0044D9A0 00000000 */   nop
     /* 34DB24 0044D9A4 00000000 */  nop
   .L0044D9A8:
-    /* 34DB28 0044D9A8 6500013C */  lui        $at, %hi(D_00651308)
+    /* 34DB28 0044D9A8 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 34DB2C 0044D9AC 100002E6 */  swc1       $f2, 0x10($s0)
     /* 34DB30 0044D9B0 FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 34DB34 0044D9B4 200020C6 */  lwc1       $f0, 0x20($s1)
@@ -125,10 +125,10 @@ glabel func_0044D810
     /* 34DB3C 0044D9BC 140000E6 */  swc1       $f0, 0x14($s0)
     /* 34DB40 0044D9C0 240020C6 */  lwc1       $f0, 0x24($s1)
     /* 34DB44 0044D9C4 180000E6 */  swc1       $f0, 0x18($s0)
-    /* 34DB48 0044D9C8 081320C4 */  lwc1       $f0, %lo(D_00651308)($at)
+    /* 34DB48 0044D9C8 081320C4 */  lwc1       $f0, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34DB4C 0044D9CC 1C0000E6 */  swc1       $f0, 0x1C($s0)
-    /* 34DB50 0044D9D0 6500013C */  lui        $at, %hi(D_00651310)
-    /* 34DB54 0044D9D4 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 34DB50 0044D9D0 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 34DB54 0044D9D4 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34DB58 0044D9D8 200000E6 */  swc1       $f0, 0x20($s0)
     /* 34DB5C 0044D9DC 24000492 */  lbu        $a0, 0x24($s0)
     /* 34DB60 0044D9E0 24108200 */  and        $v0, $a0, $v0

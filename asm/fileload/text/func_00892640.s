@@ -92,7 +92,7 @@ glabel func_00892640
     /* 4DE8 00892768 80004230 */  andi       $v0, $v0, 0x80
     /* 4DEC 0089276C 1E004010 */  beqz       $v0, .L008927E8
     /* 4DF0 00892770 30000424 */   addiu     $a0, $zero, 0x30
-    /* 4DF4 00892774 D4AF040C */  jal        func_0012BF50
+    /* 4DF4 00892774 D4AF040C */  jal        __nw__9CColModelFUi
     /* 4DF8 00892778 00000000 */   nop
     /* 4DFC 0089277C 2DA84000 */  daddu      $s5, $v0, $zero
     /* 4E00 00892780 0500A012 */  beqz       $s5, .L00892798
@@ -108,20 +108,20 @@ glabel func_00892640
     /* 4E24 008927A4 2D208002 */  daddu      $a0, $s4, $zero
     /* 4E28 008927A8 2D30A002 */  daddu      $a2, $s5, $zero
     /* 4E2C 008927AC 9000A727 */  addiu      $a3, $sp, 0x90
-    /* 4E30 008927B0 041F0F0C */  jal        func_003C7C10
+    /* 4E30 008927B0 041F0F0C */  jal        LoadCollisionModelVer2__11CFileLoaderFPUcUiR9CColModelPCc
     /* 4E34 008927B4 E8FF4524 */   addiu     $a1, $v0, -0x18
     /* 4E38 008927B8 05000010 */  b          .L008927D0
     /* 4E3C 008927BC 00000000 */   nop
   .L008927C0:
     /* 4E40 008927C0 2D208002 */  daddu      $a0, $s4, $zero
     /* 4E44 008927C4 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 4E48 008927C8 981F0F0C */  jal        func_003C7E60
+    /* 4E48 008927C8 981F0F0C */  jal        LoadCollisionModel__11CFileLoaderFPUcR9CColModelPCc
     /* 4E4C 008927CC 9000A627 */   addiu     $a2, $sp, 0x90
   .L008927D0:
     /* 4E50 008927D0 2D28A002 */  daddu      $a1, $s5, $zero
     /* 4E54 008927D4 2D202002 */  daddu      $a0, $s1, $zero
     /* 4E58 008927D8 01000624 */  addiu      $a2, $zero, 0x1
-    /* 4E5C 008927DC 44410A0C */  jal        func_00290510
+    /* 4E5C 008927DC 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 4E60 008927E0 2800B2A2 */   sb        $s2, 0x28($s5)
     /* 4E64 008927E4 00000000 */  nop
   .L008927E8:

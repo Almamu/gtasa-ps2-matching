@@ -290,7 +290,7 @@ glabel func_003F3CB0
   .L003F40B0:
     /* 2F4230 003F40B0 080042C4 */  lwc1       $f2, 0x8($v0)
     /* 2F4234 003F40B4 1001A1C7 */  lwc1       $f1, 0x110($sp)
-    /* 2F4238 003F40B8 28D080C7 */  lwc1       $f0, %gp_rel(D_00668218)($gp)
+    /* 2F4238 003F40B8 28D080C7 */  lwc1       $f0, %gp_rel(ms_fMinForStretchGrab__16CTaskSimpleClimb)($gp)
     /* 2F423C 003F40BC 41080246 */  sub.s      $f1, $f1, $f2
     /* 2F4240 003F40C0 34080046 */  c.lt.s     $f1, $f0
     /* 2F4244 003F40C4 03000045 */  bc1f       .L003F40D4

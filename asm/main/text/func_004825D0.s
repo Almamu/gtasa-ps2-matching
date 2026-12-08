@@ -47,7 +47,7 @@ glabel func_004825D0
     /* 3827D4 00482654 00000000 */   nop
     /* 3827D8 00482658 13006016 */  bnez       $s3, .L004826A8
     /* 3827DC 0048265C 04000426 */   addiu     $a0, $s0, 0x4
-    /* 3827E0 00482660 087F110C */  jal        func_0045FC20
+    /* 3827E0 00482660 087F110C */  jal        GetSimplestTask__12CTaskManagerCFi
     /* 3827E4 00482664 04000524 */   addiu     $a1, $zero, 0x4
     /* 3827E8 00482668 2D884000 */  daddu      $s1, $v0, $zero
     /* 3827EC 0048266C 0E002012 */  beqz       $s1, .L004826A8

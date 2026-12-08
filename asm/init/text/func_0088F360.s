@@ -29,10 +29,10 @@ glabel func_0088F360
     /* 1A20 0088F3A0 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1A24 0088F3A4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A28 0088F3A8 8A00113C */  lui        $s1, %hi(D_008A2130)
-    /* 1A2C 0088F3AC 7C00103C */  lui        $s0, %hi(D_007C2870)
+    /* 1A2C 0088F3AC 7C00103C */  lui        $s0, %hi(Sprites__4CHud)
     /* 1A30 0088F3B0 2D900000 */  daddu      $s2, $zero, $zero
     /* 1A34 0088F3B4 30213126 */  addiu      $s1, $s1, %lo(D_008A2130)
-    /* 1A38 0088F3B8 70281026 */  addiu      $s0, $s0, %lo(D_007C2870)
+    /* 1A38 0088F3B8 70281026 */  addiu      $s0, $s0, %lo(Sprites__4CHud)
     /* 1A3C 0088F3BC 00000000 */  nop
   .L0088F3C0:
     /* 1A40 0088F3C0 0000258E */  lw         $a1, 0x0($s1)

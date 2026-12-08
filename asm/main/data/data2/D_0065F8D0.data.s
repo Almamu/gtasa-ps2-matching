@@ -18,7 +18,7 @@ dlabel D_0065F8D0
     /* 55FA70 0065F8F0 50554200 */ .word func_00425550
     /* 55FA74 0065F8F4 20CC3F00 */ .word func_003FCC20
     /* 55FA78 0065F8F8 F0CB4100 */ .word CreateNextSubTask__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFP4CPed
-    /* 55FA7C 0065F8FC 70CC4100 */ .word func_0041CC70
+    /* 55FA7C 0065F8FC 70CC4100 */ .word CreateFirstSubTask__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFP4CPed
     /* 55FA80 0065F900 80CC4100 */ .word func_0041CC80
     /* 55FA84 0065F904 00000000 */ .word 0x00000000
     /* 55FA88 0065F908 00000000 */ .word 0x00000000

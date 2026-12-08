@@ -58,9 +58,9 @@ glabel func_001F87D0
   jlabel .L001F8880
     /* F8A00 001F8880 34006792 */  lbu        $a3, 0x34($s3)
     /* F8A04 001F8884 08006CC6 */  lwc1       $f12, 0x8($s3)
-    /* F8A08 001F8888 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* F8A08 001F8888 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* F8A0C 001F888C 0C006DC6 */  lwc1       $f13, 0xC($s3)
-    /* F8A10 001F8890 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* F8A10 001F8890 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* F8A14 001F8894 10006EC6 */  lwc1       $f14, 0x10($s3)
     /* F8A18 001F8898 20006526 */  addiu      $a1, $s3, 0x20
     /* F8A1C 001F889C 94F9080C */  jal        func_0023E650
@@ -76,8 +76,8 @@ glabel func_001F87D0
     /* F8A40 001F88C0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* F8A44 001F88C4 BE000824 */   addiu     $t0, $zero, 0xBE
     /* F8A48 001F88C8 080060C6 */  lwc1       $f0, 0x8($s3)
-    /* F8A4C 001F88CC 7000043C */  lui        $a0, %hi(D_006FFA40)
-    /* F8A50 001F88D0 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* F8A4C 001F88CC 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
+    /* F8A50 001F88D0 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* F8A54 001F88D4 0001A527 */  addiu      $a1, $sp, 0x100
     /* F8A58 001F88D8 20006626 */  addiu      $a2, $s3, 0x20
     /* F8A5C 001F88DC 2D380000 */  daddu      $a3, $zero, $zero

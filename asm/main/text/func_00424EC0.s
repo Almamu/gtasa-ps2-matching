@@ -16,7 +16,7 @@ glabel func_00424EC0
     /* 32504C 00424ECC 0C000424 */   addiu     $a0, $zero, 0xC
     /* 325050 00424ED0 03004010 */  beqz       $v0, .L00424EE0
     /* 325054 00424ED4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 325058 00424ED8 107B100C */  jal        func_0041EC40
+    /* 325058 00424ED8 107B100C */  jal        __ct__29CTaskComplexWaitForDryWeatherFv
     /* 32505C 00424EDC 00000000 */   nop
   .L00424EE0:
     /* 325060 00424EE0 0000BFDF */  ld         $ra, 0x0($sp)

@@ -205,7 +205,7 @@ glabel func_00179D80
     /* 7A1D0 0017A050 47000010 */  b          .L0017A170
     /* 7A1D4 0017A054 000042AE */   sw        $v0, 0x0($s2)
   .L0017A058:
-    /* 7A1D8 0017A058 8C29090C */  jal        func_0024A630
+    /* 7A1D8 0017A058 8C29090C */  jal        TargetJustDown__4CPadFv
     /* 7A1DC 0017A05C 00000000 */   nop
     /* 7A1E0 0017A060 04004010 */  beqz       $v0, .L0017A074
     /* 7A1E4 0017A064 2D202002 */   daddu     $a0, $s1, $zero
@@ -213,7 +213,7 @@ glabel func_00179D80
     /* 7A1EC 0017A06C 40000010 */  b          .L0017A170
     /* 7A1F0 0017A070 480A60AE */   sw        $zero, 0xA48($s3)
   .L0017A074:
-    /* 7A1F4 0017A074 6C29090C */  jal        func_0024A5B0
+    /* 7A1F4 0017A074 6C29090C */  jal        GetTarget__4CPadFv
     /* 7A1F8 0017A078 00000000 */   nop
     /* 7A1FC 0017A07C 2C004010 */  beqz       $v0, .L0017A130
     /* 7A200 0017A080 00000000 */   nop

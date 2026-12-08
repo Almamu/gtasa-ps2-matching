@@ -14,7 +14,7 @@ glabel func_0058C3C0
     /* 48C544 0058C3C4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 48C548 0058C3C8 F806040C */  jal        __dla__FPv
     /* 48C54C 0058C3CC 7019848F */   lw        $a0, %gp_rel(D_0066CB60)($gp)
-    /* 48C550 0058C3D0 6419828F */  lw         $v0, %gp_rel(D_0066CB54)($gp)
+    /* 48C550 0058C3D0 6419828F */  lw         $v0, %gp_rel(mp_caccColItems__9CColAccel)($gp)
     /* 48C554 0058C3D4 04004010 */  beqz       $v0, .L0058C3E8
     /* 48C558 0058C3D8 701980AF */   sw        $zero, %gp_rel(D_0066CB60)($gp)
     /* 48C55C 0058C3DC F806040C */  jal        __dla__FPv
@@ -23,7 +23,7 @@ glabel func_0058C3C0
   .L0058C3E8:
     /* 48C568 0058C3E8 7C19848F */  lw         $a0, %gp_rel(D_0066CB6C)($gp)
     /* 48C56C 0058C3EC F806040C */  jal        __dla__FPv
-    /* 48C570 0058C3F0 641980AF */   sw        $zero, %gp_rel(D_0066CB54)($gp)
+    /* 48C570 0058C3F0 641980AF */   sw        $zero, %gp_rel(mp_caccColItems__9CColAccel)($gp)
     /* 48C574 0058C3F4 8019838F */  lw         $v1, %gp_rel(m_iplDefs__9CColAccel)($gp)
     /* 48C578 0058C3F8 03006010 */  beqz       $v1, .L0058C408
     /* 48C57C 0058C3FC 7C1980AF */   sw        $zero, %gp_rel(D_0066CB6C)($gp)

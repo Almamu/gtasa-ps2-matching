@@ -500,7 +500,7 @@ glabel func_00401EA0
     /* 30274C 004025CC 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 302750 004025D0 280000E6 */  swc1       $f0, 0x28($s0)
   .L004025D4:
-    /* 302754 004025D4 6CB80F0C */  jal        func_003EE1B0
+    /* 302754 004025D4 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 302758 004025D8 00000000 */   nop
     /* 30275C 004025DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 302760 004025E0 1001A527 */  addiu      $a1, $sp, 0x110

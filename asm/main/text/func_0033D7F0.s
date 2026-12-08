@@ -25,9 +25,9 @@ glabel func_0033D7F0
     /* 23D99C 0033D81C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 23D9A0 0033D820 2D200002 */   daddu     $a0, $s0, $zero
     /* 23D9A4 0033D824 680020C6 */  lwc1       $f0, 0x68($s1)
-    /* 23D9A8 0033D828 8200043C */  lui        $a0, %hi(D_008250B0)
+    /* 23D9A8 0033D828 8200043C */  lui        $a0, %hi(ourGlobals)
     /* 23D9AC 0033D82C 1800238E */  lw         $v1, 0x18($s1)
-    /* 23D9B0 0033D830 B0508424 */  addiu      $a0, $a0, %lo(D_008250B0)
+    /* 23D9B0 0033D830 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
     /* 23D9B4 0033D834 680000E6 */  swc1       $f0, 0x68($s0)
     /* 23D9B8 0033D838 01000524 */  addiu      $a1, $zero, 0x1
     /* 23D9BC 0033D83C 6000228E */  lw         $v0, 0x60($s1)

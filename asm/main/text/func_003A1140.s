@@ -52,7 +52,7 @@ glabel func_003A1140
     /* 2A1350 003A11D0 6100E014 */  bnez       $a3, .L003A1358
     /* 2A1354 003A11D4 18002426 */   addiu     $a0, $s1, 0x18
     /* 2A1358 003A11D8 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2A135C 003A11DC 5C940E0C */  jal        func_003A5170
+    /* 2A135C 003A11DC 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A1360 003A11E0 5C00A727 */   addiu     $a3, $sp, 0x5C
     /* 2A1364 003A11E4 1400258E */  lw         $a1, 0x14($s1)
     /* 2A1368 003A11E8 6C00A5AF */  sw         $a1, 0x6C($sp)

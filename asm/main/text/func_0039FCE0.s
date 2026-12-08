@@ -142,11 +142,11 @@ glabel func_0039FCE0
     /* 2A0034 0039FEB4 C86B080C */  jal        GetScreenFadeStatus__7CCameraFv
     /* 2A0038 0039FEB8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 2A003C 0039FEBC 06004014 */  bnez       $v0, .L0039FED8
-    /* 2A0040 0039FEC0 7000043C */   lui       $a0, %hi(D_006FFA40)
+    /* 2A0040 0039FEC0 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
     /* 2A0044 0039FEC4 E8CA8527 */  addiu      $a1, $gp, %gp_rel(D_00667CD8)
-    /* 2A0048 0039FEC8 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 2A0048 0039FEC8 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 2A004C 0039FECC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2A0050 0039FED0 58FA080C */  jal        func_0023E960
+    /* 2A0050 0039FED0 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 2A0054 0039FED4 2D380000 */   daddu     $a3, $zero, $zero
   .L0039FED8:
     /* 2A0058 0039FED8 20EE090C */  jal        Suspend__6CTimerFv

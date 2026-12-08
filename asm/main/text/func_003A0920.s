@@ -76,15 +76,15 @@ glabel func_003A0920
   .L003A0A10:
     /* 2A0B90 003A0A10 2D204002 */  daddu      $a0, $s2, $zero
     /* 2A0B94 003A0A14 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 2A0B98 003A0A18 7C8F0E0C */  jal        func_003A3DF0
+    /* 2A0B98 003A0A18 7C8F0E0C */  jal        ComputeEffectPos__20CPedAttractorManagerFPC9C2dEffectRC7CMatrixR7CVector
     /* 2A0B9C 003A0A1C 50000626 */   addiu     $a2, $s0, 0x50
     /* 2A0BA0 003A0A20 2D204002 */  daddu      $a0, $s2, $zero
     /* 2A0BA4 003A0A24 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 2A0BA8 003A0A28 988F0E0C */  jal        func_003A3E60
+    /* 2A0BA8 003A0A28 988F0E0C */  jal        ComputeEffectQueueDir__20CPedAttractorManagerFPC9C2dEffectRC7CMatrixR7CVector
     /* 2A0BAC 003A0A2C 5C000626 */   addiu     $a2, $s0, 0x5C
     /* 2A0BB0 003A0A30 2D204002 */  daddu      $a0, $s2, $zero
     /* 2A0BB4 003A0A34 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 2A0BB8 003A0A38 808F0E0C */  jal        func_003A3E00
+    /* 2A0BB8 003A0A38 808F0E0C */  jal        ComputeEffectUseDir__20CPedAttractorManagerFPC9C2dEffectRC7CMatrixR7CVector
     /* 2A0BBC 003A0A3C 68000626 */   addiu     $a2, $s0, 0x68
     /* 2A0BC0 003A0A40 0400028E */  lw         $v0, 0x4($s0)
     /* 2A0BC4 003A0A44 78000426 */  addiu      $a0, $s0, 0x78

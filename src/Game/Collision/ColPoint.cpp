@@ -8,7 +8,7 @@ CColPoint &CColPoint::operator=(const CColPoint &p)
     m_dataA = p.m_dataA;
     m_dataB = p.m_dataB;
 
-    m_fDepth = p.m_fDepth;
+    // no m_fDepth on the PS2's (12c450 ends with the second ColData)
 
     return *this;
 }

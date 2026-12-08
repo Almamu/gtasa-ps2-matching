@@ -16,7 +16,7 @@ dlabel __vt__21CTaskSimpleDuckToggle
     /* 55FD98 0065FC18 B05B4200 */ .word func_00425BB0
     /* 55FD9C 0065FC1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FDA0 0065FC20 C05B4200 */ .word func_00425BC0
-    /* 55FDA4 0065FC24 80914100 */ .word func_00419180
+    /* 55FDA4 0065FC24 80914100 */ .word ProcessPed__21CTaskSimpleDuckToggleFP4CPed
     /* 55FDA8 0065FC28 B0FA1F00 */ .word func_001FFAB0
     /* 55FDAC 0065FC2C 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleDuckToggle

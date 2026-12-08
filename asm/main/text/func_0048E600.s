@@ -15,7 +15,7 @@ glabel SetLeader__19CPedGroupMembershipFP4CPed
     /* 38E788 0048E608 1000B17F */  sq         $s1, 0x10($sp)
     /* 38E78C 0048E60C 0000B07F */  sq         $s0, 0x0($sp)
     /* 38E790 0048E610 2D888000 */  daddu      $s1, $a0, $zero
-    /* 38E794 0048E614 603A120C */  jal        func_0048E980
+    /* 38E794 0048E614 603A120C */  jal        IsFollower__19CPedGroupMembershipCFPC4CPed
     /* 38E798 0048E618 2D80A000 */   daddu     $s0, $a1, $zero
     /* 38E79C 0048E61C 04004010 */  beqz       $v0, .L0048E630
     /* 38E7A0 0048E620 2D202002 */   daddu     $a0, $s1, $zero

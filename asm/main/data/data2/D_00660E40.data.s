@@ -18,7 +18,7 @@ dlabel __vt__23CTaskComplexUseSwatRope
     /* 560FE0 00660E60 00E54400 */ .word func_0044E500
     /* 560FE4 00660E64 20CC3F00 */ .word func_003FCC20
     /* 560FE8 00660E68 C0E64400 */ .word CreateNextSubTask__23CTaskComplexUseSwatRopeFP4CPed
-    /* 560FEC 00660E6C 70E74400 */ .word func_0044E770
+    /* 560FEC 00660E6C 70E74400 */ .word CreateFirstSubTask__23CTaskComplexUseSwatRopeFP4CPed
     /* 560FF0 00660E70 80E74400 */ .word ControlSubTask__23CTaskComplexUseSwatRopeFP4CPed
     /* 560FF4 00660E74 90F04400 */ .word func_0044F090
     /* 560FF8 00660E78 A0F04400 */ .word func_0044F0A0

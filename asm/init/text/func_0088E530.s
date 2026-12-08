@@ -159,7 +159,7 @@ glabel func_0088E530
     /* DE4 0088E764 00000000 */   nop
     /* DE8 0088E768 48530A0C */  jal        func_00294D20
     /* DEC 0088E76C 00000000 */   nop
-    /* DF0 0088E770 A42B060C */  jal        func_0018AE90
+    /* DF0 0088E770 A42B060C */  jal        Init__9CMessagesFv
     /* DF4 0088E774 00000000 */   nop
     /* DF8 0088E778 7036060C */  jal        func_0018D9C0
     /* DFC 0088E77C 2D200000 */   daddu     $a0, $zero, $zero
@@ -177,7 +177,7 @@ glabel func_0088E530
     /* E2C 0088E7AC 03000424 */   addiu     $a0, $zero, 0x3
     /* E30 0088E7B0 F452220C */  jal        func_00894BD0
     /* E34 0088E7B4 00000000 */   nop
-    /* E38 0088E7B8 38110C0C */  jal        func_003044E0
+    /* E38 0088E7B8 38110C0C */  jal        Initialise__12CCutsceneMgrFv
     /* E3C 0088E7BC 00000000 */   nop
     /* E40 0088E7C0 B005040C */  jal        func_001016C0
     /* E44 0088E7C4 00000000 */   nop
@@ -191,7 +191,7 @@ glabel func_0088E530
     /* E64 0088E7E4 06000424 */   addiu     $a0, $zero, 0x6
     /* E68 0088E7E8 5453220C */  jal        func_00894D50
     /* E6C 0088E7EC 00000000 */   nop
-    /* E70 0088E7F0 602D0A0C */  jal        func_0028B580
+    /* E70 0088E7F0 602D0A0C */  jal        Initialise__10CModelInfoFv
     /* E74 0088E7F4 00000000 */   nop
     /* E78 0088E7F8 B8640B0C */  jal        Init__8CPickupsFv
     /* E7C 0088E7FC 00000000 */   nop

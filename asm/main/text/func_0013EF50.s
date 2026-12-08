@@ -61,10 +61,10 @@ glabel func_0013EF50
     /* 3F184 0013F004 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F188 0013F008 1800028E */  lw         $v0, 0x18($s0)
     /* 3F18C 0013F00C 23004014 */  bnez       $v0, .L0013F09C
-    /* 3F190 0013F010 8400043C */   lui       $a0, %hi(D_00840760)
-    /* 3F194 0013F014 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 3F190 0013F010 8400043C */   lui       $a0, %hi(g_fx)
+    /* 3F194 0013F014 8400043C */  lui        $a0, %hi(g_fx)
     /* 3F198 0013F018 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 3F19C 0013F01C 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 3F19C 0013F01C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 3F1A0 0013F020 E000A627 */  addiu      $a2, $sp, 0xE0
     /* 3F1A4 0013F024 A423120C */  jal        func_00488E90
     /* 3F1A8 0013F028 D000A727 */   addiu     $a3, $sp, 0xD0
@@ -98,7 +98,7 @@ glabel func_0013EF50
     /* 3F218 0013F098 1000BFDF */   ld        $ra, 0x10($sp)
   .L0013F09C:
     /* 3F21C 0013F09C 2000A527 */  addiu      $a1, $sp, 0x20
-    /* 3F220 0013F0A0 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 3F220 0013F0A0 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 3F224 0013F0A4 E000A627 */  addiu      $a2, $sp, 0xE0
     /* 3F228 0013F0A8 A423120C */  jal        func_00488E90
     /* 3F22C 0013F0AC D000A727 */   addiu     $a3, $sp, 0xD0

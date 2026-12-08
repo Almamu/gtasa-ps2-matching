@@ -11,8 +11,8 @@ nonmatching func_0036A678, 0x18
 
 glabel func_0036A678
     /* 26A7F8 0036A678 7811838F */  lw         $v1, %gp_rel(D_0066C368)($gp)
-    /* 26A7FC 0036A67C 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 26A800 0036A680 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 26A7FC 0036A67C 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 26A800 0036A680 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 26A804 0036A684 21186200 */  addu       $v1, $v1, $v0
     /* 26A808 0036A688 0800E003 */  jr         $ra
     /* 26A80C 0036A68C 0000628C */   lw        $v0, 0x0($v1)

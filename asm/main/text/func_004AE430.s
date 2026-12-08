@@ -211,11 +211,11 @@ glabel CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE89C 004AE71C 06A30046 */   mov.s     $f12, $f20
     /* 3AE8A0 004AE720 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3AE8A4 004AE724 00000000 */   nop
-    /* 3AE8A8 004AE728 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 3AE8A8 004AE728 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 3AE8AC 004AE72C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3AE8B0 004AE730 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
-    /* 3AE8B4 004AE734 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3AE8B8 004AE738 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 3AE8B0 004AE730 F8122DC4 */  lwc1       $f13, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 3AE8B4 004AE734 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3AE8B8 004AE738 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3AE8BC 004AE73C C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 3AE8C0 004AE740 06030046 */   mov.s     $f12, $f0
     /* 3AE8C4 004AE744 2D804000 */  daddu      $s0, $v0, $zero
@@ -226,11 +226,11 @@ glabel CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE8D0 004AE750 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3AE8D4 004AE754 18000424 */   addiu     $a0, $zero, 0x18
     /* 3AE8D8 004AE758 07004010 */  beqz       $v0, .L004AE778
-    /* 3AE8DC 004AE75C 6500013C */   lui       $at, %hi(D_006512F8)
-    /* 3AE8E0 004AE760 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
+    /* 3AE8DC 004AE75C 6500013C */   lui       $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
+    /* 3AE8E0 004AE760 F8122DC4 */  lwc1       $f13, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
     /* 3AE8E4 004AE764 98052CC6 */  lwc1       $f12, 0x598($s1)
-    /* 3AE8E8 004AE768 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3AE8EC 004AE76C 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 3AE8E8 004AE768 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3AE8EC 004AE76C 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3AE8F0 004AE770 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 3AE8F4 004AE774 2D204000 */   daddu     $a0, $v0, $zero
   .L004AE778:

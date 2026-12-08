@@ -172,11 +172,11 @@ glabel func_00474B90
   .L00474DE0:
     /* 374F60 00474DE0 2D200002 */  daddu      $a0, $s0, $zero
   .L00474DE4:
-    /* 374F64 00474DE4 EC29090C */  jal        func_0024A7B0
+    /* 374F64 00474DE4 EC29090C */  jal        JumpJustDown__4CPadFv
     /* 374F68 00474DE8 00000000 */   nop
     /* 374F6C 00474DEC 22004014 */  bnez       $v0, .L00474E78
     /* 374F70 00474DF0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 374F74 00474DF4 202A090C */  jal        func_0024A880
+    /* 374F74 00474DF4 202A090C */  jal        SprintJustDown__4CPadFv
     /* 374F78 00474DF8 00000000 */   nop
     /* 374F7C 00474DFC 1E004014 */  bnez       $v0, .L00474E78
     /* 374F80 00474E00 00000000 */   nop

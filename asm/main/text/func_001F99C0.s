@@ -91,7 +91,7 @@ glabel func_001F99C0
     /* F9C64 001F9AE4 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
     /* F9C68 001F9AE8 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
   .L001F9AEC:
-    /* F9C6C 001F9AEC 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* F9C6C 001F9AEC 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* F9C70 001F9AF0 CCFE070C */  jal        func_001FFB30
     /* F9C74 001F9AF4 0000458C */   lw        $a1, 0x0($v0)
     /* F9C78 001F9AF8 07004010 */  beqz       $v0, .L001F9B18

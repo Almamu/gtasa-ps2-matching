@@ -143,7 +143,7 @@ glabel SetupBones__9IKChain_cFi5RwV3diP18AnimBlendFrameData
     /* 3FA634 004FA4B4 00000000 */   nop
     /* 3FA638 004FA4B8 1000028E */  lw         $v0, 0x10($s0)
     /* 3FA63C 004FA4BC 21105100 */  addu       $v0, $v0, $s1
-    /* 3FA640 004FA4C0 F8E2130C */  jal        func_004F8BE0
+    /* 3FA640 004FA4C0 F8E2130C */  jal        AddChild__10BoneNode_cFP10BoneNode_c
     /* 3FA644 004FA4C4 0000458C */   lw        $a1, 0x0($v0)
   .L004FA4C8:
     /* 3FA648 004FA4C8 0C00038E */  lw         $v1, 0xC($s0)

@@ -133,7 +133,7 @@ glabel func_00592C20
     /* 492F5C 00592DDC 00000000 */   nop
     /* 492F60 00592DE0 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 492F64 00592DE4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 492F68 00592DE8 A8030C0C */  jal        func_00300EA0
+    /* 492F68 00592DE8 A8030C0C */  jal        RemoveTxdSlot__9CTxdStoreFi
     /* 492F6C 00592DEC 2D202002 */   daddu     $a0, $s1, $zero
     /* 492F70 00592DF0 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 492F74 00592DF4 C8DB8427 */   addiu     $a0, $gp, %gp_rel(D_00668DB8)

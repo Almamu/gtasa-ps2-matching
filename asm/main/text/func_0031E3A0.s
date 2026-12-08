@@ -44,7 +44,7 @@ glabel func_0031E3A0
     /* 21E598 0031E418 00000000 */   nop
     /* 21E59C 0031E41C 05014014 */  bnez       $v0, .L0031E834
     /* 21E5A0 0031E420 00000000 */   nop
-    /* 21E5A4 0031E424 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
+    /* 21E5A4 0031E424 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 21E5A8 0031E428 02016014 */  bnez       $v1, .L0031E834
     /* 21E5AC 0031E42C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 21E5B0 0031E430 4C90090C */  jal        FindPlayerPed__Fi
@@ -358,14 +358,14 @@ glabel func_0031E3A0
     /* 21EA10 0031E890 F800A727 */  addiu      $a3, $sp, 0xF8
     /* 21EA14 0031E894 1C770C0C */  jal        FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
     /* 21EA18 0031E898 2D400000 */   daddu     $t0, $zero, $zero
-    /* 21EA1C 0031E89C E09E050C */  jal        func_00167B80
+    /* 21EA1C 0031E89C E09E050C */  jal        __nw__8CVehicleFUi
     /* 21EA20 0031E8A0 800A0424 */   addiu     $a0, $zero, 0xA80
     /* 21EA24 0031E8A4 2D804000 */  daddu      $s0, $v0, $zero
     /* 21EA28 0031E8A8 06000012 */  beqz       $s0, .L0031E8C4
     /* 21EA2C 0031E8AC 00000000 */   nop
     /* 21EA30 0031E8B0 D00F858F */  lw         $a1, %gp_rel(D_0066C1C0)($gp)
     /* 21EA34 0031E8B4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 21EA38 0031E8B8 74EC0B0C */  jal        func_002FB1D0
+    /* 21EA38 0031E8B8 74EC0B0C */  jal        __ct__5CHeliFiUc
     /* 21EA3C 0031E8BC 01000624 */   addiu     $a2, $zero, 0x1
     /* 21EA40 0031E8C0 2D804000 */  daddu      $s0, $v0, $zero
   .L0031E8C4:
@@ -630,14 +630,14 @@ glabel func_0031E3A0
     /* 21EE18 0031EC98 F000A727 */  addiu      $a3, $sp, 0xF0
     /* 21EE1C 0031EC9C 1C770C0C */  jal        FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
     /* 21EE20 0031ECA0 2D402002 */   daddu     $t0, $s1, $zero
-    /* 21EE24 0031ECA4 E09E050C */  jal        func_00167B80
+    /* 21EE24 0031ECA4 E09E050C */  jal        __nw__8CVehicleFUi
     /* 21EE28 0031ECA8 700A0424 */   addiu     $a0, $zero, 0xA70
     /* 21EE2C 0031ECAC 2D804000 */  daddu      $s0, $v0, $zero
     /* 21EE30 0031ECB0 06000012 */  beqz       $s0, .L0031ECCC
     /* 21EE34 0031ECB4 00000000 */   nop
     /* 21EE38 0031ECB8 D00F858F */  lw         $a1, %gp_rel(D_0066C1C0)($gp)
     /* 21EE3C 0031ECBC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 21EE40 0031ECC0 4C660C0C */  jal        func_00319930
+    /* 21EE40 0031ECC0 4C660C0C */  jal        __ct__6CPlaneFiUc
     /* 21EE44 0031ECC4 01000624 */   addiu     $a2, $zero, 0x1
     /* 21EE48 0031ECC8 2D804000 */  daddu      $s0, $v0, $zero
   .L0031ECCC:
@@ -745,7 +745,7 @@ glabel func_0031E3A0
     /* 21EFCC 0031EE4C C20302A2 */  sb         $v0, 0x3C2($s0)
     /* 21EFD0 0031EE50 C80800A6 */  sh         $zero, 0x8C8($s0)
   .L0031EE54:
-    /* 21EFD4 0031EE54 BC760C0C */  jal        func_0031DAF0
+    /* 21EFD4 0031EE54 BC760C0C */  jal        SetGearUp__6CPlaneFv
     /* 21EFD8 0031EE58 00000000 */   nop
     /* 21EFDC 0031EE5C 35040292 */  lbu        $v0, 0x435($s0)
     /* 21EFE0 0031EE60 BC170200 */  dsll32     $v0, $v0, 30

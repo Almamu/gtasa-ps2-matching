@@ -10,7 +10,7 @@ dlabel __vt__15CTaskSimpleSwim
     /* 561800 00661680 00000000 */ .word 0x00000000
     /* 561804 00661684 00000000 */ .word 0x00000000
     /* 561808 00661688 D0784600 */ .word __dt__15CTaskSimpleSwimFv
-    /* 56180C 0066168C 80AC4600 */ .word func_0046AC80
+    /* 56180C 0066168C 80AC4600 */ .word Clone__15CTaskSimpleSwimCFv
     /* 561810 00661690 90FA1F00 */ .word func_001FFA90
     /* 561814 00661694 A0FA1F00 */ .word func_001FFAA0
     /* 561818 00661698 C0AC4600 */ .word func_0046ACC0

@@ -10,7 +10,7 @@ dlabel __vt__32CTaskComplexScreamInCarThenLeave
     /* 560090 0065FF10 00000000 */ .word 0x00000000
     /* 560094 0065FF14 00000000 */ .word 0x00000000
     /* 560098 0065FF18 90E94200 */ .word func_0042E990
-    /* 56009C 0065FF1C 80374300 */ .word func_00433780
+    /* 56009C 0065FF1C 80374300 */ .word Clone__32CTaskComplexScreamInCarThenLeaveCFv
     /* 5600A0 0065FF20 70B02B00 */ .word func_002BB070
     /* 5600A4 0065FF24 80B02B00 */ .word func_002BB080
     /* 5600A8 0065FF28 C0374300 */ .word func_004337C0

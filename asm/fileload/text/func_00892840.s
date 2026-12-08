@@ -140,7 +140,7 @@ glabel func_00892840
     /* 5094 00892A14 00000000 */   nop
     /* 5098 00892A18 1400A58E */  lw         $a1, 0x14($s5)
     /* 509C 00892A1C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 50A0 00892A20 44410A0C */  jal        func_00290510
+    /* 50A0 00892A20 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 50A4 00892A24 2D300000 */   daddu     $a2, $zero, $zero
     /* 50A8 00892A28 0D000010 */  b          .L00892A60
     /* 50AC 00892A2C 00000000 */   nop

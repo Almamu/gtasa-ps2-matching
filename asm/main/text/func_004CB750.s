@@ -43,7 +43,7 @@ glabel func_004CB750
     /* 3CB93C 004CB7BC 00000000 */   nop
     /* 3CB940 004CB7C0 03004010 */  beqz       $v0, .L004CB7D0
     /* 3CB944 004CB7C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3CB948 004CB7C8 8066060C */  jal        func_00199A00
+    /* 3CB948 004CB7C8 8066060C */  jal        RemoveWeaponWhenEnteringVehicle__4CPedFi
     /* 3CB94C 004CB7CC 01000524 */   addiu     $a1, $zero, 0x1
   .L004CB7D0:
     /* 3CB950 004CB7D0 01000224 */  addiu      $v0, $zero, 0x1

@@ -72,9 +72,9 @@ glabel func_003359D0
     /* 235C2C 00335AAC 8D002012 */  beqz       $s1, .L00335CE4
     /* 235C30 00335AB0 140004AE */   sw        $a0, 0x14($s0)
     /* 235C34 00335AB4 18206502 */  mult       $a0, $s3, $a1
-    /* 235C38 00335AB8 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 235C38 00335AB8 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 235C3C 00335ABC 23181100 */  negu       $v1, $s1
-    /* 235C40 00335AC0 B0505724 */  addiu      $s7, $v0, %lo(D_008250B0)
+    /* 235C40 00335AC0 B0505724 */  addiu      $s7, $v0, %lo(ourGlobals)
     /* 235C44 00335AC4 03006330 */  andi       $v1, $v1, 0x3
     /* 235C48 00335AC8 08008424 */  addiu      $a0, $a0, 0x8
     /* 235C4C 00335ACC 21204402 */  addu       $a0, $s2, $a0

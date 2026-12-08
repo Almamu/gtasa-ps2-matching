@@ -86,7 +86,7 @@ glabel func_00101150
     /* 13E0 00101260 01000424 */   addiu     $a0, $zero, 0x1
     /* 13E4 00101264 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 13E8 00101268 2D288000 */   daddu     $a1, $a0, $zero
-    /* 13EC 0010126C 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 13EC 0010126C 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 13F0 00101270 03004010 */  beqz       $v0, .L00101280
     /* 13F4 00101274 00000000 */   nop
     /* 13F8 00101278 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
@@ -183,7 +183,7 @@ glabel func_00101150
     /* 1540 001013C0 01000424 */   addiu     $a0, $zero, 0x1
     /* 1544 001013C4 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1548 001013C8 2D288000 */   daddu     $a1, $a0, $zero
-    /* 154C 001013CC 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 154C 001013CC 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1550 001013D0 03004010 */  beqz       $v0, .L001013E0
     /* 1554 001013D4 00000000 */   nop
     /* 1558 001013D8 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv

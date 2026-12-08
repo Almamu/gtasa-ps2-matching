@@ -37,7 +37,7 @@ glabel Remove__6CWorldFP7CEntity
   .L0027E0B0:
     /* 17E230 0027E0B0 03006014 */  bnez       $v1, .L0027E0C0
     /* 17E234 0027E0B4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 17E238 0027E0B8 1031090C */  jal        func_0024C440
+    /* 17E238 0027E0B8 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 17E23C 0027E0BC 00000000 */   nop
   .L0027E0C0:
     /* 17E240 0027E0C0 1000BFDF */  ld         $ra, 0x10($sp)

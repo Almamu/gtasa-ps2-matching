@@ -201,14 +201,14 @@ glabel func_00476AC0
     /* 376EFC 00476D7C 1C0000C6 */  lwc1       $f0, 0x1C($s0)
     /* 376F00 00476D80 32000046 */  c.eq.s     $f0, $f0
     /* 376F04 00476D84 06000045 */  bc1f       .L00476DA0
-    /* 376F08 00476D88 6500013C */   lui       $at, %hi(D_00651310)
+    /* 376F08 00476D88 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 376F0C 00476D8C 200001C6 */  lwc1       $f1, 0x20($s0)
-    /* 376F10 00476D90 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 376F10 00476D90 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 376F14 00476D94 32080046 */  c.eq.s     $f1, $f0
     /* 376F18 00476D98 27000145 */  bc1t       .L00476E38
     /* 376F1C 00476D9C 00000000 */   nop
   .L00476DA0:
-    /* 376F20 00476DA0 6500013C */  lui        $at, %hi(D_00651308)
+    /* 376F20 00476DA0 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 376F24 00476DA4 1C0040C6 */  lwc1       $f0, 0x1C($s2)
     /* 376F28 00476DA8 FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 376F2C 00476DAC 04000364 */  daddiu     $v1, $zero, 0x4
@@ -217,10 +217,10 @@ glabel func_00476AC0
     /* 376F38 00476DB8 140000E6 */  swc1       $f0, 0x14($s0)
     /* 376F3C 00476DBC 240040C6 */  lwc1       $f0, 0x24($s2)
     /* 376F40 00476DC0 180000E6 */  swc1       $f0, 0x18($s0)
-    /* 376F44 00476DC4 081320C4 */  lwc1       $f0, %lo(D_00651308)($at)
+    /* 376F44 00476DC4 081320C4 */  lwc1       $f0, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 376F48 00476DC8 1C0000E6 */  swc1       $f0, 0x1C($s0)
-    /* 376F4C 00476DCC 6500013C */  lui        $at, %hi(D_00651310)
-    /* 376F50 00476DD0 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 376F4C 00476DCC 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 376F50 00476DD0 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 376F54 00476DD4 200000E6 */  swc1       $f0, 0x20($s0)
     /* 376F58 00476DD8 24000492 */  lbu        $a0, 0x24($s0)
     /* 376F5C 00476DDC 24108200 */  and        $v0, $a0, $v0

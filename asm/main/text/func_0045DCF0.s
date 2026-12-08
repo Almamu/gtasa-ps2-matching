@@ -28,8 +28,8 @@ glabel func_0045DCF0
     /* 35DEAC 0045DD2C 01004230 */  andi       $v0, $v0, 0x1
     /* 35DEB0 0045DD30 E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* 35DEB4 0045DD34 2B380200 */   sltu      $a3, $zero, $v0
-    /* 35DEB8 0045DD38 6600023C */  lui        $v0, %hi(D_00661210)
-    /* 35DEBC 0045DD3C 10124224 */  addiu      $v0, $v0, %lo(D_00661210)
+    /* 35DEB8 0045DD38 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexWanderCriminal)
+    /* 35DEBC 0045DD3C 10124224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexWanderCriminal)
     /* 35DEC0 0045DD40 000002AE */  sw         $v0, 0x0($s0)
     /* 35DEC4 0045DD44 280000AE */  sw         $zero, 0x28($s0)
     /* 35DEC8 0045DD48 2C0000AE */  sw         $zero, 0x2C($s0)

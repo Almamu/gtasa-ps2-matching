@@ -20,8 +20,8 @@ glabel func_0054BB80
     /* 44BD1C 0054BB9C 5400038E */  lw         $v1, 0x54($s0)
     /* 44BD20 0054BBA0 05006054 */  bnel       $v1, $zero, .L0054BBB8
     /* 44BD24 0054BBA4 3800628C */   lw        $v0, 0x38($v1)
-    /* 44BD28 0054BBA8 6300023C */  lui        $v0, %hi(D_0062AF88)
-    /* 44BD2C 0054BBAC 88AF438C */  lw         $v1, %lo(D_0062AF88)($v0)
+    /* 44BD28 0054BBA8 6300023C */  lui        $v0, %hi(_impure_ptr)
+    /* 44BD2C 0054BBAC 88AF438C */  lw         $v1, %lo(_impure_ptr)($v0)
     /* 44BD30 0054BBB0 540003AE */  sw         $v1, 0x54($s0)
     /* 44BD34 0054BBB4 3800628C */  lw         $v0, 0x38($v1)
   .L0054BBB8:

@@ -26,7 +26,7 @@ glabel func_004C1D80
     /* 3C1F30 004C1DB0 5414828F */  lw         $v0, %gp_rel(D_0066C644)($gp)
     /* 3C1F34 004C1DB4 2D202002 */  daddu      $a0, $s1, $zero
     /* 3C1F38 004C1DB8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3C1F3C 004C1DBC 10430A0C */  jal        func_00290C40
+    /* 3C1F3C 004C1DBC 10430A0C */  jal        SetUserValue__18CVisibilityPluginsFP8RpAtomicUs
     /* 3C1F40 004C1DC0 080002AE */   sw        $v0, 0x8($s0)
     /* 3C1F44 004C1DC4 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3C1F48 004C1DC8 1000B17B */  lq         $s1, 0x10($sp)

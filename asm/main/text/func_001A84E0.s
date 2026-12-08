@@ -93,7 +93,7 @@ glabel func_001A84E0
     /* A8788 001A8608 2803868F */  lw         $a2, %gp_rel(ms_nTotalCivPeds__11CPopulation)($gp)
     /* A878C 001A860C 1803858F */  lw         $a1, %gp_rel(ms_nNumCop__11CPopulation)($gp)
     /* A8790 001A8610 1C03848F */  lw         $a0, %gp_rel(ms_nNumEmergency__11CPopulation)($gp)
-    /* A8794 001A8614 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
+    /* A8794 001A8614 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* A8798 001A8618 2C038AAF */  sw         $t2, %gp_rel(ms_nTotalGangPeds__11CPopulation)($gp)
     /* A879C 001A861C 2130CA00 */  addu       $a2, $a2, $t2
     /* A87A0 001A8620 2128A600 */  addu       $a1, $a1, $a2

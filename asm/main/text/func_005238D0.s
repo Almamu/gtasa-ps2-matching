@@ -706,7 +706,7 @@ glabel func_005238D0
     /* 424438 005242B8 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 42443C 005242BC BCE034C4 */  lwc1       $f20, %lo(D_006FE0BC)($at)
     /* 424440 005242C0 C401B6E7 */  swc1       $f22, 0x1C4($sp)
-    /* 424444 005242C4 38F8120C */  jal        func_004BE0E0
+    /* 424444 005242C4 38F8120C */  jal        FindNearestEntryExit__17CEntryExitManagerFRC9CVector2Dfi
     /* 424448 005242C8 06A30046 */   mov.s     $f12, $f20
     /* 42444C 005242CC 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 424450 005242D0 0400838C */  lw         $v1, 0x4($a0)
@@ -1090,7 +1090,7 @@ glabel func_005238D0
     /* 424998 00524818 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 42499C 0052481C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 4249A0 00524820 CCFE070C */  jal        func_001FFB30
-    /* 4249A4 00524824 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 4249A4 00524824 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 4249A8 00524828 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 4249AC 0052482C B4E02CC4 */  lwc1       $f12, %lo(D_006FE0B4)($at)
     /* 4249B0 00524830 58014CE4 */  swc1       $f12, 0x158($v0)
@@ -1331,7 +1331,7 @@ glabel func_005238D0
     /* 424D14 00524B94 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 424D18 00524B98 BCE034C4 */  lwc1       $f20, %lo(D_006FE0BC)($at)
     /* 424D1C 00524B9C BC01B6E7 */  swc1       $f22, 0x1BC($sp)
-    /* 424D20 00524BA0 38F8120C */  jal        func_004BE0E0
+    /* 424D20 00524BA0 38F8120C */  jal        FindNearestEntryExit__17CEntryExitManagerFRC9CVector2Dfi
     /* 424D24 00524BA4 06A30046 */   mov.s     $f12, $f20
     /* 424D28 00524BA8 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 424D2C 00524BAC 0400838C */  lw         $v1, 0x4($a0)
@@ -1658,13 +1658,13 @@ glabel func_005238D0
     /* 4251D8 00525058 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 4251DC 0052505C 06004010 */  beqz       $v0, .L00525078
     /* 4251E0 00525060 2D200002 */   daddu     $a0, $s0, $zero
-    /* 4251E4 00525064 BC760C0C */  jal        func_0031DAF0
+    /* 4251E4 00525064 BC760C0C */  jal        SetGearUp__6CPlaneFv
     /* 4251E8 00525068 00000000 */   nop
     /* 4251EC 0052506C 04000010 */  b          .L00525080
     /* 4251F0 00525070 00000000 */   nop
     /* 4251F4 00525074 00000000 */  nop
   .L00525078:
-    /* 4251F8 00525078 D0760C0C */  jal        func_0031DB40
+    /* 4251F8 00525078 D0760C0C */  jal        SetGearDown__6CPlaneFv
     /* 4251FC 0052507C 2D200002 */   daddu     $a0, $s0, $zero
   .L00525080:
     /* 425200 00525080 D3010010 */  b          .L005257D0
@@ -1735,7 +1735,7 @@ glabel func_005238D0
     /* 4252F0 00525170 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 4252F4 00525174 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 4252F8 00525178 CCFE070C */  jal        func_001FFB30
-    /* 4252FC 0052517C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 4252FC 0052517C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425300 00525180 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425304 00525184 B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 425308 00525188 09006010 */  beqz       $v1, .L005251B0
@@ -1811,11 +1811,11 @@ glabel func_005238D0
     /* 425408 00525288 CC3E033C */  lui        $v1, (0x3ECCCCCD >> 16)
     /* 42540C 0052528C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 425410 00525290 CDCC6334 */  ori        $v1, $v1, (0x3ECCCCCD & 0xFFFF)
-    /* 425414 00525294 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 425414 00525294 8400043C */  lui        $a0, %hi(g_fx)
     /* 425418 00525298 00688344 */  mtc1       $v1, $f13
     /* 42541C 0052529C 2D380002 */  daddu      $a3, $s0, $zero
     /* 425420 005252A0 00708244 */  mtc1       $v0, $f14
-    /* 425424 005252A4 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 425424 005252A4 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 425428 005252A8 06030046 */  mov.s      $f12, $f0
     /* 42542C 005252AC D802A527 */  addiu      $a1, $sp, 0x2D8
     /* 425430 005252B0 0802A627 */  addiu      $a2, $sp, 0x208

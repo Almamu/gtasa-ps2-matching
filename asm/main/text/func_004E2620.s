@@ -27,7 +27,7 @@ glabel func_004E2620
     /* 3E27D8 004E2658 0000A128 */  slti       $at, $a1, 0x0
     /* 3E27DC 004E265C 03002014 */  bnez       $at, .L004E266C
     /* 3E27E0 004E2660 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3E27E4 004E2664 C8E0050C */  jal        func_00178320
+    /* 3E27E4 004E2664 C8E0050C */  jal        SetHasslePosId__8CVehicleFib
     /* 3E27E8 004E2668 00000000 */   nop
   .L004E266C:
     /* 3E27EC 004E266C 1000248E */  lw         $a0, 0x10($s1)

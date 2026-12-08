@@ -94,10 +94,10 @@ glabel func_002FD4F0
   .L002FD630:
     /* 1FD7B0 002FD630 B806448E */  lw         $a0, 0x6B8($s2)
     /* 1FD7B4 002FD634 0A008010 */  beqz       $a0, .L002FD660
-    /* 1FD7B8 002FD638 1400053C */   lui       $a1, %hi(func_001413D0)
+    /* 1FD7B8 002FD638 1400053C */   lui       $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD7BC 002FD63C 2D300002 */  daddu      $a2, $s0, $zero
     /* 1FD7C0 002FD640 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 1FD7C4 002FD644 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 1FD7C4 002FD644 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD7C8 002FD648 5C00A48F */  lw         $a0, 0x5C($sp)
     /* 1FD7CC 002FD64C 04008010 */  beqz       $a0, .L002FD660
     /* 1FD7D0 002FD650 2D282002 */   daddu     $a1, $s1, $zero
@@ -108,10 +108,10 @@ glabel func_002FD4F0
     /* 1FD7E0 002FD660 5C00A0AF */  sw         $zero, 0x5C($sp)
     /* 1FD7E4 002FD664 C006448E */  lw         $a0, 0x6C0($s2)
     /* 1FD7E8 002FD668 09008010 */  beqz       $a0, .L002FD690
-    /* 1FD7EC 002FD66C 1400053C */   lui       $a1, %hi(func_001413D0)
+    /* 1FD7EC 002FD66C 1400053C */   lui       $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD7F0 002FD670 2D300002 */  daddu      $a2, $s0, $zero
     /* 1FD7F4 002FD674 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 1FD7F8 002FD678 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 1FD7F8 002FD678 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD7FC 002FD67C 5C00A48F */  lw         $a0, 0x5C($sp)
     /* 1FD800 002FD680 03008010 */  beqz       $a0, .L002FD690
     /* 1FD804 002FD684 2D282002 */   daddu     $a1, $s1, $zero
@@ -121,10 +121,10 @@ glabel func_002FD4F0
     /* 1FD810 002FD690 5C00A0AF */  sw         $zero, 0x5C($sp)
     /* 1FD814 002FD694 BC06448E */  lw         $a0, 0x6BC($s2)
     /* 1FD818 002FD698 09008010 */  beqz       $a0, .L002FD6C0
-    /* 1FD81C 002FD69C 1400053C */   lui       $a1, %hi(func_001413D0)
+    /* 1FD81C 002FD69C 1400053C */   lui       $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD820 002FD6A0 2D300002 */  daddu      $a2, $s0, $zero
     /* 1FD824 002FD6A4 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 1FD828 002FD6A8 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 1FD828 002FD6A8 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD82C 002FD6AC 5C00A48F */  lw         $a0, 0x5C($sp)
     /* 1FD830 002FD6B0 03008010 */  beqz       $a0, .L002FD6C0
     /* 1FD834 002FD6B4 2D286002 */   daddu     $a1, $s3, $zero
@@ -134,10 +134,10 @@ glabel func_002FD4F0
     /* 1FD840 002FD6C0 5C00A0AF */  sw         $zero, 0x5C($sp)
     /* 1FD844 002FD6C4 C406448E */  lw         $a0, 0x6C4($s2)
     /* 1FD848 002FD6C8 09008010 */  beqz       $a0, .L002FD6F0
-    /* 1FD84C 002FD6CC 1400053C */   lui       $a1, %hi(func_001413D0)
+    /* 1FD84C 002FD6CC 1400053C */   lui       $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD850 002FD6D0 2D300002 */  daddu      $a2, $s0, $zero
     /* 1FD854 002FD6D4 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 1FD858 002FD6D8 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 1FD858 002FD6D8 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 1FD85C 002FD6DC 5C00A48F */  lw         $a0, 0x5C($sp)
     /* 1FD860 002FD6E0 03008010 */  beqz       $a0, .L002FD6F0
     /* 1FD864 002FD6E4 2D286002 */   daddu     $a1, $s3, $zero

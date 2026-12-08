@@ -11,9 +11,9 @@ nonmatching RwCameraSetNearClipPlane, 0xCC
 
 glabel RwCameraSetNearClipPlane
     /* 23DDA8 0033DC28 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 23DDAC 0033DC2C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 23DDAC 0033DC2C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 23DDB0 0033DC30 2000B07F */  sq         $s0, 0x20($sp)
-    /* 23DDB4 0033DC34 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 23DDB4 0033DC34 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 23DDB8 0033DC38 1000BFFF */  sd         $ra, 0x10($sp)
     /* 23DDBC 0033DC3C 2D808000 */  daddu      $s0, $a0, $zero
     /* 23DDC0 0033DC40 80000CE6 */  swc1       $f12, 0x80($s0)

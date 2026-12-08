@@ -9,7 +9,7 @@ nonmatching __vt__30CTaskComplexKillPedGroupOnFoot
 dlabel __vt__30CTaskComplexKillPedGroupOnFoot
     /* 55ED60 0065EBE0 00000000 */ .word 0x00000000
     /* 55ED64 0065EBE4 00000000 */ .word 0x00000000
-    /* 55ED68 0065EBE8 30544100 */ .word func_00415430
+    /* 55ED68 0065EBE8 30544100 */ .word __dt__30CTaskComplexKillPedGroupOnFootFv
     /* 55ED6C 0065EBEC 10704100 */ .word func_00417010
     /* 55ED70 0065EBF0 70B02B00 */ .word func_002BB070
     /* 55ED74 0065EBF4 80B02B00 */ .word func_002BB080

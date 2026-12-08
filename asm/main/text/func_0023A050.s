@@ -618,12 +618,12 @@ glabel func_0023A050
     /* 13AA90 0023A910 00000000 */   nop
   .L0023A914:
     /* 13AA94 0023A914 75018292 */  lbu        $v0, 0x175($s4)
-    /* 13AA98 0023A918 7000043C */  lui        $a0, %hi(D_006FFA40)
-    /* 13AA9C 0023A91C 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 13AA98 0023A918 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
+    /* 13AA9C 0023A91C 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 13AAA0 0023A920 18A88527 */  addiu      $a1, $gp, %gp_rel(D_00665A08)
     /* 13AAA4 0023A924 01000624 */  addiu      $a2, $zero, 0x1
     /* 13AAA8 0023A928 2D380000 */  daddu      $a3, $zero, $zero
-    /* 13AAAC 0023A92C 58FA080C */  jal        func_0023E960
+    /* 13AAAC 0023A92C 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 13AAB0 0023A930 700782A3 */   sb        $v0, %gp_rel(D_0066B960)($gp)
     /* 13AAB4 0023A934 2D200000 */  daddu      $a0, $zero, $zero
     /* 13AAB8 0023A938 2D280000 */  daddu      $a1, $zero, $zero
@@ -640,12 +640,12 @@ glabel func_0023A050
     /* 13AAE4 0023A964 19000010 */  b          .L0023A9CC
     /* 13AAE8 0023A968 00000000 */   nop
   .L0023A96C:
-    /* 13AAEC 0023A96C 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 13AAEC 0023A96C 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 13AAF0 0023A970 20A88527 */  addiu      $a1, $gp, %gp_rel(D_00665A10)
-    /* 13AAF4 0023A974 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 13AAF4 0023A974 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 13AAF8 0023A978 01000624 */  addiu      $a2, $zero, 0x1
     /* 13AAFC 0023A97C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 13AB00 0023A980 58FA080C */  jal        func_0023E960
+    /* 13AB00 0023A980 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
     /* 13AB04 0023A984 700780A3 */   sb        $zero, %gp_rel(D_0066B960)($gp)
     /* 13AB08 0023A988 2D200000 */  daddu      $a0, $zero, $zero
     /* 13AB0C 0023A98C 2D280000 */  daddu      $a1, $zero, $zero

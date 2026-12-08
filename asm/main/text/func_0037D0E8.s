@@ -14,10 +14,10 @@ glabel func_0037D0E8
     /* 27D26C 0037D0EC B811828F */  lw         $v0, %gp_rel(D_0066C3A8)($gp)
     /* 27D270 0037D0F0 2000B07F */  sq         $s0, 0x20($sp)
     /* 27D274 0037D0F4 3800053C */  lui        $a1, %hi(func_0037D650)
-    /* 27D278 0037D0F8 8200103C */  lui        $s0, %hi(D_008250B0)
+    /* 27D278 0037D0F8 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 27D27C 0037D0FC 1000B17F */  sq         $s1, 0x10($sp)
     /* 27D280 0037D100 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 27D284 0037D104 B0501026 */  addiu      $s0, $s0, %lo(D_008250B0)
+    /* 27D284 0037D104 B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 27D288 0037D108 2D888000 */  daddu      $s1, $a0, $zero
     /* 27D28C 0037D10C 21105000 */  addu       $v0, $v0, $s0
     /* 27D290 0037D110 0000448C */  lw         $a0, 0x0($v0)

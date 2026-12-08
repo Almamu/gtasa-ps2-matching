@@ -16,7 +16,7 @@ dlabel __vt__21CTaskSimpleHoldEntity
     /* 561A78 006618F8 00334700 */ .word func_00473300
     /* 561A7C 006618FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561A80 00661900 602C4700 */ .word MakeAbortable__21CTaskSimpleHoldEntityFP4CPediPC6CEvent
-    /* 561A84 00661904 002D4700 */ .word func_00472D00
+    /* 561A84 00661904 002D4700 */ .word ProcessPed__21CTaskSimpleHoldEntityFP4CPed
     /* 561A88 00661908 10334700 */ .word func_00473310
     /* 561A8C 0066190C 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleHoldEntity

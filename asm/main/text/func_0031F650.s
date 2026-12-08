@@ -168,9 +168,9 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FA34 0031F8B4 D240150C */  jal        rand
     /* 21FA38 0031F8B8 000040E4 */   swc1      $f0, 0x0($v0)
     /* 21FA3C 0031F8BC 00008244 */  mtc1       $v0, $f0
-    /* 21FA40 0031F8C0 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 21FA40 0031F8C0 8400043C */  lui        $a0, %hi(g_fx)
     /* 21FA44 0031F8C4 648981C7 */  lwc1       $f1, %gp_rel(D_00663B54)($gp)
-    /* 21FA48 0031F8C8 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 21FA48 0031F8C8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 21FA4C 0031F8CC E0008046 */  cvt.s.w    $f3, $f0
     /* 21FA50 0031F8D0 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 21FA54 0031F8D4 6000A527 */  addiu      $a1, $sp, 0x60
@@ -186,9 +186,9 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FA7C 0031F8FC D240150C */  jal        rand
     /* 21FA80 0031F900 00000000 */   nop
     /* 21FA84 0031F904 00008244 */  mtc1       $v0, $f0
-    /* 21FA88 0031F908 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 21FA88 0031F908 8400043C */  lui        $a0, %hi(g_fx)
     /* 21FA8C 0031F90C 648981C7 */  lwc1       $f1, %gp_rel(D_00663B54)($gp)
-    /* 21FA90 0031F910 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 21FA90 0031F910 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 21FA94 0031F914 E0008046 */  cvt.s.w    $f3, $f0
     /* 21FA98 0031F918 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 21FA9C 0031F91C 6000A527 */  addiu      $a1, $sp, 0x60
@@ -204,9 +204,9 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FAC4 0031F944 D240150C */  jal        rand
     /* 21FAC8 0031F948 00000000 */   nop
     /* 21FACC 0031F94C 00008244 */  mtc1       $v0, $f0
-    /* 21FAD0 0031F950 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 21FAD0 0031F950 8400043C */  lui        $a0, %hi(g_fx)
     /* 21FAD4 0031F954 648981C7 */  lwc1       $f1, %gp_rel(D_00663B54)($gp)
-    /* 21FAD8 0031F958 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 21FAD8 0031F958 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 21FADC 0031F95C E0008046 */  cvt.s.w    $f3, $f0
     /* 21FAE0 0031F960 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 21FAE4 0031F964 6000A527 */  addiu      $a1, $sp, 0x60
@@ -222,9 +222,9 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FB0C 0031F98C D240150C */  jal        rand
     /* 21FB10 0031F990 00000000 */   nop
     /* 21FB14 0031F994 00008244 */  mtc1       $v0, $f0
-    /* 21FB18 0031F998 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 21FB18 0031F998 8400043C */  lui        $a0, %hi(g_fx)
     /* 21FB1C 0031F99C 648981C7 */  lwc1       $f1, %gp_rel(D_00663B54)($gp)
-    /* 21FB20 0031F9A0 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 21FB20 0031F9A0 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 21FB24 0031F9A4 E0008046 */  cvt.s.w    $f3, $f0
     /* 21FB28 0031F9A8 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 21FB2C 0031F9AC 6000A527 */  addiu      $a1, $sp, 0x60

@@ -124,7 +124,7 @@ CPlane::CPlane(int nModelIndex, UInt8 CreatedBy) : CAutomobile(nModelIndex, Crea
     if (GetModelIndex() != MODEL_VORTEX)
         m_nPhysicalFlags.bFlyer = true;
 
-    ExtendedRemovalRange = CAR_MAX_EXTENDED_REMOVAL_RANGE;
+    ExtendedRemovalRange = 180;  // 180 on the PS2, not CAR_MAX_EXTENDED_REMOVAL_RANGE (0x319930)
     m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
     m_nVehicleFlags.bIsBig = true;
 
@@ -298,46 +298,13 @@ void CPlane::ProcessControlInputs(uint8 CtrlNum)
 {
     float fSpeed = DotProduct(m_vecMoveSpeed, GetMatrix().GetForward());
 
-    if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseFlying)
-    {
-        if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
-            CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y != 0.0f ||
-            ((CMaths::Abs(m_fRollControl) > 0.0f || CMaths::Abs(m_fPitchControl) > 0.0f) &&
-             CVehicle::m_nLastControlInput == 2 && CPad::GetPad(CtrlNum)->GetSteeringLeftRight() == 0 &&
-             CPad::GetPad(CtrlNum)->GetSteeringUpDown() == 0))
-        {
-            CVehicle::m_nLastControlInput = 2;
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    CVehicle::m_nLastControlInput = 0;
+    m_fRollControl += CTimer::GetTimeStep() *
+                      (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fRollControl) * 0.2f;
+    m_fPitchControl += CTimer::GetTimeStep() *
+                       (CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - m_fPitchControl) * 0.2f;
 
-            if (!CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-            {
-                m_fRollControl += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x * PLANE_MOUSE_CONTROL_MULT;
-                m_fPitchControl += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y * PLANE_MOUSE_CONTROL_MULT;
-            }
-
-            if (CMaths::Abs(m_fRollControl) < PLANE_MOUSE_CONTROL_RETURN_LIMIT)
-                m_fRollControl *= CMaths::Pow(PLANE_MOUSE_CONTROL_RETURN_RATE, CTimer::GetTimeStep());
-
-            if (CMaths::Abs(m_fPitchControl) < PLANE_MOUSE_CONTROL_RETURN_LIMIT)
-                m_fPitchControl *= CMaths::Pow(PLANE_MOUSE_CONTROL_RETURN_RATE, CTimer::GetTimeStep());
-        }
-        else if (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() != 0 ||
-                 CPad::GetPad(CtrlNum)->GetSteeringUpDown() != 0 || CVehicle::m_nLastControlInput != 2)
-        {
-            CVehicle::m_nLastControlInput = 0;
-            m_fRollControl += CTimer::GetTimeStep() *
-                              (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fRollControl) * 0.2f;
-            m_fPitchControl += CTimer::GetTimeStep() *
-                               (CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - m_fPitchControl) * 0.2f;
-        }
-    }
-    else
-    {
-        CVehicle::m_nLastControlInput = 0;
-        m_fRollControl += CTimer::GetTimeStep() *
-                          (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fRollControl) * 0.2f;
-        m_fPitchControl += CTimer::GetTimeStep() *
-                           (CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - m_fPitchControl) * 0.2f;
-    }
 
     m_fRollControl = MIN(MAX(m_fRollControl, -1.0f), 1.0f);
     m_fPitchControl = MIN(MAX(m_fPitchControl, -1.0f), 1.0f);
@@ -1565,7 +1532,7 @@ void CPlane::SetupDamageAfterLoad()
 void CPlane::SetGearUp()
 {
     m_fLGearAngle = 1.0f;
-    m_fAirResistance = pFlyingHandling->fGearUpResMult * (pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f);
+    m_fAirResistance = pFlyingHandling->fGearUpResMult * (0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS);
 
     Damage.m_Wheel[FRONT_LEFT_WHEEL] = DT_WHEEL_MISSING;
     Damage.m_Wheel[REAR_LEFT_WHEEL] = DT_WHEEL_MISSING;
@@ -1576,7 +1543,7 @@ void CPlane::SetGearUp()
 void CPlane::SetGearDown()
 {
     m_fLGearAngle = 0.0f;
-    m_fAirResistance = pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f;
+    m_fAirResistance = 0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS;
 
     Damage.m_Wheel[FRONT_LEFT_WHEEL] = DT_WHEEL_INTACT;
     Damage.m_Wheel[REAR_LEFT_WHEEL] = DT_WHEEL_INTACT;
@@ -2041,8 +2008,8 @@ void CPlane::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
                 pPassengers[i]->m_nPedFlags.bDontRender = true;
         }
 
+        m_nFlags.bIsVisible = false;  // ahead of bUsesCollision on the PS2
         m_nFlags.bUsesCollision = false;
-        m_nFlags.bIsVisible = false;
         m_vecMoveSpeed.x = m_vecMoveSpeed.y = m_vecMoveSpeed.z = 0.0f;
         m_vecTurnSpeed.x = m_vecTurnSpeed.y = m_vecTurnSpeed.z = 0.0f;
     }

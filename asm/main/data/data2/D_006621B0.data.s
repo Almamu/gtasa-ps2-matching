@@ -10,16 +10,16 @@ dlabel __vt__23CTaskInteriorShopKeeper
     /* 562330 006621B0 00000000 */ .word 0x00000000
     /* 562334 006621B4 00000000 */ .word 0x00000000
     /* 562338 006621B8 E0224B00 */ .word __dt__23CTaskInteriorShopKeeperFv
-    /* 56233C 006621BC 50234B00 */ .word func_004B2350
+    /* 56233C 006621BC 50234B00 */ .word Clone__23CTaskInteriorShopKeeperCFv
     /* 562340 006621C0 70B02B00 */ .word func_002BB070
     /* 562344 006621C4 80B02B00 */ .word func_002BB080
     /* 562348 006621C8 D04F4B00 */ .word func_004B4FD0
     /* 56234C 006621CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562350 006621D0 C0F71900 */ .word func_0019F7C0
     /* 562354 006621D4 20CC3F00 */ .word func_003FCC20
-    /* 562358 006621D8 A0234B00 */ .word func_004B23A0
-    /* 56235C 006621DC F0234B00 */ .word func_004B23F0
-    /* 562360 006621E0 A0244B00 */ .word func_004B24A0
+    /* 562358 006621D8 A0234B00 */ .word CreateNextSubTask__23CTaskInteriorShopKeeperFP4CPed
+    /* 56235C 006621DC F0234B00 */ .word CreateFirstSubTask__23CTaskInteriorShopKeeperFP4CPed
+    /* 562360 006621E0 A0244B00 */ .word ControlSubTask__23CTaskInteriorShopKeeperFP4CPed
     /* 562364 006621E4 00000000 */ .word 0x00000000
     /* 562368 006621E8 00000000 */ .word 0x00000000
     /* 56236C 006621EC 00000000 */ .word 0x00000000

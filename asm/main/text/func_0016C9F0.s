@@ -910,7 +910,7 @@ glabel func_0016C9F0
   .L0016D744:
     /* 6D8C4 0016D744 F08580C7 */  lwc1       $f0, %gp_rel(D_006637E0)($gp)
     /* 6D8C8 0016D748 1400638E */  lw         $v1, 0x14($s3)
-    /* 6D8CC 0016D74C 50C68287 */  lh         $v0, %gp_rel(D_00667840)($gp)
+    /* 6D8CC 0016D74C 50C68287 */  lh         $v0, %gp_rel(HARRIER_NOZZLE_ROTATE_LIMIT__6CPlane)($gp)
     /* 6D8D0 0016D750 42000146 */  mul.s      $f1, $f0, $f1
     /* 6D8D4 0016D754 20007024 */  addiu      $s0, $v1, 0x20
     /* 6D8D8 0016D758 00008244 */  mtc1       $v0, $f0
@@ -2123,7 +2123,7 @@ glabel func_0016C9F0
   .L0016E934:
     /* 6EAB4 0016E934 F08580C7 */  lwc1       $f0, %gp_rel(D_006637E0)($gp)
     /* 6EAB8 0016E938 1400638E */  lw         $v1, 0x14($s3)
-    /* 6EABC 0016E93C 50C68287 */  lh         $v0, %gp_rel(D_00667840)($gp)
+    /* 6EABC 0016E93C 50C68287 */  lh         $v0, %gp_rel(HARRIER_NOZZLE_ROTATE_LIMIT__6CPlane)($gp)
     /* 6EAC0 0016E940 42000146 */  mul.s      $f1, $f0, $f1
     /* 6EAC4 0016E944 20007024 */  addiu      $s0, $v1, 0x20
     /* 6EAC8 0016E948 00008244 */  mtc1       $v0, $f0
@@ -2217,7 +2217,7 @@ glabel func_0016C9F0
     /* 6EC20 0016EAA0 030E0046 */  div.s      $f24, $f1, $f0
     /* 6EC24 0016EAA4 00000000 */  nop
     /* 6EC28 0016EAA8 00000000 */  nop
-    /* 6EC2C 0016EAAC 2824090C */  jal        func_002490A0
+    /* 6EC2C 0016EAAC 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 6EC30 0016EAB0 00000000 */   nop
     /* 6EC34 0016EAB4 00088244 */  mtc1       $v0, $f1
     /* 6EC38 0016EAB8 00000000 */  nop
@@ -2229,7 +2229,7 @@ glabel func_0016C9F0
     /* 6EC50 0016EAD0 36080046 */  c.le.s     $f1, $f0
     /* 6EC54 0016EAD4 0A000145 */  bc1t       .L0016EB00
     /* 6EC58 0016EAD8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6EC5C 0016EADC 2824090C */  jal        func_002490A0
+    /* 6EC5C 0016EADC 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 6EC60 0016EAE0 00000000 */   nop
     /* 6EC64 0016EAE4 00088244 */  mtc1       $v0, $f1
     /* 6EC68 0016EAE8 00000000 */  nop
@@ -2837,7 +2837,7 @@ glabel func_0016C9F0
     /* 6F52C 0016F3AC 00A88044 */  mtc1       $zero, $f21
     /* 6F530 0016F3B0 67002012 */  beqz       $s1, .L0016F550
     /* 6F534 0016F3B4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F538 0016F3B8 3025090C */  jal        func_002494C0
+    /* 6F538 0016F3B8 3025090C */  jal        GetLookRight__4CPadFv
     /* 6F53C 0016F3BC 00000000 */   nop
     /* 6F540 0016F3C0 04004004 */  bltz       $v0, .L0016F3D4
     /* 6F544 0016F3C4 42180200 */   srl       $v1, $v0, 1
@@ -2852,14 +2852,14 @@ glabel func_0016C9F0
     /* 6F564 0016F3E4 60058046 */  cvt.s.w    $f21, $f0
     /* 6F568 0016F3E8 40AD1546 */  add.s      $f21, $f21, $f21
   .L0016F3EC:
-    /* 6F56C 0016F3EC 0825090C */  jal        func_00249420
+    /* 6F56C 0016F3EC 0825090C */  jal        GetLookLeft__4CPadFv
     /* 6F570 0016F3F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 6F574 0016F3F4 03004010 */  beqz       $v0, .L0016F404
     /* 6F578 0016F3F8 2D202002 */   daddu     $a0, $s1, $zero
     /* 6F57C 0016F3FC 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 6F580 0016F400 00A88244 */  mtc1       $v0, $f21
   .L0016F404:
-    /* 6F584 0016F404 4C24090C */  jal        func_00249130
+    /* 6F584 0016F404 4C24090C */  jal        GetCarGunLeftRight__4CPadFv
     /* 6F588 0016F408 00000000 */   nop
     /* 6F58C 0016F40C 00088244 */  mtc1       $v0, $f1
     /* 6F590 0016F410 00000000 */  nop
@@ -2871,7 +2871,7 @@ glabel func_0016C9F0
     /* 6F5A8 0016F428 36080046 */  c.le.s     $f1, $f0
     /* 6F5AC 0016F42C 48000145 */  bc1t       .L0016F550
     /* 6F5B0 0016F430 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F5B4 0016F434 4C24090C */  jal        func_00249130
+    /* 6F5B4 0016F434 4C24090C */  jal        GetCarGunLeftRight__4CPadFv
     /* 6F5B8 0016F438 00000000 */   nop
     /* 6F5BC 0016F43C 00088244 */  mtc1       $v0, $f1
     /* 6F5C0 0016F440 00000000 */  nop
@@ -2909,7 +2909,7 @@ glabel func_0016C9F0
     /* 6F638 0016F4B8 00C88044 */  mtc1       $zero, $f25
     /* 6F63C 0016F4BC 0E002012 */  beqz       $s1, .L0016F4F8
     /* 6F640 0016F4C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F644 0016F4C4 0825090C */  jal        func_00249420
+    /* 6F644 0016F4C4 0825090C */  jal        GetLookLeft__4CPadFv
     /* 6F648 0016F4C8 00000000 */   nop
     /* 6F64C 0016F4CC 04004004 */  bltz       $v0, .L0016F4E0
     /* 6F650 0016F4D0 42180200 */   srl       $v1, $v0, 1
@@ -2931,7 +2931,7 @@ glabel func_0016C9F0
     /* 6F688 0016F508 00A88044 */  mtc1       $zero, $f21
     /* 6F68C 0016F50C 10002012 */  beqz       $s1, .L0016F550
     /* 6F690 0016F510 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F694 0016F514 3025090C */  jal        func_002494C0
+    /* 6F694 0016F514 3025090C */  jal        GetLookRight__4CPadFv
     /* 6F698 0016F518 00000000 */   nop
     /* 6F69C 0016F51C 03004010 */  beqz       $v0, .L0016F52C
     /* 6F6A0 0016F520 2D202002 */   daddu     $a0, $s1, $zero

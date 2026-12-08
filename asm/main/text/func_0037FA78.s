@@ -17,14 +17,14 @@ glabel func_0037FA78
     /* 27FC08 0037FA88 0000BFFF */  sd         $ra, 0x0($sp)
     /* 27FC0C 0037FA8C 0800048E */  lw         $a0, 0x8($s0)
     /* 27FC10 0037FA90 06008010 */  beqz       $a0, .L0037FAAC
-    /* 27FC14 0037FA94 8200113C */   lui       $s1, %hi(D_008250B0)
-    /* 27FC18 0037FA98 B0502226 */  addiu      $v0, $s1, %lo(D_008250B0)
+    /* 27FC14 0037FA94 8200113C */   lui       $s1, %hi(ourGlobals)
+    /* 27FC18 0037FA98 B0502226 */  addiu      $v0, $s1, %lo(ourGlobals)
     /* 27FC1C 0037FA9C 3801438C */  lw         $v1, 0x138($v0)
     /* 27FC20 0037FAA0 09F86000 */  jalr       $v1
     /* 27FC24 0037FAA4 00000000 */   nop
     /* 27FC28 0037FAA8 080000AE */  sw         $zero, 0x8($s0)
   .L0037FAAC:
-    /* 27FC2C 0037FAAC B0502326 */  addiu      $v1, $s1, %lo(D_008250B0)
+    /* 27FC2C 0037FAAC B0502326 */  addiu      $v1, $s1, %lo(ourGlobals)
     /* 27FC30 0037FAB0 98C9848F */  lw         $a0, %gp_rel(D_00667B88)($gp)
     /* 27FC34 0037FAB4 4801628C */  lw         $v0, 0x148($v1)
     /* 27FC38 0037FAB8 09F84000 */  jalr       $v0

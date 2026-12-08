@@ -23,7 +23,7 @@ glabel func_00477C10
     /* 377DB8 00477C38 FC030324 */  addiu      $v1, $zero, 0x3FC
     /* 377DBC 00477C3C 1C004314 */  bne        $v0, $v1, .L00477CB0
     /* 377DC0 00477C40 2D200002 */   daddu     $a0, $s0, $zero
-    /* 377DC4 00477C44 80DF110C */  jal        func_00477E00
+    /* 377DC4 00477C44 80DF110C */  jal        GetNearestFire__27CTaskComplexExtinguishFiresCFP4CPed
     /* 377DC8 00477C48 2D282002 */   daddu     $a1, $s1, $zero
     /* 377DCC 00477C4C 0C00038E */  lw         $v1, 0xC($s0)
     /* 377DD0 00477C50 15004310 */  beq        $v0, $v1, .L00477CA8
@@ -62,7 +62,7 @@ glabel func_00477C10
     /* 377E44 00477CC4 87030324 */  addiu      $v1, $zero, 0x387
     /* 377E48 00477CC8 43004314 */  bne        $v0, $v1, .L00477DD8
     /* 377E4C 00477CCC 2D282002 */   daddu     $a1, $s1, $zero
-    /* 377E50 00477CD0 80DF110C */  jal        func_00477E00
+    /* 377E50 00477CD0 80DF110C */  jal        GetNearestFire__27CTaskComplexExtinguishFiresCFP4CPed
     /* 377E54 00477CD4 2D200002 */   daddu     $a0, $s0, $zero
     /* 377E58 00477CD8 03004014 */  bnez       $v0, .L00477CE8
     /* 377E5C 00477CDC 00000000 */   nop
@@ -104,9 +104,9 @@ glabel func_00477C10
     /* 377EE0 00477D60 1C00C0C4 */  lwc1       $f0, 0x1C($a2)
     /* 377EE4 00477D64 32000046 */  c.eq.s     $f0, $f0
     /* 377EE8 00477D68 07000045 */  bc1f       .L00477D88
-    /* 377EEC 00477D6C 6500013C */   lui       $at, %hi(D_00651310)
+    /* 377EEC 00477D6C 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 377EF0 00477D70 2000C1C4 */  lwc1       $f1, 0x20($a2)
-    /* 377EF4 00477D74 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 377EF4 00477D74 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 377EF8 00477D78 32080046 */  c.eq.s     $f1, $f0
     /* 377EFC 00477D7C 12000145 */  bc1t       .L00477DC8
     /* 377F00 00477D80 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_00477C10
   .L00477D88:
     /* 377F08 00477D88 C03F053C */  lui        $a1, (0x3FC00000 >> 16)
     /* 377F0C 00477D8C 1000C2E4 */  swc1       $f2, 0x10($a2)
-    /* 377F10 00477D90 6500013C */  lui        $at, %hi(D_00651310)
+    /* 377F10 00477D90 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 377F14 00477D94 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 377F18 00477D98 FBFF0324 */  addiu      $v1, $zero, -0x5
     /* 377F1C 00477D9C 04000464 */  daddiu     $a0, $zero, 0x4
@@ -122,7 +122,7 @@ glabel func_00477C10
     /* 377F24 00477DA4 0C0040C4 */  lwc1       $f0, 0xC($v0)
     /* 377F28 00477DA8 1800C0E4 */  swc1       $f0, 0x18($a2)
     /* 377F2C 00477DAC 1C00C5AC */  sw         $a1, 0x1C($a2)
-    /* 377F30 00477DB0 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 377F30 00477DB0 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 377F34 00477DB4 2000C0E4 */  swc1       $f0, 0x20($a2)
     /* 377F38 00477DB8 2400C290 */  lbu        $v0, 0x24($a2)
     /* 377F3C 00477DBC 24104300 */  and        $v0, $v0, $v1

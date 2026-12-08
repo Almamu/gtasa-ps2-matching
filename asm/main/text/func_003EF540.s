@@ -100,7 +100,7 @@ glabel func_003EF540
     /* 2EF800 003EF680 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF804 003EF684 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF808 003EF688 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF80C 003EF68C 1CD10F0C */  jal        func_003F4470
+    /* 2EF80C 003EF68C 1CD10F0C */  jal        ComputeObjectCollisionResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF810 003EF690 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF814 003EF694 DA010010 */  b          .L003EFE00
     /* 2EF818 003EF698 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_003EF540
     /* 2EF880 003EF700 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF884 003EF704 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF888 003EF708 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF88C 003EF70C 90D70F0C */  jal        func_003F5E40
+    /* 2EF88C 003EF70C 90D70F0C */  jal        ComputeDeathResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF890 003EF710 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF894 003EF714 BA010010 */  b          .L003EFE00
     /* 2EF898 003EF718 00000000 */   nop
@@ -163,7 +163,7 @@ glabel func_003EF540
     /* 2EF8E0 003EF760 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF8E4 003EF764 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF8E8 003EF768 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF8EC 003EF76C 3CDB0F0C */  jal        func_003F6CF0
+    /* 2EF8EC 003EF76C 3CDB0F0C */  jal        ComputeVehiclePotentialPassiveCollisionResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF8F0 003EF770 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF8F4 003EF774 A2010010 */  b          .L003EFE00
     /* 2EF8F8 003EF778 00000000 */   nop
@@ -181,7 +181,7 @@ glabel func_003EF540
     /* 2EF920 003EF7A0 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF924 003EF7A4 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF928 003EF7A8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF92C 003EF7AC 88BF0F0C */  jal        func_003EFE20
+    /* 2EF92C 003EF7AC 88BF0F0C */  jal        ComputeShotFiredResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF930 003EF7B0 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF934 003EF7B4 92010010 */  b          .L003EFE00
     /* 2EF938 003EF7B8 00000000 */   nop
@@ -190,7 +190,7 @@ glabel func_003EF540
     /* 2EF940 003EF7C0 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF944 003EF7C4 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF948 003EF7C8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF94C 003EF7CC 6CDC0F0C */  jal        func_003F71B0
+    /* 2EF94C 003EF7CC 6CDC0F0C */  jal        ComputeReviveResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF950 003EF7D0 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF954 003EF7D4 8A010010 */  b          .L003EFE00
     /* 2EF958 003EF7D8 00000000 */   nop
@@ -208,7 +208,7 @@ glabel func_003EF540
     /* 2EF980 003EF800 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF984 003EF804 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF988 003EF808 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF98C 003EF80C 00DD0F0C */  jal        func_003F7400
+    /* 2EF98C 003EF80C 00DD0F0C */  jal        ComputeSexyPedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF990 003EF810 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF994 003EF814 7A010010 */  b          .L003EFE00
     /* 2EF998 003EF818 00000000 */   nop
@@ -217,7 +217,7 @@ glabel func_003EF540
     /* 2EF9A0 003EF820 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF9A4 003EF824 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF9A8 003EF828 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF9AC 003EF82C 24DD0F0C */  jal        func_003F7490
+    /* 2EF9AC 003EF82C 24DD0F0C */  jal        ComputeSexyVehicleResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF9B0 003EF830 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF9B4 003EF834 72010010 */  b          .L003EFE00
     /* 2EF9B8 003EF838 00000000 */   nop
@@ -235,7 +235,7 @@ glabel func_003EF540
     /* 2EF9E0 003EF860 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EF9E4 003EF864 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EF9E8 003EF868 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EF9EC 003EF86C 74DD0F0C */  jal        func_003F75D0
+    /* 2EF9EC 003EF86C 74DD0F0C */  jal        ComputePedToFleeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EF9F0 003EF870 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EF9F4 003EF874 62010010 */  b          .L003EFE00
     /* 2EF9F8 003EF878 00000000 */   nop
@@ -271,7 +271,7 @@ glabel func_003EF540
     /* 2EFA60 003EF8E0 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFA64 003EF8E4 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFA68 003EF8E8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFA6C 003EF8EC 34E20F0C */  jal        func_003F88D0
+    /* 2EFA6C 003EF8EC 34E20F0C */  jal        ComputeVehicleToStealResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFA70 003EF8F0 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFA74 003EF8F4 42010010 */  b          .L003EFE00
     /* 2EFA78 003EF8F8 00000000 */   nop
@@ -280,7 +280,7 @@ glabel func_003EF540
     /* 2EFA80 003EF900 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFA84 003EF904 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFA88 003EF908 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFA8C 003EF90C E8E20F0C */  jal        func_003F8BA0
+    /* 2EFA8C 003EF90C E8E20F0C */  jal        ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFA90 003EF910 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFA94 003EF914 3A010010 */  b          .L003EFE00
     /* 2EFA98 003EF918 00000000 */   nop
@@ -298,7 +298,7 @@ glabel func_003EF540
     /* 2EFAC0 003EF940 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFAC4 003EF944 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFAC8 003EF948 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFACC 003EF94C 6CE70F0C */  jal        func_003F9DB0
+    /* 2EFACC 003EF94C 6CE70F0C */  jal        ComputeScriptCommandResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFAD0 003EF950 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFAD4 003EF954 2A010010 */  b          .L003EFE00
     /* 2EFAD8 003EF958 00000000 */   nop
@@ -337,7 +337,7 @@ glabel func_003EF540
     /* 2EFB48 003EF9C8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFB4C 003EF9CC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFB50 003EF9D0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFB54 003EF9D4 F4E70F0C */  jal        func_003F9FD0
+    /* 2EFB54 003EF9D4 F4E70F0C */  jal        ComputeVehicleDiedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFB58 003EF9D8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFB5C 003EF9DC 08010010 */  b          .L003EFE00
     /* 2EFB60 003EF9E0 00000000 */   nop
@@ -346,7 +346,7 @@ glabel func_003EF540
     /* 2EFB68 003EF9E8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFB6C 003EF9EC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFB70 003EF9F0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFB74 003EF9F4 DCE10F0C */  jal        func_003F8770
+    /* 2EFB74 003EF9F4 DCE10F0C */  jal        ComputePedFriendResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFB78 003EF9F8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFB7C 003EF9FC 00010010 */  b          .L003EFE00
     /* 2EFB80 003EFA00 00000000 */   nop
@@ -364,7 +364,7 @@ glabel func_003EF540
     /* 2EFBA8 003EFA28 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFBAC 003EFA2C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFBB0 003EFA30 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFBB4 003EFA34 14F00F0C */  jal        func_003FC050
+    /* 2EFBB4 003EFA34 14F00F0C */  jal        ComputeSeenCopResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFBB8 003EFA38 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFBBC 003EFA3C F0000010 */  b          .L003EFE00
     /* 2EFBC0 003EFA40 00000000 */   nop
@@ -427,7 +427,7 @@ glabel func_003EF540
     /* 2EFC88 003EFB08 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFC8C 003EFB0C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFC90 003EFB10 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFC94 003EFB14 18E90F0C */  jal        func_003FA460
+    /* 2EFC94 003EFB14 18E90F0C */  jal        ComputeOnFireResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFC98 003EFB18 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFC9C 003EFB1C B8000010 */  b          .L003EFE00
     /* 2EFCA0 003EFB20 00000000 */   nop
@@ -454,7 +454,7 @@ glabel func_003EF540
     /* 2EFCE8 003EFB68 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFCEC 003EFB6C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFCF0 003EFB70 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFCF4 003EFB74 98E90F0C */  jal        func_003FA660
+    /* 2EFCF4 003EFB74 98E90F0C */  jal        ComputeInWaterResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFCF8 003EFB78 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFCFC 003EFB7C A0000010 */  b          .L003EFE00
     /* 2EFD00 003EFB80 00000000 */   nop
@@ -463,7 +463,7 @@ glabel func_003EF540
     /* 2EFD08 003EFB88 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFD0C 003EFB8C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFD10 003EFB90 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFD14 003EFB94 ACE90F0C */  jal        func_003FA6B0
+    /* 2EFD14 003EFB94 ACE90F0C */  jal        ComputeInteriorUseInfoResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFD18 003EFB98 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFD1C 003EFB9C 98000010 */  b          .L003EFE00
     /* 2EFD20 003EFBA0 00000000 */   nop
@@ -472,7 +472,7 @@ glabel func_003EF540
     /* 2EFD28 003EFBA8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFD2C 003EFBAC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFD30 003EFBB0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFD34 003EFBB4 C4E90F0C */  jal        func_003FA710
+    /* 2EFD34 003EFBB4 C4E90F0C */  jal        ComputeSignalAtPedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFD38 003EFBB8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFD3C 003EFBBC 90000010 */  b          .L003EFE00
     /* 2EFD40 003EFBC0 00000000 */   nop
@@ -481,7 +481,7 @@ glabel func_003EF540
     /* 2EFD48 003EFBC8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFD4C 003EFBCC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFD50 003EFBD0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFD54 003EFBD4 DCE90F0C */  jal        func_003FA770
+    /* 2EFD54 003EFBD4 DCE90F0C */  jal        ComputePassObjectResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFD58 003EFBD8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFD5C 003EFBDC 88000010 */  b          .L003EFE00
     /* 2EFD60 003EFBE0 00000000 */   nop
@@ -490,7 +490,7 @@ glabel func_003EF540
     /* 2EFD68 003EFBE8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFD6C 003EFBEC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFD70 003EFBF0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFD74 003EFBF4 F4E90F0C */  jal        func_003FA7D0
+    /* 2EFD74 003EFBF4 F4E90F0C */  jal        ComputeCreatePartnerTaskResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFD78 003EFBF8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFD7C 003EFBFC 80000010 */  b          .L003EFE00
     /* 2EFD80 003EFC00 00000000 */   nop
@@ -499,7 +499,7 @@ glabel func_003EF540
     /* 2EFD88 003EFC08 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFD8C 003EFC0C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFD90 003EFC10 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFD94 003EFC14 30EA0F0C */  jal        func_003FA8C0
+    /* 2EFD94 003EFC14 30EA0F0C */  jal        ComputePlayerWantedLevelResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFD98 003EFC18 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFD9C 003EFC1C 78000010 */  b          .L003EFE00
     /* 2EFDA0 003EFC20 00000000 */   nop
@@ -517,7 +517,7 @@ glabel func_003EF540
     /* 2EFDC8 003EFC48 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFDCC 003EFC4C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFDD0 003EFC50 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFDD4 003EFC54 48EB0F0C */  jal        func_003FAD20
+    /* 2EFDD4 003EFC54 48EB0F0C */  jal        ComputeCopCarBeingStolenResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFDD8 003EFC58 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFDDC 003EFC5C 68000010 */  b          .L003EFE00
     /* 2EFDE0 003EFC60 00000000 */   nop
@@ -535,7 +535,7 @@ glabel func_003EF540
     /* 2EFE08 003EFC88 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFE0C 003EFC8C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFE10 003EFC90 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFE14 003EFC94 ECEC0F0C */  jal        func_003FB3B0
+    /* 2EFE14 003EFC94 ECEC0F0C */  jal        ComputeSpecialResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFE18 003EFC98 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFE1C 003EFC9C 58000010 */  b          .L003EFE00
     /* 2EFE20 003EFCA0 00000000 */   nop
@@ -553,7 +553,7 @@ glabel func_003EF540
     /* 2EFE48 003EFCC8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFE4C 003EFCCC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFE50 003EFCD0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFE54 003EFCD4 5CEE0F0C */  jal        func_003FB970
+    /* 2EFE54 003EFCD4 5CEE0F0C */  jal        ComputeObjectCollisionPassiveResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFE58 003EFCD8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFE5C 003EFCDC 48000010 */  b          .L003EFE00
     /* 2EFE60 003EFCE0 00000000 */   nop
@@ -562,7 +562,7 @@ glabel func_003EF540
     /* 2EFE68 003EFCE8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFE6C 003EFCEC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFE70 003EFCF0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFE74 003EFCF4 88EE0F0C */  jal        func_003FBA20
+    /* 2EFE74 003EFCF4 88EE0F0C */  jal        ComputeCarUpsideDownResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFE78 003EFCF8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFE7C 003EFCFC 40000010 */  b          .L003EFE00
     /* 2EFE80 003EFD00 00000000 */   nop
@@ -571,7 +571,7 @@ glabel func_003EF540
     /* 2EFE88 003EFD08 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFE8C 003EFD0C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFE90 003EFD10 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFE94 003EFD14 BCEE0F0C */  jal        func_003FBAF0
+    /* 2EFE94 003EFD14 BCEE0F0C */  jal        ComputePotentialWalkIntoFireResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFE98 003EFD18 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFE9C 003EFD1C 38000010 */  b          .L003EFE00
     /* 2EFEA0 003EFD20 00000000 */   nop
@@ -580,7 +580,7 @@ glabel func_003EF540
     /* 2EFEA8 003EFD28 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFEAC 003EFD2C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFEB0 003EFD30 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFEB4 003EFD34 18EF0F0C */  jal        func_003FBC60
+    /* 2EFEB4 003EFD34 18EF0F0C */  jal        ComputeShotFiredWhizzedByResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFEB8 003EFD38 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFEBC 003EFD3C 30000010 */  b          .L003EFE00
     /* 2EFEC0 003EFD40 00000000 */   nop
@@ -589,7 +589,7 @@ glabel func_003EF540
     /* 2EFEC8 003EFD48 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFECC 003EFD4C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFED0 003EFD50 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFED4 003EFD54 F8EF0F0C */  jal        func_003FBFE0
+    /* 2EFED4 003EFD54 F8EF0F0C */  jal        ComputeFireNearbyResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFED8 003EFD58 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFEDC 003EFD5C 28000010 */  b          .L003EFE00
     /* 2EFEE0 003EFD60 00000000 */   nop
@@ -607,7 +607,7 @@ glabel func_003EF540
     /* 2EFF08 003EFD88 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFF0C 003EFD8C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFF10 003EFD90 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFF14 003EFD94 E0EF0F0C */  jal        func_003FBF80
+    /* 2EFF14 003EFD94 E0EF0F0C */  jal        ComputeAreaCodesResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFF18 003EFD98 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFF1C 003EFD9C 18000010 */  b          .L003EFE00
     /* 2EFF20 003EFDA0 00000000 */   nop
@@ -616,7 +616,7 @@ glabel func_003EF540
     /* 2EFF28 003EFDA8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFF2C 003EFDAC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFF30 003EFDB0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFF34 003EFDB4 4CF00F0C */  jal        func_003FC130
+    /* 2EFF34 003EFDB4 4CF00F0C */  jal        ComputeOnEscalatorResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFF38 003EFDB8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFF3C 003EFDBC 10000010 */  b          .L003EFE00
     /* 2EFF40 003EFDC0 00000000 */   nop
@@ -625,7 +625,7 @@ glabel func_003EF540
     /* 2EFF48 003EFDC8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFF4C 003EFDCC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFF50 003EFDD0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFF54 003EFDD4 7CF00F0C */  jal        func_003FC1F0
+    /* 2EFF54 003EFDD4 7CF00F0C */  jal        ComputeDangerResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFF58 003EFDD8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFF5C 003EFDDC 08000010 */  b          .L003EFE00
     /* 2EFF60 003EFDE0 00000000 */   nop
@@ -634,7 +634,7 @@ glabel func_003EF540
     /* 2EFF68 003EFDE8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFF6C 003EFDEC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFF70 003EFDF0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFF74 003EFDF4 68F00F0C */  jal        func_003FC1A0
+    /* 2EFF74 003EFDF4 68F00F0C */  jal        ComputeDontJoinGroupResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFF78 003EFDF8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFF7C 003EFDFC 00000000 */  nop
   jlabel .L003EFE00

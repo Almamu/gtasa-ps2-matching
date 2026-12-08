@@ -10,7 +10,7 @@ dlabel __vt__34CTaskComplexInvestigateDisturbance
     /* 561140 00660FC0 00000000 */ .word 0x00000000
     /* 561144 00660FC4 00000000 */ .word 0x00000000
     /* 561148 00660FC8 A0D24500 */ .word __dt__34CTaskComplexInvestigateDisturbanceFv
-    /* 56114C 00660FCC 70D84500 */ .word func_0045D870
+    /* 56114C 00660FCC 70D84500 */ .word Clone__34CTaskComplexInvestigateDisturbanceCFv
     /* 561150 00660FD0 70B02B00 */ .word func_002BB070
     /* 561154 00660FD4 80B02B00 */ .word func_002BB080
     /* 561158 00660FD8 B0D84500 */ .word func_0045D8B0

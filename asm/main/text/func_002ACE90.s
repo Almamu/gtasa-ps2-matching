@@ -358,7 +358,7 @@ glabel func_002ACE90
     /* 1AD4FC 002AD37C 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1AD500 002AD380 2D280000 */   daddu     $a1, $zero, $zero
     /* 1AD504 002AD384 B48B8DC7 */  lwc1       $f13, %gp_rel(D_00663DA4)($gp)
-    /* 1AD508 002AD388 44A20A0C */  jal        func_002A8910
+    /* 1AD508 002AD388 44A20A0C */  jal        SetScaleLang__5CFontFff
     /* 1AD50C 002AD38C 94898CC7 */   lwc1      $f12, %gp_rel(D_00663B84)($gp)
     /* 1AD510 002AD390 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1AD514 002AD394 02000424 */   addiu     $a0, $zero, 0x2
@@ -458,7 +458,7 @@ glabel func_002ACE90
     /* 1AD66C 002AD4EC 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 1AD670 002AD4F0 2400A427 */  addiu      $a0, $sp, 0x24
     /* 1AD674 002AD4F4 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 1AD678 002AD4F8 B806160C */  jal        func_00581AE0
+    /* 1AD678 002AD4F8 B806160C */  jal        GetRGB__11CHudColoursFUcUc
     /* 1AD67C 002AD4FC 03000624 */   addiu     $a2, $zero, 0x3
     /* 1AD680 002AD500 7CA20A0C */  jal        func_002A89F0
     /* 1AD684 002AD504 2400A427 */   addiu     $a0, $sp, 0x24

@@ -11,7 +11,7 @@ nonmatching rand, 0x64
 
 glabel rand
     /* 4504C8 00550348 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 4504CC 0055034C 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 4504CC 0055034C 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 4504D0 00550350 0000B0FF */  sd         $s0, 0x0($sp)
     /* 4504D4 00550354 5158053C */  lui        $a1, (0x5851F42D >> 16)
     /* 4504D8 00550358 2DF4A534 */  ori        $a1, $a1, (0x5851F42D & 0xFFFF)
@@ -19,7 +19,7 @@ glabel rand
     /* 4504E0 00550360 954CA534 */  ori        $a1, $a1, 0x4C95
     /* 4504E4 00550364 382C0500 */  dsll       $a1, $a1, 16
     /* 4504E8 00550368 2D7FA534 */  ori        $a1, $a1, 0x7F2D
-    /* 4504EC 0055036C 88AF508C */  lw         $s0, %lo(D_0062AF88)($v0)
+    /* 4504EC 0055036C 88AF508C */  lw         $s0, %lo(_impure_ptr)($v0)
     /* 4504F0 00550370 0800BFFF */  sd         $ra, 0x8($sp)
     /* 4504F4 00550374 06BD140C */  jal        func_0052F418
     /* 4504F8 00550378 A80004DE */   ld        $a0, 0xA8($s0)

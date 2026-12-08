@@ -208,7 +208,7 @@ glabel func_001A4E30
   .L001A50E8:
     /* A5268 001A50E8 9CFF4014 */  bnez       $v0, .L001A4F5C
     /* A526C 001A50EC FFFF5226 */   addiu     $s2, $s2, -0x1
-    /* A5270 001A50F0 3408948F */  lw         $s4, %gp_rel(D_0066BA24)($gp)
+    /* A5270 001A50F0 3408948F */  lw         $s4, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* A5274 001A50F4 35000010 */  b          .L001A51CC
     /* A5278 001A50F8 0800938E */   lw        $s3, 0x8($s4)
   .L001A50FC:

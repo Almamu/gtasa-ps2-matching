@@ -11,13 +11,13 @@ nonmatching func_003431C0, 0x74
 
 glabel func_003431C0
     /* 243340 003431C0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 243344 003431C4 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 243344 003431C4 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 243348 003431C8 2000B07F */  sq         $s0, 0x20($sp)
     /* 24334C 003431CC 2D300000 */  daddu      $a2, $zero, $zero
     /* 243350 003431D0 1000B17F */  sq         $s1, 0x10($sp)
     /* 243354 003431D4 2D808000 */  daddu      $s0, $a0, $zero
     /* 243358 003431D8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 24335C 003431DC B0505124 */  addiu      $s1, $v0, %lo(D_008250B0)
+    /* 24335C 003431DC B0505124 */  addiu      $s1, $v0, %lo(ourGlobals)
     /* 243360 003431E0 2D200000 */  daddu      $a0, $zero, $zero
     /* 243364 003431E4 7400228E */  lw         $v0, 0x74($s1)
     /* 243368 003431E8 09F84000 */  jalr       $v0

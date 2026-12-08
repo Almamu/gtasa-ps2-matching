@@ -39,7 +39,7 @@ glabel func_001F57C0
   .L001F5828:
     /* F59A8 001F5828 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* F59AC 001F582C C09F82AF */  sw         $v0, %gp_rel(m_AllRandomPedsThisType__11CPopulation)($gp)
-    /* F59B0 001F5830 688B140C */  jal        func_00522DA0
+    /* F59B0 001F5830 688B140C */  jal        ClearSpecificZonesToTriggerGangWar__9CGangWarsFv
     /* F59B4 001F5834 CC1680A3 */   sb        $zero, %gp_rel(bCanTriggerGangWarWhenOnAMission__9CGangWars)($gp)
     /* F59B8 001F5838 01000424 */  addiu      $a0, $zero, 0x1
     /* F59BC 001F583C 3C0380A3 */  sb         $zero, %gp_rel(m_bDontCreateRandomGangMembers__11CPopulation)($gp)
@@ -235,7 +235,7 @@ glabel func_001F57C0
     /* F5CA8 001F5B28 D823090C */  jal        GetPad__4CPadFi
     /* F5CAC 001F5B2C 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CB0 001F5B30 2D204000 */  daddu      $a0, $v0, $zero
-    /* F5CB4 001F5B34 081E090C */  jal        func_00247820
+    /* F5CB4 001F5B34 081E090C */  jal        SetDrunkInputDelay__4CPadFi
     /* F5CB8 001F5B38 2D280000 */   daddu     $a1, $zero, $zero
     /* F5CBC 001F5B3C D823090C */  jal        GetPad__4CPadFi
     /* F5CC0 001F5B40 2D200000 */   daddu     $a0, $zero, $zero
@@ -418,7 +418,7 @@ glabel func_001F57C0
     /* F5F60 001F5DE0 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* F5F64 001F5DE4 74004010 */  beqz       $v0, .L001F5FB8
     /* F5F68 001F5DE8 2D204000 */   daddu     $a0, $v0, $zero
-    /* F5F6C 001F5DEC 0C2D0C0C */  jal        func_0030B430
+    /* F5F6C 001F5DEC 0C2D0C0C */  jal        CleanUpThisPed__11CTheScriptsFP4CPed
     /* F5F70 001F5DF0 00000000 */   nop
     /* F5F74 001F5DF4 70000010 */  b          .L001F5FB8
     /* F5F78 001F5DF8 00000000 */   nop
@@ -426,7 +426,7 @@ glabel func_001F57C0
   jlabel .L001F5E00
     /* F5F80 001F5E00 0400458E */  lw         $a1, 0x4($s2)
     /* F5F84 001F5E04 CCFE070C */  jal        func_001FFB30
-    /* F5F88 001F5E08 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* F5F88 001F5E08 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* F5F8C 001F5E0C 6A004010 */  beqz       $v0, .L001F5FB8
     /* F5F90 001F5E10 2D204000 */   daddu     $a0, $v0, $zero
     /* F5F94 001F5E14 402E0C0C */  jal        CleanUpThisObject__11CTheScriptsFP7CObject

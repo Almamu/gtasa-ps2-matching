@@ -67,8 +67,8 @@ glabel func_0038DBC8
     /* 28DE14 0038DC94 22060F0C */  jal        func_003C1888
     /* 28DE18 0038DC98 07000424 */   addiu     $a0, $zero, 0x7
     /* 28DE1C 0038DC9C 7811858F */  lw         $a1, %gp_rel(D_0066C368)($gp)
-    /* 28DE20 0038DCA0 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 28DE24 0038DCA4 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 28DE20 0038DCA0 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 28DE24 0038DCA4 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 28DE28 0038DCA8 2D884000 */  daddu      $s1, $v0, $zero
     /* 28DE2C 0038DCAC 2128A300 */  addu       $a1, $a1, $v1
     /* 28DE30 0038DCB0 2D208002 */  daddu      $a0, $s4, $zero

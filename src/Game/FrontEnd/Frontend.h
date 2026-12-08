@@ -362,79 +362,89 @@ enum
 // Android's members in Android's order, at the offsets PC's code uses (Frontend_PC.cpp). PC has members Android
 // doesn't (m_fieldNN) and lacks some of Android's mobile ones. A gap that is only the next member's alignment
 // (0x01-0x03, 0xb9-0xbb) has no _pad member; the _padNN ones are bytes nothing declares yet.
+// The PS2's layout up to m_SystemLanguage, from its constructor (233470: FrontEndMenuManager is at 6ffa40) and the
+// members' readers (CPad::StartShake's m_PrefsUseVibration at 6ffa64, CFont::SetScaleLang's m_PrefsLanguage at
+// 6ffacc, the map's NEW_MAP_SCALE/MAP_OFFSET_X/Y at 6ffab0-6ffab8). The members after it keep PC's order, unverified
 class CMenuManager
 {
 public:
-    bool8 m_field0;  // 0x00: the stats' scroll direction (ProcessMenuOptions)
-    float m_field4;  // 0x04: the stats' scroll speed: 150, 20 faster, 0 stopped
-    uint8 BriefDisplay;  // 0x08: Android's name: PrintBrief and AdditionalOptionInput use it as Android's does
-    // libGTASA's DWARF members between BriefDisplay and m_PrefsUseVibration, as Android's (Frontend.h; was _pad09)
-    int32 CurrentGallerySelected;  // 0x0c
-    int32 CurrentMaxGalleryImages;  // 0x10
-    int32 CurrentMaxRealPhotos;  // 0x14
-    int32 CurrentSelectedRealPhoto;  // 0x18
-    UInt32 ReloadImageTime;  // 0x1c
-    bool8 m_PrefsUseVibration;  // 0x20
+    uint8 _pad00[4];  // 0x00: PS2 only, unknown (the constructor leaves it)
+    bool8 m_field0;  // 0x04: the stats' scroll direction (ProcessMenuOptions)
+    float m_field4;  // 0x08: the stats' scroll speed: 150, 20 faster, 0 stopped
+    uint8 BriefDisplay;  // 0x0c: Android's name: PrintBrief and AdditionalOptionInput use it as Android's does
+    // libGTASA's DWARF members between BriefDisplay and m_PrefsUseVibration, as Android's (Frontend.h; was _pad09).
+    // The PS2 has as many bytes here, unverified
+    int32 CurrentGallerySelected;  // 0x10
+    int32 CurrentMaxGalleryImages;  // 0x14
+    int32 CurrentMaxRealPhotos;  // 0x18
+    int32 CurrentSelectedRealPhoto;  // 0x1c
+    UInt32 ReloadImageTime;  // 0x20
+    bool8 m_PrefsUseVibration;  // 0x24
     // libGTASA's DWARF name (0x19 there), the member after m_PrefsUseVibration as here: MENUOPT_HUD_MODE
     // toggles it and CHud::Draw tests it with CTheScripts::bDisplayHud, as Android's do (was m_field21)
-    bool8 m_PrefsDisplayHud;  // 0x21: saved with the settings
-    int32 m_field24;  // 0x24: saved with the settings; MENUOPT_RADAR_MODE cycles it through 0-2
-    uint8 _pad28[0x2c - 0x28];  // 0x28: not declared yet
-    int32 m_field2c;  // 0x2c: a blip, which DoSettingsBeforeStartingAGame clears (Android's gMobileMenu.waypoint_blip)
-    Int8 m_field30;  // 0x30: a CMenuSystem menu, MENU_NONE for none (SwitchMenuOnAndOff)
+    bool8 m_PrefsDisplayHud;  // 0x25: saved with the settings
+    int32 m_field24;  // 0x28: saved with the settings; MENUOPT_RADAR_MODE cycles it through 0-2
+    uint8 _pad2c[0x30 - 0x2c];  // 0x2c: not declared yet
+    int32 m_field2c;  // 0x30: a blip, which DoSettingsBeforeStartingAGame clears (Android's gMobileMenu.waypoint_blip)
+    Int8 m_field30;  // 0x34: a CMenuSystem menu, MENU_NONE for none (SwitchMenuOnAndOff)
     // libGTASA's DWARF name; MENUOPT_ONOFF_CONTDISPLAY toggles it and the constructor clears it, as Android's (was
     // m_field31)
-    bool8 m_DisplayControllerOnFoot;  // 0x31
-    bool8 m_field32;  // 0x32: MENUOPT_RESUME sets it
-    bool8 m_field33;  // 0x33: CGame::InitAfterLostFocus sets it
-    bool8 bPauseWhenInWidescreen;  // 0x34: lets the pause menu open while the camera is in widescreen (SwitchMenuOnAndOff)
-    bool8 m_field35;  // 0x35: with m_field33, SwitchMenuOnAndOff opens the menu without its start sound
-    RwInt32 m_KeyPressedCode;  // 0x38
-    int32 m_field3c;  // 0x3c: the brightness, as CTimeCycle::CalcColoursForPoint reads it at ba6784; LoadSettings sets
-                      // the gamma to it / 512
-    float m_PrefsLOD;  // 0x40
-    bool8 m_PrefsShowSubtitles;  // 0x44
-    bool8 m_field45[NUM_MAP_LEGEND_GROUPS];  // 0x45: the legend's groups, which SetDefaultPreferences sets in a loop (one dword and one
-                         // byte store): CRadar::DisplayThisBlip reads 0, 1 and 3, CRadar::DrawCoordBlip 2 (normal
-                         // blips on the frontend map) and CRadar::DrawRadarGangOverlay 4
+    bool8 m_DisplayControllerOnFoot;  // 0x35
+    bool8 m_field32;  // 0x36: MENUOPT_RESUME sets it
+    bool8 m_field33;  // 0x37: CGame::InitAfterLostFocus sets it
+    bool8 bPauseWhenInWidescreen;  // 0x38: lets the pause menu open while the camera is in widescreen (SwitchMenuOnAndOff)
+    bool8 m_field35;  // 0x39: with m_field33, SwitchMenuOnAndOff opens the menu without its start sound
+    RwInt32 m_KeyPressedCode;  // 0x3c
+    int32 m_field3c;  // 0x40: the brightness; LoadSettings sets the gamma to it / 512
+    float m_PrefsLOD;  // 0x44
+    bool8 m_PrefsShowSubtitles;  // 0x48: the PS2's constructor sets it
+    bool8 m_field45[NUM_MAP_LEGEND_GROUPS];  // 0x49: the legend's groups, which SetDefaultPreferences sets in a loop:
+                         // CRadar::DisplayThisBlip reads 0, 1 and 3, CRadar::DrawCoordBlip 2 (normal blips on the
+                         // frontend map) and CRadar::DrawRadarGangOverlay 4
     // libGTASA's DWARF name (0x2d there, between m_PrefsShowSubtitles and m_PrefsUseWideScreen as here, after PC's
     // legend groups): MENUOPT_ONOFF_LEGEND toggles it, SetDefaultPreferences clears it after m_PrefsUseWideScreen, as
     // Android's do (was m_field4a)
-    bool8 m_PrefsShowLegend;  // 0x4a: saved with the settings
-    bool8 m_PrefsUseWideScreen;  // 0x4b
-    bool8 m_PrefsFrameLimiter;  // 0x4c
-    bool8 m_PrefsAutoRetune;  // 0x4d
-    Int8 m_PrefsAudioOutputMode;  // 0x4e
-    int8 m_PrefsSfxVolume;  // 0x4f
-    int8 m_PrefsMusicVolume;  // 0x50
-    bool8 m_PrefsUseBass;  // 0x51
-    Int8 m_PrefsRadioStation;  // 0x52
-    Int32 CurrentOption;  // 0x54
-    bool8 ExitToOS;  // 0x58
-    bool8 DisplayingMap;  // 0x59: Android's name
-    bool8 m_field5a;  // 0x5a
-    bool8 m_field5b;  // 0x5b: what Process passes ProcessStreaming
-    bool8 m_field5c;  // 0x5c: CGame::InitAfterLostFocus reads it
-    bool8 m_WantsToRestartGame;  // 0x5d
-    int8 m_field5e;  // 0x5e: WinMain's game state after a restart, 1 for the menu
-    bool8 m_field5f;  // 0x5f
-    bool8 WantsToLoad;  // 0x60
-    float NEW_MAP_SCALE;  // 0x64: Android's name, as the next two
-    float MAP_OFFSET_X;  // 0x68
-    float MAP_OFFSET_Y;  // 0x6c
-    float m_field70;  // 0x70: the player's position, set with MAP_OFFSET_X by CRadar::SetMapCentreToPlayerCoords
-    float m_field74;  // 0x74
-    // libGTASA's DWARF names, the two members ahead of m_PrefsKeyboardLanguage as here (mobile drops the map members
-    // between ExitToOS and them). InOptionsMenu: Initialise sets it between CurrentScreen and oldMousePosX, and
-    // DrawStandardMenus tests it with SCR_MAP, the current option and the warning screens, as Android's does (was
-    // m_field78). OS_Language: the OS's language code, which osw.cpp's InitialiseLanguage sets, as Android's osw.cpp
-    // does (was m_field7c)
-    bool8 InOptionsMenu;  // 0x78: CRadar::LimitToMap reads it
-    int32 OS_Language;  // 0x7c: InitialiseLanguage's system language (a LANG_ code); the constructor sets it to 9
-    int32 m_PrefsKeyboardLanguage;  // 0x80: a LANGUAGE
-    int8 m_PrefsLanguage;  // 0x84: CFont::SetScaleLang reads it at ba67cc
-    int8 m_previousLanguage;  // 0x85
-    LANGUAGE m_SystemLanguage;  // 0x88
+    bool8 m_PrefsShowLegend;  // 0x4e: saved with the settings
+    bool8 m_PrefsUseWideScreen;  // 0x4f
+    bool8 m_PrefsFrameLimiter;  // 0x50: by its place; the PS2's constructor clears it
+    // PS2 only, unknown: the constructor sets 0x51 and 0x52 and clears 0x54
+    uint8 m_fieldps2_51;  // 0x51
+    uint8 m_fieldps2_52;  // 0x52
+    uint8 m_fieldps2_53;  // 0x53
+    uint8 m_fieldps2_54;  // 0x54
+    bool8 m_PrefsAutoRetune;  // 0x55
+    uint8 m_fieldps2_56;  // 0x56: PS2 only, unknown
+    Int8 m_PrefsAudioOutputMode;  // 0x57
+    int8 m_PrefsSfxVolume;  // 0x58
+    int8 m_PrefsMusicVolume;  // 0x59
+    bool8 m_PrefsUseBass;  // 0x5a
+    Int8 m_PrefsRadioStation;  // 0x5b
+    // PS2 only, unknown: the constructor sets them to 1 and -1
+    uint8 m_fieldps2_5c;  // 0x5c
+    int8 m_fieldps2_5d;  // 0x5d
+    Int32 CurrentOption;  // 0x60
+    bool8 ExitToOS;  // 0x64
+    bool8 DisplayingMap;  // 0x65: Android's name
+    bool8 m_field5a;  // 0x66
+    bool8 m_field5b;  // 0x67: what Process passes ProcessStreaming
+    bool8 m_field5c;  // 0x68: CGame::InitAfterLostFocus reads it
+    bool8 m_WantsToRestartGame;  // 0x69
+    int8 m_field5e;  // 0x6a: WinMain's game state after a restart, 1 for the menu
+    bool8 m_field5f;  // 0x6b
+    bool8 WantsToLoad;  // 0x6c
+    float NEW_MAP_SCALE;  // 0x70: Android's name, as the next two
+    float MAP_OFFSET_X;  // 0x74
+    float MAP_OFFSET_Y;  // 0x78
+    float m_field70;  // 0x7c: the player's position, set with MAP_OFFSET_X by CRadar::SetMapCentreToPlayerCoords
+    float m_field74;  // 0x80
+    // libGTASA's DWARF name, the member ahead of the languages as here. InOptionsMenu: Initialise sets it between
+    // CurrentScreen and oldMousePosX, and DrawStandardMenus tests it with SCR_MAP, the current option and the warning
+    // screens, as Android's does (was m_field78). No OS_Language on the PS2 (PC's osw.cpp sets it from Windows)
+    bool8 InOptionsMenu;  // 0x84: CRadar::LimitToMap reads it
+    int32 m_PrefsKeyboardLanguage;  // 0x88: by its place; the PS2's constructor sets it to 1
+    int8 m_PrefsLanguage;  // 0x8c: CFont::SetScaleLang reads it at 6ffacc
+    int8 m_previousLanguage;  // 0x8d
+    LANGUAGE m_SystemLanguage;  // 0x90
     bool8 LoadedLanguage;  // 0x8c
     Int32 ListSelection;  // 0x90
     // libGTASA's DWARF member after ListSelection and before gallery_image_buffer, as here (was _pad94)

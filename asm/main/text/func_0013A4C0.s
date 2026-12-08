@@ -38,7 +38,7 @@ glabel func_0013A4C0
     /* 3A6A4 0013A524 0F000724 */  addiu      $a3, $zero, 0xF
     /* 3A6A8 0013A528 2D400000 */  daddu      $t0, $zero, $zero
     /* 3A6AC 0013A52C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 3A6B0 0013A530 28B0040C */  jal        func_0012C0A0
+    /* 3A6B0 0013A530 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 3A6B4 0013A534 2D500000 */   daddu     $t2, $zero, $zero
     /* 3A6B8 0013A538 8001A0AF */  sw         $zero, 0x180($sp)
     /* 3A6BC 0013A53C 803F023C */  lui        $v0, (0x3F800000 >> 16)

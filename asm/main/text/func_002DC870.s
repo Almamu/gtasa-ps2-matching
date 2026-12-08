@@ -206,41 +206,41 @@ glabel func_002DC870
     /* 1DCCC4 002DCB44 0E036014 */  bnez       $v1, .L002DD780
     /* 1DCCC8 002DCB48 00000000 */   nop
     /* 1DCCCC 002DCB4C 22004686 */  lh         $a2, 0x22($s2)
-    /* 1DCCD0 002DCB50 44C48597 */  lhu        $a1, %gp_rel(D_00667634)($gp)
+    /* 1DCCD0 002DCB50 44C48597 */  lhu        $a1, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
     /* 1DCCD4 002DCB54 0400A614 */  bne        $a1, $a2, .L002DCB68
     /* 1DCCD8 002DCB58 00000000 */   nop
     /* 1DCCDC 002DCB5C 66000010 */  b          .L002DCCF8
     /* 1DCCE0 002DCB60 2F001124 */   addiu     $s1, $zero, 0x2F
     /* 1DCCE4 002DCB64 00000000 */  nop
   .L002DCB68:
-    /* 1DCCE8 002DCB68 48C48497 */  lhu        $a0, %gp_rel(D_00667638)($gp)
+    /* 1DCCE8 002DCB68 48C48497 */  lhu        $a0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DCCEC 002DCB6C 04008614 */  bne        $a0, $a2, .L002DCB80
     /* 1DCCF0 002DCB70 00000000 */   nop
     /* 1DCCF4 002DCB74 60000010 */  b          .L002DCCF8
     /* 1DCCF8 002DCB78 30001124 */   addiu     $s1, $zero, 0x30
     /* 1DCCFC 002DCB7C 00000000 */  nop
   .L002DCB80:
-    /* 1DCD00 002DCB80 58C48297 */  lhu        $v0, %gp_rel(D_00667648)($gp)
+    /* 1DCD00 002DCB80 58C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BRIBE)($gp)
     /* 1DCD04 002DCB84 04004614 */  bne        $v0, $a2, .L002DCB98
     /* 1DCD08 002DCB88 00000000 */   nop
     /* 1DCD0C 002DCB8C 5A000010 */  b          .L002DCCF8
     /* 1DCD10 002DCB90 00000000 */   nop
     /* 1DCD14 002DCB94 00000000 */  nop
   .L002DCB98:
-    /* 1DCD18 002DCB98 4CC48297 */  lhu        $v0, %gp_rel(D_0066763C)($gp)
+    /* 1DCD18 002DCB98 4CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_INFO)($gp)
     /* 1DCD1C 002DCB9C 04004610 */  beq        $v0, $a2, .L002DCBB0
     /* 1DCD20 002DCBA0 00000000 */   nop
-    /* 1DCD24 002DCBA4 5CC48297 */  lhu        $v0, %gp_rel(D_0066764C)($gp)
+    /* 1DCD24 002DCBA4 5CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_KILLFRENZY)($gp)
     /* 1DCD28 002DCBA8 03004614 */  bne        $v0, $a2, .L002DCBB8
     /* 1DCD2C 002DCBAC 00000000 */   nop
   .L002DCBB0:
     /* 1DCD30 002DCBB0 51000010 */  b          .L002DCCF8
     /* 1DCD34 002DCBB4 00000000 */   nop
   .L002DCBB8:
-    /* 1DCD38 002DCBB8 50C48397 */  lhu        $v1, %gp_rel(D_00667640)($gp)
+    /* 1DCD38 002DCBB8 50C48397 */  lhu        $v1, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DCD3C 002DCBBC 04006610 */  beq        $v1, $a2, .L002DCBD0
     /* 1DCD40 002DCBC0 00000000 */   nop
-    /* 1DCD44 002DCBC4 54C48297 */  lhu        $v0, %gp_rel(D_00667644)($gp)
+    /* 1DCD44 002DCBC4 54C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BONUS)($gp)
     /* 1DCD48 002DCBC8 03004614 */  bne        $v0, $a2, .L002DCBD8
     /* 1DCD4C 002DCBCC 00000000 */   nop
   .L002DCBD0:
@@ -565,20 +565,20 @@ glabel func_002DC870
     /* 1DD1B8 002DD038 21104300 */  addu       $v0, $v0, $v1
     /* 1DD1BC 002DD03C 000040E4 */  swc1       $f0, 0x0($v0)
     /* 1DD1C0 002DD040 22004386 */  lh         $v1, 0x22($s2)
-    /* 1DD1C4 002DD044 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 1DD1C4 002DD044 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DD1C8 002DD048 03006214 */  bne        $v1, $v0, .L002DD058
     /* 1DD1CC 002DD04C 00000000 */   nop
     /* 1DD1D0 002DD050 29000010 */  b          .L002DD0F8
     /* 1DD1D4 002DD054 30000224 */   addiu     $v0, $zero, 0x30
   .L002DD058:
-    /* 1DD1D8 002DD058 50C48297 */  lhu        $v0, %gp_rel(D_00667640)($gp)
+    /* 1DD1D8 002DD058 50C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DD1DC 002DD05C 04006214 */  bne        $v1, $v0, .L002DD070
     /* 1DD1E0 002DD060 00000000 */   nop
     /* 1DD1E4 002DD064 24000010 */  b          .L002DD0F8
     /* 1DD1E8 002DD068 2F000224 */   addiu     $v0, $zero, 0x2F
     /* 1DD1EC 002DD06C 00000000 */  nop
   .L002DD070:
-    /* 1DD1F0 002DD070 44C48297 */  lhu        $v0, %gp_rel(D_00667634)($gp)
+    /* 1DD1F0 002DD070 44C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
     /* 1DD1F4 002DD074 04006214 */  bne        $v1, $v0, .L002DD088
     /* 1DD1F8 002DD078 00000000 */   nop
     /* 1DD1FC 002DD07C 1E000010 */  b          .L002DD0F8

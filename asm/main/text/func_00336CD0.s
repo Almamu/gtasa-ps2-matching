@@ -19,8 +19,8 @@ glabel func_00336CD0
     /* 236E68 00336CE8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 236E6C 00336CEC 1000078E */  lw         $a3, 0x10($s0)
     /* 236E70 00336CF0 0E00F110 */  beq        $a3, $s1, .L00336D2C
-    /* 236E74 00336CF4 8200023C */   lui       $v0, %hi(D_008250B0)
-    /* 236E78 00336CF8 B0505224 */  addiu      $s2, $v0, %lo(D_008250B0)
+    /* 236E74 00336CF4 8200023C */   lui       $v0, %hi(ourGlobals)
+    /* 236E78 00336CF8 B0505224 */  addiu      $s2, $v0, %lo(ourGlobals)
     /* 236E7C 00336CFC 0000E28C */  lw         $v0, 0x0($a3)
   .L00336D00:
     /* 236E80 00336D00 2D20E000 */  daddu      $a0, $a3, $zero

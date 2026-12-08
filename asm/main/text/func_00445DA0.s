@@ -41,9 +41,9 @@ glabel CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345F8C 00445E0C 00708044 */  mtc1       $zero, $f14
     /* 345F90 00445E10 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 345F94 00445E14 C6730046 */   mov.s     $f15, $f14
-    /* 345F98 00445E18 6500013C */  lui        $at, %hi(D_00651300)
+    /* 345F98 00445E18 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
     /* 345F9C 00445E1C 0040023C */  lui        $v0, (0x40000000 >> 16)
-    /* 345FA0 00445E20 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 345FA0 00445E20 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 345FA4 00445E24 2D200002 */  daddu      $a0, $s0, $zero
     /* 345FA8 00445E28 00688244 */  mtc1       $v0, $f13
     /* 345FAC 00445E2C C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff

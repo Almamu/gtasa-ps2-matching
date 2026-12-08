@@ -96,7 +96,7 @@ glabel func_0028CAF0
     /* 18CDB4 0028CC34 2D20C002 */   daddu     $a0, $s6, $zero
     /* 18CDB8 0028CC38 21285000 */  addu       $a1, $v0, $s0
     /* 18CDBC 0028CC3C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 18CDC0 0028CC40 B6D40C0C */  jal        func_003352D8
+    /* 18CDC0 0028CC40 B6D40C0C */  jal        RwMatrixTransform
     /* 18CDC4 0028CC44 01000624 */   addiu     $a2, $zero, 0x1
     /* 18CDC8 0028CC48 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 18CDCC 0028CC4C 01000624 */  addiu      $a2, $zero, 0x1
@@ -164,7 +164,7 @@ glabel func_0028CAF0
     /* 18CEC4 0028CD44 80191000 */  sll        $v1, $s0, 6
     /* 18CEC8 0028CD48 2D208002 */  daddu      $a0, $s4, $zero
     /* 18CECC 0028CD4C 21284300 */  addu       $a1, $v0, $v1
-    /* 18CED0 0028CD50 B6D40C0C */  jal        func_003352D8
+    /* 18CED0 0028CD50 B6D40C0C */  jal        RwMatrixTransform
     /* 18CED4 0028CD54 01000624 */   addiu     $a2, $zero, 0x1
     /* 18CED8 0028CD58 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 18CEDC 0028CD5C 01000624 */  addiu      $a2, $zero, 0x1

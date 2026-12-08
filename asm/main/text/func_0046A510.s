@@ -197,7 +197,7 @@ glabel func_0046A510
     /* 36A93C 0046A7BC 2D400000 */  daddu      $t0, $zero, $zero
     /* 36A940 0046A7C0 4001A0AF */  sw         $zero, 0x140($sp)
     /* 36A944 0046A7C4 4401A0AF */  sw         $zero, 0x144($sp)
-    /* 36A948 0046A7C8 7C560F0C */  jal        func_003D59F0
+    /* 36A948 0046A7C8 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 36A94C 0046A7CC 4801A0AF */   sw        $zero, 0x148($sp)
     /* 36A950 0046A7D0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36A954 0046A7D4 34010426 */  addiu      $a0, $s0, 0x134
@@ -277,7 +277,7 @@ glabel func_0046A510
     /* 36AA74 0046A8F4 2D204000 */  daddu      $a0, $v0, $zero
     /* 36AA78 0046A8F8 0D008010 */  beqz       $a0, .L0046A930
     /* 36AA7C 0046A8FC 00000000 */   nop
-    /* 36AA80 0046A900 EC550F0C */  jal        func_003D57B0
+    /* 36AA80 0046A900 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 36AA84 0046A904 00000000 */   nop
     /* 36AA88 0046A908 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36AA8C 0046A90C 34010426 */  addiu      $a0, $s0, 0x134
@@ -307,7 +307,7 @@ glabel func_0046A510
     /* 36AAE8 0046A968 2D204000 */  daddu      $a0, $v0, $zero
     /* 36AAEC 0046A96C 0D008010 */  beqz       $a0, .L0046A9A4
     /* 36AAF0 0046A970 00000000 */   nop
-    /* 36AAF4 0046A974 EC550F0C */  jal        func_003D57B0
+    /* 36AAF4 0046A974 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 36AAF8 0046A978 00000000 */   nop
     /* 36AAFC 0046A97C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36AB00 0046A980 34010426 */  addiu      $a0, $s0, 0x134
@@ -337,7 +337,7 @@ glabel func_0046A510
     /* 36AB5C 0046A9DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 36AB60 0046A9E0 0D008010 */  beqz       $a0, .L0046AA18
     /* 36AB64 0046A9E4 00000000 */   nop
-    /* 36AB68 0046A9E8 EC550F0C */  jal        func_003D57B0
+    /* 36AB68 0046A9E8 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 36AB6C 0046A9EC 00000000 */   nop
     /* 36AB70 0046A9F0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36AB74 0046A9F4 34010426 */  addiu      $a0, $s0, 0x134
@@ -367,7 +367,7 @@ glabel func_0046A510
     /* 36ABD0 0046AA50 2D204000 */  daddu      $a0, $v0, $zero
     /* 36ABD4 0046AA54 80008010 */  beqz       $a0, .L0046AC58
     /* 36ABD8 0046AA58 00000000 */   nop
-    /* 36ABDC 0046AA5C EC550F0C */  jal        func_003D57B0
+    /* 36ABDC 0046AA5C EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 36ABE0 0046AA60 00000000 */   nop
     /* 36ABE4 0046AA64 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36ABE8 0046AA68 34010426 */  addiu      $a0, $s0, 0x134
@@ -388,11 +388,11 @@ glabel func_0046A510
     /* 36AC20 0046AAA0 60002392 */  lbu        $v1, 0x60($s1)
     /* 36AC24 0046AAA4 6C006014 */  bnez       $v1, .L0046AC58
     /* 36AC28 0046AAA8 6001A327 */   addiu     $v1, $sp, 0x160
-    /* 36AC2C 0046AAAC 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 36AC2C 0046AAAC 8400043C */  lui        $a0, %hi(g_fx)
     /* 36AC30 0046AAB0 000062DC */  ld         $v0, 0x0($v1)
     /* 36AC34 0046AAB4 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 36AC38 0046AAB8 3001A527 */  addiu      $a1, $sp, 0x130
-    /* 36AC3C 0046AABC 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 36AC3C 0046AABC 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 36AC40 0046AAC0 0000A2FC */  sd         $v0, 0x0($a1)
     /* 36AC44 0046AAC4 0823120C */  jal        func_00488C20
     /* 36AC48 0046AAC8 0800A0E4 */   swc1      $f0, 0x8($a1)
@@ -496,7 +496,7 @@ glabel func_0046A510
     /* 36ADC4 0046AC44 7005E724 */  addiu      $a3, $a3, %lo(D_00840570)
     /* 36ADC8 0046AC48 2D400000 */  daddu      $t0, $zero, $zero
     /* 36ADCC 0046AC4C 1001A0AF */  sw         $zero, 0x110($sp)
-    /* 36ADD0 0046AC50 7C560F0C */  jal        func_003D59F0
+    /* 36ADD0 0046AC50 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 36ADD4 0046AC54 1401A0AF */   sw        $zero, 0x114($sp)
   .L0046AC58:
     /* 36ADD8 0046AC58 7000BFDF */  ld         $ra, 0x70($sp)

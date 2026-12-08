@@ -10,7 +10,7 @@ dlabel __vt__23CTaskInteriorSitInChair
     /* 562280 00662100 00000000 */ .word 0x00000000
     /* 562284 00662104 00000000 */ .word 0x00000000
     /* 562288 00662108 40314B00 */ .word func_004B3140
-    /* 56228C 0066210C C0314B00 */ .word func_004B31C0
+    /* 56228C 0066210C C0314B00 */ .word Clone__23CTaskInteriorSitInChairCFv
     /* 562290 00662110 90FA1F00 */ .word func_001FFA90
     /* 562294 00662114 A0FA1F00 */ .word func_001FFAA0
     /* 562298 00662118 A04F4B00 */ .word func_004B4FA0

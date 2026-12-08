@@ -16,7 +16,7 @@ dlabel D_00660640
     /* 5607D8 00660658 D0EC4300 */ .word func_0043ECD0
     /* 5607DC 0066065C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5607E0 00660660 E0EC4300 */ .word func_0043ECE0
-    /* 5607E4 00660664 30B64300 */ .word func_0043B630
+    /* 5607E4 00660664 30B64300 */ .word ProcessPed__34CTaskSimpleCarSetPedSlowDraggedOutFP4CPed
     /* 5607E8 00660668 B0FA1F00 */ .word func_001FFAB0
     /* 5607EC 0066066C 00000000 */ .word 0x00000000
 enddlabel D_00660640

@@ -44,7 +44,7 @@ glabel GetIsOnScreen__7CEntityFv
     /* 1316FC 0023157C 4800A0E7 */   swc1      $f0, 0x48($sp)
   .L00231580:
     /* 131700 00231580 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 131704 00231584 9C7E090C */  jal        func_0025FA70
+    /* 131704 00231584 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 131708 00231588 04000526 */   addiu     $a1, $s0, 0x4
     /* 13170C 0023158C 00000000 */  nop
   .L00231590:

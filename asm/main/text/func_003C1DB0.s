@@ -35,8 +35,8 @@ glabel func_003C1DB0
     /* 2C1F80 003C1E00 F5FF4014 */  bnez       $v0, .L003C1DD8
     /* 2C1F84 003C1E04 14005226 */   addiu     $s2, $s2, 0x14
   .L003C1E08:
-    /* 2C1F88 003C1E08 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 2C1F8C 003C1E0C B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 2C1F88 003C1E08 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 2C1F8C 003C1E0C B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 2C1F90 003C1E10 3801438C */  lw         $v1, 0x138($v0)
     /* 2C1F94 003C1E14 09F86000 */  jalr       $v1
     /* 2C1F98 003C1E18 0000048E */   lw        $a0, 0x0($s0)

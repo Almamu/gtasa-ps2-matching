@@ -10,7 +10,7 @@ dlabel __vt__28CTaskComplexUseScriptedBrain
     /* 55F190 0065F010 00000000 */ .word 0x00000000
     /* 55F194 0065F014 00000000 */ .word 0x00000000
     /* 55F198 0065F018 E0404200 */ .word __dt__28CTaskComplexUseScriptedBrainFv
-    /* 55F19C 0065F01C 30444200 */ .word func_00424430
+    /* 55F19C 0065F01C 30444200 */ .word Clone__28CTaskComplexUseScriptedBrainCFv
     /* 55F1A0 0065F020 70B02B00 */ .word func_002BB070
     /* 55F1A4 0065F024 80B02B00 */ .word func_002BB080
     /* 55F1A8 0065F028 70444200 */ .word func_00424470

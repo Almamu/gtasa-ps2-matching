@@ -88,11 +88,11 @@ glabel func_00659280
     /* 55952C 006593AC 1859150C */  jal        __construct_array
     /* 559530 006593B0 207820AC */   sw        $zero, %lo(D_00797820)($at)
     /* 559534 006593B4 7A00043C */  lui        $a0, %hi(D_00798D24)
-    /* 559538 006593B8 2900053C */  lui        $a1, %hi(func_0028D350)
+    /* 559538 006593B8 2900053C */  lui        $a1, %hi(__ct__17CVehicleModelInfoFv)
     /* 55953C 006593BC 2900063C */  lui        $a2, %hi(func_0028C1F0)
     /* 559540 006593C0 7A00013C */  lui        $at, %hi(D_00798020)
     /* 559544 006593C4 248D8424 */  addiu      $a0, $a0, %lo(D_00798D24)
-    /* 559548 006593C8 50D3A524 */  addiu      $a1, $a1, %lo(func_0028D350)
+    /* 559548 006593C8 50D3A524 */  addiu      $a1, $a1, %lo(__ct__17CVehicleModelInfoFv)
     /* 55954C 006593CC F0C1C624 */  addiu      $a2, $a2, %lo(func_0028C1F0)
     /* 559550 006593D0 B8000724 */  addiu      $a3, $zero, 0xB8
     /* 559554 006593D4 D4000824 */  addiu      $t0, $zero, 0xD4

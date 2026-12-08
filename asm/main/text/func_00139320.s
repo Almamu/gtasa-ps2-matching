@@ -208,7 +208,7 @@ glabel func_00139320
     /* 39784 00139604 02000224 */   addiu     $v0, $zero, 0x2
     /* 39788 00139608 01000424 */  addiu      $a0, $zero, 0x1
     /* 3978C 0013960C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 39790 00139610 6CB4080C */  jal        func_0022D1B0
+    /* 39790 00139610 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 39794 00139614 2D306002 */   daddu     $a2, $s3, $zero
     /* 39798 00139618 09000010 */  b          .L00139640
     /* 3979C 0013961C 0000838E */   lw        $v1, 0x0($s4)
@@ -218,7 +218,7 @@ glabel func_00139320
     /* 397A8 00139628 6804668E */  lw         $a2, 0x468($s3)
     /* 397AC 0013962C 0300C010 */  beqz       $a2, .L0013963C
     /* 397B0 00139630 01000424 */   addiu     $a0, $zero, 0x1
-    /* 397B4 00139634 6CB4080C */  jal        func_0022D1B0
+    /* 397B4 00139634 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 397B8 00139638 2D286002 */   daddu     $a1, $s3, $zero
   .L0013963C:
     /* 397BC 0013963C 0000838E */  lw         $v1, 0x0($s4)
@@ -257,7 +257,7 @@ glabel func_00139320
     /* 39838 001396B8 00000146 */  add.s      $f0, $f0, $f1
     /* 3983C 001396BC 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 39840 001396C0 0801A0E7 */   swc1      $f0, 0x108($sp)
-    /* 39844 001396C4 6CB80F0C */  jal        func_003EE1B0
+    /* 39844 001396C4 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 39848 001396C8 00000000 */   nop
     /* 3984C 001396CC 2D204000 */  daddu      $a0, $v0, $zero
     /* 39850 001396D0 B000A527 */  addiu      $a1, $sp, 0xB0
@@ -296,7 +296,7 @@ glabel func_00139320
     /* 398D0 00139750 00000146 */  add.s      $f0, $f0, $f1
     /* 398D4 00139754 88AB0F0C */  jal        func_003EAE20
     /* 398D8 00139758 F800A0E7 */   swc1      $f0, 0xF8($sp)
-    /* 398DC 0013975C 6CB80F0C */  jal        func_003EE1B0
+    /* 398DC 0013975C 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 398E0 00139760 00000000 */   nop
     /* 398E4 00139764 2D204000 */  daddu      $a0, $v0, $zero
     /* 398E8 00139768 7000A527 */  addiu      $a1, $sp, 0x70

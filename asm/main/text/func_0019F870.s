@@ -15,7 +15,7 @@ glabel func_0019F870
     /* 9F9F8 0019F878 1000B17F */  sq         $s1, 0x10($sp)
     /* 9F9FC 0019F87C 0000B07F */  sq         $s0, 0x0($sp)
     /* 9FA00 0019F880 0C05848C */  lw         $a0, 0x50C($a0)
-    /* 9FA04 0019F884 DC1E040C */  jal        func_00107B70
+    /* 9FA04 0019F884 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 9FA08 0019F888 2D280000 */   daddu     $a1, $zero, $zero
     /* 9FA0C 0019F88C 0C00508C */  lw         $s0, 0xC($v0)
     /* 9FA10 0019F890 0400118E */  lw         $s1, 0x4($s0)

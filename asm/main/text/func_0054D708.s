@@ -11,9 +11,9 @@ nonmatching func_0054D708, 0x1C
 
 glabel func_0054D708
     /* 44D888 0054D708 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 44D88C 0054D70C 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 44D88C 0054D70C 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 44D890 0054D710 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 44D894 0054D714 88AF448C */  lw         $a0, %lo(D_0062AF88)($v0)
+    /* 44D894 0054D714 88AF448C */  lw         $a0, %lo(_impure_ptr)($v0)
     /* 44D898 0054D718 0000BFDF */  ld         $ra, 0x0($sp)
     /* 44D89C 0054D71C B4351508 */  j          func_0054D6D0
     /* 44D8A0 0054D720 1000BD27 */   addiu     $sp, $sp, 0x10

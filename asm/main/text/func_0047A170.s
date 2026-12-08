@@ -71,7 +71,7 @@ glabel AddEffect__17CAttractorScannerFP9C2dEffectP7CEntityRC4CPed
   .L0047A250:
     /* 37A3D0 0047A250 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 37A3D4 0047A254 04004526 */  addiu      $a1, $s2, 0x4
-    /* 37A3D8 0047A258 9C7E090C */  jal        func_0025FA70
+    /* 37A3D8 0047A258 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 37A3DC 0047A25C 2D306002 */   daddu     $a2, $s3, $zero
     /* 37A3E0 0047A260 07000010 */  b          .L0047A280
     /* 37A3E4 0047A264 00000000 */   nop

@@ -100,9 +100,9 @@ glabel func_0088EB60
     /* 1320 0088ECA0 D400B627 */  addiu      $s6, $sp, 0xD4
     /* 1324 0088ECA4 D800B727 */  addiu      $s7, $sp, 0xD8
   .L0088ECA8:
-    /* 1328 0088ECA8 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 1328 0088ECA8 8400043C */  lui        $a0, %hi(g_fx)
     /* 132C 0088ECAC 580041C6 */  lwc1       $f1, 0x58($s2)
-    /* 1330 0088ECB0 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 1330 0088ECB0 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 1334 0088ECB4 540042C6 */  lwc1       $f2, 0x54($s2)
     /* 1338 0088ECB8 9000A527 */  addiu      $a1, $sp, 0x90
     /* 133C 0088ECBC 500040C6 */  lwc1       $f0, 0x50($s2)

@@ -125,7 +125,7 @@ glabel func_0029A130
   .L0029A2D8:
     /* 19A458 0029A2D8 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 19A45C 0029A2DC 04008526 */  addiu      $a1, $s4, 0x4
-    /* 19A460 0029A2E0 9C7E090C */  jal        func_0025FA70
+    /* 19A460 0029A2E0 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 19A464 0029A2E4 2D302002 */   daddu     $a2, $s1, $zero
   .L0029A2E8:
     /* 19A468 0029A2E8 24002396 */  lhu        $v1, 0x24($s1)
@@ -1445,7 +1445,7 @@ glabel func_0029A130
   .L0029B598:
     /* 19B718 0029B598 2D302002 */  daddu      $a2, $s1, $zero
     /* 19B71C 0029B59C B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 19B720 0029B5A0 9C7E090C */  jal        func_0025FA70
+    /* 19B720 0029B5A0 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 19B724 0029B5A4 04008526 */   addiu     $a1, $s4, 0x4
   .L0029B5A8:
     /* 19B728 0029B5A8 1400828E */  lw         $v0, 0x14($s4)

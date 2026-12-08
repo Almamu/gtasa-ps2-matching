@@ -20,7 +20,7 @@ glabel SetAlpha__11CTagManagerFP7CEntityUc
     /* 3C18BC 004C173C 1800848C */  lw         $a0, 0x18($a0)
     /* 3C18C0 004C1740 03008010 */  beqz       $a0, .L004C1750
     /* 3C18C4 004C1744 2D800000 */   daddu     $s0, $zero, $zero
-    /* 3C18C8 004C1748 1406130C */  jal        func_004C1850
+    /* 3C18C8 004C1748 1406130C */  jal        SetAlpha__11CTagManagerFP8RpAtomicUc
     /* 3C18CC 004C174C 00000000 */   nop
   .L004C1750:
     /* 3C18D0 004C1750 4C14848F */  lw         $a0, %gp_rel(ms_numTags__11CTagManager)($gp)

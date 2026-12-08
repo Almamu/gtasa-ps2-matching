@@ -1286,7 +1286,7 @@ glabel func_00247A70
     /* 148DD8 00248C58 00000000 */   nop
     /* 148DDC 00248C5C 760040A2 */  sb         $zero, 0x76($s2)
   .L00248C60:
-    /* 148DE0 00248C60 8825090C */  jal        func_00249620
+    /* 148DE0 00248C60 8825090C */  jal        GetHorn__4CPadFv
     /* 148DE4 00248C64 2D204002 */   daddu     $a0, $s2, $zero
     /* 148DE8 00248C68 76004392 */  lbu        $v1, 0x76($s2)
     /* 148DEC 00248C6C 21187200 */  addu       $v1, $v1, $s2
@@ -1390,7 +1390,7 @@ glabel func_00247A70
     /* 148F50 00248DD0 00000000 */   nop
     /* 148F54 00248DD4 760040A2 */  sb         $zero, 0x76($s2)
   .L00248DD8:
-    /* 148F58 00248DD8 8825090C */  jal        func_00249620
+    /* 148F58 00248DD8 8825090C */  jal        GetHorn__4CPadFv
     /* 148F5C 00248DDC 2D204002 */   daddu     $a0, $s2, $zero
     /* 148F60 00248DE0 76004392 */  lbu        $v1, 0x76($s2)
     /* 148F64 00248DE4 08000524 */  addiu      $a1, $zero, 0x8

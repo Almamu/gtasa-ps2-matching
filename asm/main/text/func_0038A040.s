@@ -11,12 +11,12 @@ nonmatching func_0038A040, 0x3C
 
 glabel func_0038A040
     /* 28A1C0 0038A040 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 28A1C4 0038A044 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 28A1C4 0038A044 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 28A1C8 0038A048 1000B07F */  sq         $s0, 0x10($sp)
     /* 28A1CC 0038A04C 3900053C */  lui        $a1, %hi(func_0038A310)
     /* 28A1D0 0038A050 2D808000 */  daddu      $s0, $a0, $zero
     /* 28A1D4 0038A054 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 28A1D8 0038A058 B050448C */  lw         $a0, %lo(D_008250B0)($v0)
+    /* 28A1D8 0038A058 B050448C */  lw         $a0, %lo(ourGlobals)($v0)
     /* 28A1DC 0038A05C 2D300002 */  daddu      $a2, $s0, $zero
     /* 28A1E0 0038A060 8E2E0E0C */  jal        func_0038BA38
     /* 28A1E4 0038A064 10A3A524 */   addiu     $a1, $a1, %lo(func_0038A310)

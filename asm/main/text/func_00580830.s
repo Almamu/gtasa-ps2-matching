@@ -63,10 +63,10 @@ glabel func_00580830
     /* 480A70 005808F0 00000000 */   nop
     /* 480A74 005808F4 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 480A78 005808F8 00000000 */   nop
-    /* 480A7C 005808FC 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 480A7C 005808FC 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 480A80 00580900 2D284000 */  daddu      $a1, $v0, $zero
     /* 480A84 00580904 C494150C */  jal        func_00565310
-    /* 480A88 00580908 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 480A88 00580908 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 480A8C 0058090C 00000000 */  nop
   .L00580910:
     /* 480A90 00580910 8800043C */  lui        $a0, %hi(D_00880360)
@@ -77,10 +77,10 @@ glabel func_00580830
     /* 480AA4 00580924 2D282002 */  daddu      $a1, $s1, $zero
     /* 480AA8 00580928 5C50160C */  jal        func_00594170
     /* 480AAC 0058092C 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
-    /* 480AB0 00580930 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 480AB0 00580930 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 480AB4 00580934 2D282002 */  daddu      $a1, $s1, $zero
     /* 480AB8 00580938 4092150C */  jal        func_00564900
-    /* 480ABC 0058093C 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 480ABC 0058093C 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 480AC0 00580940 4C90090C */  jal        FindPlayerPed__Fi
     /* 480AC4 00580944 2D200000 */   daddu     $a0, $zero, $zero
     /* 480AC8 00580948 03004010 */  beqz       $v0, .L00580958
@@ -112,7 +112,7 @@ glabel func_00580830
     /* 480B28 005809A8 0D000010 */  b          .L005809E0
     /* 480B2C 005809AC 00000000 */   nop
   .L005809B0:
-    /* 480B30 005809B0 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 480B30 005809B0 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 480B34 005809B4 06004010 */  beqz       $v0, .L005809D0
     /* 480B38 005809B8 00000000 */   nop
     /* 480B3C 005809BC 00608044 */  mtc1       $zero, $f12

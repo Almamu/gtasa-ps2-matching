@@ -18,7 +18,7 @@ dlabel __vt__17CTaskComplexClimb
     /* 5627B0 00662630 90714C00 */ .word func_004C7190
     /* 5627B4 00662634 20CC3F00 */ .word func_003FCC20
     /* 5627B8 00662638 30734C00 */ .word func_004C7330
-    /* 5627BC 0066263C 20754C00 */ .word func_004C7520
+    /* 5627BC 0066263C 20754C00 */ .word CreateFirstSubTask__16CTaskComplexJumpFP4CPed
     /* 5627C0 00662640 30754C00 */ .word func_004C7530
     /* 5627C4 00662644 00000000 */ .word 0x00000000
     /* 5627C8 00662648 00000000 */ .word 0x00000000

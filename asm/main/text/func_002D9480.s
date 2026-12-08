@@ -100,7 +100,7 @@ glabel func_002D9480
   .L002D95C8:
     /* 1D9748 002D95C8 D823090C */  jal        GetPad__4CPadFi
     /* 1D974C 002D95CC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1D9750 002D95D0 142B090C */  jal        func_0024AC50
+    /* 1D9750 002D95D0 142B090C */  jal        CollectPickupJustDown__4CPadFv
     /* 1D9754 002D95D4 2D204000 */   daddu     $a0, $v0, $zero
     /* 1D9758 002D95D8 05004010 */  beqz       $v0, .L002D95F0
     /* 1D975C 002D95DC 00000000 */   nop
@@ -133,7 +133,7 @@ glabel func_002D9480
   .L002D9638:
     /* 1D97B8 002D9638 D823090C */  jal        GetPad__4CPadFi
     /* 1D97BC 002D963C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1D97C0 002D9640 6C29090C */  jal        func_0024A5B0
+    /* 1D97C0 002D9640 6C29090C */  jal        GetTarget__4CPadFv
     /* 1D97C4 002D9644 2D204000 */   daddu     $a0, $v0, $zero
     /* 1D97C8 002D9648 03004010 */  beqz       $v0, .L002D9658
     /* 1D97CC 002D964C 00000000 */   nop

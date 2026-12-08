@@ -26,7 +26,7 @@ glabel func_00896780
     /* 8E34 008967B4 2D280000 */  daddu      $a1, $zero, $zero
     /* 8E38 008967B8 2D300000 */  daddu      $a2, $zero, $zero
     /* 8E3C 008967BC 0C000724 */  addiu      $a3, $zero, 0xC
-    /* 8E40 008967C0 6459150C */  jal        func_00556590
+    /* 8E40 008967C0 6459150C */  jal        __construct_new_array
     /* 8E44 008967C4 2D400002 */   daddu     $t0, $s0, $zero
     /* 8E48 008967C8 300022AE */  sw         $v0, 0x30($s1)
     /* 8E4C 008967CC 0C002326 */  addiu      $v1, $s1, 0xC

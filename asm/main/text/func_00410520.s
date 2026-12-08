@@ -607,7 +607,7 @@ glabel func_00410520
     /* 310F2C 00410DAC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 310F30 00410DB0 160020A6 */   sh        $zero, 0x16($s1)
     /* 310F34 00410DB4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 310F38 00410DB8 1427090C */  jal        func_00249C50
+    /* 310F38 00410DB8 1427090C */  jal        GetWeapon__4CPadFP10CPlayerPed
     /* 310F3C 00410DBC 2D280002 */   daddu     $a1, $s0, $zero
     /* 310F40 00410DC0 04004010 */  beqz       $v0, .L00410DD4
     /* 310F44 00410DC4 00000000 */   nop

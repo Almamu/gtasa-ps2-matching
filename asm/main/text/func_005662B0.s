@@ -100,7 +100,7 @@ glabel func_005662B0
     /* 466574 005663F4 00000000 */  nop
   .L005663F8:
     /* 466578 005663F8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 46657C 005663FC 285C150C */  jal        func_005570A0
+    /* 46657C 005663FC 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 466580 00566400 6000A427 */   addiu     $a0, $sp, 0x60
     /* 466584 00566404 6000A227 */  addiu      $v0, $sp, 0x60
     /* 466588 00566408 000042C4 */  lwc1       $f2, 0x0($v0)

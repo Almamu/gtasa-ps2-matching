@@ -875,7 +875,7 @@ glabel func_0030BF90
     /* 20CD98 0030CC18 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 20CD9C 0030CC1C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* 20CDA0 0030CC20 2D280000 */  daddu      $a1, $zero, $zero
-    /* 20CDA4 0030CC24 F0AA070C */  jal        func_001EABC0
+    /* 20CDA4 0030CC24 F0AA070C */  jal        SwitchPedRoadsOffInArea__9CPathFindFffffffbb
     /* 20CDA8 0030CC28 2D300000 */   daddu     $a2, $zero, $zero
     /* 20CDAC 0030CC2C E0010010 */  b          .L0030D3B0
     /* 20CDB0 0030CC30 2D100000 */   daddu     $v0, $zero, $zero
@@ -919,7 +919,7 @@ glabel func_0030BF90
     /* 20CE38 0030CCB8 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 20CE3C 0030CCBC 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* 20CE40 0030CCC0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 20CE44 0030CCC4 F0AA070C */  jal        func_001EABC0
+    /* 20CE44 0030CCC4 F0AA070C */  jal        SwitchPedRoadsOffInArea__9CPathFindFffffffbb
     /* 20CE48 0030CCC8 2D300000 */   daddu     $a2, $zero, $zero
     /* 20CE4C 0030CCCC B8010010 */  b          .L0030D3B0
     /* 20CE50 0030CCD0 2D100000 */   daddu     $v0, $zero, $zero
@@ -960,7 +960,7 @@ glabel func_0030BF90
     /* 20CEC8 0030CD48 ECFE070C */  jal        func_001FFBB0
     /* 20CECC 0030CD4C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 20CED0 0030CD50 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 20CED4 0030CD54 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 20CED4 0030CD54 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 20CED8 0030CD58 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 20CEDC 0030CD5C CCFE070C */  jal        func_001FFB30
     /* 20CEE0 0030CD60 2D804000 */   daddu     $s0, $v0, $zero
@@ -1029,7 +1029,7 @@ glabel func_0030BF90
     /* 20CFBC 0030CE3C 7000013C */   lui       $at, %hi(D_006FE0B0)
     /* 20CFC0 0030CE40 1801A527 */  addiu      $a1, $sp, 0x118
     /* 20CFC4 0030CE44 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 20CFC8 0030CE48 60330B0C */  jal        func_002CCD80
+    /* 20CFC8 0030CE48 60330B0C */  jal        RequestSpecialChar__10CStreamingFiPCci
     /* 20CFCC 0030CE4C 30000624 */   addiu     $a2, $zero, 0x30
     /* 20CFD0 0030CE50 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 20CFD4 0030CE54 6F00043C */  lui        $a0, %hi(D_006F5610)

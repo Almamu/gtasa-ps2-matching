@@ -1276,8 +1276,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
     // PC keeps the stick when attached
     if (pPlayerPed->m_pAttachToEntity)
         moveBlendRatio = 0.0f;
-    if (pPad->GetPedWalk() && moveBlendRatio > 1.0f)
-        moveBlendRatio = 1.0f;
+    // no walk key on the PS2 (its CControllerState has the pad's buttons only)
 
     if (moveBlendRatio > 0.0f)
     {

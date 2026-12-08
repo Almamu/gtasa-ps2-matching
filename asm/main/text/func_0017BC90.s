@@ -175,9 +175,9 @@ glabel func_0017BC90
     /* 7C060 0017BEE0 01000664 */  daddiu     $a2, $zero, 0x1
   .L0017BEE4:
     /* 7C064 0017BEE4 0800C014 */  bnez       $a2, .L0017BF08
-    /* 7C068 0017BEE8 7000043C */   lui       $a0, %hi(D_00700C40)
-    /* 7C06C 0017BEEC 8825090C */  jal        func_00249620
-    /* 7C070 0017BEF0 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 7C068 0017BEE8 7000043C */   lui       $a0, %hi(Pads)
+    /* 7C06C 0017BEEC 8825090C */  jal        GetHorn__4CPadFv
+    /* 7C070 0017BEF0 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 7C074 0017BEF4 03004010 */  beqz       $v0, .L0017BF04
     /* 7C078 0017BEF8 01000324 */   addiu     $v1, $zero, 0x1
     /* 7C07C 0017BEFC 02000010 */  b          .L0017BF08

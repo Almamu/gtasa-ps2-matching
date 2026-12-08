@@ -746,7 +746,7 @@ glabel func_00207ED0
   .L00208994:
     /* 108B14 00208994 2D206002 */  daddu      $a0, $s3, $zero
   .L00208998:
-    /* 108B18 00208998 4C2B090C */  jal        func_0024AD30
+    /* 108B18 00208998 4C2B090C */  jal        GetForceCameraBehindPlayer__4CPadFv
     /* 108B1C 0020899C 00000000 */   nop
     /* 108B20 002089A0 04004010 */  beqz       $v0, .L002089B4
     /* 108B24 002089A4 00000000 */   nop
@@ -1796,7 +1796,7 @@ glabel func_00207ED0
     /* 109A54 002098D4 EC00A0C7 */  lwc1       $f0, 0xEC($sp)
     /* 109A58 002098D8 E80100E6 */  swc1       $f0, 0x1E8($s0)
     /* 109A5C 002098DC F000A0C7 */  lwc1       $f0, 0xF0($sp)
-    /* 109A60 002098E0 4C2B090C */  jal        func_0024AD30
+    /* 109A60 002098E0 4C2B090C */  jal        GetForceCameraBehindPlayer__4CPadFv
     /* 109A64 002098E4 EC0100E6 */   swc1      $f0, 0x1EC($s0)
     /* 109A68 002098E8 23004010 */  beqz       $v0, .L00209978
     /* 109A6C 002098EC 00000000 */   nop

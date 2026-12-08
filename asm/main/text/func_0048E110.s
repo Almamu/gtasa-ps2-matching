@@ -121,7 +121,7 @@ glabel func_0048E110
     /* 38E41C 0048E29C 08004010 */  beqz       $v0, .L0048E2C0
     /* 38E420 0048E2A0 00000000 */   nop
     /* 38E424 0048E2A4 0C00058E */  lw         $a1, 0xC($s0)
-    /* 38E428 0048E2A8 E840120C */  jal        func_004903A0
+    /* 38E428 0048E2A8 E840120C */  jal        GetTaskScriptCommand__21CPedGroupIntelligenceCFP4CPed
     /* 38E42C 0048E2AC 30004424 */   addiu     $a0, $v0, 0x30
     /* 38E430 0048E2B0 0800038E */  lw         $v1, 0x8($s0)
     /* 38E434 0048E2B4 40004310 */  beq        $v0, $v1, .L0048E3B8

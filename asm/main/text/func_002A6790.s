@@ -41,7 +41,7 @@ glabel func_002A6790
     /* 1A6980 002A6800 44242390 */  lbu        $v1, %lo(D_007C2444)($at)
     /* 1A6984 002A6804 08008310 */  beq        $a0, $v1, .L002A6828
     /* 1A6988 002A6808 06750046 */   mov.s     $f20, $f14
-    /* 1A698C 002A680C 1C980A0C */  jal        func_002A6070
+    /* 1A698C 002A680C 1C980A0C */  jal        RenderFontBuffer__5CFontFv
     /* 1A6990 002A6810 00000000 */   nop
     /* 1A6994 002A6814 7C00013C */  lui        $at, %hi(D_007C2444)
     /* 1A6998 002A6818 44242390 */  lbu        $v1, %lo(D_007C2444)($at)
@@ -261,14 +261,14 @@ glabel func_002A6790
   .L002A6B60:
     /* 1A6CE0 002A6B60 080B858F */  lw         $a1, %gp_rel(D_0066BCF8)($gp)
     /* 1A6CE4 002A6B64 23207402 */  subu       $a0, $s3, $s4
-    /* 1A6CE8 002A6B68 7C00033C */  lui        $v1, %hi(D_007C2870)
-    /* 1A6CEC 002A6B6C 70286324 */  addiu      $v1, $v1, %lo(D_007C2870)
+    /* 1A6CE8 002A6B68 7C00033C */  lui        $v1, %hi(Sprites__4CHud)
+    /* 1A6CEC 002A6B6C 70286324 */  addiu      $v1, $v1, %lo(Sprites__4CHud)
     /* 1A6CF0 002A6B70 34008424 */  addiu      $a0, $a0, 0x34
     /* 1A6CF4 002A6B74 23186400 */  subu       $v1, $v1, $a0
     /* 1A6CF8 002A6B78 2B18A300 */  sltu       $v1, $a1, $v1
     /* 1A6CFC 002A6B7C 04006014 */  bnez       $v1, .L002A6B90
     /* 1A6D00 002A6B80 00000000 */   nop
-    /* 1A6D04 002A6B84 1C980A0C */  jal        func_002A6070
+    /* 1A6D04 002A6B84 1C980A0C */  jal        RenderFontBuffer__5CFontFv
     /* 1A6D08 002A6B88 00000000 */   nop
     /* 1A6D0C 002A6B8C 00000000 */  nop
   .L002A6B90:

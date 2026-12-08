@@ -951,7 +951,7 @@ glabel func_0030DF30
     /* 20EE70 0030ECF0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 20EE74 0030ECF4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 20EE78 0030ECF8 CCFE070C */  jal        func_001FFB30
-    /* 20EE7C 0030ECFC 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 20EE7C 0030ECFC 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 20EE80 0030ED00 22004384 */  lh         $v1, 0x22($v0)
     /* 20EE84 0030ED04 2D284000 */  daddu      $a1, $v0, $zero
     /* 20EE88 0030ED08 2001A427 */  addiu      $a0, $sp, 0x120

@@ -10,7 +10,7 @@ dlabel __vt__26CTaskSimpleThrowProjectile
     /* 55F060 0065EEE0 00000000 */ .word 0x00000000
     /* 55F064 0065EEE4 00000000 */ .word 0x00000000
     /* 55F068 0065EEE8 108C4000 */ .word __dt__26CTaskSimpleThrowProjectileFv
-    /* 55F06C 0065EEEC 00754100 */ .word func_00417500
+    /* 55F06C 0065EEEC 00754100 */ .word Clone__26CTaskSimpleThrowProjectileCFv
     /* 55F070 0065EEF0 90FA1F00 */ .word func_001FFA90
     /* 55F074 0065EEF4 A0FA1F00 */ .word func_001FFAA0
     /* 55F078 0065EEF8 40754100 */ .word func_00417540

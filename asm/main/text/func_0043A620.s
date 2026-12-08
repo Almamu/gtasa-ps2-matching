@@ -27,7 +27,7 @@ glabel ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 33A7D8 0043A658 A504A290 */  lbu        $v0, 0x4A5($a1)
     /* 33A7DC 0043A65C 24104600 */  and        $v0, $v0, $a2
     /* 33A7E0 0043A660 25104300 */  or         $v0, $v0, $v1
-    /* 33A7E4 0043A664 A877060C */  jal        func_0019DEA0
+    /* 33A7E4 0043A664 A877060C */  jal        UpdateStatLeavingVehicle__4CPedFv
     /* 33A7E8 0043A668 A504A2A0 */   sb        $v0, 0x4A5($a1)
     /* 33A7EC 0043A66C 13002292 */  lbu        $v0, 0x13($s1)
     /* 33A7F0 0043A670 06004014 */  bnez       $v0, .L0043A68C
@@ -40,7 +40,7 @@ glabel ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
   .L0043A68C:
     /* 33A80C 0043A68C 1C09110C */  jal        RemoveCarSitAnim__13CCarEnterExitFRC4CPed
     /* 33A810 0043A690 00000000 */   nop
-    /* 33A814 0043A694 B04B060C */  jal        func_00192EC0
+    /* 33A814 0043A694 B04B060C */  jal        RestartNonPartialAnims__4CPedFv
     /* 33A818 0043A698 2D200002 */   daddu     $a0, $s0, $zero
     /* 33A81C 0043A69C 13002292 */  lbu        $v0, 0x13($s1)
     /* 33A820 0043A6A0 15004014 */  bnez       $v0, .L0043A6F8

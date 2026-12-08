@@ -10,7 +10,7 @@ dlabel __vt__23CTaskSimpleDoHandSignal
     /* 5629B0 00662830 00000000 */ .word 0x00000000
     /* 5629B4 00662834 00000000 */ .word 0x00000000
     /* 5629B8 00662838 50494E00 */ .word func_004E4950
-    /* 5629BC 0066283C B0494E00 */ .word func_004E49B0
+    /* 5629BC 0066283C B0494E00 */ .word Clone__23CTaskSimpleDoHandSignalCFv
     /* 5629C0 00662840 90FA1F00 */ .word func_001FFA90
     /* 5629C4 00662844 A0FA1F00 */ .word func_001FFAA0
     /* 5629C8 00662848 70874E00 */ .word func_004E8770

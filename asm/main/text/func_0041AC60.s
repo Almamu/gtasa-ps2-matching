@@ -142,7 +142,7 @@ glabel func_0041AC60
     /* 31AFBC 0041AE3C FE170200 */  dsrl32     $v0, $v0, 31
     /* 31AFC0 0041AE40 74940F0C */  jal        __ct__13CEventDeadPedFP4CPedbi
     /* 31AFC4 0041AE44 2B300200 */   sltu      $a2, $zero, $v0
-    /* 31AFC8 0041AE48 6CB80F0C */  jal        func_003EE1B0
+    /* 31AFC8 0041AE48 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 31AFCC 0041AE4C 00000000 */   nop
     /* 31AFD0 0041AE50 2D204000 */  daddu      $a0, $v0, $zero
     /* 31AFD4 0041AE54 7000A527 */  addiu      $a1, $sp, 0x70

@@ -112,6 +112,8 @@ public:
 
 extern CMousePointerStateHelper MousePointerStateHelper;
 
+// 0x28 bytes on the PS2: its buttons only, without PC's chat, walk, mouse look and radio track skip keys
+// (CheckForInput, 247590, and CPad::Clear's copies of Clear, 2476a0, read and clear 0x00-0x26)
 class CControllerState
 {
 public:
@@ -135,11 +137,30 @@ public:
     int16 ButtonCircle;
     int16 ShockButtonL;
     int16 ShockButtonR;
-    int16 m_bChatIndicated;
-    int16 m_bPedWalk;
-    int16 m_bVehicleMouseLook;
-    int16 m_bRadioTrackSkip;
-    void Clear();
+    // inline on the PS2: CPad::Clear (2476a0) has two copies of it, and the game has no out-of-line one
+    void Clear()
+    {
+        RightStickY = 0;
+        RightStickX = 0;
+        LeftStickY = 0;
+        LeftStickX = 0;
+        RightShoulder2 = 0;
+        RightShoulder1 = 0;
+        LeftShoulder2 = 0;
+        LeftShoulder1 = 0;
+        DPadRight = 0;
+        DPadLeft = 0;
+        DPadDown = 0;
+        DPadUp = 0;
+        Select = 0;
+        Start = 0;
+        ButtonCircle = 0;
+        ButtonCross = 0;
+        ButtonTriangle = 0;
+        ButtonSquare = 0;
+        ShockButtonR = 0;
+        ShockButtonL = 0;
+    }
     bool8 CheckForInput();
 };
 
@@ -202,33 +223,32 @@ class CPad
 {
 public:
     CControllerState NewState;  // 0x00
-    CControllerState OldState;  // 0x30
-    int16 SteeringLeftRightBuffer[PAD_DRUNK_BUFFER_SIZE];  // 0x60
-    Int32 DrunkDrivingBufferUsed;  // 0x74
-    CControllerState PCTempKeyState;  // 0x78
-    CControllerState PCTempJoyState;  // 0xa8
-    CControllerState PCTempMouseState;  // 0xd8
-    UInt8 Phase;  // 0x108
-    UInt16 Mode;  // 0x10a
-    Int16 ShakeDur;  // 0x10c
-    UInt16 DisablePlayerControls;  // 0x10e
-    UInt8 ShakeFreq;  // 0x110
-    UInt8 field_111[PAD_HORN_HISTORY_SIZE];  // 0x111: whether the horn was on, a frame each
-    UInt8 field_116;  // 0x116: where in it this frame goes
-    UInt8 JustOutOfFrontEnd;  // 0x117
-    Bool8 bApplyBrakes;  // 0x118
-    Bool8 bDisablePlayerEnterCar;  // 0x119
-    Bool8 bDisablePlayerDuck;  // 0x11a
-    Bool8 bDisablePlayerFireWeapon;  // 0x11b
-    Bool8 bDisablePlayerFireWeaponWithL1;  // 0x11c
-    Bool8 bDisablePlayerCycleWeapon;  // 0x11d
-    Bool8 bDisablePlayerJump;  // 0x11e
-    Bool8 bDisablePlayerDisplayVitalStats;  // 0x11f
-    UInt32 LastTimeTouched;  // 0x120
-    int32 AverageWeapon;  // 0x124
-    int32 AverageEntries;  // 0x128
-    UInt32 NoShakeBeforeThis;  // 0x12c
-    UInt8 NoShakeFreq;  // 0x130
+    CControllerState OldState;  // 0x28
+    // the PS2's offsets: no PC keyboard, joystick and mouse states, and 0x28-byte CControllerStates (CPad::Clear,
+    // 2476a0; GetSteeringLeftRight, 248f90; StartShake, 247830)
+    int16 SteeringLeftRightBuffer[PAD_DRUNK_BUFFER_SIZE];  // 0x50
+    Int32 DrunkDrivingBufferUsed;  // 0x64
+    UInt8 Phase;  // 0x68
+    UInt16 Mode;  // 0x6a
+    Int16 ShakeDur;  // 0x6c
+    UInt16 DisablePlayerControls;  // 0x6e
+    UInt8 ShakeFreq;  // 0x70
+    UInt8 field_111[PAD_HORN_HISTORY_SIZE];  // 0x71: whether the horn was on, a frame each
+    UInt8 field_116;  // 0x76: where in it this frame goes
+    UInt8 JustOutOfFrontEnd;  // 0x77
+    Bool8 bApplyBrakes;  // 0x78
+    Bool8 bDisablePlayerEnterCar;  // 0x79
+    Bool8 bDisablePlayerDuck;  // 0x7a
+    Bool8 bDisablePlayerFireWeapon;  // 0x7b
+    Bool8 bDisablePlayerFireWeaponWithL1;  // 0x7c
+    Bool8 bDisablePlayerCycleWeapon;  // 0x7d
+    Bool8 bDisablePlayerJump;  // 0x7e
+    Bool8 bDisablePlayerDisplayVitalStats;  // 0x7f
+    UInt32 LastTimeTouched;  // 0x80
+    int32 AverageWeapon;  // 0x84
+    int32 AverageEntries;  // 0x88
+    UInt32 NoShakeBeforeThis;  // 0x8c
+    UInt8 NoShakeFreq;  // 0x90
     static CKeyboardState NewKeyState;
     static CKeyboardState OldKeyState;
     static CKeyboardState TempKeyState;
@@ -353,12 +373,9 @@ public:
     bool ButtonCircleJustDown() { return NewState.ButtonCircle && !OldState.ButtonCircle; }
     bool ShockButtonLJustDown() { return NewState.ShockButtonL && !OldState.ShockButtonL; }
     bool ShockButtonLJustUp();
-    bool GetPedWalk() { return NewState.m_bPedWalk ? true : false; }
     bool PedWalkJustDown();
     bool GetRadioTrackSkip();
     bool RadioTrackSkipJustDown();
-    // inline on PC (its copy is 509860, Camera.cpp's); libGTASA declares it here (Pad.h:565) with no body anywhere
-    bool GetVehicleMouseLook() { return NewState.m_bVehicleMouseLook ? true : false; }
     bool VehicleMouseLookJustDown();
     UInt32 GetButtonJustDown();
     UInt32 GetButtonJustUp();
@@ -439,9 +456,6 @@ public:
     bool NextStationJustUp();
     // libGTASA DWARF: Pad.cpp:3191 (was ChangeStationDownJustUp, the label's name)
     bool LastStationJustUp();
-    // PC only (4e7f20), not in Android: the name is the asm label's. Inline: the original has its copy among
-    // AERadioTrackManager.cpp's, its one caller's (#3751)
-    bool UserTrackSkipButtonJustPressed() { return NewState.m_bRadioTrackSkip && !OldState.m_bRadioTrackSkip; }
     bool CycleWeaponLeftJustDown();
     bool CycleWeaponRightJustDown();
     Bool8 GetTarget();

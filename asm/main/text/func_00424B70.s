@@ -16,7 +16,7 @@ glabel func_00424B70
     /* 324CFC 00424B7C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 324D00 00424B80 03004010 */  beqz       $v0, .L00424B90
     /* 324D04 00424B84 2D204000 */   daddu     $a0, $v0, $zero
-    /* 324D08 00424B88 1082100C */  jal        func_00420840
+    /* 324D08 00424B88 1082100C */  jal        __ct__18CTaskComplexOnFireFv
     /* 324D0C 00424B8C 00000000 */   nop
   .L00424B90:
     /* 324D10 00424B90 0000BFDF */  ld         $ra, 0x0($sp)

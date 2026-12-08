@@ -107,7 +107,7 @@ glabel func_004C6440
     /* 3C671C 004C659C 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 3C6720 004C65A0 280020E6 */  swc1       $f0, 0x28($s1)
   .L004C65A4:
-    /* 3C6724 004C65A4 6CB80F0C */  jal        func_003EE1B0
+    /* 3C6724 004C65A4 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 3C6728 004C65A8 00000000 */   nop
     /* 3C672C 004C65AC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C6730 004C65B0 4000A527 */  addiu      $a1, $sp, 0x40

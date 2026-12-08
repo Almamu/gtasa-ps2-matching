@@ -230,7 +230,7 @@ glabel func_003FE9D0
     /* 2FEE84 003FED04 00000000 */  nop
   .L003FED08:
     /* 2FEE88 003FED08 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FEE8C 003FED0C F07C100C */  jal        func_0041F3C0
+    /* 2FEE8C 003FED0C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 2FEE90 003FED10 2D204002 */   daddu     $a0, $s2, $zero
     /* 2FEE94 003FED14 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FEE98 003FED18 24000424 */   addiu     $a0, $zero, 0x24
@@ -277,7 +277,7 @@ glabel func_003FE9D0
     /* 2FEF3C 003FEDBC 200020AE */  sw         $zero, 0x20($s1)
   .L003FEDC0:
     /* 2FEF40 003FEDC0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FEF44 003FEDC4 F07C100C */  jal        func_0041F3C0
+    /* 2FEF44 003FEDC4 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 2FEF48 003FEDC8 2D204002 */   daddu     $a0, $s2, $zero
     /* 2FEF4C 003FEDCC 00000000 */  nop
   .L003FEDD0:

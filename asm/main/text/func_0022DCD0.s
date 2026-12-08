@@ -73,10 +73,10 @@ glabel CreateEffects__7CEntityFv
     /* 12DF38 0022DDB8 34000392 */  lbu        $v1, 0x34($s0)
     /* 12DF3C 0022DDBC 05000224 */  addiu      $v0, $zero, 0x5
     /* 12DF40 0022DDC0 D9016214 */  bne        $v1, $v0, .L0022E528
-    /* 12DF44 0022DDC4 6F00043C */   lui       $a0, %hi(D_006F5090)
+    /* 12DF44 0022DDC4 6F00043C */   lui       $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 12DF48 0022DDC8 38000526 */  addiu      $a1, $s0, 0x38
     /* 12DF4C 0022DDCC EC41130C */  jal        func_004D07B0
-    /* 12DF50 0022DDD0 90508424 */   addiu     $a0, $a0, %lo(D_006F5090)
+    /* 12DF50 0022DDD0 90508424 */   addiu     $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 12DF54 0022DDD4 D4010010 */  b          .L0022E528
     /* 12DF58 0022DDD8 00000000 */   nop
     /* 12DF5C 0022DDDC 00000000 */  nop
@@ -87,9 +87,9 @@ glabel CreateEffects__7CEntityFv
     /* 12DF6C 0022DDEC 0400428C */  lw         $v0, 0x4($v0)
     /* 12DF70 0022DDF0 10004824 */  addiu      $t0, $v0, 0x10
   .L0022DDF4:
-    /* 12DF74 0022DDF4 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 12DF74 0022DDF4 8400043C */  lui        $a0, %hi(g_fx)
     /* 12DF78 0022DDF8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 12DF7C 0022DDFC 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 12DF7C 0022DDFC 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 12DF80 0022DE00 10000626 */  addiu      $a2, $s0, 0x10
     /* 12DF84 0022DE04 0024120C */  jal        CreateEntityFx__4Fx_cFP7CEntityPcP5RwV3dP11RwMatrixTag
     /* 12DF88 0022DE08 2D380002 */   daddu     $a3, $s0, $zero
@@ -219,7 +219,7 @@ glabel CreateEffects__7CEntityFv
   .L0022DFF0:
     /* 12E170 0022DFF0 2D300002 */  daddu      $a2, $s0, $zero
     /* 12E174 0022DFF4 5002A427 */  addiu      $a0, $sp, 0x250
-    /* 12E178 0022DFF8 9C7E090C */  jal        func_0025FA70
+    /* 12E178 0022DFF8 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 12E17C 0022DFFC 04004526 */   addiu     $a1, $s2, 0x4
   .L0022E000:
     /* 12E180 0022E000 1400428E */  lw         $v0, 0x14($s2)
@@ -251,7 +251,7 @@ glabel CreateEffects__7CEntityFv
   .L0022E068:
     /* 12E1E8 0022E068 0001A427 */  addiu      $a0, $sp, 0x100
     /* 12E1EC 0022E06C 04004526 */  addiu      $a1, $s2, 0x4
-    /* 12E1F0 0022E070 9C7E090C */  jal        func_0025FA70
+    /* 12E1F0 0022E070 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 12E1F4 0022E074 4002A627 */   addiu     $a2, $sp, 0x240
   .L0022E078:
     /* 12E1F8 0022E078 0001A227 */  addiu      $v0, $sp, 0x100
@@ -424,7 +424,7 @@ glabel CreateEffects__7CEntityFv
   .L0022E2F0:
     /* 12E470 0022E2F0 3002A427 */  addiu      $a0, $sp, 0x230
     /* 12E474 0022E2F4 04004526 */  addiu      $a1, $s2, 0x4
-    /* 12E478 0022E2F8 9C7E090C */  jal        func_0025FA70
+    /* 12E478 0022E2F8 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 12E47C 0022E2FC 2D300002 */   daddu     $a2, $s0, $zero
   .L0022E300:
     /* 12E480 0022E300 D401A227 */  addiu      $v0, $sp, 0x1D4
@@ -466,7 +466,7 @@ glabel CreateEffects__7CEntityFv
   .L0022E390:
     /* 12E510 0022E390 2002A427 */  addiu      $a0, $sp, 0x220
     /* 12E514 0022E394 04004526 */  addiu      $a1, $s2, 0x4
-    /* 12E518 0022E398 9C7E090C */  jal        func_0025FA70
+    /* 12E518 0022E398 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 12E51C 0022E39C D001A627 */   addiu     $a2, $sp, 0x1D0
   .L0022E3A0:
     /* 12E520 0022E3A0 C401A227 */  addiu      $v0, $sp, 0x1C4
@@ -508,7 +508,7 @@ glabel CreateEffects__7CEntityFv
   .L0022E430:
     /* 12E5B0 0022E430 1002A427 */  addiu      $a0, $sp, 0x210
     /* 12E5B4 0022E434 04004526 */  addiu      $a1, $s2, 0x4
-    /* 12E5B8 0022E438 9C7E090C */  jal        func_0025FA70
+    /* 12E5B8 0022E438 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 12E5BC 0022E43C C001A627 */   addiu     $a2, $sp, 0x1C0
   .L0022E440:
     /* 12E5C0 0022E440 B401A227 */  addiu      $v0, $sp, 0x1B4
@@ -550,7 +550,7 @@ glabel CreateEffects__7CEntityFv
   .L0022E4D0:
     /* 12E650 0022E4D0 0002A427 */  addiu      $a0, $sp, 0x200
     /* 12E654 0022E4D4 04004526 */  addiu      $a1, $s2, 0x4
-    /* 12E658 0022E4D8 9C7E090C */  jal        func_0025FA70
+    /* 12E658 0022E4D8 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 12E65C 0022E4DC B001A627 */   addiu     $a2, $sp, 0x1B0
   .L0022E4E0:
     /* 12E660 0022E4E0 34000292 */  lbu        $v0, 0x34($s0)

@@ -451,15 +451,15 @@ glabel func_00118AA0
     /* 19270 001190F0 2D200002 */  daddu      $a0, $s0, $zero
     /* 19274 001190F4 21884600 */  addu       $s1, $v0, $a2
     /* 19278 001190F8 00002696 */  lhu        $a2, 0x0($s1)
-    /* 1927C 001190FC 50AF040C */  jal        func_0012BD40
+    /* 1927C 001190FC 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 19280 00119100 A002A527 */   addiu     $a1, $sp, 0x2A0
     /* 19284 00119104 02002696 */  lhu        $a2, 0x2($s1)
     /* 19288 00119108 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1928C 0011910C 50AF040C */  jal        func_0012BD40
+    /* 1928C 0011910C 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 19290 00119110 9002A527 */   addiu     $a1, $sp, 0x290
     /* 19294 00119114 04002696 */  lhu        $a2, 0x4($s1)
     /* 19298 00119118 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1929C 0011911C 50AF040C */  jal        func_0012BD40
+    /* 1929C 0011911C 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 192A0 00119120 8002A527 */   addiu     $a1, $sp, 0x280
     /* 192A4 00119124 A002A0C7 */  lwc1       $f0, 0x2A0($sp)
     /* 192A8 00119128 36001746 */  c.le.s     $f0, $f23

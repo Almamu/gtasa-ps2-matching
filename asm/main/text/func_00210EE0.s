@@ -23,7 +23,7 @@ glabel func_00210EE0
     /* 111088 00210F08 2400B5E7 */  swc1       $f21, 0x24($sp)
     /* 11108C 00210F0C D823090C */  jal        GetPad__4CPadFi
     /* 111090 00210F10 2000B4E7 */   swc1      $f20, 0x20($sp)
-    /* 111094 00210F14 9828090C */  jal        func_0024A260
+    /* 111094 00210F14 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 111098 00210F18 2D204000 */   daddu     $a0, $v0, $zero
     /* 11109C 00210F1C 08004010 */  beqz       $v0, .L00210F40
     /* 1110A0 00210F20 01000424 */   addiu     $a0, $zero, 0x1
@@ -38,7 +38,7 @@ glabel func_00210EE0
   .L00210F40:
     /* 1110C0 00210F40 D823090C */  jal        GetPad__4CPadFi
     /* 1110C4 00210F44 00000000 */   nop
-    /* 1110C8 00210F48 9828090C */  jal        func_0024A260
+    /* 1110C8 00210F48 9828090C */  jal        CycleCameraModeUpJustDown__4CPadFv
     /* 1110CC 00210F4C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1110D0 00210F50 09004010 */  beqz       $v0, .L00210F78
     /* 1110D4 00210F54 00000000 */   nop

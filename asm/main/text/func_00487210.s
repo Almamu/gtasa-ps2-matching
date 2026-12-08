@@ -247,7 +247,7 @@ glabel func_00487210
     /* 38771C 0048759C 00788244 */  mtc1       $v0, $f15
     /* 387720 004875A0 00608044 */  mtc1       $zero, $f12
     /* 387724 004875A4 86A30046 */  mov.s      $f14, $f20
-    /* 387728 004875A8 7C560F0C */  jal        func_003D59F0
+    /* 387728 004875A8 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 38772C 004875AC 6400A0E7 */   swc1      $f0, 0x64($sp)
     /* 387730 004875B0 01001026 */  addiu      $s0, $s0, 0x1
     /* 387734 004875B4 00000000 */  nop

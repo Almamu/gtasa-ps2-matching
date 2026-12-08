@@ -317,7 +317,7 @@ glabel func_004A2030
     /* 3A2660 004A24E0 00708344 */  mtc1       $v1, $f14
     /* 3A2664 004A24E4 8407248C */  lw         $a0, %lo(D_00840784)($at)
     /* 3A2668 004A24E8 00788244 */  mtc1       $v0, $f15
-    /* 3A266C 004A24EC 7C560F0C */  jal        func_003D59F0
+    /* 3A266C 004A24EC 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 3A2670 004A24F0 2D400000 */   daddu     $t0, $zero, $zero
     /* 3A2674 004A24F4 0100B526 */  addiu      $s5, $s5, 0x1
     /* 3A2678 004A24F8 0400A32A */  slti       $v1, $s5, 0x4
@@ -331,9 +331,9 @@ glabel func_004A2030
     /* 3A2698 004A2518 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 3A269C 004A251C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 3A26A0 004A2520 00088244 */  mtc1       $v0, $f1
-    /* 3A26A4 004A2524 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 3A26A4 004A2524 8400043C */  lui        $a0, %hi(g_fx)
     /* 3A26A8 004A2528 300062C6 */  lwc1       $f2, 0x30($s3)
-    /* 3A26AC 004A252C 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 3A26AC 004A252C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 3A26B0 004A2530 02080046 */  mul.s      $f0, $f1, $f0
     /* 3A26B4 004A2534 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 3A26B8 004A2538 D000A527 */  addiu      $a1, $sp, 0xD0

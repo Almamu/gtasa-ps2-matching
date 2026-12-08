@@ -69,7 +69,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE3EC 003FE26C 18004292 */  lbu        $v0, 0x18($s2)
     /* 2FE3F0 003FE270 1D004010 */  beqz       $v0, .L003FE2E8
     /* 2FE3F4 003FE274 88010424 */   addiu     $a0, $zero, 0x188
-    /* 2FE3F8 003FE278 D0C3060C */  jal        func_001B0F40
+    /* 2FE3F8 003FE278 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2FE3FC 003FE27C 00000000 */   nop
     /* 2FE400 003FE280 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE404 003FE284 06008010 */  beqz       $a0, .L003FE2A0
@@ -87,7 +87,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE430 003FE2B0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE434 003FE2B4 00000000 */   nop
     /* 2FE438 003FE2B8 1000458E */  lw         $a1, 0x10($s2)
-    /* 2FE43C 003FE2BC DC1E040C */  jal        func_00107B70
+    /* 2FE43C 003FE2BC DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2FE440 003FE2C0 4F000424 */   addiu     $a0, $zero, 0x4F
     /* 2FE444 003FE2C4 1C00438E */  lw         $v1, 0x1C($s2)
     /* 2FE448 003FE2C8 0C00458C */  lw         $a1, 0xC($v0)
@@ -99,7 +99,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE460 003FE2E0 A5000010 */  b          .L003FE578
     /* 2FE464 003FE2E4 600383A7 */   sh        $v1, %gp_rel(nNoTempObjects__7CObject)($gp)
   .L003FE2E8:
-    /* 2FE468 003FE2E8 D0C3060C */  jal        func_001B0F40
+    /* 2FE468 003FE2E8 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2FE46C 003FE2EC 88010424 */   addiu     $a0, $zero, 0x188
     /* 2FE470 003FE2F0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE474 003FE2F4 06008010 */  beqz       $a0, .L003FE310
@@ -117,7 +117,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE4A0 003FE320 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE4A4 003FE324 00000000 */   nop
     /* 2FE4A8 003FE328 1000458E */  lw         $a1, 0x10($s2)
-    /* 2FE4AC 003FE32C DC1E040C */  jal        func_00107B70
+    /* 2FE4AC 003FE32C DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2FE4B0 003FE330 4F000424 */   addiu     $a0, $zero, 0x4F
     /* 2FE4B4 003FE334 1C00438E */  lw         $v1, 0x1C($s2)
     /* 2FE4B8 003FE338 0C00458C */  lw         $a1, 0xC($v0)
@@ -147,7 +147,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE514 003FE394 18004292 */  lbu        $v0, 0x18($s2)
     /* 2FE518 003FE398 1D004010 */  beqz       $v0, .L003FE410
     /* 2FE51C 003FE39C 88010424 */   addiu     $a0, $zero, 0x188
-    /* 2FE520 003FE3A0 D0C3060C */  jal        func_001B0F40
+    /* 2FE520 003FE3A0 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2FE524 003FE3A4 00000000 */   nop
     /* 2FE528 003FE3A8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE52C 003FE3AC 06008010 */  beqz       $a0, .L003FE3C8
@@ -165,7 +165,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE558 003FE3D8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE55C 003FE3DC 00000000 */   nop
     /* 2FE560 003FE3E0 1000458E */  lw         $a1, 0x10($s2)
-    /* 2FE564 003FE3E4 DC1E040C */  jal        func_00107B70
+    /* 2FE564 003FE3E4 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2FE568 003FE3E8 4F000424 */   addiu     $a0, $zero, 0x4F
     /* 2FE56C 003FE3EC 1C00438E */  lw         $v1, 0x1C($s2)
     /* 2FE570 003FE3F0 0C00458C */  lw         $a1, 0xC($v0)
@@ -177,7 +177,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE588 003FE408 1D000010 */  b          .L003FE480
     /* 2FE58C 003FE40C 600383A7 */   sh        $v1, %gp_rel(nNoTempObjects__7CObject)($gp)
   .L003FE410:
-    /* 2FE590 003FE410 D0C3060C */  jal        func_001B0F40
+    /* 2FE590 003FE410 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2FE594 003FE414 88010424 */   addiu     $a0, $zero, 0x188
     /* 2FE598 003FE418 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE59C 003FE41C 06008010 */  beqz       $a0, .L003FE438
@@ -195,7 +195,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE5C8 003FE448 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE5CC 003FE44C 00000000 */   nop
     /* 2FE5D0 003FE450 1000458E */  lw         $a1, 0x10($s2)
-    /* 2FE5D4 003FE454 DC1E040C */  jal        func_00107B70
+    /* 2FE5D4 003FE454 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2FE5D8 003FE458 4F000424 */   addiu     $a0, $zero, 0x4F
     /* 2FE5DC 003FE45C 1C00438E */  lw         $v1, 0x1C($s2)
     /* 2FE5E0 003FE460 0C00458C */  lw         $a1, 0xC($v0)
@@ -214,7 +214,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE610 003FE490 18004292 */  lbu        $v0, 0x18($s2)
     /* 2FE614 003FE494 1C004010 */  beqz       $v0, .L003FE508
     /* 2FE618 003FE498 88010424 */   addiu     $a0, $zero, 0x188
-    /* 2FE61C 003FE49C D0C3060C */  jal        func_001B0F40
+    /* 2FE61C 003FE49C D0C3060C */  jal        __nw__7CObjectFUi
     /* 2FE620 003FE4A0 00000000 */   nop
     /* 2FE624 003FE4A4 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE628 003FE4A8 05008010 */  beqz       $a0, .L003FE4C0
@@ -231,7 +231,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE650 003FE4D0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE654 003FE4D4 00000000 */   nop
     /* 2FE658 003FE4D8 1000458E */  lw         $a1, 0x10($s2)
-    /* 2FE65C 003FE4DC DC1E040C */  jal        func_00107B70
+    /* 2FE65C 003FE4DC DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2FE660 003FE4E0 50000424 */   addiu     $a0, $zero, 0x50
     /* 2FE664 003FE4E4 2000438E */  lw         $v1, 0x20($s2)
     /* 2FE668 003FE4E8 0C00458C */  lw         $a1, 0xC($v0)
@@ -243,7 +243,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE680 003FE500 1D000010 */  b          .L003FE578
     /* 2FE684 003FE504 600383A7 */   sh        $v1, %gp_rel(nNoTempObjects__7CObject)($gp)
   .L003FE508:
-    /* 2FE688 003FE508 D0C3060C */  jal        func_001B0F40
+    /* 2FE688 003FE508 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2FE68C 003FE50C 88010424 */   addiu     $a0, $zero, 0x188
     /* 2FE690 003FE510 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE694 003FE514 06008010 */  beqz       $a0, .L003FE530
@@ -261,7 +261,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE6C0 003FE540 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE6C4 003FE544 00000000 */   nop
     /* 2FE6C8 003FE548 1000458E */  lw         $a1, 0x10($s2)
-    /* 2FE6CC 003FE54C DC1E040C */  jal        func_00107B70
+    /* 2FE6CC 003FE54C DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2FE6D0 003FE550 50000424 */   addiu     $a0, $zero, 0x50
     /* 2FE6D4 003FE554 2000438E */  lw         $v1, 0x20($s2)
     /* 2FE6D8 003FE558 0C00458C */  lw         $a1, 0xC($v0)

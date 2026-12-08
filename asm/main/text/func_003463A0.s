@@ -13,9 +13,9 @@ glabel RwTexDictionaryCreate
     /* 246520 003463A0 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 246524 003463A4 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
     /* 246528 003463A8 1000B17F */  sq         $s1, 0x10($sp)
-    /* 24652C 003463AC 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 24652C 003463AC 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 246530 003463B0 2000B07F */  sq         $s0, 0x20($sp)
-    /* 246534 003463B4 B0505124 */  addiu      $s1, $v0, %lo(D_008250B0)
+    /* 246534 003463B4 B0505124 */  addiu      $s1, $v0, %lo(ourGlobals)
     /* 246538 003463B8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 24653C 003463BC 21187100 */  addu       $v1, $v1, $s1
     /* 246540 003463C0 0300053C */  lui        $a1, (0x30016 >> 16)

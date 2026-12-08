@@ -57,7 +57,9 @@ struct CColModelSection
     int16 endIndex;
 };
 
-// 0x30 bytes (CColModel::AllocateData's new): Android's members, without m_modelSec
+// 0x20 bytes on the PS2 (CColModel::AllocateData's new, 12bff0): Android's members, without m_modelSec and without PC's
+// shadow triangles (the stencil shadows', PC only: the constructor at 12bff0 clears up to 0x1c, and
+// RemoveCollisionVolumes, 12b460, frees five arrays)
 class CCollisionData
 {
 public:
@@ -76,7 +78,6 @@ public:
         {
             uint8 m_useDisksNotLines : 1;
             uint8 m_useColModelSections : 1;
-            uint8 m_hasShadowTris : 1;
         };
     };
     CColSphere *m_pSphereArray;  // 0x8
@@ -89,10 +90,6 @@ public:
     CollisionVector *m_pTriCompressedVectorArray;  // 0x14
     CColTriangle *m_pTriangleArray;  // 0x18
     CColTrianglePlane *m_pTrianglePlaneArray;  // 0x1c
-    int32 m_nNoOfShadTriangles;  // 0x20
-    int32 m_nNoOfShadTriangleVerts;  // 0x24
-    CollisionVector *m_pTriCompressedShadVectorArray;  // 0x28
-    CColTriangle *m_pShadTriangleArray;  // 0x2c
     CCollisionData();
     int32 GetNoOfLines() { return m_useDisksNotLines ? 0 : m_nNoOfLines; }
     CColLine &GetLine(int32 index) { return m_pLineArray[index]; }
@@ -106,7 +103,6 @@ public:
     int32 GetNoOfSpheres() { return m_nNoOfSpheres; }
     CColSphere &GetSphere(int32 index) { return m_pSphereArray[index]; }
     void GetTrianglePoint(CVector &pt, int32 index) const;
-    void GetShadTrianglePoint(CVector &pt, int32 index) const;
     void CalculateTrianglePlanes();
     void RemoveTrianglePlanes();
     void SetLinkPtr(CLink<CCollisionData *> *pLink);
@@ -126,9 +122,7 @@ public:
     uint8 m_level;  // 0x28
     uint8 m_hasCollisionVolumes : 1;  // 0x29
     uint8 m_useSingleAlloc : 1;
-    // Android's third bit, by its place. Here the constructor sets it and the destructor frees the data only when
-    // it's set, and nothing frees uncompressed data, so what it means here is unconfirmed
-    uint8 m_deleteUncompressed : 1;
+    // no third bit on the PS2: the constructor (12be60) sets two, and the destructor (12bec0) reads only these
     CCollisionData *m_pColData;  // 0x2c
     void SetLevel(uint8 level) { m_level = level; }
     uint8 GetLevel() { return m_level; }

@@ -237,7 +237,7 @@ glabel func_004E4550
     /* 3E4A18 004E4898 00608344 */  mtc1       $v1, $f12
     /* 3E4A1C 004E489C 34000524 */  addiu      $a1, $zero, 0x34
     /* 3E4A20 004E48A0 2D304000 */  daddu      $a2, $v0, $zero
-    /* 3E4A24 004E48A4 4CF40F0C */  jal        func_003FD130
+    /* 3E4A24 004E48A4 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3E4A28 004E48A8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3E4A2C 004E48AC 2D804000 */  daddu      $s0, $v0, $zero
   .L004E48B0:

@@ -129,7 +129,7 @@ glabel Update__9CSetPieceFv
     /* 2AF708 003AF588 02080046 */  mul.s      $f0, $f1, $f0
     /* 2AF70C 003AF58C EC01A0E7 */  swc1       $f0, 0x1EC($sp)
     /* 2AF710 003AF590 E801A5DF */  ld         $a1, 0x1E8($sp)
-    /* 2AF714 003AF594 70C20E0C */  jal        func_003B09C0
+    /* 2AF714 003AF594 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2AF718 003AF598 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AF71C 003AF59C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2AF720 003AF5A0 D7044012 */  beqz       $s2, .L003B0900
@@ -162,7 +162,7 @@ glabel Update__9CSetPieceFv
     /* 2AF78C 003AF60C 02080046 */  mul.s      $f0, $f1, $f0
     /* 2AF790 003AF610 DC01A0E7 */  swc1       $f0, 0x1DC($sp)
     /* 2AF794 003AF614 D801A5DF */  ld         $a1, 0x1D8($sp)
-    /* 2AF798 003AF618 70C20E0C */  jal        func_003B09C0
+    /* 2AF798 003AF618 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2AF79C 003AF61C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AF7A0 003AF620 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AF7A4 003AF624 6C002012 */  beqz       $s1, .L003AF7D8
@@ -219,7 +219,7 @@ glabel Update__9CSetPieceFv
     /* 2AF864 003AF6E4 FC0340AE */  sw         $zero, 0x3FC($s2)
     /* 2AF868 003AF6E8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AF86C 003AF6EC A8614224 */  addiu      $v0, $v0, 0x61A8
-    /* 2AF870 003AF6F0 E4F3060C */  jal        func_001BCF90
+    /* 2AF870 003AF6F0 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2AF874 003AF6F4 D80442AE */   sw        $v0, 0x4D8($s2)
     /* 2AF878 003AF6F8 36002692 */  lbu        $a2, 0x36($s1)
     /* 2AF87C 003AF6FC 07FF0424 */  addiu      $a0, $zero, -0xF9
@@ -274,7 +274,7 @@ glabel Update__9CSetPieceFv
     /* 2AF934 003AF7B4 FC0320AE */  sw         $zero, 0x3FC($s1)
     /* 2AF938 003AF7B8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AF93C 003AF7BC A8614224 */  addiu      $v0, $v0, 0x61A8
-    /* 2AF940 003AF7C0 E4F3060C */  jal        func_001BCF90
+    /* 2AF940 003AF7C0 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2AF944 003AF7C4 D80422AE */   sw        $v0, 0x4D8($s1)
     /* 2AF948 003AF7C8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AF94C 003AF7CC 4C040010 */  b          .L003B0900
@@ -377,7 +377,7 @@ glabel Update__9CSetPieceFv
     /* 2AFAC0 003AF940 02080046 */  mul.s      $f0, $f1, $f0
     /* 2AFAC4 003AF944 AC01A0E7 */  swc1       $f0, 0x1AC($sp)
     /* 2AFAC8 003AF948 A801A5DF */  ld         $a1, 0x1A8($sp)
-    /* 2AFACC 003AF94C 70C20E0C */  jal        func_003B09C0
+    /* 2AFACC 003AF94C 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2AFAD0 003AF950 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AFAD4 003AF954 2D204000 */  daddu      $a0, $v0, $zero
     /* 2AFAD8 003AF958 E9038010 */  beqz       $a0, .L003B0900
@@ -415,7 +415,7 @@ glabel Update__9CSetPieceFv
     /* 2AFB58 003AF9D8 440080E4 */  swc1       $f0, 0x44($a0)
     /* 2AFB5C 003AF9DC 82180246 */  mul.s      $f2, $f3, $f2
     /* 2AFB60 003AF9E0 480081E4 */  swc1       $f1, 0x48($a0)
-    /* 2AFB64 003AF9E4 E4F3060C */  jal        func_001BCF90
+    /* 2AFB64 003AF9E4 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2AFB68 003AF9E8 4C0082E4 */   swc1      $f2, 0x4C($a0)
     /* 2AFB6C 003AF9EC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AFB70 003AF9F0 C3030010 */  b          .L003B0900
@@ -504,7 +504,7 @@ glabel Update__9CSetPieceFv
     /* 2AFCB0 003AFB30 02080046 */  mul.s      $f0, $f1, $f0
     /* 2AFCB4 003AFB34 7C01A0E7 */  swc1       $f0, 0x17C($sp)
     /* 2AFCB8 003AFB38 7801A5DF */  ld         $a1, 0x178($sp)
-    /* 2AFCBC 003AFB3C 70C20E0C */  jal        func_003B09C0
+    /* 2AFCBC 003AFB3C 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2AFCC0 003AFB40 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AFCC4 003AFB44 2D204000 */  daddu      $a0, $v0, $zero
     /* 2AFCC8 003AFB48 6D038010 */  beqz       $a0, .L003B0900
@@ -542,7 +542,7 @@ glabel Update__9CSetPieceFv
     /* 2AFD48 003AFBC8 440080E4 */  swc1       $f0, 0x44($a0)
     /* 2AFD4C 003AFBCC 82180246 */  mul.s      $f2, $f3, $f2
     /* 2AFD50 003AFBD0 480081E4 */  swc1       $f1, 0x48($a0)
-    /* 2AFD54 003AFBD4 E4F3060C */  jal        func_001BCF90
+    /* 2AFD54 003AFBD4 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2AFD58 003AFBD8 4C0082E4 */   swc1      $f2, 0x4C($a0)
     /* 2AFD5C 003AFBDC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AFD60 003AFBE0 47030010 */  b          .L003B0900
@@ -580,7 +580,7 @@ glabel Update__9CSetPieceFv
     /* 2AFDD4 003AFC54 02080046 */  mul.s      $f0, $f1, $f0
     /* 2AFDD8 003AFC58 6C01A0E7 */  swc1       $f0, 0x16C($sp)
     /* 2AFDDC 003AFC5C 6801A5DF */  ld         $a1, 0x168($sp)
-    /* 2AFDE0 003AFC60 08C30E0C */  jal        func_003B0C20
+    /* 2AFDE0 003AFC60 08C30E0C */  jal        TryToGenerateCopPed__9CSetPieceF9CVector2D
     /* 2AFDE4 003AFC64 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AFDE8 003AFC68 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AFDEC 003AFC6C 24032012 */  beqz       $s1, .L003B0900
@@ -614,8 +614,8 @@ glabel Update__9CSetPieceFv
     /* 2AFE5C 003AFCDC 803E033C */   lui       $v1, (0x3E800000 >> 16)
     /* 2AFE60 003AFCE0 16000986 */  lh         $t1, 0x16($s0)
     /* 2AFE64 003AFCE4 00088344 */  mtc1       $v1, $f1
-    /* 2AFE68 003AFCE8 6500013C */  lui        $at, %hi(D_00651308)
-    /* 2AFE6C 003AFCEC 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 2AFE68 003AFCE8 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
+    /* 2AFE6C 003AFCEC 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 2AFE70 003AFCF0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2AFE74 003AFCF4 14000386 */  lh         $v1, 0x14($s0)
     /* 2AFE78 003AFCF8 06000524 */  addiu      $a1, $zero, 0x6
@@ -625,13 +625,13 @@ glabel Update__9CSetPieceFv
     /* 2AFE88 003AFD08 00108944 */  mtc1       $t1, $f2
     /* 2AFE8C 003AFD0C 00000000 */  nop
     /* 2AFE90 003AFD10 A0108046 */  cvt.s.w    $f2, $f2
-    /* 2AFE94 003AFD14 6500013C */  lui        $at, %hi(D_00651310)
+    /* 2AFE94 003AFD14 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 2AFE98 003AFD18 00008344 */  mtc1       $v1, $f0
     /* 2AFE9C 003AFD1C 00000000 */  nop
     /* 2AFEA0 003AFD20 82080246 */  mul.s      $f2, $f1, $f2
     /* 2AFEA4 003AFD24 20008046 */  cvt.s.w    $f0, $f0
     /* 2AFEA8 003AFD28 02080046 */  mul.s      $f0, $f1, $f0
-    /* 2AFEAC 003AFD2C 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 2AFEAC 003AFD2C 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 2AFEB0 003AFD30 5C01A2E7 */  swc1       $f2, 0x15C($sp)
     /* 2AFEB4 003AFD34 5801A0E7 */  swc1       $f0, 0x158($sp)
     /* 2AFEB8 003AFD38 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
@@ -713,7 +713,7 @@ glabel Update__9CSetPieceFv
     /* 2AFFD4 003AFE54 02080046 */  mul.s      $f0, $f1, $f0
     /* 2AFFD8 003AFE58 5401A0E7 */  swc1       $f0, 0x154($sp)
     /* 2AFFDC 003AFE5C 5001A5DF */  ld         $a1, 0x150($sp)
-    /* 2AFFE0 003AFE60 08C30E0C */  jal        func_003B0C20
+    /* 2AFFE0 003AFE60 08C30E0C */  jal        TryToGenerateCopPed__9CSetPieceF9CVector2D
     /* 2AFFE4 003AFE64 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AFFE8 003AFE68 2D884000 */  daddu      $s1, $v0, $zero
     /* 2AFFEC 003AFE6C A4022012 */  beqz       $s1, .L003B0900
@@ -747,8 +747,8 @@ glabel Update__9CSetPieceFv
     /* 2B005C 003AFEDC 803E033C */   lui       $v1, (0x3E800000 >> 16)
     /* 2B0060 003AFEE0 16000986 */  lh         $t1, 0x16($s0)
     /* 2B0064 003AFEE4 00088344 */  mtc1       $v1, $f1
-    /* 2B0068 003AFEE8 6500013C */  lui        $at, %hi(D_00651308)
-    /* 2B006C 003AFEEC 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 2B0068 003AFEE8 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
+    /* 2B006C 003AFEEC 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 2B0070 003AFEF0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2B0074 003AFEF4 14000386 */  lh         $v1, 0x14($s0)
     /* 2B0078 003AFEF8 06000524 */  addiu      $a1, $zero, 0x6
@@ -758,13 +758,13 @@ glabel Update__9CSetPieceFv
     /* 2B0088 003AFF08 00108944 */  mtc1       $t1, $f2
     /* 2B008C 003AFF0C 00000000 */  nop
     /* 2B0090 003AFF10 A0108046 */  cvt.s.w    $f2, $f2
-    /* 2B0094 003AFF14 6500013C */  lui        $at, %hi(D_00651310)
+    /* 2B0094 003AFF14 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 2B0098 003AFF18 00008344 */  mtc1       $v1, $f0
     /* 2B009C 003AFF1C 00000000 */  nop
     /* 2B00A0 003AFF20 82080246 */  mul.s      $f2, $f1, $f2
     /* 2B00A4 003AFF24 20008046 */  cvt.s.w    $f0, $f0
     /* 2B00A8 003AFF28 02080046 */  mul.s      $f0, $f1, $f0
-    /* 2B00AC 003AFF2C 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 2B00AC 003AFF2C 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 2B00B0 003AFF30 4401A2E7 */  swc1       $f2, 0x144($sp)
     /* 2B00B4 003AFF34 4001A0E7 */  swc1       $f0, 0x140($sp)
     /* 2B00B8 003AFF38 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
@@ -824,7 +824,7 @@ glabel Update__9CSetPieceFv
     /* 2B0188 003B0008 02080046 */  mul.s      $f0, $f1, $f0
     /* 2B018C 003B000C 3C01A0E7 */  swc1       $f0, 0x13C($sp)
     /* 2B0190 003B0010 3801A5DF */  ld         $a1, 0x138($sp)
-    /* 2B0194 003B0014 08C30E0C */  jal        func_003B0C20
+    /* 2B0194 003B0014 08C30E0C */  jal        TryToGenerateCopPed__9CSetPieceF9CVector2D
     /* 2B0198 003B0018 2D200002 */   daddu     $a0, $s0, $zero
     /* 2B019C 003B001C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2B01A0 003B0020 5F004012 */  beqz       $s2, .L003B01A0
@@ -858,8 +858,8 @@ glabel Update__9CSetPieceFv
     /* 2B0210 003B0090 803E033C */   lui       $v1, (0x3E800000 >> 16)
     /* 2B0214 003B0094 16000986 */  lh         $t1, 0x16($s0)
     /* 2B0218 003B0098 00088344 */  mtc1       $v1, $f1
-    /* 2B021C 003B009C 6500013C */  lui        $at, %hi(D_00651308)
-    /* 2B0220 003B00A0 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 2B021C 003B009C 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
+    /* 2B0220 003B00A0 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 2B0224 003B00A4 2D204000 */  daddu      $a0, $v0, $zero
     /* 2B0228 003B00A8 14000386 */  lh         $v1, 0x14($s0)
     /* 2B022C 003B00AC 06000524 */  addiu      $a1, $zero, 0x6
@@ -869,13 +869,13 @@ glabel Update__9CSetPieceFv
     /* 2B023C 003B00BC 00108944 */  mtc1       $t1, $f2
     /* 2B0240 003B00C0 00000000 */  nop
     /* 2B0244 003B00C4 A0108046 */  cvt.s.w    $f2, $f2
-    /* 2B0248 003B00C8 6500013C */  lui        $at, %hi(D_00651310)
+    /* 2B0248 003B00C8 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 2B024C 003B00CC 00008344 */  mtc1       $v1, $f0
     /* 2B0250 003B00D0 00000000 */  nop
     /* 2B0254 003B00D4 82080246 */  mul.s      $f2, $f1, $f2
     /* 2B0258 003B00D8 20008046 */  cvt.s.w    $f0, $f0
     /* 2B025C 003B00DC 02080046 */  mul.s      $f0, $f1, $f0
-    /* 2B0260 003B00E0 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 2B0260 003B00E0 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 2B0264 003B00E4 2C01A2E7 */  swc1       $f2, 0x12C($sp)
     /* 2B0268 003B00E8 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 2B026C 003B00EC EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
@@ -1022,7 +1022,7 @@ glabel Update__9CSetPieceFv
     /* 2B0488 003B0308 02080046 */  mul.s      $f0, $f1, $f0
     /* 2B048C 003B030C 0401A0E7 */  swc1       $f0, 0x104($sp)
     /* 2B0490 003B0310 0001A5DF */  ld         $a1, 0x100($sp)
-    /* 2B0494 003B0314 70C20E0C */  jal        func_003B09C0
+    /* 2B0494 003B0314 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2B0498 003B0318 2D200002 */   daddu     $a0, $s0, $zero
     /* 2B049C 003B031C 28004010 */  beqz       $v0, .L003B03C0
     /* 2B04A0 003B0320 00000000 */   nop
@@ -1060,7 +1060,7 @@ glabel Update__9CSetPieceFv
     /* 2B0520 003B03A0 440040E4 */  swc1       $f0, 0x44($v0)
     /* 2B0524 003B03A4 82180246 */  mul.s      $f2, $f3, $f2
     /* 2B0528 003B03A8 480041E4 */  swc1       $f1, 0x48($v0)
-    /* 2B052C 003B03AC E4F3060C */  jal        func_001BCF90
+    /* 2B052C 003B03AC E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2B0530 003B03B0 4C0042E4 */   swc1      $f2, 0x4C($v0)
     /* 2B0534 003B03B4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2B0538 003B03B8 000002AE */  sw         $v0, 0x0($s0)
@@ -1129,7 +1129,7 @@ glabel Update__9CSetPieceFv
     /* 2B0630 003B04B0 02080046 */  mul.s      $f0, $f1, $f0
     /* 2B0634 003B04B4 D400A0E7 */  swc1       $f0, 0xD4($sp)
     /* 2B0638 003B04B8 D000A5DF */  ld         $a1, 0xD0($sp)
-    /* 2B063C 003B04BC 70C20E0C */  jal        func_003B09C0
+    /* 2B063C 003B04BC 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2B0640 003B04C0 2D200002 */   daddu     $a0, $s0, $zero
     /* 2B0644 003B04C4 2D204000 */  daddu      $a0, $v0, $zero
     /* 2B0648 003B04C8 0D018010 */  beqz       $a0, .L003B0900
@@ -1167,7 +1167,7 @@ glabel Update__9CSetPieceFv
     /* 2B06C8 003B0548 440080E4 */  swc1       $f0, 0x44($a0)
     /* 2B06CC 003B054C 82180246 */  mul.s      $f2, $f3, $f2
     /* 2B06D0 003B0550 480081E4 */  swc1       $f1, 0x48($a0)
-    /* 2B06D4 003B0554 E4F3060C */  jal        func_001BCF90
+    /* 2B06D4 003B0554 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2B06D8 003B0558 4C0082E4 */   swc1      $f2, 0x4C($a0)
     /* 2B06DC 003B055C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2B06E0 003B0560 E7000010 */  b          .L003B0900
@@ -1256,7 +1256,7 @@ glabel Update__9CSetPieceFv
     /* 2B0820 003B06A0 02080046 */  mul.s      $f0, $f1, $f0
     /* 2B0824 003B06A4 A400A0E7 */  swc1       $f0, 0xA4($sp)
     /* 2B0828 003B06A8 A000A5DF */  ld         $a1, 0xA0($sp)
-    /* 2B082C 003B06AC 70C20E0C */  jal        func_003B09C0
+    /* 2B082C 003B06AC 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2B0830 003B06B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 2B0834 003B06B4 28004010 */  beqz       $v0, .L003B0758
     /* 2B0838 003B06B8 00000000 */   nop
@@ -1294,7 +1294,7 @@ glabel Update__9CSetPieceFv
     /* 2B08B8 003B0738 440040E4 */  swc1       $f0, 0x44($v0)
     /* 2B08BC 003B073C 82180246 */  mul.s      $f2, $f3, $f2
     /* 2B08C0 003B0740 480041E4 */  swc1       $f1, 0x48($v0)
-    /* 2B08C4 003B0744 E4F3060C */  jal        func_001BCF90
+    /* 2B08C4 003B0744 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2B08C8 003B0748 4C0042E4 */   swc1      $f2, 0x4C($v0)
     /* 2B08CC 003B074C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2B08D0 003B0750 000002AE */  sw         $v0, 0x0($s0)
@@ -1363,7 +1363,7 @@ glabel Update__9CSetPieceFv
     /* 2B09C8 003B0848 02080046 */  mul.s      $f0, $f1, $f0
     /* 2B09CC 003B084C 7400A0E7 */  swc1       $f0, 0x74($sp)
     /* 2B09D0 003B0850 7000A5DF */  ld         $a1, 0x70($sp)
-    /* 2B09D4 003B0854 70C20E0C */  jal        func_003B09C0
+    /* 2B09D4 003B0854 70C20E0C */  jal        TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
     /* 2B09D8 003B0858 2D200002 */   daddu     $a0, $s0, $zero
     /* 2B09DC 003B085C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2B09E0 003B0860 27008010 */  beqz       $a0, .L003B0900
@@ -1401,7 +1401,7 @@ glabel Update__9CSetPieceFv
     /* 2B0A60 003B08E0 440080E4 */  swc1       $f0, 0x44($a0)
     /* 2B0A64 003B08E4 82180246 */  mul.s      $f2, $f3, $f2
     /* 2B0A68 003B08E8 480081E4 */  swc1       $f1, 0x48($a0)
-    /* 2B0A6C 003B08EC E4F3060C */  jal        func_001BCF90
+    /* 2B0A6C 003B08EC E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* 2B0A70 003B08F0 4C0082E4 */   swc1      $f2, 0x4C($a0)
     /* 2B0A74 003B08F4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2B0A78 003B08F8 000003AE */  sw         $v1, 0x0($s0)

@@ -83,7 +83,7 @@ glabel func_0025BFA0
     /* 15C234 0025C0B4 C800A0E7 */   swc1      $f0, 0xC8($sp)
   .L0025C0B8:
     /* 15C238 0025C0B8 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 15C23C 0025C0BC 9C7E090C */  jal        func_0025FA70
+    /* 15C23C 0025C0BC 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 15C240 0025C0C0 04008526 */   addiu     $a1, $s4, 0x4
     /* 15C244 0025C0C4 00000000 */  nop
   .L0025C0C8:
@@ -282,7 +282,7 @@ glabel func_0025BFA0
     /* 15C4F4 0025C374 00000000 */  nop
   .L0025C378:
     /* 15C4F8 0025C378 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 15C4FC 0025C37C 9C7E090C */  jal        func_0025FA70
+    /* 15C4FC 0025C37C 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 15C500 0025C380 04000526 */   addiu     $a1, $s0, 0x4
     /* 15C504 0025C384 00000000 */  nop
   .L0025C388:

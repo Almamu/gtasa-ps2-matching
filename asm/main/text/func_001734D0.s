@@ -503,7 +503,7 @@ glabel func_001734D0
     /* 73D90 00173C10 B000A6E7 */  swc1       $f6, 0xB0($sp)
     /* 73D94 00173C14 2001A2E7 */  swc1       $f2, 0x120($sp)
     /* 73D98 00173C18 2401A1E7 */  swc1       $f1, 0x124($sp)
-    /* 73D9C 00173C1C 7C560F0C */  jal        func_003D59F0
+    /* 73D9C 00173C1C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 73DA0 00173C20 2801A0E7 */   swc1      $f0, 0x128($sp)
     /* 73DA4 00173C24 5801A3C7 */  lwc1       $f3, 0x158($sp)
     /* 73DA8 00173C28 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -647,7 +647,7 @@ glabel func_001734D0
     /* 73FD0 00173E50 6000A7E7 */  swc1       $f7, 0x60($sp)
     /* 73FD4 00173E54 42100346 */  mul.s      $f1, $f2, $f3
     /* 73FD8 00173E58 0401A0E7 */  swc1       $f0, 0x104($sp)
-    /* 73FDC 00173E5C 7C560F0C */  jal        func_003D59F0
+    /* 73FDC 00173E5C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 73FE0 00173E60 0001A1E7 */   swc1      $f1, 0x100($sp)
   .L00173E64:
     /* 73FE4 00173E64 3000BFDF */  ld         $ra, 0x30($sp)

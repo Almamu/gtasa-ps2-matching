@@ -14,9 +14,9 @@ glabel func_00396BA8
     /* 296D2C 00396BAC F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 296D30 00396BB0 2DC08000 */  daddu      $t8, $a0, $zero
     /* 296D34 00396BB4 02000524 */  addiu      $a1, $zero, 0x2
-    /* 296D38 00396BB8 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 296D38 00396BB8 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 296D3C 00396BBC 1C11848F */  lw         $a0, %gp_rel(D_0066C30C)($gp)
-    /* 296D40 00396BC0 B050628C */  lw         $v0, %lo(D_008250B0)($v1)
+    /* 296D40 00396BC0 B050628C */  lw         $v0, %lo(ourGlobals)($v1)
     /* 296D44 00396BC4 FFFF0C3C */  lui        $t4, (0xFFFFFFFF >> 16)
     /* 296D48 00396BC8 0000A5AD */  sw         $a1, 0x0($t5)
     /* 296D4C 00396BCC 01000624 */  addiu      $a2, $zero, 0x1

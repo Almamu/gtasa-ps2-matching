@@ -24,7 +24,7 @@ glabel func_00241290
     /* 14143C 002412BC B8A20A0C */  jal        func_002A8AE0
     /* 141440 002412C0 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 141444 002412C4 88878DC7 */  lwc1       $f13, %gp_rel(D_00663978)($gp)
-    /* 141448 002412C8 44A20A0C */  jal        func_002A8910
+    /* 141448 002412C8 44A20A0C */  jal        SetScaleLang__5CFontFff
     /* 14144C 002412CC B4828CC7 */   lwc1      $f12, %gp_rel(D_006634A4)($gp)
     /* 141450 002412D0 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 141454 002412D4 01000424 */   addiu     $a0, $zero, 0x1
@@ -43,7 +43,7 @@ glabel func_00241290
     /* 141488 00241308 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 14148C 0024130C 5800A427 */  addiu      $a0, $sp, 0x58
     /* 141490 00241310 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 141494 00241314 A006160C */  jal        func_00581A80
+    /* 141494 00241314 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 141498 00241318 08000624 */   addiu     $a2, $zero, 0x8
     /* 14149C 0024131C 7CA20A0C */  jal        func_002A89F0
     /* 1414A0 00241320 5800A427 */   addiu     $a0, $sp, 0x58

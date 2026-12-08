@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexGangFollower
     /* 562B10 00662990 00000000 */ .word 0x00000000
     /* 562B14 00662994 00000000 */ .word 0x00000000
     /* 562B18 00662998 50F44D00 */ .word func_004DF450
-    /* 562B1C 0066299C D0F54D00 */ .word func_004DF5D0
+    /* 562B1C 0066299C D0F54D00 */ .word Clone__24CTaskComplexGangFollowerCFv
     /* 562B20 006629A0 70B02B00 */ .word func_002BB070
     /* 562B24 006629A4 80B02B00 */ .word func_002BB080
     /* 562B28 006629A8 70884E00 */ .word func_004E8870

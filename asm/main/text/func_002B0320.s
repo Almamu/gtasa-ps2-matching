@@ -51,7 +51,7 @@ glabel DrawAfterFade__4CHudFv
     /* 1B0538 002B03B8 11006210 */  beq        $v1, $v0, .L002B0400
     /* 1B053C 002B03BC 00000000 */   nop
   .L002B03C0:
-    /* 1B0540 002B03C0 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 1B0540 002B03C0 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1B0544 002B03C4 0E004014 */  bnez       $v0, .L002B0400
     /* 1B0548 002B03C8 00000000 */   nop
     /* 1B054C 002B03CC 7000013C */  lui        $at, %hi(D_006FFAA8)

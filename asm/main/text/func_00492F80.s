@@ -66,7 +66,7 @@ glabel ComputeResponseVehicleDamage__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 3931C4 00493044 00000000 */   nop
   .L00493048:
     /* 3931C8 00493048 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 3931CC 0049304C 8C4D120C */  jal        func_00493630
+    /* 3931CC 0049304C 8C4D120C */  jal        ComputeDrivebyResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 3931D0 00493050 2D282001 */   daddu     $a1, $t1, $zero
     /* 3931D4 00493054 00000000 */  nop
   .L00493058:

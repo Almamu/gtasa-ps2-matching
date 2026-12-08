@@ -19,7 +19,7 @@ glabel func_00417110
     /* 3172A8 00417128 05004010 */  beqz       $v0, .L00417140
     /* 3172AC 0041712C 00000000 */   nop
     /* 3172B0 00417130 1000058E */  lw         $a1, 0x10($s0)
-    /* 3172B4 00417134 F44C100C */  jal        func_004133D0
+    /* 3172B4 00417134 F44C100C */  jal        __ct__27CTaskComplexDestroyCarMeleeFP8CVehicle
     /* 3172B8 00417138 2D204000 */   daddu     $a0, $v0, $zero
     /* 3172BC 0041713C 00000000 */  nop
   .L00417140:

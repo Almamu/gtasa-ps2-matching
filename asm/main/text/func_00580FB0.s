@@ -18,10 +18,10 @@ glabel func_00580FB0
     /* 481144 00580FC4 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 481148 00580FC8 3F1E0300 */  dsra32     $v1, $v1, 24
     /* 48114C 00580FCC 04006014 */  bnez       $v1, .L00580FE0
-    /* 481150 00580FD0 8800043C */   lui       $a0, %hi(D_00881A40)
+    /* 481150 00580FD0 8800043C */   lui       $a0, %hi(AERadioTrackManager)
     /* 481154 00580FD4 2D280002 */  daddu      $a1, $s0, $zero
     /* 481158 00580FD8 C494150C */  jal        func_00565310
-    /* 48115C 00580FDC 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 48115C 00580FDC 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
   .L00580FE0:
     /* 481160 00580FE0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 481164 00580FE4 0000B07B */  lq         $s0, 0x0($sp)

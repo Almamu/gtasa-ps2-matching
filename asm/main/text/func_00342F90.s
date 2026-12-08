@@ -19,9 +19,9 @@ glabel RwRasterDestroy
     /* 243128 00342FA8 2D282002 */  daddu      $a1, $s1, $zero
     /* 24312C 00342FAC 76E30C0C */  jal        func_00338DD8
     /* 243130 00342FB0 E8038424 */   addiu     $a0, $a0, %lo(D_006003E8)
-    /* 243134 00342FB4 8200103C */  lui        $s0, %hi(D_008250B0)
+    /* 243134 00342FB4 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 243138 00342FB8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 24313C 00342FBC B0501026 */  addiu      $s0, $s0, %lo(D_008250B0)
+    /* 24313C 00342FBC B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 243140 00342FC0 2D282002 */  daddu      $a1, $s1, $zero
     /* 243144 00342FC4 5C00028E */  lw         $v0, 0x5C($s0)
     /* 243148 00342FC8 09F84000 */  jalr       $v0

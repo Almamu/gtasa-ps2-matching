@@ -13,7 +13,7 @@ dlabel __vt__19CEventScriptCommand
     /* 55DF9C 0065DE1C F0C53E00 */ .word func_003EC5F0
     /* 55DFA0 0065DE20 D0923E00 */ .word GetEventPriority__19CEventScriptCommandCFv
     /* 55DFA4 0065DE24 00C63E00 */ .word func_003EC600
-    /* 55DFA8 0065DE28 D0913E00 */ .word func_003E91D0
+    /* 55DFA8 0065DE28 D0913E00 */ .word Clone__19CEventScriptCommandCFv
     /* 55DFAC 0065DE2C 90923E00 */ .word AffectsPed__19CEventScriptCommandCFP4CPed
     /* 55DFB0 0065DE30 A0F31300 */ .word func_0013F3A0
     /* 55DFB4 0065DE34 B0F31300 */ .word func_0013F3B0

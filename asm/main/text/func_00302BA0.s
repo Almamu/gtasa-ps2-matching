@@ -398,7 +398,7 @@ glabel func_00302BA0
     /* 2032A0 00303120 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 2032A4 00303124 00708344 */  mtc1       $v1, $f14
     /* 2032A8 00303128 00788244 */  mtc1       $v0, $f15
-    /* 2032AC 0030312C 7C560F0C */  jal        func_003D59F0
+    /* 2032AC 0030312C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 2032B0 00303130 2D400000 */   daddu     $t0, $zero, $zero
     /* 2032B4 00303134 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 2032B8 00303138 8400013C */  lui        $at, %hi(D_00840784)
@@ -414,7 +414,7 @@ glabel func_00302BA0
     /* 2032E0 00303160 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 2032E4 00303164 00708344 */  mtc1       $v1, $f14
     /* 2032E8 00303168 00788244 */  mtc1       $v0, $f15
-    /* 2032EC 0030316C 7C560F0C */  jal        func_003D59F0
+    /* 2032EC 0030316C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 2032F0 00303170 2D400000 */   daddu     $t0, $zero, $zero
     /* 2032F4 00303174 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 2032F8 00303178 FFFF0524 */  addiu      $a1, $zero, -0x1

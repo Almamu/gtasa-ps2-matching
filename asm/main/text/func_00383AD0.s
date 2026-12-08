@@ -49,9 +49,9 @@ glabel func_00383AD0
     /* 283CDC 00383B5C 00000000 */  nop
   .L00383B60:
     /* 283CE0 00383B60 0C000424 */  addiu      $a0, $zero, 0xC
-    /* 283CE4 00383B64 8200053C */  lui        $a1, %hi(D_008250B0)
+    /* 283CE4 00383B64 8200053C */  lui        $a1, %hi(ourGlobals)
     /* 283CE8 00383B68 18000402 */  mult       $zero, $s0, $a0
-    /* 283CEC 00383B6C B050A324 */  addiu      $v1, $a1, %lo(D_008250B0)
+    /* 283CEC 00383B6C B050A324 */  addiu      $v1, $a1, %lo(ourGlobals)
     /* 283CF0 00383B70 3401628C */  lw         $v0, 0x134($v1)
     /* 283CF4 00383B74 0100053C */  lui        $a1, (0x10502 >> 16)
     /* 283CF8 00383B78 12200000 */  mflo       $a0
@@ -117,10 +117,10 @@ glabel func_00383AD0
   .L00383C54:
     /* 283DD4 00383C54 0400A28F */  lw         $v0, 0x4($sp)
     /* 283DD8 00383C58 24000424 */  addiu      $a0, $zero, 0x24
-    /* 283DDC 00383C5C 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 283DDC 00383C5C 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 283DE0 00383C60 0100053C */  lui        $a1, (0x10502 >> 16)
     /* 283DE4 00383C64 18004400 */  mult       $zero, $v0, $a0
-    /* 283DE8 00383C68 B0507024 */  addiu      $s0, $v1, %lo(D_008250B0)
+    /* 283DE8 00383C68 B0507024 */  addiu      $s0, $v1, %lo(ourGlobals)
     /* 283DEC 00383C6C 3401028E */  lw         $v0, 0x134($s0)
     /* 283DF0 00383C70 12200000 */  mflo       $a0
     /* 283DF4 00383C74 09F84000 */  jalr       $v0
@@ -346,8 +346,8 @@ glabel func_00383AD0
     /* 28412C 00383FAC 5AFF4014 */  bnez       $v0, .L00383D18
     /* 284130 00383FB0 3800AE8F */   lw        $t6, 0x38($sp)
   .L00383FB4:
-    /* 284134 00383FB4 8200043C */  lui        $a0, %hi(D_008250B0)
-    /* 284138 00383FB8 B0509024 */  addiu      $s0, $a0, %lo(D_008250B0)
+    /* 284134 00383FB4 8200043C */  lui        $a0, %hi(ourGlobals)
+    /* 284138 00383FB8 B0509024 */  addiu      $s0, $a0, %lo(ourGlobals)
     /* 28413C 00383FBC 3801028E */  lw         $v0, 0x138($s0)
     /* 284140 00383FC0 09F84000 */  jalr       $v0
     /* 284144 00383FC4 0C00A48F */   lw        $a0, 0xC($sp)

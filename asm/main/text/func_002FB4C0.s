@@ -533,7 +533,7 @@ glabel func_002FB4C0
     /* 1FBDA8 002FBC28 2D400000 */  daddu      $t0, $zero, $zero
     /* 1FBDAC 002FBC2C 2D480000 */  daddu      $t1, $zero, $zero
     /* 1FBDB0 002FBC30 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1FBDB4 002FBC34 0C06160C */  jal        func_00581830
+    /* 1FBDB4 002FBC34 0C06160C */  jal        SayPedless__12CAudioEngineFisP7CEntityUifUcUcUc
     /* 1FBDB8 002FBC38 2D580000 */   daddu     $t3, $zero, $zero
     /* 1FBDBC 002FBC3C 00000000 */  nop
   .L002FBC40:

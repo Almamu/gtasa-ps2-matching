@@ -1010,9 +1010,6 @@ void CFileLoader::LoadCollisionFile(const char *pFilename, uint8 level)
         case COL_FILE_TAG_COL2:
             iCollType = COLLTYPE2;
             break;
-        case COL_FILE_TAG_COL3:
-            iCollType = COLLTYPE3;
-            break;
         }
 
         CFileMgr::Read(fileId, colModelName, COL_FILE_HEADER_SIZE);
@@ -1040,9 +1037,6 @@ void CFileLoader::LoadCollisionFile(const char *pFilename, uint8 level)
                 case COLLTYPE2:
                     LoadCollisionModelVer2(tempBuffer, tag.size - COL_FILE_HEADER_SIZE, *pColModel, colModelName);
                     break;
-                case COLLTYPE3:
-                    LoadCollisionModelVer3(tempBuffer, tag.size - COL_FILE_HEADER_SIZE, *pColModel, colModelName);
-                    break;
                 }
 
                 pColModel->SetLevel(level);
@@ -1069,7 +1063,7 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
 
     while (size > 8)  // a tag and its size (ColTag) or more left
     {
-        tag = *(ColTag *)pBuffer;
+        memcpy(&tag, pBuffer, sizeof(ColTag));
         pBuffer += sizeof(ColTag);
         size -= sizeof(ColTag);
 
@@ -1081,11 +1075,9 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
         case COL_FILE_TAG_COL2:
             iCollType = COLLTYPE2;
             break;
-        case COL_FILE_TAG_COL3:
-            iCollType = COLLTYPE3;
-            break;
         default:
-            return true;
+            // as in CFileLoader::LoadCollisionFile (the PS2's reads COLL and COL2 only, 892640)
+            return size < 2048;
         }
 
         memcpy(colModelName, pBuffer, COL_FILE_NAME_LENGTH);
@@ -1104,26 +1096,18 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
         {
             CColStore::IncludeModelIndex(level, index);
 
-            if (pModel->DoesItOwnTheColModel())
+            if (pModel->GetOwnsColModel())  // as in LoadCollisionFile (8926f4)
             {
                 CColModel *pColModel = new CColModel;
 
-                switch (iCollType)
-                {
-                case COLLTYPE1:
-                    LoadCollisionModel(pBuffer, *pColModel, colModelName);
-                    break;
-                case COLLTYPE2:
+                if (iCollType == COLLTYPE2)
                     LoadCollisionModelVer2(pBuffer, tag.size - COL_FILE_HEADER_SIZE, *pColModel, colModelName);
-                    break;
-                case COLLTYPE3:
-                    LoadCollisionModelVer3(pBuffer, tag.size - COL_FILE_HEADER_SIZE, *pColModel, colModelName);
-                    break;
-                }
+                else
+                    LoadCollisionModel(pBuffer, *pColModel, colModelName);
 
+                // no CColAccel cache on the PS2 (892640)
                 pColModel->SetLevel(level);
                 pModel->SetColModel(pColModel, true);
-                CColAccel::addCacheCol(index, *pColModel);
             }
         }
 

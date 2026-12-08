@@ -316,7 +316,7 @@ glabel func_00427710
     /* 327D04 00427B84 38A7100C */  jal        PreparePedForVehicleEnter__20CTaskComplexEnterCarFP4CPed
     /* 327D08 00427B88 2D280002 */   daddu     $a1, $s0, $zero
     /* 327D0C 00427B8C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 327D10 00427B90 58A7100C */  jal        func_00429D60
+    /* 327D10 00427B90 58A7100C */  jal        CreateTaskUtilityLineUpPedWithCar__20CTaskComplexEnterCarFP4CPed
     /* 327D14 00427B94 2D280002 */   daddu     $a1, $s0, $zero
     /* 327D18 00427B98 0C00248E */  lw         $a0, 0xC($s1)
     /* 327D1C 00427B9C 09000224 */  addiu      $v0, $zero, 0x9
@@ -383,7 +383,7 @@ glabel func_00427710
     /* 327DF0 00427C70 38A7100C */  jal        PreparePedForVehicleEnter__20CTaskComplexEnterCarFP4CPed
     /* 327DF4 00427C74 2D280002 */   daddu     $a1, $s0, $zero
     /* 327DF8 00427C78 2D202002 */  daddu      $a0, $s1, $zero
-    /* 327DFC 00427C7C 58A7100C */  jal        func_00429D60
+    /* 327DFC 00427C7C 58A7100C */  jal        CreateTaskUtilityLineUpPedWithCar__20CTaskComplexEnterCarFP4CPed
     /* 327E00 00427C80 2D280002 */   daddu     $a1, $s0, $zero
     /* 327E04 00427C84 0C00248E */  lw         $a0, 0xC($s1)
     /* 327E08 00427C88 09000224 */  addiu      $v0, $zero, 0x9
@@ -903,9 +903,9 @@ glabel func_00427710
     /* 32856C 004283EC 03000224 */  addiu      $v0, $zero, 0x3
     /* 328570 004283F0 35006210 */  beq        $v1, $v0, .L004284C8
     /* 328574 004283F4 00000000 */   nop
-    /* 328578 004283F8 7000043C */  lui        $a0, %hi(D_00700C40)
+    /* 328578 004283F8 7000043C */  lui        $a0, %hi(Pads)
     /* 32857C 004283FC 3828090C */  jal        func_0024A0E0
-    /* 328580 00428400 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 328580 00428400 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 328584 00428404 00088244 */  mtc1       $v0, $f1
     /* 328588 00428408 00000000 */  nop
     /* 32858C 0042840C 60088046 */  cvt.s.w    $f1, $f1
@@ -915,9 +915,9 @@ glabel func_00427710
     /* 32859C 0042841C 34080046 */  c.lt.s     $f1, $f0
     /* 3285A0 00428420 0D000045 */  bc1f       .L00428458
     /* 3285A4 00428424 00000000 */   nop
-    /* 3285A8 00428428 7000043C */  lui        $a0, %hi(D_00700C40)
+    /* 3285A8 00428428 7000043C */  lui        $a0, %hi(Pads)
     /* 3285AC 0042842C 8826090C */  jal        func_00249A20
-    /* 3285B0 00428430 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 3285B0 00428430 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3285B4 00428434 00088244 */  mtc1       $v0, $f1
     /* 3285B8 00428438 00000000 */  nop
     /* 3285BC 0042843C 60088046 */  cvt.s.w    $f1, $f1
@@ -1026,9 +1026,9 @@ glabel func_00427710
     /* 328744 004285C4 2D400000 */  daddu      $t0, $zero, $zero
     /* 328748 004285C8 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 32874C 004285CC 01000924 */   addiu     $t1, $zero, 0x1
-    /* 328750 004285D0 6600033C */  lui        $v1, %hi(D_00660010)
+    /* 328750 004285D0 6600033C */  lui        $v1, %hi(__vt__26CTaskComplexLeaveCarAndDie)
     /* 328754 004285D4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 328758 004285D8 10006324 */  addiu      $v1, $v1, %lo(D_00660010)
+    /* 328758 004285D8 10006324 */  addiu      $v1, $v1, %lo(__vt__26CTaskComplexLeaveCarAndDie)
     /* 32875C 004285DC 000043AE */  sw         $v1, 0x0($s2)
     /* 328760 004285E0 1A0042A2 */  sb         $v0, 0x1A($s2)
   .L004285E4:
@@ -1154,9 +1154,9 @@ glabel func_00427710
     /* 32891C 0042879C 2D400000 */  daddu      $t0, $zero, $zero
     /* 328920 004287A0 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 328924 004287A4 01000924 */   addiu     $t1, $zero, 0x1
-    /* 328928 004287A8 6600033C */  lui        $v1, %hi(D_00660010)
+    /* 328928 004287A8 6600033C */  lui        $v1, %hi(__vt__26CTaskComplexLeaveCarAndDie)
     /* 32892C 004287AC 01000224 */  addiu      $v0, $zero, 0x1
-    /* 328930 004287B0 10006324 */  addiu      $v1, $v1, %lo(D_00660010)
+    /* 328930 004287B0 10006324 */  addiu      $v1, $v1, %lo(__vt__26CTaskComplexLeaveCarAndDie)
     /* 328934 004287B4 000043AE */  sw         $v1, 0x0($s2)
     /* 328938 004287B8 1A0042A2 */  sb         $v0, 0x1A($s2)
   .L004287BC:

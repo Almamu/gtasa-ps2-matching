@@ -98,10 +98,10 @@ glabel func_00155AA0
     /* 55D68 00155BE8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 55D6C 00155BEC E00442AE */  sw         $v0, 0x4E0($s2)
     /* 55D70 00155BF0 1800448E */  lw         $a0, 0x18($s2)
-    /* 55D74 00155BF4 EC420A0C */  jal        func_00290BB0
+    /* 55D74 00155BF4 EC420A0C */  jal        SetClumpForAllAtomicsFlag__18CVisibilityPluginsFP7RpClumpi
     /* 55D78 00155BF8 00400524 */   addiu     $a1, $zero, 0x4000
     /* 55D7C 00155BFC E0054426 */  addiu      $a0, $s2, 0x5E0
-    /* 55D80 00155C00 248B050C */  jal        func_00162C90
+    /* 55D80 00155C00 248B050C */  jal        FuckCarCompletely__14CDamageManagerFb
     /* 55D84 00155C04 2D280000 */   daddu     $a1, $zero, $zero
     /* 55D88 00155C08 22004386 */  lh         $v1, 0x22($s2)
     /* 55D8C 00155C0C 34020224 */  addiu      $v0, $zero, 0x234
@@ -145,9 +145,9 @@ glabel func_00155AA0
     /* 55E24 00155CA4 1C23050C */  jal        SpawnFlyingComponent__11CAutomobileFiUi
     /* 55E28 00155CA8 01000624 */   addiu     $a2, $zero, 0x1
     /* 55E2C 00155CAC 9C00A0AF */  sw         $zero, 0x9C($sp)
-    /* 55E30 00155CB0 1400053C */  lui        $a1, %hi(func_001413D0)
+    /* 55E30 00155CB0 1400053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 55E34 00155CB4 9C06448E */  lw         $a0, 0x69C($s2)
-    /* 55E38 00155CB8 D013A524 */  addiu      $a1, $a1, %lo(func_001413D0)
+    /* 55E38 00155CB8 D013A524 */  addiu      $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 55E3C 00155CBC 42FC0C0C */  jal        RwFrameForAllObjects
     /* 55E40 00155CC0 9C00A627 */   addiu     $a2, $sp, 0x9C
     /* 55E44 00155CC4 9C00A28F */  lw         $v0, 0x9C($sp)
@@ -184,7 +184,7 @@ glabel func_00155AA0
     /* 55EB0 00155D30 0400AEC4 */  lwc1       $f14, 0x4($a1)
     /* 55EB4 00155D34 08004FC4 */  lwc1       $f15, 0x8($v0)
     /* 55EB8 00155D38 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 55EBC 00155D3C 6469080C */  jal        func_0021A590
+    /* 55EBC 00155D3C 6469080C */  jal        CamShake__7CCameraFffff
     /* 55EC0 00155D40 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 55EC4 00155D44 A4AE050C */  jal        KillPedsInVehicle__8CVehicleFv
     /* 55EC8 00155D48 2D204002 */   daddu     $a0, $s2, $zero

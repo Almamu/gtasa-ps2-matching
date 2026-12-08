@@ -16,21 +16,21 @@ glabel func_00592A40
     /* 492BCC 00592A4C 3800A427 */  addiu      $a0, $sp, 0x38
     /* 492BD0 00592A50 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
     /* 492BD4 00592A54 04000624 */  addiu      $a2, $zero, 0x4
-    /* 492BD8 00592A58 A006160C */  jal        func_00581A80
+    /* 492BD8 00592A58 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 492BDC 00592A5C 0000B07F */   sq        $s0, 0x0($sp)
     /* 492BE0 00592A60 3800A293 */  lbu        $v0, 0x38($sp)
     /* 492BE4 00592A64 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 492BE8 00592A68 3400A427 */  addiu      $a0, $sp, 0x34
     /* 492BEC 00592A6C 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
     /* 492BF0 00592A70 04000624 */  addiu      $a2, $zero, 0x4
-    /* 492BF4 00592A74 A006160C */  jal        func_00581A80
+    /* 492BF4 00592A74 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 492BF8 00592A78 3C00A2A3 */   sb        $v0, 0x3C($sp)
     /* 492BFC 00592A7C 3500A293 */  lbu        $v0, 0x35($sp)
     /* 492C00 00592A80 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 492C04 00592A84 3000A427 */  addiu      $a0, $sp, 0x30
     /* 492C08 00592A88 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
     /* 492C0C 00592A8C 04000624 */  addiu      $a2, $zero, 0x4
-    /* 492C10 00592A90 A006160C */  jal        func_00581A80
+    /* 492C10 00592A90 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 492C14 00592A94 3D00A2A3 */   sb        $v0, 0x3D($sp)
     /* 492C18 00592A98 3200A493 */  lbu        $a0, 0x32($sp)
     /* 492C1C 00592A9C C0198393 */  lbu        $v1, %gp_rel(D_0066CBB0)($gp)

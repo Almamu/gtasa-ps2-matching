@@ -92,7 +92,7 @@ glabel func_002D1510
     /* 1D17C0 002D1640 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 1D17C4 002D1644 3800A427 */  addiu      $a0, $sp, 0x38
     /* 1D17C8 002D1648 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 1D17CC 002D164C A006160C */  jal        func_00581A80
+    /* 1D17CC 002D164C A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1D17D0 002D1650 04000624 */   addiu     $a2, $zero, 0x4
     /* 1D17D4 002D1654 7CA20A0C */  jal        func_002A89F0
     /* 1D17D8 002D1658 3800A427 */   addiu     $a0, $sp, 0x38

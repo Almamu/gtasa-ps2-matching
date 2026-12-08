@@ -623,7 +623,7 @@ glabel func_00130220
   .L00130B14:
     /* 30C94 00130B14 78010424 */  addiu      $a0, $zero, 0x178
   .L00130B18:
-    /* 30C98 00130B18 D0C3060C */  jal        func_001B0F40
+    /* 30C98 00130B18 D0C3060C */  jal        __nw__7CObjectFUi
     /* 30C9C 00130B1C 00000000 */   nop
     /* 30CA0 00130B20 2D804000 */  daddu      $s0, $v0, $zero
     /* 30CA4 00130B24 08000012 */  beqz       $s0, .L00130B48
@@ -660,7 +660,7 @@ glabel func_00130220
     /* 30D1C 00130B9C 2D380000 */  daddu      $a3, $zero, $zero
     /* 30D20 00130BA0 2D400000 */  daddu      $t0, $zero, $zero
     /* 30D24 00130BA4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 30D28 00130BA8 28B0040C */  jal        func_0012C0A0
+    /* 30D28 00130BA8 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 30D2C 00130BAC 2D500000 */   daddu     $t2, $zero, $zero
     /* 30D30 00130BB0 2C00038E */  lw         $v1, 0x2C($s0)
     /* 30D34 00130BB4 403F023C */  lui        $v0, (0x3F400000 >> 16)
@@ -703,7 +703,7 @@ glabel func_00130220
   .L00130C44:
     /* 30DC4 00130C44 78010424 */  addiu      $a0, $zero, 0x178
   .L00130C48:
-    /* 30DC8 00130C48 D0C3060C */  jal        func_001B0F40
+    /* 30DC8 00130C48 D0C3060C */  jal        __nw__7CObjectFUi
     /* 30DCC 00130C4C 00000000 */   nop
     /* 30DD0 00130C50 2D804000 */  daddu      $s0, $v0, $zero
     /* 30DD4 00130C54 08000012 */  beqz       $s0, .L00130C78
@@ -724,7 +724,7 @@ glabel func_00130220
     /* 30E0C 00130C8C 000050AC */   sw        $s0, 0x0($v0)
     /* 30E10 00130C90 78010424 */  addiu      $a0, $zero, 0x178
   .L00130C94:
-    /* 30E14 00130C94 D0C3060C */  jal        func_001B0F40
+    /* 30E14 00130C94 D0C3060C */  jal        __nw__7CObjectFUi
     /* 30E18 00130C98 00000000 */   nop
     /* 30E1C 00130C9C 2D804000 */  daddu      $s0, $v0, $zero
     /* 30E20 00130CA0 08000012 */  beqz       $s0, .L00130CC4
@@ -745,7 +745,7 @@ glabel func_00130220
     /* 30E58 00130CD8 000050AC */   sw        $s0, 0x0($v0)
     /* 30E5C 00130CDC 78010424 */  addiu      $a0, $zero, 0x178
   .L00130CE0:
-    /* 30E60 00130CE0 D0C3060C */  jal        func_001B0F40
+    /* 30E60 00130CE0 D0C3060C */  jal        __nw__7CObjectFUi
     /* 30E64 00130CE4 00000000 */   nop
     /* 30E68 00130CE8 04004010 */  beqz       $v0, .L00130CFC
     /* 30E6C 00130CEC 00000000 */   nop
@@ -1008,7 +1008,7 @@ glabel func_00130220
     /* 31234 001310B4 21104300 */  addu       $v0, $v0, $v1
     /* 31238 001310B8 0000458C */  lw         $a1, 0x0($v0)
     /* 3123C 001310BC 30CB040C */  jal        func_00132CC0
-    /* 31240 001310C0 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 31240 001310C0 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 31244 001310C4 2D284000 */  daddu      $a1, $v0, $zero
     /* 31248 001310C8 03000424 */  addiu      $a0, $zero, 0x3
     /* 3124C 001310CC 00FF023C */  lui        $v0, (0xFF0000FF >> 16)

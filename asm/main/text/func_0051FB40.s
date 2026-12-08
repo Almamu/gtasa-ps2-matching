@@ -907,7 +907,7 @@ glabel func_0051FB40
     /* 4209B0 00520830 00088244 */  mtc1       $v0, $f1
     /* 4209B4 00520834 00000000 */  nop
     /* 4209B8 00520838 00080046 */  add.s      $f0, $f1, $f0
-    /* 4209BC 0052083C 5043060C */  jal        func_00190D40
+    /* 4209BC 0052083C 5043060C */  jal        __nw__4CPedFUi
     /* 4209C0 00520840 9001A0E7 */   swc1      $f0, 0x190($sp)
     /* 4209C4 00520844 06004010 */  beqz       $v0, .L00520860
     /* 4209C8 00520848 00000000 */   nop
@@ -1155,7 +1155,7 @@ glabel func_0051FB40
   .L00520BE8:
     /* 420D68 00520BE8 25002016 */  bnez       $s1, .L00520C80
     /* 420D6C 00520BEC 00000000 */   nop
-    /* 420D70 00520BF0 50C48597 */  lhu        $a1, %gp_rel(D_00667640)($gp)
+    /* 420D70 00520BF0 50C48597 */  lhu        $a1, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 420D74 00520BF4 7801A427 */  addiu      $a0, $sp, 0x178
     /* 420D78 00520BF8 05000624 */  addiu      $a2, $zero, 0x5
     /* 420D7C 00520BFC 2D380000 */  daddu      $a3, $zero, $zero
@@ -1168,7 +1168,7 @@ glabel func_0051FB40
   .L00520C18:
     /* 420D98 00520C18 19002016 */  bnez       $s1, .L00520C80
     /* 420D9C 00520C1C 00000000 */   nop
-    /* 420DA0 00520C20 48C48597 */  lhu        $a1, %gp_rel(D_00667638)($gp)
+    /* 420DA0 00520C20 48C48597 */  lhu        $a1, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 420DA4 00520C24 7801A427 */  addiu      $a0, $sp, 0x178
     /* 420DA8 00520C28 05000624 */  addiu      $a2, $zero, 0x5
     /* 420DAC 00520C2C 2D380000 */  daddu      $a3, $zero, $zero
@@ -1182,9 +1182,9 @@ glabel func_0051FB40
     /* 420DC8 00520C48 03002016 */  bnez       $s1, .L00520C58
     /* 420DCC 00520C4C 00000000 */   nop
     /* 420DD0 00520C50 03000010 */  b          .L00520C60
-    /* 420DD4 00520C54 50C48297 */   lhu       $v0, %gp_rel(D_00667640)($gp)
+    /* 420DD4 00520C54 50C48297 */   lhu       $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
   .L00520C58:
-    /* 420DD8 00520C58 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 420DD8 00520C58 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 420DDC 00520C5C 00000000 */  nop
   .L00520C60:
     /* 420DE0 00520C60 FFFF4530 */  andi       $a1, $v0, 0xFFFF

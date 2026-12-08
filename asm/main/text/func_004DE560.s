@@ -170,8 +170,8 @@ glabel func_004DE560
     /* 3DE930 004DE7B0 2D804000 */  daddu      $s0, $v0, $zero
     /* 3DE934 004DE7B4 94780F0C */  jal        __ct__6CEventFv
     /* 3DE938 004DE7B8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3DE93C 004DE7BC 6600023C */  lui        $v0, %hi(D_006629D0)
-    /* 3DE940 004DE7C0 D0294224 */  addiu      $v0, $v0, %lo(D_006629D0)
+    /* 3DE93C 004DE7BC 6600023C */  lui        $v0, %hi(__vt__19CEventLeanOnVehicle)
+    /* 3DE940 004DE7C0 D0294224 */  addiu      $v0, $v0, %lo(__vt__19CEventLeanOnVehicle)
     /* 3DE944 004DE7C4 000002AE */  sw         $v0, 0x0($s0)
     /* 3DE948 004DE7C8 0C0011AE */  sw         $s1, 0xC($s0)
     /* 3DE94C 004DE7CC 100016AE */  sw         $s6, 0x10($s0)

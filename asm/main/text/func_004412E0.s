@@ -19,7 +19,7 @@ glabel func_004412E0
     /* 341478 004412F8 2D88C000 */  daddu      $s1, $a2, $zero
     /* 34147C 004412FC 0C00A010 */  beqz       $a1, .L00441330
     /* 341480 00441300 2D800000 */   daddu     $s0, $zero, $zero
-    /* 341484 00441304 C000110C */  jal        func_00440300
+    /* 341484 00441304 C000110C */  jal        ComputeDoorFlag__13CCarEnterExitFRC8CVehicleib
     /* 341488 00441308 2D300000 */   daddu     $a2, $zero, $zero
     /* 34148C 0044130C 8E044392 */  lbu        $v1, 0x48E($s2)
     /* 341490 00441310 24186200 */  and        $v1, $v1, $v0
@@ -35,7 +35,7 @@ glabel func_004412E0
     /* 3414B4 00441334 2D180000 */   daddu     $v1, $zero, $zero
     /* 3414B8 00441338 2D282002 */  daddu      $a1, $s1, $zero
     /* 3414BC 0044133C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3414C0 00441340 C000110C */  jal        func_00440300
+    /* 3414C0 00441340 C000110C */  jal        ComputeDoorFlag__13CCarEnterExitFRC8CVehicleib
     /* 3414C4 00441344 2D300000 */   daddu     $a2, $zero, $zero
     /* 3414C8 00441348 8E044392 */  lbu        $v1, 0x48E($s2)
     /* 3414CC 0044134C 24186200 */  and        $v1, $v1, $v0

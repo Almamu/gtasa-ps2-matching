@@ -165,8 +165,8 @@ glabel func_004FD700
   .L004FD92C:
     /* 3FDAAC 004FD92C 46CD0C0C */  jal        func_00333518
     /* 3FDAB0 004FD930 0400648E */   lw        $a0, 0x4($s3)
-    /* 3FDAB4 004FD934 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 3FDAB8 004FD938 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 3FDAB4 004FD934 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 3FDAB8 004FD938 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 3FDABC 004FD93C 3801628C */  lw         $v0, 0x138($v1)
     /* 3FDAC0 004FD940 09F84000 */  jalr       $v0
     /* 3FDAC4 004FD944 2D206002 */   daddu     $a0, $s3, $zero

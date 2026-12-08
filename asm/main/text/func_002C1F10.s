@@ -489,7 +489,7 @@ glabel func_002C1F10
     /* 1C279C 002C261C 01000524 */  addiu      $a1, $zero, 0x1
     /* 1C27A0 002C2620 A422040C */  jal        func_00108A90
     /* 1C27A4 002C2624 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1C27A8 002C2628 B421040C */  jal        func_001086D0
+    /* 1C27A8 002C2628 B421040C */  jal        CreateAnimAssocGroups__12CAnimManagerFv
     /* 1C27AC 002C262C 00000000 */   nop
     /* 1C27B0 002C2630 B005040C */  jal        func_001016C0
     /* 1C27B4 002C2634 00000000 */   nop

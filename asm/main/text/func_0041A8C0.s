@@ -60,7 +60,7 @@ glabel func_0041A8C0
     /* 31AAF0 0041A970 36000524 */   addiu     $a1, $zero, 0x36
     /* 31AAF4 0041A974 B404048E */  lw         $a0, 0x4B4($s0)
     /* 31AAF8 0041A978 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31AAFC 0041A97C 3007120C */  jal        func_00481CC0
+    /* 31AAFC 0041A97C 3007120C */  jal        ClearTasks__16CPedIntelligenceFbb
     /* 31AB00 0041A980 01000624 */   addiu     $a2, $zero, 0x1
     /* 31AB04 0041A984 A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 31AB08 0041A988 01004230 */  andi       $v0, $v0, 0x1

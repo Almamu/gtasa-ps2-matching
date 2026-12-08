@@ -20,9 +20,9 @@ glabel func_0036DD48
     /* 26DEE4 0036DD64 0000028E */  lw         $v0, 0x0($s0)
     /* 26DEE8 0036DD68 53004014 */  bnez       $v0, .L0036DEB8
     /* 26DEEC 0036DD6C 2D100002 */   daddu     $v0, $s0, $zero
-    /* 26DEF0 0036DD70 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 26DEF0 0036DD70 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 26DEF4 0036DD74 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
-    /* 26DEF8 0036DD78 B0504624 */  addiu      $a2, $v0, %lo(D_008250B0)
+    /* 26DEF8 0036DD78 B0504624 */  addiu      $a2, $v0, %lo(ourGlobals)
     /* 26DEFC 0036DD7C B4000524 */  addiu      $a1, $zero, 0xB4
     /* 26DF00 0036DD80 21186600 */  addu       $v1, $v1, $a2
     /* 26DF04 0036DD84 0800048E */  lw         $a0, 0x8($s0)

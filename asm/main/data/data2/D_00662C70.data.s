@@ -22,5 +22,5 @@ dlabel __vt__23CTaskComplexPartnerDeal
     /* 562E20 00662CA0 A0974E00 */ .word ControlSubTask__19CTaskComplexPartnerFP4CPed
     /* 562E24 00662CA4 F0A04E00 */ .word func_004EA0F0
     /* 562E28 00662CA8 909E4E00 */ .word RemoveStreamedAnims__19CTaskComplexPartnerFv
-    /* 562E2C 00662CAC A0A14E00 */ .word func_004EA1A0
+    /* 562E2C 00662CAC A0A14E00 */ .word GetPartnerSequence__23CTaskComplexPartnerDealFv
 enddlabel __vt__23CTaskComplexPartnerDeal

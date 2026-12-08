@@ -18,8 +18,8 @@ glabel AtomicDefaultRenderCallBack
     /* 27930C 0037918C 06008014 */  bnez       $a0, .L003791A8
     /* 279310 00379190 2D280002 */   daddu     $a1, $s0, $zero
     /* 279314 00379194 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
-    /* 279318 00379198 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 27931C 0037919C B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 279318 00379198 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 27931C 0037919C B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 279320 003791A0 21186200 */  addu       $v1, $v1, $v0
     /* 279324 003791A4 3C00648C */  lw         $a0, 0x3C($v1)
   .L003791A8:

@@ -264,7 +264,7 @@ glabel func_00158A10
     /* 58F5C 00158DDC AC0925E6 */   swc1      $f5, 0x9AC($s1)
   .L00158DE0:
     /* 58F60 00158DE0 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 58F64 00158DE4 4C24090C */  jal        func_00249130
+    /* 58F64 00158DE4 4C24090C */  jal        GetCarGunLeftRight__4CPadFv
     /* 58F68 00158DE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 58F6C 00158DEC 00008244 */  mtc1       $v0, $f0
     /* 58F70 00158DF0 753C023C */  lui        $v0, (0x3C75C28F >> 16)
@@ -280,7 +280,7 @@ glabel func_00158A10
     /* 58F98 00158E18 01000146 */  sub.s      $f0, $f0, $f1
     /* 58F9C 00158E1C A80920E6 */  swc1       $f0, 0x9A8($s1)
     /* 58FA0 00158E20 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 58FA4 00158E24 2824090C */  jal        func_002490A0
+    /* 58FA4 00158E24 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 58FA8 00158E28 2D200002 */   daddu     $a0, $s0, $zero
     /* 58FAC 00158E2C 00008244 */  mtc1       $v0, $f0
     /* 58FB0 00158E30 A33B023C */  lui        $v0, (0x3BA3D70A >> 16)
@@ -710,9 +710,9 @@ glabel func_00158A10
     /* 59618 00159498 78B8040C */  jal        AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc
     /* 5961C 0015949C 2D500000 */   daddu     $t2, $zero, $zero
   .L001594A0:
-    /* 59620 001594A0 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 59620 001594A0 8400043C */  lui        $a0, %hi(g_fx)
     /* 59624 001594A4 B801A5C7 */  lwc1       $f5, 0x1B8($sp)
-    /* 59628 001594A8 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 59628 001594A8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 5962C 001594AC E801A4C7 */  lwc1       $f4, 0x1E8($sp)
     /* 59630 001594B0 E001A527 */  addiu      $a1, $sp, 0x1E0
     /* 59634 001594B4 B401A3C7 */  lwc1       $f3, 0x1B4($sp)

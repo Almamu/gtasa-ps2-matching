@@ -18,12 +18,12 @@ dlabel __vt__17CTaskComplexBeCop
     /* 55CD20 0065CBA0 C0F71900 */ .word func_0019F7C0
     /* 55CD24 0065CBA4 20CC3F00 */ .word func_003FCC20
     /* 55CD28 0065CBA8 F0954500 */ .word CreateNextSubTask__21CTaskComplexWanderCopFP4CPed
-    /* 55CD2C 0065CBAC 00954500 */ .word func_00459500
-    /* 55CD30 0065CBB0 40974500 */ .word func_00459740
+    /* 55CD2C 0065CBAC 00954500 */ .word CreateFirstSubTask__21CTaskComplexWanderCopFP4CPed
+    /* 55CD30 0065CBB0 40974500 */ .word ControlSubTask__21CTaskComplexWanderCopFP4CPed
     /* 55CD34 0065CBB4 F00E3B00 */ .word func_003B0EF0
     /* 55CD38 0065CBB8 90984500 */ .word ScanForStuff__21CTaskComplexWanderCopFP4CPed
     /* 55CD3C 0065CBBC 206F4500 */ .word func_00456F20
-    /* 55CD40 0065CBC0 20714500 */ .word func_00457120
+    /* 55CD40 0065CBC0 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc
     /* 55CD44 0065CBC4 00000000 */ .word 0x00000000
     /* 55CD48 0065CBC8 00000000 */ .word 0x00000000
     /* 55CD4C 0065CBCC 00000000 */ .word 0x00000000

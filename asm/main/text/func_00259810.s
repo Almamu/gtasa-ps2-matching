@@ -86,7 +86,7 @@ glabel func_00259810
     /* 159AAC 0025992C 7801A0E7 */   swc1      $f0, 0x178($sp)
   .L00259930:
     /* 159AB0 00259930 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 159AB4 00259934 9C7E090C */  jal        func_0025FA70
+    /* 159AB4 00259934 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 159AB8 00259938 04008526 */   addiu     $a1, $s4, 0x4
     /* 159ABC 0025993C 00000000 */  nop
   .L00259940:
@@ -225,7 +225,7 @@ glabel func_00259810
     /* 159C94 00259B14 00000000 */  nop
   .L00259B18:
     /* 159C98 00259B18 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 159C9C 00259B1C 9C7E090C */  jal        func_0025FA70
+    /* 159C9C 00259B1C 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 159CA0 00259B20 04002526 */   addiu     $a1, $s1, 0x4
     /* 159CA4 00259B24 00000000 */  nop
   .L00259B28:
@@ -1243,7 +1243,7 @@ glabel func_00259810
     /* 15AB80 0025AA00 06AB0046 */  mov.s      $f12, $f21
     /* 15AB84 0025AA04 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15AB88 0025AA08 2D388002 */  daddu      $a3, $s4, $zero
-    /* 15AB8C 0025AA0C DCD1060C */  jal        func_001B4770
+    /* 15AB8C 0025AA0C DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15AB90 0025AA10 37000824 */   addiu     $t0, $zero, 0x37
     /* 15AB94 0025AA14 00000000 */  nop
   .L0025AA18:
@@ -2375,7 +2375,7 @@ glabel func_00259810
     /* 15BC54 0025BAD4 700DA524 */  addiu      $a1, $a1, %lo(D_00700D70)
     /* 15BC58 0025BAD8 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15BC5C 0025BADC 2D388002 */  daddu      $a3, $s4, $zero
-    /* 15BC60 0025BAE0 DCD1060C */  jal        func_001B4770
+    /* 15BC60 0025BAE0 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15BC64 0025BAE4 32000824 */   addiu     $t0, $zero, 0x32
     /* 15BC68 0025BAE8 D7000010 */  b          .L0025BE48
     /* 15BC6C 0025BAEC 00000000 */   nop
@@ -2437,7 +2437,7 @@ glabel func_00259810
     /* 15BD40 0025BBC0 700DA524 */  addiu      $a1, $a1, %lo(D_00700D70)
     /* 15BD44 0025BBC4 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15BD48 0025BBC8 2D388002 */  daddu      $a3, $s4, $zero
-    /* 15BD4C 0025BBCC DCD1060C */  jal        func_001B4770
+    /* 15BD4C 0025BBCC DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15BD50 0025BBD0 32000824 */   addiu     $t0, $zero, 0x32
     /* 15BD54 0025BBD4 1C000010 */  b          .L0025BC48
     /* 15BD58 0025BBD8 00000000 */   nop
@@ -2466,7 +2466,7 @@ glabel func_00259810
     /* 15BDB0 0025BC30 700DA524 */  addiu      $a1, $a1, %lo(D_00700D70)
     /* 15BDB4 0025BC34 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15BDB8 0025BC38 2D388002 */  daddu      $a3, $s4, $zero
-    /* 15BDBC 0025BC3C DCD1060C */  jal        func_001B4770
+    /* 15BDBC 0025BC3C DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15BDC0 0025BC40 32000824 */   addiu     $t0, $zero, 0x32
     /* 15BDC4 0025BC44 00000000 */  nop
   .L0025BC48:
@@ -2505,7 +2505,7 @@ glabel func_00259810
     /* 15BE44 0025BCC4 700DA524 */  addiu      $a1, $a1, %lo(D_00700D70)
     /* 15BE48 0025BCC8 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15BE4C 0025BCCC 2D382002 */  daddu      $a3, $s1, $zero
-    /* 15BE50 0025BCD0 DCD1060C */  jal        func_001B4770
+    /* 15BE50 0025BCD0 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15BE54 0025BCD4 32000824 */   addiu     $t0, $zero, 0x32
     /* 15BE58 0025BCD8 5B000010 */  b          .L0025BE48
     /* 15BE5C 0025BCDC 00000000 */   nop
@@ -2567,7 +2567,7 @@ glabel func_00259810
     /* 15BF30 0025BDB0 700DA524 */  addiu      $a1, $a1, %lo(D_00700D70)
     /* 15BF34 0025BDB4 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15BF38 0025BDB8 2D382002 */  daddu      $a3, $s1, $zero
-    /* 15BF3C 0025BDBC DCD1060C */  jal        func_001B4770
+    /* 15BF3C 0025BDBC DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15BF40 0025BDC0 32000824 */   addiu     $t0, $zero, 0x32
     /* 15BF44 0025BDC4 1C000010 */  b          .L0025BE38
     /* 15BF48 0025BDC8 00000000 */   nop
@@ -2596,7 +2596,7 @@ glabel func_00259810
     /* 15BFA0 0025BE20 700DA524 */  addiu      $a1, $a1, %lo(D_00700D70)
     /* 15BFA4 0025BE24 800DC624 */  addiu      $a2, $a2, %lo(D_00700D80)
     /* 15BFA8 0025BE28 2D382002 */  daddu      $a3, $s1, $zero
-    /* 15BFAC 0025BE2C DCD1060C */  jal        func_001B4770
+    /* 15BFAC 0025BE2C DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 15BFB0 0025BE30 32000824 */   addiu     $t0, $zero, 0x32
     /* 15BFB4 0025BE34 00000000 */  nop
   .L0025BE38:

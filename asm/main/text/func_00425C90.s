@@ -17,9 +17,9 @@ glabel func_00425C90
     /* 325E20 00425CA0 2D888000 */  daddu      $s1, $a0, $zero
     /* 325E24 00425CA4 0C002012 */  beqz       $s1, .L00425CD8
     /* 325E28 00425CA8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 325E2C 00425CAC 6600023C */  lui        $v0, %hi(D_0065FC90)
+    /* 325E2C 00425CAC 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleOnEscalator)
     /* 325E30 00425CB0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 325E34 00425CB4 90FC4224 */  addiu      $v0, $v0, %lo(D_0065FC90)
+    /* 325E34 00425CB4 90FC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleOnEscalator)
     /* 325E38 00425CB8 1463100C */  jal        __dt__21CTaskSimpleStandStillFv
     /* 325E3C 00425CBC 000022AE */   sw        $v0, 0x0($s1)
     /* 325E40 00425CC0 3C141000 */  dsll32     $v0, $s0, 16

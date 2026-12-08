@@ -69,7 +69,7 @@ glabel ControlSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
     /* 351220 004510A0 2D202002 */  daddu      $a0, $s1, $zero
     /* 351224 004510A4 00008244 */  mtc1       $v0, $f0
     /* 351228 004510A8 20002CC6 */  lwc1       $f12, 0x20($s1)
-    /* 35122C 004510AC D442110C */  jal        func_00450B50
+    /* 35122C 004510AC D442110C */  jal        SelectMoveState__34CTaskComplexGoToPointAndStandStillCFP20CTaskSimpleGoToPointP4CPedff
     /* 351230 004510B0 60038046 */   cvt.s.w   $f13, $f0
     /* 351234 004510B4 0A000010 */  b          .L004510E0
     /* 351238 004510B8 00000000 */   nop
@@ -81,7 +81,7 @@ glabel ControlSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
     /* 35124C 004510CC 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 351250 004510D0 00688244 */  mtc1       $v0, $f13
     /* 351254 004510D4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 351258 004510D8 D442110C */  jal        func_00450B50
+    /* 351258 004510D8 D442110C */  jal        SelectMoveState__34CTaskComplexGoToPointAndStandStillCFP20CTaskSimpleGoToPointP4CPedff
     /* 35125C 004510DC 2D202002 */   daddu     $a0, $s1, $zero
   .L004510E0:
     /* 351260 004510E0 0800228E */  lw         $v0, 0x8($s1)

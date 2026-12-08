@@ -76,7 +76,7 @@ glabel func_004316C0
     /* 33192C 004317AC 0C004526 */   addiu     $a1, $s2, 0xC
     /* 331930 004317B0 2D204002 */  daddu      $a0, $s2, $zero
     /* 331934 004317B4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 331938 004317B8 F8C5100C */  jal        func_004317E0
+    /* 331938 004317B8 F8C5100C */  jal        CreateSubTask__20CTaskComplexCarDriveCFiP4CPed
     /* 33193C 004317BC C5020524 */   addiu     $a1, $zero, 0x2C5
     /* 331940 004317C0 2D804000 */  daddu      $s0, $v0, $zero
   .L004317C4:

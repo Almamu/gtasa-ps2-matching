@@ -50,7 +50,7 @@ glabel func_001B2A90
     /* B2C98 001B2B18 2B084300 */  sltu       $at, $v0, $v1
     /* B2C9C 001B2B1C 04002010 */  beqz       $at, .L001B2B30
     /* B2CA0 001B2B20 2D200002 */   daddu     $a0, $s0, $zero
-    /* B2CA4 001B2B24 D8C9060C */  jal        func_001B2760
+    /* B2CA4 001B2B24 D8C9060C */  jal        DoBurnEffect__7CObjectFv
     /* B2CA8 001B2B28 00000000 */   nop
     /* B2CAC 001B2B2C 00000000 */  nop
   .L001B2B30:

@@ -41,7 +41,7 @@ glabel func_0010B120
     /* B30C 0010B18C 2D204000 */  daddu      $a0, $v0, $zero
     /* B310 0010B190 90A1A524 */  addiu      $a1, $a1, %lo(__ct__27CAnimBlendStaticAssociationFv)
     /* B314 0010B194 C0A1C624 */  addiu      $a2, $a2, %lo(__dt__27CAnimBlendStaticAssociationFv)
-    /* B318 0010B198 6459150C */  jal        func_00556590
+    /* B318 0010B198 6459150C */  jal        __construct_new_array
     /* B31C 0010B19C 14000724 */   addiu     $a3, $zero, 0x14
     /* B320 0010B1A0 040042AE */  sw         $v0, 0x4($s2)
     /* B324 0010B1A4 080040AE */  sw         $zero, 0x8($s2)

@@ -1255,7 +1255,7 @@ glabel func_001FAF00
     /* FC230 001FC0B0 07006210 */  beq        $v1, $v0, .L001FC0D0
     /* FC234 001FC0B4 2D200000 */   daddu     $a0, $zero, $zero
     /* FC238 001FC0B8 A8A08527 */  addiu      $a1, $gp, %gp_rel(D_00665298)
-    /* FC23C 001FC0BC E81F0B0C */  jal        func_002C7FA0
+    /* FC23C 001FC0BC E81F0B0C */  jal        RequestSpecialModel__10CStreamingFiPCci
     /* FC240 001FC0C0 68000624 */   addiu     $a2, $zero, 0x68
     /* FC244 001FC0C4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* FC248 001FC0C8 01000424 */   addiu     $a0, $zero, 0x1

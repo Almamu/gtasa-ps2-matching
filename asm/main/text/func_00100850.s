@@ -83,7 +83,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* AD4 00100954 01000424 */   addiu     $a0, $zero, 0x1
     /* AD8 00100958 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* ADC 0010095C 2D288000 */   daddu     $a1, $a0, $zero
-    /* AE0 00100960 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* AE0 00100960 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* AE4 00100964 04004010 */  beqz       $v0, .L00100978
     /* AE8 00100968 00000000 */   nop
     /* AEC 0010096C 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
@@ -169,7 +169,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* C0C 00100A8C 01000424 */   addiu     $a0, $zero, 0x1
     /* C10 00100A90 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* C14 00100A94 2D288000 */   daddu     $a1, $a0, $zero
-    /* C18 00100A98 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* C18 00100A98 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* C1C 00100A9C 04004010 */  beqz       $v0, .L00100AB0
     /* C20 00100AA0 00000000 */   nop
     /* C24 00100AA4 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv

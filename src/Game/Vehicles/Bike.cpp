@@ -237,7 +237,7 @@ CBike::CBike(int nModelIndex, UInt8 CreatedBy)
     m_vecCOM.z = 0.1f;
 
     if (pHandling->fDragCoeff > 0.01f)
-        m_fAirResistance = pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS * 0.5f;
+        m_fAirResistance = 0.5f * pHandling->fDragCoeff / GAME_AIR_RESISTANCE_MASS;
     else
         m_fAirResistance = pHandling->fDragCoeff;
     m_fElasticity = 0.05f;
@@ -2168,8 +2168,8 @@ void CBike::ProcessControlCollisionCheck(bool bDoMovement)
     SkipPhysics();
 
     m_fTrueDistanceTravelled = 0.0f;
+    m_nPhysicalFlags.bHalfSpeedCollision = false;  // ahead of bSkipLineCol on the PS2
     m_nPhysicalFlags.bSkipLineCol = false;
-    m_nPhysicalFlags.bHalfSpeedCollision = false;
 
     for (int i = 0; i < NUM_BIKE_WHEEL_LINES; i++)
         m_aWheelRatios[i] = BILLS_EXTENSION_LIMIT;
@@ -2651,48 +2651,14 @@ void CBike::ProcessControlInputs(uint8 CtrlNum)
     else
         SetIsHandbrakeOn(CPad::GetPad(CtrlNum)->GetHandBrake());
 
-    if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering)
-    {
-        if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
-            CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y != 0.0f ||
-            (CMaths::Abs(fSteer) > 0.0f && CVehicle::m_nLastControlInput == 2 &&
-             CPad::GetPad(CtrlNum)->GetSteeringLeftRight() == 0 && CPad::GetPad(CtrlNum)->GetSteeringUpDown() == 0))
-        {
-            CVehicle::m_nLastControlInput = 2;
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    fSteer +=
+        (CTimer::GetTimeStep() * (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer)) *
+        BIKE_STEER_SMOOTH_RATE;
+    RideAnimData.m_fLeanFwd +=
+        CTimer::GetTimeStep() *
+        (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - RideAnimData.m_fLeanFwd) * 0.2f;
 
-            if (!CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-            {
-                fSteer += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x * BIKE_MOUSE_STEER_MULT;
-                RideAnimData.m_fLeanFwd += CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y * BIKE_MOUSE_STEER_MULT;
-            }
-
-            if (CMaths::Abs(fSteer) < BIKE_MOUSE_STEER_RETURN_LIMIT || CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-                fSteer *= CMaths::Pow(BIKE_MOUSE_STEER_RETURN_RATE, CTimer::GetTimeStep());
-
-            if (CMaths::Abs(RideAnimData.m_fLeanFwd) < BIKE_MOUSE_STEER_RETURN_LIMIT || CPad::GetPad(CtrlNum)->NewState.m_bVehicleMouseLook)
-                RideAnimData.m_fLeanFwd *= CMaths::Pow(BIKE_MOUSE_STEER_RETURN_RATE, CTimer::GetTimeStep());
-        }
-        else if (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() != 0 ||
-                 CPad::GetPad(CtrlNum)->GetSteeringUpDown() != 0 || CVehicle::m_nLastControlInput != 2)
-        {
-            CVehicle::m_nLastControlInput = 0;
-            fSteer +=
-                (CTimer::GetTimeStep() * (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer)) *
-                BIKE_STEER_SMOOTH_RATE;
-            RideAnimData.m_fLeanFwd +=
-                CTimer::GetTimeStep() *
-                (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - RideAnimData.m_fLeanFwd) * 0.2f;
-        }
-    }
-    else
-    {
-        fSteer +=
-            (CTimer::GetTimeStep() * (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer)) *
-            BIKE_STEER_SMOOTH_RATE;
-        RideAnimData.m_fLeanFwd +=
-            CTimer::GetTimeStep() *
-            (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - RideAnimData.m_fLeanFwd) * 0.2f;
-    }
 
     fSteer = CMaths::Min(CMaths::Max(fSteer, -1.0f), 1.0f);
     RideAnimData.m_fLeanFwd = CMaths::Min(CMaths::Max(RideAnimData.m_fLeanFwd, -1.0f), 1.0f);
@@ -2808,9 +2774,9 @@ void CBike::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
 
     KillPedsInVehicle();
 
-    m_nVehicleFlags.bLightsOn = false;
+    m_nVehicleFlags.bEngineOn = false;  // ahead of bLightsOn on the PS2, as in CHeli::BlowUpCar (0x32C710)
     OverrideLights = 0;
-    m_nVehicleFlags.bEngineOn = false;
+    m_nVehicleFlags.bLightsOn = false;
 
     ChangeLawEnforcerState(false);
 

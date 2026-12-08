@@ -25,9 +25,9 @@ glabel RpMaterialDestroy
     /* 27E250 0037E0D0 2D200002 */  daddu      $a0, $s0, $zero
     /* 27E254 0037E0D4 48F80D0C */  jal        RpMaterialSetTexture
     /* 27E258 0037E0D8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 27E25C 0037E0DC 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 27E25C 0037E0DC 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 27E260 0037E0E0 C011868F */  lw         $a2, %gp_rel(D_0066C3B0)($gp)
-    /* 27E264 0037E0E4 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 27E264 0037E0E4 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 27E268 0037E0E8 2D280002 */  daddu      $a1, $s0, $zero
     /* 27E26C 0037E0EC 2130C300 */  addu       $a2, $a2, $v1
     /* 27E270 0037E0F0 4801628C */  lw         $v0, 0x148($v1)

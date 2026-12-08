@@ -37,7 +37,7 @@ dlabel __vt__9CQuadBike
     /* 55D6DC 0065D55C 704E1400 */ .word func_00144E70
     /* 55D6E0 0065D560 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D6E4 0065D564 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
-    /* 55D6E8 0065D568 20E31700 */ .word func_0017E320
+    /* 55D6E8 0065D568 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55D6EC 0065D56C 50541400 */ .word func_00145450
     /* 55D6F0 0065D570 70541400 */ .word func_00145470
     /* 55D6F4 0065D574 F0541400 */ .word func_001454F0
@@ -57,7 +57,7 @@ dlabel __vt__9CQuadBike
     /* 55D72C 0065D5AC B0731500 */ .word func_001573B0
     /* 55D730 0065D5B0 A08A3D00 */ .word ProcessDrivingAnims__9CQuadBikeFP4CPedUc
     /* 55D734 0065D5B4 608E3D00 */ .word func_003D8E60
-    /* 55D738 0065D5B8 307C3D00 */ .word func_003D7C30
+    /* 55D738 0065D5B8 307C3D00 */ .word SetupSuspensionLines__9CQuadBikeFv
     /* 55D73C 0065D5BC 90481400 */ .word func_00144890
     /* 55D740 0065D5C0 308D3D00 */ .word Fix__9CQuadBikeFv
     /* 55D744 0065D5C4 108E3D00 */ .word SetupDamageAfterLoad__9CQuadBikeFv
@@ -70,7 +70,7 @@ dlabel __vt__9CQuadBike
     /* 55D760 0065D5E0 90BF1600 */ .word func_0016BF90
     /* 55D764 0065D5E4 E0A11500 */ .word func_0015A1E0
     /* 55D768 0065D5E8 90A21500 */ .word func_0015A290
-    /* 55D76C 0065D5EC E0A51500 */ .word func_0015A5E0
+    /* 55D76C 0065D5EC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55D770 0065D5F0 C0A81500 */ .word func_0015A8C0
     /* 55D774 0065D5F4 E0DE1500 */ .word func_0015DEE0
     /* 55D778 0065D5F8 20518900 */ .word 0x00895120

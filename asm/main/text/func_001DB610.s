@@ -480,7 +480,7 @@ glabel FlyAIPlaneInCertainDirection__8CCarCtrlFP6CPlane
     /* DBE28 001DBCA8 32000146 */  c.eq.s     $f0, $f1
     /* DBE2C 001DBCAC 08000145 */  bc1t       .L001DBCD0
     /* DBE30 001DBCB0 2D800000 */   daddu     $s0, $zero, $zero
-    /* DBE34 001DBCB4 BC760C0C */  jal        func_0031DAF0
+    /* DBE34 001DBCB4 BC760C0C */  jal        SetGearUp__6CPlaneFv
     /* DBE38 001DBCB8 2D206002 */   daddu     $a0, $s3, $zero
     /* DBE3C 001DBCBC 04000010 */  b          .L001DBCD0
     /* DBE40 001DBCC0 00000000 */   nop

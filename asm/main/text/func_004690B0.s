@@ -489,7 +489,7 @@ glabel func_004690B0
     /* 3698F4 00469774 0B000045 */  bc1f       .L004697A4
     /* 3698F8 00469778 3A010324 */   addiu     $v1, $zero, 0x13A
     /* 3698FC 0046977C 00608044 */  mtc1       $zero, $f12
-    /* 369900 00469780 C42A040C */  jal        func_0010AB10
+    /* 369900 00469780 C42A040C */  jal        Start__21CAnimBlendAssociationFf
     /* 369904 00469784 2D200002 */   daddu     $a0, $s0, $zero
     /* 369908 00469788 2D202002 */  daddu      $a0, $s1, $zero
     /* 36990C 0046978C 949F060C */  jal        func_001A7E50

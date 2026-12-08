@@ -63,15 +63,15 @@ glabel func_003FBDF0
     /* 2FC028 003FBEA8 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FC02C 003FBEAC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FC030 003FBEB0 0C008010 */  beqz       $a0, .L003FBEE4
-    /* 2FC034 003FBEB4 6500013C */   lui       $at, %hi(D_00651E98)
+    /* 2FC034 003FBEB4 6500013C */   lui       $at, %hi(ms_iFleeTime__27CTaskComplexSmartFleeEntity)
     /* 2FC038 003FBEB8 3442023C */  lui        $v0, (0x42340000 >> 16)
-    /* 2FC03C 003FBEBC 981E278C */  lw         $a3, %lo(D_00651E98)($at)
+    /* 2FC03C 003FBEBC 981E278C */  lw         $a3, %lo(ms_iFleeTime__27CTaskComplexSmartFleeEntity)($at)
     /* 2FC040 003FBEC0 00608244 */  mtc1       $v0, $f12
     /* 2FC044 003FBEC4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FC048 003FBEC8 6500013C */  lui        $at, %hi(D_00651EA0)
-    /* 2FC04C 003FBECC A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
-    /* 2FC050 003FBED0 6500013C */  lui        $at, %hi(D_00651EA8)
-    /* 2FC054 003FBED4 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
+    /* 2FC048 003FBEC8 6500013C */  lui        $at, %hi(ms_iEntityPosCheckPeriod__27CTaskComplexSmartFleeEntity)
+    /* 2FC04C 003FBECC A01E288C */  lw         $t0, %lo(ms_iEntityPosCheckPeriod__27CTaskComplexSmartFleeEntity)($at)
+    /* 2FC050 003FBED0 6500013C */  lui        $at, %hi(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)
+    /* 2FC054 003FBED4 A81E2DC4 */  lwc1       $f13, %lo(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)($at)
     /* 2FC058 003FBED8 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2FC05C 003FBEDC 01000624 */   addiu     $a2, $zero, 0x1
     /* 2FC060 003FBEE0 2D204000 */  daddu      $a0, $v0, $zero

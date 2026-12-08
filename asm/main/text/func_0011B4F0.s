@@ -229,15 +229,15 @@ glabel func_0011B4F0
     /* 1B9C4 0011B844 02005494 */  lhu        $s4, 0x2($v0)
     /* 1B9C8 0011B848 04005694 */  lhu        $s6, 0x4($v0)
     /* 1B9CC 0011B84C 00004694 */  lhu        $a2, 0x0($v0)
-    /* 1B9D0 0011B850 50AF040C */  jal        func_0012BD40
+    /* 1B9D0 0011B850 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 1B9D4 0011B854 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 1B9D8 0011B858 FFFF8632 */  andi       $a2, $s4, 0xFFFF
     /* 1B9DC 0011B85C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1B9E0 0011B860 50AF040C */  jal        func_0012BD40
+    /* 1B9E0 0011B860 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 1B9E4 0011B864 2D282002 */   daddu     $a1, $s1, $zero
     /* 1B9E8 0011B868 FFFFC632 */  andi       $a2, $s6, 0xFFFF
     /* 1B9EC 0011B86C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1B9F0 0011B870 50AF040C */  jal        func_0012BD40
+    /* 1B9F0 0011B870 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 1B9F4 0011B874 2D280002 */   daddu     $a1, $s0, $zero
     /* 1B9F8 0011B878 1800638E */  lw         $v1, 0x18($s3)
     /* 1B9FC 0011B87C E000A427 */  addiu      $a0, $sp, 0xE0

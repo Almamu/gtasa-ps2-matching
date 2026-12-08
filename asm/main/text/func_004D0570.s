@@ -81,7 +81,7 @@ glabel func_004D0570
     /* 3D07F8 004D0678 000003A6 */   sh        $v1, 0x0($s0)
     /* 3D07FC 004D067C 00000000 */  nop
   .L004D0680:
-    /* 3D0800 004D0680 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 3D0800 004D0680 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 3D0804 004D0684 30CB040C */  jal        func_00132CC0
     /* 3D0808 004D0688 2D286002 */   daddu     $a1, $s3, $zero
     /* 3D080C 004D068C 3C0022AE */  sw         $v0, 0x3C($s1)

@@ -19,7 +19,7 @@ glabel func_001B5730
     /* B58C8 001B5748 2D988000 */  daddu      $s3, $a0, $zero
     /* B58CC 001B574C 1000B17F */  sq         $s1, 0x10($sp)
     /* B58D0 001B5750 0000B07F */  sq         $s0, 0x0($sp)
-    /* B58D4 001B5754 3408928F */  lw         $s2, %gp_rel(D_0066BA24)($gp)
+    /* B58D4 001B5754 3408928F */  lw         $s2, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* B58D8 001B5758 0800518E */  lw         $s1, 0x8($s2)
     /* B58DC 001B575C 22000010 */  b          .L001B57E8
     /* B58E0 001B5760 18802302 */   mult      $s0, $s1, $v1

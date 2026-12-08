@@ -31,7 +31,7 @@ glabel func_0051E4D0
   .L0051E518:
     /* 41E698 0051E518 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
     /* 41E69C 0051E51C 00000000 */   nop
-    /* 41E6A0 0051E520 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
+    /* 41E6A0 0051E520 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 41E6A4 0051E524 2B200200 */  sltu       $a0, $zero, $v0
     /* 41E6A8 0051E528 0B046014 */  bnez       $v1, .L0051F558
     /* 41E6AC 0051E52C 041784A3 */   sb        $a0, %gp_rel(bIsPlayerOnAMission__9CGangWars)($gp)

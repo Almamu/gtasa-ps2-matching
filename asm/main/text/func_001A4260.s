@@ -669,7 +669,7 @@ glabel func_001A4260
   .L001A4B98:
     /* A4D18 001A4B98 01FF4014 */  bnez       $v0, .L001A47A0
     /* A4D1C 001A4B9C FFFF5226 */   addiu     $s2, $s2, -0x1
-    /* A4D20 001A4BA0 3408948F */  lw         $s4, %gp_rel(D_0066BA24)($gp)
+    /* A4D20 001A4BA0 3408948F */  lw         $s4, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* A4D24 001A4BA4 33000010 */  b          .L001A4C74
     /* A4D28 001A4BA8 0800928E */   lw        $s2, 0x8($s4)
   .L001A4BAC:

@@ -78,7 +78,7 @@ glabel __nwa__FUi
     /* 1C70 00101AF0 01000424 */   addiu     $a0, $zero, 0x1
     /* 1C74 00101AF4 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 1C78 00101AF8 2D288000 */   daddu     $a1, $a0, $zero
-    /* 1C7C 00101AFC 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 1C7C 00101AFC 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1C80 00101B00 03004010 */  beqz       $v0, .L00101B10
     /* 1C84 00101B04 00000000 */   nop
     /* 1C88 00101B08 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv

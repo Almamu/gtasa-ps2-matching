@@ -27,7 +27,7 @@ glabel func_008991D0
     /* B888 00899208 68F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A358)
     /* B88C 0089920C 2A44150C */  jal        sscanf
     /* B890 00899210 5C01A627 */   addiu     $a2, $sp, 0x15C
-    /* B894 00899214 88540F0C */  jal        func_003D5220
+    /* B894 00899214 88540F0C */  jal        __nw__12FxSystemBP_cFUi
     /* B898 00899218 24000424 */   addiu     $a0, $zero, 0x24
     /* B89C 0089921C 2D804000 */  daddu      $s0, $v0, $zero
     /* B8A0 00899220 05000012 */  beqz       $s0, .L00899238

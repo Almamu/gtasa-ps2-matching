@@ -59,7 +59,7 @@ glabel func_00525800
     /* 425A28 005258A8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425A2C 005258AC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425A30 005258B0 CCFE070C */  jal        func_001FFB30
-    /* 425A34 005258B4 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425A34 005258B4 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425A38 005258B8 13004010 */  beqz       $v0, .L00525908
     /* 425A3C 005258BC 2D800000 */   daddu     $s0, $zero, $zero
     /* 425A40 005258C0 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -95,7 +95,7 @@ glabel func_00525800
     /* 425AA8 00525928 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425AAC 0052592C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425AB0 00525930 CCFE070C */  jal        func_001FFB30
-    /* 425AB4 00525934 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425AB4 00525934 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425AB8 00525938 03004010 */  beqz       $v0, .L00525948
     /* 425ABC 0052593C FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 425AC0 00525940 440143A0 */  sb         $v1, 0x144($v0)
@@ -137,7 +137,7 @@ glabel func_00525800
     /* 425B34 005259B4 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 425B38 005259B8 B0E02690 */  lbu        $a2, %lo(D_006FE0B0)($at)
     /* 425B3C 005259BC 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 425B40 005259C0 A006160C */  jal        func_00581A80
+    /* 425B40 005259C0 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 425B44 005259C4 80B9A524 */   addiu     $a1, $a1, %lo(D_0088B980)
     /* 425B48 005259C8 3001A793 */  lbu        $a3, 0x130($sp)
     /* 425B4C 005259CC 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -163,7 +163,7 @@ glabel func_00525800
     /* 425B98 00525A18 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425B9C 00525A1C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425BA0 00525A20 CCFE070C */  jal        func_001FFB30
-    /* 425BA4 00525A24 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425BA4 00525A24 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425BA8 00525A28 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425BAC 00525A2C B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 425BB0 00525A30 05006010 */  beqz       $v1, .L00525A48
@@ -204,7 +204,7 @@ glabel func_00525800
     /* 425C30 00525AB0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425C34 00525AB4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425C38 00525AB8 CCFE070C */  jal        func_001FFB30
-    /* 425C3C 00525ABC 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425C3C 00525ABC 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425C40 00525AC0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425C44 00525AC4 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
     /* 425C48 00525AC8 3801A0E7 */  swc1       $f0, 0x138($sp)
@@ -217,7 +217,7 @@ glabel func_00525800
     /* 425C60 00525AE0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425C64 00525AE4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425C68 00525AE8 CCFE070C */  jal        func_001FFB30
-    /* 425C6C 00525AEC 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425C6C 00525AEC 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425C70 00525AF0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425C74 00525AF4 2D204002 */  daddu      $a0, $s2, $zero
     /* 425C78 00525AF8 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
@@ -238,7 +238,7 @@ glabel func_00525800
     /* 425CB0 00525B30 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425CB4 00525B34 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425CB8 00525B38 CCFE070C */  jal        func_001FFB30
-    /* 425CBC 00525B3C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425CBC 00525B3C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425CC0 00525B40 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425CC4 00525B44 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
     /* 425CC8 00525B48 3801A0E7 */  swc1       $f0, 0x138($sp)
@@ -251,7 +251,7 @@ glabel func_00525800
     /* 425CE0 00525B60 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425CE4 00525B64 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425CE8 00525B68 CCFE070C */  jal        func_001FFB30
-    /* 425CEC 00525B6C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425CEC 00525B6C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425CF0 00525B70 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425CF4 00525B74 2D204002 */  daddu      $a0, $s2, $zero
     /* 425CF8 00525B78 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
@@ -280,13 +280,13 @@ glabel func_00525800
     /* 425D48 00525BC8 88500A0C */  jal        func_00294220
     /* 425D4C 00525BCC 02000524 */   addiu     $a1, $zero, 0x2
     /* 425D50 00525BD0 3C240200 */  dsll32     $a0, $v0, 16
-    /* 425D54 00525BD4 6C8B140C */  jal        func_00522DB0
+    /* 425D54 00525BD4 6C8B140C */  jal        SetSpecificZoneToTriggerGangWar__9CGangWarsFi
     /* 425D58 00525BD8 3F240400 */   dsra32    $a0, $a0, 16
     /* 425D5C 00525BDC 52060010 */  b          .L00527528
     /* 425D60 00525BE0 2D100000 */   daddu     $v0, $zero, $zero
     /* 425D64 00525BE4 00000000 */  nop
   jlabel .L00525BE8
-    /* 425D68 00525BE8 688B140C */  jal        func_00522DA0
+    /* 425D68 00525BE8 688B140C */  jal        ClearSpecificZonesToTriggerGangWar__9CGangWarsFv
     /* 425D6C 00525BEC 00000000 */   nop
     /* 425D70 00525BF0 4D060010 */  b          .L00527528
     /* 425D74 00525BF4 2D100000 */   daddu     $v0, $zero, $zero
@@ -402,7 +402,7 @@ glabel func_00525800
     /* 425F00 00525D80 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425F04 00525D84 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 425F08 00525D88 CCFE070C */  jal        func_001FFB30
-    /* 425F0C 00525D8C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 425F0C 00525D8C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 425F10 00525D90 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425F14 00525D94 B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 425F18 00525D98 09006010 */  beqz       $v1, .L00525DC0
@@ -661,7 +661,7 @@ glabel func_00525800
     /* 4262B8 00526138 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 4262BC 0052613C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* 4262C0 00526140 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4262C4 00526144 F0AA070C */  jal        func_001EABC0
+    /* 4262C4 00526144 F0AA070C */  jal        SwitchPedRoadsOffInArea__9CPathFindFffffffbb
     /* 4262C8 00526148 01000624 */   addiu     $a2, $zero, 0x1
     /* 4262CC 0052614C F6040010 */  b          .L00527528
     /* 4262D0 00526150 2D100000 */   daddu     $v0, $zero, $zero
@@ -808,9 +808,9 @@ glabel func_00525800
     /* 4264DC 0052635C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 4264E0 00526360 3C140200 */  dsll32     $v0, $v0, 16
     /* 4264E4 00526364 B4E02684 */  lh         $a2, %lo(D_006FE0B4)($at)
-    /* 4264E8 00526368 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 4264E8 00526368 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 4264EC 0052636C 3F140200 */  dsra32     $v0, $v0, 16
-    /* 4264F0 00526370 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 4264F0 00526370 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 4264F4 00526374 2D400000 */  daddu      $t0, $zero, $zero
     /* 4264F8 00526378 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 4264FC 0052637C B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
@@ -851,9 +851,9 @@ glabel func_00525800
     /* 426580 00526400 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 426584 00526404 BCE020C4 */  lwc1       $f0, %lo(D_006FE0BC)($at)
     /* 426588 00526408 3C340300 */  dsll32     $a2, $v1, 16
-    /* 42658C 0052640C 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 42658C 0052640C 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 426590 00526410 3F340600 */  dsra32     $a2, $a2, 16
-    /* 426594 00526414 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 426594 00526414 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 426598 00526418 01000824 */  addiu      $t0, $zero, 0x1
     /* 42659C 0052641C 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 4265A0 00526420 B0E02584 */  lh         $a1, %lo(D_006FE0B0)($at)
@@ -1201,7 +1201,7 @@ glabel func_00525800
     /* 426A90 00526910 DCFE070C */  jal        func_001FFB70
     /* 426A94 00526914 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 426A98 00526918 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 426A9C 0052691C 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 426A9C 0052691C 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 426AA0 00526920 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 426AA4 00526924 CCFE070C */  jal        func_001FFB30
     /* 426AA8 00526928 2D804000 */   daddu     $s0, $v0, $zero
@@ -1792,7 +1792,7 @@ glabel func_00525800
     /* 427328 005271A8 0F000010 */  b          .L005271E8
     /* 42732C 005271AC 00000000 */   nop
   .L005271B0:
-    /* 427330 005271B0 D8C59097 */  lhu        $s0, %gp_rel(D_006677C8)($gp)
+    /* 427330 005271B0 D8C59097 */  lhu        $s0, %gp_rel(MI_HORSESHOE)($gp)
     /* 427334 005271B4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 427338 005271B8 F2000424 */  addiu      $a0, $zero, 0xF2
     /* 42733C 005271BC 00608244 */  mtc1       $v0, $f12
@@ -1801,7 +1801,7 @@ glabel func_00525800
     /* 427348 005271C8 07000010 */  b          .L005271E8
     /* 42734C 005271CC 00000000 */   nop
   .L005271D0:
-    /* 427350 005271D0 D4C59097 */  lhu        $s0, %gp_rel(D_006677C4)($gp)
+    /* 427350 005271D0 D4C59097 */  lhu        $s0, %gp_rel(MI_OYSTER)($gp)
     /* 427354 005271D4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 427358 005271D8 F4000424 */  addiu      $a0, $zero, 0xF4
     /* 42735C 005271DC 00608244 */  mtc1       $v0, $f12
@@ -1851,7 +1851,7 @@ glabel func_00525800
     /* 427400 00527280 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 427404 00527284 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 427408 00527288 CCFE070C */  jal        func_001FFB30
-    /* 42740C 0052728C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 42740C 0052728C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 427410 00527290 1C004390 */  lbu        $v1, 0x1C($v0)
     /* 427414 00527294 7C1F0300 */  dsll32     $v1, $v1, 29
     /* 427418 00527298 FE1F0300 */  dsrl32     $v1, $v1, 31
@@ -1920,7 +1920,7 @@ glabel func_00525800
     /* 42750C 0052738C 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 427510 00527390 00708344 */  mtc1       $v1, $f14
     /* 427514 00527394 00788244 */  mtc1       $v0, $f15
-    /* 427518 00527398 7C560F0C */  jal        func_003D59F0
+    /* 427518 00527398 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 42751C 0052739C 2D400000 */   daddu     $t0, $zero, $zero
     /* 427520 005273A0 61000010 */  b          .L00527528
     /* 427524 005273A4 2D100000 */   daddu     $v0, $zero, $zero

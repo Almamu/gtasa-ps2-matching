@@ -92,22 +92,22 @@ glabel func_004166C0
     /* 316968 004167E8 3800A1E7 */  swc1       $f1, 0x38($sp)
     /* 31696C 004167EC 440040E4 */  swc1       $f0, 0x44($v0)
     /* 316970 004167F0 3800A0C7 */  lwc1       $f0, 0x38($sp)
-    /* 316974 004167F4 F07C100C */  jal        func_0041F3C0
+    /* 316974 004167F4 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 316978 004167F8 480040E4 */   swc1      $f0, 0x48($v0)
     /* 31697C 004167FC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316980 00416800 28000424 */   addiu     $a0, $zero, 0x28
     /* 316984 00416804 09004010 */  beqz       $v0, .L0041682C
     /* 316988 00416808 2D284000 */   daddu     $a1, $v0, $zero
-    /* 31698C 0041680C 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 31698C 0041680C 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 316990 00416810 1000258E */  lw         $a1, 0x10($s1)
-    /* 316994 00416814 F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 316998 00416818 6500013C */  lui        $at, %hi(D_00651300)
-    /* 31699C 0041681C 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 316994 00416814 F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 316998 00416818 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 31699C 0041681C 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3169A0 00416820 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3169A4 00416824 2D204000 */   daddu     $a0, $v0, $zero
     /* 3169A8 00416828 2D284000 */  daddu      $a1, $v0, $zero
   .L0041682C:
-    /* 3169AC 0041682C F07C100C */  jal        func_0041F3C0
+    /* 3169AC 0041682C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3169B0 00416830 2D200002 */   daddu     $a0, $s0, $zero
     /* 3169B4 00416834 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3169B8 00416838 20000424 */   addiu     $a0, $zero, 0x20
@@ -122,7 +122,7 @@ glabel func_004166C0
     /* 3169DC 0041685C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3169E0 00416860 2D284000 */  daddu      $a1, $v0, $zero
   .L00416864:
-    /* 3169E4 00416864 F07C100C */  jal        func_0041F3C0
+    /* 3169E4 00416864 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3169E8 00416868 2D200002 */   daddu     $a0, $s0, $zero
     /* 3169EC 0041686C 6600033C */  lui        $v1, %hi(__vt__24CEntitySeekPosCalculator)
     /* 3169F0 00416870 2D100002 */  daddu      $v0, $s0, $zero

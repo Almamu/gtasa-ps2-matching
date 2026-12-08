@@ -133,11 +133,11 @@ glabel CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 37788C 0047770C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 377890 00477710 06050046 */   mov.s     $f20, $f0
     /* 377894 00477714 08004010 */  beqz       $v0, .L00477738
-    /* 377898 00477718 6500013C */   lui       $at, %hi(D_006512F8)
+    /* 377898 00477718 6500013C */   lui       $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 37789C 0047771C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3778A0 00477720 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
-    /* 3778A4 00477724 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3778A8 00477728 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 3778A0 00477720 F8122DC4 */  lwc1       $f13, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 3778A4 00477724 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3778A8 00477728 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3778AC 0047772C C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 3778B0 00477730 06A30046 */   mov.s     $f12, $f20
     /* 3778B4 00477734 00000000 */  nop
@@ -170,16 +170,16 @@ glabel CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 377910 00477790 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 377914 00477794 40000424 */   addiu     $a0, $zero, 0x40
     /* 377918 00477798 0D004010 */  beqz       $v0, .L004777D0
-    /* 37791C 0047779C 6500013C */   lui       $at, %hi(D_00651E90)
+    /* 37791C 0047779C 6500013C */   lui       $at, %hi(ms_fSafeDistance__27CTaskComplexSmartFleeEntity)
     /* 377920 004777A0 0C00458E */  lw         $a1, 0xC($s2)
-    /* 377924 004777A4 901E2CC4 */  lwc1       $f12, %lo(D_00651E90)($at)
+    /* 377924 004777A4 901E2CC4 */  lwc1       $f12, %lo(ms_fSafeDistance__27CTaskComplexSmartFleeEntity)($at)
     /* 377928 004777A8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 37792C 004777AC 6500013C */  lui        $at, %hi(D_00651E98)
-    /* 377930 004777B0 981E278C */  lw         $a3, %lo(D_00651E98)($at)
-    /* 377934 004777B4 6500013C */  lui        $at, %hi(D_00651EA0)
-    /* 377938 004777B8 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
-    /* 37793C 004777BC 6500013C */  lui        $at, %hi(D_00651EA8)
-    /* 377940 004777C0 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
+    /* 37792C 004777AC 6500013C */  lui        $at, %hi(ms_iFleeTime__27CTaskComplexSmartFleeEntity)
+    /* 377930 004777B0 981E278C */  lw         $a3, %lo(ms_iFleeTime__27CTaskComplexSmartFleeEntity)($at)
+    /* 377934 004777B4 6500013C */  lui        $at, %hi(ms_iEntityPosCheckPeriod__27CTaskComplexSmartFleeEntity)
+    /* 377938 004777B8 A01E288C */  lw         $t0, %lo(ms_iEntityPosCheckPeriod__27CTaskComplexSmartFleeEntity)($at)
+    /* 37793C 004777BC 6500013C */  lui        $at, %hi(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)
+    /* 377940 004777C0 A81E2DC4 */  lwc1       $f13, %lo(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)($at)
     /* 377944 004777C4 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 377948 004777C8 2D300000 */   daddu     $a2, $zero, $zero
     /* 37794C 004777CC 00000000 */  nop

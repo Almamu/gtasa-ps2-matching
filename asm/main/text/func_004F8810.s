@@ -17,8 +17,8 @@ glabel func_004F8810
     /* 3F89A0 004F8820 2D888000 */  daddu      $s1, $a0, $zero
     /* 3F89A4 004F8824 1C002012 */  beqz       $s1, .L004F8898
     /* 3F89A8 004F8828 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3F89AC 004F882C 6600023C */  lui        $v0, %hi(D_00662EE0)
-    /* 3F89B0 004F8830 E02E4224 */  addiu      $v0, $v0, %lo(D_00662EE0)
+    /* 3F89AC 004F882C 6600023C */  lui        $v0, %hi(__vt__41CTaskAllocatorKillThreatsBasicRandomGroup)
+    /* 3F89B0 004F8830 E02E4224 */  addiu      $v0, $v0, %lo(__vt__41CTaskAllocatorKillThreatsBasicRandomGroup)
     /* 3F89B4 004F8834 10002012 */  beqz       $s1, .L004F8878
     /* 3F89B8 004F8838 000022AE */   sw        $v0, 0x0($s1)
     /* 3F89BC 004F883C 6600023C */  lui        $v0, %hi(D_00662F00)

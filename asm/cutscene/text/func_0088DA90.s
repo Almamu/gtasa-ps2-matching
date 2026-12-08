@@ -859,7 +859,7 @@ glabel func_0088DA90
     /* D8C 0088E70C 000022AE */  sw         $v0, 0x0($s1)
     /* D90 0088E710 2D284002 */  daddu      $a1, $s2, $zero
     /* D94 0088E714 0000248E */  lw         $a0, 0x0($s1)
-    /* D98 0088E718 E81F0B0C */  jal        func_002C7FA0
+    /* D98 0088E718 E81F0B0C */  jal        RequestSpecialModel__10CStreamingFiPCci
     /* D9C 0088E71C 70000624 */   addiu     $a2, $zero, 0x70
     /* DA0 0088E720 01009426 */  addiu      $s4, $s4, 0x1
     /* DA4 0088E724 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming)

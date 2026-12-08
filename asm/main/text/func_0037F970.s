@@ -11,7 +11,7 @@ nonmatching func_0037F970, 0x108
 
 glabel func_0037F970
     /* 27FAF0 0037F970 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 27FAF4 0037F974 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 27FAF4 0037F974 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 27FAF8 0037F978 6000B07F */  sq         $s0, 0x60($sp)
     /* 27FAFC 0037F97C 0300053C */  lui        $a1, (0x30502 >> 16)
     /* 27FB00 0037F980 4000B27F */  sq         $s2, 0x40($sp)
@@ -19,7 +19,7 @@ glabel func_0037F970
     /* 27FB08 0037F988 3000B37F */  sq         $s3, 0x30($sp)
     /* 27FB0C 0037F98C 2D908000 */  daddu      $s2, $a0, $zero
     /* 27FB10 0037F990 5000B17F */  sq         $s1, 0x50($sp)
-    /* 27FB14 0037F994 B0505324 */  addiu      $s3, $v0, %lo(D_008250B0)
+    /* 27FB14 0037F994 B0505324 */  addiu      $s3, $v0, %lo(ourGlobals)
     /* 27FB18 0037F998 2000BFFF */  sd         $ra, 0x20($sp)
     /* 27FB1C 0037F99C 4401628E */  lw         $v0, 0x144($s3)
     /* 27FB20 0037F9A0 09F84000 */  jalr       $v0

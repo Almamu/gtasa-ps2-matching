@@ -20,7 +20,7 @@ glabel func_00425500
     /* 32569C 0042551C 00000000 */   nop
     /* 3256A0 00425520 0C00058E */  lw         $a1, 0xC($s0)
     /* 3256A4 00425524 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 3256A8 00425528 A472100C */  jal        func_0041CA90
+    /* 3256A8 00425528 A472100C */  jal        __ct__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFif
     /* 3256AC 0042552C 2D204000 */   daddu     $a0, $v0, $zero
   .L00425530:
     /* 3256B0 00425530 1000BFDF */  ld         $ra, 0x10($sp)

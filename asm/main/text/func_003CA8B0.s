@@ -311,7 +311,7 @@ glabel func_003CA8B0
     /* 2CAE9C 003CAD1C 3803A227 */  addiu      $v0, $sp, 0x338
     /* 2CAEA0 003CAD20 000040AC */  sw         $zero, 0x0($v0)
     /* 2CAEA4 003CAD24 8007248C */  lw         $a0, %lo(D_00840780)($at)
-    /* 2CAEA8 003CAD28 7C560F0C */  jal        func_003D59F0
+    /* 2CAEA8 003CAD28 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 2CAEAC 003CAD2C 2D400000 */   daddu     $t0, $zero, $zero
   .L003CAD30:
     /* 2CAEB0 003CAD30 7001A227 */  addiu      $v0, $sp, 0x170

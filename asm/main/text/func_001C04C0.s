@@ -13,7 +13,7 @@ glabel func_001C04C0
     /* C0640 001C04C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* C0644 001C04C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* C0648 001C04C8 0000B07F */  sq         $s0, 0x0($sp)
-    /* C064C 001C04CC 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* C064C 001C04CC 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* C0650 001C04D0 03006010 */  beqz       $v1, .L001C04E0
     /* C0654 001C04D4 02000324 */   addiu     $v1, $zero, 0x2
     /* C0658 001C04D8 53000010 */  b          .L001C0628

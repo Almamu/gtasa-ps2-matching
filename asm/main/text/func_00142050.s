@@ -15,7 +15,7 @@ glabel func_00142050
     /* 421D8 00142058 0000B07F */  sq         $s0, 0x0($sp)
     /* 421DC 0014205C 08A3050C */  jal        SetModelIndex__8CVehicleFUi
     /* 421E0 00142060 2D808000 */   daddu     $s0, $a0, $zero
-    /* 421E4 00142064 2008050C */  jal        func_00142080
+    /* 421E4 00142064 2008050C */  jal        SetupModelNodes__11CAutomobileFv
     /* 421E8 00142068 2D200002 */   daddu     $a0, $s0, $zero
     /* 421EC 0014206C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 421F0 00142070 0000B07B */  lq         $s0, 0x0($sp)

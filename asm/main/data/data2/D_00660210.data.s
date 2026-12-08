@@ -10,7 +10,7 @@ dlabel __vt__33CTaskComplexEnterCarAsDriverTimed
     /* 560390 00660210 00000000 */ .word 0x00000000
     /* 560394 00660214 00000000 */ .word 0x00000000
     /* 560398 00660218 B0A44200 */ .word func_0042A4B0
-    /* 56039C 0066021C C03C4300 */ .word func_00433CC0
+    /* 56039C 0066021C C03C4300 */ .word Clone__33CTaskComplexEnterCarAsDriverTimedCFv
     /* 5603A0 00660220 70B02B00 */ .word func_002BB070
     /* 5603A4 00660224 80B02B00 */ .word func_002BB080
     /* 5603A8 00660228 103D4300 */ .word func_00433D10
@@ -19,7 +19,7 @@ dlabel __vt__33CTaskComplexEnterCarAsDriverTimed
     /* 5603B4 00660234 20CC3F00 */ .word func_003FCC20
     /* 5603B8 00660238 00A64200 */ .word func_0042A600
     /* 5603BC 0066023C 10A64200 */ .word func_0042A610
-    /* 5603C0 00660240 80A64200 */ .word func_0042A680
+    /* 5603C0 00660240 80A64200 */ .word ControlSubTask__33CTaskComplexEnterCarAsDriverTimedFP4CPed
     /* 5603C4 00660244 00000000 */ .word 0x00000000
     /* 5603C8 00660248 00000000 */ .word 0x00000000
     /* 5603CC 0066024C 00000000 */ .word 0x00000000

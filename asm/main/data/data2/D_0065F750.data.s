@@ -10,7 +10,7 @@ dlabel __vt__20CTaskComplexSunbathe
     /* 55F8D0 0065F750 00000000 */ .word 0x00000000
     /* 55F8D4 0065F754 00000000 */ .word 0x00000000
     /* 55F8D8 0065F758 F0D14100 */ .word func_0041D1F0
-    /* 55F8DC 0065F75C F04F4200 */ .word func_00424FF0
+    /* 55F8DC 0065F75C F04F4200 */ .word Clone__20CTaskComplexSunbatheCFv
     /* 55F8E0 0065F760 70B02B00 */ .word func_002BB070
     /* 55F8E4 0065F764 80B02B00 */ .word func_002BB080
     /* 55F8E8 0065F768 30504200 */ .word func_00425030

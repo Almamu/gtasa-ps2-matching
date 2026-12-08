@@ -1,4 +1,4 @@
-// PC's layout, which is 0x308 bytes here and differs from Android's from m_aDirtMaterials on.
+// PC's layout but for the PS2's differences (no material lists, 16-aligned upgrade quaternions): 0xb8 bytes here (PC: 0x308)
 #pragma once
 
 #include <rwcore.h>
@@ -34,10 +34,12 @@ enum VehicleType
     VEHICLE_TYPE_TRAILER,
 };
 
+// 0x30 bytes on the PS2 (PC: 0x20), its quaternion 16-aligned: CVehicle::AddUpgrade (0x177A30) steps through
+// CVehicleStructure's m_upgrades from 0xc0 by 0x30 and reads parentCompId at 0x20
 struct UpgradePosnDesc
 {
     CVector posn;
-    CQuaternion quat;
+    CQuaternion quat __attribute__((aligned(16)));
     int32 parentCompId;
 };
 
@@ -232,10 +234,10 @@ public:
     {
     public:
         CVector m_positions[VEHICLE_MAX_POSNS];  // 0x0
-        UpgradePosnDesc m_upgrades[VEH_UPGRADE_MAX];  // 0xb4
-        RpAtomic *m_pXtraAtomic[NUM_VEHICLE_EXTRAS];  // 0x2f4
-        int8 m_numXtraAtomics;  // 0x30c
-        uint32 m_nFlagDamageModelsAvailable;  // 0x310
+        UpgradePosnDesc m_upgrades[VEH_UPGRADE_MAX];  // 0xc0
+        RpAtomic *m_pXtraAtomic[NUM_VEHICLE_EXTRAS];  // 0x420
+        int8 m_numXtraAtomics;  // 0x438
+        uint32 m_nFlagDamageModelsAvailable;  // 0x43c
         static CPool<CVehicleModelInfo::CVehicleStructure, CVehicleModelInfo::CVehicleStructure> *m_pInfoPool;
         CVehicleStructure();
         ~CVehicleStructure();
@@ -245,23 +247,18 @@ public:
 
 private:
     CVehicleStructure *m_pStructure;  // 0x5c
-    // The numbers left bare in this header (#4452) are Android's literals too: the colour slots' material lists (49,
-    // 33, 17 and 17 entries), the dirt materials' 32 (below) and ms_lightsOn's four lights (the enum ahead of it)
-    RpMaterial *m_firstColour[49];  // 0x60
-    RpMaterial *m_secondColour[33];  // 0x124
-    RpMaterial *m_thirdColour[17];  // 0x1a8
-    RpMaterial *m_fourthColour[17];  // 0x1ec
-    // 32 here by what's left for it, where Android has 64. CCarFXRenderer::RemapDirt's loop goes through 16 of them
-    RpMaterial *m_aDirtMaterials[32];  // 0x230
-    uint8 m_possibleColours[NUM_VEHICLE_COLOUR_SLOTS][MAX_POSSIBLE_VEHICLE_COLOURS];  // 0x2b0
-    uint8 m_numPossibleColours;  // 0x2d0
-    uint8 m_lastColUsed;  // 0x2d1
-    uint8 m_lastCol[NUM_VEHICLE_COLOUR_SLOTS];  // 0x2d2
-    int16 m_upgradeModels[VEH_UPGRADE_MAX];  // 0x2d6
+    // no material lists on the PS2 (PC's m_firstColour to m_fourthColour and m_aDirtMaterials, 0x250 bytes): the class
+    // is 0xb8 bytes (CModelInfo::AddVehicleModel, 0x28BD30) and ChooseVehicleColour (0x28F6F0) reads
+    // m_possibleColours at 0x60 and m_numPossibleColours at 0x80. ms_lightsOn's four lights are Android's literal
+    uint8 m_possibleColours[NUM_VEHICLE_COLOUR_SLOTS][MAX_POSSIBLE_VEHICLE_COLOURS];  // 0x60
+    uint8 m_numPossibleColours;  // 0x80
+    uint8 m_lastColUsed;  // 0x81
+    uint8 m_lastCol[NUM_VEHICLE_COLOUR_SLOTS];  // 0x82
+    int16 m_upgradeModels[VEH_UPGRADE_MAX];  // 0x86
     // texture dictionary slots here, where Android has the textures' names
-    int16 m_remaps[NUM_VEHICLE_REMAPS];  // 0x2fa
+    int16 m_remaps[NUM_VEHICLE_REMAPS];  // 0xaa
     // the name of the animation file, until ConvertAnimFileIndex swaps it for the animation block's index, as in CClumpModelInfo
-    char *m_animFileIndex;  // 0x304
+    char *m_animFileIndex;  // 0xb4
 
     static RwRGBA ms_vehicleColourTable[NUM_VEHICLE_COLOURS];
     static VehicleDesc ms_vehicleDescs[];
@@ -366,7 +363,8 @@ public:
     static void UpdateVehicleColour(RpClump *, CVehicleModelInfo *);
     void DisableEnvMap();
     void SetEnvMapCoeff(float coeff);
-    RpMaterial *GetDirtMaterial(UInt32 idx) { return m_aDirtMaterials[idx]; }
+    // no dirt materials in the PS2's class (above); declared for the PC's CCarFXRenderer
+    RpMaterial *GetDirtMaterial(UInt32 idx);
     int32 GetNumRemaps();
     void AddRemap(int16 txdIndex);
     int32 GetRemapTxdIndex(int16 index) { return m_remaps[index]; }

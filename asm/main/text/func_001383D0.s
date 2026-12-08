@@ -661,7 +661,7 @@ glabel func_001383D0
     /* 38EB4 00138D34 02000224 */   addiu     $v0, $zero, 0x2
     /* 38EB8 00138D38 11000424 */  addiu      $a0, $zero, 0x11
     /* 38EBC 00138D3C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 38EC0 00138D40 6CB4080C */  jal        func_0022D1B0
+    /* 38EC0 00138D40 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 38EC4 00138D44 2D308002 */   daddu     $a2, $s4, $zero
     /* 38EC8 00138D48 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 38ECC 00138D4C 16000524 */  addiu      $a1, $zero, 0x16
@@ -677,7 +677,7 @@ glabel func_001383D0
     /* 38EF0 00138D70 0900C010 */  beqz       $a2, .L00138D98
     /* 38EF4 00138D74 68049026 */   addiu     $s0, $s4, 0x468
     /* 38EF8 00138D78 01000424 */  addiu      $a0, $zero, 0x1
-    /* 38EFC 00138D7C 6CB4080C */  jal        func_0022D1B0
+    /* 38EFC 00138D7C 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 38F00 00138D80 2D288002 */   daddu     $a1, $s4, $zero
     /* 38F04 00138D84 0000068E */  lw         $a2, 0x0($s0)
     /* 38F08 00138D88 8400043C */  lui        $a0, %hi(g_InterestingEvents)
@@ -736,7 +736,7 @@ glabel func_001383D0
     /* 38FBC 00138E3C F000A427 */  addiu      $a0, $sp, 0xF0
     /* 38FC0 00138E40 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 38FC4 00138E44 3001A727 */   addiu     $a3, $sp, 0x130
-    /* 38FC8 00138E48 6CB80F0C */  jal        func_003EE1B0
+    /* 38FC8 00138E48 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 38FCC 00138E4C 00000000 */   nop
     /* 38FD0 00138E50 2D204000 */  daddu      $a0, $v0, $zero
     /* 38FD4 00138E54 F000A527 */  addiu      $a1, $sp, 0xF0

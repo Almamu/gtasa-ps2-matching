@@ -49,9 +49,9 @@ glabel func_00658B60
     /* 558D6C 00658BEC C44B4224 */  addiu      $v0, $v0, %lo(D_006F4BC4)
     /* 558D70 00658BF0 21104400 */  addu       $v0, $v0, $a0
     /* 558D74 00658BF4 000040AC */  sw         $zero, 0x0($v0)
-    /* 558D78 00658BF8 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 558D78 00658BF8 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 558D7C 00658BFC 080060A0 */  sb         $zero, 0x8($v1)
-    /* 558D80 00658C00 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 558D80 00658C00 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 558D84 00658C04 080040AC */  sw         $zero, 0x8($v0)
     /* 558D88 00658C08 100060A0 */  sb         $zero, 0x10($v1)
     /* 558D8C 00658C0C CC3F130C */  jal        __ct__17CScriptsForBrainsFv

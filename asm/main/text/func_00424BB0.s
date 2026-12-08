@@ -19,7 +19,7 @@ glabel func_00424BB0
     /* 324D48 00424BC8 05004010 */  beqz       $v0, .L00424BE0
     /* 324D4C 00424BCC 00000000 */   nop
     /* 324D50 00424BD0 0C00058E */  lw         $a1, 0xC($s0)
-    /* 324D54 00424BD4 B881100C */  jal        func_004206E0
+    /* 324D54 00424BD4 B881100C */  jal        __ct__32CTaskComplexUseScriptedAttractorFPC13CPedAttractor
     /* 324D58 00424BD8 2D204000 */   daddu     $a0, $v0, $zero
     /* 324D5C 00424BDC 00000000 */  nop
   .L00424BE0:

@@ -108,7 +108,7 @@ glabel func_00506DE0
     /* 4070BC 00506F3C 0400A214 */  bne        $a1, $v0, .L00506F50
     /* 4070C0 00506F40 00000000 */   nop
     /* 4070C4 00506F44 12000010 */  b          .L00506F90
-    /* 4070C8 00506F48 E4098693 */   lbu       $a2, %gp_rel(D_0066BBD4)($gp)
+    /* 4070C8 00506F48 E4098693 */   lbu       $a2, %gp_rel(ms_currentCol__17CVehicleModelInfo)($gp)
     /* 4070CC 00506F4C 00000000 */  nop
   .L00506F50:
     /* 4070D0 00506F50 AF00023C */  lui        $v0, (0xAF00FF >> 16)

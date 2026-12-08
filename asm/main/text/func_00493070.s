@@ -75,7 +75,7 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 3932CC 0049314C 00000000 */  nop
   .L00493150:
     /* 3932D0 00493150 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3932D4 00493154 F07C100C */  jal        func_0041F3C0
+    /* 3932D4 00493154 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3932D8 00493158 5000A427 */   addiu     $a0, $sp, 0x50
     /* 3932DC 0049315C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3932E0 00493160 14000424 */   addiu     $a0, $zero, 0x14
@@ -86,7 +86,7 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 3932F4 00493174 00000000 */  nop
   .L00493178:
     /* 3932F8 00493178 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3932FC 0049317C F07C100C */  jal        func_0041F3C0
+    /* 3932FC 0049317C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 393300 00493180 5000A427 */   addiu     $a0, $sp, 0x50
     /* 393304 00493184 2000318E */  lw         $s1, 0x20($s1)
     /* 393308 00493188 4C90090C */  jal        FindPlayerPed__Fi
@@ -114,7 +114,7 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 39335C 004931DC 2D884000 */  daddu      $s1, $v0, $zero
   .L004931E0:
     /* 393360 004931E0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 393364 004931E4 F07C100C */  jal        func_0041F3C0
+    /* 393364 004931E4 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 393368 004931E8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 39336C 004931EC 00000000 */  nop
   .L004931F0:

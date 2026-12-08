@@ -12,9 +12,9 @@ nonmatching RwMatrixDestroy, 0x38
 glabel RwMatrixDestroy
     /* 235310 00335190 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 235314 00335194 2010868F */  lw         $a2, %gp_rel(D_0066C210)($gp)
-    /* 235318 00335198 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 235318 00335198 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 23531C 0033519C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 235320 003351A0 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 235320 003351A0 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 235324 003351A4 2D288000 */  daddu      $a1, $a0, $zero
     /* 235328 003351A8 2130C300 */  addu       $a2, $a2, $v1
     /* 23532C 003351AC 4801628C */  lw         $v0, 0x148($v1)

@@ -18,7 +18,7 @@ dlabel __vt__27CTaskComplexWaitAtAttractor
     /* 55F870 0065F6F0 C0F71900 */ .word func_0019F7C0
     /* 55F874 0065F6F4 20CC3F00 */ .word func_003FCC20
     /* 55F878 0065F6F8 D0E54100 */ .word func_0041E5D0
-    /* 55F87C 0065F6FC E0E54100 */ .word func_0041E5E0
+    /* 55F87C 0065F6FC E0E54100 */ .word CreateFirstSubTask__27CTaskComplexWaitAtAttractorFP4CPed
     /* 55F880 0065F700 20E64100 */ .word func_0041E620
     /* 55F884 0065F704 00000000 */ .word 0x00000000
     /* 55F888 0065F708 00000000 */ .word 0x00000000

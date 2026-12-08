@@ -25,7 +25,7 @@ glabel func_00493670
     /* 393820 004936A0 2D100000 */   daddu     $v0, $zero, $zero
     /* 393824 004936A4 00000000 */  nop
   .L004936A8:
-    /* 393828 004936A8 CC52120C */  jal        func_00494B30
+    /* 393828 004936A8 CC52120C */  jal        IsKillTaskAppropriate__18CGroupEventHandlerFP9CPedGroupP4CPed
     /* 39382C 004936AC 00000000 */   nop
     /* 393830 004936B0 07004014 */  bnez       $v0, .L004936D0
     /* 393834 004936B4 2D202002 */   daddu     $a0, $s1, $zero

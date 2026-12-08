@@ -69,9 +69,9 @@ glabel func_00553A88
     /* 453CD8 00553B58 2DA84002 */  daddu      $s5, $s2, $zero
     /* 453CDC 00553B5C 25001124 */  addiu      $s1, $zero, 0x25
   .L00553B60:
-    /* 453CE0 00553B60 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 453CE0 00553B60 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 453CE4 00553B64 6300033C */  lui        $v1, %hi(D_0062AF90)
-    /* 453CE8 00553B68 88AF448C */  lw         $a0, %lo(D_0062AF88)($v0)
+    /* 453CE8 00553B68 88AF448C */  lw         $a0, %lo(_impure_ptr)($v0)
     /* 453CEC 00553B6C D401A527 */  addiu      $a1, $sp, 0x1D4
     /* 453CF0 00553B70 90AF678C */  lw         $a3, %lo(D_0062AF90)($v1)
     /* 453CF4 00553B74 2D304002 */  daddu      $a2, $s2, $zero

@@ -11,7 +11,7 @@ nonmatching func_00266430, 0x8
 
 glabel func_00266430
     /* 1665B0 00266430 0800E003 */  jr         $ra
-    /* 1665B4 00266434 3408828F */   lw        $v0, %gp_rel(D_0066BA24)($gp)
+    /* 1665B4 00266434 3408828F */   lw        $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
 endlabel func_00266430
     /* 1665B8 00266438 00000000 */  nop
     /* 1665BC 0026643C 00000000 */  nop

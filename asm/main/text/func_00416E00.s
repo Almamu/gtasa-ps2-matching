@@ -21,7 +21,7 @@ glabel func_00416E00
     /* 316FA0 00416E20 05004010 */  beqz       $v0, .L00416E38
     /* 316FA4 00416E24 00000000 */   nop
     /* 316FA8 00416E28 0C00058E */  lw         $a1, 0xC($s0)
-    /* 316FAC 00416E2C 3C59100C */  jal        func_004164F0
+    /* 316FAC 00416E2C 3C59100C */  jal        __ct__36CTaskComplexSeekCoverUntilTargetDeadFi
     /* 316FB0 00416E30 2D204000 */   daddu     $a0, $v0, $zero
     /* 316FB4 00416E34 00000000 */  nop
   .L00416E38:

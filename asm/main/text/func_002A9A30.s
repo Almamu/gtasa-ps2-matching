@@ -50,7 +50,7 @@ glabel func_002A9A30
     /* 1A9C3C 002A9ABC 030D0046 */  div.s      $f20, $f1, $f0
     /* 1A9C40 002A9AC0 00000000 */  nop
     /* 1A9C44 002A9AC4 00000000 */  nop
-    /* 1A9C48 002A9AC8 A006160C */  jal        func_00581A80
+    /* 1A9C48 002A9AC8 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1A9C4C 002A9ACC 00000000 */   nop
     /* 1A9C50 002A9AD0 5800A427 */  addiu      $a0, $sp, 0x58
     /* 1A9C54 002A9AD4 2D280000 */  daddu      $a1, $zero, $zero

@@ -1016,7 +1016,7 @@ glabel Service__15CAESoundManagerFv
     /* 46B6EC 0056B56C 21104300 */  addu       $v0, $v0, $v1
     /* 46B6F0 0056B570 80100200 */  sll        $v0, $v0, 2
     /* 46B6F4 0056B574 21106202 */  addu       $v0, $s3, $v0
-    /* 46B6F8 0056B578 285C150C */  jal        func_005570A0
+    /* 46B6F8 0056B578 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 46B6FC 0056B57C 28224524 */   addiu     $a1, $v0, 0x2228
     /* 46B700 0056B580 0F000010 */  b          .L0056B5C0
     /* 46B704 0056B584 00000000 */   nop
@@ -1606,7 +1606,7 @@ glabel Service__15CAESoundManagerFv
   .L0056BDC8:
     /* 46BF48 0056BDC8 05004014 */  bnez       $v0, .L0056BDE0
     /* 46BF4C 0056BDCC 24000526 */   addiu     $a1, $s0, 0x24
-    /* 46BF50 0056BDD0 285C150C */  jal        func_005570A0
+    /* 46BF50 0056BDD0 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 46BF54 0056BDD4 7000A427 */   addiu     $a0, $sp, 0x70
     /* 46BF58 0056BDD8 07000010 */  b          .L0056BDF8
     /* 46BF5C 0056BDDC 00000000 */   nop
@@ -1969,7 +1969,7 @@ glabel Service__15CAESoundManagerFv
   .L0056C2D0:
     /* 46C450 0056C2D0 05004014 */  bnez       $v0, .L0056C2E8
     /* 46C454 0056C2D4 24000526 */   addiu     $a1, $s0, 0x24
-    /* 46C458 0056C2D8 285C150C */  jal        func_005570A0
+    /* 46C458 0056C2D8 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 46C45C 0056C2DC 7000A427 */   addiu     $a0, $sp, 0x70
     /* 46C460 0056C2E0 07000010 */  b          .L0056C300
     /* 46C464 0056C2E4 00000000 */   nop

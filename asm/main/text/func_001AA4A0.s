@@ -1574,8 +1574,8 @@ glabel func_001AA4A0
     /* ABCF0 001ABB70 00000244 */  mfc1       $v0, $f0
     /* ABCF4 001ABB74 E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* ABCF8 001ABB78 FF004630 */   andi      $a2, $v0, 0xFF
-    /* ABCFC 001ABB7C 6600023C */  lui        $v0, %hi(D_00661210)
-    /* ABD00 001ABB80 10124224 */  addiu      $v0, $v0, %lo(D_00661210)
+    /* ABCFC 001ABB7C 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexWanderCriminal)
+    /* ABD00 001ABB80 10124224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexWanderCriminal)
     /* ABD04 001ABB84 000082AE */  sw         $v0, 0x0($s4)
     /* ABD08 001ABB88 280080AE */  sw         $zero, 0x28($s4)
     /* ABD0C 001ABB8C 2C0080AE */  sw         $zero, 0x2C($s4)
@@ -1597,7 +1597,7 @@ glabel func_001AA4A0
     /* ABD44 001ABBC4 06000224 */  addiu      $v0, $zero, 0x6
     /* ABD48 001ABBC8 35006210 */  beq        $v1, $v0, .L001ABCA0
     /* ABD4C 001ABBCC 78010424 */   addiu     $a0, $zero, 0x178
-    /* ABD50 001ABBD0 D0C3060C */  jal        func_001B0F40
+    /* ABD50 001ABBD0 D0C3060C */  jal        __nw__7CObjectFUi
     /* ABD54 001ABBD4 00000000 */   nop
     /* ABD58 001ABBD8 05004010 */  beqz       $v0, .L001ABBF0
     /* ABD5C 001ABBDC 00000000 */   nop
@@ -1646,8 +1646,8 @@ glabel func_001AA4A0
     /* ABE00 001ABC80 00000000 */   nop
     /* ABE04 001ABC84 00000000 */  nop
   .L001ABC88:
-    /* ABE08 001ABC88 6F00043C */  lui        $a0, %hi(D_006F5090)
-    /* ABE0C 001ABC8C 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* ABE08 001ABC88 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
+    /* ABE0C 001ABC8C 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* ABE10 001ABC90 2D282002 */  daddu      $a1, $s1, $zero
     /* ABE14 001ABC94 2D300000 */  daddu      $a2, $zero, $zero
     /* ABE18 001ABC98 6440130C */  jal        CheckIfNewEntityNeedsScript__17CScriptsForBrainsFP7CEntityScP13CPedGenerator

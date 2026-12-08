@@ -10,7 +10,7 @@
 nonmatching func_005817B0, 0x8
 
 glabel func_005817B0
-    /* 481930 005817B0 643C1608 */  j          func_0058F190
+    /* 481930 005817B0 643C1608 */  j          ReportMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVector
     /* 481934 005817B4 AC028424 */   addiu     $a0, $a0, 0x2AC
 endlabel func_005817B0
     /* 481938 005817B8 00000000 */  nop

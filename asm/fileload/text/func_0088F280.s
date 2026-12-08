@@ -39,7 +39,7 @@ glabel func_0088F280
     /* 1964 0088F2E4 6800053C */  lui        $a1, %hi(D_00685CE0)
     /* 1968 0088F2E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 196C 0088F2EC E05CA524 */  addiu      $a1, $a1, %lo(D_00685CE0)
-    /* 1970 0088F2F0 44410A0C */  jal        func_00290510
+    /* 1970 0088F2F0 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 1974 0088F2F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1978 0088F2F8 5C00A28F */  lw         $v0, 0x5C($sp)
     /* 197C 0088F2FC 00000000 */  nop

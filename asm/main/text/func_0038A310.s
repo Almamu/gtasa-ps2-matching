@@ -30,15 +30,15 @@ glabel func_0038A310
     /* 28A4D0 0038A350 02000292 */  lbu        $v0, 0x2($s0)
     /* 28A4D4 0038A354 04004230 */  andi       $v0, $v0, 0x4
     /* 28A4D8 0038A358 12004010 */  beqz       $v0, .L0038A3A4
-    /* 28A4DC 0038A35C 8200123C */   lui       $s2, %hi(D_008250B0)
+    /* 28A4DC 0038A35C 8200123C */   lui       $s2, %hi(ourGlobals)
     /* 28A4E0 0038A360 60000396 */  lhu        $v1, 0x60($s0)
-    /* 28A4E4 0038A364 B0505326 */  addiu      $s3, $s2, %lo(D_008250B0)
+    /* 28A4E4 0038A364 B0505326 */  addiu      $s3, $s2, %lo(ourGlobals)
     /* 28A4E8 0038A368 08006296 */  lhu        $v0, 0x8($s3)
     /* 28A4EC 0038A36C 0E006250 */  beql       $v1, $v0, .L0038A3A8
     /* 28A4F0 0038A370 0000318E */   lw        $s1, 0x0($s1)
     /* 28A4F4 0038A374 92DE0D0C */  jal        func_00377A48
     /* 28A4F8 0038A378 2D200002 */   daddu     $a0, $s0, $zero
-    /* 28A4FC 0038A37C B050448E */  lw         $a0, %lo(D_008250B0)($s2)
+    /* 28A4FC 0038A37C B050448E */  lw         $a0, %lo(ourGlobals)($s2)
     /* 28A500 0038A380 90F70C0C */  jal        func_0033DE40
     /* 28A504 0038A384 2D284000 */   daddu     $a1, $v0, $zero
     /* 28A508 0038A388 05004050 */  beql       $v0, $zero, .L0038A3A0

@@ -73,7 +73,7 @@ glabel func_00174570
     /* 747CC 0017464C 2D206002 */  daddu      $a0, $s3, $zero
     /* 747D0 00174650 21104300 */  addu       $v0, $v0, $v1
     /* 747D4 00174654 00004694 */  lhu        $a2, 0x0($v0)
-    /* 747D8 00174658 50AF040C */  jal        func_0012BD40
+    /* 747D8 00174658 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 747DC 0017465C 6001A527 */   addiu     $a1, $sp, 0x160
     /* 747E0 00174660 1400858E */  lw         $a1, 0x14($s4)
     /* 747E4 00174664 3001A427 */  addiu      $a0, $sp, 0x130
@@ -84,7 +84,7 @@ glabel func_00174570
     /* 747F8 00174678 2D206002 */  daddu      $a0, $s3, $zero
     /* 747FC 0017467C 21104300 */  addu       $v0, $v0, $v1
     /* 74800 00174680 02004694 */  lhu        $a2, 0x2($v0)
-    /* 74804 00174684 50AF040C */  jal        func_0012BD40
+    /* 74804 00174684 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 74808 00174688 5001A527 */   addiu     $a1, $sp, 0x150
     /* 7480C 0017468C 1400858E */  lw         $a1, 0x14($s4)
     /* 74810 00174690 2001A427 */  addiu      $a0, $sp, 0x120
@@ -95,7 +95,7 @@ glabel func_00174570
     /* 74824 001746A4 2D206002 */  daddu      $a0, $s3, $zero
     /* 74828 001746A8 21104300 */  addu       $v0, $v0, $v1
     /* 7482C 001746AC 04004694 */  lhu        $a2, 0x4($v0)
-    /* 74830 001746B0 50AF040C */  jal        func_0012BD40
+    /* 74830 001746B0 50AF040C */  jal        GetTrianglePoint__14CCollisionDataCFR7CVectori
     /* 74834 001746B4 4001A527 */   addiu     $a1, $sp, 0x140
     /* 74838 001746B8 1400858E */  lw         $a1, 0x14($s4)
     /* 7483C 001746BC 1001A427 */  addiu      $a0, $sp, 0x110
@@ -230,7 +230,7 @@ glabel func_00174570
     /* 74A34 001748B4 D000A627 */  addiu      $a2, $sp, 0xD0
     /* 74A38 001748B8 00688244 */  mtc1       $v0, $f13
     /* 74A3C 001748BC 8000A727 */  addiu      $a3, $sp, 0x80
-    /* 74A40 001748C0 7C560F0C */  jal        func_003D59F0
+    /* 74A40 001748C0 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 74A44 001748C4 2D400000 */   daddu     $t0, $zero, $zero
     /* 74A48 001748C8 01001026 */  addiu      $s0, $s0, 0x1
   .L001748CC:

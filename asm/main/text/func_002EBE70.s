@@ -116,7 +116,7 @@ glabel func_002EBE70
     /* 1EC150 002EBFD0 DDFF6014 */  bnez       $v1, .L002EBF48
     /* 1EC154 002EBFD4 FFFFA524 */   addiu     $a1, $a1, -0x1
   .L002EBFD8:
-    /* 1EC158 002EBFD8 34088A8F */  lw         $t2, %gp_rel(D_0066BA24)($gp)
+    /* 1EC158 002EBFD8 34088A8F */  lw         $t2, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 1EC15C 002EBFDC 0800448D */  lw         $a0, 0x8($t2)
     /* 1EC160 002EBFE0 2D188000 */  daddu      $v1, $a0, $zero
     /* 1EC164 002EBFE4 28006010 */  beqz       $v1, .L002EC088

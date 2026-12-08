@@ -624,7 +624,7 @@ glabel func_00150140
     /* 50BA0 00150A20 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 50BA4 00150A24 00708344 */  mtc1       $v1, $f14
     /* 50BA8 00150A28 00788244 */  mtc1       $v0, $f15
-    /* 50BAC 00150A2C 7C560F0C */  jal        func_003D59F0
+    /* 50BAC 00150A2C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 50BB0 00150A30 3801A0E7 */   swc1      $f0, 0x138($sp)
     /* 50BB4 00150A34 C2000010 */  b          .L00150D40
     /* 50BB8 00150A38 00000000 */   nop
@@ -644,7 +644,7 @@ glabel func_00150140
     /* 50BEC 00150A6C 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 50BF0 00150A70 00708344 */  mtc1       $v1, $f14
     /* 50BF4 00150A74 00788244 */  mtc1       $v0, $f15
-    /* 50BF8 00150A78 7C560F0C */  jal        func_003D59F0
+    /* 50BF8 00150A78 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 50BFC 00150A7C 2D400000 */   daddu     $t0, $zero, $zero
     /* 50C00 00150A80 AF000010 */  b          .L00150D40
     /* 50C04 00150A84 00000000 */   nop
@@ -692,7 +692,7 @@ glabel func_00150140
     /* 50CA8 00150B28 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 50CAC 00150B2C 00708344 */  mtc1       $v1, $f14
     /* 50CB0 00150B30 00788244 */  mtc1       $v0, $f15
-    /* 50CB4 00150B34 7C560F0C */  jal        func_003D59F0
+    /* 50CB4 00150B34 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 50CB8 00150B38 2D400000 */   daddu     $t0, $zero, $zero
     /* 50CBC 00150B3C 80000010 */  b          .L00150D40
     /* 50CC0 00150B40 00000000 */   nop

@@ -20,7 +20,7 @@ glabel func_00424C50
     /* 324DEC 00424C6C 00000000 */   nop
     /* 324DF0 00424C70 0C000592 */  lbu        $a1, 0xC($s0)
     /* 324DF4 00424C74 1000068E */  lw         $a2, 0x10($s0)
-    /* 324DF8 00424C78 1881100C */  jal        func_00420460
+    /* 324DF8 00424C78 1881100C */  jal        __ct__32CTaskComplexAttractorPartnerWaitFbPC19CScriptedEffectPair
     /* 324DFC 00424C7C 2D204000 */   daddu     $a0, $v0, $zero
   .L00424C80:
     /* 324E00 00424C80 1000BFDF */  ld         $ra, 0x10($sp)

@@ -44,7 +44,7 @@ glabel func_004154B0
     /* 3156A4 00415524 2D100002 */   daddu     $v0, $s0, $zero
   .L00415528:
     /* 3156A8 00415528 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3156AC 0041552C A455100C */  jal        func_00415690
+    /* 3156AC 0041552C A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 3156B0 00415530 16050524 */   addiu     $a1, $zero, 0x516
     /* 3156B4 00415534 1A000010 */  b          .L004155A0
     /* 3156B8 00415538 2D804000 */   daddu     $s0, $v0, $zero
@@ -58,7 +58,7 @@ glabel func_004154B0
     /* 3156D4 00415554 10004526 */   addiu     $a1, $s2, 0x10
     /* 3156D8 00415558 2D204002 */  daddu      $a0, $s2, $zero
     /* 3156DC 0041555C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3156E0 00415560 A455100C */  jal        func_00415690
+    /* 3156E0 00415560 A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 3156E4 00415564 A6010524 */   addiu     $a1, $zero, 0x1A6
     /* 3156E8 00415568 0D000010 */  b          .L004155A0
     /* 3156EC 0041556C 2D804000 */   daddu     $s0, $v0, $zero
@@ -67,13 +67,13 @@ glabel func_004154B0
     /* 3156F4 00415574 00000000 */   nop
     /* 3156F8 00415578 2D204002 */  daddu      $a0, $s2, $zero
     /* 3156FC 0041557C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 315700 00415580 A455100C */  jal        func_00415690
+    /* 315700 00415580 A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 315704 00415584 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 315708 00415588 05000010 */  b          .L004155A0
     /* 31570C 0041558C 2D804000 */   daddu     $s0, $v0, $zero
   .L00415590:
     /* 315710 00415590 2D302002 */  daddu      $a2, $s1, $zero
-    /* 315714 00415594 A455100C */  jal        func_00415690
+    /* 315714 00415594 A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 315718 00415598 16050524 */   addiu     $a1, $zero, 0x516
     /* 31571C 0041559C 2D804000 */  daddu      $s0, $v0, $zero
   .L004155A0:

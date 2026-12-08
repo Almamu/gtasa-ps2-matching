@@ -11,7 +11,7 @@ nonmatching func_0019FD30, 0x10
 
 glabel func_0019FD30
     /* 9FEB0 0019FD30 F802848F */  lw         $a0, %gp_rel(ms_apPedTypes__8CPedType)($gp)
-    /* 9FEB4 0019FD34 1A00053C */  lui        $a1, %hi(func_0019FCC0)
+    /* 9FEB4 0019FD34 1A00053C */  lui        $a1, %hi(__dt__8CPedTypeFv)
     /* 9FEB8 0019FD38 D4581508 */  j          __destroy_new_array
-    /* 9FEBC 0019FD3C C0FCA524 */   addiu     $a1, $a1, %lo(func_0019FCC0)
+    /* 9FEBC 0019FD3C C0FCA524 */   addiu     $a1, $a1, %lo(__dt__8CPedTypeFv)
 endlabel func_0019FD30

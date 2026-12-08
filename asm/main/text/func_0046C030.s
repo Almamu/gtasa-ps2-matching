@@ -352,14 +352,14 @@ glabel func_0046C030
   .L0046C50C:
     /* 36C68C 0046C50C CC05648C */  lw         $a0, 0x5CC($v1)
     /* 36C690 0046C510 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 36C694 0046C514 3001110C */  jal        func_004404C0
+    /* 36C694 0046C514 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 36C698 0046C518 2D300000 */   daddu     $a2, $zero, $zero
     /* 36C69C 0046C51C 6E004014 */  bnez       $v0, .L0046C6D8
     /* 36C6A0 0046C520 00000000 */   nop
     /* 36C6A4 0046C524 1000828E */  lw         $v0, 0x10($s4)
     /* 36C6A8 0046C528 08000524 */  addiu      $a1, $zero, 0x8
     /* 36C6AC 0046C52C CC05448C */  lw         $a0, 0x5CC($v0)
-    /* 36C6B0 0046C530 3001110C */  jal        func_004404C0
+    /* 36C6B0 0046C530 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 36C6B4 0046C534 2D300000 */   daddu     $a2, $zero, $zero
     /* 36C6B8 0046C538 67004010 */  beqz       $v0, .L0046C6D8
     /* 36C6BC 0046C53C 00000000 */   nop
@@ -428,14 +428,14 @@ glabel func_0046C030
   .L0046C624:
     /* 36C7A4 0046C624 CC05648C */  lw         $a0, 0x5CC($v1)
     /* 36C7A8 0046C628 08000524 */  addiu      $a1, $zero, 0x8
-    /* 36C7AC 0046C62C 3001110C */  jal        func_004404C0
+    /* 36C7AC 0046C62C 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 36C7B0 0046C630 2D300000 */   daddu     $a2, $zero, $zero
     /* 36C7B4 0046C634 28004014 */  bnez       $v0, .L0046C6D8
     /* 36C7B8 0046C638 00000000 */   nop
     /* 36C7BC 0046C63C 1000828E */  lw         $v0, 0x10($s4)
     /* 36C7C0 0046C640 0A000524 */  addiu      $a1, $zero, 0xA
     /* 36C7C4 0046C644 CC05448C */  lw         $a0, 0x5CC($v0)
-    /* 36C7C8 0046C648 3001110C */  jal        func_004404C0
+    /* 36C7C8 0046C648 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 36C7CC 0046C64C 2D300000 */   daddu     $a2, $zero, $zero
     /* 36C7D0 0046C650 03004010 */  beqz       $v0, .L0046C660
     /* 36C7D4 0046C654 D2021224 */   addiu     $s2, $zero, 0x2D2

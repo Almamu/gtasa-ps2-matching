@@ -525,7 +525,7 @@ glabel func_002E3EB0
     /* 1E47AC 002E462C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1E47B0 002E4630 5C90090C */  jal        FindPlayerWanted__Fi
     /* 1E47B4 002E4634 01001364 */   daddiu    $s3, $zero, 0x1
-    /* 1E47B8 002E4638 24F1090C */  jal        func_0027C490
+    /* 1E47B8 002E4638 24F1090C */  jal        ClearWantedLevelAndGoOnParole__7CWantedFv
     /* 1E47BC 002E463C 2D204000 */   daddu     $a0, $v0, $zero
   .L002E4640:
     /* 1E47C0 002E4640 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -707,7 +707,7 @@ glabel func_002E3EB0
     /* 1E4A6C 002E48EC 80180300 */  sll        $v1, $v1, 2
     /* 1E4A70 002E48F0 21104300 */  addu       $v0, $v0, $v1
     /* 1E4A74 002E48F4 0000448C */  lw         $a0, 0x0($v0)
-    /* 1E4A78 002E48F8 BC3D0A0C */  jal        func_0028F6F0
+    /* 1E4A78 002E48F8 BC3D0A0C */  jal        ChooseVehicleColour__17CVehicleModelInfoFRUcRUcRUcRUci
     /* 1E4A7C 002E48FC 01000924 */   addiu     $t1, $zero, 0x1
     /* 1E4A80 002E4900 3C042392 */  lbu        $v1, 0x43C($s1)
     /* 1E4A84 002E4904 0F03A293 */  lbu        $v0, 0x30F($sp)
@@ -915,7 +915,7 @@ glabel func_002E3EB0
     /* 1E4D80 002E4C00 00600046 */  add.s      $f0, $f12, $f0
     /* 1E4D84 002E4C04 00708344 */  mtc1       $v1, $f14
     /* 1E4D88 002E4C08 00788244 */  mtc1       $v0, $f15
-    /* 1E4D8C 002E4C0C 7C560F0C */  jal        func_003D59F0
+    /* 1E4D8C 002E4C0C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 1E4D90 002E4C10 E802A0E7 */   swc1      $f0, 0x2E8($sp)
     /* 1E4D94 002E4C14 01001026 */  addiu      $s0, $s0, 0x1
   .L002E4C18:

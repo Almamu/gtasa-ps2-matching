@@ -85,7 +85,7 @@ glabel GetBoundingBox__10Interior_cFP17FurnitureEntity_cP7CVector
     /* 3A58A4 004A5724 41080246 */  sub.s      $f1, $f1, $f2
     /* 3A58A8 004A5728 00100046 */  add.s      $f0, $f2, $f0
     /* 3A58AC 004A572C 010B1446 */  sub.s      $f12, $f1, $f20
-    /* 3A58B0 004A5730 10A1120C */  jal        func_004A8440
+    /* 3A58B0 004A5730 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A58B4 004A5734 40031446 */   add.s     $f13, $f0, $f20
     /* 3A58B8 004A5738 5C0EA1C7 */  lwc1       $f1, 0xE5C($sp)
     /* 3A58BC 004A573C 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -98,7 +98,7 @@ glabel GetBoundingBox__10Interior_cFP17FurnitureEntity_cP7CVector
     /* 3A58D8 004A5758 41080246 */  sub.s      $f1, $f1, $f2
     /* 3A58DC 004A575C 01000246 */  sub.s      $f0, $f0, $f2
     /* 3A58E0 004A5760 010B1446 */  sub.s      $f12, $f1, $f20
-    /* 3A58E4 004A5764 10A1120C */  jal        func_004A8440
+    /* 3A58E4 004A5764 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A58E8 004A5768 41031446 */   sub.s     $f13, $f0, $f20
     /* 3A58EC 004A576C 580EA1C7 */  lwc1       $f1, 0xE58($sp)
     /* 3A58F0 004A5770 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -111,7 +111,7 @@ glabel GetBoundingBox__10Interior_cFP17FurnitureEntity_cP7CVector
     /* 3A590C 004A578C 40100146 */  add.s      $f1, $f2, $f1
     /* 3A5910 004A5790 01000246 */  sub.s      $f0, $f0, $f2
     /* 3A5914 004A5794 000B1446 */  add.s      $f12, $f1, $f20
-    /* 3A5918 004A5798 10A1120C */  jal        func_004A8440
+    /* 3A5918 004A5798 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A591C 004A579C 41031446 */   sub.s     $f13, $f0, $f20
     /* 3A5920 004A57A0 580EA1C7 */  lwc1       $f1, 0xE58($sp)
     /* 3A5924 004A57A4 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -124,7 +124,7 @@ glabel GetBoundingBox__10Interior_cFP17FurnitureEntity_cP7CVector
     /* 3A5940 004A57C0 40100146 */  add.s      $f1, $f2, $f1
     /* 3A5944 004A57C4 00100046 */  add.s      $f0, $f2, $f0
     /* 3A5948 004A57C8 000B1446 */  add.s      $f12, $f1, $f20
-    /* 3A594C 004A57CC 10A1120C */  jal        func_004A8440
+    /* 3A594C 004A57CC 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A5950 004A57D0 40031446 */   add.s     $f13, $f0, $f20
     /* 3A5954 004A57D4 04000010 */  b          .L004A57E8
     /* 3A5958 004A57D8 01000224 */   addiu     $v0, $zero, 0x1

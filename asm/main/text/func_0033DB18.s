@@ -24,9 +24,9 @@ glabel func_0033DB18
     /* 23DCC4 0033DB44 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 23DCC8 0033DB48 00000000 */   nop
   .L0033DB4C:
-    /* 23DCCC 0033DB4C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 23DCCC 0033DB4C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 23DCD0 0033DB50 1400048E */  lw         $a0, 0x14($s0)
-    /* 23DCD4 0033DB54 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 23DCD4 0033DB54 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 23DCD8 0033DB58 01000324 */  addiu      $v1, $zero, 0x1
     /* 23DCDC 0033DB5C 1C0046C4 */  lwc1       $f6, 0x1C($v0)
     /* 23DCE0 0033DB60 07008310 */  beq        $a0, $v1, .L0033DB80

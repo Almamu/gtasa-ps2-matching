@@ -218,9 +218,9 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182C78 00282AF8 04000526 */  addiu      $a1, $s0, 0x4
     /* 182C7C 00282AFC 00000000 */  nop
   .L00282B00:
-    /* 182C80 00282B00 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 182C80 00282B00 8400043C */  lui        $a0, %hi(g_fx)
     /* 182C84 00282B04 F021120C */  jal        func_004887C0
-    /* 182C88 00282B08 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
+    /* 182C88 00282B08 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 182C8C 00282B0C 3C010592 */  lbu        $a1, 0x13C($s0)
     /* 182C90 00282B10 BFFF0324 */  addiu      $v1, $zero, -0x41
     /* 182C94 00282B14 40000464 */  daddiu     $a0, $zero, 0x40
@@ -301,7 +301,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182DA8 00282C28 2D300000 */  daddu      $a2, $zero, $zero
     /* 182DAC 00282C2C 02031646 */  mul.s      $f12, $f0, $f22
     /* 182DB0 00282C30 2D384002 */  daddu      $a3, $s2, $zero
-    /* 182DB4 00282C34 DCD1060C */  jal        func_001B4770
+    /* 182DB4 00282C34 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 182DB8 00282C38 33000824 */   addiu     $t0, $zero, 0x33
     /* 182DBC 00282C3C 0E000010 */  b          .L00282C78
     /* 182DC0 00282C40 00000000 */   nop
@@ -972,14 +972,14 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 1837AC 0028362C 06006214 */  bne        $v1, $v0, .L00283648
     /* 1837B0 00283630 2D280002 */   daddu     $a1, $s0, $zero
     /* 1837B4 00283634 05000424 */  addiu      $a0, $zero, 0x5
-    /* 1837B8 00283638 6CB4080C */  jal        func_0022D1B0
+    /* 1837B8 00283638 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 1837BC 0028363C 2D304002 */   daddu     $a2, $s2, $zero
     /* 1837C0 00283640 6F000010 */  b          .L00283800
     /* 1837C4 00283644 00000000 */   nop
   .L00283648:
     /* 1837C8 00283648 2D280002 */  daddu      $a1, $s0, $zero
     /* 1837CC 0028364C 04000424 */  addiu      $a0, $zero, 0x4
-    /* 1837D0 00283650 6CB4080C */  jal        func_0022D1B0
+    /* 1837D0 00283650 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 1837D4 00283654 2D304002 */   daddu     $a2, $s2, $zero
     /* 1837D8 00283658 69000010 */  b          .L00283800
     /* 1837DC 0028365C 00000000 */   nop
@@ -1088,7 +1088,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183968 002837E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 18396C 002837EC 02031646 */  mul.s      $f12, $f0, $f22
     /* 183970 002837F0 2D384002 */  daddu      $a3, $s2, $zero
-    /* 183974 002837F4 DCD1060C */  jal        func_001B4770
+    /* 183974 002837F4 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 183978 002837F8 33000824 */   addiu     $t0, $zero, 0x33
     /* 18397C 002837FC 00000000 */  nop
   .L00283800:

@@ -51,9 +51,9 @@ glabel func_00896740
     /* 8E50 008967D0 2D284002 */  daddu      $a1, $s2, $zero
     /* 8E54 008967D4 AC3A220C */  jal        func_0088EAB0
     /* 8E58 008967D8 21205100 */   addu      $a0, $v0, $s1
-    /* 8E5C 008967DC 6F00103C */  lui        $s0, %hi(D_006F5090)
+    /* 8E5C 008967DC 6F00103C */  lui        $s0, %hi(ScriptsForBrains__11CTheScripts)
     /* 8E60 008967E0 2D880000 */  daddu      $s1, $zero, $zero
-    /* 8E64 008967E4 90501026 */  addiu      $s0, $s0, %lo(D_006F5090)
+    /* 8E64 008967E4 90501026 */  addiu      $s0, $s0, %lo(ScriptsForBrains__11CTheScripts)
   .L008967E8:
     /* 8E68 008967E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 8E6C 008967EC AC3A220C */  jal        func_0088EAB0

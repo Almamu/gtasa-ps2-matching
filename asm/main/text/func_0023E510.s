@@ -58,7 +58,7 @@ glabel func_0023E510
     /* 13E740 0023E5C0 2D200000 */   daddu     $a0, $zero, $zero
     /* 13E744 0023E5C4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 13E748 0023E5C8 00608244 */  mtc1       $v0, $f12
-    /* 13E74C 0023E5CC 44A20A0C */  jal        func_002A8910
+    /* 13E74C 0023E5CC 44A20A0C */  jal        SetScaleLang__5CFontFff
     /* 13E750 0023E5D0 2C818DC7 */   lwc1      $f13, %gp_rel(D_0066331C)($gp)
     /* 13E754 0023E5D4 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 13E758 0023E5D8 0C0034C6 */  lwc1       $f20, 0xC($s1)

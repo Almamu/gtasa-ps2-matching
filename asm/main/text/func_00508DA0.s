@@ -40,7 +40,7 @@ glabel func_00508DA0
     /* 408F8C 00508E0C 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 408F90 00508E10 2D18C000 */  daddu      $v1, $a2, $zero
     /* 408F94 00508E14 FEFF0424 */  addiu      $a0, $zero, -0x2
-    /* 408F98 00508E18 8200013C */  lui        $at, %hi(D_008250B0)
+    /* 408F98 00508E18 8200013C */  lui        $at, %hi(ourGlobals)
     /* 408F9C 00508E1C 2C002726 */  addiu      $a3, $s1, 0x2C
     /* 408FA0 00508E20 FFFFC624 */  addiu      $a2, $a2, -0x1
     /* 408FA4 00508E24 00080046 */  add.s      $f0, $f1, $f0
@@ -56,7 +56,7 @@ glabel func_00508DA0
     /* 408FCC 00508E4C 03002592 */  lbu        $a1, 0x3($s1)
     /* 408FD0 00508E50 2420A400 */  and        $a0, $a1, $a0
     /* 408FD4 00508E54 030024A2 */  sb         $a0, 0x3($s1)
-    /* 408FD8 00508E58 B050258C */  lw         $a1, %lo(D_008250B0)($at)
+    /* 408FD8 00508E58 B050258C */  lw         $a1, %lo(ourGlobals)($at)
     /* 408FDC 00508E5C 1C11848F */  lw         $a0, %gp_rel(D_0066C30C)($gp)
     /* 408FE0 00508E60 2120A400 */  addu       $a0, $a1, $a0
     /* 408FE4 00508E64 1E006010 */  beqz       $v1, .L00508EE0

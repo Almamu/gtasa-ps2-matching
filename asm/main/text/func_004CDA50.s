@@ -82,7 +82,7 @@ glabel func_004CDA50
     /* 3CDCD8 004CDB58 9C0540E6 */  swc1       $f0, 0x59C($s2)
     /* 3CDCDC 004CDB5C 2D200002 */  daddu      $a0, $s0, $zero
   .L004CDB60:
-    /* 3CDCE0 004CDB60 EC29090C */  jal        func_0024A7B0
+    /* 3CDCE0 004CDB60 EC29090C */  jal        JumpJustDown__4CPadFv
     /* 3CDCE4 004CDB64 00000000 */   nop
     /* 3CDCE8 004CDB68 05004010 */  beqz       $v0, .L004CDB80
     /* 3CDCEC 004CDB6C 2D206002 */   daddu     $a0, $s3, $zero

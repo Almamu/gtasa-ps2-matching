@@ -18,7 +18,7 @@ dlabel __vt__16CTaskComplexChat
     /* 562D50 00662BD0 C0F71900 */ .word func_0019F7C0
     /* 562D54 00662BD4 20CC3F00 */ .word func_003FCC20
     /* 562D58 00662BD8 B0B44E00 */ .word func_004EB4B0
-    /* 562D5C 00662BDC C0B44E00 */ .word func_004EB4C0
+    /* 562D5C 00662BDC C0B44E00 */ .word CreateFirstSubTask__16CTaskComplexChatFP4CPed
     /* 562D60 00662BE0 70B74E00 */ .word func_004EB770
     /* 562D64 00662BE4 00000000 */ .word 0x00000000
     /* 562D68 00662BE8 00000000 */ .word 0x00000000

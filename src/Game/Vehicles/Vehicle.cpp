@@ -5398,7 +5398,7 @@ int32 CVehicle::GetSpareHasslePosId()
     for (int32 i = 0; i < maxSlots; i++)
     {
         uint8 testBits = 1 << i;
-        uint8 res = m_hassleStatus & testBits;
+        uint8 res = testBits & m_hassleStatus;  // the bit first on the PS2 (0x1782A0)
         if (!res)
             return i;
     }
@@ -5423,8 +5423,9 @@ void CVehicle::UpdateWinch()
     if (WinchType == WINCHTYPE_NONE)
         return;
 
+    UInt32 FixedAtNode;
     u_native RopeID = (u_native)this + VEHICLE_ROPE_ID_OFFSET;
-    UInt32 FixedAtNode = 0;
+    FixedAtNode = 0;
 
     float RopeZOffset;
     if (WinchType == WINCHTYPE_RCHELI)
@@ -6529,9 +6530,10 @@ bool8 CVehicle::GetVehicleLightsStatus()
         lightsOn = true;
     if (m_lightingFromCollision < 0.05f && CCullZones::CamNoRain())
         lightsOn = true;
+    // one return on the PS2 (0x17BF20)
     if (lightsOn && pDriver && CPedType::IsGangType(pDriver->GetPedType()) && (pDriver->RandomSeed & 1) &&
         CPopCycle::m_bCurrentZoneIsGangArea)
-        return false;
+        lightsOn = false;
     return lightsOn;
 }
 
@@ -7357,8 +7359,8 @@ void CVehicle::ProcessOpenDoor(CPed *pPed, uint32 nDoor, uint32 nAnimGroupId, ui
         case ANIM_VEH_STD:
         case ANIM_VEH_LOW:
         case ANIM_VEH_TRK:
+        case ANIM_VEH_COACH:  // ahead of RUSTLER: the PS2 compares 102 before 103 (0x17E320)
         case ANIM_VEH_RUSTLER:
-        case ANIM_VEH_COACH:
         case ANIM_VEH_CONVERTIBLE:
         case ANIM_VEH_MTRUCK:
         case ANIM_VEH_STD_HIGH:
@@ -7386,8 +7388,8 @@ void CVehicle::ProcessOpenDoor(CPed *pPed, uint32 nDoor, uint32 nAnimGroupId, ui
         case ANIM_VEH_STD:
         case ANIM_VEH_LOW:
         case ANIM_VEH_TRK:
+        case ANIM_VEH_COACH:  // ahead of RUSTLER: the PS2 compares 102 before 103 (0x17E320)
         case ANIM_VEH_RUSTLER:
-        case ANIM_VEH_COACH:
         case ANIM_VEH_CONVERTIBLE:
         case ANIM_VEH_MTRUCK:
         case ANIM_VEH_STD_HIGH:

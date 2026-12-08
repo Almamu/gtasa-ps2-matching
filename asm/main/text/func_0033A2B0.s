@@ -11,9 +11,9 @@ nonmatching func_0033A2B0, 0x104
 
 glabel func_0033A2B0
     /* 23A430 0033A2B0 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 23A434 0033A2B4 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 23A434 0033A2B4 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 23A438 0033A2B8 3000B07F */  sq         $s0, 0x30($sp)
-    /* 23A43C 0033A2BC B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 23A43C 0033A2BC B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 23A440 0033A2C0 2000B17F */  sq         $s1, 0x20($sp)
     /* 23A444 0033A2C4 5500103C */  lui        $s0, %hi(strlen)
     /* 23A448 0033A2C8 1000B27F */  sq         $s2, 0x10($sp)

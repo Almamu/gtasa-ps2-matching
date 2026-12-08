@@ -284,13 +284,13 @@ glabel func_00201AC0
     /* 102020 00201EA0 2D200000 */   daddu     $a0, $zero, $zero
     /* 102024 00201EA4 D823090C */  jal        GetPad__4CPadFi
     /* 102028 00201EA8 00000000 */   nop
-    /* 10202C 00201EAC 0825090C */  jal        func_00249420
+    /* 10202C 00201EAC 0825090C */  jal        GetLookLeft__4CPadFv
     /* 102030 00201EB0 2D204000 */   daddu     $a0, $v0, $zero
     /* 102034 00201EB4 07004014 */  bnez       $v0, .L00201ED4
     /* 102038 00201EB8 2D200000 */   daddu     $a0, $zero, $zero
     /* 10203C 00201EBC D823090C */  jal        GetPad__4CPadFi
     /* 102040 00201EC0 00000000 */   nop
-    /* 102044 00201EC4 3025090C */  jal        func_002494C0
+    /* 102044 00201EC4 3025090C */  jal        GetLookRight__4CPadFv
     /* 102048 00201EC8 2D204000 */   daddu     $a0, $v0, $zero
     /* 10204C 00201ECC 92014010 */  beqz       $v0, .L00202518
     /* 102050 00201ED0 00000000 */   nop
@@ -806,7 +806,7 @@ glabel func_00201AC0
   .L0020265C:
     /* 1027DC 0020265C D823090C */  jal        GetPad__4CPadFi
     /* 1027E0 00202660 00000000 */   nop
-    /* 1027E4 00202664 0825090C */  jal        func_00249420
+    /* 1027E4 00202664 0825090C */  jal        GetLookLeft__4CPadFv
     /* 1027E8 00202668 2D204000 */   daddu     $a0, $v0, $zero
     /* 1027EC 0020266C 11004010 */  beqz       $v0, .L002026B4
     /* 1027F0 00202670 2D200000 */   daddu     $a0, $zero, $zero
@@ -830,7 +830,7 @@ glabel func_00201AC0
   .L002026B4:
     /* 102834 002026B4 D823090C */  jal        GetPad__4CPadFi
     /* 102838 002026B8 00000000 */   nop
-    /* 10283C 002026BC 3025090C */  jal        func_002494C0
+    /* 10283C 002026BC 3025090C */  jal        GetLookRight__4CPadFv
     /* 102840 002026C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 102844 002026C4 12004010 */  beqz       $v0, .L00202710
     /* 102848 002026C8 00000000 */   nop

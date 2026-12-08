@@ -57,7 +57,7 @@ glabel func_00488DC0
     /* 388FE8 00488E68 2D204000 */  daddu      $a0, $v0, $zero
     /* 388FEC 00488E6C 04008010 */  beqz       $a0, .L00488E80
     /* 388FF0 00488E70 00000000 */   nop
-    /* 388FF4 00488E74 EC550F0C */  jal        func_003D57B0
+    /* 388FF4 00488E74 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 388FF8 00488E78 00000000 */   nop
     /* 388FFC 00488E7C 00000000 */  nop
   .L00488E80:

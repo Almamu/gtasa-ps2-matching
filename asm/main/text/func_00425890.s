@@ -16,7 +16,7 @@ glabel func_00425890
     /* 325A1C 0042589C 08000424 */   addiu     $a0, $zero, 0x8
     /* 325A20 004258A0 03004010 */  beqz       $v0, .L004258B0
     /* 325A24 004258A4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 325A28 004258A8 D868100C */  jal        func_0041A360
+    /* 325A28 004258A8 D868100C */  jal        __ct__21CTaskSimpleDrownInCarFv
     /* 325A2C 004258AC 00000000 */   nop
   .L004258B0:
     /* 325A30 004258B0 0000BFDF */  ld         $ra, 0x0($sp)

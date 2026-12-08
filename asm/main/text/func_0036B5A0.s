@@ -16,8 +16,8 @@ glabel func_0036B5A0
     /* 26B72C 0036B5AC 0E004010 */  beqz       $v0, .L0036B5E8
     /* 26B730 0036B5B0 0000BFFF */   sd        $ra, 0x0($sp)
     /* 26B734 0036B5B4 8011828F */  lw         $v0, %gp_rel(D_0066C370)($gp)
-    /* 26B738 0036B5B8 8200103C */  lui        $s0, %hi(D_008250B0)
-    /* 26B73C 0036B5BC B0501026 */  addiu      $s0, $s0, %lo(D_008250B0)
+    /* 26B738 0036B5B8 8200103C */  lui        $s0, %hi(ourGlobals)
+    /* 26B73C 0036B5BC B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 26B740 0036B5C0 21105000 */  addu       $v0, $v0, $s0
     /* 26B744 0036B5C4 46D90C0C */  jal        func_00336518
     /* 26B748 0036B5C8 0000448C */   lw        $a0, 0x0($v0)

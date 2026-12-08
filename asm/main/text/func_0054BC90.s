@@ -17,9 +17,9 @@ glabel func_0054BC90
     /* 44BE20 0054BCA0 1000B2FF */  sd         $s2, 0x10($sp)
     /* 44BE24 0054BCA4 0C002016 */  bnez       $s1, .L0054BCD8
     /* 44BE28 0054BCA8 1800BFFF */   sd        $ra, 0x18($sp)
-    /* 44BE2C 0054BCAC 6300023C */  lui        $v0, %hi(D_0062AF88)
+    /* 44BE2C 0054BCAC 6300023C */  lui        $v0, %hi(_impure_ptr)
     /* 44BE30 0054BCB0 5500053C */  lui        $a1, %hi(func_0054BC90)
-    /* 44BE34 0054BCB4 88AF448C */  lw         $a0, %lo(D_0062AF88)($v0)
+    /* 44BE34 0054BCB4 88AF448C */  lw         $a0, %lo(_impure_ptr)($v0)
     /* 44BE38 0054BCB8 90BCA524 */  addiu      $a1, $a1, %lo(func_0054BC90)
     /* 44BE3C 0054BCBC 0000B0DF */  ld         $s0, 0x0($sp)
     /* 44BE40 0054BCC0 0800B1DF */  ld         $s1, 0x8($sp)
@@ -32,8 +32,8 @@ glabel func_0054BC90
     /* 44BE58 0054BCD8 5400238E */  lw         $v1, 0x54($s1)
     /* 44BE5C 0054BCDC 06006054 */  bnel       $v1, $zero, .L0054BCF8
     /* 44BE60 0054BCE0 3800628C */   lw        $v0, 0x38($v1)
-    /* 44BE64 0054BCE4 6300023C */  lui        $v0, %hi(D_0062AF88)
-    /* 44BE68 0054BCE8 88AF438C */  lw         $v1, %lo(D_0062AF88)($v0)
+    /* 44BE64 0054BCE4 6300023C */  lui        $v0, %hi(_impure_ptr)
+    /* 44BE68 0054BCE8 88AF438C */  lw         $v1, %lo(_impure_ptr)($v0)
     /* 44BE6C 0054BCEC 540023AE */  sw         $v1, 0x54($s1)
     /* 44BE70 0054BCF0 3800628C */  lw         $v0, 0x38($v1)
     /* 44BE74 0054BCF4 00000000 */  nop

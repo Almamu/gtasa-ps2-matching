@@ -11,8 +11,8 @@ nonmatching func_0038C3E8, 0x2C
 
 glabel func_0038C3E8
     /* 28C568 0038C3E8 E811858F */  lw         $a1, %gp_rel(D_0066C3D8)($gp)
-    /* 28C56C 0038C3EC 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 28C570 0038C3F0 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 28C56C 0038C3EC 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 28C570 0038C3F0 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 28C574 0038C3F4 B8C9838F */  lw         $v1, %gp_rel(D_00667BA8)($gp)
     /* 28C578 0038C3F8 2128A200 */  addu       $a1, $a1, $v0
     /* 28C57C 0038C3FC 2D108000 */  daddu      $v0, $a0, $zero

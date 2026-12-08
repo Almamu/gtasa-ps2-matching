@@ -10,7 +10,7 @@ dlabel __vt__24CTaskSimpleGoToPointFine
     /* 562AE0 00662960 00000000 */ .word 0x00000000
     /* 562AE4 00662964 00000000 */ .word 0x00000000
     /* 562AE8 00662968 E0114E00 */ .word func_004E11E0
-    /* 562AEC 0066296C 10884E00 */ .word func_004E8810
+    /* 562AEC 0066296C 10884E00 */ .word Clone__24CTaskSimpleGoToPointFineCFv
     /* 562AF0 00662970 90FA1F00 */ .word func_001FFA90
     /* 562AF4 00662974 A0FA1F00 */ .word func_001FFAA0
     /* 562AF8 00662978 60884E00 */ .word func_004E8860

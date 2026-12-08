@@ -133,7 +133,7 @@ glabel func_0050B1F0
     /* 40B534 0050B3B4 A800A0C7 */  lwc1       $f0, 0xA8($sp)
     /* 40B538 0050B3B8 9800A527 */  addiu      $a1, $sp, 0x98
     /* 40B53C 0050B3BC 200B8046 */  cvt.s.w    $f12, $f1
-    /* 40B540 0050B3C0 10A1120C */  jal        func_004A8440
+    /* 40B540 0050B3C0 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 40B544 0050B3C4 60038046 */   cvt.s.w   $f13, $f0
     /* 40B548 0050B3C8 000061C6 */  lwc1       $f1, 0x0($s3)
     /* 40B54C 0050B3CC 803F023C */  lui        $v0, (0x3F800000 >> 16)

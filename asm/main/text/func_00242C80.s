@@ -43,7 +43,7 @@ glabel func_00242C80
     /* 142E74 00242CF4 00000000 */   nop
     /* 142E78 00242CF8 48530A0C */  jal        func_00294D20
     /* 142E7C 00242CFC 00000000 */   nop
-    /* 142E80 00242D00 A42B060C */  jal        func_0018AE90
+    /* 142E80 00242D00 A42B060C */  jal        Init__9CMessagesFv
     /* 142E84 00242D04 00000000 */   nop
     /* 142E88 00242D08 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* 142E8C 00242D0C 00000000 */   nop

@@ -135,7 +135,7 @@ glabel func_0047A7C0
   .L0047A990:
     /* 37AB10 0047A990 04006524 */  addiu      $a1, $v1, 0x4
     /* 37AB14 0047A994 0011A427 */  addiu      $a0, $sp, 0x1100
-    /* 37AB18 0047A998 9C7E090C */  jal        func_0025FA70
+    /* 37AB18 0047A998 9C7E090C */  jal        TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
     /* 37AB1C 0047A99C 2D300002 */   daddu     $a2, $s0, $zero
   .L0047A9A0:
     /* 37AB20 0047A9A0 F010A227 */  addiu      $v0, $sp, 0x10F0

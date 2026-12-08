@@ -24,10 +24,10 @@ glabel CreateRouteTask__24CTaskComplexWalkRoundCarFP4CPed
     /* 347C28 00447AA8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 347C2C 00447AAC 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 347C30 00447AB0 0B004010 */  beqz       $v0, .L00447AE0
-    /* 347C34 00447AB4 6500013C */   lui       $at, %hi(D_00651328)
+    /* 347C34 00447AB4 6500013C */   lui       $at, %hi(ms_fTargetRadius__28CTaskComplexFollowPointRoute)
     /* 347C38 00447AB8 0C000582 */  lb         $a1, 0xC($s0)
     /* 347C3C 00447ABC 2000068E */  lw         $a2, 0x20($s0)
-    /* 347C40 00447AC0 28132CC4 */  lwc1       $f12, %lo(D_00651328)($at)
+    /* 347C40 00447AC0 28132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__28CTaskComplexFollowPointRoute)($at)
     /* 347C44 00447AC4 00688044 */  mtc1       $zero, $f13
     /* 347C48 00447AC8 2D204000 */  daddu      $a0, $v0, $zero
     /* 347C4C 00447ACC 2D380000 */  daddu      $a3, $zero, $zero

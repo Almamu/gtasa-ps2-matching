@@ -275,7 +275,7 @@ glabel CreateSubTask__20CTaskComplexLeaveCarFiP4CPed
     /* 32D31C 0042D19C 00000000 */   nop
     /* 32D320 0042D1A0 04004010 */  beqz       $v0, .L0042D1B4
     /* 32D324 0042D1A4 2D904000 */   daddu     $s2, $v0, $zero
-    /* 32D328 0042D1A8 800B130C */  jal        func_004C2E00
+    /* 32D328 0042D1A8 800B130C */  jal        __ct__30CTaskComplexGetUpAndStandStillFv
     /* 32D32C 0042D1AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 32D330 0042D1B0 2D904000 */  daddu      $s2, $v0, $zero
   .L0042D1B4:

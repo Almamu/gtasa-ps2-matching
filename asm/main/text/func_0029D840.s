@@ -460,7 +460,7 @@ glabel func_0029D840
     /* 19E050 0029DED0 03004230 */  andi       $v0, $v0, 0x3
     /* 19E054 0029DED4 3E004014 */  bnez       $v0, .L0029DFD0
     /* 19E058 0029DED8 00000000 */   nop
-    /* 19E05C 0029DEDC 3408928F */  lw         $s2, %gp_rel(D_0066BA24)($gp)
+    /* 19E05C 0029DEDC 3408928F */  lw         $s2, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 19E060 0029DEE0 37000010 */  b          .L0029DFC0
     /* 19E064 0029DEE4 0800518E */   lw        $s1, 0x8($s2)
   .L0029DEE8:

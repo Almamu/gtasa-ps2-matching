@@ -151,7 +151,7 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 45290 00145110 280020E6 */  swc1       $f0, 0x28($s1)
     /* 45294 00145114 00000000 */  nop
   .L00145118:
-    /* 45298 00145118 6CB80F0C */  jal        func_003EE1B0
+    /* 45298 00145118 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 4529C 0014511C 00000000 */   nop
     /* 452A0 00145120 2D204000 */  daddu      $a0, $v0, $zero
     /* 452A4 00145124 E000A527 */  addiu      $a1, $sp, 0xE0
@@ -265,7 +265,7 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 45438 001452B8 280020E6 */  swc1       $f0, 0x28($s1)
     /* 4543C 001452BC 00000000 */  nop
   .L001452C0:
-    /* 45440 001452C0 6CB80F0C */  jal        func_003EE1B0
+    /* 45440 001452C0 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 45444 001452C4 00000000 */   nop
     /* 45448 001452C8 2D204000 */  daddu      $a0, $v0, $zero
     /* 4544C 001452CC B000A527 */  addiu      $a1, $sp, 0xB0

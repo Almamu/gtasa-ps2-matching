@@ -21,8 +21,8 @@ glabel func_0052ADA0
     /* 42AF40 0052ADC0 0000B07F */  sq         $s0, 0x0($sp)
     /* 42AF44 0052ADC4 04008016 */  bnez       $s4, .L0052ADD8
     /* 42AF48 0052ADC8 2D800000 */   daddu     $s0, $zero, $zero
-    /* 42AF4C 0052ADCC 8200013C */  lui        $at, %hi(D_008250B0)
-    /* 42AF50 0052ADD0 B050228C */  lw         $v0, %lo(D_008250B0)($at)
+    /* 42AF4C 0052ADCC 8200013C */  lui        $at, %hi(ourGlobals)
+    /* 42AF50 0052ADD0 B050228C */  lw         $v0, %lo(ourGlobals)($at)
     /* 42AF54 0052ADD4 0400548C */  lw         $s4, 0x4($v0)
   .L0052ADD8:
     /* 42AF58 0052ADD8 0800928C */  lw         $s2, 0x8($a0)

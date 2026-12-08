@@ -12290,44 +12290,8 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         StickAlphaOffset *= 0.5f;
 
     bool bUsingMouse = false;
-    if (CCamera::m_bUseMouse3rdPerson && !pPad->DisablePlayerControls)
-    {
-        float fStickY = pPad->GetAmountMouseMoved().y * 2.0f;
-        float fStickX = pPad->GetAmountMouseMoved().x * -2.0f;
-        bool bMouseSteering;
-        if (pVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE || pVehicle->GetVehicleType() == VEHICLE_TYPE_HELI)
-            bMouseSteering = CVehicle::m_bEnableMouseFlying;
-        else
-            bMouseSteering = CVehicle::m_bEnableMouseSteering;
-
-        // real name unknown: named from its use in CCam::Process_FollowCar_SA (was unk_b70118)
-        static float fMouseLookTimer;
-        if ((fStickX == 0.0f && fStickY == 0.0f) || (!pPad->GetVehicleMouseLook() && bMouseSteering))
-        {
-            if (fMouseLookTimer > 0.0f)
-            {
-                StickAlphaOffset = 0.0f;
-                StickBetaOffset = 0.0f;
-                BetaSpeed = 0.0f;
-                AlphaSpeed = 0.0f;
-                fTargetAlpha = Alpha;
-                fMouseLookTimer = CMaths::Max(0.0f, fMouseLookTimer - CTimer::GetTimeStep());
-                bUsingMouse = true;
-            }
-        }
-        else
-        {
-            // real name unknown: named from its use in CCam::Process_FollowCar_SA (was unk_8ccecc)
-            static float fMouseLookTime = 1.0f;
-            StickAlphaOffset = fStickY * (FOV / CAM_LOOK_RATE_FOV) * CCamera::m_fMouseAccelHorzntl;
-            StickBetaOffset = fStickX * (FOV / CAM_LOOK_RATE_FOV) * CCamera::m_fMouseAccelHorzntl;
-            BetaSpeed = 0.0f;
-            AlphaSpeed = 0.0f;
-            fTargetAlpha = Alpha;
-            fMouseLookTimer = fMouseLookTime * 50.0f;
-            bUsingMouse = true;
-        }
-    }
+    // no mouse look on the PS2: its CControllerState has no mouse look button, and CCamera::m_bUseMouse3rdPerson is
+    // read by three functions there
 
     if (pVehicle->pPassengers[0] && pVehicle->pPassengers[0]->GetPedIntelligence()->GetTaskActive() &&
         pVehicle->pPassengers[0]->GetPedIntelligence()->GetTaskActive()->GetTaskType() ==

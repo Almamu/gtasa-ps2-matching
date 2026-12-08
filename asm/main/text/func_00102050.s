@@ -16,7 +16,7 @@ glabel func_00102050
     /* 21DC 0010205C 2000B27F */  sq         $s2, 0x20($sp)
     /* 21E0 00102060 2D988000 */  daddu      $s3, $a0, $zero
     /* 21E4 00102064 1000B17F */  sq         $s1, 0x10($sp)
-    /* 21E8 00102068 1C3A040C */  jal        func_0010E870
+    /* 21E8 00102068 1C3A040C */  jal        RpAnimBlendAllocateData__FP7RpClump
     /* 21EC 0010206C 0000B07F */   sq        $s0, 0x0($sp)
     /* 21F0 00102070 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 21F4 00102074 21106202 */  addu       $v0, $s3, $v0

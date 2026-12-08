@@ -25,8 +25,8 @@ glabel func_00190AC0
     /* 90C70 00190AF0 17004010 */  beqz       $v0, .L00190B50
     /* 90C74 00190AF4 2D202002 */   daddu     $a0, $s1, $zero
     /* 90C78 00190AF8 D4072486 */  lh         $a0, 0x7D4($s1)
-    /* 90C7C 00190AFC 6F00023C */  lui        $v0, %hi(D_006F5090)
-    /* 90C80 00190B00 90504224 */  addiu      $v0, $v0, %lo(D_006F5090)
+    /* 90C7C 00190AFC 6F00023C */  lui        $v0, %hi(ScriptsForBrains__11CTheScripts)
+    /* 90C80 00190B00 90504224 */  addiu      $v0, $v0, %lo(ScriptsForBrains__11CTheScripts)
     /* 90C84 00190B04 80180400 */  sll        $v1, $a0, 2
     /* 90C88 00190B08 21186400 */  addu       $v1, $v1, $a0
     /* 90C8C 00190B0C 80180300 */  sll        $v1, $v1, 2
@@ -74,7 +74,7 @@ glabel func_00190AC0
     /* 90D28 00190BA8 2D202002 */   daddu     $a0, $s1, $zero
     /* 90D2C 00190BAC FC65060C */  jal        ClearWeapons__4CPedFv
     /* 90D30 00190BB0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 90D34 00190BB4 A877060C */  jal        func_0019DEA0
+    /* 90D34 00190BB4 A877060C */  jal        UpdateStatLeavingVehicle__4CPedFv
     /* 90D38 00190BB8 2D202002 */   daddu     $a0, $s1, $zero
     /* 90D3C 00190BBC AA042292 */  lbu        $v0, 0x4AA($s1)
     /* 90D40 00190BC0 01004230 */  andi       $v0, $v0, 0x1
@@ -90,7 +90,7 @@ glabel func_00190AC0
     /* 90D64 00190BE4 1400398F */  lw         $t9, 0x14($t9)
     /* 90D68 00190BE8 09F82003 */  jalr       $t9
     /* 90D6C 00190BEC A4022426 */   addiu     $a0, $s1, 0x2A4
-    /* 90D70 00190BF0 0C92150C */  jal        func_00564830
+    /* 90D70 00190BF0 0C92150C */  jal        Terminate__23CAEPedWeaponAudioEntityFv
     /* 90D74 00190BF4 B0032426 */   addiu     $a0, $s1, 0x3B0
     /* 90D78 00190BF8 7872150C */  jal        Terminate__17CAEPedAudioEntityFv
     /* 90D7C 00190BFC 34012426 */   addiu     $a0, $s1, 0x134

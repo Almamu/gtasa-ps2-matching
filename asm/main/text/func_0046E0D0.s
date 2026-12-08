@@ -59,7 +59,7 @@ glabel func_0046E0D0
     /* 36E304 0046E184 06000145 */  bc1t       .L0046E1A0
     /* 36E308 0046E188 2D206002 */   daddu     $a0, $s3, $zero
     /* 36E30C 0046E18C 2D304002 */  daddu      $a2, $s2, $zero
-    /* 36E310 0046E190 F4BE110C */  jal        func_0046FBD0
+    /* 36E310 0046E190 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E314 0046E194 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E318 0046E198 7E010010 */  b          .L0046E794
     /* 36E31C 0046E19C 2D884000 */   daddu     $s1, $v0, $zero
@@ -68,7 +68,7 @@ glabel func_0046E0D0
   .L0046E1A4:
     /* 36E324 0046E1A4 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E328 0046E1A8 16050524 */  addiu      $a1, $zero, 0x516
-    /* 36E32C 0046E1AC F4BE110C */  jal        func_0046FBD0
+    /* 36E32C 0046E1AC F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E330 0046E1B0 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E334 0046E1B4 77010010 */  b          .L0046E794
     /* 36E338 0046E1B8 2D884000 */   daddu     $s1, $v0, $zero
@@ -125,7 +125,7 @@ glabel func_0046E0D0
     /* 36E3EC 0046E26C 2D206002 */   daddu     $a0, $s3, $zero
     /* 36E3F0 0046E270 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E3F4 0046E274 E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 36E3F8 0046E278 F4BE110C */  jal        func_0046FBD0
+    /* 36E3F8 0046E278 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E3FC 0046E27C 01000724 */   addiu     $a3, $zero, 0x1
     /* 36E400 0046E280 44010010 */  b          .L0046E794
     /* 36E404 0046E284 2D884000 */   daddu     $s1, $v0, $zero
@@ -150,14 +150,14 @@ glabel func_0046E0D0
     /* 36E448 0046E2C8 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E44C 0046E2CC 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E450 0046E2D0 16050524 */  addiu      $a1, $zero, 0x516
-    /* 36E454 0046E2D4 F4BE110C */  jal        func_0046FBD0
+    /* 36E454 0046E2D4 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E458 0046E2D8 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E45C 0046E2DC 2D010010 */  b          .L0046E794
     /* 36E460 0046E2E0 2D884000 */   daddu     $s1, $v0, $zero
   .L0046E2E4:
     /* 36E464 0046E2E4 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E468 0046E2E8 C5020524 */  addiu      $a1, $zero, 0x2C5
-    /* 36E46C 0046E2EC F4BE110C */  jal        func_0046FBD0
+    /* 36E46C 0046E2EC F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E470 0046E2F0 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E474 0046E2F4 27010010 */  b          .L0046E794
     /* 36E478 0046E2F8 2D884000 */   daddu     $s1, $v0, $zero
@@ -174,14 +174,14 @@ glabel func_0046E0D0
     /* 36E4A0 0046E320 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E4A4 0046E324 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E4A8 0046E328 D4020524 */  addiu      $a1, $zero, 0x2D4
-    /* 36E4AC 0046E32C F4BE110C */  jal        func_0046FBD0
+    /* 36E4AC 0046E32C F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E4B0 0046E330 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E4B4 0046E334 17010010 */  b          .L0046E794
     /* 36E4B8 0046E338 2D884000 */   daddu     $s1, $v0, $zero
   .L0046E33C:
     /* 36E4BC 0046E33C 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E4C0 0046E340 C5020524 */  addiu      $a1, $zero, 0x2C5
-    /* 36E4C4 0046E344 F4BE110C */  jal        func_0046FBD0
+    /* 36E4C4 0046E344 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E4C8 0046E348 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E4CC 0046E34C 11010010 */  b          .L0046E794
     /* 36E4D0 0046E350 2D884000 */   daddu     $s1, $v0, $zero
@@ -239,14 +239,14 @@ glabel func_0046E0D0
     /* 36E590 0046E410 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E594 0046E414 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E598 0046E418 D4020524 */  addiu      $a1, $zero, 0x2D4
-    /* 36E59C 0046E41C F4BE110C */  jal        func_0046FBD0
+    /* 36E59C 0046E41C F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E5A0 0046E420 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E5A4 0046E424 DB000010 */  b          .L0046E794
     /* 36E5A8 0046E428 2D884000 */   daddu     $s1, $v0, $zero
   .L0046E42C:
     /* 36E5AC 0046E42C 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E5B0 0046E430 C5020524 */  addiu      $a1, $zero, 0x2C5
-    /* 36E5B4 0046E434 F4BE110C */  jal        func_0046FBD0
+    /* 36E5B4 0046E434 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E5B8 0046E438 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E5BC 0046E43C D5000010 */  b          .L0046E794
     /* 36E5C0 0046E440 2D884000 */   daddu     $s1, $v0, $zero
@@ -255,7 +255,7 @@ glabel func_0046E0D0
   .L0046E448:
     /* 36E5C8 0046E448 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E5CC 0046E44C E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 36E5D0 0046E450 F4BE110C */  jal        func_0046FBD0
+    /* 36E5D0 0046E450 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E5D4 0046E454 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E5D8 0046E458 CE000010 */  b          .L0046E794
     /* 36E5DC 0046E45C 2D884000 */   daddu     $s1, $v0, $zero
@@ -279,7 +279,7 @@ glabel func_0046E0D0
     /* 36E620 0046E4A0 06000145 */  bc1t       .L0046E4BC
     /* 36E624 0046E4A4 2D206002 */   daddu     $a0, $s3, $zero
     /* 36E628 0046E4A8 2D304002 */  daddu      $a2, $s2, $zero
-    /* 36E62C 0046E4AC F4BE110C */  jal        func_0046FBD0
+    /* 36E62C 0046E4AC F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E630 0046E4B0 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E634 0046E4B4 B7000010 */  b          .L0046E794
     /* 36E638 0046E4B8 2D884000 */   daddu     $s1, $v0, $zero
@@ -288,14 +288,14 @@ glabel func_0046E0D0
   .L0046E4C0:
     /* 36E640 0046E4C0 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E644 0046E4C4 16050524 */  addiu      $a1, $zero, 0x516
-    /* 36E648 0046E4C8 F4BE110C */  jal        func_0046FBD0
+    /* 36E648 0046E4C8 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E64C 0046E4CC 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E650 0046E4D0 B0000010 */  b          .L0046E794
     /* 36E654 0046E4D4 2D884000 */   daddu     $s1, $v0, $zero
   .L0046E4D8:
     /* 36E658 0046E4D8 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E65C 0046E4DC C5020524 */  addiu      $a1, $zero, 0x2C5
-    /* 36E660 0046E4E0 F4BE110C */  jal        func_0046FBD0
+    /* 36E660 0046E4E0 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E664 0046E4E4 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E668 0046E4E8 AA000010 */  b          .L0046E794
     /* 36E66C 0046E4EC 2D884000 */   daddu     $s1, $v0, $zero
@@ -325,7 +325,7 @@ glabel func_0046E0D0
     /* 36E6BC 0046E53C 2D206002 */   daddu     $a0, $s3, $zero
     /* 36E6C0 0046E540 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E6C4 0046E544 E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 36E6C8 0046E548 F4BE110C */  jal        func_0046FBD0
+    /* 36E6C8 0046E548 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E6CC 0046E54C 01000724 */   addiu     $a3, $zero, 0x1
     /* 36E6D0 0046E550 90000010 */  b          .L0046E794
     /* 36E6D4 0046E554 2D884000 */   daddu     $s1, $v0, $zero
@@ -339,7 +339,7 @@ glabel func_0046E0D0
   .L0046E570:
     /* 36E6F0 0046E570 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E6F4 0046E574 16050524 */  addiu      $a1, $zero, 0x516
-    /* 36E6F8 0046E578 F4BE110C */  jal        func_0046FBD0
+    /* 36E6F8 0046E578 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E6FC 0046E57C 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E700 0046E580 25000010 */  b          .L0046E618
     /* 36E704 0046E584 2D884000 */   daddu     $s1, $v0, $zero
@@ -350,7 +350,7 @@ glabel func_0046E0D0
     /* 36E714 0046E594 2D304002 */   daddu     $a2, $s2, $zero
     /* 36E718 0046E598 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E71C 0046E59C BD020524 */  addiu      $a1, $zero, 0x2BD
-    /* 36E720 0046E5A0 F4BE110C */  jal        func_0046FBD0
+    /* 36E720 0046E5A0 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E724 0046E5A4 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E728 0046E5A8 1B000010 */  b          .L0046E618
     /* 36E72C 0046E5AC 2D884000 */   daddu     $s1, $v0, $zero
@@ -373,14 +373,14 @@ glabel func_0046E0D0
     /* 36E768 0046E5E8 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E76C 0046E5EC 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E770 0046E5F0 BD020524 */  addiu      $a1, $zero, 0x2BD
-    /* 36E774 0046E5F4 F4BE110C */  jal        func_0046FBD0
+    /* 36E774 0046E5F4 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E778 0046E5F8 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E77C 0046E5FC 06000010 */  b          .L0046E618
     /* 36E780 0046E600 2D884000 */   daddu     $s1, $v0, $zero
   .L0046E604:
     /* 36E784 0046E604 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E788 0046E608 BC020524 */  addiu      $a1, $zero, 0x2BC
-    /* 36E78C 0046E60C F4BE110C */  jal        func_0046FBD0
+    /* 36E78C 0046E60C F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E790 0046E610 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E794 0046E614 2D884000 */  daddu      $s1, $v0, $zero
   .L0046E618:
@@ -395,14 +395,14 @@ glabel func_0046E0D0
     /* 36E7B4 0046E634 2D206002 */  daddu      $a0, $s3, $zero
     /* 36E7B8 0046E638 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E7BC 0046E63C D4020524 */  addiu      $a1, $zero, 0x2D4
-    /* 36E7C0 0046E640 F4BE110C */  jal        func_0046FBD0
+    /* 36E7C0 0046E640 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E7C4 0046E644 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E7C8 0046E648 52000010 */  b          .L0046E794
     /* 36E7CC 0046E64C 2D884000 */   daddu     $s1, $v0, $zero
   .L0046E650:
     /* 36E7D0 0046E650 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E7D4 0046E654 C5020524 */  addiu      $a1, $zero, 0x2C5
-    /* 36E7D8 0046E658 F4BE110C */  jal        func_0046FBD0
+    /* 36E7D8 0046E658 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E7DC 0046E65C 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E7E0 0046E660 4C000010 */  b          .L0046E794
     /* 36E7E4 0046E664 2D884000 */   daddu     $s1, $v0, $zero
@@ -478,7 +478,7 @@ glabel func_0046E0D0
   .L0046E764:
     /* 36E8E4 0046E764 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E8E8 0046E768 BD020524 */  addiu      $a1, $zero, 0x2BD
-    /* 36E8EC 0046E76C F4BE110C */  jal        func_0046FBD0
+    /* 36E8EC 0046E76C F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E8F0 0046E770 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E8F4 0046E774 07000010 */  b          .L0046E794
     /* 36E8F8 0046E778 2D884000 */   daddu     $s1, $v0, $zero
@@ -487,7 +487,7 @@ glabel func_0046E0D0
   .L0046E780:
     /* 36E900 0046E780 2D304002 */  daddu      $a2, $s2, $zero
     /* 36E904 0046E784 E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 36E908 0046E788 F4BE110C */  jal        func_0046FBD0
+    /* 36E908 0046E788 F4BE110C */  jal        CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
     /* 36E90C 0046E78C 2D380000 */   daddu     $a3, $zero, $zero
     /* 36E910 0046E790 2D884000 */  daddu      $s1, $v0, $zero
   .L0046E794:

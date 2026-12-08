@@ -74,7 +74,7 @@ glabel func_00567240
   .L00567330:
     /* 4674B0 00567330 D823090C */  jal        GetPad__4CPadFi
     /* 4674B4 00567334 2D200000 */   daddu     $a0, $zero, $zero
-    /* 4674B8 00567338 2429090C */  jal        func_0024A490
+    /* 4674B8 00567338 2429090C */  jal        NextStationJustUp__4CPadFv
     /* 4674BC 0056733C 2D204000 */   daddu     $a0, $v0, $zero
     /* 4674C0 00567340 0D004010 */  beqz       $v0, .L00567378
     /* 4674C4 00567344 00000000 */   nop
@@ -93,7 +93,7 @@ glabel func_00567240
   .L00567378:
     /* 4674F8 00567378 D823090C */  jal        GetPad__4CPadFi
     /* 4674FC 0056737C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 467500 00567380 3429090C */  jal        func_0024A4D0
+    /* 467500 00567380 3429090C */  jal        LastStationJustUp__4CPadFv
     /* 467504 00567384 2D204000 */   daddu     $a0, $v0, $zero
     /* 467508 00567388 0B004010 */  beqz       $v0, .L005673B8
     /* 46750C 0056738C 00000000 */   nop

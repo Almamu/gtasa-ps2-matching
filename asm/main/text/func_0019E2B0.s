@@ -120,7 +120,7 @@ glabel func_0019E2B0
     /* 9E5BC 0019E43C 35006012 */  beqz       $s3, .L0019E514
     /* 9E5C0 0019E440 2D100000 */   daddu     $v0, $zero, $zero
   .L0019E444:
-    /* 9E5C4 0019E444 D0C3060C */  jal        func_001B0F40
+    /* 9E5C4 0019E444 D0C3060C */  jal        __nw__7CObjectFUi
     /* 9E5C8 0019E448 00000000 */   nop
     /* 9E5CC 0019E44C 04004010 */  beqz       $v0, .L0019E460
     /* 9E5D0 0019E450 2D280002 */   daddu     $a1, $s0, $zero

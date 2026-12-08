@@ -104,9 +104,9 @@ glabel func_00228D40
     /* 129020 00228EA0 21104300 */  addu       $v0, $v0, $v1
     /* 129024 00228EA4 0000428C */  lw         $v0, 0x0($v0)
     /* 129028 00228EA8 21108202 */  addu       $v0, $s4, $v0
-    /* 12902C 00228EAC 28A3080C */  jal        func_00228CA0
+    /* 12902C 00228EAC 28A3080C */  jal        SetDefault__16CHeliCamSettingsFv
     /* 129030 00228EB0 F0A382AF */   sw        $v0, %gp_rel(D_006655E0)($gp)
-    /* 129034 00228EB4 18A3080C */  jal        func_00228C60
+    /* 129034 00228EB4 18A3080C */  jal        Reset__16CHeliCamSettingsFv
     /* 129038 00228EB8 2D200002 */   daddu     $a0, $s0, $zero
     /* 12903C 00228EBC C4A2080C */  jal        func_00228B10
     /* 129040 00228EC0 2D200002 */   daddu     $a0, $s0, $zero
@@ -331,7 +331,7 @@ glabel func_00228D40
   .L00229208:
     /* 129388 00229208 0A006016 */  bnez       $s3, .L00229234
     /* 12938C 0022920C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 129390 00229210 18A3080C */  jal        func_00228C60
+    /* 129390 00229210 18A3080C */  jal        Reset__16CHeliCamSettingsFv
     /* 129394 00229214 00000000 */   nop
     /* 129398 00229218 7000023C */  lui        $v0, %hi(D_006FF600)
     /* 12939C 0022921C 01000424 */  addiu      $a0, $zero, 0x1

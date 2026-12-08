@@ -13,9 +13,9 @@ glabel RwFrameCreate
     /* 23FB60 0033F9E0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 23FB64 0033F9E4 6010838F */  lw         $v1, %gp_rel(D_0066C250)($gp)
     /* 23FB68 0033F9E8 1000B07F */  sq         $s0, 0x10($sp)
-    /* 23FB6C 0033F9EC 8200043C */  lui        $a0, %hi(D_008250B0)
+    /* 23FB6C 0033F9EC 8200043C */  lui        $a0, %hi(ourGlobals)
     /* 23FB70 0033F9F0 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23FB74 0033F9F4 B0508424 */  addiu      $a0, $a0, %lo(D_008250B0)
+    /* 23FB74 0033F9F4 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
     /* 23FB78 0033F9F8 21186400 */  addu       $v1, $v1, $a0
     /* 23FB7C 0033F9FC 0300053C */  lui        $a1, (0x3000E >> 16)
     /* 23FB80 0033FA00 4401828C */  lw         $v0, 0x144($a0)

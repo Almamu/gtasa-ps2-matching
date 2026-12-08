@@ -27,7 +27,7 @@ glabel func_004155C0
     /* 315778 004155F8 10002526 */   addiu     $a1, $s1, 0x10
     /* 31577C 004155FC 2D202002 */  daddu      $a0, $s1, $zero
     /* 315780 00415600 2D300002 */  daddu      $a2, $s0, $zero
-    /* 315784 00415604 A455100C */  jal        func_00415690
+    /* 315784 00415604 A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 315788 00415608 C8000524 */   addiu     $a1, $zero, 0xC8
     /* 31578C 0041560C 17000010 */  b          .L0041566C
     /* 315790 00415610 2000BFDF */   ld        $ra, 0x20($sp)
@@ -36,7 +36,7 @@ glabel func_004155C0
     /* 315798 00415618 00000000 */   nop
     /* 31579C 0041561C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3157A0 00415620 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3157A4 00415624 A455100C */  jal        func_00415690
+    /* 3157A4 00415624 A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 3157A8 00415628 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 3157AC 0041562C 0E000010 */  b          .L00415668
     /* 3157B0 00415630 00000000 */   nop
@@ -47,13 +47,13 @@ glabel func_004155C0
     /* 3157C0 00415640 2D202002 */   daddu     $a0, $s1, $zero
     /* 3157C4 00415644 2D202002 */  daddu      $a0, $s1, $zero
     /* 3157C8 00415648 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3157CC 0041564C A455100C */  jal        func_00415690
+    /* 3157CC 0041564C A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 3157D0 00415650 C8000524 */   addiu     $a1, $zero, 0xC8
     /* 3157D4 00415654 04000010 */  b          .L00415668
     /* 3157D8 00415658 00000000 */   nop
   .L0041565C:
     /* 3157DC 0041565C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3157E0 00415660 A455100C */  jal        func_00415690
+    /* 3157E0 00415660 A455100C */  jal        CreateSubTask__30CTaskComplexKillPedGroupOnFootCFiP4CPed
     /* 3157E4 00415664 E8030524 */   addiu     $a1, $zero, 0x3E8
   .L00415668:
     /* 3157E8 00415668 2000BFDF */  ld         $ra, 0x20($sp)

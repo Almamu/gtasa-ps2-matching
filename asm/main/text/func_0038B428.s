@@ -56,8 +56,8 @@ glabel func_0038B428
     /* 28B654 0038B4D4 2D204002 */   daddu     $a0, $s2, $zero
   .L0038B4D8:
     /* 28B658 0038B4D8 E811838F */  lw         $v1, %gp_rel(D_0066C3D8)($gp)
-    /* 28B65C 0038B4DC 8200043C */  lui        $a0, %hi(D_008250B0)
-    /* 28B660 0038B4E0 B0508424 */  addiu      $a0, $a0, %lo(D_008250B0)
+    /* 28B65C 0038B4DC 8200043C */  lui        $a0, %hi(ourGlobals)
+    /* 28B660 0038B4E0 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
     /* 28B664 0038B4E4 2D102002 */  daddu      $v0, $s1, $zero
     /* 28B668 0038B4E8 21186400 */  addu       $v1, $v1, $a0
     /* 28B66C 0038B4EC 4000B07B */  lq         $s0, 0x40($sp)

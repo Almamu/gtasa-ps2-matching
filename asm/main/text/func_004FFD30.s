@@ -96,7 +96,7 @@ glabel func_004FFD30
     /* 3FFFDC 004FFE5C 0400A214 */  bne        $a1, $v0, .L004FFE70
     /* 3FFFE0 004FFE60 00000000 */   nop
     /* 3FFFE4 004FFE64 12000010 */  b          .L004FFEB0
-    /* 3FFFE8 004FFE68 E4098693 */   lbu       $a2, %gp_rel(D_0066BBD4)($gp)
+    /* 3FFFE8 004FFE68 E4098693 */   lbu       $a2, %gp_rel(ms_currentCol__17CVehicleModelInfo)($gp)
     /* 3FFFEC 004FFE6C 00000000 */  nop
   .L004FFE70:
     /* 3FFFF0 004FFE70 AF00023C */  lui        $v0, (0xAF00FF >> 16)

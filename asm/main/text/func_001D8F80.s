@@ -137,7 +137,7 @@ glabel func_001D8F80
     /* D92C0 001D9140 01006330 */  andi       $v1, $v1, 0x1
     /* D92C4 001D9144 72006010 */  beqz       $v1, .L001D9310
     /* D92C8 001D9148 2D200002 */   daddu     $a0, $s0, $zero
-    /* D92CC 001D914C CCF5060C */  jal        func_001BD730
+    /* D92CC 001D914C CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* D92D0 001D9150 00000000 */   nop
     /* D92D4 001D9154 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* D92D8 001D9158 6D000010 */  b          .L001D9310
@@ -253,7 +253,7 @@ glabel func_001D8F80
     /* D9470 001D92F0 34A00046 */  c.lt.s     $f20, $f0
     /* D9474 001D92F4 06000045 */  bc1f       .L001D9310
     /* D9478 001D92F8 2D200002 */   daddu     $a0, $s0, $zero
-    /* D947C 001D92FC CCF5060C */  jal        func_001BD730
+    /* D947C 001D92FC CCF5060C */  jal        TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
     /* D9480 001D9300 00000000 */   nop
     /* D9484 001D9304 D80300A2 */  sb         $zero, 0x3D8($s0)
     /* D9488 001D9308 C20300A2 */  sb         $zero, 0x3C2($s0)

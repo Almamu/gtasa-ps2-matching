@@ -10,7 +10,7 @@
 nonmatching func_004EDCA0, 0x8
 
 glabel func_004EDCA0
-    /* 3EDE20 004EDCA0 285A1108 */  j          func_004568A0
+    /* 3EDE20 004EDCA0 285A1108 */  j          ControlSubTask__18CTaskComplexWanderFP4CPed
     /* 3EDE24 004EDCA4 00000000 */   nop
 endlabel func_004EDCA0
     /* 3EDE28 004EDCA8 00000000 */  nop

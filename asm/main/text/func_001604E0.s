@@ -896,7 +896,7 @@ glabel func_001604E0
     /* 61334 001611B4 5000A427 */  addiu      $a0, $sp, 0x50
     /* 61338 001611B8 D4A60F0C */  jal        func_003E9B50
     /* 6133C 001611BC 2D282002 */   daddu     $a1, $s1, $zero
-    /* 61340 001611C0 6CB80F0C */  jal        func_003EE1B0
+    /* 61340 001611C0 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 61344 001611C4 00000000 */   nop
     /* 61348 001611C8 2D204000 */  daddu      $a0, $v0, $zero
     /* 6134C 001611CC 5000A527 */  addiu      $a1, $sp, 0x50

@@ -48,14 +48,14 @@ glabel func_005812B0
   .L00581338:
     /* 4814B8 00581338 02002282 */  lb         $v0, 0x2($s1)
     /* 4814BC 0058133C 10004004 */  bltz       $v0, .L00581380
-    /* 4814C0 00581340 8800043C */   lui       $a0, %hi(D_00881A40)
+    /* 4814C0 00581340 8800043C */   lui       $a0, %hi(AERadioTrackManager)
     /* 4814C4 00581344 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
-    /* 4814C8 00581348 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 4814C8 00581348 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 4814CC 0058134C 08004010 */  beqz       $v0, .L00581370
     /* 4814D0 00581350 00000000 */   nop
     /* 4814D4 00581354 02002582 */  lb         $a1, 0x2($s1)
-    /* 4814D8 00581358 8800043C */  lui        $a0, %hi(D_00881A40)
-    /* 4814DC 0058135C 401A8424 */  addiu      $a0, $a0, %lo(D_00881A40)
+    /* 4814D8 00581358 8800043C */  lui        $a0, %hi(AERadioTrackManager)
+    /* 4814DC 0058135C 401A8424 */  addiu      $a0, $a0, %lo(AERadioTrackManager)
     /* 4814E0 00581360 2D300000 */  daddu      $a2, $zero, $zero
     /* 4814E4 00581364 3094150C */  jal        func_005650C0
     /* 4814E8 00581368 2D380000 */   daddu     $a3, $zero, $zero
@@ -66,17 +66,17 @@ glabel func_005812B0
     /* 4814F8 00581378 020023A2 */   sb        $v1, 0x2($s1)
     /* 4814FC 0058137C 00000000 */  nop
   .L00581380:
-    /* 481500 00581380 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 481500 00581380 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481504 00581384 8CA7150C */  jal        IsVehicleRadioActive__20CAERadioTrackManagerFv
-    /* 481508 00581388 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481508 00581388 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 48150C 0058138C 08004010 */  beqz       $v0, .L005813B0
     /* 481510 00581390 00000000 */   nop
     /* 481514 00581394 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 481518 00581398 00000000 */   nop
-    /* 48151C 0058139C 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 48151C 0058139C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481520 005813A0 2D284000 */  daddu      $a1, $v0, $zero
     /* 481524 005813A4 C494150C */  jal        func_00565310
-    /* 481528 005813A8 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481528 005813A8 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 48152C 005813AC 00000000 */  nop
   .L005813B0:
     /* 481530 005813B0 07000010 */  b          .L005813D0

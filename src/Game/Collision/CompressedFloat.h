@@ -49,9 +49,10 @@ inline CollisionFloat CompressTranslationFloat(const float f)
     return f * COMPRESSED_TRANSLATION_SCALE;
 }
 
+// the PS2's multiplies by the reciprocal (CCollisionData::GetTrianglePoint, 12bd40: 1/128.0f)
 inline float DecompressTranslationFloat(const CollisionFloat i)
 {
-    return i / COMPRESSED_TRANSLATION_SCALE;
+    return i * (1.0f / COMPRESSED_TRANSLATION_SCALE);
 }
 
 inline void CompressTranslationVector(CollisionVector &cv, const CVector &v)

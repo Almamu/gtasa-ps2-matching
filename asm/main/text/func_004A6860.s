@@ -167,11 +167,11 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6C28 004A6AA8 87030046 */   neg.s     $f14, $f0
     /* 3A6C2C 004A6AAC 9001A427 */  addiu      $a0, $sp, 0x190
     /* 3A6C30 004A6AB0 9002A527 */  addiu      $a1, $sp, 0x290
-    /* 3A6C34 004A6AB4 3C3F040C */  jal        func_0010FCF0
+    /* 3A6C34 004A6AB4 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 3A6C38 004A6AB8 D002A627 */   addiu     $a2, $sp, 0x2D0
     /* 3A6C3C 004A6ABC 5001A427 */  addiu      $a0, $sp, 0x150
     /* 3A6C40 004A6AC0 9001A527 */  addiu      $a1, $sp, 0x190
-    /* 3A6C44 004A6AC4 3C3F040C */  jal        func_0010FCF0
+    /* 3A6C44 004A6AC4 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 3A6C48 004A6AC8 1003A627 */   addiu     $a2, $sp, 0x310
     /* 3A6C4C 004A6ACC 5003A427 */  addiu      $a0, $sp, 0x350
     /* 3A6C50 004A6AD0 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
@@ -340,11 +340,11 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
   .L004A6D40:
     /* 3A6EC0 004A6D40 1001A427 */  addiu      $a0, $sp, 0x110
     /* 3A6EC4 004A6D44 5002A527 */  addiu      $a1, $sp, 0x250
-    /* 3A6EC8 004A6D48 3C3F040C */  jal        func_0010FCF0
+    /* 3A6EC8 004A6D48 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 3A6ECC 004A6D4C 1002A627 */   addiu     $a2, $sp, 0x210
     /* 3A6ED0 004A6D50 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 3A6ED4 004A6D54 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 3A6ED8 004A6D58 3C3F040C */  jal        func_0010FCF0
+    /* 3A6ED8 004A6D58 3C3F040C */  jal        __ml__FRC7CMatrixRC7CMatrix
     /* 3A6EDC 004A6D5C 5003A627 */   addiu     $a2, $sp, 0x350
     /* 3A6EE0 004A6D60 D001A427 */  addiu      $a0, $sp, 0x1D0
     /* 3A6EE4 004A6D64 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix

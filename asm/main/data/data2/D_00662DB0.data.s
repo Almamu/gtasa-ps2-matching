@@ -15,7 +15,7 @@ dlabel D_00662DB0
     /* 562F44 00662DC4 80B02B00 */ .word func_002BB080
     /* 562F48 00662DC8 10144F00 */ .word func_004F1410
     /* 562F4C 00662DCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562F50 00662DD0 E0EC4E00 */ .word func_004EECE0
+    /* 562F50 00662DD0 E0EC4E00 */ .word MakeAbortable__26CTaskComplexSmartFleePointFP4CPediPC6CEvent
     /* 562F54 00662DD4 20CC3F00 */ .word func_003FCC20
     /* 562F58 00662DD8 10EF4E00 */ .word func_004EEF10
     /* 562F5C 00662DDC 10F04E00 */ .word func_004EF010

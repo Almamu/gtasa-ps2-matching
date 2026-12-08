@@ -207,7 +207,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
   .L001A2488:
     /* A2608 001A2488 2D204000 */  daddu      $a0, $v0, $zero
   .L001A248C:
-    /* A260C 001A248C 4C2B090C */  jal        func_0024AD30
+    /* A260C 001A248C 4C2B090C */  jal        GetForceCameraBehindPlayer__4CPadFv
     /* A2610 001A2490 00000000 */   nop
     /* A2614 001A2494 B7004010 */  beqz       $v0, .L001A2774
     /* A2618 001A2498 00000000 */   nop

@@ -534,7 +534,7 @@ glabel func_001C0640
     /* C0F80 001C0E00 CB0E0010 */  b          .L001C4930
     /* C0F84 001C0E04 00000000 */   nop
   .L001C0E08:
-    /* C0F88 001C0E08 F815070C */  jal        func_001C57E0
+    /* C0F88 001C0E08 F815070C */  jal        ChooseBoatModel__8CCarCtrlFv
     /* C0F8C 001C0E0C 00000000 */   nop
     /* C0F90 001C0E10 2DA04000 */  daddu      $s4, $v0, $zero
     /* C0F94 001C0E14 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -795,7 +795,7 @@ glabel func_001C0640
     /* C1354 001C11D4 00000000 */  nop
   .L001C11D8:
     /* C1358 001C11D8 2D208002 */  daddu      $a0, $s4, $zero
-    /* C135C 001C11DC 24FA060C */  jal        func_001BE890
+    /* C135C 001C11DC 24FA060C */  jal        GetNewVehicleDependingOnCarModel__8CCarCtrlFiUc
     /* C1360 001C11E0 01000524 */   addiu     $a1, $zero, 0x1
     /* C1364 001C11E4 FFFF0334 */  ori        $v1, $zero, 0xFFFF
     /* C1368 001C11E8 A00343A4 */  sh         $v1, 0x3A0($v0)
@@ -3965,7 +3965,7 @@ glabel func_001C0640
     /* C4300 001C4180 80180300 */  sll        $v1, $v1, 2
     /* C4304 001C4184 21104300 */  addu       $v0, $v0, $v1
     /* C4308 001C4188 0000448C */  lw         $a0, 0x0($v0)
-    /* C430C 001C418C BC3D0A0C */  jal        func_0028F6F0
+    /* C430C 001C418C BC3D0A0C */  jal        ChooseVehicleColour__17CVehicleModelInfoFRUcRUcRUcRUci
     /* C4310 001C4190 01000924 */   addiu     $t1, $zero, 0x1
     /* C4314 001C4194 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* C4318 001C4198 2D206002 */   daddu     $a0, $s3, $zero
@@ -4428,7 +4428,7 @@ glabel func_001C0640
     /* C49CC 001C484C 00000000 */   nop
   .L001C4850:
     /* C49D0 001C4850 2D206002 */  daddu      $a0, $s3, $zero
-    /* C49D4 001C4854 E4F3060C */  jal        func_001BCF90
+    /* C49D4 001C4854 E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* C49D8 001C4858 2D280000 */   daddu     $a1, $zero, $zero
     /* C49DC 001C485C 0C000010 */  b          .L001C4890
     /* C49E0 001C4860 00000000 */   nop

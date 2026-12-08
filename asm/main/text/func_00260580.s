@@ -1533,7 +1533,7 @@ glabel func_00260580
     /* 161C84 00261B04 00000000 */  nop
   .L00261B08:
     /* 161C88 00261B08 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 161C8C 00261B0C 6C29090C */  jal        func_0024A5B0
+    /* 161C8C 00261B0C 6C29090C */  jal        GetTarget__4CPadFv
     /* 161C90 00261B10 600180E6 */   swc1      $f0, 0x160($s4)
     /* 161C94 00261B14 9C024014 */  bnez       $v0, .L00262588
     /* 161C98 00261B18 00000000 */   nop
@@ -1548,7 +1548,7 @@ glabel func_00260580
     /* 161CBC 00261B3C FE170200 */  dsrl32     $v0, $v0, 31
     /* 161CC0 00261B40 91024014 */  bnez       $v0, .L00262588
     /* 161CC4 00261B44 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 161CC8 00261B48 DC26090C */  jal        func_00249B70
+    /* 161CC8 00261B48 DC26090C */  jal        ExitVehicleJustDown__4CPadFv
     /* 161CCC 00261B4C 00000000 */   nop
     /* 161CD0 00261B50 0D004014 */  bnez       $v0, .L00261B88
     /* 161CD4 00261B54 00000000 */   nop
@@ -2015,7 +2015,7 @@ glabel func_00260580
     /* 16238C 0026220C 0000848E */  lw         $a0, 0x0($s4)
     /* 162390 00262210 2001A627 */  addiu      $a2, $sp, 0x120
     /* 162394 00262214 3C01A58F */  lw         $a1, 0x13C($sp)
-    /* 162398 00262218 C8FE100C */  jal        func_0043FB20
+    /* 162398 00262218 C8FE100C */  jal        GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi
     /* 16239C 0026221C 3401A727 */   addiu     $a3, $sp, 0x134
     /* 1623A0 00262220 0D004010 */  beqz       $v0, .L00262258
     /* 1623A4 00262224 00000000 */   nop

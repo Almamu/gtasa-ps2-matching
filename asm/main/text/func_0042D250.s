@@ -147,7 +147,7 @@ glabel func_0042D250
     /* 32D5C4 0042D444 2D204002 */   daddu     $a0, $s2, $zero
     /* 32D5C8 0042D448 0C00448E */  lw         $a0, 0xC($s2)
     /* 32D5CC 0042D44C 1000458E */  lw         $a1, 0x10($s2)
-    /* 32D5D0 0042D450 3001110C */  jal        func_004404C0
+    /* 32D5D0 0042D450 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 32D5D4 0042D454 2D300000 */   daddu     $a2, $zero, $zero
     /* 32D5D8 0042D458 98004014 */  bnez       $v0, .L0042D6BC
     /* 32D5DC 0042D45C 2D204002 */   daddu     $a0, $s2, $zero
@@ -243,7 +243,7 @@ glabel func_0042D250
     /* 32D718 0042D598 2D204002 */   daddu     $a0, $s2, $zero
     /* 32D71C 0042D59C 0C00448E */  lw         $a0, 0xC($s2)
     /* 32D720 0042D5A0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 32D724 0042D5A4 3001110C */  jal        func_004404C0
+    /* 32D724 0042D5A4 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 32D728 0042D5A8 2D300000 */   daddu     $a2, $zero, $zero
     /* 32D72C 0042D5AC 10004014 */  bnez       $v0, .L0042D5F0
     /* 32D730 0042D5B0 00000000 */   nop
@@ -252,10 +252,10 @@ glabel func_0042D250
     /* 32D738 0042D5B8 60B7100C */  jal        func_0042DD80
     /* 32D73C 0042D5BC 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D740 0042D5C0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D744 0042D5C4 9CB7100C */  jal        func_0042DE70
+    /* 32D744 0042D5C4 9CB7100C */  jal        PreparePedForVehicleExit__20CTaskComplexLeaveCarFP4CPed
     /* 32D748 0042D5C8 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D74C 0042D5CC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D750 0042D5D0 B0B7100C */  jal        func_0042DEC0
+    /* 32D750 0042D5D0 B0B7100C */  jal        CreateTaskUtilityLineUpPedWithCar__20CTaskComplexLeaveCarFP4CPed
     /* 32D754 0042D5D4 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D758 0042D5D8 2D204002 */  daddu      $a0, $s2, $zero
     /* 32D75C 0042D5DC 2D302002 */  daddu      $a2, $s1, $zero
@@ -280,10 +280,10 @@ glabel func_0042D250
     /* 32D7A4 0042D624 60B7100C */  jal        func_0042DD80
     /* 32D7A8 0042D628 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D7AC 0042D62C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D7B0 0042D630 9CB7100C */  jal        func_0042DE70
+    /* 32D7B0 0042D630 9CB7100C */  jal        PreparePedForVehicleExit__20CTaskComplexLeaveCarFP4CPed
     /* 32D7B4 0042D634 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D7B8 0042D638 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D7BC 0042D63C B0B7100C */  jal        func_0042DEC0
+    /* 32D7BC 0042D63C B0B7100C */  jal        CreateTaskUtilityLineUpPedWithCar__20CTaskComplexLeaveCarFP4CPed
     /* 32D7C0 0042D640 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D7C4 0042D644 2D204002 */  daddu      $a0, $s2, $zero
     /* 32D7C8 0042D648 2D302002 */  daddu      $a2, $s1, $zero
@@ -298,7 +298,7 @@ glabel func_0042D250
     /* 32D7E4 0042D664 60B7100C */  jal        func_0042DD80
     /* 32D7E8 0042D668 100050AE */   sw        $s0, 0x10($s2)
     /* 32D7EC 0042D66C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D7F0 0042D670 9CB7100C */  jal        func_0042DE70
+    /* 32D7F0 0042D670 9CB7100C */  jal        PreparePedForVehicleExit__20CTaskComplexLeaveCarFP4CPed
     /* 32D7F4 0042D674 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D7F8 0042D678 1A004292 */  lbu        $v0, 0x1A($s2)
     /* 32D7FC 0042D67C 07004010 */  beqz       $v0, .L0042D69C
@@ -310,7 +310,7 @@ glabel func_0042D250
     /* 32D814 0042D694 F9000010 */  b          .L0042DA7C
     /* 32D818 0042D698 2D804000 */   daddu     $s0, $v0, $zero
   .L0042D69C:
-    /* 32D81C 0042D69C B0B7100C */  jal        func_0042DEC0
+    /* 32D81C 0042D69C B0B7100C */  jal        CreateTaskUtilityLineUpPedWithCar__20CTaskComplexLeaveCarFP4CPed
     /* 32D820 0042D6A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D824 0042D6A4 2D204002 */  daddu      $a0, $s2, $zero
     /* 32D828 0042D6A8 2D302002 */  daddu      $a2, $s1, $zero
@@ -322,7 +322,7 @@ glabel func_0042D250
     /* 32D83C 0042D6BC 60B7100C */  jal        func_0042DD80
     /* 32D840 0042D6C0 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D844 0042D6C4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D848 0042D6C8 9CB7100C */  jal        func_0042DE70
+    /* 32D848 0042D6C8 9CB7100C */  jal        PreparePedForVehicleExit__20CTaskComplexLeaveCarFP4CPed
     /* 32D84C 0042D6CC 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D850 0042D6D0 1A004292 */  lbu        $v0, 0x1A($s2)
     /* 32D854 0042D6D4 07004010 */  beqz       $v0, .L0042D6F4
@@ -334,7 +334,7 @@ glabel func_0042D250
     /* 32D86C 0042D6EC E3000010 */  b          .L0042DA7C
     /* 32D870 0042D6F0 2D804000 */   daddu     $s0, $v0, $zero
   .L0042D6F4:
-    /* 32D874 0042D6F4 B0B7100C */  jal        func_0042DEC0
+    /* 32D874 0042D6F4 B0B7100C */  jal        CreateTaskUtilityLineUpPedWithCar__20CTaskComplexLeaveCarFP4CPed
     /* 32D878 0042D6F8 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D87C 0042D6FC 2D204002 */  daddu      $a0, $s2, $zero
     /* 32D880 0042D700 2D302002 */  daddu      $a2, $s1, $zero
@@ -346,7 +346,7 @@ glabel func_0042D250
     /* 32D894 0042D714 60B7100C */  jal        func_0042DD80
     /* 32D898 0042D718 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D89C 0042D71C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 32D8A0 0042D720 9CB7100C */  jal        func_0042DE70
+    /* 32D8A0 0042D720 9CB7100C */  jal        PreparePedForVehicleExit__20CTaskComplexLeaveCarFP4CPed
     /* 32D8A4 0042D724 2D282002 */   daddu     $a1, $s1, $zero
     /* 32D8A8 0042D728 2D204002 */  daddu      $a0, $s2, $zero
     /* 32D8AC 0042D72C 2D302002 */  daddu      $a2, $s1, $zero

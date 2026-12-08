@@ -31,9 +31,9 @@ glabel RwStreamRead
     /* 237D00 00337B80 0E000424 */   addiu     $a0, $zero, 0xE
   .L00337B84:
     /* 237D04 00337B84 44006010 */  beqz       $v1, .L00337C98
-    /* 237D08 00337B88 8200023C */   lui       $v0, %hi(D_008250B0)
+    /* 237D08 00337B88 8200023C */   lui       $v0, %hi(ourGlobals)
     /* 237D0C 00337B8C 0C00108E */  lw         $s0, 0xC($s0)
-    /* 237D10 00337B90 B0505324 */  addiu      $s3, $v0, %lo(D_008250B0)
+    /* 237D10 00337B90 B0505324 */  addiu      $s3, $v0, %lo(ourGlobals)
     /* 237D14 00337B94 2D204002 */  daddu      $a0, $s2, $zero
     /* 237D18 00337B98 D000628E */  lw         $v0, 0xD0($s3)
     /* 237D1C 00337B9C 01000524 */  addiu      $a1, $zero, 0x1

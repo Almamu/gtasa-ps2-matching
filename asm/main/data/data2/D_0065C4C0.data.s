@@ -37,8 +37,8 @@ dlabel __vt__6CTrain
     /* 55C6AC 0065C52C F0EE1700 */ .word func_0017EEF0
     /* 55C6B0 0065C530 00EF1700 */ .word func_0017EF00
     /* 55C6B4 0065C534 B0742B00 */ .word func_002B74B0
-    /* 55C6B8 0065C538 20E31700 */ .word func_0017E320
-    /* 55C6BC 0065C53C 90742B00 */ .word func_002B7490
+    /* 55C6B8 0065C538 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+    /* 55C6BC 0065C53C 90742B00 */ .word GetDooorAngleOpenRatio__6CTrainCF6eDoors
     /* 55C6C0 0065C540 70221600 */ .word func_00162270
     /* 55C6C4 0065C544 90221600 */ .word func_00162290
     /* 55C6C8 0065C548 B0221600 */ .word func_001622B0
@@ -53,7 +53,7 @@ dlabel __vt__6CTrain
     /* 55C6EC 0065C56C 60951500 */ .word func_00159560
     /* 55C6F0 0065C570 00231600 */ .word func_00162300
     /* 55C6F4 0065C574 10231600 */ .word func_00162310
-    /* 55C6F8 0065C578 C0E01200 */ .word func_0012E0C0
+    /* 55C6F8 0065C578 C0E01200 */ .word Shutdown__10CExplosionFv
     /* 55C6FC 0065C57C A0A02B00 */ .word IsRoomForPedToLeaveCar__6CTrainFUiP7CVector
     /* 55C700 0065C580 50661700 */ .word func_00176650
     /* 55C704 0065C584 20DD1300 */ .word func_0013DD20

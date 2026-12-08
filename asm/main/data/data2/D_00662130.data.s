@@ -10,15 +10,15 @@ dlabel __vt__20CTaskInteriorUseInfo
     /* 5622B0 00662130 00000000 */ .word 0x00000000
     /* 5622B4 00662134 00000000 */ .word 0x00000000
     /* 5622B8 00662138 002B4B00 */ .word __dt__20CTaskInteriorUseInfoFv
-    /* 5622BC 0066213C 702B4B00 */ .word func_004B2B70
+    /* 5622BC 0066213C 702B4B00 */ .word Clone__20CTaskInteriorUseInfoCFv
     /* 5622C0 00662140 70B02B00 */ .word func_002BB070
     /* 5622C4 00662144 80B02B00 */ .word func_002BB080
     /* 5622C8 00662148 B04F4B00 */ .word func_004B4FB0
     /* 5622CC 0066214C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5622D0 00662150 C02B4B00 */ .word func_004B2BC0
+    /* 5622D0 00662150 C02B4B00 */ .word MakeAbortable__20CTaskInteriorUseInfoFP4CPediPC6CEvent
     /* 5622D4 00662154 20CC3F00 */ .word func_003FCC20
-    /* 5622D8 00662158 F02B4B00 */ .word func_004B2BF0
-    /* 5622DC 0066215C 20304B00 */ .word func_004B3020
+    /* 5622D8 00662158 F02B4B00 */ .word CreateNextSubTask__20CTaskInteriorUseInfoFP4CPed
+    /* 5622DC 0066215C 20304B00 */ .word CreateFirstSubTask__20CTaskInteriorUseInfoFP4CPed
     /* 5622E0 00662160 80304B00 */ .word ControlSubTask__20CTaskInteriorUseInfoFP4CPed
     /* 5622E4 00662164 00000000 */ .word 0x00000000
     /* 5622E8 00662168 00000000 */ .word 0x00000000

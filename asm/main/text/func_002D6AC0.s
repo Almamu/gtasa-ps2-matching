@@ -25,7 +25,7 @@ glabel CheckForStatsMessage__6CStatsFv
     /* 1D6C70 002D6AF0 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
     /* 1D6C74 002D6AF4 65006014 */  bnez       $v1, .L002D6C8C
     /* 1D6C78 002D6AF8 00000000 */   nop
-    /* 1D6C7C 002D6AFC 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
+    /* 1D6C7C 002D6AFC 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1D6C80 002D6B00 62006014 */  bnez       $v1, .L002D6C8C
     /* 1D6C84 002D6B04 00000000 */   nop
     /* 1D6C88 002D6B08 64A40A0C */  jal        HelpMessageShown__4CHudFv

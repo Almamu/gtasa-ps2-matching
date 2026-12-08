@@ -32,7 +32,7 @@ glabel func_005926D0
     /* 49289C 0059271C A8DB82AF */   sw        $v0, %gp_rel(D_00668D98)($gp)
     /* 4928A0 00592720 783E0D0C */  jal        func_0034F9E0
     /* 4928A4 00592724 2D200000 */   daddu     $a0, $zero, $zero
-    /* 4928A8 00592728 4C03040C */  jal        func_00100D30
+    /* 4928A8 00592728 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 4928AC 0059272C 00000000 */   nop
     /* 4928B0 00592730 2CEE140C */  jal        func_0053B8B0
     /* 4928B4 00592734 B0DB848F */   lw        $a0, %gp_rel(D_00668DA0)($gp)

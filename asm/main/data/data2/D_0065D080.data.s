@@ -10,7 +10,7 @@ dlabel __vt__12FxInfoSize_c
     /* 55D200 0065D080 00000000 */ .word 0x00000000
     /* 55D204 0065D084 00000000 */ .word 0x00000000
     /* 55D208 0065D088 C0243D00 */ .word func_003D24C0
-    /* 55D20C 0065D08C 20123D00 */ .word func_003D1220
+    /* 55D20C 0065D08C 20123D00 */ .word Load__12FxInfoSize_cFii
     /* 55D210 0065D090 50123D00 */ .word GetValue__12FxInfoSize_cFffffUcPv
     /* 55D214 0065D094 00000000 */ .word 0x00000000
     /* 55D218 0065D098 00000000 */ .word 0x00000000

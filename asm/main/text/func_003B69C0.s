@@ -101,10 +101,10 @@ glabel func_003B69C0
     /* 2B6C90 003B6B10 080060E6 */  swc1       $f0, 0x8($s3)
     /* 2B6C94 003B6B14 00000000 */  nop
   .L003B6B18:
-    /* 2B6C98 003B6B18 3408828F */  lw         $v0, %gp_rel(D_0066BA24)($gp)
+    /* 2B6C98 003B6B18 3408828F */  lw         $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 2B6C9C 003B6B1C 01000324 */  addiu      $v1, $zero, 0x1
     /* 2B6CA0 003B6B20 78010424 */  addiu      $a0, $zero, 0x178
-    /* 2B6CA4 003B6B24 D0C3060C */  jal        func_001B0F40
+    /* 2B6CA4 003B6B24 D0C3060C */  jal        __nw__7CObjectFUi
     /* 2B6CA8 003B6B28 110043A0 */   sb        $v1, 0x11($v0)
     /* 2B6CAC 003B6B2C 06004010 */  beqz       $v0, .L003B6B48
     /* 2B6CB0 003B6B30 00000000 */   nop
@@ -115,7 +115,7 @@ glabel func_003B69C0
     /* 2B6CC4 003B6B44 2D300000 */   daddu     $a2, $zero, $zero
   .L003B6B48:
     /* 2B6CC8 003B6B48 080082AE */  sw         $v0, 0x8($s4)
-    /* 2B6CCC 003B6B4C 3408828F */  lw         $v0, %gp_rel(D_0066BA24)($gp)
+    /* 2B6CCC 003B6B4C 3408828F */  lw         $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 2B6CD0 003B6B50 110040A0 */  sb         $zero, 0x11($v0)
     /* 2B6CD4 003B6B54 0800838E */  lw         $v1, 0x8($s4)
     /* 2B6CD8 003B6B58 EB006010 */  beqz       $v1, .L003B6F08

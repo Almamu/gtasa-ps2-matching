@@ -141,11 +141,11 @@ glabel func_004E6130
     /* 3E6488 004E6308 1C0020E6 */   swc1      $f0, 0x1C($s1)
     /* 3E648C 004E630C 0E004010 */  beqz       $v0, .L004E6348
     /* 3E6490 004E6310 00000000 */   nop
-    /* 3E6494 004E6314 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 3E6494 004E6314 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 3E6498 004E6318 0C00258E */  lw         $a1, 0xC($s1)
-    /* 3E649C 004E631C F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 3E64A0 004E6320 6500013C */  lui        $at, %hi(D_00651300)
-    /* 3E64A4 004E6324 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 3E649C 004E631C F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 3E64A0 004E6320 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 3E64A4 004E6324 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 3E64A8 004E6328 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3E64AC 004E632C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E64B0 004E6330 06000010 */  b          .L004E634C

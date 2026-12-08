@@ -44,7 +44,7 @@ glabel func_002E8160
     /* 1E835C 002E81DC 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 1E8360 002E81E0 1C00A427 */  addiu      $a0, $sp, 0x1C
     /* 1E8364 002E81E4 80B9A524 */  addiu      $a1, $a1, %lo(D_0088B980)
-    /* 1E8368 002E81E8 A006160C */  jal        func_00581A80
+    /* 1E8368 002E81E8 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1E836C 002E81EC 03000624 */   addiu     $a2, $zero, 0x3
     /* 1E8370 002E81F0 7CA20A0C */  jal        func_002A89F0
     /* 1E8374 002E81F4 1C00A427 */   addiu     $a0, $sp, 0x1C

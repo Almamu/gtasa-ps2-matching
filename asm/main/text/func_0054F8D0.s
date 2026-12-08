@@ -11,7 +11,7 @@ nonmatching printf, 0x70
 
 glabel printf
     /* 44FA50 0054F8D0 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 44FA54 0054F8D4 63000C3C */  lui        $t4, %hi(D_0062AF88)
+    /* 44FA54 0054F8D4 63000C3C */  lui        $t4, %hi(_impure_ptr)
     /* 44FA58 0054F8D8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 44FA5C 0054F8DC 3800A5FF */  sd         $a1, 0x38($sp)
     /* 44FA60 0054F8E0 2D288000 */  daddu      $a1, $a0, $zero
@@ -30,7 +30,7 @@ glabel printf
     /* 44FA94 0054F914 2C00B1E7 */  swc1       $f17, 0x2C($sp)
     /* 44FA98 0054F918 3000B2E7 */  swc1       $f18, 0x30($sp)
     /* 44FA9C 0054F91C 3400B3E7 */  swc1       $f19, 0x34($sp)
-    /* 44FAA0 0054F920 88AF828D */  lw         $v0, %lo(D_0062AF88)($t4)
+    /* 44FAA0 0054F920 88AF828D */  lw         $v0, %lo(_impure_ptr)($t4)
     /* 44FAA4 0054F924 0800438C */  lw         $v1, 0x8($v0)
     /* 44FAA8 0054F928 540062AC */  sw         $v0, 0x54($v1)
     /* 44FAAC 0054F92C 844E150C */  jal        func_00553A10

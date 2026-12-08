@@ -25,10 +25,10 @@ glabel func_0043BBD0
     /* 33BD80 0043BC00 00000000 */   nop
     /* 33BD84 0043BC04 0C00258E */  lw         $a1, 0xC($s1)
     /* 33BD88 0043BC08 1000268E */  lw         $a2, 0x10($s1)
-    /* 33BD8C 0043BC0C 50ED100C */  jal        func_0043B540
+    /* 33BD8C 0043BC0C 50ED100C */  jal        __ct__34CTaskSimpleCarSetPedSlowDraggedOutFP8CVehiclei
     /* 33BD90 0043BC10 3000A427 */   addiu     $a0, $sp, 0x30
     /* 33BD94 0043BC14 2D280002 */  daddu      $a1, $s0, $zero
-    /* 33BD98 0043BC18 8CED100C */  jal        func_0043B630
+    /* 33BD98 0043BC18 8CED100C */  jal        ProcessPed__34CTaskSimpleCarSetPedSlowDraggedOutFP4CPed
     /* 33BD9C 0043BC1C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 33BDA0 0043BC20 3000A427 */  addiu      $a0, $sp, 0x30
     /* 33BDA4 0043BC24 6CED100C */  jal        func_0043B5B0

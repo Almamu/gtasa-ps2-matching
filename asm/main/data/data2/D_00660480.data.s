@@ -10,7 +10,7 @@ dlabel __vt__28CTaskSimpleCreateCarAndGetIn
     /* 560600 00660480 00000000 */ .word 0x00000000
     /* 560604 00660484 00000000 */ .word 0x00000000
     /* 560608 00660488 C0DA4300 */ .word func_0043DAC0
-    /* 56060C 0066048C C0E94300 */ .word func_0043E9C0
+    /* 56060C 0066048C C0E94300 */ .word Clone__28CTaskSimpleCreateCarAndGetInCFv
     /* 560610 00660490 90FA1F00 */ .word func_001FFA90
     /* 560614 00660494 A0FA1F00 */ .word func_001FFAA0
     /* 560618 00660498 00EA4300 */ .word func_0043EA00

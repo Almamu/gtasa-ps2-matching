@@ -42,15 +42,15 @@ glabel func_003F6DE0
     /* 2F6FD4 003F6E54 40000424 */   addiu     $a0, $zero, 0x40
     /* 2F6FD8 003F6E58 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F6FDC 003F6E5C 0C008010 */  beqz       $a0, .L003F6E90
-    /* 2F6FE0 003F6E60 6500013C */   lui       $at, %hi(D_00651E90)
+    /* 2F6FE0 003F6E60 6500013C */   lui       $at, %hi(ms_fSafeDistance__27CTaskComplexSmartFleeEntity)
     /* 2F6FE4 003F6E64 2D284002 */  daddu      $a1, $s2, $zero
-    /* 2F6FE8 003F6E68 901E2CC4 */  lwc1       $f12, %lo(D_00651E90)($at)
-    /* 2F6FEC 003F6E6C 6500013C */  lui        $at, %hi(D_00651E98)
-    /* 2F6FF0 003F6E70 981E278C */  lw         $a3, %lo(D_00651E98)($at)
-    /* 2F6FF4 003F6E74 6500013C */  lui        $at, %hi(D_00651EA0)
-    /* 2F6FF8 003F6E78 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
-    /* 2F6FFC 003F6E7C 6500013C */  lui        $at, %hi(D_00651EA8)
-    /* 2F7000 003F6E80 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
+    /* 2F6FE8 003F6E68 901E2CC4 */  lwc1       $f12, %lo(ms_fSafeDistance__27CTaskComplexSmartFleeEntity)($at)
+    /* 2F6FEC 003F6E6C 6500013C */  lui        $at, %hi(ms_iFleeTime__27CTaskComplexSmartFleeEntity)
+    /* 2F6FF0 003F6E70 981E278C */  lw         $a3, %lo(ms_iFleeTime__27CTaskComplexSmartFleeEntity)($at)
+    /* 2F6FF4 003F6E74 6500013C */  lui        $at, %hi(ms_iEntityPosCheckPeriod__27CTaskComplexSmartFleeEntity)
+    /* 2F6FF8 003F6E78 A01E288C */  lw         $t0, %lo(ms_iEntityPosCheckPeriod__27CTaskComplexSmartFleeEntity)($at)
+    /* 2F6FFC 003F6E7C 6500013C */  lui        $at, %hi(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)
+    /* 2F7000 003F6E80 A81E2DC4 */  lwc1       $f13, %lo(ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity)($at)
     /* 2F7004 003F6E84 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2F7008 003F6E88 2D300000 */   daddu     $a2, $zero, $zero
     /* 2F700C 003F6E8C 2D204000 */  daddu      $a0, $v0, $zero
@@ -212,7 +212,7 @@ glabel func_003F6DE0
   .L003F70B4:
     /* 2F7234 003F70B4 0000A48E */  lw         $a0, 0x0($s5)
     /* 2F7238 003F70B8 2D308002 */  daddu      $a2, $s4, $zero
-    /* 2F723C 003F70BC 10F10F0C */  jal        func_003FC440
+    /* 2F723C 003F70BC 10F10F0C */  jal        IsKillTaskAppropriate__13CEventHandlerFP4CPedP4CPedRC6CEvent
     /* 2F7240 003F70C0 2D284002 */   daddu     $a1, $s2, $zero
     /* 2F7244 003F70C4 0F004010 */  beqz       $v0, .L003F7104
     /* 2F7248 003F70C8 28000424 */   addiu     $a0, $zero, 0x28

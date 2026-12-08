@@ -14,8 +14,8 @@ glabel func_00394F80
     /* 295104 00394F84 2D38A000 */  daddu      $a3, $a1, $zero
     /* 295108 00394F88 0000BFFF */  sd         $ra, 0x0($sp)
     /* 29510C 00394F8C 0400858C */  lw         $a1, 0x4($a0)
-    /* 295110 00394F90 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 295114 00394F94 B050438C */  lw         $v1, %lo(D_008250B0)($v0)
+    /* 295110 00394F90 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 295114 00394F94 B050438C */  lw         $v1, %lo(ourGlobals)($v0)
     /* 295118 00394F98 0500A010 */  beqz       $a1, .L00394FB0
     /* 29511C 00394F9C 20006624 */   addiu     $a2, $v1, 0x20
     /* 295120 00394FA0 96D40C0C */  jal        RwMatrixMultiply

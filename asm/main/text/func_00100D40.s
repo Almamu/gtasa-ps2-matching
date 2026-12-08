@@ -83,7 +83,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* FC4 00100E44 01000424 */   addiu     $a0, $zero, 0x1
     /* FC8 00100E48 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* FCC 00100E4C 2D288000 */   daddu     $a1, $a0, $zero
-    /* FD0 00100E50 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* FD0 00100E50 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* FD4 00100E54 04004010 */  beqz       $v0, .L00100E68
     /* FD8 00100E58 00000000 */   nop
     /* FDC 00100E5C 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv

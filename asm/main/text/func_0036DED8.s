@@ -50,9 +50,9 @@ glabel func_0036DED8
     /* 26E0E8 0036DF68 0100D626 */   addiu     $s6, $s6, 0x1
   .L0036DF6C:
     /* 26E0EC 0036DF6C 9000C012 */  beqz       $s6, .L0036E1B0
-    /* 26E0F0 0036DF70 8200023C */   lui       $v0, %hi(D_008250B0)
+    /* 26E0F0 0036DF70 8200023C */   lui       $v0, %hi(ourGlobals)
     /* 26E0F4 0036DF74 8011848F */  lw         $a0, %gp_rel(D_0066C370)($gp)
-    /* 26E0F8 0036DF78 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 26E0F8 0036DF78 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 26E0FC 0036DF7C 0400378E */  lw         $s7, 0x4($s1)
     /* 26E100 0036DF80 21208200 */  addu       $a0, $a0, $v0
     /* 26E104 0036DF84 3800828C */  lw         $v0, 0x38($a0)

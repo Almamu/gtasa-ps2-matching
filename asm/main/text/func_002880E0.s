@@ -286,7 +286,7 @@ glabel func_002880E0
   .L002884E4:
     /* 188664 002884E4 04006014 */  bnez       $v1, .L002884F8
     /* 188668 002884E8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 18866C 002884EC 1031090C */  jal        func_0024C440
+    /* 18866C 002884EC 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* 188670 002884F0 00000000 */   nop
     /* 188674 002884F4 00000000 */  nop
   .L002884F8:

@@ -13,9 +13,9 @@ glabel RwTextureRead
     /* 245CF0 00345B70 A0FFBD27 */  addiu      $sp, $sp, -0x60
     /* 245CF4 00345B74 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
     /* 245CF8 00345B78 3000B27F */  sq         $s2, 0x30($sp)
-    /* 245CFC 00345B7C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 245CFC 00345B7C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 245D00 00345B80 5000B07F */  sq         $s0, 0x50($sp)
-    /* 245D04 00345B84 B0505224 */  addiu      $s2, $v0, %lo(D_008250B0)
+    /* 245D04 00345B84 B0505224 */  addiu      $s2, $v0, %lo(ourGlobals)
     /* 245D08 00345B88 4000B17F */  sq         $s1, 0x40($sp)
     /* 245D0C 00345B8C 21187200 */  addu       $v1, $v1, $s2
     /* 245D10 00345B90 2000BFFF */  sd         $ra, 0x20($sp)

@@ -45,7 +45,7 @@ glabel func_004F6FC0
     /* 3F71C0 004F7040 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F71C4 004F7044 04004010 */  beqz       $v0, .L004F7058
     /* 3F71C8 004F7048 9000A427 */   addiu     $a0, $sp, 0x90
-    /* 3F71CC 004F704C 14D5130C */  jal        func_004F5450
+    /* 3F71CC 004F704C 14D5130C */  jal        RemovePedsThatDontListenToPlayer__8CPedListFv
     /* 3F71D0 004F7050 00000000 */   nop
     /* 3F71D4 004F7054 00000000 */  nop
   .L004F7058:
@@ -88,7 +88,7 @@ glabel func_004F6FC0
     /* 3F7264 004F70E4 00000000 */  nop
   .L004F70E8:
     /* 3F7268 004F70E8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3F726C 004F70EC F07C100C */  jal        func_0041F3C0
+    /* 3F726C 004F70EC F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3F7270 004F70F0 5000A427 */   addiu     $a0, $sp, 0x50
     /* 3F7274 004F70F4 00000000 */  nop
   .L004F70F8:
@@ -110,7 +110,7 @@ glabel func_004F6FC0
     /* 3F72B4 004F7134 00000000 */  nop
   .L004F7138:
     /* 3F72B8 004F7138 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3F72BC 004F713C F07C100C */  jal        func_0041F3C0
+    /* 3F72BC 004F713C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3F72C0 004F7140 5000A427 */   addiu     $a0, $sp, 0x50
     /* 3F72C4 004F7144 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3F72C8 004F7148 20000424 */   addiu     $a0, $zero, 0x20
@@ -125,7 +125,7 @@ glabel func_004F6FC0
     /* 3F72EC 004F716C 2D380000 */   daddu     $a3, $zero, $zero
   .L004F7170:
     /* 3F72F0 004F7170 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3F72F4 004F7174 F07C100C */  jal        func_0041F3C0
+    /* 3F72F4 004F7174 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3F72F8 004F7178 5000A427 */   addiu     $a0, $sp, 0x50
     /* 3F72FC 004F717C 2D282002 */  daddu      $a1, $s1, $zero
     /* 3F7300 004F7180 2D206002 */  daddu      $a0, $s3, $zero

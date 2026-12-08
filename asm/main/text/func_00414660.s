@@ -99,14 +99,14 @@ glabel CreateSubTask__27CTaskComplexDestroyCarArmedFiP4CPed
     /* 314924 004147A4 00000000 */   nop
     /* 314928 004147A8 26004010 */  beqz       $v0, .L00414844
     /* 31492C 004147AC 00000000 */   nop
-    /* 314930 004147B0 6500013C */  lui        $at, %hi(D_00651308)
+    /* 314930 004147B0 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 314934 004147B4 20000626 */  addiu      $a2, $s0, 0x20
-    /* 314938 004147B8 08132CC4 */  lwc1       $f12, %lo(D_00651308)($at)
+    /* 314938 004147B8 08132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 31493C 004147BC 2D204000 */  daddu      $a0, $v0, $zero
     /* 314940 004147C0 06000524 */  addiu      $a1, $zero, 0x6
     /* 314944 004147C4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 314948 004147C8 6500013C */  lui        $at, %hi(D_00651310)
-    /* 31494C 004147CC 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
+    /* 314948 004147C8 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 31494C 004147CC 10132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 314950 004147D0 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 314954 004147D4 2D400000 */   daddu     $t0, $zero, $zero
     /* 314958 004147D8 1A000010 */  b          .L00414844

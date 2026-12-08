@@ -47,7 +47,7 @@ glabel func_0032C070
   .L0032C0F8:
     /* 22C278 0032C0F8 D823090C */  jal        GetPad__4CPadFi
     /* 22C27C 0032C0FC FF000432 */   andi      $a0, $s0, 0xFF
-    /* 22C280 0032C100 6826090C */  jal        func_002499A0
+    /* 22C280 0032C100 6826090C */  jal        GetHandBrake__4CPadFv
     /* 22C284 0032C104 2D204000 */   daddu     $a0, $v0, $zero
     /* 22C288 0032C108 30042492 */  lbu        $a0, 0x430($s1)
     /* 22C28C 0032C10C 2B100200 */  sltu       $v0, $zero, $v0

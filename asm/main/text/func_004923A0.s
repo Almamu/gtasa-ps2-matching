@@ -124,7 +124,7 @@ glabel ComputeResponsePedThreat__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 3926A4 00492524 00000000 */   nop
   .L00492528:
     /* 3926A8 00492528 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 3926AC 0049252C 8C4D120C */  jal        func_00493630
+    /* 3926AC 0049252C 8C4D120C */  jal        ComputeDrivebyResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 3926B0 00492530 2D288001 */   daddu     $a1, $t4, $zero
     /* 3926B4 00492534 00000000 */  nop
   .L00492538:

@@ -39,9 +39,9 @@ glabel main
     /* 1458F4 00245774 80844434 */   ori       $a0, $v0, (0x1E8480 & 0xFFFF)
     /* 1458F8 00245778 D038220C */  jal        func_88E340
     /* 1458FC 0024577C 00000000 */   nop
-    /* 145900 00245780 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 145900 00245780 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 145904 00245784 6C02090C */  jal        func_002409B0
-    /* 145908 00245788 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 145908 00245788 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 14590C 0024578C 01000224 */  addiu      $v0, $zero, 0x1
     /* 145910 00245790 6416090C */  jal        func_00245990
     /* 145914 00245794 B40782A3 */   sb        $v0, %gp_rel(D_0066B9A4)($gp)

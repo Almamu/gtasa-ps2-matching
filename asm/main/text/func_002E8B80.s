@@ -85,7 +85,7 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8E10 002E8C90 00000000 */   nop
     /* 1E8E14 002E8C94 00000000 */  nop
   jlabel .L002E8C98
-    /* 1E8E18 002E8C98 E09E050C */  jal        func_00167B80
+    /* 1E8E18 002E8C98 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8E1C 002E8C9C 100A0424 */   addiu     $a0, $zero, 0xA10
     /* 1E8E20 002E8CA0 05004010 */  beqz       $v0, .L002E8CB8
     /* 1E8E24 002E8CA4 00000000 */   nop
@@ -97,49 +97,49 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8E38 002E8CB8 5F000010 */  b          .L002E8E38
     /* 1E8E3C 002E8CBC 2D804000 */   daddu     $s0, $v0, $zero
   jlabel .L002E8CC0
-    /* 1E8E40 002E8CC0 E09E050C */  jal        func_00167B80
+    /* 1E8E40 002E8CC0 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8E44 002E8CC4 300A0424 */   addiu     $a0, $zero, 0xA30
     /* 1E8E48 002E8CC8 05004010 */  beqz       $v0, .L002E8CE0
     /* 1E8E4C 002E8CCC 00000000 */   nop
     /* 1E8E50 002E8CD0 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8E54 002E8CD4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8E58 002E8CD8 BC5E0F0C */  jal        func_003D7AF0
+    /* 1E8E58 002E8CD8 BC5E0F0C */  jal        __ct__9CQuadBikeFiUc
     /* 1E8E5C 002E8CDC 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8CE0:
     /* 1E8E60 002E8CE0 55000010 */  b          .L002E8E38
     /* 1E8E64 002E8CE4 2D804000 */   daddu     $s0, $v0, $zero
   jlabel .L002E8CE8
-    /* 1E8E68 002E8CE8 E09E050C */  jal        func_00167B80
+    /* 1E8E68 002E8CE8 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8E6C 002E8CEC 800A0424 */   addiu     $a0, $zero, 0xA80
     /* 1E8E70 002E8CF0 05004010 */  beqz       $v0, .L002E8D08
     /* 1E8E74 002E8CF4 00000000 */   nop
     /* 1E8E78 002E8CF8 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8E7C 002E8CFC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8E80 002E8D00 74EC0B0C */  jal        func_002FB1D0
+    /* 1E8E80 002E8D00 74EC0B0C */  jal        __ct__5CHeliFiUc
     /* 1E8E84 002E8D04 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8D08:
     /* 1E8E88 002E8D08 4B000010 */  b          .L002E8E38
     /* 1E8E8C 002E8D0C 2D804000 */   daddu     $s0, $v0, $zero
   jlabel .L002E8D10
-    /* 1E8E90 002E8D10 E09E050C */  jal        func_00167B80
+    /* 1E8E90 002E8D10 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8E94 002E8D14 700A0424 */   addiu     $a0, $zero, 0xA70
     /* 1E8E98 002E8D18 05004010 */  beqz       $v0, .L002E8D30
     /* 1E8E9C 002E8D1C 00000000 */   nop
     /* 1E8EA0 002E8D20 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8EA4 002E8D24 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8EA8 002E8D28 4C660C0C */  jal        func_00319930
+    /* 1E8EA8 002E8D28 4C660C0C */  jal        __ct__6CPlaneFiUc
     /* 1E8EAC 002E8D2C 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8D30:
     /* 1E8EB0 002E8D30 41000010 */  b          .L002E8E38
     /* 1E8EB4 002E8D34 2D804000 */   daddu     $s0, $v0, $zero
   jlabel .L002E8D38
-    /* 1E8EB8 002E8D38 E09E050C */  jal        func_00167B80
+    /* 1E8EB8 002E8D38 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8EBC 002E8D3C 70080424 */   addiu     $a0, $zero, 0x870
     /* 1E8EC0 002E8D40 05004010 */  beqz       $v0, .L002E8D58
     /* 1E8EC4 002E8D44 00000000 */   nop
     /* 1E8EC8 002E8D48 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8ECC 002E8D4C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8ED0 002E8D50 E08B0C0C */  jal        func_00322F80
+    /* 1E8ED0 002E8D50 E08B0C0C */  jal        __ct__5CBikeFiUc
     /* 1E8ED4 002E8D54 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8D58:
     /* 1E8ED8 002E8D58 50064590 */  lbu        $a1, 0x650($v0)
@@ -151,13 +151,13 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8EF0 002E8D70 31000010 */  b          .L002E8E38
     /* 1E8EF4 002E8D74 500643A0 */   sb        $v1, 0x650($v0)
   jlabel .L002E8D78
-    /* 1E8EF8 002E8D78 E09E050C */  jal        func_00167B80
+    /* 1E8EF8 002E8D78 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8EFC 002E8D7C A0080424 */   addiu     $a0, $zero, 0x8A0
     /* 1E8F00 002E8D80 05004010 */  beqz       $v0, .L002E8D98
     /* 1E8F04 002E8D84 00000000 */   nop
     /* 1E8F08 002E8D88 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8F0C 002E8D8C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8F10 002E8D90 386B0F0C */  jal        func_003DACE0
+    /* 1E8F10 002E8D90 386B0F0C */  jal        __ct__4CBmxFiUc
     /* 1E8F14 002E8D94 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8D98:
     /* 1E8F18 002E8D98 50064590 */  lbu        $a1, 0x650($v0)
@@ -169,7 +169,7 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8F30 002E8DB0 21000010 */  b          .L002E8E38
     /* 1E8F34 002E8DB4 500643A0 */   sb        $v1, 0x650($v0)
   jlabel .L002E8DB8
-    /* 1E8F38 002E8DB8 E09E050C */  jal        func_00167B80
+    /* 1E8F38 002E8DB8 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8F3C 002E8DBC 700A0424 */   addiu     $a0, $zero, 0xA70
     /* 1E8F40 002E8DC0 05004010 */  beqz       $v0, .L002E8DD8
     /* 1E8F44 002E8DC4 00000000 */   nop
@@ -181,19 +181,19 @@ glabel RestoreCar__10CStoredCarFv
     /* 1E8F58 002E8DD8 17000010 */  b          .L002E8E38
     /* 1E8F5C 002E8DDC 2D804000 */   daddu     $s0, $v0, $zero
   jlabel .L002E8DE0
-    /* 1E8F60 002E8DE0 E09E050C */  jal        func_00167B80
+    /* 1E8F60 002E8DE0 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8F64 002E8DE4 30080424 */   addiu     $a0, $zero, 0x830
     /* 1E8F68 002E8DE8 05004010 */  beqz       $v0, .L002E8E00
     /* 1E8F6C 002E8DEC 00000000 */   nop
     /* 1E8F70 002E8DF0 12002596 */  lhu        $a1, 0x12($s1)
     /* 1E8F74 002E8DF4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1E8F78 002E8DF8 3C7B050C */  jal        func_0015ECF0
+    /* 1E8F78 002E8DF8 3C7B050C */  jal        __ct__5CBoatFiUc
     /* 1E8F7C 002E8DFC 01000624 */   addiu     $a2, $zero, 0x1
   .L002E8E00:
     /* 1E8F80 002E8E00 0D000010 */  b          .L002E8E38
     /* 1E8F84 002E8E04 2D804000 */   daddu     $s0, $v0, $zero
   jlabel .L002E8E08
-    /* 1E8F88 002E8E08 E09E050C */  jal        func_00167B80
+    /* 1E8F88 002E8E08 E09E050C */  jal        __nw__8CVehicleFUi
     /* 1E8F8C 002E8E0C F0090424 */   addiu     $a0, $zero, 0x9F0
     /* 1E8F90 002E8E10 07004010 */  beqz       $v0, .L002E8E30
     /* 1E8F94 002E8E14 00000000 */   nop

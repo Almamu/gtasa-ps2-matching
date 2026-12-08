@@ -10,7 +10,7 @@ dlabel __vt__20CTaskSimpleIKManager
     /* 55F510 0065F390 00000000 */ .word 0x00000000
     /* 55F514 0065F394 00000000 */ .word 0x00000000
     /* 55F518 0065F398 F00F4200 */ .word __dt__20CTaskSimpleIKManagerFv
-    /* 55F51C 0065F39C A0104200 */ .word func_004210A0
+    /* 55F51C 0065F39C A0104200 */ .word Clone__20CTaskSimpleIKManagerCFv
     /* 55F520 0065F3A0 90FA1F00 */ .word func_001FFA90
     /* 55F524 0065F3A4 A0FA1F00 */ .word func_001FFAA0
     /* 55F528 0065F3A8 104A4200 */ .word func_00424A10

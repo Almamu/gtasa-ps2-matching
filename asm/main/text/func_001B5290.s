@@ -195,7 +195,7 @@ glabel func_001B5290
     /* B56BC 001B553C FF004230 */  andi       $v0, $v0, 0xFF
     /* B56C0 001B5540 03004014 */  bnez       $v0, .L001B5550
     /* B56C4 001B5544 2D202002 */   daddu     $a0, $s1, $zero
-    /* B56C8 001B5548 1031090C */  jal        func_0024C440
+    /* B56C8 001B5548 1031090C */  jal        RemoveFromMovingList__9CPhysicalFv
     /* B56CC 001B554C 00000000 */   nop
   .L001B5550:
     /* B56D0 001B5550 1C002592 */  lbu        $a1, 0x1C($s1)

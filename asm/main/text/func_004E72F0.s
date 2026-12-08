@@ -134,11 +134,11 @@ glabel func_004E72F0
     /* 3E763C 004E74BC 00000000 */   nop
     /* 3E7640 004E74C0 CB000324 */  addiu      $v1, $zero, 0xCB
     /* 3E7644 004E74C4 31004314 */  bne        $v0, $v1, .L004E758C
-    /* 3E7648 004E74C8 7000043C */   lui       $a0, %hi(D_00700C40)
+    /* 3E7648 004E74C8 7000043C */   lui       $a0, %hi(Pads)
     /* 3E764C 004E74CC 882D090C */  jal        ConversationYesJustDown__4CPadFv
-    /* 3E7650 004E74D0 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 3E7650 004E74D0 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3E7654 004E74D4 18004010 */  beqz       $v0, .L004E7538
-    /* 3E7658 004E74D8 7000043C */   lui       $a0, %hi(D_00700C40)
+    /* 3E7658 004E74D8 7000043C */   lui       $a0, %hi(Pads)
     /* 3E765C 004E74DC 2D008492 */  lbu        $a0, 0x2D($s4)
     /* 3E7660 004E74E0 FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 3E7664 004E74E4 04000364 */  daddiu     $v1, $zero, 0x4
@@ -165,7 +165,7 @@ glabel func_004E72F0
     /* 3E76B4 004E7534 B000BFDF */   ld        $ra, 0xB0($sp)
   .L004E7538:
     /* 3E76B8 004E7538 982D090C */  jal        ConversationNoJustDown__4CPadFv
-    /* 3E76BC 004E753C 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 3E76BC 004E753C 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3E76C0 004E7540 04034010 */  beqz       $v0, .L004E8154
     /* 3E76C4 004E7544 00000000 */   nop
     /* 3E76C8 004E7548 0C00848E */  lw         $a0, 0xC($s4)
@@ -583,15 +583,15 @@ glabel func_004E72F0
     /* 3E7CE0 004E7B60 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 3E7CE4 004E7B64 2A0083A6 */   sh        $v1, 0x2A($s4)
   .L004E7B68:
-    /* 3E7CE8 004E7B68 7000043C */  lui        $a0, %hi(D_00700C40)
+    /* 3E7CE8 004E7B68 7000043C */  lui        $a0, %hi(Pads)
     /* 3E7CEC 004E7B6C 01001064 */  daddiu     $s0, $zero, 0x1
     /* 3E7CF0 004E7B70 3828090C */  jal        func_0024A0E0
-    /* 3E7CF4 004E7B74 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 3E7CF4 004E7B74 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3E7CF8 004E7B78 08004014 */  bnez       $v0, .L004E7B9C
     /* 3E7CFC 004E7B7C FF001532 */   andi      $s5, $s0, 0xFF
-    /* 3E7D00 004E7B80 7000043C */  lui        $a0, %hi(D_00700C40)
+    /* 3E7D00 004E7B80 7000043C */  lui        $a0, %hi(Pads)
     /* 3E7D04 004E7B84 8826090C */  jal        func_00249A20
-    /* 3E7D08 004E7B88 400C8424 */   addiu     $a0, $a0, %lo(D_00700C40)
+    /* 3E7D08 004E7B88 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3E7D0C 004E7B8C 02004014 */  bnez       $v0, .L004E7B98
     /* 3E7D10 004E7B90 00000000 */   nop
     /* 3E7D14 004E7B94 2D800000 */  daddu      $s0, $zero, $zero

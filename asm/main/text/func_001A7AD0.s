@@ -66,7 +66,7 @@ glabel func_001A7AD0
   .L001A7B88:
     /* A7D08 001A7B88 2D206002 */  daddu      $a0, $s3, $zero
   .L001A7B8C:
-    /* A7D0C 001A7B8C 202A090C */  jal        func_0024A880
+    /* A7D0C 001A7B8C 202A090C */  jal        SprintJustDown__4CPadFv
     /* A7D10 001A7B90 00000000 */   nop
     /* A7D14 001A7B94 13004010 */  beqz       $v0, .L001A7BE4
     /* A7D18 001A7B98 2D206002 */   daddu     $a0, $s3, $zero

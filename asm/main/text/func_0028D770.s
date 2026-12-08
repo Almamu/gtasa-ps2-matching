@@ -40,13 +40,13 @@ glabel func_0028D770
     /* 18D958 0028D7D8 F7FF4014 */  bnez       $v0, .L0028D7B8
     /* 18D95C 0028D7DC 04007326 */   addiu     $s3, $s3, 0x4
   .L0028D7E0:
-    /* 18D960 0028D7E0 2900053C */  lui        $a1, %hi(func_0028D160)
+    /* 18D960 0028D7E0 2900053C */  lui        $a1, %hi(__dt__15UpgradePosnDescFv)
     /* 18D964 0028D7E4 C0002426 */  addiu      $a0, $s1, 0xC0
-    /* 18D968 0028D7E8 60D1A524 */  addiu      $a1, $a1, %lo(func_0028D160)
+    /* 18D968 0028D7E8 60D1A524 */  addiu      $a1, $a1, %lo(__dt__15UpgradePosnDescFv)
     /* 18D96C 0028D7EC 30000624 */  addiu      $a2, $zero, 0x30
     /* 18D970 0028D7F0 FC58150C */  jal        __destroy_arr
     /* 18D974 0028D7F4 12000724 */   addiu     $a3, $zero, 0x12
-    /* 18D978 0028D7F8 C409848F */  lw         $a0, %gp_rel(D_0066BBB4)($gp)
+    /* 18D978 0028D7F8 C409848F */  lw         $a0, %gp_rel(m_pInfoPool__Q217CVehicleModelInfo17CVehicleStructure)($gp)
     /* 18D97C 0028D7FC 98400A0C */  jal        func_00290260
     /* 18D980 0028D800 2D282002 */   daddu     $a1, $s1, $zero
     /* 18D984 0028D804 00000000 */  nop

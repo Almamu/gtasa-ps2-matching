@@ -188,7 +188,7 @@ glabel RpMaterialUVAnimApplyUpdate__FP10RpMaterial
   .L004FEE6C:
     /* 3FEFEC 004FEE6C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 3FEFF0 004FEE70 01000624 */  addiu      $a2, $zero, 0x1
-    /* 3FEFF4 004FEE74 B6D40C0C */  jal        func_003352D8
+    /* 3FEFF4 004FEE74 B6D40C0C */  jal        RwMatrixTransform
     /* 3FEFF8 004FEE78 21801702 */   addu      $s0, $s0, $s7
     /* 3FEFFC 004FEE7C 21B0D702 */  addu       $s6, $s6, $s7
   .L004FEE80:

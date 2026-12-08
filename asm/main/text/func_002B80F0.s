@@ -295,7 +295,7 @@ glabel func_002B80F0
     /* 1B8680 002B8500 2D200002 */  daddu      $a0, $s0, $zero
     /* 1B8684 002B8504 2D284002 */  daddu      $a1, $s2, $zero
     /* 1B8688 002B8508 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 1B868C 002B850C C8FE100C */  jal        func_0043FB20
+    /* 1B868C 002B850C C8FE100C */  jal        GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi
     /* 1B8690 002B8510 1C01A727 */   addiu     $a3, $sp, 0x11C
     /* 1B8694 002B8514 9C00A0AF */  sw         $zero, 0x9C($sp)
     /* 1B8698 002B8518 AC00A0AF */  sw         $zero, 0xAC($sp)
@@ -395,7 +395,7 @@ glabel func_002B80F0
     /* 1B8804 002B8684 2DA04000 */  daddu      $s4, $v0, $zero
   .L002B8688:
     /* 1B8808 002B8688 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1B880C 002B868C F07C100C */  jal        func_0041F3C0
+    /* 1B880C 002B868C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 1B8810 002B8690 2D208002 */   daddu     $a0, $s4, $zero
     /* 1B8814 002B8694 0E002016 */  bnez       $s1, .L002B86D0
     /* 1B8818 002B8698 50000424 */   addiu     $a0, $zero, 0x50
@@ -408,7 +408,7 @@ glabel func_002B80F0
     /* 1B8834 002B86B4 2D284002 */   daddu     $a1, $s2, $zero
     /* 1B8838 002B86B8 2D284000 */  daddu      $a1, $v0, $zero
   .L002B86BC:
-    /* 1B883C 002B86BC F07C100C */  jal        func_0041F3C0
+    /* 1B883C 002B86BC F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 1B8840 002B86C0 2D208002 */   daddu     $a0, $s4, $zero
     /* 1B8844 002B86C4 0F000010 */  b          .L002B8704
     /* 1B8848 002B86C8 B404028E */   lw        $v0, 0x4B4($s0)
@@ -425,7 +425,7 @@ glabel func_002B80F0
     /* 1B8870 002B86F0 2D380000 */   daddu     $a3, $zero, $zero
     /* 1B8874 002B86F4 2D284000 */  daddu      $a1, $v0, $zero
   .L002B86F8:
-    /* 1B8878 002B86F8 F07C100C */  jal        func_0041F3C0
+    /* 1B8878 002B86F8 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 1B887C 002B86FC 2D208002 */   daddu     $a0, $s4, $zero
     /* 1B8880 002B8700 B404028E */  lw         $v0, 0x4B4($s0)
   .L002B8704:

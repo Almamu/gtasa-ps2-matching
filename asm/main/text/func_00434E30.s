@@ -41,7 +41,7 @@ glabel func_00434E30
     /* 33501C 00434E9C 06006214 */  bne        $v1, $v0, .L00434EB8
     /* 335020 00434EA0 2D204002 */   daddu     $a0, $s2, $zero
     /* 335024 00434EA4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 335028 00434EA8 04D3100C */  jal        func_00434C10
+    /* 335028 00434EA8 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 33502C 00434EAC CB000524 */   addiu     $a1, $zero, 0xCB
     /* 335030 00434EB0 86010010 */  b          .L004354CC
     /* 335034 00434EB4 3000BFDF */   ld        $ra, 0x30($sp)
@@ -92,7 +92,7 @@ glabel func_00434E30
     /* 3350E0 00434F60 C400A0C7 */  lwc1       $f0, 0xC4($sp)
     /* 3350E4 00434F64 3C0040E6 */  swc1       $f0, 0x3C($s2)
     /* 3350E8 00434F68 C800A0C7 */  lwc1       $f0, 0xC8($sp)
-    /* 3350EC 00434F6C 04D3100C */  jal        func_00434C10
+    /* 3350EC 00434F6C 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3350F0 00434F70 400040E6 */   swc1      $f0, 0x40($s2)
     /* 3350F4 00434F74 53010010 */  b          .L004354C4
     /* 3350F8 00434F78 2D804000 */   daddu     $s0, $v0, $zero
@@ -112,7 +112,7 @@ glabel func_00434E30
     /* 33512C 00434FAC C400A0C7 */  lwc1       $f0, 0xC4($sp)
     /* 335130 00434FB0 3C0040E6 */  swc1       $f0, 0x3C($s2)
     /* 335134 00434FB4 C800A0C7 */  lwc1       $f0, 0xC8($sp)
-    /* 335138 00434FB8 04D3100C */  jal        func_00434C10
+    /* 335138 00434FB8 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 33513C 00434FBC 400040E6 */   swc1      $f0, 0x40($s2)
     /* 335140 00434FC0 40010010 */  b          .L004354C4
     /* 335144 00434FC4 2D804000 */   daddu     $s0, $v0, $zero
@@ -179,7 +179,7 @@ glabel func_00434E30
     /* 33522C 004350AC C400A0C7 */  lwc1       $f0, 0xC4($sp)
     /* 335230 004350B0 3C0040E6 */  swc1       $f0, 0x3C($s2)
     /* 335234 004350B4 C800A0C7 */  lwc1       $f0, 0xC8($sp)
-    /* 335238 004350B8 04D3100C */  jal        func_00434C10
+    /* 335238 004350B8 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 33523C 004350BC 400040E6 */   swc1      $f0, 0x40($s2)
     /* 335240 004350C0 EA000010 */  b          .L0043546C
     /* 335244 004350C4 2D804000 */   daddu     $s0, $v0, $zero
@@ -201,7 +201,7 @@ glabel func_00434E30
     /* 335280 00435100 0C00458E */  lw         $a1, 0xC($s2)
     /* 335284 00435104 2D202002 */  daddu      $a0, $s1, $zero
     /* 335288 00435108 C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 33528C 0043510C C8FE100C */  jal        func_0043FB20
+    /* 33528C 0043510C C8FE100C */  jal        GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi
     /* 335290 00435110 CC00A727 */   addiu     $a3, $sp, 0xCC
     /* 335294 00435114 0A000010 */  b          .L00435140
     /* 335298 00435118 FF004230 */   andi      $v0, $v0, 0xFF
@@ -305,7 +305,7 @@ glabel func_00434E30
     /* 335404 00435284 C400A0C7 */  lwc1       $f0, 0xC4($sp)
     /* 335408 00435288 3C0040E6 */  swc1       $f0, 0x3C($s2)
     /* 33540C 0043528C C800A0C7 */  lwc1       $f0, 0xC8($sp)
-    /* 335410 00435290 04D3100C */  jal        func_00434C10
+    /* 335410 00435290 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 335414 00435294 400040E6 */   swc1      $f0, 0x40($s2)
     /* 335418 00435298 74000010 */  b          .L0043546C
     /* 33541C 0043529C 2D804000 */   daddu     $s0, $v0, $zero
@@ -331,7 +331,7 @@ glabel func_00434E30
     /* 335468 004352E8 C400A0C7 */  lwc1       $f0, 0xC4($sp)
     /* 33546C 004352EC 3C0040E6 */  swc1       $f0, 0x3C($s2)
     /* 335470 004352F0 C800A0C7 */  lwc1       $f0, 0xC8($sp)
-    /* 335474 004352F4 04D3100C */  jal        func_00434C10
+    /* 335474 004352F4 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 335478 004352F8 400040E6 */   swc1      $f0, 0x40($s2)
     /* 33547C 004352FC 5B000010 */  b          .L0043546C
     /* 335480 00435300 2D804000 */   daddu     $s0, $v0, $zero
@@ -344,7 +344,7 @@ glabel func_00434E30
     /* 335498 00435318 C400A0C7 */  lwc1       $f0, 0xC4($sp)
     /* 33549C 0043531C 3C0040E6 */  swc1       $f0, 0x3C($s2)
     /* 3354A0 00435320 C800A0C7 */  lwc1       $f0, 0xC8($sp)
-    /* 3354A4 00435324 04D3100C */  jal        func_00434C10
+    /* 3354A4 00435324 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3354A8 00435328 400040E6 */   swc1      $f0, 0x40($s2)
     /* 3354AC 0043532C 4F000010 */  b          .L0043546C
     /* 3354B0 00435330 2D804000 */   daddu     $s0, $v0, $zero

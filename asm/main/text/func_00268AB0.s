@@ -81,7 +81,7 @@ glabel func_00268AB0
     /* 168D30 00268BB0 21104300 */  addu       $v0, $v0, $v1
     /* 168D34 00268BB4 0000458C */  lw         $a1, 0x0($v0)
     /* 168D38 00268BB8 CCFE070C */  jal        func_001FFB30
-    /* 168D3C 00268BBC 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 168D3C 00268BBC 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 168D40 00268BC0 1D000010 */  b          .L00268C38
     /* 168D44 00268BC4 2D984000 */   daddu     $s3, $v0, $zero
   jlabel .L00268BC8

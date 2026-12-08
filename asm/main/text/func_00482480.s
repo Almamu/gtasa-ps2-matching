@@ -76,11 +76,11 @@ glabel func_00482480
     /* 3826E8 00482568 0000058E */  lw         $a1, 0x0($s0)
     /* 3826EC 0048256C D400120C */  jal        func_00480350
     /* 3826F0 00482570 8C010426 */   addiu     $a0, $s0, 0x18C
-    /* 3826F4 00482574 ECBA0F0C */  jal        func_003EEBB0
+    /* 3826F4 00482574 ECBA0F0C */  jal        HandleEvents__13CEventHandlerFv
     /* 3826F8 00482578 34000426 */   addiu     $a0, $s0, 0x34
     /* 3826FC 0048257C 1880110C */  jal        ManageTasks__12CTaskManagerFv
     /* 382700 00482580 04000426 */   addiu     $a0, $s0, 0x4
-    /* 382704 00482584 04D9110C */  jal        func_00476410
+    /* 382704 00482584 04D9110C */  jal        GetPlayerRelationshipRecorder__Fv
     /* 382708 00482588 00000000 */   nop
     /* 38270C 0048258C 0000058E */  lw         $a1, 0x0($s0)
     /* 382710 00482590 50D9110C */  jal        func_00476540

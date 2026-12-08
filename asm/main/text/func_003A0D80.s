@@ -61,7 +61,7 @@ glabel func_003A0D80
     /* 2A0FB4 003A0E34 28002010 */  beqz       $at, .L003A0ED8
     /* 2A0FB8 003A0E38 0C000426 */   addiu     $a0, $s0, 0xC
     /* 2A0FBC 003A0E3C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2A0FC0 003A0E40 5C940E0C */  jal        func_003A5170
+    /* 2A0FC0 003A0E40 5C940E0C */  jal        insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
     /* 2A0FC4 003A0E44 3C00A727 */   addiu     $a3, $sp, 0x3C
     /* 2A0FC8 003A0E48 0000198E */  lw         $t9, 0x0($s0)
     /* 2A0FCC 003A0E4C 2D200002 */  daddu      $a0, $s0, $zero

@@ -175,7 +175,7 @@ glabel func_004DDB70
     /* 3DDF4C 004DDDCC 2D286002 */  daddu      $a1, $s3, $zero
     /* 3DDF50 004DDDD0 64560F0C */  jal        func_003D5990
     /* 3DDF54 004DDDD4 05000624 */   addiu     $a2, $zero, 0x5
-    /* 3DDF58 004DDDD8 EC550F0C */  jal        func_003D57B0
+    /* 3DDF58 004DDDD8 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 3DDF5C 004DDDDC 2D200002 */   daddu     $a0, $s0, $zero
   .L004DDDE0:
     /* 3DDF60 004DDDE0 300080A2 */  sb         $zero, 0x30($s4)
@@ -602,7 +602,7 @@ glabel func_004DDB70
     /* 3DE5A4 004DE424 00608344 */  mtc1       $v1, $f12
     /* 3DE5A8 004DE428 34000524 */  addiu      $a1, $zero, 0x34
     /* 3DE5AC 004DE42C 2D304000 */  daddu      $a2, $v0, $zero
-    /* 3DE5B0 004DE430 4CF40F0C */  jal        func_003FD130
+    /* 3DE5B0 004DE430 4CF40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
     /* 3DE5B4 004DE434 2D380000 */   daddu     $a3, $zero, $zero
     /* 3DE5B8 004DE438 2D804000 */  daddu      $s0, $v0, $zero
   .L004DE43C:

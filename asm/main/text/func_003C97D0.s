@@ -157,7 +157,7 @@ glabel func_003C97D0
     /* 2C9B6C 003C99EC 21105D00 */  addu       $v0, $v0, $sp
     /* 2C9B70 003C99F0 30086DC4 */  lwc1       $f13, 0x830($v1)
     /* 2C9B74 003C99F4 C0004824 */  addiu      $t0, $v0, 0xC0
-    /* 2C9B78 003C99F8 6C5D090C */  jal        func_002575B0
+    /* 2C9B78 003C99F8 6C5D090C */  jal        ApplySpringCollisionAlt__9CPhysicalFfR7CVectorR7CVectorffR7CVectorRf
     /* 2C9B7C 003C99FC 2D202002 */   daddu     $a0, $s1, $zero
   .L003C9A00:
     /* 2C9B80 003C9A00 01001026 */  addiu      $s0, $s0, 0x1
@@ -284,7 +284,7 @@ glabel func_003C97D0
     /* 2C9D4C 003C9BCC 21105D00 */  addu       $v0, $v0, $sp
     /* 2C9D50 003C9BD0 60004524 */  addiu      $a1, $v0, 0x60
     /* 2C9D54 003C9BD4 30004624 */  addiu      $a2, $v0, 0x30
-    /* 2C9D58 003C9BD8 C45D090C */  jal        func_00257710
+    /* 2C9D58 003C9BD8 C45D090C */  jal        ApplySpringDampening__9CPhysicalFffR7CVectorR7CVectorR7CVector
     /* 2C9D5C 003C9BDC 90004724 */   addiu     $a3, $v0, 0x90
   .L003C9BE0:
     /* 2C9D60 003C9BE0 01001026 */  addiu      $s0, $s0, 0x1

@@ -90,7 +90,7 @@ bool8 bGammaSaved; // real name unknown: named from its use in CGamma::setGamma 
 // is that long), so 4096 ints. The bytes can't tell this from a byte array of 16384: Android's indices at four sites
 // (Renderer's &PC_Scratch[24] and [8192], ClothesBuilder's [1024], entryexits' [256]) are PC's BYTE offsets, as a byte
 // array with Android's text gives, while CollisionPlugin reads PC_Scratch[0] and [8] as ints (aud19)
-int32 PC_Scratch[4096];
+// PC_Scratch is the PS2's scratchpad (osw.h)
 extern "C"
 {
 D3DGAMMARAMP gammaTable;

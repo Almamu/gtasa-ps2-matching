@@ -17,8 +17,8 @@ dlabel D_006622D0
     /* 56246C 006622EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562470 006622F0 C0F71900 */ .word func_0019F7C0
     /* 562474 006622F4 20CC3F00 */ .word func_003FCC20
-    /* 562478 006622F8 10184B00 */ .word func_004B1810
-    /* 56247C 006622FC 80184B00 */ .word func_004B1880
+    /* 562478 006622F8 10184B00 */ .word CreateNextSubTask__22CTaskInteriorBeInHouseFP4CPed
+    /* 56247C 006622FC 80184B00 */ .word CreateFirstSubTask__22CTaskInteriorBeInHouseFP4CPed
     /* 562480 00662300 D0184B00 */ .word func_004B18D0
     /* 562484 00662304 00000000 */ .word 0x00000000
     /* 562488 00662308 00000000 */ .word 0x00000000

@@ -88,7 +88,7 @@ glabel func_0022EC70
     /* 12EF08 0022ED88 00000000 */   nop
     /* 12EF0C 0022ED8C 00000000 */  nop
   .L0022ED90:
-    /* 12EF10 0022ED90 60B9080C */  jal        func_0022E580
+    /* 12EF10 0022ED90 60B9080C */  jal        DestroyEffects__7CEntityFv
     /* 12EF14 0022ED94 2D200002 */   daddu     $a0, $s0, $zero
   .L0022ED98:
     /* 12EF18 0022ED98 180000AE */  sw         $zero, 0x18($s0)

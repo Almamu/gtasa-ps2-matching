@@ -20,7 +20,7 @@ glabel func_00233C70
     /* 133E0C 00233C8C 040100A2 */   sb        $zero, 0x104($s0)
     /* 133E10 00233C90 6A00043C */  lui        $a0, %hi(TheText)
     /* 133E14 00233C94 2800A527 */  addiu      $a1, $sp, 0x28
-    /* 133E18 00233C98 F839060C */  jal        func_0018E7E0
+    /* 133E18 00233C98 F839060C */  jal        GetNameOfLoadedMissionText__5CTextFPc
     /* 133E1C 00233C9C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 133E20 00233CA0 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
     /* 133E24 00233CA4 07004018 */  blez       $v0, .L00233CC4

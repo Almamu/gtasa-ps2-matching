@@ -21,6 +21,7 @@ enum
     HUD_RADAR_DISC,
     HUD_AVIATION_RADAR,
     HUD_SKIP_TRIP,
+    HUD_SKIP_TRIP_HIGH,  // PS2 only: its "SkipHigh" sprite (CHud::Shutdown deletes 7 sprites, 2a8dc0). Real name unknown
     HUD_END,
 };
 

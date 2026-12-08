@@ -22,7 +22,7 @@ glabel func_001A6610
     /* A67B4 001A6634 2D280000 */   daddu     $a1, $zero, $zero
     /* A67B8 001A6638 46004014 */  bnez       $v0, .L001A6754
     /* A67BC 001A663C 2D200002 */   daddu     $a0, $s0, $zero
-    /* A67C0 001A6640 702D090C */  jal        func_0024B5C0
+    /* A67C0 001A6640 702D090C */  jal        GetGroupControlForward__4CPadFv
     /* A67C4 001A6644 00000000 */   nop
     /* A67C8 001A6648 12004010 */  beqz       $v0, .L001A6694
     /* A67CC 001A664C 00000000 */   nop
@@ -110,7 +110,7 @@ glabel func_001A6610
     /* A68EC 001A676C 2D280000 */   daddu     $a1, $zero, $zero
     /* A68F0 001A6770 31004014 */  bnez       $v0, .L001A6838
     /* A68F4 001A6774 2D200002 */   daddu     $a0, $s0, $zero
-    /* A68F8 001A6778 7C2D090C */  jal        func_0024B5F0
+    /* A68F8 001A6778 7C2D090C */  jal        GetGroupControlBack__4CPadFv
     /* A68FC 001A677C 00000000 */   nop
     /* A6900 001A6780 0E004010 */  beqz       $v0, .L001A67BC
     /* A6904 001A6784 00000000 */   nop

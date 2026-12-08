@@ -233,7 +233,7 @@ glabel func_005944E0
   .L00594828:
     /* 4949A8 00594828 7000A427 */  addiu      $a0, $sp, 0x70
     /* 4949AC 0059482C 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 4949B0 00594830 285C150C */  jal        func_005570A0
+    /* 4949B0 00594830 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 4949B4 00594834 8C001324 */   addiu     $s3, $zero, 0x8C
     /* 4949B8 00594838 7000A227 */  addiu      $v0, $sp, 0x70
     /* 4949BC 0059483C 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -254,7 +254,7 @@ glabel func_005944E0
   .L00594878:
     /* 4949F8 00594878 7000A427 */  addiu      $a0, $sp, 0x70
     /* 4949FC 0059487C 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 494A00 00594880 285C150C */  jal        func_005570A0
+    /* 494A00 00594880 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 494A04 00594884 9D001324 */   addiu     $s3, $zero, 0x9D
     /* 494A08 00594888 7000A227 */  addiu      $v0, $sp, 0x70
     /* 494A0C 0059488C 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -286,7 +286,7 @@ glabel func_005944E0
   .L005948E8:
     /* 494A68 005948E8 7000A427 */  addiu      $a0, $sp, 0x70
     /* 494A6C 005948EC 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 494A70 005948F0 285C150C */  jal        func_005570A0
+    /* 494A70 005948F0 285C150C */  jal        GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
     /* 494A74 005948F4 8B001324 */   addiu     $s3, $zero, 0x8B
     /* 494A78 005948F8 7000A227 */  addiu      $v0, $sp, 0x70
     /* 494A7C 005948FC 000042C4 */  lwc1       $f2, 0x0($v0)

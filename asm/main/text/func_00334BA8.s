@@ -16,8 +16,8 @@ glabel func_00334BA8
     /* 234D34 00334BB4 2D808000 */  daddu      $s0, $a0, $zero
     /* 234D38 00334BB8 0C00A68C */  lw         $a2, 0xC($a1)
     /* 234D3C 00334BBC 2010848F */  lw         $a0, %gp_rel(D_0066C210)($gp)
-    /* 234D40 00334BC0 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 234D44 00334BC4 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 234D40 00334BC0 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 234D44 00334BC4 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 234D48 00334BC8 0200033C */  lui        $v1, (0x20000 >> 16)
     /* 234D4C 00334BCC 21208200 */  addu       $a0, $a0, $v0
     /* 234D50 00334BD0 2418C300 */  and        $v1, $a2, $v1

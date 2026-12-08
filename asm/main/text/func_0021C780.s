@@ -1644,10 +1644,10 @@ glabel func_0021C780
     /* 11E12C 0021DFAC B80920C6 */  lwc1       $f0, 0x9B8($s1)
     /* 11E130 0021DFB0 BC86080C */  jal        func_00221AF0
     /* 11E134 0021DFB4 100920E6 */   swc1      $f0, 0x910($s1)
-    /* 11E138 0021DFB8 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 11E138 0021DFB8 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 11E13C 0021DFBC 07004010 */  beqz       $v0, .L0021DFDC
     /* 11E140 0021DFC0 00000000 */   nop
-    /* 11E144 0021DFC4 900F8293 */  lbu        $v0, %gp_rel(D_0066C180)($gp)
+    /* 11E144 0021DFC4 900F8293 */  lbu        $v0, %gp_rel(ms_useLodMultiplier__12CCutsceneMgr)($gp)
     /* 11E148 0021DFC8 04004014 */  bnez       $v0, .L0021DFDC
     /* 11E14C 0021DFCC 00000000 */   nop
     /* 11E150 0021DFD0 803F023C */  lui        $v0, (0x3F800000 >> 16)

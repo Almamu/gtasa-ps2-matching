@@ -179,7 +179,7 @@ glabel func_00323590
   .L003237F8:
     /* 223978 003237F8 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 22397C 003237FC 10000526 */  addiu      $a1, $s0, 0x10
-    /* 223980 00323800 B6D40C0C */  jal        func_003352D8
+    /* 223980 00323800 B6D40C0C */  jal        RwMatrixTransform
     /* 223984 00323804 02000624 */   addiu     $a2, $zero, 0x2
     /* 223988 00323808 0400108E */  lw         $s0, 0x4($s0)
     /* 22398C 0032380C 02001616 */  bne        $s0, $s6, .L00323818
@@ -256,7 +256,7 @@ glabel func_00323590
   .L00323920:
     /* 223AA0 00323920 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 223AA4 00323924 10000526 */  addiu      $a1, $s0, 0x10
-    /* 223AA8 00323928 B6D40C0C */  jal        func_003352D8
+    /* 223AA8 00323928 B6D40C0C */  jal        RwMatrixTransform
     /* 223AAC 0032392C 02000624 */   addiu     $a2, $zero, 0x2
     /* 223AB0 00323930 0400108E */  lw         $s0, 0x4($s0)
     /* 223AB4 00323934 02001616 */  bne        $s0, $s6, .L00323940
@@ -407,7 +407,7 @@ glabel func_00323590
   .L00323B58:
     /* 223CD8 00323B58 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 223CDC 00323B5C 10000526 */  addiu      $a1, $s0, 0x10
-    /* 223CE0 00323B60 B6D40C0C */  jal        func_003352D8
+    /* 223CE0 00323B60 B6D40C0C */  jal        RwMatrixTransform
     /* 223CE4 00323B64 02000624 */   addiu     $a2, $zero, 0x2
     /* 223CE8 00323B68 0400108E */  lw         $s0, 0x4($s0)
     /* 223CEC 00323B6C 02001616 */  bne        $s0, $s6, .L00323B78

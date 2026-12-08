@@ -64,7 +64,7 @@ glabel func_00466CD0
     /* 366F18 00466D98 19002392 */  lbu        $v1, 0x19($s1)
     /* 366F1C 00466D9C 02016014 */  bnez       $v1, .L004671A8
     /* 366F20 00466DA0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 366F24 00466DA4 C829090C */  jal        func_0024A720
+    /* 366F24 00466DA4 C829090C */  jal        DuckJustDown__4CPadFv
     /* 366F28 00466DA8 00000000 */   nop
     /* 366F2C 00466DAC 11004014 */  bnez       $v0, .L00466DF4
     /* 366F30 00466DB0 2D200002 */   daddu     $a0, $s0, $zero
@@ -72,11 +72,11 @@ glabel func_00466CD0
     /* 366F38 00466DB8 00000000 */   nop
     /* 366F3C 00466DBC 0D004014 */  bnez       $v0, .L00466DF4
     /* 366F40 00466DC0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 366F44 00466DC4 EC29090C */  jal        func_0024A7B0
+    /* 366F44 00466DC4 EC29090C */  jal        JumpJustDown__4CPadFv
     /* 366F48 00466DC8 00000000 */   nop
     /* 366F4C 00466DCC 09004014 */  bnez       $v0, .L00466DF4
     /* 366F50 00466DD0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 366F54 00466DD4 DC26090C */  jal        func_00249B70
+    /* 366F54 00466DD4 DC26090C */  jal        ExitVehicleJustDown__4CPadFv
     /* 366F58 00466DD8 00000000 */   nop
     /* 366F5C 00466DDC 05004014 */  bnez       $v0, .L00466DF4
     /* 366F60 00466DE0 2D204002 */   daddu     $a0, $s2, $zero
@@ -175,7 +175,7 @@ glabel func_00466CD0
     /* 3670C0 00466F40 99000010 */  b          .L004671A8
     /* 3670C4 00466F44 740543AE */   sw        $v1, 0x574($s2)
   .L00466F48:
-    /* 3670C8 00466F48 6C29090C */  jal        func_0024A5B0
+    /* 3670C8 00466F48 6C29090C */  jal        GetTarget__4CPadFv
     /* 3670CC 00466F4C 00000000 */   nop
     /* 3670D0 00466F50 6A004010 */  beqz       $v0, .L004670FC
     /* 3670D4 00466F54 00000000 */   nop

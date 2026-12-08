@@ -15,9 +15,13 @@ public:
         this->y = y;
         this->z = z;
     }
+    // member by member on the PS2: each load is stored before the next, as CObject::Explode (0x1B4FC0) and
+    // CAutomobile::GetTowBarPos (0x15A290) copy their RwV3ds
     CVector(const RwV3d &v)
-        : RwV3d(v)
     {
+        x = v.x;
+        y = v.y;
+        z = v.z;
     }
 
     void Normalise();

@@ -301,7 +301,7 @@ glabel func_00138EB0
     /* 3945C 001392DC 2D306002 */  daddu      $a2, $s3, $zero
   .L001392E0:
     /* 39460 001392E0 01000424 */  addiu      $a0, $zero, 0x1
-    /* 39464 001392E4 6CB4080C */  jal        func_0022D1B0
+    /* 39464 001392E4 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 39468 001392E8 2D280000 */   daddu     $a1, $zero, $zero
     /* 3946C 001392EC 7000BFDF */  ld         $ra, 0x70($sp)
     /* 39470 001392F0 0000B4C7 */  lwc1       $f20, 0x0($sp)

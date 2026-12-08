@@ -25,7 +25,7 @@ glabel func_0012B260
     /* 2B410 0012B290 2D280000 */  daddu      $a1, $zero, $zero
     /* 2B414 0012B294 2D300000 */  daddu      $a2, $zero, $zero
     /* 2B418 0012B298 0C000724 */  addiu      $a3, $zero, 0xC
-    /* 2B41C 0012B29C 6459150C */  jal        func_00556590
+    /* 2B41C 0012B29C 6459150C */  jal        __construct_new_array
     /* 2B420 0012B2A0 2D400002 */   daddu     $t0, $s0, $zero
     /* 2B424 0012B2A4 300022AE */  sw         $v0, 0x30($s1)
     /* 2B428 0012B2A8 0C002326 */  addiu      $v1, $s1, 0xC

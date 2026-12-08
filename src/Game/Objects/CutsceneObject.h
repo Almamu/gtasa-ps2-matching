@@ -11,6 +11,10 @@
 // 0x19c bytes, the object pool's stride: the object pool's storage is sized by CCutsceneObject (Pools.h)
 class CCutsceneObject : public CObject
 {
+    // the PS2's own, ahead of PC's members: the cutscene overlay's constructor (0x890170) clears it at 0x178 with the
+    // others at 0x17c and 0x180, its destructor deletes it, and a ped model gets a new 0x58-byte one (0x890390) whose
+    // Create takes the RwObject, 5, false, 2 and false, as CCutsceneShadow::Create's arguments go
+    class CCutsceneShadow *m_pShadow;  // 0x178
     union
     {
         int32 m_boneIndex;

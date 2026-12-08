@@ -16,18 +16,18 @@ glabel func_00581110
     /* 48129C 0058111C 1000B17F */  sq         $s1, 0x10($sp)
     /* 4812A0 00581120 2D908000 */  daddu      $s2, $a0, $zero
     /* 4812A4 00581124 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4812A8 00581128 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 4812A8 00581128 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 4812AC 0058112C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 4812B0 00581130 2D80C000 */  daddu      $s0, $a2, $zero
     /* 4812B4 00581134 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
-    /* 4812B8 00581138 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 4812B8 00581138 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 4812BC 0058113C 28004010 */  beqz       $v0, .L005811E0
-    /* 4812C0 00581140 8800043C */   lui       $a0, %hi(D_00881A40)
+    /* 4812C0 00581140 8800043C */   lui       $a0, %hi(AERadioTrackManager)
     /* 4812C4 00581144 5098150C */  jal        func_00566140
-    /* 4812C8 00581148 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
-    /* 4812CC 0058114C 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 4812C8 00581148 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
+    /* 4812CC 0058114C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 4812D0 00581150 020042A2 */  sb         $v0, 0x2($s2)
-    /* 4812D4 00581154 401A8424 */  addiu      $a0, $a0, %lo(D_00881A40)
+    /* 4812D4 00581154 401A8424 */  addiu      $a0, $a0, %lo(AERadioTrackManager)
     /* 4812D8 00581158 2D280000 */  daddu      $a1, $zero, $zero
     /* 4812DC 0058115C 2C95150C */  jal        func_005654B0
     /* 4812E0 00581160 01000624 */   addiu     $a2, $zero, 0x1
@@ -35,29 +35,29 @@ glabel func_00581110
     /* 4812E8 00581168 B4004426 */  addiu      $a0, $s2, 0xB4
     /* 4812EC 0058116C 00688244 */  mtc1       $v0, $f13
     /* 4812F0 00581170 00608044 */  mtc1       $zero, $f12
-    /* 4812F4 00581174 9467150C */  jal        func_00559E50
+    /* 4812F4 00581174 9467150C */  jal        AddAudioEvent__22CAEFrontendAudioEntityFiff
     /* 4812F8 00581178 23000524 */   addiu     $a1, $zero, 0x23
-    /* 4812FC 0058117C 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 4812FC 0058117C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481300 00581180 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
-    /* 481304 00581184 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481304 00581184 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 481308 00581188 39004010 */  beqz       $v0, .L00581270
     /* 48130C 0058118C 00000000 */   nop
   .L00581190:
     /* 481310 00581190 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 481314 00581194 F05E150C */  jal        func_00557BC0
     /* 481318 00581198 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
-    /* 48131C 0058119C 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 48131C 0058119C 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481320 005811A0 2D284000 */  daddu      $a1, $v0, $zero
     /* 481324 005811A4 4092150C */  jal        func_00564900
-    /* 481328 005811A8 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481328 005811A8 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 48132C 005811AC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 481330 005811B0 B85D150C */  jal        func_005576E0
     /* 481334 005811B4 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 481338 005811B8 46F2140C */  jal        DelayThread
     /* 48133C 005811BC E8030424 */   addiu     $a0, $zero, 0x3E8
-    /* 481340 005811C0 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 481340 005811C0 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481344 005811C4 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
-    /* 481348 005811C8 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481348 005811C8 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 48134C 005811CC F0FF4014 */  bnez       $v0, .L00581190
     /* 481350 005811D0 00000000 */   nop
     /* 481354 005811D4 26000010 */  b          .L00581270

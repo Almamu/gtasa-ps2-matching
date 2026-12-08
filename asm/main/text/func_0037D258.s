@@ -21,8 +21,8 @@ glabel RpLightDestroy
     /* 27D3F8 0037D278 FE1A0D0C */  jal        func_00346BF8
     /* 27D3FC 0037D27C 2D200002 */   daddu     $a0, $s0, $zero
     /* 27D400 0037D280 B811868F */  lw         $a2, %gp_rel(D_0066C3A8)($gp)
-    /* 27D404 0037D284 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 27D408 0037D288 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 27D404 0037D284 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 27D408 0037D288 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 27D40C 0037D28C 2D280002 */  daddu      $a1, $s0, $zero
     /* 27D410 0037D290 2130C300 */  addu       $a2, $a2, $v1
     /* 27D414 0037D294 4801628C */  lw         $v0, 0x148($v1)

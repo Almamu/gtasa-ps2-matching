@@ -72,7 +72,7 @@ glabel func_00894C20
     /* 7384 00894D04 00000000 */  nop
   .L00894D08:
     /* 7388 00894D08 2D200002 */  daddu      $a0, $s0, $zero
-    /* 738C 00894D0C A021040C */  jal        func_00108680
+    /* 738C 00894D0C A021040C */  jal        AddAnimToAssocDefinition__12CAnimManagerFPQ212CAnimManager19AnimAssocDefinitionPCc
     /* 7390 00894D10 8000A527 */   addiu     $a1, $sp, 0x80
     /* 7394 00894D14 00000000 */  nop
   .L00894D18:

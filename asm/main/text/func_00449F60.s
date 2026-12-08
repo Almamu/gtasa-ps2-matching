@@ -42,9 +42,9 @@ glabel func_00449F60
     /* 34A150 00449FD0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A154 00449FD4 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 34A158 00449FD8 0B004010 */  beqz       $v0, .L0044A008
-    /* 34A15C 00449FDC 6500013C */   lui       $at, %hi(D_00651328)
+    /* 34A15C 00449FDC 6500013C */   lui       $at, %hi(ms_fTargetRadius__28CTaskComplexFollowPointRoute)
     /* 34A160 00449FE0 48000582 */  lb         $a1, 0x48($s0)
-    /* 34A164 00449FE4 28132CC4 */  lwc1       $f12, %lo(D_00651328)($at)
+    /* 34A164 00449FE4 28132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__28CTaskComplexFollowPointRoute)($at)
     /* 34A168 00449FE8 0C00068E */  lw         $a2, 0xC($s0)
     /* 34A16C 00449FEC 2D204000 */  daddu      $a0, $v0, $zero
     /* 34A170 00449FF0 2D380000 */  daddu      $a3, $zero, $zero

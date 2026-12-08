@@ -66,9 +66,9 @@ glabel PrintString__5CFontFffPc
     /* 1A715C 002A6FDC 000040C6 */  lwc1       $f0, 0x0($s2)
     /* 1A7160 002A6FE0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1A7164 002A6FE4 00088244 */  mtc1       $v0, $f1
-    /* 1A7168 002A6FE8 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 1A7168 002A6FE8 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 1A716C 002A6FEC 7C00A827 */  addiu      $t0, $sp, 0x7C
-    /* 1A7170 002A6FF0 40FA8424 */  addiu      $a0, $a0, %lo(D_006FFA40)
+    /* 1A7170 002A6FF0 40FA8424 */  addiu      $a0, $a0, %lo(FrontEndMenuManager)
     /* 1A7174 002A6FF4 7C00023C */  lui        $v0, %hi(D_007C2434)
     /* 1A7178 002A6FF8 6000A527 */  addiu      $a1, $sp, 0x60
     /* 1A717C 002A6FFC 34244224 */  addiu      $v0, $v0, %lo(D_007C2434)
@@ -109,7 +109,7 @@ glabel PrintString__5CFontFffPc
   .L002A7080:
     /* 1A7200 002A7080 2D206002 */  daddu      $a0, $s3, $zero
     /* 1A7204 002A7084 06AB0046 */  mov.s      $f12, $f21
-    /* 1A7208 002A7088 349C0A0C */  jal        func_002A70D0
+    /* 1A7208 002A7088 349C0A0C */  jal        ProcessStringToDisplay__5CFontFffPc
     /* 1A720C 002A708C 46A30046 */   mov.s     $f13, $f20
   .L002A7090:
     /* 1A7210 002A7090 5000BFDF */  ld         $ra, 0x50($sp)

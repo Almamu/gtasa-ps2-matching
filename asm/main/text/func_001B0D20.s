@@ -26,8 +26,8 @@ glabel func_001B0D20
     /* B0ED4 001B0D54 18004010 */  beqz       $v0, .L001B0DB8
     /* B0ED8 001B0D58 00000000 */   nop
     /* B0EDC 001B0D5C 64012486 */  lh         $a0, 0x164($s1)
-    /* B0EE0 001B0D60 6F00023C */  lui        $v0, %hi(D_006F5090)
-    /* B0EE4 001B0D64 90504224 */  addiu      $v0, $v0, %lo(D_006F5090)
+    /* B0EE0 001B0D60 6F00023C */  lui        $v0, %hi(ScriptsForBrains__11CTheScripts)
+    /* B0EE4 001B0D64 90504224 */  addiu      $v0, $v0, %lo(ScriptsForBrains__11CTheScripts)
     /* B0EE8 001B0D68 80180400 */  sll        $v1, $a0, 2
     /* B0EEC 001B0D6C 21186400 */  addu       $v1, $v1, $a0
     /* B0EF0 001B0D70 80180300 */  sll        $v1, $v1, 2
@@ -64,7 +64,7 @@ glabel func_001B0D20
     /* B0F68 001B0DE8 28004490 */   lbu       $a0, 0x28($v0)
     /* B0F6C 001B0DEC 00000000 */  nop
   .L001B0DF0:
-    /* B0F70 001B0DF0 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* B0F70 001B0DF0 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* B0F74 001B0DF4 30CB040C */  jal        func_00132CC0
     /* B0F78 001B0DF8 2D282002 */   daddu     $a1, $s1, $zero
     /* B0F7C 001B0DFC 2D284000 */  daddu      $a1, $v0, $zero

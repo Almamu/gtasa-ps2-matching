@@ -17,8 +17,8 @@ dlabel __vt__32CTaskComplexObserveTrafficLights
     /* 55FAAC 0065F92C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FAB0 0065F930 E0C84100 */ .word func_0041C8E0
     /* 55FAB4 0065F934 20CC3F00 */ .word func_003FCC20
-    /* 55FAB8 0065F938 F0C84100 */ .word func_0041C8F0
-    /* 55FABC 0065F93C 10CA4100 */ .word func_0041CA10
+    /* 55FAB8 0065F938 F0C84100 */ .word CreateNextSubTask__32CTaskComplexObserveTrafficLightsFP4CPed
+    /* 55FABC 0065F93C 10CA4100 */ .word CreateFirstSubTask__32CTaskComplexObserveTrafficLightsFP4CPed
     /* 55FAC0 0065F940 20CA4100 */ .word ControlSubTask__32CTaskComplexObserveTrafficLightsFP4CPed
     /* 55FAC4 0065F944 00000000 */ .word 0x00000000
     /* 55FAC8 0065F948 00000000 */ .word 0x00000000

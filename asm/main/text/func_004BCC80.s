@@ -156,7 +156,7 @@ glabel func_004BCC80
     /* 3BD010 004BCE90 53000010 */  b          .L004BCFE0
     /* 3BD014 004BCE94 00000000 */   nop
   .L004BCE98:
-    /* 3BD018 004BCE98 F4F8120C */  jal        func_004BE3D0
+    /* 3BD018 004BCE98 F4F8120C */  jal        SetAreaCodeForVisibleObjects__17CEntryExitManagerFv
     /* 3BD01C 004BCE9C 00000000 */   nop
     /* 3BD020 004BCEA0 0814828F */  lw         $v0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD024 004BCEA4 01000324 */  addiu      $v1, $zero, 0x1

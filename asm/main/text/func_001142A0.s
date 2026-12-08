@@ -64,7 +64,7 @@ glabel func_001142A0
     /* 144DC 0011435C 040061E4 */  swc1       $f1, 0x4($v1)
     /* 144E0 00114360 080060E4 */  swc1       $f0, 0x8($v1)
     /* 144E4 00114364 C000A3C7 */  lwc1       $f3, 0xC0($sp)
-    /* 144E8 00114368 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 144E8 00114368 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 144EC 0011436C B000A2C7 */  lwc1       $f2, 0xB0($sp)
     /* 144F0 00114370 C400A1C7 */  lwc1       $f1, 0xC4($sp)
     /* 144F4 00114374 B400A0C7 */  lwc1       $f0, 0xB4($sp)

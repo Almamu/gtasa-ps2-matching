@@ -10,8 +10,8 @@
 nonmatching func_00581080, 0xC
 
 glabel func_00581080
-    /* 481200 00581080 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 481200 00581080 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481204 00581084 78971508 */  j          IsRadioOn__20CAERadioTrackManagerFv
-    /* 481208 00581088 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481208 00581088 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
 endlabel func_00581080
     /* 48120C 0058108C 00000000 */  nop

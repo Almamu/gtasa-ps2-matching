@@ -449,7 +449,7 @@ glabel func_00446800
     /* 346FEC 00446E6C 0001A427 */  addiu      $a0, $sp, 0x100
     /* 346FF0 00446E70 84980F0C */  jal        __ct__22CEventVehicleHitAndRunFP4CPedP8CVehicle
     /* 346FF4 00446E74 2D286002 */   daddu     $a1, $s3, $zero
-    /* 346FF8 00446E78 6CB80F0C */  jal        func_003EE1B0
+    /* 346FF8 00446E78 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 346FFC 00446E7C 00000000 */   nop
     /* 347000 00446E80 2D204000 */  daddu      $a0, $v0, $zero
     /* 347004 00446E84 0001A527 */  addiu      $a1, $sp, 0x100

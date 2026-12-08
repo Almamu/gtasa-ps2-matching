@@ -13,14 +13,14 @@ glabel func_002DC4D0
     /* 1DC650 002DC4D0 80FFBD27 */  addiu      $sp, $sp, -0x80
     /* 1DC654 002DC4D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1DC658 002DC4D8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1DC65C 002DC4DC 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 1DC65C 002DC4DC 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 1DC660 002DC4E0 03004010 */  beqz       $v0, .L002DC4F0
     /* 1DC664 002DC4E4 2D808000 */   daddu     $s0, $a0, $zero
     /* 1DC668 002DC4E8 DB000010 */  b          .L002DC858
     /* 1DC66C 002DC4EC 01000224 */   addiu     $v0, $zero, 0x1
   .L002DC4F0:
     /* 1DC670 002DC4F0 18000396 */  lhu        $v1, 0x18($s0)
-    /* 1DC674 002DC4F4 5CC48297 */  lhu        $v0, %gp_rel(D_0066764C)($gp)
+    /* 1DC674 002DC4F4 5CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_KILLFRENZY)($gp)
     /* 1DC678 002DC4F8 0F006214 */  bne        $v1, $v0, .L002DC538
     /* 1DC67C 002DC4FC 00000000 */   nop
     /* 1DC680 002DC500 F8E8070C */  jal        IsPlayerOnAMission__11CTheScriptsFv
@@ -190,20 +190,20 @@ glabel func_002DC4D0
     /* 1DC8F8 002DC778 35004010 */  beqz       $v0, .L002DC850
     /* 1DC8FC 002DC77C 00000000 */   nop
     /* 1DC900 002DC780 18000396 */  lhu        $v1, 0x18($s0)
-    /* 1DC904 002DC784 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 1DC904 002DC784 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DC908 002DC788 03006214 */  bne        $v1, $v0, .L002DC798
     /* 1DC90C 002DC78C 00000000 */   nop
     /* 1DC910 002DC790 29000010 */  b          .L002DC838
     /* 1DC914 002DC794 30000424 */   addiu     $a0, $zero, 0x30
   .L002DC798:
-    /* 1DC918 002DC798 50C48297 */  lhu        $v0, %gp_rel(D_00667640)($gp)
+    /* 1DC918 002DC798 50C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DC91C 002DC79C 04006214 */  bne        $v1, $v0, .L002DC7B0
     /* 1DC920 002DC7A0 00000000 */   nop
     /* 1DC924 002DC7A4 24000010 */  b          .L002DC838
     /* 1DC928 002DC7A8 2F000424 */   addiu     $a0, $zero, 0x2F
     /* 1DC92C 002DC7AC 00000000 */  nop
   .L002DC7B0:
-    /* 1DC930 002DC7B0 44C48297 */  lhu        $v0, %gp_rel(D_00667634)($gp)
+    /* 1DC930 002DC7B0 44C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
     /* 1DC934 002DC7B4 04006214 */  bne        $v1, $v0, .L002DC7C8
     /* 1DC938 002DC7B8 00000000 */   nop
     /* 1DC93C 002DC7BC 1E000010 */  b          .L002DC838
@@ -241,7 +241,7 @@ glabel func_002DC4D0
     /* 1DC9B0 002DC830 2D200000 */  daddu      $a0, $zero, $zero
     /* 1DC9B4 002DC834 00000000 */  nop
   .L002DC838:
-    /* 1DC9B8 002DC838 F4F5040C */  jal        func_0013D7D0
+    /* 1DC9B8 002DC838 F4F5040C */  jal        CanBeUsedFor2Player__7CWeaponF11eWeaponType
     /* 1DC9BC 002DC83C 00000000 */   nop
     /* 1DC9C0 002DC840 03004014 */  bnez       $v0, .L002DC850
     /* 1DC9C4 002DC844 00000000 */   nop

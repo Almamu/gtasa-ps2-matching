@@ -130,11 +130,11 @@ glabel func_002A9E10
     /* 1AA150 002A9FD0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1AA154 002A9FD4 2D38A000 */   daddu     $a3, $a1, $zero
     /* 1AA158 002A9FD8 00109244 */  mtc1       $s2, $f2
-    /* 1AA15C 002A9FDC 7C00043C */  lui        $a0, %hi(D_007C2870)
+    /* 1AA15C 002A9FDC 7C00043C */  lui        $a0, %hi(Sprites__4CHud)
     /* 1AA160 002A9FE0 00089144 */  mtc1       $s1, $f1
     /* 1AA164 002A9FE4 3C42023C */  lui        $v0, (0x423C0000 >> 16)
     /* 1AA168 002A9FE8 E0108046 */  cvt.s.w    $f3, $f2
-    /* 1AA16C 002A9FEC 70288424 */  addiu      $a0, $a0, %lo(D_007C2870)
+    /* 1AA16C 002A9FEC 70288424 */  addiu      $a0, $a0, %lo(Sprites__4CHud)
     /* 1AA170 002A9FF0 6000A527 */  addiu      $a1, $sp, 0x60
     /* 1AA174 002A9FF4 7C00A627 */  addiu      $a2, $sp, 0x7C
     /* 1AA178 002A9FF8 A0088046 */  cvt.s.w    $f2, $f1

@@ -40,14 +40,14 @@ glabel func_00243370
     /* 14355C 002433DC 12100000 */  mflo       $v0
     /* 143560 002433E0 48120C0C */  jal        Update__12CCutsceneMgrFv
     /* 143564 002433E4 23805100 */   subu      $s0, $v0, $s1
-    /* 143568 002433E8 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 143568 002433E8 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 14356C 002433EC 06004014 */  bnez       $v0, .L00243408
     /* 143570 002433F0 00000000 */   nop
     /* 143574 002433F4 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 143578 002433F8 03004014 */  bnez       $v0, .L00243408
-    /* 14357C 002433FC 7000043C */   lui       $a0, %hi(D_006FFA40)
+    /* 14357C 002433FC 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
     /* 143580 00243400 F4E7080C */  jal        func_00239FD0
-    /* 143584 00243404 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 143584 00243404 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
   .L00243408:
     /* 143588 00243408 884D0A0C */  jal        Update__9CTheZonesFv
     /* 14358C 0024340C 00000000 */   nop
@@ -94,7 +94,7 @@ glabel func_00243370
     /* 143628 002434A8 1D000424 */   addiu     $a0, $zero, 0x1D
     /* 14362C 002434AC 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 143630 002434B0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 143634 002434B4 98B3070C */  jal        func_001ECE60
+    /* 143634 002434B4 98B3070C */  jal        UpdateStreaming__9CPathFindFb
     /* 143638 002434B8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 14363C 002434BC B005040C */  jal        func_001016C0
     /* 143640 002434C0 00000000 */   nop
@@ -147,7 +147,7 @@ glabel func_00243370
   .L00243578:
     /* 1436F8 00243578 48CE040C */  jal        UpdateWeapons__7CWeaponFv
     /* 1436FC 0024357C 00000000 */   nop
-    /* 143700 00243580 880F8293 */  lbu        $v0, %gp_rel(D_0066C178)($gp)
+    /* 143700 00243580 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 143704 00243584 04004014 */  bnez       $v0, .L00243598
     /* 143708 00243588 00000000 */   nop
     /* 14370C 0024358C F8590A0C */  jal        func_002967E0
@@ -261,9 +261,9 @@ glabel func_00243370
     /* 1438A4 00243724 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 1438A8 00243728 00088244 */  mtc1       $v0, $f1
     /* 1438AC 0024372C 7000013C */  lui        $at, %hi(D_006FEF84)
-    /* 1438B0 00243730 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 1438B0 00243730 8400043C */  lui        $a0, %hi(g_fx)
     /* 1438B4 00243734 84EF258C */  lw         $a1, %lo(D_006FEF84)($at)
-    /* 1438B8 00243738 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 1438B8 00243738 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 1438BC 0024373C 03030146 */  div.s      $f12, $f0, $f1
     /* 1438C0 00243740 00000000 */  nop
     /* 1438C4 00243744 00000000 */  nop

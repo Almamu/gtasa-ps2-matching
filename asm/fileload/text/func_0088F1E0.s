@@ -41,7 +41,7 @@ glabel func_0088F1E0
     /* 18D0 0088F250 6800053C */  lui        $a1, %hi(D_006862B0)
     /* 18D4 0088F254 2D200002 */  daddu      $a0, $s0, $zero
     /* 18D8 0088F258 B062A524 */  addiu      $a1, $a1, %lo(D_006862B0)
-    /* 18DC 0088F25C 44410A0C */  jal        func_00290510
+    /* 18DC 0088F25C 44410A0C */  jal        SetColModel__14CBaseModelInfoFP9CColModelb
     /* 18E0 0088F260 2D300000 */   daddu     $a2, $zero, $zero
     /* 18E4 0088F264 7C00A28F */  lw         $v0, 0x7C($sp)
     /* 18E8 0088F268 1000BFDF */  ld         $ra, 0x10($sp)

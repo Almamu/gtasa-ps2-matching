@@ -20,7 +20,7 @@ glabel CreateColModel__16CTaskSimpleClimbFv
     /* 3CA8FC 004CA77C 2D400000 */  daddu      $t0, $zero, $zero
     /* 3CA900 004CA780 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CA904 004CA784 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3CA908 004CA788 28B0040C */  jal        func_0012C0A0
+    /* 3CA908 004CA788 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 3CA90C 004CA78C 0000B07F */   sq        $s0, 0x0($sp)
     /* 3CA910 004CA790 8500013C */  lui        $at, (0x850000 >> 16)
     /* 3CA914 004CA794 0004A0AF */  sw         $zero, 0x400($sp)
@@ -341,7 +341,7 @@ glabel CreateColModel__16CTaskSimpleClimbFv
     /* 3CAE00 004CAC80 2D400000 */  daddu      $t0, $zero, $zero
     /* 3CAE04 004CAC84 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CAE08 004CAC88 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3CAE0C 004CAC8C 28B0040C */  jal        func_0012C0A0
+    /* 3CAE0C 004CAC8C 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 3CAE10 004CAC90 987B20A0 */   sb        $zero, %lo(D_00857B98)($at)
     /* 3CAE14 004CAC94 8500013C */  lui        $at, %hi(D_00857BCC)
     /* 3CAE18 004CAC98 E03F023C */  lui        $v0, (0x3FE00000 >> 16)
@@ -468,7 +468,7 @@ glabel CreateColModel__16CTaskSimpleClimbFv
     /* 3CAFFC 004CAE7C 2D400000 */  daddu      $t0, $zero, $zero
     /* 3CB000 004CAE80 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CB004 004CAE84 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3CB008 004CAE88 28B0040C */  jal        func_0012C0A0
+    /* 3CB008 004CAE88 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 3CB00C 004CAE8C C87B20A0 */   sb        $zero, %lo(D_00857BC8)($at)
     /* 3CB010 004CAE90 8500013C */  lui        $at, (0x850000 >> 16)
     /* 3CB014 004CAE94 D001A0AF */  sw         $zero, 0x1D0($sp)
@@ -583,7 +583,7 @@ glabel CreateColModel__16CTaskSimpleClimbFv
     /* 3CB1C8 004CB048 2D400000 */  daddu      $t0, $zero, $zero
     /* 3CB1CC 004CB04C 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CB1D0 004CB050 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3CB1D4 004CB054 28B0040C */  jal        func_0012C0A0
+    /* 3CB1D4 004CB054 28B0040C */  jal        AllocateData__9CColModelFiiiiib
     /* 3CB1D8 004CB058 F87B20A0 */   sb        $zero, %lo(D_00857BF8)($at)
     /* 3CB1DC 004CB05C 8500013C */  lui        $at, %hi(D_00857C2C)
     /* 3CB1E0 004CB060 00BF023C */  lui        $v0, (0xBF000000 >> 16)

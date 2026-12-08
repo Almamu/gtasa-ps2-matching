@@ -172,8 +172,8 @@ glabel func_0059BF00
     /* 49C2D0 0059C150 2D400002 */  daddu      $t0, $s0, $zero
     /* 49C2D4 0059C154 2D204000 */  daddu      $a0, $v0, $zero
     /* 49C2D8 0059C158 B000A627 */  addiu      $a2, $sp, 0xB0
-    /* 49C2DC 0059C15C 6500013C */  lui        $at, %hi(D_00651348)
-    /* 49C2E0 0059C160 48132EC4 */  lwc1       $f14, %lo(D_00651348)($at)
+    /* 49C2DC 0059C15C 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)
+    /* 49C2E0 0059C160 48132EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)($at)
     /* 49C2E4 0059C164 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 49C2E8 0059C168 2D48E000 */   daddu     $t1, $a3, $zero
     /* 49C2EC 0059C16C 00000000 */  nop
@@ -699,9 +699,9 @@ glabel func_0059BF00
     /* 49CA4C 0059C8CC B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 49CA50 0059C8D0 09004010 */  beqz       $v0, .L0059C8F8
     /* 49CA54 0059C8D4 7000013C */   lui       $at, %hi(D_006FE0B0)
-    /* 49CA58 0059C8D8 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 49CA58 0059C8D8 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 49CA5C 0059C8DC B0E02580 */  lb         $a1, %lo(D_006FE0B0)($at)
-    /* 49CA60 0059C8E0 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 49CA60 0059C8E0 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 49CA64 0059C8E4 EC3F130C */  jal        SwitchAllObjectBrainsWithThisID__17CScriptsForBrainsFScb
     /* 49CA68 0059C8E8 01000624 */   addiu     $a2, $zero, 0x1
     /* 49CA6C 0059C8EC 08000010 */  b          .L0059C910
@@ -710,8 +710,8 @@ glabel func_0059BF00
   .L0059C8F8:
     /* 49CA78 0059C8F8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 49CA7C 0059C8FC B0E02580 */  lb         $a1, %lo(D_006FE0B0)($at)
-    /* 49CA80 0059C900 6F00043C */  lui        $a0, %hi(D_006F5090)
-    /* 49CA84 0059C904 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 49CA80 0059C900 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
+    /* 49CA84 0059C904 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 49CA88 0059C908 EC3F130C */  jal        SwitchAllObjectBrainsWithThisID__17CScriptsForBrainsFScb
     /* 49CA8C 0059C90C 2D300000 */   daddu     $a2, $zero, $zero
   .L0059C910:

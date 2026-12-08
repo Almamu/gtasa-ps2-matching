@@ -75,7 +75,7 @@ glabel func_00114CC0
     /* 14F30 00114DB0 25000324 */  addiu      $v1, $zero, 0x25
     /* 14F34 00114DB4 04008310 */  beq        $a0, $v1, .L00114DC8
     /* 14F38 00114DB8 00000000 */   nop
-    /* 14F3C 00114DBC 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 14F3C 00114DBC 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 14F40 00114DC0 03006010 */  beqz       $v1, .L00114DD0
     /* 14F44 00114DC4 00000000 */   nop
   .L00114DC8:

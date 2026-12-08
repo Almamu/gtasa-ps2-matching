@@ -275,7 +275,7 @@ glabel func_00417E70
     /* 3183C4 00418244 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 3183C8 00418248 2D208002 */  daddu      $a0, $s4, $zero
     /* 3183CC 0041824C 2D306002 */  daddu      $a2, $s3, $zero
-    /* 3183D0 00418250 D461100C */  jal        func_00418750
+    /* 3183D0 00418250 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 3183D4 00418254 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 3183D8 00418258 2D804000 */  daddu      $s0, $v0, $zero
     /* 3183DC 0041825C 7000A427 */  addiu      $a0, $sp, 0x70
@@ -315,7 +315,7 @@ glabel func_00417E70
     /* 318458 004182D8 E2004010 */  beqz       $v0, .L00418664
     /* 31845C 004182DC 2D208002 */   daddu     $a0, $s4, $zero
     /* 318460 004182E0 16050524 */  addiu      $a1, $zero, 0x516
-    /* 318464 004182E4 D461100C */  jal        func_00418750
+    /* 318464 004182E4 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 318468 004182E8 2D306002 */   daddu     $a2, $s3, $zero
     /* 31846C 004182EC DD000010 */  b          .L00418664
     /* 318470 004182F0 2D904000 */   daddu     $s2, $v0, $zero
@@ -359,13 +359,13 @@ glabel func_00417E70
     /* 3184F8 00418378 2D208002 */   daddu     $a0, $s4, $zero
     /* 3184FC 0041837C 2D208002 */  daddu      $a0, $s4, $zero
     /* 318500 00418380 DB000524 */  addiu      $a1, $zero, 0xDB
-    /* 318504 00418384 D461100C */  jal        func_00418750
+    /* 318504 00418384 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 318508 00418388 2D306002 */   daddu     $a2, $s3, $zero
     /* 31850C 0041838C B5000010 */  b          .L00418664
     /* 318510 00418390 2D904000 */   daddu     $s2, $v0, $zero
   .L00418394:
     /* 318514 00418394 16050524 */  addiu      $a1, $zero, 0x516
-    /* 318518 00418398 D461100C */  jal        func_00418750
+    /* 318518 00418398 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 31851C 0041839C 2D306002 */   daddu     $a2, $s3, $zero
     /* 318520 004183A0 B0000010 */  b          .L00418664
     /* 318524 004183A4 2D904000 */   daddu     $s2, $v0, $zero
@@ -397,7 +397,7 @@ glabel func_00417E70
     /* 318580 00418400 2D306002 */  daddu      $a2, $s3, $zero
     /* 318584 00418404 280087AE */  sw         $a3, 0x28($s4)
     /* 318588 00418408 2C0083AE */  sw         $v1, 0x2C($s4)
-    /* 31858C 0041840C AC62100C */  jal        func_00418AB0
+    /* 31858C 0041840C AC62100C */  jal        ComputeSeekPos__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFPC4CPed
     /* 318590 00418410 300082A2 */   sb        $v0, 0x30($s4)
     /* 318594 00418414 1400628E */  lw         $v0, 0x14($s3)
     /* 318598 00418418 02004010 */  beqz       $v0, .L00418424
@@ -451,7 +451,7 @@ glabel func_00417E70
     /* 318654 004184D4 62004010 */  beqz       $v0, .L00418660
     /* 318658 004184D8 2D208002 */   daddu     $a0, $s4, $zero
     /* 31865C 004184DC 2D306002 */  daddu      $a2, $s3, $zero
-    /* 318660 004184E0 D461100C */  jal        func_00418750
+    /* 318660 004184E0 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 318664 004184E4 87030524 */   addiu     $a1, $zero, 0x387
     /* 318668 004184E8 91000010 */  b          .L00418730
     /* 31866C 004184EC 6000BFDF */   ld        $ra, 0x60($sp)
@@ -495,7 +495,7 @@ glabel func_00417E70
     /* 3186FC 0041857C 38004010 */  beqz       $v0, .L00418660
     /* 318700 00418580 2D208002 */   daddu     $a0, $s4, $zero
     /* 318704 00418584 2D306002 */  daddu      $a2, $s3, $zero
-    /* 318708 00418588 D461100C */  jal        func_00418750
+    /* 318708 00418588 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 31870C 0041858C 8A030524 */   addiu     $a1, $zero, 0x38A
     /* 318710 00418590 66000010 */  b          .L0041872C
     /* 318714 00418594 00000000 */   nop

@@ -38,7 +38,7 @@ glabel func_00264920
     /* 164B00 00264980 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
     /* 164B04 00264984 84006014 */  bnez       $v1, .L00264B98
     /* 164B08 00264988 00000000 */   nop
-    /* 164B0C 0026498C 880F8393 */  lbu        $v1, %gp_rel(D_0066C178)($gp)
+    /* 164B0C 0026498C 880F8393 */  lbu        $v1, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 164B10 00264990 81006014 */  bnez       $v1, .L00264B98
     /* 164B14 00264994 00000000 */   nop
     /* 164B18 00264998 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv

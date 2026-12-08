@@ -149,8 +149,8 @@ glabel func_004B2810
     /* 3B2B94 004B2A14 5000A627 */  addiu      $a2, $sp, 0x50
     /* 3B2B98 004B2A18 2D380000 */  daddu      $a3, $zero, $zero
     /* 3B2B9C 004B2A1C FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3B2BA0 004B2A20 6500013C */  lui        $at, %hi(D_00651348)
-    /* 3B2BA4 004B2A24 48132EC4 */  lwc1       $f14, %lo(D_00651348)($at)
+    /* 3B2BA0 004B2A20 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)
+    /* 3B2BA4 004B2A24 48132EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)($at)
     /* 3B2BA8 004B2A28 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 3B2BAC 004B2A2C 01000924 */   addiu     $t1, $zero, 0x1
   .L004B2A30:

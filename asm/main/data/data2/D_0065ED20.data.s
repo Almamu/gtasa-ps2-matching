@@ -10,7 +10,7 @@ dlabel __vt__22CTaskSimpleGangDriveBy
     /* 55EEA0 0065ED20 00000000 */ .word 0x00000000
     /* 55EEA4 0065ED24 00000000 */ .word 0x00000000
     /* 55EEA8 0065ED28 70024100 */ .word __dt__22CTaskSimpleGangDriveByFv
-    /* 55EEAC 0065ED2C C0714100 */ .word func_004171C0
+    /* 55EEAC 0065ED2C C0714100 */ .word Clone__22CTaskSimpleGangDriveByCFv
     /* 55EEB0 0065ED30 90FA1F00 */ .word func_001FFA90
     /* 55EEB4 0065ED34 A0FA1F00 */ .word func_001FFAA0
     /* 55EEB8 0065ED38 20724100 */ .word func_00417220

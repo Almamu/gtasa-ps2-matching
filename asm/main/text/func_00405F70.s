@@ -363,7 +363,7 @@ glabel func_00405F70
     /* 3065D0 00406450 2C0042AE */  sw         $v0, 0x2C($s2)
   .L00406454:
     /* 3065D4 00406454 00608044 */  mtc1       $zero, $f12
-    /* 3065D8 00406458 C42A040C */  jal        func_0010AB10
+    /* 3065D8 00406458 C42A040C */  jal        Start__21CAnimBlendAssociationFf
     /* 3065DC 0040645C 2C00448E */   lw        $a0, 0x2C($s2)
     /* 3065E0 00406460 2C00448E */  lw         $a0, 0x2C($s2)
     /* 3065E4 00406464 4000053C */  lui        $a1, %hi(FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv)

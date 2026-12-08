@@ -576,7 +576,7 @@ glabel func_003AC740
   .L003ACFB8:
     /* 2AD138 003ACFB8 D823090C */  jal        GetPad__4CPadFi
     /* 2AD13C 003ACFBC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 2AD140 003ACFC0 2824090C */  jal        func_002490A0
+    /* 2AD140 003ACFC0 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 2AD144 003ACFC4 2D204000 */   daddu     $a0, $v0, $zero
     /* 2AD148 003ACFC8 3C240200 */  dsll32     $a0, $v0, 16
     /* 2AD14C 003ACFCC 3F240400 */  dsra32     $a0, $a0, 16
@@ -1758,7 +1758,7 @@ glabel func_003AC740
     /* 2AE298 003AE118 1803838E */  lw         $v1, 0x318($s4)
     /* 2AE29C 003AE11C 8E016014 */  bnez       $v1, .L003AE758
     /* 2AE2A0 003AE120 00000000 */   nop
-    /* 2AE2A4 003AE124 3408958F */  lw         $s5, %gp_rel(D_0066BA24)($gp)
+    /* 2AE2A4 003AE124 3408958F */  lw         $s5, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 2AE2A8 003AE128 87010010 */  b          .L003AE748
     /* 2AE2AC 003AE12C 0800B38E */   lw        $s3, 0x8($s5)
   .L003AE130:

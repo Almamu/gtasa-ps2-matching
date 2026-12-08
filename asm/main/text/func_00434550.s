@@ -20,7 +20,7 @@ glabel func_00434550
     /* 3346EC 0043456C 06004014 */  bnez       $v0, .L00434588
     /* 3346F0 00434570 2D202002 */   daddu     $a0, $s1, $zero
     /* 3346F4 00434574 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3346F8 00434578 04D3100C */  jal        func_00434C10
+    /* 3346F8 00434578 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3346FC 0043457C CB000524 */   addiu     $a1, $zero, 0xCB
     /* 334700 00434580 DA000010 */  b          .L004348EC
     /* 334704 00434584 2000BFDF */   ld        $ra, 0x20($sp)
@@ -29,7 +29,7 @@ glabel func_00434550
     /* 33470C 0043458C 06004010 */  beqz       $v0, .L004345A8
     /* 334710 00434590 2D202002 */   daddu     $a0, $s1, $zero
     /* 334714 00434594 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334718 00434598 04D3100C */  jal        func_00434C10
+    /* 334718 00434598 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 33471C 0043459C CA000524 */   addiu     $a1, $zero, 0xCA
     /* 334720 004345A0 D1000010 */  b          .L004348E8
     /* 334724 004345A4 00000000 */   nop
@@ -63,13 +63,13 @@ glabel func_00434550
     /* 334790 00434610 2D280002 */   daddu     $a1, $s0, $zero
     /* 334794 00434614 2D202002 */  daddu      $a0, $s1, $zero
     /* 334798 00434618 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33479C 0043461C 04D3100C */  jal        func_00434C10
+    /* 33479C 0043461C 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3347A0 00434620 89030524 */   addiu     $a1, $zero, 0x389
     /* 3347A4 00434624 B0000010 */  b          .L004348E8
     /* 3347A8 00434628 00000000 */   nop
   .L0043462C:
     /* 3347AC 0043462C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3347B0 00434630 04D3100C */  jal        func_00434C10
+    /* 3347B0 00434630 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3347B4 00434634 84030524 */   addiu     $a1, $zero, 0x384
     /* 3347B8 00434638 AB000010 */  b          .L004348E8
     /* 3347BC 0043463C 00000000 */   nop
@@ -77,7 +77,7 @@ glabel func_00434550
     /* 3347C0 00434640 0C00258E */  lw         $a1, 0xC($s1)
     /* 3347C4 00434644 2D200002 */  daddu      $a0, $s0, $zero
     /* 3347C8 00434648 38002626 */  addiu      $a2, $s1, 0x38
-    /* 3347CC 0043464C C8FE100C */  jal        func_0043FB20
+    /* 3347CC 0043464C C8FE100C */  jal        GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi
     /* 3347D0 00434650 34002726 */   addiu     $a3, $s1, 0x34
     /* 3347D4 00434654 1C004010 */  beqz       $v0, .L004346C8
     /* 3347D8 00434658 2D202002 */   daddu     $a0, $s1, $zero
@@ -99,19 +99,19 @@ glabel func_00434550
     /* 334818 00434698 2D280002 */   daddu     $a1, $s0, $zero
     /* 33481C 0043469C 2D202002 */  daddu      $a0, $s1, $zero
     /* 334820 004346A0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334824 004346A4 04D3100C */  jal        func_00434C10
+    /* 334824 004346A4 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 334828 004346A8 89030524 */   addiu     $a1, $zero, 0x389
     /* 33482C 004346AC 8E000010 */  b          .L004348E8
     /* 334830 004346B0 00000000 */   nop
   .L004346B4:
     /* 334834 004346B4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334838 004346B8 04D3100C */  jal        func_00434C10
+    /* 334838 004346B8 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 33483C 004346BC 84030524 */   addiu     $a1, $zero, 0x384
     /* 334840 004346C0 89000010 */  b          .L004348E8
     /* 334844 004346C4 00000000 */   nop
   .L004346C8:
     /* 334848 004346C8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33484C 004346CC 04D3100C */  jal        func_00434C10
+    /* 33484C 004346CC 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 334850 004346D0 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 334854 004346D4 84000010 */  b          .L004348E8
     /* 334858 004346D8 00000000 */   nop
@@ -147,13 +147,13 @@ glabel func_00434550
     /* 3348CC 0043474C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3348D0 00434750 2D202002 */  daddu      $a0, $s1, $zero
     /* 3348D4 00434754 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3348D8 00434758 04D3100C */  jal        func_00434C10
+    /* 3348D8 00434758 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3348DC 0043475C 89030524 */   addiu     $a1, $zero, 0x389
     /* 3348E0 00434760 61000010 */  b          .L004348E8
     /* 3348E4 00434764 00000000 */   nop
   .L00434768:
     /* 3348E8 00434768 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3348EC 0043476C 04D3100C */  jal        func_00434C10
+    /* 3348EC 0043476C 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3348F0 00434770 84030524 */   addiu     $a1, $zero, 0x384
     /* 3348F4 00434774 5C000010 */  b          .L004348E8
     /* 3348F8 00434778 00000000 */   nop
@@ -180,19 +180,19 @@ glabel func_00434550
     /* 334948 004347C8 2D280002 */   daddu     $a1, $s0, $zero
     /* 33494C 004347CC 2D202002 */  daddu      $a0, $s1, $zero
     /* 334950 004347D0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334954 004347D4 04D3100C */  jal        func_00434C10
+    /* 334954 004347D4 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 334958 004347D8 89030524 */   addiu     $a1, $zero, 0x389
     /* 33495C 004347DC 42000010 */  b          .L004348E8
     /* 334960 004347E0 00000000 */   nop
   .L004347E4:
     /* 334964 004347E4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334968 004347E8 04D3100C */  jal        func_00434C10
+    /* 334968 004347E8 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 33496C 004347EC 3C030524 */   addiu     $a1, $zero, 0x33C
     /* 334970 004347F0 3D000010 */  b          .L004348E8
     /* 334974 004347F4 00000000 */   nop
   .L004347F8:
     /* 334978 004347F8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33497C 004347FC 04D3100C */  jal        func_00434C10
+    /* 33497C 004347FC 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 334980 00434800 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 334984 00434804 38000010 */  b          .L004348E8
     /* 334988 00434808 00000000 */   nop
@@ -211,7 +211,7 @@ glabel func_00434550
     /* 3349B8 00434838 06004010 */  beqz       $v0, .L00434854
     /* 3349BC 0043483C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3349C0 00434840 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3349C4 00434844 04D3100C */  jal        func_00434C10
+    /* 3349C4 00434844 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 3349C8 00434848 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 3349CC 0043484C 26000010 */  b          .L004348E8
     /* 3349D0 00434850 00000000 */   nop
@@ -246,13 +246,13 @@ glabel func_00434550
     /* 334A40 004348C0 2D280002 */   daddu     $a1, $s0, $zero
     /* 334A44 004348C4 2D202002 */  daddu      $a0, $s1, $zero
     /* 334A48 004348C8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334A4C 004348CC 04D3100C */  jal        func_00434C10
+    /* 334A4C 004348CC 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 334A50 004348D0 89030524 */   addiu     $a1, $zero, 0x389
     /* 334A54 004348D4 04000010 */  b          .L004348E8
     /* 334A58 004348D8 00000000 */   nop
   .L004348DC:
     /* 334A5C 004348DC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 334A60 004348E0 04D3100C */  jal        func_00434C10
+    /* 334A60 004348E0 04D3100C */  jal        CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed
     /* 334A64 004348E4 84030524 */   addiu     $a1, $zero, 0x384
   .L004348E8:
     /* 334A68 004348E8 2000BFDF */  ld         $ra, 0x20($sp)

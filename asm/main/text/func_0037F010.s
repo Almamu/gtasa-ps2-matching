@@ -67,8 +67,8 @@ glabel func_0037F010
     /* 27F25C 0037F0DC F2FF2016 */  bnez       $s1, .L0037F0A8
     /* 27F260 0037F0E0 10001026 */   addiu     $s0, $s0, 0x10
   .L0037F0E4:
-    /* 27F264 0037F0E4 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 27F268 0037F0E8 B0504224 */  addiu      $v0, $v0, %lo(D_008250B0)
+    /* 27F264 0037F0E4 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 27F268 0037F0E8 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 27F26C 0037F0EC 3801438C */  lw         $v1, 0x138($v0)
     /* 27F270 0037F0F0 09F86000 */  jalr       $v1
     /* 27F274 0037F0F4 2D204002 */   daddu     $a0, $s2, $zero

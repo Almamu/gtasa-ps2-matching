@@ -126,7 +126,7 @@ glabel func_001AD3F0
     /* AD70C 001AD58C FFFF0334 */  ori        $v1, $zero, 0xFFFF
     /* AD710 001AD590 89008310 */  beq        $a0, $v1, .L001AD7B8
     /* AD714 001AD594 F0090424 */   addiu     $a0, $zero, 0x9F0
-    /* AD718 001AD598 E09E050C */  jal        func_00167B80
+    /* AD718 001AD598 E09E050C */  jal        __nw__8CVehicleFUi
     /* AD71C 001AD59C 00000000 */   nop
     /* AD720 001AD5A0 2DA04000 */  daddu      $s4, $v0, $zero
     /* AD724 001AD5A4 06008012 */  beqz       $s4, .L001AD5C0
@@ -381,12 +381,12 @@ glabel func_001AD3F0
     /* ADAE0 001AD960 3F01A393 */  lbu        $v1, 0x13F($sp)
     /* ADAE4 001AD964 78006010 */  beqz       $v1, .L001ADB48
     /* ADAE8 001AD968 10080424 */   addiu     $a0, $zero, 0x810
-    /* ADAEC 001AD96C 5043060C */  jal        func_00190D40
+    /* ADAEC 001AD96C 5043060C */  jal        __nw__4CPedFUi
     /* ADAF0 001AD970 00000000 */   nop
     /* ADAF4 001AD974 2D984000 */  daddu      $s3, $v0, $zero
     /* ADAF8 001AD978 05006012 */  beqz       $s3, .L001AD990
     /* ADAFC 001AD97C 2D206002 */   daddu     $a0, $s3, $zero
-    /* ADB00 001AD980 843C060C */  jal        func_0018F210
+    /* ADB00 001AD980 843C060C */  jal        __ct__7CCopPedF8eCopType
     /* ADB04 001AD984 2D280000 */   daddu     $a1, $zero, $zero
     /* ADB08 001AD988 2D984000 */  daddu      $s3, $v0, $zero
     /* ADB0C 001AD98C 00000000 */  nop

@@ -168,9 +168,9 @@ glabel func_0044B120
     /* 34B4E0 0044B360 00708044 */  mtc1       $zero, $f14
     /* 34B4E4 0044B364 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 34B4E8 0044B368 C6730046 */   mov.s     $f15, $f14
-    /* 34B4EC 0044B36C 6500013C */  lui        $at, %hi(D_00651300)
+    /* 34B4EC 0044B36C 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
     /* 34B4F0 0044B370 0040023C */  lui        $v0, (0x40000000 >> 16)
-    /* 34B4F4 0044B374 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
+    /* 34B4F4 0044B374 00132EC4 */  lwc1       $f14, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 34B4F8 0044B378 2D200002 */  daddu      $a0, $s0, $zero
     /* 34B4FC 0044B37C 00688244 */  mtc1       $v0, $f13
     /* 34B500 0044B380 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff

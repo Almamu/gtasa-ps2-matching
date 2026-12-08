@@ -762,7 +762,7 @@ glabel func_002D9E40
     /* 1DAA64 002DA8E4 00000000 */  nop
   .L002DA8E8:
     /* 1DAA68 002DA8E8 22008384 */  lh         $v1, 0x22($a0)
-    /* 1DAA6C 002DA8EC 58C48297 */  lhu        $v0, %gp_rel(D_00667648)($gp)
+    /* 1DAA6C 002DA8EC 58C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BRIBE)($gp)
     /* 1DAA70 002DA8F0 C7004314 */  bne        $v0, $v1, .L002DAC10
     /* 1DAA74 002DA8F4 2DA80000 */   daddu     $s5, $zero, $zero
     /* 1DAA78 002DA8F8 25004012 */  beqz       $s2, .L002DA990
@@ -1265,7 +1265,7 @@ glabel func_002D9E40
     /* 1DB118 002DAF98 FB006210 */  beq        $v1, $v0, .L002DB388
     /* 1DB11C 002DAF9C 00000000 */   nop
     /* 1DB120 002DAFA0 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB124 002DAFA4 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 1DB124 002DAFA4 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DB128 002DAFA8 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB12C 002DAFAC 04006214 */  bne        $v1, $v0, .L002DAFC0
     /* 1DB130 002DAFB0 00000000 */   nop
@@ -1273,14 +1273,14 @@ glabel func_002D9E40
     /* 1DB138 002DAFB8 30001024 */   addiu     $s0, $zero, 0x30
     /* 1DB13C 002DAFBC 00000000 */  nop
   .L002DAFC0:
-    /* 1DB140 002DAFC0 50C48297 */  lhu        $v0, %gp_rel(D_00667640)($gp)
+    /* 1DB140 002DAFC0 50C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DB144 002DAFC4 04006214 */  bne        $v1, $v0, .L002DAFD8
     /* 1DB148 002DAFC8 00000000 */   nop
     /* 1DB14C 002DAFCC 24000010 */  b          .L002DB060
     /* 1DB150 002DAFD0 2F001024 */   addiu     $s0, $zero, 0x2F
     /* 1DB154 002DAFD4 00000000 */  nop
   .L002DAFD8:
-    /* 1DB158 002DAFD8 44C48297 */  lhu        $v0, %gp_rel(D_00667634)($gp)
+    /* 1DB158 002DAFD8 44C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
     /* 1DB15C 002DAFDC 04006214 */  bne        $v1, $v0, .L002DAFF0
     /* 1DB160 002DAFE0 00000000 */   nop
     /* 1DB164 002DAFE4 1E000010 */  b          .L002DB060
@@ -1442,7 +1442,7 @@ glabel func_002D9E40
   .L002DB228:
     /* 1DB3A8 002DB228 D823090C */  jal        GetPad__4CPadFi
     /* 1DB3AC 002DB22C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1DB3B0 002DB230 6C29090C */  jal        func_0024A5B0
+    /* 1DB3B0 002DB230 6C29090C */  jal        GetTarget__4CPadFv
     /* 1DB3B4 002DB234 2D204000 */   daddu     $a0, $v0, $zero
     /* 1DB3B8 002DB238 47004014 */  bnez       $v0, .L002DB358
     /* 1DB3BC 002DB23C 00000000 */   nop
@@ -1539,7 +1539,7 @@ glabel func_002D9E40
     /* 1DB508 002DB388 0303A012 */  beqz       $s5, .L002DBF98
     /* 1DB50C 002DB38C 00000000 */   nop
     /* 1DB510 002DB390 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB514 002DB394 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 1DB514 002DB394 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DB518 002DB398 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB51C 002DB39C 1E004314 */  bne        $v0, $v1, .L002DB418
     /* 1DB520 002DB3A0 00000000 */   nop
@@ -1576,7 +1576,7 @@ glabel func_002D9E40
     /* 1DB594 002DB414 00000000 */   nop
   .L002DB418:
     /* 1DB598 002DB418 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB59C 002DB41C 50C48297 */  lhu        $v0, %gp_rel(D_00667640)($gp)
+    /* 1DB59C 002DB41C 50C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DB5A0 002DB420 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB5A4 002DB424 1E004314 */  bne        $v0, $v1, .L002DB4A0
     /* 1DB5A8 002DB428 00000000 */   nop
@@ -1613,7 +1613,7 @@ glabel func_002D9E40
     /* 1DB61C 002DB49C 00000000 */   nop
   .L002DB4A0:
     /* 1DB620 002DB4A0 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB624 002DB4A4 58C48297 */  lhu        $v0, %gp_rel(D_00667648)($gp)
+    /* 1DB624 002DB4A4 58C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BRIBE)($gp)
     /* 1DB628 002DB4A8 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB62C 002DB4AC 0E004314 */  bne        $v0, $v1, .L002DB4E8
     /* 1DB630 002DB4B0 00000000 */   nop
@@ -1634,7 +1634,7 @@ glabel func_002D9E40
     /* 1DB664 002DB4E4 00000000 */  nop
   .L002DB4E8:
     /* 1DB668 002DB4E8 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB66C 002DB4EC 5CC48297 */  lhu        $v0, %gp_rel(D_0066764C)($gp)
+    /* 1DB66C 002DB4EC 5CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_KILLFRENZY)($gp)
     /* 1DB670 002DB4F0 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB674 002DB4F4 0E004314 */  bne        $v0, $v1, .L002DB530
     /* 1DB678 002DB4F8 00000000 */   nop
@@ -1707,7 +1707,7 @@ glabel func_002D9E40
     /* 1DB774 002DB5F4 00000000 */  nop
   .L002DB5F8:
     /* 1DB778 002DB5F8 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB77C 002DB5FC 48C48297 */  lhu        $v0, %gp_rel(D_00667638)($gp)
+    /* 1DB77C 002DB5FC 48C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BODYARMOUR)($gp)
     /* 1DB780 002DB600 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB784 002DB604 04006214 */  bne        $v1, $v0, .L002DB618
     /* 1DB788 002DB608 00000000 */   nop
@@ -1715,14 +1715,14 @@ glabel func_002D9E40
     /* 1DB790 002DB610 30001024 */   addiu     $s0, $zero, 0x30
     /* 1DB794 002DB614 00000000 */  nop
   .L002DB618:
-    /* 1DB798 002DB618 50C48297 */  lhu        $v0, %gp_rel(D_00667640)($gp)
+    /* 1DB798 002DB618 50C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_HEALTH)($gp)
     /* 1DB79C 002DB61C 04006214 */  bne        $v1, $v0, .L002DB630
     /* 1DB7A0 002DB620 00000000 */   nop
     /* 1DB7A4 002DB624 24000010 */  b          .L002DB6B8
     /* 1DB7A8 002DB628 2F001024 */   addiu     $s0, $zero, 0x2F
     /* 1DB7AC 002DB62C 00000000 */  nop
   .L002DB630:
-    /* 1DB7B0 002DB630 44C48297 */  lhu        $v0, %gp_rel(D_00667634)($gp)
+    /* 1DB7B0 002DB630 44C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_ADRENALINE)($gp)
     /* 1DB7B4 002DB634 04006214 */  bne        $v1, $v0, .L002DB648
     /* 1DB7B8 002DB638 00000000 */   nop
     /* 1DB7BC 002DB63C 1E000010 */  b          .L002DB6B8
@@ -1809,7 +1809,7 @@ glabel func_002D9E40
   .L002DB770:
     /* 1DB8F0 002DB770 0400828E */  lw         $v0, 0x4($s4)
     /* 1DB8F4 002DB774 22004494 */  lhu        $a0, 0x22($v0)
-    /* 1DB8F8 002DB778 4C7D0B0C */  jal        func_002DF530
+    /* 1DB8F8 002DB778 4C7D0B0C */  jal        GivePlayerGoodiesWithPickUpMI__8CPickupsFUsi
     /* 1DB8FC 002DB77C 2D282002 */   daddu     $a1, $s1, $zero
     /* 1DB900 002DB780 6F004014 */  bnez       $v0, .L002DB940
     /* 1DB904 002DB784 00000000 */   nop
@@ -1948,7 +1948,7 @@ glabel func_002D9E40
     /* 1DBAF4 002DB974 0C0082AE */   sw        $v0, 0xC($s4)
   .L002DB978:
     /* 1DBAF8 002DB978 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DBAFC 002DB97C 58C48297 */  lhu        $v0, %gp_rel(D_00667648)($gp)
+    /* 1DBAFC 002DB97C 58C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_BRIBE)($gp)
     /* 1DBB00 002DB980 22006384 */  lh         $v1, 0x22($v1)
     /* 1DBB04 002DB984 08004314 */  bne        $v0, $v1, .L002DB9A8
     /* 1DBB08 002DB988 00000000 */   nop
@@ -1980,7 +1980,7 @@ glabel func_002D9E40
   .L002DB9E8:
     /* 1DBB68 002DB9E8 0400828E */  lw         $v0, 0x4($s4)
     /* 1DBB6C 002DB9EC 22004494 */  lhu        $a0, 0x22($v0)
-    /* 1DBB70 002DB9F0 4C7D0B0C */  jal        func_002DF530
+    /* 1DBB70 002DB9F0 4C7D0B0C */  jal        GivePlayerGoodiesWithPickUpMI__8CPickupsFUsi
     /* 1DBB74 002DB9F4 2D282002 */   daddu     $a1, $s1, $zero
     /* 1DBB78 002DB9F8 49004014 */  bnez       $v0, .L002DBB20
     /* 1DBB7C 002DB9FC 00000000 */   nop
@@ -2290,7 +2290,7 @@ glabel func_002D9E40
   .L002DBE78:
     /* 1DBFF8 002DBE78 D823090C */  jal        GetPad__4CPadFi
     /* 1DBFFC 002DBE7C 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1DC000 002DBE80 041E090C */  jal        func_00247810
+    /* 1DC000 002DBE80 041E090C */  jal        InputHowLongAgo__4CPadFv
     /* 1DC004 002DBE84 2D204000 */   daddu     $a0, $v0, $zero
     /* 1DC008 002DBE88 F401412C */  sltiu      $at, $v0, 0x1F4
     /* 1DC00C 002DBE8C 2E002010 */  beqz       $at, .L002DBF48

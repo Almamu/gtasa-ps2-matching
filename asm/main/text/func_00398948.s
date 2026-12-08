@@ -74,7 +74,7 @@ glabel func_00398948
     /* 298BAC 00398A2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 298BB0 00398A30 0800258E */  lw         $a1, 0x8($s1)
     /* 298BB4 00398A34 2D200002 */  daddu      $a0, $s0, $zero
-    /* 298BB8 00398A38 B6D40C0C */  jal        func_003352D8
+    /* 298BB8 00398A38 B6D40C0C */  jal        RwMatrixTransform
     /* 298BBC 00398A3C 02000624 */   addiu     $a2, $zero, 0x2
     /* 298BC0 00398A40 2D200002 */  daddu      $a0, $s0, $zero
     /* 298BC4 00398A44 0C002526 */  addiu      $a1, $s1, 0xC

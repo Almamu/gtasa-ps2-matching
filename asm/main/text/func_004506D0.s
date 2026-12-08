@@ -58,7 +58,7 @@ glabel func_004506D0
     /* 350900 00450780 04000010 */  b          .L00450794
     /* 350904 00450784 01000224 */   addiu     $v0, $zero, 0x1
   .L00450788:
-    /* 350908 00450788 2C41110C */  jal        func_004504B0
+    /* 350908 00450788 2C41110C */  jal        SetUpIK__25CTaskSimpleAchieveHeadingFP4CPed
     /* 35090C 0045078C 2D280002 */   daddu     $a1, $s0, $zero
     /* 350910 00450790 2D100000 */  daddu      $v0, $zero, $zero
   .L00450794:

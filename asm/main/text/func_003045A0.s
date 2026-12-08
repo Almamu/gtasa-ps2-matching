@@ -20,7 +20,7 @@ glabel func_003045A0
     /* 20473C 003045BC D0008424 */  addiu      $a0, $a0, %lo(D_006000D0)
     /* 204740 003045C0 A01A0F0C */  jal        func_003C6A80
     /* 204744 003045C4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 204748 003045C8 A00F848F */  lw         $a0, %gp_rel(D_0066C190)($gp)
+    /* 204748 003045C8 A00F848F */  lw         $a0, %gp_rel(ms_pCutsceneDir__12CCutsceneMgr)($gp)
     /* 20474C 003045CC 0800828C */  lw         $v0, 0x8($a0)
     /* 204750 003045D0 03004014 */  bnez       $v0, .L003045E0
     /* 204754 003045D4 6000053C */   lui       $a1, %hi(D_006000E0)

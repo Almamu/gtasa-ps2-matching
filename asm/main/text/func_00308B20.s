@@ -50,7 +50,7 @@ glabel func_00308B20
     /* 208D20 00308BA0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 208D24 00308BA4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 208D28 00308BA8 CCFE070C */  jal        func_001FFB30
-    /* 208D2C 00308BAC 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 208D2C 00308BAC 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 208D30 00308BB0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 208D34 00308BB4 B4E03AC4 */  lwc1       $f26, %lo(D_006FE0B4)($at)
     /* 208D38 00308BB8 7000013C */  lui        $at, %hi(D_006FE0B8)

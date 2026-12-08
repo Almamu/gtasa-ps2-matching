@@ -74,7 +74,7 @@ glabel func_004A5D70
     /* 3A5FD0 004A5E50 00088344 */  mtc1       $v1, $f1
     /* 3A5FD4 004A5E54 00000000 */  nop
     /* 3A5FD8 004A5E58 60088046 */  cvt.s.w    $f1, $f1
-    /* 3A5FDC 004A5E5C 10A1120C */  jal        func_004A8440
+    /* 3A5FDC 004A5E5C 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A5FE0 004A5E60 410B0046 */   sub.s     $f13, $f1, $f0
     /* 3A5FE4 004A5E64 0A000010 */  b          .L004A5E90
     /* 3A5FE8 004A5E68 00000000 */   nop
@@ -85,7 +85,7 @@ glabel func_004A5D70
     /* 3A5FF8 004A5E78 00688044 */  mtc1       $zero, $f13
     /* 3A5FFC 004A5E7C 1B0502A2 */  sb         $v0, 0x51B($s0)
     /* 3A6000 004A5E80 06A30046 */  mov.s      $f12, $f20
-    /* 3A6004 004A5E84 10A1120C */  jal        func_004A8440
+    /* 3A6004 004A5E84 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A6008 004A5E88 7000A527 */   addiu     $a1, $sp, 0x70
     /* 3A600C 004A5E8C 00000000 */  nop
   .L004A5E90:
@@ -99,7 +99,7 @@ glabel func_004A5D70
     /* 3A602C 004A5EAC 7400A0C7 */  lwc1       $f0, 0x74($sp)
     /* 3A6030 004A5EB0 200500E6 */  swc1       $f0, 0x520($s0)
     /* 3A6034 004A5EB4 7800A0C7 */  lwc1       $f0, 0x78($sp)
-    /* 3A6038 004A5EB8 10A1120C */  jal        func_004A8440
+    /* 3A6038 004A5EB8 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A603C 004A5EBC 240500E6 */   swc1      $f0, 0x524($s0)
     /* 3A6040 004A5EC0 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 3A6044 004A5EC4 2C0500E6 */  swc1       $f0, 0x52C($s0)
@@ -166,7 +166,7 @@ glabel func_004A5D70
     /* 3A6128 004A5FA8 00088344 */  mtc1       $v1, $f1
     /* 3A612C 004A5FAC 00000000 */  nop
     /* 3A6130 004A5FB0 60088046 */  cvt.s.w    $f1, $f1
-    /* 3A6134 004A5FB4 10A1120C */  jal        func_004A8440
+    /* 3A6134 004A5FB4 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A6138 004A5FB8 010B0046 */   sub.s     $f12, $f1, $f0
     /* 3A613C 004A5FBC 0A000010 */  b          .L004A5FE8
     /* 3A6140 004A5FC0 00000000 */   nop
@@ -178,7 +178,7 @@ glabel func_004A5D70
     /* 3A6154 004A5FD4 3B0502A2 */  sb         $v0, 0x53B($s0)
     /* 3A6158 004A5FD8 2D200002 */  daddu      $a0, $s0, $zero
     /* 3A615C 004A5FDC 46A30046 */  mov.s      $f13, $f20
-    /* 3A6160 004A5FE0 10A1120C */  jal        func_004A8440
+    /* 3A6160 004A5FE0 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A6164 004A5FE4 7000A527 */   addiu     $a1, $sp, 0x70
   .L004A5FE8:
     /* 3A6168 004A5FE8 80BE023C */  lui        $v0, (0xBE800000 >> 16)
@@ -191,7 +191,7 @@ glabel func_004A5D70
     /* 3A6184 004A6004 7400A0C7 */  lwc1       $f0, 0x74($sp)
     /* 3A6188 004A6008 400500E6 */  swc1       $f0, 0x540($s0)
     /* 3A618C 004A600C 7800A0C7 */  lwc1       $f0, 0x78($sp)
-    /* 3A6190 004A6010 10A1120C */  jal        func_004A8440
+    /* 3A6190 004A6010 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A6194 004A6014 440500E6 */   swc1      $f0, 0x544($s0)
     /* 3A6198 004A6018 5000A0C7 */  lwc1       $f0, 0x50($sp)
     /* 3A619C 004A601C 4C0500E6 */  swc1       $f0, 0x54C($s0)
@@ -268,7 +268,7 @@ glabel func_004A5D70
     /* 3A62A0 004A6120 00088344 */  mtc1       $v1, $f1
     /* 3A62A4 004A6124 00000000 */  nop
     /* 3A62A8 004A6128 60088046 */  cvt.s.w    $f1, $f1
-    /* 3A62AC 004A612C 10A1120C */  jal        func_004A8440
+    /* 3A62AC 004A612C 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A62B0 004A6130 40030146 */   add.s     $f13, $f0, $f1
     /* 3A62B4 004A6134 0E000010 */  b          .L004A6170
     /* 3A62B8 004A6138 00000000 */   nop
@@ -284,7 +284,7 @@ glabel func_004A5D70
     /* 3A62DC 004A615C 03004290 */  lbu        $v0, 0x3($v0)
     /* 3A62E0 004A6160 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 3A62E4 004A6164 00008244 */  mtc1       $v0, $f0
-    /* 3A62E8 004A6168 10A1120C */  jal        func_004A8440
+    /* 3A62E8 004A6168 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A62EC 004A616C 60038046 */   cvt.s.w   $f13, $f0
   .L004A6170:
     /* 3A62F0 004A6170 803E023C */  lui        $v0, (0x3E800000 >> 16)
@@ -304,7 +304,7 @@ glabel func_004A5D70
     /* 3A6328 004A61A8 00088244 */  mtc1       $v0, $f1
     /* 3A632C 004A61AC 00000000 */  nop
     /* 3A6330 004A61B0 60088046 */  cvt.s.w    $f1, $f1
-    /* 3A6334 004A61B4 10A1120C */  jal        func_004A8440
+    /* 3A6334 004A61B4 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A6338 004A61B8 40030146 */   add.s     $f13, $f0, $f1
     /* 3A633C 004A61BC 4000A0C7 */  lwc1       $f0, 0x40($sp)
     /* 3A6340 004A61C0 6C0500E6 */  swc1       $f0, 0x56C($s0)
@@ -383,7 +383,7 @@ glabel func_004A5D70
     /* 3A6454 004A62D4 00088244 */  mtc1       $v0, $f1
     /* 3A6458 004A62D8 00000000 */  nop
     /* 3A645C 004A62DC 60088046 */  cvt.s.w    $f1, $f1
-    /* 3A6460 004A62E0 10A1120C */  jal        func_004A8440
+    /* 3A6460 004A62E0 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A6464 004A62E4 00030146 */   add.s     $f12, $f0, $f1
     /* 3A6468 004A62E8 0D000010 */  b          .L004A6320
     /* 3A646C 004A62EC 00000000 */   nop
@@ -398,7 +398,7 @@ glabel func_004A5D70
     /* 3A648C 004A630C 02004290 */  lbu        $v0, 0x2($v0)
     /* 3A6490 004A6310 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 3A6494 004A6314 00008244 */  mtc1       $v0, $f0
-    /* 3A6498 004A6318 10A1120C */  jal        func_004A8440
+    /* 3A6498 004A6318 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A649C 004A631C 20038046 */   cvt.s.w   $f12, $f0
   .L004A6320:
     /* 3A64A0 004A6320 803E023C */  lui        $v0, (0x3E800000 >> 16)
@@ -418,7 +418,7 @@ glabel func_004A5D70
     /* 3A64D8 004A6358 00088244 */  mtc1       $v0, $f1
     /* 3A64DC 004A635C 00000000 */  nop
     /* 3A64E0 004A6360 60088046 */  cvt.s.w    $f1, $f1
-    /* 3A64E4 004A6364 10A1120C */  jal        func_004A8440
+    /* 3A64E4 004A6364 10A1120C */  jal        GetTileCentre__10Interior_cFffP5RwV3d
     /* 3A64E8 004A6368 00030146 */   add.s     $f12, $f0, $f1
     /* 3A64EC 004A636C 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 3A64F0 004A6370 8C0500E6 */  swc1       $f0, 0x58C($s0)

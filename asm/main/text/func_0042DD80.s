@@ -18,7 +18,7 @@ glabel func_0042DD80
     /* 32DF14 0042DD94 2D80A000 */  daddu      $s0, $a1, $zero
     /* 32DF18 0042DD98 0C00848C */  lw         $a0, 0xC($a0)
     /* 32DF1C 0042DD9C 1000258E */  lw         $a1, 0x10($s1)
-    /* 32DF20 0042DDA0 C000110C */  jal        func_00440300
+    /* 32DF20 0042DDA0 C000110C */  jal        ComputeDoorFlag__13CCarEnterExitFRC8CVehicleib
     /* 32DF24 0042DDA4 01000624 */   addiu     $a2, $zero, 0x1
     /* 32DF28 0042DDA8 200022A2 */  sb         $v0, 0x20($s1)
     /* 32DF2C 0042DDAC 0C00248E */  lw         $a0, 0xC($s1)

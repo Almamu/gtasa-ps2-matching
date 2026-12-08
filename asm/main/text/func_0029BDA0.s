@@ -239,7 +239,7 @@ glabel func_0029BDA0
     /* 19C278 0029C0F8 2D204000 */  daddu      $a0, $v0, $zero
     /* 19C27C 0029C0FC 1E008010 */  beqz       $a0, .L0029C178
     /* 19C280 0029C100 00000000 */   nop
-    /* 19C284 0029C104 EC550F0C */  jal        func_003D57B0
+    /* 19C284 0029C104 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 19C288 0029C108 00000000 */   nop
     /* 19C28C 0029C10C 1A000010 */  b          .L0029C178
     /* 19C290 0029C110 00000000 */   nop

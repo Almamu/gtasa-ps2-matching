@@ -10,7 +10,7 @@ dlabel __vt__18CTaskSimpleJetPack
     /* 562500 00662380 00000000 */ .word 0x00000000
     /* 562504 00662384 00000000 */ .word 0x00000000
     /* 562508 00662388 20B54C00 */ .word __dt__18CTaskSimpleJetPackFv
-    /* 56250C 0066238C 40DE4C00 */ .word func_004CDE40
+    /* 56250C 0066238C 40DE4C00 */ .word Clone__18CTaskSimpleJetPackCFv
     /* 562510 00662390 90FA1F00 */ .word func_001FFA90
     /* 562514 00662394 A0FA1F00 */ .word func_001FFAA0
     /* 562518 00662398 90DE4C00 */ .word func_004CDE90

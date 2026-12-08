@@ -50,7 +50,7 @@ glabel func_00132BC0
   .L00132C50:
     /* 32DD0 00132C50 0000058E */  lw         $a1, 0x0($s0)
     /* 32DD4 00132C54 30CB040C */  jal        func_00132CC0
-    /* 32DD8 00132C58 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 32DD8 00132C58 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 32DDC 00132C5C 2D284000 */  daddu      $a1, $v0, $zero
     /* 32DE0 00132C60 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 32DE4 00132C64 03000424 */   addiu     $a0, $zero, 0x3

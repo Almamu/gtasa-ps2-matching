@@ -15,12 +15,12 @@ glabel func_00248ED0
     /* 149058 00248ED8 D823090C */  jal        GetPad__4CPadFi
     /* 14905C 00248EDC 2D200000 */   daddu     $a0, $zero, $zero
     /* 149060 00248EE0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 149064 00248EE4 C423090C */  jal        func_00248F10
+    /* 149064 00248EE4 C423090C */  jal        StopShaking__4CPadFs
     /* 149068 00248EE8 2D280000 */   daddu     $a1, $zero, $zero
     /* 14906C 00248EEC D823090C */  jal        GetPad__4CPadFi
     /* 149070 00248EF0 01000424 */   addiu     $a0, $zero, 0x1
     /* 149074 00248EF4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 149078 00248EF8 C423090C */  jal        func_00248F10
+    /* 149078 00248EF8 C423090C */  jal        StopShaking__4CPadFs
     /* 14907C 00248EFC 01000524 */   addiu     $a1, $zero, 0x1
     /* 149080 00248F00 0000BFDF */  ld         $ra, 0x0($sp)
     /* 149084 00248F04 0800E003 */  jr         $ra

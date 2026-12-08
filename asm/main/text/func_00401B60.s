@@ -47,7 +47,7 @@ glabel func_00401B60
     /* 301D68 00401BE8 80100200 */  sll        $v0, $v0, 2
     /* 301D6C 00401BEC 21106202 */  addu       $v0, $s3, $v0
     /* 301D70 00401BF0 E005488C */  lw         $t0, 0x5E0($v0)
-    /* 301D74 00401BF4 DCD1060C */  jal        func_001B4770
+    /* 301D74 00401BF4 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 301D78 00401BF8 2D386002 */   daddu     $a3, $s3, $zero
     /* 301D7C 00401BFC 77000010 */  b          .L00401DDC
     /* 301D80 00401C00 00000000 */   nop
@@ -159,7 +159,7 @@ glabel func_00401B60
     /* 301F08 00401D88 80100200 */  sll        $v0, $v0, 2
     /* 301F0C 00401D8C 21106202 */  addu       $v0, $s3, $v0
     /* 301F10 00401D90 E005488C */  lw         $t0, 0x5E0($v0)
-    /* 301F14 00401D94 DCD1060C */  jal        func_001B4770
+    /* 301F14 00401D94 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 301F18 00401D98 2D386002 */   daddu     $a3, $s3, $zero
     /* 301F1C 00401D9C 0F000010 */  b          .L00401DDC
     /* 301F20 00401DA0 00000000 */   nop
@@ -176,7 +176,7 @@ glabel func_00401B60
     /* 301F48 00401DC8 80100200 */  sll        $v0, $v0, 2
     /* 301F4C 00401DCC 21106202 */  addu       $v0, $s3, $v0
     /* 301F50 00401DD0 E005488C */  lw         $t0, 0x5E0($v0)
-    /* 301F54 00401DD4 DCD1060C */  jal        func_001B4770
+    /* 301F54 00401DD4 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 301F58 00401DD8 2D386002 */   daddu     $a3, $s3, $zero
   .L00401DDC:
     /* 301F5C 00401DDC 21006012 */  beqz       $s3, .L00401E64
@@ -215,9 +215,9 @@ glabel func_00401B60
     /* 301FDC 00401E5C 5870150C */  jal        func_0055C160
     /* 301FE0 00401E60 2D480000 */   daddu     $t1, $zero, $zero
   .L00401E64:
-    /* 301FE4 00401E64 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 301FE4 00401E64 8400043C */  lui        $a0, %hi(g_fx)
     /* 301FE8 00401E68 2D282002 */  daddu      $a1, $s1, $zero
-    /* 301FEC 00401E6C 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 301FEC 00401E6C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 301FF0 00401E70 9000A627 */  addiu      $a2, $sp, 0x90
     /* 301FF4 00401E74 D018120C */  jal        func_00486340
     /* 301FF8 00401E78 04000724 */   addiu     $a3, $zero, 0x4

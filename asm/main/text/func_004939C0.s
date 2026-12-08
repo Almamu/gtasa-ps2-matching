@@ -99,7 +99,7 @@ glabel func_004939C0
     /* 393C78 00493AF8 0400508C */  lw         $s0, 0x4($v0)
     /* 393C7C 00493AFC 26000012 */  beqz       $s0, .L00493B98
     /* 393C80 00493B00 00000000 */   nop
-    /* 393C84 00493B04 A8E0050C */  jal        func_001782A0
+    /* 393C84 00493B04 A8E0050C */  jal        GetSpareHasslePosId__8CVehicleFv
     /* 393C88 00493B08 CC05A48E */   lw        $a0, 0x5CC($s5)
     /* 393C8C 00493B0C FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 393C90 00493B10 21004610 */  beq        $v0, $a2, .L00493B98

@@ -20,7 +20,7 @@ glabel func_00425450
     /* 3255EC 0042546C 00000000 */   nop
     /* 3255F0 00425470 0C00058E */  lw         $a1, 0xC($s0)
     /* 3255F4 00425474 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 3255F8 00425478 2473100C */  jal        func_0041CC90
+    /* 3255F8 00425478 2473100C */  jal        __ct__42CTaskComplexCrossRoadLookAndAchieveHeadingFif
     /* 3255FC 0042547C 2D204000 */   daddu     $a0, $v0, $zero
   .L00425480:
     /* 325600 00425480 1000BFDF */  ld         $ra, 0x10($sp)

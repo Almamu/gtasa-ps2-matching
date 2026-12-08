@@ -336,14 +336,14 @@ glabel func_0044D130
     /* 34D774 0044D5F4 1C0080C6 */  lwc1       $f0, 0x1C($s4)
     /* 34D778 0044D5F8 32000046 */  c.eq.s     $f0, $f0
     /* 34D77C 0044D5FC 06000045 */  bc1f       .L0044D618
-    /* 34D780 0044D600 6500013C */   lui       $at, %hi(D_00651310)
+    /* 34D780 0044D600 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
     /* 34D784 0044D604 200081C6 */  lwc1       $f1, 0x20($s4)
-    /* 34D788 0044D608 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 34D788 0044D608 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34D78C 0044D60C 32080046 */  c.eq.s     $f1, $f0
     /* 34D790 0044D610 75000145 */  bc1t       .L0044D7E8
     /* 34D794 0044D614 00000000 */   nop
   .L0044D618:
-    /* 34D798 0044D618 6500013C */  lui        $at, %hi(D_00651308)
+    /* 34D798 0044D618 6500013C */  lui        $at, %hi(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)
     /* 34D79C 0044D61C 1C0040C6 */  lwc1       $f0, 0x1C($s2)
     /* 34D7A0 0044D620 FBFF0224 */  addiu      $v0, $zero, -0x5
     /* 34D7A4 0044D624 04000364 */  daddiu     $v1, $zero, 0x4
@@ -352,10 +352,10 @@ glabel func_0044D130
     /* 34D7B0 0044D630 140080E6 */  swc1       $f0, 0x14($s4)
     /* 34D7B4 0044D634 240040C6 */  lwc1       $f0, 0x24($s2)
     /* 34D7B8 0044D638 180080E6 */  swc1       $f0, 0x18($s4)
-    /* 34D7BC 0044D63C 081320C4 */  lwc1       $f0, %lo(D_00651308)($at)
+    /* 34D7BC 0044D63C 081320C4 */  lwc1       $f0, %lo(ms_fTargetRadius__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34D7C0 0044D640 1C0080E6 */  swc1       $f0, 0x1C($s4)
-    /* 34D7C4 0044D644 6500013C */  lui        $at, %hi(D_00651310)
-    /* 34D7C8 0044D648 101320C4 */  lwc1       $f0, %lo(D_00651310)($at)
+    /* 34D7C4 0044D644 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)
+    /* 34D7C8 0044D648 101320C4 */  lwc1       $f0, %lo(ms_fSlowDownDistance__34CTaskComplexGoToPointAndStandStill)($at)
     /* 34D7CC 0044D64C 200080E6 */  swc1       $f0, 0x20($s4)
     /* 34D7D0 0044D650 24008492 */  lbu        $a0, 0x24($s4)
     /* 34D7D4 0044D654 24108200 */  and        $v0, $a0, $v0

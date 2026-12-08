@@ -20,7 +20,7 @@ glabel func_00480C50
     /* 380DEC 00480C6C 2D888000 */  daddu      $s1, $a0, $zero
     /* 380DF0 00480C70 51002012 */  beqz       $s1, .L00480DB8
     /* 380DF4 00480C74 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 380DF8 00480C78 04D9110C */  jal        func_00476410
+    /* 380DF8 00480C78 04D9110C */  jal        GetPlayerRelationshipRecorder__Fv
     /* 380DFC 00480C7C 00000000 */   nop
     /* 380E00 00480C80 0000258E */  lw         $a1, 0x0($s1)
     /* 380E04 00480C84 3CD9110C */  jal        ClearRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed

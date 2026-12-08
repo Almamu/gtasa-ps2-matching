@@ -330,7 +330,7 @@ glabel func_004882B0
     /* 3888F0 00488770 7000A6E7 */  swc1       $f6, 0x70($sp)
     /* 3888F4 00488774 8800A4E7 */  swc1       $f4, 0x88($sp)
     /* 3888F8 00488778 8400A2E7 */  swc1       $f2, 0x84($sp)
-    /* 3888FC 0048877C 7C560F0C */  jal        func_003D59F0
+    /* 3888FC 0048877C 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 388900 00488780 8000A0E7 */   swc1      $f0, 0x80($sp)
     /* 388904 00488784 01001026 */  addiu      $s0, $s0, 0x1
   .L00488788:

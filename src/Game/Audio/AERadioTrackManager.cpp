@@ -324,20 +324,7 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
             m_ActiveSettings.PlayingTrackMusicTrackIndex = m_ActiveSettings.PreviousMusicTrackIndex;
         }
 
-        // PC: the user track skip button stops the MP3 player and starts it again on its next track
-        if (m_ActiveSettings.StationID == RS_MP3 &&
-            (m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_USER ||
-             userTracksStuff.GetPlayMode() == AE_PLAY_MODE_RADIO) &&
-            CPad::GetPad(0)->UserTrackSkipButtonJustPressed())
-        {
-            StopRadio(NULL, true);
-            while (IsRadioOn())
-            {
-                Service(AEAudioHardware.GetTrackPlayTime());
-                AEAudioHardware.Service();
-            }
-            StartRadio(m_ActiveSettings.StationID, m_ActiveSettings.BassSetting, m_ActiveSettings.BassFactor, true);
-        }
+        // no user track skip button on the PS2 (its CControllerState has the pad's buttons only)
 
         CheckForPause();
         UpdateRadioVolumes();

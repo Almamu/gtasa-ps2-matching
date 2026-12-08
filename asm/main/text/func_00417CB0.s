@@ -34,7 +34,7 @@ glabel func_00417CB0
     /* 317E80 00417D00 06004014 */  bnez       $v0, .L00417D1C
     /* 317E84 00417D04 2D202002 */   daddu     $a0, $s1, $zero
     /* 317E88 00417D08 2D300002 */  daddu      $a2, $s0, $zero
-    /* 317E8C 00417D0C D461100C */  jal        func_00418750
+    /* 317E8C 00417D0C D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 317E90 00417D10 DB000524 */   addiu     $a1, $zero, 0xDB
     /* 317E94 00417D14 52000010 */  b          .L00417E60
     /* 317E98 00417D18 2000BFDF */   ld        $ra, 0x20($sp)
@@ -48,14 +48,14 @@ glabel func_00417CB0
     /* 317EB4 00417D34 2D282002 */   daddu     $a1, $s1, $zero
     /* 317EB8 00417D38 2D202002 */  daddu      $a0, $s1, $zero
     /* 317EBC 00417D3C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 317EC0 00417D40 D461100C */  jal        func_00418750
+    /* 317EC0 00417D40 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 317EC4 00417D44 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 317EC8 00417D48 44000010 */  b          .L00417E5C
     /* 317ECC 00417D4C 00000000 */   nop
   .L00417D50:
     /* 317ED0 00417D50 2D282002 */  daddu      $a1, $s1, $zero
   .L00417D54:
-    /* 317ED4 00417D54 AC62100C */  jal        func_00418AB0
+    /* 317ED4 00417D54 AC62100C */  jal        ComputeSeekPos__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFPC4CPed
     /* 317ED8 00417D58 2D300002 */   daddu     $a2, $s0, $zero
     /* 317EDC 00417D5C 1400028E */  lw         $v0, 0x14($s0)
     /* 317EE0 00417D60 02004010 */  beqz       $v0, .L00417D6C
@@ -96,7 +96,7 @@ glabel func_00417CB0
     /* 317F68 00417DE8 500022A2 */   sb        $v0, 0x50($s1)
     /* 317F6C 00417DEC 2D202002 */  daddu      $a0, $s1, $zero
     /* 317F70 00417DF0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 317F74 00417DF4 D461100C */  jal        func_00418750
+    /* 317F74 00417DF4 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 317F78 00417DF8 F4000524 */   addiu     $a1, $zero, 0xF4
     /* 317F7C 00417DFC 17000010 */  b          .L00417E5C
     /* 317F80 00417E00 00000000 */   nop
@@ -111,19 +111,19 @@ glabel func_00417CB0
     /* 317FA0 00417E20 2D202002 */   daddu     $a0, $s1, $zero
     /* 317FA4 00417E24 2D202002 */  daddu      $a0, $s1, $zero
     /* 317FA8 00417E28 2D300002 */  daddu      $a2, $s0, $zero
-    /* 317FAC 00417E2C D461100C */  jal        func_00418750
+    /* 317FAC 00417E2C D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 317FB0 00417E30 8A030524 */   addiu     $a1, $zero, 0x38A
     /* 317FB4 00417E34 09000010 */  b          .L00417E5C
     /* 317FB8 00417E38 00000000 */   nop
   .L00417E3C:
     /* 317FBC 00417E3C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 317FC0 00417E40 D461100C */  jal        func_00418750
+    /* 317FC0 00417E40 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 317FC4 00417E44 87030524 */   addiu     $a1, $zero, 0x387
     /* 317FC8 00417E48 04000010 */  b          .L00417E5C
     /* 317FCC 00417E4C 00000000 */   nop
   .L00417E50:
     /* 317FD0 00417E50 2D300002 */  daddu      $a2, $s0, $zero
-    /* 317FD4 00417E54 D461100C */  jal        func_00418750
+    /* 317FD4 00417E54 D461100C */  jal        CreateSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFiP4CPed
     /* 317FD8 00417E58 8A030524 */   addiu     $a1, $zero, 0x38A
   .L00417E5C:
     /* 317FDC 00417E5C 2000BFDF */  ld         $ra, 0x20($sp)

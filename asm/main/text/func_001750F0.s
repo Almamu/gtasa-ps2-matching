@@ -321,8 +321,8 @@ glabel func_001750F0
     /* 756F8 00175578 0041040C */  jal        NormaliseAndMag__7CVectorFv
     /* 756FC 0017557C 080080E4 */   swc1      $f0, 0x8($a0)
     /* 75700 00175580 64A00046 */  .word      0x4600A064                    # cvt.w.s    $f1, $f20 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 75704 00175584 8400043C */  lui        $a0, %hi(D_00840760)
-    /* 75708 00175588 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 75704 00175584 8400043C */  lui        $a0, %hi(g_fx)
+    /* 75708 00175588 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 7570C 0017558C 2D284002 */  daddu      $a1, $s2, $zero
     /* 75710 00175590 0003A627 */  addiu      $a2, $sp, 0x300
     /* 75714 00175594 44008826 */  addiu      $t0, $s4, 0x44
@@ -614,7 +614,7 @@ glabel func_001750F0
     /* 75B54 001759D4 4401A0E7 */  swc1       $f0, 0x144($sp)
     /* 75B58 001759D8 4001A0E7 */  swc1       $f0, 0x140($sp)
     /* 75B5C 001759DC 2C018EC6 */  lwc1       $f14, 0x12C($s4)
-    /* 75B60 001759E0 7C560F0C */  jal        func_003D59F0
+    /* 75B60 001759E0 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 75B64 001759E4 2D400000 */   daddu     $t0, $zero, $zero
   .L001759E8:
     /* 75B68 001759E8 01000224 */  addiu      $v0, $zero, 0x1
@@ -861,7 +861,7 @@ glabel func_001750F0
     /* 75F08 00175D88 A402A2E7 */  swc1       $f2, 0x2A4($sp)
     /* 75F0C 00175D8C A002A0E7 */  swc1       $f0, 0x2A0($sp)
     /* 75F10 00175D90 2C018EC6 */  lwc1       $f14, 0x12C($s4)
-    /* 75F14 00175D94 7C560F0C */  jal        func_003D59F0
+    /* 75F14 00175D94 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 75F18 00175D98 2D400000 */   daddu     $t0, $zero, $zero
     /* 75F1C 00175D9C 0100B526 */  addiu      $s5, $s5, 0x1
   .L00175DA0:
@@ -1109,7 +1109,7 @@ glabel func_001750F0
     /* 762BC 0017613C 6402A2E7 */  swc1       $f2, 0x264($sp)
     /* 762C0 00176140 6002A0E7 */  swc1       $f0, 0x260($sp)
     /* 762C4 00176144 2C018EC6 */  lwc1       $f14, 0x12C($s4)
-    /* 762C8 00176148 7C560F0C */  jal        func_003D59F0
+    /* 762C8 00176148 7C560F0C */  jal        AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
     /* 762CC 0017614C 2D400000 */   daddu     $t0, $zero, $zero
     /* 762D0 00176150 0100B526 */  addiu      $s5, $s5, 0x1
   .L00176154:

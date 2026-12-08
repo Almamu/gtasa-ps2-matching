@@ -82,9 +82,9 @@ glabel func_008961C0
     /* 8948 008962C8 80101200 */  sll        $v0, $s2, 2
     /* 894C 008962CC 21185200 */  addu       $v1, $v0, $s2
     /* 8950 008962D0 14000524 */  addiu      $a1, $zero, 0x14
-    /* 8954 008962D4 6F00023C */  lui        $v0, %hi(D_006F5090)
+    /* 8954 008962D4 6F00023C */  lui        $v0, %hi(ScriptsForBrains__11CTheScripts)
     /* 8958 008962D8 80180300 */  sll        $v1, $v1, 2
-    /* 895C 008962DC 90504224 */  addiu      $v0, $v0, %lo(D_006F5090)
+    /* 895C 008962DC 90504224 */  addiu      $v0, $v0, %lo(ScriptsForBrains__11CTheScripts)
     /* 8960 008962E0 2039220C */  jal        func_0088E480
     /* 8964 008962E4 21204300 */   addu      $a0, $v0, $v1
     /* 8968 008962E8 01005226 */  addiu      $s2, $s2, 0x1

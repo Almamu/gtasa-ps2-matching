@@ -18,7 +18,7 @@ dlabel __vt__23CTaskComplexLeaveAnyCar
     /* 560170 0065FFF0 C0F71900 */ .word func_0019F7C0
     /* 560174 0065FFF4 20CC3F00 */ .word func_003FCC20
     /* 560178 0065FFF8 B0E04200 */ .word func_0042E0B0
-    /* 56017C 0065FFFC C0E04200 */ .word func_0042E0C0
+    /* 56017C 0065FFFC C0E04200 */ .word CreateFirstSubTask__23CTaskComplexLeaveAnyCarFP4CPed
     /* 560180 00660000 70E14200 */ .word func_0042E170
     /* 560184 00660004 00000000 */ .word 0x00000000
     /* 560188 00660008 00000000 */ .word 0x00000000

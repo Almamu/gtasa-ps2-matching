@@ -25,7 +25,7 @@ glabel FindDoorsWithGarage__7CGarageFPP7CObjectPP7CObject
     /* 1EA4C0 002EA340 040083C4 */  lwc1       $f3, 0x4($a0)
     /* 1EA4C4 002EA344 000084C4 */  lwc1       $f4, 0x0($a0)
     /* 1EA4C8 002EA348 C347033C */  lui        $v1, (0x47C34FF3 >> 16)
-    /* 1EA4CC 002EA34C 3408878F */  lw         $a3, %gp_rel(D_0066BA24)($gp)
+    /* 1EA4CC 002EA34C 3408878F */  lw         $a3, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 1EA4D0 002EA350 F34F6334 */  ori        $v1, $v1, (0x47C34FF3 & 0xFFFF)
     /* 1EA4D4 002EA354 00088344 */  mtc1       $v1, $f1
     /* 1EA4D8 002EA358 10400000 */  mfhi       $t0

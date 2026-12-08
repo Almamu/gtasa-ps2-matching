@@ -44,7 +44,7 @@ glabel func_0013B500
     /* 3B6FC 0013B57C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3B700 0013B580 2D286002 */  daddu      $a1, $s3, $zero
     /* 3B704 0013B584 2D304000 */  daddu      $a2, $v0, $zero
-    /* 3B708 0013B588 6CB4080C */  jal        func_0022D1B0
+    /* 3B708 0013B588 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 3B70C 0013B58C 01000424 */   addiu     $a0, $zero, 0x1
     /* 3B710 0013B590 0000438E */  lw         $v1, 0x0($s2)
     /* 3B714 0013B594 17000224 */  addiu      $v0, $zero, 0x17
@@ -63,7 +63,7 @@ glabel func_0013B500
     /* 3B740 0013B5C0 1001A627 */  addiu      $a2, $sp, 0x110
     /* 3B744 0013B5C4 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 3B748 0013B5C8 0001A727 */   addiu     $a3, $sp, 0x100
-    /* 3B74C 0013B5CC 6CB80F0C */  jal        func_003EE1B0
+    /* 3B74C 0013B5CC 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 3B750 0013B5D0 00000000 */   nop
     /* 3B754 0013B5D4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3B758 0013B5D8 8000A527 */  addiu      $a1, $sp, 0x80

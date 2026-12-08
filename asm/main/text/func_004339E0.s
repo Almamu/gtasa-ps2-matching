@@ -26,9 +26,9 @@ glabel func_004339E0
     /* 333B94 00433A14 1400278E */  lw         $a3, 0x14($s1)
     /* 333B98 00433A18 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 333B9C 00433A1C 01000924 */   addiu     $t1, $zero, 0x1
-    /* 333BA0 00433A20 6600033C */  lui        $v1, %hi(D_00660010)
+    /* 333BA0 00433A20 6600033C */  lui        $v1, %hi(__vt__26CTaskComplexLeaveCarAndDie)
     /* 333BA4 00433A24 01000224 */  addiu      $v0, $zero, 0x1
-    /* 333BA8 00433A28 10006324 */  addiu      $v1, $v1, %lo(D_00660010)
+    /* 333BA8 00433A28 10006324 */  addiu      $v1, $v1, %lo(__vt__26CTaskComplexLeaveCarAndDie)
     /* 333BAC 00433A2C 000003AE */  sw         $v1, 0x0($s0)
     /* 333BB0 00433A30 1A0002A2 */  sb         $v0, 0x1A($s0)
     /* 333BB4 00433A34 00000000 */  nop

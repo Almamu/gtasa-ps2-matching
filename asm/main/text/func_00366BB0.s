@@ -29,10 +29,10 @@ glabel func_00366BB0
     /* 266D70 00366BF0 0F001166 */  daddiu     $s1, $s0, 0xF
     /* 266D74 00366BF4 0700053C */  lui        $a1, (0x7FEE0 >> 16)
     /* 266D78 00366BF8 E0FEA534 */  ori        $a1, $a1, (0x7FEE0 & 0xFFFF)
-    /* 266D7C 00366BFC 8200103C */  lui        $s0, %hi(D_008250B0)
+    /* 266D7C 00366BFC 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 266D80 00366C00 2D202002 */  daddu      $a0, $s1, $zero
     /* 266D84 00366C04 6EC0140C */  jal        func_005301B8
-    /* 266D88 00366C08 B0501026 */   addiu     $s0, $s0, %lo(D_008250B0)
+    /* 266D88 00366C08 B0501026 */   addiu     $s0, $s0, %lo(ourGlobals)
     /* 266D8C 00366C0C 01004264 */  daddiu     $v0, $v0, 0x1
     /* 266D90 00366C10 3401038E */  lw         $v1, 0x134($s0)
     /* 266D94 00366C14 78200200 */  dsll       $a0, $v0, 1

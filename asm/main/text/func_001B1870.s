@@ -113,7 +113,7 @@ glabel func_001B1870
     /* B1B6C 001B19EC 2D204002 */  daddu      $a0, $s2, $zero
     /* B1B70 001B19F0 EC004526 */  addiu      $a1, $s2, 0xEC
     /* B1B74 001B19F4 E0004626 */  addiu      $a2, $s2, 0xE0
-    /* B1B78 001B19F8 DCD1060C */  jal        func_001B4770
+    /* B1B78 001B19F8 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* B1B7C 001B19FC 31000824 */   addiu     $t0, $zero, 0x31
   .L001B1A00:
     /* B1B80 001B1A00 993E033C */  lui        $v1, (0x3E99999A >> 16)

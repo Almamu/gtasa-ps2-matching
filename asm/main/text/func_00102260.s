@@ -34,7 +34,7 @@ glabel RpAnimBlendClumpInit__FP7RpClump
     /* 242C 001022AC 00000000 */   nop
   .L001022B0:
     /* 2430 001022B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2434 001022B4 1C3A040C */  jal        func_0010E870
+    /* 2434 001022B4 1C3A040C */  jal        RpAnimBlendAllocateData__FP7RpClump
     /* 2438 001022B8 3C00A0AF */   sw        $zero, 0x3C($sp)
     /* 243C 001022BC C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 2440 001022C0 1000053C */  lui        $a1, %hi(func_001021A0)

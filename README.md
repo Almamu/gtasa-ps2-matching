@@ -80,8 +80,10 @@ unchanged. Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 5
 `python tools/fetch-compilers.py mwcps2-3.0b52-030722`, run under `wibo`), with:
 
 - `include/ps2_prefix.h` prefixed onto every file: defines `GTA_PS2` and maps the MSVC extensions the PC
-  sources use (`__int64`, `__forceinline`, calling conventions). PS2-specific changes to the shared sources go
-  under `#ifdef GTA_PS2` / `#ifndef GTA_PS2` (e.g. the PC version's `FAKEMATCH` includes).
+  sources use (`__int64`, `__forceinline`, calling conventions), with plain `char` unsigned and C++ exceptions
+  off as the game was built (a `new` keeps the constructor's return value). The sources are the PS2's: PS2
+  differences are made in place, not behind `#ifdef GTA_PS2`, and PC-only code (Direct3D, DirectInput, Win32) is
+  removed.
 - `include/` for system headers until the PS2 SDK's are set up (`stdint.h` for now).
 
 ### Matching the PC sources automatically

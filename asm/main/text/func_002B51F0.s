@@ -601,7 +601,7 @@ glabel func_002B51F0
     /* 1B5BD0 002B5A50 08004FC4 */  lwc1       $f15, 0x8($v0)
     /* 1B5BD4 002B5A54 74858CC7 */  lwc1       $f12, %gp_rel(D_00663764)($gp)
     /* 1B5BD8 002B5A58 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1B5BDC 002B5A5C 6469080C */  jal        func_0021A590
+    /* 1B5BDC 002B5A5C 6469080C */  jal        CamShake__7CCameraFffff
     /* 1B5BE0 002B5A60 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L002B5A64:
     /* 1B5BE4 002B5A64 E40541C6 */  lwc1       $f1, 0x5E4($s2)
@@ -2094,7 +2094,7 @@ glabel func_002B51F0
   .L002B704C:
     /* 1B71CC 002B704C 06000012 */  beqz       $s0, .L002B7068
     /* 1B71D0 002B7050 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1B71D4 002B7054 0439090C */  jal        func_0024E410
+    /* 1B71D4 002B7054 0439090C */  jal        SkipPhysics__9CPhysicalFv
     /* 1B71D8 002B7058 2D204002 */   daddu     $a0, $s2, $zero
     /* 1B71DC 002B705C 43000010 */  b          .L002B716C
     /* 1B71E0 002B7060 00000000 */   nop
@@ -2191,7 +2191,7 @@ glabel func_002B51F0
   .L002B71AC:
     /* 1B732C 002B71AC 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1B7330 002B71B0 00000000 */   nop
-    /* 1B7334 002B71B4 EC2F090C */  jal        func_0024BFB0
+    /* 1B7334 002B71B4 EC2F090C */  jal        RemoveAndAdd__9CPhysicalFv
     /* 1B7338 002B71B8 2D204002 */   daddu     $a0, $s2, $zero
     /* 1B733C 002B71BC 1C004992 */  lbu        $t1, 0x1C($s2)
     /* 1B7340 002B71C0 01000330 */  andi       $v1, $zero, 0x1

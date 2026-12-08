@@ -886,7 +886,7 @@ glabel func_0032A870
     /* 22B6E4 0032B564 441D040C */  jal        func_00107510
     /* 22B6E8 0032B568 07030046 */   neg.s     $f12, $f0
     /* 22B6EC 0032B56C 3C01A58F */  lw         $a1, 0x13C($sp)
-    /* 22B6F0 0032B570 681D040C */  jal        func_001075A0
+    /* 22B6F0 0032B570 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
     /* 22B6F4 0032B574 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 22B6F8 0032B578 343B040C */  jal        Update__7CMatrixFv
     /* 22B6FC 0032B57C 3001A427 */   addiu     $a0, $sp, 0x130

@@ -10,7 +10,7 @@ dlabel __vt__23CTaskSimpleRunNamedAnim
     /* 55EBF0 0065EA70 00000000 */ .word 0x00000000
     /* 55EBF4 0065EA74 00000000 */ .word 0x00000000
     /* 55EBF8 0065EA78 20F13F00 */ .word func_003FF120
-    /* 55EBFC 0065EA7C 10F23F00 */ .word func_003FF210
+    /* 55EBFC 0065EA7C 10F23F00 */ .word Clone__23CTaskSimpleRunNamedAnimCFv
     /* 55EC00 0065EA80 90FA1F00 */ .word func_001FFA90
     /* 55EC04 0065EA84 A0FA1F00 */ .word func_001FFAA0
     /* 55EC08 0065EA88 A0F23F00 */ .word func_003FF2A0

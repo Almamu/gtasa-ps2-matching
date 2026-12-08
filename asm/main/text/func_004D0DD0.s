@@ -73,10 +73,10 @@ glabel func_004D0DD0
     /* 3D103C 004D0EBC 00000000 */   nop
   .L004D0EC0:
     /* 3D1040 004D0EC0 D407C590 */  lbu        $a1, 0x7D4($a2)
-    /* 3D1044 004D0EC4 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 3D1044 004D0EC4 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 3D1048 004D0EC8 2D400000 */  daddu      $t0, $zero, $zero
     /* 3D104C 004D0ECC C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
-    /* 3D1050 004D0ED0 90508424 */   addiu     $a0, $a0, %lo(D_006F5090)
+    /* 3D1050 004D0ED0 90508424 */   addiu     $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 3D1054 004D0ED4 5C000010 */  b          .L004D1048
     /* 3D1058 004D0ED8 00000000 */   nop
     /* 3D105C 004D0EDC 00000000 */  nop
@@ -163,8 +163,8 @@ glabel func_004D0DD0
     /* 3D1188 004D1008 0F006010 */  beqz       $v1, .L004D1048
     /* 3D118C 004D100C 00000000 */   nop
     /* 3D1190 004D1010 6401C590 */  lbu        $a1, 0x164($a2)
-    /* 3D1194 004D1014 6F00043C */  lui        $a0, %hi(D_006F5090)
-    /* 3D1198 004D1018 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 3D1194 004D1014 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
+    /* 3D1198 004D1018 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 3D119C 004D101C C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D11A0 004D1020 2D400000 */   daddu     $t0, $zero, $zero
     /* 3D11A4 004D1024 08000010 */  b          .L004D1048
@@ -172,10 +172,10 @@ glabel func_004D0DD0
     /* 3D11AC 004D102C 00000000 */  nop
   .L004D1030:
     /* 3D11B0 004D1030 6401C590 */  lbu        $a1, 0x164($a2)
-    /* 3D11B4 004D1034 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 3D11B4 004D1034 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 3D11B8 004D1038 2D400000 */  daddu      $t0, $zero, $zero
     /* 3D11BC 004D103C C840130C */  jal        StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
-    /* 3D11C0 004D1040 90508424 */   addiu     $a0, $a0, %lo(D_006F5090)
+    /* 3D11C0 004D1040 90508424 */   addiu     $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 3D11C4 004D1044 00000000 */  nop
   .L004D1048:
     /* 3D11C8 004D1048 01000326 */  addiu      $v1, $s0, 0x1

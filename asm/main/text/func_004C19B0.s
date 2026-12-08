@@ -67,7 +67,7 @@ glabel func_004C19B0
     /* 3C1BF0 004C1A70 1800448C */  lw         $a0, 0x18($v0)
     /* 3C1BF4 004C1A74 04008010 */  beqz       $a0, .L004C1A88
     /* 3C1BF8 004C1A78 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3C1BFC 004C1A7C 10430A0C */  jal        func_00290C40
+    /* 3C1BFC 004C1A7C 10430A0C */  jal        SetUserValue__18CVisibilityPluginsFP8RpAtomicUs
     /* 3C1C00 004C1A80 00000000 */   nop
     /* 3C1C04 004C1A84 00000000 */  nop
   .L004C1A88:

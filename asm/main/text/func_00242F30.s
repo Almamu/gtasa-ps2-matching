@@ -75,9 +75,9 @@ glabel func_00242F30
     /* 14319C 0024301C 00000000 */   nop
     /* 1431A0 00243020 D8B5090C */  jal        RemoveRadarSections__6CRadarFv
     /* 1431A4 00243024 00000000 */   nop
-    /* 1431A8 00243028 7000043C */  lui        $a0, %hi(D_006FFA40)
+    /* 1431A8 00243028 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
     /* 1431AC 0024302C 58CE080C */  jal        func_00233960
-    /* 1431B0 00243030 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
+    /* 1431B0 00243030 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 1431B4 00243034 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* 1431B8 00243038 00000000 */   nop
     /* 1431BC 0024303C 505A130C */  jal        func_004D6940
@@ -91,9 +91,9 @@ glabel func_00242F30
     /* 1431DC 0024305C 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 1431E0 00243060 006F0A0C */  jal        Shutdown__12CFireManagerFv
     /* 1431E4 00243064 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
-    /* 1431E8 00243068 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 1431E8 00243068 8400043C */  lui        $a0, %hi(g_fx)
     /* 1431EC 0024306C A013120C */  jal        Reset__4Fx_cFv
-    /* 1431F0 00243070 60078424 */   addiu     $a0, $a0, %lo(D_00840760)
+    /* 1431F0 00243070 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 1431F4 00243074 8500043C */  lui        $a0, %hi(D_0084CC60)
     /* 1431F8 00243078 608B120C */  jal        func_004A2D80
     /* 1431FC 0024307C 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)

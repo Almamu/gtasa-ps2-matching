@@ -19,7 +19,7 @@ glabel func_00412FC0
     /* 313158 00412FD8 06004014 */  bnez       $v0, .L00412FF4
     /* 31315C 00412FDC 2D808000 */   daddu     $s0, $a0, $zero
     /* 313160 00412FE0 16050524 */  addiu      $a1, $zero, 0x516
-    /* 313164 00412FE4 444C100C */  jal        func_00413110
+    /* 313164 00412FE4 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313168 00412FE8 2D300000 */   daddu     $a2, $zero, $zero
     /* 31316C 00412FEC 43000010 */  b          .L004130FC
     /* 313170 00412FF0 1000BFDF */   ld        $ra, 0x10($sp)
@@ -70,7 +70,7 @@ glabel func_00412FC0
     /* 313214 00413094 01004230 */  andi       $v0, $v0, 0x1
     /* 313218 00413098 05004010 */  beqz       $v0, .L004130B0
     /* 31321C 0041309C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 313220 004130A0 444C100C */  jal        func_00413110
+    /* 313220 004130A0 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313224 004130A4 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 313228 004130A8 13000010 */  b          .L004130F8
     /* 31322C 004130AC 00000000 */   nop
@@ -86,13 +86,13 @@ glabel func_00412FC0
     /* 313250 004130D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 313254 004130D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 313258 004130D8 EC030524 */  addiu      $a1, $zero, 0x3EC
-    /* 31325C 004130DC 444C100C */  jal        func_00413110
+    /* 31325C 004130DC 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313260 004130E0 2D300000 */   daddu     $a2, $zero, $zero
     /* 313264 004130E4 04000010 */  b          .L004130F8
     /* 313268 004130E8 00000000 */   nop
   .L004130EC:
     /* 31326C 004130EC ED030524 */  addiu      $a1, $zero, 0x3ED
-    /* 313270 004130F0 444C100C */  jal        func_00413110
+    /* 313270 004130F0 444C100C */  jal        CreateSubTask__22CTaskComplexDestroyCarFiP4CPed
     /* 313274 004130F4 2D300000 */   daddu     $a2, $zero, $zero
   .L004130F8:
     /* 313278 004130F8 1000BFDF */  ld         $ra, 0x10($sp)

@@ -139,7 +139,7 @@ glabel func_00434900
     /* 334C58 00434AD8 5000A0AF */  sw         $zero, 0x50($sp)
     /* 334C5C 00434ADC 0801A0E7 */  swc1       $f0, 0x108($sp)
     /* 334C60 00434AE0 0C00668E */  lw         $a2, 0xC($s3)
-    /* 334C64 00434AE4 6019160C */  jal        func_00586580
+    /* 334C64 00434AE4 6019160C */  jal        ComputeRouteRoundEntityBoundingBox__20CPedGeometryAnalyserFRC4CPedRC7CVectorR7CEntityRC7CVectorR11CPointRoutei
     /* 334C68 00434AE8 2D480000 */   daddu     $t1, $zero, $zero
     /* 334C6C 00434AEC 4C00658E */  lw         $a1, 0x4C($s3)
     /* 334C70 00434AF0 0000A48C */  lw         $a0, 0x0($a1)

@@ -18,7 +18,7 @@ dlabel __vt__27CTaskComplexMoveBackAndJump
     /* 560C60 00660AE0 C0F71900 */ .word func_0019F7C0
     /* 560C64 00660AE4 20CC3F00 */ .word func_003FCC20
     /* 560C68 00660AE8 30AE4400 */ .word CreateNextSubTask__27CTaskComplexMoveBackAndJumpFP4CPed
-    /* 560C6C 00660AEC B0AE4400 */ .word func_0044AEB0
+    /* 560C6C 00660AEC B0AE4400 */ .word CreateFirstSubTask__27CTaskComplexMoveBackAndJumpFP4CPed
     /* 560C70 00660AF0 C0AE4400 */ .word func_0044AEC0
     /* 560C74 00660AF4 00000000 */ .word 0x00000000
     /* 560C78 00660AF8 00000000 */ .word 0x00000000

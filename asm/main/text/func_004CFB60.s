@@ -28,7 +28,7 @@ glabel func_004CFB60
     /* 3CFD1C 004CFB9C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3CFD20 004CFBA0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 3CFD24 004CFBA4 CCFE070C */  jal        func_001FFB30
-    /* 3CFD28 004CFBA8 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 3CFD28 004CFBA8 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 3CFD2C 004CFBAC 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 3CFD30 004CFBB0 2D984000 */  daddu      $s3, $v0, $zero
     /* 3CFD34 004CFBB4 BCE022C4 */  lwc1       $f2, %lo(D_006FE0BC)($at)
@@ -174,7 +174,7 @@ glabel func_004CFB60
     /* 3CFF38 004CFDB8 2D284000 */  daddu      $a1, $v0, $zero
     /* 3CFF3C 004CFDBC F0EF6324 */  addiu      $v1, $v1, %lo(ms_taskSequence__14CTaskSequences)
     /* 3CFF40 004CFDC0 80110400 */  sll        $v0, $a0, 6
-    /* 3CFF44 004CFDC4 F07C100C */  jal        func_0041F3C0
+    /* 3CFF44 004CFDC4 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 3CFF48 004CFDC8 21206200 */   addu      $a0, $v1, $v0
     /* 3CFF4C 004CFDCC 00000000 */  nop
   .L004CFDD0:

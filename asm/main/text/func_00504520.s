@@ -72,7 +72,7 @@ glabel func_00504520
     /* 404780 00504600 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 404784 00504604 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 404788 00504608 CCFE070C */  jal        func_001FFB30
-    /* 40478C 0050460C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 40478C 0050460C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 404790 00504610 2D904000 */  daddu      $s2, $v0, $zero
     /* 404794 00504614 2D200002 */  daddu      $a0, $s0, $zero
     /* 404798 00504618 4001A527 */  addiu      $a1, $sp, 0x140
@@ -98,7 +98,7 @@ glabel func_00504520
     /* 4047E0 00504660 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 4047E4 00504664 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 4047E8 00504668 CCFE070C */  jal        func_001FFB30
-    /* 4047EC 0050466C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 4047EC 0050466C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 4047F0 00504670 2D904000 */  daddu      $s2, $v0, $zero
     /* 4047F4 00504674 2D200002 */  daddu      $a0, $s0, $zero
     /* 4047F8 00504678 4001A527 */  addiu      $a1, $sp, 0x140
@@ -139,7 +139,7 @@ glabel func_00504520
     /* 404878 005046F8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 40487C 005046FC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 404880 00504700 CCFE070C */  jal        func_001FFB30
-    /* 404884 00504704 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 404884 00504704 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 404888 00504708 2D904000 */  daddu      $s2, $v0, $zero
     /* 40488C 0050470C 2D200002 */  daddu      $a0, $s0, $zero
     /* 404890 00504710 4001A527 */  addiu      $a1, $sp, 0x140
@@ -173,7 +173,7 @@ glabel func_00504520
     /* 4048F8 00504778 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 4048FC 0050477C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 404900 00504780 CCFE070C */  jal        func_001FFB30
-    /* 404904 00504784 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 404904 00504784 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 404908 00504788 2D904000 */  daddu      $s2, $v0, $zero
     /* 40490C 0050478C 2D200002 */  daddu      $a0, $s0, $zero
     /* 404910 00504790 4001A527 */  addiu      $a1, $sp, 0x140
@@ -742,7 +742,7 @@ glabel func_00504520
     /* 40511C 00504F9C 2002B5E7 */  swc1       $f21, 0x220($sp)
     /* 405120 00504FA0 2002A0C7 */  lwc1       $f0, 0x220($sp)
     /* 405124 00504FA4 BC02A1E7 */  swc1       $f1, 0x2BC($sp)
-    /* 405128 00504FA8 6CB80F0C */  jal        func_003EE1B0
+    /* 405128 00504FA8 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 40512C 00504FAC C002A0E7 */   swc1      $f0, 0x2C0($sp)
     /* 405130 00504FB0 2D204000 */  daddu      $a0, $v0, $zero
     /* 405134 00504FB4 2D282002 */  daddu      $a1, $s1, $zero
@@ -911,7 +911,7 @@ glabel func_00504520
     /* 405390 00505210 8400023C */  lui        $v0, %hi(ms_taskSequence__14CTaskSequences)
     /* 405394 00505214 F0EF4224 */  addiu      $v0, $v0, %lo(ms_taskSequence__14CTaskSequences)
     /* 405398 00505218 80190300 */  sll        $v1, $v1, 6
-    /* 40539C 0050521C F07C100C */  jal        func_0041F3C0
+    /* 40539C 0050521C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 4053A0 00505220 21204300 */   addu      $a0, $v0, $v1
     /* 4053A4 00505224 00000000 */  nop
   .L00505228:
@@ -1003,7 +1003,7 @@ glabel func_00504520
     /* 4054D0 00505350 0002B7E7 */  swc1       $f23, 0x200($sp)
     /* 4054D4 00505354 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 4054D8 00505358 B8E02CC4 */  lwc1       $f12, %lo(D_006FE0B8)($at)
-    /* 4054DC 0050535C 38F8120C */  jal        func_004BE0E0
+    /* 4054DC 0050535C 38F8120C */  jal        FindNearestEntryExit__17CEntryExitManagerFRC9CVector2Dfi
     /* 4054E0 00505360 0402B6E7 */   swc1      $f22, 0x204($sp)
     /* 4054E4 00505364 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 4054E8 00505368 0400838C */  lw         $v1, 0x4($a0)
@@ -1157,7 +1157,7 @@ glabel func_00504520
     /* 405710 00505590 00000000 */   nop
     /* 405714 00505594 08002012 */  beqz       $s1, .L005055B8
     /* 405718 00505598 00000000 */   nop
-    /* 40571C 0050559C 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 40571C 0050559C 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 405720 005055A0 30CB040C */  jal        func_00132CC0
     /* 405724 005055A4 2D282002 */   daddu     $a1, $s1, $zero
     /* 405728 005055A8 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -1410,7 +1410,7 @@ glabel func_00504520
     /* 405A90 00505910 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 405A94 00505914 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 405A98 00505918 CCFE070C */  jal        func_001FFB30
-    /* 405A9C 0050591C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 405A9C 0050591C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 405AA0 00505920 2D904000 */  daddu      $s2, $v0, $zero
     /* 405AA4 00505924 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 405AA8 00505928 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -1763,9 +1763,9 @@ glabel func_00504520
     /* 405F90 00505E10 80DC070C */  jal        func_001F7200
     /* 405F94 00505E14 08000624 */   addiu     $a2, $zero, 0x8
     /* 405F98 00505E18 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 405F9C 00505E1C 6F00043C */  lui        $a0, %hi(D_006F5090)
+    /* 405F9C 00505E1C 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* 405FA0 00505E20 B0E02584 */  lh         $a1, %lo(D_006FE0B0)($at)
-    /* 405FA4 00505E24 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
+    /* 405FA4 00505E24 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 405FA8 00505E28 8802A627 */  addiu      $a2, $sp, 0x288
     /* 405FAC 00505E2C 3040130C */  jal        AddNewStreamedScriptBrainForCodeUse__17CScriptsForBrainsFsPcSc
     /* 405FB0 00505E30 05000724 */   addiu     $a3, $zero, 0x5
@@ -2181,7 +2181,7 @@ glabel func_00504520
     /* 406580 00506400 DCFE070C */  jal        func_001FFB70
     /* 406584 00506404 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 406588 00506408 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 40658C 0050640C 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 40658C 0050640C 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 406590 00506410 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 406594 00506414 CCFE070C */  jal        func_001FFB30
     /* 406598 00506418 2D984000 */   daddu     $s3, $v0, $zero

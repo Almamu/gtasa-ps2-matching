@@ -325,7 +325,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C3B60 002C39E0 F54B612A */   slti      $at, $s3, 0x4BF5
     /* 1C3B64 002C39E4 0C002010 */  beqz       $at, .L002C3A18
     /* 1C3B68 002C39E8 00000000 */   nop
-    /* 1C3B6C 002C39EC 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
+    /* 1C3B6C 002C39EC 8C0F8293 */  lbu        $v0, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1C3B70 002C39F0 9F004014 */  bnez       $v0, .L002C3C70
     /* 1C3B74 002C39F4 7C00013C */   lui       $at, %hi(D_007C3DCA)
     /* 1C3B78 002C39F8 01000224 */  addiu      $v0, $zero, 0x1

@@ -27,7 +27,7 @@ dlabel __vt__6CPlane
     /* 55C934 0065C7B4 10811600 */ .word func_00168110
     /* 55C938 0065C7B8 00871600 */ .word func_00168700
     /* 55C93C 0065C7BC 30BA3100 */ .word func_0031BA30
-    /* 55C940 0065C7C0 C0D23100 */ .word func_0031D2C0
+    /* 55C940 0065C7C0 C0D23100 */ .word Render__6CPlaneFv
     /* 55C944 0065C7C4 D0072700 */ .word func_002707D0
     /* 55C948 0065C7C8 10092700 */ .word func_00270910
     /* 55C94C 0065C7CC C0EA1500 */ .word func_0015EAC0
@@ -37,7 +37,7 @@ dlabel __vt__6CPlane
     /* 55C95C 0065C7DC 704E1400 */ .word func_00144E70
     /* 55C960 0065C7E0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55C964 0065C7E4 80DB3100 */ .word OpenDoor__6CPlaneFP4CPedi6eDoorsfb
-    /* 55C968 0065C7E8 20E31700 */ .word func_0017E320
+    /* 55C968 0065C7E8 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55C96C 0065C7EC 50541400 */ .word func_00145450
     /* 55C970 0065C7F0 70541400 */ .word func_00145470
     /* 55C974 0065C7F4 F0541400 */ .word func_001454F0
@@ -50,14 +50,14 @@ dlabel __vt__6CPlane
     /* 55C990 0065C810 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
     /* 55C994 0065C814 C0551400 */ .word func_001455C0
     /* 55C998 0065C818 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
-    /* 55C99C 0065C81C 00F03100 */ .word func_0031F000
+    /* 55C99C 0065C81C 00F03100 */ .word BlowUpCar__6CPlaneFP7CEntityUc
     /* 55C9A0 0065C820 C0601500 */ .word func_001560C0
     /* 55C9A4 0065C824 10F53100 */ .word func_0031F510
     /* 55C9A8 0065C828 20F53100 */ .word func_0031F520
     /* 55C9AC 0065C82C B0731500 */ .word func_001573B0
     /* 55C9B0 0065C830 50661700 */ .word func_00176650
     /* 55C9B4 0065C834 20DD1300 */ .word func_0013DD20
-    /* 55C9B8 0065C838 C0201400 */ .word func_001420C0
+    /* 55C9B8 0065C838 C0201400 */ .word SetupSuspensionLines__11CAutomobileFv
     /* 55C9BC 0065C83C 90481400 */ .word func_00144890
     /* 55C9C0 0065C840 E0D23100 */ .word func_0031D2E0
     /* 55C9C4 0065C844 20D33100 */ .word SetupDamageAfterLoad__6CPlaneFv
@@ -70,7 +70,7 @@ dlabel __vt__6CPlane
     /* 55C9E0 0065C860 90BF1600 */ .word func_0016BF90
     /* 55C9E4 0065C864 E0A11500 */ .word func_0015A1E0
     /* 55C9E8 0065C868 90A21500 */ .word func_0015A290
-    /* 55C9EC 0065C86C E0A51500 */ .word func_0015A5E0
+    /* 55C9EC 0065C86C E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55C9F0 0065C870 C0A81500 */ .word func_0015A8C0
     /* 55C9F4 0065C874 E0DE1500 */ .word func_0015DEE0
     /* 55C9F8 0065C878 20518900 */ .word 0x00895120
@@ -79,7 +79,7 @@ dlabel __vt__6CPlane
     /* 55CA04 0065C884 F0001500 */ .word ResetSuspension__11CAutomobileFv
     /* 55CA08 0065C888 20AA3100 */ .word func_0031AA20
     /* 55CA0C 0065C88C 90B41500 */ .word func_0015B490
-    /* 55CA10 0065C890 B0C11500 */ .word func_0015C1B0
+    /* 55CA10 0065C890 B0C11500 */ .word ProcessSuspension__11CAutomobileFv
     /* 55CA14 0065C894 00000000 */ .word 0x00000000
     /* 55CA18 0065C898 00000000 */ .word 0x00000000
     /* 55CA1C 0065C89C 00000000 */ .word 0x00000000

@@ -247,7 +247,7 @@ glabel func_0050BD70
     /* 40C258 0050C0D8 1C000324 */  addiu      $v1, $zero, 0x1C
     /* 40C25C 0050C0DC 4E008314 */  bne        $a0, $v1, .L0050C218
     /* 40C260 0050C0E0 00000000 */   nop
-    /* 40C264 0050C0E4 3408918F */  lw         $s1, %gp_rel(D_0066BA24)($gp)
+    /* 40C264 0050C0E4 3408918F */  lw         $s1, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 40C268 0050C0E8 45000010 */  b          .L0050C200
     /* 40C26C 0050C0EC 0800328E */   lw        $s2, 0x8($s1)
   .L0050C0F0:

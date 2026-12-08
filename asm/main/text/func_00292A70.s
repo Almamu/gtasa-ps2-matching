@@ -26,7 +26,7 @@ glabel func_00292A70
     /* 192C24 00292AA4 2D280000 */  daddu      $a1, $zero, $zero
     /* 192C28 00292AA8 2D300000 */  daddu      $a2, $zero, $zero
     /* 192C2C 00292AAC 14000724 */  addiu      $a3, $zero, 0x14
-    /* 192C30 00292AB0 6459150C */  jal        func_00556590
+    /* 192C30 00292AB0 6459150C */  jal        __construct_new_array
     /* 192C34 00292AB4 2D400002 */   daddu     $t0, $s0, $zero
     /* 192C38 00292AB8 500022AE */  sw         $v0, 0x50($s1)
     /* 192C3C 00292ABC 14002326 */  addiu      $v1, $s1, 0x14

@@ -10,7 +10,7 @@ dlabel D_00662EC0
     /* 563040 00662EC0 00000000 */ .word 0x00000000
     /* 563044 00662EC4 00000000 */ .word 0x00000000
     /* 563048 00662EC8 F0814F00 */ .word func_004F81F0
-    /* 56304C 00662ECC 50834F00 */ .word func_004F8350
+    /* 56304C 00662ECC 50834F00 */ .word AllocateTasks__32CTaskAllocatorKillThreatsDrivebyFP21CPedGroupIntelligence
     /* 563050 00662ED0 80824F00 */ .word func_004F8280
     /* 563054 00662ED4 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
     /* 563058 00662ED8 00884F00 */ .word func_004F8800

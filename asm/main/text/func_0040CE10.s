@@ -131,16 +131,16 @@ glabel func_0040CE10
     /* 30D148 0040CFC8 28000424 */   addiu     $a0, $zero, 0x28
     /* 30D14C 0040CFCC 09004010 */  beqz       $v0, .L0040CFF4
     /* 30D150 0040CFD0 2D284000 */   daddu     $a1, $v0, $zero
-    /* 30D154 0040CFD4 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 30D154 0040CFD4 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 30D158 0040CFD8 0C00258E */  lw         $a1, 0xC($s1)
-    /* 30D15C 0040CFDC F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 30D160 0040CFE0 6500013C */  lui        $at, %hi(D_00651300)
-    /* 30D164 0040CFE4 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 30D15C 0040CFDC F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 30D160 0040CFE0 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 30D164 0040CFE4 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 30D168 0040CFE8 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 30D16C 0040CFEC 2D204000 */   daddu     $a0, $v0, $zero
     /* 30D170 0040CFF0 2D284000 */  daddu      $a1, $v0, $zero
   .L0040CFF4:
-    /* 30D174 0040CFF4 F07C100C */  jal        func_0041F3C0
+    /* 30D174 0040CFF4 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 30D178 0040CFF8 2D200002 */   daddu     $a0, $s0, $zero
     /* 30D17C 0040CFFC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30D180 0040D000 10000424 */   addiu     $a0, $zero, 0x10
@@ -150,7 +150,7 @@ glabel func_0040CE10
     /* 30D190 0040D010 2D204000 */   daddu     $a0, $v0, $zero
     /* 30D194 0040D014 2D284000 */  daddu      $a1, $v0, $zero
   .L0040D018:
-    /* 30D198 0040D018 F07C100C */  jal        func_0041F3C0
+    /* 30D198 0040D018 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 30D19C 0040D01C 2D200002 */   daddu     $a0, $s0, $zero
     /* 30D1A0 0040D020 16000010 */  b          .L0040D07C
     /* 30D1A4 0040D024 00000000 */   nop

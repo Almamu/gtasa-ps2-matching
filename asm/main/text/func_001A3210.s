@@ -43,7 +43,7 @@ glabel func_001A3210
     /* A3408 001A3288 FE170200 */  dsrl32     $v0, $v0, 31
     /* A340C 001A328C 8E004014 */  bnez       $v0, .L001A34C8
     /* A3410 001A3290 00000000 */   nop
-    /* A3414 001A3294 5829090C */  jal        func_0024A560
+    /* A3414 001A3294 5829090C */  jal        CycleWeaponRightJustDown__4CPadFv
     /* A3418 001A3298 2D200002 */   daddu     $a0, $s0, $zero
     /* A341C 001A329C 48004010 */  beqz       $v0, .L001A33C0
     /* A3420 001A32A0 2D200002 */   daddu     $a0, $s0, $zero
@@ -122,7 +122,7 @@ glabel func_001A3210
     /* A3538 001A33B8 200062A0 */   sb        $v0, 0x20($v1)
     /* A353C 001A33BC 2D200002 */  daddu      $a0, $s0, $zero
   .L001A33C0:
-    /* A3540 001A33C0 4429090C */  jal        func_0024A510
+    /* A3540 001A33C0 4429090C */  jal        CycleWeaponLeftJustDown__4CPadFv
     /* A3544 001A33C4 00000000 */   nop
     /* A3548 001A33C8 3F004010 */  beqz       $v0, .L001A34C8
     /* A354C 001A33CC 00000000 */   nop
@@ -204,7 +204,7 @@ glabel func_001A3210
     /* A366C 001A34EC 58006010 */  beqz       $v1, .L001A3650
     /* A3670 001A34F0 00000000 */   nop
     /* A3674 001A34F4 2D200002 */  daddu      $a0, $s0, $zero
-    /* A3678 001A34F8 1427090C */  jal        func_00249C50
+    /* A3678 001A34F8 1427090C */  jal        GetWeapon__4CPadFP10CPlayerPed
     /* A367C 001A34FC 2D282002 */   daddu     $a1, $s1, $zero
     /* A3680 001A3500 0A004010 */  beqz       $v0, .L001A352C
     /* A3684 001A3504 00000000 */   nop

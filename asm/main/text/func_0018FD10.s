@@ -765,7 +765,7 @@ glabel func_0018FD10
     /* 90A40 001908C0 20000424 */   addiu     $a0, $zero, 0x20
     /* 90A44 001908C4 04004010 */  beqz       $v0, .L001908D8
     /* 90A48 001908C8 2D284000 */   daddu     $a1, $v0, $zero
-    /* 90A4C 001908CC C4C7110C */  jal        func_00471F10
+    /* 90A4C 001908CC C4C7110C */  jal        __ct__18CTaskComplexFacialFv
     /* 90A50 001908D0 2D204000 */   daddu     $a0, $v0, $zero
     /* 90A54 001908D4 2D284000 */  daddu      $a1, $v0, $zero
   .L001908D8:

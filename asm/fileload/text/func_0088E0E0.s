@@ -15,7 +15,7 @@ glabel func_0088E0E0
     /* 768 0088E0E8 0000B07F */  sq         $s0, 0x0($sp)
     /* 76C 0088E0EC 2D808000 */  daddu      $s0, $a0, $zero
     /* 770 0088E0F0 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 774 0088E0F4 A4190D0C */  jal        func_00346690
+    /* 774 0088E0F4 A4190D0C */  jal        RwTexDictionaryAddTexture
     /* 778 0088E0F8 2D280002 */   daddu     $a1, $s0, $zero
     /* 77C 0088E0FC 2D100002 */  daddu      $v0, $s0, $zero
     /* 780 0088E100 1000BFDF */  ld         $ra, 0x10($sp)

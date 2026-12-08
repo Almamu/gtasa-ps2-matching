@@ -211,14 +211,14 @@ glabel Update__11CBulletInfoFv
     /* 2D504 0012D384 00000000 */   nop
     /* 2D508 0012D388 5C01A58F */  lw         $a1, 0x15C($sp)
     /* 2D50C 0012D38C 0400468E */  lw         $a2, 0x4($s2)
-    /* 2D510 0012D390 6CB4080C */  jal        func_0022D1B0
+    /* 2D510 0012D390 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 2D514 0012D394 05000424 */   addiu     $a0, $zero, 0x5
     /* 2D518 0012D398 05000010 */  b          .L0012D3B0
     /* 2D51C 0012D39C 00000000 */   nop
   .L0012D3A0:
     /* 2D520 0012D3A0 5C01A58F */  lw         $a1, 0x15C($sp)
     /* 2D524 0012D3A4 0400468E */  lw         $a2, 0x4($s2)
-    /* 2D528 0012D3A8 6CB4080C */  jal        func_0022D1B0
+    /* 2D528 0012D3A8 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 2D52C 0012D3AC 04000424 */   addiu     $a0, $zero, 0x4
   .L0012D3B0:
     /* 2D530 0012D3B0 B000A227 */  addiu      $v0, $sp, 0xB0
@@ -235,8 +235,8 @@ glabel Update__11CBulletInfoFv
     /* 2D558 0012D3D8 C9024010 */  beqz       $v0, .L0012DF00
     /* 2D55C 0012D3DC 00000000 */   nop
     /* 2D560 0012D3E0 2C012CC6 */  lwc1       $f12, 0x12C($s1)
-    /* 2D564 0012D3E4 8400043C */  lui        $a0, %hi(D_00840760)
-    /* 2D568 0012D3E8 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 2D564 0012D3E4 8400043C */  lui        $a0, %hi(g_fx)
+    /* 2D568 0012D3E8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 2D56C 0012D3EC B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2D570 0012D3F0 C000A627 */  addiu      $a2, $sp, 0xC0
     /* 2D574 0012D3F4 5C14120C */  jal        func_00485170
@@ -316,9 +316,9 @@ glabel Update__11CBulletInfoFv
     /* 2D688 0012D508 B800398F */  lw         $t9, 0xB8($t9)
     /* 2D68C 0012D50C 09F82003 */  jalr       $t9
     /* 2D690 0012D510 01000624 */   addiu     $a2, $zero, 0x1
-    /* 2D694 0012D514 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 2D694 0012D514 8400043C */  lui        $a0, %hi(g_fx)
     /* 2D698 0012D518 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2D69C 0012D51C 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 2D69C 0012D51C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 2D6A0 0012D520 8417120C */  jal        func_00485E10
     /* 2D6A4 0012D524 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 2D6A8 0012D528 75020010 */  b          .L0012DF00
@@ -557,11 +557,11 @@ glabel Update__11CBulletInfoFv
     /* 2DA00 0012D880 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 2DA04 0012D884 D500A393 */  lbu        $v1, 0xD5($sp)
     /* 2DA08 0012D888 00208244 */  mtc1       $v0, $f4
-    /* 2DA0C 0012D88C 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 2DA0C 0012D88C 8400043C */  lui        $a0, %hi(g_fx)
     /* 2DA10 0012D890 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 2DA14 0012D894 D300A793 */  lbu        $a3, 0xD3($sp)
     /* 2DA18 0012D898 7041023C */  lui        $v0, (0x41700000 >> 16)
-    /* 2DA1C 0012D89C 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 2DA1C 0012D89C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 2DA20 0012D8A0 00108244 */  mtc1       $v0, $f2
     /* 2DA24 0012D8A4 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2DA28 0012D8A8 C000A627 */  addiu      $a2, $sp, 0xC0
@@ -793,11 +793,11 @@ glabel Update__11CBulletInfoFv
     /* 2DD68 0012DBE8 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 2DD6C 0012DBEC D500A393 */  lbu        $v1, 0xD5($sp)
     /* 2DD70 0012DBF0 00208244 */  mtc1       $v0, $f4
-    /* 2DD74 0012DBF4 8400043C */  lui        $a0, %hi(D_00840760)
+    /* 2DD74 0012DBF4 8400043C */  lui        $a0, %hi(g_fx)
     /* 2DD78 0012DBF8 701485C7 */  lwc1       $f5, %gp_rel(m_fDNBalanceParam__25CCustomBuildingDNPipeline)($gp)
     /* 2DD7C 0012DBFC D300A793 */  lbu        $a3, 0xD3($sp)
     /* 2DD80 0012DC00 7041023C */  lui        $v0, (0x41700000 >> 16)
-    /* 2DD84 0012DC04 60078424 */  addiu      $a0, $a0, %lo(D_00840760)
+    /* 2DD84 0012DC04 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 2DD88 0012DC08 00108244 */  mtc1       $v0, $f2
     /* 2DD8C 0012DC0C B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2DD90 0012DC10 C000A627 */  addiu      $a2, $sp, 0xC0
@@ -855,7 +855,7 @@ glabel Update__11CBulletInfoFv
     /* 2DE58 0012DCD8 00608244 */  mtc1       $v0, $f12
     /* 2DE5C 0012DCDC 2D202002 */  daddu      $a0, $s1, $zero
     /* 2DE60 0012DCE0 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2DE64 0012DCE4 DCD1060C */  jal        func_001B4770
+    /* 2DE64 0012DCE4 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 2DE68 0012DCE8 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 2DE6C 0012DCEC 10000010 */  b          .L0012DD30
     /* 2DE70 0012DCF0 00000000 */   nop
@@ -872,7 +872,7 @@ glabel Update__11CBulletInfoFv
     /* 2DE98 0012DD18 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2DE9C 0012DD1C C000A627 */  addiu      $a2, $sp, 0xC0
     /* 2DEA0 0012DD20 020B0046 */  mul.s      $f12, $f1, $f0
-    /* 2DEA4 0012DD24 DCD1060C */  jal        func_001B4770
+    /* 2DEA4 0012DD24 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 2DEA8 0012DD28 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DEAC 0012DD2C 00000000 */  nop
   .L0012DD30:
@@ -882,7 +882,7 @@ glabel Update__11CBulletInfoFv
     /* 2DEBC 0012DD3C 00608244 */  mtc1       $v0, $f12
     /* 2DEC0 0012DD40 2D202002 */  daddu      $a0, $s1, $zero
     /* 2DEC4 0012DD44 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2DEC8 0012DD48 DCD1060C */  jal        func_001B4770
+    /* 2DEC8 0012DD48 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 2DECC 0012DD4C C000A627 */   addiu     $a2, $sp, 0xC0
     /* 2DED0 0012DD50 6B000010 */  b          .L0012DF00
     /* 2DED4 0012DD54 00000000 */   nop
@@ -967,7 +967,7 @@ glabel Update__11CBulletInfoFv
     /* 2DFFC 0012DE7C 00608244 */  mtc1       $v0, $f12
     /* 2E000 0012DE80 2D202002 */  daddu      $a0, $s1, $zero
     /* 2E004 0012DE84 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2E008 0012DE88 DCD1060C */  jal        func_001B4770
+    /* 2E008 0012DE88 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 2E00C 0012DE8C C000A627 */   addiu     $a2, $sp, 0xC0
     /* 2E010 0012DE90 1B000010 */  b          .L0012DF00
     /* 2E014 0012DE94 00000000 */   nop
@@ -978,7 +978,7 @@ glabel Update__11CBulletInfoFv
     /* 2E024 0012DEA4 00608244 */  mtc1       $v0, $f12
     /* 2E028 0012DEA8 2D202002 */  daddu      $a0, $s1, $zero
     /* 2E02C 0012DEAC B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2E030 0012DEB0 DCD1060C */  jal        func_001B4770
+    /* 2E030 0012DEB0 DCD1060C */  jal        ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* 2E034 0012DEB4 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 2E038 0012DEB8 11000010 */  b          .L0012DF00
     /* 2E03C 0012DEBC 00000000 */   nop

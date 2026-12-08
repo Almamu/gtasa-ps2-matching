@@ -43,7 +43,7 @@ glabel func_004C1920
     /* 3C1B0C 004C198C 00000000 */  nop
   .L004C1990:
     /* 3C1B10 004C1990 04004590 */  lbu        $a1, 0x4($v0)
-    /* 3C1B14 004C1994 10430A0C */  jal        func_00290C40
+    /* 3C1B14 004C1994 10430A0C */  jal        SetUserValue__18CVisibilityPluginsFP8RpAtomicUs
     /* 3C1B18 004C1998 2D20C000 */   daddu     $a0, $a2, $zero
     /* 3C1B1C 004C199C 00000000 */  nop
   .L004C19A0:

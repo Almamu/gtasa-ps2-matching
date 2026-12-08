@@ -149,7 +149,7 @@ glabel func_002B74B0
     /* 1B7830 002B76B0 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 1B7834 002B76B4 280020E6 */  swc1       $f0, 0x28($s1)
   .L002B76B8:
-    /* 1B7838 002B76B8 6CB80F0C */  jal        func_003EE1B0
+    /* 1B7838 002B76B8 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 1B783C 002B76BC 00000000 */   nop
     /* 1B7840 002B76C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 1B7844 002B76C4 C000A527 */  addiu      $a1, $sp, 0xC0
@@ -230,7 +230,7 @@ glabel func_002B74B0
     /* 1B795C 002B77DC 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 1B7960 002B77E0 280020E6 */  swc1       $f0, 0x28($s1)
   .L002B77E4:
-    /* 1B7964 002B77E4 6CB80F0C */  jal        func_003EE1B0
+    /* 1B7964 002B77E4 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 1B7968 002B77E8 00000000 */   nop
     /* 1B796C 002B77EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 1B7970 002B77F0 9000A527 */  addiu      $a1, $sp, 0x90

@@ -102,7 +102,7 @@ glabel func_008A1140
     /* 138FC 008A127C 2D204000 */  daddu      $a0, $v0, $zero
     /* 13900 008A1280 F013A524 */  addiu      $a1, $a1, %lo(func_008A13F0)
     /* 13904 008A1284 A013C624 */  addiu      $a2, $a2, %lo(func_008A13A0)
-    /* 13908 008A1288 6459150C */  jal        func_00556590
+    /* 13908 008A1288 6459150C */  jal        __construct_new_array
     /* 1390C 008A128C 02000724 */   addiu     $a3, $zero, 0x2
     /* 13910 008A1290 A47C02AE */  sw         $v0, 0x7CA4($s0)
     /* 13914 008A1294 00000296 */  lhu        $v0, 0x0($s0)

@@ -46,7 +46,7 @@ glabel AddUpgrade__8CVehicleFii
     /* 77C34 00177AB4 2D280002 */  daddu      $a1, $s0, $zero
     /* 77C38 00177AB8 2D304002 */  daddu      $a2, $s2, $zero
     /* 77C3C 00177ABC 2D382002 */  daddu      $a3, $s1, $zero
-    /* 77C40 00177AC0 2CDE050C */  jal        func_001778B0
+    /* 77C40 00177AC0 2CDE050C */  jal        CreateUpgradeAtomic__8CVehicleFP14CBaseModelInfoPC15UpgradePosnDescP7RwFrameb
     /* 77C44 00177AC4 2D400000 */   daddu     $t0, $zero, $zero
     /* 77C48 00177AC8 2000448E */  lw         $a0, 0x20($s2)
     /* 77C4C 00177ACC 01000324 */  addiu      $v1, $zero, 0x1
@@ -119,7 +119,7 @@ glabel AddUpgrade__8CVehicleFii
     /* 77D30 00177BB0 2D304002 */  daddu      $a2, $s2, $zero
     /* 77D34 00177BB4 2D20A002 */  daddu      $a0, $s5, $zero
     /* 77D38 00177BB8 2D382002 */  daddu      $a3, $s1, $zero
-    /* 77D3C 00177BBC 2CDE050C */  jal        func_001778B0
+    /* 77D3C 00177BBC 2CDE050C */  jal        CreateUpgradeAtomic__8CVehicleFP14CBaseModelInfoPC15UpgradePosnDescP7RwFrameb
     /* 77D40 00177BC0 01000824 */   addiu     $t0, $zero, 0x1
     /* 77D44 00177BC4 0A002012 */  beqz       $s1, .L00177BF0
     /* 77D48 00177BC8 1700053C */   lui       $a1, %hi(SetVehicleAtomicVisibilityCB__FP8RwObjectPv)

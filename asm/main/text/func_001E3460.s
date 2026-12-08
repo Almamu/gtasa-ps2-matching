@@ -65,7 +65,7 @@ glabel func_001E3460
     /* E36A8 001E3528 07006330 */  andi       $v1, $v1, 0x7
     /* E36AC 001E352C 50026514 */  bne        $v1, $a1, .L001E3E70
     /* E36B0 001E3530 00000000 */   nop
-    /* E36B4 001E3534 24FA060C */  jal        func_001BE890
+    /* E36B4 001E3534 24FA060C */  jal        GetNewVehicleDependingOnCarModel__8CCarCtrlFiUc
     /* E36B8 001E3538 2D204000 */   daddu     $a0, $v0, $zero
     /* E36BC 001E353C 2D884000 */  daddu      $s1, $v0, $zero
     /* E36C0 001E3540 4B022012 */  beqz       $s1, .L001E3E70
@@ -616,7 +616,7 @@ glabel func_001E3460
     /* E3EB4 001E3D34 2D202002 */   daddu     $a0, $s1, $zero
   .L001E3D38:
     /* E3EB8 001E3D38 2D202002 */  daddu      $a0, $s1, $zero
-    /* E3EBC 001E3D3C E4F3060C */  jal        func_001BCF90
+    /* E3EBC 001E3D3C E4F3060C */  jal        AddPoliceCarOccupants__6CCarAIFP8CVehicleb
     /* E3EC0 001E3D40 01000524 */   addiu     $a1, $zero, 0x1
     /* E3EC4 001E3D44 6804438E */  lw         $v1, 0x468($s2)
     /* E3EC8 001E3D48 F7FF0424 */  addiu      $a0, $zero, -0x9

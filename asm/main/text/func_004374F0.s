@@ -25,7 +25,7 @@ glabel func_004374F0
     /* 33769C 0043751C 27004010 */  beqz       $v0, .L004375BC
     /* 3376A0 00437520 00000000 */   nop
     /* 3376A4 00437524 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3376A8 00437528 8066060C */  jal        func_00199A00
+    /* 3376A8 00437528 8066060C */  jal        RemoveWeaponWhenEnteringVehicle__4CPedFi
     /* 3376AC 0043752C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3376B0 00437530 8900013C */  lui        $at, %hi(D_0088D834)
     /* 3376B4 00437534 34D82290 */  lbu        $v0, %lo(D_0088D834)($at)

@@ -43,8 +43,8 @@ glabel RpAtomicDestroy
     /* 2799D0 00379850 FE1A0D0C */  jal        func_00346BF8
     /* 2799D4 00379854 2D200002 */   daddu     $a0, $s0, $zero
     /* 2799D8 00379858 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
-    /* 2799DC 0037985C 8200043C */  lui        $a0, %hi(D_008250B0)
-    /* 2799E0 00379860 B0508424 */  addiu      $a0, $a0, %lo(D_008250B0)
+    /* 2799DC 0037985C 8200043C */  lui        $a0, %hi(ourGlobals)
+    /* 2799E0 00379860 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
     /* 2799E4 00379864 2D280002 */  daddu      $a1, $s0, $zero
     /* 2799E8 00379868 21186400 */  addu       $v1, $v1, $a0
     /* 2799EC 0037986C 4801828C */  lw         $v0, 0x148($a0)

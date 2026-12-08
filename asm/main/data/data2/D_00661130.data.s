@@ -10,7 +10,7 @@ dlabel __vt__25CTaskComplexGoToAttractor
     /* 5612B0 00661130 00000000 */ .word 0x00000000
     /* 5612B4 00661134 00000000 */ .word 0x00000000
     /* 5612B8 00661138 A0A44500 */ .word func_0045A4A0
-    /* 5612BC 0066113C E0DA4500 */ .word func_0045DAE0
+    /* 5612BC 0066113C E0DA4500 */ .word Clone__25CTaskComplexGoToAttractorCFv
     /* 5612C0 00661140 70B02B00 */ .word func_002BB070
     /* 5612C4 00661144 80B02B00 */ .word func_002BB080
     /* 5612C8 00661148 30DB4500 */ .word func_0045DB30

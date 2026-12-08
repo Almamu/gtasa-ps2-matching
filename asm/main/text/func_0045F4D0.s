@@ -125,11 +125,11 @@ glabel func_0045F4D0
     /* 35F7F8 0045F678 00000000 */   nop
     /* 35F7FC 0045F67C 09004010 */  beqz       $v0, .L0045F6A4
     /* 35F800 0045F680 2D804000 */   daddu     $s0, $v0, $zero
-    /* 35F804 0045F684 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 35F804 0045F684 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 35F808 0045F688 0C00458E */  lw         $a1, 0xC($s2)
-    /* 35F80C 0045F68C F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 35F810 0045F690 6500013C */  lui        $at, %hi(D_00651300)
-    /* 35F814 0045F694 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 35F80C 0045F68C F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 35F810 0045F690 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 35F814 0045F694 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 35F818 0045F698 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 35F81C 0045F69C 2D204000 */   daddu     $a0, $v0, $zero
     /* 35F820 0045F6A0 2D804000 */  daddu      $s0, $v0, $zero
@@ -172,16 +172,16 @@ glabel func_0045F4D0
     /* 35F8A0 0045F720 28000424 */   addiu     $a0, $zero, 0x28
     /* 35F8A4 0045F724 09004010 */  beqz       $v0, .L0045F74C
     /* 35F8A8 0045F728 2D284000 */   daddu     $a1, $v0, $zero
-    /* 35F8AC 0045F72C 6500013C */  lui        $at, %hi(D_006512F8)
+    /* 35F8AC 0045F72C 6500013C */  lui        $at, %hi(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)
     /* 35F8B0 0045F730 0C00458E */  lw         $a1, 0xC($s2)
-    /* 35F8B4 0045F734 F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
-    /* 35F8B8 0045F738 6500013C */  lui        $at, %hi(D_00651300)
-    /* 35F8BC 0045F73C 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
+    /* 35F8B4 0045F734 F8122CC4 */  lwc1       $f12, %lo(ms_fHeadingChangeRateFrac__25CTaskSimpleAchieveHeading)($at)
+    /* 35F8B8 0045F738 6500013C */  lui        $at, %hi(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)
+    /* 35F8BC 0045F73C 00132DC4 */  lwc1       $f13, %lo(ms_fHeadingTolerance__25CTaskSimpleAchieveHeading)($at)
     /* 35F8C0 0045F740 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 35F8C4 0045F744 2D204000 */   daddu     $a0, $v0, $zero
     /* 35F8C8 0045F748 2D284000 */  daddu      $a1, $v0, $zero
   .L0045F74C:
-    /* 35F8CC 0045F74C F07C100C */  jal        func_0041F3C0
+    /* 35F8CC 0045F74C F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 35F8D0 0045F750 2D200002 */   daddu     $a0, $s0, $zero
     /* 35F8D4 0045F754 20000424 */  addiu      $a0, $zero, 0x20
   .L0045F758:
@@ -198,7 +198,7 @@ glabel func_0045F4D0
     /* 35F900 0045F780 2D380000 */   daddu     $a3, $zero, $zero
     /* 35F904 0045F784 2D284000 */  daddu      $a1, $v0, $zero
   .L0045F788:
-    /* 35F908 0045F788 F07C100C */  jal        func_0041F3C0
+    /* 35F908 0045F788 F07C100C */  jal        AddTask__20CTaskComplexSequenceFP5CTask
     /* 35F90C 0045F78C 2D200002 */   daddu     $a0, $s0, $zero
     /* 35F910 0045F790 1F000010 */  b          .L0045F810
     /* 35F914 0045F794 00000000 */   nop

@@ -10,7 +10,7 @@ dlabel __vt__18CTaskSimpleChoking
     /* 55F000 0065EE80 00000000 */ .word 0x00000000
     /* 55F004 0065EE84 00000000 */ .word 0x00000000
     /* 55F008 0065EE88 E0984000 */ .word __dt__18CTaskSimpleChokingFv
-    /* 55F00C 0065EE8C 60744100 */ .word func_00417460
+    /* 55F00C 0065EE8C 60744100 */ .word Clone__18CTaskSimpleChokingCFv
     /* 55F010 0065EE90 90FA1F00 */ .word func_001FFA90
     /* 55F014 0065EE94 A0FA1F00 */ .word func_001FFAA0
     /* 55F018 0065EE98 A0744100 */ .word func_004174A0

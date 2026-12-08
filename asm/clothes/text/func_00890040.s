@@ -367,11 +367,11 @@ glabel func_00890040
     /* 2BF0 00890570 080062AC */   sw        $v0, 0x8($v1)
     /* 2BF4 00890574 081A0D0C */  jal        RwTexDictionarySetCurrent
     /* 2BF8 00890578 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 2BFC 0089057C 4803040C */  jal        func_00100D20
+    /* 2BFC 0089057C 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 2C00 00890580 00000000 */   nop
     /* 2C04 00890584 803E220C */  jal        func_0088FA00
     /* 2C08 00890588 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2C0C 0089058C 4C03040C */  jal        func_00100D30
+    /* 2C0C 0089058C 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 2C10 00890590 2D804000 */   daddu     $s0, $v0, $zero
     /* 2C14 00890594 2D980000 */  daddu      $s3, $zero, $zero
     /* 2C18 00890598 3001B127 */  addiu      $s1, $sp, 0x130

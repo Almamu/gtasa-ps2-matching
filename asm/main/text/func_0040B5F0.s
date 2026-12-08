@@ -353,7 +353,7 @@ glabel func_0040B5F0
     /* 30BC68 0040BAE8 1000638E */  lw         $v1, 0x10($s3)
     /* 30BC6C 0040BAEC 2D284000 */  daddu      $a1, $v0, $zero
     /* 30BC70 0040BAF0 CC05648C */  lw         $a0, 0x5CC($v1)
-    /* 30BC74 0040BAF4 3001110C */  jal        func_004404C0
+    /* 30BC74 0040BAF4 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 30BC78 0040BAF8 2D300000 */   daddu     $a2, $zero, $zero
     /* 30BC7C 0040BAFC 0C006492 */  lbu        $a0, 0xC($s3)
     /* 30BC80 0040BB00 01004230 */  andi       $v0, $v0, 0x1
@@ -437,7 +437,7 @@ glabel func_0040B5F0
     /* 30BDA4 0040BC24 1000638E */  lw         $v1, 0x10($s3)
     /* 30BDA8 0040BC28 2D284000 */  daddu      $a1, $v0, $zero
     /* 30BDAC 0040BC2C CC05648C */  lw         $a0, 0x5CC($v1)
-    /* 30BDB0 0040BC30 3001110C */  jal        func_004404C0
+    /* 30BDB0 0040BC30 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 30BDB4 0040BC34 2D300000 */   daddu     $a2, $zero, $zero
     /* 30BDB8 0040BC38 0C006492 */  lbu        $a0, 0xC($s3)
     /* 30BDBC 0040BC3C 01004230 */  andi       $v0, $v0, 0x1
@@ -586,7 +586,7 @@ glabel func_0040B5F0
     /* 30BFCC 0040BE4C 1000638E */  lw         $v1, 0x10($s3)
     /* 30BFD0 0040BE50 2D284000 */  daddu      $a1, $v0, $zero
     /* 30BFD4 0040BE54 CC05648C */  lw         $a0, 0x5CC($v1)
-    /* 30BFD8 0040BE58 3001110C */  jal        func_004404C0
+    /* 30BFD8 0040BE58 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 30BFDC 0040BE5C 2D300000 */   daddu     $a2, $zero, $zero
     /* 30BFE0 0040BE60 0C006492 */  lbu        $a0, 0xC($s3)
     /* 30BFE4 0040BE64 01004230 */  andi       $v0, $v0, 0x1
@@ -712,7 +712,7 @@ glabel func_0040B5F0
     /* 30C1A8 0040C028 1000638E */  lw         $v1, 0x10($s3)
     /* 30C1AC 0040C02C 2D284000 */  daddu      $a1, $v0, $zero
     /* 30C1B0 0040C030 CC05648C */  lw         $a0, 0x5CC($v1)
-    /* 30C1B4 0040C034 3001110C */  jal        func_004404C0
+    /* 30C1B4 0040C034 3001110C */  jal        IsRoomForPedToLeaveCar__13CCarEnterExitFRC8CVehicleiP7CVector
     /* 30C1B8 0040C038 2D300000 */   daddu     $a2, $zero, $zero
     /* 30C1BC 0040C03C 0C006492 */  lbu        $a0, 0xC($s3)
     /* 30C1C0 0040C040 01004230 */  andi       $v0, $v0, 0x1

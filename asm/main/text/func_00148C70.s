@@ -38,10 +38,10 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
   .L00148CD0:
     /* 48E50 00148CD0 5C01A0AF */  sw         $zero, 0x15C($sp)
     /* 48E54 00148CD4 8806648C */  lw         $a0, 0x688($v1)
-    /* 48E58 00148CD8 1400053C */  lui        $a1, %hi(func_001413D0)
+    /* 48E58 00148CD8 1400053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 48E5C 00148CDC 5C01A627 */  addiu      $a2, $sp, 0x15C
     /* 48E60 00148CE0 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 48E64 00148CE4 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
+    /* 48E64 00148CE4 D013A524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 48E68 00148CE8 5C01A28F */  lw         $v0, 0x15C($sp)
     /* 48E6C 00148CEC 04004014 */  bnez       $v0, .L00148D00
     /* 48E70 00148CF0 2D100000 */   daddu     $v0, $zero, $zero
@@ -49,10 +49,10 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 48E78 00148CF8 00000000 */   nop
     /* 48E7C 00148CFC 00000000 */  nop
   .L00148D00:
-    /* 48E80 00148D00 3408838F */  lw         $v1, %gp_rel(D_0066BA24)($gp)
+    /* 48E80 00148D00 3408838F */  lw         $v1, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 48E84 00148D04 01000224 */  addiu      $v0, $zero, 0x1
     /* 48E88 00148D08 78010424 */  addiu      $a0, $zero, 0x178
-    /* 48E8C 00148D0C D0C3060C */  jal        func_001B0F40
+    /* 48E8C 00148D0C D0C3060C */  jal        __nw__7CObjectFUi
     /* 48E90 00148D10 110062A0 */   sb        $v0, 0x11($v1)
     /* 48E94 00148D14 04004010 */  beqz       $v0, .L00148D28
     /* 48E98 00148D18 2D204000 */   daddu     $a0, $v0, $zero
@@ -61,7 +61,7 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 48EA4 00148D24 00000000 */  nop
   .L00148D28:
     /* 48EA8 00148D28 2D904000 */  daddu      $s2, $v0, $zero
-    /* 48EAC 00148D2C 3408828F */  lw         $v0, %gp_rel(D_0066BA24)($gp)
+    /* 48EAC 00148D2C 3408828F */  lw         $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 48EB0 00148D30 03004016 */  bnez       $s2, .L00148D40
     /* 48EB4 00148D34 110040A0 */   sb        $zero, 0x11($v0)
     /* 48EB8 00148D38 93020010 */  b          .L00149788
@@ -230,7 +230,7 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 4911C 00148F9C 00000000 */  nop
   .L00148FA0:
     /* 49120 00148FA0 22008586 */  lh         $a1, 0x22($s4)
-    /* 49124 00148FA4 84D5060C */  jal        func_001B5610
+    /* 49124 00148FA4 84D5060C */  jal        RefModelInfo__7CObjectFi
     /* 49128 00148FA8 2D204002 */   daddu     $a0, $s2, $zero
     /* 4912C 00148FAC 78FE0C0C */  jal        RwFrameCreate
     /* 49130 00148FB0 00000000 */   nop

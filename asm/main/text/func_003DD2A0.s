@@ -578,7 +578,7 @@ glabel func_003DD2A0
     /* 2DDC7C 003DDAFC 441D040C */  jal        func_00107510
     /* 2DDC80 003DDB00 07030046 */   neg.s     $f12, $f0
     /* 2DDC84 003DDB04 FC00A58F */  lw         $a1, 0xFC($sp)
-    /* 2DDC88 003DDB08 681D040C */  jal        func_001075A0
+    /* 2DDC88 003DDB08 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
     /* 2DDC8C 003DDB0C A000A427 */   addiu     $a0, $sp, 0xA0
     /* 2DDC90 003DDB10 343B040C */  jal        Update__7CMatrixFv
     /* 2DDC94 003DDB14 F000A427 */   addiu     $a0, $sp, 0xF0

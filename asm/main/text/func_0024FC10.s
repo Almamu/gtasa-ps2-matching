@@ -64,7 +64,7 @@ glabel func_0024FC10
     /* 14FE58 0024FCD8 CC33090C */  jal        func_0024CF30
     /* 14FE5C 0024FCDC 00000000 */   nop
   .L0024FCE0:
-    /* 14FE60 0024FCE0 803C090C */  jal        func_0024F200
+    /* 14FE60 0024FCE0 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 14FE64 0024FCE4 2D206002 */   daddu     $a0, $s3, $zero
     /* 14FE68 0024FCE8 1C006492 */  lbu        $a0, 0x1C($s3)
     /* 14FE6C 0024FCEC FEFF0724 */  addiu      $a3, $zero, -0x2

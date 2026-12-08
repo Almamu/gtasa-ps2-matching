@@ -266,7 +266,7 @@ glabel func_0026A740
     /* 16AC64 0026AAE4 000060AE */   sw        $zero, 0x0($s3)
     /* 16AC68 0026AAE8 0400458E */  lw         $a1, 0x4($s2)
     /* 16AC6C 0026AAEC CCFE070C */  jal        func_001FFB30
-    /* 16AC70 0026AAF0 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
+    /* 16AC70 0026AAF0 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 16AC74 0026AAF4 22004484 */  lh         $a0, 0x22($v0)
     /* 16AC78 0026AAF8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 16AC7C 0026AAFC 80886324 */  addiu      $v1, $v1, %lo(ms_modelInfoPtrs__10CModelInfo)

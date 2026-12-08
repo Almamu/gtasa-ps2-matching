@@ -89,8 +89,10 @@ void CBaseModelInfo::SetColModel(CColModel *pColModel, bool bOwnColModel)
             int32 otherModel = pTimeInfo->GetOtherTimeModel();
             if (otherModel != -1)
             {
+                // the PS2 sets them here (0x290590), where PC calls SetColModel(pColModel, false)
                 CBaseModelInfo *pOtherModel = CModelInfo::GetModelInfo(otherModel);
-                pOtherModel->SetColModel(pColModel, false);
+                pOtherModel->m_pColModel = pColModel;
+                pOtherModel->SetOwnsColModel(false);
             }
         }
     }

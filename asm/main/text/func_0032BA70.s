@@ -16,7 +16,7 @@ glabel func_0032BA70
     /* 22BBFC 0032BA7C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 22BC00 0032BA80 2D808000 */  daddu      $s0, $a0, $zero
     /* 22BC04 0032BA84 B80B4224 */  addiu      $v0, $v0, 0xBB8
-    /* 22BC08 0032BA88 D49F050C */  jal        func_00167F50
+    /* 22BC08 0032BA88 D49F050C */  jal        Render__8CVehicleFv
     /* 22BC0C 0032BA8C D80482AC */   sw        $v0, 0x4D8($a0)
     /* 22BC10 0032BA90 C0050392 */  lbu        $v1, 0x5C0($s0)
     /* 22BC14 0032BA94 01006330 */  andi       $v1, $v1, 0x1

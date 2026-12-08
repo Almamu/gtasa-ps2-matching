@@ -10,7 +10,7 @@ dlabel __vt__43CTaskComplexUseClosestFreeScriptedAttractor
     /* 55F3E0 0065F260 00000000 */ .word 0x00000000
     /* 55F3E4 0065F264 00000000 */ .word 0x00000000
     /* 55F3E8 0065F268 A0244200 */ .word func_004224A0
-    /* 55F3EC 0065F26C 50494200 */ .word func_00424950
+    /* 55F3EC 0065F26C 50494200 */ .word Clone__43CTaskComplexUseClosestFreeScriptedAttractorCFv
     /* 55F3F0 0065F270 70B02B00 */ .word func_002BB070
     /* 55F3F4 0065F274 80B02B00 */ .word func_002BB080
     /* 55F3F8 0065F278 80494200 */ .word func_00424980
@@ -18,7 +18,7 @@ dlabel __vt__43CTaskComplexUseClosestFreeScriptedAttractor
     /* 55F400 0065F280 C0F71900 */ .word func_0019F7C0
     /* 55F404 0065F284 20CC3F00 */ .word func_003FCC20
     /* 55F408 0065F288 00254200 */ .word func_00422500
-    /* 55F40C 0065F28C 10254200 */ .word func_00422510
+    /* 55F40C 0065F28C 10254200 */ .word CreateFirstSubTask__43CTaskComplexUseClosestFreeScriptedAttractorFP4CPed
     /* 55F410 0065F290 D0284200 */ .word func_004228D0
     /* 55F414 0065F294 00000000 */ .word 0x00000000
     /* 55F418 0065F298 00000000 */ .word 0x00000000

@@ -15,11 +15,11 @@ glabel func_00501700
     /* 401888 00501708 2000BFFF */  sd         $ra, 0x20($sp)
     /* 40188C 0050170C 1000B17F */  sq         $s1, 0x10($sp)
     /* 401890 00501710 0000B07F */  sq         $s0, 0x0($sp)
-    /* 401894 00501714 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 401894 00501714 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 401898 00501718 2D80A000 */  daddu      $s0, $a1, $zero
     /* 40189C 0050171C CCFE070C */  jal        func_001FFB30
     /* 4018A0 00501720 2D284000 */   daddu     $a1, $v0, $zero
-    /* 4018A4 00501724 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
+    /* 4018A4 00501724 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 4018A8 00501728 2D280002 */  daddu      $a1, $s0, $zero
     /* 4018AC 0050172C CCFE070C */  jal        func_001FFB30
     /* 4018B0 00501730 2D884000 */   daddu     $s1, $v0, $zero

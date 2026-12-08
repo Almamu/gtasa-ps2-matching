@@ -19,8 +19,8 @@ glabel func_00344C58
     /* 244DF0 00344C70 8006B17F */  sq         $s1, 0x680($sp)
     /* 244DF4 00344C74 5006B47F */  sq         $s4, 0x650($sp)
     /* 244DF8 00344C78 4006BFFF */  sd         $ra, 0x640($sp)
-    /* 244DFC 00344C7C 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 244E00 00344C80 B0505124 */  addiu      $s1, $v0, %lo(D_008250B0)
+    /* 244DFC 00344C7C 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 244E00 00344C80 B0505124 */  addiu      $s1, $v0, %lo(ourGlobals)
     /* 244E04 00344C84 0004A427 */  addiu      $a0, $sp, 0x400
     /* 244E08 00344C88 FC00228E */  lw         $v0, 0xFC($s1)
     /* 244E0C 00344C8C 2DA08000 */  daddu      $s4, $a0, $zero

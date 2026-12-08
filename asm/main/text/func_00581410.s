@@ -15,17 +15,17 @@ glabel func_00581410
     /* 481598 00581418 1000B17F */  sq         $s1, 0x10($sp)
     /* 48159C 0058141C 2D888000 */  daddu      $s1, $a0, $zero
     /* 4815A0 00581420 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4815A4 00581424 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 4815A4 00581424 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 4815A8 00581428 2D80A000 */  daddu      $s0, $a1, $zero
     /* 4815AC 0058142C 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
-    /* 4815B0 00581430 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 4815B0 00581430 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 4815B4 00581434 28004010 */  beqz       $v0, .L005814D8
-    /* 4815B8 00581438 8800043C */   lui       $a0, %hi(D_00881A40)
+    /* 4815B8 00581438 8800043C */   lui       $a0, %hi(AERadioTrackManager)
     /* 4815BC 0058143C 5098150C */  jal        func_00566140
-    /* 4815C0 00581440 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
-    /* 4815C4 00581444 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 4815C0 00581440 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
+    /* 4815C4 00581444 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 4815C8 00581448 020022A2 */  sb         $v0, 0x2($s1)
-    /* 4815CC 0058144C 401A8424 */  addiu      $a0, $a0, %lo(D_00881A40)
+    /* 4815CC 0058144C 401A8424 */  addiu      $a0, $a0, %lo(AERadioTrackManager)
     /* 4815D0 00581450 2D280000 */  daddu      $a1, $zero, $zero
     /* 4815D4 00581454 2C95150C */  jal        func_005654B0
     /* 4815D8 00581458 01000624 */   addiu     $a2, $zero, 0x1
@@ -33,29 +33,29 @@ glabel func_00581410
     /* 4815E0 00581460 B4002426 */  addiu      $a0, $s1, 0xB4
     /* 4815E4 00581464 00688244 */  mtc1       $v0, $f13
     /* 4815E8 00581468 00608044 */  mtc1       $zero, $f12
-    /* 4815EC 0058146C 9467150C */  jal        func_00559E50
+    /* 4815EC 0058146C 9467150C */  jal        AddAudioEvent__22CAEFrontendAudioEntityFiff
     /* 4815F0 00581470 23000524 */   addiu     $a1, $zero, 0x23
-    /* 4815F4 00581474 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 4815F4 00581474 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 4815F8 00581478 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
-    /* 4815FC 0058147C 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 4815FC 0058147C 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 481600 00581480 39004010 */  beqz       $v0, .L00581568
     /* 481604 00581484 00000000 */   nop
   .L00581488:
     /* 481608 00581488 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 48160C 0058148C F05E150C */  jal        func_00557BC0
     /* 481610 00581490 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
-    /* 481614 00581494 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 481614 00581494 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 481618 00581498 2D284000 */  daddu      $a1, $v0, $zero
     /* 48161C 0058149C 4092150C */  jal        func_00564900
-    /* 481620 005814A0 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481620 005814A0 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 481624 005814A4 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 481628 005814A8 B85D150C */  jal        func_005576E0
     /* 48162C 005814AC 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 481630 005814B0 46F2140C */  jal        DelayThread
     /* 481634 005814B4 E8030424 */   addiu     $a0, $zero, 0x3E8
-    /* 481638 005814B8 8800043C */  lui        $a0, %hi(D_00881A40)
+    /* 481638 005814B8 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 48163C 005814BC 7897150C */  jal        IsRadioOn__20CAERadioTrackManagerFv
-    /* 481640 005814C0 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
+    /* 481640 005814C0 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 481644 005814C4 F0FF4014 */  bnez       $v0, .L00581488
     /* 481648 005814C8 00000000 */   nop
     /* 48164C 005814CC 26000010 */  b          .L00581568

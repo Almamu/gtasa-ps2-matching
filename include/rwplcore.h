@@ -30,12 +30,15 @@ typedef __int128 RwInt128;
 #endif
 #define RWFORCEENUMSIZEINT ((RwInt32)((~((RwUInt32)0)) >> 1))
 #define RWSTRING(s) (s)
-#define rwsprintf sprintf
-#define rwstrcpy strcpy
-#define rwstrlen strlen
-#define rwstrcmp strcmp
-#define rwstrcat strcat
-#define rwsscanf sscanf
+/* RenderWare's string functions go through its globals' vectors (RWSRCGLOBAL(stringFuncs), below): the game's
+   NodeNameStreamGetSize (111e80) calls strlen through the pointer at 8251d0 */
+#define rwsprintf RWSRCGLOBAL(stringFuncs).vecSprintf
+#define rwstrcpy(_dst, _src) RWSRCGLOBAL(stringFuncs).vecStrcpy(_dst, _src)
+#define rwstrlen(_str) RWSRCGLOBAL(stringFuncs).vecStrlen(_str)
+#define rwstrcmp(_s1, _s2) RWSRCGLOBAL(stringFuncs).vecStrcmp(_s1, _s2)
+#define rwstrcat(_dst, _src) RWSRCGLOBAL(stringFuncs).vecStrcat(_dst, _src)
+#define rwstrchr(_str, _c) RWSRCGLOBAL(stringFuncs).vecStrchr(_str, _c)
+#define rwsscanf RWSRCGLOBAL(stringFuncs).vecSscanf
 #define rwPI ((RwReal)(3.1415926535f))
 
 /* vectors, matrices, colours */
@@ -274,7 +277,6 @@ struct RwGlobals
 };
 /* the PS2 build's globals are a static struct (8250b0: RwTexDictionaryGtaStreamRead1's native texture read calls
    through 825160, stdFunc[rwSTANDARDNATIVETEXTUREREAD], directly), not the PC's allocated RwEngineInstance */
-extern RwGlobals RwEngineInstance;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -282,7 +284,11 @@ extern RwFileFunctions *RwOsGetFileInterface(void);
 #ifdef __cplusplus
 }
 #endif
-#define RWSRCGLOBAL(variable) (RwEngineInstance.variable)
+/* RenderWare's RWGLOBALSIZE build: the instance is the array ourGlobals; the string vectors at 0xf0 (8251d0 is
+   vecStrlen) and the memory functions at 0x134 (rwmalloc 8251e4) confirm the members before them */
+extern RwUInt32 ourGlobals[];
+#define RwEngineInstance ourGlobals
+#define RWSRCGLOBAL(variable) (((RwGlobals *)RwEngineInstance)->variable)
 
 #define RwMalloc(_s, _h) ((RWSRCGLOBAL(memoryFuncs).rwmalloc)((_s), (_h)))
 #define RwFree(_p) ((RWSRCGLOBAL(memoryFuncs).rwfree)((_p)))

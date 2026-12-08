@@ -98,7 +98,7 @@ glabel func_00264BC0
     /* 164E90 00264D10 0000228E */  lw         $v0, 0x0($s1)
     /* 164E94 00264D14 01000524 */  addiu      $a1, $zero, 0x1
     /* 164E98 00264D18 B404448C */  lw         $a0, 0x4B4($v0)
-    /* 164E9C 00264D1C 3007120C */  jal        func_00481CC0
+    /* 164E9C 00264D1C 3007120C */  jal        ClearTasks__16CPedIntelligenceFbb
     /* 164EA0 00264D20 2D300000 */   daddu     $a2, $zero, $zero
     /* 164EA4 00264D24 0000248E */  lw         $a0, 0x0($s1)
     /* 164EA8 00264D28 A5048290 */  lbu        $v0, 0x4A5($a0)

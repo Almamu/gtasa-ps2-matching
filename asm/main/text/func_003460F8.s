@@ -11,8 +11,8 @@ nonmatching func_003460F8, 0x1C
 
 glabel func_003460F8
     /* 246278 003460F8 7810858F */  lw         $a1, %gp_rel(D_0066C268)($gp)
-    /* 24627C 003460FC 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 246280 00346100 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 24627C 003460FC 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 246280 00346100 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 246284 00346104 01000224 */  addiu      $v0, $zero, 0x1
     /* 246288 00346108 2128A300 */  addu       $a1, $a1, $v1
     /* 24628C 0034610C 0800E003 */  jr         $ra

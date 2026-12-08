@@ -28,9 +28,9 @@ glabel func_0036AF88
     /* 26B144 0036AFC4 04000624 */  addiu      $a2, $zero, 0x4
     /* 26B148 0036AFC8 4ED70C0C */  jal        func_00335D38
     /* 26B14C 0036AFCC 09042935 */   ori       $t1, $t1, (0x40409 & 0xFFFF)
-    /* 26B150 0036AFD0 8200033C */  lui        $v1, %hi(D_008250B0)
+    /* 26B150 0036AFD0 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 26B154 0036AFD4 8011858F */  lw         $a1, %gp_rel(D_0066C370)($gp)
-    /* 26B158 0036AFD8 B0507024 */  addiu      $s0, $v1, %lo(D_008250B0)
+    /* 26B158 0036AFD8 B0507024 */  addiu      $s0, $v1, %lo(ourGlobals)
     /* 26B15C 0036AFDC 2118B000 */  addu       $v1, $a1, $s0
     /* 26B160 0036AFE0 05004014 */  bnez       $v0, .L0036AFF8
     /* 26B164 0036AFE4 000062AC */   sw        $v0, 0x0($v1)

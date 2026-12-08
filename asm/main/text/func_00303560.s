@@ -185,7 +185,7 @@ glabel FireTruckControl__11CAutomobileFP5CFire
     /* 203960 003037E0 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 203964 003037E4 D823090C */  jal        GetPad__4CPadFi
     /* 203968 003037E8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 20396C 003037EC 4C24090C */  jal        func_00249130
+    /* 20396C 003037EC 4C24090C */  jal        GetCarGunLeftRight__4CPadFv
     /* 203970 003037F0 2D204000 */   daddu     $a0, $v0, $zero
     /* 203974 003037F4 00008244 */  mtc1       $v0, $f0
     /* 203978 003037F8 4C3D023C */  lui        $v0, (0x3D4CCCCD >> 16)
@@ -203,7 +203,7 @@ glabel FireTruckControl__11CAutomobileFP5CFire
     /* 2039A8 00303828 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2039AC 0030382C D823090C */  jal        GetPad__4CPadFi
     /* 2039B0 00303830 2D200000 */   daddu     $a0, $zero, $zero
-    /* 2039B4 00303834 2824090C */  jal        func_002490A0
+    /* 2039B4 00303834 2824090C */  jal        GetCarGunUpDown__4CPadFv
     /* 2039B8 00303838 2D204000 */   daddu     $a0, $v0, $zero
     /* 2039BC 0030383C 00008244 */  mtc1       $v0, $f0
     /* 2039C0 00303840 A33C023C */  lui        $v0, (0x3CA3D70A >> 16)

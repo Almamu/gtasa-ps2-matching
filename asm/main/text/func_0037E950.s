@@ -75,7 +75,7 @@ glabel func_0037E950
     /* 27EBBC 0037EA3C 2D106002 */  daddu      $v0, $s3, $zero
   .L0037EA40:
     /* 27EBC0 0037EA40 35004014 */  bnez       $v0, .L0037EB18
-    /* 27EBC4 0037EA44 8200033C */   lui       $v1, %hi(D_008250B0)
+    /* 27EBC4 0037EA44 8200033C */   lui       $v1, %hi(ourGlobals)
     /* 27EBC8 0037EA48 0000728E */  lw         $s2, 0x0($s3)
     /* 27EBCC 0037EA4C 39014052 */  beql       $s2, $zero, .L0037EF34
     /* 27EBD0 0037EA50 080060AE */   sw        $zero, 0x8($s3)
@@ -127,14 +127,14 @@ glabel func_0037E950
     /* 27EC7C 0037EAFC F2FF2016 */  bnez       $s1, .L0037EAC8
     /* 27EC80 0037EB00 10001026 */   addiu     $s0, $s0, 0x10
   .L0037EB04:
-    /* 27EC84 0037EB04 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 27EC84 0037EB04 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 27EC88 0037EB08 2D204002 */  daddu      $a0, $s2, $zero
-    /* 27EC8C 0037EB0C B0504324 */  addiu      $v1, $v0, %lo(D_008250B0)
+    /* 27EC8C 0037EB0C B0504324 */  addiu      $v1, $v0, %lo(ourGlobals)
     /* 27EC90 0037EB10 04010010 */  b          .L0037EF24
     /* 27EC94 0037EB14 3801628C */   lw        $v0, 0x138($v1)
   .L0037EB18:
     /* 27EC98 0037EB18 3800A48F */  lw         $a0, 0x38($sp)
-    /* 27EC9C 0037EB1C B0507024 */  addiu      $s0, $v1, %lo(D_008250B0)
+    /* 27EC9C 0037EB1C B0507024 */  addiu      $s0, $v1, %lo(ourGlobals)
     /* 27ECA0 0037EB20 0100053C */  lui        $a1, (0x10501 >> 16)
     /* 27ECA4 0037EB24 3401028E */  lw         $v0, 0x134($s0)
     /* 27ECA8 0037EB28 80200400 */  sll        $a0, $a0, 2
@@ -202,9 +202,9 @@ glabel func_0037E950
     /* 27ED94 0037EC14 F2FF2016 */  bnez       $s1, .L0037EBE0
     /* 27ED98 0037EC18 10001026 */   addiu     $s0, $s0, 0x10
   .L0037EC1C:
-    /* 27ED9C 0037EC1C 8200023C */  lui        $v0, %hi(D_008250B0)
+    /* 27ED9C 0037EC1C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 27EDA0 0037EC20 2D204002 */  daddu      $a0, $s2, $zero
-    /* 27EDA4 0037EC24 B0504324 */  addiu      $v1, $v0, %lo(D_008250B0)
+    /* 27EDA4 0037EC24 B0504324 */  addiu      $v1, $v0, %lo(ourGlobals)
     /* 27EDA8 0037EC28 BE000010 */  b          .L0037EF24
     /* 27EDAC 0037EC2C 3801628C */   lw        $v0, 0x138($v1)
   .L0037EC30:
@@ -440,8 +440,8 @@ glabel func_0037E950
     /* 27F0FC 0037EF7C 34FF6054 */  bnel       $v1, $zero, .L0037EC50
     /* 27F100 0037EF80 0000438E */   lw        $v1, 0x0($s2)
   .L0037EF84:
-    /* 27F104 0037EF84 8200023C */  lui        $v0, %hi(D_008250B0)
-    /* 27F108 0037EF88 B0504324 */  addiu      $v1, $v0, %lo(D_008250B0)
+    /* 27F104 0037EF84 8200023C */  lui        $v0, %hi(ourGlobals)
+    /* 27F108 0037EF88 B0504324 */  addiu      $v1, $v0, %lo(ourGlobals)
     /* 27F10C 0037EF8C 3801628C */  lw         $v0, 0x138($v1)
     /* 27F110 0037EF90 09F84000 */  jalr       $v0
     /* 27F114 0037EF94 2D202002 */   daddu     $a0, $s1, $zero

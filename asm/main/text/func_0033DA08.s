@@ -21,8 +21,8 @@ glabel RwCameraDestroy
     /* 23DBA8 0033DA28 FE1A0D0C */  jal        func_00346BF8
     /* 23DBAC 0033DA2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 23DBB0 0033DA30 5810868F */  lw         $a2, %gp_rel(D_0066C248)($gp)
-    /* 23DBB4 0033DA34 8200033C */  lui        $v1, %hi(D_008250B0)
-    /* 23DBB8 0033DA38 B0506324 */  addiu      $v1, $v1, %lo(D_008250B0)
+    /* 23DBB4 0033DA34 8200033C */  lui        $v1, %hi(ourGlobals)
+    /* 23DBB8 0033DA38 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 23DBBC 0033DA3C 2D280002 */  daddu      $a1, $s0, $zero
     /* 23DBC0 0033DA40 2130C300 */  addu       $a2, $a2, $v1
     /* 23DBC4 0033DA44 4801628C */  lw         $v0, 0x148($v1)

@@ -562,7 +562,7 @@ glabel InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 6AE04 0016AC84 06004014 */  bnez       $v0, .L0016ACA0
     /* 6AE08 0016AC88 0C000424 */   addiu     $a0, $zero, 0xC
     /* 6AE0C 0016AC8C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 6AE10 0016AC90 6CB4080C */  jal        func_0022D1B0
+    /* 6AE10 0016AC90 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 6AE14 0016AC94 2D302002 */   daddu     $a2, $s1, $zero
     /* 6AE18 0016AC98 14000010 */  b          .L0016ACEC
     /* 6AE1C 0016AC9C 33000224 */   addiu     $v0, $zero, 0x33
@@ -578,14 +578,14 @@ glabel InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 6AE40 0016ACC0 2D284002 */   daddu     $a1, $s2, $zero
     /* 6AE44 0016ACC4 10000424 */  addiu      $a0, $zero, 0x10
     /* 6AE48 0016ACC8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 6AE4C 0016ACCC 6CB4080C */  jal        func_0022D1B0
+    /* 6AE4C 0016ACCC 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 6AE50 0016ACD0 2D302002 */   daddu     $a2, $s1, $zero
     /* 6AE54 0016ACD4 04000010 */  b          .L0016ACE8
     /* 6AE58 0016ACD8 00000000 */   nop
   .L0016ACDC:
     /* 6AE5C 0016ACDC 2D284002 */  daddu      $a1, $s2, $zero
   .L0016ACE0:
-    /* 6AE60 0016ACE0 6CB4080C */  jal        func_0022D1B0
+    /* 6AE60 0016ACE0 6CB4080C */  jal        ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 6AE64 0016ACE4 2D302002 */   daddu     $a2, $s1, $zero
   .L0016ACE8:
     /* 6AE68 0016ACE8 33000224 */  addiu      $v0, $zero, 0x33

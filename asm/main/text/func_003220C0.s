@@ -27,7 +27,7 @@ glabel func_003220C0
     /* 222278 003220F8 000062E4 */  swc1       $f2, 0x0($v1)
     /* 22227C 003220FC 040061E4 */  swc1       $f1, 0x4($v1)
     /* 222280 00322100 080060E4 */  swc1       $f0, 0x8($v1)
-    /* 222284 00322104 3408948F */  lw         $s4, %gp_rel(D_0066BA24)($gp)
+    /* 222284 00322104 3408948F */  lw         $s4, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 222288 00322108 E00F848F */  lw         $a0, %gp_rel(D_0066C1D0)($gp)
     /* 22228C 0032210C 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 222290 00322110 E8038324 */  addiu      $v1, $a0, 0x3E8
