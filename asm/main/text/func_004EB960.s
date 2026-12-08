@@ -21,8 +21,8 @@ glabel func_004EB960
     /* 3EBB00 004EB980 702B4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexPartnerShove)
     /* 3EBB04 004EB984 14002012 */  beqz       $s1, .L004EB9D8
     /* 3EBB08 004EB988 000022AE */   sw        $v0, 0x0($s1)
-    /* 3EBB0C 004EB98C 6600023C */  lui        $v0, %hi(D_00662CB0)
-    /* 3EBB10 004EB990 B02C4224 */  addiu      $v0, $v0, %lo(D_00662CB0)
+    /* 3EBB0C 004EB98C 6600023C */  lui        $v0, %hi(__vt__19CTaskComplexPartner)
+    /* 3EBB10 004EB990 B02C4224 */  addiu      $v0, $v0, %lo(__vt__19CTaskComplexPartner)
     /* 3EBB14 004EB994 000022AE */  sw         $v0, 0x0($s1)
     /* 3EBB18 004EB998 3800248E */  lw         $a0, 0x38($s1)
     /* 3EBB1C 004EB99C 06008010 */  beqz       $a0, .L004EB9B8

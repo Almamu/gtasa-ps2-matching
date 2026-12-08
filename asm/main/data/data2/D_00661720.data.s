@@ -9,7 +9,7 @@ nonmatching __vt__24CTaskComplexKillCriminal
 dlabel __vt__24CTaskComplexKillCriminal
     /* 5618A0 00661720 00000000 */ .word 0x00000000
     /* 5618A4 00661724 00000000 */ .word 0x00000000
-    /* 5618A8 00661728 E0D44600 */ .word func_0046D4E0
+    /* 5618A8 00661728 E0D44600 */ .word __dt__24CTaskComplexKillCriminalFv
     /* 5618AC 0066172C 60174700 */ .word Clone__24CTaskComplexKillCriminalCFv
     /* 5618B0 00661730 70B02B00 */ .word func_002BB070
     /* 5618B4 00661734 80B02B00 */ .word func_002BB080

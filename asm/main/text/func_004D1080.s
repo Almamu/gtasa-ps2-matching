@@ -1446,7 +1446,7 @@ glabel func_004D1080
     /* 3D2648 004D24C8 B8E0258C */  lw         $a1, %lo(D_006FE0B8)($at)
     /* 3D264C 004D24CC 0400A004 */  bltz       $a1, .L004D24E0
     /* 3D2650 004D24D0 2D880000 */   daddu     $s1, $zero, $zero
-    /* 3D2654 004D24D4 2807110C */  jal        func_00441CA0
+    /* 3D2654 004D24D4 2807110C */  jal        ComputeTargetDoorToEnterAsPassenger__13CCarEnterExitFRC8CVehiclei
     /* 3D2658 004D24D8 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D265C 004D24DC 2D884000 */  daddu      $s1, $v0, $zero
   .L004D24E0:
@@ -2406,7 +2406,7 @@ glabel func_004D1080
     /* 3D33E8 004D3268 B8E0248C */   lw        $a0, %lo(D_006FE0B8)($at)
     /* 3D33EC 004D326C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D33F0 004D3270 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3D33F4 004D3274 AC80060C */  jal        func_001A02B0
+    /* 3D33F4 004D3274 AC80060C */  jal        SetPedTypeAsAcquaintance__8CPedTypeFiiUi
     /* 3D33F8 004D3278 2D304000 */   daddu     $a2, $v0, $zero
     /* 3D33FC 004D327C 6C040010 */  b          .L004D4430
     /* 3D3400 004D3280 2D100000 */   daddu     $v0, $zero, $zero
@@ -2423,7 +2423,7 @@ glabel func_004D1080
     /* 3D3428 004D32A8 B8E0248C */   lw        $a0, %lo(D_006FE0B8)($at)
     /* 3D342C 004D32AC 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D3430 004D32B0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3D3434 004D32B4 C880060C */  jal        func_001A0320
+    /* 3D3434 004D32B4 C880060C */  jal        ClearPedTypeAsAcquaintance__8CPedTypeFiiUi
     /* 3D3438 004D32B8 2D304000 */   daddu     $a2, $v0, $zero
     /* 3D343C 004D32BC 5C040010 */  b          .L004D4430
     /* 3D3440 004D32C0 2D100000 */   daddu     $v0, $zero, $zero

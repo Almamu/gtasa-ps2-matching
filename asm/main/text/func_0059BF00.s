@@ -652,7 +652,7 @@ glabel func_0059BF00
     /* 49C9B0 0059C830 53000010 */  b          .L0059C980
     /* 49C9B4 0059C834 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0059C838
-    /* 49C9B8 0059C838 8C9B130C */  jal        func_004E6E30
+    /* 49C9B8 0059C838 8C9B130C */  jal        GetRidOfPlayerProstitute__29CTaskComplexProstituteSolicitFv
     /* 49C9BC 0059C83C 00000000 */   nop
     /* 49C9C0 0059C840 4F000010 */  b          .L0059C980
     /* 49C9C4 0059C844 2D100000 */   daddu     $v0, $zero, $zero

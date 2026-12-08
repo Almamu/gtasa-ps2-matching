@@ -32,7 +32,7 @@ glabel SetupPeds__15InteriorGroup_cFv
     /* 40AF88 0050AE08 01000324 */  addiu      $v1, $zero, 0x1
     /* 40AF8C 0050AE0C 0600A314 */  bne        $a1, $v1, .L0050AE28
     /* 40AF90 0050AE10 00000000 */   nop
-    /* 40AF94 0050AE14 7C2C140C */  jal        func_0050B1F0
+    /* 40AF94 0050AE14 7C2C140C */  jal        SetupShopPeds__15InteriorGroup_cFv
     /* 40AF98 0050AE18 00000000 */   nop
     /* 40AF9C 0050AE1C 08000010 */  b          .L0050AE40
     /* 40AFA0 0050AE20 00000000 */   nop

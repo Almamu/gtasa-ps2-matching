@@ -90,7 +90,7 @@ glabel func_00895380
     /* 7B30 008954B0 4C02A28F */  lw         $v0, 0x24C($sp)
     /* 7B34 008954B4 140022AE */  sw         $v0, 0x14($s1)
     /* 7B38 008954B8 4802A28F */  lw         $v0, 0x248($sp)
-    /* 7B3C 008954BC 680D100C */  jal        func_004035A0
+    /* 7B3C 008954BC 680D100C */  jal        GetComboType__16CTaskSimpleFightFPc
     /* 7B40 008954C0 6F0022A2 */   sb        $v0, 0x6F($s1)
     /* 7B44 008954C4 6E0022A2 */  sb         $v0, 0x6E($s1)
     /* 7B48 008954C8 6001A427 */  addiu      $a0, $sp, 0x160

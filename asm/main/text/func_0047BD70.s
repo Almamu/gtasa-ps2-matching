@@ -74,7 +74,7 @@ glabel func_0047BD70
     /* 37BFD4 0047BE54 00000000 */   nop
     /* 37BFD8 0047BE58 39004010 */  beqz       $v0, .L0047BF40
     /* 37BFDC 0047BE5C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 37BFE0 0047BE60 70F1110C */  jal        func_0047C5C0
+    /* 37BFE0 0047BE60 70F1110C */  jal        CanJoinLARiot__23CPedAcquaintanceScannerFRC4CPedRC4CPed
     /* 37BFE4 0047BE64 2D284002 */   daddu     $a1, $s2, $zero
     /* 37BFE8 0047BE68 35004010 */  beqz       $v0, .L0047BF40
     /* 37BFEC 0047BE6C 00000000 */   nop

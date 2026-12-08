@@ -48,7 +48,7 @@ glabel ComputeResponseVehicleDamage__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
   .L00493008:
     /* 393188 00493008 2D20A000 */  daddu      $a0, $a1, $zero
     /* 39318C 0049300C 2D282001 */  daddu      $a1, $t1, $zero
-    /* 393190 00493010 9C4D120C */  jal        func_00493670
+    /* 393190 00493010 9C4D120C */  jal        ComputeKillPlayerBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 393194 00493014 01000724 */   addiu     $a3, $zero, 0x1
     /* 393198 00493018 0F000010 */  b          .L00493058
     /* 39319C 0049301C 00000000 */   nop
@@ -60,7 +60,7 @@ glabel ComputeResponseVehicleDamage__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 3931B0 00493030 09000010 */  b          .L00493058
     /* 3931B4 00493034 00000000 */   nop
   .L00493038:
-    /* 3931B8 00493038 6C52120C */  jal        func_004949B0
+    /* 3931B8 00493038 6C52120C */  jal        ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 3931BC 0049303C 00000000 */   nop
     /* 3931C0 00493040 05000010 */  b          .L00493058
     /* 3931C4 00493044 00000000 */   nop

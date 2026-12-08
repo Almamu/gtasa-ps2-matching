@@ -148,7 +148,7 @@ glabel RemoveWeaponWhenEnteringVehicle__4CPedFi
     /* 99D70 00199BF0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99D74 00199BF4 01000524 */   addiu     $a1, $zero, 0x1
     /* 99D78 00199BF8 0C00458C */  lw         $a1, 0xC($v0)
-    /* 99D7C 00199BFC E061060C */  jal        func_00198780
+    /* 99D7C 00199BFC E061060C */  jal        AddWeaponModel__4CPedFi
     /* 99D80 00199C00 2D204002 */   daddu     $a0, $s2, $zero
     /* 99D84 00199C04 0D000010 */  b          .L00199C3C
     /* 99D88 00199C08 3000BFDF */   ld        $ra, 0x30($sp)

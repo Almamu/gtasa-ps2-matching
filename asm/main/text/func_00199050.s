@@ -152,7 +152,7 @@ glabel GiveWeapon__4CPedF11eWeaponTypeUib
     /* 993D0 00199250 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 993D4 00199254 01000524 */   addiu     $a1, $zero, 0x1
     /* 993D8 00199258 0C00458C */  lw         $a1, 0xC($v0)
-    /* 993DC 0019925C E061060C */  jal        func_00198780
+    /* 993DC 0019925C E061060C */  jal        AddWeaponModel__4CPedFi
     /* 993E0 00199260 2D208002 */   daddu     $a0, $s4, $zero
   .L00199264:
     /* 993E4 00199264 21181402 */  addu       $v1, $s0, $s4

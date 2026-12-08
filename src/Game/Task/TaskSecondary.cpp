@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 #include "TaskSecondary.h"
 #include "TaskAnims.h"
 #include "TaskBasic.h"
@@ -111,12 +113,14 @@ void CTaskSimpleShakeFist::FinishAnimShakeFistCB(CAnimBlendAssociation *pAnim, v
     p->m_bIsFinished = true;
 }
 
+#pragma auto_inline off
 CTaskSimpleFacial::CTaskSimpleFacial(int32 type, int32 time)
     : CTaskSimple()
 {
     m_duration = time;
     m_type = type;
 }
+#pragma auto_inline on
 
 CTaskSimpleFacial::~CTaskSimpleFacial()
 {
@@ -202,6 +206,7 @@ AnimationId CTaskSimpleFacial::GetAnimId(int32 type)
     return (AnimationId)-1;
 }
 
+#pragma auto_inline off
 CTaskComplexFacial::CTaskComplexFacial()
     : CTaskComplex()
 {
@@ -211,6 +216,7 @@ CTaskComplexFacial::CTaskComplexFacial()
     m_talkingLastFrame = false;
     m_stopAll = false;
 }
+#pragma auto_inline on
 
 CTaskComplexFacial::~CTaskComplexFacial()
 {
@@ -850,6 +856,7 @@ void CTaskSimpleHoldEntity::FinishAnimHoldEntityCB(CAnimBlendAssociation *pAnim,
     p->m_bIsFinished = true;
 }
 
+#pragma auto_inline off
 CTaskSimplePickUpEntity::CTaskSimplePickUpEntity(CEntity *pEntity, const CVector *pVecOffset, uint8 nBone,
                                                  uint8 nOrientateFlags, AnimationId nAnimId, AssocGroupId nAnimGroup,
                                                  float fTimeToAttach)
@@ -858,6 +865,7 @@ CTaskSimplePickUpEntity::CTaskSimplePickUpEntity(CEntity *pEntity, const CVector
       m_vecTargetOffset(0.0f, 0.0f, 0.0f)
 {
 }
+#pragma auto_inline on
 
 CTaskSimplePickUpEntity::CTaskSimplePickUpEntity(CEntity *pEntity, const CVector *pVecOffset, uint8 nBone,
                                                  uint8 nOrientateFlags, const char *pAnimName,
@@ -909,6 +917,7 @@ CTaskSimplePutDownEntity::CTaskSimplePutDownEntity()
 {
 }
 
+#pragma auto_inline off
 CTaskComplexGoPickUpEntity::CTaskComplexGoPickUpEntity(CEntity *pEntity, AssocGroupId nAnimGroup)
     : CTaskComplex(),
       m_pHoldEntity(pEntity),
@@ -921,6 +930,7 @@ CTaskComplexGoPickUpEntity::CTaskComplexGoPickUpEntity(CEntity *pEntity, AssocGr
     m_nStartTime = 0;
     m_bAnimsReferenced = false;
 }
+#pragma auto_inline on
 
 CTaskComplexGoPickUpEntity::~CTaskComplexGoPickUpEntity()
 {

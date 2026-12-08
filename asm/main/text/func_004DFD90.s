@@ -75,8 +75,8 @@ glabel func_004DFD90
     /* 3DFFF8 004DFE78 30006624 */  addiu      $a2, $v1, 0x30
   .L004DFE7C:
     /* 3DFFFC 004DFE7C 0000C0C4 */  lwc1       $f0, 0x0($a2)
-    /* 3E0000 004DFE80 6500053C */  lui        $a1, %hi(D_00651890)
-    /* 3E0004 004DFE84 9018A524 */  addiu      $a1, $a1, %lo(D_00651890)
+    /* 3E0000 004DFE80 6500053C */  lui        $a1, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
+    /* 3E0004 004DFE84 9018A524 */  addiu      $a1, $a1, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3E0008 004DFE88 EFFF0324 */  addiu      $v1, $zero, -0x11
     /* 3E000C 004DFE8C 10000464 */  daddiu     $a0, $zero, 0x10
     /* 3E0010 004DFE90 140000E6 */  swc1       $f0, 0x14($s0)
@@ -110,8 +110,8 @@ glabel func_004DFD90
     /* 3E007C 004DFEFC 1A00A010 */  beqz       $a1, .L004DFF68
     /* 3E0080 004DFF00 00000000 */   nop
     /* 3E0084 004DFF04 3C000392 */  lbu        $v1, 0x3C($s0)
-    /* 3E0088 004DFF08 6500023C */  lui        $v0, %hi(D_00651890)
-    /* 3E008C 004DFF0C 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
+    /* 3E0088 004DFF08 6500023C */  lui        $v0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
+    /* 3E008C 004DFF0C 90184224 */  addiu      $v0, $v0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3E0090 004DFF10 2000A627 */  addiu      $a2, $sp, 0x20
     /* 3E0094 004DFF14 C0180300 */  sll        $v1, $v1, 3
     /* 3E0098 004DFF18 21104300 */  addu       $v0, $v0, $v1

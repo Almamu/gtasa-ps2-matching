@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "EventHandler.h"
 #include "../Audio/PC/GlobalSpeechContexts.h"
 #include "../Core/Timer.h"
@@ -3130,7 +3131,8 @@ void CEventHandler::ComputeAttractorResponse(CEvent *pEvent, CTask *pTaskActive,
     const CEventAttractor *pEventAttractor = (const CEventAttractor *)pEvent;
     C2dEffect *pEffect = pEventAttractor->GetEffect();
     CEntity *pEntity = pEventAttractor->GetEntity();
-    if (pEvent->GetEventType() == CEventTypes::EVENT_ATTRACTOR && pEntity == NULL)
+    // through the cast pointer: the PS2 passes its saved copy (3f76a4)
+    if (pEventAttractor->GetEventType() == CEventTypes::EVENT_ATTRACTOR && pEntity == NULL)
     {
         return;
     }

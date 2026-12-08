@@ -109,6 +109,7 @@ main:
   - FindTaskByType__12CTaskManagerCFii
   - FlushImmediately__12CTaskManagerFv
   - GetActiveTask__12CTaskManagerCFv
+  - GetSimplestActiveTask__12CTaskManagerCFv
   - GetSimplestTask__12CTaskManagerCFi
   - GetSimplestTask__12CTaskManagerFP5CTask
   - GetTaskSecondary__12CTaskManagerCFi
@@ -283,6 +284,7 @@ main:
   - GetItemIndex__9CShoppingFUi
   - GetKey__9CShoppingFPCci
   - GetNameTag__9CShoppingFUi
+  - GetPriceSectionFromName__9CShoppingFPCc
   - GetPrice__9CShoppingFUi
   - GetStatFromChangingStatIndex__Fi
   - HasPlayerBought__9CShoppingFUi
@@ -796,26 +798,30 @@ main:
   matched:
   - ClearAcquaintances__13CAcquaintanceFi
   - ClearAsAcquaintance__13CAcquaintanceFiUi
+  - ClearPedTypeAcquaintances__8CPedTypeFii
+  - ClearPedTypeAsAcquaintance__8CPedTypeFiiUi
   - GetAcquaintances__13CAcquaintanceCFi
   - GetPedFlag__8CPedTypeFi
   - GetPedStatType__9CPedStatsFPc
   - GetPedTypeAcquaintances__8CPedTypeFi
+  - GetPedTypeAcquaintances__8CPedTypeFii
   - Initialise__8CPedTypeFv
   - LoadPedData__8CPedTypeFv
   - PoliceDontCareAboutCrimesAgainstPedType__8CPedTypeFi
   - SetAcquaintances__13CAcquaintanceFiUi
   - SetAsAcquaintance__13CAcquaintanceFiUi
+  - SetPedTypeAsAcquaintance__8CPedTypeFiiUi
   - __ct__8CPedTypeFv
   - __dt__8CPedTypeFv
   constants:
-    '@1346': 0x00665150
-    '@1347': 0x005F8F50
-    '@1348': 0x00665154
-    '@1349': 0x00665158
-    '@1350': 0x00665160
-    '@1351': 0x00665168
-    '@1352': 0x00665170
-    '@1353': 0x00665178
+    '@1343': 0x00665150
+    '@1344': 0x005F8F50
+    '@1345': 0x00665154
+    '@1346': 0x00665158
+    '@1347': 0x00665160
+    '@1348': 0x00665168
+    '@1349': 0x00665170
+    '@1350': 0x00665178
 - src: src/Game/Peds/pedplacement.cpp
   matched:
   - FindZCoorForPed__13CPedPlacementFP7CVector
@@ -926,7 +932,13 @@ main:
     pRecorder$4022: 0x0066C504
 - src: src/Game/Task/TaskAnims.cpp
   matched:
+  - Clone__18CTaskSimpleRunAnimCFv
   - Clone__23CTaskSimpleRunNamedAnimCFv
+  - Clone__23CTaskSimpleRunTimedAnimCFv
+  - Clone__29CTaskSimplePlayHandSignalAnimCFv
+  - Clone__30CTaskComplexPlayHandSignalAnimCFv
+  - ControlSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
+  - CreateFirstSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
   - CreateNextSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
   - FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv
   - FinishRunAnimMovePedCB__23CTaskSimpleRunNamedAnimFP21CAnimBlendAssociationPv
@@ -940,25 +952,41 @@ main:
   - StartAnim__23CTaskSimpleRunTimedAnimFP4CPed
   - StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
   - __ct__15CTaskSimpleAnimFb
+  - __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfb
+  - __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
+  - __ct__23CTaskSimpleRunNamedAnimFPCcPCcifibbbb
+  - __ct__23CTaskSimpleRunTimedAnimF12AssocGroupId11AnimationIdffib
+  - __ct__23CTaskSimpleRunTimedAnimF12AssocGroupId11AnimationIdffiiPCcb
   - __ct__30CTaskComplexPlayHandSignalAnimF11AnimationIdf
   - __dt__15CTaskSimpleAnimFv
+  - __dt__23CTaskSimpleRunNamedAnimFv
+  - __dt__29CTaskSimplePlayHandSignalAnimFv
   - __dt__30CTaskComplexPlayHandSignalAnimFv
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@10891': 0x00667EF8
 - src: src/Game/Task/TaskEmergencyServices.cpp
   matched:
   - Clone__17CTaskSimpleAbseilCFv
+  - Clone__18CTaskSimpleGiveCPRCFv
+  - Clone__23CTaskComplexUseSwatRopeCFv
   - Clone__23CTaskComplexWanderMedicCFv
+  - Clone__26CTaskComplexDriveFireTruckCFv
+  - Clone__32CTaskComplexMedicTreatInjuredPedCFv
   - ControlSubTask__23CTaskComplexUseSwatRopeFP4CPed
   - ControlSubTask__25CTaskComplexTreatAccidentFP4CPed
   - ControlSubTask__26CTaskComplexUseWaterCannonFP4CPed
   - CreateFirstSubTask__23CTaskComplexUseSwatRopeFP4CPed
   - CreateFirstSubTask__25CTaskComplexTreatAccidentFP4CPed
   - CreateFirstSubTask__26CTaskComplexUseWaterCannonFP4CPed
+  - CreateFirstSubTask__32CTaskComplexMedicTreatInjuredPedFP4CPed
   - CreateNextSubTask__23CTaskComplexUseSwatRopeFP4CPed
   - CreateNextSubTask__25CTaskComplexTreatAccidentFP4CPed
   - CreateNextSubTask__26CTaskComplexDriveFireTruckFP4CPed
   - CreateSubTask__23CTaskComplexUseSwatRopeCFiP4CPed
+  - CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
   - CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
+  - CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
   - ExtinguishFire__26CTaskComplexUseWaterCannonFP4CPed
   - FinishGiveCPRAnimCB__18CTaskSimpleGiveCPRFP21CAnimBlendAssociationPv
   - GetNearestAccident__32CTaskComplexMedicTreatInjuredPedFRC7CVector
@@ -971,6 +999,8 @@ main:
   - __ct__26CTaskComplexUseWaterCannonFP5CFire
   - __ct__32CTaskComplexMedicTreatInjuredPedFP8CVehicleP4CPedb
   - __dt__18CTaskSimpleGiveCPRFv
+  - __dt__26CTaskComplexDriveFireTruckFv
+  - __dt__32CTaskComplexMedicTreatInjuredPedFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
     '@11103': 0x006255C0
@@ -986,6 +1016,7 @@ main:
   - CreateFirstSubTask__18CTaskComplexFacialFP4CPed
   - CreateNextSubTask__18CTaskComplexFacialFP4CPed
   - CreateNextSubTask__26CTaskComplexGoPickUpEntityFP4CPed
+  - FinishAnimHoldEntityCB__21CTaskSimpleHoldEntityFP21CAnimBlendAssociationPv
   - FinishAnimShakeFistCB__20CTaskSimpleShakeFistFP21CAnimBlendAssociationPv
   - ForceStopMove__15CTaskSimpleDuckFv
   - GetAnimId__17CTaskSimpleFacialFi
@@ -1024,17 +1055,17 @@ main:
   - __dt__35CTaskSimpleAffectSecondaryBehaviourFv
   constants:
     '@11448': 0x00651420
-    '@12156': 0x00663764
-    '@12856': 0x006637AC
-    '@12858': 0x00663758
-    '@12859': 0x006638FC
-    '@12860': 0x00663900
-    '@13507': 0x006639F4
-    '@13508': 0x00663A64
-    '@13509': 0x00663A68
+    '@12163': 0x00663764
+    '@12863': 0x006637AC
+    '@12865': 0x00663758
+    '@12866': 0x006638FC
+    '@12867': 0x00663900
+    '@13515': 0x006639F4
+    '@13516': 0x00663A64
+    '@13517': 0x00663A68
   shared:
-    '@12857': 0x00663798
-    '@12861': 0x00663360
+    '@12864': 0x00663798
+    '@12868': 0x00663360
 - src: src/Game/Vehicles/Bmx.cpp
   matched:
   - FindWheelWidth__4CBmxFb
@@ -1437,9 +1468,12 @@ main:
   - AttachMissionAudioToPed__12CAudioEngineFUcP4CPed
   - DoesAmbienceTrackOverrideRadio__12CAudioEngineFv
   - GetBeatInfo__12CAudioEngineFv
+  - GetBeatTrackStatus__12CAudioEngineFv
   - GetRadioStationListenTimes__12CAudioEngineFv
   - InitialisePostLoading__12CAudioEngineFv
+  - IsAmbienceTrackActive__12CAudioEngineFv
   - IsLoadingTuneActive__12CAudioEngineFv
+  - IsVehicleRadioActive__12CAudioEngineFv
   - PlayPreloadedBeatTrack__12CAudioEngineFUc
   - PreloadBeatTrack__12CAudioEngineFs
   - PreloadCutsceneTrack__12CAudioEngineFsUc
@@ -1458,11 +1492,13 @@ main:
   - Service__12CAudioEngineFv
   - SetEffectsFaderScalingFactor__12CAudioEngineFf
   - SetMusicFaderScalingFactor__12CAudioEngineFf
+  - SetNonStreamFaderScalingFactor__12CAudioEngineFf
   - StartRadio__12CAudioEngineFScSc
   - StopAmbienceTrack__12CAudioEngineFUc
   - StopBeatTrack__12CAudioEngineFv
   - StopCutsceneTrack__12CAudioEngineFUc
   - StopPoliceScanner__12CAudioEngineFUc
+  - StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
 - src: src/Game/Collision/ColAccel.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -1954,6 +1990,7 @@ main:
   - AffectsPed__23CEventBuildingCollisionCFP4CPed
   - AffectsPed__25CEventGotKnockedOverByCarCFP4CPed
   - AffectsPed__25CEventPotentialGetRunOverCFP4CPed
+  - AffectsPed__27CEventPotentialWalkIntoFireCFP4CPed
   - AffectsPed__30CEventPotentialWalkIntoVehicleCFP4CPed
   - BaseEventTakesPriorityOverBaseEvent__16CEventGroupEventCFRC16CEventGroupEvent
   - CalcSoundLevelIncrement__6CEventFff
@@ -2031,10 +2068,12 @@ main:
   - __dt__12CEventDamageFv
   - __dt__13CEventRevivedFv
   - __dt__17CEventVehicleDiedFv
+  - __dt__18CEventKnockOffBikeFv
   - __dt__19CEventDraggedOutCarFv
   - __dt__22CEventEditableResponseFv
   - __dt__22CEventVehicleHitAndRunFv
   - __dt__25CEventPedEnteredMyVehicleFv
+  - __dt__26CEventPlayerCommandToGroupFv
   - __dt__26CEventPotentialWalkIntoPedFv
   - __dt__6CEventFv
   constants:
@@ -2055,6 +2094,7 @@ main:
   - Clone__46CTaskComplexUseClosestFreeScriptedAttractorRunCFv
   - Clone__49CTaskComplexUseClosestFreeScriptedAttractorSprintCFv
   - ComputeAreaCodesResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
+  - ComputeAttractorResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeCarUpsideDownResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeCopCarBeingStolenResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeCreatePartnerTaskResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
@@ -2077,6 +2117,7 @@ main:
   - ComputeReviveResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeScriptCommandResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeSeenCopResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
+  - ComputeSeenPanickedPedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeSexyPedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeSexyVehicleResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeShotFiredResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
@@ -2086,16 +2127,18 @@ main:
   - ComputeVehicleDiedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeVehiclePotentialPassiveCollisionResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   - ComputeVehicleToStealResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
+  - GetCurrentEventType__13CEventHandlerCFv
   - GetCurrentEvent__20CEventHandlerHistoryCFv
   - IsRespondingToEvent__20CEventHandlerHistoryCFi
   - IsTemporaryEvent__13CEventHandlerFRC6CEvent
+  - RecordCurrentEvent__20CEventHandlerHistoryFP4CPedRC6CEvent
   - RegisterKill__13CEventHandlerFPC4CPedPC7CEntity11eWeaponTypeb
   - SetEventResponseTask__13CEventHandlerCFRC6CEvent
   - __ct__13CEventHandlerFP4CPed
   constants:
-    '@21129': 0x006251A0
-    '@23230': 0x006251E0
-    '@23231': 0x00625200
+    '@21401': 0x006251A0
+    '@23526': 0x006251E0
+    '@23527': 0x00625200
   shared:
     '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
     '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
@@ -2124,7 +2167,10 @@ main:
 - src: src/Game/Interiors/FurnitureManager.cpp
   matched:
   - AddSubGroup__16FurnitureGroup_cFiiiiiUcUcUc
+  - Exit__18FurnitureManager_cFv
+  - GetFurniture__18FurnitureManager_cFiisUc
   - GetFurniture__19FurnitureSubGroup_cFsUc
+  - GetRandomId__18FurnitureManager_cFiiUc
   - GetRandomId__19FurnitureSubGroup_cFUc
   - Init__16FurnitureGroup_cFv
   - __ct__19FurnitureSubGroup_cFv
@@ -2132,11 +2178,15 @@ main:
 - src: src/Game/Interiors/Interior.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - AddGotoPt__10Interior_cFiiff
+  - AddInteriorInfo__10Interior_cFiffiP7CEntity
+  - AddPickups__10Interior_cFv
   - CalcMatrix__10Interior_cFP5RwV3d
   - FindBoundingBox__10Interior_cFiiPiPiPiPiPi
   - FindEmptyTiles__10Interior_cFiiPiPi
   - Furnish__10Interior_cFv
   - GetFurnitureEntity__10Interior_cFP7CEntity
+  - GetRandomTile__10Interior_cFiPiPi
   - GetTileCentre__10Interior_cFffP5RwV3d
   - GetTileStatus__10Interior_cFii
   - PlaceFurnitureInCorner__10Interior_cFiiifiiiPiPiPiPiPi
@@ -2169,16 +2219,18 @@ main:
   - RemovePed__15InteriorGroup_cFP4CPed
   - SetupHousePeds__15InteriorGroup_cFv
   - SetupOfficePeds__15InteriorGroup_cFv
+  - SetupShopPeds__15InteriorGroup_cFv
   - Setup__15InteriorGroup_cFv
+  - UpdateOfficePeds__15InteriorGroup_cFv
   - Update__15InteriorGroup_cFv
   constants:
-    '@7867': 0x006685B0
-    '@8280': 0x00627498
-    '@8281': 0x006274A8
-    '@8282': 0x006274B8
-    '@8303': 0x006274C8
-    '@8304': 0x006274D8
-    '@8305': 0x006274E8
+    '@7868': 0x006685B0
+    '@8354': 0x00627498
+    '@8355': 0x006274A8
+    '@8356': 0x006274B8
+    '@8377': 0x006274C8
+    '@8378': 0x006274D8
+    '@8379': 0x006274E8
 - src: src/Game/Interiors/InteriorKitchen.cpp
   matched:
   - FurnishKitchen__10Interior_cFv
@@ -2197,10 +2249,12 @@ main:
   - FindStealableObjectId__17InteriorManager_cFii7CVector
   - GetBoundingBox__17InteriorManager_cFP7CEntityP7CVector
   - GetPedsInteriorGroup__17InteriorManager_cFP4CPed
+  - GetPedsInterior__17InteriorManager_cFP4CPed
   - GetVectorsInterior__17InteriorManager_cFP7CVector
   - HasInteriorHadStealDataSetup__17InteriorManager_cFP10Interior_c
   - IsGroupActive__17InteriorManager_cFi
   - IsInteriorEffectVisible__17InteriorManager_cFP9C2dEffectP7CEntity
+  - SetEntryExitPtr__17InteriorManager_cFP10CEntryExit
   - SetStealableObjectStolen__17InteriorManager_cFP7CEntityUc
   constants:
     '@5206': 0x00625D10
@@ -2410,7 +2464,14 @@ main:
 - src: src/Game/Peds/PedGroup.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - AddFollower__19CPedGroupMembershipFP4CPed
+  - AddMember__19CPedGroupMembershipFP4CPedi
+  - AllocateDefaultTasks__33CPedGroupDefaultTaskAllocatorChatCFP9CPedGroupP4CPed
+  - AllocateDefaultTasks__35CPedGroupDefaultTaskAllocatorRandomCFP9CPedGroupP4CPed
   - AllocateDefaultTasks__39CPedGroupDefaultTaskAllocatorStandStillCFP9CPedGroupP4CPed
+  - AllocateDefaultTasks__42CPedGroupDefaultTaskAllocatorFollowLimitedCFP9CPedGroupP4CPed
+  - AllocateDefaultTasks__43CPedGroupDefaultTaskAllocatorFollowAnyMeansCFP9CPedGroupP4CPed
+  - AllocateDefaultTasks__43CPedGroupDefaultTaskAllocatorSitInLeaderCarCFP9CPedGroupP4CPed
   - AppointNewLeader__19CPedGroupMembershipFv
   - CloneEditable__32CEventPlayerCommandToGroupAttackCFv
   - Clone__15CTaskSimpleChatCFv
@@ -2419,9 +2480,17 @@ main:
   - ComputeDrivebyResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
   - ComputeEventResponseTasks__18CGroupEventHandlerFRC16CEventGroupEventP9CPedGroup
   - ComputeEventResponseTasks__21CPedGroupIntelligenceFv
+  - ComputeHandSignalResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
+  - ComputeHassleSexyPedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
+  - ComputeKillPlayerBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
   - ComputeKillThreatsBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
+  - ComputeLeanOnVehicleResponse__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
+  - ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
+  - ComputeResponsLeaderQuitEnteringCar__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
   - ComputeResponseDanger__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
+  - ComputeResponseLeaderEnterExit__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
   - ComputeResponseSeenCop__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
+  - ComputeScriptCommandTasks__21CPedGroupIntelligenceFv
   - CountMembersExcludingLeader__19CPedGroupMembershipCFv
   - CountMembers__19CPedGroupMembershipCFv
   - FlushTasks__21CPedGroupIntelligenceFP12CPedTaskPairP4CPed
@@ -2436,6 +2505,9 @@ main:
   - GetTaskSlot__21CPedGroupIntelligenceCFP4CPedPC12CPedTaskPair
   - GetTask__21CPedGroupIntelligenceCFP4CPedPC12CPedTaskPair
   - Get__30CPedGroupDefaultTaskAllocatorsFi
+  - IsAnyoneUsingCar__9CPedGroupCFRC8CVehicle
+  - IsGroupLeader__10CPedGroupsFP4CPed
+  - IsKillTaskAppropriate__18CGroupEventHandlerFP9CPedGroupP4CPed
   - IsLeader__19CPedGroupMembershipCFPC4CPed
   - PlaceGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
   - PlayerGaveCommand_Attack__9CPedGroupFP4CPedP4CPed
@@ -2452,10 +2524,13 @@ main:
   - SetDefaultTask__21CPedGroupIntelligenceFP4CPedRC5CTask
   - SetEventResponseTask__21CPedGroupIntelligenceFP4CPedbRC5CTaskbRC5CTaski
   - SetGroupDecisionMakerType__21CPedGroupIntelligenceFi
+  - SetLeader__19CPedGroupMembershipFP4CPed
   - SetScriptCommandTask__21CPedGroupIntelligenceFP4CPedRC5CTask
   - SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
+  - Teleport__9CPedGroupFRC7CVector
+  - __ct__9CPedGroupFv
   constants:
-    '@15266': 0x006514A0
+    '@15355': 0x006514A0
     '@STRING@__ct__15CTaskSimpleChatFi': 0x006514C8
 - src: src/Game/Peds/PedIK.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -2473,6 +2548,9 @@ main:
   - AddTaskPhysResponse__16CPedIntelligenceFP5CTaskb
   - AddTaskPrimaryMaybeInGroup__16CPedIntelligenceFP5CTaskb
   - Add__9CDecisionFiPfPi
+  - AreFriends__16CPedIntelligenceFRC4CPedRC4CPed
+  - CanJoinLARiot__23CPedAcquaintanceScannerFRC4CPedRC4CPed
+  - ClearTaskDuckSecondary__16CPedIntelligenceFv
   - ClearTasks__16CPedIntelligenceFbb
   - CloneEditable__23CEventScriptedAttractorCFv
   - CopyDecisionMaker__19CDecisionMakerTypesFiiUc
@@ -2503,6 +2581,7 @@ main:
   - MakeDecision__15CDecisionSimpleCFiRsRi
   - MakeDecision__19CDecisionMakerTypesCFRC9CPedGroupiibiiii
   - MakeDecision__9CDecisionCFibiiiiRsRs
+  - ProcessAfterProcCol__16CPedIntelligenceFv
   - ProcessEventHandler__16CPedIntelligenceFv
   - ProcessFirst__16CPedIntelligenceFv
   - Process__12CMentalStateFRC4CPed
@@ -2517,12 +2596,13 @@ main:
   - SetHearingRange__16CPedIntelligenceFf
   - SetPedDecisionMakerType__16CPedIntelligenceFi
   - SetSeeingRange__16CPedIntelligenceFf
+  - SetTaskDuckSecondary__16CPedIntelligenceFUs
   - Set__15CDecisionSimpleFPiPUci
   - Set__9CDecisionFPiPA4_fPA2_iPA6_f
   - __ct__18CInterestingEventsFv
   - __ct__9CDecisionFv
   constants:
-    '@18028': 0x006256E0
+    '@18090': 0x006256E0
 - src: src/Game/Peds/PedTaskRecord.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2531,6 +2611,10 @@ main:
   - GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
   - GetStatus__22CPedScriptedTaskRecordFPC4CPed
   - GetStatus__22CPedScriptedTaskRecordFPC4CPedi
+  - SetAsAttractorScriptTask__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
+  - SetAsGroupTask__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
+  - Set__26CPedScriptedTaskRecordDataFP4CPediPC19CEventScriptCommand
+  - Set__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
   - __ct__26CPedScriptedTaskRecordDataFv
 - src: src/Game/Peds/PopCycle.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -2569,28 +2653,32 @@ main:
   - Initialise__11CPopulationFv
   - IsFemale__11CPopulationFi
   - IsMale__11CPopulationFi
+  - IsSkateable__11CPopulationFRC7CVector
   - IsSunbather__11CPopulationFi
   - LoadSpecificDriverModelsForCar__11CPopulationFi
   - PedMICanBeCreatedAtThisAttractor__11CPopulationFiPc
   - PickGangCar__11CPopulationFi
   - PickRiotRoadBlockCar__11CPopulationFv
   - PlaceGangMembers__11CPopulationF8ePedTypeiRC7CVector
+  - PopulateInterior__11CPopulationFi7CVector
   - RemoveAllRandomPeds__11CPopulationFv
   - RemoveMember__15CLoadedCarGroupFi
   - RemovePed__11CPopulationFP4CPed
   - RemoveSpecificDriverModelsForCar__11CPopulationFi
   - TestRoomForDummyObject__11CPopulationFP7CObject
   constants:
-    '@18208': 0x006651C0
-    '@18209': 0x006651C8
-    '@18210': 0x006651D0
-    '@18211': 0x006651D8
-    '@18212': 0x006651E0
-    '@18213': 0x006651E8
-    '@18214': 0x006651F0
-    '@18215': 0x006651F8
-    '@18216': 0x00665200
-    '@18217': 0x00665208
+    '@18442': 0x006651C0
+    '@18443': 0x006651C8
+    '@18444': 0x006651D0
+    '@18445': 0x006651D8
+    '@18446': 0x006651E0
+    '@18447': 0x006651E8
+    '@18448': 0x006651F0
+    '@18449': 0x006651F8
+    '@18450': 0x00665200
+    '@18451': 0x00665208
+    '@20270': 0x00665210
+    '@20271': 0x00665218
 - src: src/Game/Ragdoll/IKChain.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2693,6 +2781,8 @@ main:
   matched:
   - IsGoToTask__5CTaskFPC5CTask
   - IsTaskPtr__5CTaskFPv
+  - __ct__11CTaskSimpleFv
+  - __ct__12CTaskComplexFv
   - __dt__5CTaskFv
 - src: src/Game/Task/TaskAllocator/formation.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -2709,17 +2799,22 @@ main:
 - src: src/Game/Task/TaskAllocator/taskallocator.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - AllocateTasks__20CTaskAllocatorAttackFP21CPedGroupIntelligence
+  - AllocateTasks__24CTaskAllocatorKillOnFootFP21CPedGroupIntelligence
   - AllocateTasks__30CTaskAllocatorKillThreatsBasicFP21CPedGroupIntelligence
   - AllocateTasks__32CTaskAllocatorKillThreatsDrivebyFP21CPedGroupIntelligence
   - AllocateTasks__41CTaskAllocatorKillThreatsBasicRandomGroupFP21CPedGroupIntelligence
+  - Delete__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FP14CTaskAllocator
   - IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
   - ProcessGroup__20CTaskAllocatorAttackFP21CPedGroupIntelligence
   - __ct__30CTaskAllocatorKillThreatsBasicFP4CPed
   - __ct__32CTaskAllocatorKillThreatsDrivebyFP4CPed
+  - __ct__33CTaskAllocatorPlayerCommandAttackFP4CPedii
   constants:
-    '@10458': 0x00626D00
-    '@9854': 0x00626C60
-    '@9995': 0x00626CB0
+    '@10083': 0x00626C60
+    '@10224': 0x00626CB0
+    '@10715': 0x00626D00
+    bDoAnyWay$9295: 0x0066C71C
   shared:
     '@STRING@__ct__20CTaskSimpleLookAboutFi': 0x00650A78
 - src: src/Game/Task/TaskBasic.cpp
@@ -2818,6 +2913,7 @@ main:
   - GetTask__23CScriptedBrainTaskStoreFPC4CPed
   - Init__14CTaskSequencesFv
   - MakeAbortable__14CTaskSimpleDieFP4CPediPC6CEvent
+  - MakeAbortable__15CTaskComplexDieFP4CPediPC6CEvent
   - MakeAbortable__16CTaskSimpleTiredFP4CPediPC6CEvent
   - MakeAbortable__18CTaskSimpleIKChainFP4CPediPC6CEvent
   - MakeAbortable__18CTaskSimpleSitIdleFP4CPediPC6CEvent
@@ -2898,11 +2994,13 @@ main:
   - __ct__43CTaskComplexUseClosestFreeScriptedAttractorFb
   - __ct__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFif
   - __dt__14CTaskSimpleDieFv
+  - __dt__18CTaskSimpleIKChainFv
   - __dt__20CTaskComplexSequenceFv
   - __dt__20CTaskSimpleIKManagerFv
   - __dt__21CTaskSimpleStandStillFv
   - __dt__23CTaskComplexUseSequenceFv
   - __dt__28CTaskComplexUseScriptedBrainFv
+  - __dt__34CTaskSimpleWaitUntilAreaCodesMatchFv
   - __dt__38CTaskComplexSitDownThenIdleThenStandUpFv
   constants:
     '@15740': 0x00663798
@@ -2919,17 +3017,17 @@ main:
     '@16732': 0x00625440
     '@16733': 0x00625450
     '@17267': 0x00651190
-    '@18816': 0x00667F94
-    '@18835': 0x00667F98
-    '@18920': 0x00625460
-    '@18952': 0x00667F9C
-    '@18963': 0x00667FA0
-    '@19060': 0x00667FA4
-    '@19074': 0x00667FA8
-    '@19173': 0x00625480
-    '@19526': 0x00667FB0
-    '@19661': 0x006254C8
-    '@19662': 0x006254D8
+    '@18818': 0x00667F94
+    '@18837': 0x00667F98
+    '@18922': 0x00625460
+    '@18954': 0x00667F9C
+    '@18965': 0x00667FA0
+    '@19062': 0x00667FA4
+    '@19076': 0x00667FA8
+    '@19175': 0x00625480
+    '@19528': 0x00667FB0
+    '@19663': 0x006254C8
+    '@19664': 0x006254D8
     '@STRING@__ct__22CTaskSimpleHitFromBackFv': 0x006511D8
     '@STRING@__ct__22CTaskSimpleHitFromLeftFv': 0x006511C8
     '@STRING@__ct__23CTaskSimpleHitFromFrontFv': 0x006511E8
@@ -2984,6 +3082,7 @@ main:
   - CreateSubTask__29CTaskComplexEnterBoatAsDriverCFi
   - CreateSubTask__29CTaskComplexLeaveCarAndWanderCFi
   - CreateSubTask__32CTaskComplexScreamInCarThenLeaveFiP4CPed
+  - CreateSubTask__35CTaskComplexEnterCarAsPassengerWaitCFiP4CPed
   - CreateTaskUtilityLineUpPedWithCar__20CTaskComplexEnterCarFP4CPed
   - CreateTaskUtilityLineUpPedWithCar__20CTaskComplexLeaveCarFP4CPed
   - CreateTaskUtilityLineUpPedWithCar__24CTaskComplexShuffleSeatsFP4CPed
@@ -3040,22 +3139,25 @@ main:
   - __ct__36CTaskComplexEnterCarAsPassengerTimedFP8CVehicleiib
   - __dt__19CTaskSimpleCarDriveFv
   - __dt__20CTaskComplexCarDriveFv
+  - __dt__20CTaskComplexEnterCarFv
   - __dt__20CTaskComplexLeaveCarFv
+  - __dt__26CTaskComplexDragPedFromCarFv
+  - __dt__27CTaskComplexCarDriveMissionFv
   constants:
-    '@18908': 0x00625510
-    '@19730': 0x00625538
-    '@19731': 0x00625548
-    '@19732': 0x00625558
-    '@20445': 0x006634C0
-    '@20650': 0x00663500
-    '@20651': 0x0066328C
-    '@20652': 0x00663520
-    '@20653': 0x00663524
-    xAxis$20376: 0x00651228
-    zAxis$20377: 0x00651238
-    zAxis$20526: 0x00651248
+    '@18912': 0x00625510
+    '@19734': 0x00625538
+    '@19735': 0x00625548
+    '@19736': 0x00625558
+    '@20449': 0x006634C0
+    '@20654': 0x00663500
+    '@20655': 0x0066328C
+    '@20656': 0x00663520
+    '@20657': 0x00663524
+    xAxis$20380: 0x00651228
+    zAxis$20381: 0x00651238
+    zAxis$20530: 0x00651248
   shared:
-    '@15389': 0x006632C0
+    '@15391': 0x006632C0
 - src: src/Game/Task/TaskCarAccessories.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -3118,6 +3220,7 @@ main:
   - ProcessPed__31CTaskSimpleWaitUntilPedIsOutCarFP4CPed
   - ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
   - ProcessPed__34CTaskSimpleCarSetPedSlowDraggedOutFP4CPed
+  - ProcessPed__37CTaskSimpleCarWaitForDoorNotToBeInUseFP4CPed
   - ProcessPed__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFP4CPed
   - SetPedPosition__19CTaskSimpleCarAlignFP4CPed
   - SetPedPosition__19CTaskSimpleCarGetInFP4CPed
@@ -3161,22 +3264,30 @@ main:
   - __ct__37CTaskSimpleCarWaitForDoorNotToBeInUseFP8CVehicleii
   - __ct__41CTaskComplexCarSlowBeDraggedOutAndStandUpFP8CVehiclei
   - __ct__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFP8CVehicleiRC7CVectori
+  - __dt__19CTaskSimpleCarGetInFv
+  - __dt__20CTaskSimpleCarGetOutFv
+  - __dt__21CTaskSimpleBikeJackedFv
+  - __dt__23CTaskSimpleCarSetPedOutFv
+  - __dt__31CTaskComplexCarSlowBeDraggedOutFv
+  - __dt__33CTaskSimpleCarOpenDoorFromOutsideFv
+  - __dt__33CTaskSimpleCarSetPedInAsPassengerFv
+  - __dt__36CTaskComplexGoToCarDoorAndStandStillFv
   - __dt__41CTaskComplexCarSlowBeDraggedOutAndStandUpFv
   - __dt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFv
   constants:
-    '@15434': 0x006636BC
-    '@15862': 0x006636C0
-    '@16284': 0x0066351C
-    '@18001': 0x00663700
-    '@18002': 0x00663298
-    '@18003': 0x00663704
-    '@18006': 0x006636F8
-    '@18114': 0x006636FC
+    '@15436': 0x006636BC
+    '@15866': 0x006636C0
+    '@16288': 0x0066351C
+    '@18009': 0x00663700
+    '@18010': 0x00663298
+    '@18011': 0x00663704
+    '@18014': 0x006636F8
+    '@18122': 0x006636FC
   shared:
-    '@16641': 0x00663508
-    '@18004': 0x0066353C
-    '@18005': 0x006634A4
-    '@18007': 0x006632C0
+    '@16647': 0x00663508
+    '@18012': 0x0066353C
+    '@18013': 0x006634A4
+    '@18015': 0x006632C0
 - src: src/Game/Task/TaskCarUtils.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -3199,25 +3310,37 @@ main:
 - src: src/Game/Task/TaskCollisionResponse.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Clone__18CTaskSimpleHitHeadCFv
   - Clone__18CTaskSimpleHitWallCFv
+  - Clone__23CTaskComplexEvasiveStepCFv
   - Clone__24CTaskComplexWalkRoundCarCFv
   - Clone__24CTaskSimpleHitFromBehindCFv
+  - Clone__25CTaskComplexWalkRoundFireCFv
+  - Clone__25CTaskSimpleHurtPedWithCarCFv
+  - Clone__25CTaskSimpleKillPedWithCarCFv
+  - Clone__27CTaskComplexWalkRoundObjectCFv
+  - Clone__31CTaskComplexEvasiveDiveAndGetUpCFv
   - Clone__36CTaskComplexWalkRoundBuildingAttemptCFv
+  - Clone__42CTaskComplexDiveFromAttachedEntityAndGetUpCFv
   - ComputeDetourTarget__25CTaskComplexWalkRoundFireFRC4CPedR7CVector
   - ComputeEvasiveStepMoveDir__25CTaskComplexHitPedWithCarFRC4CPedP8CVehicle
   - ComputeRoute__24CTaskComplexWalkRoundCarFPC4CPed
   - ComputeRoute__27CTaskComplexWalkRoundObjectFP4CPed
   - ControlSubTask__25CTaskComplexWalkRoundFireFP4CPed
+  - CreateFirstSubTask__23CTaskComplexEvasiveStepFP4CPed
   - CreateFirstSubTask__25CTaskComplexHitPedWithCarFP4CPed
   - CreateFirstSubTask__25CTaskComplexWalkRoundFireFP4CPed
   - CreateFirstSubTask__27CTaskComplexMoveBackAndJumpFP4CPed
   - CreateFirstSubTask__31CTaskComplexEvasiveDiveAndGetUpFP4CPed
   - CreateFirstSubTask__36CTaskComplexWalkRoundBuildingAttemptFP4CPed
+  - CreateNextSubTask__23CTaskComplexEvasiveStepFP4CPed
   - CreateNextSubTask__24CTaskComplexWalkRoundCarFP4CPed
   - CreateNextSubTask__25CTaskComplexHitPedWithCarFP4CPed
   - CreateNextSubTask__25CTaskComplexWalkRoundFireFP4CPed
   - CreateNextSubTask__27CTaskComplexMoveBackAndJumpFP4CPed
+  - CreateSubTask__25CTaskComplexHitPedWithCarFi
   - CreateSubTask__27CTaskComplexMoveBackAndJumpCFi
+  - CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
   - CreateSubTask__36CTaskComplexWalkRoundBuildingAttemptCFiP4CPed
   - FinishAnimEvasiveDiveCB__22CTaskSimpleEvasiveDiveFP21CAnimBlendAssociationPv
   - FinishAnimEvasiveStepCB__22CTaskSimpleEvasiveStepFP21CAnimBlendAssociationPv
@@ -3248,10 +3371,14 @@ main:
   - __ct__36CTaskComplexWalkRoundBuildingAttemptFiP7CEntityRC7CVectorRC7CVectorRC7CVectorb
   - __ct__36CTaskComplexWalkRoundBuildingAttemptFiRC7CVectorRC7CVectorRC7CVectorb
   - __dt__18CTaskSimpleHitHeadFv
+  - __dt__22CTaskSimpleEvasiveDiveFv
+  - __dt__22CTaskSimpleEvasiveStepFv
+  - __dt__23CTaskComplexEvasiveStepFv
   - __dt__24CTaskComplexWalkRoundCarFv
   - __dt__36CTaskComplexWalkRoundBuildingAttemptFv
+  - __dt__42CTaskComplexDiveFromAttachedEntityAndGetUpFv
   constants:
-    '@15489': 0x006512A0
+    '@15719': 0x006512A0
     '@STRING@__ct__18CTaskSimpleHitWallFv': 0x006512C8
     '@STRING@__ct__24CTaskSimpleHitFromBehindFv': 0x006512D0
   shared:
@@ -3277,11 +3404,13 @@ main:
   - ControlSubTask__23CTaskComplexSignalAtPedFP4CPed
   - ControlSubTask__23CTaskComplexTrackEntityFP4CPed
   - ControlSubTask__27CTaskComplexGangJoinRespondFP4CPed
+  - CreateFirstSubTask__18CTaskGangHasslePedFP4CPed
   - CreateFirstSubTask__22CTaskComplexGangLeaderFP4CPed
   - CreateFirstSubTask__22CTaskComplexStareAtPedFP4CPed
   - CreateFirstSubTask__22CTaskGangHassleVehicleFP4CPed
   - CreateFirstSubTask__23CTaskComplexTrackEntityFP4CPed
   - CreateFirstSubTask__27CTaskComplexGangJoinRespondFP4CPed
+  - CreateNextSubTask__18CTaskGangHasslePedFP4CPed
   - CreateNextSubTask__22CTaskComplexPassObjectFP4CPed
   - CreateNextSubTask__22CTaskComplexStareAtPedFP4CPed
   - CreateNextSubTask__22CTaskGangHassleVehicleFP4CPed
@@ -3297,6 +3426,7 @@ main:
   - GetDistToTargetSq__23CTaskComplexTrackEntityFv
   - GetDrinkAnim__22CTaskComplexGangLeaderFP4CPed
   - GetRandomGangAmbientAnim__22CTaskComplexGangLeaderFP4CPedP7CEntity
+  - GetRidOfPlayerProstitute__29CTaskComplexProstituteSolicitFv
   - GetSmokeAnim__22CTaskComplexGangLeaderFP4CPed
   - GetTargetHeading__22CTaskGangHassleVehicleFP4CPed
   - MakeAbortable__18CTaskLeanOnVehicleFP4CPediPC6CEvent
@@ -3326,20 +3456,31 @@ main:
   - __ct__24CTaskSimpleGoToPointFineFf7CVectorfP7CEntity
   - __ct__27CTaskComplexGangJoinRespondFUc
   - __ct__29CTaskComplexProstituteSolicitFP4CPed
+  - __dt__18CTaskGangHasslePedFv
+  - __dt__18CTaskLeanOnVehicleFv
   - __dt__22CTaskComplexGangLeaderFv
   - __dt__22CTaskComplexStareAtPedFv
+  - __dt__22CTaskGangHassleVehicleFv
+  - __dt__23CTaskComplexSignalAtPedFv
+  - __dt__23CTaskGoToVehicleAndLeanFv
+  - __dt__24CTaskComplexGangFollowerFv
   - __dt__27CTaskComplexGangJoinRespondFv
   constants:
     '@14238': 0x006682E0
-    '@18818': 0x00668348
-    '@18819': 0x00668350
-    '@18847': 0x00668358
-    '@19322': 0x00668378
-    '@19323': 0x00668380
-    '@20032': 0x006269A0
-    '@20246': 0x006683A0
-    '@20360': 0x006683A8
-    '@20361': 0x006683B0
+    '@15527': 0x00668308
+    '@17773': 0x00668328
+    '@18663': 0x00668340
+    '@18824': 0x00668348
+    '@18825': 0x00668350
+    '@18853': 0x00668358
+    '@19199': 0x00668370
+    '@19330': 0x00668378
+    '@19331': 0x00668380
+    '@19369': 0x00668388
+    '@20044': 0x006269A0
+    '@20258': 0x006683A0
+    '@20372': 0x006683A8
+    '@20373': 0x006683B0
   shared:
     '@14727': 0x00663798
 - src: src/Game/Task/TaskGoTo.cpp
@@ -3379,6 +3520,7 @@ main:
   - CreateFirstSubTask__39CTaskComplexGoToPointAndStandStillTimedFP4CPed
   - CreateNextSubTask__21CTaskComplexWanderCopFP4CPed
   - CreateNextSubTask__25CTaskComplexGoToAttractorFP4CPed
+  - CreateNextSubTask__27CTaskComplexGoToPointAimingFP4CPed
   - CreateNextSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed
   - CreateNextSubTask__28CTaskComplexFollowPointRouteFP4CPed
   - CreateNextSubTask__29CTaskComplexFollowPatrolRouteFP4CPed
@@ -3395,6 +3537,7 @@ main:
   - GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
   - LookForStolenCopCars__21CTaskComplexWanderCopFP4CPed
   - MakeAbortable__20CTaskSimpleGoToPointFP4CPediPC6CEvent
+  - MakeAbortable__23CTaskSimpleSlideToCoordFP4CPediPC6CEvent
   - MakeAbortable__25CTaskSimpleAchieveHeadingFP4CPediPC6CEvent
   - MakeAbortable__29CTaskComplexFollowPatrolRouteFP4CPediPC6CEvent
   - MakeAbortable__34CTaskComplexInvestigateDisturbanceFP4CPediPC6CEvent
@@ -3417,6 +3560,7 @@ main:
   - StopTimer__39CTaskComplexGoToPointAndStandStillTimedFPC6CEvent
   - UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc
   - ValidNodes__18CTaskComplexWanderCFv
+  - WillChat__26CTaskComplexWanderStandardCFRC4CPedRC4CPed
   - __ct__15CTaskSimpleGoToFiRC7CVectorf
   - __ct__18CTaskComplexWanderFiUcbf
   - __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
@@ -3441,6 +3585,7 @@ main:
   - __ct__39CTaskComplexGoToPointAndStandStillTimedFiRC7CVectorffi
   - __dt__18CTaskComplexWanderFv
   - __dt__27CTaskComplexFollowNodeRouteFv
+  - __dt__27CTaskComplexGotoDoorAndOpenFv
   - __dt__28CTaskComplexFollowPointRouteFv
   - __dt__29CTaskComplexFollowPatrolRouteFv
   - __dt__34CTaskComplexInvestigateDisturbanceFv
@@ -3573,10 +3718,18 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - AbortArmIK__22CTaskComplexBeInCoupleFP4CPed
+  - Clone__16CTaskComplexChatCFv
+  - Clone__22CTaskComplexBeInCoupleCFv
+  - Clone__22CTaskComplexWaitForPedCFv
+  - Clone__23CTaskComplexPartnerChatCFv
+  - Clone__23CTaskComplexPartnerDealCFv
+  - Clone__24CTaskComplexPartnerGreetCFv
+  - Clone__24CTaskComplexPartnerShoveCFv
   - ControlSubTask__19CTaskComplexPartnerFP4CPed
   - CreateFirstSubTask__16CTaskComplexChatFP4CPed
   - CreateFirstSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
   - CreateNextSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
+  - GetPartnerSequence__23CTaskComplexPartnerChatFv
   - GetPartnerSequence__23CTaskComplexPartnerDealFv
   - GetPartnerSequence__24CTaskComplexPartnerGreetFv
   - GetPartnerSequence__24CTaskComplexPartnerShoveFv
@@ -3595,11 +3748,15 @@ main:
   - __ct__23CTaskComplexPartnerDealFPcP4CPedUcf7CVector
   - __ct__24CTaskComplexPartnerGreetFPcP4CPedUcfi7CVector
   - __ct__24CTaskComplexPartnerShoveFPcP4CPedUcfi7CVector
+  - __dt__19CTaskComplexPartnerFv
+  - __dt__23CTaskComplexPartnerChatFv
   constants:
-    '@13357': 0x00668404
-    '@13369': 0x00668408
-    '@13382': 0x00668410
-    '@13459': 0x00668418
+    '@13360': 0x00668404
+    '@13372': 0x00668408
+    '@13385': 0x00668410
+    '@13487': 0x00668418
+    '@15740': 0x00668420
+    '@15761': 0x00668428
   shared:
     '@STRING@__ct__15CTaskSimpleChatFi': 0x006514C8
 - src: src/Game/Task/TaskPlayer.cpp
@@ -3619,10 +3776,13 @@ main:
   matched:
   - ClearPursuit__25CTaskComplexPolicePursuitFP4CPed
   - Clone__20CTaskComplexCopInCarCFv
+  - Clone__21CTaskComplexArrestPedCFv
   - Clone__24CTaskComplexKillCriminalCFv
+  - Clone__25CTaskComplexPolicePursuitCFv
   - CreateFirstSubTask__20CTaskComplexCopInCarFP4CPed
   - CreateFirstSubTask__21CTaskComplexArrestPedFP4CPed
   - CreateFirstSubTask__25CTaskComplexPolicePursuitFP4CPed
+  - CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
   - CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb
   - FinishAnimArrestPedCB__20CTaskSimpleArrestPedFP21CAnimBlendAssociationPv
   - MakeAbortable__20CTaskComplexCopInCarFP4CPediPC6CEvent
@@ -3634,6 +3794,11 @@ main:
   - __ct__21CTaskComplexArrestPedFP4CPed
   - __ct__24CTaskComplexKillCriminalFP4CPedb
   - __ct__25CTaskComplexPolicePursuitFv
+  - __dt__21CTaskComplexArrestPedFv
+  - __dt__24CTaskComplexKillCriminalFv
+  - __dt__25CTaskComplexPolicePursuitFv
+  constants:
+    '@18559': 0x00663978
 - src: src/Game/Task/cover.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -3744,6 +3909,7 @@ main:
   matched:
   - GetAmbienceTrackStatus__23CAEAmbienceTrackManagerFv
   - IsAmbienceRadioActive__23CAEAmbienceTrackManagerFv
+  - IsAmbienceTrackActive__23CAEAmbienceTrackManagerFv
   - PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
   - Reset__23CAEAmbienceTrackManagerFv
   - StopAmbienceTrack__23CAEAmbienceTrackManagerFv
@@ -4083,11 +4249,20 @@ main:
   - CanWeRunAndFireWithWeapon__4CPedFv
   - ClearAimFlag__4CPedFv
   - ClearAll__4CPedFv
+  - ClearLookFlag__4CPedFv
+  - ClearLook__4CPedFv
+  - DoWeHaveWeaponAvailable__4CPedF11eWeaponType
+  - Dress__4CPedFv
+  - DropEntityThatThisPedIsHolding__4CPedFUc
+  - FlagToDestroyWhenNextProcessed__4CPedFv
+  - GetEntityThatThisPedIsHolding__4CPedFv
   - GetLocalDirection__4CPedFRC9CVector2D
   - GetWalkAnimSpeed__4CPedFv
   - GetWeaponSkill__4CPedF11eWeaponType
   - GetWeaponSkill__4CPedFv
   - GetWeaponSlot__4CPedF11eWeaponType
+  - GiveDelayedWeapon__4CPedF11eWeaponTypeUi
+  - GrantAmmo__4CPedF11eWeaponTypeUi
   - Initialise__4CPedFv
   - IsAlive__4CPedCFv
   - IsPedPointerValid__FP4CPed
@@ -4096,20 +4271,28 @@ main:
   - IsPlayingHandSignal__4CPedFv
   - PreRender__4CPedFv
   - ReleaseCoverPoint__4CPedFv
+  - RemoveWeaponForScriptedCutscene__4CPedFv
   - RemoveWeaponModel__4CPedFi
   - RequestDelayedWeapon__4CPedFv
   - RestartNonPartialAnims__4CPedFv
   - RestoreHeadingRateCB__4CPedFP21CAnimBlendAssociationPv
   - RestoreHeadingRate__4CPedFv
+  - SetAmmo__4CPedF11eWeaponTypeUi
   - SetCharCreatedBy__4CPedFUc
+  - SetCurrentWeapon__4CPedF11eWeaponType
+  - SetCurrentWeapon__4CPedFi
+  - SetLookFlag__4CPedFfbb
   - SetLookTimer__4CPedFUi
   - SetModelIndex__4CPedFUi
   - SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
+  - SetMoveAnim__4CPedFv
   - SetMoveState__4CPedF10eMoveState
   - SetPedDefaultDecisionMaker__4CPedFv
   - SetPedStats__4CPedF9ePedStats
+  - SetRadioStation__4CPedFv
   - StopNonPartialAnims__4CPedFv
   - StopPlayingHandSignal__4CPedFv
+  - TakeOffGoggles__4CPedFv
   - Teleport__4CPedF7CVectorUc
   - UpdateStatEnteringVehicle__4CPedFv
   - UpdateStatLeavingVehicle__4CPedFv
@@ -4118,13 +4301,16 @@ main:
     '@14544': 0x006638D0
     '@15043': 0x006632C0
     '@15044': 0x00663440
-    '@16932': 0x00663928
-    '@16934': 0x006637A4
-    '@17635': 0x006635C0
-    '@17636': 0x00663498
-    '@20891': 0x00663438
+    '@16853': 0x0066390C
+    '@16854': 0x00663924
+    '@16855': 0x0064BE40
+    '@16931': 0x00663928
+    '@16933': 0x006637A4
+    '@17663': 0x006635C0
+    '@17664': 0x00663498
+    '@20919': 0x00663438
   shared:
-    '@16933': 0x00663848
+    '@16932': 0x00663848
 - src: src/Game/Peds/PedAttractor.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4149,17 +4335,18 @@ main:
   - IsAtHeadOfQueue__20CPedShelterAttractorCFP4CPed
   - IsPedRegisteredWithEffect__20CPedAttractorManagerCFP4CPed
   - IsPedRegisteredWithEffect__20CPedAttractorManagerCFP4CPedPC9C2dEffectPC7CEntity
+  - PlacePedAtEffect__22CPedAttractorPedPlacerFRC9C2dEffectP7CEntityP4CPedf
   - RegisterPedWithAttractor__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityi
   - erase__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUi
   - erase__Q23std64__vector_imp_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedTaskPair_GT__CM_0_GT_FP12CPedTaskPair
   - insert__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUiUiRCUi
   constants:
-    '@14181': 0x006500C0
-    '@14204': 0x006500F0
-    '@14295': 0x00650120
-    '@14425': 0x006501B0
-    '@15189': 0x00650210
-    '@16621': 0x00604810
+    '@14207': 0x006500C0
+    '@14230': 0x006500F0
+    '@14316': 0x00650120
+    '@14484': 0x006501B0
+    '@15834': 0x00650210
+    '@17629': 0x00604810
     '@STRING@allocate__Q23std13allocator_LT_Ui_GT_FUiPCv': 0x00650510
 - src: src/Game/Renderer/Coronas.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -4227,6 +4414,7 @@ main:
   matched:
   - AbortIK__17CTaskSimpleUseGunFP4CPed
   - AbortIK__25CTaskComplexKillPedOnFootFP4CPed
+  - BeHitWhileBlocking__16CTaskSimpleFightFP4CPedP4CPedScSc
   - CalculateSearchPositionAndRanges__30CTaskComplexKillPedOnFootMeleeFP4CPed
   - ChangeFiringTask__21CTaskSimpleGunControlFScP7CEntityP7CVectorP7CVector
   - ClearAnim__17CTaskSimpleUseGunFP4CPed
@@ -4264,6 +4452,7 @@ main:
   - FinishGunAnimCB__17CTaskSimpleUseGunFP21CAnimBlendAssociationPv
   - FinishMeleeAnimCB__16CTaskSimpleFightFP21CAnimBlendAssociationPv
   - FireGun__17CTaskSimpleUseGunFP4CPedb
+  - GetComboType__16CTaskSimpleFightFPc
   - GetStrikeDamage__16CTaskSimpleFightFP4CPed
   - GetTargetPed__36CTaskComplexSeekCoverUntilTargetDeadCFv
   - LineOfSightClearForAttack__22CTaskSimpleGangDriveByFP4CPedR7CVector
@@ -4277,6 +4466,7 @@ main:
   - MakeAbortable__26CTaskSimpleThrowProjectileFP4CPediPC6CEvent
   - MakeAbortable__30CTaskComplexKillPedOnFootArmedFP4CPediPC6CEvent
   - PlayerPassiveControlGun__17CTaskSimpleUseGunFv
+  - ProcessPed__16CTaskSimpleBeHitFP4CPed
   - ProcessPed__18CTaskSimpleChokingFP4CPed
   - ProcessPed__26CTaskSimpleFightingControlFP4CPed
   - ProcessPed__39CTaskSimpleSetCharIgnoreWeaponRangeFlagFP4CPed
@@ -4309,13 +4499,22 @@ main:
   - __dt__22CTaskSimpleGangDriveByFv
   - __dt__22CTaskSimpleStealthKillFv
   - __dt__26CTaskSimpleThrowProjectileFv
+  - __dt__30CTaskComplexKillPedGroupOnFootFv
   constants:
-    '@15258': 0x00663320
-    '@15512': 0x00651080
+    '@15257': 0x00663320
+    '@15511': 0x00651080
+    '@17761': 0x00667F10
+    '@17762': 0x00625228
+    '@17763': 0x00667F18
+    '@17764': 0x00625238
+    '@17765': 0x00667F20
+    '@17766': 0x00625248
+    '@17767': 0x00667F28
+    '@17768': 0x00667F30
     '@18177': 0x00663304
     '@19711': 0x0066353C
     '@20916': 0x00663634
-    '@24787': 0x006635B0
+    '@24788': 0x006635B0
     nDuration$20864: 0x00667F5C
   shared:
     '@STRING@__ct__20CTaskSimpleLookAboutFi': 0x00650A78
@@ -4871,6 +5070,7 @@ main:
   - DeactivatePlayerPed__10CPlayerPedFi
   - DisbandPlayerGroup__10CPlayerPedFv
   - DoStuffToGoOnFire__10CPlayerPedFv
+  - DoesPlayerWantNewWeapon__10CPlayerPedF11eWeaponTypeb
   - ForceGroupToAlwaysFollow__10CPlayerPedFb
   - ForceGroupToNeverFollow__10CPlayerPedFb
   - GetPadFromPlayer__10CPlayerPedFv
@@ -4878,6 +5078,7 @@ main:
   - GetWeaponRadiusOnScreen__10CPlayerPedFv
   - IsHidden__10CPlayerPedCFv
   - LOSBlockedBetweenPeds__FP7CEntityP7CEntity
+  - MakeChangesForNewWeapon__10CPlayerPedF11eWeaponType
   - MakeChangesForNewWeapon__10CPlayerPedFi
   - MakeGroupRespondToPlayerTakingDamage__10CPlayerPedFRC12CEventDamage
   - MakePlayerGroupDisappear__10CPlayerPedFv
@@ -4891,14 +5092,14 @@ main:
   - SetWantedLevel__10CPlayerPedFi
   - TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
   constants:
-    '@15129': 0x006639E8
-    '@15130': 0x00663CB0
-    '@16685': 0x006634A4
-    SCOPE_BUTTON_COUNTER_MULT$16545: 0x00665198
-    SCOPE_RANGE_BASE$16544: 0x00665194
-    SCOPE_SHOTGUN_MULT$16542: 0x00665190
+    '@15138': 0x006639E8
+    '@15139': 0x00663CB0
+    '@16815': 0x006634A4
+    SCOPE_BUTTON_COUNTER_MULT$16675: 0x00665198
+    SCOPE_RANGE_BASE$16674: 0x00665194
+    SCOPE_SHOTGUN_MULT$16672: 0x00665190
   shared:
-    '@13999': 0x00663988
+    '@14001': 0x00663988
 - src: src/Game/Audio/AEVehicleAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5014,9 +5215,10 @@ main:
   - Reorganise__11CEventGroupFv
   - TickEvents__11CEventGroupFv
   - __ct__11CEventGroupFP4CPed
+  - __ct__17CEventGlobalGroupFv
   - __dt__11CEventGroupFv
   constants:
-    pEventGlobalGroup$9186: 0x0066C4F0
+    pEventGlobalGroup$9188: 0x0066C4F0
 - src: src/Game/ModelInfo/BaseModelInfo.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5044,17 +5246,26 @@ main:
 - src: src/Game/Task/TaskFlee.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Clone__21CTaskComplexFleePointCFv
+  - Clone__22CTaskComplexFleeEntityCFv
+  - Clone__26CTaskComplexSmartFleePointCFv
+  - Clone__27CTaskComplexSmartFleeEntityCFv
   - ControlSubTask__21CTaskComplexFleePointFP4CPed
   - ControlSubTask__24CTaskComplexFleeShootingFP4CPed
   - CreateFirstSubTask__21CTaskComplexFleePointFP4CPed
   - CreateFirstSubTask__24CTaskComplexFleeAnyMeansFP4CPed
+  - CreateFirstSubTask__26CTaskComplexSmartFleePointFP4CPed
+  - CreateNextSubTask__22CTaskComplexFleeEntityFP4CPed
   - CreateNextSubTask__24CTaskComplexFleeAnyMeansFP4CPed
+  - CreateNextSubTask__26CTaskComplexSmartFleePointFP4CPed
   - CreateSubTask__21CTaskComplexFleePointFi
+  - CreateSubTask__26CTaskComplexSmartFleePointFiP4CPed
   - MakeAbortable__21CTaskComplexFleePointFP4CPediPC6CEvent
   - MakeAbortable__24CTaskComplexFleeShootingFP4CPediPC6CEvent
   - MakeAbortable__26CTaskComplexSmartFleePointFP4CPediPC6CEvent
   - __ct__21CTaskComplexFleePointFRC7CVectorbfi
   - __ct__22CTaskComplexFleeEntityFP7CEntitybfiif
+  - __ct__24CTaskComplexFleeAnyMeansFP7CEntitybfiiifif
   - __ct__26CTaskComplexSmartFleePointFRC7CVectorbfi
   - __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
   constants:
@@ -5062,6 +5273,10 @@ main:
 - src: src/Game/Task/TaskSeekEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Clone__28CTaskComplexSeekEntityAimingCFv
+  - Clone__30CTaskComplexFollowPedFootstepsCFv
+  - Clone__32CTaskComplexFollowLeaderAnyMeansCFv
+  - Clone__35CTaskComplexFollowLeaderInFormationCFv
   - ComputeEntitySeekPos__32CEntitySeekPosCalculatorFixedPosCFRC4CPedRC7CEntityR7CVector
   - ComputeEntitySeekPos__32CEntitySeekPosCalculatorXYOffsetCFRC4CPedRC7CEntityR7CVector
   - ComputeEntitySeekPos__41CEntitySeekPosCalculatorRadiusAngleOffsetCFRC4CPedRC7CEntityR7CVector
@@ -5072,15 +5287,19 @@ main:
   - CreateFirstSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
   - CreateNextSubTask__32CTaskComplexFollowLeaderAnyMeansFP4CPed
   - CreateNextSubTask__35CTaskComplexFollowLeaderInFormationFP4CPed
+  - CreateSubTask__32CTaskComplexFollowLeaderAnyMeansCFiPC4CPed
   - MakeAbortable__30CTaskComplexFollowPedFootstepsFP4CPediPC6CEvent
   - __ct__28CTaskComplexSeekEntityAimingFP7CEntityff
   - __ct__30CTaskComplexFollowPedFootstepsFP4CPed
   - __ct__32CTaskComplexFollowLeaderAnyMeansFP9CPedGroupP4CPedRC7CVector
   - __ct__35CTaskComplexFollowLeaderInFormationFP9CPedGroupP4CPedRC7CVectorf
+  - __dt__28CTaskComplexSeekEntityAimingFv
   - __dt__30CTaskComplexFollowPedFootstepsFv
 - src: src/Game/Task/TaskThreatResponse.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Clone__27CTaskComplexExtinguishFiresCFv
+  - Clone__29CTaskComplexReactToGunAimedAtCFv
   - ControlSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
   - CreateFirstSubTask__27CTaskComplexExtinguishFiresFP4CPed
   - CreateFirstSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
@@ -5221,7 +5440,9 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - ClearCriminalsToKill__7CCopPedFv
+  - SetPartner__7CCopPedFP7CCopPed
   - __ct__7CCopPedF8eCopType
+  - __dt__7CCopPedFv
   constants:
     '@5153': 0x0064BE20
 - src: src/Game/Peds/PedComments.cpp

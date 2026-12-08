@@ -77,7 +77,7 @@ glabel func_004B2810
     /* 3B2A7C 004B28FC 2000BFDF */   ld        $ra, 0x20($sp)
   .L004B2900:
     /* 3B2A80 004B2900 8500043C */  lui        $a0, %hi(g_interiorMan)
-    /* 3B2A84 004B2904 40AA120C */  jal        func_004AA900
+    /* 3B2A84 004B2904 40AA120C */  jal        GetPedsInterior__17InteriorManager_cFP4CPed
     /* 3B2A88 004B2908 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3B2A8C 004B290C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3B2A90 004B2910 1000228E */  lw         $v0, 0x10($s1)

@@ -430,7 +430,7 @@ glabel func_00323EF0
     /* 2246A4 00324524 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2246A8 00324528 68004424 */   addiu     $a0, $v0, 0x68
     /* 2246AC 0032452C B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 2246B0 00324530 DC9E0F0C */  jal        func_003E7B70
+    /* 2246B0 00324530 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2246B4 00324534 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00324538:
     /* 2246B8 00324538 6C04448E */  lw         $a0, 0x46C($s2)
@@ -466,7 +466,7 @@ glabel func_00323EF0
     /* 22472C 003245AC 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 224730 003245B0 68004424 */   addiu     $a0, $v0, 0x68
     /* 224734 003245B4 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 224738 003245B8 DC9E0F0C */  jal        func_003E7B70
+    /* 224738 003245B8 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22473C 003245BC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L003245C0:
     /* 224740 003245C0 03000010 */  b          .L003245D0

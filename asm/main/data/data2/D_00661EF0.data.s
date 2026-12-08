@@ -9,6 +9,6 @@ nonmatching D_00661EF0
 dlabel D_00661EF0
     /* 562070 00661EF0 00000000 */ .word 0x00000000
     /* 562074 00661EF4 00000000 */ .word 0x00000000
-    /* 562078 00661EF8 10F34800 */ .word func_0048F310
+    /* 562078 00661EF8 10F34800 */ .word AllocateDefaultTasks__33CPedGroupDefaultTaskAllocatorChatCFP9CPedGroupP4CPed
     /* 56207C 00661EFC 10944900 */ .word func_00499410
 enddlabel D_00661EF0

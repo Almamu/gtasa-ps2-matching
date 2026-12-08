@@ -266,7 +266,7 @@ glabel func_003F3CB0
     /* 2F41D4 003F4054 10D1828F */  lw         $v0, %gp_rel(D_00668300)($gp)
     /* 2F41D8 003F4058 2E004010 */  beqz       $v0, .L003F4114
     /* 2F41DC 003F405C 00000000 */   nop
-    /* 2F41E0 003F4060 1858120C */  jal        func_00496060
+    /* 2F41E0 003F4060 1858120C */  jal        IsInPlayersGroup__10CPedGroupsFPC4CPed
     /* 2F41E4 003F4064 0000848E */   lw        $a0, 0x0($s4)
     /* 2F41E8 003F4068 2A004010 */  beqz       $v0, .L003F4114
     /* 2F41EC 003F406C 00000000 */   nop

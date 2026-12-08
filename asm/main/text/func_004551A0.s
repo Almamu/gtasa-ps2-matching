@@ -446,7 +446,7 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 3559A4 00455824 83006010 */  beqz       $v1, .L00455A34
     /* 3559A8 00455828 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 3559AC 0045582C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3559B0 00455830 40AA120C */  jal        func_004AA900
+    /* 3559B0 00455830 40AA120C */  jal        GetPedsInterior__17InteriorManager_cFP4CPed
     /* 3559B4 00455834 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3559B8 00455838 00008786 */  lh         $a3, 0x0($s4)
     /* 3559BC 0045583C 2D984000 */  daddu      $s3, $v0, $zero

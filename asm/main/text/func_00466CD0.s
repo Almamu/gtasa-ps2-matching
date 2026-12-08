@@ -85,7 +85,7 @@ glabel PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366F6C 00466DEC 56004014 */  bnez       $v0, .L00466F48
     /* 366F70 00466DF0 2D200002 */   daddu     $a0, $s0, $zero
   .L00466DF4:
-    /* 366F74 00466DF4 E406120C */  jal        func_00481B90
+    /* 366F74 00466DF4 E406120C */  jal        ClearTaskDuckSecondary__16CPedIntelligenceFv
     /* 366F78 00466DF8 B404448E */   lw        $a0, 0x4B4($s2)
     /* 366F7C 00466DFC 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 366F80 00466E00 B404448E */   lw        $a0, 0x4B4($s2)

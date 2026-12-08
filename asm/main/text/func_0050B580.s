@@ -75,7 +75,7 @@ glabel UpdatePeds__15InteriorGroup_cFv
     /* 40B7E0 0050B660 02000324 */  addiu      $v1, $zero, 0x2
     /* 40B7E4 0050B664 06008314 */  bne        $a0, $v1, .L0050B680
     /* 40B7E8 0050B668 00000000 */   nop
-    /* 40B7EC 0050B66C B42D140C */  jal        func_0050B6D0
+    /* 40B7EC 0050B66C B42D140C */  jal        UpdateOfficePeds__15InteriorGroup_cFv
     /* 40B7F0 0050B670 2D204002 */   daddu     $a0, $s2, $zero
     /* 40B7F4 0050B674 08000010 */  b          .L0050B698
     /* 40B7F8 0050B678 00000000 */   nop

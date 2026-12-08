@@ -10,7 +10,7 @@ dlabel __vt__23CTaskComplexPartnerDeal
     /* 562DF0 00662C70 00000000 */ .word 0x00000000
     /* 562DF4 00662C74 00000000 */ .word 0x00000000
     /* 562DF8 00662C78 809F4E00 */ .word func_004E9F80
-    /* 562DFC 00662C7C 90DB4E00 */ .word func_004EDB90
+    /* 562DFC 00662C7C 90DB4E00 */ .word Clone__23CTaskComplexPartnerDealCFv
     /* 562E00 00662C80 70B02B00 */ .word func_002BB070
     /* 562E04 00662C84 80B02B00 */ .word func_002BB080
     /* 562E08 00662C88 709F4E00 */ .word func_004E9F70

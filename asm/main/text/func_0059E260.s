@@ -31,7 +31,7 @@ glabel func_0059E260
   .L0059E2A8:
     /* 49E428 0059E2A8 04000424 */  addiu      $a0, $zero, 0x4
     /* 49E42C 0059E2AC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 49E430 0059E2B0 AC80060C */  jal        func_001A02B0
+    /* 49E430 0059E2B0 AC80060C */  jal        SetPedTypeAsAcquaintance__8CPedTypeFiiUi
     /* 49E434 0059E2B4 FFFF4634 */   ori       $a2, $v0, (0xFFFFF & 0xFFFF)
     /* 49E438 0059E2B8 01001026 */  addiu      $s0, $s0, 0x1
     /* 49E43C 0059E2BC 1700012A */  slti       $at, $s0, 0x17

@@ -986,7 +986,7 @@ glabel func_004D7DC0
     /* 3D8D9C 004D8C1C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D8DA0 004D8C20 2D280000 */  daddu      $a1, $zero, $zero
     /* 3D8DA4 004D8C24 9C1482AF */  sw         $v0, %gp_rel(m_TimeOfLastPlayerConversation__25CPedToPlayerConversations)($gp)
-    /* 3D8DA8 004D8C28 28B00B0C */  jal        func_002EC0A0
+    /* 3D8DA8 004D8C28 28B00B0C */  jal        DisablePedSpeech__4CPedFs
     /* 3D8DAC 004D8C2C 981482AF */   sw        $v0, %gp_rel(D_0066C688)($gp)
     /* 3D8DB0 004D8C30 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 3D8DB4 004D8C34 8600043C */  lui        $a0, %hi(g_ikChainMan)

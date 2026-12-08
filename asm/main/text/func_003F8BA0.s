@@ -163,7 +163,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F8F60 003F8DE0 989E0F0C */  jal        __as__18CEventKnockOffBikeFRC18CEventKnockOffBike
     /* 2F8F64 003F8DE4 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 2F8F68 003F8DE8 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 2F8F6C 003F8DEC DC9E0F0C */  jal        func_003E7B70
+    /* 2F8F6C 003F8DEC DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2F8F70 003F8DF0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F8F74 003F8DF4 76000010 */  b          .L003F8FD0
     /* 2F8F78 003F8DF8 B001B327 */   addiu     $s3, $sp, 0x1B0
@@ -287,7 +287,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F9138 003F8FB8 989E0F0C */  jal        __as__18CEventKnockOffBikeFRC18CEventKnockOffBike
     /* 2F913C 003F8FBC 8000A527 */   addiu     $a1, $sp, 0x80
     /* 2F9140 003F8FC0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 2F9144 003F8FC4 DC9E0F0C */  jal        func_003E7B70
+    /* 2F9144 003F8FC4 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2F9148 003F8FC8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F914C 003F8FCC B001B327 */  addiu      $s3, $sp, 0x1B0
   .L003F8FD0:
@@ -296,7 +296,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F9154 003F8FD4 06004016 */  bnez       $s2, .L003F8FF0
     /* 2F9158 003F8FD8 2C00758E */   lw        $s5, 0x2C($s3)
     /* 2F915C 003F8FDC B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 2F9160 003F8FE0 DC9E0F0C */  jal        func_003E7B70
+    /* 2F9160 003F8FE0 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2F9164 003F8FE4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F9168 003F8FE8 46010010 */  b          .L003F9504
     /* 2F916C 003F8FEC 7000BFDF */   ld        $ra, 0x70($sp)
@@ -315,7 +315,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F919C 003F901C 06004610 */  beq        $v0, $a2, .L003F9038
     /* 2F91A0 003F9020 00000000 */   nop
     /* 2F91A4 003F9024 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 2F91A8 003F9028 DC9E0F0C */  jal        func_003E7B70
+    /* 2F91A8 003F9028 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2F91AC 003F902C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F91B0 003F9030 33010010 */  b          .L003F9500
     /* 2F91B4 003F9034 00000000 */   nop
@@ -348,7 +348,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F9218 003F9098 1C00A2A0 */  sb         $v0, 0x1C($a1)
     /* 2F921C 003F909C B001A427 */  addiu      $a0, $sp, 0x1B0
   .L003F90A0:
-    /* 2F9220 003F90A0 DC9E0F0C */  jal        func_003E7B70
+    /* 2F9220 003F90A0 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2F9224 003F90A4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F9228 003F90A8 15010010 */  b          .L003F9500
     /* 2F922C 003F90AC 00000000 */   nop
@@ -650,7 +650,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
   .L003F94F4:
     /* 2F9674 003F94F4 B001A427 */  addiu      $a0, $sp, 0x1B0
   .L003F94F8:
-    /* 2F9678 003F94F8 DC9E0F0C */  jal        func_003E7B70
+    /* 2F9678 003F94F8 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 2F967C 003F94FC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L003F9500:
     /* 2F9680 003F9500 7000BFDF */  ld         $ra, 0x70($sp)

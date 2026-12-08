@@ -9,7 +9,7 @@ nonmatching __vt__26CTaskComplexDragPedFromCar
 dlabel __vt__26CTaskComplexDragPedFromCar
     /* 5603D0 00660250 00000000 */ .word 0x00000000
     /* 5603D4 00660254 00000000 */ .word 0x00000000
-    /* 5603D8 00660258 70A14200 */ .word func_0042A170
+    /* 5603D8 00660258 70A14200 */ .word __dt__26CTaskComplexDragPedFromCarFv
     /* 5603DC 0066025C 203D4300 */ .word Clone__26CTaskComplexDragPedFromCarCFv
     /* 5603E0 00660260 70B02B00 */ .word func_002BB070
     /* 5603E4 00660264 80B02B00 */ .word func_002BB080

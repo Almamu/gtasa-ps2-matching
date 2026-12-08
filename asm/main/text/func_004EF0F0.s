@@ -126,7 +126,7 @@ glabel func_004EF0F0
     /* 3EF408 004EF288 07004010 */  beqz       $v0, .L004EF2A8
     /* 3EF40C 004EF28C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3EF410 004EF290 CB000524 */  addiu      $a1, $zero, 0xCB
-    /* 3EF414 004EF294 48BB130C */  jal        func_004EED20
+    /* 3EF414 004EF294 48BB130C */  jal        CreateSubTask__26CTaskComplexSmartFleePointFiP4CPed
     /* 3EF418 004EF298 2D304002 */   daddu     $a2, $s2, $zero
     /* 3EF41C 004EF29C 4A000010 */  b          .L004EF3C8
     /* 3EF420 004EF2A0 2D884000 */   daddu     $s1, $v0, $zero
@@ -202,7 +202,7 @@ glabel func_004EF0F0
     /* 3EF524 004EF3A4 08000145 */  bc1t       .L004EF3C8
     /* 3EF528 004EF3A8 2D206002 */   daddu     $a0, $s3, $zero
     /* 3EF52C 004EF3AC CB000524 */  addiu      $a1, $zero, 0xCB
-    /* 3EF530 004EF3B0 48BB130C */  jal        func_004EED20
+    /* 3EF530 004EF3B0 48BB130C */  jal        CreateSubTask__26CTaskComplexSmartFleePointFiP4CPed
     /* 3EF534 004EF3B4 2D304002 */   daddu     $a2, $s2, $zero
     /* 3EF538 004EF3B8 03000010 */  b          .L004EF3C8
     /* 3EF53C 004EF3BC 2D884000 */   daddu     $s1, $v0, $zero

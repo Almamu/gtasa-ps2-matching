@@ -233,12 +233,12 @@ glabel func_0032CC00
     /* 22D0C8 0032CF48 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22D0CC 0032CF4C 68004424 */   addiu     $a0, $v0, 0x68
     /* 22D0D0 0032CF50 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 22D0D4 0032CF54 DC9E0F0C */  jal        func_003E7B70
+    /* 22D0D4 0032CF54 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22D0D8 0032CF58 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22D0DC 0032CF5C 00000000 */  nop
   .L0032CF60:
     /* 22D0E0 0032CF60 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 22D0E4 0032CF64 DC9E0F0C */  jal        func_003E7B70
+    /* 22D0E4 0032CF64 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22D0E8 0032CF68 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22D0EC 0032CF6C 16000010 */  b          .L0032CFC8
     /* 22D0F0 0032CF70 00000000 */   nop

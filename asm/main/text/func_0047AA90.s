@@ -142,7 +142,7 @@ glabel func_0047AA90
     /* 37ADF0 0047AC70 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 37ADF4 0047AC74 2D308002 */  daddu      $a2, $s4, $zero
     /* 37ADF8 0047AC78 1001A727 */  addiu      $a3, $sp, 0x110
-    /* 37ADFC 0047AC7C BCB1040C */  jal        func_0012C6F0
+    /* 37ADFC 0047AC7C BCB1040C */  jal        IntersectEdge__10CColSphereCFRC7CVectorRC7CVectorR7CVectorR7CVector
     /* 37AE00 0047AC80 0001A827 */   addiu     $t0, $sp, 0x100
     /* 37AE04 0047AC84 0C004010 */  beqz       $v0, .L0047ACB8
     /* 37AE08 0047AC88 2001A327 */   addiu     $v1, $sp, 0x120

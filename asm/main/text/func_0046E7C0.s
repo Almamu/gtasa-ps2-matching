@@ -107,7 +107,7 @@ glabel func_0046E7C0
     /* 36EA98 0046E918 01000224 */  addiu      $v0, $zero, 0x1
     /* 36EA9C 0046E91C 040862A0 */  sb         $v0, 0x804($v1)
     /* 36EAA0 0046E920 1000848E */  lw         $a0, 0x10($s4)
-    /* 36EAA4 0046E924 F83D060C */  jal        func_0018F7E0
+    /* 36EAA4 0046E924 F83D060C */  jal        SetPartner__7CCopPedFP7CCopPed
     /* 36EAA8 0046E928 2D280000 */   daddu     $a1, $zero, $zero
     /* 36EAAC 0046E92C A5046292 */  lbu        $v0, 0x4A5($s3)
     /* 36EAB0 0046E930 01004230 */  andi       $v0, $v0, 0x1

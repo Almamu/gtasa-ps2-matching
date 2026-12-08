@@ -580,7 +580,9 @@ CTaskComplexGangFollower::CTaskComplexGangFollower(CPedGroup *pPedGroup, CPed *p
 
 CTaskComplexGangFollower::~CTaskComplexGangFollower()
 {
-    TIDYREF(m_pLeader, (CEntity **)&m_pLeader);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pLeader)
+        TIDYREF(m_pLeader, (CEntity **)&m_pLeader);
     if (m_animsReferenced)
     {
         int32 blockIndex = CAnimManager::GetAnimationBlockIndex("gangs");
@@ -1504,7 +1506,9 @@ CTaskGangHassleVehicle::~CTaskGangHassleVehicle()
             m_pVehicle->SetHasslePosId(m_posId, false);
         TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
     }
-    TIDYREF(m_pDriver, (CEntity **)&m_pDriver);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pDriver)
+        TIDYREF(m_pDriver, (CEntity **)&m_pDriver);
     if (m_animsReferenced)
     {
         int32 blockIndex = CAnimManager::GetAnimationBlockIndex("gangs");
@@ -1886,7 +1890,9 @@ CTaskGangHasslePed::CTaskGangHasslePed(CPed *pPed, int32 hassleType, int32 minTi
 
 CTaskGangHasslePed::~CTaskGangHasslePed()
 {
-    TIDYREF(m_pPed, (CEntity **)&m_pPed);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pPed)
+        TIDYREF(m_pPed, (CEntity **)&m_pPed);
     if (m_animsReferenced)
     {
         int32 blockIndex = CAnimManager::GetAnimationBlockIndex("gangs");
@@ -1902,7 +1908,7 @@ CTask *CTaskGangHasslePed::CreateNextSubTask(CPed *pPed)
         return NULL;
     // the radii are the three constants at 86fc28..86fc30, which TaskPartner.cpp's XYOffset seeks read too, not the ones
     // the Standard seeks of TaskSeekEntity.cpp and TaskPolice.cpp read
-    return new TTaskComplexSeekEntityStandard(m_pPed, GANG_HASSLE_PED_SEEK_TIME, GANG_HASSLE_PED_SEEK_PERIOD,
+    return new TTaskComplexSeekEntityStandard(m_pPed, GANG_HASSLE_PED_SEEK_TIME, TTaskComplexSeekEntityXYOffset::ms_iPeriod,
                                               TTaskComplexSeekEntityXYOffset::ms_fTargetRadius * distMult,
                                               TTaskComplexSeekEntityXYOffset::ms_fSlowDownDistance,
                                               TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange,
@@ -1917,7 +1923,7 @@ CTask *CTaskGangHasslePed::CreateFirstSubTask(CPed *pPed)
     m_timer.Set(CTimer::GetTimeInMilliseconds(), CGeneral::GetRandomNumberInRange(m_hassleTimeMin, m_hassleTimeMax));
     // the radii are the three constants at 86fc28..86fc30, which TaskPartner.cpp's XYOffset seeks read too, not the ones
     // the Standard seeks of TaskSeekEntity.cpp and TaskPolice.cpp read
-    return new TTaskComplexSeekEntityStandard(m_pPed, GANG_HASSLE_PED_SEEK_TIME, GANG_HASSLE_PED_SEEK_PERIOD,
+    return new TTaskComplexSeekEntityStandard(m_pPed, GANG_HASSLE_PED_SEEK_TIME, TTaskComplexSeekEntityXYOffset::ms_iPeriod,
                                               TTaskComplexSeekEntityXYOffset::ms_fTargetRadius * distMult,
                                               TTaskComplexSeekEntityXYOffset::ms_fSlowDownDistance,
                                               TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange,
@@ -2193,8 +2199,9 @@ CTaskComplexSignalAtPed::~CTaskComplexSignalAtPed()
         CAnimManager::RemoveAnimBlockRef(blockIndex);
         m_animsReferenced = false;
     }
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pPed)
-        CLEAN_UP_REFERENCE(m_pPed, (CEntity **)&m_pPed);
+        TIDYREF(m_pPed, (CEntity **)&m_pPed);
 }
 
 CTask *CTaskComplexSignalAtPed::CreateNextSubTask(CPed *pPed)
@@ -2289,8 +2296,9 @@ CTaskGoToVehicleAndLean::~CTaskGoToVehicleAndLean()
         CAnimManager::RemoveAnimBlockRef(blockIndex);
         m_animsReferenced = false;
     }
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pVehicle)
-        CLEAN_UP_REFERENCE(m_pVehicle, (CEntity **)&m_pVehicle);
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
 }
 
 bool CTaskGoToVehicleAndLean::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -2470,7 +2478,9 @@ CTaskLeanOnVehicle::CTaskLeanOnVehicle(CEntity *pEntity, int32 duration, bool8 d
 
 CTaskLeanOnVehicle::~CTaskLeanOnVehicle()
 {
-    TIDYREF(m_pEntity, &m_pEntity);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pEntity)
+        TIDYREF(m_pEntity, &m_pEntity);
     if (m_pAnim)
         m_pAnim->SetDeleteCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }

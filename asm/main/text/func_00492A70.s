@@ -94,7 +94,7 @@ glabel ComputeResponseGunAimedAt__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPe
   .L00492BA8:
     /* 392D28 00492BA8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 392D2C 00492BAC 2D288002 */  daddu      $a1, $s4, $zero
-    /* 392D30 00492BB0 6C52120C */  jal        func_004949B0
+    /* 392D30 00492BB0 6C52120C */  jal        ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392D34 00492BB4 2D306002 */   daddu     $a2, $s3, $zero
     /* 392D38 00492BB8 2D904000 */  daddu      $s2, $v0, $zero
     /* 392D3C 00492BBC 00000000 */  nop

@@ -39,7 +39,7 @@ glabel func_004F7450
     /* 3F7630 004F74B0 05004018 */  blez       $v0, .L004F74C8
     /* 3F7634 004F74B4 00000000 */   nop
     /* 3F7638 004F74B8 5408848F */  lw         $a0, %gp_rel(D_0066BA44)($gp)
-    /* 3F763C 004F74BC 70E2130C */  jal        func_004F89C0
+    /* 3F763C 004F74BC 70E2130C */  jal        Delete__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FP14CTaskAllocator
     /* 3F7640 004F74C0 2D282002 */   daddu     $a1, $s1, $zero
     /* 3F7644 004F74C4 00000000 */  nop
   .L004F74C8:

@@ -107,7 +107,9 @@ CTaskComplexEnterCar::CTaskComplexEnterCar(CVehicle *pTargetVehicle, const bool 
 
 CTaskComplexEnterCar::~CTaskComplexEnterCar()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pTaskUtilityLineUpPedWithCar)
         delete m_pTaskUtilityLineUpPedWithCar;
     if (m_pTargetVehicle)
@@ -1378,8 +1380,9 @@ CTaskComplexDragPedFromCar::CTaskComplexDragPedFromCar(CPed *pTargetPed, const i
 
 CTaskComplexDragPedFromCar::~CTaskComplexDragPedFromCar()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 CTask *CTaskComplexDragPedFromCar::CreateFirstSubTask(CPed *pPed)
@@ -1753,6 +1756,10 @@ CTask *CTaskComplexEnterCarAsPassengerWait::CreateSubTask(const int iSubTaskType
     case CTaskTypes::TASK_SIMPLE_WAIT_UNTIL_PED_IN_CAR:
         pSubTask = new CTaskSimpleWaitUntilPedIsInCar(m_pWaitForPed);
         break;
+    // ahead of the sequence on the PS2, which compares from the last case up (42b3f4)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
+        break;
     case CTaskTypes::TASK_COMPLEX_SEQUENCE:
         pSubTask = new CTaskComplexSequence();
         ((CTaskComplexSequence *)pSubTask)
@@ -1761,9 +1768,6 @@ CTask *CTaskComplexEnterCarAsPassengerWait::CreateSubTask(const int iSubTaskType
                                                               CTaskSimpleAchieveHeading::ms_fHeadingTolerance));
         ((CTaskComplexSequence *)pSubTask)
             ->AddTask(new CTaskSimpleStandStill(ENTER_CAR_AS_PASSENGER_WAIT_STAND_TIME, false, false, 8.0f));
-        break;
-    case CTaskTypes::TASK_FINISHED:
-        pSubTask = NULL;
         break;
     }
     return pSubTask;
@@ -3924,8 +3928,9 @@ CTaskComplexCarDriveMission::CTaskComplexCarDriveMission(CVehicle *pVehicle, CEn
 
 CTaskComplexCarDriveMission::~CTaskComplexCarDriveMission()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetEntity)
-        CLEAN_UP_REFERENCE(m_pTargetEntity, &m_pTargetEntity);
+        TIDYREF(m_pTargetEntity, &m_pTargetEntity);
 }
 
 const float CTaskComplexDriveToPoint::ms_fSlowDownDistance = 3.0f;

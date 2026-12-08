@@ -365,7 +365,7 @@ glabel func_004BCC80
     /* 3BD304 004BD184 00000000 */   nop
     /* 3BD308 004BD188 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3BD30C 004BD18C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3BD310 004BD190 70A9120C */  jal        func_004AA5C0
+    /* 3BD310 004BD190 70A9120C */  jal        SetEntryExitPtr__17InteriorManager_cFP10CEntryExit
     /* 3BD314 004BD194 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3BD318 004BD198 18A6060C */  jal        RemoveAllRandomPeds__11CPopulationFv
     /* 3BD31C 004BD19C 00000000 */   nop

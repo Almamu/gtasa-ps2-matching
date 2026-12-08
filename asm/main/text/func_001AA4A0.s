@@ -1034,7 +1034,7 @@ glabel func_001AA4A0
     /* AB4EC 001AB36C 2C00638C */  lw         $v1, 0x2C($v1)
     /* AB4F0 001AB370 05006214 */  bne        $v1, $v0, .L001AB388
     /* AB4F4 001AB374 1802A427 */   addiu     $a0, $sp, 0x218
-    /* AB4F8 001AB378 D0B4060C */  jal        func_001AD340
+    /* AB4F8 001AB378 D0B4060C */  jal        IsSkateable__11CPopulationFRC7CVector
     /* AB4FC 001AB37C 00000000 */   nop
     /* AB500 001AB380 FF005130 */  andi       $s1, $v0, 0xFF
     /* AB504 001AB384 00000000 */  nop

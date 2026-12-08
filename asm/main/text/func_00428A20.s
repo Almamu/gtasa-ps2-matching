@@ -49,7 +49,7 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328C30 00428AB0 FE170200 */  dsrl32     $v0, $v0, 31
     /* 328C34 00428AB4 29004014 */  bnez       $v0, .L00428B5C
     /* 328C38 00428AB8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 328C3C 00428ABC B857120C */  jal        func_00495EE0
+    /* 328C3C 00428ABC B857120C */  jal        IsGroupLeader__10CPedGroupsFP4CPed
     /* 328C40 00428AC0 00000000 */   nop
     /* 328C44 00428AC4 25004010 */  beqz       $v0, .L00428B5C
     /* 328C48 00428AC8 00000000 */   nop
@@ -241,7 +241,7 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328F04 00428D84 FE170200 */  dsrl32     $v0, $v0, 31
     /* 328F08 00428D88 21004014 */  bnez       $v0, .L00428E10
     /* 328F0C 00428D8C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 328F10 00428D90 B857120C */  jal        func_00495EE0
+    /* 328F10 00428D90 B857120C */  jal        IsGroupLeader__10CPedGroupsFP4CPed
     /* 328F14 00428D94 00000000 */   nop
     /* 328F18 00428D98 1D004010 */  beqz       $v0, .L00428E10
     /* 328F1C 00428D9C 2D202002 */   daddu     $a0, $s1, $zero

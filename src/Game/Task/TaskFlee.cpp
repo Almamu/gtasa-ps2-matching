@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
 #include "../Audio/AEUserRadioTrackManager.h"
@@ -750,6 +752,7 @@ const int CTaskComplexFleeAnyMeans::ms_iShootTime = 4000;
 const int CTaskComplexFleeAnyMeans::ms_iShootRecoverTime = 4000;
 const float CTaskComplexFleeAnyMeans::ms_fStealCarDist = 20.0f;
 
+#pragma auto_inline off
 CTask *CTaskComplexFleeAnyMeans::CreateSubTask(const int iSubTaskType, CPed *pPed) const
 {
     CTask *p = NULL;
@@ -781,6 +784,7 @@ CTask *CTaskComplexFleeAnyMeans::CreateSubTask(const int iSubTaskType, CPed *pPe
     }
     return p;
 }
+#pragma auto_inline on
 
 CTask *CTaskComplexFleeAnyMeans::CreateNextSubTask(CPed *pPed)
 {

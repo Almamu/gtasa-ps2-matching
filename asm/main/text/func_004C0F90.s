@@ -65,7 +65,7 @@ glabel RebuildPlayer__8CClothesFP10CPlayerPed
     /* 3C11DC 004C105C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3C11E0 004C1060 E41A0F0C */  jal        func_003C6B90
     /* 3C11E4 004C1064 00000000 */   nop
-    /* 3C11E8 004C1068 7C77060C */  jal        func_0019DDF0
+    /* 3C11E8 004C1068 7C77060C */  jal        Dress__4CPedFv
     /* 3C11EC 004C106C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C11F0 004C1070 1800248E */  lw         $a0, 0x18($s1)
     /* 3C11F4 004C1074 9809040C */  jal        func_00102660

@@ -9,7 +9,7 @@ nonmatching __vt__18CEventKnockOffBike
 dlabel __vt__18CEventKnockOffBike
     /* 55E030 0065DEB0 00000000 */ .word 0x00000000
     /* 55E034 0065DEB4 00000000 */ .word 0x00000000
-    /* 55E038 0065DEB8 707B3E00 */ .word func_003E7B70
+    /* 55E038 0065DEB8 707B3E00 */ .word __dt__18CEventKnockOffBikeFv
     /* 55E03C 0065DEBC 90C63E00 */ .word func_003EC690
     /* 55E040 0065DEC0 A0C63E00 */ .word func_003EC6A0
     /* 55E044 0065DEC4 B0C63E00 */ .word func_003EC6B0

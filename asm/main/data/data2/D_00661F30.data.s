@@ -10,7 +10,7 @@ dlabel __vt__30CTaskComplexFollowPedFootsteps
     /* 5620B0 00661F30 00000000 */ .word 0x00000000
     /* 5620B4 00661F34 00000000 */ .word 0x00000000
     /* 5620B8 00661F38 F0F24A00 */ .word __dt__30CTaskComplexFollowPedFootstepsFv
-    /* 5620BC 00661F3C 00034B00 */ .word func_004B0300
+    /* 5620BC 00661F3C 00034B00 */ .word Clone__30CTaskComplexFollowPedFootstepsCFv
     /* 5620C0 00661F40 70B02B00 */ .word func_002BB070
     /* 5620C4 00661F44 80B02B00 */ .word func_002BB080
     /* 5620C8 00661F48 D0034B00 */ .word func_004B03D0

@@ -79,7 +79,7 @@ glabel func_00441920
     /* 341B98 00441A18 2D200002 */   daddu     $a0, $s0, $zero
     /* 341B9C 00441A1C 05004010 */  beqz       $v0, .L00441A34
     /* 341BA0 00441A20 2D204000 */   daddu     $a0, $v0, $zero
-    /* 341BA4 00441A24 B054120C */  jal        func_004952C0
+    /* 341BA4 00441A24 B054120C */  jal        IsAnyoneUsingCar__9CPedGroupCFRC8CVehicle
     /* 341BA8 00441A28 2D282002 */   daddu     $a1, $s1, $zero
     /* 341BAC 00441A2C 19004014 */  bnez       $v0, .L00441A94
     /* 341BB0 00441A30 00000000 */   nop

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "PedType.h"
 #include "../Core/FileLoader.h"
 #include "../Core/General.h"

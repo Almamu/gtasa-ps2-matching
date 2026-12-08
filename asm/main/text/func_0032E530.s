@@ -195,11 +195,11 @@ glabel ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlin
     /* 22E96C 0032E7EC 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22E970 0032E7F0 68004424 */   addiu     $a0, $v0, 0x68
     /* 22E974 0032E7F4 8001A427 */  addiu      $a0, $sp, 0x180
-    /* 22E978 0032E7F8 DC9E0F0C */  jal        func_003E7B70
+    /* 22E978 0032E7F8 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22E97C 0032E7FC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0032E800:
     /* 22E980 0032E800 C001A427 */  addiu      $a0, $sp, 0x1C0
-    /* 22E984 0032E804 DC9E0F0C */  jal        func_003E7B70
+    /* 22E984 0032E804 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22E988 0032E808 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22E98C 0032E80C 00000000 */  nop
   .L0032E810:
@@ -337,11 +337,11 @@ glabel ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlin
     /* 22EB8C 0032EA0C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22EB90 0032EA10 68004424 */   addiu     $a0, $v0, 0x68
     /* 22EB94 0032EA14 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 22EB98 0032EA18 DC9E0F0C */  jal        func_003E7B70
+    /* 22EB98 0032EA18 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22EB9C 0032EA1C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0032EA20:
     /* 22EBA0 0032EA20 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 22EBA4 0032EA24 DC9E0F0C */  jal        func_003E7B70
+    /* 22EBA4 0032EA24 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 22EBA8 0032EA28 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22EBAC 0032EA2C 58000010 */  b          .L0032EB90
     /* 22EBB0 0032EA30 00000000 */   nop

@@ -351,23 +351,23 @@ glabel func_002B80F0
     /* 1B8758 002B85D8 00D6268C */  lw         $a2, %lo(D_0064D600)($at)
     /* 1B875C 002B85DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 1B8760 002B85E0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1B8764 002B85E4 6500013C */  lui        $at, %hi(D_0064D608)
-    /* 1B8768 002B85E8 08D6278C */  lw         $a3, %lo(D_0064D608)($at)
-    /* 1B876C 002B85EC 6500013C */  lui        $at, %hi(D_0064D610)
-    /* 1B8770 002B85F0 10D62CC4 */  lwc1       $f12, %lo(D_0064D610)($at)
-    /* 1B8774 002B85F4 6500013C */  lui        $at, %hi(D_0064D618)
-    /* 1B8778 002B85F8 18D62DC4 */  lwc1       $f13, %lo(D_0064D618)($at)
-    /* 1B877C 002B85FC 6500013C */  lui        $at, %hi(D_0064D620)
-    /* 1B8780 002B8600 20D62EC4 */  lwc1       $f14, %lo(D_0064D620)($at)
+    /* 1B8764 002B85E4 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 1B8768 002B85E8 08D6278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
+    /* 1B876C 002B85EC 6500013C */  lui        $at, %hi(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 1B8770 002B85F0 10D62CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
+    /* 1B8774 002B85F4 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 1B8778 002B85F8 18D62DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
+    /* 1B877C 002B85FC 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 1B8780 002B8600 20D62EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 1B8784 002B8604 B4EB0A0C */  jal        func_002BAED0
     /* 1B8788 002B8608 2D480001 */   daddu     $t1, $t0, $zero
   .L002B860C:
     /* 1B878C 002B860C 6600043C */  lui        $a0, %hi(__vt__24CEntitySeekPosCalculator)
-    /* 1B8790 002B8610 6600033C */  lui        $v1, %hi(D_00662048)
+    /* 1B8790 002B8610 6600033C */  lui        $v1, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 1B8794 002B8614 8000A727 */  addiu      $a3, $sp, 0x80
     /* 1B8798 002B8618 A8C48424 */  addiu      $a0, $a0, %lo(__vt__24CEntitySeekPosCalculator)
     /* 1B879C 002B861C 0000E4AC */  sw         $a0, 0x0($a3)
-    /* 1B87A0 002B8620 48206324 */  addiu      $v1, $v1, %lo(D_00662048)
+    /* 1B87A0 002B8620 48206324 */  addiu      $v1, $v1, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 1B87A4 002B8624 0000E3AC */  sw         $v1, 0x0($a3)
     /* 1B87A8 002B8628 F000A627 */  addiu      $a2, $sp, 0xF0
     /* 1B87AC 002B862C 0000C2C4 */  lwc1       $f2, 0x0($a2)

@@ -1423,7 +1423,7 @@ glabel func_003BB610
     /* 2BCBD0 003BCA50 24100601 */  and        $v0, $t0, $a2
     /* 2BCBD4 003BCA54 25104700 */  or         $v0, $v0, $a3
     /* 2BCBD8 003BCA58 2D306002 */  daddu      $a2, $s3, $zero
-    /* 2BCBDC 003BCA5C 28900E0C */  jal        func_003A40A0
+    /* 2BCBDC 003BCA5C 28900E0C */  jal        PlacePedAtEffect__22CPedAttractorPedPlacerFRC9C2dEffectP7CEntityP4CPedf
     /* 2BCBE0 003BCA60 A70462A2 */   sb        $v0, 0x4A7($s3)
     /* 2BCBE4 003BCA64 1400628E */  lw         $v0, 0x14($s3)
     /* 2BCBE8 003BCA68 03004010 */  beqz       $v0, .L003BCA78
@@ -1643,7 +1643,7 @@ glabel func_003BB610
     /* 2BCF0C 003BCD8C 2D302002 */  daddu      $a2, $s1, $zero
     /* 2BCF10 003BCD90 2D380002 */  daddu      $a3, $s0, $zero
     /* 2BCF14 003BCD94 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2BCF18 003BCD98 6C37120C */  jal        func_0048DDB0
+    /* 2BCF18 003BCD98 6C37120C */  jal        Set__26CPedScriptedTaskRecordDataFP4CPediPC19CEventScriptCommand
     /* 2BCF1C 003BCD9C 21206200 */   addu      $a0, $v1, $v0
     /* 2BCF20 003BCDA0 3403828F */  lw         $v0, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* 2BCF24 003BCDA4 2D286002 */  daddu      $a1, $s3, $zero
@@ -2058,7 +2058,7 @@ glabel func_003BB610
   .L003BD3A0:
     /* 2BD520 003BD3A0 08005126 */  addiu      $s1, $s2, 0x8
     /* 2BD524 003BD3A4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2BD528 003BD3A8 CC39120C */  jal        func_0048E730
+    /* 2BD528 003BD3A8 CC39120C */  jal        AddFollower__19CPedGroupMembershipFP4CPed
     /* 2BD52C 003BD3AC 2D280002 */   daddu     $a1, $s0, $zero
     /* 2BD530 003BD3B0 7853120C */  jal        Process__9CPedGroupFv
     /* 2BD534 003BD3B4 2D204002 */   daddu     $a0, $s2, $zero

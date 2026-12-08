@@ -9,7 +9,7 @@ nonmatching __vt__18CTaskSimpleIKChain
 dlabel __vt__18CTaskSimpleIKChain
     /* 55F4E0 0065F360 00000000 */ .word 0x00000000
     /* 55F4E4 0065F364 00000000 */ .word 0x00000000
-    /* 55F4E8 0065F368 40144200 */ .word func_00421440
+    /* 55F4E8 0065F368 40144200 */ .word __dt__18CTaskSimpleIKChainFv
     /* 55F4EC 0065F36C E0144200 */ .word Clone__18CTaskSimpleIKChainCFv
     /* 55F4F0 0065F370 90FA1F00 */ .word func_001FFA90
     /* 55F4F4 0065F374 A0FA1F00 */ .word func_001FFAA0

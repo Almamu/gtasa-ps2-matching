@@ -233,7 +233,7 @@ glabel GiveWeaponAtStartOfFight__4CPedFv
     /* 9E9FC 0019E87C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9EA00 0019E880 01000524 */   addiu     $a1, $zero, 0x1
     /* 9EA04 0019E884 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9EA08 0019E888 E061060C */  jal        func_00198780
+    /* 9EA08 0019E888 E061060C */  jal        AddWeaponModel__4CPedFi
     /* 9EA0C 0019E88C 2D200002 */   daddu     $a0, $s0, $zero
   .L0019E890:
     /* 9EA10 0019E890 20000396 */  lhu        $v1, 0x20($s0)
@@ -430,7 +430,7 @@ glabel GiveWeaponAtStartOfFight__4CPedFv
     /* 9ECDC 0019EB5C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9ECE0 0019EB60 01000524 */   addiu     $a1, $zero, 0x1
     /* 9ECE4 0019EB64 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9ECE8 0019EB68 E061060C */  jal        func_00198780
+    /* 9ECE8 0019EB68 E061060C */  jal        AddWeaponModel__4CPedFi
     /* 9ECEC 0019EB6C 2D200002 */   daddu     $a0, $s0, $zero
     /* 9ECF0 0019EB70 B9000010 */  b          .L0019EE58
     /* 9ECF4 0019EB74 3000BFDF */   ld        $ra, 0x30($sp)
@@ -628,7 +628,7 @@ glabel GiveWeaponAtStartOfFight__4CPedFv
     /* 9EFC0 0019EE40 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9EFC4 0019EE44 01000524 */   addiu     $a1, $zero, 0x1
     /* 9EFC8 0019EE48 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9EFCC 0019EE4C E061060C */  jal        func_00198780
+    /* 9EFCC 0019EE4C E061060C */  jal        AddWeaponModel__4CPedFi
     /* 9EFD0 0019EE50 2D200002 */   daddu     $a0, $s0, $zero
   jlabel .L0019EE54
     /* 9EFD4 0019EE54 3000BFDF */  ld         $ra, 0x30($sp)

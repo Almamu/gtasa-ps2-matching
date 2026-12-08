@@ -873,7 +873,7 @@ glabel func_001C0640
     /* C1478 001C12F8 05000010 */  b          .L001C1310
     /* C147C 001C12FC C20362A2 */   sb        $v0, 0x3C2($s3)
   .L001C1300:
-    /* C1480 001C1300 68F6060C */  jal        func_001BD9A0
+    /* C1480 001C1300 68F6060C */  jal        FindPoliceCarMissionForWantedLevel__6CCarAIFv
     /* C1484 001C1304 00000000 */   nop
     /* C1488 001C1308 C20362A2 */  sb         $v0, 0x3C2($s3)
     /* C148C 001C130C 00000000 */  nop

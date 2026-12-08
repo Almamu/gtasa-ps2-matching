@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexSmartFleeEntity
     /* 562EF0 00662D70 00000000 */ .word 0x00000000
     /* 562EF4 00662D74 00000000 */ .word 0x00000000
     /* 562EF8 00662D78 B0F54E00 */ .word func_004EF5B0
-    /* 562EFC 00662D7C 30124F00 */ .word func_004F1230
+    /* 562EFC 00662D7C 30124F00 */ .word Clone__27CTaskComplexSmartFleeEntityCFv
     /* 562F00 00662D80 70B02B00 */ .word func_002BB070
     /* 562F04 00662D84 80B02B00 */ .word func_002BB080
     /* 562F08 00662D88 20134F00 */ .word func_004F1320

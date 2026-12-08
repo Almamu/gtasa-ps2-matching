@@ -78,7 +78,7 @@ glabel ComputeResponseDraggedOutCar__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 392F18 00492D98 07000010 */  b          .L00492DB8
     /* 392F1C 00492D9C 00000000 */   nop
   .L00492DA0:
-    /* 392F20 00492DA0 6C52120C */  jal        func_004949B0
+    /* 392F20 00492DA0 6C52120C */  jal        ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392F24 00492DA4 00000000 */   nop
     /* 392F28 00492DA8 03000010 */  b          .L00492DB8
     /* 392F2C 00492DAC 00000000 */   nop

@@ -30,7 +30,7 @@ glabel func_0042AF10
     /* 32B0D4 0042AF54 06004010 */  beqz       $v0, .L0042AF70
     /* 32B0D8 0042AF58 2D202002 */   daddu     $a0, $s1, $zero
     /* 32B0DC 0042AF5C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 32B0E0 0042AF60 FCAC100C */  jal        func_0042B3F0
+    /* 32B0E0 0042AF60 FCAC100C */  jal        CreateSubTask__35CTaskComplexEnterCarAsPassengerWaitCFiP4CPed
     /* 32B0E4 0042AF64 CF020524 */   addiu     $a1, $zero, 0x2CF
     /* 32B0E8 0042AF68 19000010 */  b          .L0042AFD0
     /* 32B0EC 0042AF6C 2000BFDF */   ld        $ra, 0x20($sp)
@@ -42,7 +42,7 @@ glabel func_0042AF10
     /* 32B100 0042AF80 06004010 */  beqz       $v0, .L0042AF9C
     /* 32B104 0042AF84 2D202002 */   daddu     $a0, $s1, $zero
     /* 32B108 0042AF88 2D300002 */  daddu      $a2, $s0, $zero
-    /* 32B10C 0042AF8C FCAC100C */  jal        func_0042B3F0
+    /* 32B10C 0042AF8C FCAC100C */  jal        CreateSubTask__35CTaskComplexEnterCarAsPassengerWaitCFiP4CPed
     /* 32B110 0042AF90 C8020524 */   addiu     $a1, $zero, 0x2C8
     /* 32B114 0042AF94 0D000010 */  b          .L0042AFCC
     /* 32B118 0042AF98 00000000 */   nop
@@ -52,13 +52,13 @@ glabel func_0042AF10
     /* 32B124 0042AFA4 2D202002 */   daddu     $a0, $s1, $zero
     /* 32B128 0042AFA8 2D202002 */  daddu      $a0, $s1, $zero
     /* 32B12C 0042AFAC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 32B130 0042AFB0 FCAC100C */  jal        func_0042B3F0
+    /* 32B130 0042AFB0 FCAC100C */  jal        CreateSubTask__35CTaskComplexEnterCarAsPassengerWaitCFiP4CPed
     /* 32B134 0042AFB4 87030524 */   addiu     $a1, $zero, 0x387
     /* 32B138 0042AFB8 04000010 */  b          .L0042AFCC
     /* 32B13C 0042AFBC 00000000 */   nop
   .L0042AFC0:
     /* 32B140 0042AFC0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 32B144 0042AFC4 FCAC100C */  jal        func_0042B3F0
+    /* 32B144 0042AFC4 FCAC100C */  jal        CreateSubTask__35CTaskComplexEnterCarAsPassengerWaitCFiP4CPed
     /* 32B148 0042AFC8 16050524 */   addiu     $a1, $zero, 0x516
   .L0042AFCC:
     /* 32B14C 0042AFCC 2000BFDF */  ld         $ra, 0x20($sp)

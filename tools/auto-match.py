@@ -201,6 +201,8 @@ class Game:
                 value -= (comp & 0x3FFFFFF) << 2
             elif kind == "R_MIPS_HI16":
                 lo = next((j for j, k, s in relocs[n + 1:] if k == "R_MIPS_LO16" and s == sym), None)
+                if lo is None:  # a %hi in a loop's back-branch delay slot: its %lo is at the top of the loop
+                    lo = next((j for j, k, s in reversed(relocs[:n]) if k == "R_MIPS_LO16" and s == sym), None)
                 if lo is None:
                     self.why = f'{sym}: %hi without its %lo'
                     return None

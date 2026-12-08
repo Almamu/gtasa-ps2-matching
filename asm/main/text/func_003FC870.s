@@ -20,7 +20,7 @@ glabel func_003FC870
     /* 2FCA0C 003FC88C 6600023C */  lui        $v0, %hi(__vt__36CTaskComplexCarDriveMissionFleeScene)
     /* 2FCA10 003FC890 2D280000 */  daddu      $a1, $zero, $zero
     /* 2FCA14 003FC894 F0E84224 */  addiu      $v0, $v0, %lo(__vt__36CTaskComplexCarDriveMissionFleeScene)
-    /* 2FCA18 003FC898 18C7100C */  jal        func_00431C60
+    /* 2FCA18 003FC898 18C7100C */  jal        __dt__27CTaskComplexCarDriveMissionFv
     /* 2FCA1C 003FC89C 000022AE */   sw        $v0, 0x0($s1)
     /* 2FCA20 003FC8A0 3C141000 */  dsll32     $v0, $s0, 16
     /* 2FCA24 003FC8A4 3F140200 */  dsra32     $v0, $v0, 16

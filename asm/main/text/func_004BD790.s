@@ -68,7 +68,7 @@ glabel func_004BD790
     /* 3BD9DC 004BD85C 36002482 */  lb         $a0, 0x36($s1)
   .L004BD860:
     /* 3BD9E0 004BD860 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3BD9E4 004BD864 1CBC060C */  jal        func_001AF070
+    /* 3BD9E4 004BD864 1CBC060C */  jal        PopulateInterior__11CPopulationFi7CVector
     /* 3BD9E8 004BD868 C89F84AF */   sw        $a0, %gp_rel(NumberOfPedsInUseInterior__11CPopulation)($gp)
     /* 3BD9EC 004BD86C 00000000 */  nop
   .L004BD870:

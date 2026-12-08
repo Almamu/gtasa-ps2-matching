@@ -151,7 +151,7 @@ glabel func_004CFB60
     /* 3CFEE4 004CFD64 80180300 */  sll        $v1, $v1, 2
     /* 3CFEE8 004CFD68 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* 3CFEEC 004CFD6C 2D380002 */  daddu      $a3, $s0, $zero
-    /* 3CFEF0 004CFD70 9037120C */  jal        func_0048DE40
+    /* 3CFEF0 004CFD70 9037120C */  jal        Set__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
     /* 3CFEF4 004CFD74 21204300 */   addu      $a0, $v0, $v1
     /* 3CFEF8 004CFD78 15000010 */  b          .L004CFDD0
     /* 3CFEFC 004CFD7C 00000000 */   nop

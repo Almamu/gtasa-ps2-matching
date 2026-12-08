@@ -120,8 +120,8 @@ glabel CreateSubTask__24CTaskComplexFleeAnyMeansCFiP4CPed
     /* 3F09BC 004F083C 00000244 */  mfc1       $v0, $f0
     /* 3F09C0 004F0840 E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* 3F09C4 004F0844 FF004630 */   andi      $a2, $v0, 0xFF
-    /* 3F09C8 004F0848 6600023C */  lui        $v0, %hi(D_00662E70)
-    /* 3F09CC 004F084C 702E4224 */  addiu      $v0, $v0, %lo(D_00662E70)
+    /* 3F09C8 004F0848 6600023C */  lui        $v0, %hi(__vt__22CTaskComplexWanderFlee)
+    /* 3F09CC 004F084C 702E4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskComplexWanderFlee)
     /* 3F09D0 004F0850 000002AE */  sw         $v0, 0x0($s0)
     /* 3F09D4 004F0854 00000000 */  nop
   .L004F0858:

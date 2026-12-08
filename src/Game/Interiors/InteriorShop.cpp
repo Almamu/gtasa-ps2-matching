@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 #include "Interior.h"
 #include "FurnitureManager.h"
 #include "../Core/General.h"
@@ -188,6 +190,7 @@ int32 Interior_c::Shop_GetRandomUnitType()
     }
 }
 
+#pragma auto_inline off
 void Interior_c::Shop_FurnishCeiling()
 {
     // the original's body left no code, only these locals in the DWARF
@@ -199,6 +202,7 @@ void Interior_c::Shop_FurnishCeiling()
     int32 bottom = 0;  // unused
     int32 top;
 }
+#pragma auto_inline on
 
 void Interior_c::Shop_AddShelfInfo(int32 tileX, int32 tileY, int32 dir)
 {

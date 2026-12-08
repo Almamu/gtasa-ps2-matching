@@ -52,7 +52,7 @@ glabel func_00400F90
     /* 3011A8 00401028 2D204000 */  daddu      $a0, $v0, $zero
     /* 3011AC 0040102C 25008882 */  lb         $t0, 0x25($s4)
     /* 3011B0 00401030 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3011B4 00401034 5000100C */  jal        func_00400140
+    /* 3011B4 00401034 5000100C */  jal        BeHitWhileBlocking__16CTaskSimpleFightFP4CPedP4CPedScSc
     /* 3011B8 00401038 2D306002 */   daddu     $a2, $s3, $zero
     /* 3011BC 0040103C 32004010 */  beqz       $v0, .L00401108
     /* 3011C0 00401040 00000000 */   nop

@@ -113,7 +113,7 @@ glabel ClearWeapons__4CPedFv
     /* 99AE0 00199960 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99AE4 00199964 01000524 */   addiu     $a1, $zero, 0x1
     /* 99AE8 00199968 0C00458C */  lw         $a1, 0xC($v0)
-    /* 99AEC 0019996C E061060C */  jal        func_00198780
+    /* 99AEC 0019996C E061060C */  jal        AddWeaponModel__4CPedFi
     /* 99AF0 00199970 2D202002 */   daddu     $a0, $s1, $zero
   .L00199974:
     /* 99AF4 00199974 2000BFDF */  ld         $ra, 0x20($sp)

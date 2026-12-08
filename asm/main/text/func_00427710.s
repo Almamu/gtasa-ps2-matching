@@ -262,7 +262,7 @@ glabel func_00427710
     /* 327C3C 00427ABC 180022AE */  sw         $v0, 0x18($s1)
     /* 327C40 00427AC0 1400258E */  lw         $a1, 0x14($s1)
     /* 327C44 00427AC4 1800268E */  lw         $a2, 0x18($s1)
-    /* 327C48 00427AC8 B804110C */  jal        func_004412E0
+    /* 327C48 00427AC8 B804110C */  jal        IsCarDoorInUse__13CCarEnterExitFRC8CVehicleii
     /* 327C4C 00427ACC 0C00248E */   lw        $a0, 0xC($s1)
     /* 327C50 00427AD0 1B004010 */  beqz       $v0, .L00427B40
     /* 327C54 00427AD4 00000000 */   nop

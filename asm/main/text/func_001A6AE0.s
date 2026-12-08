@@ -219,7 +219,7 @@ glabel func_001A6AE0
     /* A6F60 001A6DE0 3800848C */  lw         $a0, 0x38($a0)
     /* A6F64 001A6DE4 18188300 */  mult       $v1, $a0, $v1
     /* A6F68 001A6DE8 21104300 */  addu       $v0, $v0, $v1
-    /* A6F6C 001A6DEC CC39120C */  jal        func_0048E730
+    /* A6F6C 001A6DEC CC39120C */  jal        AddFollower__19CPedGroupMembershipFP4CPed
     /* A6F70 001A6DF0 08004424 */   addiu     $a0, $v0, 0x8
     /* A6F74 001A6DF4 B804448E */  lw         $a0, 0x4B8($s2)
     /* A6F78 001A6DF8 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)

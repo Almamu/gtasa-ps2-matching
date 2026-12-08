@@ -53,17 +53,17 @@ glabel CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE64C 004AE4CC 1000458E */  lw         $a1, 0x10($s2)
     /* 3AE650 004AE4D0 2D204000 */  daddu      $a0, $v0, $zero
     /* 3AE654 004AE4D4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3AE658 004AE4D8 6500013C */  lui        $at, %hi(D_0064D608)
-    /* 3AE65C 004AE4DC 08D6278C */  lw         $a3, %lo(D_0064D608)($at)
-    /* 3AE660 004AE4E0 6500013C */  lui        $at, %hi(D_0064D610)
-    /* 3AE664 004AE4E4 10D62CC4 */  lwc1       $f12, %lo(D_0064D610)($at)
-    /* 3AE668 004AE4E8 6500013C */  lui        $at, %hi(D_0064D620)
-    /* 3AE66C 004AE4EC 20D62EC4 */  lwc1       $f14, %lo(D_0064D620)($at)
+    /* 3AE658 004AE4D8 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3AE65C 004AE4DC 08D6278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
+    /* 3AE660 004AE4E0 6500013C */  lui        $at, %hi(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3AE664 004AE4E4 10D62CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
+    /* 3AE668 004AE4E8 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3AE66C 004AE4EC 20D62EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3AE670 004AE4F0 B4EB0A0C */  jal        func_002BAED0
     /* 3AE674 004AE4F4 01000924 */   addiu     $t1, $zero, 0x1
   .L004AE4F8:
-    /* 3AE678 004AE4F8 6600033C */  lui        $v1, %hi(D_00662048)
-    /* 3AE67C 004AE4FC 48206324 */  addiu      $v1, $v1, %lo(D_00662048)
+    /* 3AE678 004AE4F8 6600033C */  lui        $v1, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
+    /* 3AE67C 004AE4FC 48206324 */  addiu      $v1, $v1, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 3AE680 004AE500 6600053C */  lui        $a1, %hi(__vt__24CEntitySeekPosCalculator)
     /* 3AE684 004AE504 5000A3AF */  sw         $v1, 0x50($sp)
     /* 3AE688 004AE508 5400A427 */  addiu      $a0, $sp, 0x54

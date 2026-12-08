@@ -189,8 +189,8 @@ glabel func_0044B120
     /* 34B52C 0044B3AC 2D884000 */  daddu      $s1, $v0, $zero
     /* 34B530 0044B3B0 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 34B534 0044B3B4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34B538 0044B3B8 6600023C */  lui        $v0, %hi(D_00660D00)
-    /* 34B53C 0044B3BC 000D4224 */  addiu      $v0, $v0, %lo(D_00660D00)
+    /* 34B538 0044B3B8 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleEvasiveDive)
+    /* 34B53C 0044B3BC 000D4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleEvasiveDive)
     /* 34B540 0044B3C0 000022AE */  sw         $v0, 0x0($s1)
     /* 34B544 0044B3C4 080030AE */  sw         $s0, 0x8($s1)
     /* 34B548 0044B3C8 0C0020A2 */  sb         $zero, 0xC($s1)

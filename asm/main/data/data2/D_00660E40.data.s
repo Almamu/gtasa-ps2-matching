@@ -10,7 +10,7 @@ dlabel __vt__23CTaskComplexUseSwatRope
     /* 560FC0 00660E40 00000000 */ .word 0x00000000
     /* 560FC4 00660E44 00000000 */ .word 0x00000000
     /* 560FC8 00660E48 60E44400 */ .word func_0044E460
-    /* 560FCC 00660E4C 80EF4400 */ .word func_0044EF80
+    /* 560FCC 00660E4C 80EF4400 */ .word Clone__23CTaskComplexUseSwatRopeCFv
     /* 560FD0 00660E50 70B02B00 */ .word func_002BB070
     /* 560FD4 00660E54 80B02B00 */ .word func_002BB080
     /* 560FD8 00660E58 80F04400 */ .word func_0044F080

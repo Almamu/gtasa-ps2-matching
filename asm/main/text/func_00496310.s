@@ -486,9 +486,9 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 396B60 004969E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 396B64 004969E4 9E000012 */  beqz       $s0, .L00496C60
     /* 396B68 004969E8 00000000 */   nop
-    /* 396B6C 004969EC 6500023C */  lui        $v0, %hi(D_00651890)
+    /* 396B6C 004969EC 6500023C */  lui        $v0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 396B70 004969F0 C0181100 */  sll        $v1, $s1, 3
-    /* 396B74 004969F4 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
+    /* 396B74 004969F4 90184224 */  addiu      $v0, $v0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 396B78 004969F8 21104300 */  addu       $v0, $v0, $v1
     /* 396B7C 004969FC 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 396B80 00496A00 000041C4 */  lwc1       $f1, 0x0($v0)
@@ -1022,7 +1022,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3972E4 00497164 0400A210 */  beq        $a1, $v0, .L00497178
     /* 3972E8 00497168 00000000 */   nop
     /* 3972EC 0049716C D000A48F */  lw         $a0, 0xD0($sp)
-    /* 3972F0 00497170 AC78060C */  jal        func_0019E2B0
+    /* 3972F0 00497170 AC78060C */  jal        GiveObjectToPedToHold__4CPedFiUc
     /* 3972F4 00497174 01000624 */   addiu     $a2, $zero, 0x1
   .L00497178:
     /* 3972F8 00497178 AC3A120C */  jal        Process__19CPedGroupMembershipFv
@@ -1052,7 +1052,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 397350 004971D0 80101100 */  sll        $v0, $s1, 2
     /* 397354 004971D4 21105D00 */  addu       $v0, $v0, $sp
     /* 397358 004971D8 D000458C */  lw         $a1, 0xD0($v0)
-    /* 39735C 004971DC CC39120C */  jal        func_0048E730
+    /* 39735C 004971DC CC39120C */  jal        AddFollower__19CPedGroupMembershipFP4CPed
     /* 397360 004971E0 08000426 */   addiu     $a0, $s0, 0x8
     /* 397364 004971E4 AC3A120C */  jal        Process__19CPedGroupMembershipFv
     /* 397368 004971E8 08000426 */   addiu     $a0, $s0, 0x8

@@ -70,13 +70,13 @@ glabel func_001A05C0
     /* A0814 001A0694 D455120C */  jal        func_00495750
     /* A0818 001A0698 3800448C */   lw        $a0, 0x38($v0)
     /* A081C 001A069C 2D202002 */  daddu      $a0, $s1, $zero
-    /* A0820 001A06A0 B042060C */  jal        func_00190AC0
+    /* A0820 001A06A0 B042060C */  jal        __dt__4CPedFv
     /* A0824 001A06A4 2D280000 */   daddu     $a1, $zero, $zero
     /* A0828 001A06A8 3C141000 */  dsll32     $v0, $s0, 16
     /* A082C 001A06AC 3F140200 */  dsra32     $v0, $v0, 16
     /* A0830 001A06B0 04004018 */  blez       $v0, .L001A06C4
     /* A0834 001A06B4 2D102002 */   daddu     $v0, $s1, $zero
-    /* A0838 001A06B8 5843060C */  jal        func_00190D60
+    /* A0838 001A06B8 5843060C */  jal        __dl__4CPedFPv
     /* A083C 001A06BC 2D202002 */   daddu     $a0, $s1, $zero
   .L001A06C0:
     /* A0840 001A06C0 2D102002 */  daddu      $v0, $s1, $zero

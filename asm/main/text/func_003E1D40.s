@@ -79,7 +79,7 @@ glabel AccountForPedDamageStats__28CPedDamageResponseCalculatorFP4CPedR18CPedDam
     /* 2E1FBC 003E1E3C 07008430 */  andi       $a0, $a0, 0x7
     /* 2E1FC0 003E1E40 0D008314 */  bne        $a0, $v1, .L003E1E78
     /* 2E1FC4 003E1E44 00000000 */   nop
-    /* 2E1FC8 003E1E48 EC0A120C */  jal        func_00482BB0
+    /* 2E1FC8 003E1E48 EC0A120C */  jal        AreFriends__16CPedIntelligenceFRC4CPedRC4CPed
     /* 2E1FCC 003E1E4C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E1FD0 003E1E50 09004010 */  beqz       $v0, .L003E1E78
     /* 2E1FD4 003E1E54 00000000 */   nop

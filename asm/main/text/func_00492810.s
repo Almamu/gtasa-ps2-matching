@@ -167,7 +167,7 @@ glabel ComputeResponseSexyPed__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
   .L00492A30:
     /* 392BB0 00492A30 2D208002 */  daddu      $a0, $s4, $zero
     /* 392BB4 00492A34 2D282002 */  daddu      $a1, $s1, $zero
-    /* 392BB8 00492A38 444F120C */  jal        func_00493D10
+    /* 392BB8 00492A38 444F120C */  jal        ComputeHassleSexyPedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 392BBC 00492A3C 2D306002 */   daddu     $a2, $s3, $zero
     /* 392BC0 00492A40 2D904000 */  daddu      $s2, $v0, $zero
     /* 392BC4 00492A44 00000000 */  nop

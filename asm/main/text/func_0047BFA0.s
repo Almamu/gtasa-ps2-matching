@@ -143,7 +143,7 @@ glabel func_0047BFA0
     /* 37C314 0047C194 00000000 */   nop
     /* 37C318 0047C198 27004010 */  beqz       $v0, .L0047C238
     /* 37C31C 0047C19C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 37C320 0047C1A0 70F1110C */  jal        func_0047C5C0
+    /* 37C320 0047C1A0 70F1110C */  jal        CanJoinLARiot__23CPedAcquaintanceScannerFRC4CPedRC4CPed
     /* 37C324 0047C1A4 2D282002 */   daddu     $a1, $s1, $zero
     /* 37C328 0047C1A8 23004010 */  beqz       $v0, .L0047C238
     /* 37C32C 0047C1AC 00000000 */   nop

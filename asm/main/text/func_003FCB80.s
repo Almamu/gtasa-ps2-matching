@@ -17,8 +17,8 @@ glabel __dt__12CTaskComplexFv
     /* 2FCD10 003FCB90 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FCD14 003FCB94 1C002012 */  beqz       $s1, .L003FCC08
     /* 2FCD18 003FCB98 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2FCD1C 003FCB9C 6600023C */  lui        $v0, %hi(D_0065E930)
-    /* 2FCD20 003FCBA0 30E94224 */  addiu      $v0, $v0, %lo(D_0065E930)
+    /* 2FCD1C 003FCB9C 6600023C */  lui        $v0, %hi(__vt__12CTaskComplex)
+    /* 2FCD20 003FCBA0 30E94224 */  addiu      $v0, $v0, %lo(__vt__12CTaskComplex)
     /* 2FCD24 003FCBA4 000022AE */  sw         $v0, 0x0($s1)
     /* 2FCD28 003FCBA8 0800248E */  lw         $a0, 0x8($s1)
     /* 2FCD2C 003FCBAC 08008010 */  beqz       $a0, .L003FCBD0

@@ -59,8 +59,8 @@ glabel func_004F0FB0
     /* 3F11E8 004F1068 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 3F11EC 004F106C 00000000 */   nop
   .L004F1070:
-    /* 3F11F0 004F1070 6600023C */  lui        $v0, %hi(D_00662CF0)
-    /* 3F11F4 004F1074 F02C4224 */  addiu      $v0, $v0, %lo(D_00662CF0)
+    /* 3F11F0 004F1070 6600023C */  lui        $v0, %hi(__vt__24CTaskComplexFleeAnyMeans)
+    /* 3F11F4 004F1074 F02C4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexFleeAnyMeans)
     /* 3F11F8 004F1078 0000C2AE */  sw         $v0, 0x0($s6)
     /* 3F11FC 004F107C 4000D4A2 */  sb         $s4, 0x40($s6)
     /* 3F1200 004F1080 4400D2AE */  sw         $s2, 0x44($s6)

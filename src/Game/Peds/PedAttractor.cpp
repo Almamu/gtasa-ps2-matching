@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "PedAttractor.h"
 #include <stdio.h>
 #include "Ped.h"

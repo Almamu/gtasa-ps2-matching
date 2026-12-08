@@ -448,7 +448,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182FDC 00282E5C 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* 182FE0 00282E60 03000824 */   addiu     $t0, $zero, 0x3
     /* 182FE4 00282E64 0002A427 */  addiu      $a0, $sp, 0x200
-    /* 182FE8 00282E68 DC9E0F0C */  jal        func_003E7B70
+    /* 182FE8 00282E68 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 182FEC 00282E6C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00282E70:
     /* 182FF0 00282E70 36000392 */  lbu        $v1, 0x36($s0)

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "../Peds/PedGroup.h"
 #include "TaskSeekEntity.h"
 #include "../Core/General.h"
@@ -170,7 +171,6 @@ CTaskComplexFollowLeaderInFormation::CTaskComplexFollowLeaderInFormation(CPedGro
 }
 
 const CFollowLeaderOffSets CTaskComplexFollowLeaderInFormation::ms_offsets;
-const float CTaskComplexFollowLeaderInFormation::ms_fMaxDistanceToLeader = -1.0f;
 
 CTaskComplexFollowLeaderInFormation::~CTaskComplexFollowLeaderInFormation()
 {
@@ -453,6 +453,9 @@ CTask *CTaskComplexFollowLeaderAnyMeans::CreateSubTask(const int iSubTaskType, c
     return pSubTask;
 }
 
+// defined after its use: the PS2 reads it from memory (4aecd8)
+const float CTaskComplexFollowLeaderInFormation::ms_fMaxDistanceToLeader = -1.0f;
+
 CTaskComplexSeekEntityAiming::CTaskComplexSeekEntityAiming(CEntity *pEntity, const float fSeekRadius,
                                                            const float fAimRadius)
     : CTaskComplex(),
@@ -468,7 +471,9 @@ CTaskComplexSeekEntityAiming::CTaskComplexSeekEntityAiming(CEntity *pEntity, con
 
 CTaskComplexSeekEntityAiming::~CTaskComplexSeekEntityAiming()
 {
-    TIDYREF(m_pTargetEntity, &m_pTargetEntity);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetEntity)
+        TIDYREF(m_pTargetEntity, &m_pTargetEntity);
 }
 
 // Each case leaves early when there's no target and builds its task at the case's own depth: libGTASA's `new` is at

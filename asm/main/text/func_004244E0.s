@@ -22,8 +22,8 @@ glabel func_004244E0
     /* 324684 00424504 2000258E */  lw         $a1, 0x20($s1)
     /* 324688 00424508 B88E100C */  jal        __ct__34CTaskSimpleWaitUntilAreaCodesMatchFP4CPed
     /* 32468C 0042450C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 324690 00424510 6600023C */  lui        $v0, %hi(D_0065F050)
-    /* 324694 00424514 50F04224 */  addiu      $v0, $v0, %lo(D_0065F050)
+    /* 324690 00424510 6600023C */  lui        $v0, %hi(__vt__40CTaskSimpleWaitUntilLeaderAreaCodesMatch)
+    /* 324694 00424514 50F04224 */  addiu      $v0, $v0, %lo(__vt__40CTaskSimpleWaitUntilLeaderAreaCodesMatch)
     /* 324698 00424518 000002AE */  sw         $v0, 0x0($s0)
     /* 32469C 0042451C 240000A2 */  sb         $zero, 0x24($s0)
     /* 3246A0 00424520 340000A2 */  sb         $zero, 0x34($s0)

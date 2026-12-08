@@ -602,7 +602,8 @@ private:
     CTask *CreateSubTask(const int iSubTaskType, CPed *pPed);
     void SetHadEnough()
     {
-        m_iShagTimeLeft = 0;
+        // the flag first on the PS2 (GetRidOfPlayerProstitute, 4e6e64)
         m_bHadEnough = true;
+        m_iShagTimeLeft = 0;
     }
 };

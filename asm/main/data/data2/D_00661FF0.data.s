@@ -10,7 +10,7 @@ dlabel __vt__35CTaskComplexFollowLeaderInFormation
     /* 562170 00661FF0 00000000 */ .word 0x00000000
     /* 562174 00661FF4 00000000 */ .word 0x00000000
     /* 562178 00661FF8 80DC4A00 */ .word func_004ADC80
-    /* 56217C 00661FFC 30054B00 */ .word func_004B0530
+    /* 56217C 00661FFC 30054B00 */ .word Clone__35CTaskComplexFollowLeaderInFormationCFv
     /* 562180 00662000 70B02B00 */ .word func_002BB070
     /* 562184 00662004 80B02B00 */ .word func_002BB080
     /* 562188 00662008 F0054B00 */ .word func_004B05F0

@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 // CPedGroupDefaultTaskAllocatorChat::AllocateDefaultTasks (5f8180) reloads iNoOfPeds and pPedGroup at its second loop's
 // exit in the original's order only while CTaskComplexSequence's constructor (TaskBasic.h) is in buckets 0-5 of C2's
 // constant table, that is its symbol number mod 64. With its locals in the DWARF's order (membership and
@@ -403,10 +405,12 @@ void CPedGroupMembership::RemoveMember(const int iSlot)
 void CPedGroupMembership::AddMember(CPed *pPed, const int iSlot)
 {
     m_pMembers[iSlot] = pPed;
-    REGREF(pPed, (CEntity **)&m_pMembers[iSlot]);
+    // the member read back for the reference, the group compared first (48ee3c, 48ee50)
+    REGREF(m_pMembers[iSlot], (CEntity **)&m_pMembers[iSlot]);
 
     // the original looks through the player group's followers and does nothing with the result: probably an assert
-    if (this != CPedGroups::ms_groups[0].GetGroupMembership())
+    if (CPedGroups::ms_groups[0].GetGroupMembership() != this)
+
         CPedGroups::ms_groups[0].GetGroupMembership()->IsFollower(pPed);
 
     if (!m_pMembers[iSlot]->IsPlayer())
@@ -648,6 +652,7 @@ CPedGroupDefaultTaskAllocatorChat CPedGroupDefaultTaskAllocators::ms_chatAllocat
 CPedGroupDefaultTaskAllocatorRandom CPedGroupDefaultTaskAllocators::ms_randomAllocator;
 CPedGroupDefaultTaskAllocatorSitInLeaderCar CPedGroupDefaultTaskAllocators::ms_sitInLeaderCarAllocator;
 
+#pragma auto_inline off
 const CPedGroupDefaultTaskAllocator *CPedGroupDefaultTaskAllocators::Get(const int iType)
 {
     const CPedGroupDefaultTaskAllocator *p = NULL;
@@ -674,6 +679,7 @@ const CPedGroupDefaultTaskAllocator *CPedGroupDefaultTaskAllocators::Get(const i
     }
     return p;
 }
+#pragma auto_inline on
 
 CPedGroupIntelligence::CPedGroupIntelligence()
     : m_iDecisionMaker(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),

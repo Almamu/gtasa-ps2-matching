@@ -151,7 +151,7 @@ glabel LookForChatPartners__26CTaskComplexWanderStandardFP4CPed
     /* 358D7C 00458BFC 67004014 */  bnez       $v0, .L00458D9C
     /* 358D80 00458C00 2D202002 */   daddu     $a0, $s1, $zero
     /* 358D84 00458C04 2D280002 */  daddu      $a1, $s0, $zero
-    /* 358D88 00458C08 1C64110C */  jal        func_00459070
+    /* 358D88 00458C08 1C64110C */  jal        WillChat__26CTaskComplexWanderStandardCFRC4CPedRC4CPed
     /* 358D8C 00458C0C 2D304002 */   daddu     $a2, $s2, $zero
     /* 358D90 00458C10 62004010 */  beqz       $v0, .L00458D9C
     /* 358D94 00458C14 00000000 */   nop

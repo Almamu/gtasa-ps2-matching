@@ -59,7 +59,7 @@ glabel func_0044CBF0
     /* 34CE24 0044CCA4 2434110C */  jal        func_0044D090
     /* 34CE28 0044CCA8 2D204002 */   daddu     $a0, $s2, $zero
     /* 34CE2C 0044CCAC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34CE30 0044CCB0 9C36110C */  jal        func_0044DA70
+    /* 34CE30 0044CCB0 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CE34 0044CCB4 87030524 */   addiu     $a1, $zero, 0x387
     /* 34CE38 0044CCB8 BF000010 */  b          .L0044CFB8
     /* 34CE3C 0044CCBC 2D804000 */   daddu     $s0, $v0, $zero
@@ -86,13 +86,13 @@ glabel func_0044CBF0
     /* 34CE84 0044CD04 2434110C */  jal        func_0044D090
     /* 34CE88 0044CD08 2D204002 */   daddu     $a0, $s2, $zero
     /* 34CE8C 0044CD0C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34CE90 0044CD10 9C36110C */  jal        func_0044DA70
+    /* 34CE90 0044CD10 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CE94 0044CD14 87030524 */   addiu     $a1, $zero, 0x387
     /* 34CE98 0044CD18 A7000010 */  b          .L0044CFB8
     /* 34CE9C 0044CD1C 2D804000 */   daddu     $s0, $v0, $zero
   .L0044CD20:
     /* 34CEA0 0044CD20 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34CEA4 0044CD24 9C36110C */  jal        func_0044DA70
+    /* 34CEA4 0044CD24 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CEA8 0044CD28 BD020524 */   addiu     $a1, $zero, 0x2BD
     /* 34CEAC 0044CD2C A2000010 */  b          .L0044CFB8
     /* 34CEB0 0044CD30 2D804000 */   daddu     $s0, $v0, $zero
@@ -120,13 +120,13 @@ glabel func_0044CBF0
     /* 34CEFC 0044CD7C 2434110C */  jal        func_0044D090
     /* 34CF00 0044CD80 2D204002 */   daddu     $a0, $s2, $zero
     /* 34CF04 0044CD84 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34CF08 0044CD88 9C36110C */  jal        func_0044DA70
+    /* 34CF08 0044CD88 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CF0C 0044CD8C 87030524 */   addiu     $a1, $zero, 0x387
     /* 34CF10 0044CD90 89000010 */  b          .L0044CFB8
     /* 34CF14 0044CD94 2D804000 */   daddu     $s0, $v0, $zero
   .L0044CD98:
     /* 34CF18 0044CD98 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34CF1C 0044CD9C 9C36110C */  jal        func_0044DA70
+    /* 34CF1C 0044CD9C 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CF20 0044CDA0 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 34CF24 0044CDA4 84000010 */  b          .L0044CFB8
     /* 34CF28 0044CDA8 2D804000 */   daddu     $s0, $v0, $zero
@@ -135,14 +135,14 @@ glabel func_0044CBF0
     /* 34CF30 0044CDB0 14004292 */  lbu        $v0, 0x14($s2)
     /* 34CF34 0044CDB4 06004010 */  beqz       $v0, .L0044CDD0
     /* 34CF38 0044CDB8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34CF3C 0044CDBC 9C36110C */  jal        func_0044DA70
+    /* 34CF3C 0044CDBC 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CF40 0044CDC0 00000000 */   nop
     /* 34CF44 0044CDC4 7C000010 */  b          .L0044CFB8
     /* 34CF48 0044CDC8 2D804000 */   daddu     $s0, $v0, $zero
     /* 34CF4C 0044CDCC 00000000 */  nop
   .L0044CDD0:
     /* 34CF50 0044CDD0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34CF54 0044CDD4 9C36110C */  jal        func_0044DA70
+    /* 34CF54 0044CDD4 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34CF58 0044CDD8 2D28C000 */   daddu     $a1, $a2, $zero
     /* 34CF5C 0044CDDC 76000010 */  b          .L0044CFB8
     /* 34CF60 0044CDE0 2D804000 */   daddu     $s0, $v0, $zero
@@ -199,7 +199,7 @@ glabel func_0044CBF0
     /* 34D01C 0044CE9C 2D804000 */   daddu     $s0, $v0, $zero
   .L0044CEA0:
     /* 34D020 0044CEA0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34D024 0044CEA4 9C36110C */  jal        func_0044DA70
+    /* 34D024 0044CEA4 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D028 0044CEA8 65000524 */   addiu     $a1, $zero, 0x65
     /* 34D02C 0044CEAC 42000010 */  b          .L0044CFB8
     /* 34D030 0044CEB0 2D804000 */   daddu     $s0, $v0, $zero
@@ -227,7 +227,7 @@ glabel func_0044CBF0
     /* 34D07C 0044CEFC 2434110C */  jal        func_0044D090
     /* 34D080 0044CF00 2D204002 */   daddu     $a0, $s2, $zero
     /* 34D084 0044CF04 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34D088 0044CF08 9C36110C */  jal        func_0044DA70
+    /* 34D088 0044CF08 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D08C 0044CF0C 87030524 */   addiu     $a1, $zero, 0x387
     /* 34D090 0044CF10 29000010 */  b          .L0044CFB8
     /* 34D094 0044CF14 2D804000 */   daddu     $s0, $v0, $zero
@@ -235,14 +235,14 @@ glabel func_0044CBF0
     /* 34D098 0044CF18 14004292 */  lbu        $v0, 0x14($s2)
     /* 34D09C 0044CF1C 06004010 */  beqz       $v0, .L0044CF38
     /* 34D0A0 0044CF20 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34D0A4 0044CF24 9C36110C */  jal        func_0044DA70
+    /* 34D0A4 0044CF24 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D0A8 0044CF28 BD020524 */   addiu     $a1, $zero, 0x2BD
     /* 34D0AC 0044CF2C 22000010 */  b          .L0044CFB8
     /* 34D0B0 0044CF30 2D804000 */   daddu     $s0, $v0, $zero
     /* 34D0B4 0044CF34 00000000 */  nop
   .L0044CF38:
     /* 34D0B8 0044CF38 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34D0BC 0044CF3C 9C36110C */  jal        func_0044DA70
+    /* 34D0BC 0044CF3C 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D0C0 0044CF40 BC020524 */   addiu     $a1, $zero, 0x2BC
     /* 34D0C4 0044CF44 1C000010 */  b          .L0044CFB8
     /* 34D0C8 0044CF48 2D804000 */   daddu     $s0, $v0, $zero
@@ -252,13 +252,13 @@ glabel func_0044CBF0
     /* 34D0D4 0044CF54 01004230 */  andi       $v0, $v0, 0x1
     /* 34D0D8 0044CF58 05004010 */  beqz       $v0, .L0044CF70
     /* 34D0DC 0044CF5C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34D0E0 0044CF60 9C36110C */  jal        func_0044DA70
+    /* 34D0E0 0044CF60 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D0E4 0044CF64 C5020524 */   addiu     $a1, $zero, 0x2C5
     /* 34D0E8 0044CF68 13000010 */  b          .L0044CFB8
     /* 34D0EC 0044CF6C 2D804000 */   daddu     $s0, $v0, $zero
   .L0044CF70:
     /* 34D0F0 0044CF70 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34D0F4 0044CF74 9C36110C */  jal        func_0044DA70
+    /* 34D0F4 0044CF74 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D0F8 0044CF78 90030524 */   addiu     $a1, $zero, 0x390
     /* 34D0FC 0044CF7C 0E000010 */  b          .L0044CFB8
     /* 34D100 0044CF80 2D804000 */   daddu     $s0, $v0, $zero
@@ -268,13 +268,13 @@ glabel func_0044CBF0
     /* 34D10C 0044CF8C 01004230 */  andi       $v0, $v0, 0x1
     /* 34D110 0044CF90 05004010 */  beqz       $v0, .L0044CFA8
     /* 34D114 0044CF94 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34D118 0044CF98 9C36110C */  jal        func_0044DA70
+    /* 34D118 0044CF98 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D11C 0044CF9C C5020524 */   addiu     $a1, $zero, 0x2C5
     /* 34D120 0044CFA0 05000010 */  b          .L0044CFB8
     /* 34D124 0044CFA4 2D804000 */   daddu     $s0, $v0, $zero
   .L0044CFA8:
     /* 34D128 0044CFA8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 34D12C 0044CFAC 9C36110C */  jal        func_0044DA70
+    /* 34D12C 0044CFAC 9C36110C */  jal        CreateSubTask__32CTaskComplexMedicTreatInjuredPedFi
     /* 34D130 0044CFB0 90030524 */   addiu     $a1, $zero, 0x390
     /* 34D134 0044CFB4 2D804000 */  daddu      $s0, $v0, $zero
   .L0044CFB8:

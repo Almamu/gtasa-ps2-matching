@@ -9,7 +9,7 @@ nonmatching __vt__23CTaskGoToVehicleAndLean
 dlabel __vt__23CTaskGoToVehicleAndLean
     /* 562930 006627B0 00000000 */ .word 0x00000000
     /* 562934 006627B4 00000000 */ .word 0x00000000
-    /* 562938 006627B8 60504E00 */ .word func_004E5060
+    /* 562938 006627B8 60504E00 */ .word __dt__23CTaskGoToVehicleAndLeanFv
     /* 56293C 006627BC C0864E00 */ .word func_004E86C0
     /* 562940 006627C0 70B02B00 */ .word func_002BB070
     /* 562944 006627C4 80B02B00 */ .word func_002BB080

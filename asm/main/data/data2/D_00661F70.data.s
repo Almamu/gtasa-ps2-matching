@@ -9,8 +9,8 @@ nonmatching __vt__28CTaskComplexSeekEntityAiming
 dlabel __vt__28CTaskComplexSeekEntityAiming
     /* 5620F0 00661F70 00000000 */ .word 0x00000000
     /* 5620F4 00661F74 00000000 */ .word 0x00000000
-    /* 5620F8 00661F78 B0ED4A00 */ .word func_004AEDB0
-    /* 5620FC 00661F7C E0034B00 */ .word func_004B03E0
+    /* 5620F8 00661F78 B0ED4A00 */ .word __dt__28CTaskComplexSeekEntityAimingFv
+    /* 5620FC 00661F7C E0034B00 */ .word Clone__28CTaskComplexSeekEntityAimingCFv
     /* 562100 00661F80 70B02B00 */ .word func_002BB070
     /* 562104 00661F84 80B02B00 */ .word func_002BB080
     /* 562108 00661F88 70044B00 */ .word func_004B0470

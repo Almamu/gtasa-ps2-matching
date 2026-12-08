@@ -111,7 +111,9 @@ CCopPed::~CCopPed()
 {
     if (FindPlayerPed())
         FindPlayerWanted()->RemovePursuitCop(this);
-    TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pPartner)
+        TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
     ClearCriminalsToKill();
 }
 
@@ -157,7 +159,9 @@ void CCopPed::ProcessControl()
 
 void CCopPed::SetPartner(CCopPed *pPed)
 {
-    TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pPartner)
+        TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
     m_pPartner = pPed;
     if (m_pPartner)
         REGREF(m_pPartner, (CEntity **)&m_pPartner);

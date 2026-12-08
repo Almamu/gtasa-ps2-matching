@@ -287,9 +287,9 @@ glabel func_004DF650
     /* 3DFBDC 004DFA5C 58000424 */   addiu     $a0, $zero, 0x58
     /* 3DFBE0 004DFA60 14004010 */  beqz       $v0, .L004DFAB4
     /* 3DFBE4 004DFA64 00000000 */   nop
-    /* 3DFBE8 004DFA68 6500013C */  lui        $at, %hi(D_0064D610)
+    /* 3DFBE8 004DFA68 6500013C */  lui        $at, %hi(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3DFBEC 004DFA6C 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* 3DFBF0 004DFA70 10D620C4 */  lwc1       $f0, %lo(D_0064D610)($at)
+    /* 3DFBF0 004DFA70 10D620C4 */  lwc1       $f0, %lo(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3DFBF4 004DFA74 2D204000 */  daddu      $a0, $v0, $zero
     /* 3DFBF8 004DFA78 00088344 */  mtc1       $v1, $f1
     /* 3DFBFC 004DFA7C 1000458E */  lw         $a1, 0x10($s2)
@@ -300,16 +300,16 @@ glabel func_004DF650
     /* 3DFC10 004DFA90 03030146 */  div.s      $f12, $f0, $f1
     /* 3DFC14 004DFA94 6500013C */  lui        $at, %hi(D_0064D600)
     /* 3DFC18 004DFA98 00D6268C */  lw         $a2, %lo(D_0064D600)($at)
-    /* 3DFC1C 004DFA9C 6500013C */  lui        $at, %hi(D_0064D608)
-    /* 3DFC20 004DFAA0 08D6278C */  lw         $a3, %lo(D_0064D608)($at)
+    /* 3DFC1C 004DFA9C 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3DFC20 004DFAA0 08D6278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3DFC24 004DFAA4 00000000 */  nop
-    /* 3DFC28 004DFAA8 6500013C */  lui        $at, %hi(D_0064D620)
+    /* 3DFC28 004DFAA8 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3DFC2C 004DFAAC B4EB0A0C */  jal        func_002BAED0
-    /* 3DFC30 004DFAB0 20D62EC4 */   lwc1      $f14, %lo(D_0064D620)($at)
+    /* 3DFC30 004DFAB0 20D62EC4 */   lwc1      $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
   .L004DFAB4:
-    /* 3DFC34 004DFAB4 6600033C */  lui        $v1, %hi(D_00662048)
+    /* 3DFC34 004DFAB4 6600033C */  lui        $v1, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 3DFC38 004DFAB8 6600073C */  lui        $a3, %hi(__vt__24CEntitySeekPosCalculator)
-    /* 3DFC3C 004DFABC 48206324 */  addiu      $v1, $v1, %lo(D_00662048)
+    /* 3DFC3C 004DFABC 48206324 */  addiu      $v1, $v1, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 3DFC40 004DFAC0 4400A627 */  addiu      $a2, $sp, 0x44
     /* 3DFC44 004DFAC4 4000A3AF */  sw         $v1, 0x40($sp)
     /* 3DFC48 004DFAC8 F7FF0424 */  addiu      $a0, $zero, -0x9

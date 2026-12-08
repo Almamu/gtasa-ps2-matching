@@ -49,7 +49,7 @@ glabel CreateSubTask__16CTaskComplexJumpFiP4CPed
     /* 3C7748 004C75C8 10006292 */  lbu        $v0, 0x10($s3)
     /* 3C774C 004C75CC 05004014 */  bnez       $v0, .L004C75E4
     /* 3C7750 004C75D0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C7754 004C75D4 1858120C */  jal        func_00496060
+    /* 3C7754 004C75D4 1858120C */  jal        IsInPlayersGroup__10CPedGroupsFPC4CPed
     /* 3C7758 004C75D8 00000000 */   nop
     /* 3C775C 004C75DC 62004010 */  beqz       $v0, .L004C7768
     /* 3C7760 004C75E0 00000000 */   nop

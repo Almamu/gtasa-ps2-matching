@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexWalkRoundObject
     /* 560C80 00660B00 00000000 */ .word 0x00000000
     /* 560C84 00660B04 00000000 */ .word 0x00000000
     /* 560C88 00660B08 F0A24400 */ .word func_0044A2F0
-    /* 560C8C 00660B0C B0B94400 */ .word func_0044B9B0
+    /* 560C8C 00660B0C B0B94400 */ .word Clone__27CTaskComplexWalkRoundObjectCFv
     /* 560C90 00660B10 70B02B00 */ .word func_002BB070
     /* 560C94 00660B14 80B02B00 */ .word func_002BB080
     /* 560C98 00660B18 80BA4400 */ .word func_0044BA80

@@ -360,7 +360,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF200 003EF080 00000000 */   nop
     /* 2EF204 003EF084 0000A58E */  lw         $a1, 0x0($s5)
     /* 2EF208 003EF088 0400A426 */  addiu      $a0, $s5, 0x4
-    /* 2EF20C 003EF08C 7CB90F0C */  jal        func_003EE5F0
+    /* 2EF20C 003EF08C 7CB90F0C */  jal        RecordCurrentEvent__20CEventHandlerHistoryFP4CPedRC6CEvent
     /* 2EF210 003EF090 2D302002 */   daddu     $a2, $s1, $zero
     /* 2EF214 003EF094 00000000 */  nop
   .L003EF098:
@@ -386,7 +386,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF260 003EF0E0 00000000 */   nop
     /* 2EF264 003EF0E4 0000A58E */  lw         $a1, 0x0($s5)
     /* 2EF268 003EF0E8 0400A426 */  addiu      $a0, $s5, 0x4
-    /* 2EF26C 003EF0EC 7CB90F0C */  jal        func_003EE5F0
+    /* 2EF26C 003EF0EC 7CB90F0C */  jal        RecordCurrentEvent__20CEventHandlerHistoryFP4CPedRC6CEvent
     /* 2EF270 003EF0F0 2D302002 */   daddu     $a2, $s1, $zero
     /* 2EF274 003EF0F4 00000000 */  nop
   .L003EF0F8:
@@ -410,7 +410,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF2B8 003EF138 00000000 */   nop
     /* 2EF2BC 003EF13C 0000A58E */  lw         $a1, 0x0($s5)
     /* 2EF2C0 003EF140 0400A426 */  addiu      $a0, $s5, 0x4
-    /* 2EF2C4 003EF144 7CB90F0C */  jal        func_003EE5F0
+    /* 2EF2C4 003EF144 7CB90F0C */  jal        RecordCurrentEvent__20CEventHandlerHistoryFP4CPedRC6CEvent
     /* 2EF2C8 003EF148 2D302002 */   daddu     $a2, $s1, $zero
     /* 2EF2CC 003EF14C 00000000 */  nop
   .L003EF150:

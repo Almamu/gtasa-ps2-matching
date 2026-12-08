@@ -9,7 +9,7 @@ nonmatching D_0065BCA0
 dlabel D_0065BCA0
     /* 55BE20 0065BCA0 00000000 */ .word 0x00000000
     /* 55BE24 0065BCA4 00000000 */ .word 0x00000000
-    /* 55BE28 0065BCA8 C00A1900 */ .word func_00190AC0
+    /* 55BE28 0065BCA8 C00A1900 */ .word __dt__4CPedFv
     /* 55BE2C 0065BCAC F0BB2400 */ .word Add__9CPhysicalFv
     /* 55BE30 0065BCB0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55BE34 0065BCB4 A0BE2400 */ .word Remove__9CPhysicalFv
@@ -30,9 +30,9 @@ dlabel D_0065BCA0
     /* 55BE70 0065BCF0 90B91900 */ .word func_0019B990
     /* 55BE74 0065BCF4 40062700 */ .word func_00270640
     /* 55BE78 0065BCF8 80072700 */ .word func_00270780
-    /* 55BE7C 0065BCFC C0D21900 */ .word func_0019D2C0
+    /* 55BE7C 0065BCFC C0D21900 */ .word FlagToDestroyWhenNextProcessed__4CPedFv
     /* 55BE80 0065BD00 B0581900 */ .word func_001958B0
-    /* 55BE84 0065BD04 E0291900 */ .word func_001929E0
+    /* 55BE84 0065BD04 E0291900 */ .word SetMoveAnim__4CPedFv
     /* 55BE88 0065BD08 B04B8900 */ .word 0x00894BB0
     /* 55BE8C 0065BD0C C04C8900 */ .word 0x00894CC0
 enddlabel D_0065BCA0

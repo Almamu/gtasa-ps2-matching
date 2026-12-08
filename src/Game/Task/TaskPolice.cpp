@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include <float.h>
 #include "TaskPolice.h"
 #include "../Animation/AnimBlendAssociation.h"
@@ -188,8 +189,9 @@ CTaskComplexArrestPed::CTaskComplexArrestPed(CPed *pTargetPed)
 
 CTaskComplexArrestPed::~CTaskComplexArrestPed()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskComplexArrestPed::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -599,8 +601,9 @@ CTaskComplexPolicePursuit::~CTaskComplexPolicePursuit()
 {
     if (m_pCopPed)
         ClearPursuit(m_pCopPed);
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pClosestPlayer)
-        CLEAN_UP_REFERENCE(m_pClosestPlayer, (CEntity **)&m_pClosestPlayer);
+        TIDYREF(m_pClosestPlayer, (CEntity **)&m_pClosestPlayer);
 }
 
 bool CTaskComplexPolicePursuit::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -844,7 +847,9 @@ CTaskComplexKillCriminal::CTaskComplexKillCriminal(CPed *pCriminal, bool bRandom
 
 CTaskComplexKillCriminal::~CTaskComplexKillCriminal()
 {
-    TIDYREF(m_pCriminal, (CEntity **)&m_pCriminal);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pCriminal)
+        TIDYREF(m_pCriminal, (CEntity **)&m_pCriminal);
 
     if (m_pCopPed)
     {

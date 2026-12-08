@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "FurnitureManager.h"
 #include "../Core/General.h"
 

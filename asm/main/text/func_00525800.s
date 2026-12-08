@@ -1652,7 +1652,7 @@ glabel func_00525800
     /* 427124 00526FA4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 427128 00526FA8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 42712C 00526FAC B4E02584 */  lh         $a1, %lo(D_006FE0B4)($at)
-    /* 427130 00526FB0 28B00B0C */  jal        func_002EC0A0
+    /* 427130 00526FB0 28B00B0C */  jal        DisablePedSpeech__4CPedFs
     /* 427134 00526FB4 2D204000 */   daddu     $a0, $v0, $zero
     /* 427138 00526FB8 5B010010 */  b          .L00527528
     /* 42713C 00526FBC 2D100000 */   daddu     $v0, $zero, $zero

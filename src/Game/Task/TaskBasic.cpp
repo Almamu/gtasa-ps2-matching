@@ -3166,8 +3166,9 @@ CTaskSimpleIKChain::~CTaskSimpleIKChain()
 {
     if (m_pIKChain)
         g_ikChainMan.RemoveIKChain(m_pIKChain);
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pEntity)
-        CLEAN_UP_REFERENCE(m_pEntity, &m_pEntity);
+        TIDYREF(m_pEntity, &m_pEntity);
 }
 
 CTask *CTaskSimpleIKChain::Clone() const
@@ -3994,8 +3995,9 @@ CTaskSimpleWaitUntilAreaCodesMatch::CTaskSimpleWaitUntilAreaCodesMatch(CPed *pTa
 
 CTaskSimpleWaitUntilAreaCodesMatch::~CTaskSimpleWaitUntilAreaCodesMatch()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskSimpleWaitUntilAreaCodesMatch::ProcessPed(CPed *pPed)

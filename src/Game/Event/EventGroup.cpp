@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "EventGroup.h"
 #include "Events.h"
 #include "EventTypes.h"

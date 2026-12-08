@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "InteriorManager.h"
 #include "../Control/entryexits.h"
 #include "FurnitureManager.h"
@@ -119,7 +120,7 @@ void InteriorManager_c::SetEntryExitPtr(CEntryExit *pEntryExit)
     }
 
     m_pEntryExit = pEntryExit;
-    m_entryExitRect = pEntryExit->rect;
+    m_entryExitRect = m_pEntryExit->rect;  // read back on the PS2 (4aa674)
 }
 
 InteriorGroup_c *InteriorManager_c::GetPedsInteriorGroup(CPed *pPed)

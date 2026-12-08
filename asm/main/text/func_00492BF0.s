@@ -49,7 +49,7 @@ glabel ComputeResponseShotFired__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392DF8 00492C78 03000010 */  b          .L00492C88
     /* 392DFC 00492C7C 00000000 */   nop
   .L00492C80:
-    /* 392E00 00492C80 6C52120C */  jal        func_004949B0
+    /* 392E00 00492C80 6C52120C */  jal        ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392E04 00492C84 00000000 */   nop
   .L00492C88:
     /* 392E08 00492C88 0000BFDF */  ld         $ra, 0x0($sp)

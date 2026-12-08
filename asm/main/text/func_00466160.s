@@ -479,7 +479,7 @@ glabel PlayerControlFighter__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3669A4 00466824 05004010 */  beqz       $v0, .L0046683C
     /* 3669A8 00466828 00000000 */   nop
     /* 3669AC 0046682C B404648E */  lw         $a0, 0x4B4($s3)
-    /* 3669B0 00466830 6806120C */  jal        func_004819A0
+    /* 3669B0 00466830 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 3669B4 00466834 2D280000 */   daddu     $a1, $zero, $zero
     /* 3669B8 00466838 12001024 */  addiu      $s0, $zero, 0x12
   .L0046683C:

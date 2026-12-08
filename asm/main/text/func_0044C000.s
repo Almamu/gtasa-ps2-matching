@@ -22,8 +22,8 @@ glabel func_0044C000
     /* 34C1A4 0044C024 0800108E */  lw         $s0, 0x8($s0)
     /* 34C1A8 0044C028 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 34C1AC 0044C02C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34C1B0 0044C030 6600023C */  lui        $v0, %hi(D_00660D00)
-    /* 34C1B4 0044C034 000D4224 */  addiu      $v0, $v0, %lo(D_00660D00)
+    /* 34C1B0 0044C030 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleEvasiveDive)
+    /* 34C1B4 0044C034 000D4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleEvasiveDive)
     /* 34C1B8 0044C038 000022AE */  sw         $v0, 0x0($s1)
     /* 34C1BC 0044C03C 080030AE */  sw         $s0, 0x8($s1)
     /* 34C1C0 0044C040 0C0020A2 */  sb         $zero, 0xC($s1)

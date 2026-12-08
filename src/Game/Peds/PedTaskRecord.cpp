@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "PedTaskRecord.h"
 #include "Ped.h"
 #include "PedGroup.h"

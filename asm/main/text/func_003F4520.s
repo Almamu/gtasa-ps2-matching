@@ -357,8 +357,8 @@ glabel func_003F4520
     /* 2F4B9C 003F4A1C 4400A0AF */  sw         $zero, 0x44($sp)
     /* 2F4BA0 003F4A20 A816110C */  jal        __ct__31CTaskComplexEvasiveDiveAndGetUpFP8CVehicleiRC7CVectorb
     /* 2F4BA4 003F4A24 4800A0AF */   sw        $zero, 0x48($sp)
-    /* 2F4BA8 003F4A28 6600033C */  lui        $v1, %hi(D_00660A80)
-    /* 2F4BAC 003F4A2C 800A6324 */  addiu      $v1, $v1, %lo(D_00660A80)
+    /* 2F4BA8 003F4A28 6600033C */  lui        $v1, %hi(__vt__42CTaskComplexDiveFromAttachedEntityAndGetUp)
+    /* 2F4BAC 003F4A2C 800A6324 */  addiu      $v1, $v1, %lo(__vt__42CTaskComplexDiveFromAttachedEntityAndGetUp)
     /* 2F4BB0 003F4A30 000003AE */  sw         $v1, 0x0($s0)
   .L003F4A34:
     /* 2F4BB4 003F4A34 FB000010 */  b          .L003F4E24

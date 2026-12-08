@@ -398,7 +398,7 @@ glabel func_0040DA10
     /* 30E144 0040DFC4 00000000 */   nop
     /* 30E148 0040DFC8 310060A2 */  sb         $zero, 0x31($s3)
   .L0040DFCC:
-    /* 30E14C 0040DFCC E406120C */  jal        func_00481B90
+    /* 30E14C 0040DFCC E406120C */  jal        ClearTaskDuckSecondary__16CPedIntelligenceFv
     /* 30E150 0040DFD0 B404448E */   lw        $a0, 0x4B4($s2)
   .L0040DFD4:
     /* 30E154 0040DFD4 03002016 */  bnez       $s1, .L0040DFE4
@@ -518,7 +518,7 @@ glabel func_0040DA10
     /* 30E308 0040E188 2D480000 */   daddu     $t1, $zero, $zero
   .L0040E18C:
     /* 30E30C 0040E18C B404448E */  lw         $a0, 0x4B4($s2)
-    /* 30E310 0040E190 6806120C */  jal        func_004819A0
+    /* 30E310 0040E190 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 30E314 0040E194 70170524 */   addiu     $a1, $zero, 0x1770
     /* 30E318 0040E198 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30E31C 0040E19C 30000424 */   addiu     $a0, $zero, 0x30
@@ -799,7 +799,7 @@ glabel func_0040DA10
     /* 30E714 0040E594 00000000 */   nop
   .L0040E598:
     /* 30E718 0040E598 B404448E */  lw         $a0, 0x4B4($s2)
-    /* 30E71C 0040E59C 6806120C */  jal        func_004819A0
+    /* 30E71C 0040E59C 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 30E720 0040E5A0 70170524 */   addiu     $a1, $zero, 0x1770
     /* 30E724 0040E5A4 8F000010 */  b          .L0040E7E4
     /* 30E728 0040E5A8 00000000 */   nop

@@ -53,7 +53,7 @@ glabel Add__11CEventGroupFR6CEventb
     /* 2EDAD0 003ED950 0400C58E */  lw         $a1, 0x4($s6)
     /* 2EDAD4 003ED954 FF005030 */  andi       $s0, $v0, 0xFF
     /* 2EDAD8 003ED958 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EDADC 003ED95C C47B0F0C */  jal        func_003DEF10
+    /* 2EDADC 003ED95C C47B0F0C */  jal        ComputeResponseTaskType__22CEventEditableResponseFP4CPedb
     /* 2EDAE0 003ED960 2D300000 */   daddu     $a2, $zero, $zero
     /* 2EDAE4 003ED964 D07E0F0C */  jal        WillRespond__22CEventEditableResponseCFv
     /* 2EDAE8 003ED968 2D20A002 */   daddu     $a0, $s5, $zero

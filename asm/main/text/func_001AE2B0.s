@@ -430,9 +430,9 @@ glabel func_001AE2B0
     /* AEA48 001AE8C8 2D904000 */  daddu      $s2, $v0, $zero
     /* AEA4C 001AE8CC FC004012 */  beqz       $s2, .L001AECC0
     /* AEA50 001AE8D0 00000000 */   nop
-    /* AEA54 001AE8D4 6500023C */  lui        $v0, %hi(D_00651890)
+    /* AEA54 001AE8D4 6500023C */  lui        $v0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* AEA58 001AE8D8 20000364 */  daddiu     $v1, $zero, 0x20
-    /* AEA5C 001AE8DC 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
+    /* AEA5C 001AE8DC 90184224 */  addiu      $v0, $v0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* AEA60 001AE8E0 2D204002 */  daddu      $a0, $s2, $zero
     /* AEA64 001AE8E4 1C7E060C */  jal        GetWalkAnimSpeed__4CPedFv
     /* AEA68 001AE8E8 21884300 */   addu      $s1, $v0, $v1

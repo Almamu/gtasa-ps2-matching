@@ -90,7 +90,7 @@ glabel func_001A8790
     /* A8A3C 001A88BC C20B0046 */  mul.s      $f15, $f1, $f0
     /* A8A40 001A88C0 01000624 */  addiu      $a2, $zero, 0x1
     /* A8A44 001A88C4 46A30046 */  mov.s      $f13, $f20
-    /* A8A48 001A88C8 DCBC060C */  jal        func_001AF370
+    /* A8A48 001A88C8 DCBC060C */  jal        GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* A8A4C 001A88CC 86630046 */   mov.s     $f14, $f12
     /* A8A50 001A88D0 2000BFDF */  ld         $ra, 0x20($sp)
     /* A8A54 001A88D4 0000B4C7 */  lwc1       $f20, 0x0($sp)

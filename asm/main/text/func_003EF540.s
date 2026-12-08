@@ -244,7 +244,7 @@ glabel func_003EF540
     /* 2EFA00 003EF880 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFA04 003EF884 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFA08 003EF888 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFA0C 003EF88C 9CDD0F0C */  jal        func_003F7670
+    /* 2EFA0C 003EF88C 9CDD0F0C */  jal        ComputeAttractorResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFA10 003EF890 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFA14 003EF894 5A010010 */  b          .L003EFE00
     /* 2EFA18 003EF898 00000000 */   nop
@@ -598,7 +598,7 @@ glabel func_003EF540
     /* 2EFEE8 003EFD68 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFEEC 003EFD6C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFEF0 003EFD70 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFEF4 003EFD74 7CEF0F0C */  jal        func_003FBDF0
+    /* 2EFEF4 003EFD74 7CEF0F0C */  jal        ComputeSeenPanickedPedResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFEF8 003EFD78 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFEFC 003EFD7C 20000010 */  b          .L003EFE00
     /* 2EFF00 003EFD80 00000000 */   nop

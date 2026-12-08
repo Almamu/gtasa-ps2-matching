@@ -17,8 +17,8 @@ glabel func_004EC6A0
     /* 3EC830 004EC6B0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EC834 004EC6B4 16002012 */  beqz       $s1, .L004EC710
     /* 3EC838 004EC6B8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3EC83C 004EC6BC 6600023C */  lui        $v0, %hi(D_00662AF0)
-    /* 3EC840 004EC6C0 F02A4224 */  addiu      $v0, $v0, %lo(D_00662AF0)
+    /* 3EC83C 004EC6BC 6600023C */  lui        $v0, %hi(__vt__22CTaskComplexWaitForPed)
+    /* 3EC840 004EC6C0 F02A4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskComplexWaitForPed)
     /* 3EC844 004EC6C4 000022AE */  sw         $v0, 0x0($s1)
     /* 3EC848 004EC6C8 0C00248E */  lw         $a0, 0xC($s1)
     /* 3EC84C 004EC6CC 06008010 */  beqz       $a0, .L004EC6E8

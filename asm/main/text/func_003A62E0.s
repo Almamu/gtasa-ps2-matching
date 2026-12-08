@@ -1652,7 +1652,7 @@ glabel func_003A62E0
     /* 2A7C40 003A7AC0 2D302002 */  daddu      $a2, $s1, $zero
     /* 2A7C44 003A7AC4 2D386002 */  daddu      $a3, $s3, $zero
     /* 2A7C48 003A7AC8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 2A7C4C 003A7ACC 9037120C */  jal        func_0048DE40
+    /* 2A7C4C 003A7ACC 9037120C */  jal        Set__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
     /* 2A7C50 003A7AD0 21206200 */   addu      $a0, $v1, $v0
     /* 2A7C54 003A7AD4 2D204002 */  daddu      $a0, $s2, $zero
     /* 2A7C58 003A7AD8 6843060C */  jal        SetCharCreatedBy__4CPedFUc

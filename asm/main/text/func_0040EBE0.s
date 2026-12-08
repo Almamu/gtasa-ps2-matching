@@ -135,7 +135,7 @@ glabel func_0040EBE0
     /* 30EF30 0040EDB0 04002010 */  beqz       $at, .L0040EDC4
     /* 30EF34 0040EDB4 00000000 */   nop
     /* 30EF38 0040EDB8 20008596 */  lhu        $a1, 0x20($s4)
-    /* 30EF3C 0040EDBC 6806120C */  jal        func_004819A0
+    /* 30EF3C 0040EDBC 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 30EF40 0040EDC0 B404648E */   lw        $a0, 0x4B4($s3)
   .L0040EDC4:
     /* 30EF44 0040EDC4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -184,7 +184,7 @@ glabel func_0040EBE0
     /* 30EFEC 0040EE6C B404648E */   lw        $a0, 0x4B4($s3)
   .L0040EE70:
     /* 30EFF0 0040EE70 20008596 */  lhu        $a1, 0x20($s4)
-    /* 30EFF4 0040EE74 6806120C */  jal        func_004819A0
+    /* 30EFF4 0040EE74 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 30EFF8 0040EE78 B404648E */   lw        $a0, 0x4B4($s3)
   .L0040EE7C:
     /* 30EFFC 0040EE7C B404648E */  lw         $a0, 0x4B4($s3)

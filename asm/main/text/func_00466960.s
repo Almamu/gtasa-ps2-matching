@@ -228,7 +228,7 @@ glabel PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366E0C 00466C8C 04004010 */  beqz       $v0, .L00466CA0
     /* 366E10 00466C90 00000000 */   nop
     /* 366E14 00466C94 B404448E */  lw         $a0, 0x4B4($s2)
-    /* 366E18 00466C98 6806120C */  jal        func_004819A0
+    /* 366E18 00466C98 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 366E1C 00466C9C 2D280000 */   daddu     $a1, $zero, $zero
   .L00466CA0:
     /* 366E20 00466CA0 4000BFDF */  ld         $ra, 0x40($sp)

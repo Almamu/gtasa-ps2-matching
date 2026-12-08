@@ -223,7 +223,7 @@ glabel AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* AE030 001ADEB0 2D100000 */   daddu     $v0, $zero, $zero
   .L001ADEB4:
     /* AE034 001ADEB4 2D280002 */  daddu      $a1, $s0, $zero
-    /* AE038 001ADEB8 2807110C */  jal        func_00441CA0
+    /* AE038 001ADEB8 2807110C */  jal        ComputeTargetDoorToEnterAsPassenger__13CCarEnterExitFRC8CVehiclei
     /* AE03C 001ADEBC 2D206002 */   daddu     $a0, $s3, $zero
   .L001ADEC0:
     /* AE040 001ADEC0 2D286002 */  daddu      $a1, $s3, $zero

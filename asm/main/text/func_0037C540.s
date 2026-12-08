@@ -44,7 +44,7 @@ glabel func_0037C540
     /* 27C738 0037C5B8 2D202002 */   daddu     $a0, $s1, $zero
     /* 27C73C 0037C5BC 1400468E */  lw         $a2, 0x14($s2)
     /* 27C740 0037C5C0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27C744 0037C5C4 64E40C0C */  jal        func_00339190
+    /* 27C744 0037C5C4 64E40C0C */  jal        RwV3dTransformVectors
     /* 27C748 0037C5C8 2D38A002 */   daddu     $a3, $s5, $zero
     /* 27C74C 0037C5CC 1400438E */  lw         $v1, 0x14($s2)
     /* 27C750 0037C5D0 2D106000 */  daddu      $v0, $v1, $zero

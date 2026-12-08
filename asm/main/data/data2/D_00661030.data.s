@@ -9,7 +9,7 @@ nonmatching __vt__27CTaskComplexGotoDoorAndOpen
 dlabel __vt__27CTaskComplexGotoDoorAndOpen
     /* 5611B0 00661030 00000000 */ .word 0x00000000
     /* 5611B4 00661034 00000000 */ .word 0x00000000
-    /* 5611B8 00661038 40C54500 */ .word func_0045C540
+    /* 5611B8 00661038 40C54500 */ .word __dt__27CTaskComplexGotoDoorAndOpenFv
     /* 5611BC 0066103C 30C64500 */ .word Clone__27CTaskComplexGotoDoorAndOpenCFv
     /* 5611C0 00661040 70B02B00 */ .word func_002BB070
     /* 5611C4 00661044 80B02B00 */ .word func_002BB080

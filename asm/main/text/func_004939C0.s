@@ -133,7 +133,7 @@ glabel func_004939C0
     /* 393D00 00493B80 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 393D04 00493B84 3801A2AF */   sw        $v0, 0x138($sp)
     /* 393D08 00493B88 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 393D0C 00493B8C 8889130C */  jal        func_004E2620
+    /* 393D0C 00493B8C 8889130C */  jal        __dt__22CTaskGangHassleVehicleFv
     /* 393D10 00493B90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 393D14 00493B94 00000000 */  nop
   .L00493B98:
@@ -182,7 +182,7 @@ glabel func_004939C0
     /* 393DB4 00493C34 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 393DB8 00493C38 3001A2AF */   sw        $v0, 0x130($sp)
     /* 393DBC 00493C3C B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 393DC0 00493C40 088F130C */  jal        func_004E3C20
+    /* 393DC0 00493C40 088F130C */  jal        __dt__18CTaskGangHasslePedFv
     /* 393DC4 00493C44 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 393DC8 00493C48 1D000010 */  b          .L00493CC0
     /* 393DCC 00493C4C 00000000 */   nop
@@ -213,7 +213,7 @@ glabel func_004939C0
     /* 393E2C 00493CAC B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 393E30 00493CB0 2801A2AF */   sw        $v0, 0x128($sp)
     /* 393E34 00493CB4 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 393E38 00493CB8 088F130C */  jal        func_004E3C20
+    /* 393E38 00493CB8 088F130C */  jal        __dt__18CTaskGangHasslePedFv
     /* 393E3C 00493CBC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00493CC0:
     /* 393E40 00493CC0 01003126 */  addiu      $s1, $s1, 0x1

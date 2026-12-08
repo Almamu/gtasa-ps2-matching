@@ -20,7 +20,7 @@ glabel func_004219D0
     /* 321B6C 004219EC 6600023C */  lui        $v0, %hi(__vt__19CTaskSimpleIKLookAt)
     /* 321B70 004219F0 2D280000 */  daddu      $a1, $zero, $zero
     /* 321B74 004219F4 30F34224 */  addiu      $v0, $v0, %lo(__vt__19CTaskSimpleIKLookAt)
-    /* 321B78 004219F8 1085100C */  jal        func_00421440
+    /* 321B78 004219F8 1085100C */  jal        __dt__18CTaskSimpleIKChainFv
     /* 321B7C 004219FC 000022AE */   sw        $v0, 0x0($s1)
     /* 321B80 00421A00 3C141000 */  dsll32     $v0, $s0, 16
     /* 321B84 00421A04 3F140200 */  dsra32     $v0, $v0, 16

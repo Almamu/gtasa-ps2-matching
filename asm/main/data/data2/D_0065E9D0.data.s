@@ -10,7 +10,7 @@ dlabel __vt__30CTaskComplexPlayHandSignalAnim
     /* 55EB50 0065E9D0 00000000 */ .word 0x00000000
     /* 55EB54 0065E9D4 00000000 */ .word 0x00000000
     /* 55EB58 0065E9D8 30E63F00 */ .word __dt__30CTaskComplexPlayHandSignalAnimFv
-    /* 55EB5C 0065E9DC 00EE3F00 */ .word func_003FEE00
+    /* 55EB5C 0065E9DC 00EE3F00 */ .word Clone__30CTaskComplexPlayHandSignalAnimCFv
     /* 55EB60 0065E9E0 70B02B00 */ .word func_002BB070
     /* 55EB64 0065E9E4 80B02B00 */ .word func_002BB080
     /* 55EB68 0065E9E8 C0EE3F00 */ .word func_003FEEC0
@@ -18,8 +18,8 @@ dlabel __vt__30CTaskComplexPlayHandSignalAnim
     /* 55EB70 0065E9F0 C0F71900 */ .word func_0019F7C0
     /* 55EB74 0065E9F4 20CC3F00 */ .word func_003FCC20
     /* 55EB78 0065E9F8 C0E93F00 */ .word CreateNextSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
-    /* 55EB7C 0065E9FC 10E83F00 */ .word func_003FE810
-    /* 55EB80 0065EA00 D0E93F00 */ .word func_003FE9D0
+    /* 55EB7C 0065E9FC 10E83F00 */ .word CreateFirstSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
+    /* 55EB80 0065EA00 D0E93F00 */ .word ControlSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
     /* 55EB84 0065EA04 00000000 */ .word 0x00000000
     /* 55EB88 0065EA08 00000000 */ .word 0x00000000
     /* 55EB8C 0065EA0C 00000000 */ .word 0x00000000

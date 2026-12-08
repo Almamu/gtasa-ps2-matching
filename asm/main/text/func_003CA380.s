@@ -81,7 +81,7 @@ glabel func_003CA380
     /* 2CA610 003CA490 9400A0AF */  sw         $zero, 0x94($sp)
     /* 2CA614 003CA494 8400A1E7 */  swc1       $f1, 0x84($sp)
     /* 2CA618 003CA498 9800A0AF */  sw         $zero, 0x98($sp)
-    /* 2CA61C 003CA49C 64E40C0C */  jal        func_00339190
+    /* 2CA61C 003CA49C 64E40C0C */  jal        RwV3dTransformVectors
     /* 2CA620 003CA4A0 8800A0E7 */   swc1      $f0, 0x88($sp)
     /* 2CA624 003CA4A4 5000BFDF */  ld         $ra, 0x50($sp)
     /* 2CA628 003CA4A8 4000B47B */  lq         $s4, 0x40($sp)

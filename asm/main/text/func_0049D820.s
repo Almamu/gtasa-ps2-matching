@@ -74,9 +74,9 @@ glabel func_0049D820
     /* 39DA8C 0049D90C 2C02A0AF */  sw         $zero, 0x22C($sp)
     /* 39DA90 0049D910 A816110C */  jal        __ct__31CTaskComplexEvasiveDiveAndGetUpFP8CVehicleiRC7CVectorb
     /* 39DA94 0049D914 3002A0AF */   sw        $zero, 0x230($sp)
-    /* 39DA98 0049D918 6600033C */  lui        $v1, %hi(D_00660A80)
+    /* 39DA98 0049D918 6600033C */  lui        $v1, %hi(__vt__42CTaskComplexDiveFromAttachedEntityAndGetUp)
     /* 39DA9C 0049D91C 2D100002 */  daddu      $v0, $s0, $zero
-    /* 39DAA0 0049D920 800A6324 */  addiu      $v1, $v1, %lo(D_00660A80)
+    /* 39DAA0 0049D920 800A6324 */  addiu      $v1, $v1, %lo(__vt__42CTaskComplexDiveFromAttachedEntityAndGetUp)
     /* 39DAA4 0049D924 000003AE */  sw         $v1, 0x0($s0)
   .L0049D928:
     /* 39DAA8 0049D928 2D204002 */  daddu      $a0, $s2, $zero
@@ -376,7 +376,7 @@ glabel func_0049D820
     /* 39DEF8 0049DD78 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 39DEFC 0049DD7C 06004010 */  beqz       $v0, .L0049DD98
     /* 39DF00 0049DD80 00000000 */   nop
-    /* 39DF04 0049DD84 7867060C */  jal        func_00199DE0
+    /* 39DF04 0049DD84 7867060C */  jal        RemoveWeaponForScriptedCutscene__4CPedFv
     /* 39DF08 0049DD88 2D202002 */   daddu     $a0, $s1, $zero
     /* 39DF0C 0049DD8C 0C000010 */  b          .L0049DDC0
     /* 39DF10 0049DD90 00000000 */   nop

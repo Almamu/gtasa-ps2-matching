@@ -43,7 +43,7 @@ glabel func_001C49B0
     /* C4BA8 001C4A28 00000000 */   nop
     /* C4BAC 001C4A2C B4C58597 */  lhu        $a1, %gp_rel(miCjCiggy)($gp)
     /* C4BB0 001C4A30 6804648E */  lw         $a0, 0x468($s3)
-    /* C4BB4 001C4A34 AC78060C */  jal        func_0019E2B0
+    /* C4BB4 001C4A34 AC78060C */  jal        GiveObjectToPedToHold__4CPedFiUc
     /* C4BB8 001C4A38 01000624 */   addiu     $a2, $zero, 0x1
     /* C4BBC 001C4A3C 00000000 */  nop
   .L001C4A40:
@@ -146,7 +146,7 @@ glabel func_001C49B0
     /* C4D24 001C4BA4 00000000 */   nop
     /* C4D28 001C4BA8 B4C58597 */  lhu        $a1, %gp_rel(miCjCiggy)($gp)
     /* C4D2C 001C4BAC 2D208002 */  daddu      $a0, $s4, $zero
-    /* C4D30 001C4BB0 AC78060C */  jal        func_0019E2B0
+    /* C4D30 001C4BB0 AC78060C */  jal        GiveObjectToPedToHold__4CPedFiUc
     /* C4D34 001C4BB4 01000624 */   addiu     $a2, $zero, 0x1
   .L001C4BB8:
     /* C4D38 001C4BB8 0100B526 */  addiu      $s5, $s5, 0x1

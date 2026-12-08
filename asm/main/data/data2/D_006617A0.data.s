@@ -9,8 +9,8 @@ nonmatching __vt__21CTaskComplexArrestPed
 dlabel __vt__21CTaskComplexArrestPed
     /* 561920 006617A0 00000000 */ .word 0x00000000
     /* 561924 006617A4 00000000 */ .word 0x00000000
-    /* 561928 006617A8 80B24600 */ .word func_0046B280
-    /* 56192C 006617AC 60184700 */ .word func_00471860
+    /* 561928 006617A8 80B24600 */ .word __dt__21CTaskComplexArrestPedFv
+    /* 56192C 006617AC 60184700 */ .word Clone__21CTaskComplexArrestPedCFv
     /* 561930 006617B0 70B02B00 */ .word func_002BB070
     /* 561934 006617B4 80B02B00 */ .word func_002BB080
     /* 561938 006617B8 D0184700 */ .word func_004718D0

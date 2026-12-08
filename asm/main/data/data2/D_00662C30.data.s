@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexPartnerGreet
     /* 562DB0 00662C30 00000000 */ .word 0x00000000
     /* 562DB4 00662C34 00000000 */ .word 0x00000000
     /* 562DB8 00662C38 90A34E00 */ .word func_004EA390
-    /* 562DBC 00662C3C D0DA4E00 */ .word func_004EDAD0
+    /* 562DBC 00662C3C D0DA4E00 */ .word Clone__24CTaskComplexPartnerGreetCFv
     /* 562DC0 00662C40 70B02B00 */ .word func_002BB070
     /* 562DC4 00662C44 80B02B00 */ .word func_002BB080
     /* 562DC8 00662C48 80A34E00 */ .word func_004EA380

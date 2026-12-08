@@ -31,9 +31,9 @@ glabel __ct__36CTaskComplexGoToCarDoorAndStandStillFP8CVehicleibifffi
     /* 3341B8 00434038 466D0046 */  mov.s      $f21, $f13
     /* 3341BC 0043403C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3341C0 00434040 06750046 */   mov.s     $f20, $f14
-    /* 3341C4 00434044 6600033C */  lui        $v1, %hi(D_00660A00)
+    /* 3341C4 00434044 6600033C */  lui        $v1, %hi(__vt__36CTaskComplexGoToCarDoorAndStandStill)
     /* 3341C8 00434048 8000A227 */  addiu      $v0, $sp, 0x80
-    /* 3341CC 0043404C 000A6324 */  addiu      $v1, $v1, %lo(D_00660A00)
+    /* 3341CC 0043404C 000A6324 */  addiu      $v1, $v1, %lo(__vt__36CTaskComplexGoToCarDoorAndStandStill)
     /* 3341D0 00434050 0000A3AE */  sw         $v1, 0x0($s5)
     /* 3341D4 00434054 0C00B4AE */  sw         $s4, 0xC($s5)
     /* 3341D8 00434058 1000B3AE */  sw         $s3, 0x10($s5)

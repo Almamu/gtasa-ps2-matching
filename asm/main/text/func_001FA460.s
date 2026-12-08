@@ -91,7 +91,7 @@ glabel func_001FA460
     /* FA704 001FA584 80180300 */  sll        $v1, $v1, 2
     /* FA708 001FA588 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA70C 001FA58C 2D386002 */  daddu      $a3, $s3, $zero
-    /* FA710 001FA590 B837120C */  jal        func_0048DEE0
+    /* FA710 001FA590 B837120C */  jal        SetAsAttractorScriptTask__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
     /* FA714 001FA594 21204300 */   addu      $a0, $v0, $v1
     /* FA718 001FA598 4B000010 */  b          .L001FA6C8
     /* FA71C 001FA59C 00000000 */   nop
@@ -118,7 +118,7 @@ glabel func_001FA460
     /* FA76C 001FA5EC 80180300 */  sll        $v1, $v1, 2
     /* FA770 001FA5F0 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA774 001FA5F4 2D380002 */  daddu      $a3, $s0, $zero
-    /* FA778 001FA5F8 E037120C */  jal        func_0048DF80
+    /* FA778 001FA5F8 E037120C */  jal        SetAsGroupTask__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
     /* FA77C 001FA5FC 21204300 */   addu      $a0, $v0, $v1
     /* FA780 001FA600 31006012 */  beqz       $s3, .L001FA6C8
     /* FA784 001FA604 00000000 */   nop
@@ -154,7 +154,7 @@ glabel func_001FA460
     /* FA7F8 001FA678 80180300 */  sll        $v1, $v1, 2
     /* FA7FC 001FA67C 309F4224 */  addiu      $v0, $v0, %lo(ms_scriptedTasks__22CPedScriptedTaskRecord)
     /* FA800 001FA680 2D380002 */  daddu      $a3, $s0, $zero
-    /* FA804 001FA684 6C37120C */  jal        func_0048DDB0
+    /* FA804 001FA684 6C37120C */  jal        Set__26CPedScriptedTaskRecordDataFP4CPediPC19CEventScriptCommand
     /* FA808 001FA688 21204300 */   addu      $a0, $v0, $v1
     /* FA80C 001FA68C 00000000 */  nop
   .L001FA690:

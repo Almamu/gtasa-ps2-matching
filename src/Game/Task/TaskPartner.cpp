@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
 #include "../Audio/AEUserRadioTrackManager.h"
@@ -63,7 +64,9 @@ CTaskComplexPartner::CTaskComplexPartner(char *idString, CPed *pPartner, bool8 i
 
 CTaskComplexPartner::~CTaskComplexPartner()
 {
-    TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pPartner)
+        TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
     RemoveStreamedAnims();
 }
 
@@ -666,7 +669,9 @@ CTask *CTaskComplexPartnerChat::GetPartnerSequence()
     pTaskSeq->AddTask(new CTaskComplexTurnToFaceEntityOrCoord(
         m_pPartner, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac, PARTNER_HEADING_TOLERANCE));
 
-    int32 perc = (int32)(m_numLoops * PARTNER_CHAT_LOOP_SEED + m_targetPos.x + m_targetPos.y + m_targetPos.z);
+    // PS2: the loop count converted first, then added to x (4eaf98: add.s $f5, $f6, $f5)
+    float fLoops = m_numLoops * PARTNER_CHAT_LOOP_SEED;
+    int32 perc = (int32)(fLoops + m_targetPos.x + m_targetPos.y + m_targetPos.z);
     perc &= PARTNER_CHAT_SEED_MASK;
 
     float ratio1 = perc * (1.0f / PARTNER_CHAT_SEED_RANGE);  // PS2: by the reciprocal (4eafc8 mul.s by 0x3c000000)

@@ -5099,7 +5099,7 @@ glabel func_001B6C20
     /* BB458 001BB2D8 C20302A2 */   sb        $v0, 0x3C2($s0)
     /* BB45C 001BB2DC 00000000 */  nop
   .L001BB2E0:
-    /* BB460 001BB2E0 68F6060C */  jal        func_001BD9A0
+    /* BB460 001BB2E0 68F6060C */  jal        FindPoliceCarMissionForWantedLevel__6CCarAIFv
     /* BB464 001BB2E4 00000000 */   nop
     /* BB468 001BB2E8 C20302A2 */  sb         $v0, 0x3C2($s0)
     /* BB46C 001BB2EC 00000000 */  nop

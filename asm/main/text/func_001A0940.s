@@ -31,7 +31,7 @@ glabel func_001A0940
     /* A0B08 001A0988 25104300 */  or         $v0, $v0, $v1
     /* A0B0C 001A098C 544C060C */  jal        ClearAimFlag__4CPedFv
     /* A0B10 001A0990 400002A2 */   sb        $v0, 0x40($s0)
-    /* A0B14 001A0994 104C060C */  jal        func_00193040
+    /* A0B14 001A0994 104C060C */  jal        ClearLookFlag__4CPedFv
     /* A0B18 001A0998 2D200002 */   daddu     $a0, $s0, $zero
     /* A0B1C 001A099C A5040492 */  lbu        $a0, 0x4A5($s0)
     /* A0B20 001A09A0 DFFF0224 */  addiu      $v0, $zero, -0x21

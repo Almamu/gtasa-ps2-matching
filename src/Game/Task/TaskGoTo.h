@@ -716,7 +716,7 @@ private:
     bool LookForChatPartners(CPed *pPed);
     bool LookForSexyCars(CPed *pPed);
     bool LookForGangMembers(CPed *pPed);
-    bool WillChat(const CPed &ped, const CPed &otherPed) const;
+    bool8 WillChat(const CPed &ped, const CPed &otherPed) const;
     void SetNextMinScanTime(CPed *pPed);
 };
 

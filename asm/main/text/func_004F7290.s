@@ -45,10 +45,10 @@ glabel func_004F7290
     /* 3F7484 004F7304 00000000 */   nop
   .L004F7308:
     /* 3F7488 004F7308 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 3F748C 004F730C 6600023C */  lui        $v0, %hi(D_00662F80)
+    /* 3F748C 004F730C 6600023C */  lui        $v0, %hi(__vt__24CTaskAllocatorKillOnFoot)
     /* 3F7490 004F7310 B80B0424 */  addiu      $a0, $zero, 0xBB8
     /* 3F7494 004F7314 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3F7498 004F7318 802F4224 */  addiu      $v0, $v0, %lo(D_00662F80)
+    /* 3F7498 004F7318 802F4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskAllocatorKillOnFoot)
     /* 3F749C 004F731C 4400B027 */  addiu      $s0, $sp, 0x44
     /* 3F74A0 004F7320 100045AE */  sw         $a1, 0x10($s2)
     /* 3F74A4 004F7324 140044AE */  sw         $a0, 0x14($s2)
@@ -66,10 +66,10 @@ glabel func_004F7290
     /* 3F74D4 004F7354 0400C524 */   addiu     $a1, $a2, 0x4
   .L004F7358:
     /* 3F74D8 004F7358 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3F74DC 004F735C B8D9130C */  jal        func_004F66E0
+    /* 3F74DC 004F735C B8D9130C */  jal        AllocateTasks__24CTaskAllocatorKillOnFootFP21CPedGroupIntelligence
     /* 3F74E0 004F7360 2D282002 */   daddu     $a1, $s1, $zero
-    /* 3F74E4 004F7364 6600023C */  lui        $v0, %hi(D_00662F80)
-    /* 3F74E8 004F7368 802F4224 */  addiu      $v0, $v0, %lo(D_00662F80)
+    /* 3F74E4 004F7364 6600023C */  lui        $v0, %hi(__vt__24CTaskAllocatorKillOnFoot)
+    /* 3F74E8 004F7368 802F4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskAllocatorKillOnFoot)
     /* 3F74EC 004F736C 4000A2AF */  sw         $v0, 0x40($sp)
     /* 3F74F0 004F7370 0000048E */  lw         $a0, 0x0($s0)
     /* 3F74F4 004F7374 06008010 */  beqz       $a0, .L004F7390

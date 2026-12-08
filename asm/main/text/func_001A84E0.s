@@ -178,7 +178,7 @@ glabel func_001A84E0
     /* A88DC 001A875C 01000624 */  addiu      $a2, $zero, 0x1
     /* A88E0 001A8760 C20B0046 */  mul.s      $f15, $f1, $f0
     /* A88E4 001A8764 46AB0046 */  mov.s      $f13, $f21
-    /* A88E8 001A8768 DCBC060C */  jal        func_001AF370
+    /* A88E8 001A8768 DCBC060C */  jal        GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* A88EC 001A876C 86A30046 */   mov.s     $f14, $f20
   .L001A8770:
     /* A88F0 001A8770 3000BFDF */  ld         $ra, 0x30($sp)

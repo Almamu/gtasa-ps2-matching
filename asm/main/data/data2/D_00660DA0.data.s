@@ -10,7 +10,7 @@ dlabel __vt__18CTaskSimpleHitHead
     /* 560F20 00660DA0 00000000 */ .word 0x00000000
     /* 560F24 00660DA4 00000000 */ .word 0x00000000
     /* 560F28 00660DA8 60514400 */ .word __dt__18CTaskSimpleHitHeadFv
-    /* 560F2C 00660DAC C0C14400 */ .word func_0044C1C0
+    /* 560F2C 00660DAC C0C14400 */ .word Clone__18CTaskSimpleHitHeadCFv
     /* 560F30 00660DB0 90FA1F00 */ .word func_001FFA90
     /* 560F34 00660DB4 A0FA1F00 */ .word func_001FFAA0
     /* 560F38 00660DB8 10C24400 */ .word func_0044C210

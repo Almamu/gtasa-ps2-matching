@@ -865,7 +865,7 @@ glabel func_001A0CD0
     /* A1AB8 001A1938 41000346 */  sub.s      $f1, $f0, $f3
     /* A1ABC 001A193C 05006214 */  bne        $v1, $v0, .L001A1954
     /* A1AC0 001A1940 05090046 */   abs.s     $f4, $f1
-    /* A1AC4 001A1944 104C060C */  jal        func_00193040
+    /* A1AC4 001A1944 104C060C */  jal        ClearLookFlag__4CPedFv
     /* A1AC8 001A1948 2D202002 */   daddu     $a0, $s1, $zero
     /* A1ACC 001A194C 74000010 */  b          .L001A1B20
     /* A1AD0 001A1950 7005238E */   lw        $v1, 0x570($s1)
@@ -925,7 +925,7 @@ glabel func_001A0CD0
   .L001A1A18:
     /* A1B98 001A1A18 2D202002 */  daddu      $a0, $s1, $zero
     /* A1B9C 001A1A1C 01000524 */  addiu      $a1, $zero, 0x1
-    /* A1BA0 001A1A20 D84B060C */  jal        func_00192F60
+    /* A1BA0 001A1A20 D84B060C */  jal        SetLookFlag__4CPedFfbb
     /* A1BA4 001A1A24 2D300000 */   daddu     $a2, $zero, $zero
     /* A1BA8 001A1A28 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* A1BAC 001A1A2C 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -994,7 +994,7 @@ glabel func_001A0CD0
   .L001A1B10:
     /* A1C90 001A1B10 2D202002 */  daddu      $a0, $s1, $zero
   .L001A1B14:
-    /* A1C94 001A1B14 104C060C */  jal        func_00193040
+    /* A1C94 001A1B14 104C060C */  jal        ClearLookFlag__4CPedFv
     /* A1C98 001A1B18 00000000 */   nop
   .L001A1B1C:
     /* A1C9C 001A1B1C 7005238E */  lw         $v1, 0x570($s1)
@@ -1007,7 +1007,7 @@ glabel func_001A0CD0
     /* A1CB4 001A1B34 FE170200 */  dsrl32     $v0, $v0, 31
     /* A1CB8 001A1B38 06004010 */  beqz       $v0, .L001A1B54
     /* A1CBC 001A1B3C 2D202002 */   daddu     $a0, $s1, $zero
-    /* A1CC0 001A1B40 104C060C */  jal        func_00193040
+    /* A1CC0 001A1B40 104C060C */  jal        ClearLookFlag__4CPedFv
     /* A1CC4 001A1B44 00000000 */   nop
     /* A1CC8 001A1B48 2D202002 */  daddu      $a0, $s1, $zero
     /* A1CCC 001A1B4C 0872060C */  jal        SetLookTimer__4CPedFUi

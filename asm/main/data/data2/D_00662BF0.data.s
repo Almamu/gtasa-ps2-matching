@@ -9,8 +9,8 @@ nonmatching __vt__23CTaskComplexPartnerChat
 dlabel __vt__23CTaskComplexPartnerChat
     /* 562D70 00662BF0 00000000 */ .word 0x00000000
     /* 562D74 00662BF4 00000000 */ .word 0x00000000
-    /* 562D78 00662BF8 A0AD4E00 */ .word func_004EADA0
-    /* 562D7C 00662BFC F0D94E00 */ .word func_004ED9F0
+    /* 562D78 00662BF8 A0AD4E00 */ .word __dt__23CTaskComplexPartnerChatFv
+    /* 562D7C 00662BFC F0D94E00 */ .word Clone__23CTaskComplexPartnerChatCFv
     /* 562D80 00662C00 70B02B00 */ .word func_002BB070
     /* 562D84 00662C04 80B02B00 */ .word func_002BB080
     /* 562D88 00662C08 90AD4E00 */ .word func_004EAD90
@@ -22,5 +22,5 @@ dlabel __vt__23CTaskComplexPartnerChat
     /* 562DA0 00662C20 A0974E00 */ .word ControlSubTask__19CTaskComplexPartnerFP4CPed
     /* 562DA4 00662C24 009E4E00 */ .word StreamRequiredAnims__19CTaskComplexPartnerFv
     /* 562DA8 00662C28 909E4E00 */ .word RemoveStreamedAnims__19CTaskComplexPartnerFv
-    /* 562DAC 00662C2C E0AE4E00 */ .word func_004EAEE0
+    /* 562DAC 00662C2C E0AE4E00 */ .word GetPartnerSequence__23CTaskComplexPartnerChatFv
 enddlabel __vt__23CTaskComplexPartnerChat

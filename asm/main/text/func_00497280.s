@@ -1030,7 +1030,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 398274 004980F4 0400A210 */  beq        $a1, $v0, .L00498108
     /* 398278 004980F8 00000000 */   nop
     /* 39827C 004980FC 1001A48F */  lw         $a0, 0x110($sp)
-    /* 398280 00498100 AC78060C */  jal        func_0019E2B0
+    /* 398280 00498100 AC78060C */  jal        GiveObjectToPedToHold__4CPedFiUc
     /* 398284 00498104 01000624 */   addiu     $a2, $zero, 0x1
   .L00498108:
     /* 398288 00498108 AC3A120C */  jal        Process__19CPedGroupMembershipFv
@@ -1060,7 +1060,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3982E0 00498160 80101100 */  sll        $v0, $s1, 2
     /* 3982E4 00498164 21105D00 */  addu       $v0, $v0, $sp
     /* 3982E8 00498168 1001458C */  lw         $a1, 0x110($v0)
-    /* 3982EC 0049816C CC39120C */  jal        func_0048E730
+    /* 3982EC 0049816C CC39120C */  jal        AddFollower__19CPedGroupMembershipFP4CPed
     /* 3982F0 00498170 08000426 */   addiu     $a0, $s0, 0x8
     /* 3982F4 00498174 AC3A120C */  jal        Process__19CPedGroupMembershipFv
     /* 3982F8 00498178 08000426 */   addiu     $a0, $s0, 0x8

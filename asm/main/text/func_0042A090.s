@@ -20,7 +20,7 @@ glabel func_0042A090
     /* 32A22C 0042A0AC 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexOpenPassengerDoor)
     /* 32A230 0042A0B0 2D280000 */  daddu      $a1, $zero, $zero
     /* 32A234 0042A0B4 90024224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexOpenPassengerDoor)
-    /* 32A238 0042A0B8 E097100C */  jal        func_00425F80
+    /* 32A238 0042A0B8 E097100C */  jal        __dt__20CTaskComplexEnterCarFv
     /* 32A23C 0042A0BC 000022AE */   sw        $v0, 0x0($s1)
     /* 32A240 0042A0C0 3C141000 */  dsll32     $v0, $s0, 16
     /* 32A244 0042A0C4 3F140200 */  dsra32     $v0, $v0, 16

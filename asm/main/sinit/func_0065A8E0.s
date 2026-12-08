@@ -11,18 +11,18 @@ nonmatching func_0065A8E0, 0x44
 
 glabel func_0065A8E0
     /* 55AA60 0065A8E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 55AA64 0065A8E4 6500043C */  lui        $a0, %hi(D_00651890)
+    /* 55AA64 0065A8E4 6500043C */  lui        $a0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 55AA68 0065A8E8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55AA6C 0065A8EC A4B6120C */  jal        func_004ADA90
-    /* 55AA70 0065A8F0 90188424 */   addiu     $a0, $a0, %lo(D_00651890)
+    /* 55AA70 0065A8F0 90188424 */   addiu     $a0, $a0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 55AA74 0065A8F4 E8138383 */  lb         $v1, %gp_rel(D_0066C5D8)($gp)
     /* 55AA78 0065A8F8 07006014 */  bnez       $v1, .L0065A918
-    /* 55AA7C 0065A8FC 6500013C */   lui       $at, %hi(D_0064D608)
+    /* 55AA7C 0065A8FC 6500013C */   lui       $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 55AA80 0065A900 01000324 */  addiu      $v1, $zero, 0x1
-    /* 55AA84 0065A904 08D6248C */  lw         $a0, %lo(D_0064D608)($at)
+    /* 55AA84 0065A904 08D6248C */  lw         $a0, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 55AA88 0065A908 E81383A3 */  sb         $v1, %gp_rel(D_0066C5D8)($gp)
-    /* 55AA8C 0065A90C 6500013C */  lui        $at, %hi(D_00651920)
-    /* 55AA90 0065A910 201924AC */  sw         $a0, %lo(D_00651920)($at)
+    /* 55AA8C 0065A90C 6500013C */  lui        $at, %hi(ms_iPeriod__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 55AA90 0065A910 201924AC */  sw         $a0, %lo(ms_iPeriod__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 55AA94 0065A914 00000000 */  nop
   .L0065A918:
     /* 55AA98 0065A918 0000BFDF */  ld         $ra, 0x0($sp)

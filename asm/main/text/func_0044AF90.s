@@ -56,8 +56,8 @@ glabel func_0044AF90
     /* 34B1B0 0044B030 0C00518E */  lw         $s1, 0xC($s2)
     /* 34B1B4 0044B034 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 34B1B8 0044B038 2D200002 */   daddu     $a0, $s0, $zero
-    /* 34B1BC 0044B03C 6600023C */  lui        $v0, %hi(D_00660D00)
-    /* 34B1C0 0044B040 000D4224 */  addiu      $v0, $v0, %lo(D_00660D00)
+    /* 34B1BC 0044B03C 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleEvasiveDive)
+    /* 34B1C0 0044B040 000D4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleEvasiveDive)
     /* 34B1C4 0044B044 000002AE */  sw         $v0, 0x0($s0)
     /* 34B1C8 0044B048 080011AE */  sw         $s1, 0x8($s0)
     /* 34B1CC 0044B04C 0C0000A2 */  sb         $zero, 0xC($s0)

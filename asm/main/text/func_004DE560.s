@@ -305,7 +305,7 @@ glabel func_004DE560
     /* 3DEB2C 004DE9AC 68004424 */   addiu     $a0, $v0, 0x68
     /* 3DEB30 004DE9B0 0C00828E */  lw         $v0, 0xC($s4)
     /* 3DEB34 004DE9B4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3DEB38 004DE9B8 CC39120C */  jal        func_0048E730
+    /* 3DEB38 004DE9B8 CC39120C */  jal        AddFollower__19CPedGroupMembershipFP4CPed
     /* 3DEB3C 004DE9BC 08004424 */   addiu     $a0, $v0, 0x8
     /* 3DEB40 004DE9C0 7853120C */  jal        Process__9CPedGroupFv
     /* 3DEB44 004DE9C4 0C00848E */   lw        $a0, 0xC($s4)

@@ -9,8 +9,8 @@ nonmatching __vt__26CTaskComplexDriveFireTruck
 dlabel __vt__26CTaskComplexDriveFireTruck
     /* 561000 00660E80 00000000 */ .word 0x00000000
     /* 561004 00660E84 00000000 */ .word 0x00000000
-    /* 561008 00660E88 10DE4400 */ .word func_0044DE10
-    /* 56100C 00660E8C B0F04400 */ .word func_0044F0B0
+    /* 561008 00660E88 10DE4400 */ .word __dt__26CTaskComplexDriveFireTruckFv
+    /* 56100C 00660E8C B0F04400 */ .word Clone__26CTaskComplexDriveFireTruckCFv
     /* 561010 00660E90 70B02B00 */ .word func_002BB070
     /* 561014 00660E94 80B02B00 */ .word func_002BB080
     /* 561018 00660E98 60F14400 */ .word func_0044F160

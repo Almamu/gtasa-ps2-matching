@@ -1088,7 +1088,7 @@ glabel func_00501780
     /* 402878 005026F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 40287C 005026FC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 402880 00502700 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 402884 00502704 A080060C */  jal        func_001A0280
+    /* 402884 00502704 A080060C */  jal        GetPedTypeAcquaintances__8CPedTypeFii
     /* 402888 00502708 B8E0308C */   lw        $s0, %lo(D_006FE0B8)($at)
     /* 40288C 0050270C 2D200002 */  daddu      $a0, $s0, $zero
     /* 402890 00502710 3080060C */  jal        GetPedFlag__8CPedTypeFi

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // The original's copies give this include order (PedIntelligence.obj): TaskTimer.h's (5fe8c0-5fe920), 2DEffect.h's
 // (5fe930/60), the precompiled CVector2D operator- that Ped.h's inlines are the first to use (5fe9a0), PedType.h's
 // (Ped.h's, 5fe9c0), EventHandler.h's (5fe9e0/f0), Task.h's GetParent (TaskBasic.h's, 5fea00), TaskSecondary.h's
@@ -1425,29 +1426,31 @@ bool CPedAcquaintanceScanner::IsScanPermitted(const CPed &ped) const
     return bIsPermitted;
 }
 
+// The ped's checks negated around the rest, false returned last (47c710): each ped type compared on its own
 bool CPedAcquaintanceScanner::CanJoinLARiot(const CPed &ped, const CPed &otherPed)
 {
     const int pedType = ped.GetPedType();
-    if (pedType == PEDTYPE_COP || pedType == PEDTYPE_MEDIC || pedType == PEDTYPE_FIRE || ped.IsPlayer() ||
-        ped.GetCharCreatedBy() == MISSION_CHAR)
-        return false;
-
-    if (otherPed.IsPlayer())
-        return !ped.GetPedIntelligence()->Respects(otherPed);
-    else
+    if (pedType != PEDTYPE_COP && pedType != PEDTYPE_MEDIC && pedType != PEDTYPE_FIRE && !ped.IsPlayer() &&
+        ped.GetCharCreatedBy() != MISSION_CHAR)
     {
-        CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(&otherPed);
-        if (pPedGroup && pPedGroup->GetGroupMembership()->GetLeader() &&
-            pPedGroup->GetGroupMembership()->GetLeader()->IsPlayer())
-            return !ped.GetPedIntelligence()->Respects(*pPedGroup->GetGroupMembership()->GetLeader());
+        if (otherPed.IsPlayer())
+            return !ped.GetPedIntelligence()->Respects(otherPed);
         else
         {
-            const bool bIsGangType = CPedType::IsGangType(pedType);
-            const bool bIsOtherGangType = CPedType::IsGangType(otherPed.GetPedType());
-            const bool bAreBothGangTypes = bIsGangType && bIsOtherGangType;
-            return !bAreBothGangTypes || pedType != otherPed.GetPedType();
+            CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(&otherPed);
+            if (pPedGroup && pPedGroup->GetGroupMembership()->GetLeader() &&
+                pPedGroup->GetGroupMembership()->GetLeader()->IsPlayer())
+                return !ped.GetPedIntelligence()->Respects(*pPedGroup->GetGroupMembership()->GetLeader());
+            else
+            {
+                const bool bIsGangType = CPedType::IsGangType(pedType);
+                const bool bIsOtherGangType = CPedType::IsGangType(otherPed.GetPedType());
+                const bool bAreBothGangTypes = bIsGangType && bIsOtherGangType;
+                return !bAreBothGangTypes || pedType != otherPed.GetPedType();
+            }
         }
     }
+    return false;
 }
 
 void CPedAcquaintanceScanner::SetTimer(int32 msTime)
@@ -3244,9 +3247,10 @@ void CPedIntelligence::ProcessAfterProcCol()
     CTask *pSimplestTask = m_taskManager.GetSimplestActiveTask();
     if (pSimplestTask && pSimplestTask->IsSimpleTask())
     {
-        bNoTask = false;
         bDidPositioning = ((CTaskSimple *)pSimplestTask)->SetPedPosition(m_pPed);
+        bNoTask = false;  // after the call on the PS2 (482648)
     }
+
 
     // the simplest active task didn't position the ped: the default task may
     if (!bDidPositioning && !bNoTask)
@@ -3382,13 +3386,11 @@ CVehicle *CPedIntelligence::IsInACarOrEnteringOne()
     return NULL;
 }
 
-// bool8 and TRUE/FALSE, where Android returns bool: its callers (CTaskComplexWanderStandard::WillChat) test al and
-// setne, which a bool8 return gives, and this body sets all of eax, which the int constants give
+// bool8, where Android returns bool: its callers (CTaskComplexWanderStandard::WillChat) take it unconverted. PC's
+// `? TRUE : FALSE` (all of eax set) masks the result on the PS2, which returns the || as it is (482c90)
 bool8 CPedIntelligence::AreFriends(const CPed &ped1, const CPed &ped2)
 {
-    return ped1.GetPedIntelligence()->IsFriendlyWith(ped2) || ped2.GetPedIntelligence()->IsFriendlyWith(ped1)
-               ? TRUE
-               : FALSE;
+    return ped1.GetPedIntelligence()->IsFriendlyWith(ped2) || ped2.GetPedIntelligence()->IsFriendlyWith(ped1);
 }
 
 

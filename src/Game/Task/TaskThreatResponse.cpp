@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "TaskThreatResponse.h"
 #include "../Animation/AnimManagerData.h"
 #include "../Audio/PC/GlobalSpeechContexts.h"

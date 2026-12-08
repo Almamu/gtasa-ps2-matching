@@ -55,9 +55,9 @@ glabel func_004BDC00
     /* 3BDE24 004BDCA4 0800612A */   slti      $at, $s3, 0x8
     /* 3BDE28 004BDCA8 FB002010 */  beqz       $at, .L004BE098
     /* 3BDE2C 004BDCAC 00000000 */   nop
-    /* 3BDE30 004BDCB0 6500023C */  lui        $v0, %hi(D_00651890)
+    /* 3BDE30 004BDCB0 6500023C */  lui        $v0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3BDE34 004BDCB4 C0181300 */  sll        $v1, $s3, 3
-    /* 3BDE38 004BDCB8 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
+    /* 3BDE38 004BDCB8 90184224 */  addiu      $v0, $v0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3BDE3C 004BDCBC 21184300 */  addu       $v1, $v0, $v1
     /* 3BDE40 004BDCC0 1400828E */  lw         $v0, 0x14($s4)
     /* 3BDE44 004BDCC4 040064C4 */  lwc1       $f4, 0x4($v1)
@@ -128,9 +128,9 @@ glabel func_004BDC00
     /* 3BDF28 004BDDA8 0800612A */  slti       $at, $s3, 0x8
     /* 3BDF2C 004BDDAC 7E002010 */  beqz       $at, .L004BDFA8
     /* 3BDF30 004BDDB0 00000000 */   nop
-    /* 3BDF34 004BDDB4 6500023C */  lui        $v0, %hi(D_00651890)
+    /* 3BDF34 004BDDB4 6500023C */  lui        $v0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3BDF38 004BDDB8 C0181300 */  sll        $v1, $s3, 3
-    /* 3BDF3C 004BDDBC 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
+    /* 3BDF3C 004BDDBC 90184224 */  addiu      $v0, $v0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3BDF40 004BDDC0 21184300 */  addu       $v1, $v0, $v1
     /* 3BDF44 004BDDC4 1400828E */  lw         $v0, 0x14($s4)
     /* 3BDF48 004BDDC8 040064C4 */  lwc1       $f4, 0x4($v1)
@@ -200,9 +200,9 @@ glabel func_004BDC00
     /* 3BE028 004BDEA8 0800612A */  slti       $at, $s3, 0x8
     /* 3BE02C 004BDEAC 3E002010 */  beqz       $at, .L004BDFA8
     /* 3BE030 004BDEB0 00000000 */   nop
-    /* 3BE034 004BDEB4 6500023C */  lui        $v0, %hi(D_00651890)
+    /* 3BE034 004BDEB4 6500023C */  lui        $v0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3BE038 004BDEB8 C0181300 */  sll        $v1, $s3, 3
-    /* 3BE03C 004BDEBC 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
+    /* 3BE03C 004BDEBC 90184224 */  addiu      $v0, $v0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 3BE040 004BDEC0 21184300 */  addu       $v1, $v0, $v1
     /* 3BE044 004BDEC4 1400828E */  lw         $v0, 0x14($s4)
     /* 3BE048 004BDEC8 040064C4 */  lwc1       $f4, 0x4($v1)

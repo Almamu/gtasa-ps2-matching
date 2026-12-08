@@ -21,9 +21,9 @@ glabel func_0044BA90
     /* 34BC30 0044BAB0 400B4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleHitWall)
     /* 34BC34 0044BAB4 06002012 */  beqz       $s1, .L0044BAD0
     /* 34BC38 0044BAB8 000022AE */   sw        $v0, 0x0($s1)
-    /* 34BC3C 0044BABC 6600023C */  lui        $v0, %hi(D_0065EAA0)
+    /* 34BC3C 0044BABC 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleRunAnim)
     /* 34BC40 0044BAC0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 34BC44 0044BAC4 A0EA4224 */  addiu      $v0, $v0, %lo(D_0065EAA0)
+    /* 34BC44 0044BAC4 A0EA4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleRunAnim)
     /* 34BC48 0044BAC8 8CF30F0C */  jal        __dt__15CTaskSimpleAnimFv
     /* 34BC4C 0044BACC 000022AE */   sw        $v0, 0x0($s1)
   .L0044BAD0:

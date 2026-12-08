@@ -72,7 +72,7 @@ glabel func_0043C940
     /* 33CBA4 0043CA24 BF000224 */  addiu      $v0, $zero, 0xBF
     /* 33CBA8 0043CA28 4000A427 */  addiu      $a0, $sp, 0x40
     /* 33CBAC 0043CA2C 100022AE */  sw         $v0, 0x10($s1)
-    /* 33CBB0 0043CA30 DC9E0F0C */  jal        func_003E7B70
+    /* 33CBB0 0043CA30 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 33CBB4 0043CA34 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 33CBB8 0043CA38 86000010 */  b          .L0043CC54
     /* 33CBBC 0043CA3C 2D100000 */   daddu     $v0, $zero, $zero

@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
 #include "../Audio/AEUserRadioTrackManager.h"
@@ -141,8 +142,9 @@ CTaskSimpleEvasiveStep::~CTaskSimpleEvasiveStep()
 {
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetEntity)
-        CLEAN_UP_REFERENCE(m_pTargetEntity, &m_pTargetEntity);
+        TIDYREF(m_pTargetEntity, &m_pTargetEntity);
 }
 
 bool CTaskSimpleEvasiveStep::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -203,8 +205,9 @@ CTaskComplexEvasiveStep::CTaskComplexEvasiveStep(CEntity *pTargetEntity, const C
 
 CTaskComplexEvasiveStep::~CTaskComplexEvasiveStep()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetEntity)
-        CLEAN_UP_REFERENCE(m_pTargetEntity, &m_pTargetEntity);
+        TIDYREF(m_pTargetEntity, &m_pTargetEntity);
 }
 
 float CTaskComplexEvasiveStep::ComputeTargetHeading() const
@@ -274,7 +277,9 @@ CTaskSimpleEvasiveDive::CTaskSimpleEvasiveDive(CVehicle *pTargetVehicle)
 
 CTaskSimpleEvasiveDive::~CTaskSimpleEvasiveDive()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -343,8 +348,9 @@ CTaskComplexEvasiveDiveAndGetUp::CTaskComplexEvasiveDiveAndGetUp(CVehicle *pTarg
 
 CTaskComplexEvasiveDiveAndGetUp::~CTaskComplexEvasiveDiveAndGetUp()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskComplexEvasiveDiveAndGetUp::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)

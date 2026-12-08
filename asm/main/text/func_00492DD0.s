@@ -88,7 +88,7 @@ glabel ComputeResponseDamage__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 393070 00492EF0 2D20A002 */  daddu      $a0, $s5, $zero
     /* 393074 00492EF4 2D284002 */  daddu      $a1, $s2, $zero
     /* 393078 00492EF8 2D308002 */  daddu      $a2, $s4, $zero
-    /* 39307C 00492EFC 9C4D120C */  jal        func_00493670
+    /* 39307C 00492EFC 9C4D120C */  jal        ComputeKillPlayerBasicResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 393080 00492F00 01000724 */   addiu     $a3, $zero, 0x1
     /* 393084 00492F04 10000010 */  b          .L00492F48
     /* 393088 00492F08 2D984000 */   daddu     $s3, $v0, $zero
@@ -105,7 +105,7 @@ glabel ComputeResponseDamage__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
   .L00492F30:
     /* 3930B0 00492F30 2D20C002 */  daddu      $a0, $s6, $zero
     /* 3930B4 00492F34 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 3930B8 00492F38 6C52120C */  jal        func_004949B0
+    /* 3930B8 00492F38 6C52120C */  jal        ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 3930BC 00492F3C 2D308002 */   daddu     $a2, $s4, $zero
     /* 3930C0 00492F40 2D984000 */  daddu      $s3, $v0, $zero
     /* 3930C4 00492F44 00000000 */  nop

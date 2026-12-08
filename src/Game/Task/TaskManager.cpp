@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 #include "TaskManager.h"
 #include "Task.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (852a90-852b30, #383)
@@ -33,6 +35,7 @@ CTaskManager::~CTaskManager()
     }
 }
 
+#pragma auto_inline off
 void CTaskManager::SetTask(CTask *pTask, const int iPriority, const bool bForceNewTask)
 {
     if (!pTask && m_tasks[iPriority])
@@ -57,6 +60,7 @@ void CTaskManager::SetTask(CTask *pTask, const int iPriority, const bool bForceN
         }
     }
 }
+#pragma auto_inline on
 
 CTask *CTaskManager::GetActiveTask() const
 {

@@ -31,8 +31,8 @@ glabel func_004B06D0
   .L004B0718:
     /* 3B0898 004B0718 24002326 */  addiu      $v1, $s1, 0x24
     /* 3B089C 004B071C 08006010 */  beqz       $v1, .L004B0740
-    /* 3B08A0 004B0720 6600023C */   lui       $v0, %hi(D_00662048)
-    /* 3B08A4 004B0724 48204224 */  addiu      $v0, $v0, %lo(D_00662048)
+    /* 3B08A0 004B0720 6600023C */   lui       $v0, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
+    /* 3B08A4 004B0724 48204224 */  addiu      $v0, $v0, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 3B08A8 004B0728 05006010 */  beqz       $v1, .L004B0740
     /* 3B08AC 004B072C 240022AE */   sw        $v0, 0x24($s1)
     /* 3B08B0 004B0730 6600023C */  lui        $v0, %hi(__vt__24CEntitySeekPosCalculator)

@@ -10,7 +10,7 @@ dlabel __vt__22CTaskComplexBeInCouple
     /* 562C30 00662AB0 00000000 */ .word 0x00000000
     /* 562C34 00662AB4 00000000 */ .word 0x00000000
     /* 562C38 00662AB8 A0CB4E00 */ .word func_004ECBA0
-    /* 562C3C 00662ABC F0D64E00 */ .word func_004ED6F0
+    /* 562C3C 00662ABC F0D64E00 */ .word Clone__22CTaskComplexBeInCoupleCFv
     /* 562C40 00662AC0 70B02B00 */ .word func_002BB070
     /* 562C44 00662AC4 80B02B00 */ .word func_002BB080
     /* 562C48 00662AC8 A0D74E00 */ .word func_004ED7A0

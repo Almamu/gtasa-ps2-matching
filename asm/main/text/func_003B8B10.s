@@ -2293,7 +2293,7 @@ glabel func_003B8B10
     /* 2BAD88 003BAC08 05008212 */  beq        $s4, $v0, .L003BAC20
     /* 2BAD8C 003BAC0C 2D980000 */   daddu     $s3, $zero, $zero
     /* 2BAD90 003BAC10 2D288002 */  daddu      $a1, $s4, $zero
-    /* 2BAD94 003BAC14 2807110C */  jal        func_00441CA0
+    /* 2BAD94 003BAC14 2807110C */  jal        ComputeTargetDoorToEnterAsPassenger__13CCarEnterExitFRC8CVehiclei
     /* 2BAD98 003BAC18 2D200002 */   daddu     $a0, $s0, $zero
     /* 2BAD9C 003BAC1C 2D984000 */  daddu      $s3, $v0, $zero
   .L003BAC20:

@@ -217,7 +217,7 @@ glabel AttachPedToEntity__4CPedFP7CEntity7CVectorUsf11eWeaponType
     /* 9D934 0019D7B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9D938 0019D7B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 9D93C 0019D7BC 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9D940 0019D7C0 E061060C */  jal        func_00198780
+    /* 9D940 0019D7C0 E061060C */  jal        AddWeaponModel__4CPedFi
     /* 9D944 0019D7C4 2D206002 */   daddu     $a0, $s3, $zero
   .L0019D7C8:
     /* 9D948 0019D7C8 2D206002 */  daddu      $a0, $s3, $zero

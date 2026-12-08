@@ -709,7 +709,7 @@ glabel func_001497B0
     /* 4A38C 0014A20C FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 4A390 0014A210 2410C200 */  and        $v0, $a2, $v0
     /* 4A394 0014A214 25104300 */  or         $v0, $v0, $v1
-    /* 4A398 0014A218 DC9E0F0C */  jal        func_003E7B70
+    /* 4A398 0014A218 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 4A39C 0014A21C 300402A2 */   sb        $v0, 0x430($s0)
     /* 4A3A0 0014A220 39000010 */  b          .L0014A308
     /* 4A3A4 0014A224 00000000 */   nop
@@ -876,7 +876,7 @@ glabel func_001497B0
     /* 4A60C 0014A48C 01000524 */   addiu     $a1, $zero, 0x1
   .L0014A490:
     /* 4A610 0014A490 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 4A614 0014A494 DC9E0F0C */  jal        func_003E7B70
+    /* 4A614 0014A494 DC9E0F0C */  jal        __dt__18CEventKnockOffBikeFv
     /* 4A618 0014A498 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A61C 0014A49C 42000010 */  b          .L0014A5A8
     /* 4A620 0014A4A0 00000000 */   nop

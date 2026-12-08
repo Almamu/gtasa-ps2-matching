@@ -9,7 +9,7 @@ nonmatching __vt__34CTaskSimpleWaitUntilAreaCodesMatch
 dlabel __vt__34CTaskSimpleWaitUntilAreaCodesMatch
     /* 55F200 0065F080 00000000 */ .word 0x00000000
     /* 55F204 0065F084 00000000 */ .word 0x00000000
-    /* 55F208 0065F088 503B4200 */ .word func_00423B50
+    /* 55F208 0065F088 503B4200 */ .word __dt__34CTaskSimpleWaitUntilAreaCodesMatchFv
     /* 55F20C 0065F08C 40454200 */ .word func_00424540
     /* 55F210 0065F090 90FA1F00 */ .word func_001FFA90
     /* 55F214 0065F094 A0FA1F00 */ .word func_001FFAA0

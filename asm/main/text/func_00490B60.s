@@ -111,7 +111,7 @@ glabel Process__21CPedGroupIntelligenceFv
     /* 390E40 00490CC0 2D202002 */  daddu      $a0, $s1, $zero
     /* 390E44 00490CC4 E843120C */  jal        ComputeDefaultTasks__21CPedGroupIntelligenceFP4CPed
     /* 390E48 00490CC8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 390E4C 00490CCC B041120C */  jal        func_004906C0
+    /* 390E4C 00490CCC B041120C */  jal        ComputeScriptCommandTasks__21CPedGroupIntelligenceFv
     /* 390E50 00490CD0 2D202002 */   daddu     $a0, $s1, $zero
     /* 390E54 00490CD4 0400238E */  lw         $v1, 0x4($s1)
     /* 390E58 00490CD8 13006010 */  beqz       $v1, .L00490D28

@@ -1198,7 +1198,7 @@ glabel func_003A7F90
     /* 2A9240 003A90C0 2A084600 */  slt        $at, $v0, $a2
     /* 2A9244 003A90C4 1C002010 */  beqz       $at, .L003A9138
     /* 2A9248 003A90C8 00000000 */   nop
-    /* 2A924C 003A90CC 5465060C */  jal        func_00199550
+    /* 2A924C 003A90CC 5465060C */  jal        SetAmmo__4CPedF11eWeaponTypeUi
     /* 2A9250 003A90D0 00000000 */   nop
     /* 2A9254 003A90D4 18000010 */  b          .L003A9138
     /* 2A9258 003A90D8 00000000 */   nop

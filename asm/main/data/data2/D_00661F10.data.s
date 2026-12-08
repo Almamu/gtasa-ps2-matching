@@ -9,6 +9,6 @@ nonmatching D_00661F10
 dlabel D_00661F10
     /* 562090 00661F10 00000000 */ .word 0x00000000
     /* 562094 00661F14 00000000 */ .word 0x00000000
-    /* 562098 00661F18 60F04800 */ .word func_0048F060
+    /* 562098 00661F18 60F04800 */ .word AllocateDefaultTasks__42CPedGroupDefaultTaskAllocatorFollowLimitedCFP9CPedGroupP4CPed
     /* 56209C 00661F1C 30944900 */ .word func_00499430
 enddlabel D_00661F10

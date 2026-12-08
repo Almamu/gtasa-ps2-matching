@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "../Event/Events.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "PlayerPed.h"
@@ -1193,7 +1194,10 @@ void CPlayerPed::MakeChangesForNewWeapon(eWeaponType NewWeaponType)
         pCurrWeapon->StopWeaponEffect();
 
     if (GetPedState() == PED_SNIPER_MODE)
+    {
+        RestorePreviousState();
         TheCamera.ClearPlayerWeaponMode();
+    }
 
     SetCurrentWeapon(NewWeaponType);
     GetPlayerData()->m_nChosenWeapon = m_nCurrentWeapon;

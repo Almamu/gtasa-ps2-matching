@@ -15,7 +15,7 @@ dlabel __vt__23CTaskSimpleSlideToCoord
     /* 561194 00661014 A0FA1F00 */ .word func_001FFAA0
     /* 561198 00661018 70D94500 */ .word func_0045D970
     /* 56119C 0066101C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5611A0 00661020 10CF4500 */ .word func_0045CF10
+    /* 5611A0 00661020 10CF4500 */ .word MakeAbortable__23CTaskSimpleSlideToCoordFP4CPediPC6CEvent
     /* 5611A4 00661024 50CF4500 */ .word func_0045CF50
     /* 5611A8 00661028 B0FA1F00 */ .word func_001FFAB0
     /* 5611AC 0066102C 00000000 */ .word 0x00000000

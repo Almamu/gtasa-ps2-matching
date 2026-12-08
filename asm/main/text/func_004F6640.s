@@ -11,7 +11,7 @@ nonmatching func_004F6640, 0xC
 
 glabel func_004F6640
     /* 3F67C0 004F6640 2D288000 */  daddu      $a1, $a0, $zero
-    /* 3F67C4 004F6644 70E21308 */  j          func_004F89C0
+    /* 3F67C4 004F6644 70E21308 */  j          Delete__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FP14CTaskAllocator
     /* 3F67C8 004F6648 5408848F */   lw        $a0, %gp_rel(D_0066BA44)($gp)
 endlabel func_004F6640
     /* 3F67CC 004F664C 00000000 */  nop

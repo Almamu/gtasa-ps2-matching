@@ -32,8 +32,8 @@ glabel func_002BB090
   .L002BB0D8:
     /* 1BB258 002BB0D8 09006010 */  beqz       $v1, .L002BB100
     /* 1BB25C 002BB0DC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1BB260 002BB0E0 6600023C */  lui        $v0, %hi(D_00662048)
-    /* 1BB264 002BB0E4 48204224 */  addiu      $v0, $v0, %lo(D_00662048)
+    /* 1BB260 002BB0E0 6600023C */  lui        $v0, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
+    /* 1BB264 002BB0E4 48204224 */  addiu      $v0, $v0, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 1BB268 002BB0E8 04006010 */  beqz       $v1, .L002BB0FC
     /* 1BB26C 002BB0EC 400022AE */   sw        $v0, 0x40($s1)
     /* 1BB270 002BB0F0 6600023C */  lui        $v0, %hi(__vt__24CEntitySeekPosCalculator)

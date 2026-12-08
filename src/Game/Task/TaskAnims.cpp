@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "TaskAnims.h"
 #include "TaskBasic.h"
 #include "../Animation/AnimBlendClumpData.h"
@@ -155,10 +156,11 @@ CTaskSimpleRunNamedAnim::CTaskSimpleRunNamedAnim(const char *pAnimName, const ch
       m_offsetAtEnd(0.0f, 0.0f, 0.0f),
       m_flags(flags)
 {
-    m_bDontInterrupt = bDontInterrupt;
-    m_bRunInSequence = bRunInSequence;
+    // in this order on the PS2 (3fd3d0's bitfield stores)
     m_bOffsetAtEnd = bOffsetPed;
     m_bOffsetAvailable = false;
+    m_bDontInterrupt = bDontInterrupt;
+    m_bRunInSequence = bRunInSequence;
 
     strcpy(m_animName, pAnimName);
     strcpy(m_animGroupName, pAnimGroupName);

@@ -76,7 +76,7 @@ glabel ReplaceWeaponWhenExitingVehicle__4CPedFv
     /* 99EC0 00199D40 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99EC4 00199D44 01000524 */   addiu     $a1, $zero, 0x1
     /* 99EC8 00199D48 0C00458C */  lw         $a1, 0xC($v0)
-    /* 99ECC 00199D4C E061060C */  jal        func_00198780
+    /* 99ECC 00199D4C E061060C */  jal        AddWeaponModel__4CPedFi
     /* 99ED0 00199D50 2D202002 */   daddu     $a0, $s1, $zero
   .L00199D54:
     /* 99ED4 00199D54 37000324 */  addiu      $v1, $zero, 0x37
@@ -93,7 +93,7 @@ glabel ReplaceWeaponWhenExitingVehicle__4CPedFv
     /* 99EF8 00199D78 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99EFC 00199D7C 01000524 */   addiu     $a1, $zero, 0x1
     /* 99F00 00199D80 0C00458C */  lw         $a1, 0xC($v0)
-    /* 99F04 00199D84 E061060C */  jal        func_00198780
+    /* 99F04 00199D84 E061060C */  jal        AddWeaponModel__4CPedFi
     /* 99F08 00199D88 2D202002 */   daddu     $a0, $s1, $zero
     /* 99F0C 00199D8C 0D000010 */  b          .L00199DC4
     /* 99F10 00199D90 2000BFDF */   ld        $ra, 0x20($sp)
@@ -107,7 +107,7 @@ glabel ReplaceWeaponWhenExitingVehicle__4CPedFv
     /* 99F2C 00199DAC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99F30 00199DB0 01000524 */   addiu     $a1, $zero, 0x1
     /* 99F34 00199DB4 0C00458C */  lw         $a1, 0xC($v0)
-    /* 99F38 00199DB8 E061060C */  jal        func_00198780
+    /* 99F38 00199DB8 E061060C */  jal        AddWeaponModel__4CPedFi
     /* 99F3C 00199DBC 2D202002 */   daddu     $a0, $s1, $zero
   .L00199DC0:
     /* 99F40 00199DC0 2000BFDF */  ld         $ra, 0x20($sp)

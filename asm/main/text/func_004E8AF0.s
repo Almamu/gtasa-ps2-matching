@@ -32,9 +32,9 @@ glabel __ct__19CTaskComplexPartnerFPcP4CPedUcfUci7CVector
     /* 3E8CBC 004E8B3C 040041E4 */  swc1       $f1, 0x4($v0)
     /* 3E8CC0 004E8B40 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3E8CC4 004E8B44 080040E4 */   swc1      $f0, 0x8($v0)
-    /* 3E8CC8 004E8B48 6600023C */  lui        $v0, %hi(D_00662CB0)
+    /* 3E8CC8 004E8B48 6600023C */  lui        $v0, %hi(__vt__19CTaskComplexPartner)
     /* 3E8CCC 004E8B4C 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3E8CD0 004E8B50 B02C4224 */  addiu      $v0, $v0, %lo(D_00662CB0)
+    /* 3E8CD0 004E8B50 B02C4224 */  addiu      $v0, $v0, %lo(__vt__19CTaskComplexPartner)
     /* 3E8CD4 004E8B54 5E008426 */  addiu      $a0, $s4, 0x5E
     /* 3E8CD8 004E8B58 000082AE */  sw         $v0, 0x0($s4)
     /* 3E8CDC 004E8B5C 10D28527 */  addiu      $a1, $gp, %gp_rel(D_00668400)

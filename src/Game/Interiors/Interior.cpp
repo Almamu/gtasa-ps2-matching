@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Interior.h"
 #include "FurnitureManager.h"
 #include "InteriorGroup.h"
@@ -1093,11 +1094,13 @@ void Interior_c::GetRandomTile(int32 status, int32 *x, int32 *y)
         randY = CGeneral::GetRandomNumberInRange(0, m_box->m_depth);
 
         if (GetTileStatus(randX, randY) == status)
+        {
+            // stored in the loop on the PS2 (4a83f0)
+            *x = randX;
+            *y = randY;
             found = true;
+        }
     }
-
-    *x = randX;
-    *y = randY;
 }
 
 void Interior_c::GetTileCentre(float x, float y, RwV3d *centre)
@@ -1148,6 +1151,7 @@ void Interior_c::AddGotoPt(int32 tileX, int32 tileY, float offsetX, float offset
             SetTilesStatus(tileX, tileY, 1, 1, TILE_GOTO_PT, false);
 
             m_numGotoPts++;
+            return;  // the PS2 branches to the end from here (4a8800)
         }
     }
 }

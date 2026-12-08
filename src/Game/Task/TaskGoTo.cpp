@@ -203,7 +203,6 @@ bool CTaskSimpleGoToPoint::MakeAbortable(CPed *pPed, const int iPriority, const 
 }
 
 const float CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac = 0.5f;
-const float CTaskSimpleAchieveHeading::ms_fHeadingTolerance = 0.2f;
 
 bool CTaskSimpleGoToPoint::ProcessPed(CPed *pPed)
 {
@@ -645,8 +644,9 @@ CTask *CTaskComplexGoToPointAiming::CreateNextSubTask(CPed *pPed)
     CTask *pNextSubTask = NULL;
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
+    // in this order on the PS2, which compares from the last case up (451638)
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
+    case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
     }
@@ -2957,7 +2957,8 @@ bool CTaskComplexWanderStandard::LookForGangMembers(CPed *pPed)
     return false;
 }
 
-bool CTaskComplexWanderStandard::WillChat(const CPed &ped, const CPed &otherPed) const
+// bool8, as AreFriends: the PS2 returns its result unconverted (45913c)
+bool8 CTaskComplexWanderStandard::WillChat(const CPed &ped, const CPed &otherPed) const
 {
     if (ped.GetPedType() == PEDTYPE_CRIMINAL || otherPed.GetPedType() == PEDTYPE_CRIMINAL)
         return false;
@@ -3863,7 +3864,9 @@ CTaskComplexGotoDoorAndOpen::CTaskComplexGotoDoorAndOpen(const CVector &target1,
 
 CTaskComplexGotoDoorAndOpen::~CTaskComplexGotoDoorAndOpen()
 {
-    TIDYREF(m_pDoor, (CEntity **)&m_pDoor);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pDoor)
+        TIDYREF(m_pDoor, (CEntity **)&m_pDoor);
     // PC gives the player's controls back here, which Android doesn't
     if (m_bPlayerControlDisabled)
         CPad::GetPad(0)->EnableControlsPedCode();
@@ -4069,13 +4072,8 @@ CTaskSimpleSlideToCoord::~CTaskSimpleSlideToCoord()
 
 bool CTaskSimpleSlideToCoord::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
-    bool b = false;
-    if (m_bRunningAnim)
-    {
-        b = CTaskSimpleAnim::MakeAbortable(pPed, iPriority, pEvent);
-        return b;
-    }
-    return true;
+    // one return on the PS2, the bool converted where both ways join (45cf34)
+    return m_bRunningAnim ? CTaskSimpleAnim::MakeAbortable(pPed, iPriority, pEvent) : true;
 }
 
 bool CTaskSimpleSlideToCoord::ProcessPed(CPed *pPed)
@@ -4243,6 +4241,9 @@ CTask *CTaskComplexInvestigateDisturbance::CreateFirstSubTask(CPed *pPed)
                                                            CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
     return pSubTask;
 }
+
+// defined after its uses: the PS2 reads it from memory (45d7f0)
+const float CTaskSimpleAchieveHeading::ms_fHeadingTolerance = 0.2f;
 
 CTask *CTaskComplexInvestigateDisturbance::ControlSubTask(CPed *pPed)
 {

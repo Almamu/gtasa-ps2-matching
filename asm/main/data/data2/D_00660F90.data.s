@@ -10,7 +10,7 @@ dlabel __vt__18CTaskSimpleGiveCPR
     /* 561110 00660F90 00000000 */ .word 0x00000000
     /* 561114 00660F94 00000000 */ .word 0x00000000
     /* 561118 00660F98 20C24400 */ .word __dt__18CTaskSimpleGiveCPRFv
-    /* 56111C 00660F9C A0F34400 */ .word func_0044F3A0
+    /* 56111C 00660F9C A0F34400 */ .word Clone__18CTaskSimpleGiveCPRCFv
     /* 561120 00660FA0 90FA1F00 */ .word func_001FFA90
     /* 561124 00660FA4 A0FA1F00 */ .word func_001FFAA0
     /* 561128 00660FA8 30F44400 */ .word func_0044F430

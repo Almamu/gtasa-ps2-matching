@@ -9,7 +9,7 @@ nonmatching __vt__21CTaskSimpleBikeJacked
 dlabel __vt__21CTaskSimpleBikeJacked
     /* 560710 00660590 00000000 */ .word 0x00000000
     /* 560714 00660594 00000000 */ .word 0x00000000
-    /* 560718 00660598 40C84300 */ .word func_0043C840
+    /* 560718 00660598 40C84300 */ .word __dt__21CTaskSimpleBikeJackedFv
     /* 56071C 0066059C 80EB4300 */ .word func_0043EB80
     /* 560720 006605A0 90FA1F00 */ .word func_001FFA90
     /* 560724 006605A4 A0FA1F00 */ .word func_001FFAA0

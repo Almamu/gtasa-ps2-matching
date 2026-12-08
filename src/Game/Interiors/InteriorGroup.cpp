@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "InteriorGroup.h"
 #include "Interior.h"
 #include "InteriorManager.h"

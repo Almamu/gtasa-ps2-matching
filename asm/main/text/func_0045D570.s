@@ -169,7 +169,7 @@ glabel func_0045D570
     /* 35D944 0045D7C4 1800228E */   lw        $v0, 0x18($s1)
   .L0045D7C8:
     /* 35D948 0045D7C8 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 35D94C 0045D7CC 6806120C */  jal        func_004819A0
+    /* 35D94C 0045D7CC 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 35D950 0045D7D0 88130524 */   addiu     $a1, $zero, 0x1388
     /* 35D954 0045D7D4 1800228E */  lw         $v0, 0x18($s1)
   .L0045D7D8:

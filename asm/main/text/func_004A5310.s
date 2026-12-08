@@ -151,7 +151,7 @@ glabel func_004A5310
     /* 3A5698 004A5518 00000000 */   nop
     /* 3A569C 004A551C 00000000 */  nop
   .L004A5520:
-    /* 3A56A0 004A5520 90A2120C */  jal        func_004A8A40
+    /* 3A56A0 004A5520 90A2120C */  jal        AddPickups__10Interior_cFv
     /* 3A56A4 004A5524 2D200002 */   daddu     $a0, $s0, $zero
   .L004A5528:
     /* 3A56A8 004A5528 3000A427 */  addiu      $a0, $sp, 0x30

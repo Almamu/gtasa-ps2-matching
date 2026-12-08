@@ -10,7 +10,7 @@ dlabel __vt__25CTaskSimpleKillPedWithCar
     /* 560DA0 00660C20 00000000 */ .word 0x00000000
     /* 560DA4 00660C24 00000000 */ .word 0x00000000
     /* 560DA8 00660C28 70674400 */ .word func_00446770
-    /* 560DAC 00660C2C 00BD4400 */ .word func_0044BD00
+    /* 560DAC 00660C2C 00BD4400 */ .word Clone__25CTaskSimpleKillPedWithCarCFv
     /* 560DB0 00660C30 90FA1F00 */ .word func_001FFA90
     /* 560DB4 00660C34 A0FA1F00 */ .word func_001FFAA0
     /* 560DB8 00660C38 80BD4400 */ .word func_0044BD80

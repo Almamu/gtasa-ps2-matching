@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskGangHassleVehicle
 dlabel __vt__22CTaskGangHassleVehicle
     /* 562A60 006628E0 00000000 */ .word 0x00000000
     /* 562A64 006628E4 00000000 */ .word 0x00000000
-    /* 562A68 006628E8 20264E00 */ .word func_004E2620
+    /* 562A68 006628E8 20264E00 */ .word __dt__22CTaskGangHassleVehicleFv
     /* 562A6C 006628EC 00274E00 */ .word Clone__22CTaskGangHassleVehicleCFv
     /* 562A70 006628F0 70B02B00 */ .word func_002BB070
     /* 562A74 006628F4 80B02B00 */ .word func_002BB080

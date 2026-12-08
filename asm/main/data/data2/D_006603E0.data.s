@@ -9,7 +9,7 @@ nonmatching __vt__20CTaskComplexEnterCar
 dlabel __vt__20CTaskComplexEnterCar
     /* 560560 006603E0 00000000 */ .word 0x00000000
     /* 560564 006603E4 00000000 */ .word 0x00000000
-    /* 560568 006603E8 805F4200 */ .word func_00425F80
+    /* 560568 006603E8 805F4200 */ .word __dt__20CTaskComplexEnterCarFv
     /* 56056C 006603EC 00000000 */ .word 0x00000000
     /* 560570 006603F0 70B02B00 */ .word func_002BB070
     /* 560574 006603F4 80B02B00 */ .word func_002BB080

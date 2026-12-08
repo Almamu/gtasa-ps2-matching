@@ -3037,8 +3037,9 @@ void CEventKnockOffBike::From(const CEventKnockOffBike &src)
 CEventKnockOffBike::~CEventKnockOffBike()
 {
     TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pDraggingPed)
-        CLEAN_UP_REFERENCE(m_pDraggingPed, (CEntity **)&m_pDraggingPed);
+        TIDYREF(m_pDraggingPed, (CEntity **)&m_pDraggingPed);
 }
 
 bool CEventKnockOffBike::AffectsPed(CPed *pPed) const
@@ -4007,7 +4008,10 @@ bool CEventPotentialWalkIntoFire::AffectsPed(CPed *pPed) const
     sphere.Set(m_fFireRadius, m_vFirePos, 0, 0, COL_LIGHTING_FULL);
     CVector v1;
     CVector v2;
-    return sphere.IntersectEdge(pPed->GetPosition(), vTarget, v1, v2) ? true : false;
+    // the PS2 returns false first, then true (3eacd0)
+    if (!sphere.IntersectEdge(pPed->GetPosition(), vTarget, v1, v2))
+        return false;
+    return true;
 }
 
 CEventFireNearby::CEventFireNearby(const CVector &vFirePos)
@@ -4066,8 +4070,9 @@ CEventAreaCodes::CEventAreaCodes(CPed *pTargetPed)
 
 CEventAreaCodes::~CEventAreaCodes()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CEventGunShotWhizzedBy::AffectsPed(CPed *pPed) const
@@ -4215,8 +4220,9 @@ CEventPlayerCommandToGroup::CEventPlayerCommandToGroup(const int iType, CPed *pP
 
 CEventPlayerCommandToGroup::~CEventPlayerCommandToGroup()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pPed)
-        CLEAN_UP_REFERENCE(m_pPed, (CEntity **)&m_pPed);
+        TIDYREF(m_pPed, (CEntity **)&m_pPed);
 }
 
 bool CEventPlayerCommandToGroup::AffectsPedGroup(CPedGroup *pPedGroup) const

@@ -17,8 +17,8 @@ glabel func_004F05F0
     /* 3F0780 004F0600 2D888000 */  daddu      $s1, $a0, $zero
     /* 3F0784 004F0604 1E002012 */  beqz       $s1, .L004F0680
     /* 3F0788 004F0608 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3F078C 004F060C 6600023C */  lui        $v0, %hi(D_00662CF0)
-    /* 3F0790 004F0610 F02C4224 */  addiu      $v0, $v0, %lo(D_00662CF0)
+    /* 3F078C 004F060C 6600023C */  lui        $v0, %hi(__vt__24CTaskComplexFleeAnyMeans)
+    /* 3F0790 004F0610 F02C4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexFleeAnyMeans)
     /* 3F0794 004F0614 000022AE */  sw         $v0, 0x0($s1)
     /* 3F0798 004F0618 0C00248E */  lw         $a0, 0xC($s1)
     /* 3F079C 004F061C 04008010 */  beqz       $a0, .L004F0630

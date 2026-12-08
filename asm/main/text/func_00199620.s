@@ -78,7 +78,7 @@ glabel func_00199620
     /* 9989C 0019971C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 998A0 00199720 01000524 */   addiu     $a1, $zero, 0x1
     /* 998A4 00199724 0C00458C */  lw         $a1, 0xC($v0)
-    /* 998A8 00199728 E061060C */  jal        func_00198780
+    /* 998A8 00199728 E061060C */  jal        AddWeaponModel__4CPedFi
     /* 998AC 0019972C 2D206002 */   daddu     $a0, $s3, $zero
   .L00199730:
     /* 998B0 00199730 21107002 */  addu       $v0, $s3, $s0

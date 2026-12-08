@@ -34,11 +34,11 @@ glabel func_002BAED0
     /* 1BB0A4 002BAF24 01008232 */  andi       $v0, $s4, 0x1
     /* 1BB0A8 002BAF28 66000D3C */  lui        $t5, %hi(__vt__24CEntitySeekPosCalculator)
     /* 1BB0AC 002BAF2C 40400200 */  sll        $t0, $v0, 1
-    /* 1BB0B0 002BAF30 66000C3C */  lui        $t4, %hi(D_00662048)
+    /* 1BB0B0 002BAF30 66000C3C */  lui        $t4, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 1BB0B4 002BAF34 6600023C */  lui        $v0, %hi(D_0065C5D0)
     /* 1BB0B8 002BAF38 A8C4AD25 */  addiu      $t5, $t5, %lo(__vt__24CEntitySeekPosCalculator)
     /* 1BB0BC 002BAF3C D0C54224 */  addiu      $v0, $v0, %lo(D_0065C5D0)
-    /* 1BB0C0 002BAF40 48208C25 */  addiu      $t4, $t4, %lo(D_00662048)
+    /* 1BB0C0 002BAF40 48208C25 */  addiu      $t4, $t4, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 1BB0C4 002BAF44 000062AE */  sw         $v0, 0x0($s3)
     /* 1BB0C8 002BAF48 8000AB27 */  addiu      $t3, $sp, 0x80
     /* 1BB0CC 002BAF4C 0C0072AE */  sw         $s2, 0xC($s3)

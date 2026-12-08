@@ -567,7 +567,7 @@ glabel func_001F57C0
     /* F6174 001F5FF4 2D202002 */   daddu     $a0, $s1, $zero
     /* F6178 001F5FF8 2D304000 */  daddu      $a2, $v0, $zero
     /* F617C 001F5FFC 2D200002 */  daddu      $a0, $s0, $zero
-    /* F6180 001F6000 C880060C */  jal        func_001A0320
+    /* F6180 001F6000 C880060C */  jal        ClearPedTypeAsAcquaintance__8CPedTypeFiiUi
     /* F6184 001F6004 2D284002 */   daddu     $a1, $s2, $zero
     /* F6188 001F6008 01001026 */  addiu      $s0, $s0, 0x1
     /* F618C 001F600C 0500022A */  slti       $v0, $s0, 0x5
@@ -586,7 +586,7 @@ glabel func_001F57C0
     /* F61BC 001F603C 00000000 */  nop
   .L001F6040:
     /* F61C0 001F6040 2D202002 */  daddu      $a0, $s1, $zero
-    /* F61C4 001F6044 D880060C */  jal        func_001A0360
+    /* F61C4 001F6044 D880060C */  jal        ClearPedTypeAcquaintances__8CPedTypeFii
     /* F61C8 001F6048 2D280002 */   daddu     $a1, $s0, $zero
     /* F61CC 001F604C 01003126 */  addiu      $s1, $s1, 0x1
     /* F61D0 001F6050 0500232A */  slti       $v1, $s1, 0x5

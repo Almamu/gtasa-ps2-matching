@@ -118,7 +118,7 @@ glabel ComputeResponsePedThreat__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392690 00492510 09000010 */  b          .L00492538
     /* 392694 00492514 00000000 */   nop
   .L00492518:
-    /* 392698 00492518 6C52120C */  jal        func_004949B0
+    /* 392698 00492518 6C52120C */  jal        ComputeMemberResponses__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 39269C 0049251C 00000000 */   nop
     /* 3926A0 00492520 05000010 */  b          .L00492538
     /* 3926A4 00492524 00000000 */   nop

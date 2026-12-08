@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "TaskEmergencyServices.h"
 // TaskCar.h ahead of TaskAnims.h: the original's copy of CTaskComplexDriveToPoint::SetTarget (658680) comes before
 // CTaskSimpleAbseil's (6586a0). Android's file backs only "ahead of TaskAttack.h"; it has TaskBasic.h and TaskGoTo.h
@@ -252,8 +253,12 @@ CTaskComplexMedicTreatInjuredPed::~CTaskComplexMedicTreatInjuredPed()
             m_pAccident->m_bBeingDealtWith = false;
         }
     }
-    TIDYREF(m_pAmbulance, (CEntity **)&m_pAmbulance);
-    TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pAmbulance)
+        TIDYREF(m_pAmbulance, (CEntity **)&m_pAmbulance);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pColleague)
+        TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
 }
 
 CTask *CTaskComplexMedicTreatInjuredPed::CreateNextSubTask(CPed *pPed)
@@ -351,14 +356,17 @@ CTask *CTaskComplexMedicTreatInjuredPed::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexMedicTreatInjuredPed::CreateFirstSubTask(CPed *pPed)
 {
-    CTask *pFirstSubTask;  // unused: libGTASA's DWARF declares it here, with no location
+    CTask *pFirstSubTask;  // libGTASA's DWARF declares it; the PS2 returns it once (44d008)
     if (m_pAmbulance)
     {
         if (m_bIsDriver)
-            return CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_WANDER);
-        return CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE);
+            pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_WANDER);
+        else
+            pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE);
     }
-    return CreateSubTask(CTaskTypes::TASK_COMPLEX_WANDER);
+    else
+        pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_WANDER);
+    return pFirstSubTask;
 }
 
 void CTaskComplexMedicTreatInjuredPed::GetNearestAccident(const CVector &vPos)
@@ -662,8 +670,12 @@ CTaskComplexDriveFireTruck::CTaskComplexDriveFireTruck(CVehicle *pVehicle, CPed 
 
 CTaskComplexDriveFireTruck::~CTaskComplexDriveFireTruck()
 {
-    TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
-    TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pVehicle)
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pColleague)
+        TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
 }
 
 CTask *CTaskComplexDriveFireTruck::CreateNextSubTask(CPed *pPed)

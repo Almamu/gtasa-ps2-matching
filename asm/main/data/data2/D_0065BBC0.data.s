@@ -9,7 +9,7 @@ nonmatching __vt__7CCopPed
 dlabel __vt__7CCopPed
     /* 55BD40 0065BBC0 00000000 */ .word 0x00000000
     /* 55BD44 0065BBC4 00000000 */ .word 0x00000000
-    /* 55BD48 0065BBC8 40F51800 */ .word func_0018F540
+    /* 55BD48 0065BBC8 40F51800 */ .word __dt__7CCopPedFv
     /* 55BD4C 0065BBCC F0BB2400 */ .word Add__9CPhysicalFv
     /* 55BD50 0065BBD0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55BD54 0065BBD4 A0BE2400 */ .word Remove__9CPhysicalFv
@@ -30,9 +30,9 @@ dlabel __vt__7CCopPed
     /* 55BD90 0065BC10 90B91900 */ .word func_0019B990
     /* 55BD94 0065BC14 40062700 */ .word func_00270640
     /* 55BD98 0065BC18 80072700 */ .word func_00270780
-    /* 55BD9C 0065BC1C C0D21900 */ .word func_0019D2C0
+    /* 55BD9C 0065BC1C C0D21900 */ .word FlagToDestroyWhenNextProcessed__4CPedFv
     /* 55BDA0 0065BC20 B0581900 */ .word func_001958B0
-    /* 55BDA4 0065BC24 E0291900 */ .word func_001929E0
+    /* 55BDA4 0065BC24 E0291900 */ .word SetMoveAnim__4CPedFv
     /* 55BDA8 0065BC28 B04B8900 */ .word 0x00894BB0
     /* 55BDAC 0065BC2C C04C8900 */ .word 0x00894CC0
 enddlabel __vt__7CCopPed

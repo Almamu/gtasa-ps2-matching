@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "Task.h"
 #include "TaskTypes.h"
 #include "../Core/Pools.h"

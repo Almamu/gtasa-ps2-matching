@@ -160,7 +160,7 @@ glabel func_0040D660
     /* 30DA0C 0040D88C 13004010 */  beqz       $v0, .L0040D8DC
     /* 30DA10 0040D890 2D206002 */   daddu     $a0, $s3, $zero
     /* 30DA14 0040D894 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 30DA18 0040D898 6806120C */  jal        func_004819A0
+    /* 30DA18 0040D898 6806120C */  jal        SetTaskDuckSecondary__16CPedIntelligenceFUs
     /* 30DA1C 0040D89C 70170524 */   addiu     $a1, $zero, 0x1770
     /* 30DA20 0040D8A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30DA24 0040D8A4 30000424 */   addiu     $a0, $zero, 0x30

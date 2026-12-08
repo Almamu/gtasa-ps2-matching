@@ -9,8 +9,8 @@ nonmatching __vt__25CTaskComplexPolicePursuit
 dlabel __vt__25CTaskComplexPolicePursuit
     /* 5618E0 00661760 00000000 */ .word 0x00000000
     /* 5618E4 00661764 00000000 */ .word 0x00000000
-    /* 5618E8 00661768 40C84600 */ .word func_0046C840
-    /* 5618EC 0066176C B0174700 */ .word func_004717B0
+    /* 5618E8 00661768 40C84600 */ .word __dt__25CTaskComplexPolicePursuitFv
+    /* 5618EC 0066176C B0174700 */ .word Clone__25CTaskComplexPolicePursuitCFv
     /* 5618F0 00661770 70B02B00 */ .word func_002BB070
     /* 5618F4 00661774 80B02B00 */ .word func_002BB080
     /* 5618F8 00661778 50184700 */ .word func_00471850

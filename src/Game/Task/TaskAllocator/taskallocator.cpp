@@ -1,3 +1,4 @@
+#pragma auto_inline on
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
 #include "../../Audio/AEUserRadioTrackManager.h"
@@ -46,15 +47,18 @@ CTaskAllocatorKillOnFoot::CTaskAllocatorKillOnFoot(CPed *pAttacked, int groupID)
 
 CTaskAllocatorKillOnFoot::~CTaskAllocatorKillOnFoot()
 {
-    TIDYREF(m_pTarget, (CEntity **)&m_pTarget);
+    // tested twice on the PS2: the if, then TIDYREF's own test (inlined in CTaskAllocatorAttack::AllocateTasks, 4f6ec4)
+    if (m_pTarget)
+        TIDYREF(m_pTarget, (CEntity **)&m_pTarget);
 }
 
 bool TaskIsFighting(Int32 TaskType)
 {
     switch (TaskType)
     {
-    case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
+    // the drive-by first: the PS2 compares from the last case up, the gun control last (4f6878)
     case CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY:
+    case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
     case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_TIMED:
     case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_STAND_STILL:
     case CTaskTypes::TASK_KILL_PED_ON_FOOT_WHILE_DUCKING:

@@ -181,6 +181,10 @@ template <typename T>
 class CTaskComplexSeekEntity : public CTaskComplex
 {
 public:
+    // the PS2's instances have two ints ahead of the floats (XYOffset's: 50000 and 1000 at 64d600, 64d608), which
+    // CTaskGangHasslePed::CreateFirstSubTask and CreateNextSubTask read (4e3e80); names unknown
+    static const int ms_iMaxSeekTime;
+    static const int ms_iPeriod;
     static const float ms_fTargetRadius;
     static const float ms_fSlowDownDistance;
     static const float ms_fFollowNodeThresholdHeightChange;
@@ -239,6 +243,10 @@ protected:
 // header's. Its clang folded them away; the values are PC's (each instance's copy sits in the first unit in link order
 // that uses it: Standard's in script10.cpp and EventHandler.cpp, RadiusAngleOffset's in script9.cpp, XYOffset's in
 // TaskGangs.cpp, FixedPos' in TaskGoTo.cpp)
+template <typename T>
+const int CTaskComplexSeekEntity<T>::ms_iMaxSeekTime = 50000;
+template <typename T>
+const int CTaskComplexSeekEntity<T>::ms_iPeriod = 1000;
 template <typename T>
 const float CTaskComplexSeekEntity<T>::ms_fTargetRadius = 1.0f;
 template <typename T>

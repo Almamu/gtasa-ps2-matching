@@ -432,19 +432,16 @@ bool CTaskSimpleFight::BeHitWhileBlocking(CPed *pPed, CPed *pAttacker, int8 nAtt
         if (DotProduct(pAttacker->GetPosition() - pPed->GetPosition(),
                        pPed->m_pMat->GetForward()) < FIGHT_BLOCK_MIN_FACING_DOT)
             bBreakBlock = true;
-        if (nAttackCombo == MCOMBO_BBALLBAT || nAttackCombo == MCOMBO_GOLFCLUB || nAttackCombo == MCOMBO_SWORD ||
-            nAttackCombo == MCOMBO_CHAINSAW)
-        {
-            if (m_nComboSet < MCOMBO_BBALLBAT || m_nComboSet > MCOMBO_CHAINSAW || m_nComboSet == MCOMBO_KNIFE)
-                return false;
-        }
-        if (nAttackCombo == MCOMBO_KNIFE)
-        {
-            if (m_nComboSet < MCOMBO_BBALLBAT || m_nComboSet > MCOMBO_CHAINSAW)
-                bBreakBlock = true;
-        }
+        // one else-if chain setting the flag on the PS2 (4002b8: a mismatched heavy weapon jumps to the flag test)
+        if ((nAttackCombo == MCOMBO_BBALLBAT || nAttackCombo == MCOMBO_GOLFCLUB || nAttackCombo == MCOMBO_SWORD ||
+             nAttackCombo == MCOMBO_CHAINSAW) &&
+            (m_nComboSet < MCOMBO_BBALLBAT || m_nComboSet > MCOMBO_CHAINSAW || m_nComboSet == MCOMBO_KNIFE))
+            bBreakBlock = true;
+        else if (nAttackCombo == MCOMBO_KNIFE && (m_nComboSet < MCOMBO_BBALLBAT || m_nComboSet > MCOMBO_CHAINSAW))
+            bBreakBlock = true;
         else if (nAttackCombo == MCOMBO_UNARMED_4 && nAttackMove == MATTACK_2)
             bBreakBlock = true;
+
         if (!bBreakBlock)
         {
             m_pAnim->SetFlag(ABA_FLAG_ISPLAYING);
@@ -1454,9 +1451,11 @@ eMeleeCombo CTaskSimpleFight::GetComboType(char *pComboName)
         return MCOMBO_CHAINSAW;
     if (!strcmp(pComboName, "DILDO"))
         return MCOMBO_DILDO;
-    if (!strcmp(pComboName, "FLOWERS"))
+    // with an else: the PS2 picks between the two with movn (403674)
+    if (strcmp(pComboName, "FLOWERS") == 0)
         return MCOMBO_FLOWERS;
-    return MCOMBO_UNARMED_1;
+    else
+        return MCOMBO_UNARMED_1;
 }
 
 CTaskSimpleFightingControl::CTaskSimpleFightingControl(CEntity *pTargetEntity, float fAngle, float fRange)
@@ -3868,6 +3867,8 @@ bool CTaskSimpleBeHit::ProcessPed(CPed *pPed)
             pPed->Say(CONTEXT_GLOBAL_PAIN_LOW, 0, 1.0f, false, false, false);
         StartAnim(pPed);
     }
+    else  // a return of its own on the PS2, the last one unreachable (40a4e8)
+        return false;
     return false;
 }
 
@@ -7133,8 +7134,9 @@ CTaskComplexKillPedGroupOnFoot::CTaskComplexKillPedGroupOnFoot(const int iGroupI
 
 CTaskComplexKillPedGroupOnFoot::~CTaskComplexKillPedGroupOnFoot()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pCurrentPed)
-        CLEAN_UP_REFERENCE(m_pCurrentPed, (CEntity **)&m_pCurrentPed);
+        TIDYREF(m_pCurrentPed, (CEntity **)&m_pCurrentPed);
 }
 
 CTask *CTaskComplexKillPedGroupOnFoot::CreateNextSubTask(CPed *pPed)

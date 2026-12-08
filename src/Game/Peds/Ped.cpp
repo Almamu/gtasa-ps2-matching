@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "../Core/Pad.h"
 #include "../Objects/Object.h"
 #include "../ModelInfo/PedModelInfo.h"
@@ -205,7 +206,7 @@ CPed::CPed(uint32 pedType)
     m_pAccident = NULL;
     m_pNOCollisionVehicle = NULL;
     m_nPedState = PED_IDLE;
-    m_nPS2Unknown1 = 0;
+    m_nLastPedState = PED_NONE;
     m_eMoveState = PEDMOVE_STILL;
     m_eMoveStateAnim = PEDMOVE_NONE;
     m_pFire = NULL;
@@ -982,8 +983,6 @@ void CPed::SetMoveState(eMoveState MoveState)
 
 void CPed::SetMoveAnim()
 {
-    CAnimBlendAssociation *pAnim = NULL;
-
     if (m_nPedState == PED_DIE || m_nPedState == PED_DEAD)
         return;
 
@@ -1000,7 +999,7 @@ void CPed::SetMoveAnim()
             else if (m_eMoveState == PEDMOVE_SPRINT)
                 nAnim = ANIM_STD_RUNFAST;
 
-            pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, nAnim);
+            CAnimBlendAssociation *pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, nAnim);
             if (pAnim && !m_nPedFlags.bMoveAnimSpeedHasBeenSetByTask)
                 SetMoveAnimSpeed(pAnim);
         }
@@ -1016,6 +1015,8 @@ void CPed::SetMoveAnim()
     AssocGroupId MotionAnimGroup = m_motionAnimGroup;
 
     m_eMoveStateAnim = m_eMoveState;
+    // declared here: the PS2 clears it after storing the move state (192b00)
+    CAnimBlendAssociation *pAnim = NULL;
 
     if (m_eMoveState == PEDMOVE_WALK || m_eMoveState == PEDMOVE_RUN || m_eMoveState == PEDMOVE_SPRINT)
     {
@@ -1105,6 +1106,12 @@ void CPed::RestartNonPartialAnims()
             pAnim->SetFlag(ABA_FLAG_ISPLAYING);
         pAnim = RpAnimBlendGetNextAssociation(pAnim);
     }
+}
+
+// Empty on the PS2 (192f10): CPlayerPed::MakeChangesForNewWeapon calls it, and ClearLook's nested copy of itself
+// (inlined into ClearLookFlag's, inlined into it: 19cb0c)
+void CPed::RestorePreviousState()
+{
 }
 
 bool CPed::CanUseTorsoWhenLooking()
@@ -3142,14 +3149,14 @@ void CPed::SetCurrentWeapon(int weaponSlot)
     if (weaponSlot == -1)
         return;
 
-    if (m_WeaponSlots[m_nCurrentWeapon].m_eWeaponType != WEAPONTYPE_UNARMED)
-        RemoveWeaponModel(
-            CWeaponInfo::GetWeaponInfo(m_WeaponSlots[m_nCurrentWeapon].m_eWeaponType, WEAPONSKILL_STD)->GetModelId());
+    if (GetWeapon()->GetWeaponType() != WEAPONTYPE_UNARMED)
+        RemoveWeaponModel(CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), WEAPONSKILL_STD)->GetModelId());
 
     m_nCurrentWeapon = weaponSlot;
 
     if (GetPlayerData())
-        GetPlayerData()->m_nChosenWeapon = weaponSlot;
+        GetPlayerData()->m_nChosenWeapon = m_nCurrentWeapon;  // read back (199344: lb 0x758)
+
 
     if (m_WeaponSlots[weaponSlot].m_eWeaponType != WEAPONTYPE_UNARMED)
         AddWeaponModel(CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), WEAPONSKILL_STD)->GetModelId());
@@ -4194,10 +4201,15 @@ void CPed::SetLookTimer(uint32 nTime)
         m_nLookTimer = CTimer::GetTimeInMilliseconds() + nTime;
 }
 
+// The PS2 inlines ClearLookFlag here, its nested ClearLook and that one's ClearLookFlag again: six levels (19c840)
+#pragma push
+#pragma inline_depth(6)
 void CPed::ClearLook()
 {
+    RestorePreviousState();
     ClearLookFlag();
 }
+#pragma pop
 
 void CPed::Look()
 {
@@ -4716,6 +4728,7 @@ void CPed::Dress()
     if (m_nPedState != PED_DRIVING)
         m_nPedState = PED_IDLE;
 
+    m_nLastPedState = PED_NONE;
     CWorld::Add(this);
 
     RestoreHeadingRate();

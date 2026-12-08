@@ -16,7 +16,7 @@ dlabel __vt__37CTaskSimpleCarWaitForDoorNotToBeInUse
     /* 5609B8 00660838 D0F04300 */ .word func_0043F0D0
     /* 5609BC 0066083C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5609C0 00660840 E0F04300 */ .word func_0043F0E0
-    /* 5609C4 00660844 107F4300 */ .word func_00437F10
+    /* 5609C4 00660844 107F4300 */ .word ProcessPed__37CTaskSimpleCarWaitForDoorNotToBeInUseFP4CPed
     /* 5609C8 00660848 507F4300 */ .word SetPedPosition__37CTaskSimpleCarWaitForDoorNotToBeInUseFP4CPed
     /* 5609CC 0066084C 00000000 */ .word 0x00000000
 enddlabel __vt__37CTaskSimpleCarWaitForDoorNotToBeInUse

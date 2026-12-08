@@ -17,8 +17,8 @@ glabel func_004F6650
     /* 3F67E0 004F6660 2D888000 */  daddu      $s1, $a0, $zero
     /* 3F67E4 004F6664 18002012 */  beqz       $s1, .L004F66C8
     /* 3F67E8 004F6668 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3F67EC 004F666C 6600023C */  lui        $v0, %hi(D_00662F80)
-    /* 3F67F0 004F6670 802F4224 */  addiu      $v0, $v0, %lo(D_00662F80)
+    /* 3F67EC 004F666C 6600023C */  lui        $v0, %hi(__vt__24CTaskAllocatorKillOnFoot)
+    /* 3F67F0 004F6670 802F4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskAllocatorKillOnFoot)
     /* 3F67F4 004F6674 000022AE */  sw         $v0, 0x0($s1)
     /* 3F67F8 004F6678 0400248E */  lw         $a0, 0x4($s1)
     /* 3F67FC 004F667C 06008010 */  beqz       $a0, .L004F6698
@@ -39,7 +39,7 @@ glabel func_004F6650
     /* 3F6830 004F66B0 05004018 */  blez       $v0, .L004F66C8
     /* 3F6834 004F66B4 00000000 */   nop
     /* 3F6838 004F66B8 5408848F */  lw         $a0, %gp_rel(D_0066BA44)($gp)
-    /* 3F683C 004F66BC 70E2130C */  jal        func_004F89C0
+    /* 3F683C 004F66BC 70E2130C */  jal        Delete__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FP14CTaskAllocator
     /* 3F6840 004F66C0 2D282002 */   daddu     $a1, $s1, $zero
     /* 3F6844 004F66C4 00000000 */  nop
   .L004F66C8:

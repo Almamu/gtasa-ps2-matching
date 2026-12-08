@@ -20,7 +20,7 @@ glabel func_00429E60
     /* 329FFC 00429E7C 6600023C */  lui        $v0, %hi(__vt__28CTaskComplexEnterCarAsDriver)
     /* 32A000 00429E80 2D280000 */  daddu      $a1, $zero, $zero
     /* 32A004 00429E84 50034224 */  addiu      $v0, $v0, %lo(__vt__28CTaskComplexEnterCarAsDriver)
-    /* 32A008 00429E88 E097100C */  jal        func_00425F80
+    /* 32A008 00429E88 E097100C */  jal        __dt__20CTaskComplexEnterCarFv
     /* 32A00C 00429E8C 000022AE */   sw        $v0, 0x0($s1)
     /* 32A010 00429E90 3C141000 */  dsll32     $v0, $s0, 16
     /* 32A014 00429E94 3F140200 */  dsra32     $v0, $v0, 16

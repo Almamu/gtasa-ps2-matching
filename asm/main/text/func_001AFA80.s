@@ -139,7 +139,7 @@ glabel func_001AFA80
     /* AFDDC 001AFC5C 0AD74234 */  ori        $v0, $v0, (0x3CA3D70A & 0xFFFF)
     /* AFDE0 001AFC60 2D284002 */  daddu      $a1, $s2, $zero
     /* AFDE4 001AFC64 00608244 */  mtc1       $v0, $f12
-    /* AFDE8 001AFC68 28900E0C */  jal        func_003A40A0
+    /* AFDE8 001AFC68 28900E0C */  jal        PlacePedAtEffect__22CPedAttractorPedPlacerFRC9C2dEffectP7CEntityP4CPedf
     /* AFDEC 001AFC6C 2D300002 */   daddu     $a2, $s0, $zero
     /* AFDF0 001AFC70 AE040892 */  lbu        $t0, 0x4AE($s0)
     /* AFDF4 001AFC74 DFFF0224 */  addiu      $v0, $zero, -0x21

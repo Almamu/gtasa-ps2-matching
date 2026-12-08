@@ -40,9 +40,9 @@ glabel CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EBF94 004EBE14 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EBF98 004EBE18 00000000 */   nop
     /* 3EBF9C 004EBE1C 14004010 */  beqz       $v0, .L004EBE70
-    /* 3EBFA0 004EBE20 6500013C */   lui       $at, %hi(D_0064D610)
+    /* 3EBFA0 004EBE20 6500013C */   lui       $at, %hi(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3EBFA4 004EBE24 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* 3EBFA8 004EBE28 10D620C4 */  lwc1       $f0, %lo(D_0064D610)($at)
+    /* 3EBFA8 004EBE28 10D620C4 */  lwc1       $f0, %lo(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3EBFAC 004EBE2C 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EBFB0 004EBE30 00088344 */  mtc1       $v1, $f1
     /* 3EBFB4 004EBE34 0C00058E */  lw         $a1, 0xC($s0)
@@ -53,16 +53,16 @@ glabel CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EBFC8 004EBE48 03030146 */  div.s      $f12, $f0, $f1
     /* 3EBFCC 004EBE4C 6500013C */  lui        $at, %hi(D_0064D600)
     /* 3EBFD0 004EBE50 00D6268C */  lw         $a2, %lo(D_0064D600)($at)
-    /* 3EBFD4 004EBE54 6500013C */  lui        $at, %hi(D_0064D608)
-    /* 3EBFD8 004EBE58 08D6278C */  lw         $a3, %lo(D_0064D608)($at)
+    /* 3EBFD4 004EBE54 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3EBFD8 004EBE58 08D6278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3EBFDC 004EBE5C 00000000 */  nop
-    /* 3EBFE0 004EBE60 6500013C */  lui        $at, %hi(D_0064D620)
+    /* 3EBFE0 004EBE60 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3EBFE4 004EBE64 B4EB0A0C */  jal        func_002BAED0
-    /* 3EBFE8 004EBE68 20D62EC4 */   lwc1      $f14, %lo(D_0064D620)($at)
+    /* 3EBFE8 004EBE68 20D62EC4 */   lwc1      $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3EBFEC 004EBE6C 00000000 */  nop
   .L004EBE70:
-    /* 3EBFF0 004EBE70 6600033C */  lui        $v1, %hi(D_00662048)
-    /* 3EBFF4 004EBE74 48206324 */  addiu      $v1, $v1, %lo(D_00662048)
+    /* 3EBFF0 004EBE70 6600033C */  lui        $v1, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
+    /* 3EBFF4 004EBE74 48206324 */  addiu      $v1, $v1, %lo(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 3EBFF8 004EBE78 6600073C */  lui        $a3, %hi(__vt__24CEntitySeekPosCalculator)
     /* 3EBFFC 004EBE7C 3000A3AF */  sw         $v1, 0x30($sp)
     /* 3EC000 004EBE80 3400A627 */  addiu      $a2, $sp, 0x34

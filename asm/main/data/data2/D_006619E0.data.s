@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexExtinguishFires
     /* 561B60 006619E0 00000000 */ .word 0x00000000
     /* 561B64 006619E4 00000000 */ .word 0x00000000
     /* 561B68 006619E8 A0794700 */ .word __dt__27CTaskComplexExtinguishFiresFv
-    /* 561B6C 006619EC E07E4700 */ .word func_00477EE0
+    /* 561B6C 006619EC E07E4700 */ .word Clone__27CTaskComplexExtinguishFiresCFv
     /* 561B70 006619F0 70B02B00 */ .word func_002BB070
     /* 561B74 006619F4 80B02B00 */ .word func_002BB080
     /* 561B78 006619F8 307F4700 */ .word func_00477F30

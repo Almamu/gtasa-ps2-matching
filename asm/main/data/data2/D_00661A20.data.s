@@ -10,7 +10,7 @@ dlabel __vt__29CTaskComplexReactToGunAimedAt
     /* 561BA0 00661A20 00000000 */ .word 0x00000000
     /* 561BA4 00661A24 00000000 */ .word 0x00000000
     /* 561BA8 00661A28 C0714700 */ .word func_004771C0
-    /* 561BAC 00661A2C 407F4700 */ .word func_00477F40
+    /* 561BAC 00661A2C 407F4700 */ .word Clone__29CTaskComplexReactToGunAimedAtCFv
     /* 561BB0 00661A30 70B02B00 */ .word func_002BB070
     /* 561BB4 00661A34 80B02B00 */ .word func_002BB080
     /* 561BB8 00661A38 C07F4700 */ .word func_00477FC0

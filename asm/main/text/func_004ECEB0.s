@@ -231,9 +231,9 @@ glabel func_004ECEB0
     /* 3ED35C 004ED1DC 2D884000 */  daddu      $s1, $v0, $zero
     /* 3ED360 004ED1E0 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3ED364 004ED1E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3ED368 004ED1E8 6600023C */  lui        $v0, %hi(D_00662AF0)
+    /* 3ED368 004ED1E8 6600023C */  lui        $v0, %hi(__vt__22CTaskComplexWaitForPed)
     /* 3ED36C 004ED1EC 403F033C */  lui        $v1, (0x3F400000 >> 16)
-    /* 3ED370 004ED1F0 F02A4224 */  addiu      $v0, $v0, %lo(D_00662AF0)
+    /* 3ED370 004ED1F0 F02A4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskComplexWaitForPed)
     /* 3ED374 004ED1F4 000022AE */  sw         $v0, 0x0($s1)
     /* 3ED378 004ED1F8 1C0020AE */  sw         $zero, 0x1C($s1)
     /* 3ED37C 004ED1FC 204E0224 */  addiu      $v0, $zero, 0x4E20

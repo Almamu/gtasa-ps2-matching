@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "population.h"
 #include "copped.h"
 #include "Gangs.h"
@@ -1762,9 +1763,9 @@ bool CPopulation::IsSkateable(const CVector &vPos)
                                 false, false, false, false, NULL);
     if (pColEntity)
     {
-        return g_surfaceInfos.IsSkateable(colPoint.GetSurfaceTypeB());
+        // tested and converted on the PS2 (1ad3cc)
+        return g_surfaceInfos.IsSkateable(colPoint.GetSurfaceTypeB()) ? true : false;
     }
-
     return false;
 }
 

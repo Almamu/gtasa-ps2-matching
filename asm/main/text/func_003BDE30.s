@@ -21,9 +21,9 @@ glabel func_003BDE30
     /* 2BDFD0 003BDE50 80CC4224 */  addiu      $v0, $v0, %lo(__vt__17CTaskSimpleUseAtm)
     /* 2BDFD4 003BDE54 06002012 */  beqz       $s1, .L003BDE70
     /* 2BDFD8 003BDE58 000022AE */   sw        $v0, 0x0($s1)
-    /* 2BDFDC 003BDE5C 6600023C */  lui        $v0, %hi(D_0065EAA0)
+    /* 2BDFDC 003BDE5C 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleRunAnim)
     /* 2BDFE0 003BDE60 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2BDFE4 003BDE64 A0EA4224 */  addiu      $v0, $v0, %lo(D_0065EAA0)
+    /* 2BDFE4 003BDE64 A0EA4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleRunAnim)
     /* 2BDFE8 003BDE68 8CF30F0C */  jal        __dt__15CTaskSimpleAnimFv
     /* 2BDFEC 003BDE6C 000022AE */   sw        $v0, 0x0($s1)
   .L003BDE70:

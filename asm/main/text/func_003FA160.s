@@ -40,8 +40,8 @@ glabel func_003FA160
     /* 2FA344 003FA1C4 3400A0AF */  sw         $zero, 0x34($sp)
     /* 2FA348 003FA1C8 A816110C */  jal        __ct__31CTaskComplexEvasiveDiveAndGetUpFP8CVehicleiRC7CVectorb
     /* 2FA34C 003FA1CC 3800A0AF */   sw        $zero, 0x38($sp)
-    /* 2FA350 003FA1D0 6600033C */  lui        $v1, %hi(D_00660A80)
-    /* 2FA354 003FA1D4 800A6324 */  addiu      $v1, $v1, %lo(D_00660A80)
+    /* 2FA350 003FA1D0 6600033C */  lui        $v1, %hi(__vt__42CTaskComplexDiveFromAttachedEntityAndGetUp)
+    /* 2FA354 003FA1D4 800A6324 */  addiu      $v1, $v1, %lo(__vt__42CTaskComplexDiveFromAttachedEntityAndGetUp)
     /* 2FA358 003FA1D8 000003AE */  sw         $v1, 0x0($s0)
   .L003FA1DC:
     /* 2FA35C 003FA1DC 240030AE */  sw         $s0, 0x24($s1)

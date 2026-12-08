@@ -149,7 +149,7 @@ glabel func_0047B790
     /* 37BB04 0047B984 00000000 */   nop
     /* 37BB08 0047B988 C3004010 */  beqz       $v0, .L0047BC98
     /* 37BB0C 0047B98C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 37BB10 0047B990 70F1110C */  jal        func_0047C5C0
+    /* 37BB10 0047B990 70F1110C */  jal        CanJoinLARiot__23CPedAcquaintanceScannerFRC4CPedRC4CPed
     /* 37BB14 0047B994 2D282002 */   daddu     $a1, $s1, $zero
     /* 37BB18 0047B998 BF004010 */  beqz       $v0, .L0047BC98
     /* 37BB1C 0047B99C 00000000 */   nop
@@ -177,7 +177,7 @@ glabel func_0047B790
     /* 37BB6C 0047B9EC 000043AC */   sw        $v1, 0x0($v0)
     /* 37BB70 0047B9F0 05004010 */  beqz       $v0, .L0047BA08
     /* 37BB74 0047B9F4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 37BB78 0047B9F8 70F1110C */  jal        func_0047C5C0
+    /* 37BB78 0047B9F8 70F1110C */  jal        CanJoinLARiot__23CPedAcquaintanceScannerFRC4CPedRC4CPed
     /* 37BB7C 0047B9FC 2D282002 */   daddu     $a1, $s1, $zero
     /* 37BB80 0047BA00 9D004014 */  bnez       $v0, .L0047BC78
     /* 37BB84 0047BA04 00000000 */   nop

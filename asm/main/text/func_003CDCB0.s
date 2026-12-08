@@ -762,7 +762,7 @@ glabel func_003CDCB0
     /* 2CE950 003CE7D0 2D386002 */  daddu      $a3, $s3, $zero
     /* 2CE954 003CE7D4 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 2CE958 003CE7D8 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 2CE95C 003CE7DC 64E40C0C */  jal        func_00339190
+    /* 2CE95C 003CE7DC 64E40C0C */  jal        RwV3dTransformVectors
     /* 2CE960 003CE7E0 01000624 */   addiu     $a2, $zero, 0x1
     /* 2CE964 003CE7E4 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 2CE968 003CE7E8 D000A527 */  addiu      $a1, $sp, 0xD0

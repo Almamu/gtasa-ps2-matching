@@ -948,7 +948,7 @@ glabel func_0032FF10
     /* 230E18 00330C98 B8E0258C */  lw         $a1, %lo(D_006FE0B8)($at)
     /* 230E1C 00330C9C 0400A004 */  bltz       $a1, .L00330CB0
     /* 230E20 00330CA0 2D900000 */   daddu     $s2, $zero, $zero
-    /* 230E24 00330CA4 2807110C */  jal        func_00441CA0
+    /* 230E24 00330CA4 2807110C */  jal        ComputeTargetDoorToEnterAsPassenger__13CCarEnterExitFRC8CVehiclei
     /* 230E28 00330CA8 2D202002 */   daddu     $a0, $s1, $zero
     /* 230E2C 00330CAC 2D904000 */  daddu      $s2, $v0, $zero
   .L00330CB0:

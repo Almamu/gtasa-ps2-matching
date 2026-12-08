@@ -86,7 +86,9 @@ CTaskComplexGoToCarDoorAndStandStill::CTaskComplexGoToCarDoorAndStandStill(
 
 CTaskComplexGoToCarDoorAndStandStill::~CTaskComplexGoToCarDoorAndStandStill()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_RouteToDoor)
         delete m_RouteToDoor;
 }
@@ -557,7 +559,9 @@ CTaskSimpleCarOpenDoorFromOutside::CTaskSimpleCarOpenDoorFromOutside(CVehicle *p
 
 CTaskSimpleCarOpenDoorFromOutside::~CTaskSimpleCarOpenDoorFromOutside()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
     if (m_bHasSetCanPlayerExitCarFlag)
@@ -1136,7 +1140,9 @@ CTaskSimpleCarGetIn::CTaskSimpleCarGetIn(CVehicle *pTargetVehicle, const int iTa
 
 CTaskSimpleCarGetIn::~CTaskSimpleCarGetIn()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -1403,8 +1409,10 @@ bool CTaskSimpleCarWaitForDoorNotToBeInUse::ProcessPed(CPed *pPed)
 {
     if (!m_pTargetVehicle)
         return true;
-    // Android's `return !IsCarDoorInUse(...)` gives `sbb eax, eax; inc eax`, where PC has `sbb al, al; inc al`
-    return CCarEnterExit::IsCarDoorInUse(*m_pTargetVehicle, m_iTargetDoor, m_iTargetDoorOpposite) ? false : true;
+    // PC: `? false : true` (sbb al, al; inc al); the PS2 returns from an if, unconverted (437f30)
+    if (CCarEnterExit::IsCarDoorInUse(*m_pTargetVehicle, m_iTargetDoor, m_iTargetDoorOpposite))
+        return false;
+    return true;
 }
 
 bool CTaskSimpleCarWaitForDoorNotToBeInUse::SetPedPosition(CPed *pPed)
@@ -1515,8 +1523,9 @@ CTaskSimpleCarSetPedInAsPassenger::CTaskSimpleCarSetPedInAsPassenger(CVehicle *p
 
 CTaskSimpleCarSetPedInAsPassenger::~CTaskSimpleCarSetPedInAsPassenger()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarSetPedInAsPassenger::ProcessPed(CPed *pPed)
@@ -1718,7 +1727,9 @@ CTaskSimpleCarGetOut::CTaskSimpleCarGetOut(CVehicle *pTargetVehicle, const int i
 
 CTaskSimpleCarGetOut::~CTaskSimpleCarGetOut()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -2104,8 +2115,9 @@ CTaskSimpleCarSetPedOut::CTaskSimpleCarSetPedOut(CVehicle *pTargetVehicle, const
 
 CTaskSimpleCarSetPedOut::~CTaskSimpleCarSetPedOut()
 {
+    // tested twice on the PS2: the if, then TIDYREF's own test
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 void CTaskSimpleCarSetPedOut::PositionPedOutOfCollision(CPed *pPed, CVehicle *pVehicle, int nDoor)
@@ -2610,7 +2622,9 @@ CTaskComplexCarSlowBeDraggedOut::CTaskComplexCarSlowBeDraggedOut(CVehicle *pTarg
 
 CTaskComplexCarSlowBeDraggedOut::~CTaskComplexCarSlowBeDraggedOut()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pTaskUtilityLineUpPedWithCar)
         delete m_pTaskUtilityLineUpPedWithCar;
 }
@@ -2878,8 +2892,12 @@ CTaskSimpleBikeJacked::CTaskSimpleBikeJacked(CVehicle *pTargetVehicle, const int
 
 CTaskSimpleBikeJacked::~CTaskSimpleBikeJacked()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
-    TIDYREF(m_pDraggingPed, (CEntity **)&m_pDraggingPed);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pDraggingPed)
+        TIDYREF(m_pDraggingPed, (CEntity **)&m_pDraggingPed);
     if (m_pUtility)
         delete m_pUtility;
     if (m_pAnim)
