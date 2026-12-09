@@ -42,7 +42,7 @@ glabel func_0023B290
     /* 13B47C 0023B2FC 3000048E */  lw         $a0, 0x30($s0)
     /* 13B480 0023B300 04008010 */  beqz       $a0, .L0023B314
     /* 13B484 0023B304 00000000 */   nop
-    /* 13B488 0023B308 A4AE090C */  jal        func_0026BA90
+    /* 13B488 0023B308 A4AE090C */  jal        ClearBlip__6CRadarFi
     /* 13B48C 0023B30C 00000000 */   nop
     /* 13B490 0023B310 300000AE */  sw         $zero, 0x30($s0)
   .L0023B314:

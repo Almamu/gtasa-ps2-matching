@@ -253,9 +253,13 @@ void CHud::GetRidOfAllHudMessages(bool8 bIgnoreMissionTitle)
     m_pZoneName = NULL;
     m_ZoneState = ZONE_OFF;
 
-    memset(m_HelpMessageToPrint, 0, sizeof(m_HelpMessageToPrint));
-    memset(m_LastHelpMessage, 0, sizeof(m_LastHelpMessage));
-    memset(m_HelpMessage, 0, sizeof(m_HelpMessage));
+    // one loop clears all three on the PS2 (0x2A9068)
+    for (Counter = 0; Counter < MAX_MESSAGE_LENGTH; Counter++)
+    {
+        m_HelpMessage[Counter] = 0;
+        m_LastHelpMessage[Counter] = 0;
+        m_HelpMessageToPrint[Counter] = 0;
+    }
     m_HelpMessageQuick = 0;
     m_HelpMessageTimer = 0;
     m_HelpMessageState = ZONE_OFF;

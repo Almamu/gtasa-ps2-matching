@@ -401,7 +401,7 @@ glabel func_0050DD40
     /* 40E458 0050E2D8 05000624 */  addiu      $a2, $zero, 0x5
     /* 40E45C 0050E2DC 2D480001 */  daddu      $t1, $t0, $zero
     /* 40E460 0050E2E0 2D500001 */  daddu      $t2, $t0, $zero
-    /* 40E464 0050E2E4 D833060C */  jal        func_0018CF60
+    /* 40E464 0050E2E4 D833060C */  jal        AddBigMessageWithNumber__9CMessagesFPcUiUsiiiiii
     /* 40E468 0050E2E8 2D580001 */   daddu     $t3, $t0, $zero
   .L0050E2EC:
     /* 40E46C 0050E2EC F41580AF */  sw         $zero, %gp_rel(m_jumpState__17CStuntJumpManager)($gp)

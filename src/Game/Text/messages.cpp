@@ -285,19 +285,23 @@ void CMessages::AddMessageJumpQ(char *pText, UInt32 Duration, UInt16 Colour, boo
     BriefMessages[0].pMessage = pText;
     BriefMessages[0].Colour = Colour;
     BriefMessages[0].Duration = Duration;
-    BriefMessages[0].WhenStarted = CTimer::GetTimeInMilliseconds();
     BriefMessages[0].NumberToInsert = -1;
     BriefMessages[0].NumberToInsert2 = -1;
     BriefMessages[0].NumberToInsert3 = -1;
     BriefMessages[0].NumberToInsert4 = -1;
     BriefMessages[0].NumberToInsert5 = -1;
     BriefMessages[0].NumberToInsert6 = -1;
+    // the start time after the numbers, and the brief's own fields passed on (0x18BAA4, 0x18BAC4)
+    BriefMessages[0].WhenStarted = CTimer::GetTimeInMilliseconds();
     BriefMessages[0].pShortMessage = NULL;
     BriefMessages[0].bAddToPreviousBriefs = bAddToPrevBriefs;
 
     if (bAddToPrevBriefs)
     {
-        AddToPreviousBriefArray(pText, -1, -1, -1, -1, -1, -1, NULL);
+        AddToPreviousBriefArray(BriefMessages[0].pMessage, BriefMessages[0].NumberToInsert,
+                                BriefMessages[0].NumberToInsert2, BriefMessages[0].NumberToInsert3,
+                                BriefMessages[0].NumberToInsert4, BriefMessages[0].NumberToInsert5,
+                                BriefMessages[0].NumberToInsert6, BriefMessages[0].pShortMessage);
     }
 }
 
@@ -584,82 +588,9 @@ void CMessages::InsertStringInString(char *pBigString, char *pSmallString)
     }
 }
 
+// The PS2's is empty (0x18CB90: jr ra): its pad has no remappable keys to put in the text
 void CMessages::InsertPlayerControlKeysInString(char *pString)
 {
-    char TotalString[MAX_MESSAGE_LENGTH];
-    char KeyString[MAX_MESSAGE_LENGTH];
-    UInt16 StringLength, TotalLength, KeyLength, NameLength;
-    UInt16 CharLoop, NewCharLoop, Action, KeyLoop;
-    Bool8 Found;
-
-    if (pString == NULL)
-        return;
-
-    char *pCurrChar;
-    StringLength = 0;
-    pCurrChar = pString;
-    while (*pCurrChar != 0)
-    {
-        StringLength++;
-        pCurrChar++;
-    }
-
-    memset(KeyString, 0, sizeof(KeyString));
-
-    NewCharLoop = 0;
-    CharLoop = 0;
-    while (CharLoop < StringLength)
-    {
-        if (pString[CharLoop] == '~' && pString[CharLoop + 1] == 'k' && pString[CharLoop + 2] == '~')
-        {
-            CharLoop += 4;
-            Found = false;
-
-            for (Action = 0; Action < NUM_OF_CONTROLLER_ACTIONS && !Found; Action++)
-            {
-                pCurrChar = ControlsManager.m_arrControllerActionName[Action];
-                NameLength = 0;
-                while (*pCurrChar != 0)
-                {
-                    NameLength++;
-                    pCurrChar++;
-                }
-
-                if (NameLength > 0 && GxtStringCompare(&pString[CharLoop], ControlsManager.m_arrControllerActionName[Action], NameLength) &&
-                    pString[CharLoop + NameLength] == '~')
-                {
-                    Found = true;
-                    ControlsManager.GetGxtStringOfCommandKeys(Action, KeyString, MAX_MESSAGE_LENGTH);
-                    CharLoop += NameLength + 1;
-                    KeyLength = GetGxtStringLength(KeyString);
-
-                    for (KeyLoop = 0; KeyLoop < KeyLength; KeyLoop++)
-                    {
-                        TotalString[NewCharLoop++] = KeyString[KeyLoop];
-                        KeyString[KeyLoop] = 0;
-                    }
-                }
-            }
-        }
-        else
-        {
-            TotalString[NewCharLoop++] = pString[CharLoop++];
-        }
-    }
-
-    TotalString[NewCharLoop] = 0;
-    TotalLength = GetGxtStringLength(TotalString);
-
-    for (NewCharLoop = 0; NewCharLoop < TotalLength; NewCharLoop++)
-    {
-        pString[NewCharLoop] = TotalString[NewCharLoop];
-    }
-
-    while (NewCharLoop < MAX_MESSAGE_LENGTH)
-    {
-        pString[NewCharLoop] = 0;
-        NewCharLoop++;
-    }
 }
 
 void CMessages::AddMessageWithNumber(char *pText, UInt32 Duration, UInt16 Colour,
@@ -671,7 +602,7 @@ void CMessages::AddMessageWithNumber(char *pText, UInt32 Duration, UInt16 Colour
 
     InsertNumberInString(pText, NumToInsert, NumToInsert2, NumToInsert3, NumToInsert4, NumToInsert5, NumToInsert6,
                          TestString);
-    InsertPlayerControlKeysInString(TestString);
+    // no control keys put in on the PS2 (AddMessageJumpQWithNumber, 0x18CE68)
     GetGxtStringLength(TestString);
 
     Index = 0;
@@ -711,26 +642,28 @@ void CMessages::AddMessageJumpQWithNumber(char *pText, UInt32 Duration, UInt16 C
 
     InsertNumberInString(pText, NumToInsert, NumToInsert2, NumToInsert3, NumToInsert4, NumToInsert5, NumToInsert6,
                          TestString);
-    InsertPlayerControlKeysInString(TestString);
-    GetGxtStringLength(TestString);
+    GetGxtStringLength(TestString);  // no control keys put in on the PS2 (0x18CE68)
 
     BriefMessages[0].pMessage = pText;
     BriefMessages[0].Colour = Colour;
     BriefMessages[0].Duration = Duration;
-    BriefMessages[0].WhenStarted = CTimer::GetTimeInMilliseconds();
     BriefMessages[0].NumberToInsert = NumToInsert;
     BriefMessages[0].NumberToInsert2 = NumToInsert2;
     BriefMessages[0].NumberToInsert3 = NumToInsert3;
     BriefMessages[0].NumberToInsert4 = NumToInsert4;
     BriefMessages[0].NumberToInsert5 = NumToInsert5;
+    // the start time before the last number (0x18CE84), the brief's own fields passed on
+    BriefMessages[0].WhenStarted = CTimer::GetTimeInMilliseconds();
     BriefMessages[0].NumberToInsert6 = NumToInsert6;
     BriefMessages[0].pShortMessage = NULL;
     BriefMessages[0].bAddToPreviousBriefs = bAddToPrevBriefs;
 
     if (bAddToPrevBriefs)
     {
-        AddToPreviousBriefArray(pText, NumToInsert, NumToInsert2, NumToInsert3,
-                                NumToInsert4, NumToInsert5, NumToInsert6, NULL);
+        AddToPreviousBriefArray(BriefMessages[0].pMessage, BriefMessages[0].NumberToInsert,
+                                BriefMessages[0].NumberToInsert2, BriefMessages[0].NumberToInsert3,
+                                BriefMessages[0].NumberToInsert4, BriefMessages[0].NumberToInsert5,
+                                BriefMessages[0].NumberToInsert6, BriefMessages[0].pShortMessage);
     }
 }
 
@@ -742,7 +675,7 @@ void CMessages::AddBigMessageWithNumber(char *pText, UInt32 Duration, UInt16 Row
 
     InsertNumberInString(pText, NumToInsert, NumToInsert2, NumToInsert3, NumToInsert4, NumToInsert5, NumToInsert6,
                          TestString);
-    InsertPlayerControlKeysInString(TestString);
+    // no control keys put in on the PS2 (AddMessageJumpQWithNumber, 0x18CE68)
     GetGxtStringLength(TestString);
 
     BIGMessages[Row][0].pMessage = pText;
@@ -767,7 +700,7 @@ void CMessages::AddBigMessageWithNumberQ(char *pText, UInt32 Duration, UInt16 Ro
 
     InsertNumberInString(pText, NumToInsert, NumToInsert2, NumToInsert3, NumToInsert4, NumToInsert5, NumToInsert6,
                          TestString);
-    InsertPlayerControlKeysInString(TestString);
+    // no control keys put in on the PS2 (AddMessageJumpQWithNumber, 0x18CE68)
     GetGxtStringLength(TestString);
 
     Index = 0;
@@ -798,7 +731,7 @@ void CMessages::AddMessageWithString(char *pText, UInt32 Duration, UInt16 Colour
 
     GxtStringCopy(TestString, pText, MAX_MESSAGE_LENGTH);
     InsertStringInString(TestString, pShortText);
-    InsertPlayerControlKeysInString(TestString);
+    // no control keys put in on the PS2 (AddMessageJumpQWithNumber, 0x18CE68)
     GetGxtStringLength(TestString);
 
     Index = 0;
@@ -842,19 +775,23 @@ void CMessages::AddMessageJumpQWithString(char *pText, UInt32 Duration, UInt16 C
     BriefMessages[0].pMessage = pText;
     BriefMessages[0].Colour = Colour;
     BriefMessages[0].Duration = Duration;
-    BriefMessages[0].WhenStarted = CTimer::GetTimeInMilliseconds();
+    // the PS2 stores the short text first and passes the brief's own fields on (0x18D2C8, 0x18D330)
+    BriefMessages[0].pShortMessage = pShortText;
     BriefMessages[0].NumberToInsert = -1;
     BriefMessages[0].NumberToInsert2 = -1;
     BriefMessages[0].NumberToInsert3 = -1;
     BriefMessages[0].NumberToInsert4 = -1;
     BriefMessages[0].NumberToInsert5 = -1;
     BriefMessages[0].NumberToInsert6 = -1;
-    BriefMessages[0].pShortMessage = pShortText;
+    BriefMessages[0].WhenStarted = CTimer::GetTimeInMilliseconds();
     BriefMessages[0].bAddToPreviousBriefs = bAddToPrevBriefs;
 
     if (bAddToPrevBriefs)
     {
-        AddToPreviousBriefArray(pText, -1, -1, -1, -1, -1, -1, pShortText);
+        AddToPreviousBriefArray(BriefMessages[0].pMessage, BriefMessages[0].NumberToInsert,
+                                BriefMessages[0].NumberToInsert2, BriefMessages[0].NumberToInsert3,
+                                BriefMessages[0].NumberToInsert4, BriefMessages[0].NumberToInsert5,
+                                BriefMessages[0].NumberToInsert6, BriefMessages[0].pShortMessage);
     }
 }
 

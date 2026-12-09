@@ -188,7 +188,7 @@ glabel PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3670F0 00466F70 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3670F4 00466F74 61004014 */  bnez       $v0, .L004670FC
     /* 3670F8 00466F78 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3670FC 00466F7C 38870A0C */  jal        func_002A1CE0
+    /* 3670FC 00466F7C 38870A0C */  jal        IsPlayerUse2PlayerControls__10CGameLogicFP10CPlayerPed
     /* 367100 00466F80 00000000 */   nop
     /* 367104 00466F84 57004010 */  beqz       $v0, .L004670E4
     /* 367108 00466F88 00000000 */   nop

@@ -255,7 +255,7 @@ glabel func_003BB610
     /* 2BBAFC 003BB97C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 2BBB00 003BB980 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 2BBB04 003BB984 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 2BBB08 003BB988 E0C1070C */  jal        func_001F0780
+    /* 2BBB08 003BB988 E0C1070C */  jal        PausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
     /* 2BBB0C 003BB98C 2D204000 */   daddu     $a0, $v0, $zero
     /* 2BBB10 003BB990 3F080010 */  b          .L003BDA90
     /* 2BBB14 003BB994 2D100000 */   daddu     $v0, $zero, $zero
@@ -266,7 +266,7 @@ glabel func_003BB610
     /* 2BBB24 003BB9A4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 2BBB28 003BB9A8 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 2BBB2C 003BB9AC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 2BBB30 003BB9B0 FCC1070C */  jal        func_001F07F0
+    /* 2BBB30 003BB9B0 FCC1070C */  jal        UnpausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
     /* 2BBB34 003BB9B4 2D204000 */   daddu     $a0, $v0, $zero
     /* 2BBB38 003BB9B8 35080010 */  b          .L003BDA90
     /* 2BBB3C 003BB9BC 2D100000 */   daddu     $v0, $zero, $zero

@@ -100,7 +100,7 @@ glabel func_004D7DC0
   .L004D7F00:
     /* 3D8080 004D7F00 05066014 */  bnez       $v1, .L004D9718
     /* 3D8084 004D7F04 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3D8088 004D7F08 F865130C */  jal        func_004D97E0
+    /* 3D8088 004D7F08 F865130C */  jal        PedIsReadyForConversation__4CPedFb
     /* 3D808C 004D7F0C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D8090 004D7F10 01064010 */  beqz       $v0, .L004D9718
     /* 3D8094 004D7F14 00000000 */   nop
@@ -144,7 +144,7 @@ glabel func_004D7DC0
     /* 3D811C 004D7F9C 01000524 */  addiu      $a1, $zero, 0x1
     /* 3D8120 004D7FA0 5D036514 */  bne        $v1, $a1, .L004D8D18
     /* 3D8124 004D7FA4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3D8128 004D7FA8 F865130C */  jal        func_004D97E0
+    /* 3D8128 004D7FA8 F865130C */  jal        PedIsReadyForConversation__4CPedFb
     /* 3D812C 004D7FAC 00000000 */   nop
     /* 3D8130 004D7FB0 59034010 */  beqz       $v0, .L004D8D18
     /* 3D8134 004D7FB4 00000000 */   nop

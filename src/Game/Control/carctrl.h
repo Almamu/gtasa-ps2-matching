@@ -137,7 +137,7 @@
 // GenerationDistMultiplier; for a car the player won't miss; with a top-down camera), the car pool's free slots kept,
 // the tilt a simple car is removed at, the stuck cars' and the wrecks' removal (ms, and the player's distance), and the
 // distance road block peds are made within
-#define CAR_REMOVAL_DIST 170.0f  // real name unknown
+#define CAR_REMOVAL_DIST 120.0f  // real name unknown; the PS2's 120 (PossiblyRemoveVehicle, 0x1C5FC8)
 #define CAR_REMOVAL_DIST_SMALL 45.0f  // real name unknown
 #define CAR_REMOVAL_DIST_TOP_DOWN 70.0f  // real name unknown
 #define CAR_POOL_MIN_FREE_SLOTS 8  // real name unknown

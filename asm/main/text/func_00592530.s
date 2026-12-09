@@ -88,7 +88,7 @@ glabel func_00592530
     /* 4927DC 0059265C C04C160C */  jal        GetClockTime__14CLoadingScreenFb
     /* 4927E0 00592660 A0DB82AF */   sw        $v0, %gp_rel(D_00668D90)($gp)
     /* 4927E4 00592664 E01980E7 */  swc1       $f0, %gp_rel(D_0066CBD0)($gp)
-    /* 4927E8 00592668 D81980AF */  sw         $zero, %gp_rel(D_0066CBC8)($gp)
+    /* 4927E8 00592668 D81980AF */  sw         $zero, %gp_rel(m_PauseTime__14CLoadingScreen)($gp)
     /* 4927EC 0059266C 00000000 */  nop
   .L00592670:
     /* 4927F0 00592670 884B160C */  jal        func_00592E20

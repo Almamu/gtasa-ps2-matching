@@ -584,7 +584,7 @@ glabel func_00520FF0
     /* 4219F4 00521874 C8D58827 */   addiu     $t0, $gp, %gp_rel(D_006687B8)
     /* 4219F8 00521878 2D984000 */  daddu      $s3, $v0, $zero
     /* 4219FC 0052187C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 421A00 00521880 88AF090C */  jal        func_0026BE20
+    /* 421A00 00521880 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 421A04 00521884 2D206002 */   daddu     $a0, $s3, $zero
     /* 421A08 00521888 2D206002 */  daddu      $a0, $s3, $zero
     /* 421A0C 0052188C C8AE090C */  jal        func_0026BB20

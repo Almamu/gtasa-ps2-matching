@@ -77,7 +77,7 @@ glabel func_002E3EB0
     /* 1E4128 002E3FA8 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 1E412C 002E3FAC 00608244 */  mtc1       $v0, $f12
     /* 1E4130 002E3FB0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1E4134 002E3FB4 389C0B0C */  jal        func_002E70E0
+    /* 1E4134 002E3FB4 389C0B0C */  jal        IsEntityEntirelyInside3D__7CGarageFP7CEntityf
     /* 1E4138 002E3FB8 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E413C 002E3FBC FF004430 */  andi       $a0, $v0, 0xFF
     /* 1E4140 002E3FC0 01000324 */  addiu      $v1, $zero, 0x1
@@ -246,7 +246,7 @@ glabel func_002E3EB0
     /* 1E4398 002E4218 A40E8393 */  lbu        $v1, %gp_rel(NoResprays__8CGarages)($gp)
     /* 1E439C 002E421C D40A6014 */  bnez       $v1, .L002E6D70
     /* 1E43A0 002E4220 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E43A4 002E4224 A49B0B0C */  jal        func_002E6E90
+    /* 1E43A4 002E4224 A49B0B0C */  jal        IsStaticPlayerCarEntirelyInside__7CGarageFv
     /* 1E43A8 002E4228 00000000 */   nop
     /* 1E43AC 002E422C 5E004010 */  beqz       $v0, .L002E43A8
     /* 1E43B0 002E4230 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -1116,7 +1116,7 @@ glabel func_002E3EB0
     /* 1E5068 002E4EE8 00000000 */   nop
     /* 1E506C 002E4EEC 00000000 */  nop
   .L002E4EF0:
-    /* 1E5070 002E4EF0 A49B0B0C */  jal        func_002E6E90
+    /* 1E5070 002E4EF0 A49B0B0C */  jal        IsStaticPlayerCarEntirelyInside__7CGarageFv
     /* 1E5074 002E4EF4 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E5078 002E4EF8 9D074010 */  beqz       $v0, .L002E6D70
     /* 1E507C 002E4EFC FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -1636,7 +1636,7 @@ glabel func_002E3EB0
     /* 1E5808 002E5688 B905A010 */  beqz       $a1, .L002E6D70
     /* 1E580C 002E568C 00000000 */   nop
     /* 1E5810 002E5690 00608044 */  mtc1       $zero, $f12
-    /* 1E5814 002E5694 389C0B0C */  jal        func_002E70E0
+    /* 1E5814 002E5694 389C0B0C */  jal        IsEntityEntirelyInside3D__7CGarageFP7CEntityf
     /* 1E5818 002E5698 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E581C 002E569C B4054010 */  beqz       $v0, .L002E6D70
     /* 1E5820 002E56A0 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -1919,7 +1919,7 @@ glabel func_002E3EB0
     /* 1E5C1C 002E5A9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E5C20 002E5AA0 B3040216 */  bne        $s0, $v0, .L002E6D70
     /* 1E5C24 002E5AA4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E5C28 002E5AA8 A49B0B0C */  jal        func_002E6E90
+    /* 1E5C28 002E5AA8 A49B0B0C */  jal        IsStaticPlayerCarEntirelyInside__7CGarageFv
     /* 1E5C2C 002E5AAC 00000000 */   nop
     /* 1E5C30 002E5AB0 AF044010 */  beqz       $v0, .L002E6D70
     /* 1E5C34 002E5AB4 2D208002 */   daddu     $a0, $s4, $zero
@@ -2766,7 +2766,7 @@ glabel func_002E3EB0
     /* 1E6824 002E66A4 B201A010 */  beqz       $a1, .L002E6D70
     /* 1E6828 002E66A8 00000000 */   nop
     /* 1E682C 002E66AC 00608044 */  mtc1       $zero, $f12
-    /* 1E6830 002E66B0 389C0B0C */  jal        func_002E70E0
+    /* 1E6830 002E66B0 389C0B0C */  jal        IsEntityEntirelyInside3D__7CGarageFP7CEntityf
     /* 1E6834 002E66B4 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E6838 002E66B8 AD014010 */  beqz       $v0, .L002E6D70
     /* 1E683C 002E66BC 2D208002 */   daddu     $a0, $s4, $zero

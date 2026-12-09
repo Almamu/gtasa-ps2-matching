@@ -166,9 +166,9 @@ glabel func_00268AB0
     /* 168E60 00268CE0 0400E4C6 */  lwc1       $f4, 0x4($s7)
     /* 168E64 00268CE4 0000A1C6 */  lwc1       $f1, 0x0($s5)
     /* 168E68 00268CE8 0000C0C6 */  lwc1       $f0, 0x0($s6)
-    /* 168E6C 00268CEC 6000033C */  lui        $v1, %hi(D_005FA6B0)
+    /* 168E6C 00268CEC 6000033C */  lui        $v1, %hi(airstrip_table)
     /* 168E70 00268CF0 00290500 */  sll        $a1, $a1, 4
-    /* 168E74 00268CF4 B0A66324 */  addiu      $v1, $v1, %lo(D_005FA6B0)
+    /* 168E74 00268CF4 B0A66324 */  addiu      $v1, $v1, %lo(airstrip_table)
     /* 168E78 00268CF8 21208500 */  addu       $a0, $a0, $a1
     /* 168E7C 00268CFC 000085C4 */  lwc1       $f5, 0x0($a0)
     /* 168E80 00268D00 21186500 */  addu       $v1, $v1, $a1

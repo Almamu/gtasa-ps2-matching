@@ -326,7 +326,8 @@ int32 CRadar::GetActualBlipArrayIndex(int32 Index)
     if (Index == -1)
         return -1;
     ArrayIndex = (Index & BLIP_INDEX_MASK);
-    ReferenceIndexOfThisBlip = (UInt32)Index >> BLIP_REFERENCE_SHIFT;
+    // masked before the shift (CRadar::SetBlipSprite, 0x26C35C)
+    ReferenceIndexOfThisBlip = (UInt32)(Index & 0xFFFF0000) >> BLIP_REFERENCE_SHIFT;
     if (ReferenceIndexOfThisBlip == ms_RadarTrace[ArrayIndex].ReferenceIndex)
     {
         if (ms_RadarTrace[ArrayIndex].bTrackingBlip)
@@ -1012,7 +1013,8 @@ void CRadar::SetCoordBlipAppearance(int32 nIndex, UInt8 Appearance)
     ActualIndex = GetActualBlipArrayIndex(nIndex);
     if (ActualIndex != -1)
     {
-        if (ms_RadarTrace[ActualIndex].BlipType == BLIPTYPE_COORDS && Appearance <= COORD_BLIP_APPEARANCE_ENEMY)
+        if (ms_RadarTrace[ActualIndex].BlipType == BLIPTYPE_COORDS && Appearance >= COORD_BLIP_APPEARANCE_NORMAL &&
+            Appearance <= COORD_BLIP_APPEARANCE_ENEMY)  // both bounds tested on the PS2 (0x26C524)
         {
             ms_RadarTrace[ActualIndex].nCoordBlipAppearance = Appearance;
         }

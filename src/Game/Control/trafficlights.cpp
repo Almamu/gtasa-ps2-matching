@@ -421,8 +421,11 @@ Int32 CTrafficLights::FindTrafficLightTypeFromOrientation(float Orientation)
 
 float CTrafficLights::FindOrientationForTrafficLightType(CEntity *pEntity)
 {
-    return ((180.0f / PI) *
-            (CGeneral::GetATanOfXY(pEntity->GetMatrix().GetForward().x, pEntity->GetMatrix().GetForward().y)));
+    // scaled in place: the angle first, then the constant (0x201600)
+    float Orientation =
+        CGeneral::GetATanOfXY(pEntity->GetMatrix().GetForward().x, pEntity->GetMatrix().GetForward().y);
+    Orientation *= 180.0f / PI;
+    return Orientation;
 }
 
 Int32 CTrafficLights::FindTrafficLightType(CEntity *pEntity)

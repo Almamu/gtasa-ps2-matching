@@ -23,11 +23,11 @@ glabel func_00592840
     /* 4929E8 00592868 B41980A3 */   sb        $zero, %gp_rel(D_0066CBA4)($gp)
     /* 4929EC 0059286C D41982C7 */  lwc1       $f2, %gp_rel(D_0066CBC4)($gp)
     /* 4929F0 00592870 B4DB848F */  lw         $a0, %gp_rel(D_00668DA4)($gp)
-    /* 4929F4 00592874 D81981C7 */  lwc1       $f1, %gp_rel(D_0066CBC8)($gp)
+    /* 4929F4 00592874 D81981C7 */  lwc1       $f1, %gp_rel(m_PauseTime__14CLoadingScreen)($gp)
     /* 4929F8 00592878 01000246 */  sub.s      $f0, $f0, $f2
     /* 4929FC 0059287C 00080046 */  add.s      $f0, $f1, $f0
     /* 492A00 00592880 30EE140C */  jal        func_0053B8C0
-    /* 492A04 00592884 D81980E7 */   swc1      $f0, %gp_rel(D_0066CBC8)($gp)
+    /* 492A04 00592884 D81980E7 */   swc1      $f0, %gp_rel(m_PauseTime__14CLoadingScreen)($gp)
   .L00592888:
     /* 492A08 00592888 0000BFDF */  ld         $ra, 0x0($sp)
     /* 492A0C 0059288C 0800E003 */  jr         $ra

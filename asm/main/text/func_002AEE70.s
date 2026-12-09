@@ -24,10 +24,10 @@ glabel func_002AEE70
     /* 1AF01C 002AEE9C 96004010 */  beqz       $v0, .L002AF0F8
     /* 1AF020 002AEEA0 00000000 */   nop
   .L002AEEA4:
-    /* 1AF024 002AEEA4 680B828F */  lw         $v0, %gp_rel(D_0066BD58)($gp)
+    /* 1AF024 002AEEA4 680B828F */  lw         $v0, %gp_rel(m_VehicleState__4CHud)($gp)
     /* 1AF028 002AEEA8 02004010 */  beqz       $v0, .L002AEEB4
     /* 1AF02C 002AEEAC 03000224 */   addiu     $v0, $zero, 0x3
-    /* 1AF030 002AEEB0 680B82AF */  sw         $v0, %gp_rel(D_0066BD58)($gp)
+    /* 1AF030 002AEEB0 680B82AF */  sw         $v0, %gp_rel(m_VehicleState__4CHud)($gp)
   .L002AEEB4:
     /* 1AF034 002AEEB4 240B828F */  lw         $v0, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1AF038 002AEEB8 03004010 */  beqz       $v0, .L002AEEC8

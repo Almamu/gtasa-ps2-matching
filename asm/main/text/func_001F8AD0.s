@@ -175,7 +175,7 @@ glabel func_001F8AD0
     /* F8EC8 001F8D48 200043A4 */  sh         $v1, 0x20($v0)
     /* F8ECC 001F8D4C 280080AC */  sw         $zero, 0x28($a0)
     /* F8ED0 001F8D50 280043A4 */  sh         $v1, 0x28($v0)
-    /* F8ED4 001F8D54 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
+    /* F8ED4 001F8D54 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* F8ED8 001F8D58 2D004010 */  beqz       $v0, .L001F8E10
     /* F8EDC 001F8D5C 8900053C */   lui       $a1, %hi(_overlay_load)
     /* F8EE0 001F8D60 80A08427 */  addiu      $a0, $gp, %gp_rel(D_00665270)
@@ -190,7 +190,7 @@ glabel func_001F8AD0
     /* F8F00 001F8D80 2D200000 */   daddu     $a0, $zero, $zero
     /* F8F04 001F8D84 245E0F0C */  jal        func_003D7890
     /* F8F08 001F8D88 00000000 */   nop
-    /* F8F0C 001F8D8C 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
+    /* F8F0C 001F8D8C 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* F8F10 001F8D90 7000043C */  lui        $a0, %hi(gString)
     /* F8F14 001F8D94 6000053C */  lui        $a1, %hi(D_005F9288)
     /* F8F18 001F8D98 00F78424 */  addiu      $a0, $a0, %lo(gString)
@@ -227,7 +227,7 @@ glabel func_001F8AD0
     /* F8F88 001F8E08 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* F8F8C 001F8E0C 00000000 */   nop
   .L001F8E10:
-    /* F8F90 001F8E10 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
+    /* F8F90 001F8E10 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* F8F94 001F8E14 14004014 */  bnez       $v0, .L001F8E68
     /* F8F98 001F8E18 6000043C */   lui       $a0, %hi(D_005F9298)
     /* F8F9C 001F8E1C 2CCC080C */  jal        SetDir__8CFileMgrFPCc
@@ -313,7 +313,7 @@ glabel func_001F8AD0
     /* F90CC 001F8F4C 680480A7 */  sh         $zero, %gp_rel(D_0066B658)($gp)
     /* F90D0 001F8F50 1C2F0C0C */  jal        func_0030BC70
     /* F90D4 001F8F54 6C0480AF */   sw        $zero, %gp_rel(D_0066B65C)($gp)
-    /* F90D8 001F8F58 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
+    /* F90D8 001F8F58 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* F90DC 001F8F5C 04004014 */  bnez       $v0, .L001F8F70
     /* F90E0 001F8F60 6F00043C */   lui       $a0, %hi(StreamedScripts__11CTheScripts)
     /* F90E4 001F8F64 C803140C */  jal        func_00500F20

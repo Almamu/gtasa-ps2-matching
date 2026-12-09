@@ -59,8 +59,8 @@ glabel func_001F01D0
     /* F03FC 001F027C 803F053C */  lui        $a1, (0x3F800000 >> 16)
     /* F0400 001F0280 000060AC */  sw         $zero, 0x0($v1)
     /* F0404 001F0284 01000624 */  addiu      $a2, $zero, 0x1
-    /* F0408 001F0288 6B00033C */  lui        $v1, %hi(D_006AA650)
-    /* F040C 001F028C 50A66324 */  addiu      $v1, $v1, %lo(D_006AA650)
+    /* F0408 001F0288 6B00033C */  lui        $v1, %hi(PlaybackSpeed__17CVehicleRecording)
+    /* F040C 001F028C 50A66324 */  addiu      $v1, $v1, %lo(PlaybackSpeed__17CVehicleRecording)
     /* F0410 001F0290 21207000 */  addu       $a0, $v1, $s0
     /* F0414 001F0294 6B00033C */  lui        $v1, %hi(D_006AA6A0)
     /* F0418 001F0298 000085AC */  sw         $a1, 0x0($a0)

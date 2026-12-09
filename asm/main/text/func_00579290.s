@@ -103,7 +103,7 @@ glabel ProcessPlayerHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479560 005793E0 06DB0046 */   mov.s     $f12, $f27
     /* 479564 005793E4 46060046 */  mov.s      $f25, $f0
     /* 479568 005793E8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 47956C 005793EC E4C1150C */  jal        func_00570790
+    /* 47956C 005793EC E4C1150C */  jal        GetAccelAndBrake__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479570 005793F0 2D280002 */   daddu     $a1, $s0, $zero
     /* 479574 005793F4 7000053C */  lui        $a1, %hi(D_006FEFB0)
     /* 479578 005793F8 5000A427 */  addiu      $a0, $sp, 0x50

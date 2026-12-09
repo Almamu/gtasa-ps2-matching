@@ -693,29 +693,34 @@ char *CText::Get(const char *Ident)
     char *pReturnText;
     Bool8 Found = false;
     char ErrorString[GXT_ERROR_STRING_LENGTH];
+    UInt16 i;
 
     if (Ident[0] == ' ' || Ident[0] == 0)
     {
         sprintf(ErrorString, "");
-        memcpy(GxtErrorString, ErrorString, sizeof(GxtErrorString));
+        // copied a byte at a time on the PS2 (0x18EDE0)
+        for (i = 0; i < GXT_ERROR_STRING_LENGTH; i++)
+            GxtErrorString[i] = ErrorString[i];
         return GxtErrorString;
     }
 
     pReturnText = KeyArray.Search(Ident, &Found);
 
-    if (Found)
-        return pReturnText;
-
-    if ((CGame::bMissionPackGame && bMissionTextIsLoaded) || (bUsesMultipleTextChunks && bMissionTextIsLoaded))
+    // one test of Found for both searches on the PS2 (0x18EEB0, 0x18EF30)
+    if (!Found)
     {
-        pReturnText = MissionTextKeyArray.Search(Ident, &Found);
-        if (Found)
-            return pReturnText;
+        if ((CGame::bMissionPackGame && bMissionTextIsLoaded) || (bUsesMultipleTextChunks && bMissionTextIsLoaded))
+            pReturnText = MissionTextKeyArray.Search(Ident, &Found);
     }
 
-    sprintf(ErrorString, "");
-    memcpy(GxtErrorString, ErrorString, sizeof(GxtErrorString));
-    return GxtErrorString;
+    if (!Found)
+    {
+        sprintf(ErrorString, "");
+        for (i = 0; i < GXT_ERROR_STRING_LENGTH; i++)
+            GxtErrorString[i] = ErrorString[i];
+        return GxtErrorString;
+    }
+    return pReturnText;
 }
 
 CText::CText()

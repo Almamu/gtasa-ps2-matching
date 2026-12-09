@@ -303,7 +303,7 @@ glabel func_00467FD0
     /* 368568 004683E8 0A004486 */   lh        $a0, 0xA($s2)
   jlabel .L004683EC
     /* 36856C 004683EC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 368570 004683F0 38870A0C */  jal        func_002A1CE0
+    /* 368570 004683F0 38870A0C */  jal        IsPlayerUse2PlayerControls__10CGameLogicFP10CPlayerPed
     /* 368574 004683F4 2D800000 */   daddu     $s0, $zero, $zero
     /* 368578 004683F8 71004010 */  beqz       $v0, .L004685C0
     /* 36857C 004683FC 00000000 */   nop

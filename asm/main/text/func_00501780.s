@@ -475,7 +475,7 @@ glabel func_00501780
     /* 401FD0 00501E50 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 401FD4 00501E54 B4E02590 */  lbu        $a1, %lo(D_006FE0B4)($at)
     /* 401FD8 00501E58 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 401FDC 00501E5C 58B1090C */  jal        func_0026C560
+    /* 401FDC 00501E5C 58B1090C */  jal        SetBlipFriendly__6CRadarFiUc
     /* 401FE0 00501E60 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 401FE4 00501E64 9C090010 */  b          .L005044D8
     /* 401FE8 00501E68 2D100000 */   daddu     $v0, $zero, $zero

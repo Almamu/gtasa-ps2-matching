@@ -73,7 +73,7 @@ typedef Char16 GxtChar;
 #define SCREEN_WIDTH ((float)RsGlobal.screenWidth)
 #define SCREEN_HEIGHT ((float)RsGlobal.screenHeight)
 #define DEFAULT_SCREEN_WIDTH 640
-#define DEFAULT_SCREEN_HEIGHT 480
+#define DEFAULT_SCREEN_HEIGHT 448  // the PS2's: RsInitialize stores 0x1C0 (0x39B7EC)
 #define DEFAULT_HUD_WIDTH 640.0f
 #define DEFAULT_HUD_HEIGHT 448.0f
 #define HUD_MULT_X ((float)RsGlobal.screenWidth / DEFAULT_HUD_WIDTH)

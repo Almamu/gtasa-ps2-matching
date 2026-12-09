@@ -1272,7 +1272,7 @@ void CPickups::DoCollectableEffects(CEntity *pEntity)
     if (DistToPlayer < 14.0f)
     {
         Brightness = 0.5f + 0.5f * CMaths::Sin(((CTimer::GetTimeInMilliseconds() + (UInt32)(u_native)pEntity) & 2047) * (6.28f / 2048.0f));
-        ColourMult = (14.0f - DistToPlayer) * Brightness / 14.0f;
+        ColourMult = Brightness * (14.0f - DistToPlayer) / 14.0f; // operand order: 0x2DD8F4
         CShadows::StoreStaticShadow((u_native)pEntity, SHAD_TYPE_ADDITIVE, gpShadowExplosionTex, &Coors, 2.0f, 0.0f,
                                     0.0f, -2.0f, 0, (UInt8)(ColourMult * 255.0f), (UInt8)(ColourMult * 255.0f),
                                     (UInt8)(ColourMult * 255.0f), 4.0f, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false,
@@ -1332,7 +1332,7 @@ void CPickups::DoMineEffects(CEntity *pEntity)
     if (DistToPlayer < 20.0f)
     {
         Brightness = 0.5f + 0.5f * CMaths::Sin(((CTimer::GetTimeInMilliseconds() + (UInt32)(u_native)pEntity) & 511) * (6.28f / 512.0f));
-        ColourMult = (20.0f - DistToPlayer) * Brightness / 20.0f;
+        ColourMult = Brightness * (20.0f - DistToPlayer) / 20.0f; // operand order: 0x2DE0B4
         CShadows::StoreStaticShadow((u_native)pEntity, SHAD_TYPE_ADDITIVE, gpShadowExplosionTex, &Coors, 2.0f, 0.0f,
                                     0.0f, -2.0f, 0, (UInt8)(ColourMult * 64.0f), 0, 0, 4.0f, 1.0f,
                                     STATIC_SHADOW_DEFAULT_DRAW_DIST, false, 0.0f);
@@ -1469,8 +1469,6 @@ void CPickups::RemoveUnnecessaryPickups(const CVector &Centre, float Radius)
 
 void CPed::CreateDeadPedMoney()
 {
-    CVector PickUpCoors;
-
     if (!CLocalisation::StealFromDeadPed())
         return;
 
@@ -1485,8 +1483,8 @@ void CPed::CreateDeadPedMoney()
 
     if (m_MoneyCarried >= 10)
     {
-        PickUpCoors = GetPosition();
-        CPickups::CreateSomeMoney(PickUpCoors, m_MoneyCarried);
+        // the position passed straight from the matrix, no local copy (0x2DE91C)
+        CPickups::CreateSomeMoney(GetPosition(), m_MoneyCarried);
         m_MoneyCarried = 0;
     }
 }
@@ -1858,12 +1856,13 @@ int32 CPickups::GetActualPickupIndex(int32 Index)
         return -1;
 
     ArrayIndex = Index & 0xffff;
-    ReferenceIndexOfThisPickup = (UInt32)Index >> 16;
+    // masked before the shift, and the match tested (0x2DFFC4, 0x2DFFDC)
+    ReferenceIndexOfThisPickup = (UInt32)(Index & 0xffff0000) >> 16;
 
-    if (ReferenceIndexOfThisPickup != aPickUps[ArrayIndex].ReferenceIndex)
-        return -1;
+    if (ReferenceIndexOfThisPickup == aPickUps[ArrayIndex].ReferenceIndex)
+        return ArrayIndex;
 
-    return ArrayIndex;
+    return -1;
 }
 
 void CPickups::PictureTaken()

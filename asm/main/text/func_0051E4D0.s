@@ -1040,7 +1040,7 @@ glabel func_0051E4D0
     /* 41F580 0051F400 00000000 */   nop
     /* 41F584 0051F404 00000000 */  nop
   .L0051F408:
-    /* 41F588 0051F408 A4AE090C */  jal        func_0026BA90
+    /* 41F588 0051F408 A4AE090C */  jal        ClearBlip__6CRadarFi
     /* 41F58C 0051F40C FC16848F */   lw        $a0, %gp_rel(RadarBlip__9CGangWars)($gp)
     /* 41F590 0051F410 21000010 */  b          .L0051F498
     /* 41F594 0051F414 FC1680AF */   sw        $zero, %gp_rel(RadarBlip__9CGangWars)($gp)
@@ -1072,13 +1072,13 @@ glabel func_0051E4D0
     /* 41F5EC 0051F46C 06004010 */  beqz       $v0, .L0051F488
     /* 41F5F0 0051F470 00000000 */   nop
     /* 41F5F4 0051F474 FC16848F */  lw         $a0, %gp_rel(RadarBlip__9CGangWars)($gp)
-    /* 41F5F8 0051F478 B4AF090C */  jal        func_0026BED0
+    /* 41F5F8 0051F478 B4AF090C */  jal        ChangeBlipDisplay__6CRadarFi12eBlipDisplay
     /* 41F5FC 0051F47C 2D280000 */   daddu     $a1, $zero, $zero
     /* 41F600 0051F480 05000010 */  b          .L0051F498
     /* 41F604 0051F484 00000000 */   nop
   .L0051F488:
     /* 41F608 0051F488 FC16848F */  lw         $a0, %gp_rel(RadarBlip__9CGangWars)($gp)
-    /* 41F60C 0051F48C B4AF090C */  jal        func_0026BED0
+    /* 41F60C 0051F48C B4AF090C */  jal        ChangeBlipDisplay__6CRadarFi12eBlipDisplay
     /* 41F610 0051F490 02000524 */   addiu     $a1, $zero, 0x2
     /* 41F614 0051F494 00000000 */  nop
   .L0051F498:

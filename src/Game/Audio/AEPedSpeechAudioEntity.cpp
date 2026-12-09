@@ -1278,7 +1278,8 @@ void CAEPedSpeechAudioEntity::SetNextPlayTime(Int16 GlobalSpeechContext)
     if (gSpeechContextLookup[i][0] == -1)
         return;
 
-    TimeGap = gSpeechContextLookup[i][SPEECH_LOOKUP_REPEAT_TIME] + CAEAudioUtility::GetRandomNumberInRange(1, 1000);
+    // the random gap made an Int16 before the sum (0x563718)
+    TimeGap = gSpeechContextLookup[i][SPEECH_LOOKUP_REPEAT_TIME] + (Int16)CAEAudioUtility::GetRandomNumberInRange(1, 1000);
 
     if (IsGlobalContextPain(GlobalSpeechContext))
     {
@@ -1403,6 +1404,7 @@ CAEPedSpeechAudioEntity::CAEPedSpeechAudioEntity()
     m_bSpeechDisabledForScriptSpeech = false;
     m_pGameEntity = NULL;
 
+    m_nPS2SoundChannel = 0;  // the PS2's channel, cleared (0x55F570)
     m_pSound = NULL;
     m_SoundID = -1;
     m_BankID = -1;

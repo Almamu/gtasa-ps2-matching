@@ -60,7 +60,7 @@ glabel func_00313480
     /* 2136B8 00313538 2D384002 */  daddu      $a3, $s2, $zero
     /* 2136BC 0031353C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2136C0 00313540 B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
-    /* 2136C4 00313544 3C34060C */  jal        func_0018D0F0
+    /* 2136C4 00313544 3C34060C */  jal        AddMessageJumpQWithString__9CMessagesFPcUiUsPcb
     /* 2136C8 00313548 2B400200 */   sltu      $t0, $zero, $v0
     /* 2136CC 0031354C 01000324 */  addiu      $v1, $zero, 0x1
     /* 2136D0 00313550 2D100000 */  daddu      $v0, $zero, $zero
@@ -2246,7 +2246,7 @@ glabel func_00313480
     /* 21562C 003154AC A8DE070C */  jal        func_001F7AA0
     /* 215630 003154B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 215634 003154B4 2D884000 */  daddu      $s1, $v0, $zero
-    /* 215638 003154B8 209F090C */  jal        func_00267C80
+    /* 215638 003154B8 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 21563C 003154BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 215640 003154C0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 215644 003154C4 07000424 */  addiu      $a0, $zero, 0x7
@@ -2257,7 +2257,7 @@ glabel func_00313480
     /* 215658 003154D8 08000826 */   addiu     $t0, $s0, 0x8
     /* 21565C 003154DC 2D884000 */  daddu      $s1, $v0, $zero
     /* 215660 003154E0 03000524 */  addiu      $a1, $zero, 0x3
-    /* 215664 003154E4 88AF090C */  jal        func_0026BE20
+    /* 215664 003154E4 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 215668 003154E8 2D202002 */   daddu     $a0, $s1, $zero
     /* 21566C 003154EC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 215670 003154F0 2D200002 */  daddu      $a0, $s0, $zero

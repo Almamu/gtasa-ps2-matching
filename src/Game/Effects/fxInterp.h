@@ -6,7 +6,8 @@
 // a time or key stored as 8.8 fixed point (fxInterp.cpp's and fxSystem.cpp's). libGTASA's rows put all of each `x / 256.0f` (the load, the conversion and
 // the multiply) at one column, where written out the division has its own: a macro (#2777). real name unknown: named
 // from what it does
-#define FX_DIV256(x) ((x) / 256.0f)
+// the PS2 converts them as ints (FxInterpInfoFloat_c::GetVal, 0x3D3110: lhu, cvt.s.w)
+#define FX_DIV256(x) ((int32)(x) / 256.0f)
 // the fixed-point scales the effects' files are loaded into: times, FxInterpInfoU255_c's keys, a system's cull distance
 // and FxSystem_c's const time are in 256ths (FX_DIV256 reads them back); FxInterpInfo32_c's keys in 1000ths and
 // FxInterpInfo255_c's in 128ths. Real names unknown: Android has the literals

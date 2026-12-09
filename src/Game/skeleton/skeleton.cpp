@@ -257,7 +257,7 @@ RwBool RsInitialize()
 {
     RwBool result;
 
-    RsGlobal.appName = "GTA: San Andreas";
+    RsGlobal.appName = "GTA: Vice City";  // the PS2's (0x601630)
     RsGlobal.screenWidth = DEFAULT_SCREEN_WIDTH;
     RsGlobal.screenHeight = DEFAULT_SCREEN_HEIGHT;
     RsGlobal.maxFPS = RS_DEFAULT_MAX_FPS;

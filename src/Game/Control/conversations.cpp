@@ -293,7 +293,10 @@ bool CConversationForPed::IsPlayerInPositionForConversation(bool bRandomConversa
 
         if (!FindPlayerPed()->PedIsReadyForConversation(bRandomConversation))
             return false;
-        return m_pPed->PedIsReadyForConversation(bRandomConversation);
+        // tested and returned as constants on the PS2 (0x4D74D8)
+        if (!m_pPed->PedIsReadyForConversation(bRandomConversation))
+            return false;
+        return true;
     }
 }
 
@@ -1008,19 +1011,26 @@ Bool8 CPed::PedIsInvolvedInConversation()
 // where Android has bool: IsPlayerInPositionForConversation returns its result through test al, al; setne al
 Bool8 CPed::PedIsReadyForConversation(bool bRandomConversation)
 {
-    if (m_nPedFlags.bInVehicle || GetPedIntelligence()->GetTaskFighting())
+    // a return of its own for each test on the PS2 (0x4D9804)
+    if (m_nPedFlags.bInVehicle)
+        return false;
+    if (GetPedIntelligence()->GetTaskFighting())
         return false;
 
-    if (bRandomConversation && FindPlayerPed()->GetWantedLevel())
-        return false;
+    if (bRandomConversation)
+    {
+        if (FindPlayerPed()->GetWantedLevel())
+            return false;
+    }
 
     if (GetMoveState() == PEDMOVE_JOG || GetMoveState() == PEDMOVE_RUN || GetMoveState() == PEDMOVE_SPRINT)
         return false;
 
     if (GetCharCreatedBy() != MISSION_CHAR)
     {
-        if (GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_PARTNER_CHAT) ||
-            GetPedIntelligence()->GetEventOfType(CEventTypes::EVENT_CHAT_PARTNER))
+        if (GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_PARTNER_CHAT))
+            return false;
+        if (GetPedIntelligence()->GetEventOfType(CEventTypes::EVENT_CHAT_PARTNER))
             return false;
     }
 

@@ -401,7 +401,7 @@ void CAERadioTrackManager::Reset()
     m_RequestedSettings.PlayTime = 0;
     m_RequestedSettings.TrackLengthMs = 0;
 
-    m_ActiveSettings = m_RequestedSettings;
+    memcpy(&m_ActiveSettings, &m_RequestedSettings, sizeof(m_ActiveSettings));  // a memcpy call on the PS2 (0x564F4C)
 
     m_nRetunesPending = 0;
     m_nPreviousRetunesPending = 0;

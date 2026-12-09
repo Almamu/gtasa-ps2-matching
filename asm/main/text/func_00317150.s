@@ -565,7 +565,7 @@ glabel func_00317150
     /* 217AE8 00317968 A8DE070C */  jal        func_001F7AA0
     /* 217AEC 0031796C 2D206002 */   daddu     $a0, $s3, $zero
     /* 217AF0 00317970 2D804000 */  daddu      $s0, $v0, $zero
-    /* 217AF4 00317974 209F090C */  jal        func_00267C80
+    /* 217AF4 00317974 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 217AF8 00317978 2D200002 */   daddu     $a0, $s0, $zero
     /* 217AFC 0031797C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 217B00 00317980 01000424 */  addiu      $a0, $zero, 0x1
@@ -591,7 +591,7 @@ glabel func_00317150
     /* 217B48 003179C8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 217B4C 003179CC 01000524 */   addiu     $a1, $zero, 0x1
     /* 217B50 003179D0 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 217B54 003179D4 A4AE090C */  jal        func_0026BA90
+    /* 217B54 003179D4 A4AE090C */  jal        ClearBlip__6CRadarFi
     /* 217B58 003179D8 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 217B5C 003179DC FC030010 */  b          .L003189D0
     /* 217B60 003179E0 2D100000 */   daddu     $v0, $zero, $zero
@@ -633,7 +633,7 @@ glabel func_00317150
     /* 217BE0 00317A60 A8DE070C */  jal        func_001F7AA0
     /* 217BE4 00317A64 2D206002 */   daddu     $a0, $s3, $zero
     /* 217BE8 00317A68 2D804000 */  daddu      $s0, $v0, $zero
-    /* 217BEC 00317A6C 209F090C */  jal        func_00267C80
+    /* 217BEC 00317A6C 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 217BF0 00317A70 2D200002 */   daddu     $a0, $s0, $zero
     /* 217BF4 00317A74 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 217BF8 00317A78 C000A527 */  addiu      $a1, $sp, 0xC0
@@ -660,7 +660,7 @@ glabel func_00317150
     /* 217C48 00317AC8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 217C4C 00317ACC B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 217C50 00317AD0 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 217C54 00317AD4 88AF090C */  jal        func_0026BE20
+    /* 217C54 00317AD4 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 217C58 00317AD8 B4E0258C */   lw        $a1, %lo(D_006FE0B4)($at)
     /* 217C5C 00317ADC BC030010 */  b          .L003189D0
     /* 217C60 00317AE0 2D100000 */   daddu     $v0, $zero, $zero
@@ -1501,7 +1501,7 @@ glabel func_00317150
     /* 218840 003186C0 A8DE070C */  jal        func_001F7AA0
     /* 218844 003186C4 2D206002 */   daddu     $a0, $s3, $zero
     /* 218848 003186C8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 21884C 003186CC 209F090C */  jal        func_00267C80
+    /* 21884C 003186CC 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 218850 003186D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 218854 003186D4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 218858 003186D8 01000424 */  addiu      $a0, $zero, 0x1
@@ -1512,7 +1512,7 @@ glabel func_00317150
     /* 21886C 003186EC 08006826 */   addiu     $t0, $s3, 0x8
     /* 218870 003186F0 2D804000 */  daddu      $s0, $v0, $zero
     /* 218874 003186F4 03000524 */  addiu      $a1, $zero, 0x3
-    /* 218878 003186F8 88AF090C */  jal        func_0026BE20
+    /* 218878 003186F8 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 21887C 003186FC 2D200002 */   daddu     $a0, $s0, $zero
     /* 218880 00318700 7000013C */  lui        $at, %hi(ScriptParams)
     /* 218884 00318704 2D206002 */  daddu      $a0, $s3, $zero
@@ -1532,7 +1532,7 @@ glabel func_00317150
     /* 2188B8 00318738 A8DE070C */  jal        func_001F7AA0
     /* 2188BC 0031873C 2D206002 */   daddu     $a0, $s3, $zero
     /* 2188C0 00318740 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2188C4 00318744 209F090C */  jal        func_00267C80
+    /* 2188C4 00318744 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 2188C8 00318748 2D200002 */   daddu     $a0, $s0, $zero
     /* 2188CC 0031874C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2188D0 00318750 02000424 */  addiu      $a0, $zero, 0x2
@@ -1543,7 +1543,7 @@ glabel func_00317150
     /* 2188E4 00318764 08006826 */   addiu     $t0, $s3, 0x8
     /* 2188E8 00318768 2D804000 */  daddu      $s0, $v0, $zero
     /* 2188EC 0031876C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 2188F0 00318770 88AF090C */  jal        func_0026BE20
+    /* 2188F0 00318770 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 2188F4 00318774 2D200002 */   daddu     $a0, $s0, $zero
     /* 2188F8 00318778 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2188FC 0031877C 2D206002 */  daddu      $a0, $s3, $zero
@@ -1563,7 +1563,7 @@ glabel func_00317150
     /* 218930 003187B0 A8DE070C */  jal        func_001F7AA0
     /* 218934 003187B4 2D206002 */   daddu     $a0, $s3, $zero
     /* 218938 003187B8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 21893C 003187BC 209F090C */  jal        func_00267C80
+    /* 21893C 003187BC 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 218940 003187C0 2D200002 */   daddu     $a0, $s0, $zero
     /* 218944 003187C4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 218948 003187C8 03000424 */  addiu      $a0, $zero, 0x3
@@ -1574,7 +1574,7 @@ glabel func_00317150
     /* 21895C 003187DC 08006826 */   addiu     $t0, $s3, 0x8
     /* 218960 003187E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 218964 003187E4 03000524 */  addiu      $a1, $zero, 0x3
-    /* 218968 003187E8 88AF090C */  jal        func_0026BE20
+    /* 218968 003187E8 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 21896C 003187EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 218970 003187F0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 218974 003187F4 2D206002 */  daddu      $a0, $s3, $zero
@@ -1610,7 +1610,7 @@ glabel func_00317150
     /* 2189E0 00318860 A8DE070C */  jal        func_001F7AA0
     /* 2189E4 00318864 2D206002 */   daddu     $a0, $s3, $zero
     /* 2189E8 00318868 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2189EC 0031886C 209F090C */  jal        func_00267C80
+    /* 2189EC 0031886C 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 2189F0 00318870 2D200002 */   daddu     $a0, $s0, $zero
     /* 2189F4 00318874 8000A527 */  addiu      $a1, $sp, 0x80
     /* 2189F8 00318878 04000424 */  addiu      $a0, $zero, 0x4
@@ -1623,7 +1623,7 @@ glabel func_00317150
     /* 218A14 00318894 8800B5E7 */   swc1      $f21, 0x88($sp)
     /* 218A18 00318898 2D804000 */  daddu      $s0, $v0, $zero
     /* 218A1C 0031889C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 218A20 003188A0 88AF090C */  jal        func_0026BE20
+    /* 218A20 003188A0 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 218A24 003188A4 2D200002 */   daddu     $a0, $s0, $zero
     /* 218A28 003188A8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 218A2C 003188AC 2D206002 */  daddu      $a0, $s3, $zero
@@ -1639,7 +1639,7 @@ glabel func_00317150
     /* 218A50 003188D0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 218A54 003188D4 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 218A58 003188D8 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 218A5C 003188DC B4AF090C */  jal        func_0026BED0
+    /* 218A5C 003188DC B4AF090C */  jal        ChangeBlipDisplay__6CRadarFi12eBlipDisplay
     /* 218A60 003188E0 B4E0258C */   lw        $a1, %lo(D_006FE0B4)($at)
     /* 218A64 003188E4 3A000010 */  b          .L003189D0
     /* 218A68 003188E8 2D100000 */   daddu     $v0, $zero, $zero

@@ -95,7 +95,7 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D32C 0057D1AC A1004292 */  lbu        $v0, 0xA1($s2)
     /* 47D330 0057D1B0 0D004010 */  beqz       $v0, .L0057D1E8
     /* 47D334 0057D1B4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 47D338 0057D1B8 E4C1150C */  jal        func_00570790
+    /* 47D338 0057D1B8 E4C1150C */  jal        GetAccelAndBrake__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D33C 0057D1BC 2D282002 */   daddu     $a1, $s1, $zero
     /* 47D340 0057D1C0 20002386 */  lh         $v1, 0x20($s1)
     /* 47D344 0057D1C4 22002286 */  lh         $v0, 0x22($s1)

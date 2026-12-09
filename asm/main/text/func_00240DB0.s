@@ -25,7 +25,7 @@ glabel func_00240DB0
     /* 140F60 00240DE0 2D280000 */  daddu      $a1, $zero, $zero
     /* 140F64 00240DE4 C049220C */  jal        func_892700
     /* 140F68 00240DE8 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
-    /* 140F6C 00240DEC 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
+    /* 140F6C 00240DEC 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 140F70 00240DF0 7000043C */  lui        $a0, %hi(gString)
     /* 140F74 00240DF4 6000053C */  lui        $a1, %hi(D_005FA1B8)
     /* 140F78 00240DF8 00F78424 */  addiu      $a0, $a0, %lo(gString)
@@ -134,7 +134,7 @@ glabel func_00240DB0
     /* 14110C 00240F8C 2D280000 */  daddu      $a1, $zero, $zero
     /* 141110 00240F90 C049220C */  jal        func_892700
     /* 141114 00240F94 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
-    /* 141118 00240F98 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
+    /* 141118 00240F98 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 14111C 00240F9C 7000043C */  lui        $a0, %hi(gString)
     /* 141120 00240FA0 6000053C */  lui        $a1, %hi(D_005FA1C8)
     /* 141124 00240FA4 00F78424 */  addiu      $a0, $a0, %lo(gString)
@@ -169,7 +169,7 @@ glabel func_00240DB0
     /* 141194 00241014 07000010 */  b          .L00241034
     /* 141198 00241018 00000000 */   nop
   .L0024101C:
-    /* 14119C 0024101C 700780A3 */  sb         $zero, %gp_rel(D_0066B960)($gp)
+    /* 14119C 0024101C 700780A3 */  sb         $zero, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 1411A0 00241020 A4EC080C */  jal        func_0023B290
     /* 1411A4 00241024 2D880000 */   daddu     $s1, $zero, $zero
     /* 1411A8 00241028 02000010 */  b          .L00241034
@@ -200,7 +200,7 @@ glabel func_00240DB0
     /* 141200 00241080 01000624 */  addiu      $a2, $zero, 0x1
     /* 141204 00241084 2D380000 */  daddu      $a3, $zero, $zero
     /* 141208 00241088 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
-    /* 14120C 0024108C 700780A3 */   sb        $zero, %gp_rel(D_0066B960)($gp)
+    /* 14120C 0024108C 700780A3 */   sb        $zero, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 141210 00241090 2D200000 */  daddu      $a0, $zero, $zero
     /* 141214 00241094 2D280000 */  daddu      $a1, $zero, $zero
     /* 141218 00241098 2D300000 */  daddu      $a2, $zero, $zero

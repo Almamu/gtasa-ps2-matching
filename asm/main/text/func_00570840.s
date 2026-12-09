@@ -31,7 +31,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470A08 00570888 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 470A0C 0057088C 2E094010 */  beqz       $v0, .L00572D48
     /* 470A10 00570890 2D204002 */   daddu     $a0, $s2, $zero
-    /* 470A14 00570894 E4C1150C */  jal        func_00570790
+    /* 470A14 00570894 E4C1150C */  jal        GetAccelAndBrake__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470A18 00570898 2D282002 */   daddu     $a1, $s1, $zero
     /* 470A1C 0057089C 1C0020C6 */  lwc1       $f0, 0x1C($s1)
     /* 470A20 005708A0 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -1054,7 +1054,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4718A0 00571720 2D204002 */  daddu      $a0, $s2, $zero
     /* 4718A4 00571724 06AB0046 */  mov.s      $f12, $f21
     /* 4718A8 00571728 03000524 */  addiu      $a1, $zero, 0x3
-    /* 4718AC 0057172C 48D0150C */  jal        func_00574120
+    /* 4718AC 0057172C 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 4718B0 00571730 46A30046 */   mov.s     $f13, $f20
     /* 4718B4 00571734 05000324 */  addiu      $v1, $zero, 0x5
     /* 4718B8 00571738 83050010 */  b          .L00572D48
@@ -1205,7 +1205,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471AE0 00571960 2D204002 */  daddu      $a0, $s2, $zero
     /* 471AE4 00571964 06AB0046 */  mov.s      $f12, $f21
     /* 471AE8 00571968 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471AEC 0057196C 48D0150C */  jal        func_00574120
+    /* 471AEC 0057196C 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 471AF0 00571970 46A30046 */   mov.s     $f13, $f20
     /* 471AF4 00571974 06000324 */  addiu      $v1, $zero, 0x6
     /* 471AF8 00571978 F3040010 */  b          .L00572D48
@@ -1320,7 +1320,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471C80 00571B00 2D204002 */  daddu      $a0, $s2, $zero
     /* 471C84 00571B04 06AB0046 */  mov.s      $f12, $f21
     /* 471C88 00571B08 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471C8C 00571B0C 48D0150C */  jal        func_00574120
+    /* 471C8C 00571B0C 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 471C90 00571B10 46A30046 */   mov.s     $f13, $f20
     /* 471C94 00571B14 06000324 */  addiu      $v1, $zero, 0x6
     /* 471C98 00571B18 8B040010 */  b          .L00572D48
@@ -1357,7 +1357,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471D04 00571B84 2D204002 */  daddu      $a0, $s2, $zero
     /* 471D08 00571B88 06AB0046 */  mov.s      $f12, $f21
     /* 471D0C 00571B8C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471D10 00571B90 48D0150C */  jal        func_00574120
+    /* 471D10 00571B90 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 471D14 00571B94 46A30046 */   mov.s     $f13, $f20
     /* 471D18 00571B98 06000324 */  addiu      $v1, $zero, 0x6
     /* 471D1C 00571B9C 6A040010 */  b          .L00572D48
@@ -1530,7 +1530,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471F78 00571DF8 2D204002 */  daddu      $a0, $s2, $zero
     /* 471F7C 00571DFC 06AB0046 */  mov.s      $f12, $f21
     /* 471F80 00571E00 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471F84 00571E04 48D0150C */  jal        func_00574120
+    /* 471F84 00571E04 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 471F88 00571E08 46A30046 */   mov.s     $f13, $f20
     /* 471F8C 00571E0C 06000324 */  addiu      $v1, $zero, 0x6
     /* 471F90 00571E10 CD030010 */  b          .L00572D48
@@ -1549,7 +1549,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471FC0 00571E40 2D204002 */  daddu      $a0, $s2, $zero
     /* 471FC4 00571E44 06AB0046 */  mov.s      $f12, $f21
     /* 471FC8 00571E48 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471FCC 00571E4C 48D0150C */  jal        func_00574120
+    /* 471FCC 00571E4C 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 471FD0 00571E50 46A30046 */   mov.s     $f13, $f20
     /* 471FD4 00571E54 06000324 */  addiu      $v1, $zero, 0x6
     /* 471FD8 00571E58 BB030010 */  b          .L00572D48
@@ -1991,7 +1991,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472630 005724B0 2D204002 */  daddu      $a0, $s2, $zero
     /* 472634 005724B4 06AB0046 */  mov.s      $f12, $f21
     /* 472638 005724B8 04000524 */  addiu      $a1, $zero, 0x4
-    /* 47263C 005724BC 48D0150C */  jal        func_00574120
+    /* 47263C 005724BC 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 472640 005724C0 46A30046 */   mov.s     $f13, $f20
     /* 472644 005724C4 03000324 */  addiu      $v1, $zero, 0x3
     /* 472648 005724C8 1F020010 */  b          .L00572D48
@@ -2010,7 +2010,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472678 005724F8 2D204002 */  daddu      $a0, $s2, $zero
     /* 47267C 005724FC 06AB0046 */  mov.s      $f12, $f21
     /* 472680 00572500 04000524 */  addiu      $a1, $zero, 0x4
-    /* 472684 00572504 48D0150C */  jal        func_00574120
+    /* 472684 00572504 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 472688 00572508 46A30046 */   mov.s     $f13, $f20
     /* 47268C 0057250C 03000324 */  addiu      $v1, $zero, 0x3
     /* 472690 00572510 0D020010 */  b          .L00572D48
@@ -2134,7 +2134,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472850 005726D0 2D204002 */  daddu      $a0, $s2, $zero
     /* 472854 005726D4 06AB0046 */  mov.s      $f12, $f21
     /* 472858 005726D8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 47285C 005726DC 48D0150C */  jal        func_00574120
+    /* 47285C 005726DC 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 472860 005726E0 46A30046 */   mov.s     $f13, $f20
     /* 472864 005726E4 04000324 */  addiu      $v1, $zero, 0x4
     /* 472868 005726E8 97010010 */  b          .L00572D48
@@ -2261,7 +2261,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472A20 005728A0 2D204002 */  daddu      $a0, $s2, $zero
     /* 472A24 005728A4 06AB0046 */  mov.s      $f12, $f21
     /* 472A28 005728A8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 472A2C 005728AC 48D0150C */  jal        func_00574120
+    /* 472A2C 005728AC 48D0150C */  jal        UpdateVehicleEngineSound__21CAEVehicleAudioEntityFsff
     /* 472A30 005728B0 46A30046 */   mov.s     $f13, $f20
     /* 472A34 005728B4 04000324 */  addiu      $v1, $zero, 0x4
     /* 472A38 005728B8 23010010 */  b          .L00572D48

@@ -406,7 +406,8 @@ int32 CEntryExitManager::AddOne(float px, float py, float pz, float prot, float 
 // Equivalent: the original has this one read of the flags as [base + index] the other way round, in the SIB byte only
 void CEntryExitManager::DeleteOne(int32 index)
 {
-    if (mp_poolEntryExits->GetIsFree(index))
+    // the mask made a bool and compared with true (0x4BBEE4)
+    if ((bool)mp_poolEntryExits->GetIsFree(index) == true)
         return;
 
     CEntryExit *pEntryExit = mp_poolEntryExits->GetSlot(index);
@@ -663,7 +664,7 @@ bool CEntryExit::TransitionStarted(CPed *pPed)
     else
         ms_spawnPoint = this;
 
-    const CVector posn((rect.left + rect.right) * 0.5f, (rect.bottom + rect.top) * 0.5f, pz);
+    const CVector posn((rect.left + rect.right) / 2.0f, (rect.bottom + rect.top) / 2.0f, pz);  // div.s (0x4BC7B4)
     const CVector spawn(ms_spawnPoint->spawnx, ms_spawnPoint->spawny, ms_spawnPoint->spawnz);
     CVector vec = spawn - posn;
 

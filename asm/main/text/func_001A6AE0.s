@@ -300,13 +300,13 @@ glabel func_001A6AE0
     /* A70A0 001A6F20 B09F8827 */   addiu     $t0, $gp, %gp_rel(D_006651A0)
     /* A70A4 001A6F24 2D804000 */  daddu      $s0, $v0, $zero
     /* A70A8 001A6F28 02000524 */  addiu      $a1, $zero, 0x2
-    /* A70AC 001A6F2C 88AF090C */  jal        func_0026BE20
+    /* A70AC 001A6F2C 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* A70B0 001A6F30 2D200002 */   daddu     $a0, $s0, $zero
     /* A70B4 001A6F34 2D286002 */  daddu      $a1, $s3, $zero
     /* A70B8 001A6F38 C8AE090C */  jal        func_0026BB20
     /* A70BC 001A6F3C 2D200002 */   daddu     $a0, $s0, $zero
     /* A70C0 001A6F40 2D200002 */  daddu      $a0, $s0, $zero
-    /* A70C4 001A6F44 58B1090C */  jal        func_0026C560
+    /* A70C4 001A6F44 58B1090C */  jal        SetBlipFriendly__6CRadarFiUc
     /* A70C8 001A6F48 01000524 */   addiu     $a1, $zero, 0x1
     /* A70CC 001A6F4C AD042C92 */  lbu        $t4, 0x4AD($s1)
     /* A70D0 001A6F50 803F023C */  lui        $v0, (0x3F800000 >> 16)

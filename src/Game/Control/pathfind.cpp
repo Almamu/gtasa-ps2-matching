@@ -1350,7 +1350,7 @@ void CPathFind::Find2NodesForCarCreation(CVector SearchCoors, CNodeAddress *Clos
     {
         if (!aNodes[C].IsEmpty())
         {
-            if (!ThePaths.These2NodesAreAdjacent(aNodes[0], aNodes[C]))
+            if (!ThePaths.These2NodesAreAdjacent(*ClosestNode, aNodes[C]))  // through the pointer (0x1E9748)
             {
                 *OtherNode = aNodes[C];
                 return;

@@ -217,6 +217,8 @@ void CLoadingScreen::SetLoadingBarMsg(const char *pMsg, const char *pMsg2)
         m_LoadingGxtMsg2[0] = 0;
 }
 
+extern "C" uint64 GetTimerSystemTime(void);
+
 float CLoadingScreen::GetClockTime(bool bRealTime)
 {
     // the parentheses load bRealTime after the fmul, as the original does. They're the original's: libGTASA's 1063 has
@@ -224,7 +226,8 @@ float CLoadingScreen::GetClockTime(bool bRealTime)
     // subtraction at 15 and the load at 17 are `\t\treturn time - m_PauseTime;` (Android's `-=` puts them 3 apart).
     // Two returns: libGTASA's epilogue is on the closing brace (1070:1), the test on 1066 and the subtraction at depth 2
     // on 1069, which this if/else gives under r15c line for line
-    float time = (RsTimer() / 1000.0f);
+    // the PS2 reads the system time and divides by its ticks a millisecond itself (0x59330C, 147456)
+    float time = (GetTimerSystemTime() / 147456.0f / 1000.0f);
 
     if (bRealTime)
         return time;

@@ -1281,7 +1281,7 @@ glabel func_0049D820
     /* 39EC18 0049EA98 A8DE070C */  jal        func_001F7AA0
     /* 39EC1C 0049EA9C 2D204002 */   daddu     $a0, $s2, $zero
     /* 39EC20 0049EAA0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 39EC24 0049EAA4 209F090C */  jal        func_00267C80
+    /* 39EC24 0049EAA4 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 39EC28 0049EAA8 2D200002 */   daddu     $a0, $s0, $zero
     /* 39EC2C 0049EAAC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EC30 0049EAB0 06000424 */  addiu      $a0, $zero, 0x6
@@ -1292,7 +1292,7 @@ glabel func_0049D820
     /* 39EC44 0049EAC4 08004826 */   addiu     $t0, $s2, 0x8
     /* 39EC48 0049EAC8 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EC4C 0049EACC 03000524 */  addiu      $a1, $zero, 0x3
-    /* 39EC50 0049EAD0 88AF090C */  jal        func_0026BE20
+    /* 39EC50 0049EAD0 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 39EC54 0049EAD4 2D200002 */   daddu     $a0, $s0, $zero
     /* 39EC58 0049EAD8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EC5C 0049EADC 2D204002 */  daddu      $a0, $s2, $zero
@@ -1310,7 +1310,7 @@ glabel func_0049D820
     /* 39EC88 0049EB08 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 39EC8C 0049EB0C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39EC90 0049EB10 2D804000 */  daddu      $s0, $v0, $zero
-    /* 39EC94 0049EB14 94C2070C */  jal        func_001F0A50
+    /* 39EC94 0049EB14 94C2070C */  jal        SkipToEndAndStopPlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
     /* 39EC98 0049EB18 2D200002 */   daddu     $a0, $s0, $zero
     /* 39EC9C 0049EB1C E8050010 */  b          .L004A02C0
     /* 39ECA0 0049EB20 2D100000 */   daddu     $v0, $zero, $zero
@@ -2593,7 +2593,7 @@ glabel func_0049D820
     /* 39FED0 0049FD50 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
     /* 39FED4 0049FD54 2D200002 */  daddu      $a0, $s0, $zero
     /* 39FED8 0049FD58 5803A0E7 */  swc1       $f0, 0x358($sp)
-    /* 39FEDC 0049FD5C C0C1070C */  jal        func_001F0700
+    /* 39FEDC 0049FD5C C0C1070C */  jal        SetPlaybackSpeed__17CVehicleRecordingFP8CVehiclef
     /* 39FEE0 0049FD60 06030046 */   mov.s     $f12, $f0
     /* 39FEE4 0049FD64 56010010 */  b          .L004A02C0
     /* 39FEE8 0049FD68 2D100000 */   daddu     $v0, $zero, $zero

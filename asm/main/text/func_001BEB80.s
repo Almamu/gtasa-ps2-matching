@@ -119,14 +119,14 @@ glabel func_001BEB80
     /* BEE90 001BED10 1003A527 */  addiu      $a1, $sp, 0x310
     /* BEE94 001BED14 C0038627 */  addiu      $a2, $gp, %gp_rel(D_0066B5B0)
     /* BEE98 001BED18 C8038727 */  addiu      $a3, $gp, %gp_rel(D_0066B5B8)
-    /* BEE9C 001BED1C A0A5070C */  jal        func_001E9680
+    /* BEE9C 001BED1C A0A5070C */  jal        Find2NodesForCarCreation__9CPathFindF7CVectorP12CNodeAddressP12CNodeAddressb
     /* BEEA0 001BED20 01000824 */   addiu     $t0, $zero, 0x1
     /* BEEA4 001BED24 6A00043C */  lui        $a0, %hi(ThePaths)
     /* BEEA8 001BED28 1003A527 */  addiu      $a1, $sp, 0x310
     /* BEEAC 001BED2C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* BEEB0 001BED30 D0038627 */  addiu      $a2, $gp, %gp_rel(D_0066B5C0)
     /* BEEB4 001BED34 D8038727 */  addiu      $a3, $gp, %gp_rel(D_0066B5C8)
-    /* BEEB8 001BED38 A0A5070C */  jal        func_001E9680
+    /* BEEB8 001BED38 A0A5070C */  jal        Find2NodesForCarCreation__9CPathFindF7CVectorP12CNodeAddressP12CNodeAddressb
     /* BEEBC 001BED3C 2D400000 */   daddu     $t0, $zero, $zero
     /* BEEC0 001BED40 1003A2C7 */  lwc1       $f2, 0x310($sp)
     /* BEEC4 001BED44 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

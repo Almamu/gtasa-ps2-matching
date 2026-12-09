@@ -53,7 +53,7 @@ glabel __ct__4CPedFUi
     /* 8FF30 0018FDB0 D80100AE */  sw         $zero, 0x1D8($s0)
     /* 8FF34 0018FDB4 DC0102A6 */  sh         $v0, 0x1DC($s0)
     /* 8FF38 0018FDB8 E00100AE */  sw         $zero, 0x1E0($s0)
-    /* 8FF3C 0018FDBC 4C7D150C */  jal        func_0055F530
+    /* 8FF3C 0018FDBC 4C7D150C */  jal        __ct__23CAEPedSpeechAudioEntityFv
     /* 8FF40 0018FDC0 E40102A6 */   sh        $v0, 0x1E4($s0)
     /* 8FF44 0018FDC4 6600023C */  lui        $v0, %hi(__vt__14CAEAudioEntity)
     /* 8FF48 0018FDC8 6600043C */  lui        $a0, %hi(D_00663090)

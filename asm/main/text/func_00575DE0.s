@@ -197,7 +197,7 @@ glabel ProcessVehicleFlatTyre__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4761F8 00576078 2D206002 */  daddu      $a0, $s3, $zero
     /* 4761FC 0057607C 2D280002 */  daddu      $a1, $s0, $zero
     /* 476200 00576080 06AB0046 */  mov.s      $f12, $f21
-    /* 476204 00576084 74D6150C */  jal        func_005759D0
+    /* 476204 00576084 74D6150C */  jal        PlayFlatTyreSound__21CAEVehicleAudioEntityFsff
     /* 476208 00576088 46A30046 */   mov.s     $f13, $f20
     /* 47620C 0057608C 5000BFDF */  ld         $ra, 0x50($sp)
     /* 476210 00576090 0400B5C7 */  lwc1       $f21, 0x4($sp)

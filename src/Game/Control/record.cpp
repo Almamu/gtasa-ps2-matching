@@ -183,13 +183,9 @@ bool CVehicleRecording::IsPlaybackGoingOnForCar(CVehicle *pCar)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-        {
-            break;
-        }
-    }
+    // the search in the loop's condition: tested at the top, the increment first (0x1F0690)
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
 
     if (C < MAX_PLAYBACKS)
         return true;
@@ -199,13 +195,8 @@ bool CVehicleRecording::IsPlaybackGoingOnForCar(CVehicle *pCar)
 bool CVehicleRecording::IsPlaybackPausedForCar(CVehicle *pCar)
 {
     Int32 C;
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-        {
-            break;
-        }
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
     return false;
 }
 
@@ -213,13 +204,8 @@ void CVehicleRecording::SetPlaybackSpeed(CVehicle *pCar, float Speed)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-        {
-            break;
-        }
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
 
     if (C < MAX_PLAYBACKS)
         PlaybackSpeed[C] = Speed;
@@ -229,11 +215,8 @@ void CVehicleRecording::PausePlaybackRecordedCar(CVehicle *pCar)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-            break;
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
 
     bPlaybackPaused[C] = true;
 }
@@ -242,11 +225,8 @@ void CVehicleRecording::UnpausePlaybackRecordedCar(CVehicle *pCar)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-            break;
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
 
     bPlaybackPaused[C] = false;
 }
@@ -255,11 +235,8 @@ void CVehicleRecording::ChangeCarPlaybackToUseAI(CVehicle *pVeh)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pVeh)
-            break;
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pVeh); C++)
+        ;
 
     bUseCarAI[C] = true;
     pVeh->AutoPilot.Mission = CAutoPilot::MISSION_FOLLOW_RECORDED_PATH;
@@ -273,11 +250,8 @@ void CVehicleRecording::SkipToEndAndStopPlaybackRecordedCar(CVehicle *pCar)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-            break;
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
 
     if (C < MAX_PLAYBACKS)
     {
@@ -477,11 +451,8 @@ void CVehicleRecording::SkipForwardInRecording(CVehicle *pCar, float Dist)
     CVehicleStateEachFrame *pOldState, *pNewState;
     bool bDone;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-            break;
-    }
+    for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
+        ;
 
     bDone = false;
     pNewState = (CVehicleStateEachFrame *)&pPlaybackBuffer[C][PlaybackIndex[C]];

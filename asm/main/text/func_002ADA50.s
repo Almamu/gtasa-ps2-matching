@@ -25,7 +25,7 @@ glabel func_002ADA50
     /* 1ADC00 002ADA80 2A016010 */  beqz       $v1, .L002ADF2C
     /* 1ADC04 002ADA84 00000000 */   nop
   .L002ADA88:
-    /* 1ADC08 002ADA88 880E8393 */  lbu        $v1, %gp_rel(D_0066C078)($gp)
+    /* 1ADC08 002ADA88 880E8393 */  lbu        $v1, %gp_rel(MessageIDString__8CGarages)($gp)
     /* 1ADC0C 002ADA8C 27016014 */  bnez       $v1, .L002ADF2C
     /* 1ADC10 002ADA90 00000000 */   nop
     /* 1ADC14 002ADA94 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)

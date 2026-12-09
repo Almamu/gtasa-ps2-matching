@@ -249,7 +249,7 @@ glabel ProcessVehicleRoadNoise__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 476588 00576408 2D204002 */  daddu      $a0, $s2, $zero
     /* 47658C 0057640C 2D280002 */  daddu      $a1, $s0, $zero
     /* 476590 00576410 06A30046 */  mov.s      $f12, $f20
-    /* 476594 00576414 04D6150C */  jal        func_00575810
+    /* 476594 00576414 04D6150C */  jal        PlayRoadNoiseSound__21CAEVehicleAudioEntityFsff
     /* 476598 00576418 46AB0046 */   mov.s     $f13, $f21
     /* 47659C 0057641C 4000BFDF */  ld         $ra, 0x40($sp)
     /* 4765A0 00576420 0C00B7C7 */  lwc1       $f23, 0xC($sp)

@@ -40,7 +40,7 @@ void FxInterpInfoFloat_c::GetVal(float *values, float t)
     {
         float loopTime = FX_DIV256(m_times[m_numKeys - 1]);
         int32 numMults = (int32)(t / loopTime);
-        t -= loopTime * numMults;
+        t -= numMults * loopTime;  // the count first (0x3D3140)
     }
 
     for (int32 i = 1; i < m_numKeys; i++)
@@ -150,7 +150,7 @@ void FxInterpInfoU255_c::GetVal(float *values, float t)
     {
         float loopTime = FX_DIV256(m_times[m_numKeys - 1]);
         int32 numMults = (int32)(t / loopTime);
-        t -= loopTime * numMults;
+        t -= numMults * loopTime;  // the count first (0x3D3140)
     }
 
     for (int32 i = 1; i < m_numKeys; i++)
@@ -192,7 +192,7 @@ void FxInterpInfo32_c::GetVal(float *values, float t)
     {
         float loopTime = FX_DIV256(m_times[m_numKeys - 1]);
         int32 numMults = (int32)(t / loopTime);
-        t -= loopTime * numMults;
+        t -= numMults * loopTime;  // the count first (0x3D3140)
     }
 
     for (int32 i = 1; i < m_numKeys; i++)
@@ -235,7 +235,7 @@ void FxInterpInfo255_c::GetVal(float *values, float t)
     {
         float loopTime = FX_DIV256(m_times[m_numKeys - 1]);
         int32 numMults = (int32)(t / loopTime);
-        t -= loopTime * numMults;
+        t -= numMults * loopTime;  // the count first (0x3D3140)
     }
 
     for (int32 i = 1; i < m_numKeys; i++)

@@ -21,7 +21,7 @@ glabel func_0018E7F0
     /* 8E990 0018E810 2000B27F */  sq         $s2, 0x20($sp)
     /* 8E994 0018E814 1000B17F */  sq         $s1, 0x10($sp)
     /* 8E998 0018E818 0000B07F */  sq         $s0, 0x0($sp)
-    /* 8E99C 0018E81C 70078393 */  lbu        $v1, %gp_rel(D_0066B960)($gp)
+    /* 8E99C 0018E81C 70078393 */  lbu        $v1, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 8E9A0 0018E820 15016014 */  bnez       $v1, .L0018EC78
     /* 8E9A4 0018E824 2DA08000 */   daddu     $s4, $a0, $zero
     /* 8E9A8 0018E828 7036060C */  jal        ClearAllMessagesDisplayedByGame__9CMessagesFUc

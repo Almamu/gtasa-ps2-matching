@@ -240,7 +240,7 @@ glabel PreRender__7CEntityFv
     /* 12FEA4 0022FD24 20C48397 */  lhu        $v1, %gp_rel(D_00667610)($gp)
     /* 12FEA8 0022FD28 19008314 */  bne        $a0, $v1, .L0022FD90
     /* 12FEAC 0022FD2C 00000000 */   nop
-    /* 12FEB0 0022FD30 EC750B0C */  jal        func_002DD7B0
+    /* 12FEB0 0022FD30 EC750B0C */  jal        DoCollectableEffects__8CPickupsFP7CEntity
     /* 12FEB4 0022FD34 2D204002 */   daddu     $a0, $s2, $zero
     /* 12FEB8 0022FD38 1800438E */  lw         $v1, 0x18($s2)
     /* 12FEBC 0022FD3C 0C006010 */  beqz       $v1, .L0022FD70
@@ -311,7 +311,7 @@ glabel PreRender__7CEntityFv
     /* 12FFA4 0022FE24 01006330 */  andi       $v1, $v1, 0x1
     /* 12FFA8 0022FE28 BD036010 */  beqz       $v1, .L00230D20
     /* 12FFAC 0022FE2C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 12FFB0 0022FE30 DC770B0C */  jal        func_002DDF70
+    /* 12FFB0 0022FE30 DC770B0C */  jal        DoMineEffects__8CPickupsFP7CEntity
     /* 12FFB4 0022FE34 00000000 */   nop
     /* 12FFB8 0022FE38 1800438E */  lw         $v1, 0x18($s2)
     /* 12FFBC 0022FE3C 0C006010 */  beqz       $v1, .L0022FE70

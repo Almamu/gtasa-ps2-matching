@@ -16,16 +16,16 @@ glabel func_002AD550
     /* 1AD6DC 002AD55C 580B868F */  lw         $a2, %gp_rel(m_pVehicleName__4CHud)($gp)
     /* 1AD6E0 002AD560 0600C014 */  bnez       $a2, .L002AD57C
     /* 1AD6E4 002AD564 00000000 */   nop
-    /* 1AD6E8 002AD568 680B80AF */  sw         $zero, %gp_rel(D_0066BD58)($gp)
-    /* 1AD6EC 002AD56C 600B80AF */  sw         $zero, %gp_rel(D_0066BD50)($gp)
-    /* 1AD6F0 002AD570 640B80AF */  sw         $zero, %gp_rel(D_0066BD54)($gp)
+    /* 1AD6E8 002AD568 680B80AF */  sw         $zero, %gp_rel(m_VehicleState__4CHud)($gp)
+    /* 1AD6EC 002AD56C 600B80AF */  sw         $zero, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
+    /* 1AD6F0 002AD570 640B80AF */  sw         $zero, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD6F4 002AD574 30010010 */  b          .L002ADA38
     /* 1AD6F8 002AD578 5C0B80AF */   sw        $zero, %gp_rel(D_0066BD4C)($gp)
   .L002AD57C:
     /* 1AD6FC 002AD57C 5C0B838F */  lw         $v1, %gp_rel(D_0066BD4C)($gp)
     /* 1AD700 002AD580 1F00C310 */  beq        $a2, $v1, .L002AD600
     /* 1AD704 002AD584 00000000 */   nop
-    /* 1AD708 002AD588 680B858F */  lw         $a1, %gp_rel(D_0066BD58)($gp)
+    /* 1AD708 002AD588 680B858F */  lw         $a1, %gp_rel(m_VehicleState__4CHud)($gp)
     /* 1AD70C 002AD58C 04000324 */  addiu      $v1, $zero, 0x4
     /* 1AD710 002AD590 1800A310 */  beq        $a1, $v1, .L002AD5F4
     /* 1AD714 002AD594 04000324 */   addiu     $v1, $zero, 0x4
@@ -42,11 +42,11 @@ glabel func_002AD550
     /* 1AD740 002AD5C0 5C0B86AF */   sw        $a2, %gp_rel(D_0066BD4C)($gp)
   .L002AD5C4:
     /* 1AD744 002AD5C4 240B858F */  lw         $a1, %gp_rel(m_ZoneState__4CHud)($gp)
-    /* 1AD748 002AD5C8 680B84AF */  sw         $a0, %gp_rel(D_0066BD58)($gp)
-    /* 1AD74C 002AD5CC 600B80AF */  sw         $zero, %gp_rel(D_0066BD50)($gp)
-    /* 1AD750 002AD5D0 640B80AF */  sw         $zero, %gp_rel(D_0066BD54)($gp)
+    /* 1AD748 002AD5C8 680B84AF */  sw         $a0, %gp_rel(m_VehicleState__4CHud)($gp)
+    /* 1AD74C 002AD5CC 600B80AF */  sw         $zero, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
+    /* 1AD750 002AD5D0 640B80AF */  sw         $zero, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD754 002AD5D4 0300A310 */  beq        $a1, $v1, .L002AD5E4
-    /* 1AD758 002AD5D8 6C0B86AF */   sw        $a2, %gp_rel(D_0066BD5C)($gp)
+    /* 1AD758 002AD5D8 6C0B86AF */   sw        $a2, %gp_rel(m_pVehicleNameToPrint__4CHud)($gp)
     /* 1AD75C 002AD5DC 0700A414 */  bne        $a1, $a0, .L002AD5FC
     /* 1AD760 002AD5E0 00000000 */   nop
   .L002AD5E4:
@@ -56,12 +56,12 @@ glabel func_002AD550
   .L002AD5F0:
     /* 1AD770 002AD5F0 04000324 */  addiu      $v1, $zero, 0x4
   .L002AD5F4:
-    /* 1AD774 002AD5F4 600B80AF */  sw         $zero, %gp_rel(D_0066BD50)($gp)
-    /* 1AD778 002AD5F8 680B83AF */  sw         $v1, %gp_rel(D_0066BD58)($gp)
+    /* 1AD774 002AD5F4 600B80AF */  sw         $zero, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
+    /* 1AD778 002AD5F8 680B83AF */  sw         $v1, %gp_rel(m_VehicleState__4CHud)($gp)
   .L002AD5FC:
     /* 1AD77C 002AD5FC 5C0B86AF */  sw         $a2, %gp_rel(D_0066BD4C)($gp)
   .L002AD600:
-    /* 1AD780 002AD600 680B848F */  lw         $a0, %gp_rel(D_0066BD58)($gp)
+    /* 1AD780 002AD600 680B848F */  lw         $a0, %gp_rel(m_VehicleState__4CHud)($gp)
     /* 1AD784 002AD604 0C018010 */  beqz       $a0, .L002ADA38
     /* 1AD788 002AD608 01000324 */   addiu     $v1, $zero, 0x1
     /* 1AD78C 002AD60C 91008310 */  beq        $a0, $v1, .L002AD854
@@ -93,7 +93,7 @@ glabel func_002AD550
     /* 1AD7F0 002AD670 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AD7F4 002AD674 00080544 */  mfc1       $a1, $f1
     /* 1AD7F8 002AD678 08000010 */  b          .L002AD69C
-    /* 1AD7FC 002AD67C 640B848F */   lw        $a0, %gp_rel(D_0066BD54)($gp)
+    /* 1AD7FC 002AD67C 640B848F */   lw        $a0, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
   .L002AD680:
     /* 1AD800 002AD680 41080046 */  sub.s      $f1, $f1, $f0
     /* 1AD804 002AD684 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -101,22 +101,22 @@ glabel func_002AD550
     /* 1AD80C 002AD68C 00080544 */  mfc1       $a1, $f1
     /* 1AD810 002AD690 00000000 */  nop
     /* 1AD814 002AD694 2528A300 */  or         $a1, $a1, $v1
-    /* 1AD818 002AD698 640B848F */  lw         $a0, %gp_rel(D_0066BD54)($gp)
+    /* 1AD818 002AD698 640B848F */  lw         $a0, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
   .L002AD69C:
     /* 1AD81C 002AD69C 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 1AD820 002AD6A0 00008344 */  mtc1       $v1, $f0
     /* 1AD824 002AD6A4 21188500 */  addu       $v1, $a0, $a1
-    /* 1AD828 002AD6A8 640B83AF */  sw         $v1, %gp_rel(D_0066BD54)($gp)
-    /* 1AD82C 002AD6AC 640B81C7 */  lwc1       $f1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD828 002AD6A8 640B83AF */  sw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
+    /* 1AD82C 002AD6AC 640B81C7 */  lwc1       $f1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD830 002AD6B0 60088046 */  cvt.s.w    $f1, $f1
     /* 1AD834 002AD6B4 36080046 */  c.le.s     $f1, $f0
     /* 1AD838 002AD6B8 04000145 */  bc1t       .L002AD6CC
     /* 1AD83C 002AD6BC E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 1AD840 002AD6C0 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1AD844 002AD6C4 640B84AF */  sw         $a0, %gp_rel(D_0066BD54)($gp)
-    /* 1AD848 002AD6C8 680B83AF */  sw         $v1, %gp_rel(D_0066BD58)($gp)
+    /* 1AD844 002AD6C4 640B84AF */  sw         $a0, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
+    /* 1AD848 002AD6C8 680B83AF */  sw         $v1, %gp_rel(m_VehicleState__4CHud)($gp)
   .L002AD6CC:
-    /* 1AD84C 002AD6CC 640B82C7 */  lwc1       $f2, %gp_rel(D_0066BD54)($gp)
+    /* 1AD84C 002AD6CC 640B82C7 */  lwc1       $f2, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD850 002AD6D0 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 1AD854 002AD6D4 00088344 */  mtc1       $v1, $f1
     /* 1AD858 002AD6D8 7F43033C */  lui        $v1, (0x437F0000 >> 16)
@@ -144,7 +144,7 @@ glabel func_002AD550
     /* 1AD8AC 002AD72C 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AD8B0 002AD730 00080444 */  mfc1       $a0, $f1
     /* 1AD8B4 002AD734 08000010 */  b          .L002AD758
-    /* 1AD8B8 002AD738 640B838F */   lw        $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD8B8 002AD738 640B838F */   lw        $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
   .L002AD73C:
     /* 1AD8BC 002AD73C 41080046 */  sub.s      $f1, $f1, $f0
     /* 1AD8C0 002AD740 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -152,17 +152,17 @@ glabel func_002AD550
     /* 1AD8C8 002AD748 00080444 */  mfc1       $a0, $f1
     /* 1AD8CC 002AD74C 00000000 */  nop
     /* 1AD8D0 002AD750 25208300 */  or         $a0, $a0, $v1
-    /* 1AD8D4 002AD754 640B838F */  lw         $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD8D4 002AD754 640B838F */  lw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
   .L002AD758:
     /* 1AD8D8 002AD758 23186400 */  subu       $v1, $v1, $a0
-    /* 1AD8DC 002AD75C 640B83AF */  sw         $v1, %gp_rel(D_0066BD54)($gp)
-    /* 1AD8E0 002AD760 640B838F */  lw         $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD8DC 002AD75C 640B83AF */  sw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
+    /* 1AD8E0 002AD760 640B838F */  lw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD8E4 002AD764 03006104 */  bgez       $v1, .L002AD774
     /* 1AD8E8 002AD768 00000000 */   nop
-    /* 1AD8EC 002AD76C 640B80AF */  sw         $zero, %gp_rel(D_0066BD54)($gp)
-    /* 1AD8F0 002AD770 680B80AF */  sw         $zero, %gp_rel(D_0066BD58)($gp)
+    /* 1AD8EC 002AD76C 640B80AF */  sw         $zero, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
+    /* 1AD8F0 002AD770 680B80AF */  sw         $zero, %gp_rel(m_VehicleState__4CHud)($gp)
   .L002AD774:
-    /* 1AD8F4 002AD774 640B82C7 */  lwc1       $f2, %gp_rel(D_0066BD54)($gp)
+    /* 1AD8F4 002AD774 640B82C7 */  lwc1       $f2, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD8F8 002AD778 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 1AD8FC 002AD77C 00088344 */  mtc1       $v1, $f1
     /* 1AD900 002AD780 7F43033C */  lui        $v1, (0x437F0000 >> 16)
@@ -190,7 +190,7 @@ glabel func_002AD550
     /* 1AD954 002AD7D4 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AD958 002AD7D8 00080444 */  mfc1       $a0, $f1
     /* 1AD95C 002AD7DC 08000010 */  b          .L002AD800
-    /* 1AD960 002AD7E0 640B838F */   lw        $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD960 002AD7E0 640B838F */   lw        $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
   .L002AD7E4:
     /* 1AD964 002AD7E4 41080046 */  sub.s      $f1, $f1, $f0
     /* 1AD968 002AD7E8 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -198,20 +198,20 @@ glabel func_002AD550
     /* 1AD970 002AD7F0 00080444 */  mfc1       $a0, $f1
     /* 1AD974 002AD7F4 00000000 */  nop
     /* 1AD978 002AD7F8 25208300 */  or         $a0, $a0, $v1
-    /* 1AD97C 002AD7FC 640B838F */  lw         $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD97C 002AD7FC 640B838F */  lw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
   .L002AD800:
     /* 1AD980 002AD800 23186400 */  subu       $v1, $v1, $a0
-    /* 1AD984 002AD804 640B83AF */  sw         $v1, %gp_rel(D_0066BD54)($gp)
-    /* 1AD988 002AD808 640B838F */  lw         $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1AD984 002AD804 640B83AF */  sw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
+    /* 1AD988 002AD808 640B838F */  lw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD98C 002AD80C 06006104 */  bgez       $v1, .L002AD828
     /* 1AD990 002AD810 02000324 */   addiu     $v1, $zero, 0x2
-    /* 1AD994 002AD814 640B80AF */  sw         $zero, %gp_rel(D_0066BD54)($gp)
-    /* 1AD998 002AD818 680B83AF */  sw         $v1, %gp_rel(D_0066BD58)($gp)
+    /* 1AD994 002AD814 640B80AF */  sw         $zero, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
+    /* 1AD998 002AD818 680B83AF */  sw         $v1, %gp_rel(m_VehicleState__4CHud)($gp)
     /* 1AD99C 002AD81C 5C0B838F */  lw         $v1, %gp_rel(D_0066BD4C)($gp)
-    /* 1AD9A0 002AD820 600B80AF */  sw         $zero, %gp_rel(D_0066BD50)($gp)
-    /* 1AD9A4 002AD824 6C0B83AF */  sw         $v1, %gp_rel(D_0066BD5C)($gp)
+    /* 1AD9A0 002AD820 600B80AF */  sw         $zero, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
+    /* 1AD9A4 002AD824 6C0B83AF */  sw         $v1, %gp_rel(m_pVehicleNameToPrint__4CHud)($gp)
   .L002AD828:
-    /* 1AD9A8 002AD828 640B82C7 */  lwc1       $f2, %gp_rel(D_0066BD54)($gp)
+    /* 1AD9A8 002AD828 640B82C7 */  lwc1       $f2, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1AD9AC 002AD82C 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 1AD9B0 002AD830 00088344 */  mtc1       $v1, $f1
     /* 1AD9B4 002AD834 7F43033C */  lui        $v1, (0x437F0000 >> 16)
@@ -223,7 +223,7 @@ glabel func_002AD550
     /* 1AD9CC 002AD84C 10000010 */  b          .L002AD890
     /* 1AD9D0 002AD850 02050146 */   mul.s     $f20, $f0, $f1
   .L002AD854:
-    /* 1AD9D4 002AD854 600B81C7 */  lwc1       $f1, %gp_rel(D_0066BD50)($gp)
+    /* 1AD9D4 002AD854 600B81C7 */  lwc1       $f1, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
     /* 1AD9D8 002AD858 B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 1AD9DC 002AD85C 00008344 */  mtc1       $v1, $f0
     /* 1AD9E0 002AD860 00000000 */  nop
@@ -234,8 +234,8 @@ glabel func_002AD550
     /* 1AD9F4 002AD874 7F43033C */   lui       $v1, (0x437F0000 >> 16)
     /* 1AD9F8 002AD878 03000424 */  addiu      $a0, $zero, 0x3
     /* 1AD9FC 002AD87C E8030324 */  addiu      $v1, $zero, 0x3E8
-    /* 1ADA00 002AD880 680B84AF */  sw         $a0, %gp_rel(D_0066BD58)($gp)
-    /* 1ADA04 002AD884 640B83AF */  sw         $v1, %gp_rel(D_0066BD54)($gp)
+    /* 1ADA00 002AD880 680B84AF */  sw         $a0, %gp_rel(m_VehicleState__4CHud)($gp)
+    /* 1ADA04 002AD884 640B83AF */  sw         $v1, %gp_rel(m_VehicleFadeTimer__4CHud)($gp)
     /* 1ADA08 002AD888 7F43033C */  lui        $v1, (0x437F0000 >> 16)
   .L002AD88C:
     /* 1ADA0C 002AD88C 00A08344 */  mtc1       $v1, $f20
@@ -260,7 +260,7 @@ glabel func_002AD550
     /* 1ADA54 002AD8D4 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1ADA58 002AD8D8 00080344 */  mfc1       $v1, $f1
     /* 1ADA5C 002AD8DC 08000010 */  b          .L002AD900
-    /* 1ADA60 002AD8E0 600B828F */   lw        $v0, %gp_rel(D_0066BD50)($gp)
+    /* 1ADA60 002AD8E0 600B828F */   lw        $v0, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
   .L002AD8E4:
     /* 1ADA64 002AD8E4 41080046 */  sub.s      $f1, $f1, $f0
     /* 1ADA68 002AD8E8 0080023C */  lui        $v0, (0x80000000 >> 16)
@@ -268,12 +268,12 @@ glabel func_002AD550
     /* 1ADA70 002AD8F0 00080344 */  mfc1       $v1, $f1
     /* 1ADA74 002AD8F4 00000000 */  nop
     /* 1ADA78 002AD8F8 25186200 */  or         $v1, $v1, $v0
-    /* 1ADA7C 002AD8FC 600B828F */  lw         $v0, %gp_rel(D_0066BD50)($gp)
+    /* 1ADA7C 002AD8FC 600B828F */  lw         $v0, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
   .L002AD900:
     /* 1ADA80 002AD900 01000424 */  addiu      $a0, $zero, 0x1
     /* 1ADA84 002AD904 21104300 */  addu       $v0, $v0, $v1
     /* 1ADA88 002AD908 30A30A0C */  jal        func_002A8CC0
-    /* 1ADA8C 002AD90C 600B82AF */   sw        $v0, %gp_rel(D_0066BD50)($gp)
+    /* 1ADA8C 002AD90C 600B82AF */   sw        $v0, %gp_rel(m_VehicleNameTimer__4CHud)($gp)
     /* 1ADA90 002AD910 2D200000 */  daddu      $a0, $zero, $zero
     /* 1ADA94 002AD914 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1ADA98 002AD918 2D280000 */   daddu     $a1, $zero, $zero
@@ -348,7 +348,7 @@ glabel func_002AD550
     /* 1ADB9C 002ADA1C 00608344 */  mtc1       $v1, $f12
     /* 1ADBA0 002ADA20 00688244 */  mtc1       $v0, $f13
     /* 1ADBA4 002ADA24 C49B0A0C */  jal        PrintString__5CFontFffPc
-    /* 1ADBA8 002ADA28 6C0B848F */   lw        $a0, %gp_rel(D_0066BD5C)($gp)
+    /* 1ADBA8 002ADA28 6C0B848F */   lw        $a0, %gp_rel(m_pVehicleNameToPrint__4CHud)($gp)
   .L002ADA2C:
     /* 1ADBAC 002ADA2C 00608044 */  mtc1       $zero, $f12
     /* 1ADBB0 002ADA30 78A20A0C */  jal        func_002A89E0

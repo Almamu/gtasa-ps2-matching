@@ -1018,7 +1018,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 3125C 001310DC C09A8827 */   addiu     $t0, $gp, %gp_rel(D_00664CB0)
     /* 31260 001310E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 31264 001310E4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 31268 001310E8 88AF090C */  jal        func_0026BE20
+    /* 31268 001310E8 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 3126C 001310EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 31270 001310F0 4C90090C */  jal        FindPlayerPed__Fi
     /* 31274 001310F4 FFFF0424 */   addiu     $a0, $zero, -0x1

@@ -577,7 +577,7 @@ glabel func_0032FF10
     /* 2308C8 00330748 0000508C */  lw         $s0, 0x0($v0)
     /* 2308CC 0033074C 04CC080C */  jal        ChangeDir__8CFileMgrFPCc
     /* 2308D0 00330750 F8C68427 */   addiu     $a0, $gp, %gp_rel(D_006678E8)
-    /* 2308D4 00330754 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
+    /* 2308D4 00330754 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 2308D8 00330758 3B004010 */  beqz       $v0, .L00330848
     /* 2308DC 0033075C 8900053C */   lui       $a1, %hi(_overlay_load)
     /* 2308E0 00330760 00C78427 */  addiu      $a0, $gp, %gp_rel(D_006678F0)
@@ -592,7 +592,7 @@ glabel func_0032FF10
     /* 230900 00330780 2D200000 */   daddu     $a0, $zero, $zero
     /* 230904 00330784 245E0F0C */  jal        func_003D7890
     /* 230908 00330788 00000000 */   nop
-    /* 23090C 0033078C 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
+    /* 23090C 0033078C 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 230910 00330790 7000043C */  lui        $a0, %hi(gString)
     /* 230914 00330794 6000053C */  lui        $a1, %hi(D_00600260)
     /* 230918 00330798 00F78424 */  addiu      $a0, $a0, %lo(gString)
@@ -644,7 +644,7 @@ glabel func_0032FF10
   .L00330848:
     /* 2309C8 00330848 04CC080C */  jal        ChangeDir__8CFileMgrFPCc
     /* 2309CC 0033084C 08C78427 */   addiu     $a0, $gp, %gp_rel(D_006678F8)
-    /* 2309D0 00330850 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
+    /* 2309D0 00330850 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 2309D4 00330854 20004014 */  bnez       $v0, .L003308D8
     /* 2309D8 00330858 6000043C */   lui       $a0, %hi(D_00600270)
     /* 2309DC 0033085C 0CC78527 */  addiu      $a1, $gp, %gp_rel(D_006678FC)

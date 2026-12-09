@@ -132,8 +132,8 @@ glabel __dt__4CPedFv
     /* 90E00 00190C80 A4022326 */  addiu      $v1, $s1, 0x2A4
     /* 90E04 00190C84 0C006010 */  beqz       $v1, .L00190CB8
     /* 90E08 00190C88 34012226 */   addiu     $v0, $s1, 0x134
-    /* 90E0C 00190C8C 6600023C */  lui        $v0, %hi(D_00662FF0)
-    /* 90E10 00190C90 F02F4224 */  addiu      $v0, $v0, %lo(D_00662FF0)
+    /* 90E0C 00190C8C 6600023C */  lui        $v0, %hi(__vt__23CAEPedSpeechAudioEntity)
+    /* 90E10 00190C90 F02F4224 */  addiu      $v0, $v0, %lo(__vt__23CAEPedSpeechAudioEntity)
     /* 90E14 00190C94 07006010 */  beqz       $v1, .L00190CB4
     /* 90E18 00190C98 A40222AE */   sw        $v0, 0x2A4($s1)
     /* 90E1C 00190C9C 6600023C */  lui        $v0, %hi(__vt__14CAEAudioEntity)

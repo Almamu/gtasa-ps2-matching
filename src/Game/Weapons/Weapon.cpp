@@ -3226,38 +3226,39 @@ void CWeapon::StopWeaponEffect()
 
 float CWeapon::TargetWeaponRangeMultiplier(CEntity *pTarget, CEntity *pOwner)
 {
-    if (pTarget && pOwner)
+    // the PS2 returns early without the pair (0x13F144)
+    if (pTarget == NULL || pOwner == NULL)
+        return 1.0f;
+
+    if (pTarget->GetIsTypeVehicle())
     {
-        if (pTarget->GetIsTypeVehicle())
+        CVehicle *pVeh = (CVehicle *)pTarget;
+        if (pVeh->GetBaseVehicleType() != VEHICLE_TYPE_BIKE)
+            return 3.0f;
+    }
+    if (pTarget->GetIsTypePed())
+    {
+        CPed *pPed = (CPed *)pTarget;
+        if (pPed->m_pMyVehicle)
         {
-            CVehicle *pVeh = (CVehicle *)pTarget;
+            if (pPed->m_pMyVehicle->GetBaseVehicleType() != VEHICLE_TYPE_BIKE)
+                return 3.0f;
+        }
+        if (pPed->m_pAttachToEntity && pPed->m_pAttachToEntity->GetIsTypeVehicle())
+        {
+            CVehicle *pVeh = (CVehicle *)pPed->m_pAttachToEntity;
             if (pVeh->GetBaseVehicleType() != VEHICLE_TYPE_BIKE)
                 return 3.0f;
         }
-        if (pTarget->GetType() == ENTITY_TYPE_PED)
-        {
-            CPed *pPed = (CPed *)pTarget;
-            if (pPed->m_pMyVehicle)
-            {
-                if (pPed->m_pMyVehicle->GetBaseVehicleType() != VEHICLE_TYPE_BIKE)
-                    return 3.0f;
-            }
-            if (pPed->m_pAttachToEntity && pPed->m_pAttachToEntity->GetIsTypeVehicle())
-            {
-                CVehicle *pVeh = (CVehicle *)pPed->m_pAttachToEntity;
-                if (pVeh->GetBaseVehicleType() != VEHICLE_TYPE_BIKE)
-                    return 3.0f;
-            }
-        }
+    }
 
-        if (pOwner->GetIsTypePed() && ((CPed *)pOwner)->IsPlayer())
-        {
-            // two ifs here, where Android has one ?: (and the ped test isn't an else): the 3.0f returns share one block
-            if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TWOPLAYER_IN_CAR_AND_SHOOTING)
-                return 2.0f;
-            if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_HELICANNON_1STPERSON)
-                return 3.0f;
-        }
+    if (pOwner->GetIsTypePed() && ((CPed *)pOwner)->IsPlayer())
+    {
+        // two ifs here, where Android has one ?: (and the ped test isn't an else): the 3.0f returns share one block
+        if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TWOPLAYER_IN_CAR_AND_SHOOTING)
+            return 2.0f;
+        if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_HELICANNON_1STPERSON)
+            return 3.0f;
     }
     return 1.0f;
 }

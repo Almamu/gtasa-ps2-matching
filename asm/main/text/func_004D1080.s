@@ -3393,7 +3393,7 @@ glabel func_004D1080
     /* 3D4220 004D40A0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3D4224 004D40A4 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D4228 004D40A8 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 3D422C 004D40AC 209F090C */  jal        func_00267C80
+    /* 3D422C 004D40AC 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 3D4230 004D40B0 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 3D4234 004D40B4 2D884000 */  daddu      $s1, $v0, $zero
     /* 3D4238 004D40B8 FFFF0224 */  addiu      $v0, $zero, -0x1

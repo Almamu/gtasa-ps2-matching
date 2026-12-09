@@ -3140,7 +3140,7 @@ glabel func_003102A0
     /* 213100 00312F80 B0E0278C */  lw         $a3, %lo(ScriptParams)($at)
     /* 213104 00312F84 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 213108 00312F88 B4E0288C */  lw         $t0, %lo(D_006FE0B4)($at)
-    /* 21310C 00312F8C D833060C */  jal        func_0018CF60
+    /* 21310C 00312F8C D833060C */  jal        AddBigMessageWithNumber__9CMessagesFPcUiUsiiiiii
     /* 213110 00312F90 FFFF4630 */   andi      $a2, $v0, 0xFFFF
     /* 213114 00312F94 6001A427 */  addiu      $a0, $sp, 0x160
     /* 213118 00312F98 FFFF0524 */  addiu      $a1, $zero, -0x1

@@ -117,7 +117,7 @@ glabel func_0088EB60
     /* 1360 0088ECE0 5C0040C6 */  lwc1       $f0, 0x5C($s2)
     /* 1364 0088ECE4 D000A0E7 */  swc1       $f0, 0xD0($sp)
     /* 1368 0088ECE8 0000C2E6 */  swc1       $f2, 0x0($s6)
-    /* 136C 0088ECEC A423120C */  jal        func_00488E90
+    /* 136C 0088ECEC A423120C */  jal        CreateMatFromVec__4Fx_cFP11RwMatrixTagP7CVectorP7CVector
     /* 1370 0088ECF0 0000E1E6 */   swc1      $f1, 0x0($s7)
     /* 1374 0088ECF4 2C00438E */  lw         $v1, 0x2C($s2)
     /* 1378 0088ECF8 2F006018 */  blez       $v1, .L0088EDB8

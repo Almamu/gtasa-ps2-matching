@@ -195,7 +195,7 @@ glabel ProcessDummyVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4708E4 00570764 00608044 */  mtc1       $zero, $f12
   .L00570768:
     /* 4708E8 00570768 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4708EC 0057076C DCCC150C */  jal        func_00573370
+    /* 4708EC 0057076C DCCC150C */  jal        ProcessDummyStateTransition__21CAEVehicleAudioEntityFsfR14cVehicleParams
     /* 4708F0 00570770 2D300002 */   daddu     $a2, $s0, $zero
     /* 4708F4 00570774 00000000 */  nop
   .L00570778:

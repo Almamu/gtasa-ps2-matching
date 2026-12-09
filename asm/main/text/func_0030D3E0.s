@@ -402,7 +402,7 @@ glabel func_0030D3E0
   .L0030D970:
     /* 20DAF0 0030D970 A8DE070C */  jal        func_001F7AA0
     /* 20DAF4 0030D974 2D204002 */   daddu     $a0, $s2, $zero
-    /* 20DAF8 0030D978 209F090C */  jal        func_00267C80
+    /* 20DAF8 0030D978 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 20DAFC 0030D97C 2D204000 */   daddu     $a0, $v0, $zero
     /* 20DB00 0030D980 05000424 */  addiu      $a0, $zero, 0x5
     /* 20DB04 0030D984 7000A527 */  addiu      $a1, $sp, 0x70
@@ -446,7 +446,7 @@ glabel func_0030D3E0
   .L0030DA18:
     /* 20DB98 0030DA18 A8DE070C */  jal        func_001F7AA0
     /* 20DB9C 0030DA1C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 20DBA0 0030DA20 209F090C */  jal        func_00267C80
+    /* 20DBA0 0030DA20 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 20DBA4 0030DA24 2D204000 */   daddu     $a0, $v0, $zero
     /* 20DBA8 0030DA28 04000424 */  addiu      $a0, $zero, 0x4
     /* 20DBAC 0030DA2C 6000A527 */  addiu      $a1, $sp, 0x60

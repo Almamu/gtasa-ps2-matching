@@ -741,7 +741,7 @@ glabel func_00318A00
     /* 21960C 0031948C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 219610 00319490 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 219614 00319494 B0E0278C */  lw         $a3, %lo(ScriptParams)($at)
-    /* 219618 00319498 D833060C */  jal        func_0018CF60
+    /* 219618 00319498 D833060C */  jal        AddBigMessageWithNumber__9CMessagesFPcUiUsiiiiii
     /* 21961C 0031949C FFFF4630 */   andi      $a2, $v0, 0xFFFF
     /* 219620 003194A0 17010010 */  b          .L00319900
     /* 219624 003194A4 2D100000 */   daddu     $v0, $zero, $zero
@@ -771,7 +771,7 @@ glabel func_00318A00
     /* 219680 00319500 B8E02694 */  lhu        $a2, %lo(D_006FE0B8)($at)
     /* 219684 00319504 7000013C */  lui        $at, %hi(ScriptParams)
     /* 219688 00319508 B0E0278C */  lw         $a3, %lo(ScriptParams)($at)
-    /* 21968C 0031950C E832060C */  jal        func_0018CBA0
+    /* 21968C 0031950C E832060C */  jal        AddMessageWithNumber__9CMessagesFPcUiUsiiiiiib
     /* 219690 00319510 2D580001 */   daddu     $t3, $t0, $zero
     /* 219694 00319514 01000324 */  addiu      $v1, $zero, 0x1
     /* 219698 00319518 2D100000 */  daddu      $v0, $zero, $zero
@@ -804,7 +804,7 @@ glabel func_00318A00
     /* 219700 00319580 B8E02694 */  lhu        $a2, %lo(D_006FE0B8)($at)
     /* 219704 00319584 7000013C */  lui        $at, %hi(ScriptParams)
     /* 219708 00319588 B0E0278C */  lw         $a3, %lo(ScriptParams)($at)
-    /* 21970C 0031958C 7833060C */  jal        func_0018CDE0
+    /* 21970C 0031958C 7833060C */  jal        AddMessageJumpQWithNumber__9CMessagesFPcUiUsiiiiiib
     /* 219710 00319590 2D580001 */   daddu     $t3, $t0, $zero
     /* 219714 00319594 01000324 */  addiu      $v1, $zero, 0x1
     /* 219718 00319598 2D100000 */  daddu      $v0, $zero, $zero

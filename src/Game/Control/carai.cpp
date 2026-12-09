@@ -231,9 +231,10 @@ float CCarAI::GetCarToGoToCoors(CVehicle *pVehicle, CVector *pTargetCoors, const
 {
     switch (pVehicle->AutoPilot.Mission)
     {
+    // the PS2 compares 50, 46, 49, 45: this order from the last case up (0x1BC57C)
     case CAutoPilot::MISSION_PARK_PERPENDICULAR:
-    case CAutoPilot::MISSION_PARK_PARALLEL:
     case CAutoPilot::MISSION_PARK_PERPENDICULAR_2:
+    case CAutoPilot::MISSION_PARK_PARALLEL:
     case CAutoPilot::MISSION_PARK_PARALLEL_2:
         return CMaths::Sqrt(
             (pVehicle->GetPosition().x - pTargetCoors->x) * (pVehicle->GetPosition().x - pTargetCoors->x) +
@@ -250,10 +251,11 @@ float CCarAI::GetCarToGoToCoors(CVehicle *pVehicle, CVector *pTargetCoors, const
                 pVehicle->AutoPilot.CruiseSpeed = CARAI_GOTO_CRUISE_SPEED;
             pVehicle->AutoPilot.LastTimeNotStuck = CTimer::GetTimeInMilliseconds();
             if (pVehicle->GetStatus() != STATUS_GHOST) pVehicle->SetStatus(STATUS_PHYSICS);
-            pVehicle->AutoPilot.Mission =
-                CCarCtrl::JoinCarWithRoadSystemGotoCoors(pVehicle, *pTargetCoors, false, false)
-                    ? CAutoPilot::MISSION_GOTOCOORDINATES_STRAIGHTLINE
-                    : CAutoPilot::MISSION_GOTOCOORDINATES;
+            // a store in each branch (0x1BC774)
+            if (CCarCtrl::JoinCarWithRoadSystemGotoCoors(pVehicle, *pTargetCoors, false, false))
+                pVehicle->AutoPilot.Mission = CAutoPilot::MISSION_GOTOCOORDINATES_STRAIGHTLINE;
+            else
+                pVehicle->AutoPilot.Mission = CAutoPilot::MISSION_GOTOCOORDINATES;
         }
         break;
     }
@@ -303,9 +305,10 @@ float CCarAI::GetCarToGoToCoorsAccurate(CVehicle *pVehicle, CVector *pTargetCoor
             pVehicle->AutoPilot.CruiseSpeed = CARAI_GOTO_CRUISE_SPEED;
         pVehicle->AutoPilot.LastTimeNotStuck = CTimer::GetTimeInMilliseconds();
         if (pVehicle->GetStatus() != STATUS_GHOST) pVehicle->SetStatus(STATUS_PHYSICS);
-        pVehicle->AutoPilot.Mission = CCarCtrl::JoinCarWithRoadSystemGotoCoors(pVehicle, *pTargetCoors, false, false)
-                                          ? CAutoPilot::MISSION_GOTOCOORDINATES_STRAIGHTLINE_ACCURATE
-                                          : CAutoPilot::MISSION_GOTOCOORDINATES_ACCURATE;
+        if (CCarCtrl::JoinCarWithRoadSystemGotoCoors(pVehicle, *pTargetCoors, false, false))  // a store each
+            pVehicle->AutoPilot.Mission = CAutoPilot::MISSION_GOTOCOORDINATES_STRAIGHTLINE_ACCURATE;
+        else
+            pVehicle->AutoPilot.Mission = CAutoPilot::MISSION_GOTOCOORDINATES_ACCURATE;
     }
     return CMaths::Sqrt((pVehicle->GetPosition().x - pTargetCoors->x) * (pVehicle->GetPosition().x - pTargetCoors->x) +
                         (pVehicle->GetPosition().y - pTargetCoors->y) * (pVehicle->GetPosition().y - pTargetCoors->y));

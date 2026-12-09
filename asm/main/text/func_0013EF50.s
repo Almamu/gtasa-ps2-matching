@@ -66,7 +66,7 @@ glabel DoWeaponEffect__7CWeaponF7CVector7CVector
     /* 3F198 0013F018 6000A527 */  addiu      $a1, $sp, 0x60
     /* 3F19C 0013F01C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 3F1A0 0013F020 E000A627 */  addiu      $a2, $sp, 0xE0
-    /* 3F1A4 0013F024 A423120C */  jal        func_00488E90
+    /* 3F1A4 0013F024 A423120C */  jal        CreateMatFromVec__4Fx_cFP11RwMatrixTagP7CVectorP7CVector
     /* 3F1A8 0013F028 D000A727 */   addiu     $a3, $sp, 0xD0
     /* 3F1AC 0013F02C 8400043C */  lui        $a0, %hi(g_fxMan)
     /* 3F1B0 0013F030 A000A527 */  addiu      $a1, $sp, 0xA0
@@ -100,7 +100,7 @@ glabel DoWeaponEffect__7CWeaponF7CVector7CVector
     /* 3F21C 0013F09C 2000A527 */  addiu      $a1, $sp, 0x20
     /* 3F220 0013F0A0 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 3F224 0013F0A4 E000A627 */  addiu      $a2, $sp, 0xE0
-    /* 3F228 0013F0A8 A423120C */  jal        func_00488E90
+    /* 3F228 0013F0A8 A423120C */  jal        CreateMatFromVec__4Fx_cFP11RwMatrixTagP7CVectorP7CVector
     /* 3F22C 0013F0AC D000A727 */   addiu     $a3, $sp, 0xD0
     /* 3F230 0013F0B0 1800048E */  lw         $a0, 0x18($s0)
     /* 3F234 0013F0B4 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag

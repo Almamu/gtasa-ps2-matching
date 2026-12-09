@@ -131,7 +131,7 @@ glabel func_0041AC60
     /* 31AF94 0041AE14 2D280000 */   daddu     $a1, $zero, $zero
     /* 31AF98 0041AE18 BC7A0B0C */  jal        func_002DEAF0
     /* 31AF9C 0041AE1C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 31AFA0 0041AE20 207A0B0C */  jal        func_002DE880
+    /* 31AFA0 0041AE20 207A0B0C */  jal        CreateDeadPedMoney__4CPedFv
     /* 31AFA4 0041AE24 2D204002 */   daddu     $a0, $s2, $zero
   .L0041AE28:
     /* 31AFA8 0041AE28 0C006292 */  lbu        $v0, 0xC($s3)

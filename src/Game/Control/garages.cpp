@@ -1514,8 +1514,13 @@ bool CGarage::IsStaticPlayerCarEntirelyInside()
 
     pCar = (CAutomobile *)FindPlayerVehicle();
 
-    if (pCar->GetPosition().x < MinX || pCar->GetPosition().x > MaxX || pCar->GetPosition().y < MinY ||
-        pCar->GetPosition().y > MaxY)
+    if (pCar->GetPosition().x < MinX)
+        return false;
+    if (pCar->GetPosition().x > MaxX)
+        return false;
+    if (pCar->GetPosition().y < MinY)
+        return false;
+    if (pCar->GetPosition().y > MaxY)
         return false;
 
     SpeedX = ABS(pCar->m_vecMoveSpeed.x);
@@ -1538,9 +1543,18 @@ bool CGarage::IsStaticPlayerCarEntirelyInside()
 
 bool CGarage::IsEntityEntirelyInside3D(CEntity *pEntity, float Margin)
 {
-    if (pEntity->GetPosition().x < MinX - Margin || pEntity->GetPosition().x > MaxX + Margin ||
-        pEntity->GetPosition().y < MinY - Margin || pEntity->GetPosition().y > MaxY + Margin ||
-        pEntity->GetPosition().z < BaseZ - Margin || pEntity->GetPosition().z > CeilingZ + Margin)
+    // a return of its own for each bound, as IsEntityTouching3D's
+    if (pEntity->GetPosition().x < MinX - Margin)
+        return false;
+    if (pEntity->GetPosition().x > MaxX + Margin)
+        return false;
+    if (pEntity->GetPosition().y < MinY - Margin)
+        return false;
+    if (pEntity->GetPosition().y > MaxY + Margin)
+        return false;
+    if (pEntity->GetPosition().z < BaseZ - Margin)
+        return false;
+    if (pEntity->GetPosition().z > CeilingZ + Margin)
         return false;
 
     Int16 ColSphere;
@@ -1629,9 +1643,18 @@ bool CGarage::IsEntityTouching3D(CEntity *pEntity)
 {
     float Radius = pEntity->GetBoundRadius();
 
-    if (pEntity->GetPosition().x < MinX - Radius || pEntity->GetPosition().x > MaxX + Radius ||
-        pEntity->GetPosition().y < MinY - Radius || pEntity->GetPosition().y > MaxY + Radius ||
-        pEntity->GetPosition().z < BaseZ - Radius || pEntity->GetPosition().z > CeilingZ + Radius)
+    // a return of its own for each bound on the PS2 (0x2E7750)
+    if (pEntity->GetPosition().x < MinX - Radius)
+        return false;
+    if (pEntity->GetPosition().x > MaxX + Radius)
+        return false;
+    if (pEntity->GetPosition().y < MinY - Radius)
+        return false;
+    if (pEntity->GetPosition().y > MaxY + Radius)
+        return false;
+    if (pEntity->GetPosition().z < BaseZ - Radius)
+        return false;
+    if (pEntity->GetPosition().z > CeilingZ + Radius)
         return false;
 
     Int32 ColSphere;
@@ -1942,8 +1965,17 @@ void CGarage::BuildRotatedDoorMatrix(CEntity *pDoor, float RotationAmount)
 // the inlined strcmp's first `cmp al, bl` is 38 D8 here, where cl gives 3A C3: nothing else differs
 void CGarages::TriggerMessage(char *pMessageID, Int16 NumberInString, UInt16 Duration, Int16 NumberInString2)
 {
-    if (strcmp(pMessageID, MessageIDString) == 0 && CTimer::GetTimeInMilliseconds() >= MessageStartTime &&
-        CTimer::GetTimeInMilliseconds() <= MessageEndTime)
+    // the new message first (0x2E8440), its end from the start (0x2E8478)
+    if (strcmp(pMessageID, MessageIDString) != 0 || CTimer::GetTimeInMilliseconds() < MessageStartTime ||
+        CTimer::GetTimeInMilliseconds() > MessageEndTime)
+    {
+        strcpy(MessageIDString, pMessageID);
+        MessageStartTime = CTimer::GetTimeInMilliseconds();
+        MessageEndTime = MessageStartTime + Duration;
+        MessageNumberInString = NumberInString;
+        MessageNumberInString2 = NumberInString2;
+    }
+    else
     {
         if (CTimer::GetTimeInMilliseconds() - MessageStartTime > GARAGE_MESSAGE_REPEAT_AGE)
         {
@@ -1952,14 +1984,6 @@ void CGarages::TriggerMessage(char *pMessageID, Int16 NumberInString, UInt16 Dur
             MessageNumberInString = NumberInString;
             MessageNumberInString2 = NumberInString2;
         }
-    }
-    else
-    {
-        strcpy(MessageIDString, pMessageID);
-        MessageStartTime = CTimer::GetTimeInMilliseconds();
-        MessageEndTime = CTimer::GetTimeInMilliseconds() + Duration;
-        MessageNumberInString = NumberInString;
-        MessageNumberInString2 = NumberInString2;
     }
 }
 
@@ -3024,7 +3048,7 @@ void CGarages::StoreCarInNearestImpoundingGarage(CVehicle *pVeh)
             {
                 aStoredCars[C] = aStoredCars[C + 1];
             }
-            NumCarsInGarage = 2;
+            NumCarsInGarage--;  // decremented on the PS2 (0x2EAF34)
         }
 
         aStoredCars[NumCarsInGarage].StoreCar(pVeh);

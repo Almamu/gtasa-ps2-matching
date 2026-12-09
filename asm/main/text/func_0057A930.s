@@ -62,7 +62,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47AB6C 0057A9EC 83060146 */  div.s      $f26, $f0, $f1
     /* 47AB70 0057A9F0 00000000 */  nop
     /* 47AB74 0057A9F4 00000000 */  nop
-    /* 47AB78 0057A9F8 E4C1150C */  jal        func_00570790
+    /* 47AB78 0057A9F8 E4C1150C */  jal        GetAccelAndBrake__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47AB7C 0057A9FC 00000000 */   nop
     /* 47AB80 0057AA00 7000053C */  lui        $a1, %hi(D_006FEFB0)
     /* 47AB84 0057AA04 5000A427 */  addiu      $a0, $sp, 0x50

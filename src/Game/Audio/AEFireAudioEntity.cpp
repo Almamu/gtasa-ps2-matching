@@ -168,12 +168,14 @@ void CAEFireAudioEntity::PlayFireSounds(tAudioEvent AudioEvent, CVector &vPositi
 
     if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_VEHICLE_GEN, SND_BANK_SLOT_VEHICLE_GEN))
     {
+        // the rise's volume first, the thrust's 20 below it (0x599C74)
+        float fRiseVolume = fEventVolume + 3.0f;
         LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_THRUST, this,
-                              vPosition, fEventVolume - 17.0f, 2.0f,
+                              vPosition, fRiseVolume + -20.0f, 2.0f,
                               gfFireFrequencyVariations[FireFrequencyIndex] * 0.6f, 1.0f, 0, SOUND_REQUEST_UPDATES,
                               0.0f, 0);
         LocalSound.SetAudioEvent(AE_FIRE_EVENT_IGNITION_RISE);
-        LocalSound.SetClientVariable(fEventVolume + 3.0f);
+        LocalSound.SetClientVariable(fRiseVolume);
         AESoundManager.RequestNewSound(&LocalSound);
     }
     else

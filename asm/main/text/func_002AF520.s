@@ -27,10 +27,10 @@ glabel func_002AF520
     /* 1AF6D8 002AF558 D83321E4 */  swc1       $f1, %lo(D_007C33D8)($at)
     /* 1AF6DC 002AF55C 7C00013C */  lui        $at, %hi(D_007C3398)
     /* 1AF6E0 002AF560 983323AC */  sw         $v1, %lo(D_007C3398)($at)
-    /* 1AF6E4 002AF564 680B838F */  lw         $v1, %gp_rel(D_0066BD58)($gp)
+    /* 1AF6E4 002AF564 680B838F */  lw         $v1, %gp_rel(m_VehicleState__4CHud)($gp)
     /* 1AF6E8 002AF568 02006010 */  beqz       $v1, .L002AF574
     /* 1AF6EC 002AF56C 00000000 */   nop
-    /* 1AF6F0 002AF570 680B80AF */  sw         $zero, %gp_rel(D_0066BD58)($gp)
+    /* 1AF6F0 002AF570 680B80AF */  sw         $zero, %gp_rel(m_VehicleState__4CHud)($gp)
   .L002AF574:
     /* 1AF6F4 002AF574 240B838F */  lw         $v1, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1AF6F8 002AF578 02006010 */  beqz       $v1, .L002AF584

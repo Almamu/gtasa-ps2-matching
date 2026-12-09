@@ -489,7 +489,7 @@ glabel func_0023A050
   .L0023A730:
     /* 13A8B0 0023A730 ECED080C */  jal        func_0023B7B0
     /* 13A8B4 0023A734 07000524 */   addiu     $a1, $zero, 0x7
-    /* 13A8B8 0023A738 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
+    /* 13A8B8 0023A738 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 13A8BC 0023A73C 0E004018 */  blez       $v0, .L0023A778
     /* 13A8C0 0023A740 00000000 */   nop
     /* 13A8C4 0023A744 71018482 */  lb         $a0, 0x171($s4)
@@ -624,7 +624,7 @@ glabel func_0023A050
     /* 13AAA4 0023A924 01000624 */  addiu      $a2, $zero, 0x1
     /* 13AAA8 0023A928 2D380000 */  daddu      $a3, $zero, $zero
     /* 13AAAC 0023A92C 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
-    /* 13AAB0 0023A930 700782A3 */   sb        $v0, %gp_rel(D_0066B960)($gp)
+    /* 13AAB0 0023A930 700782A3 */   sb        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 13AAB4 0023A934 2D200000 */  daddu      $a0, $zero, $zero
     /* 13AAB8 0023A938 2D280000 */  daddu      $a1, $zero, $zero
     /* 13AABC 0023A93C 2D300000 */  daddu      $a2, $zero, $zero
@@ -646,7 +646,7 @@ glabel func_0023A050
     /* 13AAF8 0023A978 01000624 */  addiu      $a2, $zero, 0x1
     /* 13AAFC 0023A97C 2D380000 */  daddu      $a3, $zero, $zero
     /* 13AB00 0023A980 58FA080C */  jal        MessageScreen__12CMenuManagerFPCcbb
-    /* 13AB04 0023A984 700780A3 */   sb        $zero, %gp_rel(D_0066B960)($gp)
+    /* 13AB04 0023A984 700780A3 */   sb        $zero, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 13AB08 0023A988 2D200000 */  daddu      $a0, $zero, $zero
     /* 13AB0C 0023A98C 2D280000 */  daddu      $a1, $zero, $zero
     /* 13AB10 0023A990 2D300000 */  daddu      $a2, $zero, $zero

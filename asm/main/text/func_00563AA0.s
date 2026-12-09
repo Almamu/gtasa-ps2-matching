@@ -13,7 +13,7 @@ glabel func_00563AA0
     /* 463C20 00563AA0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 463C24 00563AA4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 463C28 00563AA8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 463C2C 00563AAC 4C7D150C */  jal        func_0055F530
+    /* 463C2C 00563AAC 4C7D150C */  jal        __ct__23CAEPedSpeechAudioEntityFv
     /* 463C30 00563AB0 2D808000 */   daddu     $s0, $a0, $zero
     /* 463C34 00563AB4 6600033C */  lui        $v1, %hi(D_00662FC0)
     /* 463C38 00563AB8 2D100002 */  daddu      $v0, $s0, $zero

@@ -67,7 +67,7 @@ glabel func_0018E420
     /* 8E670 0018E4F0 AF000010 */  b          .L0018E7B0
     /* 8E674 0018E4F4 230080A2 */   sb        $zero, 0x23($s4)
   .L0018E4F8:
-    /* 8E678 0018E4F8 70078693 */  lbu        $a2, %gp_rel(D_0066B960)($gp)
+    /* 8E678 0018E4F8 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 8E67C 0018E4FC 6000053C */  lui        $a1, %hi(D_005F8D18)
     /* 8E680 0018E500 8000A427 */  addiu      $a0, $sp, 0x80
     /* 8E684 0018E504 0444150C */  jal        sprintf

@@ -37,7 +37,7 @@ glabel PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366B40 004669C0 04004230 */  andi       $v0, $v0, 0x4
     /* 366B44 004669C4 1A004010 */  beqz       $v0, .L00466A30
     /* 366B48 004669C8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 366B4C 004669CC 38870A0C */  jal        func_002A1CE0
+    /* 366B4C 004669CC 38870A0C */  jal        IsPlayerUse2PlayerControls__10CGameLogicFP10CPlayerPed
     /* 366B50 004669D0 2D204002 */   daddu     $a0, $s2, $zero
     /* 366B54 004669D4 15004014 */  bnez       $v0, .L00466A2C
     /* 366B58 004669D8 7000043C */   lui       $a0, %hi(TheCamera)
@@ -88,7 +88,7 @@ glabel PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366C00 00466A80 42080246 */  mul.s      $f1, $f1, $f2
     /* 366C04 00466A84 02000246 */  mul.s      $f0, $f0, $f2
     /* 366C08 00466A88 9800A1E7 */  swc1       $f1, 0x98($sp)
-    /* 366C0C 00466A8C 38870A0C */  jal        func_002A1CE0
+    /* 366C0C 00466A8C 38870A0C */  jal        IsPlayerUse2PlayerControls__10CGameLogicFP10CPlayerPed
     /* 366C10 00466A90 9C00A0E7 */   swc1      $f0, 0x9C($sp)
     /* 366C14 00466A94 75004010 */  beqz       $v0, .L00466C6C
     /* 366C18 00466A98 2D202002 */   daddu     $a0, $s1, $zero

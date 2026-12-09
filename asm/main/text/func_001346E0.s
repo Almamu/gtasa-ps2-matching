@@ -1614,7 +1614,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 35FFC 00135E7C 2D286002 */  daddu      $a1, $s3, $zero
     /* 36000 00135E80 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 36004 00135E84 7004A627 */  addiu      $a2, $sp, 0x470
-    /* 36008 00135E88 2422120C */  jal        func_00488890
+    /* 36008 00135E88 2422120C */  jal        TriggerGunshot__4Fx_cFP7CEntityR7CVectorR7CVectorb
     /* 3600C 00135E8C 6004A727 */   addiu     $a3, $sp, 0x460
     /* 36010 00135E90 7004A427 */  addiu      $a0, $sp, 0x470
     /* 36014 00135E94 F003A327 */  addiu      $v1, $sp, 0x3F0

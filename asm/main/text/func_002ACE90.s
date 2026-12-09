@@ -49,10 +49,10 @@ glabel func_002ACE90
     /* 1AD098 002ACF18 18008314 */  bne        $a0, $v1, .L002ACF7C
     /* 1AD09C 002ACF1C 00000000 */   nop
   .L002ACF20:
-    /* 1AD0A0 002ACF20 680B858F */  lw         $a1, %gp_rel(D_0066BD58)($gp)
+    /* 1AD0A0 002ACF20 680B858F */  lw         $a1, %gp_rel(m_VehicleState__4CHud)($gp)
     /* 1AD0A4 002ACF24 02000424 */  addiu      $a0, $zero, 0x2
     /* 1AD0A8 002ACF28 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1AD0AC 002ACF2C 1C0B80AF */  sw         $zero, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD0AC 002ACF2C 1C0B80AF */  sw         $zero, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
     /* 1AD0B0 002ACF30 240B84AF */  sw         $a0, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1AD0B4 002ACF34 200B80AF */  sw         $zero, %gp_rel(D_0066BD10)($gp)
     /* 1AD0B8 002ACF38 0300A310 */  beq        $a1, $v1, .L002ACF48
@@ -62,21 +62,21 @@ glabel func_002ACE90
   .L002ACF48:
     /* 1AD0C8 002ACF48 03000324 */  addiu      $v1, $zero, 0x3
     /* 1AD0CC 002ACF4C 0B000010 */  b          .L002ACF7C
-    /* 1AD0D0 002ACF50 680B83AF */   sw        $v1, %gp_rel(D_0066BD58)($gp)
+    /* 1AD0D0 002ACF50 680B83AF */   sw        $v1, %gp_rel(m_VehicleState__4CHud)($gp)
   .L002ACF54:
     /* 1AD0D4 002ACF54 240B84AF */  sw         $a0, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1AD0D8 002ACF58 08000010 */  b          .L002ACF7C
-    /* 1AD0DC 002ACF5C 1C0B80AF */   sw        $zero, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD0DC 002ACF5C 1C0B80AF */   sw        $zero, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
   .L002ACF60:
     /* 1AD0E0 002ACF60 240B84AF */  sw         $a0, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1AD0E4 002ACF64 05000010 */  b          .L002ACF7C
-    /* 1AD0E8 002ACF68 1C0B80AF */   sw        $zero, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD0E8 002ACF68 1C0B80AF */   sw        $zero, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
   .L002ACF6C:
     /* 1AD0EC 002ACF6C 240B84AF */  sw         $a0, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1AD0F0 002ACF70 02000010 */  b          .L002ACF7C
-    /* 1AD0F4 002ACF74 1C0B80AF */   sw        $zero, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD0F4 002ACF74 1C0B80AF */   sw        $zero, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
   .L002ACF78:
-    /* 1AD0F8 002ACF78 1C0B80AF */  sw         $zero, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD0F8 002ACF78 1C0B80AF */  sw         $zero, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
   .L002ACF7C:
     /* 1AD0FC 002ACF7C 140B86AF */  sw         $a2, %gp_rel(m_pLastZoneName__4CHud)($gp)
   .L002ACF80:
@@ -296,7 +296,7 @@ glabel func_002ACE90
     /* 1AD414 002AD294 0D000010 */  b          .L002AD2CC
     /* 1AD418 002AD298 02050146 */   mul.s     $f20, $f0, $f1
   .L002AD29C:
-    /* 1AD41C 002AD29C 1C0B81C7 */  lwc1       $f1, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD41C 002AD29C 1C0B81C7 */  lwc1       $f1, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
     /* 1AD420 002AD2A0 B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 1AD424 002AD2A4 00008344 */  mtc1       $v1, $f0
     /* 1AD428 002AD2A8 E8030424 */  addiu      $a0, $zero, 0x3E8
@@ -340,7 +340,7 @@ glabel func_002ACE90
     /* 1AD4BC 002AD33C 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AD4C0 002AD340 00080344 */  mfc1       $v1, $f1
     /* 1AD4C4 002AD344 08000010 */  b          .L002AD368
-    /* 1AD4C8 002AD348 1C0B828F */   lw        $v0, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD4C8 002AD348 1C0B828F */   lw        $v0, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
   .L002AD34C:
     /* 1AD4CC 002AD34C 41080046 */  sub.s      $f1, $f1, $f0
     /* 1AD4D0 002AD350 0080023C */  lui        $v0, (0x80000000 >> 16)
@@ -348,12 +348,12 @@ glabel func_002ACE90
     /* 1AD4D8 002AD358 00080344 */  mfc1       $v1, $f1
     /* 1AD4DC 002AD35C 00000000 */  nop
     /* 1AD4E0 002AD360 25186200 */  or         $v1, $v1, $v0
-    /* 1AD4E4 002AD364 1C0B828F */  lw         $v0, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD4E4 002AD364 1C0B828F */  lw         $v0, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
   .L002AD368:
     /* 1AD4E8 002AD368 01000424 */  addiu      $a0, $zero, 0x1
     /* 1AD4EC 002AD36C 21104300 */  addu       $v0, $v0, $v1
     /* 1AD4F0 002AD370 30A30A0C */  jal        func_002A8CC0
-    /* 1AD4F4 002AD374 1C0B82AF */   sw        $v0, %gp_rel(D_0066BD0C)($gp)
+    /* 1AD4F4 002AD374 1C0B82AF */   sw        $v0, %gp_rel(m_ZoneNameTimer__4CHud)($gp)
     /* 1AD4F8 002AD378 2D200000 */  daddu      $a0, $zero, $zero
     /* 1AD4FC 002AD37C 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* 1AD500 002AD380 2D280000 */   daddu     $a1, $zero, $zero

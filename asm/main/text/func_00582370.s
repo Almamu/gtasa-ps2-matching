@@ -310,7 +310,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482920 005827A0 1D026890 */  lbu        $t0, 0x21D($v1)
     /* 482924 005827A4 1E026990 */  lbu        $t1, 0x21E($v1)
     /* 482928 005827A8 C000AB93 */  lbu        $t3, 0xC0($sp)
-    /* 48292C 005827AC 5C11160C */  jal        func_00584570
+    /* 48292C 005827AC 5C11160C */  jal        UpdateLoopingCollisionSound__23CAECollisionAudioEntityFP8CAESoundP7CEntityP7CEntityUcUcfR7CVectorUc
     /* 482930 005827B0 06A30046 */   mov.s     $f12, $f20
     /* 482934 005827B4 50000010 */  b          .L005828F8
     /* 482938 005827B8 00000000 */   nop
@@ -384,7 +384,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482A38 005828B8 0C02678C */  lw         $a3, 0x20C($v1)
     /* 482A3C 005828BC 1D026890 */  lbu        $t0, 0x21D($v1)
     /* 482A40 005828C0 1E026990 */  lbu        $t1, 0x21E($v1)
-    /* 482A44 005828C4 5C11160C */  jal        func_00584570
+    /* 482A44 005828C4 5C11160C */  jal        UpdateLoopingCollisionSound__23CAECollisionAudioEntityFP8CAESoundP7CEntityP7CEntityUcUcfR7CVectorUc
     /* 482A48 005828C8 2D580000 */   daddu     $t3, $zero, $zero
     /* 482A4C 005828CC 0A000010 */  b          .L005828F8
     /* 482A50 005828D0 00000000 */   nop

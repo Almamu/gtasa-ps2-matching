@@ -1097,65 +1097,83 @@ int32 CTheScripts::GetActualScriptThingIndex(int32 Index, UInt8 ArrayToUse)
         return -1;
 
     ArrayIndex = Index & SCRIPT_THING_INDEX_MASK;
-    ReferenceIndexOfThisThing = (UInt32)Index >> SCRIPT_THING_REFERENCE_SHIFT;
+    ReferenceIndexOfThisThing = (UInt32)(Index & 0xFFFF0000) >> SCRIPT_THING_REFERENCE_SHIFT;  // masked first (0x316460)
 
-    // a miss breaks out to the one `return -1`: the original has a single exit for every miss, and its own return for each hit
+    // each case returns for itself: the used flag picks the index or -1 (movz), a reference miss returns -1 (0x3164C4)
     switch (ArrayToUse)
     {
     case SCRIPT_THING_SPHERE:
-        if (ReferenceIndexOfThisThing != ScriptSphereArray[ArrayIndex].ReferenceIndex)
-            break;
-        if (ScriptSphereArray[ArrayIndex].bUsed == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == ScriptSphereArray[ArrayIndex].ReferenceIndex)
+        {
+            if (ScriptSphereArray[ArrayIndex].bUsed)
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_EFFECT_SYSTEM:
-        if (ReferenceIndexOfThisThing != ScriptEffectSystemArray[ArrayIndex].ReferenceIndex)
-            break;
-        if (ScriptEffectSystemArray[ArrayIndex].bUsed == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == ScriptEffectSystemArray[ArrayIndex].ReferenceIndex)
+        {
+            if (ScriptEffectSystemArray[ArrayIndex].bUsed)
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_SEARCHLIGHT:
-        if (ReferenceIndexOfThisThing != ScriptSearchLightArray[ArrayIndex].ReferenceIndex)
-            break;
-        if (ScriptSearchLightArray[ArrayIndex].bUsed == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == ScriptSearchLightArray[ArrayIndex].ReferenceIndex)
+        {
+            if (ScriptSearchLightArray[ArrayIndex].bUsed)
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_CHECKPOINT:
-        if (ReferenceIndexOfThisThing != ScriptCheckpointArray[ArrayIndex].ReferenceIndex)
-            break;
-        if (ScriptCheckpointArray[ArrayIndex].bUsed == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == ScriptCheckpointArray[ArrayIndex].ReferenceIndex)
+        {
+            if (ScriptCheckpointArray[ArrayIndex].bUsed)
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_SEQUENCE_TASK:
-        if (ReferenceIndexOfThisThing != ScriptSequenceTaskArray[ArrayIndex].ReferenceIndex)
-            break;
-        if (ScriptSequenceTaskArray[ArrayIndex].bUsed == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == ScriptSequenceTaskArray[ArrayIndex].ReferenceIndex)
+        {
+            if (ScriptSequenceTaskArray[ArrayIndex].bUsed)
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_FIRE:
-        if (ReferenceIndexOfThisThing != gFireManager.m_Fires[ArrayIndex].ScriptReferenceIndex)
-            break;
-        if (gFireManager.m_Fires[ArrayIndex].m_bCreatedByScript == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == gFireManager.m_Fires[ArrayIndex].ScriptReferenceIndex)
+        {
+            if (gFireManager.m_Fires[ArrayIndex].m_bCreatedByScript)
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_2D_EFFECT:
-        if (ReferenceIndexOfThisThing != CScripted2dEffects::ScriptReferenceIndex[ArrayIndex])
-            break;
-        if (CScripted2dEffects::ms_activated[ArrayIndex] == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == CScripted2dEffects::ScriptReferenceIndex[ArrayIndex])
+        {
+            if (CScripted2dEffects::ms_activated[ArrayIndex])
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_DECISION_MAKER:
-        if (ReferenceIndexOfThisThing != CDecisionMakerTypes::GetDecisionMakerTypes()->ScriptReferenceIndex[ArrayIndex])
-            break;
-        if (CDecisionMakerTypes::GetDecisionMakerTypes()->m_bIsActive[ArrayIndex] == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == CDecisionMakerTypes::GetDecisionMakerTypes()->ScriptReferenceIndex[ArrayIndex])
+        {
+            if (CDecisionMakerTypes::GetDecisionMakerTypes()->m_bIsActive[ArrayIndex])
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     case SCRIPT_THING_PED_GROUP:
-        if (ReferenceIndexOfThisThing != CPedGroups::ScriptReferenceIndex[ArrayIndex])
-            break;
-        if (CPedGroups::ms_activeGroups[ArrayIndex] == FALSE)
-            break;
-        return ArrayIndex;
+        if (ReferenceIndexOfThisThing == CPedGroups::ScriptReferenceIndex[ArrayIndex])
+        {
+            if (CPedGroups::ms_activeGroups[ArrayIndex])
+                return ArrayIndex;
+            return -1;
+        }
+        return -1;
     }
     return -1;
 }

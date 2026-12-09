@@ -381,10 +381,13 @@ void CClothes::RequestMotionGroupAnims()
 AssocGroupId CClothes::GetDefaultPlayerMotionGroup()
 {
     AssocGroupId groupId = GetPlayerMotionGroupToLoad();
-    if (groupId == ANIM_PLAYER_PED || CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock() == NULL ||
-        !CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock()->m_loaded)
-        groupId = ANIM_PLAYER_PED;
-    return groupId;
+    // returns of its own for each case on the PS2 (0x4C14CC, 0x4C1504)
+    if (groupId == ANIM_PLAYER_PED)
+        return groupId;
+    if (CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock() != NULL &&
+        CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock()->m_loaded)
+        return groupId;
+    return ANIM_PLAYER_PED;
 }
 
 void CClothes::ConstructPedModel(uint32 modelId, CPedClothesDesc &clothesDesc, const CPedClothesDesc *pOldClothesDesc,

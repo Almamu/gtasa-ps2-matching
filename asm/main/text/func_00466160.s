@@ -70,7 +70,7 @@ glabel PlayerControlFighter__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3663C0 00466240 42080346 */  mul.s      $f1, $f1, $f3
     /* 3663C4 00466244 02000346 */  mul.s      $f0, $f0, $f3
     /* 3663C8 00466248 C800A1E7 */  swc1       $f1, 0xC8($sp)
-    /* 3663CC 0046624C 38870A0C */  jal        func_002A1CE0
+    /* 3663CC 0046624C 38870A0C */  jal        IsPlayerUse2PlayerControls__10CGameLogicFP10CPlayerPed
     /* 3663D0 00466250 CC00A0E7 */   swc1      $f0, 0xCC($sp)
     /* 3663D4 00466254 41004010 */  beqz       $v0, .L0046635C
     /* 3663D8 00466258 00000000 */   nop

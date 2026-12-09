@@ -1629,7 +1629,7 @@ glabel func_004D4470
     /* 3D5CC8 004D5B48 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3D5CCC 004D5B4C B4E02590 */  lbu        $a1, %lo(D_006FE0B4)($at)
     /* 3D5CD0 004D5B50 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 3D5CD4 004D5B54 F4B0090C */  jal        func_0026C3D0
+    /* 3D5CD4 004D5B54 F4B0090C */  jal        SetBlipAlwaysDisplayInZoom__6CRadarFiUc
     /* 3D5CD8 004D5B58 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 3D5CDC 004D5B5C 80010010 */  b          .L004D6160
     /* 3D5CE0 004D5B60 2D100000 */   daddu     $v0, $zero, $zero

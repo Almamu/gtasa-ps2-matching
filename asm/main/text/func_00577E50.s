@@ -140,6 +140,6 @@ glabel ProcessDummyJet__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47819C 0057801C 00788044 */  mtc1       $zero, $f15
     /* 4781A0 00578020 00808244 */  mtc1       $v0, $f16
     /* 4781A4 00578024 00000000 */  nop
-    /* 4781A8 00578028 64EC1508 */  j          func_0057B190
+    /* 4781A8 00578028 64EC1508 */  j          ProcessGenericJet__21CAEVehicleAudioEntityFUcR14cVehicleParamsfffff
     /* 4781AC 0057802C 00000000 */   nop
 endlabel ProcessDummyJet__21CAEVehicleAudioEntityFR14cVehicleParams

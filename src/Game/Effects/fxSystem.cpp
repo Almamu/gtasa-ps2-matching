@@ -220,17 +220,10 @@ void FxSystem_c::AttachToBone(CEntity *pEntity, int32 boneTag)
 void FxSystem_c::AddParticle(RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult_c *fxMults, float zRot, float lightMult,
                              float lightMultLimit, bool8 createLocal)
 {
-    int32 particleChance = CGeneral::GetRandomNumberInRange(0, 100);
-
-    if (g_fx.GetFxQuality() == FX_QUALITY_LOW && particleChance < FX_LOW_QUALITY_SKIP_PERCENT)
-        return;
-
-    if (g_fx.GetFxQuality() == FX_QUALITY_MEDIUM && particleChance < FX_MEDIUM_QUALITY_SKIP_PERCENT)
-        return;
-
+    // the PS2 has no quality setting to thin the particles out (0x3D59F0)
     float prtBrightness = 1.0f;
     if (lightMult < lightMultLimit)
-        prtBrightness = 1.0f - lightMultLimit + lightMult;
+        prtBrightness = lightMult + (1.0f - lightMultLimit);
 
     for (int32 i = 0; i < m_bpPtr->m_numFxPrimBPs; i++)
     {
@@ -242,17 +235,10 @@ void FxSystem_c::AddParticle(RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult_
 void FxSystem_c::AddParticle(RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtMult_c *fxMults, float zRot,
                              float lightMult, float lightMultLimit, bool8 createLocal)
 {
-    int32 particleChance = CGeneral::GetRandomNumberInRange(0, 100);
-
-    if (g_fx.GetFxQuality() == FX_QUALITY_LOW && particleChance < FX_LOW_QUALITY_SKIP_PERCENT)
-        return;
-
-    if (g_fx.GetFxQuality() == FX_QUALITY_MEDIUM && particleChance < FX_MEDIUM_QUALITY_SKIP_PERCENT)
-        return;
-
+    // the PS2 has no quality setting to thin the particles out (0x3D59F0)
     float prtBrightness = 1.0f;
     if (lightMult < lightMultLimit)
-        prtBrightness = 1.0f - lightMultLimit + lightMult;
+        prtBrightness = lightMult + (1.0f - lightMultLimit);
 
     for (int32 i = 0; i < m_bpPtr->m_numFxPrimBPs; i++)
         m_fxPrimPtrs[i]->AddParticle(mat, vel, timeSince, fxMults, zRot, prtBrightness, createLocal);
@@ -289,7 +275,7 @@ void FxSystem_c::AddOffsetPos(RwV3d *pos)
 void FxSystem_c::SetConstTime(bool8 on, float time)
 {
     m_useConstTime = on;
-    m_constTime_ui16 = time * FX_FIXED_SCALE;
+    m_constTime_ui16 = (Int32)(time * FX_FIXED_SCALE);  // a signed conversion on the PS2 (0x3D5C04)
 }
 
 void FxSystem_c::SetRateMult(float rateMult)

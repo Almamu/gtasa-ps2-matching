@@ -25,6 +25,8 @@
 // a macro; the random fraction in its own brackets keeps cl from folding 0.0001f into hi - lo, as the original doesn't
 #define FxRandomRange(lo, hi) ((lo) + ((rand() % 10000) * 0.0001f) * ((hi) - (lo)))
 
+// the PS2 inlines deeper here: AddSparks' CVector temporaries are built in place (0x485C94)
+#pragma inline_depth(8)
 Fx_c g_fx;
 
 // Android's (fx.cpp:20-21), the file's .data (8a6220); nothing on PC reads them
@@ -220,7 +222,7 @@ void Fx_c::AddSparks(CVector &pos, CVector &dir, float speed, int32 num, CVector
     FxPrtMult_c fxMults(1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, lifeMult * 0.8f);
 
     CVector moveVec = vecMoveSpeed * CTimer::GetTimeStep();
-    float vehSpeed;
+    float vehSpeed = moveVec.Magnitude();  // unused, but the PS2 works it out (sqrt.s, 0x485BD8)
 
     for (int32 j = 0; j < num; j++)
     {
@@ -837,8 +839,8 @@ void Fx_c::TriggerWaterHydrant(CVector &pos)
     }
 }
 
-// Android passes CVector(offset) to Multiply3x3, sets pMatrix before zeroing offset and frees pAimMat inside the if (pMatrix);
-// each of the three gives other registers or jumps
+// Android passes CVector(offset) to Multiply3x3 and sets pMatrix before zeroing offset; each gives other registers or
+// jumps. The PS2 has no test of pMatrix (0x488A50)
 void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDoFlash)
 {
     CVector vec = TheCamera.GetPosition() - pos;
@@ -855,7 +857,8 @@ void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDo
     {
         offset = pos - pEntity->GetPosition();
         offset = Multiply3x3(offset, pEntity->GetMatrix());
-        pMatrix = pEntity->GetRwMatrix();
+        // the PS2's CMatrix is laid out as an RwMatrix: the entity's own is the parent (0x488A34)
+        pMatrix = (RwMatrix *)&pEntity->GetMatrix();
     }
     else
     {
@@ -866,23 +869,9 @@ void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDo
 
     FxSystem_c *fxSysPtr;
 
-    if (pMatrix)
+    if (bDoFlash)
     {
-        if (bDoFlash)
-        {
-            fxSysPtr = g_fxMan.CreateFxSystem("gunflash", &offset, pMatrix, false);
-            if (fxSysPtr)
-            {
-                if (pEntity == NULL)
-                {
-                    fxSysPtr->CopyParentMatrix();
-                }
-
-                fxSysPtr->PlayAndKill();
-            }
-        }
-
-        fxSysPtr = g_fxMan.CreateFxSystem("gunsmoke", &offset, pMatrix, false);
+        fxSysPtr = g_fxMan.CreateFxSystem("gunflash", &offset, pMatrix, false);
         if (fxSysPtr)
         {
             if (pEntity == NULL)
@@ -892,6 +881,17 @@ void Fx_c::TriggerGunshot(CEntity *pEntity, CVector &pos, CVector &dir, bool bDo
 
             fxSysPtr->PlayAndKill();
         }
+    }
+
+    fxSysPtr = g_fxMan.CreateFxSystem("gunsmoke", &offset, pMatrix, false);
+    if (fxSysPtr)
+    {
+        if (pEntity == NULL)
+        {
+            fxSysPtr->CopyParentMatrix();
+        }
+
+        fxSysPtr->PlayAndKill();
     }
 }
 
@@ -904,12 +904,11 @@ void Fx_c::TriggerTankFire(CVector &pos, CVector &dir)
     }
 
     RwMatrix aimMat;
-    RwMatrix *pAimMat = &aimMat;
-    CreateMatFromVec(pAimMat, &pos, &dir);
+    CreateMatFromVec(&aimMat, &pos, &dir);  // the matrix's address taken each time on the PS2 (0x488B98)
 
     RwV3d offset = {0.0f, 0.0f, 0.0f};
 
-    FxSystem_c *fxSysPtr = g_fxMan.CreateFxSystem("tank_fire", &offset, pAimMat, false);
+    FxSystem_c *fxSysPtr = g_fxMan.CreateFxSystem("tank_fire", &offset, &aimMat, false);
     if (fxSysPtr)
     {
         fxSysPtr->CopyParentMatrix();
@@ -965,10 +964,7 @@ void Fx_c::TriggerFootSplash(CVector &pos)
 
 void Fx_c::CreateMatFromVec(RwMatrix *resMat, CVector *pos, CVector *dir)
 {
-    RwV3d randVec;
-    randVec.x = 0.0f;
-    randVec.y = 0.0f;
-    randVec.z = -1.0f;
+    RwV3d randVec = {0.0f, 0.0f, -1.0f};  // copied from .rodata (0x625AE0)
 
     RwMatrixSetIdentityMacro(resMat);
     resMat->pos = *pos;
@@ -978,7 +974,7 @@ void Fx_c::CreateMatFromVec(RwMatrix *resMat, CVector *pos, CVector *dir)
     RwV3dNormalize(&resMat->up, &resMat->up);
     RwV3dCrossProduct(&resMat->right, &randVec, &resMat->up);
     RwV3dCrossProduct(&resMat->at, &resMat->right, &resMat->up);
-    RwMatrixUpdate(resMat);
+    // the PS2 has no RwMatrixUpdate here (0x488FD8)
 }
 
 void Fx_c::SetFxQuality(FxQuality_e fxQuality)

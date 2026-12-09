@@ -2166,7 +2166,7 @@ glabel func_005238D0
     /* 425928 005257A8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 42592C 005257AC B4E02590 */  lbu        $a1, %lo(D_006FE0B4)($at)
     /* 425930 005257B0 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 425934 005257B4 20B1090C */  jal        func_0026C480
+    /* 425934 005257B4 20B1090C */  jal        SetCoordBlipAppearance__6CRadarFiUc
     /* 425938 005257B8 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 42593C 005257BC 04000010 */  b          .L005257D0
     /* 425940 005257C0 2D100000 */   daddu     $v0, $zero, $zero

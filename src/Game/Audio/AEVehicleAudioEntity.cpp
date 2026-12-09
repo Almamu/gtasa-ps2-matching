@@ -574,7 +574,7 @@ static float fHeliVol[5][2] = {{0.0f, 0.0f}, {0.15f, 0.0f}, {0.38f, 0.4f}, {0.63
 // puts them among the file's zero-initialised statics, which come out in definition order (K)
 // real name unknown: nothing reads it; named from its place ahead of AE_RAIN_ON_CAR_OFFSET (was unk_b6b9e8)
 static float AE_RAIN_ON_CAR_UNUSED_1 = 0.0f;
-static float AE_RAIN_ON_CAR_OFFSET = 0.0f;
+static float AE_RAIN_ON_CAR_OFFSET = -0.0f;  // the PS2's is -0 (.sdata, 0x668B60)
 // real name unknown: nothing reads it; named from its place after AE_RAIN_ON_CAR_OFFSET (was unk_b6b9f0)
 static float AE_RAIN_ON_CAR_UNUSED_2 = 0.0f;
 static float AE_LEARJET_FRONT_MAX_VOL = 8.0f;
@@ -2182,10 +2182,18 @@ void CAEVehicleAudioEntity::ProcessDummyVehicleEngine(cVehicleParams &VehiclePar
 
         switch (m_State)
         {
+        // a case each, and no AE_CAR_ENGINE_STATE_MAX, on the PS2 (0x5706B8)
         case AE_STATE_CAR_OFF:
+            if (fRatio < AE_ENGINE_UPPER_IDLE)
+                NewState = AE_STATE_DUMMY_ID;
+            else
+                NewState = AE_STATE_DUMMY_CRZ;
+            break;
         case AE_STATE_DUMMY_ID:
-        case AE_CAR_ENGINE_STATE_MAX:
-            NewState = fRatio < AE_ENGINE_UPPER_IDLE ? AE_STATE_DUMMY_ID : AE_STATE_DUMMY_CRZ;
+            if (fRatio < AE_ENGINE_UPPER_IDLE)
+                NewState = AE_STATE_DUMMY_ID;
+            else
+                NewState = AE_STATE_DUMMY_CRZ;
             break;
         case AE_STATE_DUMMY_CRZ:
             if (fRatio < AE_ENGINE_LOWER_REV)
@@ -3057,11 +3065,11 @@ void CAEVehicleAudioEntity::ProcessDummyStateTransition(Int16 NewState, float fR
         if (NewState == 1)
         {
             m_State = AE_STATE_DUMMY_ID;
-            m_fFadeIn = MIN(AE_FADE_IN_IDLE_STEP + m_fFadeIn, 1.0f);
+            m_fFadeIn = MIN(m_fFadeIn + AE_FADE_IN_IDLE_STEP, 1.0f);
             Volume = GetVolumeForDummyIdle(fRatio, m_fFadeIn);
             Frequency = GetFrequencyForDummyIdle(fRatio, m_fFadeIn);
             UpdateVehicleEngineSound(AE_SOUND_CAR_ID, Frequency, Volume);
-            m_fFadeOut = MIN(AE_FADE_OUT_REV_STEP + m_fFadeOut, 1.0f);
+            m_fFadeOut = MIN(m_fFadeOut + AE_FADE_OUT_REV_STEP, 1.0f);
             if (m_fFadeOut < 0.99f)
             {
                 Volume = GetVolumeForDummyRev(fRatio, m_fFadeOut);
@@ -3107,11 +3115,11 @@ void CAEVehicleAudioEntity::ProcessDummyStateTransition(Int16 NewState, float fR
         else if (NewState == 2)
         {
             m_State = AE_STATE_DUMMY_CRZ;
-            m_fFadeIn = MIN(AE_FADE_IN_REV_STEP + m_fFadeIn, 1.0f);
+            m_fFadeIn = MIN(m_fFadeIn + AE_FADE_IN_REV_STEP, 1.0f);
             Volume = GetVolumeForDummyRev(fRatio, m_fFadeIn);
             Frequency = GetFrequencyForDummyRev(fRatio, m_fFadeIn);
             UpdateVehicleEngineSound(AE_SOUND_CAR_REV, Frequency, Volume);
-            m_fFadeOut = MIN(AE_FADE_OUT_IDLE_STEP + m_fFadeOut, 1.0f);
+            m_fFadeOut = MIN(m_fFadeOut + AE_FADE_OUT_IDLE_STEP, 1.0f);
             if (m_fFadeOut < 0.99f)
             {
                 if (m_fFadeOut > 0.65f && m_fFadeOut < 0.75f)
@@ -3133,13 +3141,12 @@ void CAEVehicleAudioEntity::ProcessDummyStateTransition(Int16 NewState, float fR
             return;
         }
     }
-    else if (m_State == AE_SOUND_ENGINE_OFF || m_State == AE_SOUND_FUCKED)
+    else if (m_State == AE_SOUND_ENGINE_OFF)  // no AE_SOUND_FUCKED on the PS2 (0x573790)
     {
         if (NewState == 1)
         {
-            if (m_State == AE_SOUND_ENGINE_OFF)
-                AddAudioEvent(AUDIO_EVENT_START_ENGINE, 0.0f);
-            m_State = AE_STATE_DUMMY_ID;
+            m_State = AE_STATE_DUMMY_ID;  // set first here (0x573798)
+            AddAudioEvent(AUDIO_EVENT_START_ENGINE, 0.0f);
             m_fFadeOut = 1.0f;
             m_fFadeIn = 1.0f;
             Volume = GetVolumeForDummyIdle(fRatio, 1.0f);
@@ -3148,8 +3155,7 @@ void CAEVehicleAudioEntity::ProcessDummyStateTransition(Int16 NewState, float fR
         }
         else if (NewState == 2)
         {
-            if (m_State == AE_SOUND_ENGINE_OFF)
-                AddAudioEvent(AUDIO_EVENT_START_ENGINE, 0.0f);
+            AddAudioEvent(AUDIO_EVENT_START_ENGINE, 0.0f);
             m_State = AE_STATE_DUMMY_CRZ;
             m_fFadeOut = 1.0f;
             m_fFadeIn = 1.0f;
@@ -3294,28 +3300,24 @@ float CAEVehicleAudioEntity::GetFrequencyForDummyRev(float fRatio, float fFadeRa
     fRatioRanged = MAX(0.0f, MIN((fRatio - AE_ENGINE_LOWER_REV) / (1.0f - AE_ENGINE_LOWER_REV), 1.0f));
     fFrequency = AE_DUMMY_REV_MIN_FREQ + fRatioRanged * AE_DUMMY_REV_FREQ_RANGE;
 
-    if (m_State != AE_STATE_DUMMY_CRZ || fFadeRatio > 0.99f)
+    // nested on the PS2, each branch setting 1.0 of its own (0x573D84, 0x573DB8)
+    if (m_State == AE_STATE_DUMMY_CRZ)
     {
-        fFadeFreq = 1.0f;
+        if (fFadeRatio > 0.99f)
+            fFadeFreq = 1.0f;
+        else
+            fFadeFreq = CAEAudioUtility::GetPiecewiseLinear(fFadeRatio, 5, fRevFrequencyChangeUp);
     }
     else
-    {
-        fFadeFreq = CAEAudioUtility::GetPiecewiseLinear(fFadeRatio, 5, fRevFrequencyChangeUp);
-    }
+        fFadeFreq = 1.0f;
 
     if (((CVehicle *)m_pGameEntity)->m_nVehicleFlags.bIsDrowning)
     {
         fFrequency *= AE_DROWNING_FREQ_FACTOR;
     }
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
-    // libGTASA's fFrequency has no location after the drowning multiply, and an exact r15c splice
-    // of `return fFrequency * fFadeFreq;` (no store back) reproduces its list and the return row; under cl 13 that
-    // form folds the drowning product into the return (fmulp) where PC stores fFrequency first, so the separate
-    // assignment stays for PC's bytes
-    fFrequency *= fFadeFreq;
-
-    return fFrequency;
+    // the product returned directly, as libGTASA's has it (0x573DE4)
+    return fFrequency * fFadeFreq;
 }
 
 void CAEVehicleAudioEntity::StartVehicleEngineSound(Int16 SoundType, float Frequency, float Volume)
@@ -3377,6 +3379,12 @@ void CAEVehicleAudioEntity::CancelVehicleEngineSound(Int16 SoundType)
         m_EngineSounds[SoundType].SoundPtr->SetIndividualEnvironment(SOUND_REQUEST_UPDATES, false);
         m_EngineSounds[SoundType].SoundPtr->StopSound();
         m_EngineSounds[SoundType].SoundPtr = NULL;
+        m_EngineSounds[SoundType].nPS2VirtualChannel = -1;
+    }
+    else if (m_EngineSounds[SoundType].nPS2VirtualChannel != -1)  // the PS2's virtual channel (0x574010)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_EngineSounds[SoundType].nPS2VirtualChannel);
+        m_EngineSounds[SoundType].nPS2VirtualChannel = -1;
     }
 
     if (SoundType == AE_SOUND_PLAYER_AC)
@@ -4087,11 +4095,11 @@ void CAEVehicleAudioEntity::PlaySkidSound(Int16 SurfaceSoundID, float Frequency,
         if (m_SkidSound.GetCurrentlyInUse())
             m_SkidSound.StopSoundAndForget();
         m_SurfaceSoundID = SurfaceSoundID;
-        if (SurfaceSoundID != -1)
-        {
-            m_SkidSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SurfaceSoundID, SurfaceSoundID + 1, this, 200, 1000, -1, -1);
-            m_SkidSound.PlayTwinLoopSound(m_pGameEntity->GetPosition(), Volume, Frequency, AE_SKID_ROLL_OFF, 1.0f, 0);
-        }
+        if (SurfaceSoundID == -1)
+            return;
+        // the sound read back from the member (0x575780)
+        m_SkidSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, m_SurfaceSoundID, m_SurfaceSoundID + 1, this, 200, 1000, -1, -1);
+        m_SkidSound.PlayTwinLoopSound(m_pGameEntity->GetPosition(), Volume, Frequency, AE_SKID_ROLL_OFF, 1.0f, 0);
 }
 
 void CAEVehicleAudioEntity::PlayRoadNoiseSound(Int16 RoadNoiseSoundID, float Frequency, float VehicleRelativeVolume)
@@ -4112,17 +4120,24 @@ void CAEVehicleAudioEntity::PlayRoadNoiseSound(Int16 RoadNoiseSoundID, float Fre
         return;
     }
 
+    // the virtual channel freed and the ID read back, as PlayReverseSound's
     if (m_RoadNoiseSoundPtr)
     {
         m_RoadNoiseSoundPtr->SetIndividualEnvironment(SOUND_REQUEST_UPDATES, FALSE);
         m_RoadNoiseSoundPtr->StopSound();
         m_RoadNoiseSoundPtr = NULL;
+        m_RoadNoiseSoundPS2 = -1;
+    }
+    else if (m_RoadNoiseSoundPS2 != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_RoadNoiseSoundPS2);
+        m_RoadNoiseSoundPS2 = -1;
     }
     m_RoadNoiseSoundID = RoadNoiseSoundID;
     if (RoadNoiseSoundID == -1)
         return;
 
-    LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, RoadNoiseSoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f,
+    LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, m_RoadNoiseSoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f,
                           1.0f, 1.0f, 0, 0, 0.0f, 0);
     LocalSound.SetEmittedVolume(Volume);
     LocalSound.SetRelativeFrequency(Frequency);
@@ -4149,17 +4164,24 @@ void CAEVehicleAudioEntity::PlayFlatTyreSound(Int16 FlatTyreSoundID, float Frequ
         return;
     }
 
+    // the virtual channel freed and the ID read back, as PlayReverseSound's
     if (m_FlatTyreSoundPtr)
     {
         m_FlatTyreSoundPtr->SetIndividualEnvironment(SOUND_REQUEST_UPDATES, FALSE);
         m_FlatTyreSoundPtr->StopSound();
         m_FlatTyreSoundPtr = NULL;
+        m_FlatTyreSoundPS2 = -1;
+    }
+    else if (m_FlatTyreSoundPS2 != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_FlatTyreSoundPS2);
+        m_FlatTyreSoundPS2 = -1;
     }
     m_FlatTyreSoundID = FlatTyreSoundID;
     if (FlatTyreSoundID == -1)
         return;
 
-    LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, FlatTyreSoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f,
+    LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, m_FlatTyreSoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f,
                           1.0f, 1.0f, 0, 0, 0.0f, 0);
     LocalSound.SetEmittedVolume(Volume);
     LocalSound.SetRelativeFrequency(Frequency);
@@ -4186,17 +4208,24 @@ void CAEVehicleAudioEntity::PlayReverseSound(Int16 ReverseSoundID, float Frequen
         return;
     }
 
+    // the PS2 also frees the sound's virtual channel (0x575C70), and reads the ID back (0x575CB4)
     if (m_ReverseSoundPtr)
     {
         m_ReverseSoundPtr->SetIndividualEnvironment(SOUND_REQUEST_UPDATES, FALSE);
         m_ReverseSoundPtr->StopSound();
         m_ReverseSoundPtr = NULL;
+        m_ReverseSoundPS2 = -1;
+    }
+    else if (m_ReverseSoundPS2 != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_ReverseSoundPS2);
+        m_ReverseSoundPS2 = -1;
     }
     m_ReverseSoundID = ReverseSoundID;
     if (ReverseSoundID == -1)
         return;
 
-    LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, ReverseSoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f,
+    LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, m_ReverseSoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f,
                           1.0f, 1.0f, 0, 0, 0.0f, 0);
     LocalSound.SetEmittedVolume(Volume);
     LocalSound.SetRelativeFrequency(Frequency);
@@ -4681,20 +4710,20 @@ void CAEVehicleAudioEntity::ProcessRainOnVehicle(cVehicleParams &VehicleParams)
 
         m_nRainHitCount++;
 
+        // the count reset first, the early return in the else (0x576D50)
         if (m_nRainHitCount >= AE_VEHICLE_RAIN_MAX_COUNT)
-        {
             m_nRainHitCount = 0;
+        else
+            return;
 
-            RandomRainSample =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_RAIN_RAINCAR01, SND_GENRL_RAIN_RAINCAR04);
+        RandomRainSample = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_RAIN_RAINCAR01, SND_GENRL_RAIN_RAINCAR04);
 
-            ScratchSound.Initialise(SND_BANK_SLOT_WEATHER, RandomRainSample, this, m_pGameEntity->GetPosition(),
-                                    fVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            ScratchSound.SetFrequencyVariance(0.1f);
-            ScratchSound.SetRollOffFactor(1.0f);
-            ScratchSound.SetAudioEvent(AUDIO_EVENT_RAIN_COLLISION);
-            AESoundManager.RequestNewSound(&ScratchSound);
-        }
+        ScratchSound.Initialise(SND_BANK_SLOT_WEATHER, RandomRainSample, this, m_pGameEntity->GetPosition(), fVolume,
+                                1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        ScratchSound.SetFrequencyVariance(0.1f);
+        ScratchSound.SetRollOffFactor(1.0f);
+        ScratchSound.SetAudioEvent(AUDIO_EVENT_RAIN_COLLISION);
+        AESoundManager.RequestNewSound(&ScratchSound);
     }
 }
 
@@ -4781,7 +4810,7 @@ void CAEVehicleAudioEntity::ProcessPlayerJet(cVehicleParams &vp)
     float FreqAdd = 0.0f;     // unused (libGTASA's location list: 0 from the start)
     // FALSE, set in each health arm as ProcessPlayerProp's is: libGTASA's DWARF has it const 0 (Android's `= TRUE` with
     // an else gives const 1 under r15c) and its health tests six lines apart (6046, 6052, 6058, 6064), one store more
-    Bool8 bEngineShagged = FALSE;
+    Bool8 bEngineShagged;
     float fStalledFreqFactor;
     float fStalledVolume;
     Bool8 bRecording;
@@ -4826,6 +4855,7 @@ void CAEVehicleAudioEntity::ProcessPlayerJet(cVehicleParams &vp)
 
     fStalledFreqFactor = 1.0f;
     fStalledVolume = 0.0f;
+    bEngineShagged = FALSE;  // cleared here on the PS2 (0x577274)
     if (vp.pVehicle->m_nHealth < 250.0f)
     {
         bEngineShagged = TRUE;
@@ -6228,11 +6258,13 @@ void CAEVehicleAudioEntity::ProcessDummyBicycle(cVehicleParams &vp)
     fRatio = MIN(ABS(vp.fSpeed / vp.pTransmission->m_fMaxVelocity), 1.0f);
     fRatio = MAX(fRatio, 0.0f);
 
-    LinearTyreVolume = fRatio * (NumContactWheels * 0.25f);
+    // the PS2 divides by 4 and 8 and scales the ratio in place (0x57BBF8, 0x57BC4C)
+    LinearTyreVolume = fRatio;
+    LinearTyreVolume *= NumContactWheels / 4.0f;
     TyreVolume = 20.0f * CAEAudioUtility::AudioLog10(LinearTyreVolume) + m_fEventVolume + AE_RELATIVE_BIKE_TYRE_VOL;
 
-    TyreFrequency = (NumContactWheels * AE_BICYCLE_TYRE_FREQ_RANGE) * 0.125f + AE_BICYCLE_TYRE_FREQ_RANGE * fRatio +
-                    AE_BICYCLE_TYRE_MAX_FREQ;
+    TyreFrequency = AE_BICYCLE_TYRE_MAX_FREQ + fRatio * AE_BICYCLE_TYRE_FREQ_RANGE +
+                    AE_BICYCLE_TYRE_FREQ_RANGE * NumContactWheels / 8.0f;
 
     LeanAngle = ((CBike *)vp.pVehicle)->RideAnimData.m_fLeanAngle;
     FreqShift = ABS(CMaths::Sin(LeanAngle)) * AE_BICYCLE_TYRE_MAX_FREQ_LEAN_INCREASE;
@@ -6287,7 +6319,7 @@ void CAEVehicleAudioEntity::ProcessPlayerBicycle(cVehicleParams &vp)
 
     if (((CBmx *)vp.pVehicle)->m_fControlPedaling > 5.0f)
     {
-        if (s_fPrevCrankAngle * ((CBmx *)vp.pVehicle)->m_fCrankAngle < 0.0f && s_VolumeSprintIncrease == 0.0f)
+        if (((CBmx *)vp.pVehicle)->m_fCrankAngle * s_fPrevCrankAngle < 0.0f && s_VolumeSprintIncrease == 0.0f)
         {
             s_VolumeSprintIncrease = 6.0f;
         }
@@ -6299,11 +6331,13 @@ void CAEVehicleAudioEntity::ProcessPlayerBicycle(cVehicleParams &vp)
     fRatio = MIN(ABS(vp.fSpeed / vp.pTransmission->m_fMaxVelocity), 1.0f);
     fRatio = MAX(fRatio, 0.0f);
 
-    LinearTyreVolume = fRatio * (NumContactWheels * 0.25f);
+    // as ProcessDummyBicycle's
+    LinearTyreVolume = fRatio;
+    LinearTyreVolume *= NumContactWheels / 4.0f;
     TyreVolume = 20.0f * CAEAudioUtility::AudioLog10(LinearTyreVolume) + m_fEventVolume + AE_RELATIVE_BIKE_TYRE_VOL;
 
-    TyreFrequency = (NumContactWheels * AE_BICYCLE_TYRE_FREQ_RANGE) * 0.125f + AE_BICYCLE_TYRE_FREQ_RANGE * fRatio +
-                    AE_BICYCLE_TYRE_MAX_FREQ;
+    TyreFrequency = AE_BICYCLE_TYRE_MAX_FREQ + fRatio * AE_BICYCLE_TYRE_FREQ_RANGE +
+                    AE_BICYCLE_TYRE_FREQ_RANGE * NumContactWheels / 8.0f;
 
     LeanAngle = ((CBike *)vp.pVehicle)->RideAnimData.m_fLeanAngle;
     FreqShift = ABS(CMaths::Sin(LeanAngle)) * AE_BICYCLE_TYRE_MAX_FREQ_LEAN_INCREASE;
@@ -6451,10 +6485,10 @@ float CAEVehicleAudioEntity::GetFlyingMetalVolume(CPhysical *pPhysical)
     float fTurnSpeedSqr;
     float Volume;
 
-    fTurnSpeedSqr = MIN(pPhysical->m_vecTurnSpeed.MagnitudeSqr(), 0.75f * 0.75f);
-    fTurnSpeedSqr = fTurnSpeedSqr / (0.75f * 0.75f);
+    fTurnSpeedSqr = MIN(pPhysical->m_vecTurnSpeed.MagnitudeSqr(), 0.75f * 0.75f) / (0.75f * 0.75f);
 
-    if (fTurnSpeedSqr < 0.00001f * 0.00001f)
+    // the PS2's threshold is 0.000007079 squared (0x2E5C655F, 0x57C600)
+    if (fTurnSpeedSqr < 0.000007079f * 0.000007079f)
         return AE_VOLUME_SILENT;
     else
         Volume = 10.0f * CAEAudioUtility::AudioLog10(fTurnSpeedSqr);
@@ -6480,7 +6514,11 @@ void CAEVehicleAudioEntity::ProcessVehicleSirenAlarmHorn(cVehicleParams &Vehicle
             if (nTimer > VehicleParams.pVehicle->m_cHorn)
                 VehicleParams.pVehicle->m_cHorn = nTimer + 750;
 
-            bHornOn = VehicleParams.pVehicle->m_cHorn < nTimer + 375;
+            // set by a test of its own on the PS2 (0x57C724)
+            if (VehicleParams.pVehicle->m_cHorn < nTimer + 375)
+                bHornOn = TRUE;
+            else
+                bHornOn = FALSE;
         }
         else
         {
@@ -7141,9 +7179,10 @@ void CAEVehicleAudioEntity::ProcessPlayerTrainBrakes(cVehicleParams &VehiclePara
 {
     static float fTrainBrakeVolume[4][2] = {{0.0f, 0.0f}, {0.001f, 0.0f}, {0.1f, 1.0f}, {1.0001f, 1.0f}};
 
+    CTrain *pTrain;  // declared first: the train takes s1 (0x57E458)
     CPad *pPad = CPad::GetPad(0);
 
-    CTrain *pTrain = (CTrain *)VehicleParams.pVehicle;
+    pTrain = (CTrain *)VehicleParams.pVehicle;
 
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
     // libGTASA's location list starts fLinearSpeed at a constant 0 from +0x20, which Android's `float
@@ -7199,8 +7238,7 @@ void CAEVehicleAudioEntity::ProcessPlayerTrainBrakes(cVehicleParams &VehiclePara
 
     float fNormalisedBrake = Brake / 255.0f;
     float fFrequency = AE_TRAIN_BRAKE_MIN_FREQUENCY + (fRatio * AE_TRAIN_BRAKE_FREQUENCY_RANGE);
-    float fLinearVolume = CAEAudioUtility::GetPiecewiseLinear(fRatio, 4, fTrainBrakeVolume);
-    fLinearVolume = fNormalisedBrake * fLinearVolume;
+    float fLinearVolume = fNormalisedBrake * CAEAudioUtility::GetPiecewiseLinear(fRatio, 4, fTrainBrakeVolume);
 
     if (fLinearVolume < AE_VOLUME_SILENT)
     {
@@ -7218,8 +7256,8 @@ void CAEVehicleAudioEntity::PlayTrainBrakeSound(Int16 SurfaceSoundID, float Freq
     CAESound LocalSound;
     float Volume;
 
-    if (m_PlayerEngineBank == -1 ||
-        !AEAudioHardware.IsSoundBankLoaded(m_PlayerEngineBank, SND_BANK_SLOT_PLAYER_ENGINE_P))
+    // the PS2 asks for the bank whatever it is (0x57E770)
+    if (!AEAudioHardware.IsSoundBankLoaded(m_PlayerEngineBank, SND_BANK_SLOT_PLAYER_ENGINE_P))
         return;
 
     Volume = VehicleRelativeVolume + m_fEventVolume;
@@ -7237,29 +7275,32 @@ void CAEVehicleAudioEntity::PlayTrainBrakeSound(Int16 SurfaceSoundID, float Freq
     m_SurfaceSoundID = SurfaceSoundID;
     if (SurfaceSoundID == -1)
         return;
-    m_SkidSound.Initialise(SND_BANK_SLOT_PLAYER_ENGINE_P, SurfaceSoundID, SurfaceSoundID + 1, this, 200, 1000, -1, -1);
+    m_SkidSound.Initialise(SND_BANK_SLOT_PLAYER_ENGINE_P, m_SurfaceSoundID, m_SurfaceSoundID + 1, this, 200, 1000, -1,
+                           -1);  // read back (0x57E848)
     m_SkidSound.PlayTwinLoopSound(m_pGameEntity->GetPosition(), Volume, Frequency, AE_TRAIN_BRAKE_ROLL_OFF, 1.0f, 0);
 }
 
 void CAEVehicleAudioEntity::ProcessSpecialVehicle(cVehicleParams &VehicleParams)
 {
+    // a case of its own for each model on the PS2, RCCAM's with nothing to do, compared from the last up (0x57E8E0)
     switch (VehicleParams.pVehicle->GetModelIndex())
     {
-    case MODEL_RCRAIDER:
     case MODEL_RCGOBLIN:
         ProcessDummyRCHeli(VehicleParams);
+        break;
+    case MODEL_RCTIGER:
+        ProcessDummyRCCar(VehicleParams);
+        break;
+    case MODEL_RCCAM:
         break;
     case MODEL_RCBARON:
         ProcessDummyRCPlane(VehicleParams);
         break;
+    case MODEL_RCRAIDER:
+        ProcessDummyRCHeli(VehicleParams);
+        break;
     case MODEL_RCBANDIT:
-    case MODEL_RCTIGER:
-        // the original reads m_bPlayerDriven here and drops it: a test whose two arms compile the same, merged by
-        // cross-jumping after register allocation (merge hoisted); Android calls ProcessDummyRCCar alone
-        if (m_bPlayerDriven)
-            ProcessDummyRCCar(VehicleParams);
-        else
-            ProcessDummyRCCar(VehicleParams);
+        ProcessDummyRCCar(VehicleParams);
         break;
     case MODEL_VORTEX:
         ProcessDummyHovercraft(VehicleParams);
@@ -7271,19 +7312,15 @@ void CAEVehicleAudioEntity::ProcessSpecialVehicle(cVehicleParams &VehicleParams)
         ProcessVehicleSkidding(VehicleParams);
         ProcessVehicleFlatTyre(VehicleParams);
         ProcessVehicleSirenAlarmHorn(VehicleParams);
-        // as for the RC cars above
-        if (m_bPlayerDriven)
-            ProcessDummyGolfCart(VehicleParams);
-        else
-            ProcessDummyGolfCart(VehicleParams);
+        ProcessDummyGolfCart(VehicleParams);
         ProcessRainOnVehicle(VehicleParams);
         if (VehicleParams.pVehicle->GetStatus() != STATUS_SIMPLE)
             ProcessEngineDamage(VehicleParams);
         break;
     case MODEL_ARTICT1:
     case MODEL_ARTICT2:
-    case MODEL_PETROTR:
     case MODEL_ARTICT3:
+    case MODEL_PETROTR:
         ProcessVehicleRoadNoise(VehicleParams);
         ProcessRainOnVehicle(VehicleParams);
         break;

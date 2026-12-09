@@ -485,9 +485,10 @@ void CAECollisionAudioEntity::UpdateLoopingCollisionSound(CAESound *pSound, CEnt
     else
         fRelSpeed = 0.0f;
 
-    fScalingFactor = fRelSpeed * ((float)gCollisionLookup[SurfaceA][AE_COLLISION_SURFACE_HARDNESS] *
-                                  gCollisionLookup[SurfaceB][AE_COLLISION_SURFACE_HARDNESS]) / 10000.0f;
-    fScalingFactor = MIN(fScalingFactor * 3.0f, 1.0f);
+    fRelSpeed = fRelSpeed * (((float)gCollisionLookup[SurfaceA][AE_COLLISION_SURFACE_HARDNESS] *
+                                  gCollisionLookup[SurfaceB][AE_COLLISION_SURFACE_HARDNESS]) / 10000.0f);
+    fScalingFactor = 3.0f * fRelSpeed;  // through fRelSpeed, the constant first (0x584820)
+    fScalingFactor = MIN(fScalingFactor, 1.0f);
 
     if (bForceLooping)
         fScalingFactor /= 6.0f;
@@ -500,13 +501,13 @@ void CAECollisionAudioEntity::UpdateLoopingCollisionSound(CAESound *pSound, CEnt
     if (fVolume > fCurrentVolume)
         pSound->SetEmittedVolume(MIN(fCurrentVolume + 1.0f, fVolume));
     else if (fVolume < fCurrentVolume)
-        pSound->SetEmittedVolume(MAX(fCurrentVolume + -1.0f, fVolume));
+        pSound->SetEmittedVolume(MAX(fCurrentVolume - 1.0f, fVolume));
 
     fCurrentRelativeFrequency = pSound->GetRelativeFrequency();
     if (fRelativeFrequency > fCurrentRelativeFrequency)
         pSound->SetRelativeFrequency(MIN(fCurrentRelativeFrequency + 0.1f, fRelativeFrequency));
     else if (fRelativeFrequency < fCurrentRelativeFrequency)
-        pSound->SetRelativeFrequency(MAX(fCurrentRelativeFrequency + -0.1f, fRelativeFrequency));
+        pSound->SetRelativeFrequency(MAX(fCurrentRelativeFrequency - 0.1f, fRelativeFrequency));
 
     pSound->SetPosition(vPosition);
 }
@@ -619,18 +620,37 @@ void CAECollisionAudioEntity::ReportObjectDestruction(CEntity *pEntity)
             return;
     }
 
+    // the PS2's switch has the other wood and metal surfaces as empty cases and a random fetch of its own for each
+    // fence, compared from the last case up (0x582B08)
     switch (Surface)
     {
-    case SURFACE_TYPE_WOOD_CRATES:
-    case SURFACE_TYPE_WOOD_BENCH:
     case SURFACE_TYPE_WOOD_PICKET_FENCE:
+    case SURFACE_TYPE_WOOD_BENCH:
+        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_FENCE_PARTICLES1,
+                                                          SND_GENRL_COLLISIONS_FENCE_PARTICLES4);
+        break;
     case SURFACE_TYPE_WOOD_SLATTED_FENCE:
+        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_FENCE_PARTICLES1,
+                                                          SND_GENRL_COLLISIONS_FENCE_PARTICLES4);
+        break;
     case SURFACE_TYPE_WOOD_RANCH_FENCE:
         SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_FENCE_PARTICLES1,
                                                           SND_GENRL_COLLISIONS_FENCE_PARTICLES4);
         break;
+    case SURFACE_TYPE_WOOD_CRATES:
+        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_FENCE_PARTICLES1,
+                                                          SND_GENRL_COLLISIONS_FENCE_PARTICLES4);
+        break;
+    case SURFACE_TYPE_WOOD_SOLID:
+    case SURFACE_TYPE_WOOD_THIN:
+        break;
     case SURFACE_TYPE_GLASS:
         SoundID = SND_GENRL_COLLISIONS_BOTTLE_SMASH;
+        break;
+    case SURFACE_TYPE_THICK_METAL_PLATE:
+    case SURFACE_TYPE_SCAFFOLD_POLE:
+    case SURFACE_TYPE_LAMP_POST:
+    case SURFACE_TYPE_METAL_GATE:
         break;
     }
 
@@ -680,7 +700,7 @@ void CAECollisionAudioEntity::ReportWaterSplash(CPhysical *pPhysical, float fFor
         OoshTimeMs += 166;
         fFrequencyScaling = 1.26f;
         OsshCategory = 2;
-        fEventVolume += -6.0f;
+        fEventVolume -= 6.0f;  // sub.s (0x582FAC)
     }
     else if (pPhysical->GetIsTypeVehicle())
     {
@@ -693,7 +713,7 @@ void CAECollisionAudioEntity::ReportWaterSplash(CPhysical *pPhysical, float fFor
         OoshTimeMs += 166;
         fFrequencyScaling = 1.26f;
         OsshCategory = 2;
-        fEventVolume += -12.0f;
+        fEventVolume -= 12.0f;  // sub.s (0x582FF0)
     }
 
     if (fForcedVolumeOffsetdB > AE_VOLUME_SILENT)

@@ -1074,7 +1074,7 @@ glabel func_0051FB40
     /* 420C2C 00520AAC B8D58827 */   addiu     $t0, $gp, %gp_rel(D_006687A8)
     /* 420C30 00520AB0 AC00A2AF */  sw         $v0, 0xAC($sp)
     /* 420C34 00520AB4 AC00A48F */  lw         $a0, 0xAC($sp)
-    /* 420C38 00520AB8 88AF090C */  jal        func_0026BE20
+    /* 420C38 00520AB8 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 420C3C 00520ABC 02000524 */   addiu     $a1, $zero, 0x2
     /* 420C40 00520AC0 AC00A48F */  lw         $a0, 0xAC($sp)
     /* 420C44 00520AC4 C8AE090C */  jal        func_0026BB20
@@ -1395,7 +1395,7 @@ glabel func_0051FB40
     /* 4210F4 00520F74 C0D58827 */   addiu     $t0, $gp, %gp_rel(D_006687B0)
     /* 4210F8 00520F78 2D804000 */  daddu      $s0, $v0, $zero
     /* 4210FC 00520F7C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 421100 00520F80 88AF090C */  jal        func_0026BE20
+    /* 421100 00520F80 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 421104 00520F84 2D200002 */   daddu     $a0, $s0, $zero
     /* 421108 00520F88 2D200002 */  daddu      $a0, $s0, $zero
     /* 42110C 00520F8C C8AE090C */  jal        func_0026BB20

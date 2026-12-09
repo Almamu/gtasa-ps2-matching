@@ -406,9 +406,9 @@ glabel func_001D7FD0
     /* D8704 001D8584 00FE6934 */  ori        $t1, $v1, (0x467FFE00 & 0xFFFF)
     /* D8708 001D8588 7F46033C */  lui        $v1, (0x467FFE00 >> 16)
     /* D870C 001D858C 00FE6734 */  ori        $a3, $v1, (0x467FFE00 & 0xFFFF)
-    /* D8710 001D8590 6B00033C */  lui        $v1, %hi(D_006AA650)
+    /* D8710 001D8590 6B00033C */  lui        $v1, %hi(PlaybackSpeed__17CVehicleRecording)
     /* D8714 001D8594 03290446 */  div.s      $f4, $f5, $f4
-    /* D8718 001D8598 50A66324 */  addiu      $v1, $v1, %lo(D_006AA650)
+    /* D8718 001D8598 50A66324 */  addiu      $v1, $v1, %lo(PlaybackSpeed__17CVehicleRecording)
     /* D871C 001D859C 21306600 */  addu       $a2, $v1, $a2
     /* D8720 001D85A0 6B00033C */  lui        $v1, %hi(PlaybackIndex__17CVehicleRecording)
     /* D8724 001D85A4 90A56324 */  addiu      $v1, $v1, %lo(PlaybackIndex__17CVehicleRecording)

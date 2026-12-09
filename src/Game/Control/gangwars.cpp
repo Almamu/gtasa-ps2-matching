@@ -1258,8 +1258,11 @@ void CGangWars::MakeEnemyGainInfluenceInZone(Int32 Gang, Int32 Points)
 {
     bool bPlayerControlsZoneInitially = DoesPlayerControlThisZone(pZoneInfoToFightOver);
 
-    if (pZoneInfoToFightOver->aGangStrengths[GANGWAR_FAMILIES] + pZoneInfoToFightOver->aGangStrengths[GANGWAR_VAGOS] +
-            pZoneInfoToFightOver->aGangStrengths[GANGWAR_BALLAS] ==
+    // the PS2 tests the zone first, and sums the strengths in gang order (0x522524)
+    if (pZoneInfoToFightOver == NULL)
+        return;
+    if (pZoneInfoToFightOver->aGangStrengths[GANGWAR_BALLAS] + pZoneInfoToFightOver->aGangStrengths[GANGWAR_VAGOS] +
+            pZoneInfoToFightOver->aGangStrengths[GANGWAR_FAMILIES] ==
         0)
         return;
 

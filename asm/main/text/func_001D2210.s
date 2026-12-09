@@ -1221,7 +1221,7 @@ glabel func_001D2210
     /* D34F8 001D3378 79000010 */  b          .L001D3560
     /* D34FC 001D337C 00000000 */   nop
   jlabel .L001D3380
-    /* D3500 001D3380 F468070C */  jal        func_001DA3D0
+    /* D3500 001D3380 F468070C */  jal        SteerAICarParkPerpendicular__8CCarCtrlFP8CVehiclePfPfPfPb
     /* D3504 001D3384 00000000 */   nop
     /* D3508 001D3388 75000010 */  b          .L001D3560
     /* D350C 001D338C 00000000 */   nop

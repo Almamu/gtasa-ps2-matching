@@ -278,7 +278,7 @@ glabel func_0018DF90
     /* 8E4E4 0018E364 220022A2 */   sb        $v0, 0x22($s1)
     /* 8E4E8 0018E368 1F00E016 */  bnez       $s7, .L0018E3E8
     /* 8E4EC 0018E36C 00000000 */   nop
-    /* 8E4F0 0018E370 70078393 */  lbu        $v1, %gp_rel(D_0066B960)($gp)
+    /* 8E4F0 0018E370 70078393 */  lbu        $v1, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 8E4F4 0018E374 1C006010 */  beqz       $v1, .L0018E3E8
     /* 8E4F8 0018E378 00000000 */   nop
     /* 8E4FC 0018E37C 20EE090C */  jal        Suspend__6CTimerFv
@@ -307,7 +307,7 @@ glabel func_0018DF90
     /* 8E550 0018E3D0 23002392 */  lbu        $v1, 0x23($s1)
     /* 8E554 0018E3D4 04006014 */  bnez       $v1, .L0018E3E8
     /* 8E558 0018E3D8 00000000 */   nop
-    /* 8E55C 0018E3DC 70078393 */  lbu        $v1, %gp_rel(D_0066B960)($gp)
+    /* 8E55C 0018E3DC 70078393 */  lbu        $v1, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 8E560 0018E3E0 EFFF601C */  bgtz       $v1, .L0018E3A0
     /* 8E564 0018E3E4 00000000 */   nop
   .L0018E3E8:

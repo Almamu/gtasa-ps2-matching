@@ -11,13 +11,13 @@ nonmatching func_0018F000, 0xC8
 
 glabel func_0018F000
     /* 8F180 0018F000 000080AC */  sw         $zero, 0x0($a0)
-    /* 8F184 0018F004 6A00073C */  lui        $a3, %hi(D_006A00E0)
+    /* 8F184 0018F004 6A00073C */  lui        $a3, %hi(GxtErrorString)
     /* 8F188 0018F008 040080AC */  sw         $zero, 0x4($a0)
     /* 8F18C 0018F00C 65000224 */  addiu      $v0, $zero, 0x65
     /* 8F190 0018F010 080080AC */  sw         $zero, 0x8($a0)
     /* 8F194 0018F014 2D400000 */  daddu      $t0, $zero, $zero
     /* 8F198 0018F018 0C0080AC */  sw         $zero, 0xC($a0)
-    /* 8F19C 0018F01C E000E724 */  addiu      $a3, $a3, %lo(D_006A00E0)
+    /* 8F19C 0018F01C E000E724 */  addiu      $a3, $a3, %lo(GxtErrorString)
     /* 8F1A0 0018F020 100080AC */  sw         $zero, 0x10($a0)
     /* 8F1A4 0018F024 140080AC */  sw         $zero, 0x14($a0)
     /* 8F1A8 0018F028 180080AC */  sw         $zero, 0x18($a0)

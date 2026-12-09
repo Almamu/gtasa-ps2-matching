@@ -707,7 +707,10 @@ Bool8 CGameLogic::IsPlayerUse2PlayerControls(CPlayerPed *pPlayerPed)
         if (n2PlayerPedInFocus == 2)
             return true;
 
-        return pPlayerPed != CWorld::Players[n2PlayerPedInFocus].pPed;
+        // tested, then returned as constants (0x2A1D3C)
+        if (pPlayerPed == CWorld::Players[n2PlayerPedInFocus].pPed)
+            return false;
+        return true;
     }
 
     return false;

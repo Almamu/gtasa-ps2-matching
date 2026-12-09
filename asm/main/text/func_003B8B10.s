@@ -337,7 +337,7 @@ glabel func_003B8B10
     /* 2B9144 003B8FC4 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 2B9148 003B8FC8 1805A627 */  addiu      $a2, $sp, 0x518
     /* 2B914C 003B8FCC F804A727 */  addiu      $a3, $sp, 0x4F8
-    /* 2B9150 003B8FD0 2422120C */  jal        func_00488890
+    /* 2B9150 003B8FD0 2422120C */  jal        TriggerGunshot__4Fx_cFP7CEntityR7CVectorR7CVectorb
     /* 2B9154 003B8FD4 01000824 */   addiu     $t0, $zero, 0x1
     /* 2B9158 003B8FD8 4F090010 */  b          .L003BB518
     /* 2B915C 003B8FDC 2D100000 */   daddu     $v0, $zero, $zero

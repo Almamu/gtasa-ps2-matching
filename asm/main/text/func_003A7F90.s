@@ -1414,7 +1414,7 @@ glabel func_003A7F90
   .L003A93D0:
     /* 2A9550 003A93D0 A8DE070C */  jal        func_001F7AA0
     /* 2A9554 003A93D4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2A9558 003A93D8 209F090C */  jal        func_00267C80
+    /* 2A9558 003A93D8 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 2A955C 003A93DC 2D204000 */   daddu     $a0, $v0, $zero
     /* 2A9560 003A93E0 05000424 */  addiu      $a0, $zero, 0x5
     /* 2A9564 003A93E4 A800A527 */  addiu      $a1, $sp, 0xA8
@@ -1423,7 +1423,7 @@ glabel func_003A7F90
     /* 2A9570 003A93F0 08000826 */  addiu      $t0, $s0, 0x8
     /* 2A9574 003A93F4 A800B6E7 */  swc1       $f22, 0xA8($sp)
     /* 2A9578 003A93F8 AC00B5E7 */  swc1       $f21, 0xAC($sp)
-    /* 2A957C 003A93FC 48AD090C */  jal        func_0026B520
+    /* 2A957C 003A93FC 48AD090C */  jal        SetShortRangeCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 2A9580 003A9400 B000B4E7 */   swc1      $f20, 0xB0($sp)
     /* 2A9584 003A9404 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 2A9588 003A9408 2D884000 */  daddu      $s1, $v0, $zero

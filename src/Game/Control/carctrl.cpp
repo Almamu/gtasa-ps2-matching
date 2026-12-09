@@ -1972,7 +1972,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
         }
 
         VehicleBoxDeleteSize =
-            VehicleBoxDeleteSize * CMaths::Max(pVehicle->ExtendedRemovalRange, CAR_REMOVAL_DIST) / CAR_REMOVAL_DIST;
+            VehicleBoxDeleteSize * (CMaths::Max(pVehicle->ExtendedRemovalRange, CAR_REMOVAL_DIST) / CAR_REMOVAL_DIST);
 
         if (Dist > VehicleBoxDeleteSize &&
             pVehicle->AutoPilot.Mission != CAutoPilot::MISSION_PLANE_ATTACK_PLAYER_POLICE)
@@ -7251,7 +7251,7 @@ void CCarCtrl::SteerAICarParkParallel(CVehicle *pCar, float *pSteerAngle, float 
         if (Distance < 2.0f)
         {
             pCar->AutoPilot.Mission = CAutoPilot::MISSION_STOP_FOREVER;
-            pCar->m_nVehicleFlags.bLightsOn = pCar->m_nVehicleFlags.bEngineOn = false;
+            pCar->m_nVehicleFlags.bEngineOn = pCar->m_nVehicleFlags.bLightsOn = false;  // bLightsOn cleared first on the PS2
             if (pCar->pDriver)
             {
                 pCar->pDriver->GetPedIntelligence()->AddTaskPrimary(new CTaskComplexLeaveAnyCar(0, true, false), false);
@@ -7318,7 +7318,7 @@ void CCarCtrl::SteerAICarParkPerpendicular(CVehicle *pCar, float *pSteerAngle, f
     {
         pCar->AutoPilot.Mission = CAutoPilot::MISSION_STOP_FOREVER;
         pCar->AutoPilot.bCarHasToReverseFirst = true;
-        pCar->m_nVehicleFlags.bLightsOn = pCar->m_nVehicleFlags.bEngineOn = false;
+        pCar->m_nVehicleFlags.bEngineOn = pCar->m_nVehicleFlags.bLightsOn = false;  // bLightsOn cleared first (0x1DA8C4)
         if (pCar->pDriver)
         {
             pCar->pDriver->GetPedIntelligence()->AddTaskPrimary(new CTaskComplexLeaveAnyCar(0, true, false), false);

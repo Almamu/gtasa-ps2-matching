@@ -244,7 +244,7 @@ glabel func_0023B9F0
     /* 13BEC4 0023BD44 00688244 */  mtc1       $v0, $f13
     /* 13BEC8 0023BD48 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 13BECC 0023BD4C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 13BED0 0023BD50 A4AE090C */  jal        func_0026BA90
+    /* 13BED0 0023BD50 A4AE090C */  jal        ClearBlip__6CRadarFi
     /* 13BED4 0023BD54 3000048E */   lw        $a0, 0x30($s0)
     /* 13BED8 0023BD58 16000010 */  b          .L0023BDB4
     /* 13BEDC 0023BD5C 300000AE */   sw        $zero, 0x30($s0)
