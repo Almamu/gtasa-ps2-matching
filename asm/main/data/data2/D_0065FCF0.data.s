@@ -11,9 +11,9 @@ dlabel __vt__27CTaskSimpleCarSetTempAction
     /* 55FE74 0065FCF4 00000000 */ .word 0x00000000
     /* 55FE78 0065FCF8 70324300 */ .word __dt__27CTaskSimpleCarSetTempActionFv
     /* 55FE7C 0065FCFC 10344300 */ .word func_00433410
-    /* 55FE80 0065FD00 90FA1F00 */ .word func_001FFA90
-    /* 55FE84 0065FD04 A0FA1F00 */ .word func_001FFAA0
-    /* 55FE88 0065FD08 60344300 */ .word func_00433460
+    /* 55FE80 0065FD00 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55FE84 0065FD04 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55FE88 0065FD08 60344300 */ .word GetTaskType__27CTaskSimpleCarSetTempActionCFv
     /* 55FE8C 0065FD0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FE90 0065FD10 D0324300 */ .word MakeAbortable__27CTaskSimpleCarSetTempActionFP4CPediPC6CEvent
     /* 55FE94 0065FD14 20334300 */ .word ProcessPed__27CTaskSimpleCarSetTempActionFP4CPed

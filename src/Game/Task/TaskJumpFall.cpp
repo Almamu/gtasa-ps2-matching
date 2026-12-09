@@ -227,7 +227,7 @@ bool CTaskSimpleGetUp::MakeAbortable(CPed *pPed, const int iPriority, const CEve
         bool bKillDamage = false;
         if (pEvent && pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE)
         {
-            if (((const CEventDamage *)pEvent)->HasKilledPed() && ((const CEventDamage *)pEvent)->m_bWitnessedFirstHand)
+            if (((const CEventDamage *)pEvent)->HasKilledPed())
                 bKillDamage = true;
             else if (CTimer::GetTimeInMilliseconds() - ((const CEventDamage *)pEvent)->GetDamageTime() >
                      GETUP_DAMAGE_MAX_AGE_FRAMES * CTimer::GetTimeElapsedInMilliseconds())
@@ -972,22 +972,20 @@ CTaskSimpleInAir::~CTaskSimpleInAir()
 
 bool CTaskSimpleInAir::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
-    // PC's tests the priorities in an if-chain and returns early
+    // PC's tests the priorities in an if-chain and returns early; 0x4C4780 sets the flag for the urgent cases and
+    // tests the immediate priority with it
     bool bAbort = false;
     if (iPriority == ABORT_PRIORITY_URGENT)
     {
-        if (pPed->m_nPedFlags.bIsDrowning ||
-            (pEvent && ((pEvent->GetEventType() == CEventTypes::EVENT_SCRIPT_COMMAND &&
-                         pEvent->GetEventPriority() == E_PRIORITY_SCRIPT_COMMAND_SP) ||
-                        pEvent->GetEventType() == CEventTypes::EVENT_STUCK_IN_AIR)))
+        if (pPed->m_nPedFlags.bIsDrowning)
+            bAbort = true;
+        else if (pEvent && ((pEvent->GetEventType() == CEventTypes::EVENT_SCRIPT_COMMAND &&
+                             pEvent->GetEventPriority() == E_PRIORITY_SCRIPT_COMMAND_SP) ||
+                            pEvent->GetEventType() == CEventTypes::EVENT_STUCK_IN_AIR))
             bAbort = true;
     }
-    else if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        bAbort = true;
 
-    if (!bAbort)
-        return false;
-    else
+    if (bAbort || iPriority == ABORT_PRIORITY_IMMEDIATE)
     {
         if (m_pAnim)
         {
@@ -999,6 +997,7 @@ bool CTaskSimpleInAir::MakeAbortable(CPed *pPed, const int iPriority, const CEve
         pPed->m_nPedFlags.bIsInTheAir = false;
         return true;
     }
+    return false;
 }
 
 bool CTaskSimpleInAir::ProcessPed(CPed *pPed)
@@ -1430,6 +1429,8 @@ CTask *CTaskComplexFallToDeath::CreateNextSubTask(CPed *pPed)
             pNextSubTask = new CTaskSimpleInAir(false, true, false);
         }
         break;
+    case CTaskTypes::TASK_SIMPLE_DROWN:  // 0x4C5AA0 compares with it too
+        break;
     }
     return pNextSubTask;
 }
@@ -1849,18 +1850,17 @@ bool CTaskComplexJump::MakeAbortable(CPed *pPed, const int iPriority, const CEve
         if (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE)
         {
             CEventDamage *pEventDamage = (CEventDamage *)pEvent;
-            if (pEventDamage->GetWeaponUsed() == WEAPONTYPE_FALL && pEventDamage->HasKilledPed() &&
-                pEventDamage->m_bWitnessedFirstHand)
+            if (pEventDamage->GetWeaponUsed() == WEAPONTYPE_FALL && pEventDamage->HasKilledPed())
             {
-                pPed->m_nPedFlags.bIsInTheAir = false;
                 pPed->m_nPedFlags.bIsLanding = false;
+                pPed->m_nPedFlags.bIsInTheAir = false;
                 return true;
             }
         }
         else if (pEvent->GetEventType() == CEventTypes::EVENT_DEATH)
         {
-            pPed->m_nPedFlags.bIsInTheAir = false;
             pPed->m_nPedFlags.bIsLanding = false;
+            pPed->m_nPedFlags.bIsInTheAir = false;
             return true;
         }
     }
@@ -1868,8 +1868,8 @@ bool CTaskComplexJump::MakeAbortable(CPed *pPed, const int iPriority, const CEve
     bool bResult = m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
     if (bResult == true)
     {
+        pPed->m_nPedFlags.bIsLanding = false;  // 0x4C7190 clears the landing bit first
         pPed->m_nPedFlags.bIsInTheAir = false;
-        pPed->m_nPedFlags.bIsLanding = false;
     }
     return bResult;
 }
@@ -1877,43 +1877,47 @@ bool CTaskComplexJump::MakeAbortable(CPed *pPed, const int iPriority, const CEve
 CTask *CTaskComplexJump::CreateNextSubTask(CPed *pPed)
 {
     CTask *pNextSubTask = NULL;
+    // 0x4C7330's order, with the jump's failure last
     switch (m_pSubTask->GetTaskType())
     {
     case CTaskTypes::TASK_SIMPLE_JUMP:
     {
         CTaskSimpleJump *pTaskSimpleJump = (CTaskSimpleJump *)m_pSubTask;
-        if (!pTaskSimpleJump->HasPedJumped())
+        if (pTaskSimpleJump->HasPedJumped())
+        {
+            if (pTaskSimpleJump->HasPedHitHead())
+            {
+                pPed->m_nPedFlags.bIsLanding = true;
+                pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_HIT_HEAD, pPed);
+            }
+            else if (pTaskSimpleJump->HasPedFoundEdge() && m_nForceClimb != CLIMB_DISABLE)
+            {
+                pPed->m_nPedFlags.bIsInTheAir = true;
+                pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CLIMB, pPed);
+            }
+            else
+            {
+                pPed->m_nPedFlags.bIsInTheAir = true;
+                pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_IN_AIR_AND_LAND, pPed);
+            }
+        }
+        else
         {
             pPed->m_nPedFlags.bIsLanding = false;
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         }
-        else if (pTaskSimpleJump->HasPedHitHead())
-        {
-            pPed->m_nPedFlags.bIsLanding = true;
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_HIT_HEAD, pPed);
-        }
-        else if (pTaskSimpleJump->HasPedFoundEdge() && m_nForceClimb != CLIMB_DISABLE)
-        {
-            pPed->m_nPedFlags.bIsInTheAir = true;
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CLIMB, pPed);
-        }
-        else
-        {
-            pPed->m_nPedFlags.bIsInTheAir = true;
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_IN_AIR_AND_LAND, pPed);
-        }
         break;
     }
-    case CTaskTypes::TASK_COMPLEX_IN_AIR_AND_LAND:
-    case CTaskTypes::TASK_SIMPLE_HIT_HEAD:
-        pPed->m_nPedFlags.bIsLanding = false;
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
     case CTaskTypes::TASK_SIMPLE_CLIMB:
         if (pPed->m_nPedFlags.bIsInTheAir)
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_IN_AIR_AND_LAND, pPed);
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        break;
+    case CTaskTypes::TASK_COMPLEX_IN_AIR_AND_LAND:
+    case CTaskTypes::TASK_SIMPLE_HIT_HEAD:
+        pPed->m_nPedFlags.bIsLanding = false;
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }
     return pNextSubTask;
@@ -3617,31 +3621,32 @@ CTask *CTaskComplexStuckInAir::CreateSubTask(const int iSubTaskType, CPed *pPed)
 // the cases in the original's order (the line table): stand still, jump, then the fall and the flee
 CTask *CTaskComplexStuckInAir::CreateNextSubTask(CPed *pPed)
 {
-    // PC's lists the fall-and-get-up case first and the flee case on its own, and tests for the ped unstuck first
+    // PC's lists the fall-and-get-up case first and the flee case on its own, and tests for the ped unstuck first;
+    // 0x4CD870's order, the player's case first
     CTask *pNextSubTask = NULL;
     switch (m_pSubTask->GetTaskType())
     {
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        if (!pPed->GetPedIntelligence()->IsPedStuckInAir())
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        else if (pPed->GetPlayerData())
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
+        else
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_JUMP, pPed);
+        break;
     case CTaskTypes::TASK_COMPLEX_FALL_AND_GET_UP:
         if (!pPed->GetPedIntelligence()->IsPedStuckInAir())
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
         break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        if (!pPed->GetPedIntelligence()->IsPedStuckInAir())
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        else if (!pPed->GetPlayerData())
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_JUMP, pPed);
-        else
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
-        break;
     case CTaskTypes::TASK_COMPLEX_JUMP:
         if (!pPed->GetPedIntelligence()->IsPedStuckInAir())
         {
-            if (!pPed->GetPlayerData())
-                pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FLEE_POINT, pPed);
-            else
+            if (pPed->GetPlayerData())
                 pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+            else
+                pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FLEE_POINT, pPed);
         }
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);

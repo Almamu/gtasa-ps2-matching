@@ -11,13 +11,13 @@ dlabel __vt__29CTaskComplexReactToGunAimedAt
     /* 561BA4 00661A24 00000000 */ .word 0x00000000
     /* 561BA8 00661A28 C0714700 */ .word __dt__29CTaskComplexReactToGunAimedAtFv
     /* 561BAC 00661A2C 407F4700 */ .word Clone__29CTaskComplexReactToGunAimedAtCFv
-    /* 561BB0 00661A30 70B02B00 */ .word func_002BB070
-    /* 561BB4 00661A34 80B02B00 */ .word func_002BB080
-    /* 561BB8 00661A38 C07F4700 */ .word func_00477FC0
+    /* 561BB0 00661A30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561BB4 00661A34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561BB8 00661A38 C07F4700 */ .word GetTaskType__29CTaskComplexReactToGunAimedAtCFv
     /* 561BBC 00661A3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561BC0 00661A40 C0F71900 */ .word func_0019F7C0
+    /* 561BC0 00661A40 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561BC4 00661A44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 561BC8 00661A48 50724700 */ .word func_00477250
+    /* 561BC8 00661A48 50724700 */ .word CreateNextSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
     /* 561BCC 00661A4C 40744700 */ .word CreateFirstSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
     /* 561BD0 00661A50 50744700 */ .word ControlSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
     /* 561BD4 00661A54 00000000 */ .word 0x00000000

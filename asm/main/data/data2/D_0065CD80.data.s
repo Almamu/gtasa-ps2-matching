@@ -11,9 +11,9 @@ dlabel __vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_
     /* 55CF04 0065CD84 00000000 */ .word 0x00000000
     /* 55CF08 0065CD88 00E63B00 */ .word __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_Fv
     /* 55CF0C 0065CD8C 50F93B00 */ .word func_003BF950
-    /* 55CF10 0065CD90 70B02B00 */ .word func_002BB070
-    /* 55CF14 0065CD94 80B02B00 */ .word func_002BB080
-    /* 55CF18 0065CD98 B0E63B00 */ .word func_003BE6B0
+    /* 55CF10 0065CD90 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55CF14 0065CD94 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55CF18 0065CD98 B0E63B00 */ .word GetTaskType__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFv
     /* 55CF1C 0065CD9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55CF20 0065CDA0 C0E63B00 */ .word MakeAbortable__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP4CPediPC6CEvent
     /* 55CF24 0065CDA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

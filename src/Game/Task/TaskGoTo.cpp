@@ -447,12 +447,13 @@ CTask *CTaskComplexGoToPointAndStandStill::CreateNextSubTask(CPed *pPed)
         else
             p = CreateSubTask(CTaskTypes::TASK_SIMPLE_GO_TO_POINT, pPed);
         break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
+    // 0x450A40 has the go-to before the stand-still
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
         m_bWasSuccessful = ((CTaskSimpleGoToPoint *)m_pSubTask)->WasTaskSuccessful();
         p = CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
+        break;
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }
     return p;
@@ -925,7 +926,7 @@ bool CTaskComplexFollowPointRoute::MakeAbortable(CPed *pPed, const int iPriority
     if (pEvent && m_iProgress + 1 < m_pRoute->GetSize())
     {
         const CVehicle *pVehicle;
-        CTaskSimpleGoTo *gotoTask = NULL;
+        CTaskSimpleGoTo *gotoTask;
         switch (pEvent->GetEventType())
         {
         case CEventTypes::EVENT_POTENTIAL_WALK_INTO_VEHICLE:
@@ -938,11 +939,17 @@ bool CTaskComplexFollowPointRoute::MakeAbortable(CPed *pPed, const int iPriority
             pVehicle = NULL;
             break;
         }
+        // 0x452010: a case each (compared 926 then 900), NULL as the default
         switch (m_pSubTask->GetTaskType())
         {
-        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
             gotoTask = (CTaskSimpleGoTo *)m_pSubTask;
+            break;
+        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
+            gotoTask = (CTaskSimpleGoTo *)m_pSubTask;
+            break;
+        default:
+            gotoTask = NULL;
             break;
         }
         if (gotoTask && pVehicle && ((CVehicle *)pVehicle)->m_vecMoveSpeed.MagnitudeSqr() < g_VehicleAtRestSqr &&
@@ -1422,7 +1429,7 @@ bool CTaskComplexFollowNodeRoute::MakeAbortable(CPed *pPed, const int iPriority,
     if (pEvent && m_iProgress + 1 != m_pPointRoute->GetSize())
     {
         const CVehicle *pVehicle;
-        CTaskSimpleGoTo *gotoTask = NULL;
+        CTaskSimpleGoTo *gotoTask;
         switch (pEvent->GetEventType())
         {
         case CEventTypes::EVENT_POTENTIAL_WALK_INTO_VEHICLE:
@@ -1435,11 +1442,17 @@ bool CTaskComplexFollowNodeRoute::MakeAbortable(CPed *pPed, const int iPriority,
             pVehicle = NULL;
             break;
         }
+        // 0x453D00: a case each (compared 926 then 900), NULL as the default
         switch (m_pSubTask->GetTaskType())
         {
-        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
             gotoTask = (CTaskSimpleGoTo *)m_pSubTask;
+            break;
+        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
+            gotoTask = (CTaskSimpleGoTo *)m_pSubTask;
+            break;
+        default:
+            gotoTask = NULL;
             break;
         }
         if (gotoTask && pVehicle && ((CVehicle *)pVehicle)->m_vecMoveSpeed.MagnitudeSqr() < g_VehicleAtRestSqr &&
@@ -1645,17 +1658,20 @@ CTask *CTaskComplexFollowNodeRoute::CreateNextSubTask(CPed *pPed)
     }
     else if (m_bLastRoutePointIsTarget)
     {
+        // 0x4546B0's order
         switch (m_pSubTask->GetTaskType())
         {
-        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-            pSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-            break;
-        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
+        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         {
             m_iProgress++;
-            if (m_iProgress < m_pNodeRoute->GetSize())
-                m_CurrentNode = m_pNodeRoute->Get(m_iProgress);
+            {
+                // read once at 0x45482C
+                const int iProgress = m_iProgress;
+                const CNodeRoute *pNodeRoute = m_pNodeRoute;
+                if (iProgress < pNodeRoute->GetSize())
+                    m_CurrentNode = pNodeRoute->Get(iProgress);
+            }
             int iSubTaskType = GetSubTaskType(m_iProgress, m_bLastRoutePointIsTarget, *m_pPointRoute);
             if (m_bUseBlending)
                 iSubTaskType = CalcGoToTaskType(pPed, iSubTaskType);
@@ -1671,6 +1687,9 @@ CTask *CTaskComplexFollowNodeRoute::CreateNextSubTask(CPed *pPed)
             pSubTask = CreateSubTask(iSubTaskType, pPed);
             break;
         }
+        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+            pSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+            break;
         }
     }
     else if (m_iProgress + 1 == m_pPointRoute->GetSize())
@@ -3410,22 +3429,11 @@ CTaskComplexGoToPointAnyMeans::~CTaskComplexGoToPointAnyMeans()
 CTask *CTaskComplexGoToPointAnyMeans::CreateNextSubTask(CPed *pPed)
 {
     CTask *pNextSubTask = NULL;
+    // 0x45A950's order
     switch (m_pSubTask->GetTaskType())
     {
     case CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
-    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
-    case CTaskTypes::TASK_FINISHED:
-        pNextSubTask = NULL;
-        break;
-    case CTaskTypes::TASK_SIMPLE_CREATE_CAR_AND_GET_IN:
-        if (pPed->m_nPedFlags.bInVehicle)
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT, pPed);
-        else
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE, pPed);
         break;
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER:
         if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
@@ -3433,11 +3441,22 @@ CTask *CTaskComplexGoToPointAnyMeans::CreateNextSubTask(CPed *pPed)
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE, pPed);
         break;
+    case CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
+        break;
     case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL, pPed);
         break;
-    case CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
+    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        break;
+    case CTaskTypes::TASK_SIMPLE_CREATE_CAR_AND_GET_IN:
+        if (pPed->m_nPedFlags.bInVehicle)
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT, pPed);
+        else
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE, pPed);
+        break;
+    case CTaskTypes::TASK_FINISHED:
         break;
     }
     return pNextSubTask;

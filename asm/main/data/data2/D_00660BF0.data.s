@@ -11,12 +11,12 @@ dlabel __vt__25CTaskSimpleHurtPedWithCar
     /* 560D74 00660BF4 00000000 */ .word 0x00000000
     /* 560D78 00660BF8 A0744400 */ .word __dt__25CTaskSimpleHurtPedWithCarFv
     /* 560D7C 00660BFC 50BC4400 */ .word Clone__25CTaskSimpleHurtPedWithCarCFv
-    /* 560D80 00660C00 90FA1F00 */ .word func_001FFA90
-    /* 560D84 00660C04 A0FA1F00 */ .word func_001FFAA0
-    /* 560D88 00660C08 E0BC4400 */ .word func_0044BCE0
+    /* 560D80 00660C00 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560D84 00660C04 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560D88 00660C08 E0BC4400 */ .word GetTaskType__25CTaskSimpleHurtPedWithCarCFv
     /* 560D8C 00660C0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560D90 00660C10 F0BC4400 */ .word func_0044BCF0
+    /* 560D90 00660C10 F0BC4400 */ .word MakeAbortable__25CTaskSimpleHurtPedWithCarFP4CPediPC6CEvent
     /* 560D94 00660C14 30754400 */ .word ProcessPed__25CTaskSimpleHurtPedWithCarFP4CPed
-    /* 560D98 00660C18 B0FA1F00 */ .word func_001FFAB0
+    /* 560D98 00660C18 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 560D9C 00660C1C 00000000 */ .word 0x00000000
 enddlabel __vt__25CTaskSimpleHurtPedWithCar

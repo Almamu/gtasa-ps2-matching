@@ -9,11 +9,11 @@ nonmatching __vt__21CTaskComplexBeInGroup
 dlabel __vt__21CTaskComplexBeInGroup
     /* 55F6E0 0065F560 00000000 */ .word 0x00000000
     /* 55F6E4 0065F564 00000000 */ .word 0x00000000
-    /* 55F6E8 0065F568 00F64100 */ .word func_0041F600
+    /* 55F6E8 0065F568 00F64100 */ .word __dt__21CTaskComplexBeInGroupFv
     /* 55F6EC 0065F56C F04C4200 */ .word Clone__21CTaskComplexBeInGroupCFv
-    /* 55F6F0 0065F570 70B02B00 */ .word func_002BB070
-    /* 55F6F4 0065F574 80B02B00 */ .word func_002BB080
-    /* 55F6F8 0065F578 304D4200 */ .word func_00424D30
+    /* 55F6F0 0065F570 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55F6F4 0065F574 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55F6F8 0065F578 304D4200 */ .word GetTaskType__21CTaskComplexBeInGroupCFv
     /* 55F6FC 0065F57C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F700 0065F580 60F64100 */ .word MakeAbortable__21CTaskComplexBeInGroupFP4CPediPC6CEvent
     /* 55F704 0065F584 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

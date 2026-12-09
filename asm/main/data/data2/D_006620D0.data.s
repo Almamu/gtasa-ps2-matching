@@ -11,12 +11,12 @@ dlabel __vt__21CTaskInteriorLieInBed
     /* 562254 006620D4 00000000 */ .word 0x00000000
     /* 562258 006620D8 603B4B00 */ .word __dt__21CTaskInteriorLieInBedFv
     /* 56225C 006620DC E03B4B00 */ .word Clone__21CTaskInteriorLieInBedCFv
-    /* 562260 006620E0 90FA1F00 */ .word func_001FFA90
-    /* 562264 006620E4 A0FA1F00 */ .word func_001FFAA0
-    /* 562268 006620E8 904F4B00 */ .word func_004B4F90
+    /* 562260 006620E0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 562264 006620E4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 562268 006620E8 904F4B00 */ .word GetTaskType__21CTaskInteriorLieInBedCFv
     /* 56226C 006620EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562270 006620F0 303C4B00 */ .word MakeAbortable__21CTaskInteriorLieInBedFP4CPediPC6CEvent
     /* 562274 006620F4 B03C4B00 */ .word func_004B3CB0
-    /* 562278 006620F8 B0FA1F00 */ .word func_001FFAB0
+    /* 562278 006620F8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56227C 006620FC 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskInteriorLieInBed

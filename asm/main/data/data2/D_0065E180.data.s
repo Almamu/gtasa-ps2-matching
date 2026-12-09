@@ -10,21 +10,21 @@ dlabel __vt__17CEventChatPartner
     /* 55E300 0065E180 00000000 */ .word 0x00000000
     /* 55E304 0065E184 00000000 */ .word 0x00000000
     /* 55E308 0065E188 00663E00 */ .word __dt__17CEventChatPartnerFv
-    /* 55E30C 0065E18C F0CA3E00 */ .word func_003ECAF0
-    /* 55E310 0065E190 00CB3E00 */ .word func_003ECB00
-    /* 55E314 0065E194 10CB3E00 */ .word func_003ECB10
-    /* 55E318 0065E198 20CB3E00 */ .word func_003ECB20
+    /* 55E30C 0065E18C F0CA3E00 */ .word GetEventType__17CEventChatPartnerCFv
+    /* 55E310 0065E190 00CB3E00 */ .word GetEventPriority__17CEventChatPartnerCFv
+    /* 55E314 0065E194 10CB3E00 */ .word GetLifeTime__17CEventChatPartnerCFv
+    /* 55E318 0065E198 20CB3E00 */ .word Clone__17CEventChatPartnerCFv
     /* 55E31C 0065E19C 80663E00 */ .word func_003E6680
-    /* 55E320 0065E1A0 A0F31300 */ .word func_0013F3A0
-    /* 55E324 0065E1A4 B0F31300 */ .word func_0013F3B0
+    /* 55E320 0065E1A0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E324 0065E1A4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E328 0065E1A8 C0F31300 */ .word nullsub_479__Fv
-    /* 55E32C 0065E1AC B0821A00 */ .word func_001A82B0
-    /* 55E330 0065E1B0 C0821A00 */ .word func_001A82C0
+    /* 55E32C 0065E1AC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55E330 0065E1B0 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55E334 0065E1B4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55E338 0065E1B8 D0F91900 */ .word func_0019F9D0
-    /* 55E33C 0065E1BC 20F41300 */ .word func_0013F420
+    /* 55E338 0065E1B8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E33C 0065E1BC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E340 0065E1C0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E344 0065E1C4 30F41300 */ .word func_0013F430
+    /* 55E344 0065E1C4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E348 0065E1C8 00000000 */ .word 0x00000000
     /* 55E34C 0065E1CC 00000000 */ .word 0x00000000
 enddlabel __vt__17CEventChatPartner

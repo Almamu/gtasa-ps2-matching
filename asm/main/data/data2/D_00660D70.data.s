@@ -10,13 +10,13 @@ dlabel __vt__22CTaskSimpleEvasiveStep
     /* 560EF0 00660D70 00000000 */ .word 0x00000000
     /* 560EF4 00660D74 00000000 */ .word 0x00000000
     /* 560EF8 00660D78 20534400 */ .word __dt__22CTaskSimpleEvasiveStepFv
-    /* 560EFC 00660D7C 30C14400 */ .word func_0044C130
-    /* 560F00 00660D80 90FA1F00 */ .word func_001FFA90
-    /* 560F04 00660D84 A0FA1F00 */ .word func_001FFAA0
-    /* 560F08 00660D88 B0C14400 */ .word func_0044C1B0
+    /* 560EFC 00660D7C 30C14400 */ .word Clone__22CTaskSimpleEvasiveStepCFv
+    /* 560F00 00660D80 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560F04 00660D84 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560F08 00660D88 B0C14400 */ .word GetTaskType__22CTaskSimpleEvasiveStepCFv
     /* 560F0C 00660D8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560F10 00660D90 C0534400 */ .word MakeAbortable__22CTaskSimpleEvasiveStepFP4CPediPC6CEvent
     /* 560F14 00660D94 30544400 */ .word ProcessPed__22CTaskSimpleEvasiveStepFP4CPed
-    /* 560F18 00660D98 B0FA1F00 */ .word func_001FFAB0
+    /* 560F18 00660D98 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 560F1C 00660D9C 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskSimpleEvasiveStep

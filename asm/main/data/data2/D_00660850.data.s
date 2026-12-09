@@ -11,11 +11,11 @@ dlabel __vt__28CTaskSimpleCarWaitToSlowDown
     /* 5609D4 00660854 00000000 */ .word 0x00000000
     /* 5609D8 00660858 B07B4300 */ .word __dt__28CTaskSimpleCarWaitToSlowDownFv
     /* 5609DC 0066085C F0F04300 */ .word Clone__28CTaskSimpleCarWaitToSlowDownCFv
-    /* 5609E0 00660860 90FA1F00 */ .word func_001FFA90
-    /* 5609E4 00660864 A0FA1F00 */ .word func_001FFAA0
-    /* 5609E8 00660868 30F14300 */ .word func_0043F130
+    /* 5609E0 00660860 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 5609E4 00660864 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 5609E8 00660868 30F14300 */ .word GetTaskType__28CTaskSimpleCarWaitToSlowDownCFv
     /* 5609EC 0066086C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5609F0 00660870 307C4300 */ .word func_00437C30
+    /* 5609F0 00660870 307C4300 */ .word MakeAbortable__28CTaskSimpleCarWaitToSlowDownFP4CPediPC6CEvent
     /* 5609F4 00660874 007D4300 */ .word ProcessPed__28CTaskSimpleCarWaitToSlowDownFP4CPed
     /* 5609F8 00660878 D07C4300 */ .word SetPedPosition__28CTaskSimpleCarWaitToSlowDownFP4CPed
     /* 5609FC 0066087C 00000000 */ .word 0x00000000

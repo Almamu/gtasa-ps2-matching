@@ -116,7 +116,9 @@ file's name for it (`mwobj.externalize`). The game also has second copies of a f
 using another file's copy where the file has its own (`borrows:`); a key `constant:function:offset` is one
 load's copy, where a function loads the same literal from two addresses. Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
 PS2's class shows there), and a match has to fill its asm file. Functions under 4 instructions are only matched
-where their name is known already (code calls them): short code is in too many places to find.
+where their name is known already (code calls them): short code is in too many places to find. A vtable whose
+address is known names every function in its slots (the game's entry is the function's address), so virtual
+functions too short or too common to find are matched there.
 
 Code that's in several places in the game (or short code, at an unknown address) is placed by locality: the
 linker lays a file's code out in one piece, so the one place among the file's other functions is its. A variable

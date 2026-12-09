@@ -9,7 +9,7 @@ nonmatching __vt__11CHandObject
 dlabel __vt__11CHandObject
     /* 5627D0 00662650 00000000 */ .word 0x00000000
     /* 5627D4 00662654 00000000 */ .word 0x00000000
-    /* 5627D8 00662658 60E03F00 */ .word func_003FE060
+    /* 5627D8 00662658 60E03F00 */ .word __dt__11CHandObjectFv
     /* 5627DC 0066265C F0BB2400 */ .word Add__9CPhysicalFv
     /* 5627E0 00662660 00192300 */ .word Add__7CEntityFRC5CRect
     /* 5627E4 00662664 A0BE2400 */ .word Remove__9CPhysicalFv
@@ -30,7 +30,7 @@ dlabel __vt__11CHandObject
     /* 562820 006626A0 509D4D00 */ .word Render__11CHandObjectFv
     /* 562824 006626A4 D0032700 */ .word SetupLighting__7CObjectFv
     /* 562828 006626A8 70042700 */ .word RemoveLighting__7CObjectFb
-    /* 56282C 006626AC 60FB1800 */ .word func_0018FB60
+    /* 56282C 006626AC 60FB1800 */ .word FlagToDestroyWhenNextProcessed__7CEntityFv
     /* 562830 006626B0 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 562834 006626B4 00000000 */ .word 0x00000000
     /* 562838 006626B8 00000000 */ .word 0x00000000

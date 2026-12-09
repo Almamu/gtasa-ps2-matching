@@ -11,16 +11,16 @@ dlabel __vt__24CTaskComplexDriveToPoint
     /* 55FF64 0065FDE4 00000000 */ .word 0x00000000
     /* 55FF68 0065FDE8 E01E4300 */ .word __dt__24CTaskComplexDriveToPointFv
     /* 55FF6C 0065FDEC 70354300 */ .word func_00433570
-    /* 55FF70 0065FDF0 70B02B00 */ .word func_002BB070
-    /* 55FF74 0065FDF4 80B02B00 */ .word func_002BB080
-    /* 55FF78 0065FDF8 D0354300 */ .word func_004335D0
+    /* 55FF70 0065FDF0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FF74 0065FDF4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FF78 0065FDF8 D0354300 */ .word GetTaskType__24CTaskComplexDriveToPointCFv
     /* 55FF7C 0065FDFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FF80 0065FE00 C0F71900 */ .word func_0019F7C0
+    /* 55FF80 0065FE00 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55FF84 0065FE04 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FF88 0065FE08 50124300 */ .word CreateNextSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55FF8C 0065FE0C 20154300 */ .word CreateFirstSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55FF90 0065FE10 C0164300 */ .word func_004316C0
-    /* 55FF94 0065FE14 901F4300 */ .word func_00431F90
+    /* 55FF94 0065FE14 901F4300 */ .word SetUpCar__24CTaskComplexDriveToPointCFv
     /* 55FF98 0065FE18 401F4300 */ .word CreateSubTaskCannotGetInCar__24CTaskComplexDriveToPointCFP4CPed
     /* 55FF9C 0065FE1C 40204300 */ .word Drive__24CTaskComplexDriveToPointFP4CPed
 enddlabel __vt__24CTaskComplexDriveToPoint

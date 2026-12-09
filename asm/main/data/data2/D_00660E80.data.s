@@ -11,15 +11,15 @@ dlabel __vt__26CTaskComplexDriveFireTruck
     /* 561004 00660E84 00000000 */ .word 0x00000000
     /* 561008 00660E88 10DE4400 */ .word __dt__26CTaskComplexDriveFireTruckFv
     /* 56100C 00660E8C B0F04400 */ .word Clone__26CTaskComplexDriveFireTruckCFv
-    /* 561010 00660E90 70B02B00 */ .word func_002BB070
-    /* 561014 00660E94 80B02B00 */ .word func_002BB080
-    /* 561018 00660E98 60F14400 */ .word func_0044F160
+    /* 561010 00660E90 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561014 00660E94 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561018 00660E98 60F14400 */ .word GetTaskType__26CTaskComplexDriveFireTruckCFv
     /* 56101C 00660E9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561020 00660EA0 C0F71900 */ .word func_0019F7C0
+    /* 561020 00660EA0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561024 00660EA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561028 00660EA8 C0DE4400 */ .word CreateNextSubTask__26CTaskComplexDriveFireTruckFP4CPed
-    /* 56102C 00660EAC F0DF4400 */ .word func_0044DFF0
-    /* 561030 00660EB0 C0E04400 */ .word func_0044E0C0
+    /* 56102C 00660EAC F0DF4400 */ .word CreateFirstSubTask__26CTaskComplexDriveFireTruckFP4CPed
+    /* 561030 00660EB0 C0E04400 */ .word ControlSubTask__26CTaskComplexDriveFireTruckFP4CPed
     /* 561034 00660EB4 00000000 */ .word 0x00000000
     /* 561038 00660EB8 00000000 */ .word 0x00000000
     /* 56103C 00660EBC 00000000 */ .word 0x00000000

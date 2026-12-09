@@ -11,9 +11,9 @@ dlabel __vt__30CTaskComplexKillPedOnFootArmed
     /* 55EED4 0065ED54 00000000 */ .word 0x00000000
     /* 55EED8 0065ED58 10D54000 */ .word __dt__30CTaskComplexKillPedOnFootArmedFv
     /* 55EEDC 0065ED5C 30724100 */ .word func_00417230
-    /* 55EEE0 0065ED60 70B02B00 */ .word func_002BB070
-    /* 55EEE4 0065ED64 80B02B00 */ .word func_002BB080
-    /* 55EEE8 0065ED68 90724100 */ .word func_00417290
+    /* 55EEE0 0065ED60 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55EEE4 0065ED64 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55EEE8 0065ED68 90724100 */ .word GetTaskType__30CTaskComplexKillPedOnFootArmedCFv
     /* 55EEEC 0065ED6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EEF0 0065ED70 90D54000 */ .word MakeAbortable__30CTaskComplexKillPedOnFootArmedFP4CPediPC6CEvent
     /* 55EEF4 0065ED74 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

@@ -98,7 +98,7 @@ glabel func_00243370
     /* 143638 002434B8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 14363C 002434BC B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143640 002434C0 00000000 */   nop
-    /* 143644 002434C4 78D40A0C */  jal        func_002B51E0
+    /* 143644 002434C4 78D40A0C */  jal        UpdateTrains__6CTrainFv
     /* 143648 002434C8 00000000 */   nop
     /* 14364C 002434CC 08F60B0C */  jal        func_002FD820
     /* 143650 002434D0 00000000 */   nop

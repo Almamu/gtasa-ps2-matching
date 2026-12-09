@@ -9,22 +9,22 @@ nonmatching __vt__29CEventLeaderExitedCarAsDriver
 dlabel __vt__29CEventLeaderExitedCarAsDriver
     /* 55E960 0065E7E0 00000000 */ .word 0x00000000
     /* 55E964 0065E7E4 00000000 */ .word 0x00000000
-    /* 55E968 0065E7E8 00C53F00 */ .word func_003FC500
-    /* 55E96C 0065E7EC 60C53F00 */ .word func_003FC560
-    /* 55E970 0065E7F0 70C53F00 */ .word func_003FC570
-    /* 55E974 0065E7F4 80C53F00 */ .word func_003FC580
+    /* 55E968 0065E7E8 00C53F00 */ .word __dt__29CEventLeaderExitedCarAsDriverFv
+    /* 55E96C 0065E7EC 60C53F00 */ .word GetEventType__29CEventLeaderExitedCarAsDriverCFv
+    /* 55E970 0065E7F0 70C53F00 */ .word GetEventPriority__29CEventLeaderExitedCarAsDriverCFv
+    /* 55E974 0065E7F4 80C53F00 */ .word GetLifeTime__29CEventLeaderExitedCarAsDriverCFv
     /* 55E978 0065E7F8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55E97C 0065E7FC E0C53F00 */ .word func_003FC5E0
+    /* 55E97C 0065E7FC E0C53F00 */ .word AffectsPed__29CEventLeaderExitedCarAsDriverCFP4CPed
     /* 55E980 0065E800 40993E00 */ .word func_003E9940
-    /* 55E984 0065E804 B0F31300 */ .word func_0013F3B0
+    /* 55E984 0065E804 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E988 0065E808 C0F31300 */ .word nullsub_479__Fv
-    /* 55E98C 0065E80C 90F31300 */ .word func_0013F390
-    /* 55E990 0065E810 C0821A00 */ .word func_001A82C0
-    /* 55E994 0065E814 30993E00 */ .word func_003E9930
-    /* 55E998 0065E818 D0F91900 */ .word func_0019F9D0
-    /* 55E99C 0065E81C 20F41300 */ .word func_0013F420
+    /* 55E98C 0065E80C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 55E990 0065E810 C0821A00 */ .word GetSourceEntity__6CEventCFv
+    /* 55E994 0065E814 30993E00 */ .word TakesPriorityOver__29CEventLeaderExitedCarAsDriverCFRC6CEvent
+    /* 55E998 0065E818 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E99C 0065E81C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E9A0 0065E820 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E9A4 0065E824 30F41300 */ .word func_0013F430
-    /* 55E9A8 0065E828 90C53F00 */ .word func_003FC590
+    /* 55E9A4 0065E824 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
+    /* 55E9A8 0065E828 90C53F00 */ .word CloneEditable__29CEventLeaderExitedCarAsDriverCFv
     /* 55E9AC 0065E82C 00000000 */ .word 0x00000000
 enddlabel __vt__29CEventLeaderExitedCarAsDriver

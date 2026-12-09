@@ -11,12 +11,12 @@ dlabel __vt__14CTaskSimpleDie
     /* 55FD14 0065FB94 00000000 */ .word 0x00000000
     /* 55FD18 0065FB98 40974100 */ .word __dt__14CTaskSimpleDieFv
     /* 55FD1C 0065FB9C 205A4200 */ .word func_00425A20
-    /* 55FD20 0065FBA0 90FA1F00 */ .word func_001FFA90
-    /* 55FD24 0065FBA4 A0FA1F00 */ .word func_001FFAA0
-    /* 55FD28 0065FBA8 A05A4200 */ .word func_00425AA0
+    /* 55FD20 0065FBA0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55FD24 0065FBA4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55FD28 0065FBA8 A05A4200 */ .word GetTaskType__14CTaskSimpleDieCFv
     /* 55FD2C 0065FBAC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FD30 0065FBB0 C0974100 */ .word MakeAbortable__14CTaskSimpleDieFP4CPediPC6CEvent
     /* 55FD34 0065FBB4 90984100 */ .word ProcessPed__14CTaskSimpleDieFP4CPed
-    /* 55FD38 0065FBB8 B0FA1F00 */ .word func_001FFAB0
+    /* 55FD38 0065FBB8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FD3C 0065FBBC 00000000 */ .word 0x00000000
 enddlabel __vt__14CTaskSimpleDie

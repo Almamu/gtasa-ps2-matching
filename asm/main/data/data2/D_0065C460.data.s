@@ -9,12 +9,12 @@ nonmatching __vt__14CBaseModelInfo
 dlabel __vt__14CBaseModelInfo
     /* 55C5E0 0065C460 00000000 */ .word 0x00000000
     /* 55C5E4 0065C464 00000000 */ .word 0x00000000
-    /* 55C5E8 0065C468 A0C12800 */ .word func_0028C1A0
-    /* 55C5EC 0065C46C D09B1A00 */ .word func_001A9BD0
-    /* 55C5F0 0065C470 C0801700 */ .word func_001780C0
-    /* 55C5F4 0065C474 30F61F00 */ .word func_001FF630
+    /* 55C5E8 0065C468 A0C12800 */ .word __dt__14CBaseModelInfoFv
+    /* 55C5EC 0065C46C D09B1A00 */ .word AsAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55C5F0 0065C470 C0801700 */ .word AsDamageAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55C5F4 0065C474 30F61F00 */ .word AsLodAtomicModelInfoPtr__14CBaseModelInfoFv
     /* 55C5F8 0065C478 00000000 */ .word 0x00000000
-    /* 55C5FC 0065C47C F01E2700 */ .word func_00271EF0
+    /* 55C5FC 0065C47C F01E2700 */ .word GetTimeInfo__14CBaseModelInfoFv
     /* 55C600 0065C480 A0032900 */ .word Init__14CBaseModelInfoFv
     /* 55C604 0065C484 E0032900 */ .word Shutdown__14CBaseModelInfoFv
     /* 55C608 0065C488 00000000 */ .word 0x00000000
@@ -23,6 +23,6 @@ dlabel __vt__14CBaseModelInfo
     /* 55C614 0065C494 00000000 */ .word 0x00000000
     /* 55C618 0065C498 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
     /* 55C61C 0065C49C 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
-    /* 55C620 0065C4A0 60C72800 */ .word func_0028C760
+    /* 55C620 0065C4A0 60C72800 */ .word GetAnimFileIndex__14CBaseModelInfoFv
     /* 55C624 0065C4A4 00000000 */ .word 0x00000000
 enddlabel __vt__14CBaseModelInfo

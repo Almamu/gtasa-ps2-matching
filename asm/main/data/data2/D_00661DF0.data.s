@@ -9,22 +9,22 @@ nonmatching __vt__23CEventScriptedAttractor
 dlabel __vt__23CEventScriptedAttractor
     /* 561F70 00661DF0 00000000 */ .word 0x00000000
     /* 561F74 00661DF4 00000000 */ .word 0x00000000
-    /* 561F78 00661DF8 B09F4700 */ .word func_00479FB0
-    /* 561F7C 00661DFC 804D4800 */ .word func_00484D80
-    /* 561F80 00661E00 B0C83E00 */ .word func_003EC8B0
-    /* 561F84 00661E04 C0C83E00 */ .word func_003EC8C0
+    /* 561F78 00661DF8 B09F4700 */ .word __dt__23CEventScriptedAttractorFv
+    /* 561F7C 00661DFC 804D4800 */ .word GetEventType__23CEventScriptedAttractorCFv
+    /* 561F80 00661E00 B0C83E00 */ .word GetEventPriority__15CEventAttractorCFv
+    /* 561F84 00661E04 C0C83E00 */ .word GetLifeTime__15CEventAttractorCFv
     /* 561F88 00661E08 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 561F8C 00661E0C C06D3E00 */ .word func_003E6DC0
-    /* 561F90 00661E10 A0F31300 */ .word func_0013F3A0
-    /* 561F94 00661E14 B0F31300 */ .word func_0013F3B0
+    /* 561F8C 00661E0C C06D3E00 */ .word AffectsPed__15CEventAttractorCFP4CPed
+    /* 561F90 00661E10 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 561F94 00661E14 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561F98 00661E18 C0F31300 */ .word nullsub_479__Fv
-    /* 561F9C 00661E1C 90F31300 */ .word func_0013F390
-    /* 561FA0 00661E20 C0821A00 */ .word func_001A82C0
+    /* 561F9C 00661E1C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 561FA0 00661E20 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 561FA4 00661E24 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 561FA8 00661E28 D0F91900 */ .word func_0019F9D0
-    /* 561FAC 00661E2C 20F41300 */ .word func_0013F420
+    /* 561FA8 00661E28 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 561FAC 00661E2C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 561FB0 00661E30 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 561FB4 00661E34 30F41300 */ .word func_0013F430
+    /* 561FB4 00661E34 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 561FB8 00661E38 904D4800 */ .word CloneEditable__23CEventScriptedAttractorCFv
     /* 561FBC 00661E3C 00000000 */ .word 0x00000000
 enddlabel __vt__23CEventScriptedAttractor

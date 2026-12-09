@@ -9,14 +9,14 @@ nonmatching __vt__17CTaskSimpleAbseil
 dlabel __vt__17CTaskSimpleAbseil
     /* 560F90 00660E10 00000000 */ .word 0x00000000
     /* 560F94 00660E14 00000000 */ .word 0x00000000
-    /* 560F98 00660E18 90EE4400 */ .word func_0044EE90
+    /* 560F98 00660E18 90EE4400 */ .word __dt__17CTaskSimpleAbseilFv
     /* 560F9C 00660E1C 00EF4400 */ .word Clone__17CTaskSimpleAbseilCFv
-    /* 560FA0 00660E20 90FA1F00 */ .word func_001FFA90
-    /* 560FA4 00660E24 A0FA1F00 */ .word func_001FFAA0
-    /* 560FA8 00660E28 20DE3B00 */ .word func_003BDE20
+    /* 560FA0 00660E20 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560FA4 00660E24 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560FA8 00660E28 20DE3B00 */ .word GetTaskType__18CTaskSimpleRunAnimCFv
     /* 560FAC 00660E2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560FB0 00660E30 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 560FB4 00660E34 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
-    /* 560FB8 00660E38 B0FA1F00 */ .word func_001FFAB0
-    /* 560FBC 00660E3C 70EF4400 */ .word func_0044EF70
+    /* 560FB8 00660E38 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
+    /* 560FBC 00660E3C 70EF4400 */ .word IsInterruptable__17CTaskSimpleAbseilCFPC4CPed
 enddlabel __vt__17CTaskSimpleAbseil

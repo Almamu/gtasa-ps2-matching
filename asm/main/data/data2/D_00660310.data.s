@@ -11,11 +11,11 @@ dlabel __vt__31CTaskComplexEnterCarAsPassenger
     /* 560494 00660314 00000000 */ .word 0x00000000
     /* 560498 00660318 209F4200 */ .word __dt__31CTaskComplexEnterCarAsPassengerFv
     /* 56049C 0066031C 303E4300 */ .word Clone__31CTaskComplexEnterCarAsPassengerCFv
-    /* 5604A0 00660320 70B02B00 */ .word func_002BB070
-    /* 5604A4 00660324 80B02B00 */ .word func_002BB080
-    /* 5604A8 00660328 903E4300 */ .word func_00433E90
+    /* 5604A0 00660320 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5604A4 00660324 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5604A8 00660328 903E4300 */ .word GetTaskType__31CTaskComplexEnterCarAsPassengerCFv
     /* 5604AC 0066032C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5604B0 00660330 40674200 */ .word func_00426740
+    /* 5604B0 00660330 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 5604B4 00660334 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5604B8 00660338 10774200 */ .word func_00427710
     /* 5604BC 0066033C C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed

@@ -11,9 +11,9 @@ dlabel __vt__19CTaskSimpleCarAlign
     /* 560B54 006609D4 00000000 */ .word 0x00000000
     /* 560B58 006609D8 90554300 */ .word func_00435590
     /* 560B5C 006609DC E0F34300 */ .word Clone__19CTaskSimpleCarAlignCFv
-    /* 560B60 006609E0 90FA1F00 */ .word func_001FFA90
-    /* 560B64 006609E4 A0FA1F00 */ .word func_001FFAA0
-    /* 560B68 006609E8 30F44300 */ .word func_0043F430
+    /* 560B60 006609E0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560B64 006609E4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560B68 006609E8 30F44300 */ .word GetTaskType__19CTaskSimpleCarAlignCFv
     /* 560B6C 006609EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560B70 006609F0 30564300 */ .word MakeAbortable__19CTaskSimpleCarAlignFP4CPediPC6CEvent
     /* 560B74 006609F4 60564300 */ .word ProcessPed__19CTaskSimpleCarAlignFP4CPed

@@ -9,7 +9,7 @@ nonmatching __vt__24CEntitySeekPosCalculator
 dlabel __vt__24CEntitySeekPosCalculator
     /* 55C628 0065C4A8 00000000 */ .word 0x00000000
     /* 55C62C 0065C4AC 00000000 */ .word 0x00000000
-    /* 55C630 0065C4B0 C0AE2B00 */ .word func_002BAEC0
+    /* 55C630 0065C4B0 C0AE2B00 */ .word ComputeEntitySeekPos__24CEntitySeekPosCalculatorCFRC4CPedRC7CEntityR7CVector
     /* 55C634 0065C4B4 00000000 */ .word 0x00000000
     /* 55C638 0065C4B8 00000000 */ .word 0x00000000
     /* 55C63C 0065C4BC 00000000 */ .word 0x00000000

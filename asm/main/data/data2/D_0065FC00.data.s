@@ -9,14 +9,14 @@ nonmatching __vt__21CTaskSimpleDuckToggle
 dlabel __vt__21CTaskSimpleDuckToggle
     /* 55FD80 0065FC00 00000000 */ .word 0x00000000
     /* 55FD84 0065FC04 00000000 */ .word 0x00000000
-    /* 55FD88 0065FC08 20914100 */ .word func_00419120
+    /* 55FD88 0065FC08 20914100 */ .word __dt__21CTaskSimpleDuckToggleFv
     /* 55FD8C 0065FC0C 705B4200 */ .word func_00425B70
-    /* 55FD90 0065FC10 90FA1F00 */ .word func_001FFA90
-    /* 55FD94 0065FC14 A0FA1F00 */ .word func_001FFAA0
-    /* 55FD98 0065FC18 B05B4200 */ .word func_00425BB0
+    /* 55FD90 0065FC10 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55FD94 0065FC14 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55FD98 0065FC18 B05B4200 */ .word GetTaskType__21CTaskSimpleDuckToggleCFv
     /* 55FD9C 0065FC1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FDA0 0065FC20 C05B4200 */ .word func_00425BC0
+    /* 55FDA0 0065FC20 C05B4200 */ .word MakeAbortable__21CTaskSimpleDuckToggleFP4CPediPC6CEvent
     /* 55FDA4 0065FC24 80914100 */ .word ProcessPed__21CTaskSimpleDuckToggleFP4CPed
-    /* 55FDA8 0065FC28 B0FA1F00 */ .word func_001FFAB0
+    /* 55FDA8 0065FC28 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FDAC 0065FC2C 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleDuckToggle

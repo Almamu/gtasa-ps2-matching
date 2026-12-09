@@ -11,11 +11,11 @@ dlabel __vt__26CTaskComplexOpenDriverDoor
     /* 560454 006602D4 00000000 */ .word 0x00000000
     /* 560458 006602D8 D09F4200 */ .word __dt__26CTaskComplexOpenDriverDoorFv
     /* 56045C 006602DC D03D4300 */ .word func_00433DD0
-    /* 560460 006602E0 70B02B00 */ .word func_002BB070
-    /* 560464 006602E4 80B02B00 */ .word func_002BB080
-    /* 560468 006602E8 203E4300 */ .word func_00433E20
+    /* 560460 006602E0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560464 006602E4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560468 006602E8 203E4300 */ .word GetTaskType__26CTaskComplexOpenDriverDoorCFv
     /* 56046C 006602EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560470 006602F0 40674200 */ .word func_00426740
+    /* 560470 006602F0 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 560474 006602F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560478 006602F8 10774200 */ .word func_00427710
     /* 56047C 006602FC C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed

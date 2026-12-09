@@ -10,10 +10,10 @@ dlabel __vt__21CTaskComplexUseEffect
     /* 55F890 0065F710 00000000 */ .word 0x00000000
     /* 55F894 0065F714 00000000 */ .word 0x00000000
     /* 55F898 0065F718 50E04100 */ .word func_0041E050
-    /* 55F89C 0065F71C A04F4200 */ .word func_00424FA0
-    /* 55F8A0 0065F720 70B02B00 */ .word func_002BB070
-    /* 55F8A4 0065F724 80B02B00 */ .word func_002BB080
-    /* 55F8A8 0065F728 E04F4200 */ .word func_00424FE0
+    /* 55F89C 0065F71C A04F4200 */ .word Clone__21CTaskComplexUseEffectCFv
+    /* 55F8A0 0065F720 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55F8A4 0065F724 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55F8A8 0065F728 E04F4200 */ .word GetTaskType__21CTaskComplexUseEffectCFv
     /* 55F8AC 0065F72C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F8B0 0065F730 00E14100 */ .word MakeAbortable__21CTaskComplexUseEffectFP4CPediPC6CEvent
     /* 55F8B4 0065F734 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

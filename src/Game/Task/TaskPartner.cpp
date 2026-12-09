@@ -236,11 +236,11 @@ CTask *CTaskComplexPartner::CreateFirstSubTask(CPed *pPed)
         {
             if (CAEPedSpeechAudioEntity::RequestPedConversation(pPed, m_pPartner) == false)
             {
-                if (!pChatTask->m_defaultToNonAudio)
-                {
+                // 0x4E96E0 lays the store out first
+                if (pChatTask->m_defaultToNonAudio)
+                    pChatTask->m_useAudio = false;
+                else
                     return NULL;
-                }
-                pChatTask->m_useAudio = false;
             }
             else
             {
@@ -828,20 +828,15 @@ CTask *CTaskComplexChat::ControlSubTask(CPed *pPed)
 
     CTaskComplexChat *pPartnerChatTask =
         (CTaskComplexChat *)m_pPartner->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_CHAT);
-    if (pPartnerChatTask)
+    // 0x4EB770 tests the partner's task again for the second check
+    if (pPartnerChatTask && pPartnerChatTask->m_stage < m_stage)
     {
-        if (pPartnerChatTask->m_stage < m_stage)
-        {
-            m_taskFinished = true;
-        }
+        m_taskFinished = true;
+    }
 
-        if (!pPartnerChatTask->m_taskFinished)
-        {
-            if (m_isChatter == pPartnerChatTask->m_isChatter)
-            {
-                m_taskFinished = true;
-            }
-        }
+    if (pPartnerChatTask && !pPartnerChatTask->m_taskFinished && m_isChatter == pPartnerChatTask->m_isChatter)
+    {
+        m_taskFinished = true;
     }
 
     if (m_isChatter && !pPed->GetPedTalking())
@@ -916,7 +911,7 @@ CTaskComplexWalkAlongsidePed::~CTaskComplexWalkAlongsidePed()
 
 bool CTaskComplexWalkAlongsidePed::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
-    return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent) ? true : false;
+    return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);  // 0x4EBC40: a tail call
 }
 
 CTask *CTaskComplexWalkAlongsidePed::CreateFirstSubTask(CPed *pPed)
@@ -1185,13 +1180,11 @@ CTask *CTaskComplexWaitForPed::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexWaitForPed::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_pPed)
-    {
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_timeout);
-        m_frameCounter = 0;
-        return new CTaskSimpleStandStill(WAIT_FOR_PED_STAND_TIME, false, false, 8.0f);
-    }
-    return NULL;
+    if (m_pPed == NULL)
+        return NULL;
+    m_timer.Set(CTimer::GetTimeInMilliseconds(), m_timeout);
+    m_frameCounter = 0;
+    return new CTaskSimpleStandStill(WAIT_FOR_PED_STAND_TIME, false, false, 8.0f);
 }
 
 CTask *CTaskComplexWaitForPed::ControlSubTask(CPed *pPed)

@@ -9,14 +9,14 @@ nonmatching __vt__17CTaskSimpleUseAtm
 dlabel __vt__17CTaskSimpleUseAtm
     /* 55CE00 0065CC80 00000000 */ .word 0x00000000
     /* 55CE04 0065CC84 00000000 */ .word 0x00000000
-    /* 55CE08 0065CC88 30DE3B00 */ .word func_003BDE30
+    /* 55CE08 0065CC88 30DE3B00 */ .word __dt__17CTaskSimpleUseAtmFv
     /* 55CE0C 0065CC8C A0DE3B00 */ .word Clone__17CTaskSimpleUseAtmCFv
-    /* 55CE10 0065CC90 90FA1F00 */ .word func_001FFA90
-    /* 55CE14 0065CC94 A0FA1F00 */ .word func_001FFAA0
-    /* 55CE18 0065CC98 20DE3B00 */ .word func_003BDE20
+    /* 55CE10 0065CC90 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55CE14 0065CC94 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55CE18 0065CC98 20DE3B00 */ .word GetTaskType__18CTaskSimpleRunAnimCFv
     /* 55CE1C 0065CC9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55CE20 0065CCA0 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 55CE24 0065CCA4 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
-    /* 55CE28 0065CCA8 B0FA1F00 */ .word func_001FFAB0
-    /* 55CE2C 0065CCAC 10DF3B00 */ .word func_003BDF10
+    /* 55CE28 0065CCA8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
+    /* 55CE2C 0065CCAC 10DF3B00 */ .word IsInterruptable__17CTaskSimpleUseAtmCFPC4CPed
 enddlabel __vt__17CTaskSimpleUseAtm

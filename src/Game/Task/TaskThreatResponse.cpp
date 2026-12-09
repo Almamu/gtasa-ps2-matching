@@ -214,10 +214,10 @@ CTask *CTaskComplexReactToGunAimedAt::CreateNextSubTask(CPed *pPed)
     case CTaskTypes::TASK_SIMPLE_HANDS_UP:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_WANDER, pPed);
         break;
-    case CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY:
+    case CTaskTypes::TASK_COMPLEX_WANDER:  // 0x477250 compares with the flee first
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
-    case CTaskTypes::TASK_COMPLEX_WANDER:
+    case CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     default:
@@ -483,10 +483,12 @@ CTask *CTaskComplexExtinguishFires::ControlSubTask(CPed *pPed)
     if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GUN_CTRL)
     {
         CFire *pFire = GetNearestFire(pPed);
+        // 0x477C10 returns the subtask in each branch
         if (pFire != m_pFire)
         {
             if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
                 return CreateFirstSubTask(pPed);
+            return m_pSubTask;
         }
         else
             return m_pSubTask;
@@ -502,7 +504,9 @@ CTask *CTaskComplexExtinguishFires::ControlSubTask(CPed *pPed)
             m_pFire = pFire;
             ((CTaskComplexGoToPointAndStandStill *)m_pSubTask)
                 ->SetTarget(pFire->m_vLocation, EXTINGUISH_FIRES_TARGET_RADIUS, CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance);
+            return m_pSubTask;
         }
+        return m_pSubTask;
     }
     return m_pSubTask;
 }

@@ -9,22 +9,22 @@ nonmatching __vt__22CEventGunShotWhizzedBy
 dlabel __vt__22CEventGunShotWhizzedBy
     /* 55DB80 0065DA00 00000000 */ .word 0x00000000
     /* 55DB84 0065DA04 00000000 */ .word 0x00000000
-    /* 55DB88 0065DA08 60AE3E00 */ .word func_003EAE60
-    /* 55DB8C 0065DA0C 20C03E00 */ .word func_003EC020
-    /* 55DB90 0065DA10 30C03E00 */ .word func_003EC030
-    /* 55DB94 0065DA14 40C03E00 */ .word func_003EC040
+    /* 55DB88 0065DA08 60AE3E00 */ .word __dt__22CEventGunShotWhizzedByFv
+    /* 55DB8C 0065DA0C 20C03E00 */ .word GetEventType__22CEventGunShotWhizzedByCFv
+    /* 55DB90 0065DA10 30C03E00 */ .word GetEventPriority__22CEventGunShotWhizzedByCFv
+    /* 55DB94 0065DA14 40C03E00 */ .word GetLifeTime__22CEventGunShotWhizzedByCFv
     /* 55DB98 0065DA18 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55DB9C 0065DA1C C0AE3E00 */ .word func_003EAEC0
-    /* 55DBA0 0065DA20 A0F31300 */ .word func_0013F3A0
+    /* 55DB9C 0065DA1C C0AE3E00 */ .word AffectsPed__22CEventGunShotWhizzedByCFP4CPed
+    /* 55DBA0 0065DA20 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55DBA4 0065DA24 A0063E00 */ .word IsCriminalEvent__13CEventGunShotCFv
-    /* 55DBA8 0065DA28 F0063E00 */ .word func_003E06F0
-    /* 55DBAC 0065DA2C 90F31300 */ .word func_0013F390
-    /* 55DBB0 0065DA30 B0C03E00 */ .word func_003EC0B0
+    /* 55DBA8 0065DA28 F0063E00 */ .word ReportCriminalEvent__13CEventGunShotCFP4CPed
+    /* 55DBAC 0065DA2C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 55DBB0 0065DA30 B0C03E00 */ .word GetSourceEntity__13CEventGunShotCFv
     /* 55DBB4 0065DA34 00023E00 */ .word TakesPriorityOver__13CEventGunShotCFRC6CEvent
     /* 55DBB8 0065DA38 C0C03E00 */ .word GetLocalSoundLevel__13CEventGunShotCFv
-    /* 55DBBC 0065DA3C 20F41300 */ .word func_0013F420
+    /* 55DBBC 0065DA3C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DBC0 0065DA40 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55DBC4 0065DA44 A0C03E00 */ .word func_003EC0A0
-    /* 55DBC8 0065DA48 50C03E00 */ .word func_003EC050
+    /* 55DBC4 0065DA44 A0C03E00 */ .word CanBeInterruptedBySameEvent__22CEventGunShotWhizzedByCFv
+    /* 55DBC8 0065DA48 50C03E00 */ .word CloneEditable__22CEventGunShotWhizzedByCFv
     /* 55DBCC 0065DA4C 00000000 */ .word 0x00000000
 enddlabel __vt__22CEventGunShotWhizzedBy

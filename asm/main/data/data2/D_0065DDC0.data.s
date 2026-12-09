@@ -9,22 +9,22 @@ nonmatching __vt__11CEventInAir
 dlabel __vt__11CEventInAir
     /* 55DF40 0065DDC0 00000000 */ .word 0x00000000
     /* 55DF44 0065DDC4 00000000 */ .word 0x00000000
-    /* 55DF48 0065DDC8 30963E00 */ .word func_003E9630
-    /* 55DF4C 0065DDCC 90C53E00 */ .word func_003EC590
-    /* 55DF50 0065DDD0 A0C53E00 */ .word func_003EC5A0
-    /* 55DF54 0065DDD4 B0C53E00 */ .word func_003EC5B0
-    /* 55DF58 0065DDD8 C0C53E00 */ .word func_003EC5C0
+    /* 55DF48 0065DDC8 30963E00 */ .word __dt__11CEventInAirFv
+    /* 55DF4C 0065DDCC 90C53E00 */ .word GetEventType__11CEventInAirCFv
+    /* 55DF50 0065DDD0 A0C53E00 */ .word GetEventPriority__11CEventInAirCFv
+    /* 55DF54 0065DDD4 B0C53E00 */ .word GetLifeTime__11CEventInAirCFv
+    /* 55DF58 0065DDD8 C0C53E00 */ .word Clone__11CEventInAirCFv
     /* 55DF5C 0065DDDC B0943E00 */ .word AffectsPed__11CEventInAirCFP4CPed
-    /* 55DF60 0065DDE0 A0F31300 */ .word func_0013F3A0
-    /* 55DF64 0065DDE4 B0F31300 */ .word func_0013F3B0
+    /* 55DF60 0065DDE0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55DF64 0065DDE4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55DF68 0065DDE8 C0F31300 */ .word nullsub_479__Fv
-    /* 55DF6C 0065DDEC B0821A00 */ .word func_001A82B0
-    /* 55DF70 0065DDF0 C0821A00 */ .word func_001A82C0
+    /* 55DF6C 0065DDEC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55DF70 0065DDF0 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55DF74 0065DDF4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55DF78 0065DDF8 D0F91900 */ .word func_0019F9D0
-    /* 55DF7C 0065DDFC 20F41300 */ .word func_0013F420
+    /* 55DF78 0065DDF8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55DF7C 0065DDFC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DF80 0065DE00 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55DF84 0065DE04 30F41300 */ .word func_0013F430
+    /* 55DF84 0065DE04 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55DF88 0065DE08 00000000 */ .word 0x00000000
     /* 55DF8C 0065DE0C 00000000 */ .word 0x00000000
 enddlabel __vt__11CEventInAir

@@ -11,12 +11,12 @@ dlabel __vt__23CTaskSimpleCarSetPedOut
     /* 560854 006606D4 00000000 */ .word 0x00000000
     /* 560858 006606D8 40A14300 */ .word __dt__23CTaskSimpleCarSetPedOutFv
     /* 56085C 006606DC B0ED4300 */ .word func_0043EDB0
-    /* 560860 006606E0 90FA1F00 */ .word func_001FFA90
-    /* 560864 006606E4 A0FA1F00 */ .word func_001FFAA0
-    /* 560868 006606E8 20EE4300 */ .word func_0043EE20
+    /* 560860 006606E0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560864 006606E4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560868 006606E8 20EE4300 */ .word GetTaskType__23CTaskSimpleCarSetPedOutCFv
     /* 56086C 006606EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560870 006606F0 30EE4300 */ .word func_0043EE30
+    /* 560870 006606F0 30EE4300 */ .word MakeAbortable__23CTaskSimpleCarSetPedOutFP4CPediPC6CEvent
     /* 560874 006606F4 20A64300 */ .word ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
-    /* 560878 006606F8 B0FA1F00 */ .word func_001FFAB0
+    /* 560878 006606F8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56087C 006606FC 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimpleCarSetPedOut

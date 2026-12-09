@@ -11,11 +11,11 @@ dlabel __vt__18CTaskGangHasslePed
     /* 562A24 006628A4 00000000 */ .word 0x00000000
     /* 562A28 006628A8 203C4E00 */ .word __dt__18CTaskGangHasslePedFv
     /* 562A2C 006628AC 90874E00 */ .word Clone__18CTaskGangHasslePedCFv
-    /* 562A30 006628B0 70B02B00 */ .word func_002BB070
-    /* 562A34 006628B4 80B02B00 */ .word func_002BB080
-    /* 562A38 006628B8 E0874E00 */ .word func_004E87E0
+    /* 562A30 006628B0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562A34 006628B4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562A38 006628B8 E0874E00 */ .word GetTaskType__18CTaskGangHasslePedCFv
     /* 562A3C 006628BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562A40 006628C0 C0F71900 */ .word func_0019F7C0
+    /* 562A40 006628C0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562A44 006628C4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562A48 006628C8 C03C4E00 */ .word CreateNextSubTask__18CTaskGangHasslePedFP4CPed
     /* 562A4C 006628CC 903D4E00 */ .word CreateFirstSubTask__18CTaskGangHasslePedFP4CPed

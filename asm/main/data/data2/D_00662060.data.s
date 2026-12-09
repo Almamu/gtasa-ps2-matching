@@ -11,13 +11,13 @@ dlabel __vt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOff
     /* 5621E4 00662064 00000000 */ .word 0x00000000
     /* 5621E8 00662068 D0064B00 */ .word func_004B06D0
     /* 5621EC 0066206C 80074B00 */ .word func_004B0780
-    /* 5621F0 00662070 70B02B00 */ .word func_002BB070
-    /* 5621F4 00662074 80B02B00 */ .word func_002BB080
-    /* 5621F8 00662078 80084B00 */ .word func_004B0880
+    /* 5621F0 00662070 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5621F4 00662074 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5621F8 00662078 80084B00 */ .word GetTaskType__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_CFv
     /* 5621FC 0066207C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562200 00662080 C0F71900 */ .word func_0019F7C0
+    /* 562200 00662080 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562204 00662084 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 562208 00662088 90084B00 */ .word func_004B0890
+    /* 562208 00662088 90084B00 */ .word CreateNextSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
     /* 56220C 0066208C A0084B00 */ .word CreateFirstSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
     /* 562210 00662090 30094B00 */ .word ControlSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
     /* 562214 00662094 00000000 */ .word 0x00000000

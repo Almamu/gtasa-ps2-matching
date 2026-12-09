@@ -10,21 +10,21 @@ dlabel __vt__20CEventVehicleToSteal
     /* 55E120 0065DFA0 00000000 */ .word 0x00000000
     /* 55E124 0065DFA4 00000000 */ .word 0x00000000
     /* 55E128 0065DFA8 A0713E00 */ .word __dt__20CEventVehicleToStealFv
-    /* 55E12C 0065DFAC 40C83E00 */ .word func_003EC840
-    /* 55E130 0065DFB0 50C83E00 */ .word func_003EC850
-    /* 55E134 0065DFB4 60C83E00 */ .word func_003EC860
+    /* 55E12C 0065DFAC 40C83E00 */ .word GetEventType__20CEventVehicleToStealCFv
+    /* 55E130 0065DFB0 50C83E00 */ .word GetEventPriority__20CEventVehicleToStealCFv
+    /* 55E134 0065DFB4 60C83E00 */ .word GetLifeTime__20CEventVehicleToStealCFv
     /* 55E138 0065DFB8 70C83E00 */ .word func_003EC870
-    /* 55E13C 0065DFBC 20723E00 */ .word func_003E7220
-    /* 55E140 0065DFC0 A0F31300 */ .word func_0013F3A0
-    /* 55E144 0065DFC4 B0F31300 */ .word func_0013F3B0
+    /* 55E13C 0065DFBC 20723E00 */ .word AffectsPed__20CEventVehicleToStealCFP4CPed
+    /* 55E140 0065DFC0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E144 0065DFC4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E148 0065DFC8 C0F31300 */ .word nullsub_479__Fv
-    /* 55E14C 0065DFCC B0821A00 */ .word func_001A82B0
-    /* 55E150 0065DFD0 C0821A00 */ .word func_001A82C0
+    /* 55E14C 0065DFCC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55E150 0065DFD0 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55E154 0065DFD4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55E158 0065DFD8 D0F91900 */ .word func_0019F9D0
-    /* 55E15C 0065DFDC 20F41300 */ .word func_0013F420
+    /* 55E158 0065DFD8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E15C 0065DFDC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E160 0065DFE0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E164 0065DFE4 30F41300 */ .word func_0013F430
+    /* 55E164 0065DFE4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E168 0065DFE8 00000000 */ .word 0x00000000
     /* 55E16C 0065DFEC 00000000 */ .word 0x00000000
 enddlabel __vt__20CEventVehicleToSteal

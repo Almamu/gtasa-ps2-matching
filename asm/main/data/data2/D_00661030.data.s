@@ -11,9 +11,9 @@ dlabel __vt__27CTaskComplexGotoDoorAndOpen
     /* 5611B4 00661034 00000000 */ .word 0x00000000
     /* 5611B8 00661038 40C54500 */ .word __dt__27CTaskComplexGotoDoorAndOpenFv
     /* 5611BC 0066103C 30C64500 */ .word Clone__27CTaskComplexGotoDoorAndOpenCFv
-    /* 5611C0 00661040 70B02B00 */ .word func_002BB070
-    /* 5611C4 00661044 80B02B00 */ .word func_002BB080
-    /* 5611C8 00661048 80D94500 */ .word func_0045D980
+    /* 5611C0 00661040 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5611C4 00661044 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5611C8 00661048 80D94500 */ .word GetTaskType__27CTaskComplexGotoDoorAndOpenCFv
     /* 5611CC 0066104C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5611D0 00661050 F0C54500 */ .word MakeAbortable__27CTaskComplexGotoDoorAndOpenFP4CPediPC6CEvent
     /* 5611D4 00661054 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

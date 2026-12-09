@@ -9,11 +9,11 @@ nonmatching __vt__42CTaskComplexCrossRoadLookAndAchieveHeading
 dlabel __vt__42CTaskComplexCrossRoadLookAndAchieveHeading
     /* 55FA10 0065F890 00000000 */ .word 0x00000000
     /* 55FA14 0065F894 00000000 */ .word 0x00000000
-    /* 55FA18 0065F898 F0CC4100 */ .word func_0041CCF0
-    /* 55FA1C 0065F89C 50544200 */ .word func_00425450
-    /* 55FA20 0065F8A0 70B02B00 */ .word func_002BB070
-    /* 55FA24 0065F8A4 80B02B00 */ .word func_002BB080
-    /* 55FA28 0065F8A8 90544200 */ .word func_00425490
+    /* 55FA18 0065F898 F0CC4100 */ .word __dt__42CTaskComplexCrossRoadLookAndAchieveHeadingFv
+    /* 55FA1C 0065F89C 50544200 */ .word Clone__42CTaskComplexCrossRoadLookAndAchieveHeadingCFv
+    /* 55FA20 0065F8A0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FA24 0065F8A4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FA28 0065F8A8 90544200 */ .word GetTaskType__42CTaskComplexCrossRoadLookAndAchieveHeadingCFv
     /* 55FA2C 0065F8AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FA30 0065F8B0 A0544200 */ .word func_004254A0
     /* 55FA34 0065F8B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

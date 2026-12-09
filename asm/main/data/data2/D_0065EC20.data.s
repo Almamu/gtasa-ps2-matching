@@ -9,16 +9,16 @@ nonmatching __vt__20CTaskComplexRoadRage
 dlabel __vt__20CTaskComplexRoadRage
     /* 55EDA0 0065EC20 00000000 */ .word 0x00000000
     /* 55EDA4 0065EC24 00000000 */ .word 0x00000000
-    /* 55EDA8 0065EC28 604A4100 */ .word func_00414A60
+    /* 55EDA8 0065EC28 604A4100 */ .word __dt__20CTaskComplexRoadRageFv
     /* 55EDAC 0065EC2C 60704100 */ .word func_00417060
-    /* 55EDB0 0065EC30 70B02B00 */ .word func_002BB070
-    /* 55EDB4 0065EC34 80B02B00 */ .word func_002BB080
-    /* 55EDB8 0065EC38 A0704100 */ .word func_004170A0
+    /* 55EDB0 0065EC30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55EDB4 0065EC34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55EDB8 0065EC38 A0704100 */ .word GetTaskType__20CTaskComplexRoadRageCFv
     /* 55EDBC 0065EC3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55EDC0 0065EC40 E04A4100 */ .word func_00414AE0
+    /* 55EDC0 0065EC40 E04A4100 */ .word MakeAbortable__20CTaskComplexRoadRageFP4CPediPC6CEvent
     /* 55EDC4 0065EC44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55EDC8 0065EC48 D04C4100 */ .word func_00414CD0
-    /* 55EDCC 0065EC4C 004B4100 */ .word func_00414B00
+    /* 55EDC8 0065EC48 D04C4100 */ .word CreateNextSubTask__20CTaskComplexRoadRageFP4CPed
+    /* 55EDCC 0065EC4C 004B4100 */ .word CreateFirstSubTask__20CTaskComplexRoadRageFP4CPed
     /* 55EDD0 0065EC50 B04E4100 */ .word ControlSubTask__20CTaskComplexRoadRageFP4CPed
     /* 55EDD4 0065EC54 00000000 */ .word 0x00000000
     /* 55EDD8 0065EC58 00000000 */ .word 0x00000000

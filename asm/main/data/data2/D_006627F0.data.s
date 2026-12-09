@@ -11,14 +11,14 @@ dlabel __vt__23CTaskComplexSignalAtPed
     /* 562974 006627F4 00000000 */ .word 0x00000000
     /* 562978 006627F8 B04B4E00 */ .word __dt__23CTaskComplexSignalAtPedFv
     /* 56297C 006627FC 10874E00 */ .word func_004E8710
-    /* 562980 00662800 70B02B00 */ .word func_002BB070
-    /* 562984 00662804 80B02B00 */ .word func_002BB080
-    /* 562988 00662808 60874E00 */ .word func_004E8760
+    /* 562980 00662800 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562984 00662804 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562988 00662808 60874E00 */ .word GetTaskType__23CTaskComplexSignalAtPedCFv
     /* 56298C 0066280C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562990 00662810 C0F71900 */ .word func_0019F7C0
+    /* 562990 00662810 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562994 00662814 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562998 00662818 504C4E00 */ .word CreateNextSubTask__23CTaskComplexSignalAtPedFP4CPed
-    /* 56299C 0066281C F04D4E00 */ .word func_004E4DF0
+    /* 56299C 0066281C F04D4E00 */ .word CreateFirstSubTask__23CTaskComplexSignalAtPedFP4CPed
     /* 5629A0 00662820 C04E4E00 */ .word ControlSubTask__23CTaskComplexSignalAtPedFP4CPed
     /* 5629A4 00662824 00000000 */ .word 0x00000000
     /* 5629A8 00662828 00000000 */ .word 0x00000000

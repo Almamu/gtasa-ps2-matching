@@ -11,12 +11,12 @@ dlabel __vt__16CTaskSimpleInAir
     /* 562644 006624C4 00000000 */ .word 0x00000000
     /* 562648 006624C8 F0464C00 */ .word __dt__16CTaskSimpleInAirFv
     /* 56264C 006624CC 80E04C00 */ .word func_004CE080
-    /* 562650 006624D0 90FA1F00 */ .word func_001FFA90
-    /* 562654 006624D4 A0FA1F00 */ .word func_001FFAA0
-    /* 562658 006624D8 E0E04C00 */ .word func_004CE0E0
+    /* 562650 006624D0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 562654 006624D4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 562658 006624D8 E0E04C00 */ .word GetTaskType__16CTaskSimpleInAirCFv
     /* 56265C 006624DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562660 006624E0 80474C00 */ .word func_004C4780
+    /* 562660 006624E0 80474C00 */ .word MakeAbortable__16CTaskSimpleInAirFP4CPediPC6CEvent
     /* 562664 006624E4 D0484C00 */ .word func_004C48D0
-    /* 562668 006624E8 B0FA1F00 */ .word func_001FFAB0
+    /* 562668 006624E8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56266C 006624EC 00000000 */ .word 0x00000000
 enddlabel __vt__16CTaskSimpleInAir

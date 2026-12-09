@@ -9,15 +9,15 @@ nonmatching __vt__29CTaskComplexGoToPointAnyMeans
 dlabel __vt__29CTaskComplexGoToPointAnyMeans
     /* 561270 006610F0 00000000 */ .word 0x00000000
     /* 561274 006610F4 00000000 */ .word 0x00000000
-    /* 561278 006610F8 D0A84500 */ .word func_0045A8D0
+    /* 561278 006610F8 D0A84500 */ .word __dt__29CTaskComplexGoToPointAnyMeansFv
     /* 56127C 006610FC 80DA4500 */ .word func_0045DA80
-    /* 561280 00661100 70B02B00 */ .word func_002BB070
-    /* 561284 00661104 80B02B00 */ .word func_002BB080
-    /* 561288 00661108 D0DA4500 */ .word func_0045DAD0
+    /* 561280 00661100 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561284 00661104 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561288 00661108 D0DA4500 */ .word GetTaskType__29CTaskComplexGoToPointAnyMeansCFv
     /* 56128C 0066110C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561290 00661110 C0F71900 */ .word func_0019F7C0
+    /* 561290 00661110 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561294 00661114 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 561298 00661118 50A94500 */ .word func_0045A950
+    /* 561298 00661118 50A94500 */ .word CreateNextSubTask__29CTaskComplexGoToPointAnyMeansFP4CPed
     /* 56129C 0066111C C0AA4500 */ .word CreateFirstSubTask__29CTaskComplexGoToPointAnyMeansFP4CPed
     /* 5612A0 00661120 90AB4500 */ .word ControlSubTask__29CTaskComplexGoToPointAnyMeansFP4CPed
     /* 5612A4 00661124 00000000 */ .word 0x00000000

@@ -17,7 +17,7 @@ dlabel __vt__7CCopPed
     /* 55BD5C 0065BBDC 100E1900 */ .word SetModelIndex__4CPedFUi
     /* 55BD60 0065BBE0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55BD64 0065BBE4 F0E72200 */ .word func_0022E7F0
-    /* 55BD68 0065BBE8 90101900 */ .word func_00191090
+    /* 55BD68 0065BBE8 90101900 */ .word DeleteRwObject__4CPedFv
     /* 55BD6C 0065BBEC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55BD70 0065BBF0 00F61800 */ .word func_0018F600
     /* 55BD74 0065BBF4 40E52400 */ .word func_0024E540

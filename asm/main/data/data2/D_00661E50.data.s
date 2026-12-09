@@ -9,22 +9,22 @@ nonmatching __vt__23CEventCreatePartnerTask
 dlabel __vt__23CEventCreatePartnerTask
     /* 561FD0 00661E50 00000000 */ .word 0x00000000
     /* 561FD4 00661E54 00000000 */ .word 0x00000000
-    /* 561FD8 00661E58 00444900 */ .word func_00494400
-    /* 561FDC 00661E5C 10924900 */ .word func_00499210
-    /* 561FE0 00661E60 20924900 */ .word func_00499220
-    /* 561FE4 00661E64 30924900 */ .word func_00499230
+    /* 561FD8 00661E58 00444900 */ .word __dt__23CEventCreatePartnerTaskFv
+    /* 561FDC 00661E5C 10924900 */ .word GetEventType__23CEventCreatePartnerTaskCFv
+    /* 561FE0 00661E60 20924900 */ .word GetEventPriority__23CEventCreatePartnerTaskCFv
+    /* 561FE4 00661E64 30924900 */ .word GetLifeTime__23CEventCreatePartnerTaskCFv
     /* 561FE8 00661E68 40924900 */ .word Clone__23CEventCreatePartnerTaskCFv
-    /* 561FEC 00661E6C E0924900 */ .word func_004992E0
-    /* 561FF0 00661E70 A0F31300 */ .word func_0013F3A0
-    /* 561FF4 00661E74 B0F31300 */ .word func_0013F3B0
+    /* 561FEC 00661E6C E0924900 */ .word AffectsPed__23CEventCreatePartnerTaskCFP4CPed
+    /* 561FF0 00661E70 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 561FF4 00661E74 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561FF8 00661E78 C0F31300 */ .word nullsub_479__Fv
-    /* 561FFC 00661E7C B0821A00 */ .word func_001A82B0
-    /* 562000 00661E80 C0821A00 */ .word func_001A82C0
+    /* 561FFC 00661E7C B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 562000 00661E80 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 562004 00661E84 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 562008 00661E88 D0F91900 */ .word func_0019F9D0
-    /* 56200C 00661E8C 20F41300 */ .word func_0013F420
+    /* 562008 00661E88 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 56200C 00661E8C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 562010 00661E90 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 562014 00661E94 30F41300 */ .word func_0013F430
+    /* 562014 00661E94 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 562018 00661E98 00000000 */ .word 0x00000000
     /* 56201C 00661E9C 00000000 */ .word 0x00000000
 enddlabel __vt__23CEventCreatePartnerTask

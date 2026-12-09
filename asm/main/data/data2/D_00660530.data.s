@@ -11,12 +11,12 @@ dlabel __vt__29CTaskSimpleSetPedAsAutoDriver
     /* 5606B4 00660534 00000000 */ .word 0x00000000
     /* 5606B8 00660538 E0D14300 */ .word __dt__29CTaskSimpleSetPedAsAutoDriverFv
     /* 5606BC 0066053C C0EA4300 */ .word func_0043EAC0
-    /* 5606C0 00660540 90FA1F00 */ .word func_001FFA90
-    /* 5606C4 00660544 A0FA1F00 */ .word func_001FFAA0
-    /* 5606C8 00660548 00EB4300 */ .word func_0043EB00
+    /* 5606C0 00660540 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 5606C4 00660544 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 5606C8 00660548 00EB4300 */ .word GetTaskType__29CTaskSimpleSetPedAsAutoDriverCFv
     /* 5606CC 0066054C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5606D0 00660550 10EB4300 */ .word func_0043EB10
+    /* 5606D0 00660550 10EB4300 */ .word MakeAbortable__29CTaskSimpleSetPedAsAutoDriverFP4CPediPC6CEvent
     /* 5606D4 00660554 60D24300 */ .word ProcessPed__29CTaskSimpleSetPedAsAutoDriverFP4CPed
-    /* 5606D8 00660558 B0FA1F00 */ .word func_001FFAB0
+    /* 5606D8 00660558 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 5606DC 0066055C 00000000 */ .word 0x00000000
 enddlabel __vt__29CTaskSimpleSetPedAsAutoDriver

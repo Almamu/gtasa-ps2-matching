@@ -11,11 +11,11 @@ dlabel __vt__24CTaskComplexKillCriminal
     /* 5618A4 00661724 00000000 */ .word 0x00000000
     /* 5618A8 00661728 E0D44600 */ .word __dt__24CTaskComplexKillCriminalFv
     /* 5618AC 0066172C 60174700 */ .word Clone__24CTaskComplexKillCriminalCFv
-    /* 5618B0 00661730 70B02B00 */ .word func_002BB070
-    /* 5618B4 00661734 80B02B00 */ .word func_002BB080
-    /* 5618B8 00661738 A0174700 */ .word func_004717A0
+    /* 5618B0 00661730 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5618B4 00661734 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5618B8 00661738 A0174700 */ .word GetTaskType__24CTaskComplexKillCriminalCFv
     /* 5618BC 0066173C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5618C0 00661740 70D64600 */ .word func_0046D670
+    /* 5618C0 00661740 70D64600 */ .word MakeAbortable__24CTaskComplexKillCriminalFP4CPediPC6CEvent
     /* 5618C4 00661744 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5618C8 00661748 D0E04600 */ .word func_0046E0D0
     /* 5618CC 0066174C 50D94600 */ .word func_0046D950

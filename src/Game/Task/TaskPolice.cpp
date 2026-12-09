@@ -883,7 +883,7 @@ bool CTaskComplexKillCriminal::MakeAbortable(CPed *pPed, const int iPriority, co
     if (pEvent)
     {
         const int iEvent = pEvent->GetEventType();
-        if (pEvent->GetSourceEntity() == m_pCriminal && m_pCriminal)
+        if (pEvent && pEvent->GetSourceEntity() == m_pCriminal && m_pCriminal)  // 0x46D670 tests the event again
         {
             if (iEvent == CEventTypes::EVENT_DAMAGE || iEvent == CEventTypes::EVENT_ACQUAINTANCE_PED_HATE ||
                 iEvent == CEventTypes::EVENT_VEHICLE_DAMAGE_WEAPON ||

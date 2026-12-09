@@ -11,15 +11,15 @@ dlabel __vt__35CTaskComplexLeaveCarAsPassengerWait
     /* 5602D4 00660154 00000000 */ .word 0x00000000
     /* 5602D8 00660158 50B74200 */ .word __dt__35CTaskComplexLeaveCarAsPassengerWaitFv
     /* 5602DC 0066015C B03B4300 */ .word func_00433BB0
-    /* 5602E0 00660160 70B02B00 */ .word func_002BB070
-    /* 5602E4 00660164 80B02B00 */ .word func_002BB080
-    /* 5602E8 00660168 F03B4300 */ .word func_00433BF0
+    /* 5602E0 00660160 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5602E4 00660164 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5602E8 00660168 F03B4300 */ .word GetTaskType__35CTaskComplexLeaveCarAsPassengerWaitCFv
     /* 5602EC 0066016C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5602F0 00660170 C0F71900 */ .word func_0019F7C0
+    /* 5602F0 00660170 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 5602F4 00660174 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5602F8 00660178 D0B74200 */ .word func_0042B7D0
+    /* 5602F8 00660178 D0B74200 */ .word CreateNextSubTask__35CTaskComplexLeaveCarAsPassengerWaitFP4CPed
     /* 5602FC 0066017C A0B84200 */ .word CreateFirstSubTask__35CTaskComplexLeaveCarAsPassengerWaitFP4CPed
-    /* 560300 00660180 10B94200 */ .word func_0042B910
+    /* 560300 00660180 10B94200 */ .word ControlSubTask__35CTaskComplexLeaveCarAsPassengerWaitFP4CPed
     /* 560304 00660184 00000000 */ .word 0x00000000
     /* 560308 00660188 00000000 */ .word 0x00000000
     /* 56030C 0066018C 00000000 */ .word 0x00000000

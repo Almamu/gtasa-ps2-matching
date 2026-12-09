@@ -17,7 +17,7 @@ dlabel __vt__10CPlayerPed
     /* 55C04C 0065BECC 100E1900 */ .word SetModelIndex__4CPedFUi
     /* 55C050 0065BED0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55C054 0065BED4 F0E72200 */ .word func_0022E7F0
-    /* 55C058 0065BED8 90101900 */ .word func_00191090
+    /* 55C058 0065BED8 90101900 */ .word DeleteRwObject__4CPedFv
     /* 55C05C 0065BEDC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55C060 0065BEE0 D00C1A00 */ .word func_001A0CD0
     /* 55C064 0065BEE4 40E52400 */ .word func_0024E540

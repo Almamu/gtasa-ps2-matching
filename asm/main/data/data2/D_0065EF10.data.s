@@ -11,12 +11,12 @@ dlabel __vt__21CTaskSimpleGunControl
     /* 55F094 0065EF14 00000000 */ .word 0x00000000
     /* 55F098 0065EF18 707D4000 */ .word __dt__21CTaskSimpleGunControlFv
     /* 55F09C 0065EF1C 50754100 */ .word Clone__21CTaskSimpleGunControlCFv
-    /* 55F0A0 0065EF20 90FA1F00 */ .word func_001FFA90
-    /* 55F0A4 0065EF24 A0FA1F00 */ .word func_001FFAA0
-    /* 55F0A8 0065EF28 B0754100 */ .word func_004175B0
+    /* 55F0A0 0065EF20 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F0A4 0065EF24 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F0A8 0065EF28 B0754100 */ .word GetTaskType__21CTaskSimpleGunControlCFv
     /* 55F0AC 0065EF2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F0B0 0065EF30 F07D4000 */ .word MakeAbortable__21CTaskSimpleGunControlFP4CPediPC6CEvent
     /* 55F0B4 0065EF34 107F4000 */ .word func_00407F10
-    /* 55F0B8 0065EF38 B0FA1F00 */ .word func_001FFAB0
+    /* 55F0B8 0065EF38 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F0BC 0065EF3C 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleGunControl

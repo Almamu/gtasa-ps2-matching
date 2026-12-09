@@ -9,14 +9,14 @@ nonmatching __vt__23CTaskSimpleDoHandSignal
 dlabel __vt__23CTaskSimpleDoHandSignal
     /* 5629B0 00662830 00000000 */ .word 0x00000000
     /* 5629B4 00662834 00000000 */ .word 0x00000000
-    /* 5629B8 00662838 50494E00 */ .word func_004E4950
+    /* 5629B8 00662838 50494E00 */ .word __dt__23CTaskSimpleDoHandSignalFv
     /* 5629BC 0066283C B0494E00 */ .word Clone__23CTaskSimpleDoHandSignalCFv
-    /* 5629C0 00662840 90FA1F00 */ .word func_001FFA90
-    /* 5629C4 00662844 A0FA1F00 */ .word func_001FFAA0
-    /* 5629C8 00662848 70874E00 */ .word func_004E8770
+    /* 5629C0 00662840 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 5629C4 00662844 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 5629C8 00662848 70874E00 */ .word GetTaskType__23CTaskSimpleDoHandSignalCFv
     /* 5629CC 0066284C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5629D0 00662850 F0494E00 */ .word func_004E49F0
-    /* 5629D4 00662854 004A4E00 */ .word func_004E4A00
-    /* 5629D8 00662858 B0FA1F00 */ .word func_001FFAB0
+    /* 5629D0 00662850 F0494E00 */ .word MakeAbortable__23CTaskSimpleDoHandSignalFP4CPediPC6CEvent
+    /* 5629D4 00662854 004A4E00 */ .word ProcessPed__23CTaskSimpleDoHandSignalFP4CPed
+    /* 5629D8 00662858 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 5629DC 0066285C 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimpleDoHandSignal

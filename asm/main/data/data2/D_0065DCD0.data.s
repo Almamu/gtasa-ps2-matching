@@ -9,22 +9,22 @@ nonmatching __vt__22CEventHitByWaterCannon
 dlabel __vt__22CEventHitByWaterCannon
     /* 55DE50 0065DCD0 00000000 */ .word 0x00000000
     /* 55DE54 0065DCD4 00000000 */ .word 0x00000000
-    /* 55DE58 0065DCD8 309E3E00 */ .word func_003E9E30
-    /* 55DE5C 0065DCDC 20C43E00 */ .word func_003EC420
-    /* 55DE60 0065DCE0 30C43E00 */ .word func_003EC430
-    /* 55DE64 0065DCE4 40C43E00 */ .word func_003EC440
+    /* 55DE58 0065DCD8 309E3E00 */ .word __dt__22CEventHitByWaterCannonFv
+    /* 55DE5C 0065DCDC 20C43E00 */ .word GetEventType__22CEventHitByWaterCannonCFv
+    /* 55DE60 0065DCE0 30C43E00 */ .word GetEventPriority__22CEventHitByWaterCannonCFv
+    /* 55DE64 0065DCE4 40C43E00 */ .word GetLifeTime__22CEventHitByWaterCannonCFv
     /* 55DE68 0065DCE8 50C43E00 */ .word func_003EC450
     /* 55DE6C 0065DCEC 909E3E00 */ .word AffectsPed__22CEventHitByWaterCannonCFP4CPed
-    /* 55DE70 0065DCF0 A0F31300 */ .word func_0013F3A0
-    /* 55DE74 0065DCF4 B0F31300 */ .word func_0013F3B0
+    /* 55DE70 0065DCF0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55DE74 0065DCF4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55DE78 0065DCF8 C0F31300 */ .word nullsub_479__Fv
-    /* 55DE7C 0065DCFC B0821A00 */ .word func_001A82B0
-    /* 55DE80 0065DD00 C0821A00 */ .word func_001A82C0
+    /* 55DE7C 0065DCFC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55DE80 0065DD00 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55DE84 0065DD04 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55DE88 0065DD08 90C43E00 */ .word func_003EC490
-    /* 55DE8C 0065DD0C 20F41300 */ .word func_0013F420
+    /* 55DE88 0065DD08 90C43E00 */ .word GetLocalSoundLevel__22CEventHitByWaterCannonCFv
+    /* 55DE8C 0065DD0C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DE90 0065DD10 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55DE94 0065DD14 30F41300 */ .word func_0013F430
+    /* 55DE94 0065DD14 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55DE98 0065DD18 00000000 */ .word 0x00000000
     /* 55DE9C 0065DD1C 00000000 */ .word 0x00000000
 enddlabel __vt__22CEventHitByWaterCannon

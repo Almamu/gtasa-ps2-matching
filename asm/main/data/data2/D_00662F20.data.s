@@ -13,6 +13,6 @@ dlabel __vt__33CTaskAllocatorPlayerCommandAttack
     /* 5630AC 00662F2C C06F4F00 */ .word AllocateTasks__33CTaskAllocatorPlayerCommandAttackFP21CPedGroupIntelligence
     /* 5630B0 00662F30 90724F00 */ .word ProcessGroup__33CTaskAllocatorPlayerCommandAttackFP21CPedGroupIntelligence
     /* 5630B4 00662F34 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
-    /* 5630B8 00662F38 00884F00 */ .word func_004F8800
-    /* 5630BC 00662F3C 90894F00 */ .word func_004F8990
+    /* 5630B8 00662F38 00884F00 */ .word Abort__14CTaskAllocatorFv
+    /* 5630BC 00662F3C 90894F00 */ .word GetType__33CTaskAllocatorPlayerCommandAttackCFv
 enddlabel __vt__33CTaskAllocatorPlayerCommandAttack

@@ -9,22 +9,22 @@ nonmatching __vt__25CEventVehicleDamageWeapon
 dlabel __vt__25CEventVehicleDamageWeapon
     /* 55B890 0065B710 00000000 */ .word 0x00000000
     /* 55B894 0065B714 00000000 */ .word 0x00000000
-    /* 55B898 0065B718 70831300 */ .word func_00138370
-    /* 55B89C 0065B71C A0F21300 */ .word func_0013F2A0
-    /* 55B8A0 0065B720 10F31300 */ .word func_0013F310
-    /* 55B8A4 0065B724 20F31300 */ .word func_0013F320
+    /* 55B898 0065B718 70831300 */ .word __dt__25CEventVehicleDamageWeaponFv
+    /* 55B89C 0065B71C A0F21300 */ .word GetEventType__25CEventVehicleDamageWeaponCFv
+    /* 55B8A0 0065B720 10F31300 */ .word GetEventPriority__19CEventVehicleDamageCFv
+    /* 55B8A4 0065B724 20F31300 */ .word GetLifeTime__19CEventVehicleDamageCFv
     /* 55B8A8 0065B728 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 55B8AC 0065B72C D0A63E00 */ .word AffectsPed__19CEventVehicleDamageCFP4CPed
-    /* 55B8B0 0065B730 A0F31300 */ .word func_0013F3A0
-    /* 55B8B4 0065B734 B0F31300 */ .word func_0013F3B0
+    /* 55B8B0 0065B730 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55B8B4 0065B734 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55B8B8 0065B738 C0F31300 */ .word nullsub_479__Fv
-    /* 55B8BC 0065B73C 90F31300 */ .word func_0013F390
+    /* 55B8BC 0065B73C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
     /* 55B8C0 0065B740 90A73E00 */ .word GetSourceEntity__19CEventVehicleDamageCFv
     /* 55B8C4 0065B744 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55B8C8 0065B748 30F31300 */ .word func_0013F330
-    /* 55B8CC 0065B74C 20F41300 */ .word func_0013F420
+    /* 55B8C8 0065B748 30F31300 */ .word GetLocalSoundLevel__19CEventVehicleDamageCFv
+    /* 55B8CC 0065B74C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55B8D0 0065B750 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55B8D4 0065B754 30F41300 */ .word func_0013F430
-    /* 55B8D8 0065B758 B0F21300 */ .word func_0013F2B0
+    /* 55B8D4 0065B754 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
+    /* 55B8D8 0065B758 B0F21300 */ .word CloneEditable__25CEventVehicleDamageWeaponCFv
     /* 55B8DC 0065B75C 00000000 */ .word 0x00000000
 enddlabel __vt__25CEventVehicleDamageWeapon

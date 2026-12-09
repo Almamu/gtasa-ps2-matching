@@ -668,8 +668,9 @@ CTask *CTaskComplexDie::CreateFirstSubTask(CPed *pPed)
     CTask *pFirstSubTask = NULL;
     SayDeathSample(pPed);
     if (WEAPONTYPE_DROWNING == m_eMeansOfDeath && pPed->m_nPedFlags.bInVehicle && !pPed->m_nPedFlags.bForceDieInCar &&
-        (!pPed->m_pMyVehicle || (pPed->m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_PLANE &&
-                                 pPed->m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_HELI)))
+        // one range test at 0x41A8C0
+        (!pPed->m_pMyVehicle || !(pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_HELI ||
+                                  pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE)))
         pFirstSubTask = new CTaskComplexLeaveCar(pPed->m_pMyVehicle, 0, 0, false, true);
     else
     {
@@ -2158,7 +2159,7 @@ CTaskSimpleWaitForBus::~CTaskSimpleWaitForBus()
 bool CTaskSimpleWaitForBus::ProcessPed(CPed *pPed)
 {
     CEntity **pVehicles = pPed->GetPedIntelligence()->GetNearbyVehicles();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    int N = CEntityScanner::MAX_NUM_ENTITIES;  // 0x41F020 keeps the count in a register
     int i = 0;
     for (i = 0; i < N; i++)
     {
@@ -2877,7 +2878,10 @@ CTask *CTaskComplexOnFire::CreateNextSubTask(CPed *pPed)
     CTask *pNextSubTask = NULL;
     switch (m_pSubTask->GetTaskType())
     {
+    // 0x4208E0: a body each
     case CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
+        break;
     case CTaskTypes::TASK_COMPLEX_DIE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
@@ -2896,9 +2900,8 @@ CTask *CTaskComplexOnFire::ControlSubTask(CPed *pPed)
     if (pPed->m_nPhysicalFlags.bIsInWater && pPed->m_pFire)
         pPed->m_pFire->Extinguish();
 
-    switch (m_pSubTask->GetTaskType())
+    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY)  // 0x420970: an if
     {
-    case CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY:
         if (!pPed->m_pFire)
         {
             if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
@@ -2916,7 +2919,6 @@ CTask *CTaskComplexOnFire::ControlSubTask(CPed *pPed)
                 CEventHandler::RegisterKill(pPed, pPed->m_pFire->m_pEntityStartedFire, WEAPONTYPE_MOLOTOV, false);
             }
         }
-        break;
     }
     return pReturnTask;
 }
@@ -3721,14 +3723,19 @@ CTask *CTaskComplexUseMobilePhone::CreateNextSubTask(CPed *pPed)
                                               "PhoneOut", false);
         break;
     case CTaskTypes::TASK_SIMPLE_PHONE_OUT:
-        // the original returns straight from here, and keeps pNextSubTask in edi for the other cases
-        if (!m_bQuit && m_bIsAborting)
+        // the original returns straight from here; 0x422C00 clears the flags in a branch each
+        if (m_bQuit)
+        {
+            pPed->m_nPedFlags.bUsingMobilePhone = false;
+            pPed->m_nPedFlags.bDontAcceptIKLookAts = false;
+        }
+        else if (m_bIsAborting)
             return new CTaskSimplePause(1000);
-        pPed->m_nPedFlags.bUsingMobilePhone = false;
-        pPed->m_nPedFlags.bDontAcceptIKLookAts = false;
-        // pNextSubTask is NULL already, but the original zeroes edi again after the two flags, which cl does only for
-        // an assignment (without one it keeps the register it zeroed at the top)
-        pNextSubTask = NULL;
+        else
+        {
+            pPed->m_nPedFlags.bUsingMobilePhone = false;
+            pPed->m_nPedFlags.bDontAcceptIKLookAts = false;
+        }
         break;
     case CTaskTypes::TASK_SIMPLE_PAUSE:
         m_bIsAborting = false;
@@ -3737,7 +3744,6 @@ CTask *CTaskComplexUseMobilePhone::CreateNextSubTask(CPed *pPed)
         {
             pPed->m_nPedFlags.bUsingMobilePhone = false;
             pPed->m_nPedFlags.bDontAcceptIKLookAts = false;
-            pNextSubTask = NULL;  // as above, where this block joins it
         }
         else
             pNextSubTask = CreateFirstSubTask(pPed);
@@ -4205,7 +4211,7 @@ CTask *CTaskComplexUseScriptedBrain::CreateFirstSubTask(CPed *pPed)
     // PC stores m_pTaskBeingPerformed in each branch, NULL first
     if (!pTask)
     {
-        m_pTaskBeingPerformed = NULL;
+        m_pTaskBeingPerformed = pTask;  // 0x4242F0 stores the NULL it tested
         return new CTaskSimplePause(2000);
     }
     else
@@ -4218,14 +4224,16 @@ CTask *CTaskComplexUseScriptedBrain::CreateFirstSubTask(CPed *pPed)
 CTask *CTaskComplexUseScriptedBrain::ControlSubTask(CPed *pPed)
 {
     CTask *pTask = CScriptedBrainTaskStore::GetTask(pPed);
-    if (pTask == m_pTaskBeingPerformed)
-        return m_pSubTask;
-    if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
+    if (pTask != m_pTaskBeingPerformed)
     {
-        m_pTaskBeingPerformed = pTask;
-        if (!pTask)
-            return NULL;
-        return pTask->Clone();
+        if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
+        {
+            m_pTaskBeingPerformed = pTask;
+            if (pTask == NULL)
+                return NULL;
+            return pTask->Clone();
+        }
+        return m_pSubTask;
     }
     return m_pSubTask;
 }

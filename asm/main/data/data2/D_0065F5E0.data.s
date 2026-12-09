@@ -9,14 +9,14 @@ nonmatching __vt__21CTaskSimpleWaitForBus
 dlabel __vt__21CTaskSimpleWaitForBus
     /* 55F760 0065F5E0 00000000 */ .word 0x00000000
     /* 55F764 0065F5E4 00000000 */ .word 0x00000000
-    /* 55F768 0065F5E8 C0EF4100 */ .word func_0041EFC0
-    /* 55F76C 0065F5EC 304E4200 */ .word func_00424E30
-    /* 55F770 0065F5F0 90FA1F00 */ .word func_001FFA90
-    /* 55F774 0065F5F4 A0FA1F00 */ .word func_001FFAA0
-    /* 55F778 0065F5F8 604E4200 */ .word func_00424E60
+    /* 55F768 0065F5E8 C0EF4100 */ .word __dt__21CTaskSimpleWaitForBusFv
+    /* 55F76C 0065F5EC 304E4200 */ .word Clone__21CTaskSimpleWaitForBusCFv
+    /* 55F770 0065F5F0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F774 0065F5F4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F778 0065F5F8 604E4200 */ .word GetTaskType__21CTaskSimpleWaitForBusCFv
     /* 55F77C 0065F5FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F780 0065F600 704E4200 */ .word func_00424E70
-    /* 55F784 0065F604 20F04100 */ .word func_0041F020
-    /* 55F788 0065F608 B0FA1F00 */ .word func_001FFAB0
+    /* 55F780 0065F600 704E4200 */ .word MakeAbortable__21CTaskSimpleWaitForBusFP4CPediPC6CEvent
+    /* 55F784 0065F604 20F04100 */ .word ProcessPed__21CTaskSimpleWaitForBusFP4CPed
+    /* 55F788 0065F608 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F78C 0065F60C 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleWaitForBus

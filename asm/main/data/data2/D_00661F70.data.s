@@ -11,11 +11,11 @@ dlabel __vt__28CTaskComplexSeekEntityAiming
     /* 5620F4 00661F74 00000000 */ .word 0x00000000
     /* 5620F8 00661F78 B0ED4A00 */ .word __dt__28CTaskComplexSeekEntityAimingFv
     /* 5620FC 00661F7C E0034B00 */ .word Clone__28CTaskComplexSeekEntityAimingCFv
-    /* 562100 00661F80 70B02B00 */ .word func_002BB070
-    /* 562104 00661F84 80B02B00 */ .word func_002BB080
-    /* 562108 00661F88 70044B00 */ .word func_004B0470
+    /* 562100 00661F80 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562104 00661F84 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562108 00661F88 70044B00 */ .word GetTaskType__28CTaskComplexSeekEntityAimingCFv
     /* 56210C 00661F8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562110 00661F90 C0F71900 */ .word func_0019F7C0
+    /* 562110 00661F90 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562114 00661F94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562118 00661F98 40EE4A00 */ .word CreateNextSubTask__28CTaskComplexSeekEntityAimingFP4CPed
     /* 56211C 00661F9C 50EF4A00 */ .word CreateFirstSubTask__28CTaskComplexSeekEntityAimingFP4CPed

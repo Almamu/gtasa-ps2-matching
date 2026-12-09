@@ -10,12 +10,12 @@ dlabel __vt__25CTaskComplexTreatAccident
     /* 5610D0 00660F50 00000000 */ .word 0x00000000
     /* 5610D4 00660F54 00000000 */ .word 0x00000000
     /* 5610D8 00660F58 F0C54400 */ .word __dt__25CTaskComplexTreatAccidentFv
-    /* 5610DC 00660F5C 30F34400 */ .word func_0044F330
-    /* 5610E0 00660F60 70B02B00 */ .word func_002BB070
-    /* 5610E4 00660F64 80B02B00 */ .word func_002BB080
-    /* 5610E8 00660F68 90F34400 */ .word func_0044F390
+    /* 5610DC 00660F5C 30F34400 */ .word Clone__25CTaskComplexTreatAccidentCFv
+    /* 5610E0 00660F60 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5610E4 00660F64 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5610E8 00660F68 90F34400 */ .word GetTaskType__25CTaskComplexTreatAccidentCFv
     /* 5610EC 00660F6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5610F0 00660F70 C0F71900 */ .word func_0019F7C0
+    /* 5610F0 00660F70 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 5610F4 00660F74 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5610F8 00660F78 50C64400 */ .word CreateNextSubTask__25CTaskComplexTreatAccidentFP4CPed
     /* 5610FC 00660F7C 70C74400 */ .word CreateFirstSubTask__25CTaskComplexTreatAccidentFP4CPed

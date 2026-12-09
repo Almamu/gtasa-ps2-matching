@@ -9,11 +9,11 @@ nonmatching __vt__22CTaskComplexPassObject
 dlabel __vt__22CTaskComplexPassObject
     /* 5628C0 00662740 00000000 */ .word 0x00000000
     /* 5628C4 00662744 00000000 */ .word 0x00000000
-    /* 5628C8 00662748 605F4E00 */ .word func_004E5F60
+    /* 5628C8 00662748 605F4E00 */ .word __dt__22CTaskComplexPassObjectFv
     /* 5628CC 0066274C 60864E00 */ .word Clone__22CTaskComplexPassObjectCFv
-    /* 5628D0 00662750 70B02B00 */ .word func_002BB070
-    /* 5628D4 00662754 80B02B00 */ .word func_002BB080
-    /* 5628D8 00662758 A0864E00 */ .word func_004E86A0
+    /* 5628D0 00662750 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5628D4 00662754 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5628D8 00662758 A0864E00 */ .word GetTaskType__22CTaskComplexPassObjectCFv
     /* 5628DC 0066275C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5628E0 00662760 E05F4E00 */ .word MakeAbortable__22CTaskComplexPassObjectFP4CPediPC6CEvent
     /* 5628E4 00662764 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

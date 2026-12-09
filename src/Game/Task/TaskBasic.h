@@ -102,7 +102,7 @@ class IKChain_c;
 // it back
 #define ON_FIRE_SCREAM_PROBABILITY 0.1f  // real name unknown
 #define PHONE_IN_MODEL_ANIM_TIME 0.85f  // real name unknown
-#define PHONE_OUT_MODEL_ANIM_TIME 1.566  // real name unknown: a double, as the original compares it
+#define PHONE_OUT_MODEL_ANIM_TIME 1.566f  // real name unknown: PC compares it as a double, the PS2 as a float (0x422FA0)
 
 class CTaskSimpleNone : public CTaskSimple
 {

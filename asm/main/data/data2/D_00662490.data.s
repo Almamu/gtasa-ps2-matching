@@ -11,12 +11,12 @@ dlabel __vt__15CTaskSimpleLand
     /* 562614 00662494 00000000 */ .word 0x00000000
     /* 562618 00662498 90524C00 */ .word __dt__15CTaskSimpleLandFv
     /* 56261C 0066249C 30E04C00 */ .word func_004CE030
-    /* 562620 006624A0 90FA1F00 */ .word func_001FFA90
-    /* 562624 006624A4 A0FA1F00 */ .word func_001FFAA0
-    /* 562628 006624A8 70E04C00 */ .word func_004CE070
+    /* 562620 006624A0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 562624 006624A4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 562628 006624A8 70E04C00 */ .word GetTaskType__15CTaskSimpleLandCFv
     /* 56262C 006624AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562630 006624B0 10534C00 */ .word MakeAbortable__15CTaskSimpleLandFP4CPediPC6CEvent
     /* 562634 006624B4 C0534C00 */ .word ProcessPed__15CTaskSimpleLandFP4CPed
-    /* 562638 006624B8 B0FA1F00 */ .word func_001FFAB0
+    /* 562638 006624B8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56263C 006624BC 00000000 */ .word 0x00000000
 enddlabel __vt__15CTaskSimpleLand

@@ -16,15 +16,15 @@ dlabel D_00660390
     /* 560528 006603A8 903F4300 */ .word func_00433F90
     /* 56052C 006603AC E03F4300 */ .word func_00433FE0
     /* 560530 006603B0 109A3E00 */ .word AffectsPedGroup__35CEventLeaderQuitEnteringCarAsDriverCFP9CPedGroup
-    /* 560534 006603B4 B0F31300 */ .word func_0013F3B0
+    /* 560534 006603B4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 560538 006603B8 C0F31300 */ .word nullsub_479__Fv
-    /* 56053C 006603BC B0821A00 */ .word func_001A82B0
-    /* 560540 006603C0 C0821A00 */ .word func_001A82C0
-    /* 560544 006603C4 609A3E00 */ .word func_003E9A60
-    /* 560548 006603C8 D0F91900 */ .word func_0019F9D0
-    /* 56054C 006603CC 20F41300 */ .word func_0013F420
+    /* 56053C 006603BC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 560540 006603C0 C0821A00 */ .word GetSourceEntity__6CEventCFv
+    /* 560544 006603C4 609A3E00 */ .word TakesPriorityOver__35CEventLeaderQuitEnteringCarAsDriverCFRC6CEvent
+    /* 560548 006603C8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 56054C 006603CC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 560550 006603D0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 560554 006603D4 30F41300 */ .word func_0013F430
+    /* 560554 006603D4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 560558 006603D8 00000000 */ .word 0x00000000
     /* 56055C 006603DC 00000000 */ .word 0x00000000
 enddlabel D_00660390

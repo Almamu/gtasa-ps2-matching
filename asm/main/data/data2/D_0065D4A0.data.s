@@ -9,21 +9,21 @@ nonmatching __vt__19CLodAtomicModelInfo
 dlabel __vt__19CLodAtomicModelInfo
     /* 55D620 0065D4A0 00000000 */ .word 0x00000000
     /* 55D624 0065D4A4 00000000 */ .word 0x00000000
-    /* 55D628 0065D4A8 F0C42800 */ .word func_0028C4F0
-    /* 55D62C 0065D4AC 20C72800 */ .word func_0028C720
-    /* 55D630 0065D4B0 C0801700 */ .word func_001780C0
-    /* 55D634 0065D4B4 90C72800 */ .word func_0028C790
-    /* 55D638 0065D4B8 C0262700 */ .word func_002726C0
-    /* 55D63C 0065D4BC F01E2700 */ .word func_00271EF0
-    /* 55D640 0065D4C0 80783D00 */ .word func_003D7880
+    /* 55D628 0065D4A8 F0C42800 */ .word __dt__19CLodAtomicModelInfoFv
+    /* 55D62C 0065D4AC 20C72800 */ .word AsAtomicModelInfoPtr__16CAtomicModelInfoFv
+    /* 55D630 0065D4B0 C0801700 */ .word AsDamageAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55D634 0065D4B4 90C72800 */ .word AsLodAtomicModelInfoPtr__19CLodAtomicModelInfoFv
+    /* 55D638 0065D4B8 C0262700 */ .word GetModelType__19CLodAtomicModelInfoFv
+    /* 55D63C 0065D4BC F01E2700 */ .word GetTimeInfo__14CBaseModelInfoFv
+    /* 55D640 0065D4C0 80783D00 */ .word Init__19CLodAtomicModelInfoFv
     /* 55D644 0065D4C4 E0032900 */ .word Shutdown__14CBaseModelInfoFv
     /* 55D648 0065D4C8 306F3D00 */ .word DeleteRwObject__16CAtomicModelInfoFv
-    /* 55D64C 0065D4CC 30C72800 */ .word func_0028C730
+    /* 55D64C 0065D4CC 30C72800 */ .word GetRwModelType__16CAtomicModelInfoFv
     /* 55D650 0065D4D0 F0703D00 */ .word CreateInstance__16CAtomicModelInfoFv
     /* 55D654 0065D4D4 F06F3D00 */ .word CreateInstance__16CAtomicModelInfoFP11RwMatrixTag
     /* 55D658 0065D4D8 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
     /* 55D65C 0065D4DC 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
-    /* 55D660 0065D4E0 60C72800 */ .word func_0028C760
+    /* 55D660 0065D4E0 60C72800 */ .word GetAnimFileIndex__14CBaseModelInfoFv
     /* 55D664 0065D4E4 B06D3D00 */ .word SetAtomic__16CAtomicModelInfoFP8RpAtomic
     /* 55D668 0065D4E8 00000000 */ .word 0x00000000
     /* 55D66C 0065D4EC 00000000 */ .word 0x00000000

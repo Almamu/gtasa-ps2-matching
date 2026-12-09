@@ -1994,7 +1994,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 36564 001363E4 00000000 */   nop
     /* 36568 001363E8 6001A427 */  addiu      $a0, $sp, 0x160
     /* 3656C 001363EC FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 36570 001363F0 98AB0F0C */  jal        func_003EAE60
+    /* 36570 001363F0 98AB0F0C */  jal        __dt__22CEventGunShotWhizzedByFv
     /* 36574 001363F4 01001064 */   daddiu    $s0, $zero, 0x1
     /* 36578 001363F8 A001A427 */  addiu      $a0, $sp, 0x1A0
     /* 3657C 001363FC 60800F0C */  jal        __dt__13CEventGunShotFv

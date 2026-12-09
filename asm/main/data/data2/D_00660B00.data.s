@@ -11,14 +11,14 @@ dlabel __vt__27CTaskComplexWalkRoundObject
     /* 560C84 00660B04 00000000 */ .word 0x00000000
     /* 560C88 00660B08 F0A24400 */ .word func_0044A2F0
     /* 560C8C 00660B0C B0B94400 */ .word Clone__27CTaskComplexWalkRoundObjectCFv
-    /* 560C90 00660B10 70B02B00 */ .word func_002BB070
-    /* 560C94 00660B14 80B02B00 */ .word func_002BB080
-    /* 560C98 00660B18 80BA4400 */ .word func_0044BA80
+    /* 560C90 00660B10 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560C94 00660B14 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560C98 00660B18 80BA4400 */ .word GetTaskType__27CTaskComplexWalkRoundObjectCFv
     /* 560C9C 00660B1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560CA0 00660B20 C0F71900 */ .word func_0019F7C0
+    /* 560CA0 00660B20 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 560CA4 00660B24 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 560CA8 00660B28 A0A34400 */ .word func_0044A3A0
-    /* 560CAC 00660B2C E0A54400 */ .word func_0044A5E0
+    /* 560CA8 00660B28 A0A34400 */ .word CreateNextSubTask__27CTaskComplexWalkRoundObjectFP4CPed
+    /* 560CAC 00660B2C E0A54400 */ .word CreateFirstSubTask__27CTaskComplexWalkRoundObjectFP4CPed
     /* 560CB0 00660B30 20AA4400 */ .word ControlSubTask__27CTaskComplexWalkRoundObjectFP4CPed
     /* 560CB4 00660B34 00000000 */ .word 0x00000000
     /* 560CB8 00660B38 00000000 */ .word 0x00000000

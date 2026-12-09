@@ -11,12 +11,12 @@ dlabel __vt__28CTaskSimpleCreateCarAndGetIn
     /* 560604 00660484 00000000 */ .word 0x00000000
     /* 560608 00660488 C0DA4300 */ .word __dt__28CTaskSimpleCreateCarAndGetInFv
     /* 56060C 0066048C C0E94300 */ .word Clone__28CTaskSimpleCreateCarAndGetInCFv
-    /* 560610 00660490 90FA1F00 */ .word func_001FFA90
-    /* 560614 00660494 A0FA1F00 */ .word func_001FFAA0
-    /* 560618 00660498 00EA4300 */ .word func_0043EA00
+    /* 560610 00660490 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560614 00660494 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560618 00660498 00EA4300 */ .word GetTaskType__28CTaskSimpleCreateCarAndGetInCFv
     /* 56061C 0066049C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560620 006604A0 10EA4300 */ .word func_0043EA10
+    /* 560620 006604A0 10EA4300 */ .word MakeAbortable__28CTaskSimpleCreateCarAndGetInFP4CPediPC6CEvent
     /* 560624 006604A4 60DB4300 */ .word ProcessPed__28CTaskSimpleCreateCarAndGetInFP4CPed
-    /* 560628 006604A8 B0FA1F00 */ .word func_001FFAB0
+    /* 560628 006604A8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56062C 006604AC 00000000 */ .word 0x00000000
 enddlabel __vt__28CTaskSimpleCreateCarAndGetIn

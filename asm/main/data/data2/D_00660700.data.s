@@ -10,13 +10,13 @@ dlabel __vt__25CTaskSimpleCarForcePedOut
     /* 560880 00660700 00000000 */ .word 0x00000000
     /* 560884 00660704 00000000 */ .word 0x00000000
     /* 560888 00660708 209F4300 */ .word __dt__25CTaskSimpleCarForcePedOutFv
-    /* 56088C 0066070C 40EE4300 */ .word func_0043EE40
-    /* 560890 00660710 90FA1F00 */ .word func_001FFA90
-    /* 560894 00660714 A0FA1F00 */ .word func_001FFAA0
-    /* 560898 00660718 80EE4300 */ .word func_0043EE80
+    /* 56088C 0066070C 40EE4300 */ .word Clone__25CTaskSimpleCarForcePedOutCFv
+    /* 560890 00660710 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560894 00660714 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560898 00660718 80EE4300 */ .word GetTaskType__25CTaskSimpleCarForcePedOutCFv
     /* 56089C 0066071C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5608A0 00660720 90EE4300 */ .word func_0043EE90
+    /* 5608A0 00660720 90EE4300 */ .word MakeAbortable__25CTaskSimpleCarForcePedOutFP4CPediPC6CEvent
     /* 5608A4 00660724 A09F4300 */ .word ProcessPed__25CTaskSimpleCarForcePedOutFP4CPed
-    /* 5608A8 00660728 B0FA1F00 */ .word func_001FFAB0
+    /* 5608A8 00660728 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 5608AC 0066072C 00000000 */ .word 0x00000000
 enddlabel __vt__25CTaskSimpleCarForcePedOut

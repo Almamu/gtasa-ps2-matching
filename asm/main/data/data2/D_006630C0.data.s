@@ -10,5 +10,5 @@ dlabel __vt__18CAEDoorAudioEntity
     /* 563240 006630C0 00000000 */ .word 0x00000000
     /* 563244 006630C4 00000000 */ .word 0x00000000
     /* 563248 006630C8 20CD5900 */ .word UpdateParameters__18CAEDoorAudioEntityFP8CAESounds
-    /* 56324C 006630CC 60185800 */ .word func_00581860
+    /* 56324C 006630CC 60185800 */ .word VirtualChannelSoundAllocated__14CAEAudioEntityFsP8CAESound
 enddlabel __vt__18CAEDoorAudioEntity

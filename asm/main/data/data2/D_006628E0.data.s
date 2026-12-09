@@ -11,11 +11,11 @@ dlabel __vt__22CTaskGangHassleVehicle
     /* 562A64 006628E4 00000000 */ .word 0x00000000
     /* 562A68 006628E8 20264E00 */ .word __dt__22CTaskGangHassleVehicleFv
     /* 562A6C 006628EC 00274E00 */ .word Clone__22CTaskGangHassleVehicleCFv
-    /* 562A70 006628F0 70B02B00 */ .word func_002BB070
-    /* 562A74 006628F4 80B02B00 */ .word func_002BB080
-    /* 562A78 006628F8 F0874E00 */ .word func_004E87F0
+    /* 562A70 006628F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562A74 006628F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562A78 006628F8 F0874E00 */ .word GetTaskType__22CTaskGangHassleVehicleCFv
     /* 562A7C 006628FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562A80 00662900 C0F71900 */ .word func_0019F7C0
+    /* 562A80 00662900 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562A84 00662904 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562A88 00662908 50274E00 */ .word CreateNextSubTask__22CTaskGangHassleVehicleFP4CPed
     /* 562A8C 0066290C C0284E00 */ .word CreateFirstSubTask__22CTaskGangHassleVehicleFP4CPed

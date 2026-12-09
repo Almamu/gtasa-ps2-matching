@@ -11,9 +11,9 @@ dlabel __vt__38CTaskComplexSitDownThenIdleThenStandUp
     /* 55FAD4 0065F954 00000000 */ .word 0x00000000
     /* 55FAD8 0065F958 40C44100 */ .word __dt__38CTaskComplexSitDownThenIdleThenStandUpFv
     /* 55FADC 0065F95C F0554200 */ .word func_004255F0
-    /* 55FAE0 0065F960 70B02B00 */ .word func_002BB070
-    /* 55FAE4 0065F964 80B02B00 */ .word func_002BB080
-    /* 55FAE8 0065F968 40564200 */ .word func_00425640
+    /* 55FAE0 0065F960 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FAE4 0065F964 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FAE8 0065F968 40564200 */ .word GetTaskType__38CTaskComplexSitDownThenIdleThenStandUpCFv
     /* 55FAEC 0065F96C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FAF0 0065F970 D0C44100 */ .word MakeAbortable__38CTaskComplexSitDownThenIdleThenStandUpFP4CPediPC6CEvent
     /* 55FAF4 0065F974 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

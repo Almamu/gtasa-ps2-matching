@@ -11,16 +11,16 @@ dlabel __vt__17CTaskComplexBeCop
     /* 55CD04 0065CB84 00000000 */ .word 0x00000000
     /* 55CD08 0065CB88 700D3B00 */ .word __dt__17CTaskComplexBeCopFv
     /* 55CD0C 0065CB8C 200E3B00 */ .word Clone__17CTaskComplexBeCopCFv
-    /* 55CD10 0065CB90 70B02B00 */ .word func_002BB070
-    /* 55CD14 0065CB94 80B02B00 */ .word func_002BB080
-    /* 55CD18 0065CB98 100E3B00 */ .word func_003B0E10
+    /* 55CD10 0065CB90 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55CD14 0065CB94 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55CD18 0065CB98 100E3B00 */ .word GetTaskType__17CTaskComplexBeCopCFv
     /* 55CD1C 0065CB9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55CD20 0065CBA0 C0F71900 */ .word func_0019F7C0
+    /* 55CD20 0065CBA0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55CD24 0065CBA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55CD28 0065CBA8 F0954500 */ .word CreateNextSubTask__21CTaskComplexWanderCopFP4CPed
     /* 55CD2C 0065CBAC 00954500 */ .word CreateFirstSubTask__21CTaskComplexWanderCopFP4CPed
     /* 55CD30 0065CBB0 40974500 */ .word ControlSubTask__21CTaskComplexWanderCopFP4CPed
-    /* 55CD34 0065CBB4 F00E3B00 */ .word func_003B0EF0
+    /* 55CD34 0065CBB4 F00E3B00 */ .word GetWanderType__21CTaskComplexWanderCopCFv
     /* 55CD38 0065CBB8 90984500 */ .word ScanForStuff__21CTaskComplexWanderCopFP4CPed
     /* 55CD3C 0065CBBC 206F4500 */ .word UpdateDir__18CTaskComplexWanderFPC4CPed
     /* 55CD40 0065CBC0 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc

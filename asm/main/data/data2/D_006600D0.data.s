@@ -11,11 +11,11 @@ dlabel __vt__20CTaskComplexStealCar
     /* 560254 006600D4 00000000 */ .word 0x00000000
     /* 560258 006600D8 D0C04200 */ .word func_0042C0D0
     /* 56025C 006600DC 103B4300 */ .word func_00433B10
-    /* 560260 006600E0 70B02B00 */ .word func_002BB070
-    /* 560264 006600E4 80B02B00 */ .word func_002BB080
-    /* 560268 006600E8 503B4300 */ .word func_00433B50
+    /* 560260 006600E0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560264 006600E4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560268 006600E8 503B4300 */ .word GetTaskType__20CTaskComplexStealCarCFv
     /* 56026C 006600EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560270 006600F0 C0F71900 */ .word func_0019F7C0
+    /* 560270 006600F0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 560274 006600F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560278 006600F8 70C14200 */ .word CreateNextSubTask__20CTaskComplexStealCarFP4CPed
     /* 56027C 006600FC 70C34200 */ .word CreateFirstSubTask__20CTaskComplexStealCarFP4CPed

@@ -9,13 +9,13 @@ nonmatching __vt__32CTaskComplexObserveTrafficLights
 dlabel __vt__32CTaskComplexObserveTrafficLights
     /* 55FA90 0065F910 00000000 */ .word 0x00000000
     /* 55FA94 0065F914 00000000 */ .word 0x00000000
-    /* 55FA98 0065F918 80C84100 */ .word func_0041C880
-    /* 55FA9C 0065F91C B0554200 */ .word func_004255B0
-    /* 55FAA0 0065F920 70B02B00 */ .word func_002BB070
-    /* 55FAA4 0065F924 80B02B00 */ .word func_002BB080
-    /* 55FAA8 0065F928 E0554200 */ .word func_004255E0
+    /* 55FA98 0065F918 80C84100 */ .word __dt__32CTaskComplexObserveTrafficLightsFv
+    /* 55FA9C 0065F91C B0554200 */ .word Clone__32CTaskComplexObserveTrafficLightsCFv
+    /* 55FAA0 0065F920 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FAA4 0065F924 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FAA8 0065F928 E0554200 */ .word GetTaskType__32CTaskComplexObserveTrafficLightsCFv
     /* 55FAAC 0065F92C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FAB0 0065F930 E0C84100 */ .word func_0041C8E0
+    /* 55FAB0 0065F930 E0C84100 */ .word MakeAbortable__32CTaskComplexObserveTrafficLightsFP4CPediPC6CEvent
     /* 55FAB4 0065F934 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FAB8 0065F938 F0C84100 */ .word CreateNextSubTask__32CTaskComplexObserveTrafficLightsFP4CPed
     /* 55FABC 0065F93C 10CA4100 */ .word CreateFirstSubTask__32CTaskComplexObserveTrafficLightsFP4CPed

@@ -9,11 +9,11 @@ nonmatching __vt__20CTaskComplexDieInCar
 dlabel __vt__20CTaskComplexDieInCar
     /* 55FCA0 0065FB20 00000000 */ .word 0x00000000
     /* 55FCA4 0065FB24 00000000 */ .word 0x00000000
-    /* 55FCA8 0065FB28 109C4100 */ .word func_00419C10
+    /* 55FCA8 0065FB28 109C4100 */ .word __dt__20CTaskComplexDieInCarFv
     /* 55FCAC 0065FB2C 20594200 */ .word func_00425920
-    /* 55FCB0 0065FB30 70B02B00 */ .word func_002BB070
-    /* 55FCB4 0065FB34 80B02B00 */ .word func_002BB080
-    /* 55FCB8 0065FB38 60594200 */ .word func_00425960
+    /* 55FCB0 0065FB30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FCB4 0065FB34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FCB8 0065FB38 60594200 */ .word GetTaskType__20CTaskComplexDieInCarCFv
     /* 55FCBC 0065FB3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FCC0 0065FB40 70594200 */ .word func_00425970
     /* 55FCC4 0065FB44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

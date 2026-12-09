@@ -11,12 +11,12 @@ dlabel __vt__33CTaskSimpleCarCloseDoorFromInside
     /* 560A94 00660914 00000000 */ .word 0x00000000
     /* 560A98 00660918 B0684300 */ .word func_004368B0
     /* 560A9C 0066091C 60F24300 */ .word func_0043F260
-    /* 560AA0 00660920 90FA1F00 */ .word func_001FFA90
-    /* 560AA4 00660924 A0FA1F00 */ .word func_001FFAA0
-    /* 560AA8 00660928 B0F24300 */ .word func_0043F2B0
+    /* 560AA0 00660920 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560AA4 00660924 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560AA8 00660928 B0F24300 */ .word GetTaskType__33CTaskSimpleCarCloseDoorFromInsideCFv
     /* 560AAC 0066092C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560AB0 00660930 50694300 */ .word MakeAbortable__33CTaskSimpleCarCloseDoorFromInsideFP4CPediPC6CEvent
-    /* 560AB4 00660934 E0694300 */ .word func_004369E0
+    /* 560AB4 00660934 E0694300 */ .word ProcessPed__33CTaskSimpleCarCloseDoorFromInsideFP4CPed
     /* 560AB8 00660938 406B4300 */ .word SetPedPosition__33CTaskSimpleCarCloseDoorFromInsideFP4CPed
     /* 560ABC 0066093C 00000000 */ .word 0x00000000
 enddlabel __vt__33CTaskSimpleCarCloseDoorFromInside

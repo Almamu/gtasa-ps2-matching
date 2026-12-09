@@ -11,12 +11,12 @@ dlabel __vt__11CTaskSimple
     /* 55EAF4 0065E974 00000000 */ .word 0x00000000
     /* 55EAF8 0065E978 E0CA3F00 */ .word __dt__11CTaskSimpleFv
     /* 55EAFC 0065E97C 00000000 */ .word 0x00000000
-    /* 55EB00 0065E980 90FA1F00 */ .word func_001FFA90
-    /* 55EB04 0065E984 A0FA1F00 */ .word func_001FFAA0
+    /* 55EB00 0065E980 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55EB04 0065E984 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55EB08 0065E988 00000000 */ .word 0x00000000
     /* 55EB0C 0065E98C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EB10 0065E990 00000000 */ .word 0x00000000
     /* 55EB14 0065E994 00000000 */ .word 0x00000000
-    /* 55EB18 0065E998 B0FA1F00 */ .word func_001FFAB0
+    /* 55EB18 0065E998 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55EB1C 0065E99C 00000000 */ .word 0x00000000
 enddlabel __vt__11CTaskSimple

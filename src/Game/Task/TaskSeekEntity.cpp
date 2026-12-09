@@ -415,9 +415,13 @@ CTask *CTaskComplexFollowLeaderAnyMeans::ControlSubTask(CPed *pPed)
         return NULL;
 
     CTask *pReturnTask = m_pSubTask;
-    if (pReturnTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_FOLLOW_LEADER_IN_FORMATION &&
-        m_pLeader->m_nPedFlags.bInVehicle)
-        pReturnTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY_ANY_MEANS, pPed);
+    switch (pReturnTask->GetTaskType())  // 0x4AEA90: beq to the case, b past it
+    {
+    case CTaskTypes::TASK_COMPLEX_FOLLOW_LEADER_IN_FORMATION:
+        if (m_pLeader->m_nPedFlags.bInVehicle)
+            pReturnTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY_ANY_MEANS, pPed);
+        break;
+    }
     return pReturnTask;
 }
 
@@ -712,7 +716,12 @@ CTask *CTaskComplexFollowPedFootsteps::ControlSubTask(CPed *pPed)
     int32 newTaskType = CTaskTypes::TASK_NONE;
     CTask *pNewSubTask = m_pSubTask;
 
-    if (m_pTargetPed == NULL || m_PointRoute == NULL || !m_pTargetPed->IsAlive())
+    // 0x4AF930 sets TASK_FINISHED for the dead target separately
+    if (m_pTargetPed == NULL || m_PointRoute == NULL)
+    {
+        newTaskType = CTaskTypes::TASK_FINISHED;
+    }
+    else if (!m_pTargetPed->IsAlive())
     {
         newTaskType = CTaskTypes::TASK_FINISHED;
     }
@@ -818,7 +827,7 @@ CTask *CTaskComplexFollowPedFootsteps::ControlSubTask(CPed *pPed)
                     CTaskSimpleGoToPoint *task = (CTaskSimpleGoToPoint *)m_pSubTask;
                     task->SetMoveState(m_MoveState);
                 }
-                return pNewSubTask;
+                // 0x4AF930 goes on to the common end here (newTaskType is still TASK_NONE)
             }
             else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_STAND_STILL && m_PointRoute->GetSize() > 1)
             {

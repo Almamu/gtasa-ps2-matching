@@ -176,7 +176,7 @@ bool CTaskSimplePlayerOnFoot::MakeAbortable(CPed *pPed, const int iPriority, con
             {
                 CEventDamage *pDamageEvent = (CEventDamage *)pEvent;
                 if (pEvent->GetEventType() != CEventTypes::EVENT_DAMAGE ||
-                    (pDamageEvent->HasKilledPed() && pDamageEvent->m_bWitnessedFirstHand) ||
+                    pDamageEvent->HasKilledPed() ||
                     (!pPed->m_pAttachToEntity &&
                      (pDamageEvent->GetFallDown() || (pDamageEvent->GetWeaponUsed() > WEAPONTYPE_LAST_WEAPONTYPE &&
                                                       pDamageEvent->GetWeaponUsed() != WEAPONTYPE_UZI_DRIVEBY))))
@@ -1427,23 +1427,21 @@ bool CTaskSimpleSwim::MakeAbortable(CPed *pPed, const int iPriority, const CEven
                 pAnim->SetBlendDelta(-1000.0f);
         }
         pPed->RestoreHeadingRate();
+        DestroyFxSystem();  // 0x4679A0: a DestroyFxSystem and return each
+        return true;
     }
-    else if (pEvent)
+    if (pEvent)
     {
         // Android has `> E_PRIORITY_KNOCK_OFF_BIKE`, which cl compiles to `cmp 0x46; jg`: PC's `cmp 0x47; jge` is this
         if (pEvent->GetEventPriority() >= E_PRIORITY_SCRIPT_COMMAND_SP ||
-            (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE && ((CEventDamage *)pEvent)->HasKilledPed() &&
-             ((CEventDamage *)pEvent)->m_bWitnessedFirstHand))
+            (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE && ((CEventDamage *)pEvent)->HasKilledPed()))
         {
             DestroyFxSystem();
             return true;
         }
         return false;
     }
-    else
-        return false;
-    DestroyFxSystem();
-    return true;
+    return false;
 }
 
 // Returns from each branch as Android does, which gives the original's zero register (ebp). The parentheses round the

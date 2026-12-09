@@ -10,10 +10,10 @@ dlabel __vt__23CTaskGoToVehicleAndLean
     /* 562930 006627B0 00000000 */ .word 0x00000000
     /* 562934 006627B4 00000000 */ .word 0x00000000
     /* 562938 006627B8 60504E00 */ .word __dt__23CTaskGoToVehicleAndLeanFv
-    /* 56293C 006627BC C0864E00 */ .word func_004E86C0
-    /* 562940 006627C0 70B02B00 */ .word func_002BB070
-    /* 562944 006627C4 80B02B00 */ .word func_002BB080
-    /* 562948 006627C8 00874E00 */ .word func_004E8700
+    /* 56293C 006627BC C0864E00 */ .word Clone__23CTaskGoToVehicleAndLeanCFv
+    /* 562940 006627C0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562944 006627C4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562948 006627C8 00874E00 */ .word GetTaskType__23CTaskGoToVehicleAndLeanCFv
     /* 56294C 006627CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562950 006627D0 00514E00 */ .word MakeAbortable__23CTaskGoToVehicleAndLeanFP4CPediPC6CEvent
     /* 562954 006627D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

@@ -13,6 +13,6 @@ dlabel __vt__32CTaskAllocatorKillThreatsDriveby
     /* 56304C 00662ECC 50834F00 */ .word AllocateTasks__32CTaskAllocatorKillThreatsDrivebyFP21CPedGroupIntelligence
     /* 563050 00662ED0 80824F00 */ .word ProcessGroup__32CTaskAllocatorKillThreatsDrivebyFP21CPedGroupIntelligence
     /* 563054 00662ED4 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
-    /* 563058 00662ED8 00884F00 */ .word func_004F8800
-    /* 56305C 00662EDC F0874F00 */ .word func_004F87F0
+    /* 563058 00662ED8 00884F00 */ .word Abort__14CTaskAllocatorFv
+    /* 56305C 00662EDC F0874F00 */ .word GetType__32CTaskAllocatorKillThreatsDrivebyCFv
 enddlabel __vt__32CTaskAllocatorKillThreatsDriveby

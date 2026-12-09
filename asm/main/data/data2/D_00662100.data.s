@@ -11,12 +11,12 @@ dlabel __vt__23CTaskInteriorSitInChair
     /* 562284 00662104 00000000 */ .word 0x00000000
     /* 562288 00662108 40314B00 */ .word __dt__23CTaskInteriorSitInChairFv
     /* 56228C 0066210C C0314B00 */ .word Clone__23CTaskInteriorSitInChairCFv
-    /* 562290 00662110 90FA1F00 */ .word func_001FFA90
-    /* 562294 00662114 A0FA1F00 */ .word func_001FFAA0
-    /* 562298 00662118 A04F4B00 */ .word func_004B4FA0
+    /* 562290 00662110 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 562294 00662114 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 562298 00662118 A04F4B00 */ .word GetTaskType__23CTaskInteriorSitInChairCFv
     /* 56229C 0066211C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5622A0 00662120 10324B00 */ .word MakeAbortable__23CTaskInteriorSitInChairFP4CPediPC6CEvent
     /* 5622A4 00662124 B0324B00 */ .word func_004B32B0
-    /* 5622A8 00662128 B0FA1F00 */ .word func_001FFAB0
+    /* 5622A8 00662128 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 5622AC 0066212C 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskInteriorSitInChair

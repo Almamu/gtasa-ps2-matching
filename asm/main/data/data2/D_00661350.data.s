@@ -9,11 +9,11 @@ nonmatching __vt__39CTaskComplexAvoidOtherPedWhileWandering
 dlabel __vt__39CTaskComplexAvoidOtherPedWhileWandering
     /* 5614D0 00661350 00000000 */ .word 0x00000000
     /* 5614D4 00661354 00000000 */ .word 0x00000000
-    /* 5614D8 00661358 10774500 */ .word func_00457710
+    /* 5614D8 00661358 10774500 */ .word __dt__39CTaskComplexAvoidOtherPedWhileWanderingFv
     /* 5614DC 0066135C 20DF4500 */ .word func_0045DF20
-    /* 5614E0 00661360 70B02B00 */ .word func_002BB070
-    /* 5614E4 00661364 80B02B00 */ .word func_002BB080
-    /* 5614E8 00661368 A0DF4500 */ .word func_0045DFA0
+    /* 5614E0 00661360 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5614E4 00661364 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5614E8 00661368 A0DF4500 */ .word GetTaskType__39CTaskComplexAvoidOtherPedWhileWanderingCFv
     /* 5614EC 0066136C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5614F0 00661370 E0774500 */ .word MakeAbortable__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPediPC6CEvent
     /* 5614F4 00661374 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

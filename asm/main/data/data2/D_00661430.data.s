@@ -11,13 +11,13 @@ dlabel __vt__27CTaskComplexFollowNodeRoute
     /* 5615B4 00661434 00000000 */ .word 0x00000000
     /* 5615B8 00661438 F03B4500 */ .word __dt__27CTaskComplexFollowNodeRouteFv
     /* 5615BC 0066143C 90E04500 */ .word Clone__27CTaskComplexFollowNodeRouteCFv
-    /* 5615C0 00661440 70B02B00 */ .word func_002BB070
-    /* 5615C4 00661444 80B02B00 */ .word func_002BB080
-    /* 5615C8 00661448 10E14500 */ .word func_0045E110
+    /* 5615C0 00661440 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5615C4 00661444 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5615C8 00661448 10E14500 */ .word GetTaskType__27CTaskComplexFollowNodeRouteCFv
     /* 5615CC 0066144C 903C4500 */ .word StopTimer__27CTaskComplexFollowNodeRouteFPC6CEvent
-    /* 5615D0 00661450 003D4500 */ .word func_00453D00
+    /* 5615D0 00661450 003D4500 */ .word MakeAbortable__27CTaskComplexFollowNodeRouteFP4CPediPC6CEvent
     /* 5615D4 00661454 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5615D8 00661458 B0464500 */ .word func_004546B0
+    /* 5615D8 00661458 B0464500 */ .word CreateNextSubTask__27CTaskComplexFollowNodeRouteFP4CPed
     /* 5615DC 0066145C 90454500 */ .word CreateFirstSubTask__27CTaskComplexFollowNodeRouteFP4CPed
     /* 5615E0 00661460 204A4500 */ .word ControlSubTask__27CTaskComplexFollowNodeRouteFP4CPed
     /* 5615E4 00661464 00000000 */ .word 0x00000000

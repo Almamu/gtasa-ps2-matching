@@ -9,7 +9,7 @@ nonmatching __vt__11FxEmitter_c
 dlabel __vt__11FxEmitter_c
     /* 55D070 0065CEF0 00000000 */ .word 0x00000000
     /* 55D074 0065CEF4 00000000 */ .word 0x00000000
-    /* 55D078 0065CEF8 10E93C00 */ .word func_003CE910
+    /* 55D078 0065CEF8 10E93C00 */ .word __dt__11FxEmitter_cFv
     /* 55D07C 0065CEFC B0D33C00 */ .word Init__11FxEmitter_cFP10FxPrimBP_cP10FxSystem_c
     /* 55D080 0065CF00 D0D33C00 */ .word Update__11FxEmitter_cFff
     /* 55D084 0065CF04 20D43C00 */ .word Reset__11FxEmitter_cFv

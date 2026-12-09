@@ -11,12 +11,12 @@ dlabel __vt__21CTaskSimpleBikeJacked
     /* 560714 00660594 00000000 */ .word 0x00000000
     /* 560718 00660598 40C84300 */ .word __dt__21CTaskSimpleBikeJackedFv
     /* 56071C 0066059C 80EB4300 */ .word func_0043EB80
-    /* 560720 006605A0 90FA1F00 */ .word func_001FFA90
-    /* 560724 006605A4 A0FA1F00 */ .word func_001FFAA0
-    /* 560728 006605A8 D0EB4300 */ .word func_0043EBD0
+    /* 560720 006605A0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560724 006605A4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560728 006605A8 D0EB4300 */ .word GetTaskType__21CTaskSimpleBikeJackedCFv
     /* 56072C 006605AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560730 006605B0 10C94300 */ .word MakeAbortable__21CTaskSimpleBikeJackedFP4CPediPC6CEvent
-    /* 560734 006605B4 40C94300 */ .word func_0043C940
+    /* 560734 006605B4 40C94300 */ .word ProcessPed__21CTaskSimpleBikeJackedFP4CPed
     /* 560738 006605B8 70CC4300 */ .word SetPedPosition__21CTaskSimpleBikeJackedFP4CPed
     /* 56073C 006605BC 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleBikeJacked

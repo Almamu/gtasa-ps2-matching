@@ -31,9 +31,9 @@ glabel __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 350978 004507F8 FEFF0824 */  addiu      $t0, $zero, -0x2
     /* 35097C 004507FC 40380200 */  sll        $a3, $v0, 1
     /* 350980 00450800 01008932 */  andi       $t1, $s4, 0x1
-    /* 350984 00450804 6600023C */  lui        $v0, %hi(D_00661570)
+    /* 350984 00450804 6600023C */  lui        $v0, %hi(__vt__34CTaskComplexGoToPointAndStandStill)
     /* 350988 00450808 FDFF0624 */  addiu      $a2, $zero, -0x3
-    /* 35098C 0045080C 70154224 */  addiu      $v0, $v0, %lo(D_00661570)
+    /* 35098C 0045080C 70154224 */  addiu      $v0, $v0, %lo(__vt__34CTaskComplexGoToPointAndStandStill)
     /* 350990 00450810 F7FF0424 */  addiu      $a0, $zero, -0x9
     /* 350994 00450814 000042AE */  sw         $v0, 0x0($s2)
     /* 350998 00450818 2D600000 */  daddu      $t4, $zero, $zero

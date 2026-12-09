@@ -9,14 +9,14 @@ nonmatching __vt__24CTaskSimpleGoToPointFine
 dlabel __vt__24CTaskSimpleGoToPointFine
     /* 562AE0 00662960 00000000 */ .word 0x00000000
     /* 562AE4 00662964 00000000 */ .word 0x00000000
-    /* 562AE8 00662968 E0114E00 */ .word func_004E11E0
+    /* 562AE8 00662968 E0114E00 */ .word __dt__24CTaskSimpleGoToPointFineFv
     /* 562AEC 0066296C 10884E00 */ .word Clone__24CTaskSimpleGoToPointFineCFv
-    /* 562AF0 00662970 90FA1F00 */ .word func_001FFA90
-    /* 562AF4 00662974 A0FA1F00 */ .word func_001FFAA0
-    /* 562AF8 00662978 60884E00 */ .word func_004E8860
+    /* 562AF0 00662970 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 562AF4 00662974 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 562AF8 00662978 60884E00 */ .word GetTaskType__24CTaskSimpleGoToPointFineCFv
     /* 562AFC 0066297C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562B00 00662980 40124E00 */ .word MakeAbortable__24CTaskSimpleGoToPointFineFP4CPediPC6CEvent
     /* 562B04 00662984 F0124E00 */ .word ProcessPed__24CTaskSimpleGoToPointFineFP4CPed
-    /* 562B08 00662988 B0FA1F00 */ .word func_001FFAB0
+    /* 562B08 00662988 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 562B0C 0066298C 00000000 */ .word 0x00000000
 enddlabel __vt__24CTaskSimpleGoToPointFine

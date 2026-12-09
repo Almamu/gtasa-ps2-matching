@@ -11,11 +11,11 @@ dlabel __vt__27CTaskComplexCarDriveMission
     /* 55FFA4 0065FE24 00000000 */ .word 0x00000000
     /* 55FFA8 0065FE28 601C4300 */ .word __dt__27CTaskComplexCarDriveMissionFv
     /* 55FFAC 0065FE2C E0354300 */ .word func_004335E0
-    /* 55FFB0 0065FE30 70B02B00 */ .word func_002BB070
-    /* 55FFB4 0065FE34 80B02B00 */ .word func_002BB080
-    /* 55FFB8 0065FE38 30364300 */ .word func_00433630
+    /* 55FFB0 0065FE30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FFB4 0065FE34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FFB8 0065FE38 30364300 */ .word GetTaskType__27CTaskComplexCarDriveMissionCFv
     /* 55FFBC 0065FE3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FFC0 0065FE40 C0F71900 */ .word func_0019F7C0
+    /* 55FFC0 0065FE40 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55FFC4 0065FE44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FFC8 0065FE48 50124300 */ .word CreateNextSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55FFCC 0065FE4C 20154300 */ .word CreateFirstSubTask__20CTaskComplexCarDriveFP4CPed

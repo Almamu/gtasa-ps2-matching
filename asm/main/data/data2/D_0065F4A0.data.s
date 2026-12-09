@@ -9,15 +9,15 @@ nonmatching __vt__31CTaskComplexUseAttractorPartner
 dlabel __vt__31CTaskComplexUseAttractorPartner
     /* 55F620 0065F4A0 00000000 */ .word 0x00000000
     /* 55F624 0065F4A4 00000000 */ .word 0x00000000
-    /* 55F628 0065F4A8 00064200 */ .word func_00420600
-    /* 55F62C 0065F4AC 004C4200 */ .word func_00424C00
-    /* 55F630 0065F4B0 70B02B00 */ .word func_002BB070
-    /* 55F634 0065F4B4 80B02B00 */ .word func_002BB080
-    /* 55F638 0065F4B8 404C4200 */ .word func_00424C40
+    /* 55F628 0065F4A8 00064200 */ .word __dt__31CTaskComplexUseAttractorPartnerFv
+    /* 55F62C 0065F4AC 004C4200 */ .word Clone__31CTaskComplexUseAttractorPartnerCFv
+    /* 55F630 0065F4B0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55F634 0065F4B4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55F638 0065F4B8 404C4200 */ .word GetTaskType__31CTaskComplexUseAttractorPartnerCFv
     /* 55F63C 0065F4BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F640 0065F4C0 C0F71900 */ .word func_0019F7C0
+    /* 55F640 0065F4C0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55F644 0065F4C4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55F648 0065F4C8 60064200 */ .word func_00420660
+    /* 55F648 0065F4C8 60064200 */ .word CreateNextSubTask__31CTaskComplexUseAttractorPartnerFP4CPed
     /* 55F64C 0065F4CC 70064200 */ .word CreateFirstSubTask__31CTaskComplexUseAttractorPartnerFP4CPed
     /* 55F650 0065F4D0 D0064200 */ .word ControlSubTask__31CTaskComplexUseAttractorPartnerFP4CPed
     /* 55F654 0065F4D4 00000000 */ .word 0x00000000

@@ -11,11 +11,11 @@ dlabel __vt__22CTaskComplexStareAtPed
     /* 5629E4 00662864 00000000 */ .word 0x00000000
     /* 5629E8 00662868 A0424E00 */ .word __dt__22CTaskComplexStareAtPedFv
     /* 5629EC 0066286C 40434E00 */ .word Clone__22CTaskComplexStareAtPedCFv
-    /* 5629F0 00662870 70B02B00 */ .word func_002BB070
-    /* 5629F4 00662874 80B02B00 */ .word func_002BB080
-    /* 5629F8 00662878 80874E00 */ .word func_004E8780
+    /* 5629F0 00662870 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5629F4 00662874 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5629F8 00662878 80874E00 */ .word GetTaskType__22CTaskComplexStareAtPedCFv
     /* 5629FC 0066287C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562A00 00662880 C0F71900 */ .word func_0019F7C0
+    /* 562A00 00662880 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562A04 00662884 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562A08 00662888 C0434E00 */ .word CreateNextSubTask__22CTaskComplexStareAtPedFP4CPed
     /* 562A0C 0066288C B0444E00 */ .word CreateFirstSubTask__22CTaskComplexStareAtPedFP4CPed

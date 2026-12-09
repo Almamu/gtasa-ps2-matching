@@ -10,12 +10,12 @@ dlabel __vt__19CTaskComplexBeStill
     /* 55FD40 0065FBC0 00000000 */ .word 0x00000000
     /* 55FD44 0065FBC4 00000000 */ .word 0x00000000
     /* 55FD48 0065FBC8 B05A4200 */ .word func_00425AB0
-    /* 55FD4C 0065FBCC 105B4200 */ .word func_00425B10
-    /* 55FD50 0065FBD0 70B02B00 */ .word func_002BB070
-    /* 55FD54 0065FBD4 80B02B00 */ .word func_002BB080
-    /* 55FD58 0065FBD8 605B4200 */ .word func_00425B60
+    /* 55FD4C 0065FBCC 105B4200 */ .word Clone__19CTaskComplexBeStillCFv
+    /* 55FD50 0065FBD0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FD54 0065FBD4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FD58 0065FBD8 605B4200 */ .word GetTaskType__19CTaskComplexBeStillCFv
     /* 55FD5C 0065FBDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FD60 0065FBE0 C0F71900 */ .word func_0019F7C0
+    /* 55FD60 0065FBE0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55FD64 0065FBE4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FD68 0065FBE8 D0934100 */ .word CreateNextSubTask__19CTaskComplexBeStillFP4CPed
     /* 55FD6C 0065FBEC 50944100 */ .word CreateFirstSubTask__19CTaskComplexBeStillFP4CPed

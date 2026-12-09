@@ -11,11 +11,11 @@ dlabel __vt__29CTaskComplexEnterBoatAsDriver
     /* 560294 00660114 00000000 */ .word 0x00000000
     /* 560298 00660118 F0BD4200 */ .word __dt__29CTaskComplexEnterBoatAsDriverFv
     /* 56029C 0066011C 603B4300 */ .word func_00433B60
-    /* 5602A0 00660120 70B02B00 */ .word func_002BB070
-    /* 5602A4 00660124 80B02B00 */ .word func_002BB080
-    /* 5602A8 00660128 A03B4300 */ .word func_00433BA0
+    /* 5602A0 00660120 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5602A4 00660124 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5602A8 00660128 A03B4300 */ .word GetTaskType__29CTaskComplexEnterBoatAsDriverCFv
     /* 5602AC 0066012C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5602B0 00660130 C0F71900 */ .word func_0019F7C0
+    /* 5602B0 00660130 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 5602B4 00660134 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5602B8 00660138 70BE4200 */ .word CreateNextSubTask__29CTaskComplexEnterBoatAsDriverFP4CPed
     /* 5602BC 0066013C 30BF4200 */ .word CreateFirstSubTask__29CTaskComplexEnterBoatAsDriverFP4CPed

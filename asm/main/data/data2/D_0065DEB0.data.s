@@ -10,21 +10,21 @@ dlabel __vt__18CEventKnockOffBike
     /* 55E030 0065DEB0 00000000 */ .word 0x00000000
     /* 55E034 0065DEB4 00000000 */ .word 0x00000000
     /* 55E038 0065DEB8 707B3E00 */ .word __dt__18CEventKnockOffBikeFv
-    /* 55E03C 0065DEBC 90C63E00 */ .word func_003EC690
-    /* 55E040 0065DEC0 A0C63E00 */ .word func_003EC6A0
-    /* 55E044 0065DEC4 B0C63E00 */ .word func_003EC6B0
+    /* 55E03C 0065DEBC 90C63E00 */ .word GetEventType__18CEventKnockOffBikeCFv
+    /* 55E040 0065DEC0 A0C63E00 */ .word GetEventPriority__18CEventKnockOffBikeCFv
+    /* 55E044 0065DEC4 B0C63E00 */ .word GetLifeTime__18CEventKnockOffBikeCFv
     /* 55E048 0065DEC8 C0C63E00 */ .word func_003EC6C0
     /* 55E04C 0065DECC 107C3E00 */ .word AffectsPed__18CEventKnockOffBikeCFP4CPed
-    /* 55E050 0065DED0 A0F31300 */ .word func_0013F3A0
-    /* 55E054 0065DED4 308C3E00 */ .word func_003E8C30
+    /* 55E050 0065DED0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E054 0065DED4 308C3E00 */ .word IsCriminalEvent__18CEventKnockOffBikeCFv
     /* 55E058 0065DED8 408C3E00 */ .word ReportCriminalEvent__18CEventKnockOffBikeCFP4CPed
-    /* 55E05C 0065DEDC B0821A00 */ .word func_001A82B0
-    /* 55E060 0065DEE0 C0821A00 */ .word func_001A82C0
+    /* 55E05C 0065DEDC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55E060 0065DEE0 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55E064 0065DEE4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55E068 0065DEE8 50C73E00 */ .word func_003EC750
-    /* 55E06C 0065DEEC 20F41300 */ .word func_0013F420
+    /* 55E068 0065DEE8 50C73E00 */ .word GetLocalSoundLevel__18CEventKnockOffBikeCFv
+    /* 55E06C 0065DEEC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E070 0065DEF0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E074 0065DEF4 30F41300 */ .word func_0013F430
+    /* 55E074 0065DEF4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E078 0065DEF8 00000000 */ .word 0x00000000
     /* 55E07C 0065DEFC 00000000 */ .word 0x00000000
 enddlabel __vt__18CEventKnockOffBike

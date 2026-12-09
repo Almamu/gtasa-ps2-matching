@@ -9,14 +9,14 @@ nonmatching __vt__34CTaskSimpleCarCloseDoorFromOutside
 dlabel __vt__34CTaskSimpleCarCloseDoorFromOutside
     /* 560A60 006608E0 00000000 */ .word 0x00000000
     /* 560A64 006608E4 00000000 */ .word 0x00000000
-    /* 560A68 006608E8 906D4300 */ .word func_00436D90
+    /* 560A68 006608E8 906D4300 */ .word __dt__34CTaskSimpleCarCloseDoorFromOutsideFv
     /* 560A6C 006608EC 00F24300 */ .word func_0043F200
-    /* 560A70 006608F0 90FA1F00 */ .word func_001FFA90
-    /* 560A74 006608F4 A0FA1F00 */ .word func_001FFAA0
-    /* 560A78 006608F8 50F24300 */ .word func_0043F250
+    /* 560A70 006608F0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560A74 006608F4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560A78 006608F8 50F24300 */ .word GetTaskType__34CTaskSimpleCarCloseDoorFromOutsideCFv
     /* 560A7C 006608FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560A80 00660900 306E4300 */ .word MakeAbortable__34CTaskSimpleCarCloseDoorFromOutsideFP4CPediPC6CEvent
-    /* 560A84 00660904 D06E4300 */ .word func_00436ED0
+    /* 560A84 00660904 D06E4300 */ .word ProcessPed__34CTaskSimpleCarCloseDoorFromOutsideFP4CPed
     /* 560A88 00660908 D06F4300 */ .word SetPedPosition__34CTaskSimpleCarCloseDoorFromOutsideFP4CPed
     /* 560A8C 0066090C 00000000 */ .word 0x00000000
 enddlabel __vt__34CTaskSimpleCarCloseDoorFromOutside

@@ -10,21 +10,21 @@ dlabel __vt__11CEventDeath
     /* 55E620 0065E4A0 00000000 */ .word 0x00000000
     /* 55E624 0065E4A4 00000000 */ .word 0x00000000
     /* 55E628 0065E4A8 70513E00 */ .word __dt__11CEventDeathFv
-    /* 55E62C 0065E4AC 80D13E00 */ .word func_003ED180
-    /* 55E630 0065E4B0 90D13E00 */ .word func_003ED190
-    /* 55E634 0065E4B4 A0D13E00 */ .word func_003ED1A0
-    /* 55E638 0065E4B8 B0D13E00 */ .word func_003ED1B0
-    /* 55E63C 0065E4BC 60513E00 */ .word func_003E5160
-    /* 55E640 0065E4C0 A0F31300 */ .word func_0013F3A0
-    /* 55E644 0065E4C4 B0F31300 */ .word func_0013F3B0
+    /* 55E62C 0065E4AC 80D13E00 */ .word GetEventType__11CEventDeathCFv
+    /* 55E630 0065E4B0 90D13E00 */ .word GetEventPriority__11CEventDeathCFv
+    /* 55E634 0065E4B4 A0D13E00 */ .word GetLifeTime__11CEventDeathCFv
+    /* 55E638 0065E4B8 B0D13E00 */ .word Clone__11CEventDeathCFv
+    /* 55E63C 0065E4BC 60513E00 */ .word AffectsPed__11CEventDeathCFP4CPed
+    /* 55E640 0065E4C0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E644 0065E4C4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E648 0065E4C8 C0F31300 */ .word nullsub_479__Fv
-    /* 55E64C 0065E4CC B0821A00 */ .word func_001A82B0
-    /* 55E650 0065E4D0 C0821A00 */ .word func_001A82C0
+    /* 55E64C 0065E4CC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55E650 0065E4D0 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55E654 0065E4D4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55E658 0065E4D8 D0F91900 */ .word func_0019F9D0
-    /* 55E65C 0065E4DC 20F41300 */ .word func_0013F420
+    /* 55E658 0065E4D8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E65C 0065E4DC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E660 0065E4E0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E664 0065E4E4 30F41300 */ .word func_0013F430
+    /* 55E664 0065E4E4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E668 0065E4E8 00000000 */ .word 0x00000000
     /* 55E66C 0065E4EC 00000000 */ .word 0x00000000
 enddlabel __vt__11CEventDeath

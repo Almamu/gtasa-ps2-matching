@@ -11,12 +11,12 @@ dlabel __vt__33CTaskSimpleTogglePedThreatScanner
     /* 55F544 0065F3C4 00000000 */ .word 0x00000000
     /* 55F548 0065F3C8 204A4200 */ .word func_00424A20
     /* 55F54C 0065F3CC 804A4200 */ .word Clone__33CTaskSimpleTogglePedThreatScannerCFv
-    /* 55F550 0065F3D0 90FA1F00 */ .word func_001FFA90
-    /* 55F554 0065F3D4 A0FA1F00 */ .word func_001FFAA0
-    /* 55F558 0065F3D8 004B4200 */ .word func_00424B00
+    /* 55F550 0065F3D0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F554 0065F3D4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F558 0065F3D8 004B4200 */ .word GetTaskType__33CTaskSimpleTogglePedThreatScannerCFv
     /* 55F55C 0065F3DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F560 0065F3E0 104B4200 */ .word func_00424B10
+    /* 55F560 0065F3E0 104B4200 */ .word MakeAbortable__33CTaskSimpleTogglePedThreatScannerFP4CPediPC6CEvent
     /* 55F564 0065F3E4 600F4200 */ .word ProcessPed__33CTaskSimpleTogglePedThreatScannerFP4CPed
-    /* 55F568 0065F3E8 B0FA1F00 */ .word func_001FFAB0
+    /* 55F568 0065F3E8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F56C 0065F3EC 00000000 */ .word 0x00000000
 enddlabel __vt__33CTaskSimpleTogglePedThreatScanner

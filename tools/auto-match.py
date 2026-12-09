@@ -109,6 +109,9 @@ class Game:
         objects = build.asm_objects(t)
         self.starts = {a for a, (_, sec) in objects.items() if sec == ".text"}
         self.known = build.symbol_addresses(t)
+        # functions placed by the vtables that name them (a vtable's entry is the address of the function in its
+        # slot): code too short or too common to find by itself is matched at that address
+        self.hints: dict[str, int] = {}
         self.by_addr = {a: n for n, a in self.known.items()}
         self.image = img
         # the asm files of data, and the address each one ends at (the next one's start)
@@ -162,10 +165,14 @@ class Game:
     def word(self, addr: int) -> int:
         return self.words[(addr - TEXT[0]) // 4]
 
+    def data_word(self, addr: int) -> int:
+        off = addr - self.image.vram
+        return int.from_bytes(self.image.data[off:off + 4], "little") if 0 <= off < len(self.image.data) - 3 else 0
+
     def find(self, name: str, words) -> list[int]:
         # the whole function: its code, and nothing after it up to the next asm file (not a longer one's start)
-        if name in self.known:
-            addr = self.known[name]
+        if name in self.known or name in self.hints:
+            addr = self.known.get(name, self.hints.get(name))
             return [addr] if self.matches(addr, words) and self.fits(addr, words) else []
         anchor = next((i for i, (w, m) in enumerate(words) if m == 0xFFFFFFFF and w), None)
         if anchor is None:
@@ -356,6 +363,18 @@ def main() -> None:
             funcs, binding = functions(obj)
             data_syms = mwobj.data_symbols(obj)
             data_relocs = mwobj.data_relocations(obj)
+            # the file's vtables whose address is known: each slot's entry in the game is its function's address
+            for vt, entries in data_relocs.items():
+                if not vt.startswith("__vt__") or vt not in game.known:
+                    continue
+                for off, kind, sym in entries:
+                    if kind != mwobj.R_MIPS_32 or sym not in funcs or sym in game.known:
+                        continue
+                    a = game.data_word(game.known[vt] + off)
+                    if a in game.starts and (by_addr.get(a, sym) == sym or AUTO_NAME.match(by_addr[a])):
+                        game.hints[sym] = a
+                        if aliases.get(sym, a) != a:
+                            del aliases[sym]  # (the folds of masked code were wrong where vtables say otherwise)
             found = []
             ambiguous = []  # (name, words, relocs, hits): the code is in several places
             for name, (words, relocs) in funcs.items():
@@ -369,7 +388,7 @@ def main() -> None:
                 hits = game.find(name, words)
                 # a short function's code is in too many places to find, but one whose name is known already (code
                 # calls it) only has to be at its address
-                if len(hits) != 1 or (len(words) < MIN_WORDS and name not in game.known):
+                if len(hits) != 1 or (len(words) < MIN_WORDS and name not in game.known and name not in game.hints):
                     if hits and name in binding:  # inline copies go wherever their first file put them
                         ambiguous.append((name, words, relocs, hits))
                     continue

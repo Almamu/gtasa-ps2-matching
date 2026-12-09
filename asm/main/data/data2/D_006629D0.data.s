@@ -10,21 +10,21 @@ dlabel __vt__19CEventLeanOnVehicle
     /* 562B50 006629D0 00000000 */ .word 0x00000000
     /* 562B54 006629D4 00000000 */ .word 0x00000000
     /* 562B58 006629D8 80884E00 */ .word func_004E8880
-    /* 562B5C 006629DC 10894E00 */ .word func_004E8910
-    /* 562B60 006629E0 20894E00 */ .word func_004E8920
-    /* 562B64 006629E4 30894E00 */ .word func_004E8930
+    /* 562B5C 006629DC 10894E00 */ .word GetEventType__19CEventLeanOnVehicleCFv
+    /* 562B60 006629E0 20894E00 */ .word GetEventPriority__19CEventLeanOnVehicleCFv
+    /* 562B64 006629E4 30894E00 */ .word GetLifeTime__19CEventLeanOnVehicleCFv
     /* 562B68 006629E8 40894E00 */ .word Clone__19CEventLeanOnVehicleCFv
-    /* 562B6C 006629EC C0894E00 */ .word func_004E89C0
-    /* 562B70 006629F0 A0F31300 */ .word func_0013F3A0
-    /* 562B74 006629F4 B0F31300 */ .word func_0013F3B0
+    /* 562B6C 006629EC C0894E00 */ .word AffectsPed__19CEventLeanOnVehicleCFP4CPed
+    /* 562B70 006629F0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 562B74 006629F4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 562B78 006629F8 C0F31300 */ .word nullsub_479__Fv
-    /* 562B7C 006629FC B0821A00 */ .word func_001A82B0
-    /* 562B80 00662A00 C0821A00 */ .word func_001A82C0
+    /* 562B7C 006629FC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 562B80 00662A00 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 562B84 00662A04 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 562B88 00662A08 D0F91900 */ .word func_0019F9D0
-    /* 562B8C 00662A0C 20F41300 */ .word func_0013F420
-    /* 562B90 00662A10 70A33E00 */ .word func_003EA370
-    /* 562B94 00662A14 30F41300 */ .word func_0013F430
+    /* 562B88 00662A08 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 562B8C 00662A0C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
+    /* 562B90 00662A10 70A33E00 */ .word IsValid__19CEventLeanOnVehicleCFP4CPed
+    /* 562B94 00662A14 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 562B98 00662A18 00000000 */ .word 0x00000000
     /* 562B9C 00662A1C 00000000 */ .word 0x00000000
 enddlabel __vt__19CEventLeanOnVehicle

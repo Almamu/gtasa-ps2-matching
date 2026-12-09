@@ -9,10 +9,10 @@ nonmatching __vt__24CTaskAllocatorKillOnFoot
 dlabel __vt__24CTaskAllocatorKillOnFoot
     /* 563100 00662F80 00000000 */ .word 0x00000000
     /* 563104 00662F84 00000000 */ .word 0x00000000
-    /* 563108 00662F88 50664F00 */ .word func_004F6650
+    /* 563108 00662F88 50664F00 */ .word __dt__24CTaskAllocatorKillOnFootFv
     /* 56310C 00662F8C E0664F00 */ .word AllocateTasks__24CTaskAllocatorKillOnFootFP21CPedGroupIntelligence
-    /* 563110 00662F90 900F4900 */ .word func_00490F90
+    /* 563110 00662F90 900F4900 */ .word ProcessGroup__14CTaskAllocatorFP21CPedGroupIntelligence
     /* 563114 00662F94 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
-    /* 563118 00662F98 00884F00 */ .word func_004F8800
-    /* 56311C 00662F9C B0894F00 */ .word func_004F89B0
+    /* 563118 00662F98 00884F00 */ .word Abort__14CTaskAllocatorFv
+    /* 56311C 00662F9C B0894F00 */ .word GetType__24CTaskAllocatorKillOnFootCFv
 enddlabel __vt__24CTaskAllocatorKillOnFoot

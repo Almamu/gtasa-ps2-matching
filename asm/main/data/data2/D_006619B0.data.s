@@ -11,12 +11,12 @@ dlabel __vt__20CTaskSimpleShakeFist
     /* 561B34 006619B4 00000000 */ .word 0x00000000
     /* 561B38 006619B8 B0194700 */ .word __dt__20CTaskSimpleShakeFistFv
     /* 561B3C 006619BC D0634700 */ .word func_004763D0
-    /* 561B40 006619C0 90FA1F00 */ .word func_001FFA90
-    /* 561B44 006619C4 A0FA1F00 */ .word func_001FFAA0
-    /* 561B48 006619C8 00644700 */ .word func_00476400
+    /* 561B40 006619C0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 561B44 006619C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 561B48 006619C8 00644700 */ .word GetTaskType__20CTaskSimpleShakeFistCFv
     /* 561B4C 006619CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561B50 006619D0 301A4700 */ .word MakeAbortable__20CTaskSimpleShakeFistFP4CPediPC6CEvent
     /* 561B54 006619D4 C01A4700 */ .word ProcessPed__20CTaskSimpleShakeFistFP4CPed
-    /* 561B58 006619D8 B0FA1F00 */ .word func_001FFAB0
+    /* 561B58 006619D8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 561B5C 006619DC 00000000 */ .word 0x00000000
 enddlabel __vt__20CTaskSimpleShakeFist

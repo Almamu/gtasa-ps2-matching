@@ -9,11 +9,11 @@ nonmatching __vt__24CTaskSimplePutDownEntity
 dlabel __vt__24CTaskSimplePutDownEntity
     /* 561A00 00661880 00000000 */ .word 0x00000000
     /* 561A04 00661884 00000000 */ .word 0x00000000
-    /* 561A08 00661888 E05F4700 */ .word func_00475FE0
+    /* 561A08 00661888 E05F4700 */ .word __dt__24CTaskSimplePutDownEntityFv
     /* 561A0C 0066188C 40604700 */ .word func_00476040
-    /* 561A10 00661890 90FA1F00 */ .word func_001FFA90
-    /* 561A14 00661894 A0FA1F00 */ .word func_001FFAA0
-    /* 561A18 00661898 E0604700 */ .word func_004760E0
+    /* 561A10 00661890 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 561A14 00661894 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 561A18 00661898 E0604700 */ .word GetTaskType__24CTaskSimplePutDownEntityCFv
     /* 561A1C 0066189C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561A20 006618A0 602C4700 */ .word MakeAbortable__21CTaskSimpleHoldEntityFP4CPediPC6CEvent
     /* 561A24 006618A4 002D4700 */ .word ProcessPed__21CTaskSimpleHoldEntityFP4CPed

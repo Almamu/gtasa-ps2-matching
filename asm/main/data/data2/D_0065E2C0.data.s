@@ -10,21 +10,21 @@ dlabel __vt__26CEventPotentialWalkIntoPed
     /* 55E440 0065E2C0 00000000 */ .word 0x00000000
     /* 55E444 0065E2C4 00000000 */ .word 0x00000000
     /* 55E448 0065E2C8 405F3E00 */ .word __dt__26CEventPotentialWalkIntoPedFv
-    /* 55E44C 0065E2CC 20CE3E00 */ .word func_003ECE20
-    /* 55E450 0065E2D0 30CE3E00 */ .word func_003ECE30
-    /* 55E454 0065E2D4 40CE3E00 */ .word func_003ECE40
+    /* 55E44C 0065E2CC 20CE3E00 */ .word GetEventType__26CEventPotentialWalkIntoPedCFv
+    /* 55E450 0065E2D0 30CE3E00 */ .word GetEventPriority__26CEventPotentialWalkIntoPedCFv
+    /* 55E454 0065E2D4 40CE3E00 */ .word GetLifeTime__26CEventPotentialWalkIntoPedCFv
     /* 55E458 0065E2D8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55E45C 0065E2DC C05F3E00 */ .word func_003E5FC0
-    /* 55E460 0065E2E0 A0F31300 */ .word func_0013F3A0
-    /* 55E464 0065E2E4 B0F31300 */ .word func_0013F3B0
+    /* 55E45C 0065E2DC C05F3E00 */ .word AffectsPed__26CEventPotentialWalkIntoPedCFP4CPed
+    /* 55E460 0065E2E0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E464 0065E2E4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E468 0065E2E8 C0F31300 */ .word nullsub_479__Fv
-    /* 55E46C 0065E2EC 90F31300 */ .word func_0013F390
-    /* 55E470 0065E2F0 A0CE3E00 */ .word func_003ECEA0
+    /* 55E46C 0065E2EC 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 55E470 0065E2F0 A0CE3E00 */ .word GetSourceEntity__26CEventPotentialWalkIntoPedCFv
     /* 55E474 0065E2F4 A0613E00 */ .word TakesPriorityOver__26CEventPotentialWalkIntoPedCFRC6CEvent
-    /* 55E478 0065E2F8 D0F91900 */ .word func_0019F9D0
-    /* 55E47C 0065E2FC 20F41300 */ .word func_0013F420
+    /* 55E478 0065E2F8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E47C 0065E2FC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E480 0065E300 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E484 0065E304 30F41300 */ .word func_0013F430
+    /* 55E484 0065E304 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E488 0065E308 50CE3E00 */ .word func_003ECE50
     /* 55E48C 0065E30C 00000000 */ .word 0x00000000
 enddlabel __vt__26CEventPotentialWalkIntoPed

@@ -11,9 +11,9 @@ dlabel __vt__20CTaskInteriorUseInfo
     /* 5622B4 00662134 00000000 */ .word 0x00000000
     /* 5622B8 00662138 002B4B00 */ .word __dt__20CTaskInteriorUseInfoFv
     /* 5622BC 0066213C 702B4B00 */ .word Clone__20CTaskInteriorUseInfoCFv
-    /* 5622C0 00662140 70B02B00 */ .word func_002BB070
-    /* 5622C4 00662144 80B02B00 */ .word func_002BB080
-    /* 5622C8 00662148 B04F4B00 */ .word func_004B4FB0
+    /* 5622C0 00662140 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5622C4 00662144 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5622C8 00662148 B04F4B00 */ .word GetTaskType__20CTaskInteriorUseInfoCFv
     /* 5622CC 0066214C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5622D0 00662150 C02B4B00 */ .word MakeAbortable__20CTaskInteriorUseInfoFP4CPediPC6CEvent
     /* 5622D4 00662154 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

@@ -9,14 +9,14 @@ nonmatching __vt__29CTaskSimpleSetStayInSamePlace
 dlabel __vt__29CTaskSimpleSetStayInSamePlace
     /* 55FDE0 0065FC60 00000000 */ .word 0x00000000
     /* 55FDE4 0065FC64 00000000 */ .word 0x00000000
-    /* 55FDE8 0065FC68 608F4100 */ .word func_00418F60
+    /* 55FDE8 0065FC68 608F4100 */ .word __dt__29CTaskSimpleSetStayInSamePlaceFv
     /* 55FDEC 0065FC6C 305C4200 */ .word func_00425C30
-    /* 55FDF0 0065FC70 90FA1F00 */ .word func_001FFA90
-    /* 55FDF4 0065FC74 A0FA1F00 */ .word func_001FFAA0
-    /* 55FDF8 0065FC78 705C4200 */ .word func_00425C70
+    /* 55FDF0 0065FC70 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55FDF4 0065FC74 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55FDF8 0065FC78 705C4200 */ .word GetTaskType__29CTaskSimpleSetStayInSamePlaceCFv
     /* 55FDFC 0065FC7C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FE00 0065FC80 805C4200 */ .word func_00425C80
+    /* 55FE00 0065FC80 805C4200 */ .word MakeAbortable__29CTaskSimpleSetStayInSamePlaceFP4CPediPC6CEvent
     /* 55FE04 0065FC84 C08F4100 */ .word ProcessPed__29CTaskSimpleSetStayInSamePlaceFP4CPed
-    /* 55FE08 0065FC88 B0FA1F00 */ .word func_001FFAB0
+    /* 55FE08 0065FC88 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FE0C 0065FC8C 00000000 */ .word 0x00000000
 enddlabel __vt__29CTaskSimpleSetStayInSamePlace

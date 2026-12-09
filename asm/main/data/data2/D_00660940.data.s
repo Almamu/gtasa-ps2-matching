@@ -11,9 +11,9 @@ dlabel __vt__21CTaskSimplePickUpBike
     /* 560AC4 00660944 00000000 */ .word 0x00000000
     /* 560AC8 00660948 F0644300 */ .word func_004364F0
     /* 560ACC 0066094C C0F24300 */ .word func_0043F2C0
-    /* 560AD0 00660950 90FA1F00 */ .word func_001FFA90
-    /* 560AD4 00660954 A0FA1F00 */ .word func_001FFAA0
-    /* 560AD8 00660958 10F34300 */ .word func_0043F310
+    /* 560AD0 00660950 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560AD4 00660954 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560AD8 00660958 10F34300 */ .word GetTaskType__21CTaskSimplePickUpBikeCFv
     /* 560ADC 0066095C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560AE0 00660960 90654300 */ .word MakeAbortable__21CTaskSimplePickUpBikeFP4CPediPC6CEvent
     /* 560AE4 00660964 E0654300 */ .word ProcessPed__21CTaskSimplePickUpBikeFP4CPed

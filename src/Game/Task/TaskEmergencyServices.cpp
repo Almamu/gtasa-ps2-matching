@@ -98,16 +98,17 @@ bool CTaskSimpleGiveCPR::MakeAbortable(CPed *pPed, const int iPriority, const CE
     bool abort = iPriority == ABORT_PRIORITY_IMMEDIATE;
     if (!abort)
     {
-        abort = pEvent->GetEventType() == CEventTypes::EVENT_DEATH ||
-                pEvent->GetEventType() == CEventTypes::EVENT_HEALTH_REALLY_LOW ||
-                pEvent->GetEventType() == CEventTypes::EVENT_ON_FIRE ||
-                pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER ||
-                pEvent->GetEventType() == CEventTypes::EVENT_HIT_BY_WATER_CANNON ||
-                pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_WEAPON ||
-                pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_COLLISION ||
-                (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE &&
-                 (pPed->m_nHealth <= GIVE_CPR_MIN_HEALTH || m_nMedicInitialHealth - pPed->m_nHealth >= GIVE_CPR_MAX_DAMAGE)) ||
-                pPed->m_nHealth <= 0.0f;
+        // 0x44C420 sets it in an if
+        if (pEvent->GetEventType() == CEventTypes::EVENT_DEATH ||
+            pEvent->GetEventType() == CEventTypes::EVENT_HEALTH_REALLY_LOW ||
+            pEvent->GetEventType() == CEventTypes::EVENT_ON_FIRE || pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER ||
+            pEvent->GetEventType() == CEventTypes::EVENT_HIT_BY_WATER_CANNON ||
+            pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_WEAPON ||
+            pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_COLLISION ||
+            (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE &&
+             (pPed->m_nHealth <= GIVE_CPR_MIN_HEALTH || m_nMedicInitialHealth - pPed->m_nHealth >= GIVE_CPR_MAX_DAMAGE)) ||
+            pPed->m_nHealth <= 0.0f)
+            abort = true;
     }
 
     if (abort)
@@ -718,34 +719,26 @@ CTask *CTaskComplexDriveFireTruck::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexDriveFireTruck::CreateFirstSubTask(CPed *pPed)
 {
-    if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
+    // 0x44DFF0 tests only the in-vehicle flag, first
+    if (!pPed->m_nPedFlags.bInVehicle)
+        return CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+    if (m_bIsDriver)
     {
-        if (m_bIsDriver)
+        m_pNearestFire = gFireManager.FindNearestFire(m_pVehicle->GetPosition(), true, true);
+        if (m_pNearestFire)
         {
-            m_pNearestFire = gFireManager.FindNearestFire(m_pVehicle->GetPosition(), true, true);
-            if (m_pNearestFire)
-            {
-                return CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT, pPed);
-            }
-            return CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_WANDER, pPed);
+            return CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT, pPed);
         }
-        return CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE, pPed);
+        return CreateSubTask(CTaskTypes::TASK_COMPLEX_CAR_DRIVE_WANDER, pPed);
     }
-    return CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+    return CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE, pPed);
 }
 
 CTask *CTaskComplexDriveFireTruck::ControlSubTask(CPed *pPed)
 {
     CTask *pReturnTask = m_pSubTask;
-    // the guard assigns, where Android returns early: libGTASA's epilogue sits on the final `return pReturnTask;`
-    // (1343:2), as r15c puts it only for a function with one return. Spliced into Android's file, the early return
-    // moves it to the closing brace (column 1) and the assignment keeps it on the return; code and DWARF are the same
-    // either way (spl, #3457's splice test)
-    if (!pPed->m_nPedFlags.bInVehicle || !pPed->m_pMyVehicle)
-    {
-        pReturnTask = CreateFirstSubTask(pPed);
-    }
-    else if (pReturnTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT)
+    // 0x44E0C0 has no in-vehicle guard (PC and Android test it first)
+    if (pReturnTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_CAR_DRIVE_TO_POINT)
     {
         if (m_bIsDriver)
         {
@@ -760,7 +753,7 @@ CTask *CTaskComplexDriveFireTruck::ControlSubTask(CPed *pPed)
                 {
                     m_pNearestFire = pNearestFire;
                     CTaskComplexDriveToPoint *pSubTask = (CTaskComplexDriveToPoint *)m_pSubTask;
-                    pSubTask->SetTarget(pNearestFire->m_vLocation);
+                    pSubTask->SetTarget(m_pNearestFire->m_vLocation);  // 0x44E0C0 reads the member back
                 }
             }
         }
@@ -842,13 +835,14 @@ bool CTaskComplexUseSwatRope::MakeAbortable(CPed *pPed, const int iPriority, con
     bool abort = iPriority == ABORT_PRIORITY_IMMEDIATE;
     if (!abort)
     {
-        abort = pEvent->GetEventType() == CEventTypes::EVENT_DEATH ||
-                pEvent->GetEventType() == CEventTypes::EVENT_HEALTH_REALLY_LOW ||
-                pEvent->GetEventType() == CEventTypes::EVENT_ON_FIRE ||
-                pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER ||
-                pEvent->GetEventType() == CEventTypes::EVENT_HIT_BY_WATER_CANNON ||
-                pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_COLLISION ||
-                pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_WEAPON || pPed->GetHealth() < SWAT_ROPE_MIN_HEALTH;
+        // 0x44E500 sets it in an if
+        if (pEvent->GetEventType() == CEventTypes::EVENT_DEATH ||
+            pEvent->GetEventType() == CEventTypes::EVENT_HEALTH_REALLY_LOW ||
+            pEvent->GetEventType() == CEventTypes::EVENT_ON_FIRE || pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER ||
+            pEvent->GetEventType() == CEventTypes::EVENT_HIT_BY_WATER_CANNON ||
+            pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_COLLISION ||
+            pEvent->GetEventType() == CEventTypes::EVENT_VEHICLE_DAMAGE_WEAPON || pPed->GetHealth() < SWAT_ROPE_MIN_HEALTH)
+            abort = true;
     }
     if (abort)
     {
@@ -979,9 +973,12 @@ CTaskComplexUseWaterCannon::~CTaskComplexUseWaterCannon()
 CTask *CTaskComplexUseWaterCannon::CreateNextSubTask(CPed *pPed)
 {
     CTask *pNextSubTask = NULL;
+    // 0x44EC50 compares with two driving tasks and sets NULL again
     switch (m_pSubTask->GetTaskType())
     {
     case CTaskTypes::TASK_SIMPLE_CAR_DRIVE:
+    case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
+        pNextSubTask = NULL;
         break;
     }
     return pNextSubTask;

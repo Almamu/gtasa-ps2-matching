@@ -11,9 +11,9 @@ dlabel __vt__20CTaskSimpleCarGetOut
     /* 5608E4 00660764 00000000 */ .word 0x00000000
     /* 5608E8 00660768 80914300 */ .word __dt__20CTaskSimpleCarGetOutFv
     /* 5608EC 0066076C 00EF4300 */ .word func_0043EF00
-    /* 5608F0 00660770 90FA1F00 */ .word func_001FFA90
-    /* 5608F4 00660774 A0FA1F00 */ .word func_001FFAA0
-    /* 5608F8 00660778 50EF4300 */ .word func_0043EF50
+    /* 5608F0 00660770 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 5608F4 00660774 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 5608F8 00660778 50EF4300 */ .word GetTaskType__20CTaskSimpleCarGetOutCFv
     /* 5608FC 0066077C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560900 00660780 20924300 */ .word MakeAbortable__20CTaskSimpleCarGetOutFP4CPediPC6CEvent
     /* 560904 00660784 50924300 */ .word ProcessPed__20CTaskSimpleCarGetOutFP4CPed

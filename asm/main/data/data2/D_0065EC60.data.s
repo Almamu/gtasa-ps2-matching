@@ -11,15 +11,15 @@ dlabel __vt__27CTaskComplexDestroyCarArmed
     /* 55EDE4 0065EC64 00000000 */ .word 0x00000000
     /* 55EDE8 0065EC68 D0404100 */ .word __dt__27CTaskComplexDestroyCarArmedFv
     /* 55EDEC 0065EC6C B0704100 */ .word Clone__27CTaskComplexDestroyCarArmedCFv
-    /* 55EDF0 0065EC70 70B02B00 */ .word func_002BB070
-    /* 55EDF4 0065EC74 80B02B00 */ .word func_002BB080
-    /* 55EDF8 0065EC78 00714100 */ .word func_00417100
+    /* 55EDF0 0065EC70 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55EDF4 0065EC74 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55EDF8 0065EC78 00714100 */ .word GetTaskType__27CTaskComplexDestroyCarArmedCFv
     /* 55EDFC 0065EC7C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EE00 0065EC80 50414100 */ .word MakeAbortable__27CTaskComplexDestroyCarArmedFP4CPediPC6CEvent
     /* 55EE04 0065EC84 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EE08 0065EC88 90414100 */ .word CreateNextSubTask__27CTaskComplexDestroyCarArmedFP4CPed
     /* 55EE0C 0065EC8C 40454100 */ .word CreateFirstSubTask__27CTaskComplexDestroyCarArmedFP4CPed
-    /* 55EE10 0065EC90 60484100 */ .word func_00414860
+    /* 55EE10 0065EC90 60484100 */ .word ControlSubTask__27CTaskComplexDestroyCarArmedFP4CPed
     /* 55EE14 0065EC94 00000000 */ .word 0x00000000
     /* 55EE18 0065EC98 00000000 */ .word 0x00000000
     /* 55EE1C 0065EC9C 00000000 */ .word 0x00000000

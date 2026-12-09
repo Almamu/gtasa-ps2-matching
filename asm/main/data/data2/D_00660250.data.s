@@ -11,14 +11,14 @@ dlabel __vt__26CTaskComplexDragPedFromCar
     /* 5603D4 00660254 00000000 */ .word 0x00000000
     /* 5603D8 00660258 70A14200 */ .word __dt__26CTaskComplexDragPedFromCarFv
     /* 5603DC 0066025C 203D4300 */ .word Clone__26CTaskComplexDragPedFromCarCFv
-    /* 5603E0 00660260 70B02B00 */ .word func_002BB070
-    /* 5603E4 00660264 80B02B00 */ .word func_002BB080
-    /* 5603E8 00660268 603D4300 */ .word func_00433D60
+    /* 5603E0 00660260 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5603E4 00660264 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5603E8 00660268 603D4300 */ .word GetTaskType__26CTaskComplexDragPedFromCarCFv
     /* 5603EC 0066026C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5603F0 00660270 40674200 */ .word func_00426740
+    /* 5603F0 00660270 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 5603F4 00660274 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5603F8 00660278 10774200 */ .word func_00427710
-    /* 5603FC 0066027C F0A14200 */ .word func_0042A1F0
+    /* 5603FC 0066027C F0A14200 */ .word CreateFirstSubTask__26CTaskComplexDragPedFromCarFP4CPed
     /* 560400 00660280 A0A34200 */ .word ControlSubTask__26CTaskComplexDragPedFromCarFP4CPed
     /* 560404 00660284 808E4200 */ .word func_00428E80
     /* 560408 00660288 00000000 */ .word 0x00000000

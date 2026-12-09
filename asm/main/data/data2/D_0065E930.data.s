@@ -11,11 +11,11 @@ dlabel __vt__12CTaskComplex
     /* 55EAB4 0065E934 00000000 */ .word 0x00000000
     /* 55EAB8 0065E938 80CB3F00 */ .word __dt__12CTaskComplexFv
     /* 55EABC 0065E93C 00000000 */ .word 0x00000000
-    /* 55EAC0 0065E940 70B02B00 */ .word func_002BB070
-    /* 55EAC4 0065E944 80B02B00 */ .word func_002BB080
+    /* 55EAC0 0065E940 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55EAC4 0065E944 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55EAC8 0065E948 00000000 */ .word 0x00000000
     /* 55EACC 0065E94C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55EAD0 0065E950 C0F71900 */ .word func_0019F7C0
+    /* 55EAD0 0065E950 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55EAD4 0065E954 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EAD8 0065E958 00000000 */ .word 0x00000000
     /* 55EADC 0065E95C 00000000 */ .word 0x00000000

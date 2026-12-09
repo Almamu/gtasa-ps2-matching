@@ -11,9 +11,9 @@ dlabel __vt__21CTaskSimpleCarJumpOut
     /* 5608B4 00660734 00000000 */ .word 0x00000000
     /* 5608B8 00660738 60974300 */ .word func_00439760
     /* 5608BC 0066073C A0EE4300 */ .word func_0043EEA0
-    /* 5608C0 00660740 90FA1F00 */ .word func_001FFA90
-    /* 5608C4 00660744 A0FA1F00 */ .word func_001FFAA0
-    /* 5608C8 00660748 F0EE4300 */ .word func_0043EEF0
+    /* 5608C0 00660740 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 5608C4 00660744 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 5608C8 00660748 F0EE4300 */ .word GetTaskType__21CTaskSimpleCarJumpOutCFv
     /* 5608CC 0066074C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5608D0 00660750 00984300 */ .word MakeAbortable__21CTaskSimpleCarJumpOutFP4CPediPC6CEvent
     /* 5608D4 00660754 E0984300 */ .word ProcessPed__21CTaskSimpleCarJumpOutFP4CPed

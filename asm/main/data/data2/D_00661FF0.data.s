@@ -11,11 +11,11 @@ dlabel __vt__35CTaskComplexFollowLeaderInFormation
     /* 562174 00661FF4 00000000 */ .word 0x00000000
     /* 562178 00661FF8 80DC4A00 */ .word func_004ADC80
     /* 56217C 00661FFC 30054B00 */ .word Clone__35CTaskComplexFollowLeaderInFormationCFv
-    /* 562180 00662000 70B02B00 */ .word func_002BB070
-    /* 562184 00662004 80B02B00 */ .word func_002BB080
-    /* 562188 00662008 F0054B00 */ .word func_004B05F0
+    /* 562180 00662000 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562184 00662004 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562188 00662008 F0054B00 */ .word GetTaskType__35CTaskComplexFollowLeaderInFormationCFv
     /* 56218C 0066200C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562190 00662010 C0F71900 */ .word func_0019F7C0
+    /* 562190 00662010 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562194 00662014 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562198 00662018 10DD4A00 */ .word CreateNextSubTask__35CTaskComplexFollowLeaderInFormationFP4CPed
     /* 56219C 0066201C 80DE4A00 */ .word CreateFirstSubTask__35CTaskComplexFollowLeaderInFormationFP4CPed

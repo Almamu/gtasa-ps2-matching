@@ -9,22 +9,22 @@ nonmatching __vt__22CEventLowAngerAtPlayer
 dlabel __vt__22CEventLowAngerAtPlayer
     /* 561D80 00661C00 00000000 */ .word 0x00000000
     /* 561D84 00661C04 00000000 */ .word 0x00000000
-    /* 561D88 00661C08 40EE4700 */ .word func_0047EE40
-    /* 561D8C 00661C0C 004A4800 */ .word func_00484A00
-    /* 561D90 00661C10 104A4800 */ .word func_00484A10
-    /* 561D94 00661C14 204A4800 */ .word func_00484A20
+    /* 561D88 00661C08 40EE4700 */ .word __dt__22CEventLowAngerAtPlayerFv
+    /* 561D8C 00661C0C 004A4800 */ .word GetEventType__22CEventLowAngerAtPlayerCFv
+    /* 561D90 00661C10 104A4800 */ .word GetEventPriority__22CEventLowAngerAtPlayerCFv
+    /* 561D94 00661C14 204A4800 */ .word GetLifeTime__22CEventLowAngerAtPlayerCFv
     /* 561D98 00661C18 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 561D9C 00661C1C 40983E00 */ .word func_003E9840
-    /* 561DA0 00661C20 A0F31300 */ .word func_0013F3A0
-    /* 561DA4 00661C24 B0F31300 */ .word func_0013F3B0
+    /* 561DA0 00661C20 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 561DA4 00661C24 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561DA8 00661C28 C0F31300 */ .word nullsub_479__Fv
-    /* 561DAC 00661C2C 90F31300 */ .word func_0013F390
-    /* 561DB0 00661C30 C0821A00 */ .word func_001A82C0
+    /* 561DAC 00661C2C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 561DB0 00661C30 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 561DB4 00661C34 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 561DB8 00661C38 D0F91900 */ .word func_0019F9D0
-    /* 561DBC 00661C3C 20F41300 */ .word func_0013F420
+    /* 561DB8 00661C38 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 561DBC 00661C3C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 561DC0 00661C40 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 561DC4 00661C44 30F41300 */ .word func_0013F430
-    /* 561DC8 00661C48 304A4800 */ .word func_00484A30
+    /* 561DC4 00661C44 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
+    /* 561DC8 00661C48 304A4800 */ .word CloneEditable__22CEventLowAngerAtPlayerCFv
     /* 561DCC 00661C4C 00000000 */ .word 0x00000000
 enddlabel __vt__22CEventLowAngerAtPlayer

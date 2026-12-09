@@ -129,7 +129,7 @@ glabel ScanForEvents__13CEventScannerFR4CPed
     /* 380680 00480500 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 380684 00480504 2D300000 */   daddu     $a2, $zero, $zero
     /* 380688 00480508 0801A427 */  addiu      $a0, $sp, 0x108
-    /* 38068C 0048050C 8CA50F0C */  jal        func_003E9630
+    /* 38068C 0048050C 8CA50F0C */  jal        __dt__11CEventInAirFv
     /* 380690 00480510 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 380694 00480514 1C000010 */  b          .L00480588
     /* 380698 00480518 00000000 */   nop

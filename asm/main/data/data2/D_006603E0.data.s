@@ -11,11 +11,11 @@ dlabel __vt__20CTaskComplexEnterCar
     /* 560564 006603E4 00000000 */ .word 0x00000000
     /* 560568 006603E8 805F4200 */ .word __dt__20CTaskComplexEnterCarFv
     /* 56056C 006603EC 00000000 */ .word 0x00000000
-    /* 560570 006603F0 70B02B00 */ .word func_002BB070
-    /* 560574 006603F4 80B02B00 */ .word func_002BB080
+    /* 560570 006603F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560574 006603F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 560578 006603F8 00000000 */ .word 0x00000000
     /* 56057C 006603FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560580 00660400 40674200 */ .word func_00426740
+    /* 560580 00660400 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 560584 00660404 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560588 00660408 10774200 */ .word func_00427710
     /* 56058C 0066040C C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed

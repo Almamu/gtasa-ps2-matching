@@ -10,21 +10,21 @@ dlabel __vt__19CEventScriptCommand
     /* 55DF90 0065DE10 00000000 */ .word 0x00000000
     /* 55DF94 0065DE14 00000000 */ .word 0x00000000
     /* 55DF98 0065DE18 40913E00 */ .word __dt__19CEventScriptCommandFv
-    /* 55DF9C 0065DE1C F0C53E00 */ .word func_003EC5F0
+    /* 55DF9C 0065DE1C F0C53E00 */ .word GetEventType__19CEventScriptCommandCFv
     /* 55DFA0 0065DE20 D0923E00 */ .word GetEventPriority__19CEventScriptCommandCFv
-    /* 55DFA4 0065DE24 00C63E00 */ .word func_003EC600
+    /* 55DFA4 0065DE24 00C63E00 */ .word GetLifeTime__19CEventScriptCommandCFv
     /* 55DFA8 0065DE28 D0913E00 */ .word Clone__19CEventScriptCommandCFv
     /* 55DFAC 0065DE2C 90923E00 */ .word AffectsPed__19CEventScriptCommandCFP4CPed
-    /* 55DFB0 0065DE30 A0F31300 */ .word func_0013F3A0
-    /* 55DFB4 0065DE34 B0F31300 */ .word func_0013F3B0
+    /* 55DFB0 0065DE30 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55DFB4 0065DE34 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55DFB8 0065DE38 C0F31300 */ .word nullsub_479__Fv
-    /* 55DFBC 0065DE3C B0821A00 */ .word func_001A82B0
-    /* 55DFC0 0065DE40 C0821A00 */ .word func_001A82C0
+    /* 55DFBC 0065DE3C B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55DFC0 0065DE40 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55DFC4 0065DE44 F0933E00 */ .word TakesPriorityOver__19CEventScriptCommandCFRC6CEvent
-    /* 55DFC8 0065DE48 D0F91900 */ .word func_0019F9D0
-    /* 55DFCC 0065DE4C 20F41300 */ .word func_0013F420
-    /* 55DFD0 0065DE50 60923E00 */ .word func_003E9260
-    /* 55DFD4 0065DE54 30F41300 */ .word func_0013F430
+    /* 55DFC8 0065DE48 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55DFCC 0065DE4C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
+    /* 55DFD0 0065DE50 60923E00 */ .word IsValid__19CEventScriptCommandCFP4CPed
+    /* 55DFD4 0065DE54 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55DFD8 0065DE58 30923E00 */ .word CloneScriptTask__19CEventScriptCommandCFv
     /* 55DFDC 0065DE5C 00000000 */ .word 0x00000000
 enddlabel __vt__19CEventScriptCommand

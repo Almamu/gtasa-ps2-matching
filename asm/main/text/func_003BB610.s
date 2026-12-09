@@ -2478,7 +2478,7 @@ glabel func_003BB610
     /* 2BDB30 003BD9B0 F063100C */  jal        ProcessPed__29CTaskSimpleSetStayInSamePlaceFP4CPed
     /* 2BDB34 003BD9B4 D802A427 */   addiu     $a0, $sp, 0x2D8
     /* 2BDB38 003BD9B8 D802A427 */  addiu      $a0, $sp, 0x2D8
-    /* 2BDB3C 003BD9BC D863100C */  jal        func_00418F60
+    /* 2BDB3C 003BD9BC D863100C */  jal        __dt__29CTaskSimpleSetStayInSamePlaceFv
     /* 2BDB40 003BD9C0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2BDB44 003BD9C4 12000010 */  b          .L003BDA10
     /* 2BDB48 003BD9C8 00000000 */   nop

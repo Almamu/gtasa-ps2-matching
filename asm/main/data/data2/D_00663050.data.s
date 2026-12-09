@@ -9,6 +9,6 @@ nonmatching __vt__14CAEAudioEntity
 dlabel __vt__14CAEAudioEntity
     /* 5631D0 00663050 00000000 */ .word 0x00000000
     /* 5631D4 00663054 00000000 */ .word 0x00000000
-    /* 5631D8 00663058 50185800 */ .word func_00581850
-    /* 5631DC 0066305C 60185800 */ .word func_00581860
+    /* 5631D8 00663058 50185800 */ .word UpdateParameters__14CAEAudioEntityFP8CAESounds
+    /* 5631DC 0066305C 60185800 */ .word VirtualChannelSoundAllocated__14CAEAudioEntityFsP8CAESound
 enddlabel __vt__14CAEAudioEntity

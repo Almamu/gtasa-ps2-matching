@@ -15,16 +15,16 @@ dlabel D_00661B10
     /* 561CA4 00661B24 90484800 */ .word func_00484890
     /* 561CA8 00661B28 A0484800 */ .word func_004848A0
     /* 561CAC 00661B2C 709A3E00 */ .word AffectsPed__12CEventOnFireCFP4CPed
-    /* 561CB0 00661B30 A0F31300 */ .word func_0013F3A0
-    /* 561CB4 00661B34 B0F31300 */ .word func_0013F3B0
+    /* 561CB0 00661B30 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 561CB4 00661B34 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561CB8 00661B38 C0F31300 */ .word nullsub_479__Fv
-    /* 561CBC 00661B3C B0821A00 */ .word func_001A82B0
-    /* 561CC0 00661B40 C0821A00 */ .word func_001A82C0
+    /* 561CBC 00661B3C B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 561CC0 00661B40 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 561CC4 00661B44 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
     /* 561CC8 00661B48 F0484800 */ .word func_004848F0
-    /* 561CCC 00661B4C 20F41300 */ .word func_0013F420
+    /* 561CCC 00661B4C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 561CD0 00661B50 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 561CD4 00661B54 30F41300 */ .word func_0013F430
+    /* 561CD4 00661B54 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 561CD8 00661B58 00000000 */ .word 0x00000000
     /* 561CDC 00661B5C 00000000 */ .word 0x00000000
 enddlabel D_00661B10

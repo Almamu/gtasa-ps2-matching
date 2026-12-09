@@ -11,12 +11,12 @@ dlabel __vt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUse
     /* 560974 006607F4 00000000 */ .word 0x00000000
     /* 560978 006607F8 50814300 */ .word __dt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFv
     /* 56097C 006607FC 00824300 */ .word Clone__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseCFv
-    /* 560980 00660800 90FA1F00 */ .word func_001FFA90
-    /* 560984 00660804 A0FA1F00 */ .word func_001FFAA0
-    /* 560988 00660808 60F04300 */ .word func_0043F060
+    /* 560980 00660800 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560984 00660804 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560988 00660808 60F04300 */ .word GetTaskType__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseCFv
     /* 56098C 0066080C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560990 00660810 70F04300 */ .word func_0043F070
+    /* 560990 00660810 70F04300 */ .word MakeAbortable__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFP4CPediPC6CEvent
     /* 560994 00660814 50824300 */ .word ProcessPed__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFP4CPed
-    /* 560998 00660818 B0FA1F00 */ .word func_001FFAB0
+    /* 560998 00660818 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56099C 0066081C 00000000 */ .word 0x00000000
 enddlabel __vt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUse

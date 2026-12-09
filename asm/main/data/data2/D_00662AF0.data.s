@@ -11,14 +11,14 @@ dlabel __vt__22CTaskComplexWaitForPed
     /* 562C74 00662AF4 00000000 */ .word 0x00000000
     /* 562C78 00662AF8 A0C64E00 */ .word func_004EC6A0
     /* 562C7C 00662AFC B0D74E00 */ .word Clone__22CTaskComplexWaitForPedCFv
-    /* 562C80 00662B00 70B02B00 */ .word func_002BB070
-    /* 562C84 00662B04 80B02B00 */ .word func_002BB080
-    /* 562C88 00662B08 60D84E00 */ .word func_004ED860
+    /* 562C80 00662B00 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562C84 00662B04 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562C88 00662B08 60D84E00 */ .word GetTaskType__22CTaskComplexWaitForPedCFv
     /* 562C8C 00662B0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562C90 00662B10 30C74E00 */ .word func_004EC730
+    /* 562C90 00662B10 30C74E00 */ .word MakeAbortable__22CTaskComplexWaitForPedFP4CPediPC6CEvent
     /* 562C94 00662B14 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 562C98 00662B18 40C74E00 */ .word func_004EC740
-    /* 562C9C 00662B1C 50C74E00 */ .word func_004EC750
+    /* 562C98 00662B18 40C74E00 */ .word CreateNextSubTask__22CTaskComplexWaitForPedFP4CPed
+    /* 562C9C 00662B1C 50C74E00 */ .word CreateFirstSubTask__22CTaskComplexWaitForPedFP4CPed
     /* 562CA0 00662B20 D0C74E00 */ .word ControlSubTask__22CTaskComplexWaitForPedFP4CPed
     /* 562CA4 00662B24 00000000 */ .word 0x00000000
     /* 562CA8 00662B28 00000000 */ .word 0x00000000

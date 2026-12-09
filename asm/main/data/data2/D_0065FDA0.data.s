@@ -11,11 +11,11 @@ dlabel __vt__27CTaskComplexDrivePointRoute
     /* 55FF24 0065FDA4 00000000 */ .word 0x00000000
     /* 55FF28 0065FDA8 40264300 */ .word __dt__27CTaskComplexDrivePointRouteFv
     /* 55FF2C 0065FDAC 00354300 */ .word func_00433500
-    /* 55FF30 0065FDB0 70B02B00 */ .word func_002BB070
-    /* 55FF34 0065FDB4 80B02B00 */ .word func_002BB080
-    /* 55FF38 0065FDB8 60354300 */ .word func_00433560
+    /* 55FF30 0065FDB0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FF34 0065FDB4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FF38 0065FDB8 60354300 */ .word GetTaskType__27CTaskComplexDrivePointRouteCFv
     /* 55FF3C 0065FDBC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FF40 0065FDC0 C0F71900 */ .word func_0019F7C0
+    /* 55FF40 0065FDC0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55FF44 0065FDC4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FF48 0065FDC8 C0264300 */ .word CreateNextSubTask__27CTaskComplexDrivePointRouteFP4CPed
     /* 55FF4C 0065FDCC 50274300 */ .word CreateFirstSubTask__27CTaskComplexDrivePointRouteFP4CPed

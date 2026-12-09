@@ -11,11 +11,11 @@ dlabel __vt__23CTaskInteriorBeInOffice
     /* 562414 00662294 00000000 */ .word 0x00000000
     /* 562418 00662298 901B4B00 */ .word __dt__23CTaskInteriorBeInOfficeFv
     /* 56241C 0066229C F01B4B00 */ .word Clone__23CTaskInteriorBeInOfficeCFv
-    /* 562420 006622A0 70B02B00 */ .word func_002BB070
-    /* 562424 006622A4 80B02B00 */ .word func_002BB080
-    /* 562428 006622A8 D0504B00 */ .word func_004B50D0
+    /* 562420 006622A0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562424 006622A4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562428 006622A8 D0504B00 */ .word GetTaskType__23CTaskInteriorBeInOfficeCFv
     /* 56242C 006622AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562430 006622B0 C0F71900 */ .word func_0019F7C0
+    /* 562430 006622B0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562434 006622B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562438 006622B8 301C4B00 */ .word CreateNextSubTask__23CTaskInteriorBeInOfficeFP4CPed
     /* 56243C 006622BC A01C4B00 */ .word CreateFirstSubTask__23CTaskInteriorBeInOfficeFP4CPed

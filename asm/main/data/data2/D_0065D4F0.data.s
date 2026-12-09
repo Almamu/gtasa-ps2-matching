@@ -30,7 +30,7 @@ dlabel __vt__9CQuadBike
     /* 55D6C0 0065D540 10421500 */ .word func_00154210
     /* 55D6C4 0065D544 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D6C8 0065D548 10092700 */ .word RemoveLighting__8CVehicleFb
-    /* 55D6CC 0065D54C C0EA1500 */ .word func_0015EAC0
+    /* 55D6CC 0065D54C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55D6D0 0065D550 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
     /* 55D6D4 0065D554 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
     /* 55D6D8 0065D558 70893D00 */ .word ProcessControlInputs__9CQuadBikeFUc
@@ -38,7 +38,7 @@ dlabel __vt__9CQuadBike
     /* 55D6E0 0065D560 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D6E4 0065D564 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 55D6E8 0065D568 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
-    /* 55D6EC 0065D56C 50541400 */ .word func_00145450
+    /* 55D6EC 0065D56C 50541400 */ .word GetDooorAngleOpenRatio__11CAutomobileCF6eDoors
     /* 55D6F0 0065D570 70541400 */ .word IsDoorReady__11CAutomobileCF6eDoors
     /* 55D6F4 0065D574 F0541400 */ .word IsDoorFullyOpen__11CAutomobileCF6eDoors
     /* 55D6F8 0065D578 70551400 */ .word func_00145570
@@ -54,17 +54,17 @@ dlabel __vt__9CQuadBike
     /* 55D720 0065D5A0 C0601500 */ .word func_001560C0
     /* 55D724 0065D5A4 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
     /* 55D728 0065D5A8 F0671500 */ .word func_001567F0
-    /* 55D72C 0065D5AC B0731500 */ .word func_001573B0
+    /* 55D72C 0065D5AC B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
     /* 55D730 0065D5B0 A08A3D00 */ .word ProcessDrivingAnims__9CQuadBikeFP4CPedUc
-    /* 55D734 0065D5B4 608E3D00 */ .word func_003D8E60
+    /* 55D734 0065D5B4 608E3D00 */ .word GetRideAnimData__9CQuadBikeFv
     /* 55D738 0065D5B8 307C3D00 */ .word SetupSuspensionLines__9CQuadBikeFv
     /* 55D73C 0065D5BC 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D740 0065D5C0 308D3D00 */ .word Fix__9CQuadBikeFv
     /* 55D744 0065D5C4 108E3D00 */ .word SetupDamageAfterLoad__9CQuadBikeFv
     /* 55D748 0065D5C8 F0B61500 */ .word func_0015B6F0
-    /* 55D74C 0065D5CC F0B11500 */ .word func_0015B1F0
+    /* 55D74C 0065D5CC F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D750 0065D5D0 50701500 */ .word PlayCarHorn__11CAutomobileFv
-    /* 55D754 0065D5D4 F0E61500 */ .word func_0015E6F0
+    /* 55D754 0065D5D4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
     /* 55D758 0065D5D8 10661400 */ .word func_00146610
     /* 55D75C 0065D5DC 00BE1600 */ .word func_0016BE00
     /* 55D760 0065D5E0 90BF1600 */ .word func_0016BF90
@@ -76,10 +76,10 @@ dlabel __vt__9CQuadBike
     /* 55D778 0065D5F8 20518900 */ .word 0x00895120
     /* 55D77C 0065D5FC 20528900 */ .word 0x00895220
     /* 55D780 0065D600 20813D00 */ .word func_003D8120
-    /* 55D784 0065D604 407C3D00 */ .word func_003D7C40
+    /* 55D784 0065D604 407C3D00 */ .word ResetSuspension__9CQuadBikeFv
     /* 55D788 0065D608 407D1400 */ .word ProcessFlyingCarStuff__11CAutomobileFv
     /* 55D78C 0065D60C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
-    /* 55D790 0065D610 908A3D00 */ .word func_003D8A90
+    /* 55D790 0065D610 908A3D00 */ .word ProcessSuspension__9CQuadBikeFv
     /* 55D794 0065D614 00000000 */ .word 0x00000000
     /* 55D798 0065D618 00000000 */ .word 0x00000000
     /* 55D79C 0065D61C 00000000 */ .word 0x00000000

@@ -705,9 +705,10 @@ CTask *CTaskComplexGangFollower::CreateFirstSubTask(CPed *pPed)
         bool stuck = pPed->GetPedIntelligence()->GetStaticCounter() > CPedIntelligence::ms_iStaticCounterStuckCount;
         if (m_followLeader && !stuck)
         {
+            // 0x4DFB70 reads the instance's own time and period, and halves the radius with a divide
             CTask *pSubTask = new CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset>(
-                m_pLeader, GANG_FOLLOWER_SEEK_TIME, GANG_FOLLOWER_SEEK_PERIOD,
-                TTaskComplexSeekEntityXYOffset::ms_fTargetRadius * 0.5f, ms_fTargetSlowDownDist,
+                m_pLeader, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityXYOffset::ms_iPeriod,
+                TTaskComplexSeekEntityXYOffset::ms_fTargetRadius / 2.0f, ms_fTargetSlowDownDist,
                 TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, false, true);
             CEntitySeekPosCalculatorXYOffset seekPosCalculator(m_offsetPos);
             ((CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset> *)pSubTask)
@@ -2155,7 +2156,7 @@ bool CTaskSimpleDoHandSignal::MakeAbortable(CPed *pPed, const int iPriority, con
 
 bool CTaskSimpleDoHandSignal::ProcessPed(CPed *pPed)
 {
-    if (!pPed->GetIsOnScreen())
+    if (pPed->GetIsOnScreen() == false)  // 0x4E4A00 masks the byte
         return true;
 
     CTask *pTask = pPed->GetPedIntelligence()->GetTaskSecondaryPartialAnim();
@@ -2234,9 +2235,7 @@ CTask *CTaskComplexSignalAtPed::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexSignalAtPed::CreateFirstSubTask(CPed *pPed)
 {
-    if (!m_pPed)
-        return NULL;
-    if (!CTaskComplexGangLeader::ShouldLoadGangAnims())
+    if (!m_pPed || CTaskComplexGangLeader::ShouldLoadGangAnims() == false)  // 0x4E4DF0: one test
         return NULL;
 
     pPed->StopPlayingHandSignal();
@@ -3028,7 +3027,7 @@ CTask *CTaskComplexProstituteSolicit::CreateNextSubTask(CPed *pPed)
     if (!m_pPunterPed)
         return NULL;
 
-    if (IsTaskValid(pPed, m_pPunterPed) == false)
+    if (!IsTaskValid(pPed, m_pPunterPed))  // no byte mask at 0x4E6FB0
         m_bHadEnough = true;
 
     CTask *pNextSubTask = NULL;

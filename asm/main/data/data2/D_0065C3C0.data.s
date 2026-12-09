@@ -10,21 +10,21 @@ dlabel __vt__13CPedModelInfo
     /* 55C540 0065C3C0 00000000 */ .word 0x00000000
     /* 55C544 0065C3C4 00000000 */ .word 0x00000000
     /* 55C548 0065C3C8 C0C02800 */ .word func_0028C0C0
-    /* 55C54C 0065C3CC D09B1A00 */ .word func_001A9BD0
-    /* 55C550 0065C3D0 C0801700 */ .word func_001780C0
-    /* 55C554 0065C3D4 30F61F00 */ .word func_001FF630
-    /* 55C558 0065C3D8 60D02800 */ .word func_0028D060
-    /* 55C55C 0065C3DC F01E2700 */ .word func_00271EF0
+    /* 55C54C 0065C3CC D09B1A00 */ .word AsAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55C550 0065C3D0 C0801700 */ .word AsDamageAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55C554 0065C3D4 30F61F00 */ .word AsLodAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55C558 0065C3D8 60D02800 */ .word GetModelType__13CPedModelInfoFv
+    /* 55C55C 0065C3DC F01E2700 */ .word GetTimeInfo__14CBaseModelInfoFv
     /* 55C560 0065C3E0 D0AA2800 */ .word Init__15CClumpModelInfoFv
-    /* 55C564 0065C3E4 00AB2800 */ .word func_0028AB00
+    /* 55C564 0065C3E4 00AB2800 */ .word Shutdown__15CClumpModelInfoFv
     /* 55C568 0065C3E8 20C82800 */ .word func_0028C820
-    /* 55C56C 0065C3EC 70B52800 */ .word func_0028B570
+    /* 55C56C 0065C3EC 70B52800 */ .word GetRwModelType__15CClumpModelInfoFv
     /* 55C570 0065C3F0 80AF2800 */ .word CreateInstance__15CClumpModelInfoFv
     /* 55C574 0065C3F4 B0AE2800 */ .word CreateInstance__15CClumpModelInfoFP11RwMatrixTag
     /* 55C578 0065C3F8 C0B02800 */ .word SetAnimFile__15CClumpModelInfoFPCc
     /* 55C57C 0065C3FC 30B12800 */ .word ConvertAnimFileIndex__15CClumpModelInfoFv
-    /* 55C580 0065C400 E0AB2800 */ .word func_0028ABE0
-    /* 55C584 0065C404 60B52800 */ .word func_0028B560
+    /* 55C580 0065C400 E0AB2800 */ .word GetAnimFileIndex__15CClumpModelInfoFv
+    /* 55C584 0065C404 60B52800 */ .word GetBoundingBox__15CClumpModelInfoFv
     /* 55C588 0065C408 A0C72800 */ .word SetClump__13CPedModelInfoFP7RpClump
     /* 55C58C 0065C40C 00000000 */ .word 0x00000000
 enddlabel __vt__13CPedModelInfo

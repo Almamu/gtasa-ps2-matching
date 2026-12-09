@@ -30,48 +30,48 @@ dlabel __vt__4CBmx
     /* 55D920 0065D7A0 70BA3200 */ .word func_0032BA70
     /* 55D924 0065D7A4 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D928 0065D7A8 10092700 */ .word RemoveLighting__8CVehicleFb
-    /* 55D92C 0065D7AC C0EA1500 */ .word func_0015EAC0
+    /* 55D92C 0065D7AC C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55D930 0065D7B0 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
     /* 55D934 0065D7B4 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb
     /* 55D938 0065D7B8 70C03200 */ .word func_0032C070
     /* 55D93C 0065D7BC 403E3200 */ .word GetComponentWorldPosition__5CBikeFiR7CVector
     /* 55D940 0065D7C0 D03E3200 */ .word IsComponentPresent__5CBikeCFi
-    /* 55D944 0065D7C4 40221600 */ .word func_00162240
-    /* 55D948 0065D7C8 10FE3200 */ .word func_0032FE10
+    /* 55D944 0065D7C4 40221600 */ .word OpenDoor__8CVehicleFP4CPedi6eDoorsfb
+    /* 55D948 0065D7C8 10FE3200 */ .word ProcessOpenDoor__5CBikeFP4CPedUiUiUif
     /* 55D94C 0065D7CC 10E31700 */ .word GetDooorAngleOpenRatio__8CVehicleCF6eDoors
-    /* 55D950 0065D7D0 30FE3200 */ .word func_0032FE30
-    /* 55D954 0065D7D4 50FE3200 */ .word func_0032FE50
-    /* 55D958 0065D7D8 70FE3200 */ .word func_0032FE70
-    /* 55D95C 0065D7DC 90FE3200 */ .word func_0032FE90
-    /* 55D960 0065D7E0 50221600 */ .word func_00162250
-    /* 55D964 0065D7E4 20FE3200 */ .word func_0032FE20
-    /* 55D968 0065D7E8 40FE3200 */ .word func_0032FE40
-    /* 55D96C 0065D7EC 60FE3200 */ .word func_0032FE60
-    /* 55D970 0065D7F0 80FE3200 */ .word func_0032FE80
-    /* 55D974 0065D7F4 E0221600 */ .word func_001622E0
+    /* 55D950 0065D7D0 30FE3200 */ .word IsDoorReady__5CBikeCF6eDoors
+    /* 55D954 0065D7D4 50FE3200 */ .word IsDoorFullyOpen__5CBikeCF6eDoors
+    /* 55D958 0065D7D8 70FE3200 */ .word IsDoorClosed__5CBikeCF6eDoors
+    /* 55D95C 0065D7DC 90FE3200 */ .word IsDoorMissing__5CBikeCF6eDoors
+    /* 55D960 0065D7E0 50221600 */ .word GetDooorAngleOpenRatio__8CVehicleCFUi
+    /* 55D964 0065D7E4 20FE3200 */ .word IsDoorReady__5CBikeCFUi
+    /* 55D968 0065D7E8 40FE3200 */ .word IsDoorFullyOpen__5CBikeCFUi
+    /* 55D96C 0065D7EC 60FE3200 */ .word IsDoorClosed__5CBikeCFUi
+    /* 55D970 0065D7F0 80FE3200 */ .word IsDoorMissing__5CBikeCFUi
+    /* 55D974 0065D7F4 E0221600 */ .word IsOpenTopCar__8CVehicleCFv
     /* 55D978 0065D7F8 B0C83200 */ .word RemoveRefsToVehicle__5CBikeFP7CEntity
-    /* 55D97C 0065D7FC 20E23D00 */ .word func_003DE220
-    /* 55D980 0065D800 00231600 */ .word func_00162300
-    /* 55D984 0065D804 30E23D00 */ .word func_003DE230
+    /* 55D97C 0065D7FC 20E23D00 */ .word BlowUpCar__4CBmxFP7CEntityUc
+    /* 55D980 0065D800 00231600 */ .word BlowUpCarCutSceneNoExtras__8CVehicleFbbbb
+    /* 55D984 0065D804 30E23D00 */ .word SetUpWheelColModel__4CBmxFP9CColModel
     /* 55D988 0065D808 40E23D00 */ .word func_003DE240
-    /* 55D98C 0065D80C 70E23200 */ .word func_0032E270
+    /* 55D98C 0065D80C 70E23200 */ .word IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
     /* 55D990 0065D810 80C23D00 */ .word func_003DC280
-    /* 55D994 0065D814 00FE3200 */ .word func_0032FE00
+    /* 55D994 0065D814 00FE3200 */ .word GetRideAnimData__5CBikeFv
     /* 55D998 0065D818 90353200 */ .word func_00323590
     /* 55D99C 0065D81C 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector
     /* 55D9A0 0065D820 A0DA3200 */ .word Fix__5CBikeFv
-    /* 55D9A4 0065D824 E0DA3200 */ .word func_0032DAE0
+    /* 55D9A4 0065D824 E0DA3200 */ .word SetupDamageAfterLoad__5CBikeFv
     /* 55D9A8 0065D828 F0CF3200 */ .word DoBurstAndSoftGroundRatios__5CBikeFv
-    /* 55D9AC 0065D82C 30E13200 */ .word func_0032E130
+    /* 55D9AC 0065D82C 30E13200 */ .word GetHeightAboveRoad__5CBikeCFv
     /* 55D9B0 0065D830 F0DA3200 */ .word PlayCarHorn__5CBikeFv
-    /* 55D9B4 0065D834 F0FD3200 */ .word func_0032FDF0
+    /* 55D9B4 0065D834 F0FD3200 */ .word GetNumContactWheels__5CBikeFv
     /* 55D9B8 0065D838 00463200 */ .word func_00324600
     /* 55D9BC 0065D83C 00BE1600 */ .word func_0016BE00
     /* 55D9C0 0065D840 90BF1600 */ .word func_0016BF90
     /* 55D9C4 0065D844 50851700 */ .word GetTowHitchPos__8CVehicleFR7CVectorbP8CVehicle
     /* 55D9C8 0065D848 F0851700 */ .word GetTowBarPos__8CVehicleFR7CVectorbP8CVehicle
-    /* 55D9CC 0065D84C D0A11500 */ .word func_0015A1D0
-    /* 55D9D0 0065D850 E0231600 */ .word func_001623E0
+    /* 55D9CC 0065D84C D0A11500 */ .word SetTowLink__8CVehicleFP8CVehicleb
+    /* 55D9D0 0065D850 E0231600 */ .word BreakTowLink__8CVehicleFv
     /* 55D9D4 0065D854 00E23D00 */ .word FindWheelWidth__4CBmxFb
     /* 55D9D8 0065D858 404F8900 */ .word 0x00894F40
     /* 55D9DC 0065D85C 30508900 */ .word 0x00895030

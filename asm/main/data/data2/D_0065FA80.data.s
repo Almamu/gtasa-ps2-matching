@@ -9,16 +9,16 @@ nonmatching __vt__15CTaskComplexDie
 dlabel __vt__15CTaskComplexDie
     /* 55FC00 0065FA80 00000000 */ .word 0x00000000
     /* 55FC04 0065FA84 00000000 */ .word 0x00000000
-    /* 55FC08 0065FA88 E0A54100 */ .word func_0041A5E0
+    /* 55FC08 0065FA88 E0A54100 */ .word __dt__15CTaskComplexDieFv
     /* 55FC0C 0065FA8C 00584200 */ .word func_00425800
-    /* 55FC10 0065FA90 70B02B00 */ .word func_002BB070
-    /* 55FC14 0065FA94 80B02B00 */ .word func_002BB080
-    /* 55FC18 0065FA98 80584200 */ .word func_00425880
+    /* 55FC10 0065FA90 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FC14 0065FA94 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FC18 0065FA98 80584200 */ .word GetTaskType__15CTaskComplexDieCFv
     /* 55FC1C 0065FA9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FC20 0065FAA0 40A64100 */ .word MakeAbortable__15CTaskComplexDieFP4CPediPC6CEvent
     /* 55FC24 0065FAA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FC28 0065FAA8 C0A74100 */ .word CreateNextSubTask__15CTaskComplexDieFP4CPed
-    /* 55FC2C 0065FAAC C0A84100 */ .word func_0041A8C0
+    /* 55FC2C 0065FAAC C0A84100 */ .word CreateFirstSubTask__15CTaskComplexDieFP4CPed
     /* 55FC30 0065FAB0 50AB4100 */ .word ControlSubTask__15CTaskComplexDieFP4CPed
     /* 55FC34 0065FAB4 00000000 */ .word 0x00000000
     /* 55FC38 0065FAB8 00000000 */ .word 0x00000000

@@ -11,12 +11,12 @@ dlabel __vt__26CTaskSimpleThrowProjectile
     /* 55F064 0065EEE4 00000000 */ .word 0x00000000
     /* 55F068 0065EEE8 108C4000 */ .word __dt__26CTaskSimpleThrowProjectileFv
     /* 55F06C 0065EEEC 00754100 */ .word Clone__26CTaskSimpleThrowProjectileCFv
-    /* 55F070 0065EEF0 90FA1F00 */ .word func_001FFA90
-    /* 55F074 0065EEF4 A0FA1F00 */ .word func_001FFAA0
-    /* 55F078 0065EEF8 40754100 */ .word func_00417540
+    /* 55F070 0065EEF0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F074 0065EEF4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F078 0065EEF8 40754100 */ .word GetTaskType__26CTaskSimpleThrowProjectileCFv
     /* 55F07C 0065EEFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F080 0065EF00 B08C4000 */ .word MakeAbortable__26CTaskSimpleThrowProjectileFP4CPediPC6CEvent
     /* 55F084 0065EF04 B08D4000 */ .word ProcessPed__26CTaskSimpleThrowProjectileFP4CPed
-    /* 55F088 0065EF08 B0FA1F00 */ .word func_001FFAB0
+    /* 55F088 0065EF08 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F08C 0065EF0C 00000000 */ .word 0x00000000
 enddlabel __vt__26CTaskSimpleThrowProjectile

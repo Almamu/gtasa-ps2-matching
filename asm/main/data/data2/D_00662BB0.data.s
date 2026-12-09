@@ -11,15 +11,15 @@ dlabel __vt__16CTaskComplexChat
     /* 562D34 00662BB4 00000000 */ .word 0x00000000
     /* 562D38 00662BB8 60B34E00 */ .word func_004EB360
     /* 562D3C 00662BBC F0B34E00 */ .word Clone__16CTaskComplexChatCFv
-    /* 562D40 00662BC0 70B02B00 */ .word func_002BB070
-    /* 562D44 00662BC4 80B02B00 */ .word func_002BB080
-    /* 562D48 00662BC8 E0D94E00 */ .word func_004ED9E0
+    /* 562D40 00662BC0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562D44 00662BC4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562D48 00662BC8 E0D94E00 */ .word GetTaskType__16CTaskComplexChatCFv
     /* 562D4C 00662BCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562D50 00662BD0 C0F71900 */ .word func_0019F7C0
+    /* 562D50 00662BD0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562D54 00662BD4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 562D58 00662BD8 B0B44E00 */ .word func_004EB4B0
+    /* 562D58 00662BD8 B0B44E00 */ .word CreateNextSubTask__16CTaskComplexChatFP4CPed
     /* 562D5C 00662BDC C0B44E00 */ .word CreateFirstSubTask__16CTaskComplexChatFP4CPed
-    /* 562D60 00662BE0 70B74E00 */ .word func_004EB770
+    /* 562D60 00662BE0 70B74E00 */ .word ControlSubTask__16CTaskComplexChatFP4CPed
     /* 562D64 00662BE4 00000000 */ .word 0x00000000
     /* 562D68 00662BE8 00000000 */ .word 0x00000000
     /* 562D6C 00662BEC 00000000 */ .word 0x00000000

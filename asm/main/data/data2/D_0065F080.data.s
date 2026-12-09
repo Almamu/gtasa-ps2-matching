@@ -11,12 +11,12 @@ dlabel __vt__34CTaskSimpleWaitUntilAreaCodesMatch
     /* 55F204 0065F084 00000000 */ .word 0x00000000
     /* 55F208 0065F088 503B4200 */ .word __dt__34CTaskSimpleWaitUntilAreaCodesMatchFv
     /* 55F20C 0065F08C 40454200 */ .word func_00424540
-    /* 55F210 0065F090 90FA1F00 */ .word func_001FFA90
-    /* 55F214 0065F094 A0FA1F00 */ .word func_001FFAA0
-    /* 55F218 0065F098 80454200 */ .word func_00424580
+    /* 55F210 0065F090 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F214 0065F094 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F218 0065F098 80454200 */ .word GetTaskType__34CTaskSimpleWaitUntilAreaCodesMatchCFv
     /* 55F21C 0065F09C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F220 0065F0A0 90454200 */ .word func_00424590
+    /* 55F220 0065F0A0 90454200 */ .word MakeAbortable__34CTaskSimpleWaitUntilAreaCodesMatchFP4CPediPC6CEvent
     /* 55F224 0065F0A4 D03B4200 */ .word ProcessPed__34CTaskSimpleWaitUntilAreaCodesMatchFP4CPed
-    /* 55F228 0065F0A8 B0FA1F00 */ .word func_001FFAB0
+    /* 55F228 0065F0A8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F22C 0065F0AC 00000000 */ .word 0x00000000
 enddlabel __vt__34CTaskSimpleWaitUntilAreaCodesMatch

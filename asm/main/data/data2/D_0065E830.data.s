@@ -9,13 +9,13 @@ nonmatching __vt__34CTaskComplexCarDriveMissionKillPed
 dlabel __vt__34CTaskComplexCarDriveMissionKillPed
     /* 55E9B0 0065E830 00000000 */ .word 0x00000000
     /* 55E9B4 0065E834 00000000 */ .word 0x00000000
-    /* 55E9B8 0065E838 F0C53F00 */ .word func_003FC5F0
+    /* 55E9B8 0065E838 F0C53F00 */ .word __dt__34CTaskComplexCarDriveMissionKillPedFv
     /* 55E9BC 0065E83C 50C63F00 */ .word Clone__34CTaskComplexCarDriveMissionKillPedCFv
-    /* 55E9C0 0065E840 70B02B00 */ .word func_002BB070
-    /* 55E9C4 0065E844 80B02B00 */ .word func_002BB080
-    /* 55E9C8 0065E848 C0C63F00 */ .word func_003FC6C0
+    /* 55E9C0 0065E840 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55E9C4 0065E844 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55E9C8 0065E848 C0C63F00 */ .word GetTaskType__34CTaskComplexCarDriveMissionKillPedCFv
     /* 55E9CC 0065E84C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55E9D0 0065E850 C0F71900 */ .word func_0019F7C0
+    /* 55E9D0 0065E850 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55E9D4 0065E854 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55E9D8 0065E858 50124300 */ .word CreateNextSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55E9DC 0065E85C 20154300 */ .word CreateFirstSubTask__20CTaskComplexCarDriveFP4CPed

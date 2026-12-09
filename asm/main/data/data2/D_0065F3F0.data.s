@@ -9,14 +9,14 @@ nonmatching __vt__23CTaskSimplePlayerOnFire
 dlabel __vt__23CTaskSimplePlayerOnFire
     /* 55F570 0065F3F0 00000000 */ .word 0x00000000
     /* 55F574 0065F3F4 00000000 */ .word 0x00000000
-    /* 55F578 0065F3F8 D00C4200 */ .word func_00420CD0
-    /* 55F57C 0065F3FC 204B4200 */ .word func_00424B20
-    /* 55F580 0065F400 90FA1F00 */ .word func_001FFA90
-    /* 55F584 0065F404 A0FA1F00 */ .word func_001FFAA0
-    /* 55F588 0065F408 504B4200 */ .word func_00424B50
+    /* 55F578 0065F3F8 D00C4200 */ .word __dt__23CTaskSimplePlayerOnFireFv
+    /* 55F57C 0065F3FC 204B4200 */ .word Clone__23CTaskSimplePlayerOnFireCFv
+    /* 55F580 0065F400 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F584 0065F404 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F588 0065F408 504B4200 */ .word GetTaskType__23CTaskSimplePlayerOnFireCFv
     /* 55F58C 0065F40C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F590 0065F410 604B4200 */ .word func_00424B60
+    /* 55F590 0065F410 604B4200 */ .word MakeAbortable__23CTaskSimplePlayerOnFireFP4CPediPC6CEvent
     /* 55F594 0065F414 300D4200 */ .word ProcessPed__23CTaskSimplePlayerOnFireFP4CPed
-    /* 55F598 0065F418 B0FA1F00 */ .word func_001FFAB0
+    /* 55F598 0065F418 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F59C 0065F41C 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimplePlayerOnFire

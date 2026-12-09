@@ -11,14 +11,14 @@ dlabel __vt__19CTaskComplexPartner
     /* 562E34 00662CB4 00000000 */ .word 0x00000000
     /* 562E38 00662CB8 E08B4E00 */ .word __dt__19CTaskComplexPartnerFv
     /* 562E3C 00662CBC 00000000 */ .word 0x00000000
-    /* 562E40 00662CC0 70B02B00 */ .word func_002BB070
-    /* 562E44 00662CC4 80B02B00 */ .word func_002BB080
-    /* 562E48 00662CC8 109D4E00 */ .word func_004E9D10
+    /* 562E40 00662CC0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562E44 00662CC4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562E48 00662CC8 109D4E00 */ .word GetTaskType__19CTaskComplexPartnerCFv
     /* 562E4C 00662CCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562E50 00662CD0 C0F71900 */ .word func_0019F7C0
+    /* 562E50 00662CD0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562E54 00662CD4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562E58 00662CD8 808C4E00 */ .word func_004E8C80
-    /* 562E5C 00662CDC E0964E00 */ .word func_004E96E0
+    /* 562E5C 00662CDC E0964E00 */ .word CreateFirstSubTask__19CTaskComplexPartnerFP4CPed
     /* 562E60 00662CE0 A0974E00 */ .word ControlSubTask__19CTaskComplexPartnerFP4CPed
     /* 562E64 00662CE4 009E4E00 */ .word StreamRequiredAnims__19CTaskComplexPartnerFv
     /* 562E68 00662CE8 909E4E00 */ .word RemoveStreamedAnims__19CTaskComplexPartnerFv

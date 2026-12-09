@@ -9,13 +9,13 @@ nonmatching __vt__29CTaskComplexWaitForDryWeather
 dlabel __vt__29CTaskComplexWaitForDryWeather
     /* 55F7D0 0065F650 00000000 */ .word 0x00000000
     /* 55F7D4 0065F654 00000000 */ .word 0x00000000
-    /* 55F7D8 0065F658 80EC4100 */ .word func_0041EC80
-    /* 55F7DC 0065F65C C04E4200 */ .word func_00424EC0
-    /* 55F7E0 0065F660 70B02B00 */ .word func_002BB070
-    /* 55F7E4 0065F664 80B02B00 */ .word func_002BB080
-    /* 55F7E8 0065F668 F04E4200 */ .word func_00424EF0
+    /* 55F7D8 0065F658 80EC4100 */ .word __dt__29CTaskComplexWaitForDryWeatherFv
+    /* 55F7DC 0065F65C C04E4200 */ .word Clone__29CTaskComplexWaitForDryWeatherCFv
+    /* 55F7E0 0065F660 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55F7E4 0065F664 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55F7E8 0065F668 F04E4200 */ .word GetTaskType__29CTaskComplexWaitForDryWeatherCFv
     /* 55F7EC 0065F66C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F7F0 0065F670 C0F71900 */ .word func_0019F7C0
+    /* 55F7F0 0065F670 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55F7F4 0065F674 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F7F8 0065F678 E0EC4100 */ .word CreateNextSubTask__29CTaskComplexWaitForDryWeatherFP4CPed
     /* 55F7FC 0065F67C 20ED4100 */ .word CreateFirstSubTask__29CTaskComplexWaitForDryWeatherFP4CPed

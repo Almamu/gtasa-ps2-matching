@@ -10,15 +10,15 @@ dlabel __vt__31CTaskComplexEnterAnyCarAsDriver
     /* 55FEE0 0065FD60 00000000 */ .word 0x00000000
     /* 55FEE4 0065FD64 00000000 */ .word 0x00000000
     /* 55FEE8 0065FD68 10284300 */ .word __dt__31CTaskComplexEnterAnyCarAsDriverFv
-    /* 55FEEC 0065FD6C C0344300 */ .word func_004334C0
-    /* 55FEF0 0065FD70 70B02B00 */ .word func_002BB070
-    /* 55FEF4 0065FD74 80B02B00 */ .word func_002BB080
-    /* 55FEF8 0065FD78 F0344300 */ .word func_004334F0
+    /* 55FEEC 0065FD6C C0344300 */ .word Clone__31CTaskComplexEnterAnyCarAsDriverCFv
+    /* 55FEF0 0065FD70 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FEF4 0065FD74 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FEF8 0065FD78 F0344300 */ .word GetTaskType__31CTaskComplexEnterAnyCarAsDriverCFv
     /* 55FEFC 0065FD7C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FF00 0065FD80 C0F71900 */ .word func_0019F7C0
+    /* 55FF00 0065FD80 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55FF04 0065FD84 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FF08 0065FD88 70284300 */ .word CreateNextSubTask__31CTaskComplexEnterAnyCarAsDriverFP4CPed
-    /* 55FF0C 0065FD8C 80284300 */ .word func_00432880
+    /* 55FF0C 0065FD8C 80284300 */ .word CreateFirstSubTask__31CTaskComplexEnterAnyCarAsDriverFP4CPed
     /* 55FF10 0065FD90 702A4300 */ .word ControlSubTask__31CTaskComplexEnterAnyCarAsDriverFP4CPed
     /* 55FF14 0065FD94 00000000 */ .word 0x00000000
     /* 55FF18 0065FD98 00000000 */ .word 0x00000000

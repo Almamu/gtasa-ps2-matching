@@ -10,21 +10,21 @@ dlabel __vt__13CEventSexyPed
     /* 55E2B0 0065E130 00000000 */ .word 0x00000000
     /* 55E2B4 0065E134 00000000 */ .word 0x00000000
     /* 55E2B8 0065E138 20673E00 */ .word __dt__13CEventSexyPedFv
-    /* 55E2BC 0065E13C 70CA3E00 */ .word func_003ECA70
-    /* 55E2C0 0065E140 80CA3E00 */ .word func_003ECA80
-    /* 55E2C4 0065E144 90CA3E00 */ .word func_003ECA90
+    /* 55E2BC 0065E13C 70CA3E00 */ .word GetEventType__13CEventSexyPedCFv
+    /* 55E2C0 0065E140 80CA3E00 */ .word GetEventPriority__13CEventSexyPedCFv
+    /* 55E2C4 0065E144 90CA3E00 */ .word GetLifeTime__13CEventSexyPedCFv
     /* 55E2C8 0065E148 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55E2CC 0065E14C A0673E00 */ .word func_003E67A0
-    /* 55E2D0 0065E150 A0F31300 */ .word func_0013F3A0
-    /* 55E2D4 0065E154 B0F31300 */ .word func_0013F3B0
+    /* 55E2CC 0065E14C A0673E00 */ .word AffectsPed__13CEventSexyPedCFP4CPed
+    /* 55E2D0 0065E150 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E2D4 0065E154 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E2D8 0065E158 C0F31300 */ .word nullsub_479__Fv
-    /* 55E2DC 0065E15C 90F31300 */ .word func_0013F390
-    /* 55E2E0 0065E160 E0CA3E00 */ .word func_003ECAE0
+    /* 55E2DC 0065E15C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 55E2E0 0065E160 E0CA3E00 */ .word GetSourceEntity__13CEventSexyPedCFv
     /* 55E2E4 0065E164 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55E2E8 0065E168 D0F91900 */ .word func_0019F9D0
-    /* 55E2EC 0065E16C 20F41300 */ .word func_0013F420
+    /* 55E2E8 0065E168 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E2EC 0065E16C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E2F0 0065E170 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E2F4 0065E174 30F41300 */ .word func_0013F430
+    /* 55E2F4 0065E174 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E2F8 0065E178 A0CA3E00 */ .word func_003ECAA0
     /* 55E2FC 0065E17C 00000000 */ .word 0x00000000
 enddlabel __vt__13CEventSexyPed

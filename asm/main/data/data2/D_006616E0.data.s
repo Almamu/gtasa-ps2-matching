@@ -11,9 +11,9 @@ dlabel __vt__20CTaskComplexCopInCar
     /* 561864 006616E4 00000000 */ .word 0x00000000
     /* 561868 006616E8 00044700 */ .word func_00470400
     /* 56186C 006616EC 00174700 */ .word Clone__20CTaskComplexCopInCarCFv
-    /* 561870 006616F0 70B02B00 */ .word func_002BB070
-    /* 561874 006616F4 80B02B00 */ .word func_002BB080
-    /* 561878 006616F8 50174700 */ .word func_00471750
+    /* 561870 006616F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561874 006616F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561878 006616F8 50174700 */ .word GetTaskType__20CTaskComplexCopInCarCFv
     /* 56187C 006616FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561880 00661700 C0044700 */ .word MakeAbortable__20CTaskComplexCopInCarFP4CPediPC6CEvent
     /* 561884 00661704 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

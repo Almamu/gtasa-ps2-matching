@@ -11,15 +11,15 @@ dlabel __vt__30CTaskComplexKillPedOnFootMelee
     /* 55EF14 0065ED94 00000000 */ .word 0x00000000
     /* 55EF18 0065ED98 B0C84000 */ .word __dt__30CTaskComplexKillPedOnFootMeleeFv
     /* 55EF1C 0065ED9C A0724100 */ .word func_004172A0
-    /* 55EF20 0065EDA0 70B02B00 */ .word func_002BB070
-    /* 55EF24 0065EDA4 80B02B00 */ .word func_002BB080
-    /* 55EF28 0065EDA8 E0724100 */ .word func_004172E0
+    /* 55EF20 0065EDA0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55EF24 0065EDA4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55EF28 0065EDA8 E0724100 */ .word GetTaskType__30CTaskComplexKillPedOnFootMeleeCFv
     /* 55EF2C 0065EDAC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55EF30 0065EDB0 30C94000 */ .word func_0040C930
+    /* 55EF30 0065EDB0 30C94000 */ .word MakeAbortable__30CTaskComplexKillPedOnFootMeleeFP4CPediPC6CEvent
     /* 55EF34 0065EDB4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EF38 0065EDB8 50C94000 */ .word CreateNextSubTask__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 55EF3C 0065EDBC D0CC4000 */ .word CreateFirstSubTask__30CTaskComplexKillPedOnFootMeleeFP4CPed
-    /* 55EF40 0065EDC0 A0D04000 */ .word func_0040D0A0
+    /* 55EF40 0065EDC0 A0D04000 */ .word ControlSubTask__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 55EF44 0065EDC4 00000000 */ .word 0x00000000
     /* 55EF48 0065EDC8 00000000 */ .word 0x00000000
     /* 55EF4C 0065EDCC 00000000 */ .word 0x00000000

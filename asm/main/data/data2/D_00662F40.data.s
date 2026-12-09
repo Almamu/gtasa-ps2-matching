@@ -11,8 +11,8 @@ dlabel __vt__14CTaskAllocator
     /* 5630C4 00662F44 00000000 */ .word 0x00000000
     /* 5630C8 00662F48 50FE4800 */ .word func_0048FE50
     /* 5630CC 00662F4C 00000000 */ .word 0x00000000
-    /* 5630D0 00662F50 900F4900 */ .word func_00490F90
+    /* 5630D0 00662F50 900F4900 */ .word ProcessGroup__14CTaskAllocatorFP21CPedGroupIntelligence
     /* 5630D4 00662F54 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
-    /* 5630D8 00662F58 00884F00 */ .word func_004F8800
+    /* 5630D8 00662F58 00884F00 */ .word Abort__14CTaskAllocatorFv
     /* 5630DC 00662F5C 00000000 */ .word 0x00000000
 enddlabel __vt__14CTaskAllocator

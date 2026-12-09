@@ -10,21 +10,21 @@ dlabel __vt__21CEventInteriorUseInfo
     /* 562370 006621F0 00000000 */ .word 0x00000000
     /* 562374 006621F4 00000000 */ .word 0x00000000
     /* 562378 006621F8 20224B00 */ .word func_004B2220
-    /* 56237C 006621FC E04F4B00 */ .word func_004B4FE0
-    /* 562380 00662200 F04F4B00 */ .word func_004B4FF0
-    /* 562384 00662204 00504B00 */ .word func_004B5000
+    /* 56237C 006621FC E04F4B00 */ .word GetEventType__21CEventInteriorUseInfoCFv
+    /* 562380 00662200 F04F4B00 */ .word GetEventPriority__21CEventInteriorUseInfoCFv
+    /* 562384 00662204 00504B00 */ .word GetLifeTime__21CEventInteriorUseInfoCFv
     /* 562388 00662208 10504B00 */ .word func_004B5010
-    /* 56238C 0066220C A0504B00 */ .word func_004B50A0
-    /* 562390 00662210 A0F31300 */ .word func_0013F3A0
-    /* 562394 00662214 B0F31300 */ .word func_0013F3B0
+    /* 56238C 0066220C A0504B00 */ .word AffectsPed__21CEventInteriorUseInfoCFP4CPed
+    /* 562390 00662210 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 562394 00662214 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 562398 00662218 C0F31300 */ .word nullsub_479__Fv
-    /* 56239C 0066221C B0821A00 */ .word func_001A82B0
-    /* 5623A0 00662220 C0821A00 */ .word func_001A82C0
+    /* 56239C 0066221C B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 5623A0 00662220 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 5623A4 00662224 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 5623A8 00662228 D0F91900 */ .word func_0019F9D0
-    /* 5623AC 0066222C 20F41300 */ .word func_0013F420
-    /* 5623B0 00662230 40A33E00 */ .word func_003EA340
-    /* 5623B4 00662234 30F41300 */ .word func_0013F430
+    /* 5623A8 00662228 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 5623AC 0066222C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
+    /* 5623B0 00662230 40A33E00 */ .word IsValid__17CEventSignalAtPedCFP4CPed
+    /* 5623B4 00662234 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 5623B8 00662238 00000000 */ .word 0x00000000
     /* 5623BC 0066223C 00000000 */ .word 0x00000000
 enddlabel __vt__21CEventInteriorUseInfo

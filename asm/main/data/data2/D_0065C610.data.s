@@ -9,11 +9,11 @@ nonmatching __vt__24CTaskSimpleCarDriveTimed
 dlabel __vt__24CTaskSimpleCarDriveTimed
     /* 55C790 0065C610 00000000 */ .word 0x00000000
     /* 55C794 0065C614 00000000 */ .word 0x00000000
-    /* 55C798 0065C618 F0C32B00 */ .word func_002BC3F0
+    /* 55C798 0065C618 F0C32B00 */ .word __dt__24CTaskSimpleCarDriveTimedFv
     /* 55C79C 0065C61C 50C42B00 */ .word Clone__24CTaskSimpleCarDriveTimedCFv
-    /* 55C7A0 0065C620 90FA1F00 */ .word func_001FFA90
-    /* 55C7A4 0065C624 A0FA1F00 */ .word func_001FFAA0
-    /* 55C7A8 0065C628 D0C42B00 */ .word func_002BC4D0
+    /* 55C7A0 0065C620 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55C7A4 0065C624 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55C7A8 0065C628 D0C42B00 */ .word GetTaskType__24CTaskSimpleCarDriveTimedCFv
     /* 55C7AC 0065C62C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55C7B0 0065C630 50F34200 */ .word MakeAbortable__19CTaskSimpleCarDriveFP4CPediPC6CEvent
     /* 55C7B4 0065C634 E0C42B00 */ .word ProcessPed__24CTaskSimpleCarDriveTimedFP4CPed

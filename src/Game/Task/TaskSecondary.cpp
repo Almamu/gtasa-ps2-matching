@@ -299,8 +299,9 @@ CTask *CTaskComplexFacial::ControlSubTask(CPed *pPed)
             RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, ANIM_STD_FACIAL_TALKING);
         m_request2 = -1;
         m_talkingLastFrame = true;
-        if (!pTalkAnim)
-            return new CTaskSimpleFacial(CTaskSimpleFacial::FACIAL_TALKING, 0);
+        if (pTalkAnim)  // 0x472290 returns the subtask here
+            return m_pSubTask;
+        return new CTaskSimpleFacial(CTaskSimpleFacial::FACIAL_TALKING, 0);
     }
     else
     {

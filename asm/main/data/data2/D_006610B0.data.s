@@ -9,15 +9,15 @@ nonmatching __vt__35CTaskComplexTurnToFaceEntityOrCoord
 dlabel __vt__35CTaskComplexTurnToFaceEntityOrCoord
     /* 561230 006610B0 00000000 */ .word 0x00000000
     /* 561234 006610B4 00000000 */ .word 0x00000000
-    /* 561238 006610B8 70B04500 */ .word func_0045B070
+    /* 561238 006610B8 70B04500 */ .word __dt__35CTaskComplexTurnToFaceEntityOrCoordFv
     /* 56123C 006610BC F0D94500 */ .word func_0045D9F0
-    /* 561240 006610C0 70B02B00 */ .word func_002BB070
-    /* 561244 006610C4 80B02B00 */ .word func_002BB080
-    /* 561248 006610C8 70DA4500 */ .word func_0045DA70
+    /* 561240 006610C0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561244 006610C4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561248 006610C8 70DA4500 */ .word GetTaskType__35CTaskComplexTurnToFaceEntityOrCoordCFv
     /* 56124C 006610CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561250 006610D0 C0F71900 */ .word func_0019F7C0
+    /* 561250 006610D0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561254 006610D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 561258 006610D8 F0B04500 */ .word func_0045B0F0
+    /* 561258 006610D8 F0B04500 */ .word CreateNextSubTask__35CTaskComplexTurnToFaceEntityOrCoordFP4CPed
     /* 56125C 006610DC 00B14500 */ .word CreateFirstSubTask__35CTaskComplexTurnToFaceEntityOrCoordFP4CPed
     /* 561260 006610E0 80B14500 */ .word ControlSubTask__35CTaskComplexTurnToFaceEntityOrCoordFP4CPed
     /* 561264 006610E4 00000000 */ .word 0x00000000

@@ -11,9 +11,9 @@ dlabel __vt__39CTaskSimpleCarOpenLockedDoorFromOutside
     /* 560AF4 00660974 00000000 */ .word 0x00000000
     /* 560AF8 00660978 40624300 */ .word func_00436240
     /* 560AFC 0066097C 20F34300 */ .word func_0043F320
-    /* 560B00 00660980 90FA1F00 */ .word func_001FFA90
-    /* 560B04 00660984 A0FA1F00 */ .word func_001FFAA0
-    /* 560B08 00660988 70F34300 */ .word func_0043F370
+    /* 560B00 00660980 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560B04 00660984 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560B08 00660988 70F34300 */ .word GetTaskType__39CTaskSimpleCarOpenLockedDoorFromOutsideCFv
     /* 560B0C 0066098C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560B10 00660990 E0624300 */ .word MakeAbortable__39CTaskSimpleCarOpenLockedDoorFromOutsideFP4CPediPC6CEvent
     /* 560B14 00660994 10634300 */ .word ProcessPed__39CTaskSimpleCarOpenLockedDoorFromOutsideFP4CPed

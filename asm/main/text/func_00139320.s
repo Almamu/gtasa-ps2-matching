@@ -308,7 +308,7 @@ glabel func_00139320
     /* 39900 00139780 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 39904 00139784 16000524 */   addiu     $a1, $zero, 0x16
     /* 39908 00139788 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 3990C 0013978C 98AB0F0C */  jal        func_003EAE60
+    /* 3990C 0013978C 98AB0F0C */  jal        __dt__22CEventGunShotWhizzedByFv
     /* 39910 00139790 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 39914 00139794 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 39918 00139798 60800F0C */  jal        __dt__13CEventGunShotFv

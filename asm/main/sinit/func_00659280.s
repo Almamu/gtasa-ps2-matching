@@ -13,11 +13,11 @@ glabel func_00659280
     /* 559400 00659280 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559404 00659284 7300043C */  lui        $a0, %hi(D_00728284)
     /* 559408 00659288 2900053C */  lui        $a1, %hi(func_0028C6C0)
-    /* 55940C 0065928C 2900063C */  lui        $a2, %hi(func_0028C660)
+    /* 55940C 0065928C 2900063C */  lui        $a2, %hi(__dt__16CAtomicModelInfoFv)
     /* 559410 00659290 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559414 00659294 84828424 */  addiu      $a0, $a0, %lo(D_00728284)
     /* 559418 00659298 C0C6A524 */  addiu      $a1, $a1, %lo(func_0028C6C0)
-    /* 55941C 0065929C 60C6C624 */  addiu      $a2, $a2, %lo(func_0028C660)
+    /* 55941C 0065929C 60C6C624 */  addiu      $a2, $a2, %lo(__dt__16CAtomicModelInfoFv)
     /* 559420 006592A0 20000724 */  addiu      $a3, $zero, 0x20
     /* 559424 006592A4 1859150C */  jal        __construct_array
     /* 559428 006592A8 9C360824 */   addiu     $t0, $zero, 0x369C
@@ -34,22 +34,22 @@ glabel func_00659280
     /* 559454 006592D4 808220AC */   sw        $zero, %lo(D_00728280)($at)
     /* 559458 006592D8 7900043C */  lui        $a0, %hi(D_00795FF4)
     /* 55945C 006592DC 2900053C */  lui        $a1, %hi(__ct__19CLodAtomicModelInfoFv)
-    /* 559460 006592E0 2900063C */  lui        $a2, %hi(func_0028C4F0)
+    /* 559460 006592E0 2900063C */  lui        $a2, %hi(__dt__19CLodAtomicModelInfoFv)
     /* 559464 006592E4 7900013C */  lui        $at, %hi(D_00795610)
     /* 559468 006592E8 F45F8424 */  addiu      $a0, $a0, %lo(D_00795FF4)
     /* 55946C 006592EC 60C5A524 */  addiu      $a1, $a1, %lo(__ct__19CLodAtomicModelInfoFv)
-    /* 559470 006592F0 F0C4C624 */  addiu      $a2, $a2, %lo(func_0028C4F0)
+    /* 559470 006592F0 F0C4C624 */  addiu      $a2, $a2, %lo(__dt__19CLodAtomicModelInfoFv)
     /* 559474 006592F4 24000724 */  addiu      $a3, $zero, 0x24
     /* 559478 006592F8 01000824 */  addiu      $t0, $zero, 0x1
     /* 55947C 006592FC 1859150C */  jal        __construct_array
     /* 559480 00659300 105620AC */   sw        $zero, %lo(D_00795610)($at)
     /* 559484 00659304 7900043C */  lui        $a0, %hi(D_00796024)
     /* 559488 00659308 2900053C */  lui        $a1, %hi(__ct__14CTimeModelInfoFv)
-    /* 55948C 0065930C 2900063C */  lui        $a2, %hi(func_0028C430)
+    /* 55948C 0065930C 2900063C */  lui        $a2, %hi(__dt__14CTimeModelInfoFv)
     /* 559490 00659310 7900013C */  lui        $at, %hi(D_00795FF0)
     /* 559494 00659314 24608424 */  addiu      $a0, $a0, %lo(D_00796024)
     /* 559498 00659318 A0C4A524 */  addiu      $a1, $a1, %lo(__ct__14CTimeModelInfoFv)
-    /* 55949C 0065931C 30C4C624 */  addiu      $a2, $a2, %lo(func_0028C430)
+    /* 55949C 0065931C 30C4C624 */  addiu      $a2, $a2, %lo(__dt__14CTimeModelInfoFv)
     /* 5594A0 00659320 24000724 */  addiu      $a3, $zero, 0x24
     /* 5594A4 00659324 A9000824 */  addiu      $t0, $zero, 0xA9
     /* 5594A8 00659328 1859150C */  jal        __construct_array
@@ -78,22 +78,22 @@ glabel func_00659280
     /* 559504 00659384 F07720AC */   sw        $zero, %lo(D_007977F0)($at)
     /* 559508 00659388 7A00043C */  lui        $a0, %hi(D_00798024)
     /* 55950C 0065938C 2900053C */  lui        $a1, %hi(func_0028C260)
-    /* 559510 00659390 2900063C */  lui        $a2, %hi(func_0028B500)
+    /* 559510 00659390 2900063C */  lui        $a2, %hi(__dt__15CClumpModelInfoFv)
     /* 559514 00659394 7900013C */  lui        $at, %hi(D_00797820)
     /* 559518 00659398 24808424 */  addiu      $a0, $a0, %lo(D_00798024)
     /* 55951C 0065939C 60C2A524 */  addiu      $a1, $a1, %lo(func_0028C260)
-    /* 559520 006593A0 00B5C624 */  addiu      $a2, $a2, %lo(func_0028B500)
+    /* 559520 006593A0 00B5C624 */  addiu      $a2, $a2, %lo(__dt__15CClumpModelInfoFv)
     /* 559524 006593A4 24000724 */  addiu      $a3, $zero, 0x24
     /* 559528 006593A8 5C000824 */  addiu      $t0, $zero, 0x5C
     /* 55952C 006593AC 1859150C */  jal        __construct_array
     /* 559530 006593B0 207820AC */   sw        $zero, %lo(D_00797820)($at)
     /* 559534 006593B4 7A00043C */  lui        $a0, %hi(D_00798D24)
     /* 559538 006593B8 2900053C */  lui        $a1, %hi(__ct__17CVehicleModelInfoFv)
-    /* 55953C 006593BC 2900063C */  lui        $a2, %hi(func_0028C1F0)
+    /* 55953C 006593BC 2900063C */  lui        $a2, %hi(__dt__17CVehicleModelInfoFv)
     /* 559540 006593C0 7A00013C */  lui        $at, %hi(D_00798020)
     /* 559544 006593C4 248D8424 */  addiu      $a0, $a0, %lo(D_00798D24)
     /* 559548 006593C8 50D3A524 */  addiu      $a1, $a1, %lo(__ct__17CVehicleModelInfoFv)
-    /* 55954C 006593CC F0C1C624 */  addiu      $a2, $a2, %lo(func_0028C1F0)
+    /* 55954C 006593CC F0C1C624 */  addiu      $a2, $a2, %lo(__dt__17CVehicleModelInfoFv)
     /* 559550 006593D0 B8000724 */  addiu      $a3, $zero, 0xB8
     /* 559554 006593D4 D4000824 */  addiu      $t0, $zero, 0xD4
     /* 559558 006593D8 1859150C */  jal        __construct_array

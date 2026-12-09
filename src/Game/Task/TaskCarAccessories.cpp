@@ -1345,8 +1345,9 @@ bool CTaskSimpleCarWaitToSlowDown::MakeAbortable(CPed *pPed, const int iPriority
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
         return true;
+    // 0x437C30: HasKilledPed() alone (it tests m_bWitnessedFirstHand itself)
     if (iPriority == ABORT_PRIORITY_URGENT && pEvent && pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE &&
-        ((CEventDamage *)pEvent)->HasKilledPed() && ((CEventDamage *)pEvent)->m_bWitnessedFirstHand)
+        ((CEventDamage *)pEvent)->HasKilledPed())
         return true;
     m_iSlowType = DONT_WAIT;
     return false;
@@ -2301,11 +2302,11 @@ bool CTaskSimpleCarSlowDragPedOut::ProcessPed(CPed *pPed)
         return true;
     if (!m_pTargetVehicle)
         return true;
-    if (m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_COACH)
-        return true;
-    if (m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_TANK)
-        return true;
-    if (CAR_DOOR_RF == m_iTargetDoor && m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_BUS)
+    // 0x43ABE0: one test, under the vehicle's again
+    if (m_pTargetVehicle && (m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_COACH ||
+                             m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_TANK ||
+                             CAR_DOOR_RF == m_iTargetDoor &&
+                                 m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_BUS))
         return true;
     if (!m_pAnim)
     {
@@ -2313,12 +2314,13 @@ bool CTaskSimpleCarSlowDragPedOut::ProcessPed(CPed *pPed)
         if (m_pTargetVehicle)
         {
             CPed *pTargetPed;
-            if (m_iTargetDoor == CAR_DOOR_LF)
+            const int iTargetDoor = m_iTargetDoor;  // read once at 0x43AC94
+            if (iTargetDoor == CAR_DOOR_LF)
                 pTargetPed = m_pTargetVehicle->pDriver;
             else
             {
                 const int iPassengerIndex =
-                    CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, m_iTargetDoor);
+                    CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, iTargetDoor);
                 pTargetPed = m_pTargetVehicle->pPassengers[iPassengerIndex];
             }
             if (pTargetPed)
@@ -2766,7 +2768,7 @@ CTaskComplexCarSlowBeDraggedOutAndStandUp::~CTaskComplexCarSlowBeDraggedOutAndSt
 bool CTaskComplexCarSlowBeDraggedOutAndStandUp::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
     return false;
 }
 
@@ -2849,31 +2851,33 @@ CTask *CTaskComplexCarSlowBeDraggedOutAndStandUp::CreateFirstSubTask(CPed *pPed)
         if (pPed->m_pMyVehicle->pDriver == pPed)
             pPed->SetRadioStation();
     }
-    if (pPed->m_pMyVehicle && pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_COACH ||
-        pPed->m_pMyVehicle && pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_TANK)
+    // 0x43C4F0: a return each
+    if (pPed->m_pMyVehicle && pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_COACH)
         return CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
-    else if (pPed->m_pMyVehicle && m_iTargetDoor == CAR_DOOR_RF &&
-             pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_BUS)
+    if (pPed->m_pMyVehicle && pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_TANK)
         return CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
-    switch (pPed->m_pMyVehicle->pHandling->AnimGroup)
+    if (pPed->m_pMyVehicle && m_iTargetDoor == CAR_DOOR_RF &&
+        pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_BUS)
+        return CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
+    // 0x43C4F0 switches on the AssocGroupId, the groups in this order (no 28 on the PS2)
+    switch (pPed->m_pMyVehicle->pHandling->AnimGroup + ANIM_VEH_STD)
     {
-    case 0:
-    case 13:
-    case 14:
-    case 18:
-    case 19:
-    case 22:
-    case 23:
-    case 28:
+    case ANIM_VEH_STD + 0:
+    case ANIM_VEH_STD + 13:
+    case ANIM_VEH_STD + 14:
+    case ANIM_VEH_STD + 22:
+    case ANIM_VEH_STD + 23:
+    case ANIM_VEH_STD + 19:
+    case ANIM_VEH_STD + 18:
         if (m_iTargetDoor == CAR_DOOR_LF)
             pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_JACKED_CAR_PUNCH, 0.0f, 1.0f, NULL, 0, 0, 0);
         else if (m_iTargetDoor == CAR_DOOR_RF)
             pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_JACKED_CAR_HEAD_BANG, 0.0f, 1.0f, NULL, 0, 0, 0);
         break;
-    case 1:
+    case ANIM_VEH_STD + 1:
         pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_JACKED_CAR_KICK, 0.0f, 1.0f, NULL, 0, 0, 0);
         break;
-    case 17:
+    case ANIM_VEH_STD + 17:
         pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_JACKED_DOZER, 0.0f, 1.0f, NULL, 0, 0, 0);
         break;
     }
@@ -2937,16 +2941,18 @@ bool CTaskSimpleBikeJacked::ProcessPed(CPed *pPed)
         return true;
     if (m_bIsFinished)
     {
-        if (m_nFinishAnim == ANIM_STD_NUM)
-            return true;
-        CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, m_nFinishAnim, 100.0f);
-        CEventKnockOffBike event(m_pTargetVehicle, m_pTargetVehicle->m_vecMoveSpeed,
-                                 m_pTargetVehicle->m_vecDamageNormal, 0.0f, 0.0f, WEAPONTYPE_UNIDENTIFIED, 0,
-                                 m_iDownTime, m_pDraggingPed, m_bWasDriver, true);
-        event.ForceKnockOffBike();
-        CEvent *pEvent = pPed->GetPedIntelligence()->AddEvent(event, true);
-        m_nFinishAnim = ANIM_STD_NUM;
-        return false;
+        if (m_nFinishAnim != ANIM_STD_NUM)  // 0x43C940 returns true for the other case last
+        {
+            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, m_nFinishAnim, 100.0f);
+            CEventKnockOffBike event(m_pTargetVehicle, m_pTargetVehicle->m_vecMoveSpeed,
+                                     m_pTargetVehicle->m_vecDamageNormal, 0.0f, 0.0f, WEAPONTYPE_UNIDENTIFIED, 0,
+                                     m_iDownTime, m_pDraggingPed, m_bWasDriver, true);
+            event.ForceKnockOffBike();
+            CEvent *pEvent = pPed->GetPedIntelligence()->AddEvent(event, true);
+            m_nFinishAnim = ANIM_STD_NUM;
+            return false;
+        }
+        return true;
     }
     if (!pPed->IsPlayer() && m_pTargetVehicle->IsDriver(pPed))
         pPed->SetRadioStation();
@@ -2957,16 +2963,14 @@ bool CTaskSimpleBikeJacked::ProcessPed(CPed *pPed)
         CAnimBlendAssociation *pAnim = NULL;
         if (m_pDraggingPed)
         {
+            // 0x43C940: one if after another, and the anim tested again with its time
             pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pDraggingPed->m_pRwObject, ANIM_VEH_PULLOUT_RHS);
             if (!pAnim)
-            {
                 pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pDraggingPed->m_pRwObject, ANIM_VEH_PULLOUT_LHS);
-                if (!pAnim)
-                    pAnim =
-                        RpAnimBlendClumpGetAssociation((RpClump *)m_pDraggingPed->m_pRwObject, ANIM_VEH_GETIN_WINDOW);
-            }
+            if (!pAnim)
+                pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pDraggingPed->m_pRwObject, ANIM_VEH_GETIN_WINDOW);
         }
-        if (!m_pDraggingPed || !pAnim || pAnim->GetCurrentTime() > BIKE_JACKED_DRAG_TIME)
+        if (!m_pDraggingPed || !pAnim || pAnim && pAnim->GetCurrentTime() > BIKE_JACKED_DRAG_TIME)
         {
             if (m_pDraggingPed)
             {
@@ -3061,15 +3065,13 @@ bool CTaskSimpleCarFallOut::ProcessPed(CPed *pPed)
         StartAnim(pPed);
         return false;
     }
-    // PC returns true at the end, where Android returns early when the ped's out
-    if (pPed->m_nPedFlags.bInVehicle)
-    {
-        int animId, animGroupId;
-        ComputeAnimID(animGroupId, animId);
-        m_pTargetVehicle->ProcessOpenDoor(pPed, m_iTargetDoor, animGroupId, animId, m_pAnim->GetCurrentTime());
-        return false;
-    }
-    return true;
+    // PC returns true at the end, where Android returns early when the ped's out; 0x43CEA0 tests the vehicle again
+    if (!m_pTargetVehicle || !pPed->m_nPedFlags.bInVehicle)
+        return true;
+    int animGroupId, animId;
+    ComputeAnimID(animGroupId, animId);
+    m_pTargetVehicle->ProcessOpenDoor(pPed, m_iTargetDoor, animGroupId, animId, m_pAnim->GetCurrentTime());
+    return false;
 }
 
 bool CTaskSimpleCarFallOut::SetPedPosition(CPed *pPed)
@@ -3252,7 +3254,7 @@ CTaskComplexGetOnBoatSeat::~CTaskComplexGetOnBoatSeat()
 bool CTaskComplexGetOnBoatSeat::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
     return false;
 }
 

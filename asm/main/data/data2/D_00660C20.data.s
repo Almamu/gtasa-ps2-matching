@@ -11,12 +11,12 @@ dlabel __vt__25CTaskSimpleKillPedWithCar
     /* 560DA4 00660C24 00000000 */ .word 0x00000000
     /* 560DA8 00660C28 70674400 */ .word __dt__25CTaskSimpleKillPedWithCarFv
     /* 560DAC 00660C2C 00BD4400 */ .word Clone__25CTaskSimpleKillPedWithCarCFv
-    /* 560DB0 00660C30 90FA1F00 */ .word func_001FFA90
-    /* 560DB4 00660C34 A0FA1F00 */ .word func_001FFAA0
-    /* 560DB8 00660C38 80BD4400 */ .word func_0044BD80
+    /* 560DB0 00660C30 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560DB4 00660C34 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560DB8 00660C38 80BD4400 */ .word GetTaskType__25CTaskSimpleKillPedWithCarCFv
     /* 560DBC 00660C3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560DC0 00660C40 90BD4400 */ .word func_0044BD90
+    /* 560DC0 00660C40 90BD4400 */ .word MakeAbortable__25CTaskSimpleKillPedWithCarFP4CPediPC6CEvent
     /* 560DC4 00660C44 00684400 */ .word func_00446800
-    /* 560DC8 00660C48 B0FA1F00 */ .word func_001FFAB0
+    /* 560DC8 00660C48 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 560DCC 00660C4C 00000000 */ .word 0x00000000
 enddlabel __vt__25CTaskSimpleKillPedWithCar

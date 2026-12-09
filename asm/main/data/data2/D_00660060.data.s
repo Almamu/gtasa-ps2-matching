@@ -7,5 +7,5 @@
 nonmatching D_00660060
 
 dlabel D_00660060
-    /* 5601E0 00660060 70B02B00 */ .word func_002BB070
+    /* 5601E0 00660060 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
 enddlabel D_00660060

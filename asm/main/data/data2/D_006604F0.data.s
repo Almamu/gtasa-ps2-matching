@@ -11,11 +11,11 @@ dlabel __vt__33CTaskComplexGoToBoatSteeringWheel
     /* 560674 006604F4 00000000 */ .word 0x00000000
     /* 560678 006604F8 70D34300 */ .word __dt__33CTaskComplexGoToBoatSteeringWheelFv
     /* 56067C 006604FC 70EA4300 */ .word func_0043EA70
-    /* 560680 00660500 70B02B00 */ .word func_002BB070
-    /* 560684 00660504 80B02B00 */ .word func_002BB080
-    /* 560688 00660508 B0EA4300 */ .word func_0043EAB0
+    /* 560680 00660500 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560684 00660504 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560688 00660508 B0EA4300 */ .word GetTaskType__33CTaskComplexGoToBoatSteeringWheelCFv
     /* 56068C 0066050C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560690 00660510 C0F71900 */ .word func_0019F7C0
+    /* 560690 00660510 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 560694 00660514 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560698 00660518 F0D34300 */ .word CreateNextSubTask__33CTaskComplexGoToBoatSteeringWheelFP4CPed
     /* 56069C 0066051C 80D44300 */ .word CreateFirstSubTask__33CTaskComplexGoToBoatSteeringWheelFP4CPed

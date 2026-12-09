@@ -238,7 +238,7 @@ glabel func_001F8AD0
     /* F8FB0 001F8E30 A8928424 */   addiu     $a0, $a0, %lo(D_005F92A8)
     /* F8FB4 001F8E34 2D804000 */  daddu      $s0, $v0, $zero
     /* F8FB8 001F8E38 90A08527 */  addiu      $a1, $gp, %gp_rel(D_00665280)
-    /* F8FBC 001F8E3C 40FE070C */  jal        func_001FF900
+    /* F8FBC 001F8E3C 40FE070C */  jal        CheckScriptVersion__11CTheScriptsFiPc
     /* F8FC0 001F8E40 2D200002 */   daddu     $a0, $s0, $zero
     /* F8FC4 001F8E44 6B00053C */  lui        $a1, %hi(ScriptSpace__11CTheScripts)
     /* F8FC8 001F8E48 0300023C */  lui        $v0, (0x30D40 >> 16)

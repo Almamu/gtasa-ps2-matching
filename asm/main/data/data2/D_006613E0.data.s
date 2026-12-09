@@ -11,11 +11,11 @@ dlabel __vt__18CTaskComplexWander
     /* 561564 006613E4 00000000 */ .word 0x00000000
     /* 561568 006613E8 80604500 */ .word __dt__18CTaskComplexWanderFv
     /* 56156C 006613EC 00000000 */ .word 0x00000000
-    /* 561570 006613F0 70B02B00 */ .word func_002BB070
-    /* 561574 006613F4 80B02B00 */ .word func_002BB080
-    /* 561578 006613F8 60F24400 */ .word func_0044F260
+    /* 561570 006613F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561574 006613F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561578 006613F8 60F24400 */ .word GetTaskType__18CTaskComplexWanderCFv
     /* 56157C 006613FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561580 00661400 C0F71900 */ .word func_0019F7C0
+    /* 561580 00661400 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561584 00661404 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561588 00661408 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 56158C 0066140C B0614500 */ .word CreateFirstSubTask__18CTaskComplexWanderFP4CPed

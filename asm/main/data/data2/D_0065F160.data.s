@@ -9,13 +9,13 @@ nonmatching __vt__22CTaskComplexUseGoggles
 dlabel __vt__22CTaskComplexUseGoggles
     /* 55F2E0 0065F160 00000000 */ .word 0x00000000
     /* 55F2E4 0065F164 00000000 */ .word 0x00000000
-    /* 55F2E8 0065F168 C0314200 */ .word func_004231C0
-    /* 55F2EC 0065F16C 20474200 */ .word func_00424720
-    /* 55F2F0 0065F170 70B02B00 */ .word func_002BB070
-    /* 55F2F4 0065F174 80B02B00 */ .word func_002BB080
-    /* 55F2F8 0065F178 50474200 */ .word func_00424750
+    /* 55F2E8 0065F168 C0314200 */ .word __dt__22CTaskComplexUseGogglesFv
+    /* 55F2EC 0065F16C 20474200 */ .word Clone__22CTaskComplexUseGogglesCFv
+    /* 55F2F0 0065F170 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55F2F4 0065F174 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55F2F8 0065F178 50474200 */ .word GetTaskType__22CTaskComplexUseGogglesCFv
     /* 55F2FC 0065F17C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F300 0065F180 20324200 */ .word func_00423220
+    /* 55F300 0065F180 20324200 */ .word MakeAbortable__22CTaskComplexUseGogglesFP4CPediPC6CEvent
     /* 55F304 0065F184 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F308 0065F188 40324200 */ .word CreateNextSubTask__22CTaskComplexUseGogglesFP4CPed
     /* 55F30C 0065F18C C0324200 */ .word CreateFirstSubTask__22CTaskComplexUseGogglesFP4CPed

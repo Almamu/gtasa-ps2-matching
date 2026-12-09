@@ -30,7 +30,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CF90 0065CE10 10421500 */ .word func_00154210
     /* 55CF94 0065CE14 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55CF98 0065CE18 10092700 */ .word RemoveLighting__8CVehicleFb
-    /* 55CF9C 0065CE1C C0EA1500 */ .word func_0015EAC0
+    /* 55CF9C 0065CE1C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55CFA0 0065CE20 B09F3C00 */ .word ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
     /* 55CFA4 0065CE24 90963C00 */ .word ProcessControlCollisionCheck__13CMonsterTruckFb
     /* 55CFA8 0065CE28 70511500 */ .word ProcessControlInputs__11CAutomobileFUc
@@ -38,7 +38,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFB0 0065CE30 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55CFB4 0065CE34 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 55CFB8 0065CE38 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
-    /* 55CFBC 0065CE3C 50541400 */ .word func_00145450
+    /* 55CFBC 0065CE3C 50541400 */ .word GetDooorAngleOpenRatio__11CAutomobileCF6eDoors
     /* 55CFC0 0065CE40 70541400 */ .word IsDoorReady__11CAutomobileCF6eDoors
     /* 55CFC4 0065CE44 F0541400 */ .word IsDoorFullyOpen__11CAutomobileCF6eDoors
     /* 55CFC8 0065CE48 70551400 */ .word func_00145570
@@ -52,19 +52,19 @@ dlabel __vt__13CMonsterTruck
     /* 55CFE8 0065CE68 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
     /* 55CFEC 0065CE6C A05A1500 */ .word func_00155AA0
     /* 55CFF0 0065CE70 C0601500 */ .word func_001560C0
-    /* 55CFF4 0065CE74 60A33C00 */ .word func_003CA360
+    /* 55CFF4 0065CE74 60A33C00 */ .word SetUpWheelColModel__13CMonsterTruckFP9CColModel
     /* 55CFF8 0065CE78 70A33C00 */ .word func_003CA370
-    /* 55CFFC 0065CE7C B0731500 */ .word func_001573B0
+    /* 55CFFC 0065CE7C B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
     /* 55D000 0065CE80 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
-    /* 55D004 0065CE84 20DD1300 */ .word func_0013DD20
+    /* 55D004 0065CE84 20DD1300 */ .word GetRideAnimData__8CVehicleFv
     /* 55D008 0065CE88 F0903C00 */ .word SetupSuspensionLines__13CMonsterTruckFv
     /* 55D00C 0065CE8C 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D010 0065CE90 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D014 0065CE94 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D018 0065CE98 F0B61500 */ .word func_0015B6F0
-    /* 55D01C 0065CE9C F0B11500 */ .word func_0015B1F0
+    /* 55D01C 0065CE9C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D020 0065CEA0 50701500 */ .word PlayCarHorn__11CAutomobileFv
-    /* 55D024 0065CEA4 F0E61500 */ .word func_0015E6F0
+    /* 55D024 0065CEA4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
     /* 55D028 0065CEA8 10661400 */ .word func_00146610
     /* 55D02C 0065CEAC 00BE1600 */ .word func_0016BE00
     /* 55D030 0065CEB0 90BF1600 */ .word func_0016BF90

@@ -11,12 +11,12 @@ dlabel __vt__26CTaskSimpleFightingControl
     /* 55F0F4 0065EF74 00000000 */ .word 0x00000000
     /* 55F0F8 0065EF78 20374000 */ .word __dt__26CTaskSimpleFightingControlFv
     /* 55F0FC 0065EF7C 20764100 */ .word func_00417620
-    /* 55F100 0065EF80 90FA1F00 */ .word func_001FFA90
-    /* 55F104 0065EF84 A0FA1F00 */ .word func_001FFAA0
-    /* 55F108 0065EF88 70764100 */ .word func_00417670
+    /* 55F100 0065EF80 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F104 0065EF84 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F108 0065EF88 70764100 */ .word GetTaskType__26CTaskSimpleFightingControlCFv
     /* 55F10C 0065EF8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F110 0065EF90 A0374000 */ .word func_004037A0
+    /* 55F110 0065EF90 A0374000 */ .word MakeAbortable__26CTaskSimpleFightingControlFP4CPediPC6CEvent
     /* 55F114 0065EF94 703B4000 */ .word ProcessPed__26CTaskSimpleFightingControlFP4CPed
-    /* 55F118 0065EF98 B0FA1F00 */ .word func_001FFAB0
+    /* 55F118 0065EF98 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F11C 0065EF9C 00000000 */ .word 0x00000000
 enddlabel __vt__26CTaskSimpleFightingControl

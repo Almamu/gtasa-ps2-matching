@@ -376,24 +376,23 @@ float CTaskComplexEvasiveDiveAndGetUp::ComputeTargetHeading() const
 CTask *CTaskComplexEvasiveDiveAndGetUp::CreateNextSubTask(CPed *pPed)
 {
     CTask *pNextSubTask = NULL;
+    // 0x445C50's order, and the heading worked out in floats in the ped
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_SIMPLE_GET_UP:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
+    case CTaskTypes::TASK_SIMPLE_ACHIEVE_HEADING:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_EVASIVE_DIVE);
         break;
-    case CTaskTypes::TASK_SIMPLE_PAUSE:
-    {
-        float fHeading = CGeneral::LimitRadianAngle(pPed->m_fCurrentHeading) - (double)HALFPI;
-        pPed->m_fCurrentHeading = fHeading;
-        pPed->m_fDesiredHeading = fHeading;
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GET_UP);
-        break;
-    }
     case CTaskTypes::TASK_SIMPLE_EVASIVE_DIVE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE);
         break;
-    case CTaskTypes::TASK_SIMPLE_ACHIEVE_HEADING:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_EVASIVE_DIVE);
+    case CTaskTypes::TASK_SIMPLE_PAUSE:
+        pPed->m_fCurrentHeading = CGeneral::LimitRadianAngle(pPed->m_fCurrentHeading);
+        pPed->m_fCurrentHeading -= HALFPI;
+        pPed->m_fDesiredHeading = pPed->m_fCurrentHeading;
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GET_UP);
+        break;
+    case CTaskTypes::TASK_SIMPLE_GET_UP:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
     }
     return pNextSubTask;
@@ -926,7 +925,7 @@ CTask *CTaskComplexWalkRoundCar::CreateFirstSubTask(CPed *pPed)
     if (m_iMoveState == PEDMOVE_WALK)
         iDuration = ms_iWalkRoundTimeWalking;
     if (m_pVehicle->m_pVehicleBeingTowed || m_pVehicle->m_pTowingVehicle)
-        iDuration = iDuration * WALK_ROUND_CAR_TOWING_TIME_SCALE;
+        iDuration *= WALK_ROUND_CAR_TOWING_TIME_SCALE;  // 0x447B8C
     m_timer.Set(CTimer::GetTimeInMilliseconds(), iDuration);
 
     m_VehiclePos = m_pVehicle->GetPosition();
@@ -938,13 +937,10 @@ CTask *CTaskComplexWalkRoundCar::CreateFirstSubTask(CPed *pPed)
     float l = vecToFirst.NormaliseAndMag();
     float dot = DotProduct(vecToFirst, pPed->GetMatrix().GetForward());
 
-    float mindist;
-    if (m_iMoveState == PEDMOVE_WALK)
-        mindist = WALK_ROUND_MIN_DIST_WALK;
-    else if (m_iMoveState == PEDMOVE_RUN)
-        mindist = WALK_ROUND_MIN_DIST_RUN;
-    else
-        mindist = WALK_ROUND_MIN_DIST_SPRINT;
+    // one ?: chain at 0x447AF0
+    float mindist = m_iMoveState == PEDMOVE_WALK  ? WALK_ROUND_MIN_DIST_WALK
+                    : m_iMoveState == PEDMOVE_RUN ? WALK_ROUND_MIN_DIST_RUN
+                                                  : WALK_ROUND_MIN_DIST_SPRINT;
 
     if (pPed->IsPlayer())
     {
@@ -957,8 +953,10 @@ CTask *CTaskComplexWalkRoundCar::CreateFirstSubTask(CPed *pPed)
 
     // Android's local (a const float in libGTASA's DWARF), which PC reads from .rdata (86f424), not the shared zero, as
     // CTaskComplexWalkRoundObject's min_dot (was fConst_86f424)
-    static const float min_dot = 0.0f;
-    if (!(m_pVehicle->m_nVehicleFlags.bIsBig) && l > mindist && distToClosestSide > mindist && dot > min_dot)
+    // the PS2 reads it from .rodata too (0x447D3C: 651290), declared here and defined after the function
+    extern const float WalkRoundCar_min_dot;
+    if (!(m_pVehicle->m_nVehicleFlags.bIsBig) && l > mindist && distToClosestSide > mindist &&
+        dot > WalkRoundCar_min_dot)
         return CreateRouteTask(pPed);
     else
     {
@@ -971,6 +969,8 @@ CTask *CTaskComplexWalkRoundCar::CreateFirstSubTask(CPed *pPed)
         return new CTaskSimpleAchieveHeading(fTargetHeading, 1.0f, WALK_ROUND_HEADING_TOLERANCE);
     }
 }
+
+const float WalkRoundCar_min_dot = 0.0f;
 
 CTask *CTaskComplexWalkRoundCar::ControlSubTask(CPed *pPed)
 {
@@ -1209,10 +1209,14 @@ CTask *CTaskComplexWalkRoundBuildingAttempt::CreateNextSubTask(CPed *pPed)
         pPed->m_nPedFlags.bIgnoreHeightCheckOnGotoPointTask = false;
         return pNextSubTask;
     }
+    // 0x448D10's order
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_SIMPLE_HIT_WALL:
+    case CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, NULL);
+        break;
     case CTaskTypes::TASK_SIMPLE_SCRATCH_HEAD:
+    case CTaskTypes::TASK_SIMPLE_HIT_WALL:
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
         if (m_bRouteComplete)
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_ACHIEVE_HEADING, pPed);
@@ -1227,9 +1231,6 @@ CTask *CTaskComplexWalkRoundBuildingAttempt::CreateNextSubTask(CPed *pPed)
         break;
     case CTaskTypes::TASK_SIMPLE_ACHIEVE_HEADING:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE, NULL);
-        break;
-    case CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, NULL);
         break;
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         pPed->m_nPedFlags.bIgnoreHeightCheckOnGotoPointTask = false;
@@ -1574,15 +1575,9 @@ CTask *CTaskComplexWalkRoundObject::CreateNextSubTask(CPed *pPed)
 {
     CTask *pNextSubTask = NULL;
     if (!m_pObject)
-        return NULL;
+        return CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);  // 0x44A3A0
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
-        // RV (#3296): libGTASA inlines CreateRouteTask in this case (2292, Android's `return CreateRouteTask(pPed);`),
-        // but PC goes through CreateSubTask: CreateRouteTask gives other bytes (657220 differs) (inl, 2026-11-21)
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE, pPed);
-        break;
-
     case CTaskTypes::TASK_SIMPLE_ACHIEVE_HEADING:
         if (m_pPointRoute->GetSize())
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE, pPed);
@@ -1606,6 +1601,12 @@ CTask *CTaskComplexWalkRoundObject::CreateNextSubTask(CPed *pPed)
         }
         break;
 
+    // after the heading on the PS2 (0x44A3A0), which calls CreateRouteTask here (as Android's
+    // `return CreateRouteTask(pPed);`, where PC goes through CreateSubTask)
+    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
+        pNextSubTask = CreateRouteTask(pPed);
+        break;
+
     case CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
@@ -1622,7 +1623,7 @@ CTask *CTaskComplexWalkRoundObject::CreateNextSubTask(CPed *pPed)
 CTask *CTaskComplexWalkRoundObject::CreateFirstSubTask(CPed *pPed)
 {
     if (!m_pObject)
-        return NULL;
+        return CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);  // 0x44A5E0
     else
     {
         m_pPointRoute->Clear();
@@ -1640,19 +1641,17 @@ CTask *CTaskComplexWalkRoundObject::CreateFirstSubTask(CPed *pPed)
 
         CVector vecToFirst = m_pPointRoute->Get(0) - pPed->GetPosition();
         float l = vecToFirst.NormaliseAndMag();
+        // the PS2 reads it from .rodata (0x44A800: 6512c0), declared here and defined after the function
+        extern const float WalkRoundObject_min_dot;
         float dot = DotProduct(vecToFirst, pPed->GetMatrix().GetForward());
-        static const float min_dot = 0.0f;
-        float mindist;
-        if (m_iMoveState == PEDMOVE_WALK)
-            mindist = WALK_ROUND_MIN_DIST_WALK;
-        else if (m_iMoveState == PEDMOVE_RUN)
-            mindist = WALK_ROUND_MIN_DIST_RUN;
-        else
-            mindist = WALK_ROUND_MIN_DIST_SPRINT;
+        // one ?: chain at 0x44A5E0
+        float mindist = m_iMoveState == PEDMOVE_WALK  ? WALK_ROUND_MIN_DIST_WALK
+                        : m_iMoveState == PEDMOVE_RUN ? WALK_ROUND_MIN_DIST_RUN
+                                                      : WALK_ROUND_MIN_DIST_SPRINT;
         // RV (#3296): libGTASA inlines CreateRouteTask in this return (2348, Android's `return CreateRouteTask(pPed);`),
         // but PC goes through CreateSubTask: CreateRouteTask gives other bytes (657380 differs) (inl, 2026-11-21)
-        if (l > mindist && distToClosestSide > mindist && dot > min_dot)
-            return CreateSubTask(CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE, pPed);
+        if (l > mindist && distToClosestSide > mindist && dot > WalkRoundObject_min_dot)
+            return CreateRouteTask(pPed);  // the PS2 calls it (0x44A828)
         else
         {
             CVector w;
@@ -1663,6 +1662,8 @@ CTask *CTaskComplexWalkRoundObject::CreateFirstSubTask(CPed *pPed)
         }
     }
 }
+
+const float WalkRoundObject_min_dot = 0.0f;
 
 CTask *CTaskComplexWalkRoundObject::CreateRouteTask(const CPed *pPed) const
 {

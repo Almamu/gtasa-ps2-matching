@@ -418,7 +418,7 @@ glabel func_00302BA0
     /* 2032F0 00303170 2D400000 */   daddu     $t0, $zero, $zero
     /* 2032F4 00303174 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 2032F8 00303178 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 2032FC 0030317C 8CA70F0C */  jal        func_003E9E30
+    /* 2032FC 0030317C 8CA70F0C */  jal        __dt__22CEventHitByWaterCannonFv
     /* 203300 00303180 20001424 */   addiu     $s4, $zero, 0x20
     /* 203304 00303184 00000000 */  nop
   .L00303188:

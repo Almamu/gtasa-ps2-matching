@@ -11,13 +11,13 @@ dlabel __vt__25CTaskComplexPolicePursuit
     /* 5618E4 00661764 00000000 */ .word 0x00000000
     /* 5618E8 00661768 40C84600 */ .word __dt__25CTaskComplexPolicePursuitFv
     /* 5618EC 0066176C B0174700 */ .word Clone__25CTaskComplexPolicePursuitCFv
-    /* 5618F0 00661770 70B02B00 */ .word func_002BB070
-    /* 5618F4 00661774 80B02B00 */ .word func_002BB080
-    /* 5618F8 00661778 50184700 */ .word func_00471850
+    /* 5618F0 00661770 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5618F4 00661774 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5618F8 00661778 50184700 */ .word GetTaskType__25CTaskComplexPolicePursuitCFv
     /* 5618FC 0066177C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561900 00661780 E0C84600 */ .word MakeAbortable__25CTaskComplexPolicePursuitFP4CPediPC6CEvent
     /* 561904 00661784 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 561908 00661788 00C94600 */ .word func_0046C900
+    /* 561908 00661788 00C94600 */ .word CreateNextSubTask__25CTaskComplexPolicePursuitFP4CPed
     /* 56190C 0066178C 10C94600 */ .word CreateFirstSubTask__25CTaskComplexPolicePursuitFP4CPed
     /* 561910 00661790 90C94600 */ .word ControlSubTask__25CTaskComplexPolicePursuitFP4CPed
     /* 561914 00661794 00000000 */ .word 0x00000000

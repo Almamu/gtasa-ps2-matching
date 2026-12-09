@@ -11,12 +11,12 @@ dlabel __vt__28CTaskSimpleCarSlowDragPedOut
     /* 560824 006606A4 00000000 */ .word 0x00000000
     /* 560828 006606A8 A0AA4300 */ .word func_0043AAA0
     /* 56082C 006606AC 50ED4300 */ .word Clone__28CTaskSimpleCarSlowDragPedOutCFv
-    /* 560830 006606B0 90FA1F00 */ .word func_001FFA90
-    /* 560834 006606B4 A0FA1F00 */ .word func_001FFAA0
-    /* 560838 006606B8 A0ED4300 */ .word func_0043EDA0
+    /* 560830 006606B0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560834 006606B4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560838 006606B8 A0ED4300 */ .word GetTaskType__28CTaskSimpleCarSlowDragPedOutCFv
     /* 56083C 006606BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560840 006606C0 40AB4300 */ .word MakeAbortable__28CTaskSimpleCarSlowDragPedOutFP4CPediPC6CEvent
-    /* 560844 006606C4 E0AB4300 */ .word func_0043ABE0
+    /* 560844 006606C4 E0AB4300 */ .word ProcessPed__28CTaskSimpleCarSlowDragPedOutFP4CPed
     /* 560848 006606C8 A0AD4300 */ .word SetPedPosition__28CTaskSimpleCarSlowDragPedOutFP4CPed
     /* 56084C 006606CC 00000000 */ .word 0x00000000
 enddlabel __vt__28CTaskSimpleCarSlowDragPedOut

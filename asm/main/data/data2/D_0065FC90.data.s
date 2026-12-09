@@ -11,12 +11,12 @@ dlabel __vt__22CTaskSimpleOnEscalator
     /* 55FE14 0065FC94 00000000 */ .word 0x00000000
     /* 55FE18 0065FC98 905C4200 */ .word func_00425C90
     /* 55FE1C 0065FC9C F05C4200 */ .word func_00425CF0
-    /* 55FE20 0065FCA0 90FA1F00 */ .word func_001FFA90
-    /* 55FE24 0065FCA4 A0FA1F00 */ .word func_001FFAA0
-    /* 55FE28 0065FCA8 505D4200 */ .word func_00425D50
+    /* 55FE20 0065FCA0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55FE24 0065FCA4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55FE28 0065FCA8 505D4200 */ .word GetTaskType__22CTaskSimpleOnEscalatorCFv
     /* 55FE2C 0065FCAC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FE30 0065FCB0 605D4200 */ .word func_00425D60
     /* 55FE34 0065FCB4 908E4100 */ .word ProcessPed__22CTaskSimpleOnEscalatorFP4CPed
-    /* 55FE38 0065FCB8 B0FA1F00 */ .word func_001FFAB0
+    /* 55FE38 0065FCB8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FE3C 0065FCBC 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskSimpleOnEscalator

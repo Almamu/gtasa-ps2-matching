@@ -11,15 +11,15 @@ dlabel __vt__42CTaskComplexDiveFromAttachedEntityAndGetUp
     /* 560C04 00660A84 00000000 */ .word 0x00000000
     /* 560C08 00660A88 F0B74400 */ .word __dt__42CTaskComplexDiveFromAttachedEntityAndGetUpFv
     /* 560C0C 00660A8C 90B84400 */ .word Clone__42CTaskComplexDiveFromAttachedEntityAndGetUpCFv
-    /* 560C10 00660A90 70B02B00 */ .word func_002BB070
-    /* 560C14 00660A94 80B02B00 */ .word func_002BB080
-    /* 560C18 00660A98 40B94400 */ .word func_0044B940
+    /* 560C10 00660A90 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560C14 00660A94 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560C18 00660A98 40B94400 */ .word GetTaskType__42CTaskComplexDiveFromAttachedEntityAndGetUpCFv
     /* 560C1C 00660A9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560C20 00660AA0 D05B4400 */ .word MakeAbortable__31CTaskComplexEvasiveDiveAndGetUpFP4CPediPC6CEvent
     /* 560C24 00660AA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 560C28 00660AA8 90AF4400 */ .word func_0044AF90
+    /* 560C28 00660AA8 90AF4400 */ .word CreateNextSubTask__42CTaskComplexDiveFromAttachedEntityAndGetUpFP4CPed
     /* 560C2C 00660AAC 20B14400 */ .word CreateFirstSubTask__42CTaskComplexDiveFromAttachedEntityAndGetUpFP4CPed
-    /* 560C30 00660AB0 20B44400 */ .word func_0044B420
+    /* 560C30 00660AB0 20B44400 */ .word ControlSubTask__42CTaskComplexDiveFromAttachedEntityAndGetUpFP4CPed
     /* 560C34 00660AB4 00000000 */ .word 0x00000000
     /* 560C38 00660AB8 00000000 */ .word 0x00000000
     /* 560C3C 00660ABC 00000000 */ .word 0x00000000

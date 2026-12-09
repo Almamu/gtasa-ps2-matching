@@ -10,21 +10,21 @@ dlabel __vt__22CEventVehicleCollision
     /* 55E800 0065E680 00000000 */ .word 0x00000000
     /* 55E804 0065E684 00000000 */ .word 0x00000000
     /* 55E808 0065E688 F0073E00 */ .word __dt__22CEventVehicleCollisionFv
-    /* 55E80C 0065E68C 70D43E00 */ .word func_003ED470
-    /* 55E810 0065E690 80D43E00 */ .word func_003ED480
-    /* 55E814 0065E694 90D43E00 */ .word func_003ED490
+    /* 55E80C 0065E68C 70D43E00 */ .word GetEventType__22CEventVehicleCollisionCFv
+    /* 55E810 0065E690 80D43E00 */ .word GetEventPriority__22CEventVehicleCollisionCFv
+    /* 55E814 0065E694 90D43E00 */ .word GetLifeTime__22CEventVehicleCollisionCFv
     /* 55E818 0065E698 A0D43E00 */ .word func_003ED4A0
     /* 55E81C 0065E69C 80083E00 */ .word AffectsPed__22CEventVehicleCollisionCFP4CPed
-    /* 55E820 0065E6A0 A0F31300 */ .word func_0013F3A0
-    /* 55E824 0065E6A4 B0F31300 */ .word func_0013F3B0
+    /* 55E820 0065E6A0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E824 0065E6A4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E828 0065E6A8 C0F31300 */ .word nullsub_479__Fv
-    /* 55E82C 0065E6AC B0821A00 */ .word func_001A82B0
-    /* 55E830 0065E6B0 C0821A00 */ .word func_001A82C0
-    /* 55E834 0065E6B4 70083E00 */ .word func_003E0870
-    /* 55E838 0065E6B8 D0F91900 */ .word func_0019F9D0
-    /* 55E83C 0065E6BC 20F41300 */ .word func_0013F420
+    /* 55E82C 0065E6AC B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55E830 0065E6B0 C0821A00 */ .word GetSourceEntity__6CEventCFv
+    /* 55E834 0065E6B4 70083E00 */ .word TakesPriorityOver__22CEventVehicleCollisionCFRC6CEvent
+    /* 55E838 0065E6B8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E83C 0065E6BC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E840 0065E6C0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E844 0065E6C4 30F41300 */ .word func_0013F430
+    /* 55E844 0065E6C4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55E848 0065E6C8 00000000 */ .word 0x00000000
     /* 55E84C 0065E6CC 00000000 */ .word 0x00000000
 enddlabel __vt__22CEventVehicleCollision

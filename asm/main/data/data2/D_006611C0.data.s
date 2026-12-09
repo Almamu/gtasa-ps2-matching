@@ -11,16 +11,16 @@ dlabel __vt__28CTaskComplexWanderProstitute
     /* 561344 006611C4 00000000 */ .word 0x00000000
     /* 561348 006611C8 C0DB4500 */ .word func_0045DBC0
     /* 56134C 006611CC 30DC4500 */ .word func_0045DC30
-    /* 561350 006611D0 70B02B00 */ .word func_002BB070
-    /* 561354 006611D4 80B02B00 */ .word func_002BB080
-    /* 561358 006611D8 60F24400 */ .word func_0044F260
+    /* 561350 006611D0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561354 006611D4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561358 006611D8 60F24400 */ .word GetTaskType__18CTaskComplexWanderCFv
     /* 56135C 006611DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561360 006611E0 C0F71900 */ .word func_0019F7C0
+    /* 561360 006611E0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561364 006611E4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561368 006611E8 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed
-    /* 56136C 006611EC 80A14500 */ .word func_0045A180
+    /* 56136C 006611EC 80A14500 */ .word CreateFirstSubTask__28CTaskComplexWanderProstituteFP4CPed
     /* 561370 006611F0 A0684500 */ .word ControlSubTask__18CTaskComplexWanderFP4CPed
-    /* 561374 006611F4 80DC4500 */ .word func_0045DC80
+    /* 561374 006611F4 80DC4500 */ .word GetWanderType__28CTaskComplexWanderProstituteCFv
     /* 561378 006611F8 90A14500 */ .word ScanForStuff__28CTaskComplexWanderProstituteFP4CPed
     /* 56137C 006611FC 206F4500 */ .word UpdateDir__18CTaskComplexWanderFPC4CPed
     /* 561380 00661200 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc

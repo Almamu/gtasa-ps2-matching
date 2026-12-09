@@ -9,11 +9,11 @@ nonmatching __vt__49CTaskComplexObserveTrafficLightsAndAchieveHeading
 dlabel __vt__49CTaskComplexObserveTrafficLightsAndAchieveHeading
     /* 55FA50 0065F8D0 00000000 */ .word 0x00000000
     /* 55FA54 0065F8D4 00000000 */ .word 0x00000000
-    /* 55FA58 0065F8D8 F0CA4100 */ .word func_0041CAF0
-    /* 55FA5C 0065F8DC 00554200 */ .word func_00425500
-    /* 55FA60 0065F8E0 70B02B00 */ .word func_002BB070
-    /* 55FA64 0065F8E4 80B02B00 */ .word func_002BB080
-    /* 55FA68 0065F8E8 40554200 */ .word func_00425540
+    /* 55FA58 0065F8D8 F0CA4100 */ .word __dt__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFv
+    /* 55FA5C 0065F8DC 00554200 */ .word Clone__49CTaskComplexObserveTrafficLightsAndAchieveHeadingCFv
+    /* 55FA60 0065F8E0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FA64 0065F8E4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FA68 0065F8E8 40554200 */ .word GetTaskType__49CTaskComplexObserveTrafficLightsAndAchieveHeadingCFv
     /* 55FA6C 0065F8EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FA70 0065F8F0 50554200 */ .word func_00425550
     /* 55FA74 0065F8F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

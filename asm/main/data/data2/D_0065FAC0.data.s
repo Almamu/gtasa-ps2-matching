@@ -9,14 +9,14 @@ nonmatching __vt__21CTaskSimpleDrownInCar
 dlabel __vt__21CTaskSimpleDrownInCar
     /* 55FC40 0065FAC0 00000000 */ .word 0x00000000
     /* 55FC44 0065FAC4 00000000 */ .word 0x00000000
-    /* 55FC48 0065FAC8 A0A34100 */ .word func_0041A3A0
-    /* 55FC4C 0065FACC 90584200 */ .word func_00425890
-    /* 55FC50 0065FAD0 90FA1F00 */ .word func_001FFA90
-    /* 55FC54 0065FAD4 A0FA1F00 */ .word func_001FFAA0
-    /* 55FC58 0065FAD8 C0584200 */ .word func_004258C0
+    /* 55FC48 0065FAC8 A0A34100 */ .word __dt__21CTaskSimpleDrownInCarFv
+    /* 55FC4C 0065FACC 90584200 */ .word Clone__21CTaskSimpleDrownInCarCFv
+    /* 55FC50 0065FAD0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55FC54 0065FAD4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55FC58 0065FAD8 C0584200 */ .word GetTaskType__21CTaskSimpleDrownInCarCFv
     /* 55FC5C 0065FADC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FC60 0065FAE0 D0584200 */ .word func_004258D0
+    /* 55FC60 0065FAE0 D0584200 */ .word MakeAbortable__21CTaskSimpleDrownInCarFP4CPediPC6CEvent
     /* 55FC64 0065FAE4 00A44100 */ .word ProcessPed__21CTaskSimpleDrownInCarFP4CPed
-    /* 55FC68 0065FAE8 B0FA1F00 */ .word func_001FFAB0
+    /* 55FC68 0065FAE8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FC6C 0065FAEC 00000000 */ .word 0x00000000
 enddlabel __vt__21CTaskSimpleDrownInCar

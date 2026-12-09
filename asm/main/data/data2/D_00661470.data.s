@@ -11,11 +11,11 @@ dlabel __vt__28CTaskComplexFollowPointRoute
     /* 5615F4 00661474 00000000 */ .word 0x00000000
     /* 5615F8 00661478 901F4500 */ .word __dt__28CTaskComplexFollowPointRouteFv
     /* 5615FC 0066147C 20E14500 */ .word Clone__28CTaskComplexFollowPointRouteCFv
-    /* 561600 00661480 70B02B00 */ .word func_002BB070
-    /* 561604 00661484 80B02B00 */ .word func_002BB080
-    /* 561608 00661488 90E14500 */ .word func_0045E190
+    /* 561600 00661480 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561604 00661484 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561608 00661488 90E14500 */ .word GetTaskType__28CTaskComplexFollowPointRouteCFv
     /* 56160C 0066148C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561610 00661490 10204500 */ .word func_00452010
+    /* 561610 00661490 10204500 */ .word MakeAbortable__28CTaskComplexFollowPointRouteFP4CPediPC6CEvent
     /* 561614 00661494 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561618 00661498 A0294500 */ .word CreateNextSubTask__28CTaskComplexFollowPointRouteFP4CPed
     /* 56161C 0066149C 602E4500 */ .word func_00452E60

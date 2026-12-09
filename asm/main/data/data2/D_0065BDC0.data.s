@@ -9,22 +9,22 @@ nonmatching __vt__32CEventPlayerCommandToGroupAttack
 dlabel __vt__32CEventPlayerCommandToGroupAttack
     /* 55BF40 0065BDC0 00000000 */ .word 0x00000000
     /* 55BF44 0065BDC4 00000000 */ .word 0x00000000
-    /* 55BF48 0065BDC8 60771A00 */ .word func_001A7760
-    /* 55BF4C 0065BDCC 80811A00 */ .word func_001A8180
-    /* 55BF50 0065BDD0 90811A00 */ .word func_001A8190
-    /* 55BF54 0065BDD4 50811A00 */ .word func_001A8150
+    /* 55BF48 0065BDC8 60771A00 */ .word __dt__32CEventPlayerCommandToGroupAttackFv
+    /* 55BF4C 0065BDCC 80811A00 */ .word GetEventType__32CEventPlayerCommandToGroupAttackCFv
+    /* 55BF50 0065BDD0 90811A00 */ .word GetEventPriority__32CEventPlayerCommandToGroupAttackCFv
+    /* 55BF54 0065BDD4 50811A00 */ .word GetLifeTime__26CEventPlayerCommandToGroupCFv
     /* 55BF58 0065BDD8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55BF5C 0065BDDC 60811A00 */ .word func_001A8160
+    /* 55BF5C 0065BDDC 60811A00 */ .word AffectsPed__26CEventPlayerCommandToGroupCFP4CPed
     /* 55BF60 0065BDE0 10B93E00 */ .word AffectsPedGroup__32CEventPlayerCommandToGroupAttackCFP9CPedGroup
-    /* 55BF64 0065BDE4 B0F31300 */ .word func_0013F3B0
+    /* 55BF64 0065BDE4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55BF68 0065BDE8 C0F31300 */ .word nullsub_479__Fv
-    /* 55BF6C 0065BDEC 90F31300 */ .word func_0013F390
-    /* 55BF70 0065BDF0 70811A00 */ .word func_001A8170
-    /* 55BF74 0065BDF4 00B93E00 */ .word func_003EB900
-    /* 55BF78 0065BDF8 D0F91900 */ .word func_0019F9D0
-    /* 55BF7C 0065BDFC 20F41300 */ .word func_0013F420
+    /* 55BF6C 0065BDEC 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 55BF70 0065BDF0 70811A00 */ .word GetSourceEntity__26CEventPlayerCommandToGroupCFv
+    /* 55BF74 0065BDF4 00B93E00 */ .word TakesPriorityOver__26CEventPlayerCommandToGroupCFRC6CEvent
+    /* 55BF78 0065BDF8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55BF7C 0065BDFC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55BF80 0065BE00 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55BF84 0065BE04 30F41300 */ .word func_0013F430
+    /* 55BF84 0065BE04 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55BF88 0065BE08 A0811A00 */ .word CloneEditable__32CEventPlayerCommandToGroupAttackCFv
     /* 55BF8C 0065BE0C 00000000 */ .word 0x00000000
 enddlabel __vt__32CEventPlayerCommandToGroupAttack

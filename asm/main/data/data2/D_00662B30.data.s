@@ -11,11 +11,11 @@ dlabel __vt__28CTaskComplexWalkAlongsidePed
     /* 562CB4 00662B34 00000000 */ .word 0x00000000
     /* 562CB8 00662B38 B0BB4E00 */ .word func_004EBBB0
     /* 562CBC 00662B3C 70D84E00 */ .word Clone__28CTaskComplexWalkAlongsidePedCFv
-    /* 562CC0 00662B40 70B02B00 */ .word func_002BB070
-    /* 562CC4 00662B44 80B02B00 */ .word func_002BB080
-    /* 562CC8 00662B48 20D94E00 */ .word func_004ED920
+    /* 562CC0 00662B40 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562CC4 00662B44 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562CC8 00662B48 20D94E00 */ .word GetTaskType__28CTaskComplexWalkAlongsidePedCFv
     /* 562CCC 00662B4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562CD0 00662B50 40BC4E00 */ .word func_004EBC40
+    /* 562CD0 00662B50 40BC4E00 */ .word MakeAbortable__28CTaskComplexWalkAlongsidePedFP4CPediPC6CEvent
     /* 562CD4 00662B54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562CD8 00662B58 D0BC4E00 */ .word CreateNextSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
     /* 562CDC 00662B5C 60BC4E00 */ .word CreateFirstSubTask__28CTaskComplexWalkAlongsidePedFP4CPed

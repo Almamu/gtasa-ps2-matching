@@ -9,15 +9,15 @@ nonmatching __vt__23CTaskComplexFallToDeath
 dlabel __vt__23CTaskComplexFallToDeath
     /* 5625D0 00662450 00000000 */ .word 0x00000000
     /* 5625D4 00662454 00000000 */ .word 0x00000000
-    /* 5625D8 00662458 60584C00 */ .word func_004C5860
+    /* 5625D8 00662458 60584C00 */ .word __dt__23CTaskComplexFallToDeathFv
     /* 5625DC 0066245C C0DF4C00 */ .word Clone__23CTaskComplexFallToDeathCFv
-    /* 5625E0 00662460 70B02B00 */ .word func_002BB070
-    /* 5625E4 00662464 80B02B00 */ .word func_002BB080
-    /* 5625E8 00662468 20E04C00 */ .word func_004CE020
+    /* 5625E0 00662460 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5625E4 00662464 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5625E8 00662468 20E04C00 */ .word GetTaskType__23CTaskComplexFallToDeathCFv
     /* 5625EC 0066246C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5625F0 00662470 C0584C00 */ .word MakeAbortable__23CTaskComplexFallToDeathFP4CPediPC6CEvent
     /* 5625F4 00662474 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5625F8 00662478 A05A4C00 */ .word func_004C5AA0
+    /* 5625F8 00662478 A05A4C00 */ .word CreateNextSubTask__23CTaskComplexFallToDeathFP4CPed
     /* 5625FC 0066247C 50594C00 */ .word CreateFirstSubTask__23CTaskComplexFallToDeathFP4CPed
     /* 562600 00662480 F05C4C00 */ .word ControlSubTask__23CTaskComplexFallToDeathFP4CPed
     /* 562604 00662484 00000000 */ .word 0x00000000

@@ -9,15 +9,15 @@ nonmatching __vt__39CTaskComplexGoToPointAndStandStillTimed
 dlabel __vt__39CTaskComplexGoToPointAndStandStillTimed
     /* 5616B0 00661530 00000000 */ .word 0x00000000
     /* 5616B4 00661534 00000000 */ .word 0x00000000
-    /* 5616B8 00661538 60114500 */ .word func_00451160
+    /* 5616B8 00661538 60114500 */ .word __dt__39CTaskComplexGoToPointAndStandStillTimedFv
     /* 5616BC 0066153C C0E24500 */ .word func_0045E2C0
-    /* 5616C0 00661540 70B02B00 */ .word func_002BB070
-    /* 5616C4 00661544 80B02B00 */ .word func_002BB080
-    /* 5616C8 00661548 B0E24500 */ .word func_0045E2B0
+    /* 5616C0 00661540 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5616C4 00661544 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5616C8 00661548 B0E24500 */ .word GetTaskType__34CTaskComplexGoToPointAndStandStillCFv
     /* 5616CC 0066154C A0134500 */ .word StopTimer__39CTaskComplexGoToPointAndStandStillTimedFPC6CEvent
     /* 5616D0 00661550 C0114500 */ .word MakeAbortable__39CTaskComplexGoToPointAndStandStillTimedFP4CPediPC6CEvent
     /* 5616D4 00661554 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5616D8 00661558 400A4500 */ .word func_00450A40
+    /* 5616D8 00661558 400A4500 */ .word CreateNextSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
     /* 5616DC 0066155C 80124500 */ .word CreateFirstSubTask__39CTaskComplexGoToPointAndStandStillTimedFP4CPed
     /* 5616E0 00661560 B0124500 */ .word ControlSubTask__39CTaskComplexGoToPointAndStandStillTimedFP4CPed
     /* 5616E4 00661564 00000000 */ .word 0x00000000

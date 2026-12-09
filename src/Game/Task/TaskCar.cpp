@@ -280,19 +280,22 @@ bool CTaskComplexEnterCar::MakeAbortable(CPed *pPed, const int iPriority, const 
 
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
     {
-        m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
         {
             CTaskSimpleStandStill taskStandStill(-1, false, false, 8.0f);
             taskStandStill.ProcessPed(pPed);
-            if (m_iTargetDoor)
+            // 0x426740 tests the door it passes, and the priority it was given
+            const int iTargetDoor = m_iTargetDoor;
+            if (iTargetDoor)
             {
-                CTaskSimpleCarSetPedOut taskSetPedOut(m_pTargetVehicle, m_iTargetDoor, false);
+                CTaskSimpleCarSetPedOut taskSetPedOut(m_pTargetVehicle, iTargetDoor, false);
                 taskSetPedOut.ProcessPed(pPed);
             }
-            if (m_iTargetDoor && CCarEnterExit::CarHasDoorToClose(*m_pTargetVehicle, m_iTargetDoor))
+            const int iDoorToClose = m_iTargetDoor;
+            if (iDoorToClose && CCarEnterExit::CarHasDoorToClose(*m_pTargetVehicle, iDoorToClose))
             {
                 CTaskSimpleCarCloseDoorFromOutside taskCloseDoor(m_pTargetVehicle, m_iTargetDoor, NULL);
-                taskCloseDoor.MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+                taskCloseDoor.MakeAbortable(pPed, iPriority, pEvent);
             }
         }
         return true;
@@ -1392,7 +1395,9 @@ CTask *CTaskComplexDragPedFromCar::CreateFirstSubTask(CPed *pPed)
     if (m_pTargetPed && m_pTargetPed->m_pMyVehicle && m_pTargetPed->m_nPedFlags.bInVehicle &&
         (m_pTargetPed->m_pMyVehicle->IsPassenger(m_pTargetPed) || m_pTargetPed->m_pMyVehicle->IsDriver(m_pTargetPed)))
     {
-        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        // 0x42A1F0: if (p) TIDYREF, and the handling flags read as a word
+        if (m_pTargetVehicle)
+            TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
         m_pTargetVehicle = m_pTargetPed->m_pMyVehicle;
         REGREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
         if (m_pTargetVehicle->pDriver == m_pTargetPed)
@@ -1403,7 +1408,7 @@ CTask *CTaskComplexDragPedFromCar::CreateFirstSubTask(CPed *pPed)
         m_bQuitAfterDraggingPedOut = true;
         if (m_pTargetVehicle)
         {
-            if (m_pTargetVehicle->pHandling->bTandemSeating ||
+            if ((m_pTargetVehicle->pHandling->mFlags & MF_TANDEM_SEATING) ||
                 m_pTargetPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
                 m_pTargetPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE)
                 m_iTargetSeat = 0;
@@ -1795,14 +1800,14 @@ CTask *CTaskComplexLeaveCarAsPassengerWait::CreateNextSubTask(CPed *pPed)
     CTask *p = NULL;
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_SIMPLE_CAR_DRIVE:
-        p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
-    case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
+    case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:  // 0x42B7D0's order
         if (m_pTargetVehicle)
             p = CreateSubTask(CTaskTypes::TASK_SIMPLE_GO_TO_POINT, pPed);
         else
             p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        break;
+    case CTaskTypes::TASK_SIMPLE_CAR_DRIVE:
+        p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
         p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
@@ -1824,11 +1829,20 @@ CTask *CTaskComplexLeaveCarAsPassengerWait::CreateFirstSubTask(CPed *pPed)
 CTask *CTaskComplexLeaveCarAsPassengerWait::ControlSubTask(CPed *pPed)
 {
     CTask *pReturnTask = m_pSubTask;
-    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE)
+    // 0x42B910: a switch, with empty cases for leaving and walking
+    switch (m_pSubTask->GetTaskType())
+    {
+    case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
+        break;
+    case CTaskTypes::TASK_SIMPLE_CAR_DRIVE:
     {
         CPed *pFirstPassenger = GetNextPassengerToLeave();
         if (pFirstPassenger == pPed && m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
             pReturnTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
+        break;
+    }
+    case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
+        break;
     }
     return pReturnTask;
 }
@@ -2110,16 +2124,16 @@ bool CTaskComplexLeaveCar::MakeAbortable(CPed *pPed, const int iPriority, const 
 {
     if (m_pTargetVehicle == NULL)
         return true;
-    if (iPriority == ABORT_PRIORITY_IMMEDIATE)
+    if (iPriority == ABORT_PRIORITY_IMMEDIATE)  // 0x42C7E0 passes the priority it was given on
     {
-        m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
         if (pPed->m_nPedFlags.bInVehicle)
         {
             // the original tests the door here too, though ComputeTargetDoor does
             if (m_iTargetDoor == 0)
                 ComputeTargetDoor(pPed);
             CTaskSimpleCarCloseDoorFromOutside taskCloseDoor(m_pTargetVehicle, m_iTargetDoor, NULL);
-            taskCloseDoor.MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+            taskCloseDoor.MakeAbortable(pPed, iPriority, pEvent);
             CTaskSimpleCarSetPedOut task(m_pTargetVehicle, m_iTargetDoor, m_bSensibleLeaveCar);
             task.ProcessPed(pPed);
         }
@@ -2129,85 +2143,85 @@ bool CTaskComplexLeaveCar::MakeAbortable(CPed *pPed, const int iPriority, const 
         m_nNumGettingInSet = 0;
         return true;
     }
-    else if (iPriority == ABORT_PRIORITY_URGENT)
+    // 0x42C7E0: an if of its own for each subtask, each testing the priority again
+    if (iPriority == ABORT_PRIORITY_URGENT && m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_DIE)
     {
-        if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_DIE)
+        // never true: the subtask is a TASK_SIMPLE_DIE
+        if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED)
+            return false;
+        const bool bAborted = m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
+        if (bAborted)
         {
-            // always true: the subtask is a TASK_SIMPLE_DIE
-            if (m_pSubTask->GetTaskType() != CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED)
-            {
-                const bool bAborted = m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, pEvent);
-                if (bAborted)
-                {
-                    m_pTargetVehicle->ClearGettingOutFlags(m_nDoorFlagsSet);
-                    m_nDoorFlagsSet = 0;
-                    m_pTargetVehicle->m_nNumGettingIn -= m_nNumGettingInSet;
-                    m_nNumGettingInSet = 0;
-                }
-                return bAborted;
-            }
+            m_pTargetVehicle->ClearGettingOutFlags(m_nDoorFlagsSet);
+            m_nDoorFlagsSet = 0;
+            m_pTargetVehicle->m_nNumGettingIn -= m_nNumGettingInSet;
+            m_nNumGettingInSet = 0;
         }
-        else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_WAIT_TO_SLOW_DOWN && pEvent &&
-                 pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE && ((CEventDamage *)pEvent)->HasKilledPed())
-        {
-            const bool bAborted = m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, pEvent);
-            if (bAborted)
-            {
-                m_pTargetVehicle->ClearGettingOutFlags(m_nDoorFlagsSet);
-                m_nDoorFlagsSet = 0;
-                m_pTargetVehicle->m_nNumGettingIn -= m_nNumGettingInSet;
-                m_nNumGettingInSet = 0;
-            }
-            return bAborted;
-        }
-        else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_GET_UP_AND_STAND_STILL && pEvent &&
-                 pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE && ((CEventDamage *)pEvent)->HasKilledPed())
-        {
-            const bool bAborted = m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, pEvent);
-            if (bAborted)
-            {
-                m_pTargetVehicle->ClearGettingOutFlags(m_nDoorFlagsSet);
-                m_nDoorFlagsSet = 0;
-                m_pTargetVehicle->m_nNumGettingIn -= m_nNumGettingInSet;
-                m_nNumGettingInSet = 0;
-            }
-            return bAborted;
-        }
-        else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_JUMP_OUT && pEvent &&
-                 (pEvent->GetEventType() == CEventTypes::EVENT_IN_AIR ||
-                  pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER))
-        {
-            if (pEvent->GetEventType() == CEventTypes::EVENT_IN_AIR)
-                m_bIsInAir = true;
-            bool bAborted = m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, pEvent);
-            float fDoFallFrontBlend = 0.0f;
-            if (bAborted)
-            {
-                if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE &&
-                    pEvent->GetEventType() == CEventTypes::EVENT_IN_AIR && m_pTargetVehicle->GetNumContactWheels() == 0)
-                {
-                    CColPoint TestColPoint;
-                    CEntity *pTestEntity;
-                    if (m_pTargetVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE &&
-                        m_pTargetVehicle->m_vecMoveSpeed.Magnitude() > LEAVE_CAR_PLANE_MOVING_SPEED)
-                        fDoFallFrontBlend = 8.0f;
-                    else if (pPed->IsPlayer() &&
-                             !CWorld::ProcessVerticalLine(pPed->GetPosition(), LEAVE_CAR_PARACHUTE_GROUND_TEST_Z,
-                                                          TestColPoint, pTestEntity, true, false, false, false, true,
-                                                          false, NULL))
-                        fDoFallFrontBlend = 8.0f;
-                }
-                else if (pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER &&
-                         pPed->m_vecMoveSpeed.z < -LEAVE_CAR_IN_WATER_SINK_SPEED)
-                    fDoFallFrontBlend = 16.0f;
-                if (fDoFallFrontBlend > 0.0f)
-                    CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_FALL_ONFRONT,
-                                                 fDoFallFrontBlend);
-            }
-        }
-        else if (pEvent && m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED)
-            return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, pEvent);
+        return bAborted;
     }
+    if (iPriority == ABORT_PRIORITY_URGENT &&
+        m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_WAIT_TO_SLOW_DOWN && pEvent &&
+        pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE && ((CEventDamage *)pEvent)->HasKilledPed())
+    {
+        const bool bAborted = m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
+        if (bAborted)
+        {
+            m_pTargetVehicle->ClearGettingOutFlags(m_nDoorFlagsSet);
+            m_nDoorFlagsSet = 0;
+            m_pTargetVehicle->m_nNumGettingIn -= m_nNumGettingInSet;
+            m_nNumGettingInSet = 0;
+        }
+        return bAborted;
+    }
+    if (iPriority == ABORT_PRIORITY_URGENT &&
+        m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_GET_UP_AND_STAND_STILL && pEvent &&
+        pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE && ((CEventDamage *)pEvent)->HasKilledPed())
+    {
+        const bool bAborted = m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
+        if (bAborted)
+        {
+            m_pTargetVehicle->ClearGettingOutFlags(m_nDoorFlagsSet);
+            m_nDoorFlagsSet = 0;
+            m_pTargetVehicle->m_nNumGettingIn -= m_nNumGettingInSet;
+            m_nNumGettingInSet = 0;
+        }
+        return bAborted;
+    }
+    if (iPriority == ABORT_PRIORITY_URGENT && m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_JUMP_OUT &&
+        pEvent &&
+        (pEvent->GetEventType() == CEventTypes::EVENT_IN_AIR || pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER))
+    {
+        if (pEvent->GetEventType() == CEventTypes::EVENT_IN_AIR)
+            m_bIsInAir = true;
+        bool bAborted = m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
+        float fDoFallFrontBlend = 0.0f;
+        if (bAborted)
+        {
+            if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE &&
+                pEvent->GetEventType() == CEventTypes::EVENT_IN_AIR && m_pTargetVehicle->GetNumContactWheels() == 0)
+            {
+                CColPoint TestColPoint;
+                CEntity *pTestEntity;
+                if (m_pTargetVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE &&
+                    m_pTargetVehicle->m_vecMoveSpeed.Magnitude() > LEAVE_CAR_PLANE_MOVING_SPEED)
+                    fDoFallFrontBlend = 8.0f;
+                else if (pPed->IsPlayer() &&
+                         !CWorld::ProcessVerticalLine(pPed->GetPosition(), LEAVE_CAR_PARACHUTE_GROUND_TEST_Z,
+                                                      TestColPoint, pTestEntity, true, false, false, false, true,
+                                                      false, NULL))
+                    fDoFallFrontBlend = 8.0f;
+            }
+            else if (pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER &&
+                     pPed->m_vecMoveSpeed.z < -LEAVE_CAR_IN_WATER_SINK_SPEED)
+                fDoFallFrontBlend = 16.0f;
+        }
+        if (fDoFallFrontBlend > 0.0f)  // tested whether aborted or not
+            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_FALL_ONFRONT,
+                                         fDoFallFrontBlend);
+    }
+    else if (iPriority == ABORT_PRIORITY_URGENT && pEvent &&
+             m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED)
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
     return false;
 }
 
@@ -2820,7 +2834,7 @@ CTaskComplexScreamInCarThenLeave::~CTaskComplexScreamInCarThenLeave()
 bool CTaskComplexScreamInCarThenLeave::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
     return false;
 }
 
@@ -3981,7 +3995,7 @@ void CTaskComplexDriveToPoint::SetUpCar() const
 {
     CTaskComplexCarDrive::SetUpCar();
     const bool bSetCruiseSpeed = m_fCruiseSpeed > 0.0f;
-    if (bSetCruiseSpeed)
+    if (bSetCruiseSpeed != false)  // 0x431F90 masks the bool
         m_pVehicle->AutoPilot.CruiseSpeed = m_fCruiseSpeed;
     m_pVehicle->AutoPilot.DrivingMode = m_iDrivingStyle;
     m_pVehicle->AutoPilot.LastTimeNotStuck = CTimer::GetTimeInMilliseconds();
@@ -4158,7 +4172,7 @@ CTask *CTaskComplexEnterAnyCarAsDriver::CreateFirstSubTask(CPed *pPed)
         CEntity **ppVehicles = pPed->GetPedIntelligence()->GetNearbyVehicles();
         float fDist2 = FLT_MAX;
         int i;
-        const int N = CEntityScanner::MAX_NUM_ENTITIES;
+        int N = CEntityScanner::MAX_NUM_ENTITIES;  // 0x432880 keeps the count in a register
         for (i = 0; i < N; i++)
         {
             CEntity *p = ppVehicles[i];
@@ -4198,7 +4212,9 @@ CTaskComplexShuffleSeats::CTaskComplexShuffleSeats(CVehicle *pTargetVehicle)
 
 CTaskComplexShuffleSeats::~CTaskComplexShuffleSeats()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // 0x432AE0 tests the vehicle twice (if (p) TIDYREF)
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pTaskUtilityLineUpPedWithCar)
         delete m_pTaskUtilityLineUpPedWithCar;
 }
@@ -4251,21 +4267,22 @@ CTask *CTaskComplexShuffleSeats::CreateNextSubTask(CPed *pPed)
     CTask *pNextSubTask = NULL;
     if (m_bIsAborting)
     {
+        // 0x432D60's order, in both switches
         switch (m_pSubTask->GetTaskType())
         {
-        case CTaskTypes::TASK_SIMPLE_CAR_SHUFFLE:
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT, pPed);
+        case CTaskTypes::TASK_NONE:
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
             break;
-        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_PASSENGER:
+        case CTaskTypes::TASK_SIMPLE_CAR_SHUFFLE:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT, pPed);
             break;
         case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT, pPed);
             break;
-        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_PASSENGER:
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT, pPed);
             break;
-        case CTaskTypes::TASK_NONE:
+        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
             break;
         }
@@ -4274,6 +4291,9 @@ CTask *CTaskComplexShuffleSeats::CreateNextSubTask(CPed *pPed)
     {
         switch (m_pSubTask->GetTaskType())
         {
+        case CTaskTypes::TASK_NONE:
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+            break;
         case CTaskTypes::TASK_SIMPLE_CAR_SHUFFLE:
             switch (m_iStartDoor)
             {
@@ -4290,7 +4310,8 @@ CTask *CTaskComplexShuffleSeats::CreateNextSubTask(CPed *pPed)
                 m_iDestinationDoor = CAR_DOOR_LR;
                 break;
             }
-            if (m_iDestinationDoor == CAR_DOOR_LF)
+            const int iDestinationDoor = m_iDestinationDoor;  // read once at 0x432EF8
+            if (iDestinationDoor == CAR_DOOR_LF)
             {
                 if (m_pTargetVehicle->pDriver == NULL)
                     pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER, pPed);
@@ -4299,24 +4320,20 @@ CTask *CTaskComplexShuffleSeats::CreateNextSubTask(CPed *pPed)
             }
             else
             {
-                const int index =
-                    CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, m_iDestinationDoor);
+                const int index = CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, iDestinationDoor);
                 if (m_pTargetVehicle->pPassengers[index] == NULL)
                     pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_PASSENGER, pPed);
                 else
                     pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
             }
             break;
-        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_PASSENGER:
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-            break;
         case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
             break;
-        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
+        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_PASSENGER:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
             break;
-        case CTaskTypes::TASK_NONE:
+        case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
             break;
         }

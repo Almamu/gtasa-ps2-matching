@@ -11,12 +11,12 @@ dlabel __vt__33CTaskSimpleCarSetPedInAsPassenger
     /* 560944 006607C4 00000000 */ .word 0x00000000
     /* 560948 006607C8 20854300 */ .word __dt__33CTaskSimpleCarSetPedInAsPassengerFv
     /* 56094C 006607CC E0EF4300 */ .word func_0043EFE0
-    /* 560950 006607D0 90FA1F00 */ .word func_001FFA90
-    /* 560954 006607D4 A0FA1F00 */ .word func_001FFAA0
-    /* 560958 006607D8 40F04300 */ .word func_0043F040
+    /* 560950 006607D0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560954 006607D4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560958 006607D8 40F04300 */ .word GetTaskType__33CTaskSimpleCarSetPedInAsPassengerCFv
     /* 56095C 006607DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560960 006607E0 50F04300 */ .word func_0043F050
+    /* 560960 006607E0 50F04300 */ .word MakeAbortable__33CTaskSimpleCarSetPedInAsPassengerFP4CPediPC6CEvent
     /* 560964 006607E4 A0854300 */ .word ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
-    /* 560968 006607E8 B0FA1F00 */ .word func_001FFAB0
+    /* 560968 006607E8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56096C 006607EC 00000000 */ .word 0x00000000
 enddlabel __vt__33CTaskSimpleCarSetPedInAsPassenger

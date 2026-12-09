@@ -11,11 +11,11 @@ dlabel __vt__23CTaskInteriorShopKeeper
     /* 562334 006621B4 00000000 */ .word 0x00000000
     /* 562338 006621B8 E0224B00 */ .word __dt__23CTaskInteriorShopKeeperFv
     /* 56233C 006621BC 50234B00 */ .word Clone__23CTaskInteriorShopKeeperCFv
-    /* 562340 006621C0 70B02B00 */ .word func_002BB070
-    /* 562344 006621C4 80B02B00 */ .word func_002BB080
-    /* 562348 006621C8 D04F4B00 */ .word func_004B4FD0
+    /* 562340 006621C0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562344 006621C4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562348 006621C8 D04F4B00 */ .word GetTaskType__23CTaskInteriorShopKeeperCFv
     /* 56234C 006621CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562350 006621D0 C0F71900 */ .word func_0019F7C0
+    /* 562350 006621D0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562354 006621D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562358 006621D8 A0234B00 */ .word CreateNextSubTask__23CTaskInteriorShopKeeperFP4CPed
     /* 56235C 006621DC F0234B00 */ .word CreateFirstSubTask__23CTaskInteriorShopKeeperFP4CPed

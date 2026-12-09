@@ -9,14 +9,14 @@ nonmatching __vt__16CTaskSimplePause
 dlabel __vt__16CTaskSimplePause
     /* 55CEC0 0065CD40 00000000 */ .word 0x00000000
     /* 55CEC4 0065CD44 00000000 */ .word 0x00000000
-    /* 55CEC8 0065CD48 D0E23B00 */ .word func_003BE2D0
+    /* 55CEC8 0065CD48 D0E23B00 */ .word __dt__16CTaskSimplePauseFv
     /* 55CECC 0065CD4C 30E33B00 */ .word Clone__16CTaskSimplePauseCFv
-    /* 55CED0 0065CD50 90FA1F00 */ .word func_001FFA90
-    /* 55CED4 0065CD54 A0FA1F00 */ .word func_001FFAA0
-    /* 55CED8 0065CD58 A0E33B00 */ .word func_003BE3A0
+    /* 55CED0 0065CD50 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55CED4 0065CD54 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55CED8 0065CD58 A0E33B00 */ .word GetTaskType__16CTaskSimplePauseCFv
     /* 55CEDC 0065CD5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55CEE0 0065CD60 B0E33B00 */ .word MakeAbortable__16CTaskSimplePauseFP4CPediPC6CEvent
     /* 55CEE4 0065CD64 D0E33B00 */ .word ProcessPed__16CTaskSimplePauseFP4CPed
-    /* 55CEE8 0065CD68 B0FA1F00 */ .word func_001FFAB0
+    /* 55CEE8 0065CD68 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55CEEC 0065CD6C 00000000 */ .word 0x00000000
 enddlabel __vt__16CTaskSimplePause

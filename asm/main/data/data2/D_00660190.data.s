@@ -11,11 +11,11 @@ dlabel __vt__35CTaskComplexEnterCarAsPassengerWait
     /* 560314 00660194 00000000 */ .word 0x00000000
     /* 560318 00660198 C0AC4200 */ .word __dt__35CTaskComplexEnterCarAsPassengerWaitFv
     /* 56031C 0066019C 003C4300 */ .word Clone__35CTaskComplexEnterCarAsPassengerWaitCFv
-    /* 560320 006601A0 70B02B00 */ .word func_002BB070
-    /* 560324 006601A4 80B02B00 */ .word func_002BB080
-    /* 560328 006601A8 503C4300 */ .word func_00433C50
+    /* 560320 006601A0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560324 006601A4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560328 006601A8 503C4300 */ .word GetTaskType__35CTaskComplexEnterCarAsPassengerWaitCFv
     /* 56032C 006601AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560330 006601B0 C0F71900 */ .word func_0019F7C0
+    /* 560330 006601B0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 560334 006601B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560338 006601B8 60AD4200 */ .word CreateNextSubTask__35CTaskComplexEnterCarAsPassengerWaitFP4CPed
     /* 56033C 006601BC 10AF4200 */ .word CreateFirstSubTask__35CTaskComplexEnterCarAsPassengerWaitFP4CPed

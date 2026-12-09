@@ -19,7 +19,7 @@ glabel func_00501430
     /* 4015C8 00501448 0000B07F */  sq         $s0, 0x0($sp)
     /* 4015CC 0050144C 2D80C000 */  daddu      $s0, $a2, $zero
     /* 4015D0 00501450 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4015D4 00501454 44FE070C */  jal        func_001FF910
+    /* 4015D4 00501454 44FE070C */  jal        CheckStreamedScriptVersion__11CTheScriptsFP8RwStreamPc
     /* 4015D8 00501458 98D38527 */   addiu     $a1, $gp, %gp_rel(D_00668588)
     /* 4015DC 0050145C FF004230 */  andi       $v0, $v0, 0xFF
     /* 4015E0 00501460 03004014 */  bnez       $v0, .L00501470

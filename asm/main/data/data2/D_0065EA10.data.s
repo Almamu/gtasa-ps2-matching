@@ -11,12 +11,12 @@ dlabel __vt__29CTaskSimplePlayHandSignalAnim
     /* 55EB94 0065EA14 00000000 */ .word 0x00000000
     /* 55EB98 0065EA18 F0DE3F00 */ .word __dt__29CTaskSimplePlayHandSignalAnimFv
     /* 55EB9C 0065EA1C D0EE3F00 */ .word Clone__29CTaskSimplePlayHandSignalAnimCFv
-    /* 55EBA0 0065EA20 90FA1F00 */ .word func_001FFA90
-    /* 55EBA4 0065EA24 A0FA1F00 */ .word func_001FFAA0
-    /* 55EBA8 0065EA28 E0EF3F00 */ .word func_003FEFE0
+    /* 55EBA0 0065EA20 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55EBA4 0065EA24 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55EBA8 0065EA28 E0EF3F00 */ .word GetTaskType__29CTaskSimplePlayHandSignalAnimCFv
     /* 55EBAC 0065EA2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55EBB0 0065EA30 80E13F00 */ .word func_003FE180
+    /* 55EBB0 0065EA30 80E13F00 */ .word MakeAbortable__29CTaskSimplePlayHandSignalAnimFP4CPediPC6CEvent
     /* 55EBB4 0065EA34 C0E03F00 */ .word ProcessPed__29CTaskSimplePlayHandSignalAnimFP4CPed
-    /* 55EBB8 0065EA38 B0FA1F00 */ .word func_001FFAB0
+    /* 55EBB8 0065EA38 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55EBBC 0065EA3C 00000000 */ .word 0x00000000
 enddlabel __vt__29CTaskSimplePlayHandSignalAnim

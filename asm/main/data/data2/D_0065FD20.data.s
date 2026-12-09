@@ -9,15 +9,15 @@ nonmatching __vt__24CTaskComplexShuffleSeats
 dlabel __vt__24CTaskComplexShuffleSeats
     /* 55FEA0 0065FD20 00000000 */ .word 0x00000000
     /* 55FEA4 0065FD24 00000000 */ .word 0x00000000
-    /* 55FEA8 0065FD28 E02A4300 */ .word func_00432AE0
+    /* 55FEA8 0065FD28 E02A4300 */ .word __dt__24CTaskComplexShuffleSeatsFv
     /* 55FEAC 0065FD2C 70344300 */ .word func_00433470
-    /* 55FEB0 0065FD30 70B02B00 */ .word func_002BB070
-    /* 55FEB4 0065FD34 80B02B00 */ .word func_002BB080
-    /* 55FEB8 0065FD38 B0344300 */ .word func_004334B0
+    /* 55FEB0 0065FD30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55FEB4 0065FD34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55FEB8 0065FD38 B0344300 */ .word GetTaskType__24CTaskComplexShuffleSeatsCFv
     /* 55FEBC 0065FD3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FEC0 0065FD40 802B4300 */ .word func_00432B80
+    /* 55FEC0 0065FD40 802B4300 */ .word MakeAbortable__24CTaskComplexShuffleSeatsFP4CPediPC6CEvent
     /* 55FEC4 0065FD44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55FEC8 0065FD48 602D4300 */ .word func_00432D60
+    /* 55FEC8 0065FD48 602D4300 */ .word CreateNextSubTask__24CTaskComplexShuffleSeatsFP4CPed
     /* 55FECC 0065FD4C F02F4300 */ .word CreateFirstSubTask__24CTaskComplexShuffleSeatsFP4CPed
     /* 55FED0 0065FD50 80304300 */ .word ControlSubTask__24CTaskComplexShuffleSeatsFP4CPed
     /* 55FED4 0065FD54 00000000 */ .word 0x00000000

@@ -11,11 +11,11 @@ dlabel __vt__26CTaskComplexGoPickUpEntity
     /* 5619C4 00661844 00000000 */ .word 0x00000000
     /* 5619C8 00661848 50434700 */ .word __dt__26CTaskComplexGoPickUpEntityFv
     /* 5619CC 0066184C 905F4700 */ .word Clone__26CTaskComplexGoPickUpEntityCFv
-    /* 5619D0 00661850 70B02B00 */ .word func_002BB070
-    /* 5619D4 00661854 80B02B00 */ .word func_002BB080
-    /* 5619D8 00661858 D05F4700 */ .word func_00475FD0
+    /* 5619D0 00661850 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5619D4 00661854 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5619D8 00661858 D05F4700 */ .word GetTaskType__26CTaskComplexGoPickUpEntityCFv
     /* 5619DC 0066185C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5619E0 00661860 C0F71900 */ .word func_0019F7C0
+    /* 5619E0 00661860 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 5619E4 00661864 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5619E8 00661868 D0484700 */ .word CreateNextSubTask__26CTaskComplexGoPickUpEntityFP4CPed
     /* 5619EC 0066186C 20444700 */ .word CreateFirstSubTask__26CTaskComplexGoPickUpEntityFP4CPed

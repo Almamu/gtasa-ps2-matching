@@ -11,12 +11,12 @@ dlabel __vt__27CAEPedlessSpeechAudioEntity
     /* 563144 00662FC4 00000000 */ .word 0x00000000
     /* 563148 00662FC8 A0415600 */ .word func_005641A0
     /* 56314C 00662FCC D0FF5500 */ .word VirtualChannelSoundAllocated__23CAEPedSpeechAudioEntityFsP8CAESound
-    /* 563150 00662FD0 90465600 */ .word func_00564690
+    /* 563150 00662FD0 90465600 */ .word AddScriptSayEvent__27CAEPedlessSpeechAudioEntityFiiUcUcUc
     /* 563154 00662FD4 40435600 */ .word func_00564340
     /* 563158 00662FD8 C0435600 */ .word func_005643C0
-    /* 56315C 00662FDC A0465600 */ .word func_005646A0
-    /* 563160 00662FE0 B0465600 */ .word func_005646B0
-    /* 563164 00662FE4 C0465600 */ .word func_005646C0
-    /* 563168 00662FE8 D0465600 */ .word func_005646D0
+    /* 56315C 00662FDC A0465600 */ .word GetAllocatedVoice__27CAEPedlessSpeechAudioEntityFv
+    /* 563160 00662FE0 B0465600 */ .word WillPedChatAboutTopic__27CAEPedlessSpeechAudioEntityFs
+    /* 563164 00662FE4 C0465600 */ .word GetPedType__27CAEPedlessSpeechAudioEntityFv
+    /* 563168 00662FE8 D0465600 */ .word IsPedFemaleForAudio__27CAEPedlessSpeechAudioEntityFv
     /* 56316C 00662FEC 00000000 */ .word 0x00000000
 enddlabel __vt__27CAEPedlessSpeechAudioEntity

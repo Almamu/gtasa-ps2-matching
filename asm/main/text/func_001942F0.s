@@ -415,7 +415,7 @@ glabel func_001942F0
     /* 94A78 001948F8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 94A7C 001948FC 68004424 */   addiu     $a0, $v0, 0x68
     /* 94A80 00194900 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 94A84 00194904 D8A70F0C */  jal        func_003E9F60
+    /* 94A84 00194904 D8A70F0C */  jal        __dt__13CEventInWaterFv
     /* 94A88 00194908 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0019490C:
     /* 94A8C 0019490C A4040792 */  lbu        $a3, 0x4A4($s0)
@@ -454,7 +454,7 @@ glabel func_001942F0
     /* 94B0C 0019498C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 94B10 00194990 68004424 */   addiu     $a0, $v0, 0x68
     /* 94B14 00194994 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 94B18 00194998 D8A70F0C */  jal        func_003E9F60
+    /* 94B18 00194998 D8A70F0C */  jal        __dt__13CEventInWaterFv
     /* 94B1C 0019499C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001949A0:
     /* 94B20 001949A0 4D004016 */  bnez       $s2, .L00194AD8

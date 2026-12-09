@@ -9,13 +9,13 @@ nonmatching __vt__29CTaskComplexGoToPointShooting
 dlabel __vt__29CTaskComplexGoToPointShooting
     /* 561630 006614B0 00000000 */ .word 0x00000000
     /* 561634 006614B4 00000000 */ .word 0x00000000
-    /* 561638 006614B8 A0E14500 */ .word func_0045E1A0
-    /* 56163C 006614BC 00E24500 */ .word func_0045E200
-    /* 561640 006614C0 70B02B00 */ .word func_002BB070
-    /* 561644 006614C4 80B02B00 */ .word func_002BB080
-    /* 561648 006614C8 50E24500 */ .word func_0045E250
+    /* 561638 006614B8 A0E14500 */ .word __dt__29CTaskComplexGoToPointShootingFv
+    /* 56163C 006614BC 00E24500 */ .word Clone__29CTaskComplexGoToPointShootingCFv
+    /* 561640 006614C0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561644 006614C4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561648 006614C8 50E24500 */ .word GetTaskType__29CTaskComplexGoToPointShootingCFv
     /* 56164C 006614CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561650 006614D0 C0F71900 */ .word func_0019F7C0
+    /* 561650 006614D0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 561654 006614D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561658 006614D8 10164500 */ .word CreateNextSubTask__27CTaskComplexGoToPointAimingFP4CPed
     /* 56165C 006614DC 80164500 */ .word CreateFirstSubTask__27CTaskComplexGoToPointAimingFP4CPed

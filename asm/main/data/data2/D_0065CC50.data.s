@@ -9,14 +9,14 @@ nonmatching __vt__22CTaskSimpleScratchHead
 dlabel __vt__22CTaskSimpleScratchHead
     /* 55CDD0 0065CC50 00000000 */ .word 0x00000000
     /* 55CDD4 0065CC54 00000000 */ .word 0x00000000
-    /* 55CDD8 0065CC58 30DD3B00 */ .word func_003BDD30
+    /* 55CDD8 0065CC58 30DD3B00 */ .word __dt__22CTaskSimpleScratchHeadFv
     /* 55CDDC 0065CC5C A0DD3B00 */ .word Clone__22CTaskSimpleScratchHeadCFv
-    /* 55CDE0 0065CC60 90FA1F00 */ .word func_001FFA90
-    /* 55CDE4 0065CC64 A0FA1F00 */ .word func_001FFAA0
-    /* 55CDE8 0065CC68 20DE3B00 */ .word func_003BDE20
+    /* 55CDE0 0065CC60 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55CDE4 0065CC64 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55CDE8 0065CC68 20DE3B00 */ .word GetTaskType__18CTaskSimpleRunAnimCFv
     /* 55CDEC 0065CC6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55CDF0 0065CC70 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 55CDF4 0065CC74 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
-    /* 55CDF8 0065CC78 B0FA1F00 */ .word func_001FFAB0
-    /* 55CDFC 0065CC7C 10DE3B00 */ .word func_003BDE10
+    /* 55CDF8 0065CC78 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
+    /* 55CDFC 0065CC7C 10DE3B00 */ .word IsInterruptable__22CTaskSimpleScratchHeadCFPC4CPed
 enddlabel __vt__22CTaskSimpleScratchHead

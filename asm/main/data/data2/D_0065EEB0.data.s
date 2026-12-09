@@ -11,12 +11,12 @@ dlabel __vt__23CTaskSimpleThrowControl
     /* 55F034 0065EEB4 00000000 */ .word 0x00000000
     /* 55F038 0065EEB8 B0944000 */ .word __dt__23CTaskSimpleThrowControlFv
     /* 55F03C 0065EEBC B0744100 */ .word Clone__23CTaskSimpleThrowControlCFv
-    /* 55F040 0065EEC0 90FA1F00 */ .word func_001FFA90
-    /* 55F044 0065EEC4 A0FA1F00 */ .word func_001FFAA0
-    /* 55F048 0065EEC8 F0744100 */ .word func_004174F0
+    /* 55F040 0065EEC0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55F044 0065EEC4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55F048 0065EEC8 F0744100 */ .word GetTaskType__23CTaskSimpleThrowControlCFv
     /* 55F04C 0065EECC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F050 0065EED0 30954000 */ .word MakeAbortable__23CTaskSimpleThrowControlFP4CPediPC6CEvent
     /* 55F054 0065EED4 B0954000 */ .word ProcessPed__23CTaskSimpleThrowControlFP4CPed
-    /* 55F058 0065EED8 B0FA1F00 */ .word func_001FFAB0
+    /* 55F058 0065EED8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55F05C 0065EEDC 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimpleThrowControl

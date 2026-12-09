@@ -11,11 +11,11 @@ dlabel __vt__36CTaskComplexSeekCoverUntilTargetDead
     /* 55EC84 0065EB04 00000000 */ .word 0x00000000
     /* 55EC88 0065EB08 B0654100 */ .word __dt__36CTaskComplexSeekCoverUntilTargetDeadFv
     /* 55EC8C 0065EB0C 006E4100 */ .word func_00416E00
-    /* 55EC90 0065EB10 70B02B00 */ .word func_002BB070
-    /* 55EC94 0065EB14 80B02B00 */ .word func_002BB080
-    /* 55EC98 0065EB18 706E4100 */ .word func_00416E70
+    /* 55EC90 0065EB10 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55EC94 0065EB14 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55EC98 0065EB18 706E4100 */ .word GetTaskType__36CTaskComplexSeekCoverUntilTargetDeadCFv
     /* 55EC9C 0065EB1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55ECA0 0065EB20 C0F71900 */ .word func_0019F7C0
+    /* 55ECA0 0065EB20 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55ECA4 0065EB24 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55ECA8 0065EB28 50664100 */ .word CreateNextSubTask__36CTaskComplexSeekCoverUntilTargetDeadFP4CPed
     /* 55ECAC 0065EB2C C0664100 */ .word func_004166C0

@@ -30,7 +30,7 @@ dlabel __vt__7CObject
     /* 55C150 0065BFD0 902D1B00 */ .word Render__7CObjectFv
     /* 55C154 0065BFD4 D0032700 */ .word SetupLighting__7CObjectFv
     /* 55C158 0065BFD8 70042700 */ .word RemoveLighting__7CObjectFb
-    /* 55C15C 0065BFDC 60FB1800 */ .word func_0018FB60
+    /* 55C15C 0065BFDC 60FB1800 */ .word FlagToDestroyWhenNextProcessed__7CEntityFv
     /* 55C160 0065BFE0 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55C164 0065BFE4 00000000 */ .word 0x00000000
     /* 55C168 0065BFE8 00000000 */ .word 0x00000000

@@ -10,13 +10,13 @@ dlabel __vt__34CTaskSimpleCarSetPedSlowDraggedOut
     /* 5607C0 00660640 00000000 */ .word 0x00000000
     /* 5607C4 00660644 00000000 */ .word 0x00000000
     /* 5607C8 00660648 B0B54300 */ .word __dt__34CTaskSimpleCarSetPedSlowDraggedOutFv
-    /* 5607CC 0066064C 90EC4300 */ .word func_0043EC90
-    /* 5607D0 00660650 90FA1F00 */ .word func_001FFA90
-    /* 5607D4 00660654 A0FA1F00 */ .word func_001FFAA0
-    /* 5607D8 00660658 D0EC4300 */ .word func_0043ECD0
+    /* 5607CC 0066064C 90EC4300 */ .word Clone__34CTaskSimpleCarSetPedSlowDraggedOutCFv
+    /* 5607D0 00660650 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 5607D4 00660654 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 5607D8 00660658 D0EC4300 */ .word GetTaskType__34CTaskSimpleCarSetPedSlowDraggedOutCFv
     /* 5607DC 0066065C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5607E0 00660660 E0EC4300 */ .word func_0043ECE0
+    /* 5607E0 00660660 E0EC4300 */ .word MakeAbortable__34CTaskSimpleCarSetPedSlowDraggedOutFP4CPediPC6CEvent
     /* 5607E4 00660664 30B64300 */ .word ProcessPed__34CTaskSimpleCarSetPedSlowDraggedOutFP4CPed
-    /* 5607E8 00660668 B0FA1F00 */ .word func_001FFAB0
+    /* 5607E8 00660668 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 5607EC 0066066C 00000000 */ .word 0x00000000
 enddlabel __vt__34CTaskSimpleCarSetPedSlowDraggedOut

@@ -11,11 +11,11 @@ dlabel __vt__25CTaskComplexWalkRoundFire
     /* 560BC4 00660A44 00000000 */ .word 0x00000000
     /* 560BC8 00660A48 D0B44400 */ .word __dt__25CTaskComplexWalkRoundFireFv
     /* 560BCC 00660A4C 40B74400 */ .word Clone__25CTaskComplexWalkRoundFireCFv
-    /* 560BD0 00660A50 70B02B00 */ .word func_002BB070
-    /* 560BD4 00660A54 80B02B00 */ .word func_002BB080
-    /* 560BD8 00660A58 E0B74400 */ .word func_0044B7E0
+    /* 560BD0 00660A50 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 560BD4 00660A54 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 560BD8 00660A58 E0B74400 */ .word GetTaskType__25CTaskComplexWalkRoundFireCFv
     /* 560BDC 00660A5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560BE0 00660A60 C0F71900 */ .word func_0019F7C0
+    /* 560BE0 00660A60 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 560BE4 00660A64 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560BE8 00660A68 30B54400 */ .word CreateNextSubTask__25CTaskComplexWalkRoundFireFP4CPed
     /* 560BEC 00660A6C 40B54400 */ .word CreateFirstSubTask__25CTaskComplexWalkRoundFireFP4CPed

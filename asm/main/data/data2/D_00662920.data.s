@@ -9,11 +9,11 @@ nonmatching __vt__23CTaskComplexTrackEntity
 dlabel __vt__23CTaskComplexTrackEntity
     /* 562AA0 00662920 00000000 */ .word 0x00000000
     /* 562AA4 00662924 00000000 */ .word 0x00000000
-    /* 562AA8 00662928 201C4E00 */ .word func_004E1C20
+    /* 562AA8 00662928 201C4E00 */ .word __dt__23CTaskComplexTrackEntityFv
     /* 562AAC 0066292C C01C4E00 */ .word Clone__23CTaskComplexTrackEntityCFv
-    /* 562AB0 00662930 70B02B00 */ .word func_002BB070
-    /* 562AB4 00662934 80B02B00 */ .word func_002BB080
-    /* 562AB8 00662938 00884E00 */ .word func_004E8800
+    /* 562AB0 00662930 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562AB4 00662934 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562AB8 00662938 00884E00 */ .word GetTaskType__23CTaskComplexTrackEntityCFv
     /* 562ABC 0066293C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562AC0 00662940 A01C4E00 */ .word func_004E1CA0
     /* 562AC4 00662944 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

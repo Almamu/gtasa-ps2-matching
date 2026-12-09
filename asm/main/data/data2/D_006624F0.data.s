@@ -9,13 +9,13 @@ nonmatching __vt__24CTaskComplexInAirAndLand
 dlabel __vt__24CTaskComplexInAirAndLand
     /* 562670 006624F0 00000000 */ .word 0x00000000
     /* 562674 006624F4 00000000 */ .word 0x00000000
-    /* 562678 006624F8 503E4C00 */ .word func_004C3E50
+    /* 562678 006624F8 503E4C00 */ .word __dt__24CTaskComplexInAirAndLandFv
     /* 56267C 006624FC F0E04C00 */ .word func_004CE0F0
-    /* 562680 00662500 70B02B00 */ .word func_002BB070
-    /* 562684 00662504 80B02B00 */ .word func_002BB080
-    /* 562688 00662508 40E14C00 */ .word func_004CE140
+    /* 562680 00662500 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562684 00662504 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562688 00662508 40E14C00 */ .word GetTaskType__24CTaskComplexInAirAndLandCFv
     /* 56268C 0066250C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562690 00662510 C0F71900 */ .word func_0019F7C0
+    /* 562690 00662510 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562694 00662514 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562698 00662518 003F4C00 */ .word func_004C3F00
     /* 56269C 0066251C B03E4C00 */ .word CreateFirstSubTask__24CTaskComplexInAirAndLandFP4CPed

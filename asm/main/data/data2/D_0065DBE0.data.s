@@ -10,21 +10,21 @@ dlabel __vt__23CEventCopCarBeingStolen
     /* 55DD60 0065DBE0 00000000 */ .word 0x00000000
     /* 55DD64 0065DBE4 00000000 */ .word 0x00000000
     /* 55DD68 0065DBE8 50A43E00 */ .word __dt__23CEventCopCarBeingStolenFv
-    /* 55DD6C 0065DBEC D0C23E00 */ .word func_003EC2D0
-    /* 55DD70 0065DBF0 E0C23E00 */ .word func_003EC2E0
-    /* 55DD74 0065DBF4 F0C23E00 */ .word func_003EC2F0
-    /* 55DD78 0065DBF8 00C33E00 */ .word func_003EC300
-    /* 55DD7C 0065DBFC F0A43E00 */ .word func_003EA4F0
-    /* 55DD80 0065DC00 A0F31300 */ .word func_0013F3A0
-    /* 55DD84 0065DC04 B0F31300 */ .word func_0013F3B0
+    /* 55DD6C 0065DBEC D0C23E00 */ .word GetEventType__23CEventCopCarBeingStolenCFv
+    /* 55DD70 0065DBF0 E0C23E00 */ .word GetEventPriority__23CEventCopCarBeingStolenCFv
+    /* 55DD74 0065DBF4 F0C23E00 */ .word GetLifeTime__23CEventCopCarBeingStolenCFv
+    /* 55DD78 0065DBF8 00C33E00 */ .word Clone__23CEventCopCarBeingStolenCFv
+    /* 55DD7C 0065DBFC F0A43E00 */ .word AffectsPed__23CEventCopCarBeingStolenCFP4CPed
+    /* 55DD80 0065DC00 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55DD84 0065DC04 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55DD88 0065DC08 C0F31300 */ .word nullsub_479__Fv
-    /* 55DD8C 0065DC0C B0821A00 */ .word func_001A82B0
-    /* 55DD90 0065DC10 C0821A00 */ .word func_001A82C0
+    /* 55DD8C 0065DC0C B0821A00 */ .word HasEditableResponse__6CEventCFv
+    /* 55DD90 0065DC10 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55DD94 0065DC14 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
-    /* 55DD98 0065DC18 D0F91900 */ .word func_0019F9D0
-    /* 55DD9C 0065DC1C 20F41300 */ .word func_0013F420
+    /* 55DD98 0065DC18 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55DD9C 0065DC1C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DDA0 0065DC20 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55DDA4 0065DC24 30F41300 */ .word func_0013F430
+    /* 55DDA4 0065DC24 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
     /* 55DDA8 0065DC28 00000000 */ .word 0x00000000
     /* 55DDAC 0065DC2C 00000000 */ .word 0x00000000
 enddlabel __vt__23CEventCopCarBeingStolen

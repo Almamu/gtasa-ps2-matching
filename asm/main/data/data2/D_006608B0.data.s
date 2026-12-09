@@ -11,9 +11,9 @@ dlabel __vt__19CTaskSimpleCarGetIn
     /* 560A34 006608B4 00000000 */ .word 0x00000000
     /* 560A38 006608B8 20744300 */ .word __dt__19CTaskSimpleCarGetInFv
     /* 560A3C 006608BC A0F14300 */ .word func_0043F1A0
-    /* 560A40 006608C0 90FA1F00 */ .word func_001FFA90
-    /* 560A44 006608C4 A0FA1F00 */ .word func_001FFAA0
-    /* 560A48 006608C8 F0F14300 */ .word func_0043F1F0
+    /* 560A40 006608C0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 560A44 006608C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 560A48 006608C8 F0F14300 */ .word GetTaskType__19CTaskSimpleCarGetInCFv
     /* 560A4C 006608CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560A50 006608D0 C0744300 */ .word MakeAbortable__19CTaskSimpleCarGetInFP4CPediPC6CEvent
     /* 560A54 006608D4 F0744300 */ .word ProcessPed__19CTaskSimpleCarGetInFP4CPed

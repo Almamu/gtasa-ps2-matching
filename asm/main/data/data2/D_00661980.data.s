@@ -9,14 +9,14 @@ nonmatching __vt__17CTaskSimpleFacial
 dlabel __vt__17CTaskSimpleFacial
     /* 561B00 00661980 00000000 */ .word 0x00000000
     /* 561B04 00661984 00000000 */ .word 0x00000000
-    /* 561B08 00661988 F01B4700 */ .word func_00471BF0
-    /* 561B0C 0066198C 80634700 */ .word func_00476380
-    /* 561B10 00661990 90FA1F00 */ .word func_001FFA90
-    /* 561B14 00661994 A0FA1F00 */ .word func_001FFAA0
-    /* 561B18 00661998 C0634700 */ .word func_004763C0
+    /* 561B08 00661988 F01B4700 */ .word __dt__17CTaskSimpleFacialFv
+    /* 561B0C 0066198C 80634700 */ .word Clone__17CTaskSimpleFacialCFv
+    /* 561B10 00661990 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 561B14 00661994 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 561B18 00661998 C0634700 */ .word GetTaskType__17CTaskSimpleFacialCFv
     /* 561B1C 0066199C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561B20 006619A0 501C4700 */ .word MakeAbortable__17CTaskSimpleFacialFP4CPediPC6CEvent
     /* 561B24 006619A4 A01C4700 */ .word ProcessPed__17CTaskSimpleFacialFP4CPed
-    /* 561B28 006619A8 B0FA1F00 */ .word func_001FFAB0
+    /* 561B28 006619A8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 561B2C 006619AC 00000000 */ .word 0x00000000
 enddlabel __vt__17CTaskSimpleFacial

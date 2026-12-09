@@ -11,9 +11,9 @@ dlabel __vt__29CTaskComplexFollowPatrolRoute
     /* 5611F4 00661074 00000000 */ .word 0x00000000
     /* 5611F8 00661078 00B54500 */ .word __dt__29CTaskComplexFollowPatrolRouteFv
     /* 5611FC 0066107C 90D94500 */ .word func_0045D990
-    /* 561200 00661080 70B02B00 */ .word func_002BB070
-    /* 561204 00661084 80B02B00 */ .word func_002BB080
-    /* 561208 00661088 E0D94500 */ .word func_0045D9E0
+    /* 561200 00661080 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 561204 00661084 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 561208 00661088 E0D94500 */ .word GetTaskType__29CTaskComplexFollowPatrolRouteCFv
     /* 56120C 0066108C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561210 00661090 A0B54500 */ .word MakeAbortable__29CTaskComplexFollowPatrolRouteFP4CPediPC6CEvent
     /* 561214 00661094 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

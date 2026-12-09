@@ -11,11 +11,11 @@ dlabel __vt__26CTaskComplexLeaveCarAndDie
     /* 560194 00660014 00000000 */ .word 0x00000000
     /* 560198 00660018 80394300 */ .word func_00433980
     /* 56019C 0066001C E0394300 */ .word func_004339E0
-    /* 5601A0 00660020 70B02B00 */ .word func_002BB070
-    /* 5601A4 00660024 80B02B00 */ .word func_002BB080
-    /* 5601A8 00660028 503A4300 */ .word func_00433A50
+    /* 5601A0 00660020 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 5601A4 00660024 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 5601A8 00660028 503A4300 */ .word GetTaskType__26CTaskComplexLeaveCarAndDieCFv
     /* 5601AC 0066002C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5601B0 00660030 E0C74200 */ .word func_0042C7E0
+    /* 5601B0 00660030 E0C74200 */ .word MakeAbortable__20CTaskComplexLeaveCarFP4CPediPC6CEvent
     /* 5601B4 00660034 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5601B8 00660038 50D24200 */ .word CreateNextSubTask__20CTaskComplexLeaveCarFP4CPed
     /* 5601BC 0066003C A0E04200 */ .word CreateFirstSubTask__26CTaskComplexLeaveCarAndDieFP4CPed

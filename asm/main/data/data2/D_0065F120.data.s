@@ -9,13 +9,13 @@ nonmatching __vt__19CTaskComplexInWater
 dlabel __vt__19CTaskComplexInWater
     /* 55F2A0 0065F120 00000000 */ .word 0x00000000
     /* 55F2A4 0065F124 00000000 */ .word 0x00000000
-    /* 55F2A8 0065F128 40344200 */ .word func_00423440
-    /* 55F2AC 0065F12C E0464200 */ .word func_004246E0
-    /* 55F2B0 0065F130 70B02B00 */ .word func_002BB070
-    /* 55F2B4 0065F134 80B02B00 */ .word func_002BB080
-    /* 55F2B8 0065F138 10474200 */ .word func_00424710
+    /* 55F2A8 0065F128 40344200 */ .word __dt__19CTaskComplexInWaterFv
+    /* 55F2AC 0065F12C E0464200 */ .word Clone__19CTaskComplexInWaterCFv
+    /* 55F2B0 0065F130 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 55F2B4 0065F134 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 55F2B8 0065F138 10474200 */ .word GetTaskType__19CTaskComplexInWaterCFv
     /* 55F2BC 0065F13C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F2C0 0065F140 C0F71900 */ .word func_0019F7C0
+    /* 55F2C0 0065F140 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 55F2C4 0065F144 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F2C8 0065F148 A0344200 */ .word CreateNextSubTask__19CTaskComplexInWaterFP4CPed
     /* 55F2CC 0065F14C 90354200 */ .word CreateFirstSubTask__19CTaskComplexInWaterFP4CPed

@@ -11,15 +11,15 @@ dlabel __vt__32CTaskComplexFollowLeaderAnyMeans
     /* 562134 00661FB4 00000000 */ .word 0x00000000
     /* 562138 00661FB8 E0E84A00 */ .word func_004AE8E0
     /* 56213C 00661FBC 80044B00 */ .word Clone__32CTaskComplexFollowLeaderAnyMeansCFv
-    /* 562140 00661FC0 70B02B00 */ .word func_002BB070
-    /* 562144 00661FC4 80B02B00 */ .word func_002BB080
-    /* 562148 00661FC8 20054B00 */ .word func_004B0520
+    /* 562140 00661FC0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562144 00661FC4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562148 00661FC8 20054B00 */ .word GetTaskType__32CTaskComplexFollowLeaderAnyMeansCFv
     /* 56214C 00661FCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562150 00661FD0 C0F71900 */ .word func_0019F7C0
+    /* 562150 00661FD0 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562154 00661FD4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562158 00661FD8 70E94A00 */ .word CreateNextSubTask__32CTaskComplexFollowLeaderAnyMeansFP4CPed
     /* 56215C 00661FDC 80EA4A00 */ .word CreateFirstSubTask__32CTaskComplexFollowLeaderAnyMeansFP4CPed
-    /* 562160 00661FE0 90EA4A00 */ .word func_004AEA90
+    /* 562160 00661FE0 90EA4A00 */ .word ControlSubTask__32CTaskComplexFollowLeaderAnyMeansFP4CPed
     /* 562164 00661FE4 00000000 */ .word 0x00000000
     /* 562168 00661FE8 00000000 */ .word 0x00000000
     /* 56216C 00661FEC 00000000 */ .word 0x00000000

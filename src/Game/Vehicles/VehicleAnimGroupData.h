@@ -155,8 +155,10 @@ public:
         fStop = m_processDoorStopTimes[iProcessType];
     }
     // the flags these test are from their inlined copies (TaskCarAccessories.cpp); the polarity is unconfirmed
-    bool DoCloseDoorAfterGettingOut() const { return (m_specialFlags & VAG_SPECIAL_NO_CLOSE_DOOR_AFTER_GETTING_OUT) == 0; }
-    bool DoCloseDoorAfterGettingIn() const { return (m_specialFlags & VAG_SPECIAL_NO_CLOSE_DOOR_AFTER_GETTING_IN) == 0; }
+    // as DoOpenDoorBeforeGettingIn (CTaskSimpleCarCloseDoorFromOutside::ProcessPed, 0x436F3C: sltu, xori)
+    bool DoCloseDoorAfterGettingOut() const { return !(bool)(m_specialFlags & VAG_SPECIAL_NO_CLOSE_DOOR_AFTER_GETTING_OUT); }
+    // as DoOpenDoorBeforeGettingIn (CTaskSimpleCarCloseDoorFromInside::ProcessPed, 0x436a4c: sltu, xori)
+    bool DoCloseDoorAfterGettingIn() const { return !(bool)(m_specialFlags & VAG_SPECIAL_NO_CLOSE_DOOR_AFTER_GETTING_IN); }
     // the PS2 makes a bool of the flag and negates it (CTaskSimpleCarOpenDoorFromOutside::ProcessPed, 435db4: sltu, xori)
     bool DoOpenDoorBeforeGettingIn() const { return !(bool)(m_specialFlags & VAG_SPECIAL_NO_OPEN_DOOR_BEFORE_GETTING_IN); }
     bool RunSpecialLockedDoor() const { return m_specialFlags & VAG_SPECIAL_LOCKED_DOOR; }

@@ -10,21 +10,21 @@ dlabel __vt__29CEventPotentialWalkIntoObject
     /* 55E490 0065E310 00000000 */ .word 0x00000000
     /* 55E494 0065E314 00000000 */ .word 0x00000000
     /* 55E498 0065E318 505C3E00 */ .word __dt__29CEventPotentialWalkIntoObjectFv
-    /* 55E49C 0065E31C B0CE3E00 */ .word func_003ECEB0
-    /* 55E4A0 0065E320 C0CE3E00 */ .word func_003ECEC0
-    /* 55E4A4 0065E324 D0CE3E00 */ .word func_003ECED0
+    /* 55E49C 0065E31C B0CE3E00 */ .word GetEventType__29CEventPotentialWalkIntoObjectCFv
+    /* 55E4A0 0065E320 C0CE3E00 */ .word GetEventPriority__29CEventPotentialWalkIntoObjectCFv
+    /* 55E4A4 0065E324 D0CE3E00 */ .word GetLifeTime__29CEventPotentialWalkIntoObjectCFv
     /* 55E4A8 0065E328 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55E4AC 0065E32C D05C3E00 */ .word func_003E5CD0
-    /* 55E4B0 0065E330 A0F31300 */ .word func_0013F3A0
-    /* 55E4B4 0065E334 B0F31300 */ .word func_0013F3B0
+    /* 55E4AC 0065E32C D05C3E00 */ .word AffectsPed__29CEventPotentialWalkIntoObjectCFP4CPed
+    /* 55E4B0 0065E330 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
+    /* 55E4B4 0065E334 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E4B8 0065E338 C0F31300 */ .word nullsub_479__Fv
-    /* 55E4BC 0065E33C 90F31300 */ .word func_0013F390
-    /* 55E4C0 0065E340 C0821A00 */ .word func_001A82C0
-    /* 55E4C4 0065E344 A05E3E00 */ .word func_003E5EA0
-    /* 55E4C8 0065E348 D0F91900 */ .word func_0019F9D0
-    /* 55E4CC 0065E34C 20F41300 */ .word func_0013F420
+    /* 55E4BC 0065E33C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 55E4C0 0065E340 C0821A00 */ .word GetSourceEntity__6CEventCFv
+    /* 55E4C4 0065E344 A05E3E00 */ .word TakesPriorityOver__29CEventPotentialWalkIntoObjectCFRC6CEvent
+    /* 55E4C8 0065E348 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 55E4CC 0065E34C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E4D0 0065E350 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 55E4D4 0065E354 30F41300 */ .word func_0013F430
-    /* 55E4D8 0065E358 E0CE3E00 */ .word func_003ECEE0
+    /* 55E4D4 0065E354 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
+    /* 55E4D8 0065E358 E0CE3E00 */ .word CloneEditable__29CEventPotentialWalkIntoObjectCFv
     /* 55E4DC 0065E35C 00000000 */ .word 0x00000000
 enddlabel __vt__29CEventPotentialWalkIntoObject

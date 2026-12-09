@@ -10,20 +10,20 @@ dlabel D_0065D400
     /* 55D580 0065D400 00000000 */ .word 0x00000000
     /* 55D584 0065D404 00000000 */ .word 0x00000000
     /* 55D588 0065D408 B0C52800 */ .word func_0028C5B0
-    /* 55D58C 0065D40C 20C72800 */ .word func_0028C720
+    /* 55D58C 0065D40C 20C72800 */ .word AsAtomicModelInfoPtr__16CAtomicModelInfoFv
     /* 55D590 0065D410 60783D00 */ .word func_003D7860
-    /* 55D594 0065D414 30F61F00 */ .word func_001FF630
-    /* 55D598 0065D418 70783D00 */ .word func_003D7870
-    /* 55D59C 0065D41C F01E2700 */ .word func_00271EF0
+    /* 55D594 0065D414 30F61F00 */ .word AsLodAtomicModelInfoPtr__14CBaseModelInfoFv
+    /* 55D598 0065D418 70783D00 */ .word GetModelType__16CAtomicModelInfoFv
+    /* 55D59C 0065D41C F01E2700 */ .word GetTimeInfo__14CBaseModelInfoFv
     /* 55D5A0 0065D420 30743D00 */ .word Init__22CDamageAtomicModelInfoFv
     /* 55D5A4 0065D424 E0032900 */ .word Shutdown__14CBaseModelInfoFv
     /* 55D5A8 0065D428 70773D00 */ .word DeleteRwObject__22CDamageAtomicModelInfoFv
-    /* 55D5AC 0065D42C 30C72800 */ .word func_0028C730
+    /* 55D5AC 0065D42C 30C72800 */ .word GetRwModelType__16CAtomicModelInfoFv
     /* 55D5B0 0065D430 B0763D00 */ .word CreateInstance__22CDamageAtomicModelInfoFv
     /* 55D5B4 0065D434 E0743D00 */ .word CreateInstance__22CDamageAtomicModelInfoFP11RwMatrixTag
     /* 55D5B8 0065D438 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
     /* 55D5BC 0065D43C 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
-    /* 55D5C0 0065D440 60C72800 */ .word func_0028C760
+    /* 55D5C0 0065D440 60C72800 */ .word GetAnimFileIndex__14CBaseModelInfoFv
     /* 55D5C4 0065D444 B06D3D00 */ .word SetAtomic__16CAtomicModelInfoFP8RpAtomic
     /* 55D5C8 0065D448 00000000 */ .word 0x00000000
     /* 55D5CC 0065D44C 00000000 */ .word 0x00000000

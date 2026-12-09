@@ -11,9 +11,9 @@ dlabel __vt__22CTaskComplexGangLeader
     /* 562BF4 00662A74 00000000 */ .word 0x00000000
     /* 562BF8 00662A78 D0D74D00 */ .word __dt__22CTaskComplexGangLeaderFv
     /* 562BFC 00662A7C A08A4E00 */ .word func_004E8AA0
-    /* 562C00 00662A80 70B02B00 */ .word func_002BB070
-    /* 562C04 00662A84 80B02B00 */ .word func_002BB080
-    /* 562C08 00662A88 E08A4E00 */ .word func_004E8AE0
+    /* 562C00 00662A80 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
+    /* 562C04 00662A84 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
+    /* 562C08 00662A88 E08A4E00 */ .word GetTaskType__22CTaskComplexGangLeaderCFv
     /* 562C0C 00662A8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562C10 00662A90 60D84D00 */ .word MakeAbortable__22CTaskComplexGangLeaderFP4CPediPC6CEvent
     /* 562C14 00662A94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask

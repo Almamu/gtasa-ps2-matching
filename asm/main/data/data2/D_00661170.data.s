@@ -9,22 +9,22 @@ nonmatching __vt__28CEventAcquaintancePedRespect
 dlabel __vt__28CEventAcquaintancePedRespect
     /* 5612F0 00661170 00000000 */ .word 0x00000000
     /* 5612F4 00661174 00000000 */ .word 0x00000000
-    /* 5612F8 00661178 90A34500 */ .word func_0045A390
-    /* 5612FC 0066117C 40DB4500 */ .word func_0045DB40
-    /* 561300 00661180 50DB4500 */ .word func_0045DB50
-    /* 561304 00661184 A0F91900 */ .word func_0019F9A0
+    /* 5612F8 00661178 90A34500 */ .word __dt__28CEventAcquaintancePedRespectFv
+    /* 5612FC 0066117C 40DB4500 */ .word GetEventType__28CEventAcquaintancePedRespectCFv
+    /* 561300 00661180 50DB4500 */ .word GetEventPriority__28CEventAcquaintancePedRespectCFv
+    /* 561304 00661184 A0F91900 */ .word GetLifeTime__21CEventAcquaintancePedCFv
     /* 561308 00661188 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 56130C 0066118C A0763E00 */ .word AffectsPed__21CEventAcquaintancePedCFP4CPed
     /* 561310 00661190 40753E00 */ .word AffectsPedGroup__21CEventAcquaintancePedCFP9CPedGroup
-    /* 561314 00661194 B0F31300 */ .word func_0013F3B0
+    /* 561314 00661194 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561318 00661198 C0F31300 */ .word nullsub_479__Fv
-    /* 56131C 0066119C 90F31300 */ .word func_0013F390
-    /* 561320 006611A0 B0F91900 */ .word func_0019F9B0
+    /* 56131C 0066119C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv
+    /* 561320 006611A0 B0F91900 */ .word GetSourceEntity__21CEventAcquaintancePedCFv
     /* 561324 006611A4 40743E00 */ .word TakesPriorityOver__21CEventAcquaintancePedCFRC6CEvent
-    /* 561328 006611A8 D0F91900 */ .word func_0019F9D0
-    /* 56132C 006611AC 20F41300 */ .word func_0013F420
+    /* 561328 006611A8 D0F91900 */ .word GetLocalSoundLevel__6CEventCFv
+    /* 56132C 006611AC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 561330 006611B0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
-    /* 561334 006611B4 C0F91900 */ .word func_0019F9C0
-    /* 561338 006611B8 60DB4500 */ .word func_0045DB60
+    /* 561334 006611B4 C0F91900 */ .word CanBeInterruptedBySameEvent__21CEventAcquaintancePedCFv
+    /* 561338 006611B8 60DB4500 */ .word CloneEditable__28CEventAcquaintancePedRespectCFv
     /* 56133C 006611BC 00000000 */ .word 0x00000000
 enddlabel __vt__28CEventAcquaintancePedRespect

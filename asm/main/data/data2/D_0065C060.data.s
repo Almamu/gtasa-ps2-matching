@@ -9,14 +9,14 @@ nonmatching __vt__22CTaskSimpleFinishBrain
 dlabel __vt__22CTaskSimpleFinishBrain
     /* 55C1E0 0065C060 00000000 */ .word 0x00000000
     /* 55C1E4 0065C064 00000000 */ .word 0x00000000
-    /* 55C1E8 0065C068 90F91F00 */ .word func_001FF990
+    /* 55C1E8 0065C068 90F91F00 */ .word __dt__22CTaskSimpleFinishBrainFv
     /* 55C1EC 0065C06C 00FA1F00 */ .word Clone__22CTaskSimpleFinishBrainCFv
-    /* 55C1F0 0065C070 90FA1F00 */ .word func_001FFA90
-    /* 55C1F4 0065C074 A0FA1F00 */ .word func_001FFAA0
-    /* 55C1F8 0065C078 60FA1F00 */ .word func_001FFA60
+    /* 55C1F0 0065C070 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
+    /* 55C1F4 0065C074 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
+    /* 55C1F8 0065C078 60FA1F00 */ .word GetTaskType__22CTaskSimpleFinishBrainCFv
     /* 55C1FC 0065C07C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55C200 0065C080 70FA1F00 */ .word func_001FFA70
-    /* 55C204 0065C084 80FA1F00 */ .word func_001FFA80
-    /* 55C208 0065C088 B0FA1F00 */ .word func_001FFAB0
+    /* 55C200 0065C080 70FA1F00 */ .word MakeAbortable__15CTaskSimpleNoneFP4CPediPC6CEvent
+    /* 55C204 0065C084 80FA1F00 */ .word ProcessPed__15CTaskSimpleNoneFP4CPed
+    /* 55C208 0065C088 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55C20C 0065C08C 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskSimpleFinishBrain

@@ -100,12 +100,7 @@ CTask *CTaskComplexFleePoint::CreateNextSubTask(CPed *pPed)
         ComputeTargetPoint(pPed);
         pSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GO_TO_POINT);
         break;
-    case CTaskTypes::TASK_COMPLEX_SEQUENCE:
-        pSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
-        break;
-    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
-        pSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEQUENCE);
-        break;
+    // 0x4EDE80's order
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
     {
         ComputeTargetPoint(pPed);
@@ -117,6 +112,12 @@ CTask *CTaskComplexFleePoint::CreateNextSubTask(CPed *pPed)
             pSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GO_TO_POINT);
         break;
     }
+    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
+        pSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEQUENCE);
+        break;
+    case CTaskTypes::TASK_COMPLEX_SEQUENCE:
+        pSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
+        break;
     }
     return pSubTask;
 }
@@ -459,7 +460,7 @@ CTask *CTaskComplexSmartFleePoint::ControlSubTask(CPed *pPed)
             if (m_iFleeDir != iNewFleeDir)
             {
                 m_iFleeDir = iNewFleeDir;
-                pTaskWander->SetDir(iNewFleeDir);
+                pTaskWander->SetDir(m_iFleeDir);  // 0x4EF0F0 reads the member back
                 pReturnTask = m_pSubTask;
             }
             else
@@ -866,9 +867,12 @@ CTask *CTaskComplexFleeAnyMeans::ControlSubTask(CPed *pPed)
                 if (DotProduct(vDiff, pPed->GetMatrix().GetForward()) > 0.0f &&
                     CCarEnterExit::IsVehicleStealable(*pVehicle, *pPed))
                 {
-                    TIDYREF(m_pStealVehicle, (CEntity **)&m_pStealVehicle);
+                    // 0x4F0B70: if (p) for both
+                    if (m_pStealVehicle)
+                        TIDYREF(m_pStealVehicle, (CEntity **)&m_pStealVehicle);
                     m_pStealVehicle = pVehicle;
-                    REGREF(pVehicle, (CEntity **)&m_pStealVehicle);
+                    if (m_pStealVehicle)
+                        REGREF(m_pStealVehicle, (CEntity **)&m_pStealVehicle);
                     if (m_bAttackWhileFleeing)
                     {
                         newTaskType = CTaskTypes::TASK_COMPLEX_GO_TO_POINT_SHOOTING;
