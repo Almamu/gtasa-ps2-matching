@@ -16,7 +16,7 @@ dlabel __vt__22CTaskComplexWaitForPed
     /* 562C88 00662B08 60D84E00 */ .word func_004ED860
     /* 562C8C 00662B0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562C90 00662B10 30C74E00 */ .word func_004EC730
-    /* 562C94 00662B14 20CC3F00 */ .word func_003FCC20
+    /* 562C94 00662B14 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562C98 00662B18 40C74E00 */ .word func_004EC740
     /* 562C9C 00662B1C 50C74E00 */ .word func_004EC750
     /* 562CA0 00662B20 D0C74E00 */ .word func_004EC7D0

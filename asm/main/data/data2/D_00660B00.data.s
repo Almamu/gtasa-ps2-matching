@@ -16,7 +16,7 @@ dlabel __vt__27CTaskComplexWalkRoundObject
     /* 560C98 00660B18 80BA4400 */ .word func_0044BA80
     /* 560C9C 00660B1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560CA0 00660B20 C0F71900 */ .word func_0019F7C0
-    /* 560CA4 00660B24 20CC3F00 */ .word func_003FCC20
+    /* 560CA4 00660B24 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560CA8 00660B28 A0A34400 */ .word func_0044A3A0
     /* 560CAC 00660B2C E0A54400 */ .word func_0044A5E0
     /* 560CB0 00660B30 20AA4400 */ .word func_0044AA20

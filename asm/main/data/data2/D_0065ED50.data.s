@@ -16,7 +16,7 @@ dlabel __vt__30CTaskComplexKillPedOnFootArmed
     /* 55EEE8 0065ED68 90724100 */ .word func_00417290
     /* 55EEEC 0065ED6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EEF0 0065ED70 90D54000 */ .word MakeAbortable__30CTaskComplexKillPedOnFootArmedFP4CPediPC6CEvent
-    /* 55EEF4 0065ED74 20CC3F00 */ .word func_003FCC20
+    /* 55EEF4 0065ED74 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EEF8 0065ED78 10DA4000 */ .word func_0040DA10
     /* 55EEFC 0065ED7C 60D64000 */ .word func_0040D660
     /* 55EF00 0065ED80 E0EB4000 */ .word func_0040EBE0

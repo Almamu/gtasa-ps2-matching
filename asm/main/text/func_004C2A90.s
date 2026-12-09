@@ -158,7 +158,7 @@ glabel StartAnim__16CTaskSimpleGetUpFP4CPed
     /* 3C2E3C 004C2CBC 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 3C2E40 004C2CC0 2B580200 */   sltu      $t3, $zero, $v0
     /* 3C2E44 004C2CC4 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 3C2E48 004C2CC8 588B0F0C */  jal        func_003E2D60
+    /* 3C2E48 004C2CC8 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 3C2E4C 004C2CCC 2D286002 */   daddu     $a1, $s3, $zero
     /* 3C2E50 004C2CD0 07004010 */  beqz       $v0, .L004C2CF0
     /* 3C2E54 004C2CD4 F000A427 */   addiu     $a0, $sp, 0xF0
@@ -181,7 +181,7 @@ glabel StartAnim__16CTaskSimpleGetUpFP4CPed
     /* 3C2E90 004C2D10 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3C2E94 004C2D14 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C2E98 004C2D18 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 3C2E9C 004C2D1C 8C860F0C */  jal        func_003E1A30
+    /* 3C2E9C 004C2D1C 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 3C2EA0 004C2D20 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C2EA4 004C2D24 2D100000 */  daddu      $v0, $zero, $zero
   .L004C2D28:

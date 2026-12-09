@@ -882,7 +882,7 @@ glabel func_0020C630
   .L0020D278:
     /* 10D3F8 0020D278 2D200002 */  daddu      $a0, $s0, $zero
   .L0020D27C:
-    /* 10D3FC 0020D27C B476060C */  jal        func_0019DAD0
+    /* 10D3FC 0020D27C B476060C */  jal        PositionAttachedPed__4CPedFv
     /* 10D400 0020D280 00000000 */   nop
     /* 10D404 0020D284 1800028E */  lw         $v0, 0x18($s0)
     /* 10D408 0020D288 0C004010 */  beqz       $v0, .L0020D2BC

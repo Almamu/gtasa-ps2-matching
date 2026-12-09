@@ -16,7 +16,7 @@ dlabel __vt__25CTaskSimpleHurtPedWithCar
     /* 560D88 00660C08 E0BC4400 */ .word func_0044BCE0
     /* 560D8C 00660C0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560D90 00660C10 F0BC4400 */ .word func_0044BCF0
-    /* 560D94 00660C14 30754400 */ .word func_00447530
+    /* 560D94 00660C14 30754400 */ .word ProcessPed__25CTaskSimpleHurtPedWithCarFP4CPed
     /* 560D98 00660C18 B0FA1F00 */ .word func_001FFAB0
     /* 560D9C 00660C1C 00000000 */ .word 0x00000000
 enddlabel __vt__25CTaskSimpleHurtPedWithCar

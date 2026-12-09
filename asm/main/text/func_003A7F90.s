@@ -958,7 +958,7 @@ glabel func_003A7F90
     /* 2A8EC4 003A8D44 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 2A8EC8 003A8D48 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A8ECC 003A8D4C B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 2A8ED0 003A8D50 8865060C */  jal        func_00199620
+    /* 2A8ED0 003A8D50 8865060C */  jal        ClearWeapon__4CPedF11eWeaponType
     /* 2A8ED4 003A8D54 2D204000 */   daddu     $a0, $v0, $zero
     /* 2A8ED8 003A8D58 33020010 */  b          .L003A9628
     /* 2A8EDC 003A8D5C 2D100000 */   daddu     $v0, $zero, $zero

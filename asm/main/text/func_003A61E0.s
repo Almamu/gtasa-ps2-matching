@@ -17,7 +17,7 @@ glabel func_003A61E0
     /* 2A6370 003A61F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2A6374 003A61F4 0E002012 */  beqz       $s1, .L003A6230
     /* 2A6378 003A61F8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2A637C 003A61FC 94980E0C */  jal        func_003A6250
+    /* 2A637C 003A61FC 94980E0C */  jal        clear__Q23std66__vector_deleter_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedTaskPair_GT__GT_Fv
     /* 2A6380 003A6200 00000000 */   nop
     /* 2A6384 003A6204 0800248E */  lw         $a0, 0x8($s1)
     /* 2A6388 003A6208 03008010 */  beqz       $a0, .L003A6218

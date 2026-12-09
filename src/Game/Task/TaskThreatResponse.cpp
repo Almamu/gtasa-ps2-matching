@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 #include "TaskThreatResponse.h"
 #include "../Animation/AnimManagerData.h"
@@ -42,7 +44,7 @@ CTaskComplexInvestigateDeadPed::CTaskComplexInvestigateDeadPed(CPed *pDeadPed)
 CTaskComplexInvestigateDeadPed::~CTaskComplexInvestigateDeadPed()
 {
     if (m_pDeadPed)
-        CLEAN_UP_REFERENCE(m_pDeadPed, (CEntity **)&m_pDeadPed);
+        TIDYREF(m_pDeadPed, (CEntity **)&m_pDeadPed);
 }
 
 void CTaskComplexInvestigateDeadPed::ComputeTargetPos(CPed *pPed, CVector &vTargetPos)
@@ -178,7 +180,7 @@ CTaskComplexReactToGunAimedAt::CTaskComplexReactToGunAimedAt(CPed *pAggressorPed
 CTaskComplexReactToGunAimedAt::~CTaskComplexReactToGunAimedAt()
 {
     if (m_pAggressorPed)
-        CLEAN_UP_REFERENCE(m_pAggressorPed, (CEntity **)&m_pAggressorPed);
+        TIDYREF(m_pAggressorPed, (CEntity **)&m_pAggressorPed);
 }
 
 CTask *CTaskComplexReactToGunAimedAt::CreateNextSubTask(CPed *pPed)

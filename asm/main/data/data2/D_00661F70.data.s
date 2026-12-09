@@ -16,7 +16,7 @@ dlabel __vt__28CTaskComplexSeekEntityAiming
     /* 562108 00661F88 70044B00 */ .word func_004B0470
     /* 56210C 00661F8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562110 00661F90 C0F71900 */ .word func_0019F7C0
-    /* 562114 00661F94 20CC3F00 */ .word func_003FCC20
+    /* 562114 00661F94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562118 00661F98 40EE4A00 */ .word func_004AEE40
     /* 56211C 00661F9C 50EF4A00 */ .word func_004AEF50
     /* 562120 00661FA0 D0EF4A00 */ .word func_004AEFD0

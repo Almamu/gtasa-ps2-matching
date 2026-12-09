@@ -20,7 +20,7 @@ glabel func_003ED1B0
     /* 2ED34C 003ED1CC 00000000 */   nop
     /* 2ED350 003ED1D0 0C000592 */  lbu        $a1, 0xC($s0)
     /* 2ED354 003ED1D4 1000068E */  lw         $a2, 0x10($s0)
-    /* 2ED358 003ED1D8 40940F0C */  jal        func_003E5100
+    /* 2ED358 003ED1D8 40940F0C */  jal        __ct__11CEventDeathFbi
     /* 2ED35C 003ED1DC 2D204000 */   daddu     $a0, $v0, $zero
   .L003ED1E0:
     /* 2ED360 003ED1E0 1000BFDF */  ld         $ra, 0x10($sp)

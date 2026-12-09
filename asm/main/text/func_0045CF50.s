@@ -51,9 +51,9 @@ glabel func_0045CF50
     /* 35D15C 0045CFDC 78004292 */  lbu        $v0, 0x78($s2)
     /* 35D160 0045CFE0 01004230 */  andi       $v0, $v0, 0x1
     /* 35D164 0045CFE4 22004010 */  beqz       $v0, .L0045D070
-    /* 35D168 0045CFE8 6500013C */   lui       $at, %hi(D_00651178)
+    /* 35D168 0045CFE8 6500013C */   lui       $at, %hi(ms_iStandStillTime__21CTaskSimpleStandStill)
     /* 35D16C 0045CFEC 0041023C */  lui        $v0, (0x41000000 >> 16)
-    /* 35D170 0045CFF0 7811258C */  lw         $a1, %lo(D_00651178)($at)
+    /* 35D170 0045CFF0 7811258C */  lw         $a1, %lo(ms_iStandStillTime__21CTaskSimpleStandStill)($at)
     /* 35D174 0045CFF4 00608244 */  mtc1       $v0, $f12
     /* 35D178 0045CFF8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 35D17C 0045CFFC 2D300000 */  daddu      $a2, $zero, $zero

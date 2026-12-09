@@ -17,8 +17,8 @@ glabel func_004EFDD0
     /* 3EFF60 004EFDE0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EFF64 004EFDE4 1E002012 */  beqz       $s1, .L004EFE60
     /* 3EFF68 004EFDE8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3EFF6C 004EFDEC 6600023C */  lui        $v0, %hi(D_00662D30)
-    /* 3EFF70 004EFDF0 302D4224 */  addiu      $v0, $v0, %lo(D_00662D30)
+    /* 3EFF6C 004EFDEC 6600023C */  lui        $v0, %hi(__vt__24CTaskComplexFleeShooting)
+    /* 3EFF70 004EFDF0 302D4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexFleeShooting)
     /* 3EFF74 004EFDF4 000022AE */  sw         $v0, 0x0($s1)
     /* 3EFF78 004EFDF8 0C00248E */  lw         $a0, 0xC($s1)
     /* 3EFF7C 004EFDFC 04008010 */  beqz       $a0, .L004EFE10

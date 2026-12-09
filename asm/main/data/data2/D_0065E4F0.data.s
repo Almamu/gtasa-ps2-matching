@@ -14,7 +14,7 @@ dlabel __vt__12CEventDamage
     /* 55E680 0065E500 00D23E00 */ .word func_003ED200
     /* 55E684 0065E504 10D23E00 */ .word func_003ED210
     /* 55E688 0065E508 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55E68C 0065E50C 602D3E00 */ .word func_003E2D60
+    /* 55E68C 0065E50C 602D3E00 */ .word AffectsPed__12CEventDamageCFP4CPed
     /* 55E690 0065E510 90323E00 */ .word func_003E3290
     /* 55E694 0065E514 202A3E00 */ .word func_003E2A20
     /* 55E698 0065E518 B02A3E00 */ .word ReportCriminalEvent__12CEventDamageCFP4CPed

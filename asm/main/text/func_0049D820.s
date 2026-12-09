@@ -382,7 +382,7 @@ glabel func_0049D820
     /* 39DF10 0049DD90 00000000 */   nop
     /* 39DF14 0049DD94 00000000 */  nop
   .L0049DD98:
-    /* 39DF18 0049DD98 A867060C */  jal        func_00199EA0
+    /* 39DF18 0049DD98 A867060C */  jal        ReplaceWeaponForScriptedCutscene__4CPedFv
     /* 39DF1C 0049DD9C 2D202002 */   daddu     $a0, $s1, $zero
     /* 39DF20 0049DDA0 A5042292 */  lbu        $v0, 0x4A5($s1)
     /* 39DF24 0049DDA4 01004230 */  andi       $v0, $v0, 0x1
@@ -499,7 +499,7 @@ glabel func_0049D820
     /* 39E0B8 0049DF38 07000524 */   addiu     $a1, $zero, 0x7
     /* 39E0BC 0049DF3C C6004692 */  lbu        $a2, 0xC6($s2)
     /* 39E0C0 0049DF40 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 39E0C4 0049DF44 80F7110C */  jal        func_0047DE00
+    /* 39E0C4 0049DF44 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 39E0C8 0049DF48 01000524 */   addiu     $a1, $zero, 0x1
     /* 39E0CC 0049DF4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E0D0 0049DF50 F0550C0C */  jal        GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
@@ -920,7 +920,7 @@ glabel func_0049D820
     /* 39E6C8 0049E548 5003C624 */  addiu      $a2, $a2, %lo(D_00840350)
     /* 39E6CC 0049E54C 02000724 */  addiu      $a3, $zero, 0x2
     /* 39E6D0 0049E550 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 39E6D4 0049E554 4CC9100C */  jal        func_00432530
+    /* 39E6D4 0049E554 4CC9100C */  jal        __ct__27CTaskComplexDrivePointRouteFP8CVehicleRC11CPointRoutefiifi
     /* 39E6D8 0049E558 2D480000 */   daddu     $t1, $zero, $zero
     /* 39E6DC 0049E55C 00000000 */  nop
   .L0049E560:

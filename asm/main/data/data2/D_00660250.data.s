@@ -16,7 +16,7 @@ dlabel __vt__26CTaskComplexDragPedFromCar
     /* 5603E8 00660268 603D4300 */ .word func_00433D60
     /* 5603EC 0066026C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5603F0 00660270 40674200 */ .word func_00426740
-    /* 5603F4 00660274 20CC3F00 */ .word func_003FCC20
+    /* 5603F4 00660274 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5603F8 00660278 10774200 */ .word func_00427710
     /* 5603FC 0066027C F0A14200 */ .word func_0042A1F0
     /* 560400 00660280 A0A34200 */ .word ControlSubTask__26CTaskComplexDragPedFromCarFP4CPed

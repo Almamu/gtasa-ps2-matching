@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 #include "../Core/Pad.h"
 #include "../Objects/Object.h"
@@ -1526,9 +1528,7 @@ void CPed::UpdatePosition()
 // PC returns during a replay's playback (Mode 1), which Android doesn't have
 void CPed::CalculateNewOrientation()
 {
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
+    // PS2: no replay test (1941a0)
     if (!IsPedInControl())
         return;
 
@@ -4906,9 +4906,8 @@ CEntity *CPed::GiveObjectToPedToHold(int32 modelIndex, bool8 dropCurrentObj)
         giveObject = true;
     }
 
-    if (pTask && !giveObject)
-        return NULL;
-    else
+    // PS2: the NULL return comes last (19e33c)
+    if (!pTask || giveObject)
     {
         CEntity *pEntity = new CObject(modelIndex, false);
         pEntity->SetPosition(GetPosition());
@@ -4922,6 +4921,7 @@ CEntity *CPed::GiveObjectToPedToHold(int32 modelIndex, bool8 dropCurrentObj)
 
         return pEntity;
     }
+    return NULL;
 }
 
 void CPed::GiveWeaponAtStartOfFight()

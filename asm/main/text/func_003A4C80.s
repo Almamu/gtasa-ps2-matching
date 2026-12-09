@@ -22,8 +22,8 @@ glabel func_003A4C80
     /* 2A4E24 003A4CA4 00CB4224 */  addiu      $v0, $v0, %lo(D_0065CB00)
     /* 2A4E28 003A4CA8 37002012 */  beqz       $s1, .L003A4D88
     /* 2A4E2C 003A4CAC 000022AE */   sw        $v0, 0x0($s1)
-    /* 2A4E30 003A4CB0 6600023C */  lui        $v0, %hi(D_0065CB60)
-    /* 2A4E34 003A4CB4 60CB4224 */  addiu      $v0, $v0, %lo(D_0065CB60)
+    /* 2A4E30 003A4CB0 6600023C */  lui        $v0, %hi(__vt__13CPedAttractor)
+    /* 2A4E34 003A4CB4 60CB4224 */  addiu      $v0, $v0, %lo(__vt__13CPedAttractor)
     /* 2A4E38 003A4CB8 000022AE */  sw         $v0, 0x0($s1)
     /* 2A4E3C 003A4CBC 0800248E */  lw         $a0, 0x8($s1)
     /* 2A4E40 003A4CC0 05008010 */  beqz       $a0, .L003A4CD8

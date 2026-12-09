@@ -16,7 +16,7 @@ dlabel __vt__21CTaskComplexFleePoint
     /* 562FC8 00662E48 E0154F00 */ .word func_004F15E0
     /* 562FCC 00662E4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562FD0 00662E50 E0DD4E00 */ .word MakeAbortable__21CTaskComplexFleePointFP4CPediPC6CEvent
-    /* 562FD4 00662E54 20CC3F00 */ .word func_003FCC20
+    /* 562FD4 00662E54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562FD8 00662E58 80DE4E00 */ .word func_004EDE80
     /* 562FDC 00662E5C 20DE4E00 */ .word CreateFirstSubTask__21CTaskComplexFleePointFP4CPed
     /* 562FE0 00662E60 A0E14E00 */ .word ControlSubTask__21CTaskComplexFleePointFP4CPed

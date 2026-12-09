@@ -16,7 +16,7 @@ dlabel __vt__24CTaskComplexFallAndGetUp
     /* 5626C8 00662548 A0E14C00 */ .word func_004CE1A0
     /* 5626CC 0066254C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5626D0 00662550 703B4C00 */ .word func_004C3B70
-    /* 5626D4 00662554 20CC3F00 */ .word func_003FCC20
+    /* 5626D4 00662554 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5626D8 00662558 703C4C00 */ .word CreateNextSubTask__24CTaskComplexFallAndGetUpFP4CPed
     /* 5626DC 0066255C F03C4C00 */ .word CreateFirstSubTask__24CTaskComplexFallAndGetUpFP4CPed
     /* 5626E0 00662560 403D4C00 */ .word func_004C3D40

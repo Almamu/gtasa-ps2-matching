@@ -759,7 +759,7 @@ glabel func_001F8AD0
     /* F978C 001F960C 00000000 */   nop
     /* F9790 001F9610 F87A0F0C */  jal        func_003DEBE0
     /* F9794 001F9614 00000000 */   nop
-    /* F9798 001F9618 1813838F */  lw         $v1, %gp_rel(D_0066C508)($gp)
+    /* F9798 001F9618 1813838F */  lw         $v1, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* F979C 001F961C 92006014 */  bnez       $v1, .L001F9868
     /* F97A0 001F9620 C0F10434 */   ori       $a0, $zero, 0xF1C0
     /* F97A4 001F9624 C005040C */  jal        __nw__FUi
@@ -767,10 +767,10 @@ glabel func_001F8AD0
     /* F97AC 001F962C 8C004010 */  beqz       $v0, .L001F9860
     /* F97B0 001F9630 2D804000 */   daddu     $s0, $v0, $zero
     /* F97B4 001F9634 2000053C */  lui        $a1, %hi(__ct__14CDecisionMakerFv)
-    /* F97B8 001F9638 2000063C */  lui        $a2, %hi(func_001F98A0)
+    /* F97B8 001F9638 2000063C */  lui        $a2, %hi(__dt__14CDecisionMakerFv)
     /* F97BC 001F963C 04000426 */  addiu      $a0, $s0, 0x4
     /* F97C0 001F9640 F098A524 */  addiu      $a1, $a1, %lo(__ct__14CDecisionMakerFv)
-    /* F97C4 001F9644 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
+    /* F97C4 001F9644 A098C624 */  addiu      $a2, $a2, %lo(__dt__14CDecisionMakerFv)
     /* F97C8 001F9648 9C090724 */  addiu      $a3, $zero, 0x99C
     /* F97CC 001F964C 14000824 */  addiu      $t0, $zero, 0x14
     /* F97D0 001F9650 1859150C */  jal        __construct_array
@@ -886,11 +886,11 @@ glabel func_001F8AD0
     /* F9960 001F97E0 F9FF6014 */  bnez       $v1, .L001F97C8
     /* F9964 001F97E4 3C003126 */   addiu     $s1, $s1, 0x3C
     /* F9968 001F97E8 8400073C */  lui        $a3, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* F996C 001F97EC 8400063C */  lui        $a2, %hi(D_008405B0)
+    /* F996C 001F97EC 8400063C */  lui        $a2, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* F9970 001F97F0 8400053C */  lui        $a1, %hi(m_types__19CDecisionMakerTypes)
     /* F9974 001F97F4 2D400000 */  daddu      $t0, $zero, $zero
     /* F9978 001F97F8 9005E724 */  addiu      $a3, $a3, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* F997C 001F97FC B005C624 */  addiu      $a2, $a2, %lo(D_008405B0)
+    /* F997C 001F97FC B005C624 */  addiu      $a2, $a2, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* F9980 001F9800 E005A524 */  addiu      $a1, $a1, %lo(m_types__19CDecisionMakerTypes)
     /* F9984 001F9804 01000424 */  addiu      $a0, $zero, 0x1
   .L001F9808:
@@ -917,7 +917,7 @@ glabel func_001F8AD0
     /* F99D8 001F9858 0500A524 */   addiu     $a1, $a1, 0x5
     /* F99DC 001F985C 00000000 */  nop
   .L001F9860:
-    /* F99E0 001F9860 181390AF */  sw         $s0, %gp_rel(D_0066C508)($gp)
+    /* F99E0 001F9860 181390AF */  sw         $s0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* F99E4 001F9864 00000000 */  nop
   .L001F9868:
     /* F99E8 001F9868 9000BFDF */  ld         $ra, 0x90($sp)

@@ -54,7 +54,7 @@ CTaskComplexPartner::CTaskComplexPartner(char *idString, CPed *pPartner, bool8 i
     m_firstToTarget = -1;
 
     m_animsReferenced = false;
-    m_animString[0] = '\0';
+    strcpy(m_animString, "");  // PS2: a strcpy (4e8b90)
 
     if (m_pPartner)
     {

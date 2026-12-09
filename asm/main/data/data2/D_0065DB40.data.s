@@ -19,7 +19,7 @@ dlabel D_0065DB40
     /* 55DCE4 0065DB64 B0F31300 */ .word func_0013F3B0
     /* 55DCE8 0065DB68 C0F31300 */ .word nullsub_479__Fv
     /* 55DCEC 0065DB6C 90F31300 */ .word func_0013F390
-    /* 55DCF0 0065DB70 00A93E00 */ .word func_003EA900
+    /* 55DCF0 0065DB70 00A93E00 */ .word GetSourceEntity__25CEventGotKnockedOverByCarCFv
     /* 55DCF4 0065DB74 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
     /* 55DCF8 0065DB78 C0C23E00 */ .word func_003EC2C0
     /* 55DCFC 0065DB7C 20F41300 */ .word func_0013F420

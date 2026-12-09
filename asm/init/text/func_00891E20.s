@@ -47,7 +47,7 @@ glabel func_00891E20
     /* 4524 00891EA4 2D202002 */  daddu      $a0, $s1, $zero
     /* 4528 00891EA8 4001A527 */  addiu      $a1, $sp, 0x140
     /* 452C 00891EAC 00010624 */  addiu      $a2, $zero, 0x100
-    /* 4530 00891EB0 C4CC080C */  jal        func_00233310
+    /* 4530 00891EB0 C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 4534 00891EB4 2D800000 */   daddu     $s0, $zero, $zero
     /* 4538 00891EB8 15004010 */  beqz       $v0, .L00891F10
     /* 453C 00891EBC 00000000 */   nop
@@ -69,7 +69,7 @@ glabel func_00891E20
   .L00891EF8:
     /* 4578 00891EF8 2D202002 */  daddu      $a0, $s1, $zero
     /* 457C 00891EFC 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 4580 00891F00 C4CC080C */  jal        func_00233310
+    /* 4580 00891F00 C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 4584 00891F04 00010624 */   addiu     $a2, $zero, 0x100
     /* 4588 00891F08 EDFF4014 */  bnez       $v0, .L00891EC0
     /* 458C 00891F0C 00000000 */   nop

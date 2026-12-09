@@ -795,7 +795,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183514 00283394 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 183518 00283398 2B580200 */   sltu      $t3, $zero, $v0
     /* 18351C 0028339C 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 183520 002833A0 588B0F0C */  jal        func_003E2D60
+    /* 183520 002833A0 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 183524 002833A4 2D280002 */   daddu     $a1, $s0, $zero
     /* 183528 002833A8 07004010 */  beqz       $v0, .L002833C8
     /* 18352C 002833AC 7001A427 */   addiu     $a0, $sp, 0x170
@@ -820,7 +820,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183570 002833F0 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 183574 002833F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183578 002833F8 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 18357C 002833FC 8C860F0C */  jal        func_003E1A30
+    /* 18357C 002833FC 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 183580 00283400 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183584 00283404 80000010 */  b          .L00283608
     /* 183588 00283408 00000000 */   nop
@@ -930,7 +930,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183710 00283590 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 183714 00283594 2B580200 */   sltu      $t3, $zero, $v0
     /* 183718 00283598 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 18371C 0028359C 588B0F0C */  jal        func_003E2D60
+    /* 18371C 0028359C 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 183720 002835A0 2D280002 */   daddu     $a1, $s0, $zero
     /* 183724 002835A4 08004010 */  beqz       $v0, .L002835C8
     /* 183728 002835A8 0001A427 */   addiu     $a0, $sp, 0x100
@@ -956,7 +956,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183770 002835F0 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 183774 002835F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183778 002835F8 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 18377C 002835FC 8C860F0C */  jal        func_003E1A30
+    /* 18377C 002835FC 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 183780 00283600 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183784 00283604 00000000 */  nop
   .L00283608:

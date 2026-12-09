@@ -16,7 +16,7 @@ dlabel __vt__30CTaskComplexPlayHandSignalAnim
     /* 55EB68 0065E9E8 C0EE3F00 */ .word func_003FEEC0
     /* 55EB6C 0065E9EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EB70 0065E9F0 C0F71900 */ .word func_0019F7C0
-    /* 55EB74 0065E9F4 20CC3F00 */ .word func_003FCC20
+    /* 55EB74 0065E9F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EB78 0065E9F8 C0E93F00 */ .word CreateNextSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
     /* 55EB7C 0065E9FC 10E83F00 */ .word CreateFirstSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed
     /* 55EB80 0065EA00 D0E93F00 */ .word ControlSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed

@@ -100,8 +100,8 @@ glabel func_00479780
   .L004798C8:
     /* 379A48 004798C8 1800C0AC */  sw         $zero, 0x18($a2)
     /* 379A4C 004798CC 4000C0AC */  sw         $zero, 0x40($a2)
-    /* 379A50 004798D0 6500013C */  lui        $at, %hi(D_006504C0)
-    /* 379A54 004798D4 C00420C4 */  lwc1       $f0, %lo(D_006504C0)($at)
+    /* 379A50 004798D0 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
+    /* 379A54 004798D4 C00420C4 */  lwc1       $f0, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379A58 004798D8 02000046 */  mul.s      $f0, $f0, $f0
     /* 379A5C 004798DC 0400E510 */  beq        $a3, $a1, .L004798F0
     /* 379A60 004798E0 6800C0E4 */   swc1      $f0, 0x68($a2)
@@ -121,9 +121,9 @@ glabel func_00479780
   .L00479914:
     /* 379A94 00479914 04000226 */  addiu      $v0, $s0, 0x4
   .L00479918:
-    /* 379A98 00479918 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379A98 00479918 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379A9C 0047991C 000043C4 */  lwc1       $f3, 0x0($v0)
-    /* 379AA0 00479920 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379AA0 00479920 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379AA4 00479924 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379AA8 00479928 81180246 */  sub.s      $f2, $f3, $f2
     /* 379AAC 0047992C 00088244 */  mtc1       $v0, $f1
@@ -148,9 +148,9 @@ glabel func_00479780
   .L00479978:
     /* 379AF8 00479978 04000226 */  addiu      $v0, $s0, 0x4
   .L0047997C:
-    /* 379AFC 0047997C 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379AFC 0047997C 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379B00 00479980 000043C4 */  lwc1       $f3, 0x0($v0)
-    /* 379B04 00479984 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379B04 00479984 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379B08 00479988 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379B0C 0047998C 81180246 */  sub.s      $f2, $f3, $f2
     /* 379B10 00479990 00088244 */  mtc1       $v0, $f1
@@ -179,9 +179,9 @@ glabel func_00479780
   .L004799E4:
     /* 379B64 004799E4 04000226 */  addiu      $v0, $s0, 0x4
   .L004799E8:
-    /* 379B68 004799E8 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379B68 004799E8 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379B6C 004799EC 040043C4 */  lwc1       $f3, 0x4($v0)
-    /* 379B70 004799F0 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379B70 004799F0 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379B74 004799F4 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379B78 004799F8 81180246 */  sub.s      $f2, $f3, $f2
     /* 379B7C 004799FC 00088244 */  mtc1       $v0, $f1
@@ -206,9 +206,9 @@ glabel func_00479780
   .L00479A48:
     /* 379BC8 00479A48 04000226 */  addiu      $v0, $s0, 0x4
   .L00479A4C:
-    /* 379BCC 00479A4C 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379BCC 00479A4C 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379BD0 00479A50 040043C4 */  lwc1       $f3, 0x4($v0)
-    /* 379BD4 00479A54 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379BD4 00479A54 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379BD8 00479A58 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379BDC 00479A5C 81180246 */  sub.s      $f2, $f3, $f2
     /* 379BE0 00479A60 00088244 */  mtc1       $v0, $f1
@@ -237,9 +237,9 @@ glabel func_00479780
   .L00479AB4:
     /* 379C34 00479AB4 04000226 */  addiu      $v0, $s0, 0x4
   .L00479AB8:
-    /* 379C38 00479AB8 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379C38 00479AB8 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379C3C 00479ABC 000043C4 */  lwc1       $f3, 0x0($v0)
-    /* 379C40 00479AC0 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379C40 00479AC0 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379C44 00479AC4 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379C48 00479AC8 80100346 */  add.s      $f2, $f2, $f3
     /* 379C4C 00479ACC 00088244 */  mtc1       $v0, $f1
@@ -265,9 +265,9 @@ glabel func_00479780
   .L00479B1C:
     /* 379C9C 00479B1C 04000226 */  addiu      $v0, $s0, 0x4
   .L00479B20:
-    /* 379CA0 00479B20 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379CA0 00479B20 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379CA4 00479B24 000043C4 */  lwc1       $f3, 0x0($v0)
-    /* 379CA8 00479B28 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379CA8 00479B28 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379CAC 00479B2C 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379CB0 00479B30 80100346 */  add.s      $f2, $f2, $f3
     /* 379CB4 00479B34 00088244 */  mtc1       $v0, $f1
@@ -295,9 +295,9 @@ glabel func_00479780
   .L00479B84:
     /* 379D04 00479B84 04000226 */  addiu      $v0, $s0, 0x4
   .L00479B88:
-    /* 379D08 00479B88 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379D08 00479B88 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379D0C 00479B8C 040043C4 */  lwc1       $f3, 0x4($v0)
-    /* 379D10 00479B90 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379D10 00479B90 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379D14 00479B94 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379D18 00479B98 80100346 */  add.s      $f2, $f2, $f3
     /* 379D1C 00479B9C 00088244 */  mtc1       $v0, $f1
@@ -323,9 +323,9 @@ glabel func_00479780
   .L00479BEC:
     /* 379D6C 00479BEC 04000226 */  addiu      $v0, $s0, 0x4
   .L00479BF0:
-    /* 379D70 00479BF0 6500013C */  lui        $at, %hi(D_006504C0)
+    /* 379D70 00479BF0 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
     /* 379D74 00479BF4 040043C4 */  lwc1       $f3, 0x4($v0)
-    /* 379D78 00479BF8 C00422C4 */  lwc1       $f2, %lo(D_006504C0)($at)
+    /* 379D78 00479BF8 C00422C4 */  lwc1       $f2, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 379D7C 00479BFC 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 379D80 00479C00 80100346 */  add.s      $f2, $f2, $f3
     /* 379D84 00479C04 00088244 */  mtc1       $v0, $f1

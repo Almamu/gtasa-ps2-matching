@@ -246,10 +246,10 @@ glabel LookForChatPartners__26CTaskComplexWanderStandardFP4CPed
     /* 358EF4 00458D74 2D284002 */   daddu     $a1, $s2, $zero
     /* 358EF8 00458D78 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 358EFC 00458D7C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 358F00 00458D80 80990F0C */  jal        func_003E6600
+    /* 358F00 00458D80 80990F0C */  jal        __dt__17CEventChatPartnerFv
     /* 358F04 00458D84 01001064 */   daddiu    $s0, $zero, 0x1
     /* 358F08 00458D88 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 358F0C 00458D8C 80990F0C */  jal        func_003E6600
+    /* 358F0C 00458D8C 80990F0C */  jal        __dt__17CEventChatPartnerFv
     /* 358F10 00458D90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 358F14 00458D94 05000010 */  b          .L00458DAC
     /* 358F18 00458D98 2D100002 */   daddu     $v0, $s0, $zero

@@ -16,7 +16,7 @@ dlabel __vt__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOf
     /* 55F168 0065EFE8 10794100 */ .word func_00417910
     /* 55F16C 0065EFEC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F170 0065EFF0 20794100 */ .word func_00417920
-    /* 55F174 0065EFF4 20CC3F00 */ .word func_003FCC20
+    /* 55F174 0065EFF4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F178 0065EFF8 A0794100 */ .word func_004179A0
     /* 55F17C 0065EFFC B07C4100 */ .word func_00417CB0
     /* 55F180 0065F000 707E4100 */ .word func_00417E70

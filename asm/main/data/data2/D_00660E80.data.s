@@ -16,7 +16,7 @@ dlabel __vt__26CTaskComplexDriveFireTruck
     /* 561018 00660E98 60F14400 */ .word func_0044F160
     /* 56101C 00660E9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561020 00660EA0 C0F71900 */ .word func_0019F7C0
-    /* 561024 00660EA4 20CC3F00 */ .word func_003FCC20
+    /* 561024 00660EA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561028 00660EA8 C0DE4400 */ .word CreateNextSubTask__26CTaskComplexDriveFireTruckFP4CPed
     /* 56102C 00660EAC F0DF4400 */ .word func_0044DFF0
     /* 561030 00660EB0 C0E04400 */ .word func_0044E0C0

@@ -18,7 +18,7 @@ glabel func_003DEB00
     /* 2DEC94 003DEB14 0000848C */  lw         $a0, 0x0($a0)
     /* 2DEC98 003DEB18 05008014 */  bnez       $a0, .L003DEB30
     /* 2DEC9C 003DEB1C 00000000 */   nop
-    /* 2DECA0 003DEB20 887A0F0C */  jal        func_003DEA20
+    /* 2DECA0 003DEB20 887A0F0C */  jal        Flush__17CInformGroupEventFv
     /* 2DECA4 003DEB24 2D200002 */   daddu     $a0, $s0, $zero
     /* 2DECA8 003DEB28 26000010 */  b          .L003DEBC4
     /* 2DECAC 003DEB2C 2000BFDF */   ld        $ra, 0x20($sp)
@@ -59,7 +59,7 @@ glabel func_003DEB00
   .L003DEBB4:
     /* 2DED34 003DEBB4 2D200002 */  daddu      $a0, $s0, $zero
   .L003DEBB8:
-    /* 2DED38 003DEBB8 887A0F0C */  jal        func_003DEA20
+    /* 2DED38 003DEBB8 887A0F0C */  jal        Flush__17CInformGroupEventFv
     /* 2DED3C 003DEBBC 00000000 */   nop
   .L003DEBC0:
     /* 2DED40 003DEBC0 2000BFDF */  ld         $ra, 0x20($sp)

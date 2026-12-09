@@ -71,7 +71,7 @@ glabel func_004E1490
     /* 3E16F4 004E1574 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 3E16F8 004E1578 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E16FC 004E157C 8800A5DF */  ld         $a1, 0x88($sp)
-    /* 3E1700 004E1580 70D6110C */  jal        func_004759C0
+    /* 3E1700 004E1580 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 3E1704 004E1584 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E1708 004E1588 1A010010 */  b          .L004E19F4
     /* 3E170C 004E158C 7000BFDF */   ld        $ra, 0x70($sp)

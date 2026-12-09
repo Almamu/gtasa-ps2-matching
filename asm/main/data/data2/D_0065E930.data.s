@@ -16,7 +16,7 @@ dlabel __vt__12CTaskComplex
     /* 55EAC8 0065E948 00000000 */ .word 0x00000000
     /* 55EACC 0065E94C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EAD0 0065E950 C0F71900 */ .word func_0019F7C0
-    /* 55EAD4 0065E954 20CC3F00 */ .word func_003FCC20
+    /* 55EAD4 0065E954 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EAD8 0065E958 00000000 */ .word 0x00000000
     /* 55EADC 0065E95C 00000000 */ .word 0x00000000
     /* 55EAE0 0065E960 00000000 */ .word 0x00000000

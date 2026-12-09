@@ -318,7 +318,8 @@ def main() -> None:
     by_addr: dict[int, str] = {a: n for n, a in game.known.items()}
     unit_matches: dict[str, tuple[str, list[str]]] = {}
     skipped = collections.Counter()
-    aliases: dict[str, int] = read_aliases()
+    aliases: dict[str, int] = {} if args.fresh else read_aliases()  # derived anew too: a fold found with masked
+    # relocations can be wrong (two classes' destructors differ only in their vtables)
 
     def skip(reason: str, src: str, name: str = "", detail: str = "") -> None:
         skipped[reason] += 1

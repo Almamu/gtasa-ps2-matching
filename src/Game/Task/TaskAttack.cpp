@@ -7480,9 +7480,11 @@ CTaskComplexSeekCoverUntilTargetDead::CTaskComplexSeekCoverUntilTargetDead(CPed 
 
 CTaskComplexSeekCoverUntilTargetDead::~CTaskComplexSeekCoverUntilTargetDead()
 {
-    TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
+    // PS2: both references tested twice (4165dc, 4165f4)
+    if (m_pTargetPed)
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
     if (m_pCoverPed)
-        CLEAN_UP_REFERENCE(m_pCoverPed, (CEntity **)&m_pCoverPed);
+        TIDYREF(m_pCoverPed, (CEntity **)&m_pCoverPed);
 }
 
 CTask *CTaskComplexSeekCoverUntilTargetDead::CreateNextSubTask(CPed *pPed)

@@ -16,7 +16,7 @@ dlabel D_0065C5D0
     /* 55C768 0065C5E8 40B12B00 */ .word func_002BB140
     /* 55C76C 0065C5EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55C770 0065C5F0 50B12B00 */ .word func_002BB150
-    /* 55C774 0065C5F4 20CC3F00 */ .word func_003FCC20
+    /* 55C774 0065C5F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55C778 0065C5F8 D0B12B00 */ .word func_002BB1D0
     /* 55C77C 0065C5FC E0B42B00 */ .word func_002BB4E0
     /* 55C780 0065C600 A0B62B00 */ .word func_002BB6A0

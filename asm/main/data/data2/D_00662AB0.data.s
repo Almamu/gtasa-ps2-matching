@@ -16,7 +16,7 @@ dlabel __vt__22CTaskComplexBeInCouple
     /* 562C48 00662AC8 A0D74E00 */ .word func_004ED7A0
     /* 562C4C 00662ACC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562C50 00662AD0 30CC4E00 */ .word MakeAbortable__22CTaskComplexBeInCoupleFP4CPediPC6CEvent
-    /* 562C54 00662AD4 20CC3F00 */ .word func_003FCC20
+    /* 562C54 00662AD4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562C58 00662AD8 30CD4E00 */ .word func_004ECD30
     /* 562C5C 00662ADC A0CE4E00 */ .word func_004ECEA0
     /* 562C60 00662AE0 B0CE4E00 */ .word func_004ECEB0

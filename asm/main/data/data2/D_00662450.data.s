@@ -16,7 +16,7 @@ dlabel __vt__23CTaskComplexFallToDeath
     /* 5625E8 00662468 20E04C00 */ .word func_004CE020
     /* 5625EC 0066246C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5625F0 00662470 C0584C00 */ .word MakeAbortable__23CTaskComplexFallToDeathFP4CPediPC6CEvent
-    /* 5625F4 00662474 20CC3F00 */ .word func_003FCC20
+    /* 5625F4 00662474 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5625F8 00662478 A05A4C00 */ .word func_004C5AA0
     /* 5625FC 0066247C 50594C00 */ .word CreateFirstSubTask__23CTaskComplexFallToDeathFP4CPed
     /* 562600 00662480 F05C4C00 */ .word ControlSubTask__23CTaskComplexFallToDeathFP4CPed

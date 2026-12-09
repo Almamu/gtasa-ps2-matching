@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
 #include "../Audio/AEUserRadioTrackManager.h"
@@ -2927,8 +2929,7 @@ CTaskSimpleCarDrive::CTaskSimpleCarDrive(CVehicle *pTargetVehicle, CTaskUtilityL
     m_isArmBopActive = false;
     m_bopStartTime = -1;
     m_headBopBlend = 0.0f;
-    m_currHeadBop = 0.0f;
-    m_headBopDepth = 0.0f;
+    // PS2: m_currHeadBop and m_headBopDepth aren't set here (42efc0)
 }
 
 CTaskSimpleCarDrive::~CTaskSimpleCarDrive()
@@ -3411,7 +3412,7 @@ void CTaskSimpleCarDrive::UpdateBopping()
     int32 timeDiff = m_bopPhase;
     int32 distIntoCycle = currTime % timeDiff;
     m_currBop = (float)distIntoCycle / (float)timeDiff;
-    m_currBopSide = (currTime / timeDiff) % 2;
+    m_currBopSide = (currTime / m_bopPhase) % 2;  // PS2: the phase read again (4305a4)
 }
 
 // Nods the head to the beat: starts at random, runs at least 5 seconds, and blends in and out
@@ -4099,7 +4100,8 @@ CTaskComplexDrivePointRoute::CTaskComplexDrivePointRoute(CVehicle *pVehicle, con
 
 CTaskComplexDrivePointRoute::~CTaskComplexDrivePointRoute()
 {
-    delete m_pRoute;
+    if (m_pRoute)  // PS2: tested twice
+        delete m_pRoute;
 }
 
 CTask *CTaskComplexDrivePointRoute::CreateNextSubTask(CPed *pPed)
@@ -4194,7 +4196,8 @@ CTaskComplexShuffleSeats::CTaskComplexShuffleSeats(CVehicle *pTargetVehicle)
 CTaskComplexShuffleSeats::~CTaskComplexShuffleSeats()
 {
     TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
-    delete m_pTaskUtilityLineUpPedWithCar;
+    if (m_pTaskUtilityLineUpPedWithCar)
+        delete m_pTaskUtilityLineUpPedWithCar;
 }
 
 bool CTaskComplexShuffleSeats::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)

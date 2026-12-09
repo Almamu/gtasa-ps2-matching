@@ -16,7 +16,7 @@ dlabel __vt__34CTaskComplexInvestigateDisturbance
     /* 561158 00660FD8 B0D84500 */ .word func_0045D8B0
     /* 56115C 00660FDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561160 00660FE0 20D34500 */ .word MakeAbortable__34CTaskComplexInvestigateDisturbanceFP4CPediPC6CEvent
-    /* 561164 00660FE4 20CC3F00 */ .word func_003FCC20
+    /* 561164 00660FE4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561168 00660FE8 50D34500 */ .word func_0045D350
     /* 56116C 00660FEC 70D54500 */ .word CreateFirstSubTask__34CTaskComplexInvestigateDisturbanceFP4CPed
     /* 561170 00660FF0 60D84500 */ .word func_0045D860

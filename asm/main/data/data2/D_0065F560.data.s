@@ -16,7 +16,7 @@ dlabel __vt__21CTaskComplexBeInGroup
     /* 55F6F8 0065F578 304D4200 */ .word func_00424D30
     /* 55F6FC 0065F57C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F700 0065F580 60F64100 */ .word MakeAbortable__21CTaskComplexBeInGroupFP4CPediPC6CEvent
-    /* 55F704 0065F584 20CC3F00 */ .word func_003FCC20
+    /* 55F704 0065F584 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F708 0065F588 50F74100 */ .word CreateNextSubTask__21CTaskComplexBeInGroupFP4CPed
     /* 55F70C 0065F58C 10F84100 */ .word CreateFirstSubTask__21CTaskComplexBeInGroupFP4CPed
     /* 55F710 0065F590 C0F84100 */ .word ControlSubTask__21CTaskComplexBeInGroupFP4CPed

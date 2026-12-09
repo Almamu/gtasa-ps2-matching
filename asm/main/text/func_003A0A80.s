@@ -51,13 +51,13 @@ glabel GetTaskForPed__13CPedAttractorCFP4CPed
     /* 2A0C90 003A0B10 0B004514 */  bne        $v0, $a1, .L003A0B40
     /* 2A0C94 003A0B14 00000000 */   nop
     /* 2A0C98 003A0B18 3C00A327 */  addiu      $v1, $sp, 0x3C
-    /* 2A0C9C 003A0B1C 8300043C */  lui        $a0, %hi(D_0082B440)
+    /* 2A0C9C 003A0B1C 8300043C */  lui        $a0, %hi(ms_tasks__13CPedAttractor)
     /* 2A0CA0 003A0B20 000060C4 */  lwc1       $f0, 0x0($v1)
     /* 2A0CA4 003A0B24 3800A227 */  addiu      $v0, $sp, 0x38
     /* 2A0CA8 003A0B28 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2A0CAC 003A0B2C 3800A58F */  lw         $a1, 0x38($sp)
     /* 2A0CB0 003A0B30 1C940E0C */  jal        erase__Q23std38__vector_pod_LT_Ui_CM_Q23std13allocator_LT_Ui_GT__GT_FPUi
-    /* 2A0CB4 003A0B34 40B48424 */   addiu     $a0, $a0, %lo(D_0082B440)
+    /* 2A0CB4 003A0B34 40B48424 */   addiu     $a0, $a0, %lo(ms_tasks__13CPedAttractor)
     /* 2A0CB8 003A0B38 09000010 */  b          .L003A0B60
     /* 2A0CBC 003A0B3C 00000000 */   nop
   .L003A0B40:

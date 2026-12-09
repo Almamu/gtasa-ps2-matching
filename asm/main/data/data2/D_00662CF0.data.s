@@ -10,13 +10,13 @@ dlabel __vt__24CTaskComplexFleeAnyMeans
     /* 562E70 00662CF0 00000000 */ .word 0x00000000
     /* 562E74 00662CF4 00000000 */ .word 0x00000000
     /* 562E78 00662CF8 F0054F00 */ .word func_004F05F0
-    /* 562E7C 00662CFC B00F4F00 */ .word func_004F0FB0
+    /* 562E7C 00662CFC B00F4F00 */ .word Clone__24CTaskComplexFleeAnyMeansCFv
     /* 562E80 00662D00 70B02B00 */ .word func_002BB070
     /* 562E84 00662D04 80B02B00 */ .word func_002BB080
     /* 562E88 00662D08 E0104F00 */ .word func_004F10E0
     /* 562E8C 00662D0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562E90 00662D10 C0F71900 */ .word func_0019F7C0
-    /* 562E94 00662D14 20CC3F00 */ .word func_003FCC20
+    /* 562E94 00662D14 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562E98 00662D18 80094F00 */ .word CreateNextSubTask__24CTaskComplexFleeAnyMeansFP4CPed
     /* 562E9C 00662D1C 000B4F00 */ .word CreateFirstSubTask__24CTaskComplexFleeAnyMeansFP4CPed
     /* 562EA0 00662D20 700B4F00 */ .word func_004F0B70

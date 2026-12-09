@@ -285,7 +285,7 @@ glabel PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 367260 004670E0 9C0554E6 */  swc1       $f20, 0x59C($s2)
   .L004670E4:
     /* 367264 004670E4 9800A5DF */  ld         $a1, 0x98($sp)
-    /* 367268 004670E8 70D6110C */  jal        func_004759C0
+    /* 367268 004670E8 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 36726C 004670EC 2D202002 */   daddu     $a0, $s1, $zero
     /* 367270 004670F0 B804438E */  lw         $v1, 0x4B8($s2)
     /* 367274 004670F4 2C000010 */  b          .L004671A8
@@ -333,7 +333,7 @@ glabel PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 367314 00467194 5800A0AF */  sw         $zero, 0x58($sp)
     /* 367318 00467198 0000456C */  ldr        $a1, 0x0($v0)
     /* 36731C 0046719C 07004568 */  ldl        $a1, 0x7($v0)
-    /* 367320 004671A0 70D6110C */  jal        func_004759C0
+    /* 367320 004671A0 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 367324 004671A4 2D202002 */   daddu     $a0, $s1, $zero
   .L004671A8:
     /* 367328 004671A8 4000BFDF */  ld         $ra, 0x40($sp)

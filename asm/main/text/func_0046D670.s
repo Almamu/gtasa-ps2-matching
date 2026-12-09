@@ -114,7 +114,7 @@ glabel func_0046D670
     /* 36D96C 0046D7EC 09F82003 */  jalr       $t9
     /* 36D970 0046D7F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 36D974 0046D7F4 1000848E */  lw         $a0, 0x10($s4)
-    /* 36D978 0046D7F8 103E060C */  jal        func_0018F840
+    /* 36D978 0046D7F8 103E060C */  jal        AddCriminalToKill__7CCopPedFP4CPed
     /* 36D97C 0046D7FC 2D284000 */   daddu     $a1, $v0, $zero
     /* 36D980 0046D800 3E004010 */  beqz       $v0, .L0046D8FC
     /* 36D984 0046D804 00000000 */   nop

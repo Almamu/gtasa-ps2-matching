@@ -29,7 +29,7 @@ glabel func_00895040
     /* 7700 00895080 2DA84000 */  daddu      $s5, $v0, $zero
     /* 7704 00895084 4002A527 */  addiu      $a1, $sp, 0x240
     /* 7708 00895088 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 770C 0089508C C4CC080C */  jal        func_00233310
+    /* 770C 0089508C C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 7710 00895090 00040624 */   addiu     $a2, $zero, 0x400
     /* 7714 00895094 2E014010 */  beqz       $v0, .L00895550
     /* 7718 00895098 7B00133C */   lui       $s3, %hi(ms_vehicleColourTable__17CVehicleModelInfo)
@@ -352,7 +352,7 @@ glabel func_00895040
   .L00895538:
     /* 7BB8 00895538 2D20A002 */  daddu      $a0, $s5, $zero
     /* 7BBC 0089553C 4002A527 */  addiu      $a1, $sp, 0x240
-    /* 7BC0 00895540 C4CC080C */  jal        func_00233310
+    /* 7BC0 00895540 C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 7BC4 00895544 00040624 */   addiu     $a2, $zero, 0x400
     /* 7BC8 00895548 D9FE4014 */  bnez       $v0, .L008950B0
     /* 7BCC 0089554C 00000000 */   nop

@@ -9,14 +9,14 @@ nonmatching __vt__20CTaskComplexSunbathe
 dlabel __vt__20CTaskComplexSunbathe
     /* 55F8D0 0065F750 00000000 */ .word 0x00000000
     /* 55F8D4 0065F754 00000000 */ .word 0x00000000
-    /* 55F8D8 0065F758 F0D14100 */ .word func_0041D1F0
+    /* 55F8D8 0065F758 F0D14100 */ .word __dt__20CTaskComplexSunbatheFv
     /* 55F8DC 0065F75C F04F4200 */ .word Clone__20CTaskComplexSunbatheCFv
     /* 55F8E0 0065F760 70B02B00 */ .word func_002BB070
     /* 55F8E4 0065F764 80B02B00 */ .word func_002BB080
     /* 55F8E8 0065F768 30504200 */ .word func_00425030
     /* 55F8EC 0065F76C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F8F0 0065F770 B0D24100 */ .word MakeAbortable__20CTaskComplexSunbatheFP4CPediPC6CEvent
-    /* 55F8F4 0065F774 20CC3F00 */ .word func_003FCC20
+    /* 55F8F4 0065F774 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F8F8 0065F778 70D34100 */ .word CreateNextSubTask__20CTaskComplexSunbatheFP4CPed
     /* 55F8FC 0065F77C 70D64100 */ .word CreateFirstSubTask__20CTaskComplexSunbatheFP4CPed
     /* 55F900 0065F780 A0D84100 */ .word ControlSubTask__20CTaskComplexSunbatheFP4CPed

@@ -153,7 +153,7 @@ glabel func_0046D950
     /* 36DCC4 0046DB44 2D100000 */   daddu     $v0, $zero, $zero
   .L0046DB48:
     /* 36DCC8 0046DB48 0C00658E */  lw         $a1, 0xC($s3)
-    /* 36DCCC 0046DB4C 103E060C */  jal        func_0018F840
+    /* 36DCCC 0046DB4C 103E060C */  jal        AddCriminalToKill__7CCopPedFP4CPed
     /* 36DCD0 0046DB50 1000648E */   lw        $a0, 0x10($s3)
     /* 36DCD4 0046DB54 0C00638E */  lw         $v1, 0xC($s3)
     /* 36DCD8 0046DB58 A5046290 */  lbu        $v0, 0x4A5($v1)
@@ -416,7 +416,7 @@ glabel func_0046D950
     /* 36E088 0046DF08 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 36E08C 0046DF0C 16000524 */   addiu     $a1, $zero, 0x16
     /* 36E090 0046DF10 1000648E */  lw         $a0, 0x10($s3)
-    /* 36E094 0046DF14 103E060C */  jal        func_0018F840
+    /* 36E094 0046DF14 103E060C */  jal        AddCriminalToKill__7CCopPedFP4CPed
     /* 36E098 0046DF18 2D288002 */   daddu     $a1, $s4, $zero
   .L0046DF1C:
     /* 36E09C 0046DF1C 01001026 */  addiu      $s0, $s0, 0x1

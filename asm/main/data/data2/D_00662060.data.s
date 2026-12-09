@@ -16,7 +16,7 @@ dlabel D_00662060
     /* 5621F8 00662078 80084B00 */ .word func_004B0880
     /* 5621FC 0066207C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562200 00662080 C0F71900 */ .word func_0019F7C0
-    /* 562204 00662084 20CC3F00 */ .word func_003FCC20
+    /* 562204 00662084 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562208 00662088 90084B00 */ .word func_004B0890
     /* 56220C 0066208C A0084B00 */ .word CreateFirstSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
     /* 562210 00662090 30094B00 */ .word ControlSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed

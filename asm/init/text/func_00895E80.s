@@ -31,7 +31,7 @@ glabel func_00895E80
     /* 8548 00895EC8 34F18427 */   addiu     $a0, $gp, %gp_rel(D_0066A324)
     /* 854C 00895ECC 2D20E002 */  daddu      $a0, $s7, $zero
     /* 8550 00895ED0 9001A527 */  addiu      $a1, $sp, 0x190
-    /* 8554 00895ED4 C4CC080C */  jal        func_00233310
+    /* 8554 00895ED4 C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 8558 00895ED8 00040624 */   addiu     $a2, $zero, 0x400
     /* 855C 00895EDC 68004010 */  beqz       $v0, .L00896080
     /* 8560 00895EE0 6A00133C */   lui       $s3, %hi(m_CarGroups__11CPopulation)
@@ -150,7 +150,7 @@ glabel func_00895E80
   .L00896068:
     /* 86E8 00896068 2D20E002 */  daddu      $a0, $s7, $zero
     /* 86EC 0089606C 9001A527 */  addiu      $a1, $sp, 0x190
-    /* 86F0 00896070 C4CC080C */  jal        func_00233310
+    /* 86F0 00896070 C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 86F4 00896074 00040624 */   addiu     $a2, $zero, 0x400
     /* 86F8 00896078 9DFF4014 */  bnez       $v0, .L00895EF0
     /* 86FC 0089607C 00000000 */   nop

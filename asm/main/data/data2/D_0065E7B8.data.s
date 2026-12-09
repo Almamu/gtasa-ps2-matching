@@ -9,6 +9,6 @@ nonmatching __vt__17CEventGlobalGroup
 dlabel __vt__17CEventGlobalGroup
     /* 55E938 0065E7B8 00000000 */ .word 0x00000000
     /* 55E93C 0065E7BC 00000000 */ .word 0x00000000
-    /* 55E940 0065E7C0 70E23E00 */ .word func_003EE270
+    /* 55E940 0065E7C0 70E23E00 */ .word __dt__17CEventGlobalGroupFv
     /* 55E944 0065E7C4 00000000 */ .word 0x00000000
 enddlabel __vt__17CEventGlobalGroup

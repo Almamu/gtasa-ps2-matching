@@ -16,9 +16,9 @@ dlabel __vt__22CTaskComplexFleeEntity
     /* 562F88 00662E08 F0144F00 */ .word func_004F14F0
     /* 562F8C 00662E0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562F90 00662E10 C0F71900 */ .word func_0019F7C0
-    /* 562F94 00662E14 20CC3F00 */ .word func_003FCC20
+    /* 562F94 00662E14 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562F98 00662E18 C0E64E00 */ .word CreateNextSubTask__22CTaskComplexFleeEntityFP4CPed
-    /* 562F9C 00662E1C 20E74E00 */ .word func_004EE720
+    /* 562F9C 00662E1C 20E74E00 */ .word CreateFirstSubTask__22CTaskComplexFleeEntityFP4CPed
     /* 562FA0 00662E20 10E94E00 */ .word func_004EE910
     /* 562FA4 00662E24 00000000 */ .word 0x00000000
     /* 562FA8 00662E28 00000000 */ .word 0x00000000

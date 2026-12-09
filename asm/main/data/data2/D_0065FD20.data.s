@@ -16,7 +16,7 @@ dlabel __vt__24CTaskComplexShuffleSeats
     /* 55FEB8 0065FD38 B0344300 */ .word func_004334B0
     /* 55FEBC 0065FD3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FEC0 0065FD40 802B4300 */ .word func_00432B80
-    /* 55FEC4 0065FD44 20CC3F00 */ .word func_003FCC20
+    /* 55FEC4 0065FD44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FEC8 0065FD48 602D4300 */ .word func_00432D60
     /* 55FECC 0065FD4C F02F4300 */ .word func_00432FF0
     /* 55FED0 0065FD50 80304300 */ .word ControlSubTask__24CTaskComplexShuffleSeatsFP4CPed

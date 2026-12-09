@@ -25,12 +25,14 @@ CTaskManager::~CTaskManager()
     int i;
     for (i = 0; i < TASK_PRIORITY_MAX; i++)
     {
-        delete m_tasks[i];
+        if (m_tasks[i])  // PS2: each task tested before the delete tests it again
+            delete m_tasks[i];
         m_tasks[i] = NULL;
     }
     for (i = 0; i < TASK_SECONDARY_MAX; i++)
     {
-        delete m_tasksSecondary[i];
+        if (m_tasksSecondary[i])
+            delete m_tasksSecondary[i];
         m_tasksSecondary[i] = NULL;
     }
 }
@@ -45,9 +47,11 @@ void CTaskManager::SetTask(CTask *pTask, const int iPriority, const bool bForceN
     }
     else if (m_tasks[iPriority] != pTask)
     {
-        delete m_tasks[iPriority];
+        // PS2: tested twice, and the task read back for AddSubTasks (45fb00)
+        if (m_tasks[iPriority])
+            delete m_tasks[iPriority];
         m_tasks[iPriority] = pTask;
-        AddSubTasks(pTask);
+        AddSubTasks(m_tasks[iPriority]);
 
         if (m_tasks[iPriority])
         {
@@ -100,21 +104,20 @@ CTask *CTaskManager::FindActiveTaskByType(const int iTaskType) const
         pTask = pTask->GetSubTask();
     }
 
-    if (pTaskOfType)
+    // PS2: the secondary tasks under a test, one return (45fcf0)
+    if (!pTaskOfType)
     {
-        return pTaskOfType;
-    }
-
-    for (int i = 0; i < TASK_SECONDARY_MAX; i++)
-    {
-        pTask = m_tasksSecondary[i];
-        while (pTask && !pTaskOfType)
+        for (int i = 0; i < TASK_SECONDARY_MAX; i++)
         {
-            if (pTask->GetTaskType() == iTaskType)
+            pTask = m_tasksSecondary[i];
+            while (pTask && !pTaskOfType)
             {
-                pTaskOfType = pTask;
+                if (pTask->GetTaskType() == iTaskType)
+                {
+                    pTaskOfType = pTask;
+                }
+                pTask = pTask->GetSubTask();
             }
-            pTask = pTask->GetSubTask();
         }
     }
 
@@ -143,7 +146,8 @@ void CTaskManager::SetTaskSecondary(CTask *pTaskSecondary, const int iType)
 {
     if (m_tasksSecondary[iType] != pTaskSecondary)
     {
-        delete m_tasksSecondary[iType];
+        if (m_tasksSecondary[iType])  // PS2: tested twice (45fe68)
+            delete m_tasksSecondary[iType];
         m_tasksSecondary[iType] = pTaskSecondary;
         AddSubTasks(pTaskSecondary);
 
@@ -320,14 +324,17 @@ void CTaskManager::ManageTasks()
 void CTaskManager::Flush()
 {
     int i;
+    // PS2: each task tested before the delete tests it again (4603a0)
     for (i = 0; i < TASK_PRIORITY_MAX; i++)
     {
-        delete m_tasks[i];
+        if (m_tasks[i])
+            delete m_tasks[i];
         m_tasks[i] = NULL;
     }
     for (i = 0; i < TASK_SECONDARY_MAX; i++)
     {
-        delete m_tasksSecondary[i];
+        if (m_tasksSecondary[i])
+            delete m_tasksSecondary[i];
         m_tasksSecondary[i] = NULL;
     }
 }

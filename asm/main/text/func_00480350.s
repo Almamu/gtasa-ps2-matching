@@ -249,7 +249,7 @@ glabel func_00480350
     /* 380840 004806C0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 380844 004806C4 68004424 */   addiu     $a0, $v0, 0x68
     /* 380848 004806C8 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 38084C 004806CC 44AD0F0C */  jal        func_003EB510
+    /* 38084C 004806CC 44AD0F0C */  jal        __dt__15CEventAreaCodesFv
     /* 380850 004806D0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 380854 004806D4 00000000 */  nop
   .L004806D8:

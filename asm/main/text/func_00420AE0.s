@@ -48,7 +48,7 @@ glabel func_00420AE0
     /* 320CE8 00420B68 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 320CEC 00420B6C 2D380000 */   daddu     $a3, $zero, $zero
     /* 320CF0 00420B70 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 320CF4 00420B74 8C860F0C */  jal        func_003E1A30
+    /* 320CF4 00420B74 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 320CF8 00420B78 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00420B7C:
     /* 320CFC 00420B7C 2000BFDF */  ld         $ra, 0x20($sp)

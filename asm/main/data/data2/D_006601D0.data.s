@@ -16,7 +16,7 @@ dlabel __vt__36CTaskComplexEnterCarAsPassengerTimed
     /* 560368 006601E8 B03C4300 */ .word func_00433CB0
     /* 56036C 006601EC A0AB4200 */ .word StopTimer__36CTaskComplexEnterCarAsPassengerTimedFPC6CEvent
     /* 560370 006601F0 10A94200 */ .word MakeAbortable__36CTaskComplexEnterCarAsPassengerTimedFP4CPediPC6CEvent
-    /* 560374 006601F4 20CC3F00 */ .word func_003FCC20
+    /* 560374 006601F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560378 006601F8 E0A94200 */ .word func_0042A9E0
     /* 56037C 006601FC F0A94200 */ .word CreateFirstSubTask__36CTaskComplexEnterCarAsPassengerTimedFP4CPed
     /* 560380 00660200 70AA4200 */ .word func_0042AA70

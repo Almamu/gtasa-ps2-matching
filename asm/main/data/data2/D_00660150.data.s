@@ -16,7 +16,7 @@ dlabel D_00660150
     /* 5602E8 00660168 F03B4300 */ .word func_00433BF0
     /* 5602EC 0066016C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5602F0 00660170 C0F71900 */ .word func_0019F7C0
-    /* 5602F4 00660174 20CC3F00 */ .word func_003FCC20
+    /* 5602F4 00660174 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5602F8 00660178 D0B74200 */ .word func_0042B7D0
     /* 5602FC 0066017C A0B84200 */ .word CreateFirstSubTask__35CTaskComplexLeaveCarAsPassengerWaitFP4CPed
     /* 560300 00660180 10B94200 */ .word func_0042B910

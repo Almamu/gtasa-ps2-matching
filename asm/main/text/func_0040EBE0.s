@@ -617,7 +617,7 @@ glabel func_0040EBE0
     /* 30F5FC 0040F47C 07002010 */  beqz       $at, .L0040F49C
     /* 30F600 0040F480 00000000 */   nop
     /* 30F604 0040F484 C800A5DF */  ld         $a1, 0xC8($sp)
-    /* 30F608 0040F488 70D6110C */  jal        func_004759C0
+    /* 30F608 0040F488 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 30F60C 0040F48C 2D200002 */   daddu     $a0, $s0, $zero
     /* 30F610 0040F490 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30F614 0040F494 11000010 */  b          .L0040F4DC
@@ -628,13 +628,13 @@ glabel func_0040EBE0
     /* 30F624 0040F4A4 8C00A0AF */  sw         $zero, 0x8C($sp)
     /* 30F628 0040F4A8 0000456C */  ldr        $a1, 0x0($v0)
     /* 30F62C 0040F4AC 07004568 */  ldl        $a1, 0x7($v0)
-    /* 30F630 0040F4B0 70D6110C */  jal        func_004759C0
+    /* 30F630 0040F4B0 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 30F634 0040F4B4 2D200002 */   daddu     $a0, $s0, $zero
     /* 30F638 0040F4B8 08000010 */  b          .L0040F4DC
     /* 30F63C 0040F4BC 00000000 */   nop
   .L0040F4C0:
     /* 30F640 0040F4C0 C800A5DF */  ld         $a1, 0xC8($sp)
-    /* 30F644 0040F4C4 70D6110C */  jal        func_004759C0
+    /* 30F644 0040F4C4 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 30F648 0040F4C8 2D200002 */   daddu     $a0, $s0, $zero
     /* 30F64C 0040F4CC 03000010 */  b          .L0040F4DC
     /* 30F650 0040F4D0 00000000 */   nop

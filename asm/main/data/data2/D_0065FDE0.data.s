@@ -16,7 +16,7 @@ dlabel __vt__24CTaskComplexDriveToPoint
     /* 55FF78 0065FDF8 D0354300 */ .word func_004335D0
     /* 55FF7C 0065FDFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FF80 0065FE00 C0F71900 */ .word func_0019F7C0
-    /* 55FF84 0065FE04 20CC3F00 */ .word func_003FCC20
+    /* 55FF84 0065FE04 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FF88 0065FE08 50124300 */ .word func_00431250
     /* 55FF8C 0065FE0C 20154300 */ .word func_00431520
     /* 55FF90 0065FE10 C0164300 */ .word func_004316C0

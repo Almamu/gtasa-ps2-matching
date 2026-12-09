@@ -157,7 +157,7 @@ glabel func_0044FC20
     /* 34FFC4 0044FE44 9000B027 */   addiu     $s0, $sp, 0x90
     /* 34FFC8 0044FE48 0000056E */  ldr        $a1, 0x0($s0)
     /* 34FFCC 0044FE4C 0700056A */  ldl        $a1, 0x7($s0)
-    /* 34FFD0 0044FE50 70D6110C */  jal        func_004759C0
+    /* 34FFD0 0044FE50 70D6110C */  jal        ControlDuckMove__15CTaskSimpleDuckF9CVector2D
     /* 34FFD4 0044FE54 2D204000 */   daddu     $a0, $v0, $zero
     /* 34FFD8 0044FE58 6D000010 */  b          .L00450010
     /* 34FFDC 0044FE5C 180080C6 */   lwc1      $f0, 0x18($s4)

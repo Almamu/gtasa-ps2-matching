@@ -35,7 +35,7 @@ glabel func_0059EE00
     /* 49EFD8 0059EE58 4C90090C */  jal        FindPlayerPed__Fi
     /* 49EFDC 0059EE5C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49EFE0 0059EE60 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 49EFE4 0059EE64 588B0F0C */  jal        func_003E2D60
+    /* 49EFE4 0059EE64 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 49EFE8 0059EE68 2D284000 */   daddu     $a1, $v0, $zero
     /* 49EFEC 0059EE6C 0D004010 */  beqz       $v0, .L0059EEA4
     /* 49EFF0 0059EE70 2000A427 */   addiu     $a0, $sp, 0x20
@@ -70,7 +70,7 @@ glabel func_0059EE00
     /* 49F05C 0059EEDC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 49F060 0059EEE0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 49F064 0059EEE4 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 49F068 0059EEE8 8C860F0C */  jal        func_003E1A30
+    /* 49F068 0059EEE8 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 49F06C 0059EEEC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 49F070 0059EEF0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 49F074 0059EEF4 0000B07B */  lq         $s0, 0x0($sp)

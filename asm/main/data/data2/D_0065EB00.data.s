@@ -16,7 +16,7 @@ dlabel __vt__36CTaskComplexSeekCoverUntilTargetDead
     /* 55EC98 0065EB18 706E4100 */ .word func_00416E70
     /* 55EC9C 0065EB1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55ECA0 0065EB20 C0F71900 */ .word func_0019F7C0
-    /* 55ECA4 0065EB24 20CC3F00 */ .word func_003FCC20
+    /* 55ECA4 0065EB24 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55ECA8 0065EB28 50664100 */ .word CreateNextSubTask__36CTaskComplexSeekCoverUntilTargetDeadFP4CPed
     /* 55ECAC 0065EB2C C0664100 */ .word func_004166C0
     /* 55ECB0 0065EB30 006B4100 */ .word func_00416B00

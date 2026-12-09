@@ -16,7 +16,7 @@ dlabel __vt__20CTaskComplexStealCar
     /* 560268 006600E8 503B4300 */ .word func_00433B50
     /* 56026C 006600EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560270 006600F0 C0F71900 */ .word func_0019F7C0
-    /* 560274 006600F4 20CC3F00 */ .word func_003FCC20
+    /* 560274 006600F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560278 006600F8 70C14200 */ .word CreateNextSubTask__20CTaskComplexStealCarFP4CPed
     /* 56027C 006600FC 70C34200 */ .word CreateFirstSubTask__20CTaskComplexStealCarFP4CPed
     /* 560280 00660100 D0C34200 */ .word ControlSubTask__20CTaskComplexStealCarFP4CPed

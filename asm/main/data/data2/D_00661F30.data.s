@@ -16,7 +16,7 @@ dlabel __vt__30CTaskComplexFollowPedFootsteps
     /* 5620C8 00661F48 D0034B00 */ .word func_004B03D0
     /* 5620CC 00661F4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5620D0 00661F50 A0F34A00 */ .word MakeAbortable__30CTaskComplexFollowPedFootstepsFP4CPediPC6CEvent
-    /* 5620D4 00661F54 20CC3F00 */ .word func_003FCC20
+    /* 5620D4 00661F54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5620D8 00661F58 E0F54A00 */ .word func_004AF5E0
     /* 5620DC 00661F5C 20F84A00 */ .word func_004AF820
     /* 5620E0 00661F60 30F94A00 */ .word func_004AF930

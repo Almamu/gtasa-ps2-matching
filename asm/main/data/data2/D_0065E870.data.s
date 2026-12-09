@@ -16,7 +16,7 @@ dlabel __vt__49CTaskComplexUseClosestFreeScriptedAttractorSprint
     /* 55EA08 0065E888 90C73F00 */ .word func_003FC790
     /* 55EA0C 0065E88C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EA10 0065E890 C0F71900 */ .word func_0019F7C0
-    /* 55EA14 0065E894 20CC3F00 */ .word func_003FCC20
+    /* 55EA14 0065E894 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EA18 0065E898 00254200 */ .word func_00422500
     /* 55EA1C 0065E89C 10254200 */ .word CreateFirstSubTask__43CTaskComplexUseClosestFreeScriptedAttractorFP4CPed
     /* 55EA20 0065E8A0 D0284200 */ .word func_004228D0

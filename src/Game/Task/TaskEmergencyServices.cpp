@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 #include "TaskEmergencyServices.h"
 // TaskCar.h ahead of TaskAnims.h: the original's copy of CTaskComplexDriveToPoint::SetTarget (658680) comes before
@@ -830,7 +832,7 @@ CTaskComplexUseSwatRope::~CTaskComplexUseSwatRope()
 {
     if (m_bAbseilingFromHeli && m_pHeli)
     {
-        CLEAN_UP_REFERENCE(m_pHeli, (CEntity **)&m_pHeli);
+        TIDYREF(m_pHeli, (CEntity **)&m_pHeli);
     }
 }
 

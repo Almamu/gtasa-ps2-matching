@@ -1117,6 +1117,7 @@ float CTaskSimpleGoToPointFine::BaseRatio(eMoveState movestate)
     switch (movestate)
     {
     case PEDMOVE_NONE:
+    case PEDMOVE_STILL:  // PS2: compared too (4e1434)
         return 0.0f;
     case PEDMOVE_WALK:
         return 1.0f;

@@ -16,7 +16,7 @@ dlabel __vt__20CTaskComplexCarDrive
     /* 560038 0065FEB8 F0364300 */ .word func_004336F0
     /* 56003C 0065FEBC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560040 0065FEC0 C0F71900 */ .word func_0019F7C0
-    /* 560044 0065FEC4 20CC3F00 */ .word func_003FCC20
+    /* 560044 0065FEC4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560048 0065FEC8 50124300 */ .word func_00431250
     /* 56004C 0065FECC 20154300 */ .word func_00431520
     /* 560050 0065FED0 C0164300 */ .word func_004316C0

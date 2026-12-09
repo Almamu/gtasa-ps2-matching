@@ -188,7 +188,7 @@ glabel func_0044D130
   .L0044D3C8:
     /* 34D548 0044D3C8 2D204002 */  daddu      $a0, $s2, $zero
     /* 34D54C 0044D3CC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 34D550 0044D3D0 0436110C */  jal        func_0044D810
+    /* 34D550 0044D3D0 0436110C */  jal        CreateDealWithNextAccidentTask__32CTaskComplexMedicTreatInjuredPedFP4CPedP9CAccident
     /* 34D554 0044D3D4 2D300000 */   daddu     $a2, $zero, $zero
     /* 34D558 0044D3D8 05010010 */  b          .L0044D7F0
     /* 34D55C 0044D3DC 00000000 */   nop
@@ -249,7 +249,7 @@ glabel func_0044D130
     /* 34D628 0044D4A8 07004010 */  beqz       $v0, .L0044D4C8
     /* 34D62C 0044D4AC 2D204002 */   daddu     $a0, $s2, $zero
     /* 34D630 0044D4B0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 34D634 0044D4B4 0436110C */  jal        func_0044D810
+    /* 34D634 0044D4B4 0436110C */  jal        CreateDealWithNextAccidentTask__32CTaskComplexMedicTreatInjuredPedFP4CPedP9CAccident
     /* 34D638 0044D4B8 2D300000 */   daddu     $a2, $zero, $zero
     /* 34D63C 0044D4BC CC000010 */  b          .L0044D7F0
     /* 34D640 0044D4C0 00000000 */   nop

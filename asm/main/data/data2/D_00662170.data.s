@@ -16,7 +16,7 @@ dlabel __vt__21CTaskInteriorGoToInfo
     /* 562308 00662188 C04F4B00 */ .word func_004B4FC0
     /* 56230C 0066218C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562310 00662190 C0F71900 */ .word func_0019F7C0
-    /* 562314 00662194 20CC3F00 */ .word func_003FCC20
+    /* 562314 00662194 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562318 00662198 20264B00 */ .word func_004B2620
     /* 56231C 0066219C 10284B00 */ .word func_004B2810
     /* 562320 006621A0 602A4B00 */ .word ControlSubTask__21CTaskInteriorGoToInfoFP4CPed

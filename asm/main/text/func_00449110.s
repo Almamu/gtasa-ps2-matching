@@ -508,7 +508,7 @@ glabel func_00449110
     /* 3499F8 00449878 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 3499FC 0044987C 04006014 */  bnez       $v1, .L00449890
     /* 349A00 00449880 2D286002 */   daddu     $a1, $s3, $zero
-    /* 349A04 00449884 4826110C */  jal        func_00449920
+    /* 349A04 00449884 4826110C */  jal        ComputeCrapRoute__36CTaskComplexWalkRoundBuildingAttemptFRC4CPed
     /* 349A08 00449888 2D208002 */   daddu     $a0, $s4, $zero
     /* 349A0C 0044988C 00000000 */  nop
   .L00449890:

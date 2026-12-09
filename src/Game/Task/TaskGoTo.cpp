@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 // The original read pathfind.h's bodies on Ped.h's side, after Physical.h and ahead of Ped.h's own (CPathNode::GetCoors'
 // copy, 667310, between CVector2D's operator= and CPed::GetDesireadHeading); only TaskGoTo.h brings pathfind.h in here,
 // after TaskBasic.h's Ped.h. PedAttractor.h, Physical.h and pathfind.h, headers the file uses, ahead of TaskBasic.h
@@ -67,8 +69,6 @@ const float g_PedIkDiffDot = CMaths::Cos(PI / 8.0f);
 // the squared speed below which a vehicle counts as stopped. Defined ahead of CTaskSimpleGoTo::ms_fTargetRadius: the
 // original's .rdata (86fc74) has it first, and cl writes a file's constants in definition order
 const float g_VehicleAtRestSqr = 0.015625f;
-
-const float CTaskSimpleGoTo::ms_fTargetRadius = 0.5f;
 
 // a cosine ease from 1 down to 0 over s in [0, 1] (placeholder name), as both CalcBlendRatio functions write it.
 // Its own parentheses are what they need, as written out once cl factors it into (Cos(s * PI) + 1.0f) * 0.5f (#998)
@@ -875,6 +875,9 @@ CTaskComplexFollowPointRoute::~CTaskComplexFollowPointRoute()
         delete m_pRoute;
 }
 
+// The PS2 inlines the route's operator== and the points' copies (452200)
+#pragma push
+#pragma inline_depth(6)
 void CTaskComplexFollowPointRoute::SetRoute(const CPointRoute &route, const float fTargetRadius,
                                             const float fSlowDownDistance, const bool bForce)
 {
@@ -897,6 +900,7 @@ void CTaskComplexFollowPointRoute::SetRoute(const CPointRoute &route, const floa
         }
     }
 }
+#pragma pop
 
 bool CTaskComplexFollowPointRoute::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
@@ -994,12 +998,13 @@ CTask *CTaskComplexFollowPointRoute::CreateSubTask(const int iTaskType, CPed *pP
         p = new CTaskComplexLeaveCar(pPed->m_pMyVehicle, 0, 0, true, false);
         break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
-        p = new CTaskSimpleGoToPoint(m_iMoveState, m_pRoute->Get(m_iProgress), CTaskSimpleGoTo::ms_fTargetRadius, false,
+        // PS2: the route's own radius, an immediate (452720)
+        p = new CTaskSimpleGoToPoint(m_iMoveState, m_pRoute->Get(m_iProgress), ms_fTargetRadius, false,
                                      m_bMustOvershootTarget);
         break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         p = new CTaskSimpleGoToPointFine(CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState),
-                                         m_pRoute->Get(m_iProgress), CTaskSimpleGoTo::ms_fTargetRadius, NULL);
+                                         m_pRoute->Get(m_iProgress), ms_fTargetRadius, NULL);
         if (m_bSlowingDown && m_pSubTask && m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
             ((CTaskSimpleGoTo *)p)->SetTargetSideFlags(((CTaskSimpleGoTo *)m_pSubTask)->GetTargetSideFlags());
         break;
@@ -1008,6 +1013,8 @@ CTask *CTaskComplexFollowPointRoute::CreateSubTask(const int iTaskType, CPed *pP
         float fSlowDownDistance = m_fSlowDownDistance;
         switch (m_iMode)
         {
+        case TICKET_SINGLE:  // PS2: a case of its own (452848)
+            break;
         case TICKET_RETURN:
             if (m_iRouteTraversals == 0)
                 fSlowDownDistance = 0.0f;
@@ -1553,7 +1560,7 @@ CTask *CTaskComplexFollowNodeRoute::CreateSubTask(const int iSubTaskType, CPed *
         break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         pSubTask = new CTaskSimpleGoToPointFine(CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState),
-                                                m_pPointRoute->Get(m_iProgress), CTaskSimpleGoTo::ms_fTargetRadius,
+                                                m_pPointRoute->Get(m_iProgress), ms_fTargetRadius,  // PS2: the route's own, an immediate (454458)
                                                 NULL);
         break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
@@ -4315,3 +4322,6 @@ CTask *CTaskComplexFollowNodeRouteShooting::ControlSubTask(CPed *pPed)
 // Defined after their uses on the PS2: the original reads them (45a6d0, 45d4xx lwc1), not their values
 const float CTaskComplexGoToPointAndStandStill::ms_fTargetRadius = 0.5f;
 const float CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance = 2.0f;
+
+// PS2: defined after its uses, which read it from memory (454400)
+const float CTaskSimpleGoTo::ms_fTargetRadius = 0.5f;

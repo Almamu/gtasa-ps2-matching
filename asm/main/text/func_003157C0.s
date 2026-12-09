@@ -190,7 +190,7 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215BB0 00315A30 77020010 */  b          .L00316410
     /* 215BB4 00315A34 25102202 */   or        $v0, $s1, $v0
   jlabel .L00315A38
-    /* 215BB8 00315A38 1813828F */  lw         $v0, %gp_rel(D_0066C508)($gp)
+    /* 215BB8 00315A38 1813828F */  lw         $v0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 215BBC 00315A3C 92004014 */  bnez       $v0, .L00315C88
     /* 215BC0 00315A40 C0F10434 */   ori       $a0, $zero, 0xF1C0
     /* 215BC4 00315A44 C005040C */  jal        __nw__FUi
@@ -198,10 +198,10 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215BCC 00315A4C 8C004010 */  beqz       $v0, .L00315C80
     /* 215BD0 00315A50 2D804000 */   daddu     $s0, $v0, $zero
     /* 215BD4 00315A54 2000053C */  lui        $a1, %hi(__ct__14CDecisionMakerFv)
-    /* 215BD8 00315A58 2000063C */  lui        $a2, %hi(func_001F98A0)
+    /* 215BD8 00315A58 2000063C */  lui        $a2, %hi(__dt__14CDecisionMakerFv)
     /* 215BDC 00315A5C 04000426 */  addiu      $a0, $s0, 0x4
     /* 215BE0 00315A60 F098A524 */  addiu      $a1, $a1, %lo(__ct__14CDecisionMakerFv)
-    /* 215BE4 00315A64 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
+    /* 215BE4 00315A64 A098C624 */  addiu      $a2, $a2, %lo(__dt__14CDecisionMakerFv)
     /* 215BE8 00315A68 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 215BEC 00315A6C 14000824 */  addiu      $t0, $zero, 0x14
     /* 215BF0 00315A70 1859150C */  jal        __construct_array
@@ -317,11 +317,11 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215D80 00315C00 F9FF4014 */  bnez       $v0, .L00315BE8
     /* 215D84 00315C04 3C005226 */   addiu     $s2, $s2, 0x3C
     /* 215D88 00315C08 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 215D8C 00315C0C 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 215D8C 00315C0C 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 215D90 00315C10 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 215D94 00315C14 2D380000 */  daddu      $a3, $zero, $zero
     /* 215D98 00315C18 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 215D9C 00315C1C B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 215D9C 00315C1C B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 215DA0 00315C20 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 215DA4 00315C24 01000324 */  addiu      $v1, $zero, 0x1
   .L00315C28:
@@ -348,19 +348,19 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215DF8 00315C78 05008424 */   addiu     $a0, $a0, 0x5
     /* 215DFC 00315C7C 00000000 */  nop
   .L00315C80:
-    /* 215E00 00315C80 181390AF */  sw         $s0, %gp_rel(D_0066C508)($gp)
+    /* 215E00 00315C80 181390AF */  sw         $s0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 215E04 00315C84 00000000 */  nop
   .L00315C88:
-    /* 215E08 00315C88 8400023C */  lui        $v0, %hi(D_008405B0)
+    /* 215E08 00315C88 8400023C */  lui        $v0, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 215E0C 00315C8C 40181100 */  sll        $v1, $s1, 1
-    /* 215E10 00315C90 B0054224 */  addiu      $v0, $v0, %lo(D_008405B0)
+    /* 215E10 00315C90 B0054224 */  addiu      $v0, $v0, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 215E14 00315C94 21904300 */  addu       $s2, $v0, $v1
     /* 215E18 00315C98 FEFF0134 */  ori        $at, $zero, 0xFFFE
     /* 215E1C 00315C9C 00004296 */  lhu        $v0, 0x0($s2)
     /* 215E20 00315CA0 2A084100 */  slt        $at, $v0, $at
     /* 215E24 00315CA4 9A002010 */  beqz       $at, .L00315F10
     /* 215E28 00315CA8 00000000 */   nop
-    /* 215E2C 00315CAC 1813828F */  lw         $v0, %gp_rel(D_0066C508)($gp)
+    /* 215E2C 00315CAC 1813828F */  lw         $v0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 215E30 00315CB0 93004014 */  bnez       $v0, .L00315F00
     /* 215E34 00315CB4 C0F10434 */   ori       $a0, $zero, 0xF1C0
     /* 215E38 00315CB8 C005040C */  jal        __nw__FUi
@@ -368,10 +368,10 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215E40 00315CC0 8D004010 */  beqz       $v0, .L00315EF8
     /* 215E44 00315CC4 2D804000 */   daddu     $s0, $v0, $zero
     /* 215E48 00315CC8 2000053C */  lui        $a1, %hi(__ct__14CDecisionMakerFv)
-    /* 215E4C 00315CCC 2000063C */  lui        $a2, %hi(func_001F98A0)
+    /* 215E4C 00315CCC 2000063C */  lui        $a2, %hi(__dt__14CDecisionMakerFv)
     /* 215E50 00315CD0 04000426 */  addiu      $a0, $s0, 0x4
     /* 215E54 00315CD4 F098A524 */  addiu      $a1, $a1, %lo(__ct__14CDecisionMakerFv)
-    /* 215E58 00315CD8 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
+    /* 215E58 00315CD8 A098C624 */  addiu      $a2, $a2, %lo(__dt__14CDecisionMakerFv)
     /* 215E5C 00315CDC 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 215E60 00315CE0 14000824 */  addiu      $t0, $zero, 0x14
     /* 215E64 00315CE4 1859150C */  jal        __construct_array
@@ -488,11 +488,11 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215FF8 00315E78 F9FF4014 */  bnez       $v0, .L00315E60
     /* 215FFC 00315E7C 3C007326 */   addiu     $s3, $s3, 0x3C
     /* 216000 00315E80 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 216004 00315E84 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 216004 00315E84 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 216008 00315E88 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 21600C 00315E8C 2D380000 */  daddu      $a3, $zero, $zero
     /* 216010 00315E90 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 216014 00315E94 B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 216014 00315E94 B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 216018 00315E98 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 21601C 00315E9C 01000324 */  addiu      $v1, $zero, 0x1
   .L00315EA0:
@@ -519,7 +519,7 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 216070 00315EF0 05008424 */   addiu     $a0, $a0, 0x5
     /* 216074 00315EF4 00000000 */  nop
   .L00315EF8:
-    /* 216078 00315EF8 181390AF */  sw         $s0, %gp_rel(D_0066C508)($gp)
+    /* 216078 00315EF8 181390AF */  sw         $s0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 21607C 00315EFC 00000000 */  nop
   .L00315F00:
     /* 216080 00315F00 00004296 */  lhu        $v0, 0x0($s2)
@@ -527,7 +527,7 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 216088 00315F08 97000010 */  b          .L00316168
     /* 21608C 00315F0C 000042A6 */   sh        $v0, 0x0($s2)
   .L00315F10:
-    /* 216090 00315F10 1813828F */  lw         $v0, %gp_rel(D_0066C508)($gp)
+    /* 216090 00315F10 1813828F */  lw         $v0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 216094 00315F14 92004014 */  bnez       $v0, .L00316160
     /* 216098 00315F18 C0F10434 */   ori       $a0, $zero, 0xF1C0
     /* 21609C 00315F1C C005040C */  jal        __nw__FUi
@@ -535,10 +535,10 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 2160A4 00315F24 8C004010 */  beqz       $v0, .L00316158
     /* 2160A8 00315F28 2D804000 */   daddu     $s0, $v0, $zero
     /* 2160AC 00315F2C 2000053C */  lui        $a1, %hi(__ct__14CDecisionMakerFv)
-    /* 2160B0 00315F30 2000063C */  lui        $a2, %hi(func_001F98A0)
+    /* 2160B0 00315F30 2000063C */  lui        $a2, %hi(__dt__14CDecisionMakerFv)
     /* 2160B4 00315F34 04000426 */  addiu      $a0, $s0, 0x4
     /* 2160B8 00315F38 F098A524 */  addiu      $a1, $a1, %lo(__ct__14CDecisionMakerFv)
-    /* 2160BC 00315F3C A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
+    /* 2160BC 00315F3C A098C624 */  addiu      $a2, $a2, %lo(__dt__14CDecisionMakerFv)
     /* 2160C0 00315F40 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 2160C4 00315F44 14000824 */  addiu      $t0, $zero, 0x14
     /* 2160C8 00315F48 1859150C */  jal        __construct_array
@@ -654,11 +654,11 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 216258 003160D8 F9FF4014 */  bnez       $v0, .L003160C0
     /* 21625C 003160DC 3C007326 */   addiu     $s3, $s3, 0x3C
     /* 216260 003160E0 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 216264 003160E4 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 216264 003160E4 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 216268 003160E8 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 21626C 003160EC 2D380000 */  daddu      $a3, $zero, $zero
     /* 216270 003160F0 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 216274 003160F4 B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 216274 003160F4 B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 216278 003160F8 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 21627C 003160FC 01000324 */  addiu      $v1, $zero, 0x1
   .L00316100:
@@ -685,13 +685,13 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 2162D0 00316150 05008424 */   addiu     $a0, $a0, 0x5
     /* 2162D4 00316154 00000000 */  nop
   .L00316158:
-    /* 2162D8 00316158 181390AF */  sw         $s0, %gp_rel(D_0066C508)($gp)
+    /* 2162D8 00316158 181390AF */  sw         $s0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 2162DC 0031615C 00000000 */  nop
   .L00316160:
     /* 2162E0 00316160 01000224 */  addiu      $v0, $zero, 0x1
     /* 2162E4 00316164 000042A6 */  sh         $v0, 0x0($s2)
   .L00316168:
-    /* 2162E8 00316168 1813828F */  lw         $v0, %gp_rel(D_0066C508)($gp)
+    /* 2162E8 00316168 1813828F */  lw         $v0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 2162EC 0031616C 92004014 */  bnez       $v0, .L003163B8
     /* 2162F0 00316170 C0F10434 */   ori       $a0, $zero, 0xF1C0
     /* 2162F4 00316174 C005040C */  jal        __nw__FUi
@@ -699,10 +699,10 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 2162FC 0031617C 8C004010 */  beqz       $v0, .L003163B0
     /* 216300 00316180 2D804000 */   daddu     $s0, $v0, $zero
     /* 216304 00316184 2000053C */  lui        $a1, %hi(__ct__14CDecisionMakerFv)
-    /* 216308 00316188 2000063C */  lui        $a2, %hi(func_001F98A0)
+    /* 216308 00316188 2000063C */  lui        $a2, %hi(__dt__14CDecisionMakerFv)
     /* 21630C 0031618C 04000426 */  addiu      $a0, $s0, 0x4
     /* 216310 00316190 F098A524 */  addiu      $a1, $a1, %lo(__ct__14CDecisionMakerFv)
-    /* 216314 00316194 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
+    /* 216314 00316194 A098C624 */  addiu      $a2, $a2, %lo(__dt__14CDecisionMakerFv)
     /* 216318 00316198 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 21631C 0031619C 14000824 */  addiu      $t0, $zero, 0x14
     /* 216320 003161A0 1859150C */  jal        __construct_array
@@ -818,11 +818,11 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 2164B0 00316330 F9FF4014 */  bnez       $v0, .L00316318
     /* 2164B4 00316334 3C007326 */   addiu     $s3, $s3, 0x3C
     /* 2164B8 00316338 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 2164BC 0031633C 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 2164BC 0031633C 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 2164C0 00316340 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 2164C4 00316344 2D380000 */  daddu      $a3, $zero, $zero
     /* 2164C8 00316348 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 2164CC 0031634C B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 2164CC 0031634C B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 2164D0 00316350 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 2164D4 00316354 01000324 */  addiu      $v1, $zero, 0x1
   .L00316358:
@@ -849,7 +849,7 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 216528 003163A8 05008424 */   addiu     $a0, $a0, 0x5
     /* 21652C 003163AC 00000000 */  nop
   .L003163B0:
-    /* 216530 003163B0 181390AF */  sw         $s0, %gp_rel(D_0066C508)($gp)
+    /* 216530 003163B0 181390AF */  sw         $s0, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* 216534 003163B4 00000000 */  nop
   .L003163B8:
     /* 216538 003163B8 00004296 */  lhu        $v0, 0x0($s2)

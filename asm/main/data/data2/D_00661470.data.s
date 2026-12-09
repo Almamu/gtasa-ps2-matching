@@ -16,7 +16,7 @@ dlabel __vt__28CTaskComplexFollowPointRoute
     /* 561608 00661488 90E14500 */ .word func_0045E190
     /* 56160C 0066148C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561610 00661490 10204500 */ .word func_00452010
-    /* 561614 00661494 20CC3F00 */ .word func_003FCC20
+    /* 561614 00661494 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561618 00661498 A0294500 */ .word CreateNextSubTask__28CTaskComplexFollowPointRouteFP4CPed
     /* 56161C 0066149C 602E4500 */ .word func_00452E60
     /* 561620 006614A0 B0364500 */ .word ControlSubTask__28CTaskComplexFollowPointRouteFP4CPed

@@ -137,7 +137,7 @@ glabel func_003A1CE0
   .L003A1EB0:
     /* 2A2030 003A1EB0 2D288002 */  daddu      $a1, $s4, $zero
     /* 2A2034 003A1EB4 2D304000 */  daddu      $a2, $v0, $zero
-    /* 2A2038 003A1EB8 E8820E0C */  jal        func_003A0BA0
+    /* 2A2038 003A1EB8 E8820E0C */  jal        SetTaskForPed__13CPedAttractorFP4CPedP5CTask
     /* 2A203C 003A1EBC 2D206002 */   daddu     $a0, $s3, $zero
     /* 2A2040 003A1EC0 01005226 */  addiu      $s2, $s2, 0x1
     /* 2A2044 003A1EC4 2A105102 */  slt        $v0, $s2, $s1

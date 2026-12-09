@@ -16,7 +16,7 @@ dlabel __vt__22CTaskComplexStareAtPed
     /* 5629F8 00662878 80874E00 */ .word func_004E8780
     /* 5629FC 0066287C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562A00 00662880 C0F71900 */ .word func_0019F7C0
-    /* 562A04 00662884 20CC3F00 */ .word func_003FCC20
+    /* 562A04 00662884 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562A08 00662888 C0434E00 */ .word CreateNextSubTask__22CTaskComplexStareAtPedFP4CPed
     /* 562A0C 0066288C B0444E00 */ .word CreateFirstSubTask__22CTaskComplexStareAtPedFP4CPed
     /* 562A10 00662890 50454E00 */ .word func_004E4550

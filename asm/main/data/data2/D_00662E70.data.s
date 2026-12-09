@@ -10,13 +10,13 @@ dlabel __vt__22CTaskComplexWanderFlee
     /* 562FF0 00662E70 00000000 */ .word 0x00000000
     /* 562FF4 00662E74 00000000 */ .word 0x00000000
     /* 562FF8 00662E78 40DC4E00 */ .word func_004EDC40
-    /* 562FFC 00662E7C F0154F00 */ .word func_004F15F0
+    /* 562FFC 00662E7C F0154F00 */ .word Clone__22CTaskComplexWanderFleeCFv
     /* 563000 00662E80 70B02B00 */ .word func_002BB070
     /* 563004 00662E84 80B02B00 */ .word func_002BB080
     /* 563008 00662E88 60F24400 */ .word func_0044F260
     /* 56300C 00662E8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 563010 00662E90 C0F71900 */ .word func_0019F7C0
-    /* 563014 00662E94 20CC3F00 */ .word func_003FCC20
+    /* 563014 00662E94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 563018 00662E98 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 56301C 00662E9C B0614500 */ .word CreateFirstSubTask__18CTaskComplexWanderFP4CPed
     /* 563020 00662EA0 A0DC4E00 */ .word func_004EDCA0

@@ -10,7 +10,7 @@
 nonmatching func_003D6D10, 0x8
 
 glabel func_003D6D10
-    /* 2D6E90 003D6D10 C4CC0808 */  j          func_00233310
+    /* 2D6E90 003D6D10 C4CC0808 */  j          ReadLine__8CFileMgrFiPci
     /* 2D6E94 003D6D14 00000000 */   nop
 endlabel func_003D6D10
     /* 2D6E98 003D6D18 00000000 */  nop

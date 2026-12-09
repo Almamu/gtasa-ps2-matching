@@ -665,7 +665,8 @@ public:
     bool8 CarHasRoof() const;
     static void *operator new(size_t nSize);
     static void operator delete(void *pVoid);
-    bool UsesTandemSeating() const { return pHandling->bTandemSeating ? true : false; }
+    // PS2: the flag's mask, tested as a word (441c4c)
+    uint32 UsesTandemSeating() const { return pHandling->mFlags & MF_TANDEM_SEATING; }
     // its own & 0xF is from its copy in Vehicle.cpp (6d0a80), and libGTASA's inlined range in CVehicle::Render ends
     // after its `and`
     uint8 GetBodyDirtLevelUInt8() { return (uint32)nBodyDirtLevel & 0xF; }

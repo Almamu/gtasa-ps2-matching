@@ -16,7 +16,7 @@ dlabel __vt__23CTaskComplexEvasiveStep
     /* 560EC8 00660D48 20C14400 */ .word func_0044C120
     /* 560ECC 00660D4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560ED0 00660D50 C0F71900 */ .word func_0019F7C0
-    /* 560ED4 00660D54 20CC3F00 */ .word func_003FCC20
+    /* 560ED4 00660D54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560ED8 00660D58 90564400 */ .word CreateNextSubTask__23CTaskComplexEvasiveStepFP4CPed
     /* 560EDC 00660D5C 40574400 */ .word CreateFirstSubTask__23CTaskComplexEvasiveStepFP4CPed
     /* 560EE0 00660D60 C0574400 */ .word func_004457C0

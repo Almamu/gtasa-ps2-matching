@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 16 matches the most of its functions)
+#pragma inline_depth(16)
 #pragma auto_inline on
 #include "PedAttractor.h"
 #include <stdio.h>

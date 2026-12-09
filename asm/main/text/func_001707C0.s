@@ -326,7 +326,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70DD8 00170C58 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 70DDC 00170C5C 2D580000 */   daddu     $t3, $zero, $zero
     /* 70DE0 00170C60 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 70DE4 00170C64 588B0F0C */  jal        func_003E2D60
+    /* 70DE4 00170C64 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 70DE8 00170C68 2D282002 */   daddu     $a1, $s1, $zero
     /* 70DEC 00170C6C 08004010 */  beqz       $v0, .L00170C90
     /* 70DF0 00170C70 E800A327 */   addiu     $v1, $sp, 0xE8
@@ -390,7 +390,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70EC0 00170D40 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 70EC4 00170D44 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 70EC8 00170D48 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 70ECC 00170D4C 8C860F0C */  jal        func_003E1A30
+    /* 70ECC 00170D4C 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 70ED0 00170D50 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 70ED4 00170D54 9D010010 */  b          .L001713CC
     /* 70ED8 00170D58 00000000 */   nop

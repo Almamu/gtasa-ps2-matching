@@ -91,7 +91,7 @@ glabel func_002BB6A0
     /* 1BB940 002BB7C0 00000000 */   nop
     /* 1BB944 002BB7C4 05002016 */  bnez       $s1, .L002BB7DC
     /* 1BB948 002BB7C8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1BB94C 002BB7CC 2076060C */  jal        func_0019D880
+    /* 1BB94C 002BB7CC 2076060C */  jal        DettachPedFromEntity__4CPedFv
     /* 1BB950 002BB7D0 00000000 */   nop
     /* 1BB954 002BB7D4 B3000010 */  b          .L002BBAA4
     /* 1BB958 002BB7D8 0800848E */   lw        $a0, 0x8($s4)

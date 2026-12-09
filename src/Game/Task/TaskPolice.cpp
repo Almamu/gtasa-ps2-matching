@@ -1720,7 +1720,7 @@ CTaskComplexCopInCar::~CTaskComplexCopInCar()
     TIDYREF(m_pCopVehicle, (CEntity **)&m_pCopVehicle);
     TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskComplexCopInCar::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)

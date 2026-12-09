@@ -243,7 +243,7 @@ glabel func_0045C6A0
     /* 35CB90 0045CA10 2D804000 */  daddu      $s0, $v0, $zero
     /* 35CB94 0045CA14 3000A427 */  addiu      $a0, $sp, 0x30
   .L0045CA18:
-    /* 35CB98 0045CA18 44AD0F0C */  jal        func_003EB510
+    /* 35CB98 0045CA18 44AD0F0C */  jal        __dt__15CEventAreaCodesFv
     /* 35CB9C 0045CA1C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 35CBA0 0045CA20 22000010 */  b          .L0045CAAC
     /* 35CBA4 0045CA24 2D100002 */   daddu     $v0, $s0, $zero
@@ -253,7 +253,7 @@ glabel func_0045C6A0
     /* 35CBB0 0045CA30 06004010 */  beqz       $v0, .L0045CA4C
     /* 35CBB4 0045CA34 00000000 */   nop
     /* 35CBB8 0045CA38 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 35CBBC 0045CA3C 44AD0F0C */  jal        func_003EB510
+    /* 35CBBC 0045CA3C 44AD0F0C */  jal        __dt__15CEventAreaCodesFv
     /* 35CBC0 0045CA40 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 35CBC4 0045CA44 19000010 */  b          .L0045CAAC
     /* 35CBC8 0045CA48 2D100000 */   daddu     $v0, $zero, $zero
@@ -280,7 +280,7 @@ glabel func_0045C6A0
     /* 35CC18 0045CA98 2D804000 */  daddu      $s0, $v0, $zero
     /* 35CC1C 0045CA9C 3000A427 */  addiu      $a0, $sp, 0x30
   .L0045CAA0:
-    /* 35CC20 0045CAA0 44AD0F0C */  jal        func_003EB510
+    /* 35CC20 0045CAA0 44AD0F0C */  jal        __dt__15CEventAreaCodesFv
     /* 35CC24 0045CAA4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 35CC28 0045CAA8 2D100002 */  daddu      $v0, $s0, $zero
   .L0045CAAC:

@@ -17,7 +17,7 @@ glabel func_003DE9C0
     /* 2DEB50 003DE9D0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2DEB54 003DE9D4 09002012 */  beqz       $s1, .L003DE9FC
     /* 2DEB58 003DE9D8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2DEB5C 003DE9DC 887A0F0C */  jal        func_003DEA20
+    /* 2DEB5C 003DE9DC 887A0F0C */  jal        Flush__17CInformGroupEventFv
     /* 2DEB60 003DE9E0 00000000 */   nop
     /* 2DEB64 003DE9E4 3C141000 */  dsll32     $v0, $s0, 16
     /* 2DEB68 003DE9E8 3F140200 */  dsra32     $v0, $v0, 16

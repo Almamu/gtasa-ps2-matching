@@ -92,7 +92,7 @@ glabel func_003BEC60
     /* 2BEF08 003BED88 00000000 */   nop
     /* 2BEF0C 003BED8C 06002016 */  bnez       $s1, .L003BEDA8
     /* 2BEF10 003BED90 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2BEF14 003BED94 2076060C */  jal        func_0019D880
+    /* 2BEF14 003BED94 2076060C */  jal        DettachPedFromEntity__4CPedFv
     /* 2BEF18 003BED98 00000000 */   nop
     /* 2BEF1C 003BED9C C0000010 */  b          .L003BF0A0
     /* 2BEF20 003BEDA0 00000000 */   nop

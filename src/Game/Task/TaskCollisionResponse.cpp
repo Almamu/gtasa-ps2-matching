@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit

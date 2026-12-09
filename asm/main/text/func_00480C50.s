@@ -94,10 +94,10 @@ glabel func_00480C50
     /* 380EFC 00480D7C BCB50F0C */  jal        __dt__11CEventGroupFv
     /* 380F00 00480D80 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 380F04 00480D84 34002426 */  addiu      $a0, $s1, 0x34
-    /* 380F08 00480D88 30BA0F0C */  jal        func_003EE8C0
+    /* 380F08 00480D88 30BA0F0C */  jal        __dt__13CEventHandlerFv
     /* 380F0C 00480D8C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 380F10 00480D90 04002426 */  addiu      $a0, $s1, 0x4
-    /* 380F14 00480D94 607E110C */  jal        func_0045F980
+    /* 380F14 00480D94 607E110C */  jal        __dt__12CTaskManagerFv
     /* 380F18 00480D98 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 380F1C 00480D9C 3C141000 */  dsll32     $v0, $s0, 16
     /* 380F20 00480DA0 3F140200 */  dsra32     $v0, $v0, 16

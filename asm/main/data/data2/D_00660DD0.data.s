@@ -16,7 +16,7 @@ dlabel __vt__26CTaskComplexUseWaterCannon
     /* 560F68 00660DE8 80EE4400 */ .word func_0044EE80
     /* 560F6C 00660DEC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560F70 00660DF0 C0F71900 */ .word func_0019F7C0
-    /* 560F74 00660DF4 20CC3F00 */ .word func_003FCC20
+    /* 560F74 00660DF4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560F78 00660DF8 50EC4400 */ .word func_0044EC50
     /* 560F7C 00660DFC B0EC4400 */ .word CreateFirstSubTask__26CTaskComplexUseWaterCannonFP4CPed
     /* 560F80 00660E00 00ED4400 */ .word ControlSubTask__26CTaskComplexUseWaterCannonFP4CPed

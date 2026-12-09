@@ -86,7 +86,7 @@ glabel func_0045B310
     /* 35B5A8 0045B428 06AB0046 */  mov.s      $f12, $f21
     /* 35B5AC 0045B42C 01000624 */  addiu      $a2, $zero, 0x1
     /* 35B5B0 0045B430 46A30046 */  mov.s      $f13, $f20
-    /* 35B5B4 0045B434 906D110C */  jal        func_0045B640
+    /* 35B5B4 0045B434 906D110C */  jal        SetRoute__29CTaskComplexFollowPatrolRouteFRC12CPatrolRouteffb
     /* 35B5B8 0045B438 1C0071AE */   sw        $s1, 0x1C($s3)
     /* 35B5BC 0045B43C 2D106002 */  daddu      $v0, $s3, $zero
     /* 35B5C0 0045B440 6000BFDF */  ld         $ra, 0x60($sp)

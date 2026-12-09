@@ -16,7 +16,7 @@ dlabel __vt__26CTaskComplexLeaveCarAndDie
     /* 5601A8 00660028 503A4300 */ .word func_00433A50
     /* 5601AC 0066002C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5601B0 00660030 E0C74200 */ .word func_0042C7E0
-    /* 5601B4 00660034 20CC3F00 */ .word func_003FCC20
+    /* 5601B4 00660034 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5601B8 00660038 50D24200 */ .word func_0042D250
     /* 5601BC 0066003C A0E04200 */ .word CreateFirstSubTask__26CTaskComplexLeaveCarAndDieFP4CPed
     /* 5601C0 00660040 50DC4200 */ .word ControlSubTask__20CTaskComplexLeaveCarFP4CPed

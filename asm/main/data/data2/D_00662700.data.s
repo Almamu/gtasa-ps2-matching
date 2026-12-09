@@ -16,7 +16,7 @@ dlabel __vt__27CTaskComplexGangJoinRespond
     /* 562898 00662718 50864E00 */ .word func_004E8650
     /* 56289C 0066271C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5628A0 00662720 A0654E00 */ .word func_004E65A0
-    /* 5628A4 00662724 20CC3F00 */ .word func_003FCC20
+    /* 5628A4 00662724 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5628A8 00662728 B0654E00 */ .word CreateNextSubTask__27CTaskComplexGangJoinRespondFP4CPed
     /* 5628AC 0066272C E0664E00 */ .word CreateFirstSubTask__27CTaskComplexGangJoinRespondFP4CPed
     /* 5628B0 00662730 40674E00 */ .word ControlSubTask__27CTaskComplexGangJoinRespondFP4CPed

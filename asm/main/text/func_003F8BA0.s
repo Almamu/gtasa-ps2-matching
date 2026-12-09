@@ -41,7 +41,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F8D90 003F8C10 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 2F8D94 003F8C14 2D980002 */   daddu     $s3, $s0, $zero
     /* 2F8D98 003F8C18 0000858E */  lw         $a1, 0x0($s4)
-    /* 2F8D9C 003F8C1C 588B0F0C */  jal        func_003E2D60
+    /* 2F8D9C 003F8C1C 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 2F8DA0 003F8C20 6001A427 */   addiu     $a0, $sp, 0x160
     /* 2F8DA4 003F8C24 11004010 */  beqz       $v0, .L003F8C6C
     /* 2F8DA8 003F8C28 6001A427 */   addiu     $a0, $sp, 0x160
@@ -58,7 +58,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F8DD4 003F8C54 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 2F8DD8 003F8C58 01000724 */   addiu     $a3, $zero, 0x1
     /* 2F8DDC 003F8C5C 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 2F8DE0 003F8C60 8C860F0C */  jal        func_003E1A30
+    /* 2F8DE0 003F8C60 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 2F8DE4 003F8C64 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F8DE8 003F8C68 6001A427 */  addiu      $a0, $sp, 0x160
   .L003F8C6C:

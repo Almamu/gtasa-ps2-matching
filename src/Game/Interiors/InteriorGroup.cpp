@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 #include "InteriorGroup.h"
 #include "Interior.h"
@@ -714,23 +716,24 @@ void InteriorGroup_c::SetupPaths()
 
 void InteriorGroup_c::SetupPeds()
 {
-    if (m_pEntryExit == NULL || !g_interiorMan.m_activePeds)
-        return;
+    // PS2: one block under both tests (50add0)
+    if (m_pEntryExit != NULL && g_interiorMan.m_activePeds)
+    {
+        if (m_groupType == 0)
+        {
+            SetupHousePeds();
+        }
+        else if (m_groupType == 1)
+        {
+            SetupShopPeds();
+        }
+        else if (m_groupType == 2)
+        {
+            SetupOfficePeds();
+        }
 
-    if (m_groupType == 0)
-    {
-        SetupHousePeds();
+        m_pedsSetup = true;
     }
-    else if (m_groupType == 1)
-    {
-        SetupShopPeds();
-    }
-    else if (m_groupType == 2)
-    {
-        SetupOfficePeds();
-    }
-
-    m_pedsSetup = true;
 }
 
 void InteriorGroup_c::SetupHousePeds()
@@ -895,26 +898,27 @@ void InteriorGroup_c::RemovePed(CPed *pPed)
 
 void InteriorGroup_c::UpdatePeds()
 {
-    if (m_pEntryExit == NULL || !g_interiorMan.m_activePeds)
-        return;
-
-    for (int32 i = 0; i < MAX_INTERIOR_GROUP_PEDS; i++)
+    // PS2: the inactive case returns from the end (50b5a8)
+    if (m_pEntryExit != NULL && g_interiorMan.m_activePeds)
     {
-        if (m_pPedsToRemove[i])
+        for (int32 i = 0; i < MAX_INTERIOR_GROUP_PEDS; i++)
         {
-            if (m_pPedsToRemove[i]->IsPointerValid())
-                RemovePed(m_pPedsToRemove[i]);
+            if (m_pPedsToRemove[i])
+            {
+                if (m_pPedsToRemove[i]->IsPointerValid())
+                    RemovePed(m_pPedsToRemove[i]);
 
-            m_pPedsToRemove[i] = NULL;
+                m_pPedsToRemove[i] = NULL;
+            }
         }
-    }
 
-    if (m_groupType == 0)
-        UpdateHousePeds();
-    else if (m_groupType == 2)
-        UpdateOfficePeds();
-    else if (m_groupType == 1)
-        UpdateShopPeds();
+        if (m_groupType == 0)
+            UpdateHousePeds();
+        else if (m_groupType == 2)
+            UpdateOfficePeds();
+        else if (m_groupType == 1)
+            UpdateShopPeds();
+    }
 }
 
 void InteriorGroup_c::UpdateHousePeds()

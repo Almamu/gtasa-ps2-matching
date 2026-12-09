@@ -141,9 +141,9 @@ glabel func_0040F510
     /* 30F870 0040F6F0 00000000 */   nop
     /* 30F874 0040F6F4 0A004010 */  beqz       $v0, .L0040F720
     /* 30F878 0040F6F8 2D804000 */   daddu     $s0, $v0, $zero
-    /* 30F87C 0040F6FC 6500013C */  lui        $at, %hi(D_00651178)
+    /* 30F87C 0040F6FC 6500013C */  lui        $at, %hi(ms_iStandStillTime__21CTaskSimpleStandStill)
     /* 30F880 0040F700 0041033C */  lui        $v1, (0x41000000 >> 16)
-    /* 30F884 0040F704 7811258C */  lw         $a1, %lo(D_00651178)($at)
+    /* 30F884 0040F704 7811258C */  lw         $a1, %lo(ms_iStandStillTime__21CTaskSimpleStandStill)($at)
     /* 30F888 0040F708 00608344 */  mtc1       $v1, $f12
     /* 30F88C 0040F70C 2D204000 */  daddu      $a0, $v0, $zero
     /* 30F890 0040F710 2D300000 */  daddu      $a2, $zero, $zero

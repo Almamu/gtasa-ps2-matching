@@ -383,7 +383,7 @@ void CPedGroupMembership::RemoveMember(const int iSlot)
 {
     CPed *pPed = m_pMembers[iSlot];
     if (pPed)
-        CLEAN_UP_REFERENCE(pPed, (CEntity **)&m_pMembers[iSlot]);
+        TIDYREF(pPed, (CEntity **)&m_pMembers[iSlot]);
 
     if (!m_pMembers[iSlot]->IsPlayer())
     {
@@ -1760,6 +1760,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponsePedThreat(const CEvent &rEven
         case CTaskTypes::TASK_GROUP_HASSLE_THREAT_PASSIVE:
             pAllocator = ComputeHassleThreatResponse(pPedGroup, pThreatPed, pOriginatorPed, false);
             break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
+            break;
         case CTaskTypes::TASK_GROUP_USE_MEMBER_DECISION:
             pAllocator = ComputeMemberResponses(rEvent, pPedGroup, pOriginatorPed);
             break;
@@ -1799,6 +1801,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponsePedFriend(const CEvent &rEven
                 break;
             case CTaskTypes::TASK_GROUP_PARTNER_GREET:
                 pAllocator = ComputeGreetResponse(pPedGroup, pFriendPed, pOriginatorPed);
+                break;
+            case CTaskTypes::TASK_NONE:  // PS2: a case of its own
                 break;
             default:
                 break;
@@ -1858,6 +1862,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseSexyPed(const CEvent &rEvent,
         case CTaskTypes::TASK_GROUP_HASSLE_SEXY_PED:
             pAllocator = ComputeHassleSexyPedResponse(pPedGroup, pSexyPed, pOriginatorPed);
             break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
+            break;
         default:
             break;
         }
@@ -1898,6 +1904,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseGunAimedAt(const CEvent &rEve
         case CTaskTypes::TASK_GROUP_FLEE_THREAT:
             pAllocator = ComputeFleePedResponse(pPedGroup, pInflictorPed, pOriginatorPed, false);
             break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
+            break;
         case CTaskTypes::TASK_GROUP_USE_MEMBER_DECISION:
             pAllocator = ComputeMemberResponses(rEvent, pPedGroup, pOriginatorPed);
             break;
@@ -1927,6 +1935,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseShotFired(const CEvent &rEven
             break;
         case CTaskTypes::TASK_GROUP_FLEE_THREAT:
             pAllocator = ComputeFleePedResponse(pPedGroup, pInflictorPed, pOriginatorPed, false);
+            break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
             break;
         case CTaskTypes::TASK_GROUP_USE_MEMBER_DECISION:
             pAllocator = ComputeMemberResponses(rEvent, pPedGroup, pOriginatorPed);
@@ -1966,6 +1976,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseDraggedOutCar(const CEvent &r
             break;
         case CTaskTypes::TASK_GROUP_FLEE_THREAT:
             pAllocator = ComputeFleePedResponse(pPedGroup, pInflictorPed, pOriginatorPed, false);
+            break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
             break;
         case CTaskTypes::TASK_GROUP_USE_MEMBER_DECISION:
             pAllocator = ComputeMemberResponses(rEvent, pPedGroup, pOriginatorPed);
@@ -2019,6 +2031,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseDamage(const CEvent &rEvent, 
         case CTaskTypes::TASK_GROUP_USE_MEMBER_DECISION:
             pAllocator = ComputeMemberResponses(rEvent, pPedGroup, pOriginatorPed);
             break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
+            break;
         default:
             break;
         }
@@ -2054,6 +2068,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseVehicleDamage(const CEvent &r
             break;
         case CTaskTypes::TASK_GROUP_DRIVEBY:
             pAllocator = ComputeDrivebyResponse(pPedGroup, pInflictorPed, pOriginatorPed);
+            break;
+        case CTaskTypes::TASK_NONE:  // PS2: a case of its own
             break;
         default:
             break;
@@ -2110,6 +2126,8 @@ CTaskAllocator *CGroupEventHandler::ComputeResponsePlayerCommand(const CEvent &r
             }
             p = new CTaskAllocatorPlayerCommandAttack(pSourcePed, iOtherGroupID, pSourcePed->GetPedType());
         }
+        break;
+    case CEventPlayerCommandToGroup::GROUP_COMMAND_RETREAT:  // PS2: a case of its own (493294)
         break;
     case CEventPlayerCommandToGroup::GROUP_COMMAND_GATHER:
         p = ComputeResponseGather(rEvent, pPedGroup, pOriginatorPed);

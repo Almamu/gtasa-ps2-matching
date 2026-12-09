@@ -1577,9 +1577,9 @@ glabel func_003B8B10
     /* 2BA34C 003BA1CC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2BA350 003BA1D0 00000000 */   nop
     /* 2BA354 003BA1D4 08004010 */  beqz       $v0, .L003BA1F8
-    /* 2BA358 003BA1D8 6500013C */   lui       $at, %hi(D_00651178)
+    /* 2BA358 003BA1D8 6500013C */   lui       $at, %hi(ms_iStandStillTime__21CTaskSimpleStandStill)
     /* 2BA35C 003BA1DC 0041033C */  lui        $v1, (0x41000000 >> 16)
-    /* 2BA360 003BA1E0 7811258C */  lw         $a1, %lo(D_00651178)($at)
+    /* 2BA360 003BA1E0 7811258C */  lw         $a1, %lo(ms_iStandStillTime__21CTaskSimpleStandStill)($at)
     /* 2BA364 003BA1E4 00608344 */  mtc1       $v1, $f12
     /* 2BA368 003BA1E8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BA36C 003BA1EC 2D300000 */  daddu      $a2, $zero, $zero

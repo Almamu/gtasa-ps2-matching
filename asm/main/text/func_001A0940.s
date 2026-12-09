@@ -76,7 +76,7 @@ glabel func_001A0940
     /* A0BB8 001A0A38 24108200 */  and        $v0, $a0, $v0
     /* A0BBC 001A0A3C 25104300 */  or         $v0, $v0, $v1
     /* A0BC0 001A0A40 AC0402A2 */  sb         $v0, 0x4AC($s0)
-    /* A0BC4 001A0A44 E00B120C */  jal        func_00482F80
+    /* A0BC4 001A0A44 E00B120C */  jal        FlushIntelligence__16CPedIntelligenceFv
     /* A0BC8 001A0A48 B404048E */   lw        $a0, 0x4B4($s0)
     /* A0BCC 001A0A4C F408040C */  jal        RpAnimBlendClumpRemoveAllAssociations__FP7RpClump
     /* A0BD0 001A0A50 1800048E */   lw        $a0, 0x18($s0)

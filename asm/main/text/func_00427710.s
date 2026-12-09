@@ -559,7 +559,7 @@ glabel func_00427710
     /* 328070 00427EF0 2D202002 */   daddu     $a0, $s1, $zero
   .L00427EF4:
     /* 328074 00427EF4 1400258E */  lw         $a1, 0x14($s1)
-    /* 328078 00427EF8 1806110C */  jal        func_00441860
+    /* 328078 00427EF8 1806110C */  jal        ComputeSlowJackedPed__13CCarEnterExitFRC8CVehiclei
     /* 32807C 00427EFC 0C00248E */   lw        $a0, 0xC($s1)
     /* 328080 00427F00 400022AE */  sw         $v0, 0x40($s1)
     /* 328084 00427F04 4000248E */  lw         $a0, 0x40($s1)

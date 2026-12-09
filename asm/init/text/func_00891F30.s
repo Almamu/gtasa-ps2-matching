@@ -145,11 +145,11 @@ glabel func_00891F30
     /* 4798 00892118 F9FF4014 */  bnez       $v0, .L00892100
     /* 479C 0089211C 3C003126 */   addiu     $s1, $s1, 0x3C
     /* 47A0 00892120 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 47A4 00892124 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 47A4 00892124 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 47A8 00892128 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 47AC 0089212C 2D380000 */  daddu      $a3, $zero, $zero
     /* 47B0 00892130 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 47B4 00892134 B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 47B4 00892134 B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 47B8 00892138 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 47BC 0089213C 01000324 */  addiu      $v1, $zero, 0x1
   .L00892140:
@@ -226,7 +226,7 @@ glabel func_00891F30
     /* 48C0 00892240 00000000 */   nop
     /* 48C4 00892244 8A00043C */  lui        $a0, %hi(D_008A21F8)
     /* 48C8 00892248 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 48CC 0089224C 44F8110C */  jal        func_0047E110
+    /* 48CC 0089224C 44F8110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker
     /* 48D0 00892250 F8218424 */   addiu     $a0, $a0, %lo(D_008A21F8)
     /* 48D4 00892254 1813828F */  lw         $v0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 48D8 00892258 93004014 */  bnez       $v0, .L008924A8
@@ -356,11 +356,11 @@ glabel func_00891F30
     /* 4AA0 00892420 F9FF4014 */  bnez       $v0, .L00892408
     /* 4AA4 00892424 3C005226 */   addiu     $s2, $s2, 0x3C
     /* 4AA8 00892428 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 4AAC 0089242C 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 4AAC 0089242C 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 4AB0 00892430 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 4AB4 00892434 2D380000 */  daddu      $a3, $zero, $zero
     /* 4AB8 00892438 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 4ABC 0089243C B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 4ABC 0089243C B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 4AC0 00892440 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 4AC4 00892444 01000324 */  addiu      $v1, $zero, 0x1
   .L00892448:
@@ -417,7 +417,7 @@ glabel func_00891F30
     /* 4B80 00892500 00000000 */   nop
     /* 4B84 00892504 8A00043C */  lui        $a0, %hi(D_008A2208)
     /* 4B88 00892508 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 4B8C 0089250C 44F8110C */  jal        func_0047E110
+    /* 4B8C 0089250C 44F8110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker
     /* 4B90 00892510 08228424 */   addiu     $a0, $a0, %lo(D_008A2208)
     /* 4B94 00892514 1813828F */  lw         $v0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4B98 00892518 93004014 */  bnez       $v0, .L00892768
@@ -547,11 +547,11 @@ glabel func_00891F30
     /* 4D60 008926E0 F9FF4014 */  bnez       $v0, .L008926C8
     /* 4D64 008926E4 3C007326 */   addiu     $s3, $s3, 0x3C
     /* 4D68 008926E8 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 4D6C 008926EC 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 4D6C 008926EC 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 4D70 008926F0 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 4D74 008926F4 2D380000 */  daddu      $a3, $zero, $zero
     /* 4D78 008926F8 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 4D7C 008926FC B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 4D7C 008926FC B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 4D80 00892700 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 4D84 00892704 01000324 */  addiu      $v1, $zero, 0x1
   .L00892708:
@@ -608,7 +608,7 @@ glabel func_00891F30
     /* 4E40 008927C0 00000000 */   nop
     /* 4E44 008927C4 8A00043C */  lui        $a0, %hi(D_008A2218)
     /* 4E48 008927C8 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 4E4C 008927CC 44F8110C */  jal        func_0047E110
+    /* 4E4C 008927CC 44F8110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker
     /* 4E50 008927D0 18228424 */   addiu     $a0, $a0, %lo(D_008A2218)
     /* 4E54 008927D4 1813828F */  lw         $v0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4E58 008927D8 93004014 */  bnez       $v0, .L00892A28
@@ -738,11 +738,11 @@ glabel func_00891F30
     /* 5020 008929A0 F9FF4014 */  bnez       $v0, .L00892988
     /* 5024 008929A4 3C007326 */   addiu     $s3, $s3, 0x3C
     /* 5028 008929A8 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 502C 008929AC 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 502C 008929AC 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 5030 008929B0 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 5034 008929B4 2D380000 */  daddu      $a3, $zero, $zero
     /* 5038 008929B8 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 503C 008929BC B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 503C 008929BC B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 5040 008929C0 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 5044 008929C4 01000324 */  addiu      $v1, $zero, 0x1
   .L008929C8:
@@ -799,7 +799,7 @@ glabel func_00891F30
     /* 5100 00892A80 00000000 */   nop
     /* 5104 00892A84 8A00043C */  lui        $a0, %hi(D_008A2228)
     /* 5108 00892A88 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 510C 00892A8C 44F8110C */  jal        func_0047E110
+    /* 510C 00892A8C 44F8110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker
     /* 5110 00892A90 28228424 */   addiu     $a0, $a0, %lo(D_008A2228)
     /* 5114 00892A94 1813828F */  lw         $v0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 5118 00892A98 93004014 */  bnez       $v0, .L00892CE8
@@ -929,11 +929,11 @@ glabel func_00891F30
     /* 52E0 00892C60 F9FF4014 */  bnez       $v0, .L00892C48
     /* 52E4 00892C64 3C007326 */   addiu     $s3, $s3, 0x3C
     /* 52E8 00892C68 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 52EC 00892C6C 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 52EC 00892C6C 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 52F0 00892C70 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 52F4 00892C74 2D380000 */  daddu      $a3, $zero, $zero
     /* 52F8 00892C78 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 52FC 00892C7C B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 52FC 00892C7C B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 5300 00892C80 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 5304 00892C84 01000324 */  addiu      $v1, $zero, 0x1
   .L00892C88:
@@ -990,7 +990,7 @@ glabel func_00891F30
     /* 53C0 00892D40 00000000 */   nop
     /* 53C4 00892D44 8A00043C */  lui        $a0, %hi(D_008A2238)
     /* 53C8 00892D48 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 53CC 00892D4C 44F8110C */  jal        func_0047E110
+    /* 53CC 00892D4C 44F8110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker
     /* 53D0 00892D50 38228424 */   addiu     $a0, $a0, %lo(D_008A2238)
     /* 53D4 00892D54 1813828F */  lw         $v0, 0x1318($gp) /* Failed to symbolize address 0x0066C508 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 53D8 00892D58 93004014 */  bnez       $v0, .L00892FA8
@@ -1120,11 +1120,11 @@ glabel func_00891F30
     /* 55A0 00892F20 F9FF4014 */  bnez       $v0, .L00892F08
     /* 55A4 00892F24 3C005226 */   addiu     $s2, $s2, 0x3C
     /* 55A8 00892F28 8400063C */  lui        $a2, %hi(m_bIsActive__19CDecisionMakerTypes)
-    /* 55AC 00892F2C 8400053C */  lui        $a1, %hi(D_008405B0)
+    /* 55AC 00892F2C 8400053C */  lui        $a1, %hi(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 55B0 00892F30 8400043C */  lui        $a0, %hi(m_types__19CDecisionMakerTypes)
     /* 55B4 00892F34 2D380000 */  daddu      $a3, $zero, $zero
     /* 55B8 00892F38 9005C624 */  addiu      $a2, $a2, %lo(m_bIsActive__19CDecisionMakerTypes)
-    /* 55BC 00892F3C B005A524 */  addiu      $a1, $a1, %lo(D_008405B0)
+    /* 55BC 00892F3C B005A524 */  addiu      $a1, $a1, %lo(ScriptReferenceIndex__19CDecisionMakerTypes)
     /* 55C0 00892F40 E0058424 */  addiu      $a0, $a0, %lo(m_types__19CDecisionMakerTypes)
     /* 55C4 00892F44 01000324 */  addiu      $v1, $zero, 0x1
   .L00892F48:
@@ -1170,51 +1170,51 @@ glabel func_00891F30
     /* 5658 00892FD8 8A00043C */  lui        $a0, %hi(D_008A2248)
     /* 565C 00892FDC 2D280000 */  daddu      $a1, $zero, $zero
     /* 5660 00892FE0 48228424 */  addiu      $a0, $a0, %lo(D_008A2248)
-    /* 5664 00892FE4 80F7110C */  jal        func_0047DE00
+    /* 5664 00892FE4 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 5668 00892FE8 2D300000 */   daddu     $a2, $zero, $zero
     /* 566C 00892FEC 88F08427 */  addiu      $a0, $gp, %gp_rel(D_0066A278)
     /* 5670 00892FF0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5674 00892FF4 80F7110C */  jal        func_0047DE00
+    /* 5674 00892FF4 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 5678 00892FF8 2D300000 */   daddu     $a2, $zero, $zero
     /* 567C 00892FFC 8A00043C */  lui        $a0, %hi(D_008A2258)
     /* 5680 00893000 2D280000 */  daddu      $a1, $zero, $zero
     /* 5684 00893004 58228424 */  addiu      $a0, $a0, %lo(D_008A2258)
-    /* 5688 00893008 80F7110C */  jal        func_0047DE00
+    /* 5688 00893008 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 568C 0089300C 2D300000 */   daddu     $a2, $zero, $zero
     /* 5690 00893010 8A00043C */  lui        $a0, %hi(D_008A2268)
     /* 5694 00893014 2D280000 */  daddu      $a1, $zero, $zero
     /* 5698 00893018 68228424 */  addiu      $a0, $a0, %lo(D_008A2268)
-    /* 569C 0089301C 80F7110C */  jal        func_0047DE00
+    /* 569C 0089301C 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 56A0 00893020 2D300000 */   daddu     $a2, $zero, $zero
     /* 56A4 00893024 8A00043C */  lui        $a0, %hi(D_008A2278)
     /* 56A8 00893028 2D280000 */  daddu      $a1, $zero, $zero
     /* 56AC 0089302C 78228424 */  addiu      $a0, $a0, %lo(D_008A2278)
-    /* 56B0 00893030 80F7110C */  jal        func_0047DE00
+    /* 56B0 00893030 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 56B4 00893034 2D300000 */   daddu     $a2, $zero, $zero
     /* 56B8 00893038 8A00043C */  lui        $a0, %hi(D_008A2288)
     /* 56BC 0089303C 2D280000 */  daddu      $a1, $zero, $zero
     /* 56C0 00893040 88228424 */  addiu      $a0, $a0, %lo(D_008A2288)
-    /* 56C4 00893044 80F7110C */  jal        func_0047DE00
+    /* 56C4 00893044 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 56C8 00893048 2D300000 */   daddu     $a2, $zero, $zero
     /* 56CC 0089304C 8A00043C */  lui        $a0, %hi(D_008A2298)
     /* 56D0 00893050 2D280000 */  daddu      $a1, $zero, $zero
     /* 56D4 00893054 98228424 */  addiu      $a0, $a0, %lo(D_008A2298)
-    /* 56D8 00893058 80F7110C */  jal        func_0047DE00
+    /* 56D8 00893058 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 56DC 0089305C 2D300000 */   daddu     $a2, $zero, $zero
     /* 56E0 00893060 8A00043C */  lui        $a0, %hi(D_008A22A8)
     /* 56E4 00893064 2D280000 */  daddu      $a1, $zero, $zero
     /* 56E8 00893068 A8228424 */  addiu      $a0, $a0, %lo(D_008A22A8)
-    /* 56EC 0089306C 80F7110C */  jal        func_0047DE00
+    /* 56EC 0089306C 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 56F0 00893070 2D300000 */   daddu     $a2, $zero, $zero
     /* 56F4 00893074 8A00043C */  lui        $a0, %hi(D_008A22B8)
     /* 56F8 00893078 01000524 */  addiu      $a1, $zero, 0x1
     /* 56FC 0089307C B8228424 */  addiu      $a0, $a0, %lo(D_008A22B8)
-    /* 5700 00893080 80F7110C */  jal        func_0047DE00
+    /* 5700 00893080 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 5704 00893084 2D300000 */   daddu     $a2, $zero, $zero
     /* 5708 00893088 8A00043C */  lui        $a0, %hi(D_008A22C8)
     /* 570C 0089308C 01000524 */  addiu      $a1, $zero, 0x1
     /* 5710 00893090 C8228424 */  addiu      $a0, $a0, %lo(D_008A22C8)
-    /* 5714 00893094 80F7110C */  jal        func_0047DE00
+    /* 5714 00893094 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 5718 00893098 2D300000 */   daddu     $a2, $zero, $zero
     /* 571C 0089309C 5000BFDF */  ld         $ra, 0x50($sp)
     /* 5720 008930A0 4000B47B */  lq         $s4, 0x40($sp)

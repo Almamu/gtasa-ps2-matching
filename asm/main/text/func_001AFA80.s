@@ -98,7 +98,7 @@ glabel func_001AFA80
     /* AFD3C 001AFBBC 00000000 */   nop
     /* AFD40 001AFBC0 2D204000 */  daddu      $a0, $v0, $zero
     /* AFD44 001AFBC4 2D286002 */  daddu      $a1, $s3, $zero
-    /* AFD48 001AFBC8 188A0E0C */  jal        func_003A2860
+    /* AFD48 001AFBC8 188A0E0C */  jal        HasQueueTailArrivedAtSlot__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* AFD4C 001AFBCC 2D304002 */   daddu     $a2, $s2, $zero
     /* AFD50 001AFBD0 43004010 */  beqz       $v0, .L001AFCE0
     /* AFD54 001AFBD4 00000000 */   nop

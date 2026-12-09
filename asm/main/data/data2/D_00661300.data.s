@@ -16,7 +16,7 @@ dlabel __vt__26CTaskComplexWanderStandard
     /* 561498 00661318 60F24400 */ .word func_0044F260
     /* 56149C 0066131C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5614A0 00661320 C0F71900 */ .word func_0019F7C0
-    /* 5614A4 00661324 20CC3F00 */ .word func_003FCC20
+    /* 5614A4 00661324 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5614A8 00661328 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed
     /* 5614AC 0066132C B0614500 */ .word CreateFirstSubTask__18CTaskComplexWanderFP4CPed
     /* 5614B0 00661330 A0684500 */ .word ControlSubTask__18CTaskComplexWanderFP4CPed

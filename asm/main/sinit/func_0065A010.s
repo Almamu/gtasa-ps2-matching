@@ -10,8 +10,8 @@
 nonmatching func_0065A010, 0x34
 
 glabel func_0065A010
-    /* 55A190 0065A010 8300013C */  lui        $at, %hi(D_0082B440)
-    /* 55A194 0065A014 40B420AC */  sw         $zero, %lo(D_0082B440)($at)
+    /* 55A190 0065A010 8300013C */  lui        $at, %hi(ms_tasks__13CPedAttractor)
+    /* 55A194 0065A014 40B420AC */  sw         $zero, %lo(ms_tasks__13CPedAttractor)($at)
     /* 55A198 0065A018 8300013C */  lui        $at, %hi(D_0082B444)
     /* 55A19C 0065A01C 44B420AC */  sw         $zero, %lo(D_0082B444)($at)
     /* 55A1A0 0065A020 8300013C */  lui        $at, %hi(D_0082B448)

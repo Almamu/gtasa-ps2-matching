@@ -16,7 +16,7 @@ dlabel __vt__31CTaskComplexEnterCarAsPassenger
     /* 5604A8 00660328 903E4300 */ .word func_00433E90
     /* 5604AC 0066032C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5604B0 00660330 40674200 */ .word func_00426740
-    /* 5604B4 00660334 20CC3F00 */ .word func_003FCC20
+    /* 5604B4 00660334 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5604B8 00660338 10774200 */ .word func_00427710
     /* 5604BC 0066033C C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 5604C0 00660340 208A4200 */ .word ControlSubTask__20CTaskComplexEnterCarFP4CPed

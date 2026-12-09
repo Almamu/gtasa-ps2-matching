@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #include "../Vehicles/VehicleAnimGroupData.h"
 #include "../Peds/PedGroup.h"
 #include "TaskCarAccessories.h"
@@ -1335,7 +1337,7 @@ CTaskSimpleCarWaitToSlowDown::CTaskSimpleCarWaitToSlowDown(CVehicle *pTargetVehi
 CTaskSimpleCarWaitToSlowDown::~CTaskSimpleCarWaitToSlowDown()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarWaitToSlowDown::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -1395,7 +1397,7 @@ CTaskSimpleCarWaitForDoorNotToBeInUse::CTaskSimpleCarWaitForDoorNotToBeInUse(CVe
 CTaskSimpleCarWaitForDoorNotToBeInUse::~CTaskSimpleCarWaitForDoorNotToBeInUse()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarWaitForDoorNotToBeInUse::IsValidTargetDoor(const int iTargetDoor)
@@ -1623,7 +1625,7 @@ CTaskSimpleCarSetPedInAsDriver::CTaskSimpleCarSetPedInAsDriver(CVehicle *pTarget
 CTaskSimpleCarSetPedInAsDriver::~CTaskSimpleCarSetPedInAsDriver()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarSetPedInAsDriver::ProcessPed(CPed *pPed)
@@ -2057,7 +2059,7 @@ CTaskSimpleCarForcePedOut::CTaskSimpleCarForcePedOut(CVehicle *pTargetVehicle, c
 CTaskSimpleCarForcePedOut::~CTaskSimpleCarForcePedOut()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarForcePedOut::ProcessPed(CPed *pPed)
@@ -2541,7 +2543,7 @@ CTaskSimpleCarSetPedSlowDraggedOut::CTaskSimpleCarSetPedSlowDraggedOut(CVehicle 
 CTaskSimpleCarSetPedSlowDraggedOut::~CTaskSimpleCarSetPedSlowDraggedOut()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarSetPedSlowDraggedOut::ProcessPed(CPed *pPed)
@@ -3012,7 +3014,7 @@ CTaskSimpleCarFallOut::CTaskSimpleCarFallOut(CVehicle *pTargetVehicle, const int
 CTaskSimpleCarFallOut::~CTaskSimpleCarFallOut()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleCarFallOut::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -3118,7 +3120,7 @@ CTaskSimpleSetPedAsAutoDriver::CTaskSimpleSetPedAsAutoDriver(CVehicle *pTargetVe
 CTaskSimpleSetPedAsAutoDriver::~CTaskSimpleSetPedAsAutoDriver()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskSimpleSetPedAsAutoDriver::ProcessPed(CPed *pPed)
@@ -3144,7 +3146,7 @@ CTaskComplexGoToBoatSteeringWheel::CTaskComplexGoToBoatSteeringWheel(CVehicle *p
 CTaskComplexGoToBoatSteeringWheel::~CTaskComplexGoToBoatSteeringWheel()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 CTask *CTaskComplexGoToBoatSteeringWheel::CreateNextSubTask(CPed *pPed)
@@ -3232,7 +3234,7 @@ CTaskComplexGetOnBoatSeat::CTaskComplexGetOnBoatSeat(CVehicle *pVehicle)
 CTaskComplexGetOnBoatSeat::~CTaskComplexGetOnBoatSeat()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskComplexGetOnBoatSeat::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -3343,7 +3345,7 @@ CTaskSimpleWaitUntilPedIsOutCar::CTaskSimpleWaitUntilPedIsOutCar(CPed *pTargetPe
 CTaskSimpleWaitUntilPedIsOutCar::~CTaskSimpleWaitUntilPedIsOutCar()
 {
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskSimpleWaitUntilPedIsOutCar::ProcessPed(CPed *pPed)
@@ -3376,7 +3378,7 @@ CTaskSimpleWaitUntilPedIsInCar::CTaskSimpleWaitUntilPedIsInCar(CPed *pTargetPed)
 CTaskSimpleWaitUntilPedIsInCar::~CTaskSimpleWaitUntilPedIsInCar()
 {
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskSimpleWaitUntilPedIsInCar::ProcessPed(CPed *pPed)

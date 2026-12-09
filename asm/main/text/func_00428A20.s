@@ -94,7 +94,7 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328CDC 00428B5C 1400458E */  lw         $a1, 0x14($s2)
     /* 328CE0 00428B60 0300A018 */  blez       $a1, .L00428B70
     /* 328CE4 00428B64 2D100000 */   daddu     $v0, $zero, $zero
-    /* 328CE8 00428B68 1806110C */  jal        func_00441860
+    /* 328CE8 00428B68 1806110C */  jal        ComputeSlowJackedPed__13CCarEnterExitFRC8CVehiclei
     /* 328CEC 00428B6C 0C00448E */   lw        $a0, 0xC($s2)
   .L00428B70:
     /* 328CF0 00428B70 0D004010 */  beqz       $v0, .L00428BA8

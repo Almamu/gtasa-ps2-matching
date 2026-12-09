@@ -34,7 +34,7 @@ glabel ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 33A7F4 0043A674 2D200002 */   daddu     $a0, $s0, $zero
     /* 33A7F8 0043A678 0C00268E */  lw         $a2, 0xC($s1)
     /* 33A7FC 0043A67C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 33A800 0043A680 70E8100C */  jal        func_0043A1C0
+    /* 33A800 0043A680 70E8100C */  jal        PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei
     /* 33A804 0043A684 2D280000 */   daddu     $a1, $zero, $zero
     /* 33A808 0043A688 2D200002 */  daddu      $a0, $s0, $zero
   .L0043A68C:

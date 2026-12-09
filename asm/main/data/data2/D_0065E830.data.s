@@ -16,7 +16,7 @@ dlabel __vt__34CTaskComplexCarDriveMissionKillPed
     /* 55E9C8 0065E848 C0C63F00 */ .word func_003FC6C0
     /* 55E9CC 0065E84C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55E9D0 0065E850 C0F71900 */ .word func_0019F7C0
-    /* 55E9D4 0065E854 20CC3F00 */ .word func_003FCC20
+    /* 55E9D4 0065E854 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55E9D8 0065E858 50124300 */ .word func_00431250
     /* 55E9DC 0065E85C 20154300 */ .word func_00431520
     /* 55E9E0 0065E860 C0164300 */ .word func_004316C0

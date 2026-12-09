@@ -16,7 +16,7 @@ dlabel D_00660110
     /* 5602A8 00660128 A03B4300 */ .word func_00433BA0
     /* 5602AC 0066012C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5602B0 00660130 C0F71900 */ .word func_0019F7C0
-    /* 5602B4 00660134 20CC3F00 */ .word func_003FCC20
+    /* 5602B4 00660134 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5602B8 00660138 70BE4200 */ .word func_0042BE70
     /* 5602BC 0066013C 30BF4200 */ .word CreateFirstSubTask__29CTaskComplexEnterBoatAsDriverFP4CPed
     /* 5602C0 00660140 80BF4200 */ .word func_0042BF80

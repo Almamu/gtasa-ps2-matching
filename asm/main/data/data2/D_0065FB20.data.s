@@ -16,7 +16,7 @@ dlabel __vt__20CTaskComplexDieInCar
     /* 55FCB8 0065FB38 60594200 */ .word func_00425960
     /* 55FCBC 0065FB3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FCC0 0065FB40 70594200 */ .word func_00425970
-    /* 55FCC4 0065FB44 20CC3F00 */ .word func_003FCC20
+    /* 55FCC4 0065FB44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FCC8 0065FB48 20A04100 */ .word CreateNextSubTask__20CTaskComplexDieInCarFP4CPed
     /* 55FCCC 0065FB4C D09C4100 */ .word func_00419CD0
     /* 55FCD0 0065FB50 309F4100 */ .word ControlSubTask__20CTaskComplexDieInCarFP4CPed

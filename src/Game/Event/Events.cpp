@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #include <math.h>
 #include "Events.h"
 // right after Events.h, in the order of the original's copies: Events.h's (4abc30-4abd10), then EventHandler.h's
@@ -190,7 +192,7 @@ void CInformFriendsEvent::Flush()
 {
     if (m_pPedToInform)
     {
-        CLEAN_UP_REFERENCE(m_pPedToInform, (CEntity **)&m_pPedToInform);
+        TIDYREF(m_pPedToInform, (CEntity **)&m_pPedToInform);  // PS2: tested twice (3de684)
         m_pPedToInform = NULL;
     }
     if (m_pEvent)
@@ -204,8 +206,8 @@ void CInformFriendsEvent::Flush()
 void CInformFriendsEvent::Set(CPed *pPed, CEvent *pEvent, const int iTime)
 {
     m_pPedToInform = pPed;
-    if (pPed)
-        REGREF(pPed, (CEntity **)&m_pPedToInform);
+    if (m_pPedToInform)  // PS2: read back (3de6fc)
+        REGREF(m_pPedToInform, (CEntity **)&m_pPedToInform);
     m_pEvent = pEvent;
     m_informTime = CTimer::GetTimeInMilliseconds() + iTime;
 }
@@ -289,7 +291,7 @@ void CInformGroupEvent::Flush()
 {
     if (m_pPedWhoInformed)
     {
-        CLEAN_UP_REFERENCE(m_pPedWhoInformed, (CEntity **)&m_pPedWhoInformed);
+        TIDYREF(m_pPedWhoInformed, (CEntity **)&m_pPedWhoInformed);
         m_pPedWhoInformed = NULL;
     }
     if (m_pEvent)
@@ -2256,7 +2258,9 @@ CEventGroupEvent::CEventGroupEvent(CPed *pDistressedPed, CEvent *pEvent)
 CEventGroupEvent::~CEventGroupEvent()
 {
     TIDYREF(m_pDistressedPed, (CEntity **)&m_pDistressedPed);
-    delete m_pEvent;
+    // PS2: tested twice (3e5540)
+    if (m_pEvent)
+        delete m_pEvent;
 }
 
 bool CEventDeadPed::AffectsPed(CPed *pPed) const
@@ -2740,7 +2744,7 @@ CEventAttractor::CEventAttractor(C2dEffect *pEffect, CEntity *pEntity, bool8 for
 CEventAttractor::~CEventAttractor()
 {
     if (m_pEntity)
-        CLEAN_UP_REFERENCE(m_pEntity, &m_pEntity);
+        TIDYREF(m_pEntity, &m_pEntity);
 }
 
 bool CEventAttractor::IsEffectActive(const CEntity *pEntity, const C2dEffect *pEffect)
@@ -2855,7 +2859,7 @@ CEventAcquaintancePed::CEventAcquaintancePed(CPed *pAcquaintancePed)
 CEventAcquaintancePed::~CEventAcquaintancePed()
 {
     if (m_pAcquaintancePed)
-        CLEAN_UP_REFERENCE(m_pAcquaintancePed, (CEntity **)&m_pAcquaintancePed);
+        TIDYREF(m_pAcquaintancePed, (CEntity **)&m_pAcquaintancePed);
 }
 
 bool CEventAcquaintancePed::TakesPriorityOver(const CEvent &otherEvent) const
@@ -3390,7 +3394,9 @@ CEventScriptCommand::CEventScriptCommand(const int iTaskPriority, CTask *pTask, 
 
 CEventScriptCommand::~CEventScriptCommand()
 {
-    delete m_pTask;
+    // PS2: the task is tested before the delete tests it again (3e9168)
+    if (m_pTask)
+        delete m_pTask;
 }
 
 CEvent *CEventScriptCommand::Clone() const
@@ -3651,7 +3657,7 @@ CEventVehicleOnFire::CEventVehicleOnFire(CVehicle *pVehicleOnFire)
 CEventVehicleOnFire::~CEventVehicleOnFire()
 {
     if (m_pVehicleOnFire)
-        CLEAN_UP_REFERENCE(m_pVehicleOnFire, (CEntity **)&m_pVehicleOnFire);
+        TIDYREF(m_pVehicleOnFire, (CEntity **)&m_pVehicleOnFire);
 }
 
 bool CEventVehicleOnFire::AffectsPed(CPed *pPed) const
@@ -3826,9 +3832,11 @@ CEventCopCarBeingStolen::CEventCopCarBeingStolen(CPed *pCriminal, CVehicle *pTar
 
 CEventCopCarBeingStolen::~CEventCopCarBeingStolen()
 {
-    TIDYREF(m_pCriminal, (CEntity **)&m_pCriminal);
+    // PS2: both references tested twice (3ea47c, 3ea494)
+    if (m_pCriminal)
+        TIDYREF(m_pCriminal, (CEntity **)&m_pCriminal);
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CEventCopCarBeingStolen::AffectsPed(CPed *pPed) const
@@ -3855,7 +3863,7 @@ CEventVehicleDamage::~CEventVehicleDamage()
 {
     TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
     if (m_pInflictor)
-        CLEAN_UP_REFERENCE(m_pInflictor, &m_pInflictor);
+        TIDYREF(m_pInflictor, &m_pInflictor);
 }
 
 bool CEventVehicleDamage::AffectsPed(CPed *pPed) const
@@ -3909,7 +3917,7 @@ CEventGotKnockedOverByCar::CEventGotKnockedOverByCar(CVehicle *pVehicle)
 CEventGotKnockedOverByCar::~CEventGotKnockedOverByCar()
 {
     if (m_pVehicle)
-        CLEAN_UP_REFERENCE(m_pVehicle, (CEntity **)&m_pVehicle);
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
 }
 
 void CEventVehicleDamage::ReportCriminalEvent(CPed *pPed) const
@@ -4057,7 +4065,7 @@ CEventSeenPanickedPed::CEventSeenPanickedPed(CPed *pPanickedPed)
 CEventSeenPanickedPed::~CEventSeenPanickedPed()
 {
     if (m_pPanickedPed)
-        CLEAN_UP_REFERENCE(m_pPanickedPed, (CEntity **)&m_pPanickedPed);
+        TIDYREF(m_pPanickedPed, (CEntity **)&m_pPanickedPed);
 }
 
 CEventAreaCodes::CEventAreaCodes(CPed *pTargetPed)
@@ -4292,7 +4300,7 @@ CEventDanger::CEventDanger(CEntity *pDangerousEntity, float dangerRadius)
 CEventDanger::~CEventDanger()
 {
     if (m_pDangerousEntity)
-        CLEAN_UP_REFERENCE(m_pDangerousEntity, &m_pDangerousEntity);
+        TIDYREF(m_pDangerousEntity, &m_pDangerousEntity);
 }
 
 bool CEventDanger::AffectsPed(CPed *pPed) const

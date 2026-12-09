@@ -12,7 +12,7 @@ dlabel D_0065CAE0
     /* 55CC68 0065CAE8 704C3A00 */ .word func_003A4C70
     /* 55CC6C 0065CAEC 304B3A00 */ .word func_003A4B30
     /* 55CC70 0065CAF0 60143A00 */ .word IsAtHeadOfQueue__13CPedAttractorCFP4CPed
-    /* 55CC74 0065CAF4 000F3A00 */ .word func_003A0F00
+    /* 55CC74 0065CAF4 000F3A00 */ .word ComputeAttractPos__13CPedAttractorCFiR7CVector
     /* 55CC78 0065CAF8 C00F3A00 */ .word ComputeAttractHeading__13CPedAttractorCFiRf
     /* 55CC7C 0065CAFC 00153A00 */ .word func_003A1500
 enddlabel D_0065CAE0

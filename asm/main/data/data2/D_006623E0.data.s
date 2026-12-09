@@ -16,7 +16,7 @@ dlabel __vt__16CTaskComplexJump
     /* 562578 006623F8 50DF4C00 */ .word func_004CDF50
     /* 56257C 006623FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562580 00662400 90714C00 */ .word func_004C7190
-    /* 562584 00662404 20CC3F00 */ .word func_003FCC20
+    /* 562584 00662404 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562588 00662408 30734C00 */ .word func_004C7330
     /* 56258C 0066240C 20754C00 */ .word CreateFirstSubTask__16CTaskComplexJumpFP4CPed
     /* 562590 00662410 30754C00 */ .word func_004C7530

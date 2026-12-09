@@ -623,15 +623,15 @@ CPed *CCarEnterExit::ComputeSlowJackedPed(const CVehicle &vehicle, const int iTa
     CPed *pPed = NULL;
     if ((vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE || vehicle.UsesTandemSeating()))
     {
-        switch (iTargetDoor)
+        switch (iTargetDoor)  // PS2: the left doors first (441884)
         {
-        case CAR_DOOR_RF:
         case CAR_DOOR_LF:
+        case CAR_DOOR_RF:
         case CAR_WINDSCREEN:
             pPed = vehicle.pDriver;
             break;
-        case CAR_DOOR_RR:
         case CAR_DOOR_LR:
+        case CAR_DOOR_RR:
             pPed = vehicle.pPassengers[0];
             break;
         }

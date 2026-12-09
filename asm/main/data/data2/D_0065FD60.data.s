@@ -16,7 +16,7 @@ dlabel __vt__31CTaskComplexEnterAnyCarAsDriver
     /* 55FEF8 0065FD78 F0344300 */ .word func_004334F0
     /* 55FEFC 0065FD7C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FF00 0065FD80 C0F71900 */ .word func_0019F7C0
-    /* 55FF04 0065FD84 20CC3F00 */ .word func_003FCC20
+    /* 55FF04 0065FD84 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FF08 0065FD88 70284300 */ .word func_00432870
     /* 55FF0C 0065FD8C 80284300 */ .word func_00432880
     /* 55FF10 0065FD90 702A4300 */ .word func_00432A70

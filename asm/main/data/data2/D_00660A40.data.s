@@ -16,7 +16,7 @@ dlabel __vt__25CTaskComplexWalkRoundFire
     /* 560BD8 00660A58 E0B74400 */ .word func_0044B7E0
     /* 560BDC 00660A5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560BE0 00660A60 C0F71900 */ .word func_0019F7C0
-    /* 560BE4 00660A64 20CC3F00 */ .word func_003FCC20
+    /* 560BE4 00660A64 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560BE8 00660A68 30B54400 */ .word CreateNextSubTask__25CTaskComplexWalkRoundFireFP4CPed
     /* 560BEC 00660A6C 40B54400 */ .word CreateFirstSubTask__25CTaskComplexWalkRoundFireFP4CPed
     /* 560BF0 00660A70 D0B54400 */ .word ControlSubTask__25CTaskComplexWalkRoundFireFP4CPed

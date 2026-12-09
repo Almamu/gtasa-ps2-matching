@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 // The original's copies give this include order (PedIntelligence.obj): TaskTimer.h's (5fe8c0-5fe920), 2DEffect.h's
 // (5fe930/60), the precompiled CVector2D operator- that Ped.h's inlines are the first to use (5fe9a0), PedType.h's
@@ -3780,7 +3782,7 @@ CInterestingEvents::~CInterestingEvents()
         TInterestingEvent &pEvent = m_Events[e];
         if (pEvent.m_pEntity)
         {
-            CLEAN_UP_REFERENCE(pEvent.m_pEntity, &pEvent.m_pEntity);
+            TIDYREF(pEvent.m_pEntity, &pEvent.m_pEntity);
             pEvent.m_pEntity = NULL;
         }
     }
@@ -4079,7 +4081,7 @@ void CInterestingEvents::InvalidateEvent(const TInterestingEvent *pInvalidEvent)
 
             if (pEvent->m_pEntity)
             {
-                CLEAN_UP_REFERENCE(pEvent->m_pEntity, &pEvent->m_pEntity);
+                TIDYREF(pEvent->m_pEntity, &pEvent->m_pEntity);
                 pEvent->m_pEntity = NULL;
             }
 

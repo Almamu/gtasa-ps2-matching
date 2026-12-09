@@ -16,7 +16,7 @@ dlabel __vt__35CTaskComplexTurnToFaceEntityOrCoord
     /* 561248 006610C8 70DA4500 */ .word func_0045DA70
     /* 56124C 006610CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561250 006610D0 C0F71900 */ .word func_0019F7C0
-    /* 561254 006610D4 20CC3F00 */ .word func_003FCC20
+    /* 561254 006610D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561258 006610D8 F0B04500 */ .word func_0045B0F0
     /* 56125C 006610DC 00B14500 */ .word CreateFirstSubTask__35CTaskComplexTurnToFaceEntityOrCoordFP4CPed
     /* 561260 006610E0 80B14500 */ .word ControlSubTask__35CTaskComplexTurnToFaceEntityOrCoordFP4CPed

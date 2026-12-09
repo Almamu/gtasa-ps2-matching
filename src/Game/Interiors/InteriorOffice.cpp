@@ -102,14 +102,15 @@ int32 Interior_c::Office_PlaceDesk(int32 tileX, int32 tileY, int32 dir, int32 pe
     int32 deskX = tileX;
     int32 deskY = tileY;
 
+    // PS2: the positions are stepped in place (4b5ebc)
     if (dir == 2)
     {
-        deskY = tileY + 1;
+        deskY++;
     }
 
     if (dir == 1)
     {
-        deskX = tileX + 1;
+        deskX++;
     }
 
     pFurn = g_furnitureMan.GetFurniture(IT_OFFICE, OFFICE_DESKS, type, m_box->m_status);
@@ -126,23 +127,23 @@ int32 Interior_c::Office_PlaceDesk(int32 tileX, int32 tileY, int32 dir, int32 pe
 
         if (dir == 2)
         {
-            chairX = tileX + 1;
+            chairX++;
         }
         else if (dir == 0)
         {
-            chairY = tileY + 1;
-            bSideChairY = tileY + 1;
-            bSideChairX = tileX + 1;
+            chairY++;
+            bSideChairY++;
+            bSideChairX++;
         }
         else if (dir == 3)
         {
-            chairY = tileY + 1;
-            chairX = tileX + 1;
-            bSideChairX = tileX + 1;
+            chairY++;
+            chairX++;
+            bSideChairX++;
         }
         else if (dir == 1)
         {
-            bSideChairY = tileY + 1;
+            bSideChairY++;
         }
 
         pFurn = g_furnitureMan.GetFurniture(IT_OFFICE, OFFICE_CHAIRS, m_style2, m_box->m_status);

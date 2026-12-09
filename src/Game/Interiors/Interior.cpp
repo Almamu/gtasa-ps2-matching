@@ -918,53 +918,57 @@ void Interior_c::ResetTiles()
 
 bool8 Interior_c::CheckTilesEmpty(int32 x, int32 y, int32 w, int32 d, bool8 canPlaceOnWindow)
 {
-    if (x < 0 || y < 0 || x + w > m_box->m_width || y + d > m_box->m_depth)
-        return false;
-
-    for (int32 i = 0; i < w; i++)
+    // PS2: the loops under the bounds test, the false return last (4a7d34)
+    if (x >= 0 && y >= 0 && x + w <= m_box->m_width && y + d <= m_box->m_depth)
     {
-        for (int32 j = 0; j < d; j++)
+        for (int32 i = 0; i < w; i++)
         {
-            if (m_tiles[x + i][y + j] != TILE_EMPTY)
+            for (int32 j = 0; j < d; j++)
             {
-                if (!(canPlaceOnWindow && m_tiles[x + i][y + j] == TILE_WINDOW))
-                    return false;
+                if (m_tiles[x + i][y + j] != TILE_EMPTY)
+                {
+                    if (!(canPlaceOnWindow && m_tiles[x + i][y + j] == TILE_WINDOW))
+                        return false;
+                }
             }
         }
+
+        return true;
     }
 
-    return true;
+    return false;
 }
 
 void Interior_c::SetTilesStatus(int32 x, int32 y, int32 w, int32 d, int32 status, bool8 force)
 {
-    if (x < 0 || y < 0 || x + w > m_box->m_width || y + d > m_box->m_depth)
-        return;
-
-    for (int32 i = 0; i < w; i++)
+    // PS2: the loops under the bounds test (4a7e0c)
+    if (x >= 0 && y >= 0 && x + w <= m_box->m_width && y + d <= m_box->m_depth)
     {
-        for (int32 j = 0; j < d; j++)
+        for (int32 i = 0; i < w; i++)
         {
-            if (m_tiles[x + i][y + j] == TILE_WINDOW && status == TILE_FURNITURE)
+            for (int32 j = 0; j < d; j++)
             {
-                m_tiles[x + i][y + j] = TILE_FURNITURE_ON_WINDOW;
-            }
-            else if (force)
-            {
-                if (m_tiles[x + i][y + j] != TILE_FURNITURE && m_tiles[x + i][y + j] != TILE_DOORWAY &&
-                    m_tiles[x + i][y + j] != TILE_DOOR)
+                if (m_tiles[x + i][y + j] == TILE_WINDOW && status == TILE_FURNITURE)
+                {
+                    m_tiles[x + i][y + j] = TILE_FURNITURE_ON_WINDOW;
+                }
+                else if (force)
+                {
+                    if (m_tiles[x + i][y + j] != TILE_FURNITURE && m_tiles[x + i][y + j] != TILE_DOORWAY &&
+                        m_tiles[x + i][y + j] != TILE_DOOR)
+                        m_tiles[x + i][y + j] = status;
+                }
+                else if (m_tiles[x + i][y + j] == TILE_ROUTE)
+                {
+                    if (status == TILE_ROUTE)
+                        return;
+                    if (status == TILE_GOTO_PT)
+                        m_tiles[x + i][y + j] = status;
+                }
+                else if (m_tiles[x + i][y + j] == TILE_EMPTY)
+                {
                     m_tiles[x + i][y + j] = status;
-            }
-            else if (m_tiles[x + i][y + j] == TILE_ROUTE)
-            {
-                if (status == TILE_ROUTE)
-                    return;
-                if (status == TILE_GOTO_PT)
-                    m_tiles[x + i][y + j] = status;
-            }
-            else if (m_tiles[x + i][y + j] == TILE_EMPTY)
-            {
-                m_tiles[x + i][y + j] = status;
+                }
             }
         }
     }

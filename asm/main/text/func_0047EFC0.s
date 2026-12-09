@@ -506,7 +506,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F898 0047F718 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 37F89C 0047F71C 2B580200 */   sltu      $t3, $zero, $v0
     /* 37F8A0 0047F720 9003A427 */  addiu      $a0, $sp, 0x390
-    /* 37F8A4 0047F724 588B0F0C */  jal        func_003E2D60
+    /* 37F8A4 0047F724 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 37F8A8 0047F728 2D288002 */   daddu     $a1, $s4, $zero
     /* 37F8AC 0047F72C 06004010 */  beqz       $v0, .L0047F748
     /* 37F8B0 0047F730 E003A427 */   addiu     $a0, $sp, 0x3E0
@@ -520,7 +520,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F8CC 0047F74C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 37F8D0 0047F750 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37F8D4 0047F754 E003A427 */  addiu      $a0, $sp, 0x3E0
-    /* 37F8D8 0047F758 8C860F0C */  jal        func_003E1A30
+    /* 37F8D8 0047F758 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 37F8DC 0047F75C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37F8E0 0047F760 0D020010 */  b          .L0047FF98
     /* 37F8E4 0047F764 00000000 */   nop
@@ -582,7 +582,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F9B8 0047F838 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 37F9BC 0047F83C 2B580200 */   sltu      $t3, $zero, $v0
     /* 37F9C0 0047F840 E002A427 */  addiu      $a0, $sp, 0x2E0
-    /* 37F9C4 0047F844 588B0F0C */  jal        func_003E2D60
+    /* 37F9C4 0047F844 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 37F9C8 0047F848 2D288002 */   daddu     $a1, $s4, $zero
     /* 37F9CC 0047F84C 06004010 */  beqz       $v0, .L0047F868
     /* 37F9D0 0047F850 3003A427 */   addiu     $a0, $sp, 0x330
@@ -596,7 +596,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F9EC 0047F86C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 37F9F0 0047F870 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37F9F4 0047F874 3003A427 */  addiu      $a0, $sp, 0x330
-    /* 37F9F8 0047F878 8C860F0C */  jal        func_003E1A30
+    /* 37F9F8 0047F878 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 37F9FC 0047F87C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37FA00 0047F880 C5010010 */  b          .L0047FF98
     /* 37FA04 0047F884 00000000 */   nop

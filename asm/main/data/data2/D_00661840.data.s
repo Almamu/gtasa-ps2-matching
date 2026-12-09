@@ -16,7 +16,7 @@ dlabel __vt__26CTaskComplexGoPickUpEntity
     /* 5619D8 00661858 D05F4700 */ .word func_00475FD0
     /* 5619DC 0066185C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5619E0 00661860 C0F71900 */ .word func_0019F7C0
-    /* 5619E4 00661864 20CC3F00 */ .word func_003FCC20
+    /* 5619E4 00661864 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5619E8 00661868 D0484700 */ .word CreateNextSubTask__26CTaskComplexGoPickUpEntityFP4CPed
     /* 5619EC 0066186C 20444700 */ .word func_00474420
     /* 5619F0 00661870 904B4700 */ .word func_00474B90

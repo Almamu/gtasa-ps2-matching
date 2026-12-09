@@ -84,7 +84,7 @@ glabel func_005238D0
     /* 423B44 005239C4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 423B48 005239C8 2D804000 */  daddu      $s0, $v0, $zero
     /* 423B4C 005239CC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 423B50 005239D0 305F130C */  jal        func_004D7CC0
+    /* 423B50 005239D0 305F130C */  jal        IsPlayerInPositionForConversation__14CConversationsFP4CPedb
     /* 423B54 005239D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 423B58 005239D8 FF005030 */  andi       $s0, $v0, 0xFF
     /* 423B5C 005239DC 2D204002 */  daddu      $a0, $s2, $zero

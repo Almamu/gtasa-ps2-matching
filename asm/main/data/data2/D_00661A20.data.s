@@ -16,7 +16,7 @@ dlabel __vt__29CTaskComplexReactToGunAimedAt
     /* 561BB8 00661A38 C07F4700 */ .word func_00477FC0
     /* 561BBC 00661A3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561BC0 00661A40 C0F71900 */ .word func_0019F7C0
-    /* 561BC4 00661A44 20CC3F00 */ .word func_003FCC20
+    /* 561BC4 00661A44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561BC8 00661A48 50724700 */ .word func_00477250
     /* 561BCC 00661A4C 40744700 */ .word CreateFirstSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
     /* 561BD0 00661A50 50744700 */ .word ControlSubTask__29CTaskComplexReactToGunAimedAtFP4CPed

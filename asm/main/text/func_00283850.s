@@ -533,7 +533,7 @@ glabel func_00283850
     /* 18411C 00283F9C 14004010 */  beqz       $v0, .L00283FF0
     /* 184120 00283FA0 00000000 */   nop
     /* 184124 00283FA4 280102AE */  sw         $v0, 0x128($s0)
-    /* 184128 00283FA8 B476060C */  jal        func_0019DAD0
+    /* 184128 00283FA8 B476060C */  jal        PositionAttachedPed__4CPedFv
     /* 18412C 00283FAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 184130 00283FB0 1800028E */  lw         $v0, 0x18($s0)
     /* 184134 00283FB4 0C004010 */  beqz       $v0, .L00283FE8

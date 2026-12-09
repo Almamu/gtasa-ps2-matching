@@ -16,7 +16,7 @@ dlabel D_00661570
     /* 561708 00661588 B0E24500 */ .word func_0045E2B0
     /* 56170C 0066158C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561710 00661590 C0F71900 */ .word func_0019F7C0
-    /* 561714 00661594 20CC3F00 */ .word func_003FCC20
+    /* 561714 00661594 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561718 00661598 400A4500 */ .word func_00450A40
     /* 56171C 0066159C F00B4500 */ .word CreateFirstSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
     /* 561720 006615A0 D00F4500 */ .word ControlSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed

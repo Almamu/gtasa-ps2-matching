@@ -9,7 +9,7 @@ nonmatching __vt__17CEventChatPartner
 dlabel __vt__17CEventChatPartner
     /* 55E300 0065E180 00000000 */ .word 0x00000000
     /* 55E304 0065E184 00000000 */ .word 0x00000000
-    /* 55E308 0065E188 00663E00 */ .word func_003E6600
+    /* 55E308 0065E188 00663E00 */ .word __dt__17CEventChatPartnerFv
     /* 55E30C 0065E18C F0CA3E00 */ .word func_003ECAF0
     /* 55E310 0065E190 00CB3E00 */ .word func_003ECB00
     /* 55E314 0065E194 10CB3E00 */ .word func_003ECB10

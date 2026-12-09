@@ -16,7 +16,7 @@ dlabel __vt__18CTaskGangHasslePed
     /* 562A38 006628B8 E0874E00 */ .word func_004E87E0
     /* 562A3C 006628BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562A40 006628C0 C0F71900 */ .word func_0019F7C0
-    /* 562A44 006628C4 20CC3F00 */ .word func_003FCC20
+    /* 562A44 006628C4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562A48 006628C8 C03C4E00 */ .word CreateNextSubTask__18CTaskGangHasslePedFP4CPed
     /* 562A4C 006628CC 903D4E00 */ .word CreateFirstSubTask__18CTaskGangHasslePedFP4CPed
     /* 562A50 006628D0 C03E4E00 */ .word ControlSubTask__18CTaskGangHasslePedFP4CPed

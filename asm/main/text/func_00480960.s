@@ -129,8 +129,8 @@ glabel func_00480960
   .L00480B28:
     /* 380CA8 00480B28 3400C0AC */  sw         $zero, 0x34($a2)
     /* 380CAC 00480B2C 5C00C0AC */  sw         $zero, 0x5C($a2)
-    /* 380CB0 00480B30 6500013C */  lui        $at, %hi(D_006504C0)
-    /* 380CB4 00480B34 C00420C4 */  lwc1       $f0, %lo(D_006504C0)($at)
+    /* 380CB0 00480B30 6500013C */  lui        $at, %hi(ms_fSearchDistance__20CPedAttractorManager)
+    /* 380CB4 00480B34 C00420C4 */  lwc1       $f0, %lo(ms_fSearchDistance__20CPedAttractorManager)($at)
     /* 380CB8 00480B38 02000046 */  mul.s      $f0, $f0, $f0
     /* 380CBC 00480B3C 0400E510 */  beq        $a3, $a1, .L00480B50
     /* 380CC0 00480B40 8400C0E4 */   swc1      $f0, 0x84($a2)

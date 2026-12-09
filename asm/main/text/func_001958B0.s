@@ -933,7 +933,7 @@ glabel func_001958B0
     /* 967D0 00196650 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 967D4 00196654 2D580000 */   daddu     $t3, $zero, $zero
     /* 967D8 00196658 6001A427 */  addiu      $a0, $sp, 0x160
-    /* 967DC 0019665C 588B0F0C */  jal        func_003E2D60
+    /* 967DC 0019665C 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 967E0 00196660 2D288002 */   daddu     $a1, $s4, $zero
     /* 967E4 00196664 18004010 */  beqz       $v0, .L001966C8
     /* 967E8 00196668 00000000 */   nop
@@ -957,7 +957,7 @@ glabel func_001958B0
     /* 96830 001966B0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 96834 001966B4 2D208002 */   daddu     $a0, $s4, $zero
     /* 96838 001966B8 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 9683C 001966BC 8C860F0C */  jal        func_003E1A30
+    /* 9683C 001966BC 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 96840 001966C0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 96844 001966C4 00000000 */  nop
   .L001966C8:
@@ -997,7 +997,7 @@ glabel func_001958B0
     /* 968C8 00196748 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 968CC 0019674C 2D580000 */   daddu     $t3, $zero, $zero
     /* 968D0 00196750 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 968D4 00196754 588B0F0C */  jal        func_003E2D60
+    /* 968D4 00196754 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 968D8 00196758 2D288002 */   daddu     $a1, $s4, $zero
     /* 968DC 0019675C 16004010 */  beqz       $v0, .L001967B8
     /* 968E0 00196760 00000000 */   nop
@@ -1020,7 +1020,7 @@ glabel func_001958B0
     /* 96924 001967A4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 96928 001967A8 68004424 */   addiu     $a0, $v0, 0x68
     /* 9692C 001967AC D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 96930 001967B0 8C860F0C */  jal        func_003E1A30
+    /* 96930 001967B0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 96934 001967B4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001967B8:
     /* 96938 001967B8 F000A427 */  addiu      $a0, $sp, 0xF0

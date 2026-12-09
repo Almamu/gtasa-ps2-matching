@@ -25,7 +25,7 @@ glabel func_00433500
     /* 3336B0 00433530 1800078E */  lw         $a3, 0x18($s0)
     /* 3336B4 00433534 1C00088E */  lw         $t0, 0x1C($s0)
     /* 3336B8 00433538 2400098E */  lw         $t1, 0x24($s0)
-    /* 3336BC 0043353C 4CC9100C */  jal        func_00432530
+    /* 3336BC 0043353C 4CC9100C */  jal        __ct__27CTaskComplexDrivePointRouteFP8CVehicleRC11CPointRoutefiifi
     /* 3336C0 00433540 2D204000 */   daddu     $a0, $v0, $zero
     /* 3336C4 00433544 00000000 */  nop
   .L00433548:

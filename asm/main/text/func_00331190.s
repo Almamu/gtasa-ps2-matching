@@ -684,7 +684,7 @@ glabel func_00331190
     /* 231D14 00331B94 FC00028E */  lw         $v0, 0xFC($s0)
     /* 231D18 00331B98 03004010 */  beqz       $v0, .L00331BA8
     /* 231D1C 00331B9C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 231D20 00331BA0 2076060C */  jal        func_0019D880
+    /* 231D20 00331BA0 2076060C */  jal        DettachPedFromEntity__4CPedFv
     /* 231D24 00331BA4 00000000 */   nop
   .L00331BA8:
     /* 231D28 00331BA8 AB030010 */  b          .L00332A58

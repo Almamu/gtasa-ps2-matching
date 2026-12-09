@@ -81,6 +81,7 @@ void CTaskComplex::SetSubTask(CTask *pSubTask)
         if (m_pSubTask)
             delete m_pSubTask;
         m_pSubTask = pSubTask;
-        if (pSubTask) pSubTask->SetParent(this);
+        if (m_pSubTask)  // PS2: read back (3fcc70)
+            m_pSubTask->SetParent(this);
     }
 }

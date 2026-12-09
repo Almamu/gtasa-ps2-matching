@@ -2300,15 +2300,13 @@ void CPlayerPed::DoStuffToGoOnFire()
 
 void CPlayerPed::AnnoyPlayerPed(bool bUsingVees)
 {
+    // PS2: bUsingVees tested again before the reset (1a620c)
     if (m_pPedStats->m_nTemper < 52)
         m_pPedStats->m_nTemper++;
+    else if (bUsingVees && m_pPedStats->m_nTemper < 55)
+        m_pPedStats->m_nTemper++;
     else if (bUsingVees)
-    {
-        if (m_pPedStats->m_nTemper < 55)
-            m_pPedStats->m_nTemper++;
-        else
-            m_pPedStats->m_nTemper = 46;
-    }
+        m_pPedStats->m_nTemper = 46;
 }
 
 void CPlayerPed::ClearAdrenaline()

@@ -16,7 +16,7 @@ dlabel __vt__42CTaskComplexDiveFromAttachedEntityAndGetUp
     /* 560C18 00660A98 40B94400 */ .word func_0044B940
     /* 560C1C 00660A9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560C20 00660AA0 D05B4400 */ .word MakeAbortable__31CTaskComplexEvasiveDiveAndGetUpFP4CPediPC6CEvent
-    /* 560C24 00660AA4 20CC3F00 */ .word func_003FCC20
+    /* 560C24 00660AA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560C28 00660AA8 90AF4400 */ .word func_0044AF90
     /* 560C2C 00660AAC 20B14400 */ .word func_0044B120
     /* 560C30 00660AB0 20B44400 */ .word func_0044B420

@@ -244,7 +244,7 @@ glabel func_00324B70
     /* 225068 00324EE8 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 22506C 00324EEC 01000B24 */   addiu     $t3, $zero, 0x1
     /* 225070 00324EF0 6804258E */  lw         $a1, 0x468($s1)
-    /* 225074 00324EF4 588B0F0C */  jal        func_003E2D60
+    /* 225074 00324EF4 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 225078 00324EF8 4001A427 */   addiu     $a0, $sp, 0x140
     /* 22507C 00324EFC 08004010 */  beqz       $v0, .L00324F20
     /* 225080 00324F00 00000000 */   nop
@@ -271,7 +271,7 @@ glabel func_00324B70
     /* 2250CC 00324F4C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 2250D0 00324F50 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2250D4 00324F54 9001A427 */  addiu      $a0, $sp, 0x190
-    /* 2250D8 00324F58 8C860F0C */  jal        func_003E1A30
+    /* 2250D8 00324F58 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 2250DC 00324F5C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2250E0 00324F60 29000010 */  b          .L00325008
     /* 2250E4 00324F64 00000000 */   nop
@@ -403,7 +403,7 @@ glabel func_00324B70
     /* 2252C0 00325140 80101000 */  sll        $v0, $s0, 2
     /* 2252C4 00325144 21105100 */  addu       $v0, $v0, $s1
     /* 2252C8 00325148 6C04458C */  lw         $a1, 0x46C($v0)
-    /* 2252CC 0032514C 588B0F0C */  jal        func_003E2D60
+    /* 2252CC 0032514C 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 2252D0 00325150 9000A427 */   addiu     $a0, $sp, 0x90
     /* 2252D4 00325154 0A004010 */  beqz       $v0, .L00325180
     /* 2252D8 00325158 00000000 */   nop
@@ -434,7 +434,7 @@ glabel func_00324B70
     /* 225334 003251B4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 225338 003251B8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 22533C 003251BC E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 225340 003251C0 8C860F0C */  jal        func_003E1A30
+    /* 225340 003251C0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 225344 003251C4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 225348 003251C8 19000010 */  b          .L00325230
     /* 22534C 003251CC 00000000 */   nop

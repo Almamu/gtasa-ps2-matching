@@ -119,7 +119,7 @@ glabel func_003A1500
     /* 2A1808 003A1688 2D204002 */   daddu     $a0, $s2, $zero
     /* 2A180C 003A168C 2D28E002 */  daddu      $a1, $s7, $zero
     /* 2A1810 003A1690 2D304002 */  daddu      $a2, $s2, $zero
-    /* 2A1814 003A1694 E8820E0C */  jal        func_003A0BA0
+    /* 2A1814 003A1694 E8820E0C */  jal        SetTaskForPed__13CPedAttractorFP4CPedP5CTask
     /* 2A1818 003A1698 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2A181C 003A169C 01001026 */  addiu      $s0, $s0, 0x1
     /* 2A1820 003A16A0 2A101602 */  slt        $v0, $s0, $s6
@@ -218,7 +218,7 @@ glabel func_003A1500
   .L003A1800:
     /* 2A1980 003A1800 2D286002 */  daddu      $a1, $s3, $zero
     /* 2A1984 003A1804 2D304000 */  daddu      $a2, $v0, $zero
-    /* 2A1988 003A1808 E8820E0C */  jal        func_003A0BA0
+    /* 2A1988 003A1808 E8820E0C */  jal        SetTaskForPed__13CPedAttractorFP4CPedP5CTask
     /* 2A198C 003A180C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2A1990 003A1810 01005226 */  addiu      $s2, $s2, 0x1
     /* 2A1994 003A1814 2A105102 */  slt        $v0, $s2, $s1

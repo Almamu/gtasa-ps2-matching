@@ -27,7 +27,7 @@ glabel func_0044AF90
     /* 34B148 0044AFC8 03000010 */  b          .L0044AFD8
     /* 34B14C 0044AFCC 00000000 */   nop
   .L0044AFD0:
-    /* 34B150 0044AFD0 2076060C */  jal        func_0019D880
+    /* 34B150 0044AFD0 2076060C */  jal        DettachPedFromEntity__4CPedFv
     /* 34B154 0044AFD4 2D202002 */   daddu     $a0, $s1, $zero
   .L0044AFD8:
     /* 34B158 0044AFD8 0800448E */  lw         $a0, 0x8($s2)

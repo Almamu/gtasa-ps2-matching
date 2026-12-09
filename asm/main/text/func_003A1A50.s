@@ -132,7 +132,7 @@ glabel GetDisplacement__20CPedShelterAttractorFi
     /* 2A1D94 003A1C14 58B4228C */  lw         $v0, %lo(D_0082B458)($at)
     /* 2A1D98 003A1C18 21186500 */  addu       $v1, $v1, $a1
     /* 2A1D9C 003A1C1C 80180300 */  sll        $v1, $v1, 2
-    /* 2A1DA0 003A1C20 48970E0C */  jal        func_003A5D20
+    /* 2A1DA0 003A1C20 48970E0C */  jal        insert__Q23std52__vector_imp_LT_7CVector_CM_Q23std19allocator_LT_7CVector_GT__CM_0_GT_FP7CVectorUiRC7CVector
     /* 2A1DA4 003A1C24 21284300 */   addu      $a1, $v0, $v1
     /* 2A1DA8 003A1C28 01003126 */  addiu      $s1, $s1, 0x1
     /* 2A1DAC 003A1C2C 00000000 */  nop

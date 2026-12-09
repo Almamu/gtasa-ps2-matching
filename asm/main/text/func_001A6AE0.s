@@ -229,7 +229,7 @@ glabel func_001A6AE0
     /* A6F88 001A6E08 18188300 */  mult       $v1, $a0, $v1
     /* A6F8C 001A6E0C 7853120C */  jal        Process__9CPedGroupFv
     /* A6F90 001A6E10 21204300 */   addu      $a0, $v0, $v1
-    /* A6F94 001A6E14 9C7B060C */  jal        func_0019EE70
+    /* A6F94 001A6E14 9C7B060C */  jal        GiveWeaponWhenJoiningGang__4CPedFv
     /* A6F98 001A6E18 2D202002 */   daddu     $a0, $s1, $zero
     /* A6F9C 001A6E1C B0780F0C */  jal        __nw__6CEventFUi
     /* A6FA0 001A6E20 10000424 */   addiu     $a0, $zero, 0x10

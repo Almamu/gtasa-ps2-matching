@@ -631,7 +631,7 @@ glabel func_003BB610
     /* 2BC058 003BBED8 07000524 */   addiu     $a1, $zero, 0x7
     /* 2BC05C 003BBEDC C6004692 */  lbu        $a2, 0xC6($s2)
     /* 2BC060 003BBEE0 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 2BC064 003BBEE4 80F7110C */  jal        func_0047DE00
+    /* 2BC064 003BBEE4 80F7110C */  jal        LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
     /* 2BC068 003BBEE8 2D280000 */   daddu     $a1, $zero, $zero
     /* 2BC06C 003BBEEC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BC070 003BBEF0 F0550C0C */  jal        GetNewUniqueScriptThingIndex__11CTheScriptsFiUc

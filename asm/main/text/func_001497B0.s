@@ -744,7 +744,7 @@ glabel func_001497B0
     /* 4A410 0014A290 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 4A414 0014A294 01000B24 */   addiu     $t3, $zero, 0x1
     /* 4A418 0014A298 6804058E */  lw         $a1, 0x468($s0)
-    /* 4A41C 0014A29C 588B0F0C */  jal        func_003E2D60
+    /* 4A41C 0014A29C 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 4A420 0014A2A0 3001A427 */   addiu     $a0, $sp, 0x130
     /* 4A424 0014A2A4 08004010 */  beqz       $v0, .L0014A2C8
     /* 4A428 0014A2A8 00000000 */   nop
@@ -771,7 +771,7 @@ glabel func_001497B0
     /* 4A474 0014A2F4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 4A478 0014A2F8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A47C 0014A2FC 8001A427 */  addiu      $a0, $sp, 0x180
-    /* 4A480 0014A300 8C860F0C */  jal        func_003E1A30
+    /* 4A480 0014A300 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 4A484 0014A304 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0014A308:
     /* 4A488 0014A308 A9000010 */  b          .L0014A5B0
@@ -916,7 +916,7 @@ glabel func_001497B0
     /* 4A6A0 0014A520 80101100 */  sll        $v0, $s1, 2
     /* 4A6A4 0014A524 21105000 */  addu       $v0, $v0, $s0
     /* 4A6A8 0014A528 6C04458C */  lw         $a1, 0x46C($v0)
-    /* 4A6AC 0014A52C 588B0F0C */  jal        func_003E2D60
+    /* 4A6AC 0014A52C 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 4A6B0 0014A530 8000A427 */   addiu     $a0, $sp, 0x80
     /* 4A6B4 0014A534 0A004010 */  beqz       $v0, .L0014A560
     /* 4A6B8 0014A538 00000000 */   nop
@@ -947,7 +947,7 @@ glabel func_001497B0
     /* 4A714 0014A594 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 4A718 0014A598 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A71C 0014A59C D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 4A720 0014A5A0 8C860F0C */  jal        func_003E1A30
+    /* 4A720 0014A5A0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 4A724 0014A5A4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0014A5A8:
     /* 4A728 0014A5A8 01003126 */  addiu      $s1, $s1, 0x1

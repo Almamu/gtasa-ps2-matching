@@ -171,10 +171,10 @@ void CTaskInteriorBeInOffice::GetInfoForPedToUse(int32 *pTime)
     do
     {
         int32 reqdInfoType;
-        if (m_pCurrInteriorInfo && m_pCurrInteriorInfo->type == 6)
-            reqdInfoType = 7;
-        else
+        if (m_pCurrInteriorInfo == NULL || m_pCurrInteriorInfo->type != 6)  // PS2: this way round (4b1d30)
             reqdInfoType = 6;
+        else
+            reqdInfoType = 7;
 
         m_pInteriorGroup->FindInteriorInfo(reqdInfoType, &m_pCurrInteriorInfo, &m_pCurrInterior);
 

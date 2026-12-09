@@ -9,6 +9,6 @@ nonmatching __vt__14FxInterpInfo_c
 dlabel __vt__14FxInterpInfo_c
     /* 55D520 0065D3A0 00000000 */ .word 0x00000000
     /* 55D524 0065D3A4 00000000 */ .word 0x00000000
-    /* 55D528 0065D3A8 C02F3D00 */ .word func_003D2FC0
+    /* 55D528 0065D3A8 C02F3D00 */ .word __dt__14FxInterpInfo_cFv
     /* 55D52C 0065D3AC 00000000 */ .word 0x00000000
 enddlabel __vt__14FxInterpInfo_c

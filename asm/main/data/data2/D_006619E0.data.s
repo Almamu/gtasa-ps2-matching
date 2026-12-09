@@ -16,7 +16,7 @@ dlabel __vt__27CTaskComplexExtinguishFires
     /* 561B78 006619F8 307F4700 */ .word func_00477F30
     /* 561B7C 006619FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561B80 00661A00 C0F71900 */ .word func_0019F7C0
-    /* 561B84 00661A04 20CC3F00 */ .word func_003FCC20
+    /* 561B84 00661A04 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561B88 00661A08 007A4700 */ .word CreateNextSubTask__27CTaskComplexExtinguishFiresFP4CPed
     /* 561B8C 00661A0C 907B4700 */ .word CreateFirstSubTask__27CTaskComplexExtinguishFiresFP4CPed
     /* 561B90 00661A10 107C4700 */ .word func_00477C10

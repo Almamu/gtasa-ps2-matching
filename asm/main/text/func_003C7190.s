@@ -16,7 +16,7 @@ glabel LoadLine__11CFileLoaderFi
     /* 2C731C 003C719C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2C7320 003C71A0 8400103C */  lui        $s0, %hi(D_0083E440)
     /* 2C7324 003C71A4 40E41026 */  addiu      $s0, $s0, %lo(D_0083E440)
-    /* 2C7328 003C71A8 C4CC080C */  jal        func_00233310
+    /* 2C7328 003C71A8 C4CC080C */  jal        ReadLine__8CFileMgrFiPci
     /* 2C732C 003C71AC 2D280002 */   daddu     $a1, $s0, $zero
     /* 2C7330 003C71B0 1D004014 */  bnez       $v0, .L003C7228
     /* 2C7334 003C71B4 00000000 */   nop

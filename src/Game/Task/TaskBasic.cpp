@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #include <float.h>
 #include <new>
 #include "TaskBasic.h"
@@ -113,7 +115,8 @@ bool CTaskSimpleStandStill::ProcessPed(CPed *pPed)
 {
     if (!m_timer.IsSet() && m_iDuration >= 0)
     {
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iDuration);
+        int32 iDuration = m_iDuration;  // PS2: read before the time (418cdc)
+        m_timer.Set(CTimer::GetTimeInMilliseconds(), iDuration);
         if (!pPed->m_nPedFlags.bInVehicle)
         {
             pPed->SetMoveState(PEDMOVE_STILL);
@@ -990,7 +993,7 @@ CTaskSimpleSitIdle::~CTaskSimpleSitIdle()
 void CTaskSimpleSitIdle::SetTimer(const int iDuration)
 {
     m_iDuration = iDuration;
-    m_timer.Set(CTimer::GetTimeInMilliseconds(), iDuration);
+    m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iDuration);  // PS2: the duration is read back (41bad8)
 }
 
 bool CTaskSimpleSitIdle::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -1549,7 +1552,7 @@ CTaskComplexSunbathe::~CTaskComplexSunbathe()
 {
     if (m_pTowel)
     {
-        CLEAN_UP_REFERENCE(m_pTowel, (CEntity **)&m_pTowel);
+        TIDYREF(m_pTowel, (CEntity **)&m_pTowel);
         m_pTowel->ObjectCreatedBy = TEMP_OBJECT;
     }
     if (m_bBeachAnimsReferenced)
@@ -1819,8 +1822,7 @@ CTaskComplexUseEffect::CTaskComplexUseEffect(C2dEffect *pEffect, CEntity *pEntit
       m_iMoveState(PEDMOVE_WALK),
       m_bAbort(false)
 {
-    if (m_pEntity)
-        REGREF(m_pEntity, &m_pEntity);
+    // PS2: no reference registered here (41e028)
 }
 
 CTaskComplexUseEffect::~CTaskComplexUseEffect()
@@ -1828,7 +1830,7 @@ CTaskComplexUseEffect::~CTaskComplexUseEffect()
     if (m_pPed && m_pAttractor)
         GetPedAttractorManager()->DeRegisterPed(m_pPed, m_pAttractor);
     if (m_pEntity)
-        CLEAN_UP_REFERENCE(m_pEntity, &m_pEntity);
+        TIDYREF(m_pEntity, &m_pEntity);
 }
 
 bool CTaskComplexUseEffect::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -2246,10 +2248,11 @@ CTask *CTaskComplexSequence::CreateNextSubTask(CPed *pPed, int &iProgress, int &
     iProgress++;
     if (m_iRepeatMode == REPEAT_NOT)
     {
-        if (iProgress != MAX_SEQUENCE_SIZE && m_tasks[iProgress])
-            pNextSubTask = m_tasks[iProgress]->Clone();
-        else
+        // PS2: the NULL arm first (41f27c)
+        if (iProgress == MAX_SEQUENCE_SIZE || !m_tasks[iProgress])
             pNextSubTask = NULL;
+        else
+            pNextSubTask = m_tasks[iProgress]->Clone();
     }
     else
     {
@@ -2306,8 +2309,7 @@ bool CTaskComplexSequence::AddTask(CTask *pTask)
             return true;
         }
     }
-    if (pTask)
-        delete pTask;
+    delete pTask;  // PS2: one null test (41f3fc)
     return false;
 }
 
@@ -2582,7 +2584,7 @@ void CTaskComplexUsePairedAttractor::ClearPartnership()
 {
     if (m_pPartnerPed)
     {
-        CLEAN_UP_REFERENCE(m_pPartnerPed, (CEntity **)&m_pPartnerPed);
+        TIDYREF(m_pPartnerPed, (CEntity **)&m_pPartnerPed);
         m_pPartnerPed = NULL;
     }
     m_bIsLeader = false;
@@ -3500,7 +3502,7 @@ CTaskSimpleTriggerLookAt::CTaskSimpleTriggerLookAt(CEntity *pEntity, int32 time,
 CTaskSimpleTriggerLookAt::~CTaskSimpleTriggerLookAt()
 {
     if (m_pEntity)
-        CLEAN_UP_REFERENCE(m_pEntity, &m_pEntity);
+        TIDYREF(m_pEntity, &m_pEntity);
 }
 
 CTask *CTaskSimpleTriggerLookAt::Clone() const
@@ -4110,7 +4112,7 @@ void CScriptedBrainTaskStore::Clear(CTask *pTask)
             ms_entries[i].m_pTask = NULL;
             if (ms_entries[i].m_pPed)
             {
-                CLEAN_UP_REFERENCE(ms_entries[i].m_pPed, (CEntity **)&ms_entries[i].m_pPed);
+                TIDYREF(ms_entries[i].m_pPed, (CEntity **)&ms_entries[i].m_pPed);
                 ms_entries[i].m_pPed = NULL;
             }
             return;
@@ -4130,7 +4132,7 @@ void CScriptedBrainTaskStore::Clear(CPed *pPed)
             ms_entries[i].m_pTask = NULL;
             if (ms_entries[i].m_pPed)
             {
-                CLEAN_UP_REFERENCE(ms_entries[i].m_pPed, (CEntity **)&ms_entries[i].m_pPed);
+                TIDYREF(ms_entries[i].m_pPed, (CEntity **)&ms_entries[i].m_pPed);
                 ms_entries[i].m_pPed = NULL;
             }
             return;

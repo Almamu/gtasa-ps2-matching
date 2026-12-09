@@ -16,7 +16,7 @@ dlabel __vt__29CTaskComplexWaitForDryWeather
     /* 55F7E8 0065F668 F04E4200 */ .word func_00424EF0
     /* 55F7EC 0065F66C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F7F0 0065F670 C0F71900 */ .word func_0019F7C0
-    /* 55F7F4 0065F674 20CC3F00 */ .word func_003FCC20
+    /* 55F7F4 0065F674 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F7F8 0065F678 E0EC4100 */ .word CreateNextSubTask__29CTaskComplexWaitForDryWeatherFP4CPed
     /* 55F7FC 0065F67C 20ED4100 */ .word CreateFirstSubTask__29CTaskComplexWaitForDryWeatherFP4CPed
     /* 55F800 0065F680 60ED4100 */ .word func_0041ED60

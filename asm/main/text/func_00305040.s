@@ -1141,7 +1141,7 @@ glabel func_00305040
     /* 20624C 003060CC 00000000 */  nop
   .L003060D0:
     /* 206250 003060D0 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 206254 003060D4 588B0F0C */  jal        func_003E2D60
+    /* 206254 003060D4 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 206258 003060D8 2D288002 */   daddu     $a1, $s4, $zero
     /* 20625C 003060DC 6A004010 */  beqz       $v0, .L00306288
     /* 206260 003060E0 00000000 */   nop
@@ -1280,7 +1280,7 @@ glabel func_00305040
     /* 206454 003062D4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 206458 003062D8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 20645C 003062DC 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 206460 003062E0 8C860F0C */  jal        func_003E1A30
+    /* 206460 003062E0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 206464 003062E4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 206468 003062E8 17010010 */  b          .L00306748
     /* 20646C 003062EC 00000000 */   nop
@@ -1366,7 +1366,7 @@ glabel func_00305040
     /* 20659C 0030641C 2B580200 */   sltu      $t3, $zero, $v0
     /* 2065A0 00306420 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 2065A4 00306424 2D288002 */  daddu      $a1, $s4, $zero
-    /* 2065A8 00306428 588B0F0C */  jal        func_003E2D60
+    /* 2065A8 00306428 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 2065AC 0030642C 18001226 */   addiu     $s2, $s0, 0x18
     /* 2065B0 00306430 39004010 */  beqz       $v0, .L00306518
     /* 2065B4 00306434 01000724 */   addiu     $a3, $zero, 0x1
@@ -1571,7 +1571,7 @@ glabel func_00305040
     /* 2068B0 00306730 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 2068B4 00306734 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2068B8 00306738 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 2068BC 0030673C 8C860F0C */  jal        func_003E1A30
+    /* 2068BC 0030673C 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 2068C0 00306740 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2068C4 00306744 00000000 */  nop
   .L00306748:

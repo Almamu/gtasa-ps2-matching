@@ -16,7 +16,7 @@ dlabel __vt__29CTaskComplexGoToPointShooting
     /* 561648 006614C8 50E24500 */ .word func_0045E250
     /* 56164C 006614CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561650 006614D0 C0F71900 */ .word func_0019F7C0
-    /* 561654 006614D4 20CC3F00 */ .word func_003FCC20
+    /* 561654 006614D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561658 006614D8 10164500 */ .word CreateNextSubTask__27CTaskComplexGoToPointAimingFP4CPed
     /* 56165C 006614DC 80164500 */ .word CreateFirstSubTask__27CTaskComplexGoToPointAimingFP4CPed
     /* 561660 006614E0 90194500 */ .word func_00451990

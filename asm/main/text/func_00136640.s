@@ -111,7 +111,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36938 001367B8 00000000 */   nop
     /* 3693C 001367BC BA004010 */  beqz       $v0, .L00136AA8
     /* 36940 001367C0 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 36944 001367C4 588B0F0C */  jal        func_003E2D60
+    /* 36944 001367C4 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 36948 001367C8 2D288002 */   daddu     $a1, $s4, $zero
     /* 3694C 001367CC FF004230 */  andi       $v0, $v0, 0xFF
     /* 36950 001367D0 09004014 */  bnez       $v0, .L001367F8
@@ -120,7 +120,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 3695C 001367DC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36960 001367E0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36964 001367E4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 36968 001367E8 8C860F0C */  jal        func_003E1A30
+    /* 36968 001367E8 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 3696C 001367EC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36970 001367F0 B4000010 */  b          .L00136AC4
     /* 36974 001367F4 2D100000 */   daddu     $v0, $zero, $zero
@@ -300,7 +300,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36BF8 00136A78 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36BFC 00136A7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C00 00136A80 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 36C04 00136A84 8C860F0C */  jal        func_003E1A30
+    /* 36C04 00136A84 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 36C08 00136A88 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C0C 00136A8C 0D000010 */  b          .L00136AC4
     /* 36C10 00136A90 2D100002 */   daddu     $v0, $s0, $zero
@@ -316,7 +316,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36C2C 00136AAC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36C30 00136AB0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C34 00136AB4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 36C38 00136AB8 8C860F0C */  jal        func_003E1A30
+    /* 36C38 00136AB8 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 36C3C 00136ABC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C40 00136AC0 2D100002 */  daddu      $v0, $s0, $zero
   .L00136AC4:

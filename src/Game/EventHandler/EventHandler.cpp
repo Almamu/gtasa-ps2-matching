@@ -1,3 +1,5 @@
+// PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
+#pragma inline_depth(8)
 #pragma auto_inline on
 #include "EventHandler.h"
 #include "../Audio/PC/GlobalSpeechContexts.h"
@@ -4835,13 +4837,13 @@ bool CEventHandler::IsKillTaskAppropriate(CPed *pPed, CPed *pOtherPed, const CEv
     }
     const CWeapon *pWeapon = pPed->GetWeapon();
     const CWeapon *pWeaponOther = pOtherPed->GetWeapon();
-    if (pWeaponOther)
-    {
-        if (!pWeapon)
-            return false;
-        if (pWeapon->IsTypeMelee() && !pWeaponOther->IsTypeMelee())
-            return false;
-    }
+    // PS2: true straight away without the other's weapon (3fc494)
+    if (!pWeaponOther)
+        return true;
+    if (!pWeapon)
+        return false;
+    if (pWeapon->IsTypeMelee() && !pWeaponOther->IsTypeMelee())
+        return false;
     return true;
 }
 

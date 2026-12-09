@@ -16,7 +16,7 @@ dlabel __vt__36CTaskComplexWalkRoundBuildingAttempt
     /* 560D08 00660B88 D0BB4400 */ .word func_0044BBD0
     /* 560D0C 00660B8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560D10 00660B90 B08C4400 */ .word MakeAbortable__36CTaskComplexWalkRoundBuildingAttemptFP4CPediPC6CEvent
-    /* 560D14 00660B94 20CC3F00 */ .word func_003FCC20
+    /* 560D14 00660B94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560D18 00660B98 108D4400 */ .word func_00448D10
     /* 560D1C 00660B9C 008F4400 */ .word CreateFirstSubTask__36CTaskComplexWalkRoundBuildingAttemptFP4CPed
     /* 560D20 00660BA0 A09C4400 */ .word func_00449CA0

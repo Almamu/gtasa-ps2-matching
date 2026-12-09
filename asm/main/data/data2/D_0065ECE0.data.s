@@ -16,7 +16,7 @@ dlabel __vt__22CTaskComplexDestroyCar
     /* 55EE78 0065ECF8 B0714100 */ .word func_004171B0
     /* 55EE7C 0065ECFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EE80 0065ED00 F02C4100 */ .word func_00412CF0
-    /* 55EE84 0065ED04 20CC3F00 */ .word func_003FCC20
+    /* 55EE84 0065ED04 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EE88 0065ED08 B02D4100 */ .word func_00412DB0
     /* 55EE8C 0065ED0C C02F4100 */ .word func_00412FC0
     /* 55EE90 0065ED10 10324100 */ .word func_00413210

@@ -183,7 +183,7 @@ int32 CCopPed::AddCriminalToKill(CPed *pCriminal)
     {
         if (m_aCriminalsImAfter[i] && m_aCriminalsImAfter[i]->m_nHealth <= 0.0f)
         {
-            CLEAN_UP_REFERENCE(m_aCriminalsImAfter[i], (CEntity **)&m_aCriminalsImAfter[i]);
+            TIDYREF(m_aCriminalsImAfter[i], (CEntity **)&m_aCriminalsImAfter[i]);
             m_aCriminalsImAfter[i] = NULL;
         }
     }
@@ -207,14 +207,15 @@ int32 CCopPed::AddCriminalToKill(CPed *pCriminal)
     if (index != -1)
     {
         m_aCriminalsImAfter[index] = pCriminal;
-        REGREF(pCriminal, (CEntity **)&m_aCriminalsImAfter[index]);
+        // PS2: the criminal read back (18f9c0)
+        REGREF(m_aCriminalsImAfter[index], (CEntity **)&m_aCriminalsImAfter[index]);
         pCriminal->m_nPedFlags.bWantedByPolice = true;
         pCriminal->DontUseSmallerRemovalRange = CTimer::GetTimeInMilliseconds() + 300000;
         pCriminal->m_nPedFlags.bCullExtraFarAway = true;
         pCriminal->fRemoveRangeMultiplier = 0.3f;
         if (pCriminal->m_pMyVehicle)
         {
-            pCriminal->m_pMyVehicle->ExtendedRemovalRange = 255;
+            pCriminal->m_pMyVehicle->ExtendedRemovalRange = 180;  // PS2: 180 (18fa00)
             pCriminal->m_pMyVehicle->m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
         }
         if (m_pPartner)
@@ -227,7 +228,7 @@ void CCopPed::RemoveCriminalToKill(CPed *pCriminal, int32 i)
 {
     if (m_aCriminalsImAfter[i])
     {
-        CLEAN_UP_REFERENCE(m_aCriminalsImAfter[i], (CEntity **)&m_aCriminalsImAfter[i]);
+        TIDYREF(m_aCriminalsImAfter[i], (CEntity **)&m_aCriminalsImAfter[i]);
         m_aCriminalsImAfter[i] = NULL;
     }
 }

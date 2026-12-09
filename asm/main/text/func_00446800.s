@@ -397,7 +397,7 @@ glabel func_00446800
     /* 346F2C 00446DAC 5401A0C7 */  lwc1       $f0, 0x154($sp)
     /* 346F30 00446DB0 480060E6 */  swc1       $f0, 0x48($s3)
     /* 346F34 00446DB4 5801A0C7 */  lwc1       $f0, 0x158($sp)
-    /* 346F38 00446DB8 9C1C110C */  jal        func_00447270
+    /* 346F38 00446DB8 9C1C110C */  jal        DamageCarBonnet__25CTaskSimpleKillPedWithCarCFPC4CPed
     /* 346F3C 00446DBC 4C0060E6 */   swc1      $f0, 0x4C($s3)
     /* 346F40 00446DC0 29000010 */  b          .L00446E68
     /* 346F44 00446DC4 00000000 */   nop
@@ -505,7 +505,7 @@ glabel func_00446800
     /* 3470BC 00446F3C B000A2AF */  sw         $v0, 0xB0($sp)
   .L00446F40:
     /* 3470C0 00446F40 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 3470C4 00446F44 588B0F0C */  jal        func_003E2D60
+    /* 3470C4 00446F44 588B0F0C */  jal        AffectsPed__12CEventDamageCFP4CPed
     /* 3470C8 00446F48 2D286002 */   daddu     $a1, $s3, $zero
     /* 3470CC 00446F4C 08004010 */  beqz       $v0, .L00446F70
     /* 3470D0 00446F50 E000A427 */   addiu     $a0, $sp, 0xE0
@@ -693,7 +693,7 @@ glabel func_00446800
     /* 34737C 004471FC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 347380 00447200 01001064 */   daddiu    $s0, $zero, 0x1
     /* 347384 00447204 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 347388 00447208 8C860F0C */  jal        func_003E1A30
+    /* 347388 00447208 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
     /* 34738C 0044720C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 347390 00447210 0001A427 */  addiu      $a0, $sp, 0x100
     /* 347394 00447214 A0980F0C */  jal        __dt__22CEventVehicleHitAndRunFv

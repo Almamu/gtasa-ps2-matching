@@ -463,7 +463,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 32738C 0042720C 0400A010 */  beqz       $a1, .L00427220
     /* 327390 00427210 00000000 */   nop
     /* 327394 00427214 1400468E */  lw         $a2, 0x14($s2)
-    /* 327398 00427218 70E8100C */  jal        func_0043A1C0
+    /* 327398 00427218 70E8100C */  jal        PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei
     /* 32739C 0042721C 2D202002 */   daddu     $a0, $s1, $zero
   .L00427220:
     /* 3273A0 00427220 0C00448E */  lw         $a0, 0xC($s2)
@@ -597,7 +597,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327580 00427400 1400468E */  lw         $a2, 0x14($s2)
     /* 327584 00427404 0300C010 */  beqz       $a2, .L00427414
     /* 327588 00427408 00000000 */   nop
-    /* 32758C 0042740C 70E8100C */  jal        func_0043A1C0
+    /* 32758C 0042740C 70E8100C */  jal        PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei
     /* 327590 00427410 2D202002 */   daddu     $a0, $s1, $zero
   .L00427414:
     /* 327594 00427414 28002012 */  beqz       $s1, .L004274B8

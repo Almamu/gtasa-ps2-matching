@@ -16,7 +16,7 @@ dlabel __vt__27CTaskComplexFollowNodeRoute
     /* 5615C8 00661448 10E14500 */ .word func_0045E110
     /* 5615CC 0066144C 903C4500 */ .word StopTimer__27CTaskComplexFollowNodeRouteFPC6CEvent
     /* 5615D0 00661450 003D4500 */ .word func_00453D00
-    /* 5615D4 00661454 20CC3F00 */ .word func_003FCC20
+    /* 5615D4 00661454 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5615D8 00661458 B0464500 */ .word func_004546B0
     /* 5615DC 0066145C 90454500 */ .word CreateFirstSubTask__27CTaskComplexFollowNodeRouteFP4CPed
     /* 5615E0 00661460 204A4500 */ .word ControlSubTask__27CTaskComplexFollowNodeRouteFP4CPed

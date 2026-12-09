@@ -9,14 +9,14 @@ nonmatching __vt__25CTaskComplexGetOnBoatSeat
 dlabel __vt__25CTaskComplexGetOnBoatSeat
     /* 560630 006604B0 00000000 */ .word 0x00000000
     /* 560634 006604B4 00000000 */ .word 0x00000000
-    /* 560638 006604B8 D0D84300 */ .word func_0043D8D0
+    /* 560638 006604B8 D0D84300 */ .word __dt__25CTaskComplexGetOnBoatSeatFv
     /* 56063C 006604BC 20EA4300 */ .word func_0043EA20
     /* 560640 006604C0 70B02B00 */ .word func_002BB070
     /* 560644 006604C4 80B02B00 */ .word func_002BB080
     /* 560648 006604C8 60EA4300 */ .word func_0043EA60
     /* 56064C 006604CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560650 006604D0 50D94300 */ .word func_0043D950
-    /* 560654 006604D4 20CC3F00 */ .word func_003FCC20
+    /* 560654 006604D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560658 006604D8 90D94300 */ .word func_0043D990
     /* 56065C 006604DC A0D94300 */ .word CreateFirstSubTask__25CTaskComplexGetOnBoatSeatFP4CPed
     /* 560660 006604E0 30DA4300 */ .word func_0043DA30

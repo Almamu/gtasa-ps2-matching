@@ -16,7 +16,7 @@ dlabel __vt__28CTaskComplexUseScriptedBrain
     /* 55F1A8 0065F028 70444200 */ .word func_00424470
     /* 55F1AC 0065F02C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F1B0 0065F030 60414200 */ .word MakeAbortable__28CTaskComplexUseScriptedBrainFP4CPediPC6CEvent
-    /* 55F1B4 0065F034 20CC3F00 */ .word func_003FCC20
+    /* 55F1B4 0065F034 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F1B8 0065F038 20424200 */ .word CreateNextSubTask__28CTaskComplexUseScriptedBrainFP4CPed
     /* 55F1BC 0065F03C F0424200 */ .word func_004242F0
     /* 55F1C0 0065F040 80434200 */ .word func_00424380

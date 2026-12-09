@@ -16,7 +16,7 @@ dlabel __vt__25CTaskComplexTreatAccident
     /* 5610E8 00660F68 90F34400 */ .word func_0044F390
     /* 5610EC 00660F6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5610F0 00660F70 C0F71900 */ .word func_0019F7C0
-    /* 5610F4 00660F74 20CC3F00 */ .word func_003FCC20
+    /* 5610F4 00660F74 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5610F8 00660F78 50C64400 */ .word CreateNextSubTask__25CTaskComplexTreatAccidentFP4CPed
     /* 5610FC 00660F7C 70C74400 */ .word CreateFirstSubTask__25CTaskComplexTreatAccidentFP4CPed
     /* 561100 00660F80 70CA4400 */ .word ControlSubTask__25CTaskComplexTreatAccidentFP4CPed
