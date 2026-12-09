@@ -73,9 +73,9 @@ glabel Process__11CTheScriptsFv
     /* FA034 001F9EB4 00000000 */  nop
     /* FA038 001F9EB8 25882202 */  or         $s1, $s1, $v0
   .L001F9EBC:
-    /* FA03C 001F9EBC 6F00103C */  lui        $s0, %hi(D_006F4E20)
+    /* FA03C 001F9EBC 6F00103C */  lui        $s0, %hi(UpsideDownCars__11CTheScripts)
     /* FA040 001F9EC0 2D900000 */  daddu      $s2, $zero, $zero
-    /* FA044 001F9EC4 204E1026 */  addiu      $s0, $s0, %lo(D_006F4E20)
+    /* FA044 001F9EC4 204E1026 */  addiu      $s0, $s0, %lo(UpsideDownCars__11CTheScripts)
   .L001F9EC8:
     /* FA048 001F9EC8 0000058E */  lw         $a1, 0x0($s0)
     /* FA04C 001F9ECC DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi

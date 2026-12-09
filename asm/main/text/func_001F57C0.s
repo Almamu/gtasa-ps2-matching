@@ -316,9 +316,9 @@ glabel func_001F57C0
     /* F5DE4 001F5C64 880480A3 */   sb        $zero, %gp_rel(D_0066B678)($gp)
     /* F5DE8 001F5C68 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* F5DEC 001F5C6C 01000224 */  addiu      $v0, $zero, 0x1
-    /* F5DF0 001F5C70 6F00043C */  lui        $a0, %hi(D_006F4E20)
+    /* F5DF0 001F5C70 6F00043C */  lui        $a0, %hi(UpsideDownCars__11CTheScripts)
     /* F5DF4 001F5C74 540483AF */  sw         $v1, %gp_rel(D_0066B644)($gp)
-    /* F5DF8 001F5C78 204E8424 */  addiu      $a0, $a0, %lo(D_006F4E20)
+    /* F5DF8 001F5C78 204E8424 */  addiu      $a0, $a0, %lo(UpsideDownCars__11CTheScripts)
     /* F5DFC 001F5C7C 24D8070C */  jal        Init__19CUpsideDownCarCheckFv
     /* F5E00 001F5C80 500482A3 */   sb        $v0, %gp_rel(D_0066B640)($gp)
     /* F5E04 001F5C84 6F00043C */  lui        $a0, %hi(StuckCars__11CTheScripts)

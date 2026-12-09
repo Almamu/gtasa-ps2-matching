@@ -735,7 +735,7 @@ glabel func_00410520
     /* 3110EC 00410F6C 23104300 */  subu       $v0, $v0, $v1
     /* 3110F0 00410F70 80100200 */  sll        $v0, $v0, 2
     /* 3110F4 00410F74 21100202 */  addu       $v0, $s0, $v0
-    /* 3110F8 00410F78 5CF3040C */  jal        func_0013CD70
+    /* 3110F8 00410F78 5CF3040C */  jal        Update__7CWeaponFP4CPed
     /* 3110FC 00410F7C E0054424 */   addiu     $a0, $v0, 0x5E0
   .L00410F80:
     /* 311100 00410F80 CC05038E */  lw         $v1, 0x5CC($s0)

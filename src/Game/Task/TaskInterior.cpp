@@ -72,17 +72,21 @@ void CTaskInteriorBeInHouse::GetInfoForPedToUse(CPed *pPed, int32 *pTime)
 {
     int32 probInBed;
     int32 probInChair;
-    int32 probAtSink = 0;  // unused: libGTASA's DWARF (165, const 0)
+    // the PS2 sets it in each arm and adds it in the sink's test (0x4B1934)
+    int32 probAtSink;
 
-    if (CPedType::IsGangType(pPed->GetPedType()))
+    // the range tested in place on the PS2 (0x4B190C)
+    if (pPed->GetPedType() >= PEDTYPE_GANG1 && pPed->GetPedType() <= PEDTYPE_GANG10)
     {
         probInBed = 0;
         probInChair = INTERIOR_HOUSE_GANG_CHAIR_PROB;
+        probAtSink = 0;
     }
     else
     {
         probInBed = INTERIOR_HOUSE_BED_PROB;
         probInChair = INTERIOR_HOUSE_CHAIR_PROB;
+        probAtSink = 0;
     }
 
     m_pCurrInteriorInfo = NULL;
@@ -109,7 +113,7 @@ void CTaskInteriorBeInHouse::GetInfoForPedToUse(CPed *pPed, int32 *pTime)
         *pTime = -1;
     }
 
-    if (m_pCurrInteriorInfo == NULL && randNum < probInChair + probInBed)
+    if (m_pCurrInteriorInfo == NULL && randNum < probInBed + probInChair + probAtSink)
     {
         m_pInteriorGroup->FindInteriorInfo(5, &m_pCurrInteriorInfo, &m_pCurrInterior);
         *pTime = CGeneral::GetRandomNumberInRange(INTERIOR_HOUSE_SINK_MIN_TIME, INTERIOR_HOUSE_SINK_MAX_TIME);

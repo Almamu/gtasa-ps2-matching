@@ -364,7 +364,7 @@ glabel func_003DB210
     /* 2DB8D0 003DB750 34A00046 */  c.lt.s     $f20, $f0
     /* 2DB8D4 003DB754 0A000045 */  bc1f       .L003DB780
     /* 2DB8D8 003DB758 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2DB8DC 003DB75C E423090C */  jal        func_00248F90
+    /* 2DB8DC 003DB75C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2DB8E0 003DB760 00000000 */   nop
     /* 2DB8E4 003DB764 00088244 */  mtc1       $v0, $f1
     /* 2DB8E8 003DB768 00008044 */  mtc1       $zero, $f0
@@ -381,7 +381,7 @@ glabel func_003DB210
     /* 2DB910 003DB790 36A00046 */  c.le.s     $f20, $f0
     /* 2DB914 003DB794 28000145 */  bc1t       .L003DB838
     /* 2DB918 003DB798 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2DB91C 003DB79C E423090C */  jal        func_00248F90
+    /* 2DB91C 003DB79C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2DB920 003DB7A0 00000000 */   nop
     /* 2DB924 003DB7A4 00088244 */  mtc1       $v0, $f1
     /* 2DB928 003DB7A8 00008044 */  mtc1       $zero, $f0
@@ -394,7 +394,7 @@ glabel func_003DB210
     /* 2DB940 003DB7C0 1400728E */  lw         $s2, 0x14($s3)
     /* 2DB944 003DB7C4 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2DB948 003DB7C8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2DB94C 003DB7CC E423090C */  jal        func_00248F90
+    /* 2DB94C 003DB7CC E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2DB950 003DB7D0 10005426 */   addiu     $s4, $s2, 0x10
     /* 2DB954 003DB7D4 00008244 */  mtc1       $v0, $f0
     /* 2DB958 003DB7D8 0043033C */  lui        $v1, (0x43000000 >> 16)
@@ -430,7 +430,7 @@ glabel func_003DB210
     /* 2DB9CC 003DB84C D0000524 */   addiu     $a1, $zero, 0xD0
     /* 2DB9D0 003DB850 2D904000 */  daddu      $s2, $v0, $zero
     /* 2DB9D4 003DB854 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2DB9D8 003DB858 B49E060C */  jal        func_001A7AD0
+    /* 2DB9D8 003DB858 B49E060C */  jal        ControlButtonSprint__10CPlayerPedF11eSprintType
     /* 2DB9DC 003DB85C 01000524 */   addiu     $a1, $zero, 0x1
     /* 2DB9E0 003DB860 993F023C */  lui        $v0, (0x3F99999A >> 16)
     /* 2DB9E4 003DB864 9A994234 */  ori        $v0, $v0, (0x3F99999A & 0xFFFF)

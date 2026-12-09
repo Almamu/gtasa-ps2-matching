@@ -669,7 +669,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E314 0014E194 00000000 */  nop
   .L0014E198:
     /* 4E318 0014E198 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4E31C 0014E19C E423090C */  jal        func_00248F90
+    /* 4E31C 0014E19C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E320 0014E1A0 0C009226 */   addiu     $s2, $s4, 0xC
     /* 4E324 0014E1A4 00108244 */  mtc1       $v0, $f2
     /* 4E328 0014E1A8 0043033C */  lui        $v1, (0x43000000 >> 16)
@@ -765,7 +765,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E47C 0014E2FC 34A00046 */  c.lt.s     $f20, $f0
     /* 4E480 0014E300 0B000045 */  bc1f       .L0014E330
     /* 4E484 0014E304 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4E488 0014E308 E423090C */  jal        func_00248F90
+    /* 4E488 0014E308 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E48C 0014E30C 00000000 */   nop
     /* 4E490 0014E310 00088244 */  mtc1       $v0, $f1
     /* 4E494 0014E314 00008044 */  mtc1       $zero, $f0
@@ -783,7 +783,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E4C0 0014E340 36A00046 */  c.le.s     $f20, $f0
     /* 4E4C4 0014E344 86000145 */  bc1t       .L0014E560
     /* 4E4C8 0014E348 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4E4CC 0014E34C E423090C */  jal        func_00248F90
+    /* 4E4CC 0014E34C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E4D0 0014E350 00000000 */   nop
     /* 4E4D4 0014E354 00088244 */  mtc1       $v0, $f1
     /* 4E4D8 0014E358 00008044 */  mtc1       $zero, $f0
@@ -809,7 +809,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E524 0014E3A4 2401A2E7 */  swc1       $f2, 0x124($sp)
     /* 4E528 0014E3A8 2001A0E7 */  swc1       $f0, 0x120($sp)
     /* 4E52C 0014E3AC 1400328E */  lw         $s2, 0x14($s1)
-    /* 4E530 0014E3B0 E423090C */  jal        func_00248F90
+    /* 4E530 0014E3B0 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E534 0014E3B4 2001B427 */   addiu     $s4, $sp, 0x120
     /* 4E538 0014E3B8 00008244 */  mtc1       $v0, $f0
     /* 4E53C 0014E3BC 2D308002 */  daddu      $a2, $s4, $zero
@@ -855,7 +855,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E5D8 0014E458 34A00046 */  c.lt.s     $f20, $f0
     /* 4E5DC 0014E45C 0A000045 */  bc1f       .L0014E488
     /* 4E5E0 0014E460 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4E5E4 0014E464 E423090C */  jal        func_00248F90
+    /* 4E5E4 0014E464 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E5E8 0014E468 00000000 */   nop
     /* 4E5EC 0014E46C 00088244 */  mtc1       $v0, $f1
     /* 4E5F0 0014E470 00008044 */  mtc1       $zero, $f0
@@ -872,7 +872,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E618 0014E498 36A00046 */  c.le.s     $f20, $f0
     /* 4E61C 0014E49C 30000145 */  bc1t       .L0014E560
     /* 4E620 0014E4A0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4E624 0014E4A4 E423090C */  jal        func_00248F90
+    /* 4E624 0014E4A4 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E628 0014E4A8 00000000 */   nop
     /* 4E62C 0014E4AC 00088244 */  mtc1       $v0, $f1
     /* 4E630 0014E4B0 00008044 */  mtc1       $zero, $f0
@@ -898,7 +898,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E67C 0014E4FC 0401A2E7 */  swc1       $f2, 0x104($sp)
     /* 4E680 0014E500 0001A0E7 */  swc1       $f0, 0x100($sp)
     /* 4E684 0014E504 1400328E */  lw         $s2, 0x14($s1)
-    /* 4E688 0014E508 E423090C */  jal        func_00248F90
+    /* 4E688 0014E508 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 4E68C 0014E50C 0001B427 */   addiu     $s4, $sp, 0x100
     /* 4E690 0014E510 00008244 */  mtc1       $v0, $f0
     /* 4E694 0014E514 2D308002 */  daddu      $a2, $s4, $zero

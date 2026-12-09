@@ -1753,6 +1753,13 @@ void CTaskSimpleJump::Launch(CPed *pPed)
             pPed->m_vecMoveSpeed.y =
                 fMinJumpSpeed * CMaths::Cos(pPed->m_fCurrentHeading) + pPed->m_pGroundPhysical->m_vecMoveSpeed.y;
         }
+        // the PS2 jumps the way the stick points with the mouse-style camera (0x4C6D38)
+        else if (TheCamera.Cams[0].Using3rdPersonMouseCam())
+        {
+            float fHeading = pPed->WorkOutHeadingForMovingFirstPerson(pPed->m_fCurrentHeading);
+            pPed->m_vecMoveSpeed.x = -fMinJumpSpeed * CMaths::Sin(fHeading);
+            pPed->m_vecMoveSpeed.y = fMinJumpSpeed * CMaths::Cos(fHeading);
+        }
         else
         {
             pPed->m_vecMoveSpeed.x = -fMinJumpSpeed * CMaths::Sin(pPed->m_fCurrentHeading);
@@ -1786,7 +1793,7 @@ void CTaskSimpleJump::Launch(CPed *pPed)
         // a blood footprint under each foot: a full-brightness red shadow kept PED_BLOODY_FOOTPRINT_LIFETIME ms (Ped.h)
         const CVector vecFwd = pPed->GetMatrix().GetForward();
         const CVector vecRgt = pPed->GetMatrix().GetRight();
-        vec.z += -PED_FOOTPRINT_DROP;
+        vec.z -= PED_FOOTPRINT_DROP;  // a subtraction on the PS2 (0x4C6F14), as CPed::DoFootLanded
         vec += PED_FOOTPRINT_FORWARD * vecFwd;
         CShadows::AddPermanentShadow(SHAD_TYPE_DARK, gpBloodPoolTex, &vec, vecFwd.x * PED_FOOTPRINT_HALF_LENGTH,
                                      vecFwd.y * PED_FOOTPRINT_HALF_LENGTH, vecRgt.x * PED_BLOODY_FOOTPRINT_HALF_WIDTH,
@@ -1799,7 +1806,7 @@ void CTaskSimpleJump::Launch(CPed *pPed)
         pMatrix = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[bone];
         RwV3dTransformPoints(&vec, &vec, 1, pMatrix);
 
-        vec.z += -PED_FOOTPRINT_DROP;
+        vec.z -= PED_FOOTPRINT_DROP;  // a subtraction on the PS2 (0x4C6F14), as CPed::DoFootLanded
         vec += PED_FOOTPRINT_FORWARD * vecFwd;
         CShadows::AddPermanentShadow(SHAD_TYPE_DARK, gpBloodPoolTex, &vec, vecFwd.x * PED_FOOTPRINT_HALF_LENGTH,
                                      vecFwd.y * PED_FOOTPRINT_HALF_LENGTH, vecRgt.x * PED_BLOODY_FOOTPRINT_HALF_WIDTH,
@@ -1929,10 +1936,9 @@ CTask *CTaskComplexJump::CreateSubTask(const int iSubTaskType, CPed *pPed)
     {
     case CTaskTypes::TASK_SIMPLE_JUMP:
     {
-        CTaskSimpleJump *pTaskJump = new CTaskSimpleJump(m_nForceClimb == CLIMB_FORCE);
+        pSubTask = new CTaskSimpleJump(m_nForceClimb == CLIMB_FORCE);  // no local on the PS2 (0x4C75A0)
         if (m_bUsePlayerLaunchForce || CPedGroups::IsInPlayersGroup(pPed))
-            pTaskJump->SetUsePlayerLaunchForce(true);
-        pSubTask = pTaskJump;
+            ((CTaskSimpleJump *)pSubTask)->SetUsePlayerLaunchForce(true);
         break;
     }
     case CTaskTypes::TASK_COMPLEX_IN_AIR_AND_LAND:

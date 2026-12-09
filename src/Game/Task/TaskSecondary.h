@@ -242,6 +242,8 @@ public:
     // PC's copy (667990) is a bare setne with no xor eax, eax first, as an if gives; the PS2's is Android's comparison,
     // a bool8 kept as an sltu (CTaskComplexGoPickUpEntity::ControlSubTask, 0x474EA4)
     bool8 GetIsAnimPlaying() { return m_pAnim != NULL; }
+    // the anim itself, tested as a pointer (CTaskSimplePlayerOnFoot::PlayerControlZelda, 0x4673C0)
+    CAnimBlendAssociation *GetAnim() { return m_pAnim; }
     bool GetIsFinished() { return m_bIsFinished; }
     bool CanThrowEntity();
     uint8 GetBoneId() { return m_nBoneId; }

@@ -50,7 +50,7 @@ glabel func_002FC1F0
     /* 1FC404 002FC284 03080046 */  div.s      $f0, $f1, $f0
     /* 1FC408 002FC288 00000000 */  nop
     /* 1FC40C 002FC28C 00000000 */  nop
-    /* 1FC410 002FC290 E423090C */  jal        func_00248F90
+    /* 1FC410 002FC290 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 1FC414 002FC294 F80920E6 */   swc1      $f0, 0x9F8($s1)
     /* 1FC418 002FC298 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 1FC41C 002FC29C 2D200002 */  daddu      $a0, $s0, $zero
@@ -124,7 +124,7 @@ glabel func_002FC1F0
     /* 1FC518 002FC398 FC0922AE */  sw         $v0, 0x9FC($s1)
     /* 1FC51C 002FC39C 00000000 */  nop
   .L002FC3A0:
-    /* 1FC520 002FC3A0 E423090C */  jal        func_00248F90
+    /* 1FC520 002FC3A0 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 1FC524 002FC3A4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1FC528 002FC3A8 00088244 */  mtc1       $v0, $f1
     /* 1FC52C 002FC3AC 00000000 */  nop

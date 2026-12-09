@@ -50,7 +50,6 @@
 // The numbers left bare in this file (#4452) are Android's literals too: the 4.0f and 8.0f blend deltas (tuning, as in
 // every task), the pad jolt's speed scale (100 * 2000 over the car's mass), the walk-round routes' side steps (2 or 3
 // a try), the near-zero 1.0e-8f move test, and the tuning floats of each task
-const float CTaskComplexHitPedWithCar::ms_iDownTime = 1000.0f;
 const float CTaskComplexHitPedWithCar::ms_fMinDamageImpulse = 6.0f;
 const float CTaskComplexHitPedWithCar::ms_fMinDieImpulse = 12.0f;
 const float CTaskComplexHitPedWithCar::ms_fMinPlayerDamageImpulse = 10.0f;
@@ -447,6 +446,9 @@ CTaskComplexHitPedWithCar::CTaskComplexHitPedWithCar(CVehicle *pVehicle, const f
     if (m_pVehicle)
         REGREF(m_pVehicle, (CEntity **)&m_pVehicle);
 }
+
+// defined after the constructor: the PS2 reads it from memory there (0x445F38), an 8-byte .rodata word (0x651288)
+const float CTaskComplexHitPedWithCar::ms_iDownTime = 1000.0f;
 
 CTaskComplexHitPedWithCar::~CTaskComplexHitPedWithCar()
 {

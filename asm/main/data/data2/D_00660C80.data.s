@@ -10,7 +10,7 @@ dlabel __vt__25CTaskComplexHitPedWithCar
     /* 560E00 00660C80 00000000 */ .word 0x00000000
     /* 560E04 00660C84 00000000 */ .word 0x00000000
     /* 560E08 00660C88 A05F4400 */ .word __dt__25CTaskComplexHitPedWithCarFv
-    /* 560E0C 00660C8C 90BE4400 */ .word func_0044BE90
+    /* 560E0C 00660C8C 90BE4400 */ .word Clone__25CTaskComplexHitPedWithCarCFv
     /* 560E10 00660C90 70B02B00 */ .word func_002BB070
     /* 560E14 00660C94 80B02B00 */ .word func_002BB080
     /* 560E18 00660C98 30BF4400 */ .word func_0044BF30

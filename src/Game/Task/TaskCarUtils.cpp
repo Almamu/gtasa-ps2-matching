@@ -733,30 +733,37 @@ bool CCarEnterExit::IsPlayerToQuitCarEnter(const CPed &ped, const CVehicle &vehi
 
     if (pSubTask)
     {
+        // the PS2's cases, in the order its tests give (0x441E3C-0x441EF0), the empty ones first
         switch (pSubTask->GetTaskType())
         {
-        case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
+        case CTaskTypes::TASK_NONE:
+        case CTaskTypes::TASK_COMPLEX_GO_TO_CAR_DOOR_AND_STAND_STILL:
+        case CTaskTypes::TASK_SIMPLE_CAR_WAIT_FOR_DOOR_NOT_TO_BE_IN_USE:
+        case CTaskTypes::TASK_COMPLEX_ENTER_BOAT_AS_DRIVER:
+        case CTaskTypes::TASK_COMPLEX_GO_TO_BOAT_STEERING_WHEEL:
+            break;
+        case CTaskTypes::TASK_SIMPLE_CAR_QUICK_DRAG_PED_OUT:
+        case CTaskTypes::TASK_SIMPLE_CAR_SLOW_DRAG_PED_OUT:
         case CTaskTypes::TASK_SIMPLE_CAR_OPEN_DOOR_FROM_OUTSIDE:
         case CTaskTypes::TASK_SIMPLE_CAR_OPEN_LOCKED_DOOR_FROM_OUTSIDE:
         case CTaskTypes::TASK_SIMPLE_BIKE_PICK_UP:
-        case CTaskTypes::TASK_SIMPLE_CAR_QUICK_DRAG_PED_OUT:
-        case CTaskTypes::TASK_SIMPLE_CAR_SLOW_DRAG_PED_OUT:
+        case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
             bAtTheCar = true;
-        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        case CTaskTypes::TASK_COMPLEX_FALL_AND_GET_UP:
         case CTaskTypes::TASK_SIMPLE_CAR_ALIGN:
-        case CTaskTypes::TASK_SIMPLE_CAR_CLOSE_DOOR_FROM_INSIDE:
+        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         case CTaskTypes::TASK_SIMPLE_CAR_GET_IN:
+        case CTaskTypes::TASK_SIMPLE_CAR_CLOSE_DOOR_FROM_INSIDE:
         case CTaskTypes::TASK_SIMPLE_CAR_SHUFFLE:
         case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER:
         case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
+        case CTaskTypes::TASK_COMPLEX_FALL_AND_GET_UP:
         case CTaskTypes::TASK_SIMPLE_WAIT_UNTIL_PED_OUT_CAR:
             // through m_pMat: the original has no copy of CMatrix's const GetRight, which the const vehicle's
             // GetMatrix() would call (#3901); so in GetNearestCarDoor
             if (DotProduct(ped.GetPosition() - vehicle.GetPosition(), vehicle.m_pMat->GetRight()) > 0.0f)
                 fTaskHeading = (PI / 2.0f) + vehicle.GetHeading();
             else
-                fTaskHeading = -(PI / 2.0f) + vehicle.GetHeading();
+                fTaskHeading = vehicle.GetHeading() - (PI / 2.0f);  // a subtraction on the PS2 (0x441FFC)
 
             if (vehicle.GetMatrix().GetUp().z < 0.0f)
             {
@@ -784,7 +791,7 @@ bool CCarEnterExit::IsPlayerToQuitCarEnter(const CPed &ped, const CVehicle &vehi
         CVector2D vecStick(pPad->GetPedWalkLeftRight(), pPad->GetPedWalkUpDown());
         float fInputDirn =
             CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -vecStick.x, vecStick.y) - TheCamera.Orientation;
-        float fInputMag = vecStick.Magnitude() * (1.0f / PAD_STICK_RANGE);
+        float fInputMag = vecStick.Magnitude() / PAD_STICK_RANGE;  // a division on the PS2 (0x442174)
         if (fInputDirn > fTaskHeading + PI)
             fInputDirn -= (2.0f * PI);
         else if (fInputDirn < fTaskHeading - PI)
@@ -2508,7 +2515,8 @@ bool CCarEnterExit::GetNearestCarDoor(const CPed &ped, const CVehicle &vehicle, 
                 if ((ped.IsPlayer() &&
                      ped.GetPlayerData()->m_moveBlendRatio > NEAREST_DOOR_WINDSCREEN_PLAYER_MIN_MOVE_BLEND &&
                      iDoor == 0) ||
-                    (!ped.IsPlayer() && ped.GetPedType() != PEDTYPE_COP && ped.GetMoveState() == PEDMOVE_RUN &&
+                    // the member read directly on the PS2 (its registers, 0x43FD44)
+                    (!ped.IsPlayer() && ped.GetPedType() != PEDTYPE_COP && ped.m_eMoveState == PEDMOVE_RUN &&
                      ped.m_pPedStats->m_nTemper > NEAREST_DOOR_WINDSCREEN_MIN_TEMPER && iDoor == 0) ||
                     iDoor == CAR_WINDSCREEN)
                 {

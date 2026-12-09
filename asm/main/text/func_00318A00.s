@@ -146,10 +146,10 @@ glabel func_00318A00
     /* 218D90 00318C10 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 218D94 00318C14 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 218D98 00318C18 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 218D9C 00318C1C 6F00043C */  lui        $a0, %hi(D_006F4E20)
+    /* 218D9C 00318C1C 6F00043C */  lui        $a0, %hi(UpsideDownCars__11CTheScripts)
     /* 218DA0 00318C20 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 218DA4 00318C24 60D8070C */  jal        AddCarToCheck__19CUpsideDownCarCheckFi
-    /* 218DA8 00318C28 204E8424 */   addiu     $a0, $a0, %lo(D_006F4E20)
+    /* 218DA8 00318C28 204E8424 */   addiu     $a0, $a0, %lo(UpsideDownCars__11CTheScripts)
     /* 218DAC 00318C2C 34030010 */  b          .L00319900
     /* 218DB0 00318C30 2D100000 */   daddu     $v0, $zero, $zero
     /* 218DB4 00318C34 00000000 */  nop
@@ -161,10 +161,10 @@ glabel func_00318A00
     /* 218DC8 00318C48 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 218DCC 00318C4C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 218DD0 00318C50 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 218DD4 00318C54 6F00043C */  lui        $a0, %hi(D_006F4E20)
+    /* 218DD4 00318C54 6F00043C */  lui        $a0, %hi(UpsideDownCars__11CTheScripts)
     /* 218DD8 00318C58 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 218DDC 00318C5C 7CD8070C */  jal        RemoveCarFromCheck__19CUpsideDownCarCheckFi
-    /* 218DE0 00318C60 204E8424 */   addiu     $a0, $a0, %lo(D_006F4E20)
+    /* 218DE0 00318C60 204E8424 */   addiu     $a0, $a0, %lo(UpsideDownCars__11CTheScripts)
     /* 218DE4 00318C64 26030010 */  b          .L00319900
     /* 218DE8 00318C68 2D100000 */   daddu     $v0, $zero, $zero
     /* 218DEC 00318C6C 00000000 */  nop

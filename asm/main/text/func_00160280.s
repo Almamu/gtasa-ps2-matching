@@ -102,7 +102,7 @@ glabel func_00160280
   .L001603C8:
     /* 60548 001603C8 D823090C */  jal        GetPad__4CPadFi
     /* 6054C 001603CC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 60550 001603D0 E423090C */  jal        func_00248F90
+    /* 60550 001603D0 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 60554 001603D4 2D204000 */   daddu     $a0, $v0, $zero
     /* 60558 001603D8 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 6055C 001603DC 0043043C */  lui        $a0, (0x43000000 >> 16)

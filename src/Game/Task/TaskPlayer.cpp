@@ -1249,11 +1249,13 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
     // libGTASA's code does); read there, cl's code differs from +1f7. libGTASA's version of this function was edited
     // for mobile (its phone test, bUsingPhone and pTaskPrimary), so PC's text may differ here
     float fCamOrientation = TheCamera.Orientation;
+    // the PS2 gates the move code on a flag that's never set as well (0x467290: `|| s1`, s1 zeroed on entry)
+    bool bForceMove = false;
     pPlayerPed->GetPlayerData()->m_vecFightMovement = CVector2D(0.0f, 0.0f);
     CPad *pPad = pPlayerPed->GetPadFromPlayer();
-    float moveBlendRatio;
     float fStickX = pPad->GetPedWalkLeftRight();
     float fStickY = pPad->GetPedWalkUpDown();
+    float moveBlendRatio;
     // Accepted as the original's, one of equal forms: class T, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2933).
     // The bare braces give vec2DStickVector libGTASA's block scope (DWARF 1450); there the block is the attach test's
     // else arm (rows 1446-1451, two tabs in), but PC reads the stick and its magnitude before it tests the
@@ -1267,7 +1269,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
         moveBlendRatio = 0.0f;
     // no walk key on the PS2 (its CControllerState has the pad's buttons only)
 
-    if (moveBlendRatio > 0.0f)
+    if (moveBlendRatio > 0.0f || bForceMove)
     {
         float fStickAngle =
             CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -fStickX, fStickY) - fCamOrientation;
@@ -1277,10 +1279,9 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
                 pPlayerPed, CVector(-CMaths::Sin(fStickAngle), CMaths::Cos(fStickAngle), 0.0f), 0.0f))
         {
             float maxAccel = PLAYER_MOVE_BLEND_ACCEL * CTimer::GetTimeStep();
+            // the PS2 has no slowing down by maxAccel (0x467320)
             if (moveBlendRatio - pPlayerPed->GetPlayerData()->m_moveBlendRatio > maxAccel)
                 pPlayerPed->GetPlayerData()->m_moveBlendRatio += maxAccel;
-            else if (moveBlendRatio - pPlayerPed->GetPlayerData()->m_moveBlendRatio < -maxAccel)
-                pPlayerPed->GetPlayerData()->m_moveBlendRatio -= maxAccel;
             else
                 pPlayerPed->GetPlayerData()->m_moveBlendRatio = moveBlendRatio;
         }
@@ -1294,7 +1295,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
         !(pPlayerPed->m_pGroundPhysical && pPlayerPed->m_pGroundPhysical->m_nPhysicalFlags.bInfiniteMass &&
           !pPlayerPed->m_pGroundPhysical->m_nPhysicalFlags.bInfiniteMassFixed) &&
         !(pPlayerPed->GetPedIntelligence()->GetTaskHold(false) &&
-          pPlayerPed->GetPedIntelligence()->GetTaskHold(false)->GetIsAnimPlaying()))
+          pPlayerPed->GetPedIntelligence()->GetTaskHold(false)->GetAnim()))
     {
         CAnimBlendAssocGroup *pAssocGroup = CAnimManager::GetAnimBlendAssoc(pPlayerPed->m_motionAnimGroup);
         if (!pPlayerPed->GetPlayerData()->m_bPlayerSprintDisabled &&

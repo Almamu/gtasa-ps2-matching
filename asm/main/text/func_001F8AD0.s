@@ -89,7 +89,7 @@ glabel func_001F8AD0
     /* F8D74 001F8BF4 C04B4224 */  addiu      $v0, $v0, %lo(MissionCleanUp__11CTheScripts)
     /* F8D78 001F8BF8 6F00043C */  lui        $a0, %hi(StuckCars__11CTheScripts)
     /* F8D7C 001F8BFC 21284300 */  addu       $a1, $v0, $v1
-    /* F8D80 001F8C00 6F00013C */  lui        $at, %hi(D_006F4E20)
+    /* F8D80 001F8C00 6F00013C */  lui        $at, %hi(UpsideDownCars__11CTheScripts)
     /* F8D84 001F8C04 6F00023C */  lui        $v0, %hi(D_006F4BC4)
     /* F8D88 001F8C08 0000A0A0 */  sb         $zero, 0x0($a1)
     /* F8D8C 001F8C0C C44B4224 */  addiu      $v0, $v0, %lo(D_006F4BC4)
@@ -101,7 +101,7 @@ glabel func_001F8AD0
     /* F8DA4 001F8C24 080060AC */  sw         $zero, 0x8($v1)
     /* F8DA8 001F8C28 1000A0A0 */  sb         $zero, 0x10($a1)
     /* F8DAC 001F8C2C 100060AC */  sw         $zero, 0x10($v1)
-    /* F8DB0 001F8C30 204E22AC */  sw         $v0, %lo(D_006F4E20)($at)
+    /* F8DB0 001F8C30 204E22AC */  sw         $v0, %lo(UpsideDownCars__11CTheScripts)($at)
     /* F8DB4 001F8C34 6F00013C */  lui        $at, %hi(D_006F4E24)
     /* F8DB8 001F8C38 244E20AC */  sw         $zero, %lo(D_006F4E24)($at)
     /* F8DBC 001F8C3C 6F00013C */  lui        $at, %hi(D_006F4E28)

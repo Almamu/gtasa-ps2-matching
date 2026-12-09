@@ -27,7 +27,7 @@ glabel func_0018F600
     /* 8F7B8 0018F638 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 8F7BC 0018F63C 00000000 */   nop
   .L0018F640:
-    /* 8F7C0 0018F640 C052060C */  jal        func_00194B00
+    /* 8F7C0 0018F640 C052060C */  jal        ProcessControl__4CPedFv
     /* 8F7C4 0018F644 2D200002 */   daddu     $a0, $s0, $zero
     /* 8F7C8 0018F648 1C000392 */  lbu        $v1, 0x1C($s0)
     /* 8F7CC 0018F64C 7C1E0300 */  dsll32     $v1, $v1, 25
@@ -44,7 +44,7 @@ glabel func_0018F600
     /* 8F7F8 0018F678 23104300 */  subu       $v0, $v0, $v1
     /* 8F7FC 0018F67C 80100200 */  sll        $v0, $v0, 2
     /* 8F800 0018F680 21100202 */  addu       $v0, $s0, $v0
-    /* 8F804 0018F684 5CF3040C */  jal        func_0013CD70
+    /* 8F804 0018F684 5CF3040C */  jal        Update__7CWeaponFP4CPed
     /* 8F808 0018F688 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 8F80C 0018F68C 6805048E */  lw         $a0, 0x568($s0)
     /* 8F810 0018F690 36000324 */  addiu      $v1, $zero, 0x36

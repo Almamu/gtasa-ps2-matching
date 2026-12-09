@@ -1122,8 +1122,10 @@ void CPlayerPed::ProcessWeaponSwitch(CPad *pPad)
                     GetPlayerData()->m_nChosenWeapon = WEAPONSLOT_TYPE_UNARMED;
                     break;
                 }
+                // the bat's type (5) compared with the slot's number, 5 there: the PS2 reuses the slot's register
+                // (0x1A35F8)
                 if (GetPlayerData()->m_nChosenWeapon == WEAPONSLOT_TYPE_RIFLE &&
-                    m_WeaponSlots[GetPlayerData()->m_nChosenWeapon].m_eWeaponType == WEAPONTYPE_BASEBALLBAT)
+                    m_WeaponSlots[GetPlayerData()->m_nChosenWeapon].m_eWeaponType == GetPlayerData()->m_nChosenWeapon)
                     break;
                 if (m_WeaponSlots[GetPlayerData()->m_nChosenWeapon].m_nAmmoTotal > 0 &&
                     GetPlayerData()->m_nChosenWeapon != WEAPONTYPE_MOLOTOV &&
@@ -2585,8 +2587,9 @@ float CPlayerPed::ControlButtonSprint(eSprintType nSprintType)
     CPad *pPad = GetPadFromPlayer();
     bool bCanSprint = false;
 
-    if (!GetPlayerData()->m_bPlayerSprintDisabled &&
-        (GetPlayerData()->m_fSprintControlCounter > 0.0f || GetPlayerData()->m_fSprintEnergy > 0.0f))
+    if (GetPlayerData()->m_bPlayerSprintDisabled)  // a store of false on the PS2 (0x1A7B54)
+        bCanSprint = false;
+    else if (GetPlayerData()->m_fSprintControlCounter > 0.0f || GetPlayerData()->m_fSprintEnergy > 0.0f)
         bCanSprint = true;
 
     if (pPad->SprintJustDown() && bCanSprint)

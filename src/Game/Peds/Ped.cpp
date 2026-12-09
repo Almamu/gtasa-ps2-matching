@@ -1329,6 +1329,11 @@ void CPed::CalculateNewVelocity()
             {
                 float fAngle = CMaths::ASin(
                     MIN(1.0f, MAX(-1.0f, fGroundNormalFwd)));
+                // the PS2 tests the state, bFallenDown and the move state here with nothing depending on it (0x193700):
+                // an unused rate chosen from two equal ones
+                float fPitchRate = PED_SLOPE_PITCH_RATE;
+                if (GetPedState() == PED_DIE || m_nPedFlags.bFallenDown || m_eMoveState > PEDMOVE_WALK)
+                    fPitchRate = PED_SLOPE_PITCH_RATE;
                 m_ik.SetSlopeAngle(fAngle * (1.0f - PED_SLOPE_PITCH_RATE) +
                                    PED_SLOPE_PITCH_RATE * m_ik.GetSlopeAngle());
             }
@@ -1360,15 +1365,19 @@ void CPed::CalculateNewVelocity()
         m_ik.SetSlopeRollAngle(0.0f);
     }
 
-    fGroundNormalFwd = CMaths::Sqrt(CMaths::Max(0.0f, 1.0f - fGroundNormalFwd * fGroundNormalFwd));
-    fGroundNormalRight = CMaths::Sqrt(CMaths::Max(0.0f, 1.0f - fGroundNormalRight * fGroundNormalRight));
+    // the PS2 takes both square roots without the Max, the right one first, and multiplies by the velocity
+    // first; its step threshold and factor are 0.5 (0x193838-0x193974)
+    float fOneMinusFwd = 1.0f - fGroundNormalFwd * fGroundNormalFwd;
+    float fOneMinusRight = 1.0f - fGroundNormalRight * fGroundNormalRight;
+    fGroundNormalRight = CMaths::Sqrt(fOneMinusRight);
+    fGroundNormalFwd = CMaths::Sqrt(fOneMinusFwd);
 
     m_vecCurrentVelocity = CVector2D(0.0f, 0.0f);
-    m_vecCurrentVelocity += fGroundNormalFwd * m_extractedVelocity.y * GetMatrix().GetForward();
-    m_vecCurrentVelocity += fGroundNormalRight * m_extractedVelocity.x * GetMatrix().GetRight();
+    m_vecCurrentVelocity += m_extractedVelocity.y * fGroundNormalFwd * GetMatrix().GetForward();
+    m_vecCurrentVelocity += m_extractedVelocity.x * fGroundNormalRight * GetMatrix().GetRight();
 
-    if (CTimer::GetTimeStep() < 0.01f && !CTimer::bSlowMotionActive)
-        m_vecCurrentVelocity *= 0.01f;
+    if (CTimer::GetTimeStep() < 0.5f && !CTimer::bSlowMotionActive)
+        m_vecCurrentVelocity *= 0.5f;
     else
         m_vecCurrentVelocity /= CTimer::GetTimeStep();
 }

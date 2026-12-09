@@ -25,7 +25,7 @@ glabel func_00265400
     /* 1655B0 00265430 F9006010 */  beqz       $v1, .L00265818
     /* 1655B4 00265434 2D80C000 */   daddu     $s0, $a2, $zero
     /* 1655B8 00265438 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 1655BC 0026543C E423090C */  jal        func_00248F90
+    /* 1655BC 0026543C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 1655C0 00265440 2D200002 */   daddu     $a0, $s0, $zero
     /* 1655C4 00265444 00088244 */  mtc1       $v0, $f1
     /* 1655C8 00265448 040040C6 */  lwc1       $f0, 0x4($s2)

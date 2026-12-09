@@ -98,8 +98,8 @@ float CPedDamageResponseCalculator::ms_fStealthKillDamage = 5555.55f;
 static TweakFloat PEDHEALTH_KNOCKDOWN = 15.0f;
 static TweakFloat PLAYERPED_KNOCKDOWN_BASIC = 10.0f;
 static TweakFloat PLAYERPED_KNOCKDOWN_EXTRA = 10.0f;
-static TweakFloat PLAYERPED_HITBREAK_SHORT = 1500.0f;
-static TweakFloat PLAYERPED_HITBREAK_LONG = 2500.0f;
+extern const float PLAYERPED_HITBREAK_SHORT;  // defined after ComputeDamageAnim
+extern const float PLAYERPED_HITBREAK_LONG;
 
 const float CEventDeadPed::ms_fNoticeDeadPedRange = 20.0f;
 const float CEventDeadPed::ms_fNoticeStealthDeadPedRange = 8.0f;
@@ -1300,13 +1300,16 @@ bool CPedDamageResponseCalculator::ComputeWillForceDeath(CPed *pVictim, CPedDama
             nExpHitChance = 0;
         else
             nExpHitChance = CGeneral::GetRandomNumber() & 7;
-        if ((pVictim->m_nPedFlags.bInVehicle && pVictim->m_pMyVehicle && !pVictim->IsPlayer() &&
-             !pVictim->m_nPedFlags.bNoCriticalHits) ||
-            ((!(pVictim->IsPlayer()) &&
+        // the PS2 zeroes the chance in each arm, then tests it (0x3E2400)
+        if (pVictim->m_nPedFlags.bInVehicle && pVictim->m_pMyVehicle && !pVictim->IsPlayer() &&
+            !pVictim->m_nPedFlags.bNoCriticalHits)
+            nExpHitChance = 0;
+        else if (((!(pVictim->IsPlayer()) &&
               (m_pInflictor && m_pInflictor->GetIsTypePed() && ((CPed *)m_pInflictor)->IsPlayer())) &&
              (((CPed *)m_pInflictor)->GetPlayerData()->m_nTargetBone == BONETAG_HEAD ||
-              ((CPed *)m_pInflictor)->GetPlayerData()->m_bFreeAiming)) ||
-            nExpHitChance == 0)
+              ((CPed *)m_pInflictor)->GetPlayerData()->m_bFreeAiming)))
+            nExpHitChance = 0;
+        if (nExpHitChance == 0)
         {
             if (m_eHitZone == PED_SPHERE_HEAD)
                 bWillForceDeath = true;
@@ -1321,6 +1324,28 @@ bool CPedDamageResponseCalculator::ComputeWillForceDeath(CPed *pVictim, CPedDama
         if (CLocalisation::KillPeds() && !pVictim->IsPlayer() && !pVictim->m_nPedFlags.bInVehicle &&
             m_fRawDamage + 1.0f > pVictim->m_nHealth)
             bWillForceDeath = true;
+        break;
+    // empty cases on the PS2: its switch is a jump table from 0 to WEAPONTYPE_FALL (0x3E22A0, 0x650B60)
+    case WEAPONTYPE_UNARMED:
+    case WEAPONTYPE_TEARGAS:
+    case WEAPONTYPE_MOLOTOV:
+    case WEAPONTYPE_ROCKET:
+    case WEAPONTYPE_ROCKET_HS:
+    case WEAPONTYPE_FREEFALL_BOMB:
+    case WEAPONTYPE_FLAMETHROWER:
+    case WEAPONTYPE_DETONATOR:
+    case WEAPONTYPE_SPRAYCAN:
+    case WEAPONTYPE_EXTINGUISHER:
+    case WEAPONTYPE_CAMERA:
+    case WEAPONTYPE_NIGHTVISION:
+    case WEAPONTYPE_INFRARED:
+    case WEAPONTYPE_PARACHUTE:
+    case WEAPONTYPE_LAST_WEAPONTYPE:
+    case WEAPONTYPE_ARMOUR:
+    case WEAPONTYPE_RAMMEDBYCAR:
+    case WEAPONTYPE_RUNOVERBYCAR:
+    case WEAPONTYPE_DROWNING:
+    case WEAPONTYPE_FALL:
         break;
     default:
         break;
@@ -1809,9 +1834,11 @@ void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
     {
         m_bFallDown = true;
         if (RpAnimBlendClumpGetFirstAssociation((RpClump *)pPed->m_pRwObject, ABA_FLAG_USER4))
+        {
             m_nAnimId = ANIM_STD_HIT_FLOOR_FRONT;
-        else
-            m_nAnimId = ANIM_STD_HIT_FLOOR;
+            return;
+        }
+        m_nAnimId = ANIM_STD_HIT_FLOOR;  // a return in each arm on the PS2 (0x3E3B0C)
         return;
     }
     if (m_iPedHitDir == PED_LOCAL_DIR_FRONT && pTaskFight && pTaskFight->GetHitFallFlagSet() &&
@@ -1831,16 +1858,17 @@ void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
         case WEAPONTYPE_NIGHTSTICK:
         case WEAPONTYPE_CHAINSAW:
         case WEAPONTYPE_PARACHUTE:
-            fKnockDownForce = 0.5f;
-            goto Melee;
+            // the PS2 falls through, each value set while none is (0x3E3C18)
+            if (fKnockDownForce == 0.0f)
+                fKnockDownForce = 0.5f;
         case WEAPONTYPE_GOLFCLUB:
         case WEAPONTYPE_BASEBALLBAT:
         case WEAPONTYPE_SHOVEL:
         case WEAPONTYPE_POOL_CUE:
         case WEAPONTYPE_KATANA:
         case WEAPONTYPE_DILDO1:
-            fKnockDownForce = 1.5f;
-            goto Melee;
+            if (fKnockDownForce == 0.0f)
+                fKnockDownForce = 1.5f;
         case WEAPONTYPE_KNIFE:
         case WEAPONTYPE_DILDO2:
         case WEAPONTYPE_VIBE1:
@@ -1883,18 +1911,18 @@ void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
         // PC stores 1.0f and 2.0f directly (4b3d00, 4b3d0a), and that form under cl adds an fld/fadd/fstp (14 bytes
         // longer), so PC's code rules it out (RV): each case sets its own value and has its own goto
         case WEAPONTYPE_DESERT_EAGLE:
-            fKnockDownForce = 1.0f;
-            goto Gun;
+            if (fKnockDownForce == 0.0f)
+                fKnockDownForce = 1.0f;
         case WEAPONTYPE_SHOTGUN:
         case WEAPONTYPE_SAWNOFF_SHOTGUN:
         case WEAPONTYPE_SPAS12_SHOTGUN:
         case WEAPONTYPE_MINIGUN:
-            fKnockDownForce = 2.0f;
-            goto Gun;
+            if (fKnockDownForce == 0.0f)
+                fKnockDownForce = 2.0f;
         case WEAPONTYPE_AK47:
         case WEAPONTYPE_M4:
-            fKnockDownForce = 0.5f;
-            goto Gun;
+            if (fKnockDownForce == 0.0f)
+                fKnockDownForce = 0.5f;
         case WEAPONTYPE_PISTOL:
         case WEAPONTYPE_PISTOL_SILENCED:
         case WEAPONTYPE_MICRO_UZI:
@@ -1963,7 +1991,7 @@ void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
             break;
         case WEAPONTYPE_RAMMEDBYCAR:
         case WEAPONTYPE_RUNOVERBYCAR:
-            switch (m_iPedHitDir)
+            switch (m_iPedHitDir)  // front before left on the PS2 (0x3E3E64)
             {
             case PED_LOCAL_DIR_BACK:
                 if (m_eHitZone == PED_SPHERE_UPPERARM_L)
@@ -1973,9 +2001,6 @@ void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
                 else
                     m_nAnimId = ANIM_STD_HIGHIMPACT_FRONT;
                 break;
-            case PED_LOCAL_DIR_LEFT:
-                m_nAnimId = ANIM_STD_HIGHIMPACT_LEFT;
-                break;
             case PED_LOCAL_DIR_FRONT:
                 if (m_eHitZone == PED_SPHERE_UPPERARM_L)
                     m_nAnimId = ANIM_STD_SPINFORWARD_LEFT;
@@ -1983,6 +2008,9 @@ void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
                     m_nAnimId = ANIM_STD_SPINFORWARD_RIGHT;
                 else
                     m_nAnimId = ANIM_STD_HIGHIMPACT_BACK;
+                break;
+            case PED_LOCAL_DIR_LEFT:
+                m_nAnimId = ANIM_STD_HIGHIMPACT_LEFT;
                 break;
             case PED_LOCAL_DIR_RIGHT:
                 m_nAnimId = ANIM_STD_HIGHIMPACT_RIGHT;
@@ -2078,8 +2106,14 @@ void CEventDamage::ComputeDamageAnim(CPed *pPed, bool bAtGenerateEventStage)
         }
         else if (bShotgun && !pPed->IsPlayer())
             bWeaponKnockDown = true;
-        if (pPed->m_nPedFlags.bUpperBodyDamageAnimsOnly || pPed->m_nPedFlags.bIsDucking || pPed->m_pAttachToEntity ||
-            !bWeaponKnockDown || !m_pInflictor)
+        // the knock down first on the PS2 (0x3E445C)
+        if (!pPed->m_nPedFlags.bUpperBodyDamageAnimsOnly && !pPed->m_nPedFlags.bIsDucking && !pPed->m_pAttachToEntity &&
+            bWeaponKnockDown && m_pInflictor)
+        {
+            m_bFallDown = true;
+            fApplyForceMult = 5.0f;
+        }
+        else
         {
             if (m_eWeaponUsed < WEAPONTYPE_CHAINSAW && pPed->m_nHealth < fMeleeKnockDownHealth)
             {
@@ -2092,17 +2126,11 @@ void CEventDamage::ComputeDamageAnim(CPed *pPed, bool bAtGenerateEventStage)
                      pPed->GetMoveState() > PEDMOVE_WALK)
                 m_bFallDown = true;
         }
-        else
-        {
-            m_bFallDown = true;
-            fApplyForceMult = 5.0f;
-        }
     }
     bool bDoFallForce = false;
-    if (m_bFallDown &&
-        !(m_iPedHitDir == PED_LOCAL_DIR_FRONT && pTaskFight && (pTaskFight->GetHitFallFlagSet() || pTaskFight->GetNoHitFallFlagSet())))
-        bDoFallForce = true;
-    else
+    // the arms the other way round on the PS2 (0x3E4638)
+    if (!m_bFallDown ||
+        (m_iPedHitDir == PED_LOCAL_DIR_FRONT && pTaskFight && (pTaskFight->GetHitFallFlagSet() || pTaskFight->GetNoHitFallFlagSet())))
     {
         m_bFallDown = false;
         if (m_iPedHitDir == PED_LOCAL_DIR_FRONT && pTaskFight && pTaskFight->GetCurrentCombo() >= MCOMBO_UNARMED_1 &&
@@ -2149,12 +2177,13 @@ void CEventDamage::ComputeDamageAnim(CPed *pPed, bool bAtGenerateEventStage)
             bool bSkipAnim = false;
             if (pPed->IsPlayer() && m_eWeaponUsed >= WEAPONTYPE_PISTOL)
             {
-                if (CTimer::GetTimeInMilliseconds() <= pPed->GetPlayerData()->m_nHitAnimDelayTimer ||
-                    pPed->GetPedState() == PED_DRIVING)
-                    bSkipAnim = true;
-                else
+                // the arms the other way round on the PS2 (0x3E49A8)
+                if (CTimer::GetTimeInMilliseconds() > pPed->GetPlayerData()->m_nHitAnimDelayTimer &&
+                    pPed->GetPedState() != PED_DRIVING)
                     pPed->GetPlayerData()->m_nHitAnimDelayTimer =
                         CTimer::GetTimeInMilliseconds() + PLAYERPED_HITBREAK_LONG;
+                else
+                    bSkipAnim = true;
             }
             if (bSkipAnim)
                 m_nAnimId = ANIM_STD_NUM;
@@ -2238,6 +2267,8 @@ void CEventDamage::ComputeDamageAnim(CPed *pPed, bool bAtGenerateEventStage)
             }
         }
     }
+    else if (m_bFallDown)  // tested again on the PS2 (0x3E4E78)
+        bDoFallForce = true;
     if (bAtGenerateEventStage && pPed->GetPedIntelligence()->GetTaskActive() &&
         !pPed->GetPedIntelligence()->GetTaskActive()->MakeAbortable(pPed, CTask::ABORT_PRIORITY_URGENT, this))
     {
@@ -2259,6 +2290,10 @@ void CEventDamage::ComputeDamageAnim(CPed *pPed, bool bAtGenerateEventStage)
         }
     }
 }
+
+// defined after their use: the PS2 reads them from memory, each an 8-byte .rodata word (0x650C40, 0x650C48)
+const float PLAYERPED_HITBREAK_SHORT = 1500.0f;
+const float PLAYERPED_HITBREAK_LONG = 2500.0f;
 
 bool CEventDeath::AffectsPed(CPed *pPed) const
 {

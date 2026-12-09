@@ -211,7 +211,7 @@ void Interior_c::Kitchen_FurnishEdges()
             randChance = CGeneral::GetRandomNumberInRange(0, 20);
         else if (m_box->m_status >= 50)
             randChance = CGeneral::GetRandomNumberInRange(20, 50);
-        else
+        else if (m_box->m_status >= 0)  // a third test on the PS2 (0x4B8D2C)
             randChance = CGeneral::GetRandomNumberInRange(50, 100);
 
         for (int32 i = 0; i < numUnitInfos; i++)
@@ -231,17 +231,18 @@ void Interior_c::Kitchen_FurnishEdges()
                 }
             }
         }
+    }
 
-        if (microwaveId != -1)
-        {
-            Furniture_c *pFurn = g_furnitureMan.GetFurniture(IT_KITCHEN, KITCHEN_MICROWAVES, -1, m_box->m_status);
-            PlaceObject(true, pFurn, unitInfoX[microwaveId], unitInfoY[microwaveId], 1.05f, unitInfoR[microwaveId]);
-        }
+    // after the units block on the PS2 (0x4B8E5C)
+    if (microwaveId != -1)
+    {
+        Furniture_c *pFurn = g_furnitureMan.GetFurniture(IT_KITCHEN, KITCHEN_MICROWAVES, -1, m_box->m_status);
+        PlaceObject(true, pFurn, unitInfoX[microwaveId], unitInfoY[microwaveId], 1.05f, unitInfoR[microwaveId]);
+    }
 
-        if (toasterId != -1)
-        {
-            Furniture_c *pFurn = g_furnitureMan.GetFurniture(IT_KITCHEN, KITCHEN_TOASTERS, -1, m_box->m_status);
-            PlaceObject(true, pFurn, unitInfoX[toasterId], unitInfoY[toasterId], 1.05f, unitInfoR[toasterId]);
-        }
+    if (toasterId != -1)
+    {
+        Furniture_c *pFurn = g_furnitureMan.GetFurniture(IT_KITCHEN, KITCHEN_TOASTERS, -1, m_box->m_status);
+        PlaceObject(true, pFurn, unitInfoX[toasterId], unitInfoY[toasterId], 1.05f, unitInfoR[toasterId]);
     }
 }

@@ -749,8 +749,8 @@ void CTaskSimpleHoldEntity::DropEntity(CPed *pPed, bool bAtSpeed)
                         CObject::nNoTempObjects++;
                     pObj->ObjectCreatedBy = TEMP_OBJECT;
                     pObj->m_nEndOfLifeTime = 0;
+                    pObj->m_nFlags.bIsVisible = false;  // in this order on the PS2 (0x473A2C)
                     pObj->m_nFlags.bUsesCollision = false;
-                    pObj->m_nFlags.bIsVisible = false;
                 }
             }
             else
@@ -790,7 +790,8 @@ void CTaskSimpleHoldEntity::DropEntity(CPed *pPed, bool bAtSpeed)
                 pObj->SetIsStatic(true);
                 pObj->RemoveFromMovingList();
                 CVector vecPos = pPed->GetPosition();
-                vecPos.z = vecPos.z - 1.0f - pObj->GetColModel().GetBoundBoxMin().z;
+                vecPos.z -= 1.0f;  // stored before the col model's read on the PS2 (0x473DD8)
+                vecPos.z -= pObj->GetColModel().GetBoundBoxMin().z;
                 pObj->SetPosition(vecPos);
                 pObj->UpdateRwMatrix();
                 pObj->UpdateRwFrame();

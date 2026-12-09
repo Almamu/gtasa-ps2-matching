@@ -234,7 +234,7 @@ glabel func_0044FC20
   .L0044FF6C:
     /* 3500EC 0044FF6C 0D000012 */  beqz       $s0, .L0044FFA4
     /* 3500F0 0044FF70 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3500F4 0044FF74 B49E060C */  jal        func_001A7AD0
+    /* 3500F4 0044FF74 B49E060C */  jal        ControlButtonSprint__10CPlayerPedF11eSprintType
     /* 3500F8 0044FF78 2D280000 */   daddu     $a1, $zero, $zero
     /* 3500FC 0044FF7C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 350100 0044FF80 00088244 */  mtc1       $v0, $f1

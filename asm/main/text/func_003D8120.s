@@ -362,7 +362,7 @@ glabel func_003D8120
     /* 2D87D8 003D8658 34A00046 */  c.lt.s     $f20, $f0
     /* 2D87DC 003D865C 0A000045 */  bc1f       .L003D8688
     /* 2D87E0 003D8660 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2D87E4 003D8664 E423090C */  jal        func_00248F90
+    /* 2D87E4 003D8664 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2D87E8 003D8668 00000000 */   nop
     /* 2D87EC 003D866C 00088244 */  mtc1       $v0, $f1
     /* 2D87F0 003D8670 00008044 */  mtc1       $zero, $f0
@@ -377,7 +377,7 @@ glabel func_003D8120
     /* 2D8810 003D8690 36A00046 */  c.le.s     $f20, $f0
     /* 2D8814 003D8694 86000145 */  bc1t       .L003D88B0
     /* 2D8818 003D8698 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2D881C 003D869C E423090C */  jal        func_00248F90
+    /* 2D881C 003D869C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2D8820 003D86A0 00000000 */   nop
     /* 2D8824 003D86A4 00088244 */  mtc1       $v0, $f1
     /* 2D8828 003D86A8 00008044 */  mtc1       $zero, $f0
@@ -403,7 +403,7 @@ glabel func_003D8120
     /* 2D8874 003D86F4 7400A2E7 */  swc1       $f2, 0x74($sp)
     /* 2D8878 003D86F8 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* 2D887C 003D86FC 1400328E */  lw         $s2, 0x14($s1)
-    /* 2D8880 003D8700 E423090C */  jal        func_00248F90
+    /* 2D8880 003D8700 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2D8884 003D8704 7000B027 */   addiu     $s0, $sp, 0x70
     /* 2D8888 003D8708 00008244 */  mtc1       $v0, $f0
     /* 2D888C 003D870C 2D300002 */  daddu      $a2, $s0, $zero
@@ -447,7 +447,7 @@ glabel func_003D8120
     /* 2D8920 003D87A0 34A00046 */  c.lt.s     $f20, $f0
     /* 2D8924 003D87A4 0A000045 */  bc1f       .L003D87D0
     /* 2D8928 003D87A8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2D892C 003D87AC E423090C */  jal        func_00248F90
+    /* 2D892C 003D87AC E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2D8930 003D87B0 00000000 */   nop
     /* 2D8934 003D87B4 00088244 */  mtc1       $v0, $f1
     /* 2D8938 003D87B8 00008044 */  mtc1       $zero, $f0
@@ -462,7 +462,7 @@ glabel func_003D8120
     /* 2D8958 003D87D8 36A00046 */  c.le.s     $f20, $f0
     /* 2D895C 003D87DC 34000145 */  bc1t       .L003D88B0
     /* 2D8960 003D87E0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2D8964 003D87E4 E423090C */  jal        func_00248F90
+    /* 2D8964 003D87E4 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2D8968 003D87E8 00000000 */   nop
     /* 2D896C 003D87EC 00088244 */  mtc1       $v0, $f1
     /* 2D8970 003D87F0 00008044 */  mtc1       $zero, $f0
@@ -488,7 +488,7 @@ glabel func_003D8120
     /* 2D89BC 003D883C 5400A2E7 */  swc1       $f2, 0x54($sp)
     /* 2D89C0 003D8840 5000A0E7 */  swc1       $f0, 0x50($sp)
     /* 2D89C4 003D8844 1400328E */  lw         $s2, 0x14($s1)
-    /* 2D89C8 003D8848 E423090C */  jal        func_00248F90
+    /* 2D89C8 003D8848 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 2D89CC 003D884C 5000B027 */   addiu     $s0, $sp, 0x50
     /* 2D89D0 003D8850 00008244 */  mtc1       $v0, $f0
     /* 2D89D4 003D8854 2D300002 */  daddu      $a2, $s0, $zero

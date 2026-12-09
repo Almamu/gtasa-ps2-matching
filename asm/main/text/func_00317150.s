@@ -1687,9 +1687,9 @@ glabel func_00317150
     /* 218B00 00318980 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 218B04 00318984 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 218B08 00318988 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 218B0C 0031898C 6F00043C */  lui        $a0, %hi(D_006F4E20)
+    /* 218B0C 0031898C 6F00043C */  lui        $a0, %hi(UpsideDownCars__11CTheScripts)
     /* 218B10 00318990 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 218B14 00318994 204E8424 */  addiu      $a0, $a0, %lo(D_006F4E20)
+    /* 218B14 00318994 204E8424 */  addiu      $a0, $a0, %lo(UpsideDownCars__11CTheScripts)
     /* 218B18 00318998 8CD8070C */  jal        HasCarBeenUpsideDownForAWhile__19CUpsideDownCarCheckFi
     /* 218B1C 0031899C 2DA00000 */   daddu     $s4, $zero, $zero
     /* 218B20 003189A0 03004010 */  beqz       $v0, .L003189B0

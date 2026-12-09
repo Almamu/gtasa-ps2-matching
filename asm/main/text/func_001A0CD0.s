@@ -91,7 +91,7 @@ glabel func_001A0CD0
     /* A0F68 001A0DE8 3400C590 */  lbu        $a1, 0x34($a2)
     /* A0F6C 001A0DEC 2410A200 */  and        $v0, $a1, $v0
     /* A0F70 001A0DF0 25104300 */  or         $v0, $v0, $v1
-    /* A0F74 001A0DF4 C052060C */  jal        func_00194B00
+    /* A0F74 001A0DF4 C052060C */  jal        ProcessControl__4CPedFv
     /* A0F78 001A0DF8 3400C2A0 */   sb        $v0, 0x34($a2)
     /* A0F7C 001A0DFC B1042692 */  lbu        $a2, 0x4B1($s1)
     /* A0F80 001A0E00 FEFF0324 */  addiu      $v1, $zero, -0x2
@@ -710,7 +710,7 @@ glabel func_001A0CD0
     /* A186C 001A16EC 23104300 */  subu       $v0, $v0, $v1
     /* A1870 001A16F0 80100200 */  sll        $v0, $v0, 2
     /* A1874 001A16F4 21102202 */  addu       $v0, $s1, $v0
-    /* A1878 001A16F8 5CF3040C */  jal        func_0013CD70
+    /* A1878 001A16F8 5CF3040C */  jal        Update__7CWeaponFP4CPed
     /* A187C 001A16FC E0054424 */   addiu     $a0, $v0, 0x5E0
     /* A1880 001A1700 6805238E */  lw         $v1, 0x568($s1)
     /* A1884 001A1704 37000224 */  addiu      $v0, $zero, 0x37
@@ -812,7 +812,7 @@ glabel func_001A0CD0
     /* A19EC 001A186C 0000428C */  lw         $v0, 0x0($v0)
     /* A19F0 001A1870 03004014 */  bnez       $v0, .L001A1880
     /* A19F4 001A1874 2D202002 */   daddu     $a0, $s1, $zero
-    /* A19F8 001A1878 848C060C */  jal        func_001A3210
+    /* A19F8 001A1878 848C060C */  jal        ProcessWeaponSwitch__10CPlayerPedFP4CPad
     /* A19FC 001A187C 2D280002 */   daddu     $a1, $s0, $zero
   .L001A1880:
     /* A1A00 001A1880 2D202002 */  daddu      $a0, $s1, $zero

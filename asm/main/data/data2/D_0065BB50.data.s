@@ -19,7 +19,7 @@ dlabel __vt__12CCivilianPed
     /* 55BCF4 0065BB74 F0E72200 */ .word func_0022E7F0
     /* 55BCF8 0065BB78 90101900 */ .word func_00191090
     /* 55BCFC 0065BB7C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55BD00 0065BB80 90F11800 */ .word func_0018F190
+    /* 55BD00 0065BB80 90F11800 */ .word ProcessControl__12CCivilianPedFv
     /* 55BD04 0065BB84 40E52400 */ .word func_0024E540
     /* 55BD08 0065BB88 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55BD0C 0065BB8C 10FC2400 */ .word TestCollision__9CPhysicalFb

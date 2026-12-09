@@ -13,7 +13,7 @@ glabel func_0018FC30
     /* 8FDB0 0018FC30 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 8FDB4 0018FC34 1000BFFF */  sd         $ra, 0x10($sp)
     /* 8FDB8 0018FC38 0000B07F */  sq         $s0, 0x0($sp)
-    /* 8FDBC 0018FC3C C052060C */  jal        func_00194B00
+    /* 8FDBC 0018FC3C C052060C */  jal        ProcessControl__4CPedFv
     /* 8FDC0 0018FC40 2D808000 */   daddu     $s0, $a0, $zero
     /* 8FDC4 0018FC44 1C000392 */  lbu        $v1, 0x1C($s0)
     /* 8FDC8 0018FC48 7C1E0300 */  dsll32     $v1, $v1, 25
@@ -30,7 +30,7 @@ glabel func_0018FC30
     /* 8FDF4 0018FC74 23104300 */  subu       $v0, $v0, $v1
     /* 8FDF8 0018FC78 80100200 */  sll        $v0, $v0, 2
     /* 8FDFC 0018FC7C 21100202 */  addu       $v0, $s0, $v0
-    /* 8FE00 0018FC80 5CF3040C */  jal        func_0013CD70
+    /* 8FE00 0018FC80 5CF3040C */  jal        Update__7CWeaponFP4CPed
     /* 8FE04 0018FC84 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 8FE08 0018FC88 6805048E */  lw         $a0, 0x568($s0)
     /* 8FE0C 0018FC8C 36000324 */  addiu      $v1, $zero, 0x36
@@ -42,7 +42,7 @@ glabel func_0018FC30
     /* 8FE24 0018FCA4 23104300 */  subu       $v0, $v0, $v1
     /* 8FE28 0018FCA8 80100200 */  sll        $v0, $v0, 2
     /* 8FE2C 0018FCAC 21100202 */  addu       $v0, $s0, $v0
-    /* 8FE30 0018FCB0 5CF3040C */  jal        func_0013CD70
+    /* 8FE30 0018FCB0 5CF3040C */  jal        Update__7CWeaponFP4CPed
     /* 8FE34 0018FCB4 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 8FE38 0018FCB8 D805048E */  lw         $a0, 0x5D8($s0)
     /* 8FE3C 0018FCBC 13000324 */  addiu      $v1, $zero, 0x13

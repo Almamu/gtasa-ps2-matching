@@ -30,4 +30,7 @@ void CCivilianPed::ProcessControl()
     if (GetPedState() == PED_DEAD)
         return;
     GetWeapon()->Update(this);
+    // the PS2 reads the state once more and compares it with PED_DIE, a test with nothing after it (0x18F1F8)
+    if (GetPedState() == PED_DIE)
+        return;
 }

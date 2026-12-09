@@ -2602,15 +2602,17 @@ void CTaskSimpleUseGun::RemoveStanceAnims(CPed *pPed, float fBlendDelta)
 
     if (bFoundAnim)
     {
-        CPad *pPad;
-        if (pPed->IsPlayer() && (pPad = ((CPlayerPed *)pPed)->GetPadFromPlayer()) &&
+        // the PS2 takes the pad first, NULL for others, and leaves the blended anims' flags alone (0x406EAC)
+        CPad *pPad = NULL;
+        if (pPed->IsPlayer())
+            pPad = ((CPlayerPed *)pPed)->GetPadFromPlayer();
+        if (pPad &&
             (pPad->GetPedWalkUpDown() > USE_GUN_PAD_WALK_THRESHOLD ||
              pPad->GetPedWalkUpDown() < -USE_GUN_PAD_WALK_THRESHOLD ||
              pPad->GetPedWalkLeftRight() > USE_GUN_PAD_WALK_THRESHOLD || pPad->GetPedWalkLeftRight() <
                  -USE_GUN_PAD_WALK_THRESHOLD))
         {
-            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_WALK, 8.0f)
-                ->SetFlag(ABA_FLAG_ISPLAYING);
+            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_WALK, 8.0f);
             pPed->SetMoveState(PEDMOVE_WALK);
             pPed->m_eMoveStateAnim = PEDMOVE_WALK;
             if (pPed->GetPlayerData())
@@ -2618,8 +2620,7 @@ void CTaskSimpleUseGun::RemoveStanceAnims(CPed *pPed, float fBlendDelta)
         }
         else
         {
-            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_IDLE, 8.0f)
-                ->SetFlag(ABA_FLAG_ISPLAYING);
+            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_IDLE, 8.0f);
             if (m_nNextCommand == GCOMMAND_END_LEISURE && pPed->m_motionAnimGroup != ANIM_PLAYER_ROCKET_PED &&
                 pPed->m_motionAnimGroup != ANIM_PLAYER_FAT_ROCKET_PED &&
                 pPed->m_motionAnimGroup != ANIM_PLAYER_MUSCLE_ROCKET_PED)
@@ -3715,7 +3716,10 @@ void CTaskSimpleChoking::UpdateChoke(CPed *pPed, CPed *pAttacker, bool8 isTearga
     }
     if (m_bIsFinished)
         m_bIsFinished = false;
-    if (m_pAnim && m_pAnim->GetAnimId() != ANIM_STD_CHOKING_GAS)
+    // the arms the other way round on the PS2 (0x409E28)
+    if (m_pAnim == NULL || m_pAnim->GetAnimId() == ANIM_STD_CHOKING_GAS)
+        m_nTimeRemaining = CGeneral::GetRandomNumberInRange(CHOKING_MIN_TIME, CHOKING_MAX_TIME);
+    else
     {
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
         m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_CHOKING_GAS, 4.0f);
@@ -3725,8 +3729,6 @@ void CTaskSimpleChoking::UpdateChoke(CPed *pPed, CPed *pAttacker, bool8 isTearga
         m_nTimeStarted = CTimer::GetTimeInMilliseconds() - m_nTimeRemaining;
         m_nTimeRemaining = CGeneral::GetRandomNumberInRange(CHOKING_MIN_TIME, CHOKING_MAX_TIME);
     }
-    else
-        m_nTimeRemaining = CGeneral::GetRandomNumberInRange(CHOKING_MIN_TIME, CHOKING_MAX_TIME);
 }
 
 CTaskSimpleBeHit::CTaskSimpleBeHit(CPed *pAttacker, const ePedPieceTypes eHitZone, const int nDir, const int nHitPower)
@@ -4242,24 +4244,25 @@ CTask *CTaskComplexKillPedOnFoot::CreateSubTask(int iSubTaskType, CPed *pPed)
         m_bAimImmediate = false;
         m_RoomToLeaveCarTimer.Set(CTimer::GetTimeInMilliseconds(), ms_iCheckRoomToLeaveCarFreq);
         break;
-    case CTaskTypes::TASK_FINISHED:
-        AbortIK(pPed);
-        pSubTask = NULL;
-        break;
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         pSubTask = new CTaskSimpleStandStill(0, false, false, 8.0f);
         break;
     case CTaskTypes::TASK_COMPLEX_DESTROY_CAR:
         pSubTask = new CTaskComplexDestroyCar(m_pTargetPed->m_pMyVehicle, 0, 0, 0);
         break;
+    case CTaskTypes::TASK_FINISHED:  // after the destroy car case on the PS2 (its tests, 0x40B138)
+        AbortIK(pPed);
+        pSubTask = NULL;
+        break;
     case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
         pSubTask = new CTaskSimpleCarDriveTimed(pPed->m_pMyVehicle, KILL_PED_DRIVE_TIME);
         break;
     case CTaskTypes::TASK_COMPLEX_SIGNAL_AT_PED:
     {
-        if (m_pTargetPed == FindPlayerPed(0))
+        CPed *pTarget = m_pTargetPed;  // read once for the first two uses on the PS2 (0x40B3B8)
+        if (pTarget == FindPlayerPed(0))
             pPed->Say(CONTEXT_GLOBAL_PLAYER_WASTED, 0, 1.0f, false, false, false);
-        else if (CPedGroups::GetPedsGroup(m_pTargetPed) == NULL ||
+        else if (CPedGroups::GetPedsGroup(pTarget) == NULL ||
                  CPedGroups::GetPedsGroup(m_pTargetPed)->GetGroupMembership()->GetLeader() != FindPlayerPed(0))
             pPed->Say(CONTEXT_GLOBAL_ENEMY_GANG_WASTED, 0, 1.0f, false, false, false);
         int32 time = CGeneral::GetRandomNumberInRange(0, KILL_PED_SIGNAL_MAX_PAUSE);
@@ -4338,14 +4341,13 @@ CTask *CTaskComplexKillPedOnFoot::ControlSubTask(CPed *pPed)
                            FindPlayerWanted()->m_nChanceOnRoadBlock == 0)) &&
                          m_pSubTask->GetTaskType() != CTaskTypes::TASK_SIMPLE_PAUSE)
                 {
+                    // one store of the pause on the PS2 (0x40B918)
+                    newTaskType = CTaskTypes::TASK_SIMPLE_PAUSE;
                     if (m_bWaitForPlayerToBeSafe)
                     {
-                        newTaskType = CTaskTypes::TASK_SIMPLE_PAUSE;
                         if (m_pTargetPed->GetPlayerWanted()->m_EverybodyBackOff)
                             m_bWaitingForPlayerToBeSafe = true;
                     }
-                    else
-                        newTaskType = CTaskTypes::TASK_SIMPLE_PAUSE;
                 }
             }
             // the switch only picks a new subtask when the target isn't making everybody back off (that sets a pause)
@@ -4377,6 +4379,8 @@ CTask *CTaskComplexKillPedOnFoot::ControlSubTask(CPed *pPed)
                         }
                     }
                     break;
+                case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:  // empty cases on the PS2 (0x40B98C-0x40B9C8)
+                    break;
                 case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_MELEE:
                     ((CTaskComplexKillPedOnFootMelee *)m_pSubTask)->SetShotFiredByPlayerFlag(m_bShotFiredByPlayerFlag);
                     if (!pPed->GetWeapon()->IsTypeMelee())
@@ -4396,8 +4400,10 @@ CTask *CTaskComplexKillPedOnFoot::ControlSubTask(CPed *pPed)
                                 *m_pTargetPed->m_pMyVehicle,
                                 CCarEnterExit::ComputeTargetDoorToExit(*m_pTargetPed->m_pMyVehicle, *m_pTargetPed),
                                 NULL);
-                            newTaskType = m_bRoomToDragPedOutOfCar ? CTaskTypes::TASK_COMPLEX_DRAG_PED_FROM_CAR
-                                                                   : CTaskTypes::TASK_COMPLEX_DESTROY_CAR;
+                            if (m_bRoomToDragPedOutOfCar)  // if/else on the PS2
+                                newTaskType = CTaskTypes::TASK_COMPLEX_DRAG_PED_FROM_CAR;
+                            else
+                                newTaskType = CTaskTypes::TASK_COMPLEX_DESTROY_CAR;
                         }
                     }
                     break;
@@ -4442,17 +4448,22 @@ CTask *CTaskComplexKillPedOnFoot::ControlSubTask(CPed *pPed)
                                     *m_pTargetPed->m_pMyVehicle,
                                     CCarEnterExit::ComputeTargetDoorToExit(*m_pTargetPed->m_pMyVehicle, *m_pTargetPed),
                                     NULL);
-                                newTaskType = m_bRoomToDragPedOutOfCar ? CTaskTypes::TASK_COMPLEX_DRAG_PED_FROM_CAR
-                                                                       : CTaskTypes::TASK_COMPLEX_DESTROY_CAR;
+                                if (m_bRoomToDragPedOutOfCar)  // if/else on the PS2
+                                    newTaskType = CTaskTypes::TASK_COMPLEX_DRAG_PED_FROM_CAR;
+                                else
+                                    newTaskType = CTaskTypes::TASK_COMPLEX_DESTROY_CAR;
                             }
                         }
                     }
                     break;
                 case CTaskTypes::TASK_COMPLEX_DESTROY_CAR:
                     if (!m_pTargetPed->m_nPedFlags.bInVehicle)
-                        newTaskType = pPed->m_WeaponSlots[pPed->m_nCurrentWeapon].IsTypeMelee()
-                                          ? CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_MELEE
-                                          : CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_ARMED;
+                        {
+                            if (pPed->m_WeaponSlots[pPed->m_nCurrentWeapon].IsTypeMelee())
+                                newTaskType = CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_MELEE;
+                            else
+                                newTaskType = CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_ARMED;
+                        }
                     else if (m_pTargetPed->m_pMyVehicle &&
                              !CCarEnterExit::IsVehicleHealthy(*m_pTargetPed->m_pMyVehicle))
                         newTaskType = CTaskTypes::TASK_COMPLEX_SIGNAL_AT_PED;
@@ -4490,6 +4501,12 @@ CTask *CTaskComplexKillPedOnFoot::ControlSubTask(CPed *pPed)
                             }
                         }
                     }
+                    break;
+                case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
+                    break;
+                case CTaskTypes::TASK_COMPLEX_SIGNAL_AT_PED:
+                    break;
+                case CTaskTypes::TASK_NONE:
                     break;
                 }
             }

@@ -1589,13 +1589,16 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseLeaderExitedCar(const CEvent 
         CPed *pFollower = membership.GetMember(i);
         if (pFollower)
         {
-            CVehicle *pVeh = pFollower->m_pMyVehicle;
-            if (pVeh == NULL || !pFollower->m_nPedFlags.bInVehicle || pVeh != membership.GetLeader()->m_pMyVehicle)
+            // the PS2 starts from NULL and takes the follower's vehicle in an arm of its own (0x491BEC)
+            CVehicle *pVeh = NULL;
+            if (pFollower->m_pMyVehicle && pFollower->m_nPedFlags.bInVehicle &&
+                pFollower->m_pMyVehicle == membership.GetLeader()->m_pMyVehicle)
+                pVeh = pFollower->m_pMyVehicle;
+            else
             {
                 CTaskComplexEnterCarAsPassengerWait *pEnterTask =
                     (CTaskComplexEnterCarAsPassengerWait *)pFollower->GetPedIntelligence()->FindTaskByType(
                         CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER_WAIT);
-                pVeh = NULL;
                 if (pEnterTask)
                 {
                     pVeh = pEnterTask->GetTargetVehicle();

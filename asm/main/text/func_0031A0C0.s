@@ -33,7 +33,7 @@ glabel func_0031A0C0
     /* 21A290 0031A110 18200246 */  adda.s     $f4, $f2
     /* 21A294 0031A114 D823090C */  jal        GetPad__4CPadFi
     /* 21A298 0031A118 5C0D0046 */   madd.s    $f21, $f1, $f0
-    /* 21A29C 0031A11C E423090C */  jal        func_00248F90
+    /* 21A29C 0031A11C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 21A2A0 0031A120 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A2A4 0031A124 00008244 */  mtc1       $v0, $f0
     /* 21A2A8 0031A128 F80922C6 */  lwc1       $f2, 0x9F8($s1)
@@ -129,7 +129,7 @@ glabel func_0031A0C0
     /* 21A3F0 0031A270 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 21A3F4 0031A274 D823090C */  jal        GetPad__4CPadFi
     /* 21A3F8 0031A278 FF000432 */   andi      $a0, $s0, 0xFF
-    /* 21A3FC 0031A27C E423090C */  jal        func_00248F90
+    /* 21A3FC 0031A27C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 21A400 0031A280 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A404 0031A284 00008244 */  mtc1       $v0, $f0
     /* 21A408 0031A288 F00922C6 */  lwc1       $f2, 0x9F0($s1)

@@ -228,16 +228,17 @@ void Interior_c::CalcExitPts()
 {
     RwV3d internalPos;
 
+    int32 numGotoPts = m_numGotoPts;  // read first on the PS2 (0x4A5D84)
     if (m_box->m_door > -1)
     {
         float doorTileX = m_box->m_door - 0.5f;
 
-        if (m_numGotoPts > 2)
+        if (numGotoPts > 2)
         {
             int32 i;
-            for (i = 0; i < m_numGotoPts; i += 2)
+            for (i = 0; i < numGotoPts; i += 2)
             {
-                if (doorTileX < m_gotoPts[i].tileX)
+                if (m_gotoPts[i].tileX > doorTileX)  // c.le, bc1f on the PS2
                     break;
             }
 
@@ -246,9 +247,9 @@ void Interior_c::CalcExitPts()
                 m_exitPts[0].link1 = 0;
                 m_exitPts[0].link2 = -1;
             }
-            else if (i == m_numGotoPts)
+            else if (i == numGotoPts)
             {
-                m_exitPts[0].link1 = m_numGotoPts - 2;
+                m_exitPts[0].link1 = numGotoPts - 2;
                 m_exitPts[0].link2 = -1;
             }
             else
@@ -330,7 +331,7 @@ void Interior_c::CalcExitPts()
             int32 i;
             for (i = 1; i < m_numGotoPts; i += 2)
             {
-                if (doorTileX < m_gotoPts[i].tileX)
+                if (m_gotoPts[i].tileX > doorTileX)
                     break;
             }
 

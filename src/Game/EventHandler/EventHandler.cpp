@@ -1058,6 +1058,10 @@ void CEventHandler::ComputeVehicleCollisionResponse(CEvent *pEvent, CTask *pTask
             {
                 fImpMag = CEventVehicleCollision::ms_fMaxPlayerImpulse;
             }
+            // the PS2 compares the impulse with the low damage threshold here, nothing depending on it (0x3F0F2C)
+            int iUnused = 0;
+            if (fImpMag > CEventVehicleCollision::ms_fLowDamageImpulseThreshold)
+                iUnused = 1;
             m_pTaskEventResponse = new CTaskComplexHitPedWithCar(pVehicle, fImpMag);
         }
         else
@@ -2113,10 +2117,6 @@ void CEventHandler::ComputePersonalityResponseToDamage(CEventDamage *pEventDamag
     const int iTaskType = pEventDamage->GetResponseTaskType();
     switch (iTaskType)
     {
-    case CTaskTypes::TASK_NONE:
-    case CTaskTypes::TASK_SIMPLE_BE_DAMAGED:
-        m_pTaskEventResponse = NULL;
-        break;
     case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT:
         if (IsKillTaskAppropriate(m_pPed, (CPed *)pInflictor, *pEventDamage))
         {
@@ -2197,6 +2197,13 @@ void CEventHandler::ComputePersonalityResponseToDamage(CEventDamage *pEventDamag
         break;
     case CTaskTypes::TASK_COMPLEX_DIVE_FROM_ATTACHED_ENTITY_AND_GET_UP:
         m_pTaskEventResponse = new CTaskComplexDiveFromAttachedEntityAndGetUp(0);
+        break;
+    // here, each with its own store, on the PS2 (0x3F4A3C)
+    case CTaskTypes::TASK_NONE:
+        m_pTaskEventResponse = NULL;
+        break;
+    case CTaskTypes::TASK_SIMPLE_BE_DAMAGED:
+        m_pTaskEventResponse = NULL;
         break;
     case CTaskTypes::TASK_SIMPLE_DUCK:
         if (m_pPed->GetPedIntelligence()->GetTaskDuck(true) == NULL)
@@ -4232,8 +4239,10 @@ void CEventHandler::ComputeVehicleOnFireResponse(CEvent *pEvent, CTask *pTaskAct
         if ((pVehicleOnFire->GetStatus() == STATUS_WRECKED || pVehicleOnFire->m_nHealth <= 0.0f) &&
             m_pPed->m_nPedFlags.bInVehicle && m_pPed->m_pMyVehicle == pVehicleOnFire)
         {
-            // PC tests m_pMyVehicle, as ComputeVehicleDiedResponse does, where Android tests the burning vehicle
-            if (m_pPed->m_pMyVehicle && (m_pPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
+            // PC tests m_pMyVehicle, as ComputeVehicleDiedResponse does, where Android tests the burning vehicle;
+            // the PS2 tests bInVehicle again first (0x3FA984)
+            if (m_pPed->m_nPedFlags.bInVehicle && m_pPed->m_pMyVehicle &&
+                (m_pPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
                                          m_pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE))
             {
                 ComputeKnockOffBikeResponse(pEvent, pTaskActive, pTaskActiveSimplest);

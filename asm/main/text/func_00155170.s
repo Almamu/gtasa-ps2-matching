@@ -98,7 +98,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 55438 001552B8 400995C7 */  lwc1       $f21, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5543C 001552BC D823090C */  jal        GetPad__4CPadFi
     /* 55440 001552C0 FF004432 */   andi      $a0, $s2, 0xFF
-    /* 55444 001552C4 E423090C */  jal        func_00248F90
+    /* 55444 001552C4 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 55448 001552C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 5544C 001552CC 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 55450 001552D0 3F1C0300 */  dsra32     $v1, $v1, 16

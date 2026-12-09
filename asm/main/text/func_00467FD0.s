@@ -297,7 +297,7 @@ glabel ProcessControlInput__15CTaskSimpleSwimFP10CPlayerPed
     /* 368554 004683D4 748580C7 */  lwc1       $f0, %gp_rel(D_00663764)($gp)
     /* 368558 004683D8 180040E4 */  swc1       $f0, 0x18($v0)
   .L004683DC:
-    /* 36855C 004683DC B49E060C */  jal        func_001A7AD0
+    /* 36855C 004683DC B49E060C */  jal        ControlButtonSprint__10CPlayerPedF11eSprintType
     /* 368560 004683E0 03000524 */   addiu     $a1, $zero, 0x3
     /* 368564 004683E4 3F010010 */  b          .L004688E4
     /* 368568 004683E8 0A004486 */   lh        $a0, 0xA($s2)
@@ -627,7 +627,7 @@ glabel ProcessControlInput__15CTaskSimpleSwimFP10CPlayerPed
   .L0046888C:
     /* 368A0C 0046888C 2D202002 */  daddu      $a0, $s1, $zero
   .L00468890:
-    /* 368A10 00468890 B49E060C */  jal        func_001A7AD0
+    /* 368A10 00468890 B49E060C */  jal        ControlButtonSprint__10CPlayerPedF11eSprintType
     /* 368A14 00468894 02000524 */   addiu     $a1, $zero, 0x2
     /* 368A18 00468898 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 368A1C 0046889C 00088344 */  mtc1       $v1, $f1

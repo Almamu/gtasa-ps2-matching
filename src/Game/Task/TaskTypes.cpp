@@ -48,8 +48,9 @@ void CTaskCategories::IsKillPedTask(const CTask *pTask, bool &bIsKillPedTask, bo
     const int iTaskType = pTask->GetTaskType();
     switch (iTaskType)
     {
-    case CTaskTypes::TASK_SIMPLE_FIGHT_CTRL:
+    // The PS2 tests 1021, 1019, 1020 (0x4781A0)
     case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
+    case CTaskTypes::TASK_SIMPLE_FIGHT_CTRL:
     case CTaskTypes::TASK_SIMPLE_THROW_CTRL:
         bIsKillPedTask = true;
         break;

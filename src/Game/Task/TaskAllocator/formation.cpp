@@ -477,8 +477,7 @@ void CFormation::DistributeDestinations_PedsToAttack(CPedList *pPedList)
     }
 
     Int32 MaxAttackersPerTarget = CMaths::Ceil((float)pPedList->m_nMembers / m_DestinationPeds.m_nMembers);
-    if (MaxAttackersPerTarget < 2)
-        MaxAttackersPerTarget = 2;
+    MaxAttackersPerTarget = MAX(2, MaxAttackersPerTarget);
 
     for (Int32 C = 0; C < m_DestinationPeds.m_nMembers; C++)
     {

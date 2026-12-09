@@ -129,7 +129,7 @@ glabel func_0013D810
     /* 3DB4C 0013D9CC 000002AE */  sw         $v0, 0x0($s0)
   .L0013D9D0:
     /* 3DB50 0013D9D0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3DB54 0013D9D4 5CF3040C */  jal        func_0013CD70
+    /* 3DB54 0013D9D4 5CF3040C */  jal        Update__7CWeaponFP4CPed
     /* 3DB58 0013D9D8 2D280000 */   daddu     $a1, $zero, $zero
     /* 3DB5C 0013D9DC 7000013C */  lui        $at, %hi(D_006FE689)
     /* 3DB60 0013D9E0 7000033C */  lui        $v1, %hi(D_006FE7B0)

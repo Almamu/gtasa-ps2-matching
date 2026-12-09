@@ -1855,7 +1855,7 @@ CTask *CTaskComplexLeaveCarAsPassengerWait::CreateSubTask(const int iTaskType, C
         vForward *= fForward;
         vRight *= fRight;
         CVector vTarget;
-        vTarget.FromAdd(vRight, vForward);
+        vTarget.FromAdd(vForward, vRight);  // forward first on the PS2 (0x42BBA0)
         vTarget.FromAdd(pPed->GetPosition(), vTarget);
         p = new CTaskSimpleGoToPoint(PEDMOVE_WALK, vTarget, LEAVE_CAR_AS_PASSENGER_WAIT_TARGET_RADIUS, false, false);
         break;
@@ -3071,7 +3071,8 @@ bool CTaskSimpleCarDrive::ProcessPed(CPed *pPed)
 
     if (m_bDriveAnyCar && pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle && pPed->m_pMyVehicle != m_pTargetVehicle)
     {
-        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        if (m_pTargetVehicle)  // tested twice on the PS2 (0x42F4B0)
+            TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
         m_pTargetVehicle = pPed->m_pMyVehicle;
         if (m_pTargetVehicle)
             REGREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
@@ -3190,7 +3191,7 @@ bool CTaskSimpleCarDrive::ProcessPed(CPed *pPed)
     }
     else if (m_pTargetVehicle->IsPassenger(pPed))
     {
-        if (!m_bFirstTime && !m_bAddedPassengerAnim)
+        if (!m_bAddedPassengerAnim && !m_bFirstTime)  // in this order on the PS2 (0x42FB88)
         {
             if (m_pTargetVehicle->GetRideAnimData())
                 CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject,
@@ -3635,27 +3636,25 @@ void CTaskSimpleCarDrive::ProcessBopping(CPed *pPed, bool8 active)
         pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_CAR_SLOW_BE_DRAGGED_OUT_AND_STAND_UP))
         return;
 
-    if (pPed->m_pMyVehicle->GetBaseVehicleType() != VEHICLE_TYPE_CAR ||
-        pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE)
-        return;
-
-    if (pPed->GetCharCreatedBy() == MISSION_CHAR)
-        return;
-
-    if (IsBopping())
-        UpdateBopping();
-
+    // the bopping in the tests' arm on the PS2 (0x430F38)
+    if (pPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
+        pPed->m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_QUADBIKE && pPed->GetCharCreatedBy() != MISSION_CHAR)
     {
-        CVector camToPed = pPed->GetPosition() - TheCamera.GetPosition();
-        float distSqr = camToPed.MagnitudeSqr();
-        ProcessHeadBopping(pPed, active, distSqr);
-        ProcessArmBopping(pPed, active, distSqr);
-    }
+        if (IsBopping())
+            UpdateBopping();
 
-    if (IsBopping())
-    {
-        if (!m_isHeadBopActive && !m_isArmBopActive)
-            StopBopping();
+        {
+            CVector camToPed = pPed->GetPosition() - TheCamera.GetPosition();
+            float distSqr = camToPed.MagnitudeSqr();
+            ProcessHeadBopping(pPed, active, distSqr);
+            ProcessArmBopping(pPed, active, distSqr);
+        }
+
+        if (IsBopping())
+        {
+            if (!m_isHeadBopActive && !m_isArmBopActive)
+                StopBopping();
+        }
     }
 }
 

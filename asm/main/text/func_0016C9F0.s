@@ -495,7 +495,7 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6D2BC 0016D13C 00A88044 */  mtc1       $zero, $f21
     /* 6D2C0 0016D140 0A002012 */  beqz       $s1, .L0016D16C
     /* 6D2C4 0016D144 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6D2C8 0016D148 E423090C */  jal        func_00248F90
+    /* 6D2C8 0016D148 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 6D2CC 0016D14C 00000000 */   nop
     /* 6D2D0 0016D150 00088244 */  mtc1       $v0, $f1
     /* 6D2D4 0016D154 00000000 */  nop
@@ -2818,7 +2818,7 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6F4E4 0016F364 00C88044 */  mtc1       $zero, $f25
     /* 6F4E8 0016F368 0C002012 */  beqz       $s1, .L0016F39C
     /* 6F4EC 0016F36C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F4F0 0016F370 E423090C */  jal        func_00248F90
+    /* 6F4F0 0016F370 E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 6F4F4 0016F374 00000000 */   nop
     /* 6F4F8 0016F378 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 6F4FC 0016F37C 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -2938,7 +2938,7 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6F6A4 0016F524 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 6F6A8 0016F528 00C88244 */  mtc1       $v0, $f25
   .L0016F52C:
-    /* 6F6AC 0016F52C E423090C */  jal        func_00248F90
+    /* 6F6AC 0016F52C E423090C */  jal        GetSteeringLeftRight__4CPadFv
     /* 6F6B0 0016F530 00000000 */   nop
     /* 6F6B4 0016F534 00088244 */  mtc1       $v0, $f1
     /* 6F6B8 0016F538 00000000 */  nop
