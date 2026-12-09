@@ -1852,7 +1852,7 @@ glabel func_00599E90
     /* 49BA98 0059B918 6F010010 */  b          .L0059BED8
     /* 49BA9C 0059B91C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0059B920
-    /* 49BAA0 0059B920 C001140C */  jal        func_00500700
+    /* 49BAA0 0059B920 C001140C */  jal        PlayAnimScriptCommand__14CRunningScriptFi
     /* 49BAA4 0059B924 00000000 */   nop
     /* 49BAA8 0059B928 6B010010 */  b          .L0059BED8
     /* 49BAAC 0059B92C 2D100000 */   daddu     $v0, $zero, $zero

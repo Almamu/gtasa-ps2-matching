@@ -1847,9 +1847,9 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DB980 002DB800 FE170200 */  dsrl32     $v0, $v0, 31
     /* 1DB984 002DB804 0C004014 */  bnez       $v0, .L002DB838
     /* 1DB988 002DB808 00000000 */   nop
-    /* 1DB98C 002DB80C 6000023C */  lui        $v0, %hi(D_005FF960)
+    /* 1DB98C 002DB80C 6000023C */  lui        $v0, %hi(AmmoForWeapon_OnStreet)
     /* 1DB990 002DB810 40181000 */  sll        $v1, $s0, 1
-    /* 1DB994 002DB814 60F94224 */  addiu      $v0, $v0, %lo(D_005FF960)
+    /* 1DB994 002DB814 60F94224 */  addiu      $v0, $v0, %lo(AmmoForWeapon_OnStreet)
     /* 1DB998 002DB818 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DB99C 002DB81C 21104300 */  addu       $v0, $v0, $v1
     /* 1DB9A0 002DB820 00004694 */  lhu        $a2, 0x0($v0)
@@ -2021,9 +2021,9 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DBC00 002DBA80 00000000 */   nop
     /* 1DBC04 002DBA84 00000000 */  nop
   .L002DBA88:
-    /* 1DBC08 002DBA88 6000023C */  lui        $v0, %hi(D_005FF960)
+    /* 1DBC08 002DBA88 6000023C */  lui        $v0, %hi(AmmoForWeapon_OnStreet)
     /* 1DBC0C 002DBA8C 40181000 */  sll        $v1, $s0, 1
-    /* 1DBC10 002DBA90 60F94224 */  addiu      $v0, $v0, %lo(D_005FF960)
+    /* 1DBC10 002DBA90 60F94224 */  addiu      $v0, $v0, %lo(AmmoForWeapon_OnStreet)
     /* 1DBC14 002DBA94 21104300 */  addu       $v0, $v0, $v1
     /* 1DBC18 002DBA98 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DBC1C 002DBA9C 00004694 */  lhu        $a2, 0x0($v0)

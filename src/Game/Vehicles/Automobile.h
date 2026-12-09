@@ -323,7 +323,7 @@ public:
     virtual void BlowUpCarCutSceneNoExtras(bool bDontShakeCam, bool bDontSpawnStuff, bool bNoExplosion,
                                            bool bMakeSound);  // vtable 42
     virtual bool SetUpWheelColModel(CColModel *pColModel);  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce);  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce);  // vtable 44
     virtual bool IsRoomForPedToLeaveCar(uint32 nDoor, CVector *pvecCarJackOffset);  // vtable 45
     virtual void SetupSuspensionLines();  // vtable 48
     virtual CVector AddMovingCollisionSpeed(CVector &vecOffset);  // vtable 49

@@ -159,7 +159,7 @@ glabel Process__11CTheScriptsFv
     /* FA160 001F9FE0 00000000 */   nop
     /* FA164 001F9FE4 D467120C */  jal        ProcessAllSearchLights__11CTheScriptsFv
     /* FA168 001F9FE8 00000000 */   nop
-    /* FA16C 001F9FEC 7443130C */  jal        func_004D0DD0
+    /* FA16C 001F9FEC 7443130C */  jal        ProcessWaitingForScriptBrainArray__11CTheScriptsFv
     /* FA170 001F9FF0 00000000 */   nop
     /* FA174 001F9FF4 74048393 */  lbu        $v1, %gp_rel(D_0066B664)($gp)
     /* FA178 001F9FF8 03006018 */  blez       $v1, .L001FA008

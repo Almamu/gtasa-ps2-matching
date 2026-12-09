@@ -2264,8 +2264,8 @@ float CHud::DrawFadeState(DRAW_FADE_STATE flag, RwBool change)
 
     switch (state)
     {
+    case ZONE_FORCE_ON:  // tested after ZONE_OFF (0x2B0504)
     case ZONE_OFF:
-    case ZONE_FORCE_ON:
         break;
     default:
         switch (state)

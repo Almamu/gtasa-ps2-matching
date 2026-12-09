@@ -115,7 +115,7 @@ public:
     virtual void RemoveRefsToVehicle(CEntity *pEntity);  // vtable 40
     virtual void BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene);  // vtable 41
     virtual bool SetUpWheelColModel(CColModel *pColModel);  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce);  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce);  // vtable 44
     virtual void DoBurstAndSoftGroundRatios();  // vtable 52
     virtual bool IsRoomForPedToLeaveCar(uint32 nDoor, CVector *pvecCarJackOffset);  // vtable 45
     virtual void ProcessDrivingAnims(CPed *pPed, bool8 playRadioAnim);  // vtable 46

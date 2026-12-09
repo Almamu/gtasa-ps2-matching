@@ -249,9 +249,9 @@ int32 CStuntJumpManager::AddOne(const CBoundBox &r_bbStart, const CBoundBox &r_b
     p_newStuntJump->m_bbStart = r_bbStart;
     p_newStuntJump->m_bbEnd = r_bbEnd;
     p_newStuntJump->m_vecCamera = r_vecCamera;
-    p_newStuntJump->m_iScore = iScore;
-    p_newStuntJump->m_bPassed = false;
+    p_newStuntJump->m_bPassed = false;  // the flags first (0x50E3DC)
     p_newStuntJump->m_bFound = false;
+    p_newStuntJump->m_iScore = iScore;
 
     m_iNumJumps++;
 

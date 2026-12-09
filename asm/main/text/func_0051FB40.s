@@ -1292,7 +1292,7 @@ glabel func_0051FB40
     /* 420F6C 00520DEC E50343A0 */  sb         $v1, 0x3E5($v0)
     /* 420F70 00520DF0 C416828F */  lw         $v0, %gp_rel(Gang1__9CGangWars)($gp)
     /* 420F74 00520DF4 0817848F */  lw         $a0, %gp_rel(pDriveByCar)($gp)
-    /* 420F78 00520DF8 6C12070C */  jal        func_001C49B0
+    /* 420F78 00520DF8 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* 420F7C 00520DFC 0E004524 */   addiu     $a1, $v0, 0xE
     /* 420F80 00520E00 0817828F */  lw         $v0, %gp_rel(pDriveByCar)($gp)
     /* 420F84 00520E04 6804428C */  lw         $v0, 0x468($v0)

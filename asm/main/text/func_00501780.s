@@ -2214,7 +2214,7 @@ glabel func_00501780
     /* 403880 00503700 2D100000 */   daddu     $v0, $zero, $zero
     /* 403884 00503704 00000000 */  nop
   jlabel .L00503708
-    /* 403888 00503708 C001140C */  jal        func_00500700
+    /* 403888 00503708 C001140C */  jal        PlayAnimScriptCommand__14CRunningScriptFi
     /* 40388C 0050370C 00000000 */   nop
     /* 403890 00503710 71030010 */  b          .L005044D8
     /* 403894 00503714 2D100000 */   daddu     $v0, $zero, $zero
@@ -2363,7 +2363,7 @@ glabel func_00501780
     /* 403AC8 00503948 1C02B5E7 */  swc1       $f21, 0x21C($sp)
     /* 403ACC 0050394C 7000013C */  lui        $at, %hi(D_006FE0EC)
     /* 403AD0 00503950 ECE0278C */  lw         $a3, %lo(D_006FE0EC)($at)
-    /* 403AD4 00503954 C438140C */  jal        func_0050E310
+    /* 403AD4 00503954 C438140C */  jal        AddOne__17CStuntJumpManagerFRC9CBoundBoxRC9CBoundBoxRC7CVectori
     /* 403AD8 00503958 2002B4E7 */   swc1      $f20, 0x220($sp)
     /* 403ADC 0050395C DE020010 */  b          .L005044D8
     /* 403AE0 00503960 2D100000 */   daddu     $v0, $zero, $zero

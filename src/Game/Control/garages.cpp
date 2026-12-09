@@ -169,7 +169,8 @@ void CGarages::Update()
 
     if ((CTimer::m_FrameCounter & GARAGE_TIDY_FRAME_MASK) == GARAGE_TIDY_FRAME)
     {
-        if (++GarageToBeTidied >= MAX_NUM_GARAGES)
+        GarageToBeTidied++;  // read back (0x2E2E00)
+        if (GarageToBeTidied >= MAX_NUM_GARAGES)
             GarageToBeTidied = 0;
         if (aGarages[GarageToBeTidied].Type != CGarage::GARAGE_NONE)
         {
@@ -2541,12 +2542,12 @@ void CGarage::TidyUpGarageClose()
 {
     CVehiclePool &pool = CPools::GetVehiclePool();
     CVehicle *pVeh;
-    int32 i = pool.GetSize();
+    int32 i;
     Int32 ColSphere;
     CVector Center;
     bool bRemove;
 
-    while (--i)
+    for (i = pool.GetSize() - 1; i != 0; i--)  // (0x2E9EFC)
     {
         pVeh = pool.GetSlot(i);
         if (pVeh &&
@@ -2557,7 +2558,11 @@ void CGarage::TidyUpGarageClose()
             {
                 bRemove = false;
 
-                if (State != GSTATE_CLOSED)
+                if (State == GSTATE_CLOSED)
+                {
+                    bRemove = true;
+                }
+                else
                 {
                     CColModel *pColModel = &pVeh->GetColModel();
                     CCollisionData *pColData = pColModel->GetCollisionData();
@@ -2569,10 +2574,6 @@ void CGarage::TidyUpGarageClose()
                         if (!IsPointInsideGarage(Center, pColData->GetSphere(ColSphere).m_fRadius))
                             bRemove = true;
                     }
-                }
-                else
-                {
-                    bRemove = true;
                 }
 
                 if (bRemove)

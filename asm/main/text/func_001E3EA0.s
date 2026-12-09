@@ -337,7 +337,7 @@ glabel func_001E3EA0
     /* E44E8 001E4368 2D300000 */  daddu      $a2, $zero, $zero
     /* E44EC 001E436C 01000724 */  addiu      $a3, $zero, 0x1
     /* E44F0 001E4370 2D400000 */  daddu      $t0, $zero, $zero
-    /* E44F4 001E4374 6C12070C */  jal        func_001C49B0
+    /* E44F4 001E4374 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* E44F8 001E4378 63000924 */   addiu     $t1, $zero, 0x63
     /* E44FC 001E437C A4F20F0C */  jal        __nw__5CTaskFUi
     /* E4500 001E4380 24000424 */   addiu     $a0, $zero, 0x24

@@ -608,7 +608,7 @@ glabel ProcessThrust__18CTaskSimpleJetPackFP4CPed
     /* 3CCD50 004CCBD0 14002DC6 */  lwc1       $f13, 0x14($s1)
     /* 3CCD54 004CCBD4 34010426 */  addiu      $a0, $s0, 0x134
     /* 3CCD58 004CCBD8 00008244 */  mtc1       $v0, $f0
-    /* 3CCD5C 004CCBDC 207C150C */  jal        func_0055F080
+    /* 3CCD5C 004CCBDC 207C150C */  jal        UpdateJetPack__17CAEPedAudioEntityFff
     /* 3CCD60 004CCBE0 20038046 */   cvt.s.w   $f12, $f0
     /* 3CCD64 004CCBE4 4000BFDF */  ld         $ra, 0x40($sp)
     /* 3CCD68 004CCBE8 0000B4C7 */  lwc1       $f20, 0x0($sp)

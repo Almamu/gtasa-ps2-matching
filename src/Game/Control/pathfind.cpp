@@ -1750,42 +1750,36 @@ bool CPathFind::ThisNodeWillLeadIntoADeadEnd(CPathNode *pToNode, CPathNode *pFro
                 ThePaths.pAdjacentNodes[pToNode->Address.GetRegion()][pToNode->IndexAdjacentNodes + Neighbour];
 
             if (IsRegionLoaded(Candidate))
-            {
                 pCandidate = FindNodePointer(Candidate);
-                if (pCandidate && pCandidate != pFromNode)
+            if (pCandidate && pCandidate != pFromNode)  // tested outside (0x1EA7C8)
+            {
+                switch (pCandidate->SpecialFunction)
                 {
-                    switch (pCandidate->SpecialFunction)
-                    {
-                    case CPathNode::SPECIAL_PARKING_PARALLEL:
-                    case CPathNode::SPECIAL_PARKING_PERPENDICULAR:
-                    case CPathNode::SPECIAL_VALET:
-                    case CPathNode::SPECIAL_NIGHTCLUB:
-                    case CPathNode::SPECIAL_DELIVERIES:
-                    case CPathNode::SPECIAL_VALET_UNLOAD:
-                    case CPathNode::SPECIAL_NIGHTCLUB_UNLOAD:
-                    case CPathNode::SPECIAL_DRIVE_THROUGH:
-                    case CPathNode::SPECIAL_DRIVE_THROUGH_WINDOW:
-                    case CPathNode::SPECIAL_DELIVERIES_UNLOAD:
-                        break;
-                    default:
-                        if (pSuccessFullCandidate)
-                            return false;
-                        pSuccessFullCandidate = pCandidate;
-                        break;
-                    }
+                case CPathNode::SPECIAL_PARKING_PARALLEL:
+                case CPathNode::SPECIAL_PARKING_PERPENDICULAR:
+                case CPathNode::SPECIAL_VALET:
+                case CPathNode::SPECIAL_NIGHTCLUB:
+                case CPathNode::SPECIAL_DELIVERIES:
+                case CPathNode::SPECIAL_VALET_UNLOAD:
+                case CPathNode::SPECIAL_NIGHTCLUB_UNLOAD:
+                case CPathNode::SPECIAL_DRIVE_THROUGH:
+                case CPathNode::SPECIAL_DRIVE_THROUGH_WINDOW:
+                case CPathNode::SPECIAL_DELIVERIES_UNLOAD:
+                    break;
+                default:
+                    if (pSuccessFullCandidate)
+                        return false;
+                    pSuccessFullCandidate = pCandidate;
+                    break;
                 }
             }
         }
 
-        if (pSuccessFullCandidate)
-        {
-            pFromNode = pToNode;
-            pToNode = pSuccessFullCandidate;
-        }
-        else
-        {
+        if (!pSuccessFullCandidate)
             return true;
-        }
+
+        pFromNode = pToNode;
+        pToNode = pSuccessFullCandidate;
     }
 }
 

@@ -53,7 +53,7 @@ dlabel __vt__4CBmx
     /* 55D97C 0065D7FC 20E23D00 */ .word BlowUpCar__4CBmxFP7CEntityUc
     /* 55D980 0065D800 00231600 */ .word BlowUpCarCutSceneNoExtras__8CVehicleFbbbb
     /* 55D984 0065D804 30E23D00 */ .word SetUpWheelColModel__4CBmxFP9CColModel
-    /* 55D988 0065D808 40E23D00 */ .word func_003DE240
+    /* 55D988 0065D808 40E23D00 */ .word BurstTyre__4CBmxFUcb
     /* 55D98C 0065D80C 70E23200 */ .word IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
     /* 55D990 0065D810 80C23D00 */ .word func_003DC280
     /* 55D994 0065D814 00FE3200 */ .word GetRideAnimData__5CBikeFv

@@ -557,7 +557,7 @@ glabel func_001E3460
     /* E3DD4 001E3C54 0C01A0C7 */  lwc1       $f0, 0x10C($sp)
     /* E3DD8 001E3C58 480040E6 */  swc1       $f0, 0x48($s2)
     /* E3DDC 001E3C5C 1001A0C7 */  lwc1       $f0, 0x110($sp)
-    /* E3DE0 001E3C60 6C12070C */  jal        func_001C49B0
+    /* E3DE0 001E3C60 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* E3DE4 001E3C64 4C0040E6 */   swc1      $f0, 0x4C($s2)
     /* E3DE8 001E3C68 1400248E */  lw         $a0, 0x14($s1)
     /* E3DEC 001E3C6C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix

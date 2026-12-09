@@ -762,7 +762,7 @@ glabel DoInternalProcessing__13CCarGeneratorFv
     /* 195B18 00295998 2D300000 */  daddu      $a2, $zero, $zero
     /* 195B1C 0029599C 2D380000 */  daddu      $a3, $zero, $zero
     /* 195B20 002959A0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 195B24 002959A4 6C12070C */  jal        func_001C49B0
+    /* 195B24 002959A4 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* 195B28 002959A8 63000924 */   addiu     $t1, $zero, 0x63
     /* 195B2C 002959AC 00000000 */  nop
   .L002959B0:

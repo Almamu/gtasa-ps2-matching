@@ -2849,10 +2849,10 @@ bool CBike::SetUpWheelColModel(CColModel *pColModel)
     return true;
 }
 
-bool CBike::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
+void CBike::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
 {
     if (m_nVehicleFlags.bTyresDontBurst || m_nPhysicalFlags.bRenderScorched)
-        return false;
+        return;
 
     switch (nWheelPieceType)
     {
@@ -2864,7 +2864,6 @@ bool CBike::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
         break;
     }
 
-    bool bBurstTyre = false;
     if (m_nWheelStatus[nWheelPieceType] == DT_WHEEL_INTACT)
     {
         m_nWheelStatus[nWheelPieceType] = DT_WHEEL_BURST;
@@ -2882,7 +2881,6 @@ bool CBike::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
                                GetMatrix().GetRight(),
                            GetMatrix().GetForward());
         }
-        bBurstTyre = true;
     }
 
     // original bug: the switch above made the wheel's piece type a wheel index (0 or 1), so the piece-type tests
@@ -2917,7 +2915,6 @@ bool CBike::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
         }
     }
 
-    return bBurstTyre;
 }
 
 // PC tests the wheel status with ifs (the original compares with 2 then 1, where a switch decrements), casts the

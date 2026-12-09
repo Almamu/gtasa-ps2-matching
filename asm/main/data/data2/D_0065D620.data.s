@@ -53,7 +53,7 @@ dlabel __vt__8CTrailer
     /* 55D84C 0065D6CC A05A1500 */ .word func_00155AA0
     /* 55D850 0065D6D0 C0601500 */ .word func_001560C0
     /* 55D854 0065D6D4 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
-    /* 55D858 0065D6D8 F0671500 */ .word func_001567F0
+    /* 55D858 0065D6D8 F0671500 */ .word BurstTyre__11CAutomobileFUcb
     /* 55D85C 0065D6DC B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
     /* 55D860 0065D6E0 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55D864 0065D6E4 20DD1300 */ .word GetRideAnimData__8CVehicleFv

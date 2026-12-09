@@ -52,7 +52,7 @@ dlabel m_aCheatFunctions__6CCheat
     /* 54A808 0064A688 A0F35900 */ .word func_0059F3A0
     /* 54A80C 0064A68C 00F45900 */ .word GangLandCheat__6CCheatFv
     /* 54A810 0064A690 30F45900 */ .word NinjaCheat__6CCheatFv
-    /* 54A814 0064A694 20F55900 */ .word func_0059F520
+    /* 54A814 0064A694 20F55900 */ .word LoveConquersAllCheat__6CCheatFv
     /* 54A818 0064A698 D0F55900 */ .word AllCarsAreShitCheat__6CCheatFv
     /* 54A81C 0064A69C 20F65900 */ .word AllCarsAreGreatCheat__6CCheatFv
     /* 54A820 0064A6A0 00000000 */ .word 0x00000000

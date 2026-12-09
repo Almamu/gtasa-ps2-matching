@@ -267,7 +267,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482878 005826F8 2D30C002 */  daddu      $a2, $s6, $zero
     /* 48287C 005826FC 2D388002 */  daddu      $a3, $s4, $zero
     /* 482880 00582700 2D406002 */  daddu      $t0, $s3, $zero
-    /* 482884 00582704 480E160C */  jal        func_00583920
+    /* 482884 00582704 480E160C */  jal        PlayOneShotCollisionSound__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcfR7CVector
     /* 482888 00582708 06A30046 */   mov.s     $f12, $f20
     /* 48288C 0058270C 7A000010 */  b          .L005828F8
     /* 482890 00582710 00000000 */   nop
@@ -323,7 +323,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482950 005827D0 2D30C002 */  daddu      $a2, $s6, $zero
     /* 482954 005827D4 2D388002 */  daddu      $a3, $s4, $zero
     /* 482958 005827D8 2D406002 */  daddu      $t0, $s3, $zero
-    /* 48295C 005827DC 540F160C */  jal        func_00583D50
+    /* 48295C 005827DC 540F160C */  jal        PlayLoopingCollisionSound__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcfR7CVectorUc
     /* 482960 005827E0 06A30046 */   mov.s     $f12, $f20
     /* 482964 005827E4 44000010 */  b          .L005828F8
     /* 482968 005827E8 00000000 */   nop
@@ -355,7 +355,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 4829C8 00582848 2D388002 */  daddu      $a3, $s4, $zero
     /* 4829CC 0058284C 2D406002 */  daddu      $t0, $s3, $zero
     /* 4829D0 00582850 2D500000 */  daddu      $t2, $zero, $zero
-    /* 4829D4 00582854 540F160C */  jal        func_00583D50
+    /* 4829D4 00582854 540F160C */  jal        PlayLoopingCollisionSound__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcfR7CVectorUc
     /* 4829D8 00582858 06A30046 */   mov.s     $f12, $f20
     /* 4829DC 0058285C 26000010 */  b          .L005828F8
     /* 4829E0 00582860 00000000 */   nop
@@ -396,7 +396,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482A64 005828E4 2D30C002 */  daddu      $a2, $s6, $zero
     /* 482A68 005828E8 2D388002 */  daddu      $a3, $s4, $zero
     /* 482A6C 005828EC 2D406002 */  daddu      $t0, $s3, $zero
-    /* 482A70 005828F0 480E160C */  jal        func_00583920
+    /* 482A70 005828F0 480E160C */  jal        PlayOneShotCollisionSound__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcfR7CVector
     /* 482A74 005828F4 06A30046 */   mov.s     $f12, $f20
   .L005828F8:
     /* 482A78 005828F8 A000BFDF */  ld         $ra, 0xA0($sp)

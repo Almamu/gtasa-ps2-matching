@@ -16,7 +16,7 @@
 
 // a LOD distance stored as fixed point. libGTASA's rows put all of each `x / 64.0f` (the load, the conversion and the
 // multiply) at one column: a macro (#2777). real name unknown: named from what it does
-#define FX_DIV64(x) ((x) / FX_LOD_SCALE)
+#define FX_DIV64(x) ((int32)(x) / FX_LOD_SCALE)  // signed conversions (0x3CDA08)
 
 // in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
 RwIm3DVertex *g_pVertex3d;
@@ -860,7 +860,7 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
 
 bool8 FxEmitterBP_c::UpdateParticle(float deltaTime, FxEmitterPrt_c *prtPtr)
 {
-    deltaTime = (prtPtr->m_fxSysPtr->m_timeMult_ui16 / FX_MULT_SCALE) * deltaTime;
+    deltaTime = ((int32)prtPtr->m_fxSysPtr->m_timeMult_ui16 / FX_MULT_SCALE) * deltaTime;  // signed (0x3CCDBC)
 
     prtPtr->m_currLife += deltaTime;
 
@@ -898,10 +898,13 @@ bool8 FxEmitterBP_c::UpdateParticle(float deltaTime, FxEmitterPrt_c *prtPtr)
 
         if (movementInfo.hasUnderwaterInfo)
         {
-            if (!waterFound || prtPtr->m_pos.z > waterLevel)
+            if (waterFound)  // two returns (0x3CCF58, 0x3CCF70)
             {
-                return true;
+                if (prtPtr->m_pos.z > waterLevel)
+                    return true;
             }
+            else
+                return true;
         }
     }
 
@@ -912,14 +915,14 @@ bool8 FxEmitterBP_c::UpdateParticle(float deltaTime, FxEmitterPrt_c *prtPtr)
         {
             float d = prtPtr->m_randR / 128.0f;
             float rotSpeed = movementInfo.rot[0] + d * (movementInfo.rot[1] - movementInfo.rot[0]);
-            float rotFrame = deltaTime * rotSpeed * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
+            float rotFrame = rotSpeed * deltaTime * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
             prtPtr->m_currRot += rotFrame;
         }
         else
         {
             float d = (prtPtr->m_randR - 128.0f) / 128.0f;
             float rotSpeed = movementInfo.rot[2] + d * (movementInfo.rot[3] - movementInfo.rot[2]);
-            float rotFrame = deltaTime * rotSpeed * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
+            float rotFrame = rotSpeed * deltaTime * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
             prtPtr->m_currRot -= rotFrame;
         }
     }
@@ -927,14 +930,14 @@ bool8 FxEmitterBP_c::UpdateParticle(float deltaTime, FxEmitterPrt_c *prtPtr)
     {
         float d = prtPtr->m_randR / FX_PRT_MULT_SCALE;
         float rotSpeed = movementInfo.rot[0] + d * (movementInfo.rot[1] - movementInfo.rot[0]);
-        float rotFrame = deltaTime * rotSpeed * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
+        float rotFrame = rotSpeed * deltaTime * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
         prtPtr->m_currRot += rotFrame;
     }
     else if (movementInfo.rot[2] > 0.0f || movementInfo.rot[3] > 0.0f)
     {
         float d = prtPtr->m_randR / FX_PRT_MULT_SCALE;
         float rotSpeed = movementInfo.rot[2] + d * (movementInfo.rot[3] - movementInfo.rot[2]);
-        float rotFrame = deltaTime * rotSpeed * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
+        float rotFrame = rotSpeed * deltaTime * prtPtr->m_multRot / FX_PRT_MULT_SCALE;
         prtPtr->m_currRot -= rotFrame;
     }
 
@@ -1011,36 +1014,32 @@ void FxEmitter_c::AddParticle(RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult
                                              &emissionInfo);
 
     RwMatrix wldMat;
-    RwMatrix *pWldMat = &wldMat;
     RwMatrix compositeMat;
-    RwMatrix *pCompositeMat = &compositeMat;
     RwMatrix offsetMat;
-    RwMatrix *pOffsetMat = &offsetMat;
 
-    RwMatrixSetIdentityMacro(pOffsetMat);
-    pOffsetMat->pos.x = pos->x;
-    pOffsetMat->pos.y = pos->y;
-    pOffsetMat->pos.z = pos->z;
-    RwMatrixUpdate(pOffsetMat);
+    RwMatrixSetIdentityMacro(&offsetMat);
+    offsetMat.pos.x = pos->x;
+    offsetMat.pos.y = pos->y;
+    offsetMat.pos.z = pos->z;
+    RwMatrixUpdate(&offsetMat);
 
     if (m_fxSysPtr->m_parentMat == NULL)
     {
-        *pCompositeMat = *pOffsetMat;
+        compositeMat = offsetMat;
     }
     else
     {
-        RwMatrixMultiply(pCompositeMat, pOffsetMat, m_fxSysPtr->m_parentMat);
+        RwMatrixMultiply(&compositeMat, &offsetMat, m_fxSysPtr->m_parentMat);
     }
 
     RwMatrix rwMat;
-    RwMatrix *pRwMat = &rwMat;
-    m_bpPtr->GetRWMatrix(pRwMat);
-    RwMatrixMultiply(pWldMat, pRwMat, pCompositeMat);
+    m_bpPtr->GetRWMatrix(&rwMat);
+    RwMatrixMultiply(&wldMat, &rwMat, &compositeMat);
 
-    FxEmitterPrt_c *prtPtr = CreateParticle(&emissionInfo, pWldMat, vel, timeSince, fxMults, brightness, createLocal);
+    FxEmitterPrt_c *prtPtr = CreateParticle(&emissionInfo, &wldMat, vel, timeSince, fxMults, brightness, createLocal);
     if (prtPtr && zRot >= 0.0f)
     {
-        prtPtr->m_zRot = zRot * 0.5f;
+        prtPtr->m_zRot = zRot / 2.0f;  // div.s (0x3CD63C)
     }
 
 }
@@ -1053,35 +1052,31 @@ void FxEmitter_c::AddParticle(RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtM
                                              &emissionInfo);
 
     RwMatrix wldMat;
-    RwMatrix *pWldMat = &wldMat;
     RwMatrix compositeMat;
-    RwMatrix *pCompositeMat = &compositeMat;
     RwMatrix offsetMat;
-    RwMatrix *pOffsetMat = &offsetMat;
 
-    RwMatrixSetIdentityMacro(pOffsetMat);
-    *pOffsetMat = *mat;
-    RwMatrixUpdate(pOffsetMat);
+    RwMatrixSetIdentityMacro(&offsetMat);
+    offsetMat = *mat;
+    RwMatrixUpdate(&offsetMat);
 
     if (m_fxSysPtr->m_parentMat == NULL)
     {
-        *pCompositeMat = *pOffsetMat;
+        compositeMat = offsetMat;
     }
     else
     {
-        RwMatrixMultiply(pCompositeMat, pOffsetMat, m_fxSysPtr->m_parentMat);
+        RwMatrixMultiply(&compositeMat, &offsetMat, m_fxSysPtr->m_parentMat);
     }
 
 
     RwMatrix rwMat;
-    RwMatrix *pRwMat = &rwMat;
-    m_bpPtr->GetRWMatrix(pRwMat);
-    RwMatrixMultiply(pWldMat, pRwMat, pCompositeMat);
+    m_bpPtr->GetRWMatrix(&rwMat);
+    RwMatrixMultiply(&wldMat, &rwMat, &compositeMat);
 
-    FxEmitterPrt_c *prtPtr = CreateParticle(&emissionInfo, pWldMat, vel, timeSince, fxMults, brightness, createLocal);
+    FxEmitterPrt_c *prtPtr = CreateParticle(&emissionInfo, &wldMat, vel, timeSince, fxMults, brightness, createLocal);
     if (prtPtr && zRot >= 0.0f)
     {
-        prtPtr->m_zRot = zRot * 0.5f;
+        prtPtr->m_zRot = zRot / 2.0f;  // div.s (0x3CD63C)
     }
 
 }
@@ -1092,7 +1087,7 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
     m_bpPtr->m_fxInfoMan.ProcessEmissionInfo(currTime, deltaTime, m_fxSysPtr->m_bpPtr->m_length,
                                              m_fxSysPtr->m_useConstTime, &emissionInfo);
 
-    float rateMult = m_fxSysPtr->m_rateMult_ui16 / FX_MULT_SCALE;
+    float rateMult = (int32)m_fxSysPtr->m_rateMult_ui16 / FX_MULT_SCALE;  // signed (0x3CD9F4)
 
     float fadeRatio;
     float lodStart = FX_DIV64(((FxEmitterBP_c *)m_bpPtr)->m_lodStart_ui16);
@@ -1111,7 +1106,7 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
         fadeRatio = 1.0f - (m_fxSysPtr->m_distToCam - lodStart) / (lodEnd - lodStart);
     }
 
-    m_particleCount += rateMult * (fadeRatio * emissionInfo.count);
+    m_particleCount += rateMult * (emissionInfo.count * fadeRatio);
 
     if (CWeather::Wind < emissionInfo.weather[0] || CWeather::Wind > emissionInfo.weather[1])
     {
@@ -1129,30 +1124,27 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
     }
 
     RwMatrix wldMat;
-    RwMatrix *pWldMat = &wldMat;
     RwMatrix compositeMat;
-    RwMatrix *pCompositeMat = &compositeMat;
 
     RwMatrixUpdate(&m_fxSysPtr->m_offsetMat);
 
     if (m_fxSysPtr->m_parentMat == NULL)
     {
-        *pCompositeMat = m_fxSysPtr->m_offsetMat;
+        compositeMat = m_fxSysPtr->m_offsetMat;
     }
     else
     {
-        RwMatrixMultiply(pCompositeMat, &m_fxSysPtr->m_offsetMat, m_fxSysPtr->m_parentMat);
+        RwMatrixMultiply(&compositeMat, &m_fxSysPtr->m_offsetMat, m_fxSysPtr->m_parentMat);
     }
 
     RwMatrix rwMat;
-    RwMatrix *pRwMat = &rwMat;
-    m_bpPtr->GetRWMatrix(pRwMat);
-    RwMatrixMultiply(pWldMat, pRwMat, pCompositeMat);
+    m_bpPtr->GetRWMatrix(&rwMat);
+    RwMatrixMultiply(&wldMat, &rwMat, &compositeMat);
 
     for (int32 i = 0; i < (int32)m_particleCount; i++)
     {
         FxPrtMult_c fxMult;
-        CreateParticle(&emissionInfo, pWldMat, NULL, (i / m_particleCount) * deltaTime, &fxMult, 1.2f,
+        CreateParticle(&emissionInfo, &wldMat, NULL, (deltaTime * i) / m_particleCount, &fxMult, 1.2f,
                        m_fxSysPtr->m_createLocal);
     }
 

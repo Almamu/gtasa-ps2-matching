@@ -33,6 +33,6 @@ public:
     virtual void PreRender();  // vtable 17
     virtual float FindWheelWidth(bool bRear);  // vtable 63: end of Bmx.cpp, FAKEMATCH (#4396)
     virtual bool SetUpWheelColModel(CColModel *pColModel) { return false; }  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce) { return false; }  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce) {}  // vtable 44
     virtual void BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene);  // vtable 41: end of Bmx.cpp, FAKEMATCH (#4396)
 };

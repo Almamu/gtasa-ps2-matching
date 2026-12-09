@@ -130,7 +130,7 @@ glabel func_0051E4D0
     /* 41E804 0051E684 993E023C */  lui        $v0, (0x3E99999A >> 16)
     /* 41E808 0051E688 9A994234 */  ori        $v0, $v0, (0x3E99999A & 0xFFFF)
     /* 41E80C 0051E68C 00608244 */  mtc1       $v0, $f12
-    /* 41E810 0051E690 C088140C */  jal        func_00522300
+    /* 41E810 0051E690 C088140C */  jal        MakePlayerGainInfluenceInZone__9CGangWarsFf
     /* 41E814 0051E694 00000000 */   nop
     /* 41E818 0051E698 33004010 */  beqz       $v0, .L0051E768
     /* 41E81C 0051E69C 00000000 */   nop
@@ -252,7 +252,7 @@ glabel func_0051E4D0
     /* 41E9DC 0051E85C 993E023C */  lui        $v0, (0x3E99999A >> 16)
     /* 41E9E0 0051E860 9A994234 */  ori        $v0, $v0, (0x3E99999A & 0xFFFF)
     /* 41E9E4 0051E864 00608244 */  mtc1       $v0, $f12
-    /* 41E9E8 0051E868 C088140C */  jal        func_00522300
+    /* 41E9E8 0051E868 C088140C */  jal        MakePlayerGainInfluenceInZone__9CGangWarsFf
     /* 41E9EC 0051E86C 00000000 */   nop
     /* 41E9F0 0051E870 33004010 */  beqz       $v0, .L0051E940
     /* 41E9F4 0051E874 00000000 */   nop
@@ -368,7 +368,7 @@ glabel func_0051E4D0
     /* 41EB9C 0051EA1C 00000000 */   nop
     /* 41EBA0 0051EA20 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 41EBA4 0051EA24 00608244 */  mtc1       $v0, $f12
-    /* 41EBA8 0051EA28 C088140C */  jal        func_00522300
+    /* 41EBA8 0051EA28 C088140C */  jal        MakePlayerGainInfluenceInZone__9CGangWarsFf
     /* 41EBAC 0051EA2C 00000000 */   nop
     /* 41EBB0 0051EA30 01000424 */  addiu      $a0, $zero, 0x1
     /* 41EBB4 0051EA34 8C87140C */  jal        ReleasePedsInAttackWave__9CGangWarsFbb

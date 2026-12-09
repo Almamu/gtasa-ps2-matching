@@ -6320,13 +6320,13 @@ bool CAutomobile::SetUpWheelColModel(CColModel *pColModel)
     return true;
 }
 
-bool CAutomobile::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
+void CAutomobile::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
 {
     if (GetModelIndex() == MODEL_RHINO)
-        return false;
+        return;
 
     if (m_nVehicleFlags.bTyresDontBurst || m_nPhysicalFlags.bRenderScorched)
-        return false;
+        return;
 
     switch (nWheelPieceType)
     {
@@ -6366,10 +6366,9 @@ bool CAutomobile::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
                            GetMatrix().GetForward());
             m_nNoOfStaticFrames = 0;
         }
-        return true;
     }
 
-    return false;
+    return;
 }
 
 void CAutomobile::Fix()

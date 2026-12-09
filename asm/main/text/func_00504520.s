@@ -1896,7 +1896,7 @@ glabel func_00504520
     /* 406178 00505FF8 19010010 */  b          .L00506460
     /* 40617C 00505FFC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00506000
-    /* 406180 00506000 C001140C */  jal        func_00500700
+    /* 406180 00506000 C001140C */  jal        PlayAnimScriptCommand__14CRunningScriptFi
     /* 406184 00506004 00000000 */   nop
     /* 406188 00506008 15010010 */  b          .L00506460
     /* 40618C 0050600C 2D100000 */   daddu     $v0, $zero, $zero

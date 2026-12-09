@@ -13,6 +13,17 @@ typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
 #define RtQuatScale(o, i, s) (RwV3dScale(&(o)->imag, &(i)->imag, (s)), (o)->real = (i)->real * (s))
 #define RtQuatDot(a, b) (RwV3dDotProduct(&(a)->imag, &(b)->imag) + (a)->real * (b)->real)
 #define RtQuatModulusSquared(q) RtQuatDot((q), (q))
+/* RenderWare's macro form of RtQuatReciprocal (IKChain_c::MoveBonesToTarget inlines it, 4f9ff8) */
+#define RtQuatReciprocalMacro(qpQuat, qpIn) \
+    do { \
+        RwReal uTerm = RtQuatModulusSquared(qpIn); \
+        if (uTerm > ((RwReal)0)) { \
+            uTerm = ((RwReal)1) / uTerm; \
+            (qpQuat)->real = (qpIn)->real * uTerm; \
+            uTerm = -uTerm; \
+            RwV3dScale(&(qpQuat)->imag, &(qpIn)->imag, uTerm); \
+        } \
+    } while (0)
 
 /* the release build's quaternion to matrix conversion (UNVERIFIED: the expression order decides the code) */
 #define RtQuatUnitConvertToMatrixMacro(qpQuat, mpMatrix) \

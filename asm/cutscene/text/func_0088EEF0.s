@@ -356,7 +356,7 @@ glabel func_0088EEF0
     /* 1A68 0088F3E8 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1A6C 0088F3EC 608F090C */  jal        FindPlayerCoors__Fi
     /* 1A70 0088F3F0 FFFF0524 */   addiu     $a1, $zero, -0x1
-    /* 1A74 0088F3F4 702A0B0C */  jal        func_002CA9C0
+    /* 1A74 0088F3F4 702A0B0C */  jal        StreamZoneModels__10CStreamingFRC7CVector
     /* 1A78 0088F3F8 7000A427 */   addiu     $a0, $sp, 0x70
     /* 1A7C 0088F3FC 34EE090C */  jal        Resume__6CTimerFv
     /* 1A80 0088F400 00000000 */   nop

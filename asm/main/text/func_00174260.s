@@ -39,7 +39,7 @@ glabel func_00174260
     /* 74444 001742C4 2D380002 */  daddu      $a3, $s0, $zero
     /* 74448 001742C8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 7444C 001742CC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 74450 001742D0 101B120C */  jal        func_00486C40
+    /* 74450 001742D0 101B120C */  jal        AddWheelSpray__4Fx_cFP8CVehicle7CVectorUcUcf
     /* 74454 001742D4 01000824 */   addiu     $t0, $zero, 0x1
     /* 74458 001742D8 9D000010 */  b          .L00174550
     /* 7445C 001742DC 2D100000 */   daddu     $v0, $zero, $zero
@@ -130,7 +130,7 @@ glabel func_00174260
     /* 7459C 0017441C 2D302002 */  daddu      $a2, $s1, $zero
     /* 745A0 00174420 2D380002 */  daddu      $a3, $s0, $zero
     /* 745A4 00174424 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 745A8 00174428 AC20120C */  jal        func_004882B0
+    /* 745A8 00174428 AC20120C */  jal        AddWheelDust__4Fx_cFP8CVehicle7CVectorUcf
     /* 745AC 0017442C 2D284002 */   daddu     $a1, $s2, $zero
     /* 745B0 00174430 47000010 */  b          .L00174550
     /* 745B4 00174434 2D100000 */   daddu     $v0, $zero, $zero
@@ -173,7 +173,7 @@ glabel func_00174260
     /* 74640 001744C0 2D302002 */  daddu      $a2, $s1, $zero
     /* 74644 001744C4 2D380002 */  daddu      $a3, $s0, $zero
     /* 74648 001744C8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 7464C 001744CC 681F120C */  jal        func_00487DA0
+    /* 7464C 001744CC 681F120C */  jal        AddWheelSand__4Fx_cFP8CVehicle7CVectorUcf
     /* 74650 001744D0 2D284002 */   daddu     $a1, $s2, $zero
     /* 74654 001744D4 1E000010 */  b          .L00174550
     /* 74658 001744D8 2D100000 */   daddu     $v0, $zero, $zero
@@ -199,7 +199,7 @@ glabel func_00174260
     /* 746A4 00174524 2D380002 */  daddu      $a3, $s0, $zero
     /* 746A8 00174528 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 746AC 0017452C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 746B0 00174530 101B120C */  jal        func_00486C40
+    /* 746B0 00174530 101B120C */  jal        AddWheelSpray__4Fx_cFP8CVehicle7CVectorUcUcf
     /* 746B4 00174534 2D400000 */   daddu     $t0, $zero, $zero
     /* 746B8 00174538 05000010 */  b          .L00174550
     /* 746BC 0017453C 2D100000 */   daddu     $v0, $zero, $zero

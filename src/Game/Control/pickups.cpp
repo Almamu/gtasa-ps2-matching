@@ -1516,45 +1516,46 @@ void CPed::CreateDeadPedWeaponPickups()
     Int16 WeaponIndex;
     CVector PickUpCoors, Temp, Temp2;
 
-    if (m_nPedFlags.bInVehicle || m_nPedFlags.bDoesntDropWeaponsWhenDead)
-        return;
-
-    for (WeaponIndex = 0; WeaponIndex < 13; WeaponIndex++)
+    // no return block: the tests branch to the end (0x2DEB0C)
+    if (!m_nPedFlags.bInVehicle && !m_nPedFlags.bDoesntDropWeaponsWhenDead)
     {
-        if (m_WeaponSlots[WeaponIndex].m_eWeaponType != WEAPONTYPE_UNARMED &&
-            m_WeaponSlots[WeaponIndex].m_eWeaponType != WEAPONTYPE_DETONATOR &&
-            (m_WeaponSlots[WeaponIndex].m_nAmmoTotal != 0 || m_WeaponSlots[WeaponIndex].IsTypeMelee()))
+        for (WeaponIndex = 0; WeaponIndex < 13; WeaponIndex++)
         {
-            CreateDeadPedPickupCoors(&PickUpCoors.x, &PickUpCoors.y, &PickUpCoors.z);
-            PickUpCoors.z += 0.3f;
-
-            if (!CPickups::TryToMerge_WeaponType(
-                    PickUpCoors, m_WeaponSlots[WeaponIndex].m_eWeaponType, PICKUP_ONCE_TIMEOUT,
-                    MIN(m_WeaponSlots[WeaponIndex].m_nAmmoTotal,
-                        AmmoForWeapon_OnStreet[m_WeaponSlots[WeaponIndex].m_eWeaponType] / 2),
-                    false))
+            if (m_WeaponSlots[WeaponIndex].m_eWeaponType != WEAPONTYPE_UNARMED &&
+                m_WeaponSlots[WeaponIndex].m_eWeaponType != WEAPONTYPE_DETONATOR &&
+                (m_WeaponSlots[WeaponIndex].m_nAmmoTotal != 0 || m_WeaponSlots[WeaponIndex].IsTypeMelee()))
             {
-                if (!m_nPedFlags.bDeathPickupsPersist)
-                {
-                    CPickups::GenerateNewOne_WeaponType(
+                CreateDeadPedPickupCoors(&PickUpCoors.x, &PickUpCoors.y, &PickUpCoors.z);
+                PickUpCoors.z += 0.3f;
+
+                if (!CPickups::TryToMerge_WeaponType(
                         PickUpCoors, m_WeaponSlots[WeaponIndex].m_eWeaponType, PICKUP_ONCE_TIMEOUT,
                         MIN(m_WeaponSlots[WeaponIndex].m_nAmmoTotal,
                             AmmoForWeapon_OnStreet[m_WeaponSlots[WeaponIndex].m_eWeaponType] / 2),
-                        false, NULL);
-                }
-                else
+                        false))
                 {
-                    CPickups::GenerateNewOne_WeaponType(
-                        PickUpCoors, m_WeaponSlots[WeaponIndex].m_eWeaponType, PICKUP_ONCE_FOR_MISSION,
-                        MIN(m_WeaponSlots[WeaponIndex].m_nAmmoTotal,
-                            AmmoForWeapon_OnStreet[m_WeaponSlots[WeaponIndex].m_eWeaponType] / 2),
-                        false, NULL);
+                    if (!m_nPedFlags.bDeathPickupsPersist)
+                    {
+                        CPickups::GenerateNewOne_WeaponType(
+                            PickUpCoors, m_WeaponSlots[WeaponIndex].m_eWeaponType, PICKUP_ONCE_TIMEOUT,
+                            MIN(m_WeaponSlots[WeaponIndex].m_nAmmoTotal,
+                                AmmoForWeapon_OnStreet[m_WeaponSlots[WeaponIndex].m_eWeaponType] / 2),
+                            false, NULL);
+                    }
+                    else
+                    {
+                        CPickups::GenerateNewOne_WeaponType(
+                            PickUpCoors, m_WeaponSlots[WeaponIndex].m_eWeaponType, PICKUP_ONCE_FOR_MISSION,
+                            MIN(m_WeaponSlots[WeaponIndex].m_nAmmoTotal,
+                                AmmoForWeapon_OnStreet[m_WeaponSlots[WeaponIndex].m_eWeaponType] / 2),
+                            false, NULL);
+                    }
                 }
             }
         }
-    }
 
-    ClearWeapons();
+        ClearWeapons();
+    }
 }
 
 void CPed::CreateDeadPedPickupCoors(float *pResultX, float *pResultY, float *pResultZ)

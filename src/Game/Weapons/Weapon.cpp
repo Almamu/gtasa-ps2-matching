@@ -1120,15 +1120,14 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
                              ((CObject *)pTestEntityHealth)->m_pObjectInfo->m_fCollisionDamageMultiplier >= 0.5f)
                         bValidShot = true;
 
-                    if (pTestEntityHealth->GetIsTypeVehicle() &&
+                    // the PS2's BurstTyre returns nothing: a tyre that can't burst is tested here instead
+                    // (0x136E44-0x136EB4, null-checking pTestEntityHealth)
+                    if (pTestEntityHealth && pTestEntityHealth->GetIsTypeVehicle() &&
                         (!((CVehicle *)pTestEntityHealth)->m_nVehicleFlags.bCanBeDamaged ||
-                         ((CPhysical *)pTestEntityHealth)->m_nPhysicalFlags.bNotDamagedByBullets))
-                        bValidShot = false;
-
-                    if (pTestEntityHealth->GetIsTypeVehicle() &&
-                        pColPoint->GetPieceTypeB() >= COLPOINT_PIECETYPE_FRONTLEFTWHEEL &&
-                        pColPoint->GetPieceTypeB() <= COLPOINT_PIECETYPE_REARRIGHTWHEEL &&
-                        ((CVehicle *)pTestEntityHealth)->BurstTyre(pColPoint->GetPieceTypeB(), true) == false)
+                         ((CPhysical *)pTestEntityHealth)->m_nPhysicalFlags.bNotDamagedByBullets ||
+                         (pColPoint->GetPieceTypeB() >= COLPOINT_PIECETYPE_FRONTLEFTWHEEL &&
+                          pColPoint->GetPieceTypeB() <= COLPOINT_PIECETYPE_REARRIGHTWHEEL &&
+                          ((CVehicle *)pTestEntityHealth)->m_nVehicleFlags.bTyresDontBurst)))
                         bValidShot = false;
 
                     if (pTestEntityHealth->GetIsTypePed() &&
@@ -2258,6 +2257,7 @@ void CWeapon::DoTankDoomAiming(CEntity *pTankEntity, CEntity *pDriverEntity, CVe
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2808).
     // the DWARF has no vecShot, only ShotLength (Magnitude inlined once, at its own line)
     CVector vecShot = *pShotTarget - *pShotOrigin;
+    float ShotLength = vecShot.Magnitude();  // the PS2 takes it before the search (0x13BEC8)
 
     CWorld::FindObjectsInRange(*pShotOrigin, (*pShotTarget - *pShotOrigin).Magnitude(), true, &nNum,
                                MAX_AUTO_AIM_TARGETS - 1, ppResults, false, true, false, false, false);
@@ -2266,7 +2266,7 @@ void CWeapon::DoTankDoomAiming(CEntity *pTankEntity, CEntity *pDriverEntity, CVe
     // from +0x8a, the first instruction after this FindObjectsInRange call, which an r15c splice of this assignment
     // reproduces (Android's initialiser starts it at +0x16)
     BestDist = 10000.0f;
-    ShotGoingUpPerMeter = (pShotTarget->z - pShotOrigin->z) / vecShot.Magnitude();
+    ShotGoingUpPerMeter = (pShotTarget->z - pShotOrigin->z) / ShotLength;
 
     for (i = 0; i < nNum; i++)
     {
@@ -2279,7 +2279,7 @@ void CWeapon::DoTankDoomAiming(CEntity *pTankEntity, CEntity *pDriverEntity, CVe
                                           (pTankEntity->GetMatrix().ty - ppResults[i]->GetMatrix().ty) *
                                               (pTankEntity->GetMatrix().ty - ppResults[i]->GetMatrix().ty));
             VerticalDist = ABS(pTankEntity->GetMatrix().tz -
-                               (ppResults[i]->GetMatrix().tz + ShotGoingUpPerMeter * HorizontalDist));
+                               (ppResults[i]->GetMatrix().tz + HorizontalDist * ShotGoingUpPerMeter));
 
             if (VerticalDist * 3.0f < HorizontalDist)
             {
@@ -2288,7 +2288,7 @@ void CWeapon::DoTankDoomAiming(CEntity *pTankEntity, CEntity *pDriverEntity, CVe
                 if (CCollision::DistToLine(&FlatOrigin, &FlatTarget, &FlatPoint) <
                     ppResults[i]->GetBoundRadius() * 3.0f)
                 {
-                    Dist = CMaths::Sqrt(HorizontalDist * HorizontalDist + VerticalDist * VerticalDist);
+                    Dist = CMaths::Sqrt(VerticalDist * VerticalDist + HorizontalDist * HorizontalDist);
                     if (Dist < BestDist)
                     {
                         BestDist = Dist;

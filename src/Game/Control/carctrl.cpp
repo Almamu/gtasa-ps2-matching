@@ -1464,7 +1464,7 @@ void CCarCtrl::SetUpDriverAndPassengersForVehicle(CVehicle *pNewVehicle, Int32 C
         // conditional increment at 1931:15, the `+=`: an r15c splice of this text gives both, and Android's `if (f <
         // 0.125f) nPassengers++;` puts them at the condition's column. Was an RV note (rmt, rvn): the if was tried
         const float f = CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-        nPassengers += f < CAR_EXTRA_PASSENGER_CHANCE;
+        nPassengers += f < CAR_EXTRA_PASSENGER_CHANCE ? 1 : 0;  // branches (0x1C4AA0)
     }
     nPassengers = MIN(nPassengers, nMaxPassengers);
 
@@ -2610,7 +2610,7 @@ void CCarCtrl::SlowCarDownForOtherCar(CEntity *pEntity, CVehicle *pVehicle, floa
     OurFront.y = pVehicle->GetMatrix().yy;
     Length = CMaths::Sqrt(OurFront.x * OurFront.x + OurFront.y * OurFront.y);
 
-    if (Length != 0.0f)
+    if (Length)  // c.eq.s Length, 0 (0x1C85AC)
     {
         OurFront.x /= Length;
         OurFront.y /= Length;
@@ -2620,11 +2620,9 @@ void CCarCtrl::SlowCarDownForOtherCar(CEntity *pEntity, CVehicle *pVehicle, floa
         OurFront.x = 1.0f;
     }
 
-    DotPr = (pEntity->GetPosition().x - pVehicle->GetPosition().x) * OurFront.x +
-            (pEntity->GetPosition().y - pVehicle->GetPosition().y) * OurFront.y;
-
-    // Only cars ahead of us matter
-    if (DotPr < 0.0f)
+    // Only cars ahead of us matter (the PS2 keeps no dot product: 0x1C8684)
+    if ((pEntity->GetPosition().x - pVehicle->GetPosition().x) * OurFront.x +
+            (pEntity->GetPosition().y - pVehicle->GetPosition().y) * OurFront.y < 0.0f)
         return;
 
     OurFront.z = 0.0f;
@@ -2634,9 +2632,9 @@ void CCarCtrl::SlowCarDownForOtherCar(CEntity *pEntity, CVehicle *pVehicle, floa
     OurCarDX = OurFront.x * OriginalMaxSpeed;
     OurCarDY = OurFront.y * OriginalMaxSpeed;
 
-    HisFront = CVector(pEntity->GetMatrix().GetForward().x, pEntity->GetMatrix().GetForward().y, 0.0f);
+    HisFront = CVector(pEntity->GetMatrix().xy, pEntity->GetMatrix().yy, 0.0f);
     Length = CMaths::Sqrt(HisFront.x * HisFront.x + HisFront.y * HisFront.y);
-    if (Length != 0.0f)
+    if (Length)
     {
         HisFront.x /= Length;
         HisFront.y /= Length;
@@ -2659,7 +2657,7 @@ void CCarCtrl::SlowCarDownForOtherCar(CEntity *pEntity, CVehicle *pVehicle, floa
     {
         pVehicle->AutoPilot.SlowingDownForCar = true;
         pVehicle->AutoPilot.pObstructingEntity = pEntity;
-        REGREF(pEntity, &pVehicle->AutoPilot.pObstructingEntity);
+        REGREF(pVehicle->AutoPilot.pObstructingEntity, &pVehicle->AutoPilot.pObstructingEntity);
 
         if (CollisionT < 1.0f / OriginalMaxSpeed)
         {
@@ -4674,8 +4672,12 @@ void CCarCtrl::SwitchBetweenPhysicsAndGhost(CVehicle *pVehicle)
     if (!pVehicle->m_nPhysicalFlags.bDontLoadCollision || pVehicle->GetVehicleCreatedBy() != MISSION_VEHICLE)
         return;
 
-    if (pVehicle->GetVehicleType() == VEHICLE_TYPE_BOAT || pVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE ||
-        pVehicle->GetVehicleType() == VEHICLE_TYPE_HELI)
+    // one test each (0x1D0838)
+    if (pVehicle->GetVehicleType() == VEHICLE_TYPE_BOAT)
+        return;
+    if (pVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE)
+        return;
+    if (pVehicle->GetVehicleType() == VEHICLE_TYPE_HELI)
         return;
 
     if (pVehicle->GetStatus() == STATUS_PHYSICS)
@@ -9657,10 +9659,8 @@ void CCarCtrl::FindNodesThisCarIsNearestTo(CVehicle *pVeh, CNodeAddress &BestOld
 
     RegionMinX = MAX(0, RegionMinX);
     RegionMinY = MAX(0, RegionMinY);
-    if (RegionMaxX > NUM_PATH_MAP_AREA_X - 1)
-        RegionMaxX = NUM_PATH_MAP_AREA_X - 1;
-    if (RegionMaxY > NUM_PATH_MAP_AREA_Y - 1)
-        RegionMaxY = NUM_PATH_MAP_AREA_Y - 1;
+    RegionMaxX = MIN(NUM_PATH_MAP_AREA_X - 1, RegionMaxX);  // ?: stores (0x1E2E6C)
+    RegionMaxY = MIN(NUM_PATH_MAP_AREA_Y - 1, RegionMaxY);
 
     for (Int32 RegionX = RegionMinX; RegionX <= RegionMaxX; RegionX++)
     {

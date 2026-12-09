@@ -97,24 +97,24 @@ glabel func_00897330
     /* 9AF0 00897470 980A8427 */  addiu      $a0, $gp, %gp_rel(bFadeInAfterNextArrest__8CRestart)
     /* 9AF4 00897474 AC3A220C */  jal        func_0088EAB0
     /* 9AF8 00897478 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9AFC 0089747C 7C00043C */  lui        $a0, %hi(D_007C1858)
+    /* 9AFC 0089747C 7C00043C */  lui        $a0, %hi(ExtraHospitalRestartCoors__8CRestart)
     /* 9B00 00897480 0C000524 */  addiu      $a1, $zero, 0xC
     /* 9B04 00897484 AC3A220C */  jal        func_0088EAB0
-    /* 9B08 00897488 58188424 */   addiu     $a0, $a0, %lo(D_007C1858)
+    /* 9B08 00897488 58188424 */   addiu     $a0, $a0, %lo(ExtraHospitalRestartCoors__8CRestart)
     /* 9B0C 0089748C 9C0A8427 */  addiu      $a0, $gp, %gp_rel(ExtraHospitalRestartRadius__8CRestart)
     /* 9B10 00897490 AC3A220C */  jal        func_0088EAB0
     /* 9B14 00897494 04000524 */   addiu     $a1, $zero, 0x4
-    /* 9B18 00897498 A00A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC90)
+    /* 9B18 00897498 A00A8427 */  addiu      $a0, $gp, %gp_rel(ExtraHospitalRestartHeading__8CRestart)
     /* 9B1C 0089749C AC3A220C */  jal        func_0088EAB0
     /* 9B20 008974A0 04000524 */   addiu     $a1, $zero, 0x4
-    /* 9B24 008974A4 7C00043C */  lui        $a0, %hi(D_007C1868)
+    /* 9B24 008974A4 7C00043C */  lui        $a0, %hi(ExtraPoliceStationRestartCoors__8CRestart)
     /* 9B28 008974A8 0C000524 */  addiu      $a1, $zero, 0xC
     /* 9B2C 008974AC AC3A220C */  jal        func_0088EAB0
-    /* 9B30 008974B0 68188424 */   addiu     $a0, $a0, %lo(D_007C1868)
+    /* 9B30 008974B0 68188424 */   addiu     $a0, $a0, %lo(ExtraPoliceStationRestartCoors__8CRestart)
     /* 9B34 008974B4 A40A8427 */  addiu      $a0, $gp, %gp_rel(ExtraPoliceStationRestartRadius__8CRestart)
     /* 9B38 008974B8 AC3A220C */  jal        func_0088EAB0
     /* 9B3C 008974BC 04000524 */   addiu     $a1, $zero, 0x4
-    /* 9B40 008974C0 A80A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC98)
+    /* 9B40 008974C0 A80A8427 */  addiu      $a0, $gp, %gp_rel(ExtraPoliceStationRestartHeading__8CRestart)
     /* 9B44 008974C4 AC3A220C */  jal        func_0088EAB0
     /* 9B48 008974C8 04000524 */   addiu     $a1, $zero, 0x4
     /* 9B4C 008974CC 4000BFDF */  ld         $ra, 0x40($sp)

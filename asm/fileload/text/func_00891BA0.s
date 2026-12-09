@@ -123,7 +123,7 @@ glabel func_00891BA0
     /* 43D8 00891D58 040041E4 */  swc1       $f1, 0x4($v0)
     /* 43DC 00891D5C 080040E4 */  swc1       $f0, 0x8($v0)
     /* 43E0 00891D60 3001A78F */  lw         $a3, 0x130($sp)
-    /* 43E4 00891D64 C438140C */  jal        func_0050E310
+    /* 43E4 00891D64 C438140C */  jal        AddOne__17CStuntJumpManagerFRC9CBoundBoxRC9CBoundBoxRC7CVectori
     /* 43E8 00891D68 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 43EC 00891D6C 00000000 */  nop
   .L00891D70:

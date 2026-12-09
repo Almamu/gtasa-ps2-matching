@@ -834,9 +834,10 @@ void CGameLogic::RestorePlayerStuffDuringResurrection(CPlayerPed *pPlayerPed, CV
 
     pPlayerPed->SetAreaCode(AREA_MAIN_MAP);
 
-    // the PS2's has no police station flag and passes currArea, read back (0x2A21F8)
-    CGame::currArea = AREA_MAIN_MAP;
+    // the PS2's has no police station flag and passes currArea, read back (0x2A2204): stored as another type,
+    // after m_pLastEntryExit
     pPlayerPed->m_pLastEntryExit = NULL;
+    *(uint32 *)&CGame::currArea = AREA_MAIN_MAP;
     CEntryExitManager::ClearEntryExitStack();
     CStreaming::RemoveBuildingsNotInArea(CGame::currArea);
 

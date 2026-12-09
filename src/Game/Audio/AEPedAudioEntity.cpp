@@ -141,25 +141,29 @@ void CAEPedAudioEntity::UpdateJetPack(float fThrust, float fAngle)
     float fGasFrequency;
     float fRoarFrequency;
 
-    if (m_bJetPackOn && m_pJetPackGasSound && m_pJetPackThrustSound && m_pJetPackRoarSound)
+    if (m_bJetPackOn)
     {
-        if (fThrust > 0.5)
+        // a return for the sounds (0x55F0D0)
+        if (!m_pJetPackGasSound || !m_pJetPackThrustSound || !m_pJetPackRoarSound)
+            return;
+
+        if (fThrust > 0.5f)
         {
             m_fCurrentJetPackThrustVolume =
-                MIN(AE_PED_SOUND_STEP(AE_THRUST_INC) + m_fCurrentJetPackThrustVolume, AE_JETPACK_THRUST_MAX_VOLUME);
+                MIN(m_fCurrentJetPackThrustVolume + AE_PED_SOUND_STEP(AE_THRUST_INC), AE_JETPACK_THRUST_MAX_VOLUME);
             m_fCurrentJetPackGasVolume =
                 MAX(m_fCurrentJetPackGasVolume - AE_PED_SOUND_STEP(AE_GAS_DEC), AE_JETPACK_GAS_MIN_VOLUME);
             m_fCurrentJetPackRoarVolume =
-                MIN(AE_PED_SOUND_STEP(AE_ROAR_INC) + m_fCurrentJetPackRoarVolume, AE_JETPACK_ROAR_MAX_VOLUME);
+                MIN(m_fCurrentJetPackRoarVolume + AE_PED_SOUND_STEP(AE_ROAR_INC), AE_JETPACK_ROAR_MAX_VOLUME);
             m_fCurrentJetPackRoarFrequency =
-                MIN(AE_PED_SOUND_STEP(AE_ROAR_FREQ_INC) + m_fCurrentJetPackRoarFrequency, AE_JETPACK_ROAR_MAX_FREQ);
+                MIN(m_fCurrentJetPackRoarFrequency + AE_PED_SOUND_STEP(AE_ROAR_FREQ_INC), AE_JETPACK_ROAR_MAX_FREQ);
         }
         else
         {
             m_fCurrentJetPackThrustVolume =
                 MAX(m_fCurrentJetPackThrustVolume - AE_PED_SOUND_STEP(AE_THRUST_DEC), AE_JETPACK_THRUST_MIN_VOLUME);
             m_fCurrentJetPackGasVolume =
-                MIN(AE_PED_SOUND_STEP(AE_GAS_INC) + m_fCurrentJetPackGasVolume, AE_JETPACK_GAS_MAX_VOLUME);
+                MIN(m_fCurrentJetPackGasVolume + AE_PED_SOUND_STEP(AE_GAS_INC), AE_JETPACK_GAS_MAX_VOLUME);
             m_fCurrentJetPackRoarVolume =
                 MAX(m_fCurrentJetPackRoarVolume - AE_PED_SOUND_STEP(AE_ROAR_DEC), AE_JETPACK_ROAR_MIN_VOLUME);
             m_fCurrentJetPackRoarFrequency =
@@ -167,8 +171,8 @@ void CAEPedAudioEntity::UpdateJetPack(float fThrust, float fAngle)
         }
 
         fThrustFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_THRUST_FREQ_RANGE + AE_JETPACK_THRUST_MIN_FREQ;
-        fRoarFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_ROAR_FREQ_RANGE_ANGLE + 1.0f;
-        fGasFrequency = AE_JETPACK_GAS_MIN_FREQ;
+        fGasFrequency = AE_JETPACK_GAS_MIN_FREQ;  // before the roar's (0x55F28C)
+        fRoarFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_ROAR_FREQ_RANGE_ANGLE;  // 1 added at the use
 
         m_pJetPackThrustSound->SetEmittedVolume(m_fCurrentJetPackThrustVolume + AE_JETPACK_MASTER_VOLUME);
         m_pJetPackThrustSound->SetRelativeFrequency(fThrustFrequency);
@@ -177,7 +181,7 @@ void CAEPedAudioEntity::UpdateJetPack(float fThrust, float fAngle)
         m_pJetPackGasSound->SetRelativeFrequency(fGasFrequency);
 
         m_pJetPackRoarSound->SetEmittedVolume(m_fCurrentJetPackRoarVolume + AE_JETPACK_MASTER_VOLUME);
-        m_pJetPackRoarSound->SetRelativeFrequency(fRoarFrequency * m_fCurrentJetPackRoarFrequency);
+        m_pJetPackRoarSound->SetRelativeFrequency(m_fCurrentJetPackRoarFrequency * (1.0f + fRoarFrequency));
     }
 }
 

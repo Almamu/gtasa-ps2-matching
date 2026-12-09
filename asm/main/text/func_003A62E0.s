@@ -359,7 +359,7 @@ glabel func_003A62E0
     /* 2A6988 003A6808 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2A698C 003A680C B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 2A6990 003A6810 780782AF */  sw         $v0, %gp_rel(currArea__5CGame)($gp)
-    /* 2A6994 003A6814 84130B0C */  jal        func_002C4E10
+    /* 2A6994 003A6814 84130B0C */  jal        RemoveBuildingsNotInArea__10CStreamingFi
     /* 2A6998 003A6818 7807848F */   lw        $a0, %gp_rel(currArea__5CGame)($gp)
     /* 2A699C 003A681C D2050010 */  b          .L003A7F68
     /* 2A69A0 003A6820 2D100000 */   daddu     $v0, $zero, $zero

@@ -4270,7 +4270,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C4784 001C4604 2D38C000 */  daddu      $a3, $a2, $zero
     /* C4788 001C4608 2D400000 */  daddu      $t0, $zero, $zero
     /* C478C 001C460C 63000924 */  addiu      $t1, $zero, 0x63
-    /* C4790 001C4610 6C12070C */  jal        func_001C49B0
+    /* C4790 001C4610 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* C4794 001C4614 2DA80000 */   daddu     $s5, $zero, $zero
   .L001C4618:
     /* C4798 001C4618 9D00A012 */  beqz       $s5, .L001C4890
@@ -4280,7 +4280,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C47A8 001C4628 2D206002 */  daddu      $a0, $s3, $zero
     /* C47AC 001C462C 2D400000 */  daddu      $t0, $zero, $zero
     /* C47B0 001C4630 2D38C000 */  daddu      $a3, $a2, $zero
-    /* C47B4 001C4634 6C12070C */  jal        func_001C49B0
+    /* C47B4 001C4634 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* C47B8 001C4638 63000924 */   addiu     $t1, $zero, 0x63
     /* C47BC 001C463C 36006592 */  lbu        $a1, 0x36($s3)
     /* C47C0 001C4640 07FF0324 */  addiu      $v1, $zero, -0xF9
@@ -4440,7 +4440,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C49F4 001C4874 2D300000 */  daddu      $a2, $zero, $zero
     /* C49F8 001C4878 2D380000 */  daddu      $a3, $zero, $zero
     /* C49FC 001C487C 2D400000 */  daddu      $t0, $zero, $zero
-    /* C4A00 001C4880 6C12070C */  jal        func_001C49B0
+    /* C4A00 001C4880 6C12070C */  jal        SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
     /* C4A04 001C4884 63000924 */   addiu     $t1, $zero, 0x63
     /* C4A08 001C4888 9C0380A3 */  sb         $zero, %gp_rel(bCarIsBeingCreated__8CCarCtrl)($gp)
     /* C4A0C 001C488C 00000000 */  nop

@@ -968,8 +968,9 @@ void CCheat::LoveConquersAllCheat()
 
     if (m_aCheatsActive[LOVECONQUERSALL_CHEAT])
     {
-        Int32 Array[8] = {MODEL_BMYPIMP, MODEL_BFYPRO,  MODEL_HFYPRO,  MODEL_SWFOPRO,
-                          MODEL_SBFYPRO, MODEL_VWFYPRO, MODEL_VHFYPRO, -2};
+        // seven on the PS2, with no end mark (0x64A9B0)
+        Int32 Array[7] = {MODEL_BMYPIMP, MODEL_BFYPRO,  MODEL_HFYPRO,  MODEL_SWFOPRO,
+                          MODEL_SBFYPRO, MODEL_VWFYPRO, MODEL_VHFYPRO};
         CStreaming::StreamPedsIntoRandomSlots(Array);
 
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("gimpleg", "gimpleg", CLOTHES_TEX_EXTRA1);

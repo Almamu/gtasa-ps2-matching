@@ -2028,14 +2028,14 @@ Int32 CAERadioTrackManager::ChooseIdentIndex(Int8 Station)
         do
         {
             IdentIndex = CAEAudioUtility::GetRandomNumberInRange(gRadioIdents[Station][0], gRadioIdents[Station][1]);
+            bDuplicateTrack = FALSE;  // cleared first (0x569318); c.eq.s stat, 0
             if (Station == RS_MODERN_HIP_HOP && IdentIndex == AUDIO_TRACK_MH_ID_MH_001 &&
-                CStats::GetStatValue(STAT_PASSED_TRUTH2) == 0.0f)
+                !CStats::GetStatValue(STAT_PASSED_TRUTH2))
             {
                 bDuplicateTrack = TRUE;
                 continue;
             }
 
-            bDuplicateTrack = FALSE;
             for (i = 0; i < MIN(RADIO_IDENT_HISTORY_SIZE, gRadioIdents[Station][1] - gRadioIdents[Station][0] - 1); i++)
             {
                 if (IdentIndex == m_nIdentIndexHistory[Station][i])
@@ -2094,6 +2094,7 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndex(Int8 Station)
     UInt8 CurrentGameHours;
     Int32 DJBanterIndex = -1;
     int i;
+    Bool8 bDuplicateTrack = FALSE;  // the PS2's marks a played one (0x5694BC)
 
     // A pending special banter (bridge closed or open, news) comes first unless it played lately
     switch (m_nSpecialDJBanterPending)
@@ -2120,10 +2121,12 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndex(Int8 Station)
         {
             if (DJBanterIndex == m_nDJBanterIndexHistory[Station][i])
             {
-                DJBanterIndex = -1;
+                bDuplicateTrack = TRUE;
                 break;
             }
         }
+        if (bDuplicateTrack)
+            DJBanterIndex = -1;
     }
     if (DJBanterIndex == -1)
     {
@@ -2134,9 +2137,11 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndex(Int8 Station)
             // `== TRUE` or `== 1`), 3 bytes off at +c3, where PC has `test al, al`. `!= false` and `!= 0` give PC's
             // bytes too (djb, #3403)
             if (CGameLogic::LaRiotsActiveHere())
-                return ChooseDJBanterIndexFromList(RS_POLICE_BAND, gRadioDJBanterTN);
-            return ChooseDJBanterIndexFromList(RS_POLICE_BAND, gRadioDJBanterGN);
+                DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTN);
+            else
+                DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterGN);
         }
+        else
 
         if (CAEAudioUtility::ResolveProbability(0.6f) && CGame::currArea == AREA_MAIN_MAP)
         {
@@ -2162,28 +2167,27 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndex(Int8 Station)
             }
             else if (CWeather::ForecastWeather(WEATHER_FOGGY_SF, 3) && CAEAudioUtility::ResolveProbability(0.5f))
                 DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterWF);
-            if (DJBanterIndex != -1)
-                return DJBanterIndex;
-
-            if (CurrentGameHours >= 6 && CurrentGameHours < 9)
+            // no early returns: each step runs when the last found nothing (0x569808)
+            if (DJBanterIndex == -1)
             {
-                if (CAEAudioUtility::ResolveProbability(0.3f))
-                    DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTM);
+                if (CurrentGameHours >= 6 && CurrentGameHours < 9)
+                {
+                    if (CAEAudioUtility::ResolveProbability(0.3f))
+                        DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTM);
+                }
+                else if (CurrentGameHours >= 18 && CurrentGameHours < 21)
+                {
+                    if (CAEAudioUtility::ResolveProbability(0.3f))
+                        DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTE);
+                }
+                else if (CurrentGameHours >= 22 || CurrentGameHours < 3)
+                {
+                    if (CAEAudioUtility::ResolveProbability(0.3f))
+                        DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTN);
+                }
+                if (DJBanterIndex == -1)
+                    DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterGN);
             }
-            else if (CurrentGameHours >= 18 && CurrentGameHours < 21)
-            {
-                if (CAEAudioUtility::ResolveProbability(0.3f))
-                    DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTE);
-            }
-            else if (CurrentGameHours >= 22 || CurrentGameHours < 3)
-            {
-                if (CAEAudioUtility::ResolveProbability(0.3f))
-                    DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTN);
-            }
-            if (DJBanterIndex != -1)
-                return DJBanterIndex;
-
-            return ChooseDJBanterIndexFromList(Station, gRadioDJBanterGN);
         }
     }
     return DJBanterIndex;

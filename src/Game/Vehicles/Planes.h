@@ -109,7 +109,7 @@ public:
     void SetGearUp();
     void SetGearDown();
     virtual bool SetUpWheelColModel(CColModel *pColModel) { return false; }  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce) { return false; }  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce) {}  // vtable 44
     virtual void OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRatio,
                           bool bPlaySoundSample);  // vtable 27
     virtual void BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene);  // vtable 41

@@ -96,9 +96,9 @@ glabel func_002DC1F0
     /* 1DC4A0 002DC320 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1DC4A4 002DC324 0A006014 */  bnez       $v1, .L002DC350
     /* 1DC4A8 002DC328 00000000 */   nop
-    /* 1DC4AC 002DC32C 6000023C */  lui        $v0, %hi(D_005FF960)
+    /* 1DC4AC 002DC32C 6000023C */  lui        $v0, %hi(AmmoForWeapon_OnStreet)
     /* 1DC4B0 002DC330 40181000 */  sll        $v1, $s0, 1
-    /* 1DC4B4 002DC334 60F94224 */  addiu      $v0, $v0, %lo(D_005FF960)
+    /* 1DC4B4 002DC334 60F94224 */  addiu      $v0, $v0, %lo(AmmoForWeapon_OnStreet)
     /* 1DC4B8 002DC338 2D202002 */  daddu      $a0, $s1, $zero
     /* 1DC4BC 002DC33C 21104300 */  addu       $v0, $v0, $v1
     /* 1DC4C0 002DC340 00004694 */  lhu        $a2, 0x0($v0)

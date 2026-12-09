@@ -569,7 +569,7 @@ glabel func_003BB610
     /* 2BBF80 003BBE00 2D100000 */   daddu     $v0, $zero, $zero
     /* 2BBF84 003BBE04 00000000 */  nop
   jlabel .L003BBE08
-    /* 2BBF88 003BBE08 C001140C */  jal        func_00500700
+    /* 2BBF88 003BBE08 C001140C */  jal        PlayAnimScriptCommand__14CRunningScriptFi
     /* 2BBF8C 003BBE0C 00000000 */   nop
     /* 2BBF90 003BBE10 1F070010 */  b          .L003BDA90
     /* 2BBF94 003BBE14 2D100000 */   daddu     $v0, $zero, $zero

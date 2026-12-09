@@ -150,7 +150,7 @@ public:
     virtual void ProcessControlInputs(uint8 CtrlNum);  // vtable 24
     virtual void BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene);  // vtable 41
     virtual bool SetUpWheelColModel(CColModel *pColModel) { return false; }  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce) { return false; }  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce) {}  // vtable 44
     virtual void Fix();  // vtable 50
     virtual void SetupDamageAfterLoad();  // vtable 51
     virtual void ProcessFlyingCarStuff();  // vtable 68

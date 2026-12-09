@@ -172,7 +172,7 @@ void IKChain_c::MoveBonesToTarget()
             else
                 RtQuatConvertFromMatrix(&parentQuat, m_pPivotWldMat);
 
-            RtQuatReciprocal(&invParentQuat, &parentQuat);
+            RtQuatReciprocalMacro(&invParentQuat, &parentQuat);
 
             RwV3d relativeAxis;
             RtQuatTransformVectors(&relativeAxis, &rotAxis, 1, &invParentQuat);
@@ -304,8 +304,8 @@ void IKChain_c::SetupBones(int32 effectorBoneTag, RwV3d effectorVec, int32 pivot
 void IKChain_c::UpdateEntity(CEntity *pEntity)
 {
     m_pEntity = pEntity;
-    if (pEntity)
-        REGREF(pEntity, &m_pEntity);
+    if (m_pEntity)  // read back (0x4FA520)
+        REGREF(m_pEntity, &m_pEntity);
 }
 
 void IKChain_c::UpdateOffset(int32 offsetBoneTag, RwV3d offsetPos)

@@ -164,7 +164,7 @@ glabel func_002BFDC0
     /* 1C0160 002BFFE0 3000A427 */   addiu     $a0, $sp, 0x30
     /* 1C0164 002BFFE4 608F090C */  jal        FindPlayerCoors__Fi
     /* 1C0168 002BFFE8 FFFF0524 */   addiu     $a1, $zero, -0x1
-    /* 1C016C 002BFFEC 702A0B0C */  jal        func_002CA9C0
+    /* 1C016C 002BFFEC 702A0B0C */  jal        StreamZoneModels__10CStreamingFRC7CVector
     /* 1C0170 002BFFF0 3000A427 */   addiu     $a0, $sp, 0x30
     /* 1C0174 002BFFF4 00000000 */  nop
   .L002BFFF8:

@@ -446,19 +446,22 @@ void CVehicleRecording::SkipForwardInRecording(CVehicle *pCar, float Dist)
 {
     Int32 C;
     CVehicleStateEachFrame *pOldState, *pNewState;
-    bool bDone;
+    bool bDone = false;  // set first, and the end tests first (0x1F17F4)
 
     for (C = 0; C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar); C++)
         ;
 
-    bDone = false;
     pNewState = (CVehicleStateEachFrame *)&pPlaybackBuffer[C][PlaybackIndex[C]];
 
     while (!bDone)
     {
         if (Dist > 0.0f)
         {
-            if (PlaybackIndex[C] < PlaybackBufferSize[C] - sizeof(CVehicleStateEachFrame))
+            if (PlaybackIndex[C] >= PlaybackBufferSize[C] - sizeof(CVehicleStateEachFrame))
+            {
+                bDone = true;
+            }
+            else
             {
                 pOldState = (CVehicleStateEachFrame *)&pPlaybackBuffer[C][PlaybackIndex[C]];
                 PlaybackIndex[C] += sizeof(CVehicleStateEachFrame);
@@ -469,14 +472,14 @@ void CVehicleRecording::SkipForwardInRecording(CVehicle *pCar, float Dist)
                 if (Dist <= 0.0f)
                     bDone = true;
             }
-            else
-            {
-                bDone = true;
-            }
         }
         else
         {
-            if (PlaybackIndex[C] > sizeof(CVehicleStateEachFrame))
+            if (PlaybackIndex[C] <= sizeof(CVehicleStateEachFrame))
+            {
+                bDone = true;
+            }
+            else
             {
                 pOldState = (CVehicleStateEachFrame *)&pPlaybackBuffer[C][PlaybackIndex[C]];
                 PlaybackIndex[C] -= sizeof(CVehicleStateEachFrame);
@@ -486,10 +489,6 @@ void CVehicleRecording::SkipForwardInRecording(CVehicle *pCar, float Dist)
 
                 if (Dist >= 0.0f)
                     bDone = true;
-            }
-            else
-            {
-                bDone = true;
             }
         }
     }

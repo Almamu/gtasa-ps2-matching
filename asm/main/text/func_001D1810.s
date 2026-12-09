@@ -29,7 +29,7 @@ glabel func_001D1810
     /* D19D0 001D1850 69026010 */  beqz       $v1, .L001D21F8
     /* D19D4 001D1854 00000000 */   nop
   .L001D1858:
-    /* D19D8 001D1858 FC41070C */  jal        func_001D07F0
+    /* D19D8 001D1858 FC41070C */  jal        SwitchBetweenPhysicsAndGhost__8CCarCtrlFP8CVehicle
     /* D19DC 001D185C 2D200002 */   daddu     $a0, $s0, $zero
     /* D19E0 001D1860 280400AE */  sw         $zero, 0x428($s0)
     /* D19E4 001D1864 27000324 */  addiu      $v1, $zero, 0x27

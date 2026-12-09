@@ -3896,13 +3896,20 @@ float CAEVehicleAudioEntity::GetFreqForPlayerEngineSound(cVehicleParams &vp, Int
     switch (SoundType)
     {
     case AE_SOUND_CAR_REV:
+        // the adjustments in each branch (0x575070, 0x5750A0)
         if (vp.fWheelSpin > 5.0f)
+        {
             Freq = AE_PLAYER_REV_BASE_FREQ +
-                   (AE_WHEELSPIN_MIN_FREQ + AE_WHEELSPIN_FREQ_RANGE * ((vp.fWheelSpin - 5.0f) / 5.0f));
+                   (AE_WHEELSPIN_MIN_FREQ + ((vp.fWheelSpin - 5.0f) / 5.0f) * AE_WHEELSPIN_FREQ_RANGE);
+            Freq *= 1.0f + PitchWithHeightAdj;
+            Freq *= 1.0f + BikePitchAdj;
+        }
         else
+        {
             Freq = AE_MAX_SLIDE_FREQ * (vp.fWheelSpin / 5.0f) + AE_PLAYER_REV_BASE_FREQ;
-        Freq *= 1.0f + PitchWithHeightAdj;
-        Freq *= 1.0f + BikePitchAdj;
+            Freq *= 1.0f + PitchWithHeightAdj;
+            Freq *= 1.0f + BikePitchAdj;
+        }
         break;
     case AE_SOUND_CAR_ID:
         Freq = AE_PLAYER_ID_BASE_FREQ + GetFreqForIdle(vp.fSpeedRatio) * AE_PLAYER_ID_FREQ_RANGE;
@@ -3913,11 +3920,11 @@ float CAEVehicleAudioEntity::GetFreqForPlayerEngineSound(cVehicleParams &vp, Int
         break;
     case AE_SOUND_PLAYER_CRZ:
         if (m_bSingleGear)
-            Freq = AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f) + AE_CRZ_MODE_FREQ_INCREMENT * m_CrzCount +
-                   AE_PLAYER_CRZ_SINGLE_GEAR_FREQ;
+            Freq = AE_PLAYER_CRZ_SINGLE_GEAR_FREQ + AE_CRZ_MODE_FREQ_INCREMENT * m_CrzCount +
+                   AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f);
         else
-            Freq = AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f) + AE_CRZ_MODE_FREQ_INCREMENT * m_CrzCount +
-                   AE_PLAYER_CRZ_BASE_FREQ;
+            Freq = AE_PLAYER_CRZ_BASE_FREQ + AE_CRZ_MODE_FREQ_INCREMENT * m_CrzCount +
+                   AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f);
         Freq *= 1.0f + PitchWithHeightAdj;
         Freq *= 1.0f + BikePitchAdj;
         break;
@@ -3925,7 +3932,7 @@ float CAEVehicleAudioEntity::GetFreqForPlayerEngineSound(cVehicleParams &vp, Int
         if (m_bSingleGear)
             Freq = AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f) + AE_PLAYER_AC_SINGLE_GEAR_FREQ;
         else
-            Freq = AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f) + GearFreqAdj[m_AudioGear] + AE_PLAYER_AC_BASE_FREQ;
+            Freq = AE_PLAYER_AC_BASE_FREQ + GearFreqAdj[m_AudioGear] + AE_MAX_ACC_SLIDE_FREQ * (vp.fWheelSpin / 5.0f);
         Freq *= 1.0f + PitchWithHeightAdj;
         Freq *= 1.0f + BikePitchAdj;
         break;

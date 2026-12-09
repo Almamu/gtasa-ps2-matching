@@ -53,7 +53,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFEC 0065CE6C A05A1500 */ .word func_00155AA0
     /* 55CFF0 0065CE70 C0601500 */ .word func_001560C0
     /* 55CFF4 0065CE74 60A33C00 */ .word SetUpWheelColModel__13CMonsterTruckFP9CColModel
-    /* 55CFF8 0065CE78 70A33C00 */ .word func_003CA370
+    /* 55CFF8 0065CE78 70A33C00 */ .word BurstTyre__13CMonsterTruckFUcb
     /* 55CFFC 0065CE7C B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
     /* 55D000 0065CE80 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55D004 0065CE84 20DD1300 */ .word GetRideAnimData__8CVehicleFv

@@ -176,7 +176,7 @@ glabel func_00243370
     /* 143764 002435E4 00000000 */   nop
     /* 143768 002435E8 4482070C */  jal        PruneVehiclesOfInterest__8CCarCtrlFv
     /* 14376C 002435EC 00000000 */   nop
-    /* 143770 002435F0 5C8B0B0C */  jal        func_002E2D70
+    /* 143770 002435F0 5C8B0B0C */  jal        Update__8CGaragesFv
     /* 143774 002435F4 00000000 */   nop
     /* 143778 002435F8 7CEC120C */  jal        func_004BB1F0
     /* 14377C 002435FC 00000000 */   nop

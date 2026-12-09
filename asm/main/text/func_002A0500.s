@@ -430,7 +430,7 @@ glabel func_002A0500
   .L002A0B18:
     /* 1A0C98 002A0B18 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 1A0C9C 002A0B1C D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 1A0CA0 002A0B20 F87E0A0C */  jal        func_0029FBE0
+    /* 1A0CA0 002A0B20 F87E0A0C */  jal        FindClosestHospitalRestartPoint__8CRestartF7CVectorP7CVectorPf
     /* 1A0CA4 002A0B24 EC00A627 */   addiu     $a2, $sp, 0xEC
     /* 1A0CA8 002A0B28 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1A0CAC 002A0B2C 00000000 */   nop
@@ -769,7 +769,7 @@ glabel func_002A0500
   .L002A0FF8:
     /* 1A1178 002A0FF8 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 1A117C 002A0FFC C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 1A1180 002A1000 CC7F0A0C */  jal        func_0029FF30
+    /* 1A1180 002A1000 CC7F0A0C */  jal        FindClosestPoliceRestartPoint__8CRestartF7CVectorP7CVectorPf
     /* 1A1184 002A1004 EC00A627 */   addiu     $a2, $sp, 0xEC
     /* 1A1188 002A1008 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1A118C 002A100C 00000000 */   nop
@@ -991,7 +991,7 @@ glabel func_002A0500
   .L002A1338:
     /* 1A14B8 002A1338 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 1A14BC 002A133C B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 1A14C0 002A1340 CC7F0A0C */  jal        func_0029FF30
+    /* 1A14C0 002A1340 CC7F0A0C */  jal        FindClosestPoliceRestartPoint__8CRestartF7CVectorP7CVectorPf
     /* 1A14C4 002A1344 EC00A627 */   addiu     $a2, $sp, 0xEC
     /* 1A14C8 002A1348 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1A14CC 002A134C 00000000 */   nop

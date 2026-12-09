@@ -202,7 +202,7 @@ glabel GetSoundAndBankIDs__23CAEPedSpeechAudioEntityFsPs
     /* 46258C 0056240C 3C940200 */  dsll32     $s2, $v0, 16
     /* 462590 00562410 2D200002 */  daddu      $a0, $s0, $zero
     /* 462594 00562414 3F941200 */  dsra32     $s2, $s2, 16
-    /* 462598 00562418 788B150C */  jal        func_00562DE0
+    /* 462598 00562418 788B150C */  jal        GetVoiceForMood__23CAEPedSpeechAudioEntityFs
     /* 46259C 0056241C 2D284002 */   daddu     $a1, $s2, $zero
     /* 4625A0 00562420 3C240200 */  dsll32     $a0, $v0, 16
     /* 4625A4 00562424 3C1C1200 */  dsll32     $v1, $s2, 16
@@ -230,7 +230,7 @@ glabel GetSoundAndBankIDs__23CAEPedSpeechAudioEntityFsPs
     /* 4625F8 00562478 3C940200 */  dsll32     $s2, $v0, 16
     /* 4625FC 0056247C 2D200002 */  daddu      $a0, $s0, $zero
     /* 462600 00562480 3F941200 */  dsra32     $s2, $s2, 16
-    /* 462604 00562484 788B150C */  jal        func_00562DE0
+    /* 462604 00562484 788B150C */  jal        GetVoiceForMood__23CAEPedSpeechAudioEntityFs
     /* 462608 00562488 2D284002 */   daddu     $a1, $s2, $zero
     /* 46260C 0056248C 3C240200 */  dsll32     $a0, $v0, 16
     /* 462610 00562490 3C1C1200 */  dsll32     $v1, $s2, 16

@@ -325,10 +325,10 @@ int32 CEntryExitManager::AddOne(float px, float py, float pz, float prot, float 
     if (ms_bBurglaryHousesEnabled || !(flags & EEFLAG_BURGLARY_HOUSE))
         flags |= EEFLAG_ENABLED;
 
-    p_newEntryExit->rect.left = px - wx * 0.5f;
-    p_newEntryExit->rect.bottom = py - wy * 0.5f;
-    p_newEntryExit->rect.right = px + wx * 0.5f;
-    p_newEntryExit->rect.top = py + wy * 0.5f;
+    p_newEntryExit->rect.left = px - wx / 2.0f;
+    p_newEntryExit->rect.bottom = py - wy / 2.0f;
+    p_newEntryExit->rect.right = px + wx / 2.0f;
+    p_newEntryExit->rect.top = py + wy / 2.0f;
     p_newEntryExit->pz = pz + ENTRYEXIT_RAISE_Z;
     p_newEntryExit->prot = DEGTORAD(prot);
     p_newEntryExit->spawnx = spawnx;
@@ -354,11 +354,11 @@ int32 CEntryExitManager::AddOne(float px, float py, float pz, float prot, float 
     }
 
     CVector vecRotated[2];
-    vecRotated[0].x = wx * -0.5f;
-    vecRotated[0].y = wy * -0.5f;
+    vecRotated[0].x = -wx / 2.0f;
+    vecRotated[0].y = -wy / 2.0f;
     vecRotated[0].z = 0.0f;
-    vecRotated[1].x = wx * 0.5f;
-    vecRotated[1].y = wy * 0.5f;
+    vecRotated[1].x = wx / 2.0f;
+    vecRotated[1].y = wy / 2.0f;
     vecRotated[1].z = 0.0f;
 
     CMatrix mat;

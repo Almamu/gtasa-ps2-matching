@@ -1227,7 +1227,7 @@ bool CGangWars::MakePlayerGainInfluenceInZone(float Perc)
         if (Gang == GANGWAR_FAMILIES)
             continue;
 
-        Int32 OldStrength = pZoneInfoToFightOver->aGangStrengths[Gang];
+        UInt32 OldStrength = pZoneInfoToFightOver->aGangStrengths[Gang];  // unsigned (0x52235C)
         pZoneInfoToFightOver->aGangStrengths[Gang] = OldStrength * (1.0f - Perc);
         if (pZoneInfoToFightOver->aGangStrengths[Gang] < GANGWAR_MIN_GANG_STRENGTH)
             pZoneInfoToFightOver->aGangStrengths[Gang] = 0;

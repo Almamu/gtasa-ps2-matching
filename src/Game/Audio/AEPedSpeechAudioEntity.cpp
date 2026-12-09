@@ -478,6 +478,9 @@ Bool8 CAEPedSpeechAudioEntity::RequestPlayerConversation(CPed *pPed)
     if (s_bPlayerConversationHappening)
         return false;
 
+    if (!pPed)  // (0x5603F8)
+        return false;
+
     if (pPed->GetPedTalking())
         return false;
 
@@ -1147,7 +1150,7 @@ Int16 CAEPedSpeechAudioEntity::GetVoiceForMood(Int16 Mood)
     switch (Mood)
     {
     case MOOD_AG:
-        return nOffset;
+        return nOffset + VOICE_PLY_AG;  // converted back too (0x562E30)
     case MOOD_AR:
         return nOffset + VOICE_PLY_AR;
     case MOOD_CD:
@@ -1369,6 +1372,7 @@ void CAEPedlessSpeechAudioEntity::Initialise()
     m_pSound = NULL;
     m_fEventVolume = AE_VOLUME_SILENT;
     m_LastUsedGlobalSpeechContext = -1;
+    m_bFemale = false;  // the PS2's clears it twice (0x5642D4, 0x564334)
 
     for (i = 0; i < PED_SPEECH_NUM_PAIN_CONTEXTS; i++)
         m_NextTimeCanSayPain[i] = 0;
@@ -1379,8 +1383,8 @@ void CAEPedlessSpeechAudioEntity::Initialise()
     m_bFrontEnd = false;
     m_bForceAudible = false;
 
-    m_bFemale = false;
     m_PedType = PED_TYPE_GIRLFRIEND;
+    m_bFemale = false;
 
     b_Initialised = true;
 }
@@ -1489,10 +1493,19 @@ Bool8 CAEPedSpeechAudioEntity::RequestPedConversation(CPed *pPed1, CPed *pPed2)
     if (pPed2->m_PedSpeechAudioEntity.IsSpeechDisabled())
         return false;
 
+    // the PS2's tests the peds against the conversation's first (0x56063C-0x560660)
     if (s_bPedConversationHappening)
+    {
+        if (pPed1 == s_pConversationPed1 || pPed2 == s_pConversationPed1 || pPed1 == s_pConversationPed2 ||
+            pPed2 == s_pConversationPed2)
+            return false;
         return false;
+    }
 
     if (s_bPlayerConversationHappening)
+        return false;
+
+    if (!pPed1 || !pPed2)
         return false;
 
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2335).

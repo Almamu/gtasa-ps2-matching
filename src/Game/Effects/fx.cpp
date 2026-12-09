@@ -445,7 +445,7 @@ void Fx_c::AddWheelSpray(CVehicle *pVeh, CVector pos, bool8 bWheelsSpinning, boo
         {
             FxPrtMult_c fxMults(1.0f, 1.0f, 1.0f, 0.05f, 0.0f, 1.0f, 0.0f);
 
-            float absGasPedal;
+            float absGasPedal = CMaths::Abs(pVeh->m_fGasPedal);  // unused, read all the same (0x486E08)
             float ratio;
 
             if (bWheelsSpinning)
@@ -651,34 +651,19 @@ void Fx_c::AddWheelSand(CVehicle *pVeh, CVector pos, bool8 bWheelsSpinning, floa
 
     if (distSqr <= FX_CULL_DIST * FX_CULL_DIST)
     {
-        if (GetFxQuality() >= FX_QUALITY_MEDIUM)
-        {
-            if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 1)
-            {
-                return;
-            }
-
-            if (distSqr > FX_WHEEL_NEAR_DIST * FX_WHEEL_NEAR_DIST || pPlayerVehicle == NULL)
-            {
-                if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 3)
-                {
-                    return;
-                }
-            }
-        }
-        else if (GetFxQuality() == FX_QUALITY_LOW)
+        // the PS2 has no quality levels here: AddWheelSpray's distance tiers (0x4882B0, 0x487DA0)
+        if (distSqr > FX_WHEEL_FAR_DIST * FX_WHEEL_FAR_DIST)
         {
             if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 3)
             {
                 return;
             }
-
-            if (distSqr > FX_WHEEL_NEAR_DIST * FX_WHEEL_NEAR_DIST || pPlayerVehicle == NULL)
+        }
+        else if (distSqr > FX_WHEEL_NEAR_DIST * FX_WHEEL_NEAR_DIST || pPlayerVehicle == NULL)
+        {
+            if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 1)
             {
-                if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 7)
-                {
-                    return;
-                }
+                return;
             }
         }
 
@@ -710,14 +695,10 @@ void Fx_c::AddWheelSand(CVehicle *pVeh, CVector pos, bool8 bWheelsSpinning, floa
             particlesPerMeter = 2.0f;
             fxMults.m_size *= 0.5f;
         }
-        else
-        {
-            fxMults.m_size *= 0.7f;
-        }
 
         CVector moveVec = pVeh->m_vecMoveSpeed * CTimer::GetTimeStep();
         float vehSpeed = moveVec.Magnitude();
-        int32 numParticles = MAX(1, (int32)(particlesPerMeter * vehSpeed));
+        int32 numParticles = MAX(1, (int32)(vehSpeed * particlesPerMeter));
 
         for (int32 i = 0; i < numParticles; i++)
         {
@@ -742,34 +723,19 @@ void Fx_c::AddWheelDust(CVehicle *pVeh, CVector pos, bool8 bWheelsSpinning, floa
 
     if (distSqr <= FX_CULL_DIST * FX_CULL_DIST)
     {
-        if (GetFxQuality() >= FX_QUALITY_MEDIUM)
-        {
-            if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 1)
-            {
-                return;
-            }
-
-            if (distSqr > FX_WHEEL_NEAR_DIST * FX_WHEEL_NEAR_DIST || pPlayerVehicle == NULL)
-            {
-                if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 3)
-                {
-                    return;
-                }
-            }
-        }
-        else if (GetFxQuality() == FX_QUALITY_LOW)
+        // the PS2 has no quality levels here: AddWheelSpray's distance tiers (0x4882B0, 0x487DA0)
+        if (distSqr > FX_WHEEL_FAR_DIST * FX_WHEEL_FAR_DIST)
         {
             if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 3)
             {
                 return;
             }
-
-            if (distSqr > FX_WHEEL_NEAR_DIST * FX_WHEEL_NEAR_DIST || pPlayerVehicle == NULL)
+        }
+        else if (distSqr > FX_WHEEL_NEAR_DIST * FX_WHEEL_NEAR_DIST || pPlayerVehicle == NULL)
+        {
+            if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 1)
             {
-                if ((FX_FRAME_COUNTER + pVeh->GetModelIndex()) & 7)
-                {
-                    return;
-                }
+                return;
             }
         }
 
@@ -801,14 +767,10 @@ void Fx_c::AddWheelDust(CVehicle *pVeh, CVector pos, bool8 bWheelsSpinning, floa
             particlesPerMeter = 2.0f;
             fxMults.m_size *= 0.5f;
         }
-        else
-        {
-            fxMults.m_size *= 0.7f;
-        }
 
         CVector moveVec = pVeh->m_vecMoveSpeed * CTimer::GetTimeStep();
         float vehSpeed = moveVec.Magnitude();
-        int32 numParticles = MAX(1, (int32)(particlesPerMeter * vehSpeed));
+        int32 numParticles = MAX(1, (int32)(vehSpeed * particlesPerMeter));
 
         for (int32 i = 0; i < numParticles; i++)
         {

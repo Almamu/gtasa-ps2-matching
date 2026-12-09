@@ -1483,7 +1483,7 @@ glabel GenerateCarCreationCoors2__8CCarCtrlF7CVectorfffbffP7CVectorP12CNodeAddre
     /* C02D0 001C0150 09004010 */  beqz       $v0, .L001C0178
     /* C02D4 001C0154 21306400 */   addu      $a2, $v1, $a0
     /* C02D8 001C0158 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* C02DC 001C015C BCA9070C */  jal        func_001EA6F0
+    /* C02DC 001C015C BCA9070C */  jal        ThisNodeWillLeadIntoADeadEnd__9CPathFindFP9CPathNodeP9CPathNode
     /* C02E0 001C0160 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* C02E4 001C0164 04004010 */  beqz       $v0, .L001C0178
     /* C02E8 001C0168 00000000 */   nop

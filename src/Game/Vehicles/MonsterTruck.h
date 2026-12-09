@@ -23,7 +23,7 @@ public:
     virtual void ProcessSuspension();  // vtable 70
     virtual void PreRender();  // vtable 17
     virtual bool SetUpWheelColModel(CColModel *pColModel) { return false; }  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce) { return false; }  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce) {}  // vtable 44
     void ExtendSuspension();
 
 protected:

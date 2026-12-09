@@ -379,31 +379,24 @@ Bool8 CTheScripts::IsPedStopped(CPed *pPedToCheck)
         {
             CAnimBlendAssociation *pTempAnim;
 
+            // one test of the last association found (0x30B204-0x30B248)
             pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_RUNSTOP1);
-            if (pTempAnim)
-                return FALSE;
-            pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_RUNSTOP2);
-            if (pTempAnim)
-                return FALSE;
-            pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_JUMP_LAUNCH);
-            if (pTempAnim)
-                return FALSE;
-            pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_JUMP_GLIDE);
+            if (!pTempAnim)
+                pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_RUNSTOP2);
+            if (!pTempAnim)
+                pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_JUMP_LAUNCH);
+            if (!pTempAnim)
+                pTempAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPedToCheck->m_pRwObject, ANIM_STD_JUMP_GLIDE);
             if (pTempAnim)
                 return FALSE;
         }
 
         PedMoveState = pPedToCheck->GetMoveState();
 
-        if (PedMoveState >= PEDMOVE_WALK)
-            return FALSE;
-
-        if (!pPedToCheck->m_nPedFlags.bIsInTheAir && !pPedToCheck->m_nPedFlags.bIsLanding &&
-            pPedToCheck->m_nPedFlags.bIsStanding)
-        {
-            if (pPedToCheck->m_extractedVelocity.x == 0.0f && pPedToCheck->m_extractedVelocity.y == 0.0f)
-                return TRUE;
-        }
+        if (PedMoveState < PEDMOVE_WALK && !pPedToCheck->m_nPedFlags.bIsInTheAir &&
+            !pPedToCheck->m_nPedFlags.bIsLanding && pPedToCheck->m_nPedFlags.bIsStanding &&
+            pPedToCheck->m_extractedVelocity.x == 0.0f && pPedToCheck->m_extractedVelocity.y == 0.0f)
+            return TRUE;
     }
 
     return FALSE;
@@ -411,9 +404,8 @@ Bool8 CTheScripts::IsPedStopped(CPed *pPedToCheck)
 
 Bool8 CTheScripts::IsVehicleStopped(CVehicle *pVehicleToCheck)
 {
-    if (pVehicleToCheck->GetDistanceTravelled() <= 0.01f * CMaths::Min(CTimer::GetTimeStep(), CTimer::GetOldTimeStep()))
-        return TRUE;
-    return FALSE;
+    // the PS2's has no old time step (0x30B2E0)
+    return pVehicleToCheck->GetDistanceTravelled() <= 0.01f * CTimer::GetTimeStep();
 }
 
 // PC's has no loop over ScriptEffectSystemArray

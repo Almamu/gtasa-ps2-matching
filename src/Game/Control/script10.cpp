@@ -553,7 +553,7 @@ void CScriptsForBrains::RequestAttractorScriptBrainWithThisName(const Char *pScr
     if (ScriptBrainIndex < 0)
         return;
 
-    if (!CStreaming::HasScriptLoaded(ScriptBrainArray[ScriptBrainIndex].StreamedScriptIndex))
+    if (CStreaming::HasScriptLoaded(ScriptBrainArray[ScriptBrainIndex].StreamedScriptIndex) == false)
         CStreaming::RequestScript(ScriptBrainArray[ScriptBrainIndex].StreamedScriptIndex, STRFLAG_PRIORITY_LOAD);
 
     CTheScripts::StreamedScripts.SetNumUsersOfStreamedScript(
@@ -674,6 +674,8 @@ void CTheScripts::RemoveFromWaitingForScriptBrainArray(CEntity *pEntity, Int16 S
     }
 }
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines IsObjectWithinBrainActivationRange's vector code (0x4D0EF0)
 void CTheScripts::ProcessWaitingForScriptBrainArray()
 {
     Int16 loop;
@@ -720,13 +722,18 @@ void CTheScripts::ProcessWaitingForScriptBrainArray()
                     ScriptsForBrains.StartOrRequestNewStreamedScriptBrain(pObject->StreamedScriptBrainToLoad, pEntity,
                                                                           BrainType, false);
                     break;
+                case CObject::OBJECT_RUNNING_SCRIPT_BRAIN:
+                    break;
                 }
+                break;
+            case CScriptsForBrains::CODE_ATTRACTOR_PED:
                 break;
             }
         }
         loop++;
     }
 }
+#pragma pop
 
 // Compiled as it is what emits the CMatrix::Translate, CAnimNameDescriptor and CPatrolRoute::Add copies (46ae00-46ae80).
 // Android's, with PC's changes: 1805 restarts the replay buffer; 1808 turns the engine on before it stores the height;

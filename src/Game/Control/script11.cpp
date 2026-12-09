@@ -107,8 +107,15 @@ void CRunningScript::PlayAnimScriptCommand(Int32 CurrCommand)
         break;
     case COMMAND_TASK_PLAY_ANIM_WITH_FLAGS:
         CollectParameters(8);
-        bInterruptable = (ScriptParams[6] != 0);
-        bRepositionWhenFinished = (ScriptParams[7] != 0);
+        // branches (0x5007E0)
+        if (ScriptParams[6])
+            bInterruptable = TRUE;
+        else
+            bInterruptable = FALSE;
+        if (ScriptParams[7])
+            bRepositionWhenFinished = TRUE;
+        else
+            bRepositionWhenFinished = FALSE;
         break;
     }
 

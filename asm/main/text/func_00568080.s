@@ -228,7 +228,7 @@ glabel func_00568080
     /* 468550 005683D0 000062A2 */   sb        $v0, 0x0($s3)
     /* 468554 005683D4 00000000 */  nop
   jlabel .L005683D8
-    /* 468558 005683D8 A0A4150C */  jal        func_00569280
+    /* 468558 005683D8 A0A4150C */  jal        ChooseIdentIndex__20CAERadioTrackManagerFSc
     /* 46855C 005683DC 00000000 */   nop
     /* 468560 005683E0 00006482 */  lb         $a0, 0x0($s3)
     /* 468564 005683E4 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -263,7 +263,7 @@ glabel func_00568080
     /* 4685D0 00568450 13000010 */  b          .L005684A0
     /* 4685D4 00568454 000062A2 */   sb        $v0, 0x0($s3)
   jlabel .L00568458
-    /* 4685D8 00568458 2CA5150C */  jal        func_005694B0
+    /* 4685D8 00568458 2CA5150C */  jal        ChooseDJBanterIndex__20CAERadioTrackManagerFSc
     /* 4685DC 0056845C 00000000 */   nop
     /* 4685E0 00568460 00006482 */  lb         $a0, 0x0($s3)
     /* 4685E4 00568464 FFFF0324 */  addiu      $v1, $zero, -0x1

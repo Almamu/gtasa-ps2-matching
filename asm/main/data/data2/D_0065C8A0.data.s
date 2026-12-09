@@ -53,7 +53,7 @@ dlabel __vt__5CBike
     /* 55CACC 0065C94C 10C73200 */ .word BlowUpCar__5CBikeFP7CEntityUc
     /* 55CAD0 0065C950 00231600 */ .word BlowUpCarCutSceneNoExtras__8CVehicleFbbbb
     /* 55CAD4 0065C954 E0C83200 */ .word SetUpWheelColModel__5CBikeFP9CColModel
-    /* 55CAD8 0065C958 00CC3200 */ .word func_0032CC00
+    /* 55CAD8 0065C958 00CC3200 */ .word BurstTyre__5CBikeFUcb
     /* 55CADC 0065C95C 70E23200 */ .word IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
     /* 55CAE0 0065C960 D0E43200 */ .word ProcessDrivingAnims__5CBikeFP4CPedUc
     /* 55CAE4 0065C964 00FE3200 */ .word GetRideAnimData__5CBikeFv

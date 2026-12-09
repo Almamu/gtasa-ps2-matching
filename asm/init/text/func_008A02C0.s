@@ -153,7 +153,7 @@ glabel func_008A02C0
     /* 12B4C 008A04CC 00000000 */   nop
     /* 12B50 008A04D0 5886220C */  jal        func_008A1960
     /* 12B54 008A04D4 AC020426 */   addiu     $a0, $s0, 0x2AC
-    /* 12B58 008A04D8 AC90150C */  jal        func_005642B0
+    /* 12B58 008A04D8 AC90150C */  jal        Initialise__27CAEPedlessSpeechAudioEntityFv
     /* 12B5C 008A04DC 441A0426 */   addiu     $a0, $s0, 0x1A44
     /* 12B60 008A04E0 6C86220C */  jal        func_008A19B0
     /* 12B64 008A04E4 D8040426 */   addiu     $a0, $s0, 0x4D8

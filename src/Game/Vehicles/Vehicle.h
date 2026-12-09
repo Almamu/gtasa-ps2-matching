@@ -463,7 +463,7 @@ public:
     {
     }  // vtable 42
     virtual bool SetUpWheelColModel(CColModel *pColModel) { return false; }  // vtable 43
-    virtual bool BurstTyre(uint8 nWheelPieceType, bool bApplyForce) { return false; }  // vtable 44
+    virtual void BurstTyre(uint8 nWheelPieceType, bool bApplyForce) {}  // vtable 44
     virtual bool IsRoomForPedToLeaveCar(uint32 nDoor, CVector *pvecCarJackOffset) { return false; }  // vtable 45
     virtual void ProcessDrivingAnims(CPed *pPed, bool8 playRadioAnim);  // vtable 46
     virtual CRideAnimData *GetRideAnimData() { return NULL; }  // vtable 47
