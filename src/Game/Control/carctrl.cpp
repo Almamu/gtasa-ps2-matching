@@ -9269,13 +9269,16 @@ void CCarCtrl::GenerateEmergencyServicesCar()
     }
 }
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines the speed's CVector constructor (0x1E22E4)
 CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVector TargetCoors)
 {
     CEntity *TestEntity;
     CColPoint TestColPoint;
     float Fraction, Length, ClosestZ;
-    CVector SetCoors, Dir, Diff, TempVec, RelSpeed, RelCoors;
+    CVector Diff, Dir, SetCoors, TempVec, RelSpeed, RelCoors;
     CVector ResultSpeed(0.0f, 0.0f, 0.0f);
+    CVector MoveSpeed;  // the PS2's speed goes through a local of its own, and Diff is above SetCoors (0x1E22D0)
     CAutomobile *pNewCar;
     CNodeAddress FromNode, ToNode;
     CPlayerInfo *pPlayer;
@@ -9361,7 +9364,8 @@ CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVecto
 
         SetCoors.z = ClosestZ + pNewCar->GetDistanceFromCentreOfMassToBaseOfModel();
         pNewCar->SetPosition(SetCoors);
-        pNewCar->SetMoveSpeed(ResultSpeed / 60.0f);
+        MoveSpeed = ResultSpeed / 60.0f;
+        pNewCar->SetMoveSpeed(MoveSpeed);
 
         pNewCar->PlaceOnRoadProperly();
 
@@ -9381,12 +9385,12 @@ CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVecto
             CCarAI::AddFiretruckOccupants(pNewCar);
             pNewCar->m_nVehicleFlags.bSirenOrAlarm = true;
             break;
-        case MODEL_ENFORCER:
-        case MODEL_COPBIKE:
+        case MODEL_ENFORCER:  // the PS2 compares these from the bike up (0x1E2340)
+        case MODEL_COPCARRU:
         case MODEL_COPCARLA:
         case MODEL_COPCARSF:
         case MODEL_COPCARVG:
-        case MODEL_COPCARRU:
+        case MODEL_COPBIKE:
             CCarAI::AddPoliceCarOccupants(pNewCar, false);
             pNewCar->m_nVehicleFlags.bSirenOrAlarm = true;
             break;
@@ -9396,6 +9400,7 @@ CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVecto
     }
     return NULL;
 }
+#pragma pop
 
 // Only the bytes the protection moved differ: JoinCarWithRoadSystemGotoCoors' last argument is pushed with the 5-byte
 // push 0 (68 00 00 00 00, 42fbfc) cl never emits, and the cracked exe has a jmp at that instruction; cl's 2-byte form

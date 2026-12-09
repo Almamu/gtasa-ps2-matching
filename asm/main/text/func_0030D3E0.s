@@ -124,7 +124,7 @@ glabel func_0030D3E0
     /* 20D708 0030D588 22014524 */   addiu     $a1, $v0, 0x122
     /* 20D70C 0030D58C 04004010 */  beqz       $v0, .L0030D5A0
     /* 20D710 0030D590 7000013C */   lui       $at, %hi(ScriptParams)
-    /* 20D714 0030D594 70330B0C */  jal        func_002CCDC0
+    /* 20D714 0030D594 70330B0C */  jal        SetMissionDoesntRequireSpecialChar__10CStreamingFi
     /* 20D718 0030D598 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 20D71C 0030D59C 00000000 */  nop
   .L0030D5A0:
@@ -345,7 +345,7 @@ glabel func_0030D3E0
     /* 20DA28 0030D8A8 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 20DA2C 0030D8AC 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 20DA30 0030D8B0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 20DA34 0030D8B4 642C0C0C */  jal        func_0030B190
+    /* 20DA34 0030D8B4 642C0C0C */  jal        IsPedStopped__11CTheScriptsFP4CPed
     /* 20DA38 0030D8B8 2D800000 */   daddu     $s0, $zero, $zero
     /* 20DA3C 0030D8BC 02004010 */  beqz       $v0, .L0030D8C8
     /* 20DA40 0030D8C0 00000000 */   nop

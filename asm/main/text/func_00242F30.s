@@ -116,7 +116,7 @@ glabel func_00242F30
     /* 143240 002430C0 01000424 */  addiu      $a0, $zero, 0x1
     /* 143244 002430C4 4C11090C */  jal        TidyUpMemory__5CGameFbb
     /* 143248 002430C8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 14324C 002430CC 200280A3 */  sb         $zero, %gp_rel(D_0066B410)($gp)
+    /* 14324C 002430CC 200280A3 */  sb         $zero, %gp_rel(ms_forceVehicleLightsOff__8CVehicle)($gp)
     /* 143250 002430D0 2000BFDF */  ld         $ra, 0x20($sp)
     /* 143254 002430D4 1000B17B */  lq         $s1, 0x10($sp)
     /* 143258 002430D8 0000B07B */  lq         $s0, 0x0($sp)

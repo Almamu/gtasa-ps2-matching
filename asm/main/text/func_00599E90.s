@@ -2087,7 +2087,7 @@ glabel func_00599E90
     /* 49BDE8 0059BC68 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 49BDEC 0059BC6C 2B180300 */  sltu       $v1, $zero, $v1
     /* 49BDF0 0059BC70 99000010 */  b          .L0059BED8
-    /* 49BDF4 0059BC74 C40F83A3 */   sb        $v1, %gp_rel(D_0066C1B4)($gp)
+    /* 49BDF4 0059BC74 C40F83A3 */   sb        $v1, %gp_rel(bMilitaryZonesDisabled__10CCullZones)($gp)
   jlabel .L0059BC78
     /* 49BDF8 0059BC78 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 49BDFC 0059BC7C 02000524 */   addiu     $a1, $zero, 0x2

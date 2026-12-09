@@ -9,7 +9,7 @@ nonmatching __vt__14FxInfoColour_c
 dlabel __vt__14FxInfoColour_c
     /* 55D220 0065D0A0 00000000 */ .word 0x00000000
     /* 55D224 0065D0A4 00000000 */ .word 0x00000000
-    /* 55D228 0065D0A8 40253D00 */ .word func_003D2540
+    /* 55D228 0065D0A8 40253D00 */ .word __dt__14FxInfoColour_cFv
     /* 55D22C 0065D0AC F0103D00 */ .word Load__14FxInfoColour_cFii
     /* 55D230 0065D0B0 10113D00 */ .word GetValue__14FxInfoColour_cFffffUcPv
     /* 55D234 0065D0B4 00000000 */ .word 0x00000000

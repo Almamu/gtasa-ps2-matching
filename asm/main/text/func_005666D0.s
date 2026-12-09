@@ -13,7 +13,7 @@ glabel func_005666D0
     /* 466850 005666D0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 466854 005666D4 03000224 */  addiu      $v0, $zero, 0x3
     /* 466858 005666D8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 46685C 005666DC E0178383 */  lb         $v1, %gp_rel(D_0066C9D0)($gp)
+    /* 46685C 005666DC E0178383 */  lb         $v1, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466860 005666E0 23006210 */  beq        $v1, $v0, .L00566770
     /* 466864 005666E4 00000000 */   nop
     /* 466868 005666E8 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
@@ -51,7 +51,7 @@ glabel func_005666D0
     /* 4668E0 00566760 2A106200 */  slt        $v0, $v1, $v0
     /* 4668E4 00566764 02004014 */  bnez       $v0, .L00566770
     /* 4668E8 00566768 03000224 */   addiu     $v0, $zero, 0x3
-    /* 4668EC 0056676C E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 4668EC 0056676C E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
   .L00566770:
     /* 4668F0 00566770 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4668F4 00566774 B5000424 */   addiu     $a0, $zero, 0xB5
@@ -77,12 +77,12 @@ glabel func_005666D0
     /* 466944 005667C4 00000000 */  nop
   .L005667C8:
     /* 466948 005667C8 FFFF6224 */  addiu      $v0, $v1, -0x1
-    /* 46694C 005667CC E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 46694C 005667CC E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466950 005667D0 18000224 */  addiu      $v0, $zero, 0x18
     /* 466954 005667D4 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466958 005667D8 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 46695C 005667DC 01000224 */  addiu      $v0, $zero, 0x1
-    /* 466960 005667E0 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466960 005667E0 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466964 005667E4 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466968 005667E8 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 46696C 005667EC 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -110,8 +110,8 @@ glabel func_005666D0
     /* 4669C0 00566840 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 4669C4 00566844 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 4669C8 00566848 02000224 */  addiu      $v0, $zero, 0x2
-    /* 4669CC 0056684C E41780A3 */  sb         $zero, %gp_rel(D_0066C9D4)($gp)
-    /* 4669D0 00566850 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 4669CC 0056684C E41780A3 */  sb         $zero, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
+    /* 4669D0 00566850 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 4669D4 00566854 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 4669D8 00566858 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 4669DC 0056685C 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -136,12 +136,12 @@ glabel func_005666D0
     /* 466A24 005668A4 3F1E0300 */  dsra32     $v1, $v1, 24
     /* 466A28 005668A8 0B006214 */  bne        $v1, $v0, .L005668D8
     /* 466A2C 005668AC 00000000 */   nop
-    /* 466A30 005668B0 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466A30 005668B0 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466A34 005668B4 A8000224 */  addiu      $v0, $zero, 0xA8
     /* 466A38 005668B8 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466A3C 005668BC 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466A40 005668C0 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466A44 005668C4 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466A44 005668C4 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466A48 005668C8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466A4C 005668CC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466A50 005668D0 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -170,8 +170,8 @@ glabel func_005666D0
     /* 466AA8 00566928 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466AAC 0056692C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466AB0 00566930 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466AB4 00566934 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
-    /* 466AB8 00566938 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466AB4 00566934 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
+    /* 466AB8 00566938 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466ABC 0056693C BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466AC0 00566940 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466AC4 00566944 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -199,9 +199,9 @@ glabel func_005666D0
     /* 466B18 00566998 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466B1C 0056699C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466B20 005669A0 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466B24 005669A4 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466B24 005669A4 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466B28 005669A8 03000224 */  addiu      $v0, $zero, 0x3
-    /* 466B2C 005669AC E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466B2C 005669AC E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466B30 005669B0 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466B34 005669B4 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466B38 005669B8 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -230,9 +230,9 @@ glabel func_005666D0
     /* 466B90 00566A10 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466B94 00566A14 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466B98 00566A18 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466B9C 00566A1C E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466B9C 00566A1C E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466BA0 00566A20 04000224 */  addiu      $v0, $zero, 0x4
-    /* 466BA4 00566A24 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466BA4 00566A24 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466BA8 00566A28 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466BAC 00566A2C 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466BB0 00566A30 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -261,9 +261,9 @@ glabel func_005666D0
     /* 466C08 00566A88 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466C0C 00566A8C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466C10 00566A90 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466C14 00566A94 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466C14 00566A94 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466C18 00566A98 05000224 */  addiu      $v0, $zero, 0x5
-    /* 466C1C 00566A9C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466C1C 00566A9C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466C20 00566AA0 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466C24 00566AA4 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466C28 00566AA8 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -292,9 +292,9 @@ glabel func_005666D0
     /* 466C80 00566B00 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466C84 00566B04 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466C88 00566B08 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466C8C 00566B0C E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466C8C 00566B0C E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466C90 00566B10 06000224 */  addiu      $v0, $zero, 0x6
-    /* 466C94 00566B14 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466C94 00566B14 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466C98 00566B18 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466C9C 00566B1C 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466CA0 00566B20 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -323,9 +323,9 @@ glabel func_005666D0
     /* 466CF8 00566B78 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466CFC 00566B7C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466D00 00566B80 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466D04 00566B84 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466D04 00566B84 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466D08 00566B88 07000224 */  addiu      $v0, $zero, 0x7
-    /* 466D0C 00566B8C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466D0C 00566B8C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466D10 00566B90 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466D14 00566B94 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466D18 00566B98 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -354,9 +354,9 @@ glabel func_005666D0
     /* 466D70 00566BF0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466D74 00566BF4 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466D78 00566BF8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466D7C 00566BFC E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466D7C 00566BFC E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466D80 00566C00 08000224 */  addiu      $v0, $zero, 0x8
-    /* 466D84 00566C04 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466D84 00566C04 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466D88 00566C08 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466D8C 00566C0C 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466D90 00566C10 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -385,9 +385,9 @@ glabel func_005666D0
     /* 466DE8 00566C68 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466DEC 00566C6C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466DF0 00566C70 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466DF4 00566C74 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466DF4 00566C74 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466DF8 00566C78 09000224 */  addiu      $v0, $zero, 0x9
-    /* 466DFC 00566C7C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466DFC 00566C7C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466E00 00566C80 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466E04 00566C84 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466E08 00566C88 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -416,9 +416,9 @@ glabel func_005666D0
     /* 466E60 00566CE0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466E64 00566CE4 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466E68 00566CE8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466E6C 00566CEC E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466E6C 00566CEC E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466E70 00566CF0 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 466E74 00566CF4 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466E74 00566CF4 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466E78 00566CF8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466E7C 00566CFC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466E80 00566D00 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -447,9 +447,9 @@ glabel func_005666D0
     /* 466ED8 00566D58 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466EDC 00566D5C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466EE0 00566D60 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466EE4 00566D64 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466EE4 00566D64 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466EE8 00566D68 0B000224 */  addiu      $v0, $zero, 0xB
-    /* 466EEC 00566D6C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466EEC 00566D6C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466EF0 00566D70 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466EF4 00566D74 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466EF8 00566D78 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -478,9 +478,9 @@ glabel func_005666D0
     /* 466F50 00566DD0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466F54 00566DD4 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466F58 00566DD8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466F5C 00566DDC E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466F5C 00566DDC E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466F60 00566DE0 0C000224 */  addiu      $v0, $zero, 0xC
-    /* 466F64 00566DE4 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466F64 00566DE4 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466F68 00566DE8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466F6C 00566DEC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466F70 00566DF0 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -509,9 +509,9 @@ glabel func_005666D0
     /* 466FC8 00566E48 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 466FCC 00566E4C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 466FD0 00566E50 02000224 */  addiu      $v0, $zero, 0x2
-    /* 466FD4 00566E54 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 466FD4 00566E54 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 466FD8 00566E58 0D000224 */  addiu      $v0, $zero, 0xD
-    /* 466FDC 00566E5C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 466FDC 00566E5C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 466FE0 00566E60 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 466FE4 00566E64 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 466FE8 00566E68 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -540,9 +540,9 @@ glabel func_005666D0
     /* 467040 00566EC0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 467044 00566EC4 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 467048 00566EC8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 46704C 00566ECC E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 46704C 00566ECC E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 467050 00566ED0 0E000224 */  addiu      $v0, $zero, 0xE
-    /* 467054 00566ED4 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 467054 00566ED4 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 467058 00566ED8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 46705C 00566EDC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 467060 00566EE0 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -571,9 +571,9 @@ glabel func_005666D0
     /* 4670B8 00566F38 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 4670BC 00566F3C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 4670C0 00566F40 02000224 */  addiu      $v0, $zero, 0x2
-    /* 4670C4 00566F44 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 4670C4 00566F44 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 4670C8 00566F48 0F000224 */  addiu      $v0, $zero, 0xF
-    /* 4670CC 00566F4C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 4670CC 00566F4C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 4670D0 00566F50 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 4670D4 00566F54 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 4670D8 00566F58 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -602,9 +602,9 @@ glabel func_005666D0
     /* 467130 00566FB0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 467134 00566FB4 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 467138 00566FB8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 46713C 00566FBC E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 46713C 00566FBC E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 467140 00566FC0 10000224 */  addiu      $v0, $zero, 0x10
-    /* 467144 00566FC4 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 467144 00566FC4 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 467148 00566FC8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 46714C 00566FCC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 467150 00566FD0 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -633,9 +633,9 @@ glabel func_005666D0
     /* 4671A8 00567028 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 4671AC 0056702C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 4671B0 00567030 02000224 */  addiu      $v0, $zero, 0x2
-    /* 4671B4 00567034 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 4671B4 00567034 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 4671B8 00567038 11000224 */  addiu      $v0, $zero, 0x11
-    /* 4671BC 0056703C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 4671BC 0056703C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 4671C0 00567040 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 4671C4 00567044 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 4671C8 00567048 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -664,9 +664,9 @@ glabel func_005666D0
     /* 467220 005670A0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 467224 005670A4 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 467228 005670A8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 46722C 005670AC E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 46722C 005670AC E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 467230 005670B0 12000224 */  addiu      $v0, $zero, 0x12
-    /* 467234 005670B4 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 467234 005670B4 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 467238 005670B8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 46723C 005670BC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 467240 005670C0 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -695,9 +695,9 @@ glabel func_005666D0
     /* 467298 00567118 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 46729C 0056711C 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 4672A0 00567120 02000224 */  addiu      $v0, $zero, 0x2
-    /* 4672A4 00567124 E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 4672A4 00567124 E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 4672A8 00567128 13000224 */  addiu      $v0, $zero, 0x13
-    /* 4672AC 0056712C E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 4672AC 0056712C E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 4672B0 00567130 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 4672B4 00567134 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 4672B8 00567138 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -726,9 +726,9 @@ glabel func_005666D0
     /* 467310 00567190 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 467314 00567194 4C1882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 467318 00567198 02000224 */  addiu      $v0, $zero, 0x2
-    /* 46731C 0056719C E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
+    /* 46731C 0056719C E01782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 467320 005671A0 14000224 */  addiu      $v0, $zero, 0x14
-    /* 467324 005671A4 E41782A3 */  sb         $v0, %gp_rel(D_0066C9D4)($gp)
+    /* 467324 005671A4 E41782A3 */  sb         $v0, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 467328 005671A8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 46732C 005671AC 441883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 467330 005671B0 481882A3 */  sb         $v0, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)
@@ -757,9 +757,9 @@ glabel func_005666D0
     /* 467388 00567208 B8068493 */  lbu        $a0, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 46738C 0056720C 4C1883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)($gp)
     /* 467390 00567210 02000324 */  addiu      $v1, $zero, 0x2
-    /* 467394 00567214 E01783A3 */  sb         $v1, %gp_rel(D_0066C9D0)($gp)
+    /* 467394 00567214 E01783A3 */  sb         $v1, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 467398 00567218 15000324 */  addiu      $v1, $zero, 0x15
-    /* 46739C 0056721C E41783A3 */  sb         $v1, %gp_rel(D_0066C9D4)($gp)
+    /* 46739C 0056721C E41783A3 */  sb         $v1, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 4673A0 00567220 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 4673A4 00567224 441884A3 */  sb         $a0, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)($gp)
     /* 4673A8 00567228 481883A3 */  sb         $v1, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)($gp)

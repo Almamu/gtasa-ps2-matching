@@ -270,6 +270,7 @@ void CAEPedSpeechAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             s_bAPlayerSpeaking = false;
         s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
 
+        m_nPS2SoundChannel = -1;  // PS2 only (0x55FDE8)
         m_pSound = NULL;
         m_SoundID = -1;
         m_BankID = -1;
@@ -307,10 +308,14 @@ void CAEPedSpeechAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
         if (((CPed *)m_pGameEntity)->m_nPedFlags.bRemoveHead && ((CPed *)m_pGameEntity)->m_nLimbRemoveIndex == PED_HEAD)
         {
             pSound->StopSound();
+            return;  // the PS2's returns here and without an entity (0x55FF40, 0x55FF5C)
         }
-        else if (!m_bFrontEnd && m_pGameEntity)
+        if (!m_bFrontEnd)
         {
-            pSound->SetPosition(m_pGameEntity->GetPosition());
+            if (m_pGameEntity)
+                pSound->SetPosition(m_pGameEntity->GetPosition());
+            else
+                return;
         }
     }
 }
@@ -1334,6 +1339,7 @@ void CAEPedlessSpeechAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayT
     {
         m_bPlayingSpeech = false;
         s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
+        m_nPS2SoundChannel = -1;  // PS2 only (0x564208)
         m_pSound = NULL;
         m_SoundID = -1;
         m_BankID = -1;
@@ -1377,30 +1383,6 @@ void CAEPedlessSpeechAudioEntity::Initialise()
     m_PedType = PED_TYPE_GIRLFRIEND;
 
     b_Initialised = true;
-}
-
-void CAEPedlessSpeechAudioEntity::StopCurrentSpeech()
-{
-    if (!b_Initialised)
-        return;
-
-    // an early return and a switch, as CAEPedSpeechAudioEntity's: libGTASA's 3205:6/:7 is `if (!m_bPlayingSpeech)`,
-    // the rest is at depth 1 (3237:2, 3239:19, 3240:20) and the slot test is 1614's (3209:2/:10/:52, body 3230:8)
-    if (!m_bPlayingSpeech)
-        return;
-
-    switch (CAEPedSpeechAudioEntity::s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse())
-    {
-    case SPEECH_SLOT_PLAYING:
-        if (m_pSound)
-            m_pSound->StopSoundAndForget();
-        m_pSound = NULL;
-        break;
-    }
-
-    s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
-    m_bPlayingSpeech = false;
-    m_PedSpeechSlotID = -1;
 }
 
 CAEPedSpeechAudioEntity::CAEPedSpeechAudioEntity()
@@ -2050,7 +2032,7 @@ Int16 CAEPedSpeechAudioEntity::GetSoundAndBankIDs(Int16 GlobalSpeechContext, Int
 void CAEPedSpeechAudioEntity::PlayLoadedSound()
 {
     CVector vFront(0.0f, 1.0f, 0.0f);
-    CVector Position;
+    CVector Position(0.0f, 1.0f, 0.0f);  // initialised on the PS2 (0x563074)
     CAESound newSound;
 
     if (m_pGameEntity)
@@ -2259,6 +2241,7 @@ void CAEPedlessSpeechAudioEntity::Terminate()
     m_bPlayingSpeech = false;
     m_bSpeechDisabled = false;
     m_bSpeechDisabledForScriptSpeech = false;
+    m_nPS2SoundChannel = -1;  // PS2 only (0x564384)
 
     m_pSound = NULL;
     m_SoundID = -1;
@@ -2281,7 +2264,7 @@ void CAEPedlessSpeechAudioEntity::PlayLoadedSound()
     static float fVolume = 12.0f;
     static float fRollOffFactor = 3.5f;
     CVector vFront(0.0f, 1.0f, 0.0f);
-    CVector Position;
+    CVector Position(0.0f, 1.0f, 0.0f);  // initialised on the PS2 (0x5643CC)
 
     if (m_pEntityAttachedTo)
     {
@@ -2323,4 +2306,40 @@ void CAEPedlessSpeechAudioEntity::PlayLoadedSound()
     // the PS2's keeps the virtual channel, in the slot too (0x5643C0)
     m_nPS2SoundChannel = AESoundManager.RequestNewSound(&ScratchSound);
     s_PedSpeechSlots[m_PedSpeechSlotID].SetPS2SoundChannel(m_nPS2SoundChannel);
+}
+
+// after PlayLoadedSound on the PS2 (0x564580), so Terminate calls it
+void CAEPedlessSpeechAudioEntity::StopCurrentSpeech()
+{
+    if (!b_Initialised)
+        return;
+
+    // an early return and a switch, as CAEPedSpeechAudioEntity's: libGTASA's 3205:6/:7 is `if (!m_bPlayingSpeech)`,
+    // the rest is at depth 1 (3237:2, 3239:19, 3240:20) and the slot test is 1614's (3209:2/:10/:52, body 3230:8)
+    if (!m_bPlayingSpeech)
+        return;
+
+    // the PS2's as CAEPedSpeechAudioEntity's: the requested sound's virtual channel and every state (0x5645B8)
+    switch (CAEPedSpeechAudioEntity::s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse())
+    {
+    case SPEECH_SLOT_REQUESTED:
+        if (m_nPS2SoundChannel != -1)
+            AESoundManager.CancelVirtualChannelSound(m_nPS2SoundChannel);
+        m_nPS2SoundChannel = -1;
+        break;
+    case SPEECH_SLOT_PLAYING:
+        if (m_pSound)
+            m_pSound->StopSoundAndForget();
+        m_pSound = NULL;
+        break;
+    case SPEECH_SLOT_FREE:
+    case SPEECH_SLOT_LOADING:
+    case SPEECH_SLOT_WAITING:
+    case SPEECH_SLOT_RESERVED:
+        break;
+    }
+
+    s_PedSpeechSlots[m_PedSpeechSlotID].Initialise();
+    m_bPlayingSpeech = false;
+    m_PedSpeechSlotID = -1;
 }

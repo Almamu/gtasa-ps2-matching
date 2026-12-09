@@ -582,7 +582,7 @@ glabel Update__5CRopeFv
     /* 2AD14C 003ACFCC 3F240400 */  dsra32     $a0, $a0, 16
     /* 2AD150 003ACFD0 05008104 */  bgez       $a0, .L003ACFE8
     /* 2AD154 003ACFD4 00000000 */   nop
-    /* 2AD158 003ACFD8 A8048393 */  lbu        $v1, %gp_rel(D_0066B698)($gp)
+    /* 2AD158 003ACFD8 A8048393 */  lbu        $v1, %gp_rel(bEnableCraneRaise__11CTheScripts)($gp)
     /* 2AD15C 003ACFDC 0A006014 */  bnez       $v1, .L003AD008
     /* 2AD160 003ACFE0 00000000 */   nop
     /* 2AD164 003ACFE4 00000000 */  nop
@@ -591,7 +591,7 @@ glabel Update__5CRopeFv
     /* 2AD16C 003ACFEC 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 2AD170 003ACFF0 11006018 */  blez       $v1, .L003AD038
     /* 2AD174 003ACFF4 00000000 */   nop
-    /* 2AD178 003ACFF8 AC048393 */  lbu        $v1, %gp_rel(D_0066B69C)($gp)
+    /* 2AD178 003ACFF8 AC048393 */  lbu        $v1, %gp_rel(bEnableCraneLower__11CTheScripts)($gp)
     /* 2AD17C 003ACFFC 0E006010 */  beqz       $v1, .L003AD038
     /* 2AD180 003AD000 00000000 */   nop
     /* 2AD184 003AD004 00000000 */  nop
@@ -618,7 +618,7 @@ glabel Update__5CRopeFv
     /* 2AD1D0 003AD050 69000010 */  b          .L003AD1F8
     /* 2AD1D4 003AD054 1C0380E6 */   swc1      $f0, 0x31C($s4)
   .L003AD058:
-    /* 2AD1D8 003AD058 A8048393 */  lbu        $v1, %gp_rel(D_0066B698)($gp)
+    /* 2AD1D8 003AD058 A8048393 */  lbu        $v1, %gp_rel(bEnableCraneRaise__11CTheScripts)($gp)
     /* 2AD1DC 003AD05C 32006010 */  beqz       $v1, .L003AD128
     /* 2AD1E0 003AD060 2D200000 */   daddu     $a0, $zero, $zero
     /* 2AD1E4 003AD064 D823090C */  jal        GetPad__4CPadFi
@@ -673,7 +673,7 @@ glabel Update__5CRopeFv
     /* 2AD2A0 003AD120 1C0380E6 */  swc1       $f0, 0x31C($s4)
     /* 2AD2A4 003AD124 00000000 */  nop
   .L003AD128:
-    /* 2AD2A8 003AD128 AC048393 */  lbu        $v1, %gp_rel(D_0066B69C)($gp)
+    /* 2AD2A8 003AD128 AC048393 */  lbu        $v1, %gp_rel(bEnableCraneLower__11CTheScripts)($gp)
     /* 2AD2AC 003AD12C 32006010 */  beqz       $v1, .L003AD1F8
     /* 2AD2B0 003AD130 2D200000 */   daddu     $a0, $zero, $zero
     /* 2AD2B4 003AD134 D823090C */  jal        GetPad__4CPadFi
@@ -1245,7 +1245,7 @@ glabel Update__5CRopeFv
   .L003AD9A0:
     /* 2ADB20 003AD9A0 0D006010 */  beqz       $v1, .L003AD9D8
     /* 2ADB24 003AD9A4 00000000 */   nop
-    /* 2ADB28 003AD9A8 B0048393 */  lbu        $v1, %gp_rel(D_0066B6A0)($gp)
+    /* 2ADB28 003AD9A8 B0048393 */  lbu        $v1, %gp_rel(bEnableCraneRelease__11CTheScripts)($gp)
     /* 2ADB2C 003AD9AC 0A006010 */  beqz       $v1, .L003AD9D8
     /* 2ADB30 003AD9B0 2D200000 */   daddu     $a0, $zero, $zero
     /* 2ADB34 003AD9B4 D823090C */  jal        GetPad__4CPadFi

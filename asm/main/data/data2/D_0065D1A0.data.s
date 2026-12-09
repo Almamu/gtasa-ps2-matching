@@ -9,7 +9,7 @@ nonmatching __vt__17FxInfoAttractPt_c
 dlabel __vt__17FxInfoAttractPt_c
     /* 55D320 0065D1A0 00000000 */ .word 0x00000000
     /* 55D324 0065D1A4 00000000 */ .word 0x00000000
-    /* 55D328 0065D1A8 40293D00 */ .word func_003D2940
+    /* 55D328 0065D1A8 40293D00 */ .word __dt__17FxInfoAttractPt_cFv
     /* 55D32C 0065D1AC D0023D00 */ .word Load__17FxInfoAttractPt_cFii
     /* 55D330 0065D1B0 F0023D00 */ .word GetValue__17FxInfoAttractPt_cFffffUcPv
     /* 55D334 0065D1B4 00000000 */ .word 0x00000000

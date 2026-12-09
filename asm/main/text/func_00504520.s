@@ -808,9 +808,9 @@ glabel func_00504520
     /* 405210 00505090 43080246 */  div.s      $f1, $f1, $f2
     /* 405214 00505094 03000246 */  div.s      $f0, $f0, $f2
     /* 405218 00505098 00000000 */  nop
-    /* 40521C 0050509C A00481E7 */  swc1       $f1, %gp_rel(D_0066B690)($gp)
+    /* 40521C 0050509C A00481E7 */  swc1       $f1, %gp_rel(fCameraHeadingWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 405220 005050A0 EF040010 */  b          .L00506460
-    /* 405224 005050A4 A40480E7 */   swc1      $f0, %gp_rel(D_0066B694)($gp)
+    /* 405224 005050A4 A40480E7 */   swc1      $f0, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
   jlabel .L005050A8
     /* 405228 005050A8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 40522C 005050AC 02000524 */   addiu     $a1, $zero, 0x2
@@ -970,7 +970,7 @@ glabel func_00504520
   jlabel .L005052E0
     /* 405460 005052E0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 405464 005052E4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 405468 005052E8 A40480C7 */  lwc1       $f0, %gp_rel(D_0066B694)($gp)
+    /* 405468 005052E8 A40480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 40546C 005052EC 00088044 */  mtc1       $zero, $f1
     /* 405470 005052F0 00000000 */  nop
     /* 405474 005052F4 32080046 */  c.eq.s     $f1, $f0

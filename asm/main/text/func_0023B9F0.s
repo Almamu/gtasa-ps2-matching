@@ -228,7 +228,7 @@ glabel func_0023B9F0
   .L0023BD08:
     /* 13BE88 0023BD08 2B006010 */  beqz       $v1, .L0023BDB8
     /* 13BE8C 0023BD0C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13BE90 0023BD10 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
+    /* 13BE90 0023BD10 98048293 */  lbu        $v0, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
     /* 13BE94 0023BD14 27004014 */  bnez       $v0, .L0023BDB4
     /* 13BE98 0023BD18 00000000 */   nop
     /* 13BE9C 0023BD1C 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)

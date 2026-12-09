@@ -9,7 +9,7 @@ nonmatching __vt__15FxInfoEmAngle_c
 dlabel __vt__15FxInfoEmAngle_c
     /* 55D420 0065D2A0 00000000 */ .word 0x00000000
     /* 55D424 0065D2A4 00000000 */ .word 0x00000000
-    /* 55D428 0065D2A8 402D3D00 */ .word func_003D2D40
+    /* 55D428 0065D2A8 402D3D00 */ .word __dt__15FxInfoEmAngle_cFv
     /* 55D42C 0065D2AC A0F93C00 */ .word Load__15FxInfoEmAngle_cFii
     /* 55D430 0065D2B0 C0F93C00 */ .word GetValue__15FxInfoEmAngle_cFffffUcPv
     /* 55D434 0065D2B4 00000000 */ .word 0x00000000

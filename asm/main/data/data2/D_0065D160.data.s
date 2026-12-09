@@ -9,9 +9,9 @@ nonmatching __vt__21FxInfoGroundCollide_c
 dlabel __vt__21FxInfoGroundCollide_c
     /* 55D2E0 0065D160 00000000 */ .word 0x00000000
     /* 55D2E4 0065D164 00000000 */ .word 0x00000000
-    /* 55D2E8 0065D168 40283D00 */ .word func_003D2840
+    /* 55D2E8 0065D168 40283D00 */ .word __dt__21FxInfoGroundCollide_cFv
     /* 55D2EC 0065D16C 40073D00 */ .word Load__21FxInfoGroundCollide_cFii
-    /* 55D2F0 0065D170 60073D00 */ .word func_003D0760
+    /* 55D2F0 0065D170 60073D00 */ .word GetValue__21FxInfoGroundCollide_cFffffUcPv
     /* 55D2F4 0065D174 00000000 */ .word 0x00000000
     /* 55D2F8 0065D178 00000000 */ .word 0x00000000
     /* 55D2FC 0065D17C 00000000 */ .word 0x00000000

@@ -878,7 +878,7 @@ glabel func_00331190
     /* 231FD8 00331E58 2D100000 */   daddu     $v0, $zero, $zero
     /* 231FDC 00331E5C 00000000 */  nop
   .L00331E60:
-    /* 231FE0 00331E60 40210C0C */  jal        func_00308500
+    /* 231FE0 00331E60 40210C0C */  jal        LocateCharObjectCommand__14CRunningScriptFi
     /* 231FE4 00331E64 2D204002 */   daddu     $a0, $s2, $zero
     /* 231FE8 00331E68 FB020010 */  b          .L00332A58
     /* 231FEC 00331E6C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1078,10 +1078,10 @@ glabel func_00331190
     /* 2322A0 00332120 03004010 */  beqz       $v0, .L00332130
     /* 2322A4 00332124 00000000 */   nop
     /* 2322A8 00332128 03000010 */  b          .L00332138
-    /* 2322AC 0033212C 180280A3 */   sb        $zero, %gp_rel(D_0066B408)($gp)
+    /* 2322AC 0033212C 180280A3 */   sb        $zero, %gp_rel(bDisableRemoteDetonation__8CVehicle)($gp)
   .L00332130:
     /* 2322B0 00332130 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2322B4 00332134 180282A3 */  sb         $v0, %gp_rel(D_0066B408)($gp)
+    /* 2322B4 00332134 180282A3 */  sb         $v0, %gp_rel(bDisableRemoteDetonation__8CVehicle)($gp)
   .L00332138:
     /* 2322B8 00332138 47020010 */  b          .L00332A58
     /* 2322BC 0033213C 2D100000 */   daddu     $v0, $zero, $zero

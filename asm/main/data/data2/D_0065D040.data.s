@@ -9,7 +9,7 @@ nonmatching __vt__16FxInfoHeatHaze_c
 dlabel __vt__16FxInfoHeatHaze_c
     /* 55D1C0 0065D040 00000000 */ .word 0x00000000
     /* 55D1C4 0065D044 00000000 */ .word 0x00000000
-    /* 55D1C8 0065D048 C0233D00 */ .word func_003D23C0
+    /* 55D1C8 0065D048 C0233D00 */ .word __dt__16FxInfoHeatHaze_cFv
     /* 55D1CC 0065D04C 40143D00 */ .word Load__16FxInfoHeatHaze_cFii
     /* 55D1D0 0065D050 60143D00 */ .word GetValue__16FxInfoHeatHaze_cFffffUcPv
     /* 55D1D4 0065D054 00000000 */ .word 0x00000000

@@ -416,7 +416,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0DB0 001C0C30 1806A927 */  addiu      $t1, $sp, 0x618
     /* C0DB4 001C0C34 00808244 */  mtc1       $v0, $f16
     /* C0DB8 001C0C38 46AB0046 */  mov.s      $f13, $f21
-    /* C0DBC 001C0C3C E0FA060C */  jal        func_001BEB80
+    /* C0DBC 001C0C3C E0FA060C */  jal        GenerateCarCreationCoors2__8CCarCtrlF7CVectorfffbffP7CVectorP12CNodeAddressP12CNodeAddressPfb
     /* C0DC0 001C0C40 86A30046 */   mov.s     $f14, $f20
     /* C0DC4 001C0C44 3A0F4010 */  beqz       $v0, .L001C4930
     /* C0DC8 001C0C48 1006A327 */   addiu     $v1, $sp, 0x610

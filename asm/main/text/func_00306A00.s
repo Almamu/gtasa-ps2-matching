@@ -51,7 +51,7 @@ glabel func_00306A00
     /* 206C10 00306A90 2400A1E7 */  swc1       $f1, 0x24($sp)
     /* 206C14 00306A94 EC1A0C0C */  jal        FindAttributesForCoors__10CCullZonesF7CVector
     /* 206C18 00306A98 2800A0E7 */   swc1      $f0, 0x28($sp)
-    /* 206C1C 00306A9C C40F8393 */  lbu        $v1, %gp_rel(D_0066C1B4)($gp)
+    /* 206C1C 00306A9C C40F8393 */  lbu        $v1, %gp_rel(bMilitaryZonesDisabled__10CCullZones)($gp)
     /* 206C20 00306AA0 11006014 */  bnez       $v1, .L00306AE8
     /* 206C24 00306AA4 C00F82AF */   sw        $v0, %gp_rel(CurrentFlags_Player__10CCullZones)($gp)
     /* 206C28 00306AA8 C00F838F */  lw         $v1, %gp_rel(CurrentFlags_Player__10CCullZones)($gp)

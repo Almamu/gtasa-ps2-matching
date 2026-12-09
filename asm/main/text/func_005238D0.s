@@ -42,9 +42,9 @@ glabel func_005238D0
     /* 423AC0 00523940 03004010 */  beqz       $v0, .L00523950
     /* 423AC4 00523944 01000224 */   addiu     $v0, $zero, 0x1
     /* 423AC8 00523948 03000010 */  b          .L00523958
-    /* 423ACC 0052394C A80482A3 */   sb        $v0, %gp_rel(D_0066B698)($gp)
+    /* 423ACC 0052394C A80482A3 */   sb        $v0, %gp_rel(bEnableCraneRaise__11CTheScripts)($gp)
   .L00523950:
-    /* 423AD0 00523950 A80480A3 */  sb         $zero, %gp_rel(D_0066B698)($gp)
+    /* 423AD0 00523950 A80480A3 */  sb         $zero, %gp_rel(bEnableCraneRaise__11CTheScripts)($gp)
     /* 423AD4 00523954 00000000 */  nop
   .L00523958:
     /* 423AD8 00523958 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -52,9 +52,9 @@ glabel func_005238D0
     /* 423AE0 00523960 03004010 */  beqz       $v0, .L00523970
     /* 423AE4 00523964 01000224 */   addiu     $v0, $zero, 0x1
     /* 423AE8 00523968 03000010 */  b          .L00523978
-    /* 423AEC 0052396C AC0482A3 */   sb        $v0, %gp_rel(D_0066B69C)($gp)
+    /* 423AEC 0052396C AC0482A3 */   sb        $v0, %gp_rel(bEnableCraneLower__11CTheScripts)($gp)
   .L00523970:
-    /* 423AF0 00523970 AC0480A3 */  sb         $zero, %gp_rel(D_0066B69C)($gp)
+    /* 423AF0 00523970 AC0480A3 */  sb         $zero, %gp_rel(bEnableCraneLower__11CTheScripts)($gp)
     /* 423AF4 00523974 00000000 */  nop
   .L00523978:
     /* 423AF8 00523978 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -62,9 +62,9 @@ glabel func_005238D0
     /* 423B00 00523980 03004010 */  beqz       $v0, .L00523990
     /* 423B04 00523984 01000224 */   addiu     $v0, $zero, 0x1
     /* 423B08 00523988 03000010 */  b          .L00523998
-    /* 423B0C 0052398C B00482A3 */   sb        $v0, %gp_rel(D_0066B6A0)($gp)
+    /* 423B0C 0052398C B00482A3 */   sb        $v0, %gp_rel(bEnableCraneRelease__11CTheScripts)($gp)
   .L00523990:
-    /* 423B10 00523990 B00480A3 */  sb         $zero, %gp_rel(D_0066B6A0)($gp)
+    /* 423B10 00523990 B00480A3 */  sb         $zero, %gp_rel(bEnableCraneRelease__11CTheScripts)($gp)
     /* 423B14 00523994 00000000 */  nop
   .L00523998:
     /* 423B18 00523998 8D070010 */  b          .L005257D0

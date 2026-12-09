@@ -78,7 +78,7 @@ glabel func_00308D70
     /* 208FE0 00308E60 00000000 */   nop
     /* 208FE4 00308E64 00000000 */  nop
   jlabel .L00308E68
-    /* 208FE8 00308E68 642C0C0C */  jal        func_0030B190
+    /* 208FE8 00308E68 642C0C0C */  jal        IsPedStopped__11CTheScriptsFP4CPed
     /* 208FEC 00308E6C 2D204002 */   daddu     $a0, $s2, $zero
     /* 208FF0 00308E70 FF004230 */  andi       $v0, $v0, 0xFF
     /* 208FF4 00308E74 04004014 */  bnez       $v0, .L00308E88

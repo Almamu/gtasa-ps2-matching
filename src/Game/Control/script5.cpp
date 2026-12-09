@@ -962,7 +962,7 @@ void CRunningScript::LocateCharCommand(Int32 CurrCommand)
     float TargetWidth, TargetDepth, TargetHeight;
     Bool8 LatestCmpFlagResult;
     Bool8 Do3dCheck;
-    Bool8 IsWithinRange = FALSE;
+    Bool8 IsWithinRange;
     Bool8 SkipRestOfCheck = FALSE;
     Int32 HighlightArea;
 
@@ -995,6 +995,13 @@ void CRunningScript::LocateCharCommand(Int32 CurrCommand)
 
     switch (CurrCommand)
     {
+    case COMMAND_LOCATE_CHAR_ANY_MEANS_2D:  // the PS2 lists the moving ones too (0x307AA4)
+    case COMMAND_LOCATE_CHAR_ON_FOOT_2D:
+    case COMMAND_LOCATE_CHAR_IN_CAR_2D:
+    case COMMAND_LOCATE_CHAR_ANY_MEANS_3D:
+    case COMMAND_LOCATE_CHAR_ON_FOOT_3D:
+    case COMMAND_LOCATE_CHAR_IN_CAR_3D:
+        break;
     case COMMAND_LOCATE_STOPPED_CHAR_ANY_MEANS_2D:
     case COMMAND_LOCATE_STOPPED_CHAR_ON_FOOT_2D:
     case COMMAND_LOCATE_STOPPED_CHAR_IN_CAR_2D:
@@ -1027,7 +1034,8 @@ void CRunningScript::LocateCharCommand(Int32 CurrCommand)
         HighlightArea = ScriptParams[5];
     }
 
-    if (SkipRestOfCheck == FALSE)
+    // the PS2 sets IsWithinRange either way and only looks at it when the check isn't skipped (0x307BD8)
+    if (!SkipRestOfCheck)
     {
         LatestCmpFlagResult = FALSE;
 
@@ -1049,33 +1057,35 @@ void CRunningScript::LocateCharCommand(Int32 CurrCommand)
             {
                 IsWithinRange = TRUE;
             }
+            else
+                IsWithinRange = FALSE;
         }
-    }
 
-    if (IsWithinRange)
-    {
-        switch (CurrCommand)
+        if (IsWithinRange)
         {
-        case COMMAND_LOCATE_CHAR_ANY_MEANS_2D:
-        case COMMAND_LOCATE_STOPPED_CHAR_ANY_MEANS_2D:
-        case COMMAND_LOCATE_CHAR_ANY_MEANS_3D:
-        case COMMAND_LOCATE_STOPPED_CHAR_ANY_MEANS_3D:
-            LatestCmpFlagResult = TRUE;
-            break;
-        case COMMAND_LOCATE_CHAR_ON_FOOT_2D:
-        case COMMAND_LOCATE_STOPPED_CHAR_ON_FOOT_2D:
-        case COMMAND_LOCATE_CHAR_ON_FOOT_3D:
-        case COMMAND_LOCATE_STOPPED_CHAR_ON_FOOT_3D:
-            if (!pPed->m_nPedFlags.bInVehicle)
+            switch (CurrCommand)
+            {
+            case COMMAND_LOCATE_CHAR_ANY_MEANS_2D:
+            case COMMAND_LOCATE_STOPPED_CHAR_ANY_MEANS_2D:
+            case COMMAND_LOCATE_CHAR_ANY_MEANS_3D:
+            case COMMAND_LOCATE_STOPPED_CHAR_ANY_MEANS_3D:
                 LatestCmpFlagResult = TRUE;
-            break;
-        case COMMAND_LOCATE_CHAR_IN_CAR_2D:
-        case COMMAND_LOCATE_STOPPED_CHAR_IN_CAR_2D:
-        case COMMAND_LOCATE_CHAR_IN_CAR_3D:
-        case COMMAND_LOCATE_STOPPED_CHAR_IN_CAR_3D:
-            if (pPed->m_nPedFlags.bInVehicle)
-                LatestCmpFlagResult = TRUE;
-            break;
+                break;
+            case COMMAND_LOCATE_CHAR_ON_FOOT_2D:
+            case COMMAND_LOCATE_STOPPED_CHAR_ON_FOOT_2D:
+            case COMMAND_LOCATE_CHAR_ON_FOOT_3D:
+            case COMMAND_LOCATE_STOPPED_CHAR_ON_FOOT_3D:
+                if (!pPed->m_nPedFlags.bInVehicle)
+                    LatestCmpFlagResult = TRUE;
+                break;
+            case COMMAND_LOCATE_CHAR_IN_CAR_2D:
+            case COMMAND_LOCATE_STOPPED_CHAR_IN_CAR_2D:
+            case COMMAND_LOCATE_CHAR_IN_CAR_3D:
+            case COMMAND_LOCATE_STOPPED_CHAR_IN_CAR_3D:
+                if (pPed->m_nPedFlags.bInVehicle)
+                    LatestCmpFlagResult = TRUE;
+                break;
+            }
         }
     }
 
@@ -1116,7 +1126,7 @@ void CRunningScript::LocateCharCharCommand(Int32 CurrCommand)
     float WidthFromTarget, DepthFromTarget, HeightFromTarget;
     Bool8 LatestCmpFlagResult;
     Bool8 Do3dCheck;
-    Bool8 IsWithinRange = FALSE;
+    Bool8 IsWithinRange;
     Int32 HighlightArea;
 
     switch (CurrCommand)
@@ -1186,6 +1196,8 @@ void CRunningScript::LocateCharCharCommand(Int32 CurrCommand)
         {
             IsWithinRange = TRUE;
         }
+        else
+            IsWithinRange = FALSE;
     }
 
     if (IsWithinRange)
@@ -1198,7 +1210,7 @@ void CRunningScript::LocateCharCharCommand(Int32 CurrCommand)
             break;
         case COMMAND_LOCATE_CHAR_ON_FOOT_CHAR_2D:
         case COMMAND_LOCATE_CHAR_ON_FOOT_CHAR_3D:
-            if (!pFirstPed->m_nPedFlags.bInVehicle)
+            if (pFirstPed->m_nPedFlags.bInVehicle == FALSE)  // masked on the PS2 (0x3080F8)
                 LatestCmpFlagResult = TRUE;
             break;
         case COMMAND_LOCATE_CHAR_IN_CAR_CHAR_2D:
@@ -1247,7 +1259,7 @@ void CRunningScript::LocateCharCarCommand(Int32 CurrCommand)
     float WidthFromTarget, DepthFromTarget, HeightFromTarget;
     Bool8 LatestCmpFlagResult;
     Bool8 Do3dCheck;
-    Bool8 IsWithinRange = FALSE;
+    Bool8 IsWithinRange;
     Int32 HighlightArea;
 
     switch (CurrCommand)
@@ -1315,6 +1327,8 @@ void CRunningScript::LocateCharCarCommand(Int32 CurrCommand)
         {
             IsWithinRange = TRUE;
         }
+        else
+            IsWithinRange = FALSE;
     }
 
     if (IsWithinRange)
@@ -1327,7 +1341,7 @@ void CRunningScript::LocateCharCarCommand(Int32 CurrCommand)
             break;
         case COMMAND_LOCATE_CHAR_ON_FOOT_CAR_2D:
         case COMMAND_LOCATE_CHAR_ON_FOOT_CAR_3D:
-            if (!pFirstPed->m_nPedFlags.bInVehicle)
+            if (pFirstPed->m_nPedFlags.bInVehicle == FALSE)  // masked on the PS2
                 LatestCmpFlagResult = TRUE;
             break;
         case COMMAND_LOCATE_CHAR_IN_CAR_CAR_2D:
@@ -1376,7 +1390,7 @@ void CRunningScript::LocateCharObjectCommand(Int32 CurrCommand)
     float WidthFromTarget, DepthFromTarget, HeightFromTarget;
     Bool8 LatestCmpFlagResult;
     Bool8 Do3dCheck;
-    Bool8 IsWithinRange = FALSE;
+    Bool8 IsWithinRange;
     Int32 HighlightArea;
 
     switch (CurrCommand)
@@ -1444,6 +1458,8 @@ void CRunningScript::LocateCharObjectCommand(Int32 CurrCommand)
         {
             IsWithinRange = TRUE;
         }
+        else
+            IsWithinRange = FALSE;
     }
 
     if (IsWithinRange)
@@ -1456,7 +1472,7 @@ void CRunningScript::LocateCharObjectCommand(Int32 CurrCommand)
             break;
         case COMMAND_LOCATE_CHAR_ON_FOOT_OBJECT_2D:
         case COMMAND_LOCATE_CHAR_ON_FOOT_OBJECT_3D:
-            if (!pFirstPed->m_nPedFlags.bInVehicle)
+            if (pFirstPed->m_nPedFlags.bInVehicle == FALSE)  // masked on the PS2
                 LatestCmpFlagResult = TRUE;
             break;
         case COMMAND_LOCATE_CHAR_IN_CAR_OBJECT_2D:
@@ -1528,6 +1544,9 @@ void CRunningScript::LocateCarCommand(Int32 CurrCommand)
 
     switch (CurrCommand)
     {
+    case COMMAND_LOCATE_CAR_2D:  // the PS2 lists the moving ones too (0x3088EC)
+    case COMMAND_LOCATE_CAR_3D:
+        break;
     case COMMAND_LOCATE_STOPPED_CAR_2D:
     case COMMAND_LOCATE_STOPPED_CAR_3D:
         if (CTheScripts::IsVehicleStopped(pVehicle) == FALSE)
@@ -1556,7 +1575,7 @@ void CRunningScript::LocateCarCommand(Int32 CurrCommand)
         HighlightArea = ScriptParams[5];
     }
 
-    if (SkipRestOfCheck == FALSE)
+    if (!SkipRestOfCheck)
     {
         VehiclePos = pVehicle->GetPosition();
         LatestCmpFlagResult = FALSE;
@@ -1753,6 +1772,13 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
 
     switch (CurrCommand)
     {
+    case COMMAND_IS_CHAR_IN_ANGLED_AREA_2D:  // the PS2 lists the moving ones too
+    case COMMAND_IS_CHAR_IN_ANGLED_AREA_ON_FOOT_2D:
+    case COMMAND_IS_CHAR_IN_ANGLED_AREA_IN_CAR_2D:
+    case COMMAND_IS_CHAR_IN_ANGLED_AREA_3D:
+    case COMMAND_IS_CHAR_IN_ANGLED_AREA_ON_FOOT_3D:
+    case COMMAND_IS_CHAR_IN_ANGLED_AREA_IN_CAR_3D:
+        break;
     case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_2D:
     case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_ON_FOOT_2D:
     case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_IN_CAR_2D:
@@ -1880,7 +1906,7 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
     {
         if (Do3dCheck)
         {
-            CentreZ = (TargetZ1 + TargetZ2) * 0.5f;
+            CentreZ = (TargetZ1 + TargetZ2) / 2.0f;  // a division on the PS2 (0x30A858)
             CTheScripts::HighlightImportantAngledArea((u_native)this + (u_native)PCPointer, TargetX1, TargetY1,
                                                       TargetX2, TargetY2, TargetX3, TargetY3, TargetX4, TargetY4,
                                                       CentreZ);
@@ -2028,7 +2054,7 @@ void CRunningScript::ObjectInAngledAreaCheckCommand(Int32 CurrCommand)
     {
         if (Do3dCheck)
         {
-            CentreZ = (TargetZ1 + TargetZ2) * 0.5f;
+            CentreZ = (TargetZ1 + TargetZ2) / 2.0f;  // a division on the PS2 (0x30A858)
             CTheScripts::HighlightImportantAngledArea((u_native)this + (u_native)PCPointer, TargetX1, TargetY1,
                                                       TargetX2, TargetY2, TargetX3, TargetY3, TargetX4, TargetY4,
                                                       CentreZ);
@@ -2179,7 +2205,7 @@ void CRunningScript::FlameInAngledAreaCheckCommand(Int32 CurrCommand)
     {
         if (Do3dCheck)
         {
-            CentreZ = (TargetZ1 + TargetZ2) * 0.5f;
+            CentreZ = (TargetZ1 + TargetZ2) / 2.0f;  // a division on the PS2 (0x30A858)
             CTheScripts::HighlightImportantAngledArea((u_native)this + (u_native)PCPointer, TargetX1, TargetY1,
                                                       TargetX2, TargetY2, TargetX3, TargetY3, TargetX4, TargetY4,
                                                       CentreZ);
@@ -2213,7 +2239,7 @@ void CRunningScript::CharInAreaCheckCommand(Int32 CurrCommand)
     Bool8 SkipRestOfCheck = FALSE;
     Bool8 Do3dCheck;
     Bool8 LatestCmpFlagResult;
-    Bool8 IsWithinRange = FALSE;
+    Bool8 IsWithinRange;
 
     Int32 HighlightArea;
     float CentreZ;
@@ -2247,6 +2273,13 @@ void CRunningScript::CharInAreaCheckCommand(Int32 CurrCommand)
 
     switch (CurrCommand)
     {
+    case COMMAND_IS_CHAR_IN_AREA_2D:
+    case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_2D:
+    case COMMAND_IS_CHAR_IN_AREA_IN_CAR_2D:
+    case COMMAND_IS_CHAR_IN_AREA_3D:
+    case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_3D:
+    case COMMAND_IS_CHAR_IN_AREA_IN_CAR_3D:
+        break;
     case COMMAND_IS_CHAR_STOPPED_IN_AREA_2D:
     case COMMAND_IS_CHAR_STOPPED_IN_AREA_ON_FOOT_2D:
     case COMMAND_IS_CHAR_STOPPED_IN_AREA_IN_CAR_2D:
@@ -2301,7 +2334,7 @@ void CRunningScript::CharInAreaCheckCommand(Int32 CurrCommand)
         TargetY2 = temp_float;
     }
 
-    if (SkipRestOfCheck == FALSE)
+    if (!SkipRestOfCheck)
     {
         LatestCmpFlagResult = FALSE;
         if (Do3dCheck)
@@ -2316,33 +2349,35 @@ void CRunningScript::CharInAreaCheckCommand(Int32 CurrCommand)
         {
             if (CharPos.x >= TargetX1 && CharPos.x <= TargetX2 && CharPos.y >= TargetY1 && CharPos.y <= TargetY2)
                 IsWithinRange = TRUE;
+            else
+                IsWithinRange = FALSE;
         }
-    }
 
-    if (IsWithinRange)
-    {
-        switch (CurrCommand)
+        if (IsWithinRange)
         {
-        case COMMAND_IS_CHAR_IN_AREA_2D:
-        case COMMAND_IS_CHAR_IN_AREA_3D:
-        case COMMAND_IS_CHAR_STOPPED_IN_AREA_2D:
-        case COMMAND_IS_CHAR_STOPPED_IN_AREA_3D:
-            LatestCmpFlagResult = TRUE;
-            break;
-        case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_2D:
-        case COMMAND_IS_CHAR_STOPPED_IN_AREA_ON_FOOT_2D:
-        case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_3D:
-        case COMMAND_IS_CHAR_STOPPED_IN_AREA_ON_FOOT_3D:
-            if (!pPed->m_nPedFlags.bInVehicle)
+            switch (CurrCommand)
+            {
+            case COMMAND_IS_CHAR_IN_AREA_2D:
+            case COMMAND_IS_CHAR_IN_AREA_3D:
+            case COMMAND_IS_CHAR_STOPPED_IN_AREA_2D:
+            case COMMAND_IS_CHAR_STOPPED_IN_AREA_3D:
                 LatestCmpFlagResult = TRUE;
-            break;
-        case COMMAND_IS_CHAR_IN_AREA_IN_CAR_2D:
-        case COMMAND_IS_CHAR_STOPPED_IN_AREA_IN_CAR_2D:
-        case COMMAND_IS_CHAR_IN_AREA_IN_CAR_3D:
-        case COMMAND_IS_CHAR_STOPPED_IN_AREA_IN_CAR_3D:
-            if (pPed->m_nPedFlags.bInVehicle)
-                LatestCmpFlagResult = TRUE;
-            break;
+                break;
+            case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_2D:
+            case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_3D:
+            case COMMAND_IS_CHAR_STOPPED_IN_AREA_ON_FOOT_2D:
+            case COMMAND_IS_CHAR_STOPPED_IN_AREA_ON_FOOT_3D:
+                if (!pPed->m_nPedFlags.bInVehicle)
+                    LatestCmpFlagResult = TRUE;
+                break;
+            case COMMAND_IS_CHAR_IN_AREA_IN_CAR_2D:
+            case COMMAND_IS_CHAR_IN_AREA_IN_CAR_3D:
+            case COMMAND_IS_CHAR_STOPPED_IN_AREA_IN_CAR_2D:
+            case COMMAND_IS_CHAR_STOPPED_IN_AREA_IN_CAR_3D:
+                if (pPed->m_nPedFlags.bInVehicle)
+                    LatestCmpFlagResult = TRUE;
+                break;
+            }
         }
     }
 
@@ -2352,7 +2387,7 @@ void CRunningScript::CharInAreaCheckCommand(Int32 CurrCommand)
     {
         if (Do3dCheck)
         {
-            CentreZ = (TargetZ1 + TargetZ2) * 0.5f;
+            CentreZ = (TargetZ1 + TargetZ2) / 2.0f;  // a division on the PS2 (0x30A858)
             CTheScripts::HighlightImportantArea((u_native)this + (u_native)PCPointer, TargetX1, TargetY1, TargetX2,
                                                 TargetY2, CentreZ);
         }
@@ -2406,6 +2441,9 @@ void CRunningScript::CarInAreaCheckCommand(Int32 CurrCommand)
 
     switch (CurrCommand)
     {
+    case COMMAND_IS_CAR_IN_AREA_2D:  // the PS2 lists the moving ones too (0x30A3DC)
+    case COMMAND_IS_CAR_IN_AREA_3D:
+        break;
     case COMMAND_IS_CAR_STOPPED_IN_AREA_2D:
     case COMMAND_IS_CAR_STOPPED_IN_AREA_3D:
         if (CTheScripts::IsVehicleStopped(pVehicle) == FALSE)
@@ -2456,7 +2494,7 @@ void CRunningScript::CarInAreaCheckCommand(Int32 CurrCommand)
         TargetY2 = temp_float;
     }
 
-    if (SkipRestOfCheck == FALSE)
+    if (!SkipRestOfCheck)
     {
         VehiclePos = pVehicle->GetPosition();
         LatestCmpFlagResult = FALSE;
@@ -2481,7 +2519,7 @@ void CRunningScript::CarInAreaCheckCommand(Int32 CurrCommand)
     {
         if (Do3dCheck)
         {
-            CentreZ = (TargetZ1 + TargetZ2) * 0.5f;
+            CentreZ = (TargetZ1 + TargetZ2) / 2.0f;  // a division on the PS2 (0x30A858)
             CTheScripts::HighlightImportantArea((u_native)this + (u_native)PCPointer, TargetX1, TargetY1, TargetX2,
                                                 TargetY2, CentreZ);
         }
@@ -2593,7 +2631,7 @@ void CRunningScript::ObjectInAreaCheckCommand(Int32 CurrCommand)
     {
         if (Do3dCheck)
         {
-            CentreZ = (TargetZ1 + TargetZ2) * 0.5f;
+            CentreZ = (TargetZ1 + TargetZ2) / 2.0f;  // a division on the PS2 (0x30A858)
             CTheScripts::HighlightImportantArea((u_native)this + (u_native)PCPointer, TargetX1, TargetY1, TargetX2, TargetY2,
                                                 CentreZ);
         }

@@ -19,7 +19,7 @@ glabel func_0026A660
     /* 16A7F8 0026A678 1800A427 */  addiu      $a0, $sp, 0x18
     /* 16A7FC 0026A67C 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 16A800 0026A680 2D280000 */   daddu     $a1, $zero, $zero
-    /* 16A804 0026A684 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
+    /* 16A804 0026A684 98048293 */  lbu        $v0, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
     /* 16A808 0026A688 04004014 */  bnez       $v0, .L0026A69C
     /* 16A80C 0026A68C 00000000 */   nop
     /* 16A810 0026A690 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)

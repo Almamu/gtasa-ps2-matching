@@ -392,12 +392,13 @@ void CAERadioTrackManager::Reset()
         m_RequestedSettings.TrackIDs[i] = -1;
         m_RequestedSettings.TrackTypes[i] = RADIO_TRACK_TYPE_NONE;
     }
+    // the IDs with the types and indices on the PS2 (0x564F2C-0x564F44)
+    m_RequestedSettings.PlayingTrackID = -1;
     m_RequestedSettings.PlayingTrackType = RADIO_TRACK_TYPE_NONE;
     m_RequestedSettings.PlayingTrackMusicTrackIndex = -1;
+    m_RequestedSettings.PreviousTrackID = -1;
     m_RequestedSettings.PreviousTrackType = RADIO_TRACK_TYPE_NONE;
     m_RequestedSettings.PreviousMusicTrackIndex = -1;
-    m_RequestedSettings.PlayingTrackID = -1;
-    m_RequestedSettings.PreviousTrackID = -1;
     m_RequestedSettings.PlayTime = 0;
     m_RequestedSettings.TrackLengthMs = 0;
 
@@ -413,10 +414,10 @@ void CAERadioTrackManager::Reset()
     m_nLastVehicleStationID = -1;
     m_bReadyToRetune = false;
     m_nLastPlayStartTimeMs = 0;
-    m_nRetuneStationID = -1;
     m_nRetuneTimeMs = 0;
-    m_bPlayRadioDuringPause = false;
+    m_nRetuneStationID = -1;
     m_nScriptRetuneStationID = -1;
+    m_bPlayRadioDuringPause = false;
     m_bUseRadioAutoRetune = true;  // Android reads MobileSettings here
     m_bUseBassEnhance = true;
     m_nSpecialDJBanterPending = DJ_BANTER_TYPE_NONE;

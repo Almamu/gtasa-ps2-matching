@@ -157,10 +157,10 @@ glabel func_00898840
     /* B0EC 00898A6C 4C188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)
     /* B0F0 00898A70 AC3A220C */  jal        func_0088EAB0
     /* B0F4 00898A74 01000524 */   addiu     $a1, $zero, 0x1
-    /* B0F8 00898A78 E0178427 */  addiu      $a0, $gp, %gp_rel(D_0066C9D0)
+    /* B0F8 00898A78 E0178427 */  addiu      $a0, $gp, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)
     /* B0FC 00898A7C AC3A220C */  jal        func_0088EAB0
     /* B100 00898A80 01000524 */   addiu     $a1, $zero, 0x1
-    /* B104 00898A84 E4178427 */  addiu      $a0, $gp, %gp_rel(D_0066C9D4)
+    /* B104 00898A84 E4178427 */  addiu      $a0, $gp, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)
     /* B108 00898A88 AC3A220C */  jal        func_0088EAB0
     /* B10C 00898A8C 01000524 */   addiu     $a1, $zero, 0x1
     /* B110 00898A90 7000BFDF */  ld         $ra, 0x70($sp)

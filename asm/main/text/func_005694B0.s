@@ -20,7 +20,7 @@ glabel func_005694B0
     /* 46964C 005694CC 1000B17F */  sq         $s1, 0x10($sp)
     /* 469650 005694D0 2D90A000 */  daddu      $s2, $a1, $zero
     /* 469654 005694D4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 469658 005694D8 E0178483 */  lb         $a0, %gp_rel(D_0066C9D0)($gp)
+    /* 469658 005694D8 E0178483 */  lb         $a0, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)($gp)
     /* 46965C 005694DC 2C008310 */  beq        $a0, $v1, .L00569590
     /* 469660 005694E0 FFFF1124 */   addiu     $s1, $zero, -0x1
     /* 469664 005694E4 01000324 */  addiu      $v1, $zero, 0x1
@@ -40,7 +40,7 @@ glabel func_005694B0
     /* 469698 00569518 2B000010 */  b          .L005695C8
     /* 46969C 0056951C 0000718C */   lw        $s1, 0x0($v1)
   .L00569520:
-    /* 4696A0 00569520 E4178683 */  lb         $a2, %gp_rel(D_0066C9D4)($gp)
+    /* 4696A0 00569520 E4178683 */  lb         $a2, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 4696A4 00569524 1000C010 */  beqz       $a2, .L00569568
     /* 4696A8 00569528 00000000 */   nop
     /* 4696AC 0056952C 2600C314 */  bne        $a2, $v1, .L005695C8
@@ -76,7 +76,7 @@ glabel func_005694B0
     /* 46971C 0056959C 80180600 */  sll        $v1, $a2, 2
     /* 469720 005695A0 F08F8424 */  addiu      $a0, $a0, %lo(D_00648FF0)
     /* 469724 005695A4 21286600 */  addu       $a1, $v1, $a2
-    /* 469728 005695A8 E4178383 */  lb         $v1, %gp_rel(D_0066C9D4)($gp)
+    /* 469728 005695A8 E4178383 */  lb         $v1, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)($gp)
     /* 46972C 005695AC 40280500 */  sll        $a1, $a1, 1
     /* 469730 005695B0 2128A600 */  addu       $a1, $a1, $a2
     /* 469734 005695B4 C0280500 */  sll        $a1, $a1, 3

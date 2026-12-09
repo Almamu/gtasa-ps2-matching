@@ -9,7 +9,7 @@ nonmatching __vt__16FxInfoRotSpeed_c
 dlabel __vt__16FxInfoRotSpeed_c
     /* 55D280 0065D100 00000000 */ .word 0x00000000
     /* 55D284 0065D104 00000000 */ .word 0x00000000
-    /* 55D288 0065D108 C0263D00 */ .word func_003D26C0
+    /* 55D288 0065D108 C0263D00 */ .word __dt__16FxInfoRotSpeed_cFv
     /* 55D28C 0065D10C F00E3D00 */ .word Load__16FxInfoRotSpeed_cFii
     /* 55D290 0065D110 100F3D00 */ .word GetValue__16FxInfoRotSpeed_cFffffUcPv
     /* 55D294 0065D114 00000000 */ .word 0x00000000

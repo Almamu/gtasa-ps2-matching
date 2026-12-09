@@ -551,14 +551,14 @@ glabel func_00204CE0
     /* 105624 002054A4 00080046 */  add.s      $f0, $f1, $f0
     /* 105628 002054A8 AC0080E6 */  swc1       $f0, 0xAC($s4)
   .L002054AC:
-    /* 10562C 002054AC A40480C7 */  lwc1       $f0, %gp_rel(D_0066B694)($gp)
+    /* 10562C 002054AC A40480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 105630 002054B0 00108044 */  mtc1       $zero, $f2
     /* 105634 002054B4 00000000 */  nop
     /* 105638 002054B8 36000246 */  c.le.s     $f0, $f2
     /* 10563C 002054BC 1F000145 */  bc1t       .L0020553C
     /* 105640 002054C0 00000000 */   nop
     /* 105644 002054C4 BC0081C6 */  lwc1       $f1, 0xBC($s4)
-    /* 105648 002054C8 A00480C7 */  lwc1       $f0, %gp_rel(D_0066B690)($gp)
+    /* 105648 002054C8 A00480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10564C 002054CC C1080046 */  sub.s      $f3, $f1, $f0
     /* 105650 002054D0 34180246 */  c.lt.s     $f3, $f2
     /* 105654 002054D4 03000045 */  bc1f       .L002054E4
@@ -567,7 +567,7 @@ glabel func_00204CE0
     /* 105660 002054E0 C0180046 */  add.s      $f3, $f3, $f0
   .L002054E4:
     /* 105664 002054E4 8C8980C7 */  lwc1       $f0, %gp_rel(D_00663B7C)($gp)
-    /* 105668 002054E8 A40481C7 */  lwc1       $f1, %gp_rel(D_0066B694)($gp)
+    /* 105668 002054E8 A40481C7 */  lwc1       $f1, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10566C 002054EC 34180146 */  c.lt.s     $f3, $f1
     /* 105670 002054F0 04000145 */  bc1t       .L00205504
     /* 105674 002054F4 01000346 */   sub.s     $f0, $f0, $f3
@@ -575,10 +575,10 @@ glabel func_00204CE0
     /* 10567C 002054FC 05000045 */  bc1f       .L00205514
     /* 105680 00205500 00000000 */   nop
   .L00205504:
-    /* 105684 00205504 A00480C7 */  lwc1       $f0, %gp_rel(D_0066B690)($gp)
+    /* 105684 00205504 A00480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 105688 00205508 BC0080E6 */  swc1       $f0, 0xBC($s4)
     /* 10568C 0020550C 0B000010 */  b          .L0020553C
-    /* 105690 00205510 A40480AF */   sw        $zero, %gp_rel(D_0066B694)($gp)
+    /* 105690 00205510 A40480AF */   sw        $zero, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
   .L00205514:
     /* 105694 00205514 36180046 */  c.le.s     $f3, $f0
     /* 105698 00205518 05000145 */  bc1t       .L00205530

@@ -137,7 +137,7 @@ glabel func_0023ED40
     /* 13F08C 0023EF0C 05000224 */  addiu      $v0, $zero, 0x5
     /* 13F090 0023EF10 0B006214 */  bne        $v1, $v0, .L0023EF40
     /* 13F094 0023EF14 02000224 */   addiu     $v0, $zero, 0x2
-    /* 13F098 0023EF18 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
+    /* 13F098 0023EF18 98048293 */  lbu        $v0, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
     /* 13F09C 0023EF1C 1A004014 */  bnez       $v0, .L0023EF88
     /* 13F0A0 0023EF20 00000000 */   nop
     /* 13F0A4 0023EF24 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)

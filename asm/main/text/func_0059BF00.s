@@ -325,7 +325,7 @@ glabel func_0059BF00
     /* 49C4FC 0059C37C 2D100000 */  daddu      $v0, $zero, $zero
     /* 49C500 0059C380 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 49C504 0059C384 7E010010 */  b          .L0059C980
-    /* 49C508 0059C388 200283A3 */   sb        $v1, %gp_rel(D_0066B410)($gp)
+    /* 49C508 0059C388 200283A3 */   sb        $v1, %gp_rel(ms_forceVehicleLightsOff__8CVehicle)($gp)
     /* 49C50C 0059C38C 00000000 */  nop
   jlabel .L0059C390
     /* 49C510 0059C390 7B010010 */  b          .L0059C980

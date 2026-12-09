@@ -147,8 +147,6 @@ anim_group_attached_to_char CTheScripts::ScriptAttachedAnimGroups[NUM_ATTACHED_A
 connect_lods_objects CTheScripts::ScriptConnectLodsObjects[NUM_CONNECT_LODS_OBJECTS];
 Int16 CTheScripts::ScriptsUpdated;
 Int16 CTheScripts::CommandsExecuted;
-// Android's (its script.cpp:158), the file's .rdata after the header constants (859cf8)
-const Bool8 CTheScripts::DbgFlag = false;
 Bool8 CTheScripts::StoreVehicleWasRandom;
 Int32 CTheScripts::StoreVehicleIndex;
 Bool8 CTheScripts::bUsingAMultiScriptFile;
@@ -371,7 +369,7 @@ void CMissionCleanup::Process()
     if (pTaskPrimary && pTaskPrimary->GetTaskType() == CTaskTypes::TASK_COMPLEX_USE_MOBILE_PHONE)
     {
         CTaskComplexUseMobilePhone *pTaskPhone = (CTaskComplexUseMobilePhone *)pTaskPrimary;
-        pTaskPhone->Stop(CWorld::Players[0].pPed);
+        pTaskPhone->Stop(pPlayer->pPed);
     }
 
     CVehicle::bDisableRemoteDetonation = false;
@@ -395,6 +393,7 @@ void CMissionCleanup::Process()
     CTheScripts::UpsideDownCars.Init();
     CTheScripts::StuckCars.Init();
 
+    Curr = cleanup_entities;  // here on the PS2 (0x1F5C9C), which reads the player through pPlayer throughout
     CStats::bShowUpdateStats = true;
 
     CEventGunShot::ms_fGunShotSenseRangeForRiot2 = -1.0f;
@@ -415,15 +414,14 @@ void CMissionCleanup::Process()
         {
             TheCamera.Restore();
         }
-        CWorld::Players[0].pPed->GetPlayerWanted()->m_PoliceBackOff = false;
-        CWorld::Players[0].pPed->GetPlayerWanted()->m_EverybodyBackOff = false;
+        pPlayer->pPed->GetPlayerWanted()->m_PoliceBackOff = false;
+        pPlayer->pPed->GetPlayerWanted()->m_EverybodyBackOff = false;
 
-        CWorld::Players[0].MakePlayerSafe(false, PLAYER_SAFE_EXTINGUISH_RANGE);
+        pPlayer->MakePlayerSafe(false, PLAYER_SAFE_EXTINGUISH_RANGE);
 
         CHud::SetHelpMessage(NULL, true, false, false);
     }
 
-    Curr = cleanup_entities;
     for (loop = 0; loop < NUM_MISSION_CLEANUP_ENTITIES; loop++)
     {
         if (Curr->Type != CLEANUP_UNUSED)
@@ -1599,11 +1597,11 @@ void CMissionCleanup::DoFadeScrewUpCheck()
 {
     CPlayerInfo *pPlayer;
 
+    pPlayer = &CWorld::Players[0];  // before the test on the PS2 (0x1FF924)
     if (CTheScripts::bScriptHasFadedOut)
     {
         CTheScripts::bScriptHasFadedOut = false;
 
-        pPlayer = &CWorld::Players[0];
         if (pPlayer->PlayerState != CPlayerInfo::PLAYERSTATE_HASBEENARRESTED &&
             pPlayer->PlayerState != CPlayerInfo::PLAYERSTATE_HASDIED)
         {
@@ -1650,11 +1648,13 @@ void CMissionCleanup::CheckIfCollisionHasLoadedForMissionObjects()
                         switch (pVehicle->GetBaseVehicleType())
                         {
                         case VEHICLE_TYPE_CAR:
-                        case VEHICLE_TYPE_TRAILER:
                             ((CAutomobile *)pVehicle)->PlaceOnRoadProperly();
                             break;
                         case VEHICLE_TYPE_BIKE:
                             ((CBike *)pVehicle)->PlaceOnRoadProperly();
+                            break;
+                        case VEHICLE_TYPE_TRAILER:  // a call of its own on the PS2 (0x1F5338)
+                            ((CAutomobile *)pVehicle)->PlaceOnRoadProperly();
                             break;
                         }
                     }
@@ -1696,6 +1696,19 @@ void CMissionCleanup::CheckIfCollisionHasLoadedForMissionObjects()
                     }
                 }
             }
+            break;
+        // the PS2 lists the other types too: a jump table (0x1F51F8)
+        case CLEANUP_UNUSED:
+        case CLEANUP_EFFECT_SYSTEM:
+        case CLEANUP_PEDGROUP:
+        case CLEANUP_THREAT_LIST:
+        case CLEANUP_ATTRACTOR:
+        case CLEANUP_SEQUENCE_TASK:
+        case CLEANUP_DECISION_MAKER:
+        case CLEANUP_FRIEND_LIST:
+        case CLEANUP_SEARCHLIGHT:
+        case CLEANUP_CHECKPOINT:
+        case CLEANUP_TEXTURE_DICTIONARY:
             break;
         }
     }

@@ -9,9 +9,9 @@ nonmatching __vt__12FxInfoFlat_c
 dlabel __vt__12FxInfoFlat_c
     /* 55D180 0065D000 00000000 */ .word 0x00000000
     /* 55D184 0065D004 00000000 */ .word 0x00000000
-    /* 55D188 0065D008 C0223D00 */ .word func_003D22C0
+    /* 55D188 0065D008 C0223D00 */ .word __dt__12FxInfoFlat_cFv
     /* 55D18C 0065D00C 00163D00 */ .word Load__12FxInfoFlat_cFii
-    /* 55D190 0065D010 20163D00 */ .word func_003D1620
+    /* 55D190 0065D010 20163D00 */ .word GetValue__12FxInfoFlat_cFffffUcPv
     /* 55D194 0065D014 00000000 */ .word 0x00000000
     /* 55D198 0065D018 00000000 */ .word 0x00000000
     /* 55D19C 0065D01C 00000000 */ .word 0x00000000

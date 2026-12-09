@@ -1690,7 +1690,7 @@ glabel func_00527550
     /* 428EA8 00528D28 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 428EAC 00528D2C 2B180300 */  sltu       $v1, $zero, $v1
     /* 428EB0 00528D30 B1020010 */  b          .L005297F8
-    /* 428EB4 00528D34 940483A3 */   sb        $v1, %gp_rel(D_0066B684)($gp)
+    /* 428EB4 00528D34 940483A3 */   sb        $v1, %gp_rel(RadarShowBlipOnAllLevels__11CTheScripts)($gp)
   jlabel .L00528D38
     /* 428EB8 00528D38 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 428EBC 00528D3C 02000524 */   addiu     $a1, $zero, 0x2
@@ -1804,7 +1804,7 @@ glabel func_00527550
     /* 429050 00528ED0 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 429054 00528ED4 2B180300 */  sltu       $v1, $zero, $v1
     /* 429058 00528ED8 47020010 */  b          .L005297F8
-    /* 42905C 00528EDC 980483A3 */   sb        $v1, %gp_rel(D_0066B688)($gp)
+    /* 42905C 00528EDC 980483A3 */   sb        $v1, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
   jlabel .L00528EE0
     /* 429060 00528EE0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 429064 00528EE4 01000524 */   addiu     $a1, $zero, 0x1
@@ -2156,20 +2156,20 @@ glabel func_00527550
     /* 429568 005293E8 05004010 */  beqz       $v0, .L00529400
     /* 42956C 005293EC 01000224 */   addiu     $v0, $zero, 0x1
     /* 429570 005293F0 C80042A2 */  sb         $v0, 0xC8($s2)
-    /* 429574 005293F4 7C0482A3 */  sb         $v0, %gp_rel(D_0066B66C)($gp)
+    /* 429574 005293F4 7C0482A3 */  sb         $v0, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* 429578 005293F8 05000010 */  b          .L00529410
     /* 42957C 005293FC 800480A3 */   sb        $zero, %gp_rel(D_0066B670)($gp)
   .L00529400:
     /* 429580 00529400 C80040A2 */  sb         $zero, 0xC8($s2)
     /* 429584 00529404 01000224 */  addiu      $v0, $zero, 0x1
-    /* 429588 00529408 7C0480A3 */  sb         $zero, %gp_rel(D_0066B66C)($gp)
+    /* 429588 00529408 7C0480A3 */  sb         $zero, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* 42958C 0052940C 800482A3 */  sb         $v0, %gp_rel(D_0066B670)($gp)
   .L00529410:
     /* 429590 00529410 F9000010 */  b          .L005297F8
     /* 429594 00529414 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00529418
     /* 429598 00529418 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
-    /* 42959C 0052941C 7C048593 */   lbu       $a1, %gp_rel(D_0066B66C)($gp)
+    /* 42959C 0052941C 7C048593 */   lbu       $a1, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* 4295A0 00529420 F5000010 */  b          .L005297F8
     /* 4295A4 00529424 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00529428

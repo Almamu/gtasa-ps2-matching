@@ -706,12 +706,12 @@ glabel func_00317150
     /* 217CF8 00317B78 07004010 */  beqz       $v0, .L00317B98
     /* 217CFC 00317B7C 00000000 */   nop
     /* 217D00 00317B80 05000010 */  b          .L00317B98
-    /* 217D04 00317B84 C00480A3 */   sb        $zero, %gp_rel(D_0066B6B0)($gp)
+    /* 217D04 00317B84 C00480A3 */   sb        $zero, %gp_rel(bScriptHasFadedOut__11CTheScripts)($gp)
   .L00317B88:
     /* 217D08 00317B88 C6006292 */  lbu        $v0, 0xC6($s3)
     /* 217D0C 00317B8C 02004010 */  beqz       $v0, .L00317B98
     /* 217D10 00317B90 00000000 */   nop
-    /* 217D14 00317B94 C00483A3 */  sb         $v1, %gp_rel(D_0066B6B0)($gp)
+    /* 217D14 00317B94 C00483A3 */  sb         $v1, %gp_rel(bScriptHasFadedOut__11CTheScripts)($gp)
   .L00317B98:
     /* 217D18 00317B98 8D030010 */  b          .L003189D0
     /* 217D1C 00317B9C 2D100000 */   daddu     $v0, $zero, $zero

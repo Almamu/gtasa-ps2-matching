@@ -342,7 +342,7 @@ glabel func_0030BF90
     /* 20C5F0 0030C470 CF030010 */  b          .L0030D3B0
     /* 20C5F4 0030C474 2D100000 */   daddu     $v0, $zero, $zero
   .L0030C478:
-    /* 20C5F8 0030C478 70200C0C */  jal        func_003081C0
+    /* 20C5F8 0030C478 70200C0C */  jal        LocateCharCarCommand__14CRunningScriptFi
     /* 20C5FC 0030C47C 2D204002 */   daddu     $a0, $s2, $zero
     /* 20C600 0030C480 CB030010 */  b          .L0030D3B0
     /* 20C604 0030C484 2D100000 */   daddu     $v0, $zero, $zero

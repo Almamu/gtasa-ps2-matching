@@ -391,7 +391,7 @@ glabel func_00241290
     /* 1419A4 00241824 46B30046 */  mov.s      $f13, $f22
     /* 1419A8 00241828 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1419AC 0024182C 20038046 */   cvt.s.w   $f12, $f0
-    /* 1419B0 00241830 98048393 */  lbu        $v1, %gp_rel(D_0066B688)($gp)
+    /* 1419B0 00241830 98048393 */  lbu        $v1, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
     /* 1419B4 00241834 8D016014 */  bnez       $v1, .L00241E6C
     /* 1419B8 00241838 00000000 */   nop
     /* 1419BC 0024183C 8C048393 */  lbu        $v1, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
@@ -473,7 +473,7 @@ glabel func_00241290
     /* 141ADC 0024195C 89000010 */  b          .L00241B84
     /* 141AE0 00241960 00000000 */   nop
   jlabel .L00241964
-    /* 141AE4 00241964 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
+    /* 141AE4 00241964 98048293 */  lbu        $v0, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
     /* 141AE8 00241968 0F004014 */  bnez       $v0, .L002419A8
     /* 141AEC 0024196C 00000000 */   nop
     /* 141AF0 00241970 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)

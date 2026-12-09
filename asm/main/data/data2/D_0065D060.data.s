@@ -9,7 +9,7 @@ nonmatching __vt__18FxInfoSpriteRect_c
 dlabel __vt__18FxInfoSpriteRect_c
     /* 55D1E0 0065D060 00000000 */ .word 0x00000000
     /* 55D1E4 0065D064 00000000 */ .word 0x00000000
-    /* 55D1E8 0065D068 40243D00 */ .word func_003D2440
+    /* 55D1E8 0065D068 40243D00 */ .word __dt__18FxInfoSpriteRect_cFv
     /* 55D1EC 0065D06C 60133D00 */ .word Load__18FxInfoSpriteRect_cFii
     /* 55D1F0 0065D070 80133D00 */ .word GetValue__18FxInfoSpriteRect_cFffffUcPv
     /* 55D1F4 0065D074 00000000 */ .word 0x00000000

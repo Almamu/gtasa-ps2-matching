@@ -55,7 +55,7 @@ glabel func_0020C630
     /* 10C854 0020C6D4 00000000 */   nop
     /* 10C858 0020C6D8 04000012 */  beqz       $s0, .L0020C6EC
     /* 10C85C 0020C6DC 00000000 */   nop
-    /* 10C860 0020C6E0 A00480C7 */  lwc1       $f0, %gp_rel(D_0066B690)($gp)
+    /* 10C860 0020C6E0 A00480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10C864 0020C6E4 06000010 */  b          .L0020C700
     /* 10C868 0020C6E8 BC0040E6 */   swc1      $f0, 0xBC($s2)
   .L0020C6EC:
@@ -206,14 +206,14 @@ glabel func_0020C630
   .L0020C8FC:
     /* 10CA7C 0020C8FC 26000012 */  beqz       $s0, .L0020C998
     /* 10CA80 0020C900 2D200000 */   daddu     $a0, $zero, $zero
-    /* 10CA84 0020C904 A40480C7 */  lwc1       $f0, %gp_rel(D_0066B694)($gp)
+    /* 10CA84 0020C904 A40480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10CA88 0020C908 00108044 */  mtc1       $zero, $f2
     /* 10CA8C 0020C90C 00000000 */  nop
     /* 10CA90 0020C910 36000246 */  c.le.s     $f0, $f2
     /* 10CA94 0020C914 1F000145 */  bc1t       .L0020C994
     /* 10CA98 0020C918 00000000 */   nop
     /* 10CA9C 0020C91C BC0041C6 */  lwc1       $f1, 0xBC($s2)
-    /* 10CAA0 0020C920 A00480C7 */  lwc1       $f0, %gp_rel(D_0066B690)($gp)
+    /* 10CAA0 0020C920 A00480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10CAA4 0020C924 C1080046 */  sub.s      $f3, $f1, $f0
     /* 10CAA8 0020C928 34180246 */  c.lt.s     $f3, $f2
     /* 10CAAC 0020C92C 03000045 */  bc1f       .L0020C93C
@@ -222,7 +222,7 @@ glabel func_0020C630
     /* 10CAB8 0020C938 C0180046 */  add.s      $f3, $f3, $f0
   .L0020C93C:
     /* 10CABC 0020C93C 508980C7 */  lwc1       $f0, %gp_rel(D_00663B40)($gp)
-    /* 10CAC0 0020C940 A40481C7 */  lwc1       $f1, %gp_rel(D_0066B694)($gp)
+    /* 10CAC0 0020C940 A40481C7 */  lwc1       $f1, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10CAC4 0020C944 34180146 */  c.lt.s     $f3, $f1
     /* 10CAC8 0020C948 04000145 */  bc1t       .L0020C95C
     /* 10CACC 0020C94C 01000346 */   sub.s     $f0, $f0, $f3
@@ -230,10 +230,10 @@ glabel func_0020C630
     /* 10CAD4 0020C954 05000045 */  bc1f       .L0020C96C
     /* 10CAD8 0020C958 00000000 */   nop
   .L0020C95C:
-    /* 10CADC 0020C95C A00480C7 */  lwc1       $f0, %gp_rel(D_0066B690)($gp)
+    /* 10CADC 0020C95C A00480C7 */  lwc1       $f0, %gp_rel(fCameraHeadingWhenPlayerIsAttached__11CTheScripts)($gp)
     /* 10CAE0 0020C960 BC0040E6 */  swc1       $f0, 0xBC($s2)
     /* 10CAE4 0020C964 0B000010 */  b          .L0020C994
-    /* 10CAE8 0020C968 A40480AF */   sw        $zero, %gp_rel(D_0066B694)($gp)
+    /* 10CAE8 0020C968 A40480AF */   sw        $zero, %gp_rel(fCameraHeadingStepWhenPlayerIsAttached__11CTheScripts)($gp)
   .L0020C96C:
     /* 10CAEC 0020C96C 36180046 */  c.le.s     $f3, $f0
     /* 10CAF0 0020C970 05000145 */  bc1t       .L0020C988

@@ -608,7 +608,7 @@ glabel func_002388A0
     /* 139314 00239194 C5FF4014 */  bnez       $v0, .L002390AC
     /* 139318 00239198 80101400 */   sll       $v0, $s4, 2
   .L0023919C:
-    /* 13931C 0023919C 98048293 */  lbu        $v0, %gp_rel(D_0066B688)($gp)
+    /* 13931C 0023919C 98048293 */  lbu        $v0, %gp_rel(HideAllFrontEndMapBlips__11CTheScripts)($gp)
     /* 139320 002391A0 06004014 */  bnez       $v0, .L002391BC
     /* 139324 002391A4 00000000 */   nop
     /* 139328 002391A8 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)

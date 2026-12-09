@@ -444,7 +444,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4DFD4 0014DE54 2D204000 */   daddu     $a0, $v0, $zero
     /* 4DFD8 0014DE58 0F004010 */  beqz       $v0, .L0014DE98
     /* 4DFDC 0014DE5C 00000000 */   nop
-    /* 4DFE0 0014DE60 18028293 */  lbu        $v0, %gp_rel(D_0066B408)($gp)
+    /* 4DFE0 0014DE60 18028293 */  lbu        $v0, %gp_rel(bDisableRemoteDetonation__8CVehicle)($gp)
     /* 4DFE4 0014DE64 0C004014 */  bnez       $v0, .L0014DE98
     /* 4DFE8 0014DE68 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 4DFEC 0014DE6C 4C90090C */  jal        FindPlayerPed__Fi
@@ -463,7 +463,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E01C 0014DE9C B9010224 */  addiu      $v0, $zero, 0x1B9
     /* 4E020 0014DEA0 27006214 */  bne        $v1, $v0, .L0014DF40
     /* 4E024 0014DEA4 00000000 */   nop
-    /* 4E028 0014DEA8 1C028293 */  lbu        $v0, %gp_rel(D_0066B40C)($gp)
+    /* 4E028 0014DEA8 1C028293 */  lbu        $v0, %gp_rel(bDisableRemoteDetonationOnContact__8CVehicle)($gp)
     /* 4E02C 0014DEAC 24004014 */  bnez       $v0, .L0014DF40
     /* 4E030 0014DEB0 00000000 */   nop
     /* 4E034 0014DEB4 1400228E */  lw         $v0, 0x14($s1)

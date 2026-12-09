@@ -876,10 +876,10 @@ glabel func_003A62E0
     /* 2A7118 003A6F98 03004010 */  beqz       $v0, .L003A6FA8
     /* 2A711C 003A6F9C 00000000 */   nop
     /* 2A7120 003A6FA0 03000010 */  b          .L003A6FB0
-    /* 2A7124 003A6FA4 1C0280A3 */   sb        $zero, %gp_rel(D_0066B40C)($gp)
+    /* 2A7124 003A6FA4 1C0280A3 */   sb        $zero, %gp_rel(bDisableRemoteDetonationOnContact__8CVehicle)($gp)
   .L003A6FA8:
     /* 2A7128 003A6FA8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2A712C 003A6FAC 1C0282A3 */  sb         $v0, %gp_rel(D_0066B40C)($gp)
+    /* 2A712C 003A6FAC 1C0282A3 */  sb         $v0, %gp_rel(bDisableRemoteDetonationOnContact__8CVehicle)($gp)
   .L003A6FB0:
     /* 2A7130 003A6FB0 ED030010 */  b          .L003A7F68
     /* 2A7134 003A6FB4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1117,7 +1117,7 @@ glabel func_003A62E0
     /* 2A7480 003A7300 19030010 */  b          .L003A7F68
     /* 2A7484 003A7304 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003A7308
-    /* 2A7488 003A7308 C8220C0C */  jal        func_00308B20
+    /* 2A7488 003A7308 C8220C0C */  jal        LocateObjectCommand__14CRunningScriptFi
     /* 2A748C 003A730C 00000000 */   nop
     /* 2A7490 003A7310 15030010 */  b          .L003A7F68
     /* 2A7494 003A7314 2D100000 */   daddu     $v0, $zero, $zero
@@ -1144,7 +1144,7 @@ glabel func_003A62E0
     /* 2A74E0 003A7360 2D100000 */   daddu     $v0, $zero, $zero
     /* 2A74E4 003A7364 00000000 */  nop
   jlabel .L003A7368
-    /* 2A74E8 003A7368 94290C0C */  jal        func_0030A650
+    /* 2A74E8 003A7368 94290C0C */  jal        ObjectInAreaCheckCommand__14CRunningScriptFi
     /* 2A74EC 003A736C 00000000 */   nop
     /* 2A74F0 003A7370 FD020010 */  b          .L003A7F68
     /* 2A74F4 003A7374 2D100000 */   daddu     $v0, $zero, $zero
@@ -1905,7 +1905,7 @@ glabel func_003A62E0
     /* 2A8004 003A7E84 C8000292 */  lbu        $v0, 0xC8($s0)
     /* 2A8008 003A7E88 05004014 */  bnez       $v0, .L003A7EA0
     /* 2A800C 003A7E8C 00000000 */   nop
-    /* 2A8010 003A7E90 7C048293 */  lbu        $v0, %gp_rel(D_0066B66C)($gp)
+    /* 2A8010 003A7E90 7C048293 */  lbu        $v0, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* 2A8014 003A7E94 12004014 */  bnez       $v0, .L003A7EE0
     /* 2A8018 003A7E98 00000000 */   nop
     /* 2A801C 003A7E9C 00000000 */  nop
@@ -1949,7 +1949,7 @@ glabel func_003A62E0
     /* 2A80A8 003A7F28 C8000292 */  lbu        $v0, 0xC8($s0)
     /* 2A80AC 003A7F2C 04004014 */  bnez       $v0, .L003A7F40
     /* 2A80B0 003A7F30 00000000 */   nop
-    /* 2A80B4 003A7F34 7C048293 */  lbu        $v0, %gp_rel(D_0066B66C)($gp)
+    /* 2A80B4 003A7F34 7C048293 */  lbu        $v0, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* 2A80B8 003A7F38 07004014 */  bnez       $v0, .L003A7F58
     /* 2A80BC 003A7F3C 00000000 */   nop
   .L003A7F40:

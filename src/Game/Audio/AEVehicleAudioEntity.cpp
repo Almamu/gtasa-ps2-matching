@@ -764,8 +764,8 @@ CAEVehicleAudioEntity::CAEVehicleAudioEntity()
     m_pGameEntity = NULL;
 }
 
-// Android's, but for the train clack's and the wave splash's tests, which return early here, and AE_VOLUME_TWEAK, which
-// Android folds
+// Android's, but for AE_VOLUME_TWEAK, which Android folds, and the tests: the PS2's (0x56D4A0) returns early wherever a
+// case's bank isn't loaded or its sound already plays (a CAESound destructor call at each, 26 in all)
 void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
 {
     CAESound LocalSound;
@@ -809,12 +809,12 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
         case 1:
             SoundID = SND_GENRL_VEHICLE_GEN_OPOLD;
             break;
+        case 3:
+            SoundID = SND_GENRL_VEHICLE_GEN_OTRUCK;
+            break;
         case 2:
         default:
             SoundID = SND_GENRL_VEHICLE_GEN_OPNEW;
-            break;
-        case 3:
-            SoundID = SND_GENRL_VEHICLE_GEN_OTRUCK;
             break;
         }
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_CAR_BONNET_OPEN];
@@ -840,12 +840,12 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
         case 1:
             SoundID = SND_GENRL_VEHICLE_GEN_CLOLD;
             break;
+        case 3:
+            SoundID = SND_GENRL_VEHICLE_GEN_CTRUCK;
+            break;
         case 2:
         default:
             SoundID = SND_GENRL_VEHICLE_GEN_CLNEW;
-            break;
-        case 3:
-            SoundID = SND_GENRL_VEHICLE_GEN_CTRUCK;
             break;
         }
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_CAR_BONNET_CLOSE];
@@ -878,13 +878,14 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_BOAT_HIT_WAVE];
         if (CTimer::GetTimeInMilliseconds() < m_TimeSplashLastTriggered + AE_SPLASH_REPEAT_TIME)
             return;
+        // the PS2's leaves the switch here (0x56D90C) and has the -103 dB floor (0x56D980)
         if (fParam1 < AE_MIN_WAVE_STRENGTH)
-            return;
+            break;
         fRatio = fParam1 / AE_MAX_WAVE_STRENGTH;
         fRatio = MAX(0.0f, MIN(fRatio, 1.0f));
-        if (fRatio > 0.00001f && CWeather::UnderWaterness < 0.5f)
+        if (fRatio > 0.000007079f && CWeather::UnderWaterness < 0.5f)
         {
-            fVolume = 20.0f * CAEAudioUtility::AudioLog10(fRatio) + AE_VOLUME_TWEAK + fEventVolume;
+            fVolume = 20.0f * CAEAudioUtility::AudioLog10(fRatio) + fEventVolume + AE_VOLUME_TWEAK;
             LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_SPLASH_END, this,
                                   m_pGameEntity->GetPosition(), fVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
             AESoundManager.RequestNewSound(&LocalSound);
@@ -917,28 +918,27 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
             fEventVolume -= 6.0f;
             break;
         }
-        if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+            return;
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_CRUNCH, this))
         {
-            if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_CRUNCH, this))
-            {
-                nStartPercent = 40;
-                fFrequency = 0.8f;
-            }
-            else
-            {
-                nStartPercent = 0;
-                fFrequency = 0.94f;
-            }
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLCARPED, this,
-                                  m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetRelativeFrequency(fFrequency);
-            LocalSound.SetFrequencyVariance(0.060000002f);
-            LocalSound.SetRollOffFactor(1.5f);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(nStartPercent);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_PED_CRUNCH);
-            AESoundManager.RequestNewSound(&LocalSound);
+            nStartPercent = 40;
+            fFrequency = 0.8f;
         }
+        else
+        {
+            nStartPercent = 0;
+            fFrequency = 0.94f;
+        }
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLCARPED, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(fFrequency);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(nStartPercent);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_CRUNCH);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_PED_KNOCK_DOWN:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_KNOCK_DOWN];
@@ -951,31 +951,30 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
             fEventVolume -= 6.0f;
             break;
         }
-        if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLSOLIDWOOD, this,
-                                  m_pGameEntity->GetPosition(), (fEventVolume - 2.0f), 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRelativeFrequency(1.0f);
-            LocalSound.SetFrequencyVariance(0.060000002f);
-            LocalSound.SetRollOffFactor(1.5f);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(0);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
-            AESoundManager.RequestNewSound(&LocalSound);
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLSOLIDWOOD, this,
+                              m_pGameEntity->GetPosition(), (fEventVolume - 2.0f), 1.0f, 1.0f, 1.0f, 0, 0,
+                              0.0f, 0);
+        LocalSound.SetRelativeFrequency(1.0f);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(0);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
+        AESoundManager.RequestNewSound(&LocalSound);
 
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_COLCAR01, SND_GENRL_COLLISIONS_COLCAR12);
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, m_pGameEntity->GetPosition(), fEventVolume,
-                                  1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetRelativeFrequency(1.0f);
-            LocalSound.SetFrequencyVariance(0.060000002f);
-            LocalSound.SetRollOffFactor(1.5f);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(55);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        SoundID =
+            CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_COLCAR01, SND_GENRL_COLLISIONS_COLCAR12);
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, m_pGameEntity->GetPosition(), fEventVolume,
+                              1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(1.0f);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(55);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_PED_DRIVE_OVER:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_DRIVE_OVER];
@@ -988,20 +987,19 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
             fEventVolume -= 6.0f;
             break;
         }
-        if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
-        {
-            SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_GORE_SPLAT1,
-                                                              SND_GENRL_COLLISIONS_GORE_SPLAT3);
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, m_pGameEntity->GetPosition(), fEventVolume,
-                                  1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetRelativeFrequency(1.0f);
-            LocalSound.SetFrequencyVariance(0.060000002f);
-            LocalSound.SetRollOffFactor(1.5f);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(nStartPercent);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+            return;
+        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_GORE_SPLAT1,
+                                                          SND_GENRL_COLLISIONS_GORE_SPLAT3);
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, m_pGameEntity->GetPosition(), fEventVolume,
+                              1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(1.0f);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(nStartPercent);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_PED_BOUNCE:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_BOUNCE];
@@ -1014,49 +1012,46 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
             fEventVolume -= 6.0f;
             break;
         }
-        if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLGRASS, this,
-                                  m_pGameEntity->GetPosition(), (fEventVolume - 2.0f), 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRelativeFrequency(1.0f);
-            LocalSound.SetFrequencyVariance(0.060000002f);
-            LocalSound.SetRollOffFactor(1.5f);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(0);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_PED_BOUNCE);
-            AESoundManager.RequestNewSound(&LocalSound);
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLGRASS, this,
+                              m_pGameEntity->GetPosition(), (fEventVolume - 2.0f), 1.0f, 1.0f, 1.0f, 0, 0,
+                              0.0f, 0);
+        LocalSound.SetRelativeFrequency(1.0f);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(0);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_BOUNCE);
+        AESoundManager.RequestNewSound(&LocalSound);
 
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_COLCAR01, SND_GENRL_COLLISIONS_COLCAR12);
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, m_pGameEntity->GetPosition(), fEventVolume,
-                                  1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetRelativeFrequency(1.0f);
-            LocalSound.SetFrequencyVariance(0.060000002f);
-            LocalSound.SetRollOffFactor(1.5f);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(25);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_PED_BOUNCE);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        SoundID =
+            CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_COLCAR01, SND_GENRL_COLLISIONS_COLCAR12);
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this, m_pGameEntity->GetPosition(), fEventVolume,
+                              1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(1.0f);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(25);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_BOUNCE);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_NITRO_IGNITION:
-        if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
-        {
-            fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_NITRO_IGNITION];
-            if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_NITRO_IGNITION, this))
-            {
-                LocalSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_TRIGGER, this,
-                                      m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                LocalSound.SetRelativeFrequency(0.89f);
-                LocalSound.SetFrequencyVariance(0.03f);
-                LocalSound.SetRollOffFactor(2.0f);
-                LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
-                LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
-                LocalSound.SetAudioEvent(AUDIO_EVENT_NITRO_IGNITION);
-                AESoundManager.RequestNewSound(&LocalSound);
-            }
-        }
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
+            return;
+        fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_NITRO_IGNITION];
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_NITRO_IGNITION, this))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_TRIGGER, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(0.89f);
+        LocalSound.SetFrequencyVariance(0.03f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
+        LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_NITRO_IGNITION);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_START_ENGINE:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_START_ENGINE];
@@ -1070,130 +1065,117 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
     case AUDIO_EVENT_SUSPENSION_BOUNCE:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_SUSPENSION_BOUNCE];
         fEventVolume += AE_BOUNCE_VOL;
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_BOUNCE, this))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_BOUNCE_SUSPENSION, this,
-                                  m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetFrequencyVariance(0.05f);
-            LocalSound.SetRollOffFactor(2.0f);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_BOUNCE);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_BOUNCE, this))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_BOUNCE_SUSPENSION, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_BOUNCE);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_SUSPENSION_TRIGGER:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_SUSPENSION_TRIGGER];
         fEventVolume += AE_TRIGGER_VOL;
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_TRIGGER, this))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_TRIGGER_SUSPENSION, this,
-                                  m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(0);
-            LocalSound.SetFrequencyVariance(0.05f);
-            LocalSound.SetRollOffFactor(2.0f);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_TRIGGER);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_TRIGGER, this))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_TRIGGER_SUSPENSION, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(0);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_TRIGGER);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_SUSPENSION_ON:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_SUSPENSION_ON];
         fEventVolume += AE_HYDRAULIC_ON_VOL;
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_ON, this))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_TRIGGER_SUSPENSION, this,
-                                  m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(0);
-            LocalSound.SetFrequencyVariance(0.05f);
-            LocalSound.SetRollOffFactor(2.0f);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_ON);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_ON, this))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_TRIGGER_SUSPENSION, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetEnvironment(SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(0);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_ON);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_SUSPENSION_HYDRAULIC:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_SUSPENSION_HYDRAULIC];
         fEventVolume += AE_HYDRAULIC_VOL;
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_HYDRAULIC, this))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_HYDRAULIC_SUSPENSION, this,
-                                  m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetFrequencyVariance(0.05f);
-            LocalSound.SetRollOffFactor(2.0f);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_HYDRAULIC);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_HYDRAULIC, this))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_HYDRAULIC_SUSPENSION, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_HYDRAULIC);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_SUSPENSION_OFF:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_SUSPENSION_OFF];
         fEventVolume += AE_HYDRAULIC_OFF_VOL;
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_OFF, this))
-        {
-            LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_HYDRAULIC_SUSPENSION, this,
-                                  m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetFrequencyVariance(0.05f);
-            LocalSound.SetRollOffFactor(2.0f);
-            LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_OFF);
-            AESoundManager.RequestNewSound(&LocalSound);
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_SUSPENSION_OFF, this))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_VEHICLE_GEN, SND_GENRL_VEHICLE_GEN_HYDRAULIC_SUSPENSION, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_SUSPENSION_OFF);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_BODY_HARVEST:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_BODY_HARVEST];
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_BODY_HARVEST, this))
-        {
-            if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_HARVESTER_P, SND_BANK_SLOT_PLAYER_ENGINE_P))
-            {
-                LocalSound.Initialise(SND_BANK_SLOT_PLAYER_ENGINE_P, SND_GENRL_HARVESTER_P_ZZHARVEST_PED, this,
-                                      m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                LocalSound.SetFrequencyVariance(0.05f);
-                LocalSound.SetRollOffFactor(2.0f);
-                LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
-                LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
-                LocalSound.SetAudioEvent(AUDIO_EVENT_BODY_HARVEST);
-                AESoundManager.RequestNewSound(&LocalSound);
-            }
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_BODY_HARVEST, this))
+            return;
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_HARVESTER_P, SND_BANK_SLOT_PLAYER_ENGINE_P))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_PLAYER_ENGINE_P, SND_GENRL_HARVESTER_P_ZZHARVEST_PED, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
+        LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_BODY_HARVEST);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_TRAILER_ATTACH:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_TRAILER_ATTACH];
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_ATTACH, this))
-        {
-            if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_DETACH, this))
-            {
-                if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
-                {
-                    LocalSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_SAWNOFF_B, this,
-                                          m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                    LocalSound.SetRelativeFrequency(0.56f);
-                    LocalSound.SetFrequencyVariance(0.05f);
-                    LocalSound.SetRollOffFactor(2.0f);
-                    LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
-                    LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
-                    LocalSound.SetAudioEvent(AUDIO_EVENT_TRAILER_ATTACH);
-                    AESoundManager.RequestNewSound(&LocalSound);
-                }
-            }
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_ATTACH, this))
+            return;
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_DETACH, this))
+            return;
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_SAWNOFF_B, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(0.56f);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
+        LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_TRAILER_ATTACH);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     case AUDIO_EVENT_TRAILER_DETACH:
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_TRAILER_DETACH];
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_ATTACH, this))
-        {
-            if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_DETACH, this))
-            {
-                if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
-                {
-                    LocalSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_SAWNOFF_B, this,
-                                          m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                    LocalSound.SetRelativeFrequency(0.5f);
-                    LocalSound.SetFrequencyVariance(0.05f);
-                    LocalSound.SetRollOffFactor(2.0f);
-                    LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
-                    LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
-                    LocalSound.SetAudioEvent(AUDIO_EVENT_TRAILER_DETACH);
-                    AESoundManager.RequestNewSound(&LocalSound);
-                }
-            }
-        }
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_ATTACH, this))
+            return;
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_TRAILER_DETACH, this))
+            return;
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
+            return;
+        LocalSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_SAWNOFF_B, this,
+                              m_pGameEntity->GetPosition(), fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(0.5f);
+        LocalSound.SetFrequencyVariance(0.05f);
+        LocalSound.SetRollOffFactor(2.0f);
+        LocalSound.SetEnvironment(SOUND_LIFESPAN_TIED_TO_PHYSICAL_ENTITY);
+        LocalSound.RegisterWithPhysicalEntity(m_pGameEntity);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_TRAILER_DETACH);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     }
 }
@@ -1259,6 +1241,8 @@ void CAEVehicleAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
         {
             return;
         }
+        if (pSound == NULL)  // tested again on the PS2 (0x56EC7C)
+            return;
         pSound->SetPosition(m_pGameEntity->GetPosition());
         if (CWeather::UnderWaterness >= 0.5f)
         {
@@ -1272,33 +1256,26 @@ void CAEVehicleAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
         Int16 i;
 
         // The sound has finished: forget it
+        // the PS2's frees each sound's virtual channel too, and has no horn or sirens here (0x56ECE8)
         if (pSound == m_SurfaceSoundPtr)
         {
             m_SurfaceSoundPtr = NULL;
+            m_SurfaceSoundPS2 = -1;
         }
         else if (pSound == m_RoadNoiseSoundPtr)
         {
             m_RoadNoiseSoundPtr = NULL;
+            m_RoadNoiseSoundPS2 = -1;
         }
         else if (pSound == m_FlatTyreSoundPtr)
         {
             m_FlatTyreSoundPtr = NULL;
+            m_FlatTyreSoundPS2 = -1;
         }
         else if (pSound == m_ReverseSoundPtr)
         {
             m_ReverseSoundPtr = NULL;
-        }
-        else if (pSound == m_HornSoundPtr)
-        {
-            m_HornSoundPtr = NULL;
-        }
-        else if (pSound == m_SirenSoundPtr)
-        {
-            m_SirenSoundPtr = NULL;
-        }
-        else if (pSound == m_FastSirenSoundPtr)
-        {
-            m_FastSirenSoundPtr = NULL;
+            m_ReverseSoundPS2 = -1;
         }
         else
         {
@@ -1307,6 +1284,7 @@ void CAEVehicleAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
                 if (pSound == m_EngineSounds[i].SoundPtr)
                 {
                     m_EngineSounds[i].SoundPtr = NULL;
+                    m_EngineSounds[i].nPS2VirtualChannel = -1;
                     break;
                 }
             }
@@ -6465,26 +6443,29 @@ void CAEVehicleAudioEntity::PlayBicycleSound(Int16 SoundType, Int16 SlotID, Int1
         break;
     }
 
+    // the PS2's returns after the clang, and only requests the others' sounds while they have no virtual channel
+    // (0x57C2C0, 0x57C42C)
     if (SoundType == AE_SOUND_BICYCLE_CHAIN_CLANG)
     {
-        if (m_EngineSounds[SoundType].SoundPtr == NULL)
-        {
-            RandomClang = CAEAudioUtility::GetRandomNumberInRange(0, 3);
-            ClangSoundId = RandomClangValues[RandomClang][0];
-            ClangSoundStartPercent = RandomClangValues[RandomClang][1];
-            LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, ClangSoundId, this, m_pGameEntity->GetPosition(), Volume,
-                                  1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetEmittedVolume(Volume);
-            LocalSound.SetRelativeFrequency(Frequency);
-            LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES | SOUND_START_PERCENTAGE);
-            LocalSound.SetPlayTime(ClangSoundStartPercent);
+        if (m_EngineSounds[SoundType].SoundPtr != NULL)
+            return;
+        RandomClang = CAEAudioUtility::GetRandomNumberInRange(0, 3);
+        ClangSoundId = RandomClangValues[RandomClang][0];
+        ClangSoundStartPercent = RandomClangValues[RandomClang][1];
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, ClangSoundId, this, m_pGameEntity->GetPosition(), Volume,
+                              1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetEmittedVolume(Volume);
+        LocalSound.SetRelativeFrequency(Frequency);
+        LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES | SOUND_START_PERCENTAGE);
+        LocalSound.SetPlayTime(ClangSoundStartPercent);
 
-            m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
-        }
+        m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
+        return;
     }
-    else
+
+    if (m_EngineSounds[SoundType].SoundPtr == NULL)
     {
-        if (m_EngineSounds[SoundType].SoundPtr == NULL)
+        if (m_EngineSounds[SoundType].nPS2VirtualChannel == -1)
         {
             switch (SoundType)
             {
@@ -6508,11 +6489,11 @@ void CAEVehicleAudioEntity::PlayBicycleSound(Int16 SoundType, Int16 SlotID, Int1
 
             m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
         }
-        else
-        {
-            m_EngineSounds[SoundType].SoundPtr->SetEmittedVolume(Volume);
-            m_EngineSounds[SoundType].SoundPtr->SetRelativeFrequency(Frequency);
-        }
+    }
+    else
+    {
+        m_EngineSounds[SoundType].SoundPtr->SetEmittedVolume(Volume);
+        m_EngineSounds[SoundType].SoundPtr->SetRelativeFrequency(Frequency);
     }
 }
 

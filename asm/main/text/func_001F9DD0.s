@@ -153,7 +153,7 @@ glabel Process__11CTheScriptsFv
     /* FA148 001F9FC8 BCD9070C */  jal        func_001F66F0
     /* FA14C 001F9FCC 504E8424 */   addiu     $a0, $a0, %lo(StuckCars__11CTheScripts)
     /* FA150 001F9FD0 6F00043C */  lui        $a0, %hi(MissionCleanUp__11CTheScripts)
-    /* FA154 001F9FD4 74D4070C */  jal        func_001F51D0
+    /* FA154 001F9FD4 74D4070C */  jal        CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv
     /* FA158 001F9FD8 C04B8424 */   addiu     $a0, $a0, %lo(MissionCleanUp__11CTheScripts)
     /* FA15C 001F9FDC F45A0C0C */  jal        DrawScriptSpheres__11CTheScriptsFv
     /* FA160 001F9FE0 00000000 */   nop

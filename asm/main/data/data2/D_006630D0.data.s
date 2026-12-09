@@ -9,6 +9,6 @@ nonmatching __vt__25CAEWaterCannonAudioEntity
 dlabel __vt__25CAEWaterCannonAudioEntity
     /* 563250 006630D0 00000000 */ .word 0x00000000
     /* 563254 006630D4 00000000 */ .word 0x00000000
-    /* 563258 006630D8 90005A00 */ .word func_005A0090
+    /* 563258 006630D8 90005A00 */ .word UpdateParameters__25CAEWaterCannonAudioEntityFP8CAESounds
     /* 56325C 006630DC 10005A00 */ .word VirtualChannelSoundAllocated__25CAEWaterCannonAudioEntityFsP8CAESound
 enddlabel __vt__25CAEWaterCannonAudioEntity

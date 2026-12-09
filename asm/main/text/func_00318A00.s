@@ -169,17 +169,17 @@ glabel func_00318A00
     /* 218DE8 00318C68 2D100000 */   daddu     $v0, $zero, $zero
     /* 218DEC 00318C6C 00000000 */  nop
   .L00318C70:
-    /* 218DF0 00318C70 98270C0C */  jal        func_00309E60
+    /* 218DF0 00318C70 98270C0C */  jal        CharInAreaCheckCommand__14CRunningScriptFi
     /* 218DF4 00318C74 2D204002 */   daddu     $a0, $s2, $zero
     /* 218DF8 00318C78 21030010 */  b          .L00319900
     /* 218DFC 00318C7C 2D100000 */   daddu     $v0, $zero, $zero
   .L00318C80:
-    /* 218E00 00318C80 CC280C0C */  jal        func_0030A330
+    /* 218E00 00318C80 CC280C0C */  jal        CarInAreaCheckCommand__14CRunningScriptFi
     /* 218E04 00318C84 2D204002 */   daddu     $a0, $s2, $zero
     /* 218E08 00318C88 1D030010 */  b          .L00319900
     /* 218E0C 00318C8C 2D100000 */   daddu     $v0, $zero, $zero
   .L00318C90:
-    /* 218E10 00318C90 10220C0C */  jal        func_00308840
+    /* 218E10 00318C90 10220C0C */  jal        LocateCarCommand__14CRunningScriptFi
     /* 218E14 00318C94 2D204002 */   daddu     $a0, $s2, $zero
     /* 218E18 00318C98 19030010 */  b          .L00319900
     /* 218E1C 00318C9C 2D100000 */   daddu     $v0, $zero, $zero
@@ -472,7 +472,7 @@ glabel func_00318A00
     /* 219230 003190B0 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 219234 003190B4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 219238 003190B8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 21923C 003190BC B82C0C0C */  jal        func_0030B2E0
+    /* 21923C 003190BC B82C0C0C */  jal        IsVehicleStopped__11CTheScriptsFP8CVehicle
     /* 219240 003190C0 2D800000 */   daddu     $s0, $zero, $zero
     /* 219244 003190C4 02004010 */  beqz       $v0, .L003190D0
     /* 219248 003190C8 00000000 */   nop

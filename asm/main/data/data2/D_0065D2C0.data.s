@@ -9,7 +9,7 @@ nonmatching __vt__13FxInfoEmDir_c
 dlabel __vt__13FxInfoEmDir_c
     /* 55D440 0065D2C0 00000000 */ .word 0x00000000
     /* 55D444 0065D2C4 00000000 */ .word 0x00000000
-    /* 55D448 0065D2C8 C02D3D00 */ .word func_003D2DC0
+    /* 55D448 0065D2C8 C02D3D00 */ .word __dt__13FxInfoEmDir_cFv
     /* 55D44C 0065D2CC C0F83C00 */ .word Load__13FxInfoEmDir_cFii
     /* 55D450 0065D2D0 E0F83C00 */ .word GetValue__13FxInfoEmDir_cFffffUcPv
     /* 55D454 0065D2D4 00000000 */ .word 0x00000000

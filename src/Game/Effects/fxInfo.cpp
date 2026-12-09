@@ -13,27 +13,24 @@
 // Android writes as literals too.
 
 // The dot product works each difference out again (cl reuses ab's x from its stored copy, as the original does).
-void FindClosestPtOnLine(RwV3d *res, RwV3d *lineA, RwV3d *lineB, RwV3d *pt)
+inline void FindClosestPtOnLine(RwV3d *res, RwV3d *lineA, RwV3d *lineB, RwV3d *pt)
 {
     RwV3d ab;
     RwV3dSub(&ab, lineB, lineA);
 
-    float d = ((pt->z - lineA->z) * (lineB->z - lineA->z) + (pt->y - lineA->y) * (lineB->y - lineA->y) +
-               (pt->x - lineA->x) * (lineB->x - lineA->x)) /
-              (ab.z * ab.z + ab.y * ab.y + ab.x * ab.x);
+    // x first on the PS2 (inlined in FxInfoAttractLine_c::GetValue, 0x3D0540)
+    float d = ((pt->x - lineA->x) * (lineB->x - lineA->x) + (pt->y - lineA->y) * (lineB->y - lineA->y) +
+               (pt->z - lineA->z) * (lineB->z - lineA->z)) /
+              (ab.x * ab.x + ab.y * ab.y + ab.z * ab.z);
 
     if (d < 0.0f)
         d = 0.0f;
-    else if (d > 1.0f)
+    if (d > 1.0f)
         d = 1.0f;
 
     res->x = lineA->x + (lineB->x - lineA->x) * d;
     res->y = lineA->y + (lineB->y - lineA->y) * d;
     res->z = lineA->z + (lineB->z - lineA->z) * d;
-}
-
-FxInfo_c::~FxInfo_c()
-{
 }
 
 FxInfoManager_c::~FxInfoManager_c()
@@ -776,16 +773,16 @@ void FxInfoGroundCollide_c::GetValue(float st, float pt, float dt, float len, bo
             float values[FX_INFO_MAX_ATTRIBS];
             m_interpInfo.GetVal(values, time);
 
-            RwV3d inRay;
+            RwV3d inRay = {0.0f};  // cleared byte by byte on the PS2 (0x3D0868)
             inRay.x = ((MovementInfo_t *)settings)->vel.x;
             inRay.y = ((MovementInfo_t *)settings)->vel.y;
             inRay.z = ((MovementInfo_t *)settings)->vel.z;
-            float twoCosTheta = 2.0f * RwV3dDotProduct(&groundNormal, &inRay) * values[0];
+            float twoCosTheta = 2.0f * RwV3dDotProduct(&inRay, &groundNormal) * values[0];
             float speedMult = values[1];
 
-            inRay.x = inRay.x - groundNormal.x * twoCosTheta;
-            inRay.y = inRay.y - groundNormal.y * twoCosTheta;
-            inRay.z = inRay.z - groundNormal.z * twoCosTheta;
+            inRay.x = inRay.x - twoCosTheta * groundNormal.x;
+            inRay.y = inRay.y - twoCosTheta * groundNormal.y;
+            inRay.z = inRay.z - twoCosTheta * groundNormal.z;
 
             RwV3d randomVec;
             randomVec.x = FX_RAND_SIGNED();
@@ -801,9 +798,9 @@ void FxInfoGroundCollide_c::GetValue(float st, float pt, float dt, float len, bo
             RwV3dNormalize(&inRay, &inRay);
             RwV3dScale(&inRay, &inRay, origLen);
 
-            ((MovementInfo_t *)settings)->vel.x = speedMult * inRay.x;
-            ((MovementInfo_t *)settings)->vel.y = speedMult * inRay.y;
-            ((MovementInfo_t *)settings)->vel.z = speedMult * inRay.z;
+            ((MovementInfo_t *)settings)->vel.x = inRay.x * speedMult;
+            ((MovementInfo_t *)settings)->vel.y = inRay.y * speedMult;
+            ((MovementInfo_t *)settings)->vel.z = inRay.z * speedMult;
 
             ((MovementInfo_t *)settings)->pos.z = groundLevel;
         }
@@ -1125,8 +1122,7 @@ void FxInfoFlat_c::GetValue(float st, float pt, float dt, float len, bool8 useCo
     ((RenderInfo_t *)settings)->flatMat.at.x = values[6];
     ((RenderInfo_t *)settings)->flatMat.at.y = values[7];
     ((RenderInfo_t *)settings)->flatMat.at.z = values[8];
-
-    RwMatrixUpdate(&((RenderInfo_t *)settings)->flatMat);
+    // no RwMatrixUpdate on the PS2 (0x3D1690)
 }
 
 FxInfoDir_c::FxInfoDir_c()

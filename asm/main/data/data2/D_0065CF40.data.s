@@ -9,7 +9,7 @@ nonmatching __vt__13FxInfoSmoke_c
 dlabel __vt__13FxInfoSmoke_c
     /* 55D0C0 0065CF40 00000000 */ .word 0x00000000
     /* 55D0C4 0065CF44 00000000 */ .word 0x00000000
-    /* 55D0C8 0065CF48 C01F3D00 */ .word func_003D1FC0
+    /* 55D0C8 0065CF48 C01F3D00 */ .word __dt__13FxInfoSmoke_cFv
     /* 55D0CC 0065CF4C 001F3D00 */ .word Load__13FxInfoSmoke_cFii
     /* 55D0D0 0065CF50 201F3D00 */ .word GetValue__13FxInfoSmoke_cFffffUcPv
     /* 55D0D4 0065CF54 00000000 */ .word 0x00000000

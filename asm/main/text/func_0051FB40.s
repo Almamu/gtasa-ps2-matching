@@ -431,7 +431,7 @@ glabel func_0051FB40
     /* 4202B4 00520134 01007326 */  addiu      $s3, $s3, 0x1
     /* 4202B8 00520138 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 4202BC 0052013C 00788244 */  mtc1       $v0, $f15
-    /* 4202C0 00520140 E0FA060C */  jal        func_001BEB80
+    /* 4202C0 00520140 E0FA060C */  jal        GenerateCarCreationCoors2__8CCarCtrlF7CVectorfffbffP7CVectorP12CNodeAddressP12CNodeAddressPfb
     /* 4202C4 00520144 067C0046 */   mov.s     $f16, $f15
     /* 4202C8 00520148 E9004010 */  beqz       $v0, .L005204F0
     /* 4202CC 0052014C 7000033C */   lui       $v1, %hi(D_006FF070)

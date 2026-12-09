@@ -9,7 +9,7 @@ nonmatching __vt__19FxInfoAnimTexture_c
 dlabel __vt__19FxInfoAnimTexture_c
     /* 55D140 0065CFC0 00000000 */ .word 0x00000000
     /* 55D144 0065CFC4 00000000 */ .word 0x00000000
-    /* 55D148 0065CFC8 C0213D00 */ .word func_003D21C0
+    /* 55D148 0065CFC8 C0213D00 */ .word __dt__19FxInfoAnimTexture_cFv
     /* 55D14C 0065CFCC 60183D00 */ .word Load__19FxInfoAnimTexture_cFii
     /* 55D150 0065CFD0 80183D00 */ .word GetValue__19FxInfoAnimTexture_cFffffUcPv
     /* 55D154 0065CFD4 00000000 */ .word 0x00000000

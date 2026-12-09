@@ -727,7 +727,9 @@ public:
     static Bool8 bUsingAMultiScriptFile;
     static Bool8 bPlayerHasMetDebbieHarry;
     static UInt8 RiotIntensity;
-    static const Bool8 DbgFlag;  // Android's const (its script.h:623)
+    // Android's const (its script.h:623); the PS2's is initialised here, so the debug drawing folds away (no DbgFlag
+    // in the game: LocateObjectCommand, 0x308B20, ends with the highlight)
+    static const Bool8 DbgFlag = false;
     static Bool8 bPlayerIsOffTheMap;
     static UInt8 RadarZoomValue;
     static bool8 RadarShowBlipOnAllLevels;

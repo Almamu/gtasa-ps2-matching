@@ -133,7 +133,8 @@ class FxInfo_c
     friend class FxEmitterBP_c;
 
 protected:
-    virtual ~FxInfo_c() = 0;
+    // inline: the derived destructors store FxInfo_c's vtable themselves (FxInfoSmoke_c's, 3d1fc0)
+    virtual ~FxInfo_c() {}
     // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
     // PS2's is at 0 (FxInfoNoise_c's constructor, 3cf4f0: sh v1, 4(s0) for m_type, its m_interpInfo at 8)
     uint16 m_type;

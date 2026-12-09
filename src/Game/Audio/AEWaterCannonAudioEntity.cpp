@@ -56,7 +56,10 @@ void CAEWaterCannonAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTim
         for (i = 0; i < AE_WATER_CANNON_MAX; i++)
         {
             if (m_WaterCannonSounds[i].SoundPtr == pSound)
+            {
                 m_WaterCannonSounds[i].SoundPtr = NULL;
+                m_WaterCannonSounds[i].nPS2VirtualChannel = -1;  // PS2 only (0x5A00B8)
+            }
         }
     }
 }
