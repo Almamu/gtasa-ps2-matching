@@ -754,15 +754,15 @@ glabel Render__12CWaterCannonFv
     /* 202C24 00302AA4 0C000524 */  addiu      $a1, $zero, 0xC
     /* 202C28 00302AA8 F0BF8424 */  addiu      $a0, $a0, %lo(D_0081BFF0)
     /* 202C2C 00302AAC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 202C30 00302AB0 DCA80D0C */  jal        func_0036A370
+    /* 202C30 00302AB0 DCA80D0C */  jal        RwIm3DTransform
     /* 202C34 00302AB4 01000724 */   addiu     $a3, $zero, 0x1
     /* 202C38 00302AB8 07004010 */  beqz       $v0, .L00302AD8
     /* 202C3C 00302ABC 8200053C */   lui       $a1, %hi(D_0081BFC0)
     /* 202C40 00302AC0 03000424 */  addiu      $a0, $zero, 0x3
     /* 202C44 00302AC4 C0BFA524 */  addiu      $a1, $a1, %lo(D_0081BFC0)
-    /* 202C48 00302AC8 22A70D0C */  jal        func_00369C88
+    /* 202C48 00302AC8 22A70D0C */  jal        RwIm3DRenderIndexedPrimitive
     /* 202C4C 00302ACC 12000624 */   addiu     $a2, $zero, 0x12
-    /* 202C50 00302AD0 06A90D0C */  jal        func_0036A418
+    /* 202C50 00302AD0 06A90D0C */  jal        RwIm3DEnd
     /* 202C54 00302AD4 00000000 */   nop
   .L00302AD8:
     /* 202C58 00302AD8 01004226 */  addiu      $v0, $s2, 0x1

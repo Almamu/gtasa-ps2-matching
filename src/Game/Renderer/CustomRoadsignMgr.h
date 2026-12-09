@@ -19,9 +19,9 @@ class CVector;
 // RenderRoadsignAtomic: a sign isn't drawn beyond the first distance (500, squared), is opaque within the second (40,
 // squared), and fades over their difference, up to the alpha below; the opaque one is drawn with this alpha test
 // reference. Real names unknown
-#define ROADSIGN_DRAW_DIST_SQR 250000.0f  // real name unknown
+#define ROADSIGN_DRAW_DIST_SQR 6400.0f  // real name unknown; the PS2 draws signs to 80 (4fc4e0)
 #define ROADSIGN_OPAQUE_DIST_SQR 1600.0f  // real name unknown
-#define ROADSIGN_FADE_DIST_SQR 248400.0f  // real name unknown: ROADSIGN_DRAW_DIST_SQR - ROADSIGN_OPAQUE_DIST_SQR
+#define ROADSIGN_FADE_DIST_SQR 4800.0f  // real name unknown: ROADSIGN_DRAW_DIST_SQR - ROADSIGN_OPAQUE_DIST_SQR
 #define ROADSIGN_FADE_MAX_ALPHA 254.0f  // real name unknown
 #define ROADSIGN_ALPHA_REF 100  // real name unknown
 // roadsignfont's characters: 8 x 16 pixels of 32 bits (32 bytes a row), four to the charset's row of 128 bytes, and

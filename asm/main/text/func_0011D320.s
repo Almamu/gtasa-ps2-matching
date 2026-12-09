@@ -29,7 +29,7 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1D4E0 0011D360 BC00AC27 */  addiu      $t4, $sp, 0xBC
     /* 1D4E4 0011D364 0000B07F */  sq         $s0, 0x0($sp)
     /* 1D4E8 0011D368 A400AB27 */  addiu      $t3, $sp, 0xA4
-    /* 1D4EC 0011D36C 680180AF */  sw         $zero, %gp_rel(D_0066B358)($gp)
+    /* 1D4EC 0011D36C 680180AF */  sw         $zero, %gp_rel(m_bFlushSpriteBufferSwitchZTest__7CSprite)($gp)
     /* 1D4F0 0011D370 C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* 1D4F4 0011D374 000020E7 */  swc1       $f0, 0x0($t9)
     /* 1D4F8 0011D378 9400AA27 */  addiu      $t2, $sp, 0x94
@@ -131,7 +131,7 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1D664 0011D4E4 032A0500 */  sra        $a1, $a1, 8
     /* 1D668 0011D4E8 FF008430 */  andi       $a0, $a0, 0xFF
     /* 1D66C 0011D4EC FF00B030 */  andi       $s0, $a1, 0xFF
-    /* 1D670 0011D4F0 9412858F */  lw         $a1, %gp_rel(D_0066C484)($gp)
+    /* 1D670 0011D4F0 9412858F */  lw         $a1, %gp_rel(TempVertexBuffer)($gp)
     /* 1D674 0011D4F4 18208700 */  mult       $a0, $a0, $a3
     /* 1D678 0011D4F8 C000A0C7 */  lwc1       $f0, 0xC0($sp)
     /* 1D67C 0011D4FC 00320600 */  sll        $a2, $a2, 8
@@ -420,7 +420,7 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1DA68 0011D8E8 0000E0C6 */  lwc1       $f0, 0x0($s7)
     /* 1DA6C 0011D8EC D400A0E4 */  swc1       $f0, 0xD4($a1)
     /* 1DA70 0011D8F0 5C01858F */  lw         $a1, %gp_rel(D_0066B34C)($gp)
-    /* 1DA74 0011D8F4 4CCB838F */  lw         $v1, %gp_rel(D_00667D3C)($gp)
+    /* 1DA74 0011D8F4 4CCB838F */  lw         $v1, %gp_rel(TempBufferRenderIndexList)($gp)
     /* 1DA78 0011D8F8 40200500 */  sll        $a0, $a1, 1
     /* 1DA7C 0011D8FC 80380500 */  sll        $a3, $a1, 2
     /* 1DA80 0011D900 21208500 */  addu       $a0, $a0, $a1
@@ -445,7 +445,7 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1DACC 0011D94C 00000000 */   nop
     /* 1DAD0 0011D950 2700A018 */  blez       $a1, .L0011D9F0
     /* 1DAD4 0011D954 00000000 */   nop
-    /* 1DAD8 0011D958 6801828F */  lw         $v0, %gp_rel(D_0066B358)($gp)
+    /* 1DAD8 0011D958 6801828F */  lw         $v0, %gp_rel(m_bFlushSpriteBufferSwitchZTest__7CSprite)($gp)
     /* 1DADC 0011D95C 18004010 */  beqz       $v0, .L0011D9C0
     /* 1DAE0 0011D960 8200103C */   lui       $s0, %hi(D_008250D0)
     /* 1DAE4 0011D964 06000424 */  addiu      $a0, $zero, 0x6
@@ -455,9 +455,9 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1DAF4 0011D974 2D280000 */   daddu     $a1, $zero, $zero
     /* 1DAF8 0011D978 5C01888F */  lw         $t0, %gp_rel(D_0066B34C)($gp)
     /* 1DAFC 0011D97C 8200013C */  lui        $at, %hi(D_008250E4)
-    /* 1DB00 0011D980 9412858F */  lw         $a1, %gp_rel(D_0066C484)($gp)
+    /* 1DB00 0011D980 9412858F */  lw         $a1, %gp_rel(TempVertexBuffer)($gp)
     /* 1DB04 0011D984 03000424 */  addiu      $a0, $zero, 0x3
-    /* 1DB08 0011D988 4CCB878F */  lw         $a3, %gp_rel(D_00667D3C)($gp)
+    /* 1DB08 0011D988 4CCB878F */  lw         $a3, %gp_rel(TempBufferRenderIndexList)($gp)
     /* 1DB0C 0011D98C E450228C */  lw         $v0, %lo(D_008250E4)($at)
     /* 1DB10 0011D990 40180800 */  sll        $v1, $t0, 1
     /* 1DB14 0011D994 80300800 */  sll        $a2, $t0, 2
@@ -477,8 +477,8 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1DB48 0011D9C8 80300500 */  sll        $a2, $a1, 2
     /* 1DB4C 0011D9CC 40400200 */  sll        $t0, $v0, 1
     /* 1DB50 0011D9D0 8200013C */  lui        $at, %hi(D_008250E4)
-    /* 1DB54 0011D9D4 9412858F */  lw         $a1, %gp_rel(D_0066C484)($gp)
-    /* 1DB58 0011D9D8 4CCB878F */  lw         $a3, %gp_rel(D_00667D3C)($gp)
+    /* 1DB54 0011D9D4 9412858F */  lw         $a1, %gp_rel(TempVertexBuffer)($gp)
+    /* 1DB58 0011D9D8 4CCB878F */  lw         $a3, %gp_rel(TempBufferRenderIndexList)($gp)
     /* 1DB5C 0011D9DC E450228C */  lw         $v0, %lo(D_008250E4)($at)
     /* 1DB60 0011D9E0 09F84000 */  jalr       $v0
     /* 1DB64 0011D9E4 03000424 */   addiu     $a0, $zero, 0x3

@@ -100,7 +100,7 @@ void CSprite2d::InitPerFrame()
 void CSprite2d::AddToBuffer(const CRect &Rectangle, const CRGBA &rgba, float tu1, float tv1, float tu2, float tv2,
                             float tu3, float tv3, float tu4, float tv4)
 {
-    SetVertices(&TempVertexBuffer.m_2d[nextBufferVertex], Rectangle, rgba, rgba, rgba, rgba, tu1, tv1, tu2, tv2, tu3,
+    SetVertices(&TempVertexBuffer->m_2d[nextBufferVertex], Rectangle, rgba, rgba, rgba, rgba, tu1, tv1, tu2, tv2, tu3,
                 tv3, tu4, tv4);
     AddTrilistIndices(&TempBufferRenderIndexList[nextBufferIndex], nextBufferVertex);
 
@@ -127,7 +127,7 @@ void CSprite2d::RenderVertexBuffer()
     if (nextBufferVertex > 0)
     {
         RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-        RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer.m_2d, nextBufferVertex,
+        RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer->m_2d, nextBufferVertex,
                                             TempBufferRenderIndexList, nextBufferIndex);
         nextBufferVertex = 0;
         nextBufferIndex = 0;

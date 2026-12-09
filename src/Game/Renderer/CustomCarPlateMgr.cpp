@@ -113,28 +113,6 @@ void CCustomCarPlateMgr::Shutdown()
         CTxdStore::RemoveTxd(vehicleTxdSlot);
 }
 
-uint8 CCustomCarPlateMgr::GetMapRegionPlateDesign()
-{
-    // the PS2 compares for every region (4a47d0), the SF and default ones sharing the default's case
-    uint8 plateDesign;
-    switch (CWeather::WeatherRegion)
-    {
-    case WEATHERREGION_LA:
-        plateDesign = CARPLATE_DESIGN_LA;
-        break;
-    case WEATHERREGION_VEGAS:
-    case WEATHERREGION_DESERT:
-        plateDesign = CARPLATE_DESIGN_VEGAS;
-        break;
-    case WEATHERREGION_SF:
-    case WEATHERREGION_DEFAULT:
-    default:
-        plateDesign = CARPLATE_DESIGN_SF;
-        break;
-    }
-
-    return plateDesign;
-}
 
 // PC returns the character's cell in the charset, which the caller scales, where Android returns the byte offsets
 // a letter's column and row in platecharset's grid of characters (Android has the literals)
@@ -459,6 +437,34 @@ RpMaterial *CCustomCarPlateMgr::SetupMaterialPlatebackTexture(RpMaterial *pMater
     return pMaterial;
 }
 
+// here, after SetupMaterialPlatebackTexture, which calls it, as the PS2 has them (4a4700, 4a47d0): inlined in
+// CreatePlateTexture (4a4850)
+#pragma push
+#pragma auto_inline on
+uint8 CCustomCarPlateMgr::GetMapRegionPlateDesign()
+{
+    // the PS2 compares for every region (4a47d0), the SF and default ones sharing the default's case
+    uint8 plateDesign;
+    switch (CWeather::WeatherRegion)
+    {
+    case WEATHERREGION_LA:
+        plateDesign = CARPLATE_DESIGN_LA;
+        break;
+    case WEATHERREGION_VEGAS:
+    case WEATHERREGION_DESERT:
+        plateDesign = CARPLATE_DESIGN_VEGAS;
+        break;
+    case WEATHERREGION_SF:
+    case WEATHERREGION_DEFAULT:
+    default:
+        plateDesign = CARPLATE_DESIGN_SF;
+        break;
+    }
+
+    return plateDesign;
+}
+#pragma pop
+
 // PC's picks the region's design itself, makes a 24-bit raster and has no flag 0x1000
 RwTexture *CCustomCarPlateMgr::CreatePlateTexture(char *PlateText, uint8 plateDesign)
 {
@@ -466,23 +472,30 @@ RwTexture *CCustomCarPlateMgr::CreatePlateTexture(char *PlateText, uint8 plateDe
         plateDesign = GetMapRegionPlateDesign();
 
     RwRaster *plateRaster;
-    const uint32 BPP = 32;
-    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT888;
+    // the PS2's plate is 16 bits a pixel, and each failure destroys the raster if it's there (4a48c0)
+    const uint32 BPP = 16;
+    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT1555;
 
     plateRaster = RwRasterCreate(CARPLATE_NUM_CHARS * CARPLATE_CHAR_WIDTH, CARPLATE_CHAR_HEIGHT, BPP, flags);
     if (!plateRaster)
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
+    }
 
     RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
     if (!pCharsetRaster)
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 
     if (!drawPlateTextEE(PlateText, pCharsetRaster, pPalette1555Tab[plateDesign], plateRaster))
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 

@@ -966,8 +966,8 @@ glabel func_002984E0
     /* 1994AC 0029932C D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 1994B0 00299330 09F84000 */  jalr       $v0
     /* 1994B4 00299334 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1994B8 00299338 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
-    /* 1994BC 0029933C 580180AF */  sw         $zero, %gp_rel(D_0066B348)($gp)
+    /* 1994B8 00299338 540180AF */  sw         $zero, %gp_rel(TempBufferIndicesStored)($gp)
+    /* 1994BC 0029933C 580180AF */  sw         $zero, %gp_rel(TempBufferVerticesStored)($gp)
   .L00299340:
     /* 1994C0 00299340 4000BFDF */  ld         $ra, 0x40($sp)
     /* 1994C4 00299344 3000B27B */  lq         $s2, 0x30($sp)

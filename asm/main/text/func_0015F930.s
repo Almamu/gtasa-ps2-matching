@@ -504,15 +504,15 @@ glabel func_0015F930
     /* 60228 001600A8 6900043C */  lui        $a0, %hi(D_0068AB80)
     /* 6022C 001600AC 04000524 */  addiu      $a1, $zero, 0x4
     /* 60230 001600B0 80AB8424 */  addiu      $a0, $a0, %lo(D_0068AB80)
-    /* 60234 001600B4 DCA80D0C */  jal        func_0036A370
+    /* 60234 001600B4 DCA80D0C */  jal        RwIm3DTransform
     /* 60238 001600B8 01000724 */   addiu     $a3, $zero, 0x1
     /* 6023C 001600BC 08004010 */  beqz       $v0, .L001600E0
     /* 60240 001600C0 6900053C */   lui       $a1, %hi(D_0068AB70)
     /* 60244 001600C4 03000424 */  addiu      $a0, $zero, 0x3
     /* 60248 001600C8 70ABA524 */  addiu      $a1, $a1, %lo(D_0068AB70)
-    /* 6024C 001600CC 22A70D0C */  jal        func_00369C88
+    /* 6024C 001600CC 22A70D0C */  jal        RwIm3DRenderIndexedPrimitive
     /* 60250 001600D0 06000624 */   addiu     $a2, $zero, 0x6
-    /* 60254 001600D4 06A90D0C */  jal        func_0036A418
+    /* 60254 001600D4 06A90D0C */  jal        RwIm3DEnd
     /* 60258 001600D8 00000000 */   nop
     /* 6025C 001600DC 00000000 */  nop
   .L001600E0:
@@ -595,15 +595,15 @@ glabel func_0015F930
     /* 60384 00160204 6900043C */  lui        $a0, %hi(D_0068AB80)
     /* 60388 00160208 04000524 */  addiu      $a1, $zero, 0x4
     /* 6038C 0016020C 80AB8424 */  addiu      $a0, $a0, %lo(D_0068AB80)
-    /* 60390 00160210 DCA80D0C */  jal        func_0036A370
+    /* 60390 00160210 DCA80D0C */  jal        RwIm3DTransform
     /* 60394 00160214 01000724 */   addiu     $a3, $zero, 0x1
     /* 60398 00160218 07004010 */  beqz       $v0, .L00160238
     /* 6039C 0016021C 6900053C */   lui       $a1, %hi(D_0068AB70)
     /* 603A0 00160220 03000424 */  addiu      $a0, $zero, 0x3
     /* 603A4 00160224 70ABA524 */  addiu      $a1, $a1, %lo(D_0068AB70)
-    /* 603A8 00160228 22A70D0C */  jal        func_00369C88
+    /* 603A8 00160228 22A70D0C */  jal        RwIm3DRenderIndexedPrimitive
     /* 603AC 0016022C 06000624 */   addiu     $a2, $zero, 0x6
-    /* 603B0 00160230 06A90D0C */  jal        func_0036A418
+    /* 603B0 00160230 06A90D0C */  jal        RwIm3DEnd
     /* 603B4 00160234 00000000 */   nop
   .L00160238:
     /* 603B8 00160238 0000028E */  lw         $v0, 0x0($s0)

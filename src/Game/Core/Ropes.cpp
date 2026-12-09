@@ -283,10 +283,13 @@ void CRope::Render()
             // alpha 128 (0x80000000), so the colours are the constant 128 and Alpha is unused. With a variable colour
             // (Android's text, Alpha = 128) cl unrolls the loop eight times, which the original doesn't
             UInt32 Alpha = 120;
+            // the PS2 fades it past 70 (3aebf8), though the vertices still get 128
+            if (Dist > 70.0f)
+                Alpha = (UInt32)(Alpha * (1.0f - (Dist - 70.0f) / 50.0f));
             for (C = 0; C < ROPE_NUM_POINTS; C++)
             {
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[C], 0, 0, 0, 128);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[C], aCoors[C].x, aCoors[C].y, aCoors[C].z);
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[C], 0, 0, 0, 128);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[C], aCoors[C].x, aCoors[C].y, aCoors[C].z);
             }
             RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
             RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
@@ -294,18 +297,18 @@ void CRope::Render()
             RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
             RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, ROPE_NUM_POINTS, NULL, 0))
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, ROPE_NUM_POINTS, NULL, 0))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, RopeIndices, 2 * (ROPE_NUM_POINTS - 1));
                 RwIm3DEnd();
             }
             if (RopeType == ROPETYPE_CRANEQUARRY)
             {
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[0], 0, 0, 0, 128);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[0], aCoors[0].x, aCoors[0].y, aCoors[0].z);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[1], 0, 0, 0, 128);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[1], 709.32f, 916.2f, 53.0f);
-                if (RwIm3DTransform(TempVertexBuffer.m_3d, 2, NULL, 0))
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 0, 0, 0, 128);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], aCoors[0].x, aCoors[0].y, aCoors[0].z);
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 0, 0, 0, 128);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], 709.32f, 916.2f, 53.0f);
+                if (RwIm3DTransform(TempVertexBuffer->m_3d, 2, NULL, 0))
                 {
                     RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, RopeIndices, 2);
                     RwIm3DEnd();
@@ -443,14 +446,18 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
                 break;
             }
 
-            if (aRopes[C].RopeType >= ROPETYPE_CRANEDOCKS && aRopes[C].RopeType <= ROPETYPE_CRANELASVEGAS)
+            // a switch on the PS2 (3ab534: its jump table, 6506c0)
+            switch (aRopes[C].RopeType)
             {
+            case ROPETYPE_CRANEDOCKS:
+            case ROPETYPE_CRANEBUILDINGSITE:
+            case ROPETYPE_CRANEQUARRY:
+            case ROPETYPE_CRANELASVEGAS:
                 for (Point = 1; Point < ROPE_NUM_POINTS; Point++)
                     aRopes[C].aCoors[Point] =
                         aRopes[C].aCoors[Point - 1] - CVector(0.0f, 0.0f, aRopes[C].m_SegmentLength);
-            }
-            else
-            {
+                break;
+            default:
                 for (Point = 1; Point < ROPE_NUM_POINTS; Point++)
                 {
                     if (Point & 1)
@@ -461,6 +468,7 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
                             aRopes[C].aCoors[Point - 1] - CVector(aRopes[C].m_SegmentLength, 0.0f, 0.0f);
                     aRopes[C].aSpeeds[Point] = CVector(0.0f, 0.0f, 0.0f);
                 }
+                break;
             }
 
             aRopes[C].CreateHookObjectForRope();

@@ -343,12 +343,12 @@ void CClouds::Render()
             CVector Coors1 = Coors + AlongLine1 * Dir;
             CVector Coors2 = Coors + AlongLine2 * Dir;
 
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[0], 255, 255, 255, 225);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[0], Coors1.x, Coors1.y, Coors1.z);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[1], 255, 255, 255, 0);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[1], Coors2.x, Coors2.y, Coors2.z);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 255, 255, 255, 225);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], Coors1.x, Coors1.y, Coors1.z);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 255, 255, 255, 0);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], Coors2.x, Coors2.y, Coors2.z);
 
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, 2, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, 2, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPEPOLYLINE, LTrailIndices, 2);
                 RwIm3DEnd();
@@ -360,25 +360,25 @@ void CClouds::Render()
 void CClouds::SetUpOneSkyPoly(CVector Coors1, CVector Coors2, CVector Coors3, CVector Coors4, UInt8 R_1and2,
                               UInt8 G_1and2, UInt8 B_1and2, UInt8 R_3and4, UInt8 G_3and4, UInt8 B_3and4)
 {
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], R_1and2, G_1and2, B_1and2, 255);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], Coors1.x, Coors1.y, Coors1.z);
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.0f);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.0f);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], R_1and2, G_1and2, B_1and2, 255);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], Coors1.x, Coors1.y, Coors1.z);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.0f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.0f);
 
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], R_1and2, G_1and2, B_1and2, 255);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], Coors2.x, Coors2.y, Coors2.z);
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 0.0f);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 0.0f);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], R_1and2, G_1and2, B_1and2, 255);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], Coors2.x, Coors2.y, Coors2.z);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 0.0f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 0.0f);
 
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], R_3and4, G_3and4, B_3and4, 255);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], Coors3.x, Coors3.y, Coors3.z);
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 0.0f);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 0.0f);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], R_3and4, G_3and4, B_3and4, 255);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], Coors3.x, Coors3.y, Coors3.z);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 0.0f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 0.0f);
 
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], R_3and4, G_3and4, B_3and4, 255);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], Coors4.x, Coors4.y, Coors4.z);
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 0.0f);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 0.0f);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], R_3and4, G_3and4, B_3and4, 255);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], Coors4.x, Coors4.y, Coors4.z);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 0.0f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 0.0f);
 
     TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
     TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 2;
@@ -566,34 +566,34 @@ void CClouds::RenderBottomFromHeight()
                     TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 3;
                     TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 1;
 
-                    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], CloudsR_Highlight,
+                    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], CloudsR_Highlight,
                                         CloudsG_Highlight, CloudsB_Highlight, Alpha);
-                    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0],
+                    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0],
                                        Coors.x - Offset1.x + Offset2.x, Coors.y - Offset1.y + Offset2.y, Coors.z);
 
-                    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], CloudsR, CloudsG, CloudsB,
+                    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], CloudsR, CloudsG, CloudsB,
                                         Alpha);
-                    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1],
+                    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1],
                                        Coors.x + Offset1.x + Offset2.x, Coors.y + Offset1.y + Offset2.y, Coors.z);
 
-                    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], CloudsR, CloudsG, CloudsB,
+                    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], CloudsR, CloudsG, CloudsB,
                                         Alpha);
-                    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2],
+                    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2],
                                        Coors.x - Offset1.x - Offset2.x, Coors.y - Offset1.y - Offset2.y, Coors.z);
 
-                    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], CloudsR, CloudsG, CloudsB,
+                    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], CloudsR, CloudsG, CloudsB,
                                         Alpha);
-                    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3],
+                    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3],
                                        Coors.x + Offset1.x - Offset2.x, Coors.y + Offset1.y - Offset2.y, Coors.z);
 
-                    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.0f);
-                    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.0f);
-                    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 0.0f);
-                    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 1.0f);
-                    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 1.0f);
-                    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 0.0f);
-                    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 1.0f);
-                    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 1.0f);
+                    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.0f);
+                    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.0f);
+                    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 0.0f);
+                    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 1.0f);
+                    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 1.0f);
+                    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 0.0f);
+                    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 1.0f);
+                    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 1.0f);
 
                     TempBufferIndicesStored += 6;
                     TempBufferVerticesStored += 4;
@@ -603,7 +603,7 @@ void CClouds::RenderBottomFromHeight()
 
         if (TempBufferIndicesStored != 0)
         {
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL,
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL,
                                 rwIM3D_VERTEXUV | rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
@@ -1163,9 +1163,9 @@ void CClouds::VolumetricCloudsRender()
 
             for (Int32 i = 0; i < NUM_VOLUMETRIC_CLOUD_VERTICES; i++)
             {
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[n], x + sx * ms_vc.modelX[i], y + sy * ms_vc.modelY[i],
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[n], x + sx * ms_vc.modelX[i], y + sy * ms_vc.modelY[i],
                                    z + sz * ms_vc.modelZ[i]);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[n], color[colorIndex].red, color[colorIndex].green,
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[n], color[colorIndex].red, color[colorIndex].green,
                                     color[colorIndex].blue, color[colorIndex].alpha);
 
                 colorIndexCount++;
@@ -1175,14 +1175,14 @@ void CClouds::VolumetricCloudsRender()
                     colorIndexCount = 0;
                 }
 
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[n], ms_vc.modelU[i]);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[n], ms_vc.modelV[i]);
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[n], ms_vc.modelU[i]);
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[n], ms_vc.modelV[i]);
 
                 n++;
 
                 if (n == maxImmediateModeVerticesAvailable)
                 {
-                    if (RwIm3DTransform(TempVertexBuffer.m_3d, n, NULL, transformFlags))
+                    if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
                     {
                         RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
                         RwIm3DEnd();
@@ -1196,7 +1196,7 @@ void CClouds::VolumetricCloudsRender()
     if (n <= 0)
     {
     }
-    else if (RwIm3DTransform(TempVertexBuffer.m_3d, n, NULL, transformFlags))
+    else if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
     {
         RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
         RwIm3DEnd();
@@ -1447,15 +1447,15 @@ void CClouds::MovingFogRender()
                     v = 1.0f;
                 }
 
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[n], vx, vy, vz);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[n], r, g, b, a);
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[n], u);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[n], v);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[n], vx, vy, vz);
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[n], r, g, b, a);
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[n], u);
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[n], v);
                 n++;
 
                 if (n == maxImmediateModeVerticesAvailable)
                 {
-                    if (RwIm3DTransform(TempVertexBuffer.m_3d, n, NULL, transformFlags))
+                    if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
                     {
                         RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
                         RwIm3DEnd();
@@ -1468,7 +1468,7 @@ void CClouds::MovingFogRender()
 
     if (n > 0)
     {
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, n, NULL, transformFlags))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
         {
             RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
             RwIm3DEnd();

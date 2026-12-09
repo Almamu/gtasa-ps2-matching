@@ -199,22 +199,22 @@ void CStats::IncrementStat(UInt16 index, float amount)
             {
             case CALORIES:
             {
-                Int32 healthNeeded = CWorld::Players[CWorld::PlayerInFocus].MaxHealth - pPlayer->pPed->m_nHealth;
+                // the PS2's: through pPlayer, halves divided, and TimeLastEaten through CWorld::Players (2d2be4)
+                Int32 healthNeeded = pPlayer->MaxHealth - pPlayer->pPed->m_nHealth;
                 IncrementStat(HEALTH, amount);
-                if (amount > healthNeeded)  // Android: healthNeeded < amount
-                    IncrementStat(FAT, (amount - healthNeeded) * 0.5f);
+                if (amount > healthNeeded)
+                    IncrementStat(FAT, (amount - healthNeeded) / 2.0f);
                 break;
             }
             case HEALTH:
             {
-                pPlayer->TimeLastEaten = CMaths::Min(CMaths::Max(0.0f, pPlayer->TimeLastEaten + amount * -0.5f), 36.0f);
-                // the ped through CWorld::Players here, as CALORIES' MaxHealth is in Android: through pPlayer, pPed stays
-                // in a register to the end, where the original reads it again
-                Int32 healthNeeded = pPlayer->MaxHealth - CWorld::Players[CWorld::PlayerInFocus].pPed->m_nHealth;
+                CWorld::Players[CWorld::PlayerInFocus].TimeLastEaten =
+                    CMaths::Min(CMaths::Max(0.0f, CWorld::Players[CWorld::PlayerInFocus].TimeLastEaten - amount / 2.0f), 36.0f);
+                Int32 healthNeeded = pPlayer->MaxHealth - pPlayer->pPed->m_nHealth;
                 if (amount >= healthNeeded)
                 {
                     amount = healthNeeded;
-                    pPlayer->TimeLastEaten = 0;
+                    CWorld::Players[CWorld::PlayerInFocus].TimeLastEaten = 0;
                 }
                 pPlayer->pPed->m_nHealth += amount;
                 UpdateStatsAddToHealth(amount);
@@ -1664,18 +1664,20 @@ void CStats::UpdateFatAndMuscleStats(uint32 nExerciseRate)
                 dispMessage = 2;
             else
                 dispMessage = 1;
-
-            if (dispMessage == 1)
-                DisplayScriptStatUpdateMessage(0, FAT, StatReactionValue[STAT_DEC_FAT]);
-            else
-                DisplayScriptStatUpdateMessage(1, BODY_MUSCLE, StatReactionValue[STAT_INC_BODY_MUSCLE]);
         }
         else
         {
             DecrementStat(BODY_MUSCLE, StatReactionValue[STAT_DEC_BODY_MUSCLE]);
             dispMessage = 3;
-            DisplayScriptStatUpdateMessage(0, BODY_MUSCLE, StatReactionValue[STAT_DEC_BODY_MUSCLE]);
         }
+
+        // the PS2 shows the message after both arms (2d7678)
+        if (dispMessage == 1)
+            DisplayScriptStatUpdateMessage(0, FAT, StatReactionValue[STAT_DEC_FAT]);
+        else if (dispMessage == 2)
+            DisplayScriptStatUpdateMessage(1, BODY_MUSCLE, StatReactionValue[STAT_INC_BODY_MUSCLE]);
+        else if (dispMessage == 3)
+            DisplayScriptStatUpdateMessage(0, BODY_MUSCLE, StatReactionValue[STAT_DEC_BODY_MUSCLE]);
     }
     else
         m_FatCounter += CTimer::GetTimeElapsedInMilliseconds() * nExerciseRate / 10;

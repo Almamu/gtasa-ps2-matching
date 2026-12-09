@@ -2285,8 +2285,9 @@ void CPhysical::ApplyFriction()
     m_vecMoveFriction = CVector(0.0f, 0.0f, 0.0f);
     m_vecTurnFriction = CVector(0.0f, 0.0f, 0.0f);
 
+    // GetStatus(): the PS2 tests the type and status from one read of the byte (24dcec)
     if (GetIsTypeVehicle() && ((CVehicle *)this)->GetBaseVehicleType() == VEHICLE_TYPE_BIKE &&
-        !m_nPhysicalFlags.bCarriedByRope && m_info.nStatus == STATUS_ABANDONED &&
+        !m_nPhysicalFlags.bCarriedByRope && GetStatus() == STATUS_ABANDONED &&
         CMaths::Abs(GetMatrix().zz) < 0.707f &&
         m_vecMoveSpeed.MagnitudeSqr() < TEST_BIKE_FRICTION_SPEED_LIMIT * TEST_BIKE_FRICTION_SPEED_LIMIT &&
         m_vecTurnSpeed.MagnitudeSqr() < TEST_BIKE_FRICTION_TURN_LIMIT * TEST_BIKE_FRICTION_TURN_LIMIT)

@@ -79,7 +79,7 @@ glabel func_0024E200
     /* 14E484 0024E304 00000000 */  nop
   .L0024E308:
     /* 14E488 0024E308 2D200002 */  daddu      $a0, $s0, $zero
-    /* 14E48C 0024E30C C836090C */  jal        func_0024DB20
+    /* 14E48C 0024E30C C836090C */  jal        ApplyFriction__9CPhysicalFv
     /* 14E490 0024E310 DC0000AE */   sw        $zero, 0xDC($s0)
     /* 14E494 0024E314 FC00038E */  lw         $v1, 0xFC($s0)
     /* 14E498 0024E318 07006010 */  beqz       $v1, .L0024E338

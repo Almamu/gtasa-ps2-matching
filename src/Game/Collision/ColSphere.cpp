@@ -105,10 +105,13 @@ bool CColSphere::IntersectEdge(const CVector &start, const CVector &end, CVector
     else
     {
         const float beta = CMaths::Sqrt(alpha);
-        const float tPlus = (-b + beta) / (2.0f * a);
-        const float tMinus = (-b - beta) / (2.0f * a);
+        // the PS2 multiplies by a half (12c858) and returns false from each test of its own
+        const float tPlus = 0.5f * (-b + beta);
+        const float tMinus = 0.5f * (-b - beta);
 
-        if (tMinus > l || tPlus < 0.0f)
+        if (tMinus > l)
+            return false;
+        if (tPlus < 0.0f)
             return false;
 
         v2 = end;

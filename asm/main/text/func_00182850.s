@@ -529,9 +529,9 @@ glabel func_00182850
     /* 83168 00182FE8 9002858F */  lw         $a1, %gp_rel(gpWaterRaster)($gp)
     /* 8316C 00182FEC D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 83170 00182FF0 01000424 */  addiu      $a0, $zero, 0x1
-    /* 83174 00182FF4 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
+    /* 83174 00182FF4 540180AF */  sw         $zero, %gp_rel(TempBufferIndicesStored)($gp)
     /* 83178 00182FF8 09F84000 */  jalr       $v0
-    /* 8317C 00182FFC 580180AF */   sw        $zero, %gp_rel(D_0066B348)($gp)
+    /* 8317C 00182FFC 580180AF */   sw        $zero, %gp_rel(TempBufferVerticesStored)($gp)
     /* 83180 00183000 8200013C */  lui        $at, %hi(D_008250D0)
     /* 83184 00183004 0E000424 */  addiu      $a0, $zero, 0xE
     /* 83188 00183008 D050228C */  lw         $v0, %lo(D_008250D0)($at)

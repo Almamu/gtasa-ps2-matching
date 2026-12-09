@@ -2677,6 +2677,7 @@ void CWorld::FindNearestObjectOfTypeSectorList(Int32 ModelIndex, CPtrList &list,
                                                bool Dist2D, CEntity **ppResult, float *pNearestDist)
 {
     float Distance;
+    CVector Diff;
 
     CPtrNode *pNode = list.GetHeadPtr();
     while (pNode)
@@ -2690,10 +2691,9 @@ void CWorld::FindNearestObjectOfTypeSectorList(Int32 ModelIndex, CPtrList &list,
 
             if (pEntity->GetModelIndex() == ModelIndex || ModelIndex < 0)
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2933).
-                // built in place, as in FindObjectsInRangeSectorList; the DWARF has Diff at function
-                // level (3313), and assigned here from there it's 65 bytes off (14 masked instructions)
-                CVector Diff = Coors - pEntity->GetPosition();
+                // the DWARF has Diff at function level (3313), as the PS2 has it: the difference built on the stack and
+                // copied to Diff (286a40)
+                Diff = Coors - pEntity->GetPosition();
 
                 // RV (#3296): libGTASA has no Magnitude2D here: a predicated store of 0.0 at 3329 and one Magnitude
                 // (3335), i.e. `if (Dist2D) Diff.z = 0.0f;` before Magnitude, which gives other bytes (mth, 2026-11-21)

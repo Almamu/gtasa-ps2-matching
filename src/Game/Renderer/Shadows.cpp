@@ -2321,7 +2321,7 @@ void RenderBuffer::StartStoring(int32 IndicesWeNeed, int32 VerticesWeNeed, RwImV
     if (VerticesWeNeed + TempBufferVerticesStored >= TEMPBUFFERVERTSIZE)
         RenderStuffInBuffer();
     *ppIndex = &TempBufferRenderIndexList[TempBufferIndicesStored];
-    *ppVertex = &TempVertexBuffer.m_3d[TempBufferVerticesStored];
+    *ppVertex = &TempVertexBuffer->m_3d[TempBufferVerticesStored];
     IndicesToBeStored = IndicesWeNeed;
     VerticesToBeStored = VerticesWeNeed;
 }
@@ -2338,7 +2338,7 @@ void RenderBuffer::RenderStuffInBuffer()
 {
     if (TempBufferVerticesStored)
     {
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();

@@ -1106,7 +1106,8 @@ void CBrightLights::Init()
 void CBrightLights::Render()
 {
     UInt8 CurrentType;
-    UInt8 Red, Green, Blue, Alpha;
+    // Alpha first and the traffic lights' cases red first: the PS2's registers and tests (2f566c)
+    UInt8 Alpha, Red, Green, Blue;
     Int32 CurrentLight, Vertex, Index;
     float FlickerMin;
 
@@ -1162,16 +1163,16 @@ void CBrightLights::Render()
 
         switch (CurrentType)
         {
+        case CBrightLight::TRAFFICLIGHT_RED:
         case CBrightLight::TRAFFICLIGHT_GREEN:
         case CBrightLight::TRAFFICLIGHT_ORANGE:
-        case CBrightLight::TRAFFICLIGHT_RED:
             Alpha *= 0.5f;
 
             for (Vertex = 0; Vertex < TRAFFICLIGHT_NUM_VERTICES; Vertex++)
             {
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex], Red, Green, Blue, Alpha);
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex], Red, Green, Blue, Alpha);
                 RwIm3DVertexSetPos(
-                    &TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex],
+                    &TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex],
                     aBrightLights[CurrentLight].Coors.x + TrafficLightsUp[Vertex] * aBrightLights[CurrentLight].Up.x +
                         TrafficLightsSide[Vertex] * aBrightLights[CurrentLight].Side.x,
                     aBrightLights[CurrentLight].Coors.y + TrafficLightsUp[Vertex] * aBrightLights[CurrentLight].Up.y +
@@ -1189,9 +1190,9 @@ void CBrightLights::Render()
             TempBufferIndicesStored += TRAFFICLIGHT_NUM_INDICES;
             TempBufferVerticesStored += TRAFFICLIGHT_NUM_VERTICES;
             break;
+        case CBrightLight::TRAFFICLIGHT_RED_SMALL:
         case CBrightLight::TRAFFICLIGHT_GREEN_SMALL:
         case CBrightLight::TRAFFICLIGHT_ORANGE_SMALL:
-        case CBrightLight::TRAFFICLIGHT_RED_SMALL:
         {
             // a static, where Android's is a local: the original reads it from 8d5e48, a writable float right after
             // C3dMarker::Render's static (8d5e44), and not the 0.1f literal
@@ -1209,8 +1210,8 @@ void CBrightLights::Render()
                 // (and with Size first) the function differs
                 float X = Size * (CMaths::Sin(Vertex * (PI / 4.0f)));
                 float Z = Size * CMaths::Cos(Vertex * (PI / 4.0f));
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex], Red, Green, Blue, Alpha);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex],
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex], Red, Green, Blue, Alpha);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex],
                                    aBrightLights[CurrentLight].Coors.x + Z * aBrightLights[CurrentLight].Up.x +
                                        X * aBrightLights[CurrentLight].Side.x,
                                    aBrightLights[CurrentLight].Coors.y + Z * aBrightLights[CurrentLight].Up.y +
@@ -1246,7 +1247,7 @@ void CBrightLights::RenderOutGeometryBuffer()
     if (TempBufferIndicesStored)
     {
         LittleTest();
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();
@@ -1325,26 +1326,26 @@ void CShinyTexts::Render()
                 pCurrentTex = gpHandManTex;
             }
 
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], aShinyTexts[CurrentText].Coors1.x,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], aShinyTexts[CurrentText].Coors1.x,
                                aShinyTexts[CurrentText].Coors1.y, aShinyTexts[CurrentText].Coors1.z);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], aShinyTexts[CurrentText].Tex1U);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], aShinyTexts[CurrentText].Tex1V);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], aShinyTexts[CurrentText].Coors2.x,
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], aShinyTexts[CurrentText].Tex1U);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], aShinyTexts[CurrentText].Tex1V);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], aShinyTexts[CurrentText].Coors2.x,
                                aShinyTexts[CurrentText].Coors2.y, aShinyTexts[CurrentText].Coors2.z);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], aShinyTexts[CurrentText].Tex2U);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], aShinyTexts[CurrentText].Tex2V);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], aShinyTexts[CurrentText].Coors3.x,
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], aShinyTexts[CurrentText].Tex2U);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], aShinyTexts[CurrentText].Tex2V);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], aShinyTexts[CurrentText].Coors3.x,
                                aShinyTexts[CurrentText].Coors3.y, aShinyTexts[CurrentText].Coors3.z);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], aShinyTexts[CurrentText].Tex3U);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], aShinyTexts[CurrentText].Tex3V);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], aShinyTexts[CurrentText].Coors4.x,
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], aShinyTexts[CurrentText].Tex3U);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], aShinyTexts[CurrentText].Tex3V);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], aShinyTexts[CurrentText].Coors4.x,
                                aShinyTexts[CurrentText].Coors4.y, aShinyTexts[CurrentText].Coors4.z);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], aShinyTexts[CurrentText].Tex4U);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], aShinyTexts[CurrentText].Tex4V);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], aShinyTexts[CurrentText].Tex4U);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], aShinyTexts[CurrentText].Tex4V);
 
             TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
             TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 1;
@@ -1374,7 +1375,7 @@ void CShinyTexts::RenderOutGeometryBuffer()
     if (TempBufferIndicesStored)
     {
         LittleTest();
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();
@@ -1496,9 +1497,8 @@ void C3dMarker::DeleteMarkerObject()
 
 void C3dMarker::Render()
 {
-    // PC only, with no name: the alpha used last, which the next marker's is nudged away from
-    static UInt8 nLastMarkerAlpha = 255; // real name unknown: named from its use in C3dMarker::Render (was unk_8d5e44)
-
+    // PC's static alpha nudge (nLastMarkerAlpha) isn't the PS2's, which flags the pipeline's lights changed before the
+    // render instead (2f7104)
     if (m_pRwObject == NULL)
         return;
 
@@ -1560,15 +1560,6 @@ void C3dMarker::Render()
         rwColour.alpha = 255;
     }
 
-    if (rwColour.alpha == nLastMarkerAlpha)
-    {
-        if (rwColour.alpha > 127)
-            rwColour.alpha--;
-        else
-            rwColour.alpha++;
-    }
-    nLastMarkerAlpha = rwColour.alpha;
-
     RpMaterialSetColor(m_pMaterial, &rwColour);
 
     SetBrightMarkerColours(m_fBrightness);
@@ -1580,6 +1571,7 @@ void C3dMarker::Render()
         RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
     }
 
+    FlagPipelineLightsChanged();
     RpAtomicRender((RpAtomic *)m_pRwObject);
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
@@ -2732,22 +2724,22 @@ void CMirrors::RenderMirrorBuffer()
         // each screen is one quad, 4 white vertices and 6 indices, its corners the subscripts
         for (Int32 Screen = 0; Screen < NumScreens; Screen++, pScreenDefs++)
         {
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[0], pScreenDefs->x1, pScreenDefs->y1, pScreenDefs->z1);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[1], pScreenDefs->x2, pScreenDefs->y2, pScreenDefs->z2);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[2], pScreenDefs->x3, pScreenDefs->y3, pScreenDefs->z3);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[3], pScreenDefs->x4, pScreenDefs->y4, pScreenDefs->z4);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[0], 255, 255, 255, 255);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[1], 255, 255, 255, 255);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[2], 255, 255, 255, 255);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[3], 255, 255, 255, 255);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[0], 0.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[0], 0.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[1], 1.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[1], 0.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[2], 1.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[2], 1.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[3], 0.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[3], 1.0f);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], pScreenDefs->x1, pScreenDefs->y1, pScreenDefs->z1);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], pScreenDefs->x2, pScreenDefs->y2, pScreenDefs->z2);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[2], pScreenDefs->x3, pScreenDefs->y3, pScreenDefs->z3);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[3], pScreenDefs->x4, pScreenDefs->y4, pScreenDefs->z4);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 255, 255, 255, 255);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 255, 255, 255, 255);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[2], 255, 255, 255, 255);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[3], 255, 255, 255, 255);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[0], 0.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[0], 0.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[1], 1.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[1], 0.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[2], 1.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[2], 1.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[3], 0.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[3], 1.0f);
             for (Int32 C = 0; C < MIRROR_NUM_INDICES / 2; C++)
             {
                 TempBufferRenderIndexList[C * 2] = MirrorIndex[C * 2];
@@ -2755,7 +2747,7 @@ void CMirrors::RenderMirrorBuffer()
             }
             TempBufferIndicesStored = MIRROR_NUM_INDICES;
             TempBufferVerticesStored = MIRROR_NUM_VERTICES;
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, MIRROR_NUM_VERTICES, NULL, rwIM3D_VERTEXUV))
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, MIRROR_NUM_VERTICES, NULL, rwIM3D_VERTEXUV))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
                 RwIm3DEnd();
@@ -2809,22 +2801,22 @@ void CMirrors::RenderMirrorBuffer()
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
 
         // the mirror's quad in the world, written out like the screens'
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[0], 216.0f, -45.0f, 1000.0f);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[1], 216.0f, -45.0f, 1006.0f);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[2], 216.0f, -39.0f, 1006.0f);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[3], 216.0f, -39.0f, 1000.0f);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[0], 255, 255, 255, 255);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[1], 255, 255, 255, 255);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[2], 255, 255, 255, 255);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[3], 255, 255, 255, 255);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[0], 0.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[0], 0.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[1], 1.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[1], 0.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[2], 1.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[2], 1.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[3], 0.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[3], 1.0f);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], 216.0f, -45.0f, 1000.0f);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], 216.0f, -45.0f, 1006.0f);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[2], 216.0f, -39.0f, 1006.0f);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[3], 216.0f, -39.0f, 1000.0f);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 255, 255, 255, 255);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 255, 255, 255, 255);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[2], 255, 255, 255, 255);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[3], 255, 255, 255, 255);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[0], 0.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[0], 0.0f);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[1], 1.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[1], 0.0f);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[2], 1.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[2], 1.0f);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[3], 0.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[3], 1.0f);
         for (Int32 C = 0; C < MIRROR_NUM_INDICES / 2; C++)
         {
             TempBufferRenderIndexList[C * 2] = MirrorIndex[C * 2];
@@ -2832,7 +2824,7 @@ void CMirrors::RenderMirrorBuffer()
         }
         TempBufferIndicesStored = MIRROR_NUM_INDICES;
         TempBufferVerticesStored = MIRROR_NUM_VERTICES;
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, MIRROR_NUM_VERTICES, NULL, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, MIRROR_NUM_VERTICES, NULL, rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();

@@ -68,7 +68,7 @@ glabel func_00113120
     /* 1337C 001131FC DC160D0C */  jal        RwTextureRead
     /* 13380 00113200 2D280000 */   daddu     $a1, $zero, $zero
     /* 13384 00113204 5F00043C */  lui        $a0, %hi(D_005F7858)
-    /* 13388 00113208 340182AF */  sw         $v0, %gp_rel(D_0066B324)($gp)
+    /* 13388 00113208 340182AF */  sw         $v0, %gp_rel(gpHandManTex)($gp)
     /* 1338C 0011320C 58788424 */  addiu      $a0, $a0, %lo(D_005F7858)
     /* 13390 00113210 DC160D0C */  jal        RwTextureRead
     /* 13394 00113214 2D280000 */   daddu     $a1, $zero, $zero

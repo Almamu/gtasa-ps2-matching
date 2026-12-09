@@ -12,6 +12,9 @@
 #include "../RwStuff/setup.h"
 #include "../skeleton/skeleton.h"
 
+// The PS2 clips sprites to its fixed screen size, SCREEN_WIDTH and SCREEN_HEIGHT, where PC reads RsGlobal's (11dbd0:
+// RenderOneXLUSprite's code is the original's with them; its static verts don't fit their asm file yet, which runs on
+// 0x328 bytes past them, 685940-685c68)
 // The numbers left bare in this file (#4452) are Android's literals too: the quad's corner subscripts (explained above
 // RenderBufferedOneXLUSprite), u and v's 0 and 1 at the texture's edges, the 0.5f by which a corner clipped to the
 // screen moves u (the part cut off over the sprite's whole width, SizeX being half of it), the near fade's 255 (a
@@ -20,8 +23,10 @@
 // Android's definitions, in the order the precompiled header lays out reversed as the original has them (c4b8d0-c6a160)
 bool32 CSprite::m_bFlushSpriteBufferSwitchZTest;
 static int32 nSpriteBufferIndex;
-VertexBuffer TempVertexBuffer;
-RwImVertexIndex TempBufferRenderIndexList[TEMPBUFFERINDEXSIZE];
+static VertexBuffer aTempVertexBuffer;
+VertexBuffer *TempVertexBuffer = &aTempVertexBuffer;
+static RwImVertexIndex aTempBufferRenderIndexList[TEMPBUFFERINDEXSIZE];
+RwImVertexIndex *TempBufferRenderIndexList = aTempBufferRenderIndexList;
 Int32 TempBufferIndicesStored;
 Int32 TempBufferVerticesStored;
 static RwIm2DVertex verts[SPRITE_NUM_VERTICES];
@@ -47,22 +52,23 @@ bool CSprite::CalcScreenCoors(const RwV3d &In, RwV3d *pResult, float *pScaleX, f
 
     *pResult = TheCamera.GetViewMatrix() * *(CVector *)&In;
 
-    if ((!(pResult->z > nearClip + 1.0f) && ClipNearPlane) || (!(pResult->z < farClip) && ClipFarPlane))
-        return false;
+    // the PS2 scales by its fixed screen size (11d150: 640, 448), with the return false at the end (11d208)
+    if ((pResult->z > nearClip + 1.0f || !ClipNearPlane) && (pResult->z < farClip || !ClipFarPlane))
+    {
+        RwReal recipZ = 1.0f / pResult->z;
 
-    RwReal recipZ = 1.0f / pResult->z;
+        pResult->x = pResult->x * (recipZ * SCREEN_WIDTH);
+        pResult->y = pResult->y * (recipZ * SCREEN_HEIGHT);
 
-    pResult->x = pResult->x * (recipZ * RsGlobal.screenWidth);
-    pResult->y = pResult->y * (recipZ * RsGlobal.screenHeight);
+        *pScaleX = recipZ * SCREEN_WIDTH;
+        *pScaleY = recipZ * SCREEN_HEIGHT;
 
-    // PC writes both scales unconditionally, and has no aspect correction
-    *pScaleX = recipZ * RsGlobal.screenWidth;
-    *pScaleY = recipZ * RsGlobal.screenHeight;
+        *pScaleX *= DEFAULT_FOV / CDraw::GetFOV();
+        *pScaleY *= DEFAULT_FOV / CDraw::GetFOV();
 
-    *pScaleX *= DEFAULT_FOV / CDraw::GetFOV();
-    *pScaleY *= DEFAULT_FOV / CDraw::GetFOV();
-
-    return true;
+        return true;
+    }
+    return false;
 }
 
 inline void CSprite::CheckSpriteBufferLoad()
@@ -79,14 +85,14 @@ void CSprite::FlushSpriteBuffer()
         if (m_bFlushSpriteBufferSwitchZTest)
         {
             RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-            RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer.m_2d,
+            RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer->m_2d,
                                                 nSpriteBufferIndex * SPRITE_NUM_VERTICES, TempBufferRenderIndexList,
                                                 nSpriteBufferIndex * SPRITE_NUM_INDICES);
             RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
         }
         else
         {
-            RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer.m_2d,
+            RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer->m_2d,
                                                 nSpriteBufferIndex * SPRITE_NUM_VERTICES, TempBufferRenderIndexList,
                                                 nSpriteBufferIndex * SPRITE_NUM_INDICES);
         }
@@ -145,11 +151,11 @@ void CSprite::RenderBufferedOneXLUSprite(float ScreenX, float ScreenY, float Scr
             x[count] = 0.0f;
         }
 
-        if (x[count] > RsGlobal.screenWidth)
+        if (x[count] > SCREEN_WIDTH)
         {
-            const float offset = x[count] - RsGlobal.screenWidth;
+            const float offset = x[count] - SCREEN_WIDTH;
             u[count] = 1.0f - (offset * 0.5f) / SizeX;
-            x[count] = RsGlobal.screenWidth;
+            x[count] = SCREEN_WIDTH;
         }
 
         if (y[count] < 0.0f)
@@ -158,15 +164,15 @@ void CSprite::RenderBufferedOneXLUSprite(float ScreenX, float ScreenY, float Scr
             y[count] = 0.0f;
         }
 
-        if (y[count] > RsGlobal.screenHeight)
+        if (y[count] > SCREEN_HEIGHT)
         {
-            const float offset = y[count] - RsGlobal.screenHeight;
+            const float offset = y[count] - SCREEN_HEIGHT;
             v[count] = 1.0f - (offset * 0.5f) / SizeY;
-            y[count] = RsGlobal.screenHeight;
+            y[count] = SCREEN_HEIGHT;
         }
     }
 
-    RwIm2DVertex *verts = &TempVertexBuffer.m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
+    RwIm2DVertex *verts = &TempVertexBuffer->m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
     RwIm2DVertexSetScreenX(&verts[1], x[1]);
@@ -268,11 +274,11 @@ void CSprite::RenderOneXLUSprite(float ScreenX, float ScreenY, float ScreenZ, fl
             x[count] = 0.0f;
         }
 
-        if (x[count] > RsGlobal.screenWidth)
+        if (x[count] > SCREEN_WIDTH)
         {
-            const float offset = x[count] - RsGlobal.screenWidth;
+            const float offset = x[count] - SCREEN_WIDTH;
             u[count] = 1.0f - (offset * 0.5f) / SizeX;
-            x[count] = RsGlobal.screenWidth;
+            x[count] = SCREEN_WIDTH;
         }
 
         if (y[count] < 0.0f)
@@ -281,11 +287,11 @@ void CSprite::RenderOneXLUSprite(float ScreenX, float ScreenY, float ScreenZ, fl
             y[count] = 0.0f;
         }
 
-        if (y[count] > RsGlobal.screenHeight)
+        if (y[count] > SCREEN_HEIGHT)
         {
-            const float offset = y[count] - RsGlobal.screenHeight;
+            const float offset = y[count] - SCREEN_HEIGHT;
             v[count] = 1.0f - (offset * 0.5f) / SizeY;
-            y[count] = RsGlobal.screenHeight;
+            y[count] = SCREEN_HEIGHT;
         }
     }
 
@@ -369,14 +375,14 @@ void CSprite::RenderBufferedOneXLUSprite_Rotate_Aspect(float ScreenX, float Scre
         return;
     if (y[0] < 0.0f && y[1] < 0.0f && y[2] < 0.0f && y[3] < 0.0f)
         return;
-    if (x[0] > RsGlobal.screenWidth && x[1] > RsGlobal.screenWidth && x[2] > RsGlobal.screenWidth &&
-        x[3] > RsGlobal.screenWidth)
+    if (x[0] > SCREEN_WIDTH && x[1] > SCREEN_WIDTH && x[2] > SCREEN_WIDTH &&
+        x[3] > SCREEN_WIDTH)
         return;
-    if (y[0] > RsGlobal.screenHeight && y[1] > RsGlobal.screenHeight && y[2] > RsGlobal.screenHeight &&
-        y[3] > RsGlobal.screenHeight)
+    if (y[0] > SCREEN_HEIGHT && y[1] > SCREEN_HEIGHT && y[2] > SCREEN_HEIGHT &&
+        y[3] > SCREEN_HEIGHT)
         return;
 
-    RwIm2DVertex *verts = &TempVertexBuffer.m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
+    RwIm2DVertex *verts = &TempVertexBuffer->m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
     RwIm2DVertexSetScreenX(&verts[1], x[1]);
@@ -520,11 +526,11 @@ void CSprite::RenderOneXLUSprite_Rotate_Aspect(float ScreenX, float ScreenY, flo
         return;
     if (y[0] < 0.0f && y[1] < 0.0f && y[2] < 0.0f && y[3] < 0.0f)
         return;
-    if (x[0] > RsGlobal.screenWidth && x[1] > RsGlobal.screenWidth && x[2] > RsGlobal.screenWidth &&
-        x[3] > RsGlobal.screenWidth)
+    if (x[0] > SCREEN_WIDTH && x[1] > SCREEN_WIDTH && x[2] > SCREEN_WIDTH &&
+        x[3] > SCREEN_WIDTH)
         return;
-    if (y[0] > RsGlobal.screenHeight && y[1] > RsGlobal.screenHeight && y[2] > RsGlobal.screenHeight &&
-        y[3] > RsGlobal.screenHeight)
+    if (y[0] > SCREEN_HEIGHT && y[1] > SCREEN_HEIGHT && y[2] > SCREEN_HEIGHT &&
+        y[3] > SCREEN_HEIGHT)
         return;
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
@@ -607,14 +613,14 @@ void CSprite::RenderBufferedOneXLUSprite_Rotate_Dimension(float ScreenX, float S
         return;
     if (y[0] < 0.0f && y[1] < 0.0f && y[2] < 0.0f && y[3] < 0.0f)
         return;
-    if (x[0] > RsGlobal.screenWidth && x[1] > RsGlobal.screenWidth && x[2] > RsGlobal.screenWidth &&
-        x[3] > RsGlobal.screenWidth)
+    if (x[0] > SCREEN_WIDTH && x[1] > SCREEN_WIDTH && x[2] > SCREEN_WIDTH &&
+        x[3] > SCREEN_WIDTH)
         return;
-    if (y[0] > RsGlobal.screenHeight && y[1] > RsGlobal.screenHeight && y[2] > RsGlobal.screenHeight &&
-        y[3] > RsGlobal.screenHeight)
+    if (y[0] > SCREEN_HEIGHT && y[1] > SCREEN_HEIGHT && y[2] > SCREEN_HEIGHT &&
+        y[3] > SCREEN_HEIGHT)
         return;
 
-    RwIm2DVertex *verts = &TempVertexBuffer.m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
+    RwIm2DVertex *verts = &TempVertexBuffer->m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
     RwIm2DVertexSetScreenX(&verts[1], x[1]);
@@ -694,11 +700,11 @@ void CSprite::RenderOneXLUSprite_Rotate_Dimension(float ScreenX, float ScreenY, 
         return;
     if (y[0] < 0.0f && y[1] < 0.0f && y[2] < 0.0f && y[3] < 0.0f)
         return;
-    if (x[0] > RsGlobal.screenWidth && x[1] > RsGlobal.screenWidth && x[2] > RsGlobal.screenWidth &&
-        x[3] > RsGlobal.screenWidth)
+    if (x[0] > SCREEN_WIDTH && x[1] > SCREEN_WIDTH && x[2] > SCREEN_WIDTH &&
+        x[3] > SCREEN_WIDTH)
         return;
-    if (y[0] > RsGlobal.screenHeight && y[1] > RsGlobal.screenHeight && y[2] > RsGlobal.screenHeight &&
-        y[3] > RsGlobal.screenHeight)
+    if (y[0] > SCREEN_HEIGHT && y[1] > SCREEN_HEIGHT && y[2] > SCREEN_HEIGHT &&
+        y[3] > SCREEN_HEIGHT)
         return;
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
@@ -782,14 +788,14 @@ void CSprite::RenderBufferedOneXLUSprite_Rotate_2Colours(float ScreenX, float Sc
         return;
     if (y[0] < 0.0f && y[1] < 0.0f && y[2] < 0.0f && y[3] < 0.0f)
         return;
-    if (x[0] > RsGlobal.screenWidth && x[1] > RsGlobal.screenWidth && x[2] > RsGlobal.screenWidth &&
-        x[3] > RsGlobal.screenWidth)
+    if (x[0] > SCREEN_WIDTH && x[1] > SCREEN_WIDTH && x[2] > SCREEN_WIDTH &&
+        x[3] > SCREEN_WIDTH)
         return;
-    if (y[0] > RsGlobal.screenHeight && y[1] > RsGlobal.screenHeight && y[2] > RsGlobal.screenHeight &&
-        y[3] > RsGlobal.screenHeight)
+    if (y[0] > SCREEN_HEIGHT && y[1] > SCREEN_HEIGHT && y[2] > SCREEN_HEIGHT &&
+        y[3] > SCREEN_HEIGHT)
         return;
 
-    RwIm2DVertex *verts = &TempVertexBuffer.m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
+    RwIm2DVertex *verts = &TempVertexBuffer->m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES];
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
     RwIm2DVertexSetScreenX(&verts[1], x[1]);
@@ -898,11 +904,11 @@ void CSprite::RenderOneXLUSprite_Rotate_2Colours(float ScreenX, float ScreenY, f
         return;
     if (y[0] < 0.0f && y[1] < 0.0f && y[2] < 0.0f && y[3] < 0.0f)
         return;
-    if (x[0] > RsGlobal.screenWidth && x[1] > RsGlobal.screenWidth && x[2] > RsGlobal.screenWidth &&
-        x[3] > RsGlobal.screenWidth)
+    if (x[0] > SCREEN_WIDTH && x[1] > SCREEN_WIDTH && x[2] > SCREEN_WIDTH &&
+        x[3] > SCREEN_WIDTH)
         return;
-    if (y[0] > RsGlobal.screenHeight && y[1] > RsGlobal.screenHeight && y[2] > RsGlobal.screenHeight &&
-        y[3] > RsGlobal.screenHeight)
+    if (y[0] > SCREEN_HEIGHT && y[1] > SCREEN_HEIGHT && y[2] > SCREEN_HEIGHT &&
+        y[3] > SCREEN_HEIGHT)
         return;
 
     RwIm2DVertexSetScreenX(&verts[0], x[0]);
@@ -986,7 +992,7 @@ void CSprite::RenderBufferedOneXLUSprite2D(float ScreenX, float ScreenY, float S
     color.blue = rgbaColor.blue * Intensity16 >> 8;
     color.alpha = Alpha;
 
-    Set4Vertices2D(&TempVertexBuffer.m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES],
+    Set4Vertices2D(&TempVertexBuffer->m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES],
                    CRect(ScreenX - SizeX, ScreenY - SizeY, ScreenX + SizeX, ScreenY + SizeY), color, color, color,
                    color);
 
@@ -1042,7 +1048,7 @@ void CSprite::RenderBufferedOneXLUSprite2D_Rotate_Dimension(float ScreenX, float
     color.blue = rgbaColor.blue * Intensity16 >> 8;
     color.alpha = Alpha;
 
-    Set4Vertices2D(&TempVertexBuffer.m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES], x1, y1, x2, y2, x3, y3, x4, y4,
+    Set4Vertices2D(&TempVertexBuffer->m_2d[nSpriteBufferIndex * SPRITE_NUM_VERTICES], x1, y1, x2, y2, x3, y3, x4, y4,
                    color, color, color, color);
 
     CSprite2d::AddTrilistIndices(&TempBufferRenderIndexList[nSpriteBufferIndex * SPRITE_NUM_INDICES],
@@ -1201,7 +1207,7 @@ float CSprite::CalcHorizonCoors()
     Result = TheCamera.GetViewMatrix() * In;
 
     recipZ = 1.0f / Result.z;
-    Result.y *= recipZ * RsGlobal.screenHeight;
+    Result.y *= recipZ * SCREEN_HEIGHT;
 
     return Result.y;
 }

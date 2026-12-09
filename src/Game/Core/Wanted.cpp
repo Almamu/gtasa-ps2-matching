@@ -137,23 +137,23 @@ void CWanted::Update()
             // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
             // bNothingMoved isn't in libGTASA's DWARF (Android reuses bHoleInList, 476 bytes off;
             // see above)
-            bool bNothingMoved = true;
+            bHoleInList = true;
             for (i = 0; i < MAX_COPS_IN_PURSUIT; i++)
             {
                 if (m_pCopsInPursuit[i] == NULL)
                 {
                     for (uint8 j = i; j < MAX_COPS_IN_PURSUIT; j++)
                     {
-                        if (m_pCopsInPursuit[j])
+                        if (m_pCopsInPursuit[j] != NULL)
                         {
                             m_pCopsInPursuit[i] = m_pCopsInPursuit[j];
                             m_pCopsInPursuit[j] = NULL;
-                            bNothingMoved = false;
+                            bHoleInList = false;
                             break;
                         }
                     }
 
-                    if (bNothingMoved)
+                    if (bHoleInList)
                         break;
                 }
             }

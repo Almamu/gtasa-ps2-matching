@@ -201,7 +201,7 @@ void CSkidmarks::Render()
 
                 Brightness = (Brightness * OverAllI) >> 8;
 
-                RwIm3DVertex *vert = &TempVertexBuffer.m_3d[Point * 2];
+                RwIm3DVertex *vert = &TempVertexBuffer->m_3d[Point * 2];
 
                 RwIm3DVertexSetRGBA(vert, skidColor.red, skidColor.green, skidColor.blue, Brightness);
                 RwIm3DVertexSetPos(vert, pSkidmark->aPoints[Point].x + pSkidmark->SidesX[Point],
@@ -212,10 +212,10 @@ void CSkidmarks::Render()
 
                 // The DWARF's one `vert` moves on to the second vertex: libGTASA's rows for its setters (515,
                 // 516-518, 519, 520) are laid out as the first vertex's (507, 508-510, 511, 512), which Android's
-                // `&TempVertexBuffer.m_3d[Point * 2 + 1]` arguments don't fit, and 513-514 leave a row-less line for
+                // `&TempVertexBuffer->m_3d[Point * 2 + 1]` arguments don't fit, and 513-514 leave a row-less line for
                 // this assignment. It computes the second address before the second SetPos reads aPoints, which gives
                 // the original's latch steps (SidesX, vertex, aPoints).
-                vert = &TempVertexBuffer.m_3d[Point * 2 + 1];
+                vert = &TempVertexBuffer->m_3d[Point * 2 + 1];
                 RwIm3DVertexSetRGBA(vert, skidColor.red, skidColor.green, skidColor.blue, Brightness);
                 RwIm3DVertexSetPos(vert, pSkidmark->aPoints[Point].x - pSkidmark->SidesX[Point],
                                    pSkidmark->aPoints[Point].y - pSkidmark->SidesY[Point],
@@ -226,7 +226,7 @@ void CSkidmarks::Render()
 
             LittleTest();
 
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, pSkidmark->NumPoints * 2 + 2, NULL, rwIM3D_VERTEXUV))
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, pSkidmark->NumPoints * 2 + 2, NULL, rwIM3D_VERTEXUV))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, SkidmarkIndexList,
                                              pSkidmark->NumPoints * SKIDMARK_INDICES_PER_POINT);

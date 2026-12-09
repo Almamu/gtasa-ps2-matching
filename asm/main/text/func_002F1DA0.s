@@ -305,7 +305,7 @@ glabel func_002F1DA0
   .L002F21E8:
     /* 1F2368 002F21E8 C0100500 */  sll        $v0, $a1, 3
     /* 1F236C 002F21EC 21184500 */  addu       $v1, $v0, $a1
-    /* 1F2370 002F21F0 9412828F */  lw         $v0, %gp_rel(D_0066C484)($gp)
+    /* 1F2370 002F21F0 9412828F */  lw         $v0, %gp_rel(TempVertexBuffer)($gp)
     /* 1F2374 002F21F4 80300300 */  sll        $a2, $v1, 2
     /* 1F2378 002F21F8 0100A524 */  addiu      $a1, $a1, 0x1
     /* 1F237C 002F21FC FE010324 */  addiu      $v1, $zero, 0x1FE
@@ -313,31 +313,31 @@ glabel func_002F1DA0
     /* 1F2384 002F2204 000056E4 */  swc1       $f22, 0x0($v0)
     /* 1F2388 002F2208 040055E4 */  swc1       $f21, 0x4($v0)
     /* 1F238C 002F220C 080054E4 */  swc1       $f20, 0x8($v0)
-    /* 1F2390 002F2210 9412828F */  lw         $v0, %gp_rel(D_0066C484)($gp)
+    /* 1F2390 002F2210 9412828F */  lw         $v0, %gp_rel(TempVertexBuffer)($gp)
     /* 1F2394 002F2214 21204600 */  addu       $a0, $v0, $a2
     /* 1F2398 002F2218 0C0097A0 */  sb         $s7, 0xC($a0)
     /* 1F239C 002F221C 0D009EA0 */  sb         $fp, 0xD($a0)
     /* 1F23A0 002F2220 0001A28F */  lw         $v0, 0x100($sp)
     /* 1F23A4 002F2224 0E0082A0 */  sb         $v0, 0xE($a0)
     /* 1F23A8 002F2228 0F0096A0 */  sb         $s6, 0xF($a0)
-    /* 1F23AC 002F222C 9412828F */  lw         $v0, %gp_rel(D_0066C484)($gp)
+    /* 1F23AC 002F222C 9412828F */  lw         $v0, %gp_rel(TempVertexBuffer)($gp)
     /* 1F23B0 002F2230 21104600 */  addu       $v0, $v0, $a2
     /* 1F23B4 002F2234 1C0058E4 */  swc1       $f24, 0x1C($v0)
-    /* 1F23B8 002F2238 9412828F */  lw         $v0, %gp_rel(D_0066C484)($gp)
+    /* 1F23B8 002F2238 9412828F */  lw         $v0, %gp_rel(TempVertexBuffer)($gp)
     /* 1F23BC 002F223C 21104600 */  addu       $v0, $v0, $a2
     /* 1F23C0 002F2240 0F00A314 */  bne        $a1, $v1, .L002F2280
     /* 1F23C4 002F2244 200057E4 */   swc1      $f23, 0x20($v0)
     /* 1F23C8 002F2248 0D00A018 */  blez       $a1, .L002F2280
     /* 1F23CC 002F224C 00000000 */   nop
-    /* 1F23D0 002F2250 9412848F */  lw         $a0, %gp_rel(D_0066C484)($gp)
+    /* 1F23D0 002F2250 9412848F */  lw         $a0, %gp_rel(TempVertexBuffer)($gp)
     /* 1F23D4 002F2254 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F23D8 002F2258 DCA80D0C */  jal        func_0036A370
+    /* 1F23D8 002F2258 DCA80D0C */  jal        RwIm3DTransform
     /* 1F23DC 002F225C 09000724 */   addiu     $a3, $zero, 0x9
     /* 1F23E0 002F2260 05004010 */  beqz       $v0, .L002F2278
     /* 1F23E4 002F2264 03000424 */   addiu     $a0, $zero, 0x3
     /* 1F23E8 002F2268 86A70D0C */  jal        func_00369E18
     /* 1F23EC 002F226C 00000000 */   nop
-    /* 1F23F0 002F2270 06A90D0C */  jal        func_0036A418
+    /* 1F23F0 002F2270 06A90D0C */  jal        RwIm3DEnd
     /* 1F23F4 002F2274 00000000 */   nop
   .L002F2278:
     /* 1F23F8 002F2278 2D280000 */  daddu      $a1, $zero, $zero
@@ -356,15 +356,15 @@ glabel func_002F1DA0
     /* 1F2424 002F22A4 0C003126 */   addiu     $s1, $s1, 0xC
     /* 1F2428 002F22A8 0B00A018 */  blez       $a1, .L002F22D8
     /* 1F242C 002F22AC 00000000 */   nop
-    /* 1F2430 002F22B0 9412848F */  lw         $a0, %gp_rel(D_0066C484)($gp)
+    /* 1F2430 002F22B0 9412848F */  lw         $a0, %gp_rel(TempVertexBuffer)($gp)
     /* 1F2434 002F22B4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F2438 002F22B8 DCA80D0C */  jal        func_0036A370
+    /* 1F2438 002F22B8 DCA80D0C */  jal        RwIm3DTransform
     /* 1F243C 002F22BC 09000724 */   addiu     $a3, $zero, 0x9
     /* 1F2440 002F22C0 05004010 */  beqz       $v0, .L002F22D8
     /* 1F2444 002F22C4 03000424 */   addiu     $a0, $zero, 0x3
     /* 1F2448 002F22C8 86A70D0C */  jal        func_00369E18
     /* 1F244C 002F22CC 00000000 */   nop
-    /* 1F2450 002F22D0 06A90D0C */  jal        func_0036A418
+    /* 1F2450 002F22D0 06A90D0C */  jal        RwIm3DEnd
     /* 1F2454 002F22D4 00000000 */   nop
   .L002F22D8:
     /* 1F2458 002F22D8 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv

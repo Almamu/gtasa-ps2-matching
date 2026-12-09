@@ -473,15 +473,30 @@ typedef struct RxObjSpace3DVertex
     RwReal v;
 } RxObjSpace3DVertex;
 typedef RxObjSpace3DVertex RwIm3DVertex;
+// sky2's: the position goes through an RwV3d of the block's own and the vertex pointer is worked out once (CRope::
+// Render, 3aec80: each vertex's position copied to the stack and back, the buffer pointer read once per call)
 #define RwIm3DVertexSetPos(vert, imx, imy, imz) \
-    ((vert)->objVertex.x = (imx), (vert)->objVertex.y = (imy), (vert)->objVertex.z = (imz))
+    do \
+    { \
+        RwV3d _pos; \
+        _pos.x = (imx); \
+        _pos.y = (imy); \
+        _pos.z = (imz); \
+        (vert)->objVertex = _pos; \
+    } while (0)
 #define RwIm3DVertexSetNormal(vert, imx, imy, imz) \
     ((vert)->objNormal.x = (imx), (vert)->objNormal.y = (imy), (vert)->objNormal.z = (imz))
 #define RwIm3DVertexSetU(vert, imu) ((vert)->u = (imu))
 #define RwIm3DVertexSetV(vert, imv) ((vert)->v = (imv))
 #define RwIm3DVertexSetRGBA(vert, r, g, b, a) \
-    ((vert)->color.red = (RwUInt8)(r), (vert)->color.green = (RwUInt8)(g), (vert)->color.blue = (RwUInt8)(b), \
-     (vert)->color.alpha = (RwUInt8)(a))
+    do \
+    { \
+        RwIm3DVertex *_vert = (vert); \
+        _vert->color.red = (RwUInt8)(r); \
+        _vert->color.green = (RwUInt8)(g); \
+        _vert->color.blue = (RwUInt8)(b); \
+        _vert->color.alpha = (RwUInt8)(a); \
+    } while (0)
 #define RwIm3DVertexGetPos(vert) (&((vert)->objVertex))
 #define RwIm3DVertexGetNext(vert) ((vert) + 1)
 

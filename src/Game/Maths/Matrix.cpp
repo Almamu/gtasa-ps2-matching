@@ -742,44 +742,49 @@ CMatrix &CMatrix::operator=(const CMatrix &m)
     return *this;
 }
 
-void CMatrix::SetRotate(const CQuaternion &q)
+// Hand-written on the PS2 (10f310): the quaternion's products in the FPU's multiply-accumulate, a column at a time
+asm void CMatrix::SetRotate(const CQuaternion &q)
 {
-    // Android reads q's members in each product. The original copies q.z and q.w to stack slots with integer moves
-    // before any arithmetic, which is how cl initialises float locals from memory: local copies of the members, as
-    // docs/symptoms/2026-11-12-1732's operand kinds expect where Android's text can't give the code
-    // libGTASA's DWARF declares each local on a line of its own and names the products xx ... wz, which shadow the
-    // members, so the stores go through GetRight(), GetForward() and GetUp(): an r15c splice of this form gives
-    // libGTASA's rows and columns exactly (`this->xx = ...` puts every store at another column)
-    float x = q.x;
-    float y = q.y;
-    float z = q.z;
-    float w = q.w;
-
-    float x2 = x + x;
-    float y2 = y + y;
-    float z2 = z + z;
-
-    float xx = x * x2;
-    float xy = x * y2;
-    float xz = x * z2;
-
-    float yy = y * y2;
-    float yz = y * z2;
-    float zz = z * z2;
-
-    float wx = w * x2;
-    float wy = w * y2;
-    float wz = w * z2;
-
-    GetRight().x = 1.0f - (yy + zz);
-    GetRight().y = xy + wz;
-    GetRight().z = xz - wy;
-
-    GetForward().x = xy - wz;
-    GetForward().y = 1.0f - (xx + zz);
-    GetForward().z = yz + wx;
-
-    GetUp().x = xz + wy;
-    GetUp().y = yz - wx;
-    GetUp().z = 1.0f - (xx + yy);
+    .set noreorder
+    lwc1       f1, 0x0(a1)
+    lwc1       f2, 0x4(a1)
+    lwc1       f3, 0x8(a1)
+    lwc1       f4, 0xC(a1)
+    add.s      f5, f1, f1
+    add.s      f6, f2, f2
+    add.s      f7, f3, f3
+    lui        t0, 0x3f80
+    mtc1       t0, f8
+    nop
+    mula.s     f8, f8
+    msuba.s    f2, f6
+    msub.s     f9, f3, f7
+    mula.s     f1, f6
+    msub.s     f10, f4, f7
+    mula.s     f1, f7
+    madd.s     f11, f4, f6
+    swc1       f9, 0x0(a0)
+    swc1       f10, 0x10(a0)
+    swc1       f11, 0x20(a0)
+    mula.s     f1, f6
+    madd.s     f9, f4, f7
+    mula.s     f8, f8
+    msuba.s    f1, f5
+    msub.s     f10, f3, f7
+    mula.s     f2, f7
+    msub.s     f11, f4, f5
+    swc1       f9, 0x4(a0)
+    swc1       f10, 0x14(a0)
+    swc1       f11, 0x24(a0)
+    mula.s     f1, f7
+    msub.s     f9, f4, f6
+    mula.s     f2, f7
+    madd.s     f10, f4, f5
+    mula.s     f8, f8
+    msuba.s    f1, f5
+    msub.s     f11, f2, f6
+    swc1       f9, 0x8(a0)
+    swc1       f10, 0x18(a0)
+    jr         ra
+    swc1      f11, 0x28(a0)
 }

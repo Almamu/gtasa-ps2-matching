@@ -109,7 +109,8 @@ static RpMaterial *SetMaterialAlphaCB(RpMaterial *pMaterial, void *data)
     return pMaterial;
 }
 
-RpAtomic *CCustomRoadsignMgr::SetAtomicAlpha(RpAtomic *pAtomic, uint8 alpha)
+// inline on the PS2: RenderRoadsignAtomic has its material loop in place (4fc574), and the game has no copy
+inline RpAtomic *CCustomRoadsignMgr::SetAtomicAlpha(RpAtomic *pAtomic, uint8 alpha)
 {
     RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
 
@@ -466,7 +467,7 @@ RpAtomic *CCustomRoadsignMgr::RenderRoadsignAtomic(RpAtomic *pAtomic, const CVec
     }
     else
     {
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)ROADSIGN_ALPHA_REF);
+        // no alpha test reference on the PS2 (4fc598)
         SetAtomicAlpha(pAtomic, 255);
         RpAtomicRender(pAtomic);
     }

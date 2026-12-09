@@ -2541,6 +2541,7 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
                 pComponent->SetCentreOfMass(-fSidePos, 0.0f, 0.0f);
             }
             break;
+        case CG_PANEL:  // the PS2's jump table has it (64ba14)
         default:
             pComponent->SetModelIndexNoCreate(MODELID_CAR_PANEL);
             break;
@@ -2564,10 +2565,8 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
     pComponent->SetTurnMass(25.0f);
     pComponent->SetAirResistance(0.97f);
     pComponent->SetElasticity(0.1f);
-    // A stand-in for text neither binary can recover (was FAKEMATCH #1075), accepted as class K by the
-    // maintainer (#3296, 2026-11-20).
-    // Android's 0.008f * 10.0f / 0.75f, which cl folds one bit lower
-    pComponent->SetBuoyancyConstant(0.10666668f);
+    // the PS2 works it out from the mass, by 1/0.75 folded (14910c), as CBoat::BlowUpCar does
+    pComponent->SetBuoyancyConstant((1.0f / 0.75f) * (0.008f * pComponent->m_fMass));
 
     pComponent->ObjectCreatedBy = TEMP_OBJECT;
     pComponent->SetIsStatic(false);
@@ -2589,14 +2588,18 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
     pComponent->m_vecMoveSpeed = m_vecMoveSpeed;
     if (pComponent->m_vecMoveSpeed.z > 0.0f)
         pComponent->m_vecMoveSpeed.z *= 1.5f;
-    else if (GetMatrix().GetUp().z > 0.0 && (type == CG_BONNET || type == CG_BOOT || index == CAR_WINDSCREEN))
-        pComponent->m_vecMoveSpeed.z = pComponent->m_vecMoveSpeed.z * -1.5f + 0.04f;
+    else if (GetMatrix().GetUp().z > 0.0f && (type == CG_BONNET || type == CG_BOOT || index == CAR_WINDSCREEN))
+        {
+        // stored between the two (149314)
+        pComponent->m_vecMoveSpeed.z *= -1.5f;
+        pComponent->m_vecMoveSpeed.z += 0.04f;
+    }
     else
         pComponent->m_vecMoveSpeed.z *= 0.25f;
     pComponent->m_vecMoveSpeed.x *= 0.75f;
     pComponent->m_vecMoveSpeed.y *= 0.75f;
 
-    pComponent->m_vecTurnSpeed = m_vecTurnSpeed * 2.0f;
+    pComponent->m_vecTurnSpeed = 2.0f * m_vecTurnSpeed;
 
     CVector vecTemp = pComponent->GetPosition() - GetPosition();
     vecTemp.Normalise();
@@ -2626,7 +2629,7 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
     }
 
     if (GetStatus() == STATUS_WRECKED && IsVisible() &&
-        DotProduct(TheCamera.GetPosition() - GetPosition(), vecTemp) > -0.5f)
+        DotProduct(vecTemp, TheCamera.GetPosition() - GetPosition()) > -0.5f)
     {
         vecTemp = TheCamera.GetPosition() - GetPosition();
         vecTemp.Normalise();
@@ -2640,7 +2643,8 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
         pComponent->m_pNOCollisionVehicle = this;
     }
 
-    if (m_nPhysicalFlags.bRenderScorched)
+    // the PS2 compares with true and stores the compare's 1 (149748); its DotProduct above has vecTemp first
+    if (m_nPhysicalFlags.bRenderScorched == true)
         pComponent->m_nPhysicalFlags.bRenderScorched = true;
 
 

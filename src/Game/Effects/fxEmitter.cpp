@@ -41,7 +41,7 @@ void RenderBegin(RwRaster *pRaster, RwMatrix *pMatrix, UInt32 rwFlags)
     g_numTris = 0;
     g_numVertices = 0;
 
-    g_pVertex3d = TempVertexBuffer.m_3d;
+    g_pVertex3d = TempVertexBuffer->m_3d;
 
     RwRenderStateGet(rwRENDERSTATETEXTURERASTER, &currRaster);
 
@@ -82,7 +82,7 @@ void RenderAddTri(float x1, float y1, float z1, float x2, float y2, float z2, fl
 
     if (g_numVertices >= TEMPBUFFERVERTSIZE - 3 || g_numTris >= 4095)
     {
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, g_numTris * 3, g_pMatrix, g_rwFlags))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, g_numTris * 3, g_pMatrix, g_rwFlags))
         {
             RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
             RwIm3DEnd();
@@ -91,7 +91,7 @@ void RenderAddTri(float x1, float y1, float z1, float x2, float y2, float z2, fl
         g_numTris = 0;
         g_numVertices = 0;
 
-        g_pVertex3d = TempVertexBuffer.m_3d;
+        g_pVertex3d = TempVertexBuffer->m_3d;
     }
 }
 
@@ -99,7 +99,7 @@ void RenderEnd()
 {
     if (g_numTris)
     {
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, g_numTris * 3, g_pMatrix, g_rwFlags))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, g_numTris * 3, g_pMatrix, g_rwFlags))
         {
             RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
             RwIm3DEnd();
@@ -108,7 +108,7 @@ void RenderEnd()
         g_numTris = 0;
         g_numVertices = 0;
 
-        g_pVertex3d = TempVertexBuffer.m_3d;
+        g_pVertex3d = TempVertexBuffer->m_3d;
     }
 }
 

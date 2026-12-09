@@ -99,7 +99,8 @@ CObject::CObject(CDummyObject *pDummy)
 {
     SetModelIndexNoCreate(pDummy->GetModelIndex());
 
-    if (pDummy->m_pRwObject)
+    // GetRwObject() in the test too: the PS2 reads it once (1b0c1c)
+    if (pDummy->GetRwObject())
         AttachToRwObject(pDummy->GetRwObject(), true);
     else
         SetMatrix(pDummy->GetMatrix());
@@ -302,10 +303,13 @@ void CObject::Init()
     if (m_nModelIndex != -1 && CModelInfo::GetModelInfo(m_nModelIndex)->GetModelType() == MI_TYPE_WEAPON)
         m_nFlags.bLightObject = true;
 
+    // the PS2 compares MI_TRAFFICLIGHTS_TWOVERTICAL's value four times (1b15a0-1b15b0: three more beqs on the one load)
     if (m_nModelIndex == MI_TRAFFICLIGHTS_MIAMI || m_nModelIndex == miMlamppost ||
         m_nModelIndex == miLamppost1 || m_nModelIndex == miLamppost2 ||
         m_nModelIndex == miLamppost3 || m_nModelIndex == miDoublestreetlight1 ||
-        m_nModelIndex == MI_TRAFFICLIGHTS_TWOVERTICAL || m_nModelIndex == MI_TRAFFICLIGHTS_VEGAS)
+        m_nModelIndex == MI_TRAFFICLIGHTS_TWOVERTICAL || m_nModelIndex == MI_TRAFFICLIGHTS_TWOVERTICAL ||
+        m_nModelIndex == MI_TRAFFICLIGHTS_TWOVERTICAL || m_nModelIndex == MI_TRAFFICLIGHTS_TWOVERTICAL ||
+        m_nModelIndex == MI_TRAFFICLIGHTS_VEGAS)
     {
         m_nObjectFlags.bLampPostCollision = true;
     }
@@ -326,9 +330,10 @@ void CObject::Init()
     SetNeverGoStatic(false);
 
     m_pControlListNode = NULL;
-    if (GetModelIndex() == MI_SAMSITE || m_nModelIndex == MI_SAMSITE2 || m_nModelIndex == MI_TRAINCROSSING ||
-        m_nModelIndex == miTraincross1 || m_nModelIndex == miMagnoCrane03 || m_nModelIndex == miTwrCraneM02 ||
-        m_nModelIndex == miQuarryCranearm || CGarages::IsModelIndexADoor(m_nModelIndex))
+    // GetModelIndex() in each test: the PS2's beqs have the index second (1b16d4)
+    if (GetModelIndex() == MI_SAMSITE || GetModelIndex() == MI_SAMSITE2 || GetModelIndex() == MI_TRAINCROSSING ||
+        GetModelIndex() == miTraincross1 || GetModelIndex() == miMagnoCrane03 || GetModelIndex() == miTwrCraneM02 ||
+        GetModelIndex() == miQuarryCranearm || CGarages::IsModelIndexADoor(GetModelIndex()))
     {
         AddToControlCodeList();
     }
@@ -1395,12 +1400,9 @@ void CObject::TryToFreeUpTempObjects(int32 num)
     CObjectPool &pObjPool = CPools::GetObjectPool();
     int32 i = pObjPool.GetSize();
 
-    while (i)
+    // the PS2 tests the count and num at the loop's foot (1b57e8)
+    while (i-- && num > 0)
     {
-        i--;
-        if (num <= 0)
-            return;
-
         pObj = pObjPool.GetSlot(i);
         if (pObj)
         {

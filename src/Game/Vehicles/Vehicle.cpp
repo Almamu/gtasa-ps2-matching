@@ -6714,13 +6714,13 @@ void CVehicle::DoHeadLightBeam(int32 lightId, CMatrix &matVehicle, bool8 isRight
         uint8 alpha = col;
         if (i == 2 || i == 3)
             alpha = 0;
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[i], verts[i].x, verts[i].y, verts[i].z);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[i], 255, 255, 255, alpha);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[i], verts[i].x, verts[i].y, verts[i].z);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[i], 255, 255, 255, alpha);
     }
 
     TempBufferVerticesStored = HEADLIGHT_BEAM_NUM_VERTICES;
 
-    if (RwIm3DTransform(TempVertexBuffer.m_3d, HEADLIGHT_BEAM_NUM_VERTICES, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
+    if (RwIm3DTransform(TempVertexBuffer->m_3d, HEADLIGHT_BEAM_NUM_VERTICES, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
     {
         RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
         RwIm3DEnd();

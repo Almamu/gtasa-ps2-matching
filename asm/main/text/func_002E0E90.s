@@ -73,7 +73,7 @@ glabel Render__11CPlaneTrailFf
     /* 1E10F0 002E0F70 06100046 */  mov.s      $f0, $f2
   .L002E0F74:
     /* 1E10F4 002E0F74 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1E10F8 002E0F78 9412858F */  lw         $a1, %gp_rel(D_0066C484)($gp)
+    /* 1E10F8 002E0F78 9412858F */  lw         $a1, %gp_rel(TempVertexBuffer)($gp)
     /* 1E10FC 002E0F7C 01001026 */  addiu      $s0, $s0, 0x1
     /* 1E1100 002E0F80 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1E1104 002E0F84 2138A900 */  addu       $a3, $a1, $t1
@@ -83,7 +83,7 @@ glabel Render__11CPlaneTrailFf
     /* 1E1114 002E0F94 00000544 */  mfc1       $a1, $f0
     /* 1E1118 002E0F98 00000000 */  nop
     /* 1E111C 002E0F9C 0F00E5A0 */  sb         $a1, 0xF($a3)
-    /* 1E1120 002E0FA0 9412858F */  lw         $a1, %gp_rel(D_0066C484)($gp)
+    /* 1E1120 002E0FA0 9412858F */  lw         $a1, %gp_rel(TempVertexBuffer)($gp)
     /* 1E1124 002E0FA4 040006C5 */  lwc1       $f6, 0x4($t0)
     /* 1E1128 002E0FA8 080005C5 */  lwc1       $f5, 0x8($t0)
     /* 1E112C 002E0FAC 000000C5 */  lwc1       $f0, 0x0($t0)
@@ -119,10 +119,10 @@ glabel Render__11CPlaneTrailFf
     /* 1E11A0 002E1020 01000424 */  addiu      $a0, $zero, 0x1
     /* 1E11A4 002E1024 09F84000 */  jalr       $v0
     /* 1E11A8 002E1028 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1E11AC 002E102C 9412848F */  lw         $a0, %gp_rel(D_0066C484)($gp)
+    /* 1E11AC 002E102C 9412848F */  lw         $a0, %gp_rel(TempVertexBuffer)($gp)
     /* 1E11B0 002E1030 2D280002 */  daddu      $a1, $s0, $zero
     /* 1E11B4 002E1034 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1E11B8 002E1038 DCA80D0C */  jal        func_0036A370
+    /* 1E11B8 002E1038 DCA80D0C */  jal        RwIm3DTransform
     /* 1E11BC 002E103C 18000724 */   addiu     $a3, $zero, 0x18
     /* 1E11C0 002E1040 09004010 */  beqz       $v0, .L002E1068
     /* 1E11C4 002E1044 00000000 */   nop
@@ -130,9 +130,9 @@ glabel Render__11CPlaneTrailFf
     /* 1E11CC 002E104C 6000053C */  lui        $a1, %hi(D_005FFB70)
     /* 1E11D0 002E1050 01000424 */  addiu      $a0, $zero, 0x1
     /* 1E11D4 002E1054 40300200 */  sll        $a2, $v0, 1
-    /* 1E11D8 002E1058 22A70D0C */  jal        func_00369C88
+    /* 1E11D8 002E1058 22A70D0C */  jal        RwIm3DRenderIndexedPrimitive
     /* 1E11DC 002E105C 70FBA524 */   addiu     $a1, $a1, %lo(D_005FFB70)
-    /* 1E11E0 002E1060 06A90D0C */  jal        func_0036A418
+    /* 1E11E0 002E1060 06A90D0C */  jal        RwIm3DEnd
     /* 1E11E4 002E1064 00000000 */   nop
   .L002E1068:
     /* 1E11E8 002E1068 2000BFDF */  ld         $ra, 0x20($sp)

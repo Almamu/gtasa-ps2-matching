@@ -18,7 +18,7 @@ glabel func_0065A170
     /* 55A304 0065A184 8400013C */  lui        $at, %hi(D_0083CA80)
     /* 55A308 0065A188 80CA24A0 */  sb         $a0, %lo(D_0083CA80)($at)
     /* 55A30C 0065A18C 0800E003 */  jr         $ra
-    /* 55A310 0065A190 941283AF */   sw        $v1, %gp_rel(D_0066C484)($gp)
+    /* 55A310 0065A190 941283AF */   sw        $v1, %gp_rel(TempVertexBuffer)($gp)
 endlabel func_0065A170
     /* 55A314 0065A194 00000000 */  nop
     /* 55A318 0065A198 00000000 */  nop

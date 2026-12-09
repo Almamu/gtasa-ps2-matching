@@ -95,16 +95,16 @@ void CLines::RenderLineWithClipping(float StartX, float StartY, float StartZ, fl
         EndBlueI = (UInt32)(StartBlue + (EndBlue - StartBlue) * Interp2);
         EndAlphaI = (UInt32)(StartAlpha + (EndAlpha - StartAlpha) * Interp2);
 
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[Segment * 2], StartRedI, StartGreenI, StartBlueI, StartAlphaI);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[Segment * 2], SegmentStartX, SegmentStartY, SegmentStartZ);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[Segment * 2], StartRedI, StartGreenI, StartBlueI, StartAlphaI);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[Segment * 2], SegmentStartX, SegmentStartY, SegmentStartZ);
 
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[Segment * 2 + 1], EndRedI, EndGreenI, EndBlueI, EndAlphaI);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[Segment * 2 + 1], SegmentEndX, SegmentEndY, SegmentEndZ);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[Segment * 2 + 1], EndRedI, EndGreenI, EndBlueI, EndAlphaI);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[Segment * 2 + 1], SegmentEndX, SegmentEndY, SegmentEndZ);
     }
 
     LittleTest();
 
-    if (RwIm3DTransform(TempVertexBuffer.m_3d, 2 * NumSegments, NULL, 0))
+    if (RwIm3DTransform(TempVertexBuffer->m_3d, 2 * NumSegments, NULL, 0))
     {
         RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, LIndices, 2 * NumSegments);
         RwIm3DEnd();

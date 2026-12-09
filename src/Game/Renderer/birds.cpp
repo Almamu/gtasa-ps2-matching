@@ -353,7 +353,7 @@ void CBirds::Render()
                         TempBufferRenderIndexList[TempBufferIndicesStored + C] =
                             TempBufferVerticesStored + BirdIndices[C];
                         TempBufferRenderIndexList[TempBufferIndicesStored + C + BIRD_INDICES_PER_HALF] =
-                            TempBufferVerticesStored + BIRD_VERTICES_PER_HALF + BirdIndices[C];
+                            TempBufferVerticesStored + BirdIndices[C] + BIRD_VERTICES_PER_HALF;
                     }
 
                     Scale = 0.5f;
@@ -388,7 +388,8 @@ void CBirds::Render()
 
                     for (Int32 Vertex = 0; Vertex < BIRD_VERTICES_PER_HALF; Vertex++)
                     {
-                        CVector VtxCoorsOrg, VtxCoors;
+                        // in this order for the PS2's stack slots (4baa20)
+                        CVector VtxCoors, VtxCoorsOrg;
                         UInt8 VertR, VertG, VertB;
 
                         switch (Vertex)
@@ -430,12 +431,12 @@ void CBirds::Render()
                         VtxCoorsOrg.y = YCoors[Vertex];
                         VtxCoors = BirdMat * VtxCoorsOrg;
 
-                        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex], VertR, VertG,
+                        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex], VertR, VertG,
                                             VertB, Opaqueness);
-                        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex], VtxCoors.x,
+                        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex], VtxCoors.x,
                                            VtxCoors.y, VtxCoors.z);
-                        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex], UCoors[Vertex]);
-                        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex], VCoors[Vertex]);
+                        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex], UCoors[Vertex]);
+                        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex], VCoors[Vertex]);
 
                         // the other half: mirrored and a little darker
                         VtxCoorsOrg.x = -VtxCoorsOrg.x;
@@ -444,12 +445,12 @@ void CBirds::Render()
                         VertG *= 0.8f;
                         VertB *= 0.8f;
 
-                        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], VertR, VertG,
+                        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], VertR, VertG,
                                             VertB, Opaqueness);
-                        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], VtxCoors.x,
+                        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], VtxCoors.x,
                                            VtxCoors.y, VtxCoors.z);
-                        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], UCoors[Vertex]);
-                        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], VCoors[Vertex]);
+                        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], UCoors[Vertex]);
+                        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + Vertex + BIRD_VERTICES_PER_HALF], VCoors[Vertex]);
                     }
 
                     TempBufferIndicesStored += 2 * BIRD_INDICES_PER_HALF;

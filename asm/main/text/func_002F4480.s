@@ -405,14 +405,14 @@ glabel Render__13CBulletTracesFv
     /* 1F4BF4 002F4A74 06000046 */  mov.s      $f0, $f0
     /* 1F4BF8 002F4A78 E400A2E7 */  swc1       $f2, 0xE4($sp)
     /* 1F4BFC 002F4A7C E800A1E7 */  swc1       $f1, 0xE8($sp)
-    /* 1F4C00 002F4A80 DCA80D0C */  jal        func_0036A370
+    /* 1F4C00 002F4A80 DCA80D0C */  jal        RwIm3DTransform
     /* 1F4C04 002F4A84 EC00A0E7 */   swc1      $f0, 0xEC($sp)
     /* 1F4C08 002F4A88 07004010 */  beqz       $v0, .L002F4AA8
     /* 1F4C0C 002F4A8C 03000424 */   addiu     $a0, $zero, 0x3
     /* 1F4C10 002F4A90 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 1F4C14 002F4A94 22A70D0C */  jal        func_00369C88
+    /* 1F4C14 002F4A94 22A70D0C */  jal        RwIm3DRenderIndexedPrimitive
     /* 1F4C18 002F4A98 0C000624 */   addiu     $a2, $zero, 0xC
-    /* 1F4C1C 002F4A9C 06A90D0C */  jal        func_0036A418
+    /* 1F4C1C 002F4A9C 06A90D0C */  jal        RwIm3DEnd
     /* 1F4C20 002F4AA0 00000000 */   nop
     /* 1F4C24 002F4AA4 00000000 */  nop
   .L002F4AA8:

@@ -1274,15 +1274,16 @@ void CFont::SetColor(CRGBA Color)
 
 void CFont::SetFontStyle(uint8 NewStyle)
 {
+    // the PS2 tests the spaceage style first (2a8ae4): its case comes last
     switch (NewStyle)
     {
-    case FO_FONT_STYLE_SPACEAGE:
-        Details.Style = FO_FONT_STYLE_BANK;
-        Details.ExtraFont = SUBFONT_LETTERS_ONLY;
-        break;
     case FO_FONT_STYLE_HEADING:
         Details.Style = FO_FONT_STYLE_STANDARD;
         Details.ExtraFont = SUBFONT_STANDARD;
+        break;
+    case FO_FONT_STYLE_SPACEAGE:
+        Details.Style = FO_FONT_STYLE_BANK;
+        Details.ExtraFont = SUBFONT_LETTERS_ONLY;
         break;
     default:
         Details.Style = NewStyle;

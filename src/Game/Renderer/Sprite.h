@@ -7,8 +7,10 @@
 #include "color.h"
 
 // The shared immediate-mode buffers' sizes. Names ours, not the original's (unconfirmed)
-#define TEMPBUFFERVERTSIZE 2048
-#define TEMPBUFFERINDEXSIZE 4096
+// the PS2's: CShinyTexts::Render flushes at 512 - 63 vertices and 1024 - 63 indices (2f605c, 2f606c); the index list
+// is 0x800 bytes (836280) and the vertex buffer 0x6000 (836a80: 1536 2D vertices)
+#define TEMPBUFFERVERTSIZE 512
+#define TEMPBUFFERINDEXSIZE 1024
 // the 2D half is 1536 vertices in the exe (TempVertexBuffer c4d958-c6a158, its m_2d at c5f958), where Android's has
 // TEMPBUFFERVERTSIZE; CSprite2d's buffer is full at 1532. Name ours (real name unknown)
 #define TEMPBUFFER2DVERTSIZE 1536
@@ -28,14 +30,17 @@
 // CalcHorizonCoors: the point on the horizon is this far ahead of the camera, at sea level. Real name unknown
 #define SPRITE_HORIZON_DIST 3000.0f  // real name unknown
 
-typedef struct
+// On the PS2 both are pointers, read through $gp: the vertex buffer's (0x66c484) is set by a static initializer of the
+// PS2's sprite buffer file (65a170, to its array at 836a80), the 2D and 3D vertices starting at the same address
+// (FlushSpriteBuffer and CRope::Render pass the pointer itself); the index list's (0x667d3c) points at 836280
+typedef union
 {
     RwIm3DVertex m_3d[TEMPBUFFERVERTSIZE];
     RwIm2DVertex m_2d[TEMPBUFFER2DVERTSIZE];
 } VertexBuffer;
 
-extern VertexBuffer TempVertexBuffer;
-extern RwImVertexIndex TempBufferRenderIndexList[TEMPBUFFERINDEXSIZE];
+extern VertexBuffer *TempVertexBuffer;
+extern RwImVertexIndex *TempBufferRenderIndexList;
 extern Int32 TempBufferIndicesStored;
 extern Int32 TempBufferVerticesStored;
 

@@ -1028,8 +1028,8 @@ void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos,
                 posBot = posTop + topToBot * 100.0f;
             }
 
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored], posTop.x, posTop.y, posTop.z);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], posBot.x, posBot.y, posBot.z);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], posTop.x, posTop.y, posTop.z);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], posBot.x, posBot.y, posBot.z);
 
             float alphaTop = (0.1f + CCustomBuildingDNPipeline::GetDNBalanceParam() * 0.15f);
             float alphaBot = 0.0f;
@@ -1072,13 +1072,13 @@ void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos,
         for (int32 i = 0; i < TempBufferVerticesStored; i++)
         {
             float colMult = vertexAlphas[i] * vertexAlphaMults[i] / maxAlphaMult;
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[i], (UInt8)(colMult * 200.0f), (UInt8)(colMult * 200.0f),
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[i], (UInt8)(colMult * 200.0f), (UInt8)(colMult * 200.0f),
                                 (UInt8)(colMult * 255.0f), 0);
         }
 
         if (TempBufferIndicesStored > 0)
         {
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL,
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL,
                                 rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);

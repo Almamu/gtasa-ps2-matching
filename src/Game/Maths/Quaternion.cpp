@@ -4,21 +4,51 @@
 #include "../../Game/Audio/AEUserRadioTrackManager.h"
 #include "Quaternion.h"
 
-void CQuaternion::Get(RwMatrix *pmat) const
+// Hand-written on the PS2 (1075a0), as CMatrix::SetRotate (10f310) with the RwMatrix's columns
+asm void CQuaternion::Get(RwMatrix *pmat) const
 {
-    float x2 = x + x, y2 = y + y, z2 = z + z;
-    float xx = x * x2, xy = x * y2, xz = x * z2;
-    float yy = y * y2, yz = y * z2, zz = z * z2;
-    float wx = w * x2, wy = w * y2, wz = w * z2;
-    pmat->right.x = 1.0f - (yy + zz);
-    pmat->up.x = xy - wz;
-    pmat->at.x = xz + wy;
-    pmat->right.y = xy + wz;
-    pmat->up.y = 1.0f - (xx + zz);
-    pmat->at.y = yz - wx;
-    pmat->right.z = xz - wy;
-    pmat->up.z = yz + wx;
-    pmat->at.z = 1.0f - (xx + yy);
+    .set noreorder
+    lwc1 f1, 0x0(a0)
+    lwc1 f2, 0x4(a0)
+    lwc1 f3, 0x8(a0)
+    lwc1 f4, 0xC(a0)
+    add.s f5, f1, f1
+    add.s f6, f2, f2
+    add.s f7, f3, f3
+    lui t0, 0x3f80
+    mtc1 t0, f8
+    mula.s f8, f8
+    msuba.s f2, f6
+    msub.s f9, f3, f7
+    mula.s f1, f6
+    msub.s f10, f4, f7
+    mula.s f1, f7
+    madd.s f11, f4, f6
+    swc1 f9, 0x0(a1)
+    swc1 f10, 0x10(a1)
+    swc1 f11, 0x20(a1)
+    mula.s f1, f6
+    madd.s f9, f4, f7
+    mula.s f8, f8
+    msuba.s f1, f5
+    msub.s f10, f3, f7
+    mula.s f2, f7
+    msub.s f11, f4, f5
+    swc1 f9, 0x4(a1)
+    swc1 f10, 0x14(a1)
+    swc1 f11, 0x24(a1)
+    mula.s f1, f7
+    msub.s f9, f4, f6
+    mula.s f2, f7
+    madd.s f10, f4, f5
+    mula.s f8, f8
+    msuba.s f1, f5
+    msub.s f11, f2, f6
+    swc1 f9, 0x8(a1)
+    swc1 f10, 0x18(a1)
+    swc1 f11, 0x28(a1)
+    jr ra
+    nop
 }
 
 void CQuaternion::Get(float *pax, float *pay, float *paz) const
@@ -83,10 +113,10 @@ void CQuaternion::Slerp(const CQuaternion &quatStart, const CQuaternion &quatEnd
             fBeta = CMaths::Sin((1.0f - fInterpValue) * fTheta) * fOOSinTheta;
             fAlpha = CMaths::Sin(fInterpValue * fTheta) * fOOSinTheta;
         }
-        x = fBeta * quatStart.x + fAlpha * quatEnd.x;
-        y = fBeta * quatStart.y + fAlpha * quatEnd.y;
-        z = fBeta * quatStart.z + fAlpha * quatEnd.z;
-        w = fBeta * quatStart.w + fAlpha * quatEnd.w;
+        // the PS2 blends the two on VU0 (1076fc), the weights going through the stack to GPRs
+        asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tqmtc2.ni %2, $vf3\n\tqmtc2.ni %3, $vf4\n\t"
+                     "vmulax.xyzw $ACC, $vf1, $vf4x\n\tvmaddx.xyzw $vf1, $vf2, $vf3x\n\tsqc2 $vf1, 0(%4)"
+                     : : "r"(&quatStart), "r"(&quatEnd), "r"(*(int32 *)&fAlpha), "r"(*(int32 *)&fBeta), "r"(this) : "memory");
     }
 }
 

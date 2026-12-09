@@ -1172,11 +1172,11 @@ void CWeather::RenderRainStreaks()
         ShiftRandom.y = CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
         ShiftRandom.z = CGeneral::GetRandomNumberInRange(-0.1f, 0.1f);
 
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored], 210, 210, 230, rainAlpha[i]);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored], ShiftRandom.x + xCoor[i],
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], 210, 210, 230, rainAlpha[i]);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], ShiftRandom.x + xCoor[i],
                            ShiftRandom.y + yCoor[i], ShiftRandom.z + zCoor[i]);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 210, 210, 230, rainAlpha[i] / 2);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], x + ShiftRandom.x, y + ShiftRandom.y,
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 210, 210, 230, rainAlpha[i] / 2);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], x + ShiftRandom.x, y + ShiftRandom.y,
                            z + ySize + ShiftRandom.z);
 
         TempBufferVerticesStored += 2;
@@ -1202,7 +1202,7 @@ void CWeather::RenderRainStreaks()
         RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
 
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXXYZ))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXXYZ))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();

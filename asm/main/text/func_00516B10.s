@@ -22,7 +22,7 @@ glabel func_00516B10
     /* 416CB0 00516B30 03000010 */  b          .L00516B40
     /* 416CB4 00516B34 00000000 */   nop
   .L00516B38:
-    /* 416CB8 00516B38 2C47040C */  jal        func_00111CB0
+    /* 416CB8 00516B38 2C47040C */  jal        RestoreLightsForInfraredVisionHeatObjects__Fv
     /* 416CBC 00516B3C 00000000 */   nop
   .L00516B40:
     /* 416CC0 00516B40 0000BFDF */  ld         $ra, 0x0($sp)

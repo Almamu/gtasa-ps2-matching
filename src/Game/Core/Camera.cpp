@@ -4772,21 +4772,22 @@ void CCamera::DontProcessObbeCinemaCamera()
     bDidWeProcessAnyCinemaCam = false;
 }
 
+// the PS2's fixed screen size (21a770), here and in the borders
 void CCamera::GetScreenRect(CRect &rect)
 {
     rect.left = 0.0f;
-    rect.right = RsGlobal.screenWidth;
+    rect.right = SCREEN_WIDTH;
     if (m_WideScreenOn)
     {
-        rect.top = m_ScreenReductionPercentage / 100.0f * (RsGlobal.screenHeight / 2) -
-                   WIDESCREEN_TOP_RAISE * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
-        rect.bottom = RsGlobal.screenHeight - m_ScreenReductionPercentage / 100.0f * (RsGlobal.screenHeight / 2) -
-                      WIDESCREEN_BOTTOM_RAISE * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+        rect.top = m_ScreenReductionPercentage / 100.0f * (SCREEN_HEIGHT / 2) -
+                   WIDESCREEN_TOP_RAISE * (SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
+        rect.bottom = SCREEN_HEIGHT - m_ScreenReductionPercentage / 100.0f * (SCREEN_HEIGHT / 2) -
+                      WIDESCREEN_BOTTOM_RAISE * (SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
     }
     else
     {
         rect.top = 0.0f;
-        rect.bottom = RsGlobal.screenHeight;
+        rect.bottom = SCREEN_HEIGHT;
     }
 }
 
@@ -4803,8 +4804,8 @@ void CCamera::DrawBordersForWideScreen()
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
 
-    CSprite2d::DrawRect(CRect(-5.0f, screenRect.top, RsGlobal.screenWidth + 5, -5.0f), CRGBA(0, 0, 0, 255));
-    CSprite2d::DrawRect(CRect(-5.0f, RsGlobal.screenHeight + 5, RsGlobal.screenWidth + 5, screenRect.bottom),
+    CSprite2d::DrawRect(CRect(-5.0f, screenRect.top, SCREEN_WIDTH + 5, -5.0f), CRGBA(0, 0, 0, 255));
+    CSprite2d::DrawRect(CRect(-5.0f, SCREEN_HEIGHT + 5, SCREEN_WIDTH + 5, screenRect.bottom),
                         CRGBA(0, 0, 0, 255));
 }
 

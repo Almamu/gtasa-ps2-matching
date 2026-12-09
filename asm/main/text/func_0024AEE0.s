@@ -17,7 +17,7 @@ glabel func_0024AEE0
     /* 14B070 0024AEF0 00000000 */   nop
     /* 14B074 0024AEF4 00000000 */  nop
   .L0024AEF8:
-    /* 14B078 0024AEF8 C8B08293 */  lbu        $v0, %gp_rel(D_006662B8)($gp)
+    /* 14B078 0024AEF8 C8B08293 */  lbu        $v0, %gp_rel(bSniperAimWithRightStick__4CPad)($gp)
     /* 14B07C 0024AEFC 04004010 */  beqz       $v0, .L0024AF10
     /* 14B080 0024AF00 00000000 */   nop
     /* 14B084 0024AF04 04008284 */  lh         $v0, 0x4($a0)
@@ -27,7 +27,7 @@ glabel func_0024AEE0
     /* 14B090 0024AF10 00008284 */  lh         $v0, 0x0($a0)
     /* 14B094 0024AF14 04008484 */  lh         $a0, 0x4($a0)
   .L0024AF18:
-    /* 14B098 0024AF18 CC078393 */  lbu        $v1, %gp_rel(D_0066B9BC)($gp)
+    /* 14B098 0024AF18 CC078393 */  lbu        $v1, %gp_rel(bSniperAllowMovement__4CPad)($gp)
     /* 14B09C 0024AF1C 14006010 */  beqz       $v1, .L0024AF70
     /* 14B0A0 0024AF20 00000000 */   nop
     /* 14B0A4 0024AF24 1E00A010 */  beqz       $a1, .L0024AFA0

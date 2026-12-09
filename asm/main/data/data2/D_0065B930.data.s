@@ -50,7 +50,7 @@ dlabel __vt__5CBoat
     /* 55BB50 0065B9D0 C0221600 */ .word func_001622C0
     /* 55BB54 0065B9D4 E0221600 */ .word func_001622E0
     /* 55BB58 0065B9D8 F0221600 */ .word func_001622F0
-    /* 55BB5C 0065B9DC 70161600 */ .word func_00161670
+    /* 55BB5C 0065B9DC 70161600 */ .word BlowUpCar__5CBoatFP7CEntityUc
     /* 55BB60 0065B9E0 00231600 */ .word func_00162300
     /* 55BB64 0065B9E4 10231600 */ .word func_00162310
     /* 55BB68 0065B9E8 C0E01200 */ .word Shutdown__10CExplosionFv

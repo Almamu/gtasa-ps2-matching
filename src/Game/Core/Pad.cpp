@@ -681,13 +681,14 @@ Int16 CPad::CarGunJustDown()
     case 0:
     case 1:
     case 2:
-        if (NewState.ButtonCircle && !OldState.ButtonCircle)
+        // the JustDown inlines: the PS2 works out each as a bool (2498f0)
+        if (ButtonCircleJustDown())
             return 1;
         if (!bDisablePlayerFireWeaponWithL1 && LeftShoulder1JustDown())
             return 2;
         break;
     case 3:
-        if (NewState.RightShoulder1 && !OldState.RightShoulder1)
+        if (RightShoulder1JustDown())
             return 1;
         break;
     }
@@ -1134,16 +1135,26 @@ Int16 CPad::GetDisplayVitalStats(CPed *pPed)
     if (bDisablePlayerDisplayVitalStats)
         return 0;
 
+    // the PS2's: a test of its own for each task, and a switch on the mode tested 2, 3, 1, 0 (24aa58)
     bool bHasGun = false;
-    if (pPed && (pPed->GetPedIntelligence()->GetTaskUseGun() ||
-                 (pPed->GetPedIntelligence()->GetTaskActiveSimplest() &&
-                  pPed->GetPedIntelligence()->GetTaskActiveSimplest()->GetTaskType() == CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY)))
-        bHasGun = true;
-
-    Int32 M = Mode;
-    if (M >= 0 && M <= 3 && !bHasGun)
+    if (pPed)
     {
-        return LeftShoulder1Down();
+        if (pPed->GetPedIntelligence()->GetTaskUseGun())
+            bHasGun = true;
+        else if (pPed->GetPedIntelligence()->GetTaskActiveSimplest() &&
+                 pPed->GetPedIntelligence()->GetTaskActiveSimplest()->GetTaskType() == CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY)
+            bHasGun = true;
+    }
+
+    switch (Mode)
+    {
+    case 0:
+    case 1:
+    case 3:
+    case 2:
+        if (!bHasGun)
+            return LeftShoulder1Down();
+        break;
     }
 
     return 0;
@@ -1390,13 +1401,14 @@ Int16 CPad::SniperModeLookUpDown(CPed *pPed)
 }
 
 // not in Android's source: from this binary. The stick the ped walks with while aiming in first person, the one
-// SniperModeLookLeftRight doesn't look with, when he may move (or the mouse aims) and isn't attached to anything
+// SniperModeLookLeftRight doesn't look with, when he may move and isn't attached to anything (the PS2 has no mouse
+// test here or in AimWeaponLeftRight/UpDown: 24b0b8, 24b478)
 Int16 CPad::SniperModeMoveLeftRight(CPed *pPed)
 {
     if (DisablePlayerControls)
         return 0;
     Int16 Stick = 0;
-    if (bSniperAllowMovement || CCamera::m_bUseMouse3rdPerson)
+    if (bSniperAllowMovement)
     {
         if (pPed && pPed->m_pAttachToEntity)
             Stick = 0;
@@ -1414,7 +1426,7 @@ Int16 CPad::SniperModeMoveUpDown(CPed *pPed)
     if (DisablePlayerControls)
         return 0;
     Int16 Stick = 0;
-    if (bSniperAllowMovement || CCamera::m_bUseMouse3rdPerson)
+    if (bSniperAllowMovement)
     {
         if (pPed && pPed->m_pAttachToEntity)
             Stick = 0;
@@ -1480,12 +1492,12 @@ Int16 CPad::AimWeaponLeftRight(CPed *pPed)
     Int16 RightStick = NewState.RightStickX;
     Int16 LeftStick = NewState.LeftStickX;
 
-    if (!CCamera::m_bUseMouse3rdPerson && pPed &&
+    if (pPed &&
         (pPed->m_pAttachToEntity ||
          (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle && pPed->m_pMyVehicle->pDriver != pPed)))
     {
-        float fLeft = fabs((float)LeftStick);
-        float fRight = fabs((float)RightStick);
+        float fLeft = CMaths::Abs((float)LeftStick);
+        float fRight = CMaths::Abs((float)RightStick);
         if (fLeft > fRight)
             RightStick = LeftStick;
     }
@@ -1501,12 +1513,12 @@ Int16 CPad::AimWeaponUpDown(CPed *pPed)
     Int16 RightStick = NewState.RightStickY;
     Int16 LeftStick = NewState.LeftStickY;
 
-    if (!CCamera::m_bUseMouse3rdPerson && pPed &&
+    if (pPed &&
         (pPed->m_pAttachToEntity ||
          (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle && pPed->m_pMyVehicle->pDriver != pPed)))
     {
-        float fLeft = fabs((float)LeftStick);
-        float fRight = fabs((float)RightStick);
+        float fLeft = CMaths::Abs((float)LeftStick);
+        float fRight = CMaths::Abs((float)RightStick);
         if (fLeft > fRight)
             RightStick = LeftStick;
     }

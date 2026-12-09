@@ -350,13 +350,13 @@ glabel func_002EDD30
     /* 1EE390 002EE210 7006A727 */  addiu      $a3, $sp, 0x670
     /* 1EE394 002EE214 2807A2AF */  sw         $v0, 0x728($sp)
     /* 1EE398 002EE218 B006A627 */  addiu      $a2, $sp, 0x6B0
-    /* 1EE39C 002EE21C 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
+    /* 1EE39C 002EE21C 540180AF */  sw         $zero, %gp_rel(TempBufferIndicesStored)($gp)
     /* 1EE3A0 002EE220 1007A527 */  addiu      $a1, $sp, 0x710
     /* 1EE3A4 002EE224 C2420546 */  mul.s      $f11, $f8, $f5
     /* 1EE3A8 002EE228 7000013C */  lui        $at, %hi(D_007068E0)
     /* 1EE3AC 002EE22C E0682390 */  lbu        $v1, %lo(D_007068E0)($at)
     /* 1EE3B0 002EE230 7007A427 */  addiu      $a0, $sp, 0x770
-    /* 1EE3B4 002EE234 580180AF */  sw         $zero, %gp_rel(D_0066B348)($gp)
+    /* 1EE3B4 002EE234 580180AF */  sw         $zero, %gp_rel(TempBufferVerticesStored)($gp)
     /* 1EE3B8 002EE238 4806AAE7 */  swc1       $f10, 0x648($sp)
     /* 1EE3BC 002EE23C A807A9C7 */  lwc1       $f9, 0x7A8($sp)
     /* 1EE3C0 002EE240 4806A5C7 */  lwc1       $f5, 0x648($sp)
@@ -505,7 +505,7 @@ glabel func_002EDD30
     /* 1EE5FC 002EE47C 7407A1E7 */  swc1       $f1, 0x774($sp)
     /* 1EE600 002EE480 7007A0E7 */  swc1       $f0, 0x770($sp)
     /* 1EE604 002EE484 0000A3FF */  sd         $v1, 0x0($sp)
-    /* 1EE608 002EE488 60B60B0C */  jal        func_002ED980
+    /* 1EE608 002EE488 60B60B0C */  jal        SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
     /* 1EE60C 002EE48C 0800ACFF */   sd        $t4, 0x8($sp)
     /* 1EE610 002EE490 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 1EE614 002EE494 6405A0AF */  sw         $zero, 0x564($sp)
@@ -676,7 +676,7 @@ glabel func_002EDD30
     /* 1EE8A8 002EE728 F805A0E7 */  swc1       $f0, 0x5F8($sp)
     /* 1EE8AC 002EE72C 3806A1E7 */  swc1       $f1, 0x638($sp)
     /* 1EE8B0 002EE730 0000A9FF */  sd         $t1, 0x0($sp)
-    /* 1EE8B4 002EE734 60B60B0C */  jal        func_002ED980
+    /* 1EE8B4 002EE734 60B60B0C */  jal        SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
     /* 1EE8B8 002EE738 0800AAFF */   sd        $t2, 0x8($sp)
     /* 1EE8BC 002EE73C 993E023C */  lui        $v0, (0x3E99999A >> 16)
     /* 1EE8C0 002EE740 E403A0AF */  sw         $zero, 0x3E4($sp)
@@ -879,7 +879,7 @@ glabel func_002EDD30
     /* 1EEBD4 002EEA54 AE07A293 */  lbu        $v0, 0x7AE($sp)
     /* 1EEBD8 002EEA58 0800A2FF */  sd         $v0, 0x8($sp)
     /* 1EEBDC 002EEA5C AC07AB93 */  lbu        $t3, 0x7AC($sp)
-    /* 1EEBE0 002EEA60 60B60B0C */  jal        func_002ED980
+    /* 1EEBE0 002EEA60 60B60B0C */  jal        SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
     /* 1EEBE4 002EEA64 F004A427 */   addiu     $a0, $sp, 0x4F0
     /* 1EEBE8 002EEA68 9807A0C7 */  lwc1       $f0, 0x798($sp)
     /* 1EEBEC 002EEA6C 003F033C */  lui        $v1, (0x3F000000 >> 16)
@@ -1092,7 +1092,7 @@ glabel func_002EDD30
     /* 1EEF28 002EEDA8 7403A1E7 */  swc1       $f1, 0x374($sp)
     /* 1EEF2C 002EEDAC 7003A0E7 */  swc1       $f0, 0x370($sp)
     /* 1EEF30 002EEDB0 0000A9FF */  sd         $t1, 0x0($sp)
-    /* 1EEF34 002EEDB4 60B60B0C */  jal        func_002ED980
+    /* 1EEF34 002EEDB4 60B60B0C */  jal        SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
     /* 1EEF38 002EEDB8 0800AAFF */   sd        $t2, 0x8($sp)
     /* 1EEF3C 002EEDBC 99BE023C */  lui        $v0, (0xBE99999A >> 16)
     /* 1EEF40 002EEDC0 4000A0AF */  sw         $zero, 0x40($sp)
@@ -1305,9 +1305,9 @@ glabel func_002EDD30
     /* 1EF27C 002EF0FC AC07A893 */  lbu        $t0, 0x7AC($sp)
     /* 1EF280 002EF100 AD07A993 */  lbu        $t1, 0x7AD($sp)
     /* 1EF284 002EF104 AE07AA93 */  lbu        $t2, 0x7AE($sp)
-    /* 1EF288 002EF108 60B60B0C */  jal        func_002ED980
+    /* 1EF288 002EF108 60B60B0C */  jal        SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
     /* 1EF28C 002EF10C 2D580001 */   daddu     $t3, $t0, $zero
-    /* 1EF290 002EF110 2CD70B0C */  jal        func_002F5CB0
+    /* 1EF290 002EF110 2CD70B0C */  jal        RenderOutGeometryBuffer__13CBrightLightsFv
     /* 1EF294 002EF114 00000000 */   nop
     /* 1EF298 002EF118 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1EF29C 002EF11C 2800BAC7 */  lwc1       $f26, 0x28($sp)

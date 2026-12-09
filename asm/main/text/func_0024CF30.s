@@ -512,7 +512,7 @@ glabel ApplySpeed__9CPhysicalFv
     /* 14D80C 0024D68C 46100046 */  mov.s      $f1, $f2
     /* 14D810 0024D690 8400A2E7 */  swc1       $f2, 0x84($sp)
     /* 14D814 0024D694 4400A1E7 */  swc1       $f1, 0x44($sp)
-    /* 14D818 0024D698 BC5E090C */  jal        func_00257AF0
+    /* 14D818 0024D698 BC5E090C */  jal        ApplyFriction__9CPhysicalFfR9CColPoint
     /* 14D81C 0024D69C 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 14D820 0024D6A0 36002392 */  lbu        $v1, 0x36($s1)
     /* 14D824 0024D6A4 04000224 */  addiu      $v0, $zero, 0x4

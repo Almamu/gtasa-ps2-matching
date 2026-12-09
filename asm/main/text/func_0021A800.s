@@ -30,7 +30,7 @@ glabel func_0021A800
     /* 11A9C4 0021A844 20008046 */  cvt.s.w    $f0, $f0
     /* 11A9C8 0021A848 000001E6 */  swc1       $f1, 0x0($s0)
     /* 11A9CC 0021A84C 6800A0E7 */  swc1       $f0, 0x68($sp)
-    /* 11A9D0 0021A850 DC69080C */  jal        func_0021A770
+    /* 11A9D0 0021A850 DC69080C */  jal        GetScreenRect__7CCameraFR5CRect
     /* 11A9D4 0021A854 000040E6 */   swc1      $f0, 0x0($s2)
     /* 11A9D8 0021A858 9000238E */  lw         $v1, 0x90($s1)
     /* 11A9DC 0021A85C 04006010 */  beqz       $v1, .L0021A870

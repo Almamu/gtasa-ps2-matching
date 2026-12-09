@@ -72,7 +72,9 @@ void CAnimBlendAssocGroup::CreateAssociations(const char *pAnimBlockName)
 {
     int32 i;
 
-    DestroyAssociations();
+    // the PS2 tests the array before each of these calls (10b140, 10b5b0)
+    if (m_aAssociationArray)
+        DestroyAssociations();
 
     m_pAnimBlock = CAnimManager::GetAnimationBlock(pAnimBlockName);
     m_aAssociationArray = new CAnimBlendStaticAssociation[m_pAnimBlock->m_numAnims];
@@ -197,7 +199,8 @@ void CAnimBlendAssocGroup::CreateAssociations(const char *pAnimBlockName, RpClum
 void CAnimBlendAssocGroup::CreateAssociations(const char *pAnimBlockName, RpClump *pClump, const char **ppRequiredAnims,
                                               int32 num)
 {
-    DestroyAssociations();
+    if (m_aAssociationArray)
+        DestroyAssociations();
 
     m_pAnimBlock = CAnimManager::GetAnimationBlock(pAnimBlockName);
     m_aAssociationArray = new CAnimBlendStaticAssociation[num];

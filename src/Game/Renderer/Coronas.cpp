@@ -88,7 +88,7 @@ void CCoronas::RenderOutGeometryBufferForReflections()
     {
         LittleTest();
 
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();
@@ -657,29 +657,29 @@ void CCoronas::RenderSunReflection()
             TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 3;
             TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 1;
 
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], SunOffset.x + 30.0f * CamFront.y,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], SunOffset.x + 30.0f * CamFront.y,
                                SunOffset.y - 30.0f * CamFront.x, SunOffset.z);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], SunOffset.x - 30.0f * CamFront.y,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], SunOffset.x - 30.0f * CamFront.y,
                                SunOffset.y + 30.0f * CamFront.x, SunOffset.z);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2],
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2],
                                SunOffset.x + 60.0f * CamFront.x + 30.0f * CamFront.y,
                                SunOffset.y + 60.0f * CamFront.y - 30.0f * CamFront.x, SunOffset.z);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], Red, Green, Blue, 255);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3],
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], Red, Green, Blue, 255);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3],
                                SunOffset.x + 60.0f * CamFront.x - 30.0f * CamFront.y,
                                SunOffset.y + 60.0f * CamFront.y + 30.0f * CamFront.x, SunOffset.z);
 
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 1.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 1.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 1.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 0.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 0.5f);
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 1.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 0.5f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 1.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 1.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 1.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 0.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 0.5f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 1.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 0.5f);
 
             TempBufferIndicesStored += 6;
             TempBufferVerticesStored += 4;
@@ -698,19 +698,19 @@ void CCoronas::RenderSunReflection()
                 TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 1;
                 TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored - 1;
 
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], Red, Green, Blue, 255);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0],
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], Red, Green, Blue, 255);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0],
                                    SunOffset.x + Distance * CamFront.x + SideDistance * CamFront.y,
                                    SunOffset.y + Distance * CamFront.y - SideDistance * CamFront.x, SunOffset.z);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], Red, Green, Blue, 255);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1],
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], Red, Green, Blue, 255);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1],
                                    SunOffset.x + Distance * CamFront.x - SideDistance * CamFront.y,
                                    SunOffset.y + Distance * CamFront.y + SideDistance * CamFront.x, SunOffset.z);
 
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.0f);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 0.5f);
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 1.0f);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 0.5f);
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.0f);
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 0.5f);
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 1.0f);
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 0.5f);
                 TempBufferIndicesStored += 6;
                 TempBufferVerticesStored += 2;
             }
@@ -724,7 +724,7 @@ void CCoronas::RenderSunReflection()
             RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCoronaTexture[CORONATYPE_HEADLIGHTLINE]));
 
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
                 RwIm3DEnd();

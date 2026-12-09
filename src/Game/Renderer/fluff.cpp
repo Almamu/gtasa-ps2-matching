@@ -131,8 +131,8 @@ void CPlaneTrail::Render(float WeatherAlpha)
                 // MIN, not CMaths::Min: libGTASA's DWARF has no inlined call here, and row 2416 has the conversion,
                 // subtract, divide and vmin at one column (24)
                 Alpha2 = Alpha * MIN(1.0f, (30000.0f - Age) / 10000.0f);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[PointsOnLine], 255, 255, 255, Alpha2);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[PointsOnLine], aPoints[Segment].x, aPoints[Segment].y,
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[PointsOnLine], 255, 255, 255, Alpha2);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[PointsOnLine], aPoints[Segment].x, aPoints[Segment].y,
                                    aPoints[Segment].z);
                 PointsOnLine++;
             }
@@ -145,7 +145,7 @@ void CPlaneTrail::Render(float WeatherAlpha)
             RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
 
-            if (RwIm3DTransform(TempVertexBuffer.m_3d, PointsOnLine, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, PointsOnLine, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, TrailIndices, PointsOnLine * 2 - 2);
                 RwIm3DEnd();

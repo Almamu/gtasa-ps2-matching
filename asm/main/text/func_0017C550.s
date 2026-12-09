@@ -403,8 +403,8 @@ glabel func_0017C550
     /* 7CCC0 0017CB40 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 7CCC4 0017CB44 0C000224 */  addiu      $v0, $zero, 0xC
     /* 7CCC8 0017CB48 FF000432 */  andi       $a0, $s0, 0xFF
-    /* 7CCCC 0017CB4C 580180AF */  sw         $zero, %gp_rel(D_0066B348)($gp)
-    /* 7CCD0 0017CB50 540182AF */  sw         $v0, %gp_rel(D_0066B344)($gp)
+    /* 7CCCC 0017CB4C 580180AF */  sw         $zero, %gp_rel(TempBufferVerticesStored)($gp)
+    /* 7CCD0 0017CB50 540182AF */  sw         $v0, %gp_rel(TempBufferIndicesStored)($gp)
     /* 7CCD4 0017CB54 2D380000 */  daddu      $a3, $zero, $zero
     /* 7CCD8 0017CB58 4002A3A3 */  sb         $v1, 0x240($sp)
     /* 7CCDC 0017CB5C 3C02A3A3 */  sb         $v1, 0x23C($sp)

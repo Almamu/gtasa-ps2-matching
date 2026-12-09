@@ -140,15 +140,15 @@ glabel Render__27CRegisteredMotionBlurStreakFv
     /* 1F5418 002F5298 04000524 */  addiu      $a1, $zero, 0x4
     /* 1F541C 002F529C 40AE8424 */  addiu      $a0, $a0, %lo(D_0081AE40)
     /* 1F5420 002F52A0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F5424 002F52A4 DCA80D0C */  jal        func_0036A370
+    /* 1F5424 002F52A4 DCA80D0C */  jal        RwIm3DTransform
     /* 1F5428 002F52A8 01000724 */   addiu     $a3, $zero, 0x1
     /* 1F542C 002F52AC 08004010 */  beqz       $v0, .L002F52D0
     /* 1F5430 002F52B0 8200053C */   lui       $a1, %hi(D_0081AE20)
     /* 1F5434 002F52B4 03000424 */  addiu      $a0, $zero, 0x3
     /* 1F5438 002F52B8 20AEA524 */  addiu      $a1, $a1, %lo(D_0081AE20)
-    /* 1F543C 002F52BC 22A70D0C */  jal        func_00369C88
+    /* 1F543C 002F52BC 22A70D0C */  jal        RwIm3DRenderIndexedPrimitive
     /* 1F5440 002F52C0 0C000624 */   addiu     $a2, $zero, 0xC
-    /* 1F5444 002F52C4 06A90D0C */  jal        func_0036A418
+    /* 1F5444 002F52C4 06A90D0C */  jal        RwIm3DEnd
     /* 1F5448 002F52C8 00000000 */   nop
     /* 1F544C 002F52CC 00000000 */  nop
   .L002F52D0:

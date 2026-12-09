@@ -515,7 +515,7 @@ void CVehicleRecording::RenderLineSegment(Int32 &PointsStored)
             TempBufferRenderIndexList[C * 2 + 1] = C + 1;
         }
 
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, PointsStored, NULL, 0))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, PointsStored, NULL, 0))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, TempBufferRenderIndexList, PointsStored * 2 - 2);
             RwIm3DEnd();

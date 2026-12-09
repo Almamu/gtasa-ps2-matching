@@ -1219,36 +1219,36 @@ void CWaterLevel::PreRenderWater()
 
 void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY, float MaxY)
 {
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], MinX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], MinY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0],
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], MinX * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], MinY * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0],
                        (BlockX + MinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                        (BlockY + MinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], WATER_SEABED_GREY, WATER_SEABED_GREY,
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], WATER_SEABED_GREY, WATER_SEABED_GREY,
                         WATER_SEABED_GREY, 255);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], MinX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], MaxY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1],
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], MinX * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], MaxY * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1],
                        (BlockX + MinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                        (BlockY + MaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], WATER_SEABED_GREY, WATER_SEABED_GREY,
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], WATER_SEABED_GREY, WATER_SEABED_GREY,
                         WATER_SEABED_GREY, 255);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], MaxX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], MinY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2],
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], MaxX * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], MinY * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2],
                        (BlockX + MaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                        (BlockY + MinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], WATER_SEABED_GREY, WATER_SEABED_GREY,
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], WATER_SEABED_GREY, WATER_SEABED_GREY,
                         WATER_SEABED_GREY, 255);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], MaxX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], MaxY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3],
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], MaxX * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], MaxY * WATER_SEABED_TEXTURE_SCALE);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3],
                        (BlockX + MaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                        (BlockY + MaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], WATER_SEABED_GREY, WATER_SEABED_GREY,
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], WATER_SEABED_GREY, WATER_SEABED_GREY,
                         WATER_SEABED_GREY, 255);
 
     TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
@@ -1277,36 +1277,36 @@ void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float 
             const float LMinY = MinY + (MaxY - MinY) * Y / DivideY;
             const float LMaxY = MinY + (MaxY - MinY) * (Y + 1) / DivideY;
 
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], LMinX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], LMinY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0],
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], LMinX * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], LMinY * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0],
                                (BlockX + LMinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                                (BlockY + LMinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], WATER_SEABED_GREY,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], WATER_SEABED_GREY,
                                 WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
 
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], LMinX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], LMaxY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1],
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], LMinX * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], LMaxY * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1],
                                (BlockX + LMinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                                (BlockY + LMaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], WATER_SEABED_GREY,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], WATER_SEABED_GREY,
                                 WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
 
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], LMaxX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], LMinY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2],
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], LMaxX * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], LMinY * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2],
                                (BlockX + LMaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                                (BlockY + LMinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], WATER_SEABED_GREY,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], WATER_SEABED_GREY,
                                 WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
 
-            RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], LMaxX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], LMaxY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3],
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], LMaxX * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], LMaxY * WATER_SEABED_TEXTURE_SCALE);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3],
                                (BlockX + LMaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
                                (BlockY + LMaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], WATER_SEABED_GREY,
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], WATER_SEABED_GREY,
                                 WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
 
             TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
@@ -1811,13 +1811,13 @@ void CWaterLevel::RenderHighDetailWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRe
                                             SmallWaves * Amplitude, &CalculatedCoorsZ, &Shading, &HighLight,
                                             &VecForWaterNormalCalculation);
                 Shading = WATER_SUN_DIR;
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureU + XLoop * DeltaCoorsXDirX * WATER_TEXTURE_SCALE);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureV + YLoop * DeltaCoorsYDirY * WATER_TEXTURE_SCALE);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored], CalculatedCoorsX, CalculatedCoorsY,
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], CalculatedCoorsX, CalculatedCoorsY,
                                    CalculatedCoorsZ);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored], (UInt8)(Shading * WaterColor.red),
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], (UInt8)(Shading * WaterColor.red),
                                     (UInt8)(Shading * WaterColor.green), (UInt8)(Shading * WaterColor.blue), AlphaMain);
                 TempColourBufferR[TempColourBufferIndex] = Shading * WaterColor.red;
                 TempColourBufferG[TempColourBufferIndex] = Shading * WaterColor.green;
@@ -1825,23 +1825,23 @@ void CWaterLevel::RenderHighDetailWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRe
                 TempColourBufferIndex++;
                 break;
             case WATERLAYER_SECOND:
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureU + XLoop * DeltaCoorsXDirX * WATER_SECOND_TEXTURE_SCALE);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureV + YLoop * DeltaCoorsYDirY * WATER_SECOND_TEXTURE_SCALE);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                     TempColourBufferR[TempColourBufferIndex], TempColourBufferG[TempColourBufferIndex],
                                     TempColourBufferB[TempColourBufferIndex], AlphaSecond);
                 TempColourBufferIndex++;
                 break;
             case WATERLAYER_HIGHLIGHT:
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  XLoop * DeltaCoorsXDirX * TEXTURE_SCALE_HIGHLIGHT + TextureShiftHighLightU);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  YLoop * DeltaCoorsYDirY * TEXTURE_SCALE_HIGHLIGHT + TextureShiftHighLightV);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored], CalculatedCoorsX, CalculatedCoorsY,
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], CalculatedCoorsX, CalculatedCoorsY,
                                    CalculatedCoorsZ + 0.1f);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored], (UInt8)(HighLight * HighLightAlpha),
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], (UInt8)(HighLight * HighLightAlpha),
                                     (UInt8)(HighLight * HighLightAlpha), (UInt8)(HighLight * HighLightAlpha), 255);
                 break;
             }
@@ -1936,22 +1936,22 @@ void CWaterLevel::RenderFlatWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRenPar P
 
     const float Shading = WATER_SUN_DIR;
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], BaseTextureU);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], BaseTextureV);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], X1, Y1, P1.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], (UInt8)(WaterColorDebug.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], BaseTextureU);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], BaseTextureV);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], X1, Y1, P1.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], (UInt8)(WaterColorDebug.red * Shading),
                         (UInt8)(WaterColorDebug.green * Shading), (UInt8)(WaterColorDebug.blue * Shading), Alpha);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], BaseTextureU + (X2 - X1) * DiffTexture);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], BaseTextureV + (Y2 - Y1) * DiffTexture);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], X2, Y2, P2.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], (UInt8)(WaterColorDebug.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], BaseTextureU + (X2 - X1) * DiffTexture);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], BaseTextureV + (Y2 - Y1) * DiffTexture);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], X2, Y2, P2.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], (UInt8)(WaterColorDebug.red * Shading),
                         (UInt8)(WaterColorDebug.green * Shading), (UInt8)(WaterColorDebug.blue * Shading), Alpha);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], BaseTextureU + (X3 - X1) * DiffTexture);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], BaseTextureV + (Y3 - Y1) * DiffTexture);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], X3, Y3, P3.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], (UInt8)(WaterColorDebug.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], BaseTextureU + (X3 - X1) * DiffTexture);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], BaseTextureV + (Y3 - Y1) * DiffTexture);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], X3, Y3, P3.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], (UInt8)(WaterColorDebug.red * Shading),
                         (UInt8)(WaterColorDebug.green * Shading), (UInt8)(WaterColorDebug.blue * Shading), Alpha);
 
     TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
@@ -2136,13 +2136,13 @@ void CWaterLevel::RenderHighDetailWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX
                 CalculateWavesForCoordinate(CalculatedCoorsX, CalculatedCoorsY, BigWaves * Amplitude,
                                             SmallWaves * Amplitude, &CalculatedCoorsZ, &Shading, &HighLight,
                                             &VecForWaterNormalCalculation);
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureU + XLoop * DeltaCoorsXDir1X * WATER_TEXTURE_SCALE);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureV + YLoop * DeltaCoorsYDir1Y * WATER_TEXTURE_SCALE);
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored], CalculatedCoorsX, CalculatedCoorsY,
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], CalculatedCoorsX, CalculatedCoorsY,
                                    CalculatedCoorsZ);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored], (UInt8)(Shading * WaterColor.red),
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], (UInt8)(Shading * WaterColor.red),
                                     (UInt8)(Shading * WaterColor.green), (UInt8)(Shading * WaterColor.blue), AlphaMain);
                 TempColourBufferR[TempColourBufferIndex] = Shading * WaterColor.red;
                 TempColourBufferG[TempColourBufferIndex] = Shading * WaterColor.green;
@@ -2150,11 +2150,11 @@ void CWaterLevel::RenderHighDetailWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX
                 TempColourBufferIndex++;
                 break;
             case WATERLAYER_SECOND:
-                RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureU + XLoop * DeltaCoorsXDir1X * WATER_SECOND_TEXTURE_SCALE);
-                RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                  BaseTextureV + YLoop * DeltaCoorsYDir1Y * WATER_SECOND_TEXTURE_SCALE);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored],
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored],
                                     TempColourBufferR[TempColourBufferIndex], TempColourBufferG[TempColourBufferIndex],
                                     TempColourBufferB[TempColourBufferIndex], AlphaSecond);
                 TempColourBufferIndex++;
@@ -2261,28 +2261,28 @@ void CWaterLevel::RenderFlatWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX, Int3
 
     const float Shading = WATER_SUN_DIR;
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], BaseTextureU);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], BaseTextureV);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], MinX, Y1, P1.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], (UInt8)(WaterColor.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], BaseTextureU);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], BaseTextureV);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], MinX, Y1, P1.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], (UInt8)(WaterColor.red * Shading),
                         (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], BaseTextureU + (MaxX - MinX) * DiffTexture);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], BaseTextureV);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], MaxX, Y1, P2.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], (UInt8)(WaterColor.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], BaseTextureU + (MaxX - MinX) * DiffTexture);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], BaseTextureV);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], MaxX, Y1, P2.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], (UInt8)(WaterColor.red * Shading),
                         (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], BaseTextureU);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], BaseTextureV + (Y2 - Y1) * DiffTexture);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], MinX, Y2, P3.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], (UInt8)(WaterColor.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], BaseTextureU);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], BaseTextureV + (Y2 - Y1) * DiffTexture);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], MinX, Y2, P3.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], (UInt8)(WaterColor.red * Shading),
                         (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
 
-    RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], BaseTextureU + (MaxX - MinX) * DiffTexture);
-    RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], BaseTextureV + (Y2 - Y1) * DiffTexture);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], MaxX, Y2, P4.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], (UInt8)(WaterColor.red * Shading),
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], BaseTextureU + (MaxX - MinX) * DiffTexture);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], BaseTextureV + (Y2 - Y1) * DiffTexture);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], MaxX, Y2, P4.m_Z + HeightOffset);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], (UInt8)(WaterColor.red * Shading),
                         (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
 
     TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
@@ -2823,13 +2823,13 @@ void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D 
 
         // (uint8) alphas: arm64 converts them with fcvtzs where armv7 has vcvt.u32 (the macro's own (RwUInt32) alone
         // gives fcvtzu); uint8 or uint16 is unconfirmed (same code)
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], 255, 255, 255,
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 255, 255, 255,
                             (uint8)(fAlphaA * aAlphaFade[nCurrentSlice]));
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], 255, 255, 255,
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 255, 255, 255,
                             (uint8)(fAlphaA * aAlphaFade[nCurrentSlice + 1]));
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], 255, 255, 255,
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 255, 255, 255,
                             (uint8)(fAlphaB * aAlphaFade[nCurrentSlice + 1]));
-        RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], 255, 255, 255,
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 255, 255, 255,
                             (uint8)(fAlphaB * aAlphaFade[nCurrentSlice]));
 
         fCurrentWakeFractionA = nCurrentSlice * 0.25f;
@@ -2867,14 +2867,14 @@ void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D 
         fTexUD -= fMinU;
         fTexVD -= fMinV;
 
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], fTexUA);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], fTexVA);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], fTexUB);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], fTexVB);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], fTexUC);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], fTexVC);
-        RwIm3DVertexSetU(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], fTexUD);
-        RwIm3DVertexSetV(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], fTexVD);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], fTexUA);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], fTexVA);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], fTexUB);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], fTexVB);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], fTexUC);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], fTexVC);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], fTexUD);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], fTexVD);
 
         fLocalX = (vecSegA.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
         fLocalY = (vecSegA.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
@@ -2882,25 +2882,25 @@ void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D 
         // the wind factor before the sine (arm64 loads it before the call): the columns of the first copy put the
         // factor's `+` at 34 and the wind at 41, `0.4f*CWeather::WindClipped` unspaced
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 0], vecSegA.x, vecSegA.y, fCurrentWakeZ);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], vecSegA.x, vecSegA.y, fCurrentWakeZ);
 
         fLocalX = (vecSegB.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
         fLocalY = (vecSegB.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
         fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 1], vecSegB.x, vecSegB.y, fCurrentWakeZ);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], vecSegB.x, vecSegB.y, fCurrentWakeZ);
 
         fLocalX = (vecSegC.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
         fLocalY = (vecSegC.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
         fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 2], vecSegC.x, vecSegC.y, fCurrentWakeZ);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], vecSegC.x, vecSegC.y, fCurrentWakeZ);
 
         fLocalX = (vecSegD.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
         fLocalY = (vecSegD.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
         fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[TempBufferVerticesStored + 3], vecSegD.x, vecSegD.y, fCurrentWakeZ);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], vecSegD.x, vecSegD.y, fCurrentWakeZ);
 
         TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
         TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 2;
@@ -2921,7 +2921,7 @@ void CWaterLevel::RenderAndEmptyRenderBuffer()
     if (TempBufferVerticesStored)
     {
         LittleTest();
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
             RwIm3DEnd();
@@ -3198,14 +3198,14 @@ void CWaterLevel::RenderWaterFog()
         {
             for (int32 i = 0; i < 6; i++)
             {
-                RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[n], fx[i], fy[i], z);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[n], m_WaterFogCol.red, m_WaterFogCol.green,
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[n], fx[i], fy[i], z);
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[n], m_WaterFogCol.red, m_WaterFogCol.green,
                                     m_WaterFogCol.blue, alpha);
                 n++;
 
                 if (n == maxVertices)
                 {
-                    if (RwIm3DTransform(TempVertexBuffer.m_3d, maxVertices, NULL, transformFlags))
+                    if (RwIm3DTransform(TempVertexBuffer->m_3d, maxVertices, NULL, transformFlags))
                     {
                         RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
                         RwIm3DEnd();
@@ -3220,7 +3220,7 @@ void CWaterLevel::RenderWaterFog()
 
     if (n > 0)
     {
-        if (RwIm3DTransform(TempVertexBuffer.m_3d, n, NULL, transformFlags))
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
         {
             RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
             RwIm3DEnd();

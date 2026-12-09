@@ -917,10 +917,8 @@ void CBoat::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
         pComponent->SetTurnMass(25.0f);
         pComponent->SetAirResistance(0.99f);
         pComponent->SetElasticity(0.1f);
-        // A stand-in for text neither binary can recover (was FAKEMATCH #1075), accepted as class K by the
-        // maintainer (#3296, 2026-11-20).
-        // Android's 0.008f * 10.0f / 0.75f, which cl folds one bit lower, as in SpawnFlyingComponent
-        pComponent->SetBuoyancyConstant(0.10666668f);
+        // the PS2 works it out from the mass, by 1/0.75 folded (161998); its turn speed is 2.0f * (1619a8)
+        pComponent->SetBuoyancyConstant((1.0f / 0.75f) * (0.008f * pComponent->m_fMass));
 
         CObject::nNoTempObjects++;
         pComponent->ObjectCreatedBy = TEMP_OBJECT;
@@ -935,7 +933,7 @@ void CBoat::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
         else
             pComponent->m_vecMoveSpeed.z = 0.0f;
 
-        pComponent->m_vecTurnSpeed = m_vecTurnSpeed * 2.0f;
+        pComponent->m_vecTurnSpeed = 2.0f * m_vecTurnSpeed;
         pComponent->m_vecTurnSpeed.x = 0.5f;
 
         CVector vecTemp = pComponent->GetPosition() - GetPosition();
