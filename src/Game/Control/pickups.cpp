@@ -59,6 +59,7 @@
 // CCutsceneMgr::IsCutsceneLoaded (454a60), after CWeaponModelInfo::GetWeaponInfo (454a50) and ahead of the file's own
 // functions (an include fitted to the original's layout, #3751 fpa)
 #include "../Animation/CutsceneMgr.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 typedef struct
 {

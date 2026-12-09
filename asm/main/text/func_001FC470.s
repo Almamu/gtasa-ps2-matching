@@ -839,7 +839,7 @@ glabel func_001FC470
     /* FD1D8 001FD058 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* FD1DC 001FD05C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FD1E0 001FD060 B4E0268C */  lw         $a2, %lo(D_006FE0B4)($at)
-    /* FD1E4 001FD064 343C060C */  jal        func_0018F0D0
+    /* FD1E4 001FD064 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* FD1E8 001FD068 2D204000 */   daddu     $a0, $v0, $zero
     /* FD1EC 001FD06C 00000000 */  nop
   .L001FD070:

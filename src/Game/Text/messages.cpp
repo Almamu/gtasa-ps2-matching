@@ -52,9 +52,10 @@ void CMessages::Init()
 
 UInt16 CMessages::GetGxtStringLength(char *pGxtString)
 {
-    char *pCurrChar = pGxtString;
+    char *pCurrChar;
     UInt16 StringLength = 0;
 
+    pCurrChar = pGxtString;  // after the count: GxtStringCompare's inlined copies set it second (0x18B100)
     while (*pCurrChar != 0)
     {
         StringLength++;

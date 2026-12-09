@@ -3221,7 +3221,7 @@ glabel func_003102A0
     /* 213228 003130A8 05004010 */  beqz       $v0, .L003130C0
     /* 21322C 003130AC 2D286002 */   daddu     $a1, $s3, $zero
     /* 213230 003130B0 2D304002 */  daddu      $a2, $s2, $zero
-    /* 213234 003130B4 343C060C */  jal        func_0018F0D0
+    /* 213234 003130B4 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* 213238 003130B8 2D204000 */   daddu     $a0, $v0, $zero
     /* 21323C 003130BC 00000000 */  nop
   .L003130C0:

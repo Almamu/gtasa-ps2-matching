@@ -40,7 +40,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* ABF48 001ABDC8 05004010 */  beqz       $v0, .L001ABDE0
     /* ABF4C 001ABDCC 2D302002 */   daddu     $a2, $s1, $zero
     /* ABF50 001ABDD0 2D204000 */  daddu      $a0, $v0, $zero
-    /* ABF54 001ABDD4 343C060C */  jal        func_0018F0D0
+    /* ABF54 001ABDD4 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* ABF58 001ABDD8 2D280002 */   daddu     $a1, $s0, $zero
     /* ABF5C 001ABDDC 00000000 */  nop
   .L001ABDE0:
@@ -145,7 +145,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC0B0 001ABF30 05004010 */  beqz       $v0, .L001ABF48
     /* AC0B4 001ABF34 2D302002 */   daddu     $a2, $s1, $zero
     /* AC0B8 001ABF38 2D204000 */  daddu      $a0, $v0, $zero
-    /* AC0BC 001ABF3C 343C060C */  jal        func_0018F0D0
+    /* AC0BC 001ABF3C 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* AC0C0 001ABF40 2D280002 */   daddu     $a1, $s0, $zero
     /* AC0C4 001ABF44 00000000 */  nop
   .L001ABF48:
@@ -262,7 +262,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC260 001AC0E0 05004010 */  beqz       $v0, .L001AC0F8
     /* AC264 001AC0E4 2D302002 */   daddu     $a2, $s1, $zero
     /* AC268 001AC0E8 2D204000 */  daddu      $a0, $v0, $zero
-    /* AC26C 001AC0EC 343C060C */  jal        func_0018F0D0
+    /* AC26C 001AC0EC 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* AC270 001AC0F0 2D280002 */   daddu     $a1, $s0, $zero
     /* AC274 001AC0F4 00000000 */  nop
   .L001AC0F8:

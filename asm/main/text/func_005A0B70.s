@@ -89,7 +89,7 @@ glabel Service__27CAEPoliceScannerAudioEntityFv
     /* 4A0E04 005A0C84 501A80E7 */  swc1       $f0, %gp_rel(s_fVolumeOffset__27CAEPoliceScannerAudioEntity)($gp)
   .L005A0C88:
     /* 4A0E08 005A0C88 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 4A0E0C 005A0C8C 201A81C7 */  lwc1       $f1, %gp_rel(D_0066CC10)($gp)
+    /* 4A0E0C 005A0C8C 201A81C7 */  lwc1       $f1, %gp_rel(AE_PS_CLICK_VOL)($gp)
     /* 4A0E10 005A0C90 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4A0E14 005A0C94 501A80C7 */  lwc1       $f0, %gp_rel(s_fVolumeOffset__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A0E18 005A0C98 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)

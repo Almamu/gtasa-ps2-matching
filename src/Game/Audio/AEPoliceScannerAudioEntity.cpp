@@ -237,6 +237,7 @@ void CAEPoliceScannerAudioEntity::PopulateScannerDialogueLists(tScannerSlot *pSc
     }
 }
 
+#pragma auto_inline on  // inlined into PlayLoadedDialogue on the PS2
 void CAEPoliceScannerAudioEntity::PrepSlots()
 {
     Int16 i;
@@ -269,6 +270,7 @@ Bool8 CAEPoliceScannerAudioEntity::CanWePlayNewScannerDialogue()
     return true;
 }
 
+#pragma auto_inline reset
 void CAEPoliceScannerAudioEntity::PlayLoadedDialogue()
 {
     Int16 i;
@@ -292,7 +294,7 @@ void CAEPoliceScannerAudioEntity::PlayLoadedDialogue()
 
     if (i < AE_PS_NUM_SLOTS)
     {
-        float fEventVolume = s_fVolumeOffset + m_pAudioEventVolumes[AUDIO_EVENT_CRIME_COMMITTED];
+        float fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_CRIME_COMMITTED] + s_fVolumeOffset;
 
         newSound.Initialise(i + SND_BANK_SLOT_SCANNER_INSTRUCTION, s_pCurrentSlots[i].SoundID, this, vFront,
                             fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
@@ -310,7 +312,8 @@ void CAEPoliceScannerAudioEntity::PlayLoadedDialogue()
     }
     else
     {
-        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SCANNER_CLICK, s_fVolumeOffset + AE_PS_CLICK_VOL,
+        // the PS2 adds them this way round (0x5A115C)
+        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SCANNER_CLICK, AE_PS_CLICK_VOL + s_fVolumeOffset,
                                              1.0f);
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SCANNER_NOISE_STOP, 0.0f, 1.0f);
 

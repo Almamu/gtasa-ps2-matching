@@ -1,7 +1,6 @@
 // The PS2 compiled cheat.cpp for size but for speed around ResetCheats, whose loop has -O4,p's nop (0x59D354), and
 // without inlining but for ResetCheats: its cheats call the file's own copies of the headers' inline functions
 // (GetPlayerData at 0x59F390, after BeachPartyCheat), and read m_nPedState directly (FatCheat, 0x59EFB0)
-#pragma optimize_for_size on
 #pragma dont_inline on
 #include "cheat.h"
 // Placeable.h here, ahead of the rest: the original's layout places it. Its copy CSimpleTransform::SetHeading (4383a0)
@@ -50,6 +49,9 @@
 #include "script.h"
 #include <string.h>
 #include "../Core/ModelIds.h"
+// for size only from here: the headers' inline functions (parsed above) are compiled for speed, their copies with
+// -O4,p's padding nops and filled delay slots (SetPosition 0x59EAD0, ClearVehiclePopulationCheats 0x59F30C)
+#pragma optimize_for_size on
 
 #define CHEAT_MELEE_AMMO 0
 

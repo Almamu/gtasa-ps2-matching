@@ -12,6 +12,7 @@
 #include "../Peds/Ped.h"
 #include "../Peds/PedIntelligence.h"
 #include "../Peds/PlayerPed.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 // The numbers left bare in this file (#4452), Android's literals too: the spread table's -0.05f in steps of 0.005f, and
 // a flamethrower shot's fires (cars within 4 m every fourth frame, the world within 0.1 m)
@@ -105,26 +106,27 @@ void CShotInfo::Update()
 
     for (i = 0; i < MAX_SHOTS; i++)
     {
-        pShotInfo = &gaShotInfo[i];
+        // the owner through the array, before the pointer is taken (0x1331A0)
+        if (gaShotInfo[i].m_pEntShotOwner && gaShotInfo[i].m_pEntShotOwner->GetType() == ENTITY_TYPE_PED &&
+            !((CPed *)gaShotInfo[i].m_pEntShotOwner)->IsPointerValid())
+            gaShotInfo[i].m_pEntShotOwner = NULL;
 
-        if (pShotInfo->m_pEntShotOwner && pShotInfo->m_pEntShotOwner->GetType() == ENTITY_TYPE_PED &&
-            !((CPed *)pShotInfo->m_pEntShotOwner)->IsPointerValid())
-            pShotInfo->m_pEntShotOwner = NULL;
-
-        if (!pShotInfo->m_bShotActive)
+        if (!gaShotInfo[i].m_bShotActive)
             continue;
+
+        pShotInfo = &gaShotInfo[i];
 
         pWeaponInfo = CWeaponInfo::GetWeaponInfo(pShotInfo->m_eShotType, WEAPONSKILL_STD);
         int32 nFlags = pWeaponInfo->GetWeaponFlags();
 
-        if (pShotInfo->m_fTimeExpires < CTimer::GetTimeInMilliseconds())
+        if (CTimer::GetTimeInMilliseconds() > pShotInfo->m_fTimeExpires)  // the PS2 tests the time first (0x133290)
             pShotInfo->m_bShotActive = false;
 
         if (nFlags & WEAPONINFO_SLOWSDOWN)
             pShotInfo->m_vecShotVelocity *= CMaths::Pow(SHOT_SLOW_DOWN_RATE, CTimer::ms_fTimeStep);
 
         if (nFlags & WEAPONINFO_EXPANDS)
-            pShotInfo->m_fShotRadius += CTimer::ms_fTimeStep * SHOT_EXPAND_RATE;
+            pShotInfo->m_fShotRadius += SHOT_EXPAND_RATE * CTimer::GetTimeStep();
 
         pShotInfo->m_vecShotPosition += pShotInfo->m_vecShotVelocity * CTimer::ms_fTimeStep;
 
@@ -200,7 +202,7 @@ void CShotInfo::Update()
         }
         else
         {
-            if (((CTimer::m_FrameCounter + i) & 3) == 0)
+            if (((i + CTimer::m_FrameCounter) & 3) == 0)
                 CWorld::SetCarsOnFire(pShotInfo->m_vecShotPosition.x, pShotInfo->m_vecShotPosition.y,
                                       pShotInfo->m_vecShotPosition.z, 4.0f, pShotInfo->m_pEntShotOwner);
             CWorld::SetWorldOnFire(pShotInfo->m_vecShotPosition.x, pShotInfo->m_vecShotPosition.y,

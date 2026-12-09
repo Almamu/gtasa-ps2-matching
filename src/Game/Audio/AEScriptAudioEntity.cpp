@@ -31,6 +31,8 @@ void CAEScriptAudioEntity::AddAudioEvent(tAudioEvent AudioEvent)
 {
 }
 
+// inlined into PlayLoadedMissionAudio on the PS2 (0x58EB50)
+#pragma auto_inline on
 UInt8 CAEScriptAudioEntity::GetMissionAudioLoadingStatus(UInt8 Slot)
 {
     UInt8 LoadingStatus = 1;
@@ -52,6 +54,7 @@ UInt8 CAEScriptAudioEntity::GetMissionAudioLoadingStatus(UInt8 Slot)
     return LoadingStatus;
 }
 
+#pragma auto_inline reset
 Bool8 CAEScriptAudioEntity::IsMissionAudioSampleFinished(UInt8 Slot)
 {
     if (Slot >= NUM_MISSION_AUDIO_SLOTS)
@@ -143,7 +146,8 @@ void CAEScriptAudioEntity::PlayLoadedMissionAudio(UInt8 Slot)
     CVector vPosition;
     CAESound newSound;
 
-    if (Slot < NUM_MISSION_AUDIO_SLOTS && m_MissionSlotSettings[Slot].BankID >= 0 &&
+    // PS2: the Slot >= 0 half too (0x58EB50, bltz)
+    if (Slot >= 0 && Slot < NUM_MISSION_AUDIO_SLOTS && m_MissionSlotSettings[Slot].BankID >= 0 &&
         m_MissionSlotSettings[Slot].SoundID >= 0 &&
         GetMissionAudioLoadingStatus(Slot) == 1)
     {

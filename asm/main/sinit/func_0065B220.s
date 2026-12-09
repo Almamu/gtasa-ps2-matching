@@ -97,7 +97,7 @@ glabel func_0065B220
     /* 55B4F0 0065B370 1D1A00A2 */  sb         $zero, 0x1A1D($s0)
     /* 55B4F4 0065B374 341A00AE */  sw         $zero, 0x1A34($s0)
     /* 55B4F8 0065B378 A01902AE */  sw         $v0, 0x19A0($s0)
-    /* 55B4FC 0065B37C A88E150C */  jal        func_00563AA0
+    /* 55B4FC 0065B37C A88E150C */  jal        __ct__27CAEPedlessSpeechAudioEntityFv
     /* 55B500 0065B380 401A00A2 */   sb        $zero, 0x1A40($s0)
     /* 55B504 0065B384 6600043C */  lui        $a0, %hi(__vt__14CAEAudioEntity)
     /* 55B508 0065B388 6600033C */  lui        $v1, %hi(__vt__18CAEDoorAudioEntity)

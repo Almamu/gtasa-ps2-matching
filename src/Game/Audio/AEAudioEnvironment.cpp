@@ -10,6 +10,7 @@
 #include "../Renderer/weather.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84c1b0-84c250, #383)
 #include "../Vehicles/handlingMgr.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 typedef struct
 {
@@ -84,17 +85,17 @@ void CAEAudioEnvironment::GetPositionRelativeToCamera(CVector *pRelativePosition
     {
         switch (TheCamera.Cams[TheCamera.ActiveCam].Mode)
         {
-        case CCam::MODE_SNIPER:
-        case CCam::MODE_ROCKETLAUNCHER:
         case CCam::MODE_1STPERSON:
+        case CCam::MODE_ROCKETLAUNCHER:
+        case CCam::MODE_SNIPER:
             CameraMatrix = TheCamera.GetMatrix();
             MikePosition = TheCamera.GetPosition() - AE_1ST_PERSON_PULLBACK_DIST * CameraMatrix.GetForward();
 
             TranslatedPosition = *pOriginalPosition - MikePosition;
 
-            pRelativePosition->x = -DotProduct(TranslatedPosition, CameraMatrix.GetRight());
-            pRelativePosition->y = DotProduct(TranslatedPosition, CameraMatrix.GetForward());
-            pRelativePosition->z = DotProduct(TranslatedPosition, CameraMatrix.GetUp());
+            pRelativePosition->x = -DotProduct(CameraMatrix.GetRight(), TranslatedPosition);
+            pRelativePosition->y = DotProduct(CameraMatrix.GetForward(), TranslatedPosition);
+            pRelativePosition->z = DotProduct(CameraMatrix.GetUp(), TranslatedPosition);
             break;
 
         default:
@@ -115,12 +116,14 @@ void CAEAudioEnvironment::GetPositionRelativeToCamera(CVector *pRelativePosition
 
             TranslatedPosition = *pOriginalPosition - MikePosition;
 
-            pRelativePosition->x = -DotProduct(TranslatedPosition, CameraMatrix.GetRight());
-            pRelativePosition->y = DotProduct(TranslatedPosition, CameraMatrix.GetForward());
-            pRelativePosition->z = DotProduct(TranslatedPosition, CameraMatrix.GetUp());
+            pRelativePosition->x = -DotProduct(CameraMatrix.GetRight(), TranslatedPosition);
+            pRelativePosition->y = DotProduct(CameraMatrix.GetForward(), TranslatedPosition);
+            pRelativePosition->z = DotProduct(CameraMatrix.GetUp(), TranslatedPosition);
             break;
         }
     }
+    else
+        return;  // the PS2's own return, with its own CMatrix destructor (0x5575A0)
 }
 
 void CAEAudioEnvironment::GetPositionRelativeToCamera(CVector *pRelativePosition, CPlaceable *pPlaceableObject)

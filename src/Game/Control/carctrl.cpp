@@ -600,6 +600,8 @@ void CCarCtrl::GenerateRandomCars()
 // - pPlayer is the DWARF's unused local (749, no location, listed with FromNode/ToNode/Dir's no-location group, so a
 //   plain local, not a static) and Android's. Its TempVec (753, the same group) isn't declared: as a CVector it changes
 //   this function's code (1960 bytes from +68; rmt, 2026-11-21).
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::GenerateOneRandomCar()
 {
     float Fraction, Length, Interp, Length2;
@@ -1439,6 +1441,7 @@ void CCarCtrl::GenerateOneRandomCar()
         }
     }
 }
+#pragma pop
 
 void CCarCtrl::SetUpDriverAndPassengersForVehicle(CVehicle *pNewVehicle, Int32 CarRating, Int32 MinPassengers,
                                                   bool bMustBeMale, bool bCriminal, Int32 MaxPassengers)
@@ -3678,6 +3681,7 @@ void CCarCtrl::WeaveForObject(CEntity *pEntity, CVehicle *pVehicle, float *pLeft
     }
 }
 
+#pragma auto_inline on
 bool CCarCtrl::PickNextNodeAccordingStrategy(CVehicle *pVehicle)
 {
     pVehicle->AutoPilot.SpeedFromNodes = ThePaths.FindNodePointer(pVehicle->AutoPilot.NewNode)->Speed;
@@ -3717,6 +3721,7 @@ bool CCarCtrl::PickNextNodeAccordingStrategy(CVehicle *pVehicle)
         return false;
     }
 }
+#pragma auto_inline reset
 
 bool CCarCtrl::IsThisAnAppropriateNode(CVehicle *pVehicle, CNodeAddress VeryOldNode, CNodeAddress OldNode,
                                        CNodeAddress CandidateNode, bool bGoingAgainstTraffic,
@@ -4739,6 +4744,8 @@ float CCarCtrl::FindGhostRoadHeight(CVehicle *pVehicle)
 // second vertical line test stores its low end in the point again, and the front's successful tests set FrontPoint.z last
 // (cl then merges them with the stored poly case as the original does). Android's ThisRoadObjectCouldMove stand-in
 // (#1184 there) has no trace here.
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::DragCarToPoint(CVehicle *pVehicle, CVector *pCoors)
 {
     CVector FrontPoint, RearPoint;
@@ -4911,7 +4918,9 @@ void CCarCtrl::DragCarToPoint(CVehicle *pVehicle, CVector *pCoors)
     SteerAngle = MAX(SteerAngle, -0.5f);
     pVehicle->SetSteerAngle(SteerAngle);
 }
+#pragma pop
 
+#pragma auto_inline on
 float CCarCtrl::FindSpeedMultiplier(float Angle, float MaxAngle, float MinAngle, float MinSpeed)
 {
     float Result;
@@ -4929,6 +4938,7 @@ float CCarCtrl::FindSpeedMultiplier(float Angle, float MaxAngle, float MinAngle,
 
     return Result;
 }
+#pragma auto_inline reset
 
 void CCarCtrl::JoinCarWithRoadAccordingToMission(CVehicle *pVehicle)
 {
@@ -5677,6 +5687,7 @@ void CCarCtrl::SteerAICarWithPhysics_OnlyMission(CVehicle *pVehicle, float *pSte
     }
 }
 
+#pragma auto_inline on
 float CCarCtrl::FindMaxSteerAngle(CVehicle *pVehicle)
 {
     float Speed = pVehicle->GetMoveSpeed().Magnitude();
@@ -5690,7 +5701,9 @@ float CCarCtrl::FindMaxSteerAngle(CVehicle *pVehicle)
     BaseVal = 0.7f;
     return MIN(BaseVal, MaxForSpeed);
 }
+#pragma auto_inline reset
 
+#pragma auto_inline on
 bool CCarCtrl::StopCarIfNodesAreInvalid(CVehicle *pVehicle)
 {
     if (pVehicle->AutoPilot.OldLink.IsEmpty() || !ThePaths.IsRegionLoaded(pVehicle->AutoPilot.OldLink) ||
@@ -5703,11 +5716,14 @@ bool CCarCtrl::StopCarIfNodesAreInvalid(CVehicle *pVehicle)
     }
     return false;
 }
+#pragma auto_inline reset
 
 // Unlike Android's: both links' regions are checked before their directions are read, the target point is a CVector
 // (z = 0) built from the link and pulled back by 0.35 of the distance, the target entity's position is copied to
 // TargetCoors once for the RAMCAR/BLOCKCAR/ESCORT cases, and the gas and brake are MIN(limit, x) in an if/else. The x87
 // order of the link coordinates came from the brackets in CCarPathLink::GetCoorsX/Y's returns (pathfind.h).
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteerAngle, float *pGasPedal,
                                                float *pBrakePedal, bool *pHandBrake)
 {
@@ -5718,11 +5734,11 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
     float Speed, ReqSpeed, SpeedDiff;
     float SpeedMultiplier, CarToFirstNode;
     float SpeedMultiplierTraffic, OrientationOldLink, OrientationNewLink;
+    CVector Target;
     CVector TargetCoors, SpeedVector;
     float OldLaneOffset, NewLaneOffset;
     float OldLinkCoorsX, OldLinkCoorsY, NewLinkCoorsX, NewLinkCoorsY;
     float DotP, MaxSteerAngle;
-    CVector Target;
 
     if (StopCarIfNodesAreInvalid(pVehicle))
         return;
@@ -5730,7 +5746,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
     CarDirX = pVehicle->GetMatrix().GetForward().x;
     CarDirY = pVehicle->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(CarDirX * CarDirX + CarDirY * CarDirY);
-    if (Length != 0.0f)
+    if (Length)  // compared as Length == 0 on the PS2 (0x1D38E8)
     {
         CarDirX /= Length;
         CarDirY /= Length;
@@ -5774,11 +5790,11 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
         NewLaneOffset += BMX_LANE_OFFSET * LANE_WIDTH;
     }
 
-    OldLinkCoorsX = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldLaneOffset * OldDirY;
-    OldLinkCoorsY = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldLaneOffset * OldDirX;
+    OldLinkCoorsX = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldDirY * OldLaneOffset;
+    OldLinkCoorsY = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldDirX * OldLaneOffset;
 
-    NewLinkCoorsX = ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsX() + NewLaneOffset * NewDirY;
-    NewLinkCoorsY = ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsY() - NewLaneOffset * NewDirX;
+    NewLinkCoorsX = ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsX() + NewDirY * NewLaneOffset;
+    NewLinkCoorsY = ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsY() - NewDirX * NewLaneOffset;
 
     dX = pVehicle->GetPosition().x - OldLinkCoorsX;
     dY = pVehicle->GetPosition().y - OldLinkCoorsY;
@@ -5870,9 +5886,9 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
         OldLaneOffset = LANE_WIDTH *
             (pVehicle->AutoPilot.OldLane + ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->OneWayLaneOffset());
 
-        dX = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldLaneOffset * OldDirY -
+        dX = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldDirY * OldLaneOffset -
              pVehicle->GetPosition().x;
-        dY = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldLaneOffset * OldDirX -
+        dY = ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldDirX * OldLaneOffset -
              pVehicle->GetPosition().y;
         DistanceToLink = CMaths::Sqrt(dX * dX + dY * dY);
 
@@ -5891,16 +5907,16 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
     }
 
     // aim at a point before the link, closer as we get nearer
-    Target = CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldLaneOffset * OldDirY,
-                     ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldLaneOffset * OldDirX,
+    Target = CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldDirY * OldLaneOffset,
+                     ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldDirX * OldLaneOffset,
                      0.0f);
     Target.x -= OldDirX * DistanceToLink * 0.35f;
     Target.y -= OldDirY * DistanceToLink * 0.35f;
 
     if (DistanceToLink > FOLLOW_PATH_FAR_LINK_DIST)
     {
-        Target = CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldLaneOffset * OldDirY,
-                         ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldLaneOffset * OldDirX,
+        Target = CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldDirY * OldLaneOffset,
+                         ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldDirX * OldLaneOffset,
                          0.0f);
     }
 
@@ -5928,13 +5944,14 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
     if (AngleDiff > MaxSteerAngle)
         AngleDiff = MaxSteerAngle;
 
-    Speed = DotProduct(pVehicle->GetMoveSpeed(), pVehicle->GetMatrix().GetForward()) * CARCTRL_SPEED_SCALE;
+    Speed = DotProduct(pVehicle->GetMoveSpeed(), pVehicle->GetMatrix().GetForward());
+    Speed *= CARCTRL_SPEED_SCALE;
 
     switch (pVehicle->AutoPilot.DrivingMode)
     {
     case CAutoPilot::DRIVINGMODE_STOPFORCARS:
-    case CAutoPilot::DRIVINGMODE_SLOWDOWNFORCARS:
     case CAutoPilot::DRIVINGMODE_STOPFORCARS_IGNORELIGHTS:
+    case CAutoPilot::DRIVINGMODE_SLOWDOWNFORCARS:
     case CAutoPilot::DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS:
         SpeedMultiplierTraffic = FindMaximumSpeedForThisCarInTraffic(pVehicle) / pVehicle->AutoPilot.CruiseSpeed;
         break;
@@ -5968,9 +5985,9 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
         (pVehicle->AutoPilot.OldLane + ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->OneWayLaneOffset());
 
     CarToFirstNode = CGeneral::GetATanOfXY(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() +
-                                               OldLaneOffset * OldDirY - pVehicle->GetPosition().x,
+                                               OldDirY * OldLaneOffset - pVehicle->GetPosition().x,
                                            ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() -
-                                               OldLaneOffset * OldDirX - pVehicle->GetPosition().y);
+                                               OldDirX * OldLaneOffset - pVehicle->GetPosition().y);
 
     SpeedMultiplier = FindSpeedMultiplier(CarToFirstNode - CarOrientation, 0.4f, 1.2f, 0.4f);
 
@@ -5999,9 +6016,9 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
     else if (SpeedDiff > 0.0f)
     {
         if (Speed < 2.0f)
-            *pGasPedal = MIN(1.0f, SpeedDiff * 0.25f);
+            *pGasPedal = MIN(1.0f, SpeedDiff / 4.0f);
         else
-            *pGasPedal = MIN(1.0f, SpeedDiff * 0.125f);
+            *pGasPedal = MIN(1.0f, SpeedDiff / 8.0f);
 
         if (pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX && SpeedDiff > 3.0f)
         {
@@ -6014,7 +6031,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
     {
         *pGasPedal = 0.0f;
 
-        *pBrakePedal = MIN(0.5f, SpeedDiff / -12.0f);
+        *pBrakePedal = MIN(0.5f, -SpeedDiff / 12.0f);
     }
 
     *pSteerAngle = AngleDiff;
@@ -6041,6 +6058,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
         }
     }
 }
+#pragma pop
 
 // Unlike Android's: both links' regions are checked first (as in SteerAICarWithPhysicsFollowPath), and the link search
 // is a `while (true)` loop with a break: Android's `for` with the test in its header makes cl inline
@@ -6048,6 +6066,8 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
 // constructor iterator; docs/symptoms/2026-11-09-1834-a-loop-form-sets-the-inline-weights-after-it.md). The second,
 // dead OldDirX..NewDirY set and the unused CVectors have to stay: removing either moves registers. The
 // ClipTargetOrientationToLink interpolations bracket only some of their products, which sets cl's x87 order.
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float *pSteerAngle, float *pGasPedal,
                                                       float *pBrakePedal, bool *pHandBrake)
 {
@@ -6059,7 +6079,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
     float SpeedMultiplier;
     float SpeedMultiplierTraffic;
     CVector InPoint, TargetCoors, SpeedVector;
-    float OldLinkCoorsY, OldLinkCoorsX, NewLinkCoorsY, NewLinkCoorsX;
+    float OldLinkCoorsX, OldLinkCoorsY, NewLinkCoorsX, NewLinkCoorsY;
     float DotP, MaxSteerAngle;
     bool bDontAccellerate = false;
     bool bTurningIsUrgent = false;
@@ -6074,7 +6094,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
     CarDirX = pVehicle->GetMatrix().GetForward().x;
     CarDirY = pVehicle->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(CarDirX * CarDirX + CarDirY * CarDirY);
-    if (Length != 0.0f)
+    if (Length)  // compared as Length == 0 on the PS2
     {
         CarDirX /= Length;
         CarDirY /= Length;
@@ -6138,14 +6158,12 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
                                   EmptyNodeAddress, pVehicle->GetModelIndex() == MODEL_VORTEX, false);
 
             if (pVehicle->AutoPilot.NumPathNodes > 0)
-            {
                 pVehicle->AutoPilot.RemoveOnePathNode();
 
-                if (pVehicle->AutoPilot.NumPathNodes > 0 &&
-                    pVehicle->AutoPilot.NewNode == pVehicle->AutoPilot.aPathNodeList[0])
-                {
-                    pVehicle->AutoPilot.RemoveOnePathNode();
-                }
+            if (pVehicle->AutoPilot.NumPathNodes > 0 &&
+                pVehicle->AutoPilot.NewNode == pVehicle->AutoPilot.aPathNodeList[0])
+            {
+                pVehicle->AutoPilot.RemoveOnePathNode();
             }
             if (pVehicle->AutoPilot.NumPathNodes < 1)
             {
@@ -6225,10 +6243,15 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
         {
             CNodeAddress NextNode = pVehicle->AutoPilot.aPathNodeList[C];
 
-            if (!NextNode.IsEmpty())
+            if (NextNode.IsEmpty())
+            {
+                Links[C + 2].SetEmpty();
+                Nodes[C + 2].SetEmpty();
+            }
+            else
             {
                 Nodes[C + 2] = NextNode;
-                Links[C + 2] = ThePaths.FindLinkBetweenNodes(Nodes[C + 1], NextNode);
+                Links[C + 2] = ThePaths.FindLinkBetweenNodes(Nodes[C + 1], Nodes[C + 2]);
                 if (Nodes[C + 1] < Nodes[C + 2])
                 {
                     InvertDirLinks[C + 2] = -1;
@@ -6237,11 +6260,6 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
                 {
                     InvertDirLinks[C + 2] = 1;
                 }
-            }
-            else
-            {
-                Links[C + 2].SetEmpty();
-                Nodes[C + 2].SetEmpty();
             }
         }
         else
@@ -6374,9 +6392,9 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
         else
         {
             if (Speed < 2.0f)
-                *pGasPedal = MIN(1.0f, SpeedDiff * 0.25f);
+                *pGasPedal = MIN(1.0f, SpeedDiff / 4.0f);
             else
-                *pGasPedal = MIN(1.0f, SpeedDiff * 0.125f);
+                *pGasPedal = MIN(1.0f, SpeedDiff / 8.0f);
 
             if (pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX && SpeedDiff > 3.0f)
             {
@@ -6403,6 +6421,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float 
     *pSteerAngle = AngleDiff;
     *pHandBrake = false;
 }
+#pragma pop
 
 // Unlike Android: the angles are `n * PI / 180.0f` (DEGTORAD; their last bit differs from Android's literals), each
 // IsEmpty() test returns on its own (the first one before the registers are saved), the direction products are
@@ -6413,7 +6432,7 @@ bool CCarCtrl::DealWithBend_Racing(CVehicle *pVehicle, CLinkAddress Link1, CLink
                                    float *pSpeedMultiplierBend, float *pBendAngle, float *pDistToBend,
                                    CVector *pInPoint)
 {
-    float MinimumTurn, MinimumTurn_WideRoad, SlowdownForBend;
+    float MinimumTurn, MinimumTurn_WideRoad, SlowdownForBend, SteerInDist;
 
     if (Link1.IsEmpty())
         return false;
@@ -6422,15 +6441,18 @@ bool CCarCtrl::DealWithBend_Racing(CVehicle *pVehicle, CLinkAddress Link1, CLink
 
     if (pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX)
     {
-        MinimumTurn = DEGTORAD(RACING_BMX_MIN_TURN_DEG);
-        MinimumTurn_WideRoad = DEGTORAD(RACING_BMX_MIN_TURN_WIDE_DEG);
+        // the PS2's angles are x * (PI / 180), rounded down (0x1D6930: 0x3EB2B8C2)
+        MinimumTurn = RACING_BMX_MIN_TURN_DEG * (PI / 180.0f);
+        MinimumTurn_WideRoad = RACING_BMX_MIN_TURN_WIDE_DEG * (PI / 180.0f);
         SlowdownForBend = RACING_BMX_BEND_SLOWDOWN_DIST;
+        SteerInDist = 20.0f;
     }
     else
     {
-        MinimumTurn = DEGTORAD(RACING_MIN_TURN_DEG);
-        MinimumTurn_WideRoad = DEGTORAD(RACING_MIN_TURN_WIDE_DEG);
+        MinimumTurn = RACING_MIN_TURN_DEG * (PI / 180.0f);
+        MinimumTurn_WideRoad = RACING_MIN_TURN_WIDE_DEG * (PI / 180.0f);
         SlowdownForBend = RACING_BEND_SLOWDOWN_DIST;
+        SteerInDist = 20.0f;
     }
 
     *pSpeedMultiplierBend = 1.0f;
@@ -6579,7 +6601,8 @@ bool CCarCtrl::DealWithBend_Racing(CVehicle *pVehicle, CLinkAddress Link1, CLink
 
     // the distance before the bend at which to steer for the inside point: the DWARF's SteerIn (line 8823), the
     // compare on 8824
-    float SteerIn = MIN(1.0f, ABS(2.0f * OrientationDiff / PI)) * 20.0f * CLAMP(Speed / 30.0f, 0.2f, 1.0f);
+    // the PS2's 20 is a local set with the turn limits (0x1D6948)
+    float SteerIn = SteerInDist * MIN(1.0f, ABS(2.0f * OrientationDiff / PI)) * CLAMP(Speed / 30.0f, 0.2f, 1.0f);
     if (*pDistToBend < SteerIn)
     {
         *pTargetOrientation =
@@ -7059,6 +7082,8 @@ void CCarCtrl::SteerAICarWithPhysicsTryingToBlockTarget_Stop(CVehicle *pVehicle,
     }
 }
 
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::SteerAICarBlockingPlayerForwardAndBack(CVehicle *pCar, float *pSteerAngle, float *pGas, float *pBrake,
                                                       bool *pHandBrake)
 {
@@ -7120,12 +7145,15 @@ void CCarCtrl::SteerAICarBlockingPlayerForwardAndBack(CVehicle *pCar, float *pSt
         }
     }
 }
+#pragma pop
 
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::SteerAICarTowardsPointInEscort(CVehicle *pCar, CVehicle *pTargetCar, float OffsetX, float OffsetY,
                                               float *pSteerAngle, float *pGasPedal, float *pBrakePedal,
                                               bool *pHandBrake)
 {
-    float CarOrientation, TargetOrientation, AngleDiff, Speed, SpeedDiff;
+    float CarOrientation, TargetOrientation, AngleDiff, SpeedDiff, Speed;
     float CarDirX, CarDirY, Length, ReqSpeed, CarToTarget;
     float DistToTarget, PastTarget, TargetSpeed, MaxSteerAngle;
     CVector SpeedVector;
@@ -7139,7 +7167,7 @@ void CCarCtrl::SteerAICarTowardsPointInEscort(CVehicle *pCar, CVehicle *pTargetC
     CarDirX = pCar->GetMatrix().GetForward().x;
     CarDirY = pCar->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(CarDirX * CarDirX + CarDirY * CarDirY);
-    if (Length != 0.0f)
+    if (Length)
     {
         CarDirX /= Length;
         CarDirY /= Length;
@@ -7178,7 +7206,8 @@ void CCarCtrl::SteerAICarTowardsPointInEscort(CVehicle *pCar, CVehicle *pTargetC
 
     if (PastTarget > 0.5f)
     {
-        TargetSpeed = pTargetCar->GetMoveSpeed().Magnitude() * CARCTRL_SPEED_SCALE;
+        TargetSpeed = pTargetCar->GetMoveSpeed().Magnitude();
+        TargetSpeed *= CARCTRL_SPEED_SCALE;
         if (DistToTarget < 15.0f)
         {
             ReqSpeed = MAX(TargetSpeed + MIN(4.0f, PastTarget - 0.5f - 0.1f), DistToTarget * 3.5f);
@@ -7227,11 +7256,12 @@ void CCarCtrl::SteerAICarTowardsPointInEscort(CVehicle *pCar, CVehicle *pTargetC
     else
     {
         *pGasPedal = 0.0f;
-        *pBrakePedal = MIN(0.5f, SpeedDiff / -20.0f);
+        *pBrakePedal = MIN(0.5f, -SpeedDiff / 20.0f);
     }
 
     *pSteerAngle = AngleDiff;
 }
+#pragma pop
 
 #pragma push
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor here
@@ -7650,6 +7680,8 @@ float FindFlightHeight(CPlane *pPlane, float Orientation)
 // Unlike Android's: bWithinAngles in one expression, the take-off speed and bTakingOff set in each arm, the clamps of
 // the yaw and the turn with the constant first, the yaw and the turn negated before a `*=`, the roll multiplier a static
 // -1, and 20.0 a double
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::FlyAIPlaneInCertainDirection(CPlane *pPlane)
 {
     UInt32 TimeThingNew = (CTimer::GetTimeInMilliseconds() + pPlane->RandomSeed) % PLANE_TERRAIN_CHECK_PERIOD;
@@ -7895,6 +7927,7 @@ void CCarCtrl::FlyAIPlaneInCertainDirection(CPlane *pPlane)
             pPlane->AutoPilot.TempAction = CAutoPilot::TEMPACT_NONE;
     }
 }
+#pragma pop
 
 // When the target plane is within 70 m and about level with us, and we're in front of it, now and then (4 values of
 // the random byte) start a manoeuvre that FlyAIPlaneInCertainDirection carries out: straight on, a sharp turn or a
@@ -7955,6 +7988,7 @@ void CCarCtrl::TriggerDogFightMoves(CVehicle *pPlane, CVehicle *pTargetPlane)
     }
 }
 
+#pragma auto_inline on
 void CCarCtrl::TestWhetherToFirePlaneGuns(CVehicle *pPlane, CEntity *pTargetEntity)
 {
     pPlane->m_nVehicleFlags.bFireGun = false;
@@ -7977,8 +8011,10 @@ void CCarCtrl::TestWhetherToFirePlaneGuns(CVehicle *pPlane, CEntity *pTargetEnti
         }
     }
 }
+#pragma auto_inline reset
 
 // Android's text, with GetMatrix() (m_pMat directly was 122 bytes off)
+#pragma auto_inline on
 void CCarCtrl::PossiblyFireHSMissile(CVehicle *pPlane, CEntity *pTargetEntity)
 {
     if (pTargetEntity)
@@ -8005,6 +8041,7 @@ void CCarCtrl::PossiblyFireHSMissile(CVehicle *pPlane, CEntity *pTargetEntity)
         }
     }
 }
+#pragma auto_inline reset
 
 void CCarCtrl::SteerAIPlaneTowardsTargetCoors(CAutomobile *pVeh)
 {
@@ -8015,6 +8052,8 @@ void CCarCtrl::SteerAIPlaneTowardsTargetCoors(CAutomobile *pVeh)
     FlyAIPlaneInCertainDirection(pPlane);
 }
 
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::GetAIPlaneToAttackPlayer(CAutomobile *pVeh)
 {
     CPlane *pPlane = (CPlane *)pVeh;
@@ -8035,6 +8074,7 @@ void CCarCtrl::GetAIPlaneToAttackPlayer(CAutomobile *pVeh)
     TestWhetherToFirePlaneGuns(pPlane, FindPlayerVehicle());
     PossiblyFireHSMissile(pPlane, FindPlayerVehicle());
 }
+#pragma pop
 
 void CCarCtrl::GetAIPlaneToDoDogFightAgainstPlayer(CAutomobile *pVeh)
 {
@@ -8051,6 +8091,8 @@ void CCarCtrl::GetAIPlaneToDoDogFightAgainstPlayer(CAutomobile *pVeh)
 }
 
 // A switch on the diversion, where Android has an if
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::GetAIPlaneToDoDogFight(CAutomobile *pVeh)
 {
     CPlane *pPlane = (CPlane *)pVeh;
@@ -8094,6 +8136,7 @@ void CCarCtrl::GetAIPlaneToDoDogFight(CAutomobile *pVeh)
     TestWhetherToFirePlaneGuns(pVeh, pTargetPhys);
     PossiblyFireHSMissile(pVeh, pTargetPhys);
 }
+#pragma pop
 
 void CCarCtrl::GetAIPlaneToFlyInDirection(CAutomobile *pVeh)
 {
@@ -8168,6 +8211,8 @@ void CCarCtrl::SteerAIHeliToCrashAndBurn(CAutomobile *pVeh)
 // of `= pHeli->`, and its Magnitude at the next line but one), the scan length and the throttle added to in each arm,
 // the distances to the sides starting at 1000 with no final else, !(Dist2 < 0) (test ah, 5; jnp), and the speed
 // cheat multiplied by the time step before 0.001. The DWARF's GetMoveSpeed on PredictedHeight's line is there too
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::FlyAIHeliInCertainDirection(CHeli *pHeli, float Orientation, float Distance, bool bSlowDownAtTarget)
 {
     bool bNewsHeliIsClose = false;
@@ -8373,9 +8418,12 @@ void CCarCtrl::FlyAIHeliInCertainDirection(CHeli *pHeli, float Orientation, floa
 
     pHeli->m_fPitchControl = MAX(-1.0f, MIN(pHeli->m_fPitchControl, 1.0f));
 }
+#pragma pop
 
 // Unlike Android's: the throttle cleared, then added to in each arm of the height test (Android's "+ 0.0f"), the random
 // term subtracted as a float, and the dot products with the target's direction take the heli's axis first
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::FlyAIHeliToTarget_FixedOrientation(CHeli *pHeli, float Orientation, CVector Target,
                                                   bool bSlowDownAtTarget)
 {
@@ -8459,6 +8507,7 @@ void CCarCtrl::FlyAIHeliToTarget_FixedOrientation(CHeli *pHeli, float Orientatio
     }
     pHeli->m_fPitchControl = MAX(-0.5f, MIN(pHeli->m_fPitchControl, 0.5f));
 }
+#pragma pop
 
 // PC passes true to FlyAIHeliToTarget_FixedOrientation, where Android passes false
 // Every member is read through pHeli, where Android's text has pVeh: libGTASA's member-load columns are one further on
@@ -8490,6 +8539,8 @@ void CCarCtrl::SteerAIHeliTowardsTargetCoors(CAutomobile *pVeh)
 // (docs/symptoms/2026-11-20-0833-*): with player.h right after carctrl.h it's 15011, where three unused valued locals
 // were needed with it after World.h (22030). FindPercDependingOnDistToLink needs none since GetPosition() is the
 // original's if/return after the class.
+#pragma push
+#pragma inline_depth(8)
 void CCarCtrl::GetAIHeliToAttackPlayer(CAutomobile *pVeh)
 {
     CHeli *pHeli = (CHeli *)pVeh;
@@ -8527,6 +8578,7 @@ void CCarCtrl::GetAIHeliToAttackPlayer(CAutomobile *pVeh)
 
     FireHeliRocketsAtTarget(pVeh, FindPlayerEntity());
 }
+#pragma pop
 
 void CCarCtrl::GetAIHeliToFlyInDirection(CAutomobile *pVeh)
 {

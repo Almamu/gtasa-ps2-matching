@@ -26,9 +26,9 @@
 
 // CRadar::m_radarRange, in world units: on foot, zooming out with the vehicle's speed (or a plane's height / 200) from
 // RADAR_ZOOM_OUT_START to RADAR_ZOOM_OUT_END, and the frontend map's. Real names unknown: Android has the literals
-#define RADAR_MIN_RANGE 180.0f  // real name unknown
+#define RADAR_MIN_RANGE 160.0f  // real name unknown; the PS2's (0x267E68: 180 on PC)
 #define RADAR_MAX_RANGE 350.0f  // real name unknown
-#define RADAR_PLANE_MIN_RANGE 340.0f  // real name unknown
+#define RADAR_PLANE_MIN_RANGE 320.0f  // real name unknown; the PS2's (0x267DDC: 340 on PC)
 #define RADAR_FRONTEND_MAP_RANGE 2990.0f  // real name unknown
 #define RADAR_ZOOM_OUT_START 0.3f  // real name unknown
 #define RADAR_ZOOM_OUT_END 0.9f  // real name unknown

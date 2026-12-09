@@ -129,8 +129,7 @@ void FxManager_c::Render(RwCamera *camPtr, bool8 doHeatHaze)
 
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
+    // no alpha test reference on the PS2 (0x3D4550)
 
     FxSystemBP_c *fxSysBPPtr;
 

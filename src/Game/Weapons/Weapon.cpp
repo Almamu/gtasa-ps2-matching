@@ -984,7 +984,7 @@ bool8 CWeapon::GenerateDamageEvent(CPed *pHitPed, CEntity *pEntity, eWeaponType 
     }
     else if (pHitPed->IsAlive())
     {
-        if (!event.AffectsPed(pHitPed))
+        if (event.AffectsPed(pHitPed) == false)  // masked on the PS2 (0x1367C8)
             return false;
 
         if (pEntity == FindPlayerPed())
@@ -1017,18 +1017,16 @@ bool8 CWeapon::GenerateDamageEvent(CPed *pHitPed, CEntity *pEntity, eWeaponType 
                 }
                 // ANIM_STD_NUM: no animation; ANIM_DOOR_OPENLEFT: ComputeDamageAnim's marker for an active task that
                 // refused to abort (the damage isn't taken)
-                else if (event.GetAnimId() != ANIM_STD_NUM)
+                // PS2: both tested first, then the marker again (0x136938)
+                else if (event.GetAnimId() != ANIM_STD_NUM && event.GetAnimId() != ANIM_DOOR_OPENLEFT)
                 {
-                    if (event.GetAnimId() != ANIM_DOOR_OPENLEFT)
-                    {
-                        pAnim = CAnimManager::BlendAnimation((RpClump *)pHitPed->m_pRwObject, event.GetAnimGroup(),
-                                                             event.GetAnimId(), event.GetAnimBlend());
-                        pAnim->SetSpeed(event.GetAnimSpeed());
-                        event.SetAnimAdded();
-                    }
-                    else
-                        bReturnVal = false;
+                    pAnim = CAnimManager::BlendAnimation((RpClump *)pHitPed->m_pRwObject, event.GetAnimGroup(),
+                                                         event.GetAnimId(), event.GetAnimBlend());
+                    pAnim->SetSpeed(event.GetAnimSpeed());
+                    event.SetAnimAdded();
                 }
+                else if (event.GetAnimId() == ANIM_DOOR_OPENLEFT)
+                    bReturnVal = false;
             }
         }
 
@@ -1046,10 +1044,11 @@ bool8 CWeapon::GenerateDamageEvent(CPed *pHitPed, CEntity *pEntity, eWeaponType 
             event.SetIsStealthMode(bIsStealthKill);
         }
 
-        if (!(pHitPed->m_nPedFlags.bInVehicle && pHitPed->m_nHealth > 0.0f &&
-              pHitPed->GetPedIntelligence()->GetTaskActive() &&
-              pHitPed->GetPedIntelligence()->GetTaskActive()->GetTaskType() == CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY))
-            pHitPed->GetPedIntelligence()->AddEvent(event, false);
+        if (pHitPed->m_nPedFlags.bInVehicle && pHitPed->m_nHealth > 0.0f &&
+            pHitPed->GetPedIntelligence()->GetTaskActive() &&
+            pHitPed->GetPedIntelligence()->GetTaskActive()->GetTaskType() == CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY)
+            return bReturnVal;  // its own return on the PS2 (0x136A6C)
+        pHitPed->GetPedIntelligence()->AddEvent(event, false);
     }
 
     return bReturnVal;

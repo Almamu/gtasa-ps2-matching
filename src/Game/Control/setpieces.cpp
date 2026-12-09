@@ -13,6 +13,7 @@
 #include "../Renderer/Streaming.h"
 #include "../Task/TaskPolice.h"
 #include "../Vehicles/Automobile.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 // The number left bare in this file (#4452): the set pieces' cars start off at 2/3 of a unit a time step, as Android
 // has it

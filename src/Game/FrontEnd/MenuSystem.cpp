@@ -201,15 +201,11 @@ void CMenuSystem::InputStandardMenu(uint8 id)
     while (!MenuInUse[CurrentMenuInUse] && CurrentMenuInUse < MAX_NUM_MENUS)
         CurrentMenuInUse++;
 
-    if (CPad::GetPad(0)->ButtonTriangleJustDown())
-    {
-        if (TIMER_NOT_PAUSED)
-            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
-    }
+    // no keyboard on the PS2, and the pause tested first (0x52C780)
+    if (TIMER_NOT_PAUSED && CPad::GetPad(0)->ButtonTriangleJustDown())
+        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
 
-    if (CPad::GetPad(0)->ButtonCrossJustDown() ||
-        (TIMER_PAUSED && CPad::GetPad(0)->NewKeyState.kENTER &&
-         !CPad::GetPad(0)->OldKeyState.kENTER))
+    if (CPad::GetPad(0)->ButtonCrossJustDown())
     {
         if (TIMER_NOT_PAUSED)
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
@@ -221,57 +217,54 @@ void CMenuSystem::InputStandardMenu(uint8 id)
     if (MenuNumber[id]->CurrentOptionInUse != MenuNumber[id]->CurrentSelectedItem)
         MenuNumber[id]->CurrentOptionInUse = MENU_NONE;
 
-    if (MenuNumber[id]->TotalItemsInThisMenu <= 1)
-        return;
-
-    if (CPad::GetPad(0)->GetAnaloguePadUp() ||
-        (MenuNumber[id]->UseDPad && CPad::GetPad(0)->DPadUpJustDown()) ||
-        (TIMER_PAUSED && CPad::GetPad(0)->NewKeyState.kUP && !CPad::GetPad(0)->OldKeyState.kUP))
+    // PS2: the rest in the test's block, no early return (0x52C8B0)
+    if (MenuNumber[id]->TotalItemsInThisMenu > 1)
     {
-        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
-        MenuNumber[id]->CurrentSelectedItem--;
-        while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
-                !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
-               MenuNumber[id]->CurrentSelectedItem >= 0)
+        if (CPad::GetPad(0)->GetAnaloguePadUp() ||
+            (MenuNumber[id]->UseDPad && CPad::GetPad(0)->DPadUpJustDown()))
+        {
+            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
             MenuNumber[id]->CurrentSelectedItem--;
-    }
+            while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
+                    !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
+                   MenuNumber[id]->CurrentSelectedItem >= 0)
+                MenuNumber[id]->CurrentSelectedItem--;
+        }
 
-    if (CPad::GetPad(0)->GetAnaloguePadDown() ||
-        (MenuNumber[id]->UseDPad && CPad::GetPad(0)->DPadDownJustDown()) ||
-        (TIMER_PAUSED && CPad::GetPad(0)->NewKeyState.kDOWN && !CPad::GetPad(0)->OldKeyState.kDOWN))
-    {
-        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
-        MenuNumber[id]->CurrentSelectedItem++;
-        while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
-                !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
-               MenuNumber[id]->CurrentSelectedItem < MenuNumber[id]->TotalItemsInThisMenu)
+        if (CPad::GetPad(0)->GetAnaloguePadDown() ||
+            (MenuNumber[id]->UseDPad && CPad::GetPad(0)->DPadDownJustDown()))
+        {
+            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
             MenuNumber[id]->CurrentSelectedItem++;
-    }
+            while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
+                    !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
+                   MenuNumber[id]->CurrentSelectedItem < MenuNumber[id]->TotalItemsInThisMenu)
+                MenuNumber[id]->CurrentSelectedItem++;
+        }
 
-    if (MenuNumber[id]->CurrentSelectedItem < 0)
-    {
-        MenuNumber[id]->CurrentSelectedItem = MenuNumber[id]->TotalItemsInThisMenu - 1;
-        while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
-                !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
-               MenuNumber[id]->CurrentSelectedItem >= 0)
-            MenuNumber[id]->CurrentSelectedItem--;
-    }
+        if (MenuNumber[id]->CurrentSelectedItem < 0)
+        {
+            MenuNumber[id]->CurrentSelectedItem = MenuNumber[id]->TotalItemsInThisMenu - 1;
+            while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
+                    !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
+                   MenuNumber[id]->CurrentSelectedItem >= 0)
+                MenuNumber[id]->CurrentSelectedItem--;
+        }
 
-    if (MenuNumber[id]->CurrentSelectedItem >= MenuNumber[id]->TotalItemsInThisMenu)
-    {
-        MenuNumber[id]->CurrentSelectedItem = 0;
-        while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
-                !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
-               MenuNumber[id]->CurrentSelectedItem < MenuNumber[id]->TotalItemsInThisMenu)
-            MenuNumber[id]->CurrentSelectedItem++;
+        if (MenuNumber[id]->CurrentSelectedItem >= MenuNumber[id]->TotalItemsInThisMenu)
+        {
+            MenuNumber[id]->CurrentSelectedItem = 0;
+            while ((!MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem] ||
+                    !MenuNumber[id]->Item[0][MenuNumber[id]->CurrentSelectedItem][0]) &&
+                   MenuNumber[id]->CurrentSelectedItem < MenuNumber[id]->TotalItemsInThisMenu)
+                MenuNumber[id]->CurrentSelectedItem++;
+        }
     }
 }
 
 void CMenuSystem::InputGridMenu(uint8 id)
 {
-    if (CPad::GetPad(0)->ButtonCrossJustDown() ||
-        (TIMER_PAUSED && CPad::GetPad(0)->NewKeyState.kENTER &&
-         !CPad::GetPad(0)->OldKeyState.kENTER))
+    if (CPad::GetPad(0)->ButtonCrossJustDown())
     {
         if (MenuNumber[id]->ItemActive[MenuNumber[id]->CurrentSelectedItem])
             MenuNumber[id]->CurrentOptionInUse = MenuNumber[id]->CurrentSelectedItem;

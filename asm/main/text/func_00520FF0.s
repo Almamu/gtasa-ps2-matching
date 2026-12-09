@@ -369,7 +369,7 @@ glabel func_00520FF0
     /* 4216D4 00521554 C416838F */  lw         $v1, %gp_rel(Gang1__9CGangWars)($gp)
     /* 4216D8 00521558 2D204000 */  daddu      $a0, $v0, $zero
     /* 4216DC 0052155C 2D304002 */  daddu      $a2, $s2, $zero
-    /* 4216E0 00521560 343C060C */  jal        func_0018F0D0
+    /* 4216E0 00521560 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* 4216E4 00521564 07006524 */   addiu     $a1, $v1, 0x7
   .L00521568:
     /* 4216E8 00521568 2D984000 */  daddu      $s3, $v0, $zero

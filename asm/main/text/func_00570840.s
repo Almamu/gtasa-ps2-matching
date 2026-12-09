@@ -326,7 +326,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470E3C 00570CBC 2D204002 */  daddu      $a0, $s2, $zero
     /* 470E40 00570CC0 06AB0046 */  mov.s      $f12, $f21
     /* 470E44 00570CC4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 470E48 00570CC8 5CCB150C */  jal        func_00572D70
+    /* 470E48 00570CC8 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 470E4C 00570CCC 46A30046 */   mov.s     $f13, $f20
     /* 470E50 00570CD0 04000324 */  addiu      $v1, $zero, 0x4
     /* 470E54 00570CD4 1C080010 */  b          .L00572D48
@@ -346,7 +346,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470E88 00570D08 2D204002 */  daddu      $a0, $s2, $zero
     /* 470E8C 00570D0C 06AB0046 */  mov.s      $f12, $f21
     /* 470E90 00570D10 02000524 */  addiu      $a1, $zero, 0x2
-    /* 470E94 00570D14 5CCB150C */  jal        func_00572D70
+    /* 470E94 00570D14 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 470E98 00570D18 46A30046 */   mov.s     $f13, $f20
     /* 470E9C 00570D1C 06000324 */  addiu      $v1, $zero, 0x6
     /* 470EA0 00570D20 09080010 */  b          .L00572D48
@@ -439,7 +439,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 470FD4 00570E54 2D204002 */  daddu      $a0, $s2, $zero
     /* 470FD8 00570E58 06AB0046 */  mov.s      $f12, $f21
     /* 470FDC 00570E5C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 470FE0 00570E60 5CCB150C */  jal        func_00572D70
+    /* 470FE0 00570E60 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 470FE4 00570E64 46A30046 */   mov.s     $f13, $f20
     /* 470FE8 00570E68 04000324 */  addiu      $v1, $zero, 0x4
     /* 470FEC 00570E6C B6070010 */  b          .L00572D48
@@ -459,7 +459,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471020 00570EA0 2D204002 */  daddu      $a0, $s2, $zero
     /* 471024 00570EA4 06AB0046 */  mov.s      $f12, $f21
     /* 471028 00570EA8 02000524 */  addiu      $a1, $zero, 0x2
-    /* 47102C 00570EAC 5CCB150C */  jal        func_00572D70
+    /* 47102C 00570EAC 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471030 00570EB0 46A30046 */   mov.s     $f13, $f20
     /* 471034 00570EB4 06000324 */  addiu      $v1, $zero, 0x6
     /* 471038 00570EB8 A3070010 */  b          .L00572D48
@@ -496,7 +496,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4710A4 00570F24 2D204002 */  daddu      $a0, $s2, $zero
     /* 4710A8 00570F28 06AB0046 */  mov.s      $f12, $f21
     /* 4710AC 00570F2C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4710B0 00570F30 5CCB150C */  jal        func_00572D70
+    /* 4710B0 00570F30 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4710B4 00570F34 46A30046 */   mov.s     $f13, $f20
     /* 4710B8 00570F38 06000324 */  addiu      $v1, $zero, 0x6
     /* 4710BC 00570F3C 82070010 */  b          .L00572D48
@@ -545,7 +545,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471164 00570FE4 2D204002 */  daddu      $a0, $s2, $zero
     /* 471168 00570FE8 06AB0046 */  mov.s      $f12, $f21
     /* 47116C 00570FEC 03000524 */  addiu      $a1, $zero, 0x3
-    /* 471170 00570FF0 5CCB150C */  jal        func_00572D70
+    /* 471170 00570FF0 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471174 00570FF4 46A30046 */   mov.s     $f13, $f20
     /* 471178 00570FF8 05000324 */  addiu      $v1, $zero, 0x5
     /* 47117C 00570FFC 52070010 */  b          .L00572D48
@@ -568,7 +568,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4711BC 0057103C 2D204002 */  daddu      $a0, $s2, $zero
     /* 4711C0 00571040 06AB0046 */  mov.s      $f12, $f21
     /* 4711C4 00571044 04000524 */  addiu      $a1, $zero, 0x4
-    /* 4711C8 00571048 5CCB150C */  jal        func_00572D70
+    /* 4711C8 00571048 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4711CC 0057104C 46A30046 */   mov.s     $f13, $f20
     /* 4711D0 00571050 03000324 */  addiu      $v1, $zero, 0x3
     /* 4711D4 00571054 3C070010 */  b          .L00572D48
@@ -578,7 +578,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4711E0 00571060 2D204002 */  daddu      $a0, $s2, $zero
     /* 4711E4 00571064 06AB0046 */  mov.s      $f12, $f21
     /* 4711E8 00571068 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4711EC 0057106C 5CCB150C */  jal        func_00572D70
+    /* 4711EC 0057106C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4711F0 00571070 46A30046 */   mov.s     $f13, $f20
     /* 4711F4 00571074 06000324 */  addiu      $v1, $zero, 0x6
     /* 4711F8 00571078 33070010 */  b          .L00572D48
@@ -587,7 +587,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471200 00571080 2D204002 */  daddu      $a0, $s2, $zero
     /* 471204 00571084 06AB0046 */  mov.s      $f12, $f21
     /* 471208 00571088 02000524 */  addiu      $a1, $zero, 0x2
-    /* 47120C 0057108C 5CCB150C */  jal        func_00572D70
+    /* 47120C 0057108C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471210 00571090 46A30046 */   mov.s     $f13, $f20
     /* 471214 00571094 06000324 */  addiu      $v1, $zero, 0x6
     /* 471218 00571098 2B070010 */  b          .L00572D48
@@ -640,7 +640,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4712C4 00571144 2D204002 */  daddu      $a0, $s2, $zero
     /* 4712C8 00571148 06AB0046 */  mov.s      $f12, $f21
     /* 4712CC 0057114C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 4712D0 00571150 5CCB150C */  jal        func_00572D70
+    /* 4712D0 00571150 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4712D4 00571154 46A30046 */   mov.s     $f13, $f20
     /* 4712D8 00571158 04000324 */  addiu      $v1, $zero, 0x4
     /* 4712DC 0057115C FA060010 */  b          .L00572D48
@@ -660,7 +660,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471310 00571190 2D204002 */  daddu      $a0, $s2, $zero
     /* 471314 00571194 06AB0046 */  mov.s      $f12, $f21
     /* 471318 00571198 05000524 */  addiu      $a1, $zero, 0x5
-    /* 47131C 0057119C 5CCB150C */  jal        func_00572D70
+    /* 47131C 0057119C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471320 005711A0 46A30046 */   mov.s     $f13, $f20
     /* 471324 005711A4 2D204002 */  daddu      $a0, $s2, $zero
     /* 471328 005711A8 2D282002 */  daddu      $a1, $s1, $zero
@@ -675,7 +675,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47134C 005711CC 2D204002 */  daddu      $a0, $s2, $zero
     /* 471350 005711D0 06AB0046 */  mov.s      $f12, $f21
     /* 471354 005711D4 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471358 005711D8 5CCB150C */  jal        func_00572D70
+    /* 471358 005711D8 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 47135C 005711DC 46A30046 */   mov.s     $f13, $f20
     /* 471360 005711E0 06000324 */  addiu      $v1, $zero, 0x6
     /* 471364 005711E4 D8060010 */  b          .L00572D48
@@ -770,7 +770,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4714A0 00571320 2D204002 */  daddu      $a0, $s2, $zero
     /* 4714A4 00571324 06AB0046 */  mov.s      $f12, $f21
     /* 4714A8 00571328 01000524 */  addiu      $a1, $zero, 0x1
-    /* 4714AC 0057132C 5CCB150C */  jal        func_00572D70
+    /* 4714AC 0057132C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4714B0 00571330 46A30046 */   mov.s     $f13, $f20
     /* 4714B4 00571334 04000324 */  addiu      $v1, $zero, 0x4
     /* 4714B8 00571338 83060010 */  b          .L00572D48
@@ -789,7 +789,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4714E8 00571368 2D204002 */  daddu      $a0, $s2, $zero
     /* 4714EC 0057136C 06AB0046 */  mov.s      $f12, $f21
     /* 4714F0 00571370 05000524 */  addiu      $a1, $zero, 0x5
-    /* 4714F4 00571374 5CCB150C */  jal        func_00572D70
+    /* 4714F4 00571374 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4714F8 00571378 46A30046 */   mov.s     $f13, $f20
     /* 4714FC 0057137C 2D204002 */  daddu      $a0, $s2, $zero
     /* 471500 00571380 2D282002 */  daddu      $a1, $s1, $zero
@@ -804,7 +804,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471524 005713A4 2D204002 */  daddu      $a0, $s2, $zero
     /* 471528 005713A8 06AB0046 */  mov.s      $f12, $f21
     /* 47152C 005713AC 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471530 005713B0 5CCB150C */  jal        func_00572D70
+    /* 471530 005713B0 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471534 005713B4 46A30046 */   mov.s     $f13, $f20
     /* 471538 005713B8 06000324 */  addiu      $v1, $zero, 0x6
     /* 47153C 005713BC 62060010 */  b          .L00572D48
@@ -846,7 +846,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4715BC 0057143C 2D204002 */  daddu      $a0, $s2, $zero
     /* 4715C0 00571440 06AB0046 */  mov.s      $f12, $f21
     /* 4715C4 00571444 05000524 */  addiu      $a1, $zero, 0x5
-    /* 4715C8 00571448 5CCB150C */  jal        func_00572D70
+    /* 4715C8 00571448 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4715CC 0057144C 46A30046 */   mov.s     $f13, $f20
     /* 4715D0 00571450 2D204002 */  daddu      $a0, $s2, $zero
     /* 4715D4 00571454 2D282002 */  daddu      $a1, $s1, $zero
@@ -861,7 +861,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4715F8 00571478 2D204002 */  daddu      $a0, $s2, $zero
     /* 4715FC 0057147C 06AB0046 */  mov.s      $f12, $f21
     /* 471600 00571480 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471604 00571484 5CCB150C */  jal        func_00572D70
+    /* 471604 00571484 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471608 00571488 46A30046 */   mov.s     $f13, $f20
     /* 47160C 0057148C 06000324 */  addiu      $v1, $zero, 0x6
     /* 471610 00571490 2D060010 */  b          .L00572D48
@@ -985,7 +985,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4717A8 00571628 2D204002 */  daddu      $a0, $s2, $zero
     /* 4717AC 0057162C 06AB0046 */  mov.s      $f12, $f21
     /* 4717B0 00571630 04000524 */  addiu      $a1, $zero, 0x4
-    /* 4717B4 00571634 5CCB150C */  jal        func_00572D70
+    /* 4717B4 00571634 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4717B8 00571638 46A30046 */   mov.s     $f13, $f20
     /* 4717BC 0057163C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4717C0 00571640 03000324 */  addiu      $v1, $zero, 0x3
@@ -1077,7 +1077,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4718F8 00571778 2D204002 */  daddu      $a0, $s2, $zero
     /* 4718FC 0057177C 06AB0046 */  mov.s      $f12, $f21
     /* 471900 00571780 05000524 */  addiu      $a1, $zero, 0x5
-    /* 471904 00571784 5CCB150C */  jal        func_00572D70
+    /* 471904 00571784 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471908 00571788 46A30046 */   mov.s     $f13, $f20
     /* 47190C 0057178C 2D204002 */  daddu      $a0, $s2, $zero
     /* 471910 00571790 2D282002 */  daddu      $a1, $s1, $zero
@@ -1092,7 +1092,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471934 005717B4 2D204002 */  daddu      $a0, $s2, $zero
     /* 471938 005717B8 06AB0046 */  mov.s      $f12, $f21
     /* 47193C 005717BC 02000524 */  addiu      $a1, $zero, 0x2
-    /* 471940 005717C0 5CCB150C */  jal        func_00572D70
+    /* 471940 005717C0 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471944 005717C4 46A30046 */   mov.s     $f13, $f20
     /* 471948 005717C8 06000324 */  addiu      $v1, $zero, 0x6
     /* 47194C 005717CC 5E050010 */  b          .L00572D48
@@ -1115,7 +1115,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47198C 0057180C 2D204002 */  daddu      $a0, $s2, $zero
     /* 471990 00571810 06AB0046 */  mov.s      $f12, $f21
     /* 471994 00571814 05000524 */  addiu      $a1, $zero, 0x5
-    /* 471998 00571818 5CCB150C */  jal        func_00572D70
+    /* 471998 00571818 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 47199C 0057181C 46A30046 */   mov.s     $f13, $f20
     /* 4719A0 00571820 2D204002 */  daddu      $a0, $s2, $zero
     /* 4719A4 00571824 2D282002 */  daddu      $a1, $s1, $zero
@@ -1130,7 +1130,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4719C8 00571848 2D204002 */  daddu      $a0, $s2, $zero
     /* 4719CC 0057184C 06AB0046 */  mov.s      $f12, $f21
     /* 4719D0 00571850 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4719D4 00571854 5CCB150C */  jal        func_00572D70
+    /* 4719D4 00571854 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4719D8 00571858 46A30046 */   mov.s     $f13, $f20
     /* 4719DC 0057185C 06000324 */  addiu      $v1, $zero, 0x6
     /* 4719E0 00571860 39050010 */  b          .L00572D48
@@ -1186,7 +1186,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471A98 00571918 2D204002 */  daddu      $a0, $s2, $zero
     /* 471A9C 0057191C 06AB0046 */  mov.s      $f12, $f21
     /* 471AA0 00571920 01000524 */  addiu      $a1, $zero, 0x1
-    /* 471AA4 00571924 5CCB150C */  jal        func_00572D70
+    /* 471AA4 00571924 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471AA8 00571928 46A30046 */   mov.s     $f13, $f20
     /* 471AAC 0057192C 04000324 */  addiu      $v1, $zero, 0x4
     /* 471AB0 00571930 05050010 */  b          .L00572D48
@@ -1301,7 +1301,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471C38 00571AB8 2D204002 */  daddu      $a0, $s2, $zero
     /* 471C3C 00571ABC 06AB0046 */  mov.s      $f12, $f21
     /* 471C40 00571AC0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 471C44 00571AC4 5CCB150C */  jal        func_00572D70
+    /* 471C44 00571AC4 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471C48 00571AC8 46A30046 */   mov.s     $f13, $f20
     /* 471C4C 00571ACC 04000324 */  addiu      $v1, $zero, 0x4
     /* 471C50 00571AD0 9D040010 */  b          .L00572D48
@@ -1412,7 +1412,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471DDC 00571C5C 2D204002 */  daddu      $a0, $s2, $zero
     /* 471DE0 00571C60 06AB0046 */  mov.s      $f12, $f21
     /* 471DE4 00571C64 03000524 */  addiu      $a1, $zero, 0x3
-    /* 471DE8 00571C68 5CCB150C */  jal        func_00572D70
+    /* 471DE8 00571C68 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471DEC 00571C6C 46A30046 */   mov.s     $f13, $f20
     /* 471DF0 00571C70 05000324 */  addiu      $v1, $zero, 0x5
     /* 471DF4 00571C74 34040010 */  b          .L00572D48
@@ -1511,7 +1511,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 471F30 00571DB0 2D204002 */  daddu      $a0, $s2, $zero
     /* 471F34 00571DB4 06AB0046 */  mov.s      $f12, $f21
     /* 471F38 00571DB8 04000524 */  addiu      $a1, $zero, 0x4
-    /* 471F3C 00571DBC 5CCB150C */  jal        func_00572D70
+    /* 471F3C 00571DBC 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 471F40 00571DC0 46A30046 */   mov.s     $f13, $f20
     /* 471F44 00571DC4 03000324 */  addiu      $v1, $zero, 0x3
     /* 471F48 00571DC8 DF030010 */  b          .L00572D48
@@ -1602,7 +1602,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472084 00571F04 2D204002 */  daddu      $a0, $s2, $zero
     /* 472088 00571F08 06AB0046 */  mov.s      $f12, $f21
     /* 47208C 00571F0C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 472090 00571F10 5CCB150C */  jal        func_00572D70
+    /* 472090 00571F10 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472094 00571F14 46A30046 */   mov.s     $f13, $f20
     /* 472098 00571F18 04000324 */  addiu      $v1, $zero, 0x4
     /* 47209C 00571F1C 8A030010 */  b          .L00572D48
@@ -1625,7 +1625,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4720DC 00571F5C 2D204002 */  daddu      $a0, $s2, $zero
     /* 4720E0 00571F60 06AB0046 */  mov.s      $f12, $f21
     /* 4720E4 00571F64 05000524 */  addiu      $a1, $zero, 0x5
-    /* 4720E8 00571F68 5CCB150C */  jal        func_00572D70
+    /* 4720E8 00571F68 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4720EC 00571F6C 46A30046 */   mov.s     $f13, $f20
     /* 4720F0 00571F70 2D204002 */  daddu      $a0, $s2, $zero
     /* 4720F4 00571F74 2D282002 */  daddu      $a1, $s1, $zero
@@ -1640,7 +1640,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472118 00571F98 2D204002 */  daddu      $a0, $s2, $zero
     /* 47211C 00571F9C 06AB0046 */  mov.s      $f12, $f21
     /* 472120 00571FA0 02000524 */  addiu      $a1, $zero, 0x2
-    /* 472124 00571FA4 5CCB150C */  jal        func_00572D70
+    /* 472124 00571FA4 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472128 00571FA8 46A30046 */   mov.s     $f13, $f20
     /* 47212C 00571FAC 06000324 */  addiu      $v1, $zero, 0x6
     /* 472130 00571FB0 65030010 */  b          .L00572D48
@@ -1712,7 +1712,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472220 005720A0 2D204002 */  daddu      $a0, $s2, $zero
     /* 472224 005720A4 06AB0046 */  mov.s      $f12, $f21
     /* 472228 005720A8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 47222C 005720AC 5CCB150C */  jal        func_00572D70
+    /* 47222C 005720AC 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472230 005720B0 46A30046 */   mov.s     $f13, $f20
     /* 472234 005720B4 04000324 */  addiu      $v1, $zero, 0x4
     /* 472238 005720B8 23030010 */  b          .L00572D48
@@ -1731,7 +1731,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472268 005720E8 2D204002 */  daddu      $a0, $s2, $zero
     /* 47226C 005720EC 06AB0046 */  mov.s      $f12, $f21
     /* 472270 005720F0 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472274 005720F4 5CCB150C */  jal        func_00572D70
+    /* 472274 005720F4 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472278 005720F8 46A30046 */   mov.s     $f13, $f20
     /* 47227C 005720FC 2D204002 */  daddu      $a0, $s2, $zero
     /* 472280 00572100 2D282002 */  daddu      $a1, $s1, $zero
@@ -1746,7 +1746,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4722A4 00572124 2D204002 */  daddu      $a0, $s2, $zero
     /* 4722A8 00572128 06AB0046 */  mov.s      $f12, $f21
     /* 4722AC 0057212C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4722B0 00572130 5CCB150C */  jal        func_00572D70
+    /* 4722B0 00572130 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4722B4 00572134 46A30046 */   mov.s     $f13, $f20
     /* 4722B8 00572138 06000324 */  addiu      $v1, $zero, 0x6
     /* 4722BC 0057213C 02030010 */  b          .L00572D48
@@ -1808,7 +1808,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47237C 005721FC 2D204002 */  daddu      $a0, $s2, $zero
     /* 472380 00572200 06AB0046 */  mov.s      $f12, $f21
     /* 472384 00572204 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472388 00572208 5CCB150C */  jal        func_00572D70
+    /* 472388 00572208 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 47238C 0057220C 46A30046 */   mov.s     $f13, $f20
     /* 472390 00572210 2D204002 */  daddu      $a0, $s2, $zero
     /* 472394 00572214 2D282002 */  daddu      $a1, $s1, $zero
@@ -1823,7 +1823,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4723B8 00572238 2D204002 */  daddu      $a0, $s2, $zero
     /* 4723BC 0057223C 06AB0046 */  mov.s      $f12, $f21
     /* 4723C0 00572240 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4723C4 00572244 5CCB150C */  jal        func_00572D70
+    /* 4723C4 00572244 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4723C8 00572248 46A30046 */   mov.s     $f13, $f20
     /* 4723CC 0057224C 06000324 */  addiu      $v1, $zero, 0x6
     /* 4723D0 00572250 BD020010 */  b          .L00572D48
@@ -1888,7 +1888,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4724B0 00572330 2D204002 */  daddu      $a0, $s2, $zero
     /* 4724B4 00572334 06AB0046 */  mov.s      $f12, $f21
     /* 4724B8 00572338 03000524 */  addiu      $a1, $zero, 0x3
-    /* 4724BC 0057233C 5CCB150C */  jal        func_00572D70
+    /* 4724BC 0057233C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4724C0 00572340 46A30046 */   mov.s     $f13, $f20
     /* 4724C4 00572344 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4724C8 00572348 05000324 */  addiu      $v1, $zero, 0x5
@@ -1951,7 +1951,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47259C 0057241C 2D204002 */  daddu      $a0, $s2, $zero
     /* 4725A0 00572420 06AB0046 */  mov.s      $f12, $f21
     /* 4725A4 00572424 03000524 */  addiu      $a1, $zero, 0x3
-    /* 4725A8 00572428 5CCB150C */  jal        func_00572D70
+    /* 4725A8 00572428 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4725AC 0057242C 46A30046 */   mov.s     $f13, $f20
     /* 4725B0 00572430 05000324 */  addiu      $v1, $zero, 0x5
     /* 4725B4 00572434 44020010 */  b          .L00572D48
@@ -2032,7 +2032,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4726CC 0057254C 2D204002 */  daddu      $a0, $s2, $zero
     /* 4726D0 00572550 06AB0046 */  mov.s      $f12, $f21
     /* 4726D4 00572554 05000524 */  addiu      $a1, $zero, 0x5
-    /* 4726D8 00572558 5CCB150C */  jal        func_00572D70
+    /* 4726D8 00572558 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4726DC 0057255C 46A30046 */   mov.s     $f13, $f20
     /* 4726E0 00572560 2D204002 */  daddu      $a0, $s2, $zero
     /* 4726E4 00572564 2D282002 */  daddu      $a1, $s1, $zero
@@ -2047,7 +2047,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472708 00572588 2D204002 */  daddu      $a0, $s2, $zero
     /* 47270C 0057258C 06AB0046 */  mov.s      $f12, $f21
     /* 472710 00572590 02000524 */  addiu      $a1, $zero, 0x2
-    /* 472714 00572594 5CCB150C */  jal        func_00572D70
+    /* 472714 00572594 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472718 00572598 46A30046 */   mov.s     $f13, $f20
     /* 47271C 0057259C 06000324 */  addiu      $v1, $zero, 0x6
     /* 472720 005725A0 E9010010 */  b          .L00572D48
@@ -2069,7 +2069,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47275C 005725DC 2D204002 */  daddu      $a0, $s2, $zero
     /* 472760 005725E0 06AB0046 */  mov.s      $f12, $f21
     /* 472764 005725E4 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472768 005725E8 5CCB150C */  jal        func_00572D70
+    /* 472768 005725E8 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 47276C 005725EC 46A30046 */   mov.s     $f13, $f20
     /* 472770 005725F0 2D204002 */  daddu      $a0, $s2, $zero
     /* 472774 005725F4 2D282002 */  daddu      $a1, $s1, $zero
@@ -2084,7 +2084,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472798 00572618 2D204002 */  daddu      $a0, $s2, $zero
     /* 47279C 0057261C 06AB0046 */  mov.s      $f12, $f21
     /* 4727A0 00572620 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4727A4 00572624 5CCB150C */  jal        func_00572D70
+    /* 4727A4 00572624 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4727A8 00572628 46A30046 */   mov.s     $f13, $f20
     /* 4727AC 0057262C 06000324 */  addiu      $v1, $zero, 0x6
     /* 4727B0 00572630 C5010010 */  b          .L00572D48
@@ -2156,7 +2156,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4728A4 00572724 2D204002 */  daddu      $a0, $s2, $zero
     /* 4728A8 00572728 06AB0046 */  mov.s      $f12, $f21
     /* 4728AC 0057272C 05000524 */  addiu      $a1, $zero, 0x5
-    /* 4728B0 00572730 5CCB150C */  jal        func_00572D70
+    /* 4728B0 00572730 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4728B4 00572734 46A30046 */   mov.s     $f13, $f20
     /* 4728B8 00572738 2D204002 */  daddu      $a0, $s2, $zero
     /* 4728BC 0057273C 2D282002 */  daddu      $a1, $s1, $zero
@@ -2171,7 +2171,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4728E0 00572760 2D204002 */  daddu      $a0, $s2, $zero
     /* 4728E4 00572764 06AB0046 */  mov.s      $f12, $f21
     /* 4728E8 00572768 02000524 */  addiu      $a1, $zero, 0x2
-    /* 4728EC 0057276C 5CCB150C */  jal        func_00572D70
+    /* 4728EC 0057276C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 4728F0 00572770 46A30046 */   mov.s     $f13, $f20
     /* 4728F4 00572774 06000324 */  addiu      $v1, $zero, 0x6
     /* 4728F8 00572778 73010010 */  b          .L00572D48
@@ -2283,7 +2283,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472A74 005728F4 2D204002 */  daddu      $a0, $s2, $zero
     /* 472A78 005728F8 06AB0046 */  mov.s      $f12, $f21
     /* 472A7C 005728FC 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472A80 00572900 5CCB150C */  jal        func_00572D70
+    /* 472A80 00572900 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472A84 00572904 46A30046 */   mov.s     $f13, $f20
     /* 472A88 00572908 2D204002 */  daddu      $a0, $s2, $zero
     /* 472A8C 0057290C 2D282002 */  daddu      $a1, $s1, $zero
@@ -2298,7 +2298,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472AB0 00572930 2D204002 */  daddu      $a0, $s2, $zero
     /* 472AB4 00572934 06AB0046 */  mov.s      $f12, $f21
     /* 472AB8 00572938 02000524 */  addiu      $a1, $zero, 0x2
-    /* 472ABC 0057293C 5CCB150C */  jal        func_00572D70
+    /* 472ABC 0057293C 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472AC0 00572940 46A30046 */   mov.s     $f13, $f20
     /* 472AC4 00572944 06000324 */  addiu      $v1, $zero, 0x6
     /* 472AC8 00572948 FF000010 */  b          .L00572D48
@@ -2338,7 +2338,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472B40 005729C0 2D204002 */  daddu      $a0, $s2, $zero
     /* 472B44 005729C4 06AB0046 */  mov.s      $f12, $f21
     /* 472B48 005729C8 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472B4C 005729CC 5CCB150C */  jal        func_00572D70
+    /* 472B4C 005729CC 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472B50 005729D0 46A30046 */   mov.s     $f13, $f20
     /* 472B54 005729D4 2D204002 */  daddu      $a0, $s2, $zero
     /* 472B58 005729D8 2D282002 */  daddu      $a1, $s1, $zero
@@ -2353,7 +2353,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472B7C 005729FC 2D204002 */  daddu      $a0, $s2, $zero
     /* 472B80 00572A00 06AB0046 */  mov.s      $f12, $f21
     /* 472B84 00572A04 02000524 */  addiu      $a1, $zero, 0x2
-    /* 472B88 00572A08 5CCB150C */  jal        func_00572D70
+    /* 472B88 00572A08 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472B8C 00572A0C 46A30046 */   mov.s     $f13, $f20
     /* 472B90 00572A10 06000324 */  addiu      $v1, $zero, 0x6
     /* 472B94 00572A14 CC000010 */  b          .L00572D48
@@ -2405,7 +2405,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472C48 00572AC8 2D204002 */  daddu      $a0, $s2, $zero
     /* 472C4C 00572ACC 06AB0046 */  mov.s      $f12, $f21
     /* 472C50 00572AD0 03000524 */  addiu      $a1, $zero, 0x3
-    /* 472C54 00572AD4 5CCB150C */  jal        func_00572D70
+    /* 472C54 00572AD4 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472C58 00572AD8 46A30046 */   mov.s     $f13, $f20
     /* 472C5C 00572ADC 05000324 */  addiu      $v1, $zero, 0x5
     /* 472C60 00572AE0 99000010 */  b          .L00572D48
@@ -2499,7 +2499,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472D88 00572C08 2D204002 */  daddu      $a0, $s2, $zero
     /* 472D8C 00572C0C 06AB0046 */  mov.s      $f12, $f21
     /* 472D90 00572C10 04000524 */  addiu      $a1, $zero, 0x4
-    /* 472D94 00572C14 5CCB150C */  jal        func_00572D70
+    /* 472D94 00572C14 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472D98 00572C18 46A30046 */   mov.s     $f13, $f20
     /* 472D9C 00572C1C 03000324 */  addiu      $v1, $zero, 0x3
     /* 472DA0 00572C20 49000010 */  b          .L00572D48
@@ -2521,7 +2521,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472DDC 00572C5C 2D204002 */  daddu      $a0, $s2, $zero
     /* 472DE0 00572C60 06AB0046 */  mov.s      $f12, $f21
     /* 472DE4 00572C64 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472DE8 00572C68 5CCB150C */  jal        func_00572D70
+    /* 472DE8 00572C68 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472DEC 00572C6C 46A30046 */   mov.s     $f13, $f20
     /* 472DF0 00572C70 2D204002 */  daddu      $a0, $s2, $zero
     /* 472DF4 00572C74 2D282002 */  daddu      $a1, $s1, $zero
@@ -2536,7 +2536,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472E18 00572C98 2D204002 */  daddu      $a0, $s2, $zero
     /* 472E1C 00572C9C 06AB0046 */  mov.s      $f12, $f21
     /* 472E20 00572CA0 02000524 */  addiu      $a1, $zero, 0x2
-    /* 472E24 00572CA4 5CCB150C */  jal        func_00572D70
+    /* 472E24 00572CA4 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472E28 00572CA8 46A30046 */   mov.s     $f13, $f20
     /* 472E2C 00572CAC 06000324 */  addiu      $v1, $zero, 0x6
     /* 472E30 00572CB0 25000010 */  b          .L00572D48
@@ -2558,7 +2558,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472E6C 00572CEC 2D204002 */  daddu      $a0, $s2, $zero
     /* 472E70 00572CF0 06AB0046 */  mov.s      $f12, $f21
     /* 472E74 00572CF4 05000524 */  addiu      $a1, $zero, 0x5
-    /* 472E78 00572CF8 5CCB150C */  jal        func_00572D70
+    /* 472E78 00572CF8 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472E7C 00572CFC 46A30046 */   mov.s     $f13, $f20
     /* 472E80 00572D00 2D204002 */  daddu      $a0, $s2, $zero
     /* 472E84 00572D04 2D282002 */  daddu      $a1, $s1, $zero
@@ -2573,7 +2573,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 472EA8 00572D28 2D204002 */  daddu      $a0, $s2, $zero
     /* 472EAC 00572D2C 06AB0046 */  mov.s      $f12, $f21
     /* 472EB0 00572D30 02000524 */  addiu      $a1, $zero, 0x2
-    /* 472EB4 00572D34 5CCB150C */  jal        func_00572D70
+    /* 472EB4 00572D34 5CCB150C */  jal        RequestNewPlayerCarEngineSound__21CAEVehicleAudioEntityFsff
     /* 472EB8 00572D38 46A30046 */   mov.s     $f13, $f20
     /* 472EBC 00572D3C 06000324 */  addiu      $v1, $zero, 0x6
     /* 472EC0 00572D40 A50043A2 */  sb         $v1, 0xA5($s2)

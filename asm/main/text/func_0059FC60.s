@@ -10,7 +10,7 @@
 nonmatching func_0059FC60, 0x8
 
 glabel func_0059FC60
-    /* 49FDE0 0059FC60 1C7F1608 */  j          func_0059FC70
+    /* 49FDE0 0059FC60 1C7F1608 */  j          ActivateCheat__6CCheatFUi
     /* 49FDE4 0059FC64 5B000424 */   addiu     $a0, $zero, 0x5B
 endlabel func_0059FC60
     /* 49FDE8 0059FC68 00000000 */  nop

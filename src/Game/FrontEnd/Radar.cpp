@@ -2027,7 +2027,7 @@ void CRadar::DrawMap()
     else
     {
         if (CTheScripts::RadarZoomValue != 0)
-            m_radarRange = 180 - CTheScripts::RadarZoomValue;  // RADAR_MIN_RANGE, in int arithmetic
+            m_radarRange = 160 - CTheScripts::RadarZoomValue;  // RADAR_MIN_RANGE, in int arithmetic
         else
             m_radarRange = RADAR_MIN_RANGE;
     }

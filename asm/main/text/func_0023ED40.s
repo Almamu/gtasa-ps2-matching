@@ -208,7 +208,7 @@ glabel func_0023ED40
   .L0023F00C:
     /* 13F18C 0023F00C D823090C */  jal        GetPad__4CPadFi
     /* 13F190 0023F010 2D800000 */   daddu     $s0, $zero, $zero
-    /* 13F194 0023F014 D42A090C */  jal        func_0024AB50
+    /* 13F194 0023F014 D42A090C */  jal        GetAnaloguePadLeft__4CPadFv
     /* 13F198 0023F018 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F19C 0023F01C 0C004014 */  bnez       $v0, .L0023F050
     /* 13F1A0 0023F020 2D200000 */   daddu     $a0, $zero, $zero
@@ -290,7 +290,7 @@ glabel func_0023ED40
   .L0023F11C:
     /* 13F29C 0023F11C D823090C */  jal        GetPad__4CPadFi
     /* 13F2A0 0023F120 00000000 */   nop
-    /* 13F2A4 0023F124 E42A090C */  jal        func_0024AB90
+    /* 13F2A4 0023F124 E42A090C */  jal        GetAnaloguePadRight__4CPadFv
     /* 13F2A8 0023F128 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F2AC 0023F12C 0C004014 */  bnez       $v0, .L0023F160
     /* 13F2B0 0023F130 2D200000 */   daddu     $a0, $zero, $zero
@@ -372,7 +372,7 @@ glabel func_0023ED40
   .L0023F22C:
     /* 13F3AC 0023F22C D823090C */  jal        GetPad__4CPadFi
     /* 13F3B0 0023F230 00000000 */   nop
-    /* 13F3B4 0023F234 B42A090C */  jal        func_0024AAD0
+    /* 13F3B4 0023F234 B42A090C */  jal        GetAnaloguePadUp__4CPadFv
     /* 13F3B8 0023F238 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F3BC 0023F23C 0C004014 */  bnez       $v0, .L0023F270
     /* 13F3C0 0023F240 2D200000 */   daddu     $a0, $zero, $zero
@@ -395,7 +395,7 @@ glabel func_0023ED40
     /* 13F3F8 0023F278 2D200000 */   daddu     $a0, $zero, $zero
     /* 13F3FC 0023F27C D823090C */  jal        GetPad__4CPadFi
     /* 13F400 0023F280 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13F404 0023F284 C42A090C */  jal        func_0024AB10
+    /* 13F404 0023F284 C42A090C */  jal        GetAnaloguePadDown__4CPadFv
     /* 13F408 0023F288 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F40C 0023F28C 0C004014 */  bnez       $v0, .L0023F2C0
     /* 13F410 0023F290 2D200000 */   daddu     $a0, $zero, $zero
@@ -775,7 +775,7 @@ glabel func_0023ED40
     /* 13F92C 0023F7AC 2D200000 */   daddu     $a0, $zero, $zero
     /* 13F930 0023F7B0 D823090C */  jal        GetPad__4CPadFi
     /* 13F934 0023F7B4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13F938 0023F7B8 C42A090C */  jal        func_0024AB10
+    /* 13F938 0023F7B8 C42A090C */  jal        GetAnaloguePadDown__4CPadFv
     /* 13F93C 0023F7BC 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F940 0023F7C0 0C004014 */  bnez       $v0, .L0023F7F4
     /* 13F944 0023F7C4 2D200000 */   daddu     $a0, $zero, $zero
@@ -801,7 +801,7 @@ glabel func_0023ED40
   .L0023F808:
     /* 13F988 0023F808 D823090C */  jal        GetPad__4CPadFi
     /* 13F98C 0023F80C 00000000 */   nop
-    /* 13F990 0023F810 B42A090C */  jal        func_0024AAD0
+    /* 13F990 0023F810 B42A090C */  jal        GetAnaloguePadUp__4CPadFv
     /* 13F994 0023F814 2D204000 */   daddu     $a0, $v0, $zero
     /* 13F998 0023F818 0C004014 */  bnez       $v0, .L0023F84C
     /* 13F99C 0023F81C 2D200000 */   daddu     $a0, $zero, $zero
@@ -1027,7 +1027,7 @@ glabel func_0023ED40
   .L0023FB44:
     /* 13FCC4 0023FB44 D823090C */  jal        GetPad__4CPadFi
     /* 13FCC8 0023FB48 00000000 */   nop
-    /* 13FCCC 0023FB4C E42A090C */  jal        func_0024AB90
+    /* 13FCCC 0023FB4C E42A090C */  jal        GetAnaloguePadRight__4CPadFv
     /* 13FCD0 0023FB50 2D204000 */   daddu     $a0, $v0, $zero
     /* 13FCD4 0023FB54 0C004014 */  bnez       $v0, .L0023FB88
     /* 13FCD8 0023FB58 2D200000 */   daddu     $a0, $zero, $zero
@@ -1052,7 +1052,7 @@ glabel func_0023ED40
   .L0023FB98:
     /* 13FD18 0023FB98 D823090C */  jal        GetPad__4CPadFi
     /* 13FD1C 0023FB9C 00000000 */   nop
-    /* 13FD20 0023FBA0 D42A090C */  jal        func_0024AB50
+    /* 13FD20 0023FBA0 D42A090C */  jal        GetAnaloguePadLeft__4CPadFv
     /* 13FD24 0023FBA4 2D204000 */   daddu     $a0, $v0, $zero
     /* 13FD28 0023FBA8 0C004014 */  bnez       $v0, .L0023FBDC
     /* 13FD2C 0023FBAC 2D200000 */   daddu     $a0, $zero, $zero

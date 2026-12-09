@@ -35,6 +35,7 @@
 #include "Weapon.h"
 #include "../Core/ModelIds.h"
 #include "../Control/replay.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 CProjectileInfo gaProjectileInfo[MAX_PROJECTILES];
 CProjectile *CProjectileInfo::ms_apProjectile[MAX_PROJECTILES];
@@ -402,7 +403,9 @@ void CProjectileInfo::RemoveDetonatorProjectiles()
                 pProjInfo->m_bProjectileActive = false;
                 pProjInfo->RemoveFXSystem(false);
 
-                pProj->m_nFlags.bRemoveFromWorld = true;
+                // removed and deleted on the PS2 (0x1312A0)
+                CWorld::Remove(pProj);
+                delete pProj;
             }
         }
     }

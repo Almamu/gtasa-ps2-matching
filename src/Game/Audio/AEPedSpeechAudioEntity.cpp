@@ -49,7 +49,7 @@
 // 7 s), the busy tests (every 64th frame for chat, more than 15 models requested), the moods' wanted level and the
 // 3 minutes after a mission pass, the talking face's 2800 ms, 255 as a lookup's "no sound" and the pedless entity's
 // 60 m (3600.0f squared), volume and roll-off. Positional subscripts follow s_Conversation's rows and
-// aSpeechContextVolumeOffsets' entries, listed at their definitions
+// the context volume offsets, listed at their definitions
 
 // The file's .bss, defined last to first, as the original has it (b613d0-b61c50).
 // the CJ strains' loud ends, which nothing writes, so they're 0 as on Android
@@ -102,8 +102,13 @@ const char *aAudioPedTypeNames[PED_TYPE_END] = {"PED_TYPE_GEN",  "PED_TYPE_EMG",
 
 // the volumes GetSpeechContextVolumeOffset reads where Android has constants: the CJ strains' quiet ends, then the
 // stomach rumble, drowning and breathing
-// real name unknown: an array here, where libGTASA's DWARF has PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT and the others; named from its use in GetSpeechContextVolumeOffset (was unk_8c8120)
-float aSpeechContextVolumeOffsets[5] = {-18.0f, -21.0f, -6.0f, 3.0f, -12.0f};
+// five floats on the PS2, each in small data (0x668960-0x668970), as libGTASA's DWARF has PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT
+// and the others (the last three's names unknown)
+float PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT = -18.0f;
+float PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FIT = -21.0f;
+float STOMACH_RUMBLE_VOLUME_OFFSET = -6.0f;  // real name unknown
+float PAIN_CJ_DROWNING_VOLUME_OFFSET = 3.0f;  // real name unknown
+float BREATHING_VOLUME_OFFSET = -12.0f;  // real name unknown
 
 // The probability and event tests are two ifs, as libGTASA's rows have them (#2598): r15c merges the two returns' tests
 // onto the first if's line, so line 235's event compare (`cmp r6, #0x34`) sits at the condition's start, column 6,
@@ -1301,16 +1306,17 @@ float CAEPedSpeechAudioEntity::GetSpeechContextVolumeOffset(Int16 GlobalSpeechCo
     // CJ's strain is louder the fatter he is than muscular
     case CONTEXT_GLOBAL_PAIN_CJ_STRAIN:
         fRatio = CLAMP((CStats::GetStatValue(FAT) - CStats::GetStatValue(BODY_MUSCLE)) / 1000.0f, -1.0f, 1.0f);
-        return aSpeechContextVolumeOffsets[0] + (PAIN_CJ_STRAIN_VOLUME_OFFSET_FAT - aSpeechContextVolumeOffsets[0]) * ((fRatio + 1.0) * 0.5);
+        return PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT + (0.5f + 0.5f * fRatio) * (PAIN_CJ_STRAIN_VOLUME_OFFSET_FAT - PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT);
     case CONTEXT_GLOBAL_PAIN_CJ_STRAIN_EXHALE:
         fRatio = CLAMP((CStats::GetStatValue(FAT) - CStats::GetStatValue(BODY_MUSCLE)) / 1000.0f, -1.0f, 1.0f);
-        return aSpeechContextVolumeOffsets[1] + (PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FAT - aSpeechContextVolumeOffsets[1]) * ((fRatio + 1.0) * 0.5);
+        return PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FIT +
+               (0.5f + 0.5f * fRatio) * (PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FAT - PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FIT);
     case CONTEXT_GLOBAL_STOMACH_RUMBLE:
-        return aSpeechContextVolumeOffsets[2];
+        return STOMACH_RUMBLE_VOLUME_OFFSET;
     case CONTEXT_GLOBAL_PAIN_CJ_DROWNING:
-        return aSpeechContextVolumeOffsets[3];
+        return PAIN_CJ_DROWNING_VOLUME_OFFSET;
     case CONTEXT_GLOBAL_BREATHING:
-        return aSpeechContextVolumeOffsets[4];
+        return BREATHING_VOLUME_OFFSET;
     default:
         return 0.0f;
     }

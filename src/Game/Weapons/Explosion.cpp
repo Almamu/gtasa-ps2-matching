@@ -29,6 +29,7 @@
 #include "../Effects/fxSystem.h"
 #include "../Renderer/color.h"
 #include "../Renderer/pointlights.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 CAEExplosionAudioEntity CExplosion::m_ExplosionAudioEntity;
 static CExplosion gaExplosion[MAX_EXPLOSIONS];

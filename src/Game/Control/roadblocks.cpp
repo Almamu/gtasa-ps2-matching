@@ -32,6 +32,7 @@
 #include "../Task/TaskGoTo.h"
 #include "../Weapons/WeaponInfo.h"
 #include "../Core/ModelIds.h"
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 // The numbers left bare in this file (#4452) are Android's literals too: random turns of a byte centred on 0
 // (`(GetRandomNumber() & 255) - 128.0f` times a scale), the barrier's random nudges in 16 steps of 0.05f and its
@@ -331,7 +332,7 @@ bool CRoadBlocks::GenerateRoadBlockPedsForCar(CVehicle *pVehicle, int nOrientati
         }
 
         pNewPed->m_pMyVehicle = pVehicle;
-        REGREF(pVehicle, (CEntity **)&pNewPed->m_pMyVehicle);
+        REGREF(pNewPed->m_pMyVehicle, (CEntity **)&pNewPed->m_pMyVehicle);  // read back (0x1F36F4)
         pNewPed->m_nPedFlags.bCullExtraFarAway = true;
         CVisibilityPlugins::SetClumpAlpha((RpClump *)pNewPed->GetRwObject(), 0);
 
@@ -357,13 +358,13 @@ bool CRoadBlocks::GenerateRoadBlockPedsForCar(CVehicle *pVehicle, int nOrientati
             }
             else if (CGangs::Gang[pedType - PEDTYPE_GANG1].SecondWeapon)
             {
-                if (RandomInt >= ROADBLOCK_GANG_SECOND_WEAPON_PERCENT)
+                if (RandomInt < ROADBLOCK_GANG_SECOND_WEAPON_PERCENT)
                 {
-                    weaponType = CGangs::Gang[pedType - PEDTYPE_GANG1].SecondWeapon;
+                    weaponType = CGangs::Gang[pedType - PEDTYPE_GANG1].FirstWeapon;
                 }
                 else
                 {
-                    weaponType = CGangs::Gang[pedType - PEDTYPE_GANG1].FirstWeapon;
+                    weaponType = CGangs::Gang[pedType - PEDTYPE_GANG1].SecondWeapon;
                 }
             }
             else

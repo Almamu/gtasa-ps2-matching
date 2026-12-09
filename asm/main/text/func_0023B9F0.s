@@ -43,7 +43,7 @@ glabel func_0023B9F0
   .L0023BA68:
     /* 13BBE8 0023BA68 D823090C */  jal        GetPad__4CPadFi
     /* 13BBEC 0023BA6C 00000000 */   nop
-    /* 13BBF0 0023BA70 B42A090C */  jal        func_0024AAD0
+    /* 13BBF0 0023BA70 B42A090C */  jal        GetAnaloguePadUp__4CPadFv
     /* 13BBF4 0023BA74 2D204000 */   daddu     $a0, $v0, $zero
     /* 13BBF8 0023BA78 0C004014 */  bnez       $v0, .L0023BAAC
     /* 13BBFC 0023BA7C 2D200000 */   daddu     $a0, $zero, $zero
@@ -82,7 +82,7 @@ glabel func_0023B9F0
   .L0023BAF0:
     /* 13BC70 0023BAF0 D823090C */  jal        GetPad__4CPadFi
     /* 13BC74 0023BAF4 00000000 */   nop
-    /* 13BC78 0023BAF8 C42A090C */  jal        func_0024AB10
+    /* 13BC78 0023BAF8 C42A090C */  jal        GetAnaloguePadDown__4CPadFv
     /* 13BC7C 0023BAFC 2D204000 */   daddu     $a0, $v0, $zero
     /* 13BC80 0023BB00 0D004014 */  bnez       $v0, .L0023BB38
     /* 13BC84 0023BB04 01000364 */   daddiu    $v1, $zero, 0x1

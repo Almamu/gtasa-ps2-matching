@@ -914,7 +914,7 @@ glabel func_0051FB40
     /* 4209CC 0052084C C416838F */  lw         $v1, %gp_rel(Gang1__9CGangWars)($gp)
     /* 4209D0 00520850 2D204000 */  daddu      $a0, $v0, $zero
     /* 4209D4 00520854 B000A68F */  lw         $a2, 0xB0($sp)
-    /* 4209D8 00520858 343C060C */  jal        func_0018F0D0
+    /* 4209D8 00520858 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* 4209DC 0052085C 07006524 */   addiu     $a1, $v1, 0x7
   .L00520860:
     /* 4209E0 00520860 2D804000 */  daddu      $s0, $v0, $zero

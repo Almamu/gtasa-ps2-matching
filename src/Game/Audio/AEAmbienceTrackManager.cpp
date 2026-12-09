@@ -568,11 +568,12 @@ void CAEAmbienceTrackManager::CheckForPause()
 {
     float fFrequencyScalingFactor;
 
-    if (TIMER_PAUSED || FrontEndMenuManager.m_MainMenu)
+    // PS2: no front end test, and the stream's two channels are scaled (0x595390)
+    if (TIMER_PAUSED)
         fFrequencyScalingFactor = 0.0f;
     else
         fFrequencyScalingFactor = m_fAmbienceFrequencyScalingFactor;
 
     AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, AMBIENCE_STREAM, fFrequencyScalingFactor);
-    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, AMBIENCE_STREAM, fFrequencyScalingFactor);
+    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, AMBIENCE_STREAM + 1, fFrequencyScalingFactor);
 }

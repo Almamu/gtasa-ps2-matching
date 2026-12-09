@@ -106,8 +106,8 @@ glabel func_0059D3E0
     /* 49D6C0 0059D540 01000324 */  addiu      $v1, $zero, 0x1
     /* 49D6C4 0059D544 80201200 */  sll        $a0, $s2, 2
     /* 49D6C8 0059D548 181A83A3 */  sb         $v1, %gp_rel(m_bHasPlayerCheated__6CCheat)($gp)
-    /* 49D6CC 0059D54C 6500033C */  lui        $v1, %hi(D_0064A5E0)
-    /* 49D6D0 0059D550 E0A56324 */  addiu      $v1, $v1, %lo(D_0064A5E0)
+    /* 49D6CC 0059D54C 6500033C */  lui        $v1, %hi(m_aCheatFunctions__6CCheat)
+    /* 49D6D0 0059D550 E0A56324 */  addiu      $v1, $v1, %lo(m_aCheatFunctions__6CCheat)
     /* 49D6D4 0059D554 21186400 */  addu       $v1, $v1, $a0
     /* 49D6D8 0059D558 0000638C */  lw         $v1, 0x0($v1)
     /* 49D6DC 0059D55C 06006010 */  beqz       $v1, .L0059D578

@@ -14,7 +14,7 @@ glabel func_0023B8F0
     /* 13BA74 0023B8F4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 13BA78 0023B8F8 D823090C */  jal        GetPad__4CPadFi
     /* 13BA7C 0023B8FC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13BA80 0023B900 E42A090C */  jal        func_0024AB90
+    /* 13BA80 0023B900 E42A090C */  jal        GetAnaloguePadRight__4CPadFv
     /* 13BA84 0023B904 2D204000 */   daddu     $a0, $v0, $zero
     /* 13BA88 0023B908 0C004014 */  bnez       $v0, .L0023B93C
     /* 13BA8C 0023B90C 2D200000 */   daddu     $a0, $zero, $zero

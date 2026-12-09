@@ -633,7 +633,7 @@ glabel func_00318A00
     /* 219478 003192F8 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 21947C 003192FC 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 219480 00319300 B8E0268C */  lw         $a2, %lo(D_006FE0B8)($at)
-    /* 219484 00319304 343C060C */  jal        func_0018F0D0
+    /* 219484 00319304 343C060C */  jal        __ct__12CCivilianPedF8ePedTypeUi
     /* 219488 00319308 2D204000 */   daddu     $a0, $v0, $zero
     /* 21948C 0031930C 00000000 */  nop
   .L00319310:

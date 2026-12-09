@@ -3424,6 +3424,11 @@ void CAEVehicleAudioEntity::UpdateVehicleEngineSound(Int16 SoundType, float Freq
         pS->SetRelativeFrequency(Frequency);
         pS->SetEmittedVolume(Volume);
     }
+    // PS2: a sound without a virtual channel is asked for again (0x574158)
+    else if (m_EngineSounds[SoundType].nPS2VirtualChannel == -1)
+    {
+        RequestNewPlayerCarEngineSound(SoundType, Frequency, VehicleRelativeVolume);
+    }
 }
 
 void CAEVehicleAudioEntity::JustGotInVehicleAsDriver()
@@ -4276,9 +4281,10 @@ void CAEVehicleAudioEntity::ProcessVehicleFlatTyre(cVehicleParams &VehicleParams
     switch (m_VehicleAudioSetting.VehicleAudioType)
     {
     case AE_SPECIAL:
-        // the golf cart (model 457) has car wheels
-        if (VehicleParams.pVehicle->GetModelIndex() == MODEL_CADDY)
+        // the golf cart (model 457) has car wheels; a switch on the PS2 (0x575E50: beq to the case, b to the break)
+        switch (VehicleParams.pVehicle->GetModelIndex())
         {
+        case MODEL_CADDY:
             for (i = 0; i < MAX_WHEELS; i++)
             {
                 if (((CAutomobile *)VehicleParams.pVehicle)->Damage.GetWheelStatus(i) == DT_WHEEL_BURST &&
@@ -4288,6 +4294,7 @@ void CAEVehicleAudioEntity::ProcessVehicleFlatTyre(cVehicleParams &VehicleParams
                     break;
                 }
             }
+            break;
         }
         break;
     case AE_CAR:
@@ -4729,7 +4736,7 @@ void CAEVehicleAudioEntity::ProcessRainOnVehicle(cVehicleParams &VehicleParams)
 }
 
 #define AE_AIRCRAFT_FREQ_STEP 0.0053333323f
-#define AE_HELI_SPIN_UP_FREQ_STEP 0.03
+#define AE_HELI_SPIN_UP_FREQ_STEP 0.03f  // a float on the PS2 (no double steps in ProcessDummyHeli, 0x579A10)
 #define AE_JET_THRUST_VOLUME_DEC 1.0
 
 void CAEVehicleAudioEntity::ProcessAircraft(cVehicleParams &vp)
@@ -5525,18 +5532,24 @@ void CAEVehicleAudioEntity::ProcessPlayerHeli(cVehicleParams &vp)
 
     xy = DotProduct(vp.pVehicle->GetMatrix().GetForward(), CameraToVehicle);
 
-    fAngle = (1.0f - DotProduct(vp.pVehicle->GetMatrix().GetUp(), CVector(0.0f, 0.0f, 1.0f))) * 0.5f;
+    fAngle = DotProduct(vp.pVehicle->GetMatrix().GetUp(), CVector(0.0f, 0.0f, 1.0f));
+    fAngle = (1.0f - fAngle) * 0.5f;
 
     xy_normalised = (xy + 1.0f) * 0.5f;
 
     // a second clamp, which Android doesn't have: the original tests and stores it here
     if (fSpinNorm > 1.0f)
         fSpinNorm = 1.0f;
+    // PS2: a third clamp into a local nothing reads, its test and branches left
+    if (fSpinNorm < 0.2f)
+        fSpinNorm2 = 0.2f;
+    else
+        fSpinNorm2 = fSpinNorm;
 
     if (vp.ThisAccel > 0)
-        FreqAdd = 0.1f;
+        FreqAdd += 0.1f;
     if (vp.ThisBrake > 0)
-        FreqAdd -= 0.05f;
+        FreqAdd += -0.05f;
 
     FrontLinearVolume = (1.0f - xy_normalised * AE_AIRCRAFT_FRONT_TO_REAR_LEAKAGE) * fSpinNormVol;
     FrontVolume = 20.0f * CAEAudioUtility::AudioLog10(FrontLinearVolume) + 8.0f;
@@ -5546,7 +5559,7 @@ void CAEVehicleAudioEntity::ProcessPlayerHeli(cVehicleParams &vp)
 
     NearVolume = 20.0f * CAEAudioUtility::AudioLog10(fSpinNormVol) + 2.0f;
 
-    Frequency = (fAngle * 0.2f + 1.0f) * (FreqAdd + 1.0f) * fSpinNormFreq;
+    Frequency = fSpinNormFreq * (fAngle * 0.2f + 1.0f) * (FreqAdd + 1.0f);
 
     if (vp.pVehicle->m_nHealth < 390.0f)
     {
@@ -5647,13 +5660,19 @@ void CAEVehicleAudioEntity::ProcessDummyHeli(cVehicleParams &vp)
 
     xy = DotProduct(vp.pVehicle->GetMatrix().GetForward(), CameraToVehicle);
 
-    fAngle = (1.0f - DotProduct(vp.pVehicle->GetMatrix().GetUp(), CVector(0.0f, 0.0f, 1.0f))) * 0.5f;
+    fAngle = DotProduct(vp.pVehicle->GetMatrix().GetUp(), CVector(0.0f, 0.0f, 1.0f));
+    fAngle = (1.0f - fAngle) * 0.5f;
 
     xy_normalised = (xy + 1.0f) * 0.5f;
 
     // a second clamp, which Android doesn't have: the original tests and stores it here
     if (fSpinNorm > 1.0f)
         fSpinNorm = 1.0f;
+    // PS2: a third clamp into a local nothing reads, its test and branches left (0x579C9C)
+    if (fSpinNorm < 0.2f)
+        fSpinNorm2 = 0.2f;
+    else
+        fSpinNorm2 = fSpinNorm;
 
     FrontLinearVolume = (1.0f - xy_normalised * AE_AIRCRAFT_FRONT_TO_REAR_LEAKAGE) * fSpinNormVol;
     FrontVolume = 20.0f * CAEAudioUtility::AudioLog10(FrontLinearVolume) + 8.0f;
@@ -5663,7 +5682,7 @@ void CAEVehicleAudioEntity::ProcessDummyHeli(cVehicleParams &vp)
 
     NearVolume = 20.0f * CAEAudioUtility::AudioLog10(fSpinNormVol) + 2.0f;
 
-    Frequency = (fAngle * 0.2f + 1.0f) * fSpinNormFreq;
+    Frequency = fSpinNormFreq * (fAngle * 0.2f + 1.0f);
 
     if (vp.pVehicle->m_nHealth < 390.0f)
     {
@@ -6554,7 +6573,7 @@ void CAEVehicleAudioEntity::GetHornState(Bool8 *pbHornOn, cVehicleParams &Vehicl
                 VehicleParams.pVehicle->m_cHorn = 44;
 
             if (VehicleParams.pVehicle->m_cHorn == 44)
-                VehicleParams.pVehicle->m_nHornPattern = CAEAudioUtility::GetRandomNumberInRange(0, 7);
+                VehicleParams.pVehicle->m_nHornPattern = (Int16)CAEAudioUtility::GetRandomNumberInRange(0, 7);  // sign-extended to 16 bits (0x57C878)
 
             if (!HornPattern[VehicleParams.pVehicle->m_nHornPattern][44 - VehicleParams.pVehicle->m_cHorn])
             {
@@ -6572,7 +6591,13 @@ void CAEVehicleAudioEntity::GetHornState(Bool8 *pbHornOn, cVehicleParams &Vehicl
 
 void CAEVehicleAudioEntity::GetSirenState(Bool8 *pbSirenOn, Bool8 *pbFastSirenOn, cVehicleParams &VehicleParams)
 {
-    if (!m_bWreckedVehicle && m_bUsesSiren)
+    // PS2: the wrecked test returns on its own (0x57C914)
+    if (m_bWreckedVehicle)
+    {
+        *pbSirenOn = FALSE;
+        return;
+    }
+    if (m_bUsesSiren)
     {
         if (VehicleParams.pVehicle->m_nVehicleFlags.bSirenOrAlarm)
         {
