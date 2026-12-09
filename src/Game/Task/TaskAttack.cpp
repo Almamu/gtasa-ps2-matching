@@ -911,7 +911,7 @@ void CTaskSimpleFight::FightHitCar(CPed *pPed, CVehicle *pHitCar, CVector &vecHi
         // brackets; Android's `fStrikeDamage * (fMass * 0.00075f)` folds the constant first (20 bytes off)
         pHitCar->VehicleDamage(FIGHT_CHAINSAW_CAR_DAMAGE_MULT * (pHitCar->pHandling->fMass) * fStrikeDamage,
                                nColPieceType, pPed,
-                               &vecHitPoint, &vecDelta, WEAPONTYPE_CHAINSAW);
+                               &vecHitPoint, &vecDelta, weaponType);  // the PS2 passes the local (0x40191C)
     }
     else
         pHitCar->VehicleDamage(FIGHT_CAR_DAMAGE_MULT * (pHitCar->pHandling->fMass) * fStrikeDamage, nColPieceType,
@@ -937,9 +937,15 @@ void CTaskSimpleFight::FightHitCar(CPed *pPed, CVehicle *pHitCar, CVector &vecHi
     if (HealthAfter < HealthBefore)
     {
         pHitCar->LastDamagedWeaponType = weaponType;
-        pHitCar->pLastDamageEntity = pPed;
-        REGREF(pPed, &pHitCar->pLastDamageEntity);
+        // the attacker tested, and the reference registered from the member, on the PS2 (0x401A68)
+        if (pPed)
+        {
+            pHitCar->pLastDamageEntity = pPed;
+            REGREF(pHitCar->pLastDamageEntity, &pHitCar->pLastDamageEntity);
+        }
     }
+    // the sounds under a test of the ped on the PS2 (0x401A80)
+    if (pPed)
     {
         if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_CHAINSAW)
             pPed->m_PedWeaponAudioEntity.AddAudioEvent(AUDIO_EVENT_WEAPON_CHAINSAW_CUTTING);
@@ -983,6 +989,8 @@ void CTaskSimpleFight::FightHitObj(CPed *pPed, CObject *pHitObj, CVector &vecHit
         pHitObj->ObjectDamage(fStrikeDamage * FIGHT_OBJECT_DAMAGE_MULT, &vecHitPoint, &vecNormal, pPed,
                               pPed->GetWeapon()->GetWeaponType());
     }
+    // the sounds under a test of the ped on the PS2 (0x401DDC)
+    if (pPed)
     {
         if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_CHAINSAW)
             pPed->m_PedWeaponAudioEntity.AddAudioEvent(AUDIO_EVENT_WEAPON_CHAINSAW_CUTTING);
@@ -6845,6 +6853,10 @@ CTask *CTaskComplexDestroyCarArmed::CreateSubTask(int iSubTaskType, CPed *pPed)
                                                       TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                       true, true);
         break;
+    // the PS2 has a finished case, compared first (0x414664)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
+        break;
     // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3418). Android has
     // no default, but spliced into Android's file under r15c it gives libGTASA's code, location lists and rows (its
     // store has no row of its own), so libGTASA can't tell; without it cl lowers the switch to a sub chain
@@ -7375,8 +7387,10 @@ void CTaskSimpleStealthKill::ManageAnim(CPed *pPed)
     {
         m_pAnim =
             CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, m_nAnimGroup, ANIM_STEALTH_HIT_PART2, 8.0f);
+        // the PS2 passes an int 5000, converted at the call (li 5000, cvt.s.w at 0x415F9C), where PC reads
+        // CPedDamageResponseCalculator::ms_fStealthKillDamage
         CPedDamageResponseCalculator damageResponseCalculator(
-            m_pOtherPed, CPedDamageResponseCalculator::ms_fStealthKillDamage, m_pOtherPed->GetWeapon()->GetWeaponType(),
+            m_pOtherPed, 5000, m_pOtherPed->GetWeapon()->GetWeaponType(),
             PED_SPHERE_CHEST, false);
         CEventDamage event(m_pOtherPed, CTimer::GetTimeInMilliseconds(), m_pOtherPed->GetWeapon()->GetWeaponType(),
                            PED_SPHERE_CHEST, 0, false, pPed->m_nPedFlags.bInVehicle);

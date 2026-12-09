@@ -32,8 +32,8 @@ glabel func_0045E5E0
   .L0045E628:
     /* 35E7A8 0045E628 09006010 */  beqz       $v1, .L0045E650
     /* 35E7AC 0045E62C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 35E7B0 0045E630 6600023C */  lui        $v0, %hi(D_00662028)
-    /* 35E7B4 0045E634 28204224 */  addiu      $v0, $v0, %lo(D_00662028)
+    /* 35E7B0 0045E630 6600023C */  lui        $v0, %hi(__vt__32CEntitySeekPosCalculatorFixedPos)
+    /* 35E7B4 0045E634 28204224 */  addiu      $v0, $v0, %lo(__vt__32CEntitySeekPosCalculatorFixedPos)
     /* 35E7B8 0045E638 04006010 */  beqz       $v1, .L0045E64C
     /* 35E7BC 0045E63C 400022AE */   sw        $v0, 0x40($s1)
     /* 35E7C0 0045E640 6600023C */  lui        $v0, %hi(__vt__24CEntitySeekPosCalculator)

@@ -76,9 +76,9 @@ glabel func_0047B2F0
     /* 37B55C 0047B3DC 88F20F0C */  jal        IsGoToTask__5CTaskFPC5CTask
     /* 37B560 0047B3E0 00000000 */   nop
     /* 37B564 0047B3E4 E2004010 */  beqz       $v0, .L0047B770
-    /* 37B568 0047B3E8 6600033C */   lui       $v1, %hi(D_00661E40)
+    /* 37B568 0047B3E8 6600033C */   lui       $v1, %hi(__vt__14CEntityScanner)
     /* 37B56C 0047B3EC 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 37B570 0047B3F0 401E6324 */  addiu      $v1, $v1, %lo(D_00661E40)
+    /* 37B570 0047B3F0 401E6324 */  addiu      $v1, $v1, %lo(__vt__14CEntityScanner)
     /* 37B574 0047B3F4 2D200000 */  daddu      $a0, $zero, $zero
     /* 37B578 0047B3F8 0000A3AC */  sw         $v1, 0x0($a1)
     /* 37B57C 0047B3FC 0400A0AC */  sw         $zero, 0x4($a1)
@@ -293,8 +293,8 @@ glabel func_0047B2F0
     /* 37B878 0047B6F8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37B87C 0047B6FC 00000000 */  nop
   .L0047B700:
-    /* 37B880 0047B700 6600033C */  lui        $v1, %hi(D_00661E40)
-    /* 37B884 0047B704 401E6324 */  addiu      $v1, $v1, %lo(D_00661E40)
+    /* 37B880 0047B700 6600033C */  lui        $v1, %hi(__vt__14CEntityScanner)
+    /* 37B884 0047B704 401E6324 */  addiu      $v1, $v1, %lo(__vt__14CEntityScanner)
     /* 37B888 0047B708 2D800000 */  daddu      $s0, $zero, $zero
     /* 37B88C 0047B70C 0E000010 */  b          .L0047B748
     /* 37B890 0047B710 7000A3AF */   sw        $v1, 0x70($sp)

@@ -16,7 +16,7 @@ dlabel __vt__15CTaskSimpleJump
     /* 5625B8 00662438 B0DF4C00 */ .word func_004CDFB0
     /* 5625BC 0066243C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5625C0 00662440 00644C00 */ .word MakeAbortable__15CTaskSimpleJumpFP4CPediPC6CEvent
-    /* 5625C4 00662444 40644C00 */ .word func_004C6440
+    /* 5625C4 00662444 40644C00 */ .word ProcessPed__15CTaskSimpleJumpFP4CPed
     /* 5625C8 00662448 B0FA1F00 */ .word func_001FFAB0
     /* 5625CC 0066244C 00000000 */ .word 0x00000000
 enddlabel __vt__15CTaskSimpleJump

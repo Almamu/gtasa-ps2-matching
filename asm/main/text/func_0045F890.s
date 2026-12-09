@@ -26,7 +26,7 @@ glabel func_0045F890
     /* 35FA44 0045F8C4 1400078E */  lw         $a3, 0x14($s0)
     /* 35FA48 0045F8C8 24000EC6 */  lwc1       $f14, 0x24($s0)
     /* 35FA4C 0045F8CC 01000924 */  addiu      $t1, $zero, 0x1
-    /* 35FA50 0045F8D0 1079110C */  jal        func_0045E440
+    /* 35FA50 0045F8D0 1079110C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP7CEntityiifffUcUc
     /* 35FA54 0045F8D4 01004830 */   andi      $t0, $v0, 0x1
   .L0045F8D8:
     /* 35FA58 0045F8D8 440002C6 */  lwc1       $f2, 0x44($s0)

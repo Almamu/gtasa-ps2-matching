@@ -644,12 +644,11 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
 
 bool CPedGeometryAnalyser::IsInAir(const CPed &ped)
 {
-    if (ped.m_nPedFlags.bInVehicle ||
-        (ped.GetPedIntelligence()->GetTaskActive() &&
-         (ped.GetPedIntelligence()->GetTaskSwim() || ped.GetPedIntelligence()->GetTaskJetPack() ||
-          ped.GetPedIntelligence()->GetTaskActiveSimplest()->GetTaskType() == CTaskTypes::TASK_SIMPLE_CLIMB)))
-        return false;
-    else
+    // the in-air test as the block, its false after it (0x589818)
+    if (!(ped.m_nPedFlags.bInVehicle ||
+          (ped.GetPedIntelligence()->GetTaskActive() &&
+           (ped.GetPedIntelligence()->GetTaskSwim() || ped.GetPedIntelligence()->GetTaskJetPack() ||
+            ped.GetPedIntelligence()->GetTaskActiveSimplest()->GetTaskType() == CTaskTypes::TASK_SIMPLE_CLIMB))))
     {
         // the PC code sets bIsJumping in an if, reads ms_fInAirOffset where Android has 1.5f, tests bGetGround first and
         // sets it only when the sphere test hits
@@ -672,6 +671,7 @@ bool CPedGeometryAnalyser::IsInAir(const CPed &ped)
         }
         return !bGetGround;
     }
+    return false;
 }
 
 int CPedGeometryAnalyser::ComputeBuildingHitPoints(const CVector &vStart, const CVector &vTarget)

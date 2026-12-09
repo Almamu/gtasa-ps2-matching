@@ -19,7 +19,7 @@ dlabel __vt__28CTaskComplexWalkAlongsidePed
     /* 562CD4 00662B54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562CD8 00662B58 D0BC4E00 */ .word CreateNextSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
     /* 562CDC 00662B5C 60BC4E00 */ .word CreateFirstSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
-    /* 562CE0 00662B60 30BF4E00 */ .word func_004EBF30
+    /* 562CE0 00662B60 30BF4E00 */ .word ControlSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
     /* 562CE4 00662B64 00000000 */ .word 0x00000000
     /* 562CE8 00662B68 00000000 */ .word 0x00000000
     /* 562CEC 00662B6C 00000000 */ .word 0x00000000

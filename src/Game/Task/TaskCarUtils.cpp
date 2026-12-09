@@ -64,22 +64,17 @@ int CCarEnterExit::ComputeDoorFlag(const CVehicle &vehicle, const int iDoor, con
     int iDoorFlag = 0;
     if (bSettingFlags && (vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE || vehicle.UsesTandemSeating()))
     {
+        // the front and rear doors share their cases on the PS2, compared from the last up (0x440330)
         switch (iDoor)
         {
-        case CAR_DOOR_RF:
-            iDoorFlag = CAR_DOOR_FLAG_FRONT_SEAT;
-            break;
-        case CAR_DOOR_RR:
-            iDoorFlag = CAR_DOOR_FLAG_REAR_SEAT;
-            break;
         case CAR_DOOR_LF:
+        case CAR_DOOR_RF:
+        case CAR_WINDSCREEN:
             iDoorFlag = CAR_DOOR_FLAG_FRONT_SEAT;
             break;
         case CAR_DOOR_LR:
+        case CAR_DOOR_RR:
             iDoorFlag = CAR_DOOR_FLAG_REAR_SEAT;
-            break;
-        case CAR_WINDSCREEN:
-            iDoorFlag = CAR_DOOR_FLAG_FRONT_SEAT;
             break;
         }
     }
@@ -87,8 +82,8 @@ int CCarEnterExit::ComputeDoorFlag(const CVehicle &vehicle, const int iDoor, con
     {
         switch (iDoor)
         {
-        case CAR_DOOR_LF:
         case CAR_WINDSCREEN:
+        case CAR_DOOR_LF:
             iDoorFlag = CAR_DOOR_FLAG_LF;
             break;
         case CAR_DOOR_LR:
@@ -110,22 +105,17 @@ int CCarEnterExit::ComputeOppositeDoorFlag(const CVehicle &vehicle, const int iD
     int iDoorFlag = 0;
     if (bSettingFlags && (vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE || vehicle.UsesTandemSeating()))
     {
+        // the front and rear doors share their cases on the PS2, compared from the last up (0x440410)
         switch (iDoor)
         {
-        case CAR_DOOR_RF:
-            iDoorFlag = CAR_DOOR_FLAG_FRONT_SEAT;
-            break;
-        case CAR_DOOR_RR:
-            iDoorFlag = CAR_DOOR_FLAG_REAR_SEAT;
-            break;
         case CAR_DOOR_LF:
+        case CAR_DOOR_RF:
+        case CAR_WINDSCREEN:
             iDoorFlag = CAR_DOOR_FLAG_FRONT_SEAT;
             break;
         case CAR_DOOR_LR:
+        case CAR_DOOR_RR:
             iDoorFlag = CAR_DOOR_FLAG_REAR_SEAT;
-            break;
-        case CAR_WINDSCREEN:
-            iDoorFlag = CAR_DOOR_FLAG_FRONT_SEAT;
             break;
         }
     }
@@ -133,8 +123,8 @@ int CCarEnterExit::ComputeOppositeDoorFlag(const CVehicle &vehicle, const int iD
     {
         switch (iDoor)
         {
-        case CAR_DOOR_LF:
         case CAR_WINDSCREEN:
+        case CAR_DOOR_LF:
             iDoorFlag = CAR_DOOR_FLAG_RF;
             break;
         case CAR_DOOR_LR:
@@ -662,10 +652,9 @@ CPed *CCarEnterExit::ComputeSlowJackedPed(const CVehicle &vehicle, const int iTa
 bool CCarEnterExit::IsVehicleStealable(const CVehicle &vehicleToSteal, const CPed &ped)
 {
     CVehicle &vehicle = (CVehicle &)vehicleToSteal;
-    if (vehicle.GetVehicleType() == VEHICLE_TYPE_PLANE || vehicle.GetVehicleType() == VEHICLE_TYPE_HELI)
-        return false;
-
-    if ((vehicle.GetBaseVehicleType() == VEHICLE_TYPE_CAR || vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE) &&
+    // one condition on the PS2: the plane and heli tests share the final return false (0x44193C)
+    if (vehicle.GetVehicleType() != VEHICLE_TYPE_PLANE && vehicle.GetVehicleType() != VEHICLE_TYPE_HELI &&
+        (vehicle.GetBaseVehicleType() == VEHICLE_TYPE_CAR || vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE) &&
         (vehicle.GetVehicleCreatedBy() == RANDOM_VEHICLE || vehicle.GetVehicleCreatedBy() == PARKED_VEHICLE ||
          ped.m_pMyVehicle == &vehicle))
     {
@@ -741,10 +730,12 @@ int CCarEnterExit::ComputePassengerIndexFromCarDoor(const CVehicle &vehicle, con
 {
     if (vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE || vehicle.UsesTandemSeating())
     {
+        // the cases compared from the last up on the PS2 (0x441D58, 0x441D84)
         switch (iDoor)
         {
-        case CAR_DOOR_RR:
         case CAR_DOOR_LR:
+            return 0;
+        case CAR_DOOR_RR:
             return 0;
         }
     }
@@ -752,12 +743,12 @@ int CCarEnterExit::ComputePassengerIndexFromCarDoor(const CVehicle &vehicle, con
     {
         switch (iDoor)
         {
+        case CAR_DOOR_LR:
+            return 1;
         case CAR_DOOR_RF:
             return 0;
         case CAR_DOOR_RR:
             return 2;
-        case CAR_DOOR_LR:
-            return 1;
         }
     }
     return -1;
@@ -2383,15 +2374,13 @@ bool CCarEnterExit::SetPedInCarDirect(CPed *pPed, CVehicle *pVehicle, const int 
         for (i = 0; i < passengerIndex; i++)
         {
             CPed *pPassenger = pVehicle->pPassengers[i];
-            if (pPassenger)
-            {
-                if (pPed->GetCharCreatedBy() != MISSION_CHAR)
-                    pPed->m_acquaintances.SetAsAcquaintance(ACQUAINTANCE_TYPE_PED_RESPECT,
-                                                            CPedType::GetPedFlag(pPassenger->GetPedType()));
-                if (pPassenger->GetCharCreatedBy() != MISSION_CHAR)
-                    pPassenger->m_acquaintances.SetAsAcquaintance(ACQUAINTANCE_TYPE_PED_RESPECT,
-                                                                  CPedType::GetPedFlag(pPed->GetPedType()));
-            }
+            // each test checks the passenger, as the driver's do (0x445060, 0x4450AC)
+            if (pPassenger && pPed->GetCharCreatedBy() != MISSION_CHAR)
+                pPed->m_acquaintances.SetAsAcquaintance(ACQUAINTANCE_TYPE_PED_RESPECT,
+                                                        CPedType::GetPedFlag(pPassenger->GetPedType()));
+            if (pPassenger && pPassenger->GetCharCreatedBy() != MISSION_CHAR)
+                pPassenger->m_acquaintances.SetAsAcquaintance(ACQUAINTANCE_TYPE_PED_RESPECT,
+                                                              CPedType::GetPedFlag(pPed->GetPedType()));
         }
     }
     return true;
@@ -2534,7 +2523,7 @@ bool CCarEnterExit::GetNearestCarDoor(const CPed &ped, const CVehicle &vehicle, 
 
         if (ped.GetPedIntelligence()->GetTaskActive()->GetTaskType() !=
                 CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER &&
-            CMaths::Abs(vehicle.m_pMat->GetRight().z) < NEAREST_DOOR_WINDSCREEN_MAX_ROLL)
+            CMaths::Abs(vehicle.GetMatrix().GetRight().z) < NEAREST_DOOR_WINDSCREEN_MAX_ROLL)
         {
             CVector vecTemp = ped.GetPosition() - vehicle.GetPosition();
             float f2PedHeading = CMaths::ATan2(-vecTemp.x, vecTemp.y);
@@ -2564,7 +2553,8 @@ bool CCarEnterExit::GetNearestCarDoor(const CPed &ped, const CVehicle &vehicle, 
             }
         }
     }
-    else if (vehicle.m_nVehicleFlags.bIsBus || vehicle.m_nVehicleFlags.bLowVehicle)
+    // the low-vehicle flag tested first on the PS2 (0x43FDD8)
+    else if (vehicle.m_nVehicleFlags.bLowVehicle || vehicle.m_nVehicleFlags.bIsBus)
     {
         pvecJackingDriverDoor = NULL;
         pvecJackingPassengerDoor = NULL;
@@ -2618,7 +2608,9 @@ bool CCarEnterExit::GetNearestCarDoor(const CPed &ped, const CVehicle &vehicle, 
         return false;
     }
 
-    if (iDoor && IsRoomForPedToLeaveCar(vehicle, iDoor, pvecJackingDriverDoor))
+    // the door read once for the test and the call (0x43FFF4)
+    const int iTargetDoor = iDoor;
+    if (iTargetDoor && IsRoomForPedToLeaveCar(vehicle, iTargetDoor, pvecJackingDriverDoor))
     {
         if (iDoor == CAR_DOOR_LF)
         {

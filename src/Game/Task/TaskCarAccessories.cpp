@@ -968,13 +968,11 @@ void CTaskSimpleCarCloseDoorFromInside::FinishAnimCarCloseDoorFromInsideCB(CAnim
 {
     CTaskSimpleCarCloseDoorFromInside *p = (CTaskSimpleCarCloseDoorFromInside *)pData;
     p->m_bIsFinished = true;
-    if (p->m_pTargetVehicle)
-    {
-        int animGroup;
-        int animID;
-        p->ComputeAnimID(animGroup, animID);
-        p->m_pTargetVehicle->ProcessOpenDoor(NULL, p->m_iTargetDoor, animGroup, animID, 1.0f);
-    }
+    // no test of the vehicle on the PS2 (0x436CB0)
+    int animGroup;
+    int animID;
+    p->ComputeAnimID(animGroup, animID);
+    p->m_pTargetVehicle->ProcessOpenDoor(NULL, p->m_iTargetDoor, animGroup, animID, 1.0f);
     if (p->m_pAnim)
         p->m_pAnim->SetBlendDelta(-1000.0f);
     p->m_pAnim = NULL;
@@ -2381,12 +2379,10 @@ void CTaskSimpleCarSlowDragPedOut::FinishAnimCarSlowDragPedOutCB(CAnimBlendAssoc
     CTaskSimpleCarSlowDragPedOut *p = (CTaskSimpleCarSlowDragPedOut *)pData;
     p->m_bIsFinished = true;
     p->m_pAnim = NULL;
-    if (p->m_pTargetVehicle)
-    {
-        int animGroupId, animId;
-        p->ComputeAnimID(animGroupId, animId);
-        p->m_pTargetVehicle->ProcessOpenDoor(NULL, p->m_iTargetDoor, animGroupId, animId, 1.0f);
-    }
+    // no test of the vehicle before the door on the PS2 (0x43AF20)
+    int animGroupId, animId;
+    p->ComputeAnimID(animGroupId, animId);
+    p->m_pTargetVehicle->ProcessOpenDoor(NULL, p->m_iTargetDoor, animGroupId, animId, 1.0f);
     if (p->m_pTargetVehicle && p->m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)
     {
         if (((CAutomobile *)p->m_pTargetVehicle)->Damage.GetDoorStatus(p->m_iTargetDoor) == DT_DOOR_INTACT ||
@@ -2773,6 +2769,10 @@ CTask *CTaskComplexCarSlowBeDraggedOutAndStandUp::CreateSubTask(const int iSubTa
     case CTaskTypes::TASK_COMPLEX_GET_UP_AND_STAND_STILL:
         pSubTask = new CTaskComplexGetUpAndStandStill();
         break;
+    // here on the PS2: its compare comes after the leave-car ones (0x43C200)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
+        break;
     case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
         if (m_pTargetVehicle->pHandling->AnimGroup + ANIM_VEH_STD == ANIM_VEH_COACH)
             pSubTask = new CTaskComplexLeaveCar(pPed->m_pMyVehicle, CAR_DOOR_RF, 0, false, true);
@@ -2783,9 +2783,6 @@ CTask *CTaskComplexCarSlowBeDraggedOutAndStandUp::CreateSubTask(const int iSubTa
         break;
     case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
         pSubTask = new CTaskSimpleCarSetPedOut(pPed->m_pMyVehicle, m_iTargetDoor, true);
-        break;
-    case CTaskTypes::TASK_FINISHED:
-        pSubTask = NULL;
         break;
     }
     return pSubTask;

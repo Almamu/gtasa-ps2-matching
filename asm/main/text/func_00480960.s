@@ -27,7 +27,7 @@ glabel func_00480960
     /* 380B18 00480998 A4B50F0C */  jal        __ct__11CEventGroupFP4CPed
     /* 380B1C 0048099C 2D282002 */   daddu     $a1, $s1, $zero
     /* 380B20 004809A0 FFFF0624 */  addiu      $a2, $zero, -0x1
-    /* 380B24 004809A4 6600023C */  lui        $v0, %hi(D_00661E40)
+    /* 380B24 004809A4 6600023C */  lui        $v0, %hi(__vt__14CEntityScanner)
     /* 380B28 004809A8 B40046AE */  sw         $a2, 0xB4($s2)
     /* 380B2C 004809AC 7041053C */  lui        $a1, (0x41700000 >> 16)
     /* 380B30 004809B0 B80046AE */  sw         $a2, 0xB8($s2)
@@ -35,7 +35,7 @@ glabel func_00480960
     /* 380B38 004809B8 BC0045AE */  sw         $a1, 0xBC($s2)
     /* 380B3C 004809BC F041033C */  lui        $v1, (0x41F00000 >> 16)
     /* 380B40 004809C0 C00045AE */  sw         $a1, 0xC0($s2)
-    /* 380B44 004809C4 401E4224 */  addiu      $v0, $v0, %lo(D_00661E40)
+    /* 380B44 004809C4 401E4224 */  addiu      $v0, $v0, %lo(__vt__14CEntityScanner)
     /* 380B48 004809C8 C40044AE */  sw         $a0, 0xC4($s2)
     /* 380B4C 004809CC D4004826 */  addiu      $t0, $s2, 0xD4
     /* 380B50 004809D0 C80045AE */  sw         $a1, 0xC8($s2)
@@ -65,13 +65,13 @@ glabel func_00480960
     /* 380BAC 00480A2C 10000224 */  addiu      $v0, $zero, 0x10
     /* 380BB0 00480A30 080002AD */  sw         $v0, 0x8($t0)
     /* 380BB4 00480A34 24014526 */  addiu      $a1, $s2, 0x124
-    /* 380BB8 00480A38 6600023C */  lui        $v0, %hi(D_00661AA8)
+    /* 380BB8 00480A38 6600023C */  lui        $v0, %hi(__vt__15CVehicleScanner)
     /* 380BBC 00480A3C 2D200000 */  daddu      $a0, $zero, $zero
-    /* 380BC0 00480A40 A81A4224 */  addiu      $v0, $v0, %lo(D_00661AA8)
+    /* 380BC0 00480A40 A81A4224 */  addiu      $v0, $v0, %lo(__vt__15CVehicleScanner)
     /* 380BC4 00480A44 2D18A000 */  daddu      $v1, $a1, $zero
     /* 380BC8 00480A48 000002AD */  sw         $v0, 0x0($t0)
-    /* 380BCC 00480A4C 6600023C */  lui        $v0, %hi(D_00661E40)
-    /* 380BD0 00480A50 401E4224 */  addiu      $v0, $v0, %lo(D_00661E40)
+    /* 380BCC 00480A4C 6600023C */  lui        $v0, %hi(__vt__14CEntityScanner)
+    /* 380BD0 00480A50 401E4224 */  addiu      $v0, $v0, %lo(__vt__14CEntityScanner)
     /* 380BD4 00480A54 240142AE */  sw         $v0, 0x124($s2)
     /* 380BD8 00480A58 280140AE */  sw         $zero, 0x128($s2)
     /* 380BDC 00480A5C 2C0140AE */  sw         $zero, 0x12C($s2)
@@ -92,9 +92,9 @@ glabel func_00480960
     /* 380C14 00480A94 10000224 */  addiu      $v0, $zero, 0x10
     /* 380C18 00480A98 0800A2AC */  sw         $v0, 0x8($a1)
     /* 380C1C 00480A9C 8C015026 */  addiu      $s0, $s2, 0x18C
-    /* 380C20 00480AA0 6600023C */  lui        $v0, %hi(D_00661A98)
+    /* 380C20 00480AA0 6600023C */  lui        $v0, %hi(__vt__11CPedScanner)
     /* 380C24 00480AA4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 380C28 00480AA8 981A4224 */  addiu      $v0, $v0, %lo(D_00661A98)
+    /* 380C28 00480AA8 981A4224 */  addiu      $v0, $v0, %lo(__vt__11CPedScanner)
     /* 380C2C 00480AAC 2D300002 */  daddu      $a2, $s0, $zero
     /* 380C30 00480AB0 0000A2AC */  sw         $v0, 0x0($a1)
     /* 380C34 00480AB4 740140A2 */  sb         $zero, 0x174($s2)

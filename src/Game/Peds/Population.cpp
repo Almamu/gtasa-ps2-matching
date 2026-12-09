@@ -185,9 +185,7 @@ void CPopulation::Update(bool bAddPeds)
         break;
     }
 
-    // PC does nothing more while a replay plays back (Android has no such test)
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
+    // PC does nothing more while a replay plays back (Android and the PS2, which has no replay, have no such test)
 
     ManagePopulation();
     RemovePedsIfThePoolGetsFull();
@@ -196,7 +194,9 @@ void CPopulation::Update(bool bAddPeds)
 
     if (m_CountDownToPedsAtStart)
     {
-        if (--m_CountDownToPedsAtStart == 0)
+        // decremented, then read back (lbu at 0x1A858C)
+        m_CountDownToPedsAtStart--;
+        if (m_CountDownToPedsAtStart == 0)
             GeneratePedsAtStartOfGame();
     }
     else
@@ -225,8 +225,9 @@ void CPopulation::Update(bool bAddPeds)
                     TheCamera.GenerationDistMultiplier * POP_PED_CREATION_MAX_DIST * PedCreationDistMultiplier(),
                     POP_PED_CREATION_CLOSE_DIST * PedCreationDistMultiplier() - 10.0f,
                     POP_PED_CREATION_CLOSE_DIST * PedCreationDistMultiplier(),
-                    !CGame::currArea ? CDecisionMakerTypes::DEFAULT_DECISION_MAKER
-                                     : CDecisionMakerTypes::DECISION_MAKER_PED_INDOORS,
+                    // `== 0`: the default in the root's register, the indoor one moved in (movn at 0x1A86DC)
+                    CGame::currArea == 0 ? CDecisionMakerTypes::DEFAULT_DECISION_MAKER
+                                         : CDecisionMakerTypes::DECISION_MAKER_PED_INDOORS,
                     1);
             }
         }
@@ -245,8 +246,9 @@ void CPopulation::GeneratePedsAtStartOfGame()
         {
             ms_nTotalGangPeds += ms_nNumGang[C];
         }
-        ms_nTotalPeds =
-            ms_nTotalCivPeds + ms_nTotalGangPeds + ms_nNumCop + ms_nNumEmergency - ms_nTotalCarPassengerPeds;
+        // the passengers taken off in a second statement: stored, read back (0x1A8828)
+        ms_nTotalPeds = ms_nTotalCivPeds + ms_nTotalGangPeds + ms_nNumCop + ms_nNumEmergency;
+        ms_nTotalPeds -= ms_nTotalCarPassengerPeds;
 
         AddToPopulation(10.0f, POP_PED_CREATION_MAX_DIST * PedCreationDistMultiplier(), 10.0f,
                         POP_PED_CREATION_MAX_DIST * PedCreationDistMultiplier());
@@ -506,9 +508,10 @@ void CPopulation::ManagePopulation()
 
     vecCentre = FindPlayerCentreOfWorld(CWorld::PlayerInFocus);
 
+    // Batch first in the products: mult v1,v1,s0 (0x1A93D8)
     PoolSize = pObjPool.GetSize();
-    for (CurrSlot = PoolSize * Batch / POP_NUM_MANAGE_BATCHES;
-         CurrSlot < PoolSize * (Batch + 1) / POP_NUM_MANAGE_BATCHES; CurrSlot++)
+    for (CurrSlot = Batch * PoolSize / POP_NUM_MANAGE_BATCHES;
+         CurrSlot < (Batch + 1) * PoolSize / POP_NUM_MANAGE_BATCHES; CurrSlot++)
     {
         pObj = pObjPool.GetSlot(CurrSlot);
         if (pObj)
@@ -516,8 +519,8 @@ void CPopulation::ManagePopulation()
     }
 
     PoolSize = pDummyPool.GetSize();
-    for (CurrSlot = PoolSize * Batch / POP_NUM_MANAGE_BATCHES;
-         CurrSlot < PoolSize * (Batch + 1) / POP_NUM_MANAGE_BATCHES; CurrSlot++)
+    for (CurrSlot = Batch * PoolSize / POP_NUM_MANAGE_BATCHES;
+         CurrSlot < (Batch + 1) * PoolSize / POP_NUM_MANAGE_BATCHES; CurrSlot++)
     {
         pDummy = pDummyPool.GetSlot(CurrSlot);
         if (pDummy)

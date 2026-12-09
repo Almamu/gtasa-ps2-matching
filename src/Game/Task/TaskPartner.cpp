@@ -970,8 +970,9 @@ CTask *CTaskComplexWalkAlongsidePed::CreateSubTask(const int iSubTaskType, CPed 
     else if (iSubTaskType == CTaskTypes::TASK_COMPLEX_SEEK_ENTITY)
     {
         TTaskComplexSeekEntityXYOffset *pSeekTask = new TTaskComplexSeekEntityXYOffset(
-            m_pTargetPed, WALK_ALONGSIDE_SEEK_TIME, WALK_ALONGSIDE_SEEK_PERIOD,
-            TTaskComplexSeekEntityXYOffset::ms_fTargetRadius * 0.5f, ms_fTargetSlowDownDist,
+            // the template's time and period, and its radius halved by a division, on the PS2 (0x4EBE48)
+            m_pTargetPed, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityXYOffset::ms_iPeriod,
+            TTaskComplexSeekEntityXYOffset::ms_fTargetRadius / 2.0f, ms_fTargetSlowDownDist,
             TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, false, false);
         CEntitySeekPosCalculatorXYOffset seekPosCalculator(m_Offset);
         pSeekTask->SetEntitySeekPosCalculator(seekPosCalculator);
@@ -1059,6 +1060,7 @@ CTask *CTaskComplexWalkAlongsidePed::ControlSubTask(CPed *pPed)
             {
                 float plane_d = -DotProduct(vTarget, m_pTargetPed->GetMatrix().GetForward());
                 float fDistInFront = DotProduct(pPed->GetPosition(), m_pTargetPed->GetMatrix().GetForward()) + plane_d;
+                // the speed nudges read the speed into fSpeed too: it's $f20 throughout on the PS2 (4ec310)
                 float fSpeed, fDesiredSpeed;
 
                 if (fDistInFront < 0.0f)
@@ -1072,21 +1074,25 @@ CTask *CTaskComplexWalkAlongsidePed::ControlSubTask(CPed *pPed)
 
                     if (pAnim && fGotoTargetDistSqr < fDistToSlowDownSqr)
                     {
-                        pAnim->SetSpeed(CMaths::Max(fMinSpeed, pAnim->GetSpeed() - fSpeedInc));
+                        fSpeed = pAnim->GetSpeed();
+                        pAnim->SetSpeed(CMaths::Max(fMinSpeed, fSpeed - fSpeedInc));
                         bFiddledWithAnimSpeed = true;
                         if (pTargetAnim)
                         {
-                            pTargetAnim->SetSpeed(CMaths::Min(fMaxSpeed, pTargetAnim->GetSpeed() + fSpeedInc));
+                            fSpeed = pTargetAnim->GetSpeed();
+                            pTargetAnim->SetSpeed(CMaths::Min(fMaxSpeed, fSpeed + fSpeedInc));
                             bFiddledWithTargetPedAnimSpeed = true;
                         }
                     }
                     else if (pAnim && fGotoTargetDistSqr > fDistToSpeedUpSqr)
                     {
-                        pAnim->SetSpeed(CMaths::Min(fMaxSpeed, pAnim->GetSpeed() + fSpeedInc));
+                        fSpeed = pAnim->GetSpeed();
+                        pAnim->SetSpeed(CMaths::Min(fMaxSpeed, fSpeed + fSpeedInc));
                         bFiddledWithAnimSpeed = true;
                         if (pTargetAnim)
                         {
-                            pTargetAnim->SetSpeed(CMaths::Max(fMinSpeed, pTargetAnim->GetSpeed() - fSpeedInc));
+                            fSpeed = pTargetAnim->GetSpeed();
+                            pTargetAnim->SetSpeed(CMaths::Max(fMinSpeed, fSpeed - fSpeedInc));
                             bFiddledWithTargetPedAnimSpeed = true;
                         }
                     }

@@ -737,7 +737,9 @@ bool CTaskComplexPolicePursuit::SetPursuit(CPed *pPed)
         }
     }
 
-    TIDYREF(m_pClosestPlayer, (CEntity **)&m_pClosestPlayer);
+    // tested before the tidy, as well as in it (0x46CF50)
+    if (m_pClosestPlayer)
+        TIDYREF(m_pClosestPlayer, (CEntity **)&m_pClosestPlayer);
 
     CWanted *pWanted = FindPlayerWanted();
     if (pClosestPlayer && pWanted->SetPursuitCop((CCopPed *)pPed))
@@ -803,6 +805,10 @@ CTask *CTaskComplexPolicePursuit::CreateSubTask(const int iSubTaskType, CPed *pP
         else
             pSubTask = NULL;
         break;
+    // second on the PS2: compared after the scratch, seek and stand-still cases (0x46D260)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
+        break;
     case CTaskTypes::TASK_SIMPLE_SCRATCH_HEAD:
         pSubTask = new CTaskSimpleScratchHead();
         break;
@@ -816,9 +822,6 @@ CTask *CTaskComplexPolicePursuit::CreateSubTask(const int iSubTaskType, CPed *pP
         break;
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         pSubTask = new CTaskSimpleStandStill(0, false, false, 8.0f);
-        break;
-    case CTaskTypes::TASK_FINISHED:
-        pSubTask = NULL;
         break;
     }
     return pSubTask;
@@ -1677,7 +1680,9 @@ bool CTaskComplexKillCriminal::ChangeTarget(CPed *pPed)
         CPed *pCriminal = m_pCopPed->GetCriminalToKill(i);
         if (pCriminal == pPed && pCriminal->m_nHealth > 0.0f)
         {
-            TIDYREF(m_pCriminal, (CEntity **)&m_pCriminal);
+            // tested before the tidy, as well as in it (0x470248)
+            if (m_pCriminal)
+                TIDYREF(m_pCriminal, (CEntity **)&m_pCriminal);
             m_pCriminal = pCriminal;
             REGREF(m_pCriminal, (CEntity **)&m_pCriminal);
             break;

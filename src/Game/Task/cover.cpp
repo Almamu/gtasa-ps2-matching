@@ -59,9 +59,7 @@ void CCover::Update()
 {
     Int32 i;
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
+    // (PC returns during a replay's playback: the PS2 has no replay)
     for (Int32 C = 0; C < NUM_COVERPOINTS; C++)
     {
         switch (m_aPoints[C].m_Type)
@@ -298,7 +296,9 @@ void CCover::RemoveCoverPointsForThisEntity(CEntity *pEntity)
         {
             if (pEntity == m_aPoints[C].m_pEntity)
             {
-                TIDYREF(m_aPoints[C].m_pEntity, &m_aPoints[C].m_pEntity);
+                // tested before the tidy, as well as in it (0x50CBF4)
+                if (m_aPoints[C].m_pEntity)
+                    TIDYREF(m_aPoints[C].m_pEntity, &m_aPoints[C].m_pEntity);
                 m_aPoints[C].m_Type = COVTYPE_NONE;
                 m_aPoints[C].m_pEntity = NULL;
                 m_NumPoints--;

@@ -119,7 +119,7 @@ glabel func_0046E0D0
     /* 36E3D4 0046E254 01000624 */   addiu     $a2, $zero, 0x1
     /* 36E3D8 0046E258 0B004010 */  beqz       $v0, .L0046E288
     /* 36E3DC 0046E25C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 36E3E0 0046E260 50C0110C */  jal        func_00470140
+    /* 36E3E0 0046E260 50C0110C */  jal        ChangeTarget__24CTaskComplexKillCriminalFP4CPed
     /* 36E3E4 0046E264 2D284000 */   daddu     $a1, $v0, $zero
     /* 36E3E8 0046E268 07004010 */  beqz       $v0, .L0046E288
     /* 36E3EC 0046E26C 2D206002 */   daddu     $a0, $s3, $zero
@@ -319,7 +319,7 @@ glabel func_0046E0D0
   .L0046E528:
     /* 36E6A8 0046E528 0B004010 */  beqz       $v0, .L0046E558
     /* 36E6AC 0046E52C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 36E6B0 0046E530 50C0110C */  jal        func_00470140
+    /* 36E6B0 0046E530 50C0110C */  jal        ChangeTarget__24CTaskComplexKillCriminalFP4CPed
     /* 36E6B4 0046E534 2D284000 */   daddu     $a1, $v0, $zero
     /* 36E6B8 0046E538 07004010 */  beqz       $v0, .L0046E558
     /* 36E6BC 0046E53C 2D206002 */   daddu     $a0, $s3, $zero

@@ -172,7 +172,7 @@ glabel func_0046D670
     /* 36DA44 0046D8C4 09F82003 */  jalr       $t9
     /* 36DA48 0046D8C8 2D202002 */   daddu     $a0, $s1, $zero
     /* 36DA4C 0046D8CC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 36DA50 0046D8D0 50C0110C */  jal        func_00470140
+    /* 36DA50 0046D8D0 50C0110C */  jal        ChangeTarget__24CTaskComplexKillCriminalFP4CPed
     /* 36DA54 0046D8D4 2D284000 */   daddu     $a1, $v0, $zero
     /* 36DA58 0046D8D8 09000010 */  b          .L0046D900
     /* 36DA5C 0046D8DC 0400238E */   lw        $v1, 0x4($s1)
@@ -182,7 +182,7 @@ glabel func_0046D670
     /* 36DA68 0046D8E8 09F82003 */  jalr       $t9
     /* 36DA6C 0046D8EC 2D202002 */   daddu     $a0, $s1, $zero
     /* 36DA70 0046D8F0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 36DA74 0046D8F4 50C0110C */  jal        func_00470140
+    /* 36DA74 0046D8F4 50C0110C */  jal        ChangeTarget__24CTaskComplexKillCriminalFP4CPed
     /* 36DA78 0046D8F8 2D284000 */   daddu     $a1, $v0, $zero
   .L0046D8FC:
     /* 36DA7C 0046D8FC 0400238E */  lw         $v1, 0x4($s1)

@@ -937,7 +937,7 @@ glabel func_004E2AE0
     /* 3E39F0 004E3870 8076E724 */  addiu      $a3, $a3, %lo(m_aTempColPts__6CWorld)
     /* 3E39F4 004E3874 7200013C */  lui        $at, %hi(D_007276A4)
     /* 3E39F8 004E3878 A4762990 */  lbu        $t1, %lo(D_007276A4)($at)
-    /* 3E39FC 004E387C 0006100C */  jal        func_00401800
+    /* 3E39FC 004E387C 0006100C */  jal        FightHitCar__16CTaskSimpleFightFP4CPedP8CVehicleR7CVectorR7CVectorsUc
     /* 3E3A00 004E3880 90760825 */   addiu     $t0, $t0, %lo(D_00727690)
   .L004E3884:
     /* 3E3A04 004E3884 1000228E */  lw         $v0, 0x10($s1)

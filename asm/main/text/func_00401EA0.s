@@ -310,7 +310,7 @@ glabel func_00401EA0
     /* 30248C 0040230C 2D208002 */  daddu      $a0, $s4, $zero
     /* 302490 00402310 2D286002 */  daddu      $a1, $s3, $zero
     /* 302494 00402314 2D300002 */  daddu      $a2, $s0, $zero
-    /* 302498 00402318 E403100C */  jal        func_00400F90
+    /* 302498 00402318 E403100C */  jal        FightHitPed__16CTaskSimpleFightFP4CPedP4CPedR7CVectorR7CVectors
     /* 30249C 0040231C 2D384002 */   daddu     $a3, $s2, $zero
     /* 3024A0 00402320 02004010 */  beqz       $v0, .L0040232C
     /* 3024A4 00402324 00000000 */   nop
@@ -419,7 +419,7 @@ glabel func_00401EA0
     /* 302620 004024A0 8076E724 */  addiu      $a3, $a3, %lo(m_aTempColPts__6CWorld)
     /* 302624 004024A4 7200013C */  lui        $at, %hi(D_007276A4)
     /* 302628 004024A8 A4762990 */  lbu        $t1, %lo(D_007276A4)($at)
-    /* 30262C 004024AC 0006100C */  jal        func_00401800
+    /* 30262C 004024AC 0006100C */  jal        FightHitCar__16CTaskSimpleFightFP4CPedP8CVehicleR7CVectorR7CVectorsUc
     /* 302630 004024B0 90760825 */   addiu     $t0, $t0, %lo(D_00727690)
     /* 302634 004024B4 0E000010 */  b          .L004024F0
     /* 302638 004024B8 00000000 */   nop
@@ -435,7 +435,7 @@ glabel func_00401EA0
     /* 30265C 004024DC 8076E724 */  addiu      $a3, $a3, %lo(m_aTempColPts__6CWorld)
     /* 302660 004024E0 7200013C */  lui        $at, %hi(D_007276A4)
     /* 302664 004024E4 A4762990 */  lbu        $t1, %lo(D_007276A4)($at)
-    /* 302668 004024E8 D806100C */  jal        func_00401B60
+    /* 302668 004024E8 D806100C */  jal        FightHitObj__16CTaskSimpleFightFP4CPedP7CObjectR7CVectorR7CVectorsUc
     /* 30266C 004024EC 90760825 */   addiu     $t0, $t0, %lo(D_00727690)
   .L004024F0:
     /* 302670 004024F0 0100B526 */  addiu      $s5, $s5, 0x1
@@ -457,9 +457,9 @@ glabel func_00401EA0
     /* 3026AC 0040252C 0402A0AF */  sw         $zero, 0x204($sp)
     /* 3026B0 00402530 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3026B4 00402534 0802A0AF */   sw        $zero, 0x208($sp)
-    /* 3026B8 00402538 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 3026B8 00402538 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 3026BC 0040253C 2042043C */  lui        $a0, (0x42200000 >> 16)
-    /* 3026C0 00402540 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 3026C0 00402540 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 3026C4 00402544 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3026C8 00402548 000002AE */  sw         $v0, 0x0($s0)
     /* 3026CC 0040254C 140013AE */  sw         $s3, 0x14($s0)
@@ -507,8 +507,8 @@ glabel func_00401EA0
     /* 302764 004025E4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 302768 004025E8 2D300000 */   daddu     $a2, $zero, $zero
     /* 30276C 004025EC 2401A48F */  lw         $a0, 0x124($sp)
-    /* 302770 004025F0 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 302774 004025F4 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 302770 004025F0 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 302774 004025F4 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 302778 004025F8 05008010 */  beqz       $a0, .L00402610
     /* 30277C 004025FC 1001A2AF */   sw        $v0, 0x110($sp)
     /* 302780 00402600 03008010 */  beqz       $a0, .L00402610

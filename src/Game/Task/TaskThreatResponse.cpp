@@ -32,7 +32,8 @@ const int CTaskComplexInvestigateDeadPed::ms_iMaxLookTime = 7000;
 CTaskComplexInvestigateDeadPed::CTaskComplexInvestigateDeadPed(CPed *pDeadPed)
     : CTaskComplex(),
       m_pDeadPed(pDeadPed),
-      m_vTargetPos(0, 0, 0),
+      // copied from a temporary on the PS2 (stored to the stack and read back, 0x476740)
+      m_vTargetPos(CVector(0.0f, 0.0f, 0.0f)),
       m_fTargetHeading(0),
       m_vStartPos(0, 0, 0),
       m_iLookTime(0)

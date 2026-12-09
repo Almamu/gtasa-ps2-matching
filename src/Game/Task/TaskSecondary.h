@@ -239,13 +239,9 @@ public:
     void PlayAnim(AnimationId nAnimId, AssocGroupId nAnimGroup);
     static void FinishAnimHoldEntityCB(CAnimBlendAssociation *pAnim, void *pData);
     CEntity *GetEntityBeingHeld() { return m_pHoldEntity; }
-    // an if, not Android's return m_pAnim != NULL: its copy (667990) is a bare setne with no xor eax, eax first
-    bool GetIsAnimPlaying()
-    {
-        if (m_pAnim != NULL)
-            return true;
-        return false;
-    }
+    // PC's copy (667990) is a bare setne with no xor eax, eax first, as an if gives; the PS2's is Android's comparison,
+    // a bool8 kept as an sltu (CTaskComplexGoPickUpEntity::ControlSubTask, 0x474EA4)
+    bool8 GetIsAnimPlaying() { return m_pAnim != NULL; }
     bool GetIsFinished() { return m_bIsFinished; }
     bool CanThrowEntity();
     uint8 GetBoneId() { return m_nBoneId; }

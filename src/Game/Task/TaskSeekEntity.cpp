@@ -542,7 +542,8 @@ CTask *CTaskComplexSeekEntityAiming::ControlSubTask(CPed *pPed)
                 pPed->GetPedIntelligence()->AddTaskSecondaryAttack(
                     new CTaskSimpleUseGun(m_pTargetEntity, CVector(0.0f, 0.0f, 0.0f), GCOMMAND_AIM, 1, false));
             }
-            else if (pTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_USE_GUN)
+            // the task tested again (0x4AF128)
+            else if (pTask && pTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_USE_GUN)
             {
                 CTaskSimpleUseGun *pTaskUseGun = (CTaskSimpleUseGun *)pTask;
                 pTaskUseGun->ControlGun(pPed, m_pTargetEntity, GCOMMAND_AIM);

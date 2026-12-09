@@ -501,7 +501,9 @@ void CVehicleScanner::ScanForVehiclesInRange(const CPed &ped)
                 CEntityScanner::ScanForEntitiesInRange(VEHICLE_SCAN, ped);
             }
 
-            TIDYREF(m_pClosestEntity, &m_pClosestEntity);
+            // tested before the tidy, as well as in it (CPedIntelligence::Process, 0x4824F4)
+            if (m_pClosestEntity)
+                TIDYREF(m_pClosestEntity, &m_pClosestEntity);
             m_pClosestEntity = ped.m_pMyVehicle;
             if (m_pClosestEntity)
                 REGREF(m_pClosestEntity, &m_pClosestEntity);
@@ -712,11 +714,10 @@ void CAttractorScanner::AddEffect(C2dEffect *pEffect, CEntity *pEntity, const CP
         {
             float fRadius = -1.0f;
             if (pEffect->attr.q.m_type == QT_SCRIPTED)
-            {
                 fRadius = CScripted2dEffects::ms_radii[CScripted2dEffects::GetIndex(pEffect)];
-                if (!(fRadius < 0.0f || fDistanceSquared < fRadius * fRadius))
-                    return;
-            }
+            // tested on both paths on the PS2 (0x47A338)
+            if (!(fRadius < 0.0f || fDistanceSquared < fRadius * fRadius))
+                return;
 
             if (GetPedAttractorManager()->HasEmptySlot(pEffect, pEntity))
             {
@@ -779,7 +780,8 @@ CPed *CAttractorScanner::GetNearestPedNotUsingAttractor(const C2dEffect &effect)
         if (pPed)
         {
             CTask *pTask = pPed->GetPedIntelligence()->GetTaskActive();
-            if (!pTask || pTask->GetTaskType() != CTaskTypes::TASK_COMPLEX_USE_EFFECT)
+            // the task tested again in the second test (0x47A55C)
+            if (!pTask || (pTask && pTask->GetTaskType() != CTaskTypes::TASK_COMPLEX_USE_EFFECT))
             {
                 CVector vDiff;
                 vDiff.FromSubtract(effect.m_posn, pPed->GetPosition());
@@ -2093,6 +2095,12 @@ CPedIntelligence::CPedIntelligence(CPed *pPed)
         m_pInterestingEntities[i] = NULL;
 }
 
+// nullsub_406 (Android's file has it just before CEventScanner::Clear): defined ahead of CPedIntelligence's
+// destructor, which inlines it on the PS2 (no call at 0x480C8C)
+CEventScanner::~CEventScanner()
+{
+}
+
 CPedIntelligence::~CPedIntelligence()
 {
     GetPlayerRelationshipRecorder()->ClearRelationshipWithPlayer(m_pPed);
@@ -2300,10 +2308,6 @@ void CMentalState::Process(const CPed &ped)
     m_iLastAngerAtPlayer = m_iAngerAtPlayer;
 }
 
-// nullsub_406: just before CEventScanner::Clear, as in Android's file
-CEventScanner::~CEventScanner()
-{
-}
 
 // Android's, with what the compact exe shows: PC tests m_pTowingVehicle where Android tests for a trailer, fMinVel is an
 // if/else (each value stored in its own arm), the standing impulse's MAX compares 0 first, the object case divides
@@ -3584,8 +3588,10 @@ bool8 CPedIntelligence::IsInterestingEntity(CEntity *pEntity)
 
 void CPedIntelligence::LookAtInterestingEntities()
 {
-    if (!m_pPed->m_nPedFlags.bDontAcceptIKLookAts && HasInterestingEntites() && !g_ikChainMan.IsLooking(m_pPed) &&
-        m_pPed->GetIsOnScreen())
+    // an early return on the PS2: the last test branches to the rest (0x483538)
+    if (m_pPed->m_nPedFlags.bDontAcceptIKLookAts || !HasInterestingEntites() || g_ikChainMan.IsLooking(m_pPed) ||
+        !m_pPed->GetIsOnScreen())
+        return;
     {
         if (CGeneral::GetRandomNumberInRange(0, 100) == 50)
         {

@@ -804,7 +804,7 @@ bool CTaskSimpleDead::ProcessPed(CPed *pPed)
         else
             fBloodRadius = (TimeSinceDeath - BLOOD_POOL_START_TIME) * BLOOD_POOL_GROW_RATE;
         int i;
-        const int N = CEntityScanner::MAX_NUM_ENTITIES;
+        int N = CEntityScanner::MAX_NUM_ENTITIES;  // not const on the PS2 (the count in a register, 0x41B0FC)
         CEntity **ppNearbyEntities = pPed->GetPedIntelligence()->GetNearbyPeds();
         for (i = 0; i < N; i++)
         {
@@ -4120,7 +4120,7 @@ void CScriptedBrainTaskStore::Clear(CTask *pTask)
                 TIDYREF(ms_entries[i].m_pPed, (CEntity **)&ms_entries[i].m_pPed);
                 ms_entries[i].m_pPed = NULL;
             }
-            return;
+            break;  // a break on the PS2: the loop's exit is the epilogue (0x423F94)
         }
     }
 }
@@ -4140,7 +4140,7 @@ void CScriptedBrainTaskStore::Clear(CPed *pPed)
                 TIDYREF(ms_entries[i].m_pPed, (CEntity **)&ms_entries[i].m_pPed);
                 ms_entries[i].m_pPed = NULL;
             }
-            return;
+            break;  // a break on the PS2: the loop's exit is the epilogue (0x423F94)
         }
     }
 }

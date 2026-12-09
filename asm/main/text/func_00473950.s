@@ -216,9 +216,9 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373DDC 00473C5C A400A0AF */  sw         $zero, 0xA4($sp)
     /* 373DE0 00473C60 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 373DE4 00473C64 A800A0AF */   sw        $zero, 0xA8($sp)
-    /* 373DE8 00473C68 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 373DE8 00473C68 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 373DEC 00473C6C 8400B427 */  addiu      $s4, $sp, 0x84
-    /* 373DF0 00473C70 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 373DF0 00473C70 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 373DF4 00473C74 7042033C */  lui        $v1, (0x42700000 >> 16)
     /* 373DF8 00473C78 7000A2AF */  sw         $v0, 0x70($sp)
     /* 373DFC 00473C7C 000092AE */  sw         $s2, 0x0($s4)
@@ -268,8 +268,8 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373E9C 00473D1C 7000A527 */  addiu      $a1, $sp, 0x70
     /* 373EA0 00473D20 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 373EA4 00473D24 2D300000 */   daddu     $a2, $zero, $zero
-    /* 373EA8 00473D28 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 373EAC 00473D2C E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 373EA8 00473D28 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 373EAC 00473D2C E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 373EB0 00473D30 7000A2AF */  sw         $v0, 0x70($sp)
     /* 373EB4 00473D34 0000848E */  lw         $a0, 0x0($s4)
     /* 373EB8 00473D38 05008010 */  beqz       $a0, .L00473D50

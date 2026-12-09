@@ -17,9 +17,9 @@ glabel func_00459010
     /* 3591A0 00459020 2D888000 */  daddu      $s1, $a0, $zero
     /* 3591A4 00459024 0C002012 */  beqz       $s1, .L00459058
     /* 3591A8 00459028 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3591AC 0045902C 6600023C */  lui        $v0, %hi(D_006612B0)
+    /* 3591AC 0045902C 6600023C */  lui        $v0, %hi(__vt__28CEventAcquaintancePedDislike)
     /* 3591B0 00459030 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3591B4 00459034 B0124224 */  addiu      $v0, $v0, %lo(D_006612B0)
+    /* 3591B4 00459034 B0124224 */  addiu      $v0, $v0, %lo(__vt__28CEventAcquaintancePedDislike)
     /* 3591B8 00459038 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 3591BC 0045903C 000022AE */   sw        $v0, 0x0($s1)
     /* 3591C0 00459040 3C141000 */  dsll32     $v0, $s0, 16

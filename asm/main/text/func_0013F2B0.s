@@ -24,8 +24,8 @@ glabel func_0013F2B0
     /* 3F45C 0013F2DC 1C00278E */  lw         $a3, 0x1C($s1)
     /* 3F460 0013F2E0 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 3F464 0013F2E4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3F468 0013F2E8 6600023C */  lui        $v0, %hi(D_0065B710)
-    /* 3F46C 0013F2EC 10B74224 */  addiu      $v0, $v0, %lo(D_0065B710)
+    /* 3F468 0013F2E8 6600023C */  lui        $v0, %hi(__vt__25CEventVehicleDamageWeapon)
+    /* 3F46C 0013F2EC 10B74224 */  addiu      $v0, $v0, %lo(__vt__25CEventVehicleDamageWeapon)
     /* 3F470 0013F2F0 000002AE */  sw         $v0, 0x0($s0)
     /* 3F474 0013F2F4 00000000 */  nop
   .L0013F2F8:

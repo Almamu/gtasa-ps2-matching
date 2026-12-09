@@ -154,8 +154,9 @@ CTask *CTaskComplexGangLeader::CreateNextSubTask(CPed *pPed)
     {
         int32 timeToWander = CGeneral::GetRandomNumberInRange(GANG_LEADER_WANDER_TIME_MIN, GANG_LEADER_WANDER_TIME_MAX);
         m_wanderTimer.Set(CTimer::GetTimeInMilliseconds(), timeToWander);
-        return new CTaskComplexWanderGang(PEDMOVE_WALK, (uint8)CGeneral::GetRandomNumberInRange(0, 8),
-                                          GANG_WANDER_MIN_TIME, true, GANG_WANDER_TARGET_RADIUS);
+        // a minimum time of 1 and the wander's own radius on the PS2 (0x4DDAD4)
+        return new CTaskComplexWanderGang(PEDMOVE_WALK, (uint8)CGeneral::GetRandomNumberInRange(0, 8), 1, true,
+                                          CTaskComplexWander::ms_fTargetRadius);
     }
     return new CTaskSimpleStandStill(GANG_LEADER_STAND_TIME, false, false, 8.0f);
 }
@@ -2884,12 +2885,11 @@ bool CTaskComplexProstituteSolicit::MakeAbortable(CPed *pPed, const int iPriorit
 bool CTaskComplexProstituteSolicit::IsTaskValid(CPed *pProzzyPed, CPed *pPunterPed)
 {
     CPlayerPed *pPlayerPed = FindPlayerPed();
-    if (pPlayerPed != pPunterPed || !pPunterPed)
+    // the player test returns on its own, the punter's tests share one (0x4E6BD0)
+    if (pPlayerPed != pPunterPed)
         return false;
-
-    if (pPunterPed->m_nPedFlags.bInVehicle == false)
-        return false;
-    if (!pPunterPed->m_pMyVehicle || pPunterPed->m_nPedFlags.bIsBeingArrested)
+    if (!pPunterPed || pPunterPed->m_nPedFlags.bInVehicle == false || !pPunterPed->m_pMyVehicle ||
+        pPunterPed->m_nPedFlags.bIsBeingArrested)
         return false;
 
     if (pPunterPed->GetPlayerData()->m_pCurrentProstitutePed &&
@@ -2963,9 +2963,10 @@ CTask *CTaskComplexProstituteSolicit::CreateSubTask(const int iSubTaskType, CPed
             vOffsetVec = mInvVehicleMat * vWorldPosLF;
         else
             vOffsetVec = mInvVehicleMat * vWorldPosRF;
+        // the template's own time and period on the PS2 (0x4E8410)
         pNewSubTask = new TTaskComplexSeekEntityXYOffset(
-            m_pPunterPed->m_pMyVehicle, PROSTITUTE_SEEK_TIME, PROSTITUTE_SEEK_PERIOD,
-            TTaskComplexSeekEntityXYOffset::ms_fTargetRadius,
+            m_pPunterPed->m_pMyVehicle, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime,
+            TTaskComplexSeekEntityXYOffset::ms_iPeriod, TTaskComplexSeekEntityXYOffset::ms_fTargetRadius,
             TTaskComplexSeekEntityXYOffset::ms_fSlowDownDistance,
             TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, false, false);
         CEntitySeekPosCalculatorXYOffset seekPosCalculator(vOffsetVec);
@@ -2987,6 +2988,10 @@ CTask *CTaskComplexProstituteSolicit::CreateSubTask(const int iSubTaskType, CPed
         m_bWaitingToStopInSecludedSpot = true;
         m_bHavingSex = false;
         pNewSubTask = new CTaskComplexCarDrive(m_pPunterPed->m_pMyVehicle);
+        break;
+    // the PS2 has a finished case, compared first (0x4E81D4)
+    case CTaskTypes::TASK_FINISHED:
+        pNewSubTask = NULL;
         break;
     }
     return pNewSubTask;

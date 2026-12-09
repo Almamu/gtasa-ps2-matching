@@ -189,9 +189,9 @@ glabel func_004F0B70
     /* 3F0F80 004F0E00 2D306002 */  daddu      $a2, $s3, $zero
     /* 3F0F84 004F0E04 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 3F0F88 004F0E08 16000724 */   addiu     $a3, $zero, 0x16
-    /* 3F0F8C 004F0E0C 6600033C */  lui        $v1, %hi(D_0065B710)
+    /* 3F0F8C 004F0E0C 6600033C */  lui        $v1, %hi(__vt__25CEventVehicleDamageWeapon)
     /* 3F0F90 004F0E10 C2020224 */  addiu      $v0, $zero, 0x2C2
-    /* 3F0F94 004F0E14 10B76324 */  addiu      $v1, $v1, %lo(D_0065B710)
+    /* 3F0F94 004F0E14 10B76324 */  addiu      $v1, $v1, %lo(__vt__25CEventVehicleDamageWeapon)
     /* 3F0F98 004F0E18 2D280002 */  daddu      $a1, $s0, $zero
     /* 3F0F9C 004F0E1C 000003AE */  sw         $v1, 0x0($s0)
     /* 3F0FA0 004F0E20 2D300000 */  daddu      $a2, $zero, $zero
@@ -201,11 +201,11 @@ glabel func_004F0B70
     /* 3F0FB0 004F0E30 B404428C */  lw         $v0, 0x4B4($v0)
     /* 3F0FB4 004F0E34 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3F0FB8 004F0E38 68004424 */   addiu     $a0, $v0, 0x68
-    /* 3F0FBC 004F0E3C 6600023C */  lui        $v0, %hi(D_0065B710)
+    /* 3F0FBC 004F0E3C 6600023C */  lui        $v0, %hi(__vt__25CEventVehicleDamageWeapon)
     /* 3F0FC0 004F0E40 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F0FC4 004F0E44 10B74224 */  addiu      $v0, $v0, %lo(D_0065B710)
+    /* 3F0FC4 004F0E44 10B74224 */  addiu      $v0, $v0, %lo(__vt__25CEventVehicleDamageWeapon)
     /* 3F0FC8 004F0E48 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3F0FCC 004F0E4C 8CA90F0C */  jal        func_003EA630
+    /* 3F0FCC 004F0E4C 8CA90F0C */  jal        __dt__19CEventVehicleDamageFv
     /* 3F0FD0 004F0E50 8000A2AF */   sw        $v0, 0x80($sp)
     /* 3F0FD4 004F0E54 00000000 */  nop
   .L004F0E58:
@@ -228,9 +228,9 @@ glabel func_004F0B70
     /* 3F1014 004F0E94 2D306002 */  daddu      $a2, $s3, $zero
     /* 3F1018 004F0E98 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 3F101C 004F0E9C 16000724 */   addiu     $a3, $zero, 0x16
-    /* 3F1020 004F0EA0 6600023C */  lui        $v0, %hi(D_0065B710)
+    /* 3F1020 004F0EA0 6600023C */  lui        $v0, %hi(__vt__25CEventVehicleDamageWeapon)
     /* 3F1024 004F0EA4 C2020324 */  addiu      $v1, $zero, 0x2C2
-    /* 3F1028 004F0EA8 10B74224 */  addiu      $v0, $v0, %lo(D_0065B710)
+    /* 3F1028 004F0EA8 10B74224 */  addiu      $v0, $v0, %lo(__vt__25CEventVehicleDamageWeapon)
     /* 3F102C 004F0EAC 2D280002 */  daddu      $a1, $s0, $zero
     /* 3F1030 004F0EB0 000002AE */  sw         $v0, 0x0($s0)
     /* 3F1034 004F0EB4 2D300000 */  daddu      $a2, $zero, $zero
@@ -242,11 +242,11 @@ glabel func_004F0B70
     /* 3F104C 004F0ECC B404428C */  lw         $v0, 0x4B4($v0)
     /* 3F1050 004F0ED0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3F1054 004F0ED4 68004424 */   addiu     $a0, $v0, 0x68
-    /* 3F1058 004F0ED8 6600023C */  lui        $v0, %hi(D_0065B710)
+    /* 3F1058 004F0ED8 6600023C */  lui        $v0, %hi(__vt__25CEventVehicleDamageWeapon)
     /* 3F105C 004F0EDC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F1060 004F0EE0 10B74224 */  addiu      $v0, $v0, %lo(D_0065B710)
+    /* 3F1060 004F0EE0 10B74224 */  addiu      $v0, $v0, %lo(__vt__25CEventVehicleDamageWeapon)
     /* 3F1064 004F0EE4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3F1068 004F0EE8 8CA90F0C */  jal        func_003EA630
+    /* 3F1068 004F0EE8 8CA90F0C */  jal        __dt__19CEventVehicleDamageFv
     /* 3F106C 004F0EEC 6000A2AF */   sw        $v0, 0x60($sp)
   .L004F0EF0:
     /* 3F1070 004F0EF0 01003126 */  addiu      $s1, $s1, 0x1

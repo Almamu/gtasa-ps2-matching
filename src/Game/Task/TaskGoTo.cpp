@@ -544,14 +544,29 @@ CTask *CTaskComplexGoToPointAndStandStill::ControlSubTask(CPed *pPed)
     {
         if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
             return CreateFirstSubTask(pPed);
+        return m_pSubTask;
     }
-    else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
+    else
     {
-        CTaskSimpleGoToPoint *p = (CTaskSimpleGoToPoint *)m_pSubTask;
-        if (m_iMoveState == PEDMOVE_RUN)
-            SelectMoveState(p, pPed, m_fSlowDownDistance, GOTO_NEVER_SPRINT_DIST);
-        else if (m_iMoveState == PEDMOVE_SPRINT)
-            SelectMoveState(p, pPed, m_fSlowDownDistance, GOTO_SPRINT_DIST);
+        // a switch on the PS2, with empty cases for the stand-still, pause and leave-car subtasks (0x451054)
+        switch (m_pSubTask->GetTaskType())
+        {
+        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+            break;
+        case CTaskTypes::TASK_SIMPLE_PAUSE:
+            break;
+        case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
+        {
+            CTaskSimpleGoToPoint *p = (CTaskSimpleGoToPoint *)m_pSubTask;
+            if (m_iMoveState == PEDMOVE_RUN)
+                SelectMoveState(p, pPed, m_fSlowDownDistance, GOTO_NEVER_SPRINT_DIST);
+            else if (m_iMoveState == PEDMOVE_SPRINT)
+                SelectMoveState(p, pPed, m_fSlowDownDistance, GOTO_SPRINT_DIST);
+            break;
+        }
+        case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
+            break;
+        }
     }
     return m_pSubTask;
 }
@@ -690,9 +705,6 @@ CTask *CTaskComplexGoToPointAiming::CreateSubTask(int iSubTaskType) const
     CTask *pSubTask;
     switch (iSubTaskType)
     {
-    case CTaskTypes::TASK_FINISHED:
-        pSubTask = NULL;
-        break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
         pSubTask = new CTaskComplexGoToPointAndStandStill(m_iMoveState, m_vecMovePos, m_fMoveTargetRadius,
                                                           m_fSlowDownDistance, false, false);
@@ -704,6 +716,10 @@ CTask *CTaskComplexGoToPointAiming::CreateSubTask(int iSubTaskType) const
         else
             pSubTask =
                 new CTaskSimpleGunControl(m_pAimEntity, &m_vecAimPos, NULL, FTASK_AIM, 1, GOTO_AIMING_GUN_CONTROL_TIME);
+        break;
+    // last on the PS2: compared first (0x451864)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
         break;
     default:
         pSubTask = NULL;
@@ -1290,8 +1306,6 @@ CVector CTaskComplexFollowPointRoute::GetNextWaypoint(CPed *ped)
 }
 
 const float CTaskComplexFollowNodeRoute::ms_fTargetRadius = 0.5f;
-const float CTaskComplexFollowNodeRoute::ms_fSlowDownDistance = 3.0f;
-const float CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange = 2.0f;
 const int CTaskComplexFollowNodeRoute::ms_iDefaultTime = 50000;
 
 CTask *CTaskComplexFollowPointRoute::ControlSubTask(CPed *pPed)
@@ -2093,8 +2107,9 @@ CTask *CTaskComplexWander::CreateNextSubTask(CPed *pPed)
     case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
         pSubTask = CreateFirstSubTask(pPed);
         break;
-    case CTaskTypes::TASK_COMPLEX_SEQUENCE:
+    // the PS2 tests 244 before 900 (0x456294)
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
+    case CTaskTypes::TASK_COMPLEX_SEQUENCE:
         if (m_bAllNodesBlocked)
         {
             m_bAllNodesBlocked = false;
@@ -2476,7 +2491,9 @@ void CTaskComplexAvoidOtherPedWhileWandering::ComputeSphere(CColSphere &sphere, 
         }
     }
     float fMaxRadius = CMaths::Sqrt(fMaxRadius2);
-    sphere.Set(fMaxRadius + ms_fPedAvoidRadius, vCentre, 0, 0, COL_LIGHTING_FULL);
+    // added in place: the root's register $f12 takes the sum (0x457C94)
+    fMaxRadius += ms_fPedAvoidRadius;
+    sphere.Set(fMaxRadius, vCentre, 0, 0, COL_LIGHTING_FULL);
 }
 
 // The loop as the original's DWARF and line table have it: pPed is read from the slot first (3773, its load at the
@@ -2883,7 +2900,9 @@ bool CTaskComplexWanderStandard::LookForChatPartners(CPed *pPed)
 
     const CVector &vPedPos = pPed->GetPosition();
     CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyPeds();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    // not const on the PS2 (the count in a register), and the dot products take the forward vector first (0x4589F0,
+    // 0x458DE0, 0x459230, 0x459B80)
+    int N = CEntityScanner::MAX_NUM_ENTITIES;
     int i = 0;
     while (i < N)
     {
@@ -2907,8 +2926,8 @@ bool CTaskComplexWanderStandard::LookForChatPartners(CPed *pPed)
                 CVector vDiff;
                 vDiff.FromSubtract(vOtherPedPos, vPedPos);
                 if (vDiff.MagnitudeSqr() < ms_fChatRange * ms_fChatRange &&
-                    DotProduct(vDiff, pPed->GetMatrix().GetForward()) > 0.0f &&
-                    DotProduct(vDiff, pOtherPed->GetMatrix().GetForward()) < 0.0f &&
+                    DotProduct(pPed->GetMatrix().GetForward(), vDiff) > 0.0f &&
+                    DotProduct(pOtherPed->GetMatrix().GetForward(), vDiff) < 0.0f &&
                     CWorld::GetIsLineOfSightClear(vPedPos, vOtherPedPos, true, false, false, true, false, false, false))
                 {
                     CEventChatPartner event(true, pOtherPed);
@@ -2933,7 +2952,9 @@ bool CTaskComplexWanderStandard::LookForGangMembers(CPed *pPed)
     ComputeTargetPos(pPed, vTargetPos, m_NextNode);
     const CVector &vPedPos = pPed->GetPosition();
     CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyPeds();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    // not const on the PS2 (the count in a register), and the dot products take the forward vector first (0x4589F0,
+    // 0x458DE0, 0x459230, 0x459B80)
+    int N = CEntityScanner::MAX_NUM_ENTITIES;
     int i = 0;
     while (i < N)
     {
@@ -3000,7 +3021,9 @@ bool CTaskComplexWanderStandard::LookForSexyCars(CPed *pPed)
 {
     const CVector &vPedPos = pPed->GetPosition();
     CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyVehicles();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    // not const on the PS2 (the count in a register), and the dot products take the forward vector first (0x4589F0,
+    // 0x458DE0, 0x459230, 0x459B80)
+    int N = CEntityScanner::MAX_NUM_ENTITIES;
     int i = 0;
     while (i < N)
     {
@@ -3017,7 +3040,7 @@ bool CTaskComplexWanderStandard::LookForSexyCars(CPed *pPed)
                 const CVector &vVehiclePos = pVehicle->GetPosition();
                 vDiff.FromSubtract(vVehiclePos, vPedPos);
                 if (vDiff.MagnitudeSqr() < ms_fSexyVehicleRange * ms_fSexyVehicleRange &&
-                    DotProduct(vDiff, pPed->GetMatrix().GetForward()) > 0.0f &&
+                    DotProduct(pPed->GetMatrix().GetForward(), vDiff) > 0.0f &&
                     CWorld::GetIsLineOfSightClear(vPedPos, vVehiclePos, true, false, false, true, false, false, false))
                 {
                     CEventSexyVehicle event(pVehicle);
@@ -3128,7 +3151,9 @@ bool CTaskComplexWanderCop::LookForCriminals(CPed *pPed)
 {
     const CVector &vPedPos = pPed->GetPosition();
     CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyPeds();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    // not const on the PS2 (the count in a register), and the dot products take the forward vector first (0x4589F0,
+    // 0x458DE0, 0x459230, 0x459B80)
+    int N = CEntityScanner::MAX_NUM_ENTITIES;
     int i = 0;
     while (i < N)
     {
@@ -3147,7 +3172,7 @@ bool CTaskComplexWanderCop::LookForCriminals(CPed *pPed)
                 const CVector &vOtherPedPos = pOtherPed->GetPosition();
                 vDiff.FromSubtract(vOtherPedPos, vPedPos);
                 if (vDiff.MagnitudeSqr() < ms_fHasslePedRange * ms_fHasslePedRange &&
-                    DotProduct(vDiff, pPed->GetMatrix().GetForward()) > 0.0f &&
+                    DotProduct(pPed->GetMatrix().GetForward(), vDiff) > 0.0f &&
                     CWorld::GetIsLineOfSightClear(vPedPos, vOtherPedPos, true, false, false, true, false, false, false))
                 {
                     CEventPedToChase event(pOtherPed);
@@ -3187,7 +3212,7 @@ void CTaskComplexWanderCriminal::LookForCarsToSteal(CPed *pPed)
 {
     const CVector &vPedPos = pPed->GetPosition();
     CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyVehicles();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    int N = CEntityScanner::MAX_NUM_ENTITIES;  // not const on the PS2: the count is held in a register (0x459F50)
     int i = 0;
     CVehicle *pClosestVehicle = NULL;
     float fMaxDistanceSquared = FLT_MAX;
@@ -3738,6 +3763,11 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
     return p;
 }
 
+// defined after their uses here: CTaskComplexGoToPointAnyMeans::CreateSubTask (0x45AE0C) and this one (0x45BE1C)
+// load them
+const float CTaskComplexFollowNodeRoute::ms_fSlowDownDistance = 3.0f;
+const float CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange = 2.0f;
+
 // IsEmpty() as Android has it: its body tests the strcmp with the constant first (`0 == strcmp`, TaskAnims.h), which
 // keeps strcmp's int (sbb eax, eax / sbb eax, -1) here as the original does, and gives its copy (667460)
 CTask *CTaskComplexFollowPatrolRoute::CreateNextSubTask(CPed *pPed)
@@ -4188,10 +4218,6 @@ CTask *CTaskComplexInvestigateDisturbance::CreateNextSubTask(CPed *pPed)
         pPed->Say(CONTEXT_GLOBAL_STEALTH_NOTHING_THERE, 0, 1.0f, false, false, false);
         p = new CTaskSimpleScratchHead();
         break;
-    // PC has a case for the scratch, which ends the task like the default
-    case CTaskTypes::TASK_SIMPLE_SCRATCH_HEAD:
-        p = NULL;
-        break;
     case CTaskTypes::TASK_COMPLEX_TURN_TO_FACE_ENTITY:
         if (m_pSourceEntity)
         {
@@ -4210,6 +4236,11 @@ CTask *CTaskComplexInvestigateDisturbance::CreateNextSubTask(CPed *pPed)
                                                        CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance,
                                                        false, false);
         }
+        break;
+    // PC has a case for the scratch, which ends the task like the default; the PS2 has it after the turn's
+    // (0x45D378)
+    case CTaskTypes::TASK_SIMPLE_SCRATCH_HEAD:
+        p = NULL;
         break;
     default:
         p = NULL;

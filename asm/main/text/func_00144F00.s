@@ -103,9 +103,9 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 451DC 0014505C 6401A0AF */  sw         $zero, 0x164($sp)
     /* 451E0 00145060 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 451E4 00145064 6801A0AF */   sw        $zero, 0x168($sp)
-    /* 451E8 00145068 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 451E8 00145068 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 451EC 0014506C F400B627 */  addiu      $s6, $sp, 0xF4
-    /* 451F0 00145070 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 451F0 00145070 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 451F4 00145074 7042033C */  lui        $v1, (0x42700000 >> 16)
     /* 451F8 00145078 E000A2AF */  sw         $v0, 0xE0($sp)
     /* 451FC 0014507C 0000D3AE */  sw         $s3, 0x0($s6)
@@ -157,8 +157,8 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 452A4 00145124 E000A527 */  addiu      $a1, $sp, 0xE0
     /* 452A8 00145128 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 452AC 0014512C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 452B0 00145130 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 452B4 00145134 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 452B0 00145130 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 452B4 00145134 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 452B8 00145138 E000A2AF */  sw         $v0, 0xE0($sp)
     /* 452BC 0014513C 0000C48E */  lw         $a0, 0x0($s6)
     /* 452C0 00145140 05008010 */  beqz       $a0, .L00145158
@@ -218,9 +218,9 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 45388 00145208 5401A0AF */  sw         $zero, 0x154($sp)
     /* 4538C 0014520C 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 45390 00145210 5801A0AF */   sw        $zero, 0x158($sp)
-    /* 45394 00145214 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 45394 00145214 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 45398 00145218 C400B227 */  addiu      $s2, $sp, 0xC4
-    /* 4539C 0014521C E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 4539C 0014521C E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 453A0 00145220 F042033C */  lui        $v1, (0x42F00000 >> 16)
     /* 453A4 00145224 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 453A8 00145228 000053AE */  sw         $s3, 0x0($s2)
@@ -271,8 +271,8 @@ glabel OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 4544C 001452CC B000A527 */  addiu      $a1, $sp, 0xB0
     /* 45450 001452D0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 45454 001452D4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 45458 001452D8 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 4545C 001452DC E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 45458 001452D8 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 4545C 001452DC E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 45460 001452E0 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 45464 001452E4 0000448E */  lw         $a0, 0x0($s2)
     /* 45468 001452E8 05008010 */  beqz       $a0, .L00145300

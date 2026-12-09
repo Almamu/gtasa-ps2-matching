@@ -290,8 +290,11 @@ bool CTaskSimpleGetUp::StartAnim(CPed *pPed)
              ((CVehicle *)pPed->m_pNOCollisionVehicle)->GetVehicleType() != VEHICLE_TYPE_QUADBIKE &&
              IsVehiclePointerValid((CVehicle *)pPed->m_pNOCollisionVehicle))
     {
-        if (((CTimer::m_FrameCounter + pPed->RandomSeed + GETUP_CAR_TEST_FRAME_OFFSET) & GETUP_CAR_TEST_FRAME_MASK) ==
+        // the frames between tests first on the PS2 (0x4C2B78)
+        if (((CTimer::m_FrameCounter + pPed->RandomSeed + GETUP_CAR_TEST_FRAME_OFFSET) & GETUP_CAR_TEST_FRAME_MASK) !=
             0)
+            bStuckUnderCar = true;
+        else
         {
             if (CCollision::ProcessColModels(pPed->GetMatrix(), CModelInfo::GetColModel(pPed->m_nModelIndex),
                                              pPed->m_pNOCollisionVehicle->GetMatrix(),
@@ -299,8 +302,6 @@ bool CTaskSimpleGetUp::StartAnim(CPed *pPed)
                                              aTempPedColPts, NULL, NULL, false) > 0)
                 bStuckUnderCar = true;
         }
-        else
-            bStuckUnderCar = true;
     }
 
     if (bStuckUnderCar)

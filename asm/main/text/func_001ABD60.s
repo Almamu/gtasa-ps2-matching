@@ -457,7 +457,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC53C 001AC3BC EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* AC540 001AC3C0 2D206002 */   daddu     $a0, $s3, $zero
     /* AC544 001AC3C4 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* AC548 001AC3C8 C8990F0C */  jal        __dt__19CEventVehicleThreatFv
+    /* AC548 001AC3C8 C8990F0C */  jal        __dt__13CEventSexyPedFv
     /* AC54C 001AC3CC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001AC3D0:
     /* AC550 001AC3D0 8900013C */  lui        $at, %hi(D_0088D80E)

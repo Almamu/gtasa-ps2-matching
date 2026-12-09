@@ -17,10 +17,10 @@ glabel func_00138370
     /* 38500 00138380 2D888000 */  daddu      $s1, $a0, $zero
     /* 38504 00138384 0C002012 */  beqz       $s1, .L001383B8
     /* 38508 00138388 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3850C 0013838C 6600023C */  lui        $v0, %hi(D_0065B710)
+    /* 3850C 0013838C 6600023C */  lui        $v0, %hi(__vt__25CEventVehicleDamageWeapon)
     /* 38510 00138390 2D280000 */  daddu      $a1, $zero, $zero
-    /* 38514 00138394 10B74224 */  addiu      $v0, $v0, %lo(D_0065B710)
-    /* 38518 00138398 8CA90F0C */  jal        func_003EA630
+    /* 38514 00138394 10B74224 */  addiu      $v0, $v0, %lo(__vt__25CEventVehicleDamageWeapon)
+    /* 38518 00138398 8CA90F0C */  jal        __dt__19CEventVehicleDamageFv
     /* 3851C 0013839C 000022AE */   sw        $v0, 0x0($s1)
     /* 38520 001383A0 3C141000 */  dsll32     $v0, $s0, 16
     /* 38524 001383A4 3F140200 */  dsra32     $v0, $v0, 16

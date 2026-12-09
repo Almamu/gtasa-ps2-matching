@@ -19,7 +19,7 @@ dlabel __vt__28CTaskComplexSeekEntityAiming
     /* 562114 00661F94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562118 00661F98 40EE4A00 */ .word CreateNextSubTask__28CTaskComplexSeekEntityAimingFP4CPed
     /* 56211C 00661F9C 50EF4A00 */ .word CreateFirstSubTask__28CTaskComplexSeekEntityAimingFP4CPed
-    /* 562120 00661FA0 D0EF4A00 */ .word func_004AEFD0
+    /* 562120 00661FA0 D0EF4A00 */ .word ControlSubTask__28CTaskComplexSeekEntityAimingFP4CPed
     /* 562124 00661FA4 00000000 */ .word 0x00000000
     /* 562128 00661FA8 00000000 */ .word 0x00000000
     /* 56212C 00661FAC 00000000 */ .word 0x00000000

@@ -9,7 +9,7 @@ nonmatching __vt__19CEventVehicleDamage
 dlabel __vt__19CEventVehicleDamage
     /* 55DD10 0065DB90 00000000 */ .word 0x00000000
     /* 55DD14 0065DB94 00000000 */ .word 0x00000000
-    /* 55DD18 0065DB98 30A63E00 */ .word func_003EA630
+    /* 55DD18 0065DB98 30A63E00 */ .word __dt__19CEventVehicleDamageFv
     /* 55DD1C 0065DB9C 00000000 */ .word 0x00000000
     /* 55DD20 0065DBA0 10F31300 */ .word func_0013F310
     /* 55DD24 0065DBA4 20F31300 */ .word func_0013F320

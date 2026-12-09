@@ -10,7 +10,7 @@ dlabel __vt__30CTaskComplexInvestigateDeadPed
     /* 561BE0 00661A60 00000000 */ .word 0x00000000
     /* 561BE4 00661A64 00000000 */ .word 0x00000000
     /* 561BE8 00661A68 B0674700 */ .word __dt__30CTaskComplexInvestigateDeadPedFv
-    /* 561BEC 00661A6C D07F4700 */ .word func_00477FD0
+    /* 561BEC 00661A6C D07F4700 */ .word Clone__30CTaskComplexInvestigateDeadPedCFv
     /* 561BF0 00661A70 70B02B00 */ .word func_002BB070
     /* 561BF4 00661A74 80B02B00 */ .word func_002BB080
     /* 561BF8 00661A78 90804700 */ .word func_00478090

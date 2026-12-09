@@ -154,9 +154,9 @@ glabel func_004C3F00
     /* 3C4288 004C4108 D400A0AF */  sw         $zero, 0xD4($sp)
     /* 3C428C 004C410C 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3C4290 004C4110 D800A0AF */   sw        $zero, 0xD8($sp)
-    /* 3C4294 004C4114 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 3C4294 004C4114 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 3C4298 004C4118 A400B227 */  addiu      $s2, $sp, 0xA4
-    /* 3C429C 004C411C E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 3C429C 004C411C E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 3C42A0 004C4120 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3C42A4 004C4124 9000A2AF */  sw         $v0, 0x90($sp)
     /* 3C42A8 004C4128 D000A327 */  addiu      $v1, $sp, 0xD0
@@ -205,8 +205,8 @@ glabel func_004C3F00
     /* 3C4344 004C41C4 9000A527 */  addiu      $a1, $sp, 0x90
     /* 3C4348 004C41C8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C434C 004C41CC 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3C4350 004C41D0 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 3C4354 004C41D4 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 3C4350 004C41D0 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 3C4354 004C41D4 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 3C4358 004C41D8 9000A2AF */  sw         $v0, 0x90($sp)
     /* 3C435C 004C41DC 0000448E */  lw         $a0, 0x0($s2)
     /* 3C4360 004C41E0 05008010 */  beqz       $a0, .L004C41F8
@@ -344,9 +344,9 @@ glabel func_004C3F00
     /* 3C453C 004C43BC C400A0AF */  sw         $zero, 0xC4($sp)
     /* 3C4540 004C43C0 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3C4544 004C43C4 C800A0AF */   sw        $zero, 0xC8($sp)
-    /* 3C4548 004C43C8 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 3C4548 004C43C8 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 3C454C 004C43CC 7400B227 */  addiu      $s2, $sp, 0x74
-    /* 3C4550 004C43D0 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 3C4550 004C43D0 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 3C4554 004C43D4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3C4558 004C43D8 6000A2AF */  sw         $v0, 0x60($sp)
     /* 3C455C 004C43DC C000A327 */  addiu      $v1, $sp, 0xC0
@@ -395,8 +395,8 @@ glabel func_004C3F00
     /* 3C45F8 004C4478 6000A527 */  addiu      $a1, $sp, 0x60
     /* 3C45FC 004C447C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C4600 004C4480 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3C4604 004C4484 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 3C4608 004C4488 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 3C4604 004C4484 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 3C4608 004C4488 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 3C460C 004C448C 6000A2AF */  sw         $v0, 0x60($sp)
     /* 3C4610 004C4490 0000448E */  lw         $a0, 0x0($s2)
     /* 3C4614 004C4494 05008010 */  beqz       $a0, .L004C44AC

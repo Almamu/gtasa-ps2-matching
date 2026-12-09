@@ -1812,10 +1812,7 @@ float CPlayerPed::FindTargetPriority(CEntity *pTarget)
             fPriority = 1.0f;
         break;
     }
-    case ENTITY_TYPE_VEHICLE:
-        // Android's is 0.03f
-        fPriority = 0.1f;
-        break;
+    // the object case before the vehicle's on the PS2, which compares the vehicle first (0x1A5440)
     case ENTITY_TYPE_OBJECT:
     {
         CObject *pObject = (CObject *)pTarget;
@@ -1823,6 +1820,10 @@ float CPlayerPed::FindTargetPriority(CEntity *pTarget)
             fPriority = 0.0f;
         break;
     }
+    case ENTITY_TYPE_VEHICLE:
+        // Android's is 0.03f
+        fPriority = 0.1f;
+        break;
     }
     return fPriority;
 }

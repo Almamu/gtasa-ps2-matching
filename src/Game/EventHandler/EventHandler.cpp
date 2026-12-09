@@ -3057,11 +3057,19 @@ void CEventHandler::ComputeChatPartnerResponse(CEvent *pEvent, CTask *pTaskActiv
 
     const bool bIsLeader = pEventChatPartner->IsLeader();
     CPed *pOtherPed = pEventChatPartner->GetOtherPed();
-    if (pOtherPed && m_pPed->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_PARTNER_CHAT) == NULL)
+    // nested on the PS2, the chat task's test with its NULL first (0x3F7368)
+    if (pOtherPed)
     {
-        int32 numLoops = CGeneral::GetRandomNumberInRange(3, 7);
-        m_pTaskEventResponse = new CTaskComplexPartnerChat("EventChatPartnerResponse", pOtherPed, bIsLeader, 0.5f, 4,
-                                                           true, false, CVector(0.0f, 0.0f, 0.0f));
+        if (m_pPed->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_PARTNER_CHAT))
+        {
+            m_pTaskEventResponse = NULL;
+        }
+        else
+        {
+            int32 numLoops = CGeneral::GetRandomNumberInRange(3, 7);
+            m_pTaskEventResponse = new CTaskComplexPartnerChat("EventChatPartnerResponse", pOtherPed, bIsLeader, 0.5f,
+                                                               4, true, false, CVector(0.0f, 0.0f, 0.0f));
+        }
     }
     else
     {
@@ -3109,9 +3117,10 @@ void CEventHandler::ComputePedToChaseResponse(CEvent *pEvent, CTask *pTaskActive
     CPed *pPedToChase = pEventPedToChase->GetPedToChase();
     if (pPedToChase)
     {
-        // PC passes the seek task's own radii, where Android has 1.0f, 2.0f and 2.0f
+        // PC passes the seek task's own radii, where Android has 1.0f, 2.0f and 2.0f; the PS2 loads ms_iPeriod
+        // too (0x3F7584)
         m_pTaskEventResponse = new TTaskComplexSeekEntityStandard(
-            pPedToChase, 30000, 1000, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
+            pPedToChase, 30000, TTaskComplexSeekEntityStandard::ms_iPeriod, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
             TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
             TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
     }
@@ -3555,7 +3564,8 @@ void CEventHandler::ComputePotentialPedCollideResponse(CEvent *pEvent, CTask *pT
         CTaskComplexGangFollower *pTaskGangFollower =
             (CTaskComplexGangFollower *)m_pPed->GetPedIntelligence()->FindTaskActiveByType(
                 CTaskTypes::TASK_COMPLEX_GANG_FOLLOWER);
-        bool bMovingTarget = (pTaskGangFollower != NULL);
+        // materialised with a branch on the PS2 (0x3F89D4)
+        bool bMovingTarget = pTaskGangFollower ? 1 : 0;
         // PC tests the move state against PEDMOVE_WALK, then the leader, then the seek task before the leader's move state
         if (iMoveState > PEDMOVE_WALK)
         {

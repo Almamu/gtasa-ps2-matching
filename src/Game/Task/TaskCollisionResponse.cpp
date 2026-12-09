@@ -905,10 +905,11 @@ void CTaskComplexWalkRoundCar::SetNewVehicle(CVehicle *vehicle, const int iForce
 
 CTask *CTaskComplexWalkRoundCar::CreateRouteTask(CPed *pPed)
 {
-    if (m_pPointRoute->GetSize())
-        return new CTaskComplexFollowPointRoute(m_iMoveState, *m_pPointRoute, 0,
-                                                CTaskComplexFollowPointRoute::ms_fTargetRadius, 0.0f, true, false, false);
-    return NULL;
+    // the empty route's NULL first on the PS2 (0x447A94)
+    if (m_pPointRoute->GetSize() == 0)
+        return NULL;
+    return new CTaskComplexFollowPointRoute(m_iMoveState, *m_pPointRoute, 0,
+                                            CTaskComplexFollowPointRoute::ms_fTargetRadius, 0.0f, true, false, false);
 }
 
 // PC's picks the duration and the minimum distance with ifs, walking tested first

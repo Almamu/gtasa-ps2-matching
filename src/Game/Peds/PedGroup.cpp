@@ -383,9 +383,8 @@ void CPedGroupMembership::AppointNewLeader()
 
 void CPedGroupMembership::RemoveMember(const int iSlot)
 {
-    // tested once on the PS2 (48ed40)
-    if (m_pMembers[iSlot])
-        CLEAN_UP_REFERENCE(m_pMembers[iSlot], (CEntity **)&m_pMembers[iSlot]);
+    // tested once on the PS2 (48ed40): the macro's own test
+    CLEAN_UP_REFERENCE(m_pMembers[iSlot], (CEntity **)&m_pMembers[iSlot]);
 
     if (!m_pMembers[iSlot]->IsPlayer())
     {
@@ -1791,9 +1790,9 @@ CTaskAllocator *CGroupEventHandler::ComputeResponsePedFriend(const CEvent &rEven
     CPed *pFriendPed = rEventPedFriend.GetAcquaintancePed();
     if (pFriendPed)
     {
-        if (pPedGroup == &CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup])
-            return NULL;
-        if (CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup].GetGroupMembership()->IsMember(pFriendPed))
+        // the player's group tests in one condition on the PS2 (0x492598)
+        if (pPedGroup == &CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup] ||
+            CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup].GetGroupMembership()->IsMember(pFriendPed))
             return NULL;
         if (pFriendPed == pPedGroup->m_lastPedRespondedTo)
             return NULL;
@@ -1854,7 +1853,11 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseSexyPed(const CEvent &rEvent,
     CPed *pSexyPed = rEventSexyPed.GetSexyPed();
     if (pSexyPed)
     {
-        if (pPedGroup->GetGroupMembership()->IsMember(pSexyPed) || pPedGroup == &CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup] || CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup].GetGroupMembership()->IsMember(pSexyPed))
+        // the member test returns on its own on the PS2 (0x4928C0)
+        if (pPedGroup->GetGroupMembership()->IsMember(pSexyPed))
+            return NULL;
+        if (pPedGroup == &CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup] ||
+            CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup].GetGroupMembership()->IsMember(pSexyPed))
             return NULL;
         switch (iGroupTaskType)
         {

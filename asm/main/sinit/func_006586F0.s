@@ -27,9 +27,9 @@ glabel func_006586F0
     /* 5588A8 00658728 30000724 */  addiu      $a3, $zero, 0x30
     /* 5588AC 0065872C 1859150C */  jal        __construct_array
     /* 5588B0 00658730 20000824 */   addiu     $t0, $zero, 0x20
-    /* 5588B4 00658734 6A00013C */  lui        $at, %hi(D_006A0920)
+    /* 5588B4 00658734 6A00013C */  lui        $at, %hi(aStdBonePosisions)
     /* 5588B8 00658738 80BF053C */  lui        $a1, (0xBF800000 >> 16)
-    /* 5588BC 0065873C 200920AC */  sw         $zero, %lo(D_006A0920)($at)
+    /* 5588BC 0065873C 200920AC */  sw         $zero, %lo(aStdBonePosisions)($at)
     /* 5588C0 00658740 00BF043C */  lui        $a0, (0xBF000000 >> 16)
     /* 5588C4 00658744 6A00013C */  lui        $at, %hi(D_006A0910)
     /* 5588C8 00658748 003F033C */  lui        $v1, (0x3F000000 >> 16)

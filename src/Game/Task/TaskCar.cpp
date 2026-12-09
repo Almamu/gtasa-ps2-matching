@@ -2046,7 +2046,9 @@ CTask *CTaskComplexStealCar::CreateSubTask(const int iSubTaskType, CPed *pPed)
     switch (iSubTaskType)
     {
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER:
-        TIDYREF(m_pOriginalDriver, (CEntity **)&m_pOriginalDriver);
+        // tested before the tidy, as well as in it (0x42C4FC)
+        if (m_pOriginalDriver)
+            TIDYREF(m_pOriginalDriver, (CEntity **)&m_pOriginalDriver);
         if (m_pTargetVehicle && m_pTargetVehicle->pDriver)
         {
             m_pOriginalDriver = m_pTargetVehicle->pDriver;

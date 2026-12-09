@@ -427,11 +427,10 @@ CPed::CPed(uint32 pedType)
     }
 }
 
-// PC records the deletion for its replay, and doesn't call UpdateStatLeavingVehicle
+// PC records the deletion for its replay (the PS2 has no replay), and doesn't call UpdateStatLeavingVehicle, which
+// the PS2 does after ClearWeapons (0x190BB4)
 CPed::~CPed()
 {
-    CReplay::RecordPedDeleted(this);
-
     if (m_nPedFlags.bWaitingForScriptBrainToLoad)
     {
         CStreaming::SetMissionDoesntRequireScript(
@@ -456,6 +455,7 @@ CPed::~CPed()
     ReleaseCoverPoint();
 
     ClearWeapons();
+    UpdateStatLeavingVehicle();
 
     if (m_nPedFlags.bMiamiViceCop)
         CPopulation::NumMiamiViceCops--;
@@ -1405,13 +1405,10 @@ float CPed::WorkOutHeadingForMovingFirstPerson(float CurrentHeading)
 }
 
 
-// PC returns during a replay's playback, which Android doesn't
+// PC returns during a replay's playback, which Android and the PS2 (no replay) don't
 void CPed::UpdatePosition()
 {
     CVector2D vecChange;
-
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
 
     if (!GetIsStanding())
     {
@@ -2861,6 +2858,9 @@ Bool8 CPed::CanBeDeleted()
         return false;
     case REPLAY_CHAR:
         return false;
+    // the PS2 has an unused-char case too, compared first (0x1986B8), which breaks to the return true
+    case UNUSED_CHAR:
+        break;
     }
     return true;
 }
@@ -3333,29 +3333,31 @@ void CPed::ReplaceWeaponForScriptedCutscene()
 
 bool CPed::DoGunFlash(int32 nDuration, bool bLHand)
 {
-    if (!m_pWeaponClump || !m_pWeaponFlashFrame)
-        return false;
-
-    if (bLHand)
+    // the flash as the block, the false after it on the PS2 (0x199FAC)
+    if (m_pWeaponClump && m_pWeaponFlashFrame)
     {
-        m_nGunFlashBlendAmount2 = m_sGunFlashBlendStart;
-        m_nGunFlashBlendOutRate2 = m_sGunFlashBlendStart / nDuration;
-    }
-    else
-    {
-        m_nGunFlashBlendAmount = m_sGunFlashBlendStart;
-        m_nGunFlashBlendOutRate = m_sGunFlashBlendStart / nDuration;
-    }
+        if (bLHand)
+        {
+            m_nGunFlashBlendAmount2 = m_sGunFlashBlendStart;
+            m_nGunFlashBlendOutRate2 = m_sGunFlashBlendStart / nDuration;
+        }
+        else
+        {
+            m_nGunFlashBlendAmount = m_sGunFlashBlendStart;
+            m_nGunFlashBlendOutRate = m_sGunFlashBlendStart / nDuration;
+        }
 
-    {
-        float fAngle = CGeneral::GetRandomNumberInRange(-360.0f, 360.0f);
-        RwMatrix *pFlashMatrix = RwFrameGetMatrix(m_pWeaponFlashFrame);
-        RwV3d vPos;
+        {
+            float fAngle = CGeneral::GetRandomNumberInRange(-360.0f, 360.0f);
+            RwMatrix *pFlashMatrix = RwFrameGetMatrix(m_pWeaponFlashFrame);
+            RwV3d vPos;
 
-        RwMatrixRotate(pFlashMatrix, &CPedIK::XaxisIK, fAngle, rwCOMBINEPRECONCAT);
+            RwMatrixRotate(pFlashMatrix, &CPedIK::XaxisIK, fAngle, rwCOMBINEPRECONCAT);
+        }
+
+        return true;
     }
-
-    return true;
+    return false;
 }
 
 void CPed::SetGunFlashAlpha(bool bLHand)
@@ -4335,13 +4337,10 @@ bool CPed::IsPointerValid()
     return true;
 }
 
-// PC returns during a replay's playback (Mode 1), and lowers a BMX's driver by the jump control rather than raising them
+// PC returns during a replay's playback (Mode 1; the PS2 has no replay), and lowers a BMX's driver by the jump control rather than raising them
 // by its negation
 void CPed::SetPedPositionInCar()
 {
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     CVector vecLocalSeatPosition;
     CVector vecFinalPosition;
     CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_pMyVehicle->GetModelIndex());
@@ -4781,16 +4780,13 @@ void CPed::GetBonePosition(RwV3d &posn, uint32 boneTag, bool bCalledFromCamera)
     }
     else if (!m_nPedFlags.bCalledPreRender)
     {
-        *(CVector *)&posn = GetMatrix() * aStdBonePosisions[boneTag];
+        // assigned as an RwV3d, through the temporary's address (0x19DF44)
+        posn = GetMatrix() * aStdBonePosisions[boneTag];
         return;
     }
 
+    // no test of the hierarchy on the PS2 (0x19DF5C), which PC has
     pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)m_pRwObject);
-    if (pHierarchy == NULL)
-    {
-        *(CVector *)&posn = GetPosition();
-        return;
-    }
 
     bone = RpHAnimIDGetIndex(pHierarchy, boneTag);
 
@@ -4815,7 +4811,8 @@ void CPed::GetTransformedBonePosition(RwV3d &posn, uint32 boneTag, bool bCalledF
     }
     else if (!m_nPedFlags.bCalledPreRender)
     {
-        *(CVector *)&posn = GetMatrix() * aStdBonePosisions[boneTag];
+        // assigned as an RwV3d, through the temporary's address (0x19E054)
+        posn = GetMatrix() * aStdBonePosisions[boneTag];
         return;
     }
 

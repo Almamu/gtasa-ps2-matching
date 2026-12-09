@@ -151,10 +151,10 @@ bool CTaskSimpleFacial::ProcessPed(CPed *pPed)
 
         if (pAnim)
         {
-            // RV (#3296): libGTASA's inlined calls put SetFlag (338) before SetBlendDelta (339); PC stores the blend delta
-            // first, and cl keeps these two stores in source order (the swap gives other bytes)
-            pAnim->SetBlendDelta(-4.0f);
+            // libGTASA's order (its inlined calls put SetFlag (338) before SetBlendDelta (339)), as the PS2 has it
+            // (0x471DA8); PC stores the blend delta first
             pAnim->SetFlag(ABA_FLAG_ISBLENDAUTOREMOVE);
+            pAnim->SetBlendDelta(-4.0f);
         }
         return true;
     }
@@ -163,21 +163,27 @@ bool CTaskSimpleFacial::ProcessPed(CPed *pPed)
     // not in a top-level return (that keeps the last copy), so the else is the original's
     else
     {
+        // the anim's tests as blocks, each return true after them, on the PS2 (0x471DC4, 0x471E0C)
         if (!m_timer.IsSet())
         {
-            if (pAnim)
-                return true;
-            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, animId, 4.0f);
-            m_timer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
-            return false;
-        }
-        else if (!pAnim)
+            if (!pAnim)
+            {
+                CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, animId, 4.0f);
+                m_timer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+                return false;
+            }
             return true;
-        if (m_timer.IsOutOfTime())
+        }
+        else if (pAnim)
         {
-            pAnim->SetBlendDelta(-4.0f);
-            return true;
+            if (m_timer.IsOutOfTime())
+            {
+                pAnim->SetBlendDelta(-4.0f);
+                return true;
+            }
         }
+        else
+            return true;
         return false;
     }
 }
@@ -1496,14 +1502,17 @@ void CTaskSimpleDuck::SetDuckTimer(uint16 nLengthOfDuck)
 
 void CTaskSimpleDuck::DeleteDuckAnimCB(CAnimBlendAssociation *pAnim, void *pData)
 {
-    if (pData == NULL || pAnim == NULL)
+    // a return per test, and the cower case first, on the PS2 (0x475DB0)
+    if (pData == NULL)
+        return;
+    if (pAnim == NULL)
         return;
 
     CTaskSimpleDuck *pDuckTask = (CTaskSimpleDuck *)pData;
     switch (pAnim->GetAnimId())
     {
-    case ANIM_STD_WEAPON_CROUCH:
     case ANIM_STD_DUCK_COWER:
+    case ANIM_STD_WEAPON_CROUCH:
         pDuckTask->m_pDuckAnim = NULL;
         if (pDuckTask->m_pMoveAnim == NULL || !pDuckTask->m_bIsAborting)
             pDuckTask->m_bIsFinished = true;

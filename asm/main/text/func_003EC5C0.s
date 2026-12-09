@@ -16,7 +16,7 @@ glabel func_003EC5C0
     /* 2EC74C 003EC5CC 0C000424 */   addiu     $a0, $zero, 0xC
     /* 2EC750 003EC5D0 03004010 */  beqz       $v0, .L003EC5E0
     /* 2EC754 003EC5D4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2EC758 003EC5D8 7CA50F0C */  jal        func_003E95F0
+    /* 2EC758 003EC5D8 7CA50F0C */  jal        __ct__11CEventInAirFv
     /* 2EC75C 003EC5DC 00000000 */   nop
   .L003EC5E0:
     /* 2EC760 003EC5E0 0000BFDF */  ld         $ra, 0x0($sp)

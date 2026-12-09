@@ -20,7 +20,7 @@ glabel func_00147B40
     /* 47CDC 00147B5C 6600023C */  lui        $v0, %hi(D_0065B890)
     /* 47CE0 00147B60 2D280000 */  daddu      $a1, $zero, $zero
     /* 47CE4 00147B64 90B84224 */  addiu      $v0, $v0, %lo(D_0065B890)
-    /* 47CE8 00147B68 8CA90F0C */  jal        func_003EA630
+    /* 47CE8 00147B68 8CA90F0C */  jal        __dt__19CEventVehicleDamageFv
     /* 47CEC 00147B6C 000022AE */   sw        $v0, 0x0($s1)
     /* 47CF0 00147B70 3C141000 */  dsll32     $v0, $s0, 16
     /* 47CF4 00147B74 3F140200 */  dsra32     $v0, $v0, 16

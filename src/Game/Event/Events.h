@@ -1862,13 +1862,13 @@ class CEventSoundQuiet : public CEventEditableResponse
     int m_iTimeHeard;
     CVector m_vTargetPosAtHeardTime;
 public:
+    // the members initialised in the list on the PS2: the position is copied from the argument's temporary, which is
+    // stored and read back (CTaskSimpleFight::FightHitPed, 0x4014AC)
     CEventSoundQuiet(CEntity *pEntityMakingSound, float Volume, const int iTimeHeard,
                      const CVector &vTargetPosAtHeardTime)
+        : m_pEntityMakingSound(pEntityMakingSound), m_Volume(Volume), m_iTimeHeard(iTimeHeard),
+          m_vTargetPosAtHeardTime(vTargetPosAtHeardTime)
     {
-        m_pEntityMakingSound = pEntityMakingSound;
-        m_Volume = Volume;
-        m_iTimeHeard = iTimeHeard;
-        m_vTargetPosAtHeardTime = vTargetPosAtHeardTime;
         if (m_pEntityMakingSound)
             REGREF(m_pEntityMakingSound, &m_pEntityMakingSound);
         if (m_iTimeHeard == -1)

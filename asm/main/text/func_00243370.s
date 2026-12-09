@@ -51,7 +51,7 @@ glabel func_00243370
   .L00243408:
     /* 143588 00243408 884D0A0C */  jal        Update__9CTheZonesFv
     /* 14358C 0024340C 00000000 */   nop
-    /* 143590 00243410 5C2F140C */  jal        func_0050BD70
+    /* 143590 00243410 5C2F140C */  jal        Update__6CCoverFv
     /* 143594 00243414 00000000 */   nop
     /* 143598 00243418 7000013C */  lui        $at, %hi(D_006FE644)
     /* 14359C 0024341C 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
@@ -128,7 +128,7 @@ glabel func_00243370
     /* 1436B0 00243530 00000000 */  nop
     /* 1436B4 00243534 00000000 */  nop
     /* 1436B8 00243538 12880000 */  mflo       $s1
-    /* 1436BC 0024353C 38A1060C */  jal        func_001A84E0
+    /* 1436BC 0024353C 38A1060C */  jal        Update__11CPopulationFb
     /* 1436C0 00243540 01000424 */   addiu     $a0, $zero, 0x1
     /* 1436C4 00243544 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 1436C8 00243548 00000000 */   nop
@@ -142,7 +142,7 @@ glabel func_00243370
     /* 1436E8 00243568 23805100 */   subu      $s0, $v0, $s1
     /* 1436EC 0024356C 00000000 */  nop
   .L00243570:
-    /* 1436F0 00243570 38A1060C */  jal        func_001A84E0
+    /* 1436F0 00243570 38A1060C */  jal        Update__11CPopulationFb
     /* 1436F4 00243574 2D200000 */   daddu     $a0, $zero, $zero
   .L00243578:
     /* 1436F8 00243578 48CE040C */  jal        UpdateWeapons__7CWeaponFv

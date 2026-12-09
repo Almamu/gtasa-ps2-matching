@@ -1102,7 +1102,7 @@ glabel func_00146610
     /* 47778 001475F8 2D200002 */  daddu      $a0, $s0, $zero
     /* 4777C 001475FC 90B84224 */  addiu      $v0, $v0, %lo(D_0065B890)
     /* 47780 00147600 2D280000 */  daddu      $a1, $zero, $zero
-    /* 47784 00147604 8CA90F0C */  jal        func_003EA630
+    /* 47784 00147604 8CA90F0C */  jal        __dt__19CEventVehicleDamageFv
     /* 47788 00147608 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 4778C 0014760C 00000000 */  nop
   .L00147610:

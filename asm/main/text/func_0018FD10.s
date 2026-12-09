@@ -24,15 +24,15 @@ glabel __ct__4CPedFUi
     /* 8FEBC 0018FD3C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 8FEC0 0018FD40 CC2D090C */  jal        __ct__9CPhysicalFv
     /* 8FEC4 0018FD44 2D808000 */   daddu     $s0, $a0, $zero
-    /* 8FEC8 0018FD48 6600023C */  lui        $v0, %hi(D_0065BCA0)
+    /* 8FEC8 0018FD48 6600023C */  lui        $v0, %hi(__vt__4CPed)
     /* 8FECC 0018FD4C 6600053C */  lui        $a1, %hi(__vt__14CAEAudioEntity)
-    /* 8FED0 0018FD50 A0BC4224 */  addiu      $v0, $v0, %lo(D_0065BCA0)
-    /* 8FED4 0018FD54 6600043C */  lui        $a0, %hi(D_00662FB0)
+    /* 8FED0 0018FD50 A0BC4224 */  addiu      $v0, $v0, %lo(__vt__4CPed)
+    /* 8FED4 0018FD54 6600043C */  lui        $a0, %hi(__vt__17CAEPedAudioEntity)
     /* 8FED8 0018FD58 000002AE */  sw         $v0, 0x0($s0)
     /* 8FEDC 0018FD5C 5030A524 */  addiu      $a1, $a1, %lo(__vt__14CAEAudioEntity)
     /* 8FEE0 0018FD60 340105AE */  sw         $a1, 0x134($s0)
     /* 8FEE4 0018FD64 6600033C */  lui        $v1, %hi(__vt__22CAETwinLoopSoundEntity)
-    /* 8FEE8 0018FD68 B02F8424 */  addiu      $a0, $a0, %lo(D_00662FB0)
+    /* 8FEE8 0018FD68 B02F8424 */  addiu      $a0, $a0, %lo(__vt__17CAEPedAudioEntity)
     /* 8FEEC 0018FD6C 440100AE */  sw         $zero, 0x144($s0)
     /* 8FEF0 0018FD70 340104AE */  sw         $a0, 0x134($s0)
     /* 8FEF4 0018FD74 20306324 */  addiu      $v1, $v1, %lo(__vt__22CAETwinLoopSoundEntity)
@@ -56,15 +56,15 @@ glabel __ct__4CPedFUi
     /* 8FF3C 0018FDBC 4C7D150C */  jal        __ct__23CAEPedSpeechAudioEntityFv
     /* 8FF40 0018FDC0 E40102A6 */   sh        $v0, 0x1E4($s0)
     /* 8FF44 0018FDC4 6600023C */  lui        $v0, %hi(__vt__14CAEAudioEntity)
-    /* 8FF48 0018FDC8 6600043C */  lui        $a0, %hi(D_00663090)
+    /* 8FF48 0018FDC8 6600043C */  lui        $a0, %hi(__vt__20CAEWeaponAudioEntity)
     /* 8FF4C 0018FDCC 50304224 */  addiu      $v0, $v0, %lo(__vt__14CAEAudioEntity)
-    /* 8FF50 0018FDD0 90308424 */  addiu      $a0, $a0, %lo(D_00663090)
+    /* 8FF50 0018FDD0 90308424 */  addiu      $a0, $a0, %lo(__vt__20CAEWeaponAudioEntity)
     /* 8FF54 0018FDD4 B00302AE */  sw         $v0, 0x3B0($s0)
     /* 8FF58 0018FDD8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 8FF5C 0018FDDC C00300AE */  sw         $zero, 0x3C0($s0)
-    /* 8FF60 0018FDE0 6600023C */  lui        $v0, %hi(D_0065BD60)
+    /* 8FF60 0018FDE0 6600023C */  lui        $v0, %hi(__vt__23CAEPedWeaponAudioEntity)
     /* 8FF64 0018FDE4 B00304AE */  sw         $a0, 0x3B0($s0)
-    /* 8FF68 0018FDE8 60BD4224 */  addiu      $v0, $v0, %lo(D_0065BD60)
+    /* 8FF68 0018FDE8 60BD4224 */  addiu      $v0, $v0, %lo(__vt__23CAEPedWeaponAudioEntity)
     /* 8FF6C 0018FDEC 340400AE */  sw         $zero, 0x434($s0)
     /* 8FF70 0018FDF0 2D200000 */  daddu      $a0, $zero, $zero
     /* 8FF74 0018FDF4 380400AE */  sw         $zero, 0x438($s0)
@@ -95,12 +95,12 @@ glabel __ct__4CPedFUi
     /* 8FFD4 0018FE54 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 8FFD8 0018FE58 1900053C */  lui        $a1, %hi(__ct__7CWeaponFv)
     /* 8FFDC 0018FE5C 800502AE */  sw         $v0, 0x580($s0)
-    /* 8FFE0 0018FE60 1600063C */  lui        $a2, %hi(func_00159510)
+    /* 8FFE0 0018FE60 1600063C */  lui        $a2, %hi(__dt__7CWeaponFv)
     /* 8FFE4 0018FE64 840502AE */  sw         $v0, 0x584($s0)
     /* 8FFE8 0018FE68 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 8FFEC 0018FE6C 880500AE */  sw         $zero, 0x588($s0)
     /* 8FFF0 0018FE70 A00AA524 */  addiu      $a1, $a1, %lo(__ct__7CWeaponFv)
-    /* 8FFF4 0018FE74 1095C624 */  addiu      $a2, $a2, %lo(func_00159510)
+    /* 8FFF4 0018FE74 1095C624 */  addiu      $a2, $a2, %lo(__dt__7CWeaponFv)
     /* 8FFF8 0018FE78 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 8FFFC 0018FE7C 0D000824 */  addiu      $t0, $zero, 0xD
     /* 90000 0018FE80 1859150C */  jal        __construct_array

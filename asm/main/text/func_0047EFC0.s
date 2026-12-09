@@ -1169,9 +1169,9 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 380264 004800E4 0404A0E7 */  swc1       $f0, 0x404($sp)
     /* 380268 004800E8 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 38026C 004800EC 0804A0E7 */   swc1      $f0, 0x408($sp)
-    /* 380270 004800F0 6600023C */  lui        $v0, %hi(D_0065B8E0)
+    /* 380270 004800F0 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
     /* 380274 004800F4 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 380278 004800F8 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 380278 004800F8 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 38027C 004800FC 000002AE */  sw         $v0, 0x0($s0)
     /* 380280 00480100 140014AE */  sw         $s4, 0x14($s0)
     /* 380284 00480104 0004A227 */  addiu      $v0, $sp, 0x400
@@ -1220,8 +1220,8 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 380320 004801A0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 380324 004801A4 2D300000 */   daddu     $a2, $zero, $zero
     /* 380328 004801A8 A400A48F */  lw         $a0, 0xA4($sp)
-    /* 38032C 004801AC 6600023C */  lui        $v0, %hi(D_0065B8E0)
-    /* 380330 004801B0 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
+    /* 38032C 004801AC 6600023C */  lui        $v0, %hi(__vt__16CEventSoundQuiet)
+    /* 380330 004801B0 E0B84224 */  addiu      $v0, $v0, %lo(__vt__16CEventSoundQuiet)
     /* 380334 004801B4 06008010 */  beqz       $a0, .L004801D0
     /* 380338 004801B8 9000A2AF */   sw        $v0, 0x90($sp)
     /* 38033C 004801BC 04008010 */  beqz       $a0, .L004801D0
