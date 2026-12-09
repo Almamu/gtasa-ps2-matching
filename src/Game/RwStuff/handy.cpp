@@ -135,10 +135,12 @@ RwFrame *GetFirstFrameCallback(RwFrame *pFrame, void *pData)
 
 RwFrame *GetFirstChild(RwFrame *pFrame)
 {
-    RwFrame *pChild = NULL;
+    // FAKEMATCH: the PS2 keeps the result at the frame's bottom slot, sp+0x10 (0x1107C0), as a 16-byte local is
+    RwFrame *pChild[4];
 
-    RwFrameForAllChildren(pFrame, GetFirstFrameCallback, &pChild);
-    return pChild;
+    pChild[0] = NULL;
+    RwFrameForAllChildren(pFrame, GetFirstFrameCallback, pChild);
+    return pChild[0];
 }
 
 RwTexture *GetFirstTextureCallback(RwTexture *pTexture, void *pData)

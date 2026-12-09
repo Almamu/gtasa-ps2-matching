@@ -158,10 +158,12 @@ void CPlayerInfo::Clear()
 // PC checks for a door to get in by here, before working out the distance, where Android does it in EvaluateCarPosition
 void CPlayerInfo::SetLastTargetVehicle(CVehicle *pTargetVehicle)
 {
-    TIDYREF(pLastTargetVehicle, (CEntity **)&pLastTargetVehicle);
+    // the PS2 (0x260520) tests the old pointer twice (TIDYREF in an if of its own) and reads the new one back
+    if (pLastTargetVehicle)
+        TIDYREF(pLastTargetVehicle, (CEntity **)&pLastTargetVehicle);
     pLastTargetVehicle = pTargetVehicle;
-    if (pTargetVehicle)
-        REGREF(pTargetVehicle, (CEntity **)&pLastTargetVehicle);
+    if (pLastTargetVehicle)
+        REGREF(pLastTargetVehicle, (CEntity **)&pLastTargetVehicle);
 }
 
 bool CPlayerInfo::IsPlayerInRemoteMode()

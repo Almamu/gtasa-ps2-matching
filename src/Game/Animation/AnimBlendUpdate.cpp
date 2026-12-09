@@ -260,8 +260,11 @@ static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pDa
 
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
-    CVector tempTrans(0.0f, 0.0f, 0.0f), vec;
-    CQuaternion tempQuat(0.0f, 0.0f, 0.0f, 0.0f), quat;
+    // the PS2 (0x103080) has tempTrans below vec and tempQuat below quat on the stack, and inlines the scaled
+    // translation's product (blend first) and the posn terms' (posn first). Still off there: Normalise's sum is
+    // unfused on the PS2 (mul, mul, mul, add, mul, add, add), where ours is mula/madd
+    CVector vec, tempTrans(0.0f, 0.0f, 0.0f);
+    CQuaternion quat, tempQuat(0.0f, 0.0f, 0.0f, 0.0f);
     float blendWithTrans = 0.0f;
     float partialBlend = 0.0f;
 
@@ -306,10 +309,10 @@ static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pDa
 
     if (!(pFrameData->Flags & ANIMFRAME_IGNORE_TRANSLATION))
     {
-        pStdKeyFrame->t = tempTrans * blendWithTrans;
-        pStdKeyFrame->t.x += (1.0f - blendWithTrans) * pFrameData->posn.x;
-        pStdKeyFrame->t.y += (1.0f - blendWithTrans) * pFrameData->posn.y;
-        pStdKeyFrame->t.z += (1.0f - blendWithTrans) * pFrameData->posn.z;
+        pStdKeyFrame->t = blendWithTrans * tempTrans;
+        pStdKeyFrame->t.x += pFrameData->posn.x * (1.0f - blendWithTrans);
+        pStdKeyFrame->t.y += pFrameData->posn.y * (1.0f - blendWithTrans);
+        pStdKeyFrame->t.z += pFrameData->posn.z * (1.0f - blendWithTrans);
     }
 }
 

@@ -17,7 +17,7 @@ glabel func_0089A0E0
     /* C770 0089A0F0 0000B07F */  sq         $s0, 0x0($sp)
     /* C774 0089A0F4 2D288000 */  daddu      $a1, $a0, $zero
     /* C778 0089A0F8 2D80C000 */  daddu      $s0, $a2, $zero
-    /* C77C 0089A0FC E448040C */  jal        func_00112390
+    /* C77C 0089A0FC E448040C */  jal        MakeCdFileName__FPcPCc
     /* C780 0089A100 3000A427 */   addiu     $a0, $sp, 0x30
     /* C784 0089A104 681A858F */  lw         $a1, 0x1A68($gp) /* Failed to symbolize address 0x0066CC58 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C788 0089A108 8A00043C */  lui        $a0, %hi(D_0089D170)

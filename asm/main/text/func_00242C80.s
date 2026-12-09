@@ -31,7 +31,7 @@ glabel func_00242C80
     /* 142E48 00242CC8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 142E4C 00242CCC 0C12858F */  lw         $a1, %gp_rel(D_0066C3FC)($gp)
     /* 142E50 00242CD0 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 142E54 00242CD4 2C82080C */  jal        func_002208B0
+    /* 142E54 00242CD4 2C82080C */  jal        SetRwCamera__7CCameraFP8RwCamera
     /* 142E58 00242CD8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 142E5C 00242CDC 00000000 */  nop
   .L00242CE0:

@@ -758,10 +758,8 @@ bool CPhysical::ApplySpringCollision(float fSpringStrength, CVector &vecDirectio
         return true;
 
     float timeStep = MIN(CTimer::GetTimeStep(), PHYSICAL_SPRING_MAX_TIMESTEP);
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2504).
-    // the original's product is Android's,
-    // timeStep * (fCompression * (m_fMass * 0.008f * 2.0f * fSpringStrength)) * fSuspensionBias
-    fImpulseMagnitude = timeStep * (fCompression * m_fMass * fSpringStrength * 0.016f) * fSuspensionBias;
+    // Android's product: the PS2 (0x2574E0) multiplies by 0.008f and 2.0f in turn
+    fImpulseMagnitude = timeStep * (fCompression * (m_fMass * 0.008f * 2.0f * fSpringStrength)) * fSuspensionBias;
 
     CVector vecForce = vecDirection * -fImpulseMagnitude;
     ApplyForce(vecForce, vecOffset, true);

@@ -69,8 +69,8 @@ public:
     void RemoveTempMem(UInt8 **, UInt8 **);
     T *GetSlot(int32 index);
     // the original has mov al, [flags + index]; shr al, 7 in every pool; the PS2 tests the mask (CPool<CPed>::GetNoOfUsedSpaces,
-    // 1b07fc: andi 0x80)
-    int32 GetIsFree(int32 index) { return m_aFlags[index] & POOL_FLAG_IS_FREE; }
+    // 1b07fc: andi 0x80), and returns a bool: the task and event pools' out-of-line copies (267040, 2671e0) end in sltu
+    bool GetIsFree(int32 index) { return m_aFlags[index] & POOL_FLAG_IS_FREE; }
     int32 GetReference(int32 index) { return m_aFlags[index] & POOL_FLAG_REFERENCE_MASK; }
     UInt8 GetFlags(int32);
     bool IsValidPtr(T *pPtr);

@@ -1052,6 +1052,8 @@ main:
   - ReleaseEntry__17CPlantColEntEntryFv
   - Release__12CPlantLocTriFv
   - SetPlantFriendlyFlagInAtomicMI__9CPlantMgrFP16CAtomicModelInfo
+  - _ColEntityCache_Add__9CPlantMgrFP7CEntityUc
+  - _ColEntityCache_FindInCache__9CPlantMgrFP7CEntity
   - _UpdateLocTris__9CPlantMgrFRC7CVectori
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Ragdoll/BoneNode.cpp
@@ -8610,6 +8612,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - AddShakeSimple__7CCameraFfif
+  - ApplyVehicleCameraTweaks__7CCameraFP8CVehicle
   - AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
   - CacheLastSettingsDWCineyCam__4CCamFv
   - CalculateDerivedValues__7CCameraFbb
@@ -8745,6 +8748,7 @@ main:
   - SetNewPlayerWeaponMode__7CCameraFsss
   - SetParametersForScriptInterpolation__7CCameraFffUi
   - SetPercentAlongCutScene__7CCameraFf
+  - SetRwCamera__7CCameraFP8RwCamera
   - SetTargetPlayer__8CIdleCamFv
   - SetTarget__8CIdleCamFP7CEntity
   - SetWideScreenOff__7CCameraFv
@@ -9288,6 +9292,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - AddEntity__10CStreamingFP7CEntity
+  - AddImageToList__10CStreamingFPCcb
   - AddLodsToRequestList__10CStreamingFRC7CVectorUi
   - AddModelsToRequestList__10CStreamingFRC7CVectorUi
   - AddToList__14CStreamingInfoFP14CStreamingInfo
@@ -9373,13 +9378,13 @@ main:
   - StreamZoneModels_Gangs__10CStreamingFRC7CVector
   - WeAreTryingToPhaseVehicleOut__10CStreamingFi
   constants:
-    '@12357': 0x00666F38
+    '@12360': 0x00666F38
     '@6276': 0x005FF190
     '@6277': 0x005FF1A0
-    LastLoadedTaxi$16138: 0x0066BF98
-    bInsideLoadAll$8829: 0x0066BF80
+    LastLoadedTaxi$16141: 0x0066BF98
+    bInsideLoadAll$8832: 0x0066BF80
     bLoadVehiclesWhenLoadingScene: 0x00666F10
-    currentChannel$8794: 0x0066BF7C
+    currentChannel$8797: 0x0066BF7C
     gAmbulanceList: 0x005FF200
     gCabDriverList: 0x005FF240
     gCopCarList: 0x005FF1C0
@@ -9394,9 +9399,9 @@ main:
     gMedicList: 0x005FF210
     gTimeBeforeChangeVehicles: 0x0066BF70
     gbForceLayerRead: 0x0066BF74
-    lastCabbie$12839: 0x0066BF88
+    lastCabbie$12842: 0x0066BF88
     pCurrentRenderLink: 0x0066BF84
-    timeBeforeNextLoad$16259: 0x0066BFA0
+    timeBeforeNextLoad$16262: 0x0066BFA0
 - src: src/Game/RwStuff/TxdStore.cpp
   matched:
   - AddRef__9CTxdStoreFi
@@ -10134,18 +10139,19 @@ main:
   - KillPlayer__11CPlayerInfoFv
   - MakePlayerSafe__11CPlayerInfoFbf
   - SetInitialState__14CPlayerPedDataFv
+  - SetLastTargetVehicle__11CPlayerInfoFP8CVehicle
   - StreamParachuteWeapon__11CPlayerInfoFb
   - WorkOutEnergyFromHunger__11CPlayerInfoFv
   - __ct__11CPlayerInfoFv
   - __ct__14CPlayerPedDataFv
   - __dt__14CPlayerPedDataFv
   constants:
-    '@12127': 0x00666338
-    '@12230': 0x00666340
-    '@GUARD@lastGameClockHours$12142': 0x0066BA04
-    lastGameClockHours$12142: 0x0066BA00
-    message_displayed$12141: 0x0066B9FC
-    time_start_muscle_dec$12145: 0x0066BA08
+    '@12131': 0x00666338
+    '@12234': 0x00666340
+    '@GUARD@lastGameClockHours$12146': 0x0066BA04
+    lastGameClockHours$12146: 0x0066BA00
+    message_displayed$12145: 0x0066B9FC
+    time_start_muscle_dec$12149: 0x0066BA08
 - src: src/Game/Effects/fxEmitter.cpp
   matched:
   - AddParticle__11FxEmitter_cFP11RwMatrixTagP5RwV3dfP11FxPrtMult_cffUc
@@ -11150,6 +11156,7 @@ main:
   - ApplyMoveSpeed__9CPhysicalFv
   - ApplySpeed__9CPhysicalFv
   - ApplySpringCollisionAlt__9CPhysicalFfR7CVectorR7CVectorffR7CVectorRf
+  - ApplySpringCollision__9CPhysicalFfR7CVectorR7CVectorffRf
   - ApplySpringDampening__9CPhysicalFffR7CVectorR7CVectorR7CVector
   - ApplyTurnForce__9CPhysicalF7CVector7CVector
   - ApplyTurnSpeed__9CPhysicalFv
@@ -11424,6 +11431,7 @@ main:
   - GetAnimHierarchyFromSkinClump__FP7RpClump
   - GetFirstAtomicCallback__FP8RpAtomicPv
   - GetFirstAtomic__FP7RpClump
+  - GetFirstChild__FP7RwFrame
   - GetFirstFrameCallback__FP7RwFramePv
   - GetFirstObjectCallback__FP8RwObjectPv
   - GetFirstObject__FP7RwFrame
@@ -11614,6 +11622,8 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - CheckPoolsEmpty__6CPoolsFv
+  - GetIsFree__20CPool_LT_5CTask_CM_A128_c_GT_Fi
+  - GetIsFree__20CPool_LT_6CEvent_CM_A68_c_GT_Fi
   - GetNoOfUsedSpaces__20CPool_LT_5CTask_CM_A128_c_GT_Fv
   - GetNoOfUsedSpaces__20CPool_LT_6CEvent_CM_A68_c_GT_Fv
   - GetObjectPool__6CPoolsFv

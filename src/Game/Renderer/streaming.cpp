@@ -320,19 +320,38 @@ void CStreaming::InitImageList()
 
 // Equivalent, and outside #ifdef NONMATCHING as InitImageList inlines it: its inlined strcpy addresses [eax + edx] in the original
 // and [edx + eax] here. The cracked exe jumps into .HOODLUM at this function's start, so the protection rewrote these bytes
+// libcdvd's (libcdvd.h), as FileMgr.cpp has it
+struct sceCdlFILE
+{
+    unsigned int lsn;
+    unsigned int size;
+    char name[16];
+    unsigned char date[8];
+    unsigned int flag;
+};
+// FileMgr.cpp's (real name unknown)
+int CdSearchFileTable(sceCdlFILE *pFile, const char *pFilename);
+// real name unknown (invented): the PS2's disc path for a file (112390): a prefix, the name, upper case, '/' to '\\'
+void MakeCdFileName(char *pDest, const char *pFilename);
+
+// the PS2's (2bfc10) looks the image up in the disc's file table itself, keeping the old position where it isn't
 int32 CStreaming::AddImageToList(const char *pImageName, bool bRegisterFiles)
 {
     for (int32 i = 0; i < NUM_STREAMING_FILES; i++)
     {
         if (ms_files[i].m_name[0] == '\0')
         {
+            sceCdlFILE file;
+
             strcpy(ms_files[i].m_name, pImageName);
-            ms_files[i].m_lsn = CdStreamOpen(pImageName, false);
+            MakeCdFileName(gString, pImageName);
+            if (CdSearchFileTable(&file, gString))
+                ms_files[i].m_lsn = file.lsn;
             ms_files[i].m_bRegister = bRegisterFiles;
             return i;
         }
     }
-    return 0;
+    // no return after the loop on the PS2: it ends straight after the loop's test
 }
 
 void CStreaming::Shutdown()

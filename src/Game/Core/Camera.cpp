@@ -1569,11 +1569,14 @@ void CCamera::ApplyVehicleCameraTweaks(CVehicle *pVehicle)
         InitCameraVehicleTweaks();
 
         CVehicleCamTweak *pTweak = m_VehicleTweaks;
-        // the original steps pTweak before i
-        for (int32 i = 0; i < NUM_VEHICLE_CAM_TWEAKS; pTweak++, i++)
+        // the PS2 (0x209BE0) steps pTweak in the body: the skip's own step, and one after the test
+        for (int32 i = 0; i < NUM_VEHICLE_CAM_TWEAKS; i++)
         {
             if (pTweak->m_ModelId < 0)
+            {
+                pTweak++;
                 continue;
+            }
 
             if (pTweak->m_ModelId == pVehicle->GetModelIndex())
             {
@@ -1583,6 +1586,7 @@ void CCamera::ApplyVehicleCameraTweaks(CVehicle *pVehicle)
                 m_VehicleTweakPitchMod = pTweak->m_PitchMod;
                 return;
             }
+            pTweak++;
         }
     }
 }
@@ -5766,7 +5770,7 @@ void CCamera::SetPercentAlongCutScene(float Percentage)
 void CCamera::SetRwCamera(RwCamera *pRwCamera)
 {
     m_pRwCamera = pRwCamera;
-    m_viewMatrix.Attach(&pRwCamera->viewMatrix, false);
+    m_viewMatrix.Attach(&m_pRwCamera->viewMatrix, false);  // the member read back (0x2208B0)
 
     CMBlur::MotionBlurOpen(m_pRwCamera);
 }

@@ -66,7 +66,7 @@ glabel func_00209C90
     /* 109EE0 00209D60 7000043C */  lui        $a0, %hi(TheCamera)
     /* 109EE4 00209D64 2D284002 */  daddu      $a1, $s2, $zero
     /* 109EE8 00209D68 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 109EEC 00209D6C F826080C */  jal        func_00209BE0
+    /* 109EEC 00209D6C F826080C */  jal        ApplyVehicleCameraTweaks__7CCameraFP8CVehicle
     /* 109EF0 00209D70 2D800000 */   daddu     $s0, $zero, $zero
     /* 109EF4 00209D74 22004586 */  lh         $a1, 0x22($s2)
     /* 109EF8 00209D78 B9010224 */  addiu      $v0, $zero, 0x1B9

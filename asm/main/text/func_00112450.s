@@ -17,7 +17,7 @@ glabel func_00112450
     /* 125E0 00112460 3000B37F */  sq         $s3, 0x30($sp)
     /* 125E4 00112464 2000B27F */  sq         $s2, 0x20($sp)
     /* 125E8 00112468 1000B17F */  sq         $s1, 0x10($sp)
-    /* 125EC 0011246C E448040C */  jal        func_00112390
+    /* 125EC 0011246C E448040C */  jal        MakeCdFileName__FPcPCc
     /* 125F0 00112470 0000B07F */   sq        $s0, 0x0($sp)
     /* 125F4 00112474 E000848F */  lw         $a0, %gp_rel(D_0066B2D0)($gp)
     /* 125F8 00112478 8200033C */  lui        $v1, %hi(ourGlobals)

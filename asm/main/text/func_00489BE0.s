@@ -419,7 +419,7 @@ glabel func_00489BE0
     /* 38A314 0048A194 00024230 */  andi       $v0, $v0, 0x200
     /* 38A318 0048A198 4B004010 */  beqz       $v0, .L0048A2C8
     /* 38A31C 0048A19C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 38A320 0048A1A0 D028120C */  jal        func_0048A340
+    /* 38A320 0048A1A0 D028120C */  jal        _ColEntityCache_FindInCache__9CPlantMgrFP7CEntity
     /* 38A324 0048A1A4 00000000 */   nop
     /* 38A328 0048A1A8 47004014 */  bnez       $v0, .L0048A2C8
     /* 38A32C 0048A1AC 2D200002 */   daddu     $a0, $s0, $zero
@@ -488,7 +488,7 @@ glabel func_00489BE0
     /* 38A41C 0048A29C 36080046 */  c.le.s     $f1, $f0
     /* 38A420 0048A2A0 09000045 */  bc1f       .L0048A2C8
     /* 38A424 0048A2A4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 38A428 0048A2A8 E428120C */  jal        func_0048A390
+    /* 38A428 0048A2A8 E428120C */  jal        _ColEntityCache_Add__9CPlantMgrFP7CEntityUc
     /* 38A42C 0048A2AC 2D280000 */   daddu     $a1, $zero, $zero
     /* 38A430 0048A2B0 3C13828F */  lw         $v0, %gp_rel(m_UnusedColEntListHead__9CPlantMgr)($gp)
     /* 38A434 0048A2B4 04004014 */  bnez       $v0, .L0048A2C8

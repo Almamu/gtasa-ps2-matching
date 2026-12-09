@@ -462,12 +462,17 @@ bool8 CPlantMgr::_ColEntityCache_Update(const CVector &camPos, bool8 bQuickUpdat
     return true;
 }
 
-CPlantColEntEntry *CPlantMgr::_ColEntityCache_FindInCache(CEntity *pEntity)
+// inline: the PS2's _ColEntityCache_Add (0x48A390) has its own copy of it
+inline CPlantColEntEntry *CPlantMgr::_ColEntityCache_FindInCache(CEntity *pEntity)
 {
-    for (CPlantColEntEntry *pEntry = m_CloseColEntListHead; pEntry; pEntry = pEntry->m_pNextEntry)
+    // the PS2 tests the head before the loop's own test (0x48A340: beqz v0 twice)
+    if (m_CloseColEntListHead)
     {
-        if (pEntry->m_pEntity == pEntity)
-            return pEntry;
+        for (CPlantColEntEntry *pEntry = m_CloseColEntListHead; pEntry; pEntry = pEntry->m_pNextEntry)
+        {
+            if (pEntry->m_pEntity == pEntity)
+                return pEntry;
+        }
     }
 
     return NULL;
