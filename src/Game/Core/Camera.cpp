@@ -1311,6 +1311,8 @@ void CIdleCam::ProcessFOVZoom(float t)
 
     bool bInFOVZoomRange = false;
     float localZoomNearest = zoomNearest;
+    // Android's two flags, as the PS2 has them (207750)
+    bool bWeHaveAFemale = false;
 
     if (pTarget)
     {
@@ -1322,17 +1324,18 @@ void CIdleCam::ProcessFOVZoom(float t)
         if (pTarget->GetIsTypePed())
         {
             CPed *pPed = (CPed *)pTarget;
-            // PC keeps one flag where Android has bWeHaveAFemale and bInFOVZoomRange (both in bl)
             if (CPedType::IsFemaleType(pPed->GetPedType()))
             {
+                bWeHaveAFemale = true;
                 bInFOVZoomRange = true;
                 localZoomNearest = localZoomNearest * 0.5f;
             }
+        }
 
-            if (bInFOVZoomRange && dist < 8.0f)
-            {
-                bForceAZoomOut = true;
-            }
+        // after the ped's block (2077d0)
+        if (bWeHaveAFemale && dist < 8.0f)
+        {
+            bForceAZoomOut = true;
         }
 
         if (dist > distStartFOVZoom)
@@ -1370,7 +1373,7 @@ void CIdleCam::ProcessFOVZoom(float t)
                     zoomState = ZOOMING_IN;
                     zoomTo = localZoomNearest;
 
-                    if (zoomState != origZoomState)
+                    if (origZoomState != zoomState)
                     {
                         timeZoomStarted = time;
                         zoomFrom = curFOV;
@@ -1383,7 +1386,7 @@ void CIdleCam::ProcessFOVZoom(float t)
             zoomState = ZOOMING_OUT;
             zoomTo = zoomFarthest;
 
-            if (zoomState != origZoomState)
+            if (origZoomState != zoomState)
             {
                 timeZoomStarted = time;
                 zoomFrom = curFOV;
@@ -1600,6 +1603,48 @@ void CCam::ResetPS2Statics()
     gPS2CamLimit2 = 10;
     gPS2CamLimit3 = 60;
     gPS2CamCounter3 = 0;
+}
+
+// how far above the camera the line to the roof ends (6653e4, name invented)
+static float gPS2CamRaise = 0.5f;
+
+// The PS2's (20b940): every few frames (or every frame while blocked) a line from the camera, raised, down to the
+// vehicle's roof (no lower than its position); blocked for gPS2CamLimit1 tests in a row, the first-person view holds
+// for gPS2CamLimit3 frames
+bool CCam::IsBigVehicleViewBlocked(CEntity *pVehicle, const CVector &Source)
+{
+    if (gPS2CamCounter2++ > gPS2CamLimit2 || gPS2CamCounter1 > 0)
+    {
+        gPS2CamCounter2 = 0;
+        CVector vecStart = Source;
+        CVector vecEnd = Source;
+        vecEnd.z += gPS2CamRaise;
+        vecStart.z = CMaths::Min(pVehicle->GetColModel().GetBoundBoxMax().z + pVehicle->GetPosition().z, Source.z);
+        if (vecStart.z < pVehicle->GetPosition().z)
+            vecStart.z = pVehicle->GetPosition().z;
+
+        if (TheCamera.IsLineOfSightBlocked(vecStart, vecEnd))
+            gPS2CamCounter1++;
+        else
+            gPS2CamCounter1 = 0;
+    }
+
+    if (gPS2CamCounter1 >= gPS2CamLimit1)
+        gPS2CamCounter3 = gPS2CamLimit3;
+    else
+        gPS2CamCounter3--;
+
+    if (gPS2CamCounter3 > 0)
+        return true;
+
+    gPS2CamCounter3 = 0;
+    return false;
+}
+
+// The PS2's (20bae0)
+bool8 CCamera::IsLineOfSightBlocked(CVector vecStart, CVector vecEnd)
+{
+    return CWorld::GetIsLineOfSightClear(vecStart, vecEnd, true, false, false, false, false, false, false) ? false : true;
 }
 
 // PC scales the bike's side vector by scaleSideVec, which Android declares and leaves unused
@@ -4756,21 +4801,22 @@ void CCamera::CamShake(float Power, float xCoor, float yCoor, float zCoor)
     DistOnGround = CMaths::Sqrt(WorkingDist.x * WorkingDist.x + WorkingDist.y * WorkingDist.y);
     DistFromCam = CMaths::Sqrt(DistOnGround * DistOnGround + WorkingDist.z * WorkingDist.z);
 
-    // PC also clamps it at 0, which Android doesn't
+    // PC also clamps it at 0, which Android doesn't; the PS2 tests both (21a644)
     if (DistFromCam > CAM_SHAKE_MAX_DIST)
         DistFromCam = CAM_SHAKE_MAX_DIST;
-    else if (DistFromCam < 0.0f)
+    if (DistFromCam < 0.0f)
         DistFromCam = 0.0f;
 
     float CurrentShakeForce = 0.0f;
-    float DistanceFactor = 1.0 - DistFromCam * 0.01;
+    // in floats, a negative step added (21a65c), where PC works it out in doubles
+    float DistanceFactor = 1.0f + DistFromCam * -0.01f;
 
     CurrentShakeForce = m_fCamShakeForce - (CTimer::GetTimeInMilliseconds() - m_uiCamShakeStart) * CAM_SHAKE_DECAY_PER_MS;
     CurrentShakeForce *= DistanceFactor;
     CurrentShakeForce = MIN(CurrentShakeForce, CAM_SHAKE_MAX_FORCE);
     CurrentShakeForce = MAX(CurrentShakeForce, 0.0f);
 
-    Power = DistanceFactor * 0.35f * Power;
+    Power = Power * (0.35f * DistanceFactor);
     if (Power > CurrentShakeForce)
     {
         m_fCamShakeForce = Power;
@@ -8116,7 +8162,7 @@ bool CCam::Process_DW_BirdyCam(bool bCheckValid)
         gbExitCam[camId] = false;
         gDWLastModeForCineyCam = MODE_DW_BIRDY;
         gDWCineyCamStartTime = curTime;
-        gDWCineyCamEndTime = curTime + gDWCamMaxDurationMs[camId];
+        gDWCineyCamEndTime = gDWCineyCamStartTime + gDWCamMaxDurationMs[camId];  // read back (22a5e0)
 
         timeout = gTimeOutDefault;
 
@@ -8135,7 +8181,7 @@ bool CCam::Process_DW_BirdyCam(bool bCheckValid)
             CEntity *ppResults2[NUM_BIRDY_CAM_SCAN_RESULTS];
             CEntity *ppResultsLamp1[NUM_BIRDY_CAM_SCAN_RESULTS];
             CEntity *ppResultsLamp2[NUM_BIRDY_CAM_SCAN_RESULTS];
-            CEntity *pFoundEntity[2];
+            CEntity *pFoundEntity[2] = {NULL, NULL};  // cleared on the PS2 (22a5f4)
             int16 nNum1, nNum2;
 
             CVector vecTestLosTarget;
@@ -8182,12 +8228,11 @@ bool CCam::Process_DW_BirdyCam(bool bCheckValid)
                                         ppResultsLamp1[i]->GetColModel().GetBoundBoxMin().z * 0.5f;
                     vecTestLosStart1.z -= CGeneral::GetRandomNumberInRange(1.0f, heightScope);
 
-                    // as in Process_DW_CamManCam (was FAKEMATCH #1223, accepted on class K's footing)
-                    float heightOffset = 0.0f;
+                    // the PS2 (22aad0) works the offset out as the target's height less itself, and doesn't add it
                     vecTestLosTarget = vecTestLosStart1 - dst;
                     vecTestLosTarget.Normalise();
                     vecTestLosTarget += dst;
-                    vecTestLosTarget.z += heightOffset;
+                    float heightOffset = vecTestLosTarget.z - vecTestLosTarget.z;
 
                     static float heightToleranceToAcceptLampPosts = 6.0f;
 
@@ -8252,7 +8297,7 @@ bool CCam::Process_DW_BirdyCam(bool bCheckValid)
 
     float newFOV = DEFAULT_FOV;
 
-    if (IsTimeToExitThisDWCineyCamMode(camId + MOVIECAM20, &src, &dst, t, false))
+    if (IsTimeToExitThisDWCineyCamMode(MOVIECAM22, &src, &dst, t, false))  // the mode itself on the PS2 (22b0b4)
     {
         gbExitCam[camId] = true;
         return false;
@@ -8319,15 +8364,16 @@ bool CCam::Process_DW_PlaneSpotterCam(bool bCheckValid)
         gbExitCam[camId] = false;
         gDWLastModeForCineyCam = MODE_DW_PLANE_SPOTTER;
         gDWCineyCamStartTime = curTime;
-        gDWCineyCamEndTime = curTime + gDWCamMaxDurationMs[camId];
+        gDWCineyCamEndTime = gDWCineyCamStartTime + gDWCamMaxDurationMs[camId];  // read back (22b330)
 
         bool bLineOfSightToVehicleIsClear = false;
         for (int32 i = 0; i < numAttemptsForPlaneSpotter; i++)
         {
             src = dst;
             src.z -= gMaxHeightDiffForPlaneSpotter;
-            src.x += CGeneral::GetRandomNumberInRange(planeSpotterTrans * 0.5f, planeSpotterTrans);
-            src.y += CGeneral::GetRandomNumberInRange(planeSpotterTrans * 0.5f, planeSpotterTrans);
+            // halved with a divide on the PS2 (22b35c)
+            src.x += CGeneral::GetRandomNumberInRange(planeSpotterTrans / 2.0f, planeSpotterTrans);
+            src.y += CGeneral::GetRandomNumberInRange(planeSpotterTrans / 2.0f, planeSpotterTrans);
 
             CColPoint colPoint;
             CEntity *pHitEntity;
@@ -8415,14 +8461,16 @@ bool CCam::Process_DW_PlaneSpotterCam(bool bCheckValid)
             timeoutPlaneSpotter = gTimeOutDefaultPlaneSpotter;
     }
 
-    if (IsTimeToExitThisDWCineyCamMode(camId + MOVIECAM20, &src, &dst, t, false))
+    if (IsTimeToExitThisDWCineyCamMode(MOVIECAM23, &src, &dst, t, false))  // the mode itself on the PS2 (22b818)
     {
         gbExitCam[camId] = true;
         return false;
     }
 
     float nearClip = newFOV / DEFAULT_FOV;
-    Finalise_DW_CineyCams(&src, &dst, 0.0f, newFOV, 10.0f - nearClip * 9.7f, 1.0f);
+    // a negative step added on the PS2 (22b884), in a local of its own
+    float nearClipDist = 10.0f + nearClip * -9.7f;
+    Finalise_DW_CineyCams(&src, &dst, 0.0f, newFOV, nearClipDist, 1.0f);
     return true;
 }
 
@@ -8740,8 +8788,9 @@ bool CCam::Process_DW_PlaneCam3(bool bCheckValid)
     static float fwd1 = 15.0f;
     static float up1 = 5.0f;
 
+    // the member read in both, which the PS2 loads once (22c5d0)
     CVector d = CModelInfo::GetBoundingBox(pEntity->m_nModelIndex).GetBoundBoxMax() -
-                CModelInfo::GetBoundingBox(pEntity->GetModelIndex()).GetBoundBoxMin();
+                CModelInfo::GetBoundingBox(pEntity->m_nModelIndex).GetBoundBoxMin();
     d *= 0.5f;
     fwd1 = d.y * 2.0f;
 
@@ -12536,15 +12585,20 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         TheCamera.CameraGenericModeSpecialCases(NULL);
         TheCamera.CameraVehicleModeSpecialCases(pVehicle);
 
-        bool bTopCast = false;
+        // the PS2 keeps the flag's value and puts it back, then (20b80c) has a big vehicle's view tested and the
+        // first-person view taken while it's blocked
+        bool bTopCast = gTopSphereCastTest;
         if (pVehicle->m_nVehicleFlags.bIsBig)
-        {
             gTopSphereCastTest = true;
-            bTopCast = true;
-        }
 
         TheCamera.CameraColDetAndReact(&Source, &vecTargetCoords);
         TheCamera.ImproveNearClip(pVehicle, NULL, &Source, &vecTargetCoords);
+        if (pVehicle->m_nVehicleFlags.bIsBig)
+        {
+            gTopSphereCastTest = bTopCast;
+            if (IsBigVehicleViewBlocked(pVehicle, vecTargetCoords))
+                Process_1stPerson(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired);
+        }
         CWorld::pIgnoreEntity = NULL;
         VecTrunc(&Source, 4);
     }

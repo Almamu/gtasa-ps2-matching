@@ -21,7 +21,7 @@ glabel func_0088F440
     /* 1AE0 0088F460 02004230 */  andi       $v0, $v0, 0x2
     /* 1AE4 0088F464 04004010 */  beqz       $v0, .L0088F478
     /* 1AE8 0088F468 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 1AEC 0088F46C 36DE0D0C */  jal        func_003778D8
+    /* 1AEC 0088F46C 36DE0D0C */  jal        _rpAtomicResyncInterpolatedSphere
     /* 1AF0 0088F470 00000000 */   nop
     /* 1AF4 0088F474 00000000 */  nop
   .L0088F478:
@@ -29,7 +29,7 @@ glabel func_0088F440
     /* 1AFC 0088F47C 02004230 */  andi       $v0, $v0, 0x2
     /* 1B00 0088F480 03004010 */  beqz       $v0, .L0088F490
     /* 1B04 0088F484 280034C6 */   lwc1      $f20, 0x28($s1)
-    /* 1B08 0088F488 36DE0D0C */  jal        func_003778D8
+    /* 1B08 0088F488 36DE0D0C */  jal        _rpAtomicResyncInterpolatedSphere
     /* 1B0C 0088F48C 2D202002 */   daddu     $a0, $s1, $zero
   .L0088F490:
     /* 1B10 0088F490 5000A227 */  addiu      $v0, $sp, 0x50

@@ -396,19 +396,14 @@ int16 CPad::GetSteeringLeftRight()
     if (DisablePlayerControls)
         return 0;
 
-    // A statement per case in this file: the binary's jump tables have an entry for each mode, which stacked labels
-    // would turn into compares (as in CFont::SetScaleLang)
+    // two copies on the PS2, modes 0 and 2 and modes 1 and 3 (it compares 3, 1, 2, 0: 248fa8), as GetSteeringUpDown
     switch (Mode)
     {
     case 0:
-        SteeringLeftRightBuffer[0] = NewState.LeftStickX;
-        return SteeringLeftRightBuffer[DrunkDrivingBufferUsed];
-    case 1:
-        SteeringLeftRightBuffer[0] = NewState.LeftStickX;
-        return SteeringLeftRightBuffer[DrunkDrivingBufferUsed];
     case 2:
         SteeringLeftRightBuffer[0] = NewState.LeftStickX;
         return SteeringLeftRightBuffer[DrunkDrivingBufferUsed];
+    case 1:
     case 3:
         SteeringLeftRightBuffer[0] = NewState.LeftStickX;
         return SteeringLeftRightBuffer[DrunkDrivingBufferUsed];

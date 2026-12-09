@@ -45,7 +45,7 @@ glabel func_00895D10
     /* 840C 00895D8C 0000548C */  lw         $s4, 0x0($v0)
     /* 8410 00895D90 0C00968E */  lw         $s6, 0xC($s4)
     /* 8414 00895D94 1000938E */  lw         $s3, 0x10($s4)
-    /* 8418 00895D98 F80C0D0C */  jal        func_003433E0
+    /* 8418 00895D98 F80C0D0C */  jal        RwRasterLock
     /* 841C 00895D9C 2D208002 */   daddu     $a0, $s4, $zero
     /* 8420 00895DA0 2D904000 */  daddu      $s2, $v0, $zero
     /* 8424 00895DA4 2D208002 */  daddu      $a0, $s4, $zero
@@ -56,12 +56,12 @@ glabel func_00895D10
     /* 8438 00895DB8 2D20C002 */  daddu      $a0, $s6, $zero
     /* 843C 00895DBC 2D286002 */  daddu      $a1, $s3, $zero
     /* 8440 00895DC0 08000624 */  addiu      $a2, $zero, 0x8
-    /* 8444 00895DC4 A40B0D0C */  jal        func_00342E90
+    /* 8444 00895DC4 A40B0D0C */  jal        RwRasterCreate
     /* 8448 00895DC8 04250724 */   addiu     $a3, $zero, 0x2504
     /* 844C 00895DCC 2DA84000 */  daddu      $s5, $v0, $zero
     /* 8450 00895DD0 2D280000 */  daddu      $a1, $zero, $zero
     /* 8454 00895DD4 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 8458 00895DD8 F80C0D0C */  jal        func_003433E0
+    /* 8458 00895DD8 F80C0D0C */  jal        RwRasterLock
     /* 845C 00895DDC 05000624 */   addiu     $a2, $zero, 0x5
     /* 8460 00895DE0 2D804000 */  daddu      $s0, $v0, $zero
     /* 8464 00895DE4 2D20A002 */  daddu      $a0, $s5, $zero
@@ -175,11 +175,11 @@ glabel func_00895D10
     /* 85EC 00895F6C 08004329 */  slti       $v1, $t2, 0x8
     /* 85F0 00895F70 E7FF6014 */  bnez       $v1, .L00895F10
     /* 85F4 00895F74 2D208002 */   daddu     $a0, $s4, $zero
-    /* 85F8 00895F78 080D0D0C */  jal        func_00343420
+    /* 85F8 00895F78 080D0D0C */  jal        RwRasterUnlock
     /* 85FC 00895F7C 00000000 */   nop
     /* 8600 00895F80 260D0D0C */  jal        func_00343498
     /* 8604 00895F84 2D208002 */   daddu     $a0, $s4, $zero
-    /* 8608 00895F88 080D0D0C */  jal        func_00343420
+    /* 8608 00895F88 080D0D0C */  jal        RwRasterUnlock
     /* 860C 00895F8C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 8610 00895F90 260D0D0C */  jal        func_00343498
     /* 8614 00895F94 2D20A002 */   daddu     $a0, $s5, $zero

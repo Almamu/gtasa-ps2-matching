@@ -86,3 +86,13 @@ __vt__25CEventAcquaintancePedLike = 0x00661D90;
 __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
+
+// CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
+// the reference overload's)
+Init__21CAnimBlendAssociationFR27CAnimBlendStaticAssociation = 0x0010A790;
+// every one of its 11 instructions is relocated, so auto-match has no word to find it by
+Initialise__6CWorldFv = 0x0027DE40;
+// vtables placed by their slots (every slot whose function's address is known holds it), one place each
+__vt__16CWeaponModelInfo = 0x0065C9C0;
+__vt__22CDamageAtomicModelInfo = 0x0065D400;
+__vt__28CEventVehicleDamageCollision = 0x0065B890;

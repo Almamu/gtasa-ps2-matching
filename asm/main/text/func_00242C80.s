@@ -50,7 +50,7 @@ glabel func_00242C80
     /* 142E90 00242D10 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
     /* 142E94 00242D14 00000000 */   nop
     /* 142E98 00242D18 88A30A0C */  jal        ReInitialise__4CHudFv
-    /* 142E9C 00242D1C 880980A3 */   sb        $zero, %gp_rel(D_0066BB78)($gp)
+    /* 142E9C 00242D1C 880980A3 */   sb        $zero, %gp_rel(bDoingCarCollisions__6CWorld)($gp)
     /* 142EA0 00242D20 D49E090C */  jal        Initialise__6CRadarFv
     /* 142EA4 00242D24 00000000 */   nop
     /* 142EA8 00242D28 F4F9060C */  jal        ReInit__8CCarCtrlFv

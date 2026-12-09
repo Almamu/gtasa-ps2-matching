@@ -245,10 +245,10 @@ CCustomCarEnvMapPipeline::DuplicateCustomEnvMapPipeMaterialData(CustomEnvMapPipe
         // stored and tested through ppData: the callers that inline this test New's result in eax, then copy it
         *ppData = m_gEnvMapPipeMatDataPool->New();
         // PC returns early here, where Android's copies only if (pData)
-        if (!*ppData)
-            return NULL;
         pData = *ppData;
-        *pData = fakeEnvMapPipeMatData;
+        if (!pData)
+            return NULL;
+        memcpy(pData, &fakeEnvMapPipeMatData, sizeof(CustomEnvMapPipeMaterialData));  // memcpy on the PS2 (5080e8)
     }
 
     return pData;
@@ -409,17 +409,11 @@ void *CCustomCarEnvMapPipeline::pluginEnvMatCopyConstructorCB(void *dstObject, c
 
     if (!pDstData)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2387).
-        // pNew isn't in the original's DWARF (Android assigns New() to pDstData); it only keeps
-        // pDstData's colouring priority down (see above)
-        CustomEnvMapPipeMaterialData *pNew = m_gEnvMapPipeMatDataPool->New();
-        *ppDstData = pNew;
-        if (!pNew)
-        {
-            *ppDstData = &fakeEnvMapPipeMatData;
+        // the new slot read back from the plugin's, and no stand-in when the pool is full (the PS2's, 508394)
+        *ppDstData = m_gEnvMapPipeMatDataPool->New();
+        pDstData = *ppDstData;
+        if (!pDstData)
             return dstObject;
-        }
-        pDstData = pNew;
     }
 
     // original bug: sizeInObject is the plugin's slot, a pointer, so only the data's first 4 bytes are copied
@@ -427,7 +421,7 @@ void *CCustomCarEnvMapPipeline::pluginEnvMatCopyConstructorCB(void *dstObject, c
     return dstObject;
 }
 
-void CopyCustomEnvMapPipeMaterialDataDiskToMem(CustomEnvMapPipeMaterialDiskData *pDiskData,
+inline void CopyCustomEnvMapPipeMaterialDataDiskToMem(CustomEnvMapPipeMaterialDiskData *pDiskData,
                                                       CustomEnvMapPipeMaterialData *pMemData)
 {
     pMemData->SetfEnvScaleX(pDiskData->fEnvScaleX);
@@ -439,7 +433,7 @@ void CopyCustomEnvMapPipeMaterialDataDiskToMem(CustomEnvMapPipeMaterialDiskData 
     pMemData->nCurrentRenderFrame = 0;
 }
 
-void CopyCustomEnvMapPipeMaterialDataMemToDisk(CustomEnvMapPipeMaterialData *pMemData,
+inline void CopyCustomEnvMapPipeMaterialDataMemToDisk(CustomEnvMapPipeMaterialData *pMemData,
                                                       CustomEnvMapPipeMaterialDiskData *pDiskData)
 {
     pDiskData->fEnvScaleX = pMemData->GetfEnvScaleX();
@@ -470,14 +464,14 @@ RwStream *CCustomCarEnvMapPipeline::pluginEnvMatStreamReadCB(RwStream *stream, R
     }
     else
     {
-        CustomEnvMapPipeMaterialData *pData = m_gEnvMapPipeMatDataPool->New();
-        *ppData = pData;
-        if (pData == NULL)
+        // the new slot read back from the plugin's and the data copied with memcpy (the PS2's, 5084f8)
+        *ppData = m_gEnvMapPipeMatDataPool->New();
+        if (*ppData == NULL)
         {
             *ppData = &fakeEnvMapPipeMatData;
             return stream;
         }
-        *pData = tempData;
+        memcpy(*ppData, &tempData, sizeof(CustomEnvMapPipeMaterialData));
     }
 
     return stream;
@@ -497,19 +491,7 @@ RwStream *CCustomCarEnvMapPipeline::pluginEnvMatStreamWriteCB(RwStream *stream, 
     CustomEnvMapPipeMaterialData *pData = *ppData;
     CustomEnvMapPipeMaterialDiskData diskData;
 
-    if (pData)
-    {
-        CustomEnvMapPipeMaterialData tempData;
-        CopyCustomEnvMapPipeMaterialDataMemToDisk(pData, &diskData);
-        RwStreamWrite(stream, &diskData, binaryLength);
-        return stream;
-    }
-
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2390).
-    // the bytes need a second copy of the write on the NULL path, but not its spelling (an `else`,
-    // or NULL for pData, compile the same). (spl3, 2026-11-19) Mobile's revision has one copy. Under r15c, every
-    // two-copy spelling gives libGTASA's code, but the copies merge, so the arm's block has no code left, and tempData
-    // goes with it. libGTASA declares tempData (1225) in a lexical block, which only a single copy keeps
+    // no test of pData on the PS2 (508550)
     CopyCustomEnvMapPipeMaterialDataMemToDisk(pData, &diskData);
     RwStreamWrite(stream, &diskData, binaryLength);
     return stream;
@@ -597,14 +579,11 @@ void *CCustomCarEnvMapPipeline::pluginEnvAtmCopyConstructorCB(void *dstObject, c
 
     if (!pDstData)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2387).
-        // pNew isn't in the original's DWARF (Android assigns New() to pDstData); as in
-        // pluginEnvMatCopyConstructorCB, it only keeps pDstData's colouring priority down
-        CustomEnvMapPipeAtomicData *pNew = m_gEnvMapPipeAtmDataPool->New();
-        *ppDstData = pNew;
-        if (!pNew)
+        // the new slot read back from the plugin's (the PS2's, 508764)
+        *ppDstData = m_gEnvMapPipeAtmDataPool->New();
+        pDstData = *ppDstData;
+        if (!pDstData)
             return dstObject;
-        pDstData = pNew;
     }
 
     // original bug: sizeInObject is the plugin's slot, a pointer, so only the data's first 4 bytes are copied
@@ -646,21 +625,22 @@ void *CCustomCarEnvMapPipeline::pluginSpecMatCopyConstructorCB(void *dstObject, 
     CustomSpecMapPipeMaterialData **ppDstData = SPECMAPPIPEDATAPTRPTR(dstObject);
     CustomSpecMapPipeMaterialData *pDstData = *ppDstData;
 
-    if (pSrcData)
-    {
-        if (!pDstData)
-        {
-            pDstData = m_gSpecMapPipeMatDataPool->New();
-            *ppDstData = pDstData;
-            if (!pDstData)
-                return dstObject;
-        }
+    // returning early, as the other copy constructors do (the PS2's, 508840)
+    if (!pSrcData)
+        return dstObject;
 
-        pDstData->fSpecularity = pSrcData->fSpecularity;
-        pDstData->pSpecularTexture = pSrcData->pSpecularTexture;
-        if (pDstData->pSpecularTexture)
-            RwTextureAddRef(pDstData->pSpecularTexture);
+    if (!pDstData)
+    {
+        *ppDstData = m_gSpecMapPipeMatDataPool->New();
+        pDstData = *ppDstData;  // read back (508894)
+        if (!pDstData)
+            return dstObject;
     }
+
+    pDstData->fSpecularity = pSrcData->fSpecularity;
+    pDstData->pSpecularTexture = pSrcData->pSpecularTexture;
+    if (pDstData->pSpecularTexture)
+        RwTextureAddRef(pDstData->pSpecularTexture);
 
     return dstObject;
 }
@@ -681,16 +661,13 @@ RwStream *CCustomCarEnvMapPipeline::pluginSpecMatStreamReadCB(RwStream *pStream,
         RwTexture *specTex = RwTextureRead(diskData.cName, NULL);
         if (specTex)
         {
-            pExtData = m_gSpecMapPipeMatDataPool->New();
-            *ppExtData = pExtData;
-            if (pExtData)
-            {
-                pExtData->pSpecularTexture = specTex;
-                pExtData->fSpecularity = diskData.fSpecularity;
-            }
-            return pStream;
+            *ppExtData = m_gSpecMapPipeMatDataPool->New();
+            pExtData = *ppExtData;  // read back (508958)
+            if (!pExtData)
+                return pStream;
+            pExtData->pSpecularTexture = specTex;
+            pExtData->fSpecularity = diskData.fSpecularity;
         }
-        return pStream;
     }
 
     return pStream;
@@ -700,7 +677,10 @@ RwStream *CCustomCarEnvMapPipeline::pluginSpecMatStreamWriteCB(RwStream *pStream
                                                                RwInt32 offset, RwInt32 size)
 {
     CustomSpecMapPipeMaterialData *pExtData = SPECMAPPIPEDATAPTR(pData);
-    CustomSpecMapPipeMaterialDiskData diskData = {0.0f};
+    // cleared with a memset of the name (the PS2's, 5089e0)
+    CustomSpecMapPipeMaterialDiskData diskData;
+    diskData.fSpecularity = 0.0f;
+    memset(diskData.cName, 0, sizeof(diskData.cName));
 
     if (pExtData)
     {

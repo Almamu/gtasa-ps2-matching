@@ -380,7 +380,10 @@ bool8 CCustomCarPlateMgr::LoadPlatecharsetDat(const char *pFilename, uint8 *pDst
     return TRUE;
 }
 
-// PC's has no palette and doesn't set rwRASTERDECALZ, and the charset raster stays locked from Initialise
+// The PS2's (4a5090): the charset is 4 bits a pixel and the plate 16 (1555), each row of a letter turned into
+// colours through the palette by hand-written MMI code (a nibble's colour fetched for 4 pixels at a time and the
+// halves shifted into place with qfsrv). getCharPXPY's registers are known to the compiler, so the charset pointer
+// and the locked raster stay in t8 and v0 across its call
 static bool8 drawPlateTextEE(char *TheText, RwRaster *pCharsetRaster, uint16 *pPalette1555, RwRaster *pPlateRaster)
 {
     uint8 *pDestRaster = RwRasterLock(pPlateRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKNOFETCH);
@@ -405,20 +408,59 @@ static bool8 drawPlateTextEE(char *TheText, RwRaster *pCharsetRaster, uint16 *pP
         int32 PX = 1, PY = 1;
         getCharPXPY(TheText[LETTER], &PX, &PY);
 
-        uint8 *Src = pCharset + (PY * (CARPLATE_CHAR_HEIGHT * CARPLATE_CHARSET_COLUMNS) + PX) * CARPLATE_CHAR_BYTES;
-        uint8 *Dst = &pDestRaster[LETTER * CARPLATE_CHAR_BYTES];
+        uint8 *Dst = &pDestRaster[LETTER * CARPLATE_CHAR_WIDTH * 2];
+        // 4 bytes (8 pixels) a row of a letter
+        uint8 *Src = pCharset + PY * (CARPLATE_CHAR_HEIGHT * CARPLATE_CHARSET_COLUMNS * 4) + PX * 4;
 
-        for (int32 j = 0; j < CARPLATE_CHAR_HEIGHT; j++)
+        asm volatile
         {
-            // a row through two cursors, where Android writes pDst[k] = pSrc[k]: with that, cl merges the two
-            // addresses into one pointer and their difference, and spills the letter index, which the original doesn't
-            uint8 *_src8 = Src;
-            uint8 *_dst8 = Dst;
-            for (int32 k = 0; k < CARPLATE_CHAR_BYTES; k++)
-                *_dst8++ = *_src8++;
-
-            Src += srcStride;
-            Dst += dstStride;
+            .set noreorder
+            daddu t7, zero, zero
+            ppacw t1, pPalette1555, pPalette1555
+            ppacw a3, t1, t1
+            mtsah zero, 2
+        loop:
+            lwu t0, 0(Src)
+            srl t2, t0, 4
+            pextlb a1, zero, t0
+            pextlb a2, zero, t2
+            pextlh t1, zero, a1
+            pextlh t2, zero, a2
+            psllw a1, t1, 28
+            psllw a2, t2, 28
+            psrlw t1, a1, 27
+            psrlw t2, a2, 27
+            paddw a1, t1, a3
+            paddw a2, t2, a3
+            lhu t1, 0(a1)
+            lhu t2, 0(a2)
+            qfsrv t1, t1, t1
+            qfsrv t2, t2, t2
+            qfsrv a1, a1, a1
+            qfsrv a2, a2, a2
+            lhu t1, 0(a1)
+            lhu t2, 0(a2)
+            qfsrv t1, t1, t1
+            qfsrv t2, t2, t2
+            qfsrv a1, a1, a1
+            qfsrv a2, a2, a2
+            lhu t1, 0(a1)
+            lhu t2, 0(a2)
+            qfsrv t1, t1, t1
+            qfsrv t2, t2, t2
+            qfsrv a1, a1, a1
+            qfsrv a2, a2, a2
+            lhu t3, 0(a1)
+            lhu t0, 0(a2)
+            qfsrv t1, t3, t1
+            qfsrv t2, t0, t2
+            pinteh t3, t2, t1
+            addiu t7, t7, 1
+            addu Src, Src, srcStride
+            sq t3, 0(Dst)
+            slti t1, t7, 16
+            bnez t1, loop
+            addu Dst, Dst, dstStride
         }
     }
 

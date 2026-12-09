@@ -55,7 +55,7 @@ glabel func_00357628
     /* 25784C 003576CC 0000A48F */  lw         $a0, 0x0($sp)
     /* 257850 003576D0 0400A58F */  lw         $a1, 0x4($sp)
     /* 257854 003576D4 0800A68F */  lw         $a2, 0x8($sp)
-    /* 257858 003576D8 A40B0D0C */  jal        func_00342E90
+    /* 257858 003576D8 A40B0D0C */  jal        RwRasterCreate
     /* 25785C 003576DC 88C882AF */   sw        $v0, %gp_rel(D_00667A78)($gp)
     /* 257860 003576E0 2D884000 */  daddu      $s1, $v0, $zero
     /* 257864 003576E4 88C890AF */  sw         $s0, %gp_rel(D_00667A78)($gp)

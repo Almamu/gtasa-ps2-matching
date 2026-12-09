@@ -205,13 +205,13 @@ glabel func_00399698
     /* 299AE8 00399968 3000A48F */  lw         $a0, 0x30($sp)
     /* 299AEC 0039996C 3400A58F */  lw         $a1, 0x34($sp)
     /* 299AF0 00399970 3800A68F */  lw         $a2, 0x38($sp)
-    /* 299AF4 00399974 A40B0D0C */  jal        func_00342E90
+    /* 299AF4 00399974 A40B0D0C */  jal        RwRasterCreate
     /* 299AF8 00399978 3C00A78F */   lw        $a3, 0x3C($sp)
     /* 299AFC 0039997C 2D804000 */  daddu      $s0, $v0, $zero
     /* 299B00 00399980 2D282002 */  daddu      $a1, $s1, $zero
     /* 299B04 00399984 B60A0D0C */  jal        func_00342AD8
     /* 299B08 00399988 2D200002 */   daddu     $a0, $s0, $zero
-    /* 299B0C 0039998C 42190D0C */  jal        func_00346508
+    /* 299B0C 0039998C 42190D0C */  jal        RwTextureCreate
     /* 299B10 00399990 2D200002 */   daddu     $a0, $s0, $zero
     /* 299B14 00399994 0300A012 */  beqz       $s5, .L003999A4
     /* 299B18 00399998 2D804000 */   daddu     $s0, $v0, $zero
@@ -298,7 +298,7 @@ glabel func_00399698
   .L00399AC0:
     /* 299C40 00399AC0 2D200002 */  daddu      $a0, $s0, $zero
     /* 299C44 00399AC4 0000E0A0 */  sb         $zero, 0x0($a3)
-    /* 299C48 00399AC8 94180D0C */  jal        func_00346250
+    /* 299C48 00399AC8 94180D0C */  jal        RwTextureSetName
     /* 299C4C 00399ACC 2D28A003 */   daddu     $a1, $sp, $zero
     /* 299C50 00399AD0 2D100002 */  daddu      $v0, $s0, $zero
     /* 299C54 00399AD4 E000B17B */  lq         $s1, 0xE0($sp)

@@ -33,7 +33,7 @@ glabel func_00890A60
     /* 3130 00890AB0 2D202002 */   daddu     $a0, $s1, $zero
     /* 3134 00890AB4 2D282002 */  daddu      $a1, $s1, $zero
     /* 3138 00890AB8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 313C 00890ABC A40B0D0C */  jal        func_00342E90
+    /* 313C 00890ABC A40B0D0C */  jal        RwRasterCreate
     /* 3140 00890AC0 01000724 */   addiu     $a3, $zero, 0x1
     /* 3144 00890AC4 06004014 */  bnez       $v0, .L00890AE0
     /* 3148 00890AC8 2D200002 */   daddu     $a0, $s0, $zero
@@ -48,7 +48,7 @@ glabel func_00890A60
     /* 3168 00890AE8 2D282002 */  daddu      $a1, $s1, $zero
     /* 316C 00890AEC 20000624 */  addiu      $a2, $zero, 0x20
     /* 3170 00890AF0 05050724 */  addiu      $a3, $zero, 0x505
-    /* 3174 00890AF4 A40B0D0C */  jal        func_00342E90
+    /* 3174 00890AF4 A40B0D0C */  jal        RwRasterCreate
     /* 3178 00890AF8 640062AC */   sw        $v0, 0x64($v1)
     /* 317C 00890AFC 2D884000 */  daddu      $s1, $v0, $zero
     /* 3180 00890B00 05002016 */  bnez       $s1, .L00890B18
@@ -63,7 +63,7 @@ glabel func_00890A60
     /* 31A0 00890B20 01000524 */   addiu     $a1, $zero, 0x1
     /* 31A4 00890B24 0000028E */  lw         $v0, 0x0($s0)
     /* 31A8 00890B28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 31AC 00890B2C 42190D0C */  jal        func_00346508
+    /* 31AC 00890B2C 42190D0C */  jal        RwTextureCreate
     /* 31B0 00890B30 600051AC */   sw        $s1, 0x60($v0)
     /* 31B4 00890B34 040002AE */  sw         $v0, 0x4($s0)
     /* 31B8 00890B38 0400068E */  lw         $a2, 0x4($s0)

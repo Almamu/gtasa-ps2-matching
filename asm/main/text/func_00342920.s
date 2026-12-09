@@ -61,7 +61,7 @@ glabel func_00342920
   .L003429D4:
     /* 242B54 003429D4 2D284002 */  daddu      $a1, $s2, $zero
     /* 242B58 003429D8 2D308002 */  daddu      $a2, $s4, $zero
-    /* 242B5C 003429DC A40B0D0C */  jal        func_00342E90
+    /* 242B5C 003429DC A40B0D0C */  jal        RwRasterCreate
     /* 242B60 003429E0 2D38A002 */   daddu     $a3, $s5, $zero
     /* 242B64 003429E4 2D804000 */  daddu      $s0, $v0, $zero
     /* 242B68 003429E8 05000016 */  bnez       $s0, .L00342A00

@@ -38,17 +38,17 @@ glabel func_00892F70
     /* 5654 00892FD4 00000000 */   nop
     /* 5658 00892FD8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 565C 00892FDC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5660 00892FE0 F80C0D0C */  jal        func_003433E0
+    /* 5660 00892FE0 F80C0D0C */  jal        RwRasterLock
     /* 5664 00892FE4 02000624 */   addiu     $a2, $zero, 0x2
     /* 5668 00892FE8 D000A48F */  lw         $a0, 0xD0($sp)
     /* 566C 00892FEC 2D984000 */  daddu      $s3, $v0, $zero
     /* 5670 00892FF0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5674 00892FF4 F80C0D0C */  jal        func_003433E0
+    /* 5674 00892FF4 F80C0D0C */  jal        RwRasterLock
     /* 5678 00892FF8 02000624 */   addiu     $a2, $zero, 0x2
     /* 567C 00892FFC C000A48F */  lw         $a0, 0xC0($sp)
     /* 5680 00893000 2D904000 */  daddu      $s2, $v0, $zero
     /* 5684 00893004 2D280000 */  daddu      $a1, $zero, $zero
-    /* 5688 00893008 F80C0D0C */  jal        func_003433E0
+    /* 5688 00893008 F80C0D0C */  jal        RwRasterLock
     /* 568C 0089300C 03000624 */   addiu     $a2, $zero, 0x3
     /* 5690 00893010 2D884000 */  daddu      $s1, $v0, $zero
     /* 5694 00893014 2D20A002 */  daddu      $a0, $s5, $zero
@@ -666,11 +666,11 @@ glabel func_00892F70
     /* 5F80 00893900 030083A0 */  sb         $v1, 0x3($a0)
     /* 5F84 00893904 6EFF4014 */  bnez       $v0, .L008936C0
     /* 5F88 00893908 20005226 */   addiu     $s2, $s2, %lo(D_70000020)
-    /* 5F8C 0089390C 080D0D0C */  jal        func_00343420
+    /* 5F8C 0089390C 080D0D0C */  jal        RwRasterUnlock
     /* 5F90 00893910 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 5F94 00893914 080D0D0C */  jal        func_00343420
+    /* 5F94 00893914 080D0D0C */  jal        RwRasterUnlock
     /* 5F98 00893918 D000A48F */   lw        $a0, 0xD0($sp)
-    /* 5F9C 0089391C 080D0D0C */  jal        func_00343420
+    /* 5F9C 0089391C 080D0D0C */  jal        RwRasterUnlock
     /* 5FA0 00893920 C000A48F */   lw        $a0, 0xC0($sp)
     /* 5FA4 00893924 260D0D0C */  jal        func_00343498
     /* 5FA8 00893928 2D20A002 */   daddu     $a0, $s5, $zero

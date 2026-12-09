@@ -536,7 +536,7 @@ glabel ProcessControl__4CPedFv
     /* 95430 001952B0 01006330 */  andi       $v1, $v1, 0x1
     /* 95434 001952B4 1C006010 */  beqz       $v1, .L00195328
     /* 95438 001952B8 00000000 */   nop
-    /* 9543C 001952BC 9C098393 */  lbu        $v1, %gp_rel(D_0066BB8C)($gp)
+    /* 9543C 001952BC 9C098393 */  lbu        $v1, %gp_rel(bForceProcessControl__6CWorld)($gp)
     /* 95440 001952C0 19006014 */  bnez       $v1, .L00195328
     /* 95444 001952C4 00000000 */   nop
     /* 95448 001952C8 A805258E */  lw         $a1, 0x5A8($s1)

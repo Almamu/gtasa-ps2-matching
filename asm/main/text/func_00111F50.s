@@ -79,13 +79,13 @@ glabel CameraSize__FP8RwCameraP6RwRectff
     /* 121C0 00112040 0800248E */  lw         $a0, 0x8($s1)
     /* 121C4 00112044 0C00258E */  lw         $a1, 0xC($s1)
     /* 121C8 00112048 2D300000 */  daddu      $a2, $zero, $zero
-    /* 121CC 0011204C A40B0D0C */  jal        func_00342E90
+    /* 121CC 0011204C A40B0D0C */  jal        RwRasterCreate
     /* 121D0 00112050 05000724 */   addiu     $a3, $zero, 0x5
     /* 121D4 00112054 0800248E */  lw         $a0, 0x8($s1)
     /* 121D8 00112058 2DA04000 */  daddu      $s4, $v0, $zero
     /* 121DC 0011205C 0C00258E */  lw         $a1, 0xC($s1)
     /* 121E0 00112060 2D300000 */  daddu      $a2, $zero, $zero
-    /* 121E4 00112064 A40B0D0C */  jal        func_00342E90
+    /* 121E4 00112064 A40B0D0C */  jal        RwRasterCreate
     /* 121E8 00112068 01000724 */   addiu     $a3, $zero, 0x1
     /* 121EC 0011206C 06008012 */  beqz       $s4, .L00112088
     /* 121F0 00112070 2D984000 */   daddu     $s3, $v0, $zero
@@ -112,13 +112,13 @@ glabel CameraSize__FP8RwCameraP6RwRectff
     /* 12238 001120B8 0C0030AE */  sw         $s0, 0xC($s1)
     /* 1223C 001120BC 0800248E */  lw         $a0, 0x8($s1)
     /* 12240 001120C0 0C00258E */  lw         $a1, 0xC($s1)
-    /* 12244 001120C4 A40B0D0C */  jal        func_00342E90
+    /* 12244 001120C4 A40B0D0C */  jal        RwRasterCreate
     /* 12248 001120C8 02000724 */   addiu     $a3, $zero, 0x2
     /* 1224C 001120CC 0800248E */  lw         $a0, 0x8($s1)
     /* 12250 001120D0 2D804000 */  daddu      $s0, $v0, $zero
     /* 12254 001120D4 0C00258E */  lw         $a1, 0xC($s1)
     /* 12258 001120D8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1225C 001120DC A40B0D0C */  jal        func_00342E90
+    /* 1225C 001120DC A40B0D0C */  jal        RwRasterCreate
     /* 12260 001120E0 01000724 */   addiu     $a3, $zero, 0x1
     /* 12264 001120E4 600050AE */  sw         $s0, 0x60($s2)
     /* 12268 001120E8 640042AE */  sw         $v0, 0x64($s2)

@@ -108,9 +108,8 @@ inline CompressedFloat8 CompressTranslationFloat8(const float f)
     return f * COMPRESSED_TRANSLATION8_SCALE;
 }
 
-// The parentheses bring the CustomCarEnvMapPipeline draft CalculateEnvMapTransScale closer (#1706): re-tested 2026-11-13, it's 33
-// instructions off with them and 41 without, and no matched function needs either form
+// a multiply by the unit, the unit first (the PS2's CCustomCarEnvMapPipeline::pluginEnvMatStreamWriteCB, 508560)
 inline float DecompressTranslationFloat8(const CompressedFloat8 i)
 {
-    return (i / COMPRESSED_TRANSLATION8_SCALE);
+    return (1.0f / COMPRESSED_TRANSLATION8_SCALE) * i;
 }

@@ -47,7 +47,7 @@ struct CustomEnvMapPipeMaterialData
     void SetfEnvTransSclY(float ty) { cfEnvTransSclY = CompressTranslationFloat8(ty); }
 
     // #4452: the shininess byte's 255 (not ENVMAP_SHININESS_SCALE's 254, which the env map pipe writes with)
-    float GetfShininess() { return (cfShininess * (1.0f / 255.0f)); }
+    float GetfShininess() { return (1.0f / 255.0f) * cfShininess; }  // the unit first (508604)
     void SetfShininess(float s) { cfShininess = s * 255.0f; }
 };
 

@@ -20,7 +20,7 @@ glabel func_002FA520
     /* 1FA6BC 002FA53C 00010524 */  addiu      $a1, $zero, 0x100
     /* 1FA6C0 002FA540 6000428C */  lw         $v0, 0x60($v0)
     /* 1FA6C4 002FA544 1400468C */  lw         $a2, 0x14($v0)
-    /* 1FA6C8 002FA548 A40B0D0C */  jal        func_00342E90
+    /* 1FA6C8 002FA548 A40B0D0C */  jal        RwRasterCreate
     /* 1FA6CC 002FA54C 85000724 */   addiu     $a3, $zero, 0x85
     /* 1FA6D0 002FA550 300F82AF */  sw         $v0, %gp_rel(pBuffer__8CMirrors)($gp)
     /* 1FA6D4 002FA554 300F848F */  lw         $a0, %gp_rel(pBuffer__8CMirrors)($gp)
@@ -31,7 +31,7 @@ glabel func_002FA520
     /* 1FA6E8 002FA568 00010524 */  addiu      $a1, $zero, 0x100
     /* 1FA6EC 002FA56C 6400428C */  lw         $v0, 0x64($v0)
     /* 1FA6F0 002FA570 1400468C */  lw         $a2, 0x14($v0)
-    /* 1FA6F4 002FA574 A40B0D0C */  jal        func_00342E90
+    /* 1FA6F4 002FA574 A40B0D0C */  jal        RwRasterCreate
     /* 1FA6F8 002FA578 81000724 */   addiu     $a3, $zero, 0x81
     /* 1FA6FC 002FA57C 340F82AF */  sw         $v0, %gp_rel(pZBuffer__8CMirrors)($gp)
   .L002FA580:

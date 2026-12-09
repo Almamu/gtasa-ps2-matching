@@ -7980,7 +7980,8 @@ void CAutomobile::ProcessSuspension()
     float fForwardSpeed = CMaths::Abs(DotProduct(m_vecMoveSpeed, GetMatrix().GetForward()));
 
     int32 nLoops = 1;
-    bool bRealWheel = true;  // unused
+    // the PS2 (15c1b0) tests it in each wheel loop, though nothing clears it
+    bool bRealWheel = true;
     // the rhino runs the suspension three times, the second and third with its middle wheels (the rear doors' extra
     // wheel positions and collision lines 5-10, below)
     // not during a replay, on PC
@@ -7994,7 +7995,10 @@ void CAutomobile::ProcessSuspension()
             aWheelDirections[i] = -1.0f * GetMatrix().GetUp();
 
             if (aWheelRatios[i] < BILLS_EXTENSION_LIMIT)
-                aWheelOffsets[i] = m_aWheelColPoints[i].GetPosition() - GetPosition();
+            {
+                if (bRealWheel)
+                    aWheelOffsets[i] = m_aWheelColPoints[i].GetPosition() - GetPosition();
+            }
             else
                 aWheelOffsets[i] = CVector(0.0f, 0.0f, 0.0f);
         }
@@ -8024,7 +8028,8 @@ void CAutomobile::ProcessSuspension()
                     fSusForce *= 1.0f + 0.25f * CMaths::Abs(((CPlane *)this)->m_fThrottleControl);
                 }
 
-                if (CCheat::IsCheatActive(CCheat::BACKTOTHEFUTURE_CHEAT) || GetModelIndex() == MODEL_VORTEX)
+                if (CCheat::IsCheatActive(CCheat::BACKTOTHEFUTURE_CHEAT) || GetModelIndex() == MODEL_VORTEX ||
+                    !bRealWheel)
                     ApplySpringCollision(fSusForce, aWheelDirections[i], aWheelOffsets[i], aWheelRatios[i], fSusBias,
                                          aWheelSpringForces[i]);
                 else
@@ -8036,12 +8041,12 @@ void CAutomobile::ProcessSuspension()
         for (int32 i = 0; i < MAX_WHEELS; i++)
         {
             aWheelSpeeds[i] = GetSpeed(aWheelOffsets[i]);
-            if (m_aGroundPhysicalPtrs[i])
+            if (m_aGroundPhysicalPtrs[i] && bRealWheel)
             {
                 aWheelSpeeds[i] -= m_aGroundPhysicalPtrs[i]->GetSpeed(m_aGroundOffsets[i]);
             }
 
-            if (m_aWheelRatios[i] < BILLS_EXTENSION_LIMIT && m_aWheelColPoints[i].GetNormal().z > 0.35f)
+            if (m_aWheelRatios[i] < BILLS_EXTENSION_LIMIT && m_aWheelColPoints[i].GetNormal().z > 0.35f && bRealWheel)
                 aWheelDirections[i] = -m_aWheelColPoints[i].GetNormal();
         }
 
@@ -8102,7 +8107,8 @@ void CAutomobile::ProcessSuspension()
     float fRollForce = ROLL_ONTO_WHEELS_FORCE;
     if (GetStatus() != STATUS_PLAYER && GetStatus() != STATUS_PLAYER_REMOTE)
     {
-        fSpeedLimit = 0.04f;
+        // doubled, where PC sets 0.04f (15ca1c)
+        fSpeedLimit *= 2.0f;
         fRollForce *= 2.0f;
     }
 
@@ -8122,29 +8128,19 @@ void CAutomobile::ProcessSuspension()
 
     // vecTempRight is in a block of its own in the DWARF (from line 11501, 21 lines after fRollForce's): the test
     // of fRoll fits those lines, and jump threading folds it into the two tests above
-    if (fRoll != -1111.1f)
+    // the PS2 tests it against -1000 (15cb48)
+    if (fRoll > -1000.0f)
     {
         CVector vecTempRight = CrossProduct(GetMatrix().GetForward(), CVector(0.0f, 0.0f, 1.0f));
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1985).
-        // stands in for Android's `DotProduct(GetMatrix().GetRight(), vecTempRight)`, written out as an
-        // inlined call's expansion (its two references in a block of their own) without the parentheses round Vector.h's
-        // return: with them the rhino's wheel loop loads aWheelRatios[i] before m_fLineLength[i] in -aWheelRatios[i] *
-        // m_fLineLength[i], where the original loads the member first; an unbracketed inline of its own would leave a copy
-        // the original lacks. The rest is Android's text: the DWARF's bRealWheel (11352) and GetMatrix() in fForwardSpeed
-        float fDot;
+        // the roll times the force, where PC has the force first (15cbdc)
+        if (CMaths::Abs(DotProduct(GetMatrix().GetRight(), vecTempRight)) < 0.6f)
         {
-            const CVector &v1 = GetMatrix().GetRight();
-            const CVector &v2 = vecTempRight;
-            fDot = v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
-        }
-        if (CMaths::Abs(fDot) < 0.6f)
-        {
-            CVector vecRollForce = fRollForce * fRoll * m_fTurnMass * GetMatrix().GetUp();
+            CVector vecRollForce = fRoll * fRollForce * m_fTurnMass * GetMatrix().GetUp();
             CVector vecRollPoint =
                 CModelInfo::GetBoundingBox(GetModelIndex()).GetBoundBoxMax().x * GetMatrix().GetRight();
             ApplyTurnForce(vecRollForce, vecRollPoint);
             vecRollForce =
-                fRollForce * fRoll * m_fMass * CrossProduct(CVector(0.0f, 0.0f, 1.0f), GetMatrix().GetForward());
+                fRoll * fRollForce * m_fMass * CrossProduct(CVector(0.0f, 0.0f, 1.0f), GetMatrix().GetForward());
             ApplyMoveForce(vecRollForce);
         }
     }

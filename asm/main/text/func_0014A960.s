@@ -696,7 +696,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B4C8 0014B348 24186400 */  and        $v1, $v1, $a0
     /* 4B4CC 0014B34C 25186500 */  or         $v1, $v1, $a1
     /* 4B4D0 0014B350 340483A2 */  sb         $v1, 0x434($s4)
-    /* 4B4D4 0014B354 9C098393 */  lbu        $v1, %gp_rel(D_0066BB8C)($gp)
+    /* 4B4D4 0014B354 9C098393 */  lbu        $v1, %gp_rel(bForceProcessControl__6CWorld)($gp)
     /* 4B4D8 0014B358 0F006014 */  bnez       $v1, .L0014B398
     /* 4B4DC 0014B35C 00000000 */   nop
     /* 4B4E0 0014B360 4409E38C */  lw         $v1, 0x944($a3)

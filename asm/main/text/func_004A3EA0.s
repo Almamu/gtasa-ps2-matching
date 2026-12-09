@@ -39,7 +39,7 @@ glabel func_004A3EA0
     /* 3A4088 004A3F08 00336334 */  ori        $v1, $v1, 0x3300
     /* 3A408C 004A3F0C 500043AC */  sw         $v1, 0x50($v0)
     /* 3A4090 004A3F10 DC160D0C */  jal        RwTextureRead
-    /* 3A4094 004A3F14 B01382AF */   sw        $v0, %gp_rel(D_0066C5A0)($gp)
+    /* 3A4094 004A3F14 B01382AF */   sw        $v0, %gp_rel(pCharsetTex__18CCustomCarPlateMgr)($gp)
     /* 3A4098 004A3F18 5000478C */  lw         $a3, 0x50($v0)
     /* 3A409C 004A3F1C 00FF0624 */  addiu      $a2, $zero, -0x100
     /* 3A40A0 004A3F20 FFFF033C */  lui        $v1, (0xFFFF00FF >> 16)
@@ -113,15 +113,15 @@ glabel func_004A3EA0
   .L004A4028:
     /* 3A41A8 004A4028 8500023C */  lui        $v0, %hi(D_008515A0)
     /* 3A41AC 004A402C A0154224 */  addiu      $v0, $v0, %lo(D_008515A0)
-    /* 3A41B0 004A4030 8500013C */  lui        $at, %hi(D_00851570)
-    /* 3A41B4 004A4034 701522AC */  sw         $v0, %lo(D_00851570)($at)
-    /* 3A41B8 004A4038 8500033C */  lui        $v1, %hi(D_00851570)
+    /* 3A41B0 004A4030 8500013C */  lui        $at, %hi(pPalette1555Tab__18CCustomCarPlateMgr)
+    /* 3A41B4 004A4034 701522AC */  sw         $v0, %lo(pPalette1555Tab__18CCustomCarPlateMgr)($at)
+    /* 3A41B8 004A4038 8500033C */  lui        $v1, %hi(pPalette1555Tab__18CCustomCarPlateMgr)
     /* 3A41BC 004A403C 8500023C */  lui        $v0, %hi(D_008515C0)
     /* 3A41C0 004A4040 8500013C */  lui        $at, %hi(D_00851574)
     /* 3A41C4 004A4044 C0154224 */  addiu      $v0, $v0, %lo(D_008515C0)
     /* 3A41C8 004A4048 2D480000 */  daddu      $t1, $zero, $zero
     /* 3A41CC 004A404C 741522AC */  sw         $v0, %lo(D_00851574)($at)
-    /* 3A41D0 004A4050 70156324 */  addiu      $v1, $v1, %lo(D_00851570)
+    /* 3A41D0 004A4050 70156324 */  addiu      $v1, $v1, %lo(pPalette1555Tab__18CCustomCarPlateMgr)
     /* 3A41D4 004A4054 8500023C */  lui        $v0, %hi(D_008515E0)
     /* 3A41D8 004A4058 8500013C */  lui        $at, %hi(D_00851578)
     /* 3A41DC 004A405C E0154224 */  addiu      $v0, $v0, %lo(D_008515E0)
@@ -156,14 +156,14 @@ glabel func_004A3EA0
     /* 3A4240 004A40C0 03002229 */  slti       $v0, $t1, 0x3
     /* 3A4244 004A40C4 E8FF4014 */  bnez       $v0, .L004A4068
     /* 3A4248 004A40C8 00000000 */   nop
-    /* 3A424C 004A40CC B013828F */  lw         $v0, %gp_rel(D_0066C5A0)($gp)
+    /* 3A424C 004A40CC B013828F */  lw         $v0, %gp_rel(pCharsetTex__18CCustomCarPlateMgr)($gp)
     /* 3A4250 004A40D0 2D280000 */  daddu      $a1, $zero, $zero
     /* 3A4254 004A40D4 02000624 */  addiu      $a2, $zero, 0x2
     /* 3A4258 004A40D8 0000508C */  lw         $s0, 0x0($v0)
     /* 3A425C 004A40DC 23000292 */  lbu        $v0, 0x23($s0)
     /* 3A4260 004A40E0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3A4264 004A40E4 00120200 */  sll        $v0, $v0, 8
-    /* 3A4268 004A40E8 F80C0D0C */  jal        func_003433E0
+    /* 3A4268 004A40E8 F80C0D0C */  jal        RwRasterLock
     /* 3A426C 004A40EC 000F5130 */   andi      $s1, $v0, 0xF00
     /* 3A4270 004A40F0 B41382AF */  sw         $v0, %gp_rel(D_0066C5A4)($gp)
     /* 3A4274 004A40F4 B413828F */  lw         $v0, %gp_rel(D_0066C5A4)($gp)

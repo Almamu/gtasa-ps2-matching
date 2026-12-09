@@ -327,6 +327,9 @@ public:
     void Init();
     // the PS2's (20b910, name invented): Init resets the statics of the PS2-only 20b940 with it
     void ResetPS2Statics();
+    // the PS2's (20b940, name invented): Process_FollowCar_SA's test, for a big vehicle, of whether something blocks
+    // the view down from the camera to the vehicle's roof for long enough to switch to the first-person view
+    bool IsBigVehicleViewBlocked(CEntity *pVehicle, const CVector &Source);
     void Process();
     void ClipBeta();
     bool GetBoatLook_L_R_HeightOffset(float &HeightOffset);
@@ -982,6 +985,8 @@ public:
     void ProcessObbeCinemaCameraBoat();
     void UpdateTargetEntity();
     void ImproveNearClip(class CVehicle *pVehicle, CPed *pPed, CVector *pSource, CVector *pTarget);
+    // the PS2's (20bae0, name invented): whether a building is in the way between the two points
+    bool8 IsLineOfSightBlocked(CVector vecStart, CVector vecEnd);
     Int8 ShouldPedControlsBeRelative();
     void CalculateMirroredMatrix(CVector MirrorNormal, float MirrorV, CMatrix *pMat, CMatrix *pResult);
     CCamera();

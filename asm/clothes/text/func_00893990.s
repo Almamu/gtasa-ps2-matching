@@ -40,22 +40,22 @@ glabel func_00893990
     /* 607C 008939FC 00000000 */   nop
     /* 6080 00893A00 2D20A002 */  daddu      $a0, $s5, $zero
     /* 6084 00893A04 2D280000 */  daddu      $a1, $zero, $zero
-    /* 6088 00893A08 F80C0D0C */  jal        func_003433E0
+    /* 6088 00893A08 F80C0D0C */  jal        RwRasterLock
     /* 608C 00893A0C 02000624 */   addiu     $a2, $zero, 0x2
     /* 6090 00893A10 1001A48F */  lw         $a0, 0x110($sp)
     /* 6094 00893A14 2D984000 */  daddu      $s3, $v0, $zero
     /* 6098 00893A18 2D280000 */  daddu      $a1, $zero, $zero
-    /* 609C 00893A1C F80C0D0C */  jal        func_003433E0
+    /* 609C 00893A1C F80C0D0C */  jal        RwRasterLock
     /* 60A0 00893A20 02000624 */   addiu     $a2, $zero, 0x2
     /* 60A4 00893A24 0001A48F */  lw         $a0, 0x100($sp)
     /* 60A8 00893A28 2DB04000 */  daddu      $s6, $v0, $zero
     /* 60AC 00893A2C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 60B0 00893A30 F80C0D0C */  jal        func_003433E0
+    /* 60B0 00893A30 F80C0D0C */  jal        RwRasterLock
     /* 60B4 00893A34 03000624 */   addiu     $a2, $zero, 0x3
     /* 60B8 00893A38 F000A48F */  lw         $a0, 0xF0($sp)
     /* 60BC 00893A3C 2DB84000 */  daddu      $s7, $v0, $zero
     /* 60C0 00893A40 2D280000 */  daddu      $a1, $zero, $zero
-    /* 60C4 00893A44 F80C0D0C */  jal        func_003433E0
+    /* 60C4 00893A44 F80C0D0C */  jal        RwRasterLock
     /* 60C8 00893A48 02000624 */   addiu     $a2, $zero, 0x2
     /* 60CC 00893A4C 2DF04000 */  daddu      $fp, $v0, $zero
     /* 60D0 00893A50 2D20A002 */  daddu      $a0, $s5, $zero
@@ -778,13 +778,13 @@ glabel func_00893990
     /* 6B60 008944E0 0300A3A0 */  sb         $v1, 0x3($a1)
     /* 6B64 008944E4 66FF4014 */  bnez       $v0, .L00894280
     /* 6B68 008944E8 20007326 */   addiu     $s3, $s3, %lo(D_70000020)
-    /* 6B6C 008944EC 080D0D0C */  jal        func_00343420
+    /* 6B6C 008944EC 080D0D0C */  jal        RwRasterUnlock
     /* 6B70 008944F0 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 6B74 008944F4 080D0D0C */  jal        func_00343420
+    /* 6B74 008944F4 080D0D0C */  jal        RwRasterUnlock
     /* 6B78 008944F8 1001A48F */   lw        $a0, 0x110($sp)
-    /* 6B7C 008944FC 080D0D0C */  jal        func_00343420
+    /* 6B7C 008944FC 080D0D0C */  jal        RwRasterUnlock
     /* 6B80 00894500 0001A48F */   lw        $a0, 0x100($sp)
-    /* 6B84 00894504 080D0D0C */  jal        func_00343420
+    /* 6B84 00894504 080D0D0C */  jal        RwRasterUnlock
     /* 6B88 00894508 F000A48F */   lw        $a0, 0xF0($sp)
     /* 6B8C 0089450C 260D0D0C */  jal        func_00343498
     /* 6B90 00894510 2D20A002 */   daddu     $a0, $s5, $zero

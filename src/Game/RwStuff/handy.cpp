@@ -206,9 +206,11 @@ static RpAtomic *cbsCalcMeanBSphereRadiusCB(RpAtomic *pAtomic, void *data)
     }
 
     CVector PQ = AtomicCenter - CVector(TestSphere->center);
-    const float PQlen = PQ.Magnitude() + AtomicSphere->radius;
-
-    if (TestSphere->radius < PQlen)
+    // the length, the sum and the test's radius each in a variable of their own: the PS2's registers (110a50)
+    float mag = PQ.Magnitude();
+    float PQlen = mag + AtomicSphere->radius;
+    float r = TestSphere->radius;
+    if (r < PQlen)
     {
         TestSphere->radius = PQlen;
     }

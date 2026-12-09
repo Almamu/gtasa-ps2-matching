@@ -559,7 +559,7 @@ glabel ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 5D65C 0015D4DC B4084B24 */  addiu      $t3, $v0, 0x8B4
     /* 5D660 0015D4E0 F001A627 */  addiu      $a2, $sp, 0x1F0
     /* 5D664 0015D4E4 02B00046 */  mul.s      $f0, $f22, $f0
-    /* 5D668 0015D4E8 04A4050C */  jal        func_00169010
+    /* 5D668 0015D4E8 04A4050C */  jal        ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs
     /* 5D66C 0015D4EC 82A30046 */   mul.s     $f14, $f20, $f0
     /* 5D670 0015D4F0 15000010 */  b          .L0015D548
     /* 5D674 0015D4F4 00000000 */   nop
@@ -582,7 +582,7 @@ glabel ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 5D6B4 0015D534 42DB1546 */  mul.s      $f13, $f27, $f21
     /* 5D6B8 0015D538 B4084B24 */  addiu      $t3, $v0, 0x8B4
     /* 5D6BC 0015D53C F001A627 */  addiu      $a2, $sp, 0x1F0
-    /* 5D6C0 0015D540 04A4050C */  jal        func_00169010
+    /* 5D6C0 0015D540 04A4050C */  jal        ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs
     /* 5D6C4 0015D544 06BB0046 */   mov.s     $f12, $f23
   .L0015D548:
     /* 5D6C8 0015D548 0F000012 */  beqz       $s0, .L0015D588
@@ -884,7 +884,7 @@ glabel ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 5DB40 0015D9C0 F001A627 */  addiu      $a2, $sp, 0x1F0
     /* 5DB44 0015D9C4 02B00046 */  mul.s      $f0, $f22, $f0
     /* 5DB48 0015D9C8 82A30046 */  mul.s      $f14, $f20, $f0
-    /* 5DB4C 0015D9CC 04A4050C */  jal        func_00169010
+    /* 5DB4C 0015D9CC 04A4050C */  jal        ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs
     /* 5DB50 0015D9D0 06BB0046 */   mov.s     $f12, $f23
     /* 5DB54 0015D9D4 16000010 */  b          .L0015DA30
     /* 5DB58 0015D9D8 00000000 */   nop
@@ -908,7 +908,7 @@ glabel ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
     /* 5DB9C 0015DA1C 82B31446 */  mul.s      $f14, $f22, $f20
     /* 5DBA0 0015DA20 B4084B24 */  addiu      $t3, $v0, 0x8B4
     /* 5DBA4 0015DA24 F001A627 */  addiu      $a2, $sp, 0x1F0
-    /* 5DBA8 0015DA28 04A4050C */  jal        func_00169010
+    /* 5DBA8 0015DA28 04A4050C */  jal        ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs
     /* 5DBAC 0015DA2C 06BB0046 */   mov.s     $f12, $f23
   .L0015DA30:
     /* 5DBB0 0015DA30 0F000012 */  beqz       $s0, .L0015DA70

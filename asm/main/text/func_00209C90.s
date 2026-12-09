@@ -1895,7 +1895,7 @@ glabel func_00209C90
     /* 10B9A0 0020B820 2D284002 */  daddu      $a1, $s2, $zero
     /* 10B9A4 0020B824 2D208002 */  daddu      $a0, $s4, $zero
     /* 10B9A8 0020B828 7002A627 */  addiu      $a2, $sp, 0x270
-    /* 10B9AC 0020B82C 502E080C */  jal        func_0020B940
+    /* 10B9AC 0020B82C 502E080C */  jal        IsBigVehicleViewBlocked__4CCamFP7CEntityRC7CVector
     /* 10B9B0 0020B830 A00190A3 */   sb        $s0, %gp_rel(D_0066B390)($gp)
     /* 10B9B4 0020B834 07004010 */  beqz       $v0, .L0020B854
     /* 10B9B8 0020B838 00000000 */   nop

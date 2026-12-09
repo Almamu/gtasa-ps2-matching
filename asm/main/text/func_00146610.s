@@ -1085,9 +1085,9 @@ glabel func_00146610
     /* 47734 001475B4 2D200002 */  daddu      $a0, $s0, $zero
     /* 47738 001475B8 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 4773C 001475BC 31000724 */   addiu     $a3, $zero, 0x31
-    /* 47740 001475C0 6600023C */  lui        $v0, %hi(D_0065B890)
+    /* 47740 001475C0 6600023C */  lui        $v0, %hi(__vt__28CEventVehicleDamageCollision)
     /* 47744 001475C4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 47748 001475C8 90B84224 */  addiu      $v0, $v0, %lo(D_0065B890)
+    /* 47748 001475C8 90B84224 */  addiu      $v0, $v0, %lo(__vt__28CEventVehicleDamageCollision)
     /* 4774C 001475CC 2D300000 */  daddu      $a2, $zero, $zero
     /* 47750 001475D0 000002AE */  sw         $v0, 0x0($s0)
     /* 47754 001475D4 6804828E */  lw         $v0, 0x468($s4)
@@ -1098,9 +1098,9 @@ glabel func_00146610
     /* 47768 001475E8 6804458C */  lw         $a1, 0x468($v0)
     /* 4776C 001475EC 80EE050C */  jal        ReactToVehicleDamage__8CVehicleFP4CPed
     /* 47770 001475F0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 47774 001475F4 6600023C */  lui        $v0, %hi(D_0065B890)
+    /* 47774 001475F4 6600023C */  lui        $v0, %hi(__vt__28CEventVehicleDamageCollision)
     /* 47778 001475F8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 4777C 001475FC 90B84224 */  addiu      $v0, $v0, %lo(D_0065B890)
+    /* 4777C 001475FC 90B84224 */  addiu      $v0, $v0, %lo(__vt__28CEventVehicleDamageCollision)
     /* 47780 00147600 2D280000 */  daddu      $a1, $zero, $zero
     /* 47784 00147604 8CA90F0C */  jal        __dt__19CEventVehicleDamageFv
     /* 47788 00147608 B000A2AF */   sw        $v0, 0xB0($sp)

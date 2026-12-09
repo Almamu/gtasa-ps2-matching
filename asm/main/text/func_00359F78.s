@@ -18,7 +18,7 @@ glabel func_00359F78
     /* 25A10C 00359F8C 1400478C */  lw         $a3, 0x14($v0)
     /* 25A110 00359F90 0800468C */  lw         $a2, 0x8($v0)
     /* 25A114 00359F94 0400458C */  lw         $a1, 0x4($v0)
-    /* 25A118 00359F98 A40B0D0C */  jal        func_00342E90
+    /* 25A118 00359F98 A40B0D0C */  jal        RwRasterCreate
     /* 25A11C 00359F9C 0200E734 */   ori       $a3, $a3, 0x2
     /* 25A120 00359FA0 2D304000 */  daddu      $a2, $v0, $zero
     /* 25A124 00359FA4 FFFF0424 */  addiu      $a0, $zero, -0x1

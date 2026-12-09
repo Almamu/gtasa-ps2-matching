@@ -20,7 +20,7 @@ glabel func_004FB700
     /* 3FB89C 004FB71C 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FB8A0 004FB720 2D80A000 */  daddu      $s0, $a1, $zero
     /* 3FB8A4 004FB724 C0200500 */  sll        $a0, $a1, 3
-    /* 3FB8A8 004FB728 A40B0D0C */  jal        func_00342E90
+    /* 3FB8A8 004FB728 A40B0D0C */  jal        RwRasterCreate
     /* 3FB8AC 004FB72C 10000524 */   addiu     $a1, $zero, 0x10
     /* 3FB8B0 004FB730 2D904000 */  daddu      $s2, $v0, $zero
     /* 3FB8B4 004FB734 08004016 */  bnez       $s2, .L004FB758
@@ -60,7 +60,7 @@ glabel func_004FB700
     /* 3FB928 004FB7A8 25000010 */  b          .L004FB840
     /* 3FB92C 004FB7AC 2D100000 */   daddu     $v0, $zero, $zero
   .L004FB7B0:
-    /* 3FB930 004FB7B0 42190D0C */  jal        func_00346508
+    /* 3FB930 004FB7B0 42190D0C */  jal        RwTextureCreate
     /* 3FB934 004FB7B4 2D204002 */   daddu     $a0, $s2, $zero
     /* 3FB938 004FB7B8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3FB93C 004FB7BC 08000016 */  bnez       $s0, .L004FB7E0
@@ -91,7 +91,7 @@ glabel func_004FB700
     /* 3FB990 004FB810 A047150C */  jal        strncpy
     /* 3FB994 004FB814 0A000624 */   addiu     $a2, $zero, 0xA
     /* 3FB998 004FB818 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3FB99C 004FB81C 94180D0C */  jal        func_00346250
+    /* 3FB99C 004FB81C 94180D0C */  jal        RwTextureSetName
     /* 3FB9A0 004FB820 4000A527 */   addiu     $a1, $sp, 0x40
     /* 3FB9A4 004FB824 5000048E */  lw         $a0, 0x50($s0)
     /* 3FB9A8 004FB828 00FF0324 */  addiu      $v1, $zero, -0x100

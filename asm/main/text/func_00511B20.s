@@ -20,13 +20,13 @@ glabel func_00511B20
     /* 411CBC 00511B3C 40000424 */  addiu      $a0, $zero, 0x40
     /* 411CC0 00511B40 20000624 */  addiu      $a2, $zero, 0x20
     /* 411CC4 00511B44 2D288000 */  daddu      $a1, $a0, $zero
-    /* 411CC8 00511B48 A40B0D0C */  jal        func_00342E90
+    /* 411CC8 00511B48 A40B0D0C */  jal        RwRasterCreate
     /* 411CCC 00511B4C 04050724 */   addiu     $a3, $zero, 0x504
     /* 411CD0 00511B50 181682AF */  sw         $v0, %gp_rel(D_0066C808)($gp)
     /* 411CD4 00511B54 1816848F */  lw         $a0, %gp_rel(D_0066C808)($gp)
     /* 411CD8 00511B58 13008010 */  beqz       $a0, .L00511BA8
     /* 411CDC 00511B5C 2D280000 */   daddu     $a1, $zero, $zero
-    /* 411CE0 00511B60 F80C0D0C */  jal        func_003433E0
+    /* 411CE0 00511B60 F80C0D0C */  jal        RwRasterLock
     /* 411CE4 00511B64 01000624 */   addiu     $a2, $zero, 0x1
     /* 411CE8 00511B68 2D804000 */  daddu      $s0, $v0, $zero
     /* 411CEC 00511B6C 2D880000 */  daddu      $s1, $zero, $zero
@@ -43,7 +43,7 @@ glabel func_00511B20
     /* 411D14 00511B94 00106328 */  slti       $v1, $v1, 0x1000
     /* 411D18 00511B98 F5FF6014 */  bnez       $v1, .L00511B70
     /* 411D1C 00511B9C 04001026 */   addiu     $s0, $s0, 0x4
-    /* 411D20 00511BA0 080D0D0C */  jal        func_00343420
+    /* 411D20 00511BA0 080D0D0C */  jal        RwRasterUnlock
     /* 411D24 00511BA4 1816848F */   lw        $a0, %gp_rel(D_0066C808)($gp)
   .L00511BA8:
     /* 411D28 00511BA8 2000BFDF */  ld         $ra, 0x20($sp)

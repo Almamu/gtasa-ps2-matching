@@ -41,7 +41,7 @@ glabel func_004FB650
     /* 3FB840 004FB6C0 2D280000 */  daddu      $a1, $zero, $zero
     /* 3FB844 004FB6C4 02000624 */  addiu      $a2, $zero, 0x2
     /* 3FB848 004FB6C8 0000508C */  lw         $s0, 0x0($v0)
-    /* 3FB84C 004FB6CC F80C0D0C */  jal        func_003433E0
+    /* 3FB84C 004FB6CC F80C0D0C */  jal        RwRasterLock
     /* 3FB850 004FB6D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 3FB854 004FB6D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 3FB858 004FB6D8 381582AF */  sw         $v0, %gp_rel(D_0066C728)($gp)

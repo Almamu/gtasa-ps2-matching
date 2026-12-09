@@ -226,9 +226,11 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
             {
                 LightAttrFileStructure light;
 
+                // each effect is read with the size the file gives, once it's the one expected (the PS2's
+                // RwStreamRead calls take the loaded size, 4a3578)
                 if (effectFileSize == sizeof(LightAttrFileStructure))
                 {
-                    RwStreamRead(pStream, &light, sizeof(LightAttrFileStructure));
+                    RwStreamRead(pStream, &light, effectFileSize);
                     // PC adds the two flag bytes (add), where Android ors them
                     pEffects[i].attr.l.m_colour = light.m_colour;
                     pEffects[i].attr.l.m_lodDistance = light.m_lodDistance;
@@ -254,7 +256,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
                 else if (effectFileSize == sizeof(OldLightAttrFileStructure))
                 {
                     // the old format has no light direction: it defaults to (0, 0, 100)
-                    RwStreamRead(pStream, &light, sizeof(OldLightAttrFileStructure));
+                    RwStreamRead(pStream, &light, effectFileSize);
                     pEffects[i].attr.l.m_colour = light.m_colour;
                     pEffects[i].attr.l.m_lodDistance = light.m_lodDistance;
                     pEffects[i].attr.l.m_size = light.m_size;
@@ -287,7 +289,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
 
                 if (effectFileSize == sizeof(ParticleAttrFileStructure))
                 {
-                    RwStreamRead(pStream, &particle, sizeof(ParticleAttrFileStructure));
+                    RwStreamRead(pStream, &particle, effectFileSize);
                     strcpy(pEffects[i].attr.p.m_name, particle.m_name);
                 }
                 else
@@ -301,7 +303,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
 
                 if (effectFileSize == sizeof(RoadsignAttrFileStructure))
                 {
-                    RwStreamRead(pStream, &fsRoadsign, sizeof(RoadsignAttrFileStructure));
+                    RwStreamRead(pStream, &fsRoadsign, effectFileSize);
 
                     CRoadsignAttr *attrRoadsign = &pEffects[i].attr.rs;
                     attrRoadsign->width = fsRoadsign.width;
@@ -362,7 +364,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
 
                 if (effectFileSize == sizeof(CCoverPointAttr))
                 {
-                    RwStreamRead(pStream, &coverpoint, sizeof(CCoverPointAttr));
+                    RwStreamRead(pStream, &coverpoint, effectFileSize);
 
                     CCoverPointAttr *attrCoverPoint = &pEffects[i].attr.c;
                     attrCoverPoint->DirOfCoverX = coverpoint.DirOfCoverX;
@@ -383,7 +385,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
 
                 if (effectFileSize == sizeof(CTriggerPointAttr))
                 {
-                    RwStreamRead(pStream, &trigger, sizeof(CTriggerPointAttr));
+                    RwStreamRead(pStream, &trigger, effectFileSize);
 
                     CTriggerPointAttr *attrTriggerPoint = &pEffects[i].attr.t;
                     attrTriggerPoint->Index = trigger.Index;
@@ -399,7 +401,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
 
                 if (effectFileSize == sizeof(CEscalatorAttr))
                 {
-                    RwStreamRead(pStream, &escalator, sizeof(CEscalatorAttr));
+                    RwStreamRead(pStream, &escalator, effectFileSize);
 
                     CEscalatorAttr *attrEscalator = &pEffects[i].attr.es;
                     attrEscalator->bGoingUp = escalator.bGoingUp;
@@ -424,7 +426,7 @@ static RwStream *RpGeometry2dEffectStreamRead(RwStream *pStream, RwInt32 len, vo
 
                 if (effectFileSize == sizeof(PedQueueAttrFileStructure))
                 {
-                    RwStreamRead(pStream, &pedqueue, sizeof(PedQueueAttrFileStructure));
+                    RwStreamRead(pStream, &pedqueue, effectFileSize);
 
                     CPedQueueAttr *attrPedQueue = &pEffects[i].attr.q;
                     attrPedQueue->m_queueDir.x = pedqueue.dx;

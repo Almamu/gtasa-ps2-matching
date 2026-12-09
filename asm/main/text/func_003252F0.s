@@ -755,7 +755,7 @@ glabel ProcessControl__5CBikeFv
     /* 225F80 00325E00 24186400 */  and        $v1, $v1, $a0
     /* 225F84 00325E04 25186500 */  or         $v1, $v1, $a1
     /* 225F88 00325E08 340483A2 */  sb         $v1, 0x434($s4)
-    /* 225F8C 00325E0C 9C098393 */  lbu        $v1, %gp_rel(D_0066BB8C)($gp)
+    /* 225F8C 00325E0C 9C098393 */  lbu        $v1, %gp_rel(bForceProcessControl__6CWorld)($gp)
     /* 225F90 00325E10 0F006010 */  beqz       $v1, .L00325E50
     /* 225F94 00325E14 00000000 */   nop
     /* 225F98 00325E18 1008E38C */  lw         $v1, 0x810($a3)
@@ -1363,7 +1363,7 @@ glabel ProcessControl__5CBikeFv
     /* 226878 003266F8 21105D00 */  addu       $v0, $v0, $sp
     /* 22687C 003266FC 60076DC4 */  lwc1       $f13, 0x760($v1)
     /* 226880 00326700 AC000CC5 */  lwc1       $f12, 0xAC($t0)
-    /* 226884 00326704 385D090C */  jal        func_002574E0
+    /* 226884 00326704 385D090C */  jal        ApplySpringCollision__9CPhysicalFfR7CVectorR7CVectorffRf
     /* 226888 00326708 D0014724 */   addiu     $a3, $v0, 0x1D0
     /* 22688C 0032670C 00000000 */  nop
   .L00326710:

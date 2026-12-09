@@ -84,7 +84,7 @@ glabel func_00378180
     /* 27841C 0037829C 2D100000 */   daddu     $v0, $zero, $zero
   .L003782A0:
     /* 278420 003782A0 3000B127 */  addiu      $s1, $sp, 0x30
-    /* 278424 003782A4 C0E60D0C */  jal        func_00379B00
+    /* 278424 003782A4 C0E60D0C */  jal        RpClumpGetNumAtomics
     /* 278428 003782A8 2D206002 */   daddu     $a0, $s3, $zero
     /* 27842C 003782AC 14004018 */  blez       $v0, .L00378300
     /* 278430 003782B0 80800200 */   sll       $s0, $v0, 2

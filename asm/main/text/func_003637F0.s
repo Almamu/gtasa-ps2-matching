@@ -24,7 +24,7 @@ glabel func_003637F0
     /* 26399C 0036381C 06006016 */  bnez       $s3, .L00363838
     /* 2639A0 00363820 2D900000 */   daddu     $s2, $zero, $zero
     /* 2639A4 00363824 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2639A8 00363828 F80C0D0C */  jal        func_003433E0
+    /* 2639A8 00363828 F80C0D0C */  jal        RwRasterLock
     /* 2639AC 0036382C 01000624 */   addiu     $a2, $zero, 0x1
     /* 2639B0 00363830 2C004010 */  beqz       $v0, .L003638E4
     /* 2639B4 00363834 2D100000 */   daddu     $v0, $zero, $zero
@@ -74,7 +74,7 @@ glabel func_003637F0
   .L003638D0:
     /* 263A50 003638D0 04006016 */  bnez       $s3, .L003638E4
     /* 263A54 003638D4 2D102002 */   daddu     $v0, $s1, $zero
-    /* 263A58 003638D8 080D0D0C */  jal        func_00343420
+    /* 263A58 003638D8 080D0D0C */  jal        RwRasterUnlock
     /* 263A5C 003638DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 263A60 003638E0 2D102002 */  daddu      $v0, $s1, $zero
   .L003638E4:

@@ -38,7 +38,7 @@ glabel func_00377DC8
     /* 277FAC 00377E2C 3000A3AF */   sw        $v1, 0x30($sp)
     /* 277FB0 00377E30 2000B127 */  addiu      $s1, $sp, 0x20
     /* 277FB4 00377E34 1400A0AF */  sw         $zero, 0x14($sp)
-    /* 277FB8 00377E38 C0E60D0C */  jal        func_00379B00
+    /* 277FB8 00377E38 C0E60D0C */  jal        RpClumpGetNumAtomics
     /* 277FBC 00377E3C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 277FC0 00377E40 15004018 */  blez       $v0, .L00377E98
     /* 277FC4 00377E44 80800200 */   sll       $s0, $v0, 2

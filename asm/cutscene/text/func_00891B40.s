@@ -86,7 +86,7 @@ glabel func_00891B40
   .L00891C58:
     /* 42D8 00891C58 2C00118E */  lw         $s1, 0x2C($s0)
     /* 42DC 00891C5C 38000526 */  addiu      $a1, $s0, 0x38
-    /* 42E0 00891C60 A842040C */  jal        func_00110AA0
+    /* 42E0 00891C60 A842040C */  jal        RpClumpGetBoundingSphere__FP7RpClumpP8RwSphereb
     /* 42E4 00891C64 2D202002 */   daddu     $a0, $s1, $zero
     /* 42E8 00891C68 440000C6 */  lwc1       $f0, 0x44($s0)
     /* 42EC 00891C6C 48000426 */  addiu      $a0, $s0, 0x48
@@ -104,7 +104,7 @@ glabel func_00891B40
     /* 4318 00891C98 02004230 */  andi       $v0, $v0, 0x2
     /* 431C 00891C9C 04004010 */  beqz       $v0, .L00891CB0
     /* 4320 00891CA0 00000000 */   nop
-    /* 4324 00891CA4 36DE0D0C */  jal        func_003778D8
+    /* 4324 00891CA4 36DE0D0C */  jal        _rpAtomicResyncInterpolatedSphere
     /* 4328 00891CA8 2D202002 */   daddu     $a0, $s1, $zero
     /* 432C 00891CAC 00000000 */  nop
   .L00891CB0:

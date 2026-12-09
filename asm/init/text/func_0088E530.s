@@ -169,7 +169,7 @@ glabel func_0088E530
     /* E0C 0088E78C 00000000 */   nop
     /* E10 0088E790 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E14 0088E794 02000424 */   addiu     $a0, $zero, 0x2
-    /* E18 0088E798 90F7090C */  jal        func_0027DE40
+    /* E18 0088E798 90F7090C */  jal        Initialise__6CWorldFv
     /* E1C 0088E79C 00000000 */   nop
     /* E20 0088E7A0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* E24 0088E7A4 00000000 */   nop

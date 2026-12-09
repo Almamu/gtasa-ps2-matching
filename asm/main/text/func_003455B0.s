@@ -79,7 +79,7 @@ glabel func_003455B0
     /* 245820 003456A0 000000AE */  sw         $zero, 0x0($s0)
     /* 245824 003456A4 2D204002 */  daddu      $a0, $s2, $zero
     /* 245828 003456A8 FF006532 */  andi       $a1, $s3, 0xFF
-    /* 24582C 003456AC F80C0D0C */  jal        func_003433E0
+    /* 24582C 003456AC F80C0D0C */  jal        RwRasterLock
     /* 245830 003456B0 02000624 */   addiu     $a2, $zero, 0x2
     /* 245834 003456B4 09004050 */  beql       $v0, $zero, .L003456DC
     /* 245838 003456B8 0000028E */   lw        $v0, 0x0($s0)
@@ -88,7 +88,7 @@ glabel func_003455B0
     /* 245844 003456C4 A20F0D0C */  jal        func_00343E88
     /* 245848 003456C8 1000468E */   lw        $a2, 0x10($s2)
     /* 24584C 003456CC 000002AE */  sw         $v0, 0x0($s0)
-    /* 245850 003456D0 080D0D0C */  jal        func_00343420
+    /* 245850 003456D0 080D0D0C */  jal        RwRasterUnlock
     /* 245854 003456D4 2D204002 */   daddu     $a0, $s2, $zero
     /* 245858 003456D8 0000028E */  lw         $v0, 0x0($s0)
   .L003456DC:
@@ -273,13 +273,13 @@ glabel func_003455B0
     /* 245AC4 00345944 13004014 */  bnez       $v0, .L00345994
     /* 245AC8 00345948 00000000 */   nop
     /* 245ACC 0034594C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 245AD0 00345950 F80C0D0C */  jal        func_003433E0
+    /* 245AD0 00345950 F80C0D0C */  jal        RwRasterLock
     /* 245AD4 00345954 05000624 */   addiu     $a2, $zero, 0x5
     /* 245AD8 00345958 05004010 */  beqz       $v0, .L00345970
     /* 245ADC 0034595C 0000A58F */   lw        $a1, 0x0($sp)
     /* 245AE0 00345960 B60A0D0C */  jal        func_00342AD8
     /* 245AE4 00345964 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245AE8 00345968 080D0D0C */  jal        func_00343420
+    /* 245AE8 00345968 080D0D0C */  jal        RwRasterUnlock
     /* 245AEC 0034596C 2D204002 */   daddu     $a0, $s2, $zero
   .L00345970:
     /* 245AF0 00345970 0000A48F */  lw         $a0, 0x0($sp)
@@ -293,14 +293,14 @@ glabel func_003455B0
     /* 245B0C 0034598C 2D204002 */  daddu      $a0, $s2, $zero
     /* 245B10 00345990 FF006532 */  andi       $a1, $s3, 0xFF
   .L00345994:
-    /* 245B14 00345994 F80C0D0C */  jal        func_003433E0
+    /* 245B14 00345994 F80C0D0C */  jal        RwRasterLock
     /* 245B18 00345998 05000624 */   addiu     $a2, $zero, 0x5
     /* 245B1C 0034599C 07004050 */  beql       $v0, $zero, .L003459BC
     /* 245B20 003459A0 0000048E */   lw        $a0, 0x0($s0)
     /* 245B24 003459A4 0000058E */  lw         $a1, 0x0($s0)
     /* 245B28 003459A8 B60A0D0C */  jal        func_00342AD8
     /* 245B2C 003459AC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245B30 003459B0 080D0D0C */  jal        func_00343420
+    /* 245B30 003459B0 080D0D0C */  jal        RwRasterUnlock
     /* 245B34 003459B4 2D204002 */   daddu     $a0, $s2, $zero
     /* 245B38 003459B8 0000048E */  lw         $a0, 0x0($s0)
   .L003459BC:
@@ -314,14 +314,14 @@ glabel func_003455B0
     /* 245B50 003459D0 2D204002 */  daddu      $a0, $s2, $zero
     /* 245B54 003459D4 FF006532 */  andi       $a1, $s3, 0xFF
   .L003459D8:
-    /* 245B58 003459D8 F80C0D0C */  jal        func_003433E0
+    /* 245B58 003459D8 F80C0D0C */  jal        RwRasterLock
     /* 245B5C 003459DC 05000624 */   addiu     $a2, $zero, 0x5
     /* 245B60 003459E0 07004050 */  beql       $v0, $zero, .L00345A00
     /* 245B64 003459E4 0000048E */   lw        $a0, 0x0($s0)
     /* 245B68 003459E8 0000058E */  lw         $a1, 0x0($s0)
     /* 245B6C 003459EC B60A0D0C */  jal        func_00342AD8
     /* 245B70 003459F0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245B74 003459F4 080D0D0C */  jal        func_00343420
+    /* 245B74 003459F4 080D0D0C */  jal        RwRasterUnlock
     /* 245B78 003459F8 2D204002 */   daddu     $a0, $s2, $zero
     /* 245B7C 003459FC 0000048E */  lw         $a0, 0x0($s0)
   .L00345A00:
@@ -338,14 +338,14 @@ glabel func_003455B0
     /* 245BA0 00345A20 2D204002 */  daddu      $a0, $s2, $zero
   .L00345A24:
     /* 245BA4 00345A24 FF006532 */  andi       $a1, $s3, 0xFF
-    /* 245BA8 00345A28 F80C0D0C */  jal        func_003433E0
+    /* 245BA8 00345A28 F80C0D0C */  jal        RwRasterLock
     /* 245BAC 00345A2C 05000624 */   addiu     $a2, $zero, 0x5
     /* 245BB0 00345A30 07004050 */  beql       $v0, $zero, .L00345A50
     /* 245BB4 00345A34 0000048E */   lw        $a0, 0x0($s0)
     /* 245BB8 00345A38 0000058E */  lw         $a1, 0x0($s0)
     /* 245BBC 00345A3C B60A0D0C */  jal        func_00342AD8
     /* 245BC0 00345A40 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245BC4 00345A44 080D0D0C */  jal        func_00343420
+    /* 245BC4 00345A44 080D0D0C */  jal        RwRasterUnlock
     /* 245BC8 00345A48 2D204002 */   daddu     $a0, $s2, $zero
     /* 245BCC 00345A4C 0000048E */  lw         $a0, 0x0($s0)
   .L00345A50:
@@ -357,14 +357,14 @@ glabel func_003455B0
   .L00345A64:
     /* 245BE4 00345A64 2D204002 */  daddu      $a0, $s2, $zero
     /* 245BE8 00345A68 FF00A530 */  andi       $a1, $a1, 0xFF
-    /* 245BEC 00345A6C F80C0D0C */  jal        func_003433E0
+    /* 245BEC 00345A6C F80C0D0C */  jal        RwRasterLock
     /* 245BF0 00345A70 05000624 */   addiu     $a2, $zero, 0x5
     /* 245BF4 00345A74 07004050 */  beql       $v0, $zero, .L00345A94
     /* 245BF8 00345A78 0400048E */   lw        $a0, 0x4($s0)
     /* 245BFC 00345A7C 0400058E */  lw         $a1, 0x4($s0)
     /* 245C00 00345A80 B60A0D0C */  jal        func_00342AD8
     /* 245C04 00345A84 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245C08 00345A88 080D0D0C */  jal        func_00343420
+    /* 245C08 00345A88 080D0D0C */  jal        RwRasterUnlock
     /* 245C0C 00345A8C 2D204002 */   daddu     $a0, $s2, $zero
     /* 245C10 00345A90 0400048E */  lw         $a0, 0x4($s0)
   .L00345A94:
@@ -376,14 +376,14 @@ glabel func_003455B0
   .L00345AA8:
     /* 245C28 00345AA8 2D204002 */  daddu      $a0, $s2, $zero
     /* 245C2C 00345AAC FF00A530 */  andi       $a1, $a1, 0xFF
-    /* 245C30 00345AB0 F80C0D0C */  jal        func_003433E0
+    /* 245C30 00345AB0 F80C0D0C */  jal        RwRasterLock
     /* 245C34 00345AB4 05000624 */   addiu     $a2, $zero, 0x5
     /* 245C38 00345AB8 07004050 */  beql       $v0, $zero, .L00345AD8
     /* 245C3C 00345ABC 0800048E */   lw        $a0, 0x8($s0)
     /* 245C40 00345AC0 0800058E */  lw         $a1, 0x8($s0)
     /* 245C44 00345AC4 B60A0D0C */  jal        func_00342AD8
     /* 245C48 00345AC8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245C4C 00345ACC 080D0D0C */  jal        func_00343420
+    /* 245C4C 00345ACC 080D0D0C */  jal        RwRasterUnlock
     /* 245C50 00345AD0 2D204002 */   daddu     $a0, $s2, $zero
     /* 245C54 00345AD4 0800048E */  lw         $a0, 0x8($s0)
   .L00345AD8:
@@ -395,14 +395,14 @@ glabel func_003455B0
   .L00345AEC:
     /* 245C6C 00345AEC 2D204002 */  daddu      $a0, $s2, $zero
     /* 245C70 00345AF0 FF00A530 */  andi       $a1, $a1, 0xFF
-    /* 245C74 00345AF4 F80C0D0C */  jal        func_003433E0
+    /* 245C74 00345AF4 F80C0D0C */  jal        RwRasterLock
     /* 245C78 00345AF8 05000624 */   addiu     $a2, $zero, 0x5
     /* 245C7C 00345AFC 07004050 */  beql       $v0, $zero, .L00345B1C
     /* 245C80 00345B00 0C00048E */   lw        $a0, 0xC($s0)
     /* 245C84 00345B04 0C00058E */  lw         $a1, 0xC($s0)
     /* 245C88 00345B08 B60A0D0C */  jal        func_00342AD8
     /* 245C8C 00345B0C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 245C90 00345B10 080D0D0C */  jal        func_00343420
+    /* 245C90 00345B10 080D0D0C */  jal        RwRasterUnlock
     /* 245C94 00345B14 2D204002 */   daddu     $a0, $s2, $zero
     /* 245C98 00345B18 0C00048E */  lw         $a0, 0xC($s0)
   .L00345B1C:

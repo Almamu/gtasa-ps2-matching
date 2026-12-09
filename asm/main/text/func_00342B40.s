@@ -24,7 +24,7 @@ glabel func_00342B40
     /* 242CEC 00342B6C 2D200000 */  daddu      $a0, $zero, $zero
     /* 242CF0 00342B70 2D280000 */  daddu      $a1, $zero, $zero
     /* 242CF4 00342B74 2D300000 */  daddu      $a2, $zero, $zero
-    /* 242CF8 00342B78 A40B0D0C */  jal        func_00342E90
+    /* 242CF8 00342B78 A40B0D0C */  jal        RwRasterCreate
     /* 242CFC 00342B7C 2D380000 */   daddu     $a3, $zero, $zero
     /* 242D00 00342B80 2D884000 */  daddu      $s1, $v0, $zero
     /* 242D04 00342B84 28002012 */  beqz       $s1, .L00342C28

@@ -92,7 +92,7 @@ glabel func_00357A60
     /* 257D10 00357B90 34000010 */  b          .L00357C64
     /* 257D14 00357B94 2D100000 */   daddu     $v0, $zero, $zero
   .L00357B98:
-    /* 257D18 00357B98 42190D0C */  jal        func_00346508
+    /* 257D18 00357B98 42190D0C */  jal        RwTextureCreate
     /* 257D1C 00357B9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 257D20 00357BA0 05004014 */  bnez       $v0, .L00357BB8
     /* 257D24 00357BA4 000042AE */   sw        $v0, 0x0($s2)
@@ -102,7 +102,7 @@ glabel func_00357A60
     /* 257D34 00357BB4 2D100000 */   daddu     $v0, $zero, $zero
   .L00357BB8:
     /* 257D38 00357BB8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 257D3C 00357BBC 94180D0C */  jal        func_00346250
+    /* 257D3C 00357BBC 94180D0C */  jal        RwTextureSetName
     /* 257D40 00357BC0 2D28A002 */   daddu     $a1, $s5, $zero
     /* 257D44 00357BC4 0000448E */  lw         $a0, 0x0($s2)
     /* 257D48 00357BC8 BC180D0C */  jal        func_003462F0

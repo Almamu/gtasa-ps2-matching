@@ -1207,8 +1207,9 @@ void CVehicle::ProcessWheel(CVector &vecForward, CVector &vecRight, CVector &vec
             }
             else if (bDriving)
             {
-                bUseAltRotSpeed = true;
+                // the flag set after the speed here: the PS2's registers (169650)
                 vecRotSpeed -= fStopSpeedAlongForward * (vecForward * (pHandling->fSuspensionAntiDive * 0.5f));
+                bUseAltRotSpeed = true;
             }
         }
 
@@ -5811,10 +5812,11 @@ void CVehicle::SetFiringRateMultiplier(float val)
 
 float CVehicle::GetFiringRateMultiplier()
 {
+    // multiplied by a sixteenth on the PS2 (1795fc)
     if (GetVehicleType() == VEHICLE_TYPE_PLANE)
-        return ((CPlane *)this)->m_FiringRateMultiplier / 16.0f;
+        return (1.0f / 16.0f) * ((CPlane *)this)->m_FiringRateMultiplier;
     else if (GetVehicleType() == VEHICLE_TYPE_HELI)
-        return ((CHeli *)this)->m_FiringRateMultiplier / 16.0f;
+        return (1.0f / 16.0f) * ((CHeli *)this)->m_FiringRateMultiplier;
     return 1.0f;
 }
 
@@ -5823,6 +5825,8 @@ uint32 CVehicle::GetPlaneGunsRateOfFire()
     float fMultiplier = GetFiringRateMultiplier();
     int iMillisecs;
     // the ms between two shots, per model: tuning, as Android writes it
+    // the PS2 compares cargobob, rc baron, tornado, hydra, rustler, police maverick, maverick, sea sparrow and
+    // hunter (179660): the cases in the reverse of that
     switch (GetModelIndex())
     {
     default:
@@ -5834,23 +5838,23 @@ uint32 CVehicle::GetPlaneGunsRateOfFire()
     case MODEL_SEASPAR:
         iMillisecs = 40;
         break;
+    case MODEL_MAVERICK:
+        iMillisecs = 60;
+        break;
+    case MODEL_POLMAV:
+        iMillisecs = 60;
+        break;
     case MODEL_RUSTLER:
         iMillisecs = 80;
         break;
     case MODEL_HYDRA:
         iMillisecs = 17;
         break;
-    case MODEL_RCBARON:
-        iMillisecs = 40;
-        break;
     case MODEL_TORNADO:
         iMillisecs = 45;
         break;
-    case MODEL_MAVERICK:
-        iMillisecs = 60;
-        break;
-    case MODEL_POLMAV:
-        iMillisecs = 60;
+    case MODEL_RCBARON:
+        iMillisecs = 40;
         break;
     case MODEL_CARGOBOB:
         iMillisecs = 100;

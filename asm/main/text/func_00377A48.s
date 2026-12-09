@@ -20,7 +20,7 @@ glabel func_00377A48
     /* 277BE4 00377A64 02004230 */  andi       $v0, $v0, 0x2
     /* 277BE8 00377A68 03004010 */  beqz       $v0, .L00377A78
     /* 277BEC 00377A6C 0400518E */   lw        $s1, 0x4($s2)
-    /* 277BF0 00377A70 36DE0D0C */  jal        func_003778D8
+    /* 277BF0 00377A70 36DE0D0C */  jal        _rpAtomicResyncInterpolatedSphere
     /* 277BF4 00377A74 00000000 */   nop
   .L00377A78:
     /* 277BF8 00377A78 1CFF0C0C */  jal        func_0033FC70

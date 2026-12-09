@@ -263,7 +263,7 @@ void CTrain::ReadAndInterpretTrackFile(char *pFileName, CTrainNode **ppTrackNode
     {
         bFreshFile = true;
         pFileBuffer = new UInt8[TRAIN_TRACK_FILE_BUFFER_SIZE];
-        CFileMgr::LoadFile(pFileName, pFileBuffer, TRAIN_TRACK_FILE_BUFFER_SIZE, "rb");
+        CFileMgr::LoadFile(pFileName, pFileBuffer, TRAIN_TRACK_FILE_BUFFER_SIZE, "r");  // "r" on the PS2 (666eec)
 
         fpos = 0;
         pos = 0;

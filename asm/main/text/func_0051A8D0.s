@@ -29,7 +29,7 @@ glabel func_0051A8D0
     /* 41AA8C 0051A90C 2D804000 */   daddu     $s0, $v0, $zero
     /* 41AA90 0051A910 1816848F */  lw         $a0, %gp_rel(D_0066C808)($gp)
     /* 41AA94 0051A914 2D280000 */  daddu      $a1, $zero, $zero
-    /* 41AA98 0051A918 F80C0D0C */  jal        func_003433E0
+    /* 41AA98 0051A918 F80C0D0C */  jal        RwRasterLock
     /* 41AA9C 0051A91C 01000624 */   addiu     $a2, $zero, 0x1
     /* 41AAA0 0051A920 D240150C */  jal        rand
     /* 41AAA4 0051A924 8400A2AF */   sw        $v0, 0x84($sp)
@@ -58,7 +58,7 @@ glabel func_0051A8D0
     /* 41AAFC 0051A97C FFFF4A21 */  addi       $t2, $t2, -0x1 /* handwritten instruction */
     /* 41AB00 0051A980 F9FF4015 */  bnez       $t2, .L0051A968
     /* 41AB04 0051A984 00000000 */   nop
-    /* 41AB08 0051A988 080D0D0C */  jal        func_00343420
+    /* 41AB08 0051A988 080D0D0C */  jal        RwRasterUnlock
     /* 41AB0C 0051A98C 1816848F */   lw        $a0, %gp_rel(D_0066C808)($gp)
   .L0051A990:
     /* 41AB10 0051A990 1816848F */  lw         $a0, %gp_rel(D_0066C808)($gp)

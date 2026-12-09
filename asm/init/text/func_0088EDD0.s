@@ -31,14 +31,14 @@ glabel func_0088EDD0
     /* 1498 0088EE18 2D206002 */  daddu      $a0, $s3, $zero
     /* 149C 0088EE1C 2D284002 */  daddu      $a1, $s2, $zero
     /* 14A0 0088EE20 2D300000 */  daddu      $a2, $zero, $zero
-    /* 14A4 0088EE24 A40B0D0C */  jal        func_00342E90
+    /* 14A4 0088EE24 A40B0D0C */  jal        RwRasterCreate
     /* 14A8 0088EE28 02000724 */   addiu     $a3, $zero, 0x2
     /* 14AC 0088EE2C 08002012 */  beqz       $s1, .L0088EE50
     /* 14B0 0088EE30 600002AE */   sw        $v0, 0x60($s0)
     /* 14B4 0088EE34 2D206002 */  daddu      $a0, $s3, $zero
     /* 14B8 0088EE38 2D284002 */  daddu      $a1, $s2, $zero
     /* 14BC 0088EE3C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 14C0 0088EE40 A40B0D0C */  jal        func_00342E90
+    /* 14C0 0088EE40 A40B0D0C */  jal        RwRasterCreate
     /* 14C4 0088EE44 01000724 */   addiu     $a3, $zero, 0x1
     /* 14C8 0088EE48 640002AE */  sw         $v0, 0x64($s0)
     /* 14CC 0088EE4C 00000000 */  nop

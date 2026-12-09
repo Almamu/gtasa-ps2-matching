@@ -184,7 +184,7 @@ glabel func_002FC750
     /* 1FCB54 002FC9D4 02004230 */  andi       $v0, $v0, 0x2
     /* 1FCB58 002FC9D8 05004010 */  beqz       $v0, .L002FC9F0
     /* 1FCB5C 002FC9DC 00000000 */   nop
-    /* 1FCB60 002FC9E0 36DE0D0C */  jal        func_003778D8
+    /* 1FCB60 002FC9E0 36DE0D0C */  jal        _rpAtomicResyncInterpolatedSphere
     /* 1FCB64 002FC9E4 00000000 */   nop
     /* 1FCB68 002FC9E8 01000010 */  b          .L002FC9F0
     /* 1FCB6C 002FC9EC 00000000 */   nop

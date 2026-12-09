@@ -20,7 +20,7 @@ glabel func_0035A158
     /* 25A2F4 0035A174 2000468C */  lw         $a2, 0x20($v0)
     /* 25A2F8 0035A178 1800448C */  lw         $a0, 0x18($v0)
     /* 25A2FC 0035A17C 0200E734 */  ori        $a3, $a3, 0x2
-    /* 25A300 0035A180 A40B0D0C */  jal        func_00342E90
+    /* 25A300 0035A180 A40B0D0C */  jal        RwRasterCreate
     /* 25A304 0035A184 1C00458C */   lw        $a1, 0x1C($v0)
     /* 25A308 0035A188 2D304000 */  daddu      $a2, $v0, $zero
     /* 25A30C 0035A18C 14C880A3 */  sb         $zero, %gp_rel(D_00667A04)($gp)

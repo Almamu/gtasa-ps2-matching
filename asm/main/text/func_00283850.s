@@ -182,7 +182,7 @@ glabel func_00283850
     /* 183C28 00283AA8 B409918F */  lw         $s1, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 183C2C 00283AAC 01000224 */  addiu      $v0, $zero, 0x1
     /* 183C30 00283AB0 25002012 */  beqz       $s1, .L00283B48
-    /* 183C34 00283AB4 9C0982A3 */   sb        $v0, %gp_rel(D_0066BB8C)($gp)
+    /* 183C34 00283AB4 9C0982A3 */   sb        $v0, %gp_rel(bForceProcessControl__6CWorld)($gp)
   .L00283AB8:
     /* 183C38 00283AB8 0000308E */  lw         $s0, 0x0($s1)
     /* 183C3C 00283ABC 1C000292 */  lbu        $v0, 0x1C($s0)
@@ -226,7 +226,7 @@ glabel func_00283850
   .L00283B48:
     /* 183CC8 00283B48 B809908F */  lw         $s0, %gp_rel(ms_listObjectsWithControlCode__6CWorld)($gp)
     /* 183CCC 00283B4C 0A000012 */  beqz       $s0, .L00283B78
-    /* 183CD0 00283B50 9C0980A3 */   sb        $zero, %gp_rel(D_0066BB8C)($gp)
+    /* 183CD0 00283B50 9C0980A3 */   sb        $zero, %gp_rel(bForceProcessControl__6CWorld)($gp)
     /* 183CD4 00283B54 00000000 */  nop
   .L00283B58:
     /* 183CD8 00283B58 0000048E */  lw         $a0, 0x0($s0)
