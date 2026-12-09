@@ -303,7 +303,7 @@ glabel func_00890040
     /* 2AF0 00890470 3CD20D0C */  jal        RpSkinGetNumBones
     /* 2AF4 00890474 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AF8 00890478 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2AFC 0089047C 42D20D0C */  jal        func_00374908
+    /* 2AFC 0089047C 42D20D0C */  jal        RpSkinGetSkinToBoneMatrices
     /* 2B00 00890480 2D804000 */   daddu     $s0, $v0, $zero
     /* 2B04 00890484 9801A68F */  lw         $a2, 0x198($sp)
     /* 2B08 00890488 2D202002 */  daddu      $a0, $s1, $zero

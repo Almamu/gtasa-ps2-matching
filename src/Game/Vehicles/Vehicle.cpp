@@ -316,8 +316,8 @@ CVehicle::CVehicle(UInt8 CreatedBy)
     m_nVehicleFlags.bLightsOn = false;
     m_nVehicleFlags.bFreebies = true;
     m_nVehicleFlags.bIsVan = false;
+    m_nVehicleFlags.bIsBig = false;  // ahead of bIsBus on the PS2 (1672d0)
     m_nVehicleFlags.bIsBus = false;
-    m_nVehicleFlags.bIsBig = false;
     m_nVehicleFlags.bLowVehicle = false;
     m_nVehicleFlags.bComedyControls = false;
     m_nVehicleFlags.bWarnedPeds = false;
@@ -367,7 +367,7 @@ CVehicle::CVehicle(UInt8 CreatedBy)
     m_nVehicleFlags.bHasBeenResprayed = false;
     m_nVehicleFlags.bUseCarCheats = false;
     m_nVehicleFlags.bDontSetColourWhenRemapping = false;
-    m_nVehicleFlags.bUnknown59 = false;
+    // the PS2 leaves bUnknown59 alone
 
     CCarCtrl::UpdateCarCount(this, false);
 
@@ -2394,6 +2394,8 @@ bool8 CVehicle::CarHasRoof() const
     return true;
 }
 
+// inlined into FlyingControl on the PS2 (16c9f0)
+#pragma auto_inline on
 float CVehicle::HeightAboveCeiling(float Height, eFlightModel nType)
 {
     if (nType == FLIGHTMODEL_RCPLANE || nType == FLIGHTMODEL_RCHELI)
@@ -2414,6 +2416,7 @@ float CVehicle::HeightAboveCeiling(float Height, eFlightModel nType)
         return Height - 800.0f;
     }
 }
+#pragma auto_inline reset
 
 // PC's differs from Android's in many statements, read off the asm (ch11, free3, asm20, mA, f6d and earlier notes in
 // git history): the Dodo's fRudderForceMag is DotProduct(vecRudderArm, vecAirSpeed) on the copy just made, and its lift

@@ -32,7 +32,7 @@ glabel func_003C2228
     /* 2C23F0 003C2270 0F020012 */  beqz       $s0, .L003C2AB0
     /* 2C23F4 003C2274 0C00778C */   lw        $s7, 0xC($v1)
     /* 2C23F8 003C2278 0400128E */  lw         $s2, 0x4($s0)
-    /* 2C23FC 003C227C 42D20D0C */  jal        func_00374908
+    /* 2C23FC 003C227C 42D20D0C */  jal        RpSkinGetSkinToBoneMatrices
     /* 2C2400 003C2280 0800118E */   lw        $s1, 0x8($s0)
     /* 2C2404 003C2284 0000038E */  lw         $v1, 0x0($s0)
     /* 2C2408 003C2288 2DB04000 */  daddu      $s6, $v0, $zero
@@ -45,7 +45,7 @@ glabel func_003C2228
     /* 2C2424 003C22A4 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2C2428 003C22A8 4C00A0AF */   sw        $zero, 0x4C($sp)
     /* 2C242C 003C22AC 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2C2430 003C22B0 EAD20C0C */  jal        func_00334BA8
+    /* 2C2430 003C22B0 EAD20C0C */  jal        RwMatrixInvert
     /* 2C2434 003C22B4 2D20A003 */   daddu     $a0, $sp, $zero
     /* 2C2438 003C22B8 A102401A */  blez       $s2, .L003C2D40
     /* 2C243C 003C22BC 23101200 */   negu      $v0, $s2
@@ -507,7 +507,7 @@ glabel func_003C2228
     /* 2C2B40 003C29C0 8C00A0AF */   sw        $zero, 0x8C($sp)
     /* 2C2B44 003C29C4 8000B027 */  addiu      $s0, $sp, 0x80
     /* 2C2B48 003C29C8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2C2B4C 003C29CC EAD20C0C */  jal        func_00334BA8
+    /* 2C2B4C 003C29CC EAD20C0C */  jal        RwMatrixInvert
     /* 2C2B50 003C29D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C2B54 003C29D4 40000324 */  addiu      $v1, $zero, 0x40
     /* 2C2B58 003C29D8 18084302 */  mult       $at, $s2, $v1

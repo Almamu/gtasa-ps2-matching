@@ -158,6 +158,8 @@ bool CAnimBlendNode::NextKeyFrame()
     return hasLooped;
 }
 
+// inlined into FindKeyFrame on the PS2 (no caller calls it)
+#pragma auto_inline on
 void CAnimBlendNode::CalcDeltas()
 {
     if (m_pSequence->IsFlagSet(ABS_FLAG_HASROTATION))
@@ -169,6 +171,7 @@ void CAnimBlendNode::CalcDeltas()
                   &m_fOOSinTheta);
     }
 }
+#pragma auto_inline reset
 
 void CAnimBlendNode::GetCurrentTranslation(CVector &translation, float partialScale)
 {

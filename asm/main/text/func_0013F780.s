@@ -646,7 +646,7 @@ glabel Render__14CWeaponEffectsFv
     /* 402A8 00140128 4C00A1E7 */  swc1       $f1, 0x4C($sp)
     /* 402AC 0014012C C60B0046 */  mov.s      $f15, $f1
     /* 402B0 00140130 5400A0E7 */  swc1       $f0, 0x54($sp)
-    /* 402B4 00140134 4C78040C */  jal        func_0011E130
+    /* 402B4 00140134 4C78040C */  jal        RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
     /* 402B8 00140138 46040046 */   mov.s     $f17, $f0
     /* 402BC 0014013C 049B86C7 */  lwc1       $f6, %gp_rel(D_00664CF4)($gp)
     /* 402C0 00140140 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
@@ -715,7 +715,7 @@ glabel Render__14CWeaponEffectsFv
     /* 403BC 0014023C 00908944 */  mtc1       $t1, $f18
     /* 403C0 00140240 00988244 */  mtc1       $v0, $f19
     /* 403C4 00140244 00006690 */  lbu        $a2, 0x0($v1)
-    /* 403C8 00140248 4C78040C */  jal        func_0011E130
+    /* 403C8 00140248 4C78040C */  jal        RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
     /* 403CC 0014024C 2D40E000 */   daddu     $t0, $a3, $zero
     /* 403D0 00140250 4B020010 */  b          .L00140B80
     /* 403D4 00140254 00000000 */   nop
@@ -1091,7 +1091,7 @@ glabel Render__14CWeaponEffectsFv
     /* 4098C 0014080C 5000B0C7 */  lwc1       $f16, 0x50($sp)
     /* 40990 00140810 5400B1C7 */  lwc1       $f17, 0x54($sp)
     /* 40994 00140814 861B0046 */  mov.s      $f14, $f3
-    /* 40998 00140818 4C78040C */  jal        func_0011E130
+    /* 40998 00140818 4C78040C */  jal        RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
     /* 4099C 0014081C C60B0046 */   mov.s     $f15, $f1
     /* 409A0 00140820 4000A8C7 */  lwc1       $f8, 0x40($sp)
     /* 409A4 00140824 4040023C */  lui        $v0, (0x40400000 >> 16)
@@ -1177,7 +1177,7 @@ glabel Render__14CWeaponEffectsFv
     /* 40AE4 00140964 5400B1C7 */  lwc1       $f17, 0x54($sp)
     /* 40AE8 00140968 A000B2C7 */  lwc1       $f18, 0xA0($sp)
     /* 40AEC 0014096C 00988344 */  mtc1       $v1, $f19
-    /* 40AF0 00140970 4C78040C */  jal        func_0011E130
+    /* 40AF0 00140970 4C78040C */  jal        RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
     /* 40AF4 00140974 FF000724 */   addiu     $a3, $zero, 0xFF
     /* 40AF8 00140978 01001026 */  addiu      $s0, $s0, 0x1
     /* 40AFC 0014097C 00000000 */  nop

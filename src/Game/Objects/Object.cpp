@@ -978,6 +978,8 @@ void CObject::ProcessSamSiteBehaviour()
 }
 
 
+// inlined into ProcessTrainCrossingBehaviour on the PS2 (1b4300)
+#pragma auto_inline on
 void CObject::SetMatrixForTrainCrossing(CMatrix *pMatr, float Angle)
 {
     CVector TempForward = CrossProduct(CVector(0.0f, 0.0f, 1.0f), pMatr->GetRight());
@@ -991,6 +993,7 @@ void CObject::SetMatrixForTrainCrossing(CMatrix *pMatr, float Angle)
     pMatr->yy = Forward.y;
     pMatr->zy = Forward.z;
 }
+#pragma auto_inline reset
 
 void CObject::ProcessTrainCrossingBehaviour()
 {

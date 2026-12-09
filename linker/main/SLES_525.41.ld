@@ -59484,6 +59484,7 @@ SECTIONS
         build/asm/main/data/bss/D_00685924.bss.s.o(.bss);
         build/asm/main/data/bss/D_00685928.bss.s.o(.bss);
         build/asm/main/data/bss/D_0068592C.bss.s.o(.bss);
+        build/asm/main/data/bss/D_00685940.bss.s.o(.bss);
         build/asm/main/data/bss/D_00685C68.bss.s.o(.bss);
         build/asm/main/data/bss/D_00685C70.bss.s.o(.bss);
         build/asm/main/data/bss/D_00685C80.bss.s.o(.bss);
@@ -63178,6 +63179,7 @@ SECTIONS
         build/asm/main/data/bss/D_0086A390.bss.s.o(.bss);
         build/asm/main/data/bss/D_0086A570.bss.s.o(.bss);
         build/asm/main/data/bss/D_0086A750.bss.s.o(.bss);
+        build/asm/main/data/bss/D_0086A930.bss.s.o(.bss);
         build/asm/main/data/bss/D_0086A940.bss.s.o(.bss);
         build/asm/main/data/bss/D_0086A944.bss.s.o(.bss);
         build/asm/main/data/bss/D_0086A948.bss.s.o(.bss);

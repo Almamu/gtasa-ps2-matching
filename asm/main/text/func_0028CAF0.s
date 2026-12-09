@@ -41,7 +41,7 @@ glabel func_0028CAF0
     /* 18CCDC 0028CB5C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 18CCE0 0028CB60 2D20A002 */  daddu      $a0, $s5, $zero
     /* 18CCE4 0028CB64 0400028E */  lw         $v0, 0x4($s0)
-    /* 18CCE8 0028CB68 EAD20C0C */  jal        func_00334BA8
+    /* 18CCE8 0028CB68 EAD20C0C */  jal        RwMatrixInvert
     /* 18CCEC 0028CB6C 10004524 */   addiu     $a1, $v0, 0x10
     /* 18CCF0 0028CB70 6000123C */  lui        $s2, %hi(m_pColNodeInfos__13CPedModelInfo)
     /* 18CCF4 0028CB74 2D980000 */  daddu      $s3, $zero, $zero

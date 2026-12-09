@@ -34,7 +34,7 @@ glabel func_0029BDA0
     /* 19BF70 0029BDF0 01006330 */  andi       $v1, $v1, 0x1
     /* 19BF74 0029BDF4 04006214 */  bne        $v1, $v0, .L0029BE08
     /* 19BF78 0029BDF8 00000000 */   nop
-    /* 19BF7C 0029BDFC 10760A0C */  jal        func_0029D840
+    /* 19BF7C 0029BDFC 10760A0C */  jal        ProcessFire__5CFireFv
     /* 19BF80 0029BE00 00000000 */   nop
     /* 19BF84 0029BE04 00000000 */  nop
   .L0029BE08:

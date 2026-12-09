@@ -340,6 +340,8 @@ void CEscalators::AddOne(const CVector &Point1, const CVector &Point2, const CVe
 }
 
 // StepMatrix.xz is stored between yx and xy, as the original schedules it.
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor here
 void CEscalator::AddThisOne(const CVector &ArgPoint1, const CVector &ArgPoint2, const CVector &ArgPoint3,
                             const CVector &ArgPoint4, bool ArgGoingDown, CEntity *pOwner)
 {
@@ -391,8 +393,9 @@ void CEscalator::AddThisOne(const CVector &ArgPoint1, const CVector &ArgPoint2, 
     SpriteSize = (Point1 - SpriteCenter).Magnitude();
 
     pOwnerEntity = pOwner;
-    REGREF(pOwner, &pOwnerEntity);
+    REGREF(pOwnerEntity, &pOwnerEntity);  // read back (2e1ee4)
 }
+#pragma pop
 
 void CEscalator::Update()
 {

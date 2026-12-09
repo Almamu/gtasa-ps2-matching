@@ -50,7 +50,7 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CA70 0028C8F0 2D500000 */   daddu     $t2, $zero, $zero
     /* 18CA74 0028C8F4 0400028E */  lw         $v0, 0x4($s0)
     /* 18CA78 0028C8F8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 18CA7C 0028C8FC EAD20C0C */  jal        func_00334BA8
+    /* 18CA7C 0028C8FC EAD20C0C */  jal        RwMatrixInvert
     /* 18CA80 0028C900 10004524 */   addiu     $a1, $v0, 0x10
     /* 18CA84 0028C904 2C00E28E */  lw         $v0, 0x2C($s7)
     /* 18CA88 0028C908 6000113C */  lui        $s1, %hi(m_pColNodeInfos__13CPedModelInfo)

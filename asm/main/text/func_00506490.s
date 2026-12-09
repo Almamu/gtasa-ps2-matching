@@ -19,7 +19,7 @@ glabel func_00506490
     /* 406628 005064A8 0400448C */   lw        $a0, 0x4($v0)
     /* 40662C 005064AC 8600043C */  lui        $a0, %hi(D_008646E0)
     /* 406630 005064B0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 406634 005064B4 EAD20C0C */  jal        func_00334BA8
+    /* 406634 005064B4 EAD20C0C */  jal        RwMatrixInvert
     /* 406638 005064B8 E0468424 */   addiu     $a0, $a0, %lo(D_008646E0)
     /* 40663C 005064BC D000828F */  lw         $v0, %gp_rel(pDirect)($gp)
     /* 406640 005064C0 8600103C */  lui        $s0, %hi(D_00864720)
@@ -43,13 +43,13 @@ glabel func_00506490
     /* 406688 00506508 7015848F */   lw        $a0, %gp_rel(D_0066C760)($gp)
     /* 40668C 0050650C 8600043C */  lui        $a0, %hi(D_00864730)
     /* 406690 00506510 2D284000 */  daddu      $a1, $v0, $zero
-    /* 406694 00506514 EAD20C0C */  jal        func_00334BA8
+    /* 406694 00506514 EAD20C0C */  jal        RwMatrixInvert
     /* 406698 00506518 30478424 */   addiu     $a0, $a0, %lo(D_00864730)
     /* 40669C 0050651C 4CFE0C0C */  jal        RwFrameGetLTM
     /* 4066A0 00506520 8015848F */   lw        $a0, %gp_rel(D_0066C770)($gp)
     /* 4066A4 00506524 8600043C */  lui        $a0, %hi(D_00864770)
     /* 4066A8 00506528 2D284000 */  daddu      $a1, $v0, $zero
-    /* 4066AC 0050652C EAD20C0C */  jal        func_00334BA8
+    /* 4066AC 0050652C EAD20C0C */  jal        RwMatrixInvert
     /* 4066B0 00506530 70478424 */   addiu     $a0, $a0, %lo(D_00864770)
     /* 4066B4 00506534 1000BFDF */  ld         $ra, 0x10($sp)
     /* 4066B8 00506538 0000B07B */  lq         $s0, 0x0($sp)

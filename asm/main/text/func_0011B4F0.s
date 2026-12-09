@@ -114,7 +114,7 @@ glabel CastShadowEntityXYZ__8CShadowsFP7CEntityP7CVectorffffsUcUcUcffPP10CPolyBu
     /* 1B800 0011B680 F001A527 */   addiu     $a1, $sp, 0x1F0
     /* 1B804 0011B684 A001B527 */  addiu      $s5, $sp, 0x1A0
     /* 1B808 0011B688 3002A527 */  addiu      $a1, $sp, 0x230
-    /* 1B80C 0011B68C EAD20C0C */  jal        func_00334BA8
+    /* 1B80C 0011B68C EAD20C0C */  jal        RwMatrixInvert
     /* 1B810 0011B690 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1B814 0011B694 0000058E */  lw         $a1, 0x0($s0)
     /* 1B818 0011B698 00BF023C */  lui        $v0, (0xBF000000 >> 16)
@@ -164,7 +164,7 @@ glabel CastShadowEntityXYZ__8CShadowsFP7CEntityP7CVectorffffsUcUcUcffPP10CPolyBu
     /* 1B8C4 0011B744 D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1B8C8 0011B748 5001A527 */   addiu     $a1, $sp, 0x150
     /* 1B8CC 0011B74C 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 1B8D0 0011B750 EAD20C0C */  jal        func_00334BA8
+    /* 1B8D0 0011B750 EAD20C0C */  jal        RwMatrixInvert
     /* 1B8D4 0011B754 5001A527 */   addiu     $a1, $sp, 0x150
     /* 1B8D8 0011B758 480023C6 */  lwc1       $f3, 0x48($s1)
     /* 1B8DC 0011B75C 8C3F023C */  lui        $v0, (0x3F8CCCCD >> 16)

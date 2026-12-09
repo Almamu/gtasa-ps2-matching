@@ -36,7 +36,7 @@ glabel func_00391FF8
     /* 2921D4 00392054 2D804000 */  daddu      $s0, $v0, $zero
     /* 2921D8 00392058 1000A427 */  addiu      $a0, $sp, 0x10
     /* 2921DC 0039205C 2DF08000 */  daddu      $fp, $a0, $zero
-    /* 2921E0 00392060 EAD20C0C */  jal        func_00334BA8
+    /* 2921E0 00392060 EAD20C0C */  jal        RwMatrixInvert
     /* 2921E4 00392064 2D280002 */   daddu     $a1, $s0, $zero
     /* 2921E8 00392068 0C00038E */  lw         $v1, 0xC($s0)
     /* 2921EC 0039206C 03000224 */  addiu      $v0, $zero, 0x3

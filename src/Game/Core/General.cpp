@@ -12,6 +12,8 @@ float CGeneral::GetAngleBetweenPoints(float fX1, float fY1, float fX2, float fY2
     return GetRadianAngleBetweenPoints(fX1, fY1, fX2, fY2) * (180.0f / PI);
 }
 
+// inlined into GetNodeHeadingFromVector on the PS2 (245450)
+#pragma auto_inline on
 float CGeneral::GetRadianAngleBetweenPoints(float fX1, float fY1, float fX2, float fY2)
 {
     float fReturnAngle;
@@ -40,6 +42,7 @@ float CGeneral::GetRadianAngleBetweenPoints(float fX1, float fY1, float fX2, flo
 
     return fReturnAngle;
 }
+#pragma auto_inline reset
 
 float CGeneral::LimitAngle(float fLimitAngle)
 {
@@ -140,7 +143,8 @@ uint16 CGeneral::GetNodeHeadingFromVector(float x, float y)
     if (fHeading < 0.0f)
         fHeading += TWOPI;
 
-    fHeading = TWOPI - fHeading + PI / 8.0f;
+    fHeading = TWOPI - fHeading;  // two statements on the PS2 (245580)
+    fHeading += PI / 8.0f;
 
     if (fHeading >= TWOPI)
         fHeading -= TWOPI;

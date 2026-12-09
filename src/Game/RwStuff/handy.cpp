@@ -78,6 +78,8 @@ RpAtomic *GetFirstAtomicCallback(RpAtomic *pAtomic, void *pData)
     return NULL;
 }
 
+// inlined into SkinGetBonePositionsToTable on the PS2 (110e20)
+#pragma auto_inline on
 RpAtomic *GetFirstAtomic(RpClump *pClump)
 {
     RpAtomic *pAtomic = NULL;
@@ -85,6 +87,7 @@ RpAtomic *GetFirstAtomic(RpClump *pClump)
     RpClumpForAllAtomics(pClump, GetFirstAtomicCallback, &pAtomic);
     return pAtomic;
 }
+#pragma auto_inline reset
 
 RpAtomic *Get2DEffectAtomicCallback(RpAtomic *pAtomic, void *pData)
 {
@@ -261,6 +264,8 @@ static RpAtomic *GetSkinHierarchy(RpAtomic *pAtomic, void *data)
     return NULL;
 }
 
+// inlined into SkinGetBonePositionsToTable on the PS2 (110e20)
+#pragma auto_inline on
 RpHAnimHierarchy *GetAnimHierarchyFromSkinClump(RpClump *pClump)
 {
     RpHAnimHierarchy *pHierarchy = NULL;
@@ -268,6 +273,7 @@ RpHAnimHierarchy *GetAnimHierarchyFromSkinClump(RpClump *pClump)
     RpClumpForAllAtomics(pClump, GetSkinHierarchy, &pHierarchy);
     return pHierarchy;
 }
+#pragma auto_inline reset
 
 // libGTASA DWARF: handy.cpp:462 (was frameGetHAnimHierarchyCB, the label's name)
 // Inlined on the PS2: GetAnimHierarchyFromFrame has this one's first level (0x110D10 calls RpHAnimFrameGetHierarchy
@@ -308,6 +314,8 @@ RpHAnimHierarchy *GetAnimHierarchyFromClump(RpClump *pClump)
 }
 #pragma auto_inline reset
 
+// inlined into SkinGetBonePositionsToTable on the PS2 (110e20)
+#pragma auto_inline on
 static void SkinGetSkinToBoneMatrix(RwMatrix *target, RpSkin *pSkin, RwInt32 index)
 {
     const RwMatrix *const SkinToBoneMatrices = RpSkinGetSkinToBoneMatrices(pSkin);
@@ -323,6 +331,7 @@ static void SkinGetBoneToSkinMatrix(RwMatrix *target, RpSkin *pSkin, RwInt32 ind
 
     RwMatrixInvert(target, &SkinToBone);
 }
+#pragma auto_inline reset
 
 struct _boneTranslation
 {
@@ -401,6 +410,9 @@ void SkinSetBonePositions(RpClump *pClump)
     }
 }
 
+// the PS2 inlines the matrices' copies here too (110e20)
+#pragma push
+#pragma inline_depth(8)
 void SkinGetBonePositionsToTable(RpClump *pClump, RwV3d *TransTable)
 {
     if (TransTable == NULL)
@@ -441,6 +453,7 @@ void SkinGetBonePositionsToTable(RpClump *pClump, RwV3d *TransTable)
             parentIndex = currentIndex;
     }
 }
+#pragma pop
 
 RpAtomic *AtomicRemoveAnimFromSkinCB(RpAtomic *pAtomic, void *data)
 {

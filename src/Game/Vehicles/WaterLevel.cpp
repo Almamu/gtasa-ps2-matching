@@ -1891,6 +1891,8 @@ void CWaterLevel::RenderFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 
     RenderFlatWaterTriangle_OneLayer(X1, Y1, P1, X2, Y2, P2, X3, Y3, P3, WATERLAYER_SECOND);
 }
 
+// inlined into RenderWaterTriangle on the PS2 (no caller calls it)
+#pragma auto_inline on
 void CWaterLevel::RenderFlatWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
                                                    Int32 X3, Int32 Y3, CRenPar P3, Int32 WaterLayer)
 {
@@ -1961,6 +1963,7 @@ void CWaterLevel::RenderFlatWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRenPar P
     TempBufferVerticesStored += WATER_TRI_VERTICES;
     TempBufferIndicesStored += WATER_TRI_INDICES;
 }
+#pragma auto_inline reset
 
 // PC draws the second layer too, counts the polys as triangles and splits at a whole number of polys; the visibility
 // test's locals are at function level, as libGTASA's DWARF has them (3315-3318). SplitWaterRectangleAlongYLine's

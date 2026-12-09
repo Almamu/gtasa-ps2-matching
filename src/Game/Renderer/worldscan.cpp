@@ -11,10 +11,13 @@ Int32 NumExtraBlocks;
 Int32 ExtraBlocksX[MAX_EXTRA_BLOCKS];
 Int32 ExtraBlocksY[MAX_EXTRA_BLOCKS];
 
+// inlined into ScanWorld on the PS2 (no caller calls it)
+#pragma auto_inline on
 float CalcNewDeltaVal(RwV2d *pStartPoint, RwV2d *pEndPoint)
 {
     return (pEndPoint->x - pStartPoint->x) / (pEndPoint->y - pStartPoint->y);
 }
+#pragma auto_inline reset
 
 // Matched (asm13, 2026-11-16) with brackets round the i == iHighestY arm's Floor argument (was FAKEMATCH #2749): the
 // bracket's pseudo-instruction stops that arm's sunk match at its fsub, so the outer else's two arms merge first and

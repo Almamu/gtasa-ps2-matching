@@ -210,19 +210,20 @@ public:
         Mission = MISSION_NONE;
         TempAction = TEMPACT_NONE;
         CruiseSpeed = AUTOPILOT_DEFAULT_CRUISE_SPEED;
-        ActualSpeed = CruiseSpeed;
-        SlowingDownForCar = false;
-        SlowingDownForPed = false;
+        // the PS2's order (CVehicle's constructor, 166fd0): the speed as a literal, SlowingDownForCar from
+        // SlowingDownForPed (read back), and bDontGoAgainstTraffic and bWarnTargetEntity in each other's places
+        ActualSpeed = (float)AUTOPILOT_DEFAULT_CRUISE_SPEED;
+        SlowingDownForCar = SlowingDownForPed = false;
         NumPathNodes = 0;
         pTargetEntity = NULL;
         LastTimeMoving = LastTimeNotStuck = CTimer::GetTimeInMilliseconds();
         bAlwaysInFastLane = false;
         bAlwaysInSlowLane = false;
+        bDontGoAgainstTraffic = false;
         SpeedFromNodes = 0;
         SpeedMultiplier = 1.0f;
         RecordingNumber = -1;
         NumTimesWantingToChangeNodes = 0;
-        bWarnTargetEntity = false;
         AISwitchToStraightLineDistance = AUTOPILOT_DEFAULT_SWITCH_DISTANCE;
         LastTimeWeStartedTempActReverse = 0;
         WhatToTryForReverse = 0;
@@ -231,7 +232,7 @@ public:
         FollowCarDistance = AUTOPILOT_DEFAULT_FOLLOW_CAR_DISTANCE;
         TargetReachedDist = AUTOPILOT_DEFAULT_TARGET_REACHED_DIST;
         Diversion = 0;
-        bDontGoAgainstTraffic = false;
+        bWarnTargetEntity = false;
         bLeaveAfterAWhile = false;
         bWaitForValidNodes = false;
         bCarHasToReverseFirst = false;

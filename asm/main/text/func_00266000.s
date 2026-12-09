@@ -20,7 +20,7 @@ glabel func_00266000
     /* 16619C 0026601C 6000063C */   lui       $a2, %hi(D_005FA5B8)
     /* 1661A0 00266020 2D204000 */  daddu      $a0, $v0, $zero
     /* 1661A4 00266024 60EA0534 */  ori        $a1, $zero, 0xEA60
-    /* 1661A8 00266028 8C99090C */  jal        func_00266630
+    /* 1661A8 00266028 8C99090C */  jal        __ct__48CPool_LT_18CPtrNodeSingleLink_CM_18CPtrNodeSingleLink_GT_FiPCc
     /* 1661AC 0026602C B8A5C624 */   addiu     $a2, $a2, %lo(D_005FA5B8)
   .L00266030:
     /* 1661B0 00266030 1C0882AF */  sw         $v0, %gp_rel(ms_pPtrNodeSingleLinkPool__6CPools)($gp)
@@ -40,7 +40,7 @@ glabel func_00266000
     /* 1661E4 00266064 6000063C */   lui       $a2, %hi(D_005FA5D8)
     /* 1661E8 00266068 2D204000 */  daddu      $a0, $v0, $zero
     /* 1661EC 0026606C F4010524 */  addiu      $a1, $zero, 0x1F4
-    /* 1661F0 00266070 149A090C */  jal        func_00266850
+    /* 1661F0 00266070 149A090C */  jal        __ct__40CPool_LT_14CEntryInfoNode_CM_14CEntryInfoNode_GT_FiPCc
     /* 1661F4 00266074 D8A5C624 */   addiu     $a2, $a2, %lo(D_005FA5D8)
   .L00266078:
     /* 1661F8 00266078 240882AF */  sw         $v0, %gp_rel(ms_pEntryInfoNodePool__6CPools)($gp)
@@ -49,7 +49,7 @@ glabel func_00266000
     /* 166204 00266084 04004010 */  beqz       $v0, .L00266098
     /* 166208 00266088 2D204000 */   daddu     $a0, $v0, $zero
     /* 16620C 0026608C 4A000524 */  addiu      $a1, $zero, 0x4A
-    /* 166210 00266090 589A090C */  jal        func_00266960
+    /* 166210 00266090 589A090C */  jal        __ct__21CPool_LT_4CPed_CM_7CCopPed_GT_FiPCc
     /* 166214 00266094 60B18627 */   addiu     $a2, $gp, %gp_rel(D_00666350)
   .L00266098:
     /* 166218 00266098 280882AF */  sw         $v0, %gp_rel(ms_pPedPool__6CPools)($gp)
@@ -59,7 +59,7 @@ glabel func_00266000
     /* 166228 002660A8 6000063C */   lui       $a2, %hi(D_005FA5E8)
     /* 16622C 002660AC 2D204000 */  daddu      $a0, $v0, $zero
     /* 166230 002660B0 46000524 */  addiu      $a1, $zero, 0x46
-    /* 166234 002660B4 9C9A090C */  jal        func_00266A70
+    /* 166234 002660B4 9C9A090C */  jal        __ct__23CPool_LT_8CVehicle_CM_5CHeli_GT_FiPCc
     /* 166238 002660B8 E8A5C624 */   addiu     $a2, $a2, %lo(D_005FA5E8)
   .L002660BC:
     /* 16623C 002660BC 2C0882AF */  sw         $v0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
@@ -78,7 +78,7 @@ glabel func_00266000
     /* 16626C 002660EC 04004010 */  beqz       $v0, .L00266100
     /* 166270 002660F0 2D204000 */   daddu     $a0, $v0, $zero
     /* 166274 002660F4 FA000524 */  addiu      $a1, $zero, 0xFA
-    /* 166278 002660F8 289B090C */  jal        func_00266CA0
+    /* 166278 002660F8 289B090C */  jal        __ct__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FiPCc
     /* 16627C 002660FC 68B18627 */   addiu     $a2, $gp, %gp_rel(D_00666358)
   .L00266100:
     /* 166280 00266100 340882AF */  sw         $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
@@ -97,7 +97,7 @@ glabel func_00266000
     /* 1662B0 00266130 6000063C */   lui       $a2, %hi(D_005FA608)
     /* 1662B4 00266134 2D204000 */  daddu      $a0, $v0, $zero
     /* 1662B8 00266138 A6270524 */  addiu      $a1, $zero, 0x27A6
-    /* 1662BC 0026613C B09B090C */  jal        func_00266EC0
+    /* 1662BC 0026613C B09B090C */  jal        __ct__28CPool_LT_9CColModel_CM_9CColModel_GT_FiPCc
     /* 1662C0 00266140 08A6C624 */   addiu     $a2, $a2, %lo(D_005FA608)
   .L00266144:
     /* 1662C4 00266144 3C0882AF */  sw         $v0, %gp_rel(ms_pColModelPool__6CPools)($gp)
@@ -106,7 +106,7 @@ glabel func_00266000
     /* 1662D0 00266150 04004010 */  beqz       $v0, .L00266164
     /* 1662D4 00266154 2D204000 */   daddu     $a0, $v0, $zero
     /* 1662D8 00266158 C2010524 */  addiu      $a1, $zero, 0x1C2
-    /* 1662DC 0026615C 189C090C */  jal        func_00267060
+    /* 1662DC 0026615C 189C090C */  jal        __ct__20CPool_LT_5CTask_CM_A128_c_GT_FiPCc
     /* 1662E0 00266160 78B18627 */   addiu     $a2, $gp, %gp_rel(D_00666368)
   .L00266164:
     /* 1662E4 00266164 400882AF */  sw         $v0, %gp_rel(ms_pTaskPool__6CPools)($gp)
@@ -115,7 +115,7 @@ glabel func_00266000
     /* 1662F0 00266170 04004010 */  beqz       $v0, .L00266184
     /* 1662F4 00266174 2D204000 */   daddu     $a0, $v0, $zero
     /* 1662F8 00266178 C8000524 */  addiu      $a1, $zero, 0xC8
-    /* 1662FC 0026617C 809C090C */  jal        func_00267200
+    /* 1662FC 0026617C 809C090C */  jal        __ct__20CPool_LT_6CEvent_CM_A68_c_GT_FiPCc
     /* 166300 00266180 80B18627 */   addiu     $a2, $gp, %gp_rel(D_00666370)
   .L00266184:
     /* 166304 00266184 440882AF */  sw         $v0, %gp_rel(ms_pEventPool__6CPools)($gp)
@@ -125,7 +125,7 @@ glabel func_00266000
     /* 166314 00266194 6000063C */   lui       $a2, %hi(D_005FA618)
     /* 166318 00266198 2D204000 */  daddu      $a0, $v0, $zero
     /* 16631C 0026619C 40000524 */  addiu      $a1, $zero, 0x40
-    /* 166320 002661A0 C49C090C */  jal        func_00267310
+    /* 166320 002661A0 C49C090C */  jal        __ct__34CPool_LT_11CPointRoute_CM_11CPointRoute_GT_FiPCc
     /* 166324 002661A4 18A6C624 */   addiu     $a2, $a2, %lo(D_005FA618)
   .L002661A8:
     /* 166328 002661A8 480882AF */  sw         $v0, %gp_rel(ms_pPointRoutePool__6CPools)($gp)
@@ -135,7 +135,7 @@ glabel func_00266000
     /* 166338 002661B8 6000063C */   lui       $a2, %hi(D_005FA628)
     /* 16633C 002661BC 2D204000 */  daddu      $a0, $v0, $zero
     /* 166340 002661C0 20000524 */  addiu      $a1, $zero, 0x20
-    /* 166344 002661C4 0C9D090C */  jal        func_00267430
+    /* 166344 002661C4 0C9D090C */  jal        __ct__36CPool_LT_12CPatrolRoute_CM_12CPatrolRoute_GT_FiPCc
     /* 166348 002661C8 28A6C624 */   addiu     $a2, $a2, %lo(D_005FA628)
   .L002661CC:
     /* 16634C 002661CC 4C0882AF */  sw         $v0, %gp_rel(ms_pPatrolRoutePool__6CPools)($gp)
@@ -145,7 +145,7 @@ glabel func_00266000
     /* 16635C 002661DC 6000063C */   lui       $a2, %hi(D_005FA638)
     /* 166360 002661E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 166364 002661E4 40000524 */  addiu      $a1, $zero, 0x40
-    /* 166368 002661E8 549D090C */  jal        func_00267550
+    /* 166368 002661E8 549D090C */  jal        __ct__32CPool_LT_10CNodeRoute_CM_10CNodeRoute_GT_FiPCc
     /* 16636C 002661EC 38A6C624 */   addiu     $a2, $a2, %lo(D_005FA638)
   .L002661F0:
     /* 166370 002661F0 500882AF */  sw         $v0, %gp_rel(ms_pNodeRoutePool__6CPools)($gp)
@@ -155,7 +155,7 @@ glabel func_00266000
     /* 166380 00266200 6000063C */   lui       $a2, %hi(D_005FA648)
     /* 166384 00266204 2D204000 */  daddu      $a0, $v0, $zero
     /* 166388 00266208 10000524 */  addiu      $a1, $zero, 0x10
-    /* 16638C 0026620C 989D090C */  jal        func_00267660
+    /* 16638C 0026620C 989D090C */  jal        __ct__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FiPCc
     /* 166390 00266210 48A6C624 */   addiu     $a2, $a2, %lo(D_005FA648)
   .L00266214:
     /* 166394 00266214 8C98090C */  jal        func_00266230

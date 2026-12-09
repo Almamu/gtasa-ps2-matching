@@ -70,7 +70,7 @@ glabel func_00398948
   .L00398A20:
     /* 298BA0 00398A20 1000B027 */  addiu      $s0, $sp, 0x10
     /* 298BA4 00398A24 0400258E */  lw         $a1, 0x4($s1)
-    /* 298BA8 00398A28 EAD20C0C */  jal        func_00334BA8
+    /* 298BA8 00398A28 EAD20C0C */  jal        RwMatrixInvert
     /* 298BAC 00398A2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 298BB0 00398A30 0800258E */  lw         $a1, 0x8($s1)
     /* 298BB4 00398A34 2D200002 */  daddu      $a0, $s0, $zero

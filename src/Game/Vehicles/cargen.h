@@ -55,8 +55,8 @@ public:
 // boat's and of any other's, and how far inside that range a low-priority one doesn't generate (all scaled by
 // TheCamera.GenerationDistMultiplier but the first). Real names unknown: Android has the literals
 #define CARGEN_MAX_HEIGHT_DIFF 50.0f  // real name unknown
-#define CARGEN_BOAT_RANGE 240.0f  // real name unknown
-#define CARGEN_RANGE 160.0f  // real name unknown
+#define CARGEN_BOAT_RANGE 165.0f  // real name unknown; PC 240 (the PS2's, 2961f0)
+#define CARGEN_RANGE 110.0f  // real name unknown; PC 160 (the PS2's, 296620)
 #define CARGEN_LOW_PRIORITY_MARGIN 20.0f  // real name unknown
 // DoInternalProcessing: a tractor or combine by day drives off along the nearest road node within this distance, at
 // this cruise speed; CheckForBlockage looks at this many objects; CreateCarGenerator takes the vehicle models from

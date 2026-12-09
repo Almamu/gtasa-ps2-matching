@@ -2712,6 +2712,8 @@ void CWorld::FindNearestObjectOfTypeSectorList(Int32 ModelIndex, CPtrList &list,
     }
 }
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines ProcessVerticalLineSector here
 float CWorld::FindGroundZForCoord(float x, float y)
 {
     CVector TestCoors;
@@ -2726,12 +2728,15 @@ float CWorld::FindGroundZForCoord(float x, float y)
     ReturnValue = ProcessVerticalLine(TestCoors, WORLD_LINE_TEST_BOTTOM_Z, TestColPoint, TestEntity, true, false, false,
                                       false, true, false, NULL);
 
-    if (ReturnValue == false)
+    if (!ReturnValue)  // a branch on the inlined test, no bool (the PS2's, 286c58)
         return WORLD_DEFAULT_GROUND_Z;
 
     return TestColPoint.GetPosition().z;
 }
+#pragma pop
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines ProcessVerticalLineSector here
 float CWorld::FindGroundZFor3DCoord(float x, float y, float z, bool *pBool, CEntity **ppEnt)
 {
     CVector TestCoors;
@@ -2746,7 +2751,7 @@ float CWorld::FindGroundZFor3DCoord(float x, float y, float z, bool *pBool, CEnt
     ReturnValue = ProcessVerticalLine(TestCoors, WORLD_LINE_TEST_BOTTOM_Z, TestColPoint, TestEntity, true, false, false,
                                       false, false, false, NULL);
 
-    if (ReturnValue == false)
+    if (!ReturnValue)  // a branch on the inlined test, no bool (the PS2's, 286c58)
     {
         if (pBool)
             *pBool = false;
@@ -2763,6 +2768,7 @@ float CWorld::FindGroundZFor3DCoord(float x, float y, float z, bool *pBool, CEnt
         return TestColPoint.GetPosition().z;
     }
 }
+#pragma pop
 
 // Up from the point: the first surface above it. PC prints when there's nowhere to put the answer
 float CWorld::FindRoofZFor3DCoord(float x, float y, float z, bool *pBool)

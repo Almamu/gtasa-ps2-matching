@@ -23892,6 +23892,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x00685924, name: bss/D_00685924 }
       - { start: 0x56b400, type: bss, vram: 0x00685928, name: bss/D_00685928 }
       - { start: 0x56b400, type: bss, vram: 0x0068592C, name: bss/D_0068592C }
+      - { start: 0x56b400, type: bss, vram: 0x00685940, name: bss/D_00685940 }
       - { start: 0x56b400, type: bss, vram: 0x00685C68, name: bss/D_00685C68 }
       - { start: 0x56b400, type: bss, vram: 0x00685C70, name: bss/D_00685C70 }
       - { start: 0x56b400, type: bss, vram: 0x00685C80, name: bss/D_00685C80 }
@@ -27586,6 +27587,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x0086A390, name: bss/D_0086A390 }
       - { start: 0x56b400, type: bss, vram: 0x0086A570, name: bss/D_0086A570 }
       - { start: 0x56b400, type: bss, vram: 0x0086A750, name: bss/D_0086A750 }
+      - { start: 0x56b400, type: bss, vram: 0x0086A930, name: bss/D_0086A930 }
       - { start: 0x56b400, type: bss, vram: 0x0086A940, name: bss/D_0086A940 }
       - { start: 0x56b400, type: bss, vram: 0x0086A944, name: bss/D_0086A944 }
       - { start: 0x56b400, type: bss, vram: 0x0086A948, name: bss/D_0086A948 }

@@ -11,7 +11,7 @@ nonmatching func_0027DE40, 0x2C
 
 glabel func_0027DE40
     /* 17DFC0 0027DE40 880980A3 */  sb         $zero, %gp_rel(D_0066BB78)($gp)
-    /* 17DFC4 0027DE44 8C0980A3 */  sb         $zero, %gp_rel(D_0066BB7C)($gp)
+    /* 17DFC4 0027DE44 8C0980A3 */  sb         $zero, %gp_rel(bNoMoreCollisionTorque__6CWorld)($gp)
     /* 17DFC8 0027DE48 900980A3 */  sb         $zero, %gp_rel(bIncludeDeadPeds__6CWorld)($gp)
     /* 17DFCC 0027DE4C 940980A3 */  sb         $zero, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 17DFD0 0027DE50 980980A3 */  sb         $zero, %gp_rel(bIncludeBikers__6CWorld)($gp)

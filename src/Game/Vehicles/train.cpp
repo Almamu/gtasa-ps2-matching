@@ -1085,6 +1085,8 @@ Int32 CTrain::FindClosestTrackNode(CVector Coors, Int32 *pTrackType)
 }
 
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor here
 void CTrain::FindPositionOnTrackFromCoors()
 {
     Int32 TrackNode, OtherTrackNode;
@@ -1117,12 +1119,12 @@ void CTrain::FindPositionOnTrackFromCoors()
                                       DistAlongSegment;
                 float WagonLength = CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMax.y -
                                     CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMin.y;
-                PositionOnTrack += WagonLength * -0.5f;
+                PositionOnTrack -= WagonLength * 0.5f;  // the PS2 subtracts half (2ba538)
                 if (PositionOnTrack < 0.0f)
                     PositionOnTrack += TotalLengthOfTrack[TrainType];
 
                 LinearSpeed = m_vecMoveSpeed.Magnitude();
-                bool bDir = (DotProduct(m_vecMoveSpeed, Coors2 - Coors1) > 0.0f);
+                bool bDir = (DotProduct(GetMoveSpeed(), Coors2 - Coors1) > 0.0f);  // the accessor: its pointer (2ba52c)
                 // `^`, where Android has `==`: the original's `xor dl, al` comes only from it (`==`, `!=`, `!a == !b`, a bool
                 // or int copy of either side, either side first, an empty arm, a ternary all give `cmp`)
                 if (!(m_nTrainFlags.bDirection ^ bDir))
@@ -1138,6 +1140,7 @@ void CTrain::FindPositionOnTrackFromCoors()
         }
     }
 }
+#pragma pop
 
 CTrain *CTrain::FindNearestTrain(CVector Coors, bool bOnlyEngine)
 {

@@ -403,9 +403,9 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
             aRopes[C].ID = ID;
             aRopes[C].aCoors[0] = Coors;
             aRopes[C].aSpeeds[0] = CVector(0.0f, 0.0f, 0.0f);
+            aRopes[C].bWeightInRope = false;  // first on the PS2 (3ab2f4)
             aRopes[C].bUpdatedThisFrame = true;
             aRopes[C].FixedAtNode = ArgFixedAtNode;
-            aRopes[C].bWeightInRope = false;
             aRopes[C].bSitOnGround = bArgSitOnGround;
             aRopes[C].GroundHeight = 0.0f;
             aRopes[C].m_pWinchHookObject = NULL;
@@ -417,7 +417,7 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
             aRopes[C].m_WinchDisabled = 0;
             aRopes[C].pConnectedTo = pArgConnectedTo;
             aRopes[C].RopeType = ArgRopeType;
-            if (pArgConnectedTo)
+            if (aRopes[C].pConnectedTo)  // the member, read back (3ab398)
                 REGREF(aRopes[C].pConnectedTo, (CEntity **)&aRopes[C].pConnectedTo);
             if (bKeepAliveForAWhile)
                 aRopes[C].TimeToBeKeptAliveTill = CTimer::GetTimeInMilliseconds() + LifeTime;
@@ -431,8 +431,11 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
                 aRopes[C].m_SegmentLength = 50.0f / 31.0f;
                 break;
             case ROPETYPE_CRANEBUILDINGSITE:
-            case ROPETYPE_CRANEQUARRY:
             case ROPETYPE_CRANELASVEGAS:
+                aRopes[C].m_RopeLength = 68.0f;
+                aRopes[C].m_SegmentLength = 68.0f / 31.0f;
+                break;
+            case ROPETYPE_CRANEQUARRY:  // a case of its own on the PS2 (3ab498)
                 aRopes[C].m_RopeLength = 68.0f;
                 aRopes[C].m_SegmentLength = 68.0f / 31.0f;
                 break;
@@ -457,6 +460,11 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
                     aRopes[C].aCoors[Point] =
                         aRopes[C].aCoors[Point - 1] - CVector(0.0f, 0.0f, aRopes[C].m_SegmentLength);
                 break;
+            // empty cases: the jump table's first four entries (6506c0)
+            case ROPETYPE_NONE:
+            case ROPETYPE_WINCHMAGNET:
+            case ROPETYPE_WINCHPEOPLEPICKUP:
+            case ROPETYPE_RCHELI:
             default:
                 for (Point = 1; Point < ROPE_NUM_POINTS; Point++)
                 {

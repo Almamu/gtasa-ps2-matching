@@ -62,6 +62,8 @@ void CWaterCannon::Init()
     m_AEWaterCannonAudioEntity.Initialise(this);
 }
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor here
 void CWaterCannon::Update_OncePerFrame(Int16 StreamNumber)
 {
     Int16 i, Point;
@@ -81,11 +83,12 @@ void CWaterCannon::Update_OncePerFrame(Int16 StreamNumber)
         }
     }
 
-    for (i = 0; i < NUM_WATERCANNON_POINTS; i++)
+    // Point here too: the PS2's registers (301e70)
+    for (Point = 0; Point < NUM_WATERCANNON_POINTS; Point++)
     {
-        if (aPointsUsed[i])
+        if (aPointsUsed[Point])
         {
-            gFireManager.ExtinguishPointWithWater(aPoints[i], WATERCANNON_EXTINGUISH_RADIUS,
+            gFireManager.ExtinguishPointWithWater(aPoints[Point], WATERCANNON_EXTINGUISH_RADIUS,
                                                   WATERCANNON_EXTINGUISH_STRENGTH);
         }
     }
@@ -103,6 +106,7 @@ void CWaterCannon::Update_OncePerFrame(Int16 StreamNumber)
 
     ID = 0;
 }
+#pragma pop
 
 void CWaterCannon::Update_NewInput(CVector *pCoors, CVector *pSpeed)
 {

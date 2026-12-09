@@ -143,8 +143,10 @@ void CAnimBlendHierarchy::RemoveAnimSequences()
 
 void CAnimBlendHierarchy::Uncompress()
 {
+    // the PS2's counts the uncompressed data under memory id 4, as CAnimManager::UncompressAnimation does (10c818)
+    CMemoryMgr::PushMemId(4);
+    uint8 *pHeader = GetSequenceBlock();  // first on the PS2
     uint8 *pNewBlock = AllocSequenceBlock(false);
-    uint8 *pHeader = GetSequenceBlock();
 
     for (int32 i = 0; i < m_NumSequences; i++)
     {
@@ -155,6 +157,7 @@ void CAnimBlendHierarchy::Uncompress()
     if (pHeader)
         CMemoryMgr::Free(pHeader);
 
+    CMemoryMgr::PopMemId();
     m_bIsCompressed = false;
 
     if (m_fTotalTime == 0.0f)
@@ -181,8 +184,13 @@ void CAnimBlendHierarchy::CompressKeyframes()
 
 void CAnimBlendHierarchy::RemoveUncompressedData()
 {
+    // the PS2's memory ids: 3 for the animations loaded with the game, 13 for those of an animation block (10cad0)
+    if (m_animBlock == 0)
+        CMemoryMgr::PushMemId(3);
+    else
+        CMemoryMgr::PushMemId(13);
+    uint8 *pHeader = GetSequenceBlock();  // first on the PS2
     uint8 *pNewBlock = AllocSequenceBlock(true);
-    uint8 *pHeader = GetSequenceBlock();
 
     for (int32 i = 0; i < m_NumSequences; i++)
     {
@@ -193,6 +201,7 @@ void CAnimBlendHierarchy::RemoveUncompressedData()
     if (pHeader)
         CMemoryMgr::Free(pHeader);
 
+    CMemoryMgr::PopMemId();
     m_bIsCompressed = true;
 }
 

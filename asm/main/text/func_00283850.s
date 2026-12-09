@@ -244,7 +244,7 @@ glabel func_00283850
     /* 183D04 00283B84 01000524 */   addiu     $a1, $zero, 0x1
     /* 183D08 00283B88 B409918F */  lw         $s1, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 183D0C 00283B8C 1E002012 */  beqz       $s1, .L00283C08
-    /* 183D10 00283B90 8C0980A3 */   sb        $zero, %gp_rel(D_0066BB7C)($gp)
+    /* 183D10 00283B90 8C0980A3 */   sb        $zero, %gp_rel(bNoMoreCollisionTorque__6CWorld)($gp)
     /* 183D14 00283B94 00000000 */  nop
   .L00283B98:
     /* 183D18 00283B98 0000308E */  lw         $s0, 0x0($s1)
@@ -280,7 +280,7 @@ glabel func_00283850
     /* 183D84 00283C04 00000000 */   nop
   .L00283C08:
     /* 183D88 00283C08 01000224 */  addiu      $v0, $zero, 0x1
-    /* 183D8C 00283C0C 8C0982A3 */  sb         $v0, %gp_rel(D_0066BB7C)($gp)
+    /* 183D8C 00283C0C 8C0982A3 */  sb         $v0, %gp_rel(bNoMoreCollisionTorque__6CWorld)($gp)
     /* 183D90 00283C10 2D900000 */  daddu      $s2, $zero, $zero
     /* 183D94 00283C14 00000000 */  nop
   .L00283C18:

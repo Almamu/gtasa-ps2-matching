@@ -138,7 +138,7 @@ void CTimer::UpdateVariables(float timeElapsed)
     if (ms_fTimeStepNonClipped < TIMER_MIN_TIME_STEP && !m_UserPause && !m_CodePause && !CSpecialFX::bSnapShotActive)
         ms_fTimeStepNonClipped = TIMER_MIN_TIME_STEP;
 
-    ms_fOldTimeStep = ms_fTimeStep;
+    // no ms_fOldTimeStep here on the PS2 (27b84c)
     SetTimeStep(CMaths::Min(ms_fTimeStepNonClipped, TIMER_MAX_TIME_STEP));
 }
 

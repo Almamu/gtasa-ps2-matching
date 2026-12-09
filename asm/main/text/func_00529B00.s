@@ -53,7 +53,7 @@ glabel func_00529B00
     /* 429D14 00529B94 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 429D18 00529B98 13008310 */  beq        $a0, $v1, .L00529BE8
     /* 429D1C 00529B9C 2D284000 */   daddu     $a1, $v0, $zero
-    /* 429D20 00529BA0 EAD20C0C */  jal        func_00334BA8
+    /* 429D20 00529BA0 EAD20C0C */  jal        RwMatrixInvert
     /* 429D24 00529BA4 6000A427 */   addiu     $a0, $sp, 0x60
     /* 429D28 00529BA8 05000012 */  beqz       $s0, .L00529BC0
     /* 429D2C 00529BAC 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_00529B00
   .L00529BE8:
     /* 429D68 00529BE8 8700043C */  lui        $a0, %hi(D_0086BE00)
     /* 429D6C 00529BEC 2D284000 */  daddu      $a1, $v0, $zero
-    /* 429D70 00529BF0 EAD20C0C */  jal        func_00334BA8
+    /* 429D70 00529BF0 EAD20C0C */  jal        RwMatrixInvert
     /* 429D74 00529BF4 00BE8424 */   addiu     $a0, $a0, %lo(D_0086BE00)
   .L00529BF8:
     /* 429D78 00529BF8 8700013C */  lui        $at, %hi(D_0086BE0C)

@@ -13,7 +13,7 @@ glabel func_00511B20
     /* 411CA0 00511B20 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 411CA4 00511B24 2000BFFF */  sd         $ra, 0x20($sp)
     /* 411CA8 00511B28 1000B17F */  sq         $s1, 0x10($sp)
-    /* 411CAC 00511B2C E45A140C */  jal        func_00516B90
+    /* 411CAC 00511B2C E45A140C */  jal        HeatHazeFXInit__12CPostEffectsFv
     /* 411CB0 00511B30 0000B07F */   sq        $s0, 0x0($sp)
     /* 411CB4 00511B34 F449140C */  jal        func_005127D0
     /* 411CB8 00511B38 00000000 */   nop

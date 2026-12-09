@@ -7,11 +7,11 @@
 #define TIMER_STEPS_PER_SECOND 50.0f  // real name unknown
 
 // UpdateVariables: a time step's milliseconds (GetCyclesPerFrame's frame too), the most a frame adds to the clipped
-// clock (ms), the unclipped step's least (unless paused) and the time step's most (60 ms); and SetTimeStep's least,
-// a pause's. Real names unknown: Android has the literals
+// clock (ms), the unclipped step's least (unless paused) and the time step's most (60 ms); and PC's SetTimeStep's
+// least, a pause's. Real names unknown: Android has the literals
 #define TIMER_MS_PER_STEP 20.0f  // real name unknown
 #define TIMER_MAX_FRAME_MS 300  // real name unknown
-#define TIMER_MIN_TIME_STEP 0.01f  // real name unknown
+#define TIMER_MIN_TIME_STEP 0.5f  // real name unknown; PC 0.01 (the PS2's, 27b808)
 #define TIMER_MAX_TIME_STEP 3.0f  // real name unknown
 #define TIMER_LEAST_TIME_STEP 0.00001f  // real name unknown
 // The numbers left bare in this header (#4452) are the milliseconds a second, as Android has them
@@ -80,14 +80,9 @@ public:
     static void SetTimeScale(float fTimeScale) { ms_fTimeScale = fTimeScale; }
     // libGTASA's place (Timer.h:90), after GetTimeScale and ahead of SetTimeStep (#4475)
     static float GetTimeStep() { return ms_fTimeStep; }
-    // PC's: Android's `timeStep > 0.00001f ? timeStep : 0.00001f` stores either arm with an integer mov, where
-    // CPhysical::ApplySpeed and ProcessCollision pick the value on the x87 stack and store it once (#6)
-    static void SetTimeStep(float timeStep)
-    {
-        if (timeStep <= TIMER_LEAST_TIME_STEP)
-            timeStep = TIMER_LEAST_TIME_STEP;
-        ms_fTimeStep = timeStep;
-    }
+    // the PS2's has no least (PC's and Android's keep it at TIMER_LEAST_TIME_STEP): CPhysical::ApplySpeed stores the
+    // step as it is (24d1c0), and so does CTimer::UpdateVariables (27b6b0)
+    static void SetTimeStep(float timeStep) { ms_fTimeStep = timeStep; }
     static float GetTimeStepNonClipped() { return ms_fTimeStepNonClipped; }
     static float GetTimeStepInSeconds() { return (ms_fTimeStep / TIMER_STEPS_PER_SECOND); }
     static float GetTimeStepInSecondsNonClipped() { return (ms_fTimeStepNonClipped / TIMER_STEPS_PER_SECOND); }

@@ -24,7 +24,7 @@ glabel func_00254540
     /* 1546EC 0025456C FE170200 */  dsrl32     $v0, $v0, 31
     /* 1546F0 00254570 03004010 */  beqz       $v0, .L00254580
     /* 1546F4 00254574 2D80E000 */   daddu     $s0, $a3, $zero
-    /* 1546F8 00254578 BC3F090C */  jal        func_0024FEF0
+    /* 1546F8 00254578 BC3F090C */  jal        ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 1546FC 0025457C 00000000 */   nop
   .L00254580:
     /* 154700 00254580 1400428E */  lw         $v0, 0x14($s2)

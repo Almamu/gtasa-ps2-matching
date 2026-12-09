@@ -302,7 +302,7 @@ glabel func_003C2ED8
     /* 2C3470 003C32F0 0A0062A4 */   sh        $v0, 0xA($v1)
     /* 2C3474 003C32F4 2D804000 */  daddu      $s0, $v0, $zero
     /* 2C3478 003C32F8 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 2C347C 003C32FC EAD20C0C */  jal        func_00334BA8
+    /* 2C347C 003C32FC EAD20C0C */  jal        RwMatrixInvert
     /* 2C3480 003C3300 2D280002 */   daddu     $a1, $s0, $zero
     /* 2C3484 003C3304 0C00038E */  lw         $v1, 0xC($s0)
     /* 2C3488 003C3308 03000224 */  addiu      $v0, $zero, 0x3

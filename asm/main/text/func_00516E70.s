@@ -241,7 +241,7 @@ glabel func_00516E70
     /* 417368 005171E8 06050046 */  mov.s      $f20, $f0
     /* 41736C 005171EC 00000000 */  nop
   .L005171F0:
-    /* 417370 005171F0 E45A140C */  jal        func_00516B90
+    /* 417370 005171F0 E45A140C */  jal        HeatHazeFXInit__12CPostEffectsFv
     /* 417374 005171F4 00000000 */   nop
     /* 417378 005171F8 086C0D0C */  jal        func_0035B020
     /* 41737C 005171FC 00000000 */   nop
@@ -518,7 +518,7 @@ glabel func_00516E70
     /* 4177A4 00517624 01008424 */  addiu      $a0, $a0, 0x1
     /* 4177A8 00517628 B01684A7 */  sh         $a0, %gp_rel(D_0066C8A0)($gp)
     /* 4177AC 0051762C 1000867E */  sq         $a2, 0x10($s4)
-    /* 4177B0 00517630 2CD480C7 */  lwc1       $f0, %gp_rel(D_0066861C)($gp)
+    /* 4177B0 00517630 2CD480C7 */  lwc1       $f0, %gp_rel(m_HeatHazeFXIntensity__12CPostEffects)($gp)
     /* 4177B4 00517634 B0168487 */  lh         $a0, %gp_rel(D_0066C8A0)($gp)
     /* 4177B8 00517638 20009426 */  addiu      $s4, $s4, 0x20
     /* 4177BC 0051763C 20008046 */  cvt.s.w    $f0, $f0
@@ -543,15 +543,15 @@ glabel func_00516E70
     /* 417808 00517688 56010324 */  addiu      $v1, $zero, 0x156
     /* 41780C 0051768C 891B8370 */  pcpyld     $v1, $a0, $v1
     /* 417810 00517690 1000837E */  sq         $v1, 0x10($s4)
-    /* 417814 00517694 38D4838F */  lw         $v1, %gp_rel(D_00668628)($gp)
+    /* 417814 00517694 38D4838F */  lw         $v1, %gp_rel(m_HeatHazeFXScanSizeX__12CPostEffects)($gp)
     /* 417818 00517698 20009426 */  addiu      $s4, $s4, 0x20
     /* 41781C 0051769C B0168487 */  lh         $a0, %gp_rel(D_0066C8A0)($gp)
     /* 417820 005176A0 8001A3AF */  sw         $v1, 0x180($sp)
-    /* 417824 005176A4 3CD4838F */  lw         $v1, %gp_rel(D_0066862C)($gp)
+    /* 417824 005176A4 3CD4838F */  lw         $v1, %gp_rel(m_HeatHazeFXScanSizeY__12CPostEffects)($gp)
     /* 417828 005176A8 7001A3AF */  sw         $v1, 0x170($sp)
-    /* 41782C 005176AC 40D4838F */  lw         $v1, %gp_rel(D_00668630)($gp)
+    /* 41782C 005176AC 40D4838F */  lw         $v1, %gp_rel(m_HeatHazeFXRenderSizeX__12CPostEffects)($gp)
     /* 417830 005176B0 6001A3AF */  sw         $v1, 0x160($sp)
-    /* 417834 005176B4 44D4838F */  lw         $v1, %gp_rel(D_00668634)($gp)
+    /* 417834 005176B4 44D4838F */  lw         $v1, %gp_rel(m_HeatHazeFXRenderSizeY__12CPostEffects)($gp)
     /* 417838 005176B8 5001A3AF */  sw         $v1, 0x150($sp)
     /* 41783C 005176BC 01008324 */  addiu      $v1, $a0, 0x1
     /* 417840 005176C0 B01683A7 */  sh         $v1, %gp_rel(D_0066C8A0)($gp)
@@ -581,7 +581,7 @@ glabel func_00516E70
   .L00517718:
     /* 417898 00517718 0000F38E */  lw         $s3, 0x0($s7)
     /* 41789C 0051771C 0000158E */  lw         $s5, 0x0($s0)
-    /* 4178A0 00517720 3C16838F */  lw         $v1, %gp_rel(D_0066C82C)($gp)
+    /* 4178A0 00517720 3C16838F */  lw         $v1, %gp_rel(m_HeatHazeFXRandomShift__12CPostEffects)($gp)
     /* 4178A4 00517724 C000A3AF */  sw         $v1, 0xC0($sp)
     /* 4178A8 00517728 4001A38F */  lw         $v1, 0x140($sp)
     /* 4178AC 0051772C 23906302 */  subu       $s2, $s3, $v1
@@ -604,7 +604,7 @@ glabel func_00516E70
     /* 4178F0 00517770 00008244 */  mtc1       $v0, $f0
     /* 4178F4 00517774 00000000 */  nop
     /* 4178F8 00517778 43080046 */  div.s      $f1, $f1, $f0
-    /* 4178FC 0051777C 3C16828F */  lw         $v0, %gp_rel(D_0066C82C)($gp)
+    /* 4178FC 0051777C 3C16828F */  lw         $v0, %gp_rel(m_HeatHazeFXRandomShift__12CPostEffects)($gp)
     /* 417900 00517780 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 417904 00517784 B000A28F */  lw         $v0, 0xB0($sp)
     /* 417908 00517788 23100200 */  negu       $v0, $v0
@@ -771,9 +771,9 @@ glabel func_00516E70
     /* 417B78 005179F8 0000E2AE */  sw         $v0, 0x0($s7)
     /* 417B7C 005179FC D000A28F */  lw         $v0, 0xD0($sp)
     /* 417B80 00517A00 000002AE */  sw         $v0, 0x0($s0)
-    /* 417B84 00517A04 30D4918F */  lw         $s1, %gp_rel(D_00668620)($gp)
+    /* 417B84 00517A04 30D4918F */  lw         $s1, %gp_rel(m_HeatHazeFXSpeedMin__12CPostEffects)($gp)
     /* 417B88 00517A08 D240150C */  jal        rand
-    /* 417B8C 00517A0C 34D4928F */   lw        $s2, %gp_rel(D_00668624)($gp)
+    /* 417B8C 00517A0C 34D4928F */   lw        $s2, %gp_rel(m_HeatHazeFXSpeedMax__12CPostEffects)($gp)
     /* 417B90 00517A10 FFFF4430 */  andi       $a0, $v0, 0xFFFF
     /* 417B94 00517A14 23185102 */  subu       $v1, $s2, $s1
     /* 417B98 00517A18 00088444 */  mtc1       $a0, $f1

@@ -1112,7 +1112,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15A988 0025A808 7002A0C7 */  lwc1       $f0, 0x270($sp)
     /* 15A98C 0025A80C 00080046 */  add.s      $f0, $f1, $f0
     /* 15A990 0025A810 580080E6 */  swc1       $f0, 0x58($s4)
-    /* 15A994 0025A814 8C098293 */  lbu        $v0, %gp_rel(D_0066BB7C)($gp)
+    /* 15A994 0025A814 8C098293 */  lbu        $v0, %gp_rel(bNoMoreCollisionTorque__6CWorld)($gp)
     /* 15A998 0025A818 69004014 */  bnez       $v0, .L0025A9C0
     /* 15A99C 0025A81C 00000000 */   nop
     /* 15A9A0 0025A820 36008292 */  lbu        $v0, 0x36($s4)

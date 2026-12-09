@@ -484,6 +484,8 @@ void CStreaming::UpdateForAnimViewer()
     sprintf(gString, "Requested %d, memory size %dK\n", ms_numModelsRequested, 2 * ms_memoryUsed);
 }
 
+// inlined into ProcessLoadingChannel on the PS2 (no caller calls it)
+#pragma auto_inline on
 void CStreaming::RetryLoadFile(int32 ch)
 {
     int32 cdStreamStatus;
@@ -528,6 +530,7 @@ void CStreaming::RetryLoadFile(int32 ch)
 
     CLoadingScreen::Continue();
 }
+#pragma auto_inline reset
 
 int32 CStreaming::GetDiscInDrive()
 {

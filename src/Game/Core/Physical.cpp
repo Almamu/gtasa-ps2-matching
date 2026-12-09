@@ -91,7 +91,7 @@ CPhysical::CPhysical()
     m_fMass = 1.0f;
     m_fTurnMass = 1.0f;
     m_fMassMultiplier = 1.0f;
-    m_fAirResistance = 0.1f;
+    // the PS2 leaves m_fAirResistance alone (24b730)
 
     m_vecMoveSpeed = CVector(0.0f, 0.0f, 0.0f);
     m_vecTurnSpeed = CVector(0.0f, 0.0f, 0.0f);
@@ -110,7 +110,9 @@ CPhysical::CPhysical()
         m_aCollisionRecordPtrs[loop] = NULL;
     }
 
-    // before the impulse here, where Android has it after the vectors: the original stores it right after the loop
+    // the flags in the PS2's order (24b730), which sets bFlyer twice
+    m_nPhysicalFlags.bHalfSpeedCollision = false;
+    m_nPhysicalFlags.bForceHitReturnFalse = false;
     m_nDamagedPieceType = 0;
     m_fDamageImpulseMagnitude = 0.0f;
     m_pDamageEntity = NULL;
@@ -131,26 +133,25 @@ CPhysical::CPhysical()
     m_nPhysicalFlags.bHangingPhysics = false;
     m_nPhysicalFlags.bPoolBallPhysics = false;
     m_nPhysicalFlags.bIsInWater = false;
-    m_nPhysicalFlags.bCollidedThisFrame = false;
-    m_nPhysicalFlags.bUnFreezable = false;
     m_nPhysicalFlags.bTrainForceCol = false;
     m_nPhysicalFlags.bSkipLineCol = false;
-    m_nPhysicalFlags.bCoorsFrozenByScript = false;
-    m_nPhysicalFlags.bDontLoadCollision = false;
-    m_nPhysicalFlags.bHalfSpeedCollision = false;
     m_fTrueDistanceTravelled = 0.0f;
-    m_nPhysicalFlags.bForceHitReturnFalse = false;
+    m_nPhysicalFlags.bCollidedThisFrame = false;
+    m_nPhysicalFlags.bIgnoresExplosions = false;
     m_nPhysicalFlags.bNotDamagedByBullets = false;
     m_nPhysicalFlags.bNotDamagedByFlames = false;
     m_nPhysicalFlags.bNotDamagedByCollisions = false;
     m_nPhysicalFlags.bNotDamagedByMelee = false;
     m_nPhysicalFlags.bOnlyDamagedByPlayer = false;
-    m_nPhysicalFlags.bIgnoresExplosions = false;
     m_nPhysicalFlags.bFlyer = false;
     m_nPhysicalFlags.bNeverGoStatic = false;
     m_nPhysicalFlags.bUsingSpecialColModel = false;
     m_nPhysicalFlags.bForceFullWaterCheck = false;
     m_nPhysicalFlags.bUsesCollisionRecords = false;
+    m_nPhysicalFlags.bUnFreezable = false;
+    m_nPhysicalFlags.bCoorsFrozenByScript = false;
+    m_nPhysicalFlags.bDontLoadCollision = false;
+    m_nPhysicalFlags.bFlyer = false;
     m_nPhysicalFlags.bRenderScorched = false;
     m_nPhysicalFlags.bDoorHitEndStop = false;
     m_nPhysicalFlags.bCarriedByRope = false;
@@ -318,6 +319,8 @@ void CPhysical::SetDamagedPieceRecord(float fImpulseMagnitude, CEntity *pEntity,
     }
 }
 
+// inlined into every caller in this file on the PS2 (PositionAttachedEntity, ApplyCollision: none calls it)
+#pragma auto_inline on
 void CPhysical::ApplyMoveForce(CVector vecForce)
 {
     if (m_nPhysicalFlags.bDoorPhysics || m_nPhysicalFlags.bHangingPhysics)
@@ -329,6 +332,7 @@ void CPhysical::ApplyMoveForce(CVector vecForce)
     vecForce /= m_fMass;
     m_vecMoveSpeed += vecForce;
 }
+#pragma auto_inline reset
 
 void CPhysical::ApplyTurnForce(CVector vecForce, CVector vecOffset)
 {
@@ -382,6 +386,8 @@ void CPhysical::ApplyForce(CVector vecForce, CVector vecOffset, bool bValidTorqu
     }
 }
 
+// inlined into ApplySpringDampening (257710) and ApplyFriction (2582b0) on the PS2
+#pragma auto_inline on
 CVector CPhysical::GetSpeed(CVector vecOffset)
 {
     CVector vecCOM(0.0f, 0.0f, 0.0f);
@@ -390,7 +396,10 @@ CVector CPhysical::GetSpeed(CVector vecOffset)
 
     return CrossProduct(m_vecTurnSpeed + m_vecTurnFriction, vecOffset - vecCOM) + m_vecMoveSpeed + m_vecMoveFriction;
 }
+#pragma auto_inline reset
 
+// inlined into ApplySpeed on the PS2 (24cf30)
+#pragma auto_inline on
 void CPhysical::ApplyMoveSpeed()
 {
     if (m_nPhysicalFlags.bCoorsFrozenByScript || m_nPhysicalFlags.bDoorPhysics)
@@ -404,6 +413,7 @@ void CPhysical::ApplyMoveSpeed()
         GetMatrix().tz += m_vecMoveSpeed.z * CTimer::GetTimeStep();
     }
 }
+#pragma auto_inline reset
 
 void CPhysical::ApplyTurnSpeed()
 {
@@ -455,6 +465,8 @@ void CPhysical::ApplyGravity()
     }
 }
 
+// inlined into ApplyFriction (2582b0) on the PS2
+#pragma auto_inline on
 void CPhysical::ApplyFrictionMoveForce(CVector vecForce)
 {
     if (m_nPhysicalFlags.bDoorPhysics || m_nPhysicalFlags.bHangingPhysics)
@@ -466,6 +478,7 @@ void CPhysical::ApplyFrictionMoveForce(CVector vecForce)
     vecForce /= m_fMass;
     m_vecMoveFriction += vecForce;
 }
+#pragma auto_inline reset
 
 void CPhysical::ApplyFrictionTurnForce(CVector vecForce, CVector vecOffset)
 {
@@ -1965,7 +1978,9 @@ void CPhysical::PositionAttachedEntity()
             }
             else if (m_pAttachToEntity->GetModelIndex() == MODEL_FORKLIFT)
             {
-                if (pParentCar->m_nSuspensionHydraulics == 0 && pParentCar->m_nOldSuspensionHydraulics != 0)
+                // against the current value, as the dumper's test (the PS2's beq, 25e95c)
+                if (pParentCar->m_nSuspensionHydraulics == 0 &&
+                    pParentCar->m_nSuspensionHydraulics != pParentCar->m_nOldSuspensionHydraulics)
                     bForceDetach = true;
                 else if (GetDamageImpulseMagnitude() > FORKLIFT_DETACH_OBJECT_IMPULSE * m_fMass && GetDamageEntity() &&
                          GetDamageEntity()->GetIsTypeBuilding())
@@ -2025,7 +2040,7 @@ void CPhysical::PositionAttachedEntity()
             vecDelta *= 2.0f / vecDelta.Magnitude();
 
         CVector vecNewVel = vecDelta / CMaths::Max(1.0f, CTimer::GetTimeStep());
-        vecDelta = vecNewVel - m_vecMoveSpeed;
+        vecDelta = vecNewVel - GetMoveSpeed();  // the accessor: its pointer (25f10c)
         SetMoveSpeed(vecNewVel);
 
         vecDelta *= -m_fMass;
@@ -2054,8 +2069,8 @@ void CPhysical::PositionAttachedEntity()
             else if (fHeadingDiff < -HANGING_ATTACH_APPLY_TURNSPEED_CAP)
                 fHeadingDiff = -HANGING_ATTACH_APPLY_TURNSPEED_CAP;
 
-            // grouped: the original multiplies the heading by the tweak first, then by the mass
-            m_vecTurnSpeed.z += m_fMass * (fHeadingDiff * HANGING_ATTACH_APPLY_TURNSPEED_MULT);
+            // the PS2 multiplies the heading by the mass first, then by the tweak (25f414)
+            m_vecTurnSpeed.z += fHeadingDiff * m_fMass * HANGING_ATTACH_APPLY_TURNSPEED_MULT;
         }
     }
     else if (m_pAttachToEntity->GetIsTypeVehicle() || m_pAttachToEntity->GetIsTypeObject())
@@ -2182,8 +2197,11 @@ void CPhysical::ApplySpeed()
                 {
                     // the cushion as the ball's first touch for the pool script (see SetDamagedPieceRecord)
                     AudioEngine.ReportMissionAudioEvent(SOUND_POOL_HIT_CUSHION, (CObject *)this);
-                    ((CObject *)this)->LastDamagedWeaponType =
-                        ((CObject *)this)->LastDamagedWeaponType == -1 ? WEAPONTYPE_FALL : WEAPONTYPE_RUNOVERBYCAR;
+                    // an if/else on the PS2, each arm its own store (24d6d0)
+                    if (((CObject *)this)->LastDamagedWeaponType == -1)
+                        ((CObject *)this)->LastDamagedWeaponType = WEAPONTYPE_FALL;
+                    else
+                        ((CObject *)this)->LastDamagedWeaponType = WEAPONTYPE_RUNOVERBYCAR;
                 }
             }
         }

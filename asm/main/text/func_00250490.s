@@ -322,7 +322,7 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 150A90 00250910 2D208002 */   daddu     $a0, $s4, $zero
     /* 150A94 00250914 2D286002 */  daddu      $a1, $s3, $zero
     /* 150A98 00250918 2D304002 */  daddu      $a2, $s2, $zero
-    /* 150A9C 0025091C BC3F090C */  jal        func_0024FEF0
+    /* 150A9C 0025091C BC3F090C */  jal        ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 150AA0 00250920 2D382002 */   daddu     $a3, $s1, $zero
     /* 150AA4 00250924 9A0B0010 */  b          .L00253790
     /* 150AA8 00250928 00000000 */   nop
@@ -450,7 +450,7 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 150C70 00250AF0 2D208002 */  daddu      $a0, $s4, $zero
     /* 150C74 00250AF4 2D286002 */  daddu      $a1, $s3, $zero
     /* 150C78 00250AF8 2D304002 */  daddu      $a2, $s2, $zero
-    /* 150C7C 00250AFC BC3F090C */  jal        func_0024FEF0
+    /* 150C7C 00250AFC BC3F090C */  jal        ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 150C80 00250B00 2D382002 */   daddu     $a3, $s1, $zero
     /* 150C84 00250B04 220B0010 */  b          .L00253790
     /* 150C88 00250B08 00000000 */   nop
@@ -650,7 +650,7 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 150F80 00250E00 2D208002 */  daddu      $a0, $s4, $zero
     /* 150F84 00250E04 2D286002 */  daddu      $a1, $s3, $zero
     /* 150F88 00250E08 2D304002 */  daddu      $a2, $s2, $zero
-    /* 150F8C 00250E0C BC3F090C */  jal        func_0024FEF0
+    /* 150F8C 00250E0C BC3F090C */  jal        ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 150F90 00250E10 2D382002 */   daddu     $a3, $s1, $zero
     /* 150F94 00250E14 5E0A0010 */  b          .L00253790
     /* 150F98 00250E18 00000000 */   nop
@@ -1081,7 +1081,7 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 1515D0 00251450 2D208002 */  daddu      $a0, $s4, $zero
     /* 1515D4 00251454 2D286002 */  daddu      $a1, $s3, $zero
     /* 1515D8 00251458 2D304002 */  daddu      $a2, $s2, $zero
-    /* 1515DC 0025145C BC3F090C */  jal        func_0024FEF0
+    /* 1515DC 0025145C BC3F090C */  jal        ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 1515E0 00251460 2D382002 */   daddu     $a3, $s1, $zero
     /* 1515E4 00251464 CA080010 */  b          .L00253790
     /* 1515E8 00251468 00000000 */   nop
@@ -3138,7 +3138,7 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 1534C8 00253348 B806A0E7 */  swc1       $f0, 0x6B8($sp)
     /* 1534CC 0025334C 00000000 */  nop
   .L00253350:
-    /* 1534D0 00253350 8C098293 */  lbu        $v0, %gp_rel(D_0066BB7C)($gp)
+    /* 1534D0 00253350 8C098293 */  lbu        $v0, %gp_rel(bNoMoreCollisionTorque__6CWorld)($gp)
     /* 1534D4 00253354 18004010 */  beqz       $v0, .L002533B8
     /* 1534D8 00253358 00000000 */   nop
     /* 1534DC 0025335C 7806A2C7 */  lwc1       $f2, 0x678($sp)
@@ -3229,7 +3229,7 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 153620 002534A0 A806A0E7 */  swc1       $f0, 0x6A8($sp)
     /* 153624 002534A4 00000000 */  nop
   .L002534A8:
-    /* 153628 002534A8 8C098293 */  lbu        $v0, %gp_rel(D_0066BB7C)($gp)
+    /* 153628 002534A8 8C098293 */  lbu        $v0, %gp_rel(bNoMoreCollisionTorque__6CWorld)($gp)
     /* 15362C 002534AC 18004010 */  beqz       $v0, .L00253510
     /* 153630 002534B0 00000000 */   nop
     /* 153634 002534B4 6806A2C7 */  lwc1       $f2, 0x668($sp)

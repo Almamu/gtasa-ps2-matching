@@ -1380,6 +1380,8 @@ void CFont::SetOrientation(uint8 orientation)
 }
 
 // the glyphs the font textures don't have: 145 shows as 64, and anything past 155 as a space
+// inlined into its callers on the PS2 (no caller calls it)
+#pragma auto_inline on
 uint8 CFont::RemapCharacterWithoutGraphic(uint8 Character)
 {
     if (Character == 145)
@@ -1388,6 +1390,7 @@ uint8 CFont::RemapCharacterWithoutGraphic(uint8 Character)
         Character = 0;
     return Character;
 }
+#pragma auto_inline reset
 
 void RenderFontBuffer()
 {

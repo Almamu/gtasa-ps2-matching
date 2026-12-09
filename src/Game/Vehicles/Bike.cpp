@@ -185,6 +185,9 @@ RwObject *GetBikeAtomicObjectCB(RwObject *pObject, void *data)
 
 // Android's, but for the order of the first wheel loop's stores, the literal 1.0f of the second (an immediate here, as
 // m_fExtraTractionMult reuses it), and the drag divided before it's halved, as CTrain's is
+// the PS2 keeps the wheel lines' loop (323300) and has the two wheels' writes in line
+#pragma push
+#pragma opt_unroll_loops off
 CBike::CBike(int nModelIndex, UInt8 CreatedBy)
     : CVehicle(CreatedBy)
 {
@@ -257,16 +260,21 @@ CBike::CBike(int nModelIndex, UInt8 CreatedBy)
     m_fBrakingSlide = 0.0f;
     fPrevSpeed = 0.0f;
 
-    for (int32 i = 0; i < NUM_BIKE_WHEELS; i++)
-    {
-        m_aWheelPitchAngles[i] = 0.0f;
-        m_aWheelAngularVelocity[i] = 0.0f;
-        m_aWheelState[i] = WS_ROLLING;
-        aWheelSkidmarkType[i] = SKIDMARKTYPE_DEFAULT;
-        bWheelBloody[i] = false;
-        bMoreSkidMarks[i] = false;
-        m_nWheelStatus[i] = DT_WHEEL_INTACT;
-    }
+    // the wheels' writes unrolled
+    m_aWheelPitchAngles[0] = 0.0f;
+    m_aWheelAngularVelocity[0] = 0.0f;
+    m_aWheelState[0] = WS_ROLLING;
+    aWheelSkidmarkType[0] = SKIDMARKTYPE_DEFAULT;
+    bWheelBloody[0] = false;
+    bMoreSkidMarks[0] = false;
+    m_nWheelStatus[0] = DT_WHEEL_INTACT;
+    m_aWheelPitchAngles[1] = 0.0f;
+    m_aWheelAngularVelocity[1] = 0.0f;
+    m_aWheelState[1] = WS_ROLLING;
+    aWheelSkidmarkType[1] = SKIDMARKTYPE_DEFAULT;
+    bWheelBloody[1] = false;
+    bMoreSkidMarks[1] = false;
+    m_nWheelStatus[1] = DT_WHEEL_INTACT;
 
     for (int32 i = 0; i < NUM_BIKE_WHEEL_LINES; i++)
     {
@@ -305,9 +313,9 @@ CBike::CBike(int nModelIndex, UInt8 CreatedBy)
 
     m_nNumPassengers = 0;
 
-    m_nVehicleFlags.bIsVan = false;
-    m_nVehicleFlags.bIsBus = false;
+    m_nVehicleFlags.bIsVan = false;  // bIsBig ahead of bIsBus on the PS2 (3233b0)
     m_nVehicleFlags.bIsBig = false;
+    m_nVehicleFlags.bIsBus = false;
     m_nVehicleFlags.bLowVehicle = false;
     m_bLeanMatrix = false;
     m_LeanMatrix = GetMatrix();
@@ -315,6 +323,7 @@ CBike::CBike(int nModelIndex, UInt8 CreatedBy)
 
     m_VehicleAudioEntity.Initialise(this);
 }
+#pragma pop
 
 CBike::~CBike()
 {

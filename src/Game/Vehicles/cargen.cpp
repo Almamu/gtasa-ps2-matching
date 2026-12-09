@@ -1,4 +1,7 @@
 #pragma auto_inline on
+// before the headers, whose inlines it applies to: CheckIfWithinRangeOfAnyPlayers has CVector's constructor inlined
+// (2961f0)
+#pragma inline_depth(8)
 #include "../Collision/ColModel.h"
 #include <string.h>
 // ahead of Heli.h's handlingMgr.h: the original's file works out MIN_HORIZONTAL_ACCEL first (8540d0)
@@ -563,28 +566,31 @@ Bool8 CCarGenerator::CheckIfWithinRangeOfAnyPlayers()
 
     if (Distance < CARGEN_RANGE * TheCamera.GenerationDistMultiplier || IsBoatVisible)
     {
-        if (CTheCarGenerators::GenerateEvenIfPlayerIsCloseCounter)
+        // the PS2 tests the counter round the rest, each with its own `return true` (296620, 296628)
+        if (!CTheCarGenerators::GenerateEvenIfPlayerIsCloseCounter)
+        {
+            if (bWaitUntilFarFromPlayer)
+                return false;
+
+            // one `||` test on two lines (rows 705, 706): 705's columns (30, 33) are this text's, and 706's `&&` sits 3
+            // columns left of where a second `if` written like the first puts it, as a continuation line can; Android's
+            // two ifs lay the first return out inline (79 bytes off), where the original's falls into the shared return
+            if (GetZ() >= WORLD_INTERIOR_MIN_Z && CGame::currArea == AREA_MAIN_MAP ||
+                GetZ() < WORLD_INTERIOR_MIN_Z && CGame::currArea != AREA_MAIN_MAP)
+                return false;
+
+            if (Distance < CARGEN_RANGE * TheCamera.GenerationDistMultiplier - CARGEN_LOW_PRIORITY_MARGIN && !bHighPriority)
+                return false;
+
+            const CVector &PlayerSpeed = FindPlayerSpeed();
+
+            DotProd = XDiff * PlayerSpeed.x + YDiff * PlayerSpeed.y;
+
+            if (DotProd > 0.0f)
+                return false;
+
             return true;
-
-        if (bWaitUntilFarFromPlayer)
-            return false;
-
-        // one `||` test on two lines (rows 705, 706): 705's columns (30, 33) are this text's, and 706's `&&` sits 3
-        // columns left of where a second `if` written like the first puts it, as a continuation line can; Android's
-        // two ifs lay the first return out inline (79 bytes off), where the original's falls into the shared return
-        if (GetZ() >= WORLD_INTERIOR_MIN_Z && CGame::currArea == AREA_MAIN_MAP ||
-            GetZ() < WORLD_INTERIOR_MIN_Z && CGame::currArea != AREA_MAIN_MAP)
-            return false;
-
-        if (Distance < CARGEN_RANGE * TheCamera.GenerationDistMultiplier - CARGEN_LOW_PRIORITY_MARGIN && !bHighPriority)
-            return false;
-
-        const CVector &PlayerSpeed = FindPlayerSpeed();
-
-        DotProd = XDiff * PlayerSpeed.x + YDiff * PlayerSpeed.y;
-
-        if (DotProd > 0.0f)
-            return false;
+        }
 
         return true;
     }
