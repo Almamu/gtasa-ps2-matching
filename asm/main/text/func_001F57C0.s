@@ -104,7 +104,7 @@ glabel func_001F57C0
     /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(gAllowScriptedFixedCameraCollision)($gp)
     /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(gCurDistForCam)($gp)
     /* F5AB0 001F5930 BC0A80A3 */  sb         $zero, %gp_rel(bScriptCoopGameGoingOn__10CGameLogic)($gp)
-    /* F5AB4 001F5934 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
+    /* F5AB4 001F5934 B40480AF */  sw         $zero, %gp_rel(bDrawCrossHair__11CTheScripts)($gp)
     /* F5AB8 001F5938 180F80A3 */  sb         $zero, %gp_rel(bVideoCam__10CSpecialFX)($gp)
     /* F5ABC 001F593C 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
     /* F5AC0 001F5940 1C0F80A3 */   sb        $zero, %gp_rel(bLiftCam__10CSpecialFX)($gp)

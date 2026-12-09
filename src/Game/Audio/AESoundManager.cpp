@@ -261,19 +261,21 @@ void CAESound::StopSoundAndForget()
 
 void CAESound::SetPosition(CVector position)
 {
-    CVector PositionRelativeToCamera;  // unused: libGTASA's DWARF declares it here, with no location
+    CVector PositionRelativeToCamera;  // the distance's difference goes through it on the PS2 (0x56A358)
 
     if (m_FramePositionLastUpdated == 0)
     {
         m_PositionLastFrame = position;
         m_Position = position;
 
-        m_fDistanceFromCamera = (position - TheCamera.GetPosition()).Magnitude();
+        PositionRelativeToCamera = position - TheCamera.GetPosition();
+        m_fDistanceFromCamera = PositionRelativeToCamera.Magnitude();
 
         m_fDistanceFromCameraLastFrame = m_fDistanceFromCamera;
 
         m_FramePositionLastUpdated = CTimer::m_FrameCounter;
-        m_TimeLastPositionUpdated = m_TimePositionUpdated = CTimer::GetTimeInMilliseconds();
+        m_TimePositionUpdated = CTimer::GetTimeInMilliseconds();
+        m_TimeLastPositionUpdated = m_TimePositionUpdated;
     }
     else if (CTimer::m_FrameCounter != m_FramePositionLastUpdated)
     {
@@ -283,7 +285,8 @@ void CAESound::SetPosition(CVector position)
 
         m_Position = position;
 
-        m_fDistanceFromCamera = (position - TheCamera.GetPosition()).Magnitude();
+        PositionRelativeToCamera = position - TheCamera.GetPosition();
+        m_fDistanceFromCamera = PositionRelativeToCamera.Magnitude();
 
         m_FramePositionLastUpdated = CTimer::m_FrameCounter;
         m_TimePositionUpdated = CTimer::GetTimeInMilliseconds();
@@ -292,7 +295,8 @@ void CAESound::SetPosition(CVector position)
     {
         m_Position = position;
 
-        m_fDistanceFromCamera = (position - TheCamera.GetPosition()).Magnitude();
+        PositionRelativeToCamera = position - TheCamera.GetPosition();
+        m_fDistanceFromCamera = PositionRelativeToCamera.Magnitude();
 
         m_TimePositionUpdated = CTimer::GetTimeInMilliseconds();
     }

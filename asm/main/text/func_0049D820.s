@@ -2353,13 +2353,13 @@ glabel func_0049D820
     /* 39FB68 0049F9E8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FB6C 0049F9EC 01000224 */  addiu      $v0, $zero, 0x1
     /* 39FB70 0049F9F0 B0E020C4 */  lwc1       $f0, %lo(ScriptParams)($at)
-    /* 39FB74 0049F9F4 B0BB82A3 */  sb         $v0, %gp_rel(D_00666DA0)($gp)
+    /* 39FB74 0049F9F4 B0BB82A3 */  sb         $v0, %gp_rel(bLimitPlayerDistance__10CGameLogic)($gp)
     /* 39FB78 0049F9F8 2D100000 */  daddu      $v0, $zero, $zero
     /* 39FB7C 0049F9FC 30020010 */  b          .L004A02C0
-    /* 39FB80 0049FA00 B4BB80E7 */   swc1      $f0, %gp_rel(D_00666DA4)($gp)
+    /* 39FB80 0049FA00 B4BB80E7 */   swc1      $f0, %gp_rel(MaxPlayerDistance__10CGameLogic)($gp)
     /* 39FB84 0049FA04 00000000 */  nop
   jlabel .L0049FA08
-    /* 39FB88 0049FA08 B0BB80A3 */  sb         $zero, %gp_rel(D_00666DA0)($gp)
+    /* 39FB88 0049FA08 B0BB80A3 */  sb         $zero, %gp_rel(bLimitPlayerDistance__10CGameLogic)($gp)
     /* 39FB8C 0049FA0C 2C020010 */  b          .L004A02C0
     /* 39FB90 0049FA10 2D100000 */   daddu     $v0, $zero, $zero
     /* 39FB94 0049FA14 00000000 */  nop

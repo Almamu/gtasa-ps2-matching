@@ -346,7 +346,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CCD84 001CCC04 9802A48F */  lw         $a0, 0x298($sp)
     /* CCD88 001CCC08 8C01A68F */  lw         $a2, 0x18C($sp)
     /* CCD8C 001CCC0C 9B03858A */  lwl        $a1, 0x39B($s4)
-    /* CCD90 001CCC10 2439070C */  jal        func_001CE490
+    /* CCD90 001CCC10 2439070C */  jal        FindPathDirection__8CCarCtrlF12CNodeAddress12CNodeAddress12CNodeAddressPb
     /* CCD94 001CCC14 9F02A727 */   addiu     $a3, $sp, 0x29F
     /* CCD98 001CCC18 9402A327 */  addiu      $v1, $sp, 0x294
     /* CCD9C 001CCC1C 6401A527 */  addiu      $a1, $sp, 0x164
@@ -633,7 +633,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CD1D0 001CD050 9802A48F */  lw         $a0, 0x298($sp)
     /* CD1D4 001CD054 8801A68F */  lw         $a2, 0x188($sp)
     /* CD1D8 001CD058 9B03858A */  lwl        $a1, 0x39B($s4)
-    /* CD1DC 001CD05C 2439070C */  jal        func_001CE490
+    /* CD1DC 001CD05C 2439070C */  jal        FindPathDirection__8CCarCtrlF12CNodeAddress12CNodeAddress12CNodeAddressPb
     /* CD1E0 001CD060 9F02A727 */   addiu     $a3, $sp, 0x29F
     /* CD1E4 001CD064 9402A327 */  addiu      $v1, $sp, 0x294
     /* CD1E8 001CD068 A001A427 */  addiu      $a0, $sp, 0x1A0
@@ -906,7 +906,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CD5E8 001CD468 9802A48F */  lw         $a0, 0x298($sp)
     /* CD5EC 001CD46C 8401A68F */  lw         $a2, 0x184($sp)
     /* CD5F0 001CD470 9B03858A */  lwl        $a1, 0x39B($s4)
-    /* CD5F4 001CD474 2439070C */  jal        func_001CE490
+    /* CD5F4 001CD474 2439070C */  jal        FindPathDirection__8CCarCtrlF12CNodeAddress12CNodeAddress12CNodeAddressPb
     /* CD5F8 001CD478 9F02A727 */   addiu     $a3, $sp, 0x29F
     /* CD5FC 001CD47C 9402A327 */  addiu      $v1, $sp, 0x294
     /* CD600 001CD480 9401A527 */  addiu      $a1, $sp, 0x194

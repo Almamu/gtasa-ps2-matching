@@ -1369,35 +1369,35 @@ void CAEPedAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffse
         HandleSwimWake(AudioEvent);
         break;
     case AUDIO_EVENT_PED_CRUNCH:
+        // returns on the PS2, each destroying LocalSound (0x55C3A4, 0x55C3D4, 0x55C48C)
         fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_CRUNCH] + fVolumeOffsetdB;
-        if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
-        {
-            if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_CRUNCH, this))
-            {
-                LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLCARPED, this,
-                                      pTargetPhysical->GetPosition(),
-                                      fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                LocalSound.SetRelativeFrequency(fRelativeFrequency);
-                LocalSound.SetFrequencyVariance(0.060000002f);
-                LocalSound.SetRollOffFactor(1.5f);
-                LocalSound.SetAudioEvent(AUDIO_EVENT_PED_CRUNCH);
-                AESoundManager.RequestNewSound(&LocalSound);
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+            return;
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_CRUNCH, this))
+            return;
 
-                if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_KNOCK_DOWN, this))
-                {
-                    SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_GORE_SPLAT1,
-                                                                      SND_GENRL_COLLISIONS_GORE_SPLAT3);
-                    LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this,
-                                          pTargetPhysical->GetPosition(),
-                                          fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                    LocalSound.SetRelativeFrequency(fRelativeFrequency);
-                    LocalSound.SetFrequencyVariance(0.060000002f);
-                    LocalSound.SetRollOffFactor(1.5f);
-                    LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
-                    AESoundManager.RequestNewSound(&LocalSound);
-                }
-            }
-        }
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLCARPED, this,
+                              pTargetPhysical->GetPosition(),
+                              fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(fRelativeFrequency);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_CRUNCH);
+        AESoundManager.RequestNewSound(&LocalSound);
+
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_KNOCK_DOWN, this))
+            return;
+
+        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_GORE_SPLAT1,
+                                                          SND_GENRL_COLLISIONS_GORE_SPLAT3);
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this,
+                              pTargetPhysical->GetPosition(),
+                              fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(fRelativeFrequency);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
+        AESoundManager.RequestNewSound(&LocalSound);
         break;
     }
 }

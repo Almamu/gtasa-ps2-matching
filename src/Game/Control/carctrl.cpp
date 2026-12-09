@@ -4230,7 +4230,7 @@ bool CCarCtrl::ThisVehicleShouldTryNotToTurn(CVehicle *pVehicle)
 UInt8 CCarCtrl::FindPathDirection(CNodeAddress OldNode, CNodeAddress CurrentNode, CNodeAddress NewNode,
                                   bool *pSharpTurn)
 {
-    float Length, DeltaOldY, DeltaOldX, DeltaNewY, DeltaNewX, DotProduct, CrossProduct;
+    float Length, DeltaOldX, DeltaOldY, DeltaNewY, CrossProduct, DotProduct, DeltaNewX; // this order gives the PS2's registers
     *pSharpTurn = false;
 
     if (OldNode.IsEmpty())
@@ -4302,7 +4302,7 @@ bool CCarCtrl::PickNextNodeToChaseCar(CVehicle *pVehicle, float CarX, float CarY
     CNodeAddress FromNode, CurrNode, CandidateNode, ClosestCandidate;
     Int16 ClosestNeighbour, Neighbours, LanesToChooseFrom;
     float OldDirX, OldDirY, NewDirX, NewDirY;
-    float ClosestOrientation, TargetOrientation, NodeOrientation, TargetX, TargetY;
+    float TargetOrientation, ClosestOrientation, NodeOrientation, TargetX, TargetY;
     float OldLaneOffset, NewLaneOffset;
     CNodeAddress NodeList[2];
     Int16 NodesGiven;
@@ -4331,8 +4331,8 @@ bool CCarCtrl::PickNextNodeToChaseCar(CVehicle *pVehicle, float CarX, float CarY
             return true;
         {
             float StraightLineDistance = (CVector(CarX, CarY, CarZ) - pVehicle->GetPosition()).Magnitude2D();
-            float PathFindDist = Dist;
-            if (PathFindDist > StraightLineDistance * CHASE_MAX_DETOUR_RATIO)
+            float PathFindDist = Dist; // loaded and left: the PS2 compares Dist read again (0x1CECB0)
+            if (Dist > StraightLineDistance * CHASE_MAX_DETOUR_RATIO)
                 return true;
         }
     }
@@ -4712,7 +4712,7 @@ void CCarCtrl::SwitchBetweenPhysicsAndGhost(CVehicle *pVehicle)
 
 float CCarCtrl::FindGhostRoadHeight(CVehicle *pVehicle)
 {
-    float OldNodeDist, NewNodeDist, NewNodeHeight, OldNodeHeight, ReqHeight;
+    float ReqHeight, NewNodeDist, NewNodeHeight, OldNodeHeight, OldNodeDist; // this order gives the PS2's registers
 
     if (pVehicle->AutoPilot.OldNode.IsEmpty())
         return 0.0f;
@@ -9143,11 +9143,12 @@ void CCarCtrl::FindLinksToGoWithTheseNodes(CVehicle *pVehicle)
     }
     else
     {
-        // TestNode constructed after these (1E16C8: its 0xFFFF stored after the -1 and the huge distance)
+        // TestNode emptied after these (1E16C8: its 0xFFFF stored after the -1 and the huge distance)
         float BestDist = PF_HUGE_DIST;
-        RandomLinkIndex = -1;
         CNodeAddress TestNode;
         float TestDist;
+        RandomLinkIndex = -1;
+        TestNode.SetEmpty();
         for (Int32 C = 0; C < ThePaths.FindNodePointer(pVehicle->AutoPilot.OldNode)->NumberAdjNodes; C++)
         {
             TestNode =

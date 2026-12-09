@@ -1645,9 +1645,9 @@ glabel func_00527550
     /* 428E08 00528C88 03004010 */  beqz       $v0, .L00528C98
     /* 428E0C 00528C8C 01000224 */   addiu     $v0, $zero, 0x1
     /* 428E10 00528C90 03000010 */  b          .L00528CA0
-    /* 428E14 00528C94 B40482AF */   sw        $v0, %gp_rel(D_0066B6A4)($gp)
+    /* 428E14 00528C94 B40482AF */   sw        $v0, %gp_rel(bDrawCrossHair__11CTheScripts)($gp)
   .L00528C98:
-    /* 428E18 00528C98 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
+    /* 428E18 00528C98 B40480AF */  sw         $zero, %gp_rel(bDrawCrossHair__11CTheScripts)($gp)
     /* 428E1C 00528C9C 00000000 */  nop
   .L00528CA0:
     /* 428E20 00528CA0 D5020010 */  b          .L005297F8

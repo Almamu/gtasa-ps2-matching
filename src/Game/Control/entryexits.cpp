@@ -971,19 +971,18 @@ bool CEntryExit::TransitionFinished(CPed *pPed)
 
 CEntryExit *CEntryExit::GetEntryExitToDisplayNameOf()
 {
-    if (ms_spawnPoint->areacode && cTitle[0])
-    {
-        if (areacode == AREA_MAIN_MAP)
-            return this;
+    // the PS2 lays the NULL return out first (0x4BD580)
+    if (!ms_spawnPoint->areacode || !cTitle[0])
+        return NULL;
 
-        if (CEntryExitManager::ms_entryExitStackPosn > 1 &&
-            CEntryExitManager::ms_entryExitStack[CEntryExitManager::ms_entryExitStackPosn - 1] == ms_spawnPoint)
-            return CEntryExitManager::ms_entryExitStack[CEntryExitManager::ms_entryExitStackPosn - 2];
-
+    if (areacode == AREA_MAIN_MAP)
         return this;
-    }
 
-    return NULL;
+    if (CEntryExitManager::ms_entryExitStackPosn > 1 &&
+        CEntryExitManager::ms_entryExitStack[CEntryExitManager::ms_entryExitStackPosn - 1] == ms_spawnPoint)
+        return CEntryExitManager::ms_entryExitStack[CEntryExitManager::ms_entryExitStackPosn - 2];
+
+    return this;
 }
 
 void CEntryExit::RequestObjectsInFrustum()

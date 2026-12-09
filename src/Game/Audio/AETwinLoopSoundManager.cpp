@@ -212,11 +212,16 @@ void CAETwinLoopSoundEntity::PlayTwinLoopSound(CVector Position, float Volume, f
     CAESound LocalSound;
     Int16 SoundStartPos;
 
+    // or their virtual channels cancelled on the PS2 (0x56D1F0)
     if (m_pFirstSoundPtr)
         m_pFirstSoundPtr->StopSoundAndForget();
+    else if (m_nPS2FirstSoundChannel != -1)
+        AESoundManager.CancelVirtualChannelSound(m_nPS2FirstSoundChannel);
 
     if (m_pSecondSoundPtr)
         m_pSecondSoundPtr->StopSoundAndForget();
+    else if (m_nPS2SecondSoundChannel != -1)
+        AESoundManager.CancelVirtualChannelSound(m_nPS2SecondSoundChannel);
 
     // an if/else with the member's arm first, here and for the second sound: libGTASA's test row is the member's load
     // at one tab (275:6, the compare in it) and the call is 3 lines down (278, 289 for the second), the else arm of a

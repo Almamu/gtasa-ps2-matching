@@ -777,11 +777,12 @@ int32 CRadar::SetCoordBlip(eBlipType BlpType, CVector vecPosition, UInt32 nColou
         ms_RadarTrace[Index].fBlipMarkerScale = 1.0f;
         ms_RadarTrace[Index].position = vecPosition;
         ms_RadarTrace[Index].PoolIndex = 0;
-        ms_RadarTrace[Index].bBlipRemain = false;
-        ms_RadarTrace[Index].bBlipFade = false;
+        // the scale, display flag and sprite before the remain and fade flags on the PS2 (0x26B464)
         ms_RadarTrace[Index].nBlipScale = 1;
         ms_RadarTrace[Index].nBlipDisplayFlag = DispFlag;
         ms_RadarTrace[Index].nBlipSprite = RADAR_SPRITE_NONE;
+        ms_RadarTrace[Index].bBlipRemain = false;
+        ms_RadarTrace[Index].bBlipFade = false;
         ms_RadarTrace[Index].nCoordBlipAppearance = COORD_BLIP_APPEARANCE_NORMAL;
         ms_RadarTrace[Index].pEntryExit = NULL;
         return GetNewUniqueBlipIndex(Index);
@@ -1123,10 +1124,10 @@ void CRadar::ShowRadarMarker(CVector vecTargetPos, UInt32 nColour, float fScale)
 // call (which case 2 jumps to) and jumps to case 0's colour 0
 UInt32 CRadar::GetRadarTraceColour(UInt32 nColourIndex, bool8 bBrightness, bool8 bFriend)
 {
+    // a case each on the PS2, in the colours' order, the bright one first (jump table at 0x64D3A0)
     switch (nColourIndex)
     {
     case BLIP_COLOUR_RED:
-    case BLIP_COLOUR_RED_ALT:
         if (bBrightness)
             return HudColour.GetIntColour(HUD_COLOUR_RED);
         return HudColour.GetIntColour(HUD_COLOUR_DARKRED);
@@ -1135,7 +1136,6 @@ UInt32 CRadar::GetRadarTraceColour(UInt32 nColourIndex, bool8 bBrightness, bool8
             return HudColour.GetIntColour(HUD_COLOUR_GREEN);
         return HudColour.GetIntColour(HUD_COLOUR_DARKGREEN);
     case BLIP_COLOUR_BLUE:
-    case BLIP_COLOUR_BLUE_ALT:
         if (bBrightness)
             return HudColour.GetIntColour(HUD_COLOUR_LIGHTBLUE);
         return HudColour.GetIntColour(HUD_COLOUR_DARKBLUE_RADAR);
@@ -1144,9 +1144,17 @@ UInt32 CRadar::GetRadarTraceColour(UInt32 nColourIndex, bool8 bBrightness, bool8
             return HudColour.GetIntColour(HUD_COLOUR_WHITE);
         return HudColour.GetIntColour(HUD_COLOUR_GREY);
     case BLIP_COLOUR_YELLOW:
-        if (!bBrightness)
-            return HudColour.GetIntColour(HUD_COLOUR_YELLOW);
-        return HudColour.GetIntColour(HUD_COLOUR_LIGHTYELLOW);
+        if (bBrightness)
+            return HudColour.GetIntColour(HUD_COLOUR_LIGHTYELLOW);
+        return HudColour.GetIntColour(HUD_COLOUR_YELLOW);
+    case BLIP_COLOUR_RED_ALT:
+        if (bBrightness)
+            return HudColour.GetIntColour(HUD_COLOUR_RED);
+        return HudColour.GetIntColour(HUD_COLOUR_DARKRED);
+    case BLIP_COLOUR_BLUE_ALT:
+        if (bBrightness)
+            return HudColour.GetIntColour(HUD_COLOUR_LIGHTBLUE);
+        return HudColour.GetIntColour(HUD_COLOUR_DARKBLUE_RADAR);
     case BLIP_COLOUR_THREAT:
         if (bFriend)
             return HudColour.GetIntColour(HUD_COLOUR_DARKBLUE_RADAR);
@@ -1375,7 +1383,7 @@ int32 LineRadarBoxCollision(CVector2D &result, const CVector2D &start, const CVe
     // result as the third statement fails with y and x here too
     CVector vecFinalPosition;
     CVector vecFinalNormal;
-    float y, x;
+    float y; // x is declared in its two blocks: the PS2 (0x26DAC4) keeps the third block's ratio in fDistance1's register
     float fFinalRatio = 1.0f;
     int32 rt = -1;
 
@@ -1412,7 +1420,7 @@ int32 LineRadarBoxCollision(CVector2D &result, const CVector2D &start, const CVe
     if (fDistance1 * fDistance2 < 0.0f)
     {
         float fRatio = fDistance1 / (fDistance1 - fDistance2);
-        x = (end.x - start.x) * fRatio + start.x;
+        float x = (end.x - start.x) * fRatio + start.x;
         if ((x >= -1.0f) && (x <= 1.0f) && (fRatio <= fFinalRatio))
         {
             fFinalRatio = fRatio;
@@ -1426,7 +1434,7 @@ int32 LineRadarBoxCollision(CVector2D &result, const CVector2D &start, const CVe
     if (fDistance1 * fDistance2 < 0.0f)
     {
         float fRatio = fDistance1 / (fDistance1 - fDistance2);
-        x = (end.x - start.x) * fRatio + start.x;
+        float x = (end.x - start.x) * fRatio + start.x;
         if ((x >= -1.0f) && (x <= 1.0f) && (fRatio <= fFinalRatio))
         {
             fFinalRatio = fRatio;
@@ -1672,7 +1680,13 @@ void CRadar::Draw3dMarkers()
                 if (pPed)
                 {
                     if (pPed->m_nPedFlags.bInVehicle)
-                        pEntity = pPed->m_pMyVehicle;
+                    {
+                        // the PS2 tests the vehicle again (0x26A9E4)
+                        if (pPed->m_pMyVehicle)
+                            pEntity = pPed->m_pMyVehicle;
+                        else
+                            pEntity = NULL;
+                    }
                     else
                         pEntity = pPed;
                 }

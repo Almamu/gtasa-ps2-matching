@@ -3333,6 +3333,10 @@ void CAEVehicleAudioEntity::StartVehicleEngineSound(Int16 SoundType, float Frequ
         return;
     }
 
+    // nothing while the sound still has a virtual channel on the PS2 (0x573E60)
+    if (m_EngineSounds[SoundType].nPS2VirtualChannel != -1)
+        return;
+
     Volume = m_fEventVolume + Volume;
 
     switch (SoundType)
@@ -3452,7 +3456,10 @@ void CAEVehicleAudioEntity::JustGotInVehicleAsDriver()
         if (AESoundManager.AreSoundsPlayingInBankSlot(SND_BANK_SLOT_PLAYER_ENGINE_P))
             AESoundManager.CancelSoundsInBankSlot(SND_BANK_SLOT_PLAYER_ENGINE_P, FALSE);
 
-        if (m_DummyEngineBank != -1 && m_PlayerEngineBank != -1)
+        // a return without the banks: the PS2 branches to one (0x574230)
+        if (m_DummyEngineBank == -1 || m_PlayerEngineBank == -1)
+            return;
+        else
         {
             if (m_DummySlot == -1)
             {
@@ -4346,8 +4353,8 @@ void CAEVehicleAudioEntity::ProcessVehicleFlatTyre(cVehicleParams &VehicleParams
 // Android adds the 0.75 in the same statement, which cl schedules later, and adds the grass offset the other way round
 void CAEVehicleAudioEntity::ProcessVehicleRoadNoise(cVehicleParams &VehicleParams)
 {
-    float fLinearVolume = 0.0f;
     float fMaxVolume = AE_VOLUME_SILENT;
+    float fLinearVolume = 0.0f;
     float fAbsVel;
     float fRatio;
     UInt8 NumContactWheels;
@@ -4356,7 +4363,6 @@ void CAEVehicleAudioEntity::ProcessVehicleRoadNoise(cVehicleParams &VehicleParam
     Int16 RoadNoiseSoundID = -1;
     CVector PositionRelativeToCamera;
     float fDistanceFromCamera;
-    float fMaxSpeed = 0.5f;
     Bool8 bDoRoadNoise;
 
     switch (VehicleParams.nBaseVehicleType)
@@ -4375,10 +4381,10 @@ void CAEVehicleAudioEntity::ProcessVehicleRoadNoise(cVehicleParams &VehicleParam
     switch (VehicleParams.pVehicle->GetModelIndex())
     {
     // trailers (artict1, artict2, petrotr, artict3) have no transmission
-    case MODEL_ARTICT1:
+    case MODEL_ARTICT1:  // the PS2's compare order (0x576144)
     case MODEL_ARTICT2:
-    case MODEL_PETROTR:
     case MODEL_ARTICT3:
+    case MODEL_PETROTR:
         bDoRoadNoise = TRUE;
         break;
     default:
@@ -4395,13 +4401,14 @@ void CAEVehicleAudioEntity::ProcessVehicleRoadNoise(cVehicleParams &VehicleParam
 
         if (fAbsVel > 0.0f)
         {
-            fLinearVolume = MIN(1.0f, fAbsVel / fMaxSpeed);
+            fLinearVolume = MIN(1.0f, 2.0f * fAbsVel);  // no fMaxSpeed of 0.5 on the PS2: a product (0x5761D0)
 
             PositionRelativeToCamera = m_pGameEntity->GetPosition() - TheCamera.GetPosition();
             fDistanceFromCamera = PositionRelativeToCamera.Magnitude();
 
-            Frequency = MAX(1.0f, fDistanceFromCamera / AE_CAR_ROAD_NOISE_RADIUS) * 0.5f;
-            Frequency += 0.75f;
+            // through fRatio, a register of its own, on the PS2 (0x576334)
+            fRatio = MAX(1.0f, fDistanceFromCamera / AE_CAR_ROAD_NOISE_RADIUS) * 0.5f;
+            Frequency = 0.75f + fRatio;
 
             if (g_surfaceInfos.IsAudioGrass(VehicleParams.pVehicle->m_LastMaterialToHaveBeenStandingOn) ||
                 g_surfaceInfos.IsAudioLongGrass(VehicleParams.pVehicle->m_LastMaterialToHaveBeenStandingOn))
@@ -4416,18 +4423,19 @@ void CAEVehicleAudioEntity::ProcessVehicleRoadNoise(cVehicleParams &VehicleParam
             {
                 RoadNoiseSoundID = SND_GENRL_VEHICLE_GEN_RUMBLE;
                 Frequency *= AE_CAR_ROAD_NOISE_GRAVEL_FREQ_FACTOR;
-                fMaxVolume = AE_CAR_ROAD_NOISE_GRAVEL_VOL_OFFSET + AE_CAR_ROAD_NOISE_MAX_VOL;
+                fMaxVolume = AE_CAR_ROAD_NOISE_MAX_VOL + AE_CAR_ROAD_NOISE_GRAVEL_VOL_OFFSET; // the maximum first (0x5763AC)
             }
             else
             {
                 RoadNoiseSoundID = SND_GENRL_VEHICLE_GEN_ROAD;
                 fMaxVolume = AE_CAR_ROAD_NOISE_MAX_VOL;
             }
-
-            if (fLinearVolume > 0.00008f)
-                Volume = 20.0f * CAEAudioUtility::AudioLog10(fLinearVolume) + fMaxVolume;
         }
     }
+
+    // tested after the blocks, from the 0 it starts at, against 0.000056632 (0x5763B4)
+    if (fLinearVolume > 0.000056632f)
+        Volume = 20.0f * CAEAudioUtility::AudioLog10(fLinearVolume) + fMaxVolume;
 
     PlayRoadNoiseSound(RoadNoiseSoundID, Frequency, Volume);
 }
@@ -5129,10 +5137,10 @@ void CAEVehicleAudioEntity::ProcessPlayerProp(cVehicleParams &vp)
 // bytes without).
 void CAEVehicleAudioEntity::ProcessDummyJet(cVehicleParams &vp)
 {
-    CPlane *pPlane;
     float fSpinNorm;
     float fSpinNorm2;
     Int16 Accel;
+    CPlane *pPlane; // declared after Accel: the plane takes a1 (0x577E58)
     Int16 Brake;
     Bool8 bRecording;
 
@@ -6799,8 +6807,9 @@ void CAEVehicleAudioEntity::ProcessBoatEngine(cVehicleParams &VehicleParams)
 
     if (!AEAudioHardware.IsSoundBankLoaded(m_DummyEngineBank, m_DummySlot))
     {
-        if (!DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
-            m_DummySlot = RequestBankSlot(m_DummyEngineBank);
+        if (DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
+            return;
+        m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         return;
     }
 
@@ -6878,6 +6887,10 @@ void CAEVehicleAudioEntity::UpdateBoatSound(Int16 SoundType, Int16 SlotID, Int16
 
     if (m_EngineSounds[SoundType].SoundPtr == NULL)
     {
+        // nothing while the sound still has a virtual channel on the PS2 (0x57D60C)
+        if (m_EngineSounds[SoundType].nPS2VirtualChannel != -1)
+            return;
+
         switch (SoundType)
         {
         case AE_SOUND_BOAT_ENGINE:
@@ -7006,8 +7019,9 @@ void CAEVehicleAudioEntity::ProcessDummyTrainEngine(cVehicleParams &VehicleParam
 
     if (!AEAudioHardware.IsSoundBankLoaded(m_DummyEngineBank, m_DummySlot))
     {
-        if (!DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
-            m_DummySlot = RequestBankSlot(m_DummyEngineBank);
+        if (DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
+            return;
+        m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         return;
     }
 
@@ -7034,7 +7048,7 @@ void CAEVehicleAudioEntity::ProcessDummyTrainEngine(cVehicleParams &VehicleParam
         return;
     }
 
-    fCosAngle = DotProduct(pTrain->GetMatrix().GetForward(), vUp);
+    fCosAngle = DotProduct(vUp, pTrain->GetMatrix().GetForward()); // up first on the PS2 (0x57DBF8)
     PitchWithHeightAdj = fPitchOnHill * MIN(MAX(fCosAngle, -0.3f), 0.3f);
 
     if (!pTrain->m_nTrainFlags.bDerailed)
@@ -7083,6 +7097,10 @@ void CAEVehicleAudioEntity::UpdateTrainSound(Int16 SoundType, Int16 SlotID, Int1
 
     if (m_EngineSounds[SoundType].SoundPtr == NULL)
     {
+        // nothing while the sound still has a virtual channel on the PS2 (0x57DF44)
+        if (m_EngineSounds[SoundType].nPS2VirtualChannel != -1)
+            return;
+
         switch (SoundType)
         {
         case AE_SOUND_TRAIN_ENGINE:
@@ -7150,8 +7168,9 @@ void CAEVehicleAudioEntity::ProcessTrainTrackSound(cVehicleParams &VehicleParams
 
     if (!AEAudioHardware.IsSoundBankLoaded(m_DummyEngineBank, m_DummySlot))
     {
-        if (!DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
-            m_DummySlot = RequestBankSlot(m_DummyEngineBank);
+        if (DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
+            return;
+        m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         return;
     }
 
@@ -7176,7 +7195,7 @@ void CAEVehicleAudioEntity::ProcessTrainTrackSound(cVehicleParams &VehicleParams
         fRatio = 0.0f;
 
     fLinearVolume = fRatio;
-    if (fLinearVolume < 0.00001f)
+    if (fLinearVolume < 0.000007079f)  // -103 dB on the PS2 (0x57E350)
         fVolume = AE_VOLUME_SILENT;
     else
         fVolume = 20.0f * CAEAudioUtility::AudioLog10(fLinearVolume) + fMaxTrackVolume;
@@ -7190,9 +7209,7 @@ void CAEVehicleAudioEntity::ProcessTrainTrackSound(cVehicleParams &VehicleParams
     }
 
     fAntiPhasingFreq = gfCarriageFrequencyVariations[CurrentCarriageNumber % 5];
-    fFrequency = fRatio * fTrackFrequencyRange;
-    fFrequency += fMinTrackFrequency;
-    fFrequency *= fAntiPhasingFreq;
+    fFrequency = fAntiPhasingFreq * (fMinTrackFrequency + fRatio * fTrackFrequencyRange);
 
     UpdateTrainSound(AE_SOUND_TRAIN_TRACK, m_DummySlot, AE_TRAIN_TRACK, fFrequency, fVolume);
 }
@@ -7235,8 +7252,8 @@ void CAEVehicleAudioEntity::ProcessPlayerTrainBrakes(cVehicleParams &VehiclePara
         if (ABS(fLinearSpeed) < 0.001f)
         {
             Brake = 0.0f;
+            Gas = pPad->GetBrake(); // the PS2 reads the brake first (0x57E5B8)
             Gas = pPad->GetAccelerate();
-            Gas = pPad->GetBrake();
         }
         else if (fLinearSpeed > 0.0f)
         {
@@ -7756,6 +7773,9 @@ void CAEVehicleAudioEntity::UpdateGenericVehicleSound(Int16 SoundType, Int16 Slo
 
     if (m_EngineSounds[SoundType].SoundPtr == NULL)
     {
+        // nothing while the sound still has a virtual channel on the PS2 (0x57FD58)
+        if (m_EngineSounds[SoundType].nPS2VirtualChannel != -1)
+            return;
         if (AEAudioHardware.IsSoundBankLoaded(BankID, SlotID))
         {
             ScratchSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), fVolume, 1.0f, 1.0f, 1.0f, 0,
@@ -7928,13 +7948,13 @@ void CAEVehicleAudioEntity::ProcessMovingParts(cVehicleParams &vp)
     float fFrequency, fVolume;
     Int16 nModelIndex;
 
-    pAutomobile = (CAutomobile *)vp.pVehicle;
-
-    // packer, dozer, dumper, cement truck, andromada and forklift
-    nModelIndex = pAutomobile->GetModelIndex();
+    // packer, dozer, dumper, cement truck, andromada and forklift (the PS2 casts the vehicle after, 0x580418)
+    nModelIndex = vp.pVehicle->GetModelIndex();
     if (nModelIndex != MODEL_PACKER && nModelIndex != MODEL_DOZER && nModelIndex != MODEL_DUMPER && nModelIndex != MODEL_CEMENT && nModelIndex != MODEL_ANDROM &&
         nModelIndex != MODEL_FORKLIFT)
         return;
+
+    pAutomobile = (CAutomobile *)vp.pVehicle;
 
     fSpeed =
         (pAutomobile->m_nSuspensionHydraulics - pAutomobile->m_nOldSuspensionHydraulics) / AE_MAX_MOVING_PART_SPEED;
@@ -7943,7 +7963,7 @@ void CAEVehicleAudioEntity::ProcessMovingParts(cVehicleParams &vp)
     fSpeedAbs = CLAMP(fSpeedAbs, 0.0f, 1.0f);
 
     if (fSpeedAbs > m_fMovingPartSmoothedSpeed)
-        m_fMovingPartSmoothedSpeed = MIN(fSpeedAbs, AE_MOVING_PART_INC + m_fMovingPartSmoothedSpeed);
+        m_fMovingPartSmoothedSpeed = MIN(fSpeedAbs, m_fMovingPartSmoothedSpeed + AE_MOVING_PART_INC);
     else
         m_fMovingPartSmoothedSpeed = MAX(fSpeedAbs, m_fMovingPartSmoothedSpeed - AE_MOVING_PART_DEC);
 

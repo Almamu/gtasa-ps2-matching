@@ -214,7 +214,7 @@ glabel func_003A62E0
     /* 2A675C 003A65DC BCE02CC4 */  lwc1       $f12, %lo(D_006FE0BC)($at)
     /* 2A6760 003A65E0 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 2A6764 003A65E4 C0E02DC4 */  lwc1       $f13, %lo(D_006FE0C0)($at)
-    /* 2A6768 003A65E8 9CA7070C */  jal        func_001E9E70
+    /* 2A6768 003A65E8 9CA7070C */  jal        FindNodePairClosestToCoors__9CPathFindF7CVectorUcP12CNodeAddressP12CNodeAddressPfffbbb
     /* 2A676C 003A65EC 2D584001 */   daddu     $t3, $t2, $zero
     /* 2A6770 003A65F0 B002A397 */  lhu        $v1, 0x2B0($sp)
     /* 2A6774 003A65F4 FFFF0234 */  ori        $v0, $zero, 0xFFFF

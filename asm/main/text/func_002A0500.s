@@ -111,7 +111,7 @@ glabel func_002A0500
     /* 1A07F0 002A0670 35000010 */  b          .L002A0748
     /* 1A07F4 002A0674 00000000 */   nop
   .L002A0678:
-    /* 1A07F8 002A0678 B4BB81C7 */  lwc1       $f1, %gp_rel(D_00666DA4)($gp)
+    /* 1A07F8 002A0678 B4BB81C7 */  lwc1       $f1, %gp_rel(MaxPlayerDistance__10CGameLogic)($gp)
     /* 1A07FC 002A067C 36A00146 */  c.le.s     $f20, $f1
     /* 1A0800 002A0680 31000145 */  bc1t       .L002A0748
     /* 1A0804 002A0684 00000000 */   nop
@@ -1093,7 +1093,7 @@ glabel func_002A0500
     /* 1A1638 002A14B8 486A080C */  jal        Fade__7CCameraFfs
     /* 1A163C 002A14BC 01000524 */   addiu     $a1, $zero, 0x1
   .L002A14C0:
-    /* 1A1640 002A14C0 B0BB8393 */  lbu        $v1, %gp_rel(D_00666DA0)($gp)
+    /* 1A1640 002A14C0 B0BB8393 */  lbu        $v1, %gp_rel(bLimitPlayerDistance__10CGameLogic)($gp)
     /* 1A1644 002A14C4 A6006010 */  beqz       $v1, .L002A1760
     /* 1A1648 002A14C8 7100013C */   lui       $at, %hi(Players__6CWorld)
     /* 1A164C 002A14CC D096248C */  lw         $a0, %lo(Players__6CWorld)($at)
@@ -1213,7 +1213,7 @@ glabel func_002A0500
     /* 1A17D4 002A1654 42180146 */  mul.s      $f1, $f3, $f1
     /* 1A17D8 002A1658 40080546 */  add.s      $f1, $f1, $f5
     /* 1A17DC 002A165C 44000146 */  c1         0x10044
-    /* 1A17E0 002A1660 B4BB80C7 */  lwc1       $f0, %gp_rel(D_00666DA4)($gp)
+    /* 1A17E0 002A1660 B4BB80C7 */  lwc1       $f0, %gp_rel(MaxPlayerDistance__10CGameLogic)($gp)
     /* 1A17E4 002A1664 36080046 */  c.le.s     $f1, $f0
     /* 1A17E8 002A1668 3D000145 */  bc1t       .L002A1760
     /* 1A17EC 002A166C 7100013C */   lui       $at, %hi(Players__6CWorld)

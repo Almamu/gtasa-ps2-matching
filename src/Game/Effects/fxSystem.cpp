@@ -358,132 +358,7 @@ bool8 FxSystem_c::IsVisible()
     return true;
 }
 
-bool8 FxSystem_c::Update(RwCamera *camPtr, float deltaTime)
-{
-    if (m_killStatus == FX_KILLED)
-        return true;
-
-    if (m_killStatus == FX_KILL)
-    {
-        m_killStatus = FX_KILLED;
-        return false;
-    }
-    else
-    {
-        RwMatrix compositeMat;
-        RwMatrix *pCompositeMat = &compositeMat;
-        GetCompositeMatrix(pCompositeMat);
-
-        float prevDistToCam = m_distToCam;
-        RwV3d *camPos = &RwFrameGetMatrix(RwCameraGetFrame(camPtr))->pos;
-        RwV3d *fxPos = &pCompositeMat->pos;
-
-
-        RwV3d fx2Cam;
-        RwV3dSub(&fx2Cam, camPos, fxPos);
-        m_distToCam = RwV3dLength(&fx2Cam);
-
-        float cullDist = FX_DIV256(m_bpPtr->m_cullDist_ui16);
-
-        bool8 culled = false;
-
-        if (m_bpPtr->m_playMode != FX_PLAY_ONCE)
-        {
-            if (m_distToCam < cullDist)
-            {
-                if (!IsVisible())
-                    culled = true;
-            }
-            else
-                culled = true;
-        }
-
-        if (!culled && m_playStatus == FX_PLAYING)
-        {
-            deltaTime = (m_timeMult_ui16 / FX_MULT_SCALE) * deltaTime;
-
-            if (m_useConstTime)
-                m_currTime = FX_DIV256(m_constTime_ui16);
-            else
-                m_currTime += deltaTime;
-
-            if (m_bpPtr->m_playMode == FX_PLAY_LOOP && m_bpPtr->m_loopIntervalMin > 0.0f)
-            {
-                if (m_currTime > m_bpPtr->m_length)
-                    m_stopParticleCreation = true;
-
-                if (m_currTime > m_bpPtr->m_length + m_loopInterval)
-                {
-                    m_currTime -= m_bpPtr->m_length + m_loopInterval;
-                    m_loopInterval =
-                        m_bpPtr->m_loopIntervalMin +
-                        ((rand() % 10000) * 0.0001f + 0.0f) * (m_bpPtr->m_loopIntervalMax - m_bpPtr->m_loopIntervalMin);
-                    m_stopParticleCreation = false;
-                }
-            }
-            else if (m_currTime > m_bpPtr->m_length)
-            {
-                if (m_bpPtr->m_playMode == FX_PLAY_ONCE)
-                {
-                    if (m_killStatus == FX_KILL_WHEN_DONE)
-                    {
-                        Stop();
-                        m_killStatus = FX_KILL;
-                    }
-                    else
-                    {
-                        Stop();
-                    }
-                }
-                else if (m_bpPtr->m_playMode == FX_PLAY_ONCE_HOLD)
-                {
-                    m_currTime = m_bpPtr->m_length;
-                }
-                else if (m_bpPtr->m_playMode == FX_PLAY_LOOP)
-                {
-                    m_currTime -= m_bpPtr->m_length;
-                }
-                else if (m_bpPtr->m_playMode == FX_PLAY_IN_RANGE)
-                {
-                    Stop();
-                }
-            }
-
-            if (m_prevCulled)
-                deltaTime += 0.25f;
-
-            for (int32 i = 0; i < m_bpPtr->m_numFxPrimBPs; i++)
-                m_fxPrimPtrs[i]->Update(m_currTime, deltaTime);
-        }
-        else if (m_playStatus == FX_STOPPED)
-        {
-            // m_distToCam's test first (line 964: its load at column 8, the `&&` at 31)
-            if (m_distToCam < cullDist && prevDistToCam >= cullDist)
-            {
-                if (m_bpPtr->m_playMode == FX_PLAY_IN_RANGE)
-                    Play();
-            }
-        }
-
-        m_prevCulled = culled;
-
-        if (m_playStatus == FX_PLAYING)
-            DoFxAudio(*fxPos);
-
-        return false;
-    }
-}
-
-void FxSystem_c::CopyParentMatrix()
-{
-    RwMatrix *parentMat = m_parentMat;
-
-    m_parentMat = RwMatrixCreate();
-    *m_parentMat = *parentMat;
-
-    m_allocatedParentMat = true;
-}
-
+// defined ahead of Update, which inlines it (0x3D5F50)
 void FxSystem_c::GetCompositeMatrix(RwMatrix *compMat)
 {
 
@@ -496,6 +371,125 @@ void FxSystem_c::GetCompositeMatrix(RwMatrix *compMat)
         RwMatrixMultiply(compMat, &m_offsetMat, m_parentMat);
     }
 
+}
+
+// The PS2's works out the matrix and the distance before the kill tests (0x3D5F50-0x3D6070), and culls with one
+// expression; the inline depth is enough for IsVisible's frustum test, inlined (0x3D60EC)
+#pragma push
+#pragma inline_depth(8)
+bool8 FxSystem_c::Update(RwCamera *camPtr, float deltaTime)
+{
+    RwMatrix compositeMat;
+    GetCompositeMatrix(&compositeMat);
+
+    float prevDistToCam = m_distToCam;
+    RwV3d *camPos = &RwFrameGetMatrix(RwCameraGetFrame(camPtr))->pos;
+    RwV3d *fxPos = &compositeMat.pos;
+
+    RwV3d fx2Cam;
+    RwV3dSub(&fx2Cam, camPos, fxPos);
+    m_distToCam = RwV3dLength(&fx2Cam);
+
+    float cullDist = FX_DIV256(m_bpPtr->m_cullDist_ui16);
+
+    if (m_killStatus == FX_KILLED)
+        return true;
+
+    if (m_killStatus == FX_KILL)
+    {
+        m_killStatus = FX_KILLED;
+        return false;
+    }
+
+    bool8 culled = false;
+
+    if (m_bpPtr->m_playMode != FX_PLAY_ONCE)
+        culled = !(m_distToCam < cullDist && IsVisible());
+
+    if (!culled && m_playStatus == FX_PLAYING)
+    {
+        deltaTime = ((int32)m_timeMult_ui16 / FX_MULT_SCALE) * deltaTime; // a signed conversion (0x3D6234)
+
+        if (m_useConstTime)
+            m_currTime = FX_DIV256(m_constTime_ui16);
+        else
+            m_currTime += deltaTime;
+
+        if (m_bpPtr->m_playMode == FX_PLAY_LOOP && m_bpPtr->m_loopIntervalMin > 0.0f)
+        {
+            if (m_currTime > m_bpPtr->m_length)
+                m_stopParticleCreation = true;
+
+            if (m_currTime > m_bpPtr->m_length + m_loopInterval)
+            {
+                m_currTime -= m_bpPtr->m_length + m_loopInterval;
+                m_loopInterval =
+                    m_bpPtr->m_loopIntervalMin +
+                    ((rand() % 10000) * 0.0001f + 0.0f) * (m_bpPtr->m_loopIntervalMax - m_bpPtr->m_loopIntervalMin);
+                m_stopParticleCreation = false;
+            }
+        }
+        else if (m_currTime > m_bpPtr->m_length)
+        {
+            if (m_bpPtr->m_playMode == FX_PLAY_ONCE)
+            {
+                if (m_killStatus == FX_KILL_WHEN_DONE)
+                {
+                    Stop();
+                    m_killStatus = FX_KILL;
+                }
+                else
+                {
+                    Stop();
+                }
+            }
+            else if (m_bpPtr->m_playMode == FX_PLAY_ONCE_HOLD)
+            {
+                m_currTime = m_bpPtr->m_length;
+            }
+            else if (m_bpPtr->m_playMode == FX_PLAY_LOOP)
+            {
+                m_currTime -= m_bpPtr->m_length;
+            }
+            else if (m_bpPtr->m_playMode == FX_PLAY_IN_RANGE)
+            {
+                Stop();
+            }
+        }
+
+        if (m_prevCulled)
+            deltaTime += 0.25f;
+
+        for (int32 i = 0; i < m_bpPtr->m_numFxPrimBPs; i++)
+            m_fxPrimPtrs[i]->Update(m_currTime, deltaTime);
+    }
+    else if (m_playStatus == FX_STOPPED)
+    {
+        // m_distToCam's test first (line 964: its load at column 8, the `&&` at 31)
+        if (m_distToCam < cullDist && prevDistToCam >= cullDist)
+        {
+            if (m_bpPtr->m_playMode == FX_PLAY_IN_RANGE)
+                Play();
+        }
+    }
+
+    m_prevCulled = culled;
+
+    if (m_playStatus == FX_PLAYING)
+        DoFxAudio(*fxPos);
+
+    return false;
+}
+#pragma pop
+
+void FxSystem_c::CopyParentMatrix()
+{
+    RwMatrix *parentMat = m_parentMat;
+
+    m_parentMat = RwMatrixCreate();
+    *m_parentMat = *parentMat;
+
+    m_allocatedParentMat = true;
 }
 
 int32 FxSystem_c::GetPlayStatus()
@@ -589,10 +583,9 @@ bool8 FxSystem_c::GetBoundingSphereWld(FxSphere_c *bSphere)
         return false;
 
     RwMatrix compositeMat;
-    RwMatrix *pCompositeMat = &compositeMat;
-    GetCompositeMatrix(pCompositeMat);
+    GetCompositeMatrix(&compositeMat);  // inlined on the PS2 (0x3D6900)
 
-    RwV3dTransformPoints(&bSphere->m_center, &m_boundingSphere->m_center, 1, pCompositeMat);
+    RwV3dTransformPoints(&bSphere->m_center, &m_boundingSphere->m_center, 1, &compositeMat);
     bSphere->m_radius = m_boundingSphere->m_radius;
 
 

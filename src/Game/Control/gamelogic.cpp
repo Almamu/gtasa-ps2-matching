@@ -692,7 +692,8 @@ bool CGameLogic::IsPlayerAllowedToGoInThisDirection(CPlayerPed *pPlayerPed, CVec
     if (PlayerDist < MaxPlayerDistance + fExtraDist)
         return true;
 
-    float DotPr = DotProduct(Dir, CWorld::Players[0].pPed->GetPosition() - CWorld::Players[1].pPed->GetPosition());
+    // the difference first (0x2A1C48)
+    float DotPr = DotProduct(CWorld::Players[0].pPed->GetPosition() - CWorld::Players[1].pPed->GetPosition(), Dir);
 
     if (pPlayerPed == CWorld::Players[0].pPed)
     {

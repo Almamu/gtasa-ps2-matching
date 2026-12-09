@@ -70,10 +70,9 @@ void FxManager_c::CalcFrustumInfo(RwCamera *camPtr)
     RwMatrix *camMatPtr = RwFrameGetMatrix(RwCameraGetFrame(camPtr));
 
     const RwV2d *pVw = &camPtr->viewWindow;
-    float farPlane = camPtr->farPlane;
-
     float dy = CMaths::Sqrt(pVw->x * pVw->x + pVw->y * pVw->y);
-    float dw = farPlane * CMaths::Sqrt(dy * dy + 1.0f);
+    // the far plane is read here, after dy (0x3D42A4)
+    float dw = camPtr->farPlane * CMaths::Sqrt(dy * dy + 1.0f);
 
     float beta = CMaths::ATan2(dy, 1.0f);
     beta = FX_RAD2DEG(beta);

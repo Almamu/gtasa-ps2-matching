@@ -1763,6 +1763,17 @@ void CMissionCleanup::RemoveEntityFromList(Int32 Id, UInt8 Type)
                     }
                 }
                 break;
+            case CLEANUP_EFFECT_SYSTEM:
+            case CLEANUP_PEDGROUP:
+            case CLEANUP_THREAT_LIST:
+            case CLEANUP_ATTRACTOR:
+            case CLEANUP_SEQUENCE_TASK:
+            case CLEANUP_DECISION_MAKER:
+            case CLEANUP_FRIEND_LIST:
+            case CLEANUP_SEARCHLIGHT:
+            case CLEANUP_CHECKPOINT:
+            case CLEANUP_TEXTURE_DICTIONARY:
+                break;
             }
             Curr->Id = 0;
             Curr->Type = CLEANUP_UNUSED;

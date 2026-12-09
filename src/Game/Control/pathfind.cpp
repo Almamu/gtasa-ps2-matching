@@ -1481,7 +1481,8 @@ Int32 CPathFind::RecordNodesInCircle(const CVector &Centre, const float Radius, 
 CNodeAddress CPathFind::FindNodeClosestToCoorsFavourDirection(CVector SearchCoors, UInt8 GraphType, float DirX,
                                                               float DirY)
 {
-    Int32 Region, Node;
+    Int32 Node, Region;
+    CNodeAddress ClosestNode;
     float ClosestDist, ThisDist;
     Int32 StartNode, EndNode;
     float DiffX, DiffY, Length;
@@ -1497,7 +1498,8 @@ CNodeAddress CPathFind::FindNodeClosestToCoorsFavourDirection(CVector SearchCoor
         DirX = 1.0f;
     }
 
-    CNodeAddress ClosestNode;
+    // the PS2 constructs ClosestNode first and empties it again here (0x1E9B10, 0x1E9B58)
+    ClosestNode.SetEmpty();
     ClosestDist = PF_NODE_SEARCH_START_DIST;
 
     for (Region = 0; Region < NUM_PATH_MAP_AREAS + NUM_PATH_INTERIOR_AREAS; Region++)
@@ -1539,7 +1541,7 @@ CNodeAddress CPathFind::FindNodeClosestToCoorsFavourDirection(CVector SearchCoor
                         DiffX = 1.0f;
                     }
 
-                    ThisDist += (DirX * DiffX + DirY * DiffY - 1.0f) * -PF_FAVOUR_DIRECTION_WEIGHT;
+                    ThisDist += (DiffX * DirX + DiffY * DirY - 1.0f) * -PF_FAVOUR_DIRECTION_WEIGHT;
 
                     if (ThisDist < ClosestDist)
                     {
@@ -1560,10 +1562,13 @@ void CPathFind::FindNodePairClosestToCoors(CVector SearchCoors, UInt8 GraphType,
                                            bool bIgnoreBetweenLevels, bool bWaterNode)
 {
     float ClosestDist, ThisDist;
-    Int32 Region, StartNode, EndNode, Node, Neighbour;
+    Int32 StartNode, EndNode, Neighbour, Region, Node;
     CNodeAddress ClosestNode, ClosestOtherNode, OtherNode;
     CVector Diff;
 
+    // emptied again: the PS2 stores OtherNode's empty region first (0x1E9EE4)
+    ClosestNode.SetEmpty();
+    ClosestOtherNode.SetEmpty();
     ClosestDist = PF_NODE_SEARCH_START_DIST;
 
     for (Region = 0; Region < NUM_PATH_MAP_AREAS + NUM_PATH_INTERIOR_AREAS; Region++)
@@ -2923,13 +2928,13 @@ void CPathFind::RemoveInterior(UInt32 ID)
 
                             if (bRemovedOne && !bStillOneLeft)
                             {
-                                Int32 k;
-                                for (k = 0; k < PF_DYNAMIC_LINK_BLOCK_SIZE; k++)
+                                // a counter per loop: the PS2's second loop (0x1EF938) has its own registers
+                                for (Int32 k = 0; k < PF_DYNAMIC_LINK_BLOCK_SIZE; k++)
                                 {
                                     pAdjacentNodes[Region][pNode->IndexAdjacentNodes + k].SetEmpty();
                                 }
 
-                                for (k = 0; k < MAX_NUM_DYNAMIC_LINKS; k++)
+                                for (Int32 k = 0; k < MAX_NUM_DYNAMIC_LINKS; k++)
                                 {
                                     if (NewAdjNodeIndex[Region][k] == pNode->IndexAdjacentNodes)
                                     {

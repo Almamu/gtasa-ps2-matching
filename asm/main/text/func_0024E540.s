@@ -203,7 +203,7 @@ glabel func_0024E540
     /* 14E98C 0024E80C 1800A0E4 */  swc1       $f0, 0x18($a1)
     /* 14E990 0024E810 2000A3A0 */  sb         $v1, 0x20($a1)
     /* 14E994 0024E814 2300A2A0 */  sb         $v0, 0x23($a1)
-    /* 14E998 0024E818 5C42070C */  jal        func_001D0970
+    /* 14E998 0024E818 5C42070C */  jal        FindGhostRoadHeight__8CCarCtrlFP8CVehicle
     /* 14E99C 0024E81C 2800A0AC */   sw        $zero, 0x28($a1)
     /* 14E9A0 0024E820 8801A3C7 */  lwc1       $f3, 0x188($sp)
     /* 14E9A4 0024E824 36000346 */  c.le.s     $f0, $f3
@@ -366,7 +366,7 @@ glabel func_0024E540
     /* 14EBF8 0024EA78 8C3E040C */  jal        ForceUpVector__7CMatrixF7CVector
     /* 14EBFC 0024EA7C E000A527 */   addiu     $a1, $sp, 0xE0
     /* 14EC00 0024EA80 1400118E */  lw         $s1, 0x14($s0)
-    /* 14EC04 0024EA84 5C42070C */  jal        func_001D0970
+    /* 14EC04 0024EA84 5C42070C */  jal        FindGhostRoadHeight__8CCarCtrlFP8CVehicle
     /* 14EC08 0024EA88 2D200002 */   daddu     $a0, $s0, $zero
     /* 14EC0C 0024EA8C 0000198E */  lw         $t9, 0x0($s0)
     /* 14EC10 0024EA90 06050046 */  mov.s      $f20, $f0

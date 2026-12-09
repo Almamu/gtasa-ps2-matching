@@ -437,6 +437,8 @@ void CScriptsForBrains::StartOrRequestNewStreamedScriptBrain(UInt8 ScriptBrainIn
             if (((CObject *)pEntity)->m_nObjectFlags.ScriptBrainStatus != CObject::OBJECT_DOESNT_USE_SCRIPT_BRAIN)
                 return;
             break;
+        case CODE_ATTRACTOR_PED:  // an empty case on the PS2 (0x4D0368)
+            break;
         }
     }
 
@@ -473,6 +475,9 @@ void CScriptsForBrains::StartOrRequestNewStreamedScriptBrain(UInt8 ScriptBrainIn
                 ((CPed *)pEntity)->m_nPedFlags.bWaitingForScriptBrainToLoad = true;
                 CTheScripts::AddToWaitingForScriptBrainArray(pEntity, ScriptBrainIndex);
             }
+            break;
+        case OBJECT_STREAMED:  // empty cases on the PS2 (0x4D04D4)
+        case CODE_ATTRACTOR_PED:
             break;
         }
     }

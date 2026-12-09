@@ -194,9 +194,9 @@ glabel func_0059BF00
     /* 49C320 0059C1A0 03004010 */  beqz       $v0, .L0059C1B0
     /* 49C324 0059C1A4 02000224 */   addiu     $v0, $zero, 0x2
     /* 49C328 0059C1A8 03000010 */  b          .L0059C1B8
-    /* 49C32C 0059C1AC B40482AF */   sw        $v0, %gp_rel(D_0066B6A4)($gp)
+    /* 49C32C 0059C1AC B40482AF */   sw        $v0, %gp_rel(bDrawCrossHair__11CTheScripts)($gp)
   .L0059C1B0:
-    /* 49C330 0059C1B0 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
+    /* 49C330 0059C1B0 B40480AF */  sw         $zero, %gp_rel(bDrawCrossHair__11CTheScripts)($gp)
     /* 49C334 0059C1B4 00000000 */  nop
   .L0059C1B8:
     /* 49C338 0059C1B8 F1010010 */  b          .L0059C980

@@ -36,7 +36,38 @@ typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
         (mpMatrix)->pos.z = 0; \
         rwMatrixSetFlags((mpMatrix), rwMATRIXTYPEORTHONORMAL); \
     } while (0)
-#define RtQuatConvertToMatrixMacro(qpQuat, mpMatrix) RtQuatUnitConvertToMatrixMacro((qpQuat), (mpMatrix))
+/* RenderWare 3.6's quaternion to matrix conversion: scaled by 2 over the modulus squared (BoneNode_c::CalcWldMat,
+ * 0x4F9070) */
+#define RtQuatConvertToMatrixMacro(qpQuat, mpMatrix) \
+    do { \
+        RwReal rS; \
+        RwV3d rV; \
+        RwV3d rW; \
+        RwV3d square; \
+        RwV3d cross; \
+        rS = ((RwReal)2) / RtQuatModulusSquared((qpQuat)); \
+        RwV3dScale(&rV, &(qpQuat)->imag, rS); \
+        RwV3dScale(&rW, &rV, (qpQuat)->real); \
+        square.x = (qpQuat)->imag.x * rV.x; \
+        square.y = (qpQuat)->imag.y * rV.y; \
+        square.z = (qpQuat)->imag.z * rV.z; \
+        cross.x = (qpQuat)->imag.y * rV.z; \
+        cross.y = (qpQuat)->imag.z * rV.x; \
+        cross.z = (qpQuat)->imag.x * rV.y; \
+        (mpMatrix)->right.x = ((RwReal)1) - (square.y + square.z); \
+        (mpMatrix)->right.y = cross.z + rW.z; \
+        (mpMatrix)->right.z = cross.y - rW.y; \
+        (mpMatrix)->up.x = cross.z - rW.z; \
+        (mpMatrix)->up.y = ((RwReal)1) - (square.z + square.x); \
+        (mpMatrix)->up.z = cross.x + rW.x; \
+        (mpMatrix)->at.x = cross.y + rW.y; \
+        (mpMatrix)->at.y = cross.x - rW.x; \
+        (mpMatrix)->at.z = ((RwReal)1) - (square.x + square.y); \
+        (mpMatrix)->pos.x = ((RwReal)0); \
+        (mpMatrix)->pos.y = ((RwReal)0); \
+        (mpMatrix)->pos.z = ((RwReal)0); \
+        rwMatrixSetFlags((mpMatrix), rwMATRIXTYPEORTHONORMAL & ~rwMATRIXINTERNALIDENTITY); \
+    } while (0)
 #define RtQuatUnitConvertToMatrix(qpQuat, mpMatrix) RtQuatUnitConvertToMatrixMacro((qpQuat), (mpMatrix))
 #define RtQuatConvertToMatrix(qpQuat, mpMatrix) RtQuatConvertToMatrixMacro((qpQuat), (mpMatrix))
 

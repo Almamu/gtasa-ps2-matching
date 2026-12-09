@@ -2352,9 +2352,9 @@ void CHud::DrawCrossHairs()
     bool bExtraCrossHairMode = false;
     // Accepted as the original's: ME, mobile edited the function here
     // (maintainer, 2026-11-20, #3296; was FAKEMATCH #2197).
-    // Android declares the offsets in the sprite branch; up here (the initialisers are dead) they
-    // are numbered ahead of the first two branches' locals, which is what orders the sums in the four sprite calls
-    float fOffsetx = 0.0f, fOffsety = 0.0f;
+    // Android declares the offsets in the sprite branch; up here they are numbered ahead of the first two branches'
+    // locals, which is what orders the sums in the four sprite calls. No initialisers: the PS2 has no zero for them
+    float fOffsetx, fOffsety;
 
     // RV (#3296): no CameraMode local (libGTASA's, Android's): PC reads the active camera's mode again at each test,
     // and the local gives other bytes (rvn, 2026-11-21)
@@ -2383,11 +2383,15 @@ void CHud::DrawCrossHairs()
         TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_SNIPER_RUNABOUT)
         bExtraCrossHairMode = true;
 
-    bool bDoFreeAimTarget = false;  // unused: libGTASA's DWARF (990, const 0)
+    // libGTASA's DWARF has it as a constant 0; the PS2 sets it and tests it with the player (0x2AAAC4, 0x2AAB14)
+    bool bDoFreeAimTarget = false;
 
     if (!pPlayerPed->GetWeaponLockOnTarget() && pPlayerPed->GetPlayerData()->m_bFreeAiming &&
         (!pPlayerPed->GetPedIntelligence()->GetTaskUseGun() ||
          !pPlayerPed->GetPedIntelligence()->GetTaskUseGun()->GetSkipAim()))
+        bDoFreeAimTarget = true;
+
+    if (pPlayerPed && bDoFreeAimTarget)
     {
         if ((TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_AIMWEAPON ||
              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_AIMWEAPON_FROMCAR ||
@@ -2400,8 +2404,11 @@ void CHud::DrawCrossHairs()
              pPlayerPed->GetWeapon()->m_eWeaponType == WEAPONTYPE_MINIGUN ||
              pPlayerPed->GetWeapon()->m_eWeaponType == WEAPONTYPE_FLAMETHROWER))
         {
-            bExtraCrossHairMode = TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_AIMWEAPON ||
-                                  TheCamera.m_uiTransitionState == CCamera::TRANS_NONE;
+            // stored as 1 first and cleared (0x2AABE0)
+            bExtraCrossHairMode = true;
+            if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_AIMWEAPON &&
+                TheCamera.m_uiTransitionState != CCamera::TRANS_NONE)
+                bExtraCrossHairMode = false;
         }
     }
 
@@ -2416,7 +2423,9 @@ void CHud::DrawCrossHairs()
         {
             float f3rdPersonAimX = DEFAULT_SCREEN_WIDTH * CCamera::m_f3rdPersonCHairMultX;
             float f3rdPersonAimY = DEFAULT_SCREEN_HEIGHT * CCamera::m_f3rdPersonCHairMultY;
-            float fScopeSizeMult = pPlayerPed->GetWeaponRadiusOnScreen();
+            float fScopeSizeMult = 0.5f; // the PS2 tests the player here (0x2AACB0)
+            if (pPlayerPed)
+                fScopeSizeMult = pPlayerPed->GetWeaponRadiusOnScreen();
 
             if (fScopeSizeMult == PLAYER_MIN_WEAPON_RADIUS_ON_SCREEN)
                 CSprite2d::DrawRect(
@@ -2430,21 +2439,22 @@ void CHud::DrawCrossHairs()
             float ch_size_x = (SCALE_HUD_X(HUD_CROSSHAIR_SIZE)) * fScopeSizeMult;
             float ch_size_y = (SCALE_HUD_Y(HUD_CROSSHAIR_SIZE)) * fScopeSizeMult;
 
-            // the crosshair sprite is one quarter, drawn four times mirrored around the aim point
-            float ch_pos_x = f3rdPersonAimX + ch_size_x * 0.5f - (SCALE_HUD_X(HUD_CROSSHAIR_SIZE)) * fScopeSizeMult;
-            float ch_pos_y = f3rdPersonAimY + ch_size_y * 0.5f - (SCALE_HUD_Y(HUD_CROSSHAIR_SIZE)) * fScopeSizeMult;
+            // the crosshair sprite is one quarter, drawn four times mirrored around the aim point; the halves are
+            // divisions on the PS2 (0x2AAD48), here and in the sprite branch
+            float ch_pos_x = f3rdPersonAimX + ch_size_x / 2.0f - (SCALE_HUD_X(HUD_CROSSHAIR_SIZE)) * fScopeSizeMult;
+            float ch_pos_y = f3rdPersonAimY + ch_size_y / 2.0f - (SCALE_HUD_Y(HUD_CROSSHAIR_SIZE)) * fScopeSizeMult;
 
             Sprites[HUD_STANDARD_CROSSHAIR].Draw(
-                CRect(ch_pos_x, ch_pos_y, ch_pos_x + ch_size_x * 0.5f, ch_pos_y + ch_size_y * 0.5f),
+                CRect(ch_pos_x, ch_pos_y, ch_pos_x + ch_size_x / 2.0f, ch_pos_y + ch_size_y / 2.0f),
                 CRGBA(255, 255, 255, 255));
             Sprites[HUD_STANDARD_CROSSHAIR].Draw(
-                CRect(ch_pos_x + ch_size_x, ch_pos_y, ch_pos_x + ch_size_x * 0.5f, ch_pos_y + ch_size_y * 0.5f),
+                CRect(ch_pos_x + ch_size_x, ch_pos_y, ch_pos_x + ch_size_x / 2.0f, ch_pos_y + ch_size_y / 2.0f),
                 CRGBA(255, 255, 255, 255));
             Sprites[HUD_STANDARD_CROSSHAIR].Draw(
-                CRect(ch_pos_x, ch_pos_y + ch_size_y, ch_pos_x + ch_size_x * 0.5f, ch_pos_y + ch_size_y * 0.5f),
+                CRect(ch_pos_x, ch_pos_y + ch_size_y, ch_pos_x + ch_size_x / 2.0f, ch_pos_y + ch_size_y / 2.0f),
                 CRGBA(255, 255, 255, 255));
             Sprites[HUD_STANDARD_CROSSHAIR].Draw(CRect(ch_pos_x + ch_size_x, ch_pos_y + ch_size_y,
-                                                       ch_pos_x + ch_size_x * 0.5f, ch_pos_y + ch_size_y * 0.5f),
+                                                       ch_pos_x + ch_size_x / 2.0f, ch_pos_y + ch_size_y / 2.0f),
                                                  CRGBA(255, 255, 255, 255));
         }
         else if (CTheScripts::bDrawCrossHair != SCRIPT_CROSSHAIR_CAMERA &&
@@ -2532,21 +2542,21 @@ void CHud::DrawCrossHairs()
                 RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
                 RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(pTexture));
 
-                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 - fSizex * 0.5f - fOffsetx,
-                                            DEFAULT_SCREEN_HEIGHT / 2 - fSizey * 0.5f - fOffsety, 1.0f,
-                                            fSizex * 0.5f, fSizey * 0.5f, 255, 255, 255, 255, 0.01f, 255, false,
+                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 - fSizex / 2.0f - fOffsetx,
+                                            DEFAULT_SCREEN_HEIGHT / 2 - fSizey / 2.0f - fOffsety, 1.0f,
+                                            fSizex / 2.0f, fSizey / 2.0f, 255, 255, 255, 255, 0.01f, 255, false,
                                             false);
-                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 + fSizex * 0.5f + fOffsetx,
-                                            DEFAULT_SCREEN_HEIGHT / 2 - fSizey * 0.5f - fOffsety, 1.0f,
-                                            fSizex * 0.5f, fSizey * 0.5f, 255, 255, 255, 255, 0.01f, 255, true,
+                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 + fSizex / 2.0f + fOffsetx,
+                                            DEFAULT_SCREEN_HEIGHT / 2 - fSizey / 2.0f - fOffsety, 1.0f,
+                                            fSizex / 2.0f, fSizey / 2.0f, 255, 255, 255, 255, 0.01f, 255, true,
                                             false);
-                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 - fSizex * 0.5f - fOffsetx,
-                                            DEFAULT_SCREEN_HEIGHT / 2 + fSizey * 0.5f + fOffsety, 1.0f,
-                                            fSizex * 0.5f, fSizey * 0.5f, 255, 255, 255, 255, 0.01f, 255, false,
+                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 - fSizex / 2.0f - fOffsetx,
+                                            DEFAULT_SCREEN_HEIGHT / 2 + fSizey / 2.0f + fOffsety, 1.0f,
+                                            fSizex / 2.0f, fSizey / 2.0f, 255, 255, 255, 255, 0.01f, 255, false,
                                             true);
-                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 + fSizex * 0.5f + fOffsetx,
-                                            DEFAULT_SCREEN_HEIGHT / 2 + fSizey * 0.5f + fOffsety, 1.0f,
-                                            fSizex * 0.5f, fSizey * 0.5f, 255, 255, 255, 255, 0.01f, 255, true,
+                CSprite::RenderOneXLUSprite(DEFAULT_SCREEN_WIDTH / 2 + fSizex / 2.0f + fOffsetx,
+                                            DEFAULT_SCREEN_HEIGHT / 2 + fSizey / 2.0f + fOffsety, 1.0f,
+                                            fSizex / 2.0f, fSizey / 2.0f, 255, 255, 255, 255, 0.01f, 255, true,
                                             true);
 
                 RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);

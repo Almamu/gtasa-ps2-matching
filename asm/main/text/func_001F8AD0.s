@@ -342,7 +342,7 @@ glabel func_001F8AD0
     /* F913C 001F8FBC A80483A3 */  sb         $v1, %gp_rel(D_0066B698)($gp)
     /* F9140 001F8FC0 AC0483A3 */  sb         $v1, %gp_rel(D_0066B69C)($gp)
     /* F9144 001F8FC4 B00483A3 */  sb         $v1, %gp_rel(D_0066B6A0)($gp)
-    /* F9148 001F8FC8 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
+    /* F9148 001F8FC8 B40480AF */  sw         $zero, %gp_rel(bDrawCrossHair__11CTheScripts)($gp)
     /* F914C 001F8FCC 100580A3 */  sb         $zero, %gp_rel(gAllowScriptedFixedCameraCollision)($gp)
     /* F9150 001F8FD0 BC0483A3 */  sb         $v1, %gp_rel(D_0066B6AC)($gp)
     /* F9154 001F8FD4 C00480A3 */  sb         $zero, %gp_rel(D_0066B6B0)($gp)
