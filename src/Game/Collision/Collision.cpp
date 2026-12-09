@@ -995,7 +995,7 @@ bool CCollision::ProcessLineSphere(const CColLine &line, const CColSphere &spher
     float fMagnitudeSqr = vecDirection.MagnitudeSqr();
 
     CVector vec = sphere.m_vecCentre - line.m_vecStart;
-    float fDistance = DotProduct(vecDirection, vec);
+    float fDistance = DotProduct(vec, vecDirection);  // the PS2's operand order (120654)
 
     float b = -fDistance;
     float c = vec.MagnitudeSqr() - CMaths::Sqr(sphere.m_fRadius);
@@ -1584,9 +1584,9 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 
             if (pStoredPoly)
             {
-                DecompressTranslationVector(pStoredPoly->V1, aVectors[triangle.m_nIndex1]);
-                DecompressTranslationVector(pStoredPoly->V2, aVectors[triangle.m_nIndex2]);
-                DecompressTranslationVector(pStoredPoly->V3, aVectors[triangle.m_nIndex3]);
+                DecompressTranslationVector((CVector &)pStoredPoly->V1, aVectors[triangle.m_nIndex1]);
+                DecompressTranslationVector((CVector &)pStoredPoly->V2, aVectors[triangle.m_nIndex2]);
+                DecompressTranslationVector((CVector &)pStoredPoly->V3, aVectors[triangle.m_nIndex3]);
                 pStoredPoly->bValidPolyStored = true;
                 pStoredPoly->lighting = triangle.m_nLighting;
             }
@@ -1970,6 +1970,9 @@ bool CCollision::ProcessVerticalLineTriangle(const CColLine &line, const Collisi
     return false;
 }
 
+// The PS2's (122d30): the line is transformed by VU0 and cut at the ratio so far, the spheres and boxes tested with no
+// surface checks, and the triangles by ProcessVerticalLineTriangles a section at a time where the model has them.
+// NONMATCHING: the line's cut (122dc8-122eb4) is scheduled differently, two words longer in the game
 bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                      float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff,
                                      CStoredCollPoly *pStoredPoly)
@@ -1978,59 +1981,51 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
     if (pColData == NULL)
         return false;
 
-    static CStoredCollPoly TempStoredPoly;
-    float DeltaX, DeltaY, DeltaZ;
+    float fRatio;
+    CMatrix matTransform;
+    CStoredCollPoly TempStoredPoly;
     CColLine TempLine;
     int32 i;
 
-    DeltaX = Line.m_vecStart.x - mat.tx;
-    DeltaY = Line.m_vecStart.y - mat.ty;
-    DeltaZ = Line.m_vecStart.z - mat.tz;
-    TempLine.m_vecStart.x = DeltaX * mat.xx + DeltaY * mat.yx + DeltaZ * mat.zx;
-    TempLine.m_vecStart.y = DeltaX * mat.xy + DeltaY * mat.yy + DeltaZ * mat.zy;
-    TempLine.m_vecStart.z = DeltaX * mat.xz + DeltaY * mat.yz + DeltaZ * mat.zz;
-
-    DeltaX = Line.m_vecEnd.x - mat.tx;
-    DeltaY = Line.m_vecEnd.y - mat.ty;
-    DeltaZ = Line.m_vecEnd.z - mat.tz;
-    TempLine.m_vecEnd.x = DeltaX * mat.xx + DeltaY * mat.yx + DeltaZ * mat.zx;
-    TempLine.m_vecEnd.y = DeltaX * mat.xy + DeltaY * mat.yy + DeltaZ * mat.zy;
-    TempLine.m_vecEnd.z = DeltaX * mat.xz + DeltaY * mat.yz + DeltaZ * mat.zz;
+    Invert(mat, matTransform);
+    TransformPoints((CVuVector *)&TempLine, 2, matTransform, &Line, sizeof(CVuVector));
+    if (fCollisionRatio < 1.0f)
+        *(CVuVector *)&TempLine.m_vecEnd =
+            CVector((RwV3d &)TempLine.m_vecStart) +
+            (CVector((RwV3d &)TempLine.m_vecEnd) - CVector((RwV3d &)TempLine.m_vecStart)) * fCollisionRatio;
 
     if (!TestLineBox(TempLine, colModel.GetBoundBox()))
         return false;
 
-    float fRatio = fCollisionRatio;
+    fRatio = 1.0f;
 
     for (i = 0; i < pColData->m_nNoOfSpheres; i++)
-    {
-        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pColData->m_pSphereArray[i].m_data.m_nSurfaceType))
-            continue;
-
         ProcessLineSphere(TempLine, pColData->m_pSphereArray[i], colPoint, fRatio);
-    }
 
     for (i = 0; i < pColData->m_nNoOfBoxes; i++)
-    {
-        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType))
-            continue;
-
         ProcessLineBox(TempLine, pColData->m_pBoxArray[i], colPoint, fRatio);
-    }
 
     CalculateTrianglePlanes(pColData);
     TempStoredPoly.bValidPolyStored = false;
 
-    for (i = 0; i < pColData->m_nNoOfTriangles; i++)
+    if (pColData->m_nNoOfTriangles)
     {
-        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pColData->m_pTriangleArray[i].m_nSurfaceType))
-            continue;
-
-        ProcessLineTriangle(TempLine, pColData->m_pTriCompressedVectorArray, pColData->m_pTriangleArray[i],
-                            pColData->m_pTrianglePlaneArray[i], colPoint, fRatio, &TempStoredPoly);
+        if (pColData->m_useColModelSections)
+        {
+            for (i = 0; i < pColData->GetNoOfColModelSections(); i++)
+            {
+                const CColModelSection &section = pColData->GetColModelSection(i);
+                if (TestLineBox(TempLine, section.bb))
+                    ProcessVerticalLineTriangles(TempLine, pColData, section.startIndex, section.endIndex + 1, colPoint,
+                                                 fRatio, &TempStoredPoly);
+            }
+        }
+        else
+            ProcessVerticalLineTriangles(TempLine, pColData, 0, pColData->m_nNoOfTriangles, colPoint, fRatio,
+                                         &TempStoredPoly);
     }
 
-    if (fRatio < fCollisionRatio)
+    if (fRatio < 1.0f)
     {
         colPoint.SetPosition(mat * colPoint.GetPosition());
         colPoint.SetNormal(Multiply3x3(mat, colPoint.GetNormal()));
@@ -2041,7 +2036,7 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
             pStoredPoly->V2 = mat * pStoredPoly->V2;
             pStoredPoly->V3 = mat * pStoredPoly->V3;
         }
-        fCollisionRatio = fRatio;
+        fCollisionRatio *= fRatio;
         return true;
     }
     return false;

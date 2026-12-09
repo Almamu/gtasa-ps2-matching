@@ -58,7 +58,7 @@ dlabel __vt__9CQuadBike
     /* 55D730 0065D5B0 A08A3D00 */ .word ProcessDrivingAnims__9CQuadBikeFP4CPedUc
     /* 55D734 0065D5B4 608E3D00 */ .word func_003D8E60
     /* 55D738 0065D5B8 307C3D00 */ .word SetupSuspensionLines__9CQuadBikeFv
-    /* 55D73C 0065D5BC 90481400 */ .word func_00144890
+    /* 55D73C 0065D5BC 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D740 0065D5C0 308D3D00 */ .word Fix__9CQuadBikeFv
     /* 55D744 0065D5C4 108E3D00 */ .word SetupDamageAfterLoad__9CQuadBikeFv
     /* 55D748 0065D5C8 F0B61500 */ .word func_0015B6F0

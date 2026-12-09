@@ -173,7 +173,7 @@ void CPools::MakeSureSlotInObjectPoolIsEmpty(Int32 Slot)
             CWorld::Remove(pOldObject);
             // a whole pool slot (CCutsceneObject's size): the original's object has GetStorageSize's copy (54f690,
             // mov eax, 19Ch) first in the object pool's run, so the size is read through it
-            memcpy((void *)pNewObject, (void *)pOldObject, CObjectPool::GetStorageSize());
+            memcpy((void *)pNewObject, (void *)pOldObject, GetObjectPool().GetStorageSize());
             CWorld::Add(pNewObject);
             pOldObject->m_pRwObject = NULL;
             delete pOldObject;

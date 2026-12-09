@@ -106,7 +106,7 @@ glabel CheckForShootingVehicleOccupant__7CWeaponFPP7CEntityP9CColPoint11eWeaponT
     /* 3E5A4 0013E424 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 3E5A8 0013E428 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 3E5AC 0013E42C 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 3E5B0 0013E430 7481040C */  jal        func_001205D0
+    /* 3E5B0 0013E430 7481040C */  jal        ProcessLineSphere__10CCollisionFRC8CColLineRC10CColSphereR9CColPointRf
     /* 3E5B4 0013E434 6C01A727 */   addiu     $a3, $sp, 0x16C
     /* 3E5B8 0013E438 04004010 */  beqz       $v0, .L0013E44C
     /* 3E5BC 0013E43C 00000000 */   nop
@@ -172,7 +172,7 @@ glabel CheckForShootingVehicleOccupant__7CWeaponFPP7CEntityP9CColPoint11eWeaponT
     /* 3E6A0 0013E520 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 3E6A4 0013E524 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 3E6A8 0013E528 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 3E6AC 0013E52C 7481040C */  jal        func_001205D0
+    /* 3E6AC 0013E52C 7481040C */  jal        ProcessLineSphere__10CCollisionFRC8CColLineRC10CColSphereR9CColPointRf
     /* 3E6B0 0013E530 6C01A727 */   addiu     $a3, $sp, 0x16C
     /* 3E6B4 0013E534 05004010 */  beqz       $v0, .L0013E54C
     /* 3E6B8 0013E538 01000326 */   addiu     $v1, $s0, 0x1

@@ -1234,7 +1234,7 @@ CVector CAutomobile::AddMovingCollisionSpeed(CVector &vecOffset)
         {
             static float TEST_FORKLIFT_VEL_MULT = 2.0f;
             fAngleSpeed = (float)m_nSuspensionHydraulics - (float)m_nOldSuspensionHydraulics;
-            fAngleSpeed = fAngleSpeed / CTimer::GetTimeStep() * TEST_FORKLIFT_VEL_MULT * FORKLIFT_MOVE_MULT;
+            fAngleSpeed *= FORKLIFT_MOVE_MULT * TEST_FORKLIFT_VEL_MULT / CTimer::GetTimeStep();  // the PS2's order (144b38)
             vecResult = fAngleSpeed * GetMatrix().GetUp();
         }
         else if (fAngleMult != 0.0f)
@@ -6470,8 +6470,9 @@ void CAutomobile::FixPanel(int32 index, ePanels iPanel)
 {
     Damage.SetPanelStatus(iPanel, DT_PANEL_INTACT);
 
-    // 4, one past the 3 panels: that the next member's bytes get tested is the original's own
-    for (int i = 0; i < 4; i++)
+    // 4, one past the 3 panels: that the next member's bytes get tested is the original's own. <= 3 on the PS2 (slti
+    // $at, 156dbc)
+    for (int i = 0; i <= 3; i++)
     {
         if (BouncingPanels[i].m_nComponentIndex == index)
         {

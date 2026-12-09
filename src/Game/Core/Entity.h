@@ -205,7 +205,7 @@ public:
         }
     }
     CVector GetBoundCentre() const;
-    void GetBoundCentre(CVector &centre) const;
+    void GetBoundCentre(RwV3d &centre) const;  // an RwV3d: callers hand it CVuVectors (GetIsTouching)
     float GetBoundRadius() const;  // defined after the class, as the DWARF has it (:512)
     virtual CRect GetBoundRect() const;  // vtable 9
     CColModel &GetColModel();
@@ -295,7 +295,7 @@ inline float CEntity::GetBoundRadius() const
 // Inline on the PS2, which has no copy of either: CPhysical::ProcessShiftSectorList has both (25c314-25c3e8), and the
 // game's GetBoundCentre() (22f3b0) runs into UpdateRwFrame (22f470). The centre is VU0's: a quadword subtraction
 // (vsub.xyz, 25c3bc)
-inline void CEntity::GetBoundCentre(CVector &centre) const
+inline void CEntity::GetBoundCentre(RwV3d &centre) const
 {
     TransformIntoWorldSpace(centre, CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundOffset());
 }

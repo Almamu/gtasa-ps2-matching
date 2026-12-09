@@ -155,7 +155,7 @@ glabel DragCarToPoint__8CCarCtrlFP8CVehicleP7CVector
     /* D10E4 001D0F64 4C01A3E7 */  swc1       $f3, 0x14C($sp)
     /* D10E8 001D0F68 A400A1E7 */  swc1       $f1, 0xA4($sp)
     /* D10EC 001D0F6C 7C00B6E7 */  swc1       $f22, 0x7C($sp)
-    /* D10F0 001D0F70 7481040C */  jal        func_001205D0
+    /* D10F0 001D0F70 7481040C */  jal        ProcessLineSphere__10CCollisionFRC8CColLineRC10CColSphereR9CColPointRf
     /* D10F4 001D0F74 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* D10F8 001D0F78 07004010 */  beqz       $v0, .L001D0F98
     /* D10FC 001D0F7C 00000000 */   nop

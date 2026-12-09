@@ -964,7 +964,8 @@ bool CEntity::IsVisible()
 
 bool CEntity::GetIsOnScreen()
 {
-    CVector centre;
+    // a quadword on the PS2 (centre lowest in the frame, 231500), handed to the camera as a CVector copy (0x231594)
+    CVuVector centre;
     GetBoundCentre(centre);
     return TheCamera.IsSphereVisible(centre, GetBoundRadius());
 }

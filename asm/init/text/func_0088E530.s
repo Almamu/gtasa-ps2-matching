@@ -129,7 +129,7 @@ glabel func_0088E530
   .L0088E6F0:
     /* D70 0088E6F0 14AE0B0C */  jal        func_002EB850
     /* D74 0088E6F4 00000000 */   nop
-    /* D78 0088E6F8 40B5080C */  jal        func_0022D500
+    /* D78 0088E6F8 40B5080C */  jal        DebugInitTextBuffer__6CDebugFv
     /* D7C 0088E6FC 00000000 */   nop
     /* D80 0088E700 2D200000 */  daddu      $a0, $zero, $zero
     /* D84 0088E704 2D280000 */  daddu      $a1, $zero, $zero

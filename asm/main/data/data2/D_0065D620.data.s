@@ -58,7 +58,7 @@ dlabel __vt__8CTrailer
     /* 55D860 0065D6E0 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55D864 0065D6E4 20DD1300 */ .word func_0013DD20
     /* 55D868 0065D6E8 708F3D00 */ .word SetupSuspensionLines__8CTrailerFv
-    /* 55D86C 0065D6EC 90481400 */ .word func_00144890
+    /* 55D86C 0065D6EC 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D870 0065D6F0 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D874 0065D6F4 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D878 0065D6F8 F0B61500 */ .word func_0015B6F0

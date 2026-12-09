@@ -5,7 +5,10 @@
 
 #include "Vector.h"
 
-class CVuVector : public CVector
+// Not a CVector on the PS2: an RwV3d, so where a CVector is wanted the game copies it into one first, through
+// CVector(const RwV3d &) (CEntity::GetIsOnScreen's centre 231594, CRenderer::ScanSectorList's camera position for
+// ShouldModelBeStreamed, CCollision::ProcessVerticalLine's stored poly 1231a0)
+class CVuVector : public RwV3d
 {
 public:
     float w;
@@ -14,6 +17,8 @@ public:
     CVuVector(const CVector &v);
     CVuVector &operator=(const CVuVector &v);
     void operator-=(const CVuVector &v);
+    float Magnitude() const { return ((const CVector *)this)->Magnitude(); }
+    float MagnitudeSqr() const { return ((const CVector *)this)->MagnitudeSqr(); }
 } __attribute__((aligned(16)));
 
 // the CVector read unaligned (ldr/ldl and lw) into one quadword (CRenderer::ShouldModelBeStreamed, 273cc0)

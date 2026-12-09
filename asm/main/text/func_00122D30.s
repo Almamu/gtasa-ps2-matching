@@ -135,7 +135,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 23088 00122F08 80180300 */  sll        $v1, $v1, 2
     /* 2308C 00122F0C 2D308002 */  daddu      $a2, $s4, $zero
     /* 23090 00122F10 3C02A727 */  addiu      $a3, $sp, 0x23C
-    /* 23094 00122F14 7481040C */  jal        func_001205D0
+    /* 23094 00122F14 7481040C */  jal        ProcessLineSphere__10CCollisionFRC8CColLineRC10CColSphereR9CColPointRf
     /* 23098 00122F18 21284300 */   addu      $a1, $v0, $v1
     /* 2309C 00122F1C 01001026 */  addiu      $s0, $s0, 0x1
   .L00122F20:

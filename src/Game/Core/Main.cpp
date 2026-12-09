@@ -267,7 +267,7 @@ void DoRWStuffEndOfFrame()
 
     FlushObrsPrintfs();
 
-    RwCameraEndUpdate(Scene.camera);
+    (RwCameraEndUpdate)(Scene.camera);  // the function on the PS2 (246350)
 
     RsCameraShowRaster(Scene.camera);
 }

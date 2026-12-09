@@ -34,7 +34,7 @@ CBmx::CBmx(int nModelIndex, UInt8 CreatedBy)
 
     m_vehicleType = VEHICLE_TYPE_BMX;
 
-    RideAnimData.m_animGroup = CAnimManager::ms_aAnimBlocks[pModelInfo->GetAnimFileIndex()].m_firstAssocGroup;
+    RideAnimData.m_animGroup = CAnimManager::GetAnimationBlock(pModelInfo->GetAnimFileIndex())->m_firstAssocGroup;
 
     if (RideAnimData.m_animGroup < ANIM_BMX_PED || RideAnimData.m_animGroup > ANIM_CHOPPA_PED)
         RideAnimData.m_animGroup = ANIM_BMX_PED;

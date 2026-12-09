@@ -13,8 +13,8 @@ glabel func_00658240
     /* 5583C0 00658240 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 5583C4 00658244 6900043C */  lui        $a0, %hi(aAutomobileColPoints)
     /* 5583C8 00658248 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 5583CC 0065824C 6900013C */  lui        $at, %hi(D_0068A8A8)
-    /* 5583D0 00658250 A8A820AC */  sw         $zero, %lo(D_0068A8A8)($at)
+    /* 5583CC 0065824C 6900013C */  lui        $at, %hi(PACKER_COL_PIVOT)
+    /* 5583D0 00658250 A8A820AC */  sw         $zero, %lo(PACKER_COL_PIVOT)($at)
     /* 5583D4 00658254 1600053C */  lui        $a1, %hi(func_0015ECC0)
     /* 5583D8 00658258 6900013C */  lui        $at, %hi(D_0068A8AC)
     /* 5583DC 0065825C 0040023C */  lui        $v0, (0x40000000 >> 16)

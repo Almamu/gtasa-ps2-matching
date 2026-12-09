@@ -317,13 +317,13 @@ glabel func_00246700
     /* 146D00 00246B80 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 146D04 00246B84 E056160C */  jal        func_00595B80
     /* 146D08 00246B88 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
-    /* 146D0C 00246B8C 44B5080C */  jal        func_0022D510
+    /* 146D0C 00246B8C 44B5080C */  jal        DebugDisplayTextBuffer__6CDebugFv
     /* 146D10 00246B90 00000000 */   nop
-    /* 146D14 00246B94 2841040C */  jal        func_001104A0
+    /* 146D14 00246B94 2841040C */  jal        FlushObrsPrintfs__Fv
     /* 146D18 00246B98 00000000 */   nop
     /* 146D1C 00246B9C 5CF60C0C */  jal        RwCameraEndUpdate
     /* 146D20 00246BA0 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146D24 00246BA4 086D0E0C */  jal        func_0039B420
+    /* 146D24 00246BA4 086D0E0C */  jal        RsCameraShowRaster__FP8RwCamera
     /* 146D28 00246BA8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146D2C 00246BAC 50ED090C */  jal        Update__6CTimerFv
     /* 146D30 00246BB0 00000000 */   nop

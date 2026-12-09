@@ -821,10 +821,10 @@ public:
     // IsSphereVisible show (420be0-420c30; Entity.cpp's 532860-532890 are the frustum getters below)
     const CMatrix &GetInverseMatrix() const { return m_matInverse; }
     const CMatrix &GetMirrorInverseMatrix() const { return m_matMirrorInverse; }
-    const CVector &GetLeftFrustumNormal() const { return m_vecFrustumNormals[FRUSTUM_LEFT]; }
-    const CVector &GetRightFrustumNormal() const { return m_vecFrustumNormals[FRUSTUM_RIGHT]; }
-    const CVector &GetBottomFrustumNormal() const { return m_vecFrustumNormals[FRUSTUM_BOTTOM]; }
-    const CVector &GetTopFrustumNormal() const { return m_vecFrustumNormals[FRUSTUM_TOP]; }
+    const CVector &GetLeftFrustumNormal() const { return (const CVector &)m_vecFrustumNormals[FRUSTUM_LEFT]; }
+    const CVector &GetRightFrustumNormal() const { return (const CVector &)m_vecFrustumNormals[FRUSTUM_RIGHT]; }
+    const CVector &GetBottomFrustumNormal() const { return (const CVector &)m_vecFrustumNormals[FRUSTUM_BOTTOM]; }
+    const CVector &GetTopFrustumNormal() const { return (const CVector &)m_vecFrustumNormals[FRUSTUM_TOP]; }
     // Android declares these with no body, and libGTASA has none; PC's out-of-line copies are Entity.cpp's (532860 to
     // 532890)
     const CVuVector *GetFrustumWorldNormals() const { return m_vecFrustumWorldNormals; }

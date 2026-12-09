@@ -1247,7 +1247,7 @@ void CRenderer::ScanPtrList_RequestModels(CPtrList &ptrList)
         {
             pEntity->SetScanCode(CWorld::GetCurrentScanCode());
             // passed as an RwV3d, a CVector copy of it made for the call on the PS2 (272f68)
-            if (ShouldModelBeStreamed(pEntity, (const RwV3d &)ms_vecCameraPosition, ms_fFarClipPlane))
+            if (ShouldModelBeStreamed(pEntity, ms_vecCameraPosition, ms_fFarClipPlane))
                 CStreaming::RequestModel(pEntity->GetModelIndex(), gStreamingFlags);
         }
     }

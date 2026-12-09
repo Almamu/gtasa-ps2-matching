@@ -54,7 +54,7 @@ glabel func_00593370
     /* 493590 00593410 00000000 */   nop
     /* 493594 00593414 5CF60C0C */  jal        RwCameraEndUpdate
     /* 493598 00593418 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 49359C 0059341C 086D0E0C */  jal        func_0039B420
+    /* 49359C 0059341C 086D0E0C */  jal        RsCameraShowRaster__FP8RwCamera
     /* 4935A0 00593420 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 4935A4 00593424 00000000 */  nop
   .L00593428:

@@ -167,7 +167,7 @@ glabel func_001221D0
     /* 225A0 00122420 80180300 */  sll        $v1, $v1, 2
     /* 225A4 00122424 2D306002 */  daddu      $a2, $s3, $zero
     /* 225A8 00122428 7C01A727 */  addiu      $a3, $sp, 0x17C
-    /* 225AC 0012242C 7481040C */  jal        func_001205D0
+    /* 225AC 0012242C 7481040C */  jal        ProcessLineSphere__10CCollisionFRC8CColLineRC10CColSphereR9CColPointRf
     /* 225B0 00122430 21284300 */   addu      $a1, $v0, $v1
     /* 225B4 00122434 00000000 */  nop
   .L00122438:

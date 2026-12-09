@@ -1307,7 +1307,7 @@ void CVehicleModelInfo::GetWheelPosn(int32 num, CVector &posn, bool bSkipTransfo
         for (pFrame = RwFrameGetParent(pFrame); pFrame; pFrame = RwFrameGetParent(pFrame))
             RwMatrixTransform(pNodeLTM, RwFrameGetMatrix(pFrame), rwCOMBINEPOSTCONCAT);
 
-        posn = *(CVector *)&pNodeLTM->pos;
+        posn = pNodeLTM->pos;  // through a CVector temporary on the PS2 (28ec10)
 
         RwMatrixDestroy(pNodeLTM);
     }
