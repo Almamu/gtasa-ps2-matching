@@ -9,7 +9,7 @@ nonmatching __vt__13CPedModelInfo
 dlabel __vt__13CPedModelInfo
     /* 55C540 0065C3C0 00000000 */ .word 0x00000000
     /* 55C544 0065C3C4 00000000 */ .word 0x00000000
-    /* 55C548 0065C3C8 C0C02800 */ .word func_0028C0C0
+    /* 55C548 0065C3C8 C0C02800 */ .word __dt__13CPedModelInfoFv
     /* 55C54C 0065C3CC D09B1A00 */ .word AsAtomicModelInfoPtr__14CBaseModelInfoFv
     /* 55C550 0065C3D0 C0801700 */ .word AsDamageAtomicModelInfoPtr__14CBaseModelInfoFv
     /* 55C554 0065C3D4 30F61F00 */ .word AsLodAtomicModelInfoPtr__14CBaseModelInfoFv
@@ -17,7 +17,7 @@ dlabel __vt__13CPedModelInfo
     /* 55C55C 0065C3DC F01E2700 */ .word GetTimeInfo__14CBaseModelInfoFv
     /* 55C560 0065C3E0 D0AA2800 */ .word Init__15CClumpModelInfoFv
     /* 55C564 0065C3E4 00AB2800 */ .word Shutdown__15CClumpModelInfoFv
-    /* 55C568 0065C3E8 20C82800 */ .word func_0028C820
+    /* 55C568 0065C3E8 20C82800 */ .word DeleteRwObject__13CPedModelInfoFv
     /* 55C56C 0065C3EC 70B52800 */ .word GetRwModelType__15CClumpModelInfoFv
     /* 55C570 0065C3F0 80AF2800 */ .word CreateInstance__15CClumpModelInfoFv
     /* 55C574 0065C3F4 B0AE2800 */ .word CreateInstance__15CClumpModelInfoFP11RwMatrixTag

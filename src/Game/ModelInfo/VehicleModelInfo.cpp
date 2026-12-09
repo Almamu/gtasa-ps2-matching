@@ -1107,8 +1107,7 @@ void CVehicleModelInfo::PreprocessHierarchy()
                     pFrame = (RwFrame *)nameAssoc.pObject;
                     pMatrix = RwFrameGetMatrix(pFrame);
 
-                    CVector vecPos = pMatrix->pos;
-                    m_pStructure->m_positions[pVehicle->pAssocArray[i].hierId] = vecPos;
+                    m_pStructure->m_positions[pVehicle->pAssocArray[i].hierId] = CVector(pMatrix->pos);
 
                     pFrame = RwFrameGetParent(pFrame);
                     if (pFrame)
@@ -1133,8 +1132,7 @@ void CVehicleModelInfo::PreprocessHierarchy()
                     RwFrame *pParentFrame = RwFrameGetParent(pFrame);
                     const int32 parentId = (int32)CVisibilityPlugins::GetFrameHierarchyId(pParentFrame);
 
-                    CVector vecPos = pMatrix->pos;
-                    m_pStructure->m_upgrades[id].posn = vecPos;
+                    m_pStructure->m_upgrades[id].posn = CVector(pMatrix->pos);  // temporaries on the PS2's stack (28e4f0)
                     m_pStructure->m_upgrades[id].quat.Set(*pMatrix);
                     m_pStructure->m_upgrades[id].parentCompId = parentId;
                 }
@@ -1152,7 +1150,8 @@ void CVehicleModelInfo::PreprocessHierarchy()
             }
         }
 
-        if (pVehicle->pAssocArray[i].flags & (VEHCOMP_PARENT_WHEEL | VEHCOMP_PARENT_CLONE))
+        if ((pVehicle->pAssocArray[i].flags & VEHCOMP_PARENT_WHEEL) ||
+            (pVehicle->pAssocArray[i].flags & VEHCOMP_PARENT_CLONE))  // tested one by one on the PS2 (28e630)
         {
             RwObjectIdAssoc assoc;
 
@@ -1161,6 +1160,7 @@ void CVehicleModelInfo::PreprocessHierarchy()
             RwFrameForAllChildren(RpClumpGetFrame((RpClump *)m_pRwObject), FindFrameFromIdCB, &assoc);
             pFrame = (RwFrame *)assoc.pObject;
 
+            if (pFrame)  // tested twice on the PS2 (28e6a0)
             while (pFrame)
             {
                 if (GetFirstObject(pFrame))
@@ -1208,7 +1208,10 @@ void CVehicleModelInfo::PreprocessHierarchy()
                 RwFrameForAllObjects((RwFrame *)assoc.pObject, GetOkAndDamagedAtomicCB, pAtomics);
                 if (pAtomics[0] && pAtomics[1])
                 {
-                    RpAtomicSetRenderCallBack(pAtomics[1], RpAtomicGetRenderCallBack(pAtomics[0]));
+                    // RpAtomicSetRenderCallBack's macro on the PS2 (28e870): it tests what it stored
+                    pAtomics[1]->renderCallBack = RpAtomicGetRenderCallBack(pAtomics[0]);
+                    if (pAtomics[1]->renderCallBack == NULL)
+                        pAtomics[1]->renderCallBack = AtomicDefaultRenderCallBack;
 
                     m_pStructure->m_nFlagDamageModelsAvailable |= (1 << pVehicle->pAssocArray[i].hierId);
                 }
@@ -1239,7 +1242,7 @@ void CVehicleModelInfo::PreprocessHierarchy()
                             RwMatrix *pExtraMatrix = RwFrameGetMatrix(pExtraFrame);
                             RwMatrixSetIdentityMacro(pExtraMatrix);
                             static float DOUBLE_WHEEL_POS_MULT = 1.15f;
-                            pExtraMatrix->pos.x = -0.25f * DOUBLE_WHEEL_POS_MULT;
+                            pExtraMatrix->pos.x -= 0.25f * DOUBLE_WHEEL_POS_MULT;  // PS2 (28e9f0)
 
                             RpClumpAddAtomic((RpClump *)m_pRwObject, pAtomic);
 
@@ -1340,15 +1343,18 @@ bool CVehicleModelInfo::GetOriginalCompPosition(CVector &posn, int32 nId)
 
 bool IsValidCompRule(int32 rule)
 {
+    // the PS2 (28ef14, inlined) returns the rain test's value
     switch (rule)
     {
     case COMPRULE_ONE_OF_IF_RAIN:
-        if (CWeather::OldWeatherType != WEATHER_RAINY_COUNTRYSIDE && CWeather::NewWeatherType != WEATHER_RAINY_COUNTRYSIDE &&
-            CWeather::OldWeatherType != WEATHER_RAINY_SF && CWeather::NewWeatherType != WEATHER_RAINY_SF)
-            return false;
+        if (CWeather::OldWeatherType == WEATHER_RAINY_COUNTRYSIDE ||
+            CWeather::NewWeatherType == WEATHER_RAINY_COUNTRYSIDE || CWeather::OldWeatherType == WEATHER_RAINY_SF ||
+            CWeather::NewWeatherType == WEATHER_RAINY_SF)
+            return true;
+        return false;
+    default:
+        return true;
     }
-
-    return true;
 }
 
 int32 GetListOfComponentsNotUsedByRules(uint32 mask, int32 numComps, int32 *pArray)
@@ -1452,9 +1458,10 @@ int32 CVehicleModelInfo::ChooseComponent()
         return index;
     }
 
-    if (((m_compRules >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK) &&
-        IsValidCompRule((m_compRules >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK))
-        index = ::ChooseComponent((m_compRules >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK,
+    // the kind masked before the shift on the PS2 (28ef04)
+    if (((m_compRules & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT) &&
+        IsValidCompRule((m_compRules & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT))
+        index = ::ChooseComponent((m_compRules & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT,
                                   m_compRules & COMPRULE_COMPS_MASK);
     else if (CGeneral::GetRandomNumberInRange(0, 3) < 2)
     {
@@ -1479,12 +1486,17 @@ int32 CVehicleModelInfo::ChooseSecondComponent()
         return index;
     }
 
-    if ((m_compRules >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)) &&
-        IsValidCompRule(m_compRules >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)))
-        index = ::ChooseComponent(m_compRules >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT),
-                                  (m_compRules >> COMPRULE_SECOND_SHIFT) & COMPRULE_COMPS_MASK);
-    else if (((m_compRules >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK) &&
-             IsValidCompRule((m_compRules >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK) &&
+    // the kinds masked before the shift on the PS2 (28f2b4)
+    if (((m_compRules & ((uint32)COMPRULE_COMP_MASK << (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT))) >>
+         (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)) &&
+        IsValidCompRule((m_compRules & ((uint32)COMPRULE_COMP_MASK << (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT))) >>
+         (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)))
+        index = ::ChooseComponent(
+            (m_compRules & ((uint32)COMPRULE_COMP_MASK << (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT))) >>
+                (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT),
+            (m_compRules >> COMPRULE_SECOND_SHIFT) & COMPRULE_COMPS_MASK);
+    else if (((m_compRules & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT) &&
+             IsValidCompRule((m_compRules & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT) &&
              CGeneral::GetRandomNumberInRange(0, 3) < 2)
     {
         number = GetListOfComponentsNotUsedByRules(m_compRules, m_pStructure->m_numXtraAtomics, compArray);

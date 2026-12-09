@@ -250,7 +250,7 @@ void BreakObject_c::CalcGroupCenter(BreakGroup_t *group)
         }
     }
 
-    RwV3d centerOffset;
+    RwV3d centerOffset = {0.0f, 0.0f, 0.0f};  // the PS2 (4a0a88) clears it byte by byte first
     centerOffset.x = (maxVec.x + minVec.x) * 0.5f;
     centerOffset.y = (maxVec.y + minVec.y) * 0.5f;
     centerOffset.z = (maxVec.z + minVec.z) * 0.5f;
@@ -488,11 +488,11 @@ void BreakObject_c::DoCollisionResponse(BreakGroup_t *group, float timeStep, RwV
     static float speedMult = 0.8f;
     static float error = 0.05f;
 
-    RwV3d inRay;
+    RwV3d inRay = {0.0f, 0.0f, 0.0f};  // cleared byte by byte first on the PS2 (4a2070)
     inRay.x = group->m_vel.x;
     inRay.y = group->m_vel.y;
     inRay.z = group->m_vel.z;
-    float twoCosTheta = 2.0f * RwV3dDotProduct(groundNormal, &inRay) * bounce;
+    float twoCosTheta = 2.0f * RwV3dDotProduct(&inRay, groundNormal) * bounce;
 
     inRay.x -= twoCosTheta * groundNormal->x;
     inRay.y -= twoCosTheta * groundNormal->y;
@@ -504,7 +504,7 @@ void BreakObject_c::DoCollisionResponse(BreakGroup_t *group, float timeStep, RwV
     randomVec.z = CGeneral::GetRandomNumberInRange(-1.0f, 1.0f);
 
     RwV3dNormalize(&randomVec, &randomVec);
-    RwV3dScale(&randomVec, &randomVec, timeStep * error);
+    RwV3dScale(&randomVec, &randomVec, error * timeStep);
 
     float origLen = RwV3dLength(&inRay);
 
@@ -516,7 +516,7 @@ void BreakObject_c::DoCollisionResponse(BreakGroup_t *group, float timeStep, RwV
     group->m_vel.y = inRay.y * speedMult;
     group->m_vel.z = inRay.z * speedMult;
 
-    group->m_mat.pos.z = group->m_restHeight + groundZ;
+    group->m_mat.pos.z = groundZ + group->m_restHeight;
 
     group->m_spinSpeed = 0.0f;
 

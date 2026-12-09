@@ -2896,9 +2896,14 @@ int32 CStreaming::GetDefaultCopCarModel(Bool bNoBikes)
     int32 desiredCop;
     int32 desiredCopCar;
 
-    if (gGenerateCopsOnBikes && !bNoBikes && HasModelLoaded(gCopList[COP_LIST_BIKE]) &&
-        HasModelLoaded(gCopCarList[COP_LIST_BIKE]))
-        return gCopCarList[COP_LIST_BIKE];
+    // the PS2 (2c8620) reads the bike's pair as it does the level's
+    if (gGenerateCopsOnBikes && !bNoBikes)
+    {
+        desiredCop = gCopList[COP_LIST_BIKE];
+        desiredCopCar = gCopCarList[COP_LIST_BIKE];
+        if (HasModelLoaded(desiredCop) && HasModelLoaded(desiredCopCar))
+            return desiredCopCar;
+    }
 
     desiredCop = gCopList[level];
     desiredCopCar = gCopCarList[level];

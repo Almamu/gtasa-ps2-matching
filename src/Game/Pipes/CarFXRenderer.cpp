@@ -85,9 +85,7 @@ RpMaterial *CCarFXRenderer::CustomCarPipeMaterialSetup(RpMaterial *pMaterial, vo
 
 RpAtomic *CCarFXRenderer::SetCustomFXAtomicRenderPipelinesVMICB(RpAtomic *pAtomic, void *pData)
 {
-    CustomCarPipeAtomicSetup(pAtomic);
-
-    return pAtomic;
+    return CustomCarPipeAtomicSetup(pAtomic);  // its return on the PS2 (50e9d0)
 }
 
 // The PS2's tests the atomic's PDS pipeline for the car pipeline's id (50ea40)

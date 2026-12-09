@@ -9,7 +9,7 @@ nonmatching __vt__17CAnimatedBuilding
 dlabel __vt__17CAnimatedBuilding
     /* 55C240 0065C0C0 00000000 */ .word 0x00000000
     /* 55C244 0065C0C4 00000000 */ .word 0x00000000
-    /* 55C248 0065C0C8 10182000 */ .word func_00201810
+    /* 55C248 0065C0C8 10182000 */ .word __dt__17CAnimatedBuildingFv
     /* 55C24C 0065C0CC B0182300 */ .word Add__7CEntityFv
     /* 55C250 0065C0D0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55C254 0065C0D4 101E2300 */ .word Remove__7CEntityFv

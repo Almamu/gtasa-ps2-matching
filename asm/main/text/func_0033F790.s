@@ -20,7 +20,7 @@ glabel RwFrameAddChild
     /* 23F92C 0033F7AC 0400228E */  lw         $v0, 0x4($s1)
     /* 23F930 0033F7B0 03004010 */  beqz       $v0, .L0033F7C0
     /* 23F934 0033F7B4 2D988000 */   daddu     $s3, $a0, $zero
-    /* 23F938 0033F7B8 A6FD0C0C */  jal        func_0033F698
+    /* 23F938 0033F7B8 A6FD0C0C */  jal        RwFrameRemoveChild
     /* 23F93C 0033F7BC 2D202002 */   daddu     $a0, $s1, $zero
   .L0033F7C0:
     /* 23F940 0033F7C0 9800628E */  lw         $v0, 0x98($s3)

@@ -854,7 +854,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B708 0014B588 24106200 */  and        $v0, $v1, $v0
     /* 4B70C 0014B58C 06004010 */  beqz       $v0, .L0014B5A8
     /* 4B710 0014B590 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4B714 0014B594 A066050C */  jal        func_00159A80
+    /* 4B714 0014B594 A066050C */  jal        NitrousControl__11CAutomobileFSc
     /* 4B718 0014B598 2D280000 */   daddu     $a1, $zero, $zero
     /* 4B71C 0014B59C 04000010 */  b          .L0014B5B0
     /* 4B720 0014B5A0 00000000 */   nop

@@ -20,7 +20,7 @@ dlabel __vt__11CHandObject
     /* 5627F8 00662678 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 5627FC 0066267C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 562800 00662680 F09A4D00 */ .word ProcessControl__11CHandObjectFv
-    /* 562804 00662684 40E52400 */ .word func_0024E540
+    /* 562804 00662684 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 562808 00662688 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 56280C 0066268C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 562810 00662690 60561B00 */ .word Teleport__7CObjectF7CVectorUc

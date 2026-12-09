@@ -325,6 +325,8 @@ public:
     // which it was first kept for, no longer does)
     void AvoidWallsTopDownPed(const CVector &, const CVector &, float *, float *, float);
     void Init();
+    // the PS2's (20b910, name invented): Init resets the statics of the PS2-only 20b940 with it
+    void ResetPS2Statics();
     void Process();
     void ClipBeta();
     bool GetBoatLook_L_R_HeightOffset(float &HeightOffset);

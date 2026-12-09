@@ -1062,7 +1062,7 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
     if (WeaponUsed == WEAPONTYPE_UNIDENTIFIED && pEntityResponsible && pEntityResponsible->GetIsTypeVehicle())
         WeaponUsed = WEAPONTYPE_RUNOVERBYCAR;
 
-    if (!CanPhysicalBeDamaged(WeaponUsed, NULL))
+    if (CanPhysicalBeDamaged(WeaponUsed, NULL) == FALSE)  // its byte masked on the PS2 (1b47f0)
         return;
 
     m_fHealth -= fImpulse * m_pObjectInfo->m_fCollisionDamageMultiplier;
@@ -1080,26 +1080,27 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
 
     if (GetModelIndex() == miImySmashWall)
     {
+        // the PS2 (1b4868) tests a flag set when a swat van is responsible
         CPed *pPedResponsible;
         CVehicle *pVehicleResponsible = NULL;
+        bool bSmashedBySwatVan = false;
 
-        if (pEntityResponsible == NULL)
-            return;
-
-        if (pEntityResponsible->GetIsTypePed())
+        if (pEntityResponsible)
         {
-            pPedResponsible = (CPed *)pEntityResponsible;
-            if (pPedResponsible->m_nPedFlags.bInVehicle && pPedResponsible->m_pMyVehicle)
-                pVehicleResponsible = pPedResponsible->m_pMyVehicle;
-            else
-                return;
-        }
-        else if (pEntityResponsible->GetIsTypeVehicle())
-            pVehicleResponsible = (CVehicle *)pEntityResponsible;
-        else
-            return;
+            if (pEntityResponsible->GetIsTypePed())
+            {
+                pPedResponsible = (CPed *)pEntityResponsible;
+                if (pPedResponsible->m_nPedFlags.bInVehicle && pPedResponsible->m_pMyVehicle)
+                    pVehicleResponsible = pPedResponsible->m_pMyVehicle;
+            }
+            else if (pEntityResponsible->GetIsTypeVehicle())
+                pVehicleResponsible = (CVehicle *)pEntityResponsible;
 
-        if (pVehicleResponsible == NULL || pVehicleResponsible->GetModelIndex() != MODEL_SWATVAN)
+            if (pVehicleResponsible && pVehicleResponsible->GetModelIndex() == MODEL_SWATVAN)
+                bSmashedBySwatVan = true;
+        }
+
+        if (bSmashedBySwatVan == false)
             return;
     }
 
@@ -1116,8 +1117,8 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
     {
         switch (m_nCollisionDamageEffect)
         {
+        case D_EFFECT_BREAKABLE_REMOVE:  // in this order on the PS2 (1b4970)
         case D_EFFECT_BREAKABLE:
-        case D_EFFECT_BREAKABLE_REMOVE:
         {
             RwV3d vel = {m_pObjectInfo->m_breakVelX, m_pObjectInfo->m_breakVelY, m_pObjectInfo->m_breakVelZ};
             if (fImpulse * m_pObjectInfo->m_fCollisionDamageMultiplier >
@@ -1128,7 +1129,7 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
 
             m_nFlags.bIsVisible = false;
             m_nFlags.bUsesCollision = false;
-            if (!GetIsStatic())
+            if (GetIsStatic() == false)
                 RemoveFromMovingList();
             m_nFlags.bIsStatic = true;
             SetIgnoresExplosions(true);
@@ -1155,7 +1156,7 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
         case D_EFFECT_SMASH_COMPLETELY:
             m_nFlags.bIsVisible = false;
             m_nFlags.bUsesCollision = false;
-            if (!GetIsStatic())
+            if (GetIsStatic() == false)
                 RemoveFromMovingList();
             m_nFlags.bIsStatic = true;
             SetIgnoresExplosions(true);
@@ -1173,7 +1174,7 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
             {
                 m_nFlags.bIsVisible = false;
                 m_nFlags.bUsesCollision = false;
-                if (!GetIsStatic())
+                if (GetIsStatic() == false)
                     RemoveFromMovingList();
                 m_nFlags.bIsStatic = true;
                 SetIgnoresExplosions(true);
@@ -1194,7 +1195,7 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
             break;
         }
 
-        if (!m_nFlags.bUsesCollision && !m_nFlags.bIsVisible)
+        if (!m_nFlags.bIsVisible && !m_nFlags.bUsesCollision)  // in this order on the PS2 (1b4d48)
             m_fHealth = 0.0f;
     }
 
@@ -1204,24 +1205,24 @@ void CObject::ObjectDamage(float fImpulse, CVector *colPos, CVector *colNormal, 
         if (TryToExplode())
             hasExploded = true;
         AudioEngine.ReportObjectDestruction(this);
-        if (hasExploded)
-            return;
     }
+    if (hasExploded)  // outside the test on the PS2 (1b4d98)
+        return;
 
     if (m_pObjectInfo->m_fxMode > OBJECT_FX_NONE &&
         (m_pObjectInfo->m_fxMode == OBJECT_FX_ON_HIT_AND_DESTROY ||
          (fxSystemHitType == 0 && m_pObjectInfo->m_fxMode == OBJECT_FX_ON_HIT && fImpulse > OBJECT_FX_HIT_IMPULSE) ||
          (fxSystemHitType == 1 && m_pObjectInfo->m_fxMode == OBJECT_FX_ON_DESTROY)))
     {
-        FxSystem_c *pFxSys;
+        FxSystem_c *pFxSys = NULL;  // cleared on the PS2 (1b4e10)
         if (m_pObjectInfo->m_fxOffset.x < OBJECT_FX_AT_HIT_POINT_BELOW)
         {
-            if (colPos == NULL)
-                return;
-
-            RwMatrix mat;
-            g_fx.CreateMatFromVec(&mat, colPos, colNormal);
-            pFxSys = g_fxMan.CreateFxSystem(m_pObjectInfo->m_pFxSysBP, &mat, NULL, false);
+            if (colPos)  // the PS2 (1b4e14) skips to the null test
+            {
+                RwMatrix mat;
+                g_fx.CreateMatFromVec(&mat, colPos, colNormal);
+                pFxSys = g_fxMan.CreateFxSystem(m_pObjectInfo->m_pFxSysBP, &mat, NULL, false);
+            }
         }
         else
         {

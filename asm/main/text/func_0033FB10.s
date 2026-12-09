@@ -21,7 +21,7 @@ glabel RwFrameDestroy
     /* 23FCB0 0033FB30 0400038E */  lw         $v1, 0x4($s0)
     /* 23FCB4 0033FB34 04006050 */  beql       $v1, $zero, .L0033FB48
     /* 23FCB8 0033FB38 03000292 */   lbu       $v0, 0x3($s0)
-    /* 23FCBC 0033FB3C A6FD0C0C */  jal        func_0033F698
+    /* 23FCBC 0033FB3C A6FD0C0C */  jal        RwFrameRemoveChild
     /* 23FCC0 0033FB40 2D200002 */   daddu     $a0, $s0, $zero
     /* 23FCC4 0033FB44 03000292 */  lbu        $v0, 0x3($s0)
   .L0033FB48:

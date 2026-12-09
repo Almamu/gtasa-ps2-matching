@@ -1677,7 +1677,7 @@ glabel func_004D4470
     /* 3D5D74 004D5BF4 0400428C */  lw         $v0, 0x4($v0)
     /* 3D5D78 004D5BF8 10004524 */  addiu      $a1, $v0, 0x10
   .L004D5BFC:
-    /* 3D5D7C 004D5BFC B81C040C */  jal        func_001072E0
+    /* 3D5D7C 004D5BFC B81C040C */  jal        Set__11CQuaternionFRC11RwMatrixTag
     /* 3D5D80 004D5C00 4001A427 */   addiu     $a0, $sp, 0x140
     /* 3D5D84 004D5C04 4001A28F */  lw         $v0, 0x140($sp)
     /* 3D5D88 004D5C08 7000013C */  lui        $at, %hi(ScriptParams)
@@ -1776,7 +1776,7 @@ glabel func_004D4470
     /* 3D5EE4 004D5D64 0400428C */  lw         $v0, 0x4($v0)
     /* 3D5EE8 004D5D68 10004524 */  addiu      $a1, $v0, 0x10
   .L004D5D6C:
-    /* 3D5EEC 004D5D6C B81C040C */  jal        func_001072E0
+    /* 3D5EEC 004D5D6C B81C040C */  jal        Set__11CQuaternionFRC11RwMatrixTag
     /* 3D5EF0 004D5D70 4001A427 */   addiu     $a0, $sp, 0x140
     /* 3D5EF4 004D5D74 4001A28F */  lw         $v0, 0x140($sp)
     /* 3D5EF8 004D5D78 7000013C */  lui        $at, %hi(ScriptParams)

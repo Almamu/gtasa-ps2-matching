@@ -1253,16 +1253,16 @@ bool8 CStats::SafeToShowThisStat(uint8 index)
 
 void CStats::ProcessReactionStatsOnIncrement(UInt8 index)
 {
-    switch (index)
+    switch (index)  // in this order on the PS2 (2d6580)
     {
-    case STAMINA:
-    case UNDERWATER_BREATH_STAMINA:
-        if (GetStatValue(ENERGY) < 0.0f)
-            DecrementStat(FAT, 23.0f);
-        break;
     case ENERGY:
         if (GetStatValue(ENERGY) > STAT_CAPPED_MAX)
             IncrementStat(FAT, GetStatValue(ENERGY) - STAT_CAPPED_MAX);
+        break;
+    case UNDERWATER_BREATH_STAMINA:
+    case STAMINA:
+        if (GetStatValue(ENERGY) < 0.0f)
+            DecrementStat(FAT, 23.0f);
         break;
     }
 }

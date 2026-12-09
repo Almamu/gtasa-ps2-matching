@@ -5022,7 +5022,7 @@ bool CVehicle::SetVehicleUpgradeFlags(int32 modelId, int32 upgrade, int32 &repla
             replacing = MI_NITRO_BOTTLE_SMALL;
         ((CAutomobile *)this)->NitrousControl(nBoosts);
         CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
-        UpgradePosnDesc *pUpgradeDesc = &pModelInfo->GetUpgradeDescriptor(VEH_UPGRADE_NITRO);
+        UpgradePosnDesc *pUpgradeDesc = &pModelInfo->GetUpgradeDescriptor((VehicleUpgradePosn)upgrade);  // the PS2 indexes by the argument (177340)
         if (pUpgradeDesc->parentCompId < 0)
             return true;
     }
@@ -5046,7 +5046,7 @@ bool CVehicle::ClearVehicleUpgradeFlags(int32 modelId, int32 upgrade)
     }
     if (upgrade == VEH_UPGRADE_STEREO)
     {
-        if (m_VehicleAudioEntity.m_VehicleAudioSetting.RadioType == 0 && m_nVehicleFlags.bUpgradedStereo)
+        if (m_VehicleAudioEntity.m_VehicleAudioSetting.RadioType == 0 && m_nVehicleFlags.bUpgradedStereo == true)  // PS2 (177460)
         {
             if (m_VehicleAudioEntity.m_VehicleAudioSetting.BassSetting == 0)
                 m_VehicleAudioEntity.m_VehicleAudioSetting.BassSetting = 2;
@@ -5062,7 +5062,7 @@ bool CVehicle::ClearVehicleUpgradeFlags(int32 modelId, int32 upgrade)
     {
         ((CAutomobile *)this)->NitrousControl(-1);
         CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
-        UpgradePosnDesc *pUpgradeDesc = &pModelInfo->GetUpgradeDescriptor(VEH_UPGRADE_NITRO);
+        UpgradePosnDesc *pUpgradeDesc = &pModelInfo->GetUpgradeDescriptor((VehicleUpgradePosn)upgrade);  // the PS2 indexes by the argument (177340)
         if (pUpgradeDesc->parentCompId < 0)
             return true;
     }

@@ -20,7 +20,7 @@ dlabel __vt__5CBike
     /* 55CA48 0065C8C8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55CA4C 0065C8CC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55CA50 0065C8D0 F0523200 */ .word ProcessControl__5CBikeFv
-    /* 55CA54 0065C8D4 40E52400 */ .word func_0024E540
+    /* 55CA54 0065C8D4 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55CA58 0065C8D8 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55CA5C 0065C8DC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55CA60 0065C8E0 E0A63200 */ .word Teleport__5CBikeF7CVectorUc

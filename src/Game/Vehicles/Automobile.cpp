@@ -1295,13 +1295,9 @@ bool CAutomobile::IsComponentPresent(int32 component) const
     return m_aCarNodes[component];
 }
 
+// no test of the node on the PS2 (144f00)
 void CAutomobile::OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRatio, bool bPlaySoundSample)
 {
-    if (m_aCarNodes[index] == NULL)
-    {
-        return;
-    }
-
     CMatrix matrix(RwFrameGetMatrix(m_aCarNodes[index]), false);
     CVector posn = matrix.GetTranslate();
     float orien[3] = {0.0f, 0.0f, 0.0f};
@@ -1319,6 +1315,7 @@ void CAutomobile::OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRat
     {
         if (Door[DoorID].RetDoorAngle() != Door[DoorID].RetAngleWhenClosed())
         {
+            ShowAllComps();  // the PS2's calls (145018, 1451d8)
             RwFrameForAllObjects(m_aCarNodes[index], CVehicleModelInfo::SetAtomicFlagCB, (void *)VEHICLE_ATOMIC_DONTCULL);
 
             if (bPlaySoundSample)
@@ -1333,7 +1330,7 @@ void CAutomobile::OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRat
             }
         }
     }
-    else if (timeRatio == 0.0f)
+    if (!bClosedAtStart && timeRatio == 0.0f)  // its own test on the PS2 (145168)
     {
         if (Damage.GetDoorStatus(DoorID) == DT_DOOR_SWINGING_FREE)
         {
@@ -1344,6 +1341,7 @@ void CAutomobile::OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRat
             Damage.SetDoorStatus(DoorID, DT_DOOR_BASHED);
         }
 
+        HideAllComps();
         if (bPlaySoundSample)
         {
             m_VehicleAudioEntity.AddAudioEvent((tAudioEvent)(DoorID + AUDIO_EVENT_CAR_BONNET_CLOSE), 0.0f);
@@ -1387,7 +1385,7 @@ bool CAutomobile::IsDoorFullyOpen(eDoors DoorID) const
 
 bool CAutomobile::IsDoorClosed(eDoors DoorID) const
 {
-    return Door[DoorID].IsClosed() ? true : false;
+    return Door[DoorID].IsClosed();  // a tail call on the PS2 (145570)
 }
 
 bool CAutomobile::IsDoorMissing(eDoors DoorID) const
@@ -1402,11 +1400,9 @@ bool CAutomobile::IsDoorMissing(eDoors DoorID) const
 
 bool CAutomobile::IsOpenTopCar() const
 {
-    if (GetModelIndex() == MODEL_COMET && m_comp1 != 0 && m_comp2 != 0)
-    {
-        return true;
-    }
-    if (GetModelIndex() == MODEL_STALLION && m_comp1 != 0 && m_comp2 != 0)
+    // one test on the PS2 (1455c0)
+    if ((GetModelIndex() == MODEL_COMET && m_comp1 != 0 && m_comp2 != 0) ||
+        (GetModelIndex() == MODEL_STALLION && m_comp1 != 0 && m_comp2 != 0))
     {
         return true;
     }
@@ -2143,11 +2139,11 @@ void CAutomobile::ProcessFlyingCarStuff()
     }
 }
 
-void CAutomobile::HideAllComps()
+void CAutomobile::ShowAllComps()
 {
 }
 
-void CAutomobile::ShowAllComps()
+void CAutomobile::HideAllComps()
 {
 }
 
@@ -7430,7 +7426,7 @@ bool CAutomobile::GetTowHitchPos(CVector &vecResult, bool bGenericPosOk, CVehicl
     if (bGenericPosOk)
     {
         vecResult.x = 0.0f;
-        vecResult.y = CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMax.y - 0.5f;
+        vecResult.y = -0.5f + CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMax.y;  // PS2 (15a1fc)
         vecResult.z = 0.5f - m_fHeightAboveRoad;
 
         vecResult = GetMatrix() * vecResult;
@@ -7563,24 +7559,22 @@ bool CAutomobile::BreakTowLink()
         m_pTowingVehicle = NULL;
     }
 
-    if (GetStatus() == STATUS_TRAILER || GetStatus() == STATUS_SIMPLE_TRAILER)
+    if (GetStatus() != STATUS_TRAILER && GetStatus() != STATUS_SIMPLE_TRAILER)  // returns first on the PS2 (15a918)
+        return false;
+
+    if (pDriver)
     {
-        if (pDriver)
-        {
-            if (pDriver->IsPlayer())
-                SetStatus(STATUS_PLAYER);
-            else
-                SetStatus(STATUS_PHYSICS);
-        }
-        else if (m_nHealth < 1.0f)
-            SetStatus(STATUS_WRECKED);
+        if (pDriver->IsPlayer())
+            SetStatus(STATUS_PLAYER);
         else
-            SetStatus(STATUS_ABANDONED);
-
-        return true;
+            SetStatus(STATUS_PHYSICS);
     }
+    else if (m_nHealth < 1.0f)
+        SetStatus(STATUS_WRECKED);
+    else
+        SetStatus(STATUS_ABANDONED);
 
-    return false;
+    return true;
 }
 
 // Each second test has Android's two bodies (gcols: libGTASA's line table has them at line 0, merged by clang), with

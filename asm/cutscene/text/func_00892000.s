@@ -40,12 +40,12 @@ glabel func_00892000
     /* 46EC 0089206C 2D100000 */   daddu     $v0, $zero, $zero
   .L00892070:
     /* 46F0 00892070 2D200002 */  daddu      $a0, $s0, $zero
-    /* 46F4 00892074 80FC0C0C */  jal        func_0033F200
+    /* 46F4 00892074 80FC0C0C */  jal        RwFrameRotate
     /* 46F8 00892078 2D300000 */   daddu     $a2, $zero, $zero
     /* 46FC 0089207C 06A30046 */  mov.s      $f12, $f20
     /* 4700 00892080 2D200002 */  daddu      $a0, $s0, $zero
     /* 4704 00892084 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 4708 00892088 80FC0C0C */  jal        func_0033F200
+    /* 4708 00892088 80FC0C0C */  jal        RwFrameRotate
     /* 470C 0089208C 02000624 */   addiu     $a2, $zero, 0x2
     /* 4710 00892090 1B002012 */  beqz       $s1, .L00892100
     /* 4714 00892094 00000000 */   nop

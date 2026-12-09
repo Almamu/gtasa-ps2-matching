@@ -9,7 +9,7 @@ nonmatching __vt__9CBuilding
 dlabel __vt__9CBuilding
     /* 55C2A0 0065C120 00000000 */ .word 0x00000000
     /* 55C2A4 0065C124 00000000 */ .word 0x00000000
-    /* 55C2A8 0065C128 C0182000 */ .word func_002018C0
+    /* 55C2A8 0065C128 C0182000 */ .word __dt__9CBuildingFv
     /* 55C2AC 0065C12C B0182300 */ .word Add__7CEntityFv
     /* 55C2B0 0065C130 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55C2B4 0065C134 101E2300 */ .word Remove__7CEntityFv

@@ -100,11 +100,11 @@ glabel func_00659280
     /* 55955C 006593DC 208020AC */   sw        $zero, %lo(D_00798020)($at)
     /* 559560 006593E0 7A00043C */  lui        $a0, %hi(D_007A2594)
     /* 559564 006593E4 2900053C */  lui        $a1, %hi(__ct__13CPedModelInfoFv)
-    /* 559568 006593E8 2900063C */  lui        $a2, %hi(func_0028C0C0)
+    /* 559568 006593E8 2900063C */  lui        $a2, %hi(__dt__13CPedModelInfoFv)
     /* 55956C 006593EC 7A00013C */  lui        $at, %hi(D_00798D20)
     /* 559570 006593F0 94258424 */  addiu      $a0, $a0, %lo(D_007A2594)
     /* 559574 006593F4 50C1A524 */  addiu      $a1, $a1, %lo(__ct__13CPedModelInfoFv)
-    /* 559578 006593F8 C0C0C624 */  addiu      $a2, $a2, %lo(func_0028C0C0)
+    /* 559578 006593F8 C0C0C624 */  addiu      $a2, $a2, %lo(__dt__13CPedModelInfoFv)
     /* 55957C 006593FC 44000724 */  addiu      $a3, $zero, 0x44
     /* 559580 00659400 16010824 */  addiu      $t0, $zero, 0x116
     /* 559584 00659404 1859150C */  jal        __construct_array

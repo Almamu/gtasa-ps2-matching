@@ -71,7 +71,7 @@ glabel func_0088EED0
     /* 1638 0088EFB8 7000A527 */  addiu      $a1, $sp, 0x70
     /* 163C 0088EFBC 7400A3AF */  sw         $v1, 0x74($sp)
     /* 1640 0088EFC0 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1644 0088EFC4 80FC0C0C */  jal        func_0033F200
+    /* 1644 0088EFC4 80FC0C0C */  jal        RwFrameRotate
     /* 1648 0088EFC8 7800A0AF */   sw        $zero, 0x78($sp)
     /* 164C 0088EFCC CC00858F */  lw         $a1, 0xCC($gp) /* Failed to symbolize address 0x0066B2BC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1650 0088EFD0 822D0E0C */  jal        func_0038B608

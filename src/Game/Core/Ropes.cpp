@@ -138,14 +138,19 @@ void CRope::CreateHookObjectForRope()
 
     switch (RopeType)
     {
+    // the PS2's bodies (3ab6e8): the magnet three times over
     case ROPETYPE_WINCHMAGNET:
-    case ROPETYPE_CRANEDOCKS:
-    case ROPETYPE_CRANEQUARRY:
-    case ROPETYPE_CRANELASVEGAS:
         MI = MI_CRANE_MAGNET;
         break;
     case ROPETYPE_WINCHPEOPLEPICKUP:
         MI = MI_CRANE_HARNESS;
+        break;
+    case ROPETYPE_CRANEDOCKS:
+    case ROPETYPE_CRANEQUARRY:
+        MI = MI_CRANE_MAGNET;
+        break;
+    case ROPETYPE_CRANELASVEGAS:
+        MI = MI_CRANE_MAGNET;
         break;
     case ROPETYPE_CRANEBUILDINGSITE:
         MI = MI_WRECKING_BALL;

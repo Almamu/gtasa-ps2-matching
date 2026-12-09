@@ -79,7 +79,7 @@ glabel func_008917A0
     /* 3F24 008918A4 A400A98F */  lw         $t1, 0xA4($sp)
     /* 3F28 008918A8 C400B2C7 */  lwc1       $f18, 0xC4($sp)
     /* 3F2C 008918AC C000B3C7 */  lwc1       $f19, 0xC0($sp)
-    /* 3F30 008918B0 CCEE120C */  jal        func_004BBB30
+    /* 3F30 008918B0 CCEE120C */  jal        AddOne__17CEntryExitManagerFfffffffffffiiiiiiPCc
     /* 3F34 008918B4 2D504000 */   daddu     $t2, $v0, $zero
     /* 3F38 008918B8 1C14848F */  lw         $a0, 0x141C($gp) /* Failed to symbolize address 0x0066C60C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3F3C 008918BC 0400838C */  lw         $v1, 0x4($a0)

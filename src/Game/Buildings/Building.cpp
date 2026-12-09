@@ -20,12 +20,8 @@ void *CBuilding::operator new(size_t nSize)
     return CPools::GetBuildingPool().New();
 }
 
-// Equivalent: one byte off, the lea of m_aFlags[index] in CPool::Delete (docs/symptoms/*pool-delete-lea-operands*): the
-// original's is [index + flags] (lea eax, [edx + ecx]) and this compiles to [flags + index]. Through ms_pBuildingPool,
-// a CBuilding * local and a static_cast change nothing. The crack moved this function, so the swap is its. Never in
-// #ifdef NONMATCHING, as ~CBuilding's deleting destructor (404130, accepted) inlines it, and there the original's lea is
-// [flags + index] too
-void CBuilding::operator delete(void *pVoid)
+// Inline on the PS2: ~CBuilding's deleting destructor (2018c0) calls CPool::Delete itself, and there's no copy of its own
+inline void CBuilding::operator delete(void *pVoid)
 {
     CPools::GetBuildingPool().Delete((CBuilding *)pVoid);
 }

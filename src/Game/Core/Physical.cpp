@@ -539,7 +539,7 @@ void CPhysical::ApplyFrictionForce(CVector vecForce, CVector vecOffset)
 // these two are the only places this file writes the bit (#3751)
 void CPhysical::SkipPhysics()
 {
-    if (!GetIsTypePed() && m_info.nType != ENTITY_TYPE_VEHICLE)
+    if (!GetIsTypePed() && !GetIsTypeVehicle())  // one range test on the PS2 (24e41c)
         m_nPhysicalFlags.bIsInWater = false;
     SetHasContacted(false);
     m_nFlags.bIsInSafePosition = false;
@@ -548,8 +548,8 @@ void CPhysical::SkipPhysics()
 
     if (m_info.nStatus != STATUS_SIMPLE)
     {
+        FlushCollisionRecords();  // first on the PS2 (24e4c4)
         m_nPhysicalFlags.bCollidedThisFrame = false;
-        FlushCollisionRecords();
         FlushDamagedPieceRecord();
         m_vecTurnFriction = CVector(0.0f, 0.0f, 0.0f);
         m_vecMoveFriction = CVector(0.0f, 0.0f, 0.0f);
@@ -717,19 +717,20 @@ bool CPhysical::ApplySoftCollision(CEntity *pEntity, CColPoint &colPoint, float 
         colPoint.GetPieceTypeA() >= COLPOINT_PIECETYPE_FRONTLEFTWHEEL &&
         colPoint.GetPieceTypeA() <= COLPOINT_PIECETYPE_REARRIGHTWHEEL)
     {
-        fImpulseMagnitude = colPoint.GetDepth() * CTimer::GetTimeStep() * SOFTCOL_DEPTH_MULT * fMass * PHYSICAL_GRAVITY;
+        // the time step last on the PS2 (254940)
+        fImpulseMagnitude = colPoint.GetDepth() * SOFTCOL_DEPTH_MULT * fMass * PHYSICAL_GRAVITY * CTimer::GetTimeStep();
         if (fSpeedAlongNormal < 0.0f)
-            fImpulseMagnitude -= SOFTCOL_CARLINE_SPEED_MULT * fMass * fSpeedAlongNormal;
+            fImpulseMagnitude -= SOFTCOL_CARLINE_SPEED_MULT * fSpeedAlongNormal * fMass;
 
         float fTempNormal = DotProduct(vecCollisionNormal, GetMatrix().GetRight()) * 0.9f;
         vecCollisionNormal -= fTempNormal * GetMatrix().GetRight();
     }
     else
     {
-        fImpulseMagnitude = MIN(SOFTCOL_DEPTH_MIN, colPoint.GetDepth()) * CTimer::GetTimeStep() * SOFTCOL_DEPTH_MULT *
-                            fMass * PHYSICAL_GRAVITY;
+        fImpulseMagnitude = MIN(SOFTCOL_DEPTH_MIN, colPoint.GetDepth()) * SOFTCOL_DEPTH_MULT * fMass * PHYSICAL_GRAVITY *
+                            CTimer::GetTimeStep();
         if (fSpeedAlongNormal < 0.0f)
-            fImpulseMagnitude -= fMass * fSpeedAlongNormal * SPEED_MULT;
+            fImpulseMagnitude -= SPEED_MULT * fSpeedAlongNormal * fMass;
         else
             fImpulseMagnitude = 0.0f;
     }
@@ -4542,7 +4543,7 @@ void CPhysical::ProcessCollision()
 
         GetMatrix().ForceUpVector(CVector(0.0f, 0.0f, 1.0f));
 
-        GetMatrix().GetTranslate().z = CCarCtrl::FindGhostRoadHeight(pVeh) + pVeh->GetHeightAboveRoad();
+        GetMatrix().tz = CCarCtrl::FindGhostRoadHeight(pVeh) + pVeh->GetHeightAboveRoad();  // PS2 (24ea80)
 
         ApplySpeed();
         GetMatrix().Reorthogonalise();

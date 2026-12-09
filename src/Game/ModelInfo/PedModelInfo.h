@@ -66,7 +66,11 @@ protected:
     Int16 m_NextVoice;
 public:
     CPedModelInfo() { m_pHitColModel = NULL; }
-    virtual ~CPedModelInfo() { delete m_pHitColModel; }  // vtable 0
+    virtual ~CPedModelInfo()  // vtable 0
+    {
+        if (m_pHitColModel)  // tested on the PS2 (28c0e8)
+            delete m_pHitColModel;
+    }
     virtual uint8 GetModelType() { return MI_TYPE_PED; }  // vtable 4
     virtual void SetClump(RpClump *pClump);  // vtable 16
     // libGTASA's DWARF declares this (PedModelInfo.h:75); no libGTASA unit defines it: a payment (#3499)

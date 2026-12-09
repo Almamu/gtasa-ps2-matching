@@ -177,6 +177,7 @@ int32 gBuildings;
 
 void CEntity::CreateEffects()
 {
+    CMemoryMgr::PushMemId(7);  // the PS2's (22dd00)
     m_nFlags.bHasRoadsignText = false;
 
     CBaseModelInfo *pBaseModel = CModelInfo::GetModelInfo(m_nModelIndex);
@@ -248,12 +249,12 @@ void CEntity::CreateEffects()
             TransformIntoWorldSpace(posn, pEffect->m_posn);
             spawn = TransformIntoWorldSpace(spawn);
 
-            if (ee.extraFlags & (EEFLAG_RANDOMLY_CLOSED >> 8))
+            if ((ee.extraFlags << 8) & EEFLAG_RANDOMLY_CLOSED)  // shifted on the PS2 (22e0e0)
             {
                 uint32 day = CClock::GetGameClockDays();
                 if (ee.openTime > ee.shutTime && CClock::GetGameClockHours() < ee.shutTime)
                     day--;
-                CGeneral::SetRandomSeed(day + (s_native)this);
+                CGeneral::SetRandomSeed((s_native)this + day);
             }
 
             int32 eeIndex = CEntryExitManager::AddOne(
@@ -287,6 +288,7 @@ void CEntity::CreateEffects()
             break;
         }
     }
+    CMemoryMgr::PopMemId();
 }
 
 void CEntity::DestroyEffects()

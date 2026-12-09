@@ -156,7 +156,8 @@ void CQuaternion::Set(const RwMatrix &mat)
     }
     else
     {
-        rs = CMaths::Sqrt(-mat.right.x - mat.up.y + mat.at.z + 1.0f);
+        t = -mat.right.x - mat.up.y + mat.at.z;  // through t on the PS2 (107498)
+        rs = CMaths::Sqrt(t + 1.0f);
         z = rs * 0.5f;
         rs = 0.5f / rs;
         w = (mat.right.y - mat.up.x) * rs;

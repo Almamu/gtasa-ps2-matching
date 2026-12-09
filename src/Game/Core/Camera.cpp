@@ -897,6 +897,7 @@ bool CCam::GetWeaponFirstPersonOn()
 void CCam::Init()
 {
     gIdleCam.Reset(true);
+    ResetPS2Statics();
 
     Mode = MODE_FOLLOWPED;
 
@@ -911,6 +912,7 @@ void CCam::Init()
     m_fRealGroundDist = 0.0f;
     BetaSpeed = 0.0f;
     AlphaSpeed = 0.0f;
+    DistanceSpeed = 0.0f;  // twice on the PS2 (203470)
 
     m_fCameraHeightMultiplier = 0.75f;
     field_2c = 2.0f * PI / 180.0f;
@@ -1580,6 +1582,24 @@ void CCamera::ApplyVehicleCameraTweaks(CVehicle *pVehicle)
             }
         }
     }
+}
+
+// The statics of the PS2-only 20b940 (names invented): two counters and their limits, and a third with its limit
+static int32 gPS2CamCounter1;
+static int32 gPS2CamCounter2;
+static int32 gPS2CamLimit1 = 10;
+static int32 gPS2CamLimit2 = 10;
+static int32 gPS2CamLimit3 = 60;
+static int32 gPS2CamCounter3;
+
+void CCam::ResetPS2Statics()
+{
+    gPS2CamCounter1 = 0;
+    gPS2CamCounter2 = 0;
+    gPS2CamLimit1 = 10;
+    gPS2CamLimit2 = 10;
+    gPS2CamLimit3 = 60;
+    gPS2CamCounter3 = 0;
 }
 
 // PC scales the bike's side vector by scaleSideVec, which Android declares and leaves unused
@@ -5713,8 +5733,11 @@ void CCamera::SetWideScreenOn()
 
 void CCamera::SetWideScreenOff()
 {
-    // compared with true: the original tests it with cmp 1 and sete
-    m_bWantsToSwitchWidescreenOff = m_WideScreenOn == true;
+    // compared with true: the original tests it with cmp 1 and sete; the PS2 (220900) stores in each branch
+    if (m_WideScreenOn == true)
+        m_bWantsToSwitchWidescreenOff = true;
+    else
+        m_bWantsToSwitchWidescreenOff = false;
 }
 
 void CCamera::SetZoomValueFollowPedScript(Int16 ZoomVal)

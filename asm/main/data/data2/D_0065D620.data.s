@@ -20,7 +20,7 @@ dlabel __vt__8CTrailer
     /* 55D7C8 0065D648 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D7CC 0065D64C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55D7D0 0065D650 60953D00 */ .word ProcessControl__8CTrailerFv
-    /* 55D7D4 0065D654 40E52400 */ .word func_0024E540
+    /* 55D7D4 0065D654 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55D7D8 0065D658 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55D7DC 0065D65C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55D7E0 0065D660 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
@@ -41,14 +41,14 @@ dlabel __vt__8CTrailer
     /* 55D81C 0065D69C 50541400 */ .word GetDooorAngleOpenRatio__11CAutomobileCF6eDoors
     /* 55D820 0065D6A0 70541400 */ .word IsDoorReady__11CAutomobileCF6eDoors
     /* 55D824 0065D6A4 F0541400 */ .word IsDoorFullyOpen__11CAutomobileCF6eDoors
-    /* 55D828 0065D6A8 70551400 */ .word func_00145570
+    /* 55D828 0065D6A8 70551400 */ .word IsDoorClosed__11CAutomobileCF6eDoors
     /* 55D82C 0065D6AC 90551400 */ .word IsDoorMissing__11CAutomobileCF6eDoors
     /* 55D830 0065D6B0 00E71500 */ .word GetDooorAngleOpenRatio__11CAutomobileCFUi
     /* 55D834 0065D6B4 C0E71500 */ .word IsDoorReady__11CAutomobileCFUi
     /* 55D838 0065D6B8 80E81500 */ .word IsDoorFullyOpen__11CAutomobileCFUi
     /* 55D83C 0065D6BC 40E91500 */ .word IsDoorClosed__11CAutomobileCFUi
     /* 55D840 0065D6C0 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
-    /* 55D844 0065D6C4 C0551400 */ .word func_001455C0
+    /* 55D844 0065D6C4 C0551400 */ .word IsOpenTopCar__11CAutomobileCFv
     /* 55D848 0065D6C8 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
     /* 55D84C 0065D6CC A05A1500 */ .word func_00155AA0
     /* 55D850 0065D6D0 C0601500 */ .word func_001560C0

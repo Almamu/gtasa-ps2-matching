@@ -20,7 +20,7 @@ dlabel __vt__9CQuadBike
     /* 55D698 0065D518 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D69C 0065D51C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55D6A0 0065D520 507C3D00 */ .word func_003D7C50
-    /* 55D6A4 0065D524 40E52400 */ .word func_0024E540
+    /* 55D6A4 0065D524 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55D6A8 0065D528 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55D6AC 0065D52C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55D6B0 0065D530 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
@@ -41,14 +41,14 @@ dlabel __vt__9CQuadBike
     /* 55D6EC 0065D56C 50541400 */ .word GetDooorAngleOpenRatio__11CAutomobileCF6eDoors
     /* 55D6F0 0065D570 70541400 */ .word IsDoorReady__11CAutomobileCF6eDoors
     /* 55D6F4 0065D574 F0541400 */ .word IsDoorFullyOpen__11CAutomobileCF6eDoors
-    /* 55D6F8 0065D578 70551400 */ .word func_00145570
+    /* 55D6F8 0065D578 70551400 */ .word IsDoorClosed__11CAutomobileCF6eDoors
     /* 55D6FC 0065D57C 90551400 */ .word IsDoorMissing__11CAutomobileCF6eDoors
     /* 55D700 0065D580 00E71500 */ .word GetDooorAngleOpenRatio__11CAutomobileCFUi
     /* 55D704 0065D584 C0E71500 */ .word IsDoorReady__11CAutomobileCFUi
     /* 55D708 0065D588 80E81500 */ .word IsDoorFullyOpen__11CAutomobileCFUi
     /* 55D70C 0065D58C 40E91500 */ .word IsDoorClosed__11CAutomobileCFUi
     /* 55D710 0065D590 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
-    /* 55D714 0065D594 C0551400 */ .word func_001455C0
+    /* 55D714 0065D594 C0551400 */ .word IsOpenTopCar__11CAutomobileCFv
     /* 55D718 0065D598 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
     /* 55D71C 0065D59C A05A1500 */ .word func_00155AA0
     /* 55D720 0065D5A0 C0601500 */ .word func_001560C0
@@ -68,10 +68,10 @@ dlabel __vt__9CQuadBike
     /* 55D758 0065D5D8 10661400 */ .word func_00146610
     /* 55D75C 0065D5DC 00BE1600 */ .word func_0016BE00
     /* 55D760 0065D5E0 90BF1600 */ .word func_0016BF90
-    /* 55D764 0065D5E4 E0A11500 */ .word func_0015A1E0
+    /* 55D764 0065D5E4 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D768 0065D5E8 90A21500 */ .word GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D76C 0065D5EC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
-    /* 55D770 0065D5F0 C0A81500 */ .word func_0015A8C0
+    /* 55D770 0065D5F0 C0A81500 */ .word BreakTowLink__11CAutomobileFv
     /* 55D774 0065D5F4 E0DE1500 */ .word func_0015DEE0
     /* 55D778 0065D5F8 20518900 */ .word 0x00895120
     /* 55D77C 0065D5FC 20528900 */ .word 0x00895220

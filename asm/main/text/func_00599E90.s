@@ -899,7 +899,7 @@ glabel func_00599E90
     /* 49ACFC 0059AB7C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 49AD00 0059AB80 2DA04000 */  daddu      $s4, $v0, $zero
     /* 49AD04 0059AB84 01000524 */  addiu      $a1, $zero, 0x1
-    /* 49AD08 0059AB88 A066050C */  jal        func_00159A80
+    /* 49AD08 0059AB88 A066050C */  jal        NitrousControl__11CAutomobileFSc
     /* 49AD0C 0059AB8C 2D208002 */   daddu     $a0, $s4, $zero
     /* 49AD10 0059AB90 D1040010 */  b          .L0059BED8
     /* 49AD14 0059AB94 2D100000 */   daddu     $v0, $zero, $zero

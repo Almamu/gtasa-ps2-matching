@@ -45,7 +45,8 @@ colModelNodeInfo CPedModelInfo::m_pColNodeInfos[] = {
 void CPedModelInfo::DeleteRwObject()
 {
     CClumpModelInfo::DeleteRwObject();
-    delete m_pHitColModel;
+    if (m_pHitColModel)  // tested on the PS2 (28c834)
+        delete m_pHitColModel;
     m_pHitColModel = NULL;
 }
 

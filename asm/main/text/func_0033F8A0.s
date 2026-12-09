@@ -19,7 +19,7 @@ glabel func_0033F8A0
     /* 23FA38 0033F8B8 0400228E */  lw         $v0, 0x4($s1)
     /* 23FA3C 0033F8BC 03004010 */  beqz       $v0, .L0033F8CC
     /* 23FA40 0033F8C0 2D908000 */   daddu     $s2, $a0, $zero
-    /* 23FA44 0033F8C4 A6FD0C0C */  jal        func_0033F698
+    /* 23FA44 0033F8C4 A6FD0C0C */  jal        RwFrameRemoveChild
     /* 23FA48 0033F8C8 2D202002 */   daddu     $a0, $s1, $zero
   .L0033F8CC:
     /* 23FA4C 0033F8CC 9800428E */  lw         $v0, 0x98($s2)
