@@ -93,7 +93,7 @@ glabel func_002F30D0
     /* 1F338C 002F320C C66B0046 */  mov.s      $f15, $f13
     /* 1F3390 002F3210 C68C0046 */  mov.s      $f19, $f17
     /* 1F3394 002F3214 86740046 */  mov.s      $f18, $f14
-    /* 1F3398 002F3218 CCC20A0C */  jal        func_002B0B30
+    /* 1F3398 002F3218 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F339C 002F321C 06640046 */   mov.s     $f16, $f12
     /* 1F33A0 002F3220 0000028E */  lw         $v0, 0x0($s0)
     /* 1F33A4 002F3224 0A000424 */  addiu      $a0, $zero, 0xA
@@ -124,7 +124,7 @@ glabel func_002F30D0
     /* 1F3408 002F3288 C66B0046 */  mov.s      $f15, $f13
     /* 1F340C 002F328C C68C0046 */  mov.s      $f19, $f17
     /* 1F3410 002F3290 86740046 */  mov.s      $f18, $f14
-    /* 1F3414 002F3294 CCC20A0C */  jal        func_002B0B30
+    /* 1F3414 002F3294 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F3418 002F3298 06640046 */   mov.s     $f16, $f12
     /* 1F341C 002F329C 04003126 */  addiu      $s1, $s1, 0x4
     /* 1F3420 002F32A0 C001222A */  slti       $v0, $s1, 0x1C0
@@ -184,7 +184,7 @@ glabel func_002F30D0
     /* 1F34F0 002F3370 C66B0046 */  mov.s      $f15, $f13
     /* 1F34F4 002F3374 C68C0046 */  mov.s      $f19, $f17
     /* 1F34F8 002F3378 86740046 */  mov.s      $f18, $f14
-    /* 1F34FC 002F337C CCC20A0C */  jal        func_002B0B30
+    /* 1F34FC 002F337C CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F3500 002F3380 06640046 */   mov.s     $f16, $f12
     /* 1F3504 002F3384 00000000 */  nop
   .L002F3388:
@@ -245,7 +245,7 @@ glabel func_002F30D0
     /* 1F35DC 002F345C C66B0046 */  mov.s      $f15, $f13
     /* 1F35E0 002F3460 C68C0046 */  mov.s      $f19, $f17
     /* 1F35E4 002F3464 86740046 */  mov.s      $f18, $f14
-    /* 1F35E8 002F3468 CCC20A0C */  jal        func_002B0B30
+    /* 1F35E8 002F3468 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F35EC 002F346C 06640046 */   mov.s     $f16, $f12
     /* 1F35F0 002F3470 0000028E */  lw         $v0, 0x0($s0)
     /* 1F35F4 002F3474 0A000424 */  addiu      $a0, $zero, 0xA
@@ -276,7 +276,7 @@ glabel func_002F30D0
     /* 1F3658 002F34D8 C66B0046 */  mov.s      $f15, $f13
     /* 1F365C 002F34DC C68C0046 */  mov.s      $f19, $f17
     /* 1F3660 002F34E0 86740046 */  mov.s      $f18, $f14
-    /* 1F3664 002F34E4 CCC20A0C */  jal        func_002B0B30
+    /* 1F3664 002F34E4 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F3668 002F34E8 06640046 */   mov.s     $f16, $f12
     /* 1F366C 002F34EC 04003126 */  addiu      $s1, $s1, 0x4
     /* 1F3670 002F34F0 C001222A */  slti       $v0, $s1, 0x1C0
@@ -336,7 +336,7 @@ glabel func_002F30D0
     /* 1F3740 002F35C0 C66B0046 */  mov.s      $f15, $f13
     /* 1F3744 002F35C4 C68C0046 */  mov.s      $f19, $f17
     /* 1F3748 002F35C8 86740046 */  mov.s      $f18, $f14
-    /* 1F374C 002F35CC CCC20A0C */  jal        func_002B0B30
+    /* 1F374C 002F35CC CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F3750 002F35D0 06640046 */   mov.s     $f16, $f12
     /* 1F3754 002F35D4 2DA00000 */  daddu      $s4, $zero, $zero
     /* 1F3758 002F35D8 7C00B127 */  addiu      $s1, $sp, 0x7C
@@ -379,7 +379,7 @@ glabel func_002F30D0
     /* 1F37E8 002F3668 00000000 */  nop
     /* 1F37EC 002F366C 000001E6 */  swc1       $f1, 0x0($s0)
     /* 1F37F0 002F3670 20008046 */  cvt.s.w    $f0, $f0
-    /* 1F37F4 002F3674 60C80A0C */  jal        func_002B2180
+    /* 1F37F4 002F3674 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 1F37F8 002F3678 0000A0E6 */   swc1      $f0, 0x0($s5)
     /* 1F37FC 002F367C 01009426 */  addiu      $s4, $s4, 0x1
     /* 1F3800 002F3680 C800832A */  slti       $v1, $s4, 0xC8
@@ -477,7 +477,7 @@ glabel func_002F30D0
     /* 1F3958 002F37D8 C6630046 */  mov.s      $f15, $f12
     /* 1F395C 002F37DC 06640046 */  mov.s      $f16, $f12
     /* 1F3960 002F37E0 86740046 */  mov.s      $f18, $f14
-    /* 1F3964 002F37E4 CCC20A0C */  jal        func_002B0B30
+    /* 1F3964 002F37E4 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 1F3968 002F37E8 C68C0046 */   mov.s     $f19, $f17
     /* 1F396C 002F37EC 0000028E */  lw         $v0, 0x0($s0)
     /* 1F3970 002F37F0 0A000424 */  addiu      $a0, $zero, 0xA

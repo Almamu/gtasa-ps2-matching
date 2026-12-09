@@ -1000,7 +1000,7 @@ glabel func_00404810
     /* 3057AC 0040562C 00000146 */  add.s      $f0, $f0, $f1
     /* 3057B0 00405630 A800A3E7 */  swc1       $f3, 0xA8($sp)
     /* 3057B4 00405634 A400A2E7 */  swc1       $f2, 0xA4($sp)
-    /* 3057B8 00405638 A46A080C */  jal        func_0021AA90
+    /* 3057B8 00405638 A46A080C */  jal        Find3rdPersonCamTargetVector__7CCameraFf7CVectorR7CVectorR7CVector
     /* 3057BC 0040563C A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 3057C0 00405640 08000010 */  b          .L00405664
     /* 3057C4 00405644 C000A0C7 */   lwc1      $f0, 0xC0($sp)

@@ -9,7 +9,7 @@ nonmatching __vt__30CTaskSimpleCarSetPedInAsDriver
 dlabel __vt__30CTaskSimpleCarSetPedInAsDriver
     /* 560910 00660790 00000000 */ .word 0x00000000
     /* 560914 00660794 00000000 */ .word 0x00000000
-    /* 560918 00660798 808A4300 */ .word func_00438A80
+    /* 560918 00660798 808A4300 */ .word __dt__30CTaskSimpleCarSetPedInAsDriverFv
     /* 56091C 0066079C 60EF4300 */ .word Clone__30CTaskSimpleCarSetPedInAsDriverCFv
     /* 560920 006607A0 90FA1F00 */ .word func_001FFA90
     /* 560924 006607A4 A0FA1F00 */ .word func_001FFAA0

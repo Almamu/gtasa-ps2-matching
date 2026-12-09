@@ -2208,7 +2208,7 @@ glabel func_004D1080
     /* 3D3108 004D2F88 C4E0278C */  lw         $a3, %lo(D_006FE0C4)($at)
     /* 3D310C 004D2F8C 7000013C */  lui        $at, %hi(D_006FE0C8)
     /* 3D3110 004D2F90 C8E0288C */  lw         $t0, %lo(D_006FE0C8)($at)
-    /* 3D3114 004D2F94 A8BF0C0C */  jal        ThisIsAValidRandomPed__14CRunningScriptFUiiii
+    /* 3D3114 004D2F94 A8BF0C0C */  jal        func_0032FEA0
     /* 3D3118 004D2F98 2D208002 */   daddu     $a0, $s4, $zero
     /* 3D311C 004D2F9C 38004010 */  beqz       $v0, .L004D3080
     /* 3D3120 004D2FA0 2D202002 */   daddu     $a0, $s1, $zero

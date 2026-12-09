@@ -72,7 +72,7 @@ glabel func_003217F0
   .L003218C8:
     /* 221A48 003218C8 EE014012 */  beqz       $s2, .L00322084
     /* 221A4C 003218CC 00000000 */   nop
-    /* 221A50 003218D0 C07B040C */  jal        func_0011EF00
+    /* 221A50 003218D0 C07B040C */  jal        CalculateTrianglePlanes__10CCollisionFP9CColModel
     /* 221A54 003218D4 2D20E002 */   daddu     $a0, $s7, $zero
     /* 221A58 003218D8 1C00048E */  lw         $a0, 0x1C($s0)
     /* 221A5C 003218DC E9018010 */  beqz       $a0, .L00322084

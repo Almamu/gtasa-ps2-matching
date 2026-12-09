@@ -78,7 +78,7 @@ dlabel __vt__8CTrailer
     /* 55D8B0 0065D730 10973D00 */ .word ProcessAI__8CTrailerFRUi
     /* 55D8B4 0065D734 10A03D00 */ .word ResetSuspension__8CTrailerFv
     /* 55D8B8 0065D738 407D1400 */ .word func_00147D40
-    /* 55D8BC 0065D73C 90B41500 */ .word func_0015B490
+    /* 55D8BC 0065D73C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55D8C0 0065D740 A0983D00 */ .word ProcessSuspension__8CTrailerFv
     /* 55D8C4 0065D744 00000000 */ .word 0x00000000
     /* 55D8C8 0065D748 00000000 */ .word 0x00000000

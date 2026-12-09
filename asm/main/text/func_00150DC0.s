@@ -545,7 +545,7 @@ glabel PreRender__11CAutomobileFv
     /* 5171C 0015159C 00000000 */   nop
     /* 51720 001515A0 19004014 */  bnez       $v0, .L00151608
     /* 51724 001515A4 00000000 */   nop
-    /* 51728 001515A8 301E0C0C */  jal        func_003078C0
+    /* 51728 001515A8 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 5172C 001515AC 00000000 */   nop
     /* 51730 001515B0 15004014 */  bnez       $v0, .L00151608
     /* 51734 001515B4 00000000 */   nop
@@ -2568,7 +2568,7 @@ glabel PreRender__11CAutomobileFv
     /* 53478 001532F8 00608244 */  mtc1       $v0, $f12
     /* 5347C 001532FC 10098726 */  addiu      $a3, $s4, 0x910
     /* 53480 00153300 1C098826 */  addiu      $t0, $s4, 0x91C
-    /* 53484 00153304 A88E050C */  jal        func_00163AA0
+    /* 53484 00153304 A88E050C */  jal        ProcessPanel__14CBouncingPanelFP8CVehicleP7RwFrame7CVector7CVectorff
     /* 53488 00153308 46630046 */   mov.s     $f13, $f12
     /* 5348C 0015330C 00000000 */  nop
   .L00153310:

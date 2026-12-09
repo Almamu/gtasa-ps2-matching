@@ -69,7 +69,7 @@ glabel func_002BEB00
     /* 1BED54 002BEBD4 00000000 */   nop
     /* 1BED58 002BEBD8 1D004014 */  bnez       $v0, .L002BEC50
     /* 1BED5C 002BEBDC 00000000 */   nop
-    /* 1BED60 002BEBE0 301E0C0C */  jal        func_003078C0
+    /* 1BED60 002BEBE0 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 1BED64 002BEBE4 00000000 */   nop
     /* 1BED68 002BEBE8 19004014 */  bnez       $v0, .L002BEC50
     /* 1BED6C 002BEBEC 00000000 */   nop

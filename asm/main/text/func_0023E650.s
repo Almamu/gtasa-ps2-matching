@@ -76,7 +76,7 @@ glabel func_0023E650
     /* 13E8CC 0023E74C 2D284000 */  daddu      $a1, $v0, $zero
     /* 13E8D0 0023E750 9000A427 */  addiu      $a0, $sp, 0x90
     /* 13E8D4 0023E754 06C30046 */  mov.s      $f12, $f24
-    /* 13E8D8 0023E758 049E0A0C */  jal        func_002A7810
+    /* 13E8D8 0023E758 049E0A0C */  jal        GetTextRect__5CFontFP5CRectffPc
     /* 13E8DC 0023E75C 46BB0046 */   mov.s     $f13, $f23
     /* 13E8E0 0023E760 9000A2C7 */  lwc1       $f2, 0x90($sp)
     /* 13E8E4 0023E764 8040023C */  lui        $v0, (0x40800000 >> 16)
@@ -95,7 +95,7 @@ glabel func_0023E650
     /* 13E918 0023E798 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13E91C 0023E79C 000020E6 */   swc1      $f0, 0x0($s1)
     /* 13E920 0023E7A0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 13E924 0023E7A4 60C80A0C */  jal        func_002B2180
+    /* 13E924 0023E7A4 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 13E928 0023E7A8 BC00A527 */   addiu     $a1, $sp, 0xBC
     /* 13E92C 0023E7AC E1000524 */  addiu      $a1, $zero, 0xE1
     /* 13E930 0023E7B0 B800A427 */  addiu      $a0, $sp, 0xB8

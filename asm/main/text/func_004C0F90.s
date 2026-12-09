@@ -68,7 +68,7 @@ glabel RebuildPlayer__8CClothesFP10CPlayerPed
     /* 3C11E8 004C1068 7C77060C */  jal        Dress__4CPedFv
     /* 3C11EC 004C106C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C11F0 004C1070 1800248E */  lw         $a0, 0x18($s1)
-    /* 3C11F4 004C1074 9809040C */  jal        func_00102660
+    /* 3C11F4 004C1074 9809040C */  jal        RpAnimBlendClumpGiveAssociations__FP7RpClumpP21CAnimBlendAssociation
     /* 3C11F8 004C1078 2D280002 */   daddu     $a1, $s0, $zero
     /* 3C11FC 004C107C B005040C */  jal        func_001016C0
     /* 3C1200 004C1080 00000000 */   nop

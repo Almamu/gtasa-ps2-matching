@@ -88,7 +88,7 @@ glabel func_00104670
     /* 48FC 0010477C 8000A527 */  addiu      $a1, $sp, 0x80
     /* 4900 00104780 00008244 */  mtc1       $v0, $f0
     /* 4904 00104784 6000A627 */  addiu      $a2, $sp, 0x60
-    /* 4908 00104788 E816040C */  jal        func_00105BA0
+    /* 4908 00104788 E816040C */  jal        Update__14CAnimBlendNodeFR7CVectorR11CQuaternionf
     /* 490C 0010478C 01031546 */   sub.s     $f12, $f0, $f21
     /* 4910 00104790 0000038E */  lw         $v1, 0x0($s0)
     /* 4914 00104794 1000638C */  lw         $v1, 0x10($v1)

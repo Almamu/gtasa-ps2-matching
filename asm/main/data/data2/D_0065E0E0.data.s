@@ -9,7 +9,7 @@ nonmatching __vt__17CEventSexyVehicle
 dlabel __vt__17CEventSexyVehicle
     /* 55E260 0065E0E0 00000000 */ .word 0x00000000
     /* 55E264 0065E0E4 00000000 */ .word 0x00000000
-    /* 55E268 0065E0E8 80693E00 */ .word func_003E6980
+    /* 55E268 0065E0E8 80693E00 */ .word __dt__17CEventSexyVehicleFv
     /* 55E26C 0065E0EC 00CA3E00 */ .word func_003ECA00
     /* 55E270 0065E0F0 10CA3E00 */ .word func_003ECA10
     /* 55E274 0065E0F4 20CA3E00 */ .word func_003ECA20

@@ -40,7 +40,7 @@ glabel func_005235D0
     /* 4237BC 0052363C 00000000 */   nop
     /* 4237C0 00523640 0000258E */  lw         $a1, 0x0($s1)
     /* 4237C4 00523644 2D200002 */  daddu      $a0, $s0, $zero
-    /* 4237C8 00523648 94CC080C */  jal        func_00233250
+    /* 4237C8 00523648 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 4237CC 0052364C DC780624 */   addiu     $a2, $zero, 0x78DC
     /* 4237D0 00523650 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 4237D4 00523654 2D200002 */   daddu     $a0, $s0, $zero

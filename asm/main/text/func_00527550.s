@@ -856,7 +856,7 @@ glabel func_00527550
     /* 4282C8 00528148 8401A1E7 */  swc1       $f1, 0x184($sp)
     /* 4282CC 0052814C 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 4282D0 00528150 BCE02594 */  lhu        $a1, %lo(D_006FE0BC)($at)
-    /* 4282D4 00528154 EC05160C */  jal        func_005817B0
+    /* 4282D4 00528154 EC05160C */  jal        ReportMissionAudioEvent__12CAudioEngineFUsR7CVector
     /* 4282D8 00528158 8801A0E7 */   swc1      $f0, 0x188($sp)
     /* 4282DC 0052815C A6050010 */  b          .L005297F8
     /* 4282E0 00528160 2D100000 */   daddu     $v0, $zero, $zero
@@ -890,7 +890,7 @@ glabel func_00527550
     /* 428348 005281C8 2D300002 */  daddu      $a2, $s0, $zero
     /* 42834C 005281CC 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 428350 005281D0 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 428354 005281D4 E405160C */  jal        func_00581790
+    /* 428354 005281D4 E405160C */  jal        AttachMissionAudioToObject__12CAudioEngineFUcP7CObject
     /* 428358 005281D8 FF004530 */   andi      $a1, $v0, 0xFF
     /* 42835C 005281DC 86050010 */  b          .L005297F8
     /* 428360 005281E0 2D100000 */   daddu     $v0, $zero, $zero

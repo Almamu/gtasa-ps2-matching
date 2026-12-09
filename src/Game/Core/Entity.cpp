@@ -983,9 +983,10 @@ bool CEntity::GetIsTouching(const CVector &centre, float radius) const
 
 bool CEntity::IsVisible()
 {
-    if (m_pRwObject && m_nFlags.bIsVisible)
-        return GetIsOnScreen();
-    return false;
+    // the early return on the PS2 (2314b0 returns false ahead of the call)
+    if (!m_pRwObject || !m_nFlags.bIsVisible)
+        return false;
+    return GetIsOnScreen();
 }
 
 bool CEntity::GetIsOnScreen()
@@ -1215,9 +1216,10 @@ float CEntity::GetDistanceFromCentreOfMassToBaseOfModel()
 
 void CEntity::SetupBigBuilding()
 {
-    SetUsesCollision(false);
+    // the collision flag last on the PS2 (2325f0 stores the flags' bytes 29, 30, then 28)
     m_nFlags.bIsBIGBuilding = true;
     m_nFlags.bDontCastShadowsOn = true;
+    SetUsesCollision(false);
     CModelInfo::GetModelInfo(m_nModelIndex)->SetIsLod(true);
 }
 

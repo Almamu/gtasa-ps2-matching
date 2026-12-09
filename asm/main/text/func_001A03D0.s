@@ -31,7 +31,7 @@ glabel func_001A03D0
     /* A0598 001A0418 21104300 */  addu       $v0, $v0, $v1
     /* A059C 001A041C 04004224 */  addiu      $v0, $v0, 0x4
     /* A05A0 001A0420 B80422AE */  sw         $v0, 0x4B8($s1)
-    /* A05A4 001A0424 D097090C */  jal        func_00265F40
+    /* A05A4 001A0424 D097090C */  jal        AllocateData__14CPlayerPedDataFv
     /* A05A8 001A0428 B804248E */   lw        $a0, 0x4B8($s1)
     /* A05AC 001A042C 0000398E */  lw         $t9, 0x0($s1)
     /* A05B0 001A0430 2D202002 */  daddu      $a0, $s1, $zero

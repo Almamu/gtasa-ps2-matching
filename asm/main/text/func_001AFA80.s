@@ -165,7 +165,7 @@ glabel func_001AFA80
     /* AFE44 001AFCC4 B404048E */   lw        $a0, 0x4B4($s0)
     /* AFE48 001AFCC8 5000A427 */  addiu      $a0, $sp, 0x50
     /* AFE4C 001AFCCC FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* AFE50 001AFCD0 289B0F0C */  jal        func_003E6CA0
+    /* AFE50 001AFCD0 289B0F0C */  jal        __dt__15CEventAttractorFv
     /* AFE54 001AFCD4 01001064 */   daddiu    $s0, $zero, 0x1
     /* AFE58 001AFCD8 03000010 */  b          .L001AFCE8
     /* AFE5C 001AFCDC 2D100002 */   daddu     $v0, $s0, $zero

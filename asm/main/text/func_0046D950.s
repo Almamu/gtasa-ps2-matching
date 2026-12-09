@@ -211,11 +211,11 @@ glabel func_0046D950
     /* 36DD90 0046DC10 5D004010 */  beqz       $v0, .L0046DD88
     /* 36DD94 0046DC14 00000000 */   nop
     /* 36DD98 0046DC18 0C00658E */  lw         $a1, 0xC($s3)
-    /* 36DD9C 0046DC1C D89C0F0C */  jal        func_003E7360
+    /* 36DD9C 0046DC1C D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 36DDA0 0046DC20 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* 36DDA4 0046DC24 6600033C */  lui        $v1, %hi(D_0065BD10)
+    /* 36DDA4 0046DC24 6600033C */  lui        $v1, %hi(__vt__25CEventAcquaintancePedHate)
     /* 36DDA8 0046DC28 51040224 */  addiu      $v0, $zero, 0x451
-    /* 36DDAC 0046DC2C 10BD6324 */  addiu      $v1, $v1, %lo(D_0065BD10)
+    /* 36DDAC 0046DC2C 10BD6324 */  addiu      $v1, $v1, %lo(__vt__25CEventAcquaintancePedHate)
     /* 36DDB0 0046DC30 AE00A2A7 */  sh         $v0, 0xAE($sp)
     /* 36DDB4 0046DC34 A000A3AF */  sw         $v1, 0xA0($sp)
     /* 36DDB8 0046DC38 A000A527 */  addiu      $a1, $sp, 0xA0
@@ -225,9 +225,9 @@ glabel func_0046D950
     /* 36DDC8 0046DC48 B404428C */  lw         $v0, 0x4B4($v0)
     /* 36DDCC 0046DC4C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36DDD0 0046DC50 68004424 */   addiu     $a0, $v0, 0x68
-    /* 36DDD4 0046DC54 6600023C */  lui        $v0, %hi(D_0065BD10)
+    /* 36DDD4 0046DC54 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
     /* 36DDD8 0046DC58 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 36DDDC 0046DC5C 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* 36DDDC 0046DC5C 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* 36DDE0 0046DC60 2D280000 */  daddu      $a1, $zero, $zero
     /* 36DDE4 0046DC64 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 36DDE8 0046DC68 A000A2AF */   sw        $v0, 0xA0($sp)
@@ -266,11 +266,11 @@ glabel func_0046D950
     /* 36DE64 0046DCE4 00000000 */   nop
   .L0046DCE8:
     /* 36DE68 0046DCE8 0C00658E */  lw         $a1, 0xC($s3)
-    /* 36DE6C 0046DCEC D89C0F0C */  jal        func_003E7360
+    /* 36DE6C 0046DCEC D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 36DE70 0046DCF0 8000A427 */   addiu     $a0, $sp, 0x80
-    /* 36DE74 0046DCF4 6600033C */  lui        $v1, %hi(D_0065BD10)
+    /* 36DE74 0046DCF4 6600033C */  lui        $v1, %hi(__vt__25CEventAcquaintancePedHate)
     /* 36DE78 0046DCF8 51040224 */  addiu      $v0, $zero, 0x451
-    /* 36DE7C 0046DCFC 10BD6324 */  addiu      $v1, $v1, %lo(D_0065BD10)
+    /* 36DE7C 0046DCFC 10BD6324 */  addiu      $v1, $v1, %lo(__vt__25CEventAcquaintancePedHate)
     /* 36DE80 0046DD00 8E00A2A7 */  sh         $v0, 0x8E($sp)
     /* 36DE84 0046DD04 8000A3AF */  sw         $v1, 0x80($sp)
     /* 36DE88 0046DD08 8000A527 */  addiu      $a1, $sp, 0x80
@@ -280,9 +280,9 @@ glabel func_0046D950
     /* 36DE98 0046DD18 B404428C */  lw         $v0, 0x4B4($v0)
     /* 36DE9C 0046DD1C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36DEA0 0046DD20 68004424 */   addiu     $a0, $v0, 0x68
-    /* 36DEA4 0046DD24 6600023C */  lui        $v0, %hi(D_0065BD10)
+    /* 36DEA4 0046DD24 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
     /* 36DEA8 0046DD28 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 36DEAC 0046DD2C 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* 36DEAC 0046DD2C 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* 36DEB0 0046DD30 2D280000 */  daddu      $a1, $zero, $zero
     /* 36DEB4 0046DD34 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 36DEB8 0046DD38 8000A2AF */   sw        $v0, 0x80($sp)
@@ -460,11 +460,11 @@ glabel func_0046D950
     /* 36E128 0046DFA8 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 36E12C 0046DFAC 16000524 */   addiu     $a1, $zero, 0x16
     /* 36E130 0046DFB0 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 36E134 0046DFB4 D89C0F0C */  jal        func_003E7360
+    /* 36E134 0046DFB4 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 36E138 0046DFB8 2D284002 */   daddu     $a1, $s2, $zero
-    /* 36E13C 0046DFBC 6600033C */  lui        $v1, %hi(D_0065BD10)
+    /* 36E13C 0046DFBC 6600033C */  lui        $v1, %hi(__vt__25CEventAcquaintancePedHate)
     /* 36E140 0046DFC0 E8030224 */  addiu      $v0, $zero, 0x3E8
-    /* 36E144 0046DFC4 10BD6324 */  addiu      $v1, $v1, %lo(D_0065BD10)
+    /* 36E144 0046DFC4 10BD6324 */  addiu      $v1, $v1, %lo(__vt__25CEventAcquaintancePedHate)
     /* 36E148 0046DFC8 6E00A2A7 */  sh         $v0, 0x6E($sp)
     /* 36E14C 0046DFCC 6000A3AF */  sw         $v1, 0x60($sp)
     /* 36E150 0046DFD0 6000A527 */  addiu      $a1, $sp, 0x60
@@ -473,9 +473,9 @@ glabel func_0046D950
     /* 36E15C 0046DFDC B404428C */  lw         $v0, 0x4B4($v0)
     /* 36E160 0046DFE0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36E164 0046DFE4 68004424 */   addiu     $a0, $v0, 0x68
-    /* 36E168 0046DFE8 6600023C */  lui        $v0, %hi(D_0065BD10)
+    /* 36E168 0046DFE8 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
     /* 36E16C 0046DFEC 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 36E170 0046DFF0 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* 36E170 0046DFF0 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* 36E174 0046DFF4 2D280000 */  daddu      $a1, $zero, $zero
     /* 36E178 0046DFF8 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 36E17C 0046DFFC 6000A2AF */   sw        $v0, 0x60($sp)

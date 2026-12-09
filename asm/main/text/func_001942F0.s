@@ -318,7 +318,7 @@ glabel func_001942F0
     /* 9490C 0019478C 00608244 */  mtc1       $v0, $f12
     /* 94910 00194790 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 94914 00194794 2D280002 */  daddu      $a1, $s0, $zero
-    /* 94918 00194798 B803160C */  jal        func_00580EE0
+    /* 94918 00194798 B803160C */  jal        ReportWaterSplash__12CAudioEngineFP9CPhysicalfUc
     /* 9491C 0019479C 01000624 */   addiu     $a2, $zero, 0x1
   .L001947A0:
     /* 94920 001947A0 41000892 */  lbu        $t0, 0x41($s0)

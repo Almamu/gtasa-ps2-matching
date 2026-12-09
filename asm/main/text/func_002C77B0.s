@@ -464,10 +464,10 @@ glabel SetMissionDoesntRequireModel__10CStreamingFi
     /* 1C800C 002C7E8C 21186400 */  addu       $v1, $v1, $a0
     /* 1C8010 002C7E90 80180300 */  sll        $v1, $v1, 2
     /* 1C8014 002C7E94 21884300 */  addu       $s1, $v0, $v1
-    /* 1C8018 002C7E98 E01F0B0C */  jal        func_002C7F80
+    /* 1C8018 002C7E98 E01F0B0C */  jal        ClearFlag__14CStreamingInfoFi
     /* 1C801C 002C7E9C 2D202002 */   daddu     $a0, $s1, $zero
     /* 1C8020 002C7EA0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C8024 002C7EA4 DC1F0B0C */  jal        func_002C7F70
+    /* 1C8024 002C7EA4 DC1F0B0C */  jal        IsFlagSet__14CStreamingInfoFi
     /* 1C8028 002C7EA8 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C802C 002C7EAC 18004014 */  bnez       $v0, .L002C7F10
     /* 1C8030 002C7EB0 2D202002 */   daddu     $a0, $s1, $zero
@@ -488,7 +488,7 @@ glabel SetMissionDoesntRequireModel__10CStreamingFi
     /* 1C806C 002C7EEC 00000000 */  nop
   .L002C7EF0:
     /* 1C8070 002C7EF0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C8074 002C7EF4 DC1F0B0C */  jal        func_002C7F70
+    /* 1C8074 002C7EF4 DC1F0B0C */  jal        IsFlagSet__14CStreamingInfoFi
     /* 1C8078 002C7EF8 20000524 */   addiu     $a1, $zero, 0x20
     /* 1C807C 002C7EFC 04004014 */  bnez       $v0, .L002C7F10
     /* 1C8080 002C7F00 E83A0426 */   addiu     $a0, $s0, 0x3AE8

@@ -11,9 +11,9 @@ nonmatching func_001107C0, 0x2C
 
 glabel func_001107C0
     /* 10940 001107C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 10944 001107C4 1100053C */  lui        $a1, %hi(func_001107B0)
+    /* 10944 001107C4 1100053C */  lui        $a1, %hi(GetFirstFrameCallback__FP7RwFramePv)
     /* 10948 001107C8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1094C 001107CC B007A524 */  addiu      $a1, $a1, %lo(func_001107B0)
+    /* 1094C 001107CC B007A524 */  addiu      $a1, $a1, %lo(GetFirstFrameCallback__FP7RwFramePv)
     /* 10950 001107D0 1000A627 */  addiu      $a2, $sp, 0x10
     /* 10954 001107D4 8AFD0C0C */  jal        RwFrameForAllChildren
     /* 10958 001107D8 1000A0AF */   sw        $zero, 0x10($sp)

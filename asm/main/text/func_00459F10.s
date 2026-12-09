@@ -111,7 +111,7 @@ glabel LookForCarsToSteal__26CTaskComplexWanderCriminalFP4CPed
     /* 35A200 0045A080 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 35A204 0045A084 68004424 */   addiu     $a0, $v0, 0x68
     /* 35A208 0045A088 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 35A20C 0045A08C 689C0F0C */  jal        func_003E71A0
+    /* 35A20C 0045A08C 689C0F0C */  jal        __dt__20CEventVehicleToStealFv
     /* 35A210 0045A090 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0045A094:
     /* 35A214 0045A094 8000BFDF */  ld         $ra, 0x80($sp)

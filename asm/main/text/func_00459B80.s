@@ -153,10 +153,10 @@ glabel LookForCriminals__21CTaskComplexWanderCopFP4CPed
     /* 359F18 00459D98 01001164 */  daddiu     $s1, $zero, 0x1
     /* 359F1C 00459D9C 30754224 */  addiu      $v0, $v0, 0x7530
     /* 359F20 00459DA0 380082AE */  sw         $v0, 0x38($s4)
-    /* 359F24 00459DA4 E49A0F0C */  jal        func_003E6B90
+    /* 359F24 00459DA4 E49A0F0C */  jal        __dt__15CEventPedToFleeFv
     /* 359F28 00459DA8 400090AE */   sw        $s0, 0x40($s4)
     /* 359F2C 00459DAC B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 359F30 00459DB0 A89A0F0C */  jal        func_003E6AA0
+    /* 359F30 00459DB0 A89A0F0C */  jal        __dt__16CEventPedToChaseFv
     /* 359F34 00459DB4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 359F38 00459DB8 05000010 */  b          .L00459DD0
     /* 359F3C 00459DBC 2D102002 */   daddu     $v0, $s1, $zero

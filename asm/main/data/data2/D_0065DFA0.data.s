@@ -9,7 +9,7 @@ nonmatching __vt__20CEventVehicleToSteal
 dlabel __vt__20CEventVehicleToSteal
     /* 55E120 0065DFA0 00000000 */ .word 0x00000000
     /* 55E124 0065DFA4 00000000 */ .word 0x00000000
-    /* 55E128 0065DFA8 A0713E00 */ .word func_003E71A0
+    /* 55E128 0065DFA8 A0713E00 */ .word __dt__20CEventVehicleToStealFv
     /* 55E12C 0065DFAC 40C83E00 */ .word func_003EC840
     /* 55E130 0065DFB0 50C83E00 */ .word func_003EC850
     /* 55E134 0065DFB4 60C83E00 */ .word func_003EC860

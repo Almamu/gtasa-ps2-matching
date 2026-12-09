@@ -41,11 +41,11 @@ glabel func_00894720
   .L0089478C:
     /* 6E0C 0089478C 2D208002 */  daddu      $a0, $s4, $zero
     /* 6E10 00894790 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 6E14 00894794 94CC080C */  jal        func_00233250
+    /* 6E14 00894794 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 6E18 00894798 04000624 */   addiu     $a2, $zero, 0x4
     /* 6E1C 0089479C 2D208002 */  daddu      $a0, $s4, $zero
     /* 6E20 008947A0 CC00A527 */  addiu      $a1, $sp, 0xCC
-    /* 6E24 008947A4 94CC080C */  jal        func_00233250
+    /* 6E24 008947A4 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 6E28 008947A8 04000624 */   addiu     $a2, $zero, 0x4
     /* 6E2C 008947AC CC00A38F */  lw         $v1, 0xCC($sp)
     /* 6E30 008947B0 FFFF6224 */  addiu      $v0, $v1, -0x1
@@ -59,7 +59,7 @@ glabel func_00894720
   .L008947D0:
     /* 6E50 008947D0 2D208002 */  daddu      $a0, $s4, $zero
     /* 6E54 008947D4 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 6E58 008947D8 94CC080C */  jal        func_00233250
+    /* 6E58 008947D8 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 6E5C 008947DC 20000624 */   addiu     $a2, $zero, 0x20
     /* 6E60 008947E0 0000A396 */  lhu        $v1, 0x0($s5)
     /* 6E64 008947E4 540D828F */  lw         $v0, 0xD54($gp) /* Failed to symbolize address 0x0066BF44 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

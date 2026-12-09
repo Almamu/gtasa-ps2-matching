@@ -127,7 +127,7 @@ glabel func_001397D0
     /* 39AF8 00139978 8C01A627 */  addiu      $a2, $sp, 0x18C
     /* 39AFC 0013997C 8801A727 */  addiu      $a3, $sp, 0x188
     /* 39B00 00139980 2D400000 */  daddu      $t0, $zero, $zero
-    /* 39B04 00139984 3874040C */  jal        func_0011D0E0
+    /* 39B04 00139984 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 39B08 00139988 01000924 */   addiu     $t1, $zero, 0x1
     /* 39B0C 0013998C 86004010 */  beqz       $v0, .L00139BA8
     /* 39B10 00139990 00000000 */   nop
@@ -350,7 +350,7 @@ glabel func_001397D0
     /* 39E40 00139CC0 8C01A627 */  addiu      $a2, $sp, 0x18C
     /* 39E44 00139CC4 8801A727 */  addiu      $a3, $sp, 0x188
     /* 39E48 00139CC8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 39E4C 00139CCC 3874040C */  jal        func_0011D0E0
+    /* 39E4C 00139CCC 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 39E50 00139CD0 01000924 */   addiu     $t1, $zero, 0x1
     /* 39E54 00139CD4 54004010 */  beqz       $v0, .L00139E28
     /* 39E58 00139CD8 00000000 */   nop

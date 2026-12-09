@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #include "ropes.h"
 #include <rwcore.h>
 #include "Camera.h"

@@ -24,7 +24,7 @@ glabel func_003045A0
     /* 20474C 003045CC 0800828C */  lw         $v0, 0x8($a0)
     /* 204750 003045D0 03004014 */  bnez       $v0, .L003045E0
     /* 204754 003045D4 6000053C */   lui       $a1, %hi(D_006000E0)
-    /* 204758 003045D8 EC120C0C */  jal        func_00304BB0
+    /* 204758 003045D8 EC120C0C */  jal        ReadDirFile__10CDirectoryFPCc
     /* 20475C 003045DC E000A524 */   addiu     $a1, $a1, %lo(D_006000E0)
   .L003045E0:
     /* 204760 003045E0 A03B220C */  jal        func_88EE80

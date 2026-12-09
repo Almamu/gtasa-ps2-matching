@@ -663,7 +663,7 @@ glabel func_00211DA0
     /* 1128BC 0021273C 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 1128C0 00212740 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 1128C4 00212744 B4008CC6 */  lwc1       $f12, 0xB4($s4)
-    /* 1128C8 00212748 0051080C */  jal        func_00214400
+    /* 1128C8 00212748 0051080C */  jal        AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
     /* 1128CC 0021274C 48018626 */   addiu     $a2, $s4, 0x148
     /* 1128D0 00212750 9C0183C6 */  lwc1       $f3, 0x19C($s4)
     /* 1128D4 00212754 B801A2C7 */  lwc1       $f2, 0x1B8($sp)

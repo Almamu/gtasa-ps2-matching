@@ -53,7 +53,7 @@ glabel SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
     /* 1A204C 002A1ECC 2D202002 */  daddu      $a0, $s1, $zero
     /* 1A2050 002A1ED0 F8CB090C */  jal        RequestObjectsInDirection__9CRendererFRC7CVectorfi
     /* 1A2054 002A1ED4 80000524 */   addiu     $a1, $zero, 0x80
-    /* 1A2058 002A1ED8 A4100B0C */  jal        func_002C4290
+    /* 1A2058 002A1ED8 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 1A205C 002A1EDC 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2060 002A1EE0 50ED090C */  jal        Update__6CTimerFv
     /* 1A2064 002A1EE4 00000000 */   nop

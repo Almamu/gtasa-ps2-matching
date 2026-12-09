@@ -9,7 +9,7 @@ nonmatching __vt__29CTaskSimpleSetPedAsAutoDriver
 dlabel __vt__29CTaskSimpleSetPedAsAutoDriver
     /* 5606B0 00660530 00000000 */ .word 0x00000000
     /* 5606B4 00660534 00000000 */ .word 0x00000000
-    /* 5606B8 00660538 E0D14300 */ .word func_0043D1E0
+    /* 5606B8 00660538 E0D14300 */ .word __dt__29CTaskSimpleSetPedAsAutoDriverFv
     /* 5606BC 0066053C C0EA4300 */ .word func_0043EAC0
     /* 5606C0 00660540 90FA1F00 */ .word func_001FFA90
     /* 5606C4 00660544 A0FA1F00 */ .word func_001FFAA0

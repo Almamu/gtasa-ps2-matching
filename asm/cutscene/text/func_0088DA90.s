@@ -234,7 +234,7 @@ glabel func_0088DA90
     /* 454 0088DDD4 2DB84000 */  daddu      $s7, $v0, $zero
     /* 458 0088DDD8 02000424 */  addiu      $a0, $zero, 0x2
     /* 45C 0088DDDC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 460 0088DDE0 0CE00C0C */  jal        func_00338030
+    /* 460 0088DDE0 0CE00C0C */  jal        RwStreamOpen
     /* 464 0088DDE4 C03AC624 */   addiu     $a2, $a2, %lo(D_00893AC0)
     /* 468 0088DDE8 D805A58F */  lw         $a1, 0x5D8($sp)
     /* 46C 0088DDEC 2D804000 */  daddu      $s0, $v0, $zero
@@ -245,7 +245,7 @@ glabel func_0088DA90
     /* 480 0088DE00 CEDE0C0C */  jal        RwStreamRead
     /* 484 0088DE04 2D28E002 */   daddu     $a1, $s7, $zero
     /* 488 0088DE08 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C 0088DE0C 38E00C0C */  jal        func_003380E0
+    /* 48C 0088DE0C 38E00C0C */  jal        RwStreamClose
     /* 490 0088DE10 2D280000 */   daddu     $a1, $zero, $zero
     /* 494 0088DE14 2D20E002 */  daddu      $a0, $s7, $zero
     /* 498 0088DE18 8001A527 */  addiu      $a1, $sp, 0x180
@@ -414,7 +414,7 @@ glabel func_0088DA90
     /* 6EC 0088E06C 000040E4 */  swc1       $f0, 0x0($v0)
     /* 6F0 0088E070 C805A0C7 */  lwc1       $f0, 0x5C8($sp)
     /* 6F4 0088E074 9005A227 */  addiu      $v0, $sp, 0x590
-    /* 6F8 0088E078 A4100B0C */  jal        func_002C4290
+    /* 6F8 0088E078 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 6FC 0088E07C 000040E4 */   swc1      $f0, 0x0($v0)
     /* 700 0088E080 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 704 0088E084 01000424 */   addiu     $a0, $zero, 0x1

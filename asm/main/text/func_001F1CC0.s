@@ -35,7 +35,7 @@ glabel func_001F1CC0
     /* F1E98 001F1D18 7F964634 */   ori       $a2, $v0, (0x98967F & 0xFFFF)
     /* F1E9C 001F1D1C 2D206002 */  daddu      $a0, $s3, $zero
     /* F1EA0 001F1D20 000022AE */  sw         $v0, 0x0($s1)
-    /* F1EA4 001F1D24 38E00C0C */  jal        func_003380E0
+    /* F1EA4 001F1D24 38E00C0C */  jal        RwStreamClose
     /* F1EA8 001F1D28 2D280000 */   daddu     $a1, $zero, $zero
     /* F1EAC 001F1D2C 0000238E */  lw         $v1, 0x0($s1)
     /* F1EB0 001F1D30 2A080300 */  slt        $at, $zero, $v1

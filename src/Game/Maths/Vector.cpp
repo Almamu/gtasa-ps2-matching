@@ -5,7 +5,7 @@ CVector CrossProduct(const CVector &v1, const CVector &v2)
 {
     CVector vec;
     vec.x = v1.y * v2.z - v1.z * v2.y;
-    vec.y = v1.z * v2.x - v1.x * v2.z;
+    vec.y = -v1.x * v2.z + v1.z * v2.x;  // negated first on the PS2 (110088: neg.s, then the products' sum)
     vec.z = v1.x * v2.y - v1.y * v2.x;
     return vec;
 }

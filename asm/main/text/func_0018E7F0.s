@@ -169,7 +169,7 @@ glabel func_0018E7F0
   .L0018EA30:
     /* 8EBB0 0018EA30 2D20C002 */  daddu      $a0, $s6, $zero
     /* 8EBB4 0018EA34 2D282002 */  daddu      $a1, $s1, $zero
-    /* 8EBB8 0018EA38 94CC080C */  jal        func_00233250
+    /* 8EBB8 0018EA38 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8EBBC 0018EA3C 01000624 */   addiu     $a2, $zero, 0x1
     /* 8EBC0 0018EA40 01000226 */  addiu      $v0, $s0, 0x1
     /* 8EBC4 0018EA44 FFFF5030 */  andi       $s0, $v0, 0xFFFF
@@ -189,7 +189,7 @@ glabel func_0018E7F0
   .L0018EA78:
     /* 8EBF8 0018EA78 2D20C002 */  daddu      $a0, $s6, $zero
     /* 8EBFC 0018EA7C CE00A527 */  addiu      $a1, $sp, 0xCE
-    /* 8EC00 0018EA80 94CC080C */  jal        func_00233250
+    /* 8EC00 0018EA80 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8EC04 0018EA84 01000624 */   addiu     $a2, $zero, 0x1
     /* 8EC08 0018EA88 01000324 */  addiu      $v1, $zero, 0x1
     /* 8EC0C 0018EA8C 08004314 */  bne        $v0, $v1, .L0018EAB0
@@ -223,7 +223,7 @@ glabel func_0018E7F0
   .L0018EAF8:
     /* 8EC78 0018EAF8 2D20C002 */  daddu      $a0, $s6, $zero
     /* 8EC7C 0018EAFC CD00A527 */  addiu      $a1, $sp, 0xCD
-    /* 8EC80 0018EB00 94CC080C */  jal        func_00233250
+    /* 8EC80 0018EB00 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8EC84 0018EB04 01000624 */   addiu     $a2, $zero, 0x1
     /* 8EC88 0018EB08 01000324 */  addiu      $v1, $zero, 0x1
     /* 8EC8C 0018EB0C 0A004314 */  bne        $v0, $v1, .L0018EB38
@@ -258,7 +258,7 @@ glabel func_0018E7F0
   .L0018EB78:
     /* 8ECF8 0018EB78 2D20C002 */  daddu      $a0, $s6, $zero
     /* 8ECFC 0018EB7C CC00A527 */  addiu      $a1, $sp, 0xCC
-    /* 8ED00 0018EB80 94CC080C */  jal        func_00233250
+    /* 8ED00 0018EB80 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8ED04 0018EB84 01000624 */   addiu     $a2, $zero, 0x1
     /* 8ED08 0018EB88 01000324 */  addiu      $v1, $zero, 0x1
     /* 8ED0C 0018EB8C 0A004314 */  bne        $v0, $v1, .L0018EBB8
@@ -283,7 +283,7 @@ glabel func_0018E7F0
   .L0018EBD0:
     /* 8ED50 0018EBD0 2D20C002 */  daddu      $a0, $s6, $zero
     /* 8ED54 0018EBD4 CF00A527 */  addiu      $a1, $sp, 0xCF
-    /* 8ED58 0018EBD8 94CC080C */  jal        func_00233250
+    /* 8ED58 0018EBD8 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8ED5C 0018EBDC 01000624 */   addiu     $a2, $zero, 0x1
     /* 8ED60 0018EBE0 0000228E */  lw         $v0, 0x0($s1)
     /* 8ED64 0018EBE4 01000326 */  addiu      $v1, $s0, 0x1

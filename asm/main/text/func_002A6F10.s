@@ -57,7 +57,7 @@ glabel PrintString__5CFontFffPc
     /* 1A7138 002A6FB8 662426A0 */  sb         $a2, %lo(D_007C2466)($at)
     /* 1A713C 002A6FBC 000023AE */  sw         $v1, 0x0($s1)
     /* 1A7140 002A6FC0 000002AE */  sw         $v0, 0x0($s0)
-    /* 1A7144 002A6FC4 049E0A0C */  jal        func_002A7810
+    /* 1A7144 002A6FC4 049E0A0C */  jal        GetTextRect__5CFontFP5CRectffPc
     /* 1A7148 002A6FC8 000042AE */   sw        $v0, 0x0($s2)
     /* 1A714C 002A6FCC 7C00013C */  lui        $at, %hi(D_007C242C)
     /* 1A7150 002A6FD0 2C242290 */  lbu        $v0, %lo(D_007C242C)($at)
@@ -101,7 +101,7 @@ glabel PrintString__5CFontFffPc
   .L002A7068:
     /* 1A71E8 002A7068 7C00053C */  lui        $a1, %hi(D_007C2434)
     /* 1A71EC 002A706C 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 1A71F0 002A7070 60C80A0C */  jal        func_002B2180
+    /* 1A71F0 002A7070 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 1A71F4 002A7074 3424A524 */   addiu     $a1, $a1, %lo(D_007C2434)
   .L002A7078:
     /* 1A71F8 002A7078 7C00013C */  lui        $at, %hi(D_007C242B)

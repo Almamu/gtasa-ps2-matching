@@ -12,7 +12,7 @@ nonmatching func_0088DA00, 0x6DC8
 glabel func_0088DA00
     /* 80 0088DA00 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 84 0088DA04 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 88 0088DA08 7441040C */  jal        func_001105D0
+    /* 88 0088DA08 7441040C */  jal        DefinedState2d__Fv
     /* 8C 0088DA0C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 90 0088DA10 0852220C */  jal        func_00894820
     /* 94 0088DA14 2C00A0AF */   sw        $zero, 0x2C($sp)

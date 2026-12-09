@@ -121,7 +121,7 @@ glabel func_005132E0
     /* 413610 00513490 2D38A000 */  daddu      $a3, $a1, $zero
     /* 413614 00513494 00788244 */  mtc1       $v0, $f15
     /* 413618 00513498 2D400000 */  daddu      $t0, $zero, $zero
-    /* 41361C 0051349C 504B140C */  jal        func_00512D40
+    /* 41361C 0051349C 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 413620 005134A0 46630046 */   mov.s     $f13, $f12
     /* 413624 005134A4 8700013C */  lui        $at, %hi(D_0086A200)
     /* 413628 005134A8 0000028E */  lw         $v0, 0x0($s0)
@@ -320,7 +320,7 @@ glabel func_005132E0
     /* 413918 00513798 8200013C */  lui        $at, %hi(D_008250CC)
     /* 41391C 0051379C CC5020C4 */  lwc1       $f0, %lo(D_008250CC)($at)
     /* 413920 005137A0 8700013C */  lui        $at, %hi(D_00869F90)
-    /* 413924 005137A4 504B140C */  jal        func_00512D40
+    /* 413924 005137A4 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 413928 005137A8 909F20E4 */   swc1      $f0, %lo(D_00869F90)($at)
     /* 41392C 005137AC 8700013C */  lui        $at, %hi(D_00869F90)
     /* 413930 005137B0 909F34E4 */  swc1       $f20, %lo(D_00869F90)($at)

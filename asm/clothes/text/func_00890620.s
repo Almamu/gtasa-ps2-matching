@@ -45,7 +45,7 @@ glabel func_00890620
     /* 2D1C 0089069C A41A80AF */  sw         $zero, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L008906A0:
     /* 2D20 008906A0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2D24 008906A4 C858130C */  jal        func_004D6320
+    /* 2D24 008906A4 C858130C */  jal        AppendStringToKey__7CKeyGenFUiPCc
     /* 2D28 008906A8 50F68527 */   addiu     $a1, $gp, %gp_rel(D_0066A840)
     /* 2D2C 008906AC 8A00043C */  lui        $a0, %hi(D_00898D90)
     /* 2D30 008906B0 2D284000 */  daddu      $a1, $v0, $zero
@@ -125,7 +125,7 @@ glabel func_00890620
     /* 2E34 008907B4 A41A80AF */  sw         $zero, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L008907B8:
     /* 2E38 008907B8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2E3C 008907BC C858130C */  jal        func_004D6320
+    /* 2E3C 008907BC C858130C */  jal        AppendStringToKey__7CKeyGenFUiPCc
     /* 2E40 008907C0 58F68527 */   addiu     $a1, $gp, %gp_rel(D_0066A848)
     /* 2E44 008907C4 8A00043C */  lui        $a0, %hi(D_00898D90)
     /* 2E48 008907C8 2D284000 */  daddu      $a1, $v0, $zero

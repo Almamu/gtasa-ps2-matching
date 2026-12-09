@@ -156,7 +156,7 @@ glabel func_00516E70
     /* 417224 005170A4 FF000724 */  addiu      $a3, $zero, 0xFF
     /* 417228 005170A8 00788244 */  mtc1       $v0, $f15
     /* 41722C 005170AC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 417230 005170B0 504B140C */  jal        func_00512D40
+    /* 417230 005170B0 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 417234 005170B4 46630046 */   mov.s     $f13, $f12
     /* 417238 005170B8 7000013C */  lui        $at, %hi(D_006FEF84)
     /* 41723C 005170BC 8400043C */  lui        $a0, %hi(g_fx)

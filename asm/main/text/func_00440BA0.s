@@ -177,7 +177,7 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
   .L00440E08:
     /* 340F88 00440E08 F000A527 */  addiu      $a1, $sp, 0xF0
     /* 340F8C 00440E0C 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 340F90 00440E10 A0B80C0C */  jal        func_0032E280
+    /* 340F90 00440E10 A0B80C0C */  jal        GetCorrectedWorldDoorPosition__5CBikeFR7CVector7CVector7CVector
     /* 340F94 00440E14 1001A727 */   addiu     $a3, $sp, 0x110
     /* 340F98 00440E18 21010010 */  b          .L004412A0
     /* 340F9C 00440E1C F000A327 */   addiu     $v1, $sp, 0xF0

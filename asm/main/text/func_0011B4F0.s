@@ -42,7 +42,7 @@ glabel func_0011B4F0
     /* 1B6E4 0011B564 2C00938C */  lw         $s3, 0x2C($a0)
     /* 1B6E8 0011B568 1B016012 */  beqz       $s3, .L0011B9D8
     /* 1B6EC 0011B56C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 1B6F0 0011B570 C07B040C */  jal        func_0011EF00
+    /* 1B6F0 0011B570 C07B040C */  jal        CalculateTrianglePlanes__10CCollisionFP9CColModel
     /* 1B6F4 0011B574 00000000 */   nop
     /* 1B6F8 0011B578 0000098E */  lw         $t1, 0x0($s0)
     /* 1B6FC 0011B57C 34C2023C */  lui        $v0, (0xC2340000 >> 16)

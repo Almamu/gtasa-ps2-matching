@@ -158,7 +158,7 @@ glabel func_00415E30
     /* 3161D8 00416058 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3161DC 0041605C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3161E0 00416060 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 3161E4 00416064 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 3161E4 00416064 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 3161E8 00416068 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0041606C:
     /* 3161EC 0041606C 1800248E */  lw         $a0, 0x18($s1)

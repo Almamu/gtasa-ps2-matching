@@ -1009,7 +1009,7 @@ glabel TestPedStuck__16CPedStuckCheckerFP4CPedP11CEventGroup
     /* 3791D0 00479050 2D300000 */   daddu     $a2, $zero, $zero
     /* 3791D4 00479054 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3791D8 00479058 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 3791DC 0047905C 60A80F0C */  jal        func_003EA180
+    /* 3791DC 0047905C 60A80F0C */  jal        __dt__16CEventStuckInAirFv
     /* 3791E0 00479060 01001064 */   daddiu    $s0, $zero, 0x1
     /* 3791E4 00479064 04000010 */  b          .L00479078
     /* 3791E8 00479068 2D100002 */   daddu     $v0, $s0, $zero

@@ -829,11 +829,11 @@ glabel __ct__4CPedFUi
     /* 90B34 001909B4 4C90090C */  jal        FindPlayerPed__Fi
     /* 90B38 001909B8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 90B3C 001909BC 2D284000 */  daddu      $a1, $v0, $zero
-    /* 90B40 001909C0 D89C0F0C */  jal        func_003E7360
+    /* 90B40 001909C0 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 90B44 001909C4 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* 90B48 001909C8 6600033C */  lui        $v1, %hi(D_0065BD10)
+    /* 90B48 001909C8 6600033C */  lui        $v1, %hi(__vt__25CEventAcquaintancePedHate)
     /* 90B4C 001909CC E8030224 */  addiu      $v0, $zero, 0x3E8
-    /* 90B50 001909D0 10BD6324 */  addiu      $v1, $v1, %lo(D_0065BD10)
+    /* 90B50 001909D0 10BD6324 */  addiu      $v1, $v1, %lo(__vt__25CEventAcquaintancePedHate)
     /* 90B54 001909D4 AE00A2A7 */  sh         $v0, 0xAE($sp)
     /* 90B58 001909D8 A000A3AF */  sw         $v1, 0xA0($sp)
     /* 90B5C 001909DC A000A527 */  addiu      $a1, $sp, 0xA0
@@ -841,9 +841,9 @@ glabel __ct__4CPedFUi
     /* 90B64 001909E4 2D300000 */  daddu      $a2, $zero, $zero
     /* 90B68 001909E8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 90B6C 001909EC 68004424 */   addiu     $a0, $v0, 0x68
-    /* 90B70 001909F0 6600023C */  lui        $v0, %hi(D_0065BD10)
+    /* 90B70 001909F0 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
     /* 90B74 001909F4 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 90B78 001909F8 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* 90B78 001909F8 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* 90B7C 001909FC 2D280000 */  daddu      $a1, $zero, $zero
     /* 90B80 00190A00 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 90B84 00190A04 A000A2AF */   sw        $v0, 0xA0($sp)

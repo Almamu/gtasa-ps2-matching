@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #pragma auto_inline on
 // FAKEMATCH (#4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of its
 // own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for

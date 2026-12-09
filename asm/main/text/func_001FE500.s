@@ -1153,7 +1153,7 @@ glabel func_001FE500
     /* FF6B4 001FF534 C0E2100C */  jal        ProcessPed__30CTaskSimpleCarSetPedInAsDriverFP4CPed
     /* FF6B8 001FF538 2D284002 */   daddu     $a1, $s2, $zero
     /* FF6BC 001FF53C 6000A427 */  addiu      $a0, $sp, 0x60
-    /* FF6C0 001FF540 A0E2100C */  jal        func_00438A80
+    /* FF6C0 001FF540 A0E2100C */  jal        __dt__30CTaskSimpleCarSetPedInAsDriverFv
     /* FF6C4 001FF544 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* FF6C8 001FF548 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* FF6CC 001FF54C 2D204002 */   daddu     $a0, $s2, $zero

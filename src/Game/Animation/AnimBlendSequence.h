@@ -109,7 +109,7 @@ inline CompressedFloat CompressAnimTranslationFloat(const float f)
 
 inline float DecompressAnimTranslationFloat(const CompressedFloat i)
 {
-    return i / COMPRESSED_ANIM_TRANSLATION_SCALE;
+    return i * (1.0f / COMPRESSED_ANIM_TRANSLATION_SCALE);  // the reciprocal's product on the PS2 (10bcf0: 1/1024)
 }
 
 inline void CompressAnimTranslationVector(CompressedVector &cv, const CVector &v)

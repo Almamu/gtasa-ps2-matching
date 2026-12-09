@@ -228,7 +228,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327054 00426ED4 0C00458E */  lw         $a1, 0xC($s2)
     /* 327058 00426ED8 1400468E */  lw         $a2, 0x14($s2)
     /* 32705C 00426EDC 3800478E */  lw         $a3, 0x38($s2)
-    /* 327060 00426EE0 70D8100C */  jal        func_004361C0
+    /* 327060 00426EE0 70D8100C */  jal        __ct__39CTaskSimpleCarOpenLockedDoorFromOutsideFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 327064 00426EE4 2D204000 */   daddu     $a0, $v0, $zero
     /* 327068 00426EE8 2D804000 */  daddu      $s0, $v0, $zero
   .L00426EEC:
@@ -243,7 +243,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327088 00426F08 0C00458E */  lw         $a1, 0xC($s2)
     /* 32708C 00426F0C 1400468E */  lw         $a2, 0x14($s2)
     /* 327090 00426F10 3800478E */  lw         $a3, 0x38($s2)
-    /* 327094 00426F14 1CD9100C */  jal        func_00436470
+    /* 327094 00426F14 1CD9100C */  jal        __ct__21CTaskSimplePickUpBikeFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 327098 00426F18 2D204000 */   daddu     $a0, $v0, $zero
     /* 32709C 00426F1C 2D804000 */  daddu      $s0, $v0, $zero
   .L00426F20:
@@ -314,7 +314,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327184 00427004 0C00458E */  lw         $a1, 0xC($s2)
     /* 327188 00427008 1400468E */  lw         $a2, 0x14($s2)
     /* 32718C 0042700C 3800478E */  lw         $a3, 0x38($s2)
-    /* 327190 00427010 0CDA100C */  jal        func_00436830
+    /* 327190 00427010 0CDA100C */  jal        __ct__33CTaskSimpleCarCloseDoorFromInsideFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 327194 00427014 2D204000 */   daddu     $a0, $v0, $zero
     /* 327198 00427018 2D804000 */  daddu      $s0, $v0, $zero
   .L0042701C:
@@ -329,7 +329,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 3271B8 00427038 0C00458E */  lw         $a1, 0xC($s2)
     /* 3271BC 0042703C 1400468E */  lw         $a2, 0x14($s2)
     /* 3271C0 00427040 3800478E */  lw         $a3, 0x38($s2)
-    /* 3271C4 00427044 18DE100C */  jal        func_00437860
+    /* 3271C4 00427044 18DE100C */  jal        __ct__21CTaskSimpleCarShuffleFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 3271C8 00427048 2D204000 */   daddu     $a0, $v0, $zero
     /* 3271CC 0042704C 2D804000 */  daddu      $s0, $v0, $zero
   .L00427050:
@@ -568,7 +568,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 327514 00427394 0C00458E */  lw         $a1, 0xC($s2)
     /* 327518 00427398 1400468E */  lw         $a2, 0x14($s2)
     /* 32751C 0042739C 3800478E */  lw         $a3, 0x38($s2)
-    /* 327520 004273A0 44DB100C */  jal        func_00436D10
+    /* 327520 004273A0 44DB100C */  jal        __ct__34CTaskSimpleCarCloseDoorFromOutsideFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 327524 004273A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 327528 004273A8 2D804000 */  daddu      $s0, $v0, $zero
   .L004273AC:

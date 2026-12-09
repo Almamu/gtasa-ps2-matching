@@ -116,7 +116,7 @@ glabel func_00118AA0
     /* 18DA0 00118C20 E7080010 */  b          .L0011AFC0
     /* 18DA4 00118C24 00000000 */   nop
   .L00118C28:
-    /* 18DA8 00118C28 C07B040C */  jal        func_0011EF00
+    /* 18DA8 00118C28 C07B040C */  jal        CalculateTrianglePlanes__10CCollisionFP9CColModel
     /* 18DAC 00118C2C 00000000 */   nop
     /* 18DB0 00118C30 1400838E */  lw         $v1, 0x14($s4)
     /* 18DB4 00118C34 06006014 */  bnez       $v1, .L00118C50

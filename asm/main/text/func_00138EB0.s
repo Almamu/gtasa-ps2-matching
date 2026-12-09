@@ -161,7 +161,7 @@ glabel func_00138EB0
     /* 39240 001390C0 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 39244 001390C4 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 39248 001390C8 9000A627 */  addiu      $a2, $sp, 0x90
-    /* 3924C 001390CC A46A080C */  jal        func_0021AA90
+    /* 3924C 001390CC A46A080C */  jal        Find3rdPersonCamTargetVector__7CCameraFf7CVectorR7CVectorR7CVector
     /* 39250 001390D0 B000A727 */   addiu     $a3, $sp, 0xB0
     /* 39254 001390D4 B000A3C7 */  lwc1       $f3, 0xB0($sp)
     /* 39258 001390D8 803F023C */  lui        $v0, (0x3F800000 >> 16)

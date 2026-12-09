@@ -20,7 +20,7 @@ glabel func_003ECEE0
     /* 2ED07C 003ECEFC 00000000 */   nop
     /* 2ED080 003ECF00 1400058E */  lw         $a1, 0x14($s0)
     /* 2ED084 003ECF04 1800068E */  lw         $a2, 0x18($s0)
-    /* 2ED088 003ECF08 F8960F0C */  jal        func_003E5BE0
+    /* 2ED088 003ECF08 F8960F0C */  jal        __ct__29CEventPotentialWalkIntoObjectFP7CObjecti
     /* 2ED08C 003ECF0C 2D204000 */   daddu     $a0, $v0, $zero
   .L003ECF10:
     /* 2ED090 003ECF10 1000BFDF */  ld         $ra, 0x10($sp)

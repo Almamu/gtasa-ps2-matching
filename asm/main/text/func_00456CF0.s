@@ -50,7 +50,7 @@ glabel ScanForBlockedNode__18CTaskComplexWanderCFP4CPedRC12CNodeAddress
     /* 356F00 00456D80 2D100000 */   daddu     $v0, $zero, $zero
   .L00456D84:
     /* 356F04 00456D84 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 356F08 00456D88 D8E5110C */  jal        func_00479760
+    /* 356F08 00456D88 D8E5110C */  jal        GetClosestPedInRange__11CPedScannerCFv
     /* 356F0C 00456D8C 24014424 */   addiu     $a0, $v0, 0x124
     /* 356F10 00456D90 2D202002 */  daddu      $a0, $s1, $zero
     /* 356F14 00456D94 4000A527 */  addiu      $a1, $sp, 0x40

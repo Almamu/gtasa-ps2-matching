@@ -172,7 +172,7 @@ glabel func_0046C990
     /* 36CD5C 0046CBDC A5010524 */   addiu     $a1, $zero, 0x1A5
     /* 36CD60 0046CBE0 2D804000 */  daddu      $s0, $v0, $zero
     /* 36CD64 0046CBE4 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 36CD68 0046CBE8 689C0F0C */  jal        func_003E71A0
+    /* 36CD68 0046CBE8 689C0F0C */  jal        __dt__20CEventVehicleToStealFv
     /* 36CD6C 0046CBEC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36CD70 0046CBF0 06000010 */  b          .L0046CC0C
     /* 36CD74 0046CBF4 2D100002 */   daddu     $v0, $s0, $zero

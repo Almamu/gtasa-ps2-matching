@@ -137,7 +137,7 @@ glabel func_00411CB0
     /* 312008 00411E88 7001A527 */  addiu      $a1, $sp, 0x170
     /* 31200C 00411E8C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 312010 00411E90 4001A627 */  addiu      $a2, $sp, 0x140
-    /* 312014 00411E94 A46A080C */  jal        func_0021AA90
+    /* 312014 00411E94 A46A080C */  jal        Find3rdPersonCamTargetVector__7CCameraFf7CVectorR7CVectorR7CVector
     /* 312018 00411E98 6001A727 */   addiu     $a3, $sp, 0x160
     /* 31201C 00411E9C 6001A5C7 */  lwc1       $f5, 0x160($sp)
     /* 312020 00411EA0 7001A4C7 */  lwc1       $f4, 0x170($sp)

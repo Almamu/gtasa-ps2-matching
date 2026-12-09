@@ -16,7 +16,7 @@ glabel func_0088E1C0
     /* 84C 0088E1CC 00000000 */   nop
     /* 850 0088E1D0 50030C0C */  jal        func_00300D40
     /* 854 0088E1D4 00000000 */   nop
-    /* 858 0088E1D8 74420A0C */  jal        func_002909D0
+    /* 858 0088E1D8 74420A0C */  jal        Initialise__18CVisibilityPluginsFv
     /* 85C 0088E1DC 00000000 */   nop
     /* 860 0088E1E0 CE6B0D0C */  jal        func_0035AF38
     /* 864 0088E1E4 01000424 */   addiu     $a0, $zero, 0x1

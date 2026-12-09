@@ -9,7 +9,7 @@ nonmatching __vt__16CEventPedToChase
 dlabel __vt__16CEventPedToChase
     /* 55E210 0065E090 00000000 */ .word 0x00000000
     /* 55E214 0065E094 00000000 */ .word 0x00000000
-    /* 55E218 0065E098 A06A3E00 */ .word func_003E6AA0
+    /* 55E218 0065E098 A06A3E00 */ .word __dt__16CEventPedToChaseFv
     /* 55E21C 0065E09C 90C93E00 */ .word func_003EC990
     /* 55E220 0065E0A0 A0C93E00 */ .word func_003EC9A0
     /* 55E224 0065E0A4 B0C93E00 */ .word func_003EC9B0

@@ -297,7 +297,7 @@ glabel func_00407320
     /* 3078B4 00407734 00000146 */  add.s      $f0, $f0, $f1
     /* 3078B8 00407738 8800A3E7 */  swc1       $f3, 0x88($sp)
     /* 3078BC 0040773C 8400A2E7 */  swc1       $f2, 0x84($sp)
-    /* 3078C0 00407740 A46A080C */  jal        func_0021AA90
+    /* 3078C0 00407740 A46A080C */  jal        Find3rdPersonCamTargetVector__7CCameraFf7CVectorR7CVectorR7CVector
     /* 3078C4 00407744 8000A0E7 */   swc1      $f0, 0x80($sp)
     /* 3078C8 00407748 2C00628E */  lw         $v0, 0x2C($s3)
     /* 3078CC 0040774C B88080C7 */  lwc1       $f0, %gp_rel(D_006632A8)($gp)

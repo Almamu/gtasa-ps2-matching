@@ -1480,7 +1480,7 @@ glabel func_00504520
     /* 405B9C 00505A1C B801A0C7 */  lwc1       $f0, 0x1B8($sp)
     /* 405BA0 00505A20 C002A2E7 */  swc1       $f2, 0x2C0($sp)
     /* 405BA4 00505A24 A802A1E7 */  swc1       $f1, 0x2A8($sp)
-    /* 405BA8 00505A28 4CE7120C */  jal        func_004B9D30
+    /* 405BA8 00505A28 4CE7120C */  jal        CreateNumberOfBirds__6CBirdsF7CVector7CVectoriib
     /* 405BAC 00505A2C B002A0E7 */   swc1      $f0, 0x2B0($sp)
     /* 405BB0 00505A30 8B020010 */  b          .L00506460
     /* 405BB4 00505A34 2D100000 */   daddu     $v0, $zero, $zero

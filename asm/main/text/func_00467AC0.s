@@ -342,7 +342,7 @@ glabel func_00467AC0
     /* 3680F8 00467F78 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3680FC 00467F7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 368100 00467F80 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 368104 00467F84 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 368104 00467F84 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 368108 00467F88 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00467F8C:
     /* 36810C 00467F8C 2D202002 */  daddu      $a0, $s1, $zero

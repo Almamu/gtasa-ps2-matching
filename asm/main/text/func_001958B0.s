@@ -957,7 +957,7 @@ glabel func_001958B0
     /* 96830 001966B0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 96834 001966B4 2D208002 */   daddu     $a0, $s4, $zero
     /* 96838 001966B8 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 9683C 001966BC 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 9683C 001966BC 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 96840 001966C0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 96844 001966C4 00000000 */  nop
   .L001966C8:
@@ -1020,7 +1020,7 @@ glabel func_001958B0
     /* 96924 001967A4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 96928 001967A8 68004424 */   addiu     $a0, $v0, 0x68
     /* 9692C 001967AC D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 96930 001967B0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 96930 001967B0 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 96934 001967B4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001967B8:
     /* 96938 001967B8 F000A427 */  addiu      $a0, $sp, 0xF0

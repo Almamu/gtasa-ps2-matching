@@ -48,7 +48,7 @@ void CDirectory::ReadDirFile(const char *pFilename)
     s_native fid;
     DirectoryInfo info;
 
-    fid = CFileMgr::OpenFile(pFilename, "rb");
+    fid = CFileMgr::OpenFile(pFilename, "r");  // "r" on the PS2 (D_006677FC)
 
     char tag[5] = "";  // #4452: the 4-byte tag and a terminator
     int32 numEntries;

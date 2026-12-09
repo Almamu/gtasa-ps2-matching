@@ -49,15 +49,17 @@ public:
     static bool m_waterEnable;
     struct imf
     {
-        RwReal screenZ;  // 0x0
-        RwReal recipCameraZ;  // 0x4
-        RwRaster *pRasterDrawBuffer;  // 0x8
-        Int32 sizeDrawBufferX;  // 0xc
-        Int32 sizeDrawBufferY;  // 0x10
-        RwReal fFrontBufferU1;  // 0x14
-        RwReal fFrontBufferV1;  // 0x18
-        RwReal fFrontBufferU2;  // 0x1c
-        RwReal fFrontBufferV2;  // 0x20
+        // the front buffer's UVs first on the PS2: CPostEffects::DrawQuad (512d40) reads screenZ at 0x10, and the
+        // initialiser (5127d0) writes screenZ to sizeDrawBufferY at 0x10-0x20
+        RwReal fFrontBufferU1;  // 0x0
+        RwReal fFrontBufferV1;  // 0x4
+        RwReal fFrontBufferU2;  // 0x8
+        RwReal fFrontBufferV2;  // 0xc
+        RwReal screenZ;  // 0x10
+        RwReal recipCameraZ;  // 0x14
+        RwRaster *pRasterDrawBuffer;  // 0x18
+        Int32 sizeDrawBufferX;  // 0x1c
+        Int32 sizeDrawBufferY;  // 0x20
         RwIm2DVertex triangle[3];  // 0x24
         RwReal uMinTri;  // 0x78
         RwReal uMaxTri;  // 0x7c

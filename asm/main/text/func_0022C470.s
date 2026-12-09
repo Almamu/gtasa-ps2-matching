@@ -45,7 +45,7 @@ glabel func_0022C470
     /* 12C668 0022C4E8 3801A827 */  addiu      $t0, $sp, 0x138
     /* 12C66C 0022C4EC 2801A927 */  addiu      $t1, $sp, 0x128
     /* 12C670 0022C4F0 1801AA27 */  addiu      $t2, $sp, 0x118
-    /* 12C674 0022C4F4 349F080C */  jal        func_00227CD0
+    /* 12C674 0022C4F4 349F080C */  jal        GetCoreDataForDWCineyCamMode__4CCamFPP7CEntityPP8CVehicleP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorPfP7CVectorPfP10CColSphere
     /* 12C678 0022C4F8 0801AB27 */   addiu     $t3, $sp, 0x108
     /* 12C67C 0022C4FC 5001A1C7 */  lwc1       $f1, 0x150($sp)
     /* 12C680 0022C500 B4A480C7 */  lwc1       $f0, %gp_rel(D_006656A4)($gp)
@@ -58,7 +58,7 @@ glabel func_0022C470
     /* 12C69C 0022C51C AA000010 */  b          .L0022C7C8
     /* 12C6A0 0022C520 08F623A0 */   sb        $v1, %lo(D_006FF608)($at)
   .L0022C524:
-    /* 12C6A4 0022C524 F8A0838F */  lw         $v1, %gp_rel(D_006652E8)($gp)
+    /* 12C6A4 0022C524 F8A0838F */  lw         $v1, %gp_rel(gDWLastModeForCineyCam)($gp)
     /* 12C6A8 0022C528 40000224 */  addiu      $v0, $zero, 0x40
     /* 12C6AC 0022C52C 07006214 */  bne        $v1, $v0, .L0022C54C
     /* 12C6B0 0022C530 00000000 */   nop
@@ -74,19 +74,19 @@ glabel func_0022C470
     /* 12C6D4 0022C554 08F620A0 */  sb         $zero, %lo(D_006FF608)($at)
     /* 12C6D8 0022C558 01000824 */  addiu      $t0, $zero, 0x1
     /* 12C6DC 0022C55C 6000013C */  lui        $at, %hi(D_005F9BC0)
-    /* 12C6E0 0022C560 F8A082AF */  sw         $v0, %gp_rel(D_006652E8)($gp)
+    /* 12C6E0 0022C560 F8A082AF */  sw         $v0, %gp_rel(gDWLastModeForCineyCam)($gp)
     /* 12C6E4 0022C564 C09B238C */  lw         $v1, %lo(D_005F9BC0)($at)
     /* 12C6E8 0022C568 4801A427 */  addiu      $a0, $sp, 0x148
     /* 12C6EC 0022C56C 6C01A28F */  lw         $v0, 0x16C($sp)
     /* 12C6F0 0022C570 3801A527 */  addiu      $a1, $sp, 0x138
-    /* 12C6F4 0022C574 ECA390AF */  sw         $s0, %gp_rel(D_006655DC)($gp)
+    /* 12C6F4 0022C574 ECA390AF */  sw         $s0, %gp_rel(gDWCineyCamStartTime)($gp)
     /* 12C6F8 0022C578 A000A627 */  addiu      $a2, $sp, 0xA0
     /* 12C6FC 0022C57C 5C01A727 */  addiu      $a3, $sp, 0x15C
     /* 12C700 0022C580 2D500000 */  daddu      $t2, $zero, $zero
     /* 12C704 0022C584 2D480001 */  daddu      $t1, $t0, $zero
     /* 12C708 0022C588 2D580000 */  daddu      $t3, $zero, $zero
     /* 12C70C 0022C58C 21180302 */  addu       $v1, $s0, $v1
-    /* 12C710 0022C590 F0A383AF */  sw         $v1, %gp_rel(D_006655E0)($gp)
+    /* 12C710 0022C590 F0A383AF */  sw         $v1, %gp_rel(gDWCineyCamEndTime)($gp)
     /* 12C714 0022C594 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 12C718 0022C598 0000A0FF */  sd         $zero, 0x0($sp)
     /* 12C71C 0022C59C 0800A0FF */  sd         $zero, 0x8($sp)
@@ -104,8 +104,8 @@ glabel func_0022C470
   .L0022C5CC:
     /* 12C74C 0022C5CC 003F023C */  lui        $v0, (0x3F000000 >> 16)
   .L0022C5D0:
-    /* 12C750 0022C5D0 ECA3858F */  lw         $a1, %gp_rel(D_006655DC)($gp)
-    /* 12C754 0022C5D4 F0A3848F */  lw         $a0, %gp_rel(D_006655E0)($gp)
+    /* 12C750 0022C5D0 ECA3858F */  lw         $a1, %gp_rel(gDWCineyCamStartTime)($gp)
+    /* 12C754 0022C5D4 F0A3848F */  lw         $a0, %gp_rel(gDWCineyCamEndTime)($gp)
     /* 12C758 0022C5D8 00388244 */  mtc1       $v0, $f7
     /* 12C75C 0022C5DC 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 12C760 0022C5E0 01000824 */  addiu      $t0, $zero, 0x1
@@ -213,7 +213,7 @@ glabel func_0022C470
     /* 12C8EC 0022C76C 1C000524 */  addiu      $a1, $zero, 0x1C
     /* 12C8F0 0022C770 3801A627 */  addiu      $a2, $sp, 0x138
     /* 12C8F4 0022C774 4801A727 */  addiu      $a3, $sp, 0x148
-    /* 12C8F8 0022C778 F8B1080C */  jal        func_0022C7E0
+    /* 12C8F8 0022C778 F8B1080C */  jal        IsTimeToExitThisDWCineyCamMode__4CCamFiP7CVectorP7CVectorfb
     /* 12C8FC 0022C77C 2D400000 */   daddu     $t0, $zero, $zero
     /* 12C900 0022C780 05004010 */  beqz       $v0, .L0022C798
     /* 12C904 0022C784 01000324 */   addiu     $v1, $zero, 0x1

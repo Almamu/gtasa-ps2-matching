@@ -47,13 +47,13 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
   .L00100DC0:
     /* F40 00100DC0 9000040C */  jal        func_00100240
     /* F44 00100DC4 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* F48 00100DC8 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* F48 00100DC8 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* F4C 00100DCC 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* F50 00100DD0 1C0D918F */  lw         $s1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* F54 00100DD4 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* F58 00100DD8 01005226 */  addiu      $s2, $s2, 0x1
     /* F5C 00100DDC 21106200 */  addu       $v0, $v1, $v0
-    /* F60 00100DE0 D8150B0C */  jal        func_002C5760
+    /* F60 00100DE0 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* F64 00100DE4 23205100 */   subu      $a0, $v0, $s1
     /* F68 00100DE8 0B00412A */  slti       $at, $s2, 0xB
     /* F6C 00100DEC 06002014 */  bnez       $at, .L00100E08

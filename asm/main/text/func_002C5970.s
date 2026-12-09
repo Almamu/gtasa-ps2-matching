@@ -146,7 +146,7 @@ glabel func_002C5970
     /* 1C5CD4 002C5B54 00000000 */  nop
     /* 1C5CD8 002C5B58 F9FF4014 */  bnez       $v0, .L002C5B40
     /* 1C5CDC 002C5B5C 00000000 */   nop
-    /* 1C5CE0 002C5B60 6C0D8293 */  lbu        $v0, %gp_rel(D_0066BF5C)($gp)
+    /* 1C5CE0 002C5B60 6C0D8293 */  lbu        $v0, %gp_rel(bLoadingScene)($gp)
     /* 1C5CE4 002C5B64 2C004014 */  bnez       $v0, .L002C5C18
     /* 1C5CE8 002C5B68 00000000 */   nop
     /* 1C5CEC 002C5B6C 06008012 */  beqz       $s4, .L002C5B88

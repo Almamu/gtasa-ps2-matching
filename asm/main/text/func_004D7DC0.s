@@ -1702,7 +1702,7 @@ glabel func_004D7DC0
     /* 3D9814 004D9694 2B086500 */  sltu       $at, $v1, $a1
     /* 3D9818 004D9698 1F002010 */  beqz       $at, .L004D9718
     /* 3D981C 004D969C 00000000 */   nop
-    /* 3D9820 004D96A0 24B00B0C */  jal        func_002EC090
+    /* 3D9820 004D96A0 24B00B0C */  jal        GetPedTalking__4CPedFv
     /* 3D9824 004D96A4 00000000 */   nop
     /* 3D9828 004D96A8 1B004014 */  bnez       $v0, .L004D9718
     /* 3D982C 004D96AC 00000000 */   nop

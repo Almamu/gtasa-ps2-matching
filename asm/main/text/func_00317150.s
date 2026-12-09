@@ -465,7 +465,7 @@ glabel func_00317150
     /* 217974 003177F4 2D100000 */   daddu     $v0, $zero, $zero
   .L003177F8:
     /* 217978 003177F8 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 21797C 003177FC CC7F080C */  jal        func_0021FF30
+    /* 21797C 003177FC CC7F080C */  jal        Restore__7CCameraFv
     /* 217980 00317800 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 217984 00317804 72040010 */  b          .L003189D0
     /* 217988 00317808 2D100000 */   daddu     $v0, $zero, $zero
@@ -1660,7 +1660,7 @@ glabel func_00317150
     /* 218AA0 00318920 0401A1E7 */  swc1       $f1, 0x104($sp)
     /* 218AA4 00318924 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 218AA8 00318928 BCE02594 */  lhu        $a1, %lo(D_006FE0BC)($at)
-    /* 218AAC 0031892C EC05160C */  jal        func_005817B0
+    /* 218AAC 0031892C EC05160C */  jal        ReportMissionAudioEvent__12CAudioEngineFUsR7CVector
     /* 218AB0 00318930 0801A0E7 */   swc1      $f0, 0x108($sp)
     /* 218AB4 00318934 26000010 */  b          .L003189D0
     /* 218AB8 00318938 2D100000 */   daddu     $v0, $zero, $zero

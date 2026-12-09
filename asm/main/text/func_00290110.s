@@ -19,7 +19,7 @@ glabel ReduceMaterialsInVehicle__17CVehicleModelInfoFv
     /* 1902A8 00290128 1C00918C */  lw         $s1, 0x1C($a0)
     /* 1902AC 0029012C 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 1902B0 00290130 2D988000 */   daddu     $s3, $a0, $zero
-    /* 1902B4 00290134 3003040C */  jal        func_00100CC0
+    /* 1902B4 00290134 3003040C */  jal        InitScratchPad__10CMemoryMgrFv
     /* 1902B8 00290138 00000000 */   nop
     /* 1902BC 0029013C 14000224 */  addiu      $v0, $zero, 0x14
     /* 1902C0 00290140 50000424 */  addiu      $a0, $zero, 0x50
@@ -61,7 +61,7 @@ glabel ReduceMaterialsInVehicle__17CVehicleModelInfoFv
     /* 190348 002901C8 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 19034C 002901CC 00000000 */   nop
     /* 190350 002901D0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 190354 002901D4 08430A0C */  jal        func_00290C20
+    /* 190354 002901D4 08430A0C */  jal        ClearClumpForAllAtomicsFlag__18CVisibilityPluginsFP7RpClumpi
     /* 190358 002901D8 00200524 */   addiu     $a1, $zero, 0x2000
     /* 19035C 002901DC 4000BFDF */  ld         $ra, 0x40($sp)
     /* 190360 002901E0 3000B37B */  lq         $s3, 0x30($sp)

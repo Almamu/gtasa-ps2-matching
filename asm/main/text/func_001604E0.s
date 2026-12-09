@@ -894,7 +894,7 @@ glabel func_001604E0
     /* 6132C 001611AC 80550F0C */  jal        Play__10FxSystem_cFv
     /* 61330 001611B0 00000000 */   nop
     /* 61334 001611B4 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 61338 001611B8 D4A60F0C */  jal        func_003E9B50
+    /* 61338 001611B8 D4A60F0C */  jal        __ct__19CEventVehicleOnFireFP8CVehicle
     /* 6133C 001611BC 2D282002 */   daddu     $a1, $s1, $zero
     /* 61340 001611C0 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 61344 001611C4 00000000 */   nop

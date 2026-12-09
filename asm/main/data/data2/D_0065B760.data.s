@@ -78,7 +78,7 @@ dlabel __vt__11CAutomobile
     /* 55B9F0 0065B870 F0D71400 */ .word ProcessAI__11CAutomobileFRUi
     /* 55B9F4 0065B874 F0001500 */ .word ResetSuspension__11CAutomobileFv
     /* 55B9F8 0065B878 407D1400 */ .word func_00147D40
-    /* 55B9FC 0065B87C 90B41500 */ .word func_0015B490
+    /* 55B9FC 0065B87C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55BA00 0065B880 B0C11500 */ .word ProcessSuspension__11CAutomobileFv
     /* 55BA04 0065B884 00000000 */ .word 0x00000000
     /* 55BA08 0065B888 00000000 */ .word 0x00000000

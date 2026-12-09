@@ -78,7 +78,7 @@ dlabel __vt__9CQuadBike
     /* 55D780 0065D600 20813D00 */ .word func_003D8120
     /* 55D784 0065D604 407C3D00 */ .word func_003D7C40
     /* 55D788 0065D608 407D1400 */ .word func_00147D40
-    /* 55D78C 0065D60C 90B41500 */ .word func_0015B490
+    /* 55D78C 0065D60C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55D790 0065D610 908A3D00 */ .word func_003D8A90
     /* 55D794 0065D614 00000000 */ .word 0x00000000
     /* 55D798 0065D618 00000000 */ .word 0x00000000

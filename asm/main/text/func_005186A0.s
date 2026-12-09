@@ -122,7 +122,7 @@ glabel func_005186A0
     /* 4189D4 00518854 2D300000 */  daddu      $a2, $zero, $zero
     /* 4189D8 00518858 00788244 */  mtc1       $v0, $f15
     /* 4189DC 0051885C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 4189E0 00518860 504B140C */  jal        func_00512D40
+    /* 4189E0 00518860 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 4189E4 00518864 46630046 */   mov.s     $f13, $f12
     /* 4189E8 00518868 8700013C */  lui        $at, %hi(D_0086A200)
     /* 4189EC 0051886C 0000028E */  lw         $v0, 0x0($s0)

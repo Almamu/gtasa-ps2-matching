@@ -113,7 +113,7 @@ glabel func_00103450
     /* 3748 001035C8 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 374C 001035CC 00008244 */  mtc1       $v0, $f0
     /* 3750 001035D0 8000A627 */  addiu      $a2, $sp, 0x80
-    /* 3754 001035D4 E816040C */  jal        func_00105BA0
+    /* 3754 001035D4 E816040C */  jal        Update__14CAnimBlendNodeFR7CVectorR11CQuaternionf
     /* 3758 001035D8 01031446 */   sub.s     $f12, $f0, $f20
     /* 375C 001035DC 7000A4C7 */  lwc1       $f4, 0x70($sp)
     /* 3760 001035E0 8000A7C7 */  lwc1       $f7, 0x80($sp)
@@ -212,7 +212,7 @@ glabel func_00103450
     /* 38C8 00103748 0000448E */  lw         $a0, 0x0($s2)
     /* 38CC 0010374C 00008244 */  mtc1       $v0, $f0
     /* 38D0 00103750 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 38D4 00103754 8C18040C */  jal        func_00106230
+    /* 38D4 00103754 8C18040C */  jal        GetEndTranslation__14CAnimBlendNodeFR7CVectorf
     /* 38D8 00103758 01031446 */   sub.s     $f12, $f0, $f20
     /* 38DC 0010375C B400A1C7 */  lwc1       $f1, 0xB4($sp)
     /* 38E0 00103760 A400A0C7 */  lwc1       $f0, 0xA4($sp)

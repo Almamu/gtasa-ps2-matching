@@ -182,7 +182,7 @@ glabel func_0026F180
     /* 16F5A4 0026F424 1B020224 */  addiu      $v0, $zero, 0x21B
     /* 16F5A8 0026F428 3B006210 */  beq        $v1, $v0, .L0026F518
     /* 16F5AC 0026F42C 6000A427 */   addiu     $a0, $sp, 0x60
-    /* 16F5B0 0026F430 3491090C */  jal        func_002644D0
+    /* 16F5B0 0026F430 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 16F5B4 0026F434 2D280000 */   daddu     $a1, $zero, $zero
     /* 16F5B8 0026F438 700895C7 */  lwc1       $f21, %gp_rel(D_0066BA60)($gp)
     /* 16F5BC 0026F43C 740894C7 */  lwc1       $f20, %gp_rel(D_0066BA64)($gp)

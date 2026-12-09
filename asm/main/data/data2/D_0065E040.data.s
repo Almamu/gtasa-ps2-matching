@@ -9,7 +9,7 @@ nonmatching __vt__15CEventPedToFlee
 dlabel __vt__15CEventPedToFlee
     /* 55E1C0 0065E040 00000000 */ .word 0x00000000
     /* 55E1C4 0065E044 00000000 */ .word 0x00000000
-    /* 55E1C8 0065E048 906B3E00 */ .word func_003E6B90
+    /* 55E1C8 0065E048 906B3E00 */ .word __dt__15CEventPedToFleeFv
     /* 55E1CC 0065E04C 20C93E00 */ .word func_003EC920
     /* 55E1D0 0065E050 30C93E00 */ .word func_003EC930
     /* 55E1D4 0065E054 40C93E00 */ .word func_003EC940

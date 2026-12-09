@@ -60,7 +60,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A730C 002A718C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A7310 002A7190 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A7314 002A7194 649E0A0C */  jal        func_002A7990
-    /* 1A7318 002A7198 FC0A80A3 */   sb        $zero, %gp_rel(PS2Symbol__5CFont)($gp)
+    /* 1A7318 002A7198 FC0A80A3 */   sb        $zero, %gp_rel(D_0066BCEC)($gp)
     /* 1A731C 002A719C 00004392 */  lbu        $v1, 0x0($s2)
     /* 1A7320 002A71A0 7E000224 */  addiu      $v0, $zero, 0x7E
     /* 1A7324 002A71A4 08006214 */  bne        $v1, $v0, .L002A71C8
@@ -101,19 +101,19 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A73A0 002A7220 05008012 */  beqz       $s4, .L002A7238
     /* 1A73A4 002A7224 00000000 */   nop
   .L002A7228:
-    /* 1A73A8 002A7228 F80A8293 */  lbu        $v0, %gp_rel(NewLine__5CFont)($gp)
+    /* 1A73A8 002A7228 F80A8293 */  lbu        $v0, %gp_rel(D_0066BCE8)($gp)
     /* 1A73AC 002A722C DC004010 */  beqz       $v0, .L002A75A0
     /* 1A73B0 002A7230 00000000 */   nop
     /* 1A73B4 002A7234 00000000 */  nop
   .L002A7238:
-    /* 1A73B8 002A7238 FC0A8293 */  lbu        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
+    /* 1A73B8 002A7238 FC0A8293 */  lbu        $v0, %gp_rel(D_0066BCEC)($gp)
     /* 1A73BC 002A723C 00A08044 */  mtc1       $zero, $f20
     /* 1A73C0 002A7240 03004010 */  beqz       $v0, .L002A7250
     /* 1A73C4 002A7244 00000000 */   nop
     /* 1A73C8 002A7248 FDFF5226 */  addiu      $s2, $s2, -0x3
     /* 1A73CC 002A724C 00000000 */  nop
   .L002A7250:
-    /* 1A73D0 002A7250 F80A8293 */  lbu        $v0, %gp_rel(NewLine__5CFont)($gp)
+    /* 1A73D0 002A7250 F80A8293 */  lbu        $v0, %gp_rel(D_0066BCE8)($gp)
     /* 1A73D4 002A7254 04004010 */  beqz       $v0, .L002A7268
     /* 1A73D8 002A7258 FDFF5426 */   addiu     $s4, $s2, -0x3
     /* 1A73DC 002A725C 04000010 */  b          .L002A7270
@@ -275,7 +275,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A7614 002A7494 00000000 */  nop
   .L002A7498:
     /* 1A7618 002A7498 000080A0 */  sb         $zero, 0x0($a0)
-    /* 1A761C 002A749C F80A8293 */  lbu        $v0, %gp_rel(NewLine__5CFont)($gp)
+    /* 1A761C 002A749C F80A8293 */  lbu        $v0, %gp_rel(D_0066BCE8)($gp)
     /* 1A7620 002A74A0 03004010 */  beqz       $v0, .L002A74B0
     /* 1A7624 002A74A4 00000000 */   nop
     /* 1A7628 002A74A8 03009426 */  addiu      $s4, $s4, 0x3
@@ -318,7 +318,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A76A4 002A7524 182422C4 */  lwc1       $f2, %lo(D_007C2418)($at)
     /* 1A76A8 002A7528 0042023C */  lui        $v0, (0x42000000 >> 16)
     /* 1A76AC 002A752C 00088244 */  mtc1       $v0, $f1
-    /* 1A76B0 002A7530 F80A80A3 */  sb         $zero, %gp_rel(NewLine__5CFont)($gp)
+    /* 1A76B0 002A7530 F80A80A3 */  sb         $zero, %gp_rel(D_0066BCE8)($gp)
     /* 1A76B4 002A7534 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1A76B8 002A7538 00008244 */  mtc1       $v0, $f0
     /* 1A76BC 002A753C 00000000 */  nop
@@ -486,10 +486,10 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A7900 002A7780 2DA00000 */  daddu      $s4, $zero, $zero
     /* 1A7904 002A7784 46BD0046 */  mov.s      $f21, $f23
   .L002A7788:
-    /* 1A7908 002A7788 FC0A8293 */  lbu        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
+    /* 1A7908 002A7788 FC0A8293 */  lbu        $v0, %gp_rel(D_0066BCEC)($gp)
     /* 1A790C 002A778C 02004010 */  beqz       $v0, .L002A7798
     /* 1A7910 002A7790 00000000 */   nop
-    /* 1A7914 002A7794 FC0A80A3 */  sb         $zero, %gp_rel(PS2Symbol__5CFont)($gp)
+    /* 1A7914 002A7794 FC0A80A3 */  sb         $zero, %gp_rel(D_0066BCEC)($gp)
   .L002A7798:
     /* 1A7918 002A7798 00004292 */  lbu        $v0, 0x0($s2)
     /* 1A791C 002A779C 04004010 */  beqz       $v0, .L002A77B0

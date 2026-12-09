@@ -2843,7 +2843,7 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 491CDC 00591B5C 00608244 */  mtc1       $v0, $f12
     /* 491CE0 00591B60 2D284002 */  daddu      $a1, $s2, $zero
     /* 491CE4 00591B64 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 491CE8 00591B68 B803160C */  jal        func_00580EE0
+    /* 491CE8 00591B68 B803160C */  jal        ReportWaterSplash__12CAudioEngineFP9CPhysicalfUc
     /* 491CEC 00591B6C 2D300000 */   daddu     $a2, $zero, $zero
     /* 491CF0 00591B70 BD000010 */  b          .L00591E68
     /* 491CF4 00591B74 00000000 */   nop

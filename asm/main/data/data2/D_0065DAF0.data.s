@@ -9,7 +9,7 @@ nonmatching __vt__19CEventCarUpsideDown
 dlabel __vt__19CEventCarUpsideDown
     /* 55DC70 0065DAF0 00000000 */ .word 0x00000000
     /* 55DC74 0065DAF4 00000000 */ .word 0x00000000
-    /* 55DC78 0065DAF8 80A93E00 */ .word func_003EA980
+    /* 55DC78 0065DAF8 80A93E00 */ .word __dt__19CEventCarUpsideDownFv
     /* 55DC7C 0065DAFC E0C13E00 */ .word func_003EC1E0
     /* 55DC80 0065DB00 F0C13E00 */ .word func_003EC1F0
     /* 55DC84 0065DB04 00C23E00 */ .word func_003EC200

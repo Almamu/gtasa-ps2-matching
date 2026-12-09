@@ -44,6 +44,9 @@ extern const union __dmath __infinity[];
 #endif
 #define HUGE_VAL (__infinity[0].d)
 #endif
+/* fabsf is Metrowerks' intrinsic in the game: it has no fabsf function, and CStats::UpdateStatsWhenCycling (2d7af0)
+   takes the gas pedal's abs.s in place */
+#define fabsf(x) __s_abs(x)
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif

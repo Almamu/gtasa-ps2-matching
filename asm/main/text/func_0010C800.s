@@ -68,7 +68,7 @@ glabel func_0010C800
   .L0010C8C8:
     /* CA48 0010C8C8 0400028E */  lw         $v0, 0x4($s0)
     /* CA4C 0010C8CC 2D286002 */  daddu      $a1, $s3, $zero
-    /* CA50 0010C8D0 3C2F040C */  jal        func_0010BCF0
+    /* CA50 0010C8D0 3C2F040C */  jal        Uncompress__18CAnimBlendSequenceFPUc
     /* CA54 0010C8D4 21205100 */   addu      $a0, $v0, $s1
     /* CA58 0010C8D8 0400028E */  lw         $v0, 0x4($s0)
     /* CA5C 0010C8DC 2D280000 */  daddu      $a1, $zero, $zero

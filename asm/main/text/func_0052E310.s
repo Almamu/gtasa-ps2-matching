@@ -167,7 +167,7 @@ glabel DisplayGridMenu__11CMenuSystemFUcUc
     /* 42E6D0 0052E550 000022E6 */  swc1       $f2, 0x0($s1)
     /* 42E6D4 0052E554 00200046 */  add.s      $f0, $f4, $f0
     /* 42E6D8 0052E558 000001E6 */  swc1       $f1, 0x0($s0)
-    /* 42E6DC 0052E55C 60C80A0C */  jal        func_002B2180
+    /* 42E6DC 0052E55C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 42E6E0 0052E560 0000C0E6 */   swc1      $f0, 0x0($s6)
     /* 42E6E4 0052E564 00000000 */  nop
   .L0052E568:
@@ -230,7 +230,7 @@ glabel DisplayGridMenu__11CMenuSystemFUcUc
     /* 42E7B8 0052E638 000041E4 */  swc1       $f1, 0x0($v0)
     /* 42E7BC 0052E63C 00280046 */  add.s      $f0, $f5, $f0
     /* 42E7C0 0052E640 A400A227 */  addiu      $v0, $sp, 0xA4
-    /* 42E7C4 0052E644 60C80A0C */  jal        func_002B2180
+    /* 42E7C4 0052E644 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 42E7C8 0052E648 000040E4 */   swc1      $f0, 0x0($v0)
     /* 42E7CC 0052E64C 0000458E */  lw         $a1, 0x0($s2)
     /* 42E7D0 0052E650 0100A426 */  addiu      $a0, $s5, 0x1

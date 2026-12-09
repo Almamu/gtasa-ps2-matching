@@ -591,7 +591,7 @@ glabel func_002420F0
     /* 142B04 00242984 7C00A0AF */  sw         $zero, 0x7C($sp)
     /* 142B08 00242988 7800A2AF */  sw         $v0, 0x78($sp)
     /* 142B0C 0024298C E043023C */  lui        $v0, (0x43E00000 >> 16)
-    /* 142B10 00242990 60C80A0C */  jal        func_002B2180
+    /* 142B10 00242990 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 142B14 00242994 7400A2AF */   sw        $v0, 0x74($sp)
     /* 142B18 00242998 E1000524 */  addiu      $a1, $zero, 0xE1
     /* 142B1C 0024299C 9000A427 */  addiu      $a0, $sp, 0x90
@@ -606,7 +606,7 @@ glabel func_002420F0
     /* 142B40 002429C0 E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 142B44 002429C4 6000A0AF */  sw         $zero, 0x60($sp)
     /* 142B48 002429C8 6400A2AF */  sw         $v0, 0x64($sp)
-    /* 142B4C 002429CC 60C80A0C */  jal        func_002B2180
+    /* 142B4C 002429CC 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 142B50 002429D0 6C00A0AF */   sw        $zero, 0x6C($sp)
     /* 142B54 002429D4 E1000524 */  addiu      $a1, $zero, 0xE1
     /* 142B58 002429D8 8C00A427 */  addiu      $a0, $sp, 0x8C
@@ -622,7 +622,7 @@ glabel func_002420F0
     /* 142B80 00242A00 5000A0AF */  sw         $zero, 0x50($sp)
     /* 142B84 00242A04 5800A2AF */  sw         $v0, 0x58($sp)
     /* 142B88 00242A08 E043023C */  lui        $v0, (0x43E00000 >> 16)
-    /* 142B8C 00242A0C 60C80A0C */  jal        func_002B2180
+    /* 142B8C 00242A0C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 142B90 00242A10 5400A2AF */   sw        $v0, 0x54($sp)
     /* 142B94 00242A14 E1000524 */  addiu      $a1, $zero, 0xE1
     /* 142B98 00242A18 8800A427 */  addiu      $a0, $sp, 0x88
@@ -637,7 +637,7 @@ glabel func_002420F0
     /* 142BBC 00242A3C 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 142BC0 00242A40 4000A0AF */  sw         $zero, 0x40($sp)
     /* 142BC4 00242A44 4400A2AF */  sw         $v0, 0x44($sp)
-    /* 142BC8 00242A48 60C80A0C */  jal        func_002B2180
+    /* 142BC8 00242A48 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 142BCC 00242A4C 4C00A0AF */   sw        $zero, 0x4C($sp)
   .L00242A50:
     /* 142BD0 00242A50 3000BFDF */  ld         $ra, 0x30($sp)

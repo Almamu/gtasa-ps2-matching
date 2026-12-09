@@ -2884,7 +2884,7 @@ glabel func_002E3EB0
     /* 1E69E4 002E6864 8100023C */  lui        $v0, %hi(aCarsInSafeHouse__8CGarages)
     /* 1E69E8 002E6868 03000624 */  addiu      $a2, $zero, 0x3
     /* 1E69EC 002E686C D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
-    /* 1E69F0 002E6870 3CA50B0C */  jal        func_002E94F0
+    /* 1E69F0 002E6870 3CA50B0C */  jal        StoreAndRemoveCarsForThisImpoundingGarage__7CGarageFP10CStoredCari
     /* 1E69F4 002E6874 21284300 */   addu      $a1, $v0, $v1
     /* 1E69F8 002E6878 3D010010 */  b          .L002E6D70
     /* 1E69FC 002E687C 00000000 */   nop

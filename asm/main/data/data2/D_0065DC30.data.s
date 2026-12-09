@@ -9,7 +9,7 @@ nonmatching __vt__16CEventStuckInAir
 dlabel __vt__16CEventStuckInAir
     /* 55DDB0 0065DC30 00000000 */ .word 0x00000000
     /* 55DDB4 0065DC34 00000000 */ .word 0x00000000
-    /* 55DDB8 0065DC38 80A13E00 */ .word func_003EA180
+    /* 55DDB8 0065DC38 80A13E00 */ .word __dt__16CEventStuckInAirFv
     /* 55DDBC 0065DC3C 40C33E00 */ .word func_003EC340
     /* 55DDC0 0065DC40 D0A23E00 */ .word GetEventPriority__16CEventStuckInAirCFv
     /* 55DDC4 0065DC44 50C33E00 */ .word func_003EC350

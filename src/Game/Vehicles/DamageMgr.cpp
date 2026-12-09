@@ -87,7 +87,7 @@ uint32 CDamageManager::GetLightStatus(eLights LightID) const
 {
     uint8 Shift = LightID * DT_LIGHT_STATUS_BITS;
 
-    return (m_Lights >> Shift) & DT_LIGHT_STATUS_MASK;
+    return (uint8)(m_Lights >> Shift) & DT_LIGHT_STATUS_MASK;  // a byte first on the PS2 (162510)
 }
 
 void CDamageManager::SetPanelStatus(int32 PanelID, uint32 Status)
@@ -340,7 +340,7 @@ bool CDamageManager::ApplyDamage(CAutomobile *pAutomobile, tComponent Component,
 
 void CDamageManager::FuckCarCompletely(bool bKeepWheels)
 {
-    int32 i;
+    int16 i;  // a short on the PS2 (162e10 sign-extends the bumper loop's count)
 
     if (!bKeepWheels)
         m_Wheel[CGeneral::GetRandomNumberInRange(0, 3)] = DT_WHEEL_MISSING;

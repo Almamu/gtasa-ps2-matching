@@ -56,7 +56,7 @@ glabel func_002FD820
     /* 1FDA40 002FD8C0 0200C228 */  slti       $v0, $a2, 0x2
     /* 1FDA44 002FD8C4 E8FF4014 */  bnez       $v0, .L002FD868
     /* 1FDA48 002FD8C8 00000000 */   nop
-    /* 1FDA4C 002FD8CC 301E0C0C */  jal        func_003078C0
+    /* 1FDA4C 002FD8CC 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 1FDA50 002FD8D0 00000000 */   nop
     /* 1FDA54 002FD8D4 04004014 */  bnez       $v0, .L002FD8E8
     /* 1FDA58 002FD8D8 00000000 */   nop

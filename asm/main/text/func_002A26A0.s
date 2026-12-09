@@ -159,7 +159,7 @@ glabel func_002A26A0
     /* 1A2A50 002A28D0 74110B0C */  jal        LoadSceneCollision__10CStreamingFRC7CVector
     /* 1A2A54 002A28D4 88188424 */   addiu     $a0, $a0, %lo(SkipDestination__10CGameLogic)
     /* 1A2A58 002A28D8 7C00043C */  lui        $a0, %hi(SkipDestination__10CGameLogic)
-    /* 1A2A5C 002A28DC A4100B0C */  jal        func_002C4290
+    /* 1A2A5C 002A28DC A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 1A2A60 002A28E0 88188424 */   addiu     $a0, $a0, %lo(SkipDestination__10CGameLogic)
     /* 1A2A64 002A28E4 4800A427 */  addiu      $a0, $sp, 0x48
     /* 1A2A68 002A28E8 608F090C */  jal        FindPlayerCoors__Fi

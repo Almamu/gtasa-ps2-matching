@@ -107,7 +107,7 @@ glabel func_00240DB0
     /* 1410A0 00240F20 E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 1410A4 00240F24 9000A0AF */  sw         $zero, 0x90($sp)
     /* 1410A8 00240F28 9400A2AF */  sw         $v0, 0x94($sp)
-    /* 1410AC 00240F2C 60C80A0C */  jal        func_002B2180
+    /* 1410AC 00240F2C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 1410B0 00240F30 9C00A0AF */   sw        $zero, 0x9C($sp)
     /* 1410B4 00240F34 2D204002 */  daddu      $a0, $s2, $zero
     /* 1410B8 00240F38 80AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F70)

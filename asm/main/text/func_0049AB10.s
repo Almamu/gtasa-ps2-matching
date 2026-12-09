@@ -1157,7 +1157,7 @@ glabel func_0049AB10
     /* 39BCF0 0049BB70 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 39BCF4 0049BB74 0002A527 */  addiu      $a1, $sp, 0x200
     /* 39BCF8 0049BB78 C001A627 */  addiu      $a2, $sp, 0x1C0
-    /* 39BCFC 0049BB7C 70510F0C */  jal        func_003D45C0
+    /* 39BCFC 0049BB7C 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 39BD00 0049BB80 01000824 */   addiu     $t0, $zero, 0x1
     /* 39BD04 0049BB84 08000010 */  b          .L0049BBA8
     /* 39BD08 0049BB88 00000000 */   nop
@@ -1167,7 +1167,7 @@ glabel func_0049AB10
     /* 39BD14 0049BB94 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 39BD18 0049BB98 0002A527 */  addiu      $a1, $sp, 0x200
     /* 39BD1C 0049BB9C C001A627 */  addiu      $a2, $sp, 0x1C0
-    /* 39BD20 0049BBA0 70510F0C */  jal        func_003D45C0
+    /* 39BD20 0049BBA0 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 39BD24 0049BBA4 2D400000 */   daddu     $t0, $zero, $zero
   .L0049BBA8:
     /* 39BD28 0049BBA8 27004010 */  beqz       $v0, .L0049BC48
@@ -1407,7 +1407,7 @@ glabel func_0049AB10
     /* 39C088 0049BF08 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 39C08C 0049BF0C 8001A527 */  addiu      $a1, $sp, 0x180
     /* 39C090 0049BF10 4001A627 */  addiu      $a2, $sp, 0x140
-    /* 39C094 0049BF14 70510F0C */  jal        func_003D45C0
+    /* 39C094 0049BF14 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 39C098 0049BF18 01000824 */   addiu     $t0, $zero, 0x1
     /* 39C09C 0049BF1C 08000010 */  b          .L0049BF40
     /* 39C0A0 0049BF20 00000000 */   nop
@@ -1417,7 +1417,7 @@ glabel func_0049AB10
     /* 39C0AC 0049BF2C 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 39C0B0 0049BF30 8001A527 */  addiu      $a1, $sp, 0x180
     /* 39C0B4 0049BF34 4001A627 */  addiu      $a2, $sp, 0x140
-    /* 39C0B8 0049BF38 70510F0C */  jal        func_003D45C0
+    /* 39C0B8 0049BF38 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 39C0BC 0049BF3C 2D400000 */   daddu     $t0, $zero, $zero
   .L0049BF40:
     /* 39C0C0 0049BF40 27004010 */  beqz       $v0, .L0049BFE0
@@ -1657,7 +1657,7 @@ glabel func_0049AB10
     /* 39C420 0049C2A0 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 39C424 0049C2A4 0001A527 */  addiu      $a1, $sp, 0x100
     /* 39C428 0049C2A8 C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 39C42C 0049C2AC 70510F0C */  jal        func_003D45C0
+    /* 39C42C 0049C2AC 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 39C430 0049C2B0 01000824 */   addiu     $t0, $zero, 0x1
     /* 39C434 0049C2B4 08000010 */  b          .L0049C2D8
     /* 39C438 0049C2B8 00000000 */   nop
@@ -1667,7 +1667,7 @@ glabel func_0049AB10
     /* 39C444 0049C2C4 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 39C448 0049C2C8 0001A527 */  addiu      $a1, $sp, 0x100
     /* 39C44C 0049C2CC C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 39C450 0049C2D0 70510F0C */  jal        func_003D45C0
+    /* 39C450 0049C2D0 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 39C454 0049C2D4 2D400000 */   daddu     $t0, $zero, $zero
   .L0049C2D8:
     /* 39C458 0049C2D8 27004010 */  beqz       $v0, .L0049C378

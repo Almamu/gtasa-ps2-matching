@@ -26,7 +26,7 @@ glabel func_0088F1F0
     /* 18A4 0088F224 2D284000 */   daddu     $a1, $v0, $zero
     /* 18A8 0088F228 05004010 */  beqz       $v0, .L0088F240
     /* 18AC 0088F22C 00000000 */   nop
-    /* 18B0 0088F230 84110B0C */  jal        func_002C4610
+    /* 18B0 0088F230 84110B0C */  jal        DeleteAllRwObjects__10CStreamingFv
     /* 18B4 0088F234 00000000 */   nop
     /* 18B8 0088F238 03000010 */  b          .L0088F248
     /* 18BC 0088F23C 01000224 */   addiu     $v0, $zero, 0x1

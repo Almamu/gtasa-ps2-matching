@@ -2175,7 +2175,7 @@ glabel func_00513C00
     /* 415BCC 00515A4C 8C1682AF */   sw        $v0, %gp_rel(D_0066C87C)($gp)
     /* 415BD0 00515A50 23004014 */  bnez       $v0, .L00515AE0
     /* 415BD4 00515A54 00000000 */   nop
-    /* 415BD8 00515A58 301E0C0C */  jal        func_003078C0
+    /* 415BD8 00515A58 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 415BDC 00515A5C 00000000 */   nop
     /* 415BE0 00515A60 1F004014 */  bnez       $v0, .L00515AE0
     /* 415BE4 00515A64 00000000 */   nop

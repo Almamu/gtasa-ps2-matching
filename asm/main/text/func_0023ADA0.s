@@ -25,7 +25,7 @@ glabel func_0023ADA0
     /* 13AF4C 0023ADCC F80F8393 */  lbu        $v1, %gp_rel(bCreditsGoing__8CCredits)($gp)
     /* 13AF50 0023ADD0 EF006014 */  bnez       $v1, .L0023B190
     /* 13AF54 0023ADD4 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 13AF58 0023ADD8 2804160C */  jal        func_005810A0
+    /* 13AF58 0023ADD8 2804160C */  jal        IsRadioRetuneInProgress__12CAudioEngineFv
     /* 13AF5C 0023ADDC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13AF60 0023ADE0 EB004014 */  bnez       $v0, .L0023B190
     /* 13AF64 0023ADE4 2D200000 */   daddu     $a0, $zero, $zero

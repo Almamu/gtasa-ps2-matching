@@ -9,7 +9,7 @@ nonmatching __vt__30CTaskSimpleWaitUntilPedIsInCar
 dlabel __vt__30CTaskSimpleWaitUntilPedIsInCar
     /* 5605A0 00660420 00000000 */ .word 0x00000000
     /* 5605A4 00660424 00000000 */ .word 0x00000000
-    /* 5605A8 00660428 90E54300 */ .word func_0043E590
+    /* 5605A8 00660428 90E54300 */ .word __dt__30CTaskSimpleWaitUntilPedIsInCarFv
     /* 5605AC 0066042C 00E94300 */ .word func_0043E900
     /* 5605B0 00660430 90FA1F00 */ .word func_001FFA90
     /* 5605B4 00660434 A0FA1F00 */ .word func_001FFAA0

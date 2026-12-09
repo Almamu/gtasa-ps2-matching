@@ -154,7 +154,7 @@ glabel func_002687D0
     /* 168B58 002689D8 00000000 */   nop
     /* 168B5C 002689DC A800B4C7 */  lwc1       $f20, 0xA8($sp)
     /* 168B60 002689E0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 168B64 002689E4 3491090C */  jal        func_002644D0
+    /* 168B64 002689E4 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 168B68 002689E8 2D280000 */   daddu     $a1, $zero, $zero
     /* 168B6C 002689EC 0040033C */  lui        $v1, (0x40000000 >> 16)
     /* 168B70 002689F0 00008344 */  mtc1       $v1, $f0

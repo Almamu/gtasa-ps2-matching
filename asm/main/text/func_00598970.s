@@ -106,7 +106,7 @@ glabel func_00598970
     /* 498C5C 00598ADC 36080046 */  c.le.s     $f1, $f0
     /* 498C60 00598AE0 0D000145 */  bc1t       .L00598B18
     /* 498C64 00598AE4 00000000 */   nop
-    /* 498C68 00598AE8 301E0C0C */  jal        func_003078C0
+    /* 498C68 00598AE8 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 498C6C 00598AEC 00000000 */   nop
     /* 498C70 00598AF0 09004014 */  bnez       $v0, .L00598B18
     /* 498C74 00598AF4 00000000 */   nop

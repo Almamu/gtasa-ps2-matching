@@ -37,9 +37,9 @@ glabel func_003C7000
     /* 2C71DC 003C705C 00000000 */   nop
     /* 2C71E0 003C7060 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 2C71E4 003C7064 00000000 */   nop
-    /* 2C71E8 003C7068 74960A0C */  jal        InitPerFrame__5CFontFv
+    /* 2C71E8 003C7068 74960A0C */  jal        func_002A59D0
     /* 2C71EC 003C706C 00000000 */   nop
-    /* 2C71F0 003C7070 7441040C */  jal        func_001105D0
+    /* 2C71F0 003C7070 7441040C */  jal        DefinedState2d__Fv
     /* 2C71F4 003C7074 00000000 */   nop
     /* 2C71F8 003C7078 2C00A427 */  addiu      $a0, $sp, 0x2C
     /* 2C71FC 003C707C 2D280000 */  daddu      $a1, $zero, $zero
@@ -54,7 +54,7 @@ glabel func_003C7000
     /* 2C7220 003C70A0 E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 2C7224 003C70A4 1000A0AF */  sw         $zero, 0x10($sp)
     /* 2C7228 003C70A8 1400A2AF */  sw         $v0, 0x14($sp)
-    /* 2C722C 003C70AC 60C80A0C */  jal        func_002B2180
+    /* 2C722C 003C70AC 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 2C7230 003C70B0 1C00A0AF */   sw        $zero, 0x1C($sp)
     /* 2C7234 003C70B4 CC18090C */  jal        func_00246330
     /* 2C7238 003C70B8 00000000 */   nop

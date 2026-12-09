@@ -42,7 +42,7 @@ glabel func_0088F870
   .L0088F8E4:
     /* 1F64 0088F8E4 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L0088F8E8:
-    /* 1F68 0088F8E8 4C24120C */  jal        func_00489130
+    /* 1F68 0088F8E8 4C24120C */  jal        PreUpdateOnceForNewCameraPos__9CPlantMgrFRC7CVector
     /* 1F6C 0088F8EC 00000000 */   nop
   .L0088F8F0:
     /* 1F70 0088F8F0 0000BFDF */  ld         $ra, 0x0($sp)

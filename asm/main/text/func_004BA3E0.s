@@ -118,7 +118,7 @@ glabel func_004BA3E0
     /* 3BA6E8 004BA568 6C01A627 */  addiu      $a2, $sp, 0x16C
     /* 3BA6EC 004BA56C 6801A727 */  addiu      $a3, $sp, 0x168
     /* 3BA6F0 004BA570 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3BA6F4 004BA574 3874040C */  jal        func_0011D0E0
+    /* 3BA6F4 004BA574 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 3BA6F8 004BA578 01000924 */   addiu     $t1, $zero, 0x1
     /* 3BA6FC 004BA57C 38024010 */  beqz       $v0, .L004BAE60
     /* 3BA700 004BA580 00000000 */   nop

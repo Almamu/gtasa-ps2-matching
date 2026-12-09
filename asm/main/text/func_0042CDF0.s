@@ -168,7 +168,7 @@ glabel CreateSubTask__20CTaskComplexLeaveCarFiP4CPed
     /* 32D1AC 0042D02C 2D904000 */   daddu     $s2, $v0, $zero
     /* 32D1B0 0042D030 0C00058E */  lw         $a1, 0xC($s0)
     /* 32D1B4 0042D034 1000068E */  lw         $a2, 0x10($s0)
-    /* 32D1B8 0042D038 ACE7100C */  jal        func_00439EB0
+    /* 32D1B8 0042D038 ACE7100C */  jal        __ct__25CTaskSimpleCarForcePedOutFP8CVehiclei
     /* 32D1BC 0042D03C 2D204000 */   daddu     $a0, $v0, $zero
     /* 32D1C0 0042D040 2D904000 */  daddu      $s2, $v0, $zero
   .L0042D044:
@@ -213,7 +213,7 @@ glabel CreateSubTask__20CTaskComplexLeaveCarFiP4CPed
     /* 32D248 0042D0C8 0C00058E */  lw         $a1, 0xC($s0)
     /* 32D24C 0042D0CC 1000068E */  lw         $a2, 0x10($s0)
     /* 32D250 0042D0D0 1C00078E */  lw         $a3, 0x1C($s0)
-    /* 32D254 0042D0D4 44DB100C */  jal        func_00436D10
+    /* 32D254 0042D0D4 44DB100C */  jal        __ct__34CTaskSimpleCarCloseDoorFromOutsideFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 32D258 0042D0D8 2D204000 */   daddu     $a0, $v0, $zero
     /* 32D25C 0042D0DC 2D904000 */  daddu      $s2, $v0, $zero
   .L0042D0E0:

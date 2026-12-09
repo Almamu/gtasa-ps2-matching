@@ -156,7 +156,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F7DC 0042F65C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 32F7E0 0042F660 68004424 */   addiu     $a0, $v0, 0x68
     /* 32F7E4 0042F664 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 32F7E8 0042F668 60AA0F0C */  jal        func_003EA980
+    /* 32F7E8 0042F668 60AA0F0C */  jal        __dt__19CEventCarUpsideDownFv
     /* 32F7EC 0042F66C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 32F7F0 0042F670 02000010 */  b          .L0042F67C
     /* 32F7F4 0042F674 00000000 */   nop

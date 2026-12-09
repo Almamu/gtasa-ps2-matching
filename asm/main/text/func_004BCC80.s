@@ -388,7 +388,7 @@ glabel func_004BCC80
   .L004BD1E0:
     /* 3BD360 004BD1E0 7CF5120C */  jal        RequestObjectsInFrustum__10CEntryExitFv
     /* 3BD364 004BD1E4 0814848F */   lw        $a0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
-    /* 3BD368 004BD1E8 A4100B0C */  jal        func_002C4290
+    /* 3BD368 004BD1E8 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 3BD36C 004BD1EC A000A427 */   addiu     $a0, $sp, 0xA0
     /* 3BD370 004BD1F0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3BD374 004BD1F4 2D200000 */   daddu     $a0, $zero, $zero
@@ -402,7 +402,7 @@ glabel func_004BCC80
     /* 3BD394 004BD214 2D200000 */   daddu     $a0, $zero, $zero
     /* 3BD398 004BD218 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 3BD39C 004BD21C 00000000 */   nop
-    /* 3BD3A0 004BD220 A4100B0C */  jal        func_002C4290
+    /* 3BD3A0 004BD220 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 3BD3A4 004BD224 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 3BD3A8 004BD228 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 3BD3AC 004BD22C 01000424 */   addiu     $a0, $zero, 0x1
@@ -552,7 +552,7 @@ glabel func_004BCC80
     /* 3BD5C8 004BD448 300062A6 */  sh         $v0, 0x30($s3)
     /* 3BD5CC 004BD44C 00000000 */  nop
   .L004BD450:
-    /* 3BD5D0 004BD450 3CA4060C */  jal        func_001A90F0
+    /* 3BD5D0 004BD450 3CA4060C */  jal        ManageAllPopulation__11CPopulationFv
     /* 3BD5D4 004BD454 00000000 */   nop
     /* 3BD5D8 004BD458 74E7070C */  jal        func_001F9DD0
     /* 3BD5DC 004BD45C 00000000 */   nop

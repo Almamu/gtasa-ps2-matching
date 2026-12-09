@@ -19,7 +19,7 @@ glabel func_003ECFC0
     /* 2ED158 003ECFD8 05004010 */  beqz       $v0, .L003ECFF0
     /* 2ED15C 003ECFDC 00000000 */   nop
     /* 2ED160 003ECFE0 1400058E */  lw         $a1, 0x14($s0)
-    /* 2ED164 003ECFE4 B8950F0C */  jal        func_003E56E0
+    /* 2ED164 003ECFE4 B8950F0C */  jal        __ct__25CEventPotentialGetRunOverFP8CVehicle
     /* 2ED168 003ECFE8 2D204000 */   daddu     $a0, $v0, $zero
     /* 2ED16C 003ECFEC 00000000 */  nop
   .L003ECFF0:

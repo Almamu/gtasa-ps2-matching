@@ -513,7 +513,7 @@ glabel func_00269CA0
     /* 16A4EC 0026A36C 00000246 */  add.s      $f0, $f0, $f2
     /* 16A4F0 0026A370 6C00A2E7 */  swc1       $f2, 0x6C($sp)
     /* 16A4F4 0026A374 6800A1E7 */  swc1       $f1, 0x68($sp)
-    /* 16A4F8 0026A378 94C20A0C */  jal        func_002B0A50
+    /* 16A4F8 0026A378 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 16A4FC 0026A37C 6400A0E7 */   swc1      $f0, 0x64($sp)
     /* 16A500 0026A380 B1000010 */  b          .L0026A648
     /* 16A504 0026A384 3000BFDF */   ld        $ra, 0x30($sp)
@@ -593,7 +593,7 @@ glabel func_00269CA0
     /* 16A61C 0026A49C 000B1046 */  add.s      $f12, $f1, $f16
     /* 16A620 0026A4A0 81830146 */  sub.s      $f14, $f16, $f1
     /* 16A624 0026A4A4 C66B0046 */  mov.s      $f15, $f13
-    /* 16A628 0026A4A8 CCC20A0C */  jal        func_002B0B30
+    /* 16A628 0026A4A8 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 16A62C 0026A4AC 86840046 */   mov.s     $f18, $f16
     /* 16A630 0026A4B0 00009144 */  mtc1       $s1, $f0
     /* 16A634 0026A4B4 A040023C */  lui        $v0, (0x40A00000 >> 16)
@@ -609,7 +609,7 @@ glabel func_00269CA0
     /* 16A65C 0026A4DC 81830146 */  sub.s      $f14, $f16, $f1
     /* 16A660 0026A4E0 C68C0046 */  mov.s      $f19, $f17
     /* 16A664 0026A4E4 C66B0046 */  mov.s      $f15, $f13
-    /* 16A668 0026A4E8 CCC20A0C */  jal        func_002B0B30
+    /* 16A668 0026A4E8 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 16A66C 0026A4EC 86840046 */   mov.s     $f18, $f16
     /* 16A670 0026A4F0 54000010 */  b          .L0026A644
     /* 16A674 0026A4F4 00000000 */   nop
@@ -636,7 +636,7 @@ glabel func_00269CA0
     /* 16A6C4 0026A544 81640146 */  sub.s      $f18, $f12, $f1
     /* 16A6C8 0026A548 C68C0046 */  mov.s      $f19, $f17
     /* 16A6CC 0026A54C C66B0046 */  mov.s      $f15, $f13
-    /* 16A6D0 0026A550 CCC20A0C */  jal        func_002B0B30
+    /* 16A6D0 0026A550 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 16A6D4 0026A554 86630046 */   mov.s     $f14, $f12
     /* 16A6D8 0026A558 00009144 */  mtc1       $s1, $f0
     /* 16A6DC 0026A55C A040023C */  lui        $v0, (0x40A00000 >> 16)
@@ -652,7 +652,7 @@ glabel func_00269CA0
     /* 16A704 0026A584 81640146 */  sub.s      $f18, $f12, $f1
     /* 16A708 0026A588 C68C0046 */  mov.s      $f19, $f17
     /* 16A70C 0026A58C C66B0046 */  mov.s      $f15, $f13
-    /* 16A710 0026A590 CCC20A0C */  jal        func_002B0B30
+    /* 16A710 0026A590 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 16A714 0026A594 86630046 */   mov.s     $f14, $f12
     /* 16A718 0026A598 2A000010 */  b          .L0026A644
     /* 16A71C 0026A59C 00000000 */   nop
@@ -679,7 +679,7 @@ glabel func_00269CA0
     /* 16A76C 0026A5EC 41000246 */  sub.s      $f1, $f0, $f2
     /* 16A770 0026A5F0 00100046 */  add.s      $f0, $f2, $f0
     /* 16A774 0026A5F4 5C00A1E7 */  swc1       $f1, 0x5C($sp)
-    /* 16A778 0026A5F8 60C80A0C */  jal        func_002B2180
+    /* 16A778 0026A5F8 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 16A77C 0026A5FC 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 16A780 0026A600 00009244 */  mtc1       $s2, $f0
     /* 16A784 0026A604 8040023C */  lui        $v0, (0x40800000 >> 16)
@@ -696,7 +696,7 @@ glabel func_00269CA0
     /* 16A7B0 0026A630 41100346 */  sub.s      $f1, $f2, $f3
     /* 16A7B4 0026A634 00180246 */  add.s      $f0, $f3, $f2
     /* 16A7B8 0026A638 4C00A1E7 */  swc1       $f1, 0x4C($sp)
-    /* 16A7BC 0026A63C 60C80A0C */  jal        func_002B2180
+    /* 16A7BC 0026A63C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 16A7C0 0026A640 4400A0E7 */   swc1      $f0, 0x44($sp)
   .L0026A644:
     /* 16A7C4 0026A644 3000BFDF */  ld         $ra, 0x30($sp)

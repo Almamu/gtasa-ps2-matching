@@ -9,7 +9,7 @@ nonmatching __vt__37CTaskSimpleCarWaitForDoorNotToBeInUse
 dlabel __vt__37CTaskSimpleCarWaitForDoorNotToBeInUse
     /* 5609A0 00660820 00000000 */ .word 0x00000000
     /* 5609A4 00660824 00000000 */ .word 0x00000000
-    /* 5609A8 00660828 907E4300 */ .word func_00437E90
+    /* 5609A8 00660828 907E4300 */ .word __dt__37CTaskSimpleCarWaitForDoorNotToBeInUseFv
     /* 5609AC 0066082C 80F04300 */ .word func_0043F080
     /* 5609B0 00660830 90FA1F00 */ .word func_001FFA90
     /* 5609B4 00660834 A0FA1F00 */ .word func_001FFAA0

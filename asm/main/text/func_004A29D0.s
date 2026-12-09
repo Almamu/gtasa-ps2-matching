@@ -28,7 +28,7 @@ glabel Render__13BreakObject_cFUc
     /* 3A2B8C 004A2A0C 0400A38E */  lw         $v1, 0x4($s5)
     /* 3A2B90 004A2A10 57006018 */  blez       $v1, .L004A2B70
     /* 3A2B94 004A2A14 2DB80000 */   daddu     $s7, $zero, $zero
-    /* 3A2B98 004A2A18 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 3A2B98 004A2A18 A8130F0C */  jal        func_003C4EA0
     /* 3A2B9C 004A2A1C 00000000 */   nop
     /* 3A2BA0 004A2A20 0400A28E */  lw         $v0, 0x4($s5)
     /* 3A2BA4 004A2A24 2A080200 */  slt        $at, $zero, $v0

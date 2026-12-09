@@ -167,7 +167,7 @@ glabel func_00892840
     /* 50F4 00892A74 04007326 */   addiu     $s3, $s3, 0x4
   .L00892A78:
     /* 50F8 00892A78 8900043C */  lui        $a0, %hi(D_00897C80)
-    /* 50FC 00892A7C 4032160C */  jal        func_0058C900
+    /* 50FC 00892A7C 4032160C */  jal        cacheIPLSection__9CColAccelFPP7CEntityi
     /* 5100 00892A80 807C8424 */   addiu     $a0, $a0, %lo(D_00897C80)
     /* 5104 00892A84 BC1A838F */  lw         $v1, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 5108 00892A88 2A080300 */  slt        $at, $zero, $v1

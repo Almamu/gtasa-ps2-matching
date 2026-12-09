@@ -17,8 +17,8 @@ glabel func_004368B0
     /* 336A40 004368C0 2D888000 */  daddu      $s1, $a0, $zero
     /* 336A44 004368C4 1A002012 */  beqz       $s1, .L00436930
     /* 336A48 004368C8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 336A4C 004368CC 6600023C */  lui        $v0, %hi(D_00660910)
-    /* 336A50 004368D0 10094224 */  addiu      $v0, $v0, %lo(D_00660910)
+    /* 336A4C 004368CC 6600023C */  lui        $v0, %hi(__vt__33CTaskSimpleCarCloseDoorFromInside)
+    /* 336A50 004368D0 10094224 */  addiu      $v0, $v0, %lo(__vt__33CTaskSimpleCarCloseDoorFromInside)
     /* 336A54 004368D4 000022AE */  sw         $v0, 0x0($s1)
     /* 336A58 004368D8 1000248E */  lw         $a0, 0x10($s1)
     /* 336A5C 004368DC 05008010 */  beqz       $a0, .L004368F4

@@ -43,13 +43,13 @@ glabel Malloc__10CMemoryMgrFUiUi
   .L00100650:
     /* 7D0 00100650 9000040C */  jal        func_00100240
     /* 7D4 00100654 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* 7D8 00100658 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* 7D8 00100658 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* 7DC 0010065C 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* 7E0 00100660 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 7E4 00100664 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 7E8 00100668 01003126 */  addiu      $s1, $s1, 0x1
     /* 7EC 0010066C 21106200 */  addu       $v0, $v1, $v0
-    /* 7F0 00100670 D8150B0C */  jal        func_002C5760
+    /* 7F0 00100670 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 7F4 00100674 23205000 */   subu      $a0, $v0, $s0
     /* 7F8 00100678 0B00212A */  slti       $at, $s1, 0xB
     /* 7FC 0010067C 06002014 */  bnez       $at, .L00100698

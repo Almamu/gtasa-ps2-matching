@@ -78,7 +78,7 @@ glabel func_001041D0
     /* 4444 001042C4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 4448 001042C8 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 444C 001042CC 00008244 */  mtc1       $v0, $f0
-    /* 4450 001042D0 081C040C */  jal        func_00107020
+    /* 4450 001042D0 081C040C */  jal        GetCurrentTranslationCompressed__14CAnimBlendNodeFR7CVectorf
     /* 4454 001042D4 01031446 */   sub.s     $f12, $f0, $f20
     /* 4458 001042D8 E000A5C7 */  lwc1       $f5, 0xE0($sp)
     /* 445C 001042DC B000A4C7 */  lwc1       $f4, 0xB0($sp)
@@ -107,7 +107,7 @@ glabel func_001041D0
     /* 44B0 00104330 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 44B4 00104334 00008244 */  mtc1       $v0, $f0
     /* 44B8 00104338 8000A627 */  addiu      $a2, $sp, 0x80
-    /* 44BC 0010433C 141A040C */  jal        func_00106850
+    /* 44BC 0010433C 141A040C */  jal        UpdateCompressed__14CAnimBlendNodeFR7CVectorR11CQuaternionf
     /* 44C0 00104340 01031446 */   sub.s     $f12, $f0, $f20
     /* 44C4 00104344 7000A6C7 */  lwc1       $f6, 0x70($sp)
     /* 44C8 00104348 8000A0C7 */  lwc1       $f0, 0x80($sp)
@@ -167,7 +167,7 @@ glabel func_001041D0
     /* 45A0 00104420 0000048E */  lw         $a0, 0x0($s0)
     /* 45A4 00104424 00008244 */  mtc1       $v0, $f0
     /* 45A8 00104428 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 45AC 0010442C 781C040C */  jal        func_001071E0
+    /* 45AC 0010442C 781C040C */  jal        GetEndTranslationCompressed__14CAnimBlendNodeFR7CVectorf
     /* 45B0 00104430 01031446 */   sub.s     $f12, $f0, $f20
     /* 45B4 00104434 C000A5C7 */  lwc1       $f5, 0xC0($sp)
     /* 45B8 00104438 B000A4C7 */  lwc1       $f4, 0xB0($sp)

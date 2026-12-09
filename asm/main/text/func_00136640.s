@@ -120,7 +120,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 3695C 001367DC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36960 001367E0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36964 001367E4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 36968 001367E8 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 36968 001367E8 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 3696C 001367EC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36970 001367F0 B4000010 */  b          .L00136AC4
     /* 36974 001367F4 2D100000 */   daddu     $v0, $zero, $zero
@@ -300,7 +300,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36BF8 00136A78 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36BFC 00136A7C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C00 00136A80 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 36C04 00136A84 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 36C04 00136A84 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 36C08 00136A88 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C0C 00136A8C 0D000010 */  b          .L00136AC4
     /* 36C10 00136A90 2D100002 */   daddu     $v0, $s0, $zero
@@ -316,7 +316,7 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36C2C 00136AAC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 36C30 00136AB0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C34 00136AB4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 36C38 00136AB8 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 36C38 00136AB8 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 36C3C 00136ABC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36C40 00136AC0 2D100002 */  daddu      $v0, $s0, $zero
   .L00136AC4:

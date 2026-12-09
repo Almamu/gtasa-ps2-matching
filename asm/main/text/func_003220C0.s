@@ -172,7 +172,7 @@ glabel func_003220C0
     /* 222494 00322314 42200146 */  mul.s      $f1, $f4, $f1
     /* 222498 00322318 18100146 */  adda.s     $f2, $f1
     /* 22249C 0032231C 1C180046 */  madd.s     $f0, $f3, $f0
-    /* 2224A0 00322320 C07B040C */  jal        func_0011EF00
+    /* 2224A0 00322320 C07B040C */  jal        CalculateTrianglePlanes__10CCollisionFP9CColModel
     /* 2224A4 00322324 C800A0E7 */   swc1      $f0, 0xC8($sp)
     /* 2224A8 00322328 0D000010 */  b          .L00322360
     /* 2224AC 0032232C 2D800000 */   daddu     $s0, $zero, $zero

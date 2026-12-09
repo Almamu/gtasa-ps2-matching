@@ -168,7 +168,7 @@ glabel func_004EE910
   .L004EEB50:
     /* 3EECD0 004EEB50 3800A4A0 */  sb         $a0, 0x38($a1)
     /* 3EECD4 004EEB54 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3EECD8 004EEB58 A8AC0F0C */  jal        func_003EB2A0
+    /* 3EECD8 004EEB58 A8AC0F0C */  jal        __ct__21CEventSeenPanickedPedFP4CPed
     /* 3EECDC 004EEB5C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3EECE0 004EEB60 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 3EECE4 004EEB64 00000000 */   nop

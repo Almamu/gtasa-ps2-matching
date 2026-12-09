@@ -9,7 +9,7 @@ nonmatching __vt__15CEventAttractor
 dlabel __vt__15CEventAttractor
     /* 55E170 0065DFF0 00000000 */ .word 0x00000000
     /* 55E174 0065DFF4 00000000 */ .word 0x00000000
-    /* 55E178 0065DFF8 A06C3E00 */ .word func_003E6CA0
+    /* 55E178 0065DFF8 A06C3E00 */ .word __dt__15CEventAttractorFv
     /* 55E17C 0065DFFC 30713E00 */ .word func_003E7130
     /* 55E180 0065E000 B0C83E00 */ .word func_003EC8B0
     /* 55E184 0065E004 C0C83E00 */ .word func_003EC8C0

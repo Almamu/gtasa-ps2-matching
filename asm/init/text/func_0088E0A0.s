@@ -31,7 +31,7 @@ glabel func_0088E0A0
   .L0088E0E8:
     /* 768 0088E0E8 2D204002 */  daddu      $a0, $s2, $zero
     /* 76C 0088E0EC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 770 0088E0F0 94CC080C */  jal        func_00233250
+    /* 770 0088E0F0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 774 0088E0F4 01000624 */   addiu     $a2, $zero, 0x1
     /* 778 0088E0F8 00000292 */  lbu        $v0, 0x0($s0)
     /* 77C 0088E0FC E9FF4224 */  addiu      $v0, $v0, -0x17

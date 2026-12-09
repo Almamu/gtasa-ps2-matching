@@ -619,7 +619,7 @@ extern RwBool RwRenderStateGet(RwRenderState state, void *value);
 extern RwReal RwIm2DGetNearScreenZ(void);
 extern RwReal RwIm2DGetFarScreenZ(void);
 /* RW 3.6's non-debug macro forms: the game reads the open device's z values from the globals (CSprite::InitSpriteBuffer,
-   0x3c4ea0: 8250c8 and 8250cc); no out-of-line copy is in the game */
+   0x11d300: 8250c8 and 8250cc); no out-of-line copy is in the game */
 #define RwIm2DGetNearScreenZ() (RWSRCGLOBAL(dOpenDevice).zBufferNear)
 #define RwIm2DGetFarScreenZ() (RWSRCGLOBAL(dOpenDevice).zBufferFar)
 extern RwBool RwIm2DRenderLine(RwIm2DVertex *vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2);

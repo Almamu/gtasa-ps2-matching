@@ -21,7 +21,7 @@ glabel func_00233780
     /* 133920 002337A0 5CEE090C */  jal        Stop__6CTimerFv
     /* 133924 002337A4 00000000 */   nop
     /* 133928 002337A8 0200023C */  lui        $v0, (0x21000 >> 16)
-    /* 13392C 002337AC D8150B0C */  jal        func_002C5760
+    /* 13392C 002337AC D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 133930 002337B0 00104434 */   ori       $a0, $v0, (0x21000 & 0xFFFF)
     /* 133934 002337B4 401D0B0C */  jal        func_002C7500
     /* 133938 002337B8 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_00233780
     /* 1339F0 00233870 441D0B0C */  jal        func_002C7510
     /* 1339F4 00233874 00000000 */   nop
     /* 1339F8 00233878 0400023C */  lui        $v0, (0x4C000 >> 16)
-    /* 1339FC 0023387C D8150B0C */  jal        func_002C5760
+    /* 1339FC 0023387C D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 133A00 00233880 00C04434 */   ori       $a0, $v0, (0x4C000 & 0xFFFF)
     /* 133A04 00233884 401D0B0C */  jal        func_002C7500
     /* 133A08 00233888 00000000 */   nop

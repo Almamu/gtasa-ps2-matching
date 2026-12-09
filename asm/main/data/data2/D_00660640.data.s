@@ -9,7 +9,7 @@ nonmatching __vt__34CTaskSimpleCarSetPedSlowDraggedOut
 dlabel __vt__34CTaskSimpleCarSetPedSlowDraggedOut
     /* 5607C0 00660640 00000000 */ .word 0x00000000
     /* 5607C4 00660644 00000000 */ .word 0x00000000
-    /* 5607C8 00660648 B0B54300 */ .word func_0043B5B0
+    /* 5607C8 00660648 B0B54300 */ .word __dt__34CTaskSimpleCarSetPedSlowDraggedOutFv
     /* 5607CC 0066064C 90EC4300 */ .word func_0043EC90
     /* 5607D0 00660650 90FA1F00 */ .word func_001FFA90
     /* 5607D4 00660654 A0FA1F00 */ .word func_001FFAA0

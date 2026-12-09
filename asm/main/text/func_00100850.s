@@ -47,13 +47,13 @@ glabel Realloc__10CMemoryMgrFPvUiUi
   .L001008D0:
     /* A50 001008D0 9000040C */  jal        func_00100240
     /* A54 001008D4 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* A58 001008D8 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* A58 001008D8 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* A5C 001008DC 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* A60 001008E0 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* A64 001008E4 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* A68 001008E8 01003126 */  addiu      $s1, $s1, 0x1
     /* A6C 001008EC 21106200 */  addu       $v0, $v1, $v0
-    /* A70 001008F0 D8150B0C */  jal        func_002C5760
+    /* A70 001008F0 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* A74 001008F4 23205000 */   subu      $a0, $v0, $s0
     /* A78 001008F8 0B00212A */  slti       $at, $s1, 0xB
     /* A7C 001008FC 06002014 */  bnez       $at, .L00100918
@@ -133,13 +133,13 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* B88 00100A08 2F000016 */  bnez       $s0, .L00100AC8
     /* B8C 00100A0C 2D880000 */   daddu     $s1, $zero, $zero
   .L00100A10:
-    /* B90 00100A10 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* B90 00100A10 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* B94 00100A14 1C0D908F */  lw         $s0, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* B98 00100A18 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* B9C 00100A1C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* BA0 00100A20 01003126 */  addiu      $s1, $s1, 0x1
     /* BA4 00100A24 21106200 */  addu       $v0, $v1, $v0
-    /* BA8 00100A28 D8150B0C */  jal        func_002C5760
+    /* BA8 00100A28 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* BAC 00100A2C 23205000 */   subu      $a0, $v0, $s0
     /* BB0 00100A30 0B00212A */  slti       $at, $s1, 0xB
     /* BB4 00100A34 06002014 */  bnez       $at, .L00100A50

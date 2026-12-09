@@ -396,9 +396,10 @@ void CWaterLevel::FillQuadsAndTrianglesList()
     {
         for (Int32 BlockY = 0; BlockY < NUM_WATER_BLOCKS_Y; BlockY++)
         {
-            CoorsXMin = BlockX * WATER_BLOCK_SIZE + -WORLD_HALF_SIZE;
+            // a subtraction on the PS2 (17f924)
+            CoorsXMin = BlockX * WATER_BLOCK_SIZE - WORLD_HALF_SIZE;
             CoorsXMax = CoorsXMin + WATER_BLOCK_SIZE_F;
-            CoorsYMin = BlockY * WATER_BLOCK_SIZE + -WORLD_HALF_SIZE;
+            CoorsYMin = BlockY * WATER_BLOCK_SIZE - WORLD_HALF_SIZE;
             CoorsYMax = CoorsYMin + WATER_BLOCK_SIZE_F;
 
             for (Int32 Quad = 0; Quad < m_nNumOfWaterQuads; Quad++)

@@ -20,7 +20,7 @@ glabel func_00479FB0
     /* 37A14C 00479FCC 6600023C */  lui        $v0, %hi(__vt__23CEventScriptedAttractor)
     /* 37A150 00479FD0 2D280000 */  daddu      $a1, $zero, $zero
     /* 37A154 00479FD4 F01D4224 */  addiu      $v0, $v0, %lo(__vt__23CEventScriptedAttractor)
-    /* 37A158 00479FD8 289B0F0C */  jal        func_003E6CA0
+    /* 37A158 00479FD8 289B0F0C */  jal        __dt__15CEventAttractorFv
     /* 37A15C 00479FDC 000022AE */   sw        $v0, 0x0($s1)
     /* 37A160 00479FE0 3C141000 */  dsll32     $v0, $s0, 16
     /* 37A164 00479FE4 3F140200 */  dsra32     $v0, $v0, 16

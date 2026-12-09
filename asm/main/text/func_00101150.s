@@ -49,13 +49,13 @@ glabel func_00101150
   .L001011D8:
     /* 1358 001011D8 9000040C */  jal        func_00100240
     /* 135C 001011DC A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* 1360 001011E0 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* 1360 001011E0 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* 1364 001011E4 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* 1368 001011E8 1C0D928F */  lw         $s2, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 136C 001011EC 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 1370 001011F0 01007326 */  addiu      $s3, $s3, 0x1
     /* 1374 001011F4 21106200 */  addu       $v0, $v1, $v0
-    /* 1378 001011F8 D8150B0C */  jal        func_002C5760
+    /* 1378 001011F8 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 137C 001011FC 23205200 */   subu      $a0, $v0, $s2
     /* 1380 00101200 0B00612A */  slti       $at, $s3, 0xB
     /* 1384 00101204 06002014 */  bnez       $at, .L00101220
@@ -146,13 +146,13 @@ glabel func_00101150
   .L00101338:
     /* 14B8 00101338 9000040C */  jal        func_00100240
     /* 14BC 0010133C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* 14C0 00101340 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* 14C0 00101340 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* 14C4 00101344 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* 14C8 00101348 1C0D928F */  lw         $s2, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* 14CC 0010134C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* 14D0 00101350 01007326 */  addiu      $s3, $s3, 0x1
     /* 14D4 00101354 21106200 */  addu       $v0, $v1, $v0
-    /* 14D8 00101358 D8150B0C */  jal        func_002C5760
+    /* 14D8 00101358 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 14DC 0010135C 23205200 */   subu      $a0, $v0, $s2
     /* 14E0 00101360 0B00612A */  slti       $at, $s3, 0xB
     /* 14E4 00101364 06002014 */  bnez       $at, .L00101380

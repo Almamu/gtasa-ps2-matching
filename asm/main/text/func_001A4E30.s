@@ -377,7 +377,7 @@ glabel func_001A4E30
     /* A54CC 001A534C 05004010 */  beqz       $v0, .L001A5364
     /* A54D0 001A5350 2D280002 */   daddu     $a1, $s0, $zero
     /* A54D4 001A5354 2D204000 */  daddu      $a0, $v0, $zero
-    /* A54D8 001A5358 38A30F0C */  jal        func_003E8CE0
+    /* A54D8 001A5358 38A30F0C */  jal        __ct__16CEventGunAimedAtFP4CPed
     /* A54DC 001A535C 2D282002 */   daddu     $a1, $s1, $zero
     /* A54E0 001A5360 2D280002 */  daddu      $a1, $s0, $zero
   .L001A5364:
@@ -393,7 +393,7 @@ glabel func_001A4E30
     /* A5508 001A5388 0C000010 */  b          .L001A53BC
     /* A550C 001A538C 5C07248E */   lw        $a0, 0x75C($s1)
   .L001A5390:
-    /* A5510 001A5390 38A30F0C */  jal        func_003E8CE0
+    /* A5510 001A5390 38A30F0C */  jal        __ct__16CEventGunAimedAtFP4CPed
     /* A5514 001A5394 2D282002 */   daddu     $a1, $s1, $zero
     /* A5518 001A5398 B404028E */  lw         $v0, 0x4B4($s0)
     /* A551C 001A539C 8000A527 */  addiu      $a1, $sp, 0x80

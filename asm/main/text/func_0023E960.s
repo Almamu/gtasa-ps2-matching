@@ -58,9 +58,9 @@ glabel MessageScreen__12CMenuManagerFPCcbb
     /* 13EB88 0023EA08 00000000 */   nop
     /* 13EB8C 0023EA0C 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 13EB90 0023EA10 00000000 */   nop
-    /* 13EB94 0023EA14 74960A0C */  jal        InitPerFrame__5CFontFv
+    /* 13EB94 0023EA14 74960A0C */  jal        func_002A59D0
     /* 13EB98 0023EA18 00000000 */   nop
-    /* 13EB9C 0023EA1C 7441040C */  jal        func_001105D0
+    /* 13EB9C 0023EA1C 7441040C */  jal        DefinedState2d__Fv
     /* 13EBA0 0023EA20 00000000 */   nop
     /* 13EBA4 0023EA24 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 13EBA8 0023EA28 6C00A427 */  addiu      $a0, $sp, 0x6C
@@ -83,7 +83,7 @@ glabel MessageScreen__12CMenuManagerFPCcbb
     /* 13EBEC 0023EA6C E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 13EBF0 0023EA70 5000A0AF */  sw         $zero, 0x50($sp)
     /* 13EBF4 0023EA74 5400A2AF */  sw         $v0, 0x54($sp)
-    /* 13EBF8 0023EA78 60C80A0C */  jal        func_002B2180
+    /* 13EBF8 0023EA78 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 13EBFC 0023EA7C 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 13EC00 0023EA80 2D206002 */  daddu      $a0, $s3, $zero
   .L0023EA84:

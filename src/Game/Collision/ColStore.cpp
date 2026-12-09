@@ -304,7 +304,8 @@ void CColStore::LoadCollision(CVector posn, bool bLoadScene)
         else
             continue;
 
-        if (pEntity && !pEntity->m_nPhysicalFlags.bCoorsFrozenByScript && !pEntity->m_nPhysicalFlags.bDontLoadCollision)
+        // bDontLoadCollision tested first on the PS2 (39fb74)
+        if (pEntity && !pEntity->m_nPhysicalFlags.bDontLoadCollision && !pEntity->m_nPhysicalFlags.bCoorsFrozenByScript)
         {
             entityAreaCode = pEntity->GetAreaCode();
             ms_pQuadTree->ForAllMatching(CVector2D(pEntity->GetPosition()), SetIfCollisionIsRequiredReducedBB);

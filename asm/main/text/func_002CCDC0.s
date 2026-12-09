@@ -398,10 +398,10 @@ glabel func_002CCDC0
     /* 1CD51C 002CD39C 21186400 */  addu       $v1, $v1, $a0
     /* 1CD520 002CD3A0 80180300 */  sll        $v1, $v1, 2
     /* 1CD524 002CD3A4 21884300 */  addu       $s1, $v0, $v1
-    /* 1CD528 002CD3A8 E01F0B0C */  jal        func_002C7F80
+    /* 1CD528 002CD3A8 E01F0B0C */  jal        ClearFlag__14CStreamingInfoFi
     /* 1CD52C 002CD3AC 2D202002 */   daddu     $a0, $s1, $zero
     /* 1CD530 002CD3B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1CD534 002CD3B4 DC1F0B0C */  jal        func_002C7F70
+    /* 1CD534 002CD3B4 DC1F0B0C */  jal        IsFlagSet__14CStreamingInfoFi
     /* 1CD538 002CD3B8 08000524 */   addiu     $a1, $zero, 0x8
     /* 1CD53C 002CD3BC 18004014 */  bnez       $v0, .L002CD420
     /* 1CD540 002CD3C0 2D202002 */   daddu     $a0, $s1, $zero
@@ -422,7 +422,7 @@ glabel func_002CCDC0
     /* 1CD57C 002CD3FC 00000000 */  nop
   .L002CD400:
     /* 1CD580 002CD400 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1CD584 002CD404 DC1F0B0C */  jal        func_002C7F70
+    /* 1CD584 002CD404 DC1F0B0C */  jal        IsFlagSet__14CStreamingInfoFi
     /* 1CD588 002CD408 20000524 */   addiu     $a1, $zero, 0x20
     /* 1CD58C 002CD40C 04004014 */  bnez       $v0, .L002CD420
     /* 1CD590 002CD410 E83A0426 */   addiu     $a0, $s0, 0x3AE8

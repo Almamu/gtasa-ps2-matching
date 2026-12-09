@@ -16,7 +16,7 @@ glabel func_0088F3B0
     /* 1A3C 0088F3BC 1000A427 */  addiu      $a0, $sp, 0x10
     /* 1A40 0088F3C0 0444150C */  jal        sprintf
     /* 1A44 0088F3C4 01000624 */   addiu     $a2, $zero, 0x1
-    /* 1A48 0088F3C8 9458130C */  jal        func_004D6250
+    /* 1A48 0088F3C8 9458130C */  jal        GetKey__7CKeyGenFPCc
     /* 1A4C 0088F3CC 1000A427 */   addiu     $a0, $sp, 0x10
     /* 1A50 0088F3D0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1A54 0088F3D4 0800E003 */  jr         $ra

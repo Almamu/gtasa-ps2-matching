@@ -17,7 +17,7 @@ glabel func_0088E040
     /* 6D0 0088E050 1000B17F */  sq         $s1, 0x10($sp)
     /* 6D4 0088E054 01000524 */  addiu      $a1, $zero, 0x1
     /* 6D8 0088E058 0000B07F */  sq         $s0, 0x0($sp)
-    /* 6DC 0088E05C 0CE00C0C */  jal        func_00338030
+    /* 6DC 0088E05C 0CE00C0C */  jal        RwStreamOpen
     /* 6E0 0088E060 2D880000 */   daddu     $s1, $zero, $zero
     /* 6E4 0088E064 2D804000 */  daddu      $s0, $v0, $zero
     /* 6E8 0088E068 0F000012 */  beqz       $s0, .L0088E0A8
@@ -34,7 +34,7 @@ glabel func_0088E040
     /* 714 0088E094 00000000 */  nop
   .L0088E098:
     /* 718 0088E098 2D200002 */  daddu      $a0, $s0, $zero
-    /* 71C 0088E09C 38E00C0C */  jal        func_003380E0
+    /* 71C 0088E09C 38E00C0C */  jal        RwStreamClose
     /* 720 0088E0A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 724 0088E0A4 00000000 */  nop
   .L0088E0A8:

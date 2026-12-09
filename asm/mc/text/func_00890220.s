@@ -84,7 +84,7 @@ glabel func_00890220
     /* 29BC 0089033C 2D280002 */  daddu      $a1, $s0, $zero
     /* 29C0 00890340 0100023C */  lui        $v0, (0x10108 >> 16)
     /* 29C4 00890344 2D204002 */  daddu      $a0, $s2, $zero
-    /* 29C8 00890348 94CC080C */  jal        func_00233250
+    /* 29C8 00890348 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 29CC 0089034C 08014634 */   ori       $a2, $v0, (0x10108 & 0xFFFF)
     /* 29D0 00890350 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 29D4 00890354 2D204002 */   daddu     $a0, $s2, $zero

@@ -61,7 +61,7 @@ glabel func_0089BF30
     /* E65C 0089BFDC 02000424 */  addiu      $a0, $zero, 0x2
     /* E660 0089BFE0 01000524 */  addiu      $a1, $zero, 0x1
     /* E664 0089BFE4 A000A627 */  addiu      $a2, $sp, 0xA0
-    /* E668 0089BFE8 0CE00C0C */  jal        func_00338030
+    /* E668 0089BFE8 0CE00C0C */  jal        RwStreamOpen
     /* E66C 0089BFEC 2DB00000 */   daddu     $s6, $zero, $zero
     /* E670 0089BFF0 2DA04000 */  daddu      $s4, $v0, $zero
     /* E674 0089BFF4 0A008012 */  beqz       $s4, .L0089C020
@@ -77,7 +77,7 @@ glabel func_0089BF30
     /* E69C 0089C01C 2DB04000 */  daddu      $s6, $v0, $zero
   .L0089C020:
     /* E6A0 0089C020 2D208002 */  daddu      $a0, $s4, $zero
-    /* E6A4 0089C024 38E00C0C */  jal        func_003380E0
+    /* E6A4 0089C024 38E00C0C */  jal        RwStreamClose
     /* E6A8 0089C028 2D280000 */   daddu     $a1, $zero, $zero
     /* E6AC 0089C02C 000036AE */  sw         $s6, 0x0($s1)
     /* E6B0 0089C030 B041040C */  jal        GetFirstAtomic__FP7RpClump

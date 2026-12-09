@@ -53,11 +53,7 @@ void DefinedState()
                                                                CTimeCycle::m_CurrentColours.m_nSkyBottomGreen,
                                                                CTimeCycle::m_CurrentColours.m_nSkyBottomBlue, 255));
     RwRenderStateSet(rwRENDERSTATEFOGTYPE, (void *)rwFOGTYPELINEAR);
-
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)2);
+    // the PS2's ends here (1105b0): no cull mode or alpha test states
 }
 
 void DefinedState2d()
@@ -73,11 +69,7 @@ void DefinedState2d()
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEBORDERCOLOR, (void *)RWRGBALONG(0, 0, 0, 255));
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)2);
+    // the PS2's ends here too (1106a0)
 }
 
 RpAtomic *GetFirstAtomicCallback(RpAtomic *pAtomic, void *pData)
@@ -637,24 +629,4 @@ RwTexture *RwTexDictionaryFindHashNamedTexture(RwTexDictionary *pTxd, uint32 has
     return NULL;
 }
 
-RwBool RwIm2DRenderPrimitive_BUGFIX(RwPrimitiveType primType, RwIm2DVertex *vertices, RwInt32 numVertices)
-{
-    return RwIm2DRenderPrimitive(primType, vertices, numVertices);
-}
-
-RwBool RwIm2DRenderIndexedPrimitive_BUGFIX(RwPrimitiveType primType, RwIm2DVertex *vertices, RwInt32 numVertices,
-                                           RwImVertexIndex *indices, RwInt32 numIndices)
-{
-    return RwIm2DRenderIndexedPrimitive(primType, vertices, numVertices, indices, numIndices);
-}
-
-RwBool RwIm2DRenderTriangle_BUGFIX(RwIm2DVertex *vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2,
-                                   RwInt32 vert3)
-{
-    return RwIm2DRenderTriangle(vertices, numVertices, vert1, vert2, vert3);
-}
-
-RwBool RwIm2DRenderLine_BUGFIX(RwIm2DVertex *vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2)
-{
-    return RwIm2DRenderLine(vertices, numVertices, vert1, vert2);
-}
+// (PC's RwIm2D*_BUGFIX wrappers: the PS2 has none, handy.h maps them to RenderWare's macros)

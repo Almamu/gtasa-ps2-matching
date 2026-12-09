@@ -28,7 +28,7 @@ glabel func_008924A0
     /* 4B5C 008924DC 2DA84000 */  daddu      $s5, $v0, $zero
     /* 4B60 008924E0 8800A527 */  addiu      $a1, $sp, 0x88
     /* 4B64 008924E4 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 4B68 008924E8 94CC080C */  jal        func_00233250
+    /* 4B68 008924E8 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 4B6C 008924EC 08000624 */   addiu     $a2, $zero, 0x8
     /* 4B70 008924F0 43004010 */  beqz       $v0, .L00892600
     /* 4B74 008924F4 8C00B127 */   addiu     $s1, $sp, 0x8C
@@ -40,13 +40,13 @@ glabel func_008924A0
     /* 4B88 00892508 7000A527 */  addiu      $a1, $sp, 0x70
     /* 4B8C 0089250C 18000624 */  addiu      $a2, $zero, 0x18
     /* 4B90 00892510 26106200 */  xor        $v0, $v1, $v0
-    /* 4B94 00892514 94CC080C */  jal        func_00233250
+    /* 4B94 00892514 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 4B98 00892518 0100532C */   sltiu     $s3, $v0, 0x1
     /* 4B9C 0089251C 0000228E */  lw         $v0, 0x0($s1)
     /* 4BA0 00892520 8A00053C */  lui        $a1, %hi(D_0089BC80)
     /* 4BA4 00892524 2D20A002 */  daddu      $a0, $s5, $zero
     /* 4BA8 00892528 80BCA524 */  addiu      $a1, $a1, %lo(D_0089BC80)
-    /* 4BAC 0089252C 94CC080C */  jal        func_00233250
+    /* 4BAC 0089252C 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 4BB0 00892530 E8FF4624 */   addiu     $a2, $v0, -0x18
     /* 4BB4 00892534 7000A427 */  addiu      $a0, $sp, 0x70
     /* 4BB8 00892538 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
@@ -101,7 +101,7 @@ glabel func_008924A0
   .L008925E8:
     /* 4C68 008925E8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 4C6C 008925EC 8800A527 */  addiu      $a1, $sp, 0x88
-    /* 4C70 008925F0 94CC080C */  jal        func_00233250
+    /* 4C70 008925F0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 4C74 008925F4 08000624 */   addiu     $a2, $zero, 0x8
     /* 4C78 008925F8 BFFF4014 */  bnez       $v0, .L008924F8
     /* 4C7C 008925FC 00000000 */   nop

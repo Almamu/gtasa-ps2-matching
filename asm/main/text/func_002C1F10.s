@@ -120,7 +120,7 @@ glabel func_002C1F10
     /* 1C222C 002C20AC 2D28C002 */   daddu     $a1, $s6, $zero
   .L002C20B0:
     /* 1C2230 002C20B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C2234 002C20B4 38E00C0C */  jal        func_003380E0
+    /* 1C2234 002C20B4 38E00C0C */  jal        RwStreamClose
     /* 1C2238 002C20B8 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C223C 002C20BC 8000043C */  lui        $a0, %hi(D_007FEAB0)
     /* 1C2240 002C20C0 2D280000 */  daddu      $a1, $zero, $zero
@@ -177,7 +177,7 @@ glabel func_002C1F10
     /* 1C2304 002C2184 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C2308 002C2188 0300A212 */  beq        $s5, $v0, .L002C2198
     /* 1C230C 002C218C 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 1C2310 002C2190 1828040C */  jal        func_0010A060
+    /* 1C2310 002C2190 1828040C */  jal        RemoveAnimBlockRefWithoutDelete__12CAnimManagerFi
     /* 1C2314 002C2194 00000000 */   nop
   .L002C2198:
     /* 1C2318 002C2198 0D00E012 */  beqz       $s7, .L002C21D0
@@ -210,7 +210,7 @@ glabel func_002C1F10
     /* 1C2380 002C2200 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C2384 002C2204 FF004530 */   andi      $a1, $v0, 0xFF
     /* 1C2388 002C2208 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C238C 002C220C 38E00C0C */  jal        func_003380E0
+    /* 1C238C 002C220C 38E00C0C */  jal        RwStreamClose
     /* 1C2390 002C2210 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C2394 002C2214 AC010010 */  b          .L002C28C8
     /* 1C2398 002C2218 2D100000 */   daddu     $v0, $zero, $zero
@@ -228,7 +228,7 @@ glabel func_002C1F10
     /* 1C23C4 002C2244 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C23C8 002C2248 FF004530 */   andi      $a1, $v0, 0xFF
     /* 1C23CC 002C224C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C23D0 002C2250 38E00C0C */  jal        func_003380E0
+    /* 1C23D0 002C2250 38E00C0C */  jal        RwStreamClose
     /* 1C23D4 002C2254 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C23D8 002C2258 9B010010 */  b          .L002C28C8
     /* 1C23DC 002C225C 2D100000 */   daddu     $v0, $zero, $zero
@@ -294,7 +294,7 @@ glabel func_002C1F10
     /* 1C24B4 002C2334 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C24B8 002C2338 00000000 */   nop
     /* 1C24BC 002C233C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C24C0 002C2340 38E00C0C */  jal        func_003380E0
+    /* 1C24C0 002C2340 38E00C0C */  jal        RwStreamClose
     /* 1C24C4 002C2344 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C24C8 002C2348 5F010010 */  b          .L002C28C8
     /* 1C24CC 002C234C 2D100000 */   daddu     $v0, $zero, $zero
@@ -352,7 +352,7 @@ glabel func_002C1F10
     /* 1C2590 002C2410 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C2594 002C2414 FF004530 */   andi      $a1, $v0, 0xFF
     /* 1C2598 002C2418 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C259C 002C241C 38E00C0C */  jal        func_003380E0
+    /* 1C259C 002C241C 38E00C0C */  jal        RwStreamClose
     /* 1C25A0 002C2420 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C25A4 002C2424 28010010 */  b          .L002C28C8
     /* 1C25A8 002C2428 2D100000 */   daddu     $v0, $zero, $zero
@@ -370,7 +370,7 @@ glabel func_002C1F10
     /* 1C25D4 002C2454 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C25D8 002C2458 FF004530 */   andi      $a1, $v0, 0xFF
     /* 1C25DC 002C245C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C25E0 002C2460 38E00C0C */  jal        func_003380E0
+    /* 1C25E0 002C2460 38E00C0C */  jal        RwStreamClose
     /* 1C25E4 002C2464 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C25E8 002C2468 17010010 */  b          .L002C28C8
     /* 1C25EC 002C246C 2D100000 */   daddu     $v0, $zero, $zero
@@ -403,7 +403,7 @@ glabel func_002C1F10
     /* 1C2654 002C24D4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C2658 002C24D8 FF004530 */   andi      $a1, $v0, 0xFF
     /* 1C265C 002C24DC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C2660 002C24E0 38E00C0C */  jal        func_003380E0
+    /* 1C2660 002C24E0 38E00C0C */  jal        RwStreamClose
     /* 1C2664 002C24E4 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C2668 002C24E8 F7000010 */  b          .L002C28C8
     /* 1C266C 002C24EC 2D100000 */   daddu     $v0, $zero, $zero
@@ -436,7 +436,7 @@ glabel func_002C1F10
     /* 1C26D4 002C2554 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C26D8 002C2558 FF004530 */   andi      $a1, $v0, 0xFF
     /* 1C26DC 002C255C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C26E0 002C2560 38E00C0C */  jal        func_003380E0
+    /* 1C26E0 002C2560 38E00C0C */  jal        RwStreamClose
     /* 1C26E4 002C2564 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C26E8 002C2568 D7000010 */  b          .L002C28C8
     /* 1C26EC 002C256C 2D100000 */   daddu     $v0, $zero, $zero
@@ -478,7 +478,7 @@ glabel func_002C1F10
     /* 1C2774 002C25F4 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C2778 002C25F8 00000000 */   nop
     /* 1C277C 002C25FC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C2780 002C2600 38E00C0C */  jal        func_003380E0
+    /* 1C2780 002C2600 38E00C0C */  jal        RwStreamClose
     /* 1C2784 002C2604 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C2788 002C2608 AF000010 */  b          .L002C28C8
     /* 1C278C 002C260C 2D100000 */   daddu     $v0, $zero, $zero
@@ -487,7 +487,7 @@ glabel func_002C1F10
     /* 1C2794 002C2614 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C2798 002C2618 2D202002 */  daddu      $a0, $s1, $zero
     /* 1C279C 002C261C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1C27A0 002C2620 A422040C */  jal        func_00108A90
+    /* 1C27A0 002C2620 A422040C */  jal        LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 1C27A4 002C2624 2D300000 */   daddu     $a2, $zero, $zero
     /* 1C27A8 002C2628 B421040C */  jal        CreateAnimAssocGroups__12CAnimManagerFv
     /* 1C27AC 002C262C 00000000 */   nop
@@ -527,7 +527,7 @@ glabel func_002C1F10
     /* 1C282C 002C26AC 00000000 */   nop
   .L002C26B0:
     /* 1C2830 002C26B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C2834 002C26B4 38E00C0C */  jal        func_003380E0
+    /* 1C2834 002C26B4 38E00C0C */  jal        RwStreamClose
     /* 1C2838 002C26B8 A800A527 */   addiu     $a1, $sp, 0xA8
     /* 1C283C 002C26BC E83A812A */  slti       $at, $s4, 0x3AE8
     /* 1C2840 002C26C0 45002010 */  beqz       $at, .L002C27D8

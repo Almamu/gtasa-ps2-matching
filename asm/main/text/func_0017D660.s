@@ -376,7 +376,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7DCDC 0017DB5C 01001564 */   daddiu    $s5, $zero, 0x1
     /* 7DCE0 0017DB60 06008012 */  beqz       $s4, .L0017DB7C
     /* 7DCE4 0017DB64 2DB80000 */   daddu     $s7, $zero, $zero
-    /* 7DCE8 0017DB68 4089050C */  jal        func_00162500
+    /* 7DCE8 0017DB68 4089050C */  jal        GetLightStatus__14CDamageManagerCF7eLights
     /* 7DCEC 0017DB6C E0058426 */   addiu     $a0, $s4, 0x5E0
     /* 7DCF0 0017DB70 02004014 */  bnez       $v0, .L0017DB7C
     /* 7DCF4 0017DB74 00000000 */   nop
@@ -400,7 +400,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7DD30 0017DBB0 07008012 */  beqz       $s4, .L0017DBD0
     /* 7DD34 0017DBB4 E000A0A3 */   sb        $zero, 0xE0($sp)
     /* 7DD38 0017DBB8 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 7DD3C 0017DBBC 4089050C */  jal        func_00162500
+    /* 7DD3C 0017DBBC 4089050C */  jal        GetLightStatus__14CDamageManagerCF7eLights
     /* 7DD40 0017DBC0 2D280000 */   daddu     $a1, $zero, $zero
     /* 7DD44 0017DBC4 02004014 */  bnez       $v0, .L0017DBD0
     /* 7DD48 0017DBC8 2D18C003 */   daddu     $v1, $fp, $zero
@@ -426,7 +426,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7DD88 0017DC08 07008012 */  beqz       $s4, .L0017DC28
     /* 7DD8C 0017DC0C D000A0A3 */   sb        $zero, 0xD0($sp)
     /* 7DD90 0017DC10 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 7DD94 0017DC14 4089050C */  jal        func_00162500
+    /* 7DD94 0017DC14 4089050C */  jal        GetLightStatus__14CDamageManagerCF7eLights
     /* 7DD98 0017DC18 03000524 */   addiu     $a1, $zero, 0x3
     /* 7DD9C 0017DC1C 02004014 */  bnez       $v0, .L0017DC28
     /* 7DDA0 0017DC20 2D18A002 */   daddu     $v1, $s5, $zero
@@ -453,7 +453,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7DDE8 0017DC68 07008012 */  beqz       $s4, .L0017DC88
     /* 7DDEC 0017DC6C A000A0A3 */   sb        $zero, 0xA0($sp)
     /* 7DDF0 0017DC70 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 7DDF4 0017DC74 4089050C */  jal        func_00162500
+    /* 7DDF4 0017DC74 4089050C */  jal        GetLightStatus__14CDamageManagerCF7eLights
     /* 7DDF8 0017DC78 03000524 */   addiu     $a1, $zero, 0x3
     /* 7DDFC 0017DC7C 02004014 */  bnez       $v0, .L0017DC88
     /* 7DE00 0017DC80 01000364 */   daddiu    $v1, $zero, 0x1

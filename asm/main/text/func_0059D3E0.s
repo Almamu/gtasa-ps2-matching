@@ -60,7 +60,7 @@ glabel func_0059D3E0
     /* 49D618 0059D498 21103D02 */  addu       $v0, $s1, $sp
     /* 49D61C 0059D49C 40005024 */  addiu      $s0, $v0, 0x40
   .L0059D4A0:
-    /* 49D620 0059D4A0 9458130C */  jal        func_004D6250
+    /* 49D620 0059D4A0 9458130C */  jal        GetKey__7CKeyGenFPCc
     /* 49D624 0059D4A4 4000A427 */   addiu     $a0, $sp, 0x40
     /* 49D628 0059D4A8 6500043C */  lui        $a0, %hi(D_0064A750)
     /* 49D62C 0059D4AC 2D900000 */  daddu      $s2, $zero, $zero

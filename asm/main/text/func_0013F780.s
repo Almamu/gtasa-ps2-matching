@@ -114,7 +114,7 @@ glabel func_0013F780
     /* 3FA84 0013F904 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 3FA88 0013F908 000082E4 */  swc1       $f2, 0x0($a0)
     /* 3FA8C 0013F90C 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 3FA90 0013F910 3874040C */  jal        func_0011D0E0
+    /* 3FA90 0013F910 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 3FA94 0013F914 080080E4 */   swc1      $f0, 0x8($a0)
     /* 3FA98 0013F918 09014010 */  beqz       $v0, .L0013FD40
     /* 3FA9C 0013F91C 00000000 */   nop
@@ -435,7 +435,7 @@ glabel func_0013F780
     /* 3FF68 0013FDE8 21104300 */  addu       $v0, $v0, $v1
     /* 3FF6C 0013FDEC 2D400000 */  daddu      $t0, $zero, $zero
     /* 3FF70 0013FDF0 2D480000 */  daddu      $t1, $zero, $zero
-    /* 3FF74 0013FDF4 3874040C */  jal        func_0011D0E0
+    /* 3FF74 0013FDF4 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 3FF78 0013FDF8 08004424 */   addiu     $a0, $v0, 0x8
     /* 3FF7C 0013FDFC 9800A1C7 */  lwc1       $f1, 0x98($sp)
     /* 3FF80 0013FE00 2044023C */  lui        $v0, (0x44200000 >> 16)
@@ -1526,7 +1526,7 @@ glabel func_0013F780
     /* 41014 00140E94 9800A527 */  addiu      $a1, $sp, 0x98
     /* 41018 00140E98 AC00A627 */  addiu      $a2, $sp, 0xAC
     /* 4101C 00140E9C A800A727 */  addiu      $a3, $sp, 0xA8
-    /* 41020 00140EA0 3874040C */  jal        func_0011D0E0
+    /* 41020 00140EA0 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 41024 00140EA4 2D480001 */   daddu     $t1, $t0, $zero
     /* 41028 00140EA8 59004010 */  beqz       $v0, .L00141010
     /* 4102C 00140EAC 00000000 */   nop

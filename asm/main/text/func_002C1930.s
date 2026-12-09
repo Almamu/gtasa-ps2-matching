@@ -55,9 +55,9 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1B54 002C19D4 06006216 */  bne        $s3, $v0, .L002C19F0
     /* 1C1B58 002C19D8 00000000 */   nop
     /* 1C1B5C 002C19DC 000083AC */  sw         $v1, 0x0($a0)
-    /* 1C1B60 002C19E0 280D828F */  lw         $v0, %gp_rel(D_0066BF18)($gp)
+    /* 1C1B60 002C19E0 280D828F */  lw         $v0, %gp_rel(ms_numPedsLoaded__10CStreaming)($gp)
     /* 1C1B64 002C19E4 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 1C1B68 002C19E8 280D82AF */  sw         $v0, %gp_rel(D_0066BF18)($gp)
+    /* 1C1B68 002C19E8 280D82AF */  sw         $v0, %gp_rel(ms_numPedsLoaded__10CStreaming)($gp)
     /* 1C1B6C 002C19EC 00000000 */  nop
   .L002C19F0:
     /* 1C1B70 002C19F0 0100A524 */  addiu      $a1, $a1, 0x1

@@ -494,7 +494,7 @@ glabel func_00146610
     /* 46EB4 00146D34 2D980000 */   daddu     $s3, $zero, $zero
   .L00146D38:
     /* 46EB8 00146D38 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 46EBC 00146D3C 4089050C */  jal        func_00162500
+    /* 46EBC 00146D3C 4089050C */  jal        GetLightStatus__14CDamageManagerCF7eLights
     /* 46EC0 00146D40 2D286002 */   daddu     $a1, $s3, $zero
     /* 46EC4 00146D44 80181300 */  sll        $v1, $s3, 2
     /* 46EC8 00146D48 21187D00 */  addu       $v1, $v1, $sp
@@ -1358,7 +1358,7 @@ glabel func_00146610
     /* 47B34 001479B4 01000324 */  addiu      $v1, $zero, 0x1
     /* 47B38 001479B8 0D008310 */  beq        $a0, $v1, .L001479F0
     /* 47B3C 001479BC E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 47B40 001479C0 4089050C */  jal        func_00162500
+    /* 47B40 001479C0 4089050C */  jal        GetLightStatus__14CDamageManagerCF7eLights
     /* 47B44 001479C4 2D280002 */   daddu     $a1, $s0, $zero
     /* 47B48 001479C8 01000324 */  addiu      $v1, $zero, 0x1
     /* 47B4C 001479CC 08004314 */  bne        $v0, $v1, .L001479F0

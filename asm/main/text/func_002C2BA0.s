@@ -147,7 +147,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2F28 002C2DA8 00000000 */   nop
     /* 1C2F2C 002C2DAC 00000000 */  nop
   .L002C2DB0:
-    /* 1C2F30 002C2DB0 D8150B0C */  jal        func_002C5760
+    /* 1C2F30 002C2DB0 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 1C2F34 002C2DB4 C0221500 */   sll       $a0, $s5, 11
   .L002C2DB8:
     /* 1C2F38 002C2DB8 4000638E */  lw         $v1, 0x40($s3)

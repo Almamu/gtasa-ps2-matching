@@ -105,7 +105,7 @@ glabel func_001F87D0
     /* F8AB0 001F8930 100060C6 */  lwc1       $f0, 0x10($s3)
     /* F8AB4 001F8934 0000C0E6 */  swc1       $f0, 0x0($s6)
     /* F8AB8 001F8938 140060C6 */  lwc1       $f0, 0x14($s3)
-    /* F8ABC 001F893C 60C80A0C */  jal        func_002B2180
+    /* F8ABC 001F893C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* F8AC0 001F8940 0000E0E6 */   swc1      $f0, 0x0($s7)
     /* F8AC4 001F8944 46000010 */  b          .L001F8A60
     /* F8AC8 001F8948 00000000 */   nop
@@ -127,7 +127,7 @@ glabel func_001F87D0
     /* F8B04 001F8984 000040E4 */  swc1       $f0, 0x0($v0)
     /* F8B08 001F8988 06006286 */  lh         $v0, 0x6($s3)
     /* F8B0C 001F898C 80100200 */  sll        $v0, $v0, 2
-    /* F8B10 001F8990 94C20A0C */  jal        func_002B0A50
+    /* F8B10 001F8990 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* F8B14 001F8994 21206200 */   addu      $a0, $v1, $v0
     /* F8B18 001F8998 31000010 */  b          .L001F8A60
     /* F8B1C 001F899C 00000000 */   nop
@@ -178,7 +178,7 @@ glabel func_001F87D0
     /* F8BCC 001F8A4C 00841546 */  add.s      $f16, $f16, $f21
     /* F8BD0 001F8A50 80941546 */  add.s      $f18, $f18, $f21
     /* F8BD4 001F8A54 408C1446 */  add.s      $f17, $f17, $f20
-    /* F8BD8 001F8A58 B0C20A0C */  jal        func_002B0AC0
+    /* F8BD8 001F8A58 B0C20A0C */  jal        Draw__9CSprite2dFffffffffRC5CRGBA
     /* F8BDC 001F8A5C C09C1446 */   add.s     $f19, $f19, $f20
   jlabel .L001F8A60
     /* F8BE0 001F8A60 01008326 */  addiu      $v1, $s4, 0x1

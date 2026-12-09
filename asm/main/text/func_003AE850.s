@@ -255,7 +255,7 @@ glabel func_003AE850
     /* 2AED4C 003AEBCC 34A00046 */  c.lt.s     $f20, $f0
     /* 2AED50 003AEBD0 AD000045 */  bc1f       .L003AEE88
     /* 2AED54 003AEBD4 00000000 */   nop
-    /* 2AED58 003AEBD8 2C41040C */  jal        func_001104B0
+    /* 2AED58 003AEBD8 2C41040C */  jal        DefinedState__Fv
     /* 2AED5C 003AEBDC 00000000 */   nop
     /* 2AED60 003AEBE0 8C42023C */  lui        $v0, (0x428C0000 >> 16)
     /* 2AED64 003AEBE4 00008244 */  mtc1       $v0, $f0

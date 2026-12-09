@@ -21,7 +21,7 @@ glabel func_0023E510
     /* 13E6B0 0023E530 04004011 */  beqz       $t2, .L0023E544
     /* 13E6B4 0023E534 2D80C000 */   daddu     $s0, $a2, $zero
     /* 13E6B8 0023E538 2D280001 */  daddu      $a1, $t0, $zero
-    /* 13E6BC 0023E53C 60C80A0C */  jal        func_002B2180
+    /* 13E6BC 0023E53C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 13E6C0 0023E540 2D202002 */   daddu     $a0, $s1, $zero
   .L0023E544:
     /* 13E6C4 0023E544 39000012 */  beqz       $s0, .L0023E62C

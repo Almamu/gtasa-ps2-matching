@@ -266,7 +266,7 @@ glabel func_00518BC0
     /* 419128 00518FA8 01C30046 */  sub.s      $f12, $f24, $f0
     /* 41912C 00518FAC 86AB0046 */  mov.s      $f14, $f21
     /* 419130 00518FB0 C6A30046 */  mov.s      $f15, $f20
-    /* 419134 00518FB4 504B140C */  jal        func_00512D40
+    /* 419134 00518FB4 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 419138 00518FB8 5D0B1446 */   msub.s    $f13, $f1, $f20
     /* 41913C 00518FBC 0100B526 */  addiu      $s5, $s5, 0x1
   .L00518FC0:
@@ -337,7 +337,7 @@ glabel func_00518BC0
     /* 41923C 005190BC 01C30046 */  sub.s      $f12, $f24, $f0
     /* 419240 005190C0 86AB0046 */  mov.s      $f14, $f21
     /* 419244 005190C4 C6A30046 */  mov.s      $f15, $f20
-    /* 419248 005190C8 504B140C */  jal        func_00512D40
+    /* 419248 005190C8 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 41924C 005190CC 5D0B1446 */   msub.s    $f13, $f1, $f20
     /* 419250 005190D0 0100B526 */  addiu      $s5, $s5, 0x1
     /* 419254 005190D4 00000000 */  nop

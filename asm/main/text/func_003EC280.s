@@ -19,7 +19,7 @@ glabel func_003EC280
     /* 2EC418 003EC298 05004010 */  beqz       $v0, .L003EC2B0
     /* 2EC41C 003EC29C 00000000 */   nop
     /* 2EC420 003EC2A0 1400058E */  lw         $a1, 0x14($s0)
-    /* 2EC424 003EC2A4 F4A90F0C */  jal        func_003EA7D0
+    /* 2EC424 003EC2A4 F4A90F0C */  jal        __ct__25CEventGotKnockedOverByCarFP8CVehicle
     /* 2EC428 003EC2A8 2D204000 */   daddu     $a0, $v0, $zero
     /* 2EC42C 003EC2AC 00000000 */  nop
   .L003EC2B0:

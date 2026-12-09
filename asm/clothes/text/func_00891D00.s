@@ -42,7 +42,7 @@ glabel func_00891D00
     /* 43F0 00891D70 88F68527 */  addiu      $a1, $gp, %gp_rel(D_0066A878)
     /* 43F4 00891D74 12006294 */  lhu        $v0, 0x12($v1)
     /* 43F8 00891D78 00024234 */  ori        $v0, $v0, 0x200
-    /* 43FC 00891D7C C858130C */  jal        func_004D6320
+    /* 43FC 00891D7C C858130C */  jal        AppendStringToKey__7CKeyGenFUiPCc
     /* 4400 00891D80 120062A4 */   sh        $v0, 0x12($v1)
     /* 4404 00891D84 8A00043C */  lui        $a0, %hi(D_00898D90)
     /* 4408 00891D88 2D284000 */  daddu      $a1, $v0, $zero
@@ -69,7 +69,7 @@ glabel func_00891D00
     /* 445C 00891DDC 90F68527 */  addiu      $a1, $gp, %gp_rel(D_0066A880)
     /* 4460 00891DE0 12006294 */  lhu        $v0, 0x12($v1)
     /* 4464 00891DE4 00024234 */  ori        $v0, $v0, 0x200
-    /* 4468 00891DE8 C858130C */  jal        func_004D6320
+    /* 4468 00891DE8 C858130C */  jal        AppendStringToKey__7CKeyGenFUiPCc
     /* 446C 00891DEC 120062A4 */   sh        $v0, 0x12($v1)
     /* 4470 00891DF0 8A00043C */  lui        $a0, %hi(D_00898D90)
     /* 4474 00891DF4 2D284000 */  daddu      $a1, $v0, $zero

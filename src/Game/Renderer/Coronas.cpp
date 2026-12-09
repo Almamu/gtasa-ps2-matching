@@ -564,8 +564,9 @@ void CCoronas::RenderReflections()
 
                                     Intensity *= CWeather::WetRoads;
 
-                                    ReflBrightness = (Intensity * (CORONA_REFLECTION_MAX_HEIGHT - HeightAboveRoad) *
-                                                      CORONA_REFLECTION_BRIGHTNESS) /
+                                    // the brightness first on the PS2 (2983c0)
+                                    ReflBrightness = (CORONA_REFLECTION_BRIGHTNESS * Intensity *
+                                                      (CORONA_REFLECTION_MAX_HEIGHT - HeightAboveRoad)) /
                                                      CORONA_REFLECTION_MAX_HEIGHT;
 
                                     CSprite::RenderBufferedOneXLUSprite(

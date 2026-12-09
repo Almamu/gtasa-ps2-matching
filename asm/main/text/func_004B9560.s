@@ -313,7 +313,7 @@ glabel func_004B9560
     /* 3B9B54 004B99D4 00300546 */  add.s      $f0, $f6, $f5
     /* 3B9B58 004B99D8 80200346 */  add.s      $f2, $f4, $f3
     /* 3B9B5C 004B99DC C400A2E7 */  swc1       $f2, 0xC4($sp)
-    /* 3B9B60 004B99E0 4CE7120C */  jal        func_004B9D30
+    /* 3B9B60 004B99E0 4CE7120C */  jal        CreateNumberOfBirds__6CBirdsF7CVector7CVectoriib
     /* 3B9B64 004B99E4 C000A0E7 */   swc1      $f0, 0xC0($sp)
   .L004B99E8:
     /* 3B9B68 004B99E8 4809868F */  lw         $a2, %gp_rel(m_FrameCounter__6CTimer)($gp)

@@ -43,7 +43,7 @@ glabel func_005928A0
     /* 492A98 00592918 2000A527 */  addiu      $a1, $sp, 0x20
     /* 492A9C 0059291C 3C00A627 */  addiu      $a2, $sp, 0x3C
     /* 492AA0 00592920 80180300 */  sll        $v1, $v1, 2
-    /* 492AA4 00592924 94C20A0C */  jal        func_002B0A50
+    /* 492AA4 00592924 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 492AA8 00592928 21204300 */   addu      $a0, $v0, $v1
     /* 492AAC 0059292C 3E000010 */  b          .L00592A28
     /* 492AB0 00592930 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_005928A0
     /* 492AFC 0059297C 80D14224 */  addiu      $v0, $v0, %lo(D_0088D180)
     /* 492B00 00592980 3C00A627 */  addiu      $a2, $sp, 0x3C
     /* 492B04 00592984 80180300 */  sll        $v1, $v1, 2
-    /* 492B08 00592988 94C20A0C */  jal        func_002B0A50
+    /* 492B08 00592988 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 492B0C 0059298C 21204300 */   addu      $a0, $v0, $v1
     /* 492B10 00592990 C4198393 */  lbu        $v1, %gp_rel(D_0066CBB4)($gp)
     /* 492B14 00592994 04006014 */  bnez       $v1, .L005929A8
@@ -95,7 +95,7 @@ glabel func_005928A0
     /* 492B54 005929D4 000002A2 */  sb         $v0, 0x0($s0)
   .L005929D8:
     /* 492B58 005929D8 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 492B5C 005929DC 60C80A0C */  jal        func_002B2180
+    /* 492B5C 005929DC 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 492B60 005929E0 3C00A527 */   addiu     $a1, $sp, 0x3C
     /* 492B64 005929E4 10000010 */  b          .L00592A28
     /* 492B68 005929E8 00000000 */   nop
@@ -112,7 +112,7 @@ glabel func_005928A0
     /* 492B90 00592A10 A0DB838F */  lw         $v1, %gp_rel(D_00668D90)($gp)
     /* 492B94 00592A14 FFFF6324 */  addiu      $v1, $v1, -0x1
     /* 492B98 00592A18 80180300 */  sll        $v1, $v1, 2
-    /* 492B9C 00592A1C 94C20A0C */  jal        func_002B0A50
+    /* 492B9C 00592A1C 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 492BA0 00592A20 21204300 */   addu      $a0, $v0, $v1
     /* 492BA4 00592A24 00000000 */  nop
   .L00592A28:

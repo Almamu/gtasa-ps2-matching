@@ -420,7 +420,7 @@ glabel func_005238D0
     /* 424030 00523EB0 B404048E */   lw        $a0, 0x4B4($s0)
     /* 424034 00523EB4 2001A427 */  addiu      $a0, $sp, 0x120
     /* 424038 00523EB8 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 42403C 00523EBC 289B0F0C */  jal        func_003E6CA0
+    /* 42403C 00523EBC 289B0F0C */  jal        __dt__15CEventAttractorFv
     /* 424040 00523EC0 01001024 */   addiu     $s0, $zero, 0x1
     /* 424044 00523EC4 42060010 */  b          .L005257D0
     /* 424048 00523EC8 2D100002 */   daddu     $v0, $s0, $zero

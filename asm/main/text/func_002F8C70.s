@@ -104,7 +104,7 @@ glabel Render__11CCheckpointFv
     /* 1F8F54 002F8DD4 3801A627 */  addiu      $a2, $sp, 0x138
     /* 1F8F58 002F8DD8 3401A727 */  addiu      $a3, $sp, 0x134
     /* 1F8F5C 002F8DDC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1F8F60 002F8DE0 3874040C */  jal        func_0011D0E0
+    /* 1F8F60 002F8DE0 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1F8F64 002F8DE4 01000924 */   addiu     $t1, $zero, 0x1
     /* 1F8F68 002F8DE8 21004010 */  beqz       $v0, .L002F8E70
     /* 1F8F6C 002F8DEC 00000000 */   nop

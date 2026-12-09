@@ -119,7 +119,7 @@ glabel func_001F57C0
   .L001F5960:
     /* F5AE0 001F5960 8900043C */  lui        $a0, %hi(AudioEngine)
     /* F5AE4 001F5964 FF000532 */  andi       $a1, $s0, 0xFF
-    /* F5AE8 001F5968 D805160C */  jal        func_00581760
+    /* F5AE8 001F5968 D805160C */  jal        ClearMissionAudio__12CAudioEngineFUc
     /* F5AEC 001F596C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* F5AF0 001F5970 01000226 */  addiu      $v0, $s0, 0x1
     /* F5AF4 001F5974 FFFF5030 */  andi       $s0, $v0, 0xFFFF
@@ -230,7 +230,7 @@ glabel func_001F57C0
     /* F5C94 001F5B14 2CB00B0C */  jal        EnablePedSpeech__4CPedFv
     /* F5C98 001F5B18 D096248C */   lw        $a0, %lo(Players__6CWorld)($at)
     /* F5C9C 001F5B1C 7100013C */  lui        $at, %hi(Players__6CWorld)
-    /* F5CA0 001F5B20 34B00B0C */  jal        func_002EC0D0
+    /* F5CA0 001F5B20 34B00B0C */  jal        EnablePedSpeechForScriptSpeech__4CPedFv
     /* F5CA4 001F5B24 D096248C */   lw        $a0, %lo(Players__6CWorld)($at)
     /* F5CA8 001F5B28 D823090C */  jal        GetPad__4CPadFi
     /* F5CAC 001F5B2C 2D200000 */   daddu     $a0, $zero, $zero
@@ -346,7 +346,7 @@ glabel func_001F57C0
     /* F5E5C 001F5CDC 0000428C */  lw         $v0, 0x0($v0)
     /* F5E60 001F5CE0 03004014 */  bnez       $v0, .L001F5CF0
     /* F5E64 001F5CE4 7000043C */   lui       $a0, %hi(TheCamera)
-    /* F5E68 001F5CE8 CC7F080C */  jal        func_0021FF30
+    /* F5E68 001F5CE8 CC7F080C */  jal        Restore__7CCameraFv
     /* F5E6C 001F5CEC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L001F5CF0:
     /* F5E70 001F5CF0 0000028E */  lw         $v0, 0x0($s0)

@@ -190,7 +190,7 @@ void CVisibilityPlugins::Initialise()
     m_alphaReallyDrawLastList.GetFirst()->item.dist = 0.0f;
     m_alphaReallyDrawLastList.GetLast()->item.dist = 100000000.0f;
 
-    ms_weaponPedsForPC.Init(100);
+    // no ms_weaponPedsForPC list on the PS2 (2909d0 ends with m_alphaReallyDrawLastList)
 }
 
 void CVisibilityPlugins::Shutdown()

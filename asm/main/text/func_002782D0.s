@@ -2425,7 +2425,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A7EC 0027A66C C00C8293 */  lbu        $v0, %gp_rel(bScriptsForceRain__8CWeather)($gp)
     /* 17A7F0 0027A670 19004014 */  bnez       $v0, .L0027A6D8
     /* 17A7F4 0027A674 00000000 */   nop
-    /* 17A7F8 0027A678 301E0C0C */  jal        func_003078C0
+    /* 17A7F8 0027A678 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 17A7FC 0027A67C 00000000 */   nop
     /* 17A800 0027A680 09004014 */  bnez       $v0, .L0027A6A8
     /* 17A804 0027A684 00000000 */   nop

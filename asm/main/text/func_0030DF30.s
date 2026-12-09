@@ -1603,7 +1603,7 @@ glabel func_0030DF30
     /* 20F7E4 0030F664 B4E0278C */  lw         $a3, %lo(D_006FE0B4)($at)
     /* 20F7E8 0030F668 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 20F7EC 0030F66C B8E0288C */  lw         $t0, %lo(D_006FE0B8)($at)
-    /* 20F7F0 0030F670 A8BF0C0C */  jal        ThisIsAValidRandomPed__14CRunningScriptFUiiii
+    /* 20F7F0 0030F670 A8BF0C0C */  jal        func_0032FEA0
     /* 20F7F4 0030F674 2D200002 */   daddu     $a0, $s0, $zero
     /* 20F7F8 0030F678 3F004010 */  beqz       $v0, .L0030F778
     /* 20F7FC 0030F67C 2D206002 */   daddu     $a0, $s3, $zero

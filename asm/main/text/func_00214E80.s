@@ -170,7 +170,7 @@ glabel func_00214E80
   .L002150D0:
     /* 115250 002150D0 0800A010 */  beqz       $a1, .L002150F4
     /* 115254 002150D4 00000000 */   nop
-    /* 115258 002150D8 CC7F080C */  jal        func_0021FF30
+    /* 115258 002150D8 CC7F080C */  jal        Restore__7CCameraFv
     /* 11525C 002150DC 2D208002 */   daddu     $a0, $s4, $zero
     /* 115260 002150E0 01000224 */  addiu      $v0, $zero, 0x1
     /* 115264 002150E4 2D208002 */  daddu      $a0, $s4, $zero

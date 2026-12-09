@@ -56,7 +56,7 @@ glabel func_004DAE00
     /* 3DB018 004DAE98 0400C2AC */  sw         $v0, 0x4($a2)
     /* 3DB01C 004DAE9C 00000000 */  nop
   .L004DAEA0:
-    /* 3DB020 004DAEA0 E09D090C */  jal        func_00267780
+    /* 3DB020 004DAEA0 E09D090C */  jal        __dl__18CPtrNodeSingleLinkFPv
     /* 3DB024 004DAEA4 00000000 */   nop
     /* 3DB028 004DAEA8 05000010 */  b          .L004DAEC0
     /* 3DB02C 004DAEAC 00000000 */   nop

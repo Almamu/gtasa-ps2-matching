@@ -134,7 +134,7 @@ glabel func_00246140
     /* 146480 00246300 1000A427 */  addiu      $a0, $sp, 0x10
     /* 146484 00246304 0000A0AC */  sw         $zero, 0x0($a1)
     /* 146488 00246308 2C00A527 */  addiu      $a1, $sp, 0x2C
-    /* 14648C 0024630C 60C80A0C */  jal        func_002B2180
+    /* 14648C 0024630C 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 146490 00246310 0000C2AC */   sw        $v0, 0x0($a2)
     /* 146494 00246314 00000000 */  nop
   .L00246318:

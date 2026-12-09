@@ -28,7 +28,7 @@ glabel func_00100250
     /* 40C 0010028C 2D284000 */  daddu      $a1, $v0, $zero
     /* 410 00100290 2D300002 */  daddu      $a2, $s0, $zero
     /* 414 00100294 80CD8424 */  addiu      $a0, $a0, %lo(D_0066CD80)
-    /* 418 00100298 5433040C */  jal        func_0010CD50
+    /* 418 00100298 5433040C */  jal        Init__11CMemoryHeapFPvUib
     /* 41C 0010029C 2D380000 */   daddu     $a3, $zero, $zero
     /* 420 001002A0 01000224 */  addiu      $v0, $zero, 0x1
     /* 424 001002A4 4000A427 */  addiu      $a0, $sp, 0x40
@@ -52,11 +52,11 @@ glabel func_00100250
     /* 46C 001002EC 2300023C */  lui        $v0, (0x23F000 >> 16)
     /* 470 001002F0 D0CD8424 */  addiu      $a0, $a0, %lo(D_0066CDD0)
     /* 474 001002F4 01000724 */  addiu      $a3, $zero, 0x1
-    /* 478 001002F8 5433040C */  jal        func_0010CD50
+    /* 478 001002F8 5433040C */  jal        Init__11CMemoryHeapFPvUib
     /* 47C 001002FC 00F04634 */   ori       $a2, $v0, (0x23F000 & 0xFFFF)
     /* 480 00100300 5404040C */  jal        func_00101150
     /* 484 00100304 20000424 */   addiu     $a0, $zero, 0x20
-    /* 488 00100308 3003040C */  jal        func_00100CC0
+    /* 488 00100308 3003040C */  jal        InitScratchPad__10CMemoryMgrFv
     /* 48C 0010030C 00000000 */   nop
     /* 490 00100310 1000BFDF */  ld         $ra, 0x10($sp)
     /* 494 00100314 0000B07B */  lq         $s0, 0x0($sp)

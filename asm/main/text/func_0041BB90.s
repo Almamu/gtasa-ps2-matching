@@ -54,7 +54,7 @@ glabel func_0041BB90
     /* 31BDB0 0041BC30 F3002010 */  beqz       $at, .L0041C000
     /* 31BDB4 0041BC34 00000000 */   nop
     /* 31BDB8 0041BC38 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 31BDBC 0041BC3C D8E5110C */  jal        func_00479760
+    /* 31BDBC 0041BC3C D8E5110C */  jal        GetClosestPedInRange__11CPedScannerCFv
     /* 31BDC0 0041BC40 24014424 */   addiu     $a0, $v0, 0x124
     /* 31BDC4 0041BC44 2D904000 */  daddu      $s2, $v0, $zero
     /* 31BDC8 0041BC48 D240150C */  jal        rand

@@ -54,12 +54,12 @@ glabel func_001F1E40
     /* F2060 001F1EE0 2D804000 */  daddu      $s0, $v0, $zero
     /* F2064 001F1EE4 10048527 */  addiu      $a1, $gp, %gp_rel(D_0066B600)
     /* F2068 001F1EE8 2D200002 */  daddu      $a0, $s0, $zero
-    /* F206C 001F1EEC 94CC080C */  jal        func_00233250
+    /* F206C 001F1EEC 94CC080C */  jal        Read__8CFileMgrFiPci
     /* F2070 001F1EF0 04000624 */   addiu     $a2, $zero, 0x4
     /* F2074 001F1EF4 6B00053C */  lui        $a1, %hi(D_006AC4C0)
     /* F2078 001F1EF8 2D200002 */  daddu      $a0, $s0, $zero
     /* F207C 001F1EFC C0C4A524 */  addiu      $a1, $a1, %lo(D_006AC4C0)
-    /* F2080 001F1F00 94CC080C */  jal        func_00233250
+    /* F2080 001F1F00 94CC080C */  jal        Read__8CFileMgrFiPci
     /* F2084 001F1F04 14050624 */   addiu     $a2, $zero, 0x514
     /* F2088 001F1F08 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* F208C 001F1F0C 2D200002 */   daddu     $a0, $s0, $zero

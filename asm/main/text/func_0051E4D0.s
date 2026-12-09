@@ -1123,7 +1123,7 @@ glabel func_0051E4D0
     /* 41F6B0 0051F530 5000A427 */  addiu      $a0, $sp, 0x50
     /* 41F6B4 0051F534 608F090C */  jal        FindPlayerCoors__Fi
     /* 41F6B8 0051F538 FFFF0524 */   addiu     $a1, $zero, -0x1
-    /* 41F6BC 0051F53C 202D0B0C */  jal        func_002CB480
+    /* 41F6BC 0051F53C 202D0B0C */  jal        StreamZoneModels_Gangs__10CStreamingFRC7CVector
     /* 41F6C0 0051F540 5000A427 */   addiu     $a0, $sp, 0x50
     /* 41F6C4 0051F544 01000324 */  addiu      $v1, $zero, 0x1
     /* 41F6C8 0051F548 03000010 */  b          .L0051F558

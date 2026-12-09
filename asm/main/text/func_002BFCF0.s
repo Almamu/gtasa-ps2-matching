@@ -19,7 +19,7 @@ glabel func_002BFCF0
     /* 1BFE88 002BFD08 0000B07F */   sq        $s0, 0x0($sp)
     /* 1BFE8C 002BFD0C 40100B0C */  jal        FlushRequestList__10CStreamingFv
     /* 1BFE90 002BFD10 00000000 */   nop
-    /* 1BFE94 002BFD14 84110B0C */  jal        func_002C4610
+    /* 1BFE94 002BFD14 84110B0C */  jal        DeleteAllRwObjects__10CStreamingFv
     /* 1BFE98 002BFD18 00000000 */   nop
     /* 1BFE9C 002BFD1C 30140B0C */  jal        func_002C50C0
     /* 1BFEA0 002BFD20 00000000 */   nop

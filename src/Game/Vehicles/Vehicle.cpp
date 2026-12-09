@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #pragma auto_inline on
 #include "../Objects/Object.h"
 // ahead of Vehicle.h, which brings in handlingMgr.h, as the original's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first

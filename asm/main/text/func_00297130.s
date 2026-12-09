@@ -159,7 +159,7 @@ glabel func_00297130
     /* 1974D8 00297358 5001A527 */  addiu      $a1, $sp, 0x150
     /* 1974DC 0029735C 6C01A627 */  addiu      $a2, $sp, 0x16C
     /* 1974E0 00297360 6801A727 */  addiu      $a3, $sp, 0x168
-    /* 1974E4 00297364 3874040C */  jal        func_0011D0E0
+    /* 1974E4 00297364 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1974E8 00297368 2D480001 */   daddu     $t1, $t0, $zero
     /* 1974EC 0029736C C2024010 */  beqz       $v0, .L00297E78
     /* 1974F0 00297370 00000000 */   nop
@@ -365,7 +365,7 @@ glabel func_00297130
     /* 1977E0 00297660 3801A227 */  addiu      $v0, $sp, 0x138
     /* 1977E4 00297664 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1977E8 00297668 01000346 */  sub.s      $f0, $f0, $f3
-    /* 1977EC 0029766C A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 1977EC 0029766C A8130F0C */  jal        func_003C4EA0
     /* 1977F0 00297670 000040E4 */   swc1      $f0, 0x0($v0)
     /* 1977F4 00297674 140020C6 */  lwc1       $f0, 0x14($s1)
     /* 1977F8 00297678 FFFF0232 */  andi       $v0, $s0, 0xFFFF
@@ -643,7 +643,7 @@ glabel func_00297130
     /* 197BD4 00297A54 00000000 */  nop
     /* 197BD8 00297A58 09F84000 */  jalr       $v0
     /* 197BDC 00297A5C 00000000 */   nop
-    /* 197BE0 00297A60 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 197BE0 00297A60 A8130F0C */  jal        func_003C4EA0
     /* 197BE4 00297A64 00000000 */   nop
     /* 197BE8 00297A68 10004286 */  lh         $v0, 0x10($s2)
     /* 197BEC 00297A6C 66004010 */  beqz       $v0, .L00297C08

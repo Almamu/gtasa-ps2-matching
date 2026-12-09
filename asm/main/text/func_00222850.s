@@ -2709,7 +2709,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1251C0 00225040 23104300 */  subu       $v0, $v0, $v1
     /* 1251C4 00225044 C0100200 */  sll        $v0, $v0, 3
     /* 1251C8 00225048 21108202 */  addu       $v0, $s4, $v0
-    /* 1251CC 0022504C 58AE080C */  jal        func_0022B960
+    /* 1251CC 0022504C 58AE080C */  jal        Process_DW_PlaneCam1__4CCamFb
     /* 1251D0 00225050 74014424 */   addiu     $a0, $v0, 0x174
     /* 1251D4 00225054 11004010 */  beqz       $v0, .L0022509C
     /* 1251D8 00225058 FFFF0424 */   addiu     $a0, $zero, -0x1

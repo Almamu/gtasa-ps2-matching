@@ -79,7 +79,7 @@ glabel func_00105340
     /* 55B0 00105430 8000A527 */  addiu      $a1, $sp, 0x80
     /* 55B4 00105434 00008244 */  mtc1       $v0, $f0
     /* 55B8 00105438 6000A627 */  addiu      $a2, $sp, 0x60
-    /* 55BC 0010543C 141A040C */  jal        func_00106850
+    /* 55BC 0010543C 141A040C */  jal        UpdateCompressed__14CAnimBlendNodeFR7CVectorR11CQuaternionf
     /* 55C0 00105440 01031546 */   sub.s     $f12, $f0, $f21
     /* 55C4 00105444 0000038E */  lw         $v1, 0x0($s0)
     /* 55C8 00105448 1000638C */  lw         $v1, 0x10($v1)

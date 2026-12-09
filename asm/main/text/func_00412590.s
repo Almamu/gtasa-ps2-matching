@@ -113,7 +113,7 @@ glabel func_00412590
     /* 312888 00412708 00080046 */  add.s      $f0, $f1, $f0
     /* 31288C 0041270C 7800A4E7 */  swc1       $f4, 0x78($sp)
     /* 312890 00412710 7400A2E7 */  swc1       $f2, 0x74($sp)
-    /* 312894 00412714 A46A080C */  jal        func_0021AA90
+    /* 312894 00412714 A46A080C */  jal        Find3rdPersonCamTargetVector__7CCameraFf7CVectorR7CVectorR7CVector
     /* 312898 00412718 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 31289C 0041271C 52000010 */  b          .L00412868
     /* 3128A0 00412720 2D200002 */   daddu     $a0, $s0, $zero

@@ -54,7 +54,7 @@ glabel func_0022C980
     /* 12CBA4 0022CA24 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 12CBA8 0022CA28 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 12CBAC 0022CA2C B4000CC6 */  lwc1       $f12, 0xB4($s0)
-    /* 12CBB0 0022CA30 0051080C */  jal        func_00214400
+    /* 12CBB0 0022CA30 0051080C */  jal        AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
     /* 12CBB4 0022CA34 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 12CBB8 0022CA38 380001C6 */  lwc1       $f1, 0x38($s0)
     /* 12CBBC 0022CA3C 2D200002 */  daddu      $a0, $s0, $zero

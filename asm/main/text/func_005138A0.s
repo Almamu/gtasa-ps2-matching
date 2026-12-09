@@ -170,7 +170,7 @@ glabel func_005138A0
     /* 413C7C 00513AFC 00000000 */  nop
     /* 413C80 00513B00 A00B8046 */  cvt.s.w    $f14, $f1
     /* 413C84 00513B04 E0038046 */  cvt.s.w    $f15, $f0
-    /* 413C88 00513B08 504B140C */  jal        func_00512D40
+    /* 413C88 00513B08 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 413C8C 00513B0C 46630046 */   mov.s     $f13, $f12
     /* 413C90 00513B10 8700013C */  lui        $at, %hi(D_0086A200)
     /* 413C94 00513B14 0000028E */  lw         $v0, 0x0($s0)

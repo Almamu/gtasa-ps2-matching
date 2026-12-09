@@ -65,7 +65,7 @@ glabel func_00235C80
     /* 135ECC 00235D4C 14014424 */  addiu      $a0, $v0, 0x114
     /* 135ED0 00235D50 46AB0046 */  mov.s      $f13, $f21
     /* 135ED4 00235D54 86A30046 */  mov.s      $f14, $f20
-    /* 135ED8 00235D58 70C20A0C */  jal        func_002B09C0
+    /* 135ED8 00235D58 70C20A0C */  jal        Draw__9CSprite2dFffffRC5CRGBA
     /* 135EDC 00235D5C C6030046 */   mov.s     $f15, $f0
     /* 135EE0 00235D60 01000326 */  addiu      $v1, $s0, 0x1
   .L00235D64:
@@ -118,7 +118,7 @@ glabel func_00235C80
     /* 135F9C 00235E1C C6030046 */  mov.s      $f15, $f0
     /* 135FA0 00235E20 80100200 */  sll        $v0, $v0, 2
     /* 135FA4 00235E24 21102202 */  addu       $v0, $s1, $v0
-    /* 135FA8 00235E28 70C20A0C */  jal        func_002B09C0
+    /* 135FA8 00235E28 70C20A0C */  jal        Draw__9CSprite2dFffffRC5CRGBA
     /* 135FAC 00235E2C 14014424 */   addiu     $a0, $v0, 0x114
   .L00235E30:
     /* 135FB0 00235E30 4000BFDF */  ld         $ra, 0x40($sp)

@@ -160,7 +160,7 @@ glabel func_00171840
     /* 71BFC 00171A7C C4890F0C */  jal        __dt__12CEventDamageFv
     /* 71C00 00171A80 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 71C04 00171A84 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 71C08 00171A88 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 71C08 00171A88 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 71C0C 00171A8C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 71C10 00171A90 16000010 */  b          .L00171AEC
     /* 71C14 00171A94 00000000 */   nop

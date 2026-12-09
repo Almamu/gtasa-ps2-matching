@@ -68,7 +68,7 @@ glabel func_00426740
     /* 326994 00426814 0C00658E */  lw         $a1, 0xC($s3)
     /* 326998 00426818 6000A427 */  addiu      $a0, $sp, 0x60
     /* 32699C 0042681C 1400668E */  lw         $a2, 0x14($s3)
-    /* 3269A0 00426820 44DB100C */  jal        func_00436D10
+    /* 3269A0 00426820 44DB100C */  jal        __ct__34CTaskSimpleCarCloseDoorFromOutsideFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 3269A4 00426824 2D380000 */   daddu     $a3, $zero, $zero
     /* 3269A8 00426828 2D284002 */  daddu      $a1, $s2, $zero
     /* 3269AC 0042682C 2D302002 */  daddu      $a2, $s1, $zero

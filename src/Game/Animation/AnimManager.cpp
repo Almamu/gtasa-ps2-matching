@@ -928,12 +928,10 @@ void CAnimManager::LoadAnimFile(RwStream *pStream, bool bLoadCompressed,
 
 void CAnimManager::LoadAnimFile(const char *pShortName)
 {
-    char pFilename[260];
     RwStream *pStream;
 
-    sprintf(pFilename, "%s", pShortName);
-
-    pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, pFilename);
+    // the name opened as it is on the PS2 (108a40): no copy through sprintf
+    pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, pShortName);
 
     LoadAnimFile(pStream, true, NULL);
 

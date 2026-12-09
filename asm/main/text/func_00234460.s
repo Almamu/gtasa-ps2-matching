@@ -1357,7 +1357,7 @@ glabel func_00234460
     /* 13595C 002357DC B800B7E7 */  swc1       $f23, 0xB8($sp)
     /* 135960 002357E0 20008046 */  cvt.s.w    $f0, $f0
     /* 135964 002357E4 B000A0E7 */  swc1       $f0, 0xB0($sp)
-    /* 135968 002357E8 94C20A0C */  jal        func_002B0A50
+    /* 135968 002357E8 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 13596C 002357EC B400B6E7 */   swc1      $f22, 0xB4($sp)
   .L002357F0:
     /* 135970 002357F0 71012582 */  lb         $a1, 0x171($s1)

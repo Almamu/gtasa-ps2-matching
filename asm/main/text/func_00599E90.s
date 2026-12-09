@@ -1569,7 +1569,7 @@ glabel func_00599E90
     /* 49B678 0059B4F8 00000000 */   nop
     /* 49B67C 0059B4FC 0A002012 */  beqz       $s1, .L0059B528
     /* 49B680 0059B500 2D202002 */   daddu     $a0, $s1, $zero
-    /* 49B684 0059B504 30B00B0C */  jal        func_002EC0C0
+    /* 49B684 0059B504 30B00B0C */  jal        DisablePedSpeechForScriptSpeech__4CPedFs
     /* 49B688 0059B508 2D280000 */   daddu     $a1, $zero, $zero
     /* 49B68C 0059B50C 06000010 */  b          .L0059B528
     /* 49B690 0059B510 00000000 */   nop
@@ -1577,7 +1577,7 @@ glabel func_00599E90
   .L0059B518:
     /* 49B698 0059B518 03002012 */  beqz       $s1, .L0059B528
     /* 49B69C 0059B51C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 49B6A0 0059B520 34B00B0C */  jal        func_002EC0D0
+    /* 49B6A0 0059B520 34B00B0C */  jal        EnablePedSpeechForScriptSpeech__4CPedFv
     /* 49B6A4 0059B524 00000000 */   nop
   .L0059B528:
     /* 49B6A8 0059B528 6B020010 */  b          .L0059BED8
@@ -1628,7 +1628,7 @@ glabel func_00599E90
     /* 49B754 0059B5D4 00000000 */  nop
     /* 49B758 0059B5D8 F8CB090C */  jal        RequestObjectsInDirection__9CRendererFRC7CVectorfi
     /* 49B75C 0059B5DC 00000000 */   nop
-    /* 49B760 0059B5E0 A4100B0C */  jal        func_002C4290
+    /* 49B760 0059B5E0 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 49B764 0059B5E4 4002A427 */   addiu     $a0, $sp, 0x240
     /* 49B768 0059B5E8 50ED090C */  jal        Update__6CTimerFv
     /* 49B76C 0059B5EC 00000000 */   nop
@@ -1724,7 +1724,7 @@ glabel func_00599E90
     /* 49B8B8 0059B738 2D100000 */   daddu     $v0, $zero, $zero
     /* 49B8BC 0059B73C 00000000 */  nop
   jlabel .L0059B740
-    /* 49B8C0 0059B740 3CA4060C */  jal        func_001A90F0
+    /* 49B8C0 0059B740 3CA4060C */  jal        ManageAllPopulation__11CPopulationFv
     /* 49B8C4 0059B744 00000000 */   nop
     /* 49B8C8 0059B748 E3010010 */  b          .L0059BED8
     /* 49B8CC 0059B74C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1781,7 +1781,7 @@ glabel func_00599E90
     /* 49B988 0059B808 2D308002 */  daddu      $a2, $s4, $zero
     /* 49B98C 0059B80C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 49B990 0059B810 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 49B994 0059B814 E805160C */  jal        func_005817A0
+    /* 49B994 0059B814 E805160C */  jal        AttachMissionAudioToPhysical__12CAudioEngineFUcP9CPhysical
     /* 49B998 0059B818 FF004530 */   andi      $a1, $v0, 0xFF
     /* 49B99C 0059B81C AE010010 */  b          .L0059BED8
     /* 49B9A0 0059B820 2D100000 */   daddu     $v0, $zero, $zero

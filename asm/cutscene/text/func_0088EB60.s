@@ -177,7 +177,7 @@ glabel func_0088EB60
     /* 1440 0088EDC0 60E68424 */  addiu      $a0, $a0, %lo(g_fxMan)
     /* 1444 0088EDC4 2D284002 */  daddu      $a1, $s2, $zero
     /* 1448 0088EDC8 9000A627 */  addiu      $a2, $sp, 0x90
-    /* 144C 0088EDCC 70510F0C */  jal        func_003D45C0
+    /* 144C 0088EDCC 70510F0C */  jal        CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
     /* 1450 0088EDD0 01000824 */   addiu     $t0, $zero, 0x1
     /* 1454 0088EDD4 200042AE */  sw         $v0, 0x20($s2)
     /* 1458 0088EDD8 01001026 */  addiu      $s0, $s0, 0x1

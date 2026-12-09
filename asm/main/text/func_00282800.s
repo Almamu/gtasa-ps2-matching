@@ -820,7 +820,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183570 002833F0 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 183574 002833F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183578 002833F8 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 18357C 002833FC 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 18357C 002833FC 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 183580 00283400 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183584 00283404 80000010 */  b          .L00283608
     /* 183588 00283408 00000000 */   nop
@@ -956,7 +956,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183770 002835F0 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 183774 002835F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183778 002835F8 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 18377C 002835FC 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 18377C 002835FC 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 183780 00283600 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 183784 00283604 00000000 */  nop
   .L00283608:

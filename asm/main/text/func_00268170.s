@@ -117,7 +117,7 @@ glabel func_00268170
     /* 16848C 0026830C 41100046 */  sub.s      $f1, $f2, $f0
     /* 168490 00268310 00000246 */  add.s      $f0, $f0, $f2
     /* 168494 00268314 8000A1E7 */  swc1       $f1, 0x80($sp)
-    /* 168498 00268318 60C80A0C */  jal        func_002B2180
+    /* 168498 00268318 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 16849C 0026831C 8800A0E7 */   swc1      $f0, 0x88($sp)
     /* 1684A0 00268320 8900053C */  lui        $a1, %hi(HudColour)
     /* 1684A4 00268324 0401A427 */  addiu      $a0, $sp, 0x104
@@ -135,7 +135,7 @@ glabel func_00268170
     /* 1684D4 00268354 7800A2AF */  sw         $v0, 0x78($sp)
     /* 1684D8 00268358 00000246 */  add.s      $f0, $f0, $f2
     /* 1684DC 0026835C 7C00A1E7 */  swc1       $f1, 0x7C($sp)
-    /* 1684E0 00268360 60C80A0C */  jal        func_002B2180
+    /* 1684E0 00268360 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 1684E4 00268364 7400A0E7 */   swc1      $f0, 0x74($sp)
   .L00268368:
     /* 1684E8 00268368 01001364 */  daddiu     $s3, $zero, 0x1
@@ -274,7 +274,7 @@ glabel func_00268170
     /* 1686C8 00268548 13006010 */  beqz       $v1, .L00268598
     /* 1686CC 0026854C 00000000 */   nop
     /* 1686D0 00268550 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 1686D4 00268554 3491090C */  jal        func_002644D0
+    /* 1686D4 00268554 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 1686D8 00268558 2D280000 */   daddu     $a1, $zero, $zero
     /* 1686DC 0026855C D000A1C7 */  lwc1       $f1, 0xD0($sp)
     /* 1686E0 00268560 E800A427 */  addiu      $a0, $sp, 0xE8
@@ -321,7 +321,7 @@ glabel func_00268170
   .L002685FC:
     /* 16877C 002685FC C000A427 */  addiu      $a0, $sp, 0xC0
   .L00268600:
-    /* 168780 00268600 3491090C */  jal        func_002644D0
+    /* 168780 00268600 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 168784 00268604 2D280000 */   daddu     $a1, $zero, $zero
     /* 168788 00268608 C000A1C7 */  lwc1       $f1, 0xC0($sp)
     /* 16878C 0026860C E800A427 */  addiu      $a0, $sp, 0xE8

@@ -628,7 +628,7 @@ glabel func_00241290
     /* 141D18 00241B98 12002014 */  bnez       $at, .L00241BE4
     /* 141D1C 00241B9C 02000424 */   addiu     $a0, $zero, 0x2
     /* 141D20 00241BA0 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 141D24 00241BA4 2804160C */  jal        func_005810A0
+    /* 141D24 00241BA4 2804160C */  jal        IsRadioRetuneInProgress__12CAudioEngineFv
     /* 141D28 00241BA8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 141D2C 00241BAC 0C004014 */  bnez       $v0, .L00241BE0
     /* 141D30 00241BB0 00000000 */   nop

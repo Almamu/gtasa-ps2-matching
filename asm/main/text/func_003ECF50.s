@@ -20,7 +20,7 @@ glabel func_003ECF50
     /* 2ED0EC 003ECF6C 00000000 */   nop
     /* 2ED0F0 003ECF70 1400058E */  lw         $a1, 0x14($s0)
     /* 2ED0F4 003ECF74 1800068E */  lw         $a2, 0x18($s0)
-    /* 2ED0F8 003ECF78 14960F0C */  jal        func_003E5850
+    /* 2ED0F8 003ECF78 14960F0C */  jal        __ct__30CEventPotentialWalkIntoVehicleFP8CVehiclei
     /* 2ED0FC 003ECF7C 2D204000 */   daddu     $a0, $v0, $zero
   .L003ECF80:
     /* 2ED100 003ECF80 1000BFDF */  ld         $ra, 0x10($sp)

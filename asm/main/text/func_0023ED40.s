@@ -876,7 +876,7 @@ glabel func_0023ED40
     /* 13FA94 0023F914 02004128 */  slti       $at, $v0, 0x2
     /* 13FA98 0023F918 3E002014 */  bnez       $at, .L0023FA14
     /* 13FA9C 0023F91C 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 13FAA0 0023F920 2804160C */  jal        func_005810A0
+    /* 13FAA0 0023F920 2804160C */  jal        IsRadioRetuneInProgress__12CAudioEngineFv
     /* 13FAA4 0023F924 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13FAA8 0023F928 3A004014 */  bnez       $v0, .L0023FA14
     /* 13FAAC 0023F92C 00000000 */   nop

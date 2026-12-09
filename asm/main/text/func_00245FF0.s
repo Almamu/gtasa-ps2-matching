@@ -78,7 +78,7 @@ glabel func_00245FF0
     /* 146270 002460F0 2D30A000 */  daddu      $a2, $a1, $zero
     /* 146274 002460F4 2D40E000 */  daddu      $t0, $a3, $zero
     /* 146278 002460F8 8000A0AF */  sw         $zero, 0x80($sp)
-    /* 14627C 002460FC 94C80A0C */  jal        func_002B2250
+    /* 14627C 002460FC 94C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
     /* 146280 00246100 8C00A0AF */   sw        $zero, 0x8C($sp)
     /* 146284 00246104 00000000 */  nop
   .L00246108:

@@ -1368,7 +1368,7 @@ glabel func_0031BA30
     /* 21CF50 0031CDD0 C0C68CC7 */  lwc1       $f12, %gp_rel(D_006678B0)($gp)
     /* 21CF54 0031CDD4 C4C68DC7 */  lwc1       $f13, %gp_rel(D_006678B4)($gp)
     /* 21CF58 0031CDD8 10098726 */  addiu      $a3, $s4, 0x910
-    /* 21CF5C 0031CDDC A88E050C */  jal        func_00163AA0
+    /* 21CF5C 0031CDDC A88E050C */  jal        ProcessPanel__14CBouncingPanelFP8CVehicleP7RwFrame7CVector7CVectorff
     /* 21CF60 0031CDE0 1C098826 */   addiu     $t0, $s4, 0x91C
   .L0031CDE4:
     /* 21CF64 0031CDE4 01001026 */  addiu      $s0, $s0, 0x1

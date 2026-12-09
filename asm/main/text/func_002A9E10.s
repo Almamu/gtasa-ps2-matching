@@ -63,7 +63,7 @@ glabel func_002A9E10
     /* 1AA050 002A9ED0 53006012 */  beqz       $s3, .L002AA020
     /* 1AA054 002A9ED4 00000000 */   nop
     /* 1AA058 002A9ED8 0400C48C */  lw         $a0, 0x4($a2)
-    /* 1AA05C 002A9EDC C858130C */  jal        func_004D6320
+    /* 1AA05C 002A9EDC C858130C */  jal        AppendStringToKey__7CKeyGenFUiPCc
     /* 1AA060 002A9EE0 40BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E30)
     /* 1AA064 002A9EE4 2D206002 */  daddu      $a0, $s3, $zero
     /* 1AA068 002A9EE8 A844040C */  jal        RwTexDictionaryFindHashNamedTexture__FP15RwTexDictionaryUi
@@ -145,7 +145,7 @@ glabel func_002A9E10
     /* 1AA18C 002AA00C 00000246 */  add.s      $f0, $f0, $f2
     /* 1AA190 002AA010 6C00A2E7 */  swc1       $f2, 0x6C($sp)
     /* 1AA194 002AA014 6400A0E7 */  swc1       $f0, 0x64($sp)
-    /* 1AA198 002AA018 94C20A0C */  jal        func_002B0A50
+    /* 1AA198 002AA018 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1AA19C 002AA01C 6800A1E7 */   swc1      $f1, 0x68($sp)
   .L002AA020:
     /* 1AA1A0 002AA020 5000BFDF */  ld         $ra, 0x50($sp)

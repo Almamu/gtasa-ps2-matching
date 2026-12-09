@@ -39,7 +39,7 @@ glabel func_00233A20
     /* 133C04 00233A84 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 133C08 00233A88 2D204002 */   daddu     $a0, $s2, $zero
     /* 133C0C 00233A8C 0400023C */  lui        $v0, (0x4C000 >> 16)
-    /* 133C10 00233A90 D8150B0C */  jal        func_002C5760
+    /* 133C10 00233A90 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 133C14 00233A94 00C04434 */   ori       $a0, $v0, (0x4C000 & 0xFFFF)
     /* 133C18 00233A98 401D0B0C */  jal        func_002C7500
     /* 133C1C 00233A9C 00000000 */   nop
@@ -108,7 +108,7 @@ glabel func_00233A20
     /* 133D08 00233B88 80101200 */   sll       $v0, $s2, 2
     /* 133D0C 00233B8C 2C050C0C */  jal        RemoveTxd__9CTxdStoreFi
     /* 133D10 00233B90 2D200002 */   daddu     $a0, $s0, $zero
-    /* 133D14 00233B94 D8150B0C */  jal        func_002C5760
+    /* 133D14 00233B94 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 133D18 00233B98 00680424 */   addiu     $a0, $zero, 0x6800
     /* 133D1C 00233B9C 401D0B0C */  jal        func_002C7500
     /* 133D20 00233BA0 00000000 */   nop

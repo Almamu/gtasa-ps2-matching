@@ -149,7 +149,7 @@ glabel func_0018A680
     /* 8A9FC 0018A87C FF004732 */  andi       $a3, $s2, 0xFF
     /* 8AA00 0018A880 00788244 */  mtc1       $v0, $f15
     /* 8AA04 0018A884 2D400000 */  daddu      $t0, $zero, $zero
-    /* 8AA08 0018A888 504B140C */  jal        func_00512D40
+    /* 8AA08 0018A888 504B140C */  jal        DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
     /* 8AA0C 0018A88C 46630046 */   mov.s     $f13, $f12
     /* 8AA10 0018A890 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv
     /* 8AA14 0018A894 00000000 */   nop
@@ -176,7 +176,7 @@ glabel func_0018A680
     /* 8AA64 0018A8E4 01000424 */  addiu      $a0, $zero, 0x1
     /* 8AA68 0018A8E8 09F84000 */  jalr       $v0
     /* 8AA6C 0018A8EC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 8AA70 0018A8F0 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 8AA70 0018A8F0 A8130F0C */  jal        func_003C4EA0
     /* 8AA74 0018A8F4 00000000 */   nop
     /* 8AA78 0018A8F8 EC0281C7 */  lwc1       $f1, %gp_rel(D_0066B4DC)($gp)
     /* 8AA7C 0018A8FC 989D8593 */  lbu        $a1, %gp_rel(D_00664F88)($gp)

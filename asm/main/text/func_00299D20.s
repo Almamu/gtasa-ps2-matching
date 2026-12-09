@@ -180,7 +180,7 @@ glabel func_00299D20
     /* 19A130 00299FB0 6800A527 */  addiu      $a1, $sp, 0x68
     /* 19A134 00299FB4 7C00A627 */  addiu      $a2, $sp, 0x7C
     /* 19A138 00299FB8 7800A727 */  addiu      $a3, $sp, 0x78
-    /* 19A13C 00299FBC 3874040C */  jal        func_0011D0E0
+    /* 19A13C 00299FBC 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 19A140 00299FC0 2D480001 */   daddu     $t1, $t0, $zero
     /* 19A144 00299FC4 06004010 */  beqz       $v0, .L00299FE0
     /* 19A148 00299FC8 00000000 */   nop

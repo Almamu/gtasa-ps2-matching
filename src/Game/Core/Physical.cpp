@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #include "../Maths/matrix.h"  // first, by the original's layout: CMatrix::Rotate 541e90 ahead of ColModel.h's 541eb0
 #include "../Collision/ColModel.h"
 #include "../Collision/ColPoint.h"

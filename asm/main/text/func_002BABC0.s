@@ -87,7 +87,7 @@ glabel func_002BABC0
     /* 1BAE54 002BACD4 40180400 */  sll        $v1, $a0, 1
     /* 1BAE58 002BACD8 21186400 */  addu       $v1, $v1, $a0
     /* 1BAE5C 002BACDC 80180300 */  sll        $v1, $v1, 2
-    /* 1BAE60 002BACE0 A4100B0C */  jal        func_002C4290
+    /* 1BAE60 002BACE0 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 1BAE64 002BACE4 21204300 */   addu      $a0, $v0, $v1
     /* 1BAE68 002BACE8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1BAE6C 002BACEC 2D200000 */   daddu     $a0, $zero, $zero

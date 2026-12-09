@@ -141,7 +141,7 @@ void *CMemoryMgr::Calloc(size_t numObj, size_t sizeObj, uint32)
 
 void CMemoryMgr::InitScratchPad()
 {
-    gScratchPadHeap.Init(PC_Scratch, sizeof(PC_Scratch), false);
+    gScratchPadHeap.Init(PC_Scratch, 16384, false);  // the EE scratchpad's 16 KB (100cc0)
 }
 
 void *CMemoryMgr::MallocFromScratchPad(size_t size)

@@ -195,7 +195,7 @@ glabel func_0020C310
     /* 10C754 0020C5D4 9C012526 */  addiu      $a1, $s1, 0x19C
     /* 10C758 0020C5D8 7800A627 */  addiu      $a2, $sp, 0x78
     /* 10C75C 0020C5DC 8800A727 */  addiu      $a3, $sp, 0x88
-    /* 10C760 0020C5E0 5898080C */  jal        func_00226160
+    /* 10C760 0020C5E0 5898080C */  jal        ConeCastCollisionResolve__7CCameraFP7CVectorP7CVectorP7CVectorffPf
     /* 10C764 0020C5E4 A800A827 */   addiu     $t0, $sp, 0xA8
     /* 10C768 0020C5E8 07004010 */  beqz       $v0, .L0020C608
     /* 10C76C 0020C5EC 00000000 */   nop

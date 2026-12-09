@@ -19,7 +19,7 @@ glabel func_0058C0D0
     /* 48C268 0058C0E8 0800428C */  lw         $v0, 0x8($v0)
     /* 48C26C 0058C0EC 8006040C */  jal        __nwa__FUi
     /* 48C270 0058C0F0 6C1982AF */   sw        $v0, %gp_rel(D_0066CB5C)($gp)
-    /* 48C274 0058C0F4 7C1982AF */  sw         $v0, %gp_rel(D_0066CB6C)($gp)
+    /* 48C274 0058C0F4 7C1982AF */  sw         $v0, %gp_rel(m_iSectionSize__9CColAccel)($gp)
     /* 48C278 0058C0F8 8006040C */  jal        __nwa__FUi
     /* 48C27C 0058C0FC 10340424 */   addiu     $a0, $zero, 0x3410
     /* 48C280 0058C100 5900053C */  lui        $a1, %hi(func_0058C380)
@@ -71,10 +71,10 @@ glabel func_0058C0D0
     /* 48C334 0058C1B4 8006040C */  jal        __nwa__FUi
     /* 48C338 0058C1B8 80200200 */   sll       $a0, $v0, 2
     /* 48C33C 0058C1BC 01000324 */  addiu      $v1, $zero, 0x1
-    /* 48C340 0058C1C0 701982AF */  sw         $v0, %gp_rel(D_0066CB60)($gp)
+    /* 48C340 0058C1C0 701982AF */  sw         $v0, %gp_rel(mp_caccIPLItems__9CColAccel)($gp)
     /* 48C344 0058C1C4 601983AF */  sw         $v1, %gp_rel(m_iCacheState__9CColAccel)($gp)
     /* 48C348 0058C1C8 0300001A */  blez       $s0, .L0058C1D8
-    /* 48C34C 0058C1CC 741980AF */   sw        $zero, %gp_rel(D_0066CB64)($gp)
+    /* 48C34C 0058C1CC 741980AF */   sw        $zero, %gp_rel(m_iNumIPLItems__9CColAccel)($gp)
     /* 48C350 0058C1D0 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 48C354 0058C1D4 2D200002 */   daddu     $a0, $s0, $zero
   .L0058C1D8:
@@ -83,7 +83,7 @@ glabel func_0058C0D0
   .L0058C1E0:
     /* 48C360 0058C1E0 2D200002 */  daddu      $a0, $s0, $zero
     /* 48C364 0058C1E4 68198527 */  addiu      $a1, $gp, %gp_rel(m_iNumColItems__9CColAccel)
-    /* 48C368 0058C1E8 94CC080C */  jal        func_00233250
+    /* 48C368 0058C1E8 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C36C 0058C1EC 04000624 */   addiu     $a2, $zero, 0x4
     /* 48C370 0058C1F0 6819918F */  lw         $s1, %gp_rel(m_iNumColItems__9CColAccel)($gp)
     /* 48C374 0058C1F4 40101100 */  sll        $v0, $s1, 1
@@ -104,52 +104,52 @@ glabel func_0058C0D0
     /* 48C3B0 0058C230 2D200002 */  daddu      $a0, $s0, $zero
     /* 48C3B4 0058C234 40100300 */  sll        $v0, $v1, 1
     /* 48C3B8 0058C238 21104300 */  addu       $v0, $v0, $v1
-    /* 48C3BC 0058C23C 94CC080C */  jal        func_00233250
+    /* 48C3BC 0058C23C 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C3C0 0058C240 00310200 */   sll       $a2, $v0, 4
     /* 48C3C4 0058C244 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C3C8 0058C248 78198527 */  addiu      $a1, $gp, %gp_rel(D_0066CB68)
-    /* 48C3CC 0058C24C 94CC080C */  jal        func_00233250
+    /* 48C3C8 0058C248 78198527 */  addiu      $a1, $gp, %gp_rel(m_iNumSections__9CColAccel)
+    /* 48C3CC 0058C24C 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C3D0 0058C250 04000624 */   addiu     $a2, $zero, 0x4
-    /* 48C3D4 0058C254 7819828F */  lw         $v0, %gp_rel(D_0066CB68)($gp)
+    /* 48C3D4 0058C254 7819828F */  lw         $v0, %gp_rel(m_iNumSections__9CColAccel)($gp)
     /* 48C3D8 0058C258 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C3DC 0058C25C 7C19858F */  lw         $a1, %gp_rel(D_0066CB6C)($gp)
-    /* 48C3E0 0058C260 94CC080C */  jal        func_00233250
+    /* 48C3DC 0058C25C 7C19858F */  lw         $a1, %gp_rel(m_iSectionSize__9CColAccel)($gp)
+    /* 48C3E0 0058C260 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C3E4 0058C264 80300200 */   sll       $a2, $v0, 2
     /* 48C3E8 0058C268 8019858F */  lw         $a1, %gp_rel(m_iplDefs__9CColAccel)($gp)
     /* 48C3EC 0058C26C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C3F0 0058C270 94CC080C */  jal        func_00233250
+    /* 48C3F0 0058C270 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C3F4 0058C274 00340624 */   addiu     $a2, $zero, 0x3400
     /* 48C3F8 0058C278 2D200002 */  daddu      $a0, $s0, $zero
     /* 48C3FC 0058C27C 88198527 */  addiu      $a1, $gp, %gp_rel(m_iNumColBounds__9CColAccel)
-    /* 48C400 0058C280 94CC080C */  jal        func_00233250
+    /* 48C400 0058C280 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C404 0058C284 04000624 */   addiu     $a2, $zero, 0x4
     /* 48C408 0058C288 8819838F */  lw         $v1, %gp_rel(m_iNumColBounds__9CColAccel)($gp)
     /* 48C40C 0058C28C 2D200002 */  daddu      $a0, $s0, $zero
     /* 48C410 0058C290 8419858F */  lw         $a1, %gp_rel(m_colBounds__9CColAccel)($gp)
     /* 48C414 0058C294 40100300 */  sll        $v0, $v1, 1
     /* 48C418 0058C298 21104300 */  addu       $v0, $v0, $v1
-    /* 48C41C 0058C29C 94CC080C */  jal        func_00233250
+    /* 48C41C 0058C29C 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C420 0058C2A0 C0300200 */   sll       $a2, $v0, 3
     /* 48C424 0058C2A4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C428 0058C2A8 74198527 */  addiu      $a1, $gp, %gp_rel(D_0066CB64)
-    /* 48C42C 0058C2AC 94CC080C */  jal        func_00233250
+    /* 48C428 0058C2A8 74198527 */  addiu      $a1, $gp, %gp_rel(m_iNumIPLItems__9CColAccel)
+    /* 48C42C 0058C2AC 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C430 0058C2B0 04000624 */   addiu     $a2, $zero, 0x4
-    /* 48C434 0058C2B4 7419838F */  lw         $v1, %gp_rel(D_0066CB64)($gp)
+    /* 48C434 0058C2B4 7419838F */  lw         $v1, %gp_rel(m_iNumIPLItems__9CColAccel)($gp)
     /* 48C438 0058C2B8 80100300 */  sll        $v0, $v1, 2
     /* 48C43C 0058C2BC 21104300 */  addu       $v0, $v0, $v1
     /* 48C440 0058C2C0 8006040C */  jal        __nwa__FUi
     /* 48C444 0058C2C4 80200200 */   sll       $a0, $v0, 2
-    /* 48C448 0058C2C8 7419838F */  lw         $v1, %gp_rel(D_0066CB64)($gp)
+    /* 48C448 0058C2C8 7419838F */  lw         $v1, %gp_rel(m_iNumIPLItems__9CColAccel)($gp)
     /* 48C44C 0058C2CC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C450 0058C2D0 701982AF */  sw         $v0, %gp_rel(D_0066CB60)($gp)
-    /* 48C454 0058C2D4 7019858F */  lw         $a1, %gp_rel(D_0066CB60)($gp)
+    /* 48C450 0058C2D0 701982AF */  sw         $v0, %gp_rel(mp_caccIPLItems__9CColAccel)($gp)
+    /* 48C454 0058C2D4 7019858F */  lw         $a1, %gp_rel(mp_caccIPLItems__9CColAccel)($gp)
     /* 48C458 0058C2D8 80100300 */  sll        $v0, $v1, 2
     /* 48C45C 0058C2DC 21104300 */  addu       $v0, $v0, $v1
-    /* 48C460 0058C2E0 94CC080C */  jal        func_00233250
+    /* 48C460 0058C2E0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 48C464 0058C2E4 80300200 */   sll       $a2, $v0, 2
     /* 48C468 0058C2E8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 48C46C 0058C2EC 781980AF */  sw         $zero, %gp_rel(D_0066CB68)($gp)
-    /* 48C470 0058C2F0 741980AF */  sw         $zero, %gp_rel(D_0066CB64)($gp)
+    /* 48C46C 0058C2EC 781980AF */  sw         $zero, %gp_rel(m_iNumSections__9CColAccel)($gp)
+    /* 48C470 0058C2F0 741980AF */  sw         $zero, %gp_rel(m_iNumIPLItems__9CColAccel)($gp)
     /* 48C474 0058C2F4 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 48C478 0058C2F8 881980AF */   sw        $zero, %gp_rel(m_iNumColBounds__9CColAccel)($gp)
     /* 48C47C 0058C2FC 02000324 */  addiu      $v1, $zero, 0x2

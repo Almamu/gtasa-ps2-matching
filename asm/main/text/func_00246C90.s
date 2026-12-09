@@ -68,7 +68,7 @@ glabel func_00246C90
     /* 146EE4 00246D64 00000000 */   nop
     /* 146EE8 00246D68 90BE090C */  jal        RenderRoads__9CRendererFv
     /* 146EEC 00246D6C 00000000 */   nop
-    /* 146EF0 00246D70 BC5F0A0C */  jal        func_00297EF0
+    /* 146EF0 00246D70 BC5F0A0C */  jal        RenderReflections__8CCoronasFv
     /* 146EF4 00246D74 00000000 */   nop
     /* 146EF8 00246D78 FCBE090C */  jal        func_0026FBF0
     /* 146EFC 00246D7C 00000000 */   nop

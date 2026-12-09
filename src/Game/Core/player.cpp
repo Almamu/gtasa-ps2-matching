@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #pragma auto_inline on
 #include "player.h"
 #include <string.h>

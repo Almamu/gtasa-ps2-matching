@@ -48,7 +48,7 @@ glabel func_0022B220
     /* 12B424 0022B2A4 7801A827 */  addiu      $t0, $sp, 0x178
     /* 12B428 0022B2A8 6801A927 */  addiu      $t1, $sp, 0x168
     /* 12B42C 0022B2AC 5801AA27 */  addiu      $t2, $sp, 0x158
-    /* 12B430 0022B2B0 349F080C */  jal        func_00227CD0
+    /* 12B430 0022B2B0 349F080C */  jal        GetCoreDataForDWCineyCamMode__4CCamFPP7CEntityPP8CVehicleP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorPfP7CVectorPfP10CColSphere
     /* 12B434 0022B2B4 4801AB27 */   addiu     $t3, $sp, 0x148
     /* 12B438 0022B2B8 70068283 */  lb         $v0, %gp_rel(D_0066B860)($gp)
     /* 12B43C 0022B2BC 2409928F */  lw         $s2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -57,7 +57,7 @@ glabel func_0022B220
     /* 12B448 0022B2C8 01000224 */  addiu      $v0, $zero, 0x1
     /* 12B44C 0022B2CC 700682A3 */  sb         $v0, %gp_rel(D_0066B860)($gp)
   .L0022B2D0:
-    /* 12B450 0022B2D0 F8A0838F */  lw         $v1, %gp_rel(D_006652E8)($gp)
+    /* 12B450 0022B2D0 F8A0838F */  lw         $v1, %gp_rel(gDWLastModeForCineyCam)($gp)
     /* 12B454 0022B2D4 3B000224 */  addiu      $v0, $zero, 0x3B
     /* 12B458 0022B2D8 07006214 */  bne        $v1, $v0, .L0022B2F8
     /* 12B45C 0022B2DC 00000000 */   nop
@@ -68,24 +68,24 @@ glabel func_0022B220
     /* 12B470 0022B2F0 80002010 */  beqz       $at, .L0022B4F4
     /* 12B474 0022B2F4 8C42023C */   lui       $v0, (0x428C0000 >> 16)
   .L0022B2F8:
-    /* 12B478 0022B2F8 7000023C */  lui        $v0, %hi(D_006FF600)
+    /* 12B478 0022B2F8 7000023C */  lui        $v0, %hi(gbExitCam)
     /* 12B47C 0022B2FC 3B000424 */  addiu      $a0, $zero, 0x3B
-    /* 12B480 0022B300 00F64224 */  addiu      $v0, $v0, %lo(D_006FF600)
+    /* 12B480 0022B300 00F64224 */  addiu      $v0, $v0, %lo(gbExitCam)
     /* 12B484 0022B304 80181100 */  sll        $v1, $s1, 2
     /* 12B488 0022B308 21105100 */  addu       $v0, $v0, $s1
     /* 12B48C 0022B30C 2D800000 */  daddu      $s0, $zero, $zero
     /* 12B490 0022B310 000040A0 */  sb         $zero, 0x0($v0)
-    /* 12B494 0022B314 6000023C */  lui        $v0, %hi(D_005F9BA0)
-    /* 12B498 0022B318 F8A084AF */  sw         $a0, %gp_rel(D_006652E8)($gp)
-    /* 12B49C 0022B31C A09B4224 */  addiu      $v0, $v0, %lo(D_005F9BA0)
-    /* 12B4A0 0022B320 ECA392AF */  sw         $s2, %gp_rel(D_006655DC)($gp)
+    /* 12B494 0022B314 6000023C */  lui        $v0, %hi(gDWCamMaxDurationMs)
+    /* 12B498 0022B318 F8A084AF */  sw         $a0, %gp_rel(gDWLastModeForCineyCam)($gp)
+    /* 12B49C 0022B31C A09B4224 */  addiu      $v0, $v0, %lo(gDWCamMaxDurationMs)
+    /* 12B4A0 0022B320 ECA392AF */  sw         $s2, %gp_rel(gDWCineyCamStartTime)($gp)
     /* 12B4A4 0022B324 21104300 */  addu       $v0, $v0, $v1
     /* 12B4A8 0022B328 2D200000 */  daddu      $a0, $zero, $zero
     /* 12B4AC 0022B32C 0000428C */  lw         $v0, 0x0($v0)
-    /* 12B4B0 0022B330 ECA3838F */  lw         $v1, %gp_rel(D_006655DC)($gp)
+    /* 12B4B0 0022B330 ECA3838F */  lw         $v1, %gp_rel(gDWCineyCamStartTime)($gp)
     /* 12B4B4 0022B334 21106200 */  addu       $v0, $v1, $v0
     /* 12B4B8 0022B338 56000010 */  b          .L0022B494
-    /* 12B4BC 0022B33C F0A382AF */   sw        $v0, %gp_rel(D_006655E0)($gp)
+    /* 12B4BC 0022B33C F0A382AF */   sw        $v0, %gp_rel(gDWCineyCamEndTime)($gp)
   .L0022B340:
     /* 12B4C0 0022B340 54A494C7 */  lwc1       $f20, %gp_rel(D_00665644)($gp)
     /* 12B4C4 0022B344 0040023C */  lui        $v0, (0x40000000 >> 16)
@@ -180,9 +180,9 @@ glabel func_0022B220
     /* 12B620 0022B4A0 00000000 */   nop
   .L0022B4A4:
     /* 12B624 0022B4A4 07008010 */  beqz       $a0, .L0022B4C4
-    /* 12B628 0022B4A8 7000023C */   lui       $v0, %hi(D_006FF600)
+    /* 12B628 0022B4A8 7000023C */   lui       $v0, %hi(gbExitCam)
     /* 12B62C 0022B4AC 01000424 */  addiu      $a0, $zero, 0x1
-    /* 12B630 0022B4B0 00F64224 */  addiu      $v0, $v0, %lo(D_006FF600)
+    /* 12B630 0022B4B0 00F64224 */  addiu      $v0, $v0, %lo(gbExitCam)
     /* 12B634 0022B4B4 21185100 */  addu       $v1, $v0, $s1
     /* 12B638 0022B4B8 2D100000 */  daddu      $v0, $zero, $zero
     /* 12B63C 0022B4BC 00010010 */  b          .L0022B8C0
@@ -205,9 +205,9 @@ glabel func_0022B220
   .L0022B4F4:
     /* 12B674 0022B4F4 7000013C */  lui        $at, %hi(D_006FF6E8)
     /* 12B678 0022B4F8 00A08244 */  mtc1       $v0, $f20
-    /* 12B67C 0022B4FC ECA3848F */  lw         $a0, %gp_rel(D_006655DC)($gp)
+    /* 12B67C 0022B4FC ECA3848F */  lw         $a0, %gp_rel(gDWCineyCamStartTime)($gp)
     /* 12B680 0022B500 E8F625C4 */  lwc1       $f5, %lo(D_006FF6E8)($at)
-    /* 12B684 0022B504 F0A3828F */  lw         $v0, %gp_rel(D_006655E0)($gp)
+    /* 12B684 0022B504 F0A3828F */  lw         $v0, %gp_rel(gDWCineyCamEndTime)($gp)
     /* 12B688 0022B508 8801A0C7 */  lwc1       $f0, 0x188($sp)
     /* 12B68C 0022B50C 8C01A2C7 */  lwc1       $f2, 0x18C($sp)
     /* 12B690 0022B510 9001A4C7 */  lwc1       $f4, 0x190($sp)
@@ -244,9 +244,9 @@ glabel func_0022B220
     /* 12B70C 0022B58C 00000000 */  nop
     /* 12B710 0022B590 34080046 */  c.lt.s     $f1, $f0
     /* 12B714 0022B594 07000045 */  bc1f       .L0022B5B4
-    /* 12B718 0022B598 7000023C */   lui       $v0, %hi(D_006FF600)
+    /* 12B718 0022B598 7000023C */   lui       $v0, %hi(gbExitCam)
     /* 12B71C 0022B59C 01000424 */  addiu      $a0, $zero, 0x1
-    /* 12B720 0022B5A0 00F64224 */  addiu      $v0, $v0, %lo(D_006FF600)
+    /* 12B720 0022B5A0 00F64224 */  addiu      $v0, $v0, %lo(gbExitCam)
     /* 12B724 0022B5A4 21185100 */  addu       $v1, $v0, $s1
     /* 12B728 0022B5A8 2D100000 */  daddu      $v0, $zero, $zero
     /* 12B72C 0022B5AC C4000010 */  b          .L0022B8C0
@@ -411,9 +411,9 @@ glabel func_0022B220
     /* 12B978 0022B7F8 FFFF6224 */  addiu      $v0, $v1, -0x1
     /* 12B97C 0022B7FC 0F006014 */  bnez       $v1, .L0022B83C
     /* 12B980 0022B800 800682AF */   sw        $v0, %gp_rel(D_0066B870)($gp)
-    /* 12B984 0022B804 7000023C */  lui        $v0, %hi(D_006FF600)
+    /* 12B984 0022B804 7000023C */  lui        $v0, %hi(gbExitCam)
     /* 12B988 0022B808 01000424 */  addiu      $a0, $zero, 0x1
-    /* 12B98C 0022B80C 00F64224 */  addiu      $v0, $v0, %lo(D_006FF600)
+    /* 12B98C 0022B80C 00F64224 */  addiu      $v0, $v0, %lo(gbExitCam)
     /* 12B990 0022B810 21185100 */  addu       $v1, $v0, $s1
     /* 12B994 0022B814 2D100000 */  daddu      $v0, $zero, $zero
     /* 12B998 0022B818 29000010 */  b          .L0022B8C0
@@ -432,13 +432,13 @@ glabel func_0022B220
     /* 12B9C4 0022B844 17000524 */  addiu      $a1, $zero, 0x17
     /* 12B9C8 0022B848 7801A627 */  addiu      $a2, $sp, 0x178
     /* 12B9CC 0022B84C 8801A727 */  addiu      $a3, $sp, 0x188
-    /* 12B9D0 0022B850 F8B1080C */  jal        func_0022C7E0
+    /* 12B9D0 0022B850 F8B1080C */  jal        IsTimeToExitThisDWCineyCamMode__4CCamFiP7CVectorP7CVectorfb
     /* 12B9D4 0022B854 2D400000 */   daddu     $t0, $zero, $zero
     /* 12B9D8 0022B858 08004010 */  beqz       $v0, .L0022B87C
     /* 12B9DC 0022B85C 00000000 */   nop
-    /* 12B9E0 0022B860 7000023C */  lui        $v0, %hi(D_006FF600)
+    /* 12B9E0 0022B860 7000023C */  lui        $v0, %hi(gbExitCam)
     /* 12B9E4 0022B864 01000424 */  addiu      $a0, $zero, 0x1
-    /* 12B9E8 0022B868 00F64224 */  addiu      $v0, $v0, %lo(D_006FF600)
+    /* 12B9E8 0022B868 00F64224 */  addiu      $v0, $v0, %lo(gbExitCam)
     /* 12B9EC 0022B86C 21185100 */  addu       $v1, $v0, $s1
     /* 12B9F0 0022B870 2D100000 */  daddu      $v0, $zero, $zero
     /* 12B9F4 0022B874 12000010 */  b          .L0022B8C0

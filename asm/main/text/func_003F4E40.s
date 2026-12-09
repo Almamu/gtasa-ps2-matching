@@ -1020,7 +1020,7 @@ glabel func_003F4E40
   .L003F5CA0:
     /* 2F5E20 003F5CA0 0C00A010 */  beqz       $a1, .L003F5CD4
     /* 2F5E24 003F5CA4 00000000 */   nop
-    /* 2F5E28 003F5CA8 F4A90F0C */  jal        func_003EA7D0
+    /* 2F5E28 003F5CA8 F4A90F0C */  jal        __ct__25CEventGotKnockedOverByCarFP8CVehicle
     /* 2F5E2C 003F5CAC 9000A427 */   addiu     $a0, $sp, 0x90
     /* 2F5E30 003F5CB0 0000A28E */  lw         $v0, 0x0($s5)
     /* 2F5E34 003F5CB4 9000A527 */  addiu      $a1, $sp, 0x90

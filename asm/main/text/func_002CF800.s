@@ -162,9 +162,9 @@ glabel RemoveDodgyPedsFromRandomSlots__10CStreamingFv
   .L002CFA40:
     /* 1CFBC0 002CFA40 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1CFBC4 002CFA44 000003AE */  sw         $v1, 0x0($s0)
-    /* 1CFBC8 002CFA48 280D838F */  lw         $v1, %gp_rel(D_0066BF18)($gp)
+    /* 1CFBC8 002CFA48 280D838F */  lw         $v1, %gp_rel(ms_numPedsLoaded__10CStreaming)($gp)
     /* 1CFBCC 002CFA4C FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 1CFBD0 002CFA50 280D83AF */  sw         $v1, %gp_rel(D_0066BF18)($gp)
+    /* 1CFBD0 002CFA50 280D83AF */  sw         $v1, %gp_rel(ms_numPedsLoaded__10CStreaming)($gp)
     /* 1CFBD4 002CFA54 00000000 */  nop
   .L002CFA58:
     /* 1CFBD8 002CFA58 01003126 */  addiu      $s1, $s1, 0x1

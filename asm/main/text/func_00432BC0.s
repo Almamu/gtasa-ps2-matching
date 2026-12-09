@@ -42,7 +42,7 @@ glabel func_00432BC0
     /* 332DB0 00432C30 0C00258E */  lw         $a1, 0xC($s1)
     /* 332DB4 00432C34 1000268E */  lw         $a2, 0x10($s1)
     /* 332DB8 00432C38 2400278E */  lw         $a3, 0x24($s1)
-    /* 332DBC 00432C3C 18DE100C */  jal        func_00437860
+    /* 332DBC 00432C3C 18DE100C */  jal        __ct__21CTaskSimpleCarShuffleFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 332DC0 00432C40 2D204000 */   daddu     $a0, $v0, $zero
     /* 332DC4 00432C44 3F000010 */  b          .L00432D44
     /* 332DC8 00432C48 00000000 */   nop

@@ -146,7 +146,7 @@ glabel func_00242C80
     /* 14300C 00242E8C 8300043C */  lui        $a0, %hi(g_waterCreatureMan)
     /* 143010 00242E90 90DF0E0C */  jal        Init__22WaterCreatureManager_cFv
     /* 143014 00242E94 E0448424 */   addiu     $a0, $a0, %lo(g_waterCreatureMan)
-    /* 143018 00242E98 3C320B0C */  jal        func_002CC8F0
+    /* 143018 00242E98 3C320B0C */  jal        RemoveInappropriatePedModels__10CStreamingFv
     /* 14301C 00242E9C 00000000 */   nop
     /* 143020 00242EA0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 143024 00242EA4 6803160C */  jal        func_00580DA0

@@ -173,7 +173,7 @@ glabel func_00899280
     /* BB6C 008994EC E026A524 */   addiu     $a1, $a1, %lo(D_008A26E0)
     /* BB70 008994F0 31004014 */  bnez       $v0, .L008995B8
     /* BB74 008994F4 40000424 */   addiu     $a0, $zero, 0x40
-    /* BB78 008994F8 D0290F0C */  jal        func_003CA740
+    /* BB78 008994F8 D0290F0C */  jal        __nw__13FxEmitterBP_cFUi
     /* BB7C 008994FC 00000000 */   nop
     /* BB80 00899500 03004010 */  beqz       $v0, .L00899510
     /* BB84 00899504 2D204000 */   daddu     $a0, $v0, $zero

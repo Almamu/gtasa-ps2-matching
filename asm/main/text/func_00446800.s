@@ -693,7 +693,7 @@ glabel func_00446800
     /* 34737C 004471FC C4890F0C */  jal        __dt__12CEventDamageFv
     /* 347380 00447200 01001064 */   daddiu    $s0, $zero, 0x1
     /* 347384 00447204 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 347388 00447208 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 347388 00447208 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 34738C 0044720C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 347390 00447210 0001A427 */  addiu      $a0, $sp, 0x100
     /* 347394 00447214 A0980F0C */  jal        __dt__22CEventVehicleHitAndRunFv

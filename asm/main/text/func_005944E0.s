@@ -46,7 +46,7 @@ glabel func_005944E0
     /* 4946E0 00594560 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 4946E4 00594564 12004014 */  bnez       $v0, .L005945B0
     /* 4946E8 00594568 00000000 */   nop
-    /* 4946EC 0059456C 301E0C0C */  jal        func_003078C0
+    /* 4946EC 0059456C 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 4946F0 00594570 00000000 */   nop
     /* 4946F4 00594574 0E004014 */  bnez       $v0, .L005945B0
     /* 4946F8 00594578 00000000 */   nop

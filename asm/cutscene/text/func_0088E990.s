@@ -21,7 +21,7 @@ glabel func_0088E990
     /* 1030 0088E9B0 303BC624 */  addiu      $a2, $a2, %lo(D_00893B30)
     /* 1034 0088E9B4 BC9F80AF */  sw         $zero, -0x6044($gp) /* Failed to symbolize address 0x006651AC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1038 0088E9B8 44A080AF */  sw         $zero, -0x5FBC($gp) /* Failed to symbolize address 0x00665234 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 103C 0088E9BC 0CE00C0C */  jal        func_00338030
+    /* 103C 0088E9BC 0CE00C0C */  jal        RwStreamOpen
     /* 1040 0088E9C0 F40C80A3 */   sb        $zero, 0xCF4($gp) /* Failed to symbolize address 0x0066BEE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1044 0088E9C4 7000043C */  lui        $a0, %hi(gString)
     /* 1048 0088E9C8 2D804000 */  daddu      $s0, $v0, $zero
@@ -38,7 +38,7 @@ glabel func_0088E990
     /* 1074 0088E9F4 1E004010 */  beqz       $v0, .L0088EA70
     /* 1078 0088E9F8 00000000 */   nop
     /* 107C 0088E9FC 2C00A28F */  lw         $v0, 0x2C($sp)
-    /* 1080 0088EA00 D8150B0C */  jal        func_002C5760
+    /* 1080 0088EA00 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 1084 0088EA04 80220200 */   sll       $a0, $v0, 10
     /* 1088 0088EA08 401D0B0C */  jal        func_002C7500
     /* 108C 0088EA0C 00000000 */   nop
@@ -49,7 +49,7 @@ glabel func_0088E990
     /* 10A0 0088EA20 8900063C */  lui        $a2, %hi(D_00894ED0)
     /* 10A4 0088EA24 2D200002 */  daddu      $a0, $s0, $zero
     /* 10A8 0088EA28 01000524 */  addiu      $a1, $zero, 0x1
-    /* 10AC 0088EA2C A422040C */  jal        func_00108A90
+    /* 10AC 0088EA2C A422040C */  jal        LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 10B0 0088EA30 D04EC624 */   addiu     $a2, $a2, %lo(D_00894ED0)
     /* 10B4 0088EA34 8900043C */  lui        $a0, %hi(D_00893C80)
     /* 10B8 0088EA38 8900063C */  lui        $a2, %hi(D_008943C0)
@@ -71,7 +71,7 @@ glabel func_0088E990
     /* 10F4 0088EA74 00000000 */  nop
   .L0088EA78:
     /* 10F8 0088EA78 2D200002 */  daddu      $a0, $s0, $zero
-    /* 10FC 0088EA7C 38E00C0C */  jal        func_003380E0
+    /* 10FC 0088EA7C 38E00C0C */  jal        RwStreamClose
     /* 1100 0088EA80 2D280000 */   daddu     $a1, $zero, $zero
     /* 1104 0088EA84 8900043C */  lui        $a0, %hi(D_00893B40)
     /* 1108 0088EA88 20008527 */  addiu      $a1, $gp, %gp_rel(D_0066B210)

@@ -771,7 +771,7 @@ glabel func_001497B0
     /* 4A474 0014A2F4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 4A478 0014A2F8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A47C 0014A2FC 8001A427 */  addiu      $a0, $sp, 0x180
-    /* 4A480 0014A300 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 4A480 0014A300 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 4A484 0014A304 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0014A308:
     /* 4A488 0014A308 A9000010 */  b          .L0014A5B0
@@ -947,7 +947,7 @@ glabel func_001497B0
     /* 4A714 0014A594 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 4A718 0014A598 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A71C 0014A59C D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 4A720 0014A5A0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 4A720 0014A5A0 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 4A724 0014A5A4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0014A5A8:
     /* 4A728 0014A5A8 01003126 */  addiu      $s1, $s1, 0x1

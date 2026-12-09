@@ -83,8 +83,13 @@ char *GxtCharStrcpy(char *Dest, const char *Src)
 {
     char *dest = Dest;
     const char *src = Src;
-    while (*src)
-        *dest++ = *src++;
+    // the loaded character stored, on the PS2 (2a5580)
+    char c;
+    while ((c = *src) != 0)
+    {
+        *dest++ = c;
+        src++;
+    }
     *dest = 0;
     return Dest;
 }
@@ -878,8 +883,9 @@ void CFont::GetTextRect(CRect *pRect, float x, float y, char *pCharacters)
 
     if (Details.Centre)
     {
-        pRect->left = x - (Details.Centrex * 0.5f + FONT_TEXT_RECT_MARGIN);
-        pRect->right = x + (Details.Centrex * 0.5f + FONT_TEXT_RECT_MARGIN);
+        // halved by a division on the PS2 (2a7810)
+        pRect->left = x - (Details.Centrex / 2.0f + FONT_TEXT_RECT_MARGIN);
+        pRect->right = x + (Details.Centrex / 2.0f + FONT_TEXT_RECT_MARGIN);
     }
     else if (Details.RightJustify)
     {

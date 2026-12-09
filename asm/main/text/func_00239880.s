@@ -159,7 +159,7 @@ glabel func_00239880
     /* 139C38 00239AB8 00808244 */  mtc1       $v0, $f16
     /* 139C3C 00239ABC 86640046 */  mov.s      $f18, $f12
     /* 139C40 00239AC0 C66C0046 */  mov.s      $f19, $f13
-    /* 139C44 00239AC4 CCC20A0C */  jal        func_002B0B30
+    /* 139C44 00239AC4 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 139C48 00239AC8 467C0046 */   mov.s     $f17, $f15
   .L00239ACC:
     /* 139C4C 00239ACC 0C002392 */  lbu        $v1, 0xC($s1)
@@ -184,7 +184,7 @@ glabel func_00239880
     /* 139C98 00239B18 00808244 */  mtc1       $v0, $f16
     /* 139C9C 00239B1C 86640046 */  mov.s      $f18, $f12
     /* 139CA0 00239B20 C66C0046 */  mov.s      $f19, $f13
-    /* 139CA4 00239B24 CCC20A0C */  jal        func_002B0B30
+    /* 139CA4 00239B24 CCC20A0C */  jal        Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
     /* 139CA8 00239B28 467C0046 */   mov.s     $f17, $f15
   .L00239B2C:
     /* 139CAC 00239B2C 4000BFDF */  ld         $ra, 0x40($sp)

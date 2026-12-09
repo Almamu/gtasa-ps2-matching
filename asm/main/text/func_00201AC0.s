@@ -1154,7 +1154,7 @@ glabel func_00201AC0
     /* 102CE0 00202B60 5F000010 */  b          .L00202CE0
     /* 102CE4 00202B64 00000000 */   nop
   .L00202B68:
-    /* 102CE8 00202B68 2C42080C */  jal        func_002108B0
+    /* 102CE8 00202B68 2C42080C */  jal        ProcessPedsDeadBaby__4CCamFv
     /* 102CEC 00202B6C 00000000 */   nop
     /* 102CF0 00202B70 7000013C */  lui        $at, %hi(D_006FE656)
     /* 102CF4 00202B74 56E620A0 */  sb         $zero, %lo(D_006FE656)($at)
@@ -1222,7 +1222,7 @@ glabel func_00201AC0
     /* 102DBC 00202C3C 28000010 */  b          .L00202CE0
     /* 102DC0 00202C40 00000000 */   nop
   .L00202C44:
-    /* 102DC4 00202C44 58AE080C */  jal        func_0022B960
+    /* 102DC4 00202C44 58AE080C */  jal        Process_DW_PlaneCam1__4CCamFb
     /* 102DC8 00202C48 2D280000 */   daddu     $a1, $zero, $zero
     /* 102DCC 00202C4C 24000010 */  b          .L00202CE0
     /* 102DD0 00202C50 00000000 */   nop
@@ -1274,7 +1274,7 @@ glabel func_00201AC0
     /* 102E74 00202CF4 02002014 */  bnez       $at, .L00202D00
     /* 102E78 00202CF8 00000000 */   nop
   .L00202CFC:
-    /* 102E7C 00202CFC F8A082AF */  sw         $v0, %gp_rel(D_006652E8)($gp)
+    /* 102E7C 00202CFC F8A082AF */  sw         $v0, %gp_rel(gDWLastModeForCineyCam)($gp)
   .L00202D00:
     /* 102E80 00202D00 0C002286 */  lh         $v0, 0xC($s1)
     /* 102E84 00202D04 3C140200 */  dsll32     $v0, $v0, 16

@@ -45,13 +45,13 @@ glabel func_00100B10
   .L00100B88:
     /* D08 00100B88 9000040C */  jal        func_00100240
     /* D0C 00100B8C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* D10 00100B90 18BD838F */  lw         $v1, %gp_rel(D_00666F08)($gp)
+    /* D10 00100B90 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* D14 00100B94 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* D18 00100B98 1C0D918F */  lw         $s1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
     /* D1C 00100B9C 00E84234 */  ori        $v0, $v0, (0x3E800 & 0xFFFF)
     /* D20 00100BA0 01005226 */  addiu      $s2, $s2, 0x1
     /* D24 00100BA4 21106200 */  addu       $v0, $v1, $v0
-    /* D28 00100BA8 D8150B0C */  jal        func_002C5760
+    /* D28 00100BA8 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* D2C 00100BAC 23205100 */   subu      $a0, $v0, $s1
     /* D30 00100BB0 0B00412A */  slti       $at, $s2, 0xB
     /* D34 00100BB4 06002014 */  bnez       $at, .L00100BD0

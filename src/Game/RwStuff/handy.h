@@ -28,10 +28,12 @@ bool8 RpGeometryReplaceOldMaterialWithNewMaterial(RpGeometry *pGeometry, RpMater
 RwTexture *RwTexDictionaryFindHashNamedTexture(RwTexDictionary *pTxd, uint32 hashKey);
 RpClump *RpClumpGetBoundingSphere(RpClump *pClump, RwSphere *pSphere, bool bUseLTM);
 
-RwBool RwIm2DRenderPrimitive_BUGFIX(RwPrimitiveType primType, RwIm2DVertex *vertices, RwInt32 numVertices);
-RwBool RwIm2DRenderIndexedPrimitive_BUGFIX(RwPrimitiveType primType, RwIm2DVertex *vertices, RwInt32 numVertices,
-                                           RwImVertexIndex *indices, RwInt32 numIndices);
-RwBool RwIm2DRenderLine_BUGFIX(RwIm2DVertex *vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2);
+// PC's wrappers round the device's Im2D functions; the PS2 has none: its callers go through the open device's
+// pointers in place (CPostEffects::DrawQuad, 512d40, jalr's fpIm2DRenderPrimitive)
+#define RwIm2DRenderPrimitive_BUGFIX RwIm2DRenderPrimitive
+#define RwIm2DRenderIndexedPrimitive_BUGFIX RwIm2DRenderIndexedPrimitive
+#define RwIm2DRenderLine_BUGFIX RwIm2DRenderLine
+#define RwIm2DRenderTriangle_BUGFIX RwIm2DRenderTriangle
 // RpClumpConvertGeometryToTL/TS aren't declared here either: Android's handy.h declares neither, and handy.cpp defines
 // them before any use. Android's handy.h hasn't SkinGetBonePositionsToTable either (Android's RpAnimBlendClump.cpp:17
 // declares it itself); this is its home, for RpAnimBlendClump.cpp

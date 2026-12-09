@@ -77,7 +77,7 @@ glabel GenerateEmergencyServicesCar__8CCarCtrlFv
     /* E1D98 001E1C18 2D804000 */  daddu      $s0, $v0, $zero
     /* E1D9C 001E1C1C 1E000012 */  beqz       $s0, .L001E1C98
     /* E1DA0 001E1C20 01000424 */   addiu     $a0, $zero, 0x1
-    /* E1DA4 001E1C24 B8230B0C */  jal        func_002C8EE0
+    /* E1DA4 001E1C24 B8230B0C */  jal        StreamAmbulanceAndMedic__10CStreamingFb
     /* E1DA8 001E1C28 00000000 */   nop
     /* E1DAC 001E1C2C 1A004010 */  beqz       $v0, .L001E1C98
     /* E1DB0 001E1C30 00000000 */   nop
@@ -107,7 +107,7 @@ glabel GenerateEmergencyServicesCar__8CCarCtrlFv
     /* E1E08 001E1C88 03000010 */  b          .L001E1C98
     /* E1E0C 001E1C8C 840383AF */   sw        $v1, %gp_rel(LastTimeAmbulanceCreated__8CCarCtrl)($gp)
   .L001E1C90:
-    /* E1E10 001E1C90 B8230B0C */  jal        func_002C8EE0
+    /* E1E10 001E1C90 B8230B0C */  jal        StreamAmbulanceAndMedic__10CStreamingFb
     /* E1E14 001E1C94 2D200000 */   daddu     $a0, $zero, $zero
   .L001E1C98:
     /* E1E18 001E1C98 8003838F */  lw         $v1, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
@@ -130,7 +130,7 @@ glabel GenerateEmergencyServicesCar__8CCarCtrlFv
     /* E1E5C 001E1CDC 2D804000 */  daddu      $s0, $v0, $zero
     /* E1E60 001E1CE0 19000012 */  beqz       $s0, .L001E1D48
     /* E1E64 001E1CE4 01000424 */   addiu     $a0, $zero, 0x1
-    /* E1E68 001E1CE8 14270B0C */  jal        func_002C9C50
+    /* E1E68 001E1CE8 14270B0C */  jal        StreamFireEngineAndFireman__10CStreamingFb
     /* E1E6C 001E1CEC 00000000 */   nop
     /* E1E70 001E1CF0 15004010 */  beqz       $v0, .L001E1D48
     /* E1E74 001E1CF4 00000000 */   nop
@@ -153,7 +153,7 @@ glabel GenerateEmergencyServicesCar__8CCarCtrlFv
     /* E1EB8 001E1D38 880383AF */   sw        $v1, %gp_rel(LastTimeFireTruckCreated__8CCarCtrl)($gp)
     /* E1EBC 001E1D3C 00000000 */  nop
   .L001E1D40:
-    /* E1EC0 001E1D40 14270B0C */  jal        func_002C9C50
+    /* E1EC0 001E1D40 14270B0C */  jal        StreamFireEngineAndFireman__10CStreamingFb
     /* E1EC4 001E1D44 2D200000 */   daddu     $a0, $zero, $zero
   .L001E1D48:
     /* E1EC8 001E1D48 1000BFDF */  ld         $ra, 0x10($sp)

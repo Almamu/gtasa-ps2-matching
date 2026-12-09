@@ -38,7 +38,7 @@ glabel func_003C6E10
   .L003C6E6C:
     /* 2C6FEC 003C6E6C 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L003C6E70:
-    /* 2C6FF0 003C6E70 A4100B0C */  jal        func_002C4290
+    /* 2C6FF0 003C6E70 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 2C6FF4 003C6E74 00000000 */   nop
     /* 2C6FF8 003C6E78 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2C6FFC 003C6E7C 2D200000 */   daddu     $a0, $zero, $zero
@@ -73,7 +73,7 @@ glabel func_003C6E10
     /* 2C7068 003C6EE8 D096248C */   lw        $a0, %lo(Players__6CWorld)($at)
     /* 2C706C 003C6EEC 84CD130C */  jal        Update__9CPopCycleFv
     /* 2C7070 003C6EF0 00000000 */   nop
-    /* 2C7074 003C6EF4 3C320B0C */  jal        func_002CC8F0
+    /* 2C7074 003C6EF4 3C320B0C */  jal        RemoveInappropriatePedModels__10CStreamingFv
     /* 2C7078 003C6EF8 00000000 */   nop
     /* 2C707C 003C6EFC 688B140C */  jal        ClearSpecificZonesToTriggerGangWar__9CGangWarsFv
     /* 2C7080 003C6F00 00000000 */   nop

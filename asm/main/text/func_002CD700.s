@@ -64,7 +64,7 @@ glabel func_002CD700
     /* 1CD940 002CD7C0 00000000 */   nop
     /* 1CD944 002CD7C4 00000000 */  nop
   .L002CD7C8:
-    /* 1CD948 002CD7C8 202D0B0C */  jal        func_002CB480
+    /* 1CD948 002CD7C8 202D0B0C */  jal        StreamZoneModels_Gangs__10CStreamingFRC7CVector
     /* 1CD94C 002CD7CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1CD950 002CD7D0 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CD954 002CD7D4 0C006010 */  beqz       $v1, .L002CD808

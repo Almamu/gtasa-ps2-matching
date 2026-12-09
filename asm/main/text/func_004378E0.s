@@ -17,8 +17,8 @@ glabel func_004378E0
     /* 337A70 004378F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 337A74 004378F4 1A002012 */  beqz       $s1, .L00437960
     /* 337A78 004378F8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 337A7C 004378FC 6600023C */  lui        $v0, %hi(D_00660880)
-    /* 337A80 00437900 80084224 */  addiu      $v0, $v0, %lo(D_00660880)
+    /* 337A7C 004378FC 6600023C */  lui        $v0, %hi(__vt__21CTaskSimpleCarShuffle)
+    /* 337A80 00437900 80084224 */  addiu      $v0, $v0, %lo(__vt__21CTaskSimpleCarShuffle)
     /* 337A84 00437904 000022AE */  sw         $v0, 0x0($s1)
     /* 337A88 00437908 1000248E */  lw         $a0, 0x10($s1)
     /* 337A8C 0043790C 05008010 */  beqz       $a0, .L00437924

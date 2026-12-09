@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #include "birds.h"
 #include "clouds.h"
 #include "Sprite.h"

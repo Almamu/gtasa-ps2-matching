@@ -13,11 +13,11 @@ glabel func_00658CD0
     /* 558E50 00658CD0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 558E54 00658CD4 7000043C */  lui        $a0, %hi(gHandShaker)
     /* 558E58 00658CD8 2300053C */  lui        $a1, %hi(__ct__11CHandShakerFv)
-    /* 558E5C 00658CDC 2300063C */  lui        $a2, %hi(func_0022CC30)
+    /* 558E5C 00658CDC 2300063C */  lui        $a2, %hi(__dt__11CHandShakerFv)
     /* 558E60 00658CE0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 558E64 00658CE4 C0E28424 */  addiu      $a0, $a0, %lo(gHandShaker)
     /* 558E68 00658CE8 90CCA524 */  addiu      $a1, $a1, %lo(__ct__11CHandShakerFv)
-    /* 558E6C 00658CEC 30CCC624 */  addiu      $a2, $a2, %lo(func_0022CC30)
+    /* 558E6C 00658CEC 30CCC624 */  addiu      $a2, $a2, %lo(__dt__11CHandShakerFv)
     /* 558E70 00658CF0 90000724 */  addiu      $a3, $zero, 0x90
     /* 558E74 00658CF4 1859150C */  jal        __construct_array
     /* 558E78 00658CF8 06000824 */   addiu     $t0, $zero, 0x6

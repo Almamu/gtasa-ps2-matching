@@ -58,7 +58,7 @@ glabel func_002F1DA0
     /* 1F1FCC 002F1E4C 420E0046 */   mul.s     $f25, $f1, $f0
     /* 1F1FD0 002F1E50 05004010 */  beqz       $v0, .L002F1E68
     /* 1F1FD4 002F1E54 00000000 */   nop
-    /* 1F1FD8 002F1E58 301E0C0C */  jal        func_003078C0
+    /* 1F1FD8 002F1E58 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 1F1FDC 002F1E5C 00000000 */   nop
     /* 1F1FE0 002F1E60 0B004014 */  bnez       $v0, .L002F1E90
     /* 1F1FE4 002F1E64 00000000 */   nop

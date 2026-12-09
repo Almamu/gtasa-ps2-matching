@@ -782,7 +782,7 @@ glabel func_001346E0
     /* 353B8 00135238 8004A527 */  addiu      $a1, $sp, 0x480
     /* 353BC 0013523C 3004A627 */  addiu      $a2, $sp, 0x430
     /* 353C0 00135240 9004A727 */  addiu      $a3, $sp, 0x490
-    /* 353C4 00135244 A46A080C */  jal        func_0021AA90
+    /* 353C4 00135244 A46A080C */  jal        Find3rdPersonCamTargetVector__7CCameraFf7CVectorR7CVectorR7CVector
     /* 353C8 00135248 02030146 */   mul.s     $f12, $f0, $f1
     /* 353CC 0013524C 08000010 */  b          .L00135270
     /* 353D0 00135250 9804A5C7 */   lwc1      $f5, 0x498($sp)
@@ -879,7 +879,7 @@ glabel func_001346E0
     /* 35524 001353A4 1C006214 */  bne        $v1, $v0, .L00135418
     /* 35528 001353A8 7000043C */   lui       $a0, %hi(D_006FE7A4)
     /* 3552C 001353AC 0004A527 */  addiu      $a1, $sp, 0x400
-    /* 35530 001353B0 404E080C */  jal        func_00213900
+    /* 35530 001353B0 404E080C */  jal        Get_TwoPlayer_AimVector__4CCamFR7CVector
     /* 35534 001353B4 A4E78424 */   addiu     $a0, $a0, %lo(D_006FE7A4)
     /* 35538 001353B8 7000013C */  lui        $at, %hi(D_006FE958)
     /* 3553C 001353BC 7000053C */  lui        $a1, %hi(D_006FE934)

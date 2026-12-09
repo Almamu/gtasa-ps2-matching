@@ -1087,10 +1087,8 @@ CAnimBlendAssociation *RpAnimBlendClumpGetFirstAssociation(RpClump *pClump)
 {
     CAnimBlendClumpData *pAnimBlendClump = RPANIMBLENDCLUMPDATAPTR(pClump);
 
+    // no test of the list's head on the PS2 (105b40 returns it as it is)
     if (RpAnimBlendClumpIsInitialized(pClump))
-    {
-        if (pAnimBlendClump->m_list.pNext)
-            return ANIMBLENDASSOC_FROM_LINK(pAnimBlendClump->m_list.pNext);
-    }
+        return ANIMBLENDASSOC_FROM_LINK(pAnimBlendClump->m_list.pNext);
     return NULL;
 }

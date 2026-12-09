@@ -781,7 +781,7 @@ glabel func_002EF140
     /* 1EFDC0 002EFC40 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
     /* 1EFDC4 002EFC44 580180AF */  sw         $zero, %gp_rel(D_0066B348)($gp)
   .L002EFC48:
-    /* 1EFDC8 002EFC48 C074040C */  jal        func_0011D300
+    /* 1EFDC8 002EFC48 C074040C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 1EFDCC 002EFC4C 00000000 */   nop
     /* 1EFDD0 002EFC50 5D01E01A */  blez       $s7, .L002F01C8
     /* 1EFDD4 002EFC54 00000000 */   nop
@@ -1157,7 +1157,7 @@ glabel func_002EF140
     /* 1F02C0 002F0140 DC00A627 */  addiu      $a2, $sp, 0xDC
     /* 1F02C4 002F0144 D800A727 */  addiu      $a3, $sp, 0xD8
     /* 1F02C8 002F0148 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1F02CC 002F014C 3874040C */  jal        func_0011D0E0
+    /* 1F02CC 002F014C 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1F02D0 002F0150 01000924 */   addiu     $t1, $zero, 0x1
     /* 1F02D4 002F0154 16004010 */  beqz       $v0, .L002F01B0
     /* 1F02D8 002F0158 00000000 */   nop
@@ -1179,7 +1179,7 @@ glabel func_002EF140
     /* 1F0318 002F0198 00004DC4 */  lwc1       $f13, 0x0($v0)
     /* 1F031C 002F019C 00000000 */  nop
     /* 1F0320 002F01A0 C2B30146 */  mul.s      $f15, $f22, $f1
-    /* 1F0324 002F01A4 C874040C */  jal        func_0011D320
+    /* 1F0324 002F01A4 C874040C */  jal        RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1F0328 002F01A8 02B40046 */   mul.s     $f16, $f22, $f0
     /* 1F032C 002F01AC 00000000 */  nop
   .L002F01B0:
@@ -1190,7 +1190,7 @@ glabel func_002EF140
     /* 1F0340 002F01C0 0400D626 */   addiu     $s6, $s6, 0x4
     /* 1F0344 002F01C4 00000000 */  nop
   .L002F01C8:
-    /* 1F0348 002F01C8 9074040C */  jal        func_0011D240
+    /* 1F0348 002F01C8 9074040C */  jal        FlushSpriteBuffer__7CSpriteFv
     /* 1F034C 002F01CC 00000000 */   nop
     /* 1F0350 002F01D0 0000C28F */  lw         $v0, 0x0($fp)
     /* 1F0354 002F01D4 01000424 */  addiu      $a0, $zero, 0x1

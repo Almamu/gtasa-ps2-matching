@@ -199,11 +199,7 @@ void CColAccel::cacheIPLSection(CEntity **ppListIn, int32 iListSize)
         }
         m_iNumSections++;
     }
-    else if (m_iCacheState == STATE_SAVING)
-    {
-        m_iSectionSize[m_iNumSections] = m_iNumIPLItems;
-        m_iNumSections++;
-    }
+    // nothing saved here on the PS2 (58c900 returns)
 }
 
 void CColAccel::addIPLEntity(CEntity **ppListIn, int32 iListSize, int32 iEntityIndex)

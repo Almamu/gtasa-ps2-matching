@@ -479,7 +479,7 @@ glabel ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* B4FBC 001B4E3C B000A627 */  addiu      $a2, $sp, 0xB0
     /* B4FC0 001B4E40 2D380000 */  daddu      $a3, $zero, $zero
     /* B4FC4 001B4E44 3000458C */  lw         $a1, 0x30($v0)
-    /* B4FC8 001B4E48 A0510F0C */  jal        func_003D4680
+    /* B4FC8 001B4E48 A0510F0C */  jal        CreateFxSystem__11FxManager_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTagUc
     /* B4FCC 001B4E4C 2D400000 */   daddu     $t0, $zero, $zero
     /* B4FD0 001B4E50 33000010 */  b          .L001B4F20
     /* B4FD4 001B4E54 2D984000 */   daddu     $s3, $v0, $zero

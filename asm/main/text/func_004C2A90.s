@@ -181,7 +181,7 @@ glabel StartAnim__16CTaskSimpleGetUpFP4CPed
     /* 3C2E90 004C2D10 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 3C2E94 004C2D14 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C2E98 004C2D18 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 3C2E9C 004C2D1C 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 3C2E9C 004C2D1C 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 3C2EA0 004C2D20 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C2EA4 004C2D24 2D100000 */  daddu      $v0, $zero, $zero
   .L004C2D28:

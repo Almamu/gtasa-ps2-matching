@@ -61,7 +61,7 @@ glabel func_00444EB0
     /* 3450E4 00444F64 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 3450E8 00444F68 04004424 */   addiu     $a0, $v0, 0x4
     /* 3450EC 00444F6C 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 3450F0 00444F70 A0E2100C */  jal        func_00438A80
+    /* 3450F0 00444F70 A0E2100C */  jal        __dt__30CTaskSimpleCarSetPedInAsDriverFv
     /* 3450F4 00444F74 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3450F8 00444F78 60000010 */  b          .L004450FC
     /* 3450FC 00444F7C 5000BFDF */   ld        $ra, 0x50($sp)

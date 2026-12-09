@@ -161,7 +161,7 @@ glabel func_00267D00
     /* 16809C 00267F1C 00000000 */   nop
     /* 1680A0 00267F20 0C004014 */  bnez       $v0, .L00267F54
     /* 1680A4 00267F24 8800A427 */   addiu     $a0, $sp, 0x88
-    /* 1680A8 00267F28 3491090C */  jal        func_002644D0
+    /* 1680A8 00267F28 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 1680AC 00267F2C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1680B0 00267F30 8C00A1C7 */  lwc1       $f1, 0x8C($sp)
     /* 1680B4 00267F34 8800A0C7 */  lwc1       $f0, 0x88($sp)
@@ -182,7 +182,7 @@ glabel func_00267D00
     /* 1680EC 00267F6C 17000010 */  b          .L00267FCC
     /* 1680F0 00267F70 1000A427 */   addiu     $a0, $sp, 0x10
   .L00267F74:
-    /* 1680F4 00267F74 3491090C */  jal        func_002644D0
+    /* 1680F4 00267F74 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 1680F8 00267F78 2D280000 */   daddu     $a1, $zero, $zero
     /* 1680FC 00267F7C 7400A1C7 */  lwc1       $f1, 0x74($sp)
     /* 168100 00267F80 7000A0C7 */  lwc1       $f0, 0x70($sp)
@@ -194,7 +194,7 @@ glabel func_00267D00
     /* 168118 00267F98 30000010 */  b          .L0026805C
     /* 16811C 00267F9C 640880E7 */   swc1      $f0, %gp_rel(D_0066BA54)($gp)
   .L00267FA0:
-    /* 168120 00267FA0 3491090C */  jal        func_002644D0
+    /* 168120 00267FA0 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 168124 00267FA4 00000000 */   nop
     /* 168128 00267FA8 5C00A1C7 */  lwc1       $f1, 0x5C($sp)
     /* 16812C 00267FAC 5800A0C7 */  lwc1       $f0, 0x58($sp)
@@ -206,10 +206,10 @@ glabel func_00267D00
     /* 168144 00267FC4 25000010 */  b          .L0026805C
     /* 168148 00267FC8 640880E7 */   swc1      $f0, %gp_rel(D_0066BA54)($gp)
   .L00267FCC:
-    /* 16814C 00267FCC 3491090C */  jal        func_002644D0
+    /* 16814C 00267FCC 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 168150 00267FD0 00000000 */   nop
     /* 168154 00267FD4 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 168158 00267FD8 3491090C */  jal        func_002644D0
+    /* 168158 00267FD8 3491090C */  jal        FindPlayerCentreOfWorldForMap__Fi
     /* 16815C 00267FDC 2D280000 */   daddu     $a1, $zero, $zero
     /* 168160 00267FE0 2800A6C7 */  lwc1       $f6, 0x28($sp)
     /* 168164 00267FE4 003F033C */  lui        $v1, (0x3F000000 >> 16)

@@ -11,9 +11,24 @@
 // The numbers left bare in this file (#4452) are Android's literals too: the subscripts of the rotations' temporaries
 // (tmp and mat, each explained where it's declared), and 0 and 1 for the unit matrix
 
-CMatrix::CMatrix(const CMatrix &m) : m_pRwMat(NULL), m_owner(false)
+// Hand-written on the PS2 (10eb40): the 64 bytes copied in quadwords, the RwMatrix pointer and owner flag in the pads
+// cleared after, `this` returned with paddub (as the game's other assembly functions move a register); operator+
+// (10fd70) calls it
+asm CMatrix::CMatrix(const CMatrix &m)
 {
-    *this = m;
+    .set noreorder
+    lq t0, 0(a1)
+    lq t1, 16(a1)
+    lq t2, 32(a1)
+    lq t3, 48(a1)
+    sq t0, 0(a0)
+    sq t1, 16(a0)
+    sq t2, 32(a0)
+    sq t3, 48(a0)
+    sw zero, 12(a0)
+    sw zero, 28(a0)
+    jr ra
+    paddub v0, a0, zero
 }
 
 CMatrix::CMatrix(RwMatrix *pRwMat, bool owner)

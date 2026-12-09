@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 #pragma auto_inline on
 // Android's streaming.cpp, checked against this binary.
 #include "Streaming.h"
@@ -130,6 +131,7 @@ void EmptyStreamingFunction3() // real name unknown: an empty function nothing c
 #include "../Core/ModelIds.h"
 #include "../IOP/cdstream/CdStream.h"
 #include "../RwStuff/ClumpLoad.h"
+#include "../Pipes/PC_PlantsMgr.h"
 
 // The numbers left bare in this file (#4452) are Android's literals too: model ids in the tables below, one-off timings
 // (the channels' load times, the next ped, gang and vehicle loads), frame staggers (& 127 == 106, & 63) and random
@@ -1798,6 +1800,8 @@ void CStreaming::LoadScene(const CVector &posn)
     InstanceLoadedModels(posn);
     ClearFlagForAll(STRFLAG_LOADSCENE);
     bLoadingScene = false;
+    // the PS2 updates the plants for the new position here (2c4488 calls 489130, as the cutscene overlay does)
+    CPlantMgr::PreUpdateOnceForNewCameraPos(posn);
 
     if (CWorld::Players[0].pPed)
         CPopulation::ManageAllPopulation();
@@ -2035,7 +2039,8 @@ void CStreaming::MakeSpaceFor(int32 bytes)
 
     while (ms_memoryUsed >= ms_memoryAvailable - bytes)
     {
-        if (!RemoveLeastUsedModel(STRFLAG_LOADSCENE))
+        // compared with it (2c5790 masks the result's byte), as the DWARF's constant deleted suggests
+        if (RemoveLeastUsedModel(STRFLAG_LOADSCENE) == deleted)
         {
             DeleteRwObjectsBehindCamera(ms_memoryAvailable - bytes);
             return;
@@ -2055,14 +2060,15 @@ CLink<CEntity *> *CStreaming::AddEntity(CEntity *pEntity)
         CLink<CEntity *> *pLastLink = ms_rwObjectInstances.GetLast()->GetPrevious();
         while (pLastLink != ms_rwObjectInstances.GetFirst())
         {
-            if (!pLastLink->item->m_nFlags.bImBeingRendered && !pLastLink->item->m_nFlags.bStreamingDontDelete)
+            // bStreamingDontDelete tested first on the PS2 (2c5850)
+            if (!pLastLink->item->m_nFlags.bStreamingDontDelete && !pLastLink->item->m_nFlags.bImBeingRendered)
             {
                 pLastLink->item->DeleteRwObject();
                 break;
             }
             pLastLink = pLastLink->GetPrevious();
         }
-        pLink = ms_rwObjectInstances.Insert(pEntity);
+        return ms_rwObjectInstances.Insert(pEntity);  // returned in place on the PS2 (2c58a8 branches to the end)
     }
     return pLink;
 }

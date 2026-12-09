@@ -150,7 +150,7 @@ glabel func_0017A6C0
     /* 7AA28 0017A8A8 B1048292 */  lbu        $v0, 0x4B1($s4)
     /* 7AA2C 0017A8AC 0001A427 */  addiu      $a0, $sp, 0x100
     /* 7AA30 0017A8B0 2D288002 */  daddu      $a1, $s4, $zero
-    /* 7AA34 0017A8B4 D0E5050C */  jal        func_00179740
+    /* 7AA34 0017A8B4 D0E5050C */  jal        GetPlaneGunsPosition__8CVehicleFi
     /* 7AA38 0017A8B8 03004630 */   andi      $a2, $v0, 0x3
     /* 7AA3C 0017A8BC 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 7AA40 0017A8C0 E000A427 */  addiu      $a0, $sp, 0xE0
@@ -197,7 +197,7 @@ glabel func_0017A6C0
     /* 7AAE4 0017A964 B1048292 */  lbu        $v0, 0x4B1($s4)
     /* 7AAE8 0017A968 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 7AAEC 0017A96C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 7AAF0 0017A970 D0E5050C */  jal        func_00179740
+    /* 7AAF0 0017A970 D0E5050C */  jal        GetPlaneGunsPosition__8CVehicleFi
     /* 7AAF4 0017A974 03004630 */   andi      $a2, $v0, 0x3
     /* 7AAF8 0017A978 D000A2C7 */  lwc1       $f2, 0xD0($sp)
     /* 7AAFC 0017A97C 2D280002 */  daddu      $a1, $s0, $zero

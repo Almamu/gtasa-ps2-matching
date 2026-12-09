@@ -29,7 +29,7 @@ glabel func_002AC5E0
     /* 1AC7A0 002AC620 5000A527 */  addiu      $a1, $sp, 0x50
     /* 1AC7A4 002AC624 7C00A627 */  addiu      $a2, $sp, 0x7C
     /* 1AC7A8 002AC628 5C00A1E7 */  swc1       $f1, 0x5C($sp)
-    /* 1AC7AC 002AC62C 94C20A0C */  jal        func_002B0A50
+    /* 1AC7AC 002AC62C 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1AC7B0 002AC630 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 1AC7B4 002AC634 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 1AC7B8 002AC638 7800A427 */  addiu      $a0, $sp, 0x78
@@ -48,7 +48,7 @@ glabel func_002AC5E0
     /* 1AC7EC 002AC66C 4000A527 */  addiu      $a1, $sp, 0x40
     /* 1AC7F0 002AC670 7800A627 */  addiu      $a2, $sp, 0x78
     /* 1AC7F4 002AC674 4C00A1E7 */  swc1       $f1, 0x4C($sp)
-    /* 1AC7F8 002AC678 94C20A0C */  jal        func_002B0A50
+    /* 1AC7F8 002AC678 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1AC7FC 002AC67C 4400A0E7 */   swc1      $f0, 0x44($sp)
     /* 1AC800 002AC680 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 1AC804 002AC684 7400A427 */  addiu      $a0, $sp, 0x74
@@ -67,7 +67,7 @@ glabel func_002AC5E0
     /* 1AC838 002AC6B8 3000A527 */  addiu      $a1, $sp, 0x30
     /* 1AC83C 002AC6BC 7400A627 */  addiu      $a2, $sp, 0x74
     /* 1AC840 002AC6C0 3C00A1E7 */  swc1       $f1, 0x3C($sp)
-    /* 1AC844 002AC6C4 94C20A0C */  jal        func_002B0A50
+    /* 1AC844 002AC6C4 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1AC848 002AC6C8 3400A0E7 */   swc1      $f0, 0x34($sp)
     /* 1AC84C 002AC6CC FF000524 */  addiu      $a1, $zero, 0xFF
     /* 1AC850 002AC6D0 7000A427 */  addiu      $a0, $sp, 0x70
@@ -86,7 +86,7 @@ glabel func_002AC5E0
     /* 1AC884 002AC704 2000A527 */  addiu      $a1, $sp, 0x20
     /* 1AC888 002AC708 7000A627 */  addiu      $a2, $sp, 0x70
     /* 1AC88C 002AC70C 2C00A1E7 */  swc1       $f1, 0x2C($sp)
-    /* 1AC890 002AC710 94C20A0C */  jal        func_002B0A50
+    /* 1AC890 002AC710 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1AC894 002AC714 2400A0E7 */   swc1      $f0, 0x24($sp)
     /* 1AC898 002AC718 2C09838F */  lw         $v1, %gp_rel(m_snTimeInMillisecondsPauseMode__6CTimer)($gp)
     /* 1AC89C 002AC71C F40B828F */  lw         $v0, %gp_rel(D_0066BDE4)($gp)
@@ -120,7 +120,7 @@ glabel func_002AC5E0
     /* 1AC908 002AC788 1800A2AF */  sw         $v0, 0x18($sp)
     /* 1AC90C 002AC78C 1000A527 */  addiu      $a1, $sp, 0x10
     /* 1AC910 002AC790 6C00A627 */  addiu      $a2, $sp, 0x6C
-    /* 1AC914 002AC794 94C20A0C */  jal        func_002B0A50
+    /* 1AC914 002AC794 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1AC918 002AC798 1400A0E7 */   swc1      $f0, 0x14($sp)
     /* 1AC91C 002AC79C 2D200000 */  daddu      $a0, $zero, $zero
   .L002AC7A0:

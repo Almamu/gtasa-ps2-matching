@@ -92,7 +92,7 @@ glabel func_002C2900
     /* 1C2BB0 002C2A30 4000398F */  lw         $t9, 0x40($t9)
     /* 1C2BB4 002C2A34 09F82003 */  jalr       $t9
     /* 1C2BB8 002C2A38 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1C2BBC 002C2A3C 1828040C */  jal        func_0010A060
+    /* 1C2BBC 002C2A3C 1828040C */  jal        RemoveAnimBlockRefWithoutDelete__12CAnimManagerFi
     /* 1C2BC0 002C2A40 2D204000 */   daddu     $a0, $v0, $zero
     /* 1C2BC4 002C2A44 12000010 */  b          .L002C2A90
     /* 1C2BC8 002C2A48 00000000 */   nop
@@ -116,7 +116,7 @@ glabel func_002C2900
     /* 1C2C0C 002C2A8C 18C50426 */   addiu     $a0, $s0, -0x3AE8
   .L002C2A90:
     /* 1C2C10 002C2A90 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1C2C14 002C2A94 38E00C0C */  jal        func_003380E0
+    /* 1C2C14 002C2A94 38E00C0C */  jal        RwStreamClose
     /* 1C2C18 002C2A98 6800A527 */   addiu     $a1, $sp, 0x68
     /* 1C2C1C 002C2A9C 7C00033C */  lui        $v1, %hi(D_007C3D76)
     /* 1C2C20 002C2AA0 FF008232 */  andi       $v0, $s4, 0xFF

@@ -49,9 +49,14 @@ uint32 CKeyGen::GetKey(const char *pString)
 {
     uint32 crc = 0xffffffff;
 
-    while (*pString)
+    // a tested do-while and the bytes xored, on the PS2 (4d6250)
+    if (*pString)
     {
-        crc = keyTable[(crc ^ *pString++) & 0xff] ^ (crc >> 8);
+        do
+        {
+            crc = keyTable[(uint8)*pString ^ (uint8)crc] ^ (crc >> 8);
+            pString++;
+        } while (*pString);
     }
 
     return crc;
@@ -61,10 +66,14 @@ uint32 CKeyGen::GetUppercaseKey(const char *pString)
 {
     uint32 crc = 0xffffffff;
 
-    while (*pString)
+    // a tested do-while and the bytes xored, on the PS2 (4d62a0)
+    if (*pString)
     {
-        crc = keyTable[(crc ^ toupper(*pString)) & 0xff] ^ (crc >> 8);
-        pString++;
+        do
+        {
+            crc = keyTable[(uint8)crc ^ (uint8)toupper(*pString)] ^ (crc >> 8);
+            pString++;
+        } while (*pString);
     }
 
     return crc;
@@ -72,9 +81,14 @@ uint32 CKeyGen::GetUppercaseKey(const char *pString)
 
 uint32 CKeyGen::AppendStringToKey(uint32 key, const char *pString)
 {
-    while (*pString)
+    // as GetKey's (4d6320)
+    if (*pString)
     {
-        key = keyTable[(key ^ *pString++) & 0xff] ^ (key >> 8);
+        do
+        {
+            key = keyTable[(uint8)*pString ^ (uint8)key] ^ (key >> 8);
+            pString++;
+        } while (*pString);
     }
 
     return key;

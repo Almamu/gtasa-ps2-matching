@@ -39,7 +39,7 @@ glabel func_002FA450
     /* 1FA638 002FA4B8 11004010 */  beqz       $v0, .L002FA500
     /* 1FA63C 002FA4BC 00000000 */   nop
     /* 1FA640 002FA4C0 01000224 */  addiu      $v0, $zero, 0x1
-    /* 1FA644 002FA4C4 2C41040C */  jal        func_001104B0
+    /* 1FA644 002FA4C4 2C41040C */  jal        DefinedState__Fv
     /* 1FA648 002FA4C8 440F82A3 */   sb        $v0, %gp_rel(D_0066C134)($gp)
     /* 1FA64C 002FA4CC 241B090C */  jal        func_00246C90
     /* 1FA650 002FA4D0 00000000 */   nop

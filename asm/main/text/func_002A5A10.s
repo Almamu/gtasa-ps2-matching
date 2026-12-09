@@ -35,7 +35,7 @@ glabel func_002A5A10
     /* 1A5BE8 002A5A68 36A80046 */  c.le.s     $f21, $f0
     /* 1A5BEC 002A5A6C 76010045 */  bc1f       .L002A6048
     /* 1A5BF0 002A5A70 00000000 */   nop
-    /* 1A5BF4 002A5A74 FC0A8393 */  lbu        $v1, %gp_rel(PS2Symbol__5CFont)($gp)
+    /* 1A5BF4 002A5A74 FC0A8393 */  lbu        $v1, %gp_rel(D_0066BCEC)($gp)
     /* 1A5BF8 002A5A78 4F006010 */  beqz       $v1, .L002A5BB8
     /* 1A5BFC 002A5A7C 00000000 */   nop
     /* 1A5C00 002A5A80 F7FF6224 */  addiu      $v0, $v1, -0x9
@@ -111,7 +111,7 @@ glabel func_002A5A10
     /* 1A5CFC 002A5B7C 00000046 */  add.s      $f0, $f0, $f0
   .L002A5B80:
     /* 1A5D00 002A5B80 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1A5D04 002A5B84 FC0A8393 */  lbu        $v1, %gp_rel(PS2Symbol__5CFont)($gp)
+    /* 1A5D04 002A5B84 FC0A8393 */  lbu        $v1, %gp_rel(D_0066BCEC)($gp)
     /* 1A5D08 002A5B88 7C00023C */  lui        $v0, %hi(D_007C2480)
     /* 1A5D0C 002A5B8C 4000A527 */  addiu      $a1, $sp, 0x40
     /* 1A5D10 002A5B90 80244224 */  addiu      $v0, $v0, %lo(D_007C2480)
@@ -119,7 +119,7 @@ glabel func_002A5A10
     /* 1A5D18 002A5B98 00A00046 */  add.s      $f0, $f20, $f0
     /* 1A5D1C 002A5B9C 80180300 */  sll        $v1, $v1, 2
     /* 1A5D20 002A5BA0 21204300 */  addu       $a0, $v0, $v1
-    /* 1A5D24 002A5BA4 94C20A0C */  jal        func_002B0A50
+    /* 1A5D24 002A5BA4 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 1A5D28 002A5BA8 4400A0E7 */   swc1      $f0, 0x44($sp)
     /* 1A5D2C 002A5BAC 26010010 */  b          .L002A6048
     /* 1A5D30 002A5BB0 00000000 */   nop

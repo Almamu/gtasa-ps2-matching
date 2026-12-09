@@ -383,7 +383,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C8D08 003C8B88 AC3F023C */  lui        $v0, (0x3FACE9CC >> 16)
     /* 2C8D0C 003C8B8C CCE94234 */  ori        $v0, $v0, (0x3FACE9CC & 0xFFFF)
     /* 2C8D10 003C8B90 00608244 */  mtc1       $v0, $f12
-    /* 2C8D14 003C8B94 7CD0060C */  jal        func_001B41F0
+    /* 2C8D14 003C8B94 7CD0060C */  jal        SetMatrixForTrainCrossing__7CObjectFP7CMatrixf
     /* 2C8D18 003C8B98 1400048E */   lw        $a0, 0x14($s0)
     /* 2C8D1C 003C8B9C 00000000 */  nop
   .L003C8BA0:

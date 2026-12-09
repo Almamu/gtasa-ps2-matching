@@ -1886,7 +1886,7 @@ glabel func_00313480
     /* 2150FC 00314F7C 4001A427 */  addiu      $a0, $sp, 0x140
     /* 215100 00314F80 4001B7E7 */  swc1       $f23, 0x140($sp)
     /* 215104 00314F84 4401B6E7 */  swc1       $f22, 0x144($sp)
-    /* 215108 00314F88 A4100B0C */  jal        func_002C4290
+    /* 215108 00314F88 A4100B0C */  jal        LoadScene__10CStreamingFRC7CVector
     /* 21510C 00314F8C 4801B5E7 */   swc1      $f21, 0x148($sp)
     /* 215110 00314F90 50ED090C */  jal        Update__6CTimerFv
     /* 215114 00314F94 00000000 */   nop
@@ -2167,7 +2167,7 @@ glabel func_00313480
     /* 215510 00315390 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 215514 00315394 0802A0E7 */  swc1       $f0, 0x208($sp)
     /* 215518 00315398 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 21551C 0031539C DC05160C */  jal        func_00581770
+    /* 21551C 0031539C DC05160C */  jal        SetMissionAudioPosition__12CAudioEngineFUcR7CVector
     /* 215520 003153A0 FF004530 */   andi      $a1, $v0, 0xFF
     /* 215524 003153A4 EA000010 */  b          .L00315750
     /* 215528 003153A8 2D100000 */   daddu     $v0, $zero, $zero

@@ -621,7 +621,7 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C81BC 001C803C 0C000045 */  bc1f       .L001C8070
     /* C81C0 001C8040 00000000 */   nop
     /* C81C4 001C8044 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* C81C8 001C8048 B8950F0C */  jal        func_003E56E0
+    /* C81C8 001C8048 B8950F0C */  jal        __ct__25CEventPotentialGetRunOverFP8CVehicle
     /* C81CC 001C804C 2D288002 */   daddu     $a1, $s4, $zero
     /* C81D0 001C8050 B404228E */  lw         $v0, 0x4B4($s1)
     /* C81D4 001C8054 D000A527 */  addiu      $a1, $sp, 0xD0
@@ -629,7 +629,7 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C81DC 001C805C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* C81E0 001C8060 68004424 */   addiu     $a0, $v0, 0x68
     /* C81E4 001C8064 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* C81E8 001C8068 D0950F0C */  jal        __dt__30CEventPotentialWalkIntoVehicleFv
+    /* C81E8 001C8068 D0950F0C */  jal        func_003E5740
     /* C81EC 001C806C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001C8070:
     /* C81F0 001C8070 6B00C012 */  beqz       $s6, .L001C8220
@@ -694,7 +694,7 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C82CC 001C814C 36080046 */  c.le.s     $f1, $f0
     /* C82D0 001C8150 33000045 */  bc1f       .L001C8220
     /* C82D4 001C8154 B000A427 */   addiu     $a0, $sp, 0xB0
-    /* C82D8 001C8158 B8950F0C */  jal        func_003E56E0
+    /* C82D8 001C8158 B8950F0C */  jal        __ct__25CEventPotentialGetRunOverFP8CVehicle
     /* C82DC 001C815C 2D288002 */   daddu     $a1, $s4, $zero
     /* C82E0 001C8160 B404228E */  lw         $v0, 0x4B4($s1)
     /* C82E4 001C8164 B000A527 */  addiu      $a1, $sp, 0xB0
@@ -745,7 +745,7 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C838C 001C820C 00000000 */  nop
   .L001C8210:
     /* C8390 001C8210 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* C8394 001C8214 D0950F0C */  jal        __dt__30CEventPotentialWalkIntoVehicleFv
+    /* C8394 001C8214 D0950F0C */  jal        func_003E5740
     /* C8398 001C8218 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* C839C 001C821C 00000000 */  nop
   .L001C8220:

@@ -41,9 +41,9 @@ glabel func_00182850
     /* 82A38 001828B8 00000000 */   nop
     /* 82A3C 001828BC 6C18060C */  jal        func_001861B0
     /* 82A40 001828C0 00000000 */   nop
-    /* 82A44 001828C4 2C41040C */  jal        func_001104B0
+    /* 82A44 001828C4 2C41040C */  jal        DefinedState__Fv
     /* 82A48 001828C8 00000000 */   nop
-    /* 82A4C 001828CC A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 82A4C 001828CC A8130F0C */  jal        func_003C4EA0
     /* 82A50 001828D0 00000000 */   nop
     /* 82A54 001828D4 8200013C */  lui        $at, %hi(D_008250D0)
     /* 82A58 001828D8 9802858F */  lw         $a1, %gp_rel(D_0066B488)($gp)
@@ -1173,7 +1173,7 @@ glabel func_00182850
     /* 83B04 00183984 00000000 */   nop
     /* 83B08 00183988 F024060C */  jal        func_001893C0
     /* 83B0C 0018398C 00000000 */   nop
-    /* 83B10 00183990 2C41040C */  jal        func_001104B0
+    /* 83B10 00183990 2C41040C */  jal        DefinedState__Fv
     /* 83B14 00183994 00000000 */   nop
   .L00183998:
     /* 83B18 00183998 7000BFDF */  ld         $ra, 0x70($sp)

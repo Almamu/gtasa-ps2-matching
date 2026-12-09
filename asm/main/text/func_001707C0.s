@@ -390,7 +390,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70EC0 00170D40 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 70EC4 00170D44 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 70EC8 00170D48 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 70ECC 00170D4C 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 70ECC 00170D4C 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 70ED0 00170D50 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 70ED4 00170D54 9D010010 */  b          .L001713CC
     /* 70ED8 00170D58 00000000 */   nop

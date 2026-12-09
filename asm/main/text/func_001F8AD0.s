@@ -244,7 +244,7 @@ glabel func_001F8AD0
     /* F8FC8 001F8E48 0300023C */  lui        $v0, (0x30D40 >> 16)
     /* F8FCC 001F8E4C 2D200002 */  daddu      $a0, $s0, $zero
     /* F8FD0 001F8E50 F020A524 */  addiu      $a1, $a1, %lo(ScriptSpace__11CTheScripts)
-    /* F8FD4 001F8E54 94CC080C */  jal        func_00233250
+    /* F8FD4 001F8E54 94CC080C */  jal        Read__8CFileMgrFiPci
     /* F8FD8 001F8E58 400D4634 */   ori       $a2, $v0, (0x30D40 & 0xFFFF)
     /* F8FDC 001F8E5C DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* F8FE0 001F8E60 2D200002 */   daddu     $a0, $s0, $zero

@@ -326,7 +326,7 @@ glabel func_0020FA90
     /* 110090 0020FF10 88EF258C */  lw         $a1, %lo(D_006FEF88)($at)
     /* 110094 0020FF14 2D302002 */  daddu      $a2, $s1, $zero
     /* 110098 0020FF18 9001A727 */  addiu      $a3, $sp, 0x190
-    /* 11009C 0020FF1C 4C95080C */  jal        func_00225530
+    /* 11009C 0020FF1C 4C95080C */  jal        GetLookAlongGroundPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector
     /* 1100A0 0020FF20 A001A827 */   addiu     $t0, $sp, 0x1A0
     /* 1100A4 0020FF24 BC0591AF */  sw         $s1, %gp_rel(D_0066B7AC)($gp)
     /* 1100A8 0020FF28 FF005330 */  andi       $s3, $v0, 0xFF
@@ -481,7 +481,7 @@ glabel func_0020FA90
     /* 1102C4 00210144 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 1102C8 00210148 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 1102CC 0021014C B4008CC6 */  lwc1       $f12, 0xB4($s4)
-    /* 1102D0 00210150 0051080C */  jal        func_00214400
+    /* 1102D0 00210150 0051080C */  jal        AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
     /* 1102D4 00210154 9001A627 */   addiu     $a2, $sp, 0x190
     /* 1102D8 00210158 9C0181C6 */  lwc1       $f1, 0x19C($s4)
     /* 1102DC 0021015C 90018426 */  addiu      $a0, $s4, 0x190
@@ -773,7 +773,7 @@ glabel func_0020FA90
     /* 110710 00210590 AF01A293 */  lbu        $v0, 0x1AF($sp)
     /* 110714 00210594 73004010 */  beqz       $v0, .L00210764
     /* 110718 00210598 00000000 */   nop
-    /* 11071C 0021059C 5CA281C7 */  lwc1       $f1, %gp_rel(D_0066544C)($gp)
+    /* 11071C 0021059C 5CA281C7 */  lwc1       $f1, %gp_rel(ARRESTDIST_ABOVE_GROUND)($gp)
     /* 110720 002105A0 00000146 */  add.s      $f0, $f0, $f1
     /* 110724 002105A4 6F000010 */  b          .L00210764
     /* 110728 002105A8 000000E6 */   swc1      $f0, 0x0($s0)
@@ -908,7 +908,7 @@ glabel func_0020FA90
     /* 110924 002107A4 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 110928 002107A8 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 11092C 002107AC B4008CC6 */  lwc1       $f12, 0xB4($s4)
-    /* 110930 002107B0 0051080C */  jal        func_00214400
+    /* 110930 002107B0 0051080C */  jal        AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
     /* 110934 002107B4 9001A627 */   addiu     $a2, $sp, 0x190
     /* 110938 002107B8 9C0181C6 */  lwc1       $f1, 0x19C($s4)
     /* 11093C 002107BC 90018426 */  addiu      $a0, $s4, 0x190
@@ -957,7 +957,7 @@ glabel func_0020FA90
     /* 1109E4 00210864 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 1109E8 00210868 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 1109EC 0021086C B4008CC6 */  lwc1       $f12, 0xB4($s4)
-    /* 1109F0 00210870 0051080C */  jal        func_00214400
+    /* 1109F0 00210870 0051080C */  jal        AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
     /* 1109F4 00210874 9001A627 */   addiu     $a2, $sp, 0x190
   .L00210878:
     /* 1109F8 00210878 01000224 */  addiu      $v0, $zero, 0x1

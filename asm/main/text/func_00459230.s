@@ -121,7 +121,7 @@ glabel LookForSexyCars__26CTaskComplexWanderStandardFP4CPed
     /* 359550 004593D0 2D288002 */   daddu     $a1, $s4, $zero
     /* 359554 004593D4 9000A427 */  addiu      $a0, $sp, 0x90
     /* 359558 004593D8 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 35955C 004593DC 609A0F0C */  jal        func_003E6980
+    /* 35955C 004593DC 609A0F0C */  jal        __dt__17CEventSexyVehicleFv
     /* 359560 004593E0 01001064 */   daddiu    $s0, $zero, 0x1
     /* 359564 004593E4 05000010 */  b          .L004593FC
     /* 359568 004593E8 2D100002 */   daddu     $v0, $s0, $zero

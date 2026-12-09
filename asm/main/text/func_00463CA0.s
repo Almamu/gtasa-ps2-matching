@@ -582,7 +582,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364664 004644E4 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 364668 004644E8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36466C 004644EC 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 364670 004644F0 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 364670 004644F0 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 364674 004644F4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 364678 004644F8 02020010 */  b          .L00464D04
     /* 36467C 004644FC 58078482 */   lb        $a0, 0x758($s4)
@@ -1631,7 +1631,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 365594 00465414 05004010 */  beqz       $v0, .L0046542C
     /* 365598 00465418 2D280002 */   daddu     $a1, $s0, $zero
     /* 36559C 0046541C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3655A0 00465420 38A30F0C */  jal        func_003E8CE0
+    /* 3655A0 00465420 38A30F0C */  jal        __ct__16CEventGunAimedAtFP4CPed
     /* 3655A4 00465424 2D288002 */   daddu     $a1, $s4, $zero
     /* 3655A8 00465428 2D280002 */  daddu      $a1, $s0, $zero
   .L0046542C:
@@ -1647,7 +1647,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3655D0 00465450 0B000010 */  b          .L00465480
     /* 3655D4 00465454 00000000 */   nop
   .L00465458:
-    /* 3655D8 00465458 38A30F0C */  jal        func_003E8CE0
+    /* 3655D8 00465458 38A30F0C */  jal        __ct__16CEventGunAimedAtFP4CPed
     /* 3655DC 0046545C 2D288002 */   daddu     $a1, $s4, $zero
     /* 3655E0 00465460 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3655E4 00465464 B000A527 */  addiu      $a1, $sp, 0xB0

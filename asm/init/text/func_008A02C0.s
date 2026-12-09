@@ -88,7 +88,7 @@ glabel func_008A02C0
   .L008A03D8:
     /* 12A58 008A03D8 8C1A858F */  lw         $a1, 0x1A8C($gp) /* Failed to symbolize address 0x0066CC7C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 12A5C 008A03DC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 12A60 008A03E0 94CC080C */  jal        func_00233250
+    /* 12A60 008A03E0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 12A64 008A03E4 5AB10634 */   ori       $a2, $zero, 0xB15A
     /* 12A68 008A03E8 5AB10334 */  ori        $v1, $zero, 0xB15A
     /* 12A6C 008A03EC 06004310 */  beq        $v0, $v1, .L008A0408

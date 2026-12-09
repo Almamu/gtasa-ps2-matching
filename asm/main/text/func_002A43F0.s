@@ -64,7 +64,7 @@ glabel func_002A43F0
     /* 1A463C 002A44BC 43080246 */  div.s      $f1, $f1, $f2
     /* 1A4640 002A44C0 00000000 */  nop
     /* 1A4644 002A44C4 00000000 */  nop
-    /* 1A4648 002A44C8 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 1A4648 002A44C8 A8130F0C */  jal        func_003C4EA0
     /* 1A464C 002A44CC 02050146 */   mul.s     $f20, $f0, $f1
     /* 1A4650 002A44D0 71030010 */  b          .L002A5298
     /* 1A4654 002A44D4 2D900000 */   daddu     $s2, $zero, $zero

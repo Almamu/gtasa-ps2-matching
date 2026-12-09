@@ -220,6 +220,7 @@ inline T *CPool<T, S>::GetSlot(int32 index)
     return (T *)&m_aStorage[index];
 }
 
+// not inline on the PS2: CCarGenerator::Process and the script units call their unit's copy
 // No test of the index for being negative, which Android's has: CPools::GetVehicle and CCarGenerator::Process go
 // straight to the flags
 // GetAt, GetIndex and GetJustIndex aren't inline on the PS2 either: the script files, ProjectileInfo.cpp
@@ -232,9 +233,10 @@ T *CPool<T, S>::GetAt(int32 index)
     return NULL;
 }
 
+// not inline on the PS2 (nor GetJustIndex_NoFreeAssert): New(int32) calls its unit's copy (Object.cpp's, Ped.cpp's)
 // the DWARF's SetNotFreeAt has no slot local, and a FreeIndexSet that nothing reads (always false)
 template <typename T, typename S>
-inline void CPool<T, S>::SetNotFreeAt(int32 index)
+void CPool<T, S>::SetNotFreeAt(int32 index)
 {
     SetIsFree(index >> POOL_INDEX_SHIFT, false);
     SetReference(index >> POOL_INDEX_SHIFT, index & POOL_FLAG_REFERENCE_MASK);
@@ -244,6 +246,7 @@ inline void CPool<T, S>::SetNotFreeAt(int32 index)
         ;
 }
 
+// not inline on the PS2: CCarCtrl::SetCoordsOfScriptCar, CRemote and the script units call their unit's copy
 // `+` where Android has `|`: every inlined copy of the vehicle pool's adds (`add eax, edx`), and CPools::GetVehicleRef
 // matches with it. The out-of-line copy (424160) and CRemote's have the flags' address as [index + flags], which
 // nothing here gives yet
@@ -254,6 +257,9 @@ int32 CPool<T, S>::GetIndex(T *pT)
     return (index << POOL_INDEX_SHIFT) + m_aFlags[index];
 }
 
+// not inline on the PS2: CColStore::AddColSlot calls its unit's copy (3a05b0), as the IplStore, TxdStore, entryexits
+// and stuntjump units do theirs; a template member that isn't inline is only instantiated at the end of the unit, past
+// auto-inlining's reach
 template <typename T, typename S>
 int32 CPool<T, S>::GetJustIndex(T *pT)
 {
@@ -262,7 +268,7 @@ int32 CPool<T, S>::GetJustIndex(T *pT)
 }
 
 template <typename T, typename S>
-inline int32 CPool<T, S>::GetJustIndex_NoFreeAssert(T *pT)
+int32 CPool<T, S>::GetJustIndex_NoFreeAssert(T *pT)
 {
     int32 index = (int32)((StorageType *)pT - m_aStorage);
     return index;

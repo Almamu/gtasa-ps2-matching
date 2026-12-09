@@ -58,7 +58,7 @@ glabel ComputeKnockOffBikeResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2F8DD4 003F8C54 A0860F0C */  jal        ComputeDamageResponse__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponseb
     /* 2F8DD8 003F8C58 01000724 */   addiu     $a3, $zero, 0x1
     /* 2F8DDC 003F8C5C 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 2F8DE0 003F8C60 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 2F8DE0 003F8C60 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 2F8DE4 003F8C64 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2F8DE8 003F8C68 6001A427 */  addiu      $a0, $sp, 0x160
   .L003F8C6C:

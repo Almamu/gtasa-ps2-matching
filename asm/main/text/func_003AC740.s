@@ -664,7 +664,7 @@ glabel func_003AC740
     /* 2AD280 003AD100 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 2AD284 003AD104 68000524 */  addiu      $a1, $zero, 0x68
     /* 2AD288 003AD108 00688244 */  mtc1       $v0, $f13
-    /* 2AD28C 003AD10C 0806160C */  jal        func_00581820
+    /* 2AD28C 003AD10C 0806160C */  jal        ReportMissionAudioEvent__12CAudioEngineFUsP9CPhysicalff
     /* 2AD290 003AD110 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 2AD294 003AD114 00000000 */  nop
   .L003AD118:
@@ -719,7 +719,7 @@ glabel func_003AC740
     /* 2AD350 003AD1D0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 2AD354 003AD1D4 68000524 */  addiu      $a1, $zero, 0x68
     /* 2AD358 003AD1D8 00688244 */  mtc1       $v0, $f13
-    /* 2AD35C 003AD1DC 0806160C */  jal        func_00581820
+    /* 2AD35C 003AD1DC 0806160C */  jal        ReportMissionAudioEvent__12CAudioEngineFUsP9CPhysicalff
     /* 2AD360 003AD1E0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 2AD364 003AD1E4 00000000 */  nop
   .L003AD1E8:

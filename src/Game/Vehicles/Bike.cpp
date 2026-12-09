@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 // Camera.h first, for MIN_HORIZONTAL_ACCEL's place among the header constants (c1c808)
 #include "../Core/Camera.h"
 #include "Bike.h"

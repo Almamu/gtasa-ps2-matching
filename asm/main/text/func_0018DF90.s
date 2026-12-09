@@ -85,14 +85,14 @@ glabel func_0018DF90
     /* 8E218 0018E098 BA00A527 */  addiu      $a1, $sp, 0xBA
     /* 8E21C 0018E09C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 8E220 0018E0A0 02000624 */  addiu      $a2, $zero, 0x2
-    /* 8E224 0018E0A4 94CC080C */  jal        func_00233250
+    /* 8E224 0018E0A4 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8E228 0018E0A8 B400A0AF */   sw        $zero, 0xB4($sp)
     /* 8E22C 0018E0AC B400A28F */  lw         $v0, 0xB4($sp)
     /* 8E230 0018E0B0 2D20A002 */  daddu      $a0, $s5, $zero
     /* 8E234 0018E0B4 BA00A527 */  addiu      $a1, $sp, 0xBA
     /* 8E238 0018E0B8 02000624 */  addiu      $a2, $zero, 0x2
     /* 8E23C 0018E0BC 02004224 */  addiu      $v0, $v0, 0x2
-    /* 8E240 0018E0C0 94CC080C */  jal        func_00233250
+    /* 8E240 0018E0C0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8E244 0018E0C4 B400A2AF */   sw        $v0, 0xB4($sp)
     /* 8E248 0018E0C8 B400A28F */  lw         $v0, 0xB4($sp)
     /* 8E24C 0018E0CC AC00B327 */  addiu      $s3, $sp, 0xAC
@@ -106,7 +106,7 @@ glabel func_0018DF90
   .L0018E0E8:
     /* 8E268 0018E0E8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 8E26C 0018E0EC BE00A527 */  addiu      $a1, $sp, 0xBE
-    /* 8E270 0018E0F0 94CC080C */  jal        func_00233250
+    /* 8E270 0018E0F0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8E274 0018E0F4 01000624 */   addiu     $a2, $zero, 0x1
     /* 8E278 0018E0F8 01000324 */  addiu      $v1, $zero, 0x1
     /* 8E27C 0018E0FC 0C004314 */  bne        $v0, $v1, .L0018E130
@@ -161,7 +161,7 @@ glabel func_0018DF90
   .L0018E1B8:
     /* 8E338 0018E1B8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 8E33C 0018E1BC BD00A527 */  addiu      $a1, $sp, 0xBD
-    /* 8E340 0018E1C0 94CC080C */  jal        func_00233250
+    /* 8E340 0018E1C0 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8E344 0018E1C4 01000624 */   addiu     $a2, $zero, 0x1
     /* 8E348 0018E1C8 01000324 */  addiu      $v1, $zero, 0x1
     /* 8E34C 0018E1CC 0C004314 */  bne        $v0, $v1, .L0018E200
@@ -198,7 +198,7 @@ glabel func_0018DF90
   .L0018E240:
     /* 8E3C0 0018E240 2D20A002 */  daddu      $a0, $s5, $zero
     /* 8E3C4 0018E244 BC00A527 */  addiu      $a1, $sp, 0xBC
-    /* 8E3C8 0018E248 94CC080C */  jal        func_00233250
+    /* 8E3C8 0018E248 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8E3CC 0018E24C 01000624 */   addiu     $a2, $zero, 0x1
     /* 8E3D0 0018E250 01000324 */  addiu      $v1, $zero, 0x1
     /* 8E3D4 0018E254 0C004314 */  bne        $v0, $v1, .L0018E288
@@ -225,7 +225,7 @@ glabel func_0018DF90
   .L0018E2A0:
     /* 8E420 0018E2A0 2D20A002 */  daddu      $a0, $s5, $zero
     /* 8E424 0018E2A4 BF00A527 */  addiu      $a1, $sp, 0xBF
-    /* 8E428 0018E2A8 94CC080C */  jal        func_00233250
+    /* 8E428 0018E2A8 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 8E42C 0018E2AC 01000624 */   addiu     $a2, $zero, 0x1
     /* 8E430 0018E2B0 B400A38F */  lw         $v1, 0xB4($sp)
     /* 8E434 0018E2B4 01004226 */  addiu      $v0, $s2, 0x1

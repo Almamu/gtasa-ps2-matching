@@ -81,7 +81,8 @@ inline CompressedFloat CompressNormalFloat(const float f)
 // the original's scheduling through CColTrianglePlane::GetNormal (#2213, #2214)
 inline float DecompressNormalFloat(const CompressedFloat i)
 {
-    return (i / COMPRESSED_NORMAL_SCALE);
+    // a multiplication by the reciprocal on the PS2 (CAnimBlendSequence::Uncompress, 10bcf0: 1/4096)
+    return (i * (1.0f / COMPRESSED_NORMAL_SCALE));
 }
 
 // The quaternion pair is defined here, after the normal floats it's made of, as libGTASA's DWARF has it

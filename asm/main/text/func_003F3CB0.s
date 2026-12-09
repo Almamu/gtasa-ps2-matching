@@ -32,7 +32,7 @@ glabel func_003F3CB0
     /* 2F3E7C 003F3CFC 0000858E */  lw         $a1, 0x0($s4)
     /* 2F3E80 003F3D00 2D200002 */  daddu      $a0, $s0, $zero
     /* 2F3E84 003F3D04 18001226 */  addiu      $s2, $s0, 0x18
-    /* 2F3E88 003F3D08 F8850F0C */  jal        func_003E17E0
+    /* 2F3E88 003F3D08 F8850F0C */  jal        IsHeadOnCollision__23CEventBuildingCollisionCFRC4CPed
     /* 2F3E8C 003F3D0C 24001126 */   addiu     $s1, $s0, 0x24
     /* 2F3E90 003F3D10 0E001086 */  lh         $s0, 0xE($s0)
     /* 2F3E94 003F3D14 01000324 */  addiu      $v1, $zero, 0x1

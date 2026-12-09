@@ -526,7 +526,7 @@ glabel func_00165790
     /* 660D8 00165F58 2D284002 */  daddu      $a1, $s2, $zero
     /* 660DC 00165F5C 00608244 */  mtc1       $v0, $f12
     /* 660E0 00165F60 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 660E4 00165F64 B803160C */  jal        func_00580EE0
+    /* 660E4 00165F64 B803160C */  jal        ReportWaterSplash__12CAudioEngineFP9CPhysicalfUc
     /* 660E8 00165F68 2D300000 */   daddu     $a2, $zero, $zero
     /* 660EC 00165F6C 00000000 */  nop
   .L00165F70:

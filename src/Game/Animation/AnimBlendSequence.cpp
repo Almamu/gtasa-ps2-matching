@@ -16,11 +16,9 @@ CAnimBlendSequence::CAnimBlendSequence()
 
 CAnimBlendSequence::~CAnimBlendSequence()
 {
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3258).
-    // a bitfield libGTASA's class doesn't have (its m_bitsFlag is a plain uint16, and this destructor
-    // inlines no IsFlagSet: rows 25:6 and 25:5 only); Android writes IsFlagSet(ABS_FLAG_DOESNT_OWN_KEYMEM). The bytes
-    // need a bitfield's read (AnimBlendSequence.h)
-    if (!m_bKeyFramesInBlock)
+    // IsFlagSet on the PS2 (10b910 tests the halfword's 8), as Android writes it; PC's bytes need a bitfield's read
+    // (AnimBlendSequence.h)
+    if (!IsFlagSet(ABS_FLAG_DOESNT_OWN_KEYMEM))
     {
         if (m_pKeyFrames)
             CMemoryMgr::Free(m_pKeyFrames);
@@ -36,8 +34,8 @@ void CAnimBlendSequence::SetBoneTag(int32 tag)
 {
     if (tag != -1)
     {
+        m_boneTag = tag;  // ahead of the flag on the PS2 (10b9bc)
         SetFlag(ABS_FLAG_USE_BONE_TAG);
-        m_boneTag = tag;
     }
 }
 
@@ -236,16 +234,17 @@ void CAnimBlendSequence::CompressKeyframes(uint8 *pDataBlock)
 
 bool CAnimBlendSequence::MoveMemory()
 {
-    if (!IsFlagSet(ABS_FLAG_DOESNT_OWN_KEYMEM))
+    // the early return on the PS2 (10c2f0)
+    if (IsFlagSet(ABS_FLAG_DOESNT_OWN_KEYMEM))
+        return false;
+
+    if (m_pKeyFrames)
     {
-        if (m_pKeyFrames)
+        uint8 *pNewKeyFrames = (uint8 *)CMemoryMgr::MoveMemory(m_pKeyFrames);
+        if (pNewKeyFrames != m_pKeyFrames)
         {
-            uint8 *pNewKeyFrames = (uint8 *)CMemoryMgr::MoveMemory(m_pKeyFrames);
-            if (pNewKeyFrames != m_pKeyFrames)
-            {
-                m_pKeyFrames = pNewKeyFrames;
-                return true;
-            }
+            m_pKeyFrames = pNewKeyFrames;
+            return true;
         }
     }
 

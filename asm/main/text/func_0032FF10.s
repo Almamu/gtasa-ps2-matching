@@ -514,7 +514,7 @@ glabel func_0032FF10
     /* 2307E8 00330668 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 2307EC 0033066C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 2307F0 00330670 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 2307F4 00330674 D805160C */  jal        func_00581760
+    /* 2307F4 00330674 D805160C */  jal        ClearMissionAudio__12CAudioEngineFUc
     /* 2307F8 00330678 FF004530 */   andi      $a1, $v0, 0xFF
     /* 2307FC 0033067C BC020010 */  b          .L00331170
     /* 230800 00330680 2D100000 */   daddu     $v0, $zero, $zero
@@ -659,7 +659,7 @@ glabel func_0032FF10
     /* 230A00 00330880 0100023C */  lui        $v0, (0x10D88 >> 16)
     /* 230A04 00330884 2D202002 */  daddu      $a0, $s1, $zero
     /* 230A08 00330888 302EA524 */  addiu      $a1, $a1, %lo(D_006E2E30)
-    /* 230A0C 0033088C 94CC080C */  jal        func_00233250
+    /* 230A0C 0033088C 94CC080C */  jal        Read__8CFileMgrFiPci
     /* 230A10 00330890 880D4634 */   ori       $a2, $v0, (0x10D88 & 0xFFFF)
     /* 230A14 00330894 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 230A18 00330898 2D202002 */   daddu     $a0, $s1, $zero

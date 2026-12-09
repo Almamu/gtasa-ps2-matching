@@ -3813,7 +3813,7 @@ glabel ProcessControl__5CBikeFv
     /* 228C74 00328AF4 80550F0C */  jal        Play__10FxSystem_cFv
     /* 228C78 00328AF8 00000000 */   nop
     /* 228C7C 00328AFC D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 228C80 00328B00 D4A60F0C */  jal        func_003E9B50
+    /* 228C80 00328B00 D4A60F0C */  jal        __ct__19CEventVehicleOnFireFP8CVehicle
     /* 228C84 00328B04 2D288002 */   daddu     $a1, $s4, $zero
     /* 228C88 00328B08 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 228C8C 00328B0C 00000000 */   nop

@@ -78,7 +78,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D050 0065CED0 F0D71400 */ .word ProcessAI__11CAutomobileFRUi
     /* 55D054 0065CED4 F0943C00 */ .word ResetSuspension__13CMonsterTruckFv
     /* 55D058 0065CED8 407D1400 */ .word func_00147D40
-    /* 55D05C 0065CEDC 90B41500 */ .word func_0015B490
+    /* 55D05C 0065CEDC 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55D060 0065CEE0 D0973C00 */ .word func_003C97D0
     /* 55D064 0065CEE4 00000000 */ .word 0x00000000
     /* 55D068 0065CEE8 00000000 */ .word 0x00000000

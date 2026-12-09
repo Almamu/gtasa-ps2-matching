@@ -275,7 +275,7 @@ glabel func_0047AED0
     /* 37B418 0047B298 B404448E */   lw        $a0, 0x4B4($s2)
     /* 37B41C 0047B29C 2D280002 */  daddu      $a1, $s0, $zero
     /* 37B420 0047B2A0 2D304000 */  daddu      $a2, $v0, $zero
-    /* 37B424 0047B2A4 14960F0C */  jal        func_003E5850
+    /* 37B424 0047B2A4 14960F0C */  jal        __ct__30CEventPotentialWalkIntoVehicleFP8CVehiclei
     /* 37B428 0047B2A8 6000A427 */   addiu     $a0, $sp, 0x60
     /* 37B42C 0047B2AC B404428E */  lw         $v0, 0x4B4($s2)
     /* 37B430 0047B2B0 6000A527 */  addiu      $a1, $sp, 0x60
@@ -283,7 +283,7 @@ glabel func_0047AED0
     /* 37B438 0047B2B8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37B43C 0047B2BC 68004424 */   addiu     $a0, $v0, 0x68
     /* 37B440 0047B2C0 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 37B444 0047B2C4 30960F0C */  jal        __dt__29CEventPotentialWalkIntoObjectFv
+    /* 37B444 0047B2C4 30960F0C */  jal        func_003E58C0
     /* 37B448 0047B2C8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37B44C 0047B2CC 00000000 */  nop
   .L0047B2D0:

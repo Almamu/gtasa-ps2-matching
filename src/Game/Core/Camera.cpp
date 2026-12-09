@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
 // Android's include order (Android Camera.cpp:28-99), its mobile-only headers left out and its Entity.h, Stats.h,
 // matrix.h, PedModelInfo.h and TaskManager.h included; then the PC-only headers. With Android's train.h and Boat.h
 // (Android's Camera.cpp:89 and :83) ProcessArrestCamOne (518500) matches at almost every TheText number with "BUSTED" at
@@ -120,6 +121,8 @@ extern float gCurDistForCam;
 // initialiser in definition order, gbFirstPersonRunThisFrame to gbExitCam (class K, #3296), then vecPedPosTrend and the
 // header constants, then the constructed ones in definition order: gHandShaker, gTargetCoordsForLookingBehind,
 // TheCamera, gIdleCam, StoreMatrixForMirror, gpCamColVars, the DWCineyCamLast vectors and gHCM
+// size-optimized from here on the PS2; the headers' inline copies (CCam::~CCam, 214280) are speed-optimized
+#pragma optimize_for_size on
 bool gbFirstPersonRunThisFrame = false;
 #define NUM_HAND_SHAKERS 6  // real name unknown: gHandShaker's entries, the 0th the DW cameras' and the rest ProcessShake's
 CHandShaker gHandShaker[NUM_HAND_SHAKERS];
@@ -5426,7 +5429,7 @@ void CCamera::Restore()
 
     if (pAttachedEntity)
     {
-        CLEAN_UP_REFERENCE(pAttachedEntity, &pAttachedEntity);
+        TIDYREF(pAttachedEntity, &pAttachedEntity);  // tested twice on the PS2 (21ff30): the if, then TIDYREF's
         pAttachedEntity = NULL;
     }
 
@@ -5670,11 +5673,12 @@ void CCamera::SetPercentAlongCutScene(float Percentage)
 {
     if (Cams[ActiveCam].Mode == CCam::MODE_FLYBY)
     {
-        Cams[ActiveCam].m_fTimeElapsedFloat = Cams[ActiveCam].m_uiFinishTime * (Percentage / 100.0f);
+        // the percentage first on the PS2 (2207d4)
+        Cams[ActiveCam].m_fTimeElapsedFloat = (Percentage / 100.0f) * Cams[ActiveCam].m_uiFinishTime;
     }
     else if (Cams[(ActiveCam + 1) % 2].Mode == CCam::MODE_FLYBY)
     {
-        Cams[(ActiveCam + 1) % 2].m_fTimeElapsedFloat = Cams[(ActiveCam + 1) % 2].m_uiFinishTime * (Percentage / 100.0f);
+        Cams[(ActiveCam + 1) % 2].m_fTimeElapsedFloat = (Percentage / 100.0f) * Cams[(ActiveCam + 1) % 2].m_uiFinishTime;
     }
 }
 
@@ -5707,6 +5711,8 @@ void CCamera::SetZoomValueFollowPedScript(Int16 ZoomVal)
         m_fPedZoomValueScript = 1.5f;
     else if (ZoomVal == SCRIPT_ZOOM_THREE)
         m_fPedZoomValueScript = 2.9f;
+    else
+        m_fPedZoomValueScript = m_fPedZoomValueScript;  // the PS2 stores it back (220978)
 
     m_bUseScriptZoomValuePed = true;
 }
@@ -6841,6 +6847,10 @@ void CCamera::InitialiseScriptableComponents()
 {
     m_vectorTrackStartTime = -1.0f;
     m_vectorTrackEndTime = -1.0f;
+
+    // set here as well on the PS2 (226b50), and again below
+    m_vectorMoveStartTime = -1.0f;
+    m_vectorMoveEndTime = -1.0f;
 
     m_shakeStartTime = -1.0f;
     m_shakeEndTime = -1.0f;

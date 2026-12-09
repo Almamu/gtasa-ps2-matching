@@ -67,7 +67,7 @@ glabel func_004EB770
     /* 3EB9B8 004EB838 0C004292 */  lbu        $v0, 0xC($s2)
     /* 3EB9BC 004EB83C 1A004010 */  beqz       $v0, .L004EB8A8
     /* 3EB9C0 004EB840 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3EB9C4 004EB844 24B00B0C */  jal        func_002EC090
+    /* 3EB9C4 004EB844 24B00B0C */  jal        GetPedTalking__4CPedFv
     /* 3EB9C8 004EB848 00000000 */   nop
     /* 3EB9CC 004EB84C 16004014 */  bnez       $v0, .L004EB8A8
     /* 3EB9D0 004EB850 00000000 */   nop

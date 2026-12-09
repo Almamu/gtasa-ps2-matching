@@ -24,7 +24,7 @@ glabel func_00484C20
     /* 384DCC 00484C4C 1400708E */  lw         $s0, 0x14($s3)
     /* 384DD0 00484C50 2D202002 */  daddu      $a0, $s1, $zero
     /* 384DD4 00484C54 1800728E */  lw         $s2, 0x18($s3)
-    /* 384DD8 00484C58 D89C0F0C */  jal        func_003E7360
+    /* 384DD8 00484C58 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 384DDC 00484C5C 2D280002 */   daddu     $a1, $s0, $zero
     /* 384DE0 00484C60 6600033C */  lui        $v1, %hi(D_00661D40)
     /* 384DE4 00484C64 FFFF0224 */  addiu      $v0, $zero, -0x1

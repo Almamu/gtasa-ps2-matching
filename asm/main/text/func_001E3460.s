@@ -666,11 +666,11 @@ glabel func_001E3460
     /* E3F68 001E3DE8 04004424 */   addiu     $a0, $v0, 0x4
     /* E3F6C 001E3DEC 6804458E */  lw         $a1, 0x468($s2)
     /* E3F70 001E3DF0 9000B027 */  addiu      $s0, $sp, 0x90
-    /* E3F74 001E3DF4 D89C0F0C */  jal        func_003E7360
+    /* E3F74 001E3DF4 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* E3F78 001E3DF8 2D200002 */   daddu     $a0, $s0, $zero
-    /* E3F7C 001E3DFC 6600033C */  lui        $v1, %hi(D_0065BD10)
+    /* E3F7C 001E3DFC 6600033C */  lui        $v1, %hi(__vt__25CEventAcquaintancePedHate)
     /* E3F80 001E3E00 51040224 */  addiu      $v0, $zero, 0x451
-    /* E3F84 001E3E04 10BD6324 */  addiu      $v1, $v1, %lo(D_0065BD10)
+    /* E3F84 001E3E04 10BD6324 */  addiu      $v1, $v1, %lo(__vt__25CEventAcquaintancePedHate)
     /* E3F88 001E3E08 2D280002 */  daddu      $a1, $s0, $zero
     /* E3F8C 001E3E0C 000003AE */  sw         $v1, 0x0($s0)
     /* E3F90 001E3E10 2D300000 */  daddu      $a2, $zero, $zero
@@ -684,8 +684,8 @@ glabel func_001E3460
     /* E3FB0 001E3E30 AE0422A6 */  sh         $v0, 0x4AE($s1)
     /* E3FB4 001E3E34 40000664 */  daddiu     $a2, $zero, 0x40
     /* E3FB8 001E3E38 34042792 */  lbu        $a3, 0x434($s1)
-    /* E3FBC 001E3E3C 6600023C */  lui        $v0, %hi(D_0065BD10)
-    /* E3FC0 001E3E40 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* E3FBC 001E3E3C 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
+    /* E3FC0 001E3E40 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* E3FC4 001E3E44 9000A427 */  addiu      $a0, $sp, 0x90
     /* E3FC8 001E3E48 2D280000 */  daddu      $a1, $zero, $zero
     /* E3FCC 001E3E4C 01001064 */  daddiu     $s0, $zero, 0x1

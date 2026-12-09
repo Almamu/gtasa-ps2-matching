@@ -25,7 +25,7 @@ glabel func_002FA590
     /* 1FA740 002FA5C0 0C0041C4 */  lwc1       $f1, 0xC($v0)
     /* 1FA744 002FA5C4 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 1FA748 002FA5C8 200D8046 */  cvt.s.w    $f20, $f1
-    /* 1FA74C 002FA5CC 2C41040C */  jal        func_001104B0
+    /* 1FA74C 002FA5CC 2C41040C */  jal        DefinedState__Fv
     /* 1FA750 002FA5D0 60058046 */   cvt.s.w   $f21, $f0
     /* 1FA754 002FA5D4 8200103C */  lui        $s0, %hi(D_008250D0)
     /* 1FA758 002FA5D8 09000424 */  addiu      $a0, $zero, 0x9

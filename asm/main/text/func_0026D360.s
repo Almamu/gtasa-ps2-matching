@@ -101,7 +101,7 @@ glabel func_0026D360
     /* 16D628 0026D4A8 41A00246 */  sub.s      $f1, $f20, $f2
     /* 16D62C 0026D4AC 00A00246 */  add.s      $f0, $f20, $f2
     /* 16D630 0026D4B0 5C00A1E7 */  swc1       $f1, 0x5C($sp)
-    /* 16D634 0026D4B4 94C20A0C */  jal        func_002B0A50
+    /* 16D634 0026D4B4 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
     /* 16D638 0026D4B8 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 16D63C 0026D4BC 2D280002 */  daddu      $a1, $s0, $zero
     /* 16D640 0026D4C0 ACA6090C */  jal        func_00269AB0

@@ -59,7 +59,7 @@ glabel func_002FB4C0
     /* 1FB6EC 002FB56C FE170200 */  dsrl32     $v0, $v0, 31
     /* 1FB6F0 002FB570 91024014 */  bnez       $v0, .L002FBFB8
     /* 1FB6F4 002FB574 2D800000 */   daddu     $s0, $zero, $zero
-    /* 1FB6F8 002FB578 301E0C0C */  jal        func_003078C0
+    /* 1FB6F8 002FB578 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 1FB6FC 002FB57C 00000000 */   nop
     /* 1FB700 002FB580 8D024014 */  bnez       $v0, .L002FBFB8
     /* 1FB704 002FB584 00000000 */   nop

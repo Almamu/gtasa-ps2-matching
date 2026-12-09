@@ -20,10 +20,10 @@ glabel func_0019F940
     /* 9FADC 0019F95C 08004010 */  beqz       $v0, .L0019F980
     /* 9FAE0 0019F960 2D804000 */   daddu     $s0, $v0, $zero
     /* 9FAE4 0019F964 1400258E */  lw         $a1, 0x14($s1)
-    /* 9FAE8 0019F968 D89C0F0C */  jal        func_003E7360
+    /* 9FAE8 0019F968 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 9FAEC 0019F96C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 9FAF0 0019F970 6600023C */  lui        $v0, %hi(D_0065BD10)
-    /* 9FAF4 0019F974 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* 9FAF0 0019F970 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
+    /* 9FAF4 0019F974 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* 9FAF8 0019F978 000002AE */  sw         $v0, 0x0($s0)
     /* 9FAFC 0019F97C 00000000 */  nop
   .L0019F980:

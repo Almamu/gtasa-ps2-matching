@@ -31,7 +31,7 @@ glabel func_0043BBD0
     /* 33BD98 0043BC18 8CED100C */  jal        ProcessPed__34CTaskSimpleCarSetPedSlowDraggedOutFP4CPed
     /* 33BD9C 0043BC1C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 33BDA0 0043BC20 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 33BDA4 0043BC24 6CED100C */  jal        func_0043B5B0
+    /* 33BDA4 0043BC24 6CED100C */  jal        __dt__34CTaskSimpleCarSetPedSlowDraggedOutFv
     /* 33BDA8 0043BC28 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 33BDAC 0043BC2C 02000010 */  b          .L0043BC38
     /* 33BDB0 0043BC30 01000224 */   addiu     $v0, $zero, 0x1

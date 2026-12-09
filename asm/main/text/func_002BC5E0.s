@@ -136,7 +136,7 @@ glabel func_002BC5E0
     /* 1BC91C 002BC79C 00000000 */   nop
     /* 1BC920 002BC7A0 4F004014 */  bnez       $v0, .L002BC8E0
     /* 1BC924 002BC7A4 00000000 */   nop
-    /* 1BC928 002BC7A8 301E0C0C */  jal        func_003078C0
+    /* 1BC928 002BC7A8 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 1BC92C 002BC7AC 00000000 */   nop
     /* 1BC930 002BC7B0 4B004014 */  bnez       $v0, .L002BC8E0
     /* 1BC934 002BC7B4 00000000 */   nop
@@ -953,7 +953,7 @@ glabel func_002BC5E0
     /* 1BD4A4 002BD324 00000000 */   nop
     /* 1BD4A8 002BD328 05004014 */  bnez       $v0, .L002BD340
     /* 1BD4AC 002BD32C 00000000 */   nop
-    /* 1BD4B0 002BD330 301E0C0C */  jal        func_003078C0
+    /* 1BD4B0 002BD330 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 1BD4B4 002BD334 00000000 */   nop
     /* 1BD4B8 002BD338 05004010 */  beqz       $v0, .L002BD350
     /* 1BD4BC 002BD33C 00000000 */   nop

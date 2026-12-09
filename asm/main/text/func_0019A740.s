@@ -193,7 +193,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9AB70 0019A9F0 2D30A000 */   daddu     $a2, $a1, $zero
     /* 9AB74 0019A9F4 06004010 */  beqz       $v0, .L0019AA10
     /* 9AB78 0019A9F8 00000000 */   nop
-    /* 9AB7C 0019A9FC 301E0C0C */  jal        func_003078C0
+    /* 9AB7C 0019A9FC 301E0C0C */  jal        PlayerNoRain__10CCullZonesFv
     /* 9AB80 0019AA00 00000000 */   nop
     /* 9AB84 0019AA04 02004014 */  bnez       $v0, .L0019AA10
     /* 9AB88 0019AA08 00000000 */   nop

@@ -319,7 +319,7 @@ glabel func_00225AD0
     /* 1260A8 00225F28 2D304002 */  daddu      $a2, $s2, $zero
     /* 1260AC 00225F2C D000A727 */  addiu      $a3, $sp, 0xD0
     /* 1260B0 00225F30 DC00A827 */  addiu      $t0, $sp, 0xDC
-    /* 1260B4 00225F34 5898080C */  jal        func_00226160
+    /* 1260B4 00225F34 5898080C */  jal        ConeCastCollisionResolve__7CCameraFP7CVectorP7CVectorP7CVectorffPf
     /* 1260B8 00225F38 380694E7 */   swc1      $f20, %gp_rel(gLastRadiusUsedInCollisionPreventionOfCamera)($gp)
     /* 1260BC 00225F3C 0A004010 */  beqz       $v0, .L00225F68
     /* 1260C0 00225F40 00000000 */   nop

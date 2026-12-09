@@ -71,7 +71,7 @@ glabel func_00103E60
     /* 40B4 00103F34 9000A527 */  addiu      $a1, $sp, 0x90
     /* 40B8 00103F38 00008244 */  mtc1       $v0, $f0
     /* 40BC 00103F3C 6000A627 */  addiu      $a2, $sp, 0x60
-    /* 40C0 00103F40 141A040C */  jal        func_00106850
+    /* 40C0 00103F40 141A040C */  jal        UpdateCompressed__14CAnimBlendNodeFR7CVectorR11CQuaternionf
     /* 40C4 00103F44 01031446 */   sub.s     $f12, $f0, $f20
     /* 40C8 00103F48 0000038E */  lw         $v1, 0x0($s0)
     /* 40CC 00103F4C 1000638C */  lw         $v1, 0x10($v1)

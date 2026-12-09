@@ -548,11 +548,11 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC680 001AC500 FFFFC624 */   addiu     $a2, $a2, -0x1
     /* AC684 001AC504 1400A010 */  beqz       $a1, .L001AC558
     /* AC688 001AC508 8000B027 */   addiu     $s0, $sp, 0x80
-    /* AC68C 001AC50C D89C0F0C */  jal        func_003E7360
+    /* AC68C 001AC50C D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* AC690 001AC510 2D200002 */   daddu     $a0, $s0, $zero
-    /* AC694 001AC514 6600033C */  lui        $v1, %hi(D_0065BD10)
+    /* AC694 001AC514 6600033C */  lui        $v1, %hi(__vt__25CEventAcquaintancePedHate)
     /* AC698 001AC518 E8030224 */  addiu      $v0, $zero, 0x3E8
-    /* AC69C 001AC51C 10BD6324 */  addiu      $v1, $v1, %lo(D_0065BD10)
+    /* AC69C 001AC51C 10BD6324 */  addiu      $v1, $v1, %lo(__vt__25CEventAcquaintancePedHate)
     /* AC6A0 001AC520 2D280002 */  daddu      $a1, $s0, $zero
     /* AC6A4 001AC524 000003AE */  sw         $v1, 0x0($s0)
     /* AC6A8 001AC528 2D300000 */  daddu      $a2, $zero, $zero
@@ -560,9 +560,9 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC6B0 001AC530 B404628E */  lw         $v0, 0x4B4($s3)
     /* AC6B4 001AC534 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* AC6B8 001AC538 68004424 */   addiu     $a0, $v0, 0x68
-    /* AC6BC 001AC53C 6600023C */  lui        $v0, %hi(D_0065BD10)
+    /* AC6BC 001AC53C 6600023C */  lui        $v0, %hi(__vt__25CEventAcquaintancePedHate)
     /* AC6C0 001AC540 2D200002 */  daddu      $a0, $s0, $zero
-    /* AC6C4 001AC544 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
+    /* AC6C4 001AC544 10BD4224 */  addiu      $v0, $v0, %lo(__vt__25CEventAcquaintancePedHate)
     /* AC6C8 001AC548 2D280000 */  daddu      $a1, $zero, $zero
     /* AC6CC 001AC54C F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* AC6D0 001AC550 8000A2AF */   sw        $v0, 0x80($sp)

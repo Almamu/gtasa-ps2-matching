@@ -85,13 +85,13 @@ glabel func_005662B0
     /* 466538 005663B8 23004014 */  bnez       $v0, .L00566448
     /* 46653C 005663BC 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 466540 005663C0 FF000532 */  andi       $a1, $s0, 0xFF
-    /* 466544 005663C4 D005160C */  jal        func_00581740
+    /* 466544 005663C4 D005160C */  jal        GetMissionAudioEvent__12CAudioEngineFUc
     /* 466548 005663C8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 46654C 005663CC FFFF0334 */  ori        $v1, $zero, 0xFFFF
     /* 466550 005663D0 1D004310 */  beq        $v0, $v1, .L00566448
     /* 466554 005663D4 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 466558 005663D8 FF000532 */  andi       $a1, $s0, 0xFF
-    /* 46655C 005663DC D405160C */  jal        func_00581750
+    /* 46655C 005663DC D405160C */  jal        GetMissionAudioPosition__12CAudioEngineFUc
     /* 466560 005663E0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 466564 005663E4 04004014 */  bnez       $v0, .L005663F8
     /* 466568 005663E8 00000000 */   nop

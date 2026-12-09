@@ -200,7 +200,7 @@ glabel func_003102A0
     /* 210700 00310580 C4890F0C */  jal        __dt__12CEventDamageFv
     /* 210704 00310584 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 210708 00310588 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 21070C 0031058C 8C860F0C */  jal        __dt__24CInformFriendsEventQueueFv
+    /* 21070C 0031058C 8C860F0C */  jal        __dt__28CPedDamageResponseCalculatorFv
     /* 210710 00310590 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 210714 00310594 6001A427 */  addiu      $a0, $sp, 0x160
     /* 210718 00310598 FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -2544,7 +2544,7 @@ glabel func_003102A0
     /* 212858 003126D8 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 21285C 003126DC C0E035C4 */  lwc1       $f21, %lo(D_006FE0C0)($at)
     /* 212860 003126E0 3C02B6E7 */  swc1       $f22, 0x23C($sp)
-    /* 212864 003126E4 0876090C */  jal        func_0025D820
+    /* 212864 003126E4 0876090C */  jal        PlacePhysicalRelativeToOtherPhysical__9CPhysicalFP9CPhysicalP9CPhysical7CVector
     /* 212868 003126E8 4002B5E7 */   swc1      $f21, 0x240($sp)
     /* 21286C 003126EC 6001A427 */  addiu      $a0, $sp, 0x160
     /* 212870 003126F0 FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -3106,7 +3106,7 @@ glabel func_003102A0
     /* 21307C 00312EFC C0E2100C */  jal        ProcessPed__30CTaskSimpleCarSetPedInAsDriverFP4CPed
     /* 213080 00312F00 9000A427 */   addiu     $a0, $sp, 0x90
     /* 213084 00312F04 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 213088 00312F08 A0E2100C */  jal        func_00438A80
+    /* 213088 00312F08 A0E2100C */  jal        __dt__30CTaskSimpleCarSetPedInAsDriverFv
     /* 21308C 00312F0C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 213090 00312F10 6001A427 */  addiu      $a0, $sp, 0x160
     /* 213094 00312F14 FFFF0524 */  addiu      $a1, $zero, -0x1

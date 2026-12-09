@@ -22,9 +22,9 @@ glabel DrawFrontEnd__12CMenuManagerFv
     /* 133F34 00233DB4 00000000 */   nop
     /* 133F38 00233DB8 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 133F3C 00233DBC 00000000 */   nop
-    /* 133F40 00233DC0 74960A0C */  jal        InitPerFrame__5CFontFv
+    /* 133F40 00233DC0 74960A0C */  jal        func_002A59D0
     /* 133F44 00233DC4 00000000 */   nop
-    /* 133F48 00233DC8 7441040C */  jal        func_001105D0
+    /* 133F48 00233DC8 7441040C */  jal        DefinedState2d__Fv
     /* 133F4C 00233DCC 00000000 */   nop
     /* 133F50 00233DD0 34F8080C */  jal        SetFrontEndRenderStates__12CMenuManagerFv
     /* 133F54 00233DD4 2D200002 */   daddu     $a0, $s0, $zero

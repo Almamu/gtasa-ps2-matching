@@ -67,9 +67,9 @@ glabel func_002EC330
     /* 1EC588 002EC408 6000428C */  lw         $v0, 0x60($v0)
     /* 1EC58C 002EC40C 0C00438C */  lw         $v1, 0xC($v0)
     /* 1EC590 002EC410 1000428C */  lw         $v0, 0x10($v0)
-    /* 1EC594 002EC414 C074040C */  jal        func_0011D300
+    /* 1EC594 002EC414 C074040C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 1EC598 002EC418 00000000 */   nop
-    /* 1EC59C 002EC41C A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
+    /* 1EC59C 002EC41C A8130F0C */  jal        func_003C4EA0
     /* 1EC5A0 002EC420 00000000 */   nop
     /* 1EC5A4 002EC424 BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1EC5A8 002EC428 C0068393 */  lbu        $v1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
@@ -231,7 +231,7 @@ glabel func_002EC330
     /* 1EC7E8 002EC668 4C01A1E7 */  swc1       $f1, 0x14C($sp)
     /* 1EC7EC 002EC66C 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 1EC7F0 002EC670 00000146 */  add.s      $f0, $f0, $f1
-    /* 1EC7F4 002EC674 3874040C */  jal        func_0011D0E0
+    /* 1EC7F4 002EC674 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1EC7F8 002EC678 5001A0E7 */   swc1      $f0, 0x150($sp)
     /* 1EC7FC 002EC67C 52014010 */  beqz       $v0, .L002ECBC8
     /* 1EC800 002EC680 00000000 */   nop

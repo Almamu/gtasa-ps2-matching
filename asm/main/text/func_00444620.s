@@ -544,7 +544,7 @@ glabel GetLocalPositionToOpenCarDoor__28CTaskUtilityLineUpPedWithCarFP8CVehiclef
     /* 344F50 00444DD0 2D200002 */   daddu     $a0, $s0, $zero
     /* 344F54 00444DD4 F000A527 */  addiu      $a1, $sp, 0xF0
     /* 344F58 00444DD8 D000A627 */  addiu      $a2, $sp, 0xD0
-    /* 344F5C 00444DDC A0B80C0C */  jal        func_0032E280
+    /* 344F5C 00444DDC A0B80C0C */  jal        GetCorrectedWorldDoorPosition__5CBikeFR7CVector7CVector7CVector
     /* 344F60 00444DE0 E000A727 */   addiu     $a3, $sp, 0xE0
     /* 344F64 00444DE4 1400028E */  lw         $v0, 0x14($s0)
     /* 344F68 00444DE8 03004010 */  beqz       $v0, .L00444DF8

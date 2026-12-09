@@ -1635,7 +1635,7 @@ glabel func_00525800
     /* 4270E4 00526F64 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 4270E8 00526F68 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 4270EC 00526F6C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 4270F0 00526F70 24B00B0C */  jal        func_002EC090
+    /* 4270F0 00526F70 24B00B0C */  jal        GetPedTalking__4CPedFv
     /* 4270F4 00526F74 2D204000 */   daddu     $a0, $v0, $zero
     /* 4270F8 00526F78 FF004530 */  andi       $a1, $v0, 0xFF
     /* 4270FC 00526F7C 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc

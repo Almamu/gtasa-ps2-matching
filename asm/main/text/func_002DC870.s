@@ -524,7 +524,7 @@ glabel func_002DC870
     /* 1DD114 002DCF94 00008244 */  mtc1       $v0, $f0
     /* 1DD118 002DCF98 00000000 */  nop
     /* 1DD11C 002DCF9C 00000146 */  add.s      $f0, $f0, $f1
-    /* 1DD120 002DCFA0 3874040C */  jal        func_0011D0E0
+    /* 1DD120 002DCFA0 3874040C */  jal        CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1DD124 002DCFA4 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* 1DD128 002DCFA8 3D014010 */  beqz       $v0, .L002DD4A0
     /* 1DD12C 002DCFAC 00000000 */   nop

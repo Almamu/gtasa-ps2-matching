@@ -43,7 +43,7 @@ glabel func_0023EAD0
     /* 13ECC8 0023EB48 E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 13ECCC 0023EB4C 5000A0AF */  sw         $zero, 0x50($sp)
     /* 13ECD0 0023EB50 5400A2AF */  sw         $v0, 0x54($sp)
-    /* 13ECD4 0023EB54 60C80A0C */  jal        func_002B2180
+    /* 13ECD4 0023EB54 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 13ECD8 0023EB58 5C00A0AF */   sw        $zero, 0x5C($sp)
   .L0023EB5C:
     /* 13ECDC 0023EB5C 6800A427 */  addiu      $a0, $sp, 0x68
