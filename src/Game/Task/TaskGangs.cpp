@@ -726,28 +726,30 @@ CTask *CTaskComplexGangFollower::CreateFirstSubTask(CPed *pPed)
 
 void CTaskComplexGangFollower::CalculateOffsetPosition(CVector &outVec)
 {
-    bool bLeaderIsMoving = m_pLeader->GetMoveState() == PEDMOVE_WALK || m_pLeader->GetMoveState() == PEDMOVE_RUN ||
-                           m_pLeader->GetMoveState() == PEDMOVE_SPRINT;
+    // the move state read once, the three tests one bit mask on the PS2 (0x4DFDB0)
+    const int iLeaderMoveState = m_pLeader->GetMoveState();
+    bool bLeaderIsMoving = iLeaderMoveState == PEDMOVE_WALK || iLeaderMoveState == PEDMOVE_RUN ||
+                           iLeaderMoveState == PEDMOVE_SPRINT;
     CVector vDeltaDiff = m_pLeader->GetPosition() - m_leaderInitialPos;
 
-    if (!bLeaderIsMoving)
+    // the standing test joined with the distance test, and a second if for moving, on the PS2 (0x4DFE60, 0x4DFEFC)
+    if (!bLeaderIsMoving &&
+        (vDeltaDiff.MagnitudeSqr() > ms_fLeaderIsMovingDeltaDistSqr || !m_usingStandingStillOffsets))
     {
-        if (vDeltaDiff.MagnitudeSqr() > ms_fLeaderIsMovingDeltaDistSqr || !m_usingStandingStillOffsets)
-        {
-            m_leaderInitialPos = m_pLeader->GetPosition();
-            CVector2D offset2d = CTaskComplexFollowLeaderInFormation::ms_offsets.GetOffSet(m_groupMembershipIndex);
-            m_offsetPos = CVector(offset2d.x, offset2d.y, 0.0f);
-            m_usingStandingStillOffsets = true;
-        }
+        m_leaderInitialPos = m_pLeader->GetPosition();
+        CVector2D offset2d = CTaskComplexFollowLeaderInFormation::ms_offsets.GetOffSet(m_groupMembershipIndex);
+        m_offsetPos = CVector(offset2d.x, offset2d.y, 0.0f);
+        m_usingStandingStillOffsets = true;
     }
-    else
+    else if (bLeaderIsMoving)
     {
         CVector2D offset2d = CTaskComplexFollowLeaderInFormation::ms_offsets.GetMovingOffSet(m_groupMembershipIndex);
         m_offsetPos.FromMultiply3X3(m_pLeader->GetMatrix(), CVector(offset2d.x, offset2d.y, 0.0f));
         m_usingStandingStillOffsets = false;
     }
 
-    outVec = m_offsetPos;
+    // original bug: the PS2 never writes outVec (0x4DFF68 returns after the flag's store), so
+    // CTaskComplexFollowNodeRoute's caller adds its own uninitialised vector
 }
 
 CTask *CTaskComplexGangFollower::ControlSubTask(CPed *pPed)

@@ -817,7 +817,7 @@ glabel func_001A0CD0
   .L001A1880:
     /* A1A00 001A1880 2D202002 */  daddu      $a0, $s1, $zero
   .L001A1884:
-    /* A1A04 001A1884 408E060C */  jal        func_001A3900
+    /* A1A04 001A1884 408E060C */  jal        ProcessAnimGroups__10CPlayerPedFv
     /* A1A08 001A1888 00000000 */   nop
     /* A1A0C 001A188C A3000012 */  beqz       $s0, .L001A1B1C
     /* A1A10 001A1890 7000013C */   lui       $at, %hi(D_006FE689)

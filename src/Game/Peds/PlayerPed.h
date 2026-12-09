@@ -63,7 +63,7 @@ public:
     void ResetCollectedBusFare();
     void DisbandPlayerGroup();
     void ProcessGroupBehaviour(CPad *pPad);
-    void MakeThisPedJoinOurGroup(CPed *pCandidate);
+    void MakeThisPedJoinOurGroup();
     void MakePlayerGroupDisappear();
     void MakePlayerGroupReappear();
     bool HandleSprintEnergy(bool bSprint, float fRate);

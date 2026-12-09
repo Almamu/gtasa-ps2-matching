@@ -1288,7 +1288,7 @@ glabel func_0049D820
     /* 39EC34 0049EAB4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39EC38 0049EAB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 39EC3C 0049EABC 03000724 */  addiu      $a3, $zero, 0x3
-    /* 39EC40 0049EAC0 80AD090C */  jal        func_0026B600
+    /* 39EC40 0049EAC0 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 39EC44 0049EAC4 08004826 */   addiu     $t0, $s2, 0x8
     /* 39EC48 0049EAC8 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EC4C 0049EACC 03000524 */  addiu      $a1, $zero, 0x3

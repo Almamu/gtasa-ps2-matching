@@ -513,6 +513,9 @@ CCoverPoint *CCover::FindAndReserveCoverPoint(CPed *pPed, CVector &TargetCoors, 
     return NULL;
 }
 
+// the CVector constructors inline on the PS2 (0x50D500)
+#pragma push
+#pragma inline_depth(8)
 bool CCover::FindCoordinatesCoverPoint(CCoverPoint *pCoverPoint, CPed *pPed, CVector &TargetCoors, CVector &ResultCoors)
 {
     bool bOK = false;
@@ -522,10 +525,14 @@ bool CCover::FindCoordinatesCoverPoint(CCoverPoint *pCoverPoint, CPed *pPed, CVe
             bOK = true;
     }
 
-    if (bOK)
+    // an early return and an empty COVTYPE_NONE case on the PS2 (0x50D404, 0x50D44C)
+    if (!bOK)
+        return false;
     {
         switch (pCoverPoint->m_Type)
         {
+        case COVTYPE_NONE:
+            break;
         case COVTYPE_OBJECT:
         {
             CObject *pObj = (CObject *)pCoverPoint->m_pEntity;
@@ -538,7 +545,7 @@ bool CCover::FindCoordinatesCoverPoint(CCoverPoint *pCoverPoint, CPed *pPed, CVe
                 ResultCoors = pObj->GetPosition() - Radius * Diff;
                 return true;
             }
-            return false;
+            break;
         }
         case COVTYPE_VEHICLE:
         {
@@ -547,17 +554,16 @@ bool CCover::FindCoordinatesCoverPoint(CCoverPoint *pCoverPoint, CPed *pPed, CVe
             {
                 CPointList Points;
                 CFormation::FindCoverPointsBehindBox(&Points, TargetCoors, &pVeh->GetMatrix(), &CModelInfo::GetColModel(pVeh->GetModelIndex()).GetBoundOffset(), &CModelInfo::GetColModel(pVeh->GetModelIndex()).GetBoundBoxMin(), &CModelInfo::GetColModel(pVeh->GetModelIndex()).GetBoundBoxMax(), COVER_NO_CUTOFF_DIST);
-                if (Points.m_nPoints == 2)
-                {
+                if (Points.m_nPoints != 2)
+                    return false;
                     if ((Points.m_aPoints[0] - pPed->GetPosition()).Magnitude2D() <
                         (Points.m_aPoints[1] - pPed->GetPosition()).Magnitude2D())
                         ResultCoors = Points.m_aPoints[0];
                     else
                         ResultCoors = Points.m_aPoints[1];
                     return true;
-                }
             }
-            return false;
+            break;
         }
         case COVTYPE_POINTONMAP:
             ResultCoors = pCoverPoint->m_Coors;
@@ -567,6 +573,7 @@ bool CCover::FindCoordinatesCoverPoint(CCoverPoint *pCoverPoint, CPed *pPed, CVe
 
     return false;
 }
+#pragma pop
 
 UInt8 CCover::FindDirFromVector(CVector Dir)
 {

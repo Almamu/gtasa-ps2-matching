@@ -1240,9 +1240,10 @@ void CPlayerPed::ProcessAnimGroups()
     AssocGroupId requiredMotionGroup = m_motionAnimGroup;
     bool bMotionHasFatAnims = true;
 
+    // the camera test masks its byte on the PS2 (0x1A3978)
     if ((!(GetPlayerData()->m_fFPSMoveHeading > -(50.0f * PI / 180.0f)) ||
          !(GetPlayerData()->m_fFPSMoveHeading < 50.0f * PI / 180.0f)) &&
-        TheCamera.Cams[TheCamera.ActiveCam].Using3rdPersonMouseCam() && CanStrafeOrMouseControl())
+        TheCamera.Cams[TheCamera.ActiveCam].Using3rdPersonMouseCam() != false && CanStrafeOrMouseControl())
         nGroupChoice = requiredMotionGroup;
     else
     {
@@ -1986,7 +1987,7 @@ bool CPlayerPed::CanIKReachThisTarget(CVector Target, CWeapon *pWeapon, bool bTe
 void CPlayerPed::KeepAreaAroundPlayerClear()
 {
     CEntity **ppNearbyPeds = GetPedIntelligence()->GetNearbyPeds();
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    int N = CEntityScanner::MAX_NUM_ENTITIES;  // kept in a saved register on the PS2 (0x1A5CDC)
     int i;
 
     for (i = 0; i < N; i++)
@@ -2002,13 +2003,17 @@ void CPlayerPed::KeepAreaAroundPlayerClear()
                 {
                     bool bHasAddedEvent = false;
 
-                    CTask *pTask =
-                        pNearbyPed->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY);
-                    if (pTask)
+                    // tested before the first search too on the PS2 (0x1A5DB8)
+                    if (!bHasAddedEvent)
                     {
-                        CTaskComplexSmartFleeEntity *pTaskFlee = (CTaskComplexSmartFleeEntity *)pTask;
-                        if (pTaskFlee->GetFleeEntity() == this)
-                            bHasAddedEvent = true;
+                        CTask *pTask = pNearbyPed->GetPedIntelligence()->FindTaskByType(
+                            CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY);
+                        if (pTask)
+                        {
+                            CTaskComplexSmartFleeEntity *pTaskFlee = (CTaskComplexSmartFleeEntity *)pTask;
+                            if (pTaskFlee->GetFleeEntity() == this)
+                                bHasAddedEvent = true;
+                        }
                     }
 
                     if (!bHasAddedEvent)
@@ -2223,7 +2228,7 @@ void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
                     (((CPed *)pTargetEnt)->GetPedType() == PEDTYPE_GANG2 || CCheat::IsRecruitCheatActive()))
                 {
                     if (!GetPlayerData()->m_GroupStuffDisabled)
-                        MakeThisPedJoinOurGroup((CPed *)pTargetEnt);
+                        MakeThisPedJoinOurGroup();
                 }
                 else
                     TellGroupToStartFollowingPlayer(true, true, false);
@@ -2249,7 +2254,7 @@ void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
                 GetPlayerData()->m_DPadDownPressedInMilliseconds < PLAYER_GROUP_DISBAND_HOLD_TIME)
             {
                 if (pTargetEnt && pTargetEnt->GetIsTypePed() && ((CPed *)pTargetEnt)->GetPedType() == PEDTYPE_GANG2)
-                    MakeThisPedJoinOurGroup((CPed *)pTargetEnt);
+                    MakeThisPedJoinOurGroup();
                 else
                     TellGroupToStartFollowingPlayer(false, true, false);
             }
@@ -2320,8 +2325,11 @@ void CPlayerPed::DisbandPlayerGroup()
     CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].GetGroupMembership()->RemoveAllFollowers(true);
 }
 
-void CPlayerPed::MakeThisPedJoinOurGroup(CPed *pCandidate)
+// no parameter on the PS2: ProcessGroupBehaviour passes only this (0x1A6720, 0x1A67F8), and the candidate is the
+// lock-on target (0x1A6AF8)
+void CPlayerPed::MakeThisPedJoinOurGroup()
 {
+    CPed *pCandidate = (CPed *)GetWeaponLockOnTarget();
     if (pCandidate->m_nPedFlags.bDruggedUp)
     {
         Say(CONTEXT_GLOBAL_DRUGGED_IGNORE, 0, 1.0f, false, false, false);
@@ -2391,8 +2399,10 @@ void CPlayerPed::MakeThisPedJoinOurGroup(CPed *pCandidate)
         else
         {
             pCandidate->Say(CONTEXT_GLOBAL_JOIN_GANG_NO, 2500, 1.0f, true, false, false);
-            CEventDontJoinPlayerGroup event(this);
-            pCandidate->GetPedIntelligence()->AddEvent(event, false);
+            // the lock-on target read again, and the event's entity, on the PS2 (0x1A6FF4)
+            CPed *pTarget = (CPed *)GetWeaponLockOnTarget();
+            CEventDontJoinPlayerGroup event(pTarget);
+            pTarget->GetPedIntelligence()->AddEvent(event, false);
         }
     }
 }

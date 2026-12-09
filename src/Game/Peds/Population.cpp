@@ -2340,7 +2340,8 @@ void CPopulation::PlaceCouple(const ePedType malePedType, const Int32 iMaleOccup
             for (k = 0; k < 3; k++)
             {
                 CEntity *pHitEntity = pHitObjects[k];
-                if (pHitEntity && pHitEntity != pManPed && pHitEntity != pWomanPed)
+                // the entry tested twice on the PS2 (0x1AEC24)
+                if (pHitObjects[k] && pHitEntity && pHitEntity != pManPed && pHitEntity != pWomanPed)
                 {
                     RemovePed(pManPed);
                     RemovePed(pWomanPed);

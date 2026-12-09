@@ -314,7 +314,7 @@ glabel func_002FC1F0
     /* 1FC7DC 002FC65C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1FC7E0 002FC660 4C90090C */  jal        FindPlayerPed__Fi
     /* 1FC7E4 002FC664 00000000 */   nop
-    /* 1FC7E8 002FC668 3497060C */  jal        func_001A5CD0
+    /* 1FC7E8 002FC668 3497060C */  jal        KeepAreaAroundPlayerClear__10CPlayerPedFv
     /* 1FC7EC 002FC66C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FC7F0 002FC670 44002426 */  addiu      $a0, $s1, 0x44
     /* 1FC7F4 002FC674 000082C4 */  lwc1       $f2, 0x0($a0)

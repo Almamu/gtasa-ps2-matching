@@ -31,7 +31,7 @@ glabel PickUpShouldBeInvisible__7CPickupFv
     /* 1DC694 002DC514 00000000 */   nop
     /* 1DC698 002DC518 05004014 */  bnez       $v0, .L002DC530
     /* 1DC69C 002DC51C 00000000 */   nop
-    /* 1DC6A0 002DC520 5037120C */  jal        func_0048DD40
+    /* 1DC6A0 002DC520 5037120C */  jal        KillFrenzy__13CLocalisationFv
     /* 1DC6A4 002DC524 00000000 */   nop
     /* 1DC6A8 002DC528 03004014 */  bnez       $v0, .L002DC538
     /* 1DC6AC 002DC52C 00000000 */   nop

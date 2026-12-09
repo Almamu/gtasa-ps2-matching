@@ -130,7 +130,7 @@ glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F6094 004F5F14 0000428C */  lw         $v0, 0x0($v0)
     /* 3F6098 004F5F18 1400488C */  lw         $t0, 0x14($v0)
     /* 3F609C 004F5F1C 0C000925 */  addiu      $t1, $t0, 0xC
-    /* 3F60A0 004F5F20 74D8130C */  jal        func_004F61D0
+    /* 3F60A0 004F5F20 74D8130C */  jal        FindCoverPointsBehindBox__10CFormationFP10CPointList7CVectorP7CMatrixPC7CVectorPC7CVectorPC7CVectorf
     /* 3F60A4 004F5F24 18000725 */   addiu     $a3, $t0, 0x18
     /* 3F60A8 004F5F28 8600043C */  lui        $a0, %hi(m_Destinations__10CFormation)
     /* 3F60AC 004F5F2C 2D400000 */  daddu      $t0, $zero, $zero

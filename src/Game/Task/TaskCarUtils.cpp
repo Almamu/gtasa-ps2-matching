@@ -317,7 +317,7 @@ CVector CCarEnterExit::GetPositionToOpenCarDoor(const CVehicle &vehicle, const i
             vecAnimationOffset.x = -vecAnimationOffset.x;
             vecAnimationOffset.z = -vecAnimationOffset.z;
             vecLocalSeatPosition = pModelInfo->GetFrontSeatPosn();
-            vecPositionToRunAnim = vecAnimationOffset + vecLocalSeatPosition;
+            vecPositionToRunAnim = vecLocalSeatPosition + vecAnimationOffset;  // the seat first on the PS2 (0x440CF4)
             vecPositionToRunAnim = vehicle.GetMatrix() * vecPositionToRunAnim;
         }
         else
@@ -372,7 +372,8 @@ CVector CCarEnterExit::GetPositionToOpenCarDoor(const CVehicle &vehicle, const i
         {
         case CAR_DOOR_LF:
             vecLocalSeatPosition = pModelInfo->GetFrontSeatPosn();
-            vecLocalSeatPosition.x = -(vecLocalSeatPosition.x + fWideVehicleXBlendOffset);
+            vecLocalSeatPosition.x += fWideVehicleXBlendOffset;  // stored, then negated, on the PS2 (0x441008)
+            vecLocalSeatPosition.x = -vecLocalSeatPosition.x;
             break;
         case CAR_DOOR_RF:
             vecLocalSeatPosition = pModelInfo->GetFrontSeatPosn();
@@ -381,7 +382,8 @@ CVector CCarEnterExit::GetPositionToOpenCarDoor(const CVehicle &vehicle, const i
             break;
         case CAR_DOOR_LR:
             vecLocalSeatPosition = pModelInfo->GetBackSeatPosn();
-            vecLocalSeatPosition.x = -(vecLocalSeatPosition.x + fWideVehicleXBlendOffset);
+            vecLocalSeatPosition.x += fWideVehicleXBlendOffset;  // stored, then negated, on the PS2 (0x441008)
+            vecLocalSeatPosition.x = -vecLocalSeatPosition.x;
             break;
         case CAR_DOOR_RR:
             vecLocalSeatPosition = pModelInfo->GetBackSeatPosn();
@@ -474,7 +476,8 @@ bool CCarEnterExit::IsPedHealthy(const CPed &ped)
 bool CCarEnterExit::IsCarQuickJackPossible(const CVehicle &vehicle, const int iDoor, const CPed &ped)
 {
     if (iDoor == CAR_DOOR_LF && vehicle.GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
-        !vehicle.IsDoorMissing(CAR_DOOR_LF) && vehicle.IsDoorClosed(CAR_DOOR_LF) && vehicle.CanPedOpenLocks(&ped) &&
+        // the door tests take iDoor on the PS2 (0x441670)
+        !vehicle.IsDoorMissing(iDoor) && vehicle.IsDoorClosed(iDoor) && vehicle.CanPedOpenLocks(&ped) &&
         // A stand-in for text neither binary can recover (was FAKEMATCH #1038), accepted as class K by the
         // maintainer (#3296, 2026-11-20).
         // The original only loads the byte of m_nVehicleFlags at 0x429 here, the test of whichever
@@ -758,9 +761,9 @@ bool CCarEnterExit::IsPlayerToQuitCarEnter(const CPed &ped, const CVehicle &vehi
         case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
         case CTaskTypes::TASK_COMPLEX_FALL_AND_GET_UP:
         case CTaskTypes::TASK_SIMPLE_WAIT_UNTIL_PED_OUT_CAR:
-            // through m_pMat: the original has no copy of CMatrix's const GetRight, which the const vehicle's
-            // GetMatrix() would call (#3901); so in GetNearestCarDoor
-            if (DotProduct(ped.GetPosition() - vehicle.GetPosition(), vehicle.m_pMat->GetRight()) > 0.0f)
+            // through GetMatrix() here: the PS2 loads m_pMat again for the right vector, in the position's
+            // branch delay slot (0x441F0C); GetNearestCarDoor reads it through m_pMat (#3901)
+            if (DotProduct(ped.GetPosition() - vehicle.GetPosition(), vehicle.GetMatrix().GetRight()) > 0.0f)
                 fTaskHeading = (PI / 2.0f) + vehicle.GetHeading();
             else
                 fTaskHeading = vehicle.GetHeading() - (PI / 2.0f);  // a subtraction on the PS2 (0x441FFC)

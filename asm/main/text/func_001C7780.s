@@ -664,8 +664,8 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C8254 001C80D4 05A00046 */   abs.s     $f0, $f20
     /* C8258 001C80D8 36001946 */  c.le.s     $f0, $f25
     /* C825C 001C80DC 50000145 */  bc1t       .L001C8220
-    /* C8260 001C80E0 6500013C */   lui       $at, %hi(D_00651460)
-    /* C8264 001C80E4 601420C4 */  lwc1       $f0, %lo(D_00651460)($at)
+    /* C8260 001C80E0 6500013C */   lui       $at, %hi(ms_fMinAvoidSpeed__33CVehiclePotentialCollisionScanner)
+    /* C8264 001C80E4 601420C4 */  lwc1       $f0, %lo(ms_fMinAvoidSpeed__33CVehiclePotentialCollisionScanner)($at)
     /* C8268 001C80E8 45B80046 */  abs.s      $f1, $f23
     /* C826C 001C80EC 36080046 */  c.le.s     $f1, $f0
     /* C8270 001C80F0 4B000145 */  bc1t       .L001C8220

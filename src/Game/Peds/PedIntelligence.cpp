@@ -551,7 +551,8 @@ void CObjectScanner::ScanForObjectsInRange(const CPed &ped)
 CObject *CObjectScanner::GetClosestObjectInRange() const
 {
     CEntity *p = GetClosestEntity();
-    return (CObject *)p;
+    // PS2: tested, as GetClosestPedInRange (inlined in ScanForObjectPotentialCollisionEvents, 0x47B47C)
+    return p ? (CObject *)p : NULL;
 }
 
 // nullsub_403: where Android's file has it, between GetClosestObjectInRange and Clear, with no callers
@@ -893,7 +894,7 @@ void CPedPotentialCollisionScanner::ScanForPedPotentialCollisionEvents(const CPe
     const CVector &vTarget = pTaskGoTo->GetTarget();
 
     int i;
-    const int N = 16;
+    int N = 16;  // kept in a saved register on the PS2 (0x47AB1C)
     CEntity **ppEntities = ped.GetPedIntelligence()->GetNearbyPeds();
     CPed *pClosestBlockingPed = NULL;
     float fClosestPedDist2 = ms_fPedAvoidDistance * ms_fPedAvoidDistance;
@@ -941,8 +942,11 @@ void CPedPotentialCollisionScanner::ScanForPedPotentialCollisionEvents(const CPe
             float fDot = DotProduct(ped.GetMatrix().GetForward(), pClosestBlockingPed->GetMatrix().GetForward());
             if (fDot >= 0.923f)
             {
-                CVector vPedVel = ped.m_vecMoveSpeed * TIMER_STEPS_PER_SECOND;
-                CVector vOtherPedVel = pClosestBlockingPed->m_vecMoveSpeed * TIMER_STEPS_PER_SECOND;
+                // the speeds through pointers on the PS2 (0x47AD34)
+                const CVector &vPedSpeed = ped.m_vecMoveSpeed;
+                const CVector &vOtherPedSpeed = pClosestBlockingPed->m_vecMoveSpeed;
+                CVector vPedVel = vPedSpeed * TIMER_STEPS_PER_SECOND;
+                CVector vOtherPedVel = vOtherPedSpeed * TIMER_STEPS_PER_SECOND;
                 vPedVel.z = 0.0f;
                 vOtherPedVel.z = 0.0f;
                 float fPedVel = vPedVel.MagnitudeSqr();
@@ -1302,6 +1306,7 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
 // Measured: the `-1` test on the parameter, an initialiser list, both (50); an if and else (48); the position
 // through m_pAcquaintancePed (51); the zero vector as a named local, a `default: break;` (385). With Hate's case as
 // `default:` it's 90, and without the `else` 214: no place in a five-label switch gets early 50 under 74
+// each `!= NULL ? 1 : 0` tested twice into the flag on the PS2 (two sltus, 0x47C024)
 bool CPedAcquaintanceScanner::AddAcquaintanceEvent(const CPed &ped, const int iAcquaintanceType, CPed *pAcquaintancePed)
 {
     bool bAdded = false;
@@ -1310,26 +1315,26 @@ bool CPedAcquaintanceScanner::AddAcquaintanceEvent(const CPed &ped, const int iA
     case ACQUAINTANCE_TYPE_PED_RESPECT:
     {
         CEventAcquaintancePedRespect event(pAcquaintancePed);
-        bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+        bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
         break;
     }
     case ACQUAINTANCE_TYPE_PED_LIKE:
     {
         CEventAcquaintancePedLike event(pAcquaintancePed);
-        bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+        bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
         break;
     }
     case ACQUAINTANCE_TYPE_PED_IGNORE:
         if (pAcquaintancePed->GetPedType() == PEDTYPE_COP)
         {
             CEventSeenCop event(pAcquaintancePed);
-            bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+            bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
         }
         break;
     case ACQUAINTANCE_TYPE_PED_DISLIKE:
     {
         CEventAcquaintancePedDislike event(pAcquaintancePed);
-        bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+        bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
         break;
     }
     case ACQUAINTANCE_TYPE_PED_HATE:
@@ -1350,13 +1355,13 @@ bool CPedAcquaintanceScanner::AddAcquaintanceEvent(const CPed &ped, const int iA
                 else
                 {
                     event.SetResponseTaskType(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT);
-                    bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+                    bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
                 }
             }
             else
             {
                 CEventAcquaintancePedHate event(pAcquaintancePed);
-                bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+                bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
             }
         }
         else if (fLightLevel < 0.0f)
@@ -1368,7 +1373,7 @@ bool CPedAcquaintanceScanner::AddAcquaintanceEvent(const CPed &ped, const int iA
                 do
                 {
                     CEventAcquaintancePedHateBadlyLit event(pAcquaintancePed, -1, CVector(0.0f, 0.0f, 0.0f));
-                    bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL;
+                    bAdded = ped.GetPedIntelligence()->AddEvent(event, false) != NULL ? 1 : 0;
                 } while (0);
             } while (0);
         }
@@ -2624,6 +2629,10 @@ void CEventScanner::ScanForEventsNow(const CPed &ped, const int iScanType)
 
         m_vehicleCollisionScanner.ScanForVehiclePotentialCollisionEvents(ped, pPedIntelligence->GetNearbyVehicles(),
                                                                          CEntityScanner::MAX_NUM_ENTITIES);
+        break;
+    // an empty case 1 on the PS2, compared first (0x4802E4)
+    case 1:
+        break;
     }
 }
 

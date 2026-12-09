@@ -410,8 +410,8 @@ glabel ComputePedCollisionWithPlayerResponse__13CEventHandlerFP6CEventP5CTaskP5C
     /* 2F2BA4 003F2A24 2C0000AE */  sw         $zero, 0x2C($s0)
     /* 2F2BA8 003F2A28 300002A2 */  sb         $v0, 0x30($s0)
   .L003F2A2C:
-    /* 2F2BAC 003F2A2C 6500013C */  lui        $at, %hi(D_00651DE8)
-    /* 2F2BB0 003F2A30 E81D20C4 */  lwc1       $f0, %lo(D_00651DE8)($at)
+    /* 2F2BAC 003F2A2C 6500013C */  lui        $at, %hi(ms_fDistFromLeaderCanStop__24CTaskComplexGangFollower)
+    /* 2F2BB0 003F2A30 E81D20C4 */  lwc1       $f0, %lo(ms_fDistFromLeaderCanStop__24CTaskComplexGangFollower)($at)
     /* 2F2BB4 003F2A34 34100046 */  c.lt.s     $f2, $f0
     /* 2F2BB8 003F2A38 3F000045 */  bc1f       .L003F2B38
     /* 2F2BBC 003F2A3C 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -754,8 +754,8 @@ glabel ComputePedCollisionWithPlayerResponse__13CEventHandlerFP6CEventP5CTaskP5C
     /* 2F30AC 003F2F2C 2C0000AE */  sw         $zero, 0x2C($s0)
     /* 2F30B0 003F2F30 300002A2 */  sb         $v0, 0x30($s0)
   .L003F2F34:
-    /* 2F30B4 003F2F34 6500013C */  lui        $at, %hi(D_00651DE8)
-    /* 2F30B8 003F2F38 E81D20C4 */  lwc1       $f0, %lo(D_00651DE8)($at)
+    /* 2F30B4 003F2F34 6500013C */  lui        $at, %hi(ms_fDistFromLeaderCanStop__24CTaskComplexGangFollower)
+    /* 2F30B8 003F2F38 E81D20C4 */  lwc1       $f0, %lo(ms_fDistFromLeaderCanStop__24CTaskComplexGangFollower)($at)
     /* 2F30BC 003F2F3C 34100046 */  c.lt.s     $f2, $f0
     /* 2F30C0 003F2F40 3F000045 */  bc1f       .L003F3040
     /* 2F30C4 003F2F44 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -1016,8 +1016,8 @@ glabel ComputePedCollisionWithPlayerResponse__13CEventHandlerFP6CEventP5CTaskP5C
     /* 2F3480 003F3300 2C0000AE */  sw         $zero, 0x2C($s0)
     /* 2F3484 003F3304 300003A2 */  sb         $v1, 0x30($s0)
   .L003F3308:
-    /* 2F3488 003F3308 6500013C */  lui        $at, %hi(D_00651DE8)
-    /* 2F348C 003F330C E81D20C4 */  lwc1       $f0, %lo(D_00651DE8)($at)
+    /* 2F3488 003F3308 6500013C */  lui        $at, %hi(ms_fDistFromLeaderCanStop__24CTaskComplexGangFollower)
+    /* 2F348C 003F330C E81D20C4 */  lwc1       $f0, %lo(ms_fDistFromLeaderCanStop__24CTaskComplexGangFollower)($at)
     /* 2F3490 003F3310 34100046 */  c.lt.s     $f2, $f0
     /* 2F3494 003F3314 29000045 */  bc1f       .L003F33BC
     /* 2F3498 003F3318 00000000 */   nop

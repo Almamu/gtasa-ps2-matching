@@ -2309,9 +2309,11 @@ void CTaskSimpleClimb::StartAnim(CPed *pPed)
     switch (m_nHeightForAnim)
     {
     case CLIMB_GRAB:
+        // the PS2 tests m_pAnim again inside (0x4C8A10), and stores the flags the other way round in each case
         if (m_pAnim)
         {
-            m_pAnim->SetDeleteCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
+            if (m_pAnim)
+                m_pAnim->SetDeleteCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
             m_pAnim =
                 CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_CLIMB_IDLE, 4.0f);
         }
@@ -2319,8 +2321,8 @@ void CTaskSimpleClimb::StartAnim(CPed *pPed)
             m_pAnim =
                 CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_CLIMB_GRAB, 8.0f);
         m_nHeightForPos = CLIMB_GRAB;
-        m_bChangePosition = false;
         m_bChangeAnimation = false;
+        m_bChangePosition = false;
         break;
     case CLIMB_PULLUP:
         // pulling up straight from the jump (no grab first): start standing up at once
@@ -2340,8 +2342,8 @@ void CTaskSimpleClimb::StartAnim(CPed *pPed)
                                                    ANIM_INSTANT_BLEND_DELTA);
             m_nHeightForPos = CLIMB_PULLUP;
         }
-        m_bChangePosition = false;
         m_bChangeAnimation = false;
+        m_bChangePosition = false;
         break;
     case CLIMB_STANDUP:
         if (m_pAnim)
@@ -2349,8 +2351,8 @@ void CTaskSimpleClimb::StartAnim(CPed *pPed)
         m_pAnim =
             CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_CLIMB_STANDUP,
                                          ANIM_INSTANT_BLEND_DELTA);
-        m_bChangeAnimation = false;
         m_bChangePosition = true;
+        m_bChangeAnimation = false;
         break;
     case CLIMB_VAULT:
     {
@@ -2362,8 +2364,8 @@ void CTaskSimpleClimb::StartAnim(CPed *pPed)
         else
             m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_CLIMB_VAULTOVER,
                                                    ANIM_INSTANT_BLEND_DELTA);
-        m_bChangeAnimation = false;
         m_bChangePosition = true;
+        m_bChangeAnimation = false;
         break;
     }
     case CLIMB_FINISHED:
@@ -2385,8 +2387,8 @@ void CTaskSimpleClimb::StartAnim(CPed *pPed)
         else
             m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_CLIMB_STANDFINISH,
                                                    ANIM_INSTANT_BLEND_DELTA);
-        m_bChangeAnimation = false;
         m_bChangePosition = true;
+        m_bChangeAnimation = false;
         break;
     }
 
@@ -3497,33 +3499,30 @@ void CTaskSimpleJetPack::RenderJetPack(CPed *pPed)
 
 void CTaskSimpleJetPack::DoJetPackEffect(CPed *pPed)
 {
-    RwMatrix *pParentMat = pPed->GetRwMatrix();
-    if (pParentMat)
+    // the ped's matrix as the parent on the PS2, with no test (0x4CD2A8)
+    if (!m_pFxSysL)
     {
-        if (!m_pFxSysL)
+        CVector offset(0.0f, 0.0f, 0.0f);
+        m_pFxSysL = g_fxMan.CreateFxSystem("jetpack", &offset, (RwMatrix *)pPed->m_pMat, false);
+        if (m_pFxSysL)
         {
-            CVector offset(0.0f, 0.0f, 0.0f);
-            m_pFxSysL = g_fxMan.CreateFxSystem("jetpack", &offset, pParentMat, false);
-            if (m_pFxSysL)
-            {
-                m_pFxSysL->Play();
-                m_pFxSysL->SetLocalParticles(true);
-                m_pFxSysL->CopyParentMatrix();
-                m_fxKeyTime = 0.0f;
-            }
+            m_pFxSysL->Play();
+            m_pFxSysL->SetLocalParticles(true);
+            m_pFxSysL->CopyParentMatrix();
+            m_fxKeyTime = 0.0f;
         }
+    }
 
-        if (!m_pFxSysR)
+    if (!m_pFxSysR)
+    {
+        CVector offset(0.0f, 0.0f, 0.0f);
+        m_pFxSysR = g_fxMan.CreateFxSystem("jetpack", &offset, (RwMatrix *)pPed->m_pMat, false);
+        if (m_pFxSysR)
         {
-            CVector offset(0.0f, 0.0f, 0.0f);
-            m_pFxSysR = g_fxMan.CreateFxSystem("jetpack", &offset, pParentMat, false);
-            if (m_pFxSysR)
-            {
-                m_pFxSysR->Play();
-                m_pFxSysR->SetLocalParticles(true);
-                m_pFxSysR->CopyParentMatrix();
-                m_fxKeyTime = 0.0f;
-            }
+            m_pFxSysR->Play();
+            m_pFxSysR->SetLocalParticles(true);
+            m_pFxSysR->CopyParentMatrix();
+            m_fxKeyTime = 0.0f;
         }
     }
 
@@ -3548,13 +3547,13 @@ void CTaskSimpleJetPack::DoJetPackEffect(CPed *pPed)
     // the effect's key time (its flame size) eases toward 1 while thrusting, toward 0 otherwise
     int32 targetTime = GetThrust();
 
-    if (m_fxKeyTime < targetTime)
+    if (targetTime > m_fxKeyTime)  // the target first on the PS2 (0x4CD44C)
     {
         m_fxKeyTime += JETPACK_FX_KEY_TIME_STEP;
         if (m_fxKeyTime > 1.0f)
             m_fxKeyTime = 1.0f;
     }
-    else if (m_fxKeyTime > targetTime)
+    else if (targetTime < m_fxKeyTime)
     {
         m_fxKeyTime -= JETPACK_FX_KEY_TIME_STEP;
         if (m_fxKeyTime < 0.0f)

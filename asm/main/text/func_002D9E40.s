@@ -1646,7 +1646,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DB690 002DB510 00000000 */   nop
     /* 1DB694 002DB514 A0024014 */  bnez       $v0, .L002DBF98
     /* 1DB698 002DB518 00000000 */   nop
-    /* 1DB69C 002DB51C 5037120C */  jal        func_0048DD40
+    /* 1DB69C 002DB51C 5037120C */  jal        KillFrenzy__13CLocalisationFv
     /* 1DB6A0 002DB520 00000000 */   nop
     /* 1DB6A4 002DB524 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1DB6A8 002DB528 9B024010 */  beqz       $v0, .L002DBF98

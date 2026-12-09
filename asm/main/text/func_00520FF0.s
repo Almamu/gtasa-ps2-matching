@@ -580,14 +580,14 @@ glabel func_00520FF0
     /* 4219E4 00521864 2D284000 */  daddu      $a1, $v0, $zero
     /* 4219E8 00521868 2D308002 */  daddu      $a2, $s4, $zero
     /* 4219EC 0052186C 2D388000 */  daddu      $a3, $a0, $zero
-    /* 4219F0 00521870 80AD090C */  jal        func_0026B600
+    /* 4219F0 00521870 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 4219F4 00521874 C8D58827 */   addiu     $t0, $gp, %gp_rel(D_006687B8)
     /* 4219F8 00521878 2D984000 */  daddu      $s3, $v0, $zero
     /* 4219FC 0052187C 02000524 */  addiu      $a1, $zero, 0x2
     /* 421A00 00521880 88AF090C */  jal        ChangeBlipScale__6CRadarFii
     /* 421A04 00521884 2D206002 */   daddu     $a0, $s3, $zero
     /* 421A08 00521888 2D206002 */  daddu      $a0, $s3, $zero
-    /* 421A0C 0052188C C8AE090C */  jal        func_0026BB20
+    /* 421A0C 0052188C C8AE090C */  jal        ChangeBlipColour__6CRadarFiUi
     /* 421A10 00521890 2D288002 */   daddu     $a1, $s4, $zero
     /* 421A14 00521894 8000A427 */  addiu      $a0, $sp, 0x80
     /* 421A18 00521898 50A40F0C */  jal        __dt__19CEventScriptCommandFv

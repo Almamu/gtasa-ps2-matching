@@ -108,7 +108,7 @@ glabel func_004C7A70
     /* 3C7D50 004C7BD0 06004010 */  beqz       $v0, .L004C7BEC
     /* 3C7D54 004C7BD4 00000000 */   nop
   .L004C7BD8:
-    /* 3C7D58 004C7BD8 7422130C */  jal        func_004C89D0
+    /* 3C7D58 004C7BD8 7422130C */  jal        StartAnim__16CTaskSimpleClimbFP4CPed
     /* 3C7D5C 004C7BDC 2D280002 */   daddu     $a1, $s0, $zero
     /* 3C7D60 004C7BE0 2D202002 */  daddu      $a0, $s1, $zero
     /* 3C7D64 004C7BE4 701E130C */  jal        StartSpeech__16CTaskSimpleClimbCFP4CPed
@@ -920,14 +920,14 @@ glabel func_004C7A70
     /* 3C8934 004C87B4 2D280002 */  daddu      $a1, $s0, $zero
     /* 3C8938 004C87B8 01006324 */  addiu      $v1, $v1, 0x1
     /* 3C893C 004C87BC 0D0023A2 */  sb         $v1, 0xD($s1)
-    /* 3C8940 004C87C0 7422130C */  jal        func_004C89D0
+    /* 3C8940 004C87C0 7422130C */  jal        StartAnim__16CTaskSimpleClimbFP4CPed
     /* 3C8944 004C87C4 090022A2 */   sb        $v0, 0x9($s1)
     /* 3C8948 004C87C8 19000010 */  b          .L004C8830
     /* 3C894C 004C87CC 00000000 */   nop
   .L004C87D0:
     /* 3C8950 004C87D0 2D202002 */  daddu      $a0, $s1, $zero
   .L004C87D4:
-    /* 3C8954 004C87D4 7422130C */  jal        func_004C89D0
+    /* 3C8954 004C87D4 7422130C */  jal        StartAnim__16CTaskSimpleClimbFP4CPed
     /* 3C8958 004C87D8 2D280002 */   daddu     $a1, $s0, $zero
     /* 3C895C 004C87DC 14000010 */  b          .L004C8830
     /* 3C8960 004C87E0 00000000 */   nop

@@ -574,7 +574,7 @@ glabel func_00317150
     /* 217B0C 0031798C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 217B10 00317990 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 217B14 00317994 B8E0278C */  lw         $a3, %lo(D_006FE0B8)($at)
-    /* 217B18 00317998 80AD090C */  jal        func_0026B600
+    /* 217B18 00317998 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 217B1C 0031799C 08006826 */   addiu     $t0, $s3, 0x8
     /* 217B20 003179A0 2D804000 */  daddu      $s0, $v0, $zero
     /* 217B24 003179A4 7000013C */  lui        $at, %hi(ScriptParams)
@@ -602,7 +602,7 @@ glabel func_00317150
     /* 217B70 003179F0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 217B74 003179F4 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 217B78 003179F8 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 217B7C 003179FC C8AE090C */  jal        func_0026BB20
+    /* 217B7C 003179FC C8AE090C */  jal        ChangeBlipColour__6CRadarFiUi
     /* 217B80 00317A00 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 217B84 00317A04 F2030010 */  b          .L003189D0
     /* 217B88 00317A08 2D100000 */   daddu     $v0, $zero, $zero
@@ -1508,7 +1508,7 @@ glabel func_00317150
     /* 21885C 003186DC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 218860 003186E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 218864 003186E4 03000724 */  addiu      $a3, $zero, 0x3
-    /* 218868 003186E8 80AD090C */  jal        func_0026B600
+    /* 218868 003186E8 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 21886C 003186EC 08006826 */   addiu     $t0, $s3, 0x8
     /* 218870 003186F0 2D804000 */  daddu      $s0, $v0, $zero
     /* 218874 003186F4 03000524 */  addiu      $a1, $zero, 0x3
@@ -1539,7 +1539,7 @@ glabel func_00317150
     /* 2188D4 00318754 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 2188D8 00318758 01000624 */  addiu      $a2, $zero, 0x1
     /* 2188DC 0031875C 03000724 */  addiu      $a3, $zero, 0x3
-    /* 2188E0 00318760 80AD090C */  jal        func_0026B600
+    /* 2188E0 00318760 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 2188E4 00318764 08006826 */   addiu     $t0, $s3, 0x8
     /* 2188E8 00318768 2D804000 */  daddu      $s0, $v0, $zero
     /* 2188EC 0031876C 03000524 */  addiu      $a1, $zero, 0x3
@@ -1570,7 +1570,7 @@ glabel func_00317150
     /* 21894C 003187CC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 218950 003187D0 06000624 */  addiu      $a2, $zero, 0x6
     /* 218954 003187D4 2D388000 */  daddu      $a3, $a0, $zero
-    /* 218958 003187D8 80AD090C */  jal        func_0026B600
+    /* 218958 003187D8 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 21895C 003187DC 08006826 */   addiu     $t0, $s3, 0x8
     /* 218960 003187E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 218964 003187E4 03000524 */  addiu      $a1, $zero, 0x3

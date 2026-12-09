@@ -572,7 +572,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 55B20 001559A0 300462A2 */  sb         $v0, 0x430($s3)
     /* 55B24 001559A4 4C90090C */  jal        FindPlayerPed__Fi
     /* 55B28 001559A8 A40460AE */   sw        $zero, 0x4A4($s3)
-    /* 55B2C 001559AC 3497060C */  jal        func_001A5CD0
+    /* 55B2C 001559AC 3497060C */  jal        KeepAreaAroundPlayerClear__10CPlayerPedFv
     /* 55B30 001559B0 2D204000 */   daddu     $a0, $v0, $zero
     /* 55B34 001559B4 44006426 */  addiu      $a0, $s3, 0x44
     /* 55B38 001559B8 000082C4 */  lwc1       $f2, 0x0($a0)

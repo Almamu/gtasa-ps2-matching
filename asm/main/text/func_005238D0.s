@@ -1351,7 +1351,7 @@ glabel func_005238D0
     /* 424D60 00524BE0 21286200 */  addu       $a1, $v1, $v0
     /* 424D64 00524BE4 00000000 */  nop
   .L00524BE8:
-    /* 424D68 00524BE8 84B1090C */  jal        func_0026C610
+    /* 424D68 00524BE8 84B1090C */  jal        SetBlipEntryExit__6CRadarFiP10CEntryExit
     /* 424D6C 00524BEC 2D200002 */   daddu     $a0, $s0, $zero
     /* 424D70 00524BF0 F7020010 */  b          .L005257D0
     /* 424D74 00524BF4 2D100000 */   daddu     $v0, $zero, $zero

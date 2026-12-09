@@ -787,7 +787,11 @@ bool CTaskSimpleKillPedWithCar::ProcessPed(CPed *pPed)
     else
         pPed->m_nPedFlags.bKnockedUpIntoAir = false;
 
-    CVector vForce = vDiff;
+    // copied a component at a time on the PS2 (0x44715C)
+    CVector vForce;
+    vForce.x = vDiff.x;
+    vForce.y = vDiff.y;
+    vForce.z = vDiff.z;
     vForce.Normalise();
     vForce *= MIN(1.0f, m_pVehicle->m_fMass / PED_WITH_CAR_FORCE_MASS) * -KILL_PED_WITH_CAR_PUSH_BACK_FORCE;
     m_pVehicle->ApplyMoveForce(vForce);

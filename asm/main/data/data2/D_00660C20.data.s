@@ -16,7 +16,7 @@ dlabel __vt__25CTaskSimpleKillPedWithCar
     /* 560DB8 00660C38 80BD4400 */ .word GetTaskType__25CTaskSimpleKillPedWithCarCFv
     /* 560DBC 00660C3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560DC0 00660C40 90BD4400 */ .word MakeAbortable__25CTaskSimpleKillPedWithCarFP4CPediPC6CEvent
-    /* 560DC4 00660C44 00684400 */ .word func_00446800
+    /* 560DC4 00660C44 00684400 */ .word ProcessPed__25CTaskSimpleKillPedWithCarFP4CPed
     /* 560DC8 00660C48 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 560DCC 00660C4C 00000000 */ .word 0x00000000
 enddlabel __vt__25CTaskSimpleKillPedWithCar

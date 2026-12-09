@@ -2253,7 +2253,7 @@ glabel func_00313480
     /* 215648 003154C8 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 21564C 003154CC 06000624 */  addiu      $a2, $zero, 0x6
     /* 215650 003154D0 03000724 */  addiu      $a3, $zero, 0x3
-    /* 215654 003154D4 80AD090C */  jal        func_0026B600
+    /* 215654 003154D4 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 215658 003154D8 08000826 */   addiu     $t0, $s0, 0x8
     /* 21565C 003154DC 2D884000 */  daddu      $s1, $v0, $zero
     /* 215660 003154E0 03000524 */  addiu      $a1, $zero, 0x3

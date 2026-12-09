@@ -1014,7 +1014,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 3124C 001310CC 00FF023C */  lui        $v0, (0xFF0000FF >> 16)
     /* 31250 001310D0 02000724 */  addiu      $a3, $zero, 0x2
     /* 31254 001310D4 FF004634 */  ori        $a2, $v0, (0xFF0000FF & 0xFFFF)
-    /* 31258 001310D8 80AD090C */  jal        func_0026B600
+    /* 31258 001310D8 80AD090C */  jal        SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
     /* 3125C 001310DC C09A8827 */   addiu     $t0, $gp, %gp_rel(D_00664CB0)
     /* 31260 001310E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 31264 001310E4 01000524 */  addiu      $a1, $zero, 0x1
@@ -1031,14 +1031,14 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 31290 00131110 00000000 */   nop
     /* 31294 00131114 2D200002 */  daddu      $a0, $s0, $zero
   .L00131118:
-    /* 31298 00131118 C8AE090C */  jal        func_0026BB20
+    /* 31298 00131118 C8AE090C */  jal        ChangeBlipColour__6CRadarFiUi
     /* 3129C 0013111C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 312A0 00131120 05000010 */  b          .L00131138
     /* 312A4 00131124 00000000 */   nop
   .L00131128:
     /* 312A8 00131128 00FF023C */  lui        $v0, (0xFF0000FF >> 16)
     /* 312AC 0013112C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 312B0 00131130 C8AE090C */  jal        func_0026BB20
+    /* 312B0 00131130 C8AE090C */  jal        ChangeBlipColour__6CRadarFiUi
     /* 312B4 00131134 FF004534 */   ori       $a1, $v0, (0xFF0000FF & 0xFFFF)
   .L00131138:
     /* 312B8 00131138 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)

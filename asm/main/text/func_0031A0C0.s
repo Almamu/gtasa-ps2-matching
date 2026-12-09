@@ -608,7 +608,7 @@ glabel func_0031A0C0
     /* 21AAF0 0031A970 300422A2 */  sb         $v0, 0x430($s1)
     /* 21AAF4 0031A974 4C90090C */  jal        FindPlayerPed__Fi
     /* 21AAF8 0031A978 A40420AE */   sw        $zero, 0x4A4($s1)
-    /* 21AAFC 0031A97C 3497060C */  jal        func_001A5CD0
+    /* 21AAFC 0031A97C 3497060C */  jal        KeepAreaAroundPlayerClear__10CPlayerPedFv
     /* 21AB00 0031A980 2D204000 */   daddu     $a0, $v0, $zero
     /* 21AB04 0031A984 44002326 */  addiu      $v1, $s1, 0x44
     /* 21AB08 0031A988 000062C4 */  lwc1       $f2, 0x0($v1)

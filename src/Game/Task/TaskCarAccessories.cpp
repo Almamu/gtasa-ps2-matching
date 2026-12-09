@@ -357,6 +357,9 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::ControlSubTask(CPed *pPed)
         }
         else if (0 == m_iTargetSeat)
         {
+            // the old target copied, and its difference from the new one stored and unused, on the PS2 (0x4350D4,
+            // 0x435148)
+            CVector vOldTarget = m_vTarget;
             int iNewTargetDoor = 0;
             bool bFoundValidDoor;
             if (m_bIsDriver)
@@ -373,6 +376,7 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::ControlSubTask(CPed *pPed)
             }
             if (bFoundValidDoor)
             {
+                vDiff = vOldTarget - vNewTarget;
                 pReturnTask = m_pSubTask;
                 m_vTarget = vNewTarget;
                 m_iTargetDoor = iNewTargetDoor;
@@ -501,11 +505,8 @@ void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
             // PC calls GetForward for vPed and drops the result, then calls it again for alpha (Android dots vPed)
             CVector vPed = pPed->GetForward();
             const float alpha = DotProduct(pPed->GetForward(), vCar);
-            CVector APrime = vCar * alpha;
-            CVector B;
-            B.FromSubtract(pPed->GetForward(), APrime);
-            CVector vForward;
-            vForward.FromSubtract(B, APrime);
+            CVector B = pPed->GetForward() - vCar * alpha;
+            CVector vForward = B - vCar * alpha;
             float fDesiredHeading = CGeneral::GetRadianAngleBetweenPoints(vForward.x, vForward.y, 0.0f, 0.0f);
             fDesiredHeading = CGeneral::LimitRadianAngle(fDesiredHeading);
             pPed->SetDesiredHeading(fDesiredHeading);

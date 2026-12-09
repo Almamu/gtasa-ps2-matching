@@ -416,7 +416,7 @@ glabel func_0032C070
     /* 22C7CC 0032C64C 300422A2 */  sb         $v0, 0x430($s1)
     /* 22C7D0 0032C650 4C90090C */  jal        FindPlayerPed__Fi
     /* 22C7D4 0032C654 A40420AE */   sw        $zero, 0x4A4($s1)
-    /* 22C7D8 0032C658 3497060C */  jal        func_001A5CD0
+    /* 22C7D8 0032C658 3497060C */  jal        KeepAreaAroundPlayerClear__10CPlayerPedFv
     /* 22C7DC 0032C65C 2D204000 */   daddu     $a0, $v0, $zero
     /* 22C7E0 0032C660 44002426 */  addiu      $a0, $s1, 0x44
     /* 22C7E4 0032C664 000082C4 */  lwc1       $f2, 0x0($a0)

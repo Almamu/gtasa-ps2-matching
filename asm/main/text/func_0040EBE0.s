@@ -312,7 +312,7 @@ glabel func_0040EBE0
   .L0040F048:
     /* 30F1C8 0040F048 2D208002 */  daddu      $a0, $s4, $zero
   .L0040F04C:
-    /* 30F1CC 0040F04C 103A100C */  jal        func_0040E840
+    /* 30F1CC 0040F04C 103A100C */  jal        IsPedInLeaderFiringLine__30CTaskComplexKillPedOnFootArmedCFP4CPed
     /* 30F1D0 0040F050 2D286002 */   daddu     $a1, $s3, $zero
     /* 30F1D4 0040F054 02004010 */  beqz       $v0, .L0040F060
     /* 30F1D8 0040F058 00000000 */   nop

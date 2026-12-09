@@ -526,7 +526,7 @@ glabel AddToPopulation__11CPopulationFffff
     /* AAD90 001AAC10 0700E004 */  bltz       $a3, .L001AAC30
     /* AAD94 001AAC14 04000424 */   addiu     $a0, $zero, 0x4
     /* AAD98 001AAC18 05000624 */  addiu      $a2, $zero, 0x5
-    /* AAD9C 001AAC1C ACB8060C */  jal        func_001AE2B0
+    /* AAD9C 001AAC1C ACB8060C */  jal        PlaceCouple__11CPopulationF8ePedTypei8ePedTypei7CVector
     /* AADA0 001AAC20 1802A827 */   addiu     $t0, $sp, 0x218
     /* AADA4 001AAC24 38040010 */  b          .L001ABD08
     /* AADA8 001AAC28 00000000 */   nop

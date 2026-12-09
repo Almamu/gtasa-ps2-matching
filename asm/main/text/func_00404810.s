@@ -297,7 +297,7 @@ glabel func_00404810
     /* 304D98 00404C18 2C00228E */  lw         $v0, 0x2C($s1)
     /* 304D9C 00404C1C 0A004014 */  bnez       $v0, .L00404C48
     /* 304DA0 00404C20 2D202002 */   daddu     $a0, $s1, $zero
-    /* 304DA4 00404C24 DC17100C */  jal        func_00405F70
+    /* 304DA4 00404C24 DC17100C */  jal        StartAnim__17CTaskSimpleUseGunFP4CPed
     /* 304DA8 00404C28 2D280002 */   daddu     $a1, $s0, $zero
     /* 304DAC 00404C2C 2C00228E */  lw         $v0, 0x2C($s1)
     /* 304DB0 00404C30 0E034014 */  bnez       $v0, .L0040586C
@@ -1150,7 +1150,7 @@ glabel func_00404810
     /* 3059C4 00405844 0E002292 */  lbu        $v0, 0xE($s1)
     /* 3059C8 00405848 05004014 */  bnez       $v0, .L00405860
     /* 3059CC 0040584C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3059D0 00405850 C81C100C */  jal        func_00407320
+    /* 3059D0 00405850 C81C100C */  jal        AimGun__17CTaskSimpleUseGunFP4CPed
     /* 3059D4 00405854 2D280002 */   daddu     $a1, $s0, $zero
     /* 3059D8 00405858 04000010 */  b          .L0040586C
     /* 3059DC 0040585C 00000000 */   nop

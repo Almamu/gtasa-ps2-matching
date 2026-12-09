@@ -257,8 +257,11 @@ inline bool CCheat::IsPopulationCheatActive()
     return false;
 }
 
+// an if and two returns on the PS2, as IsPopulationCheatActive (CPlayerPed::MakeThisPedJoinOurGroup, 0x1A6B5C)
 inline bool8 CCheat::IsRecruitCheatActive()
 {
-    return m_aCheatsActive[RECRUITME_CHEAT] || m_aCheatsActive[RECRUITME_AK47_CHEAT] ||
-           m_aCheatsActive[RECRUITME_ROCKET_CHEAT];
+    if (m_aCheatsActive[RECRUITME_CHEAT] || m_aCheatsActive[RECRUITME_AK47_CHEAT] ||
+        m_aCheatsActive[RECRUITME_ROCKET_CHEAT])
+        return true;
+    return false;
 }

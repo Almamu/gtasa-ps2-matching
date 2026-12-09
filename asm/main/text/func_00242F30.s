@@ -84,7 +84,7 @@ glabel func_00242F30
     /* 1431C0 00243040 00000000 */   nop
     /* 1431C4 00243044 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* 1431C8 00243048 00000000 */   nop
-    /* 1431CC 0024304C 4C7F060C */  jal        func_0019FD30
+    /* 1431CC 0024304C 4C7F060C */  jal        Shutdown__8CPedTypeFv
     /* 1431D0 00243050 00000000 */   nop
     /* 1431D4 00243054 00CC0B0C */  jal        Shutdown__10CSpecialFXFv
     /* 1431D8 00243058 00000000 */   nop
