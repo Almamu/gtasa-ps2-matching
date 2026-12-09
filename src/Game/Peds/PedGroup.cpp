@@ -700,7 +700,9 @@ CPedGroupIntelligence::CPedGroupIntelligence()
         m_defaultPedTaskPairs[i].m_pPed = NULL;
         m_defaultPedTaskPairs[i].m_pTask = NULL;
     }
-    m_pDefaultTaskAllocator = &CPedGroupDefaultTaskAllocators::ms_standStillAllocator;
+    // PS2: through Get (48FCB8)
+    m_pDefaultTaskAllocator =
+        CPedGroupDefaultTaskAllocators::Get(CPedGroupDefaultTaskAllocatorTypes::DEFAULT_TASK_ALLOCATOR_STAND_STILL);
     m_pPrimaryTaskAllocator = NULL;
     m_pEventResponseTaskAllocator = NULL;
 }

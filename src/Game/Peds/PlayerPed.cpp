@@ -2557,6 +2557,7 @@ void CPlayerPed::ResetSprintEnergy()
 bool CPlayerPed::HandleSprintEnergy(bool bSprint, float fRate)
 {
     float ts = CTimer::GetTimeStep() * fRate;
+    // PS2: the false returns share the end (1A7AB4) and the recovery is divided by 2 (1A7AA4)
     if (bSprint)
     {
         if (CWorld::Players[CWorld::PlayerInFocus].DoesNotGetTired || GetPlayerData()->m_bAdrenaline || fRate == 0.0f)
@@ -2567,11 +2568,10 @@ bool CPlayerPed::HandleSprintEnergy(bool bSprint, float fRate)
             GetPlayerData()->m_fSprintEnergy = CMaths::Max(-150.0f, GetPlayerData()->m_fSprintEnergy - ts);
             return true;
         }
-        return false;
     }
     else if (GetPlayerData()->m_fSprintEnergy < CStats::GetFatAndMuscleModifier(STAT_MODIFIER_SPRINT_ENERGY))
     {
-        GetPlayerData()->m_fSprintEnergy += CTimer::GetTimeStep() * fRate * 0.5f;
+        GetPlayerData()->m_fSprintEnergy += CTimer::GetTimeStep() * fRate / 2.0f;
     }
     return false;
 }

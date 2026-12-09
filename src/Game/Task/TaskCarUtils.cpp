@@ -414,49 +414,18 @@ CVector CCarEnterExit::GetPositionToOpenCarDoor(const CVehicle &vehicle, const i
 
 bool CCarEnterExit::IsCarDoorInUse(const CVehicle &vehicle, const int iDoor, const int iDoorOpposite)
 {
+    // PS2: the flags from ComputeDoorFlag (441308, 441358)
     bool b1 = false;
     if (iDoor)
     {
-        int iDoorFlag1 = 0;
-        switch (iDoor)
-        {
-        case CAR_DOOR_LF:
-        case CAR_WINDSCREEN:
-            iDoorFlag1 = CAR_DOOR_FLAG_LF;
-            break;
-        case CAR_DOOR_LR:
-            iDoorFlag1 = CAR_DOOR_FLAG_LR;
-            break;
-        case CAR_DOOR_RF:
-            iDoorFlag1 = CAR_DOOR_FLAG_RF;
-            break;
-        case CAR_DOOR_RR:
-            iDoorFlag1 = CAR_DOOR_FLAG_RR;
-            break;
-        }
+        const int iDoorFlag1 = ComputeDoorFlag(vehicle, iDoor, false);
         b1 = (vehicle.m_nGettingInFlags & iDoorFlag1) || (vehicle.m_nGettingOutFlags & iDoorFlag1);
     }
 
     bool b2 = false;
     if (iDoorOpposite)
     {
-        int iDoorFlag2 = 0;
-        switch (iDoorOpposite)
-        {
-        case CAR_DOOR_LF:
-        case CAR_WINDSCREEN:
-            iDoorFlag2 = CAR_DOOR_FLAG_LF;
-            break;
-        case CAR_DOOR_LR:
-            iDoorFlag2 = CAR_DOOR_FLAG_LR;
-            break;
-        case CAR_DOOR_RF:
-            iDoorFlag2 = CAR_DOOR_FLAG_RF;
-            break;
-        case CAR_DOOR_RR:
-            iDoorFlag2 = CAR_DOOR_FLAG_RR;
-            break;
-        }
+        const int iDoorFlag2 = ComputeDoorFlag(vehicle, iDoorOpposite, false);
         b2 = (vehicle.m_nGettingInFlags & iDoorFlag2) || (vehicle.m_nGettingOutFlags & iDoorFlag2);
     }
 

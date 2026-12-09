@@ -665,15 +665,21 @@ const float CPedAttractorManager::ms_fInfluenceDistance = 10.0f;
 // here, where Android has it second: IsApproachable's 0.25 is the one after ms_fInfluenceDistance (86c534)
 const float CPedAttractorManager::ms_fInfluenceCosTheta = 0.25f;
 
+// PS2: the manager made in memory id 22, the vectors' allocator constructor left out of line (3a2050)
+#pragma push
+#pragma inline_depth(6)
 CPedAttractorManager *GetPedAttractorManager()
 {
     static CPedAttractorManager *p = NULL;
     if (!p)
     {
+        CMemoryMgr::PushMemId(22);
         p = new CPedAttractorManager;
+        CMemoryMgr::PopMemId();
     }
     return p;
 }
+#pragma pop
 
 // Matches since CPool::GetSlot is the original's if/return (Pool.h): with the ternary, cl jump-threaded GetSlot's NULL
 // straight to the loop's end, where the original works it out into ecx and tests it. QT_SEAT's case ahead of QT_ATM's

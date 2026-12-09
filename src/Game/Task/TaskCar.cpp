@@ -2237,9 +2237,6 @@ CTask *CTaskComplexLeaveCar::CreateSubTask(const int iSubTaskType, CPed *pPed)
         else
             pSubTask = new CTaskSimpleCarWaitToSlowDown(m_pTargetVehicle, CTaskSimpleCarWaitToSlowDown::DONT_WAIT);
         break;
-    case CTaskTypes::TASK_FINISHED:
-        pSubTask = NULL;
-        break;
     case CTaskTypes::TASK_SIMPLE_CAR_FORCE_PED_OUT:
         pSubTask = new CTaskSimpleCarForcePedOut(m_pTargetVehicle, m_iTargetDoor);
         break;
@@ -2260,6 +2257,10 @@ CTask *CTaskComplexLeaveCar::CreateSubTask(const int iSubTaskType, CPed *pPed)
         break;
     case CTaskTypes::TASK_SIMPLE_DIE:
         pSubTask = new CTaskSimpleDie(ANIM_STD_PED, m_dieAnim, m_fDieAnimBlendDelta, m_fDieAnimSpeed);
+        break;
+    // PS2: compared between TASK_SIMPLE_DIE's and TASK_COMPLEX_GET_UP_AND_STAND_STILL's (42CE2C)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
         break;
     case CTaskTypes::TASK_COMPLEX_GET_UP_AND_STAND_STILL:
         pSubTask = new CTaskComplexGetUpAndStandStill();

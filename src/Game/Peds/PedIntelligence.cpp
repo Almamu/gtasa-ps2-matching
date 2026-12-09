@@ -518,7 +518,8 @@ void CVehicleScanner::ScanForVehiclesInRange(const CPed &ped)
 CVehicle *CVehicleScanner::GetClosestVehicleInRange() const
 {
     CEntity *p = GetClosestEntity();
-    return (CVehicle *)p;
+    // PS2: tested (479740)
+    return p ? (CVehicle *)p : NULL;
 }
 
 void CPedScanner::ScanForPedsInRange(const CPed &ped)
@@ -532,7 +533,8 @@ void CPedScanner::ScanForPedsInRange(const CPed &ped)
 CPed *CPedScanner::GetClosestPedInRange() const
 {
     CEntity *p = GetClosestEntity();
-    return (CPed *)p;
+    // PS2: tested (479760)
+    return p ? (CPed *)p : NULL;
 }
 
 void CObjectScanner::ScanForObjectsInRange(const CPed &ped)

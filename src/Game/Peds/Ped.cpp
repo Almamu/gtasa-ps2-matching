@@ -4641,8 +4641,8 @@ void CPed::PositionAttachedPed()
         ((CAutomobile *)m_pAttachToEntity)->m_aCarNodes[CAR_MISC_B] &&
         m_vecAttachOffset.z < -PED_FIRELA_LADDER_MIN_DEPTH)
     {
+        // no Detach on the PS2 (19DB58)
         newMatrix.Attach(RwFrameGetLTM(((CAutomobile *)m_pAttachToEntity)->m_aCarNodes[CAR_MISC_B]), false);
-        newMatrix.Detach();
         vecAttachOffset = m_vecAttachOffset;
         vecAttachOffset.z += PED_FIRELA_LADDER_Z_SHIFT;
     }
@@ -4657,7 +4657,8 @@ void CPed::PositionAttachedPed()
     newMatrix.ty = vecFinalPosition.y;
     newMatrix.tz = vecFinalPosition.z;
 
-    float fEntHeading = CMaths::ATan2(-newMatrix.GetForward().x, newMatrix.GetForward().y);
+    // the forward vector's members read straight off the stack on the PS2 (19DC34)
+    float fEntHeading = CMaths::ATan2(-newMatrix.xy, newMatrix.yy);
 
     if (!IsPlayer())
     {

@@ -488,7 +488,7 @@ glabel func_003DB210
     /* 2DBAAC 003DB92C 00000000 */  nop
     /* 2DBAB0 003DB930 28030146 */  max.s      $f12, $f0, $f1
     /* 2DBAB4 003DB934 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2DBAB8 003DB938 6C9E060C */  jal        func_001A79B0
+    /* 2DBAB8 003DB938 6C9E060C */  jal        HandleSprintEnergy__10CPlayerPedFbf
     /* 2DBABC 003DB93C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2DBAC0 003DB940 2D200002 */  daddu      $a0, $s0, $zero
     /* 2DBAC4 003DB944 949F060C */  jal        GetButtonSprintResults__10CPlayerPedF11eSprintType

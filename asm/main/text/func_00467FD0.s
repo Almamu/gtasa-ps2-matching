@@ -759,7 +759,7 @@ glabel func_00467FD0
     /* 368BCC 00468A4C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 368BD0 00468A50 2D202002 */  daddu      $a0, $s1, $zero
     /* 368BD4 00468A54 00608244 */  mtc1       $v0, $f12
-    /* 368BD8 00468A58 6C9E060C */  jal        func_001A79B0
+    /* 368BD8 00468A58 6C9E060C */  jal        HandleSprintEnergy__10CPlayerPedFbf
     /* 368BDC 00468A5C 2D280000 */   daddu     $a1, $zero, $zero
     /* 368BE0 00468A60 09000010 */  b          .L00468A88
     /* 368BE4 00468A64 4000BFDF */   ld        $ra, 0x40($sp)
@@ -769,7 +769,7 @@ glabel func_00467FD0
     /* 368BF0 00468A70 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 368BF4 00468A74 2D202002 */  daddu      $a0, $s1, $zero
     /* 368BF8 00468A78 00608244 */  mtc1       $v0, $f12
-    /* 368BFC 00468A7C 6C9E060C */  jal        func_001A79B0
+    /* 368BFC 00468A7C 6C9E060C */  jal        HandleSprintEnergy__10CPlayerPedFbf
     /* 368C00 00468A80 2D280000 */   daddu     $a1, $zero, $zero
   .L00468A84:
     /* 368C04 00468A84 4000BFDF */  ld         $ra, 0x40($sp)

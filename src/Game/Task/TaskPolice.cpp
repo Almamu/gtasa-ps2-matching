@@ -766,27 +766,28 @@ bool CTaskComplexPolicePursuit::PersistPursuit(CPed *pPed)
 {
     CWanted *pWanted = FindPlayerWanted();
 
+    // PS2: the cull zone flag stored before the road block one each time (46D0B0)
     if (pPed->m_nHealth <= 0.0f)
         ClearPursuit(pPed);
     else if (CCullZones::NoPolice() && !m_bRoadBlockCop)
     {
         if (pPed->m_nPedFlags.bHitSomethingLastFrame)
         {
-            m_bRoadBlockCop = true;
             m_bPlayerInCullZone = true;
+            m_bRoadBlockCop = true;
             ClearPursuit(pPed);
         }
     }
     else if (m_bPlayerInCullZone && !CCullZones::NoPolice())
     {
-        m_bRoadBlockCop = false;
         m_bPlayerInCullZone = false;
+        m_bRoadBlockCop = false;
         ClearPursuit(pPed);
     }
     else if (pWanted->GetWantedLevel() == WANTED_CLEAN && m_bRoadBlockCop && !m_bPlayerInCullZone)
     {
-        m_bRoadBlockCop = false;
         m_bPlayerInCullZone = false;
+        m_bRoadBlockCop = false;
         ClearPursuit(pPed);
     }
 

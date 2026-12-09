@@ -672,10 +672,10 @@ int8 CTaskSimpleFight::GetAvailableComboSet(CPed *pPed, int8 nNextCommand)
 
     CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), WEAPONSKILL_STD);
     int8 nComboSet = pWeaponInfo->GetMeleeCombo();
+    // PS2: the second test as the first's else (400B10)
     if (nNextCommand == MCOMMAND_ATTACK_2)
         nComboSet = pPed->m_nExtraMeleeCombo;
-    if (nNextCommand != MCOMMAND_ATTACK_2 && nComboSet == MCOMBO_UNARMED_1 &&
-        (nNextCommand == MCOMMAND_BLOCK || nNextCommand == MCOMMAND_IDLE))
+    else if (nComboSet == MCOMBO_UNARMED_1 && (nNextCommand == MCOMMAND_BLOCK || nNextCommand == MCOMMAND_IDLE))
         nComboSet = pPed->m_nExtraMeleeCombo;
     if (nNextCommand == MCOMMAND_IDLE && !(m_aComboData[nComboSet - MCOMBO_UNARMED_1].nFlags & MCOMBO_FLAG_IDLE))
         return MCOMBO_UNARMED_1;
@@ -697,18 +697,17 @@ int8 CTaskSimpleFight::GetAvailableComboSet(CPed *pPed, int8 nNextCommand)
         if (pAnimBlock == NULL)
             pAnimBlock = CAnimManager::GetAnimationBlock(CAnimManager::GetAnimBlockName(m_nRequiredAnimGroup));
         blockIndex = (int32)(pAnimBlock - CAnimManager::ms_aAnimBlocks);
+        // PS2: a return in the loaded branch, the request after it (400CD8)
         if (pAnimBlock->m_loaded)
         {
             CAnimManager::AddAnimBlockRef(blockIndex);
             m_bAnimsReferenced = true;
+            return nComboSet;
         }
-        else
-        {
-            CStreaming::RequestAnimations(blockIndex, STRFLAG_FORCE_LOAD);
-            if (m_nNextCommand >= MCOMMAND_ATTACK_1 && m_nNextCommand <= MCOMMAND_ATTACK_4)
-                m_nNextCommand = MCOMMAND_ATTACK_1;
-            return MCOMBO_UNARMED_1;
-        }
+        CStreaming::RequestAnimations(blockIndex, STRFLAG_FORCE_LOAD);
+        if (m_nNextCommand >= MCOMMAND_ATTACK_1 && m_nNextCommand <= MCOMMAND_ATTACK_4)
+            m_nNextCommand = MCOMMAND_ATTACK_1;
+        return MCOMBO_UNARMED_1;
     }
     return nComboSet;
 }
@@ -1644,7 +1643,8 @@ int16 CTaskSimpleFightingControl::CalcMoveCommand(CPed *pPed)
     }
     else if (m_pTargetEntity->GetIsTypePed())
     {
-        bool bNecessaryMoveFwd = (CGeneral::GetRandomNumber() & FIGHT_CONTROL_SHUFFLE_ROLL_MASK) == 0;
+        // PS2: negated (sltu/xori, 404240)
+        bool bNecessaryMoveFwd = !(CGeneral::GetRandomNumber() & FIGHT_CONTROL_SHUFFLE_ROLL_MASK);
         if (fRangeDiff - m_fAttackRange > FIGHT_CONTROL_RANGE_TOLERANCE)
             return MCOMMAND_MOVE_FWD;
         else if (fRangeDiff - m_fAttackRange > -FIGHT_CONTROL_RANGE_TOLERANCE)
@@ -1669,8 +1669,8 @@ int16 CTaskSimpleFightingControl::CalcMoveCommand(CPed *pPed)
         CPedGeometryAnalyser::ComputeEntityBoundingBoxPlanes(m_pTargetEntity->GetPosition().z, *m_pTargetEntity,
                                                              normals, dists);
         int iSide = CPedGeometryAnalyser::ComputeEntityHitSide(pPed->GetPosition(), *m_pTargetEntity);
-        float fDist = DotProduct(normals[iSide], pPed->GetPosition());
-        fDist += dists[iSide];
+        // PS2: the position first, added to the distance (404350)
+        float fDist = dists[iSide] + DotProduct(pPed->GetPosition(), normals[iSide]);
         if (fDist > FIGHT_CONTROL_VEHICLE_RANGE)
             return MCOMMAND_MOVE_FWD;
     }
@@ -3809,11 +3809,17 @@ void CTaskSimpleBeHit::StartAnim(CPed *pPed)
         }
         else
         {
+            // PS2: empty cases for the other zones and m_nDirn's 0 with the default, compared from the last up
+            // (40A230, 40A27C)
             switch (m_eHitZone)
             {
             case PED_SPHERE_CHEST:
                 m_nAnimId = ANIM_STD_HIT_FRONT;
                 break;
+            case PED_SPHERE_MIDSECTION:
+            case PED_SPHERE_UPPERARM_L:
+            case PED_SPHERE_UPPERARM_R:
+            case PED_SPHERE_HEAD:
             default:
                 switch (m_nDirn)
                 {
@@ -3826,6 +3832,7 @@ void CTaskSimpleBeHit::StartAnim(CPed *pPed)
                 case 3:
                     m_nAnimId = ANIM_STD_HIT_RIGHT;
                     break;
+                case 0:
                 default:
                     if (m_nHitPower > BE_HIT_HARD_HIT_POWER)
                         m_nAnimId = ANIM_STD_HIT_WALK;
@@ -7263,9 +7270,14 @@ CPed *CTaskComplexKillPedGroupOnFoot::ComputeNearestLivingGroupPed(const CPed &p
             const float fDist2 = vDiff.MagnitudeSqr();
             if (fDist2 < fMinDist2)
             {
+                // PS2: the pursuit test as a store of false (4159D4), and the leader's target taken when no member
+                // is (415A14)
                 bool bCanPursue = true;
                 if (pMember->IsPlayer() && pMember->GetPlayerWanted()->m_nCopsInPursuit > 0)
-                    bCanPursue = ped.GetPedType() == PEDTYPE_COP || ped.GetCharCreatedBy() != RANDOM_CHAR;
+                {
+                    if (ped.GetPedType() != PEDTYPE_COP && ped.GetCharCreatedBy() == RANDOM_CHAR)
+                        bCanPursue = false;
+                }
                 if (bCanPursue)
                 {
                     fMinDist2 = fDist2;
@@ -7274,9 +7286,9 @@ CPed *CTaskComplexKillPedGroupOnFoot::ComputeNearestLivingGroupPed(const CPed &p
             }
         }
     }
-    if (pNearestLiving)
-        pLeaderTargetEntity = pNearestLiving;
-    return (CPed *)pLeaderTargetEntity;
+    if (pNearestLiving == NULL)
+        pNearestLiving = (CPed *)pLeaderTargetEntity;
+    return pNearestLiving;
 }
 
 CTaskSimpleStealthKill::CTaskSimpleStealthKill(bool bAttacker, CPed *pPed, AssocGroupId nAnimGroup)

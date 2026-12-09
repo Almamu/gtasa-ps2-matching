@@ -51,7 +51,7 @@ glabel func_00420970
     /* 320B84 00420A04 2C000010 */  b          .L00420AB8
     /* 320B88 00420A08 2D800000 */   daddu     $s0, $zero, $zero
   .L00420A0C:
-    /* 320B8C 00420A0C 5C37120C */  jal        func_0048DD70
+    /* 320B8C 00420A0C 5C37120C */  jal        PedsOnFire__13CLocalisationFv
     /* 320B90 00420A10 00000000 */   nop
     /* 320B94 00420A14 09004010 */  beqz       $v0, .L00420A3C
     /* 320B98 00420A18 00000000 */   nop

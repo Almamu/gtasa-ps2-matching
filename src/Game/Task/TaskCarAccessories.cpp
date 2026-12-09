@@ -2199,7 +2199,9 @@ bool CTaskSimpleCarSetPedOut::ProcessPed(CPed *pPed)
         PositionPedOutOfCollision(pPed, NULL, m_iTargetDoor);
     CCarEnterExit::RemoveCarSitAnim(*pPed);
     pPed->RestartNonPartialAnims();
-    if (!m_bKnockedOffBike && !m_bFallingOutOfCar && m_pTargetVehicle->GetVehicleType() != VEHICLE_TYPE_BOAT)
+    // PS2: the negation binds to the type, so the bool is compared with VEHICLE_TYPE_BOAT and the test never passes
+    // (sltu/xori and bne against 5, 43A6C0)
+    if (!m_bKnockedOffBike && !m_bFallingOutOfCar && !m_pTargetVehicle->GetVehicleType() == VEHICLE_TYPE_BOAT)
         pPed->SetMoveSpeed(CVector(0.0f, 0.0f, 0.0f));
     if (pPed->m_pMyVehicle)
     {
@@ -2730,7 +2732,18 @@ void CTaskComplexCarSlowBeDraggedOut::PrepareVehicleForPedExit(CPed *pPed)
 
 void CTaskComplexCarSlowBeDraggedOut::PreparePedForVehicleExit(CPed *pPed)
 {
-    pPed->SetOrientation(0.0f, 0.0f, pPed->m_fCurrentHeading);
+    // SetOrientation written out: the PS2 keeps &m_pMat in a register and reads the matrix through it again after
+    // SetRotate (43C000), which no other inlined copy does
+    const float fHeading = pPed->m_fCurrentHeading;
+    CMatrix **ppMat = &pPed->m_pMat;
+    if (*ppMat)
+    {
+        CVector vec = pPed->GetPosition();
+        (*ppMat)->SetRotate(0.0f, 0.0f, fHeading);
+        (*ppMat)->Translate(vec.x, vec.y, vec.z);
+    }
+    else
+        pPed->m_transform.SetHeading(fHeading);
     pPed->SetPedState(PED_NONE);
 }
 

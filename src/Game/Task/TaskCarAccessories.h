@@ -35,7 +35,7 @@
 #define CAR_SET_PED_OUT_DROP_SPEED 0.1f  // real name unknown
 #define CAR_SET_PED_OUT_TEST_OFFSET_Z 0.2f  // real name unknown
 #define CAR_SET_PED_OUT_TEST_RADIUS 0.4f  // real name unknown
-#define CAR_SET_PED_OUT_SIDE_STAND_SPEED 0.1  // real name unknown
+#define CAR_SET_PED_OUT_SIDE_STAND_SPEED 0.1f  // real name unknown; a float on the PS2 (43A8E0)
 #define CAR_SET_PED_OUT_MISSION_CHAR_STAND_TIME 999999  // real name unknown
 
 // Being dragged out: the anim time (s) the ped and car unlink, and the jacker's anim time a bike rider falls at. Then

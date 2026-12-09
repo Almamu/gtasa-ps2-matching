@@ -2308,6 +2308,7 @@ void CEventHandler::ComputeDamageResponse(CEvent *pEvent, CTask *pTaskActive, CT
         (m_pPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
          m_pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE))
     {
+        // PS2: a return after the bike responses, which the knock-off branches to (3F5084)
         if (pEventDamage->GetFallDown() || pEventDamage->HasKilledPed())
         {
             ComputeKnockOffBikeResponse(pEvent, pTaskActive, pTaskActiveSimplest);
@@ -2319,6 +2320,7 @@ void CEventHandler::ComputeDamageResponse(CEvent *pEvent, CTask *pTaskActive, CT
                 ComputePersonalityResponseToDamage(pEventDamage, pInflictor);
             }
         }
+        return;
     }
     // killed (or knocked down inside a vehicle): a die task, with its death anim, a fall over a railing for a gun kill
     // by the player or a mission ped, and the kill registered
@@ -2428,8 +2430,8 @@ void CEventHandler::ComputeDamageResponse(CEvent *pEvent, CTask *pTaskActive, CT
         if (m_pPed->GetPedIntelligence()->GetTaskPhysResponse())
         {
             if (m_pPed->GetPedIntelligence()->GetTaskPhysResponse()->GetTaskType() != CTaskTypes::TASK_SIMPLE_CHOKING ||
-                !(eWeaponUsed == WEAPONTYPE_SPRAYCAN || eWeaponUsed == WEAPONTYPE_EXTINGUISHER ||
-                  eWeaponUsed == WEAPONTYPE_TEARGAS))
+                (eWeaponUsed != WEAPONTYPE_SPRAYCAN && eWeaponUsed != WEAPONTYPE_EXTINGUISHER &&
+                 eWeaponUsed != WEAPONTYPE_TEARGAS))
             {
                 m_pPed->GetPedIntelligence()->AddTaskPhysResponse(NULL, false);
             }
@@ -2446,10 +2448,11 @@ void CEventHandler::ComputeDamageResponse(CEvent *pEvent, CTask *pTaskActive, CT
     // then the personality response to the attacker
     else if (pInflictor && eWeaponUsed < WEAPONTYPE_LAST_WEAPONTYPE)
     {
-        if (!m_pPed->m_nPedFlags.bInVehicle)
+        // PS2: the flag masked as a byte (3F56C4) and the inflictor tested again (3F56D0)
+        if (m_pPed->m_nPedFlags.bInVehicle == false)
         {
             CPed *pInflictorPed = NULL;
-            if (pInflictor->GetIsTypePed())
+            if (pInflictor && pInflictor->GetIsTypePed())
             {
                 pInflictorPed = (CPed *)pInflictor;
             }

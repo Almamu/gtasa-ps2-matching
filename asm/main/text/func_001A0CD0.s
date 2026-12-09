@@ -670,7 +670,7 @@ glabel func_001A0CD0
     /* A17DC 001A165C 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* A17E0 001A1660 2D202002 */  daddu      $a0, $s1, $zero
     /* A17E4 001A1664 00608244 */  mtc1       $v0, $f12
-    /* A17E8 001A1668 6C9E060C */  jal        func_001A79B0
+    /* A17E8 001A1668 6C9E060C */  jal        HandleSprintEnergy__10CPlayerPedFbf
     /* A17EC 001A166C 2D280000 */   daddu     $a1, $zero, $zero
     /* A17F0 001A1670 1C000010 */  b          .L001A16E4
     /* A17F4 001A1674 58072382 */   lb        $v1, 0x758($s1)
@@ -681,7 +681,7 @@ glabel func_001A0CD0
     /* A1804 001A1684 00000000 */   nop
     /* A1808 001A1688 58868CC7 */  lwc1       $f12, %gp_rel(D_00663848)($gp)
     /* A180C 001A168C 2D202002 */  daddu      $a0, $s1, $zero
-    /* A1810 001A1690 6C9E060C */  jal        func_001A79B0
+    /* A1810 001A1690 6C9E060C */  jal        HandleSprintEnergy__10CPlayerPedFbf
     /* A1814 001A1694 2D280000 */   daddu     $a1, $zero, $zero
     /* A1818 001A1698 11000010 */  b          .L001A16E0
     /* A181C 001A169C 00000000 */   nop
@@ -700,7 +700,7 @@ glabel func_001A0CD0
     /* A184C 001A16CC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* A1850 001A16D0 2D202002 */  daddu      $a0, $s1, $zero
     /* A1854 001A16D4 00608244 */  mtc1       $v0, $f12
-    /* A1858 001A16D8 6C9E060C */  jal        func_001A79B0
+    /* A1858 001A16D8 6C9E060C */  jal        HandleSprintEnergy__10CPlayerPedFbf
     /* A185C 001A16DC 2D280000 */   daddu     $a1, $zero, $zero
   .L001A16E0:
     /* A1860 001A16E0 58072382 */  lb         $v1, 0x758($s1)

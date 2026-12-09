@@ -346,17 +346,25 @@ void Interior_c::Office_FurnishCenter()
     int32 numX = width / 6;
     int32 numY = height / 6;
 
+    // PS2: a random number drawn for each count that isn't 0, and not used (4B5C18, 4B5C28)
+    if (numX)
+        CGeneral::GetRandomNumber();
+    if (numY)
+        CGeneral::GetRandomNumber();
+
     int32 offX = (width - numX * 6) / 2;
     int32 offY = (height - numY * 6) / 2;
 
-    if (width > 0 && height > 0)
+    // PS2: a return for an empty box (4B5C78) and each desk's corner offset by 3 (4B5CB0)
+    if (width <= 0 || height <= 0)
+        return;
+    for (int32 i = 0; i < numX; i++)
     {
-        for (int32 i = 0; i < numX; i++)
+        for (int32 j = 0; j < numY; j++)
         {
-            for (int32 j = 0; j < numY; j++)
-            {
-                Office_PlaceDeskQuad(-1, left + 3 + offX + i * 6, bottom + 3 + offY + j * 6, m_style);
-            }
+            int32 x = left + offX + i * 6;
+            int32 y = bottom + offY + j * 6;
+            Office_PlaceDeskQuad(-1, x + 3, y + 3, m_style);
         }
     }
 }

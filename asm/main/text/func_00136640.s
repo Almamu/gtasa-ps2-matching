@@ -168,13 +168,13 @@ glabel GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTyp
     /* 36A10 00136890 7000A427 */   addiu     $a0, $sp, 0x70
     /* 36A14 00136894 7000A427 */  addiu      $a0, $sp, 0x70
     /* 36A18 00136898 2D288002 */  daddu      $a1, $s4, $zero
-    /* 36A1C 0013689C 448E0F0C */  jal        func_003E3910
+    /* 36A1C 0013689C 448E0F0C */  jal        ComputeDeathAnim__12CEventDamageFP4CPedb
     /* 36A20 001368A0 01000624 */   addiu     $a2, $zero, 0x1
     /* 36A24 001368A4 05000010 */  b          .L001368BC
     /* 36A28 001368A8 9C00B127 */   addiu     $s1, $sp, 0x9C
   .L001368AC:
     /* 36A2C 001368AC 2D288002 */  daddu      $a1, $s4, $zero
-    /* 36A30 001368B0 3C900F0C */  jal        func_003E40F0
+    /* 36A30 001368B0 3C900F0C */  jal        ComputeDamageAnim__12CEventDamageFP4CPedb
     /* 36A34 001368B4 01000624 */   addiu     $a2, $zero, 0x1
     /* 36A38 001368B8 9C00B127 */  addiu      $s1, $sp, 0x9C
   .L001368BC:

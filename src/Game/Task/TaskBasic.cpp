@@ -456,9 +456,14 @@ CTask *CTaskComplexDieInCar::CreateFirstSubTask(CPed *pPed)
         }
     }
 
-    if (!pPed->m_nPedFlags.bForceDieInCar && m_eMeansOfDeath != WEAPONTYPE_EXPLOSION &&
-        pPed->m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_PLANE &&
-        pPed->m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_HELI)
+    // PS2: the die-in-car tests first, its call placed ahead of the rest (419E5C)
+    if (pPed->m_nPedFlags.bForceDieInCar || m_eMeansOfDeath == WEAPONTYPE_EXPLOSION ||
+        pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE ||
+        pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_HELI)
+    {
+        pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_DIE_IN_CAR, pPed);
+    }
+    else
     {
         if (pPed->m_pMyVehicle->CanPedStepOutCar(false))
         {
@@ -474,10 +479,6 @@ CTask *CTaskComplexDieInCar::CreateFirstSubTask(CPed *pPed)
         {
             pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_DIE_IN_CAR, pPed);
         }
-    }
-    else
-    {
-        pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_DIE_IN_CAR, pPed);
     }
     return pFirstSubTask;
 }
@@ -2984,27 +2985,25 @@ bool CTaskSimplePlayerOnFire::ProcessPed(CPed *pPed)
         return true;
     }
 
-    if (CWorld::Players[0].pPed == pPed && CWorld::Players[0].FireProof)
-        return false;
-    else
+    // PS2: the fire-proof player's test skips to the final return (420E48), a separate return when the damage event is
+    // already added (420E64) and the response copied member by member through a reference (420EA4)
+    if (CWorld::Players[0].pPed != pPed || !CWorld::Players[0].FireProof)
     {
         CPedDamageResponse damageResponse;
         CTaskComplexOnFire::ComputeFireDamage(pPed, damageResponse);
         if (damageResponse.m_bKilled)
         {
-            if (!m_bAddedDamageEvent)
-            {
-                if (CLocalisation::PedsOnFire())
-                    pPed->Say(CONTEXT_GLOBAL_PAIN_ON_FIRE, 0, ON_FIRE_SCREAM_PROBABILITY, false, false, false);
-                CEventDamage event(NULL, CTimer::GetTimeInMilliseconds(), WEAPONTYPE_FLAMETHROWER, PED_SPHERE_CHEST, 0,
-                                   false, pPed->m_nPedFlags.bInVehicle);
-                event.m_pedDamageResponse = damageResponse;
-                pPed->GetPedIntelligence()->AddEvent(event, false);
-                m_bAddedDamageEvent = true;
-                return false;
-            }
-            else
+            if (m_bAddedDamageEvent)
                 return true;
+            if (CLocalisation::PedsOnFire())
+                pPed->Say(CONTEXT_GLOBAL_PAIN_ON_FIRE, 0, ON_FIRE_SCREAM_PROBABILITY, false, false, false);
+            CEventDamage event(NULL, CTimer::GetTimeInMilliseconds(), WEAPONTYPE_FLAMETHROWER, PED_SPHERE_CHEST, 0,
+                               false, pPed->m_nPedFlags.bInVehicle);
+            CPedDamageResponse &response = event.m_pedDamageResponse;
+            response = damageResponse;
+            pPed->GetPedIntelligence()->AddEvent(event, false);
+            m_bAddedDamageEvent = true;
+            return false;
         }
         else
         {
@@ -4056,6 +4055,8 @@ bool CTaskSimpleWaitUntilLeaderAreaCodesMatch::ProcessPed(CPed *pPed)
 
 CTask *CScriptedBrainTaskStore::SetTask(CPed *pPed, CTask *pTask)
 {
+    // PS2: the found entry breaks out to a test of bFound (423E1C), REGREF reads the ped back (423E3C) and an unused
+    // task is deleted with delete's own test (423E84)
     bool bFound = false;
     int iFreeSlot = -1;
     int i;
@@ -4069,26 +4070,28 @@ CTask *CScriptedBrainTaskStore::SetTask(CPed *pPed, CTask *pTask)
             if (ms_entries[i].m_pTask)
                 delete ms_entries[i].m_pTask;
             ms_entries[i].m_pTask = pTask;
-            return pTask;
+            bFound = true;
+            break;
         }
     }
-
-    if (iFreeSlot != -1)
+    if (!bFound)
     {
-        ms_entries[iFreeSlot].m_pPed = pPed;
-        REGREF(pPed, (CEntity **)&ms_entries[iFreeSlot].m_pPed);
-        if (ms_entries[iFreeSlot].m_pTask)
-            delete ms_entries[iFreeSlot].m_pTask;
-        ms_entries[iFreeSlot].m_pTask = pTask;
-        return pTask;
-    }
-    else
-    {
-        if (pTask)
+        if (iFreeSlot != -1)
+        {
+            ms_entries[iFreeSlot].m_pPed = pPed;
+            REGREF(ms_entries[iFreeSlot].m_pPed, (CEntity **)&ms_entries[iFreeSlot].m_pPed);
+            if (ms_entries[iFreeSlot].m_pTask)
+                delete ms_entries[iFreeSlot].m_pTask;
+            ms_entries[iFreeSlot].m_pTask = pTask;
+            return pTask;
+        }
+        else
+        {
             delete pTask;
+        }
+        return NULL;
     }
-
-    return NULL;
+    return pTask;
 }
 
 CTask *CScriptedBrainTaskStore::GetTask(const CPed *pPed)

@@ -32,7 +32,7 @@ glabel func_004802E0
   .L00480328:
     /* 3804A8 00480328 E0000625 */  addiu      $a2, $t0, 0xE0
     /* 3804AC 0048032C 04008424 */  addiu      $a0, $a0, 0x4
-    /* 3804B0 00480330 B4EB110C */  jal        func_0047AED0
+    /* 3804B0 00480330 B4EB110C */  jal        ScanForVehiclePotentialCollisionEvents__33CVehiclePotentialCollisionScannerFRC4CPedPP7CEntityi
     /* 3804B4 00480334 10000724 */   addiu     $a3, $zero, 0x10
   .L00480338:
     /* 3804B8 00480338 0000BFDF */  ld         $ra, 0x0($sp)

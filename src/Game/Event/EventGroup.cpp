@@ -32,7 +32,8 @@ void CEventGroup::Flush(const bool bKeepJoinGroupScriptCommands)
         for (i = 0; i < m_iNoOfEvents; i++)
         {
             CEvent *pEvent = m_events[i];
-            if (pEvent->GetEventType() == CEventTypes::EVENT_SCRIPT_COMMAND &&
+            // PS2: the flag tested again in the loop (3ED798)
+            if (bKeepJoinGroupScriptCommands && pEvent->GetEventType() == CEventTypes::EVENT_SCRIPT_COMMAND &&
                 ((CEventScriptCommand *)pEvent)->GetTask() && ((CEventScriptCommand *)pEvent)->GetTask()->GetTaskType() == CTaskTypes::TASK_COMPLEX_BE_IN_GROUP)
             {
                 pEventToKeep = m_events[i];
@@ -68,8 +69,10 @@ CEvent *CEventGroup::Add(CEvent &rEvent, const bool bForcePersistence)
 {
     if (m_pPed)
     {
-        bool bInformGroup = false;
+        // PS2: a flag for AffectsPed, the rest under it (3ED9B8), and the acceptance tested after
         bool bAcceptEvent = true;
+        bool bAffectsPed = true;
+        bool bInformGroup = false;
         bool bInformFrnds = false;
         bool bLookAt = false;
         if (rEvent.HasEditableResponse())
@@ -86,20 +89,26 @@ CEvent *CEventGroup::Add(CEvent &rEvent, const bool bForcePersistence)
                 bAcceptEvent = false;
         }
         if (!rEvent.AffectsPed(m_pPed))
-            return NULL;
-        if (rEvent.HasEditableResponse())
         {
-            CEventEditableResponse &rEventEditableResponse = (CEventEditableResponse &)rEvent;
-            if (bInformGroup)
-                rEventEditableResponse.InformGroup(m_pPed);
-            if (bInformFrnds && !(rEvent.GetEventType() == CEventTypes::EVENT_DAMAGE &&
-                                             ((CEventDamage &)rEvent).GetIsStealthMode()))
-                rEventEditableResponse.InformRespectedFriends(m_pPed);
-            if (bLookAt)
-                rEventEditableResponse.TriggerLookAt(m_pPed);
-            rEventEditableResponse.InformVehicleOccupants(m_pPed);
+            bAcceptEvent = false;
+            bAffectsPed = false;
         }
-        m_pPed->GetPedIntelligence()->RecordEventForScript(rEvent.GetEventType(), rEvent.GetEventPriority());
+        if (bAffectsPed)
+        {
+            if (rEvent.HasEditableResponse())
+            {
+                CEventEditableResponse &rEventEditableResponse = (CEventEditableResponse &)rEvent;
+                if (bInformGroup)
+                    rEventEditableResponse.InformGroup(m_pPed);
+                if (bInformFrnds && !(rEvent.GetEventType() == CEventTypes::EVENT_DAMAGE &&
+                                                 ((CEventDamage &)rEvent).GetIsStealthMode()))
+                    rEventEditableResponse.InformRespectedFriends(m_pPed);
+                if (bLookAt)
+                    rEventEditableResponse.TriggerLookAt(m_pPed);
+                rEventEditableResponse.InformVehicleOccupants(m_pPed);
+            }
+            m_pPed->GetPedIntelligence()->RecordEventForScript(rEvent.GetEventType(), rEvent.GetEventPriority());
+        }
         if (!bAcceptEvent)
             return NULL;
     }

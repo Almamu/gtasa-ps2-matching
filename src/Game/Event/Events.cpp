@@ -3896,7 +3896,9 @@ CEventVehicleDamage::CEventVehicleDamage(CVehicle *pVehicle, CEntity *pInflictor
 
 CEventVehicleDamage::~CEventVehicleDamage()
 {
-    TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
+    // PS2: both references tested before TIDYREF tests them again (3EA65C)
+    if (m_pVehicle)
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
     if (m_pInflictor)
         TIDYREF(m_pInflictor, &m_pInflictor);
 }

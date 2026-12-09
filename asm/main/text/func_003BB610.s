@@ -420,9 +420,9 @@ glabel func_003BB610
     /* 2BBD58 003BBBD8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2BBD5C 003BBBDC 60000424 */   addiu     $a0, $zero, 0x60
     /* 2BBD60 003BBBE0 0D004010 */  beqz       $v0, .L003BBC18
-    /* 2BBD64 003BBBE4 6500013C */   lui       $at, %hi(D_00651338)
+    /* 2BBD64 003BBBE4 6500013C */   lui       $at, %hi(ms_fTargetRadius__29CTaskComplexFollowPatrolRoute)
     /* 2BBD68 003BBBE8 01000724 */  addiu      $a3, $zero, 0x1
-    /* 2BBD6C 003BBBEC 38132CC4 */  lwc1       $f12, %lo(D_00651338)($at)
+    /* 2BBD6C 003BBBEC 38132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__29CTaskComplexFollowPatrolRoute)($at)
     /* 2BBD70 003BBBF0 2D286002 */  daddu      $a1, $s3, $zero
     /* 2BBD74 003BBBF4 2D400002 */  daddu      $t0, $s0, $zero
     /* 2BBD78 003BBBF8 2D204000 */  daddu      $a0, $v0, $zero

@@ -1116,24 +1116,24 @@ int CTaskComplexFollowPointRoute::CalcGoToTaskType(CPed *pPed, int iSubTaskType)
         float dot = DotProduct(vec_to_current, vec_to_next);
         if (dot < ROUTE_CORNER_MIN_DOT)
         {
-            float amt = 1.0f + (dot + 1.0f) / -ROUTE_CORNER_SLOW_RANGE;
+            // PS2: subtracted (452CF0) and the scaled amount stored first in each branch (452D20)
+            float amt = 1.0f - (dot + 1.0f) / ROUTE_CORNER_SLOW_RANGE;
             if (amt < 0.0f)
                 amt = 0.0f;
             else if (amt > 1.0f)
                 amt = 1.0f;
             if (m_iMoveState == PEDMOVE_SPRINT)
             {
-                amt *= ROUTE_CORNER_SPRINT_SLOW_SCALE;
+                m_SpeedDecreaseAmt = ROUTE_CORNER_SPRINT_SLOW_SCALE * amt;
                 m_SpeedDecreaseDistance = ROUTE_CORNER_SPRINT_SLOW_DIST;
                 m_SpeedIncreaseDistance = ROUTE_CORNER_SPRINT_SPEEDUP_DIST;
             }
             else
             {
-                amt *= ROUTE_CORNER_SLOW_SCALE;
+                m_SpeedDecreaseAmt = ROUTE_CORNER_SLOW_SCALE * amt;
                 m_SpeedDecreaseDistance = ROUTE_CORNER_SLOW_DIST;
                 m_SpeedIncreaseDistance = ROUTE_CORNER_SPEEDUP_DIST;
             }
-            m_SpeedDecreaseAmt = amt;
             m_bWillSlowDown = true;
         }
         else
@@ -1233,7 +1233,8 @@ CTask *CTaskComplexFollowPointRoute::CreateFirstSubTask(CPed *pPed)
 
 float CTaskComplexFollowPointRoute::CalcBlendRatio(CPed *ped, bool slowing)
 {
-    float sd2, d2, s, m;
+    // PS2: the blend in one variable, kept across both ratios, which come before the subtraction (453408)
+    float sd2, d2, s;
     if (slowing)
     {
         d2 = (m_pRoute->Get(m_iProgress) - ped->GetPosition()).MagnitudeSqr();
@@ -1251,13 +1252,14 @@ float CTaskComplexFollowPointRoute::CalcBlendRatio(CPed *ped, bool slowing)
             s = 0.0f;
         else if (s > 1.0f)
             s = 1.0f;
-        m = UNK_MACRO_66E710(s);
+        s = UNK_MACRO_66E710(s);
         if (slowing)
-            m *= m_SpeedDecreaseAmt;
+            s *= m_SpeedDecreaseAmt;
         else
-            m *= m_SpeedIncreaseAmt;
-        return CMaths::Max(CTaskSimpleGoToPointFine::BaseRatio(PEDMOVE_WALK),
-                           CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState) - m);
+            s *= m_SpeedIncreaseAmt;
+        const float fBaseRatio = CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState);
+        const float fWalkRatio = CTaskSimpleGoToPointFine::BaseRatio(PEDMOVE_WALK);
+        return CMaths::Max(fWalkRatio, fBaseRatio - s);
     }
     return -1.0f;
 }
@@ -1490,7 +1492,8 @@ int CTaskComplexFollowNodeRoute::CalcGoToTaskType(CPed *pPed, int iSubTaskType)
         return iSubTaskType;
     m_bWillSlowDown = false;
     m_SpeedIncreaseAmt = m_SpeedDecreaseAmt;
-    if (m_iMoveState > PEDMOVE_WALK)
+    // PS2: the task type tested again (454084)
+    if (iSubTaskType == CTaskTypes::TASK_SIMPLE_GO_TO_POINT && m_iMoveState > PEDMOVE_WALK)
     {
         // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2264).
         // a reference local Android lacks, for the operand order of vec_to_next's lea
@@ -1510,33 +1513,34 @@ int CTaskComplexFollowNodeRoute::CalcGoToTaskType(CPed *pPed, int iSubTaskType)
         float dot = DotProduct(vec_to_current, vec_to_next);
         if (dot < ROUTE_CORNER_MIN_DOT)
         {
-            float amt = 1.0f + (dot + 1.0f) / -ROUTE_CORNER_SLOW_RANGE;
+            // PS2: as CTaskComplexFollowPointRoute's
+            float amt = 1.0f - (dot + 1.0f) / ROUTE_CORNER_SLOW_RANGE;
             if (amt < 0.0f)
                 amt = 0.0f;
             else if (amt > 1.0f)
                 amt = 1.0f;
             if (m_iMoveState == PEDMOVE_SPRINT)
             {
-                amt *= ROUTE_CORNER_SPRINT_SLOW_SCALE;
+                m_SpeedDecreaseAmt = ROUTE_CORNER_SPRINT_SLOW_SCALE * amt;
                 m_SpeedDecreaseDistance = ROUTE_CORNER_SPRINT_SLOW_DIST;
                 m_SpeedIncreaseDistance = ROUTE_CORNER_SPRINT_SPEEDUP_DIST;
             }
             else
             {
-                amt *= ROUTE_CORNER_SLOW_SCALE;
+                m_SpeedDecreaseAmt = ROUTE_CORNER_SLOW_SCALE * amt;
                 m_SpeedDecreaseDistance = ROUTE_CORNER_SLOW_DIST;
                 m_SpeedIncreaseDistance = ROUTE_CORNER_SPEEDUP_DIST;
             }
-            m_SpeedDecreaseAmt = amt;
             m_bWillSlowDown = true;
         }
         else
             m_bWillSlowDown = false;
     }
-    if (m_bSlowingDown)
+    // PS2: the task type tested again (4542A0)
+    if (m_bSlowingDown && iSubTaskType == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
     {
-        iSubTaskType = CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE;
         m_bSlowingDown = false;
+        iSubTaskType = CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE;
         m_bSpeedingUp = true;
     }
     else
@@ -1744,7 +1748,8 @@ CTask *CTaskComplexFollowNodeRoute::ControlSubTask(CPed *pPed)
 
 float CTaskComplexFollowNodeRoute::CalcBlendRatio(CPed *ped, bool slowing)
 {
-    float sd2, d2, s, m;
+    // PS2: as CTaskComplexFollowPointRoute's (454D80)
+    float sd2, d2, s;
     if (slowing)
     {
         d2 = (m_pPointRoute->Get(m_iProgress) - ped->GetPosition()).MagnitudeSqr();
@@ -1762,13 +1767,14 @@ float CTaskComplexFollowNodeRoute::CalcBlendRatio(CPed *ped, bool slowing)
             s = 0.0f;
         else if (s > 1.0f)
             s = 1.0f;
-        m = UNK_MACRO_66E710(s);
+        s = UNK_MACRO_66E710(s);
         if (slowing)
-            m *= m_SpeedDecreaseAmt;
+            s *= m_SpeedDecreaseAmt;
         else
-            m *= m_SpeedIncreaseAmt;
-        return CMaths::Max(CTaskSimpleGoToPointFine::BaseRatio(PEDMOVE_WALK) + ROUTE_MIN_RATIO_ABOVE_WALK,
-                           CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState) - m);
+            s *= m_SpeedIncreaseAmt;
+        const float fBaseRatio = CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState);
+        const float fWalkRatio = CTaskSimpleGoToPointFine::BaseRatio(PEDMOVE_WALK);
+        return CMaths::Max(fWalkRatio + ROUTE_MIN_RATIO_ABOVE_WALK, fBaseRatio - s);
     }
     return -1.0f;
 }
@@ -3613,8 +3619,6 @@ CTaskComplexFollowPatrolRoute::CTaskComplexFollowPatrolRoute(const int iMoveStat
     SetRoute(route, fTargetRadius, fSlowDownDistance, true);
 }
 
-const float CTaskComplexFollowPatrolRoute::ms_fTargetRadius = 0.5f;
-const float CTaskComplexFollowPatrolRoute::ms_fSlowDownDistance = 5.0f;
 CPatrolRoute CTaskComplexFollowPatrolRoute::ms_patrolRoute;
 
 CTaskComplexFollowPatrolRoute::~CTaskComplexFollowPatrolRoute()
@@ -3739,19 +3743,20 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
         // one return, as libGTASA's epilogue on 6357's row has it: Android's `!= 0` block, with the empty route's
         // NULL store, the same value p already holds, as its else (class U, as the #3296 ruling on #3418's arms: an
         // r15c splice gives libGTASA's code and location lists with it and without it, and it has no row); cl needs
-        // it, without it the block is 11 bytes off
-        if (m_pRoute->GetSize() != 0)
+        // it, without it the block is 11 bytes off. PS2: the empty route's test first (bnez over the branch out, 45BD94)
+        // and the patrol route's own target radius, read from memory (45BDF4)
+        if (m_pRoute->GetSize() == 0)
+            p = NULL;
+        else
         {
             if (m_iProgress == m_pRoute->GetSize())
                 m_iProgress--;
             CVector pos = m_pRoute->Get(m_iProgress);
-            p = new CTaskComplexFollowNodeRoute(m_iMoveState, pos, CTaskComplexFollowNodeRoute::ms_fTargetRadius,
+            p = new CTaskComplexFollowNodeRoute(m_iMoveState, pos, ms_fTargetRadius,
                                                 CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
                                                 CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange,
                                                 false, -1, true);
         }
-        else
-            p = NULL;
         break;
     case CTaskTypes::TASK_NONE:
         p = new CTaskSimpleNone();
@@ -3763,6 +3768,10 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
     return p;
 }
 
+// PS2: defined after CreateSubTask, which reads ms_fTargetRadius from 651338, between CTaskComplexFollowPointRoute's
+// and CTaskComplexFollowNodeRoute's
+const float CTaskComplexFollowPatrolRoute::ms_fTargetRadius = 0.5f;
+const float CTaskComplexFollowPatrolRoute::ms_fSlowDownDistance = 5.0f;
 // defined after their uses here: CTaskComplexGoToPointAnyMeans::CreateSubTask (0x45AE0C) and this one (0x45BE1C)
 // load them
 const float CTaskComplexFollowNodeRoute::ms_fSlowDownDistance = 3.0f;

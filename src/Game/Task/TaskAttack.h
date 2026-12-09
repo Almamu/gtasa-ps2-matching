@@ -381,7 +381,8 @@ public:
     int8 GetCurrentCombo() const { return m_nComboSet; }
     float GetAttackRange() const
     {
-        return m_aComboData[m_nComboSet - MCOMBO_UNARMED_1 < 0 ? 0 : m_nComboSet - MCOMBO_UNARMED_1].fGroupRange;
+        // PS2: the test as 0 > n (slt, 400108)
+        return m_aComboData[0 > m_nComboSet - MCOMBO_UNARMED_1 ? 0 : m_nComboSet - MCOMBO_UNARMED_1].fGroupRange;
     }
     int8 GetCurrentMove() const { return m_nCurrentMove; }
     // Android's inlines; Events.cpp has their out-of-line copies (4abda0, 4abdc0, 4abdf0), which ComputeDamageAnim calls

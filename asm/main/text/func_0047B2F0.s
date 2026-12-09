@@ -238,7 +238,7 @@ glabel func_0047B2F0
     /* 37B7A4 0047B624 2D280002 */  daddu      $a1, $s0, $zero
     /* 37B7A8 0047B628 2D302002 */  daddu      $a2, $s1, $zero
     /* 37B7AC 0047B62C FC00A727 */  addiu      $a3, $sp, 0xFC
-    /* 37B7B0 0047B630 3021160C */  jal        func_005884C0
+    /* 37B7B0 0047B630 3021160C */  jal        GetIsLineOfSightClear__20CPedGeometryAnalyserFRC4CPedRC7CVectorR7CEntityRf
     /* 37B7B4 0047B634 FC00A0AF */   sw        $zero, 0xFC($sp)
     /* 37B7B8 0047B638 31004014 */  bnez       $v0, .L0047B700
     /* 37B7BC 0047B63C 00000000 */   nop

@@ -23,9 +23,9 @@ glabel func_004B0780
     /* 3B0928 004B07A8 0C00328E */  lw         $s2, 0xC($s1)
     /* 3B092C 004B07AC D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3B0930 004B07B0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3B0934 004B07B4 6600023C */  lui        $v0, %hi(D_00662060)
+    /* 3B0934 004B07B4 6600023C */  lui        $v0, %hi(__vt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3B0938 004B07B8 6600043C */  lui        $a0, %hi(__vt__24CEntitySeekPosCalculator)
-    /* 3B093C 004B07BC 60204224 */  addiu      $v0, $v0, %lo(D_00662060)
+    /* 3B093C 004B07BC 60204224 */  addiu      $v0, $v0, %lo(__vt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3B0940 004B07C0 6600033C */  lui        $v1, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)
     /* 3B0944 004B07C4 000002AE */  sw         $v0, 0x0($s0)
     /* 3B0948 004B07C8 6500013C */  lui        $at, %hi(ms_iPeriod__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_)

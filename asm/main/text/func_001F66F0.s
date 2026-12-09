@@ -439,7 +439,7 @@ glabel func_001F66F0
     /* F6E94 001F6D14 2D380000 */  daddu      $a3, $zero, $zero
     /* F6E98 001F6D18 2D400000 */  daddu      $t0, $zero, $zero
     /* F6E9C 001F6D1C 01000924 */  addiu      $t1, $zero, 0x1
-    /* F6EA0 001F6D20 08A5070C */  jal        func_001E9420
+    /* F6EA0 001F6D20 08A5070C */  jal        FindNthNodeClosestToCoors__9CPathFindF7CVectorUcfbbibbP12CNodeAddress
     /* F6EA4 001F6D24 2D580000 */   daddu     $t3, $zero, $zero
     /* F6EA8 001F6D28 1801A397 */  lhu        $v1, 0x118($sp)
     /* F6EAC 001F6D2C 6A00053C */  lui        $a1, %hi(ThePaths)

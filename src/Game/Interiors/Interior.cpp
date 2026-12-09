@@ -56,12 +56,13 @@ int32 Interior_c::Init(RwV3d *pos)
     ResetTiles();
 
     CMatrix entityMat(m_pInteriorGroup->GetEntity()->GetMatrix());
+    // PS2: the matrix's members read straight off the stack (4A53A4) and the seed added first in the float sum
+    // (4A5400)
     if (m_box->m_type != IT_TESTROOM)
     {
         if (g_interiorMan.m_pEntryExit)
         {
-            uint32 intSeed = (int32)entityMat.GetTranslate().x * (int32)entityMat.GetTranslate().y *
-                                 (int32)entityMat.GetTranslate().z +
+            uint32 intSeed = (int32)entityMat.tx * (int32)entityMat.ty * (int32)entityMat.tz +
                              (int32)g_interiorMan.m_pEntryExit->rect.left *
                                  (int32)g_interiorMan.m_pEntryExit->rect.bottom *
                                  (int32)g_interiorMan.m_pEntryExit->pz +
@@ -70,8 +71,7 @@ int32 Interior_c::Init(RwV3d *pos)
         }
         else
         {
-            CGeneral::SetRandomSeed(
-                entityMat.GetTranslate().x * entityMat.GetTranslate().y * entityMat.GetTranslate().z + m_box->m_seed);
+            CGeneral::SetRandomSeed(m_box->m_seed + entityMat.tx * entityMat.ty * entityMat.tz);
         }
     }
 
@@ -125,11 +125,12 @@ bool8 Interior_c::GetBoundingBox(FurnitureEntity_c *pFurnitureEntity, CVector *p
 {
     if (m_box->m_type == IT_SHOP || m_box->m_type == IT_OFFICE || m_box->m_type == IT_OFFLICENSE)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
-        // tileX and tileY aren't in libGTASA's DWARF; Android starts minX/minY/maxX/maxY from
-        // m_tileX/m_tileY and passes minX, minY (229 bytes differ)
-        int32 tileX = pFurnitureEntity->m_tileX;
-        int32 tileY = pFurnitureEntity->m_tileY;
+        // PS2: Android's form, the corners started from the entity's tile and the tile read again for each use
+        // (4A5648, 4A56B0)
+        int32 minX = pFurnitureEntity->m_tileX;
+        int32 maxX = pFurnitureEntity->m_tileX;
+        int32 minY = pFurnitureEntity->m_tileY;
+        int32 maxY = pFurnitureEntity->m_tileY;
 
         int32 tileInfo[MAX_INTERIOR_TILES][MAX_INTERIOR_TILES];
         for (int32 i = 0; i < MAX_INTERIOR_TILES; i++)
@@ -138,15 +139,13 @@ bool8 Interior_c::GetBoundingBox(FurnitureEntity_c *pFurnitureEntity, CVector *p
                 tileInfo[i][j] = 0;
         }
 
-        tileInfo[tileX][tileY] = 1;
+        tileInfo[pFurnitureEntity->m_tileX][pFurnitureEntity->m_tileY] = 1;
 
-        int32 minX = tileX;
-        int32 maxX = tileX;
-        int32 minY = tileY;
-        int32 maxY = tileY;
-        FindBoundingBox(tileX, tileY, &minX, &maxX, &minY, &maxY, &tileInfo[0][0]);
+        FindBoundingBox(pFurnitureEntity->m_tileX, pFurnitureEntity->m_tileY, &minX, &maxX, &minY, &maxY,
+                        &tileInfo[0][0]);
 
-        const float fTolerance = CPedGeometryAnalyser::ms_fPedNominalRadius;
+        // not const on the PS2: read once (4A5710)
+        float fTolerance = CPedGeometryAnalyser::ms_fPedNominalRadius;
         GetTileCentre(minX - 0.5f - fTolerance, maxY + 0.5f + fTolerance, (RwV3d *)&pCorner[0]);
         GetTileCentre(minX - 0.5f - fTolerance, minY - 0.5f - fTolerance, (RwV3d *)&pCorner[1]);
         GetTileCentre(maxX + 0.5f + fTolerance, minY - 0.5f - fTolerance, (RwV3d *)&pCorner[2]);

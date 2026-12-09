@@ -16,7 +16,7 @@ dlabel __vt__23CTaskSimplePlayerOnFire
     /* 55F588 0065F408 504B4200 */ .word func_00424B50
     /* 55F58C 0065F40C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F590 0065F410 604B4200 */ .word func_00424B60
-    /* 55F594 0065F414 300D4200 */ .word func_00420D30
+    /* 55F594 0065F414 300D4200 */ .word ProcessPed__23CTaskSimplePlayerOnFireFP4CPed
     /* 55F598 0065F418 B0FA1F00 */ .word func_001FFAB0
     /* 55F59C 0065F41C 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimplePlayerOnFire

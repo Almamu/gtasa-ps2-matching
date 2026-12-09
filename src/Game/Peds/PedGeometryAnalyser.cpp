@@ -1383,7 +1383,8 @@ void CPedGeometryAnalyser::ComputeClearTarget(const CPed &ped, const CVector &vT
 
     {
         CEntity **ppPeds = ped.GetPedIntelligence()->GetNearbyPeds();
-        const int N = 16;
+        // PS2: the count in a register, as the vehicles' is (589A08)
+        const int N = ped.GetPedIntelligence()->GetMaxNumPedsInRange();
         int i;
         for (i = 0; i < N; i++)
         {
@@ -1420,10 +1421,12 @@ void CPedGeometryAnalyser::ComputeClearTarget(const CPed &ped, const CVector &vT
     const float fRadius = ms_fPedNominalRadius;
     wInitial *= fRadius;
     int nCountLoops = 0;
-    const int iMaxCountLoops = (int)(ms_fClearTargetSearchDistance / ms_fPedNominalRadius) + 1;
+    // PS2: the radius read once for both (589BAC) and bClear set at the top of each pass, cleared for a hit (589C08)
+    const int iMaxCountLoops = (int)(ms_fClearTargetSearchDistance / fRadius) + 1;
     while (!bClear && nCountLoops < iMaxCountLoops)
     {
         nCountLoops++;
+        bClear = true;
         CVector w;
         w.FromSubtract(vStart, vClearTarget);
         const float f2 = w.MagnitudeSqr();
@@ -1431,12 +1434,11 @@ void CPedGeometryAnalyser::ComputeClearTarget(const CPed &ped, const CVector &vT
         {
             const int iNoOfHitPoints = ComputeBuildingHitPoints(vStart, vClearTarget);
             if (iNoOfHitPoints % 2 == 1)
+            {
+                bClear = false;
                 vClearTarget += wInitial;
-            else
-                bClear = true;
+            }
         }
-        else
-            bClear = true;
     }
 }
 

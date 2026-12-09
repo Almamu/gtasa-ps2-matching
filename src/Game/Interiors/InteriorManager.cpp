@@ -10,6 +10,7 @@
 #include "../Core/Pools.h"
 #include "../Core/Timer.h"
 #include "../Core/World.h"
+#include "../RwStuff/MemoryMgr.h"
 #include "../Core/player.h"
 #include "../Maths/matrix.h"
 #include "../Peds/PedIntelligence.h"
@@ -542,12 +543,27 @@ bool InteriorManager_c::Update()
 }
 
 // After Update, as the PS2 has them (4ab790, 4ab830): Update calls GetInteriorFromPool, not inlined
+// The PS2 makes the interiors when the first is asked for (4AB790) and frees them when all are back (4AB830)
 Interior_c *InteriorManager_c::GetInteriorFromPool()
 {
+    if (m_pInteriors == NULL)
+    {
+        CMemoryMgr::PushMemId(7);
+        m_pInteriors = new Interior_c[MAX_INTERIORS];
+        CMemoryMgr::PopMemId();
+        for (int32 i = 0; i < MAX_INTERIORS; i++)
+            m_interiorPool.AddItem(&m_pInteriors[i]);
+    }
     return (Interior_c *)m_interiorPool.RemoveHead();
 }
 
 void InteriorManager_c::ReturnInteriorToPool(Interior_c *pInterior)
 {
     m_interiorPool.AddItem(pInterior);
+    if (m_interiorPool.GetNumItems() == MAX_INTERIORS)
+    {
+        m_interiorPool.RemoveAll();
+        delete[] m_pInteriors;
+        m_pInteriors = NULL;
+    }
 }

@@ -61,7 +61,8 @@ class InteriorManager_c
 
     // The PS2 has no array of interiors here: g_interiorMan is 0xac0 bytes (851600 to g_furnitureMan's 8520c0), the
     // groups are at 0x10 and m_numStealableObjects at 0x70c (FindStealableObjectId), and its Init (89f4d0) clears this
-    // word where PC returns the eight interiors to the pool. What the word is is unknown: a pointer is a guess
+    // word where PC returns the eight interiors to the pool: the interiors' array, made by GetInteriorFromPool (4ab790) and
+    // freed by ReturnInteriorToPool (4ab830)
     Interior_c *m_pInteriors;
     List_c m_interiorPool;
     InteriorGroup_c m_interiorGroups[MAX_INTERIOR_GROUPS];

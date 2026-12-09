@@ -617,7 +617,7 @@ glabel func_00520FF0
     /* 421A6C 005218EC 2D400000 */  daddu      $t0, $zero, $zero
     /* 421A70 005218F0 2D480000 */  daddu      $t1, $zero, $zero
     /* 421A74 005218F4 2D580000 */  daddu      $t3, $zero, $zero
-    /* 421A78 005218F8 08A5070C */  jal        func_001E9420
+    /* 421A78 005218F8 08A5070C */  jal        FindNthNodeClosestToCoors__9CPathFindF7CVectorUcfbbibbP12CNodeAddress
     /* 421A7C 005218FC 0800A0FF */   sd        $zero, 0x8($sp)
     /* 421A80 00521900 5801A227 */  addiu      $v0, $sp, 0x158
     /* 421A84 00521904 6A00033C */  lui        $v1, %hi(D_006A6A84)

@@ -100,8 +100,9 @@ class CEntitySeekPosCalculatorXYOffset : public CEntitySeekPosCalculator
 {
     CVector m_vOffset;
 public:
+    // PS2: copied from a zeroed temporary on the stack (45E4FC)
     CEntitySeekPosCalculatorXYOffset()
-        : m_vOffset(0.0f, 0.0f, 0.0f)
+        : m_vOffset(CVector(0.0f, 0.0f, 0.0f))
     {
     }
     CEntitySeekPosCalculatorXYOffset(const CVector &vOffset)
@@ -156,8 +157,9 @@ class CEntitySeekPosCalculatorFixedPos : public CEntitySeekPosCalculator
 {
     CVector m_vecPos;
 public:
+    // PS2: copied from a zeroed temporary on the stack (45E4FC)
     CEntitySeekPosCalculatorFixedPos()
-        : m_vecPos(0.0f, 0.0f, 0.0f)
+        : m_vecPos(CVector(0.0f, 0.0f, 0.0f))
     {
     }
     CEntitySeekPosCalculatorFixedPos(const CVector &vecPos)
@@ -281,7 +283,9 @@ CTaskComplexSeekEntity<T>::CTaskComplexSeekEntity(CEntity *pEntity, const int iM
 template <typename T>
 CTaskComplexSeekEntity<T>::~CTaskComplexSeekEntity()
 {
-    TIDYREF(m_pEntity, &m_pEntity);
+    // tested before TIDYREF tests it again on the PS2 (3BE628)
+    if (m_pEntity)
+        TIDYREF(m_pEntity, &m_pEntity);
 }
 
 template <typename T>

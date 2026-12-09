@@ -270,15 +270,16 @@ void CCover::AddCoverPoint(Int32 Type, CEntity *pEntity, CVector *pCoors, Int8 U
         m_aPoints[NewSlot].m_pPedsUsingThisCover[C] = NULL;
     }
 
+    // PS2: the member read back for the tests and the reference (50CACC, 50CB2C)
     m_aPoints[NewSlot].m_pEntity = pEntity;
-    if (pEntity)
+    if (m_aPoints[NewSlot].m_pEntity)
     {
-        if (pEntity->GetIsTypeBuilding() && pEntity->GetIplIndex() == 0)
+        if (m_aPoints[NewSlot].m_pEntity->GetIsTypeBuilding() && m_aPoints[NewSlot].m_pEntity->GetIplIndex() == 0)
         {
         }
         else
         {
-            REGREF(pEntity, &m_aPoints[NewSlot].m_pEntity);
+            REGREF(m_aPoints[NewSlot].m_pEntity, &m_aPoints[NewSlot].m_pEntity);
         }
     }
 

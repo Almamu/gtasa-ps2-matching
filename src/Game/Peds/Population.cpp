@@ -1787,11 +1787,9 @@ void CPopulation::CreateWaitingCoppers(CVector SpawnCoors, float SpawnOrientatio
     {
     case WANTED_LEVEL1:
         NumberCopPeds = 1;
-        NumberCopCars = 0;
         break;
     case WANTED_LEVEL2:
         NumberCopPeds = 2;
-        NumberCopCars = 0;
         break;
     case WANTED_LEVEL3:
         NumberCopPeds = 4;
@@ -1811,7 +1809,8 @@ void CPopulation::CreateWaitingCoppers(CVector SpawnCoors, float SpawnOrientatio
         break;
     }
 
-    if (NumberCopCars > 0)
+    // PS2: no stores of the cars' 0 (1AD4B0) and the count tested against 0 (1AD4F8)
+    if (NumberCopCars != 0)
     {
         Int32 ModelIndex = CStreaming::GetDefaultCopCarModel(true);
 
@@ -1858,8 +1857,8 @@ void CPopulation::CreateWaitingCoppers(CVector SpawnCoors, float SpawnOrientatio
         if (NumberCopPeds != 0)
         {
             Distance = CGeneral::GetRandomNumberInRange(8.0f, 10.0f);
-            Angle = CGeneral::GetRandomNumberInRange(-Attempts * 0.2f, Attempts * 0.2f);
-            Angle += SpawnOrientation;
+            // PS2: the orientation plus the random angle (1AD890)
+            Angle = SpawnOrientation + CGeneral::GetRandomNumberInRange(-Attempts * 0.2f, Attempts * 0.2f);
 
             PedCoors = SpawnCoors;
             PedCoors.x += Distance * CMaths::Sin(Angle);
@@ -2771,7 +2770,9 @@ float CPopulation::FindPedMultiplierMotorway()
 
 void CLoadedCarGroup::Clear()
 {
-    memset(aMembers, 0xff, sizeof(aMembers));
+    // PS2: a loop (1B0050)
+    for (Int32 C = 0; C < MAX_LOADED_CAR_GROUP_MEMBERS; C++)
+        aMembers[C] = -1;
 }
 
 void CLoadedCarGroup::AddMember(Int32 NewMember)

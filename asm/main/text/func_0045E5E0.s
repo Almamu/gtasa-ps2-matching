@@ -17,8 +17,8 @@ glabel func_0045E5E0
     /* 35E770 0045E5F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 35E774 0045E5F4 1E002012 */  beqz       $s1, .L0045E670
     /* 35E778 0045E5F8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 35E77C 0045E5FC 6600023C */  lui        $v0, %hi(D_00661640)
-    /* 35E780 0045E600 40164224 */  addiu      $v0, $v0, %lo(D_00661640)
+    /* 35E77C 0045E5FC 6600023C */  lui        $v0, %hi(__vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_)
+    /* 35E780 0045E600 40164224 */  addiu      $v0, $v0, %lo(__vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_)
     /* 35E784 0045E604 000022AE */  sw         $v0, 0x0($s1)
     /* 35E788 0045E608 0C00248E */  lw         $a0, 0xC($s1)
     /* 35E78C 0045E60C 06008010 */  beqz       $a0, .L0045E628
