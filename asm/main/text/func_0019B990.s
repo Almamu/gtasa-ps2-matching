@@ -479,7 +479,7 @@ glabel func_0019B990
     /* 9C200 0019C080 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 9C204 0019C084 B404048E */   lw        $a0, 0x4B4($s0)
     /* 9C208 0019C088 2D204000 */  daddu      $a0, $v0, $zero
-    /* 9C20C 0019C08C 5433130C */  jal        func_004CCD50
+    /* 9C20C 0019C08C 5433130C */  jal        RenderJetPack__18CTaskSimpleJetPackFP4CPed
     /* 9C210 0019C090 2D280002 */   daddu     $a1, $s0, $zero
     /* 9C214 0019C094 00000000 */  nop
   .L0019C098:

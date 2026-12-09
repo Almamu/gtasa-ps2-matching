@@ -48,7 +48,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 23BE4 00123A64 FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 23BE8 00123A68 2D20E002 */   daddu     $a0, $s7, $zero
     /* 23BEC 00123A6C 6002A58F */  lw         $a1, 0x260($sp)
-    /* 23BF0 00123A70 1C3F040C */  jal        func_0010FC70
+    /* 23BF0 00123A70 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 23BF4 00123A74 2002A48F */   lw        $a0, 0x220($sp)
     /* 23BF8 00123A78 5002A28F */  lw         $v0, 0x250($sp)
     /* 23BFC 00123A7C D003A327 */  addiu      $v1, $sp, 0x3D0
@@ -259,7 +259,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 23EDC 00123D5C FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 23EE0 00123D60 9001A2AF */   sw        $v0, 0x190($sp)
     /* 23EE4 00123D64 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 23EE8 00123D68 1C3F040C */  jal        func_0010FC70
+    /* 23EE8 00123D68 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 23EEC 00123D6C 2D28E002 */   daddu     $a1, $s7, $zero
     /* 23EF0 00123D70 8001A0AF */  sw         $zero, 0x180($sp)
     /* 23EF4 00123D74 0000C286 */  lh         $v0, 0x0($s6)
@@ -802,7 +802,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 2467C 001244FC 21105000 */  addu       $v0, $v0, $s0
     /* 24680 00124500 00110200 */  sll        $v0, $v0, 4
     /* 24684 00124504 2130A202 */  addu       $a2, $s5, $v0
-    /* 24688 00124508 207C040C */  jal        func_0011F080
+    /* 24688 00124508 207C040C */  jal        ProcessSphereSphere__10CCollisionFRC10CColSphereRC10CColSphereR9CColPointRf
     /* 2468C 0012450C 21286500 */   addu      $a1, $v1, $a1
     /* 24690 00124510 31004010 */  beqz       $v0, .L001245D8
     /* 24694 00124514 00000000 */   nop
@@ -839,7 +839,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 2470C 0012458C 0002A48F */  lw         $a0, 0x200($sp)
     /* 24710 00124590 2130A202 */  addu       $a2, $s5, $v0
     /* 24714 00124594 8C05A727 */  addiu      $a3, $sp, 0x58C
-    /* 24718 00124598 207C040C */  jal        func_0011F080
+    /* 24718 00124598 207C040C */  jal        ProcessSphereSphere__10CCollisionFRC10CColSphereRC10CColSphereR9CColPointRf
     /* 2471C 0012459C 21286500 */   addu      $a1, $v1, $a1
     /* 24720 001245A0 0D004010 */  beqz       $v0, .L001245D8
     /* 24724 001245A4 00000000 */   nop
@@ -1452,7 +1452,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 2501C 00124E9C 80100500 */  sll        $v0, $a1, 2
     /* 25020 00124EA0 21104500 */  addu       $v0, $v0, $a1
     /* 25024 00124EA4 80100200 */  sll        $v0, $v0, 2
-    /* 25028 00124EA8 207C040C */  jal        func_0011F080
+    /* 25028 00124EA8 207C040C */  jal        ProcessSphereSphere__10CCollisionFRC10CColSphereRC10CColSphereR9CColPointRf
     /* 2502C 00124EAC 21286200 */   addu      $a1, $v1, $v0
     /* 25030 00124EB0 6D004010 */  beqz       $v0, .L00125068
     /* 25034 00124EB4 00000000 */   nop

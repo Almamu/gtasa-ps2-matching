@@ -1743,7 +1743,7 @@ glabel func_00204CE0
     /* 106758 002065D8 D400A0C7 */  lwc1       $f0, 0xD4($sp)
     /* 10675C 002065DC A00180E6 */  swc1       $f0, 0x1A0($s4)
     /* 106760 002065E0 D800A0C7 */  lwc1       $f0, 0xD8($sp)
-    /* 106764 002065E4 209A080C */  jal        func_00226880
+    /* 106764 002065E4 209A080C */  jal        HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb
     /* 106768 002065E8 A40180E6 */   swc1      $f0, 0x1A4($s4)
     /* 10676C 002065EC 4002A0C7 */  lwc1       $f0, 0x240($sp)
     /* 106770 002065F0 2D200002 */  daddu      $a0, $s0, $zero

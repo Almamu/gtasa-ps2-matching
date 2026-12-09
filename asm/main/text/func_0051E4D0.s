@@ -118,7 +118,7 @@ glabel func_0051E4D0
     /* 41E7D8 0051E658 DC1684AF */   sw        $a0, %gp_rel(TimeStarted__9CGangWars)($gp)
     /* 41E7DC 0051E65C 00000000 */  nop
   jlabel .L0051E660
-    /* 41E7E0 0051E660 2487140C */  jal        func_00521C90
+    /* 41E7E0 0051E660 2487140C */  jal        AttackWaveOvercome__9CGangWarsFv
     /* 41E7E4 0051E664 00000000 */   nop
     /* 41E7E8 0051E668 23014010 */  beqz       $v0, .L0051EAF8
     /* 41E7EC 0051E66C 00000000 */   nop
@@ -240,7 +240,7 @@ glabel func_0051E4D0
     /* 41E9B0 0051E830 DC1684AF */   sw        $a0, %gp_rel(TimeStarted__9CGangWars)($gp)
     /* 41E9B4 0051E834 00000000 */  nop
   jlabel .L0051E838
-    /* 41E9B8 0051E838 2487140C */  jal        func_00521C90
+    /* 41E9B8 0051E838 2487140C */  jal        AttackWaveOvercome__9CGangWarsFv
     /* 41E9BC 0051E83C 00000000 */   nop
     /* 41E9C0 0051E840 AD004010 */  beqz       $v0, .L0051EAF8
     /* 41E9C4 0051E844 00000000 */   nop
@@ -362,7 +362,7 @@ glabel func_0051E4D0
     /* 41EB88 0051EA08 DC1684AF */   sw        $a0, %gp_rel(TimeStarted__9CGangWars)($gp)
     /* 41EB8C 0051EA0C 00000000 */  nop
   jlabel .L0051EA10
-    /* 41EB90 0051EA10 2487140C */  jal        func_00521C90
+    /* 41EB90 0051EA10 2487140C */  jal        AttackWaveOvercome__9CGangWarsFv
     /* 41EB94 0051EA14 00000000 */   nop
     /* 41EB98 0051EA18 37004010 */  beqz       $v0, .L0051EAF8
     /* 41EB9C 0051EA1C 00000000 */   nop
@@ -760,7 +760,7 @@ glabel func_0051E4D0
     /* 41F15C 0051EFDC 34080046 */  c.lt.s     $f1, $f0
     /* 41F160 0051EFE0 FF000045 */  bc1f       .L0051F3E0
     /* 41F164 0051EFE4 00000000 */   nop
-    /* 41F168 0051EFE8 8C78140C */  jal        func_0051E230
+    /* 41F168 0051EFE8 8C78140C */  jal        StartDefensiveGangWar__9CGangWarsFv
     /* 41F16C 0051EFEC 00000000 */   nop
     /* 41F170 0051EFF0 FB000010 */  b          .L0051F3E0
     /* 41F174 0051EFF4 00000000 */   nop
@@ -780,8 +780,8 @@ glabel func_0051E4D0
     /* 41F1A8 0051F028 0CAC23C4 */  lwc1       $f3, %lo(D_0086AC0C)($at)
     /* 41F1AC 0051F02C 41310546 */  sub.s      $f5, $f6, $f5
     /* 41F1B0 0051F030 9800A5E7 */  swc1       $f5, 0x98($sp)
-    /* 41F1B4 0051F034 8700013C */  lui        $at, %hi(D_0086AC08)
-    /* 41F1B8 0051F038 08AC21C4 */  lwc1       $f1, %lo(D_0086AC08)($at)
+    /* 41F1B4 0051F034 8700013C */  lui        $at, %hi(PointOfAttack__9CGangWars)
+    /* 41F1B8 0051F038 08AC21C4 */  lwc1       $f1, %lo(PointOfAttack__9CGangWars)($at)
     /* 41F1BC 0051F03C C1200346 */  sub.s      $f3, $f4, $f3
     /* 41F1C0 0051F040 9400A3E7 */  swc1       $f3, 0x94($sp)
     /* 41F1C4 0051F044 41100146 */  sub.s      $f1, $f2, $f1
@@ -801,12 +801,12 @@ glabel func_0051E4D0
     /* 41F1FC 0051F07C 2D200000 */   daddu     $a0, $zero, $zero
     /* 41F200 0051F080 D7004010 */  beqz       $v0, .L0051F3E0
     /* 41F204 0051F084 00000000 */   nop
-    /* 41F208 0051F088 F816848F */  lw         $a0, %gp_rel(D_0066C8E8)($gp)
+    /* 41F208 0051F088 F816848F */  lw         $a0, %gp_rel(FightTimer__9CGangWars)($gp)
     /* 41F20C 0051F08C 02000324 */  addiu      $v1, $zero, 0x2
     /* 41F210 0051F090 F01683AF */  sw         $v1, %gp_rel(State2__9CGangWars)($gp)
     /* 41F214 0051F094 30758324 */  addiu      $v1, $a0, 0x7530
     /* 41F218 0051F098 D1000010 */  b          .L0051F3E0
-    /* 41F21C 0051F09C F81683AF */   sw        $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F21C 0051F09C F81683AF */   sw        $v1, %gp_rel(FightTimer__9CGangWars)($gp)
   .L0051F0A0:
     /* 41F220 0051F0A0 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 41F224 0051F0A4 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
@@ -824,7 +824,7 @@ glabel func_0051E4D0
     /* 41F254 0051F0D4 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 41F258 0051F0D8 00080444 */  mfc1       $a0, $f1
     /* 41F25C 0051F0DC 08000010 */  b          .L0051F100
-    /* 41F260 0051F0E0 F816838F */   lw        $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F260 0051F0E0 F816838F */   lw        $v1, %gp_rel(FightTimer__9CGangWars)($gp)
   .L0051F0E4:
     /* 41F264 0051F0E4 41080046 */  sub.s      $f1, $f1, $f0
     /* 41F268 0051F0E8 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -832,11 +832,11 @@ glabel func_0051E4D0
     /* 41F270 0051F0F0 00080444 */  mfc1       $a0, $f1
     /* 41F274 0051F0F4 00000000 */  nop
     /* 41F278 0051F0F8 25208300 */  or         $a0, $a0, $v1
-    /* 41F27C 0051F0FC F816838F */  lw         $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F27C 0051F0FC F816838F */  lw         $v1, %gp_rel(FightTimer__9CGangWars)($gp)
   .L0051F100:
     /* 41F280 0051F100 23186400 */  subu       $v1, $v1, $a0
-    /* 41F284 0051F104 F81683AF */  sw         $v1, %gp_rel(D_0066C8E8)($gp)
-    /* 41F288 0051F108 F816838F */  lw         $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F284 0051F104 F81683AF */  sw         $v1, %gp_rel(FightTimer__9CGangWars)($gp)
+    /* 41F288 0051F108 F816838F */  lw         $v1, %gp_rel(FightTimer__9CGangWars)($gp)
     /* 41F28C 0051F10C B4006104 */  bgez       $v1, .L0051F3E0
     /* 41F290 0051F110 00000000 */   nop
     /* 41F294 0051F114 6A00043C */  lui        $a0, %hi(TheText)
@@ -891,7 +891,7 @@ glabel func_0051E4D0
     /* 41F350 0051F1D0 83000010 */  b          .L0051F3E0
     /* 41F354 0051F1D4 00000000 */   nop
   .L0051F1D8:
-    /* 41F358 0051F1D8 2487140C */  jal        func_00521C90
+    /* 41F358 0051F1D8 2487140C */  jal        AttackWaveOvercome__9CGangWarsFv
     /* 41F35C 0051F1DC 00000000 */   nop
     /* 41F360 0051F1E0 2F004010 */  beqz       $v0, .L0051F2A0
     /* 41F364 0051F1E4 00000000 */   nop
@@ -960,7 +960,7 @@ glabel func_0051E4D0
     /* 41F454 0051F2D4 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 41F458 0051F2D8 00080444 */  mfc1       $a0, $f1
     /* 41F45C 0051F2DC 08000010 */  b          .L0051F300
-    /* 41F460 0051F2E0 F816838F */   lw        $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F460 0051F2E0 F816838F */   lw        $v1, %gp_rel(FightTimer__9CGangWars)($gp)
   .L0051F2E4:
     /* 41F464 0051F2E4 41080046 */  sub.s      $f1, $f1, $f0
     /* 41F468 0051F2E8 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -968,11 +968,11 @@ glabel func_0051E4D0
     /* 41F470 0051F2F0 00080444 */  mfc1       $a0, $f1
     /* 41F474 0051F2F4 00000000 */  nop
     /* 41F478 0051F2F8 25208300 */  or         $a0, $a0, $v1
-    /* 41F47C 0051F2FC F816838F */  lw         $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F47C 0051F2FC F816838F */  lw         $v1, %gp_rel(FightTimer__9CGangWars)($gp)
   .L0051F300:
     /* 41F480 0051F300 23186400 */  subu       $v1, $v1, $a0
-    /* 41F484 0051F304 F81683AF */  sw         $v1, %gp_rel(D_0066C8E8)($gp)
-    /* 41F488 0051F308 F816838F */  lw         $v1, %gp_rel(D_0066C8E8)($gp)
+    /* 41F484 0051F304 F81683AF */  sw         $v1, %gp_rel(FightTimer__9CGangWars)($gp)
+    /* 41F488 0051F308 F816838F */  lw         $v1, %gp_rel(FightTimer__9CGangWars)($gp)
     /* 41F48C 0051F30C 34006104 */  bgez       $v1, .L0051F3E0
     /* 41F490 0051F310 00000000 */   nop
     /* 41F494 0051F314 908A140C */  jal        CalculateTimeTillNextAttack__9CGangWarsFv
@@ -1029,7 +1029,7 @@ glabel func_0051E4D0
     /* 41F558 0051F3D8 44000424 */   addiu     $a0, $zero, 0x44
     /* 41F55C 0051F3DC 00000000 */  nop
   .L0051F3E0:
-    /* 41F560 0051F3E0 FC16838F */  lw         $v1, %gp_rel(D_0066C8EC)($gp)
+    /* 41F560 0051F3E0 FC16838F */  lw         $v1, %gp_rel(RadarBlip__9CGangWars)($gp)
     /* 41F564 0051F3E4 2C006010 */  beqz       $v1, .L0051F498
     /* 41F568 0051F3E8 00000000 */   nop
     /* 41F56C 0051F3EC F016838F */  lw         $v1, %gp_rel(State2__9CGangWars)($gp)
@@ -1041,11 +1041,11 @@ glabel func_0051E4D0
     /* 41F584 0051F404 00000000 */  nop
   .L0051F408:
     /* 41F588 0051F408 A4AE090C */  jal        func_0026BA90
-    /* 41F58C 0051F40C FC16848F */   lw        $a0, %gp_rel(D_0066C8EC)($gp)
+    /* 41F58C 0051F40C FC16848F */   lw        $a0, %gp_rel(RadarBlip__9CGangWars)($gp)
     /* 41F590 0051F410 21000010 */  b          .L0051F498
-    /* 41F594 0051F414 FC1680AF */   sw        $zero, %gp_rel(D_0066C8EC)($gp)
+    /* 41F594 0051F414 FC1680AF */   sw        $zero, %gp_rel(RadarBlip__9CGangWars)($gp)
   .L0051F418:
-    /* 41F598 0051F418 F816828F */  lw         $v0, %gp_rel(D_0066C8E8)($gp)
+    /* 41F598 0051F418 F816828F */  lw         $v0, %gp_rel(FightTimer__9CGangWars)($gp)
     /* 41F59C 0051F41C 0100013C */  lui        $at, (0x1D4C1 >> 16)
     /* 41F5A0 0051F420 C1D42134 */  ori        $at, $at, (0x1D4C1 & 0xFFFF)
     /* 41F5A4 0051F424 2A084100 */  slt        $at, $v0, $at
@@ -1071,13 +1071,13 @@ glabel func_0051E4D0
     /* 41F5E8 0051F468 01004230 */  andi       $v0, $v0, 0x1
     /* 41F5EC 0051F46C 06004010 */  beqz       $v0, .L0051F488
     /* 41F5F0 0051F470 00000000 */   nop
-    /* 41F5F4 0051F474 FC16848F */  lw         $a0, %gp_rel(D_0066C8EC)($gp)
+    /* 41F5F4 0051F474 FC16848F */  lw         $a0, %gp_rel(RadarBlip__9CGangWars)($gp)
     /* 41F5F8 0051F478 B4AF090C */  jal        func_0026BED0
     /* 41F5FC 0051F47C 2D280000 */   daddu     $a1, $zero, $zero
     /* 41F600 0051F480 05000010 */  b          .L0051F498
     /* 41F604 0051F484 00000000 */   nop
   .L0051F488:
-    /* 41F608 0051F488 FC16848F */  lw         $a0, %gp_rel(D_0066C8EC)($gp)
+    /* 41F608 0051F488 FC16848F */  lw         $a0, %gp_rel(RadarBlip__9CGangWars)($gp)
     /* 41F60C 0051F48C B4AF090C */  jal        func_0026BED0
     /* 41F610 0051F490 02000524 */   addiu     $a1, $zero, 0x2
     /* 41F614 0051F494 00000000 */  nop
@@ -1100,8 +1100,8 @@ glabel func_0051E4D0
     /* 41F654 0051F4D4 0CAC23C4 */  lwc1       $f3, %lo(D_0086AC0C)($at)
     /* 41F658 0051F4D8 41310546 */  sub.s      $f5, $f6, $f5
     /* 41F65C 0051F4DC 7800A5E7 */  swc1       $f5, 0x78($sp)
-    /* 41F660 0051F4E0 8700013C */  lui        $at, %hi(D_0086AC08)
-    /* 41F664 0051F4E4 08AC21C4 */  lwc1       $f1, %lo(D_0086AC08)($at)
+    /* 41F660 0051F4E0 8700013C */  lui        $at, %hi(PointOfAttack__9CGangWars)
+    /* 41F664 0051F4E4 08AC21C4 */  lwc1       $f1, %lo(PointOfAttack__9CGangWars)($at)
     /* 41F668 0051F4E8 C1200346 */  sub.s      $f3, $f4, $f3
     /* 41F66C 0051F4EC 7400A3E7 */  swc1       $f3, 0x74($sp)
     /* 41F670 0051F4F0 41100146 */  sub.s      $f1, $f2, $f1
@@ -1117,7 +1117,7 @@ glabel func_0051E4D0
     /* 41F698 0051F518 34080046 */  c.lt.s     $f1, $f0
     /* 41F69C 0051F51C 0C000045 */  bc1f       .L0051F550
     /* 41F6A0 0051F520 00000000 */   nop
-    /* 41F6A4 0051F524 C8168393 */  lbu        $v1, %gp_rel(D_0066C8B8)($gp)
+    /* 41F6A4 0051F524 C8168393 */  lbu        $v1, %gp_rel(bPlayerIsCloseby__9CGangWars)($gp)
     /* 41F6A8 0051F528 0B006014 */  bnez       $v1, .L0051F558
     /* 41F6AC 0051F52C 00000000 */   nop
     /* 41F6B0 0051F530 5000A427 */  addiu      $a0, $sp, 0x50
@@ -1127,9 +1127,9 @@ glabel func_0051E4D0
     /* 41F6C0 0051F540 5000A427 */   addiu     $a0, $sp, 0x50
     /* 41F6C4 0051F544 01000324 */  addiu      $v1, $zero, 0x1
     /* 41F6C8 0051F548 03000010 */  b          .L0051F558
-    /* 41F6CC 0051F54C C81683A3 */   sb        $v1, %gp_rel(D_0066C8B8)($gp)
+    /* 41F6CC 0051F54C C81683A3 */   sb        $v1, %gp_rel(bPlayerIsCloseby__9CGangWars)($gp)
   .L0051F550:
-    /* 41F6D0 0051F550 C81680A3 */  sb         $zero, %gp_rel(D_0066C8B8)($gp)
+    /* 41F6D0 0051F550 C81680A3 */  sb         $zero, %gp_rel(bPlayerIsCloseby__9CGangWars)($gp)
     /* 41F6D4 0051F554 00000000 */  nop
   .L0051F558:
     /* 41F6D8 0051F558 4000BFDF */  ld         $ra, 0x40($sp)

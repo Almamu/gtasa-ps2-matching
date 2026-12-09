@@ -45,9 +45,9 @@ glabel CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35AF7C 0045ADFC 00000000 */   nop
     /* 35AF80 0045AE00 56004010 */  beqz       $v0, .L0045AF5C
     /* 35AF84 0045AE04 00000000 */   nop
-    /* 35AF88 0045AE08 6500013C */  lui        $at, %hi(D_00651340)
+    /* 35AF88 0045AE08 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)
     /* 35AF8C 0045AE0C 1800058E */  lw         $a1, 0x18($s0)
-    /* 35AF90 0045AE10 40132DC4 */  lwc1       $f13, %lo(D_00651340)($at)
+    /* 35AF90 0045AE10 40132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)($at)
     /* 35AF94 0045AE14 2D204000 */  daddu      $a0, $v0, $zero
     /* 35AF98 0045AE18 1C000CC6 */  lwc1       $f12, 0x1C($s0)
     /* 35AF9C 0045AE1C 0C000626 */  addiu      $a2, $s0, 0xC

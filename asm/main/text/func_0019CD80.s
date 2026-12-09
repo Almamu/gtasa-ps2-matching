@@ -162,7 +162,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D11C 0019CF9C CC05838C */  lw         $v1, 0x5CC($a0)
     /* 9D120 0019CFA0 09006214 */  bne        $v1, $v0, .L0019CFC8
     /* 9D124 0019CFA4 00000000 */   nop
-    /* 9D128 0019CFA8 50B80C0C */  jal        func_0032E140
+    /* 9D128 0019CFA8 50B80C0C */  jal        CalculateLeanMatrix__5CBikeFv
     /* 9D12C 0019CFAC 00000000 */   nop
     /* 9D130 0019CFB0 CC05228E */  lw         $v0, 0x5CC($s1)
     /* 9D134 0019CFB4 8000A427 */  addiu      $a0, $sp, 0x80
@@ -207,7 +207,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D1C8 0019D048 40080346 */  add.s      $f1, $f1, $f3
     /* 9D1CC 0019D04C 7000A2E7 */  swc1       $f2, 0x70($sp)
     /* 9D1D0 0019D050 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 9D1D4 0019D054 1C3F040C */  jal        func_0010FC70
+    /* 9D1D4 0019D054 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 9D1D8 0019D058 7800A0E7 */   swc1      $f0, 0x78($sp)
   .L0019D05C:
     /* 9D1DC 0019D05C C000A427 */  addiu      $a0, $sp, 0xC0
@@ -282,7 +282,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D2E4 0019D164 00000446 */  add.s      $f0, $f0, $f4
     /* 9D2E8 0019D168 7000A3E7 */  swc1       $f3, 0x70($sp)
     /* 9D2EC 0019D16C 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 9D2F0 0019D170 1C3F040C */  jal        func_0010FC70
+    /* 9D2F0 0019D170 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 9D2F4 0019D174 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 9D2F8 0019D178 38000010 */  b          .L0019D25C
     /* 9D2FC 0019D17C 980520C6 */   lwc1      $f0, 0x598($s1)
@@ -315,7 +315,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D35C 0019D1DC 503D040C */  jal        RotateZ__7CMatrixFf
     /* 9D360 0019D1E0 4000A427 */   addiu     $a0, $sp, 0x40
     /* 9D364 0019D1E4 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 9D368 0019D1E8 1C3F040C */  jal        func_0010FC70
+    /* 9D368 0019D1E8 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 9D36C 0019D1EC 4000A527 */   addiu     $a1, $sp, 0x40
     /* 9D370 0019D1F0 19000010 */  b          .L0019D258
     /* 9D374 0019D1F4 00000000 */   nop

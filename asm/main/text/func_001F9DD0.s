@@ -157,7 +157,7 @@ glabel func_001F9DD0
     /* FA158 001F9FD8 C04B8424 */   addiu     $a0, $a0, %lo(MissionCleanUp__11CTheScripts)
     /* FA15C 001F9FDC F45A0C0C */  jal        DrawScriptSpheres__11CTheScriptsFv
     /* FA160 001F9FE0 00000000 */   nop
-    /* FA164 001F9FE4 D467120C */  jal        func_00499F50
+    /* FA164 001F9FE4 D467120C */  jal        ProcessAllSearchLights__11CTheScriptsFv
     /* FA168 001F9FE8 00000000 */   nop
     /* FA16C 001F9FEC 7443130C */  jal        func_004D0DD0
     /* FA170 001F9FF0 00000000 */   nop

@@ -313,6 +313,9 @@ void CWorld::Add(CEntity *pEntity)
         ((CPhysical *)pEntity)->AddToMovingList();
 }
 
+// The PS2 inlines Remove into the functions after it (RemoveFallenCars 0x2880e0, ClearCarsFromArea 0x289330,
+// RemoveEntityInsteadOfProcessingIt): auto-inlining from here on
+#pragma auto_inline on
 void CWorld::Remove(CEntity *pEntity)
 {
     pEntity->Remove();
@@ -3649,7 +3652,8 @@ void CWorld::ClearExcitingStuffFromArea(const CVector &Centre, float Radius, Boo
 
         if (pPed)
         {
-            if (!pPed->IsPlayer() && pPed->CanBeDeleted())
+            // compared with false on the PS2: its byte masked first (288f30)
+            if (pPed->IsPlayer() == false && pPed->CanBeDeleted())
             {
                 vecPos = pPed->GetPosition();
                 DistSqr = (vecPos.x - Centre.x) * (vecPos.x - Centre.x) + (vecPos.y - Centre.y) * (vecPos.y - Centre.y);
@@ -3823,7 +3827,7 @@ void CWorld::ClearPedsFromArea(float MinX, float MinY, float MinZ, float MaxX, f
 
         if (pPed)
         {
-            if (!pPed->IsPlayer() && pPed->CanBeDeleted())
+            if (pPed->IsPlayer() == false && pPed->CanBeDeleted())  // as ClearExcitingStuffFromArea's (2896b0)
             {
                 vecPos = pPed->GetPosition();
 

@@ -23,7 +23,7 @@ glabel SetBumperDamage__11CAutomobileF7ePanelsb
     /* 47FC8 00147E48 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 47FCC 00147E4C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 47FD0 00147E50 2D200002 */  daddu      $a0, $s0, $zero
-    /* 47FD4 00147E54 948B050C */  jal        func_00162E50
+    /* 47FD4 00147E54 948B050C */  jal        GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels
     /* 47FD8 00147E58 FF005230 */   andi      $s2, $v0, 0xFF
     /* 47FDC 00147E5C 80180200 */  sll        $v1, $v0, 2
     /* 47FE0 00147E60 2D884000 */  daddu      $s1, $v0, $zero

@@ -105,7 +105,7 @@ glabel func_00892220
   .L0089237C:
     /* 49FC 0089237C 0000048E */  lw         $a0, 0x0($s0)
     /* 4A00 00892380 4C00A527 */  addiu      $a1, $sp, 0x4C
-    /* 4A04 00892384 64F60C0C */  jal        func_0033D990
+    /* 4A04 00892384 64F60C0C */  jal        RwCameraClear
     /* 4A08 00892388 03000624 */   addiu     $a2, $zero, 0x3
     /* 4A0C 0089238C 54F60C0C */  jal        func_0033D950
     /* 4A10 00892390 0000048E */   lw        $a0, 0x0($s0)

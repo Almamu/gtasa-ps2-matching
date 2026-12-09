@@ -79,12 +79,12 @@ glabel ProcessSlerp__8CIdleCamFPfPf
     /* 1076BC 0020753C 01080046 */  sub.s      $f0, $f1, $f0
     /* 1076C0 00207540 5800A4E7 */  swc1       $f4, 0x58($sp)
     /* 1076C4 00207544 5400A2E7 */  swc1       $f2, 0x54($sp)
-    /* 1076C8 00207548 981F080C */  jal        func_00207E60
+    /* 1076C8 00207548 981F080C */  jal        VectorToAnglesRotXRotZ__8CIdleCamFP7CVectorPfPf
     /* 1076CC 0020754C 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 1076D0 00207550 2D204002 */  daddu      $a0, $s2, $zero
     /* 1076D4 00207554 5000A527 */  addiu      $a1, $sp, 0x50
     /* 1076D8 00207558 8C00A627 */  addiu      $a2, $sp, 0x8C
-    /* 1076DC 0020755C 981F080C */  jal        func_00207E60
+    /* 1076DC 0020755C 981F080C */  jal        VectorToAnglesRotXRotZ__8CIdleCamFP7CVectorPfPf
     /* 1076E0 00207560 8800A727 */   addiu     $a3, $sp, 0x88
     /* 1076E4 00207564 8C00A2C7 */  lwc1       $f2, 0x8C($sp)
     /* 1076E8 00207568 8400A1C7 */  lwc1       $f1, 0x84($sp)

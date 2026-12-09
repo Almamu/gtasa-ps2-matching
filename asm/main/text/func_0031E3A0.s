@@ -40,7 +40,7 @@ glabel DoPlaneGenerationAndRemoval__6CPlaneFv
     /* 21E588 0031E408 0500012A */   slti      $at, $s0, 0x5
     /* 21E58C 0031E40C 09012010 */  beqz       $at, .L0031E834
     /* 21E590 0031E410 00000000 */   nop
-    /* 21E594 0031E414 18780C0C */  jal        func_0031E060
+    /* 21E594 0031E414 18780C0C */  jal        AreWeInNoPlaneZone__6CPlaneFv
     /* 21E598 0031E418 00000000 */   nop
     /* 21E59C 0031E41C 05014014 */  bnez       $v0, .L0031E834
     /* 21E5A0 0031E420 00000000 */   nop
@@ -286,7 +286,7 @@ glabel DoPlaneGenerationAndRemoval__6CPlaneFv
     /* 21E910 0031E790 2B086500 */  sltu       $at, $v1, $a1
     /* 21E914 0031E794 CB012010 */  beqz       $at, .L0031EEC4
     /* 21E918 0031E798 00000000 */   nop
-    /* 21E91C 0031E79C 8C780C0C */  jal        func_0031E230
+    /* 21E91C 0031E79C 8C780C0C */  jal        AreWeInNoBigPlaneZone__6CPlaneFv
     /* 21E920 0031E7A0 00000000 */   nop
     /* 21E924 0031E7A4 C7014014 */  bnez       $v0, .L0031EEC4
     /* 21E928 0031E7A8 FFFF0424 */   addiu     $a0, $zero, -0x1

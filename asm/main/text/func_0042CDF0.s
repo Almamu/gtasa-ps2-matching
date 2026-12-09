@@ -198,7 +198,7 @@ glabel CreateSubTask__20CTaskComplexLeaveCarFiP4CPed
     /* 32D214 0042D094 0C00058E */  lw         $a1, 0xC($s0)
     /* 32D218 0042D098 1000068E */  lw         $a2, 0x10($s0)
     /* 32D21C 0042D09C 1C00078E */  lw         $a3, 0x1C($s0)
-    /* 32D220 0042D0A0 A8E5100C */  jal        func_004396A0
+    /* 32D220 0042D0A0 A8E5100C */  jal        __ct__21CTaskSimpleCarJumpOutFP8CVehicleiP28CTaskUtilityLineUpPedWithCar
     /* 32D224 0042D0A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 32D228 0042D0A8 2D904000 */  daddu      $s2, $v0, $zero
   .L0042D0AC:

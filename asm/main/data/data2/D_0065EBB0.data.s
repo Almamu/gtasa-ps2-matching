@@ -16,7 +16,7 @@ dlabel __vt__22CTaskSimpleStealthKill
     /* 55ED48 0065EBC8 00704100 */ .word func_00417000
     /* 55ED4C 0065EBCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55ED50 0065EBD0 505B4100 */ .word MakeAbortable__22CTaskSimpleStealthKillFP4CPediPC6CEvent
-    /* 55ED54 0065EBD4 505C4100 */ .word func_00415C50
+    /* 55ED54 0065EBD4 505C4100 */ .word ProcessPed__22CTaskSimpleStealthKillFP4CPed
     /* 55ED58 0065EBD8 B0FA1F00 */ .word func_001FFAB0
     /* 55ED5C 0065EBDC 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskSimpleStealthKill

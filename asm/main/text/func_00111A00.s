@@ -17,9 +17,9 @@ glabel func_00111A00
     /* 11B90 00111A10 BEF40D0C */  jal        RpLightSetColor
     /* 11B94 00111A14 9095A524 */   addiu     $a1, $a1, %lo(AmbientLightColourForFrame)
     /* 11B98 00111A18 D000848F */  lw         $a0, %gp_rel(pDirect)($gp)
-    /* 11B9C 00111A1C 6800053C */  lui        $a1, %hi(D_006795B0)
+    /* 11B9C 00111A1C 6800053C */  lui        $a1, %hi(DirectionalLightColourForFrame)
     /* 11BA0 00111A20 BEF40D0C */  jal        RpLightSetColor
-    /* 11BA4 00111A24 B095A524 */   addiu     $a1, $a1, %lo(D_006795B0)
+    /* 11BA4 00111A24 B095A524 */   addiu     $a1, $a1, %lo(DirectionalLightColourForFrame)
     /* 11BA8 00111A28 0000BFDF */  ld         $ra, 0x0($sp)
     /* 11BAC 00111A2C 0800E003 */  jr         $ra
     /* 11BB0 00111A30 1000BD27 */   addiu     $sp, $sp, 0x10

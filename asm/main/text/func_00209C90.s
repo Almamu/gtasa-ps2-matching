@@ -1865,7 +1865,7 @@ glabel func_00209C90
     /* 10B92C 0020B7AC A80992AF */   sw        $s2, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10B930 0020B7B0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10B934 0020B7B4 2D284002 */  daddu      $a1, $s2, $zero
-    /* 10B938 0020B7B8 4899080C */  jal        func_00226520
+    /* 10B938 0020B7B8 4899080C */  jal        CameraVehicleModeSpecialCases__7CCameraFP8CVehicle
     /* 10B93C 0020B7BC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 10B940 0020B7C0 31044292 */  lbu        $v0, 0x431($s2)
     /* 10B944 0020B7C4 7C170200 */  dsll32     $v0, $v0, 29

@@ -11,7 +11,7 @@ nonmatching FindCoverPoints__10CFormationF7CVectorf, 0x470
 
 glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F5EE0 004F5D60 10FEBD27 */  addiu      $sp, $sp, -0x1F0
-    /* 3F5EE4 004F5D64 8600013C */  lui        $at, %hi(D_0085E8B0)
+    /* 3F5EE4 004F5D64 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
     /* 3F5EE8 004F5D68 4000BFFF */  sd         $ra, 0x40($sp)
     /* 3F5EEC 004F5D6C E001A327 */  addiu      $v1, $sp, 0x1E0
     /* 3F5EF0 004F5D70 3000B27F */  sq         $s2, 0x30($sp)
@@ -29,7 +29,7 @@ glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F5F20 004F5DA0 D4E98424 */  addiu      $a0, $a0, %lo(D_0085E9D4)
     /* 3F5F24 004F5DA4 080060E4 */  swc1       $f0, 0x8($v1)
     /* 3F5F28 004F5DA8 05000010 */  b          .L004F5DC0
-    /* 3F5F2C 004F5DAC B0E820AC */   sw        $zero, %lo(D_0085E8B0)($at)
+    /* 3F5F2C 004F5DAC B0E820AC */   sw        $zero, %lo(m_Destinations__10CFormation)($at)
   .L004F5DB0:
     /* 3F5F30 004F5DB0 21188500 */  addu       $v1, $a0, $a1
     /* 3F5F34 004F5DB4 000060A0 */  sb         $zero, 0x0($v1)
@@ -132,19 +132,19 @@ glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F609C 004F5F1C 0C000925 */  addiu      $t1, $t0, 0xC
     /* 3F60A0 004F5F20 74D8130C */  jal        func_004F61D0
     /* 3F60A4 004F5F24 18000725 */   addiu     $a3, $t0, 0x18
-    /* 3F60A8 004F5F28 8600043C */  lui        $a0, %hi(D_0085E8B0)
+    /* 3F60A8 004F5F28 8600043C */  lui        $a0, %hi(m_Destinations__10CFormation)
     /* 3F60AC 004F5F2C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3F60B0 004F5F30 B0E88424 */  addiu      $a0, $a0, %lo(D_0085E8B0)
+    /* 3F60B0 004F5F30 B0E88424 */  addiu      $a0, $a0, %lo(m_Destinations__10CFormation)
     /* 3F60B4 004F5F34 26000010 */  b          .L004F5FD0
     /* 3F60B8 004F5F38 A001A727 */   addiu     $a3, $sp, 0x1A0
     /* 3F60BC 004F5F3C 00000000 */  nop
   .L004F5F40:
-    /* 3F60C0 004F5F40 8600013C */  lui        $at, %hi(D_0085E8B0)
-    /* 3F60C4 004F5F44 B0E8238C */  lw         $v1, %lo(D_0085E8B0)($at)
+    /* 3F60C0 004F5F40 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
+    /* 3F60C4 004F5F44 B0E8238C */  lw         $v1, %lo(m_Destinations__10CFormation)($at)
     /* 3F60C8 004F5F48 18006128 */  slti       $at, $v1, 0x18
     /* 3F60CC 004F5F4C 1E002010 */  beqz       $at, .L004F5FC8
     /* 3F60D0 004F5F50 40180800 */   sll       $v1, $t0, 1
-    /* 3F60D4 004F5F54 8600013C */  lui        $at, %hi(D_0085E8B0)
+    /* 3F60D4 004F5F54 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
     /* 3F60D8 004F5F58 21186800 */  addu       $v1, $v1, $t0
     /* 3F60DC 004F5F5C 80180300 */  sll        $v1, $v1, 2
     /* 3F60E0 004F5F60 21187D00 */  addu       $v1, $v1, $sp
@@ -155,16 +155,16 @@ glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F60F4 004F5F74 0000E2E4 */  swc1       $f2, 0x0($a3)
     /* 3F60F8 004F5F78 0400E1E4 */  swc1       $f1, 0x4($a3)
     /* 3F60FC 004F5F7C 0800E0E4 */  swc1       $f0, 0x8($a3)
-    /* 3F6100 004F5F80 B0E8268C */  lw         $a2, %lo(D_0085E8B0)($at)
+    /* 3F6100 004F5F80 B0E8268C */  lw         $a2, %lo(m_Destinations__10CFormation)($at)
     /* 3F6104 004F5F84 1800C128 */  slti       $at, $a2, 0x18
     /* 3F6108 004F5F88 0F002010 */  beqz       $at, .L004F5FC8
     /* 3F610C 004F5F8C 00000000 */   nop
     /* 3F6110 004F5F90 A001A0C7 */  lwc1       $f0, 0x1A0($sp)
     /* 3F6114 004F5F94 40280600 */  sll        $a1, $a2, 1
     /* 3F6118 004F5F98 0100C324 */  addiu      $v1, $a2, 0x1
-    /* 3F611C 004F5F9C 8600013C */  lui        $at, %hi(D_0085E8B0)
+    /* 3F611C 004F5F9C 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
     /* 3F6120 004F5FA0 2128A600 */  addu       $a1, $a1, $a2
-    /* 3F6124 004F5FA4 B0E823AC */  sw         $v1, %lo(D_0085E8B0)($at)
+    /* 3F6124 004F5FA4 B0E823AC */  sw         $v1, %lo(m_Destinations__10CFormation)($at)
     /* 3F6128 004F5FA8 80180500 */  sll        $v1, $a1, 2
     /* 3F612C 004F5FAC 21188300 */  addu       $v1, $a0, $v1
     /* 3F6130 004F5FB0 040060E4 */  swc1       $f0, 0x4($v1)
@@ -268,7 +268,7 @@ glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F6298 004F6118 C001A4C7 */  lwc1       $f4, 0x1C0($sp)
     /* 3F629C 004F611C 9001A427 */  addiu      $a0, $sp, 0x190
     /* 3F62A0 004F6120 D401A3C7 */  lwc1       $f3, 0x1D4($sp)
-    /* 3F62A4 004F6124 8600013C */  lui        $at, %hi(D_0085E8B0)
+    /* 3F62A4 004F6124 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
     /* 3F62A8 004F6128 C401A2C7 */  lwc1       $f2, 0x1C4($sp)
     /* 3F62AC 004F612C D801A1C7 */  lwc1       $f1, 0x1D8($sp)
     /* 3F62B0 004F6130 C801A0C7 */  lwc1       $f0, 0x1C8($sp)
@@ -282,16 +282,16 @@ glabel FindCoverPoints__10CFormationF7CVectorf
     /* 3F62D0 004F6150 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* 3F62D4 004F6154 000083FC */  sd         $v1, 0x0($a0)
     /* 3F62D8 004F6158 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 3F62DC 004F615C B0E8268C */  lw         $a2, %lo(D_0085E8B0)($at)
+    /* 3F62DC 004F615C B0E8268C */  lw         $a2, %lo(m_Destinations__10CFormation)($at)
     /* 3F62E0 004F6160 1800C128 */  slti       $at, $a2, 0x18
     /* 3F62E4 004F6164 10002010 */  beqz       $at, .L004F61A8
     /* 3F62E8 004F6168 40180600 */   sll       $v1, $a2, 1
-    /* 3F62EC 004F616C 8600043C */  lui        $a0, %hi(D_0085E8B0)
+    /* 3F62EC 004F616C 8600043C */  lui        $a0, %hi(m_Destinations__10CFormation)
     /* 3F62F0 004F6170 21286600 */  addu       $a1, $v1, $a2
-    /* 3F62F4 004F6174 8600013C */  lui        $at, %hi(D_0085E8B0)
+    /* 3F62F4 004F6174 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
     /* 3F62F8 004F6178 0100C324 */  addiu      $v1, $a2, 0x1
-    /* 3F62FC 004F617C B0E88424 */  addiu      $a0, $a0, %lo(D_0085E8B0)
-    /* 3F6300 004F6180 B0E823AC */  sw         $v1, %lo(D_0085E8B0)($at)
+    /* 3F62FC 004F617C B0E88424 */  addiu      $a0, $a0, %lo(m_Destinations__10CFormation)
+    /* 3F6300 004F6180 B0E823AC */  sw         $v1, %lo(m_Destinations__10CFormation)($at)
     /* 3F6304 004F6184 9001A0C7 */  lwc1       $f0, 0x190($sp)
     /* 3F6308 004F6188 80180500 */  sll        $v1, $a1, 2
     /* 3F630C 004F618C 21188300 */  addu       $v1, $a0, $v1

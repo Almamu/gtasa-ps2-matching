@@ -29,7 +29,7 @@ glabel func_003C7000
     /* 2C71BC 003C703C 2D380000 */  daddu      $a3, $zero, $zero
     /* 2C71C0 003C7040 2D400000 */  daddu      $t0, $zero, $zero
     /* 2C71C4 003C7044 2D480000 */  daddu      $t1, $zero, $zero
-    /* 2C71C8 003C7048 FC17090C */  jal        func_00245FF0
+    /* 2C71C8 003C7048 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 2C71CC 003C704C FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 2C71D0 003C7050 1B004010 */  beqz       $v0, .L003C70C0
     /* 2C71D4 003C7054 00000000 */   nop

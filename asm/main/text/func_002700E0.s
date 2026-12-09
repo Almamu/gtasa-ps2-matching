@@ -35,7 +35,7 @@ glabel func_002700E0
     /* 1702B4 00270134 07006330 */  andi       $v1, $v1, 0x7
     /* 1702B8 00270138 17006214 */  bne        $v1, $v0, .L00270198
     /* 1702BC 0027013C 00000000 */   nop
-    /* 1702C0 00270140 18430A0C */  jal        func_00290C60
+    /* 1702C0 00270140 18430A0C */  jal        SetupVehicleVariables__18CVisibilityPluginsFP7RpClump
     /* 1702C4 00270144 1800248E */   lw        $a0, 0x18($s1)
     /* 1702C8 00270148 60480A0C */  jal        func_00292180
     /* 1702CC 0027014C 00000000 */   nop

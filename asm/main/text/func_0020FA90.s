@@ -269,7 +269,7 @@ glabel func_0020FA90
     /* 10FFC0 0020FE40 88EF258C */  lw         $a1, %lo(D_006FEF88)($at)
     /* 10FFC4 0020FE44 2D302002 */  daddu      $a2, $s1, $zero
     /* 10FFC8 0020FE48 9001A727 */  addiu      $a3, $sp, 0x190
-    /* 10FFCC 0020FE4C 8494080C */  jal        func_00225210
+    /* 10FFCC 0020FE4C 8494080C */  jal        GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector
     /* 10FFD0 0020FE50 A001A827 */   addiu     $t0, $sp, 0x1A0
     /* 10FFD4 0020FE54 BC0591AF */  sw         $s1, %gp_rel(D_0066B7AC)($gp)
     /* 10FFD8 0020FE58 FF005330 */  andi       $s3, $v0, 0xFF
@@ -304,7 +304,7 @@ glabel func_0020FA90
     /* 110044 0020FEC4 88EF258C */  lw         $a1, %lo(D_006FEF88)($at)
     /* 110048 0020FEC8 2D30C002 */  daddu      $a2, $s6, $zero
     /* 11004C 0020FECC 9001A727 */  addiu      $a3, $sp, 0x190
-    /* 110050 0020FED0 8494080C */  jal        func_00225210
+    /* 110050 0020FED0 8494080C */  jal        GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector
     /* 110054 0020FED4 A001A827 */   addiu     $t0, $sp, 0x1A0
     /* 110058 0020FED8 FF005330 */  andi       $s3, $v0, 0xFF
     /* 11005C 0020FEDC 03006012 */  beqz       $s3, .L0020FEEC
@@ -361,7 +361,7 @@ glabel func_0020FA90
     /* 110114 0020FF94 88EF258C */  lw         $a1, %lo(D_006FEF88)($at)
     /* 110118 0020FF98 2D30C002 */  daddu      $a2, $s6, $zero
     /* 11011C 0020FF9C 9001A727 */  addiu      $a3, $sp, 0x190
-    /* 110120 0020FFA0 8494080C */  jal        func_00225210
+    /* 110120 0020FFA0 8494080C */  jal        GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector
     /* 110124 0020FFA4 A001A827 */   addiu     $t0, $sp, 0x1A0
     /* 110128 0020FFA8 FF005330 */  andi       $s3, $v0, 0xFF
     /* 11012C 0020FFAC 03006012 */  beqz       $s3, .L0020FFBC
@@ -382,7 +382,7 @@ glabel func_0020FA90
     /* 11015C 0020FFDC 88EF258C */  lw         $a1, %lo(D_006FEF88)($at)
     /* 110160 0020FFE0 2D302002 */  daddu      $a2, $s1, $zero
     /* 110164 0020FFE4 9001A727 */  addiu      $a3, $sp, 0x190
-    /* 110168 0020FFE8 B495080C */  jal        func_002256D0
+    /* 110168 0020FFE8 B495080C */  jal        GetLookFromLampPostPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector
     /* 11016C 0020FFEC A001A827 */   addiu     $t0, $sp, 0x1A0
     /* 110170 0020FFF0 FF005330 */  andi       $s3, $v0, 0xFF
   .L0020FFF4:
@@ -623,7 +623,7 @@ glabel func_0020FA90
     /* 1104CC 0021034C 2D208002 */  daddu      $a0, $s4, $zero
     /* 1104D0 00210350 88EF258C */  lw         $a1, %lo(D_006FEF88)($at)
     /* 1104D4 00210354 9001A727 */  addiu      $a3, $sp, 0x190
-    /* 1104D8 00210358 8494080C */  jal        func_00225210
+    /* 1104D8 00210358 8494080C */  jal        GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector
     /* 1104DC 0021035C A001A827 */   addiu     $t0, $sp, 0x1A0
     /* 1104E0 00210360 50A282C7 */  lwc1       $f2, %gp_rel(D_00665440)($gp)
     /* 1104E4 00210364 FF005330 */  andi       $s3, $v0, 0xFF

@@ -217,7 +217,7 @@ glabel func_0026BF80
     /* 16C3F0 0026C270 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 16C3F4 0026C274 6000A1E7 */  swc1       $f1, 0x60($sp)
     /* 16C3F8 0026C278 6800A0AF */  sw         $zero, 0x68($sp)
-    /* 16C3FC 0026C27C A0AC090C */  jal        func_0026B280
+    /* 16C3FC 0026C27C A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 16C400 0026C280 6400A0E7 */   swc1      $f0, 0x64($sp)
     /* 16C404 0026C284 22000010 */  b          .L0026C310
     /* 16C408 0026C288 780882AF */   sw        $v0, %gp_rel(airstrip_blip__6CRadar)($gp)

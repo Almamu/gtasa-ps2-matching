@@ -315,7 +315,10 @@ Bool8 CPlaceable::IsWithinArea(float x1, float y1, float x2, float y2) const
         y1 = y2;
         y2 = temp_float;
     }
-    return posn.x >= x1 && posn.x <= x2 && posn.y >= y1 && posn.y <= y2;
+    // an if and two returns on the PS2 (25fdd8)
+    if (posn.x >= x1 && posn.x <= x2 && posn.y >= y1 && posn.y <= y2)
+        return TRUE;
+    return FALSE;
 }
 
 Bool8 CPlaceable::IsWithinArea(float x1, float y1, float z1, float x2, float y2, float z2) const
@@ -340,7 +343,9 @@ Bool8 CPlaceable::IsWithinArea(float x1, float y1, float z1, float x2, float y2,
         z1 = z2;
         z2 = temp_float;
     }
-    return posn.x >= x1 && posn.x <= x2 && posn.y >= y1 && posn.y <= y2 && posn.z >= z1 && posn.z <= z2;
+    if (posn.x >= x1 && posn.x <= x2 && posn.y >= y1 && posn.y <= y2 && posn.z >= z1 && posn.z <= z2)
+        return TRUE;
+    return FALSE;
 }
 
 void CPlaceable::InitMatrixArray()

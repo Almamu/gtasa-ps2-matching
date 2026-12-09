@@ -87,26 +87,6 @@ void CMatrix::UpdateMatrix(RwMatrix *pMatrix)
 }
 #pragma auto_inline on
 
-// called, not inlined, by UpdateRW (10ed80)
-#pragma auto_inline off
-void CMatrix::UpdateRwMatrix(RwMatrix *pRwMatrix) const
-{
-    pRwMatrix->right.x = xx;
-    pRwMatrix->right.y = yx;
-    pRwMatrix->right.z = zx;
-    pRwMatrix->up.x = xy;
-    pRwMatrix->up.y = yy;
-    pRwMatrix->up.z = zy;
-    pRwMatrix->at.x = xz;
-    pRwMatrix->at.y = yz;
-    pRwMatrix->at.z = zz;
-    pRwMatrix->pos.x = tx;
-    pRwMatrix->pos.y = ty;
-    pRwMatrix->pos.z = tz;
-    RwMatrixUpdate(pRwMatrix);
-}
-#pragma auto_inline on
-
 void CMatrix::CopyOnlyMatrix(const CMatrix &m)
 {
     memcpy(this, &m, sizeof(RwMatrix));
@@ -535,51 +515,116 @@ RwMatrix *CMatrix::CopyToRwMatrix(RwMatrix *pMatrix) const
     return pMatrix;
 }
 
-CMatrix &Invert(const CMatrix &m, CMatrix &output)
+// Hand-written on the PS2 (10fbf0), VU0 macro code: the 3x3 transposed in the EE's registers, the translation
+// multiplied by it and negated in VU0, output's RwMatrix pointer and owner flag kept
+asm CMatrix &Invert(const CMatrix &m, CMatrix &output)
 {
-    output.tx = 0.0f;
-    output.ty = 0.0f;
-    output.tz = 0.0f;
-    output.xx = m.xx;
-    output.yx = m.xy;
-    output.zx = m.xz;
-    output.xy = m.yx;
-    output.yy = m.yy;
-    output.zy = m.yz;
-    output.xz = m.zx;
-    output.yz = m.zy;
-    output.zz = m.zz;
-    output.tx += output.xx * m.tx;
-    output.ty += output.yx * m.tx;
-    output.tz += output.zx * m.tx;
-    output.tx += output.xy * m.ty;
-    output.ty += output.yy * m.ty;
-    output.tz += output.zy * m.ty;
-    output.tx += output.xz * m.tz;
-    output.ty += output.yz * m.tz;
-    output.tz += output.zz * m.tz;
-    output.tx *= -1.0f;
-    output.ty *= -1.0f;
-    output.tz *= -1.0f;
-    return output;
+    .set noreorder
+    lw t8, 12(a1)
+    lw t9, 28(a1)
+    lq t0, 0(a0)
+    lq t1, 16(a0)
+    lq t2, 32(a0)
+    lqc2 vf4, 48(a0)
+    vmove.xyzw vf5, vf4
+    vsub.xyz vf4, vf4, vf4
+    vmove.xyzw vf9, vf4
+    qmfc2.ni t3, vf4
+    pextlw t4, t1, t0
+    pextuw t5, t1, t0
+    pextlw t6, t3, t2
+    pextuw t7, t3, t2
+    pcpyld t0, t6, t4
+    pcpyud t1, t4, t6
+    pcpyld t2, t7, t5
+    qmtc2.ni t0, vf6
+    qmtc2.ni t1, vf7
+    qmtc2.ni t2, vf8
+    vmulax.xyz ACC, vf6, vf5x
+    vmadday.xyz ACC, vf7, vf5y
+    vmaddz.xyz vf4, vf8, vf5z
+    vsub.xyz vf4, vf9, vf4
+    sq t0, 0(a1)
+    sq t1, 16(a1)
+    sq t2, 32(a1)
+    sqc2 vf4, 48(a1)
+    sw t8, 12(a1)
+    sw t9, 28(a1)
+    jr ra
+    paddub v0, a1, zero
 }
 
-CMatrix operator*(const CMatrix &m1, const CMatrix &m2)
+// Hand-written on the PS2 (10fc70), operator* below in place: this matrix's RwMatrix pointer and owner flag kept
+asm CMatrix &CMatrix::operator*=(const CMatrix &m)
 {
-    CMatrix mat;
-    mat.xx = m1.xx * m2.xx + m1.xy * m2.yx + m1.xz * m2.zx;
-    mat.yx = m1.yx * m2.xx + m1.yy * m2.yx + m1.yz * m2.zx;
-    mat.zx = m1.zx * m2.xx + m1.zy * m2.yx + m1.zz * m2.zx;
-    mat.xy = m1.xx * m2.xy + m1.xy * m2.yy + m1.xz * m2.zy;
-    mat.yy = m1.yx * m2.xy + m1.yy * m2.yy + m1.yz * m2.zy;
-    mat.zy = m1.zx * m2.xy + m1.zy * m2.yy + m1.zz * m2.zy;
-    mat.xz = m1.xx * m2.xz + m1.xy * m2.yz + m1.xz * m2.zz;
-    mat.yz = m1.yx * m2.xz + m1.yy * m2.yz + m1.yz * m2.zz;
-    mat.zz = m1.zx * m2.xz + m1.zy * m2.yz + m1.zz * m2.zz;
-    mat.tx = m1.xx * m2.tx + m1.xy * m2.ty + m1.xz * m2.tz + m1.tx;
-    mat.ty = m1.yx * m2.tx + m1.yy * m2.ty + m1.yz * m2.tz + m1.ty;
-    mat.tz = m1.zx * m2.tx + m1.zy * m2.ty + m1.zz * m2.tz + m1.tz;
-    return mat;
+    .set noreorder
+    lw t0, 12(a0)
+    lw t1, 28(a0)
+    lqc2 vf1, 0(a0)
+    lqc2 vf2, 16(a0)
+    lqc2 vf3, 32(a0)
+    lqc2 vf4, 48(a0)
+    lqc2 vf5, 0(a1)
+    lqc2 vf6, 16(a1)
+    lqc2 vf7, 32(a1)
+    lqc2 vf8, 48(a1)
+    vmulax.xyz ACC, vf1, vf5x
+    vmadday.xyz ACC, vf2, vf5y
+    vmaddz.xyz vf5, vf3, vf5z
+    vmulax.xyz ACC, vf1, vf6x
+    vmadday.xyz ACC, vf2, vf6y
+    vmaddz.xyz vf6, vf3, vf6z
+    vmulax.xyz ACC, vf1, vf7x
+    vmadday.xyz ACC, vf2, vf7y
+    vmaddz.xyz vf7, vf3, vf7z
+    vmulax.xyz ACC, vf1, vf8x
+    vmadday.xyz ACC, vf2, vf8y
+    vmaddaz.xyz ACC, vf3, vf8z
+    vmaddw.xyz vf8, vf4, vf0w
+    sqc2 vf5, 0(a0)
+    sqc2 vf6, 16(a0)
+    sqc2 vf7, 32(a0)
+    sqc2 vf8, 48(a0)
+    sw t0, 12(a0)
+    sw t1, 28(a0)
+    jr ra
+    paddub v0, a0, zero
+}
+
+// Hand-written on the PS2 (10fcf0), VU0 macro code: each of m2's rows through m1, the result's RwMatrix pointer and
+// owner flag cleared
+asm CMatrix operator*(const CMatrix &m1, const CMatrix &m2)
+{
+    .set noreorder
+    lqc2 vf1, 0(a1)
+    lqc2 vf2, 16(a1)
+    lqc2 vf3, 32(a1)
+    lqc2 vf4, 48(a1)
+    lqc2 vf5, 0(a2)
+    lqc2 vf6, 16(a2)
+    lqc2 vf7, 32(a2)
+    lqc2 vf8, 48(a2)
+    vmulax.xyz ACC, vf1, vf5x
+    vmadday.xyz ACC, vf2, vf5y
+    vmaddz.xyz vf5, vf3, vf5z
+    vmulax.xyz ACC, vf1, vf6x
+    vmadday.xyz ACC, vf2, vf6y
+    vmaddz.xyz vf6, vf3, vf6z
+    vmulax.xyz ACC, vf1, vf7x
+    vmadday.xyz ACC, vf2, vf7y
+    vmaddz.xyz vf7, vf3, vf7z
+    vmulax.xyz ACC, vf1, vf8x
+    vmadday.xyz ACC, vf2, vf8y
+    vmaddaz.xyz ACC, vf3, vf8z
+    vmaddw.xyz vf8, vf4, vf0w
+    sqc2 vf5, 0(a0)
+    sqc2 vf6, 16(a0)
+    sqc2 vf7, 32(a0)
+    sqc2 vf8, 48(a0)
+    sw zero, 12(a0)
+    sw zero, 28(a0)
+    jr ra
+    paddub v0, a0, zero
 }
 
 CMatrix operator+(const CMatrix &m1, const CMatrix &m2)
@@ -654,11 +699,46 @@ void CMatrix::UpdateRW() const
         UpdateRwMatrix(m_pRwMat);
 }
 
+// After UpdateRW, which calls it (0x10ed50), and ahead of operator=, which inlines it (0x10edf0): the PS2's order
+void CMatrix::UpdateRwMatrix(RwMatrix *pRwMatrix) const
+{
+    pRwMatrix->right.x = xx;
+    pRwMatrix->right.y = yx;
+    pRwMatrix->right.z = zx;
+    pRwMatrix->up.x = xy;
+    pRwMatrix->up.y = yy;
+    pRwMatrix->up.z = zy;
+    pRwMatrix->at.x = xz;
+    pRwMatrix->at.y = yz;
+    pRwMatrix->at.z = zz;
+    pRwMatrix->pos.x = tx;
+    pRwMatrix->pos.y = ty;
+    pRwMatrix->pos.z = tz;
+    RwMatrixUpdate(pRwMatrix);
+}
+
+#pragma inline_depth(8)
+// Hand-written copy on the PS2 (10edf0), as the copy constructor's: the 64 bytes in quadwords with this matrix's own
+// RwMatrix pointer and owner flag read first and put back, then UpdateRW, its pointer tested twice
 CMatrix &CMatrix::operator=(const CMatrix &m)
 {
-    // the 16 floats, keeping this matrix's own RwMatrix pointer and owner flag (UpdateRW copies them into it)
-    memcpy(this, &m, sizeof(RwMatrix));
-    UpdateRW();
+    asm
+    {
+        lq t0, 0(a1)
+        lq t1, 16(a1)
+        lq t2, 32(a1)
+        lq t3, 48(a1)
+        lw t4, 12(a0)
+        lw t5, 28(a0)
+        sq t0, 0(a0)
+        sq t1, 16(a0)
+        sq t2, 32(a0)
+        sq t3, 48(a0)
+        sw t4, 12(a0)
+        sw t5, 28(a0)
+    }
+    if (m_pRwMat)
+        UpdateRW();
     return *this;
 }
 

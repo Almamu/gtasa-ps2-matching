@@ -189,11 +189,11 @@ glabel func_001A4E30
     /* A5224 001A50A4 04000526 */  addiu      $a1, $s0, 0x4
   .L001A50A8:
     /* A5228 001A50A8 2D202002 */  daddu      $a0, $s1, $zero
-    /* A522C 001A50AC 0497060C */  jal        func_001A5C10
+    /* A522C 001A50AC 0497060C */  jal        CanIKReachThisTarget__10CPlayerPedF7CVectorP7CWeaponb
     /* A5230 001A50B0 01000724 */   addiu     $a3, $zero, 0x1
     /* A5234 001A50B4 0B004010 */  beqz       $v0, .L001A50E4
     /* A5238 001A50B8 2D200002 */   daddu     $a0, $s0, $zero
-    /* A523C 001A50BC 50FC040C */  jal        func_0013F140
+    /* A523C 001A50BC 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* A5240 001A50C0 2D282002 */   daddu     $a1, $s1, $zero
     /* A5244 001A50C4 02AB0046 */  mul.s      $f12, $f21, $f0
     /* A5248 001A50C8 2D202002 */  daddu      $a0, $s1, $zero
@@ -254,11 +254,11 @@ glabel func_001A4E30
     /* A530C 001A518C 04004526 */  addiu      $a1, $s2, 0x4
   .L001A5190:
     /* A5310 001A5190 2D202002 */  daddu      $a0, $s1, $zero
-    /* A5314 001A5194 0497060C */  jal        func_001A5C10
+    /* A5314 001A5194 0497060C */  jal        CanIKReachThisTarget__10CPlayerPedF7CVectorP7CWeaponb
     /* A5318 001A5198 01000724 */   addiu     $a3, $zero, 0x1
     /* A531C 001A519C 0B004010 */  beqz       $v0, .L001A51CC
     /* A5320 001A51A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* A5324 001A51A4 50FC040C */  jal        func_0013F140
+    /* A5324 001A51A4 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* A5328 001A51A8 2D282002 */   daddu     $a1, $s1, $zero
     /* A532C 001A51AC 02AB0046 */  mul.s      $f12, $f21, $f0
     /* A5330 001A51B0 2D284002 */  daddu      $a1, $s2, $zero
@@ -323,11 +323,11 @@ glabel func_001A4E30
     /* A5404 001A5284 04004526 */  addiu      $a1, $s2, 0x4
   .L001A5288:
     /* A5408 001A5288 2D202002 */  daddu      $a0, $s1, $zero
-    /* A540C 001A528C 0497060C */  jal        func_001A5C10
+    /* A540C 001A528C 0497060C */  jal        CanIKReachThisTarget__10CPlayerPedF7CVectorP7CWeaponb
     /* A5410 001A5290 01000724 */   addiu     $a3, $zero, 0x1
     /* A5414 001A5294 0B004010 */  beqz       $v0, .L001A52C4
     /* A5418 001A5298 2D200002 */   daddu     $a0, $s0, $zero
-    /* A541C 001A529C 50FC040C */  jal        func_0013F140
+    /* A541C 001A529C 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* A5420 001A52A0 2D282002 */   daddu     $a1, $s1, $zero
     /* A5424 001A52A4 02AB0046 */  mul.s      $f12, $f21, $f0
     /* A5428 001A52A8 2D284002 */  daddu      $a1, $s2, $zero

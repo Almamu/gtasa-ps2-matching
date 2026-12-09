@@ -1092,7 +1092,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343CF0 00443B70 603C040C */  jal        SetRotateZ__7CMatrixFf
     /* 343CF4 00443B74 7C04A0AF */   sw        $zero, 0x47C($sp)
     /* 343CF8 00443B78 A004A427 */  addiu      $a0, $sp, 0x4A0
-    /* 343CFC 00443B7C 1C3F040C */  jal        func_0010FC70
+    /* 343CFC 00443B7C 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 343D00 00443B80 6004A527 */   addiu     $a1, $sp, 0x460
     /* 343D04 00443B84 6004A427 */  addiu      $a0, $sp, 0x460
     /* 343D08 00443B88 E83A040C */  jal        __dt__7CMatrixFv
@@ -1102,7 +1102,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343D14 00443B94 D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 343D18 00443B98 2004A527 */   addiu     $a1, $sp, 0x420
     /* 343D1C 00443B9C 1004A427 */  addiu      $a0, $sp, 0x410
-    /* 343D20 00443BA0 8A5E0E0C */  jal        func_00397A28
+    /* 343D20 00443BA0 8A5E0E0C */  jal        RtQuatConvertFromMatrix
     /* 343D24 00443BA4 2004A527 */   addiu     $a1, $sp, 0x420
     /* 343D28 00443BA8 1400658E */  lw         $a1, 0x14($s3)
     /* 343D2C 00443BAC D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
@@ -1111,7 +1111,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343D38 00443BB8 D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 343D3C 00443BBC 9003A527 */   addiu     $a1, $sp, 0x390
     /* 343D40 00443BC0 8003A427 */  addiu      $a0, $sp, 0x380
-    /* 343D44 00443BC4 8A5E0E0C */  jal        func_00397A28
+    /* 343D44 00443BC4 8A5E0E0C */  jal        RtQuatConvertFromMatrix
     /* 343D48 00443BC8 9003A527 */   addiu     $a1, $sp, 0x390
     /* 343D4C 00443BCC 1000228E */  lw         $v0, 0x10($s1)
     /* 343D50 00443BD0 1C0020C6 */  lwc1       $f0, 0x1C($s1)
@@ -1355,7 +1355,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 3440F0 00443F70 D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 3440F4 00443F74 4002A527 */   addiu     $a1, $sp, 0x240
     /* 3440F8 00443F78 3002A427 */  addiu      $a0, $sp, 0x230
-    /* 3440FC 00443F7C 8A5E0E0C */  jal        func_00397A28
+    /* 3440FC 00443F7C 8A5E0E0C */  jal        RtQuatConvertFromMatrix
     /* 344100 00443F80 4002A527 */   addiu     $a1, $sp, 0x240
     /* 344104 00443F84 1400658E */  lw         $a1, 0x14($s3)
     /* 344108 00443F88 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
@@ -1367,7 +1367,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 344120 00443FA0 D83E040C */  jal        CopyToRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 344124 00443FA4 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 344128 00443FA8 A001A427 */  addiu      $a0, $sp, 0x1A0
-    /* 34412C 00443FAC 8A5E0E0C */  jal        func_00397A28
+    /* 34412C 00443FAC 8A5E0E0C */  jal        RtQuatConvertFromMatrix
     /* 344130 00443FB0 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 344134 00443FB4 1000228E */  lw         $v0, 0x10($s1)
     /* 344138 00443FB8 1C0020C6 */  lwc1       $f0, 0x1C($s1)

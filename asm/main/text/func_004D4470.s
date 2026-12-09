@@ -333,7 +333,7 @@ glabel func_004D4470
     /* 3D4A8C 004D490C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 3D4A90 004D4910 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 3D4A94 004D4914 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 3D4A98 004D4918 A077050C */  jal        func_0015DE80
+    /* 3D4A98 004D4918 A077050C */  jal        GetCarPitch__11CAutomobileFv
     /* 3D4A9C 004D491C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D4AA0 004D4920 B801A0E7 */  swc1       $f0, 0x1B8($sp)
     /* 3D4AA4 004D4924 3443023C */  lui        $v0, (0x43340000 >> 16)
@@ -1170,10 +1170,10 @@ glabel func_004D4470
     /* 3D5670 004D54F0 03004010 */  beqz       $v0, .L004D5500
     /* 3D5674 004D54F4 00000000 */   nop
     /* 3D5678 004D54F8 03000010 */  b          .L004D5508
-    /* 3D567C 004D54FC 640380A3 */   sb        $zero, %gp_rel(D_0066B554)($gp)
+    /* 3D567C 004D54FC 640380A3 */   sb        $zero, %gp_rel(bArea51SamSiteDisabled__7CObject)($gp)
   .L004D5500:
     /* 3D5680 004D5500 01000224 */  addiu      $v0, $zero, 0x1
-    /* 3D5684 004D5504 640382A3 */  sb         $v0, %gp_rel(D_0066B554)($gp)
+    /* 3D5684 004D5504 640382A3 */  sb         $v0, %gp_rel(bArea51SamSiteDisabled__7CObject)($gp)
   .L004D5508:
     /* 3D5688 004D5508 15030010 */  b          .L004D6160
     /* 3D568C 004D550C 2D100000 */   daddu     $v0, $zero, $zero

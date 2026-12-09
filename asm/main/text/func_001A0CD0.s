@@ -81,7 +81,7 @@ glabel func_001A0CD0
     /* A0F44 001A0DC4 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* A0F48 001A0DC8 2D202002 */  daddu      $a0, $s1, $zero
     /* A0F4C 001A0DCC 00608244 */  mtc1       $v0, $f12
-    /* A0F50 001A0DD0 D09F060C */  jal        func_001A7F40
+    /* A0F50 001A0DD0 D09F060C */  jal        HandlePlayerBreath__10CPlayerPedFbf
     /* A0F54 001A0DD4 2D280000 */   daddu     $a1, $zero, $zero
   .L001A0DD8:
     /* A0F58 001A0DD8 B804268E */  lw         $a2, 0x4B8($s1)

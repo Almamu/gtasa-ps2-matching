@@ -1016,7 +1016,7 @@ glabel func_0049D820
     /* 39E838 0049E6B8 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 39E83C 0049E6BC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39E840 0049E6C0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 39E844 0049E6C4 7C77050C */  jal        func_0015DDF0
+    /* 39E844 0049E6C4 7C77050C */  jal        GetCarRoll__11CAutomobileFv
     /* 39E848 0049E6C8 2D200002 */   daddu     $a0, $s0, $zero
     /* 39E84C 0049E6CC 5803A0E7 */  swc1       $f0, 0x358($sp)
     /* 39E850 0049E6D0 7000013C */  lui        $at, %hi(ScriptParams)

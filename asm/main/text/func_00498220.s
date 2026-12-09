@@ -191,7 +191,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 398638 004984B8 00000000 */   nop
     /* 39863C 004984BC 00000000 */  nop
   .L004984C0:
-    /* 398640 004984C0 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 398640 004984C0 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 398644 004984C4 01181646 */  sub.s      $f0, $f3, $f22
     /* 398648 004984C8 36000146 */  c.le.s     $f0, $f1
     /* 39864C 004984CC 04000145 */  bc1t       .L004984E0
@@ -289,7 +289,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3987A0 00498620 3B000010 */  b          .L00498710
     /* 3987A4 00498624 2D100000 */   daddu     $v0, $zero, $zero
   .L00498628:
-    /* 3987A8 00498628 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 3987A8 00498628 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 3987AC 0049862C 01181646 */  sub.s      $f0, $f3, $f22
     /* 3987B0 00498630 36000146 */  c.le.s     $f0, $f1
     /* 3987B4 00498634 04000145 */  bc1t       .L00498648

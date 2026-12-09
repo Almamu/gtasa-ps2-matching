@@ -36,7 +36,7 @@ glabel PickNextNodeToChaseCar__8CCarCtrlFP8CVehiclefffP8CVehicle
     /* CEC3C 001CEABC 66048294 */  lhu        $v0, 0x466($a0)
     /* CEC40 001CEAC0 03004010 */  beqz       $v0, .L001CEAD0
     /* CEC44 001CEAC4 06750046 */   mov.s     $f20, $f14
-    /* CEC48 001CEAC8 CC40150C */  jal        func_00550330
+    /* CEC48 001CEAC8 CC40150C */  jal        srand
     /* CEC4C 001CEACC FFFF4430 */   andi      $a0, $v0, 0xFFFF
   .L001CEAD0:
     /* CEC50 001CEAD0 98036296 */  lhu        $v0, 0x398($s3)

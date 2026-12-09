@@ -24,7 +24,7 @@ glabel func_0044FC20
     /* 34FDCC 0044FC4C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 34FDD0 0044FC50 6005A28C */  lw         $v0, 0x560($a1)
     /* 34FDD4 0044FC54 08004234 */  ori        $v0, $v0, 0x8
-    /* 34FDD8 0044FC58 5C3D110C */  jal        func_0044F570
+    /* 34FDD8 0044FC58 5C3D110C */  jal        HasCircledTarget__15CTaskSimpleGoToFP4CPed
     /* 34FDDC 0044FC5C 6005A2AC */   sw        $v0, 0x560($a1)
     /* 34FDE0 0044FC60 0F004010 */  beqz       $v0, .L0044FCA0
     /* 34FDE4 0044FC64 00000000 */   nop
@@ -456,7 +456,7 @@ glabel func_0044FC20
     /* 350420 004502A0 1C0082A2 */  sb         $v0, 0x1C($s4)
     /* 350424 004502A4 2D286002 */  daddu      $a1, $s3, $zero
   .L004502A8:
-    /* 350428 004502A8 B83D110C */  jal        func_0044F6E0
+    /* 350428 004502A8 B83D110C */  jal        SetUpIK__15CTaskSimpleGoToFP4CPed
     /* 35042C 004502AC 2D208002 */   daddu     $a0, $s4, $zero
     /* 350430 004502B0 20008592 */  lbu        $a1, 0x20($s4)
     /* 350434 004502B4 01000230 */  andi       $v0, $zero, 0x1

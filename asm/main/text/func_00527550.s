@@ -599,7 +599,7 @@ glabel func_00527550
     /* 427F2C 00527DAC 90508424 */  addiu      $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
     /* 427F30 00527DB0 0000C2E4 */  swc1       $f2, 0x0($a2)
     /* 427F34 00527DB4 0400C1E4 */  swc1       $f1, 0x4($a2)
-    /* 427F38 00527DB8 E042130C */  jal        func_004D0B80
+    /* 427F38 00527DB8 E042130C */  jal        IsObjectWithinBrainActivationRange__17CScriptsForBrainsFP7CObjectRC7CVector
     /* 427F3C 00527DBC 0800C0E4 */   swc1      $f0, 0x8($a2)
     /* 427F40 00527DC0 03004010 */  beqz       $v0, .L00527DD0
     /* 427F44 00527DC4 00000000 */   nop
@@ -2071,7 +2071,7 @@ glabel func_00527550
     /* 429438 005292B8 2D380002 */  daddu      $a3, $s0, $zero
     /* 42943C 005292BC 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 429440 005292C0 C001A527 */  addiu      $a1, $sp, 0x1C0
-    /* 429444 005292C4 5C14120C */  jal        func_00485170
+    /* 429444 005292C4 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 429448 005292C8 B001A627 */   addiu     $a2, $sp, 0x1B0
     /* 42944C 005292CC 4A010010 */  b          .L005297F8
     /* 429450 005292D0 2D100000 */   daddu     $v0, $zero, $zero

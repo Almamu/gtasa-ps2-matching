@@ -123,7 +123,7 @@ glabel ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlin
     /* 22E850 0032E6D0 050860A2 */  sb         $zero, 0x805($s3)
     /* 22E854 0032E6D4 00000000 */  nop
   .L0032E6D8:
-    /* 22E858 0032E6D8 B468060C */  jal        func_0019A2D0
+    /* 22E858 0032E6D8 B468060C */  jal        GetBikeRidingSkill__4CPedFv
     /* 22E85C 0032E6DC 2D208002 */   daddu     $a0, $s4, $zero
     /* 22E860 0032E6E0 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 22E864 0032E6E4 993E023C */  lui        $v0, (0x3E99999A >> 16)
@@ -242,7 +242,7 @@ glabel ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlin
     /* 22EA18 0032E898 34B00046 */  c.lt.s     $f22, $f0
     /* 22EA1C 0032E89C AA000045 */  bc1f       .L0032EB48
     /* 22EA20 0032E8A0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 22EA24 0032E8A4 B468060C */  jal        func_0019A2D0
+    /* 22EA24 0032E8A4 B468060C */  jal        GetBikeRidingSkill__4CPedFv
     /* 22EA28 0032E8A8 00000000 */   nop
     /* 22EA2C 0032E8AC 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 22EA30 0032E8B0 6040023C */  lui        $v0, (0x40600000 >> 16)

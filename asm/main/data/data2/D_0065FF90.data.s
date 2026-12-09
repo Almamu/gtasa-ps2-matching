@@ -9,7 +9,7 @@ nonmatching __vt__29CTaskComplexLeaveCarAndWander
 dlabel __vt__29CTaskComplexLeaveCarAndWander
     /* 560110 0065FF90 00000000 */ .word 0x00000000
     /* 560114 0065FF94 00000000 */ .word 0x00000000
-    /* 560118 0065FF98 10E24200 */ .word func_0042E210
+    /* 560118 0065FF98 10E24200 */ .word __dt__29CTaskComplexLeaveCarAndWanderFv
     /* 56011C 0065FF9C 30384300 */ .word func_00433830
     /* 560120 0065FFA0 70B02B00 */ .word func_002BB070
     /* 560124 0065FFA4 80B02B00 */ .word func_002BB080

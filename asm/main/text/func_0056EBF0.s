@@ -58,7 +58,7 @@ glabel func_0056EBF0
   .L0056EC98:
     /* 46EE18 0056EC98 ACA8150C */  jal        SetPosition__8CAESoundF7CVector
     /* 46EE1C 0056EC9C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 46EE20 0056ECA0 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 46EE20 0056ECA0 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 46EE24 0056ECA4 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 46EE28 0056ECA8 00008344 */  mtc1       $v1, $f0
     /* 46EE2C 0056ECAC 00000000 */  nop

@@ -84,11 +84,6 @@ RwBool CCarFXRenderer::IsCCPCPipelineAttached(RpAtomic *pAtomic)
     return FALSE;
 }
 
-void CCarFXRenderer::SetFxEnvMapLightMult(float m)
-{
-    CCustomCarEnvMapPipeline::SetEnvMapLightingMult(m);
-}
-
 float CCarFXRenderer::GetFxEnvMapLightMult()
 {
     return CCustomCarEnvMapPipeline::GetEnvMapLightingMult();

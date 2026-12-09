@@ -112,7 +112,7 @@ glabel func_0047B2F0
     /* 37B5E0 0047B460 05004010 */  beqz       $v0, .L0047B478
     /* 37B5E4 0047B464 7000A427 */   addiu     $a0, $sp, 0x70
     /* 37B5E8 0047B468 02000524 */  addiu      $a1, $zero, 0x2
-    /* 37B5EC 0047B46C 28E4110C */  jal        func_004790A0
+    /* 37B5EC 0047B46C 28E4110C */  jal        ScanForEntitiesInRange__14CEntityScannerFiRC4CPed
     /* 37B5F0 0047B470 2D306002 */   daddu     $a2, $s3, $zero
     /* 37B5F4 0047B474 00000000 */  nop
   .L0047B478:

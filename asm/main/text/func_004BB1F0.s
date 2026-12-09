@@ -179,7 +179,7 @@ glabel func_004BB1F0
     /* 3BB5E8 004BB468 3B000010 */  b          .L004BB558
     /* 3BB5EC 004BB46C 2D100000 */   daddu     $v0, $zero, $zero
   .L004BB470:
-    /* 3BB5F0 004BB470 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 3BB5F0 004BB470 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 3BB5F4 004BB474 01200346 */  sub.s      $f0, $f4, $f3
     /* 3BB5F8 004BB478 36000146 */  c.le.s     $f0, $f1
     /* 3BB5FC 004BB47C 04000145 */  bc1t       .L004BB490
@@ -281,7 +281,7 @@ glabel func_004BB1F0
     /* 3BB760 004BB5E0 00000000 */   nop
     /* 3BB764 004BB5E4 00000000 */  nop
   .L004BB5E8:
-    /* 3BB768 004BB5E8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 3BB768 004BB5E8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 3BB76C 004BB5EC 01200346 */  sub.s      $f0, $f4, $f3
     /* 3BB770 004BB5F0 36000146 */  c.le.s     $f0, $f1
     /* 3BB774 004BB5F4 04000145 */  bc1t       .L004BB608
@@ -411,7 +411,7 @@ glabel func_004BB1F0
     /* 3BB93C 004BB7BC 00000D46 */  add.s      $f0, $f0, $f13
     /* 3BB940 004BB7C0 05000B24 */  addiu      $t3, $zero, 0x5
     /* 3BB944 004BB7C4 0001A0E7 */  swc1       $f0, 0x100($sp)
-    /* 3BB948 004BB7C8 04DE0B0C */  jal        func_002F7810
+    /* 3BB948 004BB7C8 04DE0B0C */  jal        PlaceMarkerCone__10C3dMarkersFUiR7CVectorfUcUcUcUcUsfsUc
     /* 3BB94C 004BB7CC 0000A0FF */   sd        $zero, 0x0($sp)
   .L004BB7D0:
     /* 3BB950 004BB7D0 0400528E */  lw         $s2, 0x4($s2)

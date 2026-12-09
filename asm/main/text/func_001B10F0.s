@@ -311,7 +311,7 @@ glabel Init__7CObjectFv
     /* B16FC 001B157C A8C38297 */  lhu        $v0, %gp_rel(miLamppost3)($gp)
     /* B1700 001B1580 11006210 */  beq        $v1, $v0, .L001B15C8
     /* B1704 001B1584 00000000 */   nop
-    /* B1708 001B1588 ACC38297 */  lhu        $v0, %gp_rel(D_0066759C)($gp)
+    /* B1708 001B1588 ACC38297 */  lhu        $v0, %gp_rel(miDoublestreetlight1)($gp)
     /* B170C 001B158C 0E006210 */  beq        $v1, $v0, .L001B15C8
     /* B1710 001B1590 00000000 */   nop
     /* B1714 001B1594 8CC38297 */  lhu        $v0, %gp_rel(MI_TRAFFICLIGHTS_TWOVERTICAL)($gp)

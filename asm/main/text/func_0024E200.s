@@ -139,7 +139,7 @@ glabel func_0024E200
     /* 14E568 0024E3E8 01100046 */  sub.s      $f0, $f2, $f0
     /* 14E56C 0024E3EC 4C0000E6 */  swc1       $f0, 0x4C($s0)
   .L0024E3F0:
-    /* 14E570 0024E3F0 8837090C */  jal        func_0024DE20
+    /* 14E570 0024E3F0 8837090C */  jal        ApplyAirResistance__9CPhysicalFv
     /* 14E574 0024E3F4 2D200002 */   daddu     $a0, $s0, $zero
   .L0024E3F8:
     /* 14E578 0024E3F8 1000BFDF */  ld         $ra, 0x10($sp)

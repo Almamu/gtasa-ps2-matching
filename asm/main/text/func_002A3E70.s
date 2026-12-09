@@ -40,9 +40,9 @@ glabel GenerateLightsAffectingObject__12CPointLightsFPC7CVectorPfP7CEntity
     /* 1A4054 002A3ED4 04000224 */   addiu     $v0, $zero, 0x4
     /* 1A4058 002A3ED8 2D018210 */  beq        $a0, $v0, .L002A4390
     /* 1A405C 002A3EDC 00000000 */   nop
-    /* 1A4060 002A3EE0 7C00023C */  lui        $v0, %hi(D_007C1C10)
+    /* 1A4060 002A3EE0 7C00023C */  lui        $v0, %hi(aLights__12CPointLights)
     /* 1A4064 002A3EE4 7C00033C */  lui        $v1, %hi(D_007C1C28)
-    /* 1A4068 002A3EE8 101C4224 */  addiu      $v0, $v0, %lo(D_007C1C10)
+    /* 1A4068 002A3EE8 101C4224 */  addiu      $v0, $v0, %lo(aLights__12CPointLights)
     /* 1A406C 002A3EEC 281C6324 */  addiu      $v1, $v1, %lo(D_007C1C28)
     /* 1A4070 002A3EF0 21104500 */  addu       $v0, $v0, $a1
     /* 1A4074 002A3EF4 21186500 */  addu       $v1, $v1, $a1
@@ -343,7 +343,7 @@ glabel GenerateLightsAffectingObject__12CPointLightsFPC7CVectorPfP7CEntity
     /* 1A44FC 002A437C FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 1A4500 002A4380 24482801 */  and        $t1, $t1, $t0
     /* 1A4504 002A4384 00888944 */  mtc1       $t1, $f17
-    /* 1A4508 002A4388 E845040C */  jal        func_001117A0
+    /* 1A4508 002A4388 E845040C */  jal        AddAnExtraDirectionalLight__FP7RpWorldffffff
     /* 1A450C 002A438C 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
   .L002A4390:
     /* 1A4510 002A4390 01000226 */  addiu      $v0, $s0, 0x1
@@ -351,7 +351,7 @@ glabel GenerateLightsAffectingObject__12CPointLightsFPC7CVectorPfP7CEntity
     /* 1A4518 002A4398 3F841000 */  dsra32     $s0, $s0, 16
     /* 1A451C 002A439C 00000000 */  nop
   .L002A43A0:
-    /* 1A4520 002A43A0 F00A828F */  lw         $v0, %gp_rel(D_0066BCE0)($gp)
+    /* 1A4520 002A43A0 F00A828F */  lw         $v0, %gp_rel(NumLights__12CPointLights)($gp)
     /* 1A4524 002A43A4 3C1C1000 */  dsll32     $v1, $s0, 16
     /* 1A4528 002A43A8 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 1A452C 002A43AC 2A106200 */  slt        $v0, $v1, $v0

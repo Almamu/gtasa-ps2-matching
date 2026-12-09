@@ -203,7 +203,7 @@ glabel func_001D9E90
     /* DA2F8 001DA178 2D404002 */  daddu      $t0, $s2, $zero
     /* DA2FC 001DA17C 2D482002 */  daddu      $t1, $s1, $zero
     /* DA300 001DA180 2D20A002 */  daddu      $a0, $s5, $zero
-    /* DA304 001DA184 E861070C */  jal        func_001D87A0
+    /* DA304 001DA184 E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* DA308 001DA188 2D280000 */   daddu     $a1, $zero, $zero
     /* DA30C 001DA18C D803A392 */  lbu        $v1, 0x3D8($s5)
     /* DA310 001DA190 08006128 */  slti       $at, $v1, 0x8

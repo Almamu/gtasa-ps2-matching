@@ -174,7 +174,7 @@ glabel func_0026A740
     /* 16AB1C 0026A99C 00040A24 */  addiu      $t2, $zero, 0x400
     /* 16AB20 0026A9A0 05000B24 */  addiu      $t3, $zero, 0x5
     /* 16AB24 0026A9A4 00140300 */  sll        $v0, $v1, 16
-    /* 16AB28 0026A9A8 04DE0B0C */  jal        func_002F7810
+    /* 16AB28 0026A9A8 04DE0B0C */  jal        PlaceMarkerCone__10C3dMarkersFUiR7CVectorfUcUcUcUcUsfsUc
     /* 16AB2C 0026A9AC 25202202 */   or        $a0, $s1, $v0
     /* 16AB30 0026A9B0 A7000010 */  b          .L0026AC50
     /* 16AB34 0026A9B4 00000000 */   nop
@@ -244,7 +244,7 @@ glabel func_0026A740
     /* 16AC14 0026AA94 94898CC7 */  lwc1       $f12, %gp_rel(D_00663B84)($gp)
     /* 16AC18 0026AA98 C08A8DC7 */  lwc1       $f13, %gp_rel(D_00663CB0)($gp)
     /* 16AC1C 0026AA9C 00140200 */  sll        $v0, $v0, 16
-    /* 16AC20 0026AAA0 04DE0B0C */  jal        func_002F7810
+    /* 16AC20 0026AAA0 04DE0B0C */  jal        PlaceMarkerCone__10C3dMarkersFUiR7CVectorfUcUcUcUcUsfsUc
     /* 16AC24 0026AAA4 25202202 */   or        $a0, $s1, $v0
     /* 16AC28 0026AAA8 69000010 */  b          .L0026AC50
     /* 16AC2C 0026AAAC 00000000 */   nop
@@ -358,7 +358,7 @@ glabel func_0026A740
     /* 16ADBC 0026AC3C 00040A24 */  addiu      $t2, $zero, 0x400
     /* 16ADC0 0026AC40 05000B24 */  addiu      $t3, $zero, 0x5
     /* 16ADC4 0026AC44 00140300 */  sll        $v0, $v1, 16
-    /* 16ADC8 0026AC48 04DE0B0C */  jal        func_002F7810
+    /* 16ADC8 0026AC48 04DE0B0C */  jal        PlaceMarkerCone__10C3dMarkersFUiR7CVectorfUcUcUcUcUsfsUc
     /* 16ADCC 0026AC4C 25202202 */   or        $a0, $s1, $v0
   jlabel .L0026AC50
     /* 16ADD0 0026AC50 01003126 */  addiu      $s1, $s1, 0x1

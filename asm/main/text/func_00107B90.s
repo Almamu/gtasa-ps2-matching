@@ -20,7 +20,7 @@ glabel AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
     /* 7D2C 00107BAC 2D888000 */  daddu      $s1, $a0, $zero
     /* 7D30 00107BB0 BC00828F */  lw         $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 7D34 00107BB4 2D28C000 */  daddu      $a1, $a2, $zero
-    /* 7D38 00107BB8 202E040C */  jal        func_0010B880
+    /* 7D38 00107BB8 202E040C */  jal        CopyAnimation__20CAnimBlendAssocGroupFUi
     /* 7D3C 00107BBC 21204300 */   addu      $a0, $v0, $v1
     /* 7D40 00107BC0 C800838F */  lw         $v1, %gp_rel(ClumpOffset)($gp)
     /* 7D44 00107BC4 2D804000 */  daddu      $s0, $v0, $zero

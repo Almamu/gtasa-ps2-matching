@@ -465,20 +465,19 @@ void CCarGenerator::Setup(const float ix, const float iy, const float iz, const 
     else
         car_remap2 = CARGEN_NO_REMAP;
 
+    bHighPriority = high_priority;  // the PS2's order (295e18)
+    bIgnorePopulationLimit = ignore_population_limit;
     ChanceOfCarAlarm = alarm_likelihood;
     ChanceOfCarLocked = locked_likelihood;
     MinDelay = imin_delay;
-    bPlayerHasAlreadyOwnedCar = false;
-    bHighPriority = high_priority;
     MaxDelay = imax_delay;
-    bIgnorePopulationLimit = ignore_population_limit;
+    bPlayerHasAlreadyOwnedCar = false;
 
     LatestCarID = -1;
 
     NextGen = CTimer::GetTimeInMilliseconds() + 1;
-    bWaitUntilFarFromPlayer = false;
-
     GenerateCount = 0;
+    bWaitUntilFarFromPlayer = false;
 
     m_level = level;
     m_used = true;

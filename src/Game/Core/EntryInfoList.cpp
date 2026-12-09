@@ -1,3 +1,4 @@
+#pragma auto_inline on  // the PS2's file was compiled with auto-inlining (CEntryInfoList::Flush)
 #include "EntryInfoNode.h"
 #include "EntryInfoList.h"
 #include "Pools.h"

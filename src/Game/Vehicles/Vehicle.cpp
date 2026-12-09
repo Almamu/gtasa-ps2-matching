@@ -941,8 +941,8 @@ void CVehicle::SetModelIndex(uint32 index)
     switch (GetModelIndex())
     {
     case MODEL_RCBANDIT:
+    case MODEL_RCRAIDER:  // ahead of MODEL_RCBARON on the PS2 (168c8c compares them the other way round)
     case MODEL_RCBARON:
-    case MODEL_RCRAIDER:
     case MODEL_RCGOBLIN:
     case MODEL_RCTIGER:
         m_nVehicleFlags.bIsRCVehicle = true;
@@ -954,8 +954,8 @@ void CVehicle::SetModelIndex(uint32 index)
 
     switch (GetModelIndex())
     {
+    case MODEL_STUNT:  // ahead of MODEL_RUSTLER: the PS2 compares it last (168d1c)
     case MODEL_RUSTLER:
-    case MODEL_STUNT:
         m_SelectedWeapon = SELECTEDWEAPON_GUNS;
         break;
     case MODEL_BEAGLE:
@@ -1481,7 +1481,7 @@ Bool8 CVehicle::CanVehicleBeDamaged(CEntity *pInflictor, eWeaponType WeaponUsed,
         return false;
 
     *pBeingShotAt = false;
-    if (!CanPhysicalBeDamaged(WeaponUsed, pBeingShotAt))
+    if (CanPhysicalBeDamaged(WeaponUsed, pBeingShotAt) == FALSE)  // its byte masked on the PS2 (16a414)
         return false;
 
     if (*pBeingShotAt && GetStatus() == STATUS_PLAYER && m_nHealth < VEHICLE_HEALTH_ON_FIRE)
@@ -6769,15 +6769,16 @@ void CVehicle::DoHeadLightReflectionSingle(CMatrix &matVehicle, bool8 isRight)
     lightDepth = lightWidth * 2.0f;
     lightShift = lightDepth + 1.0f;
 
-    groundPos.x += (lightPos.y + lightShift) * frontX;
-    groundPos.y += (lightPos.y + lightShift) * frontY;
+    // the PS2's operands the other way round (17cfb8, 17cfec), as in DoHeadLightReflectionTwin
+    groundPos.x += (lightShift + lightPos.y) * frontX;
+    groundPos.y += (lightShift + lightPos.y) * frontY;
     groundPos.z += 2.0f;
     groundPos.x += lightPos.x * rightX;
     groundPos.y += lightPos.x * rightY;
 
     CShadows::StoreCarLightShadow(this, (uintptr_t)this + VEHICLE_HEADLIGHT_SHADOW_ID_OFFSET, pTexture, &groundPos,
-                                  frontX * lightDepth,
-                                  frontY * lightDepth, frontY * lightWidth, -lightWidth * frontX, 45, 45, 45, 7.0f);
+                                  lightDepth * frontX,
+                                  lightDepth * frontY, lightWidth * frontY, -lightWidth * frontX, 45, 45, 45, 7.0f);
 }
 
 void CVehicle::DoHeadLightReflectionTwin(CMatrix &matVehicle)
@@ -6796,13 +6797,14 @@ void CVehicle::DoHeadLightReflectionTwin(CMatrix &matVehicle)
     float lightWidth = lightPosFront.x * 4.0f, lightDepth = lightWidth * 2.0f, lightShift = lightDepth + 1.0f;
     RwTexture *pTexture = gpShadowHeadLightsTex;
 
-    groundPos.x += (lightPosFront.y + lightShift) * frontX;
-    groundPos.y += (lightPosFront.y + lightShift) * frontY;
+    // the PS2's operands the other way round (17d0f0, 17d118)
+    groundPos.x += (lightShift + lightPosFront.y) * frontX;
+    groundPos.y += (lightShift + lightPosFront.y) * frontY;
     groundPos.z += 2.0f;
 
     CShadows::StoreCarLightShadow(this, (uintptr_t)this + VEHICLE_HEADLIGHT_SHADOW_ID_OFFSET, pTexture, &groundPos,
-                                  frontX * lightDepth,
-                                  frontY * lightDepth, lightWidth * frontY, -lightWidth * frontX, 45, 45, 45, 7.0f);
+                                  lightDepth * frontX,
+                                  lightDepth * frontY, lightWidth * frontY, -lightWidth * frontX, 45, 45, 45, 7.0f);
 }
 
 void CVehicle::DoHeadLightReflection(CMatrix &matVehicle, uint32 nLightFlags, bool8 doLeft, bool8 doRight)
@@ -6843,19 +6845,19 @@ bool8 CVehicle::DoTailLightEffect(int32 lightId, CMatrix &matVehicle, bool8 isRi
 
     CVector lightPos = lightPosLcl;
     if (!isRight)
-        lightPos.x -= lightPos.x * 2.0f;
+        lightPos.x -= 2.0f * lightPosLcl.x;  // the copy's x on the PS2 (17d340), and the id, size and colours in its order
 
     CVector lightToCam = TheCamera.GetPosition() - matVehicle * lightPos;
     float lightToCamDist = lightToCam.NormaliseAndMag();
     float dotProd = DotProduct(lightToCam, -matVehicle.GetForward());
-    uintptr_t lightFxId = (uintptr_t)this + lightId * 2 + isRight + VEHICLE_TAILLIGHT_CORONA_ID_OFFSET;
+    uintptr_t lightFxId = (uintptr_t)this + VEHICLE_TAILLIGHT_CORONA_ID_OFFSET + isRight + lightId * 2;
     if (!forcedOff && dotProd > 0.0f &&
         !(TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_1STPERSON && this == FindPlayerVehicle()))
     {
         int32 colR, colG, colB;
         float lightIntensity = 0.2f + dotProd * 0.5f;
         static float lightSizeMult = 0.2f;
-        float lightSize = (1.0f - lightToCamDist / 150.0f) * lightSizeMult * dotProd;
+        float lightSize = (1.0f - lightToCamDist / 150.0f) * (dotProd * lightSizeMult);
         if (GetVehicleType() == VEHICLE_TYPE_TRAIN && GetModelIndex() != MODEL_TRAM)
         {
             lightIntensity = MIN(1.0f, lightIntensity * 3.0f);
@@ -6879,8 +6881,8 @@ bool8 CVehicle::DoTailLightEffect(int32 lightId, CMatrix &matVehicle, bool8 isRi
         else if (lightsOn)
         {
             colR = 96 * lightIntensity;
-            colG = 0;
             colB = 0;
+            colG = 0;
             isLightOn = true;
         }
         CCoronas::RegisterCorona(lightFxId, this, colR, colG, colB, 128, lightPos, lightSize,

@@ -66,7 +66,7 @@ glabel func_00891AB0
     /* 4200 00891B80 A800A68F */  lw         $a2, 0xA8($sp)
     /* 4204 00891B84 A000ADC7 */  lwc1       $f13, 0xA0($sp)
     /* 4208 00891B88 9800AEC7 */  lwc1       $f14, 0x98($sp)
-    /* 420C 00891B8C A8EB090C */  jal        func_0027AEA0
+    /* 420C 00891B8C A8EB090C */  jal        AddOne__10CTimeCycleFR4CBoxsifff
     /* 4210 00891B90 4000A427 */   addiu     $a0, $sp, 0x40
     /* 4214 00891B94 3000BFDF */  ld         $ra, 0x30($sp)
     /* 4218 00891B98 0800E003 */  jr         $ra

@@ -5,6 +5,7 @@
 #include <rpworld.h>
 
 #include "../Core/dma.h"
+#include "MBR/CustomCarEnvMapPipeline.h"
 
 class CVehicleModelInfo;
 
@@ -22,7 +23,9 @@ public:
     static RpAtomic *CustomCarPipeAtomicSetup(RpAtomic *pAtomic);
     static RwBool IsCCPCPipelineAttached(RpAtomic *pAtomic);
     static RpAtomic *SetCustomFXAtomicRenderPipelinesVMICB(RpAtomic *pAtomic, void *pData);
-    static void SetFxEnvMapLightMult(float m);
+    // inline on the PS2: CRenderer::SetupVehiclePedLights stores the multiplier itself (0x2704e4), and the game has no
+    // out-of-line copy
+    static void SetFxEnvMapLightMult(float m) { CCustomCarEnvMapPipeline::SetEnvMapLightingMult(m); }
     static float GetFxEnvMapLightMult();
     static RwBool InitialiseDirtTexture();
     static void RemapDirt(CVehicleModelInfo *pModelInfo, UInt32 dirtLevel);

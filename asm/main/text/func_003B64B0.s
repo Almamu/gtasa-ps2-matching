@@ -80,7 +80,7 @@ glabel func_003B64B0
     /* 2B6738 003B65B8 42080546 */  mul.s      $f1, $f1, $f5
     /* 2B673C 003B65BC 02000146 */  mul.s      $f0, $f0, $f1
     /* 2B6740 003B65C0 7400A0E7 */  swc1       $f0, 0x74($sp)
-    /* 2B6744 003B65C4 909A84C7 */  lwc1       $f4, %gp_rel(D_00664C80)($gp)
+    /* 2B6744 003B65C4 909A84C7 */  lwc1       $f4, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 2B6748 003B65C8 00008244 */  mtc1       $v0, $f0
     /* 2B674C 003B65CC 00188444 */  mtc1       $a0, $f3
     /* 2B6750 003B65D0 7000A2C7 */  lwc1       $f2, 0x70($sp)

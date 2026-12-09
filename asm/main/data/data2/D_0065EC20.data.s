@@ -19,7 +19,7 @@ dlabel __vt__20CTaskComplexRoadRage
     /* 55EDC4 0065EC44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EDC8 0065EC48 D04C4100 */ .word func_00414CD0
     /* 55EDCC 0065EC4C 004B4100 */ .word func_00414B00
-    /* 55EDD0 0065EC50 B04E4100 */ .word func_00414EB0
+    /* 55EDD0 0065EC50 B04E4100 */ .word ControlSubTask__20CTaskComplexRoadRageFP4CPed
     /* 55EDD4 0065EC54 00000000 */ .word 0x00000000
     /* 55EDD8 0065EC58 00000000 */ .word 0x00000000
     /* 55EDDC 0065EC5C 00000000 */ .word 0x00000000

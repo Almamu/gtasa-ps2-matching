@@ -10,7 +10,7 @@
 nonmatching func_0039B7B0, 0x8
 
 glabel func_0039B7B0
-    /* 29B930 0039B7B0 EC6C0E08 */  j          func_0039B3B0
+    /* 29B930 0039B7B0 EC6C0E08 */  j          nullsub_415__Fv
     /* 29B934 0039B7B4 00000000 */   nop
 endlabel func_0039B7B0
     /* 29B938 0039B7B8 00000000 */  nop

@@ -87,7 +87,7 @@ glabel func_001A4260
     /* A44E8 001A4368 44050046 */  c1         0x544
     /* A44EC 001A436C 5C07248E */  lw         $a0, 0x75C($s1)
     /* A44F0 001A4370 040014C6 */  lwc1       $f20, 0x4($s0)
-    /* A44F4 001A4374 50FC040C */  jal        func_0013F140
+    /* A44F4 001A4374 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* A44F8 001A4378 2D282002 */   daddu     $a1, $s1, $zero
     /* A44FC 001A437C 02A00046 */  mul.s      $f0, $f20, $f0
     /* A4500 001A4380 36A80046 */  c.le.s     $f21, $f0
@@ -652,7 +652,7 @@ glabel func_001A4260
     /* A4CD8 001A4B58 2D206002 */  daddu      $a0, $s3, $zero
     /* A4CDC 001A4B5C 44050046 */  c1         0x544
     /* A4CE0 001A4B60 040014C6 */  lwc1       $f20, 0x4($s0)
-    /* A4CE4 001A4B64 50FC040C */  jal        func_0013F140
+    /* A4CE4 001A4B64 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* A4CE8 001A4B68 2D282002 */   daddu     $a1, $s1, $zero
     /* A4CEC 001A4B6C 02A30046 */  mul.s      $f12, $f20, $f0
     /* A4CF0 001A4B70 34A80C46 */  c.lt.s     $f21, $f12
@@ -715,7 +715,7 @@ glabel func_001A4260
     /* A4DBC 001A4C3C 04006526 */  addiu      $a1, $s3, 0x4
   .L001A4C40:
     /* A4DC0 001A4C40 2D202002 */  daddu      $a0, $s1, $zero
-    /* A4DC4 001A4C44 0497060C */  jal        func_001A5C10
+    /* A4DC4 001A4C44 0497060C */  jal        CanIKReachThisTarget__10CPlayerPedF7CVectorP7CWeaponb
     /* A4DC8 001A4C48 01000724 */   addiu     $a3, $zero, 0x1
     /* A4DCC 001A4C4C 09004010 */  beqz       $v0, .L001A4C74
     /* A4DD0 001A4C50 00000000 */   nop
@@ -782,7 +782,7 @@ glabel func_001A4260
     /* A4EAC 001A4D2C 04006526 */  addiu      $a1, $s3, 0x4
   .L001A4D30:
     /* A4EB0 001A4D30 2D202002 */  daddu      $a0, $s1, $zero
-    /* A4EB4 001A4D34 0497060C */  jal        func_001A5C10
+    /* A4EB4 001A4D34 0497060C */  jal        CanIKReachThisTarget__10CPlayerPedF7CVectorP7CWeaponb
     /* A4EB8 001A4D38 01000724 */   addiu     $a3, $zero, 0x1
     /* A4EBC 001A4D3C 09004010 */  beqz       $v0, .L001A4D64
     /* A4EC0 001A4D40 00000000 */   nop

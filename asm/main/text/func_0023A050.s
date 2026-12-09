@@ -631,7 +631,7 @@ glabel func_0023A050
     /* 13AAC0 0023A940 2D380000 */  daddu      $a3, $zero, $zero
     /* 13AAC4 0023A944 2D400000 */  daddu      $t0, $zero, $zero
     /* 13AAC8 0023A948 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13AACC 0023A94C FC17090C */  jal        func_00245FF0
+    /* 13AACC 0023A94C FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13AAD0 0023A950 2D500000 */   daddu     $t2, $zero, $zero
     /* 13AAD4 0023A954 CC18090C */  jal        func_00246330
     /* 13AAD8 0023A958 00000000 */   nop
@@ -653,7 +653,7 @@ glabel func_0023A050
     /* 13AB14 0023A994 2D380000 */  daddu      $a3, $zero, $zero
     /* 13AB18 0023A998 2D400000 */  daddu      $t0, $zero, $zero
     /* 13AB1C 0023A99C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13AB20 0023A9A0 FC17090C */  jal        func_00245FF0
+    /* 13AB20 0023A9A0 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13AB24 0023A9A4 2D500000 */   daddu     $t2, $zero, $zero
     /* 13AB28 0023A9A8 CC18090C */  jal        func_00246330
     /* 13AB2C 0023A9AC 00000000 */   nop

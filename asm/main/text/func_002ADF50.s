@@ -360,7 +360,7 @@ glabel func_002ADF50
   .L002AE458:
     /* 1AE5D8 002AE458 06B30046 */  mov.s      $f12, $f22
     /* 1AE5DC 002AE45C 21104300 */  addu       $v0, $v0, $v1
-    /* 1AE5E0 002AE460 E0A20A0C */  jal        func_002A8B80
+    /* 1AE5E0 002AE460 E0A20A0C */  jal        SetAlphaFade__5CFontFf
     /* 1AE5E4 002AE464 280B82AF */   sw        $v0, %gp_rel(D_0066BD18)($gp)
     /* 1AE5E8 002AE468 30A30A0C */  jal        func_002A8CC0
     /* 1AE5EC 002AE46C 01000424 */   addiu     $a0, $zero, 0x1
@@ -896,7 +896,7 @@ glabel func_002ADF50
     /* 1AED9C 002AEC1C 7F43023C */  lui        $v0, (0x437F0000 >> 16)
   .L002AEC20:
     /* 1AEDA0 002AEC20 00608244 */  mtc1       $v0, $f12
-    /* 1AEDA4 002AEC24 E0A20A0C */  jal        func_002A8B80
+    /* 1AEDA4 002AEC24 E0A20A0C */  jal        SetAlphaFade__5CFontFf
     /* 1AEDA8 002AEC28 00000000 */   nop
     /* 1AEDAC 002AEC2C 03000010 */  b          .L002AEC3C
     /* 1AEDB0 002AEC30 1000BFDF */   ld        $ra, 0x10($sp)

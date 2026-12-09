@@ -724,7 +724,8 @@ void CIplStore::LoadIpls(CVector posn, bool bLoadScene)
             continue;
         }
 
-        if (pEntity && !pEntity->m_nPhysicalFlags.bCoorsFrozenByScript && !pEntity->m_nPhysicalFlags.bDontLoadCollision)
+        // the PS2 tests bDontLoadCollision first (4dcb0c)
+        if (pEntity && !pEntity->m_nPhysicalFlags.bDontLoadCollision && !pEntity->m_nPhysicalFlags.bCoorsFrozenByScript)
         {
             entityAreaCode = pEntity->GetAreaCode();
             ms_pQuadTree->ForAllMatching(CVector2D(pEntity->GetPosition()), SetIfIplIsRequiredReducedBB);

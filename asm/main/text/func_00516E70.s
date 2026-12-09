@@ -39,7 +39,7 @@ glabel func_00516E70
   .L00516ED4:
     /* 417054 00516ED4 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 417058 00516ED8 9C01A527 */  addiu      $a1, $sp, 0x19C
-    /* 41705C 00516EDC 64F60C0C */  jal        func_0033D990
+    /* 41705C 00516EDC 64F60C0C */  jal        RwCameraClear
     /* 417060 00516EE0 02000624 */   addiu     $a2, $zero, 0x2
     /* 417064 00516EE4 54F60C0C */  jal        func_0033D950
     /* 417068 00516EE8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
@@ -162,7 +162,7 @@ glabel func_00516E70
     /* 41723C 005170BC 8400043C */  lui        $a0, %hi(g_fx)
     /* 417240 005170C0 84EF258C */  lw         $a1, %lo(D_006FEF84)($at)
     /* 417244 005170C4 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 417248 005170C8 9C13120C */  jal        func_00484E70
+    /* 417248 005170C8 9C13120C */  jal        Render__4Fx_cFP8RwCameraUc
     /* 41724C 005170CC 01000624 */   addiu     $a2, $zero, 0x1
     /* 417250 005170D0 8700013C */  lui        $at, %hi(D_0086A200)
     /* 417254 005170D4 0000028E */  lw         $v0, 0x0($s0)

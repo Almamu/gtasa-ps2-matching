@@ -34,7 +34,7 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328BF4 00428A74 00000000 */   nop
     /* 328BF8 00428A78 4C00468E */  lw         $a2, 0x4C($s2)
     /* 328BFC 00428A7C 0800478E */  lw         $a3, 0x8($s2)
-    /* 328C00 00428A80 7407110C */  jal        func_00441DD0
+    /* 328C00 00428A80 7407110C */  jal        IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask
     /* 328C04 00428A84 2D202002 */   daddu     $a0, $s1, $zero
     /* 328C08 00428A88 4D004010 */  beqz       $v0, .L00428BC0
     /* 328C0C 00428A8C 00000000 */   nop
@@ -226,7 +226,7 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328EC8 00428D48 0C00458E */  lw         $a1, 0xC($s2)
     /* 328ECC 00428D4C 4C00468E */  lw         $a2, 0x4C($s2)
     /* 328ED0 00428D50 0800478E */  lw         $a3, 0x8($s2)
-    /* 328ED4 00428D54 7407110C */  jal        func_00441DD0
+    /* 328ED4 00428D54 7407110C */  jal        IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask
     /* 328ED8 00428D58 2D202002 */   daddu     $a0, $s1, $zero
     /* 328EDC 00428D5C 2D004010 */  beqz       $v0, .L00428E14
     /* 328EE0 00428D60 00000000 */   nop

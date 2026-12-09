@@ -21,7 +21,7 @@ glabel func_003EC190
     /* 2EC330 003EC1B0 20000CC6 */  lwc1       $f12, 0x20($s0)
     /* 2EC334 003EC1B4 2800068E */  lw         $a2, 0x28($s0)
     /* 2EC338 003EC1B8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2EC33C 003EC1BC B8AA0F0C */  jal        func_003EAAE0
+    /* 2EC33C 003EC1BC B8AA0F0C */  jal        __ct__27CEventPotentialWalkIntoFireFRC7CVectorfi
     /* 2EC340 003EC1C0 14000526 */   addiu     $a1, $s0, 0x14
     /* 2EC344 003EC1C4 00000000 */  nop
   .L003EC1C8:

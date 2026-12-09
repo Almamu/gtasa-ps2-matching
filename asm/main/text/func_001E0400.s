@@ -123,7 +123,7 @@ glabel func_001E0400
     /* E0710 001E0590 0400A624 */  addiu      $a2, $a1, 0x4
     /* E0714 001E0594 00000000 */  nop
   .L001E0598:
-    /* E0718 001E0598 1881040C */  jal        func_00120460
+    /* E0718 001E0598 1881040C */  jal        DistToMathematicalLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* E071C 001E059C 7000A527 */   addiu     $a1, $sp, 0x70
     /* E0720 001E05A0 E040033C */  lui        $v1, (0x40E00000 >> 16)
     /* E0724 001E05A4 00088344 */  mtc1       $v1, $f1
@@ -221,7 +221,7 @@ glabel func_001E0400
     /* E0888 001E0708 6400A2E7 */  swc1       $f2, 0x64($sp)
     /* E088C 001E070C 6800A0E7 */  swc1       $f0, 0x68($sp)
     /* E0890 001E0710 1400028E */  lw         $v0, 0x14($s0)
-    /* E0894 001E0714 88C0040C */  jal        func_00130220
+    /* E0894 001E0714 88C0040C */  jal        AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity
     /* E0898 001E0718 10004724 */   addiu     $a3, $v0, 0x10
     /* E089C 001E071C 00000000 */  nop
   .L001E0720:

@@ -249,7 +249,7 @@ glabel func_001DF210
   .L001DF550:
     /* DF6D0 001DF550 2D200002 */  daddu      $a0, $s0, $zero
     /* DF6D4 001DF554 B0090CC6 */  lwc1       $f12, 0x9B0($s0)
-    /* DF6D8 001DF558 9879070C */  jal        func_001DE660
+    /* DF6D8 001DF558 9879070C */  jal        FlyAIHeliToTarget_FixedOrientation__8CCarCtrlFP5CHelif7CVectorb
     /* DF6DC 001DF55C 01000624 */   addiu     $a2, $zero, 0x1
     /* DF6E0 001DF560 05000010 */  b          .L001DF578
     /* DF6E4 001DF564 00000000 */   nop

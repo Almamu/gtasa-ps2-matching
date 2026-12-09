@@ -19,6 +19,6 @@ dlabel __vt__30CTaskComplexInvestigateDeadPed
     /* 561C04 00661A84 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561C08 00661A88 40684700 */ .word CreateNextSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
     /* 561C0C 00661A8C 106A4700 */ .word CreateFirstSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
-    /* 561C10 00661A90 C06A4700 */ .word func_00476AC0
+    /* 561C10 00661A90 C06A4700 */ .word ControlSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
     /* 561C14 00661A94 00000000 */ .word 0x00000000
 enddlabel __vt__30CTaskComplexInvestigateDeadPed

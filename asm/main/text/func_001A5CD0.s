@@ -300,7 +300,7 @@ glabel func_001A5CD0
     /* A6270 001A60F0 D0074224 */  addiu      $v0, $v0, 0x7D0
     /* A6274 001A60F4 C40382AC */  sw         $v0, 0x3C4($a0)
   .L001A60F8:
-    /* A6278 001A60F8 6017070C */  jal        func_001C5D80
+    /* A6278 001A60F8 6017070C */  jal        PossiblyRemoveVehicle__8CCarCtrlFP8CVehicle
     /* A627C 001A60FC 00000000 */   nop
   .L001A6100:
     /* A6280 001A6100 01005226 */  addiu      $s2, $s2, 0x1

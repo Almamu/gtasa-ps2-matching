@@ -43,7 +43,7 @@ glabel func_00242B90
     /* 142D88 00242C08 6000053C */  lui        $a1, %hi(D_005FA288)
     /* 142D8C 00242C0C 70A28424 */  addiu      $a0, $a0, %lo(D_005FA270)
     /* 142D90 00242C10 88A2A524 */  addiu      $a1, $a1, %lo(D_005FA288)
-    /* 142D94 00242C14 B419090C */  jal        func_002466D0
+    /* 142D94 00242C14 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 142D98 00242C18 2D300000 */   daddu     $a2, $zero, $zero
     /* 142D9C 00242C1C 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 142DA0 00242C20 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)

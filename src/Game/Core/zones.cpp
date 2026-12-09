@@ -245,15 +245,16 @@ float CTheZones::Calc2DDistanceBetween2Zones(CZone *pZone1, CZone *pZone2)
 {
     float DistanceX = 0.0f, DistanceY = 0.0f;
 
+    // added to the zeroes on the PS2 (2949a8: add.s)
     if (pZone1->x1 > pZone2->x2)
-        DistanceX = pZone1->x1 - pZone2->x2;
+        DistanceX += pZone1->x1 - pZone2->x2;
     else if (pZone1->x2 < pZone2->x1)
-        DistanceX = pZone2->x1 - pZone1->x2;
+        DistanceX += pZone2->x1 - pZone1->x2;
 
     if (pZone1->y1 > pZone2->y2)
-        DistanceY = pZone1->y1 - pZone2->y2;
+        DistanceY += pZone1->y1 - pZone2->y2;
     else if (pZone1->y2 < pZone2->y1)
-        DistanceY = pZone2->y1 - pZone1->y2;
+        DistanceY += pZone2->y1 - pZone1->y2;
 
     return CMaths::Sqrt(DistanceX * DistanceX + DistanceY * DistanceY);
 }

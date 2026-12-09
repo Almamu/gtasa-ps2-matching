@@ -604,7 +604,7 @@ glabel func_001F38F0
     /* F432C 001F41AC 78010424 */   addiu     $a0, $zero, 0x178
     /* F4330 001F41B0 05004010 */  beqz       $v0, .L001F41C8
     /* F4334 001F41B4 00000000 */   nop
-    /* F4338 001F41B8 08C48597 */  lhu        $a1, %gp_rel(D_006675F8)($gp)
+    /* F4338 001F41B8 08C48597 */  lhu        $a1, %gp_rel(MI_ROADBLOCKFUCKEDCAR1)($gp)
     /* F433C 001F41BC 2D204000 */  daddu      $a0, $v0, $zero
     /* F4340 001F41C0 D0C2060C */  jal        __ct__7CObjectFib
     /* F4344 001F41C4 01000624 */   addiu     $a2, $zero, 0x1
@@ -786,7 +786,7 @@ glabel func_001F38F0
     /* F45E0 001F4460 00000000 */  nop
     /* F45E4 001F4464 06004014 */  bnez       $v0, .L001F4480
     /* F45E8 001F4468 2D200002 */   daddu     $a0, $s0, $zero
-    /* F45EC 001F446C 7C22050C */  jal        func_001489F0
+    /* F45EC 001F446C 7C22050C */  jal        SetTotalDamage__11CAutomobileFb
     /* F45F0 001F4470 01000524 */   addiu     $a1, $zero, 0x1
     /* F45F4 001F4474 22000010 */  b          .L001F4500
     /* F45F8 001F4478 00000000 */   nop
@@ -988,7 +988,7 @@ glabel func_001F38F0
     /* F48D0 001F4750 00000000 */   nop
     /* F48D4 001F4754 1E018016 */  bnez       $s4, .L001F4BD0
     /* F48D8 001F4758 00000000 */   nop
-    /* F48DC 001F475C 04C49197 */  lhu        $s1, %gp_rel(D_006675F4)($gp)
+    /* F48DC 001F475C 04C49197 */  lhu        $s1, %gp_rel(MI_ROADWORKBARRIER1)($gp)
     /* F48E0 001F4760 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* F48E4 001F4764 00008244 */  mtc1       $v0, $f0
     /* F48E8 001F4768 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)

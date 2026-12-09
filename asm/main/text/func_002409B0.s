@@ -28,7 +28,7 @@ glabel func_002409B0
     /* 140B6C 002409EC 7F43023C */  lui        $v0, (0x437F0000 >> 16)
     /* 140B70 002409F0 2D900000 */  daddu      $s2, $zero, $zero
     /* 140B74 002409F4 00608244 */  mtc1       $v0, $f12
-    /* 140B78 002409F8 E0A20A0C */  jal        func_002A8B80
+    /* 140B78 002409F8 E0A20A0C */  jal        SetAlphaFade__5CFontFf
     /* 140B7C 002409FC 2D880000 */   daddu     $s1, $zero, $zero
     /* 140B80 00240A00 7441040C */  jal        DefinedState2d__Fv
     /* 140B84 00240A04 00000000 */   nop
@@ -45,7 +45,7 @@ glabel func_002409B0
     /* 140BB0 00240A30 2D380000 */  daddu      $a3, $zero, $zero
     /* 140BB4 00240A34 2D400000 */  daddu      $t0, $zero, $zero
     /* 140BB8 00240A38 2D480000 */  daddu      $t1, $zero, $zero
-    /* 140BBC 00240A3C FC17090C */  jal        func_00245FF0
+    /* 140BBC 00240A3C FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 140BC0 00240A40 FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 140BC4 00240A44 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 140BC8 00240A48 EC00A427 */  addiu      $a0, $sp, 0xEC
@@ -187,7 +187,7 @@ glabel func_002409B0
     /* 140DC4 00240C44 2D380000 */  daddu      $a3, $zero, $zero
     /* 140DC8 00240C48 2D400000 */  daddu      $t0, $zero, $zero
     /* 140DCC 00240C4C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 140DD0 00240C50 FC17090C */  jal        func_00245FF0
+    /* 140DD0 00240C50 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 140DD4 00240C54 FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 140DD8 00240C58 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 140DDC 00240C5C E800A427 */  addiu      $a0, $sp, 0xE8

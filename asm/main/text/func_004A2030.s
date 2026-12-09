@@ -357,7 +357,7 @@ glabel func_004A2030
     /* 3A2700 004A2580 C400A0AF */  sw         $zero, 0xC4($sp)
     /* 3A2704 004A2584 B000A0AF */  sw         $zero, 0xB0($sp)
     /* 3A2708 004A2588 B400A0AF */  sw         $zero, 0xB4($sp)
-    /* 3A270C 004A258C 8C16120C */  jal        func_00485A30
+    /* 3A270C 004A258C 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 3A2710 004A2590 B800A0AF */   sw        $zero, 0xB8($sp)
     /* 3A2714 004A2594 00000000 */  nop
   .L004A2598:

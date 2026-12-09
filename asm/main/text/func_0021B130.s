@@ -1300,7 +1300,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11C58C 0021C40C 23104300 */  subu       $v0, $v0, $v1
     /* 11C590 0021C410 C0100200 */  sll        $v0, $v0, 3
     /* 11C594 0021C414 21104202 */  addu       $v0, $s2, $v0
-    /* 11C598 0021C418 B0AF080C */  jal        func_0022BEC0
+    /* 11C598 0021C418 B0AF080C */  jal        Process_DW_PlaneCam2__4CCamFb
     /* 11C59C 0021C41C 74014424 */   addiu     $a0, $v0, 0x174
     /* 11C5A0 0021C420 18004014 */  bnez       $v0, .L0021C484
     /* 11C5A4 0021C424 00000000 */   nop

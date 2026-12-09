@@ -9,6 +9,6 @@ nonmatching D_00661E40
 dlabel D_00661E40
     /* 561FC0 00661E40 00000000 */ .word 0x00000000
     /* 561FC4 00661E44 00000000 */ .word 0x00000000
-    /* 561FC8 00661E48 A0904700 */ .word func_004790A0
+    /* 561FC8 00661E48 A0904700 */ .word ScanForEntitiesInRange__14CEntityScannerFiRC4CPed
     /* 561FCC 00661E4C 00000000 */ .word 0x00000000
 enddlabel D_00661E40

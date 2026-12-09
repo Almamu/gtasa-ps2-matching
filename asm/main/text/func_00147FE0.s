@@ -24,7 +24,7 @@ glabel SetPanelDamage__11CAutomobileF7ePanelsb
     /* 4818C 0014800C 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 48190 00148010 0000B07F */   sq        $s0, 0x0($sp)
     /* 48194 00148014 FF005130 */  andi       $s1, $v0, 0xFF
-    /* 48198 00148018 948B050C */  jal        func_00162E50
+    /* 48198 00148018 948B050C */  jal        GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels
     /* 4819C 0014801C 2D208002 */   daddu     $a0, $s4, $zero
     /* 481A0 00148020 80180200 */  sll        $v1, $v0, 2
     /* 481A4 00148024 21187500 */  addu       $v1, $v1, $s5

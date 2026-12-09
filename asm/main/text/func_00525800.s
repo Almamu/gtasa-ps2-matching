@@ -551,7 +551,7 @@ glabel func_00525800
     /* 426124 00525FA4 2C01AA27 */  addiu      $t2, $sp, 0x12C
     /* 426128 00525FA8 2801AB27 */  addiu      $t3, $sp, 0x128
     /* 42612C 00525FAC 2C01A0AF */  sw         $zero, 0x12C($sp)
-    /* 426130 00525FB0 F0E9110C */  jal        func_0047A7C0
+    /* 426130 00525FB0 F0E9110C */  jal        GetClosestAttractorOfType__17CAttractorScannerFRC7CVectorfiiPCcbPC9C2dEffectRP9C2dEffectRP7CEntity
     /* 426134 00525FB4 2801A0AF */   sw        $zero, 0x128($sp)
     /* 426138 00525FB8 2C01B08F */  lw         $s0, 0x12C($sp)
     /* 42613C 00525FBC FFFF0224 */  addiu      $v0, $zero, -0x1

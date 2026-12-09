@@ -19,7 +19,7 @@ dlabel __vt__25CTaskComplexPolicePursuit
     /* 561904 00661784 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561908 00661788 00C94600 */ .word func_0046C900
     /* 56190C 0066178C 10C94600 */ .word CreateFirstSubTask__25CTaskComplexPolicePursuitFP4CPed
-    /* 561910 00661790 90C94600 */ .word func_0046C990
+    /* 561910 00661790 90C94600 */ .word ControlSubTask__25CTaskComplexPolicePursuitFP4CPed
     /* 561914 00661794 00000000 */ .word 0x00000000
     /* 561918 00661798 00000000 */ .word 0x00000000
     /* 56191C 0066179C 00000000 */ .word 0x00000000

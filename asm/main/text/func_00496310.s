@@ -168,7 +168,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3966D0 00496550 2D100000 */   daddu     $v0, $zero, $zero
     /* 3966D4 00496554 00000000 */  nop
   .L00496558:
-    /* 3966D8 00496558 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 3966D8 00496558 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 3966DC 0049655C 01200346 */  sub.s      $f0, $f4, $f3
     /* 3966E0 00496560 36000146 */  c.le.s     $f0, $f1
     /* 3966E4 00496564 04000145 */  bc1t       .L00496578
@@ -268,7 +268,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 396840 004966C0 3B000010 */  b          .L004967B0
     /* 396844 004966C4 2D100000 */   daddu     $v0, $zero, $zero
   .L004966C8:
-    /* 396848 004966C8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 396848 004966C8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 39684C 004966CC 01200346 */  sub.s      $f0, $f4, $f3
     /* 396850 004966D0 36000146 */  c.le.s     $f0, $f1
     /* 396854 004966D4 04000145 */  bc1t       .L004966E8

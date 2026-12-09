@@ -18,8 +18,8 @@ dlabel __vt__23CTaskGoToVehicleAndLean
     /* 562950 006627D0 00514E00 */ .word MakeAbortable__23CTaskGoToVehicleAndLeanFP4CPediPC6CEvent
     /* 562954 006627D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562958 006627D8 F0514E00 */ .word CreateNextSubTask__23CTaskGoToVehicleAndLeanFP4CPed
-    /* 56295C 006627DC D0534E00 */ .word func_004E53D0
-    /* 562960 006627E0 10554E00 */ .word func_004E5510
+    /* 56295C 006627DC D0534E00 */ .word CreateFirstSubTask__23CTaskGoToVehicleAndLeanFP4CPed
+    /* 562960 006627E0 10554E00 */ .word ControlSubTask__23CTaskGoToVehicleAndLeanFP4CPed
     /* 562964 006627E4 00000000 */ .word 0x00000000
     /* 562968 006627E8 00000000 */ .word 0x00000000
     /* 56296C 006627EC 00000000 */ .word 0x00000000

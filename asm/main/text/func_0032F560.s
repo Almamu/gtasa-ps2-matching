@@ -43,7 +43,7 @@ glabel func_0032F560
     /* 22F754 0032F5D4 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 22F758 0032F5D8 F000A427 */   addiu     $a0, $sp, 0xF0
     /* 22F75C 0032F5DC F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 22F760 0032F5E0 1C3F040C */  jal        func_0010FC70
+    /* 22F760 0032F5E0 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 22F764 0032F5E4 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 22F768 0032F5E8 09000010 */  b          .L0032F610
     /* 22F76C 0032F5EC 00000000 */   nop

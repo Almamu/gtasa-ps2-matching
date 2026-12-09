@@ -10,11 +10,11 @@
 nonmatching func_0065AA60, 0xD0
 
 glabel func_0065AA60
-    /* 55ABE0 0065AA60 8600013C */  lui        $at, %hi(D_0085E8B0)
-    /* 55ABE4 0065AA64 8600043C */  lui        $a0, %hi(D_0085E8B0)
-    /* 55ABE8 0065AA68 B0E820AC */  sw         $zero, %lo(D_0085E8B0)($at)
+    /* 55ABE0 0065AA60 8600013C */  lui        $at, %hi(m_Destinations__10CFormation)
+    /* 55ABE4 0065AA64 8600043C */  lui        $a0, %hi(m_Destinations__10CFormation)
+    /* 55ABE8 0065AA68 B0E820AC */  sw         $zero, %lo(m_Destinations__10CFormation)($at)
     /* 55ABEC 0065AA6C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 55ABF0 0065AA70 B0E88424 */  addiu      $a0, $a0, %lo(D_0085E8B0)
+    /* 55ABF0 0065AA70 B0E88424 */  addiu      $a0, $a0, %lo(m_Destinations__10CFormation)
     /* 55ABF4 0065AA74 00000000 */  nop
   .L0065AA78:
     /* 55ABF8 0065AA78 240180A0 */  sb         $zero, 0x124($a0)

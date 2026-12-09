@@ -434,7 +434,7 @@ glabel func_0040DA10
     /* 30E1C4 0040E044 30006282 */  lb         $v0, 0x30($s3)
     /* 30E1C8 0040E048 2D204002 */  daddu      $a0, $s2, $zero
     /* 30E1CC 0040E04C 02004238 */  xori       $v0, $v0, 0x2
-    /* 30E1D0 0040E050 A433140C */  jal        func_0050CE90
+    /* 30E1D0 0040E050 A433140C */  jal        FindAndReserveCoverPoint__6CCoverFP4CPedR7CVectorb
     /* 30E1D4 0040E054 0100462C */   sltiu     $a2, $v0, 0x1
     /* 30E1D8 0040E058 61004010 */  beqz       $v0, .L0040E1E0
     /* 30E1DC 0040E05C C80742AE */   sw        $v0, 0x7C8($s2)

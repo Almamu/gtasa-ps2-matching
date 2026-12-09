@@ -127,7 +127,7 @@ glabel func_002BFDC0
     /* 1C00D0 002BFF50 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 1C00D4 002BFF54 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 1C00D8 002BFF58 00608244 */  mtc1       $v0, $f12
-    /* 1C00DC 002BFF5C 9CB8070C */  jal        func_001EE270
+    /* 1C00DC 002BFF5C 9CB8070C */  jal        IsWaterNodeNearby__9CPathFindF7CVectorf
     /* 1C00E0 002BFF60 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 1C00E4 002BFF64 640D82A3 */  sb         $v0, %gp_rel(m_bBoatsNeeded__10CStreaming)($gp)
   .L002BFF68:

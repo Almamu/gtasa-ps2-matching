@@ -24,9 +24,9 @@ glabel func_0044BE90
     /* 34C03C 0044BEBC 0C00108E */  lw         $s0, 0xC($s0)
     /* 34C040 0044BEC0 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34C044 0044BEC4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34C048 0044BEC8 6600023C */  lui        $v0, %hi(D_00660C80)
+    /* 34C048 0044BEC8 6600023C */  lui        $v0, %hi(__vt__25CTaskComplexHitPedWithCar)
     /* 34C04C 0044BECC 6500013C */  lui        $at, %hi(D_00651288)
-    /* 34C050 0044BED0 800C4224 */  addiu      $v0, $v0, %lo(D_00660C80)
+    /* 34C050 0044BED0 800C4224 */  addiu      $v0, $v0, %lo(__vt__25CTaskComplexHitPedWithCar)
     /* 34C054 0044BED4 000022AE */  sw         $v0, 0x0($s1)
     /* 34C058 0044BED8 0C0030AE */  sw         $s0, 0xC($s1)
     /* 34C05C 0044BEDC 100034E6 */  swc1       $f20, 0x10($s1)

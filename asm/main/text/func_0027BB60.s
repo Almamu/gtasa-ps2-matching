@@ -148,7 +148,7 @@ glabel func_0027BB60
     /* 17BED0 0027BD50 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 17BED4 0027BD54 9041023C */  lui        $v0, (0x41900000 >> 16)
     /* 17BED8 0027BD58 00608244 */  mtc1       $v0, $f12
-    /* 17BEDC 0027BD5C C4F1090C */  jal        func_0027C710
+    /* 17BEDC 0027BD5C C4F1090C */  jal        WorkOutPolicePresence__7CWantedF7CVectorf
     /* 17BEE0 0027BD60 4000A427 */   addiu     $a0, $sp, 0x40
     /* 17BEE4 0027BD64 1A004014 */  bnez       $v0, .L0027BDD0
     /* 17BEE8 0027BD68 00000000 */   nop

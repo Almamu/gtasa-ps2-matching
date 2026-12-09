@@ -138,8 +138,16 @@ inline void CPtrListDoubleLink::Remove(void *pPtr)
     {
         if (pNode->GetPtr() == pPtr)
         {
+            // unlinked here, m_pNext read ahead of the head's test (the bne's delay slot: CEntity::DeleteRwObject
+            // 0x22ef1c), where CPhysical::RemoveFromMovingList's inlined node Remove reads it after (0x24c468)
             CPtrNodeDoubleLink *pOldNode = pNode;
-            pOldNode->Remove(*this);
+            CPtrNode *pNext = pOldNode->m_pNext;
+            if (m_pHead == pOldNode)
+                m_pHead = pNext;
+            if (pOldNode->m_pPrevious)
+                pOldNode->m_pPrevious->m_pNext = pOldNode->m_pNext;
+            if (pOldNode->m_pNext)
+                ((CPtrNodeDoubleLink *)pOldNode->m_pNext)->m_pPrevious = pOldNode->m_pPrevious;
             delete pOldNode;
             return;
         }
@@ -171,12 +179,14 @@ inline void CPtrNodeSingleLink::Remove(CPtrListSingleLink &list)
     }
 }
 
+// The PS2 reads m_pNext once, ahead of the test (in the bne's delay slot: CEntity::Remove 0x231fb8)
 inline void CPtrNodeSingleLink::Remove(CPtrListSingleLink &list, CPtrNodeSingleLink *pPrev)
 {
+    CPtrNode *pNext = m_pNext;
     if (list.m_pHead == this)
-        list.m_pHead = m_pNext;
+        list.m_pHead = pNext;
     else if (pPrev)
-        pPrev->m_pNext = m_pNext;
+        pPrev->m_pNext = pNext;
 }
 
 inline void CPtrNodeDoubleLink::Add(CPtrListDoubleLink &list)

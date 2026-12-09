@@ -11,10 +11,10 @@ nonmatching func_00659930, 0x54
 
 glabel func_00659930
     /* 559AB0 00659930 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 559AB4 00659934 7C00043C */  lui        $a0, %hi(D_007C1C10)
+    /* 559AB4 00659934 7C00043C */  lui        $a0, %hi(aLights__12CPointLights)
     /* 559AB8 00659938 2A00053C */  lui        $a1, %hi(func_002A54A0)
     /* 559ABC 0065993C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 559AC0 00659940 101C8424 */  addiu      $a0, $a0, %lo(D_007C1C10)
+    /* 559AC0 00659940 101C8424 */  addiu      $a0, $a0, %lo(aLights__12CPointLights)
     /* 559AC4 00659944 A054A524 */  addiu      $a1, $a1, %lo(func_002A54A0)
     /* 559AC8 00659948 2D300000 */  daddu      $a2, $zero, $zero
     /* 559ACC 0065994C 30000724 */  addiu      $a3, $zero, 0x30

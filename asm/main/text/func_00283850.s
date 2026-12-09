@@ -151,7 +151,7 @@ glabel func_00283850
     /* 183BBC 00283A3C FE170200 */  dsrl32     $v0, $v0, 31
     /* 183BC0 00283A40 05004010 */  beqz       $v0, .L00283A58
     /* 183BC4 00283A44 0400318E */   lw        $s1, 0x4($s1)
-    /* 183BC8 00283A48 50230A0C */  jal        func_00288D40
+    /* 183BC8 00283A48 50230A0C */  jal        RemoveEntityInsteadOfProcessingIt__6CWorldFP7CEntity
     /* 183BCC 00283A4C 2D200002 */   daddu     $a0, $s0, $zero
     /* 183BD0 00283A50 13000010 */  b          .L00283AA0
     /* 183BD4 00283A54 00000000 */   nop
@@ -195,7 +195,7 @@ glabel func_00283850
     /* 183C58 00283AD8 FE170200 */  dsrl32     $v0, $v0, 31
     /* 183C5C 00283ADC 06004010 */  beqz       $v0, .L00283AF8
     /* 183C60 00283AE0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 183C64 00283AE4 50230A0C */  jal        func_00288D40
+    /* 183C64 00283AE4 50230A0C */  jal        RemoveEntityInsteadOfProcessingIt__6CWorldFP7CEntity
     /* 183C68 00283AE8 00000000 */   nop
     /* 183C6C 00283AEC 14000010 */  b          .L00283B40
     /* 183C70 00283AF0 00000000 */   nop
@@ -382,7 +382,7 @@ glabel func_00283850
   .L00283D70:
     /* 183EF0 00283D70 B409918F */  lw         $s1, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 183EF4 00283D74 2A002012 */  beqz       $s1, .L00283E20
-    /* 183EF8 00283D78 A40980A3 */   sb        $zero, %gp_rel(D_0066BB94)($gp)
+    /* 183EF8 00283D78 A40980A3 */   sb        $zero, %gp_rel(bSecondShift__6CWorld)($gp)
     /* 183EFC 00283D7C 00000000 */  nop
   .L00283D80:
     /* 183F00 00283D80 0000308E */  lw         $s0, 0x0($s1)
@@ -432,7 +432,7 @@ glabel func_00283850
     /* 183FA0 00283E20 B409908F */  lw         $s0, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 183FA4 00283E24 01000224 */  addiu      $v0, $zero, 0x1
     /* 183FA8 00283E28 3D000012 */  beqz       $s0, .L00283F20
-    /* 183FAC 00283E2C A40982A3 */   sb        $v0, %gp_rel(D_0066BB94)($gp)
+    /* 183FAC 00283E2C A40982A3 */   sb        $v0, %gp_rel(bSecondShift__6CWorld)($gp)
   .L00283E30:
     /* 183FB0 00283E30 0000118E */  lw         $s1, 0x0($s0)
     /* 183FB4 00283E34 1C002292 */  lbu        $v0, 0x1C($s1)
@@ -593,7 +593,7 @@ glabel func_00283850
     /* 1841F0 00284070 05000324 */  addiu      $v1, $zero, 0x5
     /* 1841F4 00284074 04008314 */  bne        $a0, $v1, .L00284088
     /* 1841F8 00284078 00000000 */   nop
-    /* 1841FC 0028407C 38200A0C */  jal        func_002880E0
+    /* 1841FC 0028407C 38200A0C */  jal        RemoveFallenCars__6CWorldFv
     /* 184200 00284080 00000000 */   nop
     /* 184204 00284084 00000000 */  nop
   .L00284088:

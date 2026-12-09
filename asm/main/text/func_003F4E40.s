@@ -325,7 +325,7 @@ glabel func_003F4E40
     /* 2F542C 003F52AC AC00A0E7 */  swc1       $f0, 0xAC($sp)
     /* 2F5430 003F52B0 0000A28E */  lw         $v0, 0x0($s5)
     /* 2F5434 003F52B4 2C014CC4 */  lwc1       $f12, 0x12C($v0)
-    /* 2F5438 003F52B8 5C14120C */  jal        func_00485170
+    /* 2F5438 003F52B8 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 2F543C 003F52BC 0A000724 */   addiu     $a3, $zero, 0xA
     /* 2F5440 003F52C0 0100D626 */  addiu      $s6, $s6, 0x1
     /* 2F5444 003F52C4 0A00C22A */  slti       $v0, $s6, 0xA

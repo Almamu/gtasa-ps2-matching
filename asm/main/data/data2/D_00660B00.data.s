@@ -19,7 +19,7 @@ dlabel __vt__27CTaskComplexWalkRoundObject
     /* 560CA4 00660B24 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560CA8 00660B28 A0A34400 */ .word func_0044A3A0
     /* 560CAC 00660B2C E0A54400 */ .word func_0044A5E0
-    /* 560CB0 00660B30 20AA4400 */ .word func_0044AA20
+    /* 560CB0 00660B30 20AA4400 */ .word ControlSubTask__27CTaskComplexWalkRoundObjectFP4CPed
     /* 560CB4 00660B34 00000000 */ .word 0x00000000
     /* 560CB8 00660B38 00000000 */ .word 0x00000000
     /* 560CBC 00660B3C 00000000 */ .word 0x00000000

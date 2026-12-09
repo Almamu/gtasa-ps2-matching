@@ -140,7 +140,7 @@ glabel func_00115E50
     /* 161AC 0011602C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 161B0 00116030 71000D3C */  lui        $t5, %hi(D_00709600)
     /* 161B4 00116034 00008244 */  mtc1       $v0, $f0
-    /* 161B8 00116038 7100033C */  lui        $v1, %hi(D_00709480)
+    /* 161B8 00116038 7100033C */  lui        $v1, %hi(m_VectorToSun__10CTimeCycle)
     /* 161BC 0011603C 1400458E */  lw         $a1, 0x14($s2)
     /* 161C0 00116040 71000E3C */  lui        $t6, %hi(D_007095C0)
     /* 161C4 00116044 C2001546 */  mul.s      $f3, $f0, $f21
@@ -148,7 +148,7 @@ glabel func_00115E50
     /* 161CC 0011604C 803F073C */  lui        $a3, (0x3F800000 >> 16)
     /* 161D0 00116050 C2670600 */  srl        $t4, $a2, 31
     /* 161D4 00116054 0096AD25 */  addiu      $t5, $t5, %lo(D_00709600)
-    /* 161D8 00116058 80946324 */  addiu      $v1, $v1, %lo(D_00709480)
+    /* 161D8 00116058 80946324 */  addiu      $v1, $v1, %lo(m_VectorToSun__10CTimeCycle)
     /* 161DC 0011605C 84944224 */  addiu      $v0, $v0, %lo(D_00709484)
     /* 161E0 00116060 C095CE25 */  addiu      $t6, $t6, %lo(D_007095C0)
     /* 161E4 00116064 2D480000 */  daddu      $t1, $zero, $zero
@@ -179,7 +179,7 @@ glabel func_00115E50
     /* 16248 001160C8 00001646 */  add.s      $f0, $f0, $f22
     /* 1624C 001160CC 3F440800 */  dsra32     $t0, $t0, 16
     /* 16250 001160D0 0000A0E6 */  swc1       $f0, 0x0($s5)
-    /* 16254 001160D4 F4088C8F */  lw         $t4, %gp_rel(D_0066BAE4)($gp)
+    /* 16254 001160D4 F4088C8F */  lw         $t4, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 16258 001160D8 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* 1625C 001160DC 40300C00 */  sll        $a2, $t4, 1
     /* 16260 001160E0 80800C00 */  sll        $s0, $t4, 2
@@ -205,7 +205,7 @@ glabel func_00115E50
     /* 162B0 00116130 000081C5 */  lwc1       $f1, 0x0($t4)
     /* 162B4 00116134 3C01868F */  lw         $a2, %gp_rel(D_0066B32C)($gp)
     /* 162B8 00116138 C2A30046 */  mul.s      $f15, $f20, $f0
-    /* 162BC 0011613C E04D040C */  jal        func_00113780
+    /* 162BC 0011613C E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 162C0 00116140 82A30146 */   mul.s     $f14, $f20, $f1
     /* 162C4 00116144 00000000 */  nop
   .L00116148:

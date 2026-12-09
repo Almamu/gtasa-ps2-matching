@@ -239,11 +239,11 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA184 004CA004 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA188 004CA008 C000A2AF */   sw        $v0, 0xC0($sp)
     /* 3CA18C 004CA00C D000A48F */  lw         $a0, 0xD0($sp)
-    /* 3CA190 004CA010 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 3CA190 004CA010 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 3CA194 004CA014 C000A68F */  lw         $a2, 0xC0($sp)
     /* 3CA198 004CA018 2D284002 */  daddu      $a1, $s2, $zero
     /* 3CA19C 004CA01C 2D384000 */  daddu      $a3, $v0, $zero
-    /* 3CA1A0 004CA020 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 3CA1A0 004CA020 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3CA1A4 004CA024 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CA1A8 004CA028 2D500000 */  daddu      $t2, $zero, $zero
     /* 3CA1AC 004CA02C 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
@@ -286,8 +286,8 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA230 004CA0B0 847621C4 */  lwc1       $f1, %lo(D_00727684)($at)
     /* 3CA234 004CA0B4 01210546 */  sub.s      $f4, $f4, $f5
     /* 3CA238 004CA0B8 2801A4E7 */  swc1       $f4, 0x128($sp)
-    /* 3CA23C 004CA0BC 7200013C */  lui        $at, %hi(D_00727680)
-    /* 3CA240 004CA0C0 807622C4 */  lwc1       $f2, %lo(D_00727680)($at)
+    /* 3CA23C 004CA0BC 7200013C */  lui        $at, %hi(m_aTempColPts__6CWorld)
+    /* 3CA240 004CA0C0 807622C4 */  lwc1       $f2, %lo(m_aTempColPts__6CWorld)($at)
     /* 3CA244 004CA0C4 C1080346 */  sub.s      $f3, $f1, $f3
     /* 3CA248 004CA0C8 2401A3E7 */  swc1       $f3, 0x124($sp)
     /* 3CA24C 004CA0CC 01100046 */  sub.s      $f0, $f2, $f0
@@ -400,7 +400,7 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA3E4 004CA264 00000000 */   nop
     /* 3CA3E8 004CA268 34000146 */  c.lt.s     $f0, $f1
     /* 3CA3EC 004CA26C 54000045 */  bc1f       .L004CA3C0
-    /* 3CA3F0 004CA270 7200023C */   lui       $v0, %hi(D_00727680)
+    /* 3CA3F0 004CA270 7200023C */   lui       $v0, %hi(m_aTempColPts__6CWorld)
   .L004CA274:
     /* 3CA3F4 004CA274 1400828E */  lw         $v0, 0x14($s4)
     /* 3CA3F8 004CA278 03004010 */  beqz       $v0, .L004CA288
@@ -410,8 +410,8 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
   .L004CA288:
     /* 3CA408 004CA288 04008226 */  addiu      $v0, $s4, 0x4
   .L004CA28C:
-    /* 3CA40C 004CA28C 7200033C */  lui        $v1, %hi(D_00727680)
-    /* 3CA410 004CA290 80766324 */  addiu      $v1, $v1, %lo(D_00727680)
+    /* 3CA40C 004CA28C 7200033C */  lui        $v1, %hi(m_aTempColPts__6CWorld)
+    /* 3CA410 004CA290 80766324 */  addiu      $v1, $v1, %lo(m_aTempColPts__6CWorld)
     /* 3CA414 004CA294 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 3CA418 004CA298 080063C4 */  lwc1       $f3, 0x8($v1)
     /* 3CA41C 004CA29C 040067C4 */  lwc1       $f7, 0x4($v1)
@@ -469,8 +469,8 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA4E8 004CA368 5C100146 */  madd.s     $f1, $f2, $f1
     /* 3CA4EC 004CA36C 36080046 */  c.le.s     $f1, $f0
     /* 3CA4F0 004CA370 21000145 */  bc1t       .L004CA3F8
-    /* 3CA4F4 004CA374 7200023C */   lui       $v0, %hi(D_00727680)
-    /* 3CA4F8 004CA378 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 3CA4F4 004CA374 7200023C */   lui       $v0, %hi(m_aTempColPts__6CWorld)
+    /* 3CA4F8 004CA378 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 3CA4FC 004CA37C 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 3CA500 004CA380 000060E6 */  swc1       $f0, 0x0($s3)
     /* 3CA504 004CA384 040040C4 */  lwc1       $f0, 0x4($v0)
@@ -490,7 +490,7 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA53C 004CA3BC 0000A2A2 */   sb        $v0, 0x0($s5)
   .L004CA3C0:
     /* 3CA540 004CA3C0 7200013C */  lui        $at, %hi(D_007276A3)
-    /* 3CA544 004CA3C4 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 3CA544 004CA3C4 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 3CA548 004CA3C8 2DB02002 */  daddu      $s6, $s1, $zero
     /* 3CA54C 004CA3CC 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 3CA550 004CA3D0 000060E6 */  swc1       $f0, 0x0($s3)
@@ -508,9 +508,9 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA57C 004CA3FC 8500043C */  lui        $a0, %hi(D_00857C30)
     /* 3CA580 004CA400 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 3CA584 004CA404 307C8424 */   addiu     $a0, $a0, %lo(D_00857C30)
-    /* 3CA588 004CA408 7200023C */  lui        $v0, %hi(D_00727680)
+    /* 3CA588 004CA408 7200023C */  lui        $v0, %hi(m_aTempColPts__6CWorld)
     /* 3CA58C 004CA40C 8500043C */  lui        $a0, %hi(D_00857C30)
-    /* 3CA590 004CA410 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 3CA590 004CA410 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 3CA594 004CA414 00004CC4 */  lwc1       $f12, 0x0($v0)
     /* 3CA598 004CA418 04004DC4 */  lwc1       $f13, 0x4($v0)
     /* 3CA59C 004CA41C 08004EC4 */  lwc1       $f14, 0x8($v0)
@@ -532,11 +532,11 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA5D8 004CA458 B000A68F */  lw         $a2, 0xB0($sp)
     /* 3CA5DC 004CA45C 8500043C */  lui        $a0, %hi(D_00857C30)
     /* 3CA5E0 004CA460 8500053C */  lui        $a1, %hi(D_00857C00)
-    /* 3CA5E4 004CA464 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 3CA5E4 004CA464 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 3CA5E8 004CA468 307C8424 */  addiu      $a0, $a0, %lo(D_00857C30)
     /* 3CA5EC 004CA46C 007CA524 */  addiu      $a1, $a1, %lo(D_00857C00)
     /* 3CA5F0 004CA470 2D384000 */  daddu      $a3, $v0, $zero
-    /* 3CA5F4 004CA474 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 3CA5F4 004CA474 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3CA5F8 004CA478 2D480000 */  daddu      $t1, $zero, $zero
     /* 3CA5FC 004CA47C 2D500000 */  daddu      $t2, $zero, $zero
     /* 3CA600 004CA480 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
@@ -565,7 +565,7 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA65C 004CA4DC 00000000 */   nop
     /* 3CA660 004CA4E0 34000146 */  c.lt.s     $f0, $f1
     /* 3CA664 004CA4E4 54000045 */  bc1f       .L004CA638
-    /* 3CA668 004CA4E8 7200023C */   lui       $v0, %hi(D_00727680)
+    /* 3CA668 004CA4E8 7200023C */   lui       $v0, %hi(m_aTempColPts__6CWorld)
   .L004CA4EC:
     /* 3CA66C 004CA4EC 1400828E */  lw         $v0, 0x14($s4)
     /* 3CA670 004CA4F0 03004010 */  beqz       $v0, .L004CA500
@@ -575,8 +575,8 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
   .L004CA500:
     /* 3CA680 004CA500 04008226 */  addiu      $v0, $s4, 0x4
   .L004CA504:
-    /* 3CA684 004CA504 7200033C */  lui        $v1, %hi(D_00727680)
-    /* 3CA688 004CA508 80766324 */  addiu      $v1, $v1, %lo(D_00727680)
+    /* 3CA684 004CA504 7200033C */  lui        $v1, %hi(m_aTempColPts__6CWorld)
+    /* 3CA688 004CA508 80766324 */  addiu      $v1, $v1, %lo(m_aTempColPts__6CWorld)
     /* 3CA68C 004CA50C 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 3CA690 004CA510 080063C4 */  lwc1       $f3, 0x8($v1)
     /* 3CA694 004CA514 040067C4 */  lwc1       $f7, 0x4($v1)
@@ -634,8 +634,8 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA760 004CA5E0 5C100146 */  madd.s     $f1, $f2, $f1
     /* 3CA764 004CA5E4 36080046 */  c.le.s     $f1, $f0
     /* 3CA768 004CA5E8 3F000145 */  bc1t       .L004CA6E8
-    /* 3CA76C 004CA5EC 7200023C */   lui       $v0, %hi(D_00727680)
-    /* 3CA770 004CA5F0 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 3CA76C 004CA5EC 7200023C */   lui       $v0, %hi(m_aTempColPts__6CWorld)
+    /* 3CA770 004CA5F0 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 3CA774 004CA5F4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 3CA778 004CA5F8 000060E6 */  swc1       $f0, 0x0($s3)
     /* 3CA77C 004CA5FC 040040C4 */  lwc1       $f0, 0x4($v0)
@@ -655,7 +655,7 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA7B4 004CA634 0000A2A2 */   sb        $v0, 0x0($s5)
   .L004CA638:
     /* 3CA7B8 004CA638 7200013C */  lui        $at, %hi(D_007276A3)
-    /* 3CA7BC 004CA63C 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 3CA7BC 004CA63C 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 3CA7C0 004CA640 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 3CA7C4 004CA644 000060E6 */  swc1       $f0, 0x0($s3)
     /* 3CA7C8 004CA648 040040C4 */  lwc1       $f0, 0x4($v0)

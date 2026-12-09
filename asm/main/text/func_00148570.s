@@ -265,7 +265,7 @@ glabel func_00148570
     /* 48A98 00148918 00000000 */   nop
     /* 48A9C 0014891C 00000000 */  nop
   .L00148920:
-    /* 48AA0 00148920 948B050C */  jal        func_00162E50
+    /* 48AA0 00148920 948B050C */  jal        GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels
     /* 48AA4 00148924 2D204002 */   daddu     $a0, $s2, $zero
     /* 48AA8 00148928 2D884000 */  daddu      $s1, $v0, $zero
     /* 48AAC 0014892C E005A426 */  addiu      $a0, $s5, 0x5E0

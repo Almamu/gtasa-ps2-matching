@@ -337,7 +337,7 @@ glabel func_001D1810
     /* D1E44 001D1CC4 5400A2AF */  sw         $v0, 0x54($sp)
     /* D1E48 001D1CC8 2D200002 */  daddu      $a0, $s0, $zero
     /* D1E4C 001D1CCC 5000A0AF */  sw         $zero, 0x50($sp)
-    /* D1E50 001D1CD0 684D070C */  jal        func_001D35A0
+    /* D1E50 001D1CD0 684D070C */  jal        FindMaxSteerAngle__8CCarCtrlFP8CVehicle
     /* D1E54 001D1CD4 5F00A0A3 */   sb        $zero, 0x5F($sp)
     /* D1E58 001D1CD8 5800A0E7 */  swc1       $f0, 0x58($sp)
     /* D1E5C 001D1CDC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -354,7 +354,7 @@ glabel func_001D1810
     /* D1E84 001D1D04 5400A2AF */  sw         $v0, 0x54($sp)
     /* D1E88 001D1D08 2D200002 */  daddu      $a0, $s0, $zero
     /* D1E8C 001D1D0C 5000A0AF */  sw         $zero, 0x50($sp)
-    /* D1E90 001D1D10 684D070C */  jal        func_001D35A0
+    /* D1E90 001D1D10 684D070C */  jal        FindMaxSteerAngle__8CCarCtrlFP8CVehicle
     /* D1E94 001D1D14 5F00A0A3 */   sb        $zero, 0x5F($sp)
     /* D1E98 001D1D18 07000046 */  neg.s      $f0, $f0
     /* D1E9C 001D1D1C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

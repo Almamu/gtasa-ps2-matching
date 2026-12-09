@@ -791,10 +791,10 @@ glabel func_00599E90
     /* 49AB70 0059A9F0 03004010 */  beqz       $v0, .L0059AA00
     /* 49AB74 0059A9F4 00000000 */   nop
     /* 49AB78 0059A9F8 03000010 */  b          .L0059AA08
-    /* 49AB7C 0059A9FC 30A080A3 */   sb        $zero, %gp_rel(D_00665220)($gp)
+    /* 49AB7C 0059A9FC 30A080A3 */   sb        $zero, %gp_rel(bAircraftCarrierSamSiteDisabled__7CObject)($gp)
   .L0059AA00:
     /* 49AB80 0059AA00 01000224 */  addiu      $v0, $zero, 0x1
-    /* 49AB84 0059AA04 30A082A3 */  sb         $v0, %gp_rel(D_00665220)($gp)
+    /* 49AB84 0059AA04 30A082A3 */  sb         $v0, %gp_rel(bAircraftCarrierSamSiteDisabled__7CObject)($gp)
   .L0059AA08:
     /* 49AB88 0059AA08 33050010 */  b          .L0059BED8
     /* 49AB8C 0059AA0C 2D100000 */   daddu     $v0, $zero, $zero
@@ -964,7 +964,7 @@ glabel func_00599E90
     /* 49ADE8 0059AC68 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 49ADEC 0059AC6C 2B180300 */  sltu       $v1, $zero, $v1
     /* 49ADF0 0059AC70 99040010 */  b          .L0059BED8
-    /* 49ADF4 0059AC74 100583A3 */   sb        $v1, %gp_rel(D_0066B700)($gp)
+    /* 49ADF4 0059AC74 100583A3 */   sb        $v1, %gp_rel(gAllowScriptedFixedCameraCollision)($gp)
   jlabel .L0059AC78
     /* 49ADF8 0059AC78 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 49ADFC 0059AC7C 02000524 */   addiu     $a1, $zero, 0x2
@@ -979,7 +979,7 @@ glabel func_00599E90
     /* 49AE20 0059ACA0 2D884000 */   daddu     $s1, $v0, $zero
     /* 49AE24 0059ACA4 2D202002 */  daddu      $a0, $s1, $zero
     /* 49AE28 0059ACA8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 49AE2C 0059ACAC EC49060C */  jal        func_001927B0
+    /* 49AE2C 0059ACAC EC49060C */  jal        OurPedCanSeeThisEntity__4CPedFP7CEntityb
     /* 49AE30 0059ACB0 2D300000 */   daddu     $a2, $zero, $zero
     /* 49AE34 0059ACB4 FF005230 */  andi       $s2, $v0, 0xFF
     /* 49AE38 0059ACB8 2D206002 */  daddu      $a0, $s3, $zero
@@ -1515,7 +1515,7 @@ glabel func_00599E90
     /* 49B5A8 0059B428 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 49B5AC 0059B42C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 49B5B0 0059B430 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 49B5B4 0059B434 F0EA0A0C */  jal        func_002BABC0
+    /* 49B5B4 0059B434 F0EA0A0C */  jal        SkipToNextAllowedStation__6CTrainFP6CTrain
     /* 49B5B8 0059B438 2D208002 */   daddu     $a0, $s4, $zero
     /* 49B5BC 0059B43C A6020010 */  b          .L0059BED8
     /* 49B5C0 0059B440 2D100000 */   daddu     $v0, $zero, $zero

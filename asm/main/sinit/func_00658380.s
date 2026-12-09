@@ -10,7 +10,7 @@
 nonmatching func_00658380, 0x28
 
 glabel func_00658380
-    /* 558500 00658380 A09C80C7 */  lwc1       $f0, %gp_rel(D_00664E90)($gp)
+    /* 558500 00658380 A09C80C7 */  lwc1       $f0, %gp_rel(WAKE_LIFETIME__5CBoat)($gp)
     /* 558504 00658384 993F033C */  lui        $v1, (0x3F99999A >> 16)
     /* 558508 00658388 9A996334 */  ori        $v1, $v1, (0x3F99999A & 0xFFFF)
     /* 55850C 0065838C 00088344 */  mtc1       $v1, $f1

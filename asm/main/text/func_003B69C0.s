@@ -33,9 +33,9 @@ glabel func_003B69C0
   .L003B6A10:
     /* 2B6B90 003B6A10 80101000 */  sll        $v0, $s0, 2
     /* 2B6B94 003B6A14 21105000 */  addu       $v0, $v0, $s0
-    /* 2B6B98 003B6A18 6000033C */  lui        $v1, %hi(D_006048F0)
+    /* 2B6B98 003B6A18 6000033C */  lui        $v1, %hi(ms_waterCreatureInfos__22WaterCreatureManager_c)
     /* 2B6B9C 003B6A1C 40200200 */  sll        $a0, $v0, 1
-    /* 2B6BA0 003B6A20 F0486324 */  addiu      $v1, $v1, %lo(D_006048F0)
+    /* 2B6BA0 003B6A20 F0486324 */  addiu      $v1, $v1, %lo(ms_waterCreatureInfos__22WaterCreatureManager_c)
     /* 2B6BA4 003B6A24 21209000 */  addu       $a0, $a0, $s0
     /* 2B6BA8 003B6A28 8000A227 */  addiu      $v0, $sp, 0x80
     /* 2B6BAC 003B6A2C 80200400 */  sll        $a0, $a0, 2

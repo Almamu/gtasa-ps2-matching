@@ -417,7 +417,7 @@ glabel func_00268AB0
     /* 169220 002690A0 940882AF */  sw         $v0, %gp_rel(D_0066BA84)($gp)
     /* 169224 002690A4 4801A427 */  addiu      $a0, $sp, 0x148
   .L002690A8:
-    /* 169228 002690A8 24AB090C */  jal        func_0026AC90
+    /* 169228 002690A8 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 16922C 002690AC 00000000 */   nop
     /* 169230 002690B0 46050046 */  mov.s      $f21, $f0
     /* 169234 002690B4 7CAB090C */  jal        func_0026ADF0
@@ -511,7 +511,7 @@ glabel func_00268AB0
     /* 16937C 002691FC CC00A0E7 */  swc1       $f0, 0xCC($sp)
     /* 169380 00269200 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 169384 00269204 C800A1E7 */   swc1      $f1, 0xC8($sp)
-    /* 169388 00269208 24AB090C */  jal        func_0026AC90
+    /* 169388 00269208 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 16938C 0026920C 4801A427 */   addiu     $a0, $sp, 0x148
     /* 169390 00269210 46050046 */  mov.s      $f21, $f0
     /* 169394 00269214 7CAB090C */  jal        func_0026ADF0
@@ -890,7 +890,7 @@ glabel func_00268AB0
     /* 169934 002697B4 B000A2E7 */  swc1       $f2, 0xB0($sp)
     /* 169938 002697B8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 16993C 002697BC B400A1E7 */   swc1      $f1, 0xB4($sp)
-    /* 169940 002697C0 24AB090C */  jal        func_0026AC90
+    /* 169940 002697C0 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 169944 002697C4 4801A427 */   addiu     $a0, $sp, 0x148
     /* 169948 002697C8 46050046 */  mov.s      $f21, $f0
     /* 16994C 002697CC 7CAB090C */  jal        func_0026ADF0

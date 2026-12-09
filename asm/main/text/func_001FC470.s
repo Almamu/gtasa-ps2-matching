@@ -1176,7 +1176,7 @@ glabel func_001FC470
     /* FD6A0 001FD520 BCE02EC4 */  lwc1       $f14, %lo(D_006FE0BC)($at)
     /* FD6A4 001FD524 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* FD6A8 001FD528 C0E02FC4 */  lwc1       $f15, %lo(D_006FE0C0)($at)
-    /* FD6AC 001FD52C 5C7F090C */  jal        func_0025FD70
+    /* FD6AC 001FD52C 5C7F090C */  jal        IsWithinArea__10CPlaceableCFffff
     /* FD6B0 001FD530 2D202002 */   daddu     $a0, $s1, $zero
     /* FD6B4 001FD534 04004010 */  beqz       $v0, .L001FD548
     /* FD6B8 001FD538 01000564 */   daddiu    $a1, $zero, 0x1
@@ -1195,7 +1195,7 @@ glabel func_001FC470
     /* FD6E4 001FD564 BCE02EC4 */  lwc1       $f14, %lo(D_006FE0BC)($at)
     /* FD6E8 001FD568 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* FD6EC 001FD56C C0E02FC4 */  lwc1       $f15, %lo(D_006FE0C0)($at)
-    /* FD6F0 001FD570 5C7F090C */  jal        func_0025FD70
+    /* FD6F0 001FD570 5C7F090C */  jal        IsWithinArea__10CPlaceableCFffff
     /* FD6F4 001FD574 2D204002 */   daddu     $a0, $s2, $zero
     /* FD6F8 001FD578 03004010 */  beqz       $v0, .L001FD588
     /* FD6FC 001FD57C 01000564 */   daddiu    $a1, $zero, 0x1
@@ -1258,7 +1258,7 @@ glabel func_001FC470
     /* FD7C8 001FD648 C4E030C4 */  lwc1       $f16, %lo(D_006FE0C4)($at)
     /* FD7CC 001FD64C 7000013C */  lui        $at, %hi(D_006FE0C8)
     /* FD7D0 001FD650 C8E031C4 */  lwc1       $f17, %lo(D_006FE0C8)($at)
-    /* FD7D4 001FD654 887F090C */  jal        func_0025FE20
+    /* FD7D4 001FD654 887F090C */  jal        IsWithinArea__10CPlaceableCFffffff
     /* FD7D8 001FD658 2D202002 */   daddu     $a0, $s1, $zero
     /* FD7DC 001FD65C 04004010 */  beqz       $v0, .L001FD670
     /* FD7E0 001FD660 01000564 */   daddiu    $a1, $zero, 0x1
@@ -1281,7 +1281,7 @@ glabel func_001FC470
     /* FD81C 001FD69C C4E030C4 */  lwc1       $f16, %lo(D_006FE0C4)($at)
     /* FD820 001FD6A0 7000013C */  lui        $at, %hi(D_006FE0C8)
     /* FD824 001FD6A4 C8E031C4 */  lwc1       $f17, %lo(D_006FE0C8)($at)
-    /* FD828 001FD6A8 887F090C */  jal        func_0025FE20
+    /* FD828 001FD6A8 887F090C */  jal        IsWithinArea__10CPlaceableCFffffff
     /* FD82C 001FD6AC 2D204002 */   daddu     $a0, $s2, $zero
     /* FD830 001FD6B0 03004010 */  beqz       $v0, .L001FD6C0
     /* FD834 001FD6B4 01000564 */   daddiu    $a1, $zero, 0x1
@@ -1790,7 +1790,7 @@ glabel func_001FC470
     /* FDF60 001FDDE0 BCE02EC4 */  lwc1       $f14, %lo(D_006FE0BC)($at)
     /* FDF64 001FDDE4 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* FDF68 001FDDE8 C0E02FC4 */  lwc1       $f15, %lo(D_006FE0C0)($at)
-    /* FDF6C 001FDDEC 5C7F090C */  jal        func_0025FD70
+    /* FDF6C 001FDDEC 5C7F090C */  jal        IsWithinArea__10CPlaceableCFffff
     /* FDF70 001FDDF0 2D202002 */   daddu     $a0, $s1, $zero
     /* FDF74 001FDDF4 04004010 */  beqz       $v0, .L001FDE08
     /* FDF78 001FDDF8 01000564 */   daddiu    $a1, $zero, 0x1
@@ -1842,7 +1842,7 @@ glabel func_001FC470
     /* FE020 001FDEA0 C4E030C4 */  lwc1       $f16, %lo(D_006FE0C4)($at)
     /* FE024 001FDEA4 7000013C */  lui        $at, %hi(D_006FE0C8)
     /* FE028 001FDEA8 C8E031C4 */  lwc1       $f17, %lo(D_006FE0C8)($at)
-    /* FE02C 001FDEAC 887F090C */  jal        func_0025FE20
+    /* FE02C 001FDEAC 887F090C */  jal        IsWithinArea__10CPlaceableCFffffff
     /* FE030 001FDEB0 2D202002 */   daddu     $a0, $s1, $zero
     /* FE034 001FDEB4 04004010 */  beqz       $v0, .L001FDEC8
     /* FE038 001FDEB8 01000564 */   daddiu    $a1, $zero, 0x1
@@ -2086,7 +2086,7 @@ glabel func_001FC470
     /* FE3B0 001FE230 3B000010 */  b          .L001FE320
     /* FE3B4 001FE234 2D100000 */   daddu     $v0, $zero, $zero
   .L001FE238:
-    /* FE3B8 001FE238 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* FE3B8 001FE238 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* FE3BC 001FE23C 41200046 */  sub.s      $f1, $f4, $f0
     /* FE3C0 001FE240 36080246 */  c.le.s     $f1, $f2
     /* FE3C4 001FE244 04000145 */  bc1t       .L001FE258
@@ -2186,7 +2186,7 @@ glabel func_001FC470
     /* FE520 001FE3A0 00000000 */   nop
     /* FE524 001FE3A4 00000000 */  nop
   .L001FE3A8:
-    /* FE528 001FE3A8 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* FE528 001FE3A8 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* FE52C 001FE3AC 41200046 */  sub.s      $f1, $f4, $f0
     /* FE530 001FE3B0 36080246 */  c.le.s     $f1, $f2
     /* FE534 001FE3B4 04000145 */  bc1t       .L001FE3C8

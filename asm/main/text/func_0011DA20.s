@@ -175,7 +175,7 @@ glabel func_0011DA20
     /* 1DE04 0011DC84 03120600 */  sra        $v0, $a2, 8
     /* 1DE08 0011DC88 6800013C */  lui        $at, %hi(D_00685880)
     /* 1DE0C 0011DC8C FF004230 */  andi       $v0, $v0, 0xFF
-    /* 1DE10 0011DC90 F40084C7 */  lwc1       $f4, %gp_rel(D_0066B2E4)($gp)
+    /* 1DE10 0011DC90 F40084C7 */  lwc1       $f4, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1DE14 0011DC94 02080046 */  mul.s      $f0, $f1, $f0
     /* 1DE18 0011DC98 42000446 */  mul.s      $f1, $f0, $f4
     /* 1DE1C 0011DC9C 01200546 */  sub.s      $f0, $f4, $f5

@@ -1,3 +1,4 @@
+#pragma auto_inline on  // the PS2's file was compiled with auto-inlining (CPtrListDoubleLink::Flush)
 #include "PtrList.h"
 #include "Pools.h"
 // not in Android's, but the original's file works out Camera.h's and handlingMgr.h's constants at startup (84e3e0-84e480,

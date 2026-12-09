@@ -22,7 +22,7 @@ glabel func_004E6FB0
     /* 3E7154 004E6FD4 C0000010 */  b          .L004E72D8
     /* 3E7158 004E6FD8 2D100000 */   daddu     $v0, $zero, $zero
   .L004E6FDC:
-    /* 3E715C 004E6FDC EC9A130C */  jal        func_004E6BB0
+    /* 3E715C 004E6FDC EC9A130C */  jal        IsTaskValid__29CTaskComplexProstituteSolicitFP4CPedP4CPed
     /* 3E7160 004E6FE0 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E7164 004E6FE4 07004014 */  bnez       $v0, .L004E7004
     /* 3E7168 004E6FE8 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_004E6FB0
     /* 3E7220 004E70A0 2D580000 */   daddu     $t3, $zero, $zero
     /* 3E7224 004E70A4 2D204002 */  daddu      $a0, $s2, $zero
     /* 3E7228 004E70A8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3E722C 004E70AC 74A0130C */  jal        func_004E81D0
+    /* 3E722C 004E70AC 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E7230 004E70B0 98030524 */   addiu     $a1, $zero, 0x398
     /* 3E7234 004E70B4 87000010 */  b          .L004E72D4
     /* 3E7238 004E70B8 2D804000 */   daddu     $s0, $v0, $zero
@@ -101,7 +101,7 @@ glabel func_004E6FB0
     /* 3E7280 004E7100 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E7284 004E7104 2D204002 */  daddu      $a0, $s2, $zero
     /* 3E7288 004E7108 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3E728C 004E710C 74A0130C */  jal        func_004E81D0
+    /* 3E728C 004E710C 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E7290 004E7110 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 3E7294 004E7114 6F000010 */  b          .L004E72D4
     /* 3E7298 004E7118 2D804000 */   daddu     $s0, $v0, $zero
@@ -145,7 +145,7 @@ glabel func_004E6FB0
     /* 3E732C 004E71AC 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E7330 004E71B0 2D204002 */  daddu      $a0, $s2, $zero
     /* 3E7334 004E71B4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3E7338 004E71B8 74A0130C */  jal        func_004E81D0
+    /* 3E7338 004E71B8 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E733C 004E71BC 16050524 */   addiu     $a1, $zero, 0x516
     /* 3E7340 004E71C0 44000010 */  b          .L004E72D4
     /* 3E7344 004E71C4 2D804000 */   daddu     $s0, $v0, $zero
@@ -153,13 +153,13 @@ glabel func_004E6FB0
     /* 3E7348 004E71C8 2D204002 */  daddu      $a0, $s2, $zero
   .L004E71CC:
     /* 3E734C 004E71CC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3E7350 004E71D0 74A0130C */  jal        func_004E81D0
+    /* 3E7350 004E71D0 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E7354 004E71D4 BC020524 */   addiu     $a1, $zero, 0x2BC
     /* 3E7358 004E71D8 3E000010 */  b          .L004E72D4
     /* 3E735C 004E71DC 2D804000 */   daddu     $s0, $v0, $zero
   .L004E71E0:
     /* 3E7360 004E71E0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3E7364 004E71E4 74A0130C */  jal        func_004E81D0
+    /* 3E7364 004E71E4 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E7368 004E71E8 16050524 */   addiu     $a1, $zero, 0x516
     /* 3E736C 004E71EC 39000010 */  b          .L004E72D4
     /* 3E7370 004E71F0 2D804000 */   daddu     $s0, $v0, $zero
@@ -191,12 +191,12 @@ glabel func_004E6FB0
     /* 3E73CC 004E724C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 3E73D0 004E7250 140040E6 */  swc1       $f0, 0x14($s2)
     /* 3E73D4 004E7254 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 3E73D8 004E7258 74A0130C */  jal        func_004E81D0
+    /* 3E73D8 004E7258 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E73DC 004E725C 180040E6 */   swc1      $f0, 0x18($s2)
     /* 3E73E0 004E7260 1C000010 */  b          .L004E72D4
     /* 3E73E4 004E7264 2D804000 */   daddu     $s0, $v0, $zero
   .L004E7268:
-    /* 3E73E8 004E7268 74A0130C */  jal        func_004E81D0
+    /* 3E73E8 004E7268 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E73EC 004E726C 2D302002 */   daddu     $a2, $s1, $zero
     /* 3E73F0 004E7270 18000010 */  b          .L004E72D4
     /* 3E73F4 004E7274 2D804000 */   daddu     $s0, $v0, $zero
@@ -221,7 +221,7 @@ glabel func_004E6FB0
     /* 3E743C 004E72BC 2D580000 */   daddu     $t3, $zero, $zero
     /* 3E7440 004E72C0 2D204002 */  daddu      $a0, $s2, $zero
     /* 3E7444 004E72C4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3E7448 004E72C8 74A0130C */  jal        func_004E81D0
+    /* 3E7448 004E72C8 74A0130C */  jal        CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E744C 004E72CC 16050524 */   addiu     $a1, $zero, 0x516
     /* 3E7450 004E72D0 2D804000 */  daddu      $s0, $v0, $zero
   .L004E72D4:

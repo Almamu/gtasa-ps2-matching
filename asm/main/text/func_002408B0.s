@@ -23,7 +23,7 @@ glabel func_002408B0
     /* 140A58 002408D8 2D280000 */  daddu      $a1, $zero, $zero
     /* 140A5C 002408DC 2D480000 */  daddu      $t1, $zero, $zero
     /* 140A60 002408E0 2D500000 */  daddu      $t2, $zero, $zero
-    /* 140A64 002408E4 FC17090C */  jal        func_00245FF0
+    /* 140A64 002408E4 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 140A68 002408E8 0000B07F */   sq        $s0, 0x0($sp)
     /* 140A6C 002408EC 2D204002 */  daddu      $a0, $s2, $zero
     /* 140A70 002408F0 4C04090C */  jal        func_00241130

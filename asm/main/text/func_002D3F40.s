@@ -320,7 +320,7 @@ glabel func_002D3F40
   .L002D4378:
     /* 1D44F8 002D4378 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D44FC 002D437C 00000444 */  mfc1       $a0, $f0
-    /* 1D4500 002D4380 28590B0C */  jal        func_002D64A0
+    /* 1D4500 002D4380 28590B0C */  jal        ConvertToSecs__6CStatsFi
     /* 1D4504 002D4384 00000000 */   nop
     /* 1D4508 002D4388 7000043C */  lui        $a0, %hi(gString)
     /* 1D450C 002D438C 1801A2AF */  sw         $v0, 0x118($sp)

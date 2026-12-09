@@ -38,7 +38,7 @@ glabel func_004F0B70
     /* 3F0D54 004F0BD4 00000000 */  nop
   .L004F0BD8:
     /* 3F0D58 004F0BD8 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 3F0D5C 004F0BDC D0E5110C */  jal        func_00479740
+    /* 3F0D5C 004F0BDC D0E5110C */  jal        GetClosestVehicleInRange__15CVehicleScannerCFv
     /* 3F0D60 004F0BE0 D4004424 */   addiu     $a0, $v0, 0xD4
     /* 3F0D64 004F0BE4 2D804000 */  daddu      $s0, $v0, $zero
     /* 3F0D68 004F0BE8 D3000012 */  beqz       $s0, .L004F0F38
@@ -153,7 +153,7 @@ glabel func_004F0B70
     /* 3F0EF8 004F0D78 36080046 */  c.le.s     $f1, $f0
     /* 3F0EFC 004F0D7C 6E000145 */  bc1t       .L004F0F38
     /* 3F0F00 004F0D80 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3F0F04 004F0D84 4806110C */  jal        func_00441920
+    /* 3F0F04 004F0D84 4806110C */  jal        IsVehicleStealable__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 3F0F08 004F0D88 2D286002 */   daddu     $a1, $s3, $zero
     /* 3F0F0C 004F0D8C 6A004010 */  beqz       $v0, .L004F0F38
     /* 3F0F10 004F0D90 00000000 */   nop

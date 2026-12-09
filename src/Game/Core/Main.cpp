@@ -213,7 +213,8 @@ bool DoRWStuffStartOfFrame(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 Bo
 
     if (alpha != 0)
     {
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight), ColourBottom, ColourBottom,
+        // the PS2's HUD screen, not the screen's size (246100: 640 and 448)
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_HUD_WIDTH, DEFAULT_HUD_HEIGHT), ColourBottom, ColourBottom,
                             ColourTop, ColourTop);
     }
 
@@ -517,10 +518,9 @@ char *GetLevelSplashScreen(int32 level)
 
 void LoadingScreen(const char *pMsg, const char *pMsg2, const char *pSplashName)
 {
+    // the PS2's only sets the message (2466d0: no NewChunkLoaded after it)
     if (pMsg)
         CLoadingScreen::SetLoadingBarMsg(pMsg, pMsg2);
-
-    CLoadingScreen::NewChunkLoaded();
 }
 
 void PrintRwUsageInfo()
@@ -654,10 +654,8 @@ void RenderEffects()
 
     CWaterCannons::Render();
 
-    CWaterLevel::RenderWaterFog();
-
-    CClouds::MovingFogRender();
-    CClouds::VolumetricCloudsRender();
+    // (PC's RenderWaterFog, MovingFogRender and VolumetricCloudsRender aren't called here on the PS2: 246fd0 goes on
+    // to the search lights)
 
     if (CHeli::GetNumberOfHeliSearchLights() || CTheScripts::GetNumberOfSearchLights())
     {

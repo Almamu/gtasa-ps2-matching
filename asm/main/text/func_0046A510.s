@@ -394,7 +394,7 @@ glabel func_0046A510
     /* 36AC38 0046AAB8 3001A527 */  addiu      $a1, $sp, 0x130
     /* 36AC3C 0046AABC 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 36AC40 0046AAC0 0000A2FC */  sd         $v0, 0x0($a1)
-    /* 36AC44 0046AAC4 0823120C */  jal        func_00488C20
+    /* 36AC44 0046AAC4 0823120C */  jal        TriggerWaterSplash__4Fx_cFR7CVector
     /* 36AC48 0046AAC8 0800A0E4 */   swc1      $f0, 0x8($a1)
     /* 36AC4C 0046AACC 01000224 */  addiu      $v0, $zero, 0x1
     /* 36AC50 0046AAD0 34010426 */  addiu      $a0, $s0, 0x134

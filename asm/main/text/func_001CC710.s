@@ -34,7 +34,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CC8E4 001CC764 66048394 */  lhu        $v1, 0x466($a0)
     /* CC8E8 001CC768 03006010 */  beqz       $v1, .L001CC778
     /* CC8EC 001CC76C 2DA08000 */   daddu     $s4, $a0, $zero
-    /* CC8F0 001CC770 CC40150C */  jal        func_00550330
+    /* CC8F0 001CC770 CC40150C */  jal        srand
     /* CC8F4 001CC774 FFFF6430 */   andi      $a0, $v1, 0xFFFF
   .L001CC778:
     /* CC8F8 001CC778 98038586 */  lh         $a1, 0x398($s4)

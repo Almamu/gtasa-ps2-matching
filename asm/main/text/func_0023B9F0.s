@@ -264,11 +264,11 @@ glabel func_0023B9F0
     /* 13BF10 0023BD90 38A88827 */  addiu      $t0, $gp, %gp_rel(D_00665A28)
     /* 13BF14 0023BD94 A001A0E7 */  swc1       $f0, 0x1A0($sp)
     /* 13BF18 0023BD98 A801A0AF */  sw         $zero, 0x1A8($sp)
-    /* 13BF1C 0023BD9C A0AC090C */  jal        func_0026B280
+    /* 13BF1C 0023BD9C A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 13BF20 0023BDA0 A401A1E7 */   swc1      $f1, 0x1A4($sp)
     /* 13BF24 0023BDA4 300002AE */  sw         $v0, 0x30($s0)
     /* 13BF28 0023BDA8 3000048E */  lw         $a0, 0x30($s0)
-    /* 13BF2C 0023BDAC CCB0090C */  jal        func_0026C330
+    /* 13BF2C 0023BDAC CCB0090C */  jal        SetBlipSprite__6CRadarFii
     /* 13BF30 0023BDB0 29000524 */   addiu     $a1, $zero, 0x29
   .L0023BDB4:
     /* 13BF34 0023BDB4 2D200000 */  daddu      $a0, $zero, $zero
@@ -296,7 +296,7 @@ glabel func_0023B9F0
     /* 13BF88 0023BE08 9801A0E7 */  swc1       $f0, 0x198($sp)
     /* 13BF8C 0023BE0C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13BF90 0023BE10 9C01A1E7 */   swc1      $f1, 0x19C($sp)
-    /* 13BF94 0023BE14 24AB090C */  jal        func_0026AC90
+    /* 13BF94 0023BE14 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13BF98 0023BE18 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13BF9C 0023BE1C B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13BFA0 0023BE20 BCAB090C */  jal        func_0026AEF0
@@ -344,7 +344,7 @@ glabel func_0023B9F0
     /* 13C040 0023BEC0 9001A0E7 */  swc1       $f0, 0x190($sp)
     /* 13C044 0023BEC4 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C048 0023BEC8 9401A1E7 */   swc1      $f1, 0x194($sp)
-    /* 13C04C 0023BECC 24AB090C */  jal        func_0026AC90
+    /* 13C04C 0023BECC 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C050 0023BED0 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C054 0023BED4 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C058 0023BED8 BCAB090C */  jal        func_0026AEF0
@@ -364,7 +364,7 @@ glabel func_0023B9F0
     /* 13C08C 0023BF0C 8801A0E7 */  swc1       $f0, 0x188($sp)
     /* 13C090 0023BF10 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C094 0023BF14 8C01A1E7 */   swc1      $f1, 0x18C($sp)
-    /* 13C098 0023BF18 24AB090C */  jal        func_0026AC90
+    /* 13C098 0023BF18 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C09C 0023BF1C B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C0A0 0023BF20 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C0A4 0023BF24 BCAB090C */  jal        func_0026AEF0
@@ -392,7 +392,7 @@ glabel func_0023B9F0
     /* 13C0F4 0023BF74 8001A0E7 */  swc1       $f0, 0x180($sp)
     /* 13C0F8 0023BF78 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C0FC 0023BF7C 8401A1E7 */   swc1      $f1, 0x184($sp)
-    /* 13C100 0023BF80 24AB090C */  jal        func_0026AC90
+    /* 13C100 0023BF80 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C104 0023BF84 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C108 0023BF88 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C10C 0023BF8C BCAB090C */  jal        func_0026AEF0
@@ -419,7 +419,7 @@ glabel func_0023B9F0
     /* 13C158 0023BFD8 7801A0E7 */  swc1       $f0, 0x178($sp)
     /* 13C15C 0023BFDC ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C160 0023BFE0 7C01A1E7 */   swc1      $f1, 0x17C($sp)
-    /* 13C164 0023BFE4 24AB090C */  jal        func_0026AC90
+    /* 13C164 0023BFE4 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C168 0023BFE8 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C16C 0023BFEC B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C170 0023BFF0 BCAB090C */  jal        func_0026AEF0
@@ -446,7 +446,7 @@ glabel func_0023B9F0
     /* 13C1BC 0023C03C 7001A0E7 */  swc1       $f0, 0x170($sp)
     /* 13C1C0 0023C040 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C1C4 0023C044 7401A1E7 */   swc1      $f1, 0x174($sp)
-    /* 13C1C8 0023C048 24AB090C */  jal        func_0026AC90
+    /* 13C1C8 0023C048 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C1CC 0023C04C B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C1D0 0023C050 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C1D4 0023C054 BCAB090C */  jal        func_0026AEF0
@@ -510,7 +510,7 @@ glabel func_0023B9F0
     /* 13C2A8 0023C128 6801A0E7 */  swc1       $f0, 0x168($sp)
     /* 13C2AC 0023C12C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C2B0 0023C130 6C01A1E7 */   swc1      $f1, 0x16C($sp)
-    /* 13C2B4 0023C134 24AB090C */  jal        func_0026AC90
+    /* 13C2B4 0023C134 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C2B8 0023C138 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C2BC 0023C13C B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C2C0 0023C140 BCAB090C */  jal        func_0026AEF0
@@ -699,7 +699,7 @@ glabel func_0023B9F0
     /* 13C574 0023C3F4 6001A0E7 */  swc1       $f0, 0x160($sp)
     /* 13C578 0023C3F8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C57C 0023C3FC 6401A1E7 */   swc1      $f1, 0x164($sp)
-    /* 13C580 0023C400 24AB090C */  jal        func_0026AC90
+    /* 13C580 0023C400 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C584 0023C404 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C588 0023C408 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C58C 0023C40C BCAB090C */  jal        func_0026AEF0
@@ -719,7 +719,7 @@ glabel func_0023B9F0
     /* 13C5C0 0023C440 5801A0E7 */  swc1       $f0, 0x158($sp)
     /* 13C5C4 0023C444 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C5C8 0023C448 5C01A1E7 */   swc1      $f1, 0x15C($sp)
-    /* 13C5CC 0023C44C 24AB090C */  jal        func_0026AC90
+    /* 13C5CC 0023C44C 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C5D0 0023C450 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C5D4 0023C454 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C5D8 0023C458 BCAB090C */  jal        func_0026AEF0
@@ -814,7 +814,7 @@ glabel func_0023B9F0
     /* 13C724 0023C5A4 5001A0E7 */  swc1       $f0, 0x150($sp)
     /* 13C728 0023C5A8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C72C 0023C5AC 5401A1E7 */   swc1      $f1, 0x154($sp)
-    /* 13C730 0023C5B0 24AB090C */  jal        func_0026AC90
+    /* 13C730 0023C5B0 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C734 0023C5B4 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C738 0023C5B8 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C73C 0023C5BC BCAB090C */  jal        func_0026AEF0
@@ -834,7 +834,7 @@ glabel func_0023B9F0
     /* 13C770 0023C5F0 4801A0E7 */  swc1       $f0, 0x148($sp)
     /* 13C774 0023C5F4 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C778 0023C5F8 4C01A1E7 */   swc1      $f1, 0x14C($sp)
-    /* 13C77C 0023C5FC 24AB090C */  jal        func_0026AC90
+    /* 13C77C 0023C5FC 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C780 0023C600 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C784 0023C604 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C788 0023C608 BCAB090C */  jal        func_0026AEF0
@@ -933,7 +933,7 @@ glabel func_0023B9F0
     /* 13C8E0 0023C760 4001A0E7 */  swc1       $f0, 0x140($sp)
     /* 13C8E4 0023C764 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C8E8 0023C768 4401A1E7 */   swc1      $f1, 0x144($sp)
-    /* 13C8EC 0023C76C 24AB090C */  jal        func_0026AC90
+    /* 13C8EC 0023C76C 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C8F0 0023C770 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C8F4 0023C774 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C8F8 0023C778 BCAB090C */  jal        func_0026AEF0
@@ -952,7 +952,7 @@ glabel func_0023B9F0
     /* 13C928 0023C7A8 3801A0E7 */  swc1       $f0, 0x138($sp)
     /* 13C92C 0023C7AC ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C930 0023C7B0 3C01A1E7 */   swc1      $f1, 0x13C($sp)
-    /* 13C934 0023C7B4 24AB090C */  jal        func_0026AC90
+    /* 13C934 0023C7B4 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C938 0023C7B8 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C93C 0023C7BC B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13C940 0023C7C0 BCAB090C */  jal        func_0026AEF0
@@ -1046,7 +1046,7 @@ glabel func_0023B9F0
     /* 13CA88 0023C908 3001A0E7 */  swc1       $f0, 0x130($sp)
     /* 13CA8C 0023C90C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13CA90 0023C910 3401A1E7 */   swc1      $f1, 0x134($sp)
-    /* 13CA94 0023C914 24AB090C */  jal        func_0026AC90
+    /* 13CA94 0023C914 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13CA98 0023C918 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13CA9C 0023C91C B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13CAA0 0023C920 BCAB090C */  jal        func_0026AEF0
@@ -1065,7 +1065,7 @@ glabel func_0023B9F0
     /* 13CAD0 0023C950 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 13CAD4 0023C954 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13CAD8 0023C958 2C01A1E7 */   swc1      $f1, 0x12C($sp)
-    /* 13CADC 0023C95C 24AB090C */  jal        func_0026AC90
+    /* 13CADC 0023C95C 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13CAE0 0023C960 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13CAE4 0023C964 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 13CAE8 0023C968 BCAB090C */  jal        func_0026AEF0

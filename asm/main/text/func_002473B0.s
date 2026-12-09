@@ -41,7 +41,7 @@ glabel func_002473B0
     /* 14759C 0024741C 2D106000 */   daddu     $v0, $v1, $zero
   .L00247420:
     /* 1475A0 00247420 0E3C023C */  lui        $v0, (0x3C0EFA35 >> 16)
-    /* 1475A4 00247424 909A80C7 */  lwc1       $f0, %gp_rel(D_00664C80)($gp)
+    /* 1475A4 00247424 909A80C7 */  lwc1       $f0, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 1475A8 00247428 35FA4234 */  ori        $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     /* 1475AC 0024742C 00088244 */  mtc1       $v0, $f1
     /* 1475B0 00247430 D4EC140C */  jal        tanf
@@ -51,7 +51,7 @@ glabel func_002473B0
     /* 1475C0 00247440 ABAA4234 */  ori        $v0, $v0, (0x3FAAAAAB & 0xFFFF)
     /* 1475C4 00247444 2D280002 */  daddu      $a1, $s0, $zero
     /* 1475C8 00247448 00688244 */  mtc1       $v0, $f13
-    /* 1475CC 0024744C D447040C */  jal        func_00111F50
+    /* 1475CC 0024744C D447040C */  jal        CameraSize__FP8RwCameraP6RwRectff
     /* 1475D0 00247450 06030046 */   mov.s     $f12, $f0
     /* 1475D4 00247454 1A000010 */  b          .L002474C0
     /* 1475D8 00247458 01000224 */   addiu     $v0, $zero, 0x1
@@ -66,7 +66,7 @@ glabel func_002473B0
   .L00247478:
     /* 1475F8 00247478 AC0A090C */  jal        func_00242AB0
     /* 1475FC 0024747C 00000000 */   nop
-    /* 147600 00247480 746D0E0C */  jal        func_0039B5D0
+    /* 147600 00247480 746D0E0C */  jal        RsRwTerminate__Fv
     /* 147604 00247484 00000000 */   nop
     /* 147608 00247488 0D000010 */  b          .L002474C0
     /* 14760C 0024748C 01000224 */   addiu     $v0, $zero, 0x1

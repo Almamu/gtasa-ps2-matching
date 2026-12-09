@@ -19,6 +19,6 @@ dlabel __vt__35CTaskComplexFollowLeaderInFormation
     /* 562194 00662014 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562198 00662018 10DD4A00 */ .word CreateNextSubTask__35CTaskComplexFollowLeaderInFormationFP4CPed
     /* 56219C 0066201C 80DE4A00 */ .word CreateFirstSubTask__35CTaskComplexFollowLeaderInFormationFP4CPed
-    /* 5621A0 00662020 00DF4A00 */ .word func_004ADF00
+    /* 5621A0 00662020 00DF4A00 */ .word ControlSubTask__35CTaskComplexFollowLeaderInFormationFP4CPed
     /* 5621A4 00662024 00000000 */ .word 0x00000000
 enddlabel __vt__35CTaskComplexFollowLeaderInFormation

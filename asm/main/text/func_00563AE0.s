@@ -346,7 +346,7 @@ glabel AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
     /* 46411C 00563F9C 00000000 */  nop
   .L00563FA0:
     /* 464120 00563FA0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 464124 00563FA4 9C8C150C */  jal        func_00563270
+    /* 464124 00563FA4 9C8C150C */  jal        CanWePlayGlobalSpeechContext__23CAEPedSpeechAudioEntityFs
     /* 464128 00563FA8 2D284002 */   daddu     $a1, $s2, $zero
     /* 46412C 00563FAC 3C840200 */  dsll32     $s0, $v0, 16
     /* 464130 00563FB0 3F841000 */  dsra32     $s0, $s0, 16
@@ -361,7 +361,7 @@ glabel AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
   .L00563FD0:
     /* 464150 00563FD0 2D208002 */  daddu      $a0, $s4, $zero
     /* 464154 00563FD4 2D284002 */  daddu      $a1, $s2, $zero
-    /* 464158 00563FD8 5488150C */  jal        func_00562150
+    /* 464158 00563FD8 5488150C */  jal        GetSoundAndBankIDs__23CAEPedSpeechAudioEntityFsPs
     /* 46415C 00563FDC BE00A627 */   addiu     $a2, $sp, 0xBE
     /* 464160 00563FE0 3CAC0200 */  dsll32     $s5, $v0, 16
     /* 464164 00563FE4 3FAC1500 */  dsra32     $s5, $s5, 16
@@ -385,7 +385,7 @@ glabel AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
     /* 4641A4 00564024 00000000 */  nop
   .L00564028:
     /* 4641A8 00564028 2D208002 */  daddu      $a0, $s4, $zero
-    /* 4641AC 0056402C 9C8D150C */  jal        func_00563670
+    /* 4641AC 0056402C 9C8D150C */  jal        SetNextPlayTime__23CAEPedSpeechAudioEntityFs
     /* 4641B0 00564030 2D284002 */   daddu     $a1, $s2, $zero
     /* 4641B4 00564034 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 4641B8 00564038 8800023C */  lui        $v0, %hi(s_PedSpeechSlots__23CAEPedSpeechAudioEntity)

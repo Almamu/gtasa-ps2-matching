@@ -295,7 +295,7 @@ glabel CreateEffects__7CEntityFv
     /* 12E290 0022E110 FFFF8424 */  addiu      $a0, $a0, -0x1
     /* 12E294 0022E114 00000000 */  nop
   .L0022E118:
-    /* 12E298 0022E118 CC40150C */  jal        func_00550330
+    /* 12E298 0022E118 CC40150C */  jal        srand
     /* 12E29C 0022E11C 21204402 */   addu      $a0, $s2, $a0
   .L0022E120:
     /* 12E2A0 0022E120 1400428E */  lw         $v0, 0x14($s2)

@@ -9,7 +9,7 @@ nonmatching __vt__23CTaskSimpleThrowControl
 dlabel __vt__23CTaskSimpleThrowControl
     /* 55F030 0065EEB0 00000000 */ .word 0x00000000
     /* 55F034 0065EEB4 00000000 */ .word 0x00000000
-    /* 55F038 0065EEB8 B0944000 */ .word func_004094B0
+    /* 55F038 0065EEB8 B0944000 */ .word __dt__23CTaskSimpleThrowControlFv
     /* 55F03C 0065EEBC B0744100 */ .word Clone__23CTaskSimpleThrowControlCFv
     /* 55F040 0065EEC0 90FA1F00 */ .word func_001FFA90
     /* 55F044 0065EEC4 A0FA1F00 */ .word func_001FFAA0

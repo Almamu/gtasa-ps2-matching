@@ -74,7 +74,7 @@ glabel func_00179D80
     /* 79FE8 00179E68 C1000010 */  b          .L0017A170
     /* 79FEC 00179E6C 000002A2 */   sb        $v0, 0x0($s0)
   .L00179E70:
-    /* 79FF0 00179E70 2826090C */  jal        func_002498A0
+    /* 79FF0 00179E70 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 79FF4 00179E74 00000000 */   nop
     /* 79FF8 00179E78 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 79FFC 00179E7C 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -90,7 +90,7 @@ glabel func_00179D80
   .L00179EA0:
     /* 7A020 00179EA0 000040AE */  sw         $zero, 0x0($s2)
     /* 7A024 00179EA4 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 7A028 00179EA8 2826090C */  jal        func_002498A0
+    /* 7A028 00179EA8 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 7A02C 00179EAC 2D202002 */   daddu     $a0, $s1, $zero
     /* 7A030 00179EB0 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 7A034 00179EB4 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -149,14 +149,14 @@ glabel func_00179D80
     /* 7A104 00179F84 5400A1E7 */  swc1       $f1, 0x54($sp)
     /* 7A108 00179F88 5800A0E7 */  swc1       $f0, 0x58($sp)
     /* 7A10C 00179F8C 1400628E */  lw         $v0, 0x14($s3)
-    /* 7A110 00179F90 88C0040C */  jal        func_00130220
+    /* 7A110 00179F90 88C0040C */  jal        AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity
     /* 7A114 00179F94 10004724 */   addiu     $a3, $v0, 0x10
     /* 7A118 00179F98 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7A11C 00179F9C DC0462AE */  sw         $v0, 0x4DC($s3)
   .L00179FA0:
     /* 7A120 00179FA0 2D202002 */  daddu      $a0, $s1, $zero
   .L00179FA4:
-    /* 7A124 00179FA4 2826090C */  jal        func_002498A0
+    /* 7A124 00179FA4 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 7A128 00179FA8 00000000 */   nop
     /* 7A12C 00179FAC 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 7A130 00179FB0 3F1C0300 */  dsra32     $v1, $v1, 16

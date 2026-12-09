@@ -15,7 +15,7 @@ glabel func_002A0500
     /* 1A0688 002A0508 3000BFFF */  sd         $ra, 0x30($sp)
     /* 1A068C 002A050C 2000B17F */  sq         $s1, 0x20($sp)
     /* 1A0690 002A0510 1000B07F */  sq         $s0, 0x10($sp)
-    /* 1A0694 002A0514 D05B0B0C */  jal        func_002D6F40
+    /* 1A0694 002A0514 D05B0B0C */  jal        UpdateRespectStat__6CStatsFUc
     /* 1A0698 002A0518 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1A069C 002A051C AC5C0B0C */  jal        func_002D72B0
     /* 1A06A0 002A0520 00000000 */   nop

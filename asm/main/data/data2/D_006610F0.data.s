@@ -19,7 +19,7 @@ dlabel __vt__29CTaskComplexGoToPointAnyMeans
     /* 561294 00661114 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561298 00661118 50A94500 */ .word func_0045A950
     /* 56129C 0066111C C0AA4500 */ .word CreateFirstSubTask__29CTaskComplexGoToPointAnyMeansFP4CPed
-    /* 5612A0 00661120 90AB4500 */ .word func_0045AB90
+    /* 5612A0 00661120 90AB4500 */ .word ControlSubTask__29CTaskComplexGoToPointAnyMeansFP4CPed
     /* 5612A4 00661124 00000000 */ .word 0x00000000
     /* 5612A8 00661128 00000000 */ .word 0x00000000
     /* 5612AC 0066112C 00000000 */ .word 0x00000000

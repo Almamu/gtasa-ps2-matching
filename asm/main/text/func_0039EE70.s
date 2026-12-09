@@ -34,7 +34,7 @@ glabel FindWindModifier__14CWindModifiersF7CVectorPfPf
     /* 29F044 0039EEC4 83000C3C */  lui        $t4, %hi(D_0082B300)
     /* 29F048 0039EEC8 00408D44 */  mtc1       $t5, $f8
     /* 29F04C 0039EECC 2D400000 */  daddu      $t0, $zero, $zero
-    /* 29F050 0039EED0 8300023C */  lui        $v0, %hi(D_0082B2F0)
+    /* 29F050 0039EED0 8300023C */  lui        $v0, %hi(Array__14CWindModifiers)
     /* 29F054 0039EED4 2D480000 */  daddu      $t1, $zero, $zero
     /* 29F058 0039EED8 00688E44 */  mtc1       $t6, $f13
     /* 29F05C 0039EEDC FCB2C624 */  addiu      $a2, $a2, %lo(D_0082B2FC)
@@ -45,11 +45,11 @@ glabel FindWindModifier__14CWindModifiersF7CVectorPfPf
     /* 29F070 0039EEF0 080040E5 */  swc1       $f0, 0x8($t2)
     /* 29F074 0039EEF4 F8B28424 */  addiu      $a0, $a0, %lo(D_0082B2F8)
     /* 29F078 0039EEF8 A0410A3C */  lui        $t2, (0x41A00000 >> 16)
-    /* 29F07C 0039EEFC 20128B8F */  lw         $t3, %gp_rel(D_0066C410)($gp)
+    /* 29F07C 0039EEFC 20128B8F */  lw         $t3, %gp_rel(Number__14CWindModifiers)($gp)
     /* 29F080 0039EF00 6800A0C7 */  lwc1       $f0, 0x68($sp)
     /* 29F084 0039EF04 F4B26324 */  addiu      $v1, $v1, %lo(D_0082B2F4)
     /* 29F088 0039EF08 00388A44 */  mtc1       $t2, $f7
-    /* 29F08C 0039EF0C F0B24224 */  addiu      $v0, $v0, %lo(D_0082B2F0)
+    /* 29F08C 0039EF0C F0B24224 */  addiu      $v0, $v0, %lo(Array__14CWindModifiers)
     /* 29F090 0039EF10 6800ABC7 */  lwc1       $f11, 0x68($sp)
     /* 29F094 0039EF14 5000A727 */  addiu      $a3, $sp, 0x50
     /* 29F098 0039EF18 F0410A3C */  lui        $t2, (0x41F00000 >> 16)

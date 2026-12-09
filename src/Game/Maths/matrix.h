@@ -135,12 +135,7 @@ CMatrix operator*(const CMatrix &m1, const CMatrix &m2);
 CMatrix operator+(const CMatrix &m1, const CMatrix &m2);
 CVector operator*(const CMatrix &m, const CVector &v);
 
-// inline: C3dMarkers::DirectionArrowsDraw calls operator* and operator= in its place
-inline CMatrix &CMatrix::operator*=(const CMatrix &m)
-{
-    *this = *this * m;
-    return *this;
-}
+// out of line on the PS2, hand-written in Matrix.cpp (10fc70: fifteen callers)
 
 // after the class, where libGTASA's DWARF has it (matrix.h:242). The in-class Translate(const CVector &) calls it before
 // its body, so cl 13 compiles that one, and every caller, at the end of the unit (#3750: CQuadBike::PreRender waits in

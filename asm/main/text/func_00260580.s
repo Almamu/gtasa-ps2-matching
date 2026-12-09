@@ -2697,7 +2697,7 @@ glabel func_00260580
     /* 162D78 00262BF8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 162D7C 00262BFC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 162D80 00262C00 2D280000 */   daddu     $a1, $zero, $zero
-    /* 162D84 00262C04 04610B0C */  jal        func_002D8410
+    /* 162D84 00262C04 04610B0C */  jal        UpdateStatsWhenFlying__6CStatsFP8CVehicle
     /* 162D88 00262C08 2D204000 */   daddu     $a0, $v0, $zero
     /* 162D8C 00262C0C 4E000010 */  b          .L00262D48
     /* 162D90 00262C10 00000000 */   nop
@@ -2712,7 +2712,7 @@ glabel func_00260580
     /* 162DB0 00262C30 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 162DB4 00262C34 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 162DB8 00262C38 2D280000 */   daddu     $a1, $zero, $zero
-    /* 162DBC 00262C3C CC610B0C */  jal        func_002D8730
+    /* 162DBC 00262C3C CC610B0C */  jal        UpdateStatsWhenOnMotorBike__6CStatsFP5CBike
     /* 162DC0 00262C40 2D204000 */   daddu     $a0, $v0, $zero
     /* 162DC4 00262C44 40000010 */  b          .L00262D48
     /* 162DC8 00262C48 00000000 */   nop
@@ -2721,7 +2721,7 @@ glabel func_00260580
     /* 162DD0 00262C50 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 162DD4 00262C54 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 162DD8 00262C58 2D280000 */   daddu     $a1, $zero, $zero
-    /* 162DDC 00262C5C 3C600B0C */  jal        func_002D80F0
+    /* 162DDC 00262C5C 3C600B0C */  jal        UpdateStatsWhenDriving__6CStatsFP8CVehicle
     /* 162DE0 00262C60 2D204000 */   daddu     $a0, $v0, $zero
     /* 162DE4 00262C64 38000010 */  b          .L00262D48
     /* 162DE8 00262C68 00000000 */   nop

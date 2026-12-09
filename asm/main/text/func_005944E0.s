@@ -613,7 +613,7 @@ glabel func_005944E0
     /* 494EB4 00594D34 180054E6 */   swc1      $f20, 0x18($s2)
   .L00594D38:
     /* 494EB8 00594D38 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 494EBC 00594D3C 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 494EBC 00594D3C 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 494EC0 00594D40 00008344 */  mtc1       $v1, $f0
     /* 494EC4 00594D44 00000000 */  nop
     /* 494EC8 00594D48 34080046 */  c.lt.s     $f1, $f0
@@ -679,7 +679,7 @@ glabel func_005944E0
     /* 494FA0 00594E20 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 494FA4 00594E24 180044AE */  sw         $a0, 0x18($s2)
     /* 494FA8 00594E28 00008344 */  mtc1       $v1, $f0
-    /* 494FAC 00594E2C 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 494FAC 00594E2C 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 494FB0 00594E30 34080046 */  c.lt.s     $f1, $f0
     /* 494FB4 00594E34 04000145 */  bc1t       .L00594E48
     /* 494FB8 00594E38 803D033C */   lui       $v1, (0x3D800000 >> 16)

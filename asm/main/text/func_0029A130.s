@@ -1383,7 +1383,7 @@ glabel func_0029A130
     /* 19B628 0029B4A8 80000824 */  addiu      $t0, $zero, 0x80
     /* 19B62C 0029B4AC 866B0046 */  mov.s      $f14, $f13
     /* 19B630 0029B4B0 C66C0046 */  mov.s      $f19, $f13
-    /* 19B634 0029B4B4 E04D040C */  jal        func_00113780
+    /* 19B634 0029B4B4 E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 19B638 0029B4B8 C7630046 */   neg.s     $f15, $f12
     /* 19B63C 0029B4BC 22010010 */  b          .L0029B948
     /* 19B640 0029B4C0 00000000 */   nop
@@ -1408,7 +1408,7 @@ glabel func_0029A130
     /* 19B688 0029B508 C66C0046 */  mov.s      $f19, $f13
     /* 19B68C 0029B50C 2D500000 */  daddu      $t2, $zero, $zero
     /* 19B690 0029B510 C7630046 */  neg.s      $f15, $f12
-    /* 19B694 0029B514 E04D040C */  jal        func_00113780
+    /* 19B694 0029B514 E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 19B698 0029B518 2D580000 */   daddu     $t3, $zero, $zero
     /* 19B69C 0029B51C 0A010010 */  b          .L0029B948
     /* 19B6A0 0029B520 00000000 */   nop
@@ -1534,9 +1534,9 @@ glabel func_0029A130
     /* 19B864 0029B6E4 00080046 */  add.s      $f0, $f1, $f0
     /* 19B868 0029B6E8 E440040C */  jal        Normalise__7CVectorFv
     /* 19B86C 0029B6EC 8801A0E7 */   swc1      $f0, 0x188($sp)
-    /* 19B870 0029B6F0 F408858F */  lw         $a1, %gp_rel(D_0066BAE4)($gp)
-    /* 19B874 0029B6F4 7100033C */  lui        $v1, %hi(D_00709480)
-    /* 19B878 0029B6F8 80946324 */  addiu      $v1, $v1, %lo(D_00709480)
+    /* 19B870 0029B6F0 F408858F */  lw         $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
+    /* 19B874 0029B6F4 7100033C */  lui        $v1, %hi(m_VectorToSun__10CTimeCycle)
+    /* 19B878 0029B6F8 80946324 */  addiu      $v1, $v1, %lo(m_VectorToSun__10CTimeCycle)
     /* 19B87C 0029B6FC 8001A6C7 */  lwc1       $f6, 0x180($sp)
     /* 19B880 0029B700 8401A4C7 */  lwc1       $f4, 0x184($sp)
     /* 19B884 0029B704 8801A2C7 */  lwc1       $f2, 0x188($sp)

@@ -598,7 +598,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7DFDC 0017DE5C 2D280000 */  daddu      $a1, $zero, $zero
     /* 7DFE0 0017DE60 2D304002 */  daddu      $a2, $s2, $zero
     /* 7DFE4 0017DE64 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7DFE8 0017DE68 84F4050C */  jal        func_0017D210
+    /* 7DFE8 0017DE68 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7DFEC 0017DE6C 2D50E000 */   daddu     $t2, $a3, $zero
     /* 7DFF0 0017DE70 C0056592 */  lbu        $a1, 0x5C0($s3)
     /* 7DFF4 0017DE74 01004330 */  andi       $v1, $v0, 0x1
@@ -626,7 +626,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E044 0017DEC4 2D304002 */  daddu      $a2, $s2, $zero
     /* 7E048 0017DEC8 2D38A000 */  daddu      $a3, $a1, $zero
     /* 7E04C 0017DECC 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7E050 0017DED0 84F4050C */  jal        func_0017D210
+    /* 7E050 0017DED0 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E054 0017DED4 2D50A000 */   daddu     $t2, $a1, $zero
     /* 7E058 0017DED8 01002332 */  andi       $v1, $s1, 0x1
   .L0017DEDC:
@@ -646,7 +646,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E088 0017DF08 2D304002 */  daddu      $a2, $s2, $zero
     /* 7E08C 0017DF0C 2D380000 */  daddu      $a3, $zero, $zero
     /* 7E090 0017DF10 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7E094 0017DF14 84F4050C */  jal        func_0017D210
+    /* 7E094 0017DF14 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E098 0017DF18 01000A24 */   addiu     $t2, $zero, 0x1
     /* 7E09C 0017DF1C C0056592 */  lbu        $a1, 0x5C0($s3)
     /* 7E0A0 0017DF20 01004330 */  andi       $v1, $v0, 0x1
@@ -674,7 +674,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E0F0 0017DF70 2D304002 */  daddu      $a2, $s2, $zero
     /* 7E0F4 0017DF74 2D380000 */  daddu      $a3, $zero, $zero
     /* 7E0F8 0017DF78 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7E0FC 0017DF7C 84F4050C */  jal        func_0017D210
+    /* 7E0FC 0017DF7C 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E100 0017DF80 2D50A000 */   daddu     $t2, $a1, $zero
   .L0017DF84:
     /* 7E104 0017DF84 D005648E */  lw         $a0, 0x5D0($s3)
@@ -835,7 +835,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E334 0017E1B4 2D304002 */  daddu      $a2, $s2, $zero
     /* 7E338 0017E1B8 01000724 */  addiu      $a3, $zero, 0x1
     /* 7E33C 0017E1BC 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7E340 0017E1C0 84F4050C */  jal        func_0017D210
+    /* 7E340 0017E1C0 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E344 0017E1C4 2D500000 */   daddu     $t2, $zero, $zero
     /* 7E348 0017E1C8 C0056592 */  lbu        $a1, 0x5C0($s3)
     /* 7E34C 0017E1CC 01004330 */  andi       $v1, $v0, 0x1
@@ -863,7 +863,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E39C 0017E21C 2D304002 */  daddu      $a2, $s2, $zero
     /* 7E3A0 0017E220 2D38A000 */  daddu      $a3, $a1, $zero
     /* 7E3A4 0017E224 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7E3A8 0017E228 84F4050C */  jal        func_0017D210
+    /* 7E3A8 0017E228 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E3AC 0017E22C 2D500000 */   daddu     $t2, $zero, $zero
     /* 7E3B0 0017E230 01002332 */  andi       $v1, $s1, 0x1
   .L0017E234:
@@ -883,7 +883,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E3E0 0017E260 2D304002 */  daddu      $a2, $s2, $zero
     /* 7E3E4 0017E264 2D380000 */  daddu      $a3, $zero, $zero
     /* 7E3E8 0017E268 2D482002 */  daddu      $t1, $s1, $zero
-    /* 7E3EC 0017E26C 84F4050C */  jal        func_0017D210
+    /* 7E3EC 0017E26C 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E3F0 0017E270 2D500000 */   daddu     $t2, $zero, $zero
     /* 7E3F4 0017E274 C0056592 */  lbu        $a1, 0x5C0($s3)
     /* 7E3F8 0017E278 01004330 */  andi       $v1, $v0, 0x1
@@ -911,7 +911,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7E448 0017E2C8 2D482002 */  daddu      $t1, $s1, $zero
     /* 7E44C 0017E2CC 01000524 */  addiu      $a1, $zero, 0x1
     /* 7E450 0017E2D0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 7E454 0017E2D4 84F4050C */  jal        func_0017D210
+    /* 7E454 0017E2D4 84F4050C */  jal        DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
     /* 7E458 0017E2D8 2D500000 */   daddu     $t2, $zero, $zero
   .L0017E2DC:
     /* 7E45C 0017E2DC 9000BFDF */  ld         $ra, 0x90($sp)

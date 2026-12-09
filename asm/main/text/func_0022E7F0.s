@@ -60,9 +60,9 @@ glabel func_0022E7F0
     /* 12EA24 0022E8A4 07006330 */  andi       $v1, $v1, 0x7
     /* 12EA28 0022E8A8 05006214 */  bne        $v1, $v0, .L0022E8C0
     /* 12EA2C 0022E8AC 00000000 */   nop
-    /* 12EA30 0022E8B0 E806828F */  lw         $v0, %gp_rel(D_0066B8D8)($gp)
+    /* 12EA30 0022E8B0 E806828F */  lw         $v0, %gp_rel(gBuildings)($gp)
     /* 12EA34 0022E8B4 01004224 */  addiu      $v0, $v0, 0x1
-    /* 12EA38 0022E8B8 E80682AF */  sw         $v0, %gp_rel(D_0066B8D8)($gp)
+    /* 12EA38 0022E8B8 E80682AF */  sw         $v0, %gp_rel(gBuildings)($gp)
     /* 12EA3C 0022E8BC 00000000 */  nop
   .L0022E8C0:
     /* 12EA40 0022E8C0 1400228E */  lw         $v0, 0x14($s1)

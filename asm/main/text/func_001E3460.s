@@ -234,7 +234,7 @@ glabel func_001E3460
     /* E3938 001E37B8 2D100000 */   daddu     $v0, $zero, $zero
     /* E393C 001E37BC 00000000 */  nop
   .L001E37C0:
-    /* E3940 001E37C0 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* E3940 001E37C0 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* E3944 001E37C4 01181446 */  sub.s      $f0, $f3, $f20
     /* E3948 001E37C8 36000146 */  c.le.s     $f0, $f1
     /* E394C 001E37CC 04000145 */  bc1t       .L001E37E0
@@ -334,7 +334,7 @@ glabel func_001E3460
     /* E3AA8 001E3928 00000000 */   nop
     /* E3AAC 001E392C 00000000 */  nop
   .L001E3930:
-    /* E3AB0 001E3930 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* E3AB0 001E3930 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* E3AB4 001E3934 01181446 */  sub.s      $f0, $f3, $f20
     /* E3AB8 001E3938 36000146 */  c.le.s     $f0, $f1
     /* E3ABC 001E393C 04000145 */  bc1t       .L001E3950

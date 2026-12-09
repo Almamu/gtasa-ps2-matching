@@ -496,7 +496,7 @@ glabel func_00257AF0
     /* 1583D8 00258258 06A30046 */  mov.s      $f12, $f20
     /* 1583DC 0025825C 1801A4E7 */  swc1       $f4, 0x118($sp)
     /* 1583E0 00258260 1401A2E7 */  swc1       $f2, 0x114($sp)
-    /* 1583E4 00258264 8C16120C */  jal        func_00485A30
+    /* 1583E4 00258264 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 1583E8 00258268 1001A0E7 */   swc1      $f0, 0x110($sp)
     /* 1583EC 0025826C 01001026 */  addiu      $s0, $s0, 0x1
   .L00258270:

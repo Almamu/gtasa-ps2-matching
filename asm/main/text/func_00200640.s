@@ -592,7 +592,7 @@ glabel func_00200640
     /* 101020 00200EA0 00888244 */  mtc1       $v0, $f17
     /* 101024 00200EA4 2042023C */  lui        $v0, (0x42200000 >> 16)
     /* 101028 00200EA8 00908244 */  mtc1       $v0, $f18
-    /* 10102C 00200EAC E04D040C */  jal        func_00113780
+    /* 10102C 00200EAC E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 101030 00200EB0 C66C0046 */   mov.s     $f19, $f13
   .L00200EB4:
     /* 101034 00200EB4 22008486 */  lh         $a0, 0x22($s4)
@@ -803,7 +803,7 @@ glabel func_00200640
     /* 101338 002011B8 866C0046 */  mov.s      $f18, $f13
     /* 10133C 002011BC 2D500000 */  daddu      $t2, $zero, $zero
     /* 101340 002011C0 C68C0046 */  mov.s      $f19, $f17
-    /* 101344 002011C4 44D90B0C */  jal        func_002F6510
+    /* 101344 002011C4 44D90B0C */  jal        RegisterOne__11CShinyTextsF7CVector7CVector7CVector7CVectorffffffffUcUcUcUcf
     /* 101348 002011C8 2D580000 */   daddu     $t3, $zero, $zero
     /* 10134C 002011CC 5E000010 */  b          .L00201348
     /* 101350 002011D0 F000BFDF */   ld        $ra, 0xF0($sp)
@@ -903,7 +903,7 @@ glabel func_00200640
     /* 1014B0 00201330 86740046 */  mov.s      $f18, $f14
     /* 1014B4 00201334 2D502001 */  daddu      $t2, $t1, $zero
     /* 1014B8 00201338 C6640046 */  mov.s      $f19, $f12
-    /* 1014BC 0020133C 44D90B0C */  jal        func_002F6510
+    /* 1014BC 0020133C 44D90B0C */  jal        RegisterOne__11CShinyTextsF7CVector7CVector7CVector7CVectorffffffffUcUcUcUcf
     /* 1014C0 00201340 2D582001 */   daddu     $t3, $t1, $zero
   .L00201344:
     /* 1014C4 00201344 F000BFDF */  ld         $ra, 0xF0($sp)

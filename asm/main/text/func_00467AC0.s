@@ -258,7 +258,7 @@ glabel func_00467AC0
     /* 367FC0 00467E40 2D284002 */  daddu      $a1, $s2, $zero
   .L00467E44:
     /* 367FC4 00467E44 2D200002 */  daddu      $a0, $s0, $zero
-    /* 367FC8 00467E48 D09F060C */  jal        func_001A7F40
+    /* 367FC8 00467E48 D09F060C */  jal        HandlePlayerBreath__10CPlayerPedFbf
     /* 367FCC 00467E4C 06A30046 */   mov.s     $f12, $f20
     /* 367FD0 00467E50 08002292 */  lbu        $v0, 0x8($s1)
     /* 367FD4 00467E54 18004010 */  beqz       $v0, .L00467EB8
@@ -347,7 +347,7 @@ glabel func_00467AC0
   .L00467F8C:
     /* 36810C 00467F8C 2D202002 */  daddu      $a0, $s1, $zero
   .L00467F90:
-    /* 368110 00467F90 2CA4110C */  jal        func_004690B0
+    /* 368110 00467F90 2CA4110C */  jal        ProcessSwimAnims__15CTaskSimpleSwimFP4CPed
     /* 368114 00467F94 2D280002 */   daddu     $a1, $s0, $zero
     /* 368118 00467F98 2D202002 */  daddu      $a0, $s1, $zero
     /* 36811C 00467F9C B0A6110C */  jal        func_00469AC0

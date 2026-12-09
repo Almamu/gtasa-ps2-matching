@@ -115,7 +115,7 @@ glabel func_003A3EC0
     /* 2A41C4 003A4044 2D200002 */  daddu      $a0, $s0, $zero
     /* 2A41C8 003A4048 00608244 */  mtc1       $v0, $f12
     /* 2A41CC 003A404C 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 2A41D0 003A4050 7022160C */  jal        func_005889C0
+    /* 2A41D0 003A4050 7022160C */  jal        IsWanderPathClear__20CPedGeometryAnalyserFRC7CVectorRC7CVectorfi
     /* 2A41D4 003A4054 2D300000 */   daddu     $a2, $zero, $zero
     /* 2A41D8 003A4058 04000324 */  addiu      $v1, $zero, 0x4
     /* 2A41DC 003A405C 04004314 */  bne        $v0, $v1, .L003A4070

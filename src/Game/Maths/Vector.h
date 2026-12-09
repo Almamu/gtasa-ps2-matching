@@ -191,12 +191,14 @@ inline CVector &CVector::operator/=(float f)
 // round MagnitudeSqr() in Magnitude, and cl 13 gives 1.0's with them too (docs/symptoms/2026-11-14-1034-*)
 // The PS2's is hand-written: the three loads into $f2-$f4 through a pointer to the vector, then mula/madda/madd
 // (CVehicle::CanBeDriven, 0x17B910; 570-odd functions have its `mula.s $f2, $f2`). The pointer is why a vector it's
-// asked of is kept in memory
+// asked of is kept in memory. volatile: the PS2's callers read a member twice after it where the compiler would read it
+// once (CColSphere::IntersectPoint, 0x12ca40: m_fRadius loaded for each side of its square), and keep dead stores and
+// copies around it (cbsCalcMeanBSphereRadiusCB, 0x110920)
 inline float CVector::MagnitudeSqr() const
 {
     float result;
     const CVector *pThis = this;
-    asm
+    asm volatile
     {
         lwc1 $f2, 0(pThis)
         lwc1 $f3, 4(pThis)

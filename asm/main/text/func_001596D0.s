@@ -136,7 +136,7 @@ glabel func_001596D0
     /* 59A28 001598A8 00000000 */   nop
     /* 59A2C 001598AC D409448E */  lw         $a0, 0x9D4($s2)
     /* 59A30 001598B0 05A30046 */  abs.s      $f12, $f20
-    /* 59A34 001598B4 FC560F0C */  jal        func_003D5BF0
+    /* 59A34 001598B4 FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 59A38 001598B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 59A3C 001598BC 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 59A40 001598C0 D409448E */   lw        $a0, 0x9D4($s2)
@@ -203,7 +203,7 @@ glabel func_001596D0
     /* 59B20 001599A0 00000000 */   nop
     /* 59B24 001599A4 D809448E */  lw         $a0, 0x9D8($s2)
     /* 59B28 001599A8 05A30046 */  abs.s      $f12, $f20
-    /* 59B2C 001599AC FC560F0C */  jal        func_003D5BF0
+    /* 59B2C 001599AC FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 59B30 001599B0 01000524 */   addiu     $a1, $zero, 0x1
     /* 59B34 001599B4 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 59B38 001599B8 D809448E */   lw        $a0, 0x9D8($s2)

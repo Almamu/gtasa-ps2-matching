@@ -9,7 +9,7 @@ nonmatching __vt__16CEventFireNearby
 dlabel __vt__16CEventFireNearby
     /* 55DBD0 0065DA50 00000000 */ .word 0x00000000
     /* 55DBD4 0065DA54 00000000 */ .word 0x00000000
-    /* 55DBD8 0065DA58 60AD3E00 */ .word func_003EAD60
+    /* 55DBD8 0065DA58 60AD3E00 */ .word __dt__16CEventFireNearbyFv
     /* 55DBDC 0065DA5C F0C03E00 */ .word func_003EC0F0
     /* 55DBE0 0065DA60 00C13E00 */ .word func_003EC100
     /* 55DBE4 0065DA64 10C13E00 */ .word func_003EC110

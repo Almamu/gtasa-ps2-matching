@@ -365,7 +365,7 @@ glabel AddAudioEvent__21CAEVehicleAudioEntityFif
     /* 46DB10 0056D990 36600046 */  c.le.s     $f12, $f0
     /* 46DB14 0056D994 3A040145 */  bc1t       .L0056EA80
     /* 46DB18 0056D998 00000000 */   nop
-    /* 46DB1C 0056D99C 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 46DB1C 0056D99C 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 46DB20 0056D9A0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 46DB24 0056D9A4 00008244 */  mtc1       $v0, $f0
     /* 46DB28 0056D9A8 00000000 */  nop

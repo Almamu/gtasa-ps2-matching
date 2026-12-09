@@ -73,7 +73,7 @@ glabel func_001AE2B0
     /* AE518 001AE398 2D100000 */   daddu     $v0, $zero, $zero
     /* AE51C 001AE39C 00000000 */  nop
   .L001AE3A0:
-    /* AE520 001AE3A0 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* AE520 001AE3A0 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* AE524 001AE3A4 01200346 */  sub.s      $f0, $f4, $f3
     /* AE528 001AE3A8 36000146 */  c.le.s     $f0, $f1
     /* AE52C 001AE3AC 04000145 */  bc1t       .L001AE3C0
@@ -175,7 +175,7 @@ glabel func_001AE2B0
     /* AE690 001AE510 00000000 */   nop
     /* AE694 001AE514 00000000 */  nop
   .L001AE518:
-    /* AE698 001AE518 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* AE698 001AE518 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* AE69C 001AE51C 01200346 */  sub.s      $f0, $f4, $f3
     /* AE6A0 001AE520 36000146 */  c.le.s     $f0, $f1
     /* AE6A4 001AE524 04000145 */  bc1t       .L001AE538

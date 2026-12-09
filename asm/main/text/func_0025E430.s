@@ -46,7 +46,7 @@ glabel PositionAttachedEntity__9CPhysicalFv
     /* 15E630 0025E4B0 09000224 */  addiu      $v0, $zero, 0x9
     /* 15E634 0025E4B4 0A006214 */  bne        $v1, $v0, .L0025E4E0
     /* 15E638 0025E4B8 00000000 */   nop
-    /* 15E63C 0025E4BC 50B80C0C */  jal        func_0032E140
+    /* 15E63C 0025E4BC 50B80C0C */  jal        CalculateLeanMatrix__5CBikeFv
     /* 15E640 0025E4C0 00000000 */   nop
     /* 15E644 0025E4C4 FC00228E */  lw         $v0, 0xFC($s1)
     /* 15E648 0025E4C8 C000A427 */  addiu      $a0, $sp, 0xC0
@@ -225,7 +225,7 @@ glabel PositionAttachedEntity__9CPhysicalFv
     /* 15E8E8 0025E768 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 15E8EC 0025E76C C000A527 */   addiu     $a1, $sp, 0xC0
     /* 15E8F0 0025E770 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 15E8F4 0025E774 1C3F040C */  jal        func_0010FC70
+    /* 15E8F4 0025E774 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 15E8F8 0025E778 0001A527 */   addiu     $a1, $sp, 0x100
     /* 15E8FC 0025E77C 00000000 */  nop
   .L0025E780:
@@ -730,7 +730,7 @@ glabel PositionAttachedEntity__9CPhysicalFv
     /* 15F068 0025EEE8 2D202002 */  daddu      $a0, $s1, $zero
     /* 15F06C 0025EEEC 00708244 */  mtc1       $v0, $f14
     /* 15F070 0025EEF0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 15F074 0025EEF4 B077090C */  jal        func_0025DEC0
+    /* 15F074 0025EEF4 B077090C */  jal        DettachEntityFromEntity__9CPhysicalFfffb
     /* 15F078 0025EEF8 46630046 */   mov.s     $f13, $f12
     /* 15F07C 0025EEFC C000A427 */  addiu      $a0, $sp, 0xC0
     /* 15F080 0025EF00 E83A040C */  jal        __dt__7CMatrixFv

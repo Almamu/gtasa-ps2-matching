@@ -1842,7 +1842,7 @@ glabel func_00207ED0
     /* 109B00 00209980 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 109B04 00209984 9C010626 */  addiu      $a2, $s0, 0x19C
     /* 109B08 00209988 7802A727 */  addiu      $a3, $sp, 0x278
-    /* 109B0C 0020998C D499080C */  jal        func_00226750
+    /* 109B0C 0020998C D499080C */  jal        HandleCameraMotionForDucking__7CCameraFP4CPedP7CVectorP7CVectorb
     /* 109B10 00209990 2D400000 */   daddu     $t0, $zero, $zero
     /* 109B14 00209994 7802A0C7 */  lwc1       $f0, 0x278($sp)
     /* 109B18 00209998 9C010426 */  addiu      $a0, $s0, 0x19C

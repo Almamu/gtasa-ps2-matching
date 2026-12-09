@@ -215,7 +215,7 @@ glabel CreatePickupCoorsCloseToCoors__8CPickupsFfffPfPfPf
     /* 1DF430 002DF2B0 A63F023C */   lui       $v0, (0x3FA66666 >> 16)
     /* 1DF434 002DF2B4 66664234 */  ori        $v0, $v0, (0x3FA66666 & 0xFFFF)
     /* 1DF438 002DF2B8 00608244 */  mtc1       $v0, $f12
-    /* 1DF43C 002DF2BC 047D0B0C */  jal        func_002DF410
+    /* 1DF43C 002DF2BC 047D0B0C */  jal        TestForPickupsInBubble__8CPickupsF7CVectorf
     /* 1DF440 002DF2C0 2001A427 */   addiu     $a0, $sp, 0x120
     /* 1DF444 002DF2C4 36004014 */  bnez       $v0, .L002DF3A0
     /* 1DF448 002DF2C8 00000000 */   nop

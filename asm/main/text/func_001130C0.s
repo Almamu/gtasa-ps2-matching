@@ -11,7 +11,7 @@ nonmatching func_001130C0, 0x8
 
 glabel func_001130C0
     /* 13240 001130C0 0800E003 */  jr         $ra
-    /* 13244 001130C4 909A8CE7 */   swc1      $f12, %gp_rel(D_00664C80)($gp)
+    /* 13244 001130C4 909A8CE7 */   swc1      $f12, %gp_rel(ms_fFOV__5CDraw)($gp)
 endlabel func_001130C0
     /* 13248 001130C8 00000000 */  nop
     /* 1324C 001130CC 00000000 */  nop

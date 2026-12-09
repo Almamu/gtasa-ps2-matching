@@ -107,7 +107,7 @@ glabel func_004DDB70
     /* 3DDE4C 004DDCCC 1B004010 */  beqz       $v0, .L004DDD3C
     /* 3DDE50 004DDCD0 00000000 */   nop
     /* 3DDE54 004DDCD4 0800848E */  lw         $a0, 0x8($s4)
-    /* 3DDE58 004DDCD8 CC5C110C */  jal        func_00457330
+    /* 3DDE58 004DDCD8 CC5C110C */  jal        GetDistanceSqToNode__22CTaskComplexWanderGangFP4CPed
     /* 3DDE5C 004DDCDC 2D286002 */   daddu     $a1, $s3, $zero
     /* 3DDE60 004DDCE0 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 3DDE64 004DDCE4 00088244 */  mtc1       $v0, $f1

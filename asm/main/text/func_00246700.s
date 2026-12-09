@@ -73,7 +73,7 @@ glabel func_00246700
     /* 14695C 002467DC 00000000 */   nop
     /* 146960 002467E0 12000424 */  addiu      $a0, $zero, 0x12
     /* 146964 002467E4 9C05040C */  jal        func_00101670
-    /* 146968 002467E8 F00A80AF */   sw        $zero, %gp_rel(D_0066BCE0)($gp)
+    /* 146968 002467E8 F00A80AF */   sw        $zero, %gp_rel(NumLights__12CPointLights)($gp)
     /* 14696C 002467EC DC0C090C */  jal        func_00243370
     /* 146970 002467F0 00000000 */   nop
     /* 146974 002467F4 B005040C */  jal        func_001016C0
@@ -92,7 +92,7 @@ glabel func_00246700
     /* 1469A8 00246828 00000000 */   nop
     /* 1469AC 0024682C EC002016 */  bnez       $s1, .L00246BE0
     /* 1469B0 00246830 00000000 */   nop
-    /* 1469B4 00246834 CC44040C */  jal        func_00111330
+    /* 1469B4 00246834 CC44040C */  jal        SetLightsWithTimeOfDayColour__FP7RpWorld
     /* 1469B8 00246838 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 1469BC 0024683C 9C05040C */  jal        func_00101670
     /* 1469C0 00246840 15000424 */   addiu     $a0, $zero, 0x15
@@ -163,10 +163,10 @@ glabel func_00246700
     /* 146AB8 00246938 086920C4 */  lwc1       $f0, %lo(D_00706908)($at)
     /* 146ABC 0024693C 880040E4 */  swc1       $f0, 0x88($v0)
   .L00246940:
-    /* 146AC0 00246940 9C0C8293 */  lbu        $v0, %gp_rel(D_0066BE8C)($gp)
+    /* 146AC0 00246940 9C0C8293 */  lbu        $v0, %gp_rel(LightningFlash__8CWeather)($gp)
     /* 146AC4 00246944 28004010 */  beqz       $v0, .L002469E8
     /* 146AC8 00246948 00000000 */   nop
-    /* 146ACC 0024694C 909A80C7 */  lwc1       $f0, %gp_rel(D_00664C80)($gp)
+    /* 146ACC 0024694C 909A80C7 */  lwc1       $f0, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 146AD0 00246950 0E3C023C */  lui        $v0, (0x3C0EFA35 >> 16)
     /* 146AD4 00246954 35FA4234 */  ori        $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     /* 146AD8 00246958 FF000324 */  addiu      $v1, $zero, 0xFF
@@ -179,20 +179,20 @@ glabel func_00246700
     /* 146AF4 00246974 7000013C */  lui        $at, %hi(D_007068E2)
     /* 146AF8 00246978 D4EC140C */  jal        tanf
     /* 146AFC 0024697C E26823A4 */   sh        $v1, %lo(D_007068E2)($at)
-    /* 146B00 00246980 344C040C */  jal        func_001130D0
+    /* 146B00 00246980 344C040C */  jal        CalculateAspectRatio__5CDrawFv
     /* 146B04 00246984 06050046 */   mov.s     $f20, $f0
     /* 146B08 00246988 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146B0C 0024698C FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146B10 00246990 06A30046 */  mov.s      $f12, $f20
-    /* 146B14 00246994 D447040C */  jal        func_00111F50
+    /* 146B14 00246994 D447040C */  jal        CameraSize__FP8RwCameraP6RwRectff
     /* 146B18 00246998 2D280000 */   daddu     $a1, $zero, $zero
-    /* 146B1C 0024699C 9C470A0C */  jal        func_00291E70
+    /* 146B1C 0024699C 9C470A0C */  jal        SetRenderWareCamera__18CVisibilityPluginsFP8RwCamera
     /* 146B20 002469A0 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146B24 002469A4 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146B28 002469A8 B0078527 */  addiu      $a1, $gp, %gp_rel(D_0066B9A0)
-    /* 146B2C 002469AC 64F60C0C */  jal        func_0033D990
+    /* 146B2C 002469AC 64F60C0C */  jal        RwCameraClear
     /* 146B30 002469B0 02000624 */   addiu     $a2, $zero, 0x2
-    /* 146B34 002469B4 0C6D0E0C */  jal        func_0039B430
+    /* 146B34 002469B4 0C6D0E0C */  jal        RsCameraBeginUpdate__FP8RwCamera
     /* 146B38 002469B8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146B3C 002469BC 28004010 */  beqz       $v0, .L00246A60
     /* 146B40 002469C0 00000000 */   nop
@@ -207,25 +207,25 @@ glabel func_00246700
     /* 146B64 002469E4 00000000 */   nop
   .L002469E8:
     /* 146B68 002469E8 0E3C023C */  lui        $v0, (0x3C0EFA35 >> 16)
-    /* 146B6C 002469EC 909A80C7 */  lwc1       $f0, %gp_rel(D_00664C80)($gp)
+    /* 146B6C 002469EC 909A80C7 */  lwc1       $f0, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 146B70 002469F0 35FA4234 */  ori        $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     /* 146B74 002469F4 00088244 */  mtc1       $v0, $f1
     /* 146B78 002469F8 D4EC140C */  jal        tanf
     /* 146B7C 002469FC 020B0046 */   mul.s     $f12, $f1, $f0
-    /* 146B80 00246A00 344C040C */  jal        func_001130D0
+    /* 146B80 00246A00 344C040C */  jal        CalculateAspectRatio__5CDrawFv
     /* 146B84 00246A04 06050046 */   mov.s     $f20, $f0
     /* 146B88 00246A08 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146B8C 00246A0C FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146B90 00246A10 06A30046 */  mov.s      $f12, $f20
-    /* 146B94 00246A14 D447040C */  jal        func_00111F50
+    /* 146B94 00246A14 D447040C */  jal        CameraSize__FP8RwCameraP6RwRectff
     /* 146B98 00246A18 2D280000 */   daddu     $a1, $zero, $zero
-    /* 146B9C 00246A1C 9C470A0C */  jal        func_00291E70
+    /* 146B9C 00246A1C 9C470A0C */  jal        SetRenderWareCamera__18CVisibilityPluginsFP8RwCamera
     /* 146BA0 00246A20 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146BA4 00246A24 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146BA8 00246A28 B0078527 */  addiu      $a1, $gp, %gp_rel(D_0066B9A0)
-    /* 146BAC 00246A2C 64F60C0C */  jal        func_0033D990
+    /* 146BAC 00246A2C 64F60C0C */  jal        RwCameraClear
     /* 146BB0 00246A30 02000624 */   addiu     $a2, $zero, 0x2
-    /* 146BB4 00246A34 0C6D0E0C */  jal        func_0039B430
+    /* 146BB4 00246A34 0C6D0E0C */  jal        RsCameraBeginUpdate__FP8RwCamera
     /* 146BB8 00246A38 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146BBC 00246A3C 08004010 */  beqz       $v0, .L00246A60
     /* 146BC0 00246A40 00000000 */   nop
@@ -245,7 +245,7 @@ glabel func_00246700
     /* 146BF4 00246A74 00000000 */   nop
     /* 146BF8 00246A78 D81B090C */  jal        EmptyMainFunction2__Fv
     /* 146BFC 00246A7C 00000000 */   nop
-    /* 146C00 00246A80 DC1B090C */  jal        func_00246F70
+    /* 146C00 00246A80 DC1B090C */  jal        RenderEffects__Fv
     /* 146C04 00246A84 00000000 */   nop
     /* 146C08 00246A88 7000013C */  lui        $at, %hi(D_006FE6C0)
     /* 146C0C 00246A8C C0E6238C */  lw         $v1, %lo(D_006FE6C0)($at)
@@ -274,9 +274,9 @@ glabel func_00246700
     /* 146C60 00246AE0 00000000 */   nop
     /* 146C64 00246AE4 00000000 */  nop
   .L00246AE8:
-    /* 146C68 00246AE8 344C040C */  jal        func_001130D0
+    /* 146C68 00246AE8 344C040C */  jal        CalculateAspectRatio__5CDrawFv
     /* 146C6C 00246AEC 00000000 */   nop
-    /* 146C70 00246AF0 909A80C7 */  lwc1       $f0, %gp_rel(D_00664C80)($gp)
+    /* 146C70 00246AF0 909A80C7 */  lwc1       $f0, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 146C74 00246AF4 0E3C023C */  lui        $v0, (0x3C0EFA35 >> 16)
     /* 146C78 00246AF8 35FA4234 */  ori        $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     /* 146C7C 00246AFC 00088244 */  mtc1       $v0, $f1
@@ -285,15 +285,15 @@ glabel func_00246700
     /* 146C88 00246B08 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146C8C 00246B0C FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146C90 00246B10 06030046 */  mov.s      $f12, $f0
-    /* 146C94 00246B14 D447040C */  jal        func_00111F50
+    /* 146C94 00246B14 D447040C */  jal        CameraSize__FP8RwCameraP6RwRectff
     /* 146C98 00246B18 2D280000 */   daddu     $a1, $zero, $zero
-    /* 146C9C 00246B1C 9C470A0C */  jal        func_00291E70
+    /* 146C9C 00246B1C 9C470A0C */  jal        SetRenderWareCamera__18CVisibilityPluginsFP8RwCamera
     /* 146CA0 00246B20 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146CA4 00246B24 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146CA8 00246B28 B0078527 */  addiu      $a1, $gp, %gp_rel(D_0066B9A0)
-    /* 146CAC 00246B2C 64F60C0C */  jal        func_0033D990
+    /* 146CAC 00246B2C 64F60C0C */  jal        RwCameraClear
     /* 146CB0 00246B30 02000624 */   addiu     $a2, $zero, 0x2
-    /* 146CB4 00246B34 0C6D0E0C */  jal        func_0039B430
+    /* 146CB4 00246B34 0C6D0E0C */  jal        RsCameraBeginUpdate__FP8RwCamera
     /* 146CB8 00246B38 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146CBC 00246B3C 00000000 */  nop
   .L00246B40:

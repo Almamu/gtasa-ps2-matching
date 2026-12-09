@@ -159,7 +159,7 @@ glabel RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
     /* 1D6D4 0011D554 F00084C7 */  lwc1       $f4, %gp_rel(D_0066B2E0)($gp)
     /* 1D6D8 0011D558 600182C7 */  lwc1       $f2, %gp_rel(m_f2DNearScreenZ__7CSprite)($gp)
     /* 1D6DC 0011D55C 640181C7 */  lwc1       $f1, %gp_rel(m_f2DFarScreenZ__7CSprite)($gp)
-    /* 1D6E0 0011D560 F40083C7 */  lwc1       $f3, %gp_rel(D_0066B2E4)($gp)
+    /* 1D6E0 0011D560 F40083C7 */  lwc1       $f3, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1D6E4 0011D564 01700446 */  sub.s      $f0, $f14, $f4
     /* 1D6E8 0011D568 41080246 */  sub.s      $f1, $f1, $f2
     /* 1D6EC 0011D56C 02080046 */  mul.s      $f0, $f1, $f0

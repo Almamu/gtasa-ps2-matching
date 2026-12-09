@@ -95,8 +95,8 @@ glabel func_00520FF0
     /* 4212A8 00521128 CF020010 */  b          .L00521C68
     /* 4212AC 0052112C 2D100000 */   daddu     $v0, $zero, $zero
   .L00521130:
-    /* 4212B0 00521130 8700013C */  lui        $at, %hi(D_0086AC08)
-    /* 4212B4 00521134 08AC2CC4 */  lwc1       $f12, %lo(D_0086AC08)($at)
+    /* 4212B0 00521130 8700013C */  lui        $at, %hi(PointOfAttack__9CGangWars)
+    /* 4212B4 00521134 08AC2CC4 */  lwc1       $f12, %lo(PointOfAttack__9CGangWars)($at)
     /* 4212B8 00521138 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 4212BC 0052113C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* 4212C0 00521140 8700013C */  lui        $at, %hi(D_0086AC0C)
@@ -114,11 +114,11 @@ glabel func_00520FF0
     /* 4212EC 0052116C 0000A2FF */  sd         $v0, 0x0($sp)
     /* 4212F0 00521170 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 4212F4 00521174 C843023C */  lui        $v0, (0x43C80000 >> 16)
-    /* 4212F8 00521178 8700063C */  lui        $a2, %hi(D_0086AC08)
+    /* 4212F8 00521178 8700063C */  lui        $a2, %hi(PointOfAttack__9CGangWars)
     /* 4212FC 0052117C 00608244 */  mtc1       $v0, $f12
     /* 421300 00521180 5401A427 */  addiu      $a0, $sp, 0x154
     /* 421304 00521184 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
-    /* 421308 00521188 08ACC624 */  addiu      $a2, $a2, %lo(D_0086AC08)
+    /* 421308 00521188 08ACC624 */  addiu      $a2, $a2, %lo(PointOfAttack__9CGangWars)
     /* 42130C 0052118C 2D380000 */  daddu      $a3, $zero, $zero
     /* 421310 00521190 2D400000 */  daddu      $t0, $zero, $zero
     /* 421314 00521194 2D480000 */  daddu      $t1, $zero, $zero
@@ -607,12 +607,12 @@ glabel func_00520FF0
     /* 421A44 005218C4 0000A2FF */  sd         $v0, 0x0($sp)
     /* 421A48 005218C8 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 421A4C 005218CC C842023C */  lui        $v0, (0x42C80000 >> 16)
-    /* 421A50 005218D0 8700063C */  lui        $a2, %hi(D_0086AC08)
+    /* 421A50 005218D0 8700063C */  lui        $a2, %hi(PointOfAttack__9CGangWars)
     /* 421A54 005218D4 00608244 */  mtc1       $v0, $f12
     /* 421A58 005218D8 01002A26 */  addiu      $t2, $s1, 0x1
     /* 421A5C 005218DC 5801A427 */  addiu      $a0, $sp, 0x158
     /* 421A60 005218E0 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
-    /* 421A64 005218E4 08ACC624 */  addiu      $a2, $a2, %lo(D_0086AC08)
+    /* 421A64 005218E4 08ACC624 */  addiu      $a2, $a2, %lo(PointOfAttack__9CGangWars)
     /* 421A68 005218E8 2D380000 */  daddu      $a3, $zero, $zero
     /* 421A6C 005218EC 2D400000 */  daddu      $t0, $zero, $zero
     /* 421A70 005218F0 2D480000 */  daddu      $t1, $zero, $zero

@@ -49,9 +49,9 @@ glabel func_001F01D0
     /* F03D4 001F0254 2D282002 */  daddu      $a1, $s1, $zero
     /* F03D8 001F0258 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* F03DC 001F025C 000036AE */   sw        $s6, 0x0($s1)
-    /* F03E0 001F0260 6B00043C */  lui        $a0, %hi(D_006AA590)
+    /* F03E0 001F0260 6B00043C */  lui        $a0, %hi(PlaybackIndex__17CVehicleRecording)
     /* F03E4 001F0264 6B00033C */  lui        $v1, %hi(D_006AA610)
-    /* F03E8 001F0268 90A58424 */  addiu      $a0, $a0, %lo(D_006AA590)
+    /* F03E8 001F0268 90A58424 */  addiu      $a0, $a0, %lo(PlaybackIndex__17CVehicleRecording)
     /* F03EC 001F026C 10A66324 */  addiu      $v1, $v1, %lo(D_006AA610)
     /* F03F0 001F0270 21209000 */  addu       $a0, $a0, $s0
     /* F03F4 001F0274 21187000 */  addu       $v1, $v1, $s0
@@ -117,7 +117,7 @@ glabel func_001F01D0
     /* F04E4 001F0364 0400C526 */   addiu     $a1, $s6, 0x4
     /* F04E8 001F0368 30004524 */  addiu      $a1, $v0, 0x30
   .L001F036C:
-    /* F04EC 001F036C 00C1070C */  jal        func_001F0400
+    /* F04EC 001F036C 00C1070C */  jal        SetRecordingToPointClosestToCoors__17CVehicleRecordingFi7CVector
     /* F04F0 001F0370 2D206002 */   daddu     $a0, $s3, $zero
     /* F04F4 001F0374 16000010 */  b          .L001F03D0
     /* F04F8 001F0378 00000000 */   nop

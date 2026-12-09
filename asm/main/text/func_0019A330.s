@@ -97,7 +97,7 @@ glabel func_0019A330
     /* 9A600 0019A480 4C02A527 */  addiu      $a1, $sp, 0x24C
     /* 9A604 0019A484 4802A627 */  addiu      $a2, $sp, 0x248
     /* 9A608 0019A488 4402A727 */  addiu      $a3, $sp, 0x244
-    /* 9A60C 0019A48C F059150C */  jal        func_005567C0
+    /* 9A60C 0019A48C F059150C */  jal        ConvertToEulerAngles__7CMatrixFRfRfRfi
     /* 9A610 0019A490 15000824 */   addiu     $t0, $zero, 0x15
     /* 9A614 0019A494 A09E8293 */  lbu        $v0, %gp_rel(D_00665090)($gp)
     /* 9A618 0019A498 07004010 */  beqz       $v0, .L0019A4B8
@@ -213,7 +213,7 @@ glabel func_0019A330
     /* 9A7CC 0019A64C 4C02A527 */  addiu      $a1, $sp, 0x24C
     /* 9A7D0 0019A650 4802A627 */  addiu      $a2, $sp, 0x248
     /* 9A7D4 0019A654 4402A727 */  addiu      $a3, $sp, 0x244
-    /* 9A7D8 0019A658 F059150C */  jal        func_005567C0
+    /* 9A7D8 0019A658 F059150C */  jal        ConvertToEulerAngles__7CMatrixFRfRfRfi
     /* 9A7DC 0019A65C 15000824 */   addiu     $t0, $zero, 0x15
     /* 9A7E0 0019A660 A09E8293 */  lbu        $v0, %gp_rel(D_00665090)($gp)
     /* 9A7E4 0019A664 07004010 */  beqz       $v0, .L0019A684

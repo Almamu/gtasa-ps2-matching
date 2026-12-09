@@ -228,7 +228,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4AE00 0014AC80 00000000 */   nop
     /* 4AE04 0014AC84 04004010 */  beqz       $v0, .L0014AC98
     /* 4AE08 0014AC88 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4AE0C 0014AC8C 4CAF050C */  jal        func_0016BD30
+    /* 4AE0C 0014AC8C 4CAF050C */  jal        CanPedEnterCar__8CVehicleCFv
     /* 4AE10 0014AC90 00000000 */   nop
     /* 4AE14 0014AC94 00000000 */  nop
   .L0014AC98:
@@ -765,7 +765,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B5C8 0014B448 05006214 */  bne        $v1, $v0, .L0014B460
     /* 4B5CC 0014B44C 00000000 */   nop
   .L0014B450:
-    /* 4B5D0 0014B450 8462050C */  jal        func_00158A10
+    /* 4B5D0 0014B450 8462050C */  jal        TankControl__11CAutomobileFv
     /* 4B5D4 0014B454 2D208002 */   daddu     $a0, $s4, $zero
     /* 4B5D8 0014B458 49000010 */  b          .L0014B580
     /* 4B5DC 0014B45C 00000000 */   nop
@@ -870,7 +870,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B740 0014B5C0 2D200000 */   daddu     $a0, $zero, $zero
     /* 4B744 0014B5C4 D823090C */  jal        GetPad__4CPadFi
     /* 4B748 0014B5C8 00000000 */   nop
-    /* 4B74C 0014B5CC 2826090C */  jal        func_002498A0
+    /* 4B74C 0014B5CC 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 4B750 0014B5D0 2D204000 */   daddu     $a0, $v0, $zero
     /* 4B754 0014B5D4 22004010 */  beqz       $v0, .L0014B660
     /* 4B758 0014B5D8 00000000 */   nop

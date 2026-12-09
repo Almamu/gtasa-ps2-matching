@@ -358,7 +358,7 @@ glabel func_00506DE0
     /* 407460 005072E0 803B023C */  lui        $v0, (0x3B808081 >> 16)
     /* 407464 005072E4 81804234 */  ori        $v0, $v0, (0x3B808081 & 0xFFFF)
     /* 407468 005072E8 00088244 */  mtc1       $v0, $f1
-    /* 40746C 005072EC B0D380C7 */  lwc1       $f0, %gp_rel(D_006685A0)($gp)
+    /* 40746C 005072EC B0D380C7 */  lwc1       $f0, %gp_rel(m_EnvMapLightingMult__24CCustomCarEnvMapPipeline)($gp)
     /* 407470 005072F0 42080246 */  mul.s      $f1, $f1, $f2
     /* 407474 005072F4 00A08044 */  mtc1       $zero, $f20
     /* 407478 005072F8 D001A0E7 */  swc1       $f0, 0x1D0($sp)

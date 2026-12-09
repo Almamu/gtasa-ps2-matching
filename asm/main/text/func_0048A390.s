@@ -41,7 +41,7 @@ glabel func_0048A390
     /* 38A570 0048A3F0 0D000010 */  b          .L0048A428
     /* 38A574 0048A3F4 00000000 */   nop
   .L0048A3F8:
-    /* 38A578 0048A3F8 3C13908F */  lw         $s0, %gp_rel(D_0066C52C)($gp)
+    /* 38A578 0048A3F8 3C13908F */  lw         $s0, %gp_rel(m_UnusedColEntListHead__9CPlantMgr)($gp)
     /* 38A57C 0048A3FC 08000012 */  beqz       $s0, .L0048A420
     /* 38A580 0048A400 2D288000 */   daddu     $a1, $a0, $zero
     /* 38A584 0048A404 C42D120C */  jal        func_0048B710

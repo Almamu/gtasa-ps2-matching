@@ -18,7 +18,7 @@ glabel func_0088E880
     /* F14 0088E894 E01C8424 */  addiu      $a0, $a0, %lo(D_008A1CE0)
     /* F18 0088E898 F81CA524 */  addiu      $a1, $a1, %lo(D_008A1CF8)
     /* F1C 0088E89C 2D300000 */  daddu      $a2, $zero, $zero
-    /* F20 0088E8A0 B419090C */  jal        func_002466D0
+    /* F20 0088E8A0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* F24 0088E8A4 0000B07F */   sq        $s0, 0x0($sp)
     /* F28 0088E8A8 8C4F0A0C */  jal        func_00293E30
     /* F2C 0088E8AC 00000000 */   nop
@@ -30,7 +30,7 @@ glabel func_0088E880
     /* F44 0088E8C4 8A00053C */  lui        $a1, %hi(D_008A1D28)
     /* F48 0088E8C8 101D8424 */  addiu      $a0, $a0, %lo(D_008A1D10)
     /* F4C 0088E8CC 281DA524 */  addiu      $a1, $a1, %lo(D_008A1D28)
-    /* F50 0088E8D0 B419090C */  jal        func_002466D0
+    /* F50 0088E8D0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* F54 0088E8D4 2D300000 */   daddu     $a2, $zero, $zero
     /* F58 0088E8D8 9C05040C */  jal        func_00101670
     /* F5C 0088E8DC 1D000424 */   addiu     $a0, $zero, 0x1D
@@ -56,7 +56,7 @@ glabel func_0088E880
     /* FA8 0088E928 8A00053C */  lui        $a1, %hi(D_008A1D58)
     /* FAC 0088E92C 401D8424 */  addiu      $a0, $a0, %lo(D_008A1D40)
     /* FB0 0088E930 581DA524 */  addiu      $a1, $a1, %lo(D_008A1D58)
-    /* FB4 0088E934 B419090C */  jal        func_002466D0
+    /* FB4 0088E934 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* FB8 0088E938 2D300000 */   daddu     $a2, $zero, $zero
     /* FBC 0088E93C 5002130C */  jal        Init__8CClothesFv
     /* FC0 0088E940 00000000 */   nop
@@ -80,7 +80,7 @@ glabel func_0088E880
     /* 1004 0088E984 8A00053C */  lui        $a1, %hi(D_008A1D90)
     /* 1008 0088E988 701D8424 */  addiu      $a0, $a0, %lo(D_008A1D70)
     /* 100C 0088E98C 901DA524 */  addiu      $a1, $a1, %lo(D_008A1D90)
-    /* 1010 0088E990 B419090C */  jal        func_002466D0
+    /* 1010 0088E990 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1014 0088E994 2D300000 */   daddu     $a2, $zero, $zero
     /* 1018 0088E998 18350B0C */  jal        EmptyStreamingFunction0__Fv
     /* 101C 0088E99C 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_0088E880
     /* 1034 0088E9B4 8A00053C */  lui        $a1, %hi(D_008A1DC0)
     /* 1038 0088E9B8 A01D8424 */  addiu      $a0, $a0, %lo(D_008A1DA0)
     /* 103C 0088E9BC C01DA524 */  addiu      $a1, $a1, %lo(D_008A1DC0)
-    /* 1040 0088E9C0 B419090C */  jal        func_002466D0
+    /* 1040 0088E9C0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1044 0088E9C4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1048 0088E9C8 9C05040C */  jal        func_00101670
     /* 104C 0088E9CC 03000424 */   addiu     $a0, $zero, 0x3
@@ -104,7 +104,7 @@ glabel func_0088E880
     /* 1064 0088E9E4 8A00053C */  lui        $a1, %hi(D_008A1DF0)
     /* 1068 0088E9E8 D01D8424 */  addiu      $a0, $a0, %lo(D_008A1DD0)
     /* 106C 0088E9EC F01DA524 */  addiu      $a1, $a1, %lo(D_008A1DF0)
-    /* 1070 0088E9F0 B419090C */  jal        func_002466D0
+    /* 1070 0088E9F0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1074 0088E9F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1078 0088E9F8 48210B0C */  jal        LoadInitialWeapons__10CStreamingFv
     /* 107C 0088E9FC 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_0088E880
     /* 108C 0088EA0C 8A00053C */  lui        $a1, %hi(D_008A1E18)
     /* 1090 0088EA10 001E8424 */  addiu      $a0, $a0, %lo(D_008A1E00)
     /* 1094 0088EA14 181EA524 */  addiu      $a1, $a1, %lo(D_008A1E18)
-    /* 1098 0088EA18 B419090C */  jal        func_002466D0
+    /* 1098 0088EA18 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 109C 0088EA1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 10A0 0088EA20 5C43060C */  jal        Initialise__4CPedFv
     /* 10A4 0088EA24 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_0088E880
     /* 10B4 0088EA34 8A00053C */  lui        $a1, %hi(D_008A1E50)
     /* 10B8 0088EA38 301E8424 */  addiu      $a0, $a0, %lo(D_008A1E30)
     /* 10BC 0088EA3C 501EA524 */  addiu      $a1, $a1, %lo(D_008A1E50)
-    /* 10C0 0088EA40 B419090C */  jal        func_002466D0
+    /* 10C0 0088EA40 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 10C4 0088EA44 2D300000 */   daddu     $a2, $zero, $zero
     /* 10C8 0088EA48 D49E090C */  jal        Initialise__6CRadarFv
     /* 10CC 0088EA4C 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_0088E880
     /* 10D4 0088EA54 00000000 */   nop
     /* 10D8 0088EA58 2D200000 */  daddu      $a0, $zero, $zero
     /* 10DC 0088EA5C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 10E0 0088EA60 B419090C */  jal        func_002466D0
+    /* 10E0 0088EA60 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 10E4 0088EA64 2D300000 */   daddu     $a2, $zero, $zero
     /* 10E8 0088EA68 34CE040C */  jal        InitialiseWeapons__7CWeaponFv
     /* 10EC 0088EA6C 00000000 */   nop
@@ -140,13 +140,13 @@ glabel func_0088E880
     /* 10F4 0088EA74 00000000 */   nop
     /* 10F8 0088EA78 2D200000 */  daddu      $a0, $zero, $zero
     /* 10FC 0088EA7C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1100 0088EA80 B419090C */  jal        func_002466D0
+    /* 1100 0088EA80 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1104 0088EA84 2D300000 */   daddu     $a2, $zero, $zero
     /* 1108 0088EA88 08A1060C */  jal        Initialise__11CPopulationFv
     /* 110C 0088EA8C 00000000 */   nop
     /* 1110 0088EA90 2D200000 */  daddu      $a0, $zero, $zero
     /* 1114 0088EA94 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1118 0088EA98 B419090C */  jal        func_002466D0
+    /* 1118 0088EA98 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 111C 0088EA9C 2D300000 */   daddu     $a2, $zero, $zero
     /* 1120 0088EAA0 D8640A0C */  jal        Init__8CCoronasFv
     /* 1124 0088EAA4 840980A3 */   sb        $zero, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -154,7 +154,7 @@ glabel func_0088E880
     /* 112C 0088EAAC 00000000 */   nop
     /* 1130 0088EAB0 2D200000 */  daddu      $a0, $zero, $zero
     /* 1134 0088EAB4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1138 0088EAB8 B419090C */  jal        func_002466D0
+    /* 1138 0088EAB8 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 113C 0088EABC 2D300000 */   daddu     $a2, $zero, $zero
     /* 1140 0088EAC0 28FD040C */  jal        Init__14CWeaponEffectsFv
     /* 1144 0088EAC4 00000000 */   nop
@@ -168,7 +168,7 @@ glabel func_0088E880
     /* 1164 0088EAE4 8A00053C */  lui        $a1, %hi(D_008A1E88)
     /* 1168 0088EAE8 701E8424 */  addiu      $a0, $a0, %lo(D_008A1E70)
     /* 116C 0088EAEC 881EA524 */  addiu      $a1, $a1, %lo(D_008A1E88)
-    /* 1170 0088EAF0 B419090C */  jal        func_002466D0
+    /* 1170 0088EAF0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1174 0088EAF4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1178 0088EAF8 9C05040C */  jal        func_00101670
     /* 117C 0088EAFC 13000424 */   addiu     $a0, $zero, 0x13
@@ -182,7 +182,7 @@ glabel func_0088E880
     /* 119C 0088EB1C 8A00053C */  lui        $a1, %hi(D_008A1EC0)
     /* 11A0 0088EB20 A01E8424 */  addiu      $a0, $a0, %lo(D_008A1EA0)
     /* 11A4 0088EB24 C01EA524 */  addiu      $a1, $a1, %lo(D_008A1EC0)
-    /* 11A8 0088EB28 B419090C */  jal        func_002466D0
+    /* 11A8 0088EB28 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 11AC 0088EB2C 2D300000 */   daddu     $a2, $zero, $zero
     /* 11B0 0088EB30 30B3080C */  jal        Initialise__6CClockFUi
     /* 11B4 0088EB34 E8030424 */   addiu     $a0, $zero, 0x3E8
@@ -192,7 +192,7 @@ glabel func_0088E880
     /* 11C4 0088EB44 00000000 */   nop
     /* 11C8 0088EB48 2D200000 */  daddu      $a0, $zero, $zero
     /* 11CC 0088EB4C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 11D0 0088EB50 B419090C */  jal        func_002466D0
+    /* 11D0 0088EB50 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 11D4 0088EB54 2D300000 */   daddu     $a2, $zero, $zero
     /* 11D8 0088EB58 80830B0C */  jal        Init__13CMovingThingsFv
     /* 11DC 0088EB5C 00000000 */   nop
@@ -200,7 +200,7 @@ glabel func_0088E880
     /* 11E4 0088EB64 00000000 */   nop
     /* 11E8 0088EB68 2D200000 */  daddu      $a0, $zero, $zero
     /* 11EC 0088EB6C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 11F0 0088EB70 B419090C */  jal        func_002466D0
+    /* 11F0 0088EB70 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 11F4 0088EB74 2D300000 */   daddu     $a2, $zero, $zero
     /* 11F8 0088EB78 1465120C */  jal        Init__8CGridRefFv
     /* 11FC 0088EB7C 00000000 */   nop
@@ -212,7 +212,7 @@ glabel func_0088E880
     /* 1214 0088EB94 00000000 */   nop
     /* 1218 0088EB98 2D200000 */  daddu      $a0, $zero, $zero
     /* 121C 0088EB9C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1220 0088EBA0 B419090C */  jal        func_002466D0
+    /* 1220 0088EBA0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1224 0088EBA4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1228 0088EBA8 C8AB0E0C */  jal        Init__6CRopesFv
     /* 122C 0088EBAC 00000000 */   nop
@@ -228,13 +228,13 @@ glabel func_0088E880
     /* 1254 0088EBD4 00000000 */   nop
     /* 1258 0088EBD8 2D200000 */  daddu      $a0, $zero, $zero
     /* 125C 0088EBDC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1260 0088EBE0 B419090C */  jal        func_002466D0
+    /* 1260 0088EBE0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1264 0088EBE4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1268 0088EBE8 BCC5130C */  jal        func_004F16F0
     /* 126C 0088EBEC F80F80A3 */   sb        $zero, 0xFF8($gp) /* Failed to symbolize address 0x0066C1E8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1270 0088EBF0 2D200000 */  daddu      $a0, $zero, $zero
     /* 1274 0088EBF4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1278 0088EBF8 B419090C */  jal        func_002466D0
+    /* 1278 0088EBF8 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 127C 0088EBFC 2D300000 */   daddu     $a2, $zero, $zero
     /* 1280 0088EC00 01000224 */  addiu      $v0, $zero, 0x1
     /* 1284 0088EC04 00000000 */  nop

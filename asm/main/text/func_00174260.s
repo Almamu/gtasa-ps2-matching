@@ -55,7 +55,7 @@ glabel func_00174260
     /* 74480 00174300 2D302002 */  daddu      $a2, $s1, $zero
     /* 74484 00174304 2D380002 */  daddu      $a3, $s0, $zero
     /* 74488 00174308 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 7448C 0017430C 841C120C */  jal        func_00487210
+    /* 7448C 0017430C 841C120C */  jal        AddWheelGrass__4Fx_cFP8CVehicle7CVectorUcf
     /* 74490 00174310 2D284002 */   daddu     $a1, $s2, $zero
     /* 74494 00174314 8E000010 */  b          .L00174550
     /* 74498 00174318 2D100000 */   daddu     $v0, $zero, $zero
@@ -71,7 +71,7 @@ glabel func_00174260
     /* 744BC 0017433C 2D302002 */  daddu      $a2, $s1, $zero
     /* 744C0 00174340 2D380002 */  daddu      $a3, $s0, $zero
     /* 744C4 00174344 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 744C8 00174348 7C1D120C */  jal        func_004875F0
+    /* 744C8 00174348 7C1D120C */  jal        AddWheelGravel__4Fx_cFP8CVehicle7CVectorUcf
     /* 744CC 0017434C 2D284002 */   daddu     $a1, $s2, $zero
     /* 744D0 00174350 7F000010 */  b          .L00174550
     /* 744D4 00174354 01000224 */   addiu     $v0, $zero, 0x1
@@ -87,7 +87,7 @@ glabel func_00174260
     /* 744F8 00174378 2D302002 */  daddu      $a2, $s1, $zero
     /* 744FC 0017437C 2D380002 */  daddu      $a3, $s0, $zero
     /* 74500 00174380 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 74504 00174384 701E120C */  jal        func_004879C0
+    /* 74504 00174384 701E120C */  jal        AddWheelMud__4Fx_cFP8CVehicle7CVectorUcf
     /* 74508 00174388 2D284002 */   daddu     $a1, $s2, $zero
     /* 7450C 0017438C 70000010 */  b          .L00174550
     /* 74510 00174390 2D100000 */   daddu     $v0, $zero, $zero

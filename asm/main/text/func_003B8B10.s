@@ -79,7 +79,7 @@ glabel func_003B8B10
     /* 2B8D70 003B8BF0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2B8D74 003B8BF4 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 2B8D78 003B8BF8 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 2B8D7C 003B8BFC 7C4C0B0C */  jal        func_002D31F0
+    /* 2B8D7C 003B8BFC 7C4C0B0C */  jal        RegisterBestPosition__6CStatsFii
     /* 2B8D80 003B8C00 B4E0258C */   lw        $a1, %lo(D_006FE0B4)($at)
     /* 2B8D84 003B8C04 440A0010 */  b          .L003BB518
     /* 2B8D88 003B8C08 2D100000 */   daddu     $v0, $zero, $zero

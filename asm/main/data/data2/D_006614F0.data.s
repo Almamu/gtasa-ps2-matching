@@ -19,7 +19,7 @@ dlabel __vt__27CTaskComplexGoToPointAiming
     /* 561694 00661514 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561698 00661518 10164500 */ .word CreateNextSubTask__27CTaskComplexGoToPointAimingFP4CPed
     /* 56169C 0066151C 80164500 */ .word CreateFirstSubTask__27CTaskComplexGoToPointAimingFP4CPed
-    /* 5616A0 00661520 90194500 */ .word func_00451990
+    /* 5616A0 00661520 90194500 */ .word ControlSubTask__27CTaskComplexGoToPointAimingFP4CPed
     /* 5616A4 00661524 00000000 */ .word 0x00000000
     /* 5616A8 00661528 00000000 */ .word 0x00000000
     /* 5616AC 0066152C 00000000 */ .word 0x00000000

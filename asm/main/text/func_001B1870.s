@@ -205,7 +205,7 @@ glabel func_001B1870
     /* B1CC8 001B1B48 2D280002 */   daddu     $a1, $s0, $zero
     /* B1CCC 001B1B4C 2D204002 */  daddu      $a0, $s2, $zero
     /* B1CD0 001B1B50 2D300000 */  daddu      $a2, $zero, $zero
-    /* B1CD4 001B1B54 DC76090C */  jal        func_0025DB70
+    /* B1CD4 001B1B54 DC76090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntityP7CVectorP6RtQuat
     /* B1CD8 001B1B58 2D380000 */   daddu     $a3, $zero, $zero
     /* B1CDC 001B1B5C 4C3E033C */  lui        $v1, (0x3E4CCCCD >> 16)
     /* B1CE0 001B1B60 CDCC6334 */  ori        $v1, $v1, (0x3E4CCCCD & 0xFFFF)

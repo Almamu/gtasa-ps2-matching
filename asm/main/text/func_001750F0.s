@@ -333,7 +333,7 @@ glabel func_001750F0
     /* 75728 001755A8 74858DC7 */  lwc1       $f13, %gp_rel(D_00663764)($gp)
     /* 7572C 001755AC 58868EC7 */  lwc1       $f14, %gp_rel(D_00663848)($gp)
     /* 75730 001755B0 00080744 */  mfc1       $a3, $f1
-    /* 75734 001755B4 8C16120C */  jal        func_00485A30
+    /* 75734 001755B4 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 75738 001755B8 06030046 */   mov.s     $f12, $f0
     /* 7573C 001755BC 23006292 */  lbu        $v0, 0x23($s3)
     /* 75740 001755C0 2D200000 */  daddu      $a0, $zero, $zero

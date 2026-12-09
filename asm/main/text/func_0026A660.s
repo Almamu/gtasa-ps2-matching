@@ -36,7 +36,7 @@ glabel func_0026A660
     /* 16A834 0026A6B4 1000A1E7 */  swc1       $f1, 0x10($sp)
     /* 16A838 0026A6B8 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 16A83C 0026A6BC 1400A0E7 */   swc1      $f0, 0x14($sp)
-    /* 16A840 0026A6C0 24AB090C */  jal        func_0026AC90
+    /* 16A840 0026A6C0 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 16A844 0026A6C4 2800A427 */   addiu     $a0, $sp, 0x28
     /* 16A848 0026A6C8 7000013C */  lui        $at, %hi(D_006FFAA5)
     /* 16A84C 0026A6CC A043033C */  lui        $v1, (0x43A00000 >> 16)

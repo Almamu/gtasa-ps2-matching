@@ -109,7 +109,7 @@ glabel RenderHighDetailWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPa
     /* 850F0 00184F70 00000000 */   nop
     /* 850F4 00184F74 00000000 */  nop
   .L00184F78:
-    /* 850F8 00184F78 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* 850F8 00184F78 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 850FC 00184F7C 41200046 */  sub.s      $f1, $f4, $f0
     /* 85100 00184F80 36080246 */  c.le.s     $f1, $f2
     /* 85104 00184F84 04000145 */  bc1t       .L00184F98
@@ -209,7 +209,7 @@ glabel RenderHighDetailWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPa
     /* 85260 001850E0 00000000 */   nop
     /* 85264 001850E4 00000000 */  nop
   .L001850E8:
-    /* 85268 001850E8 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* 85268 001850E8 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 8526C 001850EC 41200046 */  sub.s      $f1, $f4, $f0
     /* 85270 001850F0 36080246 */  c.le.s     $f1, $f2
     /* 85274 001850F4 04000145 */  bc1t       .L00185108

@@ -38,7 +38,7 @@ glabel LookForCarsToSteal__26CTaskComplexWanderCriminalFP4CPed
     /* 35A0EC 00459F6C 26000012 */  beqz       $s0, .L0045A008
     /* 35A0F0 00459F70 01005226 */   addiu     $s2, $s2, 0x1
     /* 35A0F4 00459F74 2D200002 */  daddu      $a0, $s0, $zero
-    /* 35A0F8 00459F78 4806110C */  jal        func_00441920
+    /* 35A0F8 00459F78 4806110C */  jal        IsVehicleStealable__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 35A0FC 00459F7C 2D286002 */   daddu     $a1, $s3, $zero
     /* 35A100 00459F80 22004010 */  beqz       $v0, .L0045A00C
     /* 35A104 00459F84 2A185602 */   slt       $v1, $s2, $s6

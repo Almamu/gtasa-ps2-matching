@@ -103,7 +103,7 @@ glabel func_00480350
     /* 38061C 0048049C E0E5110C */  jal        func_00479780
     /* 380620 004804A0 2D286002 */   daddu     $a1, $s3, $zero
     /* 380624 004804A4 C8008426 */  addiu      $a0, $s4, 0xC8
-    /* 380628 004804A8 ACF2110C */  jal        func_0047CAB0
+    /* 380628 004804A8 ACF2110C */  jal        ScanForNearbyFires__18CNearbyFireScannerFRC4CPed
     /* 38062C 004804AC 2D286002 */   daddu     $a1, $s3, $zero
     /* 380630 004804B0 74012426 */  addiu      $a0, $s1, 0x174
     /* 380634 004804B4 74FA110C */  jal        Process__12CMentalStateFRC4CPed

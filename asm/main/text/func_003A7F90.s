@@ -638,7 +638,7 @@ glabel func_003A7F90
     /* 2A8A38 003A88B8 B8E02EC4 */  lwc1       $f14, %lo(D_006FE0B8)($at)
     /* 2A8A3C 003A88BC 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 2A8A40 003A88C0 BCE02FC4 */  lwc1       $f15, %lo(D_006FE0BC)($at)
-    /* 2A8A44 003A88C4 5C7F090C */  jal        func_0025FD70
+    /* 2A8A44 003A88C4 5C7F090C */  jal        IsWithinArea__10CPlaceableCFffff
     /* 2A8A48 003A88C8 2D204002 */   daddu     $a0, $s2, $zero
     /* 2A8A4C 003A88CC 0C004010 */  beqz       $v0, .L003A8900
     /* 2A8A50 003A88D0 00000000 */   nop
@@ -1428,7 +1428,7 @@ glabel func_003A7F90
     /* 2A9584 003A9404 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 2A9588 003A9408 2D884000 */  daddu      $s1, $v0, $zero
     /* 2A958C 003A940C BCE0258C */  lw         $a1, %lo(D_006FE0BC)($at)
-    /* 2A9590 003A9410 CCB0090C */  jal        func_0026C330
+    /* 2A9590 003A9410 CCB0090C */  jal        SetBlipSprite__6CRadarFii
     /* 2A9594 003A9414 2D202002 */   daddu     $a0, $s1, $zero
     /* 2A9598 003A9418 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2A959C 003A941C 2D200002 */  daddu      $a0, $s0, $zero

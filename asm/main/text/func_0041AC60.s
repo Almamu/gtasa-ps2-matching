@@ -154,7 +154,7 @@ glabel func_0041AC60
     /* 31AFEC 0041AE6C 7C100C0C */  jal        ReportAccident__16CAccidentManagerFP4CPed
     /* 31AFF0 0041AE70 2D284002 */   daddu     $a1, $s2, $zero
     /* 31AFF4 0041AE74 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 31AFF8 0041AE78 94940F0C */  jal        func_003E5250
+    /* 31AFF8 0041AE78 94940F0C */  jal        __dt__13CEventDeadPedFv
     /* 31AFFC 0041AE7C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0041AE80:
     /* 31B000 0041AE80 0C006392 */  lbu        $v1, 0xC($s3)
@@ -552,7 +552,7 @@ glabel func_0041AC60
     /* 31B58C 0041B40C 2D500000 */  daddu      $t2, $zero, $zero
     /* 31B590 0041B410 2D580000 */  daddu      $t3, $zero, $zero
     /* 31B594 0041B414 00908244 */  mtc1       $v0, $f18
-    /* 31B598 0041B418 E04D040C */  jal        func_00113780
+    /* 31B598 0041B418 E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 31B59C 0041B41C C66C0046 */   mov.s     $f19, $f13
     /* 31B5A0 0041B420 18000010 */  b          .L0041B484
     /* 31B5A4 0041B424 0C006292 */   lbu       $v0, 0xC($s3)

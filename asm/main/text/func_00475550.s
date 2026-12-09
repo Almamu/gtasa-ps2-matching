@@ -249,9 +249,9 @@ glabel func_00475550
     /* 375A28 004758A8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 375A2C 004758AC 2D280000 */   daddu     $a1, $zero, $zero
     /* 375A30 004758B0 100042AE */  sw         $v0, 0x10($s2)
-    /* 375A34 004758B4 4700053C */  lui        $a1, %hi(func_00475DB0)
+    /* 375A34 004758B4 4700053C */  lui        $a1, %hi(DeleteDuckAnimCB__15CTaskSimpleDuckFP21CAnimBlendAssociationPv)
     /* 375A38 004758B8 1000448E */  lw         $a0, 0x10($s2)
-    /* 375A3C 004758BC B05DA524 */  addiu      $a1, $a1, %lo(func_00475DB0)
+    /* 375A3C 004758BC B05DA524 */  addiu      $a1, $a1, %lo(DeleteDuckAnimCB__15CTaskSimpleDuckFP21CAnimBlendAssociationPv)
     /* 375A40 004758C0 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 375A44 004758C4 2D304002 */   daddu     $a2, $s2, $zero
     /* 375A48 004758C8 1800248E */  lw         $a0, 0x18($s1)
@@ -298,7 +298,7 @@ glabel func_00475550
     /* 375AE4 00475964 03006214 */  bne        $v1, $v0, .L00475974
     /* 375AE8 00475968 00000000 */   nop
   .L0047596C:
-    /* 375AEC 0047596C B4D6110C */  jal        func_00475AD0
+    /* 375AEC 0047596C B4D6110C */  jal        SetMoveAnim__15CTaskSimpleDuckFP4CPed
     /* 375AF0 00475970 2D204002 */   daddu     $a0, $s2, $zero
   .L00475974:
     /* 375AF4 00475974 24004392 */  lbu        $v1, 0x24($s2)

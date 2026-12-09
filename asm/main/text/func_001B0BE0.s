@@ -47,7 +47,7 @@ glabel __ct__7CObjectFP12CDummyObject
     /* B0DE0 001B0C60 2D200002 */   daddu     $a0, $s0, $zero
     /* B0DE4 001B0C64 00000000 */  nop
   .L001B0C68:
-    /* B0DE8 001B0C68 1CBB080C */  jal        func_0022EC70
+    /* B0DE8 001B0C68 1CBB080C */  jal        DetachFromRwObject__7CEntityFv
     /* B0DEC 001B0C6C 2D202002 */   daddu     $a0, $s1, $zero
     /* B0DF0 001B0C70 3CC4060C */  jal        Init__7CObjectFv
     /* B0DF4 001B0C74 2D200002 */   daddu     $a0, $s0, $zero

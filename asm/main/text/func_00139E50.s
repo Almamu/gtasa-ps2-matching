@@ -211,7 +211,7 @@ glabel func_00139E50
     /* 3A2D8 0013A158 02080046 */  mul.s      $f0, $f1, $f0
     /* 3A2DC 0013A15C 00000246 */  add.s      $f0, $f0, $f2
     /* 3A2E0 0013A160 44050046 */  c1         0x544
-    /* 3A2E4 0013A164 50FC040C */  jal        func_0013F140
+    /* 3A2E4 0013A164 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* 3A2E8 0013A168 2D282002 */   daddu     $a1, $s1, $zero
     /* 3A2EC 0013A16C 02001446 */  mul.s      $f0, $f0, $f20
     /* 3A2F0 0013A170 36A80046 */  c.le.s     $f21, $f0

@@ -196,7 +196,7 @@ glabel func_0011E550
     /* 1E998 0011E818 C85024C4 */  lwc1       $f4, %lo(D_008250C8)($at)
     /* 1E99C 0011E81C 18184500 */  mult       $v1, $v0, $a1
     /* 1E9A0 0011E820 F00083C7 */  lwc1       $f3, %gp_rel(D_0066B2E0)($gp)
-    /* 1E9A4 0011E824 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* 1E9A4 0011E824 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1E9A8 0011E828 FF006232 */  andi       $v0, $s3, 0xFF
     /* 1E9AC 0011E82C 031A0300 */  sra        $v1, $v1, 8
     /* 1E9B0 0011E830 8200013C */  lui        $at, %hi(D_008250CC)

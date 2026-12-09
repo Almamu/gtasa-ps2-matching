@@ -56,7 +56,7 @@ glabel func_00413AC0
     /* 313CE4 00413B64 5F000010 */  b          .L00413CE4
     /* 313CE8 00413B68 2D100002 */   daddu     $v0, $s0, $zero
   .L00413B6C:
-    /* 313CEC 00413B6C 404F100C */  jal        func_00413D00
+    /* 313CEC 00413B6C 404F100C */  jal        CalculateSearchPositionAndRanges__27CTaskComplexDestroyCarMeleeFP4CPed
     /* 313CF0 00413B70 2D282002 */   daddu     $a1, $s1, $zero
     /* 313CF4 00413B74 1400228E */  lw         $v0, 0x14($s1)
     /* 313CF8 00413B78 02004010 */  beqz       $v0, .L00413B84
@@ -99,7 +99,7 @@ glabel func_00413AC0
     /* 313D80 00413C00 06000145 */  bc1t       .L00413C1C
     /* 313D84 00413C04 2D204002 */   daddu     $a0, $s2, $zero
     /* 313D88 00413C08 2D302002 */  daddu      $a2, $s1, $zero
-    /* 313D8C 00413C0C 704F100C */  jal        func_00413DC0
+    /* 313D8C 00413C0C 704F100C */  jal        CreateSubTask__27CTaskComplexDestroyCarMeleeFiP4CPed
     /* 313D90 00413C10 8B030524 */   addiu     $a1, $zero, 0x38B
     /* 313D94 00413C14 32000010 */  b          .L00413CE0
     /* 313D98 00413C18 2D804000 */   daddu     $s0, $v0, $zero
@@ -112,7 +112,7 @@ glabel func_00413AC0
   .L00413C30:
     /* 313DB0 00413C30 2D282002 */  daddu      $a1, $s1, $zero
   .L00413C34:
-    /* 313DB4 00413C34 404F100C */  jal        func_00413D00
+    /* 313DB4 00413C34 404F100C */  jal        CalculateSearchPositionAndRanges__27CTaskComplexDestroyCarMeleeFP4CPed
     /* 313DB8 00413C38 00000000 */   nop
     /* 313DBC 00413C3C 1400228E */  lw         $v0, 0x14($s1)
     /* 313DC0 00413C40 02004010 */  beqz       $v0, .L00413C4C
@@ -155,7 +155,7 @@ glabel func_00413AC0
     /* 313E48 00413CC8 00000000 */   nop
     /* 313E4C 00413CCC 2D204002 */  daddu      $a0, $s2, $zero
     /* 313E50 00413CD0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 313E54 00413CD4 704F100C */  jal        func_00413DC0
+    /* 313E54 00413CD4 704F100C */  jal        CreateSubTask__27CTaskComplexDestroyCarMeleeFiP4CPed
     /* 313E58 00413CD8 FB030524 */   addiu     $a1, $zero, 0x3FB
     /* 313E5C 00413CDC 2D804000 */  daddu      $s0, $v0, $zero
   .L00413CE0:

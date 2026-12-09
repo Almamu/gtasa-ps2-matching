@@ -17,7 +17,7 @@ glabel func_00246C90
     /* 146E20 00246CA0 1000B07F */  sq         $s0, 0x10($sp)
     /* 146E24 00246CA4 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 146E28 00246CA8 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 146E2C 00246CAC 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 146E2C 00246CAC 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 146E30 00246CB0 36080046 */  c.le.s     $f1, $f0
     /* 146E34 00246CB4 02000045 */  bc1f       .L00246CC0
     /* 146E38 00246CB8 01000224 */   addiu     $v0, $zero, 0x1

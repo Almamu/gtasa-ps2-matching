@@ -19,7 +19,7 @@ dlabel __vt__35CTaskComplexEnterCarAsPassengerWait
     /* 560334 006601B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560338 006601B8 60AD4200 */ .word CreateNextSubTask__35CTaskComplexEnterCarAsPassengerWaitFP4CPed
     /* 56033C 006601BC 10AF4200 */ .word CreateFirstSubTask__35CTaskComplexEnterCarAsPassengerWaitFP4CPed
-    /* 560340 006601C0 E0AF4200 */ .word func_0042AFE0
+    /* 560340 006601C0 E0AF4200 */ .word ControlSubTask__35CTaskComplexEnterCarAsPassengerWaitFP4CPed
     /* 560344 006601C4 00000000 */ .word 0x00000000
     /* 560348 006601C8 00000000 */ .word 0x00000000
     /* 56034C 006601CC 00000000 */ .word 0x00000000

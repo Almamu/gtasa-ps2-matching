@@ -165,7 +165,7 @@ glabel HasPreRenderEffects__7CEntityFv
     /* 12FA0C 0022F88C A8C38297 */  lhu        $v0, %gp_rel(miLamppost3)($gp)
     /* 12FA10 0022F890 05006210 */  beq        $v1, $v0, .L0022F8A8
     /* 12FA14 0022F894 00000000 */   nop
-    /* 12FA18 0022F898 ACC38297 */  lhu        $v0, %gp_rel(D_0066759C)($gp)
+    /* 12FA18 0022F898 ACC38297 */  lhu        $v0, %gp_rel(miDoublestreetlight1)($gp)
     /* 12FA1C 0022F89C 04006214 */  bne        $v1, $v0, .L0022F8B0
     /* 12FA20 0022F8A0 00000000 */   nop
     /* 12FA24 0022F8A4 00000000 */  nop

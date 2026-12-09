@@ -171,8 +171,8 @@ glabel CreateSubTask__29CTaskComplexFollowPatrolRouteFi
     /* 35BF8C 0045BE0C 4000A627 */  addiu      $a2, $sp, 0x40
     /* 35BF90 0045BE10 2D380000 */  daddu      $a3, $zero, $zero
     /* 35BF94 0045BE14 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 35BF98 0045BE18 6500013C */  lui        $at, %hi(D_00651340)
-    /* 35BF9C 0045BE1C 40132DC4 */  lwc1       $f13, %lo(D_00651340)($at)
+    /* 35BF98 0045BE18 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)
+    /* 35BF9C 0045BE1C 40132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)($at)
     /* 35BFA0 0045BE20 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)
     /* 35BFA4 0045BE24 48132EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)($at)
     /* 35BFA8 0045BE28 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib

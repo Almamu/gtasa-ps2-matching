@@ -654,7 +654,7 @@ glabel StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 14D80 00114C00 820B0246 */  mul.s      $f14, $f1, $f2
     /* 14D84 00114C04 00808344 */  mtc1       $v1, $f16
     /* 14D88 00114C08 00888244 */  mtc1       $v0, $f17
-    /* 14D8C 00114C0C E04D040C */  jal        func_00113780
+    /* 14D8C 00114C0C E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 14D90 00114C10 C2030246 */   mul.s     $f15, $f0, $f2
     /* 14D94 00114C14 1E000010 */  b          .L00114C90
     /* 14D98 00114C18 00000000 */   nop
@@ -686,7 +686,7 @@ glabel StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 14DFC 00114C7C 82130146 */  mul.s      $f14, $f2, $f1
     /* 14E00 00114C80 00808344 */  mtc1       $v1, $f16
     /* 14E04 00114C84 00888244 */  mtc1       $v0, $f17
-    /* 14E08 00114C88 E04D040C */  jal        func_00113780
+    /* 14E08 00114C88 E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 14E0C 00114C8C C2030146 */   mul.s     $f15, $f0, $f1
   .L00114C90:
     /* 14E10 00114C90 7000BFDF */  ld         $ra, 0x70($sp)

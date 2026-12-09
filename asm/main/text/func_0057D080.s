@@ -311,7 +311,7 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D62C 0057D4AC 00000000 */  nop
   .L0057D4B0:
     /* 47D630 0057D4B0 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 47D634 0057D4B4 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 47D634 0057D4B4 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 47D638 0057D4B8 00008244 */  mtc1       $v0, $f0
     /* 47D63C 0057D4BC 00000000 */  nop
     /* 47D640 0057D4C0 34080046 */  c.lt.s     $f1, $f0

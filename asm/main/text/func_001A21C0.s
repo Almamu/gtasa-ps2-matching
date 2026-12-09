@@ -1047,7 +1047,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
     /* A31D8 001A3058 200020E6 */   swc1      $f0, 0x20($s1)
     /* A31DC 001A305C 2D208002 */  daddu      $a0, $s4, $zero
   .L001A3060:
-    /* A31E0 001A3060 949F060C */  jal        func_001A7E50
+    /* A31E0 001A3060 949F060C */  jal        GetButtonSprintResults__10CPlayerPedF11eSprintType
     /* A31E4 001A3064 2D280000 */   daddu     $a1, $zero, $zero
     /* A31E8 001A3068 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* A31EC 001A306C 00088344 */  mtc1       $v1, $f1

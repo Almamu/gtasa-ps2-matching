@@ -22,8 +22,8 @@ glabel func_0045DB60
     /* 35DD04 0045DB84 1400258E */  lw         $a1, 0x14($s1)
     /* 35DD08 0045DB88 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 35DD0C 0045DB8C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 35DD10 0045DB90 6600023C */  lui        $v0, %hi(D_00661170)
-    /* 35DD14 0045DB94 70114224 */  addiu      $v0, $v0, %lo(D_00661170)
+    /* 35DD10 0045DB90 6600023C */  lui        $v0, %hi(__vt__28CEventAcquaintancePedRespect)
+    /* 35DD14 0045DB94 70114224 */  addiu      $v0, $v0, %lo(__vt__28CEventAcquaintancePedRespect)
     /* 35DD18 0045DB98 000002AE */  sw         $v0, 0x0($s0)
     /* 35DD1C 0045DB9C 00000000 */  nop
   .L0045DBA0:

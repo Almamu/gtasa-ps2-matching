@@ -50,7 +50,7 @@ glabel func_00414CD0
     /* 314EE0 00414D60 2D100002 */   daddu     $v0, $s0, $zero
   .L00414D64:
     /* 314EE4 00414D64 2D302002 */  daddu      $a2, $s1, $zero
-    /* 314EE8 00414D68 3454100C */  jal        func_004150D0
+    /* 314EE8 00414D68 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314EEC 00414D6C 16050524 */   addiu     $a1, $zero, 0x516
     /* 314EF0 00414D70 47000010 */  b          .L00414E90
     /* 314EF4 00414D74 2D804000 */   daddu     $s0, $v0, $zero
@@ -60,24 +60,24 @@ glabel func_00414CD0
     /* 314F00 00414D80 06004014 */  bnez       $v0, .L00414D9C
     /* 314F04 00414D84 2D204002 */   daddu     $a0, $s2, $zero
     /* 314F08 00414D88 2D204002 */  daddu      $a0, $s2, $zero
-    /* 314F0C 00414D8C 3454100C */  jal        func_004150D0
+    /* 314F0C 00414D8C 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314F10 00414D90 2D302002 */   daddu     $a2, $s1, $zero
     /* 314F14 00414D94 3E000010 */  b          .L00414E90
     /* 314F18 00414D98 2D804000 */   daddu     $s0, $v0, $zero
   .L00414D9C:
     /* 314F1C 00414D9C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 314F20 00414DA0 3454100C */  jal        func_004150D0
+    /* 314F20 00414DA0 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314F24 00414DA4 16050524 */   addiu     $a1, $zero, 0x516
     /* 314F28 00414DA8 39000010 */  b          .L00414E90
     /* 314F2C 00414DAC 2D804000 */   daddu     $s0, $v0, $zero
   .L00414DB0:
     /* 314F30 00414DB0 2D286000 */  daddu      $a1, $v1, $zero
-    /* 314F34 00414DB4 3454100C */  jal        func_004150D0
+    /* 314F34 00414DB4 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314F38 00414DB8 2D302002 */   daddu     $a2, $s1, $zero
     /* 314F3C 00414DBC 34000010 */  b          .L00414E90
     /* 314F40 00414DC0 2D804000 */   daddu     $s0, $v0, $zero
   .L00414DC4:
-    /* 314F44 00414DC4 3454100C */  jal        func_004150D0
+    /* 314F44 00414DC4 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314F48 00414DC8 2D302002 */   daddu     $a2, $s1, $zero
     /* 314F4C 00414DCC 30000010 */  b          .L00414E90
     /* 314F50 00414DD0 2D804000 */   daddu     $s0, $v0, $zero
@@ -102,7 +102,7 @@ glabel func_00414CD0
     /* 314F98 00414E18 06004010 */  beqz       $v0, .L00414E34
     /* 314F9C 00414E1C 2D28C000 */   daddu     $a1, $a2, $zero
     /* 314FA0 00414E20 2D204002 */  daddu      $a0, $s2, $zero
-    /* 314FA4 00414E24 3454100C */  jal        func_004150D0
+    /* 314FA4 00414E24 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314FA8 00414E28 2D302002 */   daddu     $a2, $s1, $zero
     /* 314FAC 00414E2C 18000010 */  b          .L00414E90
     /* 314FB0 00414E30 2D804000 */   daddu     $s0, $v0, $zero
@@ -110,13 +110,13 @@ glabel func_00414CD0
     /* 314FB4 00414E34 2D204002 */  daddu      $a0, $s2, $zero
   .L00414E38:
     /* 314FB8 00414E38 2D302002 */  daddu      $a2, $s1, $zero
-    /* 314FBC 00414E3C 3454100C */  jal        func_004150D0
+    /* 314FBC 00414E3C 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314FC0 00414E40 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 314FC4 00414E44 12000010 */  b          .L00414E90
     /* 314FC8 00414E48 2D804000 */   daddu     $s0, $v0, $zero
   .L00414E4C:
     /* 314FCC 00414E4C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 314FD0 00414E50 3454100C */  jal        func_004150D0
+    /* 314FD0 00414E50 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314FD4 00414E54 16050524 */   addiu     $a1, $zero, 0x516
     /* 314FD8 00414E58 0D000010 */  b          .L00414E90
     /* 314FDC 00414E5C 2D804000 */   daddu     $s0, $v0, $zero
@@ -131,7 +131,7 @@ glabel func_00414CD0
   .L00414E7C:
     /* 314FFC 00414E7C 2D204002 */  daddu      $a0, $s2, $zero
     /* 315000 00414E80 2D302002 */  daddu      $a2, $s1, $zero
-    /* 315004 00414E84 3454100C */  jal        func_004150D0
+    /* 315004 00414E84 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 315008 00414E88 16050524 */   addiu     $a1, $zero, 0x516
     /* 31500C 00414E8C 2D804000 */  daddu      $s0, $v0, $zero
   .L00414E90:

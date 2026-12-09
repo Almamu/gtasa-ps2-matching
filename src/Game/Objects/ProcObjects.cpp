@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here (ProcSurfaceInfo_c::AddObjects)
 #pragma auto_inline on
 #include <stdio.h>
 #include "ProcObjects.h"

@@ -45,7 +45,7 @@ glabel func_00891A00
     /* 4100 00891A80 5800B1C7 */  lwc1       $f17, 0x58($sp)
     /* 4104 00891A84 5400B2C7 */  lwc1       $f18, 0x54($sp)
     /* 4108 00891A88 5000B3C7 */  lwc1       $f19, 0x50($sp)
-    /* 410C 00891A8C F08B0B0C */  jal        func_002E2FC0
+    /* 410C 00891A8C F08B0B0C */  jal        AddOne__8CGaragesFffffffffUcUiPcUi
     /* 4110 00891A90 4000A627 */   addiu     $a2, $sp, 0x40
     /* 4114 00891A94 00000000 */  nop
   .L00891A98:

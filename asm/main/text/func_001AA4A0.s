@@ -815,7 +815,7 @@ glabel func_001AA4A0
     /* AB1C8 001AB048 2D100000 */   daddu     $v0, $zero, $zero
     /* AB1CC 001AB04C 00000000 */  nop
   .L001AB050:
-    /* AB1D0 001AB050 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* AB1D0 001AB050 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* AB1D4 001AB054 01200346 */  sub.s      $f0, $f4, $f3
     /* AB1D8 001AB058 36000146 */  c.le.s     $f0, $f1
     /* AB1DC 001AB05C 04000145 */  bc1t       .L001AB070
@@ -917,7 +917,7 @@ glabel func_001AA4A0
     /* AB340 001AB1C0 00000000 */   nop
     /* AB344 001AB1C4 00000000 */  nop
   .L001AB1C8:
-    /* AB348 001AB1C8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* AB348 001AB1C8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* AB34C 001AB1CC 01200346 */  sub.s      $f0, $f4, $f3
     /* AB350 001AB1D0 36000146 */  c.le.s     $f0, $f1
     /* AB354 001AB1D4 04000145 */  bc1t       .L001AB1E8
@@ -1059,7 +1059,7 @@ glabel func_001AA4A0
     /* AB544 001AB3C4 00000000 */   nop
     /* AB548 001AB3C8 0B002012 */  beqz       $s1, .L001AB3F8
     /* AB54C 001AB3CC 1802A527 */   addiu     $a1, $sp, 0x218
-    /* AB550 001AB3D0 44BF060C */  jal        func_001AFD10
+    /* AB550 001AB3D0 44BF060C */  jal        FindDistanceToNearestPedOfType__11CPopulationF8ePedType7CVector
     /* AB554 001AB3D4 00000000 */   nop
     /* AB558 001AB3D8 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* AB55C 001AB3DC 00088244 */  mtc1       $v0, $f1

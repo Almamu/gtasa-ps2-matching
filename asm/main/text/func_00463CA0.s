@@ -291,7 +291,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364234 004640B4 00000000 */   nop
     /* 364238 004640B8 5C07858E */  lw         $a1, 0x75C($s4)
     /* 36423C 004640BC B404848E */  lw         $a0, 0x4B4($s4)
-    /* 364240 004640C0 380C120C */  jal        func_004830E0
+    /* 364240 004640C0 380C120C */  jal        TestForStealthKill__16CPedIntelligenceFP4CPedb
     /* 364244 004640C4 2D300000 */   daddu     $a2, $zero, $zero
     /* 364248 004640C8 4E004010 */  beqz       $v0, .L00464204
     /* 36424C 004640CC 00000000 */   nop
@@ -417,7 +417,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364400 00464280 00000000 */   nop
     /* 364404 00464284 5C07858E */  lw         $a1, 0x75C($s4)
     /* 364408 00464288 B404848E */  lw         $a0, 0x4B4($s4)
-    /* 36440C 0046428C 380C120C */  jal        func_004830E0
+    /* 36440C 0046428C 380C120C */  jal        TestForStealthKill__16CPedIntelligenceFP4CPedb
     /* 364410 00464290 01000624 */   addiu     $a2, $zero, 0x1
     /* 364414 00464294 03004010 */  beqz       $v0, .L004642A4
     /* 364418 00464298 00000000 */   nop
@@ -1486,7 +1486,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 365378 004651F8 23104300 */  subu       $v0, $v0, $v1
     /* 36537C 004651FC 80100200 */  sll        $v0, $v0, 2
     /* 365380 00465200 21108202 */  addu       $v0, $s4, $v0
-    /* 365384 00465204 9896060C */  jal        func_001A5A60
+    /* 365384 00465204 9896060C */  jal        DoesTargetHaveToBeBroken__10CPlayerPedFP7CEntityP7CWeapon
     /* 365388 00465208 E0054624 */   addiu     $a2, $v0, 0x5E0
     /* 36538C 0046520C 16004014 */  bnez       $v0, .L00465268
     /* 365390 00465210 2D208002 */   daddu     $a0, $s4, $zero

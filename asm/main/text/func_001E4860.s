@@ -77,7 +77,7 @@ glabel func_001E4860
     /* E4ACC 001E494C 04008DC6 */  lwc1       $f13, 0x4($s4)
     /* E4AD0 001E4950 0000B0C6 */  lwc1       $f16, 0x0($s5)
     /* E4AD4 001E4954 0400B1C6 */  lwc1       $f17, 0x4($s5)
-    /* E4AD8 001E4958 5881040C */  jal        func_00120560
+    /* E4AD8 001E4958 5881040C */  jal        DistToMathematicalLine2D__10CCollisionFffffff
     /* E4ADC 001E495C 00008CC6 */   lwc1      $f12, 0x0($s4)
     /* E4AE0 001E4960 0800A6C6 */  lwc1       $f6, 0x8($s5)
     /* E4AE4 001E4964 9000A327 */  addiu      $v1, $sp, 0x90

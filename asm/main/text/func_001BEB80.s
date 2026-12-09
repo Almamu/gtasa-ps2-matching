@@ -792,7 +792,7 @@ glabel func_001BEB80
     /* BF8A8 001BF728 3B000010 */  b          .L001BF818
     /* BF8AC 001BF72C 00000000 */   nop
   .L001BF730:
-    /* BF8B0 001BF730 F40085C7 */  lwc1       $f5, %gp_rel(D_0066B2E4)($gp)
+    /* BF8B0 001BF730 F40085C7 */  lwc1       $f5, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* BF8B4 001BF734 01410746 */  sub.s      $f4, $f8, $f7
     /* BF8B8 001BF738 36200546 */  c.le.s     $f4, $f5
     /* BF8BC 001BF73C 04000145 */  bc1t       .L001BF750
@@ -892,7 +892,7 @@ glabel func_001BEB80
     /* BFA18 001BF898 3B000010 */  b          .L001BF988
     /* BFA1C 001BF89C 2D180000 */   daddu     $v1, $zero, $zero
   .L001BF8A0:
-    /* BFA20 001BF8A0 F40085C7 */  lwc1       $f5, %gp_rel(D_0066B2E4)($gp)
+    /* BFA20 001BF8A0 F40085C7 */  lwc1       $f5, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* BFA24 001BF8A4 01410746 */  sub.s      $f4, $f8, $f7
     /* BFA28 001BF8A8 36200546 */  c.le.s     $f4, $f5
     /* BFA2C 001BF8AC 04000145 */  bc1t       .L001BF8C0
@@ -1120,7 +1120,7 @@ glabel func_001BEB80
     /* BFD78 001BFBF8 3B000010 */  b          .L001BFCE8
     /* BFD7C 001BFBFC 00000000 */   nop
   .L001BFC00:
-    /* BFD80 001BFC00 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* BFD80 001BFC00 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* BFD84 001BFC04 01300546 */  sub.s      $f0, $f6, $f5
     /* BFD88 001BFC08 36000146 */  c.le.s     $f0, $f1
     /* BFD8C 001BFC0C 04000145 */  bc1t       .L001BFC20
@@ -1220,7 +1220,7 @@ glabel func_001BEB80
     /* BFEE8 001BFD68 3B000010 */  b          .L001BFE58
     /* BFEEC 001BFD6C 2D180000 */   daddu     $v1, $zero, $zero
   .L001BFD70:
-    /* BFEF0 001BFD70 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* BFEF0 001BFD70 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* BFEF4 001BFD74 01300546 */  sub.s      $f0, $f6, $f5
     /* BFEF8 001BFD78 36000146 */  c.le.s     $f0, $f1
     /* BFEFC 001BFD7C 04000145 */  bc1t       .L001BFD90

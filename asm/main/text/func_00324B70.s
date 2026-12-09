@@ -198,7 +198,7 @@ glabel func_00324B70
     /* 224FB8 00324E38 6804248E */  lw         $a0, 0x468($s1)
     /* 224FBC 00324E3C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 224FC0 00324E40 00608244 */  mtc1       $v0, $f12
-    /* 224FC4 00324E44 D09F060C */  jal        func_001A7F40
+    /* 224FC4 00324E44 D09F060C */  jal        HandlePlayerBreath__10CPlayerPedFbf
     /* 224FC8 00324E48 01000524 */   addiu     $a1, $zero, 0x1
     /* 224FCC 00324E4C 00000000 */  nop
   .L00324E50:
@@ -340,7 +340,7 @@ glabel func_00324B70
     /* 2251D0 00325050 21187100 */  addu       $v1, $v1, $s1
     /* 2251D4 00325054 6C04648C */  lw         $a0, 0x46C($v1)
     /* 2251D8 00325058 00608244 */  mtc1       $v0, $f12
-    /* 2251DC 0032505C D09F060C */  jal        func_001A7F40
+    /* 2251DC 0032505C D09F060C */  jal        HandlePlayerBreath__10CPlayerPedFbf
     /* 2251E0 00325060 01000524 */   addiu     $a1, $zero, 0x1
     /* 2251E4 00325064 00000000 */  nop
   .L00325068:

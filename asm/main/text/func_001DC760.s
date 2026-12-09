@@ -91,7 +91,7 @@ glabel func_001DC760
     /* DCA08 001DC888 B48F090C */  jal        FindPlayerVehicle__Fib
     /* DCA0C 001DC88C 2D280000 */   daddu     $a1, $zero, $zero
     /* DCA10 001DC890 2D284000 */  daddu      $a1, $v0, $zero
-    /* DCA14 001DC894 E870070C */  jal        func_001DC3A0
+    /* DCA14 001DC894 E870070C */  jal        TriggerDogFightMoves__8CCarCtrlFP8CVehicleP8CVehicle
     /* DCA18 001DC898 2D202002 */   daddu     $a0, $s1, $zero
     /* DCA1C 001DC89C 00000000 */  nop
   .L001DC8A0:
@@ -345,7 +345,7 @@ glabel func_001DC760
     /* DCDCC 001DCC4C 6400A2E7 */  swc1       $f2, 0x64($sp)
     /* DCDD0 001DCC50 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* DCDD4 001DCC54 1400228E */  lw         $v0, 0x14($s1)
-    /* DCDD8 001DCC58 88C0040C */  jal        func_00130220
+    /* DCDD8 001DCC58 88C0040C */  jal        AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity
     /* DCDDC 001DCC5C 10004724 */   addiu     $a3, $v0, 0x10
   .L001DCC60:
     /* DCDE0 001DCC60 2000BFDF */  ld         $ra, 0x20($sp)

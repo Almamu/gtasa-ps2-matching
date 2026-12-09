@@ -66,7 +66,7 @@ glabel func_004581F0
     /* 35843C 004582BC 480022A2 */  sb         $v0, 0x48($s1)
     /* 358440 004582C0 2D202002 */  daddu      $a0, $s1, $zero
   .L004582C4:
-    /* 358444 004582C4 C05F110C */  jal        func_00457F00
+    /* 358444 004582C4 C05F110C */  jal        SetUpIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 358448 004582C8 2D280002 */   daddu     $a1, $s0, $zero
     /* 35844C 004582CC 0800248E */  lw         $a0, 0x8($s1)
     /* 358450 004582D0 0000998C */  lw         $t9, 0x0($a0)

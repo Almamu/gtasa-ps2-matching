@@ -98,8 +98,8 @@ glabel func_0011C780
     /* 1CA4C 0011C8CC 21288600 */  addu       $a1, $a0, $a2
     /* 1CA50 0011C8D0 141C6324 */  addiu      $v1, $v1, %lo(D_007C1C14)
     /* 1CA54 0011C8D4 21206600 */  addu       $a0, $v1, $a2
-    /* 1CA58 0011C8D8 7C00033C */  lui        $v1, %hi(D_007C1C10)
-    /* 1CA5C 0011C8DC 101C6324 */  addiu      $v1, $v1, %lo(D_007C1C10)
+    /* 1CA58 0011C8D8 7C00033C */  lui        $v1, %hi(aLights__12CPointLights)
+    /* 1CA5C 0011C8DC 101C6324 */  addiu      $v1, $v1, %lo(aLights__12CPointLights)
     /* 1CA60 0011C8E0 21186600 */  addu       $v1, $v1, $a2
     /* 1CA64 0011C8E4 000061C4 */  lwc1       $f1, 0x0($v1)
     /* 1CA68 0011C8E8 7000A0C7 */  lwc1       $f0, 0x70($sp)
@@ -323,7 +323,7 @@ glabel func_0011C780
     /* 1CDB0 0011CC30 01003126 */  addiu      $s1, $s1, 0x1
     /* 1CDB4 0011CC34 00000000 */  nop
   .L0011CC38:
-    /* 1CDB8 0011CC38 F00A838F */  lw         $v1, %gp_rel(D_0066BCE0)($gp)
+    /* 1CDB8 0011CC38 F00A838F */  lw         $v1, %gp_rel(NumLights__12CPointLights)($gp)
     /* 1CDBC 0011CC3C 2A182302 */  slt        $v1, $s1, $v1
     /* 1CDC0 0011CC40 F5FE6014 */  bnez       $v1, .L0011C818
     /* 1CDC4 0011CC44 00000000 */   nop

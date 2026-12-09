@@ -63,9 +63,9 @@ glabel func_001F57C0
     /* F5A04 001F5884 6A00043C */  lui        $a0, %hi(ThePaths)
     /* F5A08 001F5888 CCD222A0 */  sb         $v0, %lo(D_0088D2CC)($at)
     /* F5A0C 001F588C 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
-    /* F5A10 001F5890 30A082A3 */  sb         $v0, %gp_rel(D_00665220)($gp)
+    /* F5A10 001F5890 30A082A3 */  sb         $v0, %gp_rel(bAircraftCarrierSamSiteDisabled__7CObject)($gp)
     /* F5A14 001F5894 18B7070C */  jal        ReleaseRequestedNodes__9CPathFindFv
-    /* F5A18 001F5898 640380A3 */   sb        $zero, %gp_rel(D_0066B554)($gp)
+    /* F5A18 001F5898 640380A3 */   sb        $zero, %gp_rel(bArea51SamSiteDisabled__7CObject)($gp)
     /* F5A1C 001F589C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* F5A20 001F58A0 14AD070C */  jal        UnMarkAllRoadNodesAsDontWander__9CPathFindFv
     /* F5A24 001F58A4 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
@@ -101,7 +101,7 @@ glabel func_001F57C0
     /* F5A9C 001F591C 9899080C */  jal        ResetDuckingSystem__7CCameraFP4CPed
     /* F5AA0 001F5920 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* F5AA4 001F5924 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(D_0066B700)($gp)
+    /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(gAllowScriptedFixedCameraCollision)($gp)
     /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(gCurDistForCam)($gp)
     /* F5AB0 001F5930 BC0A80A3 */  sb         $zero, %gp_rel(bScriptCoopGameGoingOn__10CGameLogic)($gp)
     /* F5AB4 001F5934 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)

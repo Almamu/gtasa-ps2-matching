@@ -252,7 +252,7 @@ glabel func_00146610
     /* 46B20 001469A0 2D286002 */  daddu      $a1, $s3, $zero
     /* 46B24 001469A4 2D300002 */  daddu      $a2, $s0, $zero
     /* 46B28 001469A8 1F01A727 */  addiu      $a3, $sp, 0x11F
-    /* 46B2C 001469AC CCA8050C */  jal        func_0016A330
+    /* 46B2C 001469AC CCA8050C */  jal        CanVehicleBeDamaged__8CVehicleFP7CEntity11eWeaponTypePUc
     /* 46B30 001469B0 1F01A0A3 */   sb        $zero, 0x11F($sp)
     /* 46B34 001469B4 FF004330 */  andi       $v1, $v0, 0xFF
     /* 46B38 001469B8 4F046010 */  beqz       $v1, .L00147AF8

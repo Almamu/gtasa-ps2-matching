@@ -239,7 +239,7 @@ glabel Update__11CBulletInfoFv
     /* 2D568 0012D3E8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 2D56C 0012D3EC B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2D570 0012D3F0 C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 2D574 0012D3F4 5C14120C */  jal        func_00485170
+    /* 2D574 0012D3F4 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 2D578 0012D3F8 08000724 */   addiu     $a3, $zero, 0x8
     /* 2D57C 0012D3FC 6805238E */  lw         $v1, 0x568($s1)
     /* 2D580 0012D400 37000224 */  addiu      $v0, $zero, 0x37
@@ -319,7 +319,7 @@ glabel Update__11CBulletInfoFv
     /* 2D694 0012D514 8400043C */  lui        $a0, %hi(g_fx)
     /* 2D698 0012D518 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2D69C 0012D51C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 2D6A0 0012D520 8417120C */  jal        func_00485E10
+    /* 2D6A0 0012D520 8417120C */  jal        AddTyreBurst__4Fx_cFR7CVectorR7CVector
     /* 2D6A4 0012D524 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 2D6A8 0012D528 75020010 */  b          .L0012DF00
     /* 2D6AC 0012D52C 00000000 */   nop
@@ -380,7 +380,7 @@ glabel Update__11CBulletInfoFv
     /* 2D780 0012D600 3B000010 */  b          .L0012D6F0
     /* 2D784 0012D604 2D100000 */   daddu     $v0, $zero, $zero
   .L0012D608:
-    /* 2D788 0012D608 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 2D788 0012D608 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 2D78C 0012D60C 01200346 */  sub.s      $f0, $f4, $f3
     /* 2D790 0012D610 36000146 */  c.le.s     $f0, $f1
     /* 2D794 0012D614 04000145 */  bc1t       .L0012D628
@@ -482,7 +482,7 @@ glabel Update__11CBulletInfoFv
     /* 2D8F8 0012D778 00000000 */   nop
     /* 2D8FC 0012D77C 00000000 */  nop
   .L0012D780:
-    /* 2D900 0012D780 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 2D900 0012D780 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 2D904 0012D784 01200346 */  sub.s      $f0, $f4, $f3
     /* 2D908 0012D788 36000146 */  c.le.s     $f0, $f1
     /* 2D90C 0012D78C 04000145 */  bc1t       .L0012D7A0
@@ -581,7 +581,7 @@ glabel Update__11CBulletInfoFv
     /* 2DA60 0012D8E0 01000546 */  sub.s      $f0, $f0, $f5
     /* 2DA64 0012D8E4 43080246 */  div.s      $f1, $f1, $f2
     /* 2DA68 0012D8E8 1A180046 */  mula.s     $f3, $f0
-    /* 2DA6C 0012D8EC E017120C */  jal        func_00485F80
+    /* 2DA6C 0012D8EC E017120C */  jal        AddBulletImpact__4Fx_cFR7CVectorR7CVectoriif
     /* 2DA70 0012D8F0 1C0B0546 */   madd.s    $f12, $f1, $f5
     /* 2DA74 0012D8F4 82010010 */  b          .L0012DF00
     /* 2DA78 0012D8F8 00000000 */   nop
@@ -616,7 +616,7 @@ glabel Update__11CBulletInfoFv
     /* 2DAE8 0012D968 3B000010 */  b          .L0012DA58
     /* 2DAEC 0012D96C 00000000 */   nop
   .L0012D970:
-    /* 2DAF0 0012D970 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 2DAF0 0012D970 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 2DAF4 0012D974 01200346 */  sub.s      $f0, $f4, $f3
     /* 2DAF8 0012D978 36000146 */  c.le.s     $f0, $f1
     /* 2DAFC 0012D97C 04000145 */  bc1t       .L0012D990
@@ -718,7 +718,7 @@ glabel Update__11CBulletInfoFv
     /* 2DC60 0012DAE0 00000000 */   nop
     /* 2DC64 0012DAE4 00000000 */  nop
   .L0012DAE8:
-    /* 2DC68 0012DAE8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 2DC68 0012DAE8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 2DC6C 0012DAEC 01200346 */  sub.s      $f0, $f4, $f3
     /* 2DC70 0012DAF0 36000146 */  c.le.s     $f0, $f1
     /* 2DC74 0012DAF4 04000145 */  bc1t       .L0012DB08
@@ -817,7 +817,7 @@ glabel Update__11CBulletInfoFv
     /* 2DDC8 0012DC48 01000546 */  sub.s      $f0, $f0, $f5
     /* 2DDCC 0012DC4C 43080246 */  div.s      $f1, $f1, $f2
     /* 2DDD0 0012DC50 1A180046 */  mula.s     $f3, $f0
-    /* 2DDD4 0012DC54 E017120C */  jal        func_00485F80
+    /* 2DDD4 0012DC54 E017120C */  jal        AddBulletImpact__4Fx_cFR7CVectorR7CVectoriif
     /* 2DDD8 0012DC58 1C0B0546 */   madd.s    $f12, $f1, $f5
     /* 2DDDC 0012DC5C 00000000 */  nop
   .L0012DC60:
@@ -1089,7 +1089,7 @@ glabel Update__11CBulletInfoFv
     /* 2E1D0 0012E050 6800013C */  lui        $at, %hi(D_00686454)
     /* 2E1D4 0012E054 546421E4 */  swc1       $f1, %lo(D_00686454)($at)
     /* 2E1D8 0012E058 6800013C */  lui        $at, %hi(D_00686458)
-    /* 2E1DC 0012E05C 94FC0B0C */  jal        func_002FF250
+    /* 2E1DC 0012E05C 94FC0B0C */  jal        TestSniperCollision__5CHeliFP7CVectorP7CVector
     /* 2E1E0 0012E060 586420E4 */   swc1      $f0, %lo(D_00686458)($at)
     /* 2E1E4 0012E064 00000000 */  nop
   .L0012E068:

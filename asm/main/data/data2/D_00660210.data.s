@@ -9,7 +9,7 @@ nonmatching __vt__33CTaskComplexEnterCarAsDriverTimed
 dlabel __vt__33CTaskComplexEnterCarAsDriverTimed
     /* 560390 00660210 00000000 */ .word 0x00000000
     /* 560394 00660214 00000000 */ .word 0x00000000
-    /* 560398 00660218 B0A44200 */ .word func_0042A4B0
+    /* 560398 00660218 B0A44200 */ .word __dt__33CTaskComplexEnterCarAsDriverTimedFv
     /* 56039C 0066021C C03C4300 */ .word Clone__33CTaskComplexEnterCarAsDriverTimedCFv
     /* 5603A0 00660220 70B02B00 */ .word func_002BB070
     /* 5603A4 00660224 80B02B00 */ .word func_002BB080

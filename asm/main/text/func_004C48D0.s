@@ -578,7 +578,7 @@ glabel func_004C48D0
     /* 3C529C 004C511C 08002526 */  addiu      $a1, $s1, 0x8
     /* 3C52A0 004C5120 14002626 */  addiu      $a2, $s1, 0x14
     /* 3C52A4 004C5124 18002726 */  addiu      $a3, $s1, 0x18
-    /* 3C52A8 004C5128 EC24130C */  jal        func_004C93B0
+    /* 3C52A8 004C5128 EC24130C */  jal        TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb
     /* 3C52AC 004C512C 2D400000 */   daddu     $t0, $zero, $zero
     /* 3C52B0 004C5130 380022AE */  sw         $v0, 0x38($s1)
     /* 3C52B4 004C5134 3800248E */  lw         $a0, 0x38($s1)

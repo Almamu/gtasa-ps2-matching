@@ -326,7 +326,7 @@ glabel func_00197550
     /* 97B80 00197A00 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* 97B84 00197A04 8400043C */  lui        $a0, %hi(g_fx)
     /* 97B88 00197A08 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 97B8C 00197A0C 7023120C */  jal        func_00488DC0
+    /* 97B8C 00197A0C 7023120C */  jal        TriggerFootSplash__4Fx_cFR7CVector
     /* 97B90 00197A10 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 97B94 00197A14 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 97B98 00197A18 34012426 */  addiu      $a0, $s1, 0x134
@@ -402,7 +402,7 @@ glabel func_00197550
     /* 97CA4 00197B24 40180246 */  add.s      $f1, $f3, $f2
     /* 97CA8 00197B28 00280446 */  add.s      $f0, $f5, $f4
     /* 97CAC 00197B2C A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* 97CB0 00197B30 7023120C */  jal        func_00488DC0
+    /* 97CB0 00197B30 7023120C */  jal        TriggerFootSplash__4Fx_cFR7CVector
     /* 97CB4 00197B34 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 97CB8 00197B38 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 97CBC 00197B3C 34012426 */  addiu      $a0, $s1, 0x134

@@ -15,7 +15,7 @@ glabel func_00434550
     /* 3346D8 00434558 1000B17F */  sq         $s1, 0x10($sp)
     /* 3346DC 0043455C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3346E0 00434560 2D888000 */  daddu      $s1, $a0, $zero
-    /* 3346E4 00434564 2CD1100C */  jal        func_004344B0
+    /* 3346E4 00434564 2CD1100C */  jal        IsVehicleInRange__36CTaskComplexGoToCarDoorAndStandStillCFRC4CPed
     /* 3346E8 00434568 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3346EC 0043456C 06004014 */  bnez       $v0, .L00434588
     /* 3346F0 00434570 2D202002 */   daddu     $a0, $s1, $zero

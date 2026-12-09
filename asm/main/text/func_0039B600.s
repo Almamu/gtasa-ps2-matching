@@ -59,7 +59,7 @@ glabel func_0039B600
     /* 29B82C 0039B6AC 01000424 */   addiu     $a0, $zero, 0x1
     /* 29B830 0039B6B0 05004014 */  bnez       $v0, .L0039B6C8
     /* 29B834 0039B6B4 00000000 */   nop
-    /* 29B838 0039B6B8 D6FA0C0C */  jal        func_0033EB58
+    /* 29B838 0039B6B8 D6FA0C0C */  jal        RwEngineTerm
     /* 29B83C 0039B6BC 00000000 */   nop
     /* 29B840 0039B6C0 37000010 */  b          .L0039B7A0
     /* 29B844 0039B6C4 2D100000 */   daddu     $v0, $zero, $zero
@@ -69,7 +69,7 @@ glabel func_0039B600
     /* 29B850 0039B6D0 2C00B0AF */   sw        $s0, 0x2C($sp)
     /* 29B854 0039B6D4 06004014 */  bnez       $v0, .L0039B6F0
     /* 29B858 0039B6D8 00000000 */   nop
-    /* 29B85C 0039B6DC D6FA0C0C */  jal        func_0033EB58
+    /* 29B85C 0039B6DC D6FA0C0C */  jal        RwEngineTerm
     /* 29B860 0039B6E0 00000000 */   nop
     /* 29B864 0039B6E4 2E000010 */  b          .L0039B7A0
     /* 29B868 0039B6E8 2D100000 */   daddu     $v0, $zero, $zero
@@ -79,9 +79,9 @@ glabel func_0039B600
     /* 29B874 0039B6F4 01000424 */   addiu     $a0, $zero, 0x1
     /* 29B878 0039B6F8 07004014 */  bnez       $v0, .L0039B718
     /* 29B87C 0039B6FC 00000000 */   nop
-    /* 29B880 0039B700 F0F90C0C */  jal        func_0033E7C0
+    /* 29B880 0039B700 F0F90C0C */  jal        RwEngineClose
     /* 29B884 0039B704 00000000 */   nop
-    /* 29B888 0039B708 D6FA0C0C */  jal        func_0033EB58
+    /* 29B888 0039B708 D6FA0C0C */  jal        RwEngineTerm
     /* 29B88C 0039B70C 00000000 */   nop
     /* 29B890 0039B710 23000010 */  b          .L0039B7A0
     /* 29B894 0039B714 2D100000 */   daddu     $v0, $zero, $zero
@@ -91,9 +91,9 @@ glabel func_0039B600
     /* 29B8A0 0039B720 17000424 */   addiu     $a0, $zero, 0x17
     /* 29B8A4 0039B724 08004014 */  bnez       $v0, .L0039B748
     /* 29B8A8 0039B728 00000000 */   nop
-    /* 29B8AC 0039B72C F0F90C0C */  jal        func_0033E7C0
+    /* 29B8AC 0039B72C F0F90C0C */  jal        RwEngineClose
     /* 29B8B0 0039B730 00000000 */   nop
-    /* 29B8B4 0039B734 D6FA0C0C */  jal        func_0033EB58
+    /* 29B8B4 0039B734 D6FA0C0C */  jal        RwEngineTerm
     /* 29B8B8 0039B738 00000000 */   nop
     /* 29B8BC 0039B73C 18000010 */  b          .L0039B7A0
     /* 29B8C0 0039B740 2D100000 */   daddu     $v0, $zero, $zero
@@ -103,9 +103,9 @@ glabel func_0039B600
     /* 29B8CC 0039B74C 00000000 */   nop
     /* 29B8D0 0039B750 07004014 */  bnez       $v0, .L0039B770
     /* 29B8D4 0039B754 00000000 */   nop
-    /* 29B8D8 0039B758 F0F90C0C */  jal        func_0033E7C0
+    /* 29B8D8 0039B758 F0F90C0C */  jal        RwEngineClose
     /* 29B8DC 0039B75C 00000000 */   nop
-    /* 29B8E0 0039B760 D6FA0C0C */  jal        func_0033EB58
+    /* 29B8E0 0039B760 D6FA0C0C */  jal        RwEngineTerm
     /* 29B8E4 0039B764 00000000 */   nop
     /* 29B8E8 0039B768 0D000010 */  b          .L0039B7A0
     /* 29B8EC 0039B76C 2D100000 */   daddu     $v0, $zero, $zero

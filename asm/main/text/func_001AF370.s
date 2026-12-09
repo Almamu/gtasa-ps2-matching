@@ -209,7 +209,7 @@ glabel GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* AF7D8 001AF658 3B000010 */  b          .L001AF748
     /* AF7DC 001AF65C 2D100000 */   daddu     $v0, $zero, $zero
   .L001AF660:
-    /* AF7E0 001AF660 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* AF7E0 001AF660 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* AF7E4 001AF664 41280446 */  sub.s      $f1, $f5, $f4
     /* AF7E8 001AF668 36080246 */  c.le.s     $f1, $f2
     /* AF7EC 001AF66C 04000145 */  bc1t       .L001AF680
@@ -311,7 +311,7 @@ glabel GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* AF950 001AF7D0 00000000 */   nop
     /* AF954 001AF7D4 00000000 */  nop
   .L001AF7D8:
-    /* AF958 001AF7D8 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* AF958 001AF7D8 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* AF95C 001AF7DC 41280446 */  sub.s      $f1, $f5, $f4
     /* AF960 001AF7E0 36080246 */  c.le.s     $f1, $f2
     /* AF964 001AF7E4 04000145 */  bc1t       .L001AF7F8
@@ -456,7 +456,7 @@ glabel GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* AFB5C 001AF9DC 2D204000 */  daddu      $a0, $v0, $zero
     /* AFB60 001AF9E0 C000678C */  lw         $a3, 0xC0($v1)
     /* AFB64 001AF9E4 E008A627 */  addiu      $a2, $sp, 0x8E0
-    /* AFB68 001AF9E8 A0BE060C */  jal        func_001AFA80
+    /* AFB68 001AF9E8 A0BE060C */  jal        AddPedAtAttractor__11CPopulationFiP9C2dEffect7CVectorP7CEntityi
     /* AFB6C 001AF9EC 2D40C002 */   daddu     $t0, $s6, $zero
     /* AFB70 001AF9F0 09004010 */  beqz       $v0, .L001AFA18
     /* AFB74 001AF9F4 00000000 */   nop

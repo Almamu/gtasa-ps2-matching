@@ -600,7 +600,7 @@ glabel func_004BCC80
     /* 3BD67C 004BD4FC 21806200 */  addu       $s0, $v1, $v0
     /* 3BD680 004BD500 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
   .L004BD504:
-    /* 3BD684 004BD504 806B130C */  jal        func_004DAE00
+    /* 3BD684 004BD504 806B130C */  jal        DeleteItem__13CQuadTreeNodeFPv
     /* 3BD688 004BD508 2D280002 */   daddu     $a1, $s0, $zero
     /* 3BD68C 004BD50C 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BD690 004BD510 80F9120C */  jal        Delete__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit

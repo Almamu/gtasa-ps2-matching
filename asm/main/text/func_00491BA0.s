@@ -156,7 +156,7 @@ glabel ComputeResponseLeaderExitedCar__18CGroupEventHandlerFRC6CEventP9CPedGroup
     /* 391F3C 00491DBC B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 391F40 00491DC0 7001A2AF */   sw        $v0, 0x170($sp)
     /* 391F44 00491DC4 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 391F48 00491DC8 D4AD100C */  jal        func_0042B750
+    /* 391F48 00491DC8 D4AD100C */  jal        __dt__35CTaskComplexLeaveCarAsPassengerWaitFv
     /* 391F4C 00491DCC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 391F50 00491DD0 81000010 */  b          .L00491FD8
     /* 391F54 00491DD4 00000000 */   nop

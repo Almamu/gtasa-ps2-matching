@@ -42,13 +42,13 @@ glabel SlowCarDownForObjectsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C9370 001C91F0 0400528E */   lw        $s2, 0x4($s2)
     /* C9374 001C91F4 2C0024A6 */  sh         $a0, 0x2C($s1)
     /* C9378 001C91F8 22002486 */  lh         $a0, 0x22($s1)
-    /* C937C 001C91FC 04C48397 */  lhu        $v1, %gp_rel(D_006675F4)($gp)
+    /* C937C 001C91FC 04C48397 */  lhu        $v1, %gp_rel(MI_ROADWORKBARRIER1)($gp)
     /* C9380 001C9200 07006410 */  beq        $v1, $a0, .L001C9220
     /* C9384 001C9204 00000000 */   nop
-    /* C9388 001C9208 08C48397 */  lhu        $v1, %gp_rel(D_006675F8)($gp)
+    /* C9388 001C9208 08C48397 */  lhu        $v1, %gp_rel(MI_ROADBLOCKFUCKEDCAR1)($gp)
     /* C938C 001C920C 04006410 */  beq        $v1, $a0, .L001C9220
     /* C9390 001C9210 00000000 */   nop
-    /* C9394 001C9214 0CC48397 */  lhu        $v1, %gp_rel(D_006675FC)($gp)
+    /* C9394 001C9214 0CC48397 */  lhu        $v1, %gp_rel(MI_ROADBLOCKFUCKEDCAR2)($gp)
     /* C9398 001C9218 6D006414 */  bne        $v1, $a0, .L001C93D0
     /* C939C 001C921C 00000000 */   nop
   .L001C9220:

@@ -2015,7 +2015,7 @@ void CStreaming::RemoveAllUnusedModels()
 {
     bool bOnHardDrive = false;  // unused: libGTASA's DWARF (3881, const 0)
 
-    for (int32 i = 0; i < 50; i++)
+    for (int32 i = 0; i < 20; i++)  // 20 on the PS2 (2c50e4)
         RemoveLoadedVehicle();
 
     for (int32 i = 1000; i < RESOURCE_ID_TXD; i++)
@@ -2985,12 +2985,19 @@ int32 CStreaming::GetDefaultCabDriverModel()
     static int32 lastCabbie;
     int32 cabbie = gCabDriverList[lastCabbie];
 
-    if (ms_aInfoForModel[cabbie].GetStatus() != STRINFO_NOTLOADED)
+    // the info through a pointer and the level worked on in place, as the PS2's are (2c8e18, 2c8e44)
+    CStreamingInfo *pInfo = &ms_aInfoForModel[cabbie];
+    if (pInfo->GetStatus() != STRINFO_NOTLOADED)
         return cabbie;
 
     int32 level = CTheZones::GetLevelPlayerIsIn();
     if (level != LEVEL_GENERIC)
-        lastCabbie = level * 2 + CGeneral::GetRandomNumberInRange(0, 2) - 2;
+    {
+        level--;
+        level *= 2;
+        level += CGeneral::GetRandomNumberInRange(0, 2);
+        lastCabbie = level;
+    }
 
     return gCabDriverList[lastCabbie];
 }

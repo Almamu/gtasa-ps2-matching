@@ -1113,7 +1113,7 @@ glabel func_00201AC0
     /* 102C4C 00202ACC 2D202002 */  daddu      $a0, $s1, $zero
     /* 102C50 00202AD0 06A30046 */  mov.s      $f12, $f20
     /* 102C54 00202AD4 E001A527 */  addiu      $a1, $sp, 0x1E0
-    /* 102C58 00202AD8 1839080C */  jal        func_0020E460
+    /* 102C58 00202AD8 1839080C */  jal        Process_WheelCam__4CCamFRC7CVectorfff
     /* 102C5C 00202ADC 86AB0046 */   mov.s     $f14, $f21
     /* 102C60 00202AE0 7F000010 */  b          .L00202CE0
     /* 102C64 00202AE4 00000000 */   nop
@@ -1122,7 +1122,7 @@ glabel func_00201AC0
     /* 102C6C 00202AEC 2D202002 */  daddu      $a0, $s1, $zero
     /* 102C70 00202AF0 06A30046 */  mov.s      $f12, $f20
     /* 102C74 00202AF4 E001A527 */  addiu      $a1, $sp, 0x1E0
-    /* 102C78 00202AF8 C430080C */  jal        func_0020C310
+    /* 102C78 00202AF8 C430080C */  jal        Process_Fixed__4CCamFRC7CVectorfff
     /* 102C7C 00202AFC 86AB0046 */   mov.s     $f14, $f21
     /* 102C80 00202B00 77000010 */  b          .L00202CE0
     /* 102C84 00202B04 00000000 */   nop
@@ -1177,7 +1177,7 @@ glabel func_00201AC0
     /* 102D2C 00202BAC 4C000010 */  b          .L00202CE0
     /* 102D30 00202BB0 00000000 */   nop
   .L00202BB4:
-    /* 102D34 00202BB4 604D080C */  jal        func_00213580
+    /* 102D34 00202BB4 604D080C */  jal        Process_Cam_TwoPlayer_Separate_Cars_TopDown__4CCamFv
     /* 102D38 00202BB8 00000000 */   nop
     /* 102D3C 00202BBC 48000010 */  b          .L00202CE0
     /* 102D40 00202BC0 00000000 */   nop
@@ -1227,7 +1227,7 @@ glabel func_00201AC0
     /* 102DCC 00202C4C 24000010 */  b          .L00202CE0
     /* 102DD0 00202C50 00000000 */   nop
   .L00202C54:
-    /* 102DD4 00202C54 B0AF080C */  jal        func_0022BEC0
+    /* 102DD4 00202C54 B0AF080C */  jal        Process_DW_PlaneCam2__4CCamFb
     /* 102DD8 00202C58 2D280000 */   daddu     $a1, $zero, $zero
     /* 102DDC 00202C5C 20000010 */  b          .L00202CE0
     /* 102DE0 00202C60 00000000 */   nop

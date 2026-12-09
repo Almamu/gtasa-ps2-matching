@@ -225,7 +225,7 @@ glabel func_0017B250
     /* 7B6CC 0017B54C 180040C4 */  lwc1       $f0, 0x18($v0)
     /* 7B6D0 0017B550 0000E2E4 */  swc1       $f2, 0x0($a3)
     /* 7B6D4 0017B554 0400E1E4 */  swc1       $f1, 0x4($a3)
-    /* 7B6D8 0017B558 88C0040C */  jal        func_00130220
+    /* 7B6D8 0017B558 88C0040C */  jal        AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity
     /* 7B6DC 0017B55C 0800E0E4 */   swc1      $f0, 0x8($a3)
     /* 7B6E0 0017B560 6804448E */  lw         $a0, 0x468($s2)
     /* 7B6E4 0017B564 1C008010 */  beqz       $a0, .L0017B5D8

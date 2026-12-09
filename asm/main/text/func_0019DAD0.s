@@ -178,7 +178,7 @@ glabel PositionAttachedPed__4CPedFv
     /* 9DEAC 0019DD2C 603C040C */  jal        SetRotateZ__7CMatrixFf
     /* 9DEB0 0019DD30 01031446 */   sub.s     $f12, $f0, $f20
     /* 9DEB4 0019DD34 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 9DEB8 0019DD38 1C3F040C */  jal        func_0010FC70
+    /* 9DEB8 0019DD38 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 9DEBC 0019DD3C 4000A527 */   addiu     $a1, $sp, 0x40
     /* 9DEC0 0019DD40 2D202002 */  daddu      $a0, $s1, $zero
     /* 9DEC4 0019DD44 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix

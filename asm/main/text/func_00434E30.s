@@ -80,7 +80,7 @@ glabel func_00434E30
     /* 3350B0 00434F30 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 3350B4 00434F34 C000A2E7 */  swc1       $f2, 0xC0($sp)
     /* 3350B8 00434F38 C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 3350BC 00434F3C 2CD1100C */  jal        func_004344B0
+    /* 3350BC 00434F3C 2CD1100C */  jal        IsVehicleInRange__36CTaskComplexGoToCarDoorAndStandStillCFRC4CPed
     /* 3350C0 00434F40 C800A0E7 */   swc1      $f0, 0xC8($sp)
     /* 3350C4 00434F44 0D004014 */  bnez       $v0, .L00434F7C
     /* 3350C8 00434F48 00000000 */   nop
@@ -167,7 +167,7 @@ glabel func_00434E30
     /* 3351FC 0043507C 6800A0C7 */  lwc1       $f0, 0x68($sp)
     /* 335200 00435080 C000A2E7 */  swc1       $f2, 0xC0($sp)
     /* 335204 00435084 C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 335208 00435088 2CD1100C */  jal        func_004344B0
+    /* 335208 00435088 2CD1100C */  jal        IsVehicleInRange__36CTaskComplexGoToCarDoorAndStandStillCFRC4CPed
     /* 33520C 0043508C C800A0E7 */   swc1      $f0, 0xC8($sp)
     /* 335210 00435090 0D004014 */  bnez       $v0, .L004350C8
     /* 335214 00435094 00000000 */   nop

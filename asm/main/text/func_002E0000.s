@@ -166,7 +166,7 @@ glabel func_002E0000
     /* 1E03D8 002E0258 3B000010 */  b          .L002E0348
     /* 1E03DC 002E025C 2D180000 */   daddu     $v1, $zero, $zero
   .L002E0260:
-    /* 1E03E0 002E0260 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 1E03E0 002E0260 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1E03E4 002E0264 01200346 */  sub.s      $f0, $f4, $f3
     /* 1E03E8 002E0268 36000146 */  c.le.s     $f0, $f1
     /* 1E03EC 002E026C 04000145 */  bc1t       .L002E0280
@@ -268,7 +268,7 @@ glabel func_002E0000
     /* 1E0550 002E03D0 3B000010 */  b          .L002E04C0
     /* 1E0554 002E03D4 00000000 */   nop
   .L002E03D8:
-    /* 1E0558 002E03D8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 1E0558 002E03D8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1E055C 002E03DC 01200346 */  sub.s      $f0, $f4, $f3
     /* 1E0560 002E03E0 36000146 */  c.le.s     $f0, $f1
     /* 1E0564 002E03E4 04000145 */  bc1t       .L002E03F8

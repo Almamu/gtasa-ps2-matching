@@ -22,7 +22,7 @@ glabel func_002984E0
     /* 198684 00298504 88948424 */  addiu      $a0, $a0, %lo(D_00709488)
     /* 198688 00298508 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 19868C 0029850C 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 198690 00298510 F408858F */  lw         $a1, %gp_rel(D_0066BAE4)($gp)
+    /* 198690 00298510 F408858F */  lw         $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 198694 00298514 40180500 */  sll        $v1, $a1, 1
     /* 198698 00298518 21186500 */  addu       $v1, $v1, $a1
     /* 19869C 0029851C 80180300 */  sll        $v1, $v1, 2
@@ -504,7 +504,7 @@ glabel func_002984E0
     /* 198D94 00298C14 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 198D98 00298C18 00000344 */  mfc1       $v1, $f0
     /* 198D9C 00298C1C 08000010 */  b          .L00298C40
-    /* 198DA0 00298C20 F408858F */   lw        $a1, %gp_rel(D_0066BAE4)($gp)
+    /* 198DA0 00298C20 F408858F */   lw        $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
   .L00298C24:
     /* 198DA4 00298C24 01000146 */  sub.s      $f0, $f0, $f1
     /* 198DA8 00298C28 0080023C */  lui        $v0, (0x80000000 >> 16)
@@ -512,13 +512,13 @@ glabel func_002984E0
     /* 198DB0 00298C30 00000344 */  mfc1       $v1, $f0
     /* 198DB4 00298C34 00000000 */  nop
     /* 198DB8 00298C38 25186200 */  or         $v1, $v1, $v0
-    /* 198DBC 00298C3C F408858F */  lw         $a1, %gp_rel(D_0066BAE4)($gp)
+    /* 198DBC 00298C3C F408858F */  lw         $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
   .L00298C40:
     /* 198DC0 00298C40 2042023C */  lui        $v0, (0x42200000 >> 16)
     /* 198DC4 00298C44 00188244 */  mtc1       $v0, $f3
-    /* 198DC8 00298C48 7100043C */  lui        $a0, %hi(D_00709480)
+    /* 198DC8 00298C48 7100043C */  lui        $a0, %hi(m_VectorToSun__10CTimeCycle)
     /* 198DCC 00298C4C FF007030 */  andi       $s0, $v1, 0xFF
-    /* 198DD0 00298C50 80948424 */  addiu      $a0, $a0, %lo(D_00709480)
+    /* 198DD0 00298C50 80948424 */  addiu      $a0, $a0, %lo(m_VectorToSun__10CTimeCycle)
     /* 198DD4 00298C54 F001A327 */  addiu      $v1, $sp, 0x1F0
     /* 198DD8 00298C58 7000013C */  lui        $at, %hi(D_006FE644)
     /* 198DDC 00298C5C 40100500 */  sll        $v0, $a1, 1
@@ -550,7 +550,7 @@ glabel func_002984E0
   .L00298CC0:
     /* 198E40 00298CC0 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 198E44 00298CC4 CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    /* 198E48 00298CC8 F408858F */  lw         $a1, %gp_rel(D_0066BAE4)($gp)
+    /* 198E48 00298CC8 F408858F */  lw         $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 198E4C 00298CCC 00108244 */  mtc1       $v0, $f2
     /* 198E50 00298CD0 0002A427 */  addiu      $a0, $sp, 0x200
     /* 198E54 00298CD4 F001A6C7 */  lwc1       $f6, 0x1F0($sp)
@@ -559,9 +559,9 @@ glabel func_002984E0
     /* 198E60 00298CE0 00088244 */  mtc1       $v0, $f1
     /* 198E64 00298CE4 740C80C7 */  lwc1       $f0, %gp_rel(Wind__8CWeather)($gp)
     /* 198E68 00298CE8 40180500 */  sll        $v1, $a1, 1
-    /* 198E6C 00298CEC 7100023C */  lui        $v0, %hi(D_00709480)
+    /* 198E6C 00298CEC 7100023C */  lui        $v0, %hi(m_VectorToSun__10CTimeCycle)
     /* 198E70 00298CF0 21186500 */  addu       $v1, $v1, $a1
-    /* 198E74 00298CF4 80944224 */  addiu      $v0, $v0, %lo(D_00709480)
+    /* 198E74 00298CF4 80944224 */  addiu      $v0, $v0, %lo(m_VectorToSun__10CTimeCycle)
     /* 198E78 00298CF8 80180300 */  sll        $v1, $v1, 2
     /* 198E7C 00298CFC 40310546 */  add.s      $f5, $f6, $f5
     /* 198E80 00298D00 21104300 */  addu       $v0, $v0, $v1

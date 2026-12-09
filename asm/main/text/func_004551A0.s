@@ -50,7 +50,7 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
   .L0045522C:
     /* 3553AC 0045522C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3553B0 00455230 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3553B4 00455234 3C54110C */  jal        func_004550F0
+    /* 3553B4 00455234 3C54110C */  jal        CanGoStraightThere__27CTaskComplexFollowNodeRouteCFRC4CPedRC7CVectorRC7CVectorf
     /* 3553B8 00455238 0C002726 */   addiu     $a3, $s1, 0xC
     /* 3553BC 0045523C 10004014 */  bnez       $v0, .L00455280
     /* 3553C0 00455240 00000000 */   nop
@@ -403,7 +403,7 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 355904 00455784 C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* 355908 00455788 B404028E */  lw         $v0, 0x4B4($s0)
     /* 35590C 0045578C CC004CC4 */  lwc1       $f12, 0xCC($v0)
-    /* 355910 00455790 3C54110C */  jal        func_004550F0
+    /* 355910 00455790 3C54110C */  jal        CanGoStraightThere__27CTaskComplexFollowNodeRouteCFRC4CPedRC7CVectorRC7CVectorf
     /* 355914 00455794 0C002726 */   addiu     $a3, $s1, 0xC
     /* 355918 00455798 07004010 */  beqz       $v0, .L004557B8
     /* 35591C 0045579C 00000000 */   nop

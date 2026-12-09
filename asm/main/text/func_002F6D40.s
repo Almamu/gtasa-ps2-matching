@@ -130,7 +130,7 @@ glabel func_002F6D40
     /* 1F7084 002F6F04 9800A0E7 */  swc1       $f0, 0x98($sp)
   .L002F6F08:
     /* 1F7088 002F6F08 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 1F708C 002F6F0C 1C3F040C */  jal        func_0010FC70
+    /* 1F708C 002F6F0C 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 1F7090 002F6F10 7000A527 */   addiu     $a1, $sp, 0x70
     /* 1F7094 002F6F14 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1F7098 002F6F18 E83A040C */  jal        __dt__7CMatrixFv

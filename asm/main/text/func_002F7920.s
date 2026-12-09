@@ -991,7 +991,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F88DC 002F875C 2D306002 */  daddu      $a2, $s3, $zero
     /* 1F88E0 002F8760 2D502002 */  daddu      $t2, $s1, $zero
     /* 1F88E4 002F8764 06DB0046 */  mov.s      $f12, $f27
-    /* 1F88E8 002F8768 D8DA0B0C */  jal        func_002F6B60
+    /* 1F88E8 002F8768 D8DA0B0C */  jal        AddMarker__9C3dMarkerFUiUsfUcUcUcUcUsfs
     /* 1F88EC 002F876C 0000A2FF */   sd        $v0, 0x0($sp)
     /* 1F88F0 002F8770 FFFF6332 */  andi       $v1, $s3, 0xFFFF
     /* 1F88F4 002F8774 01000224 */  addiu      $v0, $zero, 0x1

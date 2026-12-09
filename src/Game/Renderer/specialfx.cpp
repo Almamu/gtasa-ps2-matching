@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here (CBulletTraces::AddTrace)
 #pragma auto_inline on
 #include "specialfx.h"
 #include "PostEffects.h"
@@ -1413,9 +1414,10 @@ void CShinyTexts::RegisterOne(CVector Coors1, CVector Coors2, CVector Coors3, CV
         aShinyTexts[NumShinyTexts].Red = Red;
         aShinyTexts[NumShinyTexts].Green = Green;
         aShinyTexts[NumShinyTexts].Blue = Blue;
-        if (aShinyTexts[NumShinyTexts].DistToCam > Range * 0.5f)
+        // halved with a divide on the PS2 (2f66bc: div.s by 2)
+        if (aShinyTexts[NumShinyTexts].DistToCam > Range / 2.0f)
         {
-            Multiplier = 1.0f - (aShinyTexts[NumShinyTexts].DistToCam - Range * 0.5f) / (Range * 0.5f);
+            Multiplier = 1.0f - (aShinyTexts[NumShinyTexts].DistToCam - Range / 2.0f) / (Range / 2.0f);
             aShinyTexts[NumShinyTexts].Red *= Multiplier;
             aShinyTexts[NumShinyTexts].Green *= Multiplier;
             aShinyTexts[NumShinyTexts].Blue *= Multiplier;
@@ -1457,7 +1459,8 @@ bool8 C3dMarker::AddMarker(u_native nIdentifier, uint16 nType, float fSize, uint
     RpGeometrySetFlags(pGeom, RpGeometryGetFlags(pGeom) | rpGEOMETRYMODULATEMATERIALCOLOR);
 
     m_pRwObject = (RwObject *)pCurrentAtomic;
-    m_mat.Attach(RwFrameGetMatrix(RpAtomicGetFrame(pCurrentAtomic)), false);
+    // read back from m_pRwObject on the PS2 (2f6c84)
+    m_mat.Attach(RwFrameGetMatrix(RpAtomicGetFrame((RpAtomic *)m_pRwObject)), false);
     m_pMaterial = RpGeometryGetMaterial(pGeom, 0);
 
     m_fStdSize = m_fSize = fSize;
@@ -2441,21 +2444,22 @@ CCheckpoint *CCheckpoints::PlaceMarker(uint32 nIdentifier, uint16 nType, CVector
                 break;
             }
         }
+    }
 
-        if (pCP == NULL)
+    // after the free slot's search, not inside it, on the PS2 (2f9ac0 branches past the free slots' loop only)
+    if (pCP == NULL)
+    {
+        for (i = 0; i < MAX_NUM_CHECKPOINTS; i++)
         {
-            for (i = 0; i < MAX_NUM_CHECKPOINTS; i++)
+            if (fCamRange < m_aCheckPtArray[i].m_fCameraRange)
             {
-                if (fCamRange < m_aCheckPtArray[i].m_fCameraRange)
-                {
-                    if (!pCP || m_aCheckPtArray[i].m_fCameraRange > pCP->m_fCameraRange)
-                        pCP = &m_aCheckPtArray[i];
-                }
+                if (!pCP || m_aCheckPtArray[i].m_fCameraRange > pCP->m_fCameraRange)
+                    pCP = &m_aCheckPtArray[i];
             }
-
-            if (pCP != NULL)
-                pCP->m_nType = CHECKPOINT_FREE;
         }
+
+        if (pCP != NULL)
+            pCP->m_nType = CHECKPOINT_FREE;
     }
 
     if (pCP != NULL)

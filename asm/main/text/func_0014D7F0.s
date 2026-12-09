@@ -413,13 +413,13 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4DF64 0014DDE4 BC01A28F */  lw         $v0, 0x1BC($sp)
     /* 4DF68 0014DDE8 09005114 */  bne        $v0, $s1, .L0014DE10
     /* 4DF6C 0014DDEC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4DF70 0014DDF0 A0F3060C */  jal        func_001BCE80
+    /* 4DF70 0014DDF0 A0F3060C */  jal        GetCarToParkAtCoors__6CCarAIFP8CVehicleP7CVector
     /* 4DF74 0014DDF4 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 4DF78 0014DDF8 05000010 */  b          .L0014DE10
     /* 4DF7C 0014DDFC 00000000 */   nop
   .L0014DE00:
     /* 4DF80 0014DE00 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4DF84 0014DE04 A0F3060C */  jal        func_001BCE80
+    /* 4DF84 0014DE04 A0F3060C */  jal        GetCarToParkAtCoors__6CCarAIFP8CVehicleP7CVector
     /* 4DF88 0014DE08 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 4DF8C 0014DE0C 00000000 */  nop
   .L0014DE10:
@@ -440,7 +440,7 @@ glabel ProcessAI__11CAutomobileFRUi
   jlabel .L0014DE48
     /* 4DFC8 0014DE48 D823090C */  jal        GetPad__4CPadFi
     /* 4DFCC 0014DE4C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 4DFD0 0014DE50 2826090C */  jal        func_002498A0
+    /* 4DFD0 0014DE50 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 4DFD4 0014DE54 2D204000 */   daddu     $a0, $v0, $zero
     /* 4DFD8 0014DE58 0F004010 */  beqz       $v0, .L0014DE98
     /* 4DFDC 0014DE5C 00000000 */   nop
@@ -1011,7 +1011,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E834 0014E6B4 00000000 */  nop
   .L0014E6B8:
     /* 4E838 0014E6B8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4E83C 0014E6BC 106F050C */  jal        func_0015BC40
+    /* 4E83C 0014E6BC 106F050C */  jal        DoSoftGroundResistance__11CAutomobileFRUi
     /* 4E840 0014E6C0 2D280002 */   daddu     $a1, $s0, $zero
     /* 4E844 0014E6C4 DA010010 */  b          .L0014EE30
     /* 4E848 0014E6C8 00000000 */   nop

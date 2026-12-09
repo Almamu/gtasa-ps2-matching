@@ -46,8 +46,8 @@ glabel Render__11CShinyTextsFv
     /* 1F61C4 002F6044 2A080200 */  slt        $at, $zero, $v0
     /* 1F61C8 002F6048 F5002010 */  beqz       $at, .L002F6420
     /* 1F61CC 002F604C 580180AF */   sw        $zero, %gp_rel(D_0066B348)($gp)
-    /* 1F61D0 002F6050 8100113C */  lui        $s1, %hi(D_00817E00)
-    /* 1F61D4 002F6054 007E3126 */  addiu      $s1, $s1, %lo(D_00817E00)
+    /* 1F61D0 002F6050 8100113C */  lui        $s1, %hi(aShinyTexts__11CShinyTexts)
+    /* 1F61D4 002F6054 007E3126 */  addiu      $s1, $s1, %lo(aShinyTexts__11CShinyTexts)
   .L002F6058:
     /* 1F61D8 002F6058 5401828F */  lw         $v0, %gp_rel(D_0066B344)($gp)
     /* 1F61DC 002F605C C1034128 */  slti       $at, $v0, 0x3C1

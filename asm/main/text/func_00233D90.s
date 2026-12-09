@@ -18,7 +18,7 @@ glabel DrawFrontEnd__12CMenuManagerFv
     /* 133F24 00233DA4 2D808000 */   daddu     $s0, $a0, $zero
     /* 133F28 00233DA8 7F43023C */  lui        $v0, (0x437F0000 >> 16)
     /* 133F2C 00233DAC 00608244 */  mtc1       $v0, $f12
-    /* 133F30 00233DB0 E0A20A0C */  jal        func_002A8B80
+    /* 133F30 00233DB0 E0A20A0C */  jal        SetAlphaFade__5CFontFf
     /* 133F34 00233DB4 00000000 */   nop
     /* 133F38 00233DB8 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 133F3C 00233DBC 00000000 */   nop

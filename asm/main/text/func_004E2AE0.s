@@ -915,12 +915,12 @@ glabel func_004E2AE0
     /* 3E3998 004E3818 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3E399C 004E381C 1400928C */   lw        $s2, 0x14($a0)
     /* 3E39A0 004E3820 8400053C */  lui        $a1, %hi(m_sStrikeColModel__16CTaskSimpleFight)
-    /* 3E39A4 004E3824 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 3E39A4 004E3824 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 3E39A8 004E3828 2D304002 */  daddu      $a2, $s2, $zero
     /* 3E39AC 004E382C 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3E39B0 004E3830 40EFA524 */  addiu      $a1, $a1, %lo(m_sStrikeColModel__16CTaskSimpleFight)
     /* 3E39B4 004E3834 2D384000 */  daddu      $a3, $v0, $zero
-    /* 3E39B8 004E3838 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 3E39B8 004E3838 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3E39BC 004E383C 2D480000 */  daddu      $t1, $zero, $zero
     /* 3E39C0 004E3840 2D500000 */  daddu      $t2, $zero, $zero
     /* 3E39C4 004E3844 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
@@ -928,13 +928,13 @@ glabel func_004E2AE0
     /* 3E39CC 004E384C 0D004018 */  blez       $v0, .L004E3884
     /* 3E39D0 004E3850 00000000 */   nop
     /* 3E39D4 004E3854 7200013C */  lui        $at, %hi(D_007276A3)
-    /* 3E39D8 004E3858 7200073C */  lui        $a3, %hi(D_00727680)
+    /* 3E39D8 004E3858 7200073C */  lui        $a3, %hi(m_aTempColPts__6CWorld)
     /* 3E39DC 004E385C A3762A90 */  lbu        $t2, %lo(D_007276A3)($at)
     /* 3E39E0 004E3860 7200083C */  lui        $t0, %hi(D_00727690)
     /* 3E39E4 004E3864 1000268E */  lw         $a2, 0x10($s1)
     /* 3E39E8 004E3868 2D280002 */  daddu      $a1, $s0, $zero
     /* 3E39EC 004E386C B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3E39F0 004E3870 8076E724 */  addiu      $a3, $a3, %lo(D_00727680)
+    /* 3E39F0 004E3870 8076E724 */  addiu      $a3, $a3, %lo(m_aTempColPts__6CWorld)
     /* 3E39F4 004E3874 7200013C */  lui        $at, %hi(D_007276A4)
     /* 3E39F8 004E3878 A4762990 */  lbu        $t1, %lo(D_007276A4)($at)
     /* 3E39FC 004E387C 0006100C */  jal        func_00401800

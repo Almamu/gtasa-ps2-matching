@@ -1,6 +1,7 @@
 // the PS2's file was compiled with auto-inlining: CLink's Insert and Remove copies are its (CLinkList's Init inlines
 // Insert, though, which ours doesn't: its instance comes first)
 #pragma auto_inline on
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here (CVector's constructor in ProcessSphereSphere)
 // ColLine.h after Camera.h and ahead of <new> and ColBox.h, and TaskCar.h ahead of ColModel.h: the original's run has
 // CColLine()'s copy (4119c0) between the precompiled CVector() and operator/(const CVector &, float), and ColModel.h's
 // (CCollisionData's accessors, 411af0 on) after the precompiled CVector and CMatrix ones (411a00-411a80), so its unit

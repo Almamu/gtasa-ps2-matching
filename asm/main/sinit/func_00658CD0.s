@@ -87,9 +87,9 @@ glabel func_00658CD0
     /* 558F78 00658DF8 00BF023C */  lui        $v0, (0xBF000000 >> 16)
     /* 558F7C 00658DFC 70F420AC */  sw         $zero, %lo(D_006FF470)($at)
     /* 558F80 00658E00 20008046 */  cvt.s.w    $f0, $f0
-    /* 558F84 00658E04 7000013C */  lui        $at, %hi(D_006FF4E0)
+    /* 558F84 00658E04 7000013C */  lui        $at, %hi(vecWheelCamBoatOffset)
     /* 558F88 00658E08 10F68424 */  addiu      $a0, $a0, %lo(D_006FF610)
-    /* 558F8C 00658E0C E0F422AC */  sw         $v0, %lo(D_006FF4E0)($at)
+    /* 558F8C 00658E0C E0F422AC */  sw         $v0, %lo(vecWheelCamBoatOffset)($at)
     /* 558F90 00658E10 7000013C */  lui        $at, %hi(D_006FF474)
     /* 558F94 00658E14 40180500 */  sll        $v1, $a1, 1
     /* 558F98 00658E18 74F420AC */  sw         $zero, %lo(D_006FF474)($at)

@@ -63,8 +63,8 @@ glabel func_001D7FD0
     /* D8210 001D8090 B7010010 */  b          .L001D8770
     /* D8214 001D8094 0000C0A2 */   sb        $zero, 0x0($s6)
   .L001D8098:
-    /* D8218 001D8098 6B00023C */  lui        $v0, %hi(D_006AA590)
-    /* D821C 001D809C 90A54224 */  addiu      $v0, $v0, %lo(D_006AA590)
+    /* D8218 001D8098 6B00023C */  lui        $v0, %hi(PlaybackIndex__17CVehicleRecording)
+    /* D821C 001D809C 90A54224 */  addiu      $v0, $v0, %lo(PlaybackIndex__17CVehicleRecording)
     /* D8220 001D80A0 21104500 */  addu       $v0, $v0, $a1
     /* D8224 001D80A4 0000428C */  lw         $v0, 0x0($v0)
     /* D8228 001D80A8 21808200 */  addu       $s0, $a0, $v0
@@ -138,10 +138,10 @@ glabel func_001D7FD0
     /* D8328 001D81A8 1A100246 */  mula.s     $f2, $f2
     /* D832C 001D81AC 1E180346 */  madda.s    $f3, $f3
     /* D8330 001D81B0 1C200446 */  madd.s     $f0, $f4, $f4
-    /* D8334 001D81B4 6B00023C */  lui        $v0, %hi(D_006AA590)
+    /* D8334 001D81B4 6B00023C */  lui        $v0, %hi(PlaybackIndex__17CVehicleRecording)
     /* D8338 001D81B8 44000046 */  c1         0x44
     /* D833C 001D81BC 80181100 */  sll        $v1, $s1, 2
-    /* D8340 001D81C0 90A54224 */  addiu      $v0, $v0, %lo(D_006AA590)
+    /* D8340 001D81C0 90A54224 */  addiu      $v0, $v0, %lo(PlaybackIndex__17CVehicleRecording)
     /* D8344 001D81C4 C000A827 */  addiu      $t0, $sp, 0xC0
     /* D8348 001D81C8 21304300 */  addu       $a2, $v0, $v1
     /* D834C 001D81CC 6B00023C */  lui        $v0, %hi(PlaybackBufferSize__17CVehicleRecording)
@@ -410,8 +410,8 @@ glabel func_001D7FD0
     /* D8714 001D8594 03290446 */  div.s      $f4, $f5, $f4
     /* D8718 001D8598 50A66324 */  addiu      $v1, $v1, %lo(D_006AA650)
     /* D871C 001D859C 21306600 */  addu       $a2, $v1, $a2
-    /* D8720 001D85A0 6B00033C */  lui        $v1, %hi(D_006AA590)
-    /* D8724 001D85A4 90A56324 */  addiu      $v1, $v1, %lo(D_006AA590)
+    /* D8720 001D85A0 6B00033C */  lui        $v1, %hi(PlaybackIndex__17CVehicleRecording)
+    /* D8724 001D85A4 90A56324 */  addiu      $v1, $v1, %lo(PlaybackIndex__17CVehicleRecording)
     /* D8728 001D85A8 21186400 */  addu       $v1, $v1, $a0
     /* D872C 001D85AC 0000638C */  lw         $v1, 0x0($v1)
     /* D8730 001D85B0 2103612C */  sltiu      $at, $v1, 0x321

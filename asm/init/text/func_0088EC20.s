@@ -16,7 +16,7 @@ glabel func_0088EC20
     /* 12AC 0088EC2C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 12B0 0088EC30 E01E8424 */  addiu      $a0, $a0, %lo(D_008A1EE0)
     /* 12B4 0088EC34 F81EA524 */  addiu      $a1, $a1, %lo(D_008A1EF8)
-    /* 12B8 0088EC38 B419090C */  jal        func_002466D0
+    /* 12B8 0088EC38 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 12BC 0088EC3C 2D300000 */   daddu     $a2, $zero, $zero
     /* 12C0 0088EC40 D823090C */  jal        GetPad__4CPadFi
     /* 12C4 0088EC44 2D200000 */   daddu     $a0, $zero, $zero
@@ -34,7 +34,7 @@ glabel func_0088EC20
     /* 12F4 0088EC74 8A00053C */  lui        $a1, %hi(D_008A1F30)
     /* 12F8 0088EC78 101F8424 */  addiu      $a0, $a0, %lo(D_008A1F10)
     /* 12FC 0088EC7C 301FA524 */  addiu      $a1, $a1, %lo(D_008A1F30)
-    /* 1300 0088EC80 B419090C */  jal        func_002466D0
+    /* 1300 0088EC80 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1304 0088EC84 2D300000 */   daddu     $a2, $zero, $zero
     /* 1308 0088EC88 9C05040C */  jal        func_00101670
     /* 130C 0088EC8C 1A000424 */   addiu     $a0, $zero, 0x1A

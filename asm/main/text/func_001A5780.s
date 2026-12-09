@@ -63,7 +63,7 @@ glabel func_001A5780
     /* A59BC 001A583C 23104300 */  subu       $v0, $v0, $v1
     /* A59C0 001A5840 80100200 */  sll        $v0, $v0, 2
     /* A59C4 001A5844 21108200 */  addu       $v0, $a0, $v0
-    /* A59C8 001A5848 9896060C */  jal        func_001A5A60
+    /* A59C8 001A5848 9896060C */  jal        DoesTargetHaveToBeBroken__10CPlayerPedFP7CEntityP7CWeapon
     /* A59CC 001A584C E0054624 */   addiu     $a2, $v0, 0x5E0
     /* A59D0 001A5850 63004014 */  bnez       $v0, .L001A59E0
     /* A59D4 001A5854 00000000 */   nop

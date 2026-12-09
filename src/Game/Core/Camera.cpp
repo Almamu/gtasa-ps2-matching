@@ -543,7 +543,8 @@ extern float DWCineyCamLastNearClip;
 // the add of 1) at its first column, 10, where a written-out sum has a row at each operator (`right *= 1.0f - t;` on the
 // line above has its subtraction at 17): a macro (docs/decompiling.md, macros in the columns). Its name is ours, a
 // placeholder; its own brackets are the round bracket cl 13 needs for this block's scheduling
-#define UNK_MACRO_51CC30(t) (1.0f - 2.0f * (t))
+// the PS2 adds -2t, as libGTASA multiplies by -2 (22c17c: lui 0xc000, add.s)
+#define UNK_MACRO_51CC30(t) (1.0f + -2.0f * (t))
 
 // the camera's initialised data from fTestShiftHeliCamTarget on (the DWARF's lines 2463-16274), in the original's
 // order: PC's .data has it in Android's definition order (8cc53c-8ccb94), ahead of gDuckBugFixLo, a file static that
@@ -1502,7 +1503,9 @@ void CIdleCam::SetTarget(CEntity *pEntity)
 
     if (pEntity)
     {
-        TIDYREF(pTarget, &pTarget);
+        // tested twice on the PS2 (207de4, 207e1c): an if, then TIDYREF's own test
+        if (pTarget)
+            TIDYREF(pTarget, &pTarget);
 
         pTarget = pEntity;
         REGREF(pTarget, &pTarget);
@@ -1511,7 +1514,7 @@ void CIdleCam::SetTarget(CEntity *pEntity)
     {
         if (pTarget)
         {
-            CLEAN_UP_REFERENCE(pTarget, &pTarget);
+            TIDYREF(pTarget, &pTarget);
             pTarget = NULL;
         }
     }
@@ -6729,9 +6732,9 @@ void CCamera::ResetDuckingSystem(CPed *pPed)
             bool bPedIsMoving = speedSqr > 0.001f * 0.001f;
 
             if (bPedIsMoving)
-                m_duckZMod = gDuckBugFixMed - 0.5f;
+                m_duckZMod = gDuckBugFixMed + -0.5f;
             else
-                m_duckZMod = gDuckBugFixLo - 1.0f;
+                m_duckZMod = gDuckBugFixLo + -1.0f;
         }
         {
             bool bPedIsMoving = speedSqr > 0.001f * 0.001f;
@@ -6754,9 +6757,9 @@ void CCamera::HandleCameraMotionForDucking(CPed *pPed, CVector *pSource, CVector
         bool bPedIsMoving = pPed->GetMoveSpeed().MagnitudeSqr() > 0.001f * 0.001f;
 
         if (bPedIsMoving)
-            duckZModTo = gDuckBugFixMed - 0.5f;
+            duckZModTo = gDuckBugFixMed + -0.5f;  // a negative constant added on the PS2 (2267f0)
         else
-            duckZModTo = gDuckBugFixLo - 1.0f;
+            duckZModTo = gDuckBugFixLo + -1.0f;
     }
 
     float speed = 0.1f * CTimer::GetTimeStep();

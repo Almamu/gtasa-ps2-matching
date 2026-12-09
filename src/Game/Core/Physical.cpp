@@ -967,6 +967,8 @@ void CPhysical::DettachAutoAttachedEntity()
         SetElasticity(((CObject *)this)->m_pObjectInfo->m_fElasticity);
 }
 
+// inlined into GetLightingTotal on the PS2 (25f770)
+#pragma auto_inline on
 float CPhysical::GetLightingFromCol(bool bLightForRender) const
 {
     float fLight = m_lightingFromCollision;
@@ -993,15 +995,15 @@ float CPhysical::GetLightingFromCol(bool bLightForRender) const
 float CPhysical::GetLightingTotal() const
 {
     bool bIgnorePostFxLights = false;
-    if (m_areaCode != AREA_MAIN_MAP)
-        bIgnorePostFxLights = true;
-    else if (GetIsTypePed() && ((CPed *)this)->GetPlayerData() &&
-             (CGame::currArea != AREA_MAIN_MAP || ((CPed *)this)->GetPlayerData()->m_bForceInteriorLighting))
+    if (m_areaCode != AREA_MAIN_MAP ||
+        (GetIsTypePed() && ((CPed *)this)->GetPlayerData() &&
+         (CGame::currArea != AREA_MAIN_MAP || ((CPed *)this)->GetPlayerData()->m_bForceInteriorLighting)))
         bIgnorePostFxLights = true;
 
     float fBaseLight = GetLightingFromCol(bIgnorePostFxLights);
     return fBaseLight + m_lightingFromPointLights;
 }
+#pragma auto_inline reset
 
 Bool8 CPhysical::CanPhysicalBeDamaged(eWeaponType WeaponUsed, Bool8 *pBeingShotAt)
 {
@@ -1159,7 +1161,8 @@ void CPhysical::ApplyAirResistance()
              ((CVehicle *)this)->GetVehicleType() == VEHICLE_TYPE_BIKE))
             dragDv *= CVehicle::m_fAirResistanceMult;
 
-        m_vecMoveSpeed *= CMaths::Pow(1.0f - dragDv, CTimer::GetTimeStep());
+        dragDv = 1.0f - dragDv;  // into dragDv's register first on the PS2 (24df2c)
+        m_vecMoveSpeed *= CMaths::Pow(dragDv, CTimer::GetTimeStep());
         m_vecTurnSpeed *= 0.99f;
     }
 }
@@ -4363,12 +4366,14 @@ void CPhysical::ProcessShift()
             {
                 if (ProcessCollisionSectorList(x, y))
                 {
-                    if (!CWorld::bSecondShift)
+                    // the second shift's case first on the PS2 (24fad8)
+                    if (CWorld::bSecondShift)
+                        bReturnLater = true;
+                    else
                     {
                         GetMatrix() = matOld;
                         return;
                     }
-                    bReturnLater = true;
                 }
             }
         }

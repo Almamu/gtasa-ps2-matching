@@ -567,7 +567,7 @@ glabel func_00407320
     /* 307CB8 00407B38 44054426 */  addiu      $a0, $s2, 0x544
     /* 307CBC 00407B3C 54006DC4 */  lwc1       $f13, 0x54($v1)
     /* 307CC0 00407B40 14004EC4 */  lwc1       $f14, 0x14($v0)
-    /* 307CC4 00407B44 D8CC0A0C */  jal        func_002B3360
+    /* 307CC4 00407B44 D8CC0A0C */  jal        PointGunInDirection__6CPedIKFffbf
     /* 307CC8 00407B48 2D280000 */   daddu     $a1, $zero, $zero
     /* 307CCC 00407B4C 08000010 */  b          .L00407B70
     /* 307CD0 00407B50 00000000 */   nop
@@ -577,7 +577,7 @@ glabel func_00407320
     /* 307CDC 00407B5C 00688044 */  mtc1       $zero, $f13
     /* 307CE0 00407B60 44054426 */  addiu      $a0, $s2, 0x544
     /* 307CE4 00407B64 14004EC4 */  lwc1       $f14, 0x14($v0)
-    /* 307CE8 00407B68 D8CC0A0C */  jal        func_002B3360
+    /* 307CE8 00407B68 D8CC0A0C */  jal        PointGunInDirection__6CPedIKFffbf
     /* 307CEC 00407B6C 2D280000 */   daddu     $a1, $zero, $zero
   .L00407B70:
     /* 307CF0 00407B70 3000638E */  lw         $v1, 0x30($s3)

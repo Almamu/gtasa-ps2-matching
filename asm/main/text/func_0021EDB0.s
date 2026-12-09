@@ -19,7 +19,7 @@ glabel func_0021EDB0
     /* 11EF48 0021EDC8 2D888000 */  daddu      $s1, $a0, $zero
     /* 11EF4C 0021EDCC 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 11EF50 0021EDD0 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 11EF54 0021EDD4 909A82C7 */  lwc1       $f2, %gp_rel(D_00664C80)($gp)
+    /* 11EF54 0021EDD4 909A82C7 */  lwc1       $f2, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 11EF58 0021EDD8 988A81C7 */  lwc1       $f1, %gp_rel(D_00663C88)($gp)
     /* 11EF5C 0021EDDC 42080246 */  mul.s      $f1, $f1, $f2
     /* 11EF60 0021EDE0 030D0046 */  div.s      $f20, $f1, $f0

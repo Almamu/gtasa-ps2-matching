@@ -355,7 +355,7 @@ glabel func_0032A870
     /* 22AEF4 0032AD74 00000000 */  nop
   .L0032AD78:
     /* 22AEF8 0032AD78 2D208002 */  daddu      $a0, $s4, $zero
-    /* 22AEFC 0032AD7C 50B80C0C */  jal        func_0032E140
+    /* 22AEFC 0032AD7C 50B80C0C */  jal        CalculateLeanMatrix__5CBikeFv
     /* 22AF00 0032AD80 080680A2 */   sb        $zero, 0x608($s4)
     /* 22AF04 0032AD84 1400838E */  lw         $v1, 0x14($s4)
     /* 22AF08 0032AD88 B63B023C */  lui        $v0, (0x3BB60B6A >> 16)
@@ -395,7 +395,7 @@ glabel func_0032A870
     /* 22AF90 0032AE10 FE170200 */  dsrl32     $v0, $v0, 31
     /* 22AF94 0032AE14 04004014 */  bnez       $v0, .L0032AE28
     /* 22AF98 0032AE18 00000000 */   nop
-    /* 22AF9C 0032AE1C 44D2050C */  jal        func_00174910
+    /* 22AF9C 0032AE1C 44D2050C */  jal        AddExhaustParticles__8CVehicleFv
     /* 22AFA0 0032AE20 2D208002 */   daddu     $a0, $s4, $zero
     /* 22AFA4 0032AE24 00000000 */  nop
   .L0032AE28:
@@ -893,7 +893,7 @@ glabel func_0032A870
     /* 22B700 0032B580 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 22B704 0032B584 7001A427 */   addiu     $a0, $sp, 0x170
     /* 22B708 0032B588 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 22B70C 0032B58C 1C3F040C */  jal        func_0010FC70
+    /* 22B70C 0032B58C 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 22B710 0032B590 3001A527 */   addiu     $a1, $sp, 0x130
     /* 22B714 0032B594 A802A3C7 */  lwc1       $f3, 0x2A8($sp)
     /* 22B718 0032B598 7001A427 */  addiu      $a0, $sp, 0x170
@@ -936,7 +936,7 @@ glabel func_0032A870
     /* 22B7A8 0032B628 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 22B7AC 0032B62C 7001A427 */   addiu     $a0, $sp, 0x170
     /* 22B7B0 0032B630 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 22B7B4 0032B634 1C3F040C */  jal        func_0010FC70
+    /* 22B7B4 0032B634 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 22B7B8 0032B638 3001A527 */   addiu     $a1, $sp, 0x130
     /* 22B7BC 0032B63C A802A3C7 */  lwc1       $f3, 0x2A8($sp)
     /* 22B7C0 0032B640 A801A0C7 */  lwc1       $f0, 0x1A8($sp)

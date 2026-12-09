@@ -187,7 +187,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
   .L00282A88:
     /* 182C08 00282A88 05004010 */  beqz       $v0, .L00282AA0
     /* 182C0C 00282A8C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 182C10 00282A90 A4850C0C */  jal        func_00321690
+    /* 182C10 00282A90 A4850C0C */  jal        WindowRespondsToExplosion__6CGlassFP7CEntity7CVector
     /* 182C14 00282A94 2D286002 */   daddu     $a1, $s3, $zero
     /* 182C18 00282A98 33000010 */  b          .L00282B68
     /* 182C1C 00282A9C 00000000 */   nop
@@ -219,7 +219,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182C7C 00282AFC 00000000 */  nop
   .L00282B00:
     /* 182C80 00282B00 8400043C */  lui        $a0, %hi(g_fx)
-    /* 182C84 00282B04 F021120C */  jal        func_004887C0
+    /* 182C84 00282B04 F021120C */  jal        TriggerWaterHydrant__4Fx_cFR7CVector
     /* 182C88 00282B08 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 182C8C 00282B0C 3C010592 */  lbu        $a1, 0x13C($s0)
     /* 182C90 00282B10 BFFF0324 */  addiu      $v1, $zero, -0x41

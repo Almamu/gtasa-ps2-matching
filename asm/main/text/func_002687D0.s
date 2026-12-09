@@ -94,7 +94,7 @@ glabel func_002687D0
     /* 168A7C 002688FC 7800A1E7 */  swc1       $f1, 0x78($sp)
     /* 168A80 00268900 ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 168A84 00268904 7C00A0E7 */   swc1      $f0, 0x7C($sp)
-    /* 168A88 00268908 24AB090C */  jal        func_0026AC90
+    /* 168A88 00268908 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 168A8C 0026890C 9800A427 */   addiu     $a0, $sp, 0x98
     /* 168A90 00268910 06050046 */  mov.s      $f20, $f0
     /* 168A94 00268914 7CAB090C */  jal        func_0026ADF0

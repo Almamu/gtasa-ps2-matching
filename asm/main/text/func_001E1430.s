@@ -25,7 +25,7 @@ glabel FindLinksToGoWithTheseNodes__8CCarCtrlFP8CVehicle
     /* E15E0 001E1460 66048394 */  lhu        $v1, 0x466($a0)
     /* E15E4 001E1464 04006010 */  beqz       $v1, .L001E1478
     /* E15E8 001E1468 2DA88000 */   daddu     $s5, $a0, $zero
-    /* E15EC 001E146C CC40150C */  jal        func_00550330
+    /* E15EC 001E146C CC40150C */  jal        srand
     /* E15F0 001E1470 FFFF6430 */   andi      $a0, $v1, 0xFFFF
     /* E15F4 001E1474 00000000 */  nop
   .L001E1478:

@@ -66,7 +66,7 @@ glabel func_00243370
     /* 1435B8 00243438 2D200000 */   daddu     $a0, $zero, $zero
     /* 1435BC 0024343C 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1435C0 00243440 E9004014 */  bnez       $v0, .L002437E8
-    /* 1435C4 00243444 201280AF */   sw        $zero, %gp_rel(D_0066C410)($gp)
+    /* 1435C4 00243444 201280AF */   sw        $zero, %gp_rel(Number__14CWindModifiers)($gp)
     /* 1435C8 00243448 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1435CC 0024344C E6004014 */  bnez       $v0, .L002437E8
     /* 1435D0 00243450 00000000 */   nop
@@ -219,11 +219,11 @@ glabel func_00243370
     /* 143808 00243688 00000000 */   nop
     /* 14380C 0024368C 188A0C0C */  jal        func_00322860
     /* 143810 00243690 00000000 */   nop
-    /* 143814 00243694 48670A0C */  jal        func_00299D20
+    /* 143814 00243694 48670A0C */  jal        DoSunAndMoon__8CCoronasFv
     /* 143818 00243698 00000000 */   nop
     /* 14381C 0024369C F05B0A0C */  jal        Update__8CCoronasFv
     /* 143820 002436A0 00000000 */   nop
-    /* 143824 002436A4 A86E040C */  jal        func_0011BAA0
+    /* 143824 002436A4 A86E040C */  jal        UpdatePermanentShadows__8CShadowsFv
     /* 143828 002436A8 00000000 */   nop
     /* 14382C 002436AC 7000013C */  lui        $at, %hi(D_006FE644)
     /* 143830 002436B0 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
@@ -249,7 +249,7 @@ glabel func_00243370
   .L002436F8:
     /* 143878 002436F8 CCC7070C */  jal        func_001F1F30
     /* 14387C 002436FC 00000000 */   nop
-    /* 143880 00243700 6416070C */  jal        func_001C5990
+    /* 143880 00243700 6416070C */  jal        RemoveDistantCars__8CCarCtrlFv
     /* 143884 00243704 00000000 */   nop
     /* 143888 00243708 E416070C */  jal        func_001C5B90
     /* 14388C 0024370C 00000000 */   nop

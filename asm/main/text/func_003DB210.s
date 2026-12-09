@@ -326,7 +326,7 @@ glabel func_003DB210
     /* 2DB83C 003DB6BC 00000000 */  nop
   .L003DB6C0:
     /* 2DB840 003DB6C0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 2DB844 003DB6C4 9CB50C0C */  jal        func_0032D670
+    /* 2DB844 003DB6C4 9CB50C0C */  jal        DoSoftGroundResistance__5CBikeFRUi
     /* 2DB848 003DB6C8 2D206002 */   daddu     $a0, $s3, $zero
     /* 2DB84C 003DB6CC 600760C6 */  lwc1       $f0, 0x760($s3)
     /* 2DB850 003DB6D0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -439,7 +439,7 @@ glabel func_003DB210
     /* 2DB9F0 003DB870 36000146 */  c.le.s     $f0, $f1
     /* 2DB9F4 003DB874 12000045 */  bc1f       .L003DB8C0
     /* 2DB9F8 003DB878 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2DB9FC 003DB87C 949F060C */  jal        func_001A7E50
+    /* 2DB9FC 003DB87C 949F060C */  jal        GetButtonSprintResults__10CPlayerPedF11eSprintType
     /* 2DBA00 003DB880 01000524 */   addiu     $a1, $zero, 0x1
     /* 2DBA04 003DB884 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2DBA08 003DB888 00088244 */  mtc1       $v0, $f1
@@ -491,7 +491,7 @@ glabel func_003DB210
     /* 2DBAB8 003DB938 6C9E060C */  jal        func_001A79B0
     /* 2DBABC 003DB93C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2DBAC0 003DB940 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2DBAC4 003DB944 949F060C */  jal        func_001A7E50
+    /* 2DBAC4 003DB944 949F060C */  jal        GetButtonSprintResults__10CPlayerPedF11eSprintType
     /* 2DBAC8 003DB948 01000524 */   addiu     $a1, $zero, 0x1
     /* 2DBACC 003DB94C 00088044 */  mtc1       $zero, $f1
     /* 2DBAD0 003DB950 00000000 */  nop
@@ -546,7 +546,7 @@ glabel func_003DB210
     /* 2DBB84 003DBA04 FE170200 */  dsrl32     $v0, $v0, 31
     /* 2DBB88 003DBA08 BC5E0B0C */  jal        func_002D7AF0
     /* 2DBB8C 003DBA0C 2B200200 */   sltu      $a0, $zero, $v0
-    /* 2DBB90 003DBA10 2826090C */  jal        func_002498A0
+    /* 2DBB90 003DBA10 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 2DBB94 003DBA14 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DBB98 003DBA18 43014010 */  beqz       $v0, .L003DBF28
     /* 2DBB9C 003DBA1C 2D206002 */   daddu     $a0, $s3, $zero

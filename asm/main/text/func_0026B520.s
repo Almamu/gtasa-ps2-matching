@@ -19,7 +19,7 @@ glabel func_0026B520
     /* 16B6B8 0026B538 000042E4 */  swc1       $f2, 0x0($v0)
     /* 16B6BC 0026B53C 2D284000 */  daddu      $a1, $v0, $zero
     /* 16B6C0 0026B540 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 16B6C4 0026B544 A0AC090C */  jal        func_0026B280
+    /* 16B6C4 0026B544 A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 16B6C8 0026B548 080040E4 */   swc1      $f0, 0x8($v0)
     /* 16B6CC 0026B54C FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 16B6D0 0026B550 03004614 */  bne        $v0, $a2, .L0026B560

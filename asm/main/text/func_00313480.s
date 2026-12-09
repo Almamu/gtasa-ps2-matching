@@ -1340,7 +1340,7 @@ glabel func_00313480
     /* 214940 003147C0 868B0046 */  mov.s      $f14, $f17
     /* 214944 003147C4 9C02B1C7 */  lwc1       $f17, 0x29C($sp)
   .L003147C8:
-    /* 214948 003147C8 CC240A0C */  jal        func_00289330
+    /* 214948 003147C8 CC240A0C */  jal        ClearCarsFromArea__6CWorldFffffff
     /* 21494C 003147CC 00000000 */   nop
     /* 214950 003147D0 DF030010 */  b          .L00315750
     /* 214954 003147D4 2D100000 */   daddu     $v0, $zero, $zero

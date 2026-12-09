@@ -11,18 +11,18 @@ nonmatching func_006590B0, 0x7C
 
 glabel func_006590B0
     /* 559230 006590B0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 559234 006590B4 7100043C */  lui        $a0, %hi(D_00708F80)
+    /* 559234 006590B4 7100043C */  lui        $a0, %hi(m_aBoxes__10CTimeCycle)
     /* 559238 006590B8 2800053C */  lui        $a1, %hi(func_0027B490)
     /* 55923C 006590BC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 559240 006590C0 808F8424 */  addiu      $a0, $a0, %lo(D_00708F80)
+    /* 559240 006590C0 808F8424 */  addiu      $a0, $a0, %lo(m_aBoxes__10CTimeCycle)
     /* 559244 006590C4 90B4A524 */  addiu      $a1, $a1, %lo(func_0027B490)
     /* 559248 006590C8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55924C 006590CC 28000724 */  addiu      $a3, $zero, 0x28
     /* 559250 006590D0 1859150C */  jal        __construct_array
     /* 559254 006590D4 20000824 */   addiu     $t0, $zero, 0x20
-    /* 559258 006590D8 7100043C */  lui        $a0, %hi(D_00709480)
+    /* 559258 006590D8 7100043C */  lui        $a0, %hi(m_VectorToSun__10CTimeCycle)
     /* 55925C 006590DC 2800053C */  lui        $a1, %hi(func_0027B480)
-    /* 559260 006590E0 80948424 */  addiu      $a0, $a0, %lo(D_00709480)
+    /* 559260 006590E0 80948424 */  addiu      $a0, $a0, %lo(m_VectorToSun__10CTimeCycle)
     /* 559264 006590E4 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
     /* 559268 006590E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55926C 006590EC 0C000724 */  addiu      $a3, $zero, 0xC

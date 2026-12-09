@@ -430,7 +430,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A8B4 0057A734 00000000 */  nop
   .L0057A738:
     /* 47A8B8 0057A738 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 47A8BC 0057A73C 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 47A8BC 0057A73C 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 47A8C0 0057A740 00008244 */  mtc1       $v0, $f0
     /* 47A8C4 0057A744 00000000 */  nop
     /* 47A8C8 0057A748 34080046 */  c.lt.s     $f1, $f0

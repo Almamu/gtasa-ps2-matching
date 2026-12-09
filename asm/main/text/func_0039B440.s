@@ -87,7 +87,7 @@ glabel func_0039B440
     /* 29B6C8 0039B548 19000010 */  b          .L0039B5B0
     /* 29B6CC 0039B54C 01000324 */   addiu     $v1, $zero, 0x1
   .L0039B550:
-    /* 29B6D0 0039B550 746D0E0C */  jal        func_0039B5D0
+    /* 29B6D0 0039B550 746D0E0C */  jal        RsRwTerminate__Fv
     /* 29B6D4 0039B554 00000000 */   nop
     /* 29B6D8 0039B558 15000010 */  b          .L0039B5B0
     /* 29B6DC 0039B55C 01000324 */   addiu     $v1, $zero, 0x1

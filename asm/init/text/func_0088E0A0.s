@@ -68,7 +68,7 @@ glabel func_0088E0A0
     /* 7F0 0088E170 8A00043C */  lui        $a0, %hi(D_008A1B30)
     /* 7F4 0088E174 301B8424 */  addiu      $a0, $a0, %lo(D_008A1B30)
     /* 7F8 0088E178 2D280000 */  daddu      $a1, $zero, $zero
-    /* 7FC 0088E17C B419090C */  jal        func_002466D0
+    /* 7FC 0088E17C B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 800 0088E180 2D300000 */   daddu     $a2, $zero, $zero
     /* 804 0088E184 00000000 */  nop
   .L0088E188:

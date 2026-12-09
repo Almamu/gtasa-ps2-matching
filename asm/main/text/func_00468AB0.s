@@ -323,7 +323,7 @@ glabel func_00468AB0
     /* 3690C0 00468F40 3C004526 */  addiu      $a1, $s2, 0x3C
     /* 3690C4 00468F44 48004626 */  addiu      $a2, $s2, 0x48
     /* 3690C8 00468F48 4C004726 */  addiu      $a3, $s2, 0x4C
-    /* 3690CC 00468F4C EC24130C */  jal        func_004C93B0
+    /* 3690CC 00468F4C EC24130C */  jal        TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb
     /* 3690D0 00468F50 01000824 */   addiu     $t0, $zero, 0x1
     /* 3690D4 00468F54 3A004010 */  beqz       $v0, .L00469040
     /* 3690D8 00468F58 05000324 */   addiu     $v1, $zero, 0x5
@@ -381,7 +381,7 @@ glabel func_00468AB0
     /* 3691A0 00469020 3C004526 */  addiu      $a1, $s2, 0x3C
     /* 3691A4 00469024 48004626 */  addiu      $a2, $s2, 0x48
     /* 3691A8 00469028 4C004726 */  addiu      $a3, $s2, 0x4C
-    /* 3691AC 0046902C EC24130C */  jal        func_004C93B0
+    /* 3691AC 0046902C EC24130C */  jal        TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb
     /* 3691B0 00469030 01000824 */   addiu     $t0, $zero, 0x1
     /* 3691B4 00469034 02004010 */  beqz       $v0, .L00469040
     /* 3691B8 00469038 05000324 */   addiu     $v1, $zero, 0x5

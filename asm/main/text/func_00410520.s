@@ -531,7 +531,7 @@ glabel func_00410520
     /* 310E14 00410C94 00000000 */   nop
     /* 310E18 00410C98 2D202002 */  daddu      $a0, $s1, $zero
   .L00410C9C:
-    /* 310E1C 00410C9C 6449100C */  jal        func_00412590
+    /* 310E1C 00410C9C 6449100C */  jal        AimGun__22CTaskSimpleGangDriveByFP4CPed
     /* 310E20 00410CA0 2D280002 */   daddu     $a1, $s0, $zero
   .L00410CA4:
     /* 310E24 00410CA4 16002286 */  lh         $v0, 0x16($s1)

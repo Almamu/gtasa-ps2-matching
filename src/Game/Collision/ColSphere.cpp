@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here (CVector's constructor in IntersectRay)
 #include "ColSphere.h"
 #include "../Core/General.h"
 #include "../Maths/Maths.h"

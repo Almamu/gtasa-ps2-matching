@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here (the lists' Remove in DeleteRwObject)
 // CustomBuildingDNPipeline.h (nvc, nvcClump) and the two inlines that call them come first: the original's layout
 // places them. Their copies (5327c0, 5327d0) are the original's first two, ahead of Entity.h's (Placeable.h's
 // HasFullTransform)

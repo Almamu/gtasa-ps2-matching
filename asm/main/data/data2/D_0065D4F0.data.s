@@ -21,14 +21,14 @@ dlabel __vt__9CQuadBike
     /* 55D69C 0065D51C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55D6A0 0065D520 507C3D00 */ .word func_003D7C50
     /* 55D6A4 0065D524 40E52400 */ .word func_0024E540
-    /* 55D6A8 0065D528 E0F52400 */ .word func_0024F5E0
+    /* 55D6A8 0065D528 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55D6AC 0065D52C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55D6B0 0065D530 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55D6B4 0065D534 10811600 */ .word func_00168110
     /* 55D6B8 0065D538 00871600 */ .word func_00168700
     /* 55D6BC 0065D53C F08A3D00 */ .word func_003D8AF0
     /* 55D6C0 0065D540 10421500 */ .word func_00154210
-    /* 55D6C4 0065D544 D0072700 */ .word func_002707D0
+    /* 55D6C4 0065D544 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D6C8 0065D548 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55D6CC 0065D54C C0EA1500 */ .word func_0015EAC0
     /* 55D6D0 0065D550 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
@@ -77,7 +77,7 @@ dlabel __vt__9CQuadBike
     /* 55D77C 0065D5FC 20528900 */ .word 0x00895220
     /* 55D780 0065D600 20813D00 */ .word func_003D8120
     /* 55D784 0065D604 407C3D00 */ .word func_003D7C40
-    /* 55D788 0065D608 407D1400 */ .word func_00147D40
+    /* 55D788 0065D608 407D1400 */ .word ProcessFlyingCarStuff__11CAutomobileFv
     /* 55D78C 0065D60C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55D790 0065D610 908A3D00 */ .word func_003D8A90
     /* 55D794 0065D614 00000000 */ .word 0x00000000

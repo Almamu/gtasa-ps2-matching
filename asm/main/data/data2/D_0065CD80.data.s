@@ -19,7 +19,7 @@ dlabel __vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_
     /* 55CF24 0065CDA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55CF28 0065CDA8 40E73B00 */ .word func_003BE740
     /* 55CF2C 0065CDAC 80EA3B00 */ .word func_003BEA80
-    /* 55CF30 0065CDB0 60EC3B00 */ .word func_003BEC60
+    /* 55CF30 0065CDB0 60EC3B00 */ .word ControlSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP4CPed
     /* 55CF34 0065CDB4 00000000 */ .word 0x00000000
     /* 55CF38 0065CDB8 00000000 */ .word 0x00000000
     /* 55CF3C 0065CDBC 00000000 */ .word 0x00000000

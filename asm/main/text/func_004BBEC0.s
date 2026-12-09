@@ -34,7 +34,7 @@ glabel DeleteOne__17CEntryExitManagerFi
     /* 3BC090 004BBF10 21804300 */  addu       $s0, $v0, $v1
     /* 3BC094 004BBF14 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
   .L004BBF18:
-    /* 3BC098 004BBF18 806B130C */  jal        func_004DAE00
+    /* 3BC098 004BBF18 806B130C */  jal        DeleteItem__13CQuadTreeNodeFPv
     /* 3BC09C 004BBF1C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3BC0A0 004BBF20 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BC0A4 004BBF24 80F9120C */  jal        Delete__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit

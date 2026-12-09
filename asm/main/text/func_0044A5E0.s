@@ -21,7 +21,7 @@ glabel func_0044A5E0
     /* 34A780 0044A600 07004014 */  bnez       $v0, .L0044A620
     /* 34A784 0044A604 2D80A000 */   daddu     $s0, $a1, $zero
     /* 34A788 0044A608 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34A78C 0044A60C 302B110C */  jal        func_0044ACC0
+    /* 34A78C 0044A60C 302B110C */  jal        CreateSubTask__27CTaskComplexWalkRoundObjectCFiPC4CPed
     /* 34A790 0044A610 16050524 */   addiu     $a1, $zero, 0x516
     /* 34A794 0044A614 9E000010 */  b          .L0044A890
     /* 34A798 0044A618 00000000 */   nop

@@ -86,7 +86,7 @@ glabel func_00240DB0
     /* 14104C 00240ECC 2D380000 */  daddu      $a3, $zero, $zero
     /* 141050 00240ED0 2D400000 */  daddu      $t0, $zero, $zero
     /* 141054 00240ED4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 141058 00240ED8 FC17090C */  jal        func_00245FF0
+    /* 141058 00240ED8 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 14105C 00240EDC FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 141060 00240EE0 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 141064 00240EE4 AC00A427 */  addiu      $a0, $sp, 0xAC
@@ -207,7 +207,7 @@ glabel func_00240DB0
     /* 14121C 0024109C 2D380000 */  daddu      $a3, $zero, $zero
     /* 141220 002410A0 2D400000 */  daddu      $t0, $zero, $zero
     /* 141224 002410A4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 141228 002410A8 FC17090C */  jal        func_00245FF0
+    /* 141228 002410A8 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 14122C 002410AC 2D500000 */   daddu     $t2, $zero, $zero
     /* 141230 002410B0 CC18090C */  jal        func_00246330
     /* 141234 002410B4 00000000 */   nop
@@ -229,7 +229,7 @@ glabel func_00240DB0
     /* 141270 002410F0 2D380000 */  daddu      $a3, $zero, $zero
     /* 141274 002410F4 2D400000 */  daddu      $t0, $zero, $zero
     /* 141278 002410F8 2D480000 */  daddu      $t1, $zero, $zero
-    /* 14127C 002410FC FC17090C */  jal        func_00245FF0
+    /* 14127C 002410FC FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 141280 00241100 2D500000 */   daddu     $t2, $zero, $zero
     /* 141284 00241104 CC18090C */  jal        func_00246330
     /* 141288 00241108 00000000 */   nop

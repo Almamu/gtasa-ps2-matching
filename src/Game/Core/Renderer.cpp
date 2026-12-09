@@ -479,7 +479,6 @@ inline bool CRenderer::SetupVehiclePedLights(CPhysical *pEntity)
     if (pEntity->m_nPhysicalFlags.bRenderScorched)
     {
         WorldReplaceNormalLightsWithScorched(Scene.world, 0.18f);
-        return false;
     }
     else
     {
@@ -489,11 +488,13 @@ inline bool CRenderer::SetupVehiclePedLights(CPhysical *pEntity)
         LightMult = CMaths::MultNorm(LightMult, TEST_BASE_LIGHTING_VAL +
                                                     CMaths::MultNorm(pEntity->GetLightingFromCol(true),
                                                                      1.0f - TEST_BASE_LIGHTING_VAL));
-    }
 
-    CCarFXRenderer::SetFxEnvMapLightMult(LightMult);
-    SetLightColoursForPedsCarsAndObjects(LightMult);
-    return true;
+        CCarFXRenderer::SetFxEnvMapLightMult(LightMult);
+        SetLightColoursForPedsCarsAndObjects(LightMult);
+        return true;
+    }
+    // the PS2's false is the shared tail, after the lit path's return (0x2705d8)
+    return false;
 }
 
 void CRenderer::RemoveVehiclePedLights(CPhysical *pEntity, bool ResetColours)

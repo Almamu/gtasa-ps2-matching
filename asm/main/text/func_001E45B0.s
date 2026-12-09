@@ -45,7 +45,7 @@ glabel CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
     /* E47AC 001E462C 04000DC6 */  lwc1       $f13, 0x4($s0)
     /* E47B0 001E4630 000030C6 */  lwc1       $f16, 0x0($s1)
     /* E47B4 001E4634 040031C6 */  lwc1       $f17, 0x4($s1)
-    /* E47B8 001E4638 5881040C */  jal        func_00120560
+    /* E47B8 001E4638 5881040C */  jal        DistToMathematicalLine2D__10CCollisionFffffff
     /* E47BC 001E463C 00000CC6 */   lwc1      $f12, 0x0($s0)
     /* E47C0 001E4640 080026C6 */  lwc1       $f6, 0x8($s1)
     /* E47C4 001E4644 4000A227 */  addiu      $v0, $sp, 0x40

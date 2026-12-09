@@ -349,7 +349,7 @@ glabel func_003DD2A0
     /* 2DD90C 003DD78C 00000000 */  nop
   .L003DD790:
     /* 2DD910 003DD790 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2DD914 003DD794 50B80C0C */  jal        func_0032E140
+    /* 2DD914 003DD794 50B80C0C */  jal        CalculateLeanMatrix__5CBikeFv
     /* 2DD918 003DD798 080680A2 */   sb        $zero, 0x608($s4)
     /* 2DD91C 003DD79C 2D208002 */  daddu      $a0, $s4, $zero
     /* 2DD920 003DD7A0 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
@@ -585,7 +585,7 @@ glabel func_003DD2A0
     /* 2DDC98 003DDB18 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 2DDC9C 003DDB1C 3001A427 */   addiu     $a0, $sp, 0x130
     /* 2DDCA0 003DDB20 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 2DDCA4 003DDB24 1C3F040C */  jal        func_0010FC70
+    /* 2DDCA4 003DDB24 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 2DDCA8 003DDB28 F000A527 */   addiu     $a1, $sp, 0xF0
     /* 2DDCAC 003DDB2C 2802A3C7 */  lwc1       $f3, 0x228($sp)
     /* 2DDCB0 003DDB30 3001A427 */  addiu      $a0, $sp, 0x130
@@ -628,7 +628,7 @@ glabel func_003DD2A0
     /* 2DDD40 003DDBC0 B43B040C */  jal        SetUnity__7CMatrixFv
     /* 2DDD44 003DDBC4 3001A427 */   addiu     $a0, $sp, 0x130
     /* 2DDD48 003DDBC8 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 2DDD4C 003DDBCC 1C3F040C */  jal        func_0010FC70
+    /* 2DDD4C 003DDBCC 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 2DDD50 003DDBD0 F000A527 */   addiu     $a1, $sp, 0xF0
     /* 2DDD54 003DDBD4 2802A3C7 */  lwc1       $f3, 0x228($sp)
     /* 2DDD58 003DDBD8 6801A0C7 */  lwc1       $f0, 0x168($sp)

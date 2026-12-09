@@ -229,7 +229,7 @@ glabel func_001F66F0
     /* F6B90 001F6A10 33000010 */  b          .L001F6AE0
     /* F6B94 001F6A14 00000000 */   nop
   .L001F6A18:
-    /* F6B98 001F6A18 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* F6B98 001F6A18 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* F6B9C 001F6A1C 01181446 */  sub.s      $f0, $f3, $f20
     /* F6BA0 001F6A20 36000146 */  c.le.s     $f0, $f1
     /* F6BA4 001F6A24 03000145 */  bc1t       .L001F6A34
@@ -319,7 +319,7 @@ glabel func_001F66F0
     /* F6CDC 001F6B5C 34000010 */  b          .L001F6C30
     /* F6CE0 001F6B60 FF006330 */   andi      $v1, $v1, 0xFF
   .L001F6B64:
-    /* F6CE4 001F6B64 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* F6CE4 001F6B64 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* F6CE8 001F6B68 01181446 */  sub.s      $f0, $f3, $f20
     /* F6CEC 001F6B6C 36000146 */  c.le.s     $f0, $f1
     /* F6CF0 001F6B70 03000145 */  bc1t       .L001F6B80

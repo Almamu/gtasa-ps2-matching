@@ -1247,7 +1247,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15AB90 0025AA10 37000824 */   addiu     $t0, $zero, 0x37
     /* 15AB94 0025AA14 00000000 */  nop
   .L0025AA18:
-    /* 15AB98 0025AA18 A4098293 */  lbu        $v0, %gp_rel(D_0066BB94)($gp)
+    /* 15AB98 0025AA18 A4098293 */  lbu        $v0, %gp_rel(bSecondShift__6CWorld)($gp)
     /* 15AB9C 0025AA1C 04004010 */  beqz       $v0, .L0025AA30
     /* 15ABA0 0025AA20 01000264 */   daddiu    $v0, $zero, 0x1
     /* 15ABA4 0025AA24 44050010 */  b          .L0025BF38
@@ -2624,7 +2624,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15C008 0025BE88 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* 15C00C 0025BE8C 00000000 */   nop
   .L0025BE90:
-    /* 15C010 0025BE90 A4098293 */  lbu        $v0, %gp_rel(D_0066BB94)($gp)
+    /* 15C010 0025BE90 A4098293 */  lbu        $v0, %gp_rel(bSecondShift__6CWorld)($gp)
     /* 15C014 0025BE94 04004010 */  beqz       $v0, .L0025BEA8
     /* 15C018 0025BE98 01000264 */   daddiu    $v0, $zero, 0x1
     /* 15C01C 0025BE9C 26000010 */  b          .L0025BF38

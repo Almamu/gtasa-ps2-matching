@@ -46,7 +46,7 @@ glabel func_001F6330
     /* F6534 001F63B4 33000010 */  b          .L001F6484
     /* F6538 001F63B8 2D100000 */   daddu     $v0, $zero, $zero
   .L001F63BC:
-    /* F653C 001F63BC F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* F653C 001F63BC F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* F6540 001F63C0 41200046 */  sub.s      $f1, $f4, $f0
     /* F6544 001F63C4 36080246 */  c.le.s     $f1, $f2
     /* F6548 001F63C8 03000145 */  bc1t       .L001F63D8
@@ -135,7 +135,7 @@ glabel func_001F6330
     /* F667C 001F64FC 34000010 */  b          .L001F65D0
     /* F6680 001F6500 FF004230 */   andi      $v0, $v0, 0xFF
   .L001F6504:
-    /* F6684 001F6504 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* F6684 001F6504 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* F6688 001F6508 41200046 */  sub.s      $f1, $f4, $f0
     /* F668C 001F650C 36080246 */  c.le.s     $f1, $f2
     /* F6690 001F6510 03000145 */  bc1t       .L001F6520

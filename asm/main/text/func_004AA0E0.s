@@ -63,7 +63,7 @@ glabel func_004AA0E0
     /* 3AA320 004AA1A0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3AA324 004AA1A4 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 3AA328 004AA1A8 2D30E002 */  daddu      $a2, $s7, $zero
-    /* 3AA32C 004AA1AC C8AC120C */  jal        func_004AB320
+    /* 3AA32C 004AA1AC C8AC120C */  jal        PruneVisibleEffects__17InteriorManager_cFP20InteriorEffectInfo_tiif
     /* 3AA330 004AA1B0 08000724 */   addiu     $a3, $zero, 0x8
     /* 3AA334 004AA1B4 F005128E */  lw         $s2, 0x5F0($s0)
     /* 3AA338 004AA1B8 27004012 */  beqz       $s2, .L004AA258

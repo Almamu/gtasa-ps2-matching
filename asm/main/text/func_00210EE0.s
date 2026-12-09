@@ -195,7 +195,7 @@ glabel func_00210EE0
     /* 1112E4 00211164 0001A527 */  addiu      $a1, $sp, 0x100
     /* 1112E8 00211168 06C30046 */  mov.s      $f12, $f24
     /* 1112EC 0021116C F000A627 */  addiu      $a2, $sp, 0xF0
-    /* 1112F0 00211170 8846080C */  jal        func_00211A20
+    /* 1112F0 00211170 8846080C */  jal        Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector
     /* 1112F4 00211174 48014726 */   addiu     $a3, $s2, 0x148
     /* 1112F8 00211178 2D204002 */  daddu      $a0, $s2, $zero
     /* 1112FC 0021117C 4846080C */  jal        Process_Cam_TwoPlayer_TestLOSs__4CCamF7CVector
@@ -396,7 +396,7 @@ glabel func_00210EE0
     /* 1115BC 0021143C 0001A527 */  addiu      $a1, $sp, 0x100
     /* 1115C0 00211440 06C30046 */  mov.s      $f12, $f24
     /* 1115C4 00211444 F000A627 */  addiu      $a2, $sp, 0xF0
-    /* 1115C8 00211448 8846080C */  jal        func_00211A20
+    /* 1115C8 00211448 8846080C */  jal        Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector
     /* 1115CC 0021144C 48014726 */   addiu     $a3, $s2, 0x148
     /* 1115D0 00211450 2D204002 */  daddu      $a0, $s2, $zero
     /* 1115D4 00211454 4846080C */  jal        Process_Cam_TwoPlayer_TestLOSs__4CCamF7CVector
@@ -552,7 +552,7 @@ glabel func_00210EE0
     /* 111808 00211688 2D204002 */  daddu      $a0, $s2, $zero
     /* 11180C 0021168C 0001A527 */  addiu      $a1, $sp, 0x100
     /* 111810 00211690 F000A627 */  addiu      $a2, $sp, 0xF0
-    /* 111814 00211694 8846080C */  jal        func_00211A20
+    /* 111814 00211694 8846080C */  jal        Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector
     /* 111818 00211698 48014726 */   addiu     $a3, $s2, 0x148
     /* 11181C 0021169C 2D204002 */  daddu      $a0, $s2, $zero
     /* 111820 002116A0 4846080C */  jal        Process_Cam_TwoPlayer_TestLOSs__4CCamF7CVector
@@ -616,7 +616,7 @@ glabel func_00210EE0
     /* 1118F0 00211770 42080246 */  mul.s      $f1, $f1, $f2
     /* 1118F4 00211774 00000146 */  add.s      $f0, $f0, $f1
     /* 1118F8 00211778 BC0040E6 */  swc1       $f0, 0xBC($s2)
-    /* 1118FC 0021177C 8846080C */  jal        func_00211A20
+    /* 1118FC 0021177C 8846080C */  jal        Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector
     /* 111900 00211780 06030046 */   mov.s     $f12, $f0
     /* 111904 00211784 15000224 */  addiu      $v0, $zero, 0x15
     /* 111908 00211788 37002216 */  bne        $s1, $v0, .L00211868

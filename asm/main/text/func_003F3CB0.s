@@ -274,7 +274,7 @@ glabel func_003F3CB0
     /* 2F41F4 003F4074 0801A527 */  addiu      $a1, $sp, 0x108
     /* 2F41F8 003F4078 3801A627 */  addiu      $a2, $sp, 0x138
     /* 2F41FC 003F407C 3F01A727 */  addiu      $a3, $sp, 0x13F
-    /* 2F4200 003F4080 EC24130C */  jal        func_004C93B0
+    /* 2F4200 003F4080 EC24130C */  jal        TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb
     /* 2F4204 003F4084 01000824 */   addiu     $t0, $zero, 0x1
     /* 2F4208 003F4088 2DB84000 */  daddu      $s7, $v0, $zero
     /* 2F420C 003F408C 2100E012 */  beqz       $s7, .L003F4114

@@ -49,7 +49,7 @@ glabel func_0088E530
     /* C3C 0088E5BC 8A00053C */  lui        $a1, %hi(D_008A1C10)
     /* C40 0088E5C0 F01B8424 */  addiu      $a0, $a0, %lo(D_008A1BF0)
     /* C44 0088E5C4 101CA524 */  addiu      $a1, $a1, %lo(D_008A1C10)
-    /* C48 0088E5C8 B419090C */  jal        func_002466D0
+    /* C48 0088E5C8 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* C4C 0088E5CC 2D300000 */   daddu     $a2, $zero, $zero
     /* C50 0088E5D0 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* C54 0088E5D4 58EF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A148)
@@ -62,7 +62,7 @@ glabel func_0088E530
     /* C70 0088E5F0 8A00053C */  lui        $a1, %hi(D_008A1C50)
     /* C74 0088E5F4 301C8424 */  addiu      $a0, $a0, %lo(D_008A1C30)
     /* C78 0088E5F8 501CA524 */  addiu      $a1, $a1, %lo(D_008A1C50)
-    /* C7C 0088E5FC B419090C */  jal        func_002466D0
+    /* C7C 0088E5FC B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* C80 0088E600 2D300000 */   daddu     $a2, $zero, $zero
     /* C84 0088E604 8A00043C */  lui        $a0, %hi(D_008A1C68)
     /* C88 0088E608 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
@@ -80,7 +80,7 @@ glabel func_0088E530
     /* CB8 0088E638 8A00053C */  lui        $a1, %hi(D_008A1CC0)
     /* CBC 0088E63C A01C8424 */  addiu      $a0, $a0, %lo(D_008A1CA0)
     /* CC0 0088E640 C01CA524 */  addiu      $a1, $a1, %lo(D_008A1CC0)
-    /* CC4 0088E644 B419090C */  jal        func_002466D0
+    /* CC4 0088E644 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* CC8 0088E648 2D300000 */   daddu     $a2, $zero, $zero
     /* CCC 0088E64C B005040C */  jal        func_001016C0
     /* CD0 0088E650 00000000 */   nop
@@ -133,7 +133,7 @@ glabel func_0088E530
     /* D7C 0088E6FC 00000000 */   nop
     /* D80 0088E700 2D200000 */  daddu      $a0, $zero, $zero
     /* D84 0088E704 2D280000 */  daddu      $a1, $zero, $zero
-    /* D88 0088E708 B419090C */  jal        func_002466D0
+    /* D88 0088E708 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* D8C 0088E70C 2D300000 */   daddu     $a2, $zero, $zero
     /* D90 0088E710 7405130C */  jal        Init__11CTagManagerFv
     /* D94 0088E714 00000000 */   nop

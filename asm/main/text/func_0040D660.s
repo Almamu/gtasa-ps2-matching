@@ -123,7 +123,7 @@ glabel func_0040D660
     /* 30D984 0040D804 30004524 */  addiu      $a1, $v0, 0x30
   .L0040D808:
     /* 30D988 0040D808 2D206002 */  daddu      $a0, $s3, $zero
-    /* 30D98C 0040D80C A433140C */  jal        func_0050CE90
+    /* 30D98C 0040D80C A433140C */  jal        FindAndReserveCoverPoint__6CCoverFP4CPedR7CVectorb
     /* 30D990 0040D810 2D300000 */   daddu     $a2, $zero, $zero
     /* 30D994 0040D814 33004010 */  beqz       $v0, .L0040D8E4
     /* 30D998 0040D818 C80762AE */   sw        $v0, 0x7C8($s3)

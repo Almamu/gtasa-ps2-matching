@@ -340,7 +340,7 @@ glabel func_0050BD70
   .L0050C230:
     /* 40C3B0 0050C230 0000328E */  lw         $s2, 0x0($s1)
     /* 40C3B4 0050C234 0400308E */  lw         $s0, 0x4($s1)
-    /* 40C3B8 0050C238 6C33140C */  jal        func_0050CDB0
+    /* 40C3B8 0050C238 6C33140C */  jal        ShouldThisBuildingHaveItsCoverPointsCreated__6CCoverFP9CBuilding
     /* 40C3BC 0050C23C 2D204002 */   daddu     $a0, $s2, $zero
     /* 40C3C0 0050C240 17004014 */  bnez       $v0, .L0050C2A0
     /* 40C3C4 0050C244 2D204002 */   daddu     $a0, $s2, $zero
@@ -612,7 +612,7 @@ glabel func_0050BD70
     /* 40C784 0050C604 1C006410 */  beq        $v1, $a0, .L0050C678
     /* 40C788 0050C608 00000000 */   nop
     /* 40C78C 0050C60C 2C0004A6 */  sh         $a0, 0x2C($s0)
-    /* 40C790 0050C610 6C33140C */  jal        func_0050CDB0
+    /* 40C790 0050C610 6C33140C */  jal        ShouldThisBuildingHaveItsCoverPointsCreated__6CCoverFP9CBuilding
     /* 40C794 0050C614 2D200002 */   daddu     $a0, $s0, $zero
     /* 40C798 0050C618 17004010 */  beqz       $v0, .L0050C678
     /* 40C79C 0050C61C DC158427 */   addiu     $a0, $gp, %gp_rel(m_ListOfProcessedBuildings__6CCover)

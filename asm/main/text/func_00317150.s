@@ -644,7 +644,7 @@ glabel func_00317150
     /* 217C0C 00317A8C C400B6E7 */  swc1       $f22, 0xC4($sp)
     /* 217C10 00317A90 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 217C14 00317A94 C0E0278C */  lw         $a3, %lo(D_006FE0C0)($at)
-    /* 217C18 00317A98 A0AC090C */  jal        func_0026B280
+    /* 217C18 00317A98 A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 217C1C 00317A9C C800B5E7 */   swc1      $f21, 0xC8($sp)
     /* 217C20 00317AA0 2D804000 */  daddu      $s0, $v0, $zero
     /* 217C24 00317AA4 7000013C */  lui        $at, %hi(ScriptParams)
@@ -1619,7 +1619,7 @@ glabel func_00317150
     /* 218A04 00318884 08006826 */  addiu      $t0, $s3, 0x8
     /* 218A08 00318888 8000B7E7 */  swc1       $f23, 0x80($sp)
     /* 218A0C 0031888C 8400B6E7 */  swc1       $f22, 0x84($sp)
-    /* 218A10 00318890 A0AC090C */  jal        func_0026B280
+    /* 218A10 00318890 A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 218A14 00318894 8800B5E7 */   swc1      $f21, 0x88($sp)
     /* 218A18 00318898 2D804000 */  daddu      $s0, $v0, $zero
     /* 218A1C 0031889C 03000524 */  addiu      $a1, $zero, 0x3

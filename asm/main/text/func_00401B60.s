@@ -219,7 +219,7 @@ glabel func_00401B60
     /* 301FE8 00401E68 2D282002 */  daddu      $a1, $s1, $zero
     /* 301FEC 00401E6C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 301FF0 00401E70 9000A627 */  addiu      $a2, $sp, 0x90
-    /* 301FF4 00401E74 D018120C */  jal        func_00486340
+    /* 301FF4 00401E74 D018120C */  jal        AddPunchImpact__4Fx_cFR7CVectorR7CVectori
     /* 301FF8 00401E78 04000724 */   addiu     $a3, $zero, 0x4
     /* 301FFC 00401E7C 6000BFDF */  ld         $ra, 0x60($sp)
     /* 302000 00401E80 0000B4C7 */  lwc1       $f20, 0x0($sp)

@@ -33,7 +33,7 @@ glabel func_004166C0
   .L0041670C:
     /* 31688C 0041670C 2D280002 */  daddu      $a1, $s0, $zero
   .L00416710:
-    /* 316890 00416710 6C5A100C */  jal        func_004169B0
+    /* 316890 00416710 6C5A100C */  jal        GetCoverPed__36CTaskComplexSeekCoverUntilTargetDeadCFP4CPed
     /* 316894 00416714 2D202002 */   daddu     $a0, $s1, $zero
     /* 316898 00416718 140022AE */  sw         $v0, 0x14($s1)
     /* 31689C 0041671C 285A100C */  jal        GetTargetPed__36CTaskComplexSeekCoverUntilTargetDeadCFv

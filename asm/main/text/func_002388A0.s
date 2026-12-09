@@ -64,7 +64,7 @@ glabel func_002388A0
     /* 138AE8 00238968 C801A1E7 */  swc1       $f1, 0x1C8($sp)
     /* 138AEC 0023896C ECAB090C */  jal        TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 138AF0 00238970 CC01A0E7 */   swc1      $f0, 0x1CC($sp)
-    /* 138AF4 00238974 24AB090C */  jal        func_0026AC90
+    /* 138AF4 00238974 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 138AF8 00238978 E801A427 */   addiu     $a0, $sp, 0x1E8
     /* 138AFC 0023897C E001A427 */  addiu      $a0, $sp, 0x1E0
     /* 138B00 00238980 BCAB090C */  jal        func_0026AEF0

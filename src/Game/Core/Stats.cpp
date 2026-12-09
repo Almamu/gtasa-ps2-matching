@@ -1221,7 +1221,10 @@ Int32 CStats::ConvertToSecs(Int32 TimeInSecs)
     while (TimeInSecs > 59)
         TimeInSecs -= 60;
 
-    return ABS(TimeInSecs);
+    // an if, not ABS's ternary: the PS2 negates in place and copies the result after (2d64c4)
+    if (TimeInSecs < 0)
+        TimeInSecs = -TimeInSecs;
+    return TimeInSecs;
 }
 
 bool8 CStats::SafeToShowThisStat(uint8 index)
@@ -1341,11 +1344,11 @@ void CStats::DisplayScriptStatUpdateMessage(bool8 IncOrDec, UInt32 StatIndex, fl
     case GIRLFRIEND_MILLIE:
         CHud::SetHelpMessageStatUpdate(IncOrDec, StatIndex, fValue, 100.0f);
         break;
+    case PIMPING_LEVEL:  // ahead of RESPECT_TOTAL on the PS2 (2d69c4)
+        CHud::SetHelpMessageStatUpdate(IncOrDec, StatIndex, fValue, 10.0f);
+        break;
     case RESPECT_TOTAL:
         CHud::SetHelpMessageStatUpdate(IncOrDec, StatIndex, fValue, STAT_CAPPED_MAX);
-        break;
-    case PIMPING_LEVEL:
-        CHud::SetHelpMessageStatUpdate(IncOrDec, StatIndex, fValue, 10.0f);
         break;
     case GANG_MEMBER_COUNT:
         if (FindPlayerPed())

@@ -164,7 +164,7 @@ glabel func_002F9DB0
     /* 1FA178 002F9FF8 3B000010 */  b          .L002FA0E8
     /* 1FA17C 002F9FFC 00000000 */   nop
   .L002FA000:
-    /* 1FA180 002FA000 F40083C7 */  lwc1       $f3, %gp_rel(D_0066B2E4)($gp)
+    /* 1FA180 002FA000 F40083C7 */  lwc1       $f3, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1FA184 002FA004 81280046 */  sub.s      $f2, $f5, $f0
     /* 1FA188 002FA008 36100346 */  c.le.s     $f2, $f3
     /* 1FA18C 002FA00C 04000145 */  bc1t       .L002FA020
@@ -260,7 +260,7 @@ glabel func_002F9DB0
     /* 1FA2D8 002FA158 3B000010 */  b          .L002FA248
     /* 1FA2DC 002FA15C 00000000 */   nop
   .L002FA160:
-    /* 1FA2E0 002FA160 F40083C7 */  lwc1       $f3, %gp_rel(D_0066B2E4)($gp)
+    /* 1FA2E0 002FA160 F40083C7 */  lwc1       $f3, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1FA2E4 002FA164 81280046 */  sub.s      $f2, $f5, $f0
     /* 1FA2E8 002FA168 36100346 */  c.le.s     $f2, $f3
     /* 1FA2EC 002FA16C 04000145 */  bc1t       .L002FA180

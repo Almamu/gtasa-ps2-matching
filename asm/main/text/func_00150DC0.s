@@ -595,7 +595,7 @@ glabel PreRender__11CAutomobileFv
     /* 517E0 00151660 FE170200 */  dsrl32     $v0, $v0, 31
     /* 517E4 00151664 04004014 */  bnez       $v0, .L00151678
     /* 517E8 00151668 2D208002 */   daddu     $a0, $s4, $zero
-    /* 517EC 0015166C 44D2050C */  jal        func_00174910
+    /* 517EC 0015166C 44D2050C */  jal        AddExhaustParticles__8CVehicleFv
     /* 517F0 00151670 00000000 */   nop
     /* 517F4 00151674 00000000 */  nop
   .L00151678:

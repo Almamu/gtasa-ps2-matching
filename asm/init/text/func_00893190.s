@@ -994,10 +994,10 @@ glabel func_00893190
     /* 66C8 00894048 9AEC140C */  jal        sinf
     /* 66CC 0089404C C49620E4 */   swc1      $f0, -0x693C($at)
     /* 66D0 00894050 7100013C */  lui        $at, (0x710000 >> 16)
-    /* 66D4 00894054 7100043C */  lui        $a0, %hi(D_007096C0)
+    /* 66D4 00894054 7100043C */  lui        $a0, %hi(m_vecDirnLightToSun__10CTimeCycle)
     /* 66D8 00894058 C89620E4 */  swc1       $f0, -0x6938($at)
     /* 66DC 0089405C E440040C */  jal        Normalise__7CVectorFv
-    /* 66E0 00894060 C0968424 */   addiu     $a0, $a0, %lo(D_007096C0)
+    /* 66E0 00894060 C0968424 */   addiu     $a0, $a0, %lo(m_vecDirnLightToSun__10CTimeCycle)
     /* 66E4 00894064 F80880AF */  sw         $zero, 0x8F8($gp) /* Failed to symbolize address 0x0066BAE8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 66E8 00894068 040980AF */  sw         $zero, 0x904($gp) /* Failed to symbolize address 0x0066BAF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 66EC 0089406C 1002BFDF */  ld         $ra, 0x210($sp)

@@ -61,7 +61,7 @@ glabel func_001A9370
   .L001A9428:
     /* A95A8 001A9428 03008010 */  beqz       $a0, .L001A9438
     /* A95AC 001A942C 00000000 */   nop
-    /* A95B0 001A9430 3CA2060C */  jal        func_001A88F0
+    /* A95B0 001A9430 3CA2060C */  jal        ManageObject__11CPopulationFP7CObjectRC7CVector
     /* A95B4 001A9434 8000A527 */   addiu     $a1, $sp, 0x80
   .L001A9438:
     /* A95B8 001A9438 01005226 */  addiu      $s2, $s2, 0x1

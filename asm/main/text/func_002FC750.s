@@ -96,7 +96,7 @@ glabel func_002FC750
     /* 1FCA04 002FC884 F8092DC6 */  lwc1       $f13, 0x9F8($s1)
     /* 1FCA08 002FC888 FC092EC6 */  lwc1       $f14, 0x9FC($s1)
     /* 1FCA0C 002FC88C 000A2FC6 */  lwc1       $f15, 0xA00($s1)
-    /* 1FCA10 002FC890 7CB2050C */  jal        func_0016C9F0
+    /* 1FCA10 002FC890 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 1FCA14 002FC894 02000524 */   addiu     $a1, $zero, 0x2
     /* 1FCA18 002FC898 31000010 */  b          .L002FC960
     /* 1FCA1C 002FC89C 00000000 */   nop
@@ -148,7 +148,7 @@ glabel func_002FC750
     /* 1FCAC8 002FC948 F8092DC6 */  lwc1       $f13, 0x9F8($s1)
     /* 1FCACC 002FC94C FC092EC6 */  lwc1       $f14, 0x9FC($s1)
     /* 1FCAD0 002FC950 000A2FC6 */  lwc1       $f15, 0xA00($s1)
-    /* 1FCAD4 002FC954 7CB2050C */  jal        func_0016C9F0
+    /* 1FCAD4 002FC954 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 1FCAD8 002FC958 06000524 */   addiu     $a1, $zero, 0x6
     /* 1FCADC 002FC95C 00000000 */  nop
   .L002FC960:
@@ -286,7 +286,7 @@ glabel func_002FC750
     /* 1FCCBC 002FCB3C 00108244 */  mtc1       $v0, $f2
     /* 1FCCC0 002FCB40 03000146 */  div.s      $f0, $f0, $f1
     /* 1FCCC4 002FCB44 29130046 */  min.s      $f12, $f2, $f0
-    /* 1FCCC8 002FCB48 4C7B0E0C */  jal        func_0039ED30
+    /* 1FCCC8 002FCB48 4C7B0E0C */  jal        RegisterOne__14CWindModifiersF7CVectorif
     /* 1FCCCC 002FCB4C 01000524 */   addiu     $a1, $zero, 0x1
     /* 1FCCD0 002FCB50 13000010 */  b          .L002FCBA0
     /* 1FCCD4 002FCB54 00000000 */   nop
@@ -309,7 +309,7 @@ glabel func_002FC750
   .L002FCB90:
     /* 1FCD10 002FCB90 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1FCD14 002FCB94 00608244 */  mtc1       $v0, $f12
-    /* 1FCD18 002FCB98 4C7B0E0C */  jal        func_0039ED30
+    /* 1FCD18 002FCB98 4C7B0E0C */  jal        RegisterOne__14CWindModifiersF7CVectorif
     /* 1FCD1C 002FCB9C 01000524 */   addiu     $a1, $zero, 0x1
   .L002FCBA0:
     /* 1FCD20 002FCBA0 C000A427 */  addiu      $a0, $sp, 0xC0

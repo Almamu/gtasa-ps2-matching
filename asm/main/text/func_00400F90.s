@@ -535,7 +535,7 @@ glabel func_00400F90
     /* 3018BC 0040173C 2D388002 */  daddu      $a3, $s4, $zero
     /* 3018C0 00401740 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 3018C4 00401744 E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 3018C8 00401748 5C14120C */  jal        func_00485170
+    /* 3018C8 00401748 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 3018CC 0040174C D000A627 */   addiu     $a2, $sp, 0xD0
   .L00401750:
     /* 3018D0 00401750 1000C012 */  beqz       $s6, .L00401794

@@ -33,7 +33,7 @@ glabel func_00890D10
   .L00890D5C:
     /* 33DC 00890D5C 0000848E */  lw         $a0, 0x0($s4)
     /* 33E0 00890D60 6C00A527 */  addiu      $a1, $sp, 0x6C
-    /* 33E4 00890D64 64F60C0C */  jal        func_0033D990
+    /* 33E4 00890D64 64F60C0C */  jal        RwCameraClear
     /* 33E8 00890D68 03000624 */   addiu     $a2, $zero, 0x3
     /* 33EC 00890D6C 54F60C0C */  jal        func_0033D950
     /* 33F0 00890D70 0000848E */   lw        $a0, 0x0($s4)

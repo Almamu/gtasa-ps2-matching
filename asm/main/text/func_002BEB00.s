@@ -73,7 +73,7 @@ glabel func_002BEB00
     /* 1BED64 002BEBE4 00000000 */   nop
     /* 1BED68 002BEBE8 19004014 */  bnez       $v0, .L002BEC50
     /* 1BED6C 002BEBEC 00000000 */   nop
-    /* 1BED70 002BEBF0 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 1BED70 002BEBF0 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 1BED74 002BEBF4 00008044 */  mtc1       $zero, $f0
     /* 1BED78 002BEBF8 00000000 */  nop
     /* 1BED7C 002BEBFC 36080046 */  c.le.s     $f1, $f0

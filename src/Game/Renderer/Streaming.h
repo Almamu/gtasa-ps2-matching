@@ -86,8 +86,10 @@ public:
     void Init();
     int32 GetStatus() { return m_flags & STRINFO_STATUS_MASK; }
     void SetStatus(int32 status) { m_flags = (m_flags & ~STRINFO_STATUS_MASK) | status; }
-    void ClearFlags() { m_flags = 0; }
-    uint8 GetFlags() { return m_flags; }
+    // the PS2 keeps the status (CStreaming::RemoveAllUnusedModels, 0x2c5140: m_flags &= 7)
+    void ClearFlags() { m_flags &= STRINFO_STATUS_MASK; }
+    // without the status on the PS2 (CColStore::RemoveAllCollision, 0x3a036c: m_flags & ~7)
+    uint8 GetFlags() { return m_flags & ~STRINFO_STATUS_MASK; }
     void ClearFlag(int32 flag) { m_flags &= ~flag; }
     void SetFlag(int32 flag) { m_flags |= flag; }
     uint8 IsFlagSet(int32 flag) { return m_flags & flag; }

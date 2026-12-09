@@ -178,7 +178,7 @@ glabel func_002DD7B0
     /* 1DDB94 002DDA14 00888244 */  mtc1       $v0, $f17
     /* 1DDB98 002DDA18 2042023C */  lui        $v0, (0x42200000 >> 16)
     /* 1DDB9C 002DDA1C 00908244 */  mtc1       $v0, $f18
-    /* 1DDBA0 002DDA20 E04D040C */  jal        func_00113780
+    /* 1DDBA0 002DDA20 E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 1DDBA4 002DDA24 C66C0046 */   mov.s     $f19, $f13
     /* 1DDBA8 002DDA28 7F43033C */  lui        $v1, (0x437F0000 >> 16)
     /* 1DDBAC 002DDA2C 004F023C */  lui        $v0, (0x4F000000 >> 16)

@@ -212,11 +212,11 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70C30 00170AB0 04002426 */   addiu     $a0, $s1, 0x4
   .L00170AB4:
     /* 70C34 00170AB4 1400268E */  lw         $a2, 0x14($s1)
-    /* 70C38 00170AB8 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 70C38 00170AB8 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 70C3C 00170ABC 2D380002 */  daddu      $a3, $s0, $zero
     /* 70C40 00170AC0 2D204002 */  daddu      $a0, $s2, $zero
     /* 70C44 00170AC4 2D286002 */  daddu      $a1, $s3, $zero
-    /* 70C48 00170AC8 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 70C48 00170AC8 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 70C4C 00170ACC 2D480000 */  daddu      $t1, $zero, $zero
     /* 70C50 00170AD0 2D500000 */  daddu      $t2, $zero, $zero
     /* 70C54 00170AD4 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
@@ -382,7 +382,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70EA8 00170D28 FF000732 */  andi       $a3, $s0, 0xFF
     /* 70EAC 00170D2C 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 70EB0 00170D30 6802A527 */  addiu      $a1, $sp, 0x268
-    /* 70EB4 00170D34 5C14120C */  jal        func_00485170
+    /* 70EB4 00170D34 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 70EB8 00170D38 7802A627 */   addiu     $a2, $sp, 0x278
   .L00170D3C:
     /* 70EBC 00170D3C B000A427 */  addiu      $a0, $sp, 0xB0
@@ -414,9 +414,9 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70F18 00170D98 3F240400 */  dsra32     $a0, $a0, 16
     /* 70F1C 00170D9C 9801A227 */  addiu      $v0, $sp, 0x198
     /* 70F20 00170DA0 40180400 */  sll        $v1, $a0, 1
-    /* 70F24 00170DA4 7200023C */  lui        $v0, %hi(D_00727680)
+    /* 70F24 00170DA4 7200023C */  lui        $v0, %hi(m_aTempColPts__6CWorld)
     /* 70F28 00170DA8 21186400 */  addu       $v1, $v1, $a0
-    /* 70F2C 00170DAC 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 70F2C 00170DAC 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 70F30 00170DB0 00190300 */  sll        $v1, $v1, 4
     /* 70F34 00170DB4 21204300 */  addu       $a0, $v0, $v1
     /* 70F38 00170DB8 000080C4 */  lwc1       $f0, 0x0($a0)
@@ -425,9 +425,9 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70F44 00170DC4 40100300 */  sll        $v0, $v1, 1
     /* 70F48 00170DC8 21104300 */  addu       $v0, $v0, $v1
     /* 70F4C 00170DCC 00190200 */  sll        $v1, $v0, 4
-    /* 70F50 00170DD0 7200023C */  lui        $v0, %hi(D_00727680)
+    /* 70F50 00170DD0 7200023C */  lui        $v0, %hi(m_aTempColPts__6CWorld)
     /* 70F54 00170DD4 4802A0E7 */  swc1       $f0, 0x248($sp)
-    /* 70F58 00170DD8 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 70F58 00170DD8 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 70F5C 00170DDC 9002A5C7 */  lwc1       $f5, 0x290($sp)
     /* 70F60 00170DE0 21104300 */  addu       $v0, $v0, $v1
     /* 70F64 00170DE4 4802A7C7 */  lwc1       $f7, 0x248($sp)
@@ -573,7 +573,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 71190 00171010 2802A0AF */  sw         $zero, 0x228($sp)
     /* 71194 00171014 2C02A0AF */  sw         $zero, 0x22C($sp)
     /* 71198 00171018 00708244 */  mtc1       $v0, $f14
-    /* 7119C 0017101C 8C16120C */  jal        func_00485A30
+    /* 7119C 0017101C 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 711A0 00171020 3002A0AF */   sw        $zero, 0x230($sp)
     /* 711A4 00171024 CC05828E */  lw         $v0, 0x5CC($s4)
     /* 711A8 00171028 3E004014 */  bnez       $v0, .L00171124
@@ -583,9 +583,9 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 711B8 00171038 36080046 */  c.le.s     $f1, $f0
     /* 711BC 0017103C 2B000145 */  bc1t       .L001710EC
     /* 711C0 00171040 3C2C1000 */   dsll32    $a1, $s0, 16
-    /* 711C4 00171044 7200023C */  lui        $v0, %hi(D_00727680)
+    /* 711C4 00171044 7200023C */  lui        $v0, %hi(m_aTempColPts__6CWorld)
     /* 711C8 00171048 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 711CC 0017104C 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 711CC 0017104C 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 711D0 00171050 40180500 */  sll        $v1, $a1, 1
     /* 711D4 00171054 2D208002 */  daddu      $a0, $s4, $zero
     /* 711D8 00171058 21186500 */  addu       $v1, $v1, $a1
@@ -661,9 +661,9 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 712E0 00171160 46000046 */  mov.s      $f1, $f0
     /* 712E4 00171164 3C241000 */  dsll32     $a0, $s0, 16
   .L00171168:
-    /* 712E8 00171168 7200033C */  lui        $v1, %hi(D_00727680)
+    /* 712E8 00171168 7200033C */  lui        $v1, %hi(m_aTempColPts__6CWorld)
     /* 712EC 0017116C 3F240400 */  dsra32     $a0, $a0, 16
-    /* 712F0 00171170 80766324 */  addiu      $v1, $v1, %lo(D_00727680)
+    /* 712F0 00171170 80766324 */  addiu      $v1, $v1, %lo(m_aTempColPts__6CWorld)
     /* 712F4 00171174 40100400 */  sll        $v0, $a0, 1
     /* 712F8 00171178 21204400 */  addu       $a0, $v0, $a0
     /* 712FC 0017117C 00290400 */  sll        $a1, $a0, 4

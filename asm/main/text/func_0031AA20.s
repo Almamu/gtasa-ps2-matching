@@ -975,7 +975,7 @@ glabel func_0031AA20
     /* 21B9C0 0031B840 06B30046 */  mov.s      $f12, $f22
     /* 21B9C4 0031B844 01000524 */  addiu      $a1, $zero, 0x1
     /* 21B9C8 0031B848 46AB0046 */  mov.s      $f13, $f21
-    /* 21B9CC 0031B84C 7CB2050C */  jal        func_0016C9F0
+    /* 21B9CC 0031B84C 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 21B9D0 0031B850 86A30046 */   mov.s     $f14, $f20
     /* 21B9D4 0031B854 68000010 */  b          .L0031B9F8
     /* 21B9D8 0031B858 6000BFDF */   ld        $ra, 0x60($sp)
@@ -1044,7 +1044,7 @@ glabel func_0031AA20
     /* 21BAC8 0031B948 87A30046 */  neg.s      $f14, $f20
     /* 21BACC 0031B94C 06B30046 */  mov.s      $f12, $f22
     /* 21BAD0 0031B950 46AB0046 */  mov.s      $f13, $f21
-    /* 21BAD4 0031B954 7CB2050C */  jal        func_0016C9F0
+    /* 21BAD4 0031B954 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 21BAD8 0031B958 C20B0046 */   mul.s     $f15, $f1, $f0
   .L0031B95C:
     /* 21BADC 0031B95C 25000010 */  b          .L0031B9F4
@@ -1055,7 +1055,7 @@ glabel func_0031AA20
     /* 21BAEC 0031B96C 06B30046 */  mov.s      $f12, $f22
     /* 21BAF0 0031B970 03000524 */  addiu      $a1, $zero, 0x3
     /* 21BAF4 0031B974 46AB0046 */  mov.s      $f13, $f21
-    /* 21BAF8 0031B978 7CB2050C */  jal        func_0016C9F0
+    /* 21BAF8 0031B978 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 21BAFC 0031B97C 86A30046 */   mov.s     $f14, $f20
     /* 21BB00 0031B980 1C000010 */  b          .L0031B9F4
     /* 21BB04 0031B984 00000000 */   nop

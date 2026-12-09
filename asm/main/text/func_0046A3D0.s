@@ -60,7 +60,7 @@ glabel func_0046A3D0
     /* 36A600 0046A480 F03C040C */  jal        RotateX__7CMatrixFf
     /* 36A604 0046A484 3000A427 */   addiu     $a0, $sp, 0x30
     /* 36A608 0046A488 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 36A60C 0046A48C 1C3F040C */  jal        func_0010FC70
+    /* 36A60C 0046A48C 1C3F040C */  jal        __amu__7CMatrixFRC7CMatrix
     /* 36A610 0046A490 3000A527 */   addiu     $a1, $sp, 0x30
     /* 36A614 0046A494 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 36A618 0046A498 7000A427 */   addiu     $a0, $sp, 0x70

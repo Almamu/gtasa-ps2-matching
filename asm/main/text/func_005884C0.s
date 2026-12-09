@@ -61,7 +61,7 @@ glabel func_005884C0
     /* 4886F8 00588578 0001A527 */  addiu      $a1, $sp, 0x100
     /* 4886FC 0058857C E000A627 */  addiu      $a2, $sp, 0xE0
     /* 488700 00588580 D000A727 */  addiu      $a3, $sp, 0xD0
-    /* 488704 00588584 44B1040C */  jal        func_0012C510
+    /* 488704 00588584 44B1040C */  jal        IntersectRay__10CColSphereCFRC7CVectorRC7CVectorR7CVectorR7CVector
     /* 488708 00588588 C000A827 */   addiu     $t0, $sp, 0xC0
     /* 48870C 0058858C 03004014 */  bnez       $v0, .L0058859C
     /* 488710 00588590 00000000 */   nop

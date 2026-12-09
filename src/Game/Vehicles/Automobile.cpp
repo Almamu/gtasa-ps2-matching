@@ -2457,7 +2457,10 @@ void CAutomobile::SetTotalDamage(bool bRemoveStuff)
 
     for (panel = 0; panel < MAX_PANELS; panel++)
     {
-        if (panel == REAR_LEFT_PANEL || panel == REAR_RIGHT_PANEL)
+        // two tests on the PS2 (148b40), not one range check
+        if (panel == REAR_LEFT_PANEL)
+            continue;
+        if (panel == REAR_RIGHT_PANEL)
             continue;
 
         PanelID = (ePanels)panel;
@@ -7050,8 +7053,9 @@ void CAutomobile::TankControl()
             }
             else
             {
-                GunOrientation +=
-                    -TANK_ROTATE_RATE * CTimer::GetTimeStep() * pPad->GetCarGunLeftRight() / PAD_STICK_RANGE;
+                // subtracted on the PS2 (158e18)
+                GunOrientation -=
+                    TANK_ROTATE_RATE * CTimer::GetTimeStep() * pPad->GetCarGunLeftRight() / PAD_STICK_RANGE;
                 GunElevation += TANK_ELEVATE_RATE * CTimer::GetTimeStep() *
                                 pPad->GetCarGunUpDown() / PAD_STICK_RANGE;
             }
@@ -7098,8 +7102,9 @@ void CAutomobile::TankControl()
                     {
                         const float sinx = CMaths::Sin(GunOrientation);
                         const float cosx = CMaths::Cos(GunOrientation);
-                        Offset.x = cosx * vecTURBAR.x - sinx * vecTURBAR.y;
-                        Offset.y = sinx * vecTURBAR.x + cosx * vecTURBAR.y;
+                        // the turret's offset first in each product on the PS2 (1591b0)
+                        Offset.x = vecTURBAR.x * cosx - vecTURBAR.y * sinx;
+                        Offset.y = vecTURBAR.x * sinx + vecTURBAR.y * cosx;
                         Offset.z = vecTURBAR.z - 1.0f;
                         Offset += vecTURRET_CENTRE;
                         // the original's bug: this ShotOrigin hides the outer one, which stays unset
@@ -8473,13 +8478,13 @@ void CAutomobile::DoHeliDustEffect(float power, float radiusMult)
         bool8 isSand = g_surfaceInfos.IsSand(surfaceType);
 
         bool8 isWater = false;
-        if (CWaterLevel::GetWaterLevel(GetPosition().x, GetPosition().y, GetPosition().z, &waterlevel, false, NULL))
+        // the PS2 zeroes the level where there's no water and compares it anyway (15e1d8)
+        if (!CWaterLevel::GetWaterLevel(GetPosition().x, GetPosition().y, GetPosition().z, &waterlevel, false, NULL))
+            waterlevel = 0.0f;
+        if (waterlevel > landlevel)
         {
-            if (waterlevel > landlevel)
-            {
-                landlevel = waterlevel;
-                isWater = true;
-            }
+            landlevel = waterlevel;
+            isWater = true;
         }
 
         float fRadius = 30.0f;

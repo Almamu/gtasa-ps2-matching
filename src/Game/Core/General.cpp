@@ -15,10 +15,10 @@ float CGeneral::GetAngleBetweenPoints(float fX1, float fY1, float fX2, float fY2
 float CGeneral::GetRadianAngleBetweenPoints(float fX1, float fY1, float fX2, float fY2)
 {
     float fReturnAngle;
-    float fYdiff, fXdiff;
+    float fXdiff, fYdiff;
 
+    fYdiff = fY2 - fY1;  // the y difference first on the PS2 (244f40), and the last quadrant adds -PI/2
     fXdiff = fX2 - fX1;
-    fYdiff = fY2 - fY1;
 
     if (fYdiff == 0.0f)
         fYdiff = 0.0001f;
@@ -35,7 +35,7 @@ float CGeneral::GetRadianAngleBetweenPoints(float fX1, float fY1, float fX2, flo
         if (fYdiff > 0.0f)
             fReturnAngle = -PI / 2.0f - (CMaths::ATan(fXdiff / fYdiff) + PI / 2.0f);
         else
-            fReturnAngle = PI / 2.0f - CMaths::ATan(fXdiff / fYdiff) - PI / 2.0f;
+            fReturnAngle = PI / 2.0f - CMaths::ATan(fXdiff / fYdiff) + -PI / 2.0f;
     }
 
     return fReturnAngle;

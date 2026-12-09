@@ -46,7 +46,7 @@ glabel UpdateFromObject__12CDummyObjectFP7CObject
     /* B0B70 001B09F0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B0B74 001B09F4 04002426 */   addiu     $a0, $s1, 0x4
   .L001B09F8:
-    /* B0B78 001B09F8 1CBB080C */  jal        func_0022EC70
+    /* B0B78 001B09F8 1CBB080C */  jal        DetachFromRwObject__7CEntityFv
     /* B0B7C 001B09FC 2D200002 */   daddu     $a0, $s0, $zero
     /* B0B80 001B0A00 2E000592 */  lbu        $a1, 0x2E($s0)
     /* B0B84 001B0A04 3000A018 */  blez       $a1, .L001B0AC8

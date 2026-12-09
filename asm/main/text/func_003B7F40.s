@@ -145,7 +145,7 @@ glabel func_003B7F40
     /* 2B82C8 003B8148 3B000010 */  b          .L003B8238
     /* 2B82CC 003B814C 2D180000 */   daddu     $v1, $zero, $zero
   .L003B8150:
-    /* 2B82D0 003B8150 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 2B82D0 003B8150 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 2B82D4 003B8154 01200346 */  sub.s      $f0, $f4, $f3
     /* 2B82D8 003B8158 36000146 */  c.le.s     $f0, $f1
     /* 2B82DC 003B815C 04000145 */  bc1t       .L003B8170
@@ -247,7 +247,7 @@ glabel func_003B7F40
     /* 2B8440 003B82C0 00000000 */   nop
     /* 2B8444 003B82C4 00000000 */  nop
   .L003B82C8:
-    /* 2B8448 003B82C8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 2B8448 003B82C8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 2B844C 003B82CC 01200346 */  sub.s      $f0, $f4, $f3
     /* 2B8450 003B82D0 36000146 */  c.le.s     $f0, $f1
     /* 2B8454 003B82D4 04000145 */  bc1t       .L003B82E8
@@ -338,14 +338,14 @@ glabel func_003B7F40
     /* 2B8588 003B8408 2D984000 */  daddu      $s3, $v0, $zero
     /* 2B858C 003B840C 2D208002 */  daddu      $a0, $s4, $zero
     /* 2B8590 003B8410 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2B8594 003B8414 DCE10E0C */  jal        func_003B8770
+    /* 2B8594 003B8414 DCE10E0C */  jal        CanAddWaterCreatureAtPos__22WaterCreatureManager_cFi7CVector
     /* 2B8598 003B8418 D800A627 */   addiu     $a2, $sp, 0xD8
     /* 2B859C 003B841C 5E004010 */  beqz       $v0, .L003B8598
     /* 2B85A0 003B8420 00000000 */   nop
     /* 2B85A4 003B8424 80101300 */  sll        $v0, $s3, 2
-    /* 2B85A8 003B8428 6000033C */  lui        $v1, %hi(D_006048F0)
+    /* 2B85A8 003B8428 6000033C */  lui        $v1, %hi(ms_waterCreatureInfos__22WaterCreatureManager_c)
     /* 2B85AC 003B842C 21205300 */  addu       $a0, $v0, $s3
-    /* 2B85B0 003B8430 F0486324 */  addiu      $v1, $v1, %lo(D_006048F0)
+    /* 2B85B0 003B8430 F0486324 */  addiu      $v1, $v1, %lo(ms_waterCreatureInfos__22WaterCreatureManager_c)
     /* 2B85B4 003B8434 40200400 */  sll        $a0, $a0, 1
     /* 2B85B8 003B8438 A000A227 */  addiu      $v0, $sp, 0xA0
     /* 2B85BC 003B843C 21209300 */  addu       $a0, $a0, $s3

@@ -21,14 +21,14 @@ dlabel __vt__5CBoat
     /* 55BADC 0065B95C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55BAE0 0065B960 E0041600 */ .word func_001604E0
     /* 55BAE4 0065B964 40E52400 */ .word func_0024E540
-    /* 55BAE8 0065B968 E0F52400 */ .word func_0024F5E0
+    /* 55BAE8 0065B968 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55BAEC 0065B96C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55BAF0 0065B970 30151600 */ .word Teleport__5CBoatF7CVectorUc
     /* 55BAF4 0065B974 10811600 */ .word func_00168110
     /* 55BAF8 0065B978 00871600 */ .word func_00168700
     /* 55BAFC 0065B97C F0F11500 */ .word func_0015F1F0
     /* 55BB00 0065B980 30F91500 */ .word func_0015F930
-    /* 55BB04 0065B984 D0072700 */ .word func_002707D0
+    /* 55BB04 0065B984 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55BB08 0065B988 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55BB0C 0065B98C C0EA1500 */ .word func_0015EAC0
     /* 55BB10 0065B990 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint

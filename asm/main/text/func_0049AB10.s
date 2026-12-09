@@ -2331,7 +2331,7 @@ glabel func_0049AB10
     /* 39CE08 0049CC88 43030146 */  div.s      $f13, $f0, $f1
     /* 39CE0C 0049CC8C 00000000 */  nop
     /* 39CE10 0049CC90 00000000 */  nop
-    /* 39CE14 0049CC94 B077090C */  jal        func_0025DEC0
+    /* 39CE14 0049CC94 B077090C */  jal        DettachEntityFromEntity__9CPhysicalFfffb
     /* 39CE18 0049CC98 00000000 */   nop
     /* 39CE1C 0049CC9C 16000010 */  b          .L0049CCF8
     /* 39CE20 0049CCA0 00000000 */   nop
@@ -2355,7 +2355,7 @@ glabel func_0049AB10
     /* 39CE64 0049CCE4 43030146 */  div.s      $f13, $f0, $f1
     /* 39CE68 0049CCE8 00000000 */  nop
     /* 39CE6C 0049CCEC 00000000 */  nop
-    /* 39CE70 0049CCF0 B077090C */  jal        func_0025DEC0
+    /* 39CE70 0049CCF0 B077090C */  jal        DettachEntityFromEntity__9CPhysicalFfffb
     /* 39CE74 0049CCF4 00000000 */   nop
   .L0049CCF8:
     /* 39CE78 0049CCF8 BB020010 */  b          .L0049D7E8
@@ -2411,7 +2411,7 @@ glabel func_0049AB10
     /* 39CF3C 0049CDBC 2D200002 */  daddu      $a0, $s0, $zero
     /* 39CF40 0049CDC0 2D284000 */  daddu      $a1, $v0, $zero
     /* 39CF44 0049CDC4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 39CF48 0049CDC8 DC76090C */  jal        func_0025DB70
+    /* 39CF48 0049CDC8 DC76090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntityP7CVectorP6RtQuat
     /* 39CF4C 0049CDCC 2D380000 */   daddu     $a3, $zero, $zero
     /* 39CF50 0049CDD0 07000010 */  b          .L0049CDF0
     /* 39CF54 0049CDD4 00000000 */   nop
@@ -2475,7 +2475,7 @@ glabel func_0049AB10
     /* 39D030 0049CEB0 43030146 */  div.s      $f13, $f0, $f1
     /* 39D034 0049CEB4 00000000 */  nop
     /* 39D038 0049CEB8 00000000 */  nop
-    /* 39D03C 0049CEBC B077090C */  jal        func_0025DEC0
+    /* 39D03C 0049CEBC B077090C */  jal        DettachEntityFromEntity__9CPhysicalFfffb
     /* 39D040 0049CEC0 00000000 */   nop
     /* 39D044 0049CEC4 16000010 */  b          .L0049CF20
     /* 39D048 0049CEC8 00000000 */   nop
@@ -2499,7 +2499,7 @@ glabel func_0049AB10
     /* 39D08C 0049CF0C 43030146 */  div.s      $f13, $f0, $f1
     /* 39D090 0049CF10 00000000 */  nop
     /* 39D094 0049CF14 00000000 */  nop
-    /* 39D098 0049CF18 B077090C */  jal        func_0025DEC0
+    /* 39D098 0049CF18 B077090C */  jal        DettachEntityFromEntity__9CPhysicalFfffb
     /* 39D09C 0049CF1C 00000000 */   nop
   .L0049CF20:
     /* 39D0A0 0049CF20 31020010 */  b          .L0049D7E8
@@ -2882,7 +2882,7 @@ glabel func_0049AB10
     /* 39D624 0049D4A4 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 39D628 0049D4A8 2D204002 */  daddu      $a0, $s2, $zero
     /* 39D62C 0049D4AC B8E0228C */  lw         $v0, %lo(D_006FE0B8)($at)
-    /* 39D630 0049D4B0 948B050C */  jal        func_00162E50
+    /* 39D630 0049D4B0 948B050C */  jal        GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels
     /* 39D634 0049D4B4 2B880200 */   sltu      $s1, $zero, $v0
     /* 39D638 0049D4B8 2D200002 */  daddu      $a0, $s0, $zero
     /* 39D63C 0049D4BC 2D284000 */  daddu      $a1, $v0, $zero
@@ -2902,7 +2902,7 @@ glabel func_0049AB10
     /* 39D670 0049D4F0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39D674 0049D4F4 2D804000 */  daddu      $s0, $v0, $zero
     /* 39D678 0049D4F8 B4E0318C */  lw         $s1, %lo(D_006FE0B4)($at)
-    /* 39D67C 0049D4FC 948B050C */  jal        func_00162E50
+    /* 39D67C 0049D4FC 948B050C */  jal        GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels
     /* 39D680 0049D500 2D202002 */   daddu     $a0, $s1, $zero
     /* 39D684 0049D504 2D200002 */  daddu      $a0, $s0, $zero
     /* 39D688 0049D508 2D284000 */  daddu      $a1, $v0, $zero

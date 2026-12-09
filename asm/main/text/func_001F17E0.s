@@ -38,11 +38,11 @@ glabel func_001F17E0
     /* F19BC 001F183C 00000000 */  nop
   .L001F1840:
     /* F19C0 001F1840 6B00043C */  lui        $a0, %hi(pPlaybackBuffer__17CVehicleRecording)
-    /* F19C4 001F1844 6B00033C */  lui        $v1, %hi(D_006AA590)
+    /* F19C4 001F1844 6B00033C */  lui        $v1, %hi(PlaybackIndex__17CVehicleRecording)
     /* F19C8 001F1848 6B00053C */  lui        $a1, %hi(PlaybackBufferSize__17CVehicleRecording)
     /* F19CC 001F184C 80401000 */  sll        $t0, $s0, 2
     /* F19D0 001F1850 50A58424 */  addiu      $a0, $a0, %lo(pPlaybackBuffer__17CVehicleRecording)
-    /* F19D4 001F1854 90A56324 */  addiu      $v1, $v1, %lo(D_006AA590)
+    /* F19D4 001F1854 90A56324 */  addiu      $v1, $v1, %lo(PlaybackIndex__17CVehicleRecording)
     /* F19D8 001F1858 D0A5A524 */  addiu      $a1, $a1, %lo(PlaybackBufferSize__17CVehicleRecording)
     /* F19DC 001F185C 21208800 */  addu       $a0, $a0, $t0
     /* F19E0 001F1860 21186800 */  addu       $v1, $v1, $t0
@@ -155,9 +155,9 @@ glabel func_001F17E0
     /* F1B70 001F19F0 00006390 */  lbu        $v1, 0x0($v1)
     /* F1B74 001F19F4 18006010 */  beqz       $v1, .L001F1A58
     /* F1B78 001F19F8 6B00033C */   lui       $v1, %hi(pPlaybackBuffer__17CVehicleRecording)
-    /* F1B7C 001F19FC 6B00023C */  lui        $v0, %hi(D_006AA590)
+    /* F1B7C 001F19FC 6B00023C */  lui        $v0, %hi(PlaybackIndex__17CVehicleRecording)
     /* F1B80 001F1A00 50A56324 */  addiu      $v1, $v1, %lo(pPlaybackBuffer__17CVehicleRecording)
-    /* F1B84 001F1A04 90A54224 */  addiu      $v0, $v0, %lo(D_006AA590)
+    /* F1B84 001F1A04 90A54224 */  addiu      $v0, $v0, %lo(PlaybackIndex__17CVehicleRecording)
     /* F1B88 001F1A08 21206600 */  addu       $a0, $v1, $a2
     /* F1B8C 001F1A0C 0000858C */  lw         $a1, 0x0($a0)
     /* F1B90 001F1A10 21184600 */  addu       $v1, $v0, $a2

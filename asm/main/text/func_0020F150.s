@@ -266,7 +266,7 @@ glabel func_0020F150
     /* 10F69C 0020F51C 18080046 */  adda.s     $f1, $f0
     /* 10F6A0 0020F520 1C200446 */  madd.s     $f0, $f4, $f4
     /* 10F6A4 0020F524 44010046 */  c1         0x144
-    /* 10F6A8 0020F528 FCA180C7 */  lwc1       $f0, %gp_rel(D_006653EC)($gp)
+    /* 10F6A8 0020F528 FCA180C7 */  lwc1       $f0, %gp_rel(BOAT_UNDERWATER_CAM_COLORMAG_LIMIT)($gp)
     /* 10F6AC 0020F52C 36280046 */  c.le.s     $f5, $f0
     /* 10F6B0 0020F530 14000145 */  bc1t       .L0020F584
     /* 10F6B4 0020F534 00000000 */   nop
@@ -274,7 +274,7 @@ glabel func_0020F150
     /* 10F6BC 0020F53C 00000000 */  nop
     /* 10F6C0 0020F540 43010546 */  div.s      $f5, $f0, $f5
     /* 10F6C4 0020F544 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 10F6C8 0020F548 F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
+    /* 10F6C8 0020F548 F8A1888F */  lw         $t0, %gp_rel(BOAT_UNDERWATER_CAM_BLUR)($gp)
     /* 10F6CC 0020F54C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10F6D0 0020F550 02280346 */  mul.s      $f0, $f5, $f3
     /* 10F6D4 0020F554 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
@@ -292,7 +292,7 @@ glabel func_0020F150
   .L0020F584:
     /* 10F704 0020F584 24180046 */  .word      0x46001824                    # cvt.w.s    $f0, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10F708 0020F588 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 10F70C 0020F58C F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
+    /* 10F70C 0020F58C F8A1888F */  lw         $t0, %gp_rel(BOAT_UNDERWATER_CAM_BLUR)($gp)
     /* 10F710 0020F590 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10F714 0020F594 00000544 */  mfc1       $a1, $f0
     /* 10F718 0020F598 24100046 */  .word      0x46001024                    # cvt.w.s    $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS>

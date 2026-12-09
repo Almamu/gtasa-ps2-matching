@@ -181,7 +181,7 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FA68 0031F8E8 83180246 */  div.s      $f2, $f3, $f2
     /* 21FA6C 0031F8EC 00000000 */  nop
     /* 21FA70 0031F8F0 42100146 */  mul.s      $f1, $f2, $f1
-    /* 21FA74 0031F8F4 301A120C */  jal        func_004868C0
+    /* 21FA74 0031F8F4 301A120C */  jal        AddGlass__4Fx_cFR7CVectorR6RwRGBAfi
     /* 21FA78 0031F8F8 00030146 */   add.s     $f12, $f0, $f1
     /* 21FA7C 0031F8FC D240150C */  jal        rand
     /* 21FA80 0031F900 00000000 */   nop
@@ -199,7 +199,7 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FAB0 0031F930 83180246 */  div.s      $f2, $f3, $f2
     /* 21FAB4 0031F934 00000000 */  nop
     /* 21FAB8 0031F938 42100146 */  mul.s      $f1, $f2, $f1
-    /* 21FABC 0031F93C 301A120C */  jal        func_004868C0
+    /* 21FABC 0031F93C 301A120C */  jal        AddGlass__4Fx_cFR7CVectorR6RwRGBAfi
     /* 21FAC0 0031F940 00030146 */   add.s     $f12, $f0, $f1
     /* 21FAC4 0031F944 D240150C */  jal        rand
     /* 21FAC8 0031F948 00000000 */   nop
@@ -217,7 +217,7 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FAF8 0031F978 83180246 */  div.s      $f2, $f3, $f2
     /* 21FAFC 0031F97C 00000000 */  nop
     /* 21FB00 0031F980 42100146 */  mul.s      $f1, $f2, $f1
-    /* 21FB04 0031F984 301A120C */  jal        func_004868C0
+    /* 21FB04 0031F984 301A120C */  jal        AddGlass__4Fx_cFR7CVectorR6RwRGBAfi
     /* 21FB08 0031F988 00030146 */   add.s     $f12, $f0, $f1
     /* 21FB0C 0031F98C D240150C */  jal        rand
     /* 21FB10 0031F990 00000000 */   nop
@@ -235,7 +235,7 @@ glabel Update__17CFallingGlassPaneFv
     /* 21FB40 0031F9C0 83180246 */  div.s      $f2, $f3, $f2
     /* 21FB44 0031F9C4 00000000 */  nop
     /* 21FB48 0031F9C8 42100146 */  mul.s      $f1, $f2, $f1
-    /* 21FB4C 0031F9CC 301A120C */  jal        func_004868C0
+    /* 21FB4C 0031F9CC 301A120C */  jal        AddGlass__4Fx_cFR7CVectorR6RwRGBAfi
     /* 21FB50 0031F9D0 00030146 */   add.s     $f12, $f0, $f1
   .L0031F9D4:
     /* 21FB54 0031F9D4 3000BFDF */  ld         $ra, 0x30($sp)

@@ -395,7 +395,7 @@ glabel func_001D5440
     /* D5B70 001D59F0 F8038DC6 */  lwc1       $f13, 0x3F8($s4)
     /* D5B74 001D59F4 2D480002 */  daddu      $t1, $s0, $zero
     /* D5B78 001D59F8 2D208002 */  daddu      $a0, $s4, $zero
-    /* D5B7C 001D59FC E861070C */  jal        func_001D87A0
+    /* D5B7C 001D59FC E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D5B80 001D5A00 2D280000 */   daddu     $a1, $zero, $zero
     /* D5B84 001D5A04 8A030010 */  b          .L001D6830
     /* D5B88 001D5A08 00000000 */   nop
@@ -840,7 +840,7 @@ glabel func_001D5440
     /* D61FC 001D607C 745E070C */  jal        func_001D79D0
     /* D6200 001D6080 020B0046 */   mul.s     $f12, $f1, $f0
     /* D6204 001D6084 AC038586 */  lh         $a1, 0x3AC($s4)
-    /* D6208 001D6088 F45D070C */  jal        func_001D77D0
+    /* D6208 001D6088 F45D070C */  jal        FindPercDependingOnDistToLink__8CCarCtrlFP8CVehicle12CLinkAddress
     /* D620C 001D608C 2D208002 */   daddu     $a0, $s4, $zero
     /* D6210 001D6090 AE038986 */  lh         $t1, 0x3AE($s4)
     /* D6214 001D6094 3C01AA27 */  addiu      $t2, $sp, 0x13C
@@ -981,7 +981,7 @@ glabel func_001D5440
     /* D642C 001D62AC 00000000 */  nop
   .L001D62B0:
     /* D6430 001D62B0 AC038586 */  lh         $a1, 0x3AC($s4)
-    /* D6434 001D62B4 F45D070C */  jal        func_001D77D0
+    /* D6434 001D62B4 F45D070C */  jal        FindPercDependingOnDistToLink__8CCarCtrlFP8CVehicle12CLinkAddress
     /* D6438 001D62B8 2D208002 */   daddu     $a0, $s4, $zero
     /* D643C 001D62BC AE038686 */  lh         $a2, 0x3AE($s4)
     /* D6440 001D62C0 0040033C */  lui        $v1, (0x40000000 >> 16)

@@ -7,6 +7,6 @@
 nonmatching D_00660058
 
 dlabel D_00660058
-    /* 5601D8 00660058 90DF4200 */ .word func_0042DF90
+    /* 5601D8 00660058 90DF4200 */ .word __dt__21CTaskComplexLeaveBoatFv
     /* 5601DC 0066005C 603A4300 */ .word func_00433A60
 enddlabel D_00660058

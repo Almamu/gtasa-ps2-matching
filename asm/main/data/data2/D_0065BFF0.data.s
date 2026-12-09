@@ -21,7 +21,7 @@ dlabel D_0065BFF0
     /* 55C19C 0065C01C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55C1A0 0065C020 70181B00 */ .word func_001B1870
     /* 55C1A4 0065C024 40E52400 */ .word func_0024E540
-    /* 55C1A8 0065C028 E0F52400 */ .word func_0024F5E0
+    /* 55C1A8 0065C028 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C1AC 0065C02C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C1B0 0065C030 60561B00 */ .word Teleport__7CObjectF7CVectorUc
     /* 55C1B4 0065C034 302E1B00 */ .word func_001B2E30

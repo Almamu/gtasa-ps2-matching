@@ -850,7 +850,7 @@ glabel func_001B6C20
     /* B79B4 001B7834 01006330 */  andi       $v1, $v1, 0x1
     /* B79B8 001B7838 DD0E6010 */  beqz       $v1, .L001BB3B0
     /* B79BC 001B783C 2D200002 */   daddu     $a0, $s0, $zero
-    /* B79C0 001B7840 2CF7060C */  jal        func_001BDCB0
+    /* B79C0 001B7840 2CF7060C */  jal        MellowOutChaseSpeed__6CCarAIFP8CVehicle
     /* B79C4 001B7844 00000000 */   nop
     /* B79C8 001B7848 30040392 */  lbu        $v1, 0x430($s0)
     /* B79CC 001B784C 01006330 */  andi       $v1, $v1, 0x1
@@ -1513,7 +1513,7 @@ glabel func_001B6C20
     /* B8324 001B81A4 01006330 */  andi       $v1, $v1, 0x1
     /* B8328 001B81A8 810C6010 */  beqz       $v1, .L001BB3B0
     /* B832C 001B81AC 2D200002 */   daddu     $a0, $s0, $zero
-    /* B8330 001B81B0 2CF7060C */  jal        func_001BDCB0
+    /* B8330 001B81B0 2CF7060C */  jal        MellowOutChaseSpeed__6CCarAIFP8CVehicle
     /* B8334 001B81B4 00000000 */   nop
     /* B8338 001B81B8 30040392 */  lbu        $v1, 0x430($s0)
     /* B833C 001B81BC 01006330 */  andi       $v1, $v1, 0x1
@@ -4362,7 +4362,7 @@ glabel func_001B6C20
     /* BAA4C 001BA8CC 01006330 */  andi       $v1, $v1, 0x1
     /* BAA50 001BA8D0 03006010 */  beqz       $v1, .L001BA8E0
     /* BAA54 001BA8D4 2D200002 */   daddu     $a0, $s0, $zero
-    /* BAA58 001BA8D8 2CF7060C */  jal        func_001BDCB0
+    /* BAA58 001BA8D8 2CF7060C */  jal        MellowOutChaseSpeed__6CCarAIFP8CVehicle
     /* BAA5C 001BA8DC 00000000 */   nop
   .L001BA8E0:
     /* BAA60 001BA8E0 30040392 */  lbu        $v1, 0x430($s0)
@@ -5899,7 +5899,7 @@ glabel func_001B6C20
     /* BBFFC 001BBE7C 00000000 */  nop
     /* BC000 001BBE80 F9FF0045 */  bc1f       .L001BBE68
     /* BC004 001BBE84 00000000 */   nop
-    /* BC008 001BBE88 684D070C */  jal        func_001D35A0
+    /* BC008 001BBE88 684D070C */  jal        FindMaxSteerAngle__8CCarCtrlFP8CVehicle
     /* BC00C 001BBE8C 2D200002 */   daddu     $a0, $s0, $zero
     /* BC010 001BBE90 47000046 */  neg.s      $f1, $f0
     /* BC014 001BBE94 34A00146 */  c.lt.s     $f20, $f1

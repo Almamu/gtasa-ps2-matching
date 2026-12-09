@@ -59,7 +59,7 @@ glabel func_00113120
     /* 13358 001131D8 DC160D0C */  jal        RwTextureRead
     /* 1335C 001131DC 2D280000 */   daddu     $a1, $zero, $zero
     /* 13360 001131E0 5F00043C */  lui        $a0, %hi(D_005F7848)
-    /* 13364 001131E4 2C0182AF */  sw         $v0, %gp_rel(D_0066B31C)($gp)
+    /* 13364 001131E4 2C0182AF */  sw         $v0, %gp_rel(gpShadowHeadLightsTex2)($gp)
     /* 13368 001131E8 48788424 */  addiu      $a0, $a0, %lo(D_005F7848)
     /* 1336C 001131EC DC160D0C */  jal        RwTextureRead
     /* 13370 001131F0 2D280000 */   daddu     $a1, $zero, $zero

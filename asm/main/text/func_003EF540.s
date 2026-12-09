@@ -445,7 +445,7 @@ glabel func_003EF540
     /* 2EFCC8 003EFB48 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFCCC 003EFB4C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFCD0 003EFB50 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFCD4 003EFB54 44E90F0C */  jal        func_003FA510
+    /* 2EFCD4 003EFB54 44E90F0C */  jal        ComputeWaterCannonResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFCD8 003EFB58 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFCDC 003EFB5C A8000010 */  b          .L003EFE00
     /* 2EFCE0 003EFB60 00000000 */   nop

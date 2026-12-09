@@ -37,14 +37,14 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 1784AC 0027832C 000042E4 */  swc1       $f2, 0x0($v0)
     /* 1784B0 00278330 2D204000 */  daddu      $a0, $v0, $zero
     /* 1784B4 00278334 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 1784B8 00278338 F8EB090C */  jal        func_0027AFE0
+    /* 1784B8 00278338 F8EB090C */  jal        FindTimeCycleBox__10CTimeCycleF7CVectorPP13CTimeCycleBoxPfbbP13CTimeCycleBox
     /* 1784BC 0027833C 080040E4 */   swc1      $f0, 0x8($v0)
     /* 1784C0 00278340 800CA427 */  addiu      $a0, $sp, 0xC80
     /* 1784C4 00278344 700CA527 */  addiu      $a1, $sp, 0xC70
     /* 1784C8 00278348 780CA627 */  addiu      $a2, $sp, 0xC78
     /* 1784CC 0027834C 2D380000 */  daddu      $a3, $zero, $zero
     /* 1784D0 00278350 01000824 */  addiu      $t0, $zero, 0x1
-    /* 1784D4 00278354 F8EB090C */  jal        func_0027AFE0
+    /* 1784D4 00278354 F8EB090C */  jal        FindTimeCycleBox__10CTimeCycleF7CVectorPP13CTimeCycleBoxPfbbP13CTimeCycleBox
     /* 1784D8 00278358 2D480000 */   daddu     $t1, $zero, $zero
     /* 1784DC 0027835C 700CA98F */  lw         $t1, 0xC70($sp)
     /* 1784E0 00278360 1B002011 */  beqz       $t1, .L002783D0
@@ -52,7 +52,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 1784E8 00278368 740CA527 */  addiu      $a1, $sp, 0xC74
     /* 1784EC 0027836C 7C0CA627 */  addiu      $a2, $sp, 0xC7C
     /* 1784F0 00278370 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1784F4 00278374 F8EB090C */  jal        func_0027AFE0
+    /* 1784F4 00278374 F8EB090C */  jal        FindTimeCycleBox__10CTimeCycleF7CVectorPP13CTimeCycleBoxPfbbP13CTimeCycleBox
     /* 1784F8 00278378 01000824 */   addiu     $t0, $zero, 0x1
     /* 1784FC 0027837C 740CA38F */  lw         $v1, 0xC74($sp)
     /* 178500 00278380 15006010 */  beqz       $v1, .L002783D8
@@ -84,7 +84,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178560 002783E0 9C0CA627 */  addiu      $a2, $sp, 0xC9C
     /* 178564 002783E4 2D380000 */  daddu      $a3, $zero, $zero
     /* 178568 002783E8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 17856C 002783EC F8EB090C */  jal        func_0027AFE0
+    /* 17856C 002783EC F8EB090C */  jal        FindTimeCycleBox__10CTimeCycleF7CVectorPP13CTimeCycleBoxPfbbP13CTimeCycleBox
     /* 178570 002783F0 2D480000 */   daddu     $t1, $zero, $zero
     /* 178574 002783F4 C4068293 */  lbu        $v0, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
     /* 178578 002783F8 C0068493 */  lbu        $a0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
@@ -789,14 +789,14 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178F70 00278DF0 440080E6 */  swc1       $f0, 0x44($s4)
     /* 178F74 00278DF4 00000000 */  nop
   .L00278DF8:
-    /* 178F78 00278DF8 F408848F */  lw         $a0, %gp_rel(D_0066BAE4)($gp)
+    /* 178F78 00278DF8 F408848F */  lw         $a0, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 178F7C 00278DFC BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 178F80 00278E00 C0068393 */  lbu        $v1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 178F84 00278E04 C4068297 */  lhu        $v0, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
     /* 178F88 00278E08 01008424 */  addiu      $a0, $a0, 0x1
     /* 178F8C 00278E0C 0F008630 */  andi       $a2, $a0, 0xF
     /* 178F90 00278E10 00210500 */  sll        $a0, $a1, 4
-    /* 178F94 00278E14 F40886AF */  sw         $a2, %gp_rel(D_0066BAE4)($gp)
+    /* 178F94 00278E14 F40886AF */  sw         $a2, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 178F98 00278E18 23208500 */  subu       $a0, $a0, $a1
     /* 178F9C 00278E1C 80200400 */  sll        $a0, $a0, 2
     /* 178FA0 00278E20 21186400 */  addu       $v1, $v1, $a0
@@ -833,13 +833,13 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 179014 00278E94 9AEC140C */  jal        sinf
     /* 179018 00278E98 810D0046 */   sub.s     $f22, $f1, $f0
     /* 17901C 00278E9C 333F023C */  lui        $v0, (0x3F333333 >> 16)
-    /* 179020 00278EA0 7100043C */  lui        $a0, %hi(D_00709480)
+    /* 179020 00278EA0 7100043C */  lui        $a0, %hi(m_VectorToSun__10CTimeCycle)
     /* 179024 00278EA4 33334334 */  ori        $v1, $v0, (0x3F333333 & 0xFFFF)
-    /* 179028 00278EA8 80948424 */  addiu      $a0, $a0, %lo(D_00709480)
+    /* 179028 00278EA8 80948424 */  addiu      $a0, $a0, %lo(m_VectorToSun__10CTimeCycle)
     /* 17902C 00278EAC 00088344 */  mtc1       $v1, $f1
     /* 179030 00278EB0 33BF023C */  lui        $v0, (0xBF333333 >> 16)
     /* 179034 00278EB4 33334234 */  ori        $v0, $v0, (0xBF333333 & 0xFFFF)
-    /* 179038 00278EB8 F408838F */  lw         $v1, %gp_rel(D_0066BAE4)($gp)
+    /* 179038 00278EB8 F408838F */  lw         $v1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17903C 00278EBC 00080046 */  add.s      $f0, $f1, $f0
     /* 179040 00278EC0 640CA2AF */  sw         $v0, 0xC64($sp)
     /* 179044 00278EC4 600CA0E7 */  swc1       $f0, 0xC60($sp)
@@ -854,7 +854,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 179068 00278EE8 040040E4 */  swc1       $f0, 0x4($v0)
     /* 17906C 00278EEC 680CA0C7 */  lwc1       $f0, 0xC68($sp)
     /* 179070 00278EF0 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 179074 00278EF4 F408838F */  lw         $v1, %gp_rel(D_0066BAE4)($gp)
+    /* 179074 00278EF4 F408838F */  lw         $v1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 179078 00278EF8 40100300 */  sll        $v0, $v1, 1
     /* 17907C 00278EFC 21104300 */  addu       $v0, $v0, $v1
     /* 179080 00278F00 80100200 */  sll        $v0, $v0, 2
@@ -2115,7 +2115,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A330 0027A1B0 A8DC090C */  jal        func_002772A0
     /* 17A334 0027A1B4 0003A627 */   addiu     $a2, $sp, 0x300
   .L0027A1B8:
-    /* 17A338 0027A1B8 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 17A338 0027A1B8 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17A33C 0027A1BC 00008044 */  mtc1       $zero, $f0
     /* 17A340 0027A1C0 00000000 */  nop
     /* 17A344 0027A1C4 36080046 */  c.le.s     $f1, $f0
@@ -2171,11 +2171,11 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A40C 0027A28C 24482801 */  and        $t1, $t1, $t0
     /* 17A410 0027A290 00108944 */  mtc1       $t1, $f2
     /* 17A414 0027A294 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 17A418 0027A298 600C80C7 */  lwc1       $f0, %gp_rel(D_0066BE50)($gp)
+    /* 17A418 0027A298 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17A41C 0027A29C 2D208002 */  daddu      $a0, $s4, $zero
     /* 17A420 0027A2A0 00088244 */  mtc1       $v0, $f1
     /* 17A424 0027A2A4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 17A428 0027A2A8 600C8DC7 */  lwc1       $f13, %gp_rel(D_0066BE50)($gp)
+    /* 17A428 0027A2A8 600C8DC7 */  lwc1       $f13, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17A42C 0027A2AC 2001A627 */  addiu      $a2, $sp, 0x120
     /* 17A430 0027A2B0 3401A2E7 */  swc1       $f2, 0x134($sp)
     /* 17A434 0027A2B4 2D380000 */  daddu      $a3, $zero, $zero
@@ -2375,23 +2375,23 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A724 0027A5A4 24482801 */  and        $t1, $t1, $t0
     /* 17A728 0027A5A8 00008944 */  mtc1       $t1, $f0
     /* 17A72C 0027A5AC 7100043C */  lui        $a0, %hi(D_00709540)
-    /* 17A730 0027A5B0 71000E3C */  lui        $t6, %hi(D_00709480)
+    /* 17A730 0027A5B0 71000E3C */  lui        $t6, %hi(m_VectorToSun__10CTimeCycle)
     /* 17A734 0027A5B4 7100063C */  lui        $a2, %hi(D_00709580)
     /* 17A738 0027A5B8 140080E6 */  swc1       $f0, 0x14($s4)
     /* 17A73C 0027A5BC 7100093C */  lui        $t1, %hi(D_00709640)
-    /* 17A740 0027A5C0 F408908F */  lw         $s0, %gp_rel(D_0066BAE4)($gp)
+    /* 17A740 0027A5C0 F408908F */  lw         $s0, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A744 0027A5C4 7100073C */  lui        $a3, %hi(D_007095C0)
-    /* 17A748 0027A5C8 F408858F */  lw         $a1, %gp_rel(D_0066BAE4)($gp)
+    /* 17A748 0027A5C8 F408858F */  lw         $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A74C 0027A5CC 7100083C */  lui        $t0, %hi(D_00709600)
-    /* 17A750 0027A5D0 F4088A8F */  lw         $t2, %gp_rel(D_0066BAE4)($gp)
+    /* 17A750 0027A5D0 F4088A8F */  lw         $t2, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A754 0027A5D4 7100023C */  lui        $v0, %hi(D_00709680)
-    /* 17A758 0027A5D8 F4088D8F */  lw         $t5, %gp_rel(D_0066BAE4)($gp)
+    /* 17A758 0027A5D8 F4088D8F */  lw         $t5, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A75C 0027A5DC 40958424 */  addiu      $a0, $a0, %lo(D_00709540)
-    /* 17A760 0027A5E0 F4088C8F */  lw         $t4, %gp_rel(D_0066BAE4)($gp)
+    /* 17A760 0027A5E0 F4088C8F */  lw         $t4, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A764 0027A5E4 40962925 */  addiu      $t1, $t1, %lo(D_00709640)
-    /* 17A768 0027A5E8 F4088B8F */  lw         $t3, %gp_rel(D_0066BAE4)($gp)
-    /* 17A76C 0027A5EC 8094CE25 */  addiu      $t6, $t6, %lo(D_00709480)
-    /* 17A770 0027A5F0 F408838F */  lw         $v1, %gp_rel(D_0066BAE4)($gp)
+    /* 17A768 0027A5E8 F4088B8F */  lw         $t3, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
+    /* 17A76C 0027A5EC 8094CE25 */  addiu      $t6, $t6, %lo(m_VectorToSun__10CTimeCycle)
+    /* 17A770 0027A5F0 F408838F */  lw         $v1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A774 0027A5F4 40781000 */  sll        $t7, $s0, 1
     /* 17A778 0027A5F8 80280500 */  sll        $a1, $a1, 2
     /* 17A77C 0027A5FC 2178F001 */  addu       $t7, $t7, $s0
@@ -2558,9 +2558,9 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A9D4 0027A854 FFFF6330 */  andi       $v1, $v1, 0xFFFF
     /* 17A9D8 0027A858 FFFF6430 */  andi       $a0, $v1, 0xFFFF
     /* 17A9DC 0027A85C 00080344 */  mfc1       $v1, $f1
-    /* 17A9E0 0027A860 600C80C7 */  lwc1       $f0, %gp_rel(D_0066BE50)($gp)
+    /* 17A9E0 0027A860 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17A9E4 0027A864 00088244 */  mtc1       $v0, $f1
-    /* 17A9E8 0027A868 600C82C7 */  lwc1       $f2, %gp_rel(D_0066BE50)($gp)
+    /* 17A9E8 0027A868 600C82C7 */  lwc1       $f2, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17A9EC 0027A86C FF006230 */  andi       $v0, $v1, 0xFF
     /* 17A9F0 0027A870 FF004230 */  andi       $v0, $v0, 0xFF
     /* 17A9F4 0027A874 0C0982A3 */  sb         $v0, %gp_rel(D_0066BAFC)($gp)
@@ -2595,10 +2595,10 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AA68 0027A8E8 FFFF8430 */  andi       $a0, $a0, 0xFFFF
     /* 17AA6C 0027A8EC FFFF8430 */  andi       $a0, $a0, 0xFFFF
     /* 17AA70 0027A8F0 00080244 */  mfc1       $v0, $f1
-    /* 17AA74 0027A8F4 600C80C7 */  lwc1       $f0, %gp_rel(D_0066BE50)($gp)
+    /* 17AA74 0027A8F4 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17AA78 0027A8F8 00088344 */  mtc1       $v1, $f1
     /* 17AA7C 0027A8FC FF004230 */  andi       $v0, $v0, 0xFF
-    /* 17AA80 0027A900 600C82C7 */  lwc1       $f2, %gp_rel(D_0066BE50)($gp)
+    /* 17AA80 0027A900 600C82C7 */  lwc1       $f2, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17AA84 0027A904 0C0982A3 */  sb         $v0, %gp_rel(D_0066BAFC)($gp)
     /* 17AA88 0027A908 41080046 */  sub.s      $f1, $f1, $f0
     /* 17AA8C 0027A90C 00008544 */  mtc1       $a1, $f0
@@ -2627,10 +2627,10 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AAE8 0027A968 FFFF8430 */  andi       $a0, $a0, 0xFFFF
     /* 17AAEC 0027A96C FFFF8430 */  andi       $a0, $a0, 0xFFFF
     /* 17AAF0 0027A970 00080244 */  mfc1       $v0, $f1
-    /* 17AAF4 0027A974 600C80C7 */  lwc1       $f0, %gp_rel(D_0066BE50)($gp)
+    /* 17AAF4 0027A974 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17AAF8 0027A978 00088344 */  mtc1       $v1, $f1
     /* 17AAFC 0027A97C FF004230 */  andi       $v0, $v0, 0xFF
-    /* 17AB00 0027A980 600C82C7 */  lwc1       $f2, %gp_rel(D_0066BE50)($gp)
+    /* 17AB00 0027A980 600C82C7 */  lwc1       $f2, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17AB04 0027A984 0D0982A3 */  sb         $v0, %gp_rel(D_0066BAFD)($gp)
     /* 17AB08 0027A988 41080046 */  sub.s      $f1, $f1, $f0
     /* 17AB0C 0027A98C 00008544 */  mtc1       $a1, $f0

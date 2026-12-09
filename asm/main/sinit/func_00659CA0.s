@@ -36,9 +36,9 @@ glabel func_00659CA0
     /* 559E7C 00659CFC 38000724 */  addiu      $a3, $zero, 0x38
     /* 559E80 00659D00 1859150C */  jal        __construct_array
     /* 559E84 00659D04 20000824 */   addiu     $t0, $zero, 0x20
-    /* 559E88 00659D08 8100043C */  lui        $a0, %hi(D_00817E00)
+    /* 559E88 00659D08 8100043C */  lui        $a0, %hi(aShinyTexts__11CShinyTexts)
     /* 559E8C 00659D0C 3000053C */  lui        $a1, %hi(func_002FB190)
-    /* 559E90 00659D10 007E8424 */  addiu      $a0, $a0, %lo(D_00817E00)
+    /* 559E90 00659D10 007E8424 */  addiu      $a0, $a0, %lo(aShinyTexts__11CShinyTexts)
     /* 559E94 00659D14 90B1A524 */  addiu      $a1, $a1, %lo(func_002FB190)
     /* 559E98 00659D18 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E9C 00659D1C 58000724 */  addiu      $a3, $zero, 0x58

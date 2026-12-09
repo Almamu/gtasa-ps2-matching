@@ -16,7 +16,7 @@ dlabel __vt__24CTaskSimpleGoToPointFine
     /* 562AF8 00662978 60884E00 */ .word func_004E8860
     /* 562AFC 0066297C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562B00 00662980 40124E00 */ .word MakeAbortable__24CTaskSimpleGoToPointFineFP4CPediPC6CEvent
-    /* 562B04 00662984 F0124E00 */ .word func_004E12F0
+    /* 562B04 00662984 F0124E00 */ .word ProcessPed__24CTaskSimpleGoToPointFineFP4CPed
     /* 562B08 00662988 B0FA1F00 */ .word func_001FFAB0
     /* 562B0C 0066298C 00000000 */ .word 0x00000000
 enddlabel __vt__24CTaskSimpleGoToPointFine

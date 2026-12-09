@@ -164,9 +164,9 @@ glabel func_0059BF00
     /* 49C2B0 0059C130 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 49C2B4 0059C134 60000424 */   addiu     $a0, $zero, 0x60
     /* 49C2B8 0059C138 0D004010 */  beqz       $v0, .L0059C170
-    /* 49C2BC 0059C13C 6500013C */   lui       $at, %hi(D_00651340)
+    /* 49C2BC 0059C13C 6500013C */   lui       $at, %hi(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)
     /* 49C2C0 0059C140 01000724 */  addiu      $a3, $zero, 0x1
-    /* 49C2C4 0059C144 40132DC4 */  lwc1       $f13, %lo(D_00651340)($at)
+    /* 49C2C4 0059C144 40132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)($at)
     /* 49C2C8 0059C148 2D282002 */  daddu      $a1, $s1, $zero
     /* 49C2CC 0059C14C 06A30046 */  mov.s      $f12, $f20
     /* 49C2D0 0059C150 2D400002 */  daddu      $t0, $s0, $zero
@@ -684,11 +684,11 @@ glabel func_0059BF00
     /* 49CA1C 0059C89C 049D80C7 */  lwc1       $f0, %gp_rel(D_00664EF4)($gp)
     /* 49CA20 0059C8A0 02080046 */  mul.s      $f0, $f1, $f0
     /* 49CA24 0059C8A4 04000010 */  b          .L0059C8B8
-    /* 49CA28 0059C8A8 009D80E7 */   swc1      $f0, %gp_rel(D_00664EF0)($gp)
+    /* 49CA28 0059C8A8 009D80E7 */   swc1      $f0, %gp_rel(ms_fRailTrackResistance__8CVehicle)($gp)
     /* 49CA2C 0059C8AC 00000000 */  nop
   .L0059C8B0:
     /* 49CA30 0059C8B0 049D80C7 */  lwc1       $f0, %gp_rel(D_00664EF4)($gp)
-    /* 49CA34 0059C8B4 009D80E7 */  swc1       $f0, %gp_rel(D_00664EF0)($gp)
+    /* 49CA34 0059C8B4 009D80E7 */  swc1       $f0, %gp_rel(ms_fRailTrackResistance__8CVehicle)($gp)
   .L0059C8B8:
     /* 49CA38 0059C8B8 31000010 */  b          .L0059C980
     /* 49CA3C 0059C8BC 2D100000 */   daddu     $v0, $zero, $zero

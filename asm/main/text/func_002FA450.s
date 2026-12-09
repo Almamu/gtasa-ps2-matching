@@ -32,9 +32,9 @@ glabel func_002FA450
     /* 1FA61C 002FA49C 3C00A527 */  addiu      $a1, $sp, 0x3C
     /* 1FA620 002FA4A0 0000A0E4 */  swc1       $f0, 0x0($a1)
     /* 1FA624 002FA4A4 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 1FA628 002FA4A8 64F60C0C */  jal        func_0033D990
+    /* 1FA628 002FA4A8 64F60C0C */  jal        RwCameraClear
     /* 1FA62C 002FA4AC 03000624 */   addiu     $a2, $zero, 0x3
-    /* 1FA630 002FA4B0 0C6D0E0C */  jal        func_0039B430
+    /* 1FA630 002FA4B0 0C6D0E0C */  jal        RsCameraBeginUpdate__FP8RwCamera
     /* 1FA634 002FA4B4 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 1FA638 002FA4B8 11004010 */  beqz       $v0, .L002FA500
     /* 1FA63C 002FA4BC 00000000 */   nop

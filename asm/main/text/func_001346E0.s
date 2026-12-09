@@ -352,7 +352,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 34D4C 00134BCC 6404A1E7 */  swc1       $f1, 0x464($sp)
     /* 34D50 00134BD0 6804A0E7 */  swc1       $f0, 0x468($sp)
     /* 34D54 00134BD4 080035C6 */  lwc1       $f21, 0x8($s1)
-    /* 34D58 00134BD8 50FC040C */  jal        func_0013F140
+    /* 34D58 00134BD8 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* 34D5C 00134BDC 2D280002 */   daddu     $a1, $s0, $zero
     /* 34D60 00134BE0 9004A5C7 */  lwc1       $f5, 0x490($sp)
     /* 34D64 00134BE4 42AD0046 */  mul.s      $f21, $f21, $f0
@@ -1119,7 +1119,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 358B8 00135738 02080046 */  mul.s      $f0, $f1, $f0
     /* 358BC 0013573C 00000246 */  add.s      $f0, $f0, $f2
     /* 358C0 00135740 44050046 */  c1         0x544
-    /* 358C4 00135744 50FC040C */  jal        func_0013F140
+    /* 358C4 00135744 50FC040C */  jal        TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
     /* 358C8 00135748 2D280002 */   daddu     $a1, $s0, $zero
     /* 358CC 0013574C 02001446 */  mul.s      $f0, $f0, $f20
     /* 358D0 00135750 36A80046 */  c.le.s     $f21, $f0
@@ -1727,7 +1727,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
   .L00136020:
     /* 361A0 00136020 8400043C */  lui        $a0, %hi(g_fx)
     /* 361A4 00136024 E003A527 */  addiu      $a1, $sp, 0x3E0
-    /* 361A8 00136028 3C23120C */  jal        func_00488CF0
+    /* 361A8 00136028 3C23120C */  jal        TriggerBulletSplash__4Fx_cFR7CVector
     /* 361AC 0013602C 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 361B0 00136030 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 361B4 00136034 2D280000 */  daddu      $a1, $zero, $zero
@@ -1821,9 +1821,9 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 362F8 00136178 04000426 */   addiu     $a0, $s0, 0x4
   .L0013617C:
     /* 362FC 0013617C 1400068E */  lw         $a2, 0x14($s0)
-    /* 36300 00136180 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 36300 00136180 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 36304 00136184 6900053C */  lui        $a1, %hi(D_00688320)
-    /* 36308 00136188 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 36308 00136188 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3630C 0013618C 2D384002 */  daddu      $a3, $s2, $zero
     /* 36310 00136190 2001A427 */  addiu      $a0, $sp, 0x120
     /* 36314 00136194 2083A524 */  addiu      $a1, $a1, %lo(D_00688320)
@@ -1866,9 +1866,9 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 36398 00136218 00000000 */   nop
     /* 3639C 0013621C 9C04A68F */  lw         $a2, 0x49C($sp)
     /* 363A0 00136220 40181200 */  sll        $v1, $s2, 1
-    /* 363A4 00136224 7200023C */  lui        $v0, %hi(D_00727680)
+    /* 363A4 00136224 7200023C */  lui        $v0, %hi(m_aTempColPts__6CWorld)
     /* 363A8 00136228 21187200 */  addu       $v1, $v1, $s2
-    /* 363AC 0013622C 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 363AC 0013622C 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 363B0 00136230 00190300 */  sll        $v1, $v1, 4
     /* 363B4 00136234 21404300 */  addu       $t0, $v0, $v1
     /* 363B8 00136238 23501000 */  negu       $t2, $s0
@@ -1882,9 +1882,9 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
   .L00136258:
     /* 363D8 00136258 9C04A68F */  lw         $a2, 0x49C($sp)
     /* 363DC 0013625C 40181200 */  sll        $v1, $s2, 1
-    /* 363E0 00136260 7200023C */  lui        $v0, %hi(D_00727680)
+    /* 363E0 00136260 7200023C */  lui        $v0, %hi(m_aTempColPts__6CWorld)
     /* 363E4 00136264 21187200 */  addu       $v1, $v1, $s2
-    /* 363E8 00136268 80764224 */  addiu      $v0, $v0, %lo(D_00727680)
+    /* 363E8 00136268 80764224 */  addiu      $v0, $v0, %lo(m_aTempColPts__6CWorld)
     /* 363EC 0013626C 00190300 */  sll        $v1, $v1, 4
     /* 363F0 00136270 21404300 */  addu       $t0, $v0, $v1
     /* 363F4 00136274 2D208002 */  daddu      $a0, $s4, $zero

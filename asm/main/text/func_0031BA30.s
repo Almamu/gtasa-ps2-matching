@@ -996,7 +996,7 @@ glabel func_0031BA30
     /* 21C9F0 0031C870 3003A527 */   addiu     $a1, $sp, 0x330
     /* 21C9F4 0031C874 500A848E */  lw         $a0, 0xA50($s4)
     /* 21C9F8 0031C878 01000524 */  addiu      $a1, $zero, 0x1
-    /* 21C9FC 0031C87C FC560F0C */  jal        func_003D5BF0
+    /* 21C9FC 0031C87C FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 21CA00 0031C880 06A30046 */   mov.s     $f12, $f20
     /* 21CA04 0031C884 8001A427 */  addiu      $a0, $sp, 0x180
     /* 21CA08 0031C888 E83A040C */  jal        __dt__7CMatrixFv
@@ -1023,7 +1023,7 @@ glabel func_0031BA30
     /* 21CA58 0031C8D8 2003A527 */   addiu     $a1, $sp, 0x320
     /* 21CA5C 0031C8DC 540A848E */  lw         $a0, 0xA54($s4)
     /* 21CA60 0031C8E0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 21CA64 0031C8E4 FC560F0C */  jal        func_003D5BF0
+    /* 21CA64 0031C8E4 FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 21CA68 0031C8E8 06A30046 */   mov.s     $f12, $f20
     /* 21CA6C 0031C8EC 4001A427 */  addiu      $a0, $sp, 0x140
     /* 21CA70 0031C8F0 E83A040C */  jal        __dt__7CMatrixFv
@@ -1050,7 +1050,7 @@ glabel func_0031BA30
     /* 21CAC0 0031C940 1003A527 */   addiu     $a1, $sp, 0x310
     /* 21CAC4 0031C944 580A848E */  lw         $a0, 0xA58($s4)
     /* 21CAC8 0031C948 01000524 */  addiu      $a1, $zero, 0x1
-    /* 21CACC 0031C94C FC560F0C */  jal        func_003D5BF0
+    /* 21CACC 0031C94C FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 21CAD0 0031C950 06A30046 */   mov.s     $f12, $f20
     /* 21CAD4 0031C954 0001A427 */  addiu      $a0, $sp, 0x100
     /* 21CAD8 0031C958 E83A040C */  jal        __dt__7CMatrixFv
@@ -1077,7 +1077,7 @@ glabel func_0031BA30
     /* 21CB28 0031C9A8 0003A527 */   addiu     $a1, $sp, 0x300
     /* 21CB2C 0031C9AC 5C0A848E */  lw         $a0, 0xA5C($s4)
     /* 21CB30 0031C9B0 06A30046 */  mov.s      $f12, $f20
-    /* 21CB34 0031C9B4 FC560F0C */  jal        func_003D5BF0
+    /* 21CB34 0031C9B4 FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 21CB38 0031C9B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 21CB3C 0031C9BC C000A427 */  addiu      $a0, $sp, 0xC0
     /* 21CB40 0031C9C0 E83A040C */  jal        __dt__7CMatrixFv

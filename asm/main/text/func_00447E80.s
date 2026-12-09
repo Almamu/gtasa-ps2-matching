@@ -49,7 +49,7 @@ glabel func_00447E80
     /* 34808C 00447F0C 1000C210 */  beq        $a2, $v0, .L00447F50
     /* 348090 00447F10 00000000 */   nop
     /* 348094 00447F14 0800678E */  lw         $a3, 0x8($s3)
-    /* 348098 00447F18 7407110C */  jal        func_00441DD0
+    /* 348098 00447F18 7407110C */  jal        IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask
     /* 34809C 00447F1C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3480A0 00447F20 0B004010 */  beqz       $v0, .L00447F50
     /* 3480A4 00447F24 00000000 */   nop

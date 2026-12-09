@@ -22,5 +22,5 @@ dlabel __vt__24CTaskComplexDriveToPoint
     /* 55FF90 0065FE10 C0164300 */ .word func_004316C0
     /* 55FF94 0065FE14 901F4300 */ .word func_00431F90
     /* 55FF98 0065FE18 401F4300 */ .word CreateSubTaskCannotGetInCar__24CTaskComplexDriveToPointCFP4CPed
-    /* 55FF9C 0065FE1C 40204300 */ .word func_00432040
+    /* 55FF9C 0065FE1C 40204300 */ .word Drive__24CTaskComplexDriveToPointFP4CPed
 enddlabel __vt__24CTaskComplexDriveToPoint

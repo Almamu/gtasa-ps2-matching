@@ -128,7 +128,7 @@ glabel CheckIfWithinRangeOfAnyPlayers__13CCarGeneratorFv
     /* 1964B8 00296338 3B000010 */  b          .L00296428
     /* 1964BC 0029633C 00000000 */   nop
   .L00296340:
-    /* 1964C0 00296340 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 1964C0 00296340 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1964C4 00296344 01200346 */  sub.s      $f0, $f4, $f3
     /* 1964C8 00296348 36000146 */  c.le.s     $f0, $f1
     /* 1964CC 0029634C 04000145 */  bc1t       .L00296360
@@ -228,7 +228,7 @@ glabel CheckIfWithinRangeOfAnyPlayers__13CCarGeneratorFv
     /* 196628 002964A8 3B000010 */  b          .L00296598
     /* 19662C 002964AC 00000000 */   nop
   .L002964B0:
-    /* 196630 002964B0 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 196630 002964B0 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 196634 002964B4 01200346 */  sub.s      $f0, $f4, $f3
     /* 196638 002964B8 36000146 */  c.le.s     $f0, $f1
     /* 19663C 002964BC 04000145 */  bc1t       .L002964D0

@@ -1222,7 +1222,7 @@ glabel Update__15CProjectileInfoFv
     /* 329A0 00132820 0A006014 */  bnez       $v1, .L0013284C
     /* 329A4 00132824 2D206002 */   daddu     $a0, $s3, $zero
     /* 329A8 00132828 2D300000 */  daddu      $a2, $zero, $zero
-    /* 329AC 0013282C DC76090C */  jal        func_0025DB70
+    /* 329AC 0013282C DC76090C */  jal        AttachEntityToEntity__9CPhysicalFP7CEntityP7CVectorP6RtQuat
     /* 329B0 00132830 2D380000 */   daddu     $a3, $zero, $zero
     /* 329B4 00132834 1C006592 */  lbu        $a1, 0x1C($s3)
     /* 329B8 00132838 FEFF0324 */  addiu      $v1, $zero, -0x2

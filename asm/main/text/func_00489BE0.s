@@ -34,7 +34,7 @@ glabel func_00489BE0
     /* 389DB0 00489C30 0000828C */  lw         $v0, 0x0($a0)
     /* 389DB4 00489C34 04004014 */  bnez       $v0, .L00489C48
     /* 389DB8 00489C38 0C00908C */   lw        $s0, 0xC($a0)
-    /* 389DBC 00489C3C 202E120C */  jal        func_0048B880
+    /* 389DBC 00489C3C 202E120C */  jal        ReleaseEntry__17CPlantColEntEntryFv
     /* 389DC0 00489C40 00000000 */   nop
     /* 389DC4 00489C44 00000000 */  nop
   .L00489C48:
@@ -52,7 +52,7 @@ glabel func_00489BE0
     /* 389DE8 00489C68 0000718E */  lw         $s1, 0x0($s3)
     /* 389DEC 00489C6C 06002016 */  bnez       $s1, .L00489C88
     /* 389DF0 00489C70 0C00728E */   lw        $s2, 0xC($s3)
-    /* 389DF4 00489C74 202E120C */  jal        func_0048B880
+    /* 389DF4 00489C74 202E120C */  jal        ReleaseEntry__17CPlantColEntEntryFv
     /* 389DF8 00489C78 2D206002 */   daddu     $a0, $s3, $zero
     /* 389DFC 00489C7C 50000010 */  b          .L00489DC0
     /* 389E00 00489C80 00000000 */   nop
@@ -141,7 +141,7 @@ glabel func_00489BE0
     /* 389F30 00489DB0 03004014 */  bnez       $v0, .L00489DC0
     /* 389F34 00489DB4 00000000 */   nop
   .L00489DB8:
-    /* 389F38 00489DB8 202E120C */  jal        func_0048B880
+    /* 389F38 00489DB8 202E120C */  jal        ReleaseEntry__17CPlantColEntEntryFv
     /* 389F3C 00489DBC 2D206002 */   daddu     $a0, $s3, $zero
   .L00489DC0:
     /* 389F40 00489DC0 2D984002 */  daddu      $s3, $s2, $zero
@@ -149,7 +149,7 @@ glabel func_00489BE0
   .L00489DC8:
     /* 389F48 00489DC8 A7FF6016 */  bnez       $s3, .L00489C68
     /* 389F4C 00489DCC 00000000 */   nop
-    /* 389F50 00489DD0 3C13828F */  lw         $v0, %gp_rel(D_0066C52C)($gp)
+    /* 389F50 00489DD0 3C13828F */  lw         $v0, %gp_rel(m_UnusedColEntListHead__9CPlantMgr)($gp)
     /* 389F54 00489DD4 48014010 */  beqz       $v0, .L0048A2F8
     /* 389F58 00489DD8 00000000 */   nop
     /* 389F5C 00489DDC 000085C6 */  lwc1       $f5, 0x0($s4)
@@ -490,7 +490,7 @@ glabel func_00489BE0
     /* 38A424 0048A2A4 2D200002 */   daddu     $a0, $s0, $zero
     /* 38A428 0048A2A8 E428120C */  jal        func_0048A390
     /* 38A42C 0048A2AC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 38A430 0048A2B0 3C13828F */  lw         $v0, %gp_rel(D_0066C52C)($gp)
+    /* 38A430 0048A2B0 3C13828F */  lw         $v0, %gp_rel(m_UnusedColEntListHead__9CPlantMgr)($gp)
     /* 38A434 0048A2B4 04004014 */  bnez       $v0, .L0048A2C8
     /* 38A438 0048A2B8 2D100000 */   daddu     $v0, $zero, $zero
     /* 38A43C 0048A2BC 10000010 */  b          .L0048A300

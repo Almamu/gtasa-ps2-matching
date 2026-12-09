@@ -319,6 +319,8 @@ void CTimeCycle::AddOne(CBox &bBox, Int16 farClip, Int32 index, float percentage
     m_aBoxes[m_NumBoxes].m_range = range;
     if (LODMult > 4.0f)
         LODMult = 4.0f;
+    else if (LODMult > 4.0f)  // the PS2 compares with 4 a second time, zeroing it (27af58): a dead lower clamp
+        LODMult = 0.0f;
     m_aBoxes[m_NumBoxes].m_lodMult = LODMult * 32.0f;
     m_NumBoxes++;
 }
@@ -343,9 +345,10 @@ void CTimeCycle::FindTimeCycleBox(CVector vec, CTimeCycleBox **ppCurrentTCB, flo
         if (pTestTCBox != pAlreadyFoundBox)
         {
             float range = pTestTCBox->m_range;
-            if (pTestTCBox->m_bBox.m_vecMin.x - range <= vec.x && pTestTCBox->m_bBox.m_vecMin.y - range <= vec.y &&
-                pTestTCBox->m_bBox.m_vecMin.z - range / 3.0f <= vec.z && pTestTCBox->m_bBox.m_vecMax.x + range >= vec.x &&
-                pTestTCBox->m_bBox.m_vecMax.y + range >= vec.y && pTestTCBox->m_bBox.m_vecMax.z + range / 3.0f >= vec.z)
+            // the position on the left of each test on the PS2 (27b0c8: c.lt.s vec.x, min.x - range)
+            if (vec.x >= pTestTCBox->m_bBox.m_vecMin.x - range && vec.y >= pTestTCBox->m_bBox.m_vecMin.y - range &&
+                vec.z >= pTestTCBox->m_bBox.m_vecMin.z - range / 3.0f && vec.x <= pTestTCBox->m_bBox.m_vecMax.x + range &&
+                vec.y <= pTestTCBox->m_bBox.m_vecMax.y + range && vec.z <= pTestTCBox->m_bBox.m_vecMax.z + range / 3.0f)
             {
                 float DistX, DistY, DistZ;
                 if (vec.x > pTestTCBox->m_bBox.m_vecMax.x)

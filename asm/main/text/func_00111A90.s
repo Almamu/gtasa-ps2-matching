@@ -12,9 +12,9 @@ nonmatching SetLightColoursForPedsCarsAndObjects__Ff, 0x154
 
 glabel SetLightColoursForPedsCarsAndObjects__Ff
     /* 11C10 00111A90 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 11C14 00111A94 6800013C */  lui        $at, %hi(D_006795A0)
+    /* 11C14 00111A94 6800013C */  lui        $at, %hi(AmbientLightColourForFrame_PedsCarsAndObjects)
     /* 11C18 00111A98 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 11C1C 00111A9C A09520C4 */  lwc1       $f0, %lo(D_006795A0)($at)
+    /* 11C1C 00111A9C A09520C4 */  lwc1       $f0, %lo(AmbientLightColourForFrame_PedsCarsAndObjects)($at)
     /* 11C20 00111AA0 02000C46 */  mul.s      $f0, $f0, $f12
     /* 11C24 00111AA4 00000944 */  mfc1       $t1, $f0
     /* 11C28 00111AA8 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
@@ -38,8 +38,8 @@ glabel SetLightColoursForPedsCarsAndObjects__Ff
     /* 11C70 00111AF0 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 11C74 00111AF4 24482801 */  and        $t1, $t1, $t0
     /* 11C78 00111AF8 00008944 */  mtc1       $t1, $f0
-    /* 11C7C 00111AFC 6800013C */  lui        $at, %hi(D_006795B0)
-    /* 11C80 00111B00 B09521C4 */  lwc1       $f1, %lo(D_006795B0)($at)
+    /* 11C7C 00111AFC 6800013C */  lui        $at, %hi(DirectionalLightColourForFrame)
+    /* 11C80 00111B00 B09521C4 */  lwc1       $f1, %lo(DirectionalLightColourForFrame)($at)
     /* 11C84 00111B04 6800013C */  lui        $at, %hi(D_006795C8)
     /* 11C88 00111B08 C89520E4 */  swc1       $f0, %lo(D_006795C8)($at)
     /* 11C8C 00111B0C 02080C46 */  mul.s      $f0, $f1, $f12

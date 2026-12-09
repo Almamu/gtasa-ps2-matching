@@ -72,7 +72,7 @@ glabel ManageAllPopulation__11CPopulationFv
     /* A934C 001A91CC 00000000 */   nop
     /* A9350 001A91D0 03009210 */  beq        $a0, $s2, .L001A91E0
     /* A9354 001A91D4 5000A527 */   addiu     $a1, $sp, 0x50
-    /* A9358 001A91D8 3CA2060C */  jal        func_001A88F0
+    /* A9358 001A91D8 3CA2060C */  jal        ManageObject__11CPopulationFP7CObjectRC7CVector
     /* A935C 001A91DC 00000000 */   nop
   .L001A91E0:
     /* A9360 001A91E0 2D182002 */  daddu      $v1, $s1, $zero

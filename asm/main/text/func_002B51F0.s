@@ -392,7 +392,7 @@ glabel func_002B51F0
     /* 1B58D4 002B5754 04004426 */  addiu      $a0, $s2, 0x4
   .L002B5758:
     /* 1B58D8 002B5758 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1B58DC 002B575C 008C0A0C */  jal        func_002A3000
+    /* 1B58DC 002B575C 008C0A0C */  jal        CalcDistanceToForbiddenTrainCrossing__10CGameLogicF7CVector7CVectorbP7CVector
     /* 1B58E0 002B5760 A802A727 */   addiu     $a3, $sp, 0x2A8
     /* 1B58E4 002B5764 6643023C */  lui        $v0, (0x43660000 >> 16)
     /* 1B58E8 002B5768 00088244 */  mtc1       $v0, $f1
@@ -456,7 +456,7 @@ glabel func_002B51F0
     /* 1B59BC 002B583C 04004426 */  addiu      $a0, $s2, 0x4
   .L002B5840:
     /* 1B59C0 002B5840 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1B59C4 002B5844 008C0A0C */  jal        func_002A3000
+    /* 1B59C4 002B5844 008C0A0C */  jal        CalcDistanceToForbiddenTrainCrossing__10CGameLogicF7CVector7CVectorbP7CVector
     /* 1B59C8 002B5848 A802A727 */   addiu     $a3, $sp, 0x2A8
     /* 1B59CC 002B584C 6643023C */  lui        $v0, (0x43660000 >> 16)
     /* 1B59D0 002B5850 00088244 */  mtc1       $v0, $f1

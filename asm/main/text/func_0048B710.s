@@ -91,7 +91,7 @@ glabel func_0048B710
     /* 38B9B8 0048B838 0400A524 */   addiu     $a1, $a1, 0x4
     /* 38B9BC 0048B83C 00000000 */  nop
   .L0048B840:
-    /* 38B9C0 0048B840 3C138427 */  addiu      $a0, $gp, %gp_rel(D_0066C52C)
+    /* 38B9C0 0048B840 3C138427 */  addiu      $a0, $gp, %gp_rel(m_UnusedColEntListHead__9CPlantMgr)
     /* 38B9C4 0048B844 40138527 */  addiu      $a1, $gp, %gp_rel(m_CloseColEntListHead__9CPlantMgr)
     /* 38B9C8 0048B848 BC2B120C */  jal        MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
     /* 38B9CC 0048B84C 2D302002 */   daddu     $a2, $s1, $zero

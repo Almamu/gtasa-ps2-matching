@@ -196,7 +196,7 @@ glabel func_001DA3D0
     /* DA814 001DA694 1001A627 */  addiu      $a2, $sp, 0x110
     /* DA818 001DA698 1001A1E7 */  swc1       $f1, 0x110($sp)
     /* DA81C 001DA69C 1801A0AF */  sw         $zero, 0x118($sp)
-    /* DA820 001DA6A0 1881040C */  jal        func_00120460
+    /* DA820 001DA6A0 1881040C */  jal        DistToMathematicalLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* DA824 001DA6A4 1401A0E7 */   swc1      $f0, 0x114($sp)
     /* DA828 001DA6A8 C040023C */  lui        $v0, (0x40C00000 >> 16)
     /* DA82C 001DA6AC 00088244 */  mtc1       $v0, $f1
@@ -270,7 +270,7 @@ glabel func_001DA3D0
     /* DA930 001DA7B0 2D404002 */  daddu      $t0, $s2, $zero
     /* DA934 001DA7B4 2D48C002 */  daddu      $t1, $s6, $zero
     /* DA938 001DA7B8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* DA93C 001DA7BC E861070C */  jal        func_001D87A0
+    /* DA93C 001DA7BC E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* DA940 001DA7C0 2D280000 */   daddu     $a1, $zero, $zero
     /* DA944 001DA7C4 D803A392 */  lbu        $v1, 0x3D8($s5)
     /* DA948 001DA7C8 08006128 */  slti       $at, $v1, 0x8

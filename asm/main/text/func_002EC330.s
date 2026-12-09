@@ -25,7 +25,7 @@ glabel func_002EC330
     /* 1EC4E0 002EC360 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 1EC4E4 002EC364 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1EC4E8 002EC368 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1EC4EC 002EC36C 909A83C7 */  lwc1       $f3, %gp_rel(D_00664C80)($gp)
+    /* 1EC4EC 002EC36C 909A83C7 */  lwc1       $f3, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 1EC4F0 002EC370 83100346 */  div.s      $f2, $f2, $f3
     /* 1EC4F4 002EC374 00000000 */  nop
     /* 1EC4F8 002EC378 820D0246 */  mul.s      $f22, $f1, $f2
@@ -274,7 +274,7 @@ glabel func_002EC330
     /* 1EC88C 002EC70C 00088244 */  mtc1       $v0, $f1
     /* 1EC890 002EC710 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
     /* 1EC894 002EC714 04004004 */  bltz       $v0, .L002EC728
-    /* 1EC898 002EC718 F4008EC7 */   lwc1      $f14, %gp_rel(D_0066B2E4)($gp)
+    /* 1EC898 002EC718 F4008EC7 */   lwc1      $f14, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1EC89C 002EC71C 00008244 */  mtc1       $v0, $f0
     /* 1EC8A0 002EC720 08000010 */  b          .L002EC744
     /* 1EC8A4 002EC724 20008046 */   cvt.s.w   $f0, $f0
@@ -410,7 +410,7 @@ glabel func_002EC330
     /* 1ECA8C 002EC90C C2090246 */  mul.s      $f7, $f1, $f2
     /* 1ECA90 002EC910 00108344 */  mtc1       $v1, $f2
     /* 1ECA94 002EC914 04004004 */  bltz       $v0, .L002EC928
-    /* 1ECA98 002EC918 F4008EC7 */   lwc1      $f14, %gp_rel(D_0066B2E4)($gp)
+    /* 1ECA98 002EC918 F4008EC7 */   lwc1      $f14, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1ECA9C 002EC91C 00088244 */  mtc1       $v0, $f1
     /* 1ECAA0 002EC920 08000010 */  b          .L002EC944
     /* 1ECAA4 002EC924 60088046 */   cvt.s.w   $f1, $f1
@@ -504,7 +504,7 @@ glabel func_002EC330
     /* 1ECBF4 002ECA74 00088244 */  mtc1       $v0, $f1
     /* 1ECBF8 002ECA78 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
     /* 1ECBFC 002ECA7C 04004004 */  bltz       $v0, .L002ECA90
-    /* 1ECC00 002ECA80 F4008EC7 */   lwc1      $f14, %gp_rel(D_0066B2E4)($gp)
+    /* 1ECC00 002ECA80 F4008EC7 */   lwc1      $f14, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1ECC04 002ECA84 00008244 */  mtc1       $v0, $f0
     /* 1ECC08 002ECA88 08000010 */  b          .L002ECAAC
     /* 1ECC0C 002ECA8C 20008046 */   cvt.s.w   $f0, $f0

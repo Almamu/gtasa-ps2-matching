@@ -8,10 +8,15 @@ nonmatching D_00667534
 
 dlabel D_00667534
     /* 5676B4 00667534 0000803F */ .word 0x3F800000
+enddlabel D_00667534
+
+nonmatching m_colDiamond__10C3dMarkers
+
+dlabel m_colDiamond__10C3dMarkers
     /* 5676B8 00667538 */ .byte 0xFF
     /* 5676B9 00667539 */ .byte 0xFF
     /* 5676BA 0066753A */ .byte 0xFF
-enddlabel D_00667534
+enddlabel m_colDiamond__10C3dMarkers
 
 nonmatching D_0066753B
 

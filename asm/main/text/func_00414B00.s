@@ -121,13 +121,13 @@ glabel func_00414B00
     /* 314E10 00414C90 2D202002 */   daddu     $a0, $s1, $zero
     /* 314E14 00414C94 2D202002 */  daddu      $a0, $s1, $zero
     /* 314E18 00414C98 2D300002 */  daddu      $a2, $s0, $zero
-    /* 314E1C 00414C9C 3454100C */  jal        func_004150D0
+    /* 314E1C 00414C9C 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314E20 00414CA0 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 314E24 00414CA4 04000010 */  b          .L00414CB8
     /* 314E28 00414CA8 00000000 */   nop
   .L00414CAC:
     /* 314E2C 00414CAC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 314E30 00414CB0 3454100C */  jal        func_004150D0
+    /* 314E30 00414CB0 3454100C */  jal        CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 314E34 00414CB4 E8030524 */   addiu     $a1, $zero, 0x3E8
   .L00414CB8:
     /* 314E38 00414CB8 3000BFDF */  ld         $ra, 0x30($sp)

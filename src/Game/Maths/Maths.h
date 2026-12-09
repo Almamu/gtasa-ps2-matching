@@ -65,7 +65,7 @@ public:
     // the brackets round the product are invented (Android's is `return a * b;`). Each one leaves
     // CClouds::RenderSkyPolys (714650) one more scheduler node per inlined call, which puts its 82-node region edges
     // where the original's are; its other users compile the same either way.
-    static float MultNorm(float a, float b) { return (a * b); }
+    static float MultNorm(float a, float b);
     // Android's and libGTASA's NormalizeMultErr declaration is left out: no file defines it and PC has no copy
     // (a count payment for LinkList.h, #3750)
 
@@ -81,14 +81,36 @@ public:
 // 191, Abs's fabsf at 210:9, Min's `<` and `return v1` at 215:9 and 216:3 (an if and an else, eight lines from 213),
 // Max's at 223:9 and 224:3, Clamp's at 235-238 and Eq's `-` and `<` at 246:18 and 246:26, the in-class ones being on
 // 48-69 (docs/symptoms/2026-11-14-0741-cmaths-min-*)
+// The PS2's Sqrt, RecipSqrt and MultNorm are the R5900's instructions, volatile asm as MagnitudeSqr's is: sqrt.s with
+// the compiler's nop after it (CCollision::DistToMathematicalLine2D, 0x120598), rsqrt.s (CVector::Normalise, 0x1103d8)
+// and MultNorm's product with its lowest bit cleared through t0/t1, the addi hand-written (CRenderer::
+// SetupVehiclePedLights, 0x270588)
 inline float CMaths::Sqrt(float f)
 {
-    return sqrtf(f);
+    float r;
+    asm volatile("sqrt.s %0, %1" : "=f"(r) : "f"(f));
+    return r;
 }
 
 inline float CMaths::RecipSqrt(float n, float d)
 {
-    return n / sqrtf(d);
+    float r;
+    asm volatile("rsqrt.s %0, %1, %2" : "=f"(r) : "f"(n), "f"(d));
+    return r;
+}
+
+inline float CMaths::MultNorm(float a, float b)
+{
+    float r;
+    float m = a * b;
+    asm volatile
+    {
+        mfc1 t1, m
+        addi t0, zero, -2
+        and t1, t1, t0
+        mtc1 t1, r
+    }
+    return r;
 }
 
 inline float CMaths::Abs(float f)
@@ -97,17 +119,18 @@ inline float CMaths::Abs(float f)
 }
 
 // The PS2's are the R5900's min.s and max.s (CPedGroup::FindDistanceToFurthestMember, 495470: max.s $f0,$f0,$f1)
+// volatile, as MagnitudeSqr's asm is: CStats::DecrementStat and the like keep the dead stores around them
 inline float CMaths::Min(float v1, float v2)
 {
     float r;
-    asm("min.s %0, %1, %2" : "=f"(r) : "f"(v1), "f"(v2));
+    asm volatile("min.s %0, %1, %2" : "=f"(r) : "f"(v1), "f"(v2));
     return r;
 }
 
 inline float CMaths::Max(float v1, float v2)
 {
     float r;
-    asm("max.s %0, %1, %2" : "=f"(r) : "f"(v1), "f"(v2));
+    asm volatile("max.s %0, %1, %2" : "=f"(r) : "f"(v1), "f"(v2));
     return r;
 }
 

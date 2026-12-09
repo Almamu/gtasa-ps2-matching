@@ -9,7 +9,7 @@ nonmatching __vt__21CTaskSimpleGunControl
 dlabel __vt__21CTaskSimpleGunControl
     /* 55F090 0065EF10 00000000 */ .word 0x00000000
     /* 55F094 0065EF14 00000000 */ .word 0x00000000
-    /* 55F098 0065EF18 707D4000 */ .word func_00407D70
+    /* 55F098 0065EF18 707D4000 */ .word __dt__21CTaskSimpleGunControlFv
     /* 55F09C 0065EF1C 50754100 */ .word Clone__21CTaskSimpleGunControlCFv
     /* 55F0A0 0065EF20 90FA1F00 */ .word func_001FFA90
     /* 55F0A4 0065EF24 A0FA1F00 */ .word func_001FFAA0

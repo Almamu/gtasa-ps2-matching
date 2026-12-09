@@ -443,7 +443,7 @@ glabel GetAIPlaneToDoDogFight__8CCarCtrlFP11CAutomobile
     /* DD4AC 001DD32C 6400A2E7 */  swc1       $f2, 0x64($sp)
     /* DD4B0 001DD330 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* DD4B4 001DD334 1400228E */  lw         $v0, 0x14($s1)
-    /* DD4B8 001DD338 88C0040C */  jal        func_00130220
+    /* DD4B8 001DD338 88C0040C */  jal        AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity
     /* DD4BC 001DD33C 10004724 */   addiu     $a3, $v0, 0x10
   .L001DD340:
     /* DD4C0 001DD340 2000BFDF */  ld         $ra, 0x20($sp)

@@ -133,7 +133,7 @@ glabel ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
     /* 12D4E8 0022D368 28B5080C */  jal        FindImmediateDetectionRange__6CCrimeF10eCrimeType
     /* 12D4EC 0022D36C 2D206002 */   daddu     $a0, $s3, $zero
     /* 12D4F0 0022D370 2D202002 */  daddu      $a0, $s1, $zero
-    /* 12D4F4 0022D374 C4F1090C */  jal        func_0027C710
+    /* 12D4F4 0022D374 C4F1090C */  jal        WorkOutPolicePresence__7CWantedF7CVectorf
     /* 12D4F8 0022D378 06030046 */   mov.s     $f12, $f0
     /* 12D4FC 0022D37C 0E004014 */  bnez       $v0, .L0022D3B8
     /* 12D500 0022D380 00000000 */   nop

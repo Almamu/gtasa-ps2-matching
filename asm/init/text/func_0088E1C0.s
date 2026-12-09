@@ -62,7 +62,7 @@ glabel func_0088E1C0
     /* 900 0088E280 ABAA4234 */  ori        $v0, $v0, (0x3FAAAAAB & 0xFFFF)
     /* 904 0088E284 00608344 */  mtc1       $v1, $f12
     /* 908 0088E288 00688244 */  mtc1       $v0, $f13
-    /* 90C 0088E28C D447040C */  jal        func_00111F50
+    /* 90C 0088E28C D447040C */  jal        CameraSize__FP8RwCameraP6RwRectff
     /* 910 0088E290 2D280000 */   daddu     $a1, $zero, $zero
     /* 914 0088E294 1C46033C */  lui        $v1, (0x461C4000 >> 16)
     /* 918 0088E298 1CC6023C */  lui        $v0, (0xC61C4000 >> 16)

@@ -71,7 +71,7 @@ glabel func_00401800
     /* 301A68 004018E8 240060C4 */  lwc1       $f0, 0x24($v1)
     /* 301A6C 004018EC F400A0E7 */  swc1       $f0, 0xF4($sp)
     /* 301A70 004018F0 280060C4 */  lwc1       $f0, 0x28($v1)
-    /* 301A74 004018F4 8C16120C */  jal        func_00485A30
+    /* 301A74 004018F4 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 301A78 004018F8 F800A0E7 */   swc1      $f0, 0xF8($sp)
     /* 301A7C 004018FC 8C03628E */  lw         $v0, 0x38C($s3)
     /* 301A80 00401900 388481C7 */  lwc1       $f1, %gp_rel(D_00663628)($gp)
@@ -217,7 +217,7 @@ glabel func_00401800
     /* 301C8C 00401B0C 2D284002 */  daddu      $a1, $s2, $zero
     /* 301C90 00401B10 2D302002 */  daddu      $a2, $s1, $zero
     /* 301C94 00401B14 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 301C98 00401B18 D018120C */  jal        func_00486340
+    /* 301C98 00401B18 D018120C */  jal        AddPunchImpact__4Fx_cFR7CVectorR7CVectori
     /* 301C9C 00401B1C 04000724 */   addiu     $a3, $zero, 0x4
     /* 301CA0 00401B20 A000BFDF */  ld         $ra, 0xA0($sp)
     /* 301CA4 00401B24 0400B5C7 */  lwc1       $f21, 0x4($sp)

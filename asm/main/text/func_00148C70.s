@@ -735,12 +735,12 @@ glabel SpawnFlyingComponent__11CAutomobileFiUi
     /* 49880 00149700 1400538C */  lw         $s3, 0x14($v0)
     /* 49884 00149704 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 49888 00149708 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4988C 0014970C 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 4988C 0014970C 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 49890 00149710 2D200002 */  daddu      $a0, $s0, $zero
     /* 49894 00149714 2D286002 */  daddu      $a1, $s3, $zero
     /* 49898 00149718 2D302002 */  daddu      $a2, $s1, $zero
     /* 4989C 0014971C 2D384000 */  daddu      $a3, $v0, $zero
-    /* 498A0 00149720 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 498A0 00149720 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 498A4 00149724 2D480000 */  daddu      $t1, $zero, $zero
     /* 498A8 00149728 2D500000 */  daddu      $t2, $zero, $zero
     /* 498AC 0014972C 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb

@@ -396,12 +396,12 @@ glabel func_00401EA0
     /* 3025C4 00402444 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3025C8 00402448 2D202002 */   daddu     $a0, $s1, $zero
     /* 3025CC 0040244C 8400053C */  lui        $a1, %hi(m_sStrikeColModel__16CTaskSimpleFight)
-    /* 3025D0 00402450 7200083C */  lui        $t0, %hi(D_00727680)
+    /* 3025D0 00402450 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 3025D4 00402454 2D300002 */  daddu      $a2, $s0, $zero
     /* 3025D8 00402458 4001A427 */  addiu      $a0, $sp, 0x140
     /* 3025DC 0040245C 40EFA524 */  addiu      $a1, $a1, %lo(m_sStrikeColModel__16CTaskSimpleFight)
     /* 3025E0 00402460 2D384000 */  daddu      $a3, $v0, $zero
-    /* 3025E4 00402464 80760825 */  addiu      $t0, $t0, %lo(D_00727680)
+    /* 3025E4 00402464 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3025E8 00402468 2D480000 */  daddu      $t1, $zero, $zero
     /* 3025EC 0040246C 2D500000 */  daddu      $t2, $zero, $zero
     /* 3025F0 00402470 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb
@@ -410,13 +410,13 @@ glabel func_00401EA0
     /* 3025FC 0040247C 00000000 */   nop
     /* 302600 00402480 0E00E012 */  beqz       $s7, .L004024BC
     /* 302604 00402484 7200013C */   lui       $at, %hi(D_007276A3)
-    /* 302608 00402488 7200073C */  lui        $a3, %hi(D_00727680)
+    /* 302608 00402488 7200073C */  lui        $a3, %hi(m_aTempColPts__6CWorld)
     /* 30260C 0040248C A3762A90 */  lbu        $t2, %lo(D_007276A3)($at)
     /* 302610 00402490 7200083C */  lui        $t0, %hi(D_00727690)
     /* 302614 00402494 2D30E002 */  daddu      $a2, $s7, $zero
     /* 302618 00402498 2D208002 */  daddu      $a0, $s4, $zero
     /* 30261C 0040249C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 302620 004024A0 8076E724 */  addiu      $a3, $a3, %lo(D_00727680)
+    /* 302620 004024A0 8076E724 */  addiu      $a3, $a3, %lo(m_aTempColPts__6CWorld)
     /* 302624 004024A4 7200013C */  lui        $at, %hi(D_007276A4)
     /* 302628 004024A8 A4762990 */  lbu        $t1, %lo(D_007276A4)($at)
     /* 30262C 004024AC 0006100C */  jal        func_00401800
@@ -426,13 +426,13 @@ glabel func_00401EA0
   .L004024BC:
     /* 30263C 004024BC 0C00C013 */  beqz       $fp, .L004024F0
     /* 302640 004024C0 7200013C */   lui       $at, %hi(D_007276A3)
-    /* 302644 004024C4 7200073C */  lui        $a3, %hi(D_00727680)
+    /* 302644 004024C4 7200073C */  lui        $a3, %hi(m_aTempColPts__6CWorld)
     /* 302648 004024C8 A3762A90 */  lbu        $t2, %lo(D_007276A3)($at)
     /* 30264C 004024CC 7200083C */  lui        $t0, %hi(D_00727690)
     /* 302650 004024D0 2D30C003 */  daddu      $a2, $fp, $zero
     /* 302654 004024D4 2D208002 */  daddu      $a0, $s4, $zero
     /* 302658 004024D8 2D286002 */  daddu      $a1, $s3, $zero
-    /* 30265C 004024DC 8076E724 */  addiu      $a3, $a3, %lo(D_00727680)
+    /* 30265C 004024DC 8076E724 */  addiu      $a3, $a3, %lo(m_aTempColPts__6CWorld)
     /* 302660 004024E0 7200013C */  lui        $at, %hi(D_007276A4)
     /* 302664 004024E4 A4762990 */  lbu        $t1, %lo(D_007276A4)($at)
     /* 302668 004024E8 D806100C */  jal        func_00401B60

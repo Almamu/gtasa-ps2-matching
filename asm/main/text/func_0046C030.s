@@ -240,7 +240,7 @@ glabel func_0046C030
     /* 36C4F8 0046C378 00000000 */   nop
     /* 36C4FC 0046C37C 2D204000 */  daddu      $a0, $v0, $zero
     /* 36C500 0046C380 2D286002 */  daddu      $a1, $s3, $zero
-    /* 36C504 0046C384 1CF5090C */  jal        func_0027D470
+    /* 36C504 0046C384 1CF5090C */  jal        IsClosestCop__7CWantedCFP4CPedi
     /* 36C508 0046C388 02000624 */   addiu     $a2, $zero, 0x2
     /* 36C50C 0046C38C 26004010 */  beqz       $v0, .L0046C428
     /* 36C510 0046C390 00000000 */   nop

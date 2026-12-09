@@ -379,7 +379,7 @@ glabel func_001D2210
     /* D2904 001D2784 2D384002 */  daddu      $a3, $s2, $zero
     /* D2908 001D2788 2D402002 */  daddu      $t0, $s1, $zero
     /* D290C 001D278C 2D480002 */  daddu      $t1, $s0, $zero
-    /* D2910 001D2790 E861070C */  jal        func_001D87A0
+    /* D2910 001D2790 E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D2914 001D2794 2D284000 */   daddu     $a1, $v0, $zero
     /* D2918 001D2798 71030010 */  b          .L001D3560
     /* D291C 001D279C 00000000 */   nop
@@ -411,7 +411,7 @@ glabel func_001D2210
     /* D2970 001D27F0 2D384002 */  daddu      $a3, $s2, $zero
     /* D2974 001D27F4 2D402002 */  daddu      $t0, $s1, $zero
     /* D2978 001D27F8 2D480002 */  daddu      $t1, $s0, $zero
-    /* D297C 001D27FC E861070C */  jal        func_001D87A0
+    /* D297C 001D27FC E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D2980 001D2800 2D208002 */   daddu     $a0, $s4, $zero
     /* D2984 001D2804 56030010 */  b          .L001D3560
     /* D2988 001D2808 00000000 */   nop
@@ -444,7 +444,7 @@ glabel func_001D2210
     /* D29E0 001D2860 2D480002 */  daddu      $t1, $s0, $zero
     /* D29E4 001D2864 2D384002 */  daddu      $a3, $s2, $zero
     /* D29E8 001D2868 2D402002 */  daddu      $t0, $s1, $zero
-    /* D29EC 001D286C E861070C */  jal        func_001D87A0
+    /* D29EC 001D286C E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D29F0 001D2870 2D208002 */   daddu     $a0, $s4, $zero
     /* D29F4 001D2874 2404848E */  lw         $a0, 0x424($s4)
     /* D29F8 001D2878 1400838C */  lw         $v1, 0x14($a0)
@@ -822,7 +822,7 @@ glabel func_001D2210
     /* D2F5C 001D2DDC 2D384002 */  daddu      $a3, $s2, $zero
     /* D2F60 001D2DE0 2D402002 */  daddu      $t0, $s1, $zero
     /* D2F64 001D2DE4 2D480002 */  daddu      $t1, $s0, $zero
-    /* D2F68 001D2DE8 E861070C */  jal        func_001D87A0
+    /* D2F68 001D2DE8 E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D2F6C 001D2DEC 2D284000 */   daddu     $a1, $v0, $zero
     /* D2F70 001D2DF0 DB010010 */  b          .L001D3560
     /* D2F74 001D2DF4 00000000 */   nop
@@ -850,7 +850,7 @@ glabel func_001D2210
     /* D2FC8 001D2E48 04004FC4 */  lwc1       $f15, 0x4($v0)
     /* D2FCC 001D2E4C 2D384002 */  daddu      $a3, $s2, $zero
     /* D2FD0 001D2E50 2D402002 */  daddu      $t0, $s1, $zero
-    /* D2FD4 001D2E54 8063070C */  jal        func_001D8E00
+    /* D2FD4 001D2E54 8063070C */  jal        SteerAICarWithPhysicsTryingToBlockTarget__8CCarCtrlFP8CVehicleP7CEntityffffPfPfPfPb
     /* D2FD8 001D2E58 2D480002 */   daddu     $t1, $s0, $zero
     /* D2FDC 001D2E5C C0010010 */  b          .L001D3560
     /* D2FE0 001D2E60 00000000 */   nop
@@ -885,7 +885,7 @@ glabel func_001D2210
     /* D3040 001D2EC0 2D402002 */  daddu      $t0, $s1, $zero
     /* D3044 001D2EC4 04004FC5 */  lwc1       $f15, 0x4($t2)
     /* D3048 001D2EC8 2D480002 */  daddu      $t1, $s0, $zero
-    /* D304C 001D2ECC 8063070C */  jal        func_001D8E00
+    /* D304C 001D2ECC 8063070C */  jal        SteerAICarWithPhysicsTryingToBlockTarget__8CCarCtrlFP8CVehicleP7CEntityffffPfPfPfPb
     /* D3050 001D2ED0 2D208002 */   daddu     $a0, $s4, $zero
     /* D3054 001D2ED4 A2010010 */  b          .L001D3560
     /* D3058 001D2ED8 00000000 */   nop
@@ -910,7 +910,7 @@ glabel func_001D2210
     /* D30A0 001D2F20 2D304002 */  daddu      $a2, $s2, $zero
     /* D30A4 001D2F24 04004FC4 */  lwc1       $f15, 0x4($v0)
     /* D30A8 001D2F28 2D382002 */  daddu      $a3, $s1, $zero
-    /* D30AC 001D2F2C E063070C */  jal        func_001D8F80
+    /* D30AC 001D2F2C E063070C */  jal        SteerAICarWithPhysicsTryingToBlockTarget_Stop__8CCarCtrlFP8CVehicleffffPfPfPfPb
     /* D30B0 001D2F30 2D400002 */   daddu     $t0, $s0, $zero
     /* D30B4 001D2F34 8A010010 */  b          .L001D3560
     /* D30B8 001D2F38 00000000 */   nop
@@ -944,7 +944,7 @@ glabel func_001D2210
     /* D3114 001D2F94 00002EC5 */  lwc1       $f14, 0x0($t1)
     /* D3118 001D2F98 2D400002 */  daddu      $t0, $s0, $zero
     /* D311C 001D2F9C 04002FC5 */  lwc1       $f15, 0x4($t1)
-    /* D3120 001D2FA0 E063070C */  jal        func_001D8F80
+    /* D3120 001D2FA0 E063070C */  jal        SteerAICarWithPhysicsTryingToBlockTarget_Stop__8CCarCtrlFP8CVehicleffffPfPfPfPb
     /* D3124 001D2FA4 2D286002 */   daddu     $a1, $s3, $zero
     /* D3128 001D2FA8 6D010010 */  b          .L001D3560
     /* D312C 001D2FAC 00000000 */   nop
@@ -955,7 +955,7 @@ glabel func_001D2210
     /* D313C 001D2FBC F8038DC6 */  lwc1       $f13, 0x3F8($s4)
     /* D3140 001D2FC0 2D402002 */  daddu      $t0, $s1, $zero
     /* D3144 001D2FC4 2D480002 */  daddu      $t1, $s0, $zero
-    /* D3148 001D2FC8 E861070C */  jal        func_001D87A0
+    /* D3148 001D2FC8 E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D314C 001D2FCC 2D280000 */   daddu     $a1, $zero, $zero
     /* D3150 001D2FD0 63010010 */  b          .L001D3560
     /* D3154 001D2FD4 00000000 */   nop
@@ -993,7 +993,7 @@ glabel func_001D2210
     /* D31C0 001D3040 47010010 */  b          .L001D3560
     /* D31C4 001D3044 00000000 */   nop
   jlabel .L001D3048
-    /* D31C8 001D3048 207B070C */  jal        func_001DEC80
+    /* D31C8 001D3048 207B070C */  jal        SteerAIHeliTowardsTargetCoors__8CCarCtrlFP11CAutomobile
     /* D31CC 001D304C 00000000 */   nop
     /* D31D0 001D3050 43010010 */  b          .L001D3560
     /* D31D4 001D3054 00000000 */   nop
@@ -1026,7 +1026,7 @@ glabel func_001D2210
     /* D322C 001D30AC F8038DC6 */  lwc1       $f13, 0x3F8($s4)
     /* D3230 001D30B0 2D402002 */  daddu      $t0, $s1, $zero
     /* D3234 001D30B4 2D480002 */  daddu      $t1, $s0, $zero
-    /* D3238 001D30B8 E861070C */  jal        func_001D87A0
+    /* D3238 001D30B8 E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D323C 001D30BC 2D280000 */   daddu     $a1, $zero, $zero
     /* D3240 001D30C0 27010010 */  b          .L001D3560
     /* D3244 001D30C4 00000000 */   nop
@@ -1044,7 +1044,7 @@ glabel func_001D2210
     /* D3270 001D30F0 2D384002 */  daddu      $a3, $s2, $zero
     /* D3274 001D30F4 2D402002 */  daddu      $t0, $s1, $zero
     /* D3278 001D30F8 2D480002 */  daddu      $t1, $s0, $zero
-    /* D327C 001D30FC E861070C */  jal        func_001D87A0
+    /* D327C 001D30FC E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D3280 001D3100 2D280000 */   daddu     $a1, $zero, $zero
     /* D3284 001D3104 16010010 */  b          .L001D3560
     /* D3288 001D3108 00000000 */   nop
@@ -1211,7 +1211,7 @@ glabel func_001D2210
     /* D34D8 001D3358 81000010 */  b          .L001D3560
     /* D34DC 001D335C 00000000 */   nop
   jlabel .L001D3360
-    /* D34E0 001D3360 EC7D070C */  jal        func_001DF7B0
+    /* D34E0 001D3360 EC7D070C */  jal        SteerAIHeliAsPoliceHeli__8CCarCtrlFP11CAutomobile
     /* D34E4 001D3364 00000000 */   nop
     /* D34E8 001D3368 7D000010 */  b          .L001D3560
     /* D34EC 001D336C 00000000 */   nop
@@ -1341,7 +1341,7 @@ glabel func_001D2210
     /* D36A8 001D3528 06230046 */  mov.s      $f12, $f4
     /* D36AC 001D352C A401A2E7 */  swc1       $f2, 0x1A4($sp)
     /* D36B0 001D3530 46130046 */  mov.s      $f13, $f2
-    /* D36B4 001D3534 E861070C */  jal        func_001D87A0
+    /* D36B4 001D3534 E861070C */  jal        SteerAICarWithPhysicsHeadingForTarget__8CCarCtrlFP8CVehicleP9CPhysicalffPfPfPfPb
     /* D36B8 001D3538 A801A0E7 */   swc1      $f0, 0x1A8($sp)
     /* D36BC 001D353C 08000010 */  b          .L001D3560
     /* D36C0 001D3540 00000000 */   nop

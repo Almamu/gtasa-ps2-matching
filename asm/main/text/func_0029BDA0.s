@@ -621,7 +621,7 @@ glabel func_0029BDA0
     /* 19C808 0029C688 00888344 */  mtc1       $v1, $f17
     /* 19C80C 0029C68C 00908244 */  mtc1       $v0, $f18
     /* 19C810 0029C690 866B0046 */  mov.s      $f14, $f13
-    /* 19C814 0029C694 E04D040C */  jal        func_00113780
+    /* 19C814 0029C694 E04D040C */  jal        StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
     /* 19C818 0029C698 C66C0046 */   mov.s     $f19, $f13
     /* 19C81C 0029C69C C040033C */  lui        $v1, (0x40C00000 >> 16)
     /* 19C820 0029C6A0 00008344 */  mtc1       $v1, $f0

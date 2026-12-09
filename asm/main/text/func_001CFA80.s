@@ -24,7 +24,7 @@ glabel PickNextNodeToFollowPath__8CCarCtrlFP8CVehicle
     /* CFC2C 001CFAAC 66048294 */  lhu        $v0, 0x466($a0)
     /* CFC30 001CFAB0 03004010 */  beqz       $v0, .L001CFAC0
     /* CFC34 001CFAB4 2D908000 */   daddu     $s2, $a0, $zero
-    /* CFC38 001CFAB8 CC40150C */  jal        func_00550330
+    /* CFC38 001CFAB8 CC40150C */  jal        srand
     /* CFC3C 001CFABC FFFF4430 */   andi      $a0, $v0, 0xFFFF
   .L001CFAC0:
     /* CFC40 001CFAC0 20044286 */  lh         $v0, 0x420($s2)

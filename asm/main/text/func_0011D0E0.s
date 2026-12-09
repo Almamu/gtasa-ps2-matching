@@ -27,7 +27,7 @@ glabel CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1D298 0011D118 2D880001 */  daddu      $s1, $t0, $zero
     /* 1D29C 0011D11C F00095C7 */  lwc1       $f21, %gp_rel(D_0066B2E0)($gp)
     /* 1D2A0 0011D120 2D802001 */  daddu      $s0, $t1, $zero
-    /* 1D2A4 0011D124 F40094C7 */  lwc1       $f20, %gp_rel(D_0066B2E4)($gp)
+    /* 1D2A4 0011D124 F40094C7 */  lwc1       $f20, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1D2A8 0011D128 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1D2AC 0011D12C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1D2B0 0011D130 30F0A524 */   addiu     $a1, $a1, %lo(D_006FF030)
@@ -74,12 +74,12 @@ glabel CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1D34C 0011D1CC 040080E6 */  swc1       $f0, 0x4($s4)
     /* 1D350 0011D1D0 000063E6 */  swc1       $f3, 0x0($s3)
     /* 1D354 0011D1D4 000041E6 */  swc1       $f1, 0x0($s2)
-    /* 1D358 0011D1D8 909A81C7 */  lwc1       $f1, %gp_rel(D_00664C80)($gp)
+    /* 1D358 0011D1D8 909A81C7 */  lwc1       $f1, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 1D35C 0011D1DC 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 1D360 0011D1E0 43100146 */  div.s      $f1, $f2, $f1
     /* 1D364 0011D1E4 02000146 */  mul.s      $f0, $f0, $f1
     /* 1D368 0011D1E8 000060E6 */  swc1       $f0, 0x0($s3)
-    /* 1D36C 0011D1EC 909A81C7 */  lwc1       $f1, %gp_rel(D_00664C80)($gp)
+    /* 1D36C 0011D1EC 909A81C7 */  lwc1       $f1, %gp_rel(ms_fFOV__5CDraw)($gp)
     /* 1D370 0011D1F0 000040C6 */  lwc1       $f0, 0x0($s2)
     /* 1D374 0011D1F4 43100146 */  div.s      $f1, $f2, $f1
     /* 1D378 0011D1F8 00000000 */  nop

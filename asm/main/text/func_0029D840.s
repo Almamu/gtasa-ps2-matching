@@ -896,7 +896,7 @@ glabel func_0029D840
     /* 19E6CC 0029E54C 00000000 */  nop
   .L0029E550:
     /* 19E6D0 0029E550 2400048E */  lw         $a0, 0x24($s0)
-    /* 19E6D4 0029E554 FC560F0C */  jal        func_003D5BF0
+    /* 19E6D4 0029E554 FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 19E6D8 0029E558 01000524 */   addiu     $a1, $zero, 0x1
     /* 19E6DC 0029E55C 00000000 */  nop
   .L0029E560:

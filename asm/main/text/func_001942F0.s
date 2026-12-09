@@ -311,7 +311,7 @@ glabel func_001942F0
     /* 948F0 00194770 8400043C */  lui        $a0, %hi(g_fx)
     /* 948F4 00194774 60078424 */  addiu      $a0, $a0, %lo(g_fx)
     /* 948F8 00194778 D800A527 */  addiu      $a1, $sp, 0xD8
-    /* 948FC 0019477C 0823120C */  jal        func_00488C20
+    /* 948FC 0019477C 0823120C */  jal        TriggerWaterSplash__4Fx_cFR7CVector
     /* 94900 00194780 000020E6 */   swc1      $f0, 0x0($s1)
     /* 94904 00194784 CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
     /* 94908 00194788 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -517,7 +517,7 @@ glabel func_001942F0
     /* 94BFC 00194A7C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 94C00 00194A80 2D200002 */  daddu      $a0, $s0, $zero
     /* 94C04 00194A84 00608244 */  mtc1       $v0, $f12
-    /* 94C08 00194A88 D09F060C */  jal        func_001A7F40
+    /* 94C08 00194A88 D09F060C */  jal        HandlePlayerBreath__10CPlayerPedFbf
     /* 94C0C 00194A8C 01000524 */   addiu     $a1, $zero, 0x1
     /* 94C10 00194A90 11000010 */  b          .L00194AD8
     /* 94C14 00194A94 00000000 */   nop

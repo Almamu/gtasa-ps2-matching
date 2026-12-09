@@ -1,3 +1,4 @@
+#pragma auto_inline on  // the PS2's file was compiled with auto-inlining (CCoronas::DoSunAndMoon)
 #include "Coronas.h"
 #include "2DEffect.h"
 #include "Draw.h"

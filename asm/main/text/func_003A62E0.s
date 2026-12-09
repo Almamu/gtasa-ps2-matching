@@ -613,7 +613,7 @@ glabel func_003A62E0
     /* 2A6D34 003A6BB4 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 2A6D38 003A6BB8 2D884000 */  daddu      $s1, $v0, $zero
     /* 2A6D3C 003A6BBC BCE0258C */  lw         $a1, %lo(D_006FE0BC)($at)
-    /* 2A6D40 003A6BC0 CCB0090C */  jal        func_0026C330
+    /* 2A6D40 003A6BC0 CCB0090C */  jal        SetBlipSprite__6CRadarFii
     /* 2A6D44 003A6BC4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2A6D48 003A6BC8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2A6D4C 003A6BCC 2D200002 */  daddu      $a0, $s0, $zero
@@ -1400,7 +1400,7 @@ glabel func_003A62E0
     /* 2A78A0 003A7720 07008869 */  ldl        $t0, 0x7($t4)
     /* 2A78A4 003A7724 0700A969 */  ldl        $t1, 0x7($t5)
     /* 2A78A8 003A7728 0700CA69 */  ldl        $t2, 0x7($t6)
-    /* 2A78AC 003A772C 00BC0E0C */  jal        func_003AF000
+    /* 2A78AC 003A772C 00BC0E0C */  jal        AddOne__10CSetPiecesFUc9CVector2D9CVector2D9CVector2D9CVector2D9CVector2D9CVector2D
     /* 2A78B0 003A7730 B0E02490 */   lbu       $a0, %lo(ScriptParams)($at)
     /* 2A78B4 003A7734 0C020010 */  b          .L003A7F68
     /* 2A78B8 003A7738 2D100000 */   daddu     $v0, $zero, $zero

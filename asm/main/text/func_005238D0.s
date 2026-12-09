@@ -387,7 +387,7 @@ glabel func_005238D0
     /* 423FAC 00523E2C EC02AA27 */  addiu      $t2, $sp, 0x2EC
     /* 423FB0 00523E30 E802AB27 */  addiu      $t3, $sp, 0x2E8
     /* 423FB4 00523E34 EC02A0AF */  sw         $zero, 0x2EC($sp)
-    /* 423FB8 00523E38 F0E9110C */  jal        func_0047A7C0
+    /* 423FB8 00523E38 F0E9110C */  jal        GetClosestAttractorOfType__17CAttractorScannerFRC7CVectorfiiPCcbPC9C2dEffectRP9C2dEffectRP7CEntity
     /* 423FBC 00523E3C E802A0AF */   sw        $zero, 0x2E8($sp)
     /* 423FC0 00523E40 EC02A28F */  lw         $v0, 0x2EC($sp)
     /* 423FC4 00523E44 32004010 */  beqz       $v0, .L00523F10
@@ -1820,7 +1820,7 @@ glabel func_005238D0
     /* 42542C 005252AC D802A527 */  addiu      $a1, $sp, 0x2D8
     /* 425430 005252B0 0802A627 */  addiu      $a2, $sp, 0x208
     /* 425434 005252B4 1802A827 */  addiu      $t0, $sp, 0x218
-    /* 425438 005252B8 8C16120C */  jal        func_00485A30
+    /* 425438 005252B8 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 42543C 005252BC 01000924 */   addiu     $t1, $zero, 0x1
     /* 425440 005252C0 43010010 */  b          .L005257D0
     /* 425444 005252C4 2D100000 */   daddu     $v0, $zero, $zero

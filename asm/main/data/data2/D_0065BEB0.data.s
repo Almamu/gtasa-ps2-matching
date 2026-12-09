@@ -21,14 +21,14 @@ dlabel __vt__10CPlayerPed
     /* 55C05C 0065BEDC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55C060 0065BEE0 D00C1A00 */ .word func_001A0CD0
     /* 55C064 0065BEE4 40E52400 */ .word func_0024E540
-    /* 55C068 0065BEE8 E0F52400 */ .word func_0024F5E0
+    /* 55C068 0065BEE8 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C06C 0065BEEC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C070 0065BEF0 20CB1900 */ .word Teleport__4CPedF7CVectorUc
     /* 55C074 0065BEF4 D0C01900 */ .word func_0019C0D0
     /* 55C078 0065BEF8 20C51900 */ .word func_0019C520
     /* 55C07C 0065BEFC 10A71900 */ .word PreRender__4CPedFv
     /* 55C080 0065BF00 90B91900 */ .word func_0019B990
-    /* 55C084 0065BF04 40062700 */ .word func_00270640
+    /* 55C084 0065BF04 40062700 */ .word SetupLighting__4CPedFv
     /* 55C088 0065BF08 80072700 */ .word RemoveLighting__4CPedFb
     /* 55C08C 0065BF0C C0D21900 */ .word FlagToDestroyWhenNextProcessed__4CPedFv
     /* 55C090 0065BF10 B0581900 */ .word func_001958B0

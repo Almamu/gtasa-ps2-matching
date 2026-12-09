@@ -46,7 +46,7 @@ glabel func_0023B290
     /* 13B48C 0023B30C 00000000 */   nop
     /* 13B490 0023B310 300000AE */  sw         $zero, 0x30($s0)
   .L0023B314:
-    /* 13B494 0023B314 D05B0B0C */  jal        func_002D6F40
+    /* 13B494 0023B314 D05B0B0C */  jal        UpdateRespectStat__6CStatsFUc
     /* 13B498 0023B318 01000424 */   addiu     $a0, $zero, 0x1
     /* 13B49C 0023B31C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B4A0 0023B320 2D280000 */  daddu      $a1, $zero, $zero

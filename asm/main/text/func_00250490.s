@@ -919,7 +919,7 @@ glabel func_00250490
     /* 15137C 002511FC 00000000 */  nop
   .L00251200:
     /* 151380 00251200 8400043C */  lui        $a0, %hi(g_fx)
-    /* 151384 00251204 F021120C */  jal        func_004887C0
+    /* 151384 00251204 F021120C */  jal        TriggerWaterHydrant__4Fx_cFR7CVector
     /* 151388 00251208 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 15138C 0025120C 3C016492 */  lbu        $a0, 0x13C($s3)
     /* 151390 00251210 BFFF0224 */  addiu      $v0, $zero, -0x41

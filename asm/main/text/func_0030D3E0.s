@@ -411,12 +411,12 @@ glabel func_0030D3E0
     /* 20DB10 0030D990 08004826 */  addiu      $t0, $s2, 0x8
     /* 20DB14 0030D994 7000B6E7 */  swc1       $f22, 0x70($sp)
     /* 20DB18 0030D998 7400B5E7 */  swc1       $f21, 0x74($sp)
-    /* 20DB1C 0030D99C A0AC090C */  jal        func_0026B280
+    /* 20DB1C 0030D99C A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 20DB20 0030D9A0 7800B4E7 */   swc1      $f20, 0x78($sp)
     /* 20DB24 0030D9A4 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 20DB28 0030D9A8 2D804000 */  daddu      $s0, $v0, $zero
     /* 20DB2C 0030D9AC BCE0258C */  lw         $a1, %lo(D_006FE0BC)($at)
-    /* 20DB30 0030D9B0 CCB0090C */  jal        func_0026C330
+    /* 20DB30 0030D9B0 CCB0090C */  jal        SetBlipSprite__6CRadarFii
     /* 20DB34 0030D9B4 2D200002 */   daddu     $a0, $s0, $zero
     /* 20DB38 0030D9B8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 20DB3C 0030D9BC 2D204002 */  daddu      $a0, $s2, $zero
@@ -455,12 +455,12 @@ glabel func_0030D3E0
     /* 20DBB8 0030DA38 08004826 */  addiu      $t0, $s2, 0x8
     /* 20DBBC 0030DA3C 6000B6E7 */  swc1       $f22, 0x60($sp)
     /* 20DBC0 0030DA40 6400B5E7 */  swc1       $f21, 0x64($sp)
-    /* 20DBC4 0030DA44 A0AC090C */  jal        func_0026B280
+    /* 20DBC4 0030DA44 A0AC090C */  jal        SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
     /* 20DBC8 0030DA48 6800B4E7 */   swc1      $f20, 0x68($sp)
     /* 20DBCC 0030DA4C 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 20DBD0 0030DA50 2D804000 */  daddu      $s0, $v0, $zero
     /* 20DBD4 0030DA54 BCE0258C */  lw         $a1, %lo(D_006FE0BC)($at)
-    /* 20DBD8 0030DA58 CCB0090C */  jal        func_0026C330
+    /* 20DBD8 0030DA58 CCB0090C */  jal        SetBlipSprite__6CRadarFii
     /* 20DBDC 0030DA5C 2D200002 */   daddu     $a0, $s0, $zero
     /* 20DBE0 0030DA60 7000013C */  lui        $at, %hi(ScriptParams)
     /* 20DBE4 0030DA64 2D204002 */  daddu      $a0, $s2, $zero

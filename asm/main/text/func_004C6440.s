@@ -33,7 +33,7 @@ glabel func_004C6440
     /* 3C660C 004C648C 08000526 */  addiu      $a1, $s0, 0x8
     /* 3C6610 004C6490 14000626 */  addiu      $a2, $s0, 0x14
     /* 3C6614 004C6494 18000726 */  addiu      $a3, $s0, 0x18
-    /* 3C6618 004C6498 EC24130C */  jal        func_004C93B0
+    /* 3C6618 004C6498 EC24130C */  jal        TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb
     /* 3C661C 004C649C 01000824 */   addiu     $t0, $zero, 0x1
     /* 3C6620 004C64A0 1C0002AE */  sw         $v0, 0x1C($s0)
   .L004C64A4:

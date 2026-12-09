@@ -19,7 +19,7 @@ dlabel __vt__22CTaskComplexFleeEntity
     /* 562F94 00662E14 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562F98 00662E18 C0E64E00 */ .word CreateNextSubTask__22CTaskComplexFleeEntityFP4CPed
     /* 562F9C 00662E1C 20E74E00 */ .word CreateFirstSubTask__22CTaskComplexFleeEntityFP4CPed
-    /* 562FA0 00662E20 10E94E00 */ .word func_004EE910
+    /* 562FA0 00662E20 10E94E00 */ .word ControlSubTask__22CTaskComplexFleeEntityFP4CPed
     /* 562FA4 00662E24 00000000 */ .word 0x00000000
     /* 562FA8 00662E28 00000000 */ .word 0x00000000
     /* 562FAC 00662E2C 00000000 */ .word 0x00000000

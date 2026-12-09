@@ -31,7 +31,7 @@ glabel InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
     /* 6A658 0016A4D8 1F01A727 */  addiu      $a3, $sp, 0x11F
     /* 6A65C 0016A4DC 040041E4 */  swc1       $f1, 0x4($v0)
     /* 6A660 0016A4E0 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 6A664 0016A4E4 CCA8050C */  jal        func_0016A330
+    /* 6A664 0016A4E4 CCA8050C */  jal        CanVehicleBeDamaged__8CVehicleFP7CEntity11eWeaponTypePUc
     /* 6A668 0016A4E8 1F01A0A3 */   sb        $zero, 0x11F($sp)
     /* 6A66C 0016A4EC FF004330 */  andi       $v1, $v0, 0xFF
     /* 6A670 0016A4F0 20026010 */  beqz       $v1, .L0016AD74

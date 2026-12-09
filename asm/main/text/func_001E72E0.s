@@ -499,7 +499,7 @@ glabel func_001E72E0
     /* E7BE0 001E7A60 3B000010 */  b          .L001E7B50
     /* E7BE4 001E7A64 00000000 */   nop
   .L001E7A68:
-    /* E7BE8 001E7A68 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* E7BE8 001E7A68 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* E7BEC 001E7A6C 41280446 */  sub.s      $f1, $f5, $f4
     /* E7BF0 001E7A70 36080246 */  c.le.s     $f1, $f2
     /* E7BF4 001E7A74 04000145 */  bc1t       .L001E7A88
@@ -597,7 +597,7 @@ glabel func_001E72E0
     /* E7D48 001E7BC8 3B000010 */  b          .L001E7CB8
     /* E7D4C 001E7BCC 00000000 */   nop
   .L001E7BD0:
-    /* E7D50 001E7BD0 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* E7D50 001E7BD0 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* E7D54 001E7BD4 41280446 */  sub.s      $f1, $f5, $f4
     /* E7D58 001E7BD8 36080246 */  c.le.s     $f1, $f2
     /* E7D5C 001E7BDC 04000145 */  bc1t       .L001E7BF0
@@ -699,7 +699,7 @@ glabel func_001E72E0
     /* E7EC0 001E7D40 00000000 */   nop
     /* E7EC4 001E7D44 00000000 */  nop
   .L001E7D48:
-    /* E7EC8 001E7D48 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* E7EC8 001E7D48 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* E7ECC 001E7D4C 41280446 */  sub.s      $f1, $f5, $f4
     /* E7ED0 001E7D50 36080246 */  c.le.s     $f1, $f2
     /* E7ED4 001E7D54 04000145 */  bc1t       .L001E7D68

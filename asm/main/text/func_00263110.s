@@ -303,7 +303,7 @@ glabel func_00263110
     /* 1636C4 00263544 00000000 */  nop
   .L00263548:
     /* 1636C8 00263548 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1636CC 0026354C 4C27160C */  jal        func_00589D30
+    /* 1636CC 0026354C 4C27160C */  jal        LiesInsideBoundingBox__20CPedGeometryAnalyserFRC4CPedRC7CVectorR7CEntity
     /* 1636D0 00263550 2D302002 */   daddu     $a2, $s1, $zero
     /* 1636D4 00263554 02004010 */  beqz       $v0, .L00263560
     /* 1636D8 00263558 2041033C */   lui       $v1, (0x41200000 >> 16)

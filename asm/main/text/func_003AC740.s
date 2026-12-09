@@ -1250,7 +1250,7 @@ glabel func_003AC740
     /* 2ADB30 003AD9B0 2D200000 */   daddu     $a0, $zero, $zero
     /* 2ADB34 003AD9B4 D823090C */  jal        GetPad__4CPadFi
     /* 2ADB38 003AD9B8 00000000 */   nop
-    /* 2ADB3C 003AD9BC 2826090C */  jal        func_002498A0
+    /* 2ADB3C 003AD9BC 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 2ADB40 003AD9C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 2ADB44 003AD9C4 04004010 */  beqz       $v0, .L003AD9D8
     /* 2ADB48 003AD9C8 2D208002 */   daddu     $a0, $s4, $zero

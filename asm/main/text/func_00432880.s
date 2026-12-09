@@ -22,13 +22,13 @@ glabel func_00432880
     /* 332A24 004328A4 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 332A28 004328A8 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 332A2C 004328AC B404A28C */  lw         $v0, 0x4B4($a1)
-    /* 332A30 004328B0 D0E5110C */  jal        func_00479740
+    /* 332A30 004328B0 D0E5110C */  jal        GetClosestVehicleInRange__15CVehicleScannerCFv
     /* 332A34 004328B4 D4004424 */   addiu     $a0, $v0, 0xD4
     /* 332A38 004328B8 2D804000 */  daddu      $s0, $v0, $zero
     /* 332A3C 004328BC 0F000012 */  beqz       $s0, .L004328FC
     /* 332A40 004328C0 00000000 */   nop
     /* 332A44 004328C4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 332A48 004328C8 4806110C */  jal        func_00441920
+    /* 332A48 004328C8 4806110C */  jal        IsVehicleStealable__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 332A4C 004328CC 2D282002 */   daddu     $a1, $s1, $zero
     /* 332A50 004328D0 0A004010 */  beqz       $v0, .L004328FC
     /* 332A54 004328D4 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_00432880
     /* 332B2C 004329AC 08000045 */  bc1f       .L004329D0
     /* 332B30 004329B0 00000000 */   nop
     /* 332B34 004329B4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 332B38 004329B8 4806110C */  jal        func_00441920
+    /* 332B38 004329B8 4806110C */  jal        IsVehicleStealable__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 332B3C 004329BC 2D282002 */   daddu     $a1, $s1, $zero
     /* 332B40 004329C0 03004010 */  beqz       $v0, .L004329D0
     /* 332B44 004329C4 00000000 */   nop

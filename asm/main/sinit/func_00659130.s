@@ -71,9 +71,9 @@ glabel func_00659130
     /* 559398 00659218 04000724 */  addiu      $a3, $zero, 0x4
     /* 55939C 0065921C 1859150C */  jal        __construct_array
     /* 5593A0 00659220 84030824 */   addiu     $t0, $zero, 0x384
-    /* 5593A4 00659224 7200043C */  lui        $a0, %hi(D_00727680)
+    /* 5593A4 00659224 7200043C */  lui        $a0, %hi(m_aTempColPts__6CWorld)
     /* 5593A8 00659228 1600053C */  lui        $a1, %hi(func_0015ECC0)
-    /* 5593AC 0065922C 80768424 */  addiu      $a0, $a0, %lo(D_00727680)
+    /* 5593AC 0065922C 80768424 */  addiu      $a0, $a0, %lo(m_aTempColPts__6CWorld)
     /* 5593B0 00659230 C0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECC0)
     /* 5593B4 00659234 2D300000 */  daddu      $a2, $zero, $zero
     /* 5593B8 00659238 30000724 */  addiu      $a3, $zero, 0x30

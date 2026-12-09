@@ -126,7 +126,7 @@ glabel func_00136AF0
     /* 36E20 00136CA0 0000868E */  lw         $a2, 0x0($s4)
     /* 36E24 00136CA4 6002A427 */  addiu      $a0, $sp, 0x260
     /* 36E28 00136CA8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 36E2C 00136CAC 24CE0B0C */  jal        func_002F3890
+    /* 36E2C 00136CAC 24CE0B0C */  jal        AddTrace__13CBulletTracesFP7CVectorP7CVectoriP7CEntity
     /* 36E30 00136CB0 2D386002 */   daddu     $a3, $s3, $zero
     /* 36E34 00136CB4 0300C013 */  beqz       $fp, .L00136CC4
     /* 36E38 00136CB8 00000000 */   nop
@@ -498,7 +498,7 @@ glabel func_00136AF0
     /* 37390 00137210 8400043C */  lui        $a0, %hi(g_fx)
     /* 37394 00137214 10000626 */  addiu      $a2, $s0, 0x10
     /* 37398 00137218 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3739C 0013721C 5C14120C */  jal        func_00485170
+    /* 3739C 0013721C 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 373A0 00137220 60078424 */   addiu     $a0, $a0, %lo(g_fx)
     /* 373A4 00137224 1D040010 */  b          .L0013829C
     /* 373A8 00137228 00000000 */   nop
@@ -541,7 +541,7 @@ glabel func_00136AF0
     /* 37430 001372B0 8400043C */  lui        $a0, %hi(g_fx)
     /* 37434 001372B4 10000626 */  addiu      $a2, $s0, 0x10
     /* 37438 001372B8 60078424 */  addiu      $a0, $a0, %lo(g_fx)
-    /* 3743C 001372BC 8417120C */  jal        func_00485E10
+    /* 3743C 001372BC 8417120C */  jal        AddTyreBurst__4Fx_cFR7CVectorR7CVector
     /* 37440 001372C0 2D280002 */   daddu     $a1, $s0, $zero
     /* 37444 001372C4 8C036012 */  beqz       $s3, .L001380F8
     /* 37448 001372C8 00000000 */   nop
@@ -672,7 +672,7 @@ glabel func_00136AF0
     /* 37624 001374A4 33000010 */  b          .L00137574
     /* 37628 001374A8 00000000 */   nop
   .L001374AC:
-    /* 3762C 001374AC F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 3762C 001374AC F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 37630 001374B0 01200346 */  sub.s      $f0, $f4, $f3
     /* 37634 001374B4 36000146 */  c.le.s     $f0, $f1
     /* 37638 001374B8 03000145 */  bc1t       .L001374C8
@@ -763,7 +763,7 @@ glabel func_00136AF0
     /* 37774 001375F4 34000010 */  b          .L001376C8
     /* 37778 001375F8 FF006330 */   andi      $v1, $v1, 0xFF
   .L001375FC:
-    /* 3777C 001375FC F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 3777C 001375FC F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 37780 00137600 01200346 */  sub.s      $f0, $f4, $f3
     /* 37784 00137604 36000146 */  c.le.s     $f0, $f1
     /* 37788 00137608 03000145 */  bc1t       .L00137618
@@ -849,7 +849,7 @@ glabel func_00136AF0
     /* 378B0 00137730 01000546 */  sub.s      $f0, $f0, $f5
     /* 378B4 00137734 43080246 */  div.s      $f1, $f1, $f2
     /* 378B8 00137738 1A180046 */  mula.s     $f3, $f0
-    /* 378BC 0013773C E017120C */  jal        func_00485F80
+    /* 378BC 0013773C E017120C */  jal        AddBulletImpact__4Fx_cFR7CVectorR7CVectoriif
     /* 378C0 00137740 1C0B0546 */   madd.s    $f12, $f1, $f5
   .L00137744:
     /* 378C4 00137744 0000848E */  lw         $a0, 0x0($s4)
@@ -957,7 +957,7 @@ glabel func_00136AF0
     /* 37A3C 001378BC 33000010 */  b          .L0013798C
     /* 37A40 001378C0 2D180000 */   daddu     $v1, $zero, $zero
   .L001378C4:
-    /* 37A44 001378C4 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 37A44 001378C4 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 37A48 001378C8 01200346 */  sub.s      $f0, $f4, $f3
     /* 37A4C 001378CC 36000146 */  c.le.s     $f0, $f1
     /* 37A50 001378D0 03000145 */  bc1t       .L001378E0
@@ -1048,7 +1048,7 @@ glabel func_00136AF0
     /* 37B8C 00137A0C 34000010 */  b          .L00137AE0
     /* 37B90 00137A10 FF006330 */   andi      $v1, $v1, 0xFF
   .L00137A14:
-    /* 37B94 00137A14 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 37B94 00137A14 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 37B98 00137A18 01200346 */  sub.s      $f0, $f4, $f3
     /* 37B9C 00137A1C 36000146 */  c.le.s     $f0, $f1
     /* 37BA0 00137A20 03000145 */  bc1t       .L00137A30
@@ -1134,7 +1134,7 @@ glabel func_00136AF0
     /* 37CC8 00137B48 01000546 */  sub.s      $f0, $f0, $f5
     /* 37CCC 00137B4C 43080246 */  div.s      $f1, $f1, $f2
     /* 37CD0 00137B50 1A180046 */  mula.s     $f3, $f0
-    /* 37CD4 00137B54 E017120C */  jal        func_00485F80
+    /* 37CD4 00137B54 E017120C */  jal        AddBulletImpact__4Fx_cFR7CVectorR7CVectoriif
     /* 37CD8 00137B58 1C0B0546 */   madd.s    $f12, $f1, $f5
   .L00137B5C:
     /* 37CDC 00137B5C 6601C013 */  beqz       $fp, .L001380F8
@@ -1174,7 +1174,7 @@ glabel func_00136AF0
     /* 37D60 00137BE0 33000010 */  b          .L00137CB0
     /* 37D64 00137BE4 00000000 */   nop
   .L00137BE8:
-    /* 37D68 00137BE8 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 37D68 00137BE8 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 37D6C 00137BEC 01200346 */  sub.s      $f0, $f4, $f3
     /* 37D70 00137BF0 36000146 */  c.le.s     $f0, $f1
     /* 37D74 00137BF4 03000145 */  bc1t       .L00137C04
@@ -1265,7 +1265,7 @@ glabel func_00136AF0
     /* 37EB0 00137D30 34000010 */  b          .L00137E04
     /* 37EB4 00137D34 FF004230 */   andi      $v0, $v0, 0xFF
   .L00137D38:
-    /* 37EB8 00137D38 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 37EB8 00137D38 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 37EBC 00137D3C 01200346 */  sub.s      $f0, $f4, $f3
     /* 37EC0 00137D40 36000146 */  c.le.s     $f0, $f1
     /* 37EC4 00137D44 03000145 */  bc1t       .L00137D54
@@ -1351,7 +1351,7 @@ glabel func_00136AF0
     /* 37FEC 00137E6C 01000546 */  sub.s      $f0, $f0, $f5
     /* 37FF0 00137E70 43080246 */  div.s      $f1, $f1, $f2
     /* 37FF4 00137E74 1A180046 */  mula.s     $f3, $f0
-    /* 37FF8 00137E78 E017120C */  jal        func_00485F80
+    /* 37FF8 00137E78 E017120C */  jal        AddBulletImpact__4Fx_cFR7CVectorR7CVectoriif
     /* 37FFC 00137E7C 1C0B0546 */   madd.s    $f12, $f1, $f5
   .L00137E80:
     /* 38000 00137E80 40014292 */  lbu        $v0, 0x140($s2)
@@ -1632,7 +1632,7 @@ glabel func_00136AF0
     /* 38408 00138288 1C02A1E7 */  swc1       $f1, 0x21C($sp)
     /* 3840C 0013828C 1802A0E7 */  swc1       $f0, 0x218($sp)
     /* 38410 00138290 0000868E */  lw         $a2, 0x0($s4)
-    /* 38414 00138294 24CE0B0C */  jal        func_002F3890
+    /* 38414 00138294 24CE0B0C */  jal        AddTrace__13CBulletTracesFP7CVectorP7CVectoriP7CEntity
     /* 38418 00138298 2D386002 */   daddu     $a3, $s3, $zero
   .L0013829C:
     /* 3841C 0013829C 27006012 */  beqz       $s3, .L0013833C

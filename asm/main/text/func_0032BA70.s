@@ -22,7 +22,7 @@ glabel func_0032BA70
     /* 22BC14 0032BA94 01006330 */  andi       $v1, $v1, 0x1
     /* 22BC18 0032BA98 09006010 */  beqz       $v1, .L0032BAC0
     /* 22BC1C 0032BA9C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 22BC20 0032BAA0 50B80C0C */  jal        func_0032E140
+    /* 22BC20 0032BAA0 50B80C0C */  jal        CalculateLeanMatrix__5CBikeFv
     /* 22BC24 0032BAA4 00000000 */   nop
     /* 22BC28 0032BAA8 2D200002 */  daddu      $a0, $s0, $zero
     /* 22BC2C 0032BAAC 10060626 */  addiu      $a2, $s0, 0x610

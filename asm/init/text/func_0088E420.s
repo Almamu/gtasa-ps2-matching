@@ -32,7 +32,7 @@ glabel func_0088E420
     /* AEC 0088E46C 8A00053C */  lui        $a1, %hi(D_008A1B60)
     /* AF0 0088E470 401B8424 */  addiu      $a0, $a0, %lo(D_008A1B40)
     /* AF4 0088E474 601BA524 */  addiu      $a1, $a1, %lo(D_008A1B60)
-    /* AF8 0088E478 B419090C */  jal        func_002466D0
+    /* AF8 0088E478 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* AFC 0088E47C 2D300000 */   daddu     $a2, $zero, $zero
     /* B00 0088E480 9C05040C */  jal        func_00101670
     /* B04 0088E484 1F000424 */   addiu     $a0, $zero, 0x1F
@@ -45,7 +45,7 @@ glabel func_0088E420
     /* B20 0088E4A0 8A00053C */  lui        $a1, %hi(D_008A1B98)
     /* B24 0088E4A4 801B8424 */  addiu      $a0, $a0, %lo(D_008A1B80)
     /* B28 0088E4A8 981BA524 */  addiu      $a1, $a1, %lo(D_008A1B98)
-    /* B2C 0088E4AC B419090C */  jal        func_002466D0
+    /* B2C 0088E4AC B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* B30 0088E4B0 2D300000 */   daddu     $a2, $zero, $zero
     /* B34 0088E4B4 9C05040C */  jal        func_00101670
     /* B38 0088E4B8 17000424 */   addiu     $a0, $zero, 0x17
@@ -58,7 +58,7 @@ glabel func_0088E420
     /* B54 0088E4D4 8A00053C */  lui        $a1, %hi(D_008A1BD0)
     /* B58 0088E4D8 B01B8424 */  addiu      $a0, $a0, %lo(D_008A1BB0)
     /* B5C 0088E4DC D01BA524 */  addiu      $a1, $a1, %lo(D_008A1BD0)
-    /* B60 0088E4E0 B419090C */  jal        func_002466D0
+    /* B60 0088E4E0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* B64 0088E4E4 2D300000 */   daddu     $a2, $zero, $zero
     /* B68 0088E4E8 9C05040C */  jal        func_00101670
     /* B6C 0088E4EC 19000424 */   addiu     $a0, $zero, 0x19

@@ -503,7 +503,7 @@ glabel CreateWaitingCoppers__11CPopulationF7CVectorf
     /* ADCA4 001ADB24 2D300000 */  daddu      $a2, $zero, $zero
     /* ADCA8 001ADB28 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* ADCAC 001ADB2C 68004424 */   addiu     $a0, $v0, 0x68
-    /* ADCB0 001ADB30 2009120C */  jal        func_00482480
+    /* ADCB0 001ADB30 2009120C */  jal        Process__16CPedIntelligenceFv
     /* ADCB4 001ADB34 B404648E */   lw        $a0, 0x4B4($s3)
     /* ADCB8 001ADB38 C000A427 */  addiu      $a0, $sp, 0xC0
     /* ADCBC 001ADB3C FFFF0524 */  addiu      $a1, $zero, -0x1

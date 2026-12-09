@@ -88,7 +88,7 @@ glabel ProcessBoatMovingOverWater__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47DB50 0057D9D0 02001446 */  mul.s      $f0, $f0, $f20
     /* 47DB54 0057D9D4 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 47DB58 0057D9D8 00130046 */  add.s      $f12, $f2, $f0
-    /* 47DB5C 0057D9DC 600C81C7 */  lwc1       $f1, %gp_rel(D_0066BE50)($gp)
+    /* 47DB5C 0057D9DC 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 47DB60 0057D9E0 00008244 */  mtc1       $v0, $f0
     /* 47DB64 0057D9E4 00000000 */  nop
     /* 47DB68 0057D9E8 34080046 */  c.lt.s     $f1, $f0

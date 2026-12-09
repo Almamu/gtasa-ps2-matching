@@ -233,13 +233,13 @@ glabel MoveBonesToTarget__9IKChain_cFv
     /* 3FA1CC 004FA04C 2C00428E */  lw         $v0, 0x2C($s2)
     /* 3FA1D0 004FA050 05004010 */  beqz       $v0, .L004FA068
     /* 3FA1D4 004FA054 40004524 */   addiu     $a1, $v0, 0x40
-    /* 3FA1D8 004FA058 8A5E0E0C */  jal        func_00397A28
+    /* 3FA1D8 004FA058 8A5E0E0C */  jal        RtQuatConvertFromMatrix
     /* 3FA1DC 004FA05C D000A427 */   addiu     $a0, $sp, 0xD0
     /* 3FA1E0 004FA060 05000010 */  b          .L004FA078
     /* 3FA1E4 004FA064 00000000 */   nop
   .L004FA068:
     /* 3FA1E8 004FA068 1400858E */  lw         $a1, 0x14($s4)
-    /* 3FA1EC 004FA06C 8A5E0E0C */  jal        func_00397A28
+    /* 3FA1EC 004FA06C 8A5E0E0C */  jal        RtQuatConvertFromMatrix
     /* 3FA1F0 004FA070 D000A427 */   addiu     $a0, $sp, 0xD0
     /* 3FA1F4 004FA074 00000000 */  nop
   .L004FA078:

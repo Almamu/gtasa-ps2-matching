@@ -111,7 +111,7 @@ glabel func_0043DB60
     /* 33DE54 0043DCD4 33000010 */  b          .L0043DDA4
     /* 33DE58 0043DCD8 2D100000 */   daddu     $v0, $zero, $zero
   .L0043DCDC:
-    /* 33DE5C 0043DCDC F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 33DE5C 0043DCDC F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 33DE60 0043DCE0 01200346 */  sub.s      $f0, $f4, $f3
     /* 33DE64 0043DCE4 36000146 */  c.le.s     $f0, $f1
     /* 33DE68 0043DCE8 03000145 */  bc1t       .L0043DCF8
@@ -203,7 +203,7 @@ glabel func_0043DB60
     /* 33DFA8 0043DE28 34000010 */  b          .L0043DEFC
     /* 33DFAC 0043DE2C FF004230 */   andi      $v0, $v0, 0xFF
   .L0043DE30:
-    /* 33DFB0 0043DE30 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 33DFB0 0043DE30 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 33DFB4 0043DE34 01200346 */  sub.s      $f0, $f4, $f3
     /* 33DFB8 0043DE38 36000146 */  c.le.s     $f0, $f1
     /* 33DFBC 0043DE3C 03000145 */  bc1t       .L0043DE4C
@@ -303,7 +303,7 @@ glabel func_0043DB60
     /* 33E114 0043DF94 33000010 */  b          .L0043E064
     /* 33E118 0043DF98 00000000 */   nop
   .L0043DF9C:
-    /* 33E11C 0043DF9C F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* 33E11C 0043DF9C F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 33E120 0043DFA0 41200046 */  sub.s      $f1, $f4, $f0
     /* 33E124 0043DFA4 36080246 */  c.le.s     $f1, $f2
     /* 33E128 0043DFA8 03000145 */  bc1t       .L0043DFB8
@@ -392,7 +392,7 @@ glabel func_0043DB60
     /* 33E25C 0043E0DC 34000010 */  b          .L0043E1B0
     /* 33E260 0043E0E0 FF004230 */   andi      $v0, $v0, 0xFF
   .L0043E0E4:
-    /* 33E264 0043E0E4 F40082C7 */  lwc1       $f2, %gp_rel(D_0066B2E4)($gp)
+    /* 33E264 0043E0E4 F40082C7 */  lwc1       $f2, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 33E268 0043E0E8 41200046 */  sub.s      $f1, $f4, $f0
     /* 33E26C 0043E0EC 36080246 */  c.le.s     $f1, $f2
     /* 33E270 0043E0F0 03000145 */  bc1t       .L0043E100

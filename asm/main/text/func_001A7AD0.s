@@ -73,10 +73,10 @@ glabel func_001A7AD0
     /* A7D1C 001A7B9C 10000012 */  beqz       $s0, .L001A7BE0
     /* A7D20 001A7BA0 00000000 */   nop
     /* A7D24 001A7BA4 B804458E */  lw         $a1, 0x4B8($s2)
-    /* A7D28 001A7BA8 6000033C */  lui        $v1, %hi(D_005F8FB0)
+    /* A7D28 001A7BA8 6000033C */  lui        $v1, %hi(PLAYER_SPRINT_SET)
     /* A7D2C 001A7BAC 6000023C */  lui        $v0, %hi(D_005F8FC0)
     /* A7D30 001A7BB0 40211100 */  sll        $a0, $s1, 5
-    /* A7D34 001A7BB4 B08F6324 */  addiu      $v1, $v1, %lo(D_005F8FB0)
+    /* A7D34 001A7BB4 B08F6324 */  addiu      $v1, $v1, %lo(PLAYER_SPRINT_SET)
     /* A7D38 001A7BB8 C08F4224 */  addiu      $v0, $v0, %lo(D_005F8FC0)
     /* A7D3C 001A7BBC 21186400 */  addu       $v1, $v1, $a0
     /* A7D40 001A7BC0 21104400 */  addu       $v0, $v0, $a0

@@ -174,7 +174,7 @@ glabel func_002035A0
     /* 103978 002037F8 A80982AF */   sw        $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10397C 002037FC 1C02858E */  lw         $a1, 0x21C($s4)
     /* 103980 00203800 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 103984 00203804 4899080C */  jal        func_00226520
+    /* 103984 00203804 4899080C */  jal        CameraVehicleModeSpecialCases__7CCameraFP8CVehicle
     /* 103988 00203808 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 10398C 0020380C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 103990 00203810 9C018526 */  addiu      $a1, $s4, 0x19C
@@ -588,7 +588,7 @@ glabel func_002035A0
     /* 103FA4 00203E24 00001446 */  add.s      $f0, $f0, $f20
     /* 103FA8 00203E28 000020E6 */  swc1       $f0, 0x0($s1)
     /* 103FAC 00203E2C 1C02858E */  lw         $a1, 0x21C($s4)
-    /* 103FB0 00203E30 D499080C */  jal        func_00226750
+    /* 103FB0 00203E30 D499080C */  jal        HandleCameraMotionForDucking__7CCameraFP4CPedP7CVectorP7CVectorb
     /* 103FB4 00203E34 2D400000 */   daddu     $t0, $zero, $zero
     /* 103FB8 00203E38 1C02858E */  lw         $a1, 0x21C($s4)
     /* 103FBC 00203E3C 7000043C */  lui        $a0, %hi(TheCamera)

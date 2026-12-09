@@ -37,7 +37,7 @@ glabel MessageScreen__12CMenuManagerFPCcbb
     /* 13EB3C 0023E9BC 2D380000 */  daddu      $a3, $zero, $zero
     /* 13EB40 0023E9C0 2D400000 */  daddu      $t0, $zero, $zero
     /* 13EB44 0023E9C4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13EB48 0023E9C8 FC17090C */  jal        func_00245FF0
+    /* 13EB48 0023E9C8 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13EB4C 0023E9CC FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 13EB50 0023E9D0 0C004014 */  bnez       $v0, .L0023EA04
     /* 13EB54 0023E9D4 00000000 */   nop
@@ -49,7 +49,7 @@ glabel MessageScreen__12CMenuManagerFPCcbb
     /* 13EB68 0023E9E8 2D380000 */  daddu      $a3, $zero, $zero
     /* 13EB6C 0023E9EC 2D400000 */  daddu      $t0, $zero, $zero
     /* 13EB70 0023E9F0 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13EB74 0023E9F4 FC17090C */  jal        func_00245FF0
+    /* 13EB74 0023E9F4 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13EB78 0023E9F8 2D500000 */   daddu     $t2, $zero, $zero
     /* 13EB7C 0023E9FC 2B004010 */  beqz       $v0, .L0023EAAC
     /* 13EB80 0023EA00 00000000 */   nop

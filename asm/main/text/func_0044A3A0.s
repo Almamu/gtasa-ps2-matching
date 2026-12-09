@@ -21,7 +21,7 @@ glabel func_0044A3A0
     /* 34A540 0044A3C0 07004014 */  bnez       $v0, .L0044A3E0
     /* 34A544 0044A3C4 2D80A000 */   daddu     $s0, $a1, $zero
     /* 34A548 0044A3C8 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34A54C 0044A3CC 302B110C */  jal        func_0044ACC0
+    /* 34A54C 0044A3CC 302B110C */  jal        CreateSubTask__27CTaskComplexWalkRoundObjectCFiPC4CPed
     /* 34A550 0044A3D0 16050524 */   addiu     $a1, $zero, 0x516
     /* 34A554 0044A3D4 7C000010 */  b          .L0044A5C8
     /* 34A558 0044A3D8 00000000 */   nop
@@ -50,7 +50,7 @@ glabel func_0044A3A0
     /* 34A5AC 0044A42C 0000428C */  lw         $v0, 0x0($v0)
     /* 34A5B0 0044A430 05004010 */  beqz       $v0, .L0044A448
     /* 34A5B4 0044A434 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34A5B8 0044A438 302B110C */  jal        func_0044ACC0
+    /* 34A5B8 0044A438 302B110C */  jal        CreateSubTask__27CTaskComplexWalkRoundObjectCFiPC4CPed
     /* 34A5BC 0044A43C 2D300002 */   daddu     $a2, $s0, $zero
     /* 34A5C0 0044A440 5F000010 */  b          .L0044A5C0
     /* 34A5C4 0044A444 2D904000 */   daddu     $s2, $v0, $zero
@@ -113,7 +113,7 @@ glabel func_0044A3A0
   .L0044A520:
     /* 34A6A0 0044A520 2D202002 */  daddu      $a0, $s1, $zero
     /* 34A6A4 0044A524 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34A6A8 0044A528 302B110C */  jal        func_0044ACC0
+    /* 34A6A8 0044A528 302B110C */  jal        CreateSubTask__27CTaskComplexWalkRoundObjectCFiPC4CPed
     /* 34A6AC 0044A52C 89030524 */   addiu     $a1, $zero, 0x389
     /* 34A6B0 0044A530 23000010 */  b          .L0044A5C0
     /* 34A6B4 0044A534 2D904000 */   daddu     $s2, $v0, $zero
@@ -145,14 +145,14 @@ glabel func_0044A3A0
   .L0044A590:
     /* 34A710 0044A590 2D202002 */  daddu      $a0, $s1, $zero
     /* 34A714 0044A594 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34A718 0044A598 302B110C */  jal        func_0044ACC0
+    /* 34A718 0044A598 302B110C */  jal        CreateSubTask__27CTaskComplexWalkRoundObjectCFiPC4CPed
     /* 34A71C 0044A59C 16050524 */   addiu     $a1, $zero, 0x516
     /* 34A720 0044A5A0 07000010 */  b          .L0044A5C0
     /* 34A724 0044A5A4 2D904000 */   daddu     $s2, $v0, $zero
   .L0044A5A8:
     /* 34A728 0044A5A8 2D202002 */  daddu      $a0, $s1, $zero
     /* 34A72C 0044A5AC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34A730 0044A5B0 302B110C */  jal        func_0044ACC0
+    /* 34A730 0044A5B0 302B110C */  jal        CreateSubTask__27CTaskComplexWalkRoundObjectCFiPC4CPed
     /* 34A734 0044A5B4 16050524 */   addiu     $a1, $zero, 0x516
     /* 34A738 0044A5B8 2D904000 */  daddu      $s2, $v0, $zero
     /* 34A73C 0044A5BC 00000000 */  nop

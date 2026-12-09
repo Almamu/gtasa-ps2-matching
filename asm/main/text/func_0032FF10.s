@@ -882,7 +882,7 @@ glabel func_0032FF10
     /* 230D28 00330BA8 46040046 */  mov.s      $f17, $f0
     /* 230D2C 00330BAC 00000000 */  nop
   .L00330BB0:
-    /* 230D30 00330BB0 84250A0C */  jal        func_00289610
+    /* 230D30 00330BB0 84250A0C */  jal        ClearPedsFromArea__6CWorldFffffff
     /* 230D34 00330BB4 00000000 */   nop
     /* 230D38 00330BB8 6D010010 */  b          .L00331170
     /* 230D3C 00330BBC 2D100000 */   daddu     $v0, $zero, $zero
@@ -922,7 +922,7 @@ glabel func_0032FF10
     /* 230DB8 00330C38 7000013C */  lui        $at, %hi(ScriptParams)
     /* 230DBC 00330C3C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 230DC0 00330C40 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 230DC4 00330C44 1C4C0B0C */  jal        func_002D3070
+    /* 230DC4 00330C44 1C4C0B0C */  jal        RegisterFastestTime__6CStatsFii
     /* 230DC8 00330C48 B4E0258C */   lw        $a1, %lo(D_006FE0B4)($at)
     /* 230DCC 00330C4C 48010010 */  b          .L00331170
     /* 230DD0 00330C50 2D100000 */   daddu     $v0, $zero, $zero

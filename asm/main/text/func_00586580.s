@@ -457,7 +457,7 @@ glabel ComputeRouteRoundEntityBoundingBox__20CPedGeometryAnalyserFRC4CPedRC7CVec
     /* 486D88 00586C08 C804A827 */  addiu      $t0, $sp, 0x4C8
     /* 486D8C 00586C0C 0000A2E4 */  swc1       $f2, 0x0($a1)
     /* 486D90 00586C10 0400A1E4 */  swc1       $f1, 0x4($a1)
-    /* 486D94 00586C14 44B1040C */  jal        func_0012C510
+    /* 486D94 00586C14 44B1040C */  jal        IntersectRay__10CColSphereCFRC7CVectorRC7CVectorR7CVectorR7CVector
     /* 486D98 00586C18 0800A0E4 */   swc1      $f0, 0x8($a1)
     /* 486D9C 00586C1C 03004014 */  bnez       $v0, .L00586C2C
     /* 486DA0 00586C20 00000000 */   nop

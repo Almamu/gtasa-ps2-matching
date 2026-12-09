@@ -253,7 +253,7 @@ glabel func_0023ADA0
     /* 13B294 0023B114 2D380000 */  daddu      $a3, $zero, $zero
     /* 13B298 0023B118 2D400000 */  daddu      $t0, $zero, $zero
     /* 13B29C 0023B11C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13B2A0 0023B120 FC17090C */  jal        func_00245FF0
+    /* 13B2A0 0023B120 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B2A4 0023B124 FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 13B2A8 0023B128 CC18090C */  jal        func_00246330
     /* 13B2AC 0023B12C 00000000 */   nop
@@ -263,7 +263,7 @@ glabel func_0023ADA0
     /* 13B2BC 0023B13C 2D380000 */  daddu      $a3, $zero, $zero
     /* 13B2C0 0023B140 2D400000 */  daddu      $t0, $zero, $zero
     /* 13B2C4 0023B144 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13B2C8 0023B148 FC17090C */  jal        func_00245FF0
+    /* 13B2C8 0023B148 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B2CC 0023B14C FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 13B2D0 0023B150 CC18090C */  jal        func_00246330
     /* 13B2D4 0023B154 00000000 */   nop
@@ -291,7 +291,7 @@ glabel func_0023ADA0
     /* 13B324 0023B1A4 2D380000 */  daddu      $a3, $zero, $zero
     /* 13B328 0023B1A8 2D400000 */  daddu      $t0, $zero, $zero
     /* 13B32C 0023B1AC 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13B330 0023B1B0 FC17090C */  jal        func_00245FF0
+    /* 13B330 0023B1B0 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B334 0023B1B4 FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 13B338 0023B1B8 CC18090C */  jal        func_00246330
     /* 13B33C 0023B1BC 00000000 */   nop
@@ -301,7 +301,7 @@ glabel func_0023ADA0
     /* 13B34C 0023B1CC 2D380000 */  daddu      $a3, $zero, $zero
     /* 13B350 0023B1D0 2D400000 */  daddu      $t0, $zero, $zero
     /* 13B354 0023B1D4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 13B358 0023B1D8 FC17090C */  jal        func_00245FF0
+    /* 13B358 0023B1D8 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B35C 0023B1DC FF000A24 */   addiu     $t2, $zero, 0xFF
     /* 13B360 0023B1E0 CC18090C */  jal        func_00246330
     /* 13B364 0023B1E4 00000000 */   nop

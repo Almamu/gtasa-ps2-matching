@@ -66,7 +66,7 @@ glabel func_00145630
     /* 45884 00145704 04004224 */  addiu      $v0, $v0, 0x4
     /* 45888 00145708 0400A2E4 */  swc1       $f2, 0x4($a1)
     /* 4588C 0014570C 3F004730 */  andi       $a3, $v0, 0x3F
-    /* 45890 00145710 8C16120C */  jal        func_00485A30
+    /* 45890 00145710 8C16120C */  jal        AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
     /* 45894 00145714 0800A1E4 */   swc1      $f1, 0x8($a1)
   .L00145718:
     /* 45898 00145718 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
@@ -372,7 +372,7 @@ glabel func_00145630
     /* 45CFC 00145B7C 10100000 */  mfhi       $v0
     /* 45D00 00145B80 43110200 */  sra        $v0, $v0, 5
     /* 45D04 00145B84 21104300 */  addu       $v0, $v0, $v1
-    /* 45D08 00145B88 3019120C */  jal        func_004864C0
+    /* 45D08 00145B88 3019120C */  jal        AddDebris__4Fx_cFR7CVectorR6RwRGBAfi
     /* 45D0C 00145B8C 01004724 */   addiu     $a3, $v0, 0x1
   .L00145B90:
     /* 45D10 00145B90 5000BFDF */  ld         $ra, 0x50($sp)

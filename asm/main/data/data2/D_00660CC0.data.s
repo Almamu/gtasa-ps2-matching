@@ -9,7 +9,7 @@ nonmatching __vt__31CTaskComplexEvasiveDiveAndGetUp
 dlabel __vt__31CTaskComplexEvasiveDiveAndGetUp
     /* 560E40 00660CC0 00000000 */ .word 0x00000000
     /* 560E44 00660CC4 00000000 */ .word 0x00000000
-    /* 560E48 00660CC8 405B4400 */ .word func_00445B40
+    /* 560E48 00660CC8 405B4400 */ .word __dt__31CTaskComplexEvasiveDiveAndGetUpFv
     /* 560E4C 00660CCC 40BF4400 */ .word Clone__31CTaskComplexEvasiveDiveAndGetUpCFv
     /* 560E50 00660CD0 70B02B00 */ .word func_002BB070
     /* 560E54 00660CD4 80B02B00 */ .word func_002BB080

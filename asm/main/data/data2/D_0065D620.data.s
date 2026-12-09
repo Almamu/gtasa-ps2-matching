@@ -19,16 +19,16 @@ dlabel __vt__8CTrailer
     /* 55D7C4 0065D644 F0E72200 */ .word func_0022E7F0
     /* 55D7C8 0065D648 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D7CC 0065D64C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55D7D0 0065D650 60953D00 */ .word func_003D9560
+    /* 55D7D0 0065D650 60953D00 */ .word ProcessControl__8CTrailerFv
     /* 55D7D4 0065D654 40E52400 */ .word func_0024E540
-    /* 55D7D8 0065D658 E0F52400 */ .word func_0024F5E0
+    /* 55D7D8 0065D658 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55D7DC 0065D65C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55D7E0 0065D660 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55D7E4 0065D664 10811600 */ .word func_00168110
     /* 55D7E8 0065D668 00871600 */ .word func_00168700
     /* 55D7EC 0065D66C 609D3D00 */ .word func_003D9D60
     /* 55D7F0 0065D670 10421500 */ .word func_00154210
-    /* 55D7F4 0065D674 D0072700 */ .word func_002707D0
+    /* 55D7F4 0065D674 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D7F8 0065D678 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55D7FC 0065D67C C0EA1500 */ .word func_0015EAC0
     /* 55D800 0065D680 00A83D00 */ .word ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint
@@ -77,7 +77,7 @@ dlabel __vt__8CTrailer
     /* 55D8AC 0065D72C 20528900 */ .word 0x00895220
     /* 55D8B0 0065D730 10973D00 */ .word ProcessAI__8CTrailerFRUi
     /* 55D8B4 0065D734 10A03D00 */ .word ResetSuspension__8CTrailerFv
-    /* 55D8B8 0065D738 407D1400 */ .word func_00147D40
+    /* 55D8B8 0065D738 407D1400 */ .word ProcessFlyingCarStuff__11CAutomobileFv
     /* 55D8BC 0065D73C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55D8C0 0065D740 A0983D00 */ .word ProcessSuspension__8CTrailerFv
     /* 55D8C4 0065D744 00000000 */ .word 0x00000000

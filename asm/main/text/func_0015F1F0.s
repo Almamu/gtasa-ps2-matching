@@ -463,7 +463,7 @@ glabel func_0015F1F0
     /* 5FA20 0015F8A0 80101100 */  sll        $v0, $s1, 2
     /* 5FA24 0015F8A4 21105000 */  addu       $v0, $v0, $s0
     /* 5FA28 0015F8A8 6806448C */  lw         $a0, 0x668($v0)
-    /* 5FA2C 0015F8AC FC560F0C */  jal        func_003D5BF0
+    /* 5FA2C 0015F8AC FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 5FA30 0015F8B0 01000524 */   addiu     $a1, $zero, 0x1
     /* 5FA34 0015F8B4 00000000 */  nop
   .L0015F8B8:

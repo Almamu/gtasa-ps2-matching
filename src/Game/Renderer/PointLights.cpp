@@ -76,9 +76,10 @@ void CPointLights::AddLight(UInt8 Type, CVector Coors, CVector Dir, float Range,
                     else
                     {
                         Mult = 1.0f - (Distance / (Range + POINTLIGHT_CAMERA_MARGIN) - 0.75f) * 4.0f;
-                        aLights[NumLights].Red = Mult * Red;
-                        aLights[NumLights].Green = Mult * Green;
-                        aLights[NumLights].Blue = Mult * Blue;
+                        // the colour first in each product on the PS2 (2a3e10)
+                        aLights[NumLights].Red = Red * Mult;
+                        aLights[NumLights].Green = Green * Mult;
+                        aLights[NumLights].Blue = Blue * Mult;
                     }
                     NumLights++;
                 }

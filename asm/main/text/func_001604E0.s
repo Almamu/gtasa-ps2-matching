@@ -1030,7 +1030,7 @@ glabel func_001604E0
     /* 61528 001613A8 03000524 */  addiu      $a1, $zero, 0x3
     /* 6152C 001613AC 46630046 */  mov.s      $f13, $f12
     /* 61530 001613B0 86630046 */  mov.s      $f14, $f12
-    /* 61534 001613B4 7CB2050C */  jal        func_0016C9F0
+    /* 61534 001613B4 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 61538 001613B8 C6630046 */   mov.s     $f15, $f12
     /* 6153C 001613BC 10000010 */  b          .L00161400
     /* 61540 001613C0 00000000 */   nop
@@ -1048,7 +1048,7 @@ glabel func_001604E0
     /* 6156C 001613EC 00000000 */  nop
     /* 61570 001613F0 46630046 */  mov.s      $f13, $f12
     /* 61574 001613F4 86630046 */  mov.s      $f14, $f12
-    /* 61578 001613F8 7CB2050C */  jal        func_0016C9F0
+    /* 61578 001613F8 7CB2050C */  jal        FlyingControl__8CVehicleF12eFlightModelffff
     /* 6157C 001613FC C6630046 */   mov.s     $f15, $f12
   .L00161400:
     /* 61580 00161400 EC052392 */  lbu        $v1, 0x5EC($s1)

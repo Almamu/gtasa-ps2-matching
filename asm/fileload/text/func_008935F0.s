@@ -29,15 +29,15 @@ glabel func_008935F0
     /* 5CB0 00893630 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5CB4 00893634 D86E8424 */   addiu     $a0, $a0, %lo(D_00896ED8)
     /* 5CB8 00893638 8900043C */  lui        $a0, %hi(D_00896EF0)
-    /* 5CBC 0089363C 04C48527 */  addiu      $a1, $gp, %gp_rel(D_006675F4)
+    /* 5CBC 0089363C 04C48527 */  addiu      $a1, $gp, %gp_rel(MI_ROADWORKBARRIER1)
     /* 5CC0 00893640 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5CC4 00893644 F06E8424 */   addiu     $a0, $a0, %lo(D_00896EF0)
     /* 5CC8 00893648 8900043C */  lui        $a0, %hi(D_00896F08)
-    /* 5CCC 0089364C 08C48527 */  addiu      $a1, $gp, %gp_rel(D_006675F8)
+    /* 5CCC 0089364C 08C48527 */  addiu      $a1, $gp, %gp_rel(MI_ROADBLOCKFUCKEDCAR1)
     /* 5CD0 00893650 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5CD4 00893654 086F8424 */   addiu     $a0, $a0, %lo(D_00896F08)
     /* 5CD8 00893658 8900043C */  lui        $a0, %hi(D_00896F18)
-    /* 5CDC 0089365C 0CC48527 */  addiu      $a1, $gp, %gp_rel(D_006675FC)
+    /* 5CDC 0089365C 0CC48527 */  addiu      $a1, $gp, %gp_rel(MI_ROADBLOCKFUCKEDCAR2)
     /* 5CE0 00893660 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5CE4 00893664 186F8424 */   addiu     $a0, $a0, %lo(D_00896F18)
     /* 5CE8 00893668 D0F78427 */  addiu      $a0, $gp, %gp_rel(D_0066A9C0)
@@ -123,7 +123,7 @@ glabel func_008935F0
     /* 5E28 008937A8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5E2C 008937AC 78708424 */   addiu     $a0, $a0, %lo(D_00897078)
     /* 5E30 008937B0 8900043C */  lui        $a0, %hi(D_00897090)
-    /* 5E34 008937B4 ACC38527 */  addiu      $a1, $gp, %gp_rel(D_0066759C)
+    /* 5E34 008937B4 ACC38527 */  addiu      $a1, $gp, %gp_rel(miDoublestreetlight1)
     /* 5E38 008937B8 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 5E3C 008937BC 90708424 */   addiu     $a0, $a0, %lo(D_00897090)
     /* 5E40 008937C0 8900043C */  lui        $a0, %hi(D_008970A8)

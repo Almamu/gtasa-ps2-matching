@@ -92,7 +92,7 @@ glabel DoWeaponEffect__7CWeaponF7CVector7CVector
     /* 3F200 0013F080 1800048E */  lw         $a0, 0x18($s0)
     /* 3F204 0013F084 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3F208 0013F088 00608244 */  mtc1       $v0, $f12
-    /* 3F20C 0013F08C FC560F0C */  jal        func_003D5BF0
+    /* 3F20C 0013F08C FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 3F210 0013F090 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F214 0013F094 13000010 */  b          .L0013F0E4
     /* 3F218 0013F098 1000BFDF */   ld        $ra, 0x10($sp)
@@ -108,7 +108,7 @@ glabel DoWeaponEffect__7CWeaponF7CVector7CVector
     /* 3F23C 0013F0BC 1800048E */  lw         $a0, 0x18($s0)
     /* 3F240 0013F0C0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3F244 0013F0C4 00608244 */  mtc1       $v0, $f12
-    /* 3F248 0013F0C8 FC560F0C */  jal        func_003D5BF0
+    /* 3F248 0013F0C8 FC560F0C */  jal        SetConstTime__10FxSystem_cFUcf
     /* 3F24C 0013F0CC 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F250 0013F0D0 03000010 */  b          .L0013F0E0
     /* 3F254 0013F0D4 00000000 */   nop

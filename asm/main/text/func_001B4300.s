@@ -32,7 +32,7 @@ glabel ProcessTrainCrossingBehaviour__7CObjectFv
     /* B44C8 001B4348 04000426 */  addiu      $a0, $s0, 0x4
     /* B44CC 001B434C 00000000 */  nop
   .L001B4350:
-    /* B44D0 001B4350 00EA0A0C */  jal        func_002BA800
+    /* B44D0 001B4350 00EA0A0C */  jal        FindNearestTrain__6CTrainF7CVectorb
     /* B44D4 001B4354 01000524 */   addiu     $a1, $zero, 0x1
     /* B44D8 001B4358 3D010592 */  lbu        $a1, 0x13D($s0)
     /* B44DC 001B435C 01000330 */  andi       $v1, $zero, 0x1

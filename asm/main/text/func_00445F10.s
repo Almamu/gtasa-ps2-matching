@@ -19,9 +19,9 @@ glabel func_00445F10
     /* 3460A8 00445F28 2D80A000 */  daddu      $s0, $a1, $zero
     /* 3460AC 00445F2C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3460B0 00445F30 06650046 */   mov.s     $f20, $f12
-    /* 3460B4 00445F34 6600023C */  lui        $v0, %hi(D_00660C80)
+    /* 3460B4 00445F34 6600023C */  lui        $v0, %hi(__vt__25CTaskComplexHitPedWithCar)
     /* 3460B8 00445F38 6500013C */  lui        $at, %hi(D_00651288)
-    /* 3460BC 00445F3C 800C4224 */  addiu      $v0, $v0, %lo(D_00660C80)
+    /* 3460BC 00445F3C 800C4224 */  addiu      $v0, $v0, %lo(__vt__25CTaskComplexHitPedWithCar)
     /* 3460C0 00445F40 000022AE */  sw         $v0, 0x0($s1)
     /* 3460C4 00445F44 0C0030AE */  sw         $s0, 0xC($s1)
     /* 3460C8 00445F48 100034E6 */  swc1       $f20, 0x10($s1)

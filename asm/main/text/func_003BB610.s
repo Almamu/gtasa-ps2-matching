@@ -427,8 +427,8 @@ glabel func_003BB610
     /* 2BBD74 003BBBF4 2D400002 */  daddu      $t0, $s0, $zero
     /* 2BBD78 003BBBF8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BBD7C 003BBBFC 1803A627 */  addiu      $a2, $sp, 0x318
-    /* 2BBD80 003BBC00 6500013C */  lui        $at, %hi(D_00651340)
-    /* 2BBD84 003BBC04 40132DC4 */  lwc1       $f13, %lo(D_00651340)($at)
+    /* 2BBD80 003BBC00 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)
+    /* 2BBD84 003BBC04 40132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute)($at)
     /* 2BBD88 003BBC08 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)
     /* 2BBD8C 003BBC0C 48132EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute)($at)
     /* 2BBD90 003BBC10 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
@@ -735,7 +735,7 @@ glabel func_003BB610
     /* 2BC1E0 003BC060 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 2BC1E4 003BC064 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 2BC1E8 003BC068 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2BC1EC 003BC06C A0C1070C */  jal        func_001F0680
+    /* 2BC1EC 003BC06C A0C1070C */  jal        IsPlaybackGoingOnForCar__17CVehicleRecordingFP8CVehicle
     /* 2BC1F0 003BC070 2D800000 */   daddu     $s0, $zero, $zero
     /* 2BC1F4 003BC074 02004010 */  beqz       $v0, .L003BC080
     /* 2BC1F8 003BC078 00000000 */   nop

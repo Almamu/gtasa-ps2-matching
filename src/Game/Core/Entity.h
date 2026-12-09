@@ -288,8 +288,9 @@ inline float CEntity::GetBoundRadius() const
 // The reference helpers (TIDYREF, REGREF) are in Helpers.h. This one cleans up a reference with no test, where the
 // caller's own block has already tested it: libGTASA's line table puts the call, and the object's load with it, at the
 // statement's column (Events.cpp:148:3), as a macro does. It takes the call's own two operands and adds no cast.
-// real name unknown: named from what it wraps (was a written-out call)
-#define CLEAN_UP_REFERENCE(p, pp) (p)->CleanUpOldReference(pp)
+// real name unknown: named from what it wraps (was a written-out call). The PS2 tests the pointer again inside the
+// caller's block (CIdleCam::SetTarget 0x207e1c, CPlantColEntEntry::ReleaseEntry 0x48b90c): TIDYREF's test
+#define CLEAN_UP_REFERENCE(p, pp) TIDYREF(p, pp)
 
 // Entity.cpp's: whether an entity pointer points at a live object in one of the pools, and the wind sway table the
 // plant manager reads too

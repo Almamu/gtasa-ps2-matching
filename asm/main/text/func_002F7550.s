@@ -83,7 +83,7 @@ glabel Render__10C3dMarkersFv
     /* 1F77E0 002F7660 3B000010 */  b          .L002F7750
     /* 1F77E4 002F7664 2D100000 */   daddu     $v0, $zero, $zero
   .L002F7668:
-    /* 1F77E8 002F7668 F40081C7 */  lwc1       $f1, %gp_rel(D_0066B2E4)($gp)
+    /* 1F77E8 002F7668 F40081C7 */  lwc1       $f1, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1F77EC 002F766C 01200346 */  sub.s      $f0, $f4, $f3
     /* 1F77F0 002F7670 36000146 */  c.le.s     $f0, $f1
     /* 1F77F4 002F7674 04000145 */  bc1t       .L002F7688
@@ -190,7 +190,7 @@ glabel Render__10C3dMarkersFv
     /* 1F7958 002F77D8 2000222A */  slti       $v0, $s1, 0x20
     /* 1F795C 002F77DC 6EFF4014 */  bnez       $v0, .L002F7598
     /* 1F7960 002F77E0 00000000 */   nop
-    /* 1F7964 002F77E4 30CA0B0C */  jal        func_002F28C0
+    /* 1F7964 002F77E4 30CA0B0C */  jal        DirectionArrowsDraw__10C3dMarkersFv
     /* 1F7968 002F77E8 00000000 */   nop
     /* 1F796C 002F77EC A4AB0E0C */  jal        FlagPipelineLightsChanged__Fv
     /* 1F7970 002F77F0 00000000 */   nop

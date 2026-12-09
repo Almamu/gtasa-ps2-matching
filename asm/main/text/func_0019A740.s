@@ -132,7 +132,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9AA88 0019A908 2ED50C0C */  jal        RwMatrixRotate
     /* 9AA8C 0019A90C 00000000 */   nop
   .L0019A910:
-    /* 9AA90 0019A910 F408898F */  lw         $t1, %gp_rel(D_0066BAE4)($gp)
+    /* 9AA90 0019A910 F408898F */  lw         $t1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 9AA94 0019A914 7100083C */  lui        $t0, %hi(D_00709640)
     /* 9AA98 0019A918 7100073C */  lui        $a3, %hi(D_00709680)
     /* 9AA9C 0019A91C 7100063C */  lui        $a2, %hi(D_00709540)
@@ -831,7 +831,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9B52C 0019B3AC 2401A1E7 */  swc1       $f1, 0x124($sp)
     /* 9B530 0019B3B0 2001A0E7 */  swc1       $f0, 0x120($sp)
     /* 9B534 0019B3B4 2C010CC6 */  lwc1       $f12, 0x12C($s0)
-    /* 9B538 0019B3B8 5C14120C */  jal        func_00485170
+    /* 9B538 0019B3B8 5C14120C */  jal        AddBlood__4Fx_cFR7CVectorR7CVectorif
     /* 9B53C 0019B3BC 10000724 */   addiu     $a3, $zero, 0x10
   .L0019B3C0:
     /* 9B540 0019B3C0 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)

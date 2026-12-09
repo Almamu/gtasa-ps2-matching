@@ -88,7 +88,7 @@ glabel func_0088F0A0
     /* 184C 0088F1CC 00000000 */   nop
     /* 1850 0088F1D0 7F43023C */  lui        $v0, (0x437F0000 >> 16)
     /* 1854 0088F1D4 00608244 */  mtc1       $v0, $f12
-    /* 1858 0088F1D8 E0A20A0C */  jal        func_002A8B80
+    /* 1858 0088F1D8 E0A20A0C */  jal        SetAlphaFade__5CFontFf
     /* 185C 0088F1DC 00000000 */   nop
     /* 1860 0088F1E0 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 1864 0088F1E4 2D200000 */   daddu     $a0, $zero, $zero

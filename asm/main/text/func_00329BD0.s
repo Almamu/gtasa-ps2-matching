@@ -325,13 +325,13 @@ glabel func_00329BD0
     /* 22A20C 0032A08C 00000000 */  nop
   .L0032A090:
     /* 22A210 0032A090 2D282002 */  daddu      $a1, $s1, $zero
-    /* 22A214 0032A094 9CB50C0C */  jal        func_0032D670
+    /* 22A214 0032A094 9CB50C0C */  jal        DoSoftGroundResistance__5CBikeFRUi
     /* 22A218 0032A098 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A21C 0032A09C 00000000 */  nop
   .L0032A0A0:
     /* 22A220 0032A0A0 D823090C */  jal        GetPad__4CPadFi
     /* 22A224 0032A0A4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 22A228 0032A0A8 2826090C */  jal        func_002498A0
+    /* 22A228 0032A0A8 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 22A22C 0032A0AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 22A230 0032A0B0 19014010 */  beqz       $v0, .L0032A518
     /* 22A234 0032A0B4 2D204002 */   daddu     $a0, $s2, $zero

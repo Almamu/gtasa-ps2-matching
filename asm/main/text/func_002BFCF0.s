@@ -21,7 +21,7 @@ glabel func_002BFCF0
     /* 1BFE90 002BFD10 00000000 */   nop
     /* 1BFE94 002BFD14 84110B0C */  jal        DeleteAllRwObjects__10CStreamingFv
     /* 1BFE98 002BFD18 00000000 */   nop
-    /* 1BFE9C 002BFD1C 30140B0C */  jal        func_002C50C0
+    /* 1BFE9C 002BFD1C 30140B0C */  jal        RemoveAllUnusedModels__10CStreamingFv
     /* 1BFEA0 002BFD20 00000000 */   nop
     /* 1BFEA4 002BFD24 7C00103C */  lui        $s0, %hi(ms_aInfoForModel__10CStreaming)
     /* 1BFEA8 002BFD28 2D880000 */  daddu      $s1, $zero, $zero
