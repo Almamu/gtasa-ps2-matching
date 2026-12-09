@@ -196,7 +196,7 @@ glabel func_002FB4C0
     /* 1FB8E8 002FB768 1400248E */  lw         $a0, 0x14($s1)
     /* 1FB8EC 002FB76C 0C008010 */  beqz       $a0, .L002FB7A0
     /* 1FB8F0 002FB770 00000000 */   nop
-    /* 1FB8F4 002FB774 78F00B0C */  jal        func_002FC1E0
+    /* 1FB8F4 002FB774 78F00B0C */  jal        GetForward__7CMatrixFv
     /* 1FB8F8 002FB778 00000000 */   nop
     /* 1FB8FC 002FB77C 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 1FB900 002FB780 2001A327 */  addiu      $v1, $sp, 0x120

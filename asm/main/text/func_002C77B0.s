@@ -500,7 +500,7 @@ glabel SetMissionDoesntRequireModel__10CStreamingFi
     /* 1C8094 002C7F14 E83A8128 */  slti       $at, $a0, 0x3AE8
     /* 1C8098 002C7F18 07002010 */  beqz       $at, .L002C7F38
     /* 1C809C 002C7F1C 00000000 */   nop
-    /* 1C80A0 002C7F20 6C410A0C */  jal        func_002905B0
+    /* 1C80A0 002C7F20 6C410A0C */  jal        GetModelInfo__10CModelInfoFi
     /* 1C80A4 002C7F24 00000000 */   nop
     /* 1C80A8 002C7F28 D41F0B0C */  jal        func_002C7F50
     /* 1C80AC 002C7F2C 2D204000 */   daddu     $a0, $v0, $zero

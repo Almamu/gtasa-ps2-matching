@@ -434,7 +434,7 @@ glabel func_002CCDC0
     /* 1CD5A4 002CD424 E83A8128 */  slti       $at, $a0, 0x3AE8
     /* 1CD5A8 002CD428 07002010 */  beqz       $at, .L002CD448
     /* 1CD5AC 002CD42C 00000000 */   nop
-    /* 1CD5B0 002CD430 6C410A0C */  jal        func_002905B0
+    /* 1CD5B0 002CD430 6C410A0C */  jal        GetModelInfo__10CModelInfoFi
     /* 1CD5B4 002CD434 00000000 */   nop
     /* 1CD5B8 002CD438 D41F0B0C */  jal        func_002C7F50
     /* 1CD5BC 002CD43C 2D204000 */   daddu     $a0, $v0, $zero

@@ -4768,6 +4768,7 @@ main:
   - TankerCheat__6CCheatFv
   - Translate__7CMatrixFfff
   - TrashmasterCheat__6CCheatFv
+  - VehicleCheat__6CCheatFi
   - VehicleSkillsCheat__6CCheatFv
   - VillagePeopleCheat__6CCheatFv
   - VortexCheat__6CCheatFv
@@ -4782,6 +4783,8 @@ main:
   - __ct__25CEventAcquaintancePedHateFP4CPed
   - __ct__7CVectorFRC7CVector
   constants:
+    '@10144': 0x006637E0
+    '@10145': 0x00657E80
     '@10321': 0x0064A8E0
     '@10330': 0x0064A900
     '@10334': 0x00668DE0

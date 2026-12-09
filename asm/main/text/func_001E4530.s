@@ -13,7 +13,7 @@ glabel func_001E4530
     /* E46B0 001E4530 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* E46B4 001E4534 1000BFFF */  sd         $ra, 0x10($sp)
     /* E46B8 001E4538 0000B07F */  sq         $s0, 0x0($sp)
-    /* E46BC 001E453C 5891070C */  jal        func_001E4560
+    /* E46BC 001E453C 5891070C */  jal        GetNoOfUsedSpaces__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv
     /* E46C0 001E4540 2D808000 */   daddu     $s0, $a0, $zero
     /* E46C4 001E4544 0800038E */  lw         $v1, 0x8($s0)
     /* E46C8 001E4548 1000BFDF */  ld         $ra, 0x10($sp)

@@ -53,7 +53,7 @@ glabel MakeSureSlotInObjectPoolIsEmpty__6CPoolsFi
     /* 16668C 0026650C 2D804000 */  daddu      $s0, $v0, $zero
     /* 166690 00266510 09000012 */  beqz       $s0, .L00266538
     /* 166694 00266514 2D202002 */   daddu     $a0, $s1, $zero
-    /* 166698 00266518 F498090C */  jal        func_002663D0
+    /* 166698 00266518 F498090C */  jal        GetModelIndex__7CEntityCFv
     /* 16669C 0026651C 2D202002 */   daddu     $a0, $s1, $zero
     /* 1666A0 00266520 2D200002 */  daddu      $a0, $s0, $zero
     /* 1666A4 00266524 2D284000 */  daddu      $a1, $v0, $zero

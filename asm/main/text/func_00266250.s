@@ -19,7 +19,7 @@ glabel CheckPoolsEmpty__6CPoolsFv
     /* 1663E8 00266268 0000B07F */  sq         $s0, 0x0($sp)
     /* 1663EC 0026626C F8C1060C */  jal        func_001B07E0
     /* 1663F0 00266270 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 1663F4 00266274 5891070C */  jal        func_001E4560
+    /* 1663F4 00266274 5891070C */  jal        GetNoOfUsedSpaces__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv
     /* 1663F8 00266278 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 1663FC 0026627C F49B090C */  jal        func_00266FD0
     /* 166400 00266280 4008848F */   lw        $a0, %gp_rel(ms_pTaskPool__6CPools)($gp)
@@ -43,7 +43,7 @@ glabel CheckPoolsEmpty__6CPoolsFv
     /* 166444 002662C4 05000224 */  addiu      $v0, $zero, 0x5
     /* 166448 002662C8 1A006214 */  bne        $v1, $v0, .L00266334
     /* 16644C 002662CC 2D100002 */   daddu     $v0, $s0, $zero
-    /* 166450 002662D0 F498090C */  jal        func_002663D0
+    /* 166450 002662D0 F498090C */  jal        GetModelIndex__7CEntityCFv
     /* 166454 002662D4 2D204002 */   daddu     $a0, $s2, $zero
     /* 166458 002662D8 2DA04000 */  daddu      $s4, $v0, $zero
     /* 16645C 002662DC DC98090C */  jal        GetPosition__10CPlaceableFv

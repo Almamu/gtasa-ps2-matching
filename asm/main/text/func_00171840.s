@@ -771,7 +771,7 @@ glabel func_00171840
     /* 72500 00172380 8C0096C6 */   lwc1      $f22, 0x8C($s4)
     /* 72504 00172384 C7DE0046 */  neg.s      $f27, $f27
   .L00172388:
-    /* 72508 00172388 8CCC050C */  jal        func_00173230
+    /* 72508 00172388 8CCC050C */  jal        GetMatrix__9CPhysicalFv
     /* 7250C 0017238C 2D208002 */   daddu     $a0, $s4, $zero
     /* 72510 00172390 2DF04000 */  daddu      $fp, $v0, $zero
     /* 72514 00172394 E002A427 */  addiu      $a0, $sp, 0x2E0

@@ -50938,6 +50938,7 @@ SECTIONS
         build/asm/main/data/data/jtbl_00657C60.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_00657DF0.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_00657E80.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00657EB0.rodata.s.o(.rodata);
         data_RODATA_END = .;
         data_RODATA_SIZE = ABSOLUTE(data_RODATA_END - data_RODATA_START);
     }

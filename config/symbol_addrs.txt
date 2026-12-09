@@ -57,3 +57,7 @@ D_00650AB0 = 0x00650AB0;
 // a table of vu_005D8120 pointers after CPopulation::RequestAmbientPeds' TRICAS model IDs (0x626110, 8 words), which
 // then fill their asm file
 D_00626130 = 0x00626130;
+
+// padding before fdlibm's two_over_pi, after CCheat::VehicleCheat's jump table (0x657E80, 12 entries), which then
+// fills its asm file
+D_00657EB0 = 0x00657EB0;
