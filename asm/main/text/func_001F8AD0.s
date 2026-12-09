@@ -333,7 +333,7 @@ glabel func_001F8AD0
     /* F9118 001F8F98 840480A3 */  sb         $zero, %gp_rel(D_0066B674)($gp)
     /* F911C 001F8F9C 880480A3 */  sb         $zero, %gp_rel(D_0066B678)($gp)
     /* F9120 001F8FA0 8C0480A3 */  sb         $zero, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
-    /* F9124 001F8FA4 900480A3 */  sb         $zero, %gp_rel(D_0066B680)($gp)
+    /* F9124 001F8FA4 900480A3 */  sb         $zero, %gp_rel(RadarZoomValue__11CTheScripts)($gp)
     /* F9128 001F8FA8 940480A3 */  sb         $zero, %gp_rel(D_0066B684)($gp)
     /* F912C 001F8FAC 980480A3 */  sb         $zero, %gp_rel(D_0066B688)($gp)
     /* F9130 001F8FB0 9C0483A3 */  sb         $v1, %gp_rel(bDisplayHud__11CTheScripts)($gp)

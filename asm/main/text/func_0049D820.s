@@ -2937,7 +2937,7 @@ glabel func_0049D820
     /* 3A03B8 004A0238 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 3A03BC 004A023C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3A03C0 004A0240 01000624 */  addiu      $a2, $zero, 0x1
-    /* 3A03C4 004A0244 74C0070C */  jal        func_001F01D0
+    /* 3A03C4 004A0244 74C0070C */  jal        StartPlaybackRecordedCar__17CVehicleRecordingFP8CVehicleUibb
     /* 3A03C8 004A0248 2D380000 */   daddu     $a3, $zero, $zero
     /* 3A03CC 004A024C 1C000010 */  b          .L004A02C0
     /* 3A03D0 004A0250 2D100000 */   daddu     $v0, $zero, $zero

@@ -22,8 +22,8 @@ glabel func_001D1810
     /* D19B4 001D1834 5F00A0A3 */  sb         $zero, 0x5F($sp)
     /* D19B8 001D1838 2C048480 */  lb         $a0, 0x42C($a0)
     /* D19BC 001D183C 06008004 */  bltz       $a0, .L001D1858
-    /* D19C0 001D1840 6B00033C */   lui       $v1, %hi(D_006AA6C0)
-    /* D19C4 001D1844 C0A66324 */  addiu      $v1, $v1, %lo(D_006AA6C0)
+    /* D19C0 001D1840 6B00033C */   lui       $v1, %hi(bUseCarAI__17CVehicleRecording)
+    /* D19C4 001D1844 C0A66324 */  addiu      $v1, $v1, %lo(bUseCarAI__17CVehicleRecording)
     /* D19C8 001D1848 21186400 */  addu       $v1, $v1, $a0
     /* D19CC 001D184C 00006390 */  lbu        $v1, 0x0($v1)
     /* D19D0 001D1850 69026010 */  beqz       $v1, .L001D21F8

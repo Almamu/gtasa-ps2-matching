@@ -879,8 +879,8 @@ void CAECollisionAudioEntity::PlayLoopingCollisionSound(CEntity *pEntityA, CEnti
 void CAECollisionAudioEntity::PlayBulletHitCollisionSound(UInt8 HitSurface, CVector &vPosition, float fAngleOfIncidence)
 {
     short SoundID;
-    float fRolloff = 1.5f;
     float fVolume;
+    float fRolloff = 1.5f;
     CAESound newSound;
 
     if (HitSurface >= AE_SURFACE_TYPE_LAST)
@@ -888,60 +888,68 @@ void CAECollisionAudioEntity::PlayBulletHitCollisionSound(UInt8 HitSurface, CVec
 
     fVolume = m_pAudioEventVolumes[AUDIO_EVENT_BULLET_HIT];
 
+    // The PS2's (584280) reads the last sound's ID before each pick and compares it with the pick
     if (HitSurface == SURFACE_TYPE_PED)
     {
         do
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULPED1L, SND_GENRL_BULLET_HITS_BULPED3L);
-        while (SoundID == m_nLastBulletHitSoundID);
+            ;
+        while (m_nLastBulletHitSoundID ==
+               (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULPED1L,
+                                                                  SND_GENRL_BULLET_HITS_BULPED3L)));
     }
     else if (g_surfaceInfos.IsAudioWater(HitSurface))
     {
         do
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULWAT01, SND_GENRL_BULLET_HITS_BULWAT03);
-        while (SoundID == m_nLastBulletHitSoundID);
+            ;
+        while (m_nLastBulletHitSoundID ==
+               (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULWAT01,
+                                                                  SND_GENRL_BULLET_HITS_BULWAT03)));
         fVolume += 6.0f;
         fRolloff = 2.0f;
     }
     else if (g_surfaceInfos.IsAudioWood(HitSurface))
     {
         do
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULWOD1L, SND_GENRL_BULLET_HITS_BULWOD3L);
-        while (SoundID == m_nLastBulletHitSoundID);
+            ;
+        while (m_nLastBulletHitSoundID ==
+               (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULWOD1L,
+                                                                  SND_GENRL_BULLET_HITS_BULWOD3L)));
     }
     else if (g_surfaceInfos.IsAudioMetal(HitSurface))
     {
         if (CAEAudioUtility::ResolveProbability((90.0f - fAngleOfIncidence) / 180.0f))
         {
             do
-                SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULRMT1L,
-                                                                  SND_GENRL_BULLET_HITS_BULRMT3L);
-            while (SoundID == m_nLastBulletHitSoundID);
+                ;
+            while (m_nLastBulletHitSoundID ==
+                   (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULRMT1L,
+                                                                      SND_GENRL_BULLET_HITS_BULRMT3L)));
         }
         else
         {
             do
-                SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULIMT1L,
-                                                                  SND_GENRL_BULLET_HITS_BULIMT3L);
-            while (SoundID == m_nLastBulletHitSoundID);
+                ;
+            while (m_nLastBulletHitSoundID ==
+                   (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULIMT1L,
+                                                                      SND_GENRL_BULLET_HITS_BULIMT3L)));
         }
     }
     else if (g_surfaceInfos.IsAudioConcrete(HitSurface) || g_surfaceInfos.IsAudioGravel(HitSurface) ||
              g_surfaceInfos.IsAudioTile(HitSurface))
     {
         do
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULWAL1L, SND_GENRL_BULLET_HITS_BULWAL3L);
-        while (SoundID == m_nLastBulletHitSoundID);
+            ;
+        while (m_nLastBulletHitSoundID ==
+               (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULWAL1L,
+                                                                  SND_GENRL_BULLET_HITS_BULWAL3L)));
     }
     else
     {
         do
-            SoundID =
-                CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULDIR01, SND_GENRL_BULLET_HITS_BULDIR03);
-        while (SoundID == m_nLastBulletHitSoundID);
+            ;
+        while (m_nLastBulletHitSoundID ==
+               (SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULDIR01,
+                                                                  SND_GENRL_BULLET_HITS_BULDIR03)));
     }
 
     if (SoundID >= 0)

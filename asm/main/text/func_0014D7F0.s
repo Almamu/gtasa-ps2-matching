@@ -38,8 +38,8 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4D9D4 0014D854 2C042382 */  lb         $v1, 0x42C($s1)
     /* 4D9D8 0014D858 09006004 */  bltz       $v1, .L0014D880
     /* 4D9DC 0014D85C 00000000 */   nop
-    /* 4D9E0 0014D860 6B00023C */  lui        $v0, %hi(D_006AA6C0)
-    /* 4D9E4 0014D864 C0A64224 */  addiu      $v0, $v0, %lo(D_006AA6C0)
+    /* 4D9E0 0014D860 6B00023C */  lui        $v0, %hi(bUseCarAI__17CVehicleRecording)
+    /* 4D9E4 0014D864 C0A64224 */  addiu      $v0, $v0, %lo(bUseCarAI__17CVehicleRecording)
     /* 4D9E8 0014D868 21104300 */  addu       $v0, $v0, $v1
     /* 4D9EC 0014D86C 00004290 */  lbu        $v0, 0x0($v0)
     /* 4D9F0 0014D870 03004014 */  bnez       $v0, .L0014D880

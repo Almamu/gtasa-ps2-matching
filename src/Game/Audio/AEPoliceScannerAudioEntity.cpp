@@ -150,21 +150,22 @@ void CAEPoliceScannerAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChan
 // Android's else-if arms cl kept the waiting-to-play case's copy (`merge tail ... -> L79057@157`); with the two stop
 // tests as `{ ...; break; }` and the loading case's two tests joined by `||`, it keeps the last case's
 // (`... -> L79053@171`), and the function matches. Either change alone isn't enough.
+// The PS2's (5a0b70) tests the state before stopping, compares only the idle, loading, two waiting and playing cases
+// (the others are the default's own `b`), tests the loading case's two conditions apart, and leaves the speech case's
+// null test for its own exit block; its volume sums load the constant first.
 void CAEPoliceScannerAudioEntity::Service()
 {
-    if (TheCamera.m_WideScreenOn)
+    if (TheCamera.m_WideScreenOn && s_nScannerPlaybackState != AE_PS_IDLE)
         StopScanner(false);
 
     switch (s_nScannerPlaybackState)
     {
     case AE_PS_IDLE:
-    case AE_PS_INITIALISED:
-    case AE_PS_LOADED:
-    case AE_PS_REQUESTED:
-    case AE_PS_PLAYING:
-        return;
+        break;
     case AE_PS_LOADING:
-        if (CTimer::GetTimeInMilliseconds() > s_nAbortPlaybackTime || s_bStoppingScanner)
+        if (CTimer::GetTimeInMilliseconds() > s_nAbortPlaybackTime)
+            FinishedPlayingScannerDialogue();
+        else if (s_bStoppingScanner)
             FinishedPlayingScannerDialogue();
         else
             LoadSlots();
@@ -182,10 +183,10 @@ void CAEPoliceScannerAudioEntity::Service()
                 s_fVolumeOffset = 0.0f;
             else
                 s_fVolumeOffset = AE_PS_ON_FOOT_VOLUME;
-            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SCANNER_CLICK, s_fVolumeOffset + AE_PS_CLICK_VOL,
+            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SCANNER_CLICK, AE_PS_CLICK_VOL + s_fVolumeOffset,
                                                  1.0f);
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SCANNER_NOISE_START,
-                                                 s_fVolumeOffset + AE_PS_NOISE_VOL, 1.0f);
+                                                 AE_PS_NOISE_VOL + s_fVolumeOffset, 1.0f);
             s_nPlaybackStartTime = CTimer::GetTimeInMilliseconds() + AE_PS_GAP_AFTER_ON_CLICK_START;
             s_nScannerPlaybackState = AE_PS_WAITING_TO_PLAY_SPEECH;
         }
@@ -203,8 +204,14 @@ void CAEPoliceScannerAudioEntity::Service()
                 s_nScannerPlaybackState = AE_PS_PLAYING;
                 s_pPSControlling->PlayLoadedDialogue();
             }
+            else
+                return;
         }
         break;
+    case AE_PS_PLAYING:
+        break;
+    default:
+        return;
     }
 }
 

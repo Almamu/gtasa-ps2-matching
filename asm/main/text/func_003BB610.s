@@ -230,7 +230,7 @@ glabel func_003BB610
     /* 2BBAA4 003BB924 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BBAA8 003BB928 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 2BBAAC 003BB92C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2BBAB0 003BB930 74C0070C */  jal        func_001F01D0
+    /* 2BBAB0 003BB930 74C0070C */  jal        StartPlaybackRecordedCar__17CVehicleRecordingFP8CVehicleUibb
     /* 2BBAB4 003BB934 2D380000 */   daddu     $a3, $zero, $zero
     /* 2BBAB8 003BB938 55080010 */  b          .L003BDA90
     /* 2BBABC 003BB93C 2D100000 */   daddu     $v0, $zero, $zero

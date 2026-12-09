@@ -452,10 +452,11 @@ bool8 IKChainManager_c::CanAccept(CPed *pPed, float range)
         return false;
     if (!pPed->IsAlive())
         return false;
-    if (!pPed->GetIsOnScreen())
+    if (pPed->GetIsOnScreen() == false)
         return false;
 
-    if (TheCamera.PlayerWeaponMode.Mode != CCam::MODE_SNIPER && range < 999.0f)
+    // the PS2's (inlined into PointArm, 4fb0f8) negates the mode before comparing it, so the range test never runs
+    if (!TheCamera.PlayerWeaponMode.Mode == CCam::MODE_SNIPER && range < 999.0f)
     {
         float distSqr = (pPed->GetPosition() - TheCamera.GetPosition()).MagnitudeSqr();
         if (distSqr > range * range)
@@ -505,9 +506,7 @@ void IKChainManager_c::LookAt(char *idString, CPed *pPed, CEntity *pEntity, int3
     static bool bTestReturnFromLookAt = false;
     if (!fromScript)
     {
-        if (!CanAcceptLookAt(pPed))
-            return;
-        if (bTestReturnFromLookAt)
+        if (!CanAcceptLookAt(pPed) || bTestReturnFromLookAt)
             return;
     }
 
@@ -518,10 +517,7 @@ void IKChainManager_c::LookAt(char *idString, CPed *pPed, CEntity *pEntity, int3
         pIKManagerTask = (CTaskSimpleIKManager *)pPed->GetPedIntelligence()->GetTaskSecondaryIK();
     }
 
-    RwV3d offsetPos;
-    offsetPos.x = 0.0f;
-    offsetPos.y = 0.0f;
-    offsetPos.z = 0.0f;
+    RwV3d offsetPos = {0.0f, 0.0f, 0.0f};  // Metrowerks clears an aggregate initialiser byte by byte (4facc0)
     if (pOffsetPos)
         offsetPos = *pOffsetPos;
 
@@ -625,10 +621,7 @@ void IKChainManager_c::PointArm(char *idString, int32 armId, CPed *pPed, CEntity
         pIKManagerTask = (CTaskSimpleIKManager *)pPed->GetPedIntelligence()->GetTaskSecondaryIK();
     }
 
-    RwV3d offsetPos;
-    offsetPos.x = 0.0f;
-    offsetPos.y = 0.0f;
-    offsetPos.z = 0.0f;
+    RwV3d offsetPos = {0.0f, 0.0f, 0.0f};
     if (pOffsetPos)
         offsetPos = *pOffsetPos;
 

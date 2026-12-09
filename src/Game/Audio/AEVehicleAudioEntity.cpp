@@ -1478,6 +1478,7 @@ Bool8 CAEVehicleAudioEntity::DoesBankSlotContainThisBank(Int16 AbsoluteBankSlotI
 }
 #pragma auto_inline reset
 
+// The PS2 (56f1a0) returns a found slot first and sign-extends the second request into FreeSlot
 Int16 CAEVehicleAudioEntity::DemandBankSlot(Int16 BankId)
 {
     Int16 i;
@@ -1486,7 +1487,8 @@ Int16 CAEVehicleAudioEntity::DemandBankSlot(Int16 BankId)
     Int16 MinUsersSlot;
 
     FreeSlot = RequestBankSlot(BankId);
-    if (FreeSlot == -1)
+    if (FreeSlot != -1)
+        return FreeSlot;
     {
         // No free slot: take the first one with fewer users than the first slot
         MinUsers = s_DummyEngineSlots[0].NumberOfUsers;
@@ -1501,7 +1503,7 @@ Int16 CAEVehicleAudioEntity::DemandBankSlot(Int16 BankId)
         }
 
         s_DummyEngineSlots[MinUsersSlot].NumberOfUsers = 0;
-        return RequestBankSlot(BankId);
+        FreeSlot = RequestBankSlot(BankId);
     }
 
     return FreeSlot;
@@ -2983,7 +2985,9 @@ Int16 CAEVehicleAudioEntity::RequestNewPlayerCarEngineSound(Int16 SoundType, flo
 
     Volume = VehicleRelativeVolume + m_fEventVolume;
 
-    if (m_EngineSounds[SoundType].SoundPtr && SoundType != AE_SOUND_PLAYER_OFF)
+    // the PS2's (572d70) also cancels a sound still waiting for its virtual channel
+    if ((m_EngineSounds[SoundType].nPS2VirtualChannel != -1 || m_EngineSounds[SoundType].SoundPtr) &&
+        SoundType != AE_SOUND_PLAYER_OFF)
     {
         CancelVehicleEngineSound(SoundType);
     }
@@ -6194,45 +6198,49 @@ void CAEVehicleAudioEntity::PlayAircraftSound(Int16 SoundType, Int16 SlotID, Int
 
     if (m_EngineSounds[SoundType].SoundPtr == NULL)
     {
-        switch (SoundType)
+        // the PS2's (57b6d0) also needs the sound's virtual channel free
+        if (m_EngineSounds[SoundType].nPS2VirtualChannel == -1)
         {
-        case AE_SOUND_AIRCRAFT_FRONT:
-            LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRollOffFactor(4.0f);
-            break;
-        case AE_SOUND_AIRCRAFT_REAR:
-            LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRollOffFactor(4.0f);
-            break;
-        case AE_SOUND_AIRCRAFT_NEAR:
-            LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRollOffFactor(1.0f);
-            LocalSound.SetDoppler(0.4f);
-            break;
-        case AE_SOUND_AIRCRAFT_DISTANT:
-            LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRollOffFactor(6.0f);
-            break;
-        case AE_SOUND_AIRCRAFT_THRUST:
-            LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                  0.0f, 0);
-            LocalSound.SetRollOffFactor(4.5f);
-            break;
-        case AE_SOUND_AIRCRAFT_JET_DISTANT:
-            LocalSound.Initialise(SlotID, SoundID, this, vFront, 0.0f, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-            LocalSound.SetRollOffFactor(50.0f);
-            break;
+            switch (SoundType)
+            {
+            case AE_SOUND_AIRCRAFT_FRONT:
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
+                LocalSound.SetRollOffFactor(4.0f);
+                break;
+            case AE_SOUND_AIRCRAFT_REAR:
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
+                LocalSound.SetRollOffFactor(4.0f);
+                break;
+            case AE_SOUND_AIRCRAFT_NEAR:
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
+                LocalSound.SetRollOffFactor(1.0f);
+                LocalSound.SetDoppler(0.4f);
+                break;
+            case AE_SOUND_AIRCRAFT_DISTANT:
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
+                LocalSound.SetRollOffFactor(6.0f);
+                break;
+            case AE_SOUND_AIRCRAFT_THRUST:
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
+                LocalSound.SetRollOffFactor(4.5f);
+                break;
+            case AE_SOUND_AIRCRAFT_JET_DISTANT:
+                LocalSound.Initialise(SlotID, SoundID, this, vFront, 0.0f, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+                LocalSound.SetRollOffFactor(50.0f);
+                break;
+            }
+
+            LocalSound.SetEmittedVolume(Volume);
+            LocalSound.SetRelativeFrequency(Frequency);
+            LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
+
+            m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
         }
-
-        LocalSound.SetEmittedVolume(Volume);
-        LocalSound.SetRelativeFrequency(Frequency);
-        LocalSound.SetEnvironment(SOUND_REQUEST_UPDATES);
-
-        m_EngineSounds[SoundType].nPS2VirtualChannel = AESoundManager.RequestNewSound(&LocalSound);
     }
     else
     {
@@ -6481,13 +6489,13 @@ void CAEVehicleAudioEntity::PlayBicycleSound(Int16 SoundType, Int16 SlotID, Int1
             switch (SoundType)
             {
             case AE_SOUND_BICYCLE_TYRE:
-                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                      0.0f, 0);
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
                 LocalSound.SetRollOffFactor(2.5f);
                 break;
             case AE_SOUND_BICYCLE_SPROCKET_1:
-                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f, 0, 0,
-                                      0.0f, 0);
+                LocalSound.Initialise(SlotID, SoundID, this, m_pGameEntity->GetPosition(), 0.0f, 1.0f, 1.0f, 1.0f,
+                                      0, 0, 0.0f, 0);
                 LocalSound.SetRollOffFactor(1.5f);
                 break;
             default:

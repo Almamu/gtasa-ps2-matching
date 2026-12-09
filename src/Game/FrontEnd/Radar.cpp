@@ -2042,8 +2042,14 @@ void CRadar::DrawMap()
     }
     else
     {
-        if (CTheScripts::RadarZoomValue != 0)
+        if (CTheScripts::RadarZoomValue)
+        {
+            // The PS2 (267ec4) tests the zoom against 100 and 0 and keeps only the branches: a clamp whose result
+            // isn't used, the subtraction reading the zoom again
+            Int32 zoom = CTheScripts::RadarZoomValue < 100 ? CTheScripts::RadarZoomValue : 100;
+            zoom = 0 < CTheScripts::RadarZoomValue ? zoom : 0;
             m_radarRange = 160 - CTheScripts::RadarZoomValue;  // RADAR_MIN_RANGE, in int arithmetic
+        }
         else
             m_radarRange = RADAR_MIN_RANGE;
     }

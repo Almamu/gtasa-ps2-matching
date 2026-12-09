@@ -3191,10 +3191,10 @@ void CWeapon::DoWeaponEffect(CVector shotOrigin, CVector shotVector)
     {
         if (m_pWeaponFxSys == NULL)
         {
-            RwMatrix *pAimMat = RwMatrixCreate();
-            g_fx.CreateMatFromVec(pAimMat, &shotOrigin, &shotVector);
+            RwMatrix aimMat;  // the PS2's (13ef50) are on the stack
+            g_fx.CreateMatFromVec(&aimMat, &shotOrigin, &shotVector);
             CVector offset(0.0f, 0.0f, 0.0f);
-            m_pWeaponFxSys = g_fxMan.CreateFxSystem(fxName, (RwV3d *)&offset, pAimMat, false);
+            m_pWeaponFxSys = g_fxMan.CreateFxSystem(fxName, (RwV3d *)&offset, &aimMat, false);
 
             if (m_pWeaponFxSys)
             {
@@ -3203,15 +3203,13 @@ void CWeapon::DoWeaponEffect(CVector shotOrigin, CVector shotVector)
                 m_pWeaponFxSys->SetMustCreatePrts(true);
                 m_pWeaponFxSys->SetConstTime(true, 1.0f);
             }
-            RwMatrixDestroy(pAimMat);
         }
         else
         {
-            RwMatrix *pAimMat = RwMatrixCreate();
-            g_fx.CreateMatFromVec(pAimMat, &shotOrigin, &shotVector);
-            m_pWeaponFxSys->SetMatrix(pAimMat);
+            RwMatrix aimMat;
+            g_fx.CreateMatFromVec(&aimMat, &shotOrigin, &shotVector);
+            m_pWeaponFxSys->SetMatrix(&aimMat);
             m_pWeaponFxSys->SetConstTime(true, 1.0f);
-            RwMatrixDestroy(pAimMat);
         }
     }
     else

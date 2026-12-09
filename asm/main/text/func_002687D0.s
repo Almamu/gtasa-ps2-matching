@@ -100,7 +100,7 @@ glabel func_002687D0
     /* 168A94 00268914 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 168A98 00268918 06A30046 */   mov.s     $f12, $f20
     /* 168A9C 0026891C FF005030 */  andi       $s0, $v0, 0xFF
-    /* 168AA0 00268920 90048293 */  lbu        $v0, %gp_rel(D_0066B680)($gp)
+    /* 168AA0 00268920 90048293 */  lbu        $v0, %gp_rel(RadarZoomValue__11CTheScripts)($gp)
     /* 168AA4 00268924 03004010 */  beqz       $v0, .L00268934
     /* 168AA8 00268928 00000000 */   nop
     /* 168AAC 0026892C 7F43023C */  lui        $v0, (0x437F0000 >> 16)

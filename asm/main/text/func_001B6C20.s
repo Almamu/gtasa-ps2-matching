@@ -24,8 +24,8 @@ glabel func_001B6C20
     /* B6DCC 001B6C4C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* B6DD0 001B6C50 2C048480 */  lb         $a0, 0x42C($a0)
     /* B6DD4 001B6C54 06008004 */  bltz       $a0, .L001B6C70
-    /* B6DD8 001B6C58 6B00033C */   lui       $v1, %hi(D_006AA6C0)
-    /* B6DDC 001B6C5C C0A66324 */  addiu      $v1, $v1, %lo(D_006AA6C0)
+    /* B6DD8 001B6C58 6B00033C */   lui       $v1, %hi(bUseCarAI__17CVehicleRecording)
+    /* B6DDC 001B6C5C C0A66324 */  addiu      $v1, $v1, %lo(bUseCarAI__17CVehicleRecording)
     /* B6DE0 001B6C60 21186400 */  addu       $v1, $v1, $a0
     /* B6DE4 001B6C64 00006390 */  lbu        $v1, 0x0($v1)
     /* B6DE8 001B6C68 2B166010 */  beqz       $v1, .L001BC518

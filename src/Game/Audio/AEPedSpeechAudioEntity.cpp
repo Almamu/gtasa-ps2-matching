@@ -1245,6 +1245,7 @@ Int16 CAEPedSpeechAudioEntity::GetNumSlotsPlayingContext(Int16 GlobalSpeechConte
     return count;
 }
 
+#pragma auto_inline off  // called from CanWePlayGlobalSpeechContext on the PS2 (563504)
 UInt32 CAEPedSpeechAudioEntity::GetNextPlayTime(Int16 GlobalSpeechContext)
 {
     Int16 PainContext;
@@ -1262,6 +1263,7 @@ UInt32 CAEPedSpeechAudioEntity::GetNextPlayTime(Int16 GlobalSpeechContext)
         return gGlobalSpeechContextNextPlayTime[GlobalSpeechContext];
     }
 }
+#pragma auto_inline on
 
 void CAEPedSpeechAudioEntity::SetNextPlayTime(Int16 GlobalSpeechContext)
 {

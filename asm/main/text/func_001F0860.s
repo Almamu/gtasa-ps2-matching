@@ -37,8 +37,8 @@ glabel func_001F0860
     /* F0A38 001F08B8 00000000 */   nop
     /* F0A3C 001F08BC 00000000 */  nop
   .L001F08C0:
-    /* F0A40 001F08C0 6B00033C */  lui        $v1, %hi(D_006AA6C0)
-    /* F0A44 001F08C4 C0A66324 */  addiu      $v1, $v1, %lo(D_006AA6C0)
+    /* F0A40 001F08C0 6B00033C */  lui        $v1, %hi(bUseCarAI__17CVehicleRecording)
+    /* F0A44 001F08C4 C0A66324 */  addiu      $v1, $v1, %lo(bUseCarAI__17CVehicleRecording)
     /* F0A48 001F08C8 01000424 */  addiu      $a0, $zero, 0x1
     /* F0A4C 001F08CC 21186500 */  addu       $v1, $v1, $a1
     /* F0A50 001F08D0 22000224 */  addiu      $v0, $zero, 0x22

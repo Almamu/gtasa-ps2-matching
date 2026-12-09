@@ -287,7 +287,7 @@ Int32 CCarCtrl::FindSequenceElement(Int32 Element)
 bool CCarCtrl::GenerateCarCreationCoors2(CVector Center, float DirectionX, float DirectionY, float RequiredDotProduct,
                                          bool bRequiredInside, float CreationDistOnScreen, float CreationDistOffScreen,
                                          CVector *pResult, CNodeAddress *pFromNode, CNodeAddress *pToNode,
-                                         float *pFraction, bool bIgnoreSwitchedOff, bool bNoWater)
+                                         float *pFraction, bool bIgnoreSwitchedOff)
 {
     CNodeAddress NewNode, CurrentNode;
     CPathNode *pNewNode, *pCurrentNode;
@@ -337,9 +337,8 @@ bool CCarCtrl::GenerateCarCreationCoors2(CVector Center, float DirectionX, float
         }
     }
 
-    // The bracket round the == test is libGTASA's (row 385: the `&` at 36 and the `&&` at 48 sit one and two columns
-    // later than the bare test puts them)
-    if (((CGeneral::GetRandomNumber() & 15) == 4) && !bNoWater)
+    // The PS2's (1beb80) has no bNoWater to test here
+    if ((CGeneral::GetRandomNumber() & 15) == 4)
     {
         CurrentNode = ThePaths.FindNodeClosestToCoors(Center, PFGRAPH_CARS, CAR_CREATION_WATER_SEARCH_DIST, false,
                                                       false, false, true, true);
@@ -780,8 +779,7 @@ void CCarCtrl::GenerateOneRandomCar()
     if (GenerateCarCreationCoors2(
             PlayerPos, DirX, DirY, RequiredDotProduct, bRequiredInside,
             TheCamera.GenerationDistMultiplier * CAR_GEN_ONSCREEN_DIST, CAR_GEN_OFFSCREEN_DIST, &Result, &FromNode,
-            &ToNode, &Fraction, !(CarRating == CARRATING_COPS && FindPlayerWanted()->GetWantedLevel() >= WANTED_LEVEL1),
-            false))
+            &ToNode, &Fraction, !(CarRating == CARRATING_COPS && FindPlayerWanted()->GetWantedLevel() >= WANTED_LEVEL1)))
     {
         bool bIsBoat = false;
         UInt32 Density;
@@ -8827,17 +8825,15 @@ void CCarCtrl::FireHeliRocketsAtTarget(CAutomobile *pVeh, CEntity *pTarget)
         {
             if ((pVeh->GetPosition() - pTarget->GetPosition()).Magnitude() < HELI_ROCKET_RANGE)
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3487).
-                // libGTASA's DWARF has the inlined operator+'s v1 = the position (the other order;
-                // the splice of pVeh->GetPosition() + pVeh->m_pMat->GetForward() is byte-exact under r15c); that order
-                // is 8 bytes off at +a6 under cl
-                CVector T = pVeh->m_pMat->GetForward() + pVeh->GetPosition();
+                // libGTASA's DWARF has the inlined operator+'s v1 = the position, the PS2's (1e0400) order too; its
+                // rocket origin multiplies the scalar first
+                CVector T = pVeh->GetPosition() + pVeh->m_pMat->GetForward();
                 if (CCollision::DistToMathematicalLine(&pVeh->GetPosition(), &T, &pTarget->GetPosition()) <
                     HELI_ROCKET_LINE_DIST)
                 {
                     bool bLeftRight = (CTimer::GetTimeInMilliseconds() / HELI_ROCKET_INTERVAL) & 1;
 
-                    CVector Origin = pVeh->GetPosition() + pVeh->m_pMat->GetForward() * 4.0f;
+                    CVector Origin = pVeh->GetPosition() + 4.0f * pVeh->m_pMat->GetForward();
                     CVector Offset = pVeh->m_pMat->GetRight() * 1.5f;
                     if (bLeftRight)
                     {
@@ -9278,7 +9274,8 @@ CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVecto
     CEntity *TestEntity;
     CColPoint TestColPoint;
     float Fraction, Length, ClosestZ;
-    CVector SetCoors, Dir, Diff, ResultSpeed, TempVec, RelSpeed, RelCoors;
+    CVector SetCoors, Dir, Diff, TempVec, RelSpeed, RelCoors;
+    CVector ResultSpeed(0.0f, 0.0f, 0.0f);
     CAutomobile *pNewCar;
     CNodeAddress FromNode, ToNode;
     CPlayerInfo *pPlayer;
@@ -9296,7 +9293,7 @@ CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVecto
     {
         if (GenerateCarCreationCoors2(PlayerPos, CAR_GEN_DIAGONAL_DIR, CAR_GEN_DIAGONAL_DIR, -1.0f, true,
                                       EMERGENCY_CAR_CREATION_DIST, EMERGENCY_CAR_CREATION_DIST, &SetCoors, &FromNode,
-                                      &ToNode, &Fraction, false, false))
+                                      &ToNode, &Fraction, false))
         {
             // Make sure we're not on water
             if (!ThePaths.FindNodePointer(FromNode)->WaterNode)
@@ -9364,7 +9361,7 @@ CAutomobile *CCarCtrl::GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVecto
 
         SetCoors.z = ClosestZ + pNewCar->GetDistanceFromCentreOfMassToBaseOfModel();
         pNewCar->SetPosition(SetCoors);
-        pNewCar->SetMoveSpeed(CVector(0.0f, 0.0f, 0.0f));
+        pNewCar->SetMoveSpeed(ResultSpeed / 60.0f);
 
         pNewCar->PlaceOnRoadProperly();
 

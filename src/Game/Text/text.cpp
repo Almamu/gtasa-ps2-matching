@@ -170,7 +170,8 @@ void CData::Unload()
 
 // libGTASA's DWARF declares these locals at function scope (467-471); mobile reads the table in one call, so the
 // per-byte loop below is PC's. Its counter, character and value are the DWARF's loop2, CharacterFromFile and
-// check_value, which their types pick out one to one; UInt32AsCharacters and SizeRead are unused here
+// check_value, which their types pick out one to one; UInt32AsCharacters and SizeRead are unused here. The PS2's
+// (18db30) indexes the stem and check_value by the counter
 void CMissionTextOffsets::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead, int32 ActualFileSize)
 {
     UInt16 loop, loop2;
@@ -184,21 +185,17 @@ void CMissionTextOffsets::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNum
     for (loop = 0; loop < NumOfEntries; loop++)
     {
         MissionTextOffset *pEntry = &OffsetEntries[loop];
-        char *pDest = pEntry->KeyStem;
         for (loop2 = 0; loop2 < MISSION_TEXT_NAME_LENGTH; loop2++)
         {
             CFileMgr::Read(FileId, &CharacterFromFile, 1);
-            *pDest = CharacterFromFile;
+            pEntry->KeyStem[loop2] = CharacterFromFile;
             (*pNumCharsRead)++;
-            pDest++;
         }
 
-        pDest = (char *)&check_value;
         for (loop2 = 0; loop2 < 4; loop2++)  // check_value's 4 bytes
         {
-            CFileMgr::Read(FileId, pDest, 1);
+            CFileMgr::Read(FileId, (char *)&check_value + loop2, 1);
             (*pNumCharsRead)++;
-            pDest++;
         }
 
         pEntry->Offset = check_value;

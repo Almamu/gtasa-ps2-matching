@@ -153,7 +153,9 @@ void CExplosion::RemoveAllExplosionsInArea(CVector Centre, float Radius)
 void CExplosion::Update()
 {
     // RV: libGTASA declares unused CRGBA dummyColor (DWARF line 1024); declared, it calls PC's out-of-line
-    // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
+    // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it. The PS2's
+    // (12f950) clears an unused 4-byte aggregate first, as Metrowerks does an aggregate initialiser, byte by byte
+    RwRGBA dummyColor = {0, 0, 0, 0};
     for (int32 I = 0; I < MAX_EXPLOSIONS; I++)
     {
         CExplosion *pExplosion = &gaExplosion[I];
@@ -166,7 +168,7 @@ void CExplosion::Update()
             if (CTimer::GetTimeInMilliseconds() > pExplosion->m_ActivationTime)
             {
                 pExplosion->m_ActivationTime = 0;
-                if (pExplosion->m_fExplosionForce != 0.0f)
+                if (pExplosion->m_fExplosionForce)
                     CWorld::TriggerExplosion(pExplosion->m_vecExplosionPosition, pExplosion->m_fExplosionRadius,
                                              pExplosion->m_fExplosionForce, pExplosion->m_pExplodingEntity,
                                              pExplosion->m_pEntExplosionOwner,
@@ -241,7 +243,9 @@ void CExplosion::Update()
             }
             break;
         }
-        default:
+        case EXP_TYPE_TANK_GRENADE:  // listed on the PS2 (its table has 13 entries)
+        case EXP_TYPE_SMALL:
+        case EXP_TYPE_TINY:
             break;
         }
 
@@ -280,7 +284,8 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
 {
     // RV: libGTASA declares CRGBA dummyColor and explosionColor (DWARF lines 241 and 242); declared, each calls PC's
     // out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's function makes no such call, so PC's source didn't have
-    // them
+    // them. The PS2's (12e1e0) clears an unused 4-byte aggregate, as Update does
+    RwRGBA dummyColor = {0, 0, 0, 0};
     bool bExplosionFumbled = false;
     bool bFoundGround;
     float WaterZ;

@@ -324,8 +324,8 @@ glabel func_0032C070
   .L0032C4F8:
     /* 22C678 0032C4F8 2C042382 */  lb         $v1, 0x42C($s1)
     /* 22C67C 0032C4FC 06006004 */  bltz       $v1, .L0032C518
-    /* 22C680 0032C500 6B00023C */   lui       $v0, %hi(D_006AA6C0)
-    /* 22C684 0032C504 C0A64224 */  addiu      $v0, $v0, %lo(D_006AA6C0)
+    /* 22C680 0032C500 6B00023C */   lui       $v0, %hi(bUseCarAI__17CVehicleRecording)
+    /* 22C684 0032C504 C0A64224 */  addiu      $v0, $v0, %lo(bUseCarAI__17CVehicleRecording)
     /* 22C688 0032C508 21104300 */  addu       $v0, $v0, $v1
     /* 22C68C 0032C50C 00004290 */  lbu        $v0, 0x0($v0)
     /* 22C690 0032C510 0D004010 */  beqz       $v0, .L0032C548

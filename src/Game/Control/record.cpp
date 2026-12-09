@@ -108,7 +108,7 @@ void CVehicleRecording::StartPlaybackRecordedCar(CVehicle *pCar, UInt32 FileNum,
     bPlaybackPaused[C] = false;
     bUseCarAI[C] = bArgUseCarAI;
 
-    if (bArgUseCarAI)  // no == true here
+    if (bUseCarAI[C])  // read back on the PS2 (1f0374)
     {
         pVehicleForPlayback[C]->AutoPilot.Mission = CAutoPilot::MISSION_FOLLOW_RECORDED_PATH;
         SetRecordingToPointClosestToCoors(C, pCar->GetPosition());

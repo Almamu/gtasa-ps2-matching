@@ -2531,7 +2531,14 @@ void CPathFind::LoadSceneForPathNodes(CVector CenterCoors)
 {
     Int32 RegionX, RegionY;
 
-    memset(ToBeStreamed, 0, sizeof(ToBeStreamed));
+    // the PS2's (1ede60) clears the table in a loop
+    for (RegionX = 0; RegionX < NUM_PATH_MAP_AREA_X; RegionX++)
+    {
+        for (RegionY = 0; RegionY < NUM_PATH_MAP_AREA_Y; RegionY++)
+        {
+            ToBeStreamed[RegionX][RegionY] = false;
+        }
+    }
 
     MarkRegionsForCoors(CenterCoors, PF_PLAYER_STREAM_RANGE);
 

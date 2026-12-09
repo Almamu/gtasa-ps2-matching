@@ -60,6 +60,8 @@ bool DoesLineSegmentIntersect(float A1X, float A1Y, float A2X, float A2Y, float 
     return true;
 }
 
+// The PS2's (1ffcd0) tests the lights the other way round, a light that stops the car leading into the offset test,
+// and keeps each link's `return false` after that link's code
 UInt8 CTrafficLights::ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLights)
 {
     float Offset;
@@ -75,23 +77,25 @@ UInt8 CTrafficLights::ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLight
             if ((!pLink->TrafficLightsNode1HasMoreNeighbours || pLink->Node1 == pCar->AutoPilot.OldNode) &&
                 (pLink->TrafficLightsNode1HasMoreNeighbours || pLink->Node1 != pCar->AutoPilot.OldNode))
             {
-                if (!bDontCheckLights &&
-                    (pLink->TrafficLightsCycle != DIR_NORTH_SOUTH || LightForCars1() == LIGHT_GREEN) &&
-                    (pLink->TrafficLightsCycle != DIR_WEST_EAST || LightForCars2() == LIGHT_GREEN))
-                    return false;
-
-                Offset = (pCar->GetPosition().x - pLink->GetCoorsX()) * DIRB_TO_FLT(pLink->DirXb) +
-                         (pCar->GetPosition().y - pLink->GetCoorsY()) * DIRB_TO_FLT(pLink->DirYb);
-                if (pCar->AutoPilot.InvertDirOldLink == -1)
+                if (bDontCheckLights ||
+                    (pLink->TrafficLightsCycle == DIR_NORTH_SOUTH && LightForCars1() != LIGHT_GREEN) ||
+                    (pLink->TrafficLightsCycle == DIR_WEST_EAST && LightForCars2() != LIGHT_GREEN))
                 {
-                    if (Offset > 0.0f && Offset < TRAFFIC_LIGHT_STOP_DIST)
-                        return true;
+                    Offset = (pCar->GetPosition().x - pLink->GetCoorsX()) * DIRB_TO_FLT(pLink->DirXb) +
+                             (pCar->GetPosition().y - pLink->GetCoorsY()) * DIRB_TO_FLT(pLink->DirYb);
+                    if (pCar->AutoPilot.InvertDirOldLink == -1)
+                    {
+                        if (Offset > 0.0f && Offset < TRAFFIC_LIGHT_STOP_DIST)
+                            return true;
+                    }
+                    else
+                    {
+                        if (Offset < 0.0f && Offset > -TRAFFIC_LIGHT_STOP_DIST)
+                            return true;
+                    }
                 }
                 else
-                {
-                    if (Offset < 0.0f && Offset > -TRAFFIC_LIGHT_STOP_DIST)
-                        return true;
-                }
+                    return false;
             }
         }
     }
@@ -104,23 +108,25 @@ UInt8 CTrafficLights::ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLight
             if ((!pLink->TrafficLightsNode1HasMoreNeighbours || pLink->Node1 == pCar->AutoPilot.NewNode) &&
                 (pLink->TrafficLightsNode1HasMoreNeighbours || pLink->Node1 != pCar->AutoPilot.NewNode))
             {
-                if (!bDontCheckLights &&
-                    (pLink->TrafficLightsCycle != DIR_NORTH_SOUTH || LightForCars1() == LIGHT_GREEN) &&
-                    (pLink->TrafficLightsCycle != DIR_WEST_EAST || LightForCars2() == LIGHT_GREEN))
-                    return false;
-
-                Offset = (pCar->GetPosition().x - pLink->GetCoorsX()) * DIRB_TO_FLT(pLink->DirXb) +
-                         (pCar->GetPosition().y - pLink->GetCoorsY()) * DIRB_TO_FLT(pLink->DirYb);
-                if (pCar->AutoPilot.InvertDirNewLink == -1)
+                if (bDontCheckLights ||
+                    (pLink->TrafficLightsCycle == DIR_NORTH_SOUTH && LightForCars1() != LIGHT_GREEN) ||
+                    (pLink->TrafficLightsCycle == DIR_WEST_EAST && LightForCars2() != LIGHT_GREEN))
                 {
-                    if (Offset > 0.0f && Offset < TRAFFIC_LIGHT_STOP_DIST)
-                        return true;
+                    Offset = (pCar->GetPosition().x - pLink->GetCoorsX()) * DIRB_TO_FLT(pLink->DirXb) +
+                             (pCar->GetPosition().y - pLink->GetCoorsY()) * DIRB_TO_FLT(pLink->DirYb);
+                    if (pCar->AutoPilot.InvertDirNewLink == -1)
+                    {
+                        if (Offset > 0.0f && Offset < TRAFFIC_LIGHT_STOP_DIST)
+                            return true;
+                    }
+                    else
+                    {
+                        if (Offset < 0.0f && Offset > -TRAFFIC_LIGHT_STOP_DIST)
+                            return true;
+                    }
                 }
                 else
-                {
-                    if (Offset < 0.0f && Offset > -TRAFFIC_LIGHT_STOP_DIST)
-                        return true;
-                }
+                    return false;
             }
         }
     }
@@ -133,22 +139,22 @@ UInt8 CTrafficLights::ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLight
             if ((!pLink->TrafficLightsNode1HasMoreNeighbours || pLink->Node1 == pCar->AutoPilot.VeryOldNode) &&
                 (pLink->TrafficLightsNode1HasMoreNeighbours || pLink->Node1 != pCar->AutoPilot.VeryOldNode))
             {
-                if (!bDontCheckLights &&
-                    (pLink->TrafficLightsCycle != DIR_NORTH_SOUTH || LightForCars1() == LIGHT_GREEN) &&
-                    (pLink->TrafficLightsCycle != DIR_WEST_EAST || LightForCars2() == LIGHT_GREEN))
-                    return false;
-
-                Offset = (pCar->GetPosition().x - pLink->GetCoorsX()) * DIRB_TO_FLT(pLink->DirXb) +
-                         (pCar->GetPosition().y - pLink->GetCoorsY()) * DIRB_TO_FLT(pLink->DirYb);
-                if (pCar->AutoPilot.InvertDirVeryOldLink == -1)
+                if (bDontCheckLights ||
+                    (pLink->TrafficLightsCycle == DIR_NORTH_SOUTH && LightForCars1() != LIGHT_GREEN) ||
+                    (pLink->TrafficLightsCycle == DIR_WEST_EAST && LightForCars2() != LIGHT_GREEN))
                 {
-                    if (Offset > 0.0f && Offset < TRAFFIC_LIGHT_STOP_DIST_LEFT_LINK)
-                        return true;
-                }
-                else
-                {
-                    if (Offset < 0.0f && Offset > -TRAFFIC_LIGHT_STOP_DIST_LEFT_LINK)
-                        return true;
+                    Offset = (pCar->GetPosition().x - pLink->GetCoorsX()) * DIRB_TO_FLT(pLink->DirXb) +
+                             (pCar->GetPosition().y - pLink->GetCoorsY()) * DIRB_TO_FLT(pLink->DirYb);
+                    if (pCar->AutoPilot.InvertDirVeryOldLink == -1)
+                    {
+                        if (Offset > 0.0f && Offset < TRAFFIC_LIGHT_STOP_DIST_LEFT_LINK)
+                            return true;
+                    }
+                    else
+                    {
+                        if (Offset < 0.0f && Offset > -TRAFFIC_LIGHT_STOP_DIST_LEFT_LINK)
+                            return true;
+                    }
                 }
             }
         }
@@ -157,7 +163,7 @@ UInt8 CTrafficLights::ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLight
     return false;
 }
 
-UInt8 CTrafficLights::LightForCars1()
+Int32 CTrafficLights::LightForCars1()
 {
     UInt32 Time;
 
@@ -175,7 +181,7 @@ UInt8 CTrafficLights::LightForCars1()
     return LIGHT_RED;
 }
 
-UInt8 CTrafficLights::LightForCars2()
+Int32 CTrafficLights::LightForCars2()
 {
     UInt32 Time;
 

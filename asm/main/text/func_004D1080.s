@@ -3387,7 +3387,7 @@ glabel func_004D1080
     /* 3D420C 004D408C 2D100000 */  daddu      $v0, $zero, $zero
     /* 3D4210 004D4090 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 3D4214 004D4094 E6000010 */  b          .L004D4430
-    /* 3D4218 004D4098 900483A3 */   sb        $v1, %gp_rel(D_0066B680)($gp)
+    /* 3D4218 004D4098 900483A3 */   sb        $v1, %gp_rel(RadarZoomValue__11CTheScripts)($gp)
     /* 3D421C 004D409C 00000000 */  nop
   jlabel .L004D40A0
     /* 3D4220 004D40A0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs

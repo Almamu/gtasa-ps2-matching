@@ -513,41 +513,24 @@ void CTheScripts::ProcessAllSearchLights()
     }
 }
 
-// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2933).
-// vecSearchLightSource is declared with the function's other locals, where libGTASA's DWARF has it in
-// the pLightSource arm's block (script9.cpp:734, with the row's initialiser). Declared in that block, either with the
-// initialiser or declared and then assigned, cl stores its z before reading pLightSource's matrix pointer and x and y
-// after it (15 bytes, 5 masked instructions). The arms' order is the bytes' (libGTASA's rows put the pLightSource arm
-// first; written that way it's 335 bytes off)
+// vecSearchLightSource is declared in the light source's block with its initialiser, as libGTASA's DWARF has it
+// (script9.cpp:734); the PS2's (49a690) copies it in through its address there
 void CTheScripts::RenderAllSearchLights()
 {
     UInt8 loop;
     CEntity *pLightSource;
-    CVector vecSearchLightSource;
 
     for (loop = 0; loop < NUM_SCRIPT_SEARCHLIGHTS; loop++)
     {
         if (ScriptSearchLightArray[loop].bUsed)
         {
             pLightSource = ScriptSearchLightArray[loop].pSearchLightSourceEntity;
-            if (pLightSource == NULL)
+            // the PS2's (49a690) tests both sources before picking one, the cone without them last
+            if (pLightSource || ScriptSearchLightArray[loop].pSearchLightBulb)
             {
-                pLightSource = ScriptSearchLightArray[loop].pSearchLightBulb;
-            }
+                pLightSource = pLightSource ? pLightSource : ScriptSearchLightArray[loop].pSearchLightBulb;
 
-            if (pLightSource == NULL)
-            {
-                CHeli::SearchLightCone(
-                    SCRIPT_SEARCHLIGHT_ID_OFFSET + loop, ScriptSearchLightArray[loop].SearchLightSource,
-                    ScriptSearchLightArray[loop].SearchLightPointAt, ScriptSearchLightArray[loop].Radius, 1.0f,
-                    ScriptSearchLightArray[loop].bClipIfColliding, ScriptSearchLightArray[loop].bRenderGroundLight,
-                    &ScriptSearchLightArray[loop].vecEllipseCentre, &ScriptSearchLightArray[loop].vecEllipseForward,
-                    &ScriptSearchLightArray[loop].vecEllipseSide, true, ScriptSearchLightArray[loop].SourceRadius, 0.0f,
-                    0.0f, 1.0f);
-            }
-            else
-            {
-                vecSearchLightSource = ScriptSearchLightArray[loop].SearchLightSource;
+                CVector vecSearchLightSource = ScriptSearchLightArray[loop].SearchLightSource;
                 vecSearchLightSource = Multiply3x3(pLightSource->GetMatrix(), vecSearchLightSource);
                 vecSearchLightSource += pLightSource->GetPosition();
 
@@ -557,6 +540,16 @@ void CTheScripts::RenderAllSearchLights()
                     ScriptSearchLightArray[loop].bRenderGroundLight, &ScriptSearchLightArray[loop].vecEllipseCentre,
                     &ScriptSearchLightArray[loop].vecEllipseForward, &ScriptSearchLightArray[loop].vecEllipseSide, true,
                     ScriptSearchLightArray[loop].SourceRadius, 0.0f, 0.0f, 1.0f);
+            }
+            else
+            {
+                CHeli::SearchLightCone(
+                    SCRIPT_SEARCHLIGHT_ID_OFFSET + loop, ScriptSearchLightArray[loop].SearchLightSource,
+                    ScriptSearchLightArray[loop].SearchLightPointAt, ScriptSearchLightArray[loop].Radius, 1.0f,
+                    ScriptSearchLightArray[loop].bClipIfColliding, ScriptSearchLightArray[loop].bRenderGroundLight,
+                    &ScriptSearchLightArray[loop].vecEllipseCentre, &ScriptSearchLightArray[loop].vecEllipseForward,
+                    &ScriptSearchLightArray[loop].vecEllipseSide, true, ScriptSearchLightArray[loop].SourceRadius, 0.0f,
+                    0.0f, 1.0f);
             }
         }
     }

@@ -43,8 +43,8 @@ glabel func_003D8120
     /* 2D8314 003D8194 E30322A2 */  sb         $v0, 0x3E3($s1)
     /* 2D8318 003D8198 2C042382 */  lb         $v1, 0x42C($s1)
     /* 2D831C 003D819C 08006004 */  bltz       $v1, .L003D81C0
-    /* 2D8320 003D81A0 6B00023C */   lui       $v0, %hi(D_006AA6C0)
-    /* 2D8324 003D81A4 C0A64224 */  addiu      $v0, $v0, %lo(D_006AA6C0)
+    /* 2D8320 003D81A0 6B00023C */   lui       $v0, %hi(bUseCarAI__17CVehicleRecording)
+    /* 2D8324 003D81A4 C0A64224 */  addiu      $v0, $v0, %lo(bUseCarAI__17CVehicleRecording)
     /* 2D8328 003D81A8 21104300 */  addu       $v0, $v0, $v1
     /* 2D832C 003D81AC 00004290 */  lbu        $v0, 0x0($v0)
     /* 2D8330 003D81B0 03004014 */  bnez       $v0, .L003D81C0

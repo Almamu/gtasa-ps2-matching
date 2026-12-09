@@ -43,8 +43,8 @@ class CTrafficLights
 public:
     static void ScanForLightsOnMap_JustCrossings();
     static UInt8 ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLights);
-    static UInt8 LightForCars1();
-    static UInt8 LightForCars2();
+    static Int32 LightForCars1();  // callers test the PS2's whole register (ShouldCarStopForLight, 1fff38)
+    static Int32 LightForCars2();
     static UInt8 LightForCars1_Visual();
     static UInt8 LightForCars2_Visual();
     static UInt8 LightForPeds();

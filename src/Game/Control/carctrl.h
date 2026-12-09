@@ -329,7 +329,7 @@
 #define FIRE_TRUCK_MIN_FIRES 3  // real name unknown
 #define FIRE_TRUCK_GEN_INTERVAL 35000  // real name unknown
 #define EMERGENCY_CAR_CREATION_TRIES 5  // real name unknown
-#define EMERGENCY_CAR_CREATION_DIST 160.0f  // real name unknown: on and off screen
+#define EMERGENCY_CAR_CREATION_DIST 110.0f  // real name unknown: on and off screen (the PS2's, 1e1e00)
 #define EMERGENCY_CAR_CLEAR_RADIUS 10.0f  // real name unknown
 
 // ReconsiderRoute (ms period, tries, the furthest path taken) and FindNodesThisCarIsNearestTo (the neighbouring
@@ -401,7 +401,7 @@ public:
     static bool GenerateCarCreationCoors2(CVector Center, float DirectionX, float DirectionY, float RequiredDotProduct,
                                           bool bRequiredInside, float CreationDistOnScreen, float CreationDistOffScreen,
                                           CVector *pResult, CNodeAddress *pFromNode, CNodeAddress *pToNode,
-                                          float *pFraction, bool bIgnoreSwitchedOff, bool bNoWater);
+                                          float *pFraction, bool bIgnoreSwitchedOff);  // no bNoWater on the PS2
     static CAutomobile *GenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVector TargetCoors);
     static bool ScriptGenerateOneEmergencyServicesCar(UInt32 ModelIndex, CVector TargetCoors);
     static bool IsThisAnAppropriateNode(CVehicle *pVehicle, CNodeAddress VeryOldNode, CNodeAddress OldNode,

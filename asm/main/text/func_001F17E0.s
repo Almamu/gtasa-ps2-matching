@@ -144,12 +144,12 @@ glabel func_001F17E0
     /* F1B48 001F19C8 20008046 */  cvt.s.w    $f0, $f0
     /* F1B4C 001F19CC 00000046 */  add.s      $f0, $f0, $f0
   .L001F19D0:
-    /* F1B50 001F19D0 6B00033C */  lui        $v1, %hi(D_006AA610)
+    /* F1B50 001F19D0 6B00033C */  lui        $v1, %hi(PlaybackRunningTime__17CVehicleRecording)
     /* F1B54 001F19D4 80301000 */  sll        $a2, $s0, 2
-    /* F1B58 001F19D8 10A66324 */  addiu      $v1, $v1, %lo(D_006AA610)
+    /* F1B58 001F19D8 10A66324 */  addiu      $v1, $v1, %lo(PlaybackRunningTime__17CVehicleRecording)
     /* F1B5C 001F19DC 21206600 */  addu       $a0, $v1, $a2
-    /* F1B60 001F19E0 6B00033C */  lui        $v1, %hi(D_006AA6C0)
-    /* F1B64 001F19E4 C0A66324 */  addiu      $v1, $v1, %lo(D_006AA6C0)
+    /* F1B60 001F19E0 6B00033C */  lui        $v1, %hi(bUseCarAI__17CVehicleRecording)
+    /* F1B64 001F19E4 C0A66324 */  addiu      $v1, $v1, %lo(bUseCarAI__17CVehicleRecording)
     /* F1B68 001F19E8 000080E4 */  swc1       $f0, 0x0($a0)
     /* F1B6C 001F19EC 21187000 */  addu       $v1, $v1, $s0
     /* F1B70 001F19F0 00006390 */  lbu        $v1, 0x0($v1)

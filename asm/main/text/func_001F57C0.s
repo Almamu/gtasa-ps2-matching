@@ -154,7 +154,7 @@ glabel func_001F57C0
     /* F5B64 001F59E4 C40B80A3 */  sb         $zero, %gp_rel(bScriptDontDisplayAreaName__4CHud)($gp)
     /* F5B68 001F59E8 BC0B80A3 */  sb         $zero, %gp_rel(bScriptForceDisplayWithCounters__4CHud)($gp)
     /* F5B6C 001F59EC 78FA20A0 */  sb         $zero, %lo(D_006FFA78)($at)
-    /* F5B70 001F59F0 900480A3 */  sb         $zero, %gp_rel(D_0066B680)($gp)
+    /* F5B70 001F59F0 900480A3 */  sb         $zero, %gp_rel(RadarZoomValue__11CTheScripts)($gp)
     /* F5B74 001F59F4 940480A3 */  sb         $zero, %gp_rel(D_0066B684)($gp)
     /* F5B78 001F59F8 50DD0B0C */  jal        ForceRender__10C3dMarkersFUc
     /* F5B7C 001F59FC 980480A3 */   sb        $zero, %gp_rel(D_0066B688)($gp)

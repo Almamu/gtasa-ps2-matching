@@ -790,7 +790,7 @@ bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
 
             if (CCarCtrl::GenerateCarCreationCoors2(PlayerCoors, 1.0f, 0.0f, -1.0f, true, GANGWAR_WAVE_CREATION_DIST,
                                                     GANGWAR_WAVE_CREATION_DIST, &Result, &FromNode, &ToNode, &Fraction,
-                                                    false, true))
+                                                    false))
             {
                 if (!TheCamera.IsSphereVisible(Result, GANGWAR_WAVE_VISIBLE_RADIUS))
                 {

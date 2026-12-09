@@ -359,7 +359,7 @@ void CAEWeaponAudioEntity::WeaponFire(eWeaponType WeaponType, CPhysical *pParent
 
 void CAEWeaponAudioEntity::WeaponReload(eWeaponType WeaponType, CPhysical *pParentPhysical, tAudioEvent AudioEvent)
 {
-    short SoundID;
+    short SoundID = -1;
     float fVolumeOffsetdB = 0.0f, fEventVolume;
 
     if (pParentPhysical == NULL)
@@ -411,10 +411,11 @@ void CAEWeaponAudioEntity::WeaponReload(eWeaponType WeaponType, CPhysical *pPare
             SoundID = SND_GENRL_WEAPONS_AK_B;
         break;
     case WEAPONTYPE_COUNTRYRIFLE:
-        if (AudioEvent != AUDIO_EVENT_WEAPON_RELOAD_A)
-            return;
-        SoundID = SND_GENRL_WEAPONS_AK_B;
-        fVolumeOffsetdB = -6.0f;
+        if (AudioEvent == AUDIO_EVENT_WEAPON_RELOAD_A)
+        {
+            fVolumeOffsetdB = -6.0f;
+            SoundID = SND_GENRL_WEAPONS_AK_B;
+        }
         break;
     case WEAPONTYPE_SHOTGUN:
     case WEAPONTYPE_SPAS12_SHOTGUN:
@@ -429,17 +430,18 @@ void CAEWeaponAudioEntity::WeaponReload(eWeaponType WeaponType, CPhysical *pPare
         else
             SoundID = SND_GENRL_WEAPONS_SAWNOFF_B;
         break;
-    default:
-        return;
     }
 
-    fEventVolume = m_pAudioEventVolumes[AudioEvent] + fVolumeOffsetdB;
+    // the PS2's (596550) starts from no sound and plays one when a case picked it
+    if (SoundID >= 0)
+    {
+        fEventVolume = fVolumeOffsetdB + m_pAudioEventVolumes[AudioEvent];
 
-    ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SoundID, this, pParentPhysical->GetPosition(), fEventVolume, 0.66f,
-                            1.0f, 1.0f, 0, 0x80,
-                            0.0f, 0);
-    ScratchSound.RegisterWithPhysicalEntity(pParentPhysical);
-    AESoundManager.RequestNewSound(&ScratchSound);
+        ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SoundID, this, pParentPhysical->GetPosition(), fEventVolume,
+                                0.66f, 1.0f, 1.0f, 0, 0x80, 0.0f, 0);
+        ScratchSound.RegisterWithPhysicalEntity(pParentPhysical);
+        AESoundManager.RequestNewSound(&ScratchSound);
+    }
 }
 
 void CAEWeaponAudioEntity::PlayFlameThrowerIdleGasLoop(CPhysical *pParentPhysical)
@@ -844,7 +846,7 @@ void CAEWeaponAudioEntity::PlayCameraSound(CPhysical *pParentPhysical, tAudioEve
 
 void CAEWeaponAudioEntity::PlayMiniGunFireSounds(CPhysical *pParentPhysical, tAudioEvent AudioEvent)
 {
-    float fFrequencyScalingFactor = 1.0f, fRolloffFactor = 1.0f, fEventVolume;
+    float fRolloffFactor = 1.0f, fFrequencyScalingFactor = 1.0f, fEventVolume;
 
     if (AudioEvent == AUDIO_EVENT_WEAPON_FIRE_MINIGUN_AMMO || AudioEvent == AUDIO_EVENT_WEAPON_FIRE)
     {
@@ -879,10 +881,14 @@ void CAEWeaponAudioEntity::PlayMiniGunFireSounds(CPhysical *pParentPhysical, tAu
                 return;
             }
 
-            fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_WEAPON_FIRE_MINIGUN_NO_AMMO];
-            // The DWARF gives fRolloffFactor 1.0f; 0.66f * fRolloffFactor as in PlayGunSounds is a guess
-            fRolloffFactor = 1.0f;
-            fFrequencyScalingFactor = 1.0f;
+            fEventVolume = m_pAudioEventVolumes[AudioEvent];
+            // The DWARF gives fRolloffFactor 1.0f; 0.66f * fRolloffFactor as in PlayGunSounds is a guess. The PS2's
+            // (597b30) has a plane's factors here, which this event never takes
+            if (AudioEvent == AUDIO_EVENT_WEAPON_FIRE_PLANE)
+            {
+                fRolloffFactor = 1.6f;
+                fFrequencyScalingFactor = 0.7937f;
+            }
 
             ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_MINIGUNEMPTY, this,
                                     pParentPhysical->GetPosition(), fEventVolume,

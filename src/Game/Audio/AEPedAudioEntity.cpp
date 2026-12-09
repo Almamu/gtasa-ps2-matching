@@ -657,7 +657,6 @@ void CAEPedAudioEntity::HandlePedSwing(tAudioEvent AudioEvent, tAudioEvent Secon
     switch (pWeapon->m_eWeaponType)
     {
     case WEAPONTYPE_GOLFCLUB:
-    case WEAPONTYPE_CANE:
         SwingSoundID = SND_GENRL_WEAPONS_CANE_SWISH;
         break;
     case WEAPONTYPE_BASEBALLBAT:
@@ -679,9 +678,12 @@ void CAEPedAudioEntity::HandlePedSwing(tAudioEvent AudioEvent, tAudioEvent Secon
     case WEAPONTYPE_DILDO2:
     case WEAPONTYPE_VIBE1:
     case WEAPONTYPE_VIBE2:
-        fSwingVolumeOffset = -6.0f;
         SwingSoundID = SND_GENRL_WEAPONS_WEAPON_SWIPE;
         fSwingFrequencyScaling = 0.84f;
+        fSwingVolumeOffset = -6.0f;
+        break;
+    case WEAPONTYPE_CANE:  // the golf club's case again on the PS2 (55dda8)
+        SwingSoundID = SND_GENRL_WEAPONS_CANE_SWISH;
         break;
     case WEAPONTYPE_UNARMED:
     case WEAPONTYPE_BRASSKNUCKLE:
@@ -712,9 +714,9 @@ void CAEPedAudioEntity::HandlePedSwing(tAudioEvent AudioEvent, tAudioEvent Secon
     case WEAPONTYPE_CAMERA:
     case WEAPONTYPE_NIGHTVISION:
     case WEAPONTYPE_INFRARED:
-        fSwingVolumeOffset = -6.0f;
         SwingSoundID = SND_GENRL_WEAPONS_WEAPON_SWIPE_FIST;
         fSwingFrequencyScaling = 0.84f;
+        fSwingVolumeOffset = -6.0f;
         break;
     }
 
@@ -724,14 +726,14 @@ void CAEPedAudioEntity::HandlePedSwing(tAudioEvent AudioEvent, tAudioEvent Secon
     case AUDIO_EVENT_PED_HIT_HIGH_UNARMED:
     case AUDIO_EVENT_PED_HIT_LOW_UNARMED:
         SwingSoundID = SND_GENRL_WEAPONS_WEAPON_SWIPE_FIST;
-        fSwingVolumeOffset = -6.0f;
         fSwingFrequencyScaling = 0.84f;
+        fSwingVolumeOffset = -6.0f;
         break;
     case AUDIO_EVENT_PED_HIT_MARTIAL_PUNCH:
     case AUDIO_EVENT_PED_HIT_MARTIAL_KICK:
         SwingSoundID = SND_GENRL_WEAPONS_WEAPON_SWIPE_FIST;
-        fSwingVolumeOffset = -2.0f;
         fSwingFrequencyScaling = 0.84f;
+        fSwingVolumeOffset = -2.0f;
         break;
     }
 

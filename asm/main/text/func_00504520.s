@@ -935,7 +935,7 @@ glabel func_00504520
     /* 4053E0 00505260 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 4053E4 00505264 2D206002 */  daddu      $a0, $s3, $zero
     /* 4053E8 00505268 2D300000 */  daddu      $a2, $zero, $zero
-    /* 4053EC 0050526C 74C0070C */  jal        func_001F01D0
+    /* 4053EC 0050526C 74C0070C */  jal        StartPlaybackRecordedCar__17CVehicleRecordingFP8CVehicleUibb
     /* 4053F0 00505270 01000724 */   addiu     $a3, $zero, 0x1
     /* 4053F4 00505274 7A040010 */  b          .L00506460
     /* 4053F8 00505278 2D100000 */   daddu     $v0, $zero, $zero
