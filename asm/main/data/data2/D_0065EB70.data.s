@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexKillPedFromBoat
     /* 55ECF0 0065EB70 00000000 */ .word 0x00000000
     /* 55ECF4 0065EB74 00000000 */ .word 0x00000000
     /* 55ECF8 0065EB78 30614100 */ .word __dt__27CTaskComplexKillPedFromBoatFv
-    /* 55ECFC 0065EB7C 606F4100 */ .word func_00416F60
+    /* 55ECFC 0065EB7C 606F4100 */ .word Clone__27CTaskComplexKillPedFromBoatCFv
     /* 55ED00 0065EB80 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55ED04 0065EB84 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55ED08 0065EB88 A06F4100 */ .word GetTaskType__27CTaskComplexKillPedFromBoatCFv

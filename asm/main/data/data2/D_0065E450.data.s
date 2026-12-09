@@ -25,6 +25,6 @@ dlabel __vt__13CEventDeadPed
     /* 55E60C 0065E48C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E610 0065E490 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E614 0065E494 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E618 0065E498 10D13E00 */ .word func_003ED110
+    /* 55E618 0065E498 10D13E00 */ .word CloneEditable__13CEventDeadPedCFv
     /* 55E61C 0065E49C 00000000 */ .word 0x00000000
 enddlabel __vt__13CEventDeadPed

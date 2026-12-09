@@ -16,7 +16,7 @@ glabel Process__21CPedGroupIntelligenceFv
     /* 390CEC 00490B6C 2000B27F */  sq         $s2, 0x20($sp)
     /* 390CF0 00490B70 1000B17F */  sq         $s1, 0x10($sp)
     /* 390CF4 00490B74 2D888000 */  daddu      $s1, $a0, $zero
-    /* 390CF8 00490B78 6442120C */  jal        func_00490990
+    /* 390CF8 00490B78 6442120C */  jal        ProcessIgnorePlayerGroup__21CPedGroupIntelligenceFv
     /* 390CFC 00490B7C 0000B07F */   sq        $s0, 0x0($sp)
     /* 390D00 00490B80 0000238E */  lw         $v1, 0x0($s1)
     /* 390D04 00490B84 0400248E */  lw         $a0, 0x4($s1)

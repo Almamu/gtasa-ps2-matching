@@ -237,8 +237,8 @@ glabel func_001A6AE0
     /* A6FA8 001A6E28 2D804000 */   daddu     $s0, $v0, $zero
     /* A6FAC 001A6E2C 94780F0C */  jal        __ct__6CEventFv
     /* A6FB0 001A6E30 2D200002 */   daddu     $a0, $s0, $zero
-    /* A6FB4 001A6E34 6600023C */  lui        $v0, %hi(D_0065BE60)
-    /* A6FB8 001A6E38 60BE4224 */  addiu      $v0, $v0, %lo(D_0065BE60)
+    /* A6FB4 001A6E34 6600023C */  lui        $v0, %hi(__vt__19CEventNewGangMember)
+    /* A6FB8 001A6E38 60BE4224 */  addiu      $v0, $v0, %lo(__vt__19CEventNewGangMember)
     /* A6FBC 001A6E3C 000002AE */  sw         $v0, 0x0($s0)
     /* A6FC0 001A6E40 0C0011AE */  sw         $s1, 0xC($s0)
     /* A6FC4 001A6E44 0C00048E */  lw         $a0, 0xC($s0)
@@ -355,9 +355,9 @@ glabel func_001A6AE0
     /* A7178 001A6FF8 5000B127 */  addiu      $s1, $sp, 0x50
     /* A717C 001A6FFC 94780F0C */  jal        __ct__6CEventFv
     /* A7180 001A7000 2D202002 */   daddu     $a0, $s1, $zero
-    /* A7184 001A7004 6600023C */  lui        $v0, %hi(D_0065BE10)
+    /* A7184 001A7004 6600023C */  lui        $v0, %hi(__vt__25CEventDontJoinPlayerGroup)
     /* A7188 001A7008 5C00B027 */  addiu      $s0, $sp, 0x5C
-    /* A718C 001A700C 10BE4224 */  addiu      $v0, $v0, %lo(D_0065BE10)
+    /* A718C 001A700C 10BE4224 */  addiu      $v0, $v0, %lo(__vt__25CEventDontJoinPlayerGroup)
     /* A7190 001A7010 5000A2AF */  sw         $v0, 0x50($sp)
     /* A7194 001A7014 000012AE */  sw         $s2, 0x0($s0)
     /* A7198 001A7018 0000028E */  lw         $v0, 0x0($s0)
@@ -372,8 +372,8 @@ glabel func_001A6AE0
     /* A71B8 001A7038 2D300000 */  daddu      $a2, $zero, $zero
     /* A71BC 001A703C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* A71C0 001A7040 68004424 */   addiu     $a0, $v0, 0x68
-    /* A71C4 001A7044 6600023C */  lui        $v0, %hi(D_0065BE10)
-    /* A71C8 001A7048 10BE4224 */  addiu      $v0, $v0, %lo(D_0065BE10)
+    /* A71C4 001A7044 6600023C */  lui        $v0, %hi(__vt__25CEventDontJoinPlayerGroup)
+    /* A71C8 001A7048 10BE4224 */  addiu      $v0, $v0, %lo(__vt__25CEventDontJoinPlayerGroup)
     /* A71CC 001A704C 5000A2AF */  sw         $v0, 0x50($sp)
     /* A71D0 001A7050 0000048E */  lw         $a0, 0x0($s0)
     /* A71D4 001A7054 05008010 */  beqz       $a0, .L001A706C

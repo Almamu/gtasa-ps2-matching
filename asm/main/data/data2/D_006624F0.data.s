@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexInAirAndLand
     /* 562670 006624F0 00000000 */ .word 0x00000000
     /* 562674 006624F4 00000000 */ .word 0x00000000
     /* 562678 006624F8 503E4C00 */ .word __dt__24CTaskComplexInAirAndLandFv
-    /* 56267C 006624FC F0E04C00 */ .word func_004CE0F0
+    /* 56267C 006624FC F0E04C00 */ .word Clone__24CTaskComplexInAirAndLandCFv
     /* 562680 00662500 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562684 00662504 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 562688 00662508 40E14C00 */ .word GetTaskType__24CTaskComplexInAirAndLandCFv

@@ -190,9 +190,9 @@ glabel func_00428E80
     /* 32929C 0042911C 2D804000 */   daddu     $s0, $v0, $zero
     /* 3292A0 00429120 94780F0C */  jal        __ct__6CEventFv
     /* 3292A4 00429124 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3292A8 00429128 6600033C */  lui        $v1, %hi(D_00660390)
+    /* 3292A8 00429128 6600033C */  lui        $v1, %hi(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 3292AC 0042912C 2D100002 */  daddu      $v0, $s0, $zero
-    /* 3292B0 00429130 90036324 */  addiu      $v1, $v1, %lo(D_00660390)
+    /* 3292B0 00429130 90036324 */  addiu      $v1, $v1, %lo(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 3292B4 00429134 000003AE */  sw         $v1, 0x0($s0)
   .L00429138:
     /* 3292B8 00429138 4000258E */  lw         $a1, 0x40($s1)
@@ -504,9 +504,9 @@ glabel func_00428E80
     /* 32972C 004295AC 2D904000 */   daddu     $s2, $v0, $zero
     /* 329730 004295B0 94780F0C */  jal        __ct__6CEventFv
     /* 329734 004295B4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 329738 004295B8 6600033C */  lui        $v1, %hi(D_00660390)
+    /* 329738 004295B8 6600033C */  lui        $v1, %hi(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 32973C 004295BC 2D104002 */  daddu      $v0, $s2, $zero
-    /* 329740 004295C0 90036324 */  addiu      $v1, $v1, %lo(D_00660390)
+    /* 329740 004295C0 90036324 */  addiu      $v1, $v1, %lo(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 329744 004295C4 000043AE */  sw         $v1, 0x0($s2)
   .L004295C8:
     /* 329748 004295C8 4000258E */  lw         $a1, 0x40($s1)

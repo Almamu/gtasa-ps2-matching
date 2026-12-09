@@ -9,7 +9,7 @@ nonmatching __vt__26CTaskComplexWanderStandard
 dlabel __vt__26CTaskComplexWanderStandard
     /* 561480 00661300 00000000 */ .word 0x00000000
     /* 561484 00661304 00000000 */ .word 0x00000000
-    /* 561488 00661308 20A14500 */ .word func_0045A120
+    /* 561488 00661308 20A14500 */ .word __dt__26CTaskComplexWanderStandardFv
     /* 56148C 0066130C A0DE4500 */ .word Clone__26CTaskComplexWanderStandardCFv
     /* 561490 00661310 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561494 00661314 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

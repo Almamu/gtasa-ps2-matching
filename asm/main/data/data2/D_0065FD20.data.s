@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexShuffleSeats
     /* 55FEA0 0065FD20 00000000 */ .word 0x00000000
     /* 55FEA4 0065FD24 00000000 */ .word 0x00000000
     /* 55FEA8 0065FD28 E02A4300 */ .word __dt__24CTaskComplexShuffleSeatsFv
-    /* 55FEAC 0065FD2C 70344300 */ .word func_00433470
+    /* 55FEAC 0065FD2C 70344300 */ .word Clone__24CTaskComplexShuffleSeatsCFv
     /* 55FEB0 0065FD30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FEB4 0065FD34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FEB8 0065FD38 B0344300 */ .word GetTaskType__24CTaskComplexShuffleSeatsCFv

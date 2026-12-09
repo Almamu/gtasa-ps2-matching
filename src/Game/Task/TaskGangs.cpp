@@ -60,6 +60,9 @@
 #include "TaskSecondary.h"
 #include "TaskSeekEntity.h"
 #include "../Core/ModelIds.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 
 static const int PIMP_CHEAT = 90;

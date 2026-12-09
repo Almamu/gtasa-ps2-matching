@@ -9,7 +9,7 @@ nonmatching __vt__16CTaskComplexChat
 dlabel __vt__16CTaskComplexChat
     /* 562D30 00662BB0 00000000 */ .word 0x00000000
     /* 562D34 00662BB4 00000000 */ .word 0x00000000
-    /* 562D38 00662BB8 60B34E00 */ .word func_004EB360
+    /* 562D38 00662BB8 60B34E00 */ .word __dt__16CTaskComplexChatFv
     /* 562D3C 00662BBC F0B34E00 */ .word Clone__16CTaskComplexChatCFv
     /* 562D40 00662BC0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562D44 00662BC4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

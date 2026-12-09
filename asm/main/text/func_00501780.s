@@ -2567,7 +2567,7 @@ glabel func_00501780
     /* 403DC0 00503C40 2D204000 */  daddu      $a0, $v0, $zero
     /* 403DC4 00503C44 6500013C */  lui        $at, %hi(D_00651380)
     /* 403DC8 00503C48 80132DC4 */  lwc1       $f13, %lo(D_00651380)($at)
-    /* 403DCC 00503C4C C46C110C */  jal        func_0045B310
+    /* 403DCC 00503C4C C46C110C */  jal        __ct__29CTaskComplexFollowPatrolRouteFiRC12CPatrolRouteiff
     /* 403DD0 00503C50 C003C624 */   addiu     $a2, $a2, %lo(D_008403C0)
     /* 403DD4 00503C54 00000000 */  nop
   .L00503C58:

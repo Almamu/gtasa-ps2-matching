@@ -10,6 +10,6 @@ dlabel __vt__15CTaskSimpleDuck
     /* 561990 00661810 00000000 */ .word 0x00000000
     /* 561994 00661814 00000000 */ .word 0x00000000
     /* 561998 00661818 D04F4700 */ .word __dt__15CTaskSimpleDuckFv
-    /* 56199C 0066181C 405F4700 */ .word func_00475F40
+    /* 56199C 0066181C 405F4700 */ .word Clone__15CTaskSimpleDuckCFv
     /* 5619A0 00661820 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
 enddlabel __vt__15CTaskSimpleDuck

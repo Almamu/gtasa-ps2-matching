@@ -10,7 +10,7 @@ dlabel __vt__31CTaskComplexCarSlowBeDraggedOut
     /* 560780 00660600 00000000 */ .word 0x00000000
     /* 560784 00660604 00000000 */ .word 0x00000000
     /* 560788 00660608 30BB4300 */ .word __dt__31CTaskComplexCarSlowBeDraggedOutFv
-    /* 56078C 0066060C 30EC4300 */ .word func_0043EC30
+    /* 56078C 0066060C 30EC4300 */ .word Clone__31CTaskComplexCarSlowBeDraggedOutCFv
     /* 560790 00660610 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 560794 00660614 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 560798 00660618 80EC4300 */ .word GetTaskType__31CTaskComplexCarSlowBeDraggedOutCFv

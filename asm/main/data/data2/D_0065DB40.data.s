@@ -25,6 +25,6 @@ dlabel __vt__25CEventGotKnockedOverByCar
     /* 55DCFC 0065DB7C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DD00 0065DB80 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DD04 0065DB84 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55DD08 0065DB88 80C23E00 */ .word func_003EC280
+    /* 55DD08 0065DB88 80C23E00 */ .word CloneEditable__25CEventGotKnockedOverByCarCFv
     /* 55DD0C 0065DB8C 00000000 */ .word 0x00000000
 enddlabel __vt__25CEventGotKnockedOverByCar

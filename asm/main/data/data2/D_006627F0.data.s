@@ -10,7 +10,7 @@ dlabel __vt__23CTaskComplexSignalAtPed
     /* 562970 006627F0 00000000 */ .word 0x00000000
     /* 562974 006627F4 00000000 */ .word 0x00000000
     /* 562978 006627F8 B04B4E00 */ .word __dt__23CTaskComplexSignalAtPedFv
-    /* 56297C 006627FC 10874E00 */ .word func_004E8710
+    /* 56297C 006627FC 10874E00 */ .word Clone__23CTaskComplexSignalAtPedCFv
     /* 562980 00662800 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562984 00662804 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 562988 00662808 60874E00 */ .word GetTaskType__23CTaskComplexSignalAtPedCFv

@@ -15,7 +15,7 @@ dlabel __vt__42CTaskComplexCrossRoadLookAndAchieveHeading
     /* 55FA24 0065F8A4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FA28 0065F8A8 90544200 */ .word GetTaskType__42CTaskComplexCrossRoadLookAndAchieveHeadingCFv
     /* 55FA2C 0065F8AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FA30 0065F8B0 A0544200 */ .word func_004254A0
+    /* 55FA30 0065F8B0 A0544200 */ .word MakeAbortable__42CTaskComplexCrossRoadLookAndAchieveHeadingFP4CPediPC6CEvent
     /* 55FA34 0065F8B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FA38 0065F8B8 10CE4100 */ .word CreateNextSubTask__42CTaskComplexCrossRoadLookAndAchieveHeadingFP4CPed
     /* 55FA3C 0065F8BC A0CE4100 */ .word CreateFirstSubTask__42CTaskComplexCrossRoadLookAndAchieveHeadingFP4CPed

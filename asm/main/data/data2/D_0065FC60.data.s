@@ -10,7 +10,7 @@ dlabel __vt__29CTaskSimpleSetStayInSamePlace
     /* 55FDE0 0065FC60 00000000 */ .word 0x00000000
     /* 55FDE4 0065FC64 00000000 */ .word 0x00000000
     /* 55FDE8 0065FC68 608F4100 */ .word __dt__29CTaskSimpleSetStayInSamePlaceFv
-    /* 55FDEC 0065FC6C 305C4200 */ .word func_00425C30
+    /* 55FDEC 0065FC6C 305C4200 */ .word Clone__29CTaskSimpleSetStayInSamePlaceCFv
     /* 55FDF0 0065FC70 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55FDF4 0065FC74 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FDF8 0065FC78 705C4200 */ .word GetTaskType__29CTaskSimpleSetStayInSamePlaceCFv

@@ -61,6 +61,9 @@
 #include "../Renderer/Streaming.h"
 #include "../Vehicles/Vehicle.h"
 #include "../Weapons/WeaponInfo.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // the cosine of 22.5 degrees, which cl works out at startup (the file's static initializer at 852840). Defined ahead of
 // g_VehicleAtRestSqr, as libGTASA's DWARF declares them (TaskGoTo.cpp:63 and :65)
@@ -264,7 +267,7 @@ bool CTaskSimpleGoToPoint::ProcessPed(CPed *pPed)
                     if (!CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), WEAPONSKILL_STD)
                              ->IsWeaponFlagSet(WEAPONINFO_HEAVY) &&
                         !(pPed->GetPedIntelligence()->GetTaskHold(false) &&
-                          pPed->GetPedIntelligence()->GetTaskHold(false)->GetIsAnimPlaying()))
+                          pPed->GetPedIntelligence()->GetTaskHold(false)->GetAnim()))  // a pointer test (0x44FF00)
                     {
                         CAnimBlendAssocGroup *pAssocGroup = CAnimManager::GetAnimBlendAssoc(pPed->m_motionAnimGroup);
                         if (!pPed->GetPlayerData()->m_bPlayerSprintDisabled &&
@@ -4159,7 +4162,7 @@ bool CTaskSimpleSlideToCoord::ProcessPed(CPed *pPed)
     {
         if (!m_bRunningAnim)
             m_iTimer = CTimer::GetTimeInMilliseconds() + SLIDE_TO_COORD_TIMEOUT;
-        else if (bFinishedAnim)
+        else if (m_bRunningAnim && bFinishedAnim)  // tested again (0x45CFC0)
             m_iTimer = CTimer::GetTimeInMilliseconds() + SLIDE_TO_COORD_ANIM_TIMEOUT;
     }
 

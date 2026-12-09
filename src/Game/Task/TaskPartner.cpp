@@ -747,7 +747,8 @@ CTaskComplexChat::CTaskComplexChat(bool8 isChatter, CPed *pPartner, int32 stage,
 
 CTaskComplexChat::~CTaskComplexChat()
 {
-    TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
+    if (m_pPartner)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
 }
 
 CTask *CTaskComplexChat::Clone() const
@@ -906,7 +907,8 @@ CTaskComplexWalkAlongsidePed::CTaskComplexWalkAlongsidePed(CPed *pPed, float giv
 
 CTaskComplexWalkAlongsidePed::~CTaskComplexWalkAlongsidePed()
 {
-    TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
+    if (m_pTargetPed)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskComplexWalkAlongsidePed::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -1165,7 +1167,8 @@ CTaskComplexWaitForPed::CTaskComplexWaitForPed(CPed *pPed, float targetDist, int
 
 CTaskComplexWaitForPed::~CTaskComplexWaitForPed()
 {
-    TIDYREF(m_pPed, (CEntity **)&m_pPed);
+    if (m_pPed)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pPed, (CEntity **)&m_pPed);
 }
 
 bool CTaskComplexWaitForPed::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -1263,7 +1266,8 @@ CTaskComplexBeInCouple::CTaskComplexBeInCouple(CPed *pPed, bool8 isLeader, bool8
 
 CTaskComplexBeInCouple::~CTaskComplexBeInCouple()
 {
-    TIDYREF(m_pPed, (CEntity **)&m_pPed);
+    if (m_pPed)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pPed, (CEntity **)&m_pPed);
 }
 
 bool CTaskComplexBeInCouple::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)

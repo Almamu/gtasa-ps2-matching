@@ -9,7 +9,7 @@ nonmatching __vt__33CTaskSimpleTogglePedThreatScanner
 dlabel __vt__33CTaskSimpleTogglePedThreatScanner
     /* 55F540 0065F3C0 00000000 */ .word 0x00000000
     /* 55F544 0065F3C4 00000000 */ .word 0x00000000
-    /* 55F548 0065F3C8 204A4200 */ .word func_00424A20
+    /* 55F548 0065F3C8 204A4200 */ .word __dt__33CTaskSimpleTogglePedThreatScannerFv
     /* 55F54C 0065F3CC 804A4200 */ .word Clone__33CTaskSimpleTogglePedThreatScannerCFv
     /* 55F550 0065F3D0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55F554 0065F3D4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv

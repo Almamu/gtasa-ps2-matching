@@ -335,6 +335,29 @@ def main() -> None:
     aliases: dict[str, int] = {} if args.fresh else read_aliases()  # derived anew too: a fold found with masked
     # relocations can be wrong (two classes' destructors differ only in their vtables)
 
+    def vtable_hints(data_relocs, defined) -> None:
+        """the game's entries of the known vtables among these: the address of each slot's function"""
+        for vt, entries in data_relocs.items():
+            if not vt.startswith("__vt__") or vt not in game.known:
+                continue
+            for off, kind, sym in entries:
+                if kind != mwobj.R_MIPS_32 or sym in game.known or (defined is not None and sym not in defined):
+                    continue
+                a = game.data_word(game.known[vt] + off)
+                if a in game.starts and (by_addr.get(a, sym) == sym or AUTO_NAME.match(by_addr[a])):
+                    game.hints.setdefault(sym, a)
+                    if aliases.get(sym, a) != a:
+                        del aliases[sym]  # (the folds of masked code were wrong where vtables say otherwise)
+
+    # every vtable the last run's objects have: a function another file's vtable names is placed by it too (an
+    # inline copy's file can come before the vtable's)
+    for old_obj in (ROOT / "build/automatch").rglob("*.o"):
+        if not old_obj.name.startswith("_x_"):
+            try:
+                vtable_hints(mwobj.data_relocations(old_obj), None)
+            except Exception:
+                pass
+
     def skip(reason: str, src: str, name: str = "", detail: str = "") -> None:
         skipped[reason] += 1
         if args.verbose and name:
@@ -364,17 +387,7 @@ def main() -> None:
             data_syms = mwobj.data_symbols(obj)
             data_relocs = mwobj.data_relocations(obj)
             # the file's vtables whose address is known: each slot's entry in the game is its function's address
-            for vt, entries in data_relocs.items():
-                if not vt.startswith("__vt__") or vt not in game.known:
-                    continue
-                for off, kind, sym in entries:
-                    if kind != mwobj.R_MIPS_32 or sym not in funcs or sym in game.known:
-                        continue
-                    a = game.data_word(game.known[vt] + off)
-                    if a in game.starts and (by_addr.get(a, sym) == sym or AUTO_NAME.match(by_addr[a])):
-                        game.hints[sym] = a
-                        if aliases.get(sym, a) != a:
-                            del aliases[sym]  # (the folds of masked code were wrong where vtables say otherwise)
+            vtable_hints(data_relocs, funcs)
             found = []
             ambiguous = []  # (name, words, relocs, hits): the code is in several places
             for name, (words, relocs) in funcs.items():

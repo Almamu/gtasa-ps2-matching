@@ -50,6 +50,9 @@
 #include "../Vehicles/Heli.h"
 #include "../Vehicles/Vehicle.h"
 #include "../Core/ModelIds.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 bool SayJacked(CPed *pJackee, CVehicle *pVehicle, uint32 StartTimeDelay);
 bool SayJacking(CPed *pJacker, CPed *pJackee, CVehicle *pVehicle, uint32 StartTimeDelay);
@@ -443,7 +446,8 @@ CTaskSimpleCarAlign::CTaskSimpleCarAlign(CVehicle *pTargetVehicle, const CVector
 
 CTaskSimpleCarAlign::~CTaskSimpleCarAlign()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -722,7 +726,8 @@ CTaskSimpleCarOpenLockedDoorFromOutside::CTaskSimpleCarOpenLockedDoorFromOutside
 
 CTaskSimpleCarOpenLockedDoorFromOutside::~CTaskSimpleCarOpenLockedDoorFromOutside()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -791,7 +796,8 @@ CTaskSimplePickUpBike::CTaskSimplePickUpBike(CVehicle *pTargetVehicle, const int
 
 CTaskSimplePickUpBike::~CTaskSimplePickUpBike()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -880,7 +886,8 @@ CTaskSimpleCarCloseDoorFromInside::CTaskSimpleCarCloseDoorFromInside(CVehicle *p
 
 CTaskSimpleCarCloseDoorFromInside::~CTaskSimpleCarCloseDoorFromInside()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -993,7 +1000,8 @@ CTaskSimpleCarCloseDoorFromOutside::CTaskSimpleCarCloseDoorFromOutside(CVehicle 
 
 CTaskSimpleCarCloseDoorFromOutside::~CTaskSimpleCarCloseDoorFromOutside()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -1267,7 +1275,8 @@ CTaskSimpleCarShuffle::CTaskSimpleCarShuffle(CVehicle *pTargetVehicle, const int
 
 CTaskSimpleCarShuffle::~CTaskSimpleCarShuffle()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -1887,7 +1896,8 @@ CTaskSimpleCarJumpOut::CTaskSimpleCarJumpOut(CVehicle *pTargetVehicle, const int
 
 CTaskSimpleCarJumpOut::~CTaskSimpleCarJumpOut()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -2271,7 +2281,8 @@ CTaskSimpleCarSlowDragPedOut::CTaskSimpleCarSlowDragPedOut(CVehicle *pTargetVehi
 
 CTaskSimpleCarSlowDragPedOut::~CTaskSimpleCarSlowDragPedOut()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }
@@ -2417,7 +2428,8 @@ CTaskSimpleCarSlowBeDraggedOut::CTaskSimpleCarSlowBeDraggedOut(CVehicle *pTarget
 
 CTaskSimpleCarSlowBeDraggedOut::~CTaskSimpleCarSlowBeDraggedOut()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pAnim)
         m_pAnim->SetFinishCallback(CDefaultAnimCallback::DefaultAnimCB, NULL);
 }

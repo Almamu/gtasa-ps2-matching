@@ -14,7 +14,7 @@ dlabel __vt__17CEventChatPartner
     /* 55E310 0065E190 00CB3E00 */ .word GetEventPriority__17CEventChatPartnerCFv
     /* 55E314 0065E194 10CB3E00 */ .word GetLifeTime__17CEventChatPartnerCFv
     /* 55E318 0065E198 20CB3E00 */ .word Clone__17CEventChatPartnerCFv
-    /* 55E31C 0065E19C 80663E00 */ .word func_003E6680
+    /* 55E31C 0065E19C 80663E00 */ .word AffectsPed__17CEventChatPartnerCFP4CPed
     /* 55E320 0065E1A0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E324 0065E1A4 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E328 0065E1A8 C0F31300 */ .word nullsub_479__Fv

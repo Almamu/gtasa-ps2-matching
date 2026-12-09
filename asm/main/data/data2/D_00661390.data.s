@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskComplexWanderGang
 dlabel __vt__22CTaskComplexWanderGang
     /* 561510 00661390 00000000 */ .word 0x00000000
     /* 561514 00661394 00000000 */ .word 0x00000000
-    /* 561518 00661398 B0DF4500 */ .word func_0045DFB0
+    /* 561518 00661398 B0DF4500 */ .word __dt__22CTaskComplexWanderGangFv
     /* 56151C 0066139C 10E04500 */ .word Clone__22CTaskComplexWanderGangCFv
     /* 561520 006613A0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561524 006613A4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

@@ -10,7 +10,7 @@ dlabel __vt__21CTaskSimpleHoldEntity
     /* 561A60 006618E0 00000000 */ .word 0x00000000
     /* 561A64 006618E4 00000000 */ .word 0x00000000
     /* 561A68 006618E8 402B4700 */ .word __dt__21CTaskSimpleHoldEntityFv
-    /* 561A6C 006618EC 00624700 */ .word func_00476200
+    /* 561A6C 006618EC 00624700 */ .word Clone__21CTaskSimpleHoldEntityCFv
     /* 561A70 006618F0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561A74 006618F4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561A78 006618F8 00334700 */ .word GetTaskType__21CTaskSimpleHoldEntityCFv

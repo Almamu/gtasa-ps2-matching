@@ -13,7 +13,7 @@ dlabel __vt__15CEventAreaCodes
     /* 55DAEC 0065D96C 40BF3E00 */ .word GetEventType__15CEventAreaCodesCFv
     /* 55DAF0 0065D970 70B73E00 */ .word GetEventPriority__15CEventAreaCodesCFv
     /* 55DAF4 0065D974 50BF3E00 */ .word GetLifeTime__15CEventAreaCodesCFv
-    /* 55DAF8 0065D978 60BF3E00 */ .word func_003EBF60
+    /* 55DAF8 0065D978 60BF3E00 */ .word Clone__15CEventAreaCodesCFv
     /* 55DAFC 0065D97C 90B53E00 */ .word AffectsPed__15CEventAreaCodesCFP4CPed
     /* 55DB00 0065D980 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55DB04 0065D984 B0F31300 */ .word IsCriminalEvent__6CEventCFv

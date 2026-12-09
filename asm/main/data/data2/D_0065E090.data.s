@@ -13,7 +13,7 @@ dlabel __vt__16CEventPedToChase
     /* 55E21C 0065E09C 90C93E00 */ .word GetEventType__16CEventPedToChaseCFv
     /* 55E220 0065E0A0 A0C93E00 */ .word GetEventPriority__16CEventPedToChaseCFv
     /* 55E224 0065E0A4 B0C93E00 */ .word GetLifeTime__16CEventPedToChaseCFv
-    /* 55E228 0065E0A8 C0C93E00 */ .word func_003EC9C0
+    /* 55E228 0065E0A8 C0C93E00 */ .word Clone__16CEventPedToChaseCFv
     /* 55E22C 0065E0AC 206B3E00 */ .word AffectsPed__16CEventPedToChaseCFP4CPed
     /* 55E230 0065E0B0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E234 0065E0B4 B0F31300 */ .word IsCriminalEvent__6CEventCFv

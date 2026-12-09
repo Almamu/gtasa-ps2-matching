@@ -10,7 +10,7 @@ dlabel __vt__25CTaskComplexGetOnBoatSeat
     /* 560630 006604B0 00000000 */ .word 0x00000000
     /* 560634 006604B4 00000000 */ .word 0x00000000
     /* 560638 006604B8 D0D84300 */ .word __dt__25CTaskComplexGetOnBoatSeatFv
-    /* 56063C 006604BC 20EA4300 */ .word func_0043EA20
+    /* 56063C 006604BC 20EA4300 */ .word Clone__25CTaskComplexGetOnBoatSeatCFv
     /* 560640 006604C0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 560644 006604C4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 560648 006604C8 60EA4300 */ .word GetTaskType__25CTaskComplexGetOnBoatSeatCFv

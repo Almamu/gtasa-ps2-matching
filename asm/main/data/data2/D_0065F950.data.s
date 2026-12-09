@@ -10,7 +10,7 @@ dlabel __vt__38CTaskComplexSitDownThenIdleThenStandUp
     /* 55FAD0 0065F950 00000000 */ .word 0x00000000
     /* 55FAD4 0065F954 00000000 */ .word 0x00000000
     /* 55FAD8 0065F958 40C44100 */ .word __dt__38CTaskComplexSitDownThenIdleThenStandUpFv
-    /* 55FADC 0065F95C F0554200 */ .word func_004255F0
+    /* 55FADC 0065F95C F0554200 */ .word Clone__38CTaskComplexSitDownThenIdleThenStandUpCFv
     /* 55FAE0 0065F960 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FAE4 0065F964 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FAE8 0065F968 40564200 */ .word GetTaskType__38CTaskComplexSitDownThenIdleThenStandUpCFv

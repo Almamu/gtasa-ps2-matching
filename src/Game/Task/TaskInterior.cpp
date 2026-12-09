@@ -19,6 +19,9 @@
 #include "TaskBasic.h"
 #include "TaskCarUtils.h"
 #include "TaskManager.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskInterior.cpp has 34 of their 34 values as literals too, and no

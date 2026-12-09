@@ -10,7 +10,7 @@ dlabel __vt__14CTaskSimpleDie
     /* 55FD10 0065FB90 00000000 */ .word 0x00000000
     /* 55FD14 0065FB94 00000000 */ .word 0x00000000
     /* 55FD18 0065FB98 40974100 */ .word __dt__14CTaskSimpleDieFv
-    /* 55FD1C 0065FB9C 205A4200 */ .word func_00425A20
+    /* 55FD1C 0065FB9C 205A4200 */ .word Clone__14CTaskSimpleDieCFv
     /* 55FD20 0065FBA0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55FD24 0065FBA4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FD28 0065FBA8 A05A4200 */ .word GetTaskType__14CTaskSimpleDieCFv

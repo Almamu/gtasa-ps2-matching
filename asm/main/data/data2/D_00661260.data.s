@@ -10,7 +10,7 @@ dlabel __vt__21CTaskComplexWanderCop
     /* 5613E0 00661260 00000000 */ .word 0x00000000
     /* 5613E4 00661264 00000000 */ .word 0x00000000
     /* 5613E8 00661268 30093B00 */ .word __dt__21CTaskComplexWanderCopFv
-    /* 5613EC 0066126C 80DD4500 */ .word func_0045DD80
+    /* 5613EC 0066126C 80DD4500 */ .word Clone__21CTaskComplexWanderCopCFv
     /* 5613F0 00661270 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5613F4 00661274 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5613F8 00661278 60F24400 */ .word GetTaskType__18CTaskComplexWanderCFv

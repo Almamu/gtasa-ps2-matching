@@ -10,7 +10,7 @@ dlabel __vt__26CTaskSimpleFightingControl
     /* 55F0F0 0065EF70 00000000 */ .word 0x00000000
     /* 55F0F4 0065EF74 00000000 */ .word 0x00000000
     /* 55F0F8 0065EF78 20374000 */ .word __dt__26CTaskSimpleFightingControlFv
-    /* 55F0FC 0065EF7C 20764100 */ .word func_00417620
+    /* 55F0FC 0065EF7C 20764100 */ .word Clone__26CTaskSimpleFightingControlCFv
     /* 55F100 0065EF80 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55F104 0065EF84 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55F108 0065EF88 70764100 */ .word GetTaskType__26CTaskSimpleFightingControlCFv

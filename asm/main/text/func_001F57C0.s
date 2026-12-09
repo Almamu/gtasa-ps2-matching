@@ -333,7 +333,7 @@ glabel func_001F57C0
     /* F5E28 001F5CA8 28BC82A7 */  sh         $v0, %gp_rel(textBoxWidth)($gp)
     /* F5E2C 001F5CAC 7C048293 */  lbu        $v0, %gp_rel(D_0066B66C)($gp)
     /* F5E30 001F5CB0 31004014 */  bnez       $v0, .L001F5D78
-    /* F5E34 001F5CB4 F8CC83AF */   sw        $v1, %gp_rel(D_00667EE8)($gp)
+    /* F5E34 001F5CB4 F8CC83AF */   sw        $v1, %gp_rel(ms_fGunShotSenseRangeForRiot2__13CEventGunShot)($gp)
     /* F5E38 001F5CB8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* F5E3C 001F5CBC 7100023C */  lui        $v0, %hi(D_0070977C)
     /* F5E40 001F5CC0 7C974224 */  addiu      $v0, $v0, %lo(D_0070977C)

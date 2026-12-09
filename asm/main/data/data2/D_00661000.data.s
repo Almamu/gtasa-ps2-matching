@@ -10,13 +10,13 @@ dlabel __vt__23CTaskSimpleSlideToCoord
     /* 561180 00661000 00000000 */ .word 0x00000000
     /* 561184 00661004 00000000 */ .word 0x00000000
     /* 561188 00661008 A0CE4500 */ .word __dt__23CTaskSimpleSlideToCoordFv
-    /* 56118C 0066100C C0D84500 */ .word func_0045D8C0
+    /* 56118C 0066100C C0D84500 */ .word Clone__23CTaskSimpleSlideToCoordCFv
     /* 561190 00661010 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561194 00661014 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561198 00661018 70D94500 */ .word GetTaskType__23CTaskSimpleSlideToCoordCFv
     /* 56119C 0066101C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5611A0 00661020 10CF4500 */ .word MakeAbortable__23CTaskSimpleSlideToCoordFP4CPediPC6CEvent
-    /* 5611A4 00661024 50CF4500 */ .word func_0045CF50
+    /* 5611A4 00661024 50CF4500 */ .word ProcessPed__23CTaskSimpleSlideToCoordFP4CPed
     /* 5611A8 00661028 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 5611AC 0066102C 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimpleSlideToCoord

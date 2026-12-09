@@ -10,7 +10,7 @@ dlabel __vt__30CTaskComplexKillPedOnFootMelee
     /* 55EF10 0065ED90 00000000 */ .word 0x00000000
     /* 55EF14 0065ED94 00000000 */ .word 0x00000000
     /* 55EF18 0065ED98 B0C84000 */ .word __dt__30CTaskComplexKillPedOnFootMeleeFv
-    /* 55EF1C 0065ED9C A0724100 */ .word func_004172A0
+    /* 55EF1C 0065ED9C A0724100 */ .word Clone__30CTaskComplexKillPedOnFootMeleeCFv
     /* 55EF20 0065EDA0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55EF24 0065EDA4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55EF28 0065EDA8 E0724100 */ .word GetTaskType__30CTaskComplexKillPedOnFootMeleeCFv

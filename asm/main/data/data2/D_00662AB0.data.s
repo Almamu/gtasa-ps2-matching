@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskComplexBeInCouple
 dlabel __vt__22CTaskComplexBeInCouple
     /* 562C30 00662AB0 00000000 */ .word 0x00000000
     /* 562C34 00662AB4 00000000 */ .word 0x00000000
-    /* 562C38 00662AB8 A0CB4E00 */ .word func_004ECBA0
+    /* 562C38 00662AB8 A0CB4E00 */ .word __dt__22CTaskComplexBeInCoupleFv
     /* 562C3C 00662ABC F0D64E00 */ .word Clone__22CTaskComplexBeInCoupleCFv
     /* 562C40 00662AC0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562C44 00662AC4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

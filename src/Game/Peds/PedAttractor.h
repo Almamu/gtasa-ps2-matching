@@ -92,12 +92,8 @@ protected:
     char m_scriptName[64];  // 0x84: a buffer's size, Android's literal (#4452)
 public:
     const char *GetScriptName() const { return m_scriptName; }
-    // declared here and defined in PedAttractor.cpp, as libGTASA's DWARF has them (PedAttractor.h:74-75, the
-    // definitions at PedAttractor.cpp:523), so this header doesn't need Pools.h: the original's copies of the two are
-    // PedAttractor.obj's own (5eafd0, 5eafe0), and the units that include PedGroup.h have Pools.h's copies after its
-    // (Events.obj's CPedGroupIntelligence::GetCurrentEvent 4abf70, then CPools::GetEventPool 4abf80)
-    static void *operator new(size_t nSize);
-    static void operator delete(void *pVoid);
+    // PC's pooled operator new and delete (PedAttractor.cpp) aren't the PS2's: its destructor calls the global delete
+    // (0x3A2D60) and CPedAttractorManager::RegisterPed the global new (0x3A3530)
 protected:
     CPedAttractor(C2dEffect *, CEntity *, const int, const int, const float, const float, const float, const float,
                   const float, const float, const float);

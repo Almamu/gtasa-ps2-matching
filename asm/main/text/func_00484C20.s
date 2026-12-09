@@ -26,9 +26,9 @@ glabel func_00484C20
     /* 384DD4 00484C54 1800728E */  lw         $s2, 0x18($s3)
     /* 384DD8 00484C58 D89C0F0C */  jal        __ct__21CEventAcquaintancePedFP4CPed
     /* 384DDC 00484C5C 2D280002 */   daddu     $a1, $s0, $zero
-    /* 384DE0 00484C60 6600033C */  lui        $v1, %hi(D_00661D40)
+    /* 384DE0 00484C60 6600033C */  lui        $v1, %hi(__vt__33CEventAcquaintancePedHateBadlyLit)
     /* 384DE4 00484C64 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 384DE8 00484C68 401D6324 */  addiu      $v1, $v1, %lo(D_00661D40)
+    /* 384DE8 00484C68 401D6324 */  addiu      $v1, $v1, %lo(__vt__33CEventAcquaintancePedHateBadlyLit)
     /* 384DEC 00484C6C 000023AE */  sw         $v1, 0x0($s1)
     /* 384DF0 00484C70 180032AE */  sw         $s2, 0x18($s1)
     /* 384DF4 00484C74 1C0062C6 */  lwc1       $f2, 0x1C($s3)

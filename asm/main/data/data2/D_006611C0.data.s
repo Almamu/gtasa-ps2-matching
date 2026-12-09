@@ -9,8 +9,8 @@ nonmatching __vt__28CTaskComplexWanderProstitute
 dlabel __vt__28CTaskComplexWanderProstitute
     /* 561340 006611C0 00000000 */ .word 0x00000000
     /* 561344 006611C4 00000000 */ .word 0x00000000
-    /* 561348 006611C8 C0DB4500 */ .word func_0045DBC0
-    /* 56134C 006611CC 30DC4500 */ .word func_0045DC30
+    /* 561348 006611C8 C0DB4500 */ .word __dt__28CTaskComplexWanderProstituteFv
+    /* 56134C 006611CC 30DC4500 */ .word Clone__28CTaskComplexWanderProstituteCFv
     /* 561350 006611D0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561354 006611D4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 561358 006611D8 60F24400 */ .word GetTaskType__18CTaskComplexWanderCFv

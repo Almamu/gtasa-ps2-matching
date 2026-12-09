@@ -13,7 +13,7 @@ dlabel __vt__18CEventKnockOffBike
     /* 55E03C 0065DEBC 90C63E00 */ .word GetEventType__18CEventKnockOffBikeCFv
     /* 55E040 0065DEC0 A0C63E00 */ .word GetEventPriority__18CEventKnockOffBikeCFv
     /* 55E044 0065DEC4 B0C63E00 */ .word GetLifeTime__18CEventKnockOffBikeCFv
-    /* 55E048 0065DEC8 C0C63E00 */ .word func_003EC6C0
+    /* 55E048 0065DEC8 C0C63E00 */ .word Clone__18CEventKnockOffBikeCFv
     /* 55E04C 0065DECC 107C3E00 */ .word AffectsPed__18CEventKnockOffBikeCFP4CPed
     /* 55E050 0065DED0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E054 0065DED4 308C3E00 */ .word IsCriminalEvent__18CEventKnockOffBikeCFv

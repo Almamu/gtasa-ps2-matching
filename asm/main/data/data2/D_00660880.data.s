@@ -9,8 +9,8 @@ nonmatching __vt__21CTaskSimpleCarShuffle
 dlabel __vt__21CTaskSimpleCarShuffle
     /* 560A00 00660880 00000000 */ .word 0x00000000
     /* 560A04 00660884 00000000 */ .word 0x00000000
-    /* 560A08 00660888 E0784300 */ .word func_004378E0
-    /* 560A0C 0066088C 40F14300 */ .word func_0043F140
+    /* 560A08 00660888 E0784300 */ .word __dt__21CTaskSimpleCarShuffleFv
+    /* 560A0C 0066088C 40F14300 */ .word Clone__21CTaskSimpleCarShuffleCFv
     /* 560A10 00660890 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560A14 00660894 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560A18 00660898 90F14300 */ .word GetTaskType__21CTaskSimpleCarShuffleCFv

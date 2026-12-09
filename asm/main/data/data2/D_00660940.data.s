@@ -9,8 +9,8 @@ nonmatching __vt__21CTaskSimplePickUpBike
 dlabel __vt__21CTaskSimplePickUpBike
     /* 560AC0 00660940 00000000 */ .word 0x00000000
     /* 560AC4 00660944 00000000 */ .word 0x00000000
-    /* 560AC8 00660948 F0644300 */ .word func_004364F0
-    /* 560ACC 0066094C C0F24300 */ .word func_0043F2C0
+    /* 560AC8 00660948 F0644300 */ .word __dt__21CTaskSimplePickUpBikeFv
+    /* 560ACC 0066094C C0F24300 */ .word Clone__21CTaskSimplePickUpBikeCFv
     /* 560AD0 00660950 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560AD4 00660954 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560AD8 00660958 10F34300 */ .word GetTaskType__21CTaskSimplePickUpBikeCFv

@@ -15,7 +15,7 @@ dlabel __vt__21CTaskSimpleStandStill
     /* 55FE54 0065FCD4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FE58 0065FCD8 E05D4200 */ .word GetTaskType__21CTaskSimpleStandStillCFv
     /* 55FE5C 0065FCDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FE60 0065FCE0 605D4200 */ .word func_00425D60
+    /* 55FE60 0065FCE0 605D4200 */ .word MakeAbortable__21CTaskSimpleStandStillFP4CPediPC6CEvent
     /* 55FE64 0065FCE4 B08C4100 */ .word ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 55FE68 0065FCE8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FE6C 0065FCEC 00000000 */ .word 0x00000000

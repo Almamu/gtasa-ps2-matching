@@ -13,7 +13,7 @@ dlabel __vt__19CEventCarUpsideDown
     /* 55DC7C 0065DAFC E0C13E00 */ .word GetEventType__19CEventCarUpsideDownCFv
     /* 55DC80 0065DB00 F0C13E00 */ .word GetEventPriority__19CEventCarUpsideDownCFv
     /* 55DC84 0065DB04 00C23E00 */ .word GetLifeTime__19CEventCarUpsideDownCFv
-    /* 55DC88 0065DB08 10C23E00 */ .word func_003EC210
+    /* 55DC88 0065DB08 10C23E00 */ .word Clone__19CEventCarUpsideDownCFv
     /* 55DC8C 0065DB0C 00AA3E00 */ .word AffectsPed__19CEventCarUpsideDownCFP4CPed
     /* 55DC90 0065DB10 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55DC94 0065DB14 B0F31300 */ .word IsCriminalEvent__6CEventCFv

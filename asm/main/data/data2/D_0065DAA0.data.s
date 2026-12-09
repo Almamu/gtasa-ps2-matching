@@ -25,6 +25,6 @@ dlabel __vt__27CEventPotentialWalkIntoFire
     /* 55DC5C 0065DADC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DC60 0065DAE0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DC64 0065DAE4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55DC68 0065DAE8 90C13E00 */ .word func_003EC190
+    /* 55DC68 0065DAE8 90C13E00 */ .word CloneEditable__27CEventPotentialWalkIntoFireCFv
     /* 55DC6C 0065DAEC 00000000 */ .word 0x00000000
 enddlabel __vt__27CEventPotentialWalkIntoFire

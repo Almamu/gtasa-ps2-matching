@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexFallAndGetUp
     /* 5626B0 00662530 00000000 */ .word 0x00000000
     /* 5626B4 00662534 00000000 */ .word 0x00000000
     /* 5626B8 00662538 603A4C00 */ .word __dt__24CTaskComplexFallAndGetUpFv
-    /* 5626BC 0066253C 50E14C00 */ .word func_004CE150
+    /* 5626BC 0066253C 50E14C00 */ .word Clone__26CTaskComplexKillAllThreatsCFv
     /* 5626C0 00662540 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5626C4 00662544 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5626C8 00662548 A0E14C00 */ .word GetTaskType__24CTaskComplexFallAndGetUpCFv

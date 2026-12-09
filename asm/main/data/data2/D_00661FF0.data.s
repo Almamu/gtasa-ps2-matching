@@ -9,7 +9,7 @@ nonmatching __vt__35CTaskComplexFollowLeaderInFormation
 dlabel __vt__35CTaskComplexFollowLeaderInFormation
     /* 562170 00661FF0 00000000 */ .word 0x00000000
     /* 562174 00661FF4 00000000 */ .word 0x00000000
-    /* 562178 00661FF8 80DC4A00 */ .word func_004ADC80
+    /* 562178 00661FF8 80DC4A00 */ .word __dt__35CTaskComplexFollowLeaderInFormationFv
     /* 56217C 00661FFC 30054B00 */ .word Clone__35CTaskComplexFollowLeaderInFormationCFv
     /* 562180 00662000 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562184 00662004 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

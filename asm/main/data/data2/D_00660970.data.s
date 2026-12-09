@@ -9,8 +9,8 @@ nonmatching __vt__39CTaskSimpleCarOpenLockedDoorFromOutside
 dlabel __vt__39CTaskSimpleCarOpenLockedDoorFromOutside
     /* 560AF0 00660970 00000000 */ .word 0x00000000
     /* 560AF4 00660974 00000000 */ .word 0x00000000
-    /* 560AF8 00660978 40624300 */ .word func_00436240
-    /* 560AFC 0066097C 20F34300 */ .word func_0043F320
+    /* 560AF8 00660978 40624300 */ .word __dt__39CTaskSimpleCarOpenLockedDoorFromOutsideFv
+    /* 560AFC 0066097C 20F34300 */ .word Clone__39CTaskSimpleCarOpenLockedDoorFromOutsideCFv
     /* 560B00 00660980 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560B04 00660984 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560B08 00660988 70F34300 */ .word GetTaskType__39CTaskSimpleCarOpenLockedDoorFromOutsideCFv

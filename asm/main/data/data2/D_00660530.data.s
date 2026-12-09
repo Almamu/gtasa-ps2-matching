@@ -10,7 +10,7 @@ dlabel __vt__29CTaskSimpleSetPedAsAutoDriver
     /* 5606B0 00660530 00000000 */ .word 0x00000000
     /* 5606B4 00660534 00000000 */ .word 0x00000000
     /* 5606B8 00660538 E0D14300 */ .word __dt__29CTaskSimpleSetPedAsAutoDriverFv
-    /* 5606BC 0066053C C0EA4300 */ .word func_0043EAC0
+    /* 5606BC 0066053C C0EA4300 */ .word Clone__29CTaskSimpleSetPedAsAutoDriverCFv
     /* 5606C0 00660540 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 5606C4 00660544 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 5606C8 00660548 00EB4300 */ .word GetTaskType__29CTaskSimpleSetPedAsAutoDriverCFv

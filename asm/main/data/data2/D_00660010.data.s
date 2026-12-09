@@ -9,8 +9,8 @@ nonmatching __vt__26CTaskComplexLeaveCarAndDie
 dlabel __vt__26CTaskComplexLeaveCarAndDie
     /* 560190 00660010 00000000 */ .word 0x00000000
     /* 560194 00660014 00000000 */ .word 0x00000000
-    /* 560198 00660018 80394300 */ .word func_00433980
-    /* 56019C 0066001C E0394300 */ .word func_004339E0
+    /* 560198 00660018 80394300 */ .word __dt__26CTaskComplexLeaveCarAndDieFv
+    /* 56019C 0066001C E0394300 */ .word Clone__26CTaskComplexLeaveCarAndDieCFv
     /* 5601A0 00660020 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5601A4 00660024 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5601A8 00660028 503A4300 */ .word GetTaskType__26CTaskComplexLeaveCarAndDieCFv

@@ -10,7 +10,7 @@ dlabel __vt__32CTaskComplexUseScriptedAttractor
     /* 55F5E0 0065F460 00000000 */ .word 0x00000000
     /* 55F5E4 0065F464 00000000 */ .word 0x00000000
     /* 55F5E8 0065F468 30074200 */ .word __dt__32CTaskComplexUseScriptedAttractorFv
-    /* 55F5EC 0065F46C B04B4200 */ .word func_00424BB0
+    /* 55F5EC 0065F46C B04B4200 */ .word Clone__32CTaskComplexUseScriptedAttractorCFv
     /* 55F5F0 0065F470 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55F5F4 0065F474 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55F5F8 0065F478 F04B4200 */ .word GetTaskType__32CTaskComplexUseScriptedAttractorCFv

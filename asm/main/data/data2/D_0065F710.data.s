@@ -9,7 +9,7 @@ nonmatching __vt__21CTaskComplexUseEffect
 dlabel __vt__21CTaskComplexUseEffect
     /* 55F890 0065F710 00000000 */ .word 0x00000000
     /* 55F894 0065F714 00000000 */ .word 0x00000000
-    /* 55F898 0065F718 50E04100 */ .word func_0041E050
+    /* 55F898 0065F718 50E04100 */ .word __dt__21CTaskComplexUseEffectFv
     /* 55F89C 0065F71C A04F4200 */ .word Clone__21CTaskComplexUseEffectCFv
     /* 55F8A0 0065F720 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55F8A4 0065F724 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

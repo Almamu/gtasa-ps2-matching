@@ -10,7 +10,7 @@ dlabel __vt__16CTaskSimpleFight
     /* 55F120 0065EFA0 00000000 */ .word 0x00000000
     /* 55F124 0065EFA4 00000000 */ .word 0x00000000
     /* 55F128 0065EFA8 80F43F00 */ .word __dt__16CTaskSimpleFightFv
-    /* 55F12C 0065EFAC 80764100 */ .word func_00417680
+    /* 55F12C 0065EFAC 80764100 */ .word Clone__16CTaskSimpleFightCFv
     /* 55F130 0065EFB0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55F134 0065EFB4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55F138 0065EFB8 D0764100 */ .word GetTaskType__16CTaskSimpleFightCFv

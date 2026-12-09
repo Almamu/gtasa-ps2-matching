@@ -25,6 +25,6 @@ dlabel __vt__13CEventSexyPed
     /* 55E2EC 0065E16C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E2F0 0065E170 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E2F4 0065E174 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E2F8 0065E178 A0CA3E00 */ .word func_003ECAA0
+    /* 55E2F8 0065E178 A0CA3E00 */ .word CloneEditable__13CEventSexyPedCFv
     /* 55E2FC 0065E17C 00000000 */ .word 0x00000000
 enddlabel __vt__13CEventSexyPed

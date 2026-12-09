@@ -455,16 +455,6 @@ void CPedAttractor::AbortPedTasks()
     }
 }
 
-void *CPedAttractor::operator new(size_t nSize)
-{
-    return CPools::GetPedAttractorPool().New();
-}
-
-void CPedAttractor::operator delete(void *pVoid)
-{
-    CPools::GetPedAttractorPool().Delete((CPedAttractor *)pVoid);
-}
-
 bool CPedShelterAttractor::IsAtHeadOfQueue(CPed *pPed) const
 {
     return true;
@@ -1252,6 +1242,7 @@ CPedAttractor *CPedAttractorManager::RegisterPed(CPed *pPed, C2dEffect *pEffect,
 
     if (pAttractor == NULL)
     {
+        CMemoryMgr::PushMemId(22);  // the PS2's (0x3A35CC)
         switch (pEffect->attr.q.m_type)
         {
         case QT_ATM:
@@ -1297,6 +1288,7 @@ CPedAttractor *CPedAttractorManager::RegisterPed(CPed *pPed, C2dEffect *pEffect,
         default:
             break;
         }
+        CMemoryMgr::PopMemId();
     }
 
     if (pAttractor)
@@ -1519,3 +1511,6 @@ void CPedAttractorPedPlacer::PlacePedAtEffect(const C2dEffect &effect, CEntity *
     pPed->SetDesiredHeading(fDesiredHeading);
     pPed->SetCurrentHeading(fDesiredHeading);
 }
+// the attractors' implicit destructors, made at the end of the unit, inline the vectors' destructors to depth 6 only:
+// they call the vector's helpers out of line (CPedStepAttractor's, 0x3A4320)
+#pragma inline_depth(6)

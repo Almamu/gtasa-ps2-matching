@@ -10,7 +10,7 @@ dlabel __vt__33CTaskComplexGoToBoatSteeringWheel
     /* 560670 006604F0 00000000 */ .word 0x00000000
     /* 560674 006604F4 00000000 */ .word 0x00000000
     /* 560678 006604F8 70D34300 */ .word __dt__33CTaskComplexGoToBoatSteeringWheelFv
-    /* 56067C 006604FC 70EA4300 */ .word func_0043EA70
+    /* 56067C 006604FC 70EA4300 */ .word Clone__33CTaskComplexGoToBoatSteeringWheelCFv
     /* 560680 00660500 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 560684 00660504 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 560688 00660508 B0EA4300 */ .word GetTaskType__33CTaskComplexGoToBoatSteeringWheelCFv

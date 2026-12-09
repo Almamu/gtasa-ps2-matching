@@ -30,6 +30,9 @@
 #include "../Objects/Object.h"
 #include "../Renderer/Streaming.h"
 #include "../RwStuff/handy.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // Named float constants of this file, which cl keeps in its .rdata (870a64 on, after the header constants) and loads
 // from there rather than as immediates. Android writes the literals; the names are libGTASA's DWARF const variables
@@ -481,7 +484,9 @@ CTaskSimpleHoldEntity::~CTaskSimpleHoldEntity()
     {
         m_pHoldEntity->m_nFlags.bStreamingDontDelete = false;
         m_pHoldEntity->CleanUpOldReference(&m_pHoldEntity);
-        m_pHoldEntity->m_nFlags.bRemoveFromWorld = true;
+        // the PS2 removes and deletes the entity here, where PC flags it bRemoveFromWorld (0x472BA0)
+        CWorld::Remove(m_pHoldEntity);
+        delete m_pHoldEntity;
         m_pHoldEntity = NULL;
     }
 

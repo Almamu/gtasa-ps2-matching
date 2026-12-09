@@ -10,7 +10,7 @@ dlabel __vt__33CTaskSimpleCarSetPedInAsPassenger
     /* 560940 006607C0 00000000 */ .word 0x00000000
     /* 560944 006607C4 00000000 */ .word 0x00000000
     /* 560948 006607C8 20854300 */ .word __dt__33CTaskSimpleCarSetPedInAsPassengerFv
-    /* 56094C 006607CC E0EF4300 */ .word func_0043EFE0
+    /* 56094C 006607CC E0EF4300 */ .word Clone__33CTaskSimpleCarSetPedInAsPassengerCFv
     /* 560950 006607D0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560954 006607D4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560958 006607D8 40F04300 */ .word GetTaskType__33CTaskSimpleCarSetPedInAsPassengerCFv

@@ -25,6 +25,6 @@ dlabel __vt__19CEventDraggedOutCar
     /* 55E6FC 0065E57C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E700 0065E580 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E704 0065E584 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E708 0065E588 70D23E00 */ .word func_003ED270
+    /* 55E708 0065E588 70D23E00 */ .word CloneEditable__19CEventDraggedOutCarCFv
     /* 55E70C 0065E58C 00000000 */ .word 0x00000000
 enddlabel __vt__19CEventDraggedOutCar

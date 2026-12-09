@@ -10,7 +10,7 @@ dlabel __vt__24CTaskComplexDriveToPoint
     /* 55FF60 0065FDE0 00000000 */ .word 0x00000000
     /* 55FF64 0065FDE4 00000000 */ .word 0x00000000
     /* 55FF68 0065FDE8 E01E4300 */ .word __dt__24CTaskComplexDriveToPointFv
-    /* 55FF6C 0065FDEC 70354300 */ .word func_00433570
+    /* 55FF6C 0065FDEC 70354300 */ .word Clone__24CTaskComplexDriveToPointCFv
     /* 55FF70 0065FDF0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FF74 0065FDF4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FF78 0065FDF8 D0354300 */ .word GetTaskType__24CTaskComplexDriveToPointCFv

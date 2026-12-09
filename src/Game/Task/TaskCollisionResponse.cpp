@@ -1564,7 +1564,8 @@ CTaskComplexWalkRoundObject::CTaskComplexWalkRoundObject(const int iMoveState, c
 
 CTaskComplexWalkRoundObject::~CTaskComplexWalkRoundObject()
 {
-    TIDYREF(m_pObject, &m_pObject);
+    if (m_pObject)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pObject, &m_pObject);
     if (m_pPointRoute)
         delete m_pPointRoute;
 }

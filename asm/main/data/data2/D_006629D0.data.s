@@ -9,7 +9,7 @@ nonmatching __vt__19CEventLeanOnVehicle
 dlabel __vt__19CEventLeanOnVehicle
     /* 562B50 006629D0 00000000 */ .word 0x00000000
     /* 562B54 006629D4 00000000 */ .word 0x00000000
-    /* 562B58 006629D8 80884E00 */ .word func_004E8880
+    /* 562B58 006629D8 80884E00 */ .word __dt__19CEventLeanOnVehicleFv
     /* 562B5C 006629DC 10894E00 */ .word GetEventType__19CEventLeanOnVehicleCFv
     /* 562B60 006629E0 20894E00 */ .word GetEventPriority__19CEventLeanOnVehicleCFv
     /* 562B64 006629E4 30894E00 */ .word GetLifeTime__19CEventLeanOnVehicleCFv

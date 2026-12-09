@@ -9,7 +9,7 @@ nonmatching __vt__20CTaskComplexCopInCar
 dlabel __vt__20CTaskComplexCopInCar
     /* 561860 006616E0 00000000 */ .word 0x00000000
     /* 561864 006616E4 00000000 */ .word 0x00000000
-    /* 561868 006616E8 00044700 */ .word func_00470400
+    /* 561868 006616E8 00044700 */ .word __dt__20CTaskComplexCopInCarFv
     /* 56186C 006616EC 00174700 */ .word Clone__20CTaskComplexCopInCarCFv
     /* 561870 006616F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561874 006616F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

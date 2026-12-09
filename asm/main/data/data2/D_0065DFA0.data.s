@@ -13,7 +13,7 @@ dlabel __vt__20CEventVehicleToSteal
     /* 55E12C 0065DFAC 40C83E00 */ .word GetEventType__20CEventVehicleToStealCFv
     /* 55E130 0065DFB0 50C83E00 */ .word GetEventPriority__20CEventVehicleToStealCFv
     /* 55E134 0065DFB4 60C83E00 */ .word GetLifeTime__20CEventVehicleToStealCFv
-    /* 55E138 0065DFB8 70C83E00 */ .word func_003EC870
+    /* 55E138 0065DFB8 70C83E00 */ .word Clone__20CEventVehicleToStealCFv
     /* 55E13C 0065DFBC 20723E00 */ .word AffectsPed__20CEventVehicleToStealCFP4CPed
     /* 55E140 0065DFC0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E144 0065DFC4 B0F31300 */ .word IsCriminalEvent__6CEventCFv

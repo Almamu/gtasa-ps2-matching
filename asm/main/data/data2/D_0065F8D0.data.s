@@ -15,7 +15,7 @@ dlabel __vt__49CTaskComplexObserveTrafficLightsAndAchieveHeading
     /* 55FA64 0065F8E4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FA68 0065F8E8 40554200 */ .word GetTaskType__49CTaskComplexObserveTrafficLightsAndAchieveHeadingCFv
     /* 55FA6C 0065F8EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FA70 0065F8F0 50554200 */ .word func_00425550
+    /* 55FA70 0065F8F0 50554200 */ .word MakeAbortable__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFP4CPediPC6CEvent
     /* 55FA74 0065F8F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FA78 0065F8F8 F0CB4100 */ .word CreateNextSubTask__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFP4CPed
     /* 55FA7C 0065F8FC 70CC4100 */ .word CreateFirstSubTask__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFP4CPed

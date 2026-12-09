@@ -200,8 +200,8 @@ glabel func_004C7A70
     /* 3C7EA4 004C7D24 08004000 */  jr         $v0
     /* 3C7EA8 004C7D28 00000000 */   nop
   jlabel .L004C7D2C
-    /* 3C7EAC 004C7D2C 10D081C7 */  lwc1       $f1, %gp_rel(D_00668200)($gp)
-    /* 3C7EB0 004C7D30 14D080C7 */  lwc1       $f0, %gp_rel(D_00668204)($gp)
+    /* 3C7EAC 004C7D2C 10D081C7 */  lwc1       $f1, %gp_rel(ms_fHangingOffsetHorz__16CTaskSimpleClimb)($gp)
+    /* 3C7EB0 004C7D30 14D080C7 */  lwc1       $f0, %gp_rel(ms_fHangingOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C7EB4 004C7D34 A001A1E7 */  swc1       $f1, 0x1A0($sp)
     /* 3C7EB8 004C7D38 0F000010 */  b          .L004C7D78
     /* 3C7EBC 004C7D3C A801A0E7 */   swc1      $f0, 0x1A8($sp)
@@ -212,14 +212,14 @@ glabel func_004C7A70
     /* 3C7ECC 004C7D4C 0A000010 */  b          .L004C7D78
     /* 3C7ED0 004C7D50 A801A0E7 */   swc1      $f0, 0x1A8($sp)
   jlabel .L004C7D54
-    /* 3C7ED4 004C7D54 1CD081C7 */  lwc1       $f1, %gp_rel(D_0066820C)($gp)
-    /* 3C7ED8 004C7D58 20D080C7 */  lwc1       $f0, %gp_rel(D_00668210)($gp)
+    /* 3C7ED4 004C7D54 1CD081C7 */  lwc1       $f1, %gp_rel(ms_fStandUpOffsetHorz__16CTaskSimpleClimb)($gp)
+    /* 3C7ED8 004C7D58 20D080C7 */  lwc1       $f0, %gp_rel(ms_fStandUpOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C7EDC 004C7D5C A001A1E7 */  swc1       $f1, 0x1A0($sp)
     /* 3C7EE0 004C7D60 05000010 */  b          .L004C7D78
     /* 3C7EE4 004C7D64 A801A0E7 */   swc1      $f0, 0x1A8($sp)
   jlabel .L004C7D68
-    /* 3C7EE8 004C7D68 24D081C7 */  lwc1       $f1, %gp_rel(D_00668214)($gp)
-    /* 3C7EEC 004C7D6C 5C1480C7 */  lwc1       $f0, %gp_rel(D_0066C64C)($gp)
+    /* 3C7EE8 004C7D68 24D081C7 */  lwc1       $f1, %gp_rel(ms_fVaultOffsetHorz__16CTaskSimpleClimb)($gp)
+    /* 3C7EEC 004C7D6C 5C1480C7 */  lwc1       $f0, %gp_rel(ms_fVaultOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C7EF0 004C7D70 A001A1E7 */  swc1       $f1, 0x1A0($sp)
     /* 3C7EF4 004C7D74 A801A0E7 */  swc1       $f0, 0x1A8($sp)
   jlabel .L004C7D78
@@ -430,7 +430,7 @@ glabel func_004C7A70
     /* 3C81FC 004C807C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C8200 004C8080 2D280002 */  daddu      $a1, $s0, $zero
     /* 3C8204 004C8084 B001A627 */  addiu      $a2, $sp, 0x1B0
-    /* 3C8208 004C8088 5C25130C */  jal        func_004C9570
+    /* 3C8208 004C8088 5C25130C */  jal        TestForVault__16CTaskSimpleClimbFP4CPedR7CVectorf
     /* 3C820C 004C808C 06AB0046 */   mov.s     $f12, $f21
     /* 3C8210 004C8090 05004010 */  beqz       $v0, .L004C80A8
     /* 3C8214 004C8094 05000324 */   addiu     $v1, $zero, 0x5
@@ -986,7 +986,7 @@ glabel func_004C7A70
     /* 3C8A1C 004C889C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C8A20 004C88A0 2D280002 */  daddu      $a1, $s0, $zero
     /* 3C8A24 004C88A4 B001A627 */  addiu      $a2, $sp, 0x1B0
-    /* 3C8A28 004C88A8 9825130C */  jal        func_004C9660
+    /* 3C8A28 004C88A8 9825130C */  jal        TestForStandUp__16CTaskSimpleClimbFP4CPedR7CVectorf
     /* 3C8A2C 004C88AC 06AB0046 */   mov.s     $f12, $f21
     /* 3C8A30 004C88B0 1A004014 */  bnez       $v0, .L004C891C
     /* 3C8A34 004C88B4 00000000 */   nop
@@ -1010,7 +1010,7 @@ glabel func_004C7A70
     /* 3C8A78 004C88F8 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C8A7C 004C88FC 2D280002 */  daddu      $a1, $s0, $zero
     /* 3C8A80 004C8900 B001A627 */  addiu      $a2, $sp, 0x1B0
-    /* 3C8A84 004C8904 5C25130C */  jal        func_004C9570
+    /* 3C8A84 004C8904 5C25130C */  jal        TestForVault__16CTaskSimpleClimbFP4CPedR7CVectorf
     /* 3C8A88 004C8908 06AB0046 */   mov.s     $f12, $f21
     /* 3C8A8C 004C890C 03004010 */  beqz       $v0, .L004C891C
     /* 3C8A90 004C8910 00000000 */   nop

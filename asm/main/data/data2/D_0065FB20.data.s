@@ -10,12 +10,12 @@ dlabel __vt__20CTaskComplexDieInCar
     /* 55FCA0 0065FB20 00000000 */ .word 0x00000000
     /* 55FCA4 0065FB24 00000000 */ .word 0x00000000
     /* 55FCA8 0065FB28 109C4100 */ .word __dt__20CTaskComplexDieInCarFv
-    /* 55FCAC 0065FB2C 20594200 */ .word func_00425920
+    /* 55FCAC 0065FB2C 20594200 */ .word Clone__20CTaskComplexDieInCarCFv
     /* 55FCB0 0065FB30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FCB4 0065FB34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FCB8 0065FB38 60594200 */ .word GetTaskType__20CTaskComplexDieInCarCFv
     /* 55FCBC 0065FB3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FCC0 0065FB40 70594200 */ .word func_00425970
+    /* 55FCC0 0065FB40 70594200 */ .word MakeAbortable__20CTaskComplexDieInCarFP4CPediPC6CEvent
     /* 55FCC4 0065FB44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FCC8 0065FB48 20A04100 */ .word CreateNextSubTask__20CTaskComplexDieInCarFP4CPed
     /* 55FCCC 0065FB4C D09C4100 */ .word CreateFirstSubTask__20CTaskComplexDieInCarFP4CPed

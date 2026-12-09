@@ -10,7 +10,7 @@ dlabel __vt__29CTaskComplexEnterBoatAsDriver
     /* 560290 00660110 00000000 */ .word 0x00000000
     /* 560294 00660114 00000000 */ .word 0x00000000
     /* 560298 00660118 F0BD4200 */ .word __dt__29CTaskComplexEnterBoatAsDriverFv
-    /* 56029C 0066011C 603B4300 */ .word func_00433B60
+    /* 56029C 0066011C 603B4300 */ .word Clone__29CTaskComplexEnterBoatAsDriverCFv
     /* 5602A0 00660120 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5602A4 00660124 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5602A8 00660128 A03B4300 */ .word GetTaskType__29CTaskComplexEnterBoatAsDriverCFv

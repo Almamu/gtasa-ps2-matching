@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexGangJoinRespond
     /* 562880 00662700 00000000 */ .word 0x00000000
     /* 562884 00662704 00000000 */ .word 0x00000000
     /* 562888 00662708 10654E00 */ .word __dt__27CTaskComplexGangJoinRespondFv
-    /* 56288C 0066270C 10864E00 */ .word func_004E8610
+    /* 56288C 0066270C 10864E00 */ .word Clone__27CTaskComplexGangJoinRespondCFv
     /* 562890 00662710 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562894 00662714 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 562898 00662718 50864E00 */ .word GetTaskType__27CTaskComplexGangJoinRespondCFv

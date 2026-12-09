@@ -172,19 +172,19 @@ glabel func_0049D820
     /* 39DC04 0049DA84 54000424 */   addiu     $a0, $zero, 0x54
     /* 39DC08 0049DA88 11004010 */  beqz       $v0, .L0049DAD0
     /* 39DC0C 0049DA8C 00000000 */   nop
-    /* 39DC10 0049DA90 6500013C */  lui        $at, %hi(D_00651158)
+    /* 39DC10 0049DA90 6500013C */  lui        $at, %hi(ms_iMaxSeekTime__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
     /* 39DC14 0049DA94 01000824 */  addiu      $t0, $zero, 0x1
-    /* 39DC18 0049DA98 5811268C */  lw         $a2, %lo(D_00651158)($at)
+    /* 39DC18 0049DA98 5811268C */  lw         $a2, %lo(ms_iMaxSeekTime__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
     /* 39DC1C 0049DA9C 2D288002 */  daddu      $a1, $s4, $zero
     /* 39DC20 0049DAA0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 39DC24 0049DAA4 6500013C */  lui        $at, %hi(D_00651160)
-    /* 39DC28 0049DAA8 6011278C */  lw         $a3, %lo(D_00651160)($at)
+    /* 39DC24 0049DAA4 6500013C */  lui        $at, %hi(ms_iPeriod__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
+    /* 39DC28 0049DAA8 6011278C */  lw         $a3, %lo(ms_iPeriod__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
     /* 39DC2C 0049DAAC 6500013C */  lui        $at, %hi(D_00651880)
     /* 39DC30 0049DAB0 80182CC4 */  lwc1       $f12, %lo(D_00651880)($at)
-    /* 39DC34 0049DAB4 6500013C */  lui        $at, %hi(D_00651168)
-    /* 39DC38 0049DAB8 68112DC4 */  lwc1       $f13, %lo(D_00651168)($at)
-    /* 39DC3C 0049DABC 6500013C */  lui        $at, %hi(D_00651170)
-    /* 39DC40 0049DAC0 70112EC4 */  lwc1       $f14, %lo(D_00651170)($at)
+    /* 39DC34 0049DAB4 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
+    /* 39DC38 0049DAB8 68112DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
+    /* 39DC3C 0049DABC 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
+    /* 39DC40 0049DAC0 70112EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
     /* 39DC44 0049DAC4 B85D100C */  jal        __ct__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP7CEntityiifffUcUc
     /* 39DC48 0049DAC8 2D480001 */   daddu     $t1, $t0, $zero
     /* 39DC4C 0049DACC 00000000 */  nop
@@ -196,18 +196,18 @@ glabel func_0049D820
     /* 39DC5C 0049DADC 54000424 */   addiu     $a0, $zero, 0x54
     /* 39DC60 0049DAE0 0F004010 */  beqz       $v0, .L0049DB20
     /* 39DC64 0049DAE4 00000000 */   nop
-    /* 39DC68 0049DAE8 6500013C */  lui        $at, %hi(D_00651160)
+    /* 39DC68 0049DAE8 6500013C */  lui        $at, %hi(ms_iPeriod__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
     /* 39DC6C 0049DAEC 01000824 */  addiu      $t0, $zero, 0x1
-    /* 39DC70 0049DAF0 6011278C */  lw         $a3, %lo(D_00651160)($at)
+    /* 39DC70 0049DAF0 6011278C */  lw         $a3, %lo(ms_iPeriod__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
     /* 39DC74 0049DAF4 2D288002 */  daddu      $a1, $s4, $zero
     /* 39DC78 0049DAF8 2D300002 */  daddu      $a2, $s0, $zero
     /* 39DC7C 0049DAFC 2D204000 */  daddu      $a0, $v0, $zero
     /* 39DC80 0049DB00 6500013C */  lui        $at, %hi(D_00651880)
     /* 39DC84 0049DB04 80182CC4 */  lwc1       $f12, %lo(D_00651880)($at)
-    /* 39DC88 0049DB08 6500013C */  lui        $at, %hi(D_00651168)
-    /* 39DC8C 0049DB0C 68112DC4 */  lwc1       $f13, %lo(D_00651168)($at)
-    /* 39DC90 0049DB10 6500013C */  lui        $at, %hi(D_00651170)
-    /* 39DC94 0049DB14 70112EC4 */  lwc1       $f14, %lo(D_00651170)($at)
+    /* 39DC88 0049DB08 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
+    /* 39DC8C 0049DB0C 68112DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
+    /* 39DC90 0049DB10 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)
+    /* 39DC94 0049DB14 70112EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_)($at)
     /* 39DC98 0049DB18 B85D100C */  jal        __ct__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP7CEntityiifffUcUc
     /* 39DC9C 0049DB1C 2D480001 */   daddu     $t1, $t0, $zero
   .L0049DB20:
@@ -2371,10 +2371,10 @@ glabel func_0049D820
     /* 39FBA8 0049FA28 03004010 */  beqz       $v0, .L0049FA38
     /* 39FBAC 0049FA2C 00000000 */   nop
     /* 39FBB0 0049FA30 03000010 */  b          .L0049FA40
-    /* 39FBB4 0049FA34 D80A80A3 */   sb        $zero, %gp_rel(D_0066BCC8)($gp)
+    /* 39FBB4 0049FA34 D80A80A3 */   sb        $zero, %gp_rel(bPlayersCannotTargetEachother__10CGameLogic)($gp)
   .L0049FA38:
     /* 39FBB8 0049FA38 01000224 */  addiu      $v0, $zero, 0x1
-    /* 39FBBC 0049FA3C D80A82A3 */  sb         $v0, %gp_rel(D_0066BCC8)($gp)
+    /* 39FBBC 0049FA3C D80A82A3 */  sb         $v0, %gp_rel(bPlayersCannotTargetEachother__10CGameLogic)($gp)
   .L0049FA40:
     /* 39FBC0 0049FA40 1F020010 */  b          .L004A02C0
     /* 39FBC4 0049FA44 2D100000 */   daddu     $v0, $zero, $zero

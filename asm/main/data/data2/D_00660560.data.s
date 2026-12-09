@@ -10,7 +10,7 @@ dlabel __vt__21CTaskSimpleCarFallOut
     /* 5606E0 00660560 00000000 */ .word 0x00000000
     /* 5606E4 00660564 00000000 */ .word 0x00000000
     /* 5606E8 00660568 70CD4300 */ .word __dt__21CTaskSimpleCarFallOutFv
-    /* 5606EC 0066056C 20EB4300 */ .word func_0043EB20
+    /* 5606EC 0066056C 20EB4300 */ .word Clone__21CTaskSimpleCarFallOutCFv
     /* 5606F0 00660570 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 5606F4 00660574 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 5606F8 00660578 70EB4300 */ .word GetTaskType__21CTaskSimpleCarFallOutCFv

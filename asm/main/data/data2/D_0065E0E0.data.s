@@ -13,8 +13,8 @@ dlabel __vt__17CEventSexyVehicle
     /* 55E26C 0065E0EC 00CA3E00 */ .word GetEventType__17CEventSexyVehicleCFv
     /* 55E270 0065E0F0 10CA3E00 */ .word GetEventPriority__17CEventSexyVehicleCFv
     /* 55E274 0065E0F4 20CA3E00 */ .word GetLifeTime__17CEventSexyVehicleCFv
-    /* 55E278 0065E0F8 30CA3E00 */ .word func_003ECA30
-    /* 55E27C 0065E0FC 006A3E00 */ .word func_003E6A00
+    /* 55E278 0065E0F8 30CA3E00 */ .word Clone__17CEventSexyVehicleCFv
+    /* 55E27C 0065E0FC 006A3E00 */ .word AffectsPed__17CEventSexyVehicleCFP4CPed
     /* 55E280 0065E100 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E284 0065E104 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E288 0065E108 C0F31300 */ .word nullsub_479__Fv

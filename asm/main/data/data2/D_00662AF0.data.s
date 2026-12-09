@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskComplexWaitForPed
 dlabel __vt__22CTaskComplexWaitForPed
     /* 562C70 00662AF0 00000000 */ .word 0x00000000
     /* 562C74 00662AF4 00000000 */ .word 0x00000000
-    /* 562C78 00662AF8 A0C64E00 */ .word func_004EC6A0
+    /* 562C78 00662AF8 A0C64E00 */ .word __dt__22CTaskComplexWaitForPedFv
     /* 562C7C 00662AFC B0D74E00 */ .word Clone__22CTaskComplexWaitForPedCFv
     /* 562C80 00662B00 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562C84 00662B04 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

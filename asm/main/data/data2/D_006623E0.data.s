@@ -10,7 +10,7 @@ dlabel __vt__16CTaskComplexJump
     /* 562560 006623E0 00000000 */ .word 0x00000000
     /* 562564 006623E4 00000000 */ .word 0x00000000
     /* 562568 006623E8 30714C00 */ .word __dt__16CTaskComplexJumpFv
-    /* 56256C 006623EC 00DF4C00 */ .word func_004CDF00
+    /* 56256C 006623EC 00DF4C00 */ .word Clone__16CTaskComplexJumpCFv
     /* 562570 006623F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562574 006623F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 562578 006623F8 50DF4C00 */ .word GetTaskType__16CTaskComplexJumpCFv

@@ -10,7 +10,7 @@ dlabel __vt__25CTaskSimpleAchieveHeading
     /* 561730 006615B0 00000000 */ .word 0x00000000
     /* 561734 006615B4 00000000 */ .word 0x00000000
     /* 561738 006615B8 80034500 */ .word __dt__25CTaskSimpleAchieveHeadingFv
-    /* 56173C 006615BC 70E34500 */ .word func_0045E370
+    /* 56173C 006615BC 70E34500 */ .word Clone__25CTaskSimpleAchieveHeadingCFv
     /* 561740 006615C0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561744 006615C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561748 006615C8 C0E34500 */ .word GetTaskType__25CTaskSimpleAchieveHeadingCFv

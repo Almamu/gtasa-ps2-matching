@@ -25,6 +25,6 @@ dlabel __vt__16CEventGunAimedAt
     /* 55E01C 0065DE9C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E020 0065DEA0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E024 0065DEA4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E028 0065DEA8 40C63E00 */ .word func_003EC640
+    /* 55E028 0065DEA8 40C63E00 */ .word CloneEditable__16CEventGunAimedAtCFv
     /* 55E02C 0065DEAC 00000000 */ .word 0x00000000
 enddlabel __vt__16CEventGunAimedAt

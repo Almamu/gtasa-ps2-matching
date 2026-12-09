@@ -9,7 +9,7 @@ nonmatching __vt__28CTaskComplexWalkAlongsidePed
 dlabel __vt__28CTaskComplexWalkAlongsidePed
     /* 562CB0 00662B30 00000000 */ .word 0x00000000
     /* 562CB4 00662B34 00000000 */ .word 0x00000000
-    /* 562CB8 00662B38 B0BB4E00 */ .word func_004EBBB0
+    /* 562CB8 00662B38 B0BB4E00 */ .word __dt__28CTaskComplexWalkAlongsidePedFv
     /* 562CBC 00662B3C 70D84E00 */ .word Clone__28CTaskComplexWalkAlongsidePedCFv
     /* 562CC0 00662B40 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562CC4 00662B44 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

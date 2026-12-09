@@ -76,8 +76,8 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328C9C 00428B1C 2D984000 */   daddu     $s3, $v0, $zero
     /* 328CA0 00428B20 94780F0C */  jal        __ct__6CEventFv
     /* 328CA4 00428B24 2D206002 */   daddu     $a0, $s3, $zero
-    /* 328CA8 00428B28 6600023C */  lui        $v0, %hi(D_00660390)
-    /* 328CAC 00428B2C 90034224 */  addiu      $v0, $v0, %lo(D_00660390)
+    /* 328CA8 00428B28 6600023C */  lui        $v0, %hi(__vt__35CEventLeaderQuitEnteringCarAsDriver)
+    /* 328CAC 00428B2C 90034224 */  addiu      $v0, $v0, %lo(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 328CB0 00428B30 000062AE */  sw         $v0, 0x0($s3)
   .L00428B34:
     /* 328CB4 00428B34 2D306002 */  daddu      $a2, $s3, $zero
@@ -260,8 +260,8 @@ glabel ControlSubTask__20CTaskComplexEnterCarFP4CPed
     /* 328F50 00428DD0 2D804000 */   daddu     $s0, $v0, $zero
     /* 328F54 00428DD4 94780F0C */  jal        __ct__6CEventFv
     /* 328F58 00428DD8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 328F5C 00428DDC 6600023C */  lui        $v0, %hi(D_00660390)
-    /* 328F60 00428DE0 90034224 */  addiu      $v0, $v0, %lo(D_00660390)
+    /* 328F5C 00428DDC 6600023C */  lui        $v0, %hi(__vt__35CEventLeaderQuitEnteringCarAsDriver)
+    /* 328F60 00428DE0 90034224 */  addiu      $v0, $v0, %lo(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 328F64 00428DE4 000002AE */  sw         $v0, 0x0($s0)
   .L00428DE8:
     /* 328F68 00428DE8 2D282002 */  daddu      $a1, $s1, $zero

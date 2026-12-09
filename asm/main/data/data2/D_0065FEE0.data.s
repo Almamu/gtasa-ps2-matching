@@ -10,7 +10,7 @@ dlabel __vt__19CTaskSimpleCarDrive
     /* 560060 0065FEE0 00000000 */ .word 0x00000000
     /* 560064 0065FEE4 00000000 */ .word 0x00000000
     /* 560068 0065FEE8 E0EF4200 */ .word __dt__19CTaskSimpleCarDriveFv
-    /* 56006C 0065FEEC 00374300 */ .word func_00433700
+    /* 56006C 0065FEEC 00374300 */ .word Clone__19CTaskSimpleCarDriveCFv
     /* 560070 0065FEF0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560074 0065FEF4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560078 0065FEF8 70374300 */ .word GetTaskType__19CTaskSimpleCarDriveCFv

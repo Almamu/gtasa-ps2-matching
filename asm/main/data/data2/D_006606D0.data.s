@@ -10,7 +10,7 @@ dlabel __vt__23CTaskSimpleCarSetPedOut
     /* 560850 006606D0 00000000 */ .word 0x00000000
     /* 560854 006606D4 00000000 */ .word 0x00000000
     /* 560858 006606D8 40A14300 */ .word __dt__23CTaskSimpleCarSetPedOutFv
-    /* 56085C 006606DC B0ED4300 */ .word func_0043EDB0
+    /* 56085C 006606DC B0ED4300 */ .word Clone__23CTaskSimpleCarSetPedOutCFv
     /* 560860 006606E0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560864 006606E4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560868 006606E8 20EE4300 */ .word GetTaskType__23CTaskSimpleCarSetPedOutCFv

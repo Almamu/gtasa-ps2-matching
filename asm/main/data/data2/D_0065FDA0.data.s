@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexDrivePointRoute
     /* 55FF20 0065FDA0 00000000 */ .word 0x00000000
     /* 55FF24 0065FDA4 00000000 */ .word 0x00000000
     /* 55FF28 0065FDA8 40264300 */ .word __dt__27CTaskComplexDrivePointRouteFv
-    /* 55FF2C 0065FDAC 00354300 */ .word func_00433500
+    /* 55FF2C 0065FDAC 00354300 */ .word Clone__27CTaskComplexDrivePointRouteCFv
     /* 55FF30 0065FDB0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FF34 0065FDB4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FF38 0065FDB8 60354300 */ .word GetTaskType__27CTaskComplexDrivePointRouteCFv

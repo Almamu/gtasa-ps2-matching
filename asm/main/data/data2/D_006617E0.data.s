@@ -9,8 +9,8 @@ nonmatching __vt__20CTaskSimpleArrestPed
 dlabel __vt__20CTaskSimpleArrestPed
     /* 561960 006617E0 00000000 */ .word 0x00000000
     /* 561964 006617E4 00000000 */ .word 0x00000000
-    /* 561968 006617E8 50AD4600 */ .word func_0046AD50
-    /* 56196C 006617EC E0184700 */ .word func_004718E0
+    /* 561968 006617E8 50AD4600 */ .word __dt__20CTaskSimpleArrestPedFv
+    /* 56196C 006617EC E0184700 */ .word Clone__20CTaskSimpleArrestPedCFv
     /* 561970 006617F0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561974 006617F4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561978 006617F8 60194700 */ .word GetTaskType__20CTaskSimpleArrestPedCFv

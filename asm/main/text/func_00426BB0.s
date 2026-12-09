@@ -676,8 +676,8 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 3276B4 00427534 2D984000 */   daddu     $s3, $v0, $zero
     /* 3276B8 00427538 94780F0C */  jal        __ct__6CEventFv
     /* 3276BC 0042753C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3276C0 00427540 6600023C */  lui        $v0, %hi(D_00660390)
-    /* 3276C4 00427544 90034224 */  addiu      $v0, $v0, %lo(D_00660390)
+    /* 3276C0 00427540 6600023C */  lui        $v0, %hi(__vt__35CEventLeaderQuitEnteringCarAsDriver)
+    /* 3276C4 00427544 90034224 */  addiu      $v0, $v0, %lo(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 3276C8 00427548 000062AE */  sw         $v0, 0x0($s3)
   .L0042754C:
     /* 3276CC 0042754C 2D306002 */  daddu      $a2, $s3, $zero

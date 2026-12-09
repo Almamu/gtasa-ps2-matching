@@ -25,6 +25,6 @@ dlabel __vt__15CEventAttractor
     /* 55E1AC 0065E02C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E1B0 0065E030 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E1B4 0065E034 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E1B8 0065E038 D0C83E00 */ .word func_003EC8D0
+    /* 55E1B8 0065E038 D0C83E00 */ .word CloneEditable__15CEventAttractorCFv
     /* 55E1BC 0065E03C 00000000 */ .word 0x00000000
 enddlabel __vt__15CEventAttractor

@@ -9,7 +9,7 @@ nonmatching __vt__19CTaskComplexBeStill
 dlabel __vt__19CTaskComplexBeStill
     /* 55FD40 0065FBC0 00000000 */ .word 0x00000000
     /* 55FD44 0065FBC4 00000000 */ .word 0x00000000
-    /* 55FD48 0065FBC8 B05A4200 */ .word func_00425AB0
+    /* 55FD48 0065FBC8 B05A4200 */ .word __dt__19CTaskComplexBeStillFv
     /* 55FD4C 0065FBCC 105B4200 */ .word Clone__19CTaskComplexBeStillCFv
     /* 55FD50 0065FBD0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FD54 0065FBD4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

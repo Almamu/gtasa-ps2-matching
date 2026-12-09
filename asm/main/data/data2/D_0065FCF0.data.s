@@ -10,7 +10,7 @@ dlabel __vt__27CTaskSimpleCarSetTempAction
     /* 55FE70 0065FCF0 00000000 */ .word 0x00000000
     /* 55FE74 0065FCF4 00000000 */ .word 0x00000000
     /* 55FE78 0065FCF8 70324300 */ .word __dt__27CTaskSimpleCarSetTempActionFv
-    /* 55FE7C 0065FCFC 10344300 */ .word func_00433410
+    /* 55FE7C 0065FCFC 10344300 */ .word Clone__27CTaskSimpleCarSetTempActionCFv
     /* 55FE80 0065FD00 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55FE84 0065FD04 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FE88 0065FD08 60344300 */ .word GetTaskType__27CTaskSimpleCarSetTempActionCFv

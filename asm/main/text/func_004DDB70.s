@@ -475,9 +475,9 @@ glabel func_004DDB70
   .L004DE240:
     /* 3DE3C0 004DE240 94780F0C */  jal        __ct__6CEventFv
     /* 3DE3C4 004DE244 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3DE3C8 004DE248 6600023C */  lui        $v0, %hi(D_00662A20)
+    /* 3DE3C8 004DE248 6600023C */  lui        $v0, %hi(__vt__16CEventPassObject)
     /* 3DE3CC 004DE24C BC00B027 */  addiu      $s0, $sp, 0xBC
-    /* 3DE3D0 004DE250 202A4224 */  addiu      $v0, $v0, %lo(D_00662A20)
+    /* 3DE3D0 004DE250 202A4224 */  addiu      $v0, $v0, %lo(__vt__16CEventPassObject)
     /* 3DE3D4 004DE254 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 3DE3D8 004DE258 000013AE */  sw         $s3, 0x0($s0)
     /* 3DE3DC 004DE25C 0000028E */  lw         $v0, 0x0($s0)
@@ -503,8 +503,8 @@ glabel func_004DDB70
     /* 3DE428 004DE2A8 01000624 */   addiu     $a2, $zero, 0x1
   .L004DE2AC:
     /* 3DE42C 004DE2AC 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3DE430 004DE2B0 6600023C */  lui        $v0, %hi(D_00662A20)
-    /* 3DE434 004DE2B4 202A4224 */  addiu      $v0, $v0, %lo(D_00662A20)
+    /* 3DE430 004DE2B0 6600023C */  lui        $v0, %hi(__vt__16CEventPassObject)
+    /* 3DE434 004DE2B4 202A4224 */  addiu      $v0, $v0, %lo(__vt__16CEventPassObject)
     /* 3DE438 004DE2B8 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 3DE43C 004DE2BC 0000048E */  lw         $a0, 0x0($s0)
     /* 3DE440 004DE2C0 05008010 */  beqz       $a0, .L004DE2D8

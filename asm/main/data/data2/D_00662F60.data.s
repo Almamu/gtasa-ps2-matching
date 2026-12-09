@@ -9,7 +9,7 @@ nonmatching __vt__20CTaskAllocatorAttack
 dlabel __vt__20CTaskAllocatorAttack
     /* 5630E0 00662F60 00000000 */ .word 0x00000000
     /* 5630E4 00662F64 00000000 */ .word 0x00000000
-    /* 5630E8 00662F68 B06C4F00 */ .word func_004F6CB0
+    /* 5630E8 00662F68 B06C4F00 */ .word __dt__20CTaskAllocatorAttackFv
     /* 5630EC 00662F6C 406E4F00 */ .word AllocateTasks__20CTaskAllocatorAttackFP21CPedGroupIntelligence
     /* 5630F0 00662F70 606D4F00 */ .word ProcessGroup__20CTaskAllocatorAttackFP21CPedGroupIntelligence
     /* 5630F4 00662F74 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence

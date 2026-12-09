@@ -54,6 +54,9 @@
 
 #include "../Task/TaskBasic.h"
 #include "Gangs.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 bool CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
 // nothing in the original refers to c0bc14, between playerIdlesAnimBlock and bHasDisplayedPlayerQuitEnterCarHelpText in .bss:
@@ -1431,11 +1434,16 @@ float CPlayerPed::GetWeaponRadiusOnScreen()
 
 bool CPlayerPed::PedCanBeTargettedVehicleWise(CPed *pPed)
 {
+    // a test and return each on the PS2 (inlined in FindNextWeaponLockOnTarget, 0x1A4FC0)
     if (!pPed->m_nPedFlags.bInVehicle)
         return true;
-    if (pPed->m_pMyVehicle && (pPed->m_pMyVehicle->m_baseVehicleType == VEHICLE_TYPE_BIKE ||
-                               pPed->m_pMyVehicle->m_nVehicleFlags.bVehicleCanBeTargetted))
-        return true;
+    if (pPed->m_pMyVehicle)
+    {
+        if (pPed->m_pMyVehicle->m_baseVehicleType == VEHICLE_TYPE_BIKE)
+            return true;
+        if (pPed->m_pMyVehicle->m_nVehicleFlags.bVehicleCanBeTargetted)
+            return true;
+    }
     return false;
 }
 
@@ -1689,6 +1697,7 @@ bool CPlayerPed::FindNextWeaponLockOnTarget(CEntity *pOldTarget, bool bDirection
     float OrientationOfPed;
     float OrientationToTarget;
 
+    pTargetEntity = NULL;  // the PS2 stores it twice (0x1A4E60, 0x1A4E98)
     fWeaponRange = CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), GetWeaponSkill())->GetTargetRange();
     pTargetEntity = NULL;
     TargetValue = -10000.0f;

@@ -9,8 +9,8 @@ nonmatching __vt__33CTaskSimpleCarCloseDoorFromInside
 dlabel __vt__33CTaskSimpleCarCloseDoorFromInside
     /* 560A90 00660910 00000000 */ .word 0x00000000
     /* 560A94 00660914 00000000 */ .word 0x00000000
-    /* 560A98 00660918 B0684300 */ .word func_004368B0
-    /* 560A9C 0066091C 60F24300 */ .word func_0043F260
+    /* 560A98 00660918 B0684300 */ .word __dt__33CTaskSimpleCarCloseDoorFromInsideFv
+    /* 560A9C 0066091C 60F24300 */ .word Clone__33CTaskSimpleCarCloseDoorFromInsideCFv
     /* 560AA0 00660920 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560AA4 00660924 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 560AA8 00660928 B0F24300 */ .word GetTaskType__33CTaskSimpleCarCloseDoorFromInsideCFv

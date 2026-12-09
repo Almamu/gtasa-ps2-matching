@@ -446,7 +446,7 @@ glabel func_001A4260
     /* A4A00 001A4880 05006214 */  bne        $v1, $v0, .L001A4898
     /* A4A04 001A4884 2D206002 */   daddu     $a0, $s3, $zero
   .L001A4888:
-    /* A4A08 001A4888 D80A8293 */  lbu        $v0, %gp_rel(D_0066BCC8)($gp)
+    /* A4A08 001A4888 D80A8293 */  lbu        $v0, %gp_rel(bPlayersCannotTargetEachother__10CGameLogic)($gp)
     /* A4A0C 001A488C C1004014 */  bnez       $v0, .L001A4B94
     /* A4A10 001A4890 00000000 */   nop
     /* A4A14 001A4894 2D206002 */  daddu      $a0, $s3, $zero

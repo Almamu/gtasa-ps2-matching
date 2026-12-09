@@ -13,7 +13,7 @@ dlabel __vt__17CEventVehicleDied
     /* 55DEFC 0065DD7C 20C53E00 */ .word GetEventType__17CEventVehicleDiedCFv
     /* 55DF00 0065DD80 30C53E00 */ .word GetEventPriority__17CEventVehicleDiedCFv
     /* 55DF04 0065DD84 40C53E00 */ .word GetLifeTime__17CEventVehicleDiedCFv
-    /* 55DF08 0065DD88 50C53E00 */ .word func_003EC550
+    /* 55DF08 0065DD88 50C53E00 */ .word Clone__17CEventVehicleDiedCFv
     /* 55DF0C 0065DD8C 70973E00 */ .word AffectsPed__17CEventVehicleDiedCFP4CPed
     /* 55DF10 0065DD90 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55DF14 0065DD94 B0F31300 */ .word IsCriminalEvent__6CEventCFv

@@ -10,7 +10,7 @@ dlabel __vt__32CTaskComplexKillPedOnFootStealth
     /* 55EF50 0065EDD0 00000000 */ .word 0x00000000
     /* 55EF54 0065EDD4 00000000 */ .word 0x00000000
     /* 55EF58 0065EDD8 20C24000 */ .word __dt__32CTaskComplexKillPedOnFootStealthFv
-    /* 55EF5C 0065EDDC F0724100 */ .word func_004172F0
+    /* 55EF5C 0065EDDC F0724100 */ .word Clone__32CTaskComplexKillPedOnFootStealthCFv
     /* 55EF60 0065EDE0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55EF64 0065EDE4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55EF68 0065EDE8 30734100 */ .word GetTaskType__32CTaskComplexKillPedOnFootStealthCFv

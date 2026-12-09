@@ -10,7 +10,7 @@ dlabel __vt__17CTaskSimpleUseGun
     /* 55F0C0 0065EF40 00000000 */ .word 0x00000000
     /* 55F0C4 0065EF44 00000000 */ .word 0x00000000
     /* 55F0C8 0065EF48 F0444000 */ .word __dt__17CTaskSimpleUseGunFv
-    /* 55F0CC 0065EF4C C0754100 */ .word func_004175C0
+    /* 55F0CC 0065EF4C C0754100 */ .word Clone__17CTaskSimpleUseGunCFv
     /* 55F0D0 0065EF50 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55F0D4 0065EF54 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55F0D8 0065EF58 10764100 */ .word GetTaskType__17CTaskSimpleUseGunCFv

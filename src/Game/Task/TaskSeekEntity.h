@@ -217,7 +217,7 @@ public:
     void SetMoveState(const int iMoveState) { m_iMoveState = iMoveState; }
     bool AchievedSeekEntity() const { return m_bAchievedSeekEntity; }
     float GetSlowDownDistance() const { return m_fSlowDownDistance; }
-    void SetTrackingEntity(bool8 bTrackingEntity) { m_bTrackingEntity = bTrackingEntity; }
+    void SetTrackingEntity(bool bTrackingEntity) { m_bTrackingEntity = bTrackingEntity; }
     void SetMaximumMoveState(int m) { m_iMoveState = m; }
     void SetGoToPointDistance(float fDistance) { m_fGoToPointDistance = fDistance; }
 protected:
@@ -336,11 +336,15 @@ CTask *CTaskComplexSeekEntity<T>::CreateNextSubTask(CPed *pPed)
             else
                 pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED, pPed);
             break;
+        // the drive's case second on the PS2, which tests it next to last (0x45E770)
+        case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
+            pNextSubTask = CreateFirstSubTask(pPed);
+            break;
         case CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE:
         case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
         {
+            CVector vDiff;  // the PS2's stack slots have the difference first (0x45E804)
             CVector vSeekPos = ComputeSeekPos(pPed);
-            CVector vDiff;
             vDiff.FromSubtract(pPed->GetPosition(), vSeekPos);
             vDiff.z = 0.0f;
             const float fDistSqr = vDiff.MagnitudeSqr();
@@ -395,9 +399,6 @@ CTask *CTaskComplexSeekEntity<T>::CreateNextSubTask(CPed *pPed)
             {
                 pNextSubTask = CreateFirstSubTask(pPed);
             }
-            break;
-        case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
-            pNextSubTask = CreateFirstSubTask(pPed);
             break;
         }
     }
@@ -791,7 +792,8 @@ CTaskComplexSeekEntityAnyMeans<T>::CTaskComplexSeekEntityAnyMeans(CEntity *pEnti
 template <typename T>
 CTaskComplexSeekEntityAnyMeans<T>::~CTaskComplexSeekEntityAnyMeans()
 {
-    TIDYREF(m_pEntity, &m_pEntity);
+    if (m_pEntity)  // tested twice, as TIDYREF tests it again (0x4B06F8)
+        TIDYREF(m_pEntity, &m_pEntity);
 }
 
 template <typename T>

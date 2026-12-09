@@ -896,8 +896,8 @@ glabel func_004DFF80
   .L004E0C8C:
     /* 3E0E0C 004E0C8C 94780F0C */  jal        __ct__6CEventFv
     /* 3E0E10 004E0C90 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3E0E14 004E0C94 6600023C */  lui        $v0, %hi(D_00662A20)
-    /* 3E0E18 004E0C98 202A4224 */  addiu      $v0, $v0, %lo(D_00662A20)
+    /* 3E0E14 004E0C94 6600023C */  lui        $v0, %hi(__vt__16CEventPassObject)
+    /* 3E0E18 004E0C98 202A4224 */  addiu      $v0, $v0, %lo(__vt__16CEventPassObject)
     /* 3E0E1C 004E0C9C 000022AE */  sw         $v0, 0x0($s1)
     /* 3E0E20 004E0CA0 0C0033AE */  sw         $s3, 0xC($s1)
     /* 3E0E24 004E0CA4 0C00248E */  lw         $a0, 0xC($s1)
@@ -923,8 +923,8 @@ glabel func_004DFF80
   .L004E0CF0:
     /* 3E0E70 004E0CF0 BC00A48F */  lw         $a0, 0xBC($sp)
     /* 3E0E74 004E0CF4 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3E0E78 004E0CF8 6600023C */  lui        $v0, %hi(D_00662A20)
-    /* 3E0E7C 004E0CFC 202A4224 */  addiu      $v0, $v0, %lo(D_00662A20)
+    /* 3E0E78 004E0CF8 6600023C */  lui        $v0, %hi(__vt__16CEventPassObject)
+    /* 3E0E7C 004E0CFC 202A4224 */  addiu      $v0, $v0, %lo(__vt__16CEventPassObject)
     /* 3E0E80 004E0D00 05008010 */  beqz       $a0, .L004E0D18
     /* 3E0E84 004E0D04 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 3E0E88 004E0D08 03008010 */  beqz       $a0, .L004E0D18

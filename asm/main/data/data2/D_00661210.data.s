@@ -9,7 +9,7 @@ nonmatching __vt__26CTaskComplexWanderCriminal
 dlabel __vt__26CTaskComplexWanderCriminal
     /* 561390 00661210 00000000 */ .word 0x00000000
     /* 561394 00661214 00000000 */ .word 0x00000000
-    /* 561398 00661218 90DC4500 */ .word func_0045DC90
+    /* 561398 00661218 90DC4500 */ .word __dt__26CTaskComplexWanderCriminalFv
     /* 56139C 0066121C F0DC4500 */ .word Clone__26CTaskComplexWanderCriminalCFv
     /* 5613A0 00661220 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5613A4 00661224 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

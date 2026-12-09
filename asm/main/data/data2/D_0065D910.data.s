@@ -9,11 +9,11 @@ nonmatching __vt__21CEventLeaderEntryExit
 dlabel __vt__21CEventLeaderEntryExit
     /* 55DA90 0065D910 00000000 */ .word 0x00000000
     /* 55DA94 0065D914 00000000 */ .word 0x00000000
-    /* 55DA98 0065D918 50BE3E00 */ .word func_003EBE50
+    /* 55DA98 0065D918 50BE3E00 */ .word __dt__21CEventLeaderEntryExitFv
     /* 55DA9C 0065D91C B0BE3E00 */ .word GetEventType__21CEventLeaderEntryExitCFv
     /* 55DAA0 0065D920 70B73E00 */ .word GetEventPriority__15CEventAreaCodesCFv
     /* 55DAA4 0065D924 C0BE3E00 */ .word GetLifeTime__21CEventLeaderEntryExitCFv
-    /* 55DAA8 0065D928 D0BE3E00 */ .word func_003EBED0
+    /* 55DAA8 0065D928 D0BE3E00 */ .word Clone__21CEventLeaderEntryExitCFv
     /* 55DAAC 0065D92C 90B53E00 */ .word AffectsPed__15CEventAreaCodesCFP4CPed
     /* 55DAB0 0065D930 90B73E00 */ .word AffectsPedGroup__21CEventLeaderEntryExitCFP9CPedGroup
     /* 55DAB4 0065D934 B0F31300 */ .word IsCriminalEvent__6CEventCFv

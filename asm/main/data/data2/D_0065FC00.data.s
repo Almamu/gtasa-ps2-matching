@@ -10,7 +10,7 @@ dlabel __vt__21CTaskSimpleDuckToggle
     /* 55FD80 0065FC00 00000000 */ .word 0x00000000
     /* 55FD84 0065FC04 00000000 */ .word 0x00000000
     /* 55FD88 0065FC08 20914100 */ .word __dt__21CTaskSimpleDuckToggleFv
-    /* 55FD8C 0065FC0C 705B4200 */ .word func_00425B70
+    /* 55FD8C 0065FC0C 705B4200 */ .word Clone__21CTaskSimpleDuckToggleCFv
     /* 55FD90 0065FC10 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55FD94 0065FC14 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FD98 0065FC18 B05B4200 */ .word GetTaskType__21CTaskSimpleDuckToggleCFv

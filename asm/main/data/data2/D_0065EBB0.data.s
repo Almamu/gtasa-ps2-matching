@@ -10,7 +10,7 @@ dlabel __vt__22CTaskSimpleStealthKill
     /* 55ED30 0065EBB0 00000000 */ .word 0x00000000
     /* 55ED34 0065EBB4 00000000 */ .word 0x00000000
     /* 55ED38 0065EBB8 C05A4100 */ .word __dt__22CTaskSimpleStealthKillFv
-    /* 55ED3C 0065EBBC B06F4100 */ .word func_00416FB0
+    /* 55ED3C 0065EBBC B06F4100 */ .word Clone__22CTaskSimpleStealthKillCFv
     /* 55ED40 0065EBC0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55ED44 0065EBC4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55ED48 0065EBC8 00704100 */ .word GetTaskType__22CTaskSimpleStealthKillCFv

@@ -14,7 +14,7 @@ dlabel __vt__13CEventGunShot
     /* 55E860 0065E6E0 00D53E00 */ .word GetEventPriority__13CEventGunShotCFv
     /* 55E864 0065E6E4 10D53E00 */ .word GetLifeTime__13CEventGunShotCFv
     /* 55E868 0065E6E8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55E86C 0065E6EC 40033E00 */ .word func_003E0340
+    /* 55E86C 0065E6EC 40033E00 */ .word AffectsPed__13CEventGunShotCFP4CPed
     /* 55E870 0065E6F0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E874 0065E6F4 A0063E00 */ .word IsCriminalEvent__13CEventGunShotCFv
     /* 55E878 0065E6F8 F0063E00 */ .word ReportCriminalEvent__13CEventGunShotCFP4CPed

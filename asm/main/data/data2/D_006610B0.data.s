@@ -10,7 +10,7 @@ dlabel __vt__35CTaskComplexTurnToFaceEntityOrCoord
     /* 561230 006610B0 00000000 */ .word 0x00000000
     /* 561234 006610B4 00000000 */ .word 0x00000000
     /* 561238 006610B8 70B04500 */ .word __dt__35CTaskComplexTurnToFaceEntityOrCoordFv
-    /* 56123C 006610BC F0D94500 */ .word func_0045D9F0
+    /* 56123C 006610BC F0D94500 */ .word Clone__35CTaskComplexTurnToFaceEntityOrCoordCFv
     /* 561240 006610C0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561244 006610C4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 561248 006610C8 70DA4500 */ .word GetTaskType__35CTaskComplexTurnToFaceEntityOrCoordCFv

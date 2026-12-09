@@ -9,7 +9,7 @@ nonmatching __vt__30CTaskComplexUseEffectSprinting
 dlabel __vt__30CTaskComplexUseEffectSprinting
     /* 55F360 0065F1E0 00000000 */ .word 0x00000000
     /* 55F364 0065F1E4 00000000 */ .word 0x00000000
-    /* 55F368 0065F1E8 B0474200 */ .word func_004247B0
+    /* 55F368 0065F1E8 B0474200 */ .word __dt__30CTaskComplexUseEffectSprintingFv
     /* 55F36C 0065F1EC 10484200 */ .word Clone__30CTaskComplexUseEffectSprintingCFv
     /* 55F370 0065F1F0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55F374 0065F1F4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

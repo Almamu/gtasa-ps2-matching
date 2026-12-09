@@ -10,7 +10,7 @@ dlabel __vt__20CTaskComplexRoadRage
     /* 55EDA0 0065EC20 00000000 */ .word 0x00000000
     /* 55EDA4 0065EC24 00000000 */ .word 0x00000000
     /* 55EDA8 0065EC28 604A4100 */ .word __dt__20CTaskComplexRoadRageFv
-    /* 55EDAC 0065EC2C 60704100 */ .word func_00417060
+    /* 55EDAC 0065EC2C 60704100 */ .word Clone__20CTaskComplexRoadRageCFv
     /* 55EDB0 0065EC30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55EDB4 0065EC34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55EDB8 0065EC38 A0704100 */ .word GetTaskType__20CTaskComplexRoadRageCFv

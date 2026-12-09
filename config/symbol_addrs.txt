@@ -73,3 +73,16 @@ D_00663DB0 = 0x00663DB0;
 // end where their asm files do
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
+
+// event vtables placed by their slots (every slot whose function's address is known holds it; the getters return
+// the event's type), one place each
+__vt__13CEventSeenCop = 0x0065DF00;
+__vt__15CEventEscalator = 0x00661AC0;
+__vt__12CEventOnFire = 0x00661B10;
+__vt__28CEventPedCollisionWithPlayer = 0x00661B60;
+__vt__28CEventPlayerCollisionWithPed = 0x00661BB0;
+__vt__33CEventAcquaintancePedHateBadlyLit = 0x00661D40;
+__vt__25CEventAcquaintancePedLike = 0x00661D90;
+__vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
+__vt__19CEventNewGangMember = 0x0065BE60;
+__vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;

@@ -14,7 +14,7 @@ dlabel __vt__23CEventHighAngerAtPlayer
     /* 561DE0 00661C60 904A4800 */ .word GetEventPriority__23CEventHighAngerAtPlayerCFv
     /* 561DE4 00661C64 A04A4800 */ .word GetLifeTime__23CEventHighAngerAtPlayerCFv
     /* 561DE8 00661C68 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 561DEC 00661C6C 50983E00 */ .word func_003E9850
+    /* 561DEC 00661C6C 50983E00 */ .word AffectsPed__23CEventHighAngerAtPlayerCFP4CPed
     /* 561DF0 00661C70 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 561DF4 00661C74 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561DF8 00661C78 C0F31300 */ .word nullsub_479__Fv

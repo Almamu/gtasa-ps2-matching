@@ -96,7 +96,7 @@ glabel ScanForEvents__13CEventScannerFR4CPed
     /* 380604 00480484 10000824 */  addiu      $t0, $zero, 0x10
     /* 380608 00480488 1801A927 */  addiu      $t1, $sp, 0x118
     /* 38060C 0048048C 1401AA27 */  addiu      $t2, $sp, 0x114
-    /* 380610 00480490 E4ED110C */  jal        func_0047B790
+    /* 380610 00480490 E4ED110C */  jal        FindClosestAcquaintance__23CPedAcquaintanceScannerFR4CPediPP7CEntityiRP4CPedRi
     /* 380614 00480494 1801A0AF */   sw        $zero, 0x118($sp)
   .L00480498:
     /* 380618 00480498 1C008426 */  addiu      $a0, $s4, 0x1C
@@ -168,9 +168,9 @@ glabel ScanForEvents__13CEventScannerFR4CPed
     /* 380710 00480590 F800A427 */   addiu     $a0, $sp, 0xF8
     /* 380714 00480594 94780F0C */  jal        __ct__6CEventFv
     /* 380718 00480598 00000000 */   nop
-    /* 38071C 0048059C 6600023C */  lui        $v0, %hi(D_00661B10)
+    /* 38071C 0048059C 6600023C */  lui        $v0, %hi(__vt__12CEventOnFire)
     /* 380720 004805A0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 380724 004805A4 101B4224 */  addiu      $v0, $v0, %lo(D_00661B10)
+    /* 380724 004805A4 101B4224 */  addiu      $v0, $v0, %lo(__vt__12CEventOnFire)
     /* 380728 004805A8 2D900000 */  daddu      $s2, $zero, $zero
     /* 38072C 004805AC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 380730 004805B0 F800A2AF */   sw        $v0, 0xF8($sp)
@@ -208,8 +208,8 @@ glabel ScanForEvents__13CEventScannerFR4CPed
     /* 3807A8 00480628 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3807AC 0048062C 2D300000 */   daddu     $a2, $zero, $zero
   .L00480630:
-    /* 3807B0 00480630 6600023C */  lui        $v0, %hi(D_00661B10)
-    /* 3807B4 00480634 101B4224 */  addiu      $v0, $v0, %lo(D_00661B10)
+    /* 3807B0 00480630 6600023C */  lui        $v0, %hi(__vt__12CEventOnFire)
+    /* 3807B4 00480634 101B4224 */  addiu      $v0, $v0, %lo(__vt__12CEventOnFire)
     /* 3807B8 00480638 F800A427 */  addiu      $a0, $sp, 0xF8
     /* 3807BC 0048063C F800A2AF */  sw         $v0, 0xF8($sp)
     /* 3807C0 00480640 9C780F0C */  jal        __dt__6CEventFv
@@ -266,17 +266,17 @@ glabel ScanForEvents__13CEventScannerFR4CPed
   .L00480700:
     /* 380880 00480700 94780F0C */  jal        __ct__6CEventFv
     /* 380884 00480704 E800A427 */   addiu     $a0, $sp, 0xE8
-    /* 380888 00480708 6600023C */  lui        $v0, %hi(D_00661AC0)
+    /* 380888 00480708 6600023C */  lui        $v0, %hi(__vt__15CEventEscalator)
     /* 38088C 0048070C E800A527 */  addiu      $a1, $sp, 0xE8
-    /* 380890 00480710 C01A4224 */  addiu      $v0, $v0, %lo(D_00661AC0)
+    /* 380890 00480710 C01A4224 */  addiu      $v0, $v0, %lo(__vt__15CEventEscalator)
     /* 380894 00480714 2D300000 */  daddu      $a2, $zero, $zero
     /* 380898 00480718 E800A2AF */  sw         $v0, 0xE8($sp)
     /* 38089C 0048071C B404628E */  lw         $v0, 0x4B4($s3)
     /* 3808A0 00480720 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3808A4 00480724 68004424 */   addiu     $a0, $v0, 0x68
-    /* 3808A8 00480728 6600023C */  lui        $v0, %hi(D_00661AC0)
+    /* 3808A8 00480728 6600023C */  lui        $v0, %hi(__vt__15CEventEscalator)
     /* 3808AC 0048072C E800A427 */  addiu      $a0, $sp, 0xE8
-    /* 3808B0 00480730 C01A4224 */  addiu      $v0, $v0, %lo(D_00661AC0)
+    /* 3808B0 00480730 C01A4224 */  addiu      $v0, $v0, %lo(__vt__15CEventEscalator)
     /* 3808B4 00480734 2D280000 */  daddu      $a1, $zero, $zero
     /* 3808B8 00480738 9C780F0C */  jal        __dt__6CEventFv
     /* 3808BC 0048073C E800A2AF */   sw        $v0, 0xE8($sp)

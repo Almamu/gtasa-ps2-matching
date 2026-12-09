@@ -174,7 +174,8 @@ const CFollowLeaderOffSets CTaskComplexFollowLeaderInFormation::ms_offsets;
 
 CTaskComplexFollowLeaderInFormation::~CTaskComplexFollowLeaderInFormation()
 {
-    TIDYREF(m_pLeader, (CEntity **)&m_pLeader);
+    if (m_pLeader)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pLeader, (CEntity **)&m_pLeader);
 }
 
 CTask *CTaskComplexFollowLeaderInFormation::CreateNextSubTask(CPed *pPed)
@@ -374,7 +375,8 @@ CTaskComplexFollowLeaderAnyMeans::CTaskComplexFollowLeaderAnyMeans(CPedGroup *pP
 
 CTaskComplexFollowLeaderAnyMeans::~CTaskComplexFollowLeaderAnyMeans()
 {
-    TIDYREF(m_pLeader, (CEntity **)&m_pLeader);
+    if (m_pLeader)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pLeader, (CEntity **)&m_pLeader);
 }
 
 CTask *CTaskComplexFollowLeaderAnyMeans::CreateNextSubTask(CPed *pPed)

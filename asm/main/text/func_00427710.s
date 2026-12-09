@@ -692,9 +692,9 @@ glabel func_00427710
     /* 328260 004280E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 328264 004280E4 94780F0C */  jal        __ct__6CEventFv
     /* 328268 004280E8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32826C 004280EC 6600033C */  lui        $v1, %hi(D_00660390)
+    /* 32826C 004280EC 6600033C */  lui        $v1, %hi(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 328270 004280F0 2D100002 */  daddu      $v0, $s0, $zero
-    /* 328274 004280F4 90036324 */  addiu      $v1, $v1, %lo(D_00660390)
+    /* 328274 004280F4 90036324 */  addiu      $v1, $v1, %lo(__vt__35CEventLeaderQuitEnteringCarAsDriver)
     /* 328278 004280F8 000003AE */  sw         $v1, 0x0($s0)
   .L004280FC:
     /* 32827C 004280FC 4000258E */  lw         $a1, 0x40($s1)

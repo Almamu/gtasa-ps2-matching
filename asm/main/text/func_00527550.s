@@ -1213,7 +1213,7 @@ glabel func_00527550
     /* 4287EC 0052866C 2D100000 */  daddu      $v0, $zero, $zero
     /* 4287F0 00528670 B0E037C4 */  lwc1       $f23, %lo(ScriptParams)($at)
     /* 4287F4 00528674 60040010 */  b          .L005297F8
-    /* 4287F8 00528678 F8CC97E7 */   swc1      $f23, %gp_rel(D_00667EE8)($gp)
+    /* 4287F8 00528678 F8CC97E7 */   swc1      $f23, %gp_rel(ms_fGunShotSenseRangeForRiot2__13CEventGunShot)($gp)
     /* 4287FC 0052867C 00000000 */  nop
   jlabel .L00528680
     /* 428800 00528680 C0E0070C */  jal        GetPointerToScriptVariable__14CRunningScriptFUc

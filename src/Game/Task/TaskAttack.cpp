@@ -64,6 +64,9 @@
 #include "../Core/LoadMonitor.h"
 #include "TaskSeekEntity.h"
 #include "cover.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 tMeleeComboSet CTaskSimpleFight::m_aComboData[MCOMBO_NUM - MCOMBO_UNARMED_1];
 CVector CTaskSimpleFight::m_aHitOffset[MHIT_LEVEL_NUM];
@@ -2945,7 +2948,13 @@ bool CTaskSimpleGunControl::ProcessPed(CPed *pPed)
             CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_GANG_WEAPON_IDLE, 4.0f);
     }
     if (pTaskUseGun)
-        m_bBlockedLOS = pTaskUseGun->IsLineOfSightBlocked();
+    {
+        // stores of 1 and 0 (0x408198)
+        if (pTaskUseGun->IsLineOfSightBlocked())
+            m_bBlockedLOS = true;
+        else
+            m_bBlockedLOS = false;
+    }
     CWeaponInfo *pWeaponInfo;
     if (pTaskUseGun && pTaskUseGun->GetWeaponInfo())
         pWeaponInfo = pTaskUseGun->GetWeaponInfo();
@@ -7226,7 +7235,8 @@ CTask *CTaskComplexKillPedGroupOnFoot::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexKillPedGroupOnFoot::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_pCurrentPed == NULL)
+    CPed *pCurrentPed = m_pCurrentPed;  // read once (0x4155D4)
+    if (pCurrentPed == NULL)
     {
         m_pCurrentPed = ComputeNearestLivingGroupPed(*pPed, false);
         if (m_pCurrentPed == NULL)
@@ -7234,7 +7244,7 @@ CTask *CTaskComplexKillPedGroupOnFoot::CreateFirstSubTask(CPed *pPed)
         REGREF(m_pCurrentPed, (CEntity **)&m_pCurrentPed);
         return CreateSubTask(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT, pPed);
     }
-    if (CPedGroups::AreInSameGroup(pPed, m_pCurrentPed))
+    if (CPedGroups::AreInSameGroup(pPed, pCurrentPed))
         return CreateSubTask(CTaskTypes::TASK_NONE, pPed);
     return CreateSubTask(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT, pPed);
 }
@@ -7558,8 +7568,11 @@ CTask *CTaskComplexSeekCoverUntilTargetDead::CreateNextSubTask(CPed *pPed)
 // The condition tests m_pCoverPed first, as Android's does
 CTask *CTaskComplexSeekCoverUntilTargetDead::CreateFirstSubTask(CPed *pPed)
 {
-    TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
-    TIDYREF(m_pCoverPed, (CEntity **)&m_pCoverPed);
+    // each tested twice on the PS2 (0x4166D8)
+    if (m_pTargetPed)
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
+    if (m_pCoverPed)
+        TIDYREF(m_pCoverPed, (CEntity **)&m_pCoverPed);
     m_pCoverPed = GetCoverPed(pPed);
     m_pTargetPed = GetTargetPed();
     if (m_pCoverPed && m_pTargetPed)
@@ -7641,7 +7654,8 @@ CTask *CTaskComplexSeekCoverUntilTargetDead::ControlSubTask(CPed *pPed)
 {
     if (m_pTargetPed == NULL || !m_pTargetPed->IsAlive())
     {
-        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        if (m_pTargetPed)  // tested twice (0x416B30)
+            TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
         m_pTargetPed = GetTargetPed();
         if (m_pTargetPed)
             REGREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
@@ -7653,7 +7667,8 @@ CTask *CTaskComplexSeekCoverUntilTargetDead::ControlSubTask(CPed *pPed)
     }
     if (m_pCoverPed == NULL || !m_pCoverPed->IsAlive())
     {
-        TIDYREF(m_pCoverPed, (CEntity **)&m_pCoverPed);
+        if (m_pCoverPed)  // tested twice (0x416B30)
+            TIDYREF(m_pCoverPed, (CEntity **)&m_pCoverPed);
         // original bug: the new cover ped is the target (GetTargetPed), not GetCoverPed(pPed)
         m_pCoverPed = GetTargetPed();
         if (m_pCoverPed)

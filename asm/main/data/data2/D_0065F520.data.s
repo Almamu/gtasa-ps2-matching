@@ -10,7 +10,7 @@ dlabel __vt__30CTaskComplexUsePairedAttractor
     /* 55F6A0 0065F520 00000000 */ .word 0x00000000
     /* 55F6A4 0065F524 00000000 */ .word 0x00000000
     /* 55F6A8 0065F528 00FC4100 */ .word __dt__30CTaskComplexUsePairedAttractorFv
-    /* 55F6AC 0065F52C A04C4200 */ .word func_00424CA0
+    /* 55F6AC 0065F52C A04C4200 */ .word Clone__30CTaskComplexUsePairedAttractorCFv
     /* 55F6B0 0065F530 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55F6B4 0065F534 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55F6B8 0065F538 E04C4200 */ .word GetTaskType__30CTaskComplexUsePairedAttractorCFv

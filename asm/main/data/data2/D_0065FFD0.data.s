@@ -9,7 +9,7 @@ nonmatching __vt__23CTaskComplexLeaveAnyCar
 dlabel __vt__23CTaskComplexLeaveAnyCar
     /* 560150 0065FFD0 00000000 */ .word 0x00000000
     /* 560154 0065FFD4 00000000 */ .word 0x00000000
-    /* 560158 0065FFD8 90384300 */ .word func_00433890
+    /* 560158 0065FFD8 90384300 */ .word __dt__23CTaskComplexLeaveAnyCarFv
     /* 56015C 0065FFDC F0384300 */ .word Clone__23CTaskComplexLeaveAnyCarCFv
     /* 560160 0065FFE0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 560164 0065FFE4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv

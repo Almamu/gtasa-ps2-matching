@@ -25,6 +25,6 @@ dlabel __vt__25CEventPedEnteredMyVehicle
     /* 55E3DC 0065E25C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E3E0 0065E260 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E3E4 0065E264 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E3E8 0065E268 F0CB3E00 */ .word func_003ECBF0
+    /* 55E3E8 0065E268 F0CB3E00 */ .word CloneEditable__25CEventPedEnteredMyVehicleCFv
     /* 55E3EC 0065E26C 00000000 */ .word 0x00000000
 enddlabel __vt__25CEventPedEnteredMyVehicle

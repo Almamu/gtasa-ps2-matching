@@ -9,8 +9,8 @@ nonmatching __vt__40CTaskSimpleWaitUntilLeaderAreaCodesMatch
 dlabel __vt__40CTaskSimpleWaitUntilLeaderAreaCodesMatch
     /* 55F1D0 0065F050 00000000 */ .word 0x00000000
     /* 55F1D4 0065F054 00000000 */ .word 0x00000000
-    /* 55F1D8 0065F058 80444200 */ .word func_00424480
-    /* 55F1DC 0065F05C E0444200 */ .word func_004244E0
+    /* 55F1D8 0065F058 80444200 */ .word __dt__40CTaskSimpleWaitUntilLeaderAreaCodesMatchFv
+    /* 55F1DC 0065F05C E0444200 */ .word Clone__40CTaskSimpleWaitUntilLeaderAreaCodesMatchCFv
     /* 55F1E0 0065F060 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55F1E4 0065F064 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55F1E8 0065F068 603D4200 */ .word GetTaskType__40CTaskSimpleWaitUntilLeaderAreaCodesMatchCFv

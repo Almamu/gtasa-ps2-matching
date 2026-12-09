@@ -62,6 +62,9 @@
 #include "../Vehicles/Vehicle.h"
 // PED_LOCAL_DIR_*, for the hit directions
 #include "../Task/TaskBasic.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 CInformFriendsEvent CInformFriendsEventQueue::ms_informFriendsEvents[MAX_QUEUE_SIZE];
 
@@ -702,7 +705,7 @@ bool CEventGunShot::AffectsPed(CPed *pPed) const
     if (m_bSilent)
     {
         CVector VecToGunShot = m_vShotOrigin - pPed->GetPosition();
-        if (DotProduct(VecToGunShot, pPed->GetMatrix().GetForward()) <= 0.0f)
+        if (DotProduct(pPed->GetMatrix().GetForward(), VecToGunShot) <= 0.0f)  // the forward first (0x3E05E0)
             return false;
         if (!CWorld::GetIsLineOfSightClear(m_vShotOrigin, pPed->GetPosition(), true, true, true, true, true, false,
                                            false))
@@ -2708,9 +2711,9 @@ CEventChatPartner::~CEventChatPartner()
 
 bool CEventChatPartner::AffectsPed(CPed *pPed) const
 {
-    if (pPed->IsAlive() && m_pOtherPed)
-        return true;
-    return false;
+    if (!pPed->IsAlive() || !m_pOtherPed)  // the true return last (0x3E6680)
+        return false;
+    return true;
 }
 
 CEventSexyPed::CEventSexyPed(CPed *pSexyPed)
@@ -2767,9 +2770,9 @@ CEventSexyVehicle::~CEventSexyVehicle()
 
 bool CEventSexyVehicle::AffectsPed(CPed *pPed) const
 {
-    if (pPed->IsAlive() && m_pSexyVehicle)
-        return true;
-    return false;
+    if (!pPed->IsAlive() || !m_pSexyVehicle)
+        return false;
+    return true;
 }
 
 CEventPedToChase::CEventPedToChase(CPed *pPedToChase)

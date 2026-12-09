@@ -1155,11 +1155,13 @@ void CPedAcquaintanceScanner::FindClosestAcquaintance(CPed &ped, const int iAcqu
                         else
                         {
                             // original bug: only four of the five entries are filled and five are passed, so
-                            // HasResponse also reads the uninitialised fifth one.
+                            // HasResponse also reads the uninitialised fifth one. The PS2 also writes the like
+                            // into the fourth first, which the ignore then overwrites (0x47B9D8, 0x47B9EC)
                             int acquaintanceEvents[MAX_NUM_ACQUAINTANCE_TYPES];
                             acquaintanceEvents[0] = CEventTypes::EVENT_ACQUAINTANCE_PED_HATE;
                             acquaintanceEvents[1] = CEventTypes::EVENT_ACQUAINTANCE_PED_DISLIKE;
                             acquaintanceEvents[2] = CEventTypes::EVENT_ACQUAINTANCE_PED_RESPECT;
+                            acquaintanceEvents[3] = CEventTypes::EVENT_ACQUAINTANCE_PED_LIKE;
                             acquaintanceEvents[3] = CEventTypes::EVENT_ACQUAINTANCE_PED_IGNORE;
                             if ((CGameLogic::LaRiotsActiveHere() && CanJoinLARiot(ped, *pOtherPed)) ||
                                 CDecisionMakerTypes::GetDecisionMakerTypes()->HasResponse(ped, acquaintanceEvents, MAX_NUM_ACQUAINTANCE_TYPES))

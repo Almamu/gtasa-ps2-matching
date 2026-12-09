@@ -9,7 +9,7 @@ nonmatching __vt__30CTaskAllocatorKillThreatsBasic
 dlabel __vt__30CTaskAllocatorKillThreatsBasic
     /* 563080 00662F00 00000000 */ .word 0x00000000
     /* 563084 00662F04 00000000 */ .word 0x00000000
-    /* 563088 00662F08 50744F00 */ .word func_004F7450
+    /* 563088 00662F08 50744F00 */ .word __dt__30CTaskAllocatorKillThreatsBasicFv
     /* 56308C 00662F0C B0754F00 */ .word AllocateTasks__30CTaskAllocatorKillThreatsBasicFP21CPedGroupIntelligence
     /* 563090 00662F10 E0744F00 */ .word ProcessGroup__30CTaskAllocatorKillThreatsBasicFP21CPedGroupIntelligence
     /* 563094 00662F14 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence

@@ -10,7 +10,7 @@ dlabel __vt__30CTaskSimpleWaitUntilPedIsInCar
     /* 5605A0 00660420 00000000 */ .word 0x00000000
     /* 5605A4 00660424 00000000 */ .word 0x00000000
     /* 5605A8 00660428 90E54300 */ .word __dt__30CTaskSimpleWaitUntilPedIsInCarFv
-    /* 5605AC 0066042C 00E94300 */ .word func_0043E900
+    /* 5605AC 0066042C 00E94300 */ .word Clone__30CTaskSimpleWaitUntilPedIsInCarCFv
     /* 5605B0 00660430 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 5605B4 00660434 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 5605B8 00660438 40E94300 */ .word GetTaskType__30CTaskSimpleWaitUntilPedIsInCarCFv

@@ -1463,7 +1463,7 @@ glabel func_00207ED0
     /* 109568 002093E8 AC000626 */  addiu      $a2, $s0, 0xAC
     /* 10956C 002093EC BC000726 */  addiu      $a3, $s0, 0xBC
     /* 109570 002093F0 8802A827 */  addiu      $t0, $sp, 0x288
-    /* 109574 002093F4 0024130C */  jal        func_004C9000
+    /* 109574 002093F4 0024130C */  jal        GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf
     /* 109578 002093F8 8C02A927 */   addiu     $t1, $sp, 0x28C
     /* 10957C 002093FC 17000010 */  b          .L0020945C
     /* 109580 00209400 00111200 */   sll       $v0, $s2, 4

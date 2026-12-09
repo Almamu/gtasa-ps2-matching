@@ -13,7 +13,7 @@ dlabel __vt__13CEventInWater
     /* 55DE0C 0065DC8C B0C33E00 */ .word GetEventType__13CEventInWaterCFv
     /* 55DE10 0065DC90 C0C33E00 */ .word GetEventPriority__13CEventInWaterCFv
     /* 55DE14 0065DC94 D0C33E00 */ .word GetLifeTime__13CEventInWaterCFv
-    /* 55DE18 0065DC98 E0C33E00 */ .word func_003EC3E0
+    /* 55DE18 0065DC98 E0C33E00 */ .word Clone__13CEventInWaterCFv
     /* 55DE1C 0065DC9C C09F3E00 */ .word AffectsPed__13CEventInWaterCFP4CPed
     /* 55DE20 0065DCA0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55DE24 0065DCA4 B0F31300 */ .word IsCriminalEvent__6CEventCFv

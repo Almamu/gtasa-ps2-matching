@@ -9,8 +9,8 @@ nonmatching __vt__21CTaskSimpleCarJumpOut
 dlabel __vt__21CTaskSimpleCarJumpOut
     /* 5608B0 00660730 00000000 */ .word 0x00000000
     /* 5608B4 00660734 00000000 */ .word 0x00000000
-    /* 5608B8 00660738 60974300 */ .word func_00439760
-    /* 5608BC 0066073C A0EE4300 */ .word func_0043EEA0
+    /* 5608B8 00660738 60974300 */ .word __dt__21CTaskSimpleCarJumpOutFv
+    /* 5608BC 0066073C A0EE4300 */ .word Clone__21CTaskSimpleCarJumpOutCFv
     /* 5608C0 00660740 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 5608C4 00660744 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 5608C8 00660748 F0EE4300 */ .word GetTaskType__21CTaskSimpleCarJumpOutCFv

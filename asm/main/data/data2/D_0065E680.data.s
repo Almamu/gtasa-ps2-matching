@@ -13,7 +13,7 @@ dlabel __vt__22CEventVehicleCollision
     /* 55E80C 0065E68C 70D43E00 */ .word GetEventType__22CEventVehicleCollisionCFv
     /* 55E810 0065E690 80D43E00 */ .word GetEventPriority__22CEventVehicleCollisionCFv
     /* 55E814 0065E694 90D43E00 */ .word GetLifeTime__22CEventVehicleCollisionCFv
-    /* 55E818 0065E698 A0D43E00 */ .word func_003ED4A0
+    /* 55E818 0065E698 A0D43E00 */ .word Clone__22CEventVehicleCollisionCFv
     /* 55E81C 0065E69C 80083E00 */ .word AffectsPed__22CEventVehicleCollisionCFP4CPed
     /* 55E820 0065E6A0 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
     /* 55E824 0065E6A4 B0F31300 */ .word IsCriminalEvent__6CEventCFv

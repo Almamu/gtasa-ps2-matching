@@ -25,6 +25,6 @@ dlabel __vt__26CEventPotentialWalkIntoPed
     /* 55E47C 0065E2FC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E480 0065E300 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E484 0065E304 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E488 0065E308 50CE3E00 */ .word func_003ECE50
+    /* 55E488 0065E308 50CE3E00 */ .word CloneEditable__26CEventPotentialWalkIntoPedCFv
     /* 55E48C 0065E30C 00000000 */ .word 0x00000000
 enddlabel __vt__26CEventPotentialWalkIntoPed

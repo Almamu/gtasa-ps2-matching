@@ -60,6 +60,9 @@
 #include "../Renderer/Streaming.h"
 #include "../Renderer/weather.h"
 #include "../Vehicles/Vehicle.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // Android's, the first of the file's own .rdata after the header constants (86db24)
 const int CTaskSimpleStandStill::ms_iStandStillTime = 20000;
@@ -626,12 +629,13 @@ void CTaskComplexDie::SayDeathSample(CPed *pPed) const
     case WEAPONTYPE_RUNOVERBYCAR:
         pPed->Say(CONTEXT_GLOBAL_PAIN_DEATH_HIGH, 0, 1.0f, false, false, false);
         break;
-    case WEAPONTYPE_EXPLOSION:
-        break;
+    // the PS2 tests the explosion first (0x41A684): it came after the fall
     case WEAPONTYPE_FALL:
         pPed->Say(CONTEXT_GLOBAL_PAIN_DEATH_HIGH, 0, 1.0f, false, false, false);
         if (CLocalisation::Blood())
             pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_CRUNCH, 0.0f, 1.0f, pPed, 0, 0, 0);
+        break;
+    case WEAPONTYPE_EXPLOSION:
         break;
     default:
         pPed->Say(CONTEXT_GLOBAL_PAIN_DEATH_LOW, 0, 1.0f, false, false, false);
@@ -1832,8 +1836,7 @@ CTaskComplexUseEffect::~CTaskComplexUseEffect()
 {
     if (m_pPed && m_pAttractor)
         GetPedAttractorManager()->DeRegisterPed(m_pPed, m_pAttractor);
-    if (m_pEntity)
-        TIDYREF(m_pEntity, &m_pEntity);
+    // the PS2 leaves m_pEntity's reference (0x41E050)
 }
 
 bool CTaskComplexUseEffect::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -3348,11 +3351,13 @@ void CTaskSimpleIKLookAt::UpdateLookAtInfo(char *idString, CPed *pPed, CEntity *
                                            int32 offsetBoneTag, RwV3d offsetPos, bool8 useTorso, float speed,
                                            int32 blendTime, int32 priority)
 {
-    TIDYREF(m_pEntity, &m_pEntity);
+    // the PS2 tests the old entity twice and reads the new one back from the member (0x421BC0)
+    if (m_pEntity)
+        TIDYREF(m_pEntity, &m_pEntity);
     m_pEntity = pEntity;
-    if (pEntity)
+    if (m_pEntity)
     {
-        REGREF(pEntity, &m_pEntity);
+        REGREF(m_pEntity, &m_pEntity);
         m_nonNullEntity = true;
     }
     else
@@ -3455,11 +3460,13 @@ bool8 CTaskSimpleIKPointArm::CreateIKChain(CPed *pPed)
 void CTaskSimpleIKPointArm::UpdatePointArmInfo(char *idString, CEntity *pEntity, int32 offsetBoneTag, RwV3d offsetPos,
                                                float speed, int32 blendTime)
 {
-    TIDYREF(m_pEntity, &m_pEntity);
+    // as UpdateLookAtInfo (0x421F90)
+    if (m_pEntity)
+        TIDYREF(m_pEntity, &m_pEntity);
     m_pEntity = pEntity;
-    if (pEntity)
+    if (m_pEntity)
     {
-        REGREF(pEntity, &m_pEntity);
+        REGREF(m_pEntity, &m_pEntity);
         m_nonNullEntity = true;
     }
     else
@@ -3471,7 +3478,7 @@ void CTaskSimpleIKPointArm::UpdatePointArmInfo(char *idString, CEntity *pEntity,
     int32 currTime = CTimer::GetTimeInMilliseconds();
     m_endTime = currTime + 999999;
     m_targetBlend = 1.0f;
-    m_targetTime = currTime + blendTime;
+    m_targetTime = currTime + m_blendTime;  // the member, read back (0x422060)
     m_isBlendingOut = false;
     if (m_pIKChain)
     {

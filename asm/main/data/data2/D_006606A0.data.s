@@ -9,7 +9,7 @@ nonmatching __vt__28CTaskSimpleCarSlowDragPedOut
 dlabel __vt__28CTaskSimpleCarSlowDragPedOut
     /* 560820 006606A0 00000000 */ .word 0x00000000
     /* 560824 006606A4 00000000 */ .word 0x00000000
-    /* 560828 006606A8 A0AA4300 */ .word func_0043AAA0
+    /* 560828 006606A8 A0AA4300 */ .word __dt__28CTaskSimpleCarSlowDragPedOutFv
     /* 56082C 006606AC 50ED4300 */ .word Clone__28CTaskSimpleCarSlowDragPedOutCFv
     /* 560830 006606B0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560834 006606B4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv

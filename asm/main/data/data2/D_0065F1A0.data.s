@@ -10,7 +10,7 @@ dlabel __vt__26CTaskComplexUseMobilePhone
     /* 55F320 0065F1A0 00000000 */ .word 0x00000000
     /* 55F324 0065F1A4 00000000 */ .word 0x00000000
     /* 55F328 0065F1A8 40294200 */ .word __dt__26CTaskComplexUseMobilePhoneFv
-    /* 55F32C 0065F1AC 60474200 */ .word func_00424760
+    /* 55F32C 0065F1AC 60474200 */ .word Clone__26CTaskComplexUseMobilePhoneCFv
     /* 55F330 0065F1B0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55F334 0065F1B4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55F338 0065F1B8 A0474200 */ .word GetTaskType__26CTaskComplexUseMobilePhoneCFv

@@ -10,7 +10,7 @@ dlabel __vt__29CTaskComplexFollowPatrolRoute
     /* 5611F0 00661070 00000000 */ .word 0x00000000
     /* 5611F4 00661074 00000000 */ .word 0x00000000
     /* 5611F8 00661078 00B54500 */ .word __dt__29CTaskComplexFollowPatrolRouteFv
-    /* 5611FC 0066107C 90D94500 */ .word func_0045D990
+    /* 5611FC 0066107C 90D94500 */ .word Clone__29CTaskComplexFollowPatrolRouteCFv
     /* 561200 00661080 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561204 00661084 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 561208 00661088 E0D94500 */ .word GetTaskType__29CTaskComplexFollowPatrolRouteCFv

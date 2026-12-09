@@ -10,7 +10,7 @@ dlabel __vt__29CTaskComplexGoToPointAnyMeans
     /* 561270 006610F0 00000000 */ .word 0x00000000
     /* 561274 006610F4 00000000 */ .word 0x00000000
     /* 561278 006610F8 D0A84500 */ .word __dt__29CTaskComplexGoToPointAnyMeansFv
-    /* 56127C 006610FC 80DA4500 */ .word func_0045DA80
+    /* 56127C 006610FC 80DA4500 */ .word Clone__29CTaskComplexGoToPointAnyMeansCFv
     /* 561280 00661100 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 561284 00661104 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 561288 00661108 D0DA4500 */ .word GetTaskType__29CTaskComplexGoToPointAnyMeansCFv

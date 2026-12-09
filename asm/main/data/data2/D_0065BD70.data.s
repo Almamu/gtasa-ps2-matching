@@ -9,7 +9,7 @@ nonmatching __vt__32CEventPlayerCommandToGroupGather
 dlabel __vt__32CEventPlayerCommandToGroupGather
     /* 55BEF0 0065BD70 00000000 */ .word 0x00000000
     /* 55BEF4 0065BD74 00000000 */ .word 0x00000000
-    /* 55BEF8 0065BD78 70801A00 */ .word func_001A8070
+    /* 55BEF8 0065BD78 70801A00 */ .word __dt__32CEventPlayerCommandToGroupGatherFv
     /* 55BEFC 0065BD7C D0801A00 */ .word GetEventType__32CEventPlayerCommandToGroupGatherCFv
     /* 55BF00 0065BD80 E0801A00 */ .word GetEventPriority__32CEventPlayerCommandToGroupGatherCFv
     /* 55BF04 0065BD84 50811A00 */ .word GetLifeTime__26CEventPlayerCommandToGroupCFv

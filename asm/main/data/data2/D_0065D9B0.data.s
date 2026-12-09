@@ -25,6 +25,6 @@ dlabel __vt__21CEventSeenPanickedPed
     /* 55DB6C 0065D9EC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DB70 0065D9F0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DB74 0065D9F4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55DB78 0065D9F8 D0BF3E00 */ .word func_003EBFD0
+    /* 55DB78 0065D9F8 D0BF3E00 */ .word CloneEditable__21CEventSeenPanickedPedCFv
     /* 55DB7C 0065D9FC 00000000 */ .word 0x00000000
 enddlabel __vt__21CEventSeenPanickedPed

@@ -25,6 +25,6 @@ dlabel __vt__25CEventPotentialGetRunOver
     /* 55E56C 0065E3EC 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55E570 0065E3F0 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55E574 0065E3F4 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55E578 0065E3F8 C0CF3E00 */ .word func_003ECFC0
+    /* 55E578 0065E3F8 C0CF3E00 */ .word CloneEditable__25CEventPotentialGetRunOverCFv
     /* 55E57C 0065E3FC 00000000 */ .word 0x00000000
 enddlabel __vt__25CEventPotentialGetRunOver

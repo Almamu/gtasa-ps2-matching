@@ -10,7 +10,7 @@ dlabel __vt__39CTaskComplexGoToPointAndStandStillTimed
     /* 5616B0 00661530 00000000 */ .word 0x00000000
     /* 5616B4 00661534 00000000 */ .word 0x00000000
     /* 5616B8 00661538 60114500 */ .word __dt__39CTaskComplexGoToPointAndStandStillTimedFv
-    /* 5616BC 0066153C C0E24500 */ .word func_0045E2C0
+    /* 5616BC 0066153C C0E24500 */ .word Clone__39CTaskComplexGoToPointAndStandStillTimedCFv
     /* 5616C0 00661540 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5616C4 00661544 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5616C8 00661548 B0E24500 */ .word GetTaskType__34CTaskComplexGoToPointAndStandStillCFv

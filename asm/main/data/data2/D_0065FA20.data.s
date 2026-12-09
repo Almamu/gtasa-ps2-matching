@@ -10,7 +10,7 @@ dlabel __vt__16CTaskSimpleTired
     /* 55FBA0 0065FA20 00000000 */ .word 0x00000000
     /* 55FBA4 0065FA24 00000000 */ .word 0x00000000
     /* 55FBA8 0065FA28 80B54100 */ .word __dt__16CTaskSimpleTiredFv
-    /* 55FBAC 0065FA2C 40574200 */ .word func_00425740
+    /* 55FBAC 0065FA2C 40574200 */ .word Clone__16CTaskSimpleTiredCFv
     /* 55FBB0 0065FA30 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55FBB4 0065FA34 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FBB8 0065FA38 80574200 */ .word GetTaskType__16CTaskSimpleTiredCFv

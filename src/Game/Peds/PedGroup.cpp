@@ -1108,16 +1108,16 @@ void CPedGroupIntelligence::ProcessIgnorePlayerGroup()
 
         bool bInvolvesPlayer = false;
 
+        // an else-if chain on the PS2, where PC returns for the two leader events (0x4909F8, 0x490A2C)
         if (m_pCurrentEvent && m_pCurrentEvent->GetBaseEvent()->GetEventType() == CEventTypes::EVENT_LEADER_ENTRY_EXIT)
         {
-            return;
+            bInvolvesPlayer = false;
         }
-        if (m_pCurrentEvent && m_pCurrentEvent->GetBaseEvent()->GetEventType() == CEventTypes::EVENT_LEADER_ENTERED_CAR_AS_DRIVER)
+        else if (m_pCurrentEvent && m_pCurrentEvent->GetBaseEvent()->GetEventType() == CEventTypes::EVENT_LEADER_ENTERED_CAR_AS_DRIVER)
         {
-            return;
+            bInvolvesPlayer = false;
         }
-
-        if (FindPlayerPed() == membership.GetLeader())
+        else if (FindPlayerPed() == membership.GetLeader())
         {
             bInvolvesPlayer = true;
         }
@@ -1139,7 +1139,8 @@ void CPedGroupIntelligence::ProcessIgnorePlayerGroup()
         {
             delete m_pCurrentEvent;
             m_pCurrentEvent = NULL;
-            delete m_pEventResponseTaskAllocator;
+            if (m_pEventResponseTaskAllocator)  // tested before the delete tests it again (0x490AF8)
+                delete m_pEventResponseTaskAllocator;
             m_pEventResponseTaskAllocator = NULL;
             FlushTasks(m_pedTaskPairs, NULL);
             FlushTasks(m_secondaryPedTaskPairs, NULL);

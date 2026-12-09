@@ -119,6 +119,9 @@
 #include "../Vehicles/Vehicle.h"
 #include "../Weapons/WeaponInfo.h"
 #include "../Core/ModelIds.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // windows.h's macro would turn CAnimBlendAssociation::GetCurrentTime into GetTickCount
 #undef GetCurrentTime
@@ -2447,6 +2450,10 @@ void CTaskSimpleClimb::GetCameraTargetPos(CPed *pPed, CVector &vecTarget)
             vecDiff.x = ms_fVaultOffsetHorz;
             vecDiff.z = ms_fVaultOffsetVert;
             break;
+        // cases of their own on the PS2, tested first (0x4C8D78)
+        case ANIM_STD_CLIMB_GRAB:
+        case ANIM_STD_CLIMB_IDLE:
+            return;
         default:
             return;
         }
@@ -2460,7 +2467,7 @@ void CTaskSimpleClimb::GetCameraTargetPos(CPed *pPed, CVector &vecTarget)
         }
 
         vecTarget = vecTempHoldPos;
-        vecTarget.x -= vecDiff.x * CMaths::Sin(fTempHoldHeading);
+        vecTarget.x += vecDiff.x * -CMaths::Sin(fTempHoldHeading);  // the negated sine (0x4C8F9C)
         vecTarget.y += vecDiff.x * CMaths::Cos(fTempHoldHeading);
         vecTarget.z += vecDiff.z;
     }
@@ -2481,7 +2488,7 @@ void CTaskSimpleClimb::GetCameraStickModifier(CPed *pPed, float &fAlpha, float &
                 fTempHoldHeading += m_pClimbEnt->GetHeading();
             }
 
-            vecTargetPos.x -= CMaths::Sin(fTempHoldHeading) * ms_fVaultOffsetHorz;
+            vecTargetPos.x += -CMaths::Sin(fTempHoldHeading) * ms_fVaultOffsetHorz;  // as TestForVault
             vecTargetPos.y += CMaths::Cos(fTempHoldHeading) * ms_fVaultOffsetHorz;
             vecTargetPos.z += ms_fVaultOffsetVert;
 
@@ -2560,7 +2567,8 @@ bool CTaskSimpleClimb::TestForVault(CPed *pPed, CVector &vecHoldPos, float fHold
     uint8 nTemp;
 
     CVector vecTargetPos = vecHoldPos;
-    vecTargetPos.x -= CMaths::Sin(fHoldHeading) * ms_fAtEdgeOffsetHorz;
+    // x plus the negated sine, as the PS2 has it (a neg.s, 0x4C95B4)
+    vecTargetPos.x += -CMaths::Sin(fHoldHeading) * ms_fAtEdgeOffsetHorz;
     vecTargetPos.y += CMaths::Cos(fHoldHeading) * ms_fAtEdgeOffsetHorz;
     vecTargetPos.z += ms_fAtEdgeOffsetVert;
 
@@ -2576,7 +2584,7 @@ bool CTaskSimpleClimb::TestForStandUp(CPed *pPed, CVector &vecHoldPos, float fHo
     uint8 nTemp;
 
     CVector vecTargetPos = vecHoldPos;
-    vecTargetPos.x -= CMaths::Sin(fHoldHeading) * ms_fAtEdgeOffsetHorz;
+    vecTargetPos.x += -CMaths::Sin(fHoldHeading) * ms_fAtEdgeOffsetHorz;
     vecTargetPos.y += CMaths::Cos(fHoldHeading) * ms_fAtEdgeOffsetHorz;
     vecTargetPos.z += ms_fAtEdgeOffsetVert;
 

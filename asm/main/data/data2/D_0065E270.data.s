@@ -16,8 +16,8 @@ dlabel __vt__22CEventVehicleHitAndRun
     /* 55E408 0065E288 90CC3E00 */ .word Clone__22CEventVehicleHitAndRunCFv
     /* 55E40C 0065E28C D0CC3E00 */ .word AffectsPed__22CEventVehicleHitAndRunCFP4CPed
     /* 55E410 0065E290 A0F31300 */ .word AffectsPedGroup__6CEventCFP9CPedGroup
-    /* 55E414 0065E294 E0CC3E00 */ .word func_003ECCE0
-    /* 55E418 0065E298 30CD3E00 */ .word func_003ECD30
+    /* 55E414 0065E294 E0CC3E00 */ .word IsCriminalEvent__22CEventVehicleHitAndRunCFv
+    /* 55E418 0065E298 30CD3E00 */ .word ReportCriminalEvent__22CEventVehicleHitAndRunCFP4CPed
     /* 55E41C 0065E29C B0821A00 */ .word HasEditableResponse__6CEventCFv
     /* 55E420 0065E2A0 C0821A00 */ .word GetSourceEntity__6CEventCFv
     /* 55E424 0065E2A4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

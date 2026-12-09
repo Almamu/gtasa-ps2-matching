@@ -10,7 +10,7 @@ dlabel __vt__26CTaskComplexOpenDriverDoor
     /* 560450 006602D0 00000000 */ .word 0x00000000
     /* 560454 006602D4 00000000 */ .word 0x00000000
     /* 560458 006602D8 D09F4200 */ .word __dt__26CTaskComplexOpenDriverDoorFv
-    /* 56045C 006602DC D03D4300 */ .word func_00433DD0
+    /* 56045C 006602DC D03D4300 */ .word Clone__26CTaskComplexOpenDriverDoorCFv
     /* 560460 006602E0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 560464 006602E4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 560468 006602E8 203E4300 */ .word GetTaskType__26CTaskComplexOpenDriverDoorCFv

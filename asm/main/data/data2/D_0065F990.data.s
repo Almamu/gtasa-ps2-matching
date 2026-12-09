@@ -10,7 +10,7 @@ dlabel __vt__18CTaskSimpleStandUp
     /* 55FB10 0065F990 00000000 */ .word 0x00000000
     /* 55FB14 0065F994 00000000 */ .word 0x00000000
     /* 55FB18 0065F998 C0C14100 */ .word __dt__18CTaskSimpleStandUpFv
-    /* 55FB1C 0065F99C 50564200 */ .word func_00425650
+    /* 55FB1C 0065F99C 50564200 */ .word Clone__18CTaskSimpleStandUpCFv
     /* 55FB20 0065F9A0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 55FB24 0065F9A4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 55FB28 0065F9A8 90564200 */ .word GetTaskType__18CTaskSimpleStandUpCFv

@@ -174,8 +174,10 @@ CTaskAllocatorAttack::CTaskAllocatorAttack(CPed *pAttacked, int groupID, CPed *p
 
 CTaskAllocatorAttack::~CTaskAllocatorAttack()
 {
-    TIDYREF(m_pTarget, (CEntity **)&m_pTarget);
-    TIDYREF(m_pOriginator, (CEntity **)&m_pOriginator);
+    if (m_pTarget)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTarget, (CEntity **)&m_pTarget);
+    if (m_pOriginator)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pOriginator, (CEntity **)&m_pOriginator);
 }
 
 Bool CTaskAllocatorAttack::TargetIsArmed()
@@ -309,7 +311,8 @@ CTaskAllocatorKillThreatsBasic::CTaskAllocatorKillThreatsBasic(CPed *pThreatPed)
 
 CTaskAllocatorKillThreatsBasic::~CTaskAllocatorKillThreatsBasic()
 {
-    TIDYREF(m_pThreatPed, (CEntity **)&m_pThreatPed);
+    if (m_pThreatPed)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pThreatPed, (CEntity **)&m_pThreatPed);
 }
 
 CTaskAllocator *CTaskAllocatorKillThreatsBasic::ProcessGroup(CPedGroupIntelligence *pGroupIntelligence)
@@ -579,7 +582,8 @@ CTaskAllocatorKillThreatsDriveby::CTaskAllocatorKillThreatsDriveby(CPed *pThreat
 
 CTaskAllocatorKillThreatsDriveby::~CTaskAllocatorKillThreatsDriveby()
 {
-    TIDYREF(m_pThreatPed, (CEntity **)&m_pThreatPed);
+    if (m_pThreatPed)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pThreatPed, (CEntity **)&m_pThreatPed);
 }
 
 CTaskAllocator *CTaskAllocatorKillThreatsDriveby::ProcessGroup(CPedGroupIntelligence *pGroupIntelligence)

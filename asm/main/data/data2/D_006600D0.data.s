@@ -9,8 +9,8 @@ nonmatching __vt__20CTaskComplexStealCar
 dlabel __vt__20CTaskComplexStealCar
     /* 560250 006600D0 00000000 */ .word 0x00000000
     /* 560254 006600D4 00000000 */ .word 0x00000000
-    /* 560258 006600D8 D0C04200 */ .word func_0042C0D0
-    /* 56025C 006600DC 103B4300 */ .word func_00433B10
+    /* 560258 006600D8 D0C04200 */ .word __dt__20CTaskComplexStealCarFv
+    /* 56025C 006600DC 103B4300 */ .word Clone__20CTaskComplexStealCarCFv
     /* 560260 006600E0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 560264 006600E4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 560268 006600E8 503B4300 */ .word GetTaskType__20CTaskComplexStealCarCFv

@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexLeaveCarAndFlee
     /* 5600D0 0065FF50 00000000 */ .word 0x00000000
     /* 5600D4 0065FF54 00000000 */ .word 0x00000000
     /* 5600D8 0065FF58 30E54200 */ .word __dt__27CTaskComplexLeaveCarAndFleeFv
-    /* 5600DC 0065FF5C D0374300 */ .word func_004337D0
+    /* 5600DC 0065FF5C D0374300 */ .word Clone__27CTaskComplexLeaveCarAndFleeCFv
     /* 5600E0 0065FF60 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5600E4 0065FF64 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5600E8 0065FF68 20384300 */ .word GetTaskType__27CTaskComplexLeaveCarAndFleeCFv

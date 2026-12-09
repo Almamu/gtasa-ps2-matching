@@ -9,7 +9,7 @@ nonmatching __vt__19CTaskSimpleCarAlign
 dlabel __vt__19CTaskSimpleCarAlign
     /* 560B50 006609D0 00000000 */ .word 0x00000000
     /* 560B54 006609D4 00000000 */ .word 0x00000000
-    /* 560B58 006609D8 90554300 */ .word func_00435590
+    /* 560B58 006609D8 90554300 */ .word __dt__19CTaskSimpleCarAlignFv
     /* 560B5C 006609DC E0F34300 */ .word Clone__19CTaskSimpleCarAlignCFv
     /* 560B60 006609E0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 560B64 006609E4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv

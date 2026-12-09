@@ -10,7 +10,7 @@ dlabel __vt__15CTaskSimpleLand
     /* 562610 00662490 00000000 */ .word 0x00000000
     /* 562614 00662494 00000000 */ .word 0x00000000
     /* 562618 00662498 90524C00 */ .word __dt__15CTaskSimpleLandFv
-    /* 56261C 0066249C 30E04C00 */ .word func_004CE030
+    /* 56261C 0066249C 30E04C00 */ .word Clone__15CTaskSimpleLandCFv
     /* 562620 006624A0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 562624 006624A4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 562628 006624A8 70E04C00 */ .word GetTaskType__15CTaskSimpleLandCFv

@@ -65,6 +65,9 @@
 #include "TaskAnims.h"
 #include "TaskAttack.h"
 #include "../Core/ModelIds.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // how the camera turns while the player gets in (m_nCamMovementChoice): slowly, to the front (braking), behind
 // (accelerating), or not at all (aiming)
@@ -1990,7 +1993,8 @@ CTaskComplexStealCar::CTaskComplexStealCar(CVehicle *pTargetVehicle)
 
 CTaskComplexStealCar::~CTaskComplexStealCar()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    if (m_pTargetVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pOriginalDriver)
         TIDYREF(m_pOriginalDriver, (CEntity **)&m_pOriginalDriver);
 }

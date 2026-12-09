@@ -10,7 +10,7 @@ dlabel __vt__29CTaskComplexProstituteSolicit
     /* 562840 006626C0 00000000 */ .word 0x00000000
     /* 562844 006626C4 00000000 */ .word 0x00000000
     /* 562848 006626C8 906A4E00 */ .word __dt__29CTaskComplexProstituteSolicitFv
-    /* 56284C 006626CC C0854E00 */ .word func_004E85C0
+    /* 56284C 006626CC C0854E00 */ .word Clone__29CTaskComplexProstituteSolicitCFv
     /* 562850 006626D0 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 562854 006626D4 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 562858 006626D8 00864E00 */ .word GetTaskType__29CTaskComplexProstituteSolicitCFv

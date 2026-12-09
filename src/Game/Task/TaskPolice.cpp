@@ -39,6 +39,9 @@
 #include "TaskCarUtils.h"
 #include "TaskJumpFall.h"
 #include "TaskSeekEntity.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (the Clone copies the
+// vtables name) for speed: those match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 // The numbers left bare in this file (#4452) are Android's literals too: the 4.0f and 8.0f blend deltas (tuning, as in
 // every task), the arrest speech's 0.6 s, the handling's top speed scaled by 60 into a drive speed, an even chance as
@@ -65,7 +68,8 @@ CTaskSimpleArrestPed::~CTaskSimpleArrestPed()
     {
         if (m_pArrestedPed)
         {
-            if (!m_pArrestedPed->IsPlayer())
+            // tested again (0x46ADBC)
+            if (m_pArrestedPed && !m_pArrestedPed->IsPlayer())
             {
                 if (m_pArrestedPed->m_nPedFlags.bInVehicle)
                 {
@@ -1148,7 +1152,8 @@ CTask *CTaskComplexKillCriminal::CreateNextSubTask(CPed *pPed)
         }
         else
         {
-            bool bCanDriveOff = (!pPartner || pPartner->m_nHealth <= 0.0f || pPartner->m_nPedFlags.bInVehicle);
+            // the partner tested again before its bInVehicle, and the cop's own bInVehicle before its car (0x46E1E4, 0x46E350)
+            bool bCanDriveOff = (!pPartner || pPartner->m_nHealth <= 0.0f || (pPartner && pPartner->m_nPedFlags.bInVehicle));
             if (m_bIAmFinished || !m_pCriminal || m_pCriminal->m_nHealth <= 0.0f)
             {
                 pNewTarget = FindNextCriminalToKill(pPed, true);
@@ -1171,7 +1176,7 @@ CTask *CTaskComplexKillCriminal::CreateNextSubTask(CPed *pPed)
                 else
                     pSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE, pPed, false);
             }
-            else if (pPed->m_pMyVehicle &&
+            else if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle &&
                      (pPed->m_pMyVehicle->GetPosition() - m_pCriminal->GetPosition()).MagnitudeSqr() >
                          KILL_CRIMINAL_RANGE_SQR)
             {
@@ -1464,7 +1469,7 @@ CTask *CTaskComplexKillCriminal::ControlSubTask(CPed *pPed)
                 {
                     DirToTarget = m_pCriminal->GetPosition() - pPed->m_pMyVehicle->GetPosition();
                     DistToTarget = DirToTarget.MagnitudeSqr();
-                    bool bCanDriveOff = (!pPartner || pPartner->m_nHealth <= 0.0f || pPartner->m_nPedFlags.bInVehicle);
+                    bool bCanDriveOff = (!pPartner || pPartner->m_nHealth <= 0.0f || (pPartner && pPartner->m_nPedFlags.bInVehicle));
                     if (DistToTarget > KILL_CRIMINAL_GET_OUT_RANGE_SQR)
                     {
                         if (bCanDriveOff)
@@ -1723,8 +1728,10 @@ CTaskComplexCopInCar::CTaskComplexCopInCar(CVehicle *pCopVehicle, CPed *pColleag
 
 CTaskComplexCopInCar::~CTaskComplexCopInCar()
 {
-    TIDYREF(m_pCopVehicle, (CEntity **)&m_pCopVehicle);
-    TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
+    if (m_pCopVehicle)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pCopVehicle, (CEntity **)&m_pCopVehicle);
+    if (m_pColleague)  // tested twice, as TIDYREF tests it again
+        TIDYREF(m_pColleague, (CEntity **)&m_pColleague);
     if (m_pTargetPed)
         TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }

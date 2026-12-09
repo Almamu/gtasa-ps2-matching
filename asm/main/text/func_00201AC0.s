@@ -336,7 +336,7 @@ glabel func_00201AC0
     /* 1020E0 00201F60 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1020E4 00201F64 2D200002 */  daddu      $a0, $s0, $zero
     /* 1020E8 00201F68 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1020EC 00201F6C 4423130C */  jal        func_004C8D10
+    /* 1020EC 00201F6C 4423130C */  jal        GetCameraTargetPos__16CTaskSimpleClimbFP4CPedR7CVector
     /* 1020F0 00201F70 C001A627 */   addiu     $a2, $sp, 0x1C0
   .L00201F74:
     /* 1020F4 00201F74 7000013C */  lui        $at, %hi(D_006FF468)

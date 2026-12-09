@@ -25,6 +25,6 @@ dlabel __vt__19CEventVehicleOnFire
     /* 55DEDC 0065DD5C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 55DEE0 0065DD60 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DEE4 0065DD64 30F41300 */ .word CanBeInterruptedBySameEvent__6CEventCFv
-    /* 55DEE8 0065DD68 D0C43E00 */ .word func_003EC4D0
+    /* 55DEE8 0065DD68 D0C43E00 */ .word CloneEditable__19CEventVehicleOnFireCFv
     /* 55DEEC 0065DD6C 00000000 */ .word 0x00000000
 enddlabel __vt__19CEventVehicleOnFire

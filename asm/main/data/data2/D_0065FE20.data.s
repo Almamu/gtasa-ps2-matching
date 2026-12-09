@@ -10,7 +10,7 @@ dlabel __vt__27CTaskComplexCarDriveMission
     /* 55FFA0 0065FE20 00000000 */ .word 0x00000000
     /* 55FFA4 0065FE24 00000000 */ .word 0x00000000
     /* 55FFA8 0065FE28 601C4300 */ .word __dt__27CTaskComplexCarDriveMissionFv
-    /* 55FFAC 0065FE2C E0354300 */ .word func_004335E0
+    /* 55FFAC 0065FE2C E0354300 */ .word Clone__27CTaskComplexCarDriveMissionCFv
     /* 55FFB0 0065FE30 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 55FFB4 0065FE34 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 55FFB8 0065FE38 30364300 */ .word GetTaskType__27CTaskComplexCarDriveMissionCFv
